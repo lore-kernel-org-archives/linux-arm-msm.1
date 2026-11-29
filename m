@@ -1,99 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795979311;
-	b=xNbQZjJY1H3D8v773HNwSj5r/WWGFPRTcBRaOCbinUBOYEgVN+1vDUb35Rqjd+IDdTuM
-	 hbDXGByPk/eAiWoBNJD18K/+anXxoeanZZYa481gqojobxu9rY7JeE6njL5tsywuZs18T
-	 g3jlmqAHB+/C11DctAGI3YE8tQLxq9IoHimYCTlZ+dZ0Ehc4DfPjjYmuZQt+MCt3uNUXs
-	 aguBkI4qN1VFzVVg5inUJ9hFypEDpNeIlzU0xjBgp9P0M7Q/l0ZVzLABT/5fhg5D2RpvQ
-	 cPHvItktHDlF8zexL3jFOBOeqiLYuk9vldr7HvWMbqlIVkMxXwoKuXuil7xtTeUlY9Q==
+	t=1795979656;
+	b=0CgL8UhZCsvUz+Fh0h6xnHGnzRaMjAe9EAJgRi/AipJ5/wxvjS5Y833j6ubVnyF3kZ1k
+	 dBRz6Nf4Mg1/eKPOsoc8IiR2t2tRQ4gx55ymrNM9Tll4HJIZ3fiLdH7VJwbnsPDRjkpYQ
+	 e7qzeL7RCevAK/kk5xF4CTXuc7/M8myo5qnbjfWUh1j+Wt1O5hHAfqoxA4QBVPNoFxv0e
+	 IPL+t3IIlAUzw4FZ15aB7hN4PGUk7poomyid8GRm4myKFnL+t7OXFVfcLsA+Jzp2Cmou0
+	 WDVG/M5VL0/FrFRk/1qNfq3Q3ERR6RN4DnV0aXS9JbhTuEN3JO48Vk45kPMX52OC6rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795979311;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=KdmPiT+UB4YH2HPH0osAf6J53uvbw/LYQBQRfmDqlcQ=;
-	b=iBwTc2VG9CSGvfIzGSjouy2EsfF+OqeVDdUTjSohfjndRH4u/gmtaZQP7rFA0nm0yI4v
-	 pHVK7s7pNZGUXxKfRTWUBf3M4+9mntZ97TNd/ejd4Ek5QOdbjFGrpR3bFcizvQKXMKwwB
-	 BSyFQ8urmyZmP3A63VFzBS3RpW2IbpYBbv9E3nPrl43OoPzwm0OcxsTwDQRitm02KFmEA
-	 vvS0X/FNMXbYsMLuWBL8N01aMPujKVOEzPHl78f5rx16GyEL3Rdb1UFWelxbyHR9XyNIf
-	 s2F8CFm5iq9btQyxCd3tLlQGr+jSjqv/qmtGnzZQNz5MZJhgETZd4cOJhi1PSFZxRVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795979656;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=7wlKEYYNOIZcGKxu9lEIvy9WuRfgybqfUjZIMj3kPI8=;
+	b=ESy0HqAbvGeI/RTHskvgKg1xfHU5UXlC9+DnUfrl9brWOEdxgC7cFFSj0ni/wueoKMTg
+	 bCQNJQdIEP8rLlRjFDk/M0rHd/VUM2ah40ua59NwYjuoxTIHarFPpRgrYdziTvLwKuXzh
+	 My1aXQTVsKgolqwUhjsM9dKPv3dpxuZqS3fay1szVHJh6BSbYJQr1iLFmzsKcVySCr28p
+	 Ig9dHqjuv+EpS8rn0fZaA1QJcL/wiaW6xepaZRrFfc24yE/zwdYe8vPLA6+aLbycAfbO1
+	 ts1ZYFYVttkxGvjnSi/4+bqoWl3LAWKCQrsA+RiXaUPXLNXjHtz0T9ZVr4Rku8zctpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MSokISlR;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZZ+JQmoa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86CBD606A32C
-	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 19:08:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86CBD606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B8BB606A31C;
+	Sun, 29 Nov 2026 19:14:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MSokISlR
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-49465892f7bso7144575f8f.1
-        for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 11:08:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795979310; x=1796584110; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KdmPiT+UB4YH2HPH0osAf6J53uvbw/LYQBQRfmDqlcQ=;
-        b=MSokISlR3g2A2UZUFd0w+vghXqNMmzsOhwC36521wruHNXZ0P2TBoUuGrZv6X1Qqx0
-         OBhiWfQu8X+0nru15hPKsQ42KLosUUtgqfEA4Jx8rZJdBQzXbwnea9gFpTpe3RRRhBYr
-         pDgz8XJ4JZz4zwP48MWRUROWbIz2i/0+SWM+W1IJpqKyyXO77u9uCRz96C7hj60sxl5q
-         OS8ysRgVyAhfwu4nXzqUcltxPTlC0hvLUFlPEmtbUEsB0u9IxhZVG3YHiw8b2qdket+X
-         4rKwzOsX8ODH7KGmxFOvBPaFTUXvVaeHHdx/p8+YeeWd1NhNb189uVJT7GcCqmMbXqI3
-         Bo+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795979310; x=1796584110;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KdmPiT+UB4YH2HPH0osAf6J53uvbw/LYQBQRfmDqlcQ=;
-        b=nRe2wkDXhJXgp/ax35EzmPAGbd4L5jc70OWhSqYLb+fd4b8COvmW2kiU8405TCbakY
-         Tx7EiU1cKkWNQmeHmgfCsfcRmM/G3hp/l8imCORfA7/+X74mT3wMpNb0mcWJzaI72XlI
-         RUnAD8ZSAc59udaeFcevWtNBnaD3fo9e7yoM3n3T7HFjj/4zQCAtSftCgpZ0tkei28wt
-         /U0QUdykYaR593wv93braRMpgCU3kiU3BL1Tl7wsXGxdjyTx5KBuAJaGmHQUJ+FKXpK0
-         FwOgm+LvvwX/R22ZOyXybFktJax/cSLqk27WiDmzhC6w1SOmsGrdHx60i4Gz5yOkM4Q6
-         X5/g==
-X-Forwarded-Encrypted: i=1; AL+hErE+4PpxusJuP6UZvqo5frJZb53onaw+JR5j3+eahg8d76bTybHmAvl2ZW7xVbS1iJHfihwqSlAK036MaU04@vger.kernel.org
-X-Gm-Message-State: APuU4Z/NgZDYuDuakHleZUpnqnCn7V/CJBkRiVYOZYMcawx5+AqWrn+A
-	e+r/q0pA1qJQk6JfHHPutf5SiPzQkHtYN92wQ7vH3N6nuDjdikZP2eKhr4MKNv3T4h0=
-X-Gm-Gg: AZFdTZdjwqy/KejmsgDCwBK1Q34HW1+1SukBiP/actn67MaP3k9znzcDpE+OIKbfTET
-	L2Bqip8UeppuaTi9xzcZsY/Qqa5eAUAYPx+dnvGCUiaC3GDJ386p0l43tkuyyA2FycH7MfPOQbu
-	deRGaL0K1e5s6cpDfu5Oqavwr0006d16IQoeQ5NbntbkT3enTn0Mkm50Pe2V77fTUUJGfH4CRQS
-	M7q3Ia2gyIby14ofceZKBAuwbXE7L9V+9qA1U33/6Z8/P/mNlwDyeEDbrkZeBgiB/DJZ751E0en
-	2EUTWsWJNKYunXF2G3E61AhxSU/j4qqrpWnqJJMa/8OVeKAwJdWloEIqiI6UR5DWt6CiRtjdQTJ
-	1CP03o/7I+uwoGPpG6ww5nkSfPoAy9/rroBZJquWT1WHAkvgH9tcG962Jpdr8vC+t7lesozg7m0
-	q5dKBPy39BuGD1fyiI6+qM6qKnMmdr1Gt79VI1GfQ1F+AZlsrD0KJhF79E5mezb4ONP3avbW1Pq
-	/VUGLdbb6TC80CVFOumPV5K0BHydYN/lBDdTsO8g6JCKJyEPKHLalWgQTPDiRvdjJpZNJO6O8bd
-	lPrAA1POccgifS49X5QvU9XoJYqJHp9vWUtCiuLz7sxAhdUcVraQGEmd
-X-Received: by 2002:a5d:5f86:0:b0:4a5:ba8b:e00e with SMTP id ffacd0b85a97d-4abb4f5a324mr58767335f8f.45.1795979309593;
-        Sun, 29 Nov 2026 11:08:29 -0800 (PST)
-Received: from localhost.localdomain ([188.190.249.216])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bc8ce06sm57239667f8f.47.2026.11.29.11.08.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 11:08:29 -0800 (PST)
-From: Vladyslav Tymoshchuk <tvlad744@gmail.com>
-To: yzddMr6 <yzddmr6@gmail.com>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Melody Olvera <melody.olvera@oss.qualcomm.com>,
-	Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] soc: qcom: llcc-qcom: Reserve ISLAND1 ways on SM8750
-Date: Sun, 29 Nov 2026 21:08:17 +0200
-Message-ID: <20261129190817.594-1-tvlad744@gmail.com>
-X-Mailer: git-send-email 2.45.1.windows.1
-In-Reply-To: <CAB63uaGQzATJHQgA2ohAothVDYsAhAhPDrcPmgLzwO9EvnB-Vw@mail.gmail.com>
-References: <20261111-sm8750-llcc-island1-v1-1-64055702ca3f@gmail.com> <79ac053a-3235-4da0-87da-ebd8da01e4a4@oss.qualcomm.com> <CAB63uaGQzATJHQgA2ohAothVDYsAhAhPDrcPmgLzwO9EvnB-Vw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZZ+JQmoa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48D021F00896;
+	Sun, 29 Nov 2026 19:14:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795979656;
+	bh=7wlKEYYNOIZcGKxu9lEIvy9WuRfgybqfUjZIMj3kPI8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ZZ+JQmoaNmJtQ4nJh9xoXSSv7JoBa2X9jsYO7MGmb9HnzPDvqlN4QjfvrX2srT8M4
+	 rR3Ok0rmsy8yw8yTmskeLVTPXgN82BY8/oOPcSsPx8QsgCikSD8WctGlG3AiG5eSRP
+	 6UbE4POZsGJh2iC0WfRDt2miGUDFU6snD7i5I+GxLly6jQlmuuRU+QjjhdRVHOqeMG
+	 a7klrFC9dCoNe7sPjbCJfFd37bsTQ6E9tfcgfu2PRZsRt5Mda0ogFlSGUMm0Hp3CYu
+	 9euVK+DwFIOo0lsD1VgnPpYlj2b4LRdvhzZY8TBT1pGGCbl+WNJYbP3gPOuZwrcRJh
+	 VtOOH1M9O7vnQ==
+Date: Sun, 29 Nov 2026 19:14:07 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
+Cc: Andy Shevchenko <andriy.shevchenko@intel.com>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Amit
+ Kucheria <amitk@kernel.org>, Thara Gopinath <thara.gopinath@gmail.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano
+ <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, Kamal Wadhwa
+ <kamal.wadhwa@oss.qualcomm.com>, Anjelique Melendez
+ <anjelique.melendez@oss.qualcomm.com>, Manaf Meethalavalappu Pallikunhi
+ <manaf.pallikunhi@oss.qualcomm.com>, Priyansh Jain
+ <priyansh.jain@oss.qualcomm.com>
+Subject: Re: [PATCH v2 3/7] iio: adc: qcom-spmi-adc5-gen3: Add support for
+ QCOM PMIC5 Gen4 ADC
+Message-ID: <20261129191407.0597e44e@jic23-hlaptop>
+In-Reply-To: <df8d0062-4ced-4fbb-a945-c130ca3fee7a@oss.qualcomm.com>
+References: <20261120-pmic5_gen4_adc-v2-0-94d0e1fd6847@oss.qualcomm.com>
+	<20261120-pmic5_gen4_adc-v2-3-94d0e1fd6847@oss.qualcomm.com>
+	<awAdgHggEZtBnyYK@ashevche-desk.local>
+	<df8d0062-4ced-4fbb-a945-c130ca3fee7a@oss.qualcomm.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -103,80 +75,76 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Tue, Nov 17, 2026 at 12:47:50AM +0800, yzddMr6 wrote:
-> With the five macros suspended, only the LPI pin controller could still
-> hold them, so I would expect a count of at most 1; 6 looks like all six
-> were active when you read it.
+On Sun, 29 Nov 2026 19:42:14 +0530
+Jishnu Prakash <jishnu.prakash@oss.qualcomm.com> wrote:
 
-You are right, the 6 was an artifact of how I read it. clk_summary takes
-a runtime PM reference on every clock provider before it walks the tree,
-and the TX macro is one (it provides "mclk"), so reading clk_summary
-resumes it and its pm_clk prepares both votes. Right after a clk_summary
-read the TX macro is active; without it all five macros are runtime
-suspended.
+> Hi Andy,
+> 
+> On 11/20/2026 3:44 PM, Andy Shevchenko wrote:
+> > On Fri, Nov 20, 2026 at 02:49:43PM +0530, Jishnu Prakash wrote:  
+> >> PMIC5 Gen4 ADC is similar to PMIC5 Gen3 ADC, with several changes made
+> >> for improved performance, mostly at the hardware level.
+> >>
+> >> One significant software change is that ratiometric conversion resolution
+> >> has been increased from 14 bits to 16 bits, so the maximum value of
+> >> these measurements needs to be updated for Gen4. Add a new scaling
+> >> function for thermistor channels which use this type of conversion.
+> >>
+> >> It is possible that the master PMIC has ADC of one generation and it needs
+> >> to communicate with another PMIC with ADC of a different generation. For
+> >> example, on SM8750, PMK8550 is the master PMIC with Gen3 ADC and it
+> >> communicates with PMIH0108, which has Gen4 ADC. Add a new DT property
+> >> "qcom,adc5-gen4" to distinguish Gen4 channels under a Gen3 master, to
+> >> ensure that their conversions are handled correctly.
+> >>
+> >> In the latest PMIC arbiter version (v8), there can be up to 4 buses
+> >> under the PMIC arbiter and 32 PMICs under each bus. In order to
+> >> support communication between ADC on the master PMIC and ADCs on any
+> >> of the other PMICs, a field of width 2 bits is added for bus index
+> >> and the bits for SID are extended from 4 to 5 bits, in the SID
+> >> register. Add support for this.  
+> > 
+> > ...
+> >   
+> >> -	/* Write SID */
+> >> -	buf[0] = FIELD_PREP(ADC5_GEN3_SID_MASK, prop->sid);
+> >> +	/* Write SID and bus_id*/  
+> > 
+> > Missed space.
+> >   
+> >> +	buf[0] = FIELD_PREP(ADC5_GEN4_BUS_INDEX_MASK, prop->bus_index) |
+> >> +		 FIELD_PREP(ADC5_GEN4_SID_MASK, prop->sid);  
+> > 
+> > ...
+> >   
+> >> -static const struct adc5_data adc5_gen3_data_pmic = {
+> >> -	.full_scale_code_volt = 0x70e4,
+> >> -	.adc_chans = adc5_gen3_chans_pmic,
+> >> -	.info = &adc5_gen3_info,
+> >> -	.decimation = (unsigned int [ADC5_DECIMATION_SAMPLES_MAX])
+> >> -			   { 85, 340, 1360 },
+> >> -	.hw_settle_1 = (unsigned int [VADC_HW_SETTLE_SAMPLES_MAX])
+> >> -			   { 15, 100, 200, 300,
+> >> -			     400, 500, 600, 700,
+> >> -			     1000, 2000, 4000, 8000,
+> >> -			     16000, 32000, 64000, 128000 },
+> >> -};  
+> > 
+> > Seems like this is existing piece and you moved it up. Please, split that part
+> > to a separate prerequisite patch.  
+> 
+> I think I moved it upwards because it was referenced in adc5_gen3_get_fw_channel_data(),
+> which came before this point, but that was not really needed, as I could use a
+> forward declaration instead. I'll move it back here and keep a forward declaration
+> for it in the next patch version.
 
-> Since you offered to run variants: could you read the three prepare
-> counts right before suspend on the kernel that resets?
+Moving it is better, but simple code moves can be separate patches so that
+reviewers can immediately see that you are just moving code. Otherwise
+they are looking closely to spot what changed!
 
-On v7.3-rc5 without the MC0 sleep-set vote, read from
-clk/<name>/clk_prepare_count right before rtcwake, MACRO, DCODEC and LPR
-were 0, 0 and 0 in all ten runs where I read them, and in the eight of
-those where I also read runtime_status all five macros were suspended.
-Every one of those runs ended in a reset.
-So the resets here happen with the LPASS votes released.
 
-Five runs or more per case, one s2idle cycle each, 10 s RTC alarm,
-gadget soft-disconnected and input current limit 0 (cable present in
-some runs; the resets came both with and without it):
+> 
 
-  MC0 voted in the sleep set                      5 of 5 resumed
-  no MC0 vote                                     5 of 5 reset
-  no MC0 vote, Konrad's table fix [1] applied     5 of 5 reset
-
-In the seven new runs where I have the time, the reset came 60 to 72 s
-after s2idle entry; earlier runs spread from 11 to 111 s, once before
-the alarm fired.
-
-One boot was different. On the kernel without the MC0 vote the ADSP
-audio services did not come up (APM commands timed out, the LPI pin
-controller and all macros stayed in deferred probe), and that boot went
-through eight s2idle cycles without a reset, one of them 4.7 hours.
-That is a single boot, so it may be chance. Keeping only the LPI pin
-controller module out, so that no macro binds while the ADSP and APM
-work normally, still reset 3 of 3. So if that boot was not chance, what
-matters is the state of the ADSP, not the APPS-side LPASS drivers.
-
-With the LPI pin controller module kept out, stopping the ADSP
-remoteproc right before rtcwake resumed 4 of 4 (three boots), and
-stopping it and starting it again 30 s before sleep reset 3 of 3.
-Keeping the ADSP awake through suspend with an open playback stream also
-resumed 3 of 3. Unloading the pmic_glink clients (battmgr, UCSI,
-altmode) with the ADSP running still reset 3 of 3, and so did disabling
-island mode in the sensors registry.
-
-I would not read "the ADSP does it" into the resumed runs, though. In
-ddr_stats the DDR goes to 200 MHz during s2idle with the MC0 vote and
-both DSPs running, but stays at 547 MHz for the whole suspend when a
-DSP remoteproc was stopped before it (ADSP or CDSP, also with the MC0
-vote present) and in the playback runs. So in the runs that resumed
-without the MC0 vote and where I logged ddr_stats, the DDR was not
-taken down at all; the resets come where the ADSP is running and idle.
-What holds it there after a DSP stop I do not know: in the AOP vote
-table I found no vote that tells those runs from the control runs that
-go to 200 MHz.
-
-In an earlier test a sleep-set vote on llcc_mc -> ebi from a test module
-avoided the reset; one on chm_apps -> qns_llcc (SH0/SH1) does not.
-
-> If the Pad 3 behaves like the Pad 2 Pro, the ISLAND1 slice is not in use
-> during its s2idle, and this patch could not make a difference there.
-
-In the five resumed runs adsp_island stayed at the same count before
-and after each cycle, so it does look like the Pad 2 Pro here.
-
-[1] https://lore.kernel.org/r/20261113-topic-8750_llcc-v1-1-6536cb46d7fe@oss.qualcomm.com
-
-Thanks,
-Vladyslav
