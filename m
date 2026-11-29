@@ -1,62 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.8
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795935534;
-	b=EnS98R2r1FD8UJe2wdua4OBTwzPHjPhUJf/5+YhtHN74oKlwAPi4ZlxIpTtIA03CsyAY
-	 LfAv+MuAgYyc9CpRWm9TWagGvtAsEMLTW54DXuC26xfmfOsu1vvfoltD30dMaozUFlVaK
-	 7dA6wTU07niYnukz0Z2QoyRNcND7CWFJPd7t+/6Pd6Q/yQAAFu23jBLPIB6VM4Xpwg079
-	 HvDmSWjR1yM8yf/Sf+WLiU1k4TmlG1qjmT0drkjPMkw5w9tFArsbqQet48ziJp8Uvwviy
-	 DlFiXmkFSqPShAQ2/G449+f76pWTgbg9ACZULSD6yZWItVuvpRIna13t7Y1g6oEU9JQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795935534;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=3VTyMidG014vLqLTPtNcUI8jPsRvjG7CxeA2ATnUqbk=;
-	b=0imVGYyJBJ8r3Y4tHh10krQwJgASxV5uqjjQXHZrnuTICF5QWlUNXbNOXbWJdsj5k6fZ
-	 hqyAQVXTSMcGV7kcd0AHLZyjJp3RxkpoOi6W91MDPBCTuZFjCENZAFs+pUwonbRh/u1qe
-	 zM1gqlO/pAEFtpGY+V7tao+KTLdYe3bKwTIHboS0xcMgOCgPU7BiV+IVWLWuCKCbeA5TM
-	 BL64Ey8/h79pxkbjOzHKmLg7Ne21sYv0OcwyGZ+ABbzn+Zmlj4aGul4dhRWnBAhbvxhCq
-	 8UbtghgjdbGUMK+k06kKyp8tD4/PRZ66riTk4IQJC+z/szBcp/Tlv9ai8tDPbGNdMoQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=dR2eeYgb;
-	arc=none smtp.remote-ip=117.135.210.8
-Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.8])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795937196;
+	b=ilRHbshmy1HTAeLSM0XFv8AhwffKrkC8LG2GBBvTxJmOEY+2UciWlYIEEdOg6nZEdPtb
+	 hcooY3+G3w8DMbewe6hWrppXii8PvWPHwuKmU4TouJ9tOe4BoLoYpzkWBjtgfA3vv/ltF
+	 rzD3EM0g/p8rKFO8IInPvsK12Q4yCXplohWAkABgX/48qTNFlMoWDDRxfmeiypgcnU4N9
+	 VqKNMt1IOooAW//kAhPNEm4NE7S0OLdaWtuuCsbUC9trnrcspFDkjCvHZm8mqxZuL6dMo
+	 js3N7+BKU6I1CuJWBuMOX5P4K6CywX0r3iq9JdRHSLHpov1ivC4auEeiNSfDpHAK7/Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795937196;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=I2cDOS37qi/B6jd4bIavDxi7gMDuEU+oAZoBM4T+eKY=;
+	b=iihDa5TNzw6J/yW99l/TgIyrUk13KZuW8+n9BlV4u99vb9mFBkp7kkofNUjbxdMLpw1h
+	 RmGqJCQ5BgwkxckGZaiDcLM5T+Er47vBpiLt0QpV11dIbeKMIyGcBPnu1TGwi0AX0Pf8X
+	 oqbCaatL9bjsz5B901pT4xgjYzGAeOsG1GIJovb/kl5gq/IowJ7PUHXPhT8fh7UYEa6UH
+	 Z0lS4X3s5jPp8PgP10f0gmCe+t3WkubDlzc4gVJlyhgrUoxuo9o5N7p5wHlDLcvujmHpg
+	 wbcEBTJTgpFmsQQrTJSEZVVOjklCuaXQIVhmKjBbAxeIKNQ/Qw96Wfzng03jFfwxTtg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eN9RoN4+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8E89606A31C
+	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 07:26:36 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eN9RoN4+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795937196;
+	b=ywz0W1JAmVjUXSV4RhvbybWmhjyanZGFzvbdvP+e9JGd/gxMI2fxsZCQIO/01i4kAEUn
+	 XQ+MIE26COzk2GAD59gezeU72ewLMmbTSiEyNFDff0cL0axtnbmNwQ2EY+j1FWnb0qLpE
+	 1+Q0r/XcjNU733HkhEFBMFaWbJPpfMjgf2sx2dG1ObLoLSPH/xSC9VTWUW4vVGh31V8Uu
+	 uQxe7qwrVpJXVthMIyklBYKY+m3N50xUD0Bt+b+EZ5EYHFB1B9qo63wEbw8mfaS5dWow8
+	 UasIXcuoy7MK0+SOLCvcEZk/sX3GoHLtCR9gaPDY0yxeVanRb0kqiR5ZnKfDk3CAuJw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795937196;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=I2cDOS37qi/B6jd4bIavDxi7gMDuEU+oAZoBM4T+eKY=;
+	b=b0S6ai54Siw8/iMY10nZJ59lPVd3ZozNeBIJyne9cEyKBwe4u+mU203uST/Nj3HagRzR
+	 PI4whnbgmM9xHZ9go2zb86sFToYYI3dWmWJ1Axd6n1aMnmu5mBGzqHRO39Iz4y234yrvu
+	 cAH8tdwHnwfm+OF/8KbDNaz7wHqRjyMAtjDdxZsP+NOaynduEObMBorW0IuwSaAdCtjM0
+	 nxdkP1vjxai5nimE+BbN7I0HxBOtT2qtiveGYDEXEriuIpJlig+4ne5L9N8VMRd2/QRg6
+	 NlRlb/qGSS8dgQqc2SsYCKFGzjU6GdMWcTIWR6V4DNDlRxWAtEf2YPU5iPhn0ZP2Zsw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80C06606A32E;
-	Sun, 29 Nov 2026 06:58:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80C06606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=dR2eeYgb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=3V
-	TyMidG014vLqLTPtNcUI8jPsRvjG7CxeA2ATnUqbk=; b=dR2eeYgb3rHCPy3ubj
-	OfcfufqqcBFQCVkhJnZ2aDOfd1Y9qaQ1uiVk88Pznnfk6JNRdIHttnl15gaKgCl4
-	W3G9nzPU9fkDIFoWnCv3i58+sh0Amtol0jFt77VYQhlqEpIFZBXMaa9F+PzFBdkt
-	JBceLClid1HIVkEOOOPUYvzI8=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wDnj3z_zAtrpqXmEA--.25743S3;
-	Sun, 29 Nov 2026 14:58:14 +0800 (CST)
-From: Bilal Hashim <AeeSec@126.com>
-To: Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
-	Carl Vanderlip <carl.vanderlip@oss.qualcomm.com>,
-	Oded Gabbay <ogabbay@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Bilal Hashim <AeeSec@126.com>
-Subject: [PATCH] accel/qaic: Hold bo->lock when checking bo->sliced and bo->dbc in qaic_wait_bo_ioctl()
-Date: Sun, 29 Nov 2026 14:57:39 +0800
-Message-ID: <20261129065740.864-2-AeeSec@126.com>
-X-Mailer: git-send-email 2.47.0.windows.2
-In-Reply-To: <20261129065740.864-1-AeeSec@126.com>
-References: <20261129065740.864-1-AeeSec@126.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 875DA1F00898;
+	Sun, 29 Nov 2026 07:26:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795937196;
+	bh=I2cDOS37qi/B6jd4bIavDxi7gMDuEU+oAZoBM4T+eKY=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=eN9RoN4+Y02iAY6/qUXhRT2FhFHVR0wX6xrf8im6hCS4OVsKhzPywWrksPgFx1IZ1
+	 ezQNGpI5EvTsunBxmInmqsmZh6eb8+IbH8Up3YqNN8gP9/ObpFtRlqXsS+a8Inj2q7
+	 e+8eahvk/89bmTk0RzfdUZBhdFxNvz4mk/na+wun27UP2JnIHH/NVGDH9hrFlrt0bT
+	 TMtl5+GFrofJjxmfKvGjTCxJXY328pS0Zkkrty1Zz1UNlSJagKfiidzfcplw10kOGe
+	 hyUpigS7ManI+ctaTkiUunx2wULw1j6ifVopER+wL6eyuUYLuTri/8itEYLJnaX9Gx
+	 wzyEDcRVUcToA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D9DC54E382;
+	Sun, 29 Nov 2026 07:26:25 +0000 (UTC)
+From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
+Date: Sun, 29 Nov 2026 11:26:23 +0400
+Subject: [PATCH] drm/msm/hdmi: Do not put runtime PM in detect_reg() when
+ resume fails
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -66,103 +83,84 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnj3z_zAtrpqXmEA--.25743S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZw1DAw1rKFWUXF18Ww1fCrg_yoW5Gw1kpF
-	ZagFWqqr45Xw4vgrW8Aa1DZw18K340ka13JF93CryYkwnIvrn8Wry5tF90yFy3CrW7AFZ0
-	qF1FvFs3Ja47AF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRY2NNUUUUU=
-X-CM-SenderInfo: 5dhh2vbf6rjloofrz/xtbBrQcSrGsLzQcYzgAA3o
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261129-s2p-c04-v1-1-3eeebb302b72@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4avIrDVpmxJcRSy0HYwF0kEk0rsrl
+ l/yv3cDYyBkaLIbAp7EtC4JKs/ATf0yoiCfDFrqUildC9abcNIIY33l+9qownhI9RZwoOt7arv
+ ffNgZ3f7OIcYHIcaWtWsAAAA=
+X-Change-ID: 20261129-s2p-c04-4bd8da94154d
+To: Rob Clark <robin.clark@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ freedreno@lists.freedesktop.org, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795937184; l=1680;
+ i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
+ bh=qHCRxk+S+Fi/MMDBn8fpVw8gUIN7KlSmmXCpe3b2Od4=;
+ b=kX05ueCKtflYTz7Js+2PeE3r8ADQiuyGjq2bAFzDU/UNVIlZGyjSyXJpA116iZeQxXehYAMnh
+ yuCo2lVRCo9BumtFRkHqS73TOjUexr+TzPYvxS8a8SCO8QF0aXyl/V3
+X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
+ pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
+X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
+ with auth_id=1625
+X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Reply-To: arina.kharlamova@mbzuai.ac.ae
+Content-Transfer-Encoding: 7bit
 
-In `qaic_wait_bo_ioctl()`, `bo->sliced` and `bo->dbc->id` are read
-without holding `bo->lock`.
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-Concurrently, `qaic_detach_slice_bo_ioctl()` calls `detach_slice_bo()`,
-which invokes `qaic_unprepare_bo()` (setting `bo->dbc = NULL`) before
-`qaic_init_bo(bo, true)` clears `bo->sliced = false`. A thread in
-`qaic_wait_bo_ioctl()` can observe `bo->sliced == true` and then
-dereference `bo->dbc->id` after `bo->dbc` has been cleared to `NULL`,
-triggering a NULL pointer dereference.
+detect_reg() jumps to the out label when pm_runtime_resume_and_get()
+fails and then calls pm_runtime_put(). The failed call did not take a
+usage count, so this drops a reference owned by someone else, or warns
+about an underflow.
 
-Look up the GEM object and validate `bo->sliced` and `bo->dbc->id` under
-`bo->lock` before acquiring `dbc->ch_lock` (preserving lock ordering
-with `qaic_attach_slice_bo_ioctl()` and `qaic_detach_slice_bo_ioctl()`),
-then release `bo->lock` before sleeping in
-`wait_for_completion_interruptible_timeout()`.
+Only read the status register and drop the reference when the resume
+succeeded.
 
-Found by manual code inspection.
-
-Signed-off-by: Bilal Hashim <AeeSec@126.com>
+Fixes: 81aa83419706 ("drm/msm/hdmi: switch to pm_runtime_resume_and_get()")
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
---- a/drivers/accel/qaic/qaic_data.c	2026-11-29 14:54:02.057387256 +0800
-+++ b/drivers/accel/qaic/qaic_data.c	2026-11-29 14:54:02.347387185 +0800
-@@ -1754,6 +1754,23 @@ int qaic_wait_bo_ioctl(struct drm_device
- 		goto unlock_dev_srcu;
- 	}
+Found by checks derived from the spec2patch kernel API specifications,
+with the help of an AI coding assistant (Claude); I reviewed the
+analysis and the fix.
+---
+ drivers/gpu/drm/msm/hdmi/hdmi_hpd.c | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_hpd.c b/drivers/gpu/drm/msm/hdmi/hdmi_hpd.c
+index 2cccd9062584..03e33ece890a 100644
+--- a/drivers/gpu/drm/msm/hdmi/hdmi_hpd.c
++++ b/drivers/gpu/drm/msm/hdmi/hdmi_hpd.c
+@@ -157,13 +157,10 @@ static enum drm_connector_status detect_reg(struct hdmi *hdmi)
+ 	int ret;
  
-+	obj = drm_gem_object_lookup(file_priv, args->handle);
-+	if (!obj) {
-+		ret = -ENOENT;
-+		goto unlock_dev_srcu;
+ 	ret = pm_runtime_resume_and_get(&hdmi->pdev->dev);
+-	if (ret)
+-		goto out;
+-
+-	hpd_int_status = hdmi_read(hdmi, REG_HDMI_HPD_INT_STATUS);
+-
+-out:
+-	pm_runtime_put(&hdmi->pdev->dev);
++	if (!ret) {
++		hpd_int_status = hdmi_read(hdmi, REG_HDMI_HPD_INT_STATUS);
++		pm_runtime_put(&hdmi->pdev->dev);
 +	}
-+
-+	bo = to_qaic_bo(obj);
-+	ret = mutex_lock_interruptible(&bo->lock);
-+	if (ret)
-+		goto put_obj;
-+	if (!bo->sliced || bo->dbc->id != args->dbc_id) {
-+		mutex_unlock(&bo->lock);
-+		ret = -EINVAL;
-+		goto put_obj;
-+	}
-+	mutex_unlock(&bo->lock);
-+
- 	dbc = &qdev->dbc[args->dbc_id];
  
- 	rcu_id = srcu_read_lock(&dbc->ch_lock);
-@@ -1767,30 +1784,12 @@ int qaic_wait_bo_ioctl(struct drm_device
- 		goto unlock_ch_srcu;
- 	}
- 
--	obj = drm_gem_object_lookup(file_priv, args->handle);
--	if (!obj) {
--		ret = -ENOENT;
--		goto unlock_ch_srcu;
--	}
--
--	bo = to_qaic_bo(obj);
--
--	if (!bo->sliced) {
--		ret = -EINVAL;
--		goto put_obj;
--	}
--
--	if (bo->dbc->id != dbc->id) {
--		ret = -EINVAL;
--		goto put_obj;
--	}
--
- 	timeout = args->timeout ? args->timeout : wait_exec_default_timeout_ms;
- 	timeout = msecs_to_jiffies(timeout);
- 	ret = wait_for_completion_interruptible_timeout(&bo->xfer_done, timeout);
- 	if (!ret) {
- 		ret = -ETIMEDOUT;
--		goto put_obj;
-+		goto unlock_ch_srcu;
- 	}
- 	if (ret > 0)
- 		ret = 0;
-@@ -1801,10 +1800,10 @@ int qaic_wait_bo_ioctl(struct drm_device
- 	if (dbc->id == qdev->ssr_dbc)
- 		ret = -EPIPE;
- 
--put_obj:
--	drm_gem_object_put(obj);
- unlock_ch_srcu:
- 	srcu_read_unlock(&dbc->ch_lock, rcu_id);
-+put_obj:
-+	drm_gem_object_put(obj);
- unlock_dev_srcu:
- 	srcu_read_unlock(&qdev->dev_lock, qdev_rcu_id);
- unlock_usr_srcu:
+ 	return (hpd_int_status & HDMI_HPD_INT_STATUS_CABLE_DETECTED) ?
+ 			connector_status_connected : connector_status_disconnected;
+
+---
+base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
+change-id: 20261129-s2p-c04-4bd8da94154d
+
+Best regards,
+--  
+Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+
 
