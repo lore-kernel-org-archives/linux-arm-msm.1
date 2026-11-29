@@ -1,108 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795994970;
-	b=sIsPPZXokxg/88CXuxcjHbDf5MjRPr0cHcjZVPjstlS0PEeqQvUrsT/JOa5J9dHXtzTj
-	 JNaCdnaiSh0UVrUguKPQqlNQ9Z+ew0XoDA9Bbmnq2raiBAEcwTBDIBS20iBc4VbBw34Om
-	 AlulAs4iT6H7jYZWif6+cQbttI6WOwZp2FN12pmENXnxaXrWJ1irKSXwUuv5sJx67B4bD
-	 tJv1PvpkCxCm+57HEh8+xHZTTMNDcYLvzaVQSqk07azNsB6VCbtrJmm6ahDQLOnNSWPfD
-	 LLL0hnWXjm5T39a791EzKZnvYENL6p7/fxTo46SUtRNpDb7+m8hFJrCDoB3+A+QHcbw==
+	t=1795996591;
+	b=bfHHD2T4lntxW1xTkoMmg+dVvugfZP4Pv6fxdkyMDj6dbdeMzUO1gQLjl3/WGJ+CHF/l
+	 4PmNqFNe6nUzrK+1BvW36ItaK7M8Fuxvy401A7MzBVCP/CynbajsGcBXcsio8I7sBNBjM
+	 Y7QBcgAU2dJTjITsJdK57QzmWybUNoI1p13+v+VIpdOjXpmo9TV4W8LEn3E6Z7xkyVVwB
+	 KQxhW527/8cL+CjXFQWEwfMhXwk+HnQqyh30pWre74W1socc9knc8Hf3K25opGWIyIX3v
+	 fAcCTIafBmCPw2Mq9H1m1mDR7Wz5X8dJF/qOVxyVuIQQWLYEt4REsGyxWsPHNfexJBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795994970;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795996591;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=uWMReJPIf8tIJDz/PE7xfup2xAEw3Era+N6kQ2Rpu6c=;
-	b=MVxdc/7F1TOKjTJonn8D4o3wwud7hwGIKqhoUQQoGe8vjwuKliiJNDFY5Z3ykS1gWbl0
-	 yY1LYS/zs9d/Ro1WK2Vf7rmpb6iHXgpGSIeQx9QpI07kn3CDQc3quXiUp/PtpP2/wj6U5
-	 LUY/GP9FqMBb8vIuG46T3SNy3QU76ljucIe7Np+MHddh1+KMgqLRNbwQOq1JyMyAXeLZv
-	 KVVBFncIuYh4NpNQX3ib4IkHPVdzfe9dyBJNCWlUYICuOe1XnDKHmvxFiTj+uLZGY7492
-	 Mf8QCDHITF5drDM6MWljlw6br6LqBIznh8TtfKO7LMOB6v4AKn+GsQD69+cVN2U3Q3w==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=QBIE175A/RDFGP0Yr3VVsfhZOS1Fs9ztV7cW3J1TM+o=;
+	b=Y12VkDHb0loB+zM2hRcTVcJIhA1m3Va7+ZXmytt0quSzD6N6tr5rdowpTVDLv11Xy/O3
+	 EqGNWDgvAvek8+ZooiOVvQXKJf4KuhP/1M8iTBYohS9a2PM6G2LhnO86ARUltMFh1/ZZe
+	 xwjx09B/qMFEMhQ4JSSj/OAZ6g68R1RWQvdh5eJASUfExh+5dVtwNOvp7p0IbSRnpsAiU
+	 nMaM/X6uXZL/RaYMNTwxxg44aRGE6KtKlqVtXtmqXyQIUU57TLTZ+cZmesih9dQB2rOYu
+	 Lzef9N8A9NFW+k2X+h+pg0yD+MKSHaAZeRmS2MnM9f/6FgcpSh/ApjZjibfDyVAZ0oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k8mH4Ijf;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=WTtcm97o;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BA39606A31C
-	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 23:29:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BA39606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 966B3606A327
+	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 23:56:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 966B3606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k8mH4Ijf
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so1274811c88.1
-        for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 15:29:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=WTtcm97o
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c4d2b741ed9so1577650866b.2
+        for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 15:56:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795994969; x=1796599769; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=uWMReJPIf8tIJDz/PE7xfup2xAEw3Era+N6kQ2Rpu6c=;
-        b=k8mH4Ijf8wOze955Zn8HZBUw9k4EDa1xy/k1Bka2W9dBgn3+eKFM4/qWgoDfcMHGcp
-         4Fcjkoo9iNTE1zpcYECJC9T7LX7v4zuFXBUv1OEBjCZBqlGt/re3AkJUA8xdv5VA6qrd
-         hFsRNN3PlUp8cGvz8FZLrYmV9lNRQi7mILeok/M0nl7Rz8X4/nPasRng62UMn60D8fWC
-         uYq0o6cWnSEsm9nPNqIxovp9n/Nt3y5aeh0DKN5/hCqbTep0SdgSk+a7ljJ/wjrG3CR0
-         O4VT8kr44A/OOLK64Cci5myxgL2ukhLBsE4ASMM8JjmDGoTO0/ibr1I7G/kUG8LE2403
-         NGmw==
+        d=bairaktaris.de; s=google; t=1795996589; x=1796601389; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QBIE175A/RDFGP0Yr3VVsfhZOS1Fs9ztV7cW3J1TM+o=;
+        b=WTtcm97otgyjhuOPOY6n4jONAC3R2Gp4RvRVtcX3bQK8XlBgifeAY4gCyObz2zWkz8
+         XQxQQuuGSeUTEVzaTs7d3gBSI7MQGsbLtHETcfBGUmQjxuXUbgfRN3WusyZjvnDc3KSf
+         huSzFuOMdqGgpszYZxpt6x5U9BOsisW6ncnpyBDJzXXI2LsNyT3Fx2o8G4KeORsT6HIL
+         Wn3Fw8zpdMNRlAsO85xdEEYQg5SX44RrLAf7jDARYFz8XFvqHQQXFWGxsn+AOIJM4LO3
+         6pYowa3cBrrL4Ebo3dSchROZWJSq3uVvz55bQ9oSL9NxZMz33+PdURi+vPN62BYYhb4B
+         l91Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795994969; x=1796599769;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uWMReJPIf8tIJDz/PE7xfup2xAEw3Era+N6kQ2Rpu6c=;
-        b=Pji2WyK44lADo3axAwaAg86OBSxofD6xU1S9lQANbe5RkWuat5JR58Cu0Yub0GjP+7
-         3LXbyHFpto7Qpll96uDZiTmoVac89X04PoE5WL5QfGai7YY5h1zV/kz+tRnnAVOrxcql
-         o2FyQpcemPSMFxx4SscV2/0zRZF94yEemgpeShH609k1siH3z3nG68i52VqcDSOxMq+N
-         pr49txGBOi0pPFL4G7jeGnGYk6SkQl6Tp/SyUt3FST+JMZWrC91nw4MkmYTUWuSyMGyI
-         U3m2LXmvVNQxD8ZF8N9WJuIbf3HzYL88vV3o8y+lWyRusTPt5u5ZWFRZIXd5jO6qdiQr
-         OS7A==
-X-Forwarded-Encrypted: i=1; AL+hErGwVzqeilct2amKOUam90muy+xBBIt9PMjalFfaA+xa+Qn6lKRzr0Fk8nC1Q1hC66SwkMsPPz5HHDH980bv@vger.kernel.org
-X-Gm-Message-State: APuU4Z+MUgpz6VdF2acJ3KtBDuYBKEuSfF5eA8imWzlr3JVhou/O83MC
-	47ymTQ5rqV2ncbYfD9UE3SiWAX71CzjeJa+6K3iaUSat+Fa5C738Isjq
-X-Gm-Gg: AZFdTZc8qTJ5cboyS5Gx3tf5QaiQ1DHIfEO+Buevx0vXnYb8zDgQ3iIPsZIAWHoXcaw
-	jLaP442VsWIWAh3qXyHWuSCR5kqtxsfY9/D7yKot2KMfcHfVTHNzE7wLyKPAbEZI7g+JFjLu9jD
-	7tmcRjDxwODrt9nVoqmSkbsoq+hlV5pqt8lBs4ZtyfL8cYERtLxbxK1bGPv3unmJLxOQ1Sojl1P
-	JmJWHoVJbV5YEC3RnX6g4XD5fb2hJjmZ+XEFuOlV55TEniJ5Xv77VDFoJAtny5pgBcSECTjCR85
-	cDZenZa3nOlVADOZCEVBNXuw9S4Obtv1pgzJDDIGKlJ+eo9GeXIJPX7XpLaDIr7vf+8s3GtoNfY
-	QpODVsxGArp6paTqDxMv/jT5IG4gloIfjRlocYe+54b71WU6TBW3q0/6t6ObQ6vLfCd27/zc7nN
-	JFpCzMFghBMwoCiVG3zdZZdfvf+5DuQmWgcUmpKYx+hv5FvOZOU5GMxJtU2okQsMzSL/IlrPk4B
-	udvwJuC0+MY8vd+N5wO6npd3Ity88GO0dXAvz0F4d8vLUANam/p08S06YFoVWKfTXMSKOkRB+af
-	k5EII9ZJ6WtfJc4id3NlcPsyOdNa4FIIVpfInw==
-X-Received: by 2002:a05:7300:6da7:b0:36c:3b8a:8090 with SMTP id 5a478bee46e88-3856c9a302amr18470097eec.2.1795994968937;
-        Sun, 29 Nov 2026 15:29:28 -0800 (PST)
-Received: from DESKTOP-NM9EKIA ([2001:e60:8508:45d6:1d71:59c3:f3cb:3c30])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567abb870sm78607937eec.25.2026.11.29.15.29.25
+        d=1e100.net; s=20260707; t=1795996589; x=1796601389;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QBIE175A/RDFGP0Yr3VVsfhZOS1Fs9ztV7cW3J1TM+o=;
+        b=fiL26TU2Cw3xOTHtQZukYGidIynnWJ/NZsgZSTHJmj11D6zd+3ONWx6dVO9urWiQAC
+         7Ce105M66+6+LkvIe5Bx7BFH0TJwfe3cviMyIu7eo5IlMrNSmhTb9Np1O/gbmeEdcNUt
+         ga21dxkLyGlYlgo9Rj+Q8vw7cB5ak7UURL3aaJNUGIfZRUU1nFMfPp6EjlB4ucgGup2/
+         BbWe21mof8fCwoVsGme9NJWwirsTPSPK2UQT/W1AO5sBJwQoYqwtmrR1i87XlHbl1hTz
+         TcguJkvj5o++Rme3+rOP3iiwGtt0f4rgJo893EaF5F/DfQGvhIE2q3cHumclNJpI8x9/
+         zuzg==
+X-Forwarded-Encrypted: i=1; AL+hErF95FRiuyToe9x8TtcWEKI8l4kIDwRFEneSD5ASDinji5aEOJk06HejhC3jjZQ7LUqcYJb6CIjDtvK3gvZP@vger.kernel.org
+X-Gm-Message-State: APuU4Z+c6pYcRJ0I+x7BHbJ5GC8Hvs9zd93MEod4bQWq4U2ubGx1kckg
+	qk+oZ75TZVwtxNs338/KQkySxbKzVjN5rARVduWoc2F+d7zIxaj9ROV8H2H4fUly+g==
+X-Gm-Gg: AZFdTZcXivMysp5txRWpj6rusMqBTVf1QjKUxpes4mWt6qi0hRNvcuit0uXiLK+yjxA
+	C9M3d8Sd5CyBbHqPm+ya4njozKy18+RMHzVwbnVVfMH8VfiTnqljncseWO2twNtcHdWOGxNta93
+	iM32ZFU98DNeBxBorw5UECoSzLr8AsxlN6LbinfhCatCHrzejufDXkn2blqogpL5+83Ax1nXQVU
+	xMrV0nDrgfF+mZ9hBtvPUyIwl7LgKWlhcSrPP1bYGrzGnewg7VALyyiGMywBi7SxuJE2ytypgOB
+	oDqC0glZkJCPyYNz4ZZTKwU1owlXPUt4CMN1IU8C/+XGYgTpykOEwCXSJlgCF2/ltQ9mDX7Ga/+
+	bAZrhsDLyLOGWlDjTEfqHCYPNXB1UE1H4lmY1uG38KGm8L/HnnUQtCY8iZ+MMGQRiaHdogHgf73
+	UgYCGy5d3u7mM+vgIvKK1SKJhRNwpE+RywpERRmBLR3fBXXlOAyn2Qo4h4oxp9kCNwzfABMq6B0
+	bAWL/nEgOAj2oG4XSDDEwRlHFKZCKz2LYhemNZR1oatB+imhhfy7rn/bK8jRhcs3wZjIbK0p35g
+	um5BX+l74XmNaBoQrRkMVmr3GcKI4KUk1NkF8DZd/flkNCv40aDIAyVhWq3axHkzQLU5VHQcW19
+	cB2cgNgU8ZodapFzBbQNDFeGUOOVPoD8t2b0W3bqqsEaAakh4/NlnrZTn00yRsjz69paq6+jKx2
+	PkH8OeL3TPeQ/Lh75jZukatfHAre5RN9yxSpeKL8hLcgjXvHQD6ALplAV7h6Fgoqe0xoU+lnMMD
+	TdvVfc1Fc+v5x/QbMdPmOs/3XOtGFgnTT5no4rMwMYrAWcgoLxlmMODYD6ydsX6B8VDsS78i0Si
+	X8G/L2syv/p1
+X-Received: by 2002:a17:906:d553:b0:c48:9228:bdcb with SMTP id a640c23a62f3a-c513a3ab1b7mr2392607466b.3.1795996588949;
+        Sun, 29 Nov 2026 15:56:28 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([217.26.234.239])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513a8678cdsm1076983966b.0.2026.11.29.15.56.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 15:29:28 -0800 (PST)
-From: Joonhoe Kim <26rote@gmail.com>
-To: Yongxing Mou <yongxing.mou@oss.qualcomm.com>
-Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Andrzej Hajda <andrzej.hajda@intel.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Robert Foss <rfoss@kernel.org>,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	dri-devel@lists.freedesktop.org,
+        Sun, 29 Nov 2026 15:56:27 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>,
+	George Moussalem <george.moussalem@outlook.com>,
 	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] drm/bridge: aux-hpd-bridge: replay last HPD status on hpd_enable
-Date: Mon, 30 Nov 2026 08:29:30 +0900
-Message-ID: <20261129232930.353-1-26rote@gmail.com>
-X-Mailer: git-send-email 2.55.0.windows.5
-In-Reply-To: <20261107021216.952-1-26rote@gmail.com>
-References: <20260803-drm-usbdp-preboot-v1-1-2539b362be00@oss.qualcomm.com> <20261107021216.952-1-26rote@gmail.com>
+Subject: [PATCH RFT] clk: qcom: gcc-ipq5018: assert SYS, RX and TX with the UNIPHY soft reset
+Date: Mon, 30 Nov 2026 00:56:26 +0100
+Message-ID: <20261129235626.184587-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -112,33 +106,56 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Sat, Nov 07, 2026 at 11:12:16AM +0900, Joonhoe Kim wrote:
-> On the two Sashiko points: I tested a variant that replays the status
-> from .hpd_enable directly instead of from a work item.
+From: George Moussalem <george.moussalem@outlook.com>
 
-Please disregard that variant. On resume, msm re-enables HPD from its PM
-complete callback, so a direct replay runs the DP driver's HPD handling
-there, before tasks are thawed. After a DP unplug during s2idle that
-pmic_glink_altmode did not report (fix sent in [1]), the replayed
-"connected" status made the DP driver read the DPCD of the missing sink
-over AUX, which held up resume for 33 s on the Lenovo Y700 Gen 5. That
-is longer than its 30 s hardware watchdog, which reset the system in
-one run. Even with [1], the resume right after the unplug still replays
-"connected", because the altmode notification arrives only after tasks
-are thawed; that resume took 3.5 s.
+GCC_UNIPHY_SOFT_RESET is mapped to bit 0 of 0x56104, which is the bit
+of GCC_UNIPHY_AHB_ARES. A consumer that asserts the soft reset of the
+UNIPHY therefore resets its AHB interface and leaves the SYS, RX and TX
+resets alone.
 
-With your work item the replay runs in a kworker, so it should not hold
-up resume, although I have not tested that. If the system suspends
-again while the work is still retrying AUX, cancel_work_sync() in
-.hpd_disable waits for it from the PM prepare callback. The lock from my
-earlier mail still applies there: holding it in the work function
-around reading the status and notifying closes the stale-status race.
-The work also still needs to be cancelled on unbind.
+The soft reset is the combination of SYS (bit 1), RX (bit 4) and TX
+(bit 5), the same bits that GCC_UNIPHY1_SOFT_RESET uses on IPQ8074 and
+IPQ6018 for the UNIPHY at this register offset. Set that bitmask.
 
-[1] https://lore.kernel.org/all/20261129232915.468-1-26rote@gmail.com/
+Fixes: e3fdbef1bab8 ("clk: qcom: Add Global Clock controller (GCC) driver for IPQ5018")
+Signed-off-by: George Moussalem <george.moussalem@outlook.com>
+[julius: reworded the commit message, used GENMASK() as gcc-ipq8074 does]
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
 
-Thanks,
-Joonhoe Kim
+Notes:
+    RFT: a run on an IPQ5018 board whose UNIPHY consumer asserts
+    GCC_UNIPHY_SOFT_RESET is welcome. OpenWrt's qualcommax target carries
+    this change as a local patch (from George), and its IPQ5018 UNIPHY PCS
+    node references this reset; I came across it while moving that target
+    to 7.4.
+    
+    qcom_reset_set_assert() uses .bitmask when it is set and BIT(.bit)
+    otherwise, so the entry as it is today toggles bit 0 only, the same bit
+    as GCC_UNIPHY_AHB_ARES two lines above.
+    
+    I used Claude (Anthropic) to help write these patches.
+
+ drivers/clk/qcom/gcc-ipq5018.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/clk/qcom/gcc-ipq5018.c b/drivers/clk/qcom/gcc-ipq5018.c
+index 37ccdc44a8..d081c4d8b4 100644
+--- a/drivers/clk/qcom/gcc-ipq5018.c
++++ b/drivers/clk/qcom/gcc-ipq5018.c
+@@ -3653,7 +3653,7 @@ static const struct qcom_reset_map gcc_ipq5018_resets[] = {
+ 	[GCC_UNIPHY_SYS_ARES] = { 0x56104, 1 },
+ 	[GCC_UNIPHY_RX_ARES] = { 0x56104, 4 },
+ 	[GCC_UNIPHY_TX_ARES] = { 0x56104, 5 },
+-	[GCC_UNIPHY_SOFT_RESET] = {0x56104, 0 },
++	[GCC_UNIPHY_SOFT_RESET] = { .reg = 0x56104, .bitmask = GENMASK(5, 4) | BIT(1) },
+ 	[GCC_USB0_BCR] = { 0x3e070, 0 },
+ 	[GCC_USB0_PHY_BCR] = { 0x3e034, 0 },
+ 	[GCC_WCSS_BCR] = { 0x18000, 0 },
+
+base-commit: ef922b721a5e99348fc1f5801fdeb427ee14ee9f
+-- 
+2.53.0
+
