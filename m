@@ -1,103 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795949997;
-	b=gPZ0L5BJ4s+4woGCOen6Qp4RdJvnVHKG9VJFFlKv5FpqMSp+o88I6sF5SGWdnaHaNfaP
-	 3viIh9znFJSOSRI6iQH4GWrKwOaMpC4vaPA0Rl88LKn/6xsjoGaJUQlhsQIdjLl6DYcoT
-	 d5Tv349BOlTNHLFubDfBRRmcsdzmTybjBQfgF/El1JH5LUi+jpRM8AuRnVED6sSkE09Ne
-	 fks9AsFJNMsFhc5JBpOJIcLLpNnGFzDGb9ORkdxdouKIECT+qw4wf2jImwocnWAfGu5g/
-	 H+HV7mpYz4aimHXtXNlU4RoTldLXC/VE5bZMR5v1V0fa9lT5CQYkfXFryM8gLlQy82Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795949997;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795951455;
+	b=XFdcDPnmqwnu/L6hJYs7vHWGzx1F9p7f16PBdrJFt+fLUqT/BDUt2rAfCeQEToPCTU3h
+	 w3O11ioG0x61JmPaC2pWJKCIe+KPXkzmYGP/xtKMOjiK1yBiqy8r/Tf7UeFUmCyq61bOD
+	 1u/96FsGd1W2EM2k+ETOnuzEYyov/nkFya96XRbSKjH9tQyNxkUd3QuZ+oCr79UV1reOB
+	 9plWpJb9yCcWBzCr/3/FTLWQyAz7wdDIW8Jl5QYsNtPxEFU+Gl+pgov1IWC5wb4jFyxov
+	 N1CC3US9c3A0JM0yOjECbJJIY45ftao9C16Vc9d/1cPIqa8wUcwRELtfY1S+Tja3vxQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795951455;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Content-Type:Content-Transfer-Encoding;
-	bh=7DaiQJ8pXs3nuNyyOrva82NfWbLNrtYqJDZF0h2sn7c=;
-	b=bc7yKZWeDuf4JdKLYOSRtH+jX6UKgoqiw1dtgN7mgUZDj9K2UpL+CW4TWJ9t0z87x0Ni
-	 iKU6qQ2ULvwe9j1/zFAKWs1cWtnAYQfonGIQ2vE2IxUk2l8BXgq69XR0MBNV48cNHhyAf
-	 4XKFSkv47C82eafHow47wXR24o7e3qwSuDsRJdzEJkXgYQc7HdNOGLBBr0BZWTgq+q+or
-	 Ebj23LIYjjD7cZIdF47IeSn5nJVMDHkxa9Pe9E6uZBmVxZnhNbwTjrJa/jpBf2VxTjpGX
-	 8IVk/8qmPJ3RNSoaJmDpshzZ6F8vNop6rh7/3eGpYgwP2Q9xKeN7HpP5J5PdRZr5lUg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=J9E5sBti+zDo39yn2Js7ISohtwXpuu0PQJPv3wlMj8Q=;
+	b=4uWOUYe4bxO2I+/n+h2QDI+rNsZFjBuRW+eLGkC/BEK3dy8yfV+fG6Pdq2GDkEXwRmNx
+	 yo1UViunEmtkhMq+BzXvIByUt3C0PCoV/RoWk1O+ibRp9l5qfzUp9Wr752hyQKNNXOcxT
+	 UdmBVNv/WtFv3cmxqAwQmEoaLWAIQ5khAd5aEVm9A1gIIhAvjnjPQHRo/Pt0GsvMOQNZk
+	 HUbs+ntldEwMmWO3whq5d57CxLQYUz+kbFi1a3tb36msXfxMWh8M+abbA6LqbHq6WRMi5
+	 5isdrGmlvaFD0LxrlZNpKL7hlCBd778pNQNLwJRMNB7LS1Cnw25/wyN1ItJZTs+fmAg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ME73REH+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.171
-Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=is6hZg8h;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29541606A329
-	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 10:59:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29541606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 824CA606A325
+	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 11:24:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 824CA606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ME73REH+
-Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3ae5ab4fcdcso68652641fa.3
-        for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 02:59:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795949995; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hGVX0OLxonSnq4ZrI8uYSWxaGpryOiyZJNnbJTQwL3kbL92LrTOaWgkdqZDUio+IEm
-         fhvQE83Xc+05ucue/NoDgbQXeMFsgy21QIo4b2Ri8fjtKyGnUI40HJFxk8NMEJgfhEQr
-         e9vp8qwKBZ4KJe0+zAIue1mSOVsF4ZYZCrBci92q4x5RMidiB3aRvSRatNcStVaBZHHi
-         7yIh6E1t2btEvbSqi58B1u0szsi+CpbJoJvQFJSE7KQDNXzUO7zg63m/ZyG107eSrCQy
-         CJMUtC7GZfhji9aEL18951jD1zqcbI4izcYcVqQoLpgEfY+ZzDiUzUSbgZUvXzLeAUc2
-         Ratg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:to:subject:message-id:date:from
-         :mime-version:references:in-reply-to:dkim-signature;
-        bh=7DaiQJ8pXs3nuNyyOrva82NfWbLNrtYqJDZF0h2sn7c=;
-        fh=aJQe19hBxwurQuh/99CXLPzxjN1NGYDwTuiYGlu3/qQ=;
-        b=MakjTmnYUuedB8j8fAvHKkRwkujsBXD+q9QDWyyOFnWJ9e7HrU5mz0zpp37M3okvlG
-         hU+ZMDGEqc8SkqFA1Urj6xZ1L8MBr8FBrvl/OjOIiorWKa73PrFa7CJwLulAj6dLw+Hd
-         bJor3GaxvV1mvfoDFDs1Nt7P1gXx1ZCVDO98X0ITYT8gCVJrx2lokXKiquieIo3mMZ/g
-         AG7C9cDbxBUldWmPMaeanWyBSWN3ol3kW0iScHMjbNhxrTMPBizkEsnTV2vGZeUevp32
-         3+GdmhGDR65IoMNpc0OesRmuHeMo0iELpNTK3VM3JvZs9Iy8DiK0Qa86H8jYHedP9p3D
-         wRmg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=is6hZg8h
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso38968385e9.1
+        for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 03:24:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795949995; x=1796554795; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:mime-version:references:in-reply-to:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7DaiQJ8pXs3nuNyyOrva82NfWbLNrtYqJDZF0h2sn7c=;
-        b=ME73REH+EF/cKzC3uvMRRnJfPvRRl79Qxslq/A9dLgMBNr/ZaSTgnndy9ScE2kdbSX
-         oY+QQM4bi/SQMbhc/+8TdlBQ/3etP9A0kh8WXD3PiS5wWAl8HKrP1P3mMMX2gDmNsM6g
-         NttjhLVJJL8lKF1mkvpOalsrZHPzudmDSVxBBHOZ2M1rwBK1kTryGjLM3jpn6cecbysH
-         zdn8qnYy0RqYsgl1Oele2uyBAH6yDFSJVD2Fq7wzqD+M096bu9Dbiio1mZFv9CpwCGr3
-         cv4yViN1o9RZRx4ofwRMHDHfNoI/D+PvLnnDlB506Fi/O32nBnqpV09l6I9kqgk7wVU0
-         SkJw==
+        d=gmail.com; s=20260707; t=1795951453; x=1796556253; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=J9E5sBti+zDo39yn2Js7ISohtwXpuu0PQJPv3wlMj8Q=;
+        b=is6hZg8hBTncs4y0IHWpJxjvw9qsxrbuiFg5tUjb7f5rhPRAOrUeiyCmtF5nb02jtL
+         4AIL/jk4X6ERcwKh2gfMWOyeceZipWJv3bksIGBuKkq6gok4Uw0U31w+Dpp/T7k8KSDL
+         DbRsUayqm7Dl+Azpw5m0thtpQc5Np+vui7qoeJT+DnVV49amodlLd/FsPVL+JQfVsnFl
+         ZTiMyL8RXO1q0anE6XsJwuy94l5upnWHI1uni8sLO+zSxFRIh1T7FKjKLPwYLgWj98rZ
+         /dJUVxUMW5uundOy97W1328MZLGTum67sXWu/79KzOOGUQ3ZQw7uSPFO/LBzOn7oq8WI
+         pSEg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795949995; x=1796554795;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:mime-version:references:in-reply-to:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7DaiQJ8pXs3nuNyyOrva82NfWbLNrtYqJDZF0h2sn7c=;
-        b=tY8Ij7iRgaCYLu/CXnILGAml4mD8++piwiP/jwI86FldQFWtV6bY4OyyA22vQywyZq
-         MHcAdOIAJxYN5Mi86iRflv/jmo753MfrS3oT96pvdinb9hUQlwZGTTSJJ80XJf3AUVXO
-         uPstjvnDBA5vLVI/VqYQ/Mj5Y7ggUzK8N54gJGUgzFJuswqM8TgSjKRebnb320X5Dbnx
-         elvdU0ib1mx+fvhK5QI3NhBBYICbOGaqyNi2VMqRJGs8smBJl++aMU3r1q0v1NHE2Fob
-         jkparxlbc6Fh53+hK2Q+fz9wRE0xqLYQWjWoYBzE8axRdI8F94IFsb+H07UPYVvoIGCn
-         rMKA==
-X-Forwarded-Encrypted: i=1; AL+hErGIU5udCUWs2Yk/75buOvOCrHGK7UxPcghgAKuz/J1EbvtEN3R4WfmJ90Yv6bjSJ2k6u6FfbsyOEk2pEddZ@vger.kernel.org
-X-Gm-Message-State: APuU4Z8lqRyqL6SLLsUlwxjVQ4/EqSEEMgfBH+8W6xxq+nPuAX4TTlKA
-	77ucDwTfmH7dphdatqsvPScDV7JEfYVIAQfIRjuKeUI/qCfqtai2idLIBUpGlshzHII9RoxJqLw
-	Sp8XCKqipPZyftcN+Buw7pDM8ssPqhbo=
-X-Gm-Gg: AZFdTZc2I4sjv46EtbGJiM4OM8t/dWnDoGgPKXjvRzvGV1UpOeeNc1Z59f9q14W9f/s
-	/ex3p+dfc1VnN2T6NChpa0OKBE8FJOXz53tLxjKV+AuqepW0NQTCmdBGiQLzLAS10Mo8nNY2VJs
-	8NikQ1tlISMMetDMg6pRiJiDZe7xk6eEgqLLvDCTxK/DeZDgchwJlk+CzRwOsu4Vb/Cx7nUlQYe
-	WPd3hNSwasDhOSemOya0VuxM7q7V2vaIptkYeHsj78I9YUkfAmpQXRvGJeP6pe3PyPMz+XfawJu
-	mRkcek4xVzpiEf/wGql3A2Rg8t3snSQ/3yOAmt0j8mqZnFuZLM39nz76WeetKnPY8IZk6yM4jEj
-	b3J7C6Fs0WHXoS73ZKxG9GQgoR0fQHQh6AK4=
-X-Received: by 2002:a05:6512:31c3:b0:5c1:465b:ebe3 with SMTP id
- 2adb3069b0e04-5c1bc7be4b6mr9631224e87.13.1795949995044; Sun, 29 Nov 2026
- 02:59:55 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Sun, 29 Nov 2026 10:59:54 +0000
-In-Reply-To: <179591300298.3135.15100657932490371907@kernel.org>
-References: <20261125-qcom-ipa-sc8180x-v1-2-48a889acbe6b@gmail.com> <179591300298.3135.15100657932490371907@kernel.org>
+        d=1e100.net; s=20260707; t=1795951453; x=1796556253;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=J9E5sBti+zDo39yn2Js7ISohtwXpuu0PQJPv3wlMj8Q=;
+        b=LXeqfVyMIPv9XBzIL1G80QBSTRcdT9E4o8MzOhGM/NIr6+uGBC8ke0shhVwVhIzxVE
+         OhM/e8L/P9wNVNKY7Df8LDjKSmVoOKDhl49jgWTLW5TtFSrRFjQVjoIqu+/uRzO8F95E
+         DbrwaJhmcOtJGC1yw2xexfuOLQQwgnPqU6zYWMNGym3IkjG9TCMnxB94jmiSfD1PJMr0
+         sdMccL1gXhi2HVX3GWQ0eENMz4JstbEoLAI9YFYMr4CN+cicWRA+moYs4wTyE4lBHqOu
+         X4Uddq6e0IxuRtx6rTRTP4X3/rkGT4rxNo4GWo9UyMZ+WQ0nymgNBCtgRHXLkLgONamW
+         tzKw==
+X-Forwarded-Encrypted: i=1; AL+hErFeuJwK/AoI+Tpm17tLNIOu8CXoTggwm4ceuOuMBZIPLuLMQvP7VwVHLiEAvYM+2lQYve4kb8ANCDFkua3V@vger.kernel.org
+X-Gm-Message-State: APuU4Z83gCyySgXTdqcV+23AiqaWaEP8agB3/D5srX+52A3+DSR6uv3z
+	J+XmtrHMFYhF/VDD8odM5R5IuJHmJkFAtNI1Xkxtd7rs/dtfPQgdJrsL
+X-Gm-Gg: AZFdTZdsh7YbMUv0tbEp0S9QwVSf7XaAqdL9jxoD2tU3J8KVwsF+Jt9b+UIS3/8btWx
+	TQU+FnpMcf6INaFbdFawXVFhYwz2tWO78DlQ5vADt1p8N9P6v1YvrwdPFwp1XFmAI2Noj6hxkx7
+	DdiiZiJ5t6KNQzCsp6dcGgojakNsbQ5Q82xp1bn679+kaCfMJ+34CRWt6alo2i5BbR/JNoWiwzS
+	j2HDhydb8YFGbpZ/2s+WvEkuofXamXcwEIXuqliTmqOc77wwFs8Ss9UKx4nn1ujpRGP8+lOqhqs
+	PpSchI4RQ+bCxDWg7CY7CSz98ghyNiAYL6TeVxLKwgJ8sGCebZhw1PkCtTBEjbfeWID9nDY/HV1
+	gZr1KuYeNLqXl0r3sPNR+XgyicnqF+hHMknN6rvGUue5BRPnpVYo18e2AgrnmxMlxc2GkHFTRJ6
+	0A/s8D53ayCvVEptMsV4KRpm1SrkLr26RB6erzFWJQcw97CC+MQAJuKQ3Oq+JftulhL2WNaZLW5
+	0heXMqV2GmpXefMQwwttIBkwCDzf6IfDDRLVQ9rykKDPuYE4wzZ59kL6EY1GzQgaeYrMR0pZm0c
+	Tb9dYz0ekYR6k8AN3SHMZVCUMx2zLYGv5DzrDHGMvJyjg9usJVjx0krT8Jx9ZrwO4xaSoEnKzCh
+	Lemv6jXQ0l8QRpYFf/RJT
+X-Received: by 2002:a05:600d:12:b0:4bb:8143:e182 with SMTP id 5b1f17b1804b1-4bb88800168mr476166955e9.5.1795951452692;
+        Sun, 29 Nov 2026 03:24:12 -0800 (PST)
+Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb905f1489sm570402995e9.0.2026.11.29.03.24.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 03:24:11 -0800 (PST)
+From: Vladimir Bely <vlwwwwww@gmail.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Kavan Smith <kavansmith82@gmail.com>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Vladimir Bely <vlwwwwww@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] drm/msm/dsi: phy_28nm: return exact PLL-achievable VCO rate in determine_rate
+Date: Sun, 29 Nov 2026 14:24:08 +0300
+Message-ID: <20261129112408.533583-1-vlwwwwww@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -107,47 +107,488 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Robert IJtsma <robertijtsma@gmail.com>
-Date: Sun, 29 Nov 2026 10:59:54 +0000
-X-Gm-Features: Aa3M54oG2RKMvsnxEIuRNIWKlz17bZ5cGKx8ClcvlIF9t_Z9wy2WwQJAi41dG_Q
-Message-ID: <CAPcTEm9e9fB+zR7YLMRk9JuAJU5aSzgq36Mpycu0D=Jx_TVBhw@mail.gmail.com>
-Subject: Re: [PATCH net-next 2/3] net: ipa: add IPA v4.1 register definitions
-To: netdev-bot+sashiko@kernel.org, robertijtsma@gmail.com, 
-	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, elder@kernel.org, linux-arm-msm@vger.kernel.org, 
-	netdev@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29, 2026 at 12:43:22AM +0000, netdev-bot+sashiko@kernel.org wro=
-te:
-> - [Medium] The new IPA v4.1 table in drivers/net/ipa/reg/ipa_reg-v4.1.c
->   (line 182) puts IDLE_INDICATION_CFG at 0x00000220.
-> - [Low] In drivers/net/ipa/reg/ipa_reg-v4.1.c, reg_ipa_tx_cfg_fmask
->   (lines 156-157) defines SSPND_PA_NO_START_STATE =3D BIT(18) and=E2=80=
-=A6
+Commit 6cd33b6f4155 ("drm/msm/dsi: round 6G byte clock rate to the
+PLL-achievable value") relies on clk_round_rate(byte_clk) returning the
+rate the DSI PHY PLL actually achieves so later link_clk_set_rate() calls
+from msm_dsi_host_xfer_prepare() become no-ops in the clock framework and
+do not re-lock the live PLL during video scanout.
 
-Note that this review ran against v1, which was already superseded by v2:
-https://lore.kernel.org/r/20261126-qcom-ipa-sc8180x-v2-0-89eba621da95@gmail=
-.com
+However, dsi_pll_28nm_clk_determine_rate() only clamps req->rate to
+[min_pll_rate, max_pll_rate] without quantizing it to the PLL's SDM
+fractional-N grid, while dsi_pll_28nm_clk_set_rate() truncates the
+multiplier via a 1/1000 intermediate step.  For example, on MSM8916 with
+the Samsung AMS452EF01 panel (requested byte clock 57741000 Hz, VCO
+461928000 Hz), clk_round_rate() still returns 57741000 Hz whereas
+recalc_rate() reads back 57739160 Hz (VCO 461913281 Hz).  Every runtime
+DCS command (such as backlight updates) therefore still sees a rate
+mismatch and re-programs the live 28nm PLL, producing visible scanout
+corruption.
 
-1. IDLE_INDICATION_CFG at 0x00000220 is intentional and matches the IPA v4.=
-1
-   hardware. In Qualcomm's downstream ipahal_reg.c, [IPA_HW_v3_5] defines
-   IPA_IDLE_INDICATION_CFG at 0x00000220, which IPA_HW_v4_0 and IPA_HW_v4_1
-   inherit unchanged; the register only moved to 0x00000240 starting in
-   [IPA_HW_v4_2] (matching the historical version >=3D IPA_VERSION_4_2 chec=
-k in
-   upstream ipa_reg.h before the per-version register table split).
+Compute the 16-bit fractional-N divider and resulting VCO rate in a
+shared helper dsi_pll_28nm_calc_vco_rate() used by both determine_rate()
+and set_rate(), matching the exact mult_frac() formula in recalc_rate().
+Quantize downward (largest frac whose truncated mult_frac() does not
+exceed the requested remainder) so the PLL never returns a rate above the
+request, which would otherwise cause clk_byte2_determine_rate() to jump
+from 1:1 bypass to a 1.5x divider or POSTDIV3 to step up and fail
+clk_pixel_determine_rate().
 
-2. The remaining points from the v1 review on patches 2/3 and 3/3 (dropping
-   the v4.2+ SSPND_PA_NO_* fields in reg_ipa_tx_cfg_fmask, matching
-   AP_COMMAND_TX tre_count =3D 256 to event_count, dropping unused modem-ow=
-ned
-   endpoints, using symbolic resource enums and BIT(BCR_*) flags, and
-   cleaning up the header/comments) are already addressed in v2.
+Also propagate the integer-division remainder (rate * div + div - 1)
+through the 28nm byte-clock dividers (analog_postdiv, indirect_path_div2,
+and dsiNpllbyte) so clk_round_rate(byte_clk, ...) is idempotent under
+downward truncation instead of stepping down by one SDM increment on each
+call.
 
-Best regards,
-Robert
+Tested on Samsung Galaxy A3 (SM-A300F, MSM8916, AMS452EF01): byte clock
+settles at 57740991 Hz (VCO 461927929 Hz) with zero drift across
+repeated backlight updates and no scanout corruption.
+
+Fixes: 6cd33b6f4155 ("drm/msm/dsi: round 6G byte clock rate to the PLL-achievable value")
+Cc: stable@vger.kernel.org
+Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
+---
+Changes in v2:
+- Quantize frac downward in dsi_pll_28nm_calc_vco_rate() instead of using
+  DIV_ROUND_CLOSEST_ULL(), and drop CLK_DIVIDER_ROUND_CLOSEST /
+  CLK_MUX_ROUND_CLOSEST so dsiNpllbyte never exceeds the requested rate
+  (preventing clk_byte2_determine_rate() from picking a 1.5x divider and
+  POSTDIV3 from stepping up and failing clk_pixel_determine_rate()).
+- Replace the generic fixed-factor/divider ops on the 28nm byte-clock path
+  (analog_postdiv, indirect_path_div2, dsiNpllbyte) with floor-exact
+  determine_rate() callbacks that pass (rate * div + div - 1) upstream so
+  clk_round_rate() remains idempotent without downward drift.
+
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c | 305 +++++++++++++++++----
+ 1 file changed, 257 insertions(+), 48 deletions(-)
+
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c
+index d00e415b9..61258f76a 100644
+--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c
+@@ -6,6 +6,8 @@
+ #include <dt-bindings/clock/qcom,dsi-phy-28nm.h>
+ #include <linux/clk.h>
+ #include <linux/clk-provider.h>
++#include <linux/limits.h>
++#include <linux/math64.h>
+ 
+ #include "dsi_phy.h"
+ #include "dsi.xml.h"
+@@ -67,8 +69,21 @@ struct pll_28nm_cached_state {
+ 	u8 byte_mux;
+ };
+ 
++struct dsi_pll_28nm_fixed_div {
++	struct clk_hw hw;
++	u32 div;
++};
++
++struct dsi_pll_28nm_postdiv1 {
++	struct clk_hw hw;
++	void __iomem *reg;
++};
++
+ struct dsi_pll_28nm {
+ 	struct clk_hw clk_hw;
++	struct dsi_pll_28nm_postdiv1 postdiv1;
++	struct dsi_pll_28nm_fixed_div indirect_div2;
++	struct dsi_pll_28nm_fixed_div pllbyte;
+ 
+ 	struct msm_dsi_phy *phy;
+ 
+@@ -76,6 +91,8 @@ struct dsi_pll_28nm {
+ };
+ 
+ #define to_pll_28nm(x)	container_of(x, struct dsi_pll_28nm, clk_hw)
++#define to_pll_28nm_fixed_div(x)	container_of(x, struct dsi_pll_28nm_fixed_div, hw)
++#define to_pll_28nm_postdiv1(x)		container_of(x, struct dsi_pll_28nm_postdiv1, hw)
+ 
+ static bool pll_28nm_poll_for_ready(struct dsi_pll_28nm *pll_28nm,
+ 				u32 nb_tries, u32 timeout_us)
+@@ -114,31 +131,98 @@ static void pll_28nm_software_reset(struct dsi_pll_28nm *pll_28nm)
+ /*
+  * Clock Callbacks
+  */
++static unsigned long dsi_pll_28nm_calc_vco_rate(struct dsi_pll_28nm *pll_28nm,
++						unsigned long rate,
++						u32 *div_fb, u32 *frac_n,
++						bool *frac_n_mode)
++{
++	unsigned long min_rate = pll_28nm->phy->cfg->min_pll_rate;
++	unsigned long max_rate = pll_28nm->phy->cfg->max_pll_rate;
++	unsigned long actual;
++	u32 ref_clk, div, rem, frac;
++
++	rate = clamp_t(unsigned long, rate, min_rate, max_rate);
++
++	if (rate % VCO_REF_CLK_RATE == 0) {
++		if (frac_n_mode)
++			*frac_n_mode = false;
++		if (div_fb)
++			*div_fb = rate / VCO_REF_CLK_RATE;
++		if (frac_n)
++			*frac_n = 0;
++		return rate;
++	}
++
++	ref_clk = VCO_REF_CLK_RATE * 2;
++	div = rate / ref_clk;
++	rem = rate % ref_clk;
++	/*
++	 * Largest frac whose truncated mult_frac() does not exceed rem,
++	 * keeping calc_vco_rate() idempotent without rounding above rate.
++	 */
++	frac = div_u64(((u64)(rem + 1) << 16) - 1, ref_clk);
++	if (frac >= BIT(16)) {
++		div++;
++		frac = 0;
++	}
++
++	actual = ref_clk * div + mult_frac((unsigned long)ref_clk, frac, BIT(16));
++	if (actual < min_rate) {
++		frac++;
++		if (frac >= BIT(16)) {
++			div++;
++			frac = 0;
++		}
++		actual = ref_clk * div + mult_frac((unsigned long)ref_clk, frac, BIT(16));
++	}
++
++	if (frac == 0) {
++		if (frac_n_mode)
++			*frac_n_mode = false;
++		if (div_fb)
++			*div_fb = actual / VCO_REF_CLK_RATE;
++		if (frac_n)
++			*frac_n = 0;
++		return actual;
++	}
++
++	if (frac_n_mode)
++		*frac_n_mode = true;
++	if (div_fb)
++		*div_fb = div;
++	if (frac_n)
++		*frac_n = frac;
++	return actual;
++}
++
+ static int dsi_pll_28nm_clk_set_rate(struct clk_hw *hw, unsigned long rate,
+ 		unsigned long parent_rate)
+ {
+ 	struct dsi_pll_28nm *pll_28nm = to_pll_28nm(hw);
+ 	struct device *dev = &pll_28nm->phy->pdev->dev;
+ 	void __iomem *base = pll_28nm->phy->pll_base;
+-	unsigned long div_fbx1000, gen_vco_clk;
+-	u32 refclk_cfg, frac_n_mode, frac_n_value;
++	unsigned long gen_vco_clk;
++	bool frac_n_mode;
++	u32 refclk_cfg, div_fb, frac_n_value;
+ 	u32 sdm_cfg0, sdm_cfg1, sdm_cfg2, sdm_cfg3;
+ 	u32 cal_cfg10, cal_cfg11;
+-	u32 rem;
+ 	int i;
+ 
+ 	VERB("rate=%lu, parent's=%lu", rate, parent_rate);
+ 
++	gen_vco_clk = dsi_pll_28nm_calc_vco_rate(pll_28nm, rate, &div_fb,
++						 &frac_n_value, &frac_n_mode);
++
+ 	/* Force postdiv2 to be div-4 */
+ 	writel(3, base + REG_DSI_28nm_PHY_PLL_POSTDIV2_CFG);
+ 
+ 	/* Configure the Loop filter resistance */
+ 	for (i = 0; i < LPFR_LUT_SIZE; i++)
+-		if (rate <= lpfr_lut[i].vco_rate)
++		if (gen_vco_clk <= lpfr_lut[i].vco_rate)
+ 			break;
+ 	if (i == LPFR_LUT_SIZE) {
+ 		DRM_DEV_ERROR(dev, "unable to get loop filter resistance. vco=%lu\n",
+-				rate);
++				gen_vco_clk);
+ 		return -EINVAL;
+ 	}
+ 	writel(lpfr_lut[i].resistance, base + REG_DSI_28nm_PHY_PLL_LPFR_CFG);
+@@ -147,42 +231,26 @@ static int dsi_pll_28nm_clk_set_rate(struct clk_hw *hw, unsigned long rate,
+ 	writel(0x70, base + REG_DSI_28nm_PHY_PLL_LPFC1_CFG);
+ 	writel(0x15, base + REG_DSI_28nm_PHY_PLL_LPFC2_CFG);
+ 
+-	rem = rate % VCO_REF_CLK_RATE;
+-	if (rem) {
+-		refclk_cfg = DSI_28nm_PHY_PLL_REFCLK_CFG_DBLR;
+-		frac_n_mode = 1;
+-		div_fbx1000 = rate / (VCO_REF_CLK_RATE / 500);
+-		gen_vco_clk = div_fbx1000 * (VCO_REF_CLK_RATE / 500);
+-	} else {
+-		refclk_cfg = 0x0;
+-		frac_n_mode = 0;
+-		div_fbx1000 = rate / (VCO_REF_CLK_RATE / 1000);
+-		gen_vco_clk = div_fbx1000 * (VCO_REF_CLK_RATE / 1000);
+-	}
++	refclk_cfg = frac_n_mode ? DSI_28nm_PHY_PLL_REFCLK_CFG_DBLR : 0x0;
+ 
+ 	DBG("refclk_cfg = %d", refclk_cfg);
+-
+-	rem = div_fbx1000 % 1000;
+-	frac_n_value = (rem << 16) / 1000;
+-
+-	DBG("div_fb = %lu", div_fbx1000);
+-	DBG("frac_n_value = %d", frac_n_value);
+-
++	DBG("div_fb = %u", div_fb);
++	DBG("frac_n_value = %u", frac_n_value);
+ 	DBG("Generated VCO Clock: %lu", gen_vco_clk);
+-	rem = 0;
++
+ 	sdm_cfg1 = readl(base + REG_DSI_28nm_PHY_PLL_SDM_CFG1);
+ 	sdm_cfg1 &= ~DSI_28nm_PHY_PLL_SDM_CFG1_DC_OFFSET__MASK;
+ 	if (frac_n_mode) {
+ 		sdm_cfg0 = 0x0;
+ 		sdm_cfg0 |= DSI_28nm_PHY_PLL_SDM_CFG0_BYP_DIV(0);
+ 		sdm_cfg1 |= DSI_28nm_PHY_PLL_SDM_CFG1_DC_OFFSET(
+-				(u32)(((div_fbx1000 / 1000) & 0x3f) - 1));
++				(div_fb & 0x3f) - 1);
+ 		sdm_cfg3 = frac_n_value >> 8;
+ 		sdm_cfg2 = frac_n_value & 0xff;
+ 	} else {
+ 		sdm_cfg0 = DSI_28nm_PHY_PLL_SDM_CFG0_BYP;
+ 		sdm_cfg0 |= DSI_28nm_PHY_PLL_SDM_CFG0_BYP_DIV(
+-				(u32)(((div_fbx1000 / 1000) & 0x3f) - 1));
++				(div_fb & 0x3f) - 1);
+ 		sdm_cfg1 |= DSI_28nm_PHY_PLL_SDM_CFG1_DC_OFFSET(0);
+ 		sdm_cfg2 = 0;
+ 		sdm_cfg3 = 0;
+@@ -538,9 +606,8 @@ static int dsi_pll_28nm_clk_determine_rate(struct clk_hw *hw,
+ {
+ 	struct dsi_pll_28nm *pll_28nm = to_pll_28nm(hw);
+ 
+-	req->rate = clamp_t(unsigned long, req->rate,
+-			    pll_28nm->phy->cfg->min_pll_rate,
+-			    pll_28nm->phy->cfg->max_pll_rate);
++	req->rate = dsi_pll_28nm_calc_vco_rate(pll_28nm, req->rate,
++					       NULL, NULL, NULL);
+ 
+ 	return 0;
+ }
+@@ -615,6 +682,121 @@ static int dsi_28nm_pll_restore_state(struct msm_dsi_phy *phy)
+ 	return 0;
+ }
+ 
++static unsigned long dsi_pll_28nm_fixed_div_recalc_rate(struct clk_hw *hw,
++							unsigned long parent_rate)
++{
++	struct dsi_pll_28nm_fixed_div *fdiv = to_pll_28nm_fixed_div(hw);
++
++	return parent_rate / fdiv->div;
++}
++
++static int dsi_pll_28nm_fixed_div_determine_rate(struct clk_hw *hw,
++						 struct clk_rate_request *req)
++{
++	struct dsi_pll_28nm_fixed_div *fdiv = to_pll_28nm_fixed_div(hw);
++	struct clk_hw *parent = clk_hw_get_parent(hw);
++	unsigned long parent_req;
++
++	if (!parent)
++		return -EINVAL;
++
++	/* Include remainder so floor(parent / div) stays idempotent */
++	if (req->rate > (ULONG_MAX - (fdiv->div - 1)) / fdiv->div)
++		parent_req = ULONG_MAX;
++	else
++		parent_req = req->rate * fdiv->div + fdiv->div - 1;
++
++	req->best_parent_rate = clk_hw_round_rate(parent, parent_req);
++	req->rate = req->best_parent_rate / fdiv->div;
++
++	return 0;
++}
++
++static int dsi_pll_28nm_fixed_div_set_rate(struct clk_hw *hw,
++					   unsigned long rate,
++					   unsigned long parent_rate)
++{
++	return 0;
++}
++
++static const struct clk_ops dsi_pll_28nm_fixed_div_ops = {
++	.recalc_rate = dsi_pll_28nm_fixed_div_recalc_rate,
++	.determine_rate = dsi_pll_28nm_fixed_div_determine_rate,
++	.set_rate = dsi_pll_28nm_fixed_div_set_rate,
++};
++
++static unsigned long dsi_pll_28nm_postdiv1_recalc_rate(struct clk_hw *hw,
++						       unsigned long parent_rate)
++{
++	struct dsi_pll_28nm_postdiv1 *pdiv = to_pll_28nm_postdiv1(hw);
++	u32 div = (readl(pdiv->reg) & 0xf) + 1;
++
++	return parent_rate / div;
++}
++
++static int dsi_pll_28nm_postdiv1_determine_rate(struct clk_hw *hw,
++						struct clk_rate_request *req)
++{
++	struct clk_hw *parent = clk_hw_get_parent(hw);
++	unsigned long best_rate = 0, best_parent = 0;
++	unsigned long rate = req->rate ?: 1;
++	u32 d;
++
++	if (!parent)
++		return -EINVAL;
++
++	for (d = 1; d <= 16; d++) {
++		unsigned long parent_req, p_rate, now;
++
++		if (rate > (ULONG_MAX - (d - 1)) / d)
++			parent_req = ULONG_MAX;
++		else
++			parent_req = rate * d + d - 1;
++
++		p_rate = clk_hw_round_rate(parent, parent_req);
++		now = p_rate / d;
++		if (now <= rate && now > best_rate) {
++			best_rate = now;
++			best_parent = p_rate;
++		}
++	}
++
++	if (!best_rate) {
++		best_parent = clk_hw_round_rate(parent, 0);
++		best_rate = best_parent / 16;
++	}
++
++	req->best_parent_rate = best_parent;
++	req->rate = best_rate;
++
++	return 0;
++}
++
++static int dsi_pll_28nm_postdiv1_set_rate(struct clk_hw *hw,
++					  unsigned long rate,
++					  unsigned long parent_rate)
++{
++	struct dsi_pll_28nm_postdiv1 *pdiv = to_pll_28nm_postdiv1(hw);
++	u32 val, div;
++
++	if (!rate)
++		return -EINVAL;
++
++	div = clamp_t(unsigned long, parent_rate / rate, 1, 16);
++	val = readl(pdiv->reg);
++	val &= ~0xf;
++	val |= div - 1;
++	writel(val, pdiv->reg);
++
++	return 0;
++}
++
++static const struct clk_ops dsi_pll_28nm_postdiv1_ops = {
++	.recalc_rate = dsi_pll_28nm_postdiv1_recalc_rate,
++	.determine_rate = dsi_pll_28nm_postdiv1_determine_rate,
++	.set_rate = dsi_pll_28nm_postdiv1_set_rate,
++};
++
+ static int pll_28nm_register(struct dsi_pll_28nm *pll_28nm, struct clk_hw **provided_clocks)
+ {
+ 	char clk_name[32];
+@@ -626,8 +808,26 @@ static int pll_28nm_register(struct dsi_pll_28nm *pll_28nm, struct clk_hw **prov
+ 		.name = clk_name,
+ 		.flags = CLK_IGNORE_UNUSED,
+ 	};
++	struct clk_init_data postdiv1_init = {
++		.parent_hws = (const struct clk_hw *[]) {
++			&pll_28nm->clk_hw,
++		},
++		.num_parents = 1,
++		.name = clk_name,
++		.ops = &dsi_pll_28nm_postdiv1_ops,
++		.flags = CLK_SET_RATE_PARENT,
++	};
++	struct clk_init_data div2_init = {
++		.parent_hws = (const struct clk_hw *[]) {
++			&pll_28nm->postdiv1.hw,
++		},
++		.num_parents = 1,
++		.name = clk_name,
++		.ops = &dsi_pll_28nm_fixed_div_ops,
++		.flags = CLK_SET_RATE_PARENT,
++	};
+ 	struct device *dev = &pll_28nm->phy->pdev->dev;
+-	struct clk_hw *hw, *analog_postdiv, *indirect_path_div2, *byte_mux;
++	struct clk_hw *hw, *byte_mux;
+ 	int ret;
+ 
+ 	DBG("%d", pll_28nm->phy->id);
+@@ -646,19 +846,19 @@ static int pll_28nm_register(struct dsi_pll_28nm *pll_28nm, struct clk_hw **prov
+ 		return ret;
+ 
+ 	snprintf(clk_name, sizeof(clk_name), "dsi%danalog_postdiv_clk", pll_28nm->phy->id);
+-	analog_postdiv = devm_clk_hw_register_divider_parent_hw(dev, clk_name,
+-			&pll_28nm->clk_hw, CLK_SET_RATE_PARENT,
+-			pll_28nm->phy->pll_base +
+-				REG_DSI_28nm_PHY_PLL_POSTDIV1_CFG,
+-			0, 4, 0, NULL);
+-	if (IS_ERR(analog_postdiv))
+-		return PTR_ERR(analog_postdiv);
++	pll_28nm->postdiv1.reg = pll_28nm->phy->pll_base +
++				 REG_DSI_28nm_PHY_PLL_POSTDIV1_CFG;
++	pll_28nm->postdiv1.hw.init = &postdiv1_init;
++	ret = devm_clk_hw_register(dev, &pll_28nm->postdiv1.hw);
++	if (ret)
++		return ret;
+ 
+ 	snprintf(clk_name, sizeof(clk_name), "dsi%dindirect_path_div2_clk", pll_28nm->phy->id);
+-	indirect_path_div2 = devm_clk_hw_register_fixed_factor_parent_hw(dev,
+-			clk_name, analog_postdiv, CLK_SET_RATE_PARENT, 1, 2);
+-	if (IS_ERR(indirect_path_div2))
+-		return PTR_ERR(indirect_path_div2);
++	pll_28nm->indirect_div2.div = 2;
++	pll_28nm->indirect_div2.hw.init = &div2_init;
++	ret = devm_clk_hw_register(dev, &pll_28nm->indirect_div2.hw);
++	if (ret)
++		return ret;
+ 
+ 	snprintf(clk_name, sizeof(clk_name), "dsi%dpll", pll_28nm->phy->id);
+ 	hw = devm_clk_hw_register_divider_parent_hw(dev, clk_name,
+@@ -673,18 +873,27 @@ static int pll_28nm_register(struct dsi_pll_28nm *pll_28nm, struct clk_hw **prov
+ 	byte_mux = devm_clk_hw_register_mux_parent_hws(dev, clk_name,
+ 			((const struct clk_hw *[]){
+ 				&pll_28nm->clk_hw,
+-				indirect_path_div2,
++				&pll_28nm->indirect_div2.hw,
+ 			}), 2, CLK_SET_RATE_PARENT, pll_28nm->phy->pll_base +
+ 				REG_DSI_28nm_PHY_PLL_VREG_CFG, 1, 1, 0, NULL);
+ 	if (IS_ERR(byte_mux))
+ 		return PTR_ERR(byte_mux);
+ 
+ 	snprintf(clk_name, sizeof(clk_name), "dsi%dpllbyte", pll_28nm->phy->id);
+-	hw = devm_clk_hw_register_fixed_factor_parent_hw(dev, clk_name,
+-			byte_mux, CLK_SET_RATE_PARENT, 1, 4);
+-	if (IS_ERR(hw))
+-		return PTR_ERR(hw);
+-	provided_clocks[DSI_BYTE_PLL_CLK] = hw;
++	pll_28nm->pllbyte.div = 4;
++	pll_28nm->pllbyte.hw.init = &(const struct clk_init_data) {
++		.parent_hws = (const struct clk_hw *[]) {
++			byte_mux,
++		},
++		.num_parents = 1,
++		.name = clk_name,
++		.ops = &dsi_pll_28nm_fixed_div_ops,
++		.flags = CLK_SET_RATE_PARENT,
++	};
++	ret = devm_clk_hw_register(dev, &pll_28nm->pllbyte.hw);
++	if (ret)
++		return ret;
++	provided_clocks[DSI_BYTE_PLL_CLK] = &pll_28nm->pllbyte.hw;
+ 
+ 	return 0;
+ }
+
+base-commit: dca2f1b25860f8caa0406f858e76a3a21671a012
+-- 
+2.43.0
+
