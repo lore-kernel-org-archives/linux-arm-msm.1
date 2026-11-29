@@ -1,111 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795975177;
-	b=hc0xQdoXpWmXZkqMnbQ9wFzk23ncaWcEX/bHxYBrlgBFTm9WsznPjf6ikNrB+W6JORJv
-	 kLpHQOAsCaZmFB2ioyvIV0kPffe30s+TcUvpKdraO0jBnX2IRWGgh1PbryJBMEUj5/ZkD
-	 2gSsP2m05/MulT+6ccMT6ADREiUUEPFi9WoiS9REGjohxEoRIa7EQ9cNAIOQsVtb1JTC7
-	 xO6JXeDUETdH0XWxf8C2cvsubj5Q0LTp1blIlV2+qZO5kD4gRhgPq9QS4WPHjmNDGoXQA
-	 vtsBoga2okvsoSkr40d6ZOCIuvviwi/7kKABLi64t0DzDkVo0i9SlMjfZurk3TiAuZg==
+	t=1795975209;
+	b=3w6DlXnRUQ17LdxNidt7UDOY936lnTjzlGv/mw7MzsAJ7b60WPg0HFejLCYHkykxAdda
+	 Osmn97oa5KuU26HuiZLLF1AT8J/WfC35+bjb066A+f5boJAfFNFiGtDcmrT8TrrfVasWW
+	 QOwTS+kyzVxR/IQyVsNBWgCOclgVpzQu/WJvQJWnpAQ31UG4y+n9Mwa1QftO7hXLjW3jj
+	 Mq30nc8edyyOoPA7GbdxfG+0ap50gIXMOFKiLf31rjGhgLcj1x1NrJOawFyFl8ncv3rOm
+	 SDUd1kRCePCXmyqb8aJIus4Rc9lXamgJYOo/7fhtf78IAKztJTPRerkgJ6UqGFvS/Og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795975177;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795975209;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=xXVRsqx943DCJ9E03nVS3uQTFiKELPubHLV+ZWAClcI=;
-	b=j+Mih01EH9MeKaUjyrjKdqTsg4RXqprRPxEE1w1CMqIsa7Ee5MXfAut5yKGqNG+TpCtk
-	 RjdiMsoM50/w4PHGH+gb3JLx0UgTPvf4bRw7C3hyZrd+F+R9BsVqkXTtb2/gQ5huU6rw/
-	 UBRiM39e0RyUjPCtrILFL3vpEHiSn6Dxua2rojSD/xYFpvmosUBQ01iFO2HHs3uU1oeV8
-	 FMvNMm+A/2ioCOgxUDTbEy48/dWn6tjJPiDB8FB6QqHFsv/f7X1dPr3cR5x7nN8wTTY/w
-	 t4b73fwaWPPBhW+uf61OLefKsMgM9K0r9M8HOfxkXPLjCJIiSrfTNFNj6nuhsVXKO9A==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=0CHFRuafUynGS8cX+0bs7p+Kn/sWqcssTifWJQgjZv4=;
+	b=Wmhg2UqxLn1HTd5tcXKHFekmDKAYF6J44Lvw8MPr9EuMEV9GQfJMIJx4xtPd0JlXyW43
+	 1zN4AukjR5H01Qb6b81W6x4P4IrXNitBMjIGxg1OlW+fwzL8F8Lh7vTImYq20Zj2Qcicv
+	 kAAdSgBNSFeqMFxf0/ID5qkJWEoLLE6NtatQzs/xBzEFFrqESLFHEM2s0b2WMMmpSAstN
+	 uEe3DOCtabel3QvPG5sQvKsvSha68mLRiXxiCux2ZbXs8Wxh6vmWKojGddStAa8WeWrvK
+	 2gOGiFKEMO9KcZ1Iq9qHuEfe3ddYMizIHJh7ueeIPFJ0K1wbOrS8RzmrTf8p/miKoQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=aqfN4MpR;
-	arc=none smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=sr+rNubm;
+	arc=none smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BCFA606A6A9
-	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 17:59:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BCFA606A6A9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 269C4606A683
+	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 18:00:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 269C4606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=aqfN4MpR
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c51bf011392so503973766b.3
-        for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 09:59:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=sr+rNubm
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c4d28f75d62so1587285766b.0
+        for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 10:00:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1795975175; x=1796579975; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xXVRsqx943DCJ9E03nVS3uQTFiKELPubHLV+ZWAClcI=;
-        b=aqfN4MpRjjkJAuH3Wty7kJyCzt9stqy3WTBxcvHOvQMCN7rVvb/MKDe85qEopDm/HS
-         DPFFw9VbmWT6lTQKKs1UV+VLTk4oGwzxHo6Uf0nR976eLUJ9STTBYKCEbwIDqBN11OPI
-         Wen4APDkCzJhOQe2DVU9NdfNetYWsdb+R442iXzdUFi4nRZHhs5wS1JJ8vK9jFBXxL1B
-         4g0PH4wWhoZ/QdMbY+/jOvNw6a6NVw6ZWjJedLrZZwLfqdjwJbkNn3XNO/JgyMYY3qlg
-         zTwPzOJtraNmzYIhSZrZi5vfs4j+SIJMxjnU68OsZ8Q+9q5vFbMg4nZUHIFjmSrv/t8b
-         wwJQ==
+        d=bairaktaris.de; s=google; t=1795975199; x=1796579999; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0CHFRuafUynGS8cX+0bs7p+Kn/sWqcssTifWJQgjZv4=;
+        b=sr+rNubmHYjm4Qr0oprJyQo458+tIVM2mrq4cD0+l5WaH7e0yEeVVqizdwPFQHX5AU
+         /SOLw83wu2g7QhaFUT/stNKcF0b3YFXEatsvSFvai9IACtzvMstst7v1Imag+1sHLYXv
+         i/L95x1yxGRSbxHDrROuVAnpAuxFVxBoddybgSwIPpd2GcK9XJZcQb6dR0BGMcK/fVAC
+         KXjYwbIf4w4eVbKGD6i0DRUt4QDI0ngR8XPBp0oPHvnmmIG30Sti0FQRXCy+8BM5/NNk
+         w4Rfx7n97SmkMV3BLG1vxmwPh9kQjwOMNwUAihn6xu2nw/I4YqHSgs6nfT8YbSYBxrLm
+         N5Nw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795975175; x=1796579975;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xXVRsqx943DCJ9E03nVS3uQTFiKELPubHLV+ZWAClcI=;
-        b=2NBXdmlbPsUUrLBVb4kMpBDzgOR3eLIF8HVCz9eL9HijFzggKaokHwVghXVX3DzpnY
-         buYSrRVXEBo6dB6MI9qhZV5ys550WPmk95nC8rC1HaHxK0DdvctTUL7xHQke8k1mEBs1
-         CUJ5p7+pmp+dihbq3/owKn8e3rJAZRMtozUceImgYG21PEuuqSIt2nt1+wPgt3pIxnQY
-         efZJaUerDsYMg9m47bXBnotaj0CMW1jl0dZh1E1g9cE9ImbY4HsUva6raavB3r/nLZ6z
-         yOirQ4z94cjOwA41DLpxA1GTNZ8MVxM3sxPX+nUzBMc0+fpWPWoOc0VbbJA7mCL3QRWZ
-         iWKQ==
-X-Forwarded-Encrypted: i=1; AL+hErFv/vxgVVII70dQt2ggk47t9dejjBlyd9eIvnLvyXf9NLaB59Fzz61WAjoC8s15znBbUJxUcf8iqeS2dJH7@vger.kernel.org
-X-Gm-Message-State: APuU4Z9/76PRsgVds+ME2d+bMBlkoXB/OzWcfOAPmsqPqWqgbJyFjyUT
-	pLwTsw1/2N8OBnIqcJFPxb2Dlu1x4RmhLYhJWun4VQ/u4sjbfcvC7NxBkfvkQcubMA==
-X-Gm-Gg: AZFdTZee2W0vYYa3NnjCYmZFqa+cN8X+T5j1zNPCCZbPCZ6m4wg7IDdXd6IHBWuH6/d
-	0zR0rfg1kTZ19r9cVkb7VUEe95oLRc6lCHQ9elqg3U/+N2zV1v0z6CCkX33WeWqtcCbu1d8+1GT
-	5CKWgmFSsqt8q7kU3eHZme66WgtWmxPXPF4Uc3xrUR1K3RxeKbwPnzD0XVZ45g3VylaTUN7XZbF
-	Ncq3WPouMraKthGXkb7OrV4ja4u8UbxafJJ8TVRddua9BgOSFw4jezGmOKZu3OFZj8o5RH3tg5P
-	ZP4jQb0B9ynyTxGNDTtUiXwyj0F/rhEBjZgAXHJ8VBMh3Et8dv6wPIUSIjDUJbWqDbtdTiSbz2I
-	8sBh38OiaySbmOqX8ddMcoKcKE8JwqgamOKLk3z/srNTttdI8mZVCMydA/dgBeFuR6oSGamp3KT
-	dTcmvmLCZc16KIMVQ3ws2MW3Imu585r0qYOWn1S4xxoAZr23rDFBbXa1zLBBqNDgqopPEOOv4zP
-	DlrbFCu/6Ro/i8/06xvGMcR+8u7aSEe05HHJB55VY49gYhESQnu+V1tbKK5qBeqiAUapFLTsxTK
-	jzZn8DUnU2+m92XFxtw/FyzoRw8Oi6cbRB19p6rariUoL1SaoQk1qzaXJ0ZoCVeFjaQbfcUrLVy
-	peJ6fv1qpmNqu9c8+mifuvJe5Sh5Id5AdxPFDK2sIpxmRizkr54wgYR5hBk23hG3NVpoVS47Q9i
-	9QI5p5/BK74nU63EIrmkyOJnuZICNY8AMtrhgr+lndQ0FwiRAaGrWtJm3DLj6Xc5RKMpqVB1fTb
-	8zXIQF0FEr159tB/JnQjQWrwD4I2LiuK6C0Biw/WLG6C0lei5RZmQpNBLy3D9xECEzKT1CHcr7+
-	U+KdaTYP581Ekuo6p8kQy6FweTIMiDpJvQ==
-X-Received: by 2002:a17:907:b053:20b0:c46:7645:86c with SMTP id a640c23a62f3a-c513acaf9dbmr1791537566b.47.1795975175400;
-        Sun, 29 Nov 2026 09:59:35 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795975199; x=1796579999;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0CHFRuafUynGS8cX+0bs7p+Kn/sWqcssTifWJQgjZv4=;
+        b=rH6FMvzikfQ9eFX2K6lwUQU2GpTmu78RQFA3DivdjTyk6zcSbaOr7gkuC5GCKEqKzt
+         UMawGIoXC38fD4ULxa4Hz4gbIncMzoPEB902rtODkZaDPenDloOI+1AsK3E3Mgdidbrj
+         39jZWkk/a0EmA+q/DGL+GGgZQqsaaazp9Ze7tKMxiwZSRzGdEUcxiqjTr3TsdMKz8oXl
+         ZI3RzHZi5NTw9FnMvDrpQNYHP2cCc3RF8u3a3AAmBgDFEiH3Wjpv9Ma5jlTMgiAwIgyJ
+         HOdHcO8t2YCzGIEKjlgkh6FFshGZGSmpgZRusMHrR4huGsc22gSfWehDLkR1wVNHPwJO
+         Wh0Q==
+X-Forwarded-Encrypted: i=1; AL+hErGVMGDsMQ0RmpKl/F+82LjDFYOVMUTXcAAdCmT9wM2pVVBP99fFQVFJg/hBP7s7GNf2chCAJeFHBJcH+mMO@vger.kernel.org
+X-Gm-Message-State: APuU4Z8wGar8MUxgzz5JAa7+Tad9SpJbQR+SjF4V9IAS3nMfE0DMKr9x
+	GVMaYv9fV9E171aZKTsG/sXIvPHV5GYmThW2+bklxpeN8xazl2K5zQ1qxitHM0LGow==
+X-Gm-Gg: AZFdTZeT0bjsHgKg1rJ3AIJ8dXUBp1hL8erhl+uur+ZfN0RqI2KtdMS9ODMZfRTfWZT
+	HEvAF5gJJbs260rzb0y5w/TO+laEDkMWWJxXjW2ey4FUlApO4xGFd6ChKCg960RVitmjiN7sUTr
+	wSZ8H9b5F6LNByXL5JLHr+IbcpecvDTexBQbXRZpapA9DPJVfDblemWlyVlmarkStG7A+DqqBok
+	8kvpZ/F094PIT0xxHfK503fFk+yCLUGiWqOx/mPOAni49Fm9gc/Uslt8ha214yTmv/JLSTVNtVU
+	LzBnO4y0cTff0zPAuhfqJHZlYg0bDuqo94yhEUKJa0X8GHluN3WtJs86QxHYbD11qlKqT6UIFLd
+	Ma5l3W45tfDG0a3Uv6jEC8LjWCMPoFs7m/gaktBCUcJ+9gZNsse6ciA9yYi0kJVDUneYy1JphK+
+	ryCf8Da/wostFPELmbuBe/mDcoFyLYu2/tGRGcbbbnzKewOHJhcVcImEKSYs6cNtb5TST5SBSZE
+	Uv7KaHkm7PpsN0S7KBnI2CiQYcR2Btzyct7Dp80xcOXtZF9xE/d9YbKjph/52dEAQlW6v9XqS1s
+	Y3FmWwOlIPBSixbFiuVMloQaDwxOlyAPgFRUeSC30hFzPLopUGyhJwVilO6LRjD8giWdIO/45UP
+	n9HVjpqS1fpbgB+aRaXjkOysmwzGiQN1s1O8FLmYIF0sWwaTBl38pt/WhvlM6xd4Jm0RobFWG7R
+	/EWVOae354XQyT8VW8iOA070nTfvL0qPTAtLPKaIOATsPKQ3qBCc5TB3hc1UHwKyaDYlquQH+Oo
+	YznJJ7nBOCdwr3633yvxUINKtdAs5z8elgvsWqrzWIZe0j7EfvpZDfBL+cD201D2aqbk5nTswsJ
+	qz+jYsIfSHUK
+X-Received: by 2002:a17:907:7fa1:b0:c45:c030:732a with SMTP id a640c23a62f3a-c513ac6169emr2489441866b.35.1795975199451;
+        Sun, 29 Nov 2026 09:59:59 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([217.26.234.239])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc1b40sm1074624966b.54.2026.11.29.09.59.34
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51beef93c3sm436450166b.18.2026.11.29.09.59.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 09:59:34 -0800 (PST)
+        Sun, 29 Nov 2026 09:59:58 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
-To: varadarajan.narayanan@oss.qualcomm.com
-Cc: andersson@kernel.org,
-	konradybcio@kernel.org,
-	mathieu.poirier@linaro.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	manikanta.mylavarapu@oss.qualcomm.com,
+To: Bartosz Golaszewski <brgl@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Linus Walleij <linusw@kernel.org>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
 	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-remoteproc@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	vignesh.viswanathan@oss.qualcomm.com,
-	gokul.sriram.p@oss.qualcomm.com,
-	george.moussalem@outlook.com,
-	dmitry.baryshkov@oss.qualcomm.com
-Subject: Re: [PATCH v14 3/9] remoteproc: qcom: add hexagon based WCSS secure PIL driver
-Date: Sun, 29 Nov 2026 18:59:33 +0100
-Message-ID: <20261129175933.2554643-1-julius@bairaktaris.de>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] dt-bindings: pinctrl: qcom,ipq6018: correct the function list
+Date: Sun, 29 Nov 2026 18:59:57 +0100
+Message-ID: <20261129175957.2591505-1-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20260803-rproc-v14-3-a1f87b0b0ad2@oss.qualcomm.com>
-References: <20260803-rproc-v14-0-a1f87b0b0ad2@oss.qualcomm.com> <20260803-rproc-v14-3-a1f87b0b0ad2@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -115,23 +105,97 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Mon, Aug 03, 2026 at 04:16:09PM +0530, Varadarajan Narayanan wrote:
-> +#define Q6_WAIT_TIMEOUT			(5 * HZ)
-[ ... ]
-> +	ret = qcom_q6v5_wait_for_start(&wcss->q6, msecs_to_jiffies(Q6_WAIT_TIMEOUT));
+The function enum of the IPQ6018 TLMM does not match the functions of
+pinctrl-ipq6018.c, which have not changed since the driver was added.
+83 of the driver's 122 functions are missing, among them mdc, mdio, the
+pwm, mac, pcie0 and audio functions and blsp3_uart to blsp5_uart, the
+eight qdss_cti_trig_* functions are spelled qdss_ctitrig_*, and 91 of
+the listed names, such as cam_mclk0 and gsm0_tx0, are not functions of
+the driver. A board that muxes its MDIO, PWM or PCIe wake pins fails
+dtbs_check although the driver accepts the node.
 
-Q6_WAIT_TIMEOUT is already in jiffies, and qcom_q6v5_wait_for_start()
-hands its argument to wait_for_completion_timeout() as jiffies. Through
-msecs_to_jiffies() the wait becomes 5 * HZ milliseconds: 5 s only with
-HZ=1000, 0.5 s with HZ=100. qcom_q6v5_wcss.c passes 5 * HZ directly:
+Replace the enum with the functions of the driver.
 
-	ret = qcom_q6v5_wait_for_start(&wcss->q6v5, 5 * HZ);
+Fixes: eed1015c4c42 ("dt-bindings: pinctrl: qcom: Add ipq6018 pinctrl bindings")
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
 
-so this one can drop the conversion:
+Notes:
+    Found with dtbs_check on OpenWrt's IPQ6018 board files while porting
+    OpenWrt to v7.4. The in-tree ipq6018-cp01-c1 uses only blsp0_spi,
+    blsp2_i2c, blsp2_uart and qpic_pad, which are in both lists, and checks
+    clean before and after the change. dt_binding_check of this schema
+    passes, and dtbs_check of a test board file that muxes mdc, mdio,
+    pwm00, pcie0_wake and blsp3_uart reports all four states before the
+    change and none after it.
+    I used Claude (Anthropic) to help write these patches.
 
-	ret = qcom_q6v5_wait_for_start(&wcss->q6, Q6_WAIT_TIMEOUT);
+ .../pinctrl/qcom,ipq6018-pinctrl.yaml         | 48 +++++++++----------
+ 1 file changed, 22 insertions(+), 26 deletions(-)
 
-Julius
+diff --git a/Documentation/devicetree/bindings/pinctrl/qcom,ipq6018-pinctrl.yaml b/Documentation/devicetree/bindings/pinctrl/qcom,ipq6018-pinctrl.yaml
+index ed00fbaec1..12a1dc9a30 100644
+--- a/Documentation/devicetree/bindings/pinctrl/qcom,ipq6018-pinctrl.yaml
++++ b/Documentation/devicetree/bindings/pinctrl/qcom,ipq6018-pinctrl.yaml
+@@ -57,32 +57,28 @@ $defs:
+         description:
+           Specify the alternative function to be configured for the specified
+           pins.
+-        enum: [ adsp_ext, alsp_int, atest_bbrx0, atest_bbrx1, atest_char,
+-                atest_char0, atest_char1, atest_char2, atest_char3, atest_combodac,
+-                atest_gpsadc0, atest_gpsadc1, atest_tsens, atest_wlan0,
+-                atest_wlan1, backlight_en, bimc_dte0, bimc_dte1, blsp0_i2c, blsp1_i2c,
+-                blsp2_i2c, blsp3_i2c, blsp4_i2c, blsp5_i2c, blsp0_spi, blsp1_spi,
+-                blsp1_spi_cs1, blsp1_spi_cs2, blsp1_spi_cs3, blsp2_spi,
+-                blsp2_spi_cs1, blsp2_spi_cs2, blsp2_spi_cs3, blsp3_spi,
+-                blsp3_spi_cs1, blsp3_spi_cs2, blsp3_spi_cs3, blsp4_spi, blsp5_spi,
+-                blsp0_uart, blsp1_uart, blsp2_uart, blsp1_uim, blsp2_uim, cam1_rst,
+-                cam1_standby, cam_mclk0, cam_mclk1, cci_async, cci_i2c, cci_timer0,
+-                cci_timer1, cci_timer2, cdc_pdm0, codec_mad, dbg_out, display_5v,
+-                dmic0_clk, dmic0_data, dsi_rst, ebi0_wrcdc, euro_us, ext_lpass,
+-                flash_strobe, gcc_gp1_clk_a, gcc_gp1_clk_b, gcc_gp2_clk_a,
+-                gcc_gp2_clk_b, gcc_gp3_clk_a, gcc_gp3_clk_b, gpio, gsm0_tx0,
+-                gsm0_tx1, gsm1_tx0, gsm1_tx1, gyro_accl, kpsns0, kpsns1, kpsns2,
+-                ldo_en, ldo_update, mag_int, mdp_vsync, modem_tsync, m_voc,
+-                nav_pps, nav_tsync, pa_indicator, pbs0, pbs1, pbs2, pri_mi2s,
+-                pri_mi2s_ws, prng_rosc, pwr_crypto_enabled_a, pwr_crypto_enabled_b,
+-                pwr_modem_enabled_a, pwr_modem_enabled_b, pwr_nav_enabled_a,
+-                pwr_nav_enabled_b, qdss_ctitrig_in_a0, qdss_ctitrig_in_a1,
+-                qdss_ctitrig_in_b0, qdss_ctitrig_in_b1, qdss_ctitrig_out_a0,
+-                qdss_ctitrig_out_a1, qdss_ctitrig_out_b0, qdss_ctitrig_out_b1,
+-                qdss_traceclk_a, qdss_traceclk_b, qdss_tracectl_a, qdss_tracectl_b,
+-                qdss_tracedata_a, qdss_tracedata_b, qpic_pad, reset_n, sd_card,
+-                sd_write, sec_mi2s, smb_int, ssbi_wtr0, ssbi_wtr1, uim1, uim2,
+-                uim3, uim_batt, wcss_bt, wcss_fm, wcss_wlan, webcam1_rst ]
++        enum: [ atest_char, atest_char0, atest_char1, atest_char2, atest_char3,
++                audio0, audio1, audio2, audio3, audio_rxbclk, audio_rxfsync,
++                audio_rxmclk, audio_rxmclkin, audio_txbclk, audio_txfsync,
++                audio_txmclk, audio_txmclkin, blsp0_i2c, blsp0_spi, blsp0_uart,
++                blsp1_i2c, blsp1_spi, blsp1_uart, blsp2_i2c, blsp2_spi,
++                blsp2_uart, blsp3_i2c, blsp3_spi, blsp3_uart, blsp4_i2c,
++                blsp4_spi, blsp4_uart, blsp5_i2c, blsp5_uart, burn0, burn1,
++                cri_trng, cri_trng0, cri_trng1, cxc0, cxc1, dbg_out,
++                gcc_plltest, gcc_tlmm, gpio, lpass_aud, lpass_aud0, lpass_aud1,
++                lpass_aud2, lpass_pcm, lpass_pdm, mac00, mac01, mac10, mac11,
++                mac12, mac13, mac20, mac21, mdc, mdio, pcie0_clk, pcie0_rst,
++                pcie0_wake, prng_rosc, pta1_0, pta1_1, pta1_2, pta2_0, pta2_1,
++                pta2_2, pwm00, pwm01, pwm02, pwm03, pwm04, pwm10, pwm11, pwm12,
++                pwm13, pwm14, pwm20, pwm21, pwm22, pwm23, pwm24, pwm30, pwm31,
++                pwm32, pwm33, qdss_cti_trig_in_a0, qdss_cti_trig_in_a1,
++                qdss_cti_trig_in_b0, qdss_cti_trig_in_b1, qdss_cti_trig_out_a0,
++                qdss_cti_trig_out_a1, qdss_cti_trig_out_b0,
++                qdss_cti_trig_out_b1, qdss_traceclk_a, qdss_traceclk_b,
++                qdss_tracectl_a, qdss_tracectl_b, qdss_tracedata_a,
++                qdss_tracedata_b, qpic_pad, rx0, rx1, rx_swrm, rx_swrm0,
++                rx_swrm1, sd_card, sd_write, tsens_max, tx_swrm, tx_swrm0,
++                tx_swrm1, tx_swrm2, wci20, wci21, wci22, wci23, wsa_swrm ]
+ 
+     required:
+       - pins
+
+base-commit: d1e44b75cd10eead6750f929e3cf68febab8586a
+-- 
+2.53.0
+
