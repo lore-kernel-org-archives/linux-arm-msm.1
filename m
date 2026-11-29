@@ -1,50 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795983810;
-	b=tysFYSEF0QyILqPtgzJS00YB8Y+oGnzdrn6GyVcOHpAiRY6xfW33ZgGotmgKmGvujVWy
-	 AdH2SZtVWDytuW+pnWvsWsAstZBsqfcTxaDZ6kNUDt663ReAuxE+b9JYeSVpYvwrlbM6x
-	 VEnY3vQFIFWSxwbrxFeI2Yqxh1OTbNX7WdbG4TiTAKV2ezQt5kVfD47cqbfjn20fmzCIR
-	 NNf3AC1azQNKAEleIbex2BC0v7GGY2NCocWACO3jdx9sx9CD7gw1v1VngV76mX31dIhxO
-	 upeB8DBIfgp65UmOQi9UG4fxa4cgUw8PCn7Sl7zqG8u7h4gtQSk6kp/MgOyWyqq7cDg==
+	t=1795987061;
+	b=e1KNzVstB91u8mto+555KYkDVPA2UF8r7Viv1QqgPAws3qe0hvW2QLFuYWOlImLXOo67
+	 f6mG5vVyQgTUQ+bC1d2p18Qs6KZQ9MVRlRRbeokqgV71EpTMbvipadkofmRdzT7aCDc8s
+	 xFGDI8z7XZ9ZfKwqYqQd9Vp0AQraDFyPTXZ7fsmMJLMNQuAA8vjhs/Xay3ZyCv2s0U31Z
+	 tOFCkiu9drkBK/H/eKwsPuRFawt361OPalaIMKJu+QHsadLuvFMtOr6vienrZwE/cbj1C
+	 Ym8aE4kv9Uqw3KKVuEBdci4lP3ZN49GAGeYNauY3qXcAT33ZqSrJq2sWRW7A3BUU4BA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795983810;
-	h=DMARC-Filter:X-Pm-Submission-Id:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=UC1GmNjSynwcZ+uW0gLGFq80trKvWEjchDqTofxccoY=;
-	b=y11u2GL3mhDTYFH9z8mfzbIrw6ZADMD2YxPoVXLzqXxHfDQLUfcZuPEwzsh/pRuRuJAG
-	 HTARV5fIXG/HPQAtbL7quHniwaqea/jrjMp+1njgaXV9Y8Up/bzTkq/RieH8vHQi3N2p7
-	 ymY/bEq4zli8/BIKtw28AOZxEgsz45WMEBfuhBnWv6Gg1GEaP+HXFo9guunK7bwVw+NcB
-	 Kb1ucHgCitVSv/cXDq6L5YKhztQlYHD1nrTUuxZKv69OIB60FK+tDGUhOHiV4hFRi4MOV
-	 qpq2ESAEknlbFCrje+QjrQyq5D8gSSmuTIs2gNSar6sBb9RrGdM2bxoKQKQ3/+Ge8DQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795987061;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=9aCZUGHg24Yom94hlnszRW9QVWqZSS0CHruNfoZybR0=;
+	b=5OdAnX1tl+tm3lwKqAaMXU8OYZaRGEi0FcJRwkUy6fJfgAn8PTyyxzJiEcKQnPp6Skx0
+	 LtnpabfIIxe2KE1uyi83Yq6DWsptMQZLRKk15sxwSo3XBg5/XPIKpwbc2jr3Mz9ecGYBL
+	 zOqTMbRubu6vHfS30azQ9Hbv4tzmQNurdfrliBWpf8lLg8E2OHxpdBR8fUPO3PpcH/e/C
+	 7QFiRWiHlQ94XnGqlG244te3XZIy7qogdahNSwWAS9gUV88WCPX1d+kbHnuW1JkzUxYFH
+	 /iqPWNhbIXv1GL2R93ZIs6EHc+Qi1rGpx5GHphNUqJnhR9OAjoa/z03X7EC0RNzruhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=phorex.org;
-	spf=pass smtp.mailfrom=phorex.org;
-	arc=none smtp.remote-ip=185.70.43.170
-Received: from mail-43170.protonmail.ch (mail-43170.protonmail.ch [185.70.43.170])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=QI9jeM5v;
+	arc=none smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9A22606A32D;
-	Sun, 29 Nov 2026 20:23:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9A22606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phorex.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phorex.org
-X-Pm-Submission-Id: 4jcz9y6dg5z2Scd2
-From: Luke Macken <luke@phorex.org>
-To: srini@kernel.org,
-	vkoul@kernel.org,
-	yung-chuan.liao@linux.intel.com
-Cc: pierre-louis.bossart@linux.dev,
-	okerixx@gmail.com,
-	gopi.kanala@oss.qualcomm.com,
-	linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 804CC606A325
+	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 21:17:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 804CC606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=QI9jeM5v
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c5127c7abd5so1492032066b.3
+        for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 13:17:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1795987060; x=1796591860; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9aCZUGHg24Yom94hlnszRW9QVWqZSS0CHruNfoZybR0=;
+        b=QI9jeM5v9Xx4YGUkESmjsv2K7oJaQPHH451DOH/TZu/XYgLzFfMw+LN5/FeozUIcPE
+         h/8EnAOO2j6sJxFEKW9CamKk3+MYWKMKa3dgyyb+iCJBJ2/lefT8wA4AiQwebSn3gGiU
+         napaX7czDKhIMjtP4xdfZp6ifFe3zuu5D4xq+7JIgSBcmyab+Oo+NKWPCKutc+hDMzzR
+         3UCjY0cLyIthquu1LPQ9lM9JNtr1k8/yRRAcgqg2yTAKYzfm5yBQOnyQaFU9RYD41f6q
+         PSK2MgfoZVEa9hIMgKrFWwjkMbDifGp3nV4s10Z1u78GhcC8nLHWBIxOlmbMl7ROxStU
+         GOww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795987060; x=1796591860;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9aCZUGHg24Yom94hlnszRW9QVWqZSS0CHruNfoZybR0=;
+        b=0HjitIl9f382HJP1YAqp14m8YZxzDRbMy6YKvLFf1LJHLKJQQVFs5jt3LaXf4iBftX
+         PGutxXuuKp0J3qpCQvAlZv23S96HPRd+RHvYGuZ03lrei9fKWRkWsShIDAyUOrDhOmXC
+         5g7vb/kFX+VPJeYe98Zk4tnW5eUDeQOXBMaymNOvUm4/c9YOnAc9W88SqnecCDVdxYaW
+         WhvQ9o7U34D1X7OnfiDsfjtBU4vqcNQVhDVflwjqePo8J5q2eqi5K9ij8Tn7UXgBaiKq
+         M4OmCcfEYGgVDQ3COzyItU/99w4/mor2CrcnVxANDLxD2+b5aCkYC7j3nDp3YXzcLCFk
+         JU6w==
+X-Forwarded-Encrypted: i=1; AL+hErEeSGqrtQap+aJgVLza9Otx5zH8tGqxU4zIcG3E9HNUVjy53DwClkTj9mxNOvCP5SINoFb7+LssI9f1haBJ@vger.kernel.org
+X-Gm-Message-State: APuU4Z+pGhF2CAwbXYs1w2wH0tGeb7zt7BQJoTxro00yEVhS2eUwjOC2
+	v9pDJ4acmPmdrtJMPZ2Po8PoMp6VG+JIrYpTnGxYBw05RL/FW8HW/mqz5I6n+4bXLbjPXCncZeb
+	HhcuJe9ws
+X-Gm-Gg: AZFdTZemcXwPCFABn00FN9ko1n5wuhyTsPnS5Cq9WDBoxX9fU102ELPBv1d+ThPUtDL
+	ZJ/svMaz8twUZL1p+N3XmGUu/NeEzH2dnlevquq0tWDysMTjmjQBt9dV3us/G4VU9RgwgvM5ehL
+	/oeO7aUHpbjdI1+g3VMF+rnNlsFt1Y09KMZYFEd8YwKH13mRj81AOvGxEund40+v9O8J4juo7hP
+	Cl2ZRMX9cdfl6Zld2s1ZZRx+HBYRlpQYFT95fQWzQuIX3HoVXRw89sDbLeqSceTp7Tss1xLjocc
+	RcEgBRlr2+CVPRVXfmAbDuFX/Af5K40jDUs25jLmOyHTClILxz6ym+5i4cBJT5wFvYrYUwfyV/l
+	NzzWrxJfD4l1W9LIA2Bxixzw4Vfj2ceTntK8uHEY+8QlFNphV/piBgt7jlxVd+osb2dHVeyaRtF
+	rKzhhgRTkOT5luKzCguuYgCDyofIi9L+IhBiv2oCY4ecX3oej7d+z/QhfOK1+FYp4BPC6Uy+/R8
+	CcHwOFlg4eov/HWiWvcTPuXtSCWGyRh+Qh/v0+D8L6fDdFM0lU/nKSZF/9uQo2+akdIQaQN2LNz
+	qAT7mSGRzr0I+aoULd0QYZ+6vntWbXBUiaU2nCBhX8P5oCrF+JXtM5Lh3oPjxtX0cx0B+x+WwH5
+	eNJZMVlVFdVvsFcazCrveggvDNOngKl5UauwY+jJUDwhWshfOC+2/eIup8qYc8V5oSx/T8WOE/c
+	a9hkBSpJu/1VoAUKa5GOjYw92lDqiEmnjgBWCT/VcCvOvugnZm3NR6jdFLz/xoZ5n5TOzpQkhke
+	X4KtWxZcyVlhoY1IzQWJhsdSRBztzARt2FWVC1UwpHUFW+pfvR1KsVN9kLn0ZacRPKgCWiOUpyX
+	CU9WQzjZAxuf
+X-Received: by 2002:a17:907:ea94:b0:c29:f5d8:9c73 with SMTP id a640c23a62f3a-c513a9aa815mr2571198466b.34.1795987059515;
+        Sun, 29 Nov 2026 13:17:39 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([217.26.234.239])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513b003eacsm1070869266b.81.2026.11.29.13.17.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 13:17:38 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: george.moussalem@outlook.com
+Cc: johannes@sipsolutions.net,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	jjohnson@kernel.org,
+	andersson@kernel.org,
+	konradybcio@kernel.org,
+	linux-wireless@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	ath11k@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	Luke Macken <luke@phorex.org>
-Subject: [PATCH] soundwire: qcom: wait for the link to stop before gating the clock
-Date: Sun, 29 Nov 2026 13:22:58 -0700
-Message-ID: <20261129202258.2613829-1-luke@phorex.org>
-X-Mailer: git-send-email 2.43.0
+	vignesh.viswanathan@oss.qualcomm.com,
+	varadarajan.narayanan@oss.qualcomm.com,
+	linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH ath-next 15/16] wifi: ath11k: define userPDs for QCN6122
+Date: Sun, 29 Nov 2026 22:17:37 +0100
+Message-ID: <20261129211737.3072047-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20260923-ipq5018-qcn6122-mpd-v1-15-86729521a75c@outlook.com>
+References: <20260923-ipq5018-qcn6122-mpd-v1-0-86729521a75c@outlook.com> <20260923-ipq5018-qcn6122-mpd-v1-15-86729521a75c@outlook.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -54,120 +115,35 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On a Lenovo ThinkPad T14s Gen 7 (v3.1.0 controller, two WSA884x
-amplifiers), the speakers are intermittently silent when playback starts
-after the bus has been in clock stop. The kernel logs "SWR bus clsh
-detected" and "Parity error detected". This is with commit 6c067677192f
-("soundwire: qcom: disable the interrupt before gating the clock")
-applied.
+On Wed, Sep 23, 2026 at 04:05:21PM +0400, George Moussalem wrote:
+> On IPQ5018/QCN6122 boards, the default mapping is as follows:
+[ ... ]
+> Root PD +---> User PD 2 ----> QCN6122 5G/6G Radio on PCIe rail 1
+[ ... ]
+>           +-> User PD 3 ----> QCN6122 5G/6G Radio on PCIe rail 0
 
-swrm_runtime_suspend() gates hclk right after sdw_bus_clk_stop()
-returns, without checking that the frame generator has stopped. On this
-laptop, hclk is the clock output of the LPASS WSA macro. Disabling it
-clears the macro's SoundWire clock enable, so the bus clock can be taken
-away while the frame generator is still running. In a trace, the frame
-generator was still enabled when sdw_bus_clk_stop() returned in 13 of 40
-runtime suspends.
+This is only the firmware's fallback, with reset GPIO 18 for userPD 2
+and GPIO 15 for userPD 3, used when the host writes no userPD boot info
+(SMEM item 507) before the rootPD starts. Nothing in this series writes
+it, so a QCN6122 wired differently cannot be described by any userPD
+choice. In OpenWrt's qualcommax DTS, CMCC RAX3000Q, Mercusys MR80X v2
+and TP-Link RE700X have it on PCIe rail 1 with reset GPIO 27, and the
+RE700X DTS notes that without the record its QCN6122 userPD stalls in
+the firmware watchdog.
 
-Qualcomm's downstream driver sleeps 100 us after ClockStopNow. On
-controller versions above v1.5.1, it then polls the link status until
-the frame generator is disabled or a retry limit is reached. Only then
-is the clock released [1]. Do the same; on timeout (about 50 ms) warn
-and gate the clock anyway. A single read was enough in all 40 traced
-runtime suspends, so the usual cost is the sleep and one register read.
+> +	case ATH11K_HW_QCN6122_HW10:
+> +		if (userpd_id != ATH11K_AHB_USERPD_ID_2 &&
+> +		    userpd_id != ATH11K_AHB_USERPD_ID_3)
+> +			return -EINVAL;
 
-A 2.5 s tone was started every 15 s, each time after a confirmed runtime
-suspend of the controller. Without this change, 34 of 120 starts were
-silent. With it, none of 120 were silent and neither message was logged.
+OpenWrt writes the version 1 record from qcom_q6v5_mpd's ->load() op
+out of a boot-args array (your "remoteproc: qcom_q6v5_mpd: add support
+for passing v1 bootargs"). Here the rootPD is booted on the first wifi
+probe (ath11k_ahb_configure_rproc(), patch 3) and the record covers all
+userPDs, so a fix needs each QCN6122's PCIe rail and reset GPIO in the
+binding and one writer of the record before that rproc_boot().
 
-Link: https://git.codelinaro.org/clo/la/platform/vendor/opensource/audio-kernel/-/blob/5adf8aa04e8f4d987a398c8be3e3d3cfd2feb9f9/soc/swr-mstr-ctrl.c#L2886-2895 # [1]
-Fixes: 74e79da9fd46 ("soundwire: qcom: add runtime pm support")
-Assisted-by: LLM
-Signed-off-by: Luke Macken <luke@phorex.org>
----
-Based on soundwire/fixes. There is no Cc: stable because I have seen
-this fail only on this laptop, whose devicetree is new in v7.4.
-
-Gen 7 tests and trace: v7.4-rc4 + 6c067677192f, soundwire/next, the
-Qualcomm and sound branches queued for 7.5, the pending patch [2] and
-series [3], and this laptop's out-of-tree patches (none touches
-drivers/soundwire or sound/). [2] changes the same function; the two
-patches do not conflict. In the same test, none of 240 starts were
-silent with only this patch's sleep, and none of 120 with only its poll.
-
-Limitations:
-- A ThinkPad T14s Gen 6 (v2.0.0 controller) does not fail, and I do not
-  know why. It ran Fedora's 7.3.5 kernel, which does not have
-  6c067677192f. With that kernel unmodified, sdw_bus_clk_stop() also
-  returned with the frame generator still enabled in 8 of 99 traced
-  runtime suspends. Yet none of 120 starts, all after a clock stop, were
-  silent. With soundwire-qcom.ko rebuilt with this change, none of 120
-  were silent either; 39 of those were confirmed to follow a clock stop.
-- Not tested: controllers other than v2.0.0 and v3.1.0 (up to v1.5.1
-  only the sleep is added); the multi-master mode in soundwire/next,
-  where the dependent controller's runtime suspend returns before the
-  new code; the "link failed to disconnect" path, which never ran.
-
-[2] https://lore.kernel.org/r/20261128-sdw-qcom-irq-v1-1-d053ac530faa@oss.qualcomm.com
-[3] https://lore.kernel.org/r/20261125103825.936939-1-srinivas.kandagatla@oss.qualcomm.com
-
-An AI coding assistant (Claude Code) traced the driver, found the
-downstream handling, wrote the patch and this text, and ran the tests. I
-have reviewed all of it.
-
- drivers/soundwire/qcom.c | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
-
-diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
-index 147e55b7a6..588bd6acf4 100644
---- a/drivers/soundwire/qcom.c
-+++ b/drivers/soundwire/qcom.c
-@@ -915,6 +915,30 @@ static irqreturn_t qcom_swrm_irq_handler(int irq, void *dev_id)
- 	return ret;
- }
- 
-+static void swrm_wait_for_frame_gen_disabled(struct qcom_swrm_ctrl *ctrl)
-+{
-+	int retry = SWRM_LINK_STATUS_RETRY_CNT;
-+	u32 comp_sts;
-+
-+	/*
-+	 * Downstream only checks the link status from v1.6 on, where HCLK
-+	 * and MCLK are decoupled.
-+	 */
-+	if (ctrl->version <= SWRM_VERSION_1_5_1)
-+		return;
-+
-+	do {
-+		ctrl->reg_read(ctrl, ctrl->reg_layout[SWRM_REG_FRAME_GEN_ENABLED],
-+			       &comp_sts);
-+		if (!(comp_sts & SWRM_FRM_GEN_ENABLED))
-+			return;
-+
-+		usleep_range(500, 510);
-+	} while (retry--);
-+
-+	dev_warn_ratelimited(ctrl->dev, "link failed to disconnect\n");
-+}
-+
- static bool swrm_wait_for_frame_gen_enabled(struct qcom_swrm_ctrl *ctrl)
- {
- 	int retry = SWRM_LINK_STATUS_RETRY_CNT;
-@@ -1886,6 +1910,10 @@ static int __maybe_unused swrm_runtime_suspend(struct device *dev)
- 			dev_err(dev, "bus clock stop failed %d", ret);
- 			return ret;
- 		}
-+
-+		/* Let the link stop before its clock is gated */
-+		usleep_range(100, 105);
-+		swrm_wait_for_frame_gen_disabled(ctrl);
- 	}
- 
- 	disable_irq(ctrl->irq);
-
-base-commit: 6c067677192f054bbfa815caf04f536bb8dcdee2
--- 
-2.43.0
-
+Julius
