@@ -1,104 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795991394;
-	b=jTLI/P61zvHVWuKV+IUpBTZVZVur+/TDKbgbtFs+a85QRF7UbmoN4k9WLxXLuiosXZSV
-	 L0AfDGySmSYSJSPxMMI0xi1uHjvAZu/KLz8iW3JOEojxyIR67/bAFFbZ3YkUL/tN4dQxE
-	 ys/V3f8DN7nWddW1ohLrzMlw+oNpb2jqYFblvFUxTF62ckcLd9apDR7dTTkqG3cAa5EMS
-	 bdKQ48iiVTJ3zq2OkvHtmAMzIMhpA9idcRAqd9/OaEztg3M+OdxgxJPS4cJhuwfbFp/aL
-	 j46d6v3B5+g+ctQLZoyifvZmawoNW6+5wGI9abUQ1bBxGAOfgbeWkaJLmY9rfSuK1bw==
+	t=1795994948;
+	b=4mMdvIuPYgNd9neDJkgwsCFweObk9ejU1O8Cvpopgq9GQSqzHQVhnV8vgivMY46L5nQN
+	 ARiO+GYsdWnBd56HU7ReaRf0Y28zjR/ZVfiK2IdH+2oMoWqn55NFy+Y3HN4/mg+TpRgfa
+	 OCslOK3ENoE0omjM+hU9VPrVnoAzfuU4sQtsUyEQcgaZzjFTj62z14u/EdADRq3TfTFom
+	 8eXD4U0vTBYJpMnpNRDOfa6nyeV/YyfIfolXUPgbfd+BQDJG7OmBDmEcEeqU6bhP6Sph6
+	 vP1Ogime3iB/khPuom/M+1EPoLuzgnR3XXqBKazLlScLWjL7d21FN1sXdI+5uG0fkcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795991394;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795994948;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=u0xfh+GvomeXYz/ZPJIG5wXmU9pca48htxbx++zu1P0=;
-	b=hsdTTxNcJBXpRChCdGr5r7izsQFlpevHAOvzI7uzUiVWadbvC7UXnjk4e2ifgH8upM3z
-	 woByDeV3Y3IYzIyafYaVIDwP9h18PgHV5sOS3kyKeAIZn9FZZ1im87/9yxhd1oytQcydA
-	 FXkw1seCSeCwJDRpekoPsnrIgY3IsSNgXZXjtrC+2K7JbFs55i43vVtRyQbtQdEI6xstU
-	 X/xzR2UC+bldzlU6vOtXureKUX2PSOy0A+3ikFI1ROam0zEhOu05USCSMUm+SlDJVLe//
-	 gogF2h5bvYvD9C+YNW+ohqVmb/e4M2XoGMrZ7J2quOthyZyKajB77NMxaFVjHqbQXdg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=S9KR9uNGedIlSFK4R7Pur3jGBOSowd/Kcd0LlbyzS6g=;
+	b=VT6j7oNn6rKdVDspMIhs7+uayH3d0R7sqB2fsI7Q4/98wjr749H+CW0FcWusC1FFTwH9
+	 pGqzbsn/0HvrluN/3MZlIIbFXK4Veabt+MWepE9ZiRulgMtpKFrBGK97dWwhZ1psyeilJ
+	 vuLFtW2vWPi9/aK8aT4oFuLjjOztTYbKgFr59z0FsCezcp/Y8J3VLdn/dKhYwidZaX/0H
+	 sZcj1krDGX4W1zzd7UQiXPba8pjDvF+8eOSGE/4xTLbe1svZVjCo8fR7BHOvsHnJdov4z
+	 8Vld3vD0a78GCjIgdtjIqNxHOLu8A7Svx4TU741SfHdPRoXKYETdgdYr5hMyABcZ5mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="Je5/7ZUz";
-	arc=none smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Mft/qfCK";
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DA86606A325
-	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 22:29:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DA86606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9FE8606A327
+	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 23:29:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9FE8606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Je5/7ZUz
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c511c0e2826so1128281366b.0
-        for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 14:29:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mft/qfCK
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8b600fae14dso3568956b3a.2
+        for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 15:29:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1795991393; x=1796596193; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=u0xfh+GvomeXYz/ZPJIG5wXmU9pca48htxbx++zu1P0=;
-        b=Je5/7ZUzQXXp0jkRuX0QEsmn2P97zCDFmd+Ic2unhElB0Gh+eu5xIWNTSPEQALsHJq
-         m1azDKSDzzR7GCbWwxo8ijGMCGiBr05R/MVbeWyB1bI46DagNONyvQ86OmGdlsl0clg7
-         R+NYxxqxL4GOUx43eNNjTQuPLwjvWL66tT+OrkFY3PX7NfjMn1V70APXzA6BVbYS2YUS
-         RBi51P3ZbNMTw/79LCujPAcOYCAYj8GS3/6SZoR2c28dVLh2RpBGr/mrNDPL+lExOCnD
-         eV4bnmArBZLYEX27oPY4ySjNumRnTGni3pPj7o65XhMda4Wo6/dkoNcDZoT0aZqEFYQA
-         MU4w==
+        d=gmail.com; s=20260707; t=1795994947; x=1796599747; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=S9KR9uNGedIlSFK4R7Pur3jGBOSowd/Kcd0LlbyzS6g=;
+        b=Mft/qfCKE0R86crok0r+BPImDY+kWZu52kO229E5kzxTB7h+lId7m9wFMKHAPiiH6s
+         z7fWkjqVfQfWHejc6AK6wHfy4yODfayAyfR6V/gowjwk8ZkrLTJxvK0Cyl658LS/T5My
+         BcdvrByVLFg6Qkv0HmjnfNU6HqaGzA9tPWiYtonmCK+lG8BilvzNhUUmf3YOxopyHuTo
+         A1uevnty9/bd0hq32GQJYEFPzY5PeAM53rl/Fpm4Tw8eWpnEKcj0VN7kD1Aq+tZYKG5v
+         OpL0jv6ZX7G8jIkwR8U74etWCzDo3Z0mTcAWBCY9J08Ka67UYuJNouJNDIhLgE29Q4mu
+         fYoA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795991393; x=1796596193;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=u0xfh+GvomeXYz/ZPJIG5wXmU9pca48htxbx++zu1P0=;
-        b=yG/PZoSPk6LApdCCgnyMHx1QC3KuakP3TB8RN65Ab6HFig4kyYv78GwpwiWurJUi48
-         l/fvnlkOf0B7MqxJAs9PPtueyTl5M7Mcl4+GtLeRlWyQpQiq2TnXvXZsmIxQO5FuPHiT
-         LJLZsco0mSWxHLoZ/LIFdGH3roi5Uio0SRqx2p5ylgPTHD6uHODraZeZayObDl3gGt2f
-         ZFMqw8GOOkarnwHy31gHcvk4q9mTW+zBGQLW6GiAig77x7hU2grhYGOr5K3Kp1szz3ul
-         oC/AdIumTSx9l7Moh2xFxNwhlsNHF3PkoABUG6pKww/qACnpSAUVeBO7kbqhB49MIm4E
-         x4Zw==
-X-Forwarded-Encrypted: i=1; AL+hErGTv4kgGXJxXy7n/8Ekz+Brm31/DlkhzcczAWRB3H2qSPv6DbHJ1tjAsWormxUA5ykYFz0iZMJRMQFZ0yqB@vger.kernel.org
-X-Gm-Message-State: APuU4Z+aRATaoa7S8nKXmmB2hsfSYM5U8u3zAJ2Qo9PfuyLdTOSpsATb
-	CHfZrlx3xZtawAurTjx7zks1CEUJsT52M/TA8mNZT8HE9jiSfrGNgvbeH25OL7oankTK5haG62f
-	s8dZmi+Qb
-X-Gm-Gg: AZFdTZfbYxLvMjaZHhlxPOA77QfC/vgVawexqGO2nBAuaKoa4jbIaFvk+oH9Jos6dXZ
-	Wtdd6bYP8cRFBimbrXwMbqtn/zbLINpnmygkPAfjvSJR2r3GG/QHrIp9xeQ7krSoJSYzvSeaBAC
-	KpW54255NxBbgCb9sTmKw2cn0oufZ9qoaNeH6JQ1e7DfxbUxmdxB6G0F/N4PVe+GROeZE5cK6ct
-	IWBDdCsHa/NARxZQtwLLKL/dohfcL+6s6+MryxUQSzmdmLeUOzrwAZS5L+/2DgSDOCFnhV8l2xx
-	sw+7EsE+INwrbO57gMdq5ghWqD9YCdgGhegfLyBzqSGrQIo8EYI0Niinst2tnrKr+fvV53Dzfgv
-	JlQEr5LySuM6GRVUA1nU8sDUP0gyJkv9dlrUkignxNQsCZJNDtlWvQn9KRgQJ9KCb3J136fyphC
-	2zQQ8xQcAwegiy/PKZyNyLso0czD6PHwQAlfCPhGlzdW9lf60P6ThFmV+gzaFdZBcqa7CyhNvx0
-	ENlE4mNnYmHHeQbMULng8jUzTQnajE/RYGJFjfyT/FHaNx7PTjVoUbSrf0YkLViRNQijNvcp4bi
-	nRJCgLA6h2LttvgdlgKgXZnWuNIMFfGCZFdPiyLPz9Q8rEz/rY1hK6TbzV5/DUIpmlrlNVvfwYv
-	EJUI90DP8uP1vIePDfmCsglRrKQAk1tusEUKE2P7mkk/q1Dw9RIhfoi7tEINsxhb1kwGm9bW8P/
-	+k8/eUGM2CJmcVVYOyQWticvbp4KQGqTBik4AKaYmo5s3ag71RRR0bhFsIdmIEt0/Jf7MR3jr3D
-	KvZ6tzhuTMk1jB2IX1R0l+1KGhQHVzJYFzUHciSN0rQ8HPKTd++BqsR+TR0IxyODLRbiXanm50c
-	wGsAtIaV5ngDc8EXMPkLXnNMjN7nVL9Qaw==
-X-Received: by 2002:a17:907:9693:b0:c4c:ddd1:d006 with SMTP id a640c23a62f3a-c513ab47f40mr2290103966b.38.1795991392620;
-        Sun, 29 Nov 2026 14:29:52 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([217.26.234.239])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc679bsm1100463766b.63.2026.11.29.14.29.51
+        d=1e100.net; s=20260707; t=1795994947; x=1796599747;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=S9KR9uNGedIlSFK4R7Pur3jGBOSowd/Kcd0LlbyzS6g=;
+        b=vIultnJEfcm9TE+3a76H+LHkhbhA1aXNewazglXa7ta3/oL5cpDPTZdY6QsInyje2S
+         2UB1FA1mQ10BqO/aT6gGdB/zWxrGW9VHLGXLaO0ruqHE/nFCC2jnT0cvQe9Dwsewg95u
+         ufjhipy8/rvRyYnYmhrieVx9qsASSK+WP+B0CuQwKGkzErcmjpgNx5Hv3qaBUSUe4a2v
+         pZwU1OTwYI+x6oL9W52zSIM0wtgQ77RrUntKo+I0lE8nNfe9J9U7haezfdCi93oag84/
+         TZqe3emAe0DShgZxcRDCvXfyzb4vuq5MrYwXl5rqdSx+VU4HmDXmSFPx4XZJ9Y1mU3ng
+         xSag==
+X-Forwarded-Encrypted: i=1; AL+hErGlZVVvZiP/gM50w+GGXQsTwoIzsXlwjRb2WeGh+xSf7FTxWmcBD+UUjqrppRkvO4z6rrd2pfkYR4Osvorv@vger.kernel.org
+X-Gm-Message-State: APuU4Z+bus+5ETeZQyEKn9gjcfLUTSslkHLFGaPUNje11FGFwfkPuu2n
+	P0FNQ5O1GCj0lrrmcERo7BIziYFFcGwqO2fBfLVs2pt6KLMd4SJNoiIs
+X-Gm-Gg: AZFdTZfGJmRyekH2mFYqJZukrNF2Or0aZcQdyxoQ6YAmrKgkvFxWyghonER4ZMyNe4I
+	35OvJEN3gtnNIr5rprpheF2Dx8o6uAx6lq8AFqdPGWW3qVVEmkVyspum73mDlUtdaStTB3aLs+r
+	tjxRjwCT3QyEQ+QTvsDOKE7olV4Ri29IcXL1I8Qx3P0ze9f3U2Ha5zHTuCZfq+NRggJScWPWU2e
+	NKqfrNvj/k68P4Abd4YlLLazKEZJHgUKFb2xaOmoA5kt/99Gzlmj7Ka/1gXLJGlhcEghxZ+51Eu
+	XNM4uEiyb89CLEppz+iuRcYkTy0njUOhlS2gypl9l0rjdaGgoigejRALF7EqonXioyFYmeJ8Iob
+	2BwIt/t78o0XhWKZ8BYE0p/FsZ1HOdxxwDXNf7YH3XoT3VlHgLcnSXqZgDDJnbVg2IgtBEdWIJ6
+	naCB3rp7JeA3HxQP0d35rL2T4Xlc6XRVfXOqMU/FKql4VNqC8MXF/XBRfJGB9+bzCJ7wNElVOq0
+	1HUzydCGwst/RD1KI/WDq3OtdWZIjaXNQCVoUTLrcDT4zkVEhWD8xKV/ir/FQa8jlJjxoipOGM9
+	o7oO6bxOBplndsQCQvpBaFgNTqZENngeMlYnEQ==
+X-Received: by 2002:a05:6a21:e089:b0:3f9:20d7:984a with SMTP id adf61e73a8af0-4014a17aa71mr37579473637.13.1795994947063;
+        Sun, 29 Nov 2026 15:29:07 -0800 (PST)
+Received: from DESKTOP-NM9EKIA ([2001:e60:8508:45d6:1d71:59c3:f3cb:3c30])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cea7c29sm16505073a12.1.2026.11.29.15.29.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 14:29:52 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>,
-	George Moussalem <george.moussalem@outlook.com>,
-	Ziyang Huang <hzyitc@outlook.com>,
+        Sun, 29 Nov 2026 15:29:05 -0800 (PST)
+From: Joonhoe Kim <26rote@gmail.com>
+To: Vladyslav Tymoshchuk <tvlad744@gmail.com>
+Cc: andersson@kernel.org,
+	konradybcio@kernel.org,
+	sre@kernel.org,
+	heikki.krogerus@linux.intel.com,
+	gregkh@linuxfoundation.org,
+	neil.armstrong@linaro.org,
+	abel.vesa@oss.qualcomm.com,
+	jishnu.prakash@oss.qualcomm.com,
 	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH RFT] clk: qcom: gcc-ipq5018: pick the GMAC1 125 MHz config by the UNIPHY rate
-Date: Sun, 29 Nov 2026 23:29:51 +0100
-Message-ID: <20261129222951.2110053-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
+Subject: Re: [PATCH v2 0/5] soc: qcom: pmic_glink: Deliver notifications from a freezable workqueue
+Date: Mon, 30 Nov 2026 08:29:07 +0900
+Message-ID: <20261129232907.451-1-26rote@gmail.com>
+X-Mailer: git-send-email 2.55.0.windows.5
+In-Reply-To: <20261129134442.579-1-tvlad744@gmail.com>
+References: <20261129134442.579-1-tvlad744@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -108,136 +108,48 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The GMAC1 RX and TX frequency tables list 125 MHz twice: UNIPHY / 2.5
-for a UNIPHY at 312.5 MHz (2500BASE-X) and UNIPHY / 1 for a UNIPHY at
-125 MHz (SGMII). With a plain freq_tbl and clk_rcg2_ops,
-qcom_find_freq() returns the first entry whose rate is not below the
-request, so the second entry is never used: at 1000 Mbps in SGMII the
-RCG divides the 125 MHz UNIPHY clock by 2.5 and gives the MAC 50 MHz.
+On Sun, Nov 29, 2026 at 03:44:36PM +0200, Vladyslav Tymoshchuk wrote:
+> Joonhoe, I dropped your Tested-by, as the queueing is new. Could you
+> check this version?
 
-Describe both configs under one 125 MHz entry of a freq_multi_tbl and
-switch the two RCGs to clk_rcg2_fm_ops, as gcc-ipq8074 does for its
-port 5 and port 6 clocks. __clk_rcg2_select_conf() then takes the
-config whose output from the parent's current rate equals the request,
-which is UNIPHY / 1 in SGMII and UNIPHY / 2.5 in 2500BASE-X.
+Tested on a Lenovo Y700 Gen 5 (TB323FU, Kaanapali), with the series on a
+v7.3-based tree, a USB-C monitor (DisplayPort alt mode, MST, USB 2.0
+hub) and a charger, in s2idle:
 
-Fixes: e3fdbef1bab8 ("clk: qcom: Add Global Clock controller (GCC) driver for IPQ5018")
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
----
+- Unplugging the monitor woke the system through the UCSI notification.
+  The notifications held back during suspend were passed on after the
+  tasks were restarted, to ucsi_glink, then to the altmode client, which
+  set the FSA4480 switch. No errors.
+- With the UCSI wakeup disabled, plugging the monitor in did not wake
+  the system, and the notifications were passed on after a power key
+  wakeup.
+- With only the qcom_battmgr wakeup enabled, plugging in a charger woke
+  the system.
+- Plugging the monitor in woke the system about 26 s later, when the
+  firmware sent the UCSI notification.
 
-Notes:
-    RFT: a run on an IPQ5018 board with GMAC1 in SGMII or 2500BASE-X is
-    welcome. George and Ziyang are in Cc for the OpenWrt patch that
-    comments out the UNIPHY / 2.5 entries of both tables for the same
-    reason; with this change that patch is no longer needed and 1 Gbps on
-    a 2500BASE-X link keeps its config.
-    
-    The selection was run in a userspace harness that compiles
-    qcom_find_freq(), qcom_find_freq_multi(), calc_rate() and
-    __clk_rcg2_select_conf() with the GMAC1 RX table of this driver:
-    
-      before (freq_tbl, clk_rcg2_ops)
-        SGMII 1G         uniphy 125 MHz,   request 125 MHz   -> / 2.5 = 50 MHz
-        2500BASE-X 2.5G  uniphy 312.5 MHz, request 312.5 MHz -> / 1 = 312.5 MHz
-        2500BASE-X 1G    uniphy 312.5 MHz, request 125 MHz   -> / 2.5 = 125 MHz
-      after (freq_multi_tbl, clk_rcg2_fm_ops)
-        SGMII 1G         uniphy 125 MHz,   request 125 MHz   -> / 1 = 125 MHz
-        2500BASE-X 2.5G  uniphy 312.5 MHz, request 312.5 MHz -> / 1 = 312.5 MHz
-        2500BASE-X 1G    uniphy 312.5 MHz, request 125 MHz   -> / 2.5 = 125 MHz
-    
-    I used Claude (Anthropic) to help write these patches.
+A restart of the remote was not tested, so patch 1 was not exercised.
 
- drivers/clk/qcom/gcc-ipq5018.c | 44 ++++++++++++++++++++--------------
- 1 file changed, 26 insertions(+), 18 deletions(-)
+The first run of the plug test hung in resume, and the watchdog reset
+the system; a second run was fine. This is not from the series. In the
+suspend before it, the monitor had been unplugged: pmic_glink_altmode
+passes HPD to the DP bridge only for DisplayPort notifications, and the
+firmware sent only a notification with the USB SVID, so the bridge kept
+reporting the sink as connected. My tree replays the last HPD state
+directly from .hpd_enable on resume (Yongxing Mou's pending patch [1]
+does it from a work item), and the DP detect this started kept retrying
+AUX until the 30 s hardware watchdog reset the system. The same resume
+also logged a USB PHY init timeout, which I see without the series as
+well. Without the series, the same stale state stalled a later resume in
+my tree for 33 s, with nothing plugged in. I'll send a fix for
+pmic_glink_altmode separately.
 
-diff --git a/drivers/clk/qcom/gcc-ipq5018.c b/drivers/clk/qcom/gcc-ipq5018.c
-index 37ccdc44a8..d749d940bf 100644
---- a/drivers/clk/qcom/gcc-ipq5018.c
-+++ b/drivers/clk/qcom/gcc-ipq5018.c
-@@ -682,13 +682,17 @@ static struct clk_regmap_div gmac0_tx_div_clk_src = {
- 	},
- };
- 
--static const struct freq_tbl ftbl_gmac1_rx_clk_src[] = {
--	F(2500000, P_UNIPHY_RX, 12.5, 0, 0),
--	F(24000000, P_XO, 1, 0, 0),
--	F(25000000, P_UNIPHY_RX, 2.5, 0, 0),
--	F(125000000, P_UNIPHY_RX, 2.5, 0, 0),
--	F(125000000, P_UNIPHY_RX, 1, 0, 0),
--	F(312500000, P_UNIPHY_RX, 1, 0, 0),
-+static const struct freq_conf ftbl_gmac1_rx_clk_src_125[] = {
-+	C(P_UNIPHY_RX, 2.5, 0, 0),
-+	C(P_UNIPHY_RX, 1, 0, 0),
-+};
-+
-+static const struct freq_multi_tbl ftbl_gmac1_rx_clk_src[] = {
-+	FMS(2500000, P_UNIPHY_RX, 12.5, 0, 0),
-+	FMS(24000000, P_XO, 1, 0, 0),
-+	FMS(25000000, P_UNIPHY_RX, 2.5, 0, 0),
-+	FM(125000000, ftbl_gmac1_rx_clk_src_125),
-+	FMS(312500000, P_UNIPHY_RX, 1, 0, 0),
- 	{ }
- };
- 
-@@ -696,12 +700,12 @@ static struct clk_rcg2 gmac1_rx_clk_src = {
- 	.cmd_rcgr = 0x68030,
- 	.parent_map = gcc_xo_uniphy_gcc_rx_uniphy_gcc_tx_ubi32_pll_gpll0_map,
- 	.hid_width = 5,
--	.freq_tbl = ftbl_gmac1_rx_clk_src,
-+	.freq_multi_tbl = ftbl_gmac1_rx_clk_src,
- 	.clkr.hw.init = &(struct clk_init_data) {
- 		.name = "gmac1_rx_clk_src",
- 		.parent_data = gcc_xo_uniphy_gcc_rx_uniphy_gcc_tx_ubi32_pll_gpll0,
- 		.num_parents = ARRAY_SIZE(gcc_xo_uniphy_gcc_rx_uniphy_gcc_tx_ubi32_pll_gpll0),
--		.ops = &clk_rcg2_ops,
-+		.ops = &clk_rcg2_fm_ops,
- 	},
- };
- 
-@@ -722,13 +726,17 @@ static struct clk_regmap_div gmac1_rx_div_clk_src = {
- 	},
- };
- 
--static const struct freq_tbl ftbl_gmac1_tx_clk_src[] = {
--	F(2500000, P_UNIPHY_TX, 12.5, 0, 0),
--	F(24000000, P_XO, 1, 0, 0),
--	F(25000000, P_UNIPHY_TX, 2.5, 0, 0),
--	F(125000000, P_UNIPHY_TX, 2.5, 0, 0),
--	F(125000000, P_UNIPHY_TX, 1, 0, 0),
--	F(312500000, P_UNIPHY_TX, 1, 0, 0),
-+static const struct freq_conf ftbl_gmac1_tx_clk_src_125[] = {
-+	C(P_UNIPHY_TX, 2.5, 0, 0),
-+	C(P_UNIPHY_TX, 1, 0, 0),
-+};
-+
-+static const struct freq_multi_tbl ftbl_gmac1_tx_clk_src[] = {
-+	FMS(2500000, P_UNIPHY_TX, 12.5, 0, 0),
-+	FMS(24000000, P_XO, 1, 0, 0),
-+	FMS(25000000, P_UNIPHY_TX, 2.5, 0, 0),
-+	FM(125000000, ftbl_gmac1_tx_clk_src_125),
-+	FMS(312500000, P_UNIPHY_TX, 1, 0, 0),
- 	{ }
- };
- 
-@@ -736,12 +744,12 @@ static struct clk_rcg2 gmac1_tx_clk_src = {
- 	.cmd_rcgr = 0x68038,
- 	.parent_map = gcc_xo_uniphy_gcc_tx_uniphy_gcc_rx_ubi32_pll_gpll0_map,
- 	.hid_width = 5,
--	.freq_tbl = ftbl_gmac1_tx_clk_src,
-+	.freq_multi_tbl = ftbl_gmac1_tx_clk_src,
- 	.clkr.hw.init = &(struct clk_init_data) {
- 		.name = "gmac1_tx_clk_src",
- 		.parent_data = gcc_xo_uniphy_gcc_tx_uniphy_gcc_rx_ubi32_pll_gpll0,
- 		.num_parents = ARRAY_SIZE(gcc_xo_uniphy_gcc_tx_uniphy_gcc_rx_ubi32_pll_gpll0),
--		.ops = &clk_rcg2_ops,
-+		.ops = &clk_rcg2_fm_ops,
- 	},
- };
- 
+Tested-by: Joonhoe Kim <26rote@gmail.com> # Lenovo Y700 Gen 5 (TB323FU)
 
-base-commit: ef922b721a5e99348fc1f5801fdeb427ee14ee9f
--- 
-2.53.0
+Thanks,
+Joonhoe
 
+[1] https://lore.kernel.org/all/20260803-drm-usbdp-preboot-v1-1-2539b362be00@oss.qualcomm.com/
