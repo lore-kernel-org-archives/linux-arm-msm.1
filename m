@@ -1,103 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795911922;
-	b=ezGBUw+BS3Bn5kMARbRo/+U9Fqxa3GfII+c7XmAsTAv/x5nL+rrOKCJVcXtMlC9yyfgQ
-	 /MFxMWa9Tvjq7RQdP7LibcZ4gbFH6fWgh5fTxdTouivI1scwMxwTXBVRYvchA6aMs/gz8
-	 79lH2mHqY7aD1hWASUD069F1uLhu5tRHq+89be9QR75O48pSLRSHsKtMqUFnM45huZVbf
-	 1faYJv83YIQ9VQ4pUldqDtnZylDXvM2jyfZgMzk5QO/f5K/vLrTqfPd7jQDlWbIr6aXrG
-	 8OwHEKcStqZRRR1z30yz+p0TF/kqbNWgUeZZBNrOC1Nis0ABN9vLvLlRJzpG0saw4Tw==
+	t=1795912138;
+	b=txTlzX49ytKaYn0CIEpYSjl9LJQei0p8KgYyEN6DOqpaMMz9pzgS5FvINHHSljlQ6PU9
+	 GdInOEx7ghdFmPsGSS3q4tipnnzWoEJ6O+42pbtvJt0Kg4Yiu9YRiq0kLP13FHS1eUdMP
+	 GmusXbdwGJsPo/oVTP5vTGZ8+HAeV9g81znHniYBhod68fx8MW5ktRK4/nRM9ZdizPhap
+	 K4mXjh6iyrfrPhVJBOs1mBvswAqlEfUq6RCfq8PsIz7B4HgbF21fyxvNw2MpUfhy2BfUE
+	 X8PNtgywHaVcV/J3gOTFUdyZ/ZU5S8KuV9+PFH08iQb5PKnn5NFuWmeyTrOK8T1SdQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795911922;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=/I3gbhDNSEvY5ogEezEX/8IQFGND5YNp/2ByanVuv34=;
-	b=vJnrany+RZVvj9APE6wL9DL45b3m265Hq2ibtsw1r5AUjMtJc+huWIutuW8W3AfF7rXs
-	 er6Nn5mtyg8huBbH5OUpZe/8r0Odn+i/VwPmzrdxSIjFSDxW3zCF886R5sgqu7gZyiLI+
-	 qqqn0xnn/9AXlLe/5l9adyRkyhUJ9nG+U4QhIzLZIkvp/qBcFl/mbODCR8uZCpNVxJPeQ
-	 QEFE23VZg/b/FNy0xiY0Ti0gTAOhHL+tcxkzzhBNRmgkrT0xrWHJ39OY+yBNnG5kQVO6a
-	 gLce2QHDmthqhFZRf8mxUf5yFIOIgiSMlcR8pTogyPPNz6QTbUn34D4fhNcm5MX4YcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795912138;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Z/fNg/Hl4BkQDJjktjuZmGdeH92EHicCIkP1ZA7SGaI=;
+	b=4HIzN5TEM3DdcyAozOjdDw86Qu7ssQ5ljypgghlW+YWJu2ele/zEzThjoDf0KNgOhyKS
+	 oW3XNiaFTsisTuaLTQxn+kEkYYDPRsgStuJDUjmnxytbVUe1pU/A6Q53jD1qLBZzW71CO
+	 dg73weC4idWJh+bQkUEaNcVxq4D22HqkEOmET7sPqzWOnVcnO4g8LSejMcp08pJn/itNP
+	 xDXeakTCGXPFnf5fvpSbwV6rEtrzHk3+DXJw9QtVDYbwy/QgKWixMKRdqRTcehv+ioOIK
+	 fgBu3AlBJ8jGjQKViU2kMWLhbc3tk+MzEPGQ8kTjMbPH5JULdAcO/TTYD6E93AsxnYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="f1O/rDKl";
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72CE7606A330
-	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 00:25:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72CE7606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=TYUHVPpe;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 50B4D606A31C
+	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 00:28:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50B4D606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f1O/rDKl
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-49412eb1474so6101606f8f.3
-        for <linux-arm-msm@vger.kernel.org>; Sat, 28 Nov 2026 16:25:22 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=TYUHVPpe
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795911921; x=1796516721; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/I3gbhDNSEvY5ogEezEX/8IQFGND5YNp/2ByanVuv34=;
-        b=f1O/rDKl3YgCkUimvtb8KD61uySl9OFypMdWzxOuI7e8EWvegx8qPqJeot7aUSGXkz
-         NO8uR1AjNKmOMWnih33f3tp9pHIGX66sUX0hFVvFSXUX4B+/moPicLPAHjc8V0Pd41y4
-         o2PVl8Gygyog3OlVgJwa9Pp64pK+T3GTBhfaeg6GM2ZRZfyilOUZzWVHTCOuMTvThauL
-         nVAM6biMVwgS4zPitsL6Aoqs7YE7hQ7jB4DflvFqZ3KquZcxuIf21GLKUilRGsJb0xD9
-         lZ7XOwV3DPkBwn9cGAVC5T60okwmVpWI2ENPvNVWFo2zgwKqe0WfcS3PAQTSMtKUv2/p
-         owxQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795911921; x=1796516721;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/I3gbhDNSEvY5ogEezEX/8IQFGND5YNp/2ByanVuv34=;
-        b=y3fUeRid25nATNOKDKwuPzD8evHxQWpS7cOt1XerwmZTDXxUDpte8KDa5iLEZwG08M
-         inAVyHyuZDCquRiDkW0LEQh5lVZPwkHG6v+qy/p+1d9KpTwLjFnDbXKkvKg5tk6Wj1lh
-         xMbD70RKOn/zZ2UbzXNrEAFW2B+aGYqsGGpHqpOwHKf3iH9Nj6UQhTCDz8P7wyvTd7at
-         oLNIx4zfO8nssfPR4q8jfzKvtxWdksclYy4Xt2XU4KEOYED8yXNOC0Nz7xZCX9Yumu5H
-         yi9E/K5u6mM0ytEPDkDSZ7YiXinm0tQkg3t3rL9aURdW1XtU+78Ri7WtLYHcxYZhkvyK
-         vyBw==
-X-Forwarded-Encrypted: i=1; AL+hErEowDAXpZZZA7zvMLK8PPTfRUhopYnHmhNHmhIh8WFdEto/W86bKv84fijXXZEZYzinGkjnT5lZaq11zc0l@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Utqf5MjD697aprV0/uvXjJIPzMviiVcyTjQxQEFhjjYNVX6JO
-	zqa9f3oEAgVp0CpCRHjnaD7mixl+KeFKMifXWFQpcJeiZPnpa4QecGskObobDTRXHUU00g==
-X-Gm-Gg: AZFdTZcCH8PenjBVB1nCxWRbRHrfCX40GBjiEBmYo3tNM1gNs4q5vtYzpDh5pJhOvLP
-	b5Od3+D8MRr1PcTIXdLbBqU9l1ZLSVUZ3+DF4ql0DntFFlDh5mMAdzC5TFugswmv9kZgsnfyQ2x
-	Yj6hlGkcka6pC9p6/QoaSYTBnNc/P8uTAhG+mrFPd858ospmG0ubhG0+6Fy5b6tPla0IH3B3JBC
-	YPbriWJdZWDqZC9c+dW8QzfI7pa0q0cUqzpY/3OQwM9i6K6GoDOOcsvmiFPquM8xVC3bwYJ9tyu
-	ROZsMnbk84w/tAMHJKdWkHT7NGGngaaLv2I+vWHhPJmdFdKJ/FX/acSIuKjNeWslNr/vU481198
-	XniIFoyTBW6vABdjbjLS0H2IiwiiZZUpYitkOYMiBGGSZVmz0O2pLdijjPRhsHh5XWJBikmdKcK
-	b0Fqce7ZR+CtGqush/csgXAvSBL9gqUUnl4nc3YOGCywpfcU/BqVLlDE7j64jWOKPok0jSQu7ct
-	1UT7yOWoHqmcRkT2zIQVqAj/bG6yzEnc+3kTkrmTTor/R4zwqw1GnoVvlsMQQx3VUVLtARiugh2
-	MTIX7SprfIF0Lz+1xAc+8Fu5SYxmi8CM8PGoR/ip4pKhQT2Pmy/3D5FBw0sKNqcr8juZwXwt1wE
-	=
-X-Received: by 2002:a05:6000:2386:b0:4b7:6dcb:e90c with SMTP id ffacd0b85a97d-4b76dcbead5mr32041560f8f.17.1795911920752;
-        Sat, 28 Nov 2026 16:25:20 -0800 (PST)
-Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b70c05b9desm31325618f8f.54.2026.11.28.16.25.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 16:25:19 -0800 (PST)
-From: Vladimir Bely <vlwwwwww@gmail.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>
-Cc: David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Michael Srba <Michael.Srba@seznam.cz>,
-	dri-devel@lists.freedesktop.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Vladimir Bely <vlwwwwww@gmail.com>
-Subject: [PATCH 2/3] drm/panel: s6e88a0-ams452ef01: move display off to disable callback
-Date: Sun, 29 Nov 2026 03:25:11 +0300
-Message-ID: <20261129002512.993570-3-vlwwwwww@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261129002512.993570-1-vlwwwwww@gmail.com>
-References: <20261129002512.993570-1-vlwwwwww@gmail.com>
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=Z/fNg/Hl4BkQDJjktjuZm
+	GdeH92EHicCIkP1ZA7SGaI=; b=TYUHVPped4erLqabMnF0ByiO8cSICWHZu7Hp9
+	uYLbCCL4qp9HaLRjF7u86vlSWhtGoOyG0LYtXCBsWIIbyleHioKfEzDs5+0sOYK7
+	3iEoMKEQxw1r51dpSHdZI6dlOjGncMW5HBjxCOWIg0IVEW8R10BYepCJLKO3qJfi
+	zQgddg=
+Received: from [127.0.1.1] (unknown [114.214.184.233])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgAHgja9cQtrQycKAQ--.3352S2;
+	Sun, 29 Nov 2026 08:28:45 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Pengyu Luo <mitltlatltl@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH v8 0/2] arm64: dts: qcom: sm8750-lenovo-elden: add the
+ Lenovo Legion Y700 Gen4
+Date: Sun, 29 Nov 2026 08:28:45 +0800
+Message-ID: <179591212561.1836549.12517250683871348187@mail.ustc.edu.cn>
+In-Reply-To:
+ <CAH2e8h5UCUz0hv203SsZROm_fTRptUzT96Y=ZBNozvD7ntweEg@mail.gmail.com>
+References: <20261125091309.124354-1-xiaqinghuan@mail.ustc.edu.cn>
+ <CAH2e8h5UCUz0hv203SsZROm_fTRptUzT96Y=ZBNozvD7ntweEg@mail.gmail.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -107,64 +64,32 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgAHgja9cQtrQycKAQ--.3352S2
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUU5A7k0a2IF6F4UM7kC6x804xWl14x267AK
+	xVWUJVW8JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
+	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r1I
+	6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r1j6r4UM28EF7xvwVC2z280aVAFwI0_Gr
+	1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAS0I0E0xvYzxvE52x082IY
+	62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7V
+	C2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxAIw28I
+	cxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2
+	IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUXVWUAwCIc40Y0x0EwIxGrwCI
+	42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42
+	IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280
+	aVCY1x0267AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjxU7LZ2DUUUU
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREGB2sLZCEC1wACsj
 
-Currently the driver has no .disable callback and only sends
-MIPI_DCS_SET_DISPLAY_OFF in unprepare(), after the DSI host has already
-stopped the video stream. Because this is a video-mode AMOLED panel
-without internal frame memory, leaving display-on active after video
-stops produces ~160 ms of visible noise/stripes on every screen blank.
+Hi Pengyu,
 
-Add a .disable callback that sends display-off and waits 35 ms while
-the video stream is still active, keeping sleep-in in unprepare().
-Tested on Samsung Galaxy A3 (SM-A300F).
+Thanks a lot, that is very generous.  I will not add a Co-developed-by
+tag then; the cover letter will keep a reference to your original
+submission ("[PATCH v2 0/2] Introduce Lenovo Legion Y700 Gen4",
+2026-07-26) and credit the binding entry to you, which is also how the
+current revision already phrases it.
 
-Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
----
- .../drm/panel/panel-samsung-s6e88a0-ams452ef01.c | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+No further work or involvement expected from you -- enjoy the rest.
 
-diff --git a/drivers/gpu/drm/panel/panel-samsung-s6e88a0-ams452ef01.c b/drivers/gpu/drm/panel/panel-samsung-s6e88a0-ams452ef01.c
-index a4063a5af..43502a3ea 100644
---- a/drivers/gpu/drm/panel/panel-samsung-s6e88a0-ams452ef01.c
-+++ b/drivers/gpu/drm/panel/panel-samsung-s6e88a0-ams452ef01.c
-@@ -82,8 +82,6 @@ static void s6e88a0_ams452ef01_off(struct s6e88a0_ams452ef01 *ctx)
- 
- 	dsi->mode_flags &= ~MIPI_DSI_MODE_LPM;
- 
--	mipi_dsi_dcs_set_display_off_multi(&dsi_ctx);
--	mipi_dsi_msleep(&dsi_ctx, 35);
- 	mipi_dsi_dcs_enter_sleep_mode_multi(&dsi_ctx);
- 	mipi_dsi_msleep(&dsi_ctx, 120);
- }
-@@ -110,6 +108,19 @@ static int s6e88a0_ams452ef01_prepare(struct drm_panel *panel)
- 	return 0;
- }
- 
-+/* Blank the panel while the video stream still runs, it shows noise without */
-+static int s6e88a0_ams452ef01_disable(struct drm_panel *panel)
-+{
-+	struct s6e88a0_ams452ef01 *ctx = to_s6e88a0_ams452ef01(panel);
-+	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
-+
-+	ctx->dsi->mode_flags &= ~MIPI_DSI_MODE_LPM;
-+	mipi_dsi_dcs_set_display_off_multi(&dsi_ctx);
-+	mipi_dsi_msleep(&dsi_ctx, 35);
-+
-+	return dsi_ctx.accum_err;
-+}
-+
- static int s6e88a0_ams452ef01_unprepare(struct drm_panel *panel)
- {
- 	struct s6e88a0_ams452ef01 *ctx = to_s6e88a0_ams452ef01(panel);
-@@ -156,6 +167,7 @@ static int s6e88a0_ams452ef01_get_modes(struct drm_panel *panel,
- }
- 
- static const struct drm_panel_funcs s6e88a0_ams452ef01_panel_funcs = {
-+	.disable = s6e88a0_ams452ef01_disable,
- 	.unprepare = s6e88a0_ams452ef01_unprepare,
- 	.prepare = s6e88a0_ams452ef01_prepare,
- 	.get_modes = s6e88a0_ams452ef01_get_modes,
--- 
-2.43.0
+Best wishes,
+Qianhui
 
