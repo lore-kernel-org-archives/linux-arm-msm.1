@@ -1,112 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795961547;
-	b=ytnYHSsJc/sl/zY6hYfE15pcgX88SOK5YvHUqUxqfpiYZNA/vP/ZtJlfGzIQBPefPg6k
-	 sAQMWJbk7AqQk4KyEKcNoWBAgTCvvpAIextQfRRE7QcxdBzAKnLPGFuv92ZC/9AA0YeEA
-	 YKylaMmW87kqa0xypRzn+A4L4trGjcues1cKTLoyC689K8aoSrDbRHAWTITmxVdvmA3fK
-	 Tp9GIUuruy0j2gMaLCP4axBhaif3fx225+gzTVSUL6XgE38SYED7+5L15OZykrRCy5u9o
-	 BgKe+ecHIGbw8WHy8g7Ggp/YIh2b+RLMunK7Yy0bLPSO7SLmts8Mftec9qthLJuRD7g==
+	t=1795961568;
+	b=MJFtKuQ3URXuTQ4F3nzg/j1rpRRUfURNHUnuneWdS6Rmz0rqqyzEoJuu0OSF1dqsxtv5
+	 mXLCsBRbQDcvaioGSLnkvUQqt3aIrcexX8YaIddpsUEMfeG0i9NUViowHiu5p1ogLYmrs
+	 Hlz7ka5/H0lqv7ZtckW4gzrX10KAE+0S0DuPOizqWFgp9g9wL4rb1nkm041a5YW415YNd
+	 DOXw3Sfaqfy7SC5+lbDvpoSkANYR70d9Ur8wyCP0nwrXiMZmoeJeLE+ta9eRZI30xcYHj
+	 2xyHl9jMq5NCgBCcDsrZDWmcbJKoRQE28X/ujDfLpMneLUXcOtNw2aLo7IJFiWAFi5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795961547;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795961568;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
 	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=cGNfEnSk3IgI9vq0w2ghDc5em/4RfwTTtAe14XHVCiA=;
-	b=FVPhfA0s187UhDHtlDjDiiGKRYN3TE2YXdiqhPT0FQ4UMKNMpdpv0G0aVJn4OHVCDxvY
-	 jMCV+Chpu1jkwT7INBIUhNX/MrZIMyB/8ikc7HFH5WQDRV+yqihHAkhmzQ8qR9/duiBE1
-	 uv4DAih8mnGHSoxZrA4Omp6yYJjZfu8H4m3WW9wJXrpDNJQKR1sMP0RPDXoPOClSfBjbc
-	 kpoeP1unuxaXFgquDjSGChmkk63xz3HMIoUKBNw9zdkJW82bzlxKk8KED5Lwp7ZxBf8sP
-	 E7bRXeybovzUO2VWAH9vYKz5QNHA7+5bQ+M9KCGPML6VFDws9w0V8BHRC2xg+JDIr6g==
+	bh=0+gjw3hiXU15mERUgiThvnJCghcyT1trUrI1Bjby998=;
+	b=a/xoXo9KQpi2EjDScJIk0scVuDySjTEj8SI+j588ZAZxjQnmYX1Dmt+JhvhGRX/bclBg
+	 DPQSEdJUkr/XQSGfwp7LqYsXXz+EL09r612Ulwava9bfUvia3UrKX6Z9/rLxV6y/vnpQm
+	 vFOoU8I16aEbHz8GOQDltmt6tvxmltQo2zfDaHTaJH2ICaFfJmVXDrpj3dqGZRjjWl1RW
+	 y4VrZ/pL1IwN47rbuSnx1Z+z4VMAYJB11cc+Jwaa3B7oCWLelnV4uQih89bq7gchlJ0qb
+	 LzITwZtfU9pqaCv6b7VUy6x0xLDQXL2FZM0Xzs5gyrNaLjg9fT8hPf/qn3wzO8dwfXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="QBGsdnp/";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CJWlPrr8;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Rrp9nYG0;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MfdmLq8P;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9668606A327
-	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 14:12:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9668606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 846E0606A333
+	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 14:12:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 846E0606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QBGsdnp/;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CJWlPrr8
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6ATALoqe3020931
-	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 14:12:26 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Rrp9nYG0;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MfdmLq8P
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6ATALfKO3907821
+	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 14:12:47 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	cGNfEnSk3IgI9vq0w2ghDc5em/4RfwTTtAe14XHVCiA=; b=QBGsdnp/xhZBM0Nt
-	6cEikSmlTx3zZgeuOSAGnN/E8AaOrrbD4AZslohFhxSp9ZO3mUtBxvj9Dfb4VvYN
-	bcXSWqwT0fkWv5MtfFRwhKfbf7dhNJUc4qBcK5uUZ0srhSvI1aqMIAwDa4zcE3Yr
-	bEiCGxE6u+XGthpyRsnLwwLnw2Dz5hEA2wMk6qN1yFaPhmHGwj33zqUr5VCkoJ/R
-	vclgll0L81fJLZ2y4zKPJY5Zpa6i/h5thG6s5usJmU/fQ2G3jv9Wt7g40wI30S4N
-	JNGZyhux/M2te149zxAsSJxWAWaWOSudtR2MhiO3rgSkbRHoIqzBvF9vX8GhCYEW
-	HXVViw==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7qqek0m2-1
+	0+gjw3hiXU15mERUgiThvnJCghcyT1trUrI1Bjby998=; b=Rrp9nYG0IvV9RXrJ
+	1EJEotNGdnZNw7XwUny1EmyCRT1sqHwrv92NTvEAuik75irK8pU9UpRNZtqdkW0y
+	tQw3nVimEGkLerdQR5ByHfrv4ADJRXFOXNqCbqOlgH2crAAViacqMu8q4Dg4J0Lf
+	JfU7+uXJVxqIAKnOffBqtXGm8safc09gpC9GsRV93b6hqzTBk3DrAlzAfju4r5R1
+	lycM1sHLP1N6Bb/P8mLe0akBRfUljtnxQGMxuEg4r3Xbi9PUKOlJbQrAC/xP6TWA
+	1TnMAFyg/K9eWj+d7LBWMrxTnZwelSlTEETy1TSUij0Sdry8vLNDf5eOYiEwAY1K
+	XPKiXg==
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7nwsua36-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 14:12:25 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-382af5cfc58so1466755eec.0
-        for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 06:12:25 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 14:12:46 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-386b8624cf7so1850499eec.1
+        for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 06:12:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1795961545; x=1796566345; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1795961566; x=1796566366; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cGNfEnSk3IgI9vq0w2ghDc5em/4RfwTTtAe14XHVCiA=;
-        b=CJWlPrr8TcGJMNvvWf77xiRXctht+oHkg9oycRN1RM+PN6c9PU4okxCk50yVdP5Ql+
-         hVgfwZUd7SU3JsranpKdxRBCOjSjlyesGmfh7LIm6FLBBoV19IWYdaz21Gn3UlqEQGyw
-         QPBfshbcldFe64vGRDTuN3UOAhU17lSLI5ffHdrW/M08AcMX0B0KHBkG50JnEFqAu/Vr
-         5LnUjHSgUwTPmEnBKzEkKj3UBf/UzE8qRgXBj0scl0JTjB9S6s6ohmAwNsqQ0suusMQW
-         2cj+nGQ4besth3NYjDiWv1X2pByLBOaiCVElCRkCkeK0aKejK37putsHO2IyzSITeFTj
-         Jujg==
+        bh=0+gjw3hiXU15mERUgiThvnJCghcyT1trUrI1Bjby998=;
+        b=MfdmLq8PQUirvojr1xs4Ht4go/ABd5p7h8rDHApJNx5FjXHJxgAxhHasXsiqcTXMDA
+         CzrNTiMX0eV1pK9tZ2Yb1Reb+BCPgZsxO6P6efKoAf6Zgod2fwULqzGEme7SnTu2FGMR
+         ZUpmAHuYWlwfHvjLlya6YUKWNy9IUOfLr2Q6GDcD3Qhvn/EfW/VUZIPLbdc0kAEsh0jh
+         X9fqCIMB/Kt/Gt1o9066JWRoIm9hsgKLDsvXLa4cNY2jNA2HVsaFP8+HChxTMBZX9wtC
+         ZbJViz21Ki124omZaVxUHYDUZ0uA8gkpTm8RGxh77hmqV+ZxDG0j2wVfoapvhMPxPjss
+         zOCQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795961545; x=1796566345;
+        d=1e100.net; s=20260707; t=1795961566; x=1796566366;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cGNfEnSk3IgI9vq0w2ghDc5em/4RfwTTtAe14XHVCiA=;
-        b=mN6xM/3Ww4vGbLoJXzU2DY63IH9kkMaxu8Shj0gYQ1h5EACi+DxD6yVZrrEDlG7C2+
-         5s+IyrZ8e0tHJU2JUXMlksO93aeMVYgoPInShY5HosVx/0Ve6LQg2ktPjK3Vy3HOpFTI
-         qhJ5274h3x0o4dWST1rj++EAzqQrhEcKFRr7UZXLHzOpm2KrgPLnlcJQmoYJXhsiFxHC
-         sPR0YzEZH7L++NZ1KLxk1Gz8LpR2cSJDOt8EzJbSZDTaum6ss6tqB6l9EBUlouPb+zkn
-         KjbCQHOFHVzCZpJGsvLWDjA0FI8pv5DQheKfh5ShHEsx+g3+JunS4fAJHHdBIZN7qooY
-         jprQ==
-X-Forwarded-Encrypted: i=1; AL+hErGCjoEyifJhqv/oLGRUSai+sCjsiS1bXjkbZ2SfBGAC2CzEuDopQHElkBmZNiMJP9zpNVwkFXJ9wmc+d5Cf@vger.kernel.org
-X-Gm-Message-State: APuU4Z+hgMMc00cgSYxQ3LMWBKrksK5JFv/nVtbkZRSi1PT//3intYCt
-	sQ2tjsM0rBfWdMOB2cKqNT82ABQ9pyMYEjRZKUX73gi6Xe2R5MNwULPkQ/utexJBKjuIwnxpzMK
-	+Ld1YKjgaYbLKkzS/Rz7zumRkwDUayQZhiKjUwOhSK5o3CascbWQ3ZB7Du+caGxK4cEbz
-X-Gm-Gg: AZFdTZdQH1bUTPz+wQveVimTDWw4JcELp8v3QbHzeYbkldwDSiYfVD4o47XdHirfASm
-	wM+MMWF36MRtzW7QZZanGTgnhmyyj/ySpgwwk7hCnMyVo+uDe6FUWyqHxDXg7dzlaCj5JCHR4A4
-	1wxo/jPxZ24kQrN/Ut+24yNX7+XgnAVzDgNPY0zJXHU9vjmoCMdzVv5WYsIILdT/dCBqTj9X2Bo
-	QJAUHgI/W8MQ0ywr8zfVj+nd/NyDjuLHw7QfGMMyjPpumJ+MULTmmROQqtLNzs3S02CCo5uOToL
-	yJAqp+f6Gh1XD3QILPOTQbC1fZmtl3FTQyYRPy7Z0IK7FvY+mSfKDlweByDnm7FIl2beVpqXfdX
-	GwFjaaNsQ1jLO10MrFm/5ldsNCxEy3iqymkKph4ZFGJ+x9Qvh6kqzFOR+ktWYoYu2u7oFmZOSoa
-	M2edQRxH2l
-X-Received: by 2002:a05:7301:4d0c:b0:376:a6d7:8f6f with SMTP id 5a478bee46e88-3856ec3ec8bmr31912277eec.17.1795961545281;
-        Sun, 29 Nov 2026 06:12:25 -0800 (PST)
-X-Received: by 2002:a05:7301:4d0c:b0:376:a6d7:8f6f with SMTP id 5a478bee46e88-3856ec3ec8bmr31912240eec.17.1795961544722;
-        Sun, 29 Nov 2026 06:12:24 -0800 (PST)
+        bh=0+gjw3hiXU15mERUgiThvnJCghcyT1trUrI1Bjby998=;
+        b=V/3a24uxhSvMv/NU1GEWuczjui6x21ZhXPO4rhEtnBUT8FeChMmYTkf4JnNd8t5/SP
+         +ckCiYOfMbVGPjGPl7J26/3yo/rryfDsYouYHLQsT+LUGPZQPOZpcNDs6nwTMJngDf1y
+         /huMY61Kw42ifiN/4aLd1dlI4NV6vTGftaM8APNdA9HEiDYJiD9tGBHbiX4GAZNLqQkq
+         BfQ9xwuPvS5XHjNSXG8xIksQcOnZuhk7c7otZBcu+g1XMU0dv6zTq9NMLhtu7IrTyleA
+         eBxe6JL4BMFp5b5R+zGCJhP8G1rpxPnvOLjULABezYjZ1AYTORTtg9sfzvcnlxxxt8aj
+         UygQ==
+X-Forwarded-Encrypted: i=1; AL+hErHU/HEXLcEJZ8Oh/ASabxTHjGdH6sWCq+daXSt0yiFIhpB7VUOM1xHHw/j5oIaGCsdXOcVcBu4Ic2aWQ/4g@vger.kernel.org
+X-Gm-Message-State: APuU4Z/R+LuTmVvbj0S82UXBdwgvoc0dA3qfPK651fiRGhz9YbdW1NkZ
+	A+wekn54zu6kR3R/Uk93dDhvk8+LqcCrC9GoXG88KUAvWHtXsdKWjcrJ7GMiS2YpBD/GdL8RLaw
+	wAIWxNBgyn7pn60hBu3N/82uOt7f4Pe/+LKyYc5EvpjbKTBzMHWLAdhTyoGUOHajflv3p
+X-Gm-Gg: AZFdTZeudvwBpTzX3dLlihqBN5ALx+GDX2jv41C6IjL+JK4chJ6R1aQUvy+l9mB5Dk7
+	AVjpkOiTZLcz37OHwgYyX58VzdzgLSnc6QkDrokh52HZZerxWarBjDGoqJXUXennw8dqDTwC2Ug
+	5bGrz/7Qgm/GpeiqfCKEd6BQSMlmbibX7WTyNNhKfiBnwkXJm377AIqtNHg6Xiy0KhoQAg9V1Ts
+	0GCAlraJAQuZ2BBxHeJi09DR2W5JyqESp8tO4wNsLDyCO2h4AqjUu/LTpiRmmEIuWWikgTwnNxD
+	DUh/NCISsxMxxl8kLkfiUhhtgpiv/Kn4QFMTJvKhC2cBv8j/DaSL0hknJG6mdGZcXaALWccU0H5
+	qxHqMndWMtiK0J7CygTFKpTsXiEF+JdkDQSWtlfcvHmoFgq8nI6aHe3SezCP6sojt6zhhn1+rB1
+	zFDz4C8t+L
+X-Received: by 2002:a05:7301:f10:b0:386:3817:354e with SMTP id 5a478bee46e88-386381738e6mr26438321eec.9.1795961565908;
+        Sun, 29 Nov 2026 06:12:45 -0800 (PST)
+X-Received: by 2002:a05:7301:f10:b0:386:3817:354e with SMTP id 5a478bee46e88-386381738e6mr26438282eec.9.1795961565343;
+        Sun, 29 Nov 2026 06:12:45 -0800 (PST)
 Received: from [192.168.1.102] ([157.48.135.242])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f6651e2asm17234480eec.27.2026.11.29.06.12.16
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7fc3sm80684344eec.8.2026.11.29.06.12.37
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 06:12:24 -0800 (PST)
-Message-ID: <df8d0062-4ced-4fbb-a945-c130ca3fee7a@oss.qualcomm.com>
-Date: Sun, 29 Nov 2026 19:42:14 +0530
+        Sun, 29 Nov 2026 06:12:44 -0800 (PST)
+Message-ID: <53554280-019f-4dc7-b592-5915cfd06c97@oss.qualcomm.com>
+Date: Sun, 29 Nov 2026 19:42:34 +0530
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -119,15 +119,13 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v2 3/7] iio: adc: qcom-spmi-adc5-gen3: Add support for
  QCOM PMIC5 Gen4 ADC
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-        David Lechner
- <dlechner@baylibre.com>,
-        =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+To: Jonathan Cameron <jic23@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+        =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>,
         Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
         Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+        Amit Kucheria <amitk@kernel.org>,
         Thara Gopinath <thara.gopinath@gmail.com>,
         "Rafael J. Wysocki" <rafael@kernel.org>,
         Daniel Lezcano <daniel.lezcano@kernel.org>,
@@ -140,153 +138,335 @@ Cc: Jonathan Cameron <jic23@kernel.org>,
         Priyansh Jain <priyansh.jain@oss.qualcomm.com>
 References: <20261120-pmic5_gen4_adc-v2-0-94d0e1fd6847@oss.qualcomm.com>
  <20261120-pmic5_gen4_adc-v2-3-94d0e1fd6847@oss.qualcomm.com>
- <awAdgHggEZtBnyYK@ashevche-desk.local>
+ <20261121205804.382bdb91@jic23-hlaptop>
 Content-Language: en-US
 From: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
-In-Reply-To: <awAdgHggEZtBnyYK@ashevche-desk.local>
+In-Reply-To: <20261121205804.382bdb91@jic23-hlaptop>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: XpWhgU-a-NsovlocbTkCWsxls5g2F1ll
-X-Authority-Analysis: v=2.4 cv=Uv/2pOwB c=1 sm=1 tr=0 ts=6b0c32ca cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=nc1psVOndk8T/X+6wm4l9g==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI5MDA1NiBTYWx0ZWRfX2E5Lf0iliu+4
+ QH8zan+WrK00mAY33FgssGGp4kVUoawQqr7E3GqXK6t/zRLe4IhCkLuDGT+bIrF6oPLw03iPTH3
+ Ip3YxhxT/2K/zzdqbdI/xo4Qm38/HCllhpOwEllJ6xL6gpgxJyjg9Z1C3ydZctsKpQpNo7CxVlf
+ QwZhRXdt2SG64arJJMkA2TjhdOYarg4kwS535ByF2cOYgk9hSlKLDrlDYL+sgelqW9HpBN3Dncw
+ +Se7C5JGeAhSybLRjo5sDBtidQO1WBxfufE8sdtwF5aCBoZg+bmuvuhPIFm+8pXPpdQ6m7uRhvD
+ buwVD/LYnvF1DMYbHRn4unyLxiQMjjMtYdQ2GE+n3W6SET+mPeS5+rfOQlFt+fH2v9bhn9MzeMq
+ /hmoDtnFpXpAOT/GBsIGoBw18/RvO5fZv4QqyHHxLJjL+JkPP5nzbkzVvsOf1gWfKgJX61A/h2t
+ 8eFkrHXACS3C+wqMqcQ==
+X-Proofpoint-GUID: FlwSj9ozh8jar1qcP0cdyYg_PczZUKwO
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI5MDA1NiBTYWx0ZWRfX/O4EnE9PxWxi
+ QTFk59/j0mynCUfSsnpyDulQkB5PTYiyizuGXKPXuf6OkCXxQ4utNQRnDVHdZk0DyUXe9RPy3o/
+ YPxy05XDnEOhm1c7wvmCp6yHcQJANJE=
+X-Proofpoint-ORIG-GUID: FlwSj9ozh8jar1qcP0cdyYg_PczZUKwO
+X-Authority-Analysis: v=2.4 cv=To1zFzXh c=1 sm=1 tr=0 ts=6b0c32de cx=c_pps
+ a=cFYjgdjTJScbgFmBucgdfQ==:117 a=nc1psVOndk8T/X+6wm4l9g==:17
  a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=ym8kKHoqxc5kBy3WF_oA:9 a=QEXdDO2ut3YA:10 a=PxkB5W3o20Ba91AHUih5:22
-X-Proofpoint-ORIG-GUID: XpWhgU-a-NsovlocbTkCWsxls5g2F1ll
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI5MDA1NiBTYWx0ZWRfXyv8bQIkM5CdH
- xuXgNe7kgW+jqDtfZQztMmCD4azU11uvljCZvx7K+zvoqG6kfkVCPCCJz2j6amnr2O0VFsQkuKs
- igMOxqAfe5bcudec3Nmjk7JmuqDHhJ7M9voeQVC1VbpXGatz3a/q4FBl+9tANcuMgQSklaFIbac
- IEZ9oSxYEm4pMwjGRA+QMizuX5uVVwUvz9syLUECI8ZPaWSCQu/My9C7tYCIw0la7MPoRzvDGXb
- GpFEWWneIdjDUdEew6vmQTM3AsKGc+7RD2eiDCY5M73CGkbzkVmg8qdC0CayoUQVqVBVXX/xIns
- T3qAh/YRUAqNeb1BVFH92OS2sLvjGTR+gdA31sJmw5cXQlycH11a/JObSaKy2bno1PX47JdxLbl
- QTmQ0Qti1XzmJ6ieJS7YrWNKEW58HPhbMOsU6uR2AlD9JOxWgAs/getJjG7smaIX7IZz0fiOz9W
- LCjTJgb1UaYJ1YD0/pA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI5MDA1NiBTYWx0ZWRfX7ZwBxXbN5rjM
- wNLnl3rakotLBOXgRE4JQTlNMTHjYoM/i2iHAATKNVTwz6NMlyacGC/7jLJfm/1RqhPSNVGMTOS
- SDJ67Jba9B9ZxiL3JFAMA+5jKVuRXMo=
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=EUspDBNiAAAA:8 a=M1wqZkrtfuGyWKx3LWkA:9 a=QEXdDO2ut3YA:10
+ a=scEy_gLbYbu1JhEsrz4S:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-11-29_03,2026-11-27_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 spamscore=0 clxscore=1015 malwarescore=0 bulkscore=0
- phishscore=0 priorityscore=1501 impostorscore=0 lowpriorityscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611290056
+ suspectscore=0 priorityscore=1501 bulkscore=0 clxscore=1015 malwarescore=0
+ impostorscore=0 spamscore=0 lowpriorityscore=0 adultscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611290056
 
-Hi Andy,
+Hi Jonathan,
 
-On 11/20/2026 3:44 PM, Andy Shevchenko wrote:
-> On Fri, Nov 20, 2026 at 02:49:43PM +0530, Jishnu Prakash wrote:
+On 11/22/2026 2:28 AM, Jonathan Cameron wrote:
+> On Fri, 20 Nov 2026 14:49:43 +0530
+> Jishnu Prakash <jishnu.prakash@oss.qualcomm.com> wrote:
+> 
 >> PMIC5 Gen4 ADC is similar to PMIC5 Gen3 ADC, with several changes made
 >> for improved performance, mostly at the hardware level.
 >>
->> One significant software change is that ratiometric conversion resolution
->> has been increased from 14 bits to 16 bits, so the maximum value of
->> these measurements needs to be updated for Gen4. Add a new scaling
->> function for thermistor channels which use this type of conversion.
->>
->> It is possible that the master PMIC has ADC of one generation and it needs
->> to communicate with another PMIC with ADC of a different generation. For
->> example, on SM8750, PMK8550 is the master PMIC with Gen3 ADC and it
->> communicates with PMIH0108, which has Gen4 ADC. Add a new DT property
->> "qcom,adc5-gen4" to distinguish Gen4 channels under a Gen3 master, to
->> ensure that their conversions are handled correctly.
->>
->> In the latest PMIC arbiter version (v8), there can be up to 4 buses
->> under the PMIC arbiter and 32 PMICs under each bus. In order to
->> support communication between ADC on the master PMIC and ADCs on any
->> of the other PMICs, a field of width 2 bits is added for bus index
->> and the bits for SID are extended from 4 to 5 bits, in the SID
->> register. Add support for this.
+
+...
+
+>> +				       u16 *data)
+>>  {
+>>  	u8 rslt[2];
+>>  	int ret;
+>> @@ -98,9 +100,11 @@ static int adc5_gen3_read_voltage_data(struct adc5_chip *adc, u16 *data)
+>>  
+>>  	*data = get_unaligned_le16(rslt);
+>>  
+>> -	if (*data == ADC5_USR_DATA_CHECK) {
+>> -		dev_err(adc->dev, "Invalid data:%#x\n", *data);
+>> -		return -EINVAL;
+>> +	if (!(prop->generation == ADC5_GEN4 && prop->cal_method == ADC5_RATIOMETRIC_CAL)) {
 > 
-> ...
+> See below.  I would not expect to see generation (so an enum ID type field(
+> as well as a structure representing the differences in hardware.
 > 
+> Add something to the prop->data structure to represent this difference.
+> bool no_datacheck_with_ratcal
+> or something like that.
+> 
+> Or can you derive this from other data already in there?
+
+I think we can derive this from other data, with a change we can make
+to eliminate the "generation" variable. I'll give more details of
+this change in replies below.
+
+> 
+>> +		if (*data == ADC5_USR_DATA_CHECK) {
+>> +			dev_err(adc->dev, "Invalid data:%#x\n", *data);
+>> +			return -EINVAL;
+>> +		}
+>>  	}
+>>  
+>>  	dev_dbg(adc->dev, "voltage raw code:%#x\n", *data);
+>> @@ -131,8 +135,9 @@ static int adc5_gen3_configure(struct adc5_chip *adc,
+>>  	if (ret)
+>>  		return ret;
+>>  
 >> -	/* Write SID */
 >> -	buf[0] = FIELD_PREP(ADC5_GEN3_SID_MASK, prop->sid);
 >> +	/* Write SID and bus_id*/
-> 
-> Missed space.
-> 
 >> +	buf[0] = FIELD_PREP(ADC5_GEN4_BUS_INDEX_MASK, prop->bus_index) |
 >> +		 FIELD_PREP(ADC5_GEN4_SID_MASK, prop->sid);
 > 
-> ...
+> Similar to below.  You are using the fact the SID_MASKS are the same
+> here but the defines don't enforce that.  Simple change to make
+> one macro for the mask defined in terms of the other one and lock
+> in that relationship.
 > 
->> -static const struct adc5_data adc5_gen3_data_pmic = {
->> -	.full_scale_code_volt = 0x70e4,
->> -	.adc_chans = adc5_gen3_chans_pmic,
->> -	.info = &adc5_gen3_info,
->> -	.decimation = (unsigned int [ADC5_DECIMATION_SAMPLES_MAX])
->> -			   { 85, 340, 1360 },
->> -	.hw_settle_1 = (unsigned int [VADC_HW_SETTLE_SAMPLES_MAX])
->> -			   { 15, 100, 200, 300,
->> -			     400, 500, 600, 700,
->> -			     1000, 2000, 4000, 8000,
->> -			     16000, 32000, 64000, 128000 },
->> -};
+>>  
+>>  	/*
+>>  	 * Use channel 0 by default for immediate conversion and to indicate
+>> @@ -268,7 +273,7 @@ static int adc5_gen3_do_conversion(struct adc5_chip *adc,
+>>  		return -ETIMEDOUT;
+>>  	}
+>>  
+>> -	ret = adc5_gen3_read_voltage_data(adc, data_volt);
+>> +	ret = adc5_gen3_read_voltage_data(adc, prop, data_volt);
+>>  	if (ret)
+>>  		return ret;
+>>  
+>> @@ -325,7 +330,7 @@ static int adc5_gen3_fwnode_xlate(struct iio_dev *indio_dev,
+>>  	int i, v_channel;
+>>  
+>>  	for (i = 0; i < adc->nchannels; i++) {
+>> -		v_channel = ADC5_GEN3_V_CHAN(adc->chan_props[i].common_props);
+>> +		v_channel = ADC5_GEN4_V_CHAN(adc->chan_props[i].common_props);
 > 
-> Seems like this is existing piece and you moved it up. Please, split that part
-> to a separate prerequisite patch.
+> Maybe should include a change to the ADC5_GEN3_V_CHAN() macro to be
+> defined in terms of the GEN4 one as might make it more obvious why
+> this change is fine.  Also the masks that are the same and hence allow
+> that lack of differentiation between the two.
 
-I think I moved it upwards because it was referenced in adc5_gen3_get_fw_channel_data(),
-which came before this point, but that was not really needed, as I could use a
-forward declaration instead. I'll move it back here and keep a forward declaration
-for it in the next patch version.
-
-> 
-> ...
-> 
->> +static int qcom_adc5_gen4_scale_hw_calib_therm(
->> +				const struct u32_fract *prescale,
->> +				const struct adc5_data *data,
->> +				u16 adc_code, int *result_mdec)
-> 
-> Even if the rest of the file uses this ugly indentation, correct it for a new code.
-> Not a problem if lines will be a bit longer.
-
-Will fix this in the next version.
+As you mentioned in patch 5, I'll ignore this and the comment above as
+I'm removing the GEN3 virtual channel macros in patch 5.
 
 > 
->> +{
->> +	s64 resistance = adc_code;
->> +	int ret, result;
+>>  		if (v_channel == iiospec->args[0])
+>>  			return i;
+>>  	}
+>> @@ -351,7 +356,7 @@ static int adc5_gen3_read_raw(struct iio_dev *indio_dev,
+>>  			return ret;
+>>  
+>>  		ret = qcom_adc5_hw_scale(prop->scale_fn_type, prop->prescale,
+>> -					 adc->data, adc_code_volt, val);
+>> +					 prop->data, adc_code_volt, val);
+>>  		if (ret)
+>>  			return ret;
+>>  
+> 
+>> +static const struct adc5_data adc5_gen3_data_pmic = {
+>> +	.full_scale_code_volt = 0x70e4,
+>> +	.adc_chans = adc5_gen3_chans_pmic,
+>> +	.info = &adc5_gen3_info,
+>> +	.decimation = (unsigned int [ADC5_DECIMATION_SAMPLES_MAX])
+>> +			   { 85, 340, 1360 },
+> 
+> See below. I'd expect the default decimation to be in here as well.
+> 
+>> +	.hw_settle_1 = (unsigned int [VADC_HW_SETTLE_SAMPLES_MAX])
+>> +			   { 15, 100, 200, 300,
+>> +			     400, 500, 600, 700,
+>> +			     1000, 2000, 4000, 8000,
+>> +			     16000, 32000, 64000, 128000 },
+>> +};
 >> +
->> +	if (adc_code >= RATIO_MAX_ADC5_GEN4)
->> +		return -EINVAL;
+>> +static const struct adc5_data adc5_gen4_data_pmic = {
+>> +	.full_scale_code_volt = 0x70e4,
+>> +	.adc_chans = adc5_gen4_chans_pmic,
+>> +	.info = &adc5_gen3_info,
+>> +	.decimation = (unsigned int [ADC5_DECIMATION_SAMPLES_MAX])
+>> +			   { 85, 340, 1360 },
+>> +	.hw_settle_1 = (unsigned int [VADC_HW_SETTLE_SAMPLES_MAX])
+>> +			   { 15, 100, 200, 300,
+>> +			     400, 500, 600, 700,
+>> +			     1000, 2000, 4000, 8000,
+>> +			     16000, 32000, 64000, 128000 },
+>> +};
 >> +
->> +	/* (ADC code * R_PULLUP (100Kohm)) / (full_scale_code - ADC code)*/
+>>  static int adc5_gen3_get_fw_channel_data(struct adc5_chip *adc,
+>>  					 struct adc5_channel_prop *prop,
+>>  					 struct fwnode_handle *fwnode)
+>>  {
+>>  	const char *name = fwnode_get_name(fwnode);
+>> -	const struct adc5_data *data = adc->data;
+>> +	const struct adc5_data *data;
+>> +	u32 chan, value, sid, bus_index;
+>>  	struct device *dev = adc->dev;
+>>  	const char *channel_name;
+>> -	u32 chan, value, sid;
+>>  	u32 varr[2];
+>>  	int ret;
+>>  
+>> @@ -452,27 +502,42 @@ static int adc5_gen3_get_fw_channel_data(struct adc5_chip *adc,
+>>  
+>>  	/*
+>>  	 * Value read from "reg" is virtual channel number
+>> -	 * virtual channel number = sid << 8 | channel number
+>> +	 * virtual channel number = bus index << 13 | sid << 8 | channel number
+>> +	 * For ADC5 GEN3 channels, bus index = 0
+>>  	 */
+>> -	sid = FIELD_GET(ADC5_GEN3_VIRTUAL_SID_MASK, chan);
+>> -	chan = FIELD_GET(ADC5_GEN3_CHANNEL_MASK, chan);
+>> +	bus_index = FIELD_GET(ADC5_GEN4_V_CHAN_BUS_INDEX_MASK, chan);
+>> +	sid = FIELD_GET(ADC5_GEN4_V_CHAN_SID_MASK, chan);
+>> +	chan = FIELD_GET(ADC5_GEN4_V_CHAN_CHANNEL_MASK, chan);
+>>  
+>>  	if (chan >= ADC5_MAX_CHANNEL)
+>>  		return dev_err_probe(dev, -EINVAL,
+>>  				     "%s invalid channel number %d\n",
+>>  				     name, chan);
+>>  
+>> +	prop->common_props.bus_index = bus_index;
+>>  	prop->common_props.channel = chan;
+>>  	prop->common_props.sid = sid;
+>>  
+>> -	if (!adc->data->adc_chans[chan].info_mask)
+>> +	if (fwnode_property_read_bool(fwnode, "qcom,adc5-gen4")) {
+>> +		prop->common_props.generation = ADC5_GEN4;
 > 
-> Again, missing space.
+> See below. That generation enum is a thing that makes me wonder
+> if they generalization is being handled as it should be.
 > 
->> +	resistance *= R_PU_100K;
->> +	resistance = div64_s64(resistance, RATIO_MAX_ADC5_GEN4 - adc_code);
+>> +		data = &adc5_gen4_data_pmic;
+>> +	} else {
+>> +		prop->common_props.generation = ADC5_GEN3;
+>> +		data = &adc5_gen3_data_pmic;
+>> +	}
+>> +	prop->common_props.data = data;
+>> +
+>> +	if (!data->adc_chans[chan].info_mask)
+>>  		return dev_err_probe(dev, -EINVAL, "Channel %#x not supported\n", chan);
+>>  
+>>  	channel_name = name;
+>>  	fwnode_property_read_string(fwnode, "label", &channel_name);
+>>  	prop->common_props.label = channel_name;
+>>  
+>> -	value = data->decimation[ADC5_DECIMATION_DEFAULT];
+>> +	if (prop->common_props.generation == ADC5_GEN3)
+>> +		value = data->decimation[ADC5_DECIMATION_DEFAULT];
+>> +	else
+>> +		value = data->decimation[ADC5_GEN4_DECIMATION_DEFAULT];
 > 
-> I would put it like this
+> I'm confused.  I thought data was a structure that differentiated
+> between GEN4 and GEN5 PMIC supplied channels. If so why are both
+> decimation values in there?  If both generations support same options
+> but the default has changed, add a default value to the data and this
+> becomes
 > 
-> 	resistance = div64_s64(adc_code * R_PU_100K, RATIO_MAX_ADC5_GEN4 - adc_code);
+> 	value = data->decimation[data->default_decimation];
 > 
-> OR this
-> 
-> 	resistance =
-> 		div64_s64(adc_code * R_PU_100K, RATIO_MAX_ADC5_GEN4 - adc_code);
-> 
-> (but it still uses two lines, so I find the previous one slightly better).
+> That will mean updating the other adc5 drivers I think, but should be
+> fairly trivial and puts the values where they should be rather than
+> in defines at top of files.
 
-I'll make this update and also address your other comments.
+Yes, I can add a fix change to update the struct adc5_data to
+add default_decimation.
+
+> 
+> 
+>>  	fwnode_property_read_u32(fwnode, "qcom,decimation", &value);
+>>  	ret = qcom_adc5_decimation_from_dt(value, data->decimation);
+>>  	if (ret < 0)
+>> @@ -480,7 +545,7 @@ static int adc5_gen3_get_fw_channel_data(struct adc5_chip *adc,
+>>  				     chan, value);
+>>  	prop->common_props.decimation = ret;
+>>  
+>> -	prop->common_props.prescale = adc->data->adc_chans[chan].prescale_index;
+>> +	prop->common_props.prescale = data->adc_chans[chan].prescale_index;
+> 
+> This could be a precursor change to use local data variable consistently in
+> this function.  Perhaps it isn't wroth it though.
+> 
+>>  	ret = fwnode_property_read_u32_array(fwnode, "qcom,pre-scaling", varr, 2);
+>>  	if (!ret) {
+>>  		ret = qcom_adc5_prescaling_from_dt(varr[0], varr[1]);
+>> @@ -526,19 +591,6 @@ static int adc5_gen3_get_fw_channel_data(struct adc5_chip *adc,
+>>  	return 0;
+>>  }
+> 
+>> diff --git a/include/linux/iio/adc/qcom-adc5-gen3-common.h b/include/linux/iio/adc/qcom-adc5-gen3-common.h
+>> index ec7238e93396..fa7e08d67f26 100644
+>> --- a/include/linux/iio/adc/qcom-adc5-gen3-common.h
+>> +++ b/include/linux/iio/adc/qcom-adc5-gen3-common.h
+> 
+>> @@ -117,6 +148,11 @@ enum adc5_time_select {
+>>  	MEAS_INT_NONE,
+>>  };
+>>  
+>> +enum adc_generation {
+>> +	ADC5_GEN3,
+>> +	ADC5_GEN4,
+>> +};
+> See below.  Seeing an enum for variants is often a sign something
+> is less than ideal in how a driver had been made to deal with more
+> than one variant.  It is too inflexible - much better to just
+> have one place where you describe what the actual differences are.
+> Then when GEN5-10 turn up you can avoid lots of inline code
+> changes to match on particular generations.
+
+We internally had a fix change adding a field to struct adc5_data
+for full scale raw code, which is the same for all ADC generations
+except Gen4. I think we could use that to distinguish Gen4
+from Gen3 at most of the required places. 
+
+I had a doubt initially if it was fine to modify struct adc5_data
+and older drivers using it as the fix change did, so I stuck with
+using the "generation" variable here. But since you have asked me
+to effectively do the same with default_decimation, I'll combine it
+with the fix change to add this raw code field to struct adc5_data
+and I'll also remove the "generation" variable and its enum.
 
 Thanks,
 Jishnu
 
 > 
->> +	ret = qcom_vadc_map_voltage_temp(adcmap7_100k, ARRAY_SIZE(adcmap7_100k),
->> +					 resistance, &result);
->> +	if (ret)
->> +		return ret;
 >> +
->> +	*result_mdec = result;
->> +
->> +	return 0;
->> +}
+>>  /**
+>>   * struct adc5_sdam_data - data per SDAM allocated for adc usage
+>>   * @base_addr: base address for the ADC SDAM peripheral.
+>> @@ -155,6 +191,9 @@ struct adc5_device_data {
+>>   *	that is an average of multiple measurements.
+>>   * @scale_fn_type: Represents the scaling function to convert voltage
+>>   *	physical units desired by the client for the channel.
+>> + * @generation: Generation of the ADC HW of the channel.
+>> + * @bus_index: SPMI bus index of PMIC owning the channel.
+>> + * @data: top-level ADC data structure.
+>>   */
+>>  struct adc5_channel_common_prop {
+>>  	unsigned int channel;
+>> @@ -166,6 +205,9 @@ struct adc5_channel_common_prop {
+>>  	unsigned int hw_settle_time_us;
+>>  	unsigned int avg_samples;
+>>  	enum vadc_scale_fn_type scale_fn_type;
+>> +	enum adc_generation generation;
+>> +	unsigned int bus_index;
+>> +	const struct adc5_data *data;
+> 
+> Having both generation and data in here suggests to me
+> that we have multiple sources of data for generation specific stuff.
+> See above.
+> 
+>>  };
+> 
 > 
 
