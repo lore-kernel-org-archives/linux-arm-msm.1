@@ -1,91 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795974765;
-	b=SKN/391X1aQTxQbLQXKHI5m0VnkojYCKkOgHGOkPnQ5lfRnDaFKUh8SbVDQUN8ZBo38q
-	 REdnpFytlWaEePfU01na9Qo9qi+jyOvT+HqRmzcjN3la9cfv6Qnsi3nC7b8yPIxC2ZKPr
-	 Bukr9KJjl98FEEu9OhrT+0pfhigGCp4KQteGWDjODI6TCdB5M5188ouezqxzdIngNDB/f
-	 OfLhr094UkLZGiC0drW80Nf9BN+MmXQZF2/KwMxmAqo5DmEhnaJRgCR7YHLtX7v4jj0Ef
-	 vyQ8i6odtjbS7qwLxoPpQxX/PG6bmjoif8I9zGTM/fANn/UPLAhG4LQC8+/qwzeqy4g==
+	t=1795975177;
+	b=hc0xQdoXpWmXZkqMnbQ9wFzk23ncaWcEX/bHxYBrlgBFTm9WsznPjf6ikNrB+W6JORJv
+	 kLpHQOAsCaZmFB2ioyvIV0kPffe30s+TcUvpKdraO0jBnX2IRWGgh1PbryJBMEUj5/ZkD
+	 2gSsP2m05/MulT+6ccMT6ADREiUUEPFi9WoiS9REGjohxEoRIa7EQ9cNAIOQsVtb1JTC7
+	 xO6JXeDUETdH0XWxf8C2cvsubj5Q0LTp1blIlV2+qZO5kD4gRhgPq9QS4WPHjmNDGoXQA
+	 vtsBoga2okvsoSkr40d6ZOCIuvviwi/7kKABLi64t0DzDkVo0i9SlMjfZurk3TiAuZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795974765;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795975177;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:User-Agent;
-	bh=6O60BMW28OwzmifnjLvjd0DVc+1+4CqzgM9Q+CuVIbE=;
-	b=cgFQ09acvnqc9BmGokxpg+wAVoyzCKuCO/d8bUokUY23nJMQFhVoR1gbxAm2ia/iBQLx
-	 K1SeIYbnCIs0zMZOYJxr8qWDd1QafJoAXKbVt5pAW+cakUd1Zg3sWjgygrdCqCSAOxJnh
-	 aWmwLsBD0LaTuyQRb93aALm7Zsjw+MP1ol79TXWDSOugM3yZ65yKhu4Wwooms5nHXtuBJ
-	 lLmmWM2PceEJ/a0ed3x17pd7vg+cUo1ODHTA29d3I+chQe9OZohXAE4I9/WJeE+xLXxdP
-	 vwOTz655LvflfkEnVO4nu8/GKg0IhIh5md1rL1OrjBu3DrEi2Qm1alu9AlKm1bzPzpA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=xXVRsqx943DCJ9E03nVS3uQTFiKELPubHLV+ZWAClcI=;
+	b=j+Mih01EH9MeKaUjyrjKdqTsg4RXqprRPxEE1w1CMqIsa7Ee5MXfAut5yKGqNG+TpCtk
+	 RjdiMsoM50/w4PHGH+gb3JLx0UgTPvf4bRw7C3hyZrd+F+R9BsVqkXTtb2/gQ5huU6rw/
+	 UBRiM39e0RyUjPCtrILFL3vpEHiSn6Dxua2rojSD/xYFpvmosUBQ01iFO2HHs3uU1oeV8
+	 FMvNMm+A/2ioCOgxUDTbEy48/dWn6tjJPiDB8FB6QqHFsv/f7X1dPr3cR5x7nN8wTTY/w
+	 t4b73fwaWPPBhW+uf61OLefKsMgM9K0r9M8HOfxkXPLjCJIiSrfTNFNj6nuhsVXKO9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZcEKFlPz;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=aqfN4MpR;
+	arc=none smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA0F3606A31C
-	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 17:52:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA0F3606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BCFA606A6A9
+	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 17:59:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BCFA606A6A9
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZcEKFlPz
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-33fb4680717so665314eec.1
-        for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 09:52:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=aqfN4MpR
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c51bf011392so503973766b.3
+        for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 09:59:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795974764; x=1796579564; darn=vger.kernel.org;
-        h=user-agent:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=bairaktaris.de; s=google; t=1795975175; x=1796579975; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=6O60BMW28OwzmifnjLvjd0DVc+1+4CqzgM9Q+CuVIbE=;
-        b=ZcEKFlPzeoxOqNujvZl4DkNTv6OPE4PUwU8S+ZvpT67BOIZxB4hioX3r4L06YW6Mk8
-         tXhY+Id9P8XB9CBC/JpvPn9D9A9XdvH51SO6xbGdtQiQZyE9h8hXdYySVNxK967REa9s
-         43ObNSrMqmqiO4Fi6N9mxWb7FfGqW/wG4aQnPiC6Tmt+5P+BMcXz4CzW/O2OyPdGr1UP
-         9srAMzqu6vzY517O8cY1gjbgM27s0iiX4UJF+u8cR7XxXF2JtmioytabBZKkQkGu8oSI
-         m+1PQejDlrG2KXEKC2GzjDVAbINpaZdgdwARaTmVtCBd5KyASmodAoT0Wr4YyoeZDGW6
-         kYuw==
+        bh=xXVRsqx943DCJ9E03nVS3uQTFiKELPubHLV+ZWAClcI=;
+        b=aqfN4MpRjjkJAuH3Wty7kJyCzt9stqy3WTBxcvHOvQMCN7rVvb/MKDe85qEopDm/HS
+         DPFFw9VbmWT6lTQKKs1UV+VLTk4oGwzxHo6Uf0nR976eLUJ9STTBYKCEbwIDqBN11OPI
+         Wen4APDkCzJhOQe2DVU9NdfNetYWsdb+R442iXzdUFi4nRZHhs5wS1JJ8vK9jFBXxL1B
+         4g0PH4wWhoZ/QdMbY+/jOvNw6a6NVw6ZWjJedLrZZwLfqdjwJbkNn3XNO/JgyMYY3qlg
+         zTwPzOJtraNmzYIhSZrZi5vfs4j+SIJMxjnU68OsZ8Q+9q5vFbMg4nZUHIFjmSrv/t8b
+         wwJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795974764; x=1796579564;
-        h=user-agent:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1795975175; x=1796579975;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6O60BMW28OwzmifnjLvjd0DVc+1+4CqzgM9Q+CuVIbE=;
-        b=wvh2PuQ5OmwlE6lDzZxMw5R/kmtGjCQF4MbG7sn4Ny0M9SUT/T+wyB7PmBTprJgyxR
-         pJG+Vs3bTVXMIJHJuGUIdVSAtGKm+/HLEjC4m9zu61Xu1p9Iu8GHNJbFk4VI9KzdoeWD
-         9fMM/4Utkwye3fsyvWocnukrYuNmU85F7C+YZc+j8ao3eID1sHUuFwU9fBsJHOMWvISG
-         Gzi847eolo+HrA5l05QMPrKOtUPU9D7ijyZuJCKdQ+U0aGuclSvcjFcUsLUdvO7UdsNS
-         +jcrYcUXbuc1gFvIledG63VpoEXaZqUPbEWj4CD/mQlB8FsBcvdjN8+x10GPRo/9mvAn
-         PAHw==
-X-Forwarded-Encrypted: i=1; AL+hErEHQlWUz8PXeEWUc3iNEzcbGe5lF+UVSCyLC2S22he9GeMOGcpgSfdjP/GGos2s+b/T9JC27m5xVggpW782@vger.kernel.org
-X-Gm-Message-State: APuU4Z/33vy06Bi4Hg7gkwTkaDF5q6mtmzjmG8NzJmQSN7hZs7QX6EaN
-	vlNHRjMeWwAmrbcyacDxaVEHCqMddZYkiWzRLdliv8Up3BqbDEB5YcnKZXpnEXBIO2w=
-X-Gm-Gg: AZFdTZdwlVwm/7yQNybZU0OY6uSAte+vPSaI/99bk2lXEJHBdnAp89kqMCG7+tZ8VLL
-	+ywVQ451rLfgGKIHN0oP/2Ov58x8/Kr05OnAa+xqTp6t7KsQWjxmDCWbjBnd7mE7i8ctWwHu53+
-	y4ALUeiYGwnp+qGlAvTklQw/4xI11NAxWs2BRrvHqRDFFeoYJlpkc2N75zBzJZYbBH1w1j3GsJF
-	LYAJj8PfK+s+zvP3F5X5xQ1TeNU5zi/1BLKJYdTKKKONnIdWUbTYD53T1TATFOD28QQmDAeFWZZ
-	ZNPWhB55tVuRQnM2OB6voBnh0+UksTdwJCrPVVUBl1AjI8VSt4fdHhqk5ELbG86MCT4m5f8H4OP
-	5fSI7aOj47xoorfn+wEYdjTepw2shsPx0XoKFJpk4g3TVDzo8kH0QTSPAx6OYXJ+aWp6sZcrhDL
-	8aBzRlBlzXP8nZ7WMfvzE9WCRi0nB9UonoNlq/1rxskmUvJvRpdPg7sZY6SoqlQwBivxLDhBoGk
-	iFkNg3lp9WGAJQal+78/GPNnYZfbIzFe0GuOTIHHD/MegV+5U+dm6zlEcdk2Mod9IsVFUv+tZNm
-	4SEAuYOtjkx6h5QOzAkV2YPDOfkgUAblsN0UC3ti/LQkeraazEmFfo9jowLpKsNrDJRIvficO3J
-	Me6mwxi7kGB1mnsq6zw==
-X-Received: by 2002:a05:7300:f498:b0:386:a716:916b with SMTP id 5a478bee46e88-386a7169544mr25174331eec.31.1795974764026;
-        Sun, 29 Nov 2026 09:52:44 -0800 (PST)
-Received: from asus-ux3405ca ([2400:9800:1fb:2697:73c:c835:c2f3:172f])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385c6830815sm84200918eec.20.2026.11.29.09.52.41
+        bh=xXVRsqx943DCJ9E03nVS3uQTFiKELPubHLV+ZWAClcI=;
+        b=2NBXdmlbPsUUrLBVb4kMpBDzgOR3eLIF8HVCz9eL9HijFzggKaokHwVghXVX3DzpnY
+         buYSrRVXEBo6dB6MI9qhZV5ys550WPmk95nC8rC1HaHxK0DdvctTUL7xHQke8k1mEBs1
+         CUJ5p7+pmp+dihbq3/owKn8e3rJAZRMtozUceImgYG21PEuuqSIt2nt1+wPgt3pIxnQY
+         efZJaUerDsYMg9m47bXBnotaj0CMW1jl0dZh1E1g9cE9ImbY4HsUva6raavB3r/nLZ6z
+         yOirQ4z94cjOwA41DLpxA1GTNZ8MVxM3sxPX+nUzBMc0+fpWPWoOc0VbbJA7mCL3QRWZ
+         iWKQ==
+X-Forwarded-Encrypted: i=1; AL+hErFv/vxgVVII70dQt2ggk47t9dejjBlyd9eIvnLvyXf9NLaB59Fzz61WAjoC8s15znBbUJxUcf8iqeS2dJH7@vger.kernel.org
+X-Gm-Message-State: APuU4Z9/76PRsgVds+ME2d+bMBlkoXB/OzWcfOAPmsqPqWqgbJyFjyUT
+	pLwTsw1/2N8OBnIqcJFPxb2Dlu1x4RmhLYhJWun4VQ/u4sjbfcvC7NxBkfvkQcubMA==
+X-Gm-Gg: AZFdTZee2W0vYYa3NnjCYmZFqa+cN8X+T5j1zNPCCZbPCZ6m4wg7IDdXd6IHBWuH6/d
+	0zR0rfg1kTZ19r9cVkb7VUEe95oLRc6lCHQ9elqg3U/+N2zV1v0z6CCkX33WeWqtcCbu1d8+1GT
+	5CKWgmFSsqt8q7kU3eHZme66WgtWmxPXPF4Uc3xrUR1K3RxeKbwPnzD0XVZ45g3VylaTUN7XZbF
+	Ncq3WPouMraKthGXkb7OrV4ja4u8UbxafJJ8TVRddua9BgOSFw4jezGmOKZu3OFZj8o5RH3tg5P
+	ZP4jQb0B9ynyTxGNDTtUiXwyj0F/rhEBjZgAXHJ8VBMh3Et8dv6wPIUSIjDUJbWqDbtdTiSbz2I
+	8sBh38OiaySbmOqX8ddMcoKcKE8JwqgamOKLk3z/srNTttdI8mZVCMydA/dgBeFuR6oSGamp3KT
+	dTcmvmLCZc16KIMVQ3ws2MW3Imu585r0qYOWn1S4xxoAZr23rDFBbXa1zLBBqNDgqopPEOOv4zP
+	DlrbFCu/6Ro/i8/06xvGMcR+8u7aSEe05HHJB55VY49gYhESQnu+V1tbKK5qBeqiAUapFLTsxTK
+	jzZn8DUnU2+m92XFxtw/FyzoRw8Oi6cbRB19p6rariUoL1SaoQk1qzaXJ0ZoCVeFjaQbfcUrLVy
+	peJ6fv1qpmNqu9c8+mifuvJe5Sh5Id5AdxPFDK2sIpxmRizkr54wgYR5hBk23hG3NVpoVS47Q9i
+	9QI5p5/BK74nU63EIrmkyOJnuZICNY8AMtrhgr+lndQ0FwiRAaGrWtJm3DLj6Xc5RKMpqVB1fTb
+	8zXIQF0FEr159tB/JnQjQWrwD4I2LiuK6C0Biw/WLG6C0lei5RZmQpNBLy3D9xECEzKT1CHcr7+
+	U+KdaTYP581Ekuo6p8kQy6FweTIMiDpJvQ==
+X-Received: by 2002:a17:907:b053:20b0:c46:7645:86c with SMTP id a640c23a62f3a-c513acaf9dbmr1791537566b.47.1795975175400;
+        Sun, 29 Nov 2026 09:59:35 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([217.26.234.239])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc1b40sm1074624966b.54.2026.11.29.09.59.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 09:52:43 -0800 (PST)
-Date: Mon, 30 Nov 2026 00:52:39 +0700
-From: Muhammad Huda Nugroho <mhudan21@gmail.com>
-To: mani@kernel.org, jeff.hugo@oss.qualcomm.com
-Cc: mhi@lists.linux.dev, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH] bus: mhi: host: pci_generic: Enlarge the generic
- Qualcomm IP_HW0 rings to 512
-Message-ID: <20261129175239.Kyoce%mhudan21@gmail.com>
-User-Agent: mail v14.9.25
+        Sun, 29 Nov 2026 09:59:34 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: varadarajan.narayanan@oss.qualcomm.com
+Cc: andersson@kernel.org,
+	konradybcio@kernel.org,
+	mathieu.poirier@linaro.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	manikanta.mylavarapu@oss.qualcomm.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-remoteproc@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	vignesh.viswanathan@oss.qualcomm.com,
+	gokul.sriram.p@oss.qualcomm.com,
+	george.moussalem@outlook.com,
+	dmitry.baryshkov@oss.qualcomm.com
+Subject: Re: [PATCH v14 3/9] remoteproc: qcom: add hexagon based WCSS secure PIL driver
+Date: Sun, 29 Nov 2026 18:59:33 +0100
+Message-ID: <20261129175933.2554643-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20260803-rproc-v14-3-a1f87b0b0ad2@oss.qualcomm.com>
+References: <20260803-rproc-v14-0-a1f87b0b0ad2@oss.qualcomm.com> <20260803-rproc-v14-3-a1f87b0b0ad2@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -94,57 +114,24 @@ List-Subscribe: <mailto:linux-arm-msm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-modem_qcom_v1_mhi_channels gives the hardware-accelerated IP_HW0 UL/DL
-channels 128 ring descriptors. On a Quectel RG520N-EB (SDX6x) behind a
-dual-core Cortex-A53 (IPQ5018) that is too shallow: under sustained
-downlink the DL ring drains faster than mhi_net's delayed-work refill can
-replenish it, the ring runs empty, and the modem's hardware DL engine then
-stops for good - rx frozen, tx still flowing, link still up, and nothing
-short of a modem reset recovers it. It wedged after 30-43k packets, a few
-tens of MB.
+On Mon, Aug 03, 2026 at 04:16:09PM +0530, Varadarajan Narayanan wrote:
+> +#define Q6_WAIT_TIMEOUT			(5 * HZ)
+[ ... ]
+> +	ret = qcom_q6v5_wait_for_start(&wcss->q6, msecs_to_jiffies(Q6_WAIT_TIMEOUT));
 
-Give the two channels 512 descriptors. 512 x 16-byte TRE is 8 KiB of ring
-per direction, and the deeper ring absorbs the refill latency: the same
-board now sustains 648 MB (450,768 rmnet packets at ~2.0k packets/s) with
-no stall, no rx error and no drop, where it used to wedge an order of
-magnitude earlier. The dedicated HW DL event ring (2048 entries) already
-satisfies the "event ring >= 2x channel ring" rule.
+Q6_WAIT_TIMEOUT is already in jiffies, and qcom_q6v5_wait_for_start()
+hands its argument to wait_for_completion_timeout() as jiffies. Through
+msecs_to_jiffies() the wait becomes 5 * HZ milliseconds: 5 s only with
+HZ=1000, 0.5 s with HZ=100. qcom_q6v5_wcss.c passes 5 * HZ directly:
 
-512 is also what Qualcomm's own out-of-tree pcie_mhi driver uses
-(NUM_MHI_IPA_IN/OUT_RING_ELEMENTS), and what two profiles in this file,
-mhi_sierra_em919x and mhi_mv3x, already use for channels 100 and 101.
+	ret = qcom_q6v5_wait_for_start(&wcss->q6v5, 5 * HZ);
 
-Note that the table is shared: mhi_qcom_sdx24_info, mhi_qcom_sdx55_info,
-mhi_qcom_sdx65_info and mhi_qcom_sdx75_info all reference it, so every
-generic Qualcomm modem matched to one of them gets the larger rings, not
-just the RG520N-EB this was measured on. The cost is the extra 8 KiB of
-coherent DMA per direction and per channel.
+so this one can drop the conversion:
 
-What has not been measured is a faster link: the testing above ran at
-25-35 Mbps, and a link several times quicker could drain even a
-512-descriptor ring within one worker delay.
+	ret = qcom_q6v5_wait_for_start(&wcss->q6, Q6_WAIT_TIMEOUT);
 
-Signed-off-by: Muhammad Huda Nugroho <mhudan21@gmail.com>
----
- drivers/bus/mhi/host/pci_generic.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/bus/mhi/host/pci_generic.c b/drivers/bus/mhi/host/pci_generic.c
-index ca9ef4a..9635ab0 100644
---- a/drivers/bus/mhi/host/pci_generic.c
-+++ b/drivers/bus/mhi/host/pci_generic.c
-@@ -328,8 +328,8 @@ static const struct mhi_channel_config modem_qcom_v1_mhi_channels[] = {
- 	MHI_CHANNEL_CONFIG_DL_FP(35, "FIREHOSE", 32, 0),
- 	MHI_CHANNEL_CONFIG_UL(46, "IP_SW0", 64, 2),
- 	MHI_CHANNEL_CONFIG_DL(47, "IP_SW0", 64, 3),
--	MHI_CHANNEL_CONFIG_HW_UL(100, "IP_HW0", 128, 4),
--	MHI_CHANNEL_CONFIG_HW_DL(101, "IP_HW0", 128, 5),
-+	MHI_CHANNEL_CONFIG_HW_UL(100, "IP_HW0", 512, 4),
-+	MHI_CHANNEL_CONFIG_HW_DL(101, "IP_HW0", 512, 5),
- };
- 
- static struct mhi_event_config modem_qcom_v1_mhi_events[] = {
--- 
-2.55.0
-
+Julius
