@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795960024;
-	b=v41DBzsWk17zIi8tm5oD3IOcmffU567fQG2a5BqN3WhVDJLUYun59l7VltEMGeiWfmSa
-	 fTmS3Nzctl0C71EeQ9QoUr2Vg+abgfVGoZSAxjd7HI6j0NP6ieH23zFXoCBoqIoz0Rymf
-	 mPVn8O1OeHA4b3vCnts6ZXmj0TdAD3Q8BjBqLRCJZqYCkD9B4Dr3ZS9hFmtxTC7Wbad6P
-	 aKnZ4p8xlu5xevAZOjWZ6R/f3AnntoejzXCwKXf3aPT+98ybZY5upmo5cDAANdVXAqQC6
-	 WS8GuMaNFReWTGI67UqhJkoos/MkVHLTBqIvOO4hm3yDsa4xmaDhGcVyE0spuTkNLzg==
+	t=1795960056;
+	b=xixVSQ9nAEtHkV9FKFV9GDlgTAa0KnMs3FZIe60vQ0KnXEqvys35WTTifQFtgMp+sUGE
+	 h5/MVxUNMaBEOGZb3NpcC7KM83yKSgttXFvr/QO8pMjoq70bM0QXFJ+p3hcZeR6USFE02
+	 rNTAEDJJbv/elN/yHQWmItoIC5Ueg9uQk+5ck0Lt9ZtYUZU0grS3mTYDinDc1WmkBKHgN
+	 ZaEwUwMzXx8WMfT9YXmNhabh5Tx+YsK3psT32Q+sLPWHVZ12chcU/m10/IMYpHbBEifw0
+	 wGh0YKbBYz23ieJGpy6XmboUQhhNRADbfQuT4Z55MVWunlOgcWPUBFfYGT7l0g/9Tmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795960024;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795960056;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mzvxv3kLP94OiBalWCEmhmurpp02pelzYldx5KNJKRk=;
-	b=E0cd54eEZwB2kGDCuGg4MLGPG0EI7UHr0kx59rzHxvr6CUUMvtWpnpmmGE8Xr/6AGJh2
-	 Apiq0dlxPiZZJX+S92RO+d3pgNY/SQQ8sUV0F1xbv+xZXSjBwlCi3IJAMKfhlH61yA4lB
-	 MamtMAhVvAyLOKN+6gdukpBguLIZFIXVqCwTdxoZ+j1MaLmtTaNzVNwARXSF7YxIKsAJY
-	 FA7gOOLolH3CqR+osOuw/dtnYFboZG9114zkqHxwuui4M3RtNVnZrWWvWvTjVg3e+h+Oq
-	 dCNksvBYOsMdw8NS/QPHgd4x1/Z0POe7ZasxAg1OuoeNarZDJnohrUXCyRlWiF6HLhA==
+	bh=c3HxvijRtd/BkrDSFYp9wkHwY0sZTchhhkV3xWdG9Ws=;
+	b=V8JQRU3pUN4/shb5hWWAPnroMGucI3/xKdKALYD02bFgWRxPli4miyflTK37XIc8F2kZ
+	 0Hu3M+XT08IBv+9yIF8lYL49UyX7VTY5MO2EO2c4AEcwUQLFPt+evBhM1xcVHuAOsq4p0
+	 1h0ita6kw8jswtZo9VPCM/CjdADItBoDzI55Im5K5LCwcGfLPvbdPKt5JTGYBfyJ+hSRR
+	 jElY17q6/suIgIgbM4LK4xmujRDXtecTZhQAU9li8YyvVLavuGwJ2oUhM9mY90+w558DL
+	 /P9ApGUJ4RV7UtbM97bvcPkzzawKNwtvr/JbWeshDGHIgRGJ05fq0bqlwcH5Tof2E6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fmLFxkBI;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ultMkePF;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B972D606A325
-	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 13:47:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B972D606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CA20606A31C
+	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 13:47:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CA20606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fmLFxkBI
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so75532695e9.2
-        for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 05:47:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ultMkePF
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a2f4ca0dcfso5465231f8f.1
+        for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 05:47:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795960022; x=1796564822; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795960054; x=1796564854; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mzvxv3kLP94OiBalWCEmhmurpp02pelzYldx5KNJKRk=;
-        b=fmLFxkBIYhhrokpLnaGTbzBBxey0IyV6zcSblmVmLjQ4M+bEoRnNwpRSmkiUPg8H4e
-         S+sk55nxUieQRif2QbXkgrfjPQhVpTf/VI3H8s3rljuwzLPW71GGQuBuAHsSUKwsUmqp
-         cvhxQlBKVYm2/jgZyLWf38ndRsB+kYABvtHCuaEOpI5smL5EACBn3Xn8D0ClwyXs4EEO
-         xpR5Aac4XIRTMoCQ2ZH14zxXNYfquWiQo3EiI6wLH9W90/MVNWE3oQDoj3mR2A1zS2qv
-         zzXn4xrGLi2cTjWuoSCkDV0+QzbeBRq4akYRjRvcpSLdVR4K2/S5o+yWD3h1xNZUCgVE
-         C3tw==
+        bh=c3HxvijRtd/BkrDSFYp9wkHwY0sZTchhhkV3xWdG9Ws=;
+        b=ultMkePFvBOmUIO7TIWZZd4LpoWzgaT4Zpx/a7ed7R1em/MmZLAICXSZVeMf/CBaMQ
+         hSLSvdAn2OXuMkohQMQBokmNOCzxz6jqxcEHNSFT72NB25k4vd+TkojYVD7bFjuyF9hk
+         pM33soUlnXH8mfINK6kTo1AWJ3bDVmPtzhJJPyTQo+Fg1m4zOvxVct7nWYVeY7slUV21
+         c4FxIrBHHsMqzBvNVgAorTrswVZoMk9QmDjYvEDvoh8gOKNU/9fRGoeI9lpVvTxcWXF2
+         /JCs4xt81khkk10jO+isOIfvqbTSeHCnJoEPeTT/y7vPFefGJUbAvZs6rLcb7KF5t3Sp
+         00Aw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795960022; x=1796564822;
+        d=1e100.net; s=20260707; t=1795960054; x=1796564854;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mzvxv3kLP94OiBalWCEmhmurpp02pelzYldx5KNJKRk=;
-        b=FXGAAZDe4OtBRUSZujwx1pZCepTchEBNAnNW92QpWyy8Z3Tg3IhZoMT3mDeQTu6rl7
-         WdvGbgLKL4+ug1odfHT9qnZuU2zXYdVIBZ+PdgRw4gb8iVJthnzHIbqinHU4INhwbe9W
-         2/uhOVqiRtT6L6iMok92ID2uNS5D5jF1jhiARMxgYTBgX8K7o2jlNAA9hYv9RvcyxSgA
-         unhBuawy07b5PBwUqz597Bxz3FbLEw1+p7GZlm44qHOyw8eyv1PG/2DLqQnqytxMb3Sk
-         aZMdvGCHX4+ADUKfFE/7Sd/uW7h4s3+M6reQkoIy5hsJsB1srqodd4HmAIR8DGnt4j14
-         zqyQ==
-X-Forwarded-Encrypted: i=1; AL+hErGzk/SXGCsKANdu7DATocCWHw+TbEJFJsoyckwZTFcpsmZeyTK1iQmwxKF14zsVPL+dMIZnqn1WOMLBSepV@vger.kernel.org
-X-Gm-Message-State: APuU4Z8L8y+rVncTVREh5549ZMAE4/ISQTXNMzC5L0Q+dr+qX0Ge5xxv
-	2Fn0ZDP3mwu77qVuIS8zGPUOOKg+R/3gugk4CLivYkdH9hAqH6FVxY1awDi6AKIDeGE=
-X-Gm-Gg: AZFdTZel8c8ymlvE3R1GeBtx4cWKwLt49hbxvL8v0Qcz4DH0beMd1fAMur91P7EerUQ
-	ymFlr2c39hwxVqa5ksr0zqyq+B1oSNRIe8oqZ4z0L8CBrqTmb4r5Gts6/nOxcBrVvHbGvk6T9Kf
-	yIIouE4bDE3ESapeVPVlo5G1+F7K9N0O735M6zbccL15Rn9yfJ7xyr3WIHXm7WPZH/2ZBFrs6EM
-	h8Jk3CZ5n1mf6t6iyBf1ny/sOvnEmT2RJwNN/Ev7RdfgEBif1JBjHZ8i8fUILsQ+LN2HYdBInR/
-	pCqmOgoWB/HGYFCroabsDHugVTtCy38eXalcunzmh4kqQsrAVk6vNSFZTGw6JufpzGlnp8ktHrx
-	6Qha8uiYqHvulD83PHXNN3vvGnVJvXXw7CKPmbOZncmunjgmXj7jTN3PayfNk3G5pULD2XUwWsq
-	mb3MXoh84TD115MMcD3vnAJ56l2Ch9Jxxr3EIl2Zcj1ncD2RDerxXLcclxa77zksaAyk+NF7rv6
-	auv/Yc8/IjsH9R+uCiOeuAJ5LRJ/IBq0jDFRxyKERjNQOXpDGRcSowp5bQ86k4TYv7H7bPoUM0E
-	/d6FURdzxZYzB+hEfVQJTxSHnOl4/5B/6n8WD7PvRlf5zqNpTKbFIkFY
-X-Received: by 2002:a05:600c:828e:b0:4a7:7f3f:6f8e with SMTP id 5b1f17b1804b1-4bb8878702emr647406115e9.0.1795960022039;
-        Sun, 29 Nov 2026 05:47:02 -0800 (PST)
+        bh=c3HxvijRtd/BkrDSFYp9wkHwY0sZTchhhkV3xWdG9Ws=;
+        b=GHxZ7N1BQoMn7rPqhYj1jypgD7CBhxUhvh9aozMLNkiLqN6mE117lN/H84n4dOWp8e
+         LCve608mLxswxPQ5+FFKctnVnDLrvTRVBlLcRXKwVM9lseVk6UYaSNDDUKCrbNDuHgJ4
+         kedQrkrwtiuk7jtb8LNVZ889jtNnJCEMBfXP9pru+cLP8tTnBQo3etUZXOfh2VJWoUqD
+         kD7CqnxrxrseG+P/Y0aNf9jIQsbR69XscVlmDukhkEUzaPe3wEzjCrdXpQlWcatL14SM
+         LSAGfbHf2ScdT5dkDBxlMdZYPAmqvSPaZFe0Q8+tMehkmzE6vR/gSQdhLAG46+QrCBYJ
+         0HVA==
+X-Forwarded-Encrypted: i=1; AL+hErEpFrDaTmkORUtoWP7lEhmYlvkCNI/o9Us+2WkEtaQZqtSqLz+hD98EbAEVlJMd/Zfn2iSmN909AZqQehCH@vger.kernel.org
+X-Gm-Message-State: APuU4Z/27ZzIyMeTmyeKaoGDJD35t0zKX7uHVBbzDa0/SFqt8K5XUb8J
+	D3Jc4/hIx3q3A59dbjxtcfX9cnuXjBF0D9O5sxzYvjV/D99fAgTR3ks7
+X-Gm-Gg: AZFdTZcRlHuJv6duFTzH7UXFsxFrOhfoCbZUDDs0+CBRO8IbRplFC3dE0KLuIQ7FcKo
+	LQjE1BkEhrn5DE8YQlenrydknEgyxRG4oBpIl5Py0a2G1I8SVsrFaKrWOdQulSbxojqMqzYCOCK
+	KNdzpICZvz+Z0ZvA+/p2qisX23mS9I5+bZbkQ1BUXYmcH8wnDdZZZoKnBgZQ2GwBPWFnY3zkiHj
+	DvRJRKHTPnfIqw7qdsKD2OpfLeEaBKKWWVC4D6VzS6e1r+24MHambihGiFs2zQGywEXz4nVyyEx
+	sd3sAqkGFethADWAjU/HKAVcLFdnwS0ALPh9httIkeJS8bddbfOBAg/iEvL3vdStUZuws4sai5n
+	sPtAOAQirG13IWjQNxBXruYBrk5kMzEfiryUlGwrYMk7KrscxOtQC79U6l7k8I9BleFeNjOCFtg
+	LPIVfx5PV2ZfiPZQG+tFkESRslskakYVuK4etKTBavF0R5nYJTlqBvir99FdENt/RIsWcI6LQR1
+	znh7Yd16M2HDc+v+MphkW+PjPO3PQT7GvMR2gR+MhCRgszLQl3axsomBJcLKVMG8kte5PLmcB6h
+	yCDHoVkfXuOxbp/ieDSmNPjwq+vz0m51WDJukqsdgwnT2Q/aj2Kt+oUo
+X-Received: by 2002:a05:600c:c4a2:b0:4a3:59c9:a744 with SMTP id 5b1f17b1804b1-4bb88807d87mr621864915e9.7.1795960054072;
+        Sun, 29 Nov 2026 05:47:34 -0800 (PST)
 Received: from localhost.localdomain ([188.190.249.216])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884865a2sm891116685e9.3.2026.11.29.05.47.01
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1337555215e9.14.2026.11.29.05.47.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 05:47:01 -0800 (PST)
+        Sun, 29 Nov 2026 05:47:33 -0800 (PST)
 From: Vladyslav Tymoshchuk <tvlad744@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>,
 	Konrad Dybcio <konradybcio@kernel.org>,
@@ -92,9 +92,9 @@ Cc: Neil Armstrong <neil.armstrong@linaro.org>,
 	linux-pm@vger.kernel.org,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 4/5] usb: typec: ucsi: glink: Wake up the system on connector changes
-Date: Sun, 29 Nov 2026 15:44:40 +0200
-Message-ID: <20261129134442.579-5-tvlad744@gmail.com>
+Subject: [PATCH v2 5/5] power: supply: qcom_battmgr: Allow charger changes to wake up the system
+Date: Sun, 29 Nov 2026 15:44:41 +0200
+Message-ID: <20261129134442.579-6-tvlad744@gmail.com>
 X-Mailer: git-send-email 2.45.1.windows.1
 In-Reply-To: <20261129134442.579-1-tvlad744@gmail.com>
 References: <20261129134442.579-1-tvlad744@gmail.com>
@@ -109,41 +109,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Enable wakeup on the device, so that pmic_glink reports the UCSI
-notifications as wakeup events: plugging a cable in or out brings the
-system out of suspend-to-idle. User space can change it through
-power/wakeup.
+Most notifications of the battery manager report battery status, which
+is not worth a wakeup. Changes of the USB and wireless charger, like
+plugging one in, can be.
 
-Jishnu Prakash proposed the same [1], with the event reported from the
-callback, which now runs only after the system has resumed.
+Make the device wakeup capable, with a filter for the charger
+notifications. Leave wakeup disabled by default, it is up to user space
+through power/wakeup.
 
-Link: https://lore.kernel.org/all/20260722-ucsi_glink_wakeup-v2-1-b43dee56df24@oss.qualcomm.com/ [1]
+Do this only for the SM8350 and SM8550 firmware, as the SC8280XP and
+X1E80100 firmware sends no notification when a charger changes.
+
 Signed-off-by: Vladyslav Tymoshchuk <tvlad744@gmail.com>
 ---
- drivers/usb/typec/ucsi/ucsi_glink.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/power/supply/qcom_battmgr.c | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/drivers/usb/typec/ucsi/ucsi_glink.c b/drivers/usb/typec/ucsi/ucsi_glink.c
-index 053571027182..a0e28ec715bd 100644
---- a/drivers/usb/typec/ucsi/ucsi_glink.c
-+++ b/drivers/usb/typec/ucsi/ucsi_glink.c
-@@ -7,6 +7,7 @@
- #include <linux/module.h>
+diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/qcom_battmgr.c
+index 69473ea753f6..9902192b2921 100644
+--- a/drivers/power/supply/qcom_battmgr.c
++++ b/drivers/power/supply/qcom_battmgr.c
+@@ -9,6 +9,7 @@
  #include <linux/mutex.h>
+ #include <linux/nvmem-consumer.h>
  #include <linux/of_device.h>
 +#include <linux/pm_wakeup.h>
+ #include <linux/power_supply.h>
  #include <linux/property.h>
  #include <linux/soc/qcom/pdr.h>
- #include <linux/usb/typec_mux.h>
-@@ -462,6 +463,11 @@ static int pmic_glink_ucsi_probe(struct auxiliary_device *adev,
- 		ucsi->port_orientation[port] = desc;
- 	}
+@@ -1723,6 +1724,20 @@ static void qcom_battmgr_sm8350_callback(struct qcom_battmgr *battmgr,
+ 	complete(&battmgr->ack);
+ }
  
-+	/* pmic_glink reports the notifications as wakeup events */
-+	ret = devm_device_init_wakeup(dev);
-+	if (ret)
-+		return ret;
++static bool qcom_battmgr_is_charger_notification(const void *data, size_t len, void *priv)
++{
++	const struct qcom_battmgr_message *msg = data;
++	unsigned int notification;
 +
- 	ucsi->client = devm_pmic_glink_client_alloc(dev, PMIC_GLINK_OWNER_USBC,
- 						    pmic_glink_ucsi_callback,
- 						    pmic_glink_ucsi_pdr_notify,
++	if (le32_to_cpu(msg->hdr.opcode) != BATTMGR_NOTIFICATION ||
++	    len != sizeof(msg->hdr) + sizeof(msg->notification))
++		return false;
++
++	notification = le32_to_cpu(msg->notification) & 0xff;
++
++	return notification == NOTIF_USB_PROPERTY || notification == NOTIF_WLS_PROPERTY;
++}
++
+ static void qcom_battmgr_callback(const void *data, size_t len, void *priv)
+ {
+ 	const struct pmic_glink_hdr *hdr = data;
+@@ -1896,6 +1911,13 @@ static int qcom_battmgr_probe(struct auxiliary_device *adev,
+ 	if (ret)
+ 		return ret;
+ 
++	if (battmgr->variant == QCOM_BATTMGR_SM8350 ||
++	    battmgr->variant == QCOM_BATTMGR_SM8550) {
++		device_set_wakeup_capable(dev, true);
++		pmic_glink_client_set_wakeup_filter(battmgr->client,
++						    qcom_battmgr_is_charger_notification);
++	}
++
+ 	pmic_glink_client_register(battmgr->client);
+ 
+ 	return 0;
