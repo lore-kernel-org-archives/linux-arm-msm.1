@@ -1,58 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.144.164.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795990407;
-	b=FS+rs1Hh8bV/0f9zHVtnhfzWUvlq/g+f4neJ8XhjAhonDhc+8AOg+7uCsFZVFtOmgj/J
-	 i8W5btCfGqq6KMLEvgG81/EHL1jFahtBi9ty+vx+g+80kMBCL1jPAIKtUxHRdEnYNjF5h
-	 cYjdQWT2krPbkk39lZPIaEMRSbeG1+RGZL9oxjV1GW1VmcAv3sM066vXwBsYm5HjvfWUC
-	 +8v4aBfyUvR1Rum5aSeQXc7FvRXTC+2ReqViQ+9gLSoMKF1Y1LSfZzY48qK/zeuFkbGHF
-	 Jrrhoi5judxJaGo9DWWNIEdARrM6agNujZknkTD42s5C6vIiKtwbX+/SBCNETjWSbJQ==
+	t=1795991394;
+	b=jTLI/P61zvHVWuKV+IUpBTZVZVur+/TDKbgbtFs+a85QRF7UbmoN4k9WLxXLuiosXZSV
+	 L0AfDGySmSYSJSPxMMI0xi1uHjvAZu/KLz8iW3JOEojxyIR67/bAFFbZ3YkUL/tN4dQxE
+	 ys/V3f8DN7nWddW1ohLrzMlw+oNpb2jqYFblvFUxTF62ckcLd9apDR7dTTkqG3cAa5EMS
+	 bdKQ48iiVTJ3zq2OkvHtmAMzIMhpA9idcRAqd9/OaEztg3M+OdxgxJPS4cJhuwfbFp/aL
+	 j46d6v3B5+g+ctQLZoyifvZmawoNW6+5wGI9abUQ1bBxGAOfgbeWkaJLmY9rfSuK1bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795990407;
-	h=DMARC-Filter:Received:Date:From:To:CC:Subject:User-Agent:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1795991394;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=+tM39PLfWiPqbg0KUb63uPCJqU62iQs7JGEsJxRt2U8=;
-	b=mD2BNR5U2Y6se3TC+pL8c74aMyommcdrYB1ksNPz9GqWb4k6vzzzeclpoDUC6DUV81EO
-	 9msl+cGn8WNJSp2aLroa9ZzoIvsbz5UnOq0Car32GATbOiVucx4pDq9Vbg8KrTtYz5NgF
-	 6hpL+0c6G5hjSaTl0bsEmpPA4Ix9khrKxGtc1j75eGTD6oA/5NUwGGkbGOljJ1EEMHOrF
-	 VwP1jAHi/EZYxT0Mwsfh68+MLit9LgQooOUR23IiU/1i9T+9cjji4Spj+NDPvOz/C5yZM
-	 nKLisLlsLDpUvrIlUD+th+WQb/hjokxhNEhWiP721gpfhbnoWf0TJc+tVQmPD6jxO5Q==
+	bh=u0xfh+GvomeXYz/ZPJIG5wXmU9pca48htxbx++zu1P0=;
+	b=hsdTTxNcJBXpRChCdGr5r7izsQFlpevHAOvzI7uzUiVWadbvC7UXnjk4e2ifgH8upM3z
+	 woByDeV3Y3IYzIyafYaVIDwP9h18PgHV5sOS3kyKeAIZn9FZZ1im87/9yxhd1oytQcydA
+	 FXkw1seCSeCwJDRpekoPsnrIgY3IsSNgXZXjtrC+2K7JbFs55i43vVtRyQbtQdEI6xstU
+	 X/xzR2UC+bldzlU6vOtXureKUX2PSOy0A+3ikFI1ROam0zEhOu05USCSMUm+SlDJVLe//
+	 gogF2h5bvYvD9C+YNW+ohqVmb/e4M2XoGMrZ7J2quOthyZyKajB77NMxaFVjHqbQXdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=somainline.org;
-	spf=pass smtp.mailfrom=somainline.org;
-	arc=none smtp.remote-ip=5.144.164.170
-Received: from m-r1.th.seeweb.it (m-r1.th.seeweb.it [5.144.164.170])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="Je5/7ZUz";
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E33F606A327;
-	Sun, 29 Nov 2026 22:13:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E33F606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=somainline.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=somainline.org
-Received: from ehlo.thunderbird.net (94-211-6-86.cable.dynamic.v4.ziggo.nl [94.211.6.86])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by m-r1.th.seeweb.it (Postfix) with ESMTPSA id 6D6781F89B;
-	Sun, 29 Nov 2026 23:13:17 +0100 (CET)
-Date: Sun, 29 Nov 2026 23:13:18 +0100
-From: Marijn Suijten <marijn.suijten@somainline.org>
-To: alex.andries.aa@gmail.com,
- =?UTF-8?Q?Alexandru_Andrie=C8=99_via_B4_Relay?= <devnull+alex.andries.aa.gmail.com@kernel.org>,
- Rob Clark <robin.clark@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-CC: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org,
- =?UTF-8?Q?Alexandru_Andrie=C8=99?= <alex.andries.aa@gmail.com>
-Subject: Re: [PATCH] drm/msm/dpu: use single DSC encoder when slice_count is 1
-User-Agent: Thunderbird for Android
-In-Reply-To: <20261119-upstream-drm-msm-dpu-dsc-single-slice-v1-v1-1-4744ad5b9747@gmail.com>
-References: <20261119-upstream-drm-msm-dpu-dsc-single-slice-v1-v1-1-4744ad5b9747@gmail.com>
-Message-ID: <4AC9B201-F638-4ABE-B7E5-ADBA91DBD997@somainline.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DA86606A325
+	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 22:29:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DA86606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Je5/7ZUz
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c511c0e2826so1128281366b.0
+        for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 14:29:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1795991393; x=1796596193; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=u0xfh+GvomeXYz/ZPJIG5wXmU9pca48htxbx++zu1P0=;
+        b=Je5/7ZUzQXXp0jkRuX0QEsmn2P97zCDFmd+Ic2unhElB0Gh+eu5xIWNTSPEQALsHJq
+         m1azDKSDzzR7GCbWwxo8ijGMCGiBr05R/MVbeWyB1bI46DagNONyvQ86OmGdlsl0clg7
+         R+NYxxqxL4GOUx43eNNjTQuPLwjvWL66tT+OrkFY3PX7NfjMn1V70APXzA6BVbYS2YUS
+         RBi51P3ZbNMTw/79LCujPAcOYCAYj8GS3/6SZoR2c28dVLh2RpBGr/mrNDPL+lExOCnD
+         eV4bnmArBZLYEX27oPY4ySjNumRnTGni3pPj7o65XhMda4Wo6/dkoNcDZoT0aZqEFYQA
+         MU4w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795991393; x=1796596193;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=u0xfh+GvomeXYz/ZPJIG5wXmU9pca48htxbx++zu1P0=;
+        b=yG/PZoSPk6LApdCCgnyMHx1QC3KuakP3TB8RN65Ab6HFig4kyYv78GwpwiWurJUi48
+         l/fvnlkOf0B7MqxJAs9PPtueyTl5M7Mcl4+GtLeRlWyQpQiq2TnXvXZsmIxQO5FuPHiT
+         LJLZsco0mSWxHLoZ/LIFdGH3roi5Uio0SRqx2p5ylgPTHD6uHODraZeZayObDl3gGt2f
+         ZFMqw8GOOkarnwHy31gHcvk4q9mTW+zBGQLW6GiAig77x7hU2grhYGOr5K3Kp1szz3ul
+         oC/AdIumTSx9l7Moh2xFxNwhlsNHF3PkoABUG6pKww/qACnpSAUVeBO7kbqhB49MIm4E
+         x4Zw==
+X-Forwarded-Encrypted: i=1; AL+hErGTv4kgGXJxXy7n/8Ekz+Brm31/DlkhzcczAWRB3H2qSPv6DbHJ1tjAsWormxUA5ykYFz0iZMJRMQFZ0yqB@vger.kernel.org
+X-Gm-Message-State: APuU4Z+aRATaoa7S8nKXmmB2hsfSYM5U8u3zAJ2Qo9PfuyLdTOSpsATb
+	CHfZrlx3xZtawAurTjx7zks1CEUJsT52M/TA8mNZT8HE9jiSfrGNgvbeH25OL7oankTK5haG62f
+	s8dZmi+Qb
+X-Gm-Gg: AZFdTZfbYxLvMjaZHhlxPOA77QfC/vgVawexqGO2nBAuaKoa4jbIaFvk+oH9Jos6dXZ
+	Wtdd6bYP8cRFBimbrXwMbqtn/zbLINpnmygkPAfjvSJR2r3GG/QHrIp9xeQ7krSoJSYzvSeaBAC
+	KpW54255NxBbgCb9sTmKw2cn0oufZ9qoaNeH6JQ1e7DfxbUxmdxB6G0F/N4PVe+GROeZE5cK6ct
+	IWBDdCsHa/NARxZQtwLLKL/dohfcL+6s6+MryxUQSzmdmLeUOzrwAZS5L+/2DgSDOCFnhV8l2xx
+	sw+7EsE+INwrbO57gMdq5ghWqD9YCdgGhegfLyBzqSGrQIo8EYI0Niinst2tnrKr+fvV53Dzfgv
+	JlQEr5LySuM6GRVUA1nU8sDUP0gyJkv9dlrUkignxNQsCZJNDtlWvQn9KRgQJ9KCb3J136fyphC
+	2zQQ8xQcAwegiy/PKZyNyLso0czD6PHwQAlfCPhGlzdW9lf60P6ThFmV+gzaFdZBcqa7CyhNvx0
+	ENlE4mNnYmHHeQbMULng8jUzTQnajE/RYGJFjfyT/FHaNx7PTjVoUbSrf0YkLViRNQijNvcp4bi
+	nRJCgLA6h2LttvgdlgKgXZnWuNIMFfGCZFdPiyLPz9Q8rEz/rY1hK6TbzV5/DUIpmlrlNVvfwYv
+	EJUI90DP8uP1vIePDfmCsglRrKQAk1tusEUKE2P7mkk/q1Dw9RIhfoi7tEINsxhb1kwGm9bW8P/
+	+k8/eUGM2CJmcVVYOyQWticvbp4KQGqTBik4AKaYmo5s3ag71RRR0bhFsIdmIEt0/Jf7MR3jr3D
+	KvZ6tzhuTMk1jB2IX1R0l+1KGhQHVzJYFzUHciSN0rQ8HPKTd++BqsR+TR0IxyODLRbiXanm50c
+	wGsAtIaV5ngDc8EXMPkLXnNMjN7nVL9Qaw==
+X-Received: by 2002:a17:907:9693:b0:c4c:ddd1:d006 with SMTP id a640c23a62f3a-c513ab47f40mr2290103966b.38.1795991392620;
+        Sun, 29 Nov 2026 14:29:52 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([217.26.234.239])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc679bsm1100463766b.63.2026.11.29.14.29.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 14:29:52 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>,
+	George Moussalem <george.moussalem@outlook.com>,
+	Ziyang Huang <hzyitc@outlook.com>,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH RFT] clk: qcom: gcc-ipq5018: pick the GMAC1 125 MHz config by the UNIPHY rate
+Date: Sun, 29 Nov 2026 23:29:51 +0100
+Message-ID: <20261129222951.2110053-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -62,83 +108,136 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On 19 November 2026 01:47:58 CET, "Alexandru Andrie=C8=99 via B4 Relay" <de=
-vnull+alex=2Eandries=2Eaa=2Egmail=2Ecom@kernel=2Eorg> wrote:
->From: Alexandru Andrie=C8=99 <alex=2Eandries=2Eaa@gmail=2Ecom>
->
->dpu_encoder_update_topology() currently selects 2 DSC encoders whenever
->catalog->dsc_count >=3D 2, even when the panel only uses a single DSC
->slice (dsc->slice_count =3D=3D 1)=2E
->
->A single slice cannot be split across two DSC encoders: merge mode
->halves the per-encoder input width below slice_width and, on DPU 7=2E0+,
->computes num_active_slice_per_enc =3D dsc->slice_count / 2 =3D 0 in
->dpu_hw_dsc_config_1_2(), dividing by zero in
->_dsc_calc_output_buf_max_addr()=2E
->
->Require dsc->slice_count >=3D 2 before selecting 2 DSC encoders on a
->single interface so single-slice panels use 1 DSC encoder=2E
->
->Fixes: b6090ffb30f3 ("drm/msm/dpu: Fall back to a single DSC encoder (1:1=
-:1) on small SoCs")
+The GMAC1 RX and TX frequency tables list 125 MHz twice: UNIPHY / 2.5
+for a UNIPHY at 312.5 MHz (2500BASE-X) and UNIPHY / 1 for a UNIPHY at
+125 MHz (SGMII). With a plain freq_tbl and clk_rcg2_ops,
+qcom_find_freq() returns the first entry whose rate is not below the
+request, so the second entry is never used: at 1000 Mbps in SGMII the
+RCG divides the 125 MHz UNIPHY clock by 2.5 and gives the MAC 50 MHz.
 
-Your AI hallucinated the wrong fixes tag=2E
+Describe both configs under one 125 MHz entry of a freq_multi_tbl and
+switch the two RCGs to clk_rcg2_fm_ops, as gcc-ipq8074 does for its
+port 5 and port 6 clocks. __clk_rcg2_select_conf() then takes the
+config whose output from the parent's current rate equals the request,
+which is UNIPHY / 1 in SGMII and UNIPHY / 2.5 in 2500BASE-X.
 
-Before that commit, everything was assumed to be 2 and my patch makes a sp=
-ecific attempt to not change any of the original fauly behaviour except whe=
-n there is truly no more than 1 DSC encoder in the topology (not even when =
-it's already reserved in RM, that's the next step)=2E
+Fixes: e3fdbef1bab8 ("clk: qcom: Add Global Clock controller (GCC) driver for IPQ5018")
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
 
->Cc: stable@vger=2Ekernel=2Eorg
->Signed-off-by: Alexandru Andrie=C8=99 <alex=2Eandries=2Eaa@gmail=2Ecom>
->---
->Testing:
->- Tested on a Xiaomi MIX 4 (SM8350, DPU 7=2E0) with a 1080x2400@120Hz
->  single-DSI single-slice DSC panel; dual-DSI topologies were not
->  hardware-tested=2E
->
->AI disclosure:
->- Debugged and drafted with assistance from Gemini 4 Carbon
->  (Antigravity), and reviewed and tested on hardware by the submitter=2E
->---
-> drivers/gpu/drm/msm/disp/dpu1/dpu_encoder=2Ec | 5 +++--
-> 1 file changed, 3 insertions(+), 2 deletions(-)
->
->diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder=2Ec b/drivers/gpu/=
-drm/msm/disp/dpu1/dpu_encoder=2Ec
->index 0a6be69a3e83=2E=2Effccee6b41f1 100644
->--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder=2Ec
->+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder=2Ec
->@@ -680,13 +680,14 @@ void dpu_encoder_update_topology(struct drm_encoder=
- *drm_enc,
-> 		/*
-> 		 * Use 2 DSC encoders, 2 layer mixers and 1 or 2 interfaces
-> 		 * when Display Stream Compression (DSC) is enabled,
->-		 * and when enough DSC blocks are available=2E
->+		 * and when enough DSC blocks and slices are available=2E
-> 		 * This is power-optimal and can drive up to (including) 4k
-> 		 * screens=2E
-> 		 */
-> 		WARN(topology->num_intf > 2,
-> 		     "DSC topology cannot support more than 2 interfaces\n");
->-		if (topology->num_intf >=3D 2 || dpu_kms->catalog->dsc_count >=3D 2)
->+		if (topology->num_intf >=3D 2 ||
->+		    (dpu_kms->catalog->dsc_count >=3D 2 && dsc->slice_count >=3D 2))
-> 			topology->num_dsc =3D 2;
-> 		else
-> 			topology->num_dsc =3D 1;
->
->---
->base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
->change-id: 20261119-upstream-drm-msm-dpu-dsc-single-slice-v1-557cca7c984c
->
->Best regards,
->-- =20
->Alexandru Andrie=C8=99 <alex=2Eandries=2Eaa@gmail=2Ecom>
->
->
+Notes:
+    RFT: a run on an IPQ5018 board with GMAC1 in SGMII or 2500BASE-X is
+    welcome. George and Ziyang are in Cc for the OpenWrt patch that
+    comments out the UNIPHY / 2.5 entries of both tables for the same
+    reason; with this change that patch is no longer needed and 1 Gbps on
+    a 2500BASE-X link keeps its config.
+    
+    The selection was run in a userspace harness that compiles
+    qcom_find_freq(), qcom_find_freq_multi(), calc_rate() and
+    __clk_rcg2_select_conf() with the GMAC1 RX table of this driver:
+    
+      before (freq_tbl, clk_rcg2_ops)
+        SGMII 1G         uniphy 125 MHz,   request 125 MHz   -> / 2.5 = 50 MHz
+        2500BASE-X 2.5G  uniphy 312.5 MHz, request 312.5 MHz -> / 1 = 312.5 MHz
+        2500BASE-X 1G    uniphy 312.5 MHz, request 125 MHz   -> / 2.5 = 125 MHz
+      after (freq_multi_tbl, clk_rcg2_fm_ops)
+        SGMII 1G         uniphy 125 MHz,   request 125 MHz   -> / 1 = 125 MHz
+        2500BASE-X 2.5G  uniphy 312.5 MHz, request 312.5 MHz -> / 1 = 312.5 MHz
+        2500BASE-X 1G    uniphy 312.5 MHz, request 125 MHz   -> / 2.5 = 125 MHz
+    
+    I used Claude (Anthropic) to help write these patches.
+
+ drivers/clk/qcom/gcc-ipq5018.c | 44 ++++++++++++++++++++--------------
+ 1 file changed, 26 insertions(+), 18 deletions(-)
+
+diff --git a/drivers/clk/qcom/gcc-ipq5018.c b/drivers/clk/qcom/gcc-ipq5018.c
+index 37ccdc44a8..d749d940bf 100644
+--- a/drivers/clk/qcom/gcc-ipq5018.c
++++ b/drivers/clk/qcom/gcc-ipq5018.c
+@@ -682,13 +682,17 @@ static struct clk_regmap_div gmac0_tx_div_clk_src = {
+ 	},
+ };
+ 
+-static const struct freq_tbl ftbl_gmac1_rx_clk_src[] = {
+-	F(2500000, P_UNIPHY_RX, 12.5, 0, 0),
+-	F(24000000, P_XO, 1, 0, 0),
+-	F(25000000, P_UNIPHY_RX, 2.5, 0, 0),
+-	F(125000000, P_UNIPHY_RX, 2.5, 0, 0),
+-	F(125000000, P_UNIPHY_RX, 1, 0, 0),
+-	F(312500000, P_UNIPHY_RX, 1, 0, 0),
++static const struct freq_conf ftbl_gmac1_rx_clk_src_125[] = {
++	C(P_UNIPHY_RX, 2.5, 0, 0),
++	C(P_UNIPHY_RX, 1, 0, 0),
++};
++
++static const struct freq_multi_tbl ftbl_gmac1_rx_clk_src[] = {
++	FMS(2500000, P_UNIPHY_RX, 12.5, 0, 0),
++	FMS(24000000, P_XO, 1, 0, 0),
++	FMS(25000000, P_UNIPHY_RX, 2.5, 0, 0),
++	FM(125000000, ftbl_gmac1_rx_clk_src_125),
++	FMS(312500000, P_UNIPHY_RX, 1, 0, 0),
+ 	{ }
+ };
+ 
+@@ -696,12 +700,12 @@ static struct clk_rcg2 gmac1_rx_clk_src = {
+ 	.cmd_rcgr = 0x68030,
+ 	.parent_map = gcc_xo_uniphy_gcc_rx_uniphy_gcc_tx_ubi32_pll_gpll0_map,
+ 	.hid_width = 5,
+-	.freq_tbl = ftbl_gmac1_rx_clk_src,
++	.freq_multi_tbl = ftbl_gmac1_rx_clk_src,
+ 	.clkr.hw.init = &(struct clk_init_data) {
+ 		.name = "gmac1_rx_clk_src",
+ 		.parent_data = gcc_xo_uniphy_gcc_rx_uniphy_gcc_tx_ubi32_pll_gpll0,
+ 		.num_parents = ARRAY_SIZE(gcc_xo_uniphy_gcc_rx_uniphy_gcc_tx_ubi32_pll_gpll0),
+-		.ops = &clk_rcg2_ops,
++		.ops = &clk_rcg2_fm_ops,
+ 	},
+ };
+ 
+@@ -722,13 +726,17 @@ static struct clk_regmap_div gmac1_rx_div_clk_src = {
+ 	},
+ };
+ 
+-static const struct freq_tbl ftbl_gmac1_tx_clk_src[] = {
+-	F(2500000, P_UNIPHY_TX, 12.5, 0, 0),
+-	F(24000000, P_XO, 1, 0, 0),
+-	F(25000000, P_UNIPHY_TX, 2.5, 0, 0),
+-	F(125000000, P_UNIPHY_TX, 2.5, 0, 0),
+-	F(125000000, P_UNIPHY_TX, 1, 0, 0),
+-	F(312500000, P_UNIPHY_TX, 1, 0, 0),
++static const struct freq_conf ftbl_gmac1_tx_clk_src_125[] = {
++	C(P_UNIPHY_TX, 2.5, 0, 0),
++	C(P_UNIPHY_TX, 1, 0, 0),
++};
++
++static const struct freq_multi_tbl ftbl_gmac1_tx_clk_src[] = {
++	FMS(2500000, P_UNIPHY_TX, 12.5, 0, 0),
++	FMS(24000000, P_XO, 1, 0, 0),
++	FMS(25000000, P_UNIPHY_TX, 2.5, 0, 0),
++	FM(125000000, ftbl_gmac1_tx_clk_src_125),
++	FMS(312500000, P_UNIPHY_TX, 1, 0, 0),
+ 	{ }
+ };
+ 
+@@ -736,12 +744,12 @@ static struct clk_rcg2 gmac1_tx_clk_src = {
+ 	.cmd_rcgr = 0x68038,
+ 	.parent_map = gcc_xo_uniphy_gcc_tx_uniphy_gcc_rx_ubi32_pll_gpll0_map,
+ 	.hid_width = 5,
+-	.freq_tbl = ftbl_gmac1_tx_clk_src,
++	.freq_multi_tbl = ftbl_gmac1_tx_clk_src,
+ 	.clkr.hw.init = &(struct clk_init_data) {
+ 		.name = "gmac1_tx_clk_src",
+ 		.parent_data = gcc_xo_uniphy_gcc_tx_uniphy_gcc_rx_ubi32_pll_gpll0,
+ 		.num_parents = ARRAY_SIZE(gcc_xo_uniphy_gcc_tx_uniphy_gcc_rx_ubi32_pll_gpll0),
+-		.ops = &clk_rcg2_ops,
++		.ops = &clk_rcg2_fm_ops,
+ 	},
+ };
+ 
+
+base-commit: ef922b721a5e99348fc1f5801fdeb427ee14ee9f
+-- 
+2.53.0
 
