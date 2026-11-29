@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795911917;
-	b=CFIrfJdZMCT1+1L+APyj2k33o3GxVGBz+t2Lcce3xZQr+9FnxPc1ZjETxwrIyj4Ga5oc
-	 wM+AlnvauF/XCkO6dkJjrDIUZk98RhUTUApXzfufDRuXdhmvwp4lahY3AIphizc1eAIRY
-	 PB4LfFwsGpeN9zlGT+5z/BNhLIV2/grqIenG8fOKTbdeMnSR/1POvGgMYzGZY+5O9nFTq
-	 hDnT9cv1T5z3KFgkf5FUs4JiqF1lkwpw73LRHoUW91Ft8Jh/c9e9zK6vZ4TRYknzg4WZF
-	 Z8ajbt8fduPjyRYAefev08NnpheS2MIfCeohGyEflllvyRzKxi0wQQWK7M7S+TUUSQQ==
+	t=1795911920;
+	b=lNYp5s1/l3odq48xl9+0S+uTVQ6Rc3GGzfc1GLpehc+mmU31Fz8kjoutneqO+F5Z0aQJ
+	 bP/a1WzMy3aIwo2qyRjoehy3HZ3hTXyDbYsChtcY3rOlmgm2GzLjvFGIORuZh7Dvy2liU
+	 1tVaCV4SGzJoGnIa/PamzG16O28Az1HzyONGP+HBtIYUmmQCqPwjYH1yMqNpD4WzQyzEq
+	 Z/om9NKBaKSEOkUUmRQ59U8fUYbRVaNCYVmVysPrBQTctYw1MEvcrPZyMZR4eu2qb3txC
+	 dbvIMW6hBqY9QGUvFaKk+2lkTf0XxUdNtZ0obkg3vruV6EWiQIQ2rjbn9DUGqkgnzfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795911917;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795911920;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=M612Nl4lfju4vo/hLA7z4CkJST4vuSniUzavd9fH82s=;
-	b=nxTAxkZrioCUdBE1M2G42Lm+6L23GS0crX9Km4cHzLdNwjLjwhpiBG+m01/c0VYkle2G
-	 lTrOJRFyxbQR+7JoM/Zfr7a7we0qjbA9055hUd+bjJsJ/93lyV4PW9HEo3n0n5WlWq0ip
-	 NSe/JoFpykDnNm/WUKC/qBDqNyeMIJJh58W0nDT7PIgYg1xX4tkCbhwpnM8/5At+JyGre
-	 52pzUm+l+DRN1ETYz2+4ZuP1RoXWY72VxBikL5zMQcE84j2wD/TK9PhEPfoPxyyAjvu4v
-	 VDg+39qz5IkvL0YjziW71riWT6DVAaWqho6zxkeYDDXCDZqr3j6alO0GhzUWGLSDLTg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=cZTO+dIEwPfc+z8dNiYbql6zL5JyfU61IRSRTyJYGS8=;
+	b=hEUohFrgQSffG3Nmup6ylEAcgdeIrDP+Mbs/KhHBN7HOnEye9wyfh4uMQZ9Uud4zLSqt
+	 28FRh3ESOTqa5eq2qAKxTm+qzpAD85IZlYY+YmFFe+D8YW3vKLI9Wzv6Qw14Uftl7OgCM
+	 sSvYyVDHhfBObtPzz7CWiM+/t4/T74Gj8iUrLQWNb3AjVQC3yo8GB+3Biz+UF87NC3jTd
+	 B02+EnCezduo19Zhj2AYHtrISHipTqZQQ1czEhINFWgAiJAUY2sU3rmvU9X/N2ztq6iiv
+	 /tGZEPaUolJx5CFbdeRLT6Wb8KR84MxpyzFKcGQuHlELQYD5+TWbozvZ/66tYLo2C/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mgN4Cqel;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ViIQA/PX";
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9041A606A31C
-	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 00:25:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9041A606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BBDC606A335
+	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 00:25:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BBDC606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mgN4Cqel
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb77a462c6so72941915e9.1
-        for <linux-arm-msm@vger.kernel.org>; Sat, 28 Nov 2026 16:25:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ViIQA/PX
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4a42b34e930so8167214f8f.2
+        for <linux-arm-msm@vger.kernel.org>; Sat, 28 Nov 2026 16:25:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795911916; x=1796516716; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=M612Nl4lfju4vo/hLA7z4CkJST4vuSniUzavd9fH82s=;
-        b=mgN4CqelNhl83ZzB3Ngw2p9Hq4acPq0frIxP0pKcsuLh/RI9MAAI3oHVpjpYGfD1Y3
-         kPbJ5BgJbTF8o374Fzr4JDTiMXJ352r6UqckQ6uAYGm2NdvaLWzdPSQtSgP25gGJuhSE
-         13dGEziwwA7NYQe3O5m2S6cEcZ1tXi5GuhXDnY9RKoHAaxyPXIL/H2w+av1kdZQqdn0i
-         zkTMcznx4aC8SYG2JUROGDhuqb2Lz0pC8upFy+stmtlVmeY8AW3OjGBdQn0Hw/LETQ84
-         BxYltkI27/tDNV1JgIHHD6MY9H6UZHlOgcdE9UUGuIfz7/qrFfFTLX+FFET8W2QZamk7
-         NWTw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795911916; x=1796516716;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1795911919; x=1796516719; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=M612Nl4lfju4vo/hLA7z4CkJST4vuSniUzavd9fH82s=;
-        b=qf4edlxVlOFhfP83pNEIoXGDmT2MbgokN/mkHzmiagAjTvR0FYJP2VrQKsVRwAVsrj
-         l7cOQ9skaPAayalGMGigHn8wA6ldnsz4GvjcnvKyPZifoqX8AZM8wMcp7oxjckd88/WB
-         RdcBkJFeqeWYbFlOCB8djxQMhNsuHQrHO5DSKV00FWWJWRjZ2IOFVMWyfG8K7gSqyILZ
-         3lPFWXwoj0EfEv/ybsu+6Ci3SkEmEsTvyd9uscflhUgGEqKRBrPEiy7lxrZmijPbdPTx
-         0EzWTmGFHDVkelyjj7VbhvVKNx7jIFCx8xePhfNL+TmXuWEO6z7NgVjk1YFxh5SBzICz
-         DkgQ==
-X-Forwarded-Encrypted: i=1; AL+hErEtJUje/22ChYhLmqnOhujwT6Rsnnmlt+XbkSLwmuR7UjE0c6rYxP1NCqGfTyNjJB8IX/bXCrutRnJR884q@vger.kernel.org
-X-Gm-Message-State: APuU4Z+cvOw0FwRB8/gSF18wEOq+eWx/qflINjoQ1Neuh5NfBADDQ6cl
-	//KKJudAv98WbxLeufLi4ZBhRYqog09mC9Z9hHKCtTDUZ47h/N6ochY/
-X-Gm-Gg: AZFdTZcId7zJ8Vle68bnHjb+wiWKZtlhkr08HJBzsqthdGkxxL+dBqBQlhpi7gqZYGC
-	Q+lijeXHDBpU8op3BkplFMMOInKksTNtQ/Cn6lWtn+tqB0KGbQWk0YQh4067kJFtDgH9LfgxRFX
-	IVH3rtVdnjynUUbaJVpo0mfOY2CcWJdq+N7bPtZn5Ym0BrXGle5XyEaQqBG/tas2fEa63de1BMC
-	QDm2n8HnerkmiwjdszqyJcVHGc0b8X3o6XHA1lDicZn55PU+9ijo0Nhj+/iBb+quEubFGdQyb1r
-	KzrgtJ+ZHPGxwWUvl07HcjYnKjuAvNfqc8IdZVk65jQ/cmX6Hn6Texp1QmPLiXiZM3KJwnrpfze
-	4esOiVCXp9uqNxKhUAzIfz6bg1p8brbBY3MNJx4P0gKo7SFiwF47vPyX0237cXtuWAxYGc79fut
-	uTV+od8TIEG1vZYdBmDIREr1q4JeMrX1AlV2VwNiF0E/gIFH0SFjkQOUW/USdKZmtolcXBNAIxd
-	7Ij9ygH/6kmKdOxNtORlg/5L5r1blVWEPzuyAa22lMFpI80ucxP2jAikjNrPaJLffuDPTiq23fe
-	kO0yx+JuYYYS+CK+pl4GSI0E7QNXabqFBOBEH65h4lKT6T3ZcD9dr0k1m3g+UuAUzs0XCx9oT9U
+        bh=cZTO+dIEwPfc+z8dNiYbql6zL5JyfU61IRSRTyJYGS8=;
+        b=ViIQA/PXLDg/WqSmCD9fje7nLL6T5BSRH2w3C9Q3xmpoCycyM0dP3la81gpi7ufNSe
+         6Gbocppcrg5d3cD/ETi/XUkwVhzIQ9GQZXzvffkfzjol3f+b8b9wzZoLRZIYuwpuV58g
+         jEN8OMdDfhRDlyyYiGUFjMgkJpo5q8cB0FLb5AYLCf6rZNkpZh3iqZD+FfECR28/j62F
+         Tz3rVnWWvd5fi2TjjH5JRW4PYSHPQBTbGzcuz4IAi9i3QUjD8f40JlL6zcLIDpIJ3l+m
+         Qbi8iPIgZTHhlX+emoA9nD8cGYWf50ThkM7U6ziLDh9vMiwffw1WNAitIF7Ki9SN65E8
+         eTWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795911919; x=1796516719;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cZTO+dIEwPfc+z8dNiYbql6zL5JyfU61IRSRTyJYGS8=;
+        b=UTeOWIqaEe1pl0a8OHO6Po00xqke5R1yrVO0X7eLp1TwJGPfEZOIUnzn1cT6imr/m4
+         qtjwTnzNQV5CI2Eq1FLH77iLb/gryuyXT4WhBpkAIozHs7l/Hnp+wKyhi2/VuW1rVPnM
+         DqACyfBqZm/46PJRTiM8Dw52E1p4Xq2q5iB67wCv96P/MkFHS/2r/CA768iHnQSHV1Of
+         1zXLFvUPFJxk7Mssp/4ZwQZCdeiMDk/KTd6X4xX+/XRJqdjn1odS2hjZ3NE+6BjqSpWl
+         OKXGYbDUrdlpSUJmMfSaZqNERF73Y5PKgzwPHHjsnbA0uLneZ8M6qUFdDH7aHT4cSDcF
+         dbyQ==
+X-Forwarded-Encrypted: i=1; AL+hErHM1mU+s0lgZSFTs8UeWGuS8okkTwwV94EVTMd+nwPge72+49dZb4rjiXeM7KwsCmbNG+n5xg1xX5ePRu0m@vger.kernel.org
+X-Gm-Message-State: APuU4Z/hpCcxX3aBmaqgRCAAKJfKf9ekWLe39bStsSmUysvMl5wBU0v4
+	dCMYyyLGv313D7QHlg0sZwSzxUj5iIHeILMpNIxXhe5BBOAMBsTbF3Fj
+X-Gm-Gg: AZFdTZe3Jhj2gsgHqi59hEPCWi+zzGVmtlpWMHbWNpOch/9YYbOCX1aySU9S2qX4Y3p
+	grCZzeXm9ZMCePVOggfYS8eT49B41Z8tbN1dIUoOqagImORa0yofDXSBVG/rmKzw1kbKAtc/aER
+	XwRsRYd9BTGsRqS9MWH5E1MnQhnqsS8w+ipJy1dxIB1Xngw1u8idljScodwYxA7lGt3YT0K3K2y
+	l+Y1sEV9xOQmXhnFQaoa9DpVcb61rakmwVOAx5e68ygAZo/NZW+yQwa/F6H0JSwaWGNViQdc0Og
+	jPmj1zyGG/7ymdC7aTs9CSA8XMd24/sGGzjyy3wJoxWGNZnCRXWZyeU4dFYCSJqYL0nnmuJdpAv
+	qbmRH6UsGHx09XJa/527sfF+qaZISMK4jjjncaN4c8wWzlexJzllgouyhgkG0J2gVNs3S8sAQZA
+	10Ea01Yi6wVJX/SLXQ754tPdXbJUx/atz4nKp4n68xX/IfFW+04fj+Yx6CcEEgklgGjY5GyL6qI
+	UnocbB/J0QUxsQOt3zC+R4WbPy3byIVzxLIuayBx+Kh2vRl5kbsh4gpJr/v2qVM8WEE1ErDs8s4
+	iulFpTPN6Xm65QjKbe2VNeo6xeeJ4XI7kIwQyF9ueG2/ooep/jipEpsYrE6FPIbIukJcSd3HYB4
 	=
-X-Received: by 2002:a05:600c:4504:b0:4b4:a551:681a with SMTP id 5b1f17b1804b1-4bb887fc396mr589799025e9.3.1795911915875;
-        Sat, 28 Nov 2026 16:25:15 -0800 (PST)
+X-Received: by 2002:a05:6000:2b85:b0:498:be72:6371 with SMTP id ffacd0b85a97d-4abb27268f2mr36540119f8f.21.1795911918726;
+        Sat, 28 Nov 2026 16:25:18 -0800 (PST)
 Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b70c05b9desm31325618f8f.54.2026.11.28.16.25.13
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b70c05b9desm31325618f8f.54.2026.11.28.16.25.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 16:25:14 -0800 (PST)
+        Sat, 28 Nov 2026 16:25:17 -0800 (PST)
 From: Vladimir Bely <vlwwwwww@gmail.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Jessica Zhang <jesszhan0024@gmail.com>,
@@ -91,10 +92,12 @@ Cc: David Airlie <airlied@gmail.com>,
 	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Vladimir Bely <vlwwwwww@gmail.com>
-Subject: [PATCH 0/3] drm/panel: s6e88a0-ams452ef01: prepare_prev_first, disable, and backlight support
-Date: Sun, 29 Nov 2026 03:25:09 +0300
-Message-ID: <20261129002512.993570-1-vlwwwwww@gmail.com>
+Subject: [PATCH 1/3] drm/panel: s6e88a0-ams452ef01: set prepare_prev_first
+Date: Sun, 29 Nov 2026 03:25:10 +0300
+Message-ID: <20261129002512.993570-2-vlwwwwww@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261129002512.993570-1-vlwwwwww@gmail.com>
+References: <20261129002512.993570-1-vlwwwwww@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -106,39 +109,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series brings up proper power sequencing, glitch-free blanking, and
-AMOLED backlight control ("smart dimming") for the Samsung AMS452EF01
-panel with S6E88A0 controller (used on Samsung Galaxy A3 2015 / MSM8916):
+The panel sends DCS initialization commands in prepare(), which
+requires the DSI host to be powered on and in LP-11 state beforehand.
 
-- Patch 1 sets prepare_prev_first = true so the DSI host is powered on
-  before prepare() sends DCS init commands and reads MTP calibration.
-- Patch 2 moves MIPI_DCS_SET_DISPLAY_OFF + 35 ms delay into a .disable
-  callback so the panel blanks while the video stream is still active,
-  avoiding ~160 ms of noise/stripes on screen blank.
-- Patch 3 adds full 62-level smart-dimming backlight support (MTP
-  calibration read on first prepare, revA/revC gamma generation, AOR and
-  ELVSS tables, HS DCS updates) and adds `depends on
-  BACKLIGHT_CLASS_DEVICE` in Kconfig.
+Set ctx->panel.prepare_prev_first = true, matching the other Samsung
+MIPI-DSI panel drivers (including the sibling s6e88a0-ams427ap24).
 
-Note: on MSM8916, smooth video-mode backlight updates also benefit from
-the independent drm/msm/dsi patch skipping dsi_wait4video_eng_busy()
-when BLOCK_DMA_WITHIN_FRAME is set:
-https://lore.kernel.org/linux-arm-msm/20261129000502.983904-1-vlwwwwww@gmail.com/
-(no compile-time or API dependency between the two series).
+Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
+---
+ drivers/gpu/drm/panel/panel-samsung-s6e88a0-ams452ef01.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Tested on Samsung Galaxy A3 (SM-A300F, rev C panel).
-
-Vladimir Bely (3):
-  drm/panel: s6e88a0-ams452ef01: set prepare_prev_first
-  drm/panel: s6e88a0-ams452ef01: move display off to disable callback
-  drm/panel: s6e88a0-ams452ef01: add backlight support
-
- drivers/gpu/drm/panel/Kconfig                 |   1 +
- .../panel/panel-samsung-s6e88a0-ams452ef01.c  | 830 +++++++++++++++++-
- 2 files changed, 829 insertions(+), 2 deletions(-)
-
-
-base-commit: 5ce32a0c94a827ff44ee60898c28060714dcff75
+diff --git a/drivers/gpu/drm/panel/panel-samsung-s6e88a0-ams452ef01.c b/drivers/gpu/drm/panel/panel-samsung-s6e88a0-ams452ef01.c
+index 2178e03e4..a4063a5af 100644
+--- a/drivers/gpu/drm/panel/panel-samsung-s6e88a0-ams452ef01.c
++++ b/drivers/gpu/drm/panel/panel-samsung-s6e88a0-ams452ef01.c
+@@ -195,6 +195,7 @@ static int s6e88a0_ams452ef01_probe(struct mipi_dsi_device *dsi)
+ 	dsi->lanes = 2;
+ 	dsi->format = MIPI_DSI_FMT_RGB888;
+ 	dsi->mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST;
++	ctx->panel.prepare_prev_first = true;
+ 
+ 	ret = devm_drm_panel_add(dev, &ctx->panel);
+ 	if (ret)
 -- 
 2.43.0
 
