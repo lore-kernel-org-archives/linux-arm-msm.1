@@ -1,98 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795910357;
-	b=nbrLLasVAbcsiwy1PJFV2+UrKp2abfdX7RCNCN1C/qO30ybge8aBmsAkMteOcgwl+Onl
-	 OAEzqtSxzxqaYs5a6ntksLzZaw1AbNx+IxbxjjFzfGhlmMtbx/I1bHcl8MApv7DYT+DTT
-	 LSbTq04tEkkEeijg/DZGUewTpuGjLnuKDVlnx+cp8YYK0Rf9LhPBwOP220LI1ZOtXLhGN
-	 /RxdZ01p9RvjcM5028r5cnvIduiAN/fRG9nxA/qX7Y93HoJVJMnkV6/F2iCFfLH0P8cMC
-	 uhv59TDO9lzVtvclCw94+K1KmjTXlrWdaFMnphcMHrnhQvrDL39omQX0MNmNqOKCBsg==
+	t=1795910708;
+	b=mIIrg1AYcjV1kBKfgEAvQ6JUR6dmdHW7fENVtPQbS0pnPGr0w5hd6DyDejkV7cflUvcE
+	 WT49rUKJld+bcVWYPKi7PBzFM7fZvcmcUKu49oJQJOcIUEOq5cs1iK4Ugu1sFJdHTu5lc
+	 ar85ySlfttP4MmnCz+7qX9oShI1d1A69TczXQWuFwpN7KLldw2eF5KpL5zPM2MX5cQ2t8
+	 9g56iSo7vrx1mDlHR9L0X7qHHgyZVTvyqoM+hh6bzegy2TlFmeTeYTs8xpCp2yguU2wcU
+	 5RrQ72jnTBpLIQpR7sQhnCU/gCtDtjhyDha52NPmGYkp/aaKCi3zCNGcndXL1T/dMkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795910357;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795910708;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=xiopjBhBEjczwhgsWUQuOdGd2q2kcbCnBsFfB0xZoB0=;
-	b=Yth/ZZaEOIrOf7QVPdXcozMtSc9XAnRaRO9MbAYdOilRckZf2Ca3gEwK/SDAunNtxvB0
-	 YaV9h1qLHiiUWXhwpjeNKonfHt78f6+i7DnEC9iyqF06hjWIIg5Qgvk+7k1fPnwfwC1Ft
-	 bvEH7aQYmsI0SMUxLJ1oDkh6wU31vQKXBBICVDEWrwhEhUi6B9HMZKLz9O/0KBnNxNTFY
-	 CcPs1/TiUMEX/povEROqk9yIOYKCCUvcii32tqxZajiA9a77rCPQBt2alPOa4CjyGQO/U
-	 Wq3XybckKc8V4Cme/VilxYypCsSYxkOLRP7VItSXmUxdH/3wLdi6ibsMwvKr00TEWHw==
+	bh=vQ6W3xYO82jyo5NebOgNoPYj81uNlPppxlMvspwHYL4=;
+	b=j+PczyKUDTPzTz4qny3tPlwjw6ia5mPZHesAEYGtm9qu5rqdJtXAHxvYIF9gGA4gbpiZ
+	 +Y4/C4LRCISsA2WEdiYdI2LBWxODaQSUUCmty8EftcuyU7dku76+UElYFnAWgRnOkDwm4
+	 Q+hiIKRODxMb4N7x6A6xXQX42kSrgSDYbHmkYefx8tGSW68tuOCvCl9XpZsw6CF3rBC3N
+	 BfxJfAZnju5RFYMdphdJAhm5+27plfr9iYQEpkX/ArFXIewnNldShExPuwmbCq/R9YG3c
+	 233SoHpSempGiwf7RbWT6+MtjyiosxPZIc9nVgLDyHaA7IU2Me1+ek3t8jVxY/baAVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lucveq9j;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BDNpZVaJ;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8314606A339
-	for <linux-arm-msm@vger.kernel.org>; Sat, 28 Nov 2026 23:59:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8314606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35DCC606A31C
+	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 00:05:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35DCC606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lucveq9j
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-491971ac844so8101047f8f.2
-        for <linux-arm-msm@vger.kernel.org>; Sat, 28 Nov 2026 15:59:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BDNpZVaJ
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-48dee593f18so8783311f8f.3
+        for <linux-arm-msm@vger.kernel.org>; Sat, 28 Nov 2026 16:05:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795910355; x=1796515155; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795910706; x=1796515506; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xiopjBhBEjczwhgsWUQuOdGd2q2kcbCnBsFfB0xZoB0=;
-        b=lucveq9jGrk5ELEL5AQrr2ZcrVIBeYN7Crwr1vT8yp4B9Z1V0VKX75vl4NBZVTcD3a
-         9ZV9C8DvFMdnw5Yei5VREQN1oQixSVQ2HKo6j63hVDAOKdYJ0p8vEyn0kyDT2S3bDTl/
-         AgGEoMhbh/sr+NqGx0hJaESHArVr66xCAgk6ZdZekDE5UEQcUrnu7IJQdr9TiPQaYBtq
-         dC1DE/BdowLBuHX3XbRMAUIiXhOIkmo1GXCuahMTo/bVpXopvLjXbGdN4e2knnXk2LEU
-         NtZrqBKL12GDKggLdUOEx0hj2JC/dYK4vJauqXimkco08xEWzHMzEq4BXPfF2u52f9PD
-         p5Gg==
+        bh=vQ6W3xYO82jyo5NebOgNoPYj81uNlPppxlMvspwHYL4=;
+        b=BDNpZVaJKtE1GZMQxEPLM5RkYM5LEkLESDxVUS6QAl7cDw3yPdwppg1aTonxHk2v7c
+         gqyb6YBWTD9T5yXigpEQ7Hl6OsOqfD+4Z9dn3WSc2iX/0X4cBPEswz/LAmQB4ScWegR2
+         i8mipOVNi30S2eUntFwVgf3skEkhZsTnQMFqECdjuTZHdNjsrc3/kk1M4ipuvdXaTUar
+         rPXouaxIPpvO+5IZ0ZzjZAGZwS7qykXx1Td/MwwAP8hjoUmYLwCAE30oB+Th9Pk6IIyZ
+         I6osZC8Li487AEgNWPb8cMpBa+hDwsEBcgdU2UZ+/HJxZJKqDX/vJOiaMU0J5ZJuaTIg
+         b2Ng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795910355; x=1796515155;
+        d=1e100.net; s=20260707; t=1795910706; x=1796515506;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xiopjBhBEjczwhgsWUQuOdGd2q2kcbCnBsFfB0xZoB0=;
-        b=GDOzGXMOcSuDHEy+o9hknUS2xmGbnAxUE1rrMsih9n/reQ1/6ZZ2Ec1KRxrRv++CXL
-         NwdSLI4L8L/AaEObcSrizf1p+YSkz3P8V1qjz/D++wX9v/f9+sixjcJM8wfGofnzct6Y
-         5WECFddzmrDUf/iAN3AOfFvYr0YF+PObYlGxAONa2H28GVvyOSxOi45JSuM8xlTQdYYy
-         SETVOzvLaXIM9kLQ2jz/NU0He0ukwDSBwd7ddhcJtg1AswHRSgEAeh4fmWPJfSQ/qvbD
-         XhZ69FAOvf7yGNyV9Mui7J22AQyTwkaOZ/KcgDH+TxZrSQF9ziy/9Q7+U51uAey28/B+
-         9LUg==
-X-Forwarded-Encrypted: i=1; AL+hErGjVDUqJC9MtxFf+HFq/FI4ZpH5SM9Pk48wkTgOjPM8qJMaRUK8N1QoeCmRii3HenqV2RW+vrDMtJTPfa7R@vger.kernel.org
-X-Gm-Message-State: APuU4Z9T9XJXJ71JG3wH5Oub4q3UUD4t4AmRrIwG9Pa3fIBNcU81DMU/
-	LXgdeolvvUmLJvZacAkM+MHYLj85VDJVhPhmw4QJ3bvrxFXUDzNhNAdF
-X-Gm-Gg: AZFdTZcBoX2ENYGT66mFlqwx0c707RZW4TaLFSi995yyYxDjcWEgvkdTqq+aWc6EfeQ
-	I67Z+MWSsDlszsHhTQKxp4YlZ65H8ycszvOPe0+K5XbBfvpmiwTSwQx5cmJLa0BFCMSY2we0iP2
-	roZGHawhHeoTlh+EOW1o77ZDHq6us3ChWErSDZSGPdFqImZiGjotXqW1JGXzO1w7Gg73hepiHJs
-	N0mKnd3ogklKuiXKAmhhEjVxCJru0qY2KkxTUJumJILRZARmyxVhdtzIwx9j2meeUTBAKpkGrvE
-	LqgcAproqV6Hw9ODNnhUEZtxuXVdui4BNPj7+NCLoYByxZJDYkMahriSPIwzLpmU0oHI0Jhi7DV
-	P1RK1HNIC9aMlQhtGM7CkfKGxXI8A2tp7ghu+DlbuWaq/UJz5UFu71zcqkWjzjRW8tLjHZYMJ5z
-	0lvpl5cIPBs8QSMRRixEAbWn4ozhihF1U6FSuot02ddt38LHxb8tFkc69NtvMN+4hR7VlvRHlDf
-	+fm0kyd+p+iqorsA98EfmbtSF2B+Ss2M7j60bwKpGOa2VKKh956cLiY6ObYAHPjARWGYN4c/BQH
-	QKeh9gZRFXxY8C2c7nDbOz/K+SCXwBY0XO2iyVYAdb+qpox3TftrhGLba4QT1w4bS8p4/6DXIbc
+        bh=vQ6W3xYO82jyo5NebOgNoPYj81uNlPppxlMvspwHYL4=;
+        b=QBFjgCGPf/LZruW3H7xrkbYZO7Qvfb/aQ/qXMV7lTkWBYg7VA5MkhM4sudGNvir7qx
+         u9TMYZ+DRDMb20zD3LNCaIoxYfMfk9z+JHQLgiBv3SSQ6FMU9ZnmcL6Tf0gGEboHgXLy
+         FzMZZ8yu3ybu9WZXeLdm/DzgnNjlqIVFHx8dWmuLA26ADyEQDZMA4aPuAnpNVlIelNzw
+         bIyfJYBU6BIcnJ3QuJYDGRJmEFovkkkw5DZJDafnW2SKMQrSzVfIRoWq8JAP9vT2msXt
+         ihPWsh/uns9j+W2rwvhjZ5LsqRI0DN5DfyISqaO5Qu4FOeyI3OEzbwO43Axsh6M4FjgQ
+         DmUg==
+X-Forwarded-Encrypted: i=1; AL+hErHUlAIYj7R+1uWY4xOOkKxjXIRKZ4sHkXovqUxcBkWT0l/2tQlY9jj6odwZ9oS2PMMPWYea89DB95k+juSH@vger.kernel.org
+X-Gm-Message-State: APuU4Z9mY5RFMWgJikBn3PsDygOSMbwLgz8Fyk0c5qFnsM4huJCCP36X
+	am1Nb2MoklB/JosEa6FpW2/+dLIHqVn7HpNTJ3IHLSBjGOa4Dbzae0AQ
+X-Gm-Gg: AZFdTZf3jlP+i4M6xnq5Q14zshduHuy5g86CbR3VJnU5uJWwItelbZnfKPFGkNUHh5U
+	mmdjczVRlhIacIMPyuiNM4xwR7cgDkM3PmMqacQftfKE35yT2KXnUh2sH0q7tilrkarzxnhgx24
+	MZEFTfqm8OqycU7eDKWBRRxj660YC0EU4cKz8QfmVWt2swzyUqfod2/Opy4LqAZ3oK3Dxbb5Ttg
+	BNVjStXCO07KBSIQkuluB/TYZDocac3nLQz/tfY2ow9DsRUlhPfiuJPobrA4UYQwYPtJuEmPeWF
+	Hwci8JRkc4p5AsNZnXvfheEKJRmzMBlN9ReoMrd5+y5Om9ttf61XWJjWN+4mFfRBD93zvfFCWU6
+	tAiGndnwgLp7laqCIelhoqWRURk4icu8/jpV7CSVh63R2Q7Vz2I+qqnlw7xXUmbDDYDAWJNjC3A
+	85JJ5liAIzo3g47tvVIZQPjiGc4pqJmNjy64vkBxZZTIQpsfydmFaMCIVfQPrisNAB92YdrKdbw
+	PL1W7a2TM1xVHLKXqvzkNUFmhw5WwNzHgO8HPJcUHg4I2Uz43HtIWsFxRI8jW8Ay99GrIiz9ecG
+	Ups3+hSSy+884fYA5wZawnLPxIiFBr4M1yGbx1qpnA1P7SKnrug/8S9si38pwixSFrrnfqjvMoY
 	=
-X-Received: by 2002:a05:600c:5487:b0:4bb:5de1:e92c with SMTP id 5b1f17b1804b1-4bb88813157mr579695665e9.26.1795910354943;
-        Sat, 28 Nov 2026 15:59:14 -0800 (PST)
+X-Received: by 2002:a05:600c:8184:b0:4a3:5a7b:6002 with SMTP id 5b1f17b1804b1-4bb8881e969mr557106955e9.28.1795910706591;
+        Sat, 28 Nov 2026 16:05:06 -0800 (PST)
 Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b2437sm1125648955e9.13.2026.11.28.15.59.12
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbb39dd4e7sm160689085e9.0.2026.11.28.16.05.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 15:59:14 -0800 (PST)
+        Sat, 28 Nov 2026 16:05:05 -0800 (PST)
 From: Vladimir Bely <vlwwwwww@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>,
-	Stephan Gerhold <stephan.gerhold@linaro.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
 	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	Vladimir Bely <vlwwwwww@gmail.com>
-Subject: [PATCH] arm64: dts: qcom: msm8916: Add mdp0-mem interconnect to mdss_mdp
-Date: Sun, 29 Nov 2026 02:59:12 +0300
-Message-ID: <20261128235912.978710-1-vlwwwwww@gmail.com>
+Subject: [PATCH] drm/msm/dsi: skip dsi_wait4video_eng_busy() when BLOCK_DMA_WITHIN_FRAME is set
+Date: Sun, 29 Nov 2026 03:05:02 +0300
+Message-ID: <20261129000502.983904-1-vlwwwwww@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
@@ -105,40 +107,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-MSM8916 already defines the bimc/snoc interconnect providers and the
-qnoc-msm8916 driver is enabled by default on arm64, but the mdss_mdp node
-is missing the mdp0-mem interconnect path.
+Since DSI 6G v1.2, dsi_ctrl_config() sets
+DSI_TRIG_CTRL_BLOCK_DMA_WITHIN_FRAME so the hardware itself defers
+SW-triggered command DMA until the blanking period.
 
-Without it, mdp5 logs "No interconnect support may cause display
-underflows!" on boot and does not vote for memory bus bandwidth, leading
-to display interface underruns (MDP5_IRQ_INTF1_UNDER_RUN), vblank
-timeouts, and subsequent IOMMU context faults under memory/I/O load.
+Software still runs dsi_wait4video_eng_busy() before every command in
+video mode, which waits for VIDEO_DONE and then sleeps 2-4 ms to skip
+BLLP. On panels with short vertical blanking (e.g. 24 lines / ~0.41 ms
+at 60 Hz on Samsung AMS452EF01), that sleep always misses the blanking
+window and pushes the command to the next frame, costing ~2 frames per
+DCS transfer (~275 ms for a 7-command backlight update).
 
-Wire up the mdp0-mem interconnect path from SNOC MASTER_MDP_PORT0 to BIMC
-SLAVE_EBI_CH0 as documented in the qcom,mdp5 binding. Tested on Samsung
-Galaxy A3 (SM-A300F).
+Return early from dsi_wait4video_eng_busy() on DSI 6G >= v1.2 where
+BLOCK_DMA_WITHIN_FRAME is enabled, matching the existing comment in
+msm_dsi_host_xfer_prepare(). Tested on MSM8916 (Samsung Galaxy A3,
+SM-A300F), reducing a 7-command backlight update from ~275 ms to ~36 ms.
 
 Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
 ---
- arch/arm64/boot/dts/qcom/msm8916.dtsi | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/gpu/drm/msm/dsi/dsi_host.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/msm8916.dtsi b/arch/arm64/boot/dts/qcom/msm8916.dtsi
-index e39743e22..c15d13f4b 100644
---- a/arch/arm64/boot/dts/qcom/msm8916.dtsi
-+++ b/arch/arm64/boot/dts/qcom/msm8916.dtsi
-@@ -1588,6 +1588,9 @@
- 					      "core",
- 					      "vsync";
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
+index d92659d80..1f13e64a9 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_host.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
+@@ -1222,6 +1222,16 @@ static void dsi_wait4video_eng_busy(struct msm_dsi_host *msm_host)
+ 	if (!(msm_host->mode_flags & MIPI_DSI_MODE_VIDEO))
+ 		return;
  
-+				interconnects = <&snoc MASTER_MDP_PORT0 &bimc SLAVE_EBI_CH0>;
-+				interconnect-names = "mdp0-mem";
++	/*
++	 * With BLOCK_DMA_WITHIN_FRAME enabled in dsi_ctrl_config(), the
++	 * hardware holds the DMA until the blanking period itself. Sleeping
++	 * past VIDEO_DONE misses short blankings and costs a whole frame per
++	 * command.
++	 */
++	if (msm_dsi_host_version_geq(msm_host, MSM_DSI_VER_MAJOR_6G,
++				     MSM_DSI_6G_VER_MINOR_V1_2))
++		return;
 +
- 				iommus = <&apps_iommu 4>;
+ 	data = dsi_read(msm_host, REG_DSI_STATUS0);
  
- 				ports {
+ 	/* if video mode engine is not busy, its because
 
-base-commit: dde0308a2f8867806a444df1fdd7e685b1c56d5b
+base-commit: dca2f1b25860f8caa0406f858e76a3a21671a012
 -- 
 2.43.0
 
