@@ -1,104 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795994948;
-	b=4mMdvIuPYgNd9neDJkgwsCFweObk9ejU1O8Cvpopgq9GQSqzHQVhnV8vgivMY46L5nQN
-	 ARiO+GYsdWnBd56HU7ReaRf0Y28zjR/ZVfiK2IdH+2oMoWqn55NFy+Y3HN4/mg+TpRgfa
-	 OCslOK3ENoE0omjM+hU9VPrVnoAzfuU4sQtsUyEQcgaZzjFTj62z14u/EdADRq3TfTFom
-	 8eXD4U0vTBYJpMnpNRDOfa6nyeV/YyfIfolXUPgbfd+BQDJG7OmBDmEcEeqU6bhP6Sph6
-	 vP1Ogime3iB/khPuom/M+1EPoLuzgnR3XXqBKazLlScLWjL7d21FN1sXdI+5uG0fkcA==
+	t=1795994955;
+	b=DO9u5qVtk6bAFDpE/lgAZkz5lMzDKMn4FUntw2LKoSNatWm3qMI7NDdRIBjAboVip9q3
+	 SufoIXYpe3x1I8XbZoT1hsP/dF921uBS61RlwdXL3geBpL6gYefwg6P6tqX6WbvfhtfTF
+	 40cyoZDfCdFTuxvi4dfU5gN5RG3jHEHpkVFgC539hK8jFcDkoL5P36U/tJGVdpMp6rl+L
+	 efquboCnDn1I9Ww3M+odN03FdxwZaR+DfK9k5EcMjyQfYCbvNAT3/VPfm428uj7nCBm6P
+	 kslKbupDCQ2X35xdapCVitL3Fw6OUSgl1QMLUAzjpr2X3PNRuyHyCWRYKMxETaAsMiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795994948;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795994955;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=S9KR9uNGedIlSFK4R7Pur3jGBOSowd/Kcd0LlbyzS6g=;
-	b=VT6j7oNn6rKdVDspMIhs7+uayH3d0R7sqB2fsI7Q4/98wjr749H+CW0FcWusC1FFTwH9
-	 pGqzbsn/0HvrluN/3MZlIIbFXK4Veabt+MWepE9ZiRulgMtpKFrBGK97dWwhZ1psyeilJ
-	 vuLFtW2vWPi9/aK8aT4oFuLjjOztTYbKgFr59z0FsCezcp/Y8J3VLdn/dKhYwidZaX/0H
-	 sZcj1krDGX4W1zzd7UQiXPba8pjDvF+8eOSGE/4xTLbe1svZVjCo8fR7BHOvsHnJdov4z
-	 8Vld3vD0a78GCjIgdtjIqNxHOLu8A7Svx4TU741SfHdPRoXKYETdgdYr5hMyABcZ5mA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=l7AXjcLpfmoTzSYGY+LQzu+xmRMNIKFcMVkFyrsCvj0=;
+	b=mBuMwo/oB5lbubI8ZLoyU8UB6WKI/E6xyYGBmksWkyxFgZAjVqf5fnKYSht4AaX1V04L
+	 RWj458mYd02mmNnq6JNw2DCQHf2TPKL9LmC1dCQQe/gsNyF/hOWiV8ToyrqGyK7ubUQFZ
+	 exWLdgBdSt4PxtobkVQNZpfyB0eke/8O/OGay6pmBSNxpXLFCfmmY15LkHWqdSvWr/C3F
+	 30J+8hnFAC3JV+at02cXv/wQDi27cghkecx/FeI37JAlF6N4FFcGlVhQ0v+/lqsiIoY5z
+	 MMNtCWD5A4A8B7lt+3HeErzknjMXwXYr6N2TlC0IgXezpCQslROpnxNLCy3VNAAzYaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Mft/qfCK";
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TyAz0Fko;
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9FE8606A327
-	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 23:29:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9FE8606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2771606A325
+	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 23:29:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2771606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mft/qfCK
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8b600fae14dso3568956b3a.2
-        for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 15:29:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TyAz0Fko
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8b904d10882so4011159b3a.0
+        for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 15:29:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795994947; x=1796599747; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=S9KR9uNGedIlSFK4R7Pur3jGBOSowd/Kcd0LlbyzS6g=;
-        b=Mft/qfCKE0R86crok0r+BPImDY+kWZu52kO229E5kzxTB7h+lId7m9wFMKHAPiiH6s
-         z7fWkjqVfQfWHejc6AK6wHfy4yODfayAyfR6V/gowjwk8ZkrLTJxvK0Cyl658LS/T5My
-         BcdvrByVLFg6Qkv0HmjnfNU6HqaGzA9tPWiYtonmCK+lG8BilvzNhUUmf3YOxopyHuTo
-         A1uevnty9/bd0hq32GQJYEFPzY5PeAM53rl/Fpm4Tw8eWpnEKcj0VN7kD1Aq+tZYKG5v
-         OpL0jv6ZX7G8jIkwR8U74etWCzDo3Z0mTcAWBCY9J08Ka67UYuJNouJNDIhLgE29Q4mu
-         fYoA==
+        d=gmail.com; s=20260707; t=1795994954; x=1796599754; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=l7AXjcLpfmoTzSYGY+LQzu+xmRMNIKFcMVkFyrsCvj0=;
+        b=TyAz0FkoWtbmjsmSn+ct5QN3XW0Asnz9iL7aFylDcySsDbtTtvS/Nk+vUzAFpeOQIW
+         84GhAuSD2bB3ZmO2Fq3FL7zIKms+4gSuiBKjEpbA4Cvm+BvSZzePVe/PtnVBPFcUKA9O
+         VNRrFZ/80LpiSP6fRb6rk2tCJFPWxH4gPXxUcE5nd18RT5EXdySie/YsLU83F4t7C4De
+         Oa+vwASPqMFDD4+alGsxFlpFMh1IJYg9A3FaLfKAJyYGqE8ozO18/5hxnnkIbjKhMJWO
+         DCe7AnG2lPZWk8vEeF9I4/Wry5AgBlTuv59EwO97G3/XAhbyfin3K/NAq/jDEaffH/8l
+         8xkg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795994947; x=1796599747;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=S9KR9uNGedIlSFK4R7Pur3jGBOSowd/Kcd0LlbyzS6g=;
-        b=vIultnJEfcm9TE+3a76H+LHkhbhA1aXNewazglXa7ta3/oL5cpDPTZdY6QsInyje2S
-         2UB1FA1mQ10BqO/aT6gGdB/zWxrGW9VHLGXLaO0ruqHE/nFCC2jnT0cvQe9Dwsewg95u
-         ufjhipy8/rvRyYnYmhrieVx9qsASSK+WP+B0CuQwKGkzErcmjpgNx5Hv3qaBUSUe4a2v
-         pZwU1OTwYI+x6oL9W52zSIM0wtgQ77RrUntKo+I0lE8nNfe9J9U7haezfdCi93oag84/
-         TZqe3emAe0DShgZxcRDCvXfyzb4vuq5MrYwXl5rqdSx+VU4HmDXmSFPx4XZJ9Y1mU3ng
-         xSag==
-X-Forwarded-Encrypted: i=1; AL+hErGlZVVvZiP/gM50w+GGXQsTwoIzsXlwjRb2WeGh+xSf7FTxWmcBD+UUjqrppRkvO4z6rrd2pfkYR4Osvorv@vger.kernel.org
-X-Gm-Message-State: APuU4Z+bus+5ETeZQyEKn9gjcfLUTSslkHLFGaPUNje11FGFwfkPuu2n
-	P0FNQ5O1GCj0lrrmcERo7BIziYFFcGwqO2fBfLVs2pt6KLMd4SJNoiIs
-X-Gm-Gg: AZFdTZfGJmRyekH2mFYqJZukrNF2Or0aZcQdyxoQ6YAmrKgkvFxWyghonER4ZMyNe4I
-	35OvJEN3gtnNIr5rprpheF2Dx8o6uAx6lq8AFqdPGWW3qVVEmkVyspum73mDlUtdaStTB3aLs+r
-	tjxRjwCT3QyEQ+QTvsDOKE7olV4Ri29IcXL1I8Qx3P0ze9f3U2Ha5zHTuCZfq+NRggJScWPWU2e
-	NKqfrNvj/k68P4Abd4YlLLazKEZJHgUKFb2xaOmoA5kt/99Gzlmj7Ka/1gXLJGlhcEghxZ+51Eu
-	XNM4uEiyb89CLEppz+iuRcYkTy0njUOhlS2gypl9l0rjdaGgoigejRALF7EqonXioyFYmeJ8Iob
-	2BwIt/t78o0XhWKZ8BYE0p/FsZ1HOdxxwDXNf7YH3XoT3VlHgLcnSXqZgDDJnbVg2IgtBEdWIJ6
-	naCB3rp7JeA3HxQP0d35rL2T4Xlc6XRVfXOqMU/FKql4VNqC8MXF/XBRfJGB9+bzCJ7wNElVOq0
-	1HUzydCGwst/RD1KI/WDq3OtdWZIjaXNQCVoUTLrcDT4zkVEhWD8xKV/ir/FQa8jlJjxoipOGM9
-	o7oO6bxOBplndsQCQvpBaFgNTqZENngeMlYnEQ==
-X-Received: by 2002:a05:6a21:e089:b0:3f9:20d7:984a with SMTP id adf61e73a8af0-4014a17aa71mr37579473637.13.1795994947063;
-        Sun, 29 Nov 2026 15:29:07 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795994954; x=1796599754;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=l7AXjcLpfmoTzSYGY+LQzu+xmRMNIKFcMVkFyrsCvj0=;
+        b=AMh7yvcGnG0PgzZJwdPqL6hwtbf76kJi1p/PJLCTBUz2gxmsQ0wVa66x2rvf8tgYpN
+         wkU/tAO1VXy5gXpkOsW+6f9SLA2gD1X4TTZ55R0nfcwYyB5TgOkQbGvQrnTV0U/jp9Vh
+         rEA586ClIHmn897QjWc4LzSecQA0vDEdZ7h4usbWo1CjAwn1VEo9VD9dydFxXfq2fKsz
+         He7p5AVSaPO/kD26SGpGHGjaN8FpbxLSRfkSGnbaxUzLBPlycfCDzlPRf3Ju4nM9e2gZ
+         YTA/neY57Go964exAd+/khEm6B/NbSbGKO7+ekz5giyVD9srNiR5EYiVIjlKoNq8Ixk5
+         HYfg==
+X-Forwarded-Encrypted: i=1; AL+hErEDMRKx93mgXUbkihwxKw7R8GrW6q/3jYhG9NrVXvorrbPWE4Am1aJ8KeidZe3+UGJWRQInqoucAZNAUGue@vger.kernel.org
+X-Gm-Message-State: APuU4Z8NuY0hB5S6YkpFgc7KxM9VakIPj0Xxsv1Luo0lDwrG6uPlOsRv
+	HVcGLgqqkJoJHWmGD3iGYbN62PJ9O9nV2P2WFLghuAFGjS4L5/leKYEJ
+X-Gm-Gg: AZFdTZcjSpcQrm6RQncWrMm3iPHfBcw40h5qdXrrDjZtbFAsU2GyUgf4ef2FK0uPhr+
+	Ean3mJKoHPcwHyLUOsKZP6GY1roTv5TByzWcVJA+mOrHVm/30TMUiFUrl9XXgyAMWFKRXq4Da+6
+	gLEQwtXg1ZeSUXB5M1Fz1diquzcIPBbkNJjN4NsfboxJdeiypqoZQGkVFhZErVNM6R0UpnqnO0n
+	HwGjQ30y3hAswFhSplwScoNVesgUOdz6fgH1ZtdJpP5dUDuR3a7Zvl+Hm8AlnkeHzTT5vMIDt0G
+	Ns0Wkwc0VPWlHroLMNIQq5M3v9BAxXR1aWfD+6kdTW6PBfF0MfhYuuEBoHHlGQ3xfy1UakSxTpG
+	tD5Hi8xZ9A+Iy6A+PBRSu0FrQrQubCUAWnjgX593bWeSFPW8EBHSqQ8hSsysf+waF7Se1kblXGf
+	ZCx2ICNLX/H7Y/aJaDif/CUw/ZyWwMovOk1+euvMpadSVww3axROwW+19IX9e5lelj6/bvYyvjk
+	ksnWNA00YHQHDP4DLI8uPk3LZE9ejHHPQFB4ybzm702lOLwIxkPH+ctGzAZKj/XYiju5mXZIBCm
+	ntfEt/WuS79K+lzI2PMGIr1CiJ0bPfAn6XAk0g==
+X-Received: by 2002:a05:6a00:94d8:b0:8a3:7425:9095 with SMTP id d2e1a72fcca58-8c8794b8c2bmr30249184b3a.7.1795994954117;
+        Sun, 29 Nov 2026 15:29:14 -0800 (PST)
 Received: from DESKTOP-NM9EKIA ([2001:e60:8508:45d6:1d71:59c3:f3cb:3c30])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cea7c29sm16505073a12.1.2026.11.29.15.29.02
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8cdfd2d2fc4sm10750924b3a.49.2026.11.29.15.29.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 15:29:05 -0800 (PST)
+        Sun, 29 Nov 2026 15:29:13 -0800 (PST)
 From: Joonhoe Kim <26rote@gmail.com>
-To: Vladyslav Tymoshchuk <tvlad744@gmail.com>
-Cc: andersson@kernel.org,
-	konradybcio@kernel.org,
-	sre@kernel.org,
-	heikki.krogerus@linux.intel.com,
-	gregkh@linuxfoundation.org,
-	neil.armstrong@linaro.org,
-	abel.vesa@oss.qualcomm.com,
-	jishnu.prakash@oss.qualcomm.com,
+To: andersson@kernel.org,
+	konradybcio@kernel.org
+Cc: abelvesa@kernel.org,
+	johan@kernel.org,
+	lumag@kernel.org,
+	yongxing.mou@oss.qualcomm.com,
 	linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/5] soc: qcom: pmic_glink: Deliver notifications from a freezable workqueue
-Date: Mon, 30 Nov 2026 08:29:07 +0900
-Message-ID: <20261129232907.451-1-26rote@gmail.com>
+Subject: [PATCH] soc: qcom: pmic_glink_altmode: Report HPD low when leaving DP alt mode
+Date: Mon, 30 Nov 2026 08:29:15 +0900
+Message-ID: <20261129232915.468-1-26rote@gmail.com>
 X-Mailer: git-send-email 2.55.0.windows.5
-In-Reply-To: <20261129134442.579-1-tvlad744@gmail.com>
-References: <20261129134442.579-1-tvlad744@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -108,48 +99,80 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29, 2026 at 03:44:36PM +0200, Vladyslav Tymoshchuk wrote:
-> Joonhoe, I dropped your Tested-by, as the queueing is new. Could you
-> check this version?
+Since commit 5090ac9191a1 ("soc: qcom: pmic_glink_altmode: fix spurious
+DP hotplug events"), the HPD state is passed to the DP bridge only for
+notifications with the DisplayPort SVID, so an unplug is reported only
+if the firmware sends a DisplayPort notification with HPD low.
 
-Tested on a Lenovo Y700 Gen 5 (TB323FU, Kaanapali), with the series on a
-v7.3-based tree, a USB-C monitor (DisplayPort alt mode, MST, USB 2.0
-hub) and a charger, in s2idle:
+When a DP sink is unplugged during suspend-to-idle, the firmware on the
+Lenovo Y700 Gen 5 (TB323FU, Kaanapali) sends only a notification with
+the USB SVID and the mux disconnected. Neither the bridge nor the DP
+driver is told that the sink is gone, so the connector stays connected
+and a later detect tries to read the DPCD of the missing sink over AUX.
+With the replay of the last HPD state on HPD enable proposed in [1],
+that happens again on every resume.
 
-- Unplugging the monitor woke the system through the UCSI notification.
-  The notifications held back during suspend were passed on after the
-  tasks were restarted, to ucsi_glink, then to the altmode client, which
-  set the FSA4480 switch. No errors.
-- With the UCSI wakeup disabled, plugging the monitor in did not wake
-  the system, and the notifications were passed on after a power key
-  wakeup.
-- With only the qcom_battmgr wakeup enabled, plugging in a charger woke
-  the system.
-- Plugging the monitor in woke the system about 26 s later, when the
-  firmware sent the UCSI notification.
+Report HPD low once when a notification moves the port out of
+DisplayPort mode after HPD was reported high. Such a notification
+already switches the mux away from DisplayPort, so the HPD state now
+follows the mux. Ports that never reported HPD high still get no
+hotplug events.
 
-A restart of the remote was not tested, so patch 1 was not exercised.
+Fixes: 5090ac9191a1 ("soc: qcom: pmic_glink_altmode: fix spurious DP hotplug events")
+Link: https://lore.kernel.org/all/20260803-drm-usbdp-preboot-v1-1-2539b362be00@oss.qualcomm.com/ [1]
+Signed-off-by: Joonhoe Kim <26rote@gmail.com>
+---
+Tested on a Lenovo Y700 Gen 5 (TB323FU, Kaanapali), with this change
+on a v7.3-based tree that replays the last HPD state directly from
+.hpd_enable: after a USB-C DP monitor was unplugged during s2idle, the
+resume of the following suspend spent 6 ms in dpm_complete instead of
+33 s.
 
-The first run of the plug test hung in resume, and the watchdog reset
-the system; a second run was fine. This is not from the series. In the
-suspend before it, the monitor had been unplugged: pmic_glink_altmode
-passes HPD to the DP bridge only for DisplayPort notifications, and the
-firmware sent only a notification with the USB SVID, so the bridge kept
-reporting the sink as connected. My tree replays the last HPD state
-directly from .hpd_enable on resume (Yongxing Mou's pending patch [1]
-does it from a work item), and the DP detect this started kept retrying
-AUX until the 30 s hardware watchdog reset the system. The same resume
-also logged a USB PHY init timeout, which I see without the series as
-well. Without the series, the same stale state stalled a later resume in
-my tree for 33 s, with nothing plugged in. I'll send a fix for
-pmic_glink_altmode separately.
+This conflicts in context with "soc: qcom: pmic-glink-altmode: pass down
+HPD_IRQ events" from Dmitry's hpd-irq-events series [2], which replaces
+the drm_aux_hpd_bridge_notify() call in the DP branch. The added lines
+are the same on either base; I can rebase if that lands first.
 
-Tested-by: Joonhoe Kim <26rote@gmail.com> # Lenovo Y700 Gen 5 (TB323FU)
+[2] https://lore.kernel.org/all/20261024-hpd-irq-events-v8-8-6ee949e7a384@oss.qualcomm.com/
 
-Thanks,
-Joonhoe
+ drivers/soc/qcom/pmic_glink_altmode.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-[1] https://lore.kernel.org/all/20260803-drm-usbdp-preboot-v1-1-2539b362be00@oss.qualcomm.com/
+diff --git a/drivers/soc/qcom/pmic_glink_altmode.c b/drivers/soc/qcom/pmic_glink_altmode.c
+index 9e8e103ef859..efcc722b50ed 100644
+--- a/drivers/soc/qcom/pmic_glink_altmode.c
++++ b/drivers/soc/qcom/pmic_glink_altmode.c
+@@ -121,6 +121,7 @@ struct pmic_glink_altmode_port {
+ 	u8 hpd_state;
+ 	u8 hpd_irq;
+ 	u8 mux_ctrl;
++	bool hpd_connected;
+ };
+ 
+ #define work_to_altmode(w) container_of((w), struct pmic_glink_altmode, enable_work)
+@@ -375,6 +376,7 @@ static void pmic_glink_altmode_worker(struct work_struct *work)
+ 			conn_status = connector_status_disconnected;
+ 
+ 		drm_aux_hpd_bridge_notify(&alt_port->bridge->dev, conn_status);
++		alt_port->hpd_connected = conn_status == connector_status_connected;
+ 	} else if (alt_port->mux_ctrl == MUX_CTRL_STATE_TUNNELING) {
+ 		if (alt_port->svid == USB_TYPEC_TBT_SID)
+ 			pmic_glink_altmode_enable_tbt(altmode, alt_port);
+@@ -390,6 +392,12 @@ static void pmic_glink_altmode_worker(struct work_struct *work)
+ 		pmic_glink_altmode_safe(altmode, alt_port);
+ 	}
+ 
++	if (alt_port->svid != USB_TYPEC_DP_SID && alt_port->hpd_connected) {
++		drm_aux_hpd_bridge_notify(&alt_port->bridge->dev,
++					  connector_status_disconnected);
++		alt_port->hpd_connected = false;
++	}
++
+ 	pmic_glink_altmode_request(altmode, ALTMODE_PAN_ACK, alt_port->index);
+ }
+ 
+-- 
+2.53.0
+
