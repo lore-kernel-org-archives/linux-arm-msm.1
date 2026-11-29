@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795969438;
-	b=WE9H22RTj4XYjjMK1rTljiTOybKfYQDzFJ8zH2nM0kFcAfIONHBub2LCBIkqaitiRH6g
-	 /pLQJUccvjMtuc7UeQh/74uUnzf5+IQuDB68Jm5DMXG/jTo7I1SwB4FovtihlWdj76mOi
-	 SrhHW7SIbM4Y5PYHDAAm3kMufe8EAKmT9bGGQzCczXg4FmdSNZZBUxcm3Wp5Aan1yMKPU
-	 030rI570i65qv78qNElUlUrqwl6yN77PMx38SsfiLHXoPLnCzkzauOeRI0vVdpifK1UP4
-	 wwF/WS5u/qtgJFLz2P27oU7osd9cW1PbezwRS1TBn3DULgVHIb8Scz2/Q/eNlYdWMSQ==
+	t=1795969491;
+	b=V+qxsaZooDo0rWI7BR0s9CksZVpSt1jyMqaf8rr2kB4i9jAh05lFlFjz9BtqOJ3n7CAn
+	 5Lu13/bL3vJDQqwU62BL0/z0CTXNtyZFGdum0PUNvgI8FFSb39SO+/6keWHKgYnQKByVi
+	 pPuyqNRrpxSDpvZZq3lUGM7LnNbJ/z8iLoGSeuadPo1uexy3hwk6bLhQrYSYezyABroc+
+	 +p4J3bnbz/hrwj3+1z6tUr8B/2JoRjaIVplDmEhX+LN6xn4jZVBYOVe9j+Xay1HGW1dis
+	 68jrQrGN2nMbt73G3rCpySwy/w+RA+Ajko+gAQPFi9kC83V29ictyW5s32Y+WLbibVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795969438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795969491;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=qJIqIvQRrQxL7E7byDax0xYY2FvsCY/LnqF5VcHtj4k=;
-	b=rDrKYvXCFW2RVcwLR3YJ1lTSq3PCoOVmiP1Ok65VF4ZSPHHwaWGoP+DAzqJR8gd8r1LU
-	 E70ljC2rns04MnEf1SBVXIA+dfNOciFLjxj7CEGvxnv4wLk+1mRKdIfNe+bzItIi/+VKR
-	 rxo+2pXPUrGV6sHoapl0qM48/zhhrqmSRHCOVHknbxvMI2H/ZYpNLxu7RjzLxd72L2TMr
-	 fGi2QW20ZdD+JibQFOBGClnGwULGzfTNprh6vrYZXuAtmEei22AebDkfMaiO0/aym9DSH
-	 CsRpaSLs8SCSd7siuXrj2QNXMIdZhMAtvblft3SFTDIavmT5KyYvdKF3T48at0IA4Nw==
+	bh=767voyh97VtWDDh0JF8xg6sQwhlaEcFj/daL/ncwTN4=;
+	b=oUTrsOpKyCm+TGM+O1zINvuY/ssKwWRE4xzovDh4stkTFMOCqwyLwim6VxN+37EUMIzm
+	 aIggu9v0euWHCyUC2okge43JzKbgI7ugbVdDcpdqUDXRsiMx5jRTBVlHVbJ1rOTvj2Tf+
+	 drGRe9jSBXjMdy69yNy7OpfmgQ8Nx5avG3REQ8h6fr0ik0o8+BwfE7y4XZZhC7h6HRkg+
+	 3vePTD4ZvX9xvMDlrQhEeEkvMj6Eloi5ex74yaMtky5YKDuZfhKAOllJvLRyHSgSJJ+07
+	 5RlypGjA9wAdqqKt/pFWNdcrQRLZ8fs88Kfzm1FIYrUiFNTQkbodNep/3oEhG3EvQ4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YakBLy9V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gOoflkPy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 647CA606A31C;
-	Sun, 29 Nov 2026 16:23:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8B8F606A323;
+	Sun, 29 Nov 2026 16:24:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YakBLy9V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FEE71F00899;
-	Sun, 29 Nov 2026 16:23:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gOoflkPy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 830D71F00899;
+	Sun, 29 Nov 2026 16:24:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795969437;
-	bh=qJIqIvQRrQxL7E7byDax0xYY2FvsCY/LnqF5VcHtj4k=;
+	s=k20260515; t=1795969491;
+	bh=767voyh97VtWDDh0JF8xg6sQwhlaEcFj/daL/ncwTN4=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=YakBLy9Vp2TK3IKPt9e2Xr5wA2yktvZp/iZY4wIldANX/39/eeVKNpmIxS7tFOzm3
-	 vm4KNKrMqYS7B9eN8BVu3JQn5wbyPnWAYUVKNRSMZs15m9DPiL0IfHDLWjt5VqhcIn
-	 Ei8yRbG8tyu4cF9MNOpNeW5z/VVk/rwL3F4c9LPWZBYS/TN7/3yVrwiv5xSZsyQ+AT
-	 duF67ujw8rXTRnqDfTSb1sM7X/m+MIW5ri0LORLxX6kcQKd5K8vWPN2u1TEwTouCcp
-	 6gQUXwTo/DmTpe3DfGf+Kkw42ae3B1r58F8b4FDHSHjz2HzbMBXgotTifISBKpnpvK
-	 qvmEAkdlqYdlQ==
+	b=gOoflkPymYynGJ/X6RTrlv91Zy+du0k/snwAnfyiM6MHxG8mgaTK6EApj/kzTCSL2
+	 LMsSwDHZTG14o7fFUnIRNdRQ4si2II6TpI81KaAbdtmxSP5JYAdEjEZwYLjJXL5l7z
+	 bFntdfEcZ9qPp4C5/5bCaZGe1sze/rSvmrumIeRwgQ0SFunebJaFBWFuAsKkTqTS9l
+	 QBYzrRUXpgC0aD9vIWQj5a9pJVtk5WfzyNxyquLz/eisszjO75j0CTE7VM+livUhEC
+	 H56wXyZLm2+u3Y+LY04RIXN48/xYt/Bq1BQR9y1mn+WP9AP5e/vJUQ8eky3cYufWP6
+	 q98oV1+IoTNsA==
 From: Manivannan Sadhasivam <mani@kernel.org>
-To: Jingoo Han <jingoohan1@gmail.com>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+To: Lorenzo Pieralisi <lpieralisi@kernel.org>, 
  =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
  Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
  Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-Cc: konrad.dybcio@oss.qualcomm.com, linux-pci@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261126-shutdown-v10-0-fed60d9687f2@oss.qualcomm.com>
-References: <20261126-shutdown-v10-0-fed60d9687f2@oss.qualcomm.com>
-Subject: Re: [PATCH v10 0/4] PCI: qcom: Implement shutdown() to avoid
- SMMU/NoC errors on reboot
-Message-Id: <179596943383.39032.5713630139878332462.b4-ty@b4>
-Date: Sun, 29 Nov 2026 21:53:53 +0530
+Cc: linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261126-qcom-aspm-resume-v1-1-a34625656e92@oss.qualcomm.com>
+References: <20261126-qcom-aspm-resume-v1-1-a34625656e92@oss.qualcomm.com>
+Subject: Re: [PATCH] PCI: qcom: Skip ASPM enablement walk on resume
+Message-Id: <179596948815.39301.10933197655423550886.b4-ty@b4>
+Date: Sun, 29 Nov 2026 21:54:48 +0530
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -68,27 +66,23 @@ Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.16.0
 
 
-On Thu, 26 Nov 2026 10:46:58 +0530, Krishna Chaitanya Chundru wrote:
-> During system shutdown/reboot, power/clocks to the PCIe controller get
-> removed regardless of link state. If the link is still up when that
-> happens, it can trigger SMMU or NoC errors.
+On Thu, 26 Nov 2026 11:14:34 +0530, Krishna Chaitanya Chundru wrote:
+> qcom_pcie_host_post_init_2_7_0() walks the bus and calls
+> pci_set_power_state(D0) and pci_enable_link_state() on every downstream
+> device. It runs from pp->ops->post_init(), which dw_pcie_resume_noirq()
+> invokes on the resume path in addition to the initial host init.
 > 
-> This series adds a shutdown() callback to the Qualcomm PCIe host driver
-> that forces the link into L2/D3cold before shutdown proceeds, reusing
-> the existing suspend_noirq() path.
+> On resume, the PCI core has not yet restored the downstream devices
+> saved config space, so the config accesses performed by the walk fail.
+> With a PCIe switch in the topology this is easily hit, producing errors
+> such as:
 > 
 > [...]
 
 Applied, thanks!
 
-[1/4] PCI: host-common: Fix early bus-walk exit in d3cold_possible()
-      commit: 02faed5ec326d747a07456cafb6bae57aafb3aee
-[2/4] PCI: dwc: Force L2 link entry on shutdown/reboot without D3cold check
-      commit: 68b0b7f5b9280e313308a7ed140425c3d44883f8
-[3/4] PCI: dwc: Add dw_pcie_mask_msi() to mask chained MSI without freeing domain
-      commit: 294623423f6f84a044a0186b27736394fb80fcef
-[4/4] PCI: qcom: Implement shutdown() callback
-      commit: 29f7bbe256e4c6329d9c0263e892f5c31a57fba2
+[1/1] PCI: qcom: Skip ASPM enablement walk on resume
+      commit: 22ae3745fd04d0c3bba7fc419d754e863f0590c0
 
 Best regards,
 -- 
