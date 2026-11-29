@@ -1,57 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795969491;
-	b=V+qxsaZooDo0rWI7BR0s9CksZVpSt1jyMqaf8rr2kB4i9jAh05lFlFjz9BtqOJ3n7CAn
-	 5Lu13/bL3vJDQqwU62BL0/z0CTXNtyZFGdum0PUNvgI8FFSb39SO+/6keWHKgYnQKByVi
-	 pPuyqNRrpxSDpvZZq3lUGM7LnNbJ/z8iLoGSeuadPo1uexy3hwk6bLhQrYSYezyABroc+
-	 +p4J3bnbz/hrwj3+1z6tUr8B/2JoRjaIVplDmEhX+LN6xn4jZVBYOVe9j+Xay1HGW1dis
-	 68jrQrGN2nMbt73G3rCpySwy/w+RA+Ajko+gAQPFi9kC83V29ictyW5s32Y+WLbibVQ==
+	t=1795969538;
+	b=Xz5Ig4zwSy76lLvmvVXm4rNmTzn6cxgIoTZP01RVgchwPzmXwamLfQchKY1REHLJ/3JH
+	 aGDrcbkX9t+5gnNiNlW2u1q3oyP2Oo+wchgYzdqpaWmHCXOclw7qbzGToKdYMrKkLAebR
+	 3Bob4ym41Jr/oSUY4DKEhnWKp/LX9cd10WFNK9jnP7XB7vPL8N1zFpFAMdU6Rg9WymUeC
+	 K0tGYwoYHhL/1dfOqigl4PRFa4oDm6igF8xo6pKEs1eXyaf5CTfC64A1jxgwKDZ80Fmbx
+	 87iJnXLYNhTd+DsAiSJUEcLTkjxGNiZJVmPBMSEjHyPXnbOTWoqDV9aCqvY2jSz6IHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795969491;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=767voyh97VtWDDh0JF8xg6sQwhlaEcFj/daL/ncwTN4=;
-	b=oUTrsOpKyCm+TGM+O1zINvuY/ssKwWRE4xzovDh4stkTFMOCqwyLwim6VxN+37EUMIzm
-	 aIggu9v0euWHCyUC2okge43JzKbgI7ugbVdDcpdqUDXRsiMx5jRTBVlHVbJ1rOTvj2Tf+
-	 drGRe9jSBXjMdy69yNy7OpfmgQ8Nx5avG3REQ8h6fr0ik0o8+BwfE7y4XZZhC7h6HRkg+
-	 3vePTD4ZvX9xvMDlrQhEeEkvMj6Eloi5ex74yaMtky5YKDuZfhKAOllJvLRyHSgSJJ+07
-	 5RlypGjA9wAdqqKt/pFWNdcrQRLZ8fs88Kfzm1FIYrUiFNTQkbodNep/3oEhG3EvQ4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795969538;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=n4deq7VNkmtDQURjs5YUQpbrbD4jS64JMxnWc2SPBck=;
+	b=oEP7cU7FrPl2pPwBV3jfx16NbQGuQ4b9B6BSsv3NmK5DcO0O270dZNkcKKCqEsQLOeb9
+	 uRkSH6l9eW4uz3Z00lgU3kfB51qP6V9GUqA/9M53ycozuNhRLCnooQ+N2yVvpUVYIPpYI
+	 iqT+wNWOxKjSG/nMG+LnYi/pZhVwPgrRXrrwIMHDH9YwfCclJW35r0KPZEO8bVgEjj+1B
+	 fQGmDN3LGFqiN1Tv5vxLFCWQaYZ0/DXlKtKhA7PhR6poBaSk/9fp+XPo8N1deH7tmR+wH
+	 F1e/zauHWAqcIWy6VDRWXHBYycRjaOnfzV3X3UrZY10WuhbvsLPYaq5og6LEZ39Eg/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gOoflkPy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b="XzEu/+Yn";
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8B8F606A323;
-	Sun, 29 Nov 2026 16:24:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAC9A606A31C;
+	Sun, 29 Nov 2026 16:25:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAC9A606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gOoflkPy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 830D71F00899;
-	Sun, 29 Nov 2026 16:24:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795969491;
-	bh=767voyh97VtWDDh0JF8xg6sQwhlaEcFj/daL/ncwTN4=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=gOoflkPymYynGJ/X6RTrlv91Zy+du0k/snwAnfyiM6MHxG8mgaTK6EApj/kzTCSL2
-	 LMsSwDHZTG14o7fFUnIRNdRQ4si2II6TpI81KaAbdtmxSP5JYAdEjEZwYLjJXL5l7z
-	 bFntdfEcZ9qPp4C5/5bCaZGe1sze/rSvmrumIeRwgQ0SFunebJaFBWFuAsKkTqTS9l
-	 QBYzrRUXpgC0aD9vIWQj5a9pJVtk5WfzyNxyquLz/eisszjO75j0CTE7VM+livUhEC
-	 H56wXyZLm2+u3Y+LY04RIXN48/xYt/Bq1BQR9y1mn+WP9AP5e/vJUQ8eky3cYufWP6
-	 q98oV1+IoTNsA==
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
- Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261126-qcom-aspm-resume-v1-1-a34625656e92@oss.qualcomm.com>
-References: <20261126-qcom-aspm-resume-v1-1-a34625656e92@oss.qualcomm.com>
-Subject: Re: [PATCH] PCI: qcom: Skip ASPM enablement walk on resume
-Message-Id: <179596948815.39301.10933197655423550886.b4-ty@b4>
-Date: Sun, 29 Nov 2026 21:54:48 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=XzEu/+Yn
+Received: from lgs.. (unknown [101.76.249.61])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 56645601d;
+	Mon, 30 Nov 2026 00:25:30 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: andersson@kernel.org,
+	sboyd@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	ansuelsmth@gmail.com,
+	quic_srichara@quicinc.com
+Cc: abelvesa@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org
+Subject: [PATCH 0/2] clk: qcom: Remove the KPSS and Krait OF providers on unbind
+Date: Mon, 30 Nov 2026 00:25:29 +0800
+Message-ID: <20261130-7242f82796-u09-0@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,31 +59,22 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.16.0
+X-HM-Tid: 0aa228203ae003a1kunm2c2a54334a2a34
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSUlCVkgdGkNMSUseHRlCQlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=XzEu/+YnQEHsWQ8rnFf82udxmfgf477F2J8fGskUqttl0BAeYKRcpKzJE4cZHglJS1fxHQB5XZQBEeKCTILldtSmbzS8ZW9Cm9dR8qQm3UFgdjomudrI3do3KBlUrwLkCIdOHngTBrBub2X12+1TfVMx4SjCjGfBWfnhiPZSpHI=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=n4deq7VNkmtDQURjs5YUQpbrbD4jS64JMxnWc2SPBck=;
+	h=date:mime-version:subject:message-id:from;
 
+Release the KPSS XCC and Krait clock providers on driver teardown.
 
-On Thu, 26 Nov 2026 11:14:34 +0530, Krishna Chaitanya Chundru wrote:
-> qcom_pcie_host_post_init_2_7_0() walks the bus and calls
-> pci_set_power_state(D0) and pci_enable_link_state() on every downstream
-> device. It runs from pp->ops->post_init(), which dw_pcie_resume_noirq()
-> invokes on the resume path in addition to the initial host init.
-> 
-> On resume, the PCI core has not yet restored the downstream devices
-> saved config space, so the config accesses performed by the walk fail.
-> With a PCIe switch in the topology this is easily hit, producing errors
-> such as:
-> 
-> [...]
+Guangshuo Li (2):
+  clk: qcom: kpss-xcc: Fix potential use-after-free on unbind
+  clk: qcom: krait-cc: Remove the OF clock provider on unbind
 
-Applied, thanks!
-
-[1/1] PCI: qcom: Skip ASPM enablement walk on resume
-      commit: 22ae3745fd04d0c3bba7fc419d754e863f0590c0
-
-Best regards,
--- 
-மணிவண்ணன் சதாசிவம்
-
-
+base-commit: d8f05ec001e838cdb94fc14efa7c411e676f9ab9
