@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795975338;
-	b=fUS+aTDU7CiLd0Qe+0n6+WSOr1fPR44/4efUiat1m/B6/R2HWz90Fe2FkaIWBpWqfesV
-	 CvTxgeM/sMOgG3Uj5GC2VYX8ugqzKuQdXbyNjwCr+szG4u2S6ODe756IVCJEBCDvwSJoF
-	 UwlRf6WAJTH1CvvgXfq9Cs090pZpNm6ko0Ke5UOE976vAWwE4nKV4p5i1UriTSmA2mRZD
-	 Z/S5C7kH07vLPd2tCOvztStis5KVS9P/KqEZj6FWfP/v8XKbF6PWFmLWllFwk9S4CTrpj
-	 xlN8Xlropi1mDsHbE00kXCEhOUJCL0ZuUfPlUH2OONE8cab+muGLi8UIKMprBaEDSig==
+	t=1795979311;
+	b=xNbQZjJY1H3D8v773HNwSj5r/WWGFPRTcBRaOCbinUBOYEgVN+1vDUb35Rqjd+IDdTuM
+	 hbDXGByPk/eAiWoBNJD18K/+anXxoeanZZYa481gqojobxu9rY7JeE6njL5tsywuZs18T
+	 g3jlmqAHB+/C11DctAGI3YE8tQLxq9IoHimYCTlZ+dZ0Ehc4DfPjjYmuZQt+MCt3uNUXs
+	 aguBkI4qN1VFzVVg5inUJ9hFypEDpNeIlzU0xjBgp9P0M7Q/l0ZVzLABT/5fhg5D2RpvQ
+	 cPHvItktHDlF8zexL3jFOBOeqiLYuk9vldr7HvWMbqlIVkMxXwoKuXuil7xtTeUlY9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795975338;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=4t/HF1295YMsUgvj2lBBt/TZqZQPtxpWJFYb9vnMB+A=;
-	b=28khEnsJiDLLbZ630Rp8Fh9w5k30hP0bP1rQSPq/tHo34ZPGmHycVJoYbeq1wtLwqrht
-	 XrxhLjxBloPzffUK1QGYEOxcPXI3SxPKjxn5VuyuAiJs3FT8mj54tkDRKGqbtxcU5SVxf
-	 GNs9mSepl/YCpBr7qAzCdtvYzVZdIXOp+Y1HXaxbkoIYq8EBgJekm0A6EP0DqgS/PuzKL
-	 jhQncyo3fSVoRRb8NiliT+VBeL5OXeDg7NhzJDauvf37iAwd3ZuRGGyIV2Kd0JMrJ4nku
-	 SLhRq6Fuxwx1iC+YUYLO1lQhOegr+lInoy4j1drJ/jIJCT26qyixNaGi7cLNJTBR/BA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795979311;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=KdmPiT+UB4YH2HPH0osAf6J53uvbw/LYQBQRfmDqlcQ=;
+	b=iBwTc2VG9CSGvfIzGSjouy2EsfF+OqeVDdUTjSohfjndRH4u/gmtaZQP7rFA0nm0yI4v
+	 pHVK7s7pNZGUXxKfRTWUBf3M4+9mntZ97TNd/ejd4Ek5QOdbjFGrpR3bFcizvQKXMKwwB
+	 BSyFQ8urmyZmP3A63VFzBS3RpW2IbpYBbv9E3nPrl43OoPzwm0OcxsTwDQRitm02KFmEA
+	 vvS0X/FNMXbYsMLuWBL8N01aMPujKVOEzPHl78f5rx16GyEL3Rdb1UFWelxbyHR9XyNIf
+	 s2F8CFm5iq9btQyxCd3tLlQGr+jSjqv/qmtGnzZQNz5MZJhgETZd4cOJhi1PSFZxRVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=canonical.com;
-	spf=pass smtp.mailfrom=canonical.com;
-	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=aiN0ZrVx;
-	arc=none smtp.remote-ip=185.125.188.123
-Received: from smtp-relay-internal-1.canonical.com (smtp-relay-internal-1.canonical.com [185.125.188.123])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MSokISlR;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC07D606A33B
-	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 18:02:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC07D606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86CBD606A32C
+	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 19:08:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86CBD606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=aiN0ZrVx
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com [209.85.128.70])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id 9B3203F2BB
-	for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 18:02:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
-	s=20251003; t=1795975329;
-	bh=4t/HF1295YMsUgvj2lBBt/TZqZQPtxpWJFYb9vnMB+A=;
-	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To:Cc;
-	b=aiN0ZrVxa/pS/JfUjVmpabDHgUlOi+FCpe3xlfJU/dE+nRx7x9lJjOhz4x1tPMnFH
-	 irEpze2CA2P1hL2rx6i4HU8FqDeqUi1q1XePpyU+R8g1lUo/lETeppKMMmL8WhEULV
-	 sL9XFlXO1xymiKd0Rgwwblis0ecKV9bV7v8kkSsmhCW2PxtZAMfT2izZ/5DTZc0K5T
-	 mjGEsdUWKpgTeFkxHZO5WPmrrneOhp/+o9PAyc8mDVClzdAlmNgifOTdH3p2og/mF5
-	 l163iB34yHoLyzjjjfEs6jtofkZEHgnTs2ibF8UlujxpS4gf7YVLxyHB54o9598ZOG
-	 qu3kHq6QncJoUFjGIM0f+BFFizU6AI5ZP4dxfq52S7Rq6qYoKxCAO+rjRpkuKoyZMV
-	 BbFqCwiALcnG/qLsg7/YTaGK3WGAk46Bl3Mvlhj7Z0tGLNLM7YpNkXC49qdQhmgXni
-	 oQKQ5bqbaSGxumP650kZQUkukxF9guANFSpMIUcjEyLHUyfZdvSWmvW6hu2pPtHsxk
-	 kt2jG/7FvXupbwaL2xXDVk6xibAF4hnpyjqupRV/nXjMlC9bCApHdZMfHHBlz/YBqk
-	 5FAhHFXWhqtDgjqbOcCqwVtWUMgzl4RD4lnzJmvhQwO+ggDGFjWl+Q+uQk9IujLsL7
-	 gQGiXFZ7LRT6i55/v2FRzDEQ=
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bb6bbc025aso73969685e9.3
-        for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 10:02:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MSokISlR
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-49465892f7bso7144575f8f.1
+        for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 11:08:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795979310; x=1796584110; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KdmPiT+UB4YH2HPH0osAf6J53uvbw/LYQBQRfmDqlcQ=;
+        b=MSokISlR3g2A2UZUFd0w+vghXqNMmzsOhwC36521wruHNXZ0P2TBoUuGrZv6X1Qqx0
+         OBhiWfQu8X+0nru15hPKsQ42KLosUUtgqfEA4Jx8rZJdBQzXbwnea9gFpTpe3RRRhBYr
+         pDgz8XJ4JZz4zwP48MWRUROWbIz2i/0+SWM+W1IJpqKyyXO77u9uCRz96C7hj60sxl5q
+         OS8ysRgVyAhfwu4nXzqUcltxPTlC0hvLUFlPEmtbUEsB0u9IxhZVG3YHiw8b2qdket+X
+         4rKwzOsX8ODH7KGmxFOvBPaFTUXvVaeHHdx/p8+YeeWd1NhNb189uVJT7GcCqmMbXqI3
+         Bo+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795975329; x=1796580129;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=4t/HF1295YMsUgvj2lBBt/TZqZQPtxpWJFYb9vnMB+A=;
-        b=lzjYzeP7KJPoPTOBHhef0hJC4O+sKSP0TePT51jSj8V//GRI/ZyunOY8++AT4adbOm
-         5N6xlbm/hv2HCpF3PDjl8eJxRlJwwNJrbZdGjL66HqMQHIEiqOhk01lg9/cW3IOYLgWt
-         9JWzHbprxmEDxLPJcrPohg2H+ZHopFieEExX3FEB3zRWSalsJeiwwSMl27rW94LHoG+4
-         WZtbpq58mvBgG7FFP78m8658cfO8PkbwCmVmGyGfneaN5qZ8uGh3X2JmB6e5cJ0BMZAr
-         gHR9My52eYoMiXrxGxYlg8JwheRdA84XEqKP8uKMv/M/Q7lpwvT6Lx7UP+Quub2Rg5Dq
-         ktcw==
-X-Forwarded-Encrypted: i=1; AL+hErGqD/i/sG2Sv201ByFJWLJDuLsAsdIxN/uD1+y5/gcs3oo+hfFS7lQT1eQPGZs3Ih6Kttl+s19RnZEln+3a@vger.kernel.org
-X-Gm-Message-State: APuU4Z9KTD7K6jXCzOHDblkewIGwoleF37xoVnZT3qWBoJ7CLoHOjB77
-	oiTP1ub+w0wYx2vAI1Ng7Amtjez4BCEo52673nCPQwOyiZORnxbHTmJ574gDzLuhPtWwyzb1jhk
-	3mDcQ004ChvkRyB6wbL7r4WdbpJAEwAUJnHInWbXGkEy0xYHtbYUOsHBgCbHwZ/9A3dS0NcjdDM
-	HKU3zrczA=
-X-Gm-Gg: AZFdTZf46OW71OymISmP7rFr9w+3A4OUo+ThHHsT7p45Tjrgq7aJNmGAIyFodqER2Ci
-	GUIZSrEnD4cgle5DVBKlErTjgeXSibRk3QQIriRUv5+5mE6PDnWGK8gkV6YsmB5oQnJVQF4JU9N
-	Wt0ldzhSPQrVygg6PYtDkISSJh6YwtH/PtS/6iPf1u6iSiv++Ff0QWMD7ic6zDl1uuaySydDeia
-	Yw/GxD1ub3sh9yq9YhKNPLADYeNaJ0hed5lkWUAET+u3MKPTDRxyoBtjxZosqwEX5sdD9fc1Sds
-	UUQvKqFLEQEObU31ZoWSYJSGteB32JmTXPKBI3CCYTvsPYxHbrMJh87uui4F0Y73NI20nYGzqfO
-	VBVmq2q2Cv/wFHOpWnH8HKEAvYc28eonxHTahqoIv6TNn3xMemW3jznLeg10zo5vBj65cERKl5M
-	sLdRdLtWkj4Z9Co2gD9PdABxpHiBk=
-X-Received: by 2002:a05:600c:5307:b0:4a7:9025:5c3b with SMTP id 5b1f17b1804b1-4bb88921468mr607578605e9.19.1795975328360;
-        Sun, 29 Nov 2026 10:02:08 -0800 (PST)
-X-Received: by 2002:a05:600c:5307:b0:4a7:9025:5c3b with SMTP id 5b1f17b1804b1-4bb88921468mr607578135e9.19.1795975328042;
-        Sun, 29 Nov 2026 10:02:08 -0800 (PST)
-Received: from [127.0.0.1] (ppp-93-104-76-124.dynamic.mnet-online.de. [93.104.76.124])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b3a7sm969436675e9.3.2026.11.29.10.02.07
+        d=1e100.net; s=20260707; t=1795979310; x=1796584110;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KdmPiT+UB4YH2HPH0osAf6J53uvbw/LYQBQRfmDqlcQ=;
+        b=nRe2wkDXhJXgp/ax35EzmPAGbd4L5jc70OWhSqYLb+fd4b8COvmW2kiU8405TCbakY
+         Tx7EiU1cKkWNQmeHmgfCsfcRmM/G3hp/l8imCORfA7/+X74mT3wMpNb0mcWJzaI72XlI
+         RUnAD8ZSAc59udaeFcevWtNBnaD3fo9e7yoM3n3T7HFjj/4zQCAtSftCgpZ0tkei28wt
+         /U0QUdykYaR593wv93braRMpgCU3kiU3BL1Tl7wsXGxdjyTx5KBuAJaGmHQUJ+FKXpK0
+         FwOgm+LvvwX/R22ZOyXybFktJax/cSLqk27WiDmzhC6w1SOmsGrdHx60i4Gz5yOkM4Q6
+         X5/g==
+X-Forwarded-Encrypted: i=1; AL+hErE+4PpxusJuP6UZvqo5frJZb53onaw+JR5j3+eahg8d76bTybHmAvl2ZW7xVbS1iJHfihwqSlAK036MaU04@vger.kernel.org
+X-Gm-Message-State: APuU4Z/NgZDYuDuakHleZUpnqnCn7V/CJBkRiVYOZYMcawx5+AqWrn+A
+	e+r/q0pA1qJQk6JfHHPutf5SiPzQkHtYN92wQ7vH3N6nuDjdikZP2eKhr4MKNv3T4h0=
+X-Gm-Gg: AZFdTZdjwqy/KejmsgDCwBK1Q34HW1+1SukBiP/actn67MaP3k9znzcDpE+OIKbfTET
+	L2Bqip8UeppuaTi9xzcZsY/Qqa5eAUAYPx+dnvGCUiaC3GDJ386p0l43tkuyyA2FycH7MfPOQbu
+	deRGaL0K1e5s6cpDfu5Oqavwr0006d16IQoeQ5NbntbkT3enTn0Mkm50Pe2V77fTUUJGfH4CRQS
+	M7q3Ia2gyIby14ofceZKBAuwbXE7L9V+9qA1U33/6Z8/P/mNlwDyeEDbrkZeBgiB/DJZ751E0en
+	2EUTWsWJNKYunXF2G3E61AhxSU/j4qqrpWnqJJMa/8OVeKAwJdWloEIqiI6UR5DWt6CiRtjdQTJ
+	1CP03o/7I+uwoGPpG6ww5nkSfPoAy9/rroBZJquWT1WHAkvgH9tcG962Jpdr8vC+t7lesozg7m0
+	q5dKBPy39BuGD1fyiI6+qM6qKnMmdr1Gt79VI1GfQ1F+AZlsrD0KJhF79E5mezb4ONP3avbW1Pq
+	/VUGLdbb6TC80CVFOumPV5K0BHydYN/lBDdTsO8g6JCKJyEPKHLalWgQTPDiRvdjJpZNJO6O8bd
+	lPrAA1POccgifS49X5QvU9XoJYqJHp9vWUtCiuLz7sxAhdUcVraQGEmd
+X-Received: by 2002:a5d:5f86:0:b0:4a5:ba8b:e00e with SMTP id ffacd0b85a97d-4abb4f5a324mr58767335f8f.45.1795979309593;
+        Sun, 29 Nov 2026 11:08:29 -0800 (PST)
+Received: from localhost.localdomain ([188.190.249.216])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bc8ce06sm57239667f8f.47.2026.11.29.11.08.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 10:02:07 -0800 (PST)
-From: Tobias Heider <tobias.heider@canonical.com>
-Date: Sun, 29 Nov 2026 19:02:02 +0100
-Subject: [PATCH] arm64: dts: qcom: x1-denali: Rename firmware to
- adsp/cdsp_dtbs.elf
+        Sun, 29 Nov 2026 11:08:29 -0800 (PST)
+From: Vladyslav Tymoshchuk <tvlad744@gmail.com>
+To: yzddMr6 <yzddmr6@gmail.com>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Melody Olvera <melody.olvera@oss.qualcomm.com>,
+	Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] soc: qcom: llcc-qcom: Reserve ISLAND1 ways on SM8750
+Date: Sun, 29 Nov 2026 21:08:17 +0200
+Message-ID: <20261129190817.594-1-tvlad744@gmail.com>
+X-Mailer: git-send-email 2.45.1.windows.1
+In-Reply-To: <CAB63uaGQzATJHQgA2ohAothVDYsAhAhPDrcPmgLzwO9EvnB-Vw@mail.gmail.com>
+References: <20261111-sm8750-llcc-island1-v1-1-64055702ca3f@gmail.com> <79ac053a-3235-4da0-87da-ebd8da01e4a4@oss.qualcomm.com> <CAB63uaGQzATJHQgA2ohAothVDYsAhAhPDrcPmgLzwO9EvnB-Vw@mail.gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -103,79 +103,80 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-denali-firmware-name-v1-1-c4bd6d6ad7ac@canonical.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw6CMBBG4Vchs2YSW40Ir0Jc1PavDoFCpt4Sw
- rtbdfktzlkpQwWZumolxVOyzKnA1BX5m0tXsIRisjt7NMa2HJDcKBxFp5dTcHIT+GCi3zcnG5o
- YqKSLIsr7t+3Pf+fHZYC/f1+0bR+yxsXkeAAAAA==
-X-Change-ID: 20261129-denali-firmware-name-41fc3782d7fd
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- =?utf-8?q?J=C3=A9r=C3=B4me_de_Bretagne?= <jerome.debretagne@gmail.com>, 
- Dale Whinham <daleyo@gmail.com>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- Tobias Heider <tobias.heider@canonical.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1502;
- i=tobias.heider@canonical.com; h=from:subject:message-id;
- bh=53fs5HeMmRzl61TzXRH6HiY1TE7/PK8aAFxSIE3xn3k=;
- b=owEBbQKS/ZANAwAKARNJjwMsz+naAcsmYgBrDGiea6HSh4UBo43BGo3MP6mzQ10ao8bgQWMXR
- BEhlFG8hCKJAjMEAAEKAB0WIQSbaT10QIAuim/4A94TSY8DLM/p2gUCawxongAKCRATSY8DLM/p
- 2iriD/40qHjYKsCi4lqDNd3H7hSxO3hvtHmcMa1k7Q0zC7zlPq7w2TNj/VYcvzTSmQ0k7ZuHe9L
- 9qUBn8b8tgBfsAVubSQPSSClCFzFisI7HfMGh6KyDkxCc3Y4Y30XMbmKqR7psNl5a5TYBPDY7xi
- 0vDyzu8JRPV29fNQTv5i5xIVE4ibFUek8DQ+9TErlqZqPe+jreq41ZZ+NECFyb4UWoiJC3CpxBj
- tDhVXrjsRZkACVMeP7p184QZjicxrqXn2EhGzKmHZVA7gZnPUI6DlDljkNuPGphJDPDT3TOimid
- q2hOs7O/W/p/96ySLisUzXNI6Drkz3/O3ovguk0Z7F2StkTGYaCI/iZORM5t2YWwCUxul8wyoZj
- x0Fzjkb9pUr72KJWum8Gv0GaPSBUoqS78No5zBm7lewz86PZ6JF1eOJ9zwNIrPANjxP6SUC0WT2
- 3NNkffvXljF0UcrzOigelWpBUSZOU+dzHaLJ9uKf1gTgtHkF743JXAqp0xBcJWuooqZeFPPTy5r
- FiPxonSI1fSoadjZ1QQ5z7MM7OpY/mU330m66b2bWW3fnN6e8SNO/2FAH4jOVzXsMhbEevHvEuE
- 037A/NCNwZvvXifi2fjHpniDbdjUtSTTNDux+tghmzL5mYIrrqUS7/gA+32arxQK9QAMXwTdnXU
- lK5M9HEHvpp6dfw==
-X-Developer-Key: i=tobias.heider@canonical.com; a=openpgp;
- fpr=9B693D7440802E8A6FF803DE13498F032CCFE9DA
+Content-Transfer-Encoding: 8bit
 
-Microsoft Denali currently uses a different remoteproc firmware name than
-all the other Snapdragon X based WoA laptops. Change it to match the
-Windows firmware name as we do for other devices in the tree, see commit
-983833061d95 ("arm64: dts: qcom: x1e80100-romulus: Update firmware nodes")
+On Tue, Nov 17, 2026 at 12:47:50AM +0800, yzddMr6 wrote:
+> With the five macros suspended, only the LPI pin controller could still
+> hold them, so I would expect a count of at most 1; 6 looks like all six
+> were active when you read it.
 
-Fixes: 0d72ccaa1e84 ("arm64: dts: qcom: Add support for X1-based Surface Pro 11")
-Signed-off-by: Tobias Heider <tobias.heider@canonical.com>
----
- arch/arm64/boot/dts/qcom/x1-microsoft-denali.dtsi | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+You are right, the 6 was an artifact of how I read it. clk_summary takes
+a runtime PM reference on every clock provider before it walks the tree,
+and the TX macro is one (it provides "mclk"), so reading clk_summary
+resumes it and its pm_clk prepares both votes. Right after a clk_summary
+read the TX macro is active; without it all five macros are runtime
+suspended.
 
-diff --git a/arch/arm64/boot/dts/qcom/x1-microsoft-denali.dtsi b/arch/arm64/boot/dts/qcom/x1-microsoft-denali.dtsi
-index c15e9fbec197f..cc7cbd46c0d7e 100644
---- a/arch/arm64/boot/dts/qcom/x1-microsoft-denali.dtsi
-+++ b/arch/arm64/boot/dts/qcom/x1-microsoft-denali.dtsi
-@@ -1107,14 +1107,14 @@ &qupv3_2 {
- 
- &remoteproc_adsp {
- 	firmware-name = "qcom/x1e80100/microsoft/Denali/qcadsp8380.mbn",
--			"qcom/x1e80100/microsoft/Denali/adsp_dtb.mbn";
-+			"qcom/x1e80100/microsoft/Denali/adsp_dtbs.elf";
- 
- 	status = "okay";
- };
- 
- &remoteproc_cdsp {
- 	firmware-name = "qcom/x1e80100/microsoft/Denali/qccdsp8380.mbn",
--			"qcom/x1e80100/microsoft/Denali/cdsp_dtb.mbn";
-+			"qcom/x1e80100/microsoft/Denali/cdsp_dtbs.elf";
- 
- 	status = "okay";
- };
+> Since you offered to run variants: could you read the three prepare
+> counts right before suspend on the kernel that resets?
 
----
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
-change-id: 20261129-denali-firmware-name-41fc3782d7fd
+On v7.3-rc5 without the MC0 sleep-set vote, read from
+clk/<name>/clk_prepare_count right before rtcwake, MACRO, DCODEC and LPR
+were 0, 0 and 0 in all ten runs where I read them, and in the eight of
+those where I also read runtime_status all five macros were suspended.
+Every one of those runs ended in a reset.
+So the resets here happen with the LPASS votes released.
 
-Best regards,
---  
-Tobias Heider <tobias.heider@canonical.com>
+Five runs or more per case, one s2idle cycle each, 10 s RTC alarm,
+gadget soft-disconnected and input current limit 0 (cable present in
+some runs; the resets came both with and without it):
 
+  MC0 voted in the sleep set                      5 of 5 resumed
+  no MC0 vote                                     5 of 5 reset
+  no MC0 vote, Konrad's table fix [1] applied     5 of 5 reset
+
+In the seven new runs where I have the time, the reset came 60 to 72 s
+after s2idle entry; earlier runs spread from 11 to 111 s, once before
+the alarm fired.
+
+One boot was different. On the kernel without the MC0 vote the ADSP
+audio services did not come up (APM commands timed out, the LPI pin
+controller and all macros stayed in deferred probe), and that boot went
+through eight s2idle cycles without a reset, one of them 4.7 hours.
+That is a single boot, so it may be chance. Keeping only the LPI pin
+controller module out, so that no macro binds while the ADSP and APM
+work normally, still reset 3 of 3. So if that boot was not chance, what
+matters is the state of the ADSP, not the APPS-side LPASS drivers.
+
+With the LPI pin controller module kept out, stopping the ADSP
+remoteproc right before rtcwake resumed 4 of 4 (three boots), and
+stopping it and starting it again 30 s before sleep reset 3 of 3.
+Keeping the ADSP awake through suspend with an open playback stream also
+resumed 3 of 3. Unloading the pmic_glink clients (battmgr, UCSI,
+altmode) with the ADSP running still reset 3 of 3, and so did disabling
+island mode in the sensors registry.
+
+I would not read "the ADSP does it" into the resumed runs, though. In
+ddr_stats the DDR goes to 200 MHz during s2idle with the MC0 vote and
+both DSPs running, but stays at 547 MHz for the whole suspend when a
+DSP remoteproc was stopped before it (ADSP or CDSP, also with the MC0
+vote present) and in the playback runs. So in the runs that resumed
+without the MC0 vote and where I logged ddr_stats, the DDR was not
+taken down at all; the resets come where the ADSP is running and idle.
+What holds it there after a DSP stop I do not know: in the AOP vote
+table I found no vote that tells those runs from the control runs that
+go to 200 MHz.
+
+In an earlier test a sleep-set vote on llcc_mc -> ebi from a test module
+avoided the reset; one on chm_apps -> qns_llcc (SH0/SH1) does not.
+
+> If the Pad 3 behaves like the Pad 2 Pro, the ISLAND1 slice is not in use
+> during its s2idle, and this patch could not make a difference there.
+
+In the five resumed runs adsp_island stayed at the same count before
+and after each cycle, so it does look like the Pad 2 Pro here.
+
+[1] https://lore.kernel.org/r/20261113-topic-8750_llcc-v1-1-6536cb46d7fe@oss.qualcomm.com
+
+Thanks,
+Vladyslav
