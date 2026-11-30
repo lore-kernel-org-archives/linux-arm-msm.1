@@ -1,98 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796038233;
-	b=le8AxfHp22fbtCxq8L6bYY/Aea/RNBLACd2EEN8rd+x46zh+QFjtIicBQzvDde0cF1gq
-	 AfbUX6b+jESi9dJYtpObyYs+1hiNwRMiHRwcOjCFp6BEs3/Wl4lKxFhb+oAZgH7O0g4/1
-	 TXycqeKkBM8sXoWUJX9dmgx8OKgLGK/oyX6SsD7TsWUz2pQANPYUvafWoeB5USlrM0aLs
-	 5I0ux7G/p4YIJoPtjb3Y/X7e1Mf40LjeKYO9UgJcNCEB85GaoJehgDwKAO2YOSGT4htkH
-	 48NG184IXsRlKoEx53pmaYTfV1uOt7qOYEIaZwQKFzk6Uphyy1EjfGBFR+1Nr5Bprdw==
+	t=1796038484;
+	b=oMwKGSOwLNqFZJ46OfJrYLJoz4zTvuR7rKUUz1yZF/OszBJTP7IO4VxDK0VIsMTUiK7j
+	 muNWKuqITaqSQMP4bSW/nYZGzzMsXZAZeeziWAEF7sF4zjxR7bXrZqwSQqEWEVnDklxd1
+	 yXFhpsXgElNy4brYspVk9T4jHwbM4EXPcf2T+qg5eY3D6WmPA4H3B/C86DwtW1I+uWQLD
+	 eX9cbd973VI5jY/l6kUDRJcjTjaFIyinZ264zh3WaYn10JUmaV4dtJcv+LxrJ2QTijev5
+	 1lpcilMmA8uuLCcinTr6DaxMWMkYOGQ+g0Mg0UKod+T+Ef7J1AoD5KzL0Yv3nFaFL1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796038233;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=y1Z93Dc4kKkw+1lth6D+etVQBqYxWWK0f2WcUFYLZ6Q=;
-	b=uj3VnwZ8y9dKx13X+6r4e+PIJ2txnNWVeOXYE3HJTVbjBKp//0YrJiR4xwzD9+LTfEjo
-	 GGMbewIfEaDbtu5QPat6AnOc2jqy18sR9IlDqs57CmgIEZ48DSBU7dU3w8EIvcBt0seOM
-	 egTUZAD8dKNFGi43+23FgBA3sDHekpm6EHzHcqhpYkW28CklBsike9SRpx7SX8yvCXeJD
-	 nkOvqbraPMeu8Tl+pgR8yBDbmeNVIpkshLkIrM6Z81HnbapyFTP3bPUajDv7sM4cvmuSD
-	 dyFWoCpjexytgVua94Ot/KO5ehGPPG8/uzvYPfn80U1roNPBJ8qjI+GYcr39m2u95Pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796038484;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=BmW9t6NAwuGfiDemEeza4RbC1CJJ6mjEv73qp6cZdqI=;
+	b=E+I3VS2jsVf0wzfpssZ0qFTucRdOlkMKTy5Kb5LWGAXBUw2YZ4bhP4j7VON5uLMPgA+D
+	 2fFdH3imjWITrlEatIDt49m2GjE3eB6neGs+Wr2ARWK+tEip26ZvtppDHVGOOx9ws4G9c
+	 vYplwJvAKMOYRgzVpoyo+Y5ROLVTVJKAHP6WTZHzEWk7VBnSSu4wJKzhXWl7xJ6bkLL5I
+	 Sf4QBbQEuK9PWzOWKiqpKhVsT3tSoQq6m+z9NN/YdBPFKufqwGf2NEJSERgZ8fgaxBHc9
+	 s5UIUIvmQBf3cWv69YreQR0a05HdK229AyzUhnp4GjKJMcHW3NLix/DBEFNlf2mlJtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=aakpxYUW;
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hFu4Bfyd;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kBILEIxh;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B987606A69F
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 11:30:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B987606A69F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69608606A31C
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 11:34:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69608606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=aakpxYUW
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so4020723b3a.3
-        for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 03:30:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hFu4Bfyd;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kBILEIxh
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9VIwT2004681
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 11:34:43 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	BmW9t6NAwuGfiDemEeza4RbC1CJJ6mjEv73qp6cZdqI=; b=hFu4Bfyd6xOHg/Db
+	zxfv7rdhPZeDo0OuJdhGeGg72QwNgsg4LlKNk0G1s4oNxi5pLVMj2Z7gW0CZ8Nbm
+	TOEb5YGFp53ItosHgcVgD0fCYi1uJh5rwXNvC2tn14I+V7SAHWhq5pepzeukARWa
+	OkJFt+0xwF9eBDyYNn98yMTYAZA0eNwn33N07uGAV9RC6RWTdy5yE12C+tZQCBbf
+	yDruSaZ38SD6cbBJV5v3y9jgl2zRDXXb21lyn1H3HYKYyVarv69ePjfSDDYVPBiL
+	nb9Fq6I4Jc/H4qZQq0nRkkBKb7YhMe61kHzow5dF/fp37blVNkWkG92R8fggV2uB
+	HEX0/A==
+Received: from mail-vk1-f197.google.com (mail-vk1-f197.google.com [209.85.221.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9477h4eq-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 11:34:43 +0000 (GMT)
+Received: by mail-vk1-f197.google.com with SMTP id 71dfb90a1353d-5ee433ab272so431567e0c.0
+        for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 03:34:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796038229; x=1796643029; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=y1Z93Dc4kKkw+1lth6D+etVQBqYxWWK0f2WcUFYLZ6Q=;
-        b=aakpxYUWcWMK3ngfuu7S4jO3c2XPwlQm0NPPx4plvNdsXEq3O9b2Mjfa6IG9kaGFP0
-         Y1eqsdFjlCMO0ZKkDjiOx3RTRlgYo5PBpWI/ukjytGuJh8m16VwxbZc34lCSoRHKLkEJ
-         Nit2NeFU4ZJaXVWGUz+F8Et4HYMYDYJeKvA44=
+        d=oss.qualcomm.com; s=google; t=1796038482; x=1796643282; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BmW9t6NAwuGfiDemEeza4RbC1CJJ6mjEv73qp6cZdqI=;
+        b=kBILEIxhJFOYl8n1yFo0+Y0mbEZKiyj4WWdk90gOK6KKEimsJLiL1asEhwlK9Kfwtz
+         A9PtPbVpkRfF6rh3Xbqw8n5p3P62boSFc36ReeYBOSmCjxa5hV9wh3Xmu/eG/NoO3CbK
+         3g+19sV7WKIrwnclBZnzpFpxF60qmZJ/pcYcaegH1zaXEjkrRDB/ZfdbP7JZft5uNja5
+         T/CVGJOMUnNyWCJnkBzk0MCQR2SquUEJsIVkfl8nLXwZOFjlFXma3yV229FbNEyLyc4z
+         xf1sea1IaJUye0SkWwe+SmsqLQA3R3Ww2j0y2AgNVrtuSOPm5ZHkd1uXa4ehcNFedtqy
+         hJDw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796038229; x=1796643029;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796038482; x=1796643282;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=y1Z93Dc4kKkw+1lth6D+etVQBqYxWWK0f2WcUFYLZ6Q=;
-        b=KeVqiFkjHq04oT+ZvNWTGXb8B1cr4kCATp09lPhMOa45aX1io4GboaEQ/jJeiVZlQ1
-         6xbizUKF/BTcqevxP2Wv4rxZTKhcz28yuBCK7BJ9aBpVD0ZQg8308i9utRZqaxnuTtr2
-         ZdOiI6KsueRdOI0uUESJU+M/drF6PjSsax+ygdKCfSKXuskuqZi7mWFwlwr4Zpwe6xqv
-         hbCgvGU1MO5wnPHSf0EyQ+TlyhER9SdnN5x2DUXkoz7wI1NWKuE2jqDwYJJ8oK+BwvRp
-         vNj+eM6gnsbNpYKWovUBwhsOJf0LgL2gIYlpeptDPv++I6BTP++D+6hstYF4BpjiGj1y
-         Uc2w==
-X-Forwarded-Encrypted: i=1; AL+hErFmNEkscqg3aS5kGtOCKpfjEIMjTWLNRmCoccEbAEPJQUuM+e3RUBr+FkUhj6zYKGlBh734vGzFbTM4JQcJ@vger.kernel.org
-X-Gm-Message-State: APuU4Z9waIHM6jPJImt5Vmr1EK4TZw9EoxIdp+3xMYcjAuhK7Be5pMIz
-	Tb1xiznNKs4P7KCrWwtAH8K0dbKPQuJrP/sTOYf83OYcC0fMuHeslae4NovapExL9w==
-X-Gm-Gg: AZFdTZdEnxSE2Z5w6Ax8eESSmondKh++NLiERQFHf4za/waCYM1YFCkUDcA+0Lw5Rmn
-	B+btSdA112TSvhWhTXBAOUsQ2MfGDO4eBqQjelKLDd6N/2jkfbUoUdcGwhZOI9ytAsi4afy7I9w
-	V08zzw9KCp90bwGu32FJ26/1JhfUC9uXtg92xRSaLEEUJ+0LaWiGpDkycBefZwMD3Qdy8PZPa4D
-	DH00hSYW47aiZoQbUZPYgg1JPfTdR56T8rBxyJzeH6czkQXTaGTMN8DBclPDtjoAwjeZiakxjSG
-	ENwHX7VqI0tpe2eMN+oys0b6f3O5v7xnygJVZOpYjF7eSZ087vQxzdPthTl7FHBoZFvxbRgyGpk
-	xt8AVuWPxesJmsjqwPSwTYUFqCUkPHZcAJVHF0kjT5JIWr76lSDSwDwpJO2nr4PpqqsODbJSN2Y
-	2mQuoA8xtPAZRJoJE2Vcu7sNGnbwFUNTbB236Ss0hgm9/Q9uQRZ2B8MWLd12yCZQPLMPgC3TirV
-	dYuR1d66IdK6vfkD7In1NbQ09s9y6Eym/cAAgdFA6Nm6UZKU+8w0AtEeNgA5+KHFIeAkVLuOMUm
-	o8FS6fzBY17o8gRbDpJgd8kElZxPZ1S4wefSFfC98j8ApHu0Llve4MolQZUp
-X-Received: by 2002:a05:6a00:198d:b0:8b6:400d:7cc8 with SMTP id d2e1a72fcca58-8c87c672510mr30230458b3a.30.1796038229479;
-        Mon, 30 Nov 2026 03:30:29 -0800 (PST)
-Received: from localhost ([2a00:79e0:203d:7:b6f5:1495:6b7b:77a6])
-        by smtp.gmail.com with UTF8SMTPSA id d2e1a72fcca58-8c87285c05fsm17649630b3a.17.2026.11.30.03.30.26
+        bh=BmW9t6NAwuGfiDemEeza4RbC1CJJ6mjEv73qp6cZdqI=;
+        b=lvoHf14HXmS9wVblypm4wXnEpqtgR6NTODeFtsXEWOSlOvH4hsZfdncTKBfZpksN0h
+         ziIEAZqyOLSOf7UqAkfTRnW5qpqsuZ7Y6LsNlizJw57frauHVIjbw/qTDTcDEOJKyDfK
+         y39dPFpzUg3BywbLr2NMjhtkCJZLQBqm/ek7HF8vmX92vSFwa628PxL0MBl79gNO21H3
+         6pEGF6XmPrPWCtjWA7To2jGhgjpTM0YALD5Hc9v4Zk4xrtjNiWR9TCg0hD4sjDRdu4t6
+         U5Ot0zdLKhoaeWkqRo4si45jhDE+eWR3joMc48u8KIVaWwFkCZhEJ/8yTzDyiwma9v+u
+         bI2w==
+X-Gm-Message-State: APuU4Z/785Wh4DW9faiQBsvPNIgSsASKkNAOFGOadMQm/lTXnjyQQP01
+	b3bxhMIVm2qsE1TQvX+fR0iXIZGhJfyJei3shMhgHO0qZXf48D+8rOsHNLnireVM05/OXVDYFLH
+	lbdofdnZ+8piJy24MoP1JES3fl1aNdfneMqyJnmrHV3Ms4hTx2Z3b3maFPr68vohKK08Y
+X-Gm-Gg: AZFdTZfAVrA98l+zNkTLMD2omol89s2Y5QX003PgvrZr+N4q+336dPLqvpfLYmAttvY
+	lRWj4d4RkwD1ILux5tg7mUPNNycPYIh2G1kRlRu052/cxP2BWz8QabLZSE2Q9PzCsOy0StwRvcg
+	w7LbbkmLdPV/ExXx9x1CRH3jOH4I9faX+XVjIfe4sDG+zcIWlYB9eVe6j4hB5I9i6r1LHH3ursS
+	LDpA6Kr07uDyyVmza+fQHzBH4G7ZQAYLjbFXlRnXsFVCqoiGxwKtAH4yiOPFkb8DVEEbMhBEqq2
+	DiCwKrFe6w6e0It2FVYQ0gJ91t8DGYYPU+ZJ9VzMabj6TYa220WckEt7GM3jiV0w/ah/8zvNtWK
+	nDFkt5cy7NTWGn/xs/tsUjTN2FHdnidsYxk0opCF6TSrwAQ6t23H7Vafi0mqzw34T/di+w9g=
+X-Received: by 2002:a05:6122:464b:20b0:5e9:397d:b197 with SMTP id 71dfb90a1353d-5ee8af551bfmr24137154e0c.3.1796038482473;
+        Mon, 30 Nov 2026 03:34:42 -0800 (PST)
+X-Received: by 2002:a05:6122:464b:20b0:5e9:397d:b197 with SMTP id 71dfb90a1353d-5ee8af551bfmr24137145e0c.3.1796038482077;
+        Mon, 30 Nov 2026 03:34:42 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae66053sm1149387466b.19.2026.11.30.03.34.39
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 03:30:29 -0800 (PST)
-From: Chen-Yu Tsai <wenst@chromium.org>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>
-Cc: Chen-Yu Tsai <wenst@chromium.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	linux-usb@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] arm64: dts: qcom: qcs6490-rb3gen2: Fix GL3590 USB hub port numbers
-Date: Mon, 30 Nov 2026 19:30:20 +0800
-Message-ID: <20261130113021.611298-1-wenst@chromium.org>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+        Mon, 30 Nov 2026 03:34:41 -0800 (PST)
+Message-ID: <0dae7ebd-26a5-41d9-ad93-4c6c705e244f@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 12:34:39 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -102,101 +113,88 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 2/3] arm64: dts: qcom: lemans: Add LeMans Draco EVK SoM
+ platform
+To: Gopikishan Thawre <gopikishan.thawre@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Richard Cochran <richardcochran@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+        Kishor Buchi <kbuchi@qti.qualcomm.com>
+References: <20261123-lemans-draco-final-changes-bringup-v4-0-dbfc15cd0883@oss.qualcomm.com>
+ <20261123-lemans-draco-final-changes-bringup-v4-2-dbfc15cd0883@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261123-lemans-draco-final-changes-bringup-v4-2-dbfc15cd0883@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: eGfbIKbImlKAOII43SBHMAwRgz5xLmf-
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0NSBTYWx0ZWRfX34JdBFnsdqkS
+ JJgePd47ixzDjILnZk9qmbfK5lhcwNJY3AsMnrhiDVgtnlobwCEJiBeeoK3eA+jUvVrwr+iSx2j
+ pIA8iJwOcAjM+UaS3GDx+HRj5GA7vBg=
+X-Proofpoint-GUID: eGfbIKbImlKAOII43SBHMAwRgz5xLmf-
+X-Authority-Analysis: v=2.4 cv=CN6/zhrD c=1 sm=1 tr=0 ts=6b0d5f53 cx=c_pps
+ a=JIY1xp/sjQ9K5JH4t62bdg==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=euxRR8iBoOeD3wgwRVMA:9 a=QEXdDO2ut3YA:10 a=tNoRWFLymzeba-QzToBc:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0NSBTYWx0ZWRfX9l4hstuYgYBg
+ w037nV4kGlEC6tBqTwa+Oacm3/bA2AsTXBpCVtZRrej5QHbhxe+3o3n1eM8AAw5tCcB3pSmfl8Y
+ 40G+YG5I3TBehuP0nDBe4beeLZL/GBOmdhr8CsSeXy5kxis7l+IaaHKO64JXyhAyJRLqF5KIXLR
+ kW/9so97X+dR7VkqF8gCT8RxcbmHphZmPJmrzakJjmA/fUdSxJ7I1Ji7TdGz+AmZ+IkGzh2g035
+ 8mo2w2+SuwXskfoXUskMdZv/tSPrJnMgmH1K0AzZOTUH3URvj8Br7omGGRqTKWt7OiXsNwJUSZq
+ p1OboV/BBI0BA9MoPzSLUZY9Xb24LRtGUzLjMFBLvdShLf4EeduBqvRVRzr2FVcQrCmNT/xgvDy
+ VYdLA8k/vBPBj4ki3Xxgqf1VcQ80InSfI1d8q7+kyiRLuMbznhfkpTf8k4MXMoF1vwAvPMoKrKJ
+ WodfVA6SVcq/Litw8yQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 impostorscore=0 priorityscore=1501 spamscore=0 malwarescore=0
+ clxscore=1015 suspectscore=0 phishscore=0 adultscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300045
 
-Per the USB device DT binding (usb-device.yaml), the reg property of a
-child node under a USB host controller specifies the host-controller
-port number to which the device is attached. On an xHCI controller,
-ports are numbered 1..MaxPorts across both USB 3.0 and USB 2.0
-protocols.
+On 11/23/26 11:53 AM, Gopikishan Thawre wrote:
+> Introduce the device tree for the SA8775P/QCS9100-based LeMans Draco
+> EVK SoM. The LeMans Draco SoM is a compact compute module integrating
+> the SA8775P SoC, three PMM8654AU PMICs, and essential connectivity,
+> designed to mount on carrier boards.
+> 
+> The initial SoM device tree includes basic support for:
 
-According to the Renesas uPD720201 User's Manual (Hardware, Rev. 2.00,
-sections 3.4.8, 3.7.2, and 5.2), the controller exposes 8 root hub
-ports with USB 3.0 SuperSpeed on ports 1-4 (USB3 Compatible Port
-Offset = 1, Count = 4) and USB 2.0 on ports 5-8 (USB2 Compatible Port
-Offset = 5, Count = 4), paired across connectors C1-C4 as (1, 5),
-(2, 6), (3, 7), and (4, 8).
+[...]
 
-On RB3 Gen 2, the Genesys Logic GL3590 hub enumerates on port 1 of both
-root hubs (connector C1), so its SuperSpeed half (usb5e3,625) is on
-port 1 and its High-Speed half (usb5e3,610) is on port 5, rather than
-ports 2 and 1. With the current values, usb_alloc_dev() (which resolves
-root-hub ports via usb_hcd_find_raw_port_number()) associates the
-SuperSpeed hub with gl3590_2_0 (hub@1), leaves the High-Speed hub
-(port 5) without an of_node, and leaves gl3590_3_0 (hub@2) pointing at
-unused SuperSpeed port 2.
+> +&usb_0_qmpphy {
+> +	vdda-phy-supply = <&vreg_l1c>;
+> +	vdda-pll-supply = <&vreg_l7a>;
+> +
+> +	status = "okay";
+> +};
+> +
+> +&usb_1 {
+> +	dr_mode = "host";
+> +
+> +	status = "okay";
+> +};
+> +
+> +&usb_1_hsphy {
+> +	vdda-pll-supply = <&vreg_l7a>;
+> +	vdda18-supply = <&vreg_l6c>;
+> +	vdda33-supply = <&vreg_l9a>;
+> +
+> +	status = "okay";
+> +};
+> +
+> +&usb_1_qmpphy {
+> +	vdda-phy-supply = <&vreg_l1c>;
+> +	vdda-pll-supply = <&vreg_l7a>;
 
-Update the unit addresses and reg properties of gl3590_3_0 and
-gl3590_2_0 to hub@1 and hub@5, sorted by unit address. Also copy
-reset-gpios, pinctrl-0, and pinctrl-names to gl3590_3_0 so both peer
-nodes describe the shared hub reset resources (matching the example in
-genesys,gl850g.yaml). This also keeps the board working on kernels
-where usb_of_get_device_node() does not yet resolve raw root-hub port
-numbers and onboard_dev_create_pdevs() scans unmapped ports 1..4 on the
-primary root hub (matching hub@1).
+Sashiko points out the supplies are swapped
 
-This issue was flagged during a review of USB OF raw-port fixes by an
-AI coding agent (Antigravity), and verified against the uPD720201
-Hardware User's Manual. The patch and commit message were drafted by
-the agent and reviewed by me. DTB build- and dt-validate-tested only;
-not tested on actual hardware.
-
-Fixes: cde64269eeb8 ("arm64: dts: qcom: qcs6490-rb3gen2: Enable uPD720201 and GL3590")
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Chen-Yu Tsai <wenst@chromium.org>
----
-USB OF raw-port fixes have not been posted yet. I'm still working
-through corner cases and possible affected platforms / devices.
-
-To test, boot the DTB and verify that both USB 2.0 and 3.0 hubs have
-the matching of_node associated with them: hub@5 (usb5e3,610) for the
-USB 2.0 hub and hub@1 (usb5e3,625) for the USB 3.0 hub. Onboard USB
-device power sequencing should still work as described above, so the
-hub should come up correctly. Note that on current kernels without the
-USB OF raw-port fix, onboard-usb-dev will probe from hub@1 (usb5e3,625)
-and log a harmless dummy-regulator message for vdd12 in addition to vdd.
----
- arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
-
-diff --git a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts b/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
-index 682bcbc0b466..ad7df957b28f 100644
---- a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
-+++ b/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
-@@ -925,22 +925,26 @@ usb-controller@0,0 {
- 				#size-cells = <0>;
- 
- 				/* Genesys Logic GL3590 USB Hub Controller */
--				gl3590_2_0: hub@1 {
--					compatible = "usb5e3,610";
-+				gl3590_3_0: hub@1 {
-+					compatible = "usb5e3,625";
- 					reg = <1>;
- 					reset-gpios = <&tlmm 162 GPIO_ACTIVE_HIGH>;
- 
- 					pinctrl-0 = <&usb_hub_reset_state>;
- 					pinctrl-names = "default";
- 
--					peer-hub = <&gl3590_3_0>;
-+					peer-hub = <&gl3590_2_0>;
- 				};
- 
--				gl3590_3_0: hub@2 {
--					compatible = "usb5e3,625";
--					reg = <2>;
-+				gl3590_2_0: hub@5 {
-+					compatible = "usb5e3,610";
-+					reg = <5>;
-+					reset-gpios = <&tlmm 162 GPIO_ACTIVE_HIGH>;
- 
--					peer-hub = <&gl3590_2_0>;
-+					pinctrl-0 = <&usb_hub_reset_state>;
-+					pinctrl-names = "default";
-+
-+					peer-hub = <&gl3590_3_0>;
- 				};
- 			};
- 		};
--- 
-2.56.1.839.g22a8290db9-goog
-
+Konrad
