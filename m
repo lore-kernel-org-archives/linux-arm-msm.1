@@ -1,110 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796019709;
-	b=nwgSn5kwBuyfruepnlDUzAFUUscY9rZmF6DtVTcoREGXz+yOM1uHXPk4A2/rbBpzvCmD
-	 muA/HaDkPUriPC+FvgHOscPAXRLJ5ed4Hri5ZN0qAYs/+AKwy0SreFBYIR2XtANPzfLZ9
-	 1NTUocrscWxWuetE9417ULqIUdbyGTUEuy9gjXVdYWHVqK0aZKiN2OhTkXDSgVSXYNHmH
-	 G0oFbNslckaBjF5ljbHm9jxsM0tleNCSiuEKOeT3vs60MiLnCAGSnjVIjucgKXiqn+EMa
-	 I0XgJPs8L3LXt967HLs8EUxaUzOLGmYpf9uhmJFXn2fcwaxkxbIrIjCkJq0hE9JXRaw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796019709;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=MQMIsA4jEDl02UdnoxbxF3N9ohLc6LCQfQNfZJhaXz8=;
-	b=0GHLqHrcYiAH6JsYwNJo7K9NuG5Rr/A7nNrY9YHbGGUs5UYhodKgZvmRpUhQ8J8GVMp8
-	 t1i4FHqKl7u4O3vqDopXPWpi6jwY1YNkr+FDBdEEqT223vVJMqCGvqS9rTJfTB/9b+/2M
-	 kwRtvlPwLcFVDe7XZm+HNWQ6w6D5YPgbis0LrkHkxS9AJJzYz9u+i5eFvoLxPgcZjl93e
-	 lnJRvvkowcLLxWAeaRiwIUy51YUGbkKlBMaOPugWL3FpzTzKiFXB/U943BKBCi30MgAMj
-	 x4O7SIyBuADYgn40eFGdBpEi+q1BGG89WtVIHQM+jpitI9U12sGScrV8NBjTic9+tWQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gUWRaH+Y;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="b/82YWvE";
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796019756;
+	b=q2o2pK98oPUiJcxlGGcJ6Mp9+qJ5JJz7ISzLB0IM59ea133HoXFg3b8xJAPdG0kbz6EV
+	 VZDFa1XvgIVNfOf1cfM5RLLGWvQoVr/j4xVSmQ6KFnPZTQDBnS2bskWGVh8TXKUar37zT
+	 LOjSPJaIkV3hbPLsJdFC3P3S9LCROynC49rMsFHmbDzpol8P0TziQ1ZAV+aXjSK8Aex85
+	 AHOt3X5s5YKgcJAa+SsYW0Z6XpLHkV8ub+S4xERlu9JvjCDkAzyTFZetXgZ4myHmod+9n
+	 swr2rL81Xu+OojrexeGQR1dQ2RvbAmxAvRnvU32e91NbLsX5aipiElNuVID8marBNuQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796019756;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=SyQUZFcmp6ItJgJGcZA216fwhhUjYewAR55wOk6tiik=;
+	b=rtwpAOSPioG0AuLs+KGSMU/ahLwEmRxrA5gNDwgWNd6hg2Fnl9oOhemhnFW7tFUUKDy4
+	 InJO4tQCf+t3pXWTsKKQH0sOZUFlVaudBlSIcyokHYuClFpN0jWLDVNDSAgkqY2Whw0Yj
+	 Capt0wW7LQ+HSfdbxDFS37cnY2yYXFjqBM1m8XHhqWmp3IXLx12b9ekHGFgEir9TTI0P3
+	 Uiua2lX+X4M6seHjFC2NEAlhq/4BnQvh9p0AaBaPfNOS2FUWoEctDH/GC2Dpl71F4krBd
+	 OClFv8VcX7GPq5kxoM/CLKCYeNX5BucRNb8XAqd3oHOfe2sdP9j8p3Unjqm83Lp4jlg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="INq6DCd/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A494606A325;
+	Mon, 30 Nov 2026 06:22:36 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INq6DCd/
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796019755;
+	b=pdCFsV7VbKiT6arSyDqkwOkwXAShw5oGx0VSk/v0mlcBH9jHxRPrZlBb9riD17SAU/Ib
+	 BKAbE1UxZ7Y4/y+eHHdfXxRJqd9PVXbE0nffatCG1Q7m3hEIbp8/NoCXviD2AjihfsuFC
+	 rqrbNHYr8KHy5LuhthDcl3SgrY6rbgX//KMNamH+FGKP4a/rugCX7W2pHCWSi/r2+Qr2m
+	 jW2a94lWCxmsP6q/9Rw7UZWaNfR9D3eHuHf0W/rpzpkmM9i5phmy/xqzv2+nH+ufEv9mG
+	 X1p6mj7unMZLbMVY93Z7gN4qF42W+dwHth/0fnPKEtajINJH+acjrxxdrlOxmiIxgWg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796019755;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=SyQUZFcmp6ItJgJGcZA216fwhhUjYewAR55wOk6tiik=;
+	b=juPQufaHqinBqWYx4+wg98BwhLwQOrPJoBa1KufzVDj+nWf03eWtWNkaQILscP3tSDNb
+	 4D5BxbAeKaeH0GectKvmjHFyX0GDJhlUbwib9YeQoW2bLKWb2Fk9Cga/LqIsH/vcp2TIh
+	 +QrEd7EvfJHvm+fgkK14hh2/W2d46LDqldQdH1SmiuQLtPfY45pRMG364tuH96Hfo+vCF
+	 xwLwln9gZy3u9wOy6TzmSZMjwzB4qOvueYqlI42xbtAMDZ2oVJfzpIrNOHS1KYttUjN0e
+	 UVb8Yvdr2n3OH2vO8J+3FC23thWoQ1Xw/t7ANV1Vg14LIH3Gu45vwhnynFTn5QKsDuA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A115606A320
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 06:21:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A115606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gUWRaH+Y;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=b/82YWvE
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5GcVd008370
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 06:21:48 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	MQMIsA4jEDl02UdnoxbxF3N9ohLc6LCQfQNfZJhaXz8=; b=gUWRaH+Y0QSCvQwh
-	NZMk7Yl1ExQx9yFE1FNmz5bhcsM8haZ53+dOUopmaZ63yP5xMgHp5fS2B3PBc8/k
-	c8v/Yy521xuKozeQWa4iaRsltPplbjmHSsmdGxqnX97WBFdE4dLjFLRjgB9oMPw+
-	LOOS4eSdODuGr8uyFJLCTQZeJq0qwS0Fz/SXLy5srK5lJPxA11/nKiObJ7l56NVi
-	yqMhpnGTHVwfoZ82YVGX0fTdhuwZFJkxi2WO/EBACTfuVHR10faXUNUrx6SfeiHc
-	b3KxOplqmNsqWfD7w7Jev8rhBI2rlAEN4BML497xWqgylzzJvmDcWrv2ZrNUNFHe
-	rui6oA==
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7r4jct4c-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 06:21:48 +0000 (GMT)
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38531c1a566so8877821eec.1
-        for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 22:21:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796019708; x=1796624508; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MQMIsA4jEDl02UdnoxbxF3N9ohLc6LCQfQNfZJhaXz8=;
-        b=b/82YWvEQUVWqNXm52Sg5ZTA1+T3mXj0LReQxiPljAO9hXlb474LH1l5+s2rGi8mYt
-         DRnfwZSsnncQjWfHBSlPeArEPis5jmYOMVyqG/WQBil7fOb38/ynSzBf1pZbjB4BInrS
-         A9TxTPKhBO+Lagm7VWkPv2AuUH3dZHCaqhI7YhKFcvBsegqZksQo3lYgTJPzqJdMLo7d
-         SBiRMWP+2Qb24g2MC7wORfT+OWucnhLLwCZ8KfdonU4JCp3OYhbDUUelnXaDYE8VZPnP
-         MCWzAFwMey6VWbCh0UZUqTtcKYsHGCfrdwLpb5C+DhtQMlll4q6MSxqfvzfwc+X4IhEJ
-         toxw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796019708; x=1796624508;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MQMIsA4jEDl02UdnoxbxF3N9ohLc6LCQfQNfZJhaXz8=;
-        b=bqrFkyYf4AQr7vZeD7kHUV0BlQ7SobXlv94Kailea16JSKYGoAahF6DzioW2loKyDf
-         92Rq9FbZ/0MAu9ApIDWb46r6hpNWz8dXDENA+6v/M4Q7rYp6H2nMmnfHe4MA+6SKa4Rk
-         kGswSDMt4l7JyRA83hFMgZcDcz1LwWmZYGS1bcgNRGuW/kvAYhjiz1UYOHtXoQtB8v2G
-         zO60twNFHC15UGFUsnojuE7Fdj0OSsr37JE2y59sAwkXC4hjOwzrWXejFDvrNVgyLO96
-         blBhumLBvvjRQaeNql29mf3/tIZzFKZbnwQyv7VRoPEN3kDOBHmBDbBHs6OoCe6eZzQJ
-         Vlxw==
-X-Gm-Message-State: APuU4Z+uKaA/aJQsUbI+cALu4Kp1OeMlBbyEV6oGnnxBVOv01gFp5bMv
-	iGGmBAI7s7OCORSIFIRZ3FfvcYhABhJWz3nx9h3yNiYszUOUxddK4yHUkaexOXR5nDEVzNjb8h2
-	h0Im0q8KX5GMm6d2CjgPHDepe2xbLtMusdndL9t+sLGmiOe8/7RRFxvhReb8kzzLDYMH2
-X-Gm-Gg: AZFdTZfnjzW3JYH7VCetsL/+6o6YzR2dWuxQAqItyreIrEwqwK6aMmtb2z+KfzCzRiB
-	+L2P2leZHnBpuNFwvhK2/FvMOffn0wHX5Xmmet80X7Uw92WovVqjirGG1l/RtkBGE0DS9MLYIlk
-	SCJKGt+rT4XK/0aNUwA13KfVF4KztyQyLJf8R/+FeYYLSc75/tU2KI1FE6/pDM1/IEC5cvTGfJG
-	dgdfrMiIGs9dkwaHs/zsoFeuQDaHMpcfbV9EwBggAJQuN1OHYfKia0KKCDhRnA+9F20LmfL33fJ
-	e+PXiXanHztTmiDduvV/a8Rjgym4VpwYq7Szjgk74f+SYaRcGKCqnbRbwY3QodKep8MVJdFzeRU
-	rsIOqN7Pz2jYVgfB+OrkTweEBktZB7KcwUwYSxsEm7PJTGVj8jNuxsx+9uwGoAeGiuFvkPewENy
-	2tbtA=
-X-Received: by 2002:a05:693c:880b:20b0:386:b025:1e1e with SMTP id 5a478bee46e88-386b02522d2mr23834253eec.16.1796019707500;
-        Sun, 29 Nov 2026 22:21:47 -0800 (PST)
-X-Received: by 2002:a05:693c:880b:20b0:386:b025:1e1e with SMTP id 5a478bee46e88-386b02522d2mr23834233eec.16.1796019707019;
-        Sun, 29 Nov 2026 22:21:47 -0800 (PST)
-Received: from [10.217.198.242] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386aa203267sm61226059eec.0.2026.11.29.22.21.43
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 22:21:46 -0800 (PST)
-Message-ID: <329ba191-eb00-4eb2-89bc-2597fbe5a4d5@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 11:51:41 +0530
+	by smtp.kernel.org (Postfix) with ESMTPS id 29C8A1F0089B;
+	Mon, 30 Nov 2026 06:22:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796019755;
+	bh=SyQUZFcmp6ItJgJGcZA216fwhhUjYewAR55wOk6tiik=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=INq6DCd/KCTbsoP5sJqnaC5u2UCitVslKcUkZBKLUOUeNY78Cmk8MCNeI1W7WFmnp
+	 3k8cOI70d5Na864DqVd+m6V9R+GiutzpTAbtsSV4+hdfBD6ICcv5BXeehrYd4Ot3qJ
+	 e3WyJ7xkc5LiXBPA6aODrK6To6BeCGuALNb8i7cy0vBZyoOrswCc2bPPwi1F+d0GNs
+	 wSpfOgbXn8lX3Ch/V1i1rW1TVArvHdRISF3Db7KYWaCQd5CSeB+lcYuF+OUznvnW1N
+	 d6Blke78uDmHwQA/OxxnRr/mup/Vt0k7cL+JwuqFAvQFgnBN+EVmAWA+b9y/qXQZBN
+	 RjNURoR22IPIw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id AE7F44E6E6;
+	Mon, 30 Nov 2026 06:22:24 +0000 (UTC)
+From: Alexandre Rapaille via B4 Relay <devnull+arapaille.atlr-engineering.com@kernel.org>
+Date: Mon, 30 Nov 2026 07:22:26 +0100
+Subject: [PATCH v3 3/3] wifi: wcn36xx: Stop waiting on a dead firmware
+ during remove
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -114,66 +83,104 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] soc: qcom: smd-rpm: Avoid out-of-bounds write on empty
- error message
-To: Sneh Mankad <sneh.mankad@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Andy Gross <agross@codeaurora.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261118-smd_rpm_oob_fix-v1-1-e233c4262caf@oss.qualcomm.com>
-Content-Language: en-US
-From: Maulik Shah <maulik.shah@oss.qualcomm.com>
-In-Reply-To: <20261118-smd_rpm_oob_fix-v1-1-e233c4262caf@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261130-wcnss-series-v1-v3-3-d8fb64bd551c@atlr-engineering.com>
+References: <20261130-wcnss-series-v1-v3-0-d8fb64bd551c@atlr-engineering.com>
+In-Reply-To: <20261130-wcnss-series-v1-v3-0-d8fb64bd551c@atlr-engineering.com>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Luca Weiss <luca@lucaweiss.eu>, Eugene Krasnikov <k.eugene.e@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, wcn36xx@lists.infradead.org, 
+ linux-wireless@vger.kernel.org, 
+ Alexandre Rapaille <arapaille@atlr-engineering.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796019743; l=2681;
+ i=arapaille@atlr-engineering.com; s=20261118; h=from:subject:message-id;
+ bh=WUJsI+zqT5bCHDJhd/NBg3IuCHXzOiPUeK2WuAoCJ30=;
+ b=slL6+V0hnSKzxrfSi77oANXwBlRy+pOkXq2DoLndFuinGYTvfZBnfFrOj8816PT2HBq/2eWFZ
+ AdEBw5Vhcd2BmkhzoJ/3IYQD88vbmB6TN0nj3/wVjM95Y5If3XhWuLZ
+X-Developer-Key: i=arapaille@atlr-engineering.com; a=ed25519;
+ pk=xskH/sIiNU/aZCeGeBB1TK/AuiG3MXlX0m2wMlbMl08=
+X-Endpoint-Received: by B4 Relay for
+ arapaille@atlr-engineering.com/20261118 with auth_id=1560
+X-Original-From: Alexandre Rapaille <arapaille@atlr-engineering.com>
+Reply-To: arapaille@atlr-engineering.com
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: PS-Oh7BBusle5jFGW2_L5nz44OkvmD19
-X-Proofpoint-GUID: PS-Oh7BBusle5jFGW2_L5nz44OkvmD19
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAyNSBTYWx0ZWRfX1AdovojXiizp
- /9t7W4iSbFnQNd0JOlDsFcd9IwvQBaOGE8S3O3drIZYjKAIJjwXZCb7foBgIPA+uQrzblG0FgW/
- XM6Ka/3+zhGgbeWhrtCw44LEL5RSPc9FYD1eVYAq8LT/bqDT6Euz9IOLFo3Us7dwiFBEZLA9QBn
- i8tUcCTlz2W2Afb5H9v1JmyXVT2yOz1qXARxLEjQ8t+dYaZLMtDhBj2aplOD2u5m0sRHA4Vu5jK
- kQ6x8VUZgse4u187tvZgBfrnEXWl7Q+Bp7NsjMtewkWhqSLEE8ET8YpbjKSbzU7VqTbQ5sc9emc
- 7Urj1IeW0RIxuMX14u6xuGB+W0bUJ+oDYpyKMoNxECUrU1nkppuYuDzt3c68dRqL1YGL13myxvy
- WcAcMxL6m6cdhDML9OM/5ESkEMZnpFgQ6EMKX2xQeb9SKmTbBvHoPl3UZjgqodKoXRqBe15ogS5
- A4gHaUXL+i1ac28l6ng==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAyNSBTYWx0ZWRfXyFJuDY6vuS7f
- 2AetKEJ3rSYGOvg8IFR8Zv9PcnczTG8ObwAGbiF17cxZDp1NKABUVGGcyCIhN3NbwhYvsJr+Krs
- C7yaoVt6T1UxooNke+knixqXeLXX0qI=
-X-Authority-Analysis: v=2.4 cv=Mdr5KJ/f c=1 sm=1 tr=0 ts=6b0d15fc cx=c_pps
- a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=EUspDBNiAAAA:8 a=qZvRZ_UZ7Q259eoSVJIA:9 a=QEXdDO2ut3YA:10
- a=bBxd6f-gb0O0v-kibOvt:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 adultscore=0 malwarescore=0 clxscore=1015
- priorityscore=1501 lowpriorityscore=0 spamscore=0 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300025
 
+From: Alexandre Rapaille <arapaille@atlr-engineering.com>
 
+After a WCNSS crash, remove sends ~16 HAL commands nobody can answer,
+each waiting HAL_MSG_TIMEOUT: recovery took 160 s on msm8974. Once one
+times out during remove, fail the rest at once; recovery now takes
+~20 s. Testing removing alone would also skip the teardown on a normal
+unbind with live firmware.
 
-On 18-11-2026 18:19, Sneh Mankad wrote:
-> For an error response the RPM driver copies the error string from IO
-> memory into a fixed size stack buffer and NUL terminates it at
-> msgbuf[len - 1].
->
-> The copy length is derived from the message length advertised by the
-> RPM firmware, so a message that carries no payload leaves len at zero
-> and the NUL termination writes one byte before the buffer.
->
-> Treat such a message as an error without inspecting its payload.
->
-> Fixes: 936f14cf4e67 ("soc: qcom: Driver for the Qualcomm RPM over SMD")
-> Signed-off-by: Sneh Mankad <sneh.mankad@oss.qualcomm.com>
+Signed-off-by: Alexandre Rapaille <arapaille@atlr-engineering.com>
+---
+ drivers/net/wireless/ath/wcn36xx/main.c    | 1 +
+ drivers/net/wireless/ath/wcn36xx/smd.c     | 8 ++++++++
+ drivers/net/wireless/ath/wcn36xx/wcn36xx.h | 4 ++++
+ 3 files changed, 13 insertions(+)
 
-Reviewed-by: Maulik Shah <maulik.shah@oss.qualcomm.com>
+diff --git a/drivers/net/wireless/ath/wcn36xx/main.c b/drivers/net/wireless/ath/wcn36xx/main.c
+index ad8a4bd910d2..77a102910855 100644
+--- a/drivers/net/wireless/ath/wcn36xx/main.c
++++ b/drivers/net/wireless/ath/wcn36xx/main.c
+@@ -1651,6 +1651,7 @@ static void wcn36xx_remove(struct platform_device *pdev)
+ 
+ 	release_firmware(wcn->nv);
+ 
++	WRITE_ONCE(wcn->removing, true);
+ 	ieee80211_unregister_hw(hw);
+ 
+ 	qcom_smem_state_put(wcn->tx_enable_state);
+diff --git a/drivers/net/wireless/ath/wcn36xx/smd.c b/drivers/net/wireless/ath/wcn36xx/smd.c
+index c0b477345832..d07ea967ac48 100644
+--- a/drivers/net/wireless/ath/wcn36xx/smd.c
++++ b/drivers/net/wireless/ath/wcn36xx/smd.c
+@@ -427,6 +427,12 @@ static int wcn36xx_smd_send_and_wait(struct wcn36xx *wcn, size_t len)
+ 		(struct wcn36xx_hal_msg_header *)wcn->hal_buf;
+ 	u16 req_type = hdr->msg_type;
+ 
++	/* After a WCNSS crash every teardown command would wait the full
++	 * timeout; one is enough to know nobody will answer.
++	 */
++	if (wcn->fw_dead)
++		return -ETIME;
++
+ 	wcn36xx_dbg_dump(WCN36XX_DBG_SMD_DUMP, "HAL >>> ", wcn->hal_buf, len);
+ 
+ 	init_completion(&wcn->hal_rsp_compl);
+@@ -440,6 +446,8 @@ static int wcn36xx_smd_send_and_wait(struct wcn36xx *wcn, size_t len)
+ 		msecs_to_jiffies(HAL_MSG_TIMEOUT)) <= 0) {
+ 		wcn36xx_err("Timeout! No SMD response to req %d in %dms\n",
+ 			    req_type, HAL_MSG_TIMEOUT);
++		if (READ_ONCE(wcn->removing))
++			wcn->fw_dead = true;
+ 		ret = -ETIME;
+ 		goto out;
+ 	}
+diff --git a/drivers/net/wireless/ath/wcn36xx/wcn36xx.h b/drivers/net/wireless/ath/wcn36xx/wcn36xx.h
+index 8c43f67bd780..9e5f3918ca2e 100644
+--- a/drivers/net/wireless/ath/wcn36xx/wcn36xx.h
++++ b/drivers/net/wireless/ath/wcn36xx/wcn36xx.h
+@@ -276,6 +276,10 @@ struct wcn36xx {
+ 	spinlock_t	dxe_lock;
+ 	bool                    queues_stopped;
+ 
++	/* Set in remove; a HAL timeout then means the firmware is gone. */
++	bool			removing;
++	bool			fw_dead;
++
+ 	/* Memory pools */
+ 	struct wcn36xx_dxe_mem_pool mgmt_mem_pool;
+ 	struct wcn36xx_dxe_mem_pool data_mem_pool;
 
-Thanks,
-Maulik
+-- 
+2.43.0
+
 
