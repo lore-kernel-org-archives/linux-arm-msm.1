@@ -1,124 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796021869;
-	b=SWxWZR+U4Z0TleVA6OswIlQtQAgHVds9Wt3zhMd5deoUdKQJj83YTbNg32LuAVS+fwyy
-	 rbn49i8efCDZ05QCZXnEi3rj4vNWpjb9/7UJ+EyUjHk/7u1fFs+ZhAPKLbuFT1Q7ZgbiZ
-	 krbj7n1jcyqpZKHx9cCjW7o7QqQl47H92nQYENI3G4A9WKMsY/MGXOn29QYOs5xflmabT
-	 U3OHh0zvkbbkim1Cy26xet6tBWO+bDgpxTt3UfnUVskiGCHthbHgZlicFekiAYjczv/o0
-	 0b0ZENKKyR3ssiXPPXCKZ1mHEdcSBUTWoAm02km/MAQdpehtELT3ea93PMA3/rF88AA==
+	t=1796021934;
+	b=z/ljPieeN/uhqS/Wj/D07neEiKeVyasXTMPQSGd4MDule/5WgqrEa1hOZF2m40ESWyYT
+	 mSCATjMOcyE8tfz8wtsBDcKyjWIhFygHwQBIA/hfvEH4wmTAGRX0NT13uNcXZb4PF3A0D
+	 tJigDs7Wq+MDcPiBoc+lbMRiQTNhZaXVmOy96xNEAxCIS5irR6+052srC5hR4zukKwz2p
+	 2dizlyxvgDRV4rsifJ8UPXZiNddJXY6GgGClbmPQL0ZBO4g+qiSiCWA/NEo5uqndnwIAb
+	 tuwdJwjz/iuU73vZD0z3p1B7/svT4Npab8OuqWUl/2/733CbGIvGYNdCkmHBFJT7l/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796021869;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796021934;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=K89sP3ueSsfLiHvFgCFA04yV2GAjKf0RXvbMMZRhZe0=;
-	b=GRkhWTiRfPrjoPc4Ss7MT+8ftxc64lwke6g+K3jaRD25pXP3YiwpWvqZAvFhjtbaoxzM
-	 O6/Mhj8B5wf1iraIhA5Zx1wQ3MbujcFzz4Q99tgizDD4B3MTP3DF0gXaDKIOMVyChOvNj
-	 JY7UeSNZCJxCzr+ve+ZzQZtN7te3kbA73jWAmrfRQxMKVvz+v7wEql9HlU5hOzkpOvLVN
-	 0XYfsYuQyi7xiiXHXZdMkqRC1cC1k7pm8+nTDOQNbWbCDlEqz26UJoiYwuqtIZbBYEzmi
-	 k+9u129aVnK9Th4VBGcEEPow7CLpMvGx1Ih7bULOEilbc/mcXXONl/qhTlhOqccjjsQ==
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=J5ZwZJmrDrNmI2izzsOHZgtX4ngAxHurxFf1VexVoMA=;
+	b=o+3vprrf/AcUTWHVmHIUK/IzrUVH+2gS/JjFp8NDhU/mrkKJwLeoUCFzrKD0PofAyCkY
+	 sbWy1Jx5Wtbk9oO5z6DEXr+VyYdJ+HLS3VBBWqBt5r2KcWWe1g7cr4rC+DVkPtMsdj3pg
+	 C7lkeeX4oHIIRT+o6yFh/mBiBqgtptFam0xkwxjZm1r54H1dOwDKNjvcJcOffQ19HgNBl
+	 opVQafV/ApQeMFs+Ceh7+XyRxRAecdf/dHCZ82XOZOnPXUkcay8YkOoi4YCuXzTUaVmqu
+	 /4Ix+HPYupUX/PXer4wJrBCPxW5YHK7VX/PMVUxL/VCTnXlOPcFqTDc7nDfl3sdNeYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JhJCi2GQ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iELZjFiz;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Vm7lVCVt;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=deUq1FDl;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E760606A320
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 06:57:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E760606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51538606A325
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 06:58:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51538606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JhJCi2GQ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iELZjFiz
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5Ghx6787188
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 06:57:48 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Vm7lVCVt;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=deUq1FDl
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5HJDq3367587
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 06:58:52 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	K89sP3ueSsfLiHvFgCFA04yV2GAjKf0RXvbMMZRhZe0=; b=JhJCi2GQ/Jx3giDP
-	BXMbM2/WDigdzR3r9zBSDdQcMm2FzJVzw4JeDUQI1ZKQ5UzhRf2lJLt3Dyt+/X6p
-	UukkO+d9FW4fJhjlJbJIzIXSwairGqy1+kjCUnN8dSJk/6iYvY33t9wW8VDrqzw7
-	nmoxWYDZAwKd965LnIeR5TLVkkBHlTCNSmjy6YYGK4T3dcQyjM/Ydap8kpROmOXW
-	nMC93N3Fc0bjdWeDVayOUmdQxfkNhDqG5HyC/4vmHfXG2Esjz34mHt3riyn2whn+
-	xtxdCnCffntU9+oJEPxyosvD503jUGELLeF1Snm/KoWw+uU194TF3njOGkOkVZZp
-	iaiiPA==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7r89cvvq-1
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=J5ZwZJmrDrNmI2izzsOHZg
+	tX4ngAxHurxFf1VexVoMA=; b=Vm7lVCVt4vv4iJwkedqRJCTRrkSgkviPP5O2Mz
+	dPj0SGywPpTsL5SbM1Lk7gwIkVC7bMoiaUSTHclqW4eRjn5CFgwm+gItDtN2GICA
+	mubbA0bmI9d/Roq2btQu4CconaI4N7tVltRcufY6WwdZoY6hkY2NQZ3XGt+EKdGd
+	BQCc87647WDmCffjoyK3wdFzi0O0HqPnBynDbWOfsmAeaxTEk0c4MuE29TFVESu7
+	0ZesrfcqCfvbRVgqdtBUjtrzlKSgZTsSQN8ueDc6V+EK44GsNZ+vB0FDvaL0QkgN
+	8k5jbkYwY9g0NC49YaUkH7Li3dvw0bMpGcsK973n4sCmUziQ==
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j8skyhga4-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 06:57:48 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b505a2bb1cso3492653a91.2
-        for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 22:57:48 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 06:58:51 +0000 (GMT)
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4dab94dc3e7so19908171b6e.0
+        for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 22:58:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796021868; x=1796626668; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=K89sP3ueSsfLiHvFgCFA04yV2GAjKf0RXvbMMZRhZe0=;
-        b=iELZjFiz1UgwFp9elqKzLPh3wK2++32ZsNhdssZ4fnV9hzYZ3kXj7vDJfJmZWpGUf4
-         V5uCaubSuEx5beBluXfWwYf16+m3zlMTGMRkqkXZqk5q0MecNRyMf7GQJzNa/tnjNCYM
-         6YmDYb48iITeZyYe+7qnlEuNUZuGS2iWuRJWDpAbv2KH1QKy0EZE6Se2zb0vkNInh4cj
-         wxSYBhoqOi5KTSZw1dR8Zuxv3edcMBluMAM7kD2r+p4Q84gErAV6kGUgZ3N/vvAPtqJG
-         +Dow5pnkLrpwtjUzTinSdaQ6mzxS4AxmLLbpbapZdrQnn0hN7PViTujQUXDbxDJmjOcX
-         UR/A==
+        d=oss.qualcomm.com; s=google; t=1796021931; x=1796626731; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=J5ZwZJmrDrNmI2izzsOHZgtX4ngAxHurxFf1VexVoMA=;
+        b=deUq1FDlBg9vzEyahUN/P33fKyzSVou1GG3c1tay0a/qVgKqauQ45Ho3wxCbjF3m+N
+         4VgGA8o77BnjGXELsUs8cq0zhQNv6VYEpcxxlRGYZZjtTmkvGvchMxWUoOgaslJlMRoK
+         g8IGi47rGuftA3boXY8cLLU4GFPyx8NJ0bs8tMlhAoYnahOgqNQyo4b53uNjaQ8lNFAH
+         FEvOwvpXKQ3qw4DhuYr2IKT9sop/Cp95AnChRSr3qlMovaRzzSGLVP+IAbvru9i1EmVp
+         am2x1Tp+zVCAZub3oTYHhNFv1F7EuR0V8vYQxD2dl4q0O+svROHRuM46R4RtOY2CTQUu
+         nR3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796021868; x=1796626668;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=K89sP3ueSsfLiHvFgCFA04yV2GAjKf0RXvbMMZRhZe0=;
-        b=w19g0eG67eBSfIjZxEUjSvpk6EAVODurfxTNG4PpCoHsU74WX3HCXfBb4B/wmLH/7A
-         1yb1f3YOk6w9xVxm0vSNCSAu0JE86Rv3V5FbA/LvXVk0hLowJBqvKNVbVNh0R2DSTQWf
-         j6JtmBohpSmJ13MfpSFRHCDUxvVYatVgd2OjBiatJahmVW2ykyB8VdpMflwOWHPoamLd
-         sb+nalrFPI930Fr//ibzfUf/8nMbHg5cixfy/wUYcztJXAPvTJ6vKVp0EVOBjOXEF//Q
-         LUNcbT00bdFAuQt1IlgA6t3x1lVaaPlku+WKxe1gU9nlbnzr5brnhCzoIErKmj53xlyf
-         SDLQ==
-X-Gm-Message-State: APuU4Z9OUhlVyjf3kXZTPbWTN1RZAJSpg39H7PysxCiI8j0FJUTr0WRH
-	EXrEcw+OWsJTNl/IfbwyWo6YX4hefEtW0rLMtWZsvYR9wlZEtIcakl82rfIR2XkIiEkhCA1RaMX
-	F/7CAZPvPGuhCskyXDe5zK7EDt6ccO6MfiMp4evbVesMgNbpLvaeGCiRqSQdxHQNdeZJZ
-X-Gm-Gg: AZFdTZer0nLJ2q0gFKJEiQwJq63EmM7AQhkItokO81XBUe2IOFRobtekYWCDwyTyRXI
-	NquDMuLwu8pezSrdIfrTjTCMwkC497DI/IjhVVy4Ht2uENJ5biwSvrw2WdPaluDpcwbbrF9N2cW
-	gJ06TmJKKxO5tONqiEehuqViE0IiNtcYtgxsVqxXUmn4w2ZBQfHN1vHjuEqDNK9WChkgjKVhYRC
-	ZFGttsHSJfV3NE76G90hGotNeisvdWLFvxopSWCvduGArSou9bf39Ft2zwhc5VNq69kIIyDjADI
-	JpRd/ay8TiTtxa4YbAUKXrnc6MAghj/8KkXbyzGv/wFDAN9+9HtRKN9DFSykDoSDsgNZSJ4bgC0
-	S2a895jVFE9MEqKlWMDOOsiWJh+UAzMRlA57ZnONj3t5NxiPwX5fq/MFU3GdLMfOgMtoot1I3JT
-	FP5Cqadk/Nzd5uLHfs3GdYylsM
-X-Received: by 2002:a17:90b:534b:b0:3b5:32db:12b with SMTP id 98e67ed59e1d1-3b532db04c4mr10967073a91.22.1796021867660;
-        Sun, 29 Nov 2026 22:57:47 -0800 (PST)
-X-Received: by 2002:a17:90b:534b:b0:3b5:32db:12b with SMTP id 98e67ed59e1d1-3b532db04c4mr10967047a91.22.1796021867165;
-        Sun, 29 Nov 2026 22:57:47 -0800 (PST)
-Received: from YUANJIEY2.qualcomm.com (i-global254.qualcomm.com. [199.106.103.254])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5639e13f7sm8537270a91.12.2026.11.29.22.57.40
+        d=1e100.net; s=20260707; t=1796021931; x=1796626731;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=J5ZwZJmrDrNmI2izzsOHZgtX4ngAxHurxFf1VexVoMA=;
+        b=wPCkCd9vURlk9u6YFIUaE/N6hw/vRevC7n8V1iga6TExK6ypERVdGeaCprGBSJ/TUT
+         iAPRvRnw+GqEpZPb/Y1/33oP4b6uTusjLOF/VwuaFORHLeGbp2eaShtnWRq5Jz6PtTiS
+         A8hdv9v6K14R3U4u1r+Y3jEByGAOZJvL3CKU1uDKEA7bmFKy/qJwr4o459VVON04aWTs
+         qM5SrggUbXzv56nwniBqlbk+XOkuXfWH4hc2gPG1FBCaHkM68K2da572LYXT7bKR4Qyv
+         LIucWpFflBWEhfkfF34mmLAnH27WPckeSAr7RyMRkRqiTenB3gOUDveaLDQkx3cuwdJs
+         3+Bg==
+X-Forwarded-Encrypted: i=1; AL+hErFRYqTTfDUvoraeRTRuddIvvrRHX9/g2bBmmOlo8lQO1ev6/nyK3pUrP9ifXQO+miR7xi6Zfg1Lm17xllGB@vger.kernel.org
+X-Gm-Message-State: APuU4Z9JdFs3MHvJwgePYRfM09tpvrqbwQqv0LIBrXVa6Xega9sy6UW7
+	Tql9wdIDURX2GrAmx99IEs6YDWEmK8QVLV71Vw1TSqr2PqhXBjFzasXXs8abH+1JuGzsr5d3hRT
+	AlQVTXKJ9kQXHwgTF8HHTMZU4LeYnsqA9VfsQ7/WRVbcjE1z/SdzYSg7lNRH0sgdfD1i5
+X-Gm-Gg: AZFdTZckZjtwas14jyB1Yov1IFsJs5csMJqoEWPgn259NVQks7FDuYjYYZhRQGcSbIi
+	xexpuLvG9U/GFyGw6igqCjz8ngbNaVEMZiIuedb6T7X8osBEJAlppEDQxzCjPFghFtc/U5GINwA
+	kMMifcmnj+noSshlKHyexnxZy09dGhG+93mOFjafsa7y5n+i2gKoilr/IlOpOOlQ0PtHWK9aY6i
+	7q+qwFjsE9bBtsyDHUv7CdgntWscVAUrm5qO7K/p2jNsmR2Dms6j/QjZzN6nuJlX1k2F9oh8m3B
+	oYvM2sN1lMkyvA0Gj7i037tdsXopIswqlCNvP/2v36YFGetAa9GOoGRwgD5CwlBAAldW5VJ52u/
+	sYxAVV2VP+ZKhPmm/mPak1sZBPGgqrxnuUuS/NBZVwIOezMpAB5ndGlMteO+rKjDHq+ImMcFrhO
+	zKtzKpqkzLrCJyOjrVgRQuJh2r1Wn+7TzsAqN2GA==
+X-Received: by 2002:a05:6870:d14d:b0:4c5:9caa:8286 with SMTP id 586e51a60fabf-4c59cc96ad4mr21002124fac.48.1796021930995;
+        Sun, 29 Nov 2026 22:58:50 -0800 (PST)
+X-Received: by 2002:a05:6870:d14d:b0:4c5:9caa:8286 with SMTP id 586e51a60fabf-4c59cc96ad4mr21002107fac.48.1796021930426;
+        Sun, 29 Nov 2026 22:58:50 -0800 (PST)
+Received: from hu-ggarmidi-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc5edc52aasm30184853fac.4.2026.11.29.22.58.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 22:57:46 -0800 (PST)
-From: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
-To: robin.clark@oss.qualcomm.com, lumag@kernel.org, abhinav.kumar@linux.dev,
-        jesszhan0024@gmail.com, sean@poorly.run, marijn.suijten@somainline.org,
-        airlied@gmail.com, simona@ffwll.ch, quic_kalyant@quicinc.com,
-        quic_vpolimer@quicinc.com, quic_khsieh@quicinc.com,
-        jordan@cosmicpenguin.net, konradybcio@kernel.org,
-        akhilpo@oss.qualcomm.com, antomani103@gmail.com,
-        smasetty@codeaurora.org
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        freedreno@lists.freedesktop.org, yuanjie.yang@oss.qualcomm.com,
-        tingwei.zhang@oss.qualcomm.com, stable@vger.kernel.org
-Subject: [PATCH 9/9] drm/msm/a6xx: wake up a PDC left asleep by a previous GPU instance
-Date: Mon, 30 Nov 2026 14:55:12 +0800
-Message-ID: <20261130-dpu_unbind_rebind_display-v1-9-c335387de1bb@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130-dpu_unbind_rebind_display-v1-0-c335387de1bb@oss.qualcomm.com>
-References: <20261130-dpu_unbind_rebind_display-v1-0-c335387de1bb@oss.qualcomm.com>
+        Sun, 29 Nov 2026 22:58:49 -0800 (PST)
+From: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+Date: Sun, 29 Nov 2026 22:58:44 -0800
+Subject: [PATCH v4] arm64: dts: qcom: Add Microsoft Surface Laptop 8th
+ Edition
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -129,111 +116,1111 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: jFZC3JkrMcm58beWNa5kLICW6-rqLcgw
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAyNyBTYWx0ZWRfX3Iaojgr1haVr
- sQ6OZT/KbldHOd2k4gUoxUqWzSe1dfIdw/bA/pEXKLAvq5PraLzol0PoHC4pP/dqnzGPtkci4hs
- ZLmkiBQiPErRIQKkwlvEqen+69sCRz4=
-X-Authority-Analysis: v=2.4 cv=Eedd0/mC c=1 sm=1 tr=0 ts=6b0d1e6c cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261129-mahua-surface-laptop-v4-1-b6ceb31303fd@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAKQeDWsC/3XNQW6DMBAF0KtEXnei8dgxJavco+rCsYfiKsTEB
+ tQq4u4xZNEuwmakL/15/y4yp8BZHHd3kXgKOcRrCfptJ1xrr18MwZcsCMlgrRA6244W8pga6xg
+ uth9iD2jZeNKyJo2ivPaJm/Czsh+fz5zH8ze7YbGWRhvyENPvujvJpbdOSETzemKSgKDRNA41S
+ UP2FHPe30Z7cbHr9uWIZWmifxZVGxYVq/K+RmUleaINS/1Zkg4blgIJ79XhXDujvOZX1jzPD3F
+ O6bBpAQAA
+X-Change-ID: 20260930-mahua-surface-laptop-0ae6d2419240
+To: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
+        Pankaj Patil <pankaj.patil@oss.qualcomm.com>
+Cc: Rajendra Nayak <rajendra.nayak@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796021928; l=23636;
+ i=gopikrishna.garmidi@oss.qualcomm.com; s=20260102;
+ h=from:subject:message-id; bh=UcjY/0K2oRxsysyjjNwN1R8NvULL9TZ/jCqoF3GBpgo=;
+ b=uxsq0fcer7sAPRvOENIkyzYh8o9yp7IwM/3XDPNLMLR51M/+IEDDqQTcg1b1jujhZncLbBtnQ
+ ZWupsXDL2clBaFArWNAr+hjA9dKqx9NOEaRw/yMHYp7h1yciAiPLmN5
+X-Developer-Key: i=gopikrishna.garmidi@oss.qualcomm.com; a=ed25519;
+ pk=TkSjNEhrfsj90i3wkABTZtAjLNr2cfYsujaTvyOIDsE=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAyNyBTYWx0ZWRfX79raH3ihOA/+
+ pVqj7xhwflhoVHdyLSJLKqKwB+AJe6nWxuMUTxtVJNw6U9KR7RmOm4qawd5CskvPsf40oPeKjFH
+ 1daWKcblGpVZVCV4aeSw0hfyvfMUX1lSUO/zNHXdyo84HxmXqE7rn9nzbbS5CD0N89y+56VHMS7
+ z85TAC6/DUcPwrBDR5P9hTkQKvzv9JbnpbU6FEsIjKVb/pJTVqr8OEEPt1bBxGgbtYWLp2UXXOl
+ QOM1CHQuHRCi/0qzTnZuB2asuzEJEtGmVA5CqvAks7glT7FOX7gFzns6xSVZnWXpJ46LAgp+AYD
+ +Cx5GOeNrQUWyCixlnQtXYZyj1U93mSW+ycwapjzPBwX3nJjjnVSW1LNU6AwmDHRSCeb01GrZgP
+ ErCRLodS+F10SayL7/g/qtTYBCMAgKDIbYAfoyVnZNokutmJNHvZBXOkHRXrcLtF2D3xJbSVHbU
+ bR3i9QTB1xurdluF8XQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAyNyBTYWx0ZWRfX947v5CkJIxKu
+ lW5x87WqQe+eDY1/a+UUTI/Lj/p/4UxDIK5GqWgg2wmbneB6yxYdSLGgTJGNt6Y/yRtieIlYXYl
+ ZhHrPOWQlfRjwaRBEyuGwat3RfvgecY=
+X-Proofpoint-ORIG-GUID: u4QnxOIWtlz70QedoeLDhQzIg8CEm2sL
+X-Proofpoint-GUID: u4QnxOIWtlz70QedoeLDhQzIg8CEm2sL
+X-Authority-Analysis: v=2.4 cv=Ie4Symqa c=1 sm=1 tr=0 ts=6b0d1eac cx=c_pps
+ a=yymyAM/LQ7lj/HqAiIiKTw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
  a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=7ajh9Y5gSY5_ENwTJqsA:9 a=QEXdDO2ut3YA:10
- a=uKXjsCUrEbL0IQVhDsJ9:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAyNyBTYWx0ZWRfXwR+GR8z4o0Og
- GcCFelug0mXnWTnoH1zwSvnPePP6PM9gP7WMucWi+cE7ZkM5JRQbijnYIIdAhIL9vr7rRtQFsQ5
- Tb+2fpb/gojZylXOmcMGbnBnPxGoQKBd+50sf22bAakxdSWDFb7MdNBgMH5Zim9jLInpG8z4bb8
- IFpYA5t5qBXgPl3vY08pjofupCRIRuM87xKk0NW7Y6dqiRNtk1Hjb7ouO5EtASPuLYs6PzTwLr/
- rdLFY6s3LFsG/pPx1+/UIvn8+/nBse4RCXFU/ozp3fdBnAmw5inJ9X/QAvX7ZcPuetlZcS2fO6u
- 0MKCs9+tEsCL3t258gkI+Gm4pntccsBemLPkPOC79fr1Wk/sRpWlvnTfm8YuhtpVpS0qWlEOgPA
- 3ZGAJAv7XzC4j3+n1jtPrXTm99mou13KmyREpr0aKWQrNBGOimGbhnWTskP1Si3RkJaawMiZYD9
- UgVcnFyTCfLpCe8Ehpg==
-X-Proofpoint-GUID: jFZC3JkrMcm58beWNa5kLICW6-rqLcgw
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=NEAV23lmAAAA:8 a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=STCR17zVv_ag91YRBlcA:9
+ a=QEXdDO2ut3YA:10 a=efpaJB4zofY2dbm2aIRb:22 a=FO4_E8m0qiDe52t0p3_H:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 impostorscore=0 bulkscore=0 lowpriorityscore=0
- phishscore=0 clxscore=1015 spamscore=0 suspectscore=0 malwarescore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611300027
+ lowpriorityscore=0 priorityscore=1501 bulkscore=0 malwarescore=0 adultscore=0
+ suspectscore=0 clxscore=1015 impostorscore=0 phishscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300027
 
-Since commit f248d5d5159a ("drm/msm/a6xx: Fix PDC sleep sequence") the
-PDC is only woken up when GMU_STATUS_PDC_SLEEP is set, i.e. after this
-instance put it to sleep. The PDC lives outside the GPU and stays
-asleep across a GPU unbind/bind, while gmu->status of the new instance
-starts out clear. The wake sequence is then skipped, the GMU cannot
-reach RPMh and the first GPU open after a rebind fails:
+Add support for the Microsoft Surface Laptop 13.8" 8th Edition, which is
+built on the Mahua SoC. Most of the board follows the Qualcomm reference
+design. The keyboard, fan and platform profile sit behind the Surface
+Aggregator Module on uart22, same as on the Surface Laptop 7.
 
-  *ERROR* Message HFI_H2F_MSG_GX_BW_PERF_VOTE id 8 timed out waiting for
-  response
-  *ERROR* Timeout waiting for GMU OOB set GPU_SET: 0x0
-  *ERROR* gpu hw init failed: -110
+What works:
+- internal eDP panel (link capped at HBR, see below)
+- both USB-C ports, data and charging
+- USB multiport controller behind the two PTN3222 eUSB2 redrivers
+- Wi-Fi and Bluetooth (WCN7850)
+- speakers (2x WSA8845) and the two DMICs
+- NVMe
+- keyboard, fan and platform profile via SAM
+- touchpad and touchscreen (HID over I2C)
+- lid switch
+- GPU and GMU
 
-On the first GMU boot of an instance, set GMU_STATUS_PDC_SLEEP if the
-RSC status reports the PDC asleep, using the same bit a6xx_rpmh_stop()
-waits for, so that the wake sequence still only follows a sleep. Move
-the bit selection into a helper shared with a6xx_rpmh_stop().
+The eDP link is limited to HBR because HBR2 link training fails on the
+current eDP PHY driver. Once the pending PHY driver fixes land, a
+follow-up patch will lift the limit.
 
-Fixes: f248d5d5159a ("drm/msm/a6xx: Fix PDC sleep sequence")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
+Signed-off-by: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
 ---
- drivers/gpu/drm/msm/adreno/a6xx_gmu.c | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+The ACPI tables used to bring up the board are at [1]. The HWIDs for
+booting with stubble, which picks the DTB on ACPI-only machines, are
+at [2].
 
-diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-index e6b8985c473b..8618887fb8be 100644
---- a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-+++ b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-@@ -623,6 +623,14 @@ static int a6xx_gmu_notify_slumber(struct a6xx_gmu *gmu)
- 	return ret;
- }
- 
-+static u32 a6xx_rsc_sleep_mask(struct adreno_gpu *adreno_gpu)
-+{
-+	if (adreno_is_a840(adreno_gpu) || adreno_is_a850_family(adreno_gpu))
-+		return BIT(30);
-+
-+	return BIT(16);
-+}
-+
- static int a6xx_rpmh_start(struct a6xx_gmu *gmu)
- {
- 	int ret;
-@@ -657,16 +665,13 @@ static void a6xx_rpmh_stop(struct a6xx_gmu *gmu)
- {
- 	struct a6xx_gpu *a6xx_gpu = container_of(gmu, struct a6xx_gpu, gmu);
- 	struct adreno_gpu *adreno_gpu = &a6xx_gpu->base;
--	u32 bitmask = BIT(16);
-+	u32 bitmask = a6xx_rsc_sleep_mask(adreno_gpu);
- 	int ret;
- 	u32 val;
- 
- 	if (!test_and_clear_bit(GMU_STATUS_FW_START, &gmu->status))
- 		return;
- 
--	if (adreno_is_a840(adreno_gpu) || adreno_is_a850_family(adreno_gpu))
--		bitmask = BIT(30);
--
- 	gmu_write(gmu, REG_A6XX_GMU_RSCC_CONTROL_REQ, 1);
- 
- 	ret = gmu_poll_timeout_rscc(gmu, REG_A6XX_GPU_RSCC_RSC_STATUS0_DRV0,
-@@ -980,6 +985,13 @@ static int a6xx_gmu_fw_start(struct a6xx_gmu *gmu, unsigned int state)
- 	else if (!adreno_is_a8xx(adreno_gpu))
- 		gmu_write(gmu, REG_A6XX_GMU_GENERAL_7, 1);
- 
-+	if (!gmu->fw_loaded &&
-+	    (gmu_read_rscc(gmu, REG_A6XX_GPU_RSCC_RSC_STATUS0_DRV0) &
-+	     a6xx_rsc_sleep_mask(adreno_gpu))) {
-+		DRM_DEV_DEBUG_DRIVER(gmu->dev, "GPU RSC left asleep, waking it up\n");
-+		set_bit(GMU_STATUS_PDC_SLEEP, &gmu->status);
-+	}
-+
- 	ret = a6xx_rpmh_start(gmu);
- 	if (ret)
- 		return ret;
+[1] https://github.com/aarch64-laptops/build/pull/176
+[2] https://github.com/ubuntu/stubble/pull/97/commits
+---
+Changes in v4:
+- Drop the PMIC includes, the /delete-node/ block and the supply wiring
+  that glymur-cob.dtsi and mahua.dtsi already provide (Sashiko).
+- Reuse the CoB RPMh regulators and only override the rails that
+  differ on this board, keeping the ones CoB doesn't describe.
+- Link to v3: https://patch.msgid.link/20261125-mahua-surface-laptop-v3-1-875b9c63d4e2@oss.qualcomm.com
 
--- 
-2.43.0
+Changes in v3:
+- Rebase on next-20261124.
+- Enable the GPU and GMU, now that Mahua GPU support has landed.
+- Drop the dt-bindings and QSEECOM patches, both already applied.
+- Drop the stdout-path from the DTS, as it pointed the console at the EC
+  (Konrad).
+- Drop the linux,cma reserved-memory node, which is not needed here
+  (Konrad).
+- Drop the &i2c4 node. The INA4230 power monitors show up in the ACPI
+  tables, but they are not present in Linux.
+- Link to v2: https://patch.msgid.link/20261027-mahua-surface-laptop-v2-0-7dd903a12d22@oss.qualcomm.com
+
+Changes in v2:
+- Rebase on next-20261026.
+- Drop the SAM registry and panel-edp patches, both already applied.
+- Rename the board to microsoft,surface-laptop-8-13p8 and the DTS to
+  mahua-microsoft-surface-laptop-8-13p8.dts, as discussed on v1.
+- Drop dr_mode = "host" from both USB controllers (Konrad).
+- Link to v1: https://patch.msgid.link/20261006-mahua-surface-laptop-v1-0-406fc042162a@oss.qualcomm.com
+---
+ arch/arm64/boot/dts/qcom/Makefile                  |   1 +
+ .../qcom/mahua-microsoft-surface-laptop-8-13p8.dts | 965 +++++++++++++++++++++
+ 2 files changed, 966 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+index 19310879349d..b882511cbca5 100644
+--- a/arch/arm64/boot/dts/qcom/Makefile
++++ b/arch/arm64/boot/dts/qcom/Makefile
+@@ -81,6 +81,7 @@ dtb-$(CONFIG_ARCH_QCOM)	+= lemans-evk-ifp-mezzanine.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= lemans-sa8255p-ride.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= mahua-crd.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= mahua-lenovo-thinkpad-t14s-gen7-lcd.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= mahua-microsoft-surface-laptop-8-13p8.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= mahua-qcb.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= maili-mtp.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= milos-fairphone-fp6.dtb
+diff --git a/arch/arm64/boot/dts/qcom/mahua-microsoft-surface-laptop-8-13p8.dts b/arch/arm64/boot/dts/qcom/mahua-microsoft-surface-laptop-8-13p8.dts
+new file mode 100644
+index 000000000000..8bb96cc73eba
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/mahua-microsoft-surface-laptop-8-13p8.dts
+@@ -0,0 +1,965 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++/dts-v1/;
++
++#include "mahua.dtsi"
++
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/input/gpio-keys.h>
++#include <dt-bindings/input/input.h>
++#include <dt-bindings/interrupt-controller/irq.h>
++#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
++
++/ {
++	model = "Microsoft Surface Laptop 8th Edition (13.8 inch)";
++	compatible = "microsoft,surface-laptop-8-13p8", "qcom,mahua";
++
++	aliases {
++		i2c0 = &i2c0;
++		i2c5 = &i2c5;
++		i2c8 = &i2c8;
++		i2c10 = &i2c10;
++
++		serial0 = &uart22;
++		serial1 = &uart14;
++	};
++
++	clocks {
++		xo_board: xo-board {
++			compatible = "fixed-clock";
++			clock-frequency = <38400000>;
++			#clock-cells = <0>;
++		};
++
++		sleep_clk: sleep-clk {
++			compatible = "fixed-clock";
++			clock-frequency = <32000>;
++			#clock-cells = <0>;
++		};
++	};
++
++	gpio-keys {
++		compatible = "gpio-keys";
++
++		pinctrl-0 = <&hall_int_n_default>;
++		pinctrl-names = "default";
++
++		switch-lid {
++			label = "lid";
++			gpios = <&tlmm 2 GPIO_ACTIVE_LOW>;
++			linux,input-type = <EV_SW>;
++			linux,code = <SW_LID>;
++			wakeup-source;
++			wakeup-event-action = <EV_ACT_DEASSERTED>;
++		};
++	};
++
++	pmic-glink {
++		compatible = "qcom,glymur-pmic-glink",
++			     "qcom,pmic-glink";
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		connector@0 {
++			compatible = "usb-c-connector";
++			reg = <0>;
++			power-role = "dual";
++			data-role = "dual";
++
++			ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@0 {
++					reg = <0>;
++
++					pmic_glink_hs_in: endpoint {
++						remote-endpoint = <&usb_0_dwc3_hs>;
++					};
++				};
++
++				port@1 {
++					reg = <1>;
++
++					pmic_glink_ss_in: endpoint {
++						remote-endpoint = <&usb_0_qmpphy_out>;
++					};
++				};
++			};
++		};
++
++		connector@1 {
++			compatible = "usb-c-connector";
++			reg = <1>;
++			power-role = "dual";
++			data-role = "dual";
++
++			ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@0 {
++					reg = <0>;
++
++					pmic_glink_hs_in1: endpoint {
++						remote-endpoint = <&usb_1_dwc3_hs>;
++					};
++				};
++
++				port@1 {
++					reg = <1>;
++
++					pmic_glink_ss_in1: endpoint {
++						remote-endpoint = <&usb_1_qmpphy_out>;
++					};
++				};
++			};
++		};
++	};
++
++	vreg_edp_3p3: regulator-edp-3p3 {
++		compatible = "regulator-fixed";
++
++		regulator-name = "VREG_EDP_3P3";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++
++		gpio = <&tlmm 70 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
++
++		pinctrl-0 = <&edp_reg_en>;
++		pinctrl-names = "default";
++
++		regulator-boot-on;
++	};
++
++	vreg_nvme: regulator-nvme {
++		compatible = "regulator-fixed";
++
++		regulator-name = "VREG_NVME_3P3";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++
++		gpio = <&pmh0101_gpios 14 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
++
++		pinctrl-0 = <&nvme_reg_en>;
++		pinctrl-names = "default";
++
++		regulator-boot-on;
++	};
++
++	vreg_tpad: regulator-tpad {
++		compatible = "regulator-fixed";
++
++		regulator-name = "VREG_TPAD";
++
++		gpio = <&tlmm 102 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
++		startup-delay-us = <20000>;
++
++		pinctrl-0 = <&tpad_en>;
++		pinctrl-names = "default";
++	};
++
++	vreg_ts: regulator-ts {
++		compatible = "regulator-fixed";
++
++		regulator-name = "VREG_TS";
++
++		gpio = <&tlmm 38 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
++		startup-delay-us = <6000>;
++
++		pinctrl-0 = <&ts_pwr_en>;
++		pinctrl-names = "default";
++	};
++
++	vreg_wcn_0p95: regulator-wcn-0p95 {
++		compatible = "regulator-fixed";
++
++		regulator-name = "VREG_WCN_0P95";
++		regulator-min-microvolt = <950000>;
++		regulator-max-microvolt = <950000>;
++
++		vin-supply = <&vreg_wcn_3p3>;
++	};
++
++	vreg_wcn_3p3: regulator-wcn-3p3 {
++		compatible = "regulator-fixed";
++
++		regulator-name = "VREG_WCN_3P3";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++
++		gpio = <&tlmm 94 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
++
++		pinctrl-0 = <&wcn_sw_en>;
++		pinctrl-names = "default";
++
++		regulator-boot-on;
++	};
++
++	sound {
++		compatible = "qcom,glymur-sndcard";
++		model = "Microsoft-Surface-Laptop-8-13p8";
++		audio-routing = "SpkrLeft IN", "WSA WSA_SPK1 OUT",
++				"SpkrRight IN", "WSA WSA_SPK2 OUT",
++				"VA DMIC0", "vdd-micb",
++				"VA DMIC1", "vdd-micb";
++
++		wsa-dai-link {
++			link-name = "WSA Playback";
++
++			cpu {
++				sound-dai = <&q6apmbedai WSA_CODEC_DMA_RX_0>;
++			};
++
++			codec {
++				sound-dai = <&left_spkr>, <&right_spkr>,
++					    <&swr0 0>, <&lpass_wsamacro 0>;
++			};
++
++			platform {
++				sound-dai = <&q6apm>;
++			};
++		};
++
++		va-dai-link {
++			link-name = "VA Capture";
++
++			cpu {
++				sound-dai = <&q6apmbedai VA_CODEC_DMA_TX_0>;
++			};
++
++			codec {
++				sound-dai = <&lpass_vamacro 0>;
++			};
++
++			platform {
++				sound-dai = <&q6apm>;
++			};
++		};
++
++		displayport-0-dai-link {
++			link-name = "DisplayPort0 Playback";
++
++			cpu {
++				sound-dai = <&q6apmbedai DISPLAY_PORT_RX_0>;
++			};
++
++			codec {
++				sound-dai = <&mdss_dp0>;
++			};
++
++			platform {
++				sound-dai = <&q6apm>;
++			};
++		};
++
++		displayport-1-dai-link {
++			link-name = "DisplayPort1 Playback";
++
++			cpu {
++				sound-dai = <&q6apmbedai DISPLAY_PORT_RX_1>;
++			};
++
++			codec {
++				sound-dai = <&mdss_dp1>;
++			};
++
++			platform {
++				sound-dai = <&q6apm>;
++			};
++		};
++	};
++
++	wcn7850-pmu {
++		compatible = "qcom,wcn7850-pmu";
++
++		vdd-supply = <&vreg_wcn_0p95>;
++		vddio-supply = <&vreg_l15b0>;
++		vddaon-supply = <&vreg_l15b0>;
++		vdddig-supply = <&vreg_l15b0>;
++		vddrfa1p2-supply = <&vreg_l15b0>;
++		vddrfa1p8-supply = <&vreg_l15b0>;
++
++		wlan-enable-gpios = <&tlmm 117 GPIO_ACTIVE_HIGH>;
++		bt-enable-gpios = <&tlmm 116 GPIO_ACTIVE_HIGH>;
++
++		pinctrl-0 = <&wcn_wlan_bt_en>;
++		pinctrl-names = "default";
++
++		regulators {
++			vreg_pmu_rfa_cmn: ldo0 {
++				regulator-name = "vreg_pmu_rfa_cmn";
++			};
++
++			vreg_pmu_aon_0p59: ldo1 {
++				regulator-name = "vreg_pmu_aon_0p59";
++			};
++
++			vreg_pmu_wlcx_0p8: ldo2 {
++				regulator-name = "vreg_pmu_wlcx_0p8";
++			};
++
++			vreg_pmu_wlmx_0p85: ldo3 {
++				regulator-name = "vreg_pmu_wlmx_0p85";
++			};
++
++			vreg_pmu_btcmx_0p85: ldo4 {
++				regulator-name = "vreg_pmu_btcmx_0p85";
++			};
++
++			vreg_pmu_rfa_0p8: ldo5 {
++				regulator-name = "vreg_pmu_rfa_0p8";
++			};
++
++			vreg_pmu_rfa_1p2: ldo6 {
++				regulator-name = "vreg_pmu_rfa_1p2";
++			};
++
++			vreg_pmu_rfa_1p8: ldo7 {
++				regulator-name = "vreg_pmu_rfa_1p8";
++			};
++
++			vreg_pmu_pcie_0p9: ldo8 {
++				regulator-name = "vreg_pmu_pcie_0p9";
++			};
++
++			vreg_pmu_pcie_1p8: ldo9 {
++				regulator-name = "vreg_pmu_pcie_1p8";
++			};
++		};
++	};
++};
++
++&rpmh_vregs_b_e0 {
++	vreg_bob1_e0: bob1 {
++		regulator-name = "vreg_bob1_e0";
++		regulator-min-microvolt = <2200000>;
++		regulator-max-microvolt = <4224000>;
++		regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
++	};
++
++	vreg_bob2_e0: bob2 {
++		regulator-name = "vreg_bob2_e0";
++		regulator-min-microvolt = <2540000>;
++		regulator-max-microvolt = <3600000>;
++		regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
++	};
++
++	vreg_l2b_e0_2p9: ldo2 {
++		regulator-name = "vreg_l2b_e0_2p9";
++		regulator-min-microvolt = <1804000>;
++		regulator-max-microvolt = <2904000>;
++		regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++	};
++
++	vreg_l8b_e0_3p3: ldo8 {
++		regulator-name = "vreg_l8b_e0_3p3";
++		regulator-min-microvolt = <3304000>;
++		regulator-max-microvolt = <3304000>;
++		regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++	};
++
++	vreg_l9b_e0_2p9: ldo9 {
++		regulator-name = "vreg_l9b_e0_2p9";
++		regulator-min-microvolt = <2960000>;
++		regulator-max-microvolt = <2960000>;
++		regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++	};
++
++	vreg_l12b_e0_1p14: ldo12 {
++		regulator-name = "vreg_l12b_e0_1p14";
++		regulator-min-microvolt = <1144000>;
++		regulator-max-microvolt = <1144000>;
++		regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++	};
++
++	vreg_l17b_e0_2p4: ldo17 {
++		regulator-name = "vreg_l17b_e0_2p4";
++		regulator-min-microvolt = <2400000>;
++		regulator-max-microvolt = <2700000>;
++		regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++	};
++};
++
++&rpmh_vregs_f_e0 {
++	vreg_s7f_e0_1p32: smps7 {
++		regulator-name = "vreg_s7f_e0_1p32";
++		regulator-min-microvolt = <1320000>;
++		regulator-max-microvolt = <1352000>;
++		regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++	};
++
++	vreg_s8f_e0_0p95: smps8 {
++		regulator-name = "vreg_s8f_e0_0p95";
++		regulator-min-microvolt = <952000>;
++		regulator-max-microvolt = <1200000>;
++		regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++	};
++
++	vreg_l4f_e0_0p3: ldo4 {
++		regulator-name = "vreg_l4f_e0_0p3";
++		regulator-min-microvolt = <1080000>;
++		regulator-max-microvolt = <1200000>;
++		regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++	};
++};
++
++&rpmh_vregs_f_e1 {
++	vreg_s7f_e1_0p3: smps7 {
++		regulator-name = "vreg_s7f_e1_0p3";
++		regulator-min-microvolt = <300000>;
++		regulator-max-microvolt = <1200000>;
++		regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++	};
++};
++
++&vreg_l7b0 {
++	regulator-min-microvolt = <2790000>;
++	regulator-max-microvolt = <2792000>;
++};
++
++&vreg_l1c1 {
++	regulator-min-microvolt = <832000>;
++	regulator-max-microvolt = <832000>;
++};
++
++&vreg_l2c1 {
++	regulator-min-microvolt = <1144000>;
++	regulator-max-microvolt = <1144000>;
++};
++
++&vreg_l3c1 {
++	regulator-min-microvolt = <890000>;
++	regulator-max-microvolt = <980000>;
++};
++
++&vreg_l4c1 {
++	regulator-min-microvolt = <720000>;
++	regulator-max-microvolt = <720000>;
++};
++
++&vreg_l2f0 {
++	regulator-min-microvolt = <832000>;
++	regulator-max-microvolt = <832000>;
++};
++
++&vreg_l3f0 {
++	regulator-min-microvolt = <720000>;
++	regulator-max-microvolt = <720000>;
++};
++
++&vreg_s9f0 {
++	regulator-min-microvolt = <1900000>;
++	regulator-max-microvolt = <2000000>;
++};
++
++&vreg_l1h0 {
++	regulator-min-microvolt = <832000>;
++	regulator-max-microvolt = <832000>;
++};
++
++&vreg_l2h0 {
++	regulator-min-microvolt = <832000>;
++	regulator-max-microvolt = <832000>;
++};
++
++&vreg_l3h0 {
++	regulator-min-microvolt = <320000>;
++	regulator-max-microvolt = <2000000>;
++};
++
++&vreg_l4h0 {
++	regulator-min-microvolt = <1080000>;
++	regulator-max-microvolt = <1320000>;
++};
++
++&i2c0 {
++	clock-frequency = <100000>;
++
++	status = "okay";
++
++	/* Something @39, @3e, @44 */
++};
++
++&i2c5 {
++	clock-frequency = <400000>;
++
++	status = "okay";
++
++	ptn3222_1: redriver@43 {
++		compatible = "nxp,ptn3222";
++		reg = <0x43>;
++
++		reset-gpios = <&tlmm 184 GPIO_ACTIVE_LOW>;
++
++		vdd3v3-supply = <&vreg_l8b_e0_3p3>;
++		vdd1v8-supply = <&vreg_l15b0>;
++
++		#phy-cells = <0>;
++	};
++
++	ptn3222_0: redriver@4f {
++		compatible = "nxp,ptn3222";
++		reg = <0x4f>;
++
++		reset-gpios = <&tlmm 8 GPIO_ACTIVE_LOW>;
++
++		vdd3v3-supply = <&vreg_l8b_e0_3p3>;
++		vdd1v8-supply = <&vreg_l15b0>;
++
++		#phy-cells = <0>;
++	};
++};
++
++&i2c8 {
++	clock-frequency = <400000>;
++
++	status = "okay";
++
++	touchscreen@41 {
++		compatible = "hid-over-i2c";
++		reg = <0x41>;
++
++		hid-descr-addr = <0x1>;
++		interrupts-extended = <&tlmm 43 IRQ_TYPE_LEVEL_LOW>;
++
++		vdd-supply = <&vreg_ts>;
++		post-power-on-delay-ms = <150>;
++
++		pinctrl-0 = <&ts_default>;
++		pinctrl-names = "default";
++	};
++};
++
++&i2c10 {
++	clock-frequency = <400000>;
++
++	status = "okay";
++
++	touchpad@15 {
++		compatible = "hid-over-i2c";
++		reg = <0x15>;
++
++		hid-descr-addr = <0x1>;
++		interrupts-extended = <&tlmm 3 IRQ_TYPE_LEVEL_LOW>;
++
++		vdd-supply = <&vreg_tpad>;
++
++		pinctrl-0 = <&tpad_default>;
++		pinctrl-names = "default";
++
++		wakeup-source;
++	};
++};
++
++&lpass_vamacro {
++	pinctrl-0 = <&dmic01_default>;
++	pinctrl-names = "default";
++	qcom,dmic-sample-rate = <4800000>;
++};
++
++&mdss {
++	status = "okay";
++};
++
++&mdss_dp0 {
++	status = "okay";
++};
++
++&mdss_dp0_out {
++	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
++};
++
++&mdss_dp1 {
++	status = "okay";
++};
++
++&mdss_dp1_out {
++	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
++};
++
++&mdss_dp3 {
++	/delete-property/ #sound-dai-cells;
++
++	pinctrl-0 = <&edp0_hpd_default>;
++	pinctrl-names = "default";
++
++	status = "okay";
++
++	aux-bus {
++		panel {
++			compatible = "edp-panel";
++			enable-gpios = <&tlmm 18 GPIO_ACTIVE_HIGH>;
++			power-supply = <&vreg_edp_3p3>;
++
++			pinctrl-0 = <&edp_bl_en>;
++			pinctrl-names = "default";
++
++			port {
++				edp_panel_in: endpoint {
++					remote-endpoint = <&mdss_dp3_out>;
++				};
++			};
++		};
++	};
++};
++
++&mdss_dp3_out {
++	data-lanes = <0 1 2 3>;
++	/* HBR2 channel equalization fails, limit the link to HBR */
++	link-frequencies = /bits/ 64 <1620000000 2700000000>;
++
++	remote-endpoint = <&edp_panel_in>;
++};
++
++&mdss_dp3_phy {
++	status = "okay";
++};
++
++&pcie4 {
++	pinctrl-0 = <&pcie4_default>;
++	pinctrl-names = "default";
++
++	status = "okay";
++};
++
++&pcie4_phy {
++	status = "okay";
++};
++
++&pcie4_port0 {
++	reset-gpios = <&tlmm 146 GPIO_ACTIVE_LOW>;
++	wake-gpios = <&tlmm 148 GPIO_ACTIVE_LOW>;
++
++	wifi@0 {
++		compatible = "pci17cb,1107";
++		reg = <0x10000 0x0 0x0 0x0 0x0>;
++
++		vddaon-supply = <&vreg_pmu_aon_0p59>;
++		vddwlcx-supply = <&vreg_pmu_wlcx_0p8>;
++		vddwlmx-supply = <&vreg_pmu_wlmx_0p85>;
++		vddrfacmn-supply = <&vreg_pmu_rfa_cmn>;
++		vddrfa0p8-supply = <&vreg_pmu_rfa_0p8>;
++		vddrfa1p2-supply = <&vreg_pmu_rfa_1p2>;
++		vddrfa1p8-supply = <&vreg_pmu_rfa_1p8>;
++		vddpcie0p9-supply = <&vreg_pmu_pcie_0p9>;
++		vddpcie1p8-supply = <&vreg_pmu_pcie_1p8>;
++	};
++};
++
++&pcie5 {
++	vddpe-3v3-supply = <&vreg_nvme>;
++
++	pinctrl-0 = <&pcie5_default>;
++	pinctrl-names = "default";
++
++	status = "okay";
++};
++
++&pcie5_phy {
++	status = "okay";
++};
++
++&pcie5_port0 {
++	reset-gpios = <&tlmm 152 GPIO_ACTIVE_LOW>;
++	wake-gpios = <&tlmm 154 GPIO_ACTIVE_LOW>;
++};
++
++&pmh0101_gpios {
++	nvme_reg_en: nvme-reg-en-state {
++		pins = "gpio14";
++		function = "normal";
++		bias-disable;
++	};
++};
++
++&pmk8850_rtc {
++	qcom,no-alarm;
++};
++
++&remoteproc_adsp {
++	firmware-name = "qcom/glymur/microsoft/mahua/qcadsp8480.mbn",
++			"qcom/glymur/microsoft/mahua/adsp_dtbs.elf";
++
++	status = "okay";
++};
++
++&remoteproc_cdsp {
++	firmware-name = "qcom/glymur/microsoft/mahua/qccdsp8480.mbn",
++			"qcom/glymur/microsoft/mahua/cdsp_dtbs.elf";
++
++	status = "okay";
++};
++
++&swr0 {
++	status = "okay";
++
++	/* WSA8845, Left */
++	left_spkr: speaker@0,0 {
++		compatible = "sdw20217020400";
++		reg = <0 0>;
++		reset-gpios = <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
++		#sound-dai-cells = <0>;
++		sound-name-prefix = "SpkrLeft";
++		vdd-1p8-supply = <&vreg_l15b0>;
++		vdd-io-supply = <&vreg_l18b0>;
++		qcom,port-mapping = <1 2 3 7 12 14>;
++	};
++
++	/* WSA8845, Right */
++	right_spkr: speaker@0,1 {
++		compatible = "sdw20217020400";
++		reg = <0 1>;
++		reset-gpios = <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
++		#sound-dai-cells = <0>;
++		sound-name-prefix = "SpkrRight";
++		vdd-1p8-supply = <&vreg_l15b0>;
++		vdd-io-supply = <&vreg_l18b0>;
++		qcom,port-mapping = <4 5 6 7 13 15>;
++	};
++};
++
++&tlmm {
++	gpio-reserved-ranges = <4 4>,  /* EC TZ Secure I3C */
++			       <10 2>, /* OOB UART */
++			       <44 4>; /* Security SPI (TPM) */
++
++	edp_bl_en: edp-bl-en-state {
++		pins = "gpio18";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	edp_reg_en: edp-reg-en-state {
++		pins = "gpio70";
++		function = "gpio";
++		drive-strength = <16>;
++		bias-disable;
++	};
++
++	edp0_hpd_default: edp0-hpd-default-state {
++		pins = "gpio119";
++		function = "edp0_hot";
++		bias-disable;
++	};
++
++	hall_int_n_default: hall-int-n-state {
++		pins = "gpio2";
++		function = "gpio";
++		bias-disable;
++	};
++
++	pcie4_default: pcie4-default-state {
++		clkreq-n-pins {
++			pins = "gpio147";
++			function = "pcie4_clk_req_n";
++			drive-strength = <2>;
++			bias-pull-up;
++		};
++
++		perst-n-pins {
++			pins = "gpio146";
++			function = "gpio";
++			drive-strength = <2>;
++			bias-disable;
++		};
++
++		wake-n-pins {
++			pins = "gpio148";
++			function = "gpio";
++			drive-strength = <2>;
++			bias-pull-up;
++		};
++	};
++
++	pcie5_default: pcie5-default-state {
++		clkreq-n-pins {
++			pins = "gpio153";
++			function = "pcie5_clk_req_n";
++			drive-strength = <2>;
++			bias-pull-up;
++		};
++
++		perst-n-pins {
++			pins = "gpio152";
++			function = "gpio";
++			drive-strength = <2>;
++			bias-disable;
++		};
++
++		wake-n-pins {
++			pins = "gpio154";
++			function = "gpio";
++			drive-strength = <2>;
++			bias-pull-up;
++		};
++	};
++
++	ssam_state: ssam-state-state {
++		pins = "gpio71";
++		function = "gpio";
++		bias-disable;
++	};
++
++	tpad_default: tpad-default-state {
++		pins = "gpio3";
++		function = "gpio";
++		bias-disable;
++	};
++
++	tpad_en: tpad-en-state {
++		pins = "gpio102";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	ts_default: ts-default-state {
++		int-n-pins {
++			pins = "gpio43";
++			function = "gpio";
++			bias-disable;
++		};
++
++		reset-n-pins {
++			pins = "gpio48";
++			function = "gpio";
++			drive-strength = <2>;
++			bias-disable;
++			output-high;
++		};
++	};
++
++	ts_pwr_en: ts-pwr-en-state {
++		pins = "gpio38";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	wcn_sw_en: wcn-sw-en-state {
++		pins = "gpio94";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	wcn_wlan_bt_en: wcn-wlan-bt-en-state {
++		pins = "gpio116", "gpio117";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-disable;
++	};
++};
++
++&uart14 {
++	status = "okay";
++
++	bluetooth {
++		compatible = "qcom,wcn7850-bt";
++		max-speed = <3200000>;
++
++		vddaon-supply = <&vreg_pmu_aon_0p59>;
++		vddwlcx-supply = <&vreg_pmu_wlcx_0p8>;
++		vddwlmx-supply = <&vreg_pmu_wlmx_0p85>;
++		vddrfacmn-supply = <&vreg_pmu_rfa_cmn>;
++		vddrfa0p8-supply = <&vreg_pmu_rfa_0p8>;
++		vddrfa1p2-supply = <&vreg_pmu_rfa_1p2>;
++		vddrfa1p8-supply = <&vreg_pmu_rfa_1p8>;
++	};
++};
++
++&uart21 {
++	status = "disabled";
++};
++
++&uart22 {
++	status = "okay";
++
++	embedded-controller {
++		compatible = "microsoft,surface-sam";
++
++		interrupts-extended = <&tlmm 71 IRQ_TYPE_EDGE_RISING>;
++
++		current-speed = <4000000>;
++
++		pinctrl-0 = <&ssam_state>;
++		pinctrl-names = "default";
++	};
++};
++
++&usb_0 {
++	status = "okay";
++};
++
++&usb_0_dwc3_hs {
++	remote-endpoint = <&pmic_glink_hs_in>;
++};
++
++&usb_0_hsphy {
++	phys = <&smb2370_j_e2_eusb2_repeater>;
++
++	status = "okay";
++};
++
++&usb_0_qmpphy {
++	status = "okay";
++};
++
++&usb_0_qmpphy_out {
++	remote-endpoint = <&pmic_glink_ss_in>;
++};
++
++&usb_1 {
++	status = "okay";
++};
++
++&usb_1_dwc3_hs {
++	remote-endpoint = <&pmic_glink_hs_in1>;
++};
++
++&usb_1_hsphy {
++	phys = <&smb2370_k_e2_eusb2_repeater>;
++
++	status = "okay";
++};
++
++&usb_1_qmpphy {
++	status = "okay";
++};
++
++&usb_1_qmpphy_out {
++	remote-endpoint = <&pmic_glink_ss_in1>;
++};
++
++&usb_mp {
++	status = "okay";
++};
++
++&usb_mp_hsphy0 {
++	phys = <&ptn3222_0>;
++
++	status = "okay";
++};
++
++&usb_mp_hsphy1 {
++	phys = <&ptn3222_1>;
++
++	status = "okay";
++};
++
++&usb_mp_qmpphy0 {
++	status = "okay";
++};
++
++&usb_mp_qmpphy1 {
++	status = "okay";
++};
+
+---
+base-commit: 3dd8c790a7b7027abdd568e36db5e82ffaea7c77
+change-id: 20260930-mahua-surface-laptop-0ae6d2419240
+
+Best regards,
+--  
+Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+
