@@ -1,113 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796060498;
-	b=cszI/NPCxo1n6kkw+6u5bJeeHsGeHZkmdARarQ05DNAnAEDWhJ4WeDh1WyY9DBZZTdXI
-	 R1b/lQqLGiauNhZET7eNcdNX6VQQ/WEg1xfNT5SafMnSiUqDnpBNOyzTxoC4TUzlMgYyQ
-	 9EHPRCpb5TcolRdCHwwW7dVvp2viciafj63lzvI89qLhByClHsZ6jRxz9u5XthQrvRdBy
-	 1giorS8uEyAmh1TaFgLa8uPSo/uX5Bw/lwGhH07w6Cx/oZqJUBfUF/YvYn8OdRTQqkanZ
-	 2WajthkHyKl0BkRu8jM/zKQP5orcMKsPBBgAI7hfnJ7nmhk74sfn4NRnvwLsGGKk2XQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060498;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=VmfdtYZVkQo1vy7OjUNJCXoR9KPx1MgN1bXEEVj2OBM=;
-	b=vrElerMK2IkYAsKnlIjGgFooMdQtIHOSIehT/a1AX408bQV0b0qbO2C0wO4I7y3JwAgy
-	 lZdY+sY9/bv8+nrIC8ap3ZSktCDPHTRgxUmNfXjCt6hoY215fLsj6S0THrf/laHsqOu+t
-	 Y4PdYk02xCaPw9HYURbYIRwGIz/AxtvbrtEKYjRVMciT9CL5hjvVtdJWOo4qBLFoCiBte
-	 64/OBaQmilW0phsjXZ35oaSfF4a7Yp5P/c9I1qdLESrDR9qqCb2r4v0q2D7Zok4AboVZ1
-	 zdXHJTAtYgx3Y+avXoo5/6gyx/d5jO1ttuhuPA4AYso+ueFIuJFZcdYcqyaZYmAo3lg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pevcoRCm;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="Mi/4Gcdd";
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796062004;
+	b=4+LajaRGktrLpz1LiXtX6CBeUx8AEysdXC2dirrVDYzsd3TTnJvZqpaiZfOSYkBk1s9T
+	 bepWohTFQWntZyXQ0iCc4iXeWhBrbjPFFTlXSfrNQE9RWklrmV22/+UI69pF9GffYGmXv
+	 KvCt+dIv/kp6FB3ao0hqSkw+6OoTuESM/zqorn8cRJ0TtwJtF3N0BTSrTk02j/uNQMDBj
+	 HqDYXuvcBqivXHsjxvXwKOCKPgmfyM8w6Aw3oTzwZQFt4DCHJ7w29ADFIvJ7M7SEBG+js
+	 kmnWEgR2J1J6xP9IUcNAF1zaIx9Yv+TSGNY+oYXwJJwTbrwQqG+z191Yr7FRV3dNPOw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796062004;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=NyCZJWG6ERdfR3RphoNHFD2+hwbCRDRSK/QS1R3iHz4=;
+	b=KHxzx2H6bJDmRFtq6TwJ30zkNpoJXenQHwhBU/9y6fFtShG14sU30qti8g/YwOGtKhZm
+	 ZuItzteLyVk4NozrdaR+ap5vUyGhb5Jh0I7z3bcqbh1QpXrEXsI3T/WGuNh3DVRen3zrY
+	 lM2BOLuIQvTDUncRHn+YUgpRsrJntDeZZDjMPYWKFfhCYV5DexVjx1RI1A/pfH0t8uR8P
+	 VagZK467wB+smok8MNSBZSSvwJOUMPi1O0zIRPU8Z2CVJTeCukHtCBKxlf3uFeuc86k4A
+	 A3K5U3CR/gJT+S/aMHflip2gTUGqxr9Kzwa/48Ysfm7YWWbubiyuSJqsjgkLvnCYVqw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=tomeuvizoso.net;
+	spf=pass smtp.mailfrom=tomeuvizoso.net;
+	dkim=pass header.d=tomeuvizoso.net header.i=@tomeuvizoso.net header.a=rsa-sha256 header.s=google header.b=lBWbXU+5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.170
+Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDBBF606A320
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 17:41:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDBBF606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70986606A325
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 18:06:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70986606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tomeuvizoso.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tomeuvizoso.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pevcoRCm;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Mi/4Gcdd
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUFjrQd4051597
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 17:41:37 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	VmfdtYZVkQo1vy7OjUNJCXoR9KPx1MgN1bXEEVj2OBM=; b=pevcoRCm/oaD26ZI
-	8ZlHKI42RBTSAC2L4mpqCgCzeZmUXjH3oSg17dA71F5Y2sJ483z5uJWxwHQixC1D
-	iaLoFoduEorwSNBIC3FeCw+K+bAcnAXwoBj5pTC7jZzwGsorfM57rOTdZ3LyUa74
-	lVUasIf9vpDdUs9onjTRQK4Pf50u/fjjdty5NloXZOvjD0ThTaZq3rxn/Aj+xssR
-	1TpETgl4SqYCL9ivXHfOSwn8y6pYBCzqwuobMsp5JPWvlnjScEJhJ6Dt2xZWHrKE
-	L6HNPTtalhDV7rhVzExxbaw+NMdJvXMCuFrUzmPPb8CBe3uV4+0cRZ28oYg9vgw0
-	0PGNEg==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j97xyhkkc-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 17:41:36 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-3854627c1c8so13913254eec.1
-        for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 09:41:36 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=tomeuvizoso.net header.i=@tomeuvizoso.net header.a=rsa-sha256 header.s=google header.b=lBWbXU+5
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-9495c633eb5so606214285a.1
+        for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 10:06:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796062002; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Ren5gaibbMIhzffXQXa5uD8dMYkx/nFjEhfYD7Tf7looWXRjgSvkA0oTvnnKjEvwOi
+         uk1KYAQ3DR7XS2yuDI69MhioX6s0LSRBsyd+FLuyBxGnwt8xJJrY0Y3RsZe8WA1iLkK6
+         +VzMHIDglOYW1AaeaVK+mDTq8URe5u974bpAee8sSkuA7G/Y4y+F1WSqTwNkfNic9nZt
+         wNu9GxEtgX/aimFlnQBgsMOcBUFxA7iIoYvJwhtF+aW8CKh7JtUy5hNWG6MOGXOrH6f2
+         zkFG5fhNJCki+O38hPQUW5TXYxht94Z9YpcvDOaaNgllqV/obRjVMy3zJpWRtkkd6Y2h
+         s4Fw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=NyCZJWG6ERdfR3RphoNHFD2+hwbCRDRSK/QS1R3iHz4=;
+        fh=VNVsbhOtK8iiBN9aqkPmYk8Hs+HvB1XWX1OTl6cDym0=;
+        b=nOn4U2ecXxObBstU9JJ0/JDVcX0QmTbT1o/dJCHcZRBwtZx8fs31c6OoTERRHRcaDu
+         7gGs+EUQtW1Y+pfbCIW74xjo1AzHHnO/60PdBRXnmYcUgLJCsjNzr9fC1Im1VuWUVLHJ
+         C0LDC5Iy57r5OBXS8vmfr9mHDqyxW9+FpfJG/eCLT0/OQH1VvagJrjxS3b+OE0pZt7OU
+         IDIE12xjHjrSsRiwQy9H9gr5SE1imfoDbDZIJv80HqSlS2D+bH1UTtWHE7a49cCP6ieE
+         DaMJm3MfkHJLLFINqm6kxthycniGeeIjEwXsrvtBJb5/IEoHsdmZrFpL7KKmGeUzW+2s
+         CPJQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796060496; x=1796665296; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VmfdtYZVkQo1vy7OjUNJCXoR9KPx1MgN1bXEEVj2OBM=;
-        b=Mi/4GcddLpwB3zCgsVFoo3iSNAlNj3PIyXOL3VYoKlAM0V6DCaJebqeau00NbYi/5x
-         oC3bdxo9NQLOGcrkdf8DWbGqKmbdnWwaJ5ewEP6kOSqSzrUbkOF6s55vzwHV//EZG7mr
-         mJc5IuTS3dhw+DUhpOv1CV58p2ZnEfuRjQsp/VriQFEDGXYW5ZFtxUt7Gru6XoN9E+ha
-         ZCDMPFgAAcsUNLG8de4i8rXelLwSy3VkWaeFuMb0M3wz+t9KaHpJRZpgngykLJVtlEIf
-         zsOcKcIOVqdK7bpW8RacWNk5u3bb7Wl3ZnYagCIjZQWHh4dl1YGL6tne9hcsVxPMCK1k
-         KBpQ==
+        d=tomeuvizoso.net; s=google; t=1796062002; x=1796666802; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=NyCZJWG6ERdfR3RphoNHFD2+hwbCRDRSK/QS1R3iHz4=;
+        b=lBWbXU+5YwVI7cbn1pmaPwxBdXZ0H5dDTqIRc0STAYP18Pqy941d7hVjJz3gwSkm9U
+         K1bz4B/uUFjcj5Jf0wvW3ZfyZv5fardJxvw15iirIyCkP0TgqxGIVzmJNM0GI6HiWzvf
+         52pzx6hO9YbbZL8c1OG+YwBhk0DwPbjYNV84+6TwTH3+/Ygl6mLTKabABatWDugdGyyU
+         9Re9XYVHes4qmfm9DAwDQni4CZBlmAWhVSCy6vicVgIO+GgVsKn7X3G6Rvv/BcfAb7QF
+         DB1L2eEQZ7FynuqVoqOZCicriszd6519TqskLl07w+eP7NABBkBX9mVBBM6sLVt8MZ9g
+         VMfw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796060496; x=1796665296;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796062002; x=1796666802;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=VmfdtYZVkQo1vy7OjUNJCXoR9KPx1MgN1bXEEVj2OBM=;
-        b=AD4I6//EOB8MWOstSFd8LGL0W5qbG9Ik3DN2XszyXJVfr6I6MtQiXIDZqQcTcEdMYM
-         2dxt6bUItmEZMCy329d6CoWLm2kOKHbGE97KKuesb5RwoPBE/Fqvf4Eg5m2+flQxd3GK
-         j3ElHCB+cX/jG9U3Bd/k/iLgOupPN9g0Si0ZpDkVdN7B99+FVYwqr/U6CjaJ8UF5SrNo
-         7nX80MHfCZBf7CD54et4BTpnorK2LZonMO+0BLB0Dx4qocLQx6H2SioWqg4wJ8Gp50MS
-         1N/vLbDiJ/4huBmDF59m3S62ogISz1o4OywP8I9535+gwjHYSNpAkA/yRKhLDc7BBT/M
-         g+MQ==
-X-Forwarded-Encrypted: i=1; AL+hErHURR+B+5juqcDMuhIF9Piv20GgG2FDYwLXsUCOjrDrkrf3ck8Me5oT/CnWVfSn+sbqPzUdT+3YOORvJgbE@vger.kernel.org
-X-Gm-Message-State: APuU4Z/dhHEwvTN7GFtxVjfMc5blplghng/eQOm3KrW9HxRnMfiSteQO
-	IvRkwjssV8YXPaWviCJBchTPBYqx3QVD3lYMS3S7TdUvw0dAxBvJphFHLXty8c1vSUL9BBrmR0C
-	9r4K+WrJXRiTkTosqGM+ihX/vo1ZIfZUFAg/RuswITO9Kqm1xamX4pAQzIldJBbPz6PDS
-X-Gm-Gg: AZFdTZej3V9bv/MHq6f4otMuOiNJiij2XlTjZJ9bVmoMfb3K5f4BSteRCvKbkkx8UDc
-	K5rmF8WHw1yesWmhX7/+CvzdTKZhYFUJ819nSl1Y3te4JLALV3CBQXgRU+pi2DpiKZ8FrqeA5IT
-	n7T7aQC/3v72CqyWj2+gkBwMwZPJny4WqXI9xP7v9A312pVQgRl6JNd9FI6heaWrbgRTAuKTEac
-	kYEoHQUKeqfaE+93teI5FJCbVp2/FPAsDG58/k8Sv7Ll13VIPZZv6Cp8DDZgYaEtkwpb3ffPKr1
-	NlqrMEl/L5wr21HUnJBp4ivgwOQ92XPppz+agp4kk0JYGBMGSGqaWE+bhtFL489nBDJVoiQaGC8
-	ivTTP5Ab2H0oPehtVxLtTpE9UvpNyIL7gMI7/uhZlJeGdWaMkjnCCvCLoFH42um2ozpBOYql99K
-	4jJA+D9ao7PujjLp1sylm/CbDSwVwmE5fz4hVh3j2DaQY=
-X-Received: by 2002:a05:7301:909:b0:386:a3fe:44f3 with SMTP id 5a478bee46e88-386a3fe48d9mr29800722eec.4.1796060496137;
-        Mon, 30 Nov 2026 09:41:36 -0800 (PST)
-X-Received: by 2002:a05:7301:909:b0:386:a3fe:44f3 with SMTP id 5a478bee46e88-386a3fe48d9mr29800695eec.4.1796060495596;
-        Mon, 30 Nov 2026 09:41:35 -0800 (PST)
-Received: from hu-kriskura-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd40c5sm124156668eec.10.2026.11.30.09.41.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 09:41:35 -0800 (PST)
-From: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 23:11:13 +0530
-Subject: [PATCH RFC 2/2] usb: dwc3: qcom: Vote ICC DDR bandwidth based on
- connected device speed
+        bh=NyCZJWG6ERdfR3RphoNHFD2+hwbCRDRSK/QS1R3iHz4=;
+        b=m1jl1U/kuySjGWgvotj6zDXyOkPpmV9pUwW+VbKeRTZ6POvFeVIM9xLV1ruPskMeIU
+         /pS4PqnOsUVpt0NN5vlZttNsFU8McTuX/6ohAo7nqez57yN/mcX23SvzFeKR58350a3E
+         ljdcQ52rWiBeb1ApckM8bsZqkCd7ZRAWAuk37tF6BuHfIVEznCutGyAwJGYvDwvoFU85
+         bZzhGihRMoXRNB2IbmMdtvkIpOTF2bTk0RQ1y6m6/Y+BHEo7+Xet51Ys2ImLOT0e3XjJ
+         M4ItPM7IEuTvZiIcNBjXQ9B0jFuso1P1On0/5cFoMrQpejQSgKbv1Gwk0FoRBn+8yDNt
+         Uq7A==
+X-Forwarded-Encrypted: i=1; AL+hErELCoJ/JgAc8d5jvJalXP4GMFQ6om4nCUFMp+RtrLgm0hlVy//K7xJJpG4TPBUIBUsRssN1iq1SbaeTX1tC@vger.kernel.org
+X-Gm-Message-State: APuU4Z8n7fpLxpV/3+vVDSaOKw6d1Kxoq2pzmssoe6cz3wezopttWX9F
+	nzEnTzatqRpYsz4D4vVaO2C0a640/ijf6lzVXpA+w5QK+FP5+zEd0QWXHBWcWdaKej0gMgBgI6q
+	tyB04PNMPYLnBBMPoue8I0VfVTHtJr+ZAN6m580wwSw==
+X-Gm-Gg: AZFdTZe/vAi/fFcXbDIgG8orzden6DVw3MU+Bo5NPVx+0jeCTvRhF4NX0K6l015c2Nx
+	St/w256k5RewhvmBToUpkn0HADIHFGcT6WjdVGQd2SN/J0JnTUP5BwzO4PKIj4/xDcQd/VtvaU8
+	dHAQJZ+mByc/1Xd6SZamQzko8Rx8cJbdOsZF6cFIGNGC7Y774b14O9UxL5wS8wMCcKHPhF32Xj6
+	xTtiQJS0Fnr7pT5UWdMCtC2D2OR++Si6vHz9UZbPuOrX/71Ai1+/TNr/3ELkpxMEWk3BgimsNZA
+	UPN09obfjtJbqpv3Xmnnv7yUdJ+k1GouUj56+Bp4P+6HE6SPDsWJY4IO/GoyxtTx1MoaT+CCGmA
+	fj54drfVCPUzOeMwcvTG5gQ/eLyiqcW0bsI0tM5o4tv6sLGK8wuqLSni64vNEQt1/LUyRk/3ANp
+	i4n+Td1Z3uaT7ymO7Rb9QelQ==
+X-Received: by 2002:a05:620a:a012:b0:949:e60b:e0ea with SMTP id
+ af79cd13be357-949e60be137mr3875570885a.16.1796062002115; Mon, 30 Nov 2026
+ 10:06:42 -0800 (PST)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -117,213 +105,118 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-dynamic-icc-voting-v1-2-1a05a5320adc@oss.qualcomm.com>
-References: <20261130-dynamic-icc-voting-v1-0-1a05a5320adc@oss.qualcomm.com>
-In-Reply-To: <20261130-dynamic-icc-voting-v1-0-1a05a5320adc@oss.qualcomm.com>
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Pratham Pratap <pratham.pratap@oss.qualcomm.com>,
-        Jack Pham <jack.pham@oss.qualcomm.com>,
-        Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
-        Peter Chen <peter.chen@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796060483; l=5084;
- i=krishna.kurapati@oss.qualcomm.com; s=20260707; h=from:subject:message-id;
- bh=+ZLIzWqr3mrI5H8/1DelxQFkUcdhbhTex9DV2fHySn8=;
- b=q9/JaYSw2QEewZv10h9Q5jum9O92lCRvUBWmjx0Uav8FhPwCxz5yFlaKWqfJyY554rvArGFcf
- /rphqLPMHYMAtQDJZRkbjzaXZ9Ivj7RvD8WYrxOPjqCYt2mBnz4oiVN
-X-Developer-Key: i=krishna.kurapati@oss.qualcomm.com; a=ed25519;
- pk=6PmiuwGCdov3wRO+bdmRlRxRtmJyDKz3ED57LLPVgds=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA3MCBTYWx0ZWRfXx5TQ/2S6tu5x
- G6bBJKQl26GheeISkfV+Drlw2McACwCEWJNIuJ7EnN+p0yJ0Iw2mEdIgeGJ+r8M83KBsM/nJ1rn
- cfa1e3UI3Wwj+SN5Xl1x9PM20rnab5VCY3iGh/hYD0B5vjX9GUAHKkFahxDdntrhGiceyxMRXMm
- upfJ7Bz/bbxQ6aQ/oot04KwmeCwQPRvTgkUzmoMGwdVMmSVxDkve6rvoPPqlO/EVPX2Y04Qxzbb
- XckiACrdrSN2A6qce9vjOgMyv8JlqDhMeFY25Xy4xe269n8A8FfvsmhDUDSHl/NLNBOtol1nRwF
- 3hNoCMzMOz3+it7c0/If6pvOZGyXUWc59Ngi3ye9IIRFMJzGh9fTRvz1u5sEjCKLRLBSofS2MZO
- 2sPfRkY4Pq0+nzehcKw5pB/A+KmRu8+3KyKmft/y4eiSFS+t5f3qPlDqo1/Un7X6bP3osaPxOSZ
- siLLCnkqta3ZZvZPjgQ==
-X-Proofpoint-ORIG-GUID: FdOM6hT20QavGSkaay-ScjzlVWoDTXcg
-X-Authority-Analysis: v=2.4 cv=PscG/AM3 c=1 sm=1 tr=0 ts=6b0db551 cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=jhdR3lXfd8M1jgZkkRsA:9 a=QEXdDO2ut3YA:10
- a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA3MCBTYWx0ZWRfX+6Vgii04oJZd
- /ixssQFdl0KlUOPI369WqDizBYZfkXrPXSD0WrqwGpSM84RbzS/J/kPQvdUPc9/oVNTDB9a4PZK
- OkF7EeLJ+6SLEOjC1qMuWnfDojIGCJk=
-X-Proofpoint-GUID: FdOM6hT20QavGSkaay-ScjzlVWoDTXcg
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_04,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 lowpriorityscore=0 impostorscore=0 adultscore=0
- clxscore=1015 spamscore=0 suspectscore=0 phishscore=0 bulkscore=0
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611300070
+References: <20261102-v4-v4-0-88f2f24a5f0b@qti.qualcomm.com>
+ <20261106091121.3958523-1-tomeu@tomeuvizoso.net> <50b71f96-a8a8-4d49-935f-2ca66205878a@oss.qualcomm.com>
+In-Reply-To: <50b71f96-a8a8-4d49-935f-2ca66205878a@oss.qualcomm.com>
+From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Date: Mon, 30 Nov 2026 19:06:30 +0100
+X-Gm-Features: Aa3M54p_ldsE3kQ2GLnW5mVGwpYoX5ScTGRfSB3iXSALF0lxrxcEKkHoWMpbFmk
+Message-ID: <CAPsqS2SbdJS7KZ8RNrJMASdHGpbe-=8M6imGjJLoofKszvjeaw@mail.gmail.com>
+Subject: Re: [PATCH v4 00/25] accel/qda: Qualcomm DSP Accelerator driver
+To: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+Cc: Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Srinivas Kandagatla <srini@kernel.org>, Arnd Bergmann <arnd@arndb.de>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	Sumit Semwal <sumit.semwal@linaro.org>, =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+	Philipp Stanner <phasta@kernel.org>, dmitry.baryshkov@oss.qualcomm.com, andersson@kernel.org, 
+	krzk@kernel.org, rob.clark@oss.qualcomm.com, jgg@ziepe.ca, 
+	lingtong@qti.qualcomm.com, cacar@qti.qualcomm.com, sandheep@qti.qualcomm.com, 
+	Bharath Kumar <bkumar@qti.qualcomm.com>, Chenna Kesava Raju <chennak@qti.qualcomm.com>, 
+	dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+	Bharath Kumar <quic_bkumar@quicinc.com>, Chenna Kesava Raju <quic_chennak@quicinc.com>, 
+	Ekansh Gupta <ekangupt@qti.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-In host mode the actual transfer speed is not known at probe time. The
-DDR interconnect bandwidth has historically been voted at the maximum
-(SuperSpeed) value unconditionally, wasting power when only a
-Full/High-Speed device is attached.
+Hi Ekansh,
 
-Add a USB notifier that fires on USB_DEVICE_ADD / USB_DEVICE_REMOVE for
-devices directly attached to the DWC3 root hub.  On addition, inspect
-all USB 3.x root-hub ports via xhci_portsc_readl(). If at least one
-SuperSpeed connection is active, vote SS bandwidth, otherwise vote HS
-bandwidth. On removal, drop the vote back to the idle/unknown level.
+On Mon, Nov 30, 2026 at 10:17=E2=80=AFAM Ekansh Gupta
+<ekansh.gupta@oss.qualcomm.com> wrote:
+>
+> On 06-11-2026 14:41, Tomeu Vizoso wrote:
+> > On Mon, Nov 02, 2026 at 03:51 AM, Ekansh Gupta <ekansh.gupta@oss.qualco=
+mm.com> wrote:
+> >> User space
+> >> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> >>
+> >> - FastRPC library: https://github.com/qualcomm/fastrpc
+> >>   (accel support: https://github.com/qualcomm/fastrpc/tree/accel/stagi=
+ng)
+> >> - QAIC compiler:   https://github.com/qualcomm/QAIC
+> >
+> > Hi Ekansh,
+> >
+> > I'm still confused on how userspace gets to execute its compute kernels
+> > with this uAPI. Let's say I have a compiler and have compiled a functio=
+n
+> > that reads some values from a buffer and writes to another buffer. Coul=
+d
+> > you explain to me how should I use the uAPI so this kernel executes and
+> > I get the expected results in the buffers?
+> >
+> > Regards,
+> >
+> > Tomeu
+>
+> The driver doesn't take machine code directly. It carries FastRPC calls
+> to a Hexagon process on the DSP.
+>
+> 1. Open the accel node (find the right one with the DSP-name query).
+> 2. Create a DSP process with
+> 3. THe signed or unsigned Hexagon shared object/ELF is loaded(a "skel"
+> containing your function).
 
-The notifier is registered when the role transitions to host (or already
-is host at probe) and unregistered when the role leaves host or the
-device is removed.
+Thanks. It looks like 2 got cut off, and I would need some help to
+understand 3: who loads the shared object, and through which ioctl?
 
-Signed-off-by: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
----
- drivers/usb/dwc3/dwc3-qcom.c | 88 +++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 87 insertions(+), 1 deletion(-)
+Do you think you could write something like the below for QDA, with
+every ioctl a client issues? That would help me understand how the
+pieces fit together.
 
-diff --git a/drivers/usb/dwc3/dwc3-qcom.c b/drivers/usb/dwc3/dwc3-qcom.c
-index 52ec7a0709ef..fdec21b30420 100644
---- a/drivers/usb/dwc3/dwc3-qcom.c
-+++ b/drivers/usb/dwc3/dwc3-qcom.c
-@@ -21,6 +21,9 @@
- #include <linux/usb.h>
- #include "core.h"
- #include "glue.h"
-+#include "../host/xhci.h"
-+#include "../host/xhci-port.h"
-+#include "../host/xhci-caps.h"
- 
- /* USB QSCRATCH Hardware registers */
- #define QSCRATCH_HS_PHY_CTRL			0x10
-@@ -86,6 +89,7 @@ struct dwc3_qcom {
- 
- 	enum usb_role		current_role;
- 	bool			has_eusb2_phy;
-+	struct notifier_block	host_nb;
- };
- 
- #define to_dwc3_qcom(d) container_of((d), struct dwc3_qcom, dwc)
-@@ -597,6 +601,74 @@ static int dwc3_qcom_setup_irq(struct dwc3_qcom *qcom, struct platform_device *p
- 	return 0;
- }
- 
-+static bool dwc3_qcom_is_ss_rhport_connected(struct dwc3_qcom *qcom)
-+{
-+	struct dwc3 *dwc = &qcom->dwc;
-+	struct xhci_hcd *xhci;
-+	struct usb_hcd *hcd;
-+	unsigned int i;
-+	u32 portsc;
-+
-+	if (!dwc->xhci)
-+		return false;
-+
-+	hcd = platform_get_drvdata(dwc->xhci);
-+	xhci = hcd_to_xhci(hcd);
-+
-+	for (i = 0; i < xhci->usb3_rhub.num_ports; i++) {
-+		portsc = xhci_portsc_readl(xhci->usb3_rhub.ports[i]);
-+		if ((portsc & PORT_CONNECT) && DEV_SUPERSPEED_ANY(portsc))
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
-+static int dwc3_qcom_host_notifier(struct notifier_block *nb,
-+				   unsigned long event, void *ptr)
-+{
-+	struct dwc3_qcom *qcom = container_of(nb, struct dwc3_qcom, host_nb);
-+	struct dwc3 *dwc = &qcom->dwc;
-+	struct usb_device *udev = ptr;
-+	struct usb_bus *ubus = ptr;
-+
-+	if (!dwc || !dwc->xhci)
-+		return NOTIFY_DONE;
-+
-+	if (event == USB_DEVICE_ADD || event == USB_DEVICE_REMOVE)
-+		ubus = udev->bus;
-+
-+	if (strcmp(dev_name(ubus->sysdev), dev_name(dwc->sysdev)) != 0)
-+		return NOTIFY_DONE;
-+
-+	if (event != USB_DEVICE_ADD && event != USB_DEVICE_REMOVE)
-+		return NOTIFY_DONE;
-+
-+	/*
-+	 * For direct-attach devices, new udev is direct child of root hub
-+	 * i.e. dwc -> xhci -> root_hub -> udev
-+	 * root_hub's udev->parent==NULL, so traverse struct device hierarchy
-+	 */
-+	if (udev->parent && !udev->parent->parent &&
-+			udev->dev.parent->parent == &dwc->xhci->dev) {
-+		if (event == USB_DEVICE_ADD) {
-+			if (!dwc3_qcom_is_ss_rhport_connected(qcom)) {
-+				dwc3_qcom_interconnect_set_ddr_bw(qcom,
-+							USB_SPEED_HIGH);
-+
-+			} else {
-+				dwc3_qcom_interconnect_set_ddr_bw(qcom,
-+							USB_SPEED_SUPER);
-+			}
-+		} else {
-+			dwc3_qcom_interconnect_set_ddr_bw(qcom,
-+						USB_SPEED_UNKNOWN);
-+		}
-+	}
-+
-+	return NOTIFY_DONE;
-+}
-+
- static void dwc3_qcom_set_role_notifier(struct dwc3 *dwc, enum usb_role next_role)
- {
- 	struct dwc3_qcom *qcom = to_dwc3_qcom(dwc);
-@@ -617,6 +689,13 @@ static void dwc3_qcom_set_role_notifier(struct dwc3 *dwc, enum usb_role next_rol
- 	pm_runtime_mark_last_busy(qcom->dev);
- 	pm_runtime_put_sync(qcom->dev);
- 
-+	if (next_role == USB_ROLE_HOST) {
-+		qcom->host_nb.notifier_call = dwc3_qcom_host_notifier;
-+		usb_register_notify(&qcom->host_nb);
-+	} else if (qcom->current_role == USB_ROLE_HOST) {
-+		usb_unregister_notify(&qcom->host_nb);
-+	}
-+
- 	/*
- 	 * Current role changes via usb_role_switch_set_role callback protected
- 	 * internally by mutex lock.
-@@ -749,8 +828,12 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
- 			qcom->current_role = USB_ROLE_DEVICE;
- 	}
- 
--	qcom->dwc.glue_ops = &dwc3_qcom_glue_ops;
-+	if (qcom->current_role == USB_ROLE_HOST) {
-+		qcom->host_nb.notifier_call = dwc3_qcom_host_notifier;
-+		usb_register_notify(&qcom->host_nb);
-+	}
- 
-+	qcom->dwc.glue_ops = &dwc3_qcom_glue_ops;
- 	qcom->dwc.dev = dev;
- 	probe_data.dwc = &qcom->dwc;
- 	probe_data.res = &res;
-@@ -789,6 +872,9 @@ static void dwc3_qcom_remove(struct platform_device *pdev)
- 	if (pm_runtime_resume_and_get(qcom->dev) < 0)
- 		return;
- 
-+	if (qcom->current_role == USB_ROLE_HOST)
-+		usb_unregister_notify(&qcom->host_nb);
-+
- 	dwc3_core_remove(&qcom->dwc);
- 	clk_bulk_disable_unprepare(qcom->num_clocks, qcom->clks);
- 	dwc3_qcom_interconnect_exit(qcom);
+---- ioctl usage in Thames (proposed driver for TI's C7x DSP)  ---
+code   =3D BO_CREATE(EXECUTABLE);
+params =3D BO_CREATE();
+in     =3D BO_CREATE();
+out    =3D BO_CREATE();
 
--- 
-2.34.1
+BO_BIND(code,   VA_CODE);        /* addresses the client chooses */
+BO_BIND(params, VA_PARAMS);
+BO_BIND(in,     VA_IN);
+BO_BIND(out,    VA_OUT);
 
+mmap and write: machine code      -> code
+                { VA_IN, VA_OUT } -> params
+                values            -> in
+
+job =3D JOB_CREATE(code, params);
+
+/* the DSP calls VA_CODE(VA_PARAMS); returns without waiting */
+JOB_SUBMIT(job, reads =3D in, writes =3D out);
+
+BO_PREP(out);                    /* waits for the job's fence */
+read results from out
+---- end of pseudocode ---
+
+> 4. Allocate input/output buffers with GEM_CREATE (mmap them via
+> GEM_MMAP_OFFSET) or import DMA-BUFs with PRIME.
+> 5. Run the function with REMOTE_INVOKE: the remote handle of the loaded
+> module, sc encoding the method and argument counts, and one (GEM handle,
+> offset, length) entry per buffer argument. The DSP reads and writes the
+> buffers in place, and the call returns when the DSP replies.
+>
+> So your compiled function runs on the DSP via the module-loading flow
+> and the QAIC-generated stubs.
+>
+> Srini is working on opening up a minimal example that can be built with
+> complete open-source tools.
+
+Sounds interesting as well, thanks.
+
+Regards,
+
+Tomeu
