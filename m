@@ -1,113 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796022765;
-	b=M1vnLnJRRLNO737LUqz7SNI6oKV68j/CHNgcgZhknQeRF9tPW9aOQx41TgUT4XMAhlDU
-	 XBDVz9RkUmEBeTw4KOm35cm/c32WfT3T/aQLXSSqzvjKub8UUcTnnxE2Mfhcdoqr9pSTS
-	 yVG/4uEilc+CQGPatJutqnuOyf0S31BqITl4xj0WwXoQxYtGCmHx6wvzsseBey6HD7gyn
-	 tHe606LjBzOAG3Jlpyu3PYK+sK1GkcUpLJILY9jhEfoHjyn1BxlQcvaztZ3cjkykwgBp1
-	 MpaBBbZggeTzitmjymGH2jsqTpqEpjZoJaQtf5rOB/CndRIe5wQNw95NwXHpM8P0FLg==
+	t=1796022766;
+	b=x1O/L7rdvYccL64raR+8onse4lmYa+Qh5IW6Stjpzr8flaof/2OG0/GBKNoa5julvUpZ
+	 PxlouQ6EB1DDUmrWqaFni0BvkNLRDh0vs2cV9QtjoppkJ5MRaCZAY4kcDxlUGwJyoD/QV
+	 ELZAuaTRf8L1MqZ4cCjba8qF8PNbNc3hQ4gw6N1oPy8JbpbLCVj07vxPvag+bzbmqqzx6
+	 Sw9aASajcIyar8oi1M0KUDoDmZMtSdn33OHg8fpMb1suWdM0lVxybqSTzHP63kF55zBzo
+	 ngsYLPqidwAy7utU3nRL1V3UbpsgVNLEf6hF+yNkAGm+iyWAJCAw9JviAMrMIziYqTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796022765;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796022766;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=MHg02cCZ8SQHa35+KIAMmKEgpy9ziFZMdZcydx5Eq24=;
-	b=mEe6eyWLCaQP2wwyvjMfZoTjbtXgQd+RQ9pSAc//yf+wDFluROX/+WZhUSHhFtefoqCb
-	 nS5ABFpCS1/S/7SGek1C19YX2ytl420POf9N0ADUirKQCSTSyLk53az36+BmqsIQKCqNG
-	 oclSrXuLi0y+BLxELuiPbbXMPAeNXAn+AyfBXQA4oa6IhNfJpSr9MXw9V7CftuAuWfp0v
-	 gje6eREKAbfUwyiFOF89LyZbK9eJsogBD5KyQCPynZFt+Ng9hyhmy2617UHRDm/y5Cn8z
-	 Vl/xfGt6LbWfrCLUFBhxPnW+lxuzI9RHWDSD00c8vnZE4T7IT7aG1lxzAKQP5II0Glw==
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=jUT6NJkSlv6SX7wxyKGJLaHlFolIDzg8PRipgUJJPqQ=;
+	b=rhHbmigrZKl3MGV1Skegah0E9TQePT3XZwb6FC1eSZeKahITw2wti4lnWm4j4uNxQX0X
+	 xL2cuKVm9I6R6/0bCCsRBStwGmFWSPhQ1lBcW9hxande5y9e4V7oNwJsqNqYyig3E44s2
+	 B/80UvUqeCfRkyyPD8H5qaZrFMg3qqbm6Bro2WDv2mvlIMOKO3j9Yu7Mi6IRsAmGUfz7b
+	 BWRY+w5/EM/IMz/tDIStzyyXhAwlvQ8O8RRKExtEOinRieU7FjxlDe/kUji/20t/SdwiE
+	 bZTWO8IsT2oqQVoz5f+3U38GvFxPVfuhWI+2fxgckxWOJFe8OdICxUJVoUjnfDJW9VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="KLzqJ/Ew";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YJO4Ga40;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YYN8moFF;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="COT6r+/m";
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B706606A699
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 07:12:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B706606A699
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05291606A33A
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 07:12:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05291606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KLzqJ/Ew;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YJO4Ga40
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5GHkV3991667
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 07:12:38 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YYN8moFF;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=COT6r+/m
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU6nGL21640866
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 07:12:44 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	MHg02cCZ8SQHa35+KIAMmKEgpy9ziFZMdZcydx5Eq24=; b=KLzqJ/EwGU1818YS
-	oQravTHIvj8j/WvlMD8ZkEipSnM+etzkpW/sS4uyV/4em8ExaEJ70OFdroLiGO70
-	lhP1SywKMdzN44+RsQ1qJzpvbwvpHtm+eVDZpPl5I0mD3XmYm1rBSlL5+QHe8Dyk
-	2SBjCOx5dHtjkAnIoYRigJBKcExMmJmM8m10wwnoeXl9Ai0TbS1e+XRI27IbJfRq
-	o0gi/sGt6tDkU+15isGn2UGWZ37pUuaJCbEJbXRugrpADTVTz0WCVkYC/81k0sFL
-	rH32Z9klZ8bz+6qb3uRFPmK7COiZzlwQdt2v+AOtQWf25ywn9EO32y6B3sBzhoNJ
-	5Xalyw==
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j90c1ru06-1
+	jUT6NJkSlv6SX7wxyKGJLaHlFolIDzg8PRipgUJJPqQ=; b=YYN8moFFGnjY/I2i
+	D757YUQqnvhCxB6EOhbhIvYypCjcs92uPRYQ368X4UaCYC67T4Tw9GLAd4MaGbHn
+	1Vj3QBRwXOgKa/mCyKNeBvPa4118aud/i+PF6Llnt0e5mIzfWQxyYjUDH1hhL0c5
+	52IoW1IC/a9p2JRa3vldfd4uRrg+hCECxQ7hI2cabTBkXv4K+DIsufkBtJ/a07X9
+	J+8OBsvqtjKLmHecLtwStZ8Kmtrdg5aIJlpFcr74gJOS/1AIvntdpdrwoVstFAkT
+	AEjPQd+rBhtnDL1dN5yLgHRpsRmrm18emKE7g/YYfS4oKCCmil6pMhmrFmKby6k4
+	ijkEug==
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9477g2vn-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 07:12:38 +0000 (GMT)
-Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8a079256596so7181799b3a.0
-        for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 23:12:38 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 07:12:43 +0000 (GMT)
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cdd9fa2a558so8095286a12.0
+        for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 23:12:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796022757; x=1796627557; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796022763; x=1796627563; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MHg02cCZ8SQHa35+KIAMmKEgpy9ziFZMdZcydx5Eq24=;
-        b=YJO4Ga4076E9y5dt212QVyAOxFpdrdgP+DvsuDE0YEgqGmZ4RDcAJGMUrq2LQXq1p5
-         N215clbJ30o+l1D9kkC+c2PptV8A3fWHOPIrD3qyOWji7zyvTHVFqrC2su/CnTn15x5N
-         i09W6psoh8/sPQNa/bbTDt+j/ZK5bArJ7hAKQT3gNW02sx9Rq/SIfkb8WTbQzwULNdSx
-         V0BW7dasAHiMcNIUzkchuUhNqPYoMho7I/mE9liejQt2iHPvMA1EXnsPCMiSj4T1AnjI
-         bvH+o6WNlyO0NUUuMC/0tObUsbeE80YZA0RM9V7it7dYvtQ5/SESd1cRvKSO0+XzGumq
-         2jJw==
+        bh=jUT6NJkSlv6SX7wxyKGJLaHlFolIDzg8PRipgUJJPqQ=;
+        b=COT6r+/mOVhONmIoAK0jmcJaEG3wsHEEJqUN53PdmcJb0PBukDsI2Umc/DLClP8yRP
+         t3eQddX2QuPSFaLEp7N2vi1zRD6DM0CN0yUwUKw127zxwh0p1UkZWcbhsPI638tQDT0J
+         lfY3Pys0HvQ6U3m/8TgoGFCTOJaOC8AflJ82APURtOCYOgOG0911YUfJG+uCVgODM8Cr
+         K/BnT1WC6wXa+UAlCgRo0nXVqXueJtKxE0wncEq0lbUL7s5dliYIBLxAMJ2L2hbfPdVr
+         0Gmhog+1M5DXLj2SZNT33AHYlaCemKM+nY9rQBQXhzWlo2hvF1Kf09r+63sPaugAl3CL
+         8QrA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796022757; x=1796627557;
+        d=1e100.net; s=20260707; t=1796022763; x=1796627563;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MHg02cCZ8SQHa35+KIAMmKEgpy9ziFZMdZcydx5Eq24=;
-        b=jCG3QxZPA847lrP46DkOCOZGK6vY2oW4NE9hL9/oRTnwrCttM+qfrhSaWX5pQIUfet
-         ifSGzFOhztQXwtOzWmAW3R9YdFOAn7G7aba8uFwKbDXS6G4R07ArxxhklwbC8tcSMGcI
-         ODPvI8TRTgRbbSQ5PPAH6y3Sq/WzF62G43PwBiyXbvlZGE+MxE0sHWKjX9PoIHi2M2Ew
-         /aSbRoxHCvLfvqIg/lGFMHiX4uvnfi09XYXJIZlbvC6i5ZRn/iMdkTwh6wn86IgW2mSu
-         m9rhvXE/B16hC4MFSI/XgDLsKOJQNbelaVBj3v8QX03c308C6GOwmi7bBMObFB028bqR
-         ELvA==
-X-Forwarded-Encrypted: i=1; AL+hErHa6fWFsFHGDNhw8wNMFsYkOr1aNddeeXlFHbr8udcPhzJdwdV+ViBL7htNUHE6fE6GRkiHbGSpaggGQLg3@vger.kernel.org
-X-Gm-Message-State: APuU4Z+hgYruY68bMeWrpGk8+dVAyRVbnLvtD+FrRgS7ax3F3TikJvsf
-	KCtg+Or3LHnBNc2jQaFGSZ7wCPJeXvEo6t5goT5H/qFSFGMjjVsZfuyAeOnuJGMXobQWI1yZW2t
-	XNUV/VgrnhUW/Oq88WgfU1lzoR2fc0Z7vsl/mzfNF5LViz71CyyBc82lh/mxATl4S1bcz
-X-Gm-Gg: AZFdTZf7JfUwEnXs8KS8T9rGYD9kwrJGOfgYGXO30m0R1m2fTvjOPgnQbCNGq3xgJcc
-	6xZT6xlM8uNgYiqfW6Lb5wETCwFrEqDJvdCKKxpJmR4PLGE+Lcz+qPSMggJVTvsTHF1Px5Lgjj9
-	I0ipqXmtdRnsi3sNWCRs2XH91dpBQPwZjyEf+M1znbmQhD/lvRajBld6Nw0Y9MWm9FHpcRtcp36
-	6Xw+C36vNBPKm0FkK1Ad4gNOD6uiGR8rhd1vDr99JXGCYEXMeuj10pQK4NFPyDBUHkZYCCi+q/X
-	yNi5BHrixQJIDkbDEljNZhaFFhjYk43wMGgHljMR0t9nQY7kkt3oYOEgDfp38IkqUSuL81lTIdZ
-	tQ19SiiRQ7HNHreExLS7YFiEhhq+BEtoswaT1aUT1V0sm0/pu+6oDFCwArxELnptvyKB+yGysXm
-	ltBZZbXnYQ6ySGpz0kemEKPSwgXlpvUoE9SrA=
-X-Received: by 2002:a05:6a00:1ace:b0:8b5:d6be:3ded with SMTP id d2e1a72fcca58-8c87b9cf672mr33429152b3a.10.1796022757203;
-        Sun, 29 Nov 2026 23:12:37 -0800 (PST)
-X-Received: by 2002:a05:6a00:1ace:b0:8b5:d6be:3ded with SMTP id d2e1a72fcca58-8c87b9cf672mr33429130b3a.10.1796022756739;
-        Sun, 29 Nov 2026 23:12:36 -0800 (PST)
+        bh=jUT6NJkSlv6SX7wxyKGJLaHlFolIDzg8PRipgUJJPqQ=;
+        b=QVsUSb1lnx7+/CkxIuf+uvhtJGUCCHcQtMxNwUBBn0d8NraDA1A7bCvQ3CVyGSNa5J
+         oqCgynBDXK8EeaIk4XsjYNVR53IjA55oX2aKVT4XZZEXvNHawVORMEETGSAqH9Nqgqg0
+         V3h29q5vbAJ5uV/OH2Akmtjo3+Cwun4wqxvTw4FaEVZ8HcLVH5bQY8bFWYoka+0EDDeE
+         ikXM2iS1SjGgdB4403OXoNQLWVh0YrKzxRSsZmLxm5OtUU+1uy4VzUp5rn4SZqMo+c4o
+         sEfw09YpdeRDqVzvtH6DEdgmb6UDhF00qGl8uUQ/FVZBm34ZfolDLQKBveDwyBO+sz9W
+         DknQ==
+X-Forwarded-Encrypted: i=1; AL+hErFPOTLP6X1Zc/GFneR/BTS4CiUCHVpI0rS3plyG+JjFl6K1G5YQKi+wk5chCDJMAjcPVbxuiqYSeKOopi6d@vger.kernel.org
+X-Gm-Message-State: APuU4Z9TnbDQgz8GqioEIvJY2mANKJLb+j8qwO7/o9Pdg8r13Dx9dvCh
+	YE723+OKaBmzKar+4Bte+L/pMdP+b2hYgscUeTaM6iAXu1vt94XzDVPbPVtcB7OmUnPJrbsijE2
+	c7QHcHKs3q8T5ZWX9HBwWf7n49qr7+JxD69mSNGX4C0Uv11W10IuPPfIGCW60xWbTBp/u
+X-Gm-Gg: AZFdTZf8QhqqmxKgKsingM5bHCv5ANnxuvEzWZspFHxD7onekq8hrmvDI8gLr34/dgO
+	XI84kUruw+YMZ6xPkge+AEFLJ7GlSWGNLrvVZCD4dTwX5f32SEG7zyNfrvqlFOt8Dw2Y8bvEAe+
+	BJpo3hVPAoBQlDxiGAQMRpUfhHpJPbYxFlcevcyIofICrflvs5pTJTYxTCvslZxTkYpjy3lbo59
+	IJnRZ8G2xykkWrtyuKwn8RIzIGFPneHZYVBtsh+9wVs6+2fs9gwWwi3zEaiwg6ERIoOz4ntGjBL
+	RIX1ym5eB3LCyJO2D7D3hp5wSBrrYmviUzXoeQjzZY3PrCmqhNsRmVtYa5ezbg6iQnkNhyEHcvi
+	YoIyR9IGlj5sCNI5pfZnz7a8FpxIflCr6mv+JfeTBCH47RBDu77AjAuAiA5Jxt7zFVI5WpVV0kE
+	0pxsN2r+Yzh7Z4UmsXYEIL4q+iqYHDURaiN94=
+X-Received: by 2002:a05:6a20:6a21:b0:401:350e:c451 with SMTP id adf61e73a8af0-4014b65c5a8mr38378831637.23.1796022762844;
+        Sun, 29 Nov 2026 23:12:42 -0800 (PST)
+X-Received: by 2002:a05:6a20:6a21:b0:401:350e:c451 with SMTP id adf61e73a8af0-4014b65c5a8mr38378802637.23.1796022762371;
+        Sun, 29 Nov 2026 23:12:42 -0800 (PST)
 Received: from jiegan-gv.ap.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87343f726sm17842394b3a.36.2026.11.29.23.12.31
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87343f726sm17842394b3a.36.2026.11.29.23.12.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 23:12:36 -0800 (PST)
+        Sun, 29 Nov 2026 23:12:41 -0800 (PST)
 From: Jie Gan <jie.gan@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 15:11:32 +0800
-Subject: [PATCH v2 4/8] coresight: tmc: move trigger_cntr into its own
- attribute group
+Date: Mon, 30 Nov 2026 15:11:33 +0800
+Subject: [PATCH v2 5/8] dt-bindings: arm: qcom: add QECP owned CoreSight
+ STM
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-introduce-qcom-qecp-feature-v2-4-dff9ae87327b@oss.qualcomm.com>
+Message-Id: <20261130-introduce-qcom-qecp-feature-v2-5-dff9ae87327b@oss.qualcomm.com>
 References: <20261130-introduce-qcom-qecp-feature-v2-0-dff9ae87327b@oss.qualcomm.com>
 In-Reply-To: <20261130-introduce-qcom-qecp-feature-v2-0-dff9ae87327b@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>,
@@ -140,102 +140,144 @@ Cc: linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
         devicetree@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
         Jie Gan <jie.gan@oss.qualcomm.com>
 X-Mailer: b4 0.14.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796022726; l=2246;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796022726; l=3463;
  i=jie.gan@oss.qualcomm.com; s=20250909; h=from:subject:message-id;
- bh=MIBfbsKccMiueF3KZvIt5FSi7AzfOgHA8XFBa5M3i90=;
- b=g0tQU9TnZIr3q3+3shpzinhAgTy8cw52gpIPPo5Kd9bxpJ3ABDAn+WADu6pCjBydbNyNhtvhs
- CNHRkHqITURB/B3I7kad/5UHBRqjH5a9uDRYC5jBXOpX+krlt7NrRtr
+ bh=ZEnpVL/GgFx0FtJvfFuWgYw2uVeP2HxKQ7TN+wCTOus=;
+ b=aX9zJBw5wK8E77T18PGv4fkMqcrQCSbATBPft9MmO6aDWEVIgTDedPtISt4qaKaH9H+yJsjAZ
+ 6YuWKKfMFStDxzKOmWvmIOvqLVKNT6N3IwTIXD2mkuEnbAsZkjXGUgq
 X-Developer-Key: i=jie.gan@oss.qualcomm.com; a=ed25519;
  pk=3LxxUZRPCNkvPDlWOvXfJNqNO4SfGdy3eghMb8puHuk=
-X-Authority-Analysis: v=2.4 cv=R7+WitRX c=1 sm=1 tr=0 ts=6b0d21e6 cx=c_pps
- a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+X-Proofpoint-ORIG-GUID: Nn9UKPY3JOjEIf45JOsj1ImLtkx9-nqD
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAyOCBTYWx0ZWRfX/QWVsyq3DrMk
+ PWgOYR2uJD78oJRONX6YFVs1t92D5RMo5iRqC2Qpii0+iX4YJdHc+vwuUn+WYYwoEIdvE2YhWVn
+ r8fmOcgP/hgrViBcWeXmg/cOT9A4SIA=
+X-Proofpoint-GUID: Nn9UKPY3JOjEIf45JOsj1ImLtkx9-nqD
+X-Authority-Analysis: v=2.4 cv=CN6/zhrD c=1 sm=1 tr=0 ts=6b0d21eb cx=c_pps
+ a=rz3CxIlbcmazkYymdCej/Q==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
  a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=EUspDBNiAAAA:8 a=DZ_xrzPcl-DwYl4aPPUA:9 a=QEXdDO2ut3YA:10
- a=OpyuDcXvxspvyRM73sMx:22
-X-Proofpoint-ORIG-GUID: Y2FJYm7XvB1ekUlMv8jlcctZ7O4ZTv3P
-X-Proofpoint-GUID: Y2FJYm7XvB1ekUlMv8jlcctZ7O4ZTv3P
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAyOCBTYWx0ZWRfXwWYHbpDAzzp9
- Z2Ha+yzkI82xAKIFEGJRrs96pOdPG8XeaUX9BVZybgA6AXDMRUW9UGPoa8Zx8XU+kZOnKsEh8+3
- gboTsaDHGH3MhlNmVTcv1+g7s7Dbl4ZiZ+4Ty1XaeKqj0CNcQk/1qox+D5oX5pD1BvUSQMqFErC
- mwc2OH67O+CBeNgmAB2+ynDKvsQ7ew2UH4I0lvuBLIjRiHLoQ2BEoRqCUGGkvI4pSaz4LDcWOJP
- ezFTqnqzUPAbXr/ykRu5T6tYq23P/kw+8783yNK2Zp+BPmpWZhvLCYz12wV+3WgWck6xwn84ofe
- A3rc44BOVciWXf8OQSrgosMdvpT7ed+kf+aP2Mx7gyy8Ept0a52qd/ZwUsnSMWpBUW8dost+KZN
- M1kZeJqLmewZDPudOuphunIeshFjQk1apcG+yf/t9gC/N0Tuab9aOgpIWiVdFBHYW3xl60+vj3m
- dDHkkIqqXeZstEapv5A==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAyOCBTYWx0ZWRfX+Y1FAOLNQb2w
- GaEilpCXzj88ggNSDIQCrKoC0GSt5muUAvXixCEGGJp0c9M1AeEN4i+HUXUFALVDN5fCNYBo4aO
- C1qGcybPbloD+lhA3Cifr81V4eEJPIM=
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=gEfo2CItAAAA:8 a=EUspDBNiAAAA:8 a=bvj_MyEvAZR4VjOIp38A:9 a=QEXdDO2ut3YA:10
+ a=bFCP_H2QrGi7Okbo017w:22 a=sptkURWiP4Gy88Gu7hUp:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAyOCBTYWx0ZWRfXxDkpack3Iy8h
+ +Ze6paDnwJwmWviyBukvDhor6XS2E1Vv//8exIhi5uO/yXjvH7SF8KvB5HgtIiMQ52BHlSboGcg
+ OADeF5x4fqHOvJCjCp3v+Q75oJBg2utOan8/+kajRMvAwpb5uBCTcZs8yJeBA0nl1vJtgR8sqe0
+ q6X/PkT0Tdvtd7fA5p4Y2rhnY8trkrILFCmNj1M3lWshpKVY2DOjVdh33AQ25jJXiSOMMMgkEtS
+ fEtE1NT1DF0KqeB7M1WMnQ+D1a9AlmoApnHh+OQ7QDEwlm5ReBSbHr7AioTeukXSbFH70DOYesn
+ IFhcEeqb3T9aoDGCVLQ0oaFYZWtx/yW4Lc62Tu/9kNdPbJb514MBJKT9xlbjRjcuMlqalntgSfd
+ DCUexbTUUyjEoDnM6f34Rl4flO250I9EohBviLRoK0JwXztR9dPhn8gqrL1aCti86v6jVpOEJQC
+ P6tceXMz9gDUZNxfkWQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 lowpriorityscore=0 malwarescore=0 spamscore=0 bulkscore=0
- priorityscore=1501 clxscore=1015 impostorscore=0 suspectscore=0 phishscore=0
+ bulkscore=0 impostorscore=0 priorityscore=1501 spamscore=0 malwarescore=0
+ clxscore=1015 suspectscore=0 phishscore=0 adultscore=0 lowpriorityscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300028
 
-The trigger_cntr attribute sets the value programmed into the TMC_TRG
-register when the TMC is enabled, while buffer_size and stop_on_flush
-are consumed when the trace buffer and the formatter configuration
-are set up.
+On the Qualcomm Hawi and Maili SoCs, a CoreSight System Trace Macrocell
+(STM) is owned by the Qualcomm Embedded Co-Processor (QECP). Its control
+registers are only accessible from the QECP, which configures, enables
+and disables the STM on request of the operating system. The stimulus
+ports remain accessible to the operating system for writing trace data.
 
-Move trigger_cntr into a separate unnamed attribute group and add it
-to both the ETB/ETF and the ETR group lists, so that a TMC driver which
-does not program TMC_TRG can expose the remaining attributes without it.
+Add a binding for this STM. Both the control register region and the
+stimulus port region are described, as for the generic CoreSight STM.
+The control registers are only accessible from the QECP, whose firmware
+identifies the STM by their base address. The firmware service used to
+control the STM is fixed for each SoC, so it is implied by the SoC
+specific compatible rather than described in the devicetree.
 
-The sysfs layout of existing TMC devices is unchanged.
+The Maili STM is compatible with the Hawi one and uses the Hawi
+compatible as fallback.
 
 Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
 ---
- drivers/hwtracing/coresight/coresight-tmc-core.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ .../bindings/arm/qcom,coresight-qecp-stm.yaml      | 76 ++++++++++++++++++++++
+ 1 file changed, 76 insertions(+)
 
-diff --git a/drivers/hwtracing/coresight/coresight-tmc-core.c b/drivers/hwtracing/coresight/coresight-tmc-core.c
-index ad2c99eae5ae..2361bb3d652f 100644
---- a/drivers/hwtracing/coresight/coresight-tmc-core.c
-+++ b/drivers/hwtracing/coresight/coresight-tmc-core.c
-@@ -559,7 +559,6 @@ static DEVICE_ATTR_RW(stop_on_flush);
- 
- 
- static struct attribute *coresight_tmc_attrs[] = {
--	&dev_attr_trigger_cntr.attr,
- 	&dev_attr_buffer_size.attr,
- 	&dev_attr_stop_on_flush.attr,
- 	NULL,
-@@ -569,6 +568,16 @@ static const struct attribute_group coresight_tmc_group = {
- 	.attrs = coresight_tmc_attrs,
- };
- 
-+/* trigger_cntr is programmed directly into the TMC_TRG register */
-+static struct attribute *coresight_tmc_trg_attrs[] = {
-+	&dev_attr_trigger_cntr.attr,
-+	NULL,
-+};
+diff --git a/Documentation/devicetree/bindings/arm/qcom,coresight-qecp-stm.yaml b/Documentation/devicetree/bindings/arm/qcom,coresight-qecp-stm.yaml
+new file mode 100644
+index 000000000000..1461ee294739
+--- /dev/null
++++ b/Documentation/devicetree/bindings/arm/qcom,coresight-qecp-stm.yaml
+@@ -0,0 +1,76 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/arm/qcom,coresight-qecp-stm.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+static const struct attribute_group coresight_tmc_trg_group = {
-+	.attrs = coresight_tmc_trg_attrs,
-+};
++title: Qualcomm QECP owned CoreSight STM
 +
- static const struct attribute_group coresight_tmc_mgmt_group = {
- 	.attrs = coresight_tmc_mgmt_attrs,
- 	.name = "mgmt",
-@@ -576,6 +585,7 @@ static const struct attribute_group coresight_tmc_mgmt_group = {
- 
- static const struct attribute_group *coresight_etf_groups[] = {
- 	&coresight_tmc_group,
-+	&coresight_tmc_trg_group,
- 	&coresight_tmc_mgmt_group,
- 	NULL,
- };
-@@ -583,6 +593,7 @@ static const struct attribute_group *coresight_etf_groups[] = {
- static const struct attribute_group *coresight_etr_groups[] = {
- 	&coresight_etr_group,
- 	&coresight_tmc_group,
-+	&coresight_tmc_trg_group,
- 	&coresight_tmc_mgmt_group,
- 	NULL,
- };
++maintainers:
++  - Jie Gan <jie.gan@oss.qualcomm.com>
++
++description: |
++  The System Trace Macrocell (STM) is a CoreSight trace source for software
++  instrumentation, made up of memory mapped writes to its stimulus ports.
++
++  On some Qualcomm SoCs the STM is owned by the Qualcomm Embedded
++  Co-Processor (QECP). Its control registers are only accessible from the
++  QECP, which configures, enables and disables the STM on request of the
++  operating system. The stimulus ports remain accessible to the operating
++  system for writing trace data.
++
++properties:
++  compatible:
++    oneOf:
++      - const: qcom,hawi-qecp-stm
++      - items:
++          - enum:
++              - qcom,maili-qecp-stm
++          - const: qcom,hawi-qecp-stm
++
++  reg:
++    items:
++      - description:
++          STM control register region. The registers are only accessible
++          from the QECP.
++      - description: STM stimulus port region.
++
++  reg-names:
++    items:
++      - const: stm-base
++      - const: stm-stimulus-base
++
++  out-ports:
++    $ref: /schemas/graph.yaml#/properties/ports
++    additionalProperties: false
++
++    properties:
++      port:
++        description: Output connection to the CoreSight trace bus.
++        $ref: /schemas/graph.yaml#/properties/port
++
++required:
++  - compatible
++  - reg
++  - reg-names
++  - out-ports
++
++additionalProperties: false
++
++examples:
++  - |
++    stm@10002000 {
++        compatible = "qcom,hawi-qecp-stm";
++        reg = <0x10002000 0x1000>,
++              <0x16280000 0x180000>;
++        reg-names = "stm-base", "stm-stimulus-base";
++
++        out-ports {
++            port {
++                endpoint {
++                    remote-endpoint = <&etr_in_stm>;
++                };
++            };
++        };
++    };
++...
 
 -- 
 2.34.1
