@@ -1,105 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796035800;
-	b=K8PueuG9kwkUQe6ZzLuAtETqBlY6HpaV/8kQv8qZZkN9yMf2LpOYozVf9rqunua69baQ
-	 /n3DZQpk5lhxiA6FeBMUpBT1uiW6A6lL5PyBgKEVMXz/3o+xBpBJMLpzfHe2PiK07l9Go
-	 yvzry9STZkLOjQ+aHQ6nTDxB8mnmDPT/Lkv3tnqDCr/4ers02REO8w3VzJhcZvwLS+aKd
-	 99wZZkAWJx4UJDJ9loxgQrT7ySmI1bI+680q1UFqkAMUyxsValhMA3GE1UNlWCvzW0PpS
-	 3Uwwb83hhe8G6s6e+/xEiYhgjgQWrw31rKiCFYvZsBb1g4XZBs2U4pZat5QPDACOTAg==
+	t=1796035802;
+	b=AWtu6go+BniR0/C/KwCoEjNaWyl2epB8XTDKLZEHAuSOuD/S1EPHm9E/pW+0jlkV2PNB
+	 shEjdNGgeMrzED8a7MZJRhlkzgjd/047645XXZMlmLMo/Ey4E5lGUG4qWghxRv+nW4h/Z
+	 RWdjnEQ0uTK22L1f03EeP1eEHgn7OEDCwyyVYD4eIETENCZEuCSqyJPUsCwyuEE9K8W2s
+	 geXlvRRiaGqZ0BDNIUiw/z2N/lOZfwxFcakjgWjJqdDS4exg0jubkb9ETL0Bh/hvw90B/
+	 RSSmqh4MXDRthMeSLyYVdfv5NPCkWRxiC+qjqXbwdMy7fb7u7A3kPXeAjZIz+Jwb5BA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796035800;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796035802;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
 	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=ej6PCgJE3ZhJBnOfI8XODB8g92rd6+eHiMAmNjt03NA=;
-	b=guv/vozzLbzSA6TsKhWhwRs9sSdTtK7blLH03Ii/cPuUJ4lzn8JonZ1vY5ZSuAJd/EeW
-	 Rn/6H5rNb89A/i2G8JMnAy6V728oZVSfVGHsd1edI8xHEONePYxq83eOcuQwK4KxHDCvY
-	 SqRicHefYLGnFdwrlZNcfsMbHVHbSMfIEaP4X+XVYz4IkrVgNSl0TFqPojzrK9lZq89MT
-	 XRJ9bR1M8atVszeDboPqVzRmvwD7Vd94N1fZrlEQm8erW2XXMyQY03UrGuUfQ8bzTU/hW
-	 CIQGBh/RMujyk2NsqW9Herzl3B++xS350yy52vBoldtZ1M6t/7K2005VTyg2MNHa5PQ==
+	bh=OnNvaGswt+cROF2q4aJ4ZEaL4rPRyJw584DkCRKHxJc=;
+	b=f2XHzAmfsXcJPDU63M5z0LjCDvJ910lRXNH0rtX5DQ+8HLqJceEaMPgiAAXiirHSrp5u
+	 XEc0+fdgG3rjr9/ogoiivNL1InnDfDAf9H1od96Uwqmb26TcDDuG+vmwdyYGvBKk6h0At
+	 GUdzpGfloOb+C6SbsZNmJi4KIg1eWzozJEHI3q7XqFBiA7Kc4wlDC5vqTq+e+ZyExzm9Y
+	 KIg6fYAbSlTKZSlfxidX6SVCfeMI2hpdGm8K5lKC4OUTcU9VJp30MiC+t1j2m0UyIwWmN
+	 P/nbX+ozVfDD/xVKVZn4TDBt/Kbi4g/2mjBkWbDIEwm8il9deK/koOMzbNwEOFPWqbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="eW/CCSgU";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=f37ggM+1;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mE1t9OZf;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OxtqhRiq;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 967E5606A31C
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 10:49:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 967E5606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF2CD606A681
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 10:50:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF2CD606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eW/CCSgU;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=f37ggM+1
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9VAHw367315
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 10:49:58 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mE1t9OZf;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OxtqhRiq
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9V4K43220124
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 10:50:01 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=ej6PCgJE3ZhJBnOfI8XODB8g92rd6+eHiMA
-	mNjt03NA=; b=eW/CCSgU9620wJoWMVMCB6HDdtKkKfb9o9PNoE4KIrE6ETBaKba
-	yrw9s+Nh+kM2cg0YP+kl4udymZ2d+SuFUG/SAgKfa4XdtSQkl7V9myWCSHL1YOy7
-	rSmsKhxqrpapfMsdHWJSkr2X0u9nDwsiO5Pj1JIi0Y4nA/C1WUAOEIiQUzwfOjW0
-	hhxVN4kKEpCwYs+Ui1AIt4zrfDSEK3Dt4YZb5EP4R/nGi1aMRuKjT40YGixzsN2i
-	ChoIX++QVyVjXSl6cQDj8kHycNRfaA4KtZ+RXE4TndYRXAjSbbWc8+AfcH03dPG+
-	k4VeUNX1HtP1vOzB33wG4TzmCUZYV5yMLkQ==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j90c1sq9r-1
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=OnNvaGswt+c
+	ROF2q4aJ4ZEaL4rPRyJw584DkCRKHxJc=; b=mE1t9OZfvMwUtkdm4mFaW72AFOE
+	z8luB6UV94iyH1PCnLvJx2VsX6Jvqj5MEKkDlLeIhaM+U2ZMeiEJ838D2NMBoRQy
+	irTcFJmlw1tQKWdwZwhJF+636JoSfXE63hBOAU6JC3WbHWM770vNMKyOC1utUabs
+	cUuXHouvoMtCwTMkzV2u0ggTngxLS9DDtsoiLluQ+EjzMu0VqjdM2vm5VqOpfr9X
+	XuOrxVXlGo+7KVYeBCY24Go9s2qewBG0bpuDbsauVqLGkpa5DPYCh5CLD97PD/bV
+	2l81kqLllxuuyglu4YL5dzKu42G9tx4+i+ixnWNgwiBUCakDFCV550KTJCw==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7mnep8v0-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 10:49:58 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f37c94ceeso1759090985a.1
-        for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 02:49:58 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 10:50:01 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94960131b4eso937202185a.3
+        for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 02:50:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796035798; x=1796640598; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ej6PCgJE3ZhJBnOfI8XODB8g92rd6+eHiMAmNjt03NA=;
-        b=f37ggM+1+wTIk72C28wAqc3sDeewaGfeQbAb3rnKxI2/JLl9/vZjmCoPF6EwrQoSsn
-         6Wnj21WCPpPIKQbs1uE48YKQj50+ia3YhKldjU+Z+og5ZOZj8NH2N1E0WB6x191LZZtM
-         h/ZLvCwja6DBLDaFVcGQOUefSglzhBOIZbN7X3Q7BO4mGQnn7ZMuD3beQaYp8R/N1Wsq
-         D9FZ5AcgABWAvW4nXeXj8mgQf0rFyhRkkS7Y+/s3U9d0XYfYYDbM4LJRAeanbIb8eGx4
-         ex5/oOiN7lEMYCUwaYm99qz0JAnHxB+i3+oZu3wzFdraBd8kcx/V8aHaPqMPSyr2sOe6
-         S/AA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796035798; x=1796640598;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=oss.qualcomm.com; s=google; t=1796035800; x=1796640600; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ej6PCgJE3ZhJBnOfI8XODB8g92rd6+eHiMAmNjt03NA=;
-        b=dFM46BLkVTWx+2Jz4yFzhWLzAwNGX4jA2ImFTQqz78L4BhYuR0oxNuA5RSz/7F6k8F
-         6FCuVItZgNgUFI/faR6iB46PTOxhIW+VIRk8szBa/l26s2kUk5zP74UlEwtifuZu9ly/
-         0cf3he+Sc2m+NtG/YcqlyEJEezA1K47Twzlas0pS9l3GFRK8vS2uLxBzEx4GwLMfuvCE
-         KQbet9Uruuck5JRBCVxgVxKBdizh1nnZ10nBJICj9Ddgv2V6aZpJGmO7IaDYEDPW0SMi
-         RzEPfL/zjG/O/PJA5BbKsEmnFTvZOTyK1fo6ktgtWrZx5jBIOhWXZT0L8/t6n3A+6kiG
-         f+SQ==
-X-Forwarded-Encrypted: i=1; AL+hErHiSD/+c9jKsgPRj2LUHEYIA+qYZhsxmSXRSmVZB+cRp4w6Htj5khEFga27gU6mjnokaI2rT0eH2tj3PfLq@vger.kernel.org
-X-Gm-Message-State: APuU4Z9ca2n5dJWNQ5bw9S84Z6wyVUzFtsAcIJyGvu9PanycQy485Ty8
-	E3PKrZnHm1cOdce9ZdcJZiYFIdA4BBgOsWnTUC3sugJlp+U/okyRQhglt2aH3T0KkvZG3lYdOuF
-	uW+E5aA08mx5lYlG9Y4MWdKDsZNceuiR/mauhvfZvVVqaLMMKY90fDtkNN0grqOGxJtbM
-X-Gm-Gg: AZFdTZcQyAd/t1oXjERDWxJkpOiAly0MAjTxHBY0SorcHJF/TzdL9BRrKId0iq/lYYI
-	A3YhUdjNzIxizwwyv9niSAhrCzkqSOi76Ks9Ed7bQ0eJpoXIzSb+s2kBsl0lhdELNC4Iua2lMAf
-	4dhJ/L4NbFZnIq5Aa3GP1oTKTco4mWQ3knvNnsicCA90mg2n0+dURPcrgLmm2rRHDW4VPXeGmjV
-	QNRpAWU7vCZZp/4S9psMhgmVC3LmdYy/PdDCAyfCXPgdcndWHDBd94pDQPqOK/wFhkuVlauRjGA
-	36OO9Np9vPqhSGexyvfV/oo7VcTP2wLE70nkKQCT9sfQtqQy3VRr+jlvus+OyPqwAwmb6rcQ+Kb
-	/up4jPWs20QV14yx+NhCdcAb22WcqWl16gUnXHAxnp4zzDePCYGHYyFuf1TqhCqhRVjav6tC3Kw
+        bh=OnNvaGswt+cROF2q4aJ4ZEaL4rPRyJw584DkCRKHxJc=;
+        b=OxtqhRiqTkPd4fN323gLWrkjuLb1juf+tVn7CX2yVz9JZk+5S0fLpGrJ/VfjxzcGoI
+         uMvEVfbDi96HtqAObBw0cRPCMcvcrdqw+GOC58jRyUIYXjbmwgeEYGPnObSMhq/2A/qZ
+         wXY7kqDcR3wzi9QrhQFPX87EY8MOYkpoDbET3pNDiYsWCZ75GMzUGo2K23mNYrmYJSv3
+         Ikvt8BTEYdd8ciI+jxledxLClURyTYGG8PotpyT4pY1PCKQqP2Jikb5SLGDarpKOOCSg
+         ZOuUTrKnyL+ndpMFBfJjtcbF3tBLFMCXrqPPsox9zdYUbv4SP4AltRMvBT7oipIYn32b
+         7egQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796035800; x=1796640600;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OnNvaGswt+cROF2q4aJ4ZEaL4rPRyJw584DkCRKHxJc=;
+        b=xMyxPaD/opjimXpR0LI0p11oAtE5ollQBJQE/XmsLXeONLcX047nEmFlcJMalS7fid
+         fJbOt/NSbMvRYUI+tVnHjUzjLUK4nJzoq19Zu3/lg4yOZvdTJ/2Tt3h64jA6+zqbzun9
+         JsKuSTCE0HX4j0DrB9/oVs4NOJKmAN2c11Smc23CDyf5QRKTKDyYX4iRNovrAq0RzIk9
+         dQZQYK7VVvj3DMCVeQPfrQd5dyCOpXARinabxy1HrgmE17St5iVPKOjrmwag3ltLBD5g
+         vq5/0P8sD2L1kpcQI5WGF/C9smrWACZR+23EUF/soJCWbbm3orp98nNnVxT/IyhOqJ3+
+         CjHA==
+X-Forwarded-Encrypted: i=1; AL+hErHuX+17gkAb6eg8N6MoD8SaxDEMQ+u9/nYoQAviFlUdbpwE7l6fnVr7GdhRrcHyWzZunIen45zKEbr/Vpba@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Gt6od2ZzUmuTs6HMk4MFqxKqAOX1hpI1rUrerCOWlFpVN2U+5
+	byDCCGxR8r5zgarkfncHNeOpfc6S0s1FZvYGL3gCUuelWdOKIMqkTeNlQNoJTC79DfteNlllBsp
+	0ChZIm0XDtsa823BKFuk0R2WqRHajOQhDEVF+9VWLTpXp/ETEdb5rCPaRw5+30TokmGSB
+X-Gm-Gg: AZFdTZeW4treppDn5RKU5Hj8SMf0FPk6GIY6GCP8WqB7tzVZLW/xguczY8phkoF6W00
+	I071e2cPWru4jXp1VkXhXTcqPvCMJnCfTUXfeRUFHk1NtDT4yLQQ+ziflkAh1gjWbzhR1jhEXBT
+	j4R/UXeZmjVLGL+SVXdBKY//ETaVOsOiYFTJS9118hAZKynJbOctGLWVMgsI60TXckHjhYuIs6q
+	G4GRrtBlYJPWUj9tfltefXRgJuknbv6MHVUS/qy0WYtB20fkxxbwZw6QdTtmEUQCBcjWwewHIW6
+	SxZzEeGclzj0btSYCAkBACbeZvEghUdyOIQhRa8WGk58W8GrQDavsiaGJ7suMbb9pkWEhimhwFC
+	Pc8noy7gWMTtpqypDlvJKyb8XVL6sJ76iQQh2C1LwDF4ONtR3OHbWPEubxr7G3NGMeLcemDtKjw
 	==
-X-Received: by 2002:a05:620a:408b:b0:949:3cfa:8592 with SMTP id af79cd13be357-949b35acb46mr5790683985a.17.1796035797871;
-        Mon, 30 Nov 2026 02:49:57 -0800 (PST)
-X-Received: by 2002:a05:620a:408b:b0:949:3cfa:8592 with SMTP id af79cd13be357-949b35acb46mr5790681685a.17.1796035797412;
-        Mon, 30 Nov 2026 02:49:57 -0800 (PST)
+X-Received: by 2002:a05:620a:469e:b0:949:7493:7c09 with SMTP id af79cd13be357-949bab2b324mr5945515085a.47.1796035800113;
+        Mon, 30 Nov 2026 02:50:00 -0800 (PST)
+X-Received: by 2002:a05:620a:469e:b0:949:7493:7c09 with SMTP id af79cd13be357-949bab2b324mr5945513685a.47.1796035799727;
+        Mon, 30 Nov 2026 02:49:59 -0800 (PST)
 Received: from lin-0772.qualcomm.com ([212.136.9.4])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88442693sm845401435e9.1.2026.11.30.02.49.55
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88442693sm845401435e9.1.2026.11.30.02.49.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 02:49:56 -0800 (PST)
+        Mon, 30 Nov 2026 02:49:58 -0800 (PST)
 From: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
 To: djakov@kernel.org, bod@kernel.org, linux-pm@vger.kernel.org,
         linux-media@vger.kernel.org
@@ -113,10 +114,12 @@ Cc: mchehab@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
         Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
         Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>,
         Atanas Filipov <atanas.filipov@oss.qualcomm.com>
-Subject: [PATCH 00/10] Add the Qualcomm Titan camera NoC interconnect provider
-Date: Mon, 30 Nov 2026 12:49:45 +0200
-Message-Id: <20261130104955.1288089-1-atanas.filipov@oss.qualcomm.com>
+Subject: [PATCH 01/10] dt-bindings: interconnect: add the Qualcomm SM8250 Titan camera NoC
+Date: Mon, 30 Nov 2026 12:49:46 +0200
+Message-Id: <20261130104955.1288089-2-atanas.filipov@oss.qualcomm.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261130104955.1288089-1-atanas.filipov@oss.qualcomm.com>
+References: <20261130104955.1288089-1-atanas.filipov@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -127,112 +130,231 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=R7+WitRX c=1 sm=1 tr=0 ts=6b0d54d6 cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=dNlqnMcrdpbb+gQrTujlOQ==:17
+X-Proofpoint-ORIG-GUID: XR9_0SlXKaCtTXuyWhdRr8b4_vkruX_F
+X-Authority-Analysis: v=2.4 cv=Rf8FmFtv c=1 sm=1 tr=0 ts=6b0d54d9 cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=dNlqnMcrdpbb+gQrTujlOQ==:17
  a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=-eNaMT1IT4K17V96HlYA:9
- a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-ORIG-GUID: JSp2OKcA890lGkDVSoTcbhz8dXPovcYU
-X-Proofpoint-GUID: JSp2OKcA890lGkDVSoTcbhz8dXPovcYU
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0MiBTYWx0ZWRfX1f1AG7V5Xiki
- Qh/7eBOJefsLPHfUrUoB1pZ+mp+j2epEHj6RAehyLfLVCluiC+1ySpjgqYDkbHpT1WgGxpbDDNJ
- asHP0A88ZfktSxKjdTLISuaKoWLKVxxb4IVqPVUpxFT0AYSX/Sz8sv9eqNEbWsftWRO3wIv7FF5
- ddTjNQeyYGon93C6jq9nTGfRbllpg/QT8uYgnqwwwAlQ15g1YKAaDgmWr4EgB1ypDqAOozx2Qkk
- RZFKPtRi6/kKAyZPsjCZo0PR6LPLodkaHUyuUKZNyXj+8pxKaX908mOdWpOBfeN+3TTxyJrml54
- uoBIO/fQeRJkrdn2AmigTMdHJwIY+DpY2uAFkykbLlHS8xGvvrJKU9hwebv4jQii5iDKZVm6oL+
- DHHkRbbBQq2u0T6SnopGECN2aDjJPw0zUAu1qDd+jf9V6UVkwGysnFVKfvd/JD1NeYBXesxZJeY
- W6l7xRwWXkudOvHWm0w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0MiBTYWx0ZWRfX5tLyQfeS2FUc
- 6mXN0PXoTnShPUoXO5iFMUuSVErCbI/1ncxkOFU+OhqXEfB5tbohNMCAzq8Dv0XWHZEuCHPd85o
- 3iXLKIMeUo2opPJCGouExYQi5AV68ig=
+ a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=gEfo2CItAAAA:8
+ a=EUspDBNiAAAA:8 a=M41CIS_5RSKsciRy9_IA:9 a=PEH46H7Ffwr30OY-TuGO:22
+ a=sptkURWiP4Gy88Gu7hUp:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0MiBTYWx0ZWRfX0eDmJvKHGOvh
+ BuI0rZece1oNTfbKjpBifQUMhZPqGDbN5zxLuXMszIVGml36S8nR7yL5PUUdTtHUBQstedeGmOC
+ GwkzgIcvHaxxfIFvLiq5w/vrwU/ZvP6rPr5NHvU/tnX8lmf+6mcKJMdzG81ct2tLPw/Cp+PbUwd
+ UnGriUFhbWrNO0h5juqgW0uLcxNdA5grGJWXE8AU5WZ40nKOKMS9UM+5uq693sYG+A6Z3sg1Pgc
+ WR94SHAszW4GFI2vmd+t4WyBHGXjsueobtzWKWZUhVkjAG2s9qBcOtjvjEZx6rdsvt8ANPQbkUc
+ 1UYtVnTS/vvOT7ep+iHlAwKz/2uWlct6Q8RP9KSl635+BxiVn/4T17CwTWdWgXff8C+/FdwUK2P
+ zkHqwG7xsL5y+hymUyqVhlsl3ObfcstGdWccM6e2xs0g28dJjlqDw55BrLOiIA4hWqTv+J+3k23
+ m/7s9nB8BYgmbJ7I8mA==
+X-Proofpoint-GUID: XR9_0SlXKaCtTXuyWhdRr8b4_vkruX_F
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0MiBTYWx0ZWRfX1ldadwzyJ+XP
+ ArlYai7VtHtQlBSUBJ1MV6XgVjDJkMgTFbTiDrepOL8clLuRm9/nDooVEhflI0wX1clvOB0VhQA
+ Pqnx5gxeTqMa5z3FKj13temihwngAqk=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 lowpriorityscore=0 malwarescore=0 spamscore=0 bulkscore=0
- priorityscore=1501 clxscore=1015 impostorscore=0 suspectscore=0 phishscore=0
+ phishscore=0 clxscore=1015 spamscore=0 lowpriorityscore=0 impostorscore=0
+ priorityscore=1501 suspectscore=0 adultscore=0 malwarescore=0 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300042
 
-Camera drivers can set a minimum rate on the shared camera NoC
-clocks. The interconnect provider lets clients request bandwidth on
-their camera NoC ports and on the camera AHB path. It uses those votes
-to set the AXI and AHB clock rates and select a power rail level.
+Add the binding of the SM8250 Titan camera NoC. The camera NoC connects
+the camera blocks to the multimedia NoC and DDR.
 
-The series supports SM8250, SC7280 and SA8775P. The AXI rate follows
-the largest bandwidth request across the rate nodes, with a margin and
-a minimum rate. The AHB rate uses fixed levels. The provider uses OPPs
-to vote for MMCX on SM8250, CX on SC7280, and MMCX and MXC on SA8775P.
+It is an interconnect and not only a clock: each camera block has its
+own ports on the camera NoC, and the votes on these ports set the
+camera NoC clock rates and the rail level.
 
-The provider programs static QoS settings on runtime resume. It logs
-and clears camera NoC errors. A client can use qcom_cam_icc_link() to
-resume the provider before it resumes.
-
-This series adds the provider. CAMSS and JPEG client conversion will
-follow in separate series.
-
-Validation:
-- Built this series with W=1 for RB5, RB3 Gen2 and RB8.
-- Checked all three bindings and the RB5, RB3 Gen2, Lemans EVK and
-  SA8255P Ride DTBs against the camera NoC schemas.
-- Ran sparse on arm64 and x86 and checkpatch with codespell on all
-  patches. There were no camera NoC diagnostics apart from the
-  checkpatch notice about MAINTAINERS.
-- Earlier hardware tests used separate CAMSS client patches. CAMSS
-  capture ran on RB5, RB3 Gen2 and RB8. On RB5, a forced IOMMU fault
-  produced a camera NoC slave error and the next capture worked.
-  Hardware testing of this series is pending.
-
-Atanas Filipov (10):
-  dt-bindings: interconnect: add the Qualcomm SM8250 Titan camera NoC
-  dt-bindings: interconnect: add the Qualcomm SC7280 Titan camera NoC
-  dt-bindings: interconnect: add the Qualcomm SA8775P Titan camera NoC
-  media: qcom: cam-icc: add the Titan camera NoC driver
-  media: qcom: cam-icc: add the SM8250 data
-  media: qcom: cam-icc: add the SC7280 data
-  media: qcom: cam-icc: add the SA8775P data
-  arm64: dts: qcom: sm8250: add the Titan camera NoC node
-  arm64: dts: qcom: sc7280: add the Titan camera NoC node
-  arm64: dts: qcom: sa8775p: add the Titan camera NoC node
-
- .../interconnect/qcom,sa8775p-cam-icc.yaml    | 163 +++++
- .../interconnect/qcom,sc7280-cam-icc.yaml     | 160 +++++
- .../interconnect/qcom,sm8250-cam-icc.yaml     | 149 ++++
- arch/arm64/boot/dts/qcom/kodiak.dtsi          |  62 ++
- arch/arm64/boot/dts/qcom/lemans-gearvm.dtsi   |   6 +
- arch/arm64/boot/dts/qcom/lemans.dtsi          |  58 ++
- arch/arm64/boot/dts/qcom/sm8250.dtsi          |  49 ++
- drivers/media/platform/qcom/Kconfig           |   1 +
- drivers/media/platform/qcom/Makefile          |   1 +
- drivers/media/platform/qcom/cam-icc/Kconfig   |  14 +
- drivers/media/platform/qcom/cam-icc/Makefile  |   5 +
- .../platform/qcom/cam-icc/qcom-cam-icc-core.c | 638 ++++++++++++++++++
- .../platform/qcom/cam-icc/qcom-cam-icc-core.h | 146 ++++
- .../qcom/cam-icc/qcom-cam-icc-sa8775p.c       | 116 ++++
- .../qcom/cam-icc/qcom-cam-icc-sc7280.c        | 143 ++++
- .../qcom/cam-icc/qcom-cam-icc-sm8250.c        | 136 ++++
- .../interconnect/qcom,sa8775p-cam-icc.h       |  17 +
- .../interconnect/qcom,sc7280-cam-icc.h        |  21 +
- .../interconnect/qcom,sm8250-cam-icc.h        |  21 +
- include/media/qcom-cam-icc.h                  |  26 +
- 20 files changed, 1932 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/interconnect/qcom,sa8775p-cam-icc.yaml
- create mode 100644 Documentation/devicetree/bindings/interconnect/qcom,sc7280-cam-icc.yaml
+Signed-off-by: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
+---
+ .../interconnect/qcom,sm8250-cam-icc.yaml     | 149 ++++++++++++++++++
+ .../interconnect/qcom,sm8250-cam-icc.h        |  21 +++
+ 2 files changed, 170 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/interconnect/qcom,sm8250-cam-icc.yaml
- create mode 100644 drivers/media/platform/qcom/cam-icc/Kconfig
- create mode 100644 drivers/media/platform/qcom/cam-icc/Makefile
- create mode 100644 drivers/media/platform/qcom/cam-icc/qcom-cam-icc-core.c
- create mode 100644 drivers/media/platform/qcom/cam-icc/qcom-cam-icc-core.h
- create mode 100644 drivers/media/platform/qcom/cam-icc/qcom-cam-icc-sa8775p.c
- create mode 100644 drivers/media/platform/qcom/cam-icc/qcom-cam-icc-sc7280.c
- create mode 100644 drivers/media/platform/qcom/cam-icc/qcom-cam-icc-sm8250.c
- create mode 100644 include/dt-bindings/interconnect/qcom,sa8775p-cam-icc.h
- create mode 100644 include/dt-bindings/interconnect/qcom,sc7280-cam-icc.h
  create mode 100644 include/dt-bindings/interconnect/qcom,sm8250-cam-icc.h
- create mode 100644 include/media/qcom-cam-icc.h
 
-
-base-commit: 3dd8c790a7b7027abdd568e36db5e82ffaea7c77
+diff --git a/Documentation/devicetree/bindings/interconnect/qcom,sm8250-cam-icc.yaml b/Documentation/devicetree/bindings/interconnect/qcom,sm8250-cam-icc.yaml
+new file mode 100644
+index 000000000000..a3d77e7e6886
+--- /dev/null
++++ b/Documentation/devicetree/bindings/interconnect/qcom,sm8250-cam-icc.yaml
+@@ -0,0 +1,149 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/interconnect/qcom,sm8250-cam-icc.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Qualcomm Titan camera NoC
++
++maintainers:
++  - Atanas Filipov <atanas.filipov@oss.qualcomm.com>
++
++description:
++  The camera NoC connects the camera blocks to the multimedia NoC and
++  DDR. It has one node for each camera NoC port and one node for the
++  camera AHB (config) path. Clients request bandwidth on paths that
++  start at these nodes.
++
++properties:
++  compatible:
++    enum:
++      - qcom,sm8250-cam-icc
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  clocks:
++    items:
++      - description: GCC camera AHB clock
++      - description: GCC camera HF AXI clock
++      - description: GCC camera SF AXI clock
++      - description: camera slow AHB clock source
++      - description: CPAS AHB clock
++      - description: camera core AHB clock
++      - description: camera NoC AXI clock
++
++  clock-names:
++    items:
++      - const: iface
++      - const: gcc_axi_hf
++      - const: gcc_axi_sf
++      - const: slow_ahb_src
++      - const: cpas_ahb
++      - const: core_ahb
++      - const: camnoc_axi
++
++  power-domains:
++    items:
++      - description: Titan top GDSC
++      - description: MMCX power domain, for the camera NoC clock rate
++
++  power-domain-names:
++    items:
++      - const: top
++      - const: mmcx
++
++  operating-points-v2: true
++
++  opp-table:
++    type: object
++
++  interconnects:
++    items:
++      - description: config path from the CPU to the camera config space
++      - description: camera NoC HF port to DDR
++      - description: camera NoC SF port to DDR
++
++  interconnect-names:
++    items:
++      - const: cfg
++      - const: hf
++      - const: sf
++
++  '#interconnect-cells':
++    const: 2
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - clocks
++  - clock-names
++  - power-domains
++  - power-domain-names
++  - operating-points-v2
++  - interconnects
++  - interconnect-names
++  - '#interconnect-cells'
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/qcom,camcc-sm8250.h>
++    #include <dt-bindings/clock/qcom,gcc-sm8250.h>
++    #include <dt-bindings/interconnect/qcom,sm8250.h>
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/power/qcom,rpmhpd.h>
++
++    interconnect@ac42000 {
++        compatible = "qcom,sm8250-cam-icc";
++        reg = <0x0ac42000 0x8000>;
++
++        interrupts = <GIC_SPI 459 IRQ_TYPE_EDGE_RISING>;
++
++        clocks = <&gcc GCC_CAMERA_AHB_CLK>,
++                 <&gcc GCC_CAMERA_HF_AXI_CLK>,
++                 <&gcc GCC_CAMERA_SF_AXI_CLK>,
++                 <&camcc CAM_CC_SLOW_AHB_CLK_SRC>,
++                 <&camcc CAM_CC_CPAS_AHB_CLK>,
++                 <&camcc CAM_CC_CORE_AHB_CLK>,
++                 <&camcc CAM_CC_CAMNOC_AXI_CLK>;
++        clock-names = "iface",
++                      "gcc_axi_hf",
++                      "gcc_axi_sf",
++                      "slow_ahb_src",
++                      "cpas_ahb",
++                      "core_ahb",
++                      "camnoc_axi";
++
++        power-domains = <&camcc TITAN_TOP_GDSC>,
++                        <&rpmhpd RPMHPD_MMCX>;
++        power-domain-names = "top", "mmcx";
++
++        operating-points-v2 = <&camnoc_opp_table>;
++
++        interconnects = <&gem_noc MASTER_AMPSS_M0 0 &config_noc SLAVE_CAMERA_CFG 0>,
++                        <&mmss_noc MASTER_CAMNOC_HF 0 &mc_virt SLAVE_EBI_CH0 0>,
++                        <&mmss_noc MASTER_CAMNOC_SF 0 &mc_virt SLAVE_EBI_CH0 0>;
++        interconnect-names = "cfg", "hf", "sf";
++
++        #interconnect-cells = <2>;
++
++        camnoc_opp_table: opp-table {
++            compatible = "operating-points-v2";
++
++            opp-300000000 {
++                opp-hz = /bits/ 64 <300000000>;
++                required-opps = <&rpmhpd_opp_low_svs>;
++            };
++
++            opp-400000000 {
++                opp-hz = /bits/ 64 <400000000>;
++                required-opps = <&rpmhpd_opp_svs>;
++            };
++        };
++    };
+diff --git a/include/dt-bindings/interconnect/qcom,sm8250-cam-icc.h b/include/dt-bindings/interconnect/qcom,sm8250-cam-icc.h
+new file mode 100644
+index 000000000000..5afbe0372de7
+--- /dev/null
++++ b/include/dt-bindings/interconnect/qcom,sm8250-cam-icc.h
+@@ -0,0 +1,21 @@
++/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
++/*
++ * Qualcomm SM8250 camera NoC interconnect IDs
++ *
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#ifndef __DT_BINDINGS_INTERCONNECT_QCOM_SM8250_CAM_ICC_H
++#define __DT_BINDINGS_INTERCONNECT_QCOM_SM8250_CAM_ICC_H
++
++#define MASTER_CAMNOC_IFE_LINEAR_WR	1
++#define MASTER_CAMNOC_IFE_RDI_WR	2
++#define MASTER_CAMNOC_IFE_RDI_RD	3
++#define MASTER_CAMNOC_JPEG_WR		4
++#define MASTER_CAMNOC_JPEG_RD		5
++#define MASTER_CAMNOC_AHB		6
++#define SLAVE_CAMNOC_HF			7
++#define SLAVE_CAMNOC_SF			8
++#define SLAVE_CAMNOC_AHB		10
++
++#endif
 -- 
 2.25.1
 
