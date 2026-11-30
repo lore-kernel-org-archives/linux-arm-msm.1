@@ -1,112 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796035032;
-	b=XX+QCIlK/hUz65fKP5CkEhPZwZ5fuzBczKyjHgeuTDtebicBqL6M12PdAl8zaAKbme3R
-	 7fqtiCfjz7CxoCQzQGPhFvn88veOnMdR9pv3NvtGEqJEtjwRoTcLf8af9BnBh5KRQdFN+
-	 BbrZXE6pONYb1APx/XMw7xlfYPA+i6i3FiYk/FmzanVE1mxNrZKQBhajQ+kZ8/HLikR/M
-	 NtgpvOvXvXeRwP5yC3tN1RH7fQQvPf+D1m+2b4L/8kEIqgJ10p3A634IVmgYZEflv/V2k
-	 JUcEypkscAILeKsVqI7lHIkhdSGhX3FahWo9dwYoFK4BYv2QKaUP9TWNp83jYeKHo1g==
+	t=1796035038;
+	b=FgBXzAAqyoTmnKmwcLxfhCVJZ6L2UIxtcPE9j6T3Q5DSG6ahZ0QK+ZJHB00yoFpPnSzs
+	 BIp8eIbTlMNU4KiWNoqrf1J/dJWxbu/kFZHU4dpfzIfnIR6GiblH+dmqZrTOSulxVbBuU
+	 4G4xmoEXvg992d9qztaqZ/pwiCnNOL7rRoh1xIC8VvOG8HNKHywYD2A0tB9AGOsZj5abj
+	 51IdPEWTL/GCYYGEmzO01WPCR8ZIENAQ8fe01U1z/qPGH1/ikjLNPm8gfBhTr6ChLWZhr
+	 Jfufw686En2tDd5WLBTRW8KKHv9Tjm7khvUQjnkXxOGoSv8Z2h7Kh2QQZZHyDdb+mdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796035032;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796035038;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
-	 Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=cwQqlvGFTcwdYx8qpqztpPmc8xfOMzWHPn20xqJOYqQ=;
-	b=kXK49tIql+QCQTF0JhQlw8cwzY9r1KpQcVknc0JjYPnTf0TeWpa52UTgiuxHWH0PtMrU
-	 B0YNIXCiy3yr1ZvglXYNXjusoGKkxubuVQFQElF39YMxXQdlYmOoMkPT24M9AQnNex+Hw
-	 qFfm4as0E0ohM9kNhaNsQB2pHhrqdjYc4BR5aN+OHH1QReyuVwWd1I6Aqror/TbdvNejh
-	 QWBmyBegibGPUiTW76CPNZNs1YuDmATZMa9n/XZVnT64ZXYtz3GmaHVskq3JgNGZzmP5D
-	 8QBX+a+tKNuBjt0Ji7xTY5SxHxgcX9PIazRizQ4UcIVJ+7Y+I5LbgX8kCSzFHhlfNHw==
+	bh=BetMbqIWHqcuP1LkRLh65FjtJMbbauKBZTg+V7On/dQ=;
+	b=U9op/vT01PI3z4683skQ/wZl8cSuOQf0ZDDqEl34SN8yIR7iLCJAWLrF0T7RPlSJuXDq
+	 HI3gXhZJhDkxET+s9qwqcx59MPHSxO6S4PyKBRmPN9N1qT8U2OokZkzJu3oX1WLAXjl7I
+	 oASMwkEfTZ1DuFMR9zz/ZTqj4oSdGjrykggUbLDssnMFvUg7il3QT0xQ7mwOtFL5bXWo0
+	 QVQR8gOaGVusO0veGJA93rQrtzbj4ZvVoJvQs80Cm48rZL858p5RxtpLeDN5s9fO8Z/dZ
+	 n8VF0wMiTMBwOULvqWqfloKtC+NE2CYSLjTiIQWxxq18T7s4gRJKXgGqLyh53Z1mbmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VexWz45F;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bwXTytss;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fQ7HLKO1;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hd0LRqHy;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 290F1606A31C
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 10:37:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 290F1606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC864606A31C
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 10:37:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC864606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VexWz45F;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bwXTytss
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9V0mc2283530
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 10:37:11 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fQ7HLKO1;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hd0LRqHy
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9Uxet2003997
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 10:37:16 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=cwQqlvGFTcwdYx8qpqztpP
-	mc8xfOMzWHPn20xqJOYqQ=; b=VexWz45FlxO8BC/62nODWfMUHTG+3jxZgqgjzJ
-	jK0EqqOA1mZHyWFY58W6Qfqct3Tx++RI2ANFpAz4He9o4aYaQXL0DqhEvuVrHEJ2
-	G890zerL9Tr6l99TeXYk0g8l4Izz95LIH7MqUpONQjZn8l8RKEGSo4KDc1Duyh+p
-	HkL6qiBrabZiokH3o+/Lv5VMk/xqcG9dWXVqsUZVJ4FT2bZbuFCf/Hbsx/yrXq0i
-	v6qTsFnENdyWqJzaebedOhLj9LjASYORfXROFTVUJTh/Uup9FxgujVdX41EIqQTa
-	Qv6gW7nQUyVjmaPnf5vnk9iqojZzFPkxRwDyHwPMCWucL/aQ==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j95ndrhk2-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	BetMbqIWHqcuP1LkRLh65FjtJMbbauKBZTg+V7On/dQ=; b=fQ7HLKO1ag4nget2
+	IcquZRIYrbwnTAwW3F9efnZ4t/bKMdoMSwbIZ8g5FiS3LijwiAxN1zAXcJQGVSdc
+	7opE51dNCnN2iyNCD+z0O8onepAvXaRDWO6xx/VFB0Kd6xTY4o/KCO5AOAdyzy0S
+	F9m5jNdfnapVDb0Ob0SA1jiDjLo6VG4PwSyy+Py7/bZk2vTYs7cOcJXkLpxJ4U2E
+	R3+2k5wlViEmQBNIoxsW1e/NIRT2OQ7KXdBo5Wvgq+hUX1WRUX9LZtsz9JrkSmcA
+	q0Ecm5rXmXDSr1TLZiuBz5p/l6LRPzhXsS0vp4N72Kec9HH7gH51cEpawspsczmo
+	Uqgjjw==
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9477gw32-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 10:37:11 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-93f32050e72so2231378785a.1
-        for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 02:37:11 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 10:37:16 +0000 (GMT)
+Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-92135a58c91so123035586d6.1
+        for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 02:37:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796035030; x=1796639830; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=cwQqlvGFTcwdYx8qpqztpPmc8xfOMzWHPn20xqJOYqQ=;
-        b=bwXTytss8e+Jy8G4xRU3VWidzF/1kMN52HajuAhmHhSlXbq5eqxKxZaqJR79Wswaj4
-         A1J2FQILJAFYj0990XdHbOHuxMgIkOrJrdQ983TDSd8SJNID5B4mAOhtuZKgKSeZHxI5
-         jnp0cjCEWSokTqO2+S7Bif+v19dkSJS7dISqbJQbQY/oD0/KfFPSa1ETO2cOQm3pAPXn
-         5fkSj3TY9SLQ0esuGtTnRiiZFdAzEc94rJFVMDo1u/W9/rB/4mXG7wTJZJPZNtKXfEAZ
-         hmLUd1Kqiviin9O2P4F/fzmYbMZjreTgWTxTnSaUTXd6x2Cfge0lJUDf5IsFdrCVKVny
-         YvwA==
+        d=oss.qualcomm.com; s=google; t=1796035036; x=1796639836; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BetMbqIWHqcuP1LkRLh65FjtJMbbauKBZTg+V7On/dQ=;
+        b=hd0LRqHyldFWSsqO3p+d7oI0hSRBXWMVV4Zw/komj60GrpR5+UkbgCy1dyoQNZwg4o
+         NOZzjS0dwd32TumJ1uZJmt6g3NRCTqE7XuIUrNFvycW+GL+ZhArhmpVj9reyUrMoE4kK
+         r5b2pHuo5hrvwQEglJmu6OVr3DGgx3Kz5ZlKP5SW0TukF5CvoMXFqxtkjIyuyaA6+0en
+         yaSh6nFIN+aWqm3WrYEAkbhbHvOAiiWphms0dqHHKX7eFdaHc3f4XzhX7TA5nZoDKrZy
+         3dX7YGuBx7Xno/X84fqYCuxGgtatndISj2BhADcWuEdH5ngm6AnwYAE0d0ecAVLKxliB
+         188w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796035030; x=1796639830;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=cwQqlvGFTcwdYx8qpqztpPmc8xfOMzWHPn20xqJOYqQ=;
-        b=Ut4KcJBbQ9ehRn1MDExBAXAMzHDM2CLmhzZU5r6al2ZSGheVV7RSRi9yv55vA4B4Zc
-         +I936sZgFuEMV66jUW2z7TDoPQW9QN6RoZwjg3DBeGnVPUUFjzrEURG/+yG0zNKOk02J
-         w1uBvI4stp8pof+LO6PNpeNlEYJToCaIJJ6xQKDTzO7z6grS++i2CaE1j4p/hS3m1RqI
-         2X6zLtiwv1Ne5zh3N/1t98PE6RHDu7Qmdan0zkF+aNHB/4AWNXLwrKCX8uM6j4vuR7yp
-         4wUFw7q6WffKVUA7TwkS0J6yHRETKP6ESBQUhG4MFuoY5PN6NqiJPz6MyPwIa9ANC63l
-         4V5A==
-X-Forwarded-Encrypted: i=1; AL+hErFNy4oMpGKkfmglQaz8XkyeCeV6kVblv4nA3LbyPqfFfMwqtAc2XdRN0eSQ4ByXsA0wqHyjCOA7WuKmfa7m@vger.kernel.org
-X-Gm-Message-State: APuU4Z+oLZL2t8ImErNd6KC1IH/QTvVypnjohO2KJ/QeBEdnuWiiBZfQ
-	chNh5JRxyeT2HBwqaF50BuaXFRqe1CKzlNM06YT8ChnfGeq1XGyXCe4Ehm7y7OurpvjfgxZBv6U
-	wsV3s4OwDUWH773fMeWtV+KT0LIv9+AZNJwfQckD1oDuAxXH9qXX/GSeBmVrBipeidxDh
-X-Gm-Gg: AZFdTZfNpLuRV3IDd3w9yAbhng0lCw5GreglYOQgTdAnb97AE0zVd8Jl5gjuuQLZD9r
-	hJQeugwjid7/I0C5H3EKTJgTYb2+Qpya0rqH2a6o0hp6GMPEroDyp1gjCSEjM6PJcLMqLkw2Wiy
-	93ilVWBXAKCxkZmd5eZf86jWzXztsiylDCdarnPLcL7cwHkfpTrE4dhuUrl6twLTz3K87iENqBi
-	hLSyZCRpySOjlbybZWFFXFKrAI69MkNijCpOlrFg39Qa439vXJh7vaWJ7/BigcT+q7TwFCZ3cZI
-	a9mwEoxmRQQlccKQsu6JPjUbDAXwoBmVD/aulg+yvcfJ5481XkkntMMcWdl/bsrrnuk+uT1h5oc
-	lfp8k3KLa9nmNhXMjMKTgd7g/yAw4Oogug83D/Bf894OUedmheqqy6unfkjsfyJ+RBNRi4iK86F
-	hR6BqlBWhZEVI5dSmbJ7J6dHxV71EtaOsHPRvp9Pmtt8i+D/xc7e7I5cKalnKK4sgM9nA8hrZuJ
-	orCYqz4sM20dRyiwPazdKvLHLG6
-X-Received: by 2002:a05:620a:4408:b0:949:9cf0:bae5 with SMTP id af79cd13be357-949bab3d2f2mr6075476385a.69.1796035030379;
-        Mon, 30 Nov 2026 02:37:10 -0800 (PST)
-X-Received: by 2002:a05:620a:4408:b0:949:9cf0:bae5 with SMTP id af79cd13be357-949bab3d2f2mr6075473685a.69.1796035029818;
-        Mon, 30 Nov 2026 02:37:09 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796035036; x=1796639836;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BetMbqIWHqcuP1LkRLh65FjtJMbbauKBZTg+V7On/dQ=;
+        b=beQX0/Z44dbIDnqYVzV1x18QXD9jkz/+mxn3ZxmmejNpL7kbsnGHSAQWA13MDL1VEH
+         vRhjFMkg+JygOSydYQcZor553YO4q5lw1Fm2z7m9Zc3IzSKl+E6yvCA8fr/TuBr1YfEv
+         OjVPdcDztbY+HFTRQKKa9kvSGINDaLvPaRnYtUI/GFOqp1BRPAk7XIkn8RURplrjnLOU
+         ZCKaoQDPt3BEoxQEgRGiy4s5gG/BuhamnzLDbed8UOXRWi4fVinLOn1qESgYPm7ePnMY
+         JtgoVxAvfyV5zzLBX11g25JZ+6MTSQRm/kLG2o4KH1QYV0O/80pkhDFWyIFheY+qvrMP
+         KDbw==
+X-Forwarded-Encrypted: i=1; AL+hErEwWeQlaQOyqSEvbg/JxJ0wAc1WTexnGpwP/Gxlone8pkqSAIP/0jh4Na0MmCdk7yJ7k6mQ4LjtCwQZpfBc@vger.kernel.org
+X-Gm-Message-State: APuU4Z/8WSKjhFmb8GUkbIsKNXU2WGH0bBPX6lMN7l67xV4mPRBwssa2
+	e5lGlZXJiHJr6IzWDAc9jE2D1lgRyoC5tv0SeoD8OIMbeT2Gv81s78O6ng50WNYQLmz9gv39a28
+	etXr4aQd/dBTQka3yeNeO8hBGa6RQDNd31+u53Zk02fG9kVyqa7FXoKrMMqfwlZ9XMXfc
+X-Gm-Gg: AZFdTZe+q2k0tY0/PAOncMxv3E6sIz1zyMI1VIx+VHONnJxrlRG24CBiUvcvQQrjFV4
+	ZMB+Rj48gi8aNnWYkoZd45Nl7q58jXgRj54JF+oHjgPcg+G7n9puxn+xgFdcWor9iy6am9MEssu
+	pmVXNIlToq3yqSjIvolpMrnu/WQFODe/AZ7bHOAslhpiS108JocnoEUeaFsH/b7KDNBKugIkwrA
+	fNTT33ElPQeEDapxkCeNH5IIbxR2y7Rm/+LfkylwD6EC2kBv6HON9gEhJRh8zEu3CHmvqOEaE9n
+	S33N1fs6/eQcIXsmrU21kFYlxlupyB1BkLGnx0nZpdN5AdAA4jgDLV614UAT8SflKYuU4cIrzpc
+	ArySdcrY1TTBvRt2waKzVHGG4TapfBiZsIv/7alBpW34o2Rsks17Zu++Kf0HNO6NxeF4gEPtDLf
+	a2OM1Ebs6O8/LBZDBjA5Ee6kH3cOMq3JEmKYXD+85sWCv/nQJldx2NSFTxDA22CmHI1sBkcWxRx
+	OCt4jpciYsMOUI3F2VnJf2Zvfwc
+X-Received: by 2002:a05:620a:649a:b0:949:752d:31e6 with SMTP id af79cd13be357-949bac8557bmr5458995885a.79.1796035035969;
+        Mon, 30 Nov 2026 02:37:15 -0800 (PST)
+X-Received: by 2002:a05:620a:649a:b0:949:752d:31e6 with SMTP id af79cd13be357-949bac8557bmr5458975685a.79.1796035031246;
+        Mon, 30 Nov 2026 02:37:11 -0800 (PST)
 Received: from QCOM-eG0v1AUPpu.na.qualcomm.com ([2a01:e0a:830:450:6046:9c83:ea4b:ae9c])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbab390cf5sm486441005e9.7.2026.11.30.02.37.08
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbab390cf5sm486441005e9.7.2026.11.30.02.37.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 02:37:09 -0800 (PST)
+        Mon, 30 Nov 2026 02:37:10 -0800 (PST)
 From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Subject: [PATCH v5 0/7] i2c: qcom-cci: Runtime capability detection and
- improved read/write
-Date: Mon, 30 Nov 2026 11:36:56 +0100
-Message-Id: <20261130-cci-imp-v5-0-d2ac891f2bc6@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 11:36:57 +0100
+Subject: [PATCH v5 1/7] i2c: qcom-cci: Factor out write command queue
+ programming
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -118,167 +119,140 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAMlRDWsC/3XQz24CIRAG8FcxnMUMw+wfeup7ND2wMFUS11VQo
- jH77sVtUjzoZZJvwu+bhLtIHAMn8bG6i8g5pDAdSmjWK+F29rBlGXzJAgFbMGikc0GG8Sj7weq
- eNBhDKMrrY+SfcF2avr7/cuTTpRSe63IX0nmKt+VaVo/tUqwA6L84KwkSsfMK3UA9ms8ppc3pY
- vduGsdNGeJRlfGJK105Ft72ndbYDkRWv+H6mbeV68Ib5o6dYqusesOpcgX1VzIVTt4RmMZ7aPA
- Fn+f5F3IIqSt3AQAA
-X-Change-ID: 20260929-cci-imp-8ba384309942
+Message-Id: <20261130-cci-imp-v5-1-d2ac891f2bc6@oss.qualcomm.com>
+References: <20261130-cci-imp-v5-0-d2ac891f2bc6@oss.qualcomm.com>
+In-Reply-To: <20261130-cci-imp-v5-0-d2ac891f2bc6@oss.qualcomm.com>
 To: Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
         Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Cc: linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org,
         linux-kernel@vger.kernel.org,
-        Loic Poulain <loic.poulain@oss.qualcomm.com>,
-        Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+        Loic Poulain <loic.poulain@oss.qualcomm.com>
 X-Mailer: b4 0.14.2
-X-Authority-Analysis: v=2.4 cv=BPgmP1QG c=1 sm=1 tr=0 ts=6b0d51d7 cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Proofpoint-ORIG-GUID: kAgiRqDd-Es1Z0IcxJ0uIdJryF1IMdSU
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0MiBTYWx0ZWRfX3kfehsK/wuNz
+ IEpbq0KbpvSHq1u3ESSJdRlJ1TmR5bR9TXKA8hbfoeC4WhhbeNWXyFHnwYcweKBBjgzkN0nO4sr
+ RFYSoWWdXNAq28HLUvrYcTgkmj74xgQ=
+X-Proofpoint-GUID: kAgiRqDd-Es1Z0IcxJ0uIdJryF1IMdSU
+X-Authority-Analysis: v=2.4 cv=CN6/zhrD c=1 sm=1 tr=0 ts=6b0d51dc cx=c_pps
+ a=UgVkIMxJMSkC9lv97toC5g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=GJYhxYVrF0PQDnaCLTQA:9 a=QEXdDO2ut3YA:10
- a=bTQJ7kPSJx9SKPbeHEYW:22
-X-Proofpoint-GUID: zMYOcqx8UU6k0jjoiG5yJY0dkeHTvuPI
-X-Proofpoint-ORIG-GUID: zMYOcqx8UU6k0jjoiG5yJY0dkeHTvuPI
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0MiBTYWx0ZWRfX6pCcvGE59OZ7
- A1YINJHEmzjpH8ZbV91MdcdwlkC6SAG/Rt4O2IcRFQlRk+9qmQqyU7gDil+4/2VEaYm3/lokooK
- Iq85Wgu6Ltw/XOBu3JP/8KiUB9W1B9U=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0MiBTYWx0ZWRfX5zYhpb7JtXmn
- 8g68Yq7ZBkuJ/dnZLvI2UfwCab6HdTO6ULijtqf5DOE4vpeismEtsZLA5CNcLFgoA09JtRmvE+7
- 7bn+jcKtByvmdRrwT3iFlaJKndNKUNJ+0Hz0agyKJtKirQrtGa4a+e5HNjD4qkP/6W9EooYR9Ds
- NwgpjdhkwxSQD/78YXZEons2v4BMAhJ7+K6bsqigd3S+1f1k2ajFIJRH7wyMQjWTTrQoHUFtM4L
- 2ZcVbfwNlK2Dq2vcie95FWhfXRn+CpqumNOoGNcELO3pcC4RIN1IBn2jF459svnRk9N5qsORyEW
- RFaQ9eyR4B0KpIhjzf4bg0YeO/b7rC/J8sVjoy45Z6IIFFS/bUNIu0yR9uIEZuL6uU5wbTY8dWy
- VW5QWbQO/skiFKcBrUBaFLl8XfR5dhXvj1jzKEc2zn/JM/JtzeTToDvQEgv98As+gtxq+u8AFYo
- rWLTeSqLaNf6FudENIg==
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8
+ a=01CnRmabwqiQypAkSEwA:9 a=QEXdDO2ut3YA:10 a=1HOtulTD9v-eNWfpl4qZ:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0MiBTYWx0ZWRfX0ub04m/t7J9R
+ V/xCBbzJbsB9obqtb8fFGlaDQ3ylmcUerWRTe2NJS+05oLQ9ORzHAmHUlkFqqE4dCo9VeuRW0rr
+ +y8gKXKRV65Q52KF4zsC7xeVWIqxyPkZjtFauh4rUB96dL0HqJLhmohLfJm1fBo9l0b1SG0t2kX
+ hiWM2tFPkLPW/osS1XcT8g3iVDU4NCc7cn0UtKgky4BLXoezPK9YM8839PZdgKAFFCetCLq0p6I
+ gQvAgotBLjFl5yHyGtsUeTIE4OcFZk40yIm9/rB5flHlJF3ObOLeQnjbroCgpKYXk4u0tcreEGt
+ rzqpVOuld6bNO40VFk+WTqKy/Pl3y4iHtVGa+JfhK9zXbE8Hv/ziHZj8TYlCzNwn1+HZuufDhmb
+ IoJGc3QKaR7crSS7rOzISehRKsNxA4xfDiMlCNHrQCaTC6dp2TUPUq1kKmHRZVVjheo5F10Q/Nv
+ Vm6VKmxQZo3YhO52JpA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 malwarescore=0 suspectscore=0
- phishscore=0 clxscore=1015 impostorscore=0 bulkscore=0 spamscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611300042
+ bulkscore=0 impostorscore=0 priorityscore=1501 spamscore=0 malwarescore=0
+ clxscore=1015 suspectscore=0 phishscore=0 adultscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300042
 
-Improves the Qualcomm CCI I2C driver read/write in different ways:
+Factor out write-command queueing into a dedicated helper and replace
+the manual byte-to-word packing code with iowrite32_rep().
 
-- Capabilities (queue sizes, max transfer lengths, supported I2C mode)
-  are currently hardcoded per DT compatible string in a handful of
-  cci_data instances. Replace the static per-compatible structs with a
-  single version-sorted capability catalog resolved at runtime from
-  CCI_HW_VERSION.
+The resulting code is easier to follow and will be reused by
+upcoming burst-write support.
 
-- The driver only supported single-command writes, capped at 11 bytes
-  regardless of how much space the command queue actually has. Factor
-  out the write-command queueing into a reusable helper and then add
-  burst-write support, chunking longer writes across the whole queue
-  instead of a single command's payload.
+A command can only carry as many data bytes as fit in its words, so
+validate the length before building one, and do so where an error can
+still be returned. The I2C core already rejects a transfer longer than
+the limit advertised through the adapter quirks, so this is only a
+guard against building a command that would corrupt the queue.
 
-- The FIFO read path hardcoded a fixed 12-byte limit unrelated to the
-  actual per-revision FIFO size, with a special-cased drain loop.
-  Simplify the FIFO read/drain loop and derive the read-side limits
-  from each revision's FIFO size.
-
-- Add burst-read support using threshold interrupts, allowing reads of
-  arbitrary size by draining the FIFO incrementally during the transfer.
-
-Also add overflow and underflow IRQ reporting, as queue/fifo limits are
-now derived from the hardware capabilities and exercised more
-aggressively.
-
-The first two patches are independent fixes for pre-existing runtime PM
-problems in probe and remove, found while reviewing this series.
-
-Unbounded writes, which refill the command queue while the transfer is
-still in flight and so lift the queue-depth limit on the write side,
-build on this series and will be posted separately.
-
-Reads up to 4 KiB and writes up to the full command queue depth (451
-bytes on this part) were exercised on an imx219 behind CCI v1.8
-(128-word queue, 400 kHz).
-
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 ---
-Changes in v5:
-- Detect the hardware capabilities before requesting the interrupt,
-  cci_isr() dereferences cci->data and can run as soon as the handler is
-  registered (Sashiko)
-- Burst write: give a transfer its own 500 ms timeout, the fixed 100 ms
-  budget is shorter than the ~337 ms of wire time a maximum-size burst
-  needs at 100 kHz (Sashiko)
-- Burst read: strobe CCI_IRQ_GLOBAL_CLEAR_CMD after staging the clear of
-  a stale threshold event, the clear never took effect without it
-  (Sashiko)
-- Burst read: extend the spinlock to the whole interrupt acknowledge
-  sequence, which both masters share, and mask the one-shot threshold
-  from the handler itself rather than from a second clear and strobe
-  (Sashiko)
-- Burst read: ignore the status bits that latched while masked (Sashiko)
-- Burst read: latch the fifo depth on the first init only, re-deriving
-  the threshold from the register on every runtime resume kept halving
-  it (Sashiko)
-- Burst read: do not wait when the fifo already holds words, a threshold
-  crossed while the previous round was draining is discarded by the
-  re-arm and would otherwise stall until the fifo fills up (Sashiko)
-- Burst read: wait for an in-flight reset on the error exit, so a
-  pending RST_DONE_ACK cannot complete the following transfer (Sashiko)
-- Burst read: bound the drain loop by the remaining word count as well
-  (Sashiko)
-- Link to v4: https://lore.kernel.org/r/20261109-cci-imp-v4-0-4dc4095dd052@oss.qualcomm.com
+ drivers/i2c/busses/i2c-qcom-cci.c | 44 ++++++++++++++++++++++-----------------
+ 1 file changed, 25 insertions(+), 19 deletions(-)
 
-Changes in v4:
-- Reject an oversized write with -EINVAL instead of -EOPNOTSUPP (Konrad)
-- Burst read: terminate the drain loop on RD_DONE instead of on the
-  expected byte count, so the transfer is never left in flight when the
-  last bytes arrive on a threshold interrupt (Konrad)
-- Burst read: restore the short-read sanity check that was dropped,
-  now comparing bytes read against bytes expected so it covers the
-  threshold and the legacy path alike (Konrad)
-- Burst read: disable the RD_THRESHOLD interrupt on the error exits as
-  well, not only on completion (Konrad)
-- Burst read: bound the fifo drain loop by the expected word count, so
-  a bogus hardware fifo level cannot turn it into an unbounded loop
-- Link to v3: https://lore.kernel.org/r/20261016-cci-imp-v3-0-5ee7ec1ea1a1@oss.qualcomm.com
+diff --git a/drivers/i2c/busses/i2c-qcom-cci.c b/drivers/i2c/busses/i2c-qcom-cci.c
+index dfe8f6c712369b052f813e2ade1aec9ce5aacedd..baad17d8ec358535da9710c656facb3b28a087a2 100644
+--- a/drivers/i2c/busses/i2c-qcom-cci.c
++++ b/drivers/i2c/busses/i2c-qcom-cci.c
+@@ -78,6 +78,9 @@
+ #define CCI_I2C_WRITE		9
+ #define CCI_I2C_READ		10
+ 
++#define CCI_I2C_WRITE_WC	3
++#define CCI_I2C_WRITE_NWORDS(len) DIV_ROUND_UP((len) + 1, sizeof(u32))
++
+ #define CCI_I2C_REPORT_IRQ_EN	BIT(8)
+ 
+ enum {
+@@ -480,42 +483,45 @@ static int cci_i2c_read(struct cci *cci, u16 master,
+ 	return 0;
+ }
+ 
++static void cci_i2c_load_write(u8 *buf, u16 len, void __iomem *loadq)
++{
++	u32 cmd[CCI_I2C_WRITE_WC] = { };
++
++	cmd[0] = CCI_I2C_WRITE | len << 4;
++	memcpy((u8 *)cmd + 1, buf, len);
++	iowrite32_rep(loadq, cmd, CCI_I2C_WRITE_NWORDS(len));
++}
++
+ static int cci_i2c_write(struct cci *cci, u16 master,
+ 			 u16 addr, u8 *buf, u16 len)
+ {
+-	u8 queue = QUEUE_0;
+-	u8 load[12] = { 0 };
+-	int i = 0, j, ret;
++	void __iomem *loadq = cci->base + CCI_I2C_Mm_Qn_LOAD_DATA(master, QUEUE_0);
++	int ret;
+ 	u32 val;
+ 
++	dev_dbg(cci->dev, "master %d write: len=%u\n", master, len);
++
++	/* This condition should be guaranteed by the caller (i2c core) */
++	if (WARN_ON(len > cci->data->quirks.max_write_len))
++		return -EINVAL;
++
+ 	/*
+ 	 * Call validate queue to make sure queue is empty before starting.
+ 	 * This is to avoid overflow / underflow of queue.
+ 	 */
+-	ret = cci_validate_queue(cci, master, queue);
++	ret = cci_validate_queue(cci, master, QUEUE_0);
+ 	if (ret < 0)
+ 		return ret;
+ 
+ 	val = CCI_I2C_SET_PARAM | (addr & 0x7f) << 4;
+-	writel(val, cci->base + CCI_I2C_Mm_Qn_LOAD_DATA(master, queue));
+-
+-	load[i++] = CCI_I2C_WRITE | len << 4;
++	writel(val, loadq);
+ 
+-	for (j = 0; j < len; j++)
+-		load[i++] = buf[j];
+-
+-	for (j = 0; j < i; j += 4) {
+-		val = load[j];
+-		val |= load[j + 1] << 8;
+-		val |= load[j + 2] << 16;
+-		val |= load[j + 3] << 24;
+-		writel(val, cci->base + CCI_I2C_Mm_Qn_LOAD_DATA(master, queue));
+-	}
++	cci_i2c_load_write(buf, len, loadq);
+ 
+ 	val = CCI_I2C_REPORT | CCI_I2C_REPORT_IRQ_EN;
+-	writel(val, cci->base + CCI_I2C_Mm_Qn_LOAD_DATA(master, queue));
++	writel(val, loadq);
+ 
+-	return cci_run_queue(cci, master, queue);
++	return cci_run_queue(cci, master, QUEUE_0);
+ }
+ 
+ static int cci_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[], int num)
 
-Changes in v3:
-- Reject a write longer than the advertised limit with an error rather
-  than ignoring it. (Bryan)
-- Build the command words with FIELD_PREP() instead of open-coded
-  shifts, which also documents the per-opcode field widths (Konrad)
-- Actually program CCI_IRQ_MASK_1, the RD_PAUSE bits were being ORed
-  into the value written to CCI_IRQ_MASK_0 and so never took effect
-- Clear the per-transfer status on entry and stop reinitialising the
-  completion in the read drain loop, as RD_DONE can fire while the
-  fifo is being drained
-- Link to v2: https://lore.kernel.org/r/20261013-cci-imp-v2-0-6873326b44a3@oss.qualcomm.com
-
-Changes in v2:
-- Split the HALT_ACK reset fix out into its own patch (Andi)
-- Fix a typo in the "Detect capabilities from CCI_HW_VERSION" commit
-  message (Andi)
-- Use GENMASK()/FIELD_GET() to decode the CCI_HW_VERSION fields (Konrad)
-- Derive the number of masters from the DT i2c-bus subnodes instead of
-  encoding it per compatible string (Konrad)
-- Add burst read support via RD_THRESHOLD/RD_PAUSE IRQs
-- Link to v1: https://lore.kernel.org/r/20261004-cci-imp-v1-0-227d12cb4829@oss.qualcomm.com
-
----
-Loic Poulain (7):
-      i2c: qcom-cci: Factor out write command queue programming
-      i2c: qcom-cci: Handle and report queue overflow/underflow interrupts
-      i2c: qcom-cci: Detect capabilities from CCI_HW_VERSION at runtime
-      i2c: qcom-cci: Add burst write support
-      i2c: qcom-cci: Extend i2c read limits based on CCI revision
-      i2c: qcom-cci: Add burst read support
-      i2c: qcom-cci: Build command words with FIELD_PREP()
-
- drivers/i2c/busses/i2c-qcom-cci.c | 526 +++++++++++++++++++++++++++++---------
- 1 file changed, 410 insertions(+), 116 deletions(-)
----
-base-commit: ffe586343a3a012b3b4f3306e6f6de30f5bc5467
-change-id: 20260929-cci-imp-8ba384309942
-
-Best regards,
 -- 
-Loic Poulain <loic.poulain@oss.qualcomm.com>
+2.34.1
 
