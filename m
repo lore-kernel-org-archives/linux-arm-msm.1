@@ -1,124 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796043359;
-	b=gqWut+ysxNdnIa+QdDthm1/FTCZt3JXP2hqi6e1grzT0dRs+1M4KAjNnWQdKcIruVBuM
-	 nwYAmmmfTY3AkHwOpNWDftniVPi9X+rXRILLZNjnG7muU/w512idEm/Tkleo+5Y26Dmep
-	 gFiZYeUuFk5V/kajGMO/sTmwuTNL+yqQnJaPFVTb52uFunkGn4NPY3VOMxXOmNHSGxRH8
-	 CtdafW7LcVuc2REf0wQBtViSK+xqLZnhyLqpq+nmjhW696PvNRNqGp0hREDydvWVYYD1H
-	 tO+15YaAx12vbw0q8sq+zFyg/tSW0FoRkUkaGS6t+N8zvHvK9nCnNJ8u5ZHrkGG4tYA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043359;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=lj0mwPjSWYxxb8TrgxMFpiJGwCGpJK3AQ4yJj3U8Vew=;
-	b=lV71heBfHTKhvVv5j6wPXcmtbJ66GbfJVeGE+/Ic/Ra+dpFM/VAs177oU8NXN7PJaajU
-	 bcJhi+or2ln3KR0QZQP7hS9e1klQ3rnLzx3KJXcOxT+1rncTzSNQ4YErAljffJKyGvUSA
-	 4HXHhnCxbhz4R1fwrV6wZJK2Nb17k3TJGWMLiq7N5BpIbG6HAIXwMZxb9pbm8pU4fZGGd
-	 g9NWyCYipnvr84migsUWejadJ4oagblhiqZrwUFLfzepB1AVprCoivMF5QlhhOJj9N5Sy
-	 jiMrv6z4eueFG6bJjwMoizvVeeyakoq1vws+RPxEQGA0LoRkdGGe6lzxZOHwq26D00w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=T47pLrGc;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dd2RYbQb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796043446;
+	b=yzRk9ntN7MNevDe74weCeZlxJ71PbCa/b92A1jtjGj+OMEughI9yOx1+k3TuT3ZwOtv/
+	 EgMFp5PP6OmLdxKe/TauDZzEaN08IStO8PF06Imb+3KfSILU7TfXOKNkqxHRc1V/DkQqH
+	 e62FwGOlGH1OZ7kl4diiDGVeRyJVrv+zB46nYjP6Vy/NJYNpXQ8mxlhCHEPmssqp6+jv5
+	 K20y0M7GIdto+6VfRIefi5pB6xyp6f2YTawwjNUQ5HDsnKwjmjP/yUeXHJnfBgVovW4/1
+	 T3WL00XrDgPxzE6uS5kcHcH5XOpBRpaf9G9sLz1nCsehgsHfNlyyHrIYoHHUZS03EKQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043446;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=G7O6qz2B+GPtKeJziEzA3evA8ibVS0yU2nMdJysIQb4=;
+	b=RZotDm1BLKQPW5s4vF5+XCwUYkDZ9q8Y6oc2pROpZEQ9o7R0+00UKf4txhUk9IPxpQOj
+	 /dlA4vzryhJXwDipAS1kwKTXG902X9jXhbUDCBA1rJoK6RRlsxWjwsiRDHjFYJHPB9L9g
+	 z9LMIPmY1QC2QCH/GRpdZ6gPacoHswfP0pyo2SbMVcbe9zM4xwrS9bwyansW+oV0EG7dA
+	 eeJgDhWXQSU9+DHw5cgDRqcquDYEaW7+e0ZCfqcP5lJKm4xETeqvEaYyOo0x/QOdI6a2U
+	 ubDNqEe223BFvArSzPOITcOY9wgTm3wQxrkxy/fblm6SpHRp7TIrCIL/Y7t+O4GDIUw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=UVO4tHgl;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27C77606A325
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 12:55:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27C77606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E94E606A68F
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 12:57:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E94E606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=T47pLrGc;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dd2RYbQb
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUA3hlx1431378
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 12:55:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	lj0mwPjSWYxxb8TrgxMFpiJGwCGpJK3AQ4yJj3U8Vew=; b=T47pLrGcpHvEJzCa
-	I9NRoFjtvhvFSYAGSnebfwhyYTj2ARk2GxYWmWLCNRClDmOQv9UMDLIMQgpjtuC3
-	SG4uag++vrNK3ejIqvk+/yRKLUYUgt5Izym6Qp1X8lpJnTP6WzC3sk15uJfXk1LU
-	AcvGbmqLlp7BJqSMRwFZoRPS0/k71gXhstPJh29Evz7PEoEKiZMJqhn/HnrFcXmX
-	1NQHwdoopZG3WzHmBzfJBx9p6O6c74jNnij6yX9TRAabvihapzsHuWTiDpKTVRHn
-	r3Kq9AQO5ecwjcZBvdZm66zd7SyiUs2Yy1OwBIlsFp4T9HRCMB0MLDWOzT4lJ7NU
-	XohPoQ==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j972drmje-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 12:55:58 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55db3f05536so82360351cf.3
-        for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 04:55:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796043357; cv=none;
-        d=google.com; s=arc-20260327;
-        b=XGn4sZz1DcrTufwQhbxM+2yUtcxCQBi1OqBHQGoKxT+gez4L9v+oJRnwWVLIRKOIJY
-         3X1j3CXRzyuijMvAt7dcyzFNkuLyTHhzG275ec+SBwSpM/gxvNa7JjwOhbLJ1jWekO3J
-         8P7AIssVPHv0EUDgFxsyoDJuDSXv3VPMr7XV0XHpJcRJgb2cE9OEmlTpiOQRHhQc3Act
-         nTLjgdp3IsC3S2F0IZAncLHrmQzdiZCfiT0mu+ECwmc+XWsqWL4dtV712sKqES4parAR
-         c9/7T8Ll7dJtK0BmAPp/mI66fDRKCDsruARvNuiGPCp3YOseD45orwHiYDc9dDQ04IXl
-         HCpg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=lj0mwPjSWYxxb8TrgxMFpiJGwCGpJK3AQ4yJj3U8Vew=;
-        fh=zAGgSmFpHRg47TwZbEoz9nLhzh/iZoWmbkAm77aNdHs=;
-        b=X0sVKbhTFiQbMUmOr2j9zcCj68yqUupPbaelSnIwm+gjYDL1eQli3niCCqUDZbjY/Q
-         E8dHaeRM/mvhMIpphA6adkYn1sUuYmh93s6+vtLQ8yDHf4kRREmmfav6thmV9dtiJPx1
-         WBlICPurjCHZWe4cZ4pCA2/LWheDfxWpiSE5JBFzwu6tNYkxRacYetrchJ/R2yu1WucT
-         JGtEnD1FTlQeBCOGAgWh3iaNBSoWRM8sgzl3vO71phQnuPp4i50dyi+ApVfdknG6uZmP
-         eWkCXI0k2GlaPBWu1HXLdoaJnbWzsjSVVQWlr0ahoYRKzWG1HJYXqkFBXZUNSjEaRyFo
-         Iimg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=UVO4tHgl
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so133034525e9.1
+        for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 04:57:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796043357; x=1796648157; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=lj0mwPjSWYxxb8TrgxMFpiJGwCGpJK3AQ4yJj3U8Vew=;
-        b=dd2RYbQbg9uzcRvkGJcqEM5tkXXoJr07gWS13HR0RUysjniTM5TMRcSsz774bzlRb/
-         N7Eo+YIQt8l/VZ/j2I6aiJ4CAGOpVjEkGvOLxWLtXO7fDvvvL+fWskKyJGNSSq5m452O
-         UhKXbvdwCJvpCg9sEEfH/MEECthXlCuX3nTsOuOYQnNxPAT6Y/LEv0raC8B/cujRfZVu
-         IvUYI6mhSJdadGAx1f23dnm7FnDT1ol4U1wmQznSRtZQogljFB2DByR/cvC93NM9/npb
-         Asd0yzH2pwgsCP+MHm5HZPr4pehAyKZM+GJkTYN/3zz/2kS5A5W0o3qTgi1pc58Hd/iT
-         9Zrg==
+        d=linaro.org; s=google; t=1796043445; x=1796648245; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=G7O6qz2B+GPtKeJziEzA3evA8ibVS0yU2nMdJysIQb4=;
+        b=UVO4tHglkJYFzzBIVyQY6Y2v0uVW40TPar7SrLrVsVfqt5reRpcHWg6ubjLnAlhOo6
+         daMXRel+oji164zQeZEwqkyYwJ7wdpE1/+Ht5+OduPQsoW8cDIzGZaBry64JZwhy9fTT
+         wqJWeFmNW88JSWhUt/3UL+XRy+j6KA5d0uo14N4PAWcN7Pfikppk0nId5PgVxI38Qgqj
+         lIr3Yu5+YoWsw0JsHxehegKv85/qHL401BCXQjNuk4tvHFL48fc2r9oZfKDh4pO4/LQE
+         Y/C/MOK0TSPH1Qg3i+qacqTaDFUWS1F7yLZrcYDDIeQR1i/s3mQv2Wbcka3+uFw1Nz+F
+         2toA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796043357; x=1796648157;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lj0mwPjSWYxxb8TrgxMFpiJGwCGpJK3AQ4yJj3U8Vew=;
-        b=Hzwldh0fIs979ZMFv8MVzRJRUn1AYG827bFod4Yw8A53eGxGkv1mWCCAm4vZoFyz+F
-         EGDa66P0xauK1YRn/sDI5iIv13zElUg2Ja4xrNKvtqnCvRxL7pmHtJPgxxwAmYvNLjKv
-         3q5YWK3nrepLWfPhiSYijWD/jRe0kpipGEc3ONby9+vO3wOP2crFc+z8DnXM8IYKTJw4
-         BrDDYXnpZkaDUkOIoP4zB8xIis27At0JuC2KiNOIxHpB/4C40ZA3ycpOpHNyUJYCUcz9
-         /YThRRM5VQo1EphKhvX061dZsKfIHk5aLjiGhfydGVoUQUoebfgUmMLLUmDdfUh60Rep
-         btog==
-X-Forwarded-Encrypted: i=1; AL+hErEAyqAAaBpmqaVyz/y0o/XbUBXKMdQeCAeMEhldzUpsBGO0PsNmXSfArEhSM5zgFCap7ynGf8IgYLH1jZOH@vger.kernel.org
-X-Gm-Message-State: APuU4Z+sxbfJqIhDjepHg+lhC5QNMpxlgPulAqbEZX0/+v/fLkOcSyhp
-	x//fCnSYQRtrZoZujrWrlhk7Qin/wR67ax3w8qX5dlGfg+DgCnqqlMk2Z1dQpaIWZAKrocd66EQ
-	L8vG+oNwMMBlp7AmGki3CVi8iO0/Jnom8kAjt/sbEVGijeOTVdMI0Y6MncFG5Ur+IGhoCLHnejI
-	7DCiNEj9ILSH7r8E56VBDw6RHFqwZLeC6CCrt8SbPSHyY=
-X-Gm-Gg: AZFdTZdqRkBZlQsOS9HC6u+trZadwLnSc/pv9LxDO+VM5DyICBYyYH3SbGKI5JruQw3
-	IK6G0JybMocov7wEhVFirWT7VBQMYg95qqWVMYSy2TGwjSMj8witWcnhrYUvJaAad46LkWC0tYt
-	lvFosS5Sq3BMFxBWEiRHqP2E/PiP/SKwOBUTqCDRfQZVhwbL5k4PwnYJHWNrE829ah5ALAIgWr0
-	4OpbMoZ3E18H3AoPPaDoMc6Eui0boGj9rIGmxfcGbdYX2EH+OtopMyhUQ/N7MnpTFhrqr7lEuku
-X-Received: by 2002:a05:622a:308:b0:55b:f621:e7cb with SMTP id d75a77b69052e-55d76a6e9eemr663798131cf.21.1796043357146;
-        Mon, 30 Nov 2026 04:55:57 -0800 (PST)
-X-Received: by 2002:a05:622a:308:b0:55b:f621:e7cb with SMTP id
- d75a77b69052e-55d76a6e9eemr663797581cf.21.1796043356593; Mon, 30 Nov 2026
- 04:55:56 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796043445; x=1796648245;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=G7O6qz2B+GPtKeJziEzA3evA8ibVS0yU2nMdJysIQb4=;
+        b=dAod6grqhWFBEv+/oQL+W2FXNyb7h5kJManSV1KLm1y/27z1cVupyBapstyQq6JxKW
+         ktc6Vp4pdA9YGiFSmJuQd4SVChydPrSd7bcNFizJc6kRsrLIjW5aBmxEB9qxgk4MwC0h
+         i0+kOYUFTokMhEAKdnB3tysw8BWVtqsbsxku5nbYWTo6joR2cEIV9O/cfXGkRTukJUuC
+         qH0psvcYZ1aq+B+dHD4G8STnkPyJJxsk3TA3RZsTUyLkuQHO8YdwyzuNvHcKCDluRtv8
+         8uGYuwZDd3qeEDwPvCOELxzMUj/5jvUwS5fSPGv1VFqgMfyQC12ygsqwerRDgiY60pm3
+         fOXw==
+X-Gm-Message-State: APuU4Z/V2a36LRx86nYI1b+FjkQAQNsBtmQF506zUFceOlfmzpUFbP4j
+	AK9q1GbfK50cECA8ZgHCG01axQQAiBKLysvhuuClqf4ftgu1rNQyYgE8X40KGcr3qdg=
+X-Gm-Gg: AZFdTZdkB35aZLMWCK2lx8nphGZcL6nveUTDtKvHaqkZ7dWs8NdHy8LJvUz+Xupu/Jc
+	NOHwkYhLFSAbnk5A5tTgjSBmj4oaMNi4K40y9mfyYMY7Qf9wfyZcAcwBVDyh85GhnA8ySv3Yv9e
+	8QAqBGBZirxUl5j/mlwLfUwKbvDr9pu7ox7Ta61pFiRYSM8DyLqBKrfJYjCnnXeAGWi4Zr4MKsu
+	rJhZk4IKUJiDjQc1CduZhe29Yxle3rp5l6KoNV2ZbkPFC7RRfWQTypiOpXEQyPInf2B2Wtw7TpP
+	t1WBndZuGjanlEnUgJ9uXYETEJ1PypKaSlSgymvQmraNLKF/D2yQeVU4N+wOofMUsrqzYiQBlzN
+	16X4jxJklBry3qeCHgMvIbr5b06vc7vWLD7O2GB/n/B07Je/hlvWIXnacHzOK6Qk/6eB+BA1YBw
+	UEVEQXlXsbh0En1yejVBKA1s0HmAiypmurLncl5ZOzITeZpjIa4zAZTrIsYsEqFwpm37RInCPFo
+	nMGLeki7r0a1krU2PSneCa68UJUUiKMjCOAT/sHu0+DQhq5IvWvsn60825KD2eOSYEd5+bxsVJj
+	4nYGKgmH5l9ZJUbYQV1Ejr/3mvApsRm+S6X4DjHbJr0=
+X-Received: by 2002:a05:600c:468b:b0:4bb:5fd1:92aa with SMTP id 5b1f17b1804b1-4bb888160c2mr714235495e9.15.1796043444653;
+        Mon, 30 Nov 2026 04:57:24 -0800 (PST)
+Received: from [192.168.0.167] ([109.78.87.255])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a3a3dsm921488755e9.10.2026.11.30.04.57.23
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 04:57:24 -0800 (PST)
+Message-ID: <a2cc4fe3-ae83-4f77-8f28-e38a4ec66417@linaro.org>
+Date: Mon, 30 Nov 2026 12:57:23 +0000
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -128,123 +89,58 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130-cci-rpm-fixes-v1-0-45d80c6d6548@oss.qualcomm.com>
- <20261130-cci-rpm-fixes-v1-1-45d80c6d6548@oss.qualcomm.com> <57807191-484e-4835-8c20-bd56c50c43e8@oss.qualcomm.com>
-In-Reply-To: <57807191-484e-4835-8c20-bd56c50c43e8@oss.qualcomm.com>
-From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 13:55:45 +0100
-X-Gm-Features: Aa3M54pQs7oKF5TaFrzROlCiiJDq-COl0G3jkPRRzLc7ZvH3HP4hs8f2ovSza1w
-Message-ID: <CAFEp6-3BKAg0241JfAw0GPMJvMQ1_9dMBYxXgcHc288VVDgpdQ@mail.gmail.com>
-Subject: Re: [PATCH 1/2] i2c: qcom-cci: Hold a runtime PM reference while
- halting in remove()
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Todor Tomov <todor.too@gmail.com>, Vinod Koul <vkoul@kernel.org>,
-        Wolfram Sang <wsa@kernel.org>,
-        Guangshuo Li <lgs201920130244@gmail.com>,
-        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-        linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-ORIG-GUID: eIlu-15MEhkEW0AgY3App5BNem8WxAw_
-X-Proofpoint-GUID: eIlu-15MEhkEW0AgY3App5BNem8WxAw_
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA1MSBTYWx0ZWRfX1fOF3jh/b5Sk
- CLgFmWeCLMFntO62+guue7+CrEh9vl9a3NSNcec7Cf09S5aHP3U82KVhqHy3G6QPkbWDhnN3qLJ
- 5WzLWkBtKy4kHn21Md+M5j+I1pYVrPX5tjomIkvcUewa/Qw75jf/158MQUEPck5zhIYS2JSnRTO
- FCtaUbB7O+6qSmqR/jndsYwOd3xLHJbKt2lCJBWvtBBxurAzdi7M/WCkKdyCGi+oMLm2Kxif++Q
- bBwQjEpid3z/NxUCosdVQn2gEF6TUZRKBxj1OSiyCUwQjQWychkccYktCLsbQNaKbU1nQ+fNKId
- w8/+1dmgJ2f1W/9JUD5ghPcUMwyipGAkLSvTmjOxOU5Qdk9Y9H2mopVzDZg/wChK7w3SPbBOPim
- vRTnavrIQ+8QjJB07V8rpF0pYmPtjK0FpDEUt4DOy83E962Hnb86Myw5oeKS8MGyMCMZkRfK4mq
- aPOawbCkY0+MX5XN89g==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA1MSBTYWx0ZWRfX3OVT+eDE3D1J
- 3dA0gci2D1BLDCW8Jtdf6VbSXKHi024AA5FfE5M6dNUWkjn2TQEzdgEB3lYurbh00uTMql9dODV
- 0TGlZcRnkwFf99mR/y1TJcTQMxwV164=
-X-Authority-Analysis: v=2.4 cv=V5joQuni c=1 sm=1 tr=0 ts=6b0d725e cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8
- a=UD6jFWV5_MqAamJTNaQA:9 a=QEXdDO2ut3YA:10 a=uxP6HrT_eTzRwkO_Te1X:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 clxscore=1015
- malwarescore=0 bulkscore=0 suspectscore=0 priorityscore=1501 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300051
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 3/4] usb: typec: qcom-pmic-typec: switch to SNK_ONLY
+ before DISABLE when disabling port
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Guenter Roeck <linux@roeck-us.net>,
+ Casey Connolly <casey.connolly@linaro.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org
+References: <20261125-topic-tcpm-qcom-fixes-v2-0-6fede9a69f6f@linaro.org>
+ <20261125-topic-tcpm-qcom-fixes-v2-3-6fede9a69f6f@linaro.org>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Content-Language: en-GB
+In-Reply-To: <20261125-topic-tcpm-qcom-fixes-v2-3-6fede9a69f6f@linaro.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30, 2026 at 1:41=E2=80=AFPM Konrad Dybcio
-<konrad.dybcio@oss.qualcomm.com> wrote:
->
-> On 11/30/26 1:32 PM, Loic Poulain wrote:
-> > __device_release_driver() drops the runtime PM reference it holds for t=
-he
-> > device before calling into the driver's remove() callback, so by the ti=
-me
-> > cci_remove() runs the controller may already be runtime suspended with
-> > the CCI clocks gated. cci_halt() then does an unclocked write to
-> > CCI_HALT_REQ and waits for an acknowledge interrupt that cannot arrive.
-> >
-> > Resume the device for the teardown and drop the reference once it is
-> > done, skipping the halt altogether if the device cannot be resumed.
-> >
-> > Fixes: e517526195de ("i2c: Add Qualcomm CCI I2C driver")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
-> > ---
-> >  drivers/i2c/busses/i2c-qcom-cci.c | 10 ++++++++--
-> >  1 file changed, 8 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/drivers/i2c/busses/i2c-qcom-cci.c b/drivers/i2c/busses/i2c=
--qcom-cci.c
-> > index 476526b099c3504243fb5c9ee2031a68b8acc02c..9f6d5c3a28e59df6d206d59=
-9a71b9c60f678c2a6 100644
-> > --- a/drivers/i2c/busses/i2c-qcom-cci.c
-> > +++ b/drivers/i2c/busses/i2c-qcom-cci.c
-> > @@ -814,14 +814,20 @@ static int cci_probe(struct platform_device *pdev=
-)
-> >  static void cci_remove(struct platform_device *pdev)
-> >  {
-> >       struct cci *cci =3D platform_get_drvdata(pdev);
-> > -     int i;
-> > +     int i, ret;
-> > +
-> > +     /* Ensure the device is clocked before issuing the halt requests =
-*/
-> > +     ret =3D pm_runtime_get_sync(cci->dev);
->
-> You may want to call resume_and_get() instead to make sure the
-> device is accessible and bail out if it can't be. If you want to
+On 25/11/2026 11:04, Neil Armstrong wrote:
+> Disabling it straight from DRP mode can trigger an over-voltage fault on
+> the VBUS boost, so switch it first to sink only mode for 2ms, then present
+> neither Rp nor Rd, so a connected partner detects a detach in a safe way.
+> 
+> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+> ---
+>   drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c | 10 ++++++++++
+>   1 file changed, 10 insertions(+)
+> 
+> diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
+> index 710acdb9689b..f125ac722e8b 100644
+> --- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
+> +++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
+> @@ -705,6 +705,16 @@ static void qcom_pmic_typec_port_disable(struct pmic_typec *tcpm)
+>   {
+>   	struct pmic_typec_port *pmic_typec_port = tcpm->pmic_typec_port;
+>   
+> +	/*
+> +	 * Disabling the Type-C block straight from DRP mode can trigger
+> +	 * a VBUS boost over-voltage fault, so go through sink only mode first.
+> +	 */
+> +	regmap_write(pmic_typec_port->regmap,
+> +		     pmic_typec_port->base + TYPEC_MODE_CFG_REG,
+> +		     EN_SNK_ONLY);
+> +
+> +	usleep_range(2000, 3000);
+> +
+>   	/* Present neither Rp nor Rd, so a connected partner detects a detach */
+>   	regmap_write(pmic_typec_port->regmap,
+>   		     pmic_typec_port->base + TYPEC_MODE_CFG_REG,
+> 
 
-Yes, that would work too, but here we only want to skip the halt
-sequence, we still need to unregister the logical I2C adapters and
-complete the rest of the teardown.
+Needs a Fixes:
 
-With resume_and_get we still end up carrying a condition through the
-function and handling it again for the corresponding put, so this does
-not simplify the code in that case.
+Then add
 
-> be hyper-modern, there's even cleanup.h macros for runpm now
-
-Will take a look, thanks. Though since this is a fixes patch, that may
-complicate stable backporting.
-
->
-> Konrad
-> >
-> >       for (i =3D 0; i < cci->data->num_masters; i++) {
-> >               if (cci->master[i].cci) {
-> >                       i2c_del_adapter(&cci->master[i].adap);
-> > -                     cci_halt(cci, i);
-> > +                     if (ret >=3D 0)
-> > +                             cci_halt(cci, i);
-> >               }
-> >       }
-> > +
-> > +     pm_runtime_put_sync(cci->dev);
-> >  }
-> >
-> >  static const struct cci_data cci_v1_data =3D {
-> >
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
