@@ -1,111 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045605;
-	b=IaHEr4p686p0Gu/W/3DEQ3kOtwQI6/2YPhVITyuxtxFwhZhoyWkesxWv8oiztXAQSfcp
-	 X919H5mDB7I2HUFdSrDo386C1qyHLJ9PVgSM9QTNsQW25IpcRb/QKpGvm0A3uCZnigaRc
-	 JHGfCaKhuJyf5qRICMGWKdzQhpOAgKE4AnwZkPO2U3+9D+ph8G0EetGEYVdh2CjLB+3kK
-	 XtbGHNPyVqROdvs4HQmiFK0rwkyAU7zfXsytmobhWb3gMhYy+q8zI3KklzmtdHAXgMVC2
-	 aLTq38igqc11Ps6FwGoHi9G38FdwgyEFldNicSywIY48nGVMPeKsBdg0PA+5fVIwN9Q==
+	t=1796045623;
+	b=s55m820qtRJxl/N3rTq6Lz0SK0KLg9VdtKKz8jkluxtsVHYpQQ5Wgkz+B7DD5bMZabhL
+	 m4oZPwbqP82gn2GugI39cEtQPF+CZYACsLoeaV57rbMYQbhLPvT5SXEStTSRcw5DULsBa
+	 Te1w7KAEPuRgG8tNewYB0r6PuzQYri19chTtfUSVkEs5+zF/9qMolQaCWAingNXzpR/QF
+	 h9+GeK0Tku71Pyim6kBdEnJ/rlCO3BiZ1tC3bjt078UzPzn6l5x2rmfWkKR5gJhntaeAu
+	 YITBoDnBBqDGGunOj9GgoJfr5W5traigYadBiWeimSjLb6YXM3ZhGULE4qraArwpvqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045605;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=S9Bl+Ode1DF00huxtVDvcxzcHNkZPQu3y0cxLKEhE2c=;
-	b=0epw37xShvkx/HygmzF2/GLQhPCU29slbgS+WuWpLPULUhX/5A8sb6zhwmncDmPvAOoO
-	 QW8uS47T3boUZYZ+EhB8Isc41NLbmqSS32jtDd1e7MIGPHa/VOzaGge+v9R/LSauaL3wH
-	 nS54MKvb9ssaSRDiXIEnEUkTeEcrYdgJBXzfHDv5O+eGb5uZ1Oz5LEsO8+6ygP7HPtcIm
-	 57HaCh5dlMmT+GxTxw8IVrTcoPhGRV4Vadcg7gfLlW7+CApTLdn/Oq7MBghpvk3oVDSFg
-	 8x8DsEdRwsGys9lerMo6PEsiEJHnALb2CqHULKlDSkS/D49RaUiincN9BVL8NnZWiIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045623;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VIyQd8CfCe8tELvhRwxnHYHTS8ioFzJtf/+gkuuGMVU=;
+	b=I2AA9tCsqrdQsO+sMFxHp6LQ3xeSPspXhwBoSm34qvFcjBgdu9GV7L5J4S8pvfJgmr2E
+	 jK0QBV2Tat90UrAZdyXkziazZ9tRGcmw4db5kbtZtBThLlyqqpky5eFdjNJeg2xUPz/y/
+	 dCqZJe31d8x41/XZaHco9ofgfAB2m4KOpt5y9ohiRAnxaQxyYPnHmAMLzNR/G9lfPRp6e
+	 GRIld1OHxex39kh2Naqtnutnmh3coCo0WWLt5aD+RbVuaT7rnTzObrRPR7talvOHq93+G
+	 tYTXDKmqlJGPAbGnfZFTgx3USgejqjTNqN09oc+mGI9/eVuiiEchVddXzm86YASXC5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mKZYQRyL;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MMGPAR3r;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A1NEj8mC;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47AB2606A327
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 13:33:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47AB2606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B9D7606A329
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 13:33:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B9D7606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mKZYQRyL;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MMGPAR3r
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUD8heS3501384
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 13:33:03 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	S9Bl+Ode1DF00huxtVDvcxzcHNkZPQu3y0cxLKEhE2c=; b=mKZYQRyLn8edBF+f
-	YVEbZPUinYxes+qZPTpUwDh1vhRYc2soJj4ePSObckHvDqNOQqlUQqNsyRtbP6nW
-	bZ0PmO7k/cbBjcWABQlByqX3RwP0m1yU2P6oc1X2WmIfaRg8/qQlzFdzc7zgKQ9O
-	Cpbnj9cEdLZTYyFJ5iq2YofOxf7bPw31t2YRmkLHZNtNFiIlpBAbc/7535T6HD4p
-	LMQm5ZR1i5Zd5FsZpj50mRp2B9WEbKgLN/UFDuMgd6f+W+uRf8ynQCLA3IRbe406
-	dZ/jTbb+WUzy48zGK5tcWjWCDzXaEpm2nywLhgmzo9mRDi3Djut9eaDIl61li5/R
-	GcW+yA==
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j92qphw01-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 13:33:03 +0000 (GMT)
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-5734c551a7aso1442519b6e.2
-        for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 05:33:03 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A1NEj8mC
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-49412eb1474so6998664f8f.3
+        for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 05:33:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796045583; x=1796650383; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=S9Bl+Ode1DF00huxtVDvcxzcHNkZPQu3y0cxLKEhE2c=;
-        b=MMGPAR3rsFkVdvaAEn4kMJv007XNc++tlIS7EQ2eCqwAqBQZPavaYgE8JXMu2B9wDF
-         QE6HpCi93dL28/somuClrDNbss8QFzhoSIPpU8Uhgt1MfIzl9lZcFi546NQAUrKEno2a
-         ShmeCwpHWtDbAJXKYWa7fHbm1ZOE1zm9qB1F42wrAS+pqYP7tsD02J6xCSdLOtC05DdY
-         lE+WqcAWnaggUxpqFNTLU73TKDJoPT+3APyXWOvQm7pGiZ+GfSw3UCYx5jyIfet5J9qq
-         W7pWOunjtndu4SZAHKKvJaVFBjWyFtkQQqQgg9jvFd8iF147Qv6iUdznX8UW1H07vXS/
-         rGBA==
+        d=gmail.com; s=20260707; t=1796045621; x=1796650421; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VIyQd8CfCe8tELvhRwxnHYHTS8ioFzJtf/+gkuuGMVU=;
+        b=A1NEj8mCDxGiZsAfmC7EdmMUY2YTGbOgCx89yHTEhriR1aIevTC990Ia1fP5y/Wu3k
+         RDNn12yW3yQHMurl6WsBhi3nYQJXtpFcsYuX95v2rj68i/R6DG9WABiRgu93wnefHvqI
+         4kisG+7OXPKCLmF03Sd54IE8fK4ud1XzsgAdrFelGn+6DfmXK3fsFl29DmwIrUyUrf5T
+         GLDww/OS4KpfaZ8NKvrztA5eYt846cPabzo/hHMKQ8kxMKyF+9IgwlNreUjo+J4aEdjg
+         /vBCu8L+eoK6b2YDWGvkkzSKMPMoxBfdiZVo8IjuZnlZR3f/iuZiHvHqjVAqWA9qLzUd
+         CtJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796045583; x=1796650383;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796045621; x=1796650421;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=S9Bl+Ode1DF00huxtVDvcxzcHNkZPQu3y0cxLKEhE2c=;
-        b=B+f4nL2VNVqfXeOY8vprLyciU5+ZVbwtcchRww2BoqgEkhSEYcYDR2tA/JTj9ma+k3
-         6R2NwM4F3RokHiZCzTYrFoiLsXWP1GbmLSH6KJiUjPQT6NvaUbwDiZrBtLcSv1UGz+Yx
-         TQigWVD2HiEZKUvUkqw/ZhqXrr7J14WbtCXDCJw8HvG9emRtw8zaNMOcJiHGwPuhda2y
-         0RU1ZD1Mw8ut4k22ERn3/Y49qWzH6Hpko9qlZCIQ+8HI9NybMVO3C4Q2+SP/5UcYaRp8
-         PX748GZX9Fu7p7n/S4Ho23cgAhFRVx3tKdT2hg9+aTIL+IyZ6gY7jhRvch8ddi2hkQSZ
-         PQzw==
-X-Forwarded-Encrypted: i=1; AL+hErHWmuIqcUP0NsCMxuA/p2sqQqKmOEciQov44Xj0VfRRlf37WshUZdhRRcMamKxXPpriYYkJHqxj4dyi2k9T@vger.kernel.org
-X-Gm-Message-State: APuU4Z9/woppi9FspgcqNWl9YXaY95/ZvRzLtA2ndLs8BjfigcMZ0zat
-	1od0kC+Glx/LABAdKU4QYBdS1W2PiywFah5liPn3NT4XaC2DIYPWiAOMc+wB2jhl2y2dz+uYeQH
-	BZaOa6KlgsdB35PBIxbuccuzjp6FUzKHN7Cn4KNQ1XIzUW0S5pQIhHtIYJViozEXat26f
-X-Gm-Gg: AZFdTZdxVFPWOoouEf7xVS+Xd+XFgdnGiLGFt4WRAhvY9bVt/4mcToCui7WsgeFHyXp
-	VTITndCAjH+yjg8YYcVH0WKn1HeH/eD3PNmRkxvyWLdxzC0S+UpPJtWI49GOed6bdJqd43VzVdc
-	CqTDl+cpjErZomDJStTEvs3GuBuV8M4CFV1b4c6mJpWmnFxGqWvBz33IfSbM1R89pgr51VlMJn0
-	LLengpR/Gbir1e6weIhEtOLTf7G9V+lZ14xfaXj0rwe8wtapsw1xaOV+9i/O6/M9zxAnBEnj+Hk
-	w49Lu9eQ5CIf7mDgdZUIY7QQEajbCGCgg/sPqtlDmHWja6E2IKF63baEZ3dXtAfg1mTHA3OP8O7
-	GmTh3/hd1hPnvjsFsE68UNGh5oCvmY1NC/Pg5M+GSwvuqlcp85EbNVn7GFHP/YGUJQRnC4js=
-X-Received: by 2002:a05:6830:6e10:b0:862:b558:4c04 with SMTP id 46e09a7af769-86314fe3616mr47159066a34.0.1796045582646;
-        Mon, 30 Nov 2026 05:33:02 -0800 (PST)
-X-Received: by 2002:a05:6830:6e10:b0:862:b558:4c04 with SMTP id 46e09a7af769-86314fe3616mr47159029a34.0.1796045582273;
-        Mon, 30 Nov 2026 05:33:02 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513acfe25asm1155512066b.11.2026.11.30.05.33.00
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 05:33:01 -0800 (PST)
-Message-ID: <88f4e071-0ffd-49b2-8326-5a64aeec8947@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 14:32:59 +0100
+        bh=VIyQd8CfCe8tELvhRwxnHYHTS8ioFzJtf/+gkuuGMVU=;
+        b=nso8sIPiU67Uxv6kt8VGqLt4L1B0kJxANpbfj5P7T+sD04xNsZNvi4vqyAW5u4R3rH
+         cY7ISAJS1xGZmUJcIlAO3M8rBOSYu9XMtuhsPTWj13jwfjx5Wi+tKVmX5XDiVXh1YlqW
+         rm51iZcqhZJvUQRpwRZkFIY6qN3Klw+JloLX7Lc6U6VgUqnCbx24sf/DTlpGtRUcl/bl
+         LoIIPupvLAgVLB8IdAAqyXJte9eABBq4d34V/TWmRCAJJ8Uh59hAQioi3wGJZfSgN/6R
+         N+k9lFXDOATeyaojUGo/l4eQhfDfcNT5x2cB9wQs9pRMua1cdhLOHVYg0cH/w1fkNbHE
+         q9ZQ==
+X-Forwarded-Encrypted: i=1; AL+hErGRBTQivMg6VGgXI6+1B7eJ/rA9jhjTzBGAoB2++5NaCCuVo3cf18dg2L19jDaCfzNt07pF0491hO8VOskY@vger.kernel.org
+X-Gm-Message-State: APuU4Z/ih3qhkuWGugwgl5ke6Sk1ynxMdH6SYOaW4pYt9WwVlInyeuhl
+	ku0apJWNr17yM3zlu8DNDPXmehMEWYMzcvZBqXa8vqttYCDUaYEGjdIU
+X-Gm-Gg: AZFdTZduNzZnlrBaqeU/po0oawJmswD/WfnWj5sw9f6utFGyUMu15SnayoAXBRLuGG/
+	9Sj7kxbO66KIY0NLTv21+2cc3HSFqodAK/1eusC7U3UvOzXdzTWgjBL/+BGR6/prnF5e4RCwW17
+	X43DK2kQ1OLmUNfkePQbuultlvRm98CFOm/NCZIZRTajCJ5db8mgSljxVeM4x/zRpbdvhoRdWMw
+	GVa8nZm0PnUTCJJUXLtpi+ehn5e0h+mE1yTUTRstsushKUQH/8/2GS68M8g0qPqN3wsI7ZhftOi
+	nGXvnKSUuEforCX5Gn8bUVUV/RIon8TFA+/Ta4WivomY6sEwR3/n+PW64xXwe0ASLjpvJMIQ1Lp
+	4IBtAFB52vxqDmVuJBw7js1epdv+GnGNVhK1g3ZKMINcVoUSse/ekXNPNUsrN2r/wd8/qLXEQgt
+	AEutfxeWYl8t2Te66d7VIvU7bYI9nmqzutooWHCGqwv7cqYNxY3xl5avhbCONx7kt92ahafWoSF
+	kXJDgto43HzhPE1sd5rB372yzYKlfcOVYXpXc1NXRWRtz0E/du5SCp82C0ztq16hYahRQ+D1IPx
+	rvTQocy8jBueOIzV9vy4wX2qwhpApeJhem0QI+Z7//TtXA==
+X-Received: by 2002:a05:6000:2997:10b0:4a8:12d3:c0b2 with SMTP id ffacd0b85a97d-4abb47b2244mr48923875f8f.23.1796045620511;
+        Mon, 30 Nov 2026 05:33:40 -0800 (PST)
+Received: from localhost.localdomain ([194.154.195.114])
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4ab6a680355sm53284511f8f.27.2026.11.30.05.33.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 05:33:39 -0800 (PST)
+From: Oleg Keri <okerixx@gmail.com>
+To: hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com
+Cc: bryan.odonoghue@linaro.org,
+	platform-driver-x86@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	Oleg Keri <okerixx@gmail.com>
+Subject: [PATCH] platform/arm64: lenovo-yoga-slim7x-gen11-ec: add the mic mute LED
+Date: Mon, 30 Nov 2026 14:33:27 +0100
+Message-ID: <20261130133327.3015-1-okerixx@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -115,55 +97,126 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] regulator: qcom-refgen: select the MMIO regmap backend
-To: Pengpeng Hou <hppiscas@163.com>, lgirdwood@gmail.com
-Cc: broonie@kernel.org, linux-kernel@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org
-References: <20261130131710.81970-1-hppiscas@163.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261130131710.81970-1-hppiscas@163.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: ONozdB7jDFTJAjkhz6C7tTMFnTQP6Yvj
-X-Authority-Analysis: v=2.4 cv=YMQKWhGx c=1 sm=1 tr=0 ts=6b0d7b0f cx=c_pps
- a=4ztaESFFfuz8Af0l9swBwA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=81n0RDKEhK3WceDd460A:9 a=QEXdDO2ut3YA:10 a=TPnrazJqx2CeVZ-ItzZ-:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA1MyBTYWx0ZWRfX2vyPdcqgaBxy
- 5iGxuDesDU2Y7riIUYSguzoqDk2j2ALeYlWhHlxBunrCq6xheU59z9jOwF1lrXHJd6/T2aF37f0
- zq4soQCSqYjaTgdRIxf5Q3xCbEOuCLc=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA1MyBTYWx0ZWRfX2oSawx6Y5s13
- /RRdrnKZDmq9g7/ML/d0T9AuDnmcI1cF4laRSgCGmnCoNYlJfmMcDwIcmsEGp/XCcE2VBsllo47
- 8rLYANwT0pxiyKt7E2pQ/wer+g3vTCN6Oc1wWwMDPf/rFIWsteOOxINoe8vu3kV5iS0MZUMJg3u
- uiTTvCcU6zckwXO7AYEDOJp9TJIC3mrwMjnOi9NxfWkQME1gnS/oCbhZC2I38K2wW0aJvcaRQbb
- KJR+C6C1Fk01qEekVhDOMovMi8JWDlPSv/e6Ti0sA3P6njYK/UXEZIhEVCMciCAOiiJuzkhp6d3
- X4Bx0k967HgRaBmk5iuJWj5GAoNurDK1VGI904BnosbaBqLcR4mTMFimcfhLKEE9ajLo9XK53cV
- zD47dqu8pgGIIjdw0e1dRxOF7qqnCVzBXEfpdKZpcDOc3jgfPEjisR2Iqt81SSlOhcDk8i0h2Vn
- B33wyF55v1Sjtez9dNQ==
-X-Proofpoint-GUID: ONozdB7jDFTJAjkhz6C7tTMFnTQP6Yvj
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_04,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 suspectscore=0 priorityscore=1501 clxscore=1015 impostorscore=0
- bulkscore=0 lowpriorityscore=0 malwarescore=0 phishscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300053
+Content-Transfer-Encoding: 8bit
 
-On 11/30/26 2:17 PM, Pengpeng Hou wrote:
-> The REFGEN regulator driver creates an MMIO regmap but depends only
-> on the regmap core. That core dependency does not provide the MMIO
-> backend, so the driver can be selected with REGMAP_MMIO disabled and
-> fail to link.
-> 
-> Replace the dependency on REGMAP with a selection of REGMAP_MMIO.
-> The backend enables the core; retaining the old dependency while
-> selecting the backend would introduce a recursive configuration
-> dependency.
+The mic mute key of the Yoga Slim 7x Gen 11 has an indicator LED which
+the EC does not drive on its own. The key press is only reported as an
+event and the LED stays dark.
 
-I don't think that's quite true
+The vendor ACPI tables implement the SetFeature method of the Lenovo
+hotkey utility WMI interface (CE6C0974-0407-4F50-88BA-4FC3B6559AD8) for
+this LED by setting or clearing bit 6 of the KBLT byte in the EC RAM,
+the same byte that holds the keyboard backlight level in bits 1:0.
 
-Konrad
+Expose that bit as the platform::micmute LED with the audio-micmute
+default trigger, and select SND_CTL_LED so that the trigger is available,
+as the ThinkPad T14s EC driver does. The LED is turned off across system
+suspend by the LED core and restored on resume.
+
+Signed-off-by: Oleg Keri <okerixx@gmail.com>
+---
+ drivers/platform/arm64/Kconfig                |  5 +-
+ .../arm64/lenovo-yoga-slim7x-gen11-ec.c       | 46 +++++++++++++++++++
+ 2 files changed, 49 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/platform/arm64/Kconfig b/drivers/platform/arm64/Kconfig
+index 3f879410b311..0a7054c66705 100644
+--- a/drivers/platform/arm64/Kconfig
++++ b/drivers/platform/arm64/Kconfig
+@@ -113,12 +113,13 @@ config EC_LENOVO_YOGA_SLIM7X_GEN11
+ 	depends on HWMON
+ 	select NEW_LEDS
+ 	select LEDS_CLASS
++	select SND_CTL_LED if SND
+ 	help
+ 	  Say Y here to enable the EC driver for the (Snapdragon X2 Elite,
+ 	  glymur-based) Lenovo Yoga Slim 7x Gen 11 laptop. The EC provides
+ 	  thermistors and CPU fan speed as hwmon channels, the keyboard
+-	  backlight as an LED, Fn-lock as a sysfs attribute, and the mic-mute
+-	  and airplane-mode keys.
++	  backlight and the mic-mute indicator as LEDs, Fn-lock as a sysfs
++	  attribute, and the mic-mute and airplane-mode keys.
+ 
+ 	  This is the Gen 11 (glymur) machine specifically. Its EC is a Compal
+ 	  design at i2c address 0x70 and speaks a different protocol from the
+diff --git a/drivers/platform/arm64/lenovo-yoga-slim7x-gen11-ec.c b/drivers/platform/arm64/lenovo-yoga-slim7x-gen11-ec.c
+index 36dcbff58755..2db46fbf1f75 100644
+--- a/drivers/platform/arm64/lenovo-yoga-slim7x-gen11-ec.c
++++ b/drivers/platform/arm64/lenovo-yoga-slim7x-gen11-ec.c
+@@ -49,6 +49,7 @@
+ #define SLIM7X11_EC_KBLT_LEVEL	GENMASK(1, 0)
+ #define SLIM7X11_EC_KBLT_AUTO	3
+ #define SLIM7X11_EC_KBLT_MAX	2
++#define SLIM7X11_EC_KBLT_MIC_MUTE	BIT(6)
+ 
+ #define SLIM7X11_EC_TEMP_FIRST	0x12
+ #define SLIM7X11_EC_NUM_TEMP	6
+@@ -60,6 +61,7 @@ struct slim7x11_ec {
+ 	struct mutex lock;
+ 	unsigned long temp_present;
+ 	struct led_classdev kbd_led;
++	struct led_classdev mic_led;
+ 	u8 kblt_level;
+ 	bool kblt_restore;
+ 	struct input_dev *keys;
+@@ -234,6 +236,39 @@ static int slim7x11_ec_kbd_led_set(struct led_classdev *led, enum led_brightness
+ 	return slim7x11_ec_kbd_led_level(ec, brightness, NULL);
+ }
+ 
++static enum led_brightness slim7x11_ec_mic_led_get(struct led_classdev *led)
++{
++	struct slim7x11_ec *ec = container_of(led, struct slim7x11_ec, mic_led);
++	u8 raw;
++
++	guard(mutex)(&ec->lock);
++
++	if (slim7x11_ec_ram_read(ec, SLIM7X11_EC_KBLT, &raw))
++		return 0;
++
++	return !!(raw & SLIM7X11_EC_KBLT_MIC_MUTE);
++}
++
++static int slim7x11_ec_mic_led_set(struct led_classdev *led, enum led_brightness brightness)
++{
++	struct slim7x11_ec *ec = container_of(led, struct slim7x11_ec, mic_led);
++	u8 raw;
++	int ret;
++
++	guard(mutex)(&ec->lock);
++
++	ret = slim7x11_ec_ram_read(ec, SLIM7X11_EC_KBLT, &raw);
++	if (ret)
++		return ret;
++
++	if (brightness)
++		raw |= SLIM7X11_EC_KBLT_MIC_MUTE;
++	else
++		raw &= ~SLIM7X11_EC_KBLT_MIC_MUTE;
++
++	return slim7x11_ec_ram_write(ec, SLIM7X11_EC_KBLT, raw);
++}
++
+ static const struct hwmon_ops slim7x11_ec_hwmon_ops = {
+ 	.is_visible = slim7x11_ec_is_visible,
+ 	.read = slim7x11_ec_read,
+@@ -453,6 +488,17 @@ static int slim7x11_ec_probe(struct i2c_client *client)
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "failed to register keyboard backlight\n");
+ 
++	ec->mic_led.name = "platform::micmute";
++	ec->mic_led.max_brightness = 1;
++	ec->mic_led.default_trigger = "audio-micmute";
++	ec->mic_led.flags = LED_CORE_SUSPENDRESUME;
++	ec->mic_led.brightness_get = slim7x11_ec_mic_led_get;
++	ec->mic_led.brightness_set_blocking = slim7x11_ec_mic_led_set;
++
++	ret = devm_led_classdev_register(dev, &ec->mic_led);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to register the mic mute LED\n");
++
+ 	if (client->irq) {
+ 		slim7x11_ec_register_keys(ec);
+ 
+-- 
+2.56.1
+
