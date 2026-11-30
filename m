@@ -1,113 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796022754;
-	b=zeiOhFCqyd7fILv12XrYOX90H/07qfE4wYScGp6kwT+Q1GY2M8jFYXdWh/T7UFicLqpN
-	 Z7jfIHkiTT4VZ1Dr38lPslRy0VuKN+pYGqDWjtZTaY/u0Utm9QVSPY4p3iKVZ4f36wOAp
-	 iREueTBSvM5Lso6rPqyCjnzy9rhwQmiSQrLQ7lEr7//YrkqAukXSGODfLi/LJnUG46Xc2
-	 0DszEII+r6yPjmmaTtNN9tM8RQC3oc8e70HRivjaZJXn2fHxU9z8e6XcEkWxYd+3TIiwF
-	 zH8CHLnTzzOqNQuwNzOsKrWyzSah5qIINY8qBpEjjFAD3nlxH7RJtFiL3f91/AayDsA==
+	t=1796022765;
+	b=M1vnLnJRRLNO737LUqz7SNI6oKV68j/CHNgcgZhknQeRF9tPW9aOQx41TgUT4XMAhlDU
+	 XBDVz9RkUmEBeTw4KOm35cm/c32WfT3T/aQLXSSqzvjKub8UUcTnnxE2Mfhcdoqr9pSTS
+	 yVG/4uEilc+CQGPatJutqnuOyf0S31BqITl4xj0WwXoQxYtGCmHx6wvzsseBey6HD7gyn
+	 tHe606LjBzOAG3Jlpyu3PYK+sK1GkcUpLJILY9jhEfoHjyn1BxlQcvaztZ3cjkykwgBp1
+	 MpaBBbZggeTzitmjymGH2jsqTpqEpjZoJaQtf5rOB/CndRIe5wQNw95NwXHpM8P0FLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796022754;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796022765;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=VLX5MZp8x1rpfaZfQUd21QKZP969PXKxCHaOHeOkAX4=;
-	b=b9qY5e4lQuqAevJVMAOnFsLA+ly8FyoaRSJmbN93tq8LAXvOuff9t8TxdeC3YeHbRHoN
-	 KnuBxvqxUKPK1WKc227aIdpj6VZerBmoUE1u8uIgRuvZo6fG0ZR7L42IytAG705PSRUvq
-	 l6jg85hA8zkkgVmZc9/Af3WSlfmAttR65iUYf0+G2be7J0lvQcZ6siIGXsbVtl6Zl2z7Q
-	 FQtFWQeIoiudrMntngRE5e+tGmU0xurox1xMcrbGdX7B5TTOVm3V73cg1UtQ+CWG5ZbVd
-	 vnXx/2htg35J0IZSQ1GcslHsOQZRgheKksl4meAPyxhP7qBvS6Pdt3gBOgMsh67e89w==
+	bh=MHg02cCZ8SQHa35+KIAMmKEgpy9ziFZMdZcydx5Eq24=;
+	b=mEe6eyWLCaQP2wwyvjMfZoTjbtXgQd+RQ9pSAc//yf+wDFluROX/+WZhUSHhFtefoqCb
+	 nS5ABFpCS1/S/7SGek1C19YX2ytl420POf9N0ADUirKQCSTSyLk53az36+BmqsIQKCqNG
+	 oclSrXuLi0y+BLxELuiPbbXMPAeNXAn+AyfBXQA4oa6IhNfJpSr9MXw9V7CftuAuWfp0v
+	 gje6eREKAbfUwyiFOF89LyZbK9eJsogBD5KyQCPynZFt+Ng9hyhmy2617UHRDm/y5Cn8z
+	 Vl/xfGt6LbWfrCLUFBhxPnW+lxuzI9RHWDSD00c8vnZE4T7IT7aG1lxzAKQP5II0Glw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Iiv9Z+68;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LU2skwKW;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="KLzqJ/Ew";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YJO4Ga40;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 071B7606A693
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 07:12:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 071B7606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B706606A699
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 07:12:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B706606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Iiv9Z+68;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LU2skwKW
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5GKnm2039616
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 07:12:32 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KLzqJ/Ew;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YJO4Ga40
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5GHkV3991667
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 07:12:38 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	VLX5MZp8x1rpfaZfQUd21QKZP969PXKxCHaOHeOkAX4=; b=Iiv9Z+68gdGw+nJQ
-	OXdX1XEcUp3fu+e3SFK0oq3vofqHDM/PP9mIQ41ga8eXtf6sDXxQCOlQsca8xYSd
-	FqZ0a9OaCsvx8D0vHEbzet+wLMbNTw0KXKesWm80UdMKHVJIHhh+tmkIwcN71WUQ
-	t5RO71A6glyj/1Zz2V/30AKT2xfpzO9VcY3kSsZTaKvbC861MjBjnyqky4VZAw9N
-	uMKs1heoDE5/JpZvxc46deXrIJGoirnRqqvZQlUYH4/RNgexmIeEMYm60BT4ttSk
-	FigrQOsu73U5F4uW62geVQnXkf3rOlWMek4y43EeX2rD6R6enT780fmqokfbdWmR
-	eVe9sQ==
+	MHg02cCZ8SQHa35+KIAMmKEgpy9ziFZMdZcydx5Eq24=; b=KLzqJ/EwGU1818YS
+	oQravTHIvj8j/WvlMD8ZkEipSnM+etzkpW/sS4uyV/4em8ExaEJ70OFdroLiGO70
+	lhP1SywKMdzN44+RsQ1qJzpvbwvpHtm+eVDZpPl5I0mD3XmYm1rBSlL5+QHe8Dyk
+	2SBjCOx5dHtjkAnIoYRigJBKcExMmJmM8m10wwnoeXl9Ai0TbS1e+XRI27IbJfRq
+	o0gi/sGt6tDkU+15isGn2UGWZ37pUuaJCbEJbXRugrpADTVTz0WCVkYC/81k0sFL
+	rH32Z9klZ8bz+6qb3uRFPmK7COiZzlwQdt2v+AOtQWf25ywn9EO32y6B3sBzhoNJ
+	5Xalyw==
 Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j92qurdbu-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j90c1ru06-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 07:12:32 +0000 (GMT)
-Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-89fb6a45c48so7683064b3a.1
-        for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 23:12:32 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 07:12:38 +0000 (GMT)
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8a079256596so7181799b3a.0
+        for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 23:12:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796022752; x=1796627552; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796022757; x=1796627557; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VLX5MZp8x1rpfaZfQUd21QKZP969PXKxCHaOHeOkAX4=;
-        b=LU2skwKW8zWI+d5ywQo1tJ8lTNmHsQMF8w4H+EPBaFqqXcuDIkExAPe0IgWdHtvpZQ
-         M2fZRKIgfuJLIZbamPSMQ3dN3s9EoRdvvAR58y2YhhaCseVYRU07efscBhZMgTB23lYy
-         87zeZnCfUSYjBdHqTaFaO76RVpgq9avKX68LmSAa4ffqGDdVL23Q/cbsuqNzZdMhc2G6
-         kXCEFeFVML9CIElGDSOxFFKmQlplxiSWJb5UOkaQn15pIx6ErLqqU+py7at4olpdKG3m
-         CQ8BhB4E9VbYfewOg3wuDZ3l8f2SILyw5KWGJMOdtaBh/qE7JzF6I+w09X9R4HlQ07XT
-         giQQ==
+        bh=MHg02cCZ8SQHa35+KIAMmKEgpy9ziFZMdZcydx5Eq24=;
+        b=YJO4Ga4076E9y5dt212QVyAOxFpdrdgP+DvsuDE0YEgqGmZ4RDcAJGMUrq2LQXq1p5
+         N215clbJ30o+l1D9kkC+c2PptV8A3fWHOPIrD3qyOWji7zyvTHVFqrC2su/CnTn15x5N
+         i09W6psoh8/sPQNa/bbTDt+j/ZK5bArJ7hAKQT3gNW02sx9Rq/SIfkb8WTbQzwULNdSx
+         V0BW7dasAHiMcNIUzkchuUhNqPYoMho7I/mE9liejQt2iHPvMA1EXnsPCMiSj4T1AnjI
+         bvH+o6WNlyO0NUUuMC/0tObUsbeE80YZA0RM9V7it7dYvtQ5/SESd1cRvKSO0+XzGumq
+         2jJw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796022752; x=1796627552;
+        d=1e100.net; s=20260707; t=1796022757; x=1796627557;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=VLX5MZp8x1rpfaZfQUd21QKZP969PXKxCHaOHeOkAX4=;
-        b=EcA/PKlNlIaTjo++7uIKISWUh+rEdTno7ybzw1uBUVdqq0TV1ZwR2flh28sGOXUVzP
-         S3RXW/SqUg04N9L4LIbJuwnQtw1Igaq6b7ZBUHdcdgD36kolL2UW8uqDcXB/WhYfZP5p
-         7LDrB23fAR8ZTBAiGo28kpGJUPzvdpVRwQU2RafWXK1APFfbWDCuo/BCh2Xol78RhmSU
-         WT1tPmYCh/cEdahR9bSJMqZJkKqca99Wk9Bk2vQapwTTfs5PTjvw7toqs1NTj0izLvkY
-         CijWFrfJLx31dNxKBNzYPRreVe/VmF0fFzLaSA+7jnCzwrZ24TjeJZDOVLlVc1CPk9kd
-         KsjQ==
-X-Forwarded-Encrypted: i=1; AL+hErGk6AZVyNdXwRATTXvVfY450Ww5fyS0kRSAsgi1VbiDX4hESl3LuIwkdqTGHdr+UHoVylKZaZvwqGkHLC0d@vger.kernel.org
-X-Gm-Message-State: APuU4Z/O2CaEiyrwRYrQ8b/mS5QngzRiKMmBMVu94XF12T7eDbwT+K/I
-	DGq2cMrKDMEn2P+nxlBsZXWBxrnVer302n6Da2a47x5d/toNMs3A/4FfxTcNfMJ0cQ2U2I5JtOg
-	qtYluFw9ThjmNYOMbWgKsyXQqrRg5FYqlhWRy8Q9OqL4sSkdCKkSAJJ+YyvFLNXKqF28/
-X-Gm-Gg: AZFdTZdeoIF+5zkwYsvsICZ1UK5ZoovpIou9K1H+5tj+iYm6uHy/aq5erFqHjNbNdCn
-	mkYUmmG8ZPRGO2jXzZF1hMqJL5OswxwONpahJQBXC/bEfqYwqJIcQRaJF7UIrVspaJNvQhSnNKj
-	2hTKr8BbtmMDZSNHkDOCax6Mo7/UloeLRwp9e9vGj7f+TzwSCrxnjWt5G6U51DRLeCHuzApGdZt
-	Z98mJlCKE9wxYOhJ4XtjTZ+Y+bArMouFdL3gnaP3Wi6kFPlmPKMtgC5wl7rRO1Z6Czc7k3PwxA5
-	sB9WBqm3uXsgr8vENjr2MXN23gzjRpUlhGSqHQeHwHbG4JKVbW6wVDzC9qSK1rn9p1cvfpS/IF5
-	+JnuaXV0vewrZczYlkm5s38EPb4FseuN+LKdunaUCewz/aIYJKb8FP7TnpIzpSOuhROn1K8IfsK
-	/lD8Nh/imutthmJaJ2PCplH64zuUFNNGLpUUo=
-X-Received: by 2002:a05:6a00:1818:b0:89e:261c:448b with SMTP id d2e1a72fcca58-8c87cb46a15mr30238327b3a.34.1796022751564;
-        Sun, 29 Nov 2026 23:12:31 -0800 (PST)
-X-Received: by 2002:a05:6a00:1818:b0:89e:261c:448b with SMTP id d2e1a72fcca58-8c87cb46a15mr30238300b3a.34.1796022751032;
-        Sun, 29 Nov 2026 23:12:31 -0800 (PST)
+        bh=MHg02cCZ8SQHa35+KIAMmKEgpy9ziFZMdZcydx5Eq24=;
+        b=jCG3QxZPA847lrP46DkOCOZGK6vY2oW4NE9hL9/oRTnwrCttM+qfrhSaWX5pQIUfet
+         ifSGzFOhztQXwtOzWmAW3R9YdFOAn7G7aba8uFwKbDXS6G4R07ArxxhklwbC8tcSMGcI
+         ODPvI8TRTgRbbSQ5PPAH6y3Sq/WzF62G43PwBiyXbvlZGE+MxE0sHWKjX9PoIHi2M2Ew
+         /aSbRoxHCvLfvqIg/lGFMHiX4uvnfi09XYXJIZlbvC6i5ZRn/iMdkTwh6wn86IgW2mSu
+         m9rhvXE/B16hC4MFSI/XgDLsKOJQNbelaVBj3v8QX03c308C6GOwmi7bBMObFB028bqR
+         ELvA==
+X-Forwarded-Encrypted: i=1; AL+hErHa6fWFsFHGDNhw8wNMFsYkOr1aNddeeXlFHbr8udcPhzJdwdV+ViBL7htNUHE6fE6GRkiHbGSpaggGQLg3@vger.kernel.org
+X-Gm-Message-State: APuU4Z+hgYruY68bMeWrpGk8+dVAyRVbnLvtD+FrRgS7ax3F3TikJvsf
+	KCtg+Or3LHnBNc2jQaFGSZ7wCPJeXvEo6t5goT5H/qFSFGMjjVsZfuyAeOnuJGMXobQWI1yZW2t
+	XNUV/VgrnhUW/Oq88WgfU1lzoR2fc0Z7vsl/mzfNF5LViz71CyyBc82lh/mxATl4S1bcz
+X-Gm-Gg: AZFdTZf7JfUwEnXs8KS8T9rGYD9kwrJGOfgYGXO30m0R1m2fTvjOPgnQbCNGq3xgJcc
+	6xZT6xlM8uNgYiqfW6Lb5wETCwFrEqDJvdCKKxpJmR4PLGE+Lcz+qPSMggJVTvsTHF1Px5Lgjj9
+	I0ipqXmtdRnsi3sNWCRs2XH91dpBQPwZjyEf+M1znbmQhD/lvRajBld6Nw0Y9MWm9FHpcRtcp36
+	6Xw+C36vNBPKm0FkK1Ad4gNOD6uiGR8rhd1vDr99JXGCYEXMeuj10pQK4NFPyDBUHkZYCCi+q/X
+	yNi5BHrixQJIDkbDEljNZhaFFhjYk43wMGgHljMR0t9nQY7kkt3oYOEgDfp38IkqUSuL81lTIdZ
+	tQ19SiiRQ7HNHreExLS7YFiEhhq+BEtoswaT1aUT1V0sm0/pu+6oDFCwArxELnptvyKB+yGysXm
+	ltBZZbXnYQ6ySGpz0kemEKPSwgXlpvUoE9SrA=
+X-Received: by 2002:a05:6a00:1ace:b0:8b5:d6be:3ded with SMTP id d2e1a72fcca58-8c87b9cf672mr33429152b3a.10.1796022757203;
+        Sun, 29 Nov 2026 23:12:37 -0800 (PST)
+X-Received: by 2002:a05:6a00:1ace:b0:8b5:d6be:3ded with SMTP id d2e1a72fcca58-8c87b9cf672mr33429130b3a.10.1796022756739;
+        Sun, 29 Nov 2026 23:12:36 -0800 (PST)
 Received: from jiegan-gv.ap.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87343f726sm17842394b3a.36.2026.11.29.23.12.25
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87343f726sm17842394b3a.36.2026.11.29.23.12.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 23:12:30 -0800 (PST)
+        Sun, 29 Nov 2026 23:12:36 -0800 (PST)
 From: Jie Gan <jie.gan@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 15:11:31 +0800
-Subject: [PATCH v2 3/8] coresight: tmc: factor out common ETR probe
- initialisation
+Date: Mon, 30 Nov 2026 15:11:32 +0800
+Subject: [PATCH v2 4/8] coresight: tmc: move trigger_cntr into its own
+ attribute group
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-introduce-qcom-qecp-feature-v2-3-dff9ae87327b@oss.qualcomm.com>
+Message-Id: <20261130-introduce-qcom-qecp-feature-v2-4-dff9ae87327b@oss.qualcomm.com>
 References: <20261130-introduce-qcom-qecp-feature-v2-0-dff9ae87327b@oss.qualcomm.com>
 In-Reply-To: <20261130-introduce-qcom-qecp-feature-v2-0-dff9ae87327b@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>,
@@ -140,215 +140,102 @@ Cc: linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
         devicetree@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
         Jie Gan <jie.gan@oss.qualcomm.com>
 X-Mailer: b4 0.14.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796022725; l=5940;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796022726; l=2246;
  i=jie.gan@oss.qualcomm.com; s=20250909; h=from:subject:message-id;
- bh=OaUeDFlDMnOQ400hBbHqihjFwmjEI3LkX1J0k3ptzKM=;
- b=9ElrM5s5plC+VtqDzHtw0CnVwxkw9+qfzUVwjF+MLsVGJratSfYPJOAXqQbwgF27GFIqX1RXN
- ZJlvv6zqkcnBmNPRxDtokC2hUW3eeyyxw3dR78NX4/u/p/tKqjvQzLi
+ bh=MIBfbsKccMiueF3KZvIt5FSi7AzfOgHA8XFBa5M3i90=;
+ b=g0tQU9TnZIr3q3+3shpzinhAgTy8cw52gpIPPo5Kd9bxpJ3ABDAn+WADu6pCjBydbNyNhtvhs
+ CNHRkHqITURB/B3I7kad/5UHBRqjH5a9uDRYC5jBXOpX+krlt7NrRtr
 X-Developer-Key: i=jie.gan@oss.qualcomm.com; a=ed25519;
  pk=3LxxUZRPCNkvPDlWOvXfJNqNO4SfGdy3eghMb8puHuk=
-X-Proofpoint-GUID: onrHHzsBQuEADwPRbGDQtQ0MU9mYvuB9
-X-Authority-Analysis: v=2.4 cv=C4d8WgP+ c=1 sm=1 tr=0 ts=6b0d21e0 cx=c_pps
+X-Authority-Analysis: v=2.4 cv=R7+WitRX c=1 sm=1 tr=0 ts=6b0d21e6 cx=c_pps
  a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
  a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=EUspDBNiAAAA:8 a=mLp6BA_F2S4cr3UhA4AA:9 a=QEXdDO2ut3YA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=EUspDBNiAAAA:8 a=DZ_xrzPcl-DwYl4aPPUA:9 a=QEXdDO2ut3YA:10
  a=OpyuDcXvxspvyRM73sMx:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAyOCBTYWx0ZWRfX3mRn8SjFcakL
- pTxwEN3h0R62s81RHWoITpy3BWhFPq2xbp0mbe0sCW1CRtx+2AaJfk+mVWvsIpdnvKZjgdwiOSu
- sg/C3dHvzIifOw+g0IcMye6EV4tAzWZs7d5Fbk7wU9lMFZenzK62/HSAZdJShHXLamsl/v1/BTb
- BxvgyDZNNTkXoFsamLgpDvYuxprIzyqza1mHXq5BQniOpYzq8xVUt3Wk7aNSmGZdMt3rSr9zNis
- /AkQL/QHQvpXAhog6yxus332zfSRESfhZdx3mry/lJWIZksg3XEOySyg3HmMyHnCQDmgVfVQyzY
- McpXoQVAwklmMi/MQ7aK0o6WPBlZRMsFuKrDhyLGqc5McTo3jMRL69hZKTNseQ6ANAIF1J7vA/f
- ZH1wRnjzNjTidHs4Lz/O+MNVHWBOrbKcr1KLwpwaoOOoQk8d/XKXryA/DIwWIA8d2CL2K7gta4x
- e/CpQxbrwf7L0o6Fhjw==
-X-Proofpoint-ORIG-GUID: onrHHzsBQuEADwPRbGDQtQ0MU9mYvuB9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAyOCBTYWx0ZWRfX5Xway/LyZ/rM
- 9UVJxaT7U/ngfgBtqRC6Fo+AZATQOKr5iYrWuIIDUUZmqSu3V9D86tjKrdWM6r954Jhs4K6aiL/
- W4o/U+WpnZySwg56NGn+XLGNW1UnMro=
+X-Proofpoint-ORIG-GUID: Y2FJYm7XvB1ekUlMv8jlcctZ7O4ZTv3P
+X-Proofpoint-GUID: Y2FJYm7XvB1ekUlMv8jlcctZ7O4ZTv3P
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAyOCBTYWx0ZWRfXwWYHbpDAzzp9
+ Z2Ha+yzkI82xAKIFEGJRrs96pOdPG8XeaUX9BVZybgA6AXDMRUW9UGPoa8Zx8XU+kZOnKsEh8+3
+ gboTsaDHGH3MhlNmVTcv1+g7s7Dbl4ZiZ+4Ty1XaeKqj0CNcQk/1qox+D5oX5pD1BvUSQMqFErC
+ mwc2OH67O+CBeNgmAB2+ynDKvsQ7ew2UH4I0lvuBLIjRiHLoQ2BEoRqCUGGkvI4pSaz4LDcWOJP
+ ezFTqnqzUPAbXr/ykRu5T6tYq23P/kw+8783yNK2Zp+BPmpWZhvLCYz12wV+3WgWck6xwn84ofe
+ A3rc44BOVciWXf8OQSrgosMdvpT7ed+kf+aP2Mx7gyy8Ept0a52qd/ZwUsnSMWpBUW8dost+KZN
+ M1kZeJqLmewZDPudOuphunIeshFjQk1apcG+yf/t9gC/N0Tuab9aOgpIWiVdFBHYW3xl60+vj3m
+ dDHkkIqqXeZstEapv5A==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAyOCBTYWx0ZWRfX+Y1FAOLNQb2w
+ GaEilpCXzj88ggNSDIQCrKoC0GSt5muUAvXixCEGGJp0c9M1AeEN4i+HUXUFALVDN5fCNYBo4aO
+ C1qGcybPbloD+lhA3Cifr81V4eEJPIM=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 priorityscore=1501 impostorscore=0 adultscore=0 phishscore=0
- spamscore=0 suspectscore=0 clxscore=1015 bulkscore=0 lowpriorityscore=0
+ adultscore=0 lowpriorityscore=0 malwarescore=0 spamscore=0 bulkscore=0
+ priorityscore=1501 clxscore=1015 impostorscore=0 suspectscore=0 phishscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300028
 
-The TMC ETR probe mixes configuration that needs access to the TMC
-registers, the AUTHSTATUS check and the PID based unadvertised
-capabilities, with configuration derived only from DEVID and the
-firmware properties: the buffer and AXI burst sizes, scatter-gather
-support, the DMA mask and the perf buffer IDR.
+The trigger_cntr attribute sets the value programmed into the TMC_TRG
+register when the TMC is enabled, while buffer_size and stop_on_flush
+are consumed when the trace buffer and the formatter configuration
+are set up.
 
-Move the latter into tmc_etr_probe_common() and leave
-tmc_etr_setup_caps() with the register based checks only. The buffer
-and burst sizes are now set together with the rest of the ETR
-configuration, after the reserved region lookup, which does not depend
-on them.
+Move trigger_cntr into a separate unnamed attribute group and add it
+to both the ETB/ETF and the ETR group lists, so that a TMC driver which
+does not program TMC_TRG can expose the remaining attributes without it.
 
-This allows an ETR whose registers are not accessible by the kernel to
-share the common ETR initialisation.
-
-No functional change intended.
+The sysfs layout of existing TMC devices is unchanged.
 
 Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
 ---
- drivers/hwtracing/coresight/coresight-tmc-core.c | 101 ++++++++++++++---------
- 1 file changed, 60 insertions(+), 41 deletions(-)
+ drivers/hwtracing/coresight/coresight-tmc-core.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/hwtracing/coresight/coresight-tmc-core.c b/drivers/hwtracing/coresight/coresight-tmc-core.c
-index 0ef4b817b297..ad2c99eae5ae 100644
+index ad2c99eae5ae..2361bb3d652f 100644
 --- a/drivers/hwtracing/coresight/coresight-tmc-core.c
 +++ b/drivers/hwtracing/coresight/coresight-tmc-core.c
-@@ -601,7 +601,7 @@ static bool tmc_etr_can_use_sg(struct device *dev)
- 		return fwnode_property_present(dev->fwnode, "arm,scatter-gather");
- 	} else if (is_acpi_device_node(dev->fwnode)) {
- 		/*
--		 * TMC_DEVID_NOSCAT test in tmc_etr_setup_caps(), has already ensured
-+		 * TMC_DEVID_NOSCAT test in tmc_etr_probe_common(), has already ensured
- 		 * this property is only checked for Coresight SoC 400 TMC configured
- 		 * as ETR.
- 		 */
-@@ -676,12 +676,11 @@ static void tmc_get_reserved_region(struct device *parent)
- 	drvdata->crash_mdata.size  = resource_size(&res);
- }
+@@ -559,7 +559,6 @@ static DEVICE_ATTR_RW(stop_on_flush);
  
--/* Detect and initialise the capabilities of a TMC ETR */
--static int tmc_etr_setup_caps(struct device *parent, u32 devid,
-+/* Detect and initialise the unadvertised capabilities of a TMC ETR */
-+static int tmc_etr_setup_caps(struct device *parent,
- 			      struct csdev_access *access)
- {
--	int rc;
--	u32 tmc_pid, dma_mask = 0;
-+	u32 tmc_pid;
- 	struct tmc_drvdata *drvdata = dev_get_drvdata(parent);
- 	void *dev_caps;
  
-@@ -694,34 +693,7 @@ static int tmc_etr_setup_caps(struct device *parent, u32 devid,
- 	/* Set the unadvertised capabilities */
- 	tmc_etr_init_caps(drvdata, (u32)(unsigned long)dev_caps);
+ static struct attribute *coresight_tmc_attrs[] = {
+-	&dev_attr_trigger_cntr.attr,
+ 	&dev_attr_buffer_size.attr,
+ 	&dev_attr_stop_on_flush.attr,
+ 	NULL,
+@@ -569,6 +568,16 @@ static const struct attribute_group coresight_tmc_group = {
+ 	.attrs = coresight_tmc_attrs,
+ };
  
--	if (!(devid & TMC_DEVID_NOSCAT) && tmc_etr_can_use_sg(parent))
--		tmc_etr_set_cap(drvdata, TMC_ETR_SG);
--
--	/* Check if the AXI address width is available */
--	if (devid & TMC_DEVID_AXIAW_VALID)
--		dma_mask = ((devid >> TMC_DEVID_AXIAW_SHIFT) &
--				TMC_DEVID_AXIAW_MASK);
--
--	/*
--	 * Unless specified in the device configuration, ETR uses a 40-bit
--	 * AXI master in place of the embedded SRAM of ETB/ETF.
--	 */
--	switch (dma_mask) {
--	case 32:
--	case 40:
--	case 44:
--	case 48:
--	case 52:
--		dev_info(parent, "Detected dma mask %dbits\n", dma_mask);
--		break;
--	default:
--		dma_mask = 40;
--	}
--
--	rc = dma_set_mask_and_coherent(parent, DMA_BIT_MASK(dma_mask));
--	if (rc)
--		dev_err(parent, "Failed to setup DMA mask: %d\n", rc);
--	return rc;
-+	return 0;
- }
- 
- static u32 tmc_etr_get_default_buffer_size(struct device *dev)
-@@ -748,6 +720,56 @@ static u32 tmc_etr_get_max_burst_size(struct device *dev)
- 	return burst_size;
- }
- 
-+/*
-+ * Initialise the TMC ETR configuration derived from @devid and the
-+ * firmware properties: buffer and AXI burst sizes, scatter-gather
-+ * support and DMA mask. The unadvertised capabilities must already be
-+ * set with tmc_etr_init_caps().
-+ */
-+static int tmc_etr_probe_common(struct device *dev,
-+				struct tmc_drvdata *drvdata, u32 devid)
-+{
-+	int rc;
-+	u32 dma_mask = 0;
++/* trigger_cntr is programmed directly into the TMC_TRG register */
++static struct attribute *coresight_tmc_trg_attrs[] = {
++	&dev_attr_trigger_cntr.attr,
++	NULL,
++};
 +
-+	drvdata->size = tmc_etr_get_default_buffer_size(dev);
-+	drvdata->max_burst_size = tmc_etr_get_max_burst_size(dev);
++static const struct attribute_group coresight_tmc_trg_group = {
++	.attrs = coresight_tmc_trg_attrs,
++};
 +
-+	if (!(devid & TMC_DEVID_NOSCAT) && tmc_etr_can_use_sg(dev))
-+		tmc_etr_set_cap(drvdata, TMC_ETR_SG);
-+
-+	/* Check if the AXI address width is available */
-+	if (devid & TMC_DEVID_AXIAW_VALID)
-+		dma_mask = ((devid >> TMC_DEVID_AXIAW_SHIFT) &
-+				TMC_DEVID_AXIAW_MASK);
-+
-+	/*
-+	 * Unless specified in the device configuration, ETR uses a 40-bit
-+	 * AXI master in place of the embedded SRAM of ETB/ETF.
-+	 */
-+	switch (dma_mask) {
-+	case 32:
-+	case 40:
-+	case 44:
-+	case 48:
-+	case 52:
-+		dev_info(dev, "Detected dma mask %dbits\n", dma_mask);
-+		break;
-+	default:
-+		dma_mask = 40;
-+	}
-+
-+	rc = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(dma_mask));
-+	if (rc) {
-+		dev_err(dev, "Failed to setup DMA mask: %d\n", rc);
-+		return rc;
-+	}
-+
-+	idr_init(&drvdata->idr);
-+	mutex_init(&drvdata->idr_mutex);
-+	return 0;
-+}
-+
- static void register_crash_dev_interface(struct tmc_drvdata *drvdata,
- 					 const char *name)
- {
-@@ -805,12 +827,8 @@ static int __tmc_probe(struct device *dev, struct resource *res)
- 	drvdata->pid = -1;
- 	drvdata->etr_mode = ETR_MODE_AUTO;
+ static const struct attribute_group coresight_tmc_mgmt_group = {
+ 	.attrs = coresight_tmc_mgmt_attrs,
+ 	.name = "mgmt",
+@@ -576,6 +585,7 @@ static const struct attribute_group coresight_tmc_mgmt_group = {
  
--	if (drvdata->config_type == TMC_CONFIG_TYPE_ETR) {
--		drvdata->size = tmc_etr_get_default_buffer_size(dev);
--		drvdata->max_burst_size = tmc_etr_get_max_burst_size(dev);
--	} else {
-+	if (drvdata->config_type != TMC_CONFIG_TYPE_ETR)
- 		drvdata->size = readl_relaxed(drvdata->base + TMC_RSZ) * 4;
--	}
- 
- 	tmc_get_reserved_region(dev);
- 
-@@ -829,11 +847,12 @@ static int __tmc_probe(struct device *dev, struct resource *res)
- 		desc.type = CORESIGHT_DEV_TYPE_SINK;
- 		desc.subtype.sink_subtype = CORESIGHT_DEV_SUBTYPE_SINK_SYSMEM;
- 		desc.ops = &tmc_etr_cs_ops;
--		ret = tmc_etr_setup_caps(dev, devid, &desc.access);
-+		ret = tmc_etr_setup_caps(dev, &desc.access);
-+		if (ret)
-+			goto out;
-+		ret = tmc_etr_probe_common(dev, drvdata, devid);
- 		if (ret)
- 			goto out;
--		idr_init(&drvdata->idr);
--		mutex_init(&drvdata->idr_mutex);
- 		dev_list = "tmc_etr";
- 		break;
- 	case TMC_CONFIG_TYPE_ETF:
+ static const struct attribute_group *coresight_etf_groups[] = {
+ 	&coresight_tmc_group,
++	&coresight_tmc_trg_group,
+ 	&coresight_tmc_mgmt_group,
+ 	NULL,
+ };
+@@ -583,6 +593,7 @@ static const struct attribute_group *coresight_etf_groups[] = {
+ static const struct attribute_group *coresight_etr_groups[] = {
+ 	&coresight_etr_group,
+ 	&coresight_tmc_group,
++	&coresight_tmc_trg_group,
+ 	&coresight_tmc_mgmt_group,
+ 	NULL,
+ };
 
 -- 
 2.34.1
