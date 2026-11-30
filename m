@@ -1,81 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796041500;
-	b=frUH4JcUxr06r2665AU59EgU4YDfs9HMHbHas0sC+Nw+BtnLa4sD3G+3B581xQUlVuj1
-	 K7GgCo6Q2okun4uteTno1uNRzxyb2LCenuVn+DaN4pZKFlLjkOBbmb0LE3XnAMElJgSwZ
-	 H/Zkfz/5PjVc3IQB5cSB/H0dMkfTFoX5eISnTTteGC4c8FvELmaicZAtTakkAF1NCYzTH
-	 qRj2Xjl9+JPpHiYEYiuaIXodSfxTTHvvPnxDLlVidemkcnRIGTAAhw6j8Is86b2aMON3n
-	 8rJ4fCsvH1efKaaYpIHwFFQ2+wBEZatR7zlrogoP0gHqgSUtMN5ecrZml7hf2oMHDmQ==
+	t=1796041643;
+	b=maMLnBWazn51DVyTO5vi6SUewE5lfdX1b/HctbxAP7Dp2C330Q49VC3BsA/OEB0znQIj
+	 dgdnHnidEcrxXH2u6mwaJbh2zQopElQIq9kEnKgwzbfFNNpUbHxFgUg9msgalQ/rQii/7
+	 pPXrkyw6eMZsf6x345ozIxmWPF+aN84+32reMrWaoD2rYEKv7OzDSl724qgF5TtCLW7Z+
+	 A9IQ1UFET6NlS/vwdipry/WzTaRfmLxVoRz0dSaUxI53mESiYlHQsGXqTj2MQHTTX8mgV
+	 yMJnhcSSJpnCXcnXZnKv08s7INXOPy6XB6Q7ipNI/7Ty8xe0diBGdkP58S6cKk3jRMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041500;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=50yiGBJ76fsrh1QYbHTejN2MTZh8NMJ+v/h8Q8kkgV8=;
-	b=Xt7cNo27SfXhbY4qCYCFlBxclPG+0C1FhRrhwaL7JYo3AC+A08DR9fo7vtZqS1cQVh4m
-	 FzyQFVTKQlsnYCRIdbT2BwKm0Uxg6awAEx75eQK8Kzg92rGOKfWx8YB0rjbrn/8PQWlne
-	 1D04tAAbYGq+XxhRPD8cLxjrmaPdtwZU65IW3OVLy+RHpQ2EK0Y5wQ7j96+IJsy6CmG+Y
-	 SIe7NujSTHitJp1LbpDNZarGs41LS+9fiCD2EZVZ5x+uBsj5BzSotix15yh1CTfYRJMiy
-	 y24UKkf1NU/nQFi4HWeLqMVyRzDNiUb9U/E2qxUHwJUc1VX06vwatxe3PDD5zb1OuxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041643;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=LldLrWDj1Qy6qukAKX7LKWe2jlKN+03huiGSHjfjMMw=;
+	b=I5L8kZPn3R8wBOVJ9iULqeJN35cERb9UR3Dc3Ta3cGIRvHgqsHIlvg1HHorU+ySUV7wX
+	 WVIMxjspczOdRyy3zUyrs71AkOng+9WTUGWAZZgd7v2TE0OA92dJp0Yf6SzGpa7E1813b
+	 ZNKUu6V3x2qyGQBkrToAVmm5iuLCIOKYTiulCt/1AnCZfycMJXk+3iAYg17AUCZbk4rh7
+	 7WNJAlpuDrPCjjicLtH2EPqF5tozYV+kVKynhyYZWYLZBTUuaJij3RmSoRdWt8aPMHtTu
+	 U9gmuofH7mBswdxpGHuJVRnWcF1YlzUEvn2oU6bKjwegjnnP/kJkYS/cxYdagyn7lYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=boDq502c;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQ77GDXT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3681D606A31C;
-	Mon, 30 Nov 2026 12:24:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3681D606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 785C6606A31C;
+	Mon, 30 Nov 2026 12:27:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=boDq502c
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796041500; x=1827577500;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=50yiGBJ76fsrh1QYbHTejN2MTZh8NMJ+v/h8Q8kkgV8=;
-  b=boDq502cJNnxk3VTiH/9E/AL4r1xOirsXXH3aZ8gwNAVmZBI2Af3heTr
-   IYKiAczd0odDAuXSIG+olDBx9MVj5lb4hNxd7P6ws7GksVu/qtzdrHgtE
-   ndNK/ecrDE13PTQ+nXhakJ94GHm7zgv9Ik7s4YkhcsKmwemzFY8y9qHaN
-   PEMOP4MIpvq9BiG9v6XJ5P856yfXxy+ylVtt1nzfaP+5M+ZEQ8UxL/qWK
-   gPsMBq20RCZHTs1BvSkHPRVD1dbX48UfIEJvZmsfNz3a53AY8doEn4W5V
-   4PZz7ALlTGYknbhbdhIpXoumw5/8J5siF18SoXX2OdAWeuBL/3HExCSS5
-   Q==;
-X-CSE-ConnectionGUID: /N4xIOJwSHOr2nlFn4xkdA==
-X-CSE-MsgGUID: rDruJIryR8OOcJVkt4N4PQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4866520"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4866520"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 04:24:56 -0800
-X-CSE-ConnectionGUID: F08EA6u5TpGNbUv1J5raCg==
-X-CSE-MsgGUID: utNFOvwrQMG1oPGZh0Po6w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="12780880"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa005.jf.intel.com with ESMTP; 30 Nov 2026 04:24:53 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id E208698; Mon, 30 Nov 2026 13:24:52 +0100 (CET)
-Date: Mon, 30 Nov 2026 13:24:52 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>
-Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Casey Connolly <casey.connolly@linaro.org>,
-	linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org
-Subject: Re: [PATCH v2 1/4] usb: typec: qcom-pmic-typec: pdphy: disable the
- PD PHY on stop
-Message-ID: <aw1rFCWjbtU6MoIN@black.igk.intel.com>
-References: <20261125-topic-tcpm-qcom-fixes-v2-0-6fede9a69f6f@linaro.org>
- <20261125-topic-tcpm-qcom-fixes-v2-1-6fede9a69f6f@linaro.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQ77GDXT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A38C21F00897;
+	Mon, 30 Nov 2026 12:27:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796041643;
+	bh=LldLrWDj1Qy6qukAKX7LKWe2jlKN+03huiGSHjfjMMw=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=aQ77GDXTha6aBBH5Y/AWjSlTNjyC8aKZEkP5NE8djY/FML9idVxR7RAVuOJPzNZa4
+	 8SweMooFutMcDvhjhVi/wkqDkaaTLbb4cd0TsZCMXNT30+82T8npWVh6zjquCy3LvV
+	 AECOv8qt/q8G7ZZD2nQnIjS3N9i9YSQT+EuBVtrFV7JZQ0tl2coWbRwtyJ69QH9WcJ
+	 nYl79liUejGTHErqZHcpGF030OgWi7iFDnLrXz+cTvHg0vpA/WWCFGzSaAtCKsp552
+	 ljiQynUhPVWGvX2iO4CC5qtyJV1jzSkCtTbGxXZYUl5K7WMlNRMAgR73YkVFvZF7sf
+	 LK1NCajq5PJTQ==
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -85,46 +49,82 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125-topic-tcpm-qcom-fixes-v2-1-6fede9a69f6f@linaro.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 1/3] media: qcom: iris: venc: keep the crop
+ rectangle in visible resolution space
+From: bod@kernel.org
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Wangao Wang <wangao.wang@oss.qualcomm.com>, 
+ Hans Verkuil <hverkuil+cisco@kernel.org>, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, linux-media@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261117-iris-fixes-v2-1-0b21201ab137@oss.qualcomm.com>
+References: <20261117-iris-fixes-v2-0-0b21201ab137@oss.qualcomm.com>
+ <20261117-iris-fixes-v2-1-0b21201ab137@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 12:27:17 +0000
+Message-Id: <179604163782.1329975.7480083687803430039.b4-reply@b4>
+X-Mailer: b4 0.17-dev-cdd92
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1615; i=bod@kernel.org;
+ h=from:subject:message-id; bh=HCfHLxIvLTgf5vbccwyAR+vkImrBd7qMuTbyrUCLi+I=;
+ b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrDWum6/b22KQBXuI+tKAmHV/eNBCUf0wJYFOku
+ Hln9caL8tWJAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCaw1rpgAKCRAicTuzoY3I
+ OqxQD/9ruxclxCYLIMEXDW3YjBk4Edvkmru5g3IURw9/ZgUdGV6kH1C/LvztWe8yjgSG0HmyAoz
+ JT97QNhLwXCFdopqOLM0w3sSPb1AUeBTRfSEJTGfmib+5q7jlGk7tbDcjfg0IeNGCR+Il45MOTm
+ UuLPECIL6jGUdhWWhZDrfQliK2w531gPGpTwjfE2wulwstGU/lXWCNTaFKSQ4PTBMxC2fDWG0BF
+ la73LQOObiYjyjP5nvDxGikHbMgWi2KWJEDre2HXqiJJQ3F0ciGHTzm3eUwlrnKO/vLB/Vvi7/Y
+ qk++akAiOM3i2qY9rSLeyLdZP7dd1e7V8F3EElTVVyD2BFMPB4MWlN2pFHjHjH0vNGsO0G0o5Xi
+ 7dAasj8qIvLohlNy9bPRVPUuA8rIxVyzfZ2S+l434cdncVBoEqGn1MipUqsnZBolNYp1OhUiGCS
+ cjHA+6rZ9uy5+IEMV9PACgSWodJeCxeYl4uHWWHQCYOucWfUcMzqDHHGggzy/q36KpP69veLDVK
+ Ic9RITW5xXcNB/BgIlaaeOkGTW0NkRjBvAsNZcytZsco2cC1pSaonV6ccXvdHKIJ0Zj1n20atFB
+ BntfhCvDogtRzS+HGAbGgIaojsAw9yoU1PyUmNU5pGnxjwBcXS/Rkl7ARuB8BLsuHqd9ZX+R6HO
+ GBAiiwEchc66q4w==
+X-Developer-Key: i=bod@kernel.org; a=openpgp;
+ fpr=E693FB2AABA36DE117AB6FB422713BB3A18DC83A
 
-On Wed, Nov 25, 2026 at 12:04:17PM +0100, Neil Armstrong wrote:
-> qcom_pmic_typec_pdphy_stop() only terminates the ongoing transmission and
-> clears the RX frame filter, the PD PHY itself stays enabled.
+On 2026-11-17 11:46 +0100, Loic Poulain wrote:
+> The encoder keeps two source resolutions. inst->fmt_src holds the padded
+> buffer geometry handed to userspace, with width aligned to 128 and height
+> to 32. enc_raw_width and enc_raw_height hold the visible resolution sent
+> to the firmware as HFI_PROP_RAW_RESOLUTION.
 > 
-> Use qcom_pmic_typec_pdphy_disable() so the PD PHY is also turned off
-> before its supply is released, leaving it in the same state as before
-> qcom_pmic_typec_pdphy_start().
+> inst->crop must use the visible resolution, because
+> iris_hfi_gen2_set_crop_offsets() computes
 > 
-> Assisted-by: LLM
-> Fixes: a4422ff22142 ("usb: typec: qcom: Add Qualcomm PMIC Type-C driver")
-> Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
-
-Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-
+> 	bottom_offset = inst->enc_raw_height - inst->crop.height;
+> 
+> iris_venc_s_fmt_input() seeded inst->crop from the padded fmt_src instead,
+> so any height that is not a multiple of 32 underflows. Both offsets share
+> one payload word, so the right offset is corrupted too.
+> 
+> Seed inst->crop from the requested visible size, and report CROP_BOUNDS
+> and CROP_DEFAULT from enc_raw_*, so the bounds match the real source frame.
+> 
+> G_FMT is left as is. For contiguous NV12 pix_mp.height is the only way to
+> report the vertical luma padding, and the hardware is programmed with
+> scanline_y = ALIGN(h, 32).
+> 
+>   v4l2-ctl -d /dev/video1 \
+>       --set-fmt-video-out=width=1280,height=720,pixelformat=NV12 \
+>       --get-selection-output=target=crop
+> 
+> Before:
+> 
+>   Selection Video Output: crop, Left 0, Top 0, Width 1280, Height 736
+> 
+> After:
+> 
+>   Selection Video Output: crop, Left 0, Top 0, Width 1280, Height 720
+> 
+> Fixes: d9967fa37ca9 ("media: qcom: iris: Improve format alignment for encoder")
+> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 > ---
->  drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
-> index 435e07659d65..08cf65951796 100644
-> --- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
-> +++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
-> @@ -545,7 +545,7 @@ static void qcom_pmic_typec_pdphy_stop(struct pmic_typec *tcpm)
->  
->  	cancel_work_sync(&pmic_typec_pdphy->reset_work);
->  
-> -	qcom_pmic_typec_pdphy_reset_on(pmic_typec_pdphy);
-> +	qcom_pmic_typec_pdphy_disable(pmic_typec_pdphy);
->  
->  	regulator_disable(pmic_typec_pdphy->vdd_pdphy);
->  }
-> 
-> -- 
-> 2.34.1
-> 
 
--- 
-heikki
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+---
+bod
+
