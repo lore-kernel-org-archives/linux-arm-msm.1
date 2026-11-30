@@ -1,85 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796049557;
-	b=gS3NNmcLJ0b4Cb84Tyf0etuwvxTdwg6aQ39Paxed3CZ8fsZHJklcA5gqfIcCCZr3Ub4m
-	 leIf/qIrTG73bs/qQuxtcWDqtMnaFgirmoWX7bx2mR2ni1TDYgQaZtl6XTi1uUQXCOP1D
-	 bdNnGcLggV7ri39hgW+qnDTS3yjBX6U2L3twKNiczeaVd1yJ/3nmM4fD4zDA9km8yEZWW
-	 hDkWfSisLelZeuAbwuBYYDdKecuWvTm2PjW1tcxB5OYNPTj7ayyaLWw3UDo1NN+cAvHEi
-	 HJwJuHn5vqco5jDoJU6N0c5wSTB/mG2QMuBBu56fHLu7LMWpPp/D9gAKwEnnKiBWDUw==
+	t=1796050514;
+	b=WZ3EfxgBclMaNeh/cT2uQ83qPROlTABcWObqM1WSou4Yh/jtmjApEf9aJXmGfaB51EAB
+	 MfVNnwy6DdX1M2pojCs5qf8PilXWErTZtr8OTEnBFdgHHLkTNvlOeBza2yPVlDKIJbjgC
+	 NpqRKJooWPdMUsttpoKOuBmICoFws/KY/nL8aypzS1nTtTN7e2FFn7qrBORtnc0p6DIsP
+	 hlF2XkzKl8iBqjYnRnPlYIc7HeKSOO5cI0CJbEdpNQYhuGc75XQoze/U4Llr0Qg3YYgYZ
+	 NHbzBt1FqnPfmug43ClmAJeWS0Mnoo4AkiGyFC33YQNsKrocnlXXcvnx5dnTp7AFh4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049557;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=e04qX1GRztpMuh4rCWtbvB6wYRfODdLcTaDyx4Cv27Q=;
-	b=yUCs4tUEnAXEv1b4v0PQNFE08hFy2kgDFHpGFTXmr16Bg/cgfzSvhktDrIzh1idGTw3O
-	 Pi3v565E90o0inITnTpTl27qu8ggumYQcHntx0Q8O/PHo40YXejA450+yCuhIr0d4478r
-	 m+6NqMZW/Ya5YeW6Xx0J3PWRHXmcfHJVCF+dBC4LX1qAVwbWpoeTQvdtGe3+ezfpwkLCc
-	 w+4tyYFZ8j2IbbpiGNtvWeijpCYGFABkvS8EP85mI7V7mnvhgQQmG8jcFlSFC1x5wzO/s
-	 yZAXuY8wMgY1qfozjcd1u6HiAadxtbNj0s/VFoGvveKExUs6kcu1wg65sqJ7QiRxi4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796050514;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=eX4T2DtCyQH0vG1F2/FWFb9xadGSGMSKrAJQQsILnRU=;
+	b=w6W+ZEQiw8j5juZEXDtFWp2ASzdFlV/nYWushBPJDHLkzIvrn/mG+pbLF+Str4XRu2Dy
+	 dmSpJyMJpWN/eZnX5pLXTGIcwDsjua8ZgjTYVNCgLcFiUErJekNSj0pSnGgryVyVNIODr
+	 q/7o7p5K8obQ4QsDi+FBhsGvpoOiIlr/Px2MVfxrAGG2GCe2f9Puoo4+9RSrrhdG/+3AJ
+	 FpWKrWuHZ1rGNae02g+QkZQnpMdzpMla6+AB2jYebzz/Ilh8AeV1eOCgCzALrtj1VS2hh
+	 1Kn1enxKIC09TW+GuGCOn+EGJk6hgsj6L3abof031YpyhFHnrtct79wW0m+2BXw7Rhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Zh+qZj+Z;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JnT8wcgX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E11E606A33D;
-	Mon, 30 Nov 2026 14:39:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E11E606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAF3D606A32A;
+	Mon, 30 Nov 2026 14:55:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Zh+qZj+Z
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796049555; x=1827585555;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=e04qX1GRztpMuh4rCWtbvB6wYRfODdLcTaDyx4Cv27Q=;
-  b=Zh+qZj+ZhHNGgX48wHaaQScoRHAqHXooutfVqHOiAR+WilipWcLQtMGr
-   UWIOeG+KWQOt2W5zQDvhh0wNs5czgLRJXBvee0OX6iW3VwAJtJVTArVWR
-   4wFg9K1tdl9dU0PkphBK3g72j4ddoGLv6PTkr2vMRWl/Q9FrGf8ZYPHoE
-   5pVIawjBezdr7Guhe6Al/A+kZ7C5HlH/z0tn+WF4a5lBugIsIgAjyT3j9
-   AbOpI2PH51X10NswzSXVkQZWL9N9L42p2RWAr8tIDKaOfsPqo/uTb4Z4c
-   ENg+EyUOqebUoRXBLe9H7nY21GaH6M0lV1OzA8gqkvD808nKuTRTjEJjg
-   g==;
-X-CSE-ConnectionGUID: KhcTwl+KS/Wdp5FYin4VHw==
-X-CSE-MsgGUID: yJOKPvdoTYSRE2Q8d1VeAQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4763200"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4763200"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 06:39:14 -0800
-X-CSE-ConnectionGUID: De8PumGBSqqFg8AQKE2SgA==
-X-CSE-MsgGUID: sZBY2NbrRBaNr5mmNtxAJQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="13194349"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa002.fm.intel.com with ESMTP; 30 Nov 2026 06:39:12 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id E251098; Mon, 30 Nov 2026 15:39:10 +0100 (CET)
-Date: Mon, 30 Nov 2026 15:39:10 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Vishnu Saini <vishnu.saini@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-usb@vger.kernel.org, venkata.valluru@oss.qualcomm.com,
-	Jessica Zhang <jesszhan0024@gmail.com>
-Subject: Re: [PATCH v2 2/2] usb: typec: mux: gpio-sbu: Enable optional vcc
- supply
-Message-ID: <aw2Kjr8HyTlWoH9X@black.igk.intel.com>
-References: <20261127-eliza_evk_display-v2-0-e4223634aa2c@oss.qualcomm.com>
- <20261127-eliza_evk_display-v2-2-e4223634aa2c@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JnT8wcgX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE2A21F00897;
+	Mon, 30 Nov 2026 14:55:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796050514;
+	bh=eX4T2DtCyQH0vG1F2/FWFb9xadGSGMSKrAJQQsILnRU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JnT8wcgXUaHjSHti+PKaPCzhN7i3YE1rDGGayPeIub/OXQ2Co52yGkWJ14VyCbpRn
+	 pbBwPjRcjh1ia+pXzVOs5ZxtrNYSduCnTZtWwdmj2pq4aDAZJEWnIJt2PVY7Rz1w4B
+	 dbtVuPz/gpUxrphKyACtJeE8XqAIz5HcJe8UpispkVb3ezh/YuruSSMiqEUTUWV9x7
+	 qFQ2jtQEZje1FcWBycccaZ8vaUnyx23/cuaEfxsxrAIUtx28KPOstFd1tn+BRYVcx7
+	 AryfEBe7Q5/cfhYJN71ud/bVjiWq3anM9VF1CZKMOBXZqv9FoxmRXnS7qJ3ZCdQtWn
+	 pFRndySzaCVog==
+Date: Mon, 30 Nov 2026 14:55:05 +0000
+From: Lee Jones <lee@kernel.org>
+To: Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: linux-kernel@vger.kernel.org, "Rob Herring (Arm)" <robh@kernel.org>,
+	Sjur =?iso-8859-1?Q?Br=E6ndeland?= <sjur.brandeland@stericsson.com>,
+	Alex Elder <elder@kernel.org>, Andrew Davis <afd@ti.com>,
+	Beleswar Padhi <b-padhi@ti.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Brian Swetland <swetland@google.com>,
+	Clement Leger <cleger@kalray.eu>,
+	Daniel Baluta <daniel.baluta@nxp.com>, De Leon <x0095078@ti.com>,
+	Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>,
+	Guzman Lugo <fernando.lugo@ti.com>,
+	Hari Kanigeri <h-kanigeri2@ti.com>, Hari Nagalla <hnagalla@ti.com>,
+	HyeongJun An <sammiee5311@gmail.com>, imx@lists.linux.dev,
+	Iuliana Prodan <iuliana.prodan@nxp.com>,
+	linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+	linux-remoteproc@vger.kernel.org,
+	Loic Pallardy <loic.pallardy@st.com>, Mark Grosen <mgrosen@ti.com>,
+	Ohad Ben-Cohen <ohad@wizery.com>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Peng Fan <peng.fan@nxp.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Rishabh Bhatnagar <rishabhb@codeaurora.org>,
+	Robert Tivy <rtivy@ti.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Shengjiu Wang <shengjiu.wang@nxp.com>,
+	Siddharth Gupta <sidgup@codeaurora.org>, Suman Anna <s-anna@ti.com>,
+	Tero Kristo <t-kristo@ti.com>, Uday Khare <udaykhare77@gmail.com>
+Subject: Re: [PATCH 00/10] remoteproc: Assorted bug fixes across remoteproc
+ core and drivers
+Message-ID: <20261130145505.GC90630@joneslee-mac.roam.internal>
+References: <20261123172140.3547896-1-lee@kernel.org>
+ <awmyfo4HYoQ2dqKT@p14s>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -89,66 +82,75 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20261127-eliza_evk_display-v2-2-e4223634aa2c@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <awmyfo4HYoQ2dqKT@p14s>
 
-On Fri, Nov 27, 2026 at 10:53:01AM +0530, Vishnu Saini wrote:
-> Some GPIO-controlled SBU muxes need their supply to be enabled before
-> the AUX path can be switched reliably. One such platform is Qualcomm
-> Eliza EVK, which uses an onsemi FSUSB43L10X mux.
-> 
-> Enable an optional vcc regulator during probe so boards that describe a
-> vcc-supply can power the mux before registering the Type-C switch and
-> mux devices. Keep existing designs without a vcc-supply property working
-> by treating the missing optional supply as success.
-> 
-> Return probe errors other than the absent optional supply so deferred
-> probe and regulator failures are still reported.
-> 
-> Signed-off-by: Vishnu Saini <vishnu.saini@oss.qualcomm.com>
+On Fri, 27 Nov 2026, Mathieu Poirier wrote:
 
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+> Hi,
+> 
+> On Mon, Nov 23, 2026 at 05:20:44PM +0000, Lee Jones wrote:
+> > These issues were reported by Sashiko.
+> > 
+> > None of these changes have been tested on physical hardware.
+> > 
+> > Cc: "Rob Herring (Arm)" <robh@kernel.org>
+> > Cc: "Sjur Brændeland" <sjur.brandeland@stericsson.com>
+> > Cc: Alex Elder <elder@kernel.org>
+> > Cc: Andrew Davis <afd@ti.com>
+> > Cc: Beleswar Padhi <b-padhi@ti.com>
+> > Cc: Bjorn Andersson <andersson@kernel.org>
+> > Cc: Brian Swetland <swetland@google.com>
+> > Cc: Clement Leger <cleger@kalray.eu>
+> > Cc: Daniel Baluta <daniel.baluta@nxp.com>
+> > Cc: De Leon <x0095078@ti.com>
+> > Cc: Fabio Estevam <festevam@gmail.com>
+> > Cc: Frank Li <Frank.Li@nxp.com>
+> > Cc: Guzman Lugo <fernando.lugo@ti.com>
+> > Cc: Hari Kanigeri <h-kanigeri2@ti.com>
+> > Cc: Hari Nagalla <hnagalla@ti.com>
+> > Cc: HyeongJun An <sammiee5311@gmail.com>
+> > Cc: imx@lists.linux.dev
+> > Cc: Iuliana Prodan <iuliana.prodan@nxp.com>
+> > Cc: linux-arm-kernel@lists.infradead.org
+> > Cc: linux-arm-msm@vger.kernel.org
+> > Cc: linux-remoteproc@vger.kernel.org
+> > Cc: Loic Pallardy <loic.pallardy@st.com>
+> > Cc: Mark Grosen <mgrosen@ti.com>
+> > Cc: Mathieu Poirier <mathieu.poirier@linaro.org>
+> > Cc: Ohad Ben-Cohen <ohad@wizery.com>
+> > Cc: Oleksij Rempel <o.rempel@pengutronix.de>
+> > Cc: Peng Fan <peng.fan@nxp.com>
+> > Cc: Pengutronix Kernel Team <kernel@pengutronix.de>
+> > Cc: Rishabh Bhatnagar <rishabhb@codeaurora.org>
+> > Cc: Robert Tivy <rtivy@ti.com>
+> > Cc: Sascha Hauer <s.hauer@pengutronix.de>
+> > Cc: Shengjiu Wang <shengjiu.wang@nxp.com>
+> > Cc: Siddharth Gupta <sidgup@codeaurora.org>
+> > Cc: Suman Anna <s-anna@ti.com>
+> > Cc: Tero Kristo <t-kristo@ti.com>
+> > Cc: Uday Khare <udaykhare77@gmail.com>
+> > 
+> > Lee Jones (10):
+> >   remoteproc: core: Fix integer overflow in rproc_check_carveout_da()
+> >   remoteproc: k3: Fix integer overflow in k3_rproc_da_to_va()
+> >   remoteproc: omap: Fix integer overflow in omap_rproc_da_to_va()
+> >   remoteproc: elf_loader: Fix overflow in rproc_elf_load_segments()
+> >   remoteproc: imx_rproc: Avoid stale mailbox pointers on request failure
+> >   remoteproc: imx_rproc: Register SCU cleanup after resource acquisition
+> >   remoteproc: qcom: Clear glink->node on allocation failure
+> >   remoteproc: qcom: Skip unregistering uninitialised SSR subdevice
+> >   remoteproc: imx_dsp_rproc: Fix pointer stride in
+> >     imx_dsp_rproc_memset()
+> >   remoteproc: imx_dsp_rproc: Fix off-by-one bitmask for trailing bytes
+> >
+> 
+> Other than patches 7 and 8 that will be handled by Bjorn, I have applied this
+> set.
 
-> ---
->  drivers/usb/typec/mux/gpio-sbu-mux.c | 6 ++++++
->  1 file changed, 6 insertions(+)
-> 
-> diff --git a/drivers/usb/typec/mux/gpio-sbu-mux.c b/drivers/usb/typec/mux/gpio-sbu-mux.c
-> index 8a8aa7470df4..7aad3f738a5a 100644
-> --- a/drivers/usb/typec/mux/gpio-sbu-mux.c
-> +++ b/drivers/usb/typec/mux/gpio-sbu-mux.c
-> @@ -8,6 +8,7 @@
->  #include <linux/mutex.h>
->  #include <linux/gpio/consumer.h>
->  #include <linux/platform_device.h>
-> +#include <linux/regulator/consumer.h>
->  #include <linux/usb/typec_dp.h>
->  #include <linux/usb/typec_mux.h>
->  
-> @@ -104,6 +105,7 @@ static int gpio_sbu_mux_probe(struct platform_device *pdev)
->  	struct typec_mux_desc mux_desc = { };
->  	struct device *dev = &pdev->dev;
->  	struct gpio_sbu_mux *sbu_mux;
-> +	int ret;
->  
->  	sbu_mux = devm_kzalloc_obj(dev, *sbu_mux);
->  	if (!sbu_mux)
-> @@ -111,6 +113,10 @@ static int gpio_sbu_mux_probe(struct platform_device *pdev)
->  
->  	mutex_init(&sbu_mux->lock);
->  
-> +	ret = devm_regulator_get_enable_optional(dev, "vcc");
-> +	if (ret && ret != -ENODEV)
-> +		return dev_err_probe(dev, ret, "failed to enable vcc supply\n");
-> +
->  	sbu_mux->enable_gpio = devm_gpiod_get_optional(dev, "enable",
->  						       GPIOD_OUT_LOW);
->  	if (IS_ERR(sbu_mux->enable_gpio))
-> 
-> -- 
-> 2.34.1
-> 
+Thank you Mathieu.  I hope that you are well.
 
 -- 
-heikki
+Lee Jones
