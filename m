@@ -1,47 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046448;
-	b=Rl1Mt2JW0ip9U7HVZBSS/6ErKcgWOY3iWrQw4ebKmBCPwv69d16xASuW2PLThuICt5gO
-	 XnuSnA6KKLkWVpSD8uTNAiLoiA4yKYaw25inWBkYm5ZJxh5bfgUegZsMD1+mlVm63xkye
-	 QAObmEOu/Gg9bQmH/GsyTQfWVkPwxp16x0s7Zl3Ly8dMqbI2zyh8lM/DPJCQD80fpQ6ht
-	 j7IbYhhehaWE4nNx5y4Cmd9DP6MidR5V9RrfGuQu/hEkrUZXD8P86XF7xS1EimYBovgJL
-	 ZIEXGZ9ObzKk6SnR/OzDH1Y0tLNpoio4WCYd6eRVJa0G9mxabN+4sh4ehAVW9XeyBWA==
+	t=1796046894;
+	b=1sRuJz5BvuKBNX7RQDn/Sfm6BAGUcLXBHaMFl3LqMx/N4VF00bpMQqa3IoZf6/iYdB/x
+	 oh/V++TQZTAnbbN8MbbkKq0tVa42muonce6OxT3W/RUVdkF3VNx9yWiLEVs4m0W4f28/i
+	 CNgyff9nX8VqEfMKXJMuYOMKA0NEbJ2U7ZozcCDWYGTerkHUvE24u4/Jq7eqPoJSfPXvB
+	 tL6rEOyt+UaQ/i5u1UHGdYm5q28jWm3IlA/gP8VmLjrszQ85y2EAdBvI/RPi/zvqYvxr3
+	 xf0Rw9ebGn591jl1UMtDTUuIXmNT89b2/3YNJ5aEhTKQqlg92ufnekxr5XQmgfGFY8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046448;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=csyd4/gbe6Uz4ZbsvB9Jc6DWRPxyLmBSJ6W8+ci8nOw=;
-	b=Wi+Ur55pCySJgGjT7R7G2EiqiqjCj5bcM8JhLx65vBW3dt8ymY+c7atXeO2CakcEZF+K
-	 mda0o/+X6fyZN1mt1APAwzfuZkLx1tfHL0fNL1ss9NwH8m1reFnr2JHKXJ/eIyfLfsGaV
-	 Z6EKka8QAMO5+gIDvwEfuRx5ZCAQ1FhT0H/g6xeLT+lcVL+tzQ4j7O3vRNrdrO5475Ctp
-	 h/zzGiAOCxJPz3vaIKarWvNNDB3Xul6HqfkwU0gjQDt32K4TOdEul95zPrQDV9x1suVRn
-	 5sI7ONVd3ymnQJRxCD+d4H4EgOW9dQPEgByOSMbEW6wafis/fhQLHhhaphBJzZb1mSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796046894;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=ySA+ZkI9snSXVeOIEsH8uT52nNzW95G7b2N2I/nrTd4=;
+	b=K+06A0DK7XnkbqwegcjHmIL5RLr1yLbjXe1tTDVfYjOY3sA1NhzDonS+O7U6hxVpEJgq
+	 VYIv/2ey8pUEb969vDyJPLnrW2y2PFyIvldqcDtxgPLMBF/8of19nOAWsRb0Kz3eqe7Fg
+	 Mm1O60AIpQZvF+aS9OQvIFrd/Guf1RXt2Am0QeWEcff6QUQ9M3+kBoDYYnBisWZrg8THr
+	 F+pCJ5YId08IBdLmoAHos99Rn5BsI8SEmsgJnIw4B1BFNWI72Y8/LdMS6Uci0Y6OLE8v/
+	 HVJpRvY70Msln/+iw0vrQIUagIGRup04n1vOARL4Y9iNshLbEWZOjDDRuvKBGU5EOSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cM+mD9eS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pm4rfQdZ;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GHvbl1f4;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6019606A325;
-	Mon, 30 Nov 2026 13:47:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CBEB606A32A
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 13:54:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CBEB606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cM+mD9eS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C8621F02EFF;
-	Mon, 30 Nov 2026 13:47:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796046448;
-	bh=csyd4/gbe6Uz4ZbsvB9Jc6DWRPxyLmBSJ6W8+ci8nOw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=cM+mD9eSsTNkLwCRpWHFPNMj8+ueWfgRCCnVY0ZV7UJ2B43YaNmNwhDMSh0Ww6uhS
-	 qtszONKYteHFHbJi/vCh0cQOHOME1kmeignYEPdYaPvyUSxk4yVfKGfSBHO99QMH2f
-	 D45rP3XupAVEGqNXRXiSzn+PDnInCm7QZ8VncUuyHJCl0CHJUSsOaFn/b7DhJ2PkeN
-	 GyJWNBaPrDFpTsuneHTpFVjrv1DSWg0e6ZJ/UbuFn3czMA5jt73CDEv1P0BPWiA1IG
-	 Fmfv1s5fopnzu8aPji051++J5tiq/L/YcyXFw/9iNJaDcqnNwo6RQEPYROBAoRG2lG
-	 SJg2JjC1eT+nA==
-Message-ID: <a9ced4ae-1693-48db-b00b-b4569048ea7a@kernel.org>
-Date: Mon, 30 Nov 2026 14:47:25 +0100
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pm4rfQdZ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GHvbl1f4
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUD8Lek849124
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 13:54:52 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	ySA+ZkI9snSXVeOIEsH8uT52nNzW95G7b2N2I/nrTd4=; b=pm4rfQdZSeh6feu2
+	ljQgYrzM6+1S7codY0BExQZQoSE7wPvLpj9ZJIQm7wBNrjvXecEY5/nWG/9nXQzO
+	uljdi2Yv2ZXWO1x8LFUfP73x7JUI/WqHqitf3jPFFZwBzcOXfWAlS09zMoy+aI8G
+	YBGzSqIf3yI67JMBN/1UzoXGZSpEcSPjfNG6I+3JX2wlnp9N70Rgv4cRYGvQu/C2
+	d5l+fXgWxzjkOuBVrXTu2ZxRMN+s4B/u2e96Inuf7pUeLg/5q6j64X1PC6OJg5tp
+	hO6RSlvFM7AOqMs75stXnNNhi18bRAEJrRJAUoMenEdyOQO+oBr+7WNuqSQ3KpT7
+	TZtJ0Q==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j90c1tdw6-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 13:54:52 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-5360b8cf8f5so22837451cf.3
+        for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 05:54:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796046891; x=1796651691; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ySA+ZkI9snSXVeOIEsH8uT52nNzW95G7b2N2I/nrTd4=;
+        b=GHvbl1f4G46alW4M3o5zPE0sRKIf3dLa+cjG3YaBpuVBvjqBQ0Y45EQR6NiNANY25q
+         abrHZcN0F+lHAZBSbvAH7mmaJR4S1M75T6xiW+qD7bZBuVWBWbmD3D+xKlbvybyJ5Oop
+         Xscg9/0h0r+3G0bPkd+kCi+TwqafXcsRvOnr6Iv+5qUeHzSje0ppipWn9RaftwBVGK7U
+         3WRryFosvkuaTtNcSkq2w2q/9Y2GT7XEUZIfL1BMFtE/fNHzvwaXBHGxuc5lkZ5JP9jW
+         lpypB8SIekwfhgowT36vAkb3VndaZmA9imy3mvrST2OxJ8IbRBR2XIJr87YjtGnc1kMl
+         Oz9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796046891; x=1796651691;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ySA+ZkI9snSXVeOIEsH8uT52nNzW95G7b2N2I/nrTd4=;
+        b=0Gy01SZg5doNFOn/XkcRNR2MAzZp+hUaFCGzolb4+AZQOMEoy/6cEnSk5Tx6ZSi1CF
+         q46+4zwDgOK8deCOIsFElFm8XXOy221KdQa03wgaP2py/YztgVAhJa/Kb1Uo/3GS7tK+
+         RqZc6vj4dOTsaX3YG67/QnH1t/SNPyvGT+HinAplKeTBmqR+1ZyaJT28SaX0fb7scPif
+         yKH8HhDiyscdVI7Qx7oDC8rXO8whf7oXxWoaEBMZSAmazvnbmshO2RdklV+HTpVHcQO0
+         oUMzpKmm1E8ft3zpPcuKPv0GMLxa/xp0SMrts6n7RP7dUTqn9hlm7v1G0d1hIDVQxZRS
+         ccaA==
+X-Forwarded-Encrypted: i=1; AL+hErG3sFfAcUj+0P/K6u5b4VSjodqtxfX/GUH8QgyRpf4cCGHVA+xBdRal+uWxvySkN02jmOFUI8PW/OksxUHt@vger.kernel.org
+X-Gm-Message-State: APuU4Z+CQ6+J+FsIOku1qMza7enTCFqvlDEFV04OcY7Zq6+g9M6lifwb
+	P4GvwD4BGDaPPbCoqSY8d6Fc9bjwxbc/Sqa/GtK71/zLvVQFsQMiow8i83KhKgJ4UfhA8IBOGF8
+	PLIsSLc3MPAL7l8lEa4x/9XxxCghre1w9/OzSlufxsTGulpjZGcOu2zc/IsAFFTQuMexl
+X-Gm-Gg: AZFdTZdq7U5nszCqms233qjLIYSRInPH7yzQoaPNKBooEx2E546cnTXc9caSu3GtXjo
+	FM9NacT5kxGBIGyEZ/NpdS2sAqe8r4undKaRxLYZN7amU4mSq1gQddjzR3LmB4iPqVQ/rK6UDHL
+	7oMF+almqPm3TrHZZMi3C1JAg+mnVx6aZa+5TYP3kAabYK8qYx1FgxhMBYoQIhyTL/rwvEkI5z2
+	4xkv7SGFJhp8+jx8tXDvFIyUecZoIvAqgqYppAWYg4gTtQyVAOTZOBtVGhge6ewOaZqrz+nwbFu
+	4ArrKTZp1Nf8gTtQQmV6S1WTHgGNwUyJzyMFd+4cRmzt8VrW9dDvRupPgS8zXH6BbIcznyysq4n
+	jCm5LimU5wH0a4dmuCh3N8QJY3Beo6necJB6j0rmJ55RYaDLNOE0jtw4WXpgSG692cBH0apE=
+X-Received: by 2002:a05:620a:5636:b0:949:436e:45f1 with SMTP id af79cd13be357-949ba6c7b41mr6283035485a.0.1796046891596;
+        Mon, 30 Nov 2026 05:54:51 -0800 (PST)
+X-Received: by 2002:a05:620a:5636:b0:949:436e:45f1 with SMTP id af79cd13be357-949ba6c7b41mr6283030485a.0.1796046891073;
+        Mon, 30 Nov 2026 05:54:51 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afeca8dsm1180483466b.75.2026.11.30.05.54.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 05:54:50 -0800 (PST)
+Message-ID: <7d88296f-faaf-402a-aa2b-b7eba349cd2a@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 14:54:47 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -52,147 +116,77 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] platform/arm64: lenovo-yoga-slim7x-gen11-ec: add the mic
- mute LED
-To: Oleg Keri <okerixx@gmail.com>, ilpo.jarvinen@linux.intel.com
-Cc: bryan.odonoghue@linaro.org, platform-driver-x86@vger.kernel.org,
- linux-arm-msm@vger.kernel.org
-References: <20261130133327.3015-1-okerixx@gmail.com>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <20261130133327.3015-1-okerixx@gmail.com>
+Subject: Re: [PATCH] arm64: dts: qcom: sm8750: Mark the watchdog as reserved
+To: Sasha Levin <sashal@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>
+Cc: Komal Bajaj <komal.bajaj@oss.qualcomm.com>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, kernelci@lists.linux.dev,
+        linux-kernel@vger.kernel.org
+References: <20261126150048.2221469-1-sashal@kernel.org>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261126150048.2221469-1-sashal@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=R7+WitRX c=1 sm=1 tr=0 ts=6b0d802c cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=U0zfkUukAAAA:8 a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=JWYu-kJdx9C9BxPK35UA:9
+ a=QEXdDO2ut3YA:10 a=a_PwQJl-kcHnX1M80qC6:22 a=rXRU1dkEVDZ1dOovDhQH:22
+X-Proofpoint-ORIG-GUID: J1uPU54uS-iciZolPNawBIDD-SyoE2_a
+X-Proofpoint-GUID: J1uPU54uS-iciZolPNawBIDD-SyoE2_a
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA1NSBTYWx0ZWRfX4Hxz2Puu7wSy
+ 64AQhrPIRvGTkqTybJZIxXzHvJ4Nx/5LEet53XhA/bGtLD8UGPlNklxN4T+p8TaNAgFHMk7qOqZ
+ 7ry4ErmtUA0GJ8AxUPTyRBLBGxoKkuFRuama76bgEkcyiicWxPJAk9aSD8BejsxpsdrxcE3KP3H
+ 4T3Vv8s3aEUqCKW5nOirh4SZYJWVW6g49D5BZSZiBaYtv7I8juTWYYppDSS+FFIIaq92JrCXJa2
+ apKb0l8LjdoxicLY7amDlSQqKL5jx2vbIaiVMxwNP7GCJY9gLkI0VYmpOyOJ2IeQw20abG+PuL6
+ ZsZhtPJE4zGKOnlVY7eh+ONaeHhBe+/N0gXqzjyjs06INXFW2lc22YVYllHHBzAcAovNdYdvqLl
+ q9G20muzuluMlfGmZrJjyfJ8GeKWQWLf9cgKjncsSGzNonuRW4dYweoeERoDszfseFaPkd+3XS4
+ c8x1ba8R6wncH9w3Jnw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA1NSBTYWx0ZWRfXz1bOZ+HOY9Mj
+ q7lPNZKbtfn8labJVfO+E0lYJlYEHllwX4cw2DbNxuQB/y0c/qWddX/e6Uf9ygUW794aHhwpKjO
+ nd3e0NRZ8WM9kPmdcBwFmOP/IWzs/9Y=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_04,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 lowpriorityscore=0 malwarescore=0 spamscore=0 bulkscore=0
+ priorityscore=1501 clxscore=1015 impostorscore=0 suspectscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300055
 
-Hi,
-
-On 30-Nov-26 14:33, Oleg Keri wrote:
-> The mic mute key of the Yoga Slim 7x Gen 11 has an indicator LED which
-> the EC does not drive on its own. The key press is only reported as an
-> event and the LED stays dark.
+On 11/26/26 4:00 PM, Sasha Levin wrote:
+> Since next-20261110 the SM8750 MTP in KernelCI panics during boot when
+> qcom_wdt probes:
 > 
-> The vendor ACPI tables implement the SetFeature method of the Lenovo
-> hotkey utility WMI interface (CE6C0974-0407-4F50-88BA-4FC3B6559AD8) for
-> this LED by setting or clearing bit 6 of the KBLT byte in the EC RAM,
-> the same byte that holds the keyboard backlight level in bits 1:0.
+>   Internal error: synchronous external abort: 0000000096000010 [#1] SMP
+>   pc : qcom_wdt_probe+0x374/0x460 [qcom_wdt]
+>   Kernel panic - not syncing: synchronous external abort: Fatal exception
 > 
-> Expose that bit as the platform::micmute LED with the audio-micmute
-> default trigger, and select SND_CTL_LED so that the trigger is available,
-> as the ThinkPad T14s EC driver does. The LED is turned off across system
-> suspend by the LED core and restored on resume.
+> The node has no "sram" property, so qcom_wdt_get_bootstatus() reads
+> WDT_STS, and that first watchdog MMIO read takes the external abort.
+> The MTP runs the Gunyah hypervisor, which owns the APSS watchdog, as on
+> SM8650.
 > 
-> Signed-off-by: Oleg Keri <okerixx@gmail.com>
-
-Thanks, patch looks good to me:
-
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-
-Regards,
-
-Hans
-
-
+> Mark the node reserved, as commit 4f8202061737 ("arm64: dts: qcom:
+> sm8650: Add watchdog node") does for SM8650. This also lets qcom_scm
+> register the Gunyah watchdog, which it skips while a "qcom,kpss-wdt"
+> node is available.
+> 
+> Fixes: 6554c11efd6d ("arm64: dts: qcom: sm8750: Add watchdog node")
+> Link: https://files.kernelci.org/qualcomm/baseline-arm64-qualcomm-6b071ff5286e1965ecb6e758/log.txt.gz
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
 > ---
->  drivers/platform/arm64/Kconfig                |  5 +-
->  .../arm64/lenovo-yoga-slim7x-gen11-ec.c       | 46 +++++++++++++++++++
->  2 files changed, 49 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/platform/arm64/Kconfig b/drivers/platform/arm64/Kconfig
-> index 3f879410b311..0a7054c66705 100644
-> --- a/drivers/platform/arm64/Kconfig
-> +++ b/drivers/platform/arm64/Kconfig
-> @@ -113,12 +113,13 @@ config EC_LENOVO_YOGA_SLIM7X_GEN11
->  	depends on HWMON
->  	select NEW_LEDS
->  	select LEDS_CLASS
-> +	select SND_CTL_LED if SND
->  	help
->  	  Say Y here to enable the EC driver for the (Snapdragon X2 Elite,
->  	  glymur-based) Lenovo Yoga Slim 7x Gen 11 laptop. The EC provides
->  	  thermistors and CPU fan speed as hwmon channels, the keyboard
-> -	  backlight as an LED, Fn-lock as a sysfs attribute, and the mic-mute
-> -	  and airplane-mode keys.
-> +	  backlight and the mic-mute indicator as LEDs, Fn-lock as a sysfs
-> +	  attribute, and the mic-mute and airplane-mode keys.
->  
->  	  This is the Gen 11 (glymur) machine specifically. Its EC is a Compal
->  	  design at i2c address 0x70 and speaks a different protocol from the
-> diff --git a/drivers/platform/arm64/lenovo-yoga-slim7x-gen11-ec.c b/drivers/platform/arm64/lenovo-yoga-slim7x-gen11-ec.c
-> index 36dcbff58755..2db46fbf1f75 100644
-> --- a/drivers/platform/arm64/lenovo-yoga-slim7x-gen11-ec.c
-> +++ b/drivers/platform/arm64/lenovo-yoga-slim7x-gen11-ec.c
-> @@ -49,6 +49,7 @@
->  #define SLIM7X11_EC_KBLT_LEVEL	GENMASK(1, 0)
->  #define SLIM7X11_EC_KBLT_AUTO	3
->  #define SLIM7X11_EC_KBLT_MAX	2
-> +#define SLIM7X11_EC_KBLT_MIC_MUTE	BIT(6)
->  
->  #define SLIM7X11_EC_TEMP_FIRST	0x12
->  #define SLIM7X11_EC_NUM_TEMP	6
-> @@ -60,6 +61,7 @@ struct slim7x11_ec {
->  	struct mutex lock;
->  	unsigned long temp_present;
->  	struct led_classdev kbd_led;
-> +	struct led_classdev mic_led;
->  	u8 kblt_level;
->  	bool kblt_restore;
->  	struct input_dev *keys;
-> @@ -234,6 +236,39 @@ static int slim7x11_ec_kbd_led_set(struct led_classdev *led, enum led_brightness
->  	return slim7x11_ec_kbd_led_level(ec, brightness, NULL);
->  }
->  
-> +static enum led_brightness slim7x11_ec_mic_led_get(struct led_classdev *led)
-> +{
-> +	struct slim7x11_ec *ec = container_of(led, struct slim7x11_ec, mic_led);
-> +	u8 raw;
-> +
-> +	guard(mutex)(&ec->lock);
-> +
-> +	if (slim7x11_ec_ram_read(ec, SLIM7X11_EC_KBLT, &raw))
-> +		return 0;
-> +
-> +	return !!(raw & SLIM7X11_EC_KBLT_MIC_MUTE);
-> +}
-> +
-> +static int slim7x11_ec_mic_led_set(struct led_classdev *led, enum led_brightness brightness)
-> +{
-> +	struct slim7x11_ec *ec = container_of(led, struct slim7x11_ec, mic_led);
-> +	u8 raw;
-> +	int ret;
-> +
-> +	guard(mutex)(&ec->lock);
-> +
-> +	ret = slim7x11_ec_ram_read(ec, SLIM7X11_EC_KBLT, &raw);
-> +	if (ret)
-> +		return ret;
-> +
-> +	if (brightness)
-> +		raw |= SLIM7X11_EC_KBLT_MIC_MUTE;
-> +	else
-> +		raw &= ~SLIM7X11_EC_KBLT_MIC_MUTE;
-> +
-> +	return slim7x11_ec_ram_write(ec, SLIM7X11_EC_KBLT, raw);
-> +}
-> +
->  static const struct hwmon_ops slim7x11_ec_hwmon_ops = {
->  	.is_visible = slim7x11_ec_is_visible,
->  	.read = slim7x11_ec_read,
-> @@ -453,6 +488,17 @@ static int slim7x11_ec_probe(struct i2c_client *client)
->  	if (ret)
->  		return dev_err_probe(dev, ret, "failed to register keyboard backlight\n");
->  
-> +	ec->mic_led.name = "platform::micmute";
-> +	ec->mic_led.max_brightness = 1;
-> +	ec->mic_led.default_trigger = "audio-micmute";
-> +	ec->mic_led.flags = LED_CORE_SUSPENDRESUME;
-> +	ec->mic_led.brightness_get = slim7x11_ec_mic_led_get;
-> +	ec->mic_led.brightness_set_blocking = slim7x11_ec_mic_led_set;
-> +
-> +	ret = devm_led_classdev_register(dev, &ec->mic_led);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to register the mic mute LED\n");
-> +
->  	if (client->irq) {
->  		slim7x11_ec_register_keys(ec);
->  
+> Built sm8750-mtp.dtb and sm8750-qrd.dtb on top of arm64-for-7.5 (W=1),
+> not tested on hardware.
 
+I think the following should be able to make it work too:
+
+https://lore.kernel.org/linux-arm-msm/20261109-qcom-scm-gunyah-uid-v1-1-2776343f9a3b@gmail.com/
+
+Konrad
