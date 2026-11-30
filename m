@@ -1,112 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796030272;
-	b=mJV1Lb2b8SpCQzK+FcCMPXrg2JGqle3GYPULU2aeAYtntr9Ygtfm+1rKnpPDYnlZMLMh
-	 21mEcteOIEVGZD2IeFY4a/lTkXj5SrHkmzNcO9eK0Epr6ZEGz0ktzufo87siuI+yPcreV
-	 Jfrssm+8GKdUKop1pnBz2itpnIYQwtWgixT+w9cfEhF/gHFVNtDC3qHxgWdLUMRWR5cb1
-	 KbQ5bv4enkwxsjSDpVokLVpOqTX7rWBOWIycBKlRGlLNYGb17lWVvwCzd7ZOkrK4WQCIc
-	 CwCLVboY88cNcF0pzXgQeGSC24XByaOnLARoU0IbEJCM4Oloyu61DwrX+C/v+GBcpnw==
+	t=1796030278;
+	b=VKGtF5bbuYACHbwDg1tTyp5ClUsjLbzemtGfkm/th7r1O9EHGeZu4ck4j1EBlvImived
+	 JpxhrPzgpD1wO1iWeqg1dKNj7+xykME+9767DWtvFo2ogREndxevjzlEJ3mT+VPHztDgY
+	 ev2ZBHZoZjal/u4m/5oTvgKKtpsKIOqmQek17bjRajNGLNIphGy3+IykbugWJzsM+STZn
+	 n9UULJG9Svj793Fwd6Qs3gwhxMac3ra231mrNFbfpxa/OncVKSYxz0AXjd2f5qj33M+H2
+	 5ttPSlLs6Zj+xpUNv8THmGP84ZtaGm1ncMaTGcexya36NTaojdDQn9Mrkv46oTt3KjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796030272;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=wHfPa7lJwBFGj9/m5h+OUuv1zXXhk6zD8jt9WgCWj8Y=;
-	b=zFkEQ23GzwF3C2P6/eWhh6h/l2VyzQpMeQGfEBfvv+Y6WTMRXQ8ZL+6kl5QM+PsC0/pp
-	 U6rNWAULP5nqyyMVvXIuGXPRBkxMvb3HW6uz2OB+hC6w/UlP2m/b9p5luj18t8wSwzAXg
-	 smfbfVAKvWGBi89tvJ/VfAhA2c3kjDcyZwwUe+/QHYLWEf6mKGmPJhTxTrKpwbc3Bm9vG
-	 JIldVqknVytyI+q++o08k4c4AHXbGcMwquGE/iDjhMf7C+5n5ZO/IG7MRW2KM1V9aqXJV
-	 1YdMh6QsjgB0PYo0LSNs9bZKyyC6WajeYmMQWM8LCAICSIA9oEjsn5q2ybvlYDWE3iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796030278;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=7Q1XInt/044ipJOTDXbbtYywpyD+C1EfFlIa7ry4ot8=;
+	b=NSvh8hurHernSagCHrHFiy3zWlaphqDNLqLACw48oZP7HL3/Px2dwnQ3AAqkXfGJ9/Ea
+	 ECpKQHCRmxV8qYs6TZLEBipsMWa+O3J4lfS7nJ0cmm8oTq7Vm2L13eJywgETNh19Krr98
+	 fof80N9MyAXVL4JrdLjCjI/RyS4TzKuncXSdylYEY1OEZGMvz/zDLrrfjh7N+uE0Dr++Q
+	 oKuCyv2+fw2A3iqx8tIEp8q7GYz8gvPRSYZ63d9XRQE5kRdiGJlJdcdK6OJtHNfOin0df
+	 556EtAQDe/tnBswxPOSaZXXKc3vsE8IUW1UMt++cjVMsH4zmYWa8DljoyH6MCFF64dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Pj9diSkt;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SP2gr94r;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BBJuRhCj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1743C606A320
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 09:17:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1743C606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C936C606A31C
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 09:17:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Pj9diSkt;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SP2gr94r
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5GMlE2039627
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 09:17:51 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	wHfPa7lJwBFGj9/m5h+OUuv1zXXhk6zD8jt9WgCWj8Y=; b=Pj9diSktLKFn7fZB
-	CascL2vgKRXEHYDFxIKt5AfF89Ho247XV35QOgP/uYz4B4tlMrMsRAOimeVrXMXw
-	xHNpqPynNtkFIONN34lNq5AXyz0y3CAJ0+WMKPgXUOQjMmjeJtVB+v+e3oT22BW1
-	0py0prm7lurMUp4+ViLW94PuQ+AeesG6yMGv3oNw2phpbP96Gn2CaC0kJuL27cdz
-	g7X0Hiz8p3+cxQWgqlc5aw5BGwgdlJbN/Ukgw6UlRXSAINGLeE0VqPcbWVERJsCT
-	yeSGYdFOHJUDTStkQeXBAM7pAhwtJPgJP3YL4kEFl8MxcFOEN+yjV7eKWyDNadal
-	X4GJ4Q==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j92qurx31-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 09:17:51 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b5361fb600so2391562a91.1
-        for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 01:17:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796030271; x=1796635071; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wHfPa7lJwBFGj9/m5h+OUuv1zXXhk6zD8jt9WgCWj8Y=;
-        b=SP2gr94rtnH0zVU2ES4EfWqTiZCABKTbU/5+NlnRcCV5jVSEhot807Wpi8Kjzubp/n
-         HKrZz5VPtBs3qJTPVBcECRUNT3Ex+6FxLaH5i1Dj3jVHGh00DpWrKv6ZRHlL7TceMVgM
-         znBSIOFUpwj8N0GqaT+9JHnq/+Fs2FieCDT5ELvBbfj7q0H/GNEFXOjBIUOwmxL4oSXz
-         q+oIHAQeMxAXFBgwxBfXGfgYzkzunyJROSpYQIcgHkS7bHsEYllOhFmC9BbFPypaFZAM
-         jAsH7pIw2gZHNxEozxi33vfDQ5lth80S2d+uODxIhzHzhGCG5ULX3FY8Lj/wZofCkOpP
-         6otA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796030271; x=1796635071;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wHfPa7lJwBFGj9/m5h+OUuv1zXXhk6zD8jt9WgCWj8Y=;
-        b=Q1Cb80TChOBTUMHPlZN2yz+77peJuE5uny9ePFKPgmiEP7jnY1h0CCmW6FlLbcH9cQ
-         f/2oxV8HQPIP0iCC6y6xkRMAFUdyLNqwkopGvx4Dcz2fT1lCTn4IWFcGLHl96DXmbkIw
-         i34OfZ/YbN8rESAp3KErd62f02h1eSa1XnUk99NXcsQQuoKRI2HjQUGRXJT2D701W1XK
-         6Zk98bs/VBqJQzwPXumQY/tQ12yUEck29pZgBz8RDX15gwk4DVOi2FpuvPI1jLUym2ei
-         J4TNrncIV8ZuaunjuYjKAzUVHnPzOp+96/mqz47EylTmQoLjPpgthfxdZ6/tcjsEImxH
-         SSyg==
-X-Forwarded-Encrypted: i=1; AL+hErGSvTwrVZsQ9C41vwjAaROu7sR4D0CqaIufP1LdoYDU+gtpvBBzUJzGZf5neQ0pOBuZwWi35nMaR8jeWkGp@vger.kernel.org
-X-Gm-Message-State: APuU4Z+b9xkzNxJr5lkIyE79E4IjNEW1k3zk+A3blHHB0Sp7RQykM86r
-	eojrHl3t82cZj3at+r6IM6cS02NiiqgJEKbIj5j3XFjfESb86fq5GD3kDQH6v7zM3wyu+7u8K7+
-	0WVQ1W/1TQo7KUpmhc9pjWc3yvO8zzdlkOjlWSjfXTW1pdBggtbJxa9aBHKU8GqHIsK+Z
-X-Gm-Gg: AZFdTZdWDOEDZHk/5nZnM5WPvdhilqm4onhPWzCuJU8lxp7GESK/Wj8h3PROFhudQGt
-	k/TXyAHJTFTfxlNWLIgqXTl0ElFSbPjcGeuoyoCZh+x7FhQ/Vnz77Nqbgr+mBMfYxOH36M01HKn
-	bNc4gorWPG4w3i0GN93Od2qQUTxtAK40VIMZCZSiKgER5uXlVKhXBTfpN3WttU/1pcAp5hHox6x
-	CqvecTQhVlVBZvzD1+UkrcLw77j3PP8ol5pbE8xRUJ0jlVgXS7VbLuAVDpdLtSjXlsnq2gxMTjD
-	cB/FAD2XRTkyqiPddFRIGUEvr5x81ccDiukAd/MCqgk9kAvr92y/rEsa7b7l54KtGEt8B1lL8Zu
-	mqRBSW4O1xx/b6j1pBAI937wJuXEqOAO5E3aA/PS9YJKGcpkrH6ikUlrg4wdP8fE3pAeocZefNi
-	Kn
-X-Received: by 2002:a17:90b:4a48:b0:3b4:1884:984c with SMTP id 98e67ed59e1d1-3b41c7b573amr32266915a91.6.1796030270584;
-        Mon, 30 Nov 2026 01:17:50 -0800 (PST)
-X-Received: by 2002:a17:90b:4a48:b0:3b4:1884:984c with SMTP id 98e67ed59e1d1-3b41c7b573amr32266866a91.6.1796030270097;
-        Mon, 30 Nov 2026 01:17:50 -0800 (PST)
-Received: from [10.219.56.59] ([202.46.23.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b82e624sm23391073a91.4.2026.11.30.01.17.39
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 01:17:49 -0800 (PST)
-Message-ID: <50b71f96-a8a8-4d49-935f-2ca66205878a@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 14:47:38 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BBJuRhCj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26EBC1F00925;
+	Mon, 30 Nov 2026 09:17:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796030278;
+	bh=7Q1XInt/044ipJOTDXbbtYywpyD+C1EfFlIa7ry4ot8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BBJuRhCjBnWtPDjLBoJcPYZrJ1C+MZhEiO7s1FUVWiLmSkPT6MDDS+rWXvdT+VYM8
+	 xzmQzxip4TSPaBKRIwybxP8JqhjxCyfcpGS7uIQsJbR9iB7NoIs6F3rbd9+e9pPCcx
+	 0c0OEvKuURoK2gekXFjbISIqHtBBebOEOgDOCA4L1W0nS/L4feXMOaIojyQc7jJ/lh
+	 t3T9TY+1sRpmQGpZQe5jTWNcDQPye2gfg9dKfZaryFAzQrJ/EIX4tP0TjvoKuTUsZ2
+	 4SCz5lVvZPHE9eBQ33RJ5kv9BE4Bz1QsmE+pfcDWu1qm548LzIA7SmzGvEjFJTAQRQ
+	 1Eu9sAFnNn4pQ==
+Date: Mon, 30 Nov 2026 14:47:49 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Arnd Bergmann <arnd@arndb.de>
+Cc: Arnd Bergmann <arnd@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Kees Cook <kees+treewide@kernel.org>, linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
+	Sasha Levin <sashal@kernel.org>
+Subject: Re: [PATCH] phy: qcom-uniphy: avoid build failure from duplicate
+ PHY_TYPE_PCIE
+Message-ID: <aw0_K4U01ql91MmC@debian>
+References: <20261124105939.1440586-1-arnd@kernel.org>
+ <179579549935.13164.15609895718346972637.b4-reply@b4>
+ <ad645fc2-9b2f-49ba-98c2-8ccda8899e18@app.fastmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -116,104 +63,52 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 00/25] accel/qda: Qualcomm DSP Accelerator driver
-To: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Cc: Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Randy Dunlap
- <rdunlap@infradead.org>,
-        Srinivas Kandagatla <srini@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        Sumit Semwal <sumit.semwal@linaro.org>,
-        =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
-        Philipp Stanner <phasta@kernel.org>, dmitry.baryshkov@oss.qualcomm.com,
-        andersson@kernel.org, krzk@kernel.org, rob.clark@oss.qualcomm.com,
-        jgg@ziepe.ca, lingtong@qti.qualcomm.com, cacar@qti.qualcomm.com,
-        sandheep@qti.qualcomm.com, Bharath Kumar <bkumar@qti.qualcomm.com>,
-        Chenna Kesava Raju <chennak@qti.qualcomm.com>,
-        dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
-        Bharath Kumar <quic_bkumar@quicinc.com>,
-        Chenna Kesava Raju <quic_chennak@quicinc.com>,
-        Ekansh Gupta <ekangupt@qti.qualcomm.com>
-References: <20261102-v4-v4-0-88f2f24a5f0b@qti.qualcomm.com>
- <20261106091121.3958523-1-tomeu@tomeuvizoso.net>
-Content-Language: en-US
-From: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-In-Reply-To: <20261106091121.3958523-1-tomeu@tomeuvizoso.net>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: xoTvyBKL_N1TDWm8CMDeU7aAQS73mLso
-X-Authority-Analysis: v=2.4 cv=C4d8WgP+ c=1 sm=1 tr=0 ts=6b0d3f3f cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=j4ogTh8yFefVWWEFDRgCtg==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=NEAV23lmAAAA:8 a=EUspDBNiAAAA:8 a=CBu-naLjRPz7VT7zxqUA:9 a=QEXdDO2ut3YA:10
- a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzNiBTYWx0ZWRfX6EvbBjPXPqTs
- YHdwwO6WfWhBboTGS1ayHkMH2ItK/mdwRhNUqPQ0eMD/tJ6DrManLaF2tJdTF+fIXM1FP+14zJV
- Oc2Mdtoc9HaDFzzOp8kU7ExeDLT3DlsOWi43SYTA86kpt5mIuTXFhPXhoG/ECBBas1wIdlrlJnE
- /HSaIBKTZIgrK1l0U5lwvLilaZjLXHcbciINRbLehFRsmgIue/FKTiKW+O7+Wv/ibHF/NbJ8WBl
- OkEyVEZWdf9gocVbYG7/hkLMRksJfHDyKcRX5WQNv39i/W+2rcLDNKD+NqPAk7U0J9t6e1a+PXb
- n4uPY8ceoISGGh8CXLnuW5ZFGj2RSub5eHdYtqGgn/vv839pk7MrzJPDhjBYc45BMRXKqbcm6My
- bXWvR+ki494k+yBukm2H2F5jHOR5srIRxHjwvqrISfvZIH3ApiTXKWM0xRHXvQ930VOMHLu0+JU
- 6fGzFRMjMDWPdXR2+Jw==
-X-Proofpoint-ORIG-GUID: xoTvyBKL_N1TDWm8CMDeU7aAQS73mLso
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzNiBTYWx0ZWRfX/aBHBQ+3RUM/
- x4misLOrUX/O1rw1WTizJcYfHD/V8uDgQAs4q/VIbUEd7MYBDxVE2Ugbmqm1fwGKxBM1IgD1caA
- HVhRa5pvNRAAkg3cjKRLAmDCLhV5HBU=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 priorityscore=1501 impostorscore=0 adultscore=0 phishscore=0
- spamscore=0 suspectscore=0 clxscore=1015 bulkscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300036
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ad645fc2-9b2f-49ba-98c2-8ccda8899e18@app.fastmail.com>
 
-On 06-11-2026 14:41, Tomeu Vizoso wrote:
-> On Mon, Nov 02, 2026 at 03:51 AM, Ekansh Gupta <ekansh.gupta@oss.qualcomm.com> wrote:
->> User space
->> ==========
->>
->> - FastRPC library: https://github.com/qualcomm/fastrpc
->>   (accel support: https://github.com/qualcomm/fastrpc/tree/accel/staging)
->> - QAIC compiler:   https://github.com/qualcomm/QAIC
+On Fri, Nov 27, 2026 at 07:29:00PM +0100, Arnd Bergmann wrote:
+> On Fri, Nov 27, 2026, at 17:04, Manivannan Sadhasivam wrote:
+> > On 2026-11-24 11:59 +0100, Arnd Bergmann wrote:
+> >> From: Arnd Bergmann <arnd@arndb.de>
+> >> 
+> >> Both the DT-binding and the driver define a PHY_TYPE_PCIE constant,
+> >> which clashes at compile time:
+> >> 
+> >> In file included from include/linux/phy/phy.h:25,
+> >>                  from drivers/phy/qualcomm/phy-qcom-uniphy-pcie-28lp.c:15:
+> >> include/dt-bindings/phy/phy.h:15:33: error: expected identifier before numeric constant
+> >>    15 | #define PHY_TYPE_PCIE           2
+> >>       |                                 ^
+> >> drivers/phy/qualcomm/phy-qcom-uniphy-pcie-28lp.c:47:9: note: in expansion of macro 'PHY_TYPE_PCIE'
+> >>    47 |         PHY_TYPE_PCIE = 1,
+> >>       |         ^~~~~~~~~~~~~
+> >> drivers/phy/qualcomm/phy-qcom-uniphy-pcie-28lp.c:127:27: error: 'PHY_TYPE_PCIE_GEN2' undeclared here (not in a function); did you mean 'PHY_TYPE_PCIE'?
+> >>   127 |         .phy_type       = PHY_TYPE_PCIE_GEN2,
+> >>       |                           ^~~~~~~~~~~~~~~~~~
+> >>       |                           PHY_TYPE_PCIE
+> >> drivers/phy/qualcomm/phy-qcom-uniphy-pcie-28lp.c:135:27: error: 'PHY_TYPE_PCIE_GEN3' undeclared here (not in a function); did you mean 'PHY_TYPE_PCIE'?
+> >>   135 |         .phy_type       = PHY_TYPE_PCIE_GEN3,
+> >>       |                           ^~~~~~~~~~~~~~~~~~
+> >>       |                           PHY_TYPE_PCIE
+> >> 
+> >> Nothing uses the definition in the driver, so just remove it.
+> >> 
+> >> Fixes: b28eecc89399 ("include: linux: phy: Add phy attribute "type" and associated helpers")
+> >> Signed-off-by: Arnd Bergmann <arnd@arndb.de>
+> >
+> > Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 > 
-> Hi Ekansh,
+> FWIW, this is already fixed in linux-next by 90d6263e867b ("phy: qcom:
+> uniphy-pcie-28lp: Rename the PHY type enum values"), which renames
+> the constants instead of removing them. I assume we'll leave it at that
+> version.
 > 
-> I'm still confused on how userspace gets to execute its compute kernels
-> with this uAPI. Let's say I have a compiler and have compiled a function
-> that reads some values from a buffer and writes to another buffer. Could
-> you explain to me how should I use the uAPI so this kernel executes and
-> I get the expected results in the buffers?
-> 
-> Regards,
-> 
-> Tomeu
 
-The driver doesn't take machine code directly. It carries FastRPC calls
-to a Hexagon process on the DSP.
+Ah okay. I'll drop this patch from pw then. Thanks!
 
-1. Open the accel node (find the right one with the DSP-name query).
-2. Create a DSP process with
-3. THe signed or unsigned Hexagon shared object/ELF is loaded(a "skel"
-containing your function).
-4. Allocate input/output buffers with GEM_CREATE (mmap them via
-GEM_MMAP_OFFSET) or import DMA-BUFs with PRIME.
-5. Run the function with REMOTE_INVOKE: the remote handle of the loaded
-module, sc encoding the method and argument counts, and one (GEM handle,
-offset, length) entry per buffer argument. The DSP reads and writes the
-buffers in place, and the call returns when the DSP replies.
+- Mani
 
-So your compiled function runs on the DSP via the module-loading flow
-and the QAIC-generated stubs.
-
-Srini is working on opening up a minimal example that can be built with
-complete open-source tools.
+-- 
+மணிவண்ணன் சதாசிவம்
