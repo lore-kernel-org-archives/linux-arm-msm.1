@@ -1,45 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796001062;
-	b=i96r7ZC0NOnpJFPLaNwmLLSYcnx8HUEEhDStgtHCZHCqICJ3DVGDednS9o3+8z57cc/Y
-	 F/lKO71XqUgH7nWvYms5Dq2Fm7E7viPoje+J8DvV86UwlWp6VYp+mKcJtsLF2n1rusljn
-	 GE/wqNKq8K1cHltzx2F/0iMsn0estKsKsEhscCpxJNWr1pCG8e3arN5REvOTMkfiM13oz
-	 kUdIvOSXc+jZIGwPUihRn+6yNTkgWahACslPiSZ0WdnlAoIHIOf5YUh7XSe5a93hIn/1n
-	 Upc/Aa7JSxEaN5Dhs/5poCws9VR0OjaktzbAUCNGwKeppYUDzbc0k//Zt+VMyiQp1sw==
+	t=1796001621;
+	b=g2IHW9p7n77kJlHygBDIhXeGO3Au1Ysp7pj3pPmzN+gsXpsF3T5Y0EWBHYAt24MrKQ4M
+	 KJJomoyrcS4WtbLyuMaXGvjkAnzlpYfzR4tO/gl3DP8pJaUgiHsuoWNRJjmcLu9FQso/w
+	 z5+7Ikb0fyWKFRvYNTaNZk1kz1dHdFcvbSLBYDAofACxx47aQkcCf8GncWey89C4AiFTy
+	 xtKJnZo4eaWkR5hJ7rNjhKTiLxWEwdV1EUEWAtiMFkgkSprGO6bPGs2HXxys2G8L47tsZ
+	 Sg+jJCLkMwTasYXf3aiJq2NaKRkgEJp4P1Hay8ttXxexFNoCzTr/4KUPKTekrwqk/mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796001062;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ZEZuee6/AK/2boW9g/SEJ/OKbYPz4AYzCSZjSQ0i9s4=;
-	b=bo36af5dGIP6XXZRfYkxJgHqv4NlC4AARKOCLhUN/vGFj9fZIiZD+fhJ1qCtlTIrUHjV
-	 1Gka6BpJKIDMZOvyMID7QTB7NkbbaOY/MK7mVQNgvvMLWIZnYsp4NVr056EgCA1N2QEGi
-	 Vua7B3xw2WecfjkOYPXupa9B5Y3y0Bg6Ym1h7Z3lG3iZVlJK8PykaF9QJxnHsZymZjA75
-	 tJs3/SOivjRw8kDfzDg3o2E7l6+e6zrGPCIW6WMDNJ3T9RFnk4oLU2EDnfgoemJ5t+b0j
-	 wsqjP5qDS76AVjxEHa8m3lW+LQjW4mWapZiCk/EtZxGIJDoyDy5C0p+wgum1IyMWeIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796001621;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=fMb5zfzpIPEq80+rrMS7/XxW9roEHLTUy6YZUPQzZNk=;
+	b=VLm2bgEWctplwyi8OqI2w3AlofUruKL5qdY+3ssKmodAooB+tJebjWt0cSp8FHrDim3Z
+	 LTHlQLZHU83xt14h8r0cTEb0sKA6em/UMOU4IQupBlHfZEBzI01YGerVXyIKfW7qyg2X1
+	 kI+9iOPgh4YdahI5PxhxXOAtZtNVk4Vya/Yr5snxfQnFO8+p/mexkYWncMNzDIEOqB4Zw
+	 KnHM7aLqElj71bLuXcjEWsQwjrIkkBvCFkHjdThlIb0w5eP4tH2NAdKkG+YsZGcZBtjUu
+	 OSx4raeSTSlBso5qMzwNJqryWL/sLAvWEDDo3zdDxYZL+fGXzeXn3I10SdP5StQT1fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OK3ZFdNy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CwhdiAYs;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 853DA606A31C;
-	Mon, 30 Nov 2026 01:11:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F6DD606A334
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 01:20:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F6DD606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OK3ZFdNy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 838791F000C1;
-	Mon, 30 Nov 2026 01:10:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796001062;
-	bh=ZEZuee6/AK/2boW9g/SEJ/OKbYPz4AYzCSZjSQ0i9s4=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=OK3ZFdNypq7Mbfyphz3n+1WoBNlDwNhdgH98UabqvGLzKBHPsKEb4ilW+eND8qHkI
-	 y623Th+19909CZEalYq0jiz9NSwpdWcvC2OIjlAHb8M/e7rAxnkDHXlZVgTRrdl+UF
-	 MRRlc9Y81T4kBAGD2izMP8JmJ7XiystpsUnNLBVEupi6RM8za88NFRbZvog9d3PdyN
-	 nyrURh6g3iIeUlfVg0BE+gw13s48IOBzgawmchGOLlnEinvk7oIA+ipAXfW2U97kRX
-	 tLKc7Ba8+HJDjH0ipo8vah0050O02xT2S1M3eiN6dJ/WUlEp1TdcfHEN5mlr40Dhgz
-	 1SuEa4YpO4Fgg==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CwhdiAYs
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a214c5c4c0so95858925e9.3
+        for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 17:20:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796001620; x=1796606420; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fMb5zfzpIPEq80+rrMS7/XxW9roEHLTUy6YZUPQzZNk=;
+        b=CwhdiAYs1eTIMat5X/FjL44/du7HxuxMrnNnX6kiaQ2SH0l3HqBBMR9fy8QFcKM/VX
+         wC2fGlK09HCnTGHrQbUTvaO2WGb33FWEJT/IgHO81rzGpIFkBQJQM2tqSJSxDNOLwK0j
+         Et8FI0gmvhC83WPkizTinO/5by+Bj1kb6cn4mD9WHX03qDsqa/ZwP92r+6UeQx1kCdca
+         451qJf2GAlQeIF1hUm1d33MgmR6OlHz3H59qtndRQyt9lqFaDM4cyGgjsjmhNvJriA5K
+         rQZgnJQBYKYiJmbLCTNx1hg/gL4JIjt5FvLjowIbjBqTb+Efr3SMTdSAGy319YbQlMyy
+         b3GA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796001620; x=1796606420;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fMb5zfzpIPEq80+rrMS7/XxW9roEHLTUy6YZUPQzZNk=;
+        b=U9QjFGC7rdbuCh0gi3jjfukwWjT32kJwpcGCXXMo8EXG4b+uHZV3/SUU4zkgKXJ/0Q
+         cz/bW3krcIfVFOi0t6EF8rCoFWRGWKMnrd+np8CEtTT7QmrvIN2k+weWKutthhgaT7x/
+         ZNccoJYEkgqfovR3mq0kXQZFvKbJotJhrgTpWPZIobeS73PEKdNtkfTOuNUUMQfxcgoZ
+         3iER0LhGkTrsNGGqRli6KMz7t5x7O+iw1HwM0EIkkkfbOgvnckYaz3xzW4x+9Eik4oZu
+         onuyoQ5BLjCllh/U98RRDp+v2yYpdNJ87cgy/As/ut58U9mbE55lqlg2EH49PCs2RtGS
+         hdZw==
+X-Forwarded-Encrypted: i=1; AL+hErFmCxC7tdjlvMXqiYeFCaVWNotcuU2qv+bsHI2f074KOQf9FXiGBfWyfa3DhpRPHe4tyuUeCnHlSMgDnZzd@vger.kernel.org
+X-Gm-Message-State: APuU4Z+GOELdzO3OiZiZDlpFNFuO4OvK2CL3Lut6yvJN//NYPUCfCsZC
+	E3TdpwldDU3h43kKCEaaGjBP/qVzsQFqPcODOF7Hafhnnzcg1YrO250=
+X-Gm-Gg: AZFdTZdzKOCptNZ5ZquYnyAUroj/UF5XTp7ZLdFn4SfDuNtEsA32NniLPDPON96KcaF
+	yd4+ai37eGmGphUO2hjBoUscbrEtj68zCae7I4wedPsfZbeBG9jZttGCKNxNo9iDcRtGxGcYQ33
+	xsKxdtDo6bNlm+hYwneOQI0zgvFg6O72WLW2GGujjbEppnubgFsi1AZw/nYSXHvX7pE/knCN3Jl
+	lf/PhycZBP+jpPyLFppfgKmN+hXyEjsWZ68chWrfKMweHCg9C7MU4bM5arAJMm3EXz3o9n4E0vZ
+	H7HMfOsqyhy5CKj5iEQp8ijU9LF3KEr4dMUIKmDLiVY6LgrP1kOJk7vulbrGwtP4pIb5sMYakbl
+	7fEgAsMpLDPcPKdxOZpqDN4YWRGTarUyRIaBmKu/Kmf2HOkSu8iStfOJWw/W1aZubMnsrYjYs8o
+	F4i7mBcbium3MEHCTYYYDvX0k/8dijWh6U9GBhe5hmT0Y4Ox8OsnuazwjV8S3a/24T5BoJWqNN+
+	emFLKp/hxbGjUCyno9sUnb5vprPNpcbW5fl6gNKLFnnqm5R6NTklAkK66kpeFvxrOuCV8m1n8vj
+	LkGattYePRRuYilf+mG/T0mVC+S0JnAS1qaBm0i7f+0ZSQsu2hWCf0taH1LJOuwrpwKhj/Uq9o4
+	=
+X-Received: by 2002:a05:600c:5493:b0:4a2:8c5:5e5 with SMTP id 5b1f17b1804b1-4bb8881c734mr690728235e9.7.1796001619675;
+        Sun, 29 Nov 2026 17:20:19 -0800 (PST)
+Received: from h7015t.. ([193.207.232.28])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853368d3sm860513975e9.1.2026.11.29.17.20.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 17:20:19 -0800 (PST)
+From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+To: Srinivas Kandagatla <srini@kernel.org>,
+	Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>
+Cc: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+Subject: [PATCH 0/3] ASoC: qcom: sc8280xp: decouple Arduino Monza config from qcom,qcs8275-sndcard
+Date: Mon, 30 Nov 2026 02:20:11 +0100
+Message-Id: <20261130012014.181326-1-gianfranco.mariotti94@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -49,70 +111,49 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2] media: iris: Retain firmware confirmed video_format
- across GOP restarts
-From: bod@kernel.org
-To: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-Cc: Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
- linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20260905-read_video_format_from_firmware-v2-1-21a606cdd288@oss.qualcomm.com>
-References: <20260905-read_video_format_from_firmware-v2-1-21a606cdd288@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 01:10:53 +0000
-Message-Id: <179600105373.1329975.14673638231861129526.b4-reply@b4>
-X-Mailer: b4 0.17-dev-cdd92
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1558; i=bod@kernel.org;
- h=from:subject:message-id; bh=RNpUNNmjvRlLClKCalRyAPvadbjuYnpuVs6PA4sI5jg=;
- b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrDM0d/YRXvdOarspLGPIxQbNKAD2xX6vZ59o1l
- rifnlaO6rGJAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCawzNHQAKCRAicTuzoY3I
- OtLtD/491msH4ScvBLik2L/HR6BjQzbHwjpaE97o/rUxh4+iTZJv67xqwUETF0w6RKHohYBcP2Q
- rXl5ocoYuSjLhdytIlswymRqCb2+F27iRB6jFFXmAI4PNFCkD8xeViVzwauu8QwtblXSXonwkQo
- 3ru3xACsKXmsRunfIBtz3L/EXb4Ng+5EFyC6kJD0xZUwosQER/IEBLyEkx3oKoEyjORQN3EJ0Rz
- I5q2FsX2D+YoTSsoVdXvjIbusTSPJSX3vJ/PRu9uFC0yYCrGCVvl3eXaxEVdhXC0ZWX5TSExP5t
- A224as23Ho3NSnNoJ2bvu96fBpqWMm7T/0Iewrd4xwTJKWUd3xWV/gLN4XbAzvBEvbErigdw4KT
- jDgy9hFJj5SV79blFOxZX+L1y5i1FfL0XciNnsR1exJd5hC9Tg+oDGqAdx1Vh9R7mrwRLxOdoXs
- 2gXuGZzx7gas7Fd2gp/JbG3v+v8GSA1ZBU6GVKnVTe+CYG0Xsfw5em/i56ok2Xw/4DULVq3a0y6
- 64SAmIdFAspnsJPrLQa4WJtq9gEE7VGnI/LCfT4e6m59dgPtcWwf5mzF7BAh5u63tpjVfj9yBXh
- 37huMk1dPbUkgx4VQpNNk6DkS2FawJD4dcySe2qbTkn3MnPws4hzP4lezOnaeduZMB6cGlVGbEG
- AJPUxWMgTwCXRdA==
-X-Developer-Key: i=bod@kernel.org; a=openpgp;
- fpr=E693FB2AABA36DE117AB6FB422713BB3A18DC83A
+Content-Transfer-Encoding: 8bit
 
-On 2026-09-05 19:27 +0530, Vishnu Reddy wrote:
-> During speed-based rewind, the client restarts the decoder queues once per
-> group of pictures (GOP). This is because playing a GOP-based stream in
-> reverse requires decoding each group forward first and then showing its
-> frames in reverse order. Each restart makes the driver resend the colour
-> info property on the bitstream port, which firmware always treats as a
-> sign that the stream's properties may have changed. The driver never
-> stored the video_format value that firmware had last confirmed, so it
-> resent colour info with a fixed unspecified value instead of the real one,
-> and the value firmware received kept differing from what it already had.
-> 
-> On every restart during rewind, this looked to firmware like a real change
-> on the bitstream port, so firmware sent a settings-change notification,
-> and the driver treated it as a dynamic resolution change and paused the
-> port. The client then removed its buffers and built new ones for a
-> resolution that had not actually changed, stalling playback once per GOP.
-> 
-> Store and send back the same video_format value firmware already confirmed
-> so both sides stay in agreement across every restart, avoiding the false
-> settings-change notification.
-> 
-> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+Commit 4ba2678ad03e ("ASoC: qcom: sc8280xp: add monaco/monza controls for
+qcs8275") attached Arduino VENTUNO Q (Monza) MAX98090 widgets, pin
+switches, DAI format, and 256*fs codec sysclk setup directly to
+qcs8275_priv_data, which backs the generic "qcom,qcs8275-sndcard"
+compatible already shared by Monaco EVK, Monaco AC EVK, and other QCS8275
+carrier boards.
 
-This patch wasn't assinged to me automagically in patchwork so I missed it
-in the last kernel cycle, fixed now.
+On non-Monza QCS8275 boards this causes multiple regressions:
+- Replaces sc8280xp_dapm_widgets with max98090_dapm_widgets and adds
+  max98090_controls, exposing six nonexistent MAX98090 pin switches on
+  Monaco EVK / Monaco AC EVK, colliding with max98357a's "Speaker" DAPM
+  widget, and dropping the "DP0 Jack".."DP7 Jack" widgets.
+- Forces codec_sysclk_set (256 * rate on MI2S, bitclock rate on TDM) and
+  codec_dai_fmt (I2S | NB_NF | BC_FC) onto every QCS8275 board's codecs,
+  breaking codecs clocked from a different MCLK rate or DAI format.
 
-That said; this feels like a Fixes: to me. Please add.
+Fix this by introducing a dedicated "arduino,monza-sndcard" compatible:
+- Patch 1 documents "arduino,monza-sndcard" with "qcom,qcs8275-sndcard" as
+  fallback in qcom,sm8250.yaml.
+- Patch 2 moves the MAX98090 configuration to monza_priv_data, restores
+  qcs8275_priv_data to clean generic QCS8275 defaults, and falls back to
+  monza_priv_data when matching "qcom,qcs8275-sndcard" on an
+  "arduino,monza" machine so existing DTBs continue working.
+- Patch 3 updates monaco-arduino-monza.dts to use "arduino,monza-sndcard"
+  with "qcom,qcs8275-sndcard" as fallback (merge-order-independent across
+  the ASoC and Qualcomm DT trees).
 
----
-bod
----
-bod
+Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+
+Gianfranco Mariotti (3):
+  ASoC: dt-bindings: qcom,sm8250: add arduino,monza-sndcard compatible
+  ASoC: qcom: sc8280xp: move Arduino Monza config out of
+    qcs8275_priv_data
+  arm64: dts: qcom: monaco-arduino-monza: use arduino,monza-sndcard
+    compatible
+
+ .../bindings/sound/qcom,sm8250.yaml           |  3 ++
+ .../boot/dts/qcom/monaco-arduino-monza.dts    |  2 +-
+ sound/soc/qcom/sc8280xp.c                     | 34 +++++++++++++++----
+ 3 files changed, 32 insertions(+), 7 deletions(-)
+
+-- 
+2.34.1
 
