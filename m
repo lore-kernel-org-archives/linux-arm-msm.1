@@ -1,112 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796074268;
-	b=Wnsgu3nqQaaUEvBuc4FteT25uvsmbTcrJpC5Rza8/fL293vHKck30s2XQJkP7mcT+dIz
-	 7fAzQzmto3+W7dj7If6J5qtGlsQ7X3W5G7CBF9ymJpXRRQpzDK8LP75+iTTJgEefv+YPd
-	 fgDDrBqpGNjrbXOzLmL3SF/qPo4NG+EAaMK541FZh7g2PAwcVPWEzWwXWv6DARsjn9O2A
-	 wvL4Vxh2PXE+MU3EMmPOPdWsn2S9TLbuVUf5uzOJ7uuUE7u+a4Xr2ZJXiUeYsK/X2gASU
-	 m1HYHW0YLbSdW9P3OZT+amqWJJL8ZaTeorvu3o/XQjoYkkH9F5v2m/5ptMjpLyS5CHg==
+	t=1796074273;
+	b=w9WlFlk10nalZd+zoQK8968QocS8VUYyQxXAwMdD0aPAteN0aPo4LMppOlopEupuj6AA
+	 Fe5NDzk08pwR12DjOHSVauQpZjDfIbe40DSTWQDL0wq8mE0SAnGJuiJ2VIxcYYinPDOnR
+	 P7X5vJYuZA6n9oEM8L6ktBjm6qKxMIBeZXBYuI/eofA+FwP7eJfjQad9w/jsWT81PvkT3
+	 u7/cJdfdpgsdVBRu1dp2G8FUnmh5rUYbrSPB/IfHKzWPdls64UHVcNcji181IB2LYtyzT
+	 Mkv9XTQdu42DRQBcgjyvFMnoTY6OPvjZaTZ+Vtjqbv3bh7SyO9RKFbxRMluFnSYEMww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074268;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796074273;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
-	 Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=yc045bsb0ARpDvnuw7dc0pQqaYYWLglq/FFF/oj2YxU=;
-	b=WmqncWKtzJ+Ie5CU34xFeqxkezdnsIsNvXHlm0BW6HrWv2xUO/MKd83ISXPpSpdYAF+j
-	 JHyCFcGQSpzszhl2+mFybPJBpbBdcZcqtPFvOrlR2ERZ2v8Rc08dNuAHPfbMwbNAQ9L3q
-	 ozBNsdt9+qodcNVKNlQ5tUplxYrGueirtMVVpwvoIsWiPCkonY8gB8Vk5OeQTMtwbjdLx
-	 0fUp7SNT7oRsnAYfX3S2/KN1tKPd+oVC3nz2hKTSVuCBswvqKv0qwZnIzG+M4kb5UIgmg
-	 gsbDtv4hrhKWRJAUK0xfsAvpZ/9OWOcfKyF75Pi7kQqsjWyEkFJWhMd4Y9aD6k52MCA==
+	bh=2NMfiLBWHBraD6d5t03iOIotkczUU94EzQsw9iHhouU=;
+	b=zK1li2KE8bVEWcGpRG7O9QnaLdNJ/5zw5N7GmjkhEiJc+clhn7JApZ9+/LG+qA1WLb77
+	 +8FPeAZloHK2Kmz1IkbzFRdT62NP8cyMfUrIEfxsc2h6cmuAHGiDu5/YdFmW5KBfZr2Sr
+	 mfzQX8usSGIwQqcWoy4z8VGMSsLQuGqD793/uVSUeCs1/YpohsOM2Ab21n23ySgcMBleZ
+	 9SvyWtxHZyfY25ZwszFVyPCqFWPNcLDDbNk/D1otgg9H+js/2DSGCfujBRVCvNxZXrH8b
+	 1no82cUizy9TRSLZ9USeGTn48UOu42waV8pU7yJIdHIrQitRqtHsq2fxqYn28AQ8RBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NaYD5Rw4;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Lk1QrifI;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nInNiKMT;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VkIhyMAD;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45F67606A32F
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 21:31:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45F67606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A1DE606A325
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 21:31:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A1DE606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NaYD5Rw4;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Lk1QrifI
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUKQMDO3186513
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 21:31:06 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nInNiKMT;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VkIhyMAD
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUKQKtS4083352
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 21:31:12 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=yc045bsb0ARpDvnuw7dc0p
-	QqaYYWLglq/FFF/oj2YxU=; b=NaYD5Rw4f8SOVavCTGMHZwwMHwC6gHsbp3Mmq3
-	IHILo973xwSHEzRzNMetf8bMcxlofXCYZD6x0EvSNvFMfEWOvsIT73guEzZEoUFp
-	r0H1BxRbsV3P3vveteNa+HpBIpRscB7oFINUY8Uo8S5iZrCvGfczjyQnoiWeFH68
-	5xpnAoEtxI1kL1o9wbV7CLK1n257OkzCztNwiJmFdyinQ/hTrpMuOxkmf+pYUtUo
-	UTY1a61illqnHWrzF9j9ta67Fxr6iIEP316N03zd4f4sxSYogouZOX/LECLTapLz
-	tGX9OMkBpCMGlF+8iNBAv30oxtXDo3pdyQsxxZUNHFQfHAGg==
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j94wfuam7-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	2NMfiLBWHBraD6d5t03iOIotkczUU94EzQsw9iHhouU=; b=nInNiKMTckKxQUQV
+	0c5CRzZLloITetTHDoOTnMc0R19PCp9SqA0N7DCJ9/nzxG1uL9vbMCKcA8vtbWEt
+	XW/ZuZbq1KmUahXwqfT2Wn2LiR3EaVjpkSE59/f+yQsZy9/GVfwSfpkDa7J/wYiy
+	hlRtNdnt6cG1kvR4vo1MtYSKrPrbg1/OvJ2RyMwNCv8HJrubq6z40olFSnbV1S4I
+	JcvM41umbOMXiz6QotXsTScG2FCecvobRkHXhpJifVtAnt/CeYMgmC6ED0V9XHPv
+	UjoFakznlHNhOop/WxbhWqqePQhNajc9kQX1T2TgZLmGrKOZcn8IkuBaJ0Us31e5
+	u6uJ6A==
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j98uda9bt-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 21:31:06 +0000 (GMT)
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-383ec96a7deso12695567eec.1
-        for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 13:31:06 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 21:31:12 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-341eff9e381so15985799eec.1
+        for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 13:31:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796074266; x=1796679066; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=yc045bsb0ARpDvnuw7dc0pQqaYYWLglq/FFF/oj2YxU=;
-        b=Lk1QrifISQh64VGoTN12U2N9ODGiF3zB6v1g4JPfznl0sd8gaI0LRIP8cnhgPxKyvi
-         JEks351V0SPuSImnsQoCOUw7YYvGXuFhU7gIbCMMwjCtR5KHuWIgVsegKvoGYtqtJK42
-         wB90SPLaSnRRHdqroXMK6MAhoWyUao6TeQRCckjXxPGy6llU+1mDQUNcntL6mBEGQLHQ
-         KNNJ8RbX+jt+73sUBTb6BZkg2pTUZXAhozsVEE+DZrfJZHbAmdGbKwx5TwMqmKTTzIMi
-         B9uFsVBrmsJiOPnB9oG5K0w9CeMStscdSHex5CL+1vOVr9GnflabzF7BnNGxp1jufCnS
-         XRTg==
+        d=oss.qualcomm.com; s=google; t=1796074272; x=1796679072; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2NMfiLBWHBraD6d5t03iOIotkczUU94EzQsw9iHhouU=;
+        b=VkIhyMADkEl5YCCAOJGTvYhb/yWOlZ3DBBVziQ+T+11oB/yl8BAYpw8ihhHdVnk4wv
+         TXNKaqOw6fjZbV3zYnEe4kvU4GiUV/0zjmEKwffhcXXFt6bE08BBV+EYFd1yfiTGf4GE
+         G1oFm25uokari0jKe6WeTlZrttr3kye8oSPOUBgwk8ja/Al//iHz785gZzB+AOr0sIf9
+         W11ej4/Fn/b65/08lyWXG9EmHnAfT9Ixc9BUKuXvQryTMUKxEpS4RvQywewLUSbx0Qqq
+         sAzLJ6QUmaDB0gkNdiS+y/6R21Gz2KlL6aM1lMMzv/NqW29PQJWDcb3fRtCwj4mPU8F7
+         T3+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796074266; x=1796679066;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=yc045bsb0ARpDvnuw7dc0pQqaYYWLglq/FFF/oj2YxU=;
-        b=UyAfGF0UUKDLHerypLRC0Vh8I5BvIviNQQEuO63Q3Ry+R6knMjbLSC7XUU5Hc/Ej8H
-         XO9643fAx8mx1vWc6No4V2CoKTnXBlJaXvQ8sCPbykVtbcKa8mfNz/WG4c9gtISl7DMV
-         usezyrOYrM7l9IL9qoKrrbkYEhQcv2yFIrcht4dT6Zq1zcqcw1tthHAZmrbqFKaTCxHO
-         r26Sv5aIZH2N8+vN13iSGUx/mAZ2eeh96pPYfdAk5KIeIq2DkfDvFQ3B8uzoT1HkqmI/
-         CN5LYnwAQCAA4PZC/OOdKk8ycA838hjYVapEMDPVyI8Eimfhmfx1G5GWGaJvQZI8g/YQ
-         xNaA==
-X-Forwarded-Encrypted: i=1; AL+hErHdlLP9vF3sSJsm9A0IWhrdM5NgBTw+9RJhpyDN3LrTOa2iGflNzUFG6aEqi/cRviHpTWOko7PjZ7llzwkR@vger.kernel.org
-X-Gm-Message-State: APuU4Z8pEnVlM2D2LOFoiVOwMrMRcwcRLavFwi3x0RNzdBdDoxoetqca
-	+mzw0bG4NcWC+CTRNRvH4eAqB4h+Wo1FwDHoFCmXNmE8SkzwZF2T3MhBqf7+o89LC5FZ2VcNhEq
-	Y2dr8UpuKO/iMvge5/yknKgdHNnLv51D8vFFpcE1AhvXJLMnJEYjxPWUXZRGxAPpk97Ih
-X-Gm-Gg: AZFdTZfWMbqGLvRJyptXNnLjBT0EzEqsRHGl/XGWyiyxB7trmWHbfh+3JEd0bMC2hGS
-	TzwHPIun1/rbjDFuE4UWCUef9j8Dx2yOniczb4MLG3vbwueJFg9EWgon4dogcz37V40nKFQ7eWQ
-	pvfkiRs2zYrxVURAo6Ic0TzC0jKolhDw47qP2/FXHFjAHPjLjhV5oeqA8l1UiSnRG6R4+QWoOjO
-	AB+8XXS4XMAFGwNQRFLEsuDSA2gpOuhteqknuHD8kIMiL5vKWJo6fmBLTBZ1zrq2bebaBVBqKGS
-	0MzzdW11nUwvnNwcoRB5kYvW5XbzJcmn0OzIoF91pQaLm7L5pyMhGHoqdkhKNHGm6hqL1ENUaq7
-	I8gr8TAz+Sf86oEgYdQozh5GdBRSYqjPEovxykefZQSR8u5zBz71yGT6i1DOR7tRWrjHUL6OC5V
-	WfcGaV+lDI
-X-Received: by 2002:a05:7300:1486:b0:383:6eb6:5730 with SMTP id 5a478bee46e88-38570e24c0fmr41355382eec.32.1796074265703;
-        Mon, 30 Nov 2026 13:31:05 -0800 (PST)
-X-Received: by 2002:a05:7300:1486:b0:383:6eb6:5730 with SMTP id 5a478bee46e88-38570e24c0fmr41355338eec.32.1796074264912;
-        Mon, 30 Nov 2026 13:31:04 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796074272; x=1796679072;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2NMfiLBWHBraD6d5t03iOIotkczUU94EzQsw9iHhouU=;
+        b=I57yMTSfxNrzeEhyBPPdNMuaJr2aMIAHKXRrILFvX5jcnL6U/Fvbhc6J2jubBF2KVX
+         zR4mbAIbSAaLpCOk0V64JtbPfKxxO/gSlE4sq/ddhCUvs8ge6VpaWsUZihJ83TgTKhjb
+         iPxQSzJhbkAomhQp/OtTBoqRjVDaKyRJd457c/ts1cqTB+7Ml46jg8/R5sozeIR5O176
+         9earh8SDjrn6NsyE1OwoSFGMDsFOgcaOteo1VBVDa+jSNfTsITKyuoZ/IRhmQpI91Ibf
+         rq4Es1M2HQVfxYuGhT2jb1NVpacB6UtTcQ3GuQI4Vlim8SqDogCvO2R1CavtXi3A4tGI
+         uOYw==
+X-Forwarded-Encrypted: i=1; AL+hErEaXi23zaZGpIqk15xPfa9HvNnKR2gx3ZY3iXTLSr5WsgbuOihhepZCJg77LIoFRU999YUx7m87lyOeG9QW@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Lk98Zizgom2mB0hpQQA0bgz4qwmwazYgw+yEP9VB+IO11mD1W
+	ycj8fx/LT5EA+GKxWwdQZ3fuwyo8jiqMVbOuZsXYZ/KSdvNeQY/IsB0E+C3MiGDJSspnhjbzkDk
+	u8JJX4Dt+BNlRGOJ/dhAQS/02gLIlU1cdfPydwQds1xLNkPGtGqnDdZvlfBDs49htLeNp
+X-Gm-Gg: AZFdTZeSQgemwHD8i22uT3g++mVsXZb4n0+2qzLeAYsV5iTUDgAg8Le7fHyeXKvaZPw
+	lp/RFqBxiVfekkmDCU9DAIlTdebv61lOq3LMYoKS0CukXGLnmEq6a857Fz/YxR9Nl0DR6krheg/
+	aQ7Gx+OwIGrWBM3j2pJxgPRhm7VKG6vOdspc5v1DpAiBvwrX6sp1z6d5kZpBKok4jzThazeMqA0
+	BSsj1Sd6qcNwhW8UdUZLVh59FtmHvKNEcoA63AvgHvmwvYoz+ynl/yGyMo9RQjW/dJRKit6+HbR
+	fVX6IkvruSTZeCmZAbDzJKTg3cT/xCZJcUGe632dlETT5wkn12rNsHwcCIDpUDkW4wpacHXGD6v
+	R9+/WVL1dWNWXmOZqMSCA/c5MlSTILu0XHKhzC5ucjrtWHnAMX/UhghFl475f7nXlH1fasf2gri
+	qZR6oLxXIZ
+X-Received: by 2002:a05:7301:d587:b0:381:d92e:ecab with SMTP id 5a478bee46e88-3856f25884emr31511778eec.11.1796074271485;
+        Mon, 30 Nov 2026 13:31:11 -0800 (PST)
+X-Received: by 2002:a05:7301:d587:b0:381:d92e:ecab with SMTP id 5a478bee46e88-3856f25884emr31511744eec.11.1796074270773;
+        Mon, 30 Nov 2026 13:31:10 -0800 (PST)
 Received: from hu-mohs-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm128672289eec.11.2026.11.30.13.30.59
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm128672289eec.11.2026.11.30.13.31.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 13:31:04 -0800 (PST)
+        Mon, 30 Nov 2026 13:31:10 -0800 (PST)
 From: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
-Subject: [PATCH v4 0/5] ASoC: qcom: Shikra machine driver and DT binding
- support
-Date: Tue, 01 Dec 2026 03:00:33 +0530
-Message-Id: <20261201-shikra-machine-v4-0-5c7261806dae@oss.qualcomm.com>
+Date: Tue, 01 Dec 2026 03:00:34 +0530
+Subject: [PATCH v4 1/5] ASoC: dt-bindings: qcom,sm8250: add Shikra sound
+ card compatibles
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -118,11 +119,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAPnqDWsC/6XOwQ7CIAwG4FcxnGVhwObmyfcwHhh0grqhsBHNs
- ncXZuLB6MmkafIn7ddOyIMz4NF2NSEHwXhj+xj4eoWkFv0RsFExI0pomeeUYa/N2QncCalND1j
- JugAmq1K0DMWlq4PW3Bdwf3hlPzYnkENS0oQ2frDusVwMeZpbcFLn5BMPNBXBddOWjVBFVatqZ
- 73PbqO4SNt1WWwonQnsDX37MrCoQKHIhtOSc/pL4X8r8zw/AUbgaq5UAQAA
-X-Change-ID: 20261123-shikra-machine-dc95e3c86af3
+Message-Id: <20261201-shikra-machine-v4-1-5c7261806dae@oss.qualcomm.com>
+References: <20261201-shikra-machine-v4-0-5c7261806dae@oss.qualcomm.com>
+In-Reply-To: <20261201-shikra-machine-v4-0-5c7261806dae@oss.qualcomm.com>
 To: Srinivas Kandagatla <srini@kernel.org>,
         Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
         Rob Herring <robh@kernel.org>,
@@ -136,108 +135,78 @@ Cc: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>,
         Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
         Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796074259; l=2882;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796074259; l=1514;
  i=mohammad.rafi.shaik@oss.qualcomm.com; s=20260424;
- h=from:subject:message-id; bh=qjjWt8wQPtWUzZC+B8VPeyhFgqXRcwjSMGsFSQa+fPg=;
- b=tby4AtwKzQ3aZoNszFAp+Y6/fLTchlDrbjaI+wy4nv1vhNY8fq2tzcuKvkjaBqR137SPtLTat
- Nn+a8FeKQutAmPlt4pUhtFPSUZr27o5JedGfaTvPRnJDyV9+x3IHrP2
+ h=from:subject:message-id; bh=KSrSXEahZQMd224943c8LnPie0khXp4nfj+R+BunIW0=;
+ b=nGR6D0byZmRk4NCv88bvVhg4vkZmj9LfddK1yo8u/J293OoSyxw7NJlpqxXGZ8fDeHmUJKbgb
+ 6O6ihM632wXC93J0lcx0rTDzO7jurxIFNzIRWrM/7sLw5BScdBoCqxq
 X-Developer-Key: i=mohammad.rafi.shaik@oss.qualcomm.com; a=ed25519;
  pk=KZedmYgMGYOzuTpLGv56tdrL+pTLDP8pdmfQ91xemiA=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfX+kbcFJwKwGWn
- mA6pbqkfvOLXRZzQWwf0RHiCBQ+JRfG0jtdq6DsHX0m+iN/q9zDGrGUZNJu24iwKiDBL/P5tze6
- ndFBZP45RRr4KHEIvR14H2yc/EFtXPk=
-X-Authority-Analysis: v=2.4 cv=BZ1NQbt2 c=1 sm=1 tr=0 ts=6b0deb1a cx=c_pps
- a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfX1xOrVYg7wKje
+ w91VEZCqx0ABsP7vdqHrmY45ucQfW8/vko4uooy0NMgaeAE8m+OVxMUNeATNQM7IM8/1fT4QcVt
+ jGcXumeQCg1ddFN1qSxULp3D/Y5XRsg=
+X-Authority-Analysis: v=2.4 cv=edqo7LEH c=1 sm=1 tr=0 ts=6b0deb20 cx=c_pps
+ a=cFYjgdjTJScbgFmBucgdfQ==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8
- a=iox4zFpeAAAA:8 a=UqAno8i6ua-NXsc-kb8A:9 a=QEXdDO2ut3YA:10
- a=bBxd6f-gb0O0v-kibOvt:22 a=FO4_E8m0qiDe52t0p3_H:22 a=WzC6qhA0u3u7Ye7llzcV:22
-X-Proofpoint-ORIG-GUID: NbNc5NvdnPLZTo6EJKY1rOzehLiBLj9y
-X-Proofpoint-GUID: NbNc5NvdnPLZTo6EJKY1rOzehLiBLj9y
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfX5d5rzvDTGyiE
- PS2Ysd6rbWx0ZffogFsvkuCWqxatAXwYLqWIdJbVUp92NpNqQBD1wK3zBlsxiVTv6tnPO1nT9QW
- hEY57HQU1m1r0kF61xciNIW4UmKD6CbAHSl9anwIFHNq40diRpxsQCIsyKBAhjGiX2Mq266UY3D
- 1S3/zspWFyKBbn1AXopdgmeURny1TXAnJD/j/HqcirNIgk2MKgQ7TW4Hg4gidtJK+5QFRs0vvGh
- Q2q3sa2CRiPHj4BYpB/CY1uYftWqPvqvPk9/TijQU4X17Lht0ozfOoYmdTnu1qHt7KYtEPaVbd0
- j+jZGENDFcXklSubvjuYlko9pa/Y3RVie6Ljoxl3dbyUe+wp1i4EVIJRglqljgir3fDEgn+KFoi
- xxd3ziup5YmD56YCyzdt9GOkb8+gCo4pe+IOolGQ/x30CfvLDEBDJoxo6X51QYqzoG1eSllVBsR
- MnBHcxn/vP9VV3o1thA==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=EUspDBNiAAAA:8 a=IO9S6bmGf6N6HOI-BKEA:9 a=QEXdDO2ut3YA:10
+ a=scEy_gLbYbu1JhEsrz4S:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfX0q2HmX+AxwuO
+ hX2sllog/Vpk4tBvyhk+eV3lgsfei6SewYC5JXCnoV7hRrHlUoT0/8MDe1uY/1jCS/PfKWSu//7
+ xvqQUGsjxSmM3mKkS+ItlE16TMPaOjQKLSctvavn79ESqkT52lgj76VtazXcaiqRz2fucEVhhR4
+ lDEFFJPruTJ57bZMuf6o2UNZ1d0wgJ8EVCsSvdXNHLQ6WpY7rRaPLFhoy8IJ9/R2s5G7AbnHwCf
+ ss3E4ozyMPSycsqTNbfqyLf9yj4vxUvbQ2Qr+KyRfFN0x8PoP1piGxzV26yxR0b2VHz4kRIVao9
+ xI+3xCxuGHzYclOukfiztkfjo+CeHt6rxvrWA45jQlXsurBjZgIxVQM9ljE8+oBqTkzKep0SKmI
+ fRtORQ6BgJMRE1iGCzCsGP2EOYR8dDALAUfxzYR5/ZoqWeOq5Wsv9gcLAGqbvOmw4hQ5dfs0QYu
+ +VAwB3oG2Wd9UxPVbCg==
+X-Proofpoint-GUID: Seo0EmCe1lvR5EFtloD8VD7nJqhNa0Qo
+X-Proofpoint-ORIG-GUID: Seo0EmCe1lvR5EFtloD8VD7nJqhNa0Qo
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 suspectscore=0 phishscore=0 bulkscore=0
- malwarescore=0 impostorscore=0 clxscore=1015 spamscore=0 adultscore=0
+ clxscore=1015 impostorscore=0 bulkscore=0 lowpriorityscore=0 malwarescore=0
+ phishscore=0 spamscore=0 adultscore=0 suspectscore=0 priorityscore=1501
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300086
 
-This series adds Qualcomm Shikra sound-card variant support in DT
-bindings and in the sc8280xp machine driver.
+From: Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>
 
-Shikra EVK variants use different audio components and processing
-architectures:
-- CQM/CQS use an I2S-based path with WSA885x amplifiers and
-  PM4125 + Rouleur codec components.
-- CQS uses modem-DSP based audio processing.
-- IQS uses a third-party MAX98091 codec with modem-DSP support.
+Add Shikra sound-card compatible strings to the Qualcomm sound card
+binding so DT can describe board-specific audio topologies:
 
+- qcom,shikra-cqm-sndcard
+- qcom,shikra-cqs-sndcard
+- qcom,shikra-iqs-sndcard
+
+Shikra EVK variants use different codec/interface combinations and DSP
+processing paths. Describing these variants explicitly in DT allows the
+machine driver to select the correct DAPM routes, controls, and clocking
+behavior for each board.
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Prasad Kumpatla<prasad.kumpatla@oss.qualcomm.com>
+Signed-off-by: Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>
 Signed-off-by: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
 ---
-Changes in v4:
-- Fixed the issues reported on Sashiko.
-- Dropped the codec_link_be_ops flag.
-- Link to v3: https://patch.msgid.link/20261123-shikra-machine-v3-0-e5d074264428@oss.qualcomm.com
+ Documentation/devicetree/bindings/sound/qcom,sm8250.yaml | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Changes in v3:
-- Fixed the dummy codec backend ops issue reported by Prasad.
-- Fixed the issues reported on Sashiko.
-- Reused the existing DAPM widgets.
-- Link to v2: https://lore.kernel.org/all/20260910-shikra-machine-v2-v2-0-9bf6bad589d8@oss.qualcomm.com/
+diff --git a/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml b/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
+index a890fa288a76..1dc164e2c73c 100644
+--- a/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
++++ b/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
+@@ -57,6 +57,9 @@ properties:
+           - qcom,sc8280xp-sndcard
+           - qcom,sdm660-sndcard
+           - qcom,sdm845-sndcard
++          - qcom,shikra-cqm-sndcard
++          - qcom,shikra-cqs-sndcard
++          - qcom,shikra-iqs-sndcard
+           - qcom,sm8250-sndcard
+           - qcom,sm8450-sndcard
+           - qcom,x1e80100-sndcard
 
-Changes in v2:
-- Split the single machine-driver patch into four separate patches
-  as requested by Srinivas and Dmitry:
-  - Patch 2/5: extend hw_params for QAIF MI2S/TDM DAI ranges,
-    add cpu_dai_fmt, VA_CODEC_DMA_TX_1 and be_ops filter changes
-  - Patch 3/5: CQM variant support
-  - Patch 4/5: CQS variant support
-  - Patch 5/5: IQS variant support
-- Carry forward Reviewed-by from Krzysztof on the DT binding patch
-- Use correct struct type (qcom_snd_soc_common) for all priv_data
-- Link to v1: https://lore.kernel.org/all/20260611112946.954172-1-ajay.nandam@oss.qualcomm.com/
-
-To: Srinivas Kandagatla <srini@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>
-To: Mark Brown <broonie@kernel.org>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: Jaroslav Kysela <perex@perex.cz>
-To: Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org
-Cc: linux-arm-msm@vger.kernel.org
-Cc: devicetree@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-
----
-Ajay Kumar Nandam (5):
-      ASoC: dt-bindings: qcom,sm8250: add Shikra sound card compatibles
-      ASoC: qcom: sc8280xp: add backend handling for Shikra sound cards
-      ASoC: qcom: sc8280xp: Add shikra-cqm-evk compatible support
-      ASoC: qcom: sc8280xp: Add shikra-cqs-evk compatible support
-      ASoC: qcom: sc8280xp: Add shikra-iqs-evk compatible support
-
- .../devicetree/bindings/sound/qcom,sm8250.yaml     |  3 +
- sound/soc/qcom/common.c                            |  1 +
- sound/soc/qcom/sc8280xp.c                          | 76 +++++++++++++++++++++-
- sound/soc/qcom/sdw.c                               |  1 +
- 4 files changed, 78 insertions(+), 3 deletions(-)
----
-base-commit: 8cb402ec2c746f32b17e1aab14e900e7e45cb025
-change-id: 20261123-shikra-machine-dc95e3c86af3
-
-Best regards,
---  
-Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
+-- 
+2.34.1
 
