@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795997669;
-	b=XmvT5ky0VY6NNGLN9y90BkcKB8oqv2QuACCXsksm18P1Y0eWcZWxrUwp8udu8ZFg60Jp
-	 wL1kqyi6dd0BQQwDoqbAfj129HnuDPLyQdhOFsPemOzLMtvS93BENAA7djwSC31aPJhPN
-	 HV3QTmCM/piJFf6J7KanQC2h2g6WL3s4wF0egqnnYKEfCdTspzbEjs0VOrmeybTY11etw
-	 jt8eL0YiPME7nVZiRprhiGwPKQULwreyx2YrXCdLLWNc3TXQ8xbS3utPvSs7ClnADf1ah
-	 dNJbCHjWNM6ozbYW3cQIpP4ld/HQRDU/Cppf0DmyM/gZKIt5gTcluFgrO9Eu7N4L/Xg==
+	t=1795997675;
+	b=eGjKUWSCJ+mNfsU1i+T/CULyqTKuJuiVx9NNbUG+dQPmVJ5RRnpHA9fdOFWs3zmnYSxH
+	 MoyQzlhThh9Yd5t4NxDbS/+YbcvLcmBYsHI4OiIAs3jpbjMCUTnsjoI2lu4N17I591NMm
+	 uV1MjH65zrIT17AWXBt5P/FHRFBM2NncgiGXbc7wrai0/pdHuTZ3P2sYCT8ZNV5yVOdQB
+	 rgLhkBGZheMbwR17T6iy4c6AG2tzS/Vx9ZMqP+lYJf+RhWWY38RAsYR+9QZZPHaR3BdSX
+	 52dAkjDy3iy128CAxx839XJdwTcp+hCaXV4IbNa/k93hL2ZjWaHcJqone+70H1ISb+Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795997669;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795997675;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hzet6N5bVcGBDnP+SHv2h4IAsuwU00F8AgzQKdXE2nw=;
-	b=Ka6lo51i5KmOlp2PGrhzKjdM4LAkL5VazQUapWffY1LW+ipmFm4tMKeqYBeiXYwizfRi
-	 jqjofuLn5d4lktIGZdAgynrC6VhflXRlP2I+Sy2wVMYRpkeO9SH8/lxcZAdqeTM1n7TIj
-	 flDnH54SHt7FOjGwaZBv9GFlFzsz5VbAk9jk0ZClYFL2R7rbocMndxKB/8TL2H+HmioNA
-	 S0op76ArzS/sVHCbVuXUrpHUjpgLIzon7zSIjpkmd+xAciOsoX/jt0Crg45DZ4rCgeaY4
-	 bO2vKqvJzK3rZSHW2dldGSxoUX3DUlrpXH3fX2ya8fGEsTgLtQNs3uk81eMgQJ35wVQ==
+	bh=2bxOpQ6ffBY+c9w4A+8+yXFCDJ3WOzm7t9gsMjLY98A=;
+	b=uny3ZEQFgh4stC+6CfGOJ4Da/CXZjFA4N+ZOJ0uZ8QFblsQsYnC33Tk5yWPfkQB0pYPZ
+	 Cfpw0AifzXv2pOF+s6/gXEo4F2kHEuWB4gCrw+xOEXq9BgU39EBqf46AaJxhnveZLBPNb
+	 wTYam6tnUHkD7E7nRQcMWDKWbDGb3hOW+8NkZq0I2nu4PxrRu99mPfnim3inmdaUiy+xL
+	 06vzCw2Go60aIrlLEJKvEJMuni14tKioAx00fUdDBRwiLYQ36zR1upEmD9RaXbzvTIA3D
+	 65P+WY8pT1OesmDS6hyC+P3bL9QNNLMf/OTN7GWJA+/voiNTez59LBR63efIC9jPH4Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Co+QYBON;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kMzch0GP;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9B40606A31C;
-	Mon, 30 Nov 2026 00:14:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAC68606A32A;
+	Mon, 30 Nov 2026 00:14:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Co+QYBON
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kMzch0GP
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795997669;
-	b=LSBp1v9Ix6Wz8ZICTcRKEKKgv4fb0fInRWfkDP6vXSFF6UxKiQ9+CeQFjicrmvos9UcC
-	 DatC/ZgxIFkY5TqskZL4cH27NuLQGDKQ/s6WY8UylgCy+6uSm4PzVy40QxiD3CTsh+rLi
-	 1cSj5Y+2Ct5Wgzzk0I5hiDPrGlA4CYVr7vM+SUNSA3jkLqmG9izK8OZuCeTKn9CfKIjWH
-	 lqvB/Kp2TfkQyWGoVMR04JbusQYI2zBjkcf1iNxYG498LceLo123EISCPaJATaDTAEt4G
-	 zV9ep7TmII1LAsuLVlHxvtGAYg9gJvEpv0LA9LTqopFzPCxizeQltaRW00c+fdnZ3Mw==
+	t=1795997674;
+	b=sMg2PhJtbS4OT3W5hOLM9z+hs6Ehjd5/aSIqDhPoRsxX/VwrzXuVZS+bD63BqApVCo+m
+	 htmm0iTO9tgS0O4T5n2HGuda5PnPRP8F0d61GQL/k8V3WguLmgYsf5wqzZN6rJHYj/SjV
+	 R6MKXEu7sAD4Hge/059z0SDdd4SHOkDsLtB82QlJgKs2KQLmwkYDH2neA0UlIhARnTvOm
+	 7ynhazUmfyyi9kC4V4VaXxc/Z67tKLDJtaI3eTxXfJlqojMtW9wUZvBt3HD9N7g0kZD8X
+	 3ct0EbGQxhgI7j99Xu06JUe/2gki8tOvU3az02+8Y5HKBmng05J/YJSYUgL7Edn4Gtw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795997669;
+	c=relaxed/relaxed; t=1795997674;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hzet6N5bVcGBDnP+SHv2h4IAsuwU00F8AgzQKdXE2nw=;
-	b=fOt3GyU1fRwreFFBRVv50tmWQlgMqI7y7rqx/mCTBRLqW+3LvcOe2XJNGAcbSJ7amsDe
-	 M2R1avZLUQt/YsOdRvklw0JT3CKsfvYLkoXox+Njwe4liTgStSbtv8VG176YfnF3jhD/f
-	 9KgZQK0Qyp+oGI+s9sXSFG6nPh0OwOCZ/gXENq9K6Nicr1Tg8GS0iimCOsS95hAy+HdsS
-	 2g1RhJbhAAkdmAUCxcyEw3HvBGQGF+r5PoaBhVmfs2DOi5TXvVBWdv28UXx3mYIE/fRFf
-	 1qAQY80OIamL91s1Es+uFl8qU6+bkl4bHwEZyybKNIILub+hFld8YDH3KONOLABT1hQ==
+	bh=2bxOpQ6ffBY+c9w4A+8+yXFCDJ3WOzm7t9gsMjLY98A=;
+	b=doJamu/T8QlTVZqd2lamhk/VRJFlChkWxxHj1U+3UaDfJBGovn1//i7eqpph8s+6dTn1
+	 vC3WJ3pisGFRDuTAgrtaKaVxSloZ96IYJw1YZrS7uXgzLxGJHtlxHlMfd6LVGieiO3Lu8
+	 is3fZc5t/7T+/Qui7r0Byk/bPFvNBbC8ZsDSriL6VIgnOgXUPyTwE3GRrjkkDyJg9D1yD
+	 /41W/nkw7xJQnBGAfTZiJXznwHVVV0hpMPBvCGufc/NysNMDhTy3L8ZRwIP4J709O6STM
+	 jtgt+WKPbHHDU3y8o/nV8He5sNBtZhpcc3HlxdmVU/n5GafJCjyA3bs5d2XcrYmQGRQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 10BF01F00926;
-	Mon, 30 Nov 2026 00:14:10 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5C47F1F00A21;
+	Mon, 30 Nov 2026 00:14:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795997669;
-	bh=hzet6N5bVcGBDnP+SHv2h4IAsuwU00F8AgzQKdXE2nw=;
+	s=k20260515; t=1795997674;
+	bh=2bxOpQ6ffBY+c9w4A+8+yXFCDJ3WOzm7t9gsMjLY98A=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Co+QYBON38DAdQqf+sngOI+DYXbtmXV7FB9Px21XJ/9mie+VnXHC+JDBON9AzkU2x
-	 GGitYHnevS16R26iYyVHgLP2Bl/42+L5eXEL0QrB51v3Om4E/nuCYbKoy4mXNbBxNE
-	 pzDv0mBRdjVygyukUeNkyQTcPR4IA9o8q9oK/1mIAttCl1osILjBPKH8CWHx0oWST/
-	 QheZU20v4j7lcOFqzh8K97DwC8eK9VIuWuHM/d75qdiGN0ixLMZkmBlG9OaJHkk5zc
-	 9Wt1TDV1zC0ZtLKIklD4nmHxjUkdHMp6q8FkKDDNy2s0aHbY6z3Vovd/mtJwPLjpn2
-	 HGd0yykG8rR4g==
+	b=kMzch0GPALs5xHMDs7U+aFn3BsnBsbkANLSIF7n1Mcx/AtRJj7wA/ZmJi3+Mm5+Q5
+	 Ddqn3ENdpOIg4trIUAvpLqf+cuTAviknia0F8Fx0bBrv947Qcsyv6fvlkgPyGpsvMI
+	 v54RN+ClfRfmWSRTon6Jt/kwxZrZ3DRY/VlYpxJuiXRZsCZP6ub9ynsy9boyQUglpm
+	 YZRKDXcf7QCaLnZfw+MplVdUZvX+7JXuLqGhR2Btv5tOIuauBThKtiWBys2TsYwpU3
+	 A2AClSxkrEkJH2+tVNnAFRlgv7H/CsjJNy7CS1DN2COF44+KG+d/L6ycGz6T2aQDSN
+	 beIO9NLBAaWiQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0CA6C4E605;
+	by lkml.kernel.org (Postfix) with ESMTP id 50C974E60D;
 	Mon, 30 Nov 2026 00:14:00 +0000 (UTC)
 From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
-Date: Mon, 30 Nov 2026 01:13:52 +0100
-Subject: [PATCH v8 5/9] arm64: dts: qcom: sdm845-oneplus: Enable haptics
+Date: Mon, 30 Nov 2026 01:13:54 +0100
+Subject: [PATCH v8 7/9] arm64: dts: qcom: sdm845-shift-axolotl: Enable
+ haptics
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-qcom-pmi8998-haptics-v8-5-a64ecd72d3bb@ixit.cz>
+Message-Id: <20261130-qcom-pmi8998-haptics-v8-7-a64ecd72d3bb@ixit.cz>
 References: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz>
 In-Reply-To: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz>
 To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
@@ -101,21 +102,21 @@ Cc: David Collins <david.collins@oss.qualcomm.com>,
  linux-kernel@vger.kernel.org, mfd@lists.linux.dev, 
  phone-devel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1983; i=david@ixit.cz;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2069; i=david@ixit.cz;
  h=from:subject:message-id;
- bh=YCm+setULJuvaMgzZWTiENuhZnJtfCIo8ZvJ4Fe3L0Y=;
- b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrDL/FLpnAbw+5ASuM2MupU7E04d8JkVNuB/EDj
- iPBiqVgPUqJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCawy/xQAKCRBgAj/E00kg
- cjrmEACTH3WalxFSeXNbLWiUA3auPlXiOuHUS7H4I+16qDcByDkMTRsrjPlyIz/nEz1EzgTf09K
- yZsWzgxxj1SqI4jqfeN1a5glGr7EHdIWgYAzFHxZ4YL3RZcAuFtDXfz87hZHC2ZE9ZN6gMbHVbI
- GG6mWnCYFqoxw7EYMdNHFF+i/R8vwKmYy9dWujZoi+kl/rblhntgvGwqTUD4KVJeK6Ae+wk1Fp3
- pPLhOafG0FEX+lIi+Q8lC2r/Rb2JUo1UZ/XqRRPr4XwiWjxnzg5XyA3EY4r+If1jwthb6g/dz89
- 8QWwQlBwsNQx+KLXS4pgJkYq4/VqK7S7vVo9Pt9JukCqVhjxhC4c4C/48EEyKSCA9dXV6bVjoO1
- FLgq6rNQjlYpiZJ4OVjDs55+ycYReeRQd4rfXHn2AGhk3qk/tM/eHjhiJCQjtp7b5plygO4twUi
- 81YAKQFCtCc8qZbzyuXU1rrUYK+F8fevK25H8ApYztd4PtWufRAZuMRUOhyYkUU7seU/JKRi1iT
- wJwGJhM1BD3ALYMEYKJYr28GW6Ap6aSDHkbDBi4xZdbT8/3yittomAyQ5dNQ+KuL0GsDoGdbcH1
- soqYJ2gbsVjO6BlN+JfTEus0Nu/dsplFqVHlAZNoUUirbXaSdxHSN9iy2ewlLsnAzJB415dxHQp
- w5J5HjEQiyPFi9A==
+ bh=6Fjr6BFnAzDZPNQiRQ1NRP0cA5nt0+sIf38ObxjBhQo=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrDL/F98Xp8Md+mJH8yu/PebV32I575kvSWbzTV
+ EjDEeUf6P2JAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCawy/xQAKCRBgAj/E00kg
+ cgRFD/97v0bW43fDf2KOUYi+r8DZK5EmD+nOIeHfEazYlvFxZWpnn8IUbjVKgpntCbPOzyrFVPi
+ SBa6eVUyRMWdSYCY71llGAFWBr15xFQynTsXve9pKimPvQXGT3ndge8jfGjIB1eflW7nLpg1YKZ
+ yunKPjYYExJS83blzDhHd6Ru5FYMisVbcTFl7iUBEaufikhZ3KhPeJNEB/9L7HWJGKjJFcpVGnA
+ rBUmVMBSkqsad7Wh+ZiYRI5pTGJ9/uKx68w6/Ljk1aoIWJaQNDyFbcwl8tdzxCesROVdZMMeurM
+ VFoKZC0scBmmWyWjczTrTIMiVpMH3So6GOHovYF6bHyKHFAsH6JvyPyDsX+FBeHfgjs9vdBfVQq
+ sLEzaamdlGOZc1w9hKhJmb7k3JQLOgfURDVCKXe3mx3p7si/B8kT3i/Cu1n/UP0WTwVcKONXXty
+ qB4kMyuqH7PeIEvo6dEsfp3Ny8iaIH0v5k6xoGWpzuMcGN4nbg4h0Y1bajX5EvrLREUxcq/nq8C
+ a6yqUsT4wpLvLSCd2ZxVLYC5O3+L68loN03BKLfXplO+uwE1NGpzNh6xDSD7e6MOrF1koXMBmP1
+ FsKjBHByGPxL8xWSo7ZBshXikQlL6gNhZ0B1lFTPtVAnrl4dU+/b/eJ+kG99PJPXdd7YoC/91Ec
+ 4N2Hx1HfBaxB5NA==
 X-Developer-Key: i=david@ixit.cz; a=openpgp;
  fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
 X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
@@ -125,68 +126,71 @@ Content-Transfer-Encoding: 7bit
 
 From: David Heidelberg <david@ixit.cz>
 
-The OnePlus 6 and 6T use an LRA resonating at 235 Hz, a 4255 us period,
-driven with up to 2088 mV as in the vendor device tree.
+The SHIFT6mq inherits the haptics configuration of the QRD, it uses an
+LRA resonating at 230 Hz, a 4345 us period (4347 us rounded down to the
+5 us step of the RATE_CFG registers), driven with up to 1392 mV (the
+vendor's 1400 mV rounded down to the 116 mV step of VMAX).
+
+The vendor driver uses the quarter wave detection with a calibration
+period of 4 cycles and the direct mode. It drives the LRA with a square
+wave, the QRD does not override the default of the vendor driver.
 
 Signed-off-by: David Heidelberg <david@ixit.cz>
 ---
- arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi b/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi
-index 1df09da3c4d71..1aa1b754de3a4 100644
---- a/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi
+diff --git a/arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts b/arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts
+index 1b0eaeafbd517..c15b01a5767d0 100644
+--- a/arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts
++++ b/arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts
 @@ -4,16 +4,17 @@
-  *
-  * Copyright (c) 2020, The Linux Foundation. All rights reserved.
+  * Copyright (c) 2022, Casey Connolly <casey.connolly@linaro.org>
+  * Copyright (c) 2022, Dylan Van Assche <me@dylanvanassche.be>
   */
  
  /dts-v1/;
  
  #include <dt-bindings/arm/qcom,ids.h>
- #include <dt-bindings/input/linux-event-codes.h>
+ #include <dt-bindings/gpio/gpio.h>
 +#include <dt-bindings/input/qcom,haptics.h>
  #include <dt-bindings/leds/common.h>
  #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
- #include <dt-bindings/sound/qcom,q6afe.h>
- #include <dt-bindings/sound/qcom,q6asm.h>
- 
  #include "sdm845.dtsi"
- #include "sdm845-wcd9340.dtsi"
  #include "pm8998.dtsi"
-@@ -660,16 +661,31 @@ led-1 {
- 		color = <LED_COLOR_ID_YELLOW>;
- 		led-sources = <2>;
- 		led-max-microamp = <500000>;
- 		flash-max-microamp = <1500000>;
- 		flash-max-timeout-us = <1280000>;
- 	};
+ #include "pmi8998.dtsi"
+ 
+ / {
+ 	model = "SHIFT SHIFT6mq";
+@@ -600,16 +601,28 @@ pinconf {
+ };
+ 
+ &pmi8998_charger {
+ 	monitored-battery = <&battery>;
+ 
+ 	status = "okay";
  };
  
 +&pmi8998_haptics {
-+	qcom,lra-period-us = <4255>;
-+	qcom,vmax-microvolt = <2088000>;
-+	qcom,lra-auto-res-mode = <QCOM_LRA_AUTO_RES_MODE_ZXD_EOP>;
-+	qcom,lra-res-cal-period = <32>;
-+	qcom,play-mode = <QCOM_HAPTICS_PLAY_MODE_BUFFER>;
-+	qcom,wave-shape = <QCOM_HAPTICS_WAVE_SHAPE_SINE>;
++	qcom,lra-period-us = <4345>;
++	qcom,vmax-microvolt = <1392000>;
++	qcom,lra-auto-res-mode = <QCOM_LRA_AUTO_RES_MODE_QWD>;
++	qcom,lra-res-cal-period = <4>;
++	qcom,play-mode = <QCOM_HAPTICS_PLAY_MODE_DIRECT>;
++	qcom,wave-shape = <QCOM_HAPTICS_WAVE_SHAPE_SQUARE>;
 +	qcom,lra-high-z = <QCOM_HAPTICS_LRA_HIGH_Z_OPT1>;
-+	qcom,brake-pattern = <0x3 0x3 0x3 0x3>;
-+	qcom,drive-period-min-variation-percent = <5>;
-+	qcom,drive-period-max-variation-percent = <5>;
 +
 +	status = "okay";
 +};
 +
- &q6afedai {
- 	dai@22 {
- 		reg = <QUATERNARY_MI2S_RX>;
- 		qcom,sd-lines = <1>;
- 	};
+ &pm8998_resin {
+ 	linux,code = <KEY_VOLUMEDOWN>;
+ 	status = "okay";
+ };
  
- 	dai@23 {
- 		reg = <QUATERNARY_MI2S_TX>;
+ &pmi8998_lpg {
+ 	status = "okay";
+ 
 
 -- 
 2.55.0
