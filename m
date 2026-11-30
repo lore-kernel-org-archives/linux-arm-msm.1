@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046385;
-	b=KoI5bm2k5IGWFYZMKfSSXHLcXzrFJ0WPG9LcgxpSjMlbQbAJRAVDA7sZlbK2ApaiVwJj
-	 z6EyoFhFpbnFi8Dh56nOQ0aAHcXmKkAACur0GhDNrUErHdYilwkrYtbWAhZPyw79p5Ksh
-	 0gT2/VmBS/38NvQM3oP+BerDCk37ohTuUJtKt4Od/cNwbPJi+nt+NldPS96vS2qC7DfkW
-	 4xLstIDBmJOw6lfW2dbUbZgamxOlSFAwVbGnn04smKLSUq9cFooCrfqI2enuyoneNSDq2
-	 zk+gEDLSbGbL5iB2mRuXohi0wavoF91z31bNPdumsqblV9yXi7bUsqjq5iqR8eW1CEQ==
+	t=1796046389;
+	b=ofVDsBC/dCVHHwtzsx6kUy6zRVkw92w/AVC9kyREi/vFWzbYqmCuyAm+4+Y64M+CnyE2
+	 fSUFfQHC/ROT90noDHvkhPra4DLjkSwJD4bAoaHj0HsMiOfcS9fSa7KAnq59S91IN0uJw
+	 izkJZhkMM24qbPV2KPScHG+PUx2LKnf9Q7VI8jZxd6CmElVLHvW/wotzeuhxmQaC999I0
+	 U9FzF8vgeeOHdkUYO0xfz4tLO+2ASntl9MrqAxO4PHQXXdkUXHL1Og8I94gzR5DbkZX+C
+	 J7wzUymWhkLITHuQDyzxZA0XMsDhNj9G5HKgeoTodRHCZCQ9OmBxjdD7qs/KOT0BbZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046385;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796046389;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=mSQQqPCc8gqtnnJd0ytd8KZiV1tS4TZ88w5oywKL4DQ=;
-	b=AYG6skYxzXVw3maTN7y0pxUY7NGTiRKdmtCmAV600cVTAKj3DR42A3SUKmSXiuhY4ksV
-	 Ouet0Sbp9iAs4jQ302qJRGnxfUVnvqkenWF0d6XzM30cucMt7E6sy/z/BhzFS4AnIOHQO
-	 5Kyf9mo1hS2208DDHAAmHDGvIzAJqyMKD21X7RnpLcu5AAvozTAebKtJFenoCjbPn/MEX
-	 l/6x0oYWSMtLO/BXj2WoE5V7nkYcjjoySoueHn0QfHiPCtGtNLxiVMYAa0EGM8milzMQ/
-	 Getq3tRj+HDEM1KHNH3sUam2MYxaXaVVhEF/d8VErsX8m7qJ5pnbfQQ7iLPctqjYyQg==
+	bh=drwleRdoQE3pkKiq8NvL3TA0ZreOLUUT7TR68lPFDhc=;
+	b=CpjKHYr/LBZkNQ8PUCcUu/h2cQP5Wq2sjL+NWFXboCERNANDdtM2ttXKY2Pg0YMO4ICp
+	 /d4LPeqZizhglIQvkDxKHTRqJjj4lFpQVx5P+tkbJvSfYBRimZxuTEMl81V2bGlDU7aKd
+	 YVAR/aqppHWgMtrCxaHuiMJiMKNd6hCJA6pHXcAvgs9Xr6oPKciXPB3Sqnu6kpigHR1DF
+	 DLbGLNd37JhnsFKsJ6XO44ftWOfHqigful2JxumVuW3RhrwbpybWVzJYLAVf4mjBWq18A
+	 CkxlaX5M8coBBIF/YLby9gDasHGvC/ybAQp1GTbGKsLiKUs2uzfAUpBvhQKBqi0/PEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yRQZT3u+;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="QyYs7/zJ";
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03171606A33E
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 13:46:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03171606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33B56606A6A4
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 13:46:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33B56606A6A4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yRQZT3u+
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so8874544f8f.0
-        for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 05:46:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QyYs7/zJ
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so110971785e9.0
+        for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 05:46:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796046383; x=1796651183; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=mSQQqPCc8gqtnnJd0ytd8KZiV1tS4TZ88w5oywKL4DQ=;
-        b=yRQZT3u+F0hth+xA4MDra1cYCc5QuHDj1t6thjjok+07/Bqas9CgMDqpIgNFD4usIH
-         9vpOrj36S2nfyKl0xqrRLF8oLr6jcTc+lNsLw63PSDF5x9PHraCAR6fOof5M+HyGpTBg
-         ZlfB44iXicNtupXSJ9hImagK9OJ7N6NaVA7QoGBFuQFVxIqlmssoi6Y266/hhiek7NrG
-         8h7P8rj9fEvOGCzYiePtEhf5U1x5AOVio6MNE434TjTXB+CKW/t+QBx0OsGz0deFDjNx
-         KvBGrEwnBfnEWO3VzYLXUzUUzDazGkiOF7q2xtMfVDu+ZyJ4ZC9YFIhIgRg5x6WdL0NN
-         uhtQ==
+        d=gmail.com; s=20260707; t=1796046387; x=1796651187; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=drwleRdoQE3pkKiq8NvL3TA0ZreOLUUT7TR68lPFDhc=;
+        b=QyYs7/zJHMyLQMp+LKAWIUiqwqm7YpQ3szrCbqcWdUeM3yMhQtrUQdGTIq1ys/QXlv
+         xD5Wf41LHexgOtzDS0ty870ih8FRUFMGqmElqdXgRzhUq0TzCqo37UWPtLsnSTINibFz
+         q4jbTEKqHXM6tPKN3Pm+M4Kg/yUTPwYnhdi6o1QzxL42SYMrJDAddYoyPJWbfgW2+yDX
+         G4yREFcd0UruEPBX3T5gdDKijDbigNEYjW0LUDUfzaScJ6ZBEbREQfJ8GYEi/3MpICvb
+         eJNlkgpdKrMEgcGHBMyhvxGnx0pFc6uv+F9jX55S3zraCX+lnU9pdvRPOkDpo9CETKsz
+         DHJA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796046383; x=1796651183;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=mSQQqPCc8gqtnnJd0ytd8KZiV1tS4TZ88w5oywKL4DQ=;
-        b=2smXDKELkFzeYHjMXcKcx8bN+n+3uXgl7bx5uQ3YIdBydLJn8aBLpT1+AgiFAUH1zz
-         7HW+u7NybOsaD0II3Np9O5I+Jd5kRxHupzRKytAacItFFSy8hs8M8k8iuoSV8I3VpfK0
-         O6m0BYHTM5x1j+5N+1MS9QfZuvYEux0LmClUrcNFJZPiHPJqb1tAlkPN8tyqHefYU2ru
-         k+EIXdzyasYFBiwD+mYXaHE3Z15S5zard2re3zqJhxoTyxdm7fthd/Q83jwfRWpC1Eva
-         x17QrAPkToxHP33zYBdmWAIsOyk+ZyHi3sPxl93m9z7CPxHAgEeypBIGqidDtEpiRJmV
-         /+zg==
-X-Gm-Message-State: APuU4Z9YfgGTMQyvODnPbybtH9phK65chdGBM0PTvwb9N/2DIxh5x4lH
-	W/D/8F0b4riBHB+Yb1IUux7s6r0n2t2kI6VIgkfzxP2snVGpSQ8j7ULd
-X-Gm-Gg: AZFdTZd5cVljt2X3P4TMCrLPGyJYxP+baSf2UHNa1sEqOmAjWXDSu0cqTUdFpzAFbvL
-	AoKerEXakJhwRO+WgS6oYtM9cW0MsKnzuW/roR0w7W8EfNJfVtzXlM2MkJQFTa3i+vq264UtQwl
-	aPkpnmVTudbLEqdSpcktrjyQ9NOdTM7XZDzSQO4eKNIHQzmP2uYAvRVmMxjvCIRrSTH29Zqh99R
-	gzTcPXT38bsR+w9ZbebN+dLEHs6CFP/22EBbA0XeEn9u4AfKqDSIzWK3ftbRZAm8703rxf4p2YC
-	+hz1SeNycqYiPeE1muRf0z1DwElYx0XuS8zJwqreHslz34CVaaowlDMiVMLpj1kDQ3ogHZKrizR
-	hwR8MVvYmhT+cRSaMZpV4TR3n2xMwOgs9H/R914TJOhmHjRv0lhKZJlbSMCn5kmBG4oQwaVAE+j
-	HNuvaSpl1WeqdrEz253z9HrahLter3/59uUvTc5vfM9kSq90KU3tFWUB9R+ExjudWp33JvQMOr6
-	KDp+dntOjSy09FXYQX6z0Uh/hp2UEftOFZhXK5C2mmBxYqDFFV0AJx3tIydTBzOaD/xv6ZfHgJi
-	LzJLRwlo0/7NPee6UL6NjrlbhJ/Xgtc+u2aG6g==
-X-Received: by 2002:adf:e006:0:10b0:4a6:8012:19a with SMTP id ffacd0b85a97d-4abb18cb896mr45282500f8f.22.1796046383120;
-        Mon, 30 Nov 2026 05:46:23 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796046387; x=1796651187;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=drwleRdoQE3pkKiq8NvL3TA0ZreOLUUT7TR68lPFDhc=;
+        b=nplxzxjUcoCicJoIQjLTBXMirXTFnsYUlM6zEpod6iGIu3mrSGLy59GAA3bHWUMZgF
+         CSuMYnX3aBmTk22ftjzT9PJgM0UVzFBwkeuD6B982QIELyJqPcpXBjR7WIE8b4ep1cuY
+         n/tb9tLVA0agx8SNeTLWi903aZsrVQezpSnP/uBOd1MA7U34HcvP4A4CzN76dnNukRkC
+         cBAPt906Tz18o2OiRMhUCrrBbQzrJF0cFZRqfUZi5A/+aYMZlM20w0Zo3Hpx9NRKDBW8
+         0kZdPhRthHn2pe86pam5zS4Y2YZmirqONqVBDLcjK5tBOIFq3dujC+QQRVC9OQsjUZTo
+         /g8A==
+X-Gm-Message-State: APuU4Z/8hw23AYDIN814F+/OJrgjd3UzsPqvybUki5OUpk1IWavg+FkD
+	AnrczjhVswcebhpKIAR8UY1k2GUviIUXADt250LQKTwuok2kv+ZXcXu2
+X-Gm-Gg: AZFdTZeCvs8yBRMPX9Eb//5iQiHu6ZVVNHvM0/hPsoN01V8pg9h69EDp/4UxV5bMOxy
+	oYWelGHFE1M85sSA++fiLa2dRtgNmuKiCrsVOZKiTho+3FCBO/i+K5BPG7eAWdoA3s491971KnD
+	f5ANQlHRKk3b5825bFwkwIVhPuqz9cKWl0BcnWk1wFODpmk5fxsu4kcYNXvVc0k8rvxL7RkoChJ
+	10D+cEfpHroCTwKGBhyiNd0MmcrKrBTl90YA8WO+mzPjR7z5sPVzFXJg7QrlgEKVpq80mGj0FIE
+	6/cUYZiKWDjAsclbYGUWToyOCZzKwyMYYRRER5DatcjriRp4mAkCop7VlNOwETjx6MI434v45On
+	KAsNLvcUET1zS/tTnprkwm/ww3ZCPxEY1C6YaEvP2QlWkPrZPM20wXTraFl5phZS6i5V1YHkSzy
+	HnbqbQMNxoG5ABzqKvKzCMwCGPr+EOBRa8T3reYhY5z1Y/U2Z3wn2v++GN0j55IRQPJmSgJEvy/
+	XTOx6UaTsfNRN2v/icTZeLnA7BQGvi4bsRSuhOfySby6gH0nj6WZifQAn6DIKF04e0lp0RPYLku
+	UimyhF62bc+juBufS7RLb4N/4JCN3cMFDeCJxA==
+X-Received: by 2002:a05:600c:46cc:b0:4bb:6f41:399f with SMTP id 5b1f17b1804b1-4bb888236a3mr695890895e9.24.1796046387490;
+        Mon, 30 Nov 2026 05:46:27 -0800 (PST)
 Received: from [10.32.31.199] ([212.58.121.92])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab9cf005f2sm54102610f8f.45.2026.11.30.05.46.18
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab9cf005f2sm54102610f8f.45.2026.11.30.05.46.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 05:46:22 -0800 (PST)
+        Mon, 30 Nov 2026 05:46:27 -0800 (PST)
 From: Stanislav Aleksandrov <lightofmysoul@gmail.com>
-Subject: [PATCH v4 00/12] Add initial support for Qualcomm Halliday and
- Samsung Galaxy XR
-Date: Mon, 30 Nov 2026 13:46:14 +0000
-Message-Id: <20261130-halliday-dts-v4-0-8bd36ef89b74@gmail.com>
+Date: Mon, 30 Nov 2026 13:46:15 +0000
+Subject: [PATCH v4 01/12] dt-bindings: interrupt-controller: qcom,pdc:
+ Document Halliday PDC
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -94,14 +94,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIACd+DWsC/4WR2W7DIBBFfyXyc4lgABusqsp/VH1gGRJaL41xr
- EZR/r04sZQ0rdQXpGHm3DvLqUg4RExFvToVA04xxb7LgXhaFW5nui2S6HNcAIWSMarIzjRN9OZ
- I/JgIlui5ASudp0VGPgcM8esi9/p2jdPBvqMbZ42lYsD9IfuM17KbTb36bTI2bUsCSMorkTNI6
- 0kU9739Bbnmg/ASmKZBBOl9PcG/THSOlNJIIcCiknphWkzJLNDzlQJO9q5vSepd7EKfU3kVxMb
- Ox26byASEEiGpcMyhKrXZ9Cmt9wfTZKhd5+dlFrYmIZl/4livMGgAWwEzErXmQgXHglSUBY9WQ
- IXIBKIOxbzTXUxjPxwvF5vYZYXLOPrncSaWOwGlGRPGKqarzbY1sZlbuAjlCW8wKx/geQxwGgR
- XrnSifIT5HQzyAeYZlk5xxhy1FbX38Pl8/gYRdMvOdgIAAA==
-X-Change-ID: 20261108-halliday-dts-e6ed3a2b5cd0
+Message-Id: <20261130-halliday-dts-v4-1-8bd36ef89b74@gmail.com>
+References: <20261130-halliday-dts-v4-0-8bd36ef89b74@gmail.com>
+In-Reply-To: <20261130-halliday-dts-v4-0-8bd36ef89b74@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
  Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -129,142 +124,37 @@ Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
  linux-phy@lists.infradead.org, linux-scsi@vger.kernel.org, 
  linux-crypto@vger.kernel.org, linux-pm@vger.kernel.org, 
  Stanislav Aleksandrov <lightofmysoul@gmail.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796046378; l=6648;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796046378; l=910;
  i=lightofmysoul@gmail.com; s=20261108; h=from:subject:message-id;
- bh=6NPy1CPXT65F8bos+UBCqkTdwrhl7VvKyf23mv0Etjs=;
- b=SmPCkux+jGm1s9+T6Hmio3r9ur4XlhK1Ws2Asam9oIO2d7PWI3h1afz277nEVVVaUI5ixZVMZ
- Mva9391VIwODKd66ICZvtDwVvIxw4APlehJ6H/B+62FEM9/c2UvpiY7
+ bh=TIEe9N/cyAzKgpuoZBtDZhrBfZnBIMsVZBId/jMf7sU=;
+ b=rEZ5A5Jk5Y9C0QCucITkftTgHHuBiyDror+kWFc+JuROQgIjqiU2Tg8C1IW9iSHBqIcPc5aWs
+ qJBrw/KbYMgAMRWpV7z1bXEpS+hLB9XOboXJ2MSae4WOU45Mb7gbYiG
 X-Developer-Key: i=lightofmysoul@gmail.com; a=ed25519;
  pk=jeRUlfmkhE53CJPoeIIXgu7rTE0ybDRH0HQrEwbydzg=
 
-This series introduces initial Devicetree support for the Qualcomm Halliday
-(SXR2250P / Snapdragon XR2+ Gen 2) and the Samsung Galaxy XR headset
-(board compatibles "samsung,xrvst2-rev22" and "samsung,xrvst2-rev25").
+Document the Power Domain Controller on the Qualcomm Halliday SoC.
 
-With this DT and the driver series, the headset boots to an initramfs
-with a shell over USB NCM.
-
-UFS, cpufreq and the thermal zones work too. PCIe with Wi-Fi and more
-will follow.
-
-Dependencies:
-- The dts patches need v2 of the clock series:
-  https://lore.kernel.org/r/20261116-halliday-clk-v2-0-28208928da36@gmail.com
-- The dts patches also need the TLMM and interconnect series, which are
-  applied to pinctrl-qcom/for-next and icc-next.
-- The SoC ID patch needs "soc: qcom: socinfo: Drop DT bindings with IDs":
-  https://lore.kernel.org/r/20261123-qcom-socinfo-id-dt-bindings-v2-0-4504c1ce869a@oss.qualcomm.com
-- The cpufreq series and the TCSR, rpmpd and UFS bindings are applied
-  to the cpufreq, MFD, PM domain and SCSI trees.
-
-This work was made together with Claude, ChatGPT and Gemini.
-Reviewed and tested on my Galaxy XR.
-
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Stanislav Aleksandrov <lightofmysoul@gmail.com>
 ---
-Changes in v4:
-- Split the board DTS into halliday-samsung-xrvst2.dtsi and one .dts
-  per revision, rev22 and rev25, and add their compatibles to the
-  binding, as discussed with Konrad:
-  https://lore.kernel.org/r/34fd1f24-0bc8-4b72-9544-ec4d74312232@oss.qualcomm.com
-  Drop Krzysztof's Acked-by from the binding and Konrad's Reviewed-by
-  from the board DTS, because both patches changed.
-- Drop the rpmpd and UFS bindings, they are applied (Ulf, Martin)
-- Add the Reviewed-by tags (Krzysztof, Konrad)
-- Link to v3: https://patch.msgid.link/20261125-halliday-dts-v3-0-5c8311c0b70b@gmail.com
+ Documentation/devicetree/bindings/interrupt-controller/qcom,pdc.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-Changes in v3:
-- Drop the TCSR binding, it is applied (Lee)
-- Replace the qcom,ids.h and socinfo patches with one that adds the ID
-  to include/linux/soc/qcom/socinfo.h, on top of "soc: qcom: socinfo:
-  Drop DT bindings with IDs" (Krzysztof). Remove Konrad's Reviewed-by,
-  because it was for a different patch.
-- Rebase onto qcom/for-next, where that series applies
-- The cpufreq series is applied and is no longer listed as a prerequisite
-- Add the Reviewed-by and Acked-by tags (Krzysztof)
-- Link to v2: https://patch.msgid.link/20261116-halliday-dts-v2-0-2c92438c6c46@gmail.com
+diff --git a/Documentation/devicetree/bindings/interrupt-controller/qcom,pdc.yaml b/Documentation/devicetree/bindings/interrupt-controller/qcom,pdc.yaml
+index 8401d3b48e0f..cf20041e86c8 100644
+--- a/Documentation/devicetree/bindings/interrupt-controller/qcom,pdc.yaml
++++ b/Documentation/devicetree/bindings/interrupt-controller/qcom,pdc.yaml
+@@ -28,6 +28,7 @@ properties:
+       - enum:
+           - qcom,eliza-pdc
+           - qcom,glymur-pdc
++          - qcom,halliday-pdc
+           - qcom,hawi-pdc
+           - qcom,kaanapali-pdc
+           - qcom,kuno-pdc
 
-Changes in v2:
-- Order the patches by subsystem, with the SoC ones last (Krzysztof)
-- Squash the "halliday" codename patch into the board binding
-  (Krzysztof)
-- Add the SoC ID patches, which were a separate series in v1
-  (Krzysztof):
-  https://patch.msgid.link/20261108-sxr2250p-socinfo-v1-0-06244862f5c6@gmail.com
-- Move the OSM L3 binding to the interconnect series (Krzysztof) and
-  the cpufreq-hw binding to the cpufreq series, so that each subsystem
-  gets its patches in one series
-- dtsi: Keep the Linaro copyright of sm8550.dtsi, which the layout
-  comes from (Krzysztof)
-- dtsi: Drop the empty chosen node (Krzysztof)
-- dtsi: Sort the thermal trips by temperature (Krzysztof)
-- dtsi: Put idle-states before domain-idle-states and
-  arm,psci-suspend-param before the latencies, like glymur.dtsi
-  (Konrad)
-- dtsi: Use 0x0 for zeroes in reg, ranges, dma-ranges and
-  redistributor-stride (Konrad)
-- dtsi: Break the reg-names, interrupt-names, clocks and clock-names
-  lists into one entry per line (Konrad)
-- Cc Ulf Hansson for the rpmpd binding
-- Link to v1: https://patch.msgid.link/20261109-halliday-dts-v1-0-289114ab8197@gmail.com
-
----
-Stanislav Aleksandrov (12):
-      dt-bindings: interrupt-controller: qcom,pdc: Document Halliday PDC
-      dt-bindings: arm-smmu: Add Halliday SMMU
-      dt-bindings: usb: qcom,snps-dwc3: Add Halliday
-      dt-bindings: phy: qcom,usb-snps-femto-v2: Add Halliday HS PHY
-      dt-bindings: phy: qcom,sc8280xp-qmp-ufs-phy: Add Halliday
-      dt-bindings: crypto: qcom,inline-crypto-engine: Add Halliday
-      dt-bindings: thermal: qcom-tsens: Document the Halliday Temperature Sensor
-      dt-bindings: firmware: qcom,scm: Document Halliday SCM
-      dt-bindings: arm: qcom: Add Samsung Galaxy XR
-      soc: qcom: socinfo: Add SXR2250P SoC ID
-      arm64: dts: qcom: Add initial Halliday dtsi
-      arm64: dts: qcom: Add Samsung Galaxy XR
-
- .../devicetree/bindings/arm/qcom-soc.yaml          |    4 +-
- Documentation/devicetree/bindings/arm/qcom.yaml    |    7 +
- .../bindings/crypto/qcom,inline-crypto-engine.yaml |    1 +
- .../devicetree/bindings/firmware/qcom,scm.yaml     |    2 +
- .../bindings/interrupt-controller/qcom,pdc.yaml    |    1 +
- .../devicetree/bindings/iommu/arm,smmu.yaml        |    2 +
- .../bindings/phy/qcom,sc8280xp-qmp-ufs-phy.yaml    |    4 +
- .../bindings/phy/qcom,usb-snps-femto-v2.yaml       |    1 +
- .../devicetree/bindings/thermal/qcom-tsens.yaml    |    1 +
- .../devicetree/bindings/usb/qcom,snps-dwc3.yaml    |    3 +
- arch/arm64/boot/dts/qcom/Makefile                  |    2 +
- .../dts/qcom/halliday-samsung-xrvst2-rev22.dts     |   12 +
- .../dts/qcom/halliday-samsung-xrvst2-rev25.dts     |   12 +
- .../boot/dts/qcom/halliday-samsung-xrvst2.dtsi     |  215 +++
- arch/arm64/boot/dts/qcom/halliday.dtsi             | 1871 ++++++++++++++++++++
- drivers/soc/qcom/socinfo.c                         |    1 +
- include/linux/soc/qcom/socinfo.h                   |    1 +
- 17 files changed, 2138 insertions(+), 2 deletions(-)
----
-base-commit: ef922b721a5e99348fc1f5801fdeb427ee14ee9f
-change-id: 20261108-halliday-dts-e6ed3a2b5cd0
-prerequisite-change-id: 20261108-halliday-tlmm-f250374110e0:v4
-prerequisite-patch-id: 93f99b14fb93baf1aa68e010d29d463cfb616b9e
-prerequisite-patch-id: f94f62e85a4afa1d5caf06ca16e2ea2abe1e99ed
-prerequisite-change-id: 20261108-halliday-clk-362190f4f5dd:v2
-prerequisite-patch-id: 765d40b7543dba6580852939a5c3d177f12d0a1e
-prerequisite-patch-id: f12c958fceb125bcefd8dc9de139f30a371f85a4
-prerequisite-patch-id: a6559b14fa1badec8e7752940362d68306523557
-prerequisite-patch-id: ef47e531053032f65d3d600e2213c8a78e50f20b
-prerequisite-patch-id: c4b2cbea76a00aeb699d706e09a899aa18e510d9
-prerequisite-change-id: 20261108-halliday-icc-65a5442be859:v2
-prerequisite-patch-id: 94cd5dee75e96876c6a42852cf6d1b52df1c7ace
-prerequisite-patch-id: 9ad58176d603ffd84e7f1239c3b646cede4c8a3f
-prerequisite-patch-id: a5df517be2541ab439d324dfe23ceb4c71a0e655
-prerequisite-message-id: <20261123-qcom-socinfo-id-dt-bindings-v2-0-4504c1ce869a@oss.qualcomm.com>
-prerequisite-patch-id: cba901b3668891005366e6c699866823187d2e6b
-prerequisite-patch-id: 165b8370594197636821e98c434c0db01db0f953
-
-Best regards,
---  
-Stanislav Aleksandrov <lightofmysoul@gmail.com>
+-- 
+2.55.0
 
