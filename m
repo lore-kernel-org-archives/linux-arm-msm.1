@@ -1,87 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046438;
-	b=c4KN1SndDKS3L5Ng1jrgDlRE9wbpWfG61+Wlp2nuSBX+wIQlLp/fA0qiPLFr5pgzWFFV
-	 zZOJ8pLSZk8VhKJx1AM7PQEIpi/7vskn8cRbX0bXnEF3XKKAJYTDqq8PrS+ylsc7sx6e0
-	 LgHzJFyeV+/5V97wR8rD7uOD0W9vY5JlkX5gNWak9RSnt4qwn/vEPNoAu4/3NyVMGLEG3
-	 ealm1wclINLFbO7qtW9Dec1nBnoqCbMuWBSO5C2n+x+OlLSjUu1umM154pcE59FDTA3p8
-	 PLYlIxkSqVA0qCNWtIZcIFBLg6R3pOUk5Cr61VhIGhgFlPN4bTUKV6dmE2EqDQVa6zA==
+	t=1796046448;
+	b=Rl1Mt2JW0ip9U7HVZBSS/6ErKcgWOY3iWrQw4ebKmBCPwv69d16xASuW2PLThuICt5gO
+	 XnuSnA6KKLkWVpSD8uTNAiLoiA4yKYaw25inWBkYm5ZJxh5bfgUegZsMD1+mlVm63xkye
+	 QAObmEOu/Gg9bQmH/GsyTQfWVkPwxp16x0s7Zl3Ly8dMqbI2zyh8lM/DPJCQD80fpQ6ht
+	 j7IbYhhehaWE4nNx5y4Cmd9DP6MidR5V9RrfGuQu/hEkrUZXD8P86XF7xS1EimYBovgJL
+	 ZIEXGZ9ObzKk6SnR/OzDH1Y0tLNpoio4WCYd6eRVJa0G9mxabN+4sh4ehAVW9XeyBWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046438;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=gKpPBMnyQAoEf1eZfWK9lMkhJsuBImrts0qFYM9hP3E=;
-	b=LkCxI98fvfOnxiRDzkwkQjpbNhHt12FDKuxojtxrrBMz/0u+EbKJBPIVHRPuwXQZzd6r
-	 GzlBrVQtnF4QpFcPkL7PCJ2gf15oqJp+m8Ir4DBsSbcnVW89iHnIP1d8VdiFpeosgmZYr
-	 oUqU2tswUMcFArimheriaoIwGDP7iYbA2TyY8gApfQ7uVGKEaUUj1HhW0K6hCmZTUUxFV
-	 T6hcaqsPyb00PjwsDvw5TN2JNAx1b3N69apcsn9QCVzQjZSx/gxGvxrEobryLyEcV+yWy
-	 sRxdwpOuTYgKCnj0wpLiGxdpw0YFdPgRHRZ/AnKmBtWcpoKjSOwGmLWfB1mgDtWDxhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796046448;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=csyd4/gbe6Uz4ZbsvB9Jc6DWRPxyLmBSJ6W8+ci8nOw=;
+	b=Wi+Ur55pCySJgGjT7R7G2EiqiqjCj5bcM8JhLx65vBW3dt8ymY+c7atXeO2CakcEZF+K
+	 mda0o/+X6fyZN1mt1APAwzfuZkLx1tfHL0fNL1ss9NwH8m1reFnr2JHKXJ/eIyfLfsGaV
+	 Z6EKka8QAMO5+gIDvwEfuRx5ZCAQ1FhT0H/g6xeLT+lcVL+tzQ4j7O3vRNrdrO5475Ctp
+	 h/zzGiAOCxJPz3vaIKarWvNNDB3Xul6HqfkwU0gjQDt32K4TOdEul95zPrQDV9x1suVRn
+	 5sI7ONVd3ymnQJRxCD+d4H4EgOW9dQPEgByOSMbEW6wafis/fhQLHhhaphBJzZb1mSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mw1T4zlE;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cM+mD9eS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8DDE60A260D
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 13:47:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8DDE60A260D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6019606A325;
+	Mon, 30 Nov 2026 13:47:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mw1T4zlE
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4a42b34e930so9300040f8f.2
-        for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 05:47:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796046436; x=1796651236; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gKpPBMnyQAoEf1eZfWK9lMkhJsuBImrts0qFYM9hP3E=;
-        b=Mw1T4zlEtlAwDQHxAQXvREJk3ILFaVSUDTjfjBLc3qFmYYY4k8KPh42dREDBzCW21b
-         d74jxwbS+fJhj+4WGTGdmpByybPOQJEaD+rvJ0UaHAk+Gw++TsECpTrpxxgxk2CGDFNi
-         RwRnz6azLDLzKcCgo+iJxAwJv4lc5zDE7s16gW60WiwHn0UqffK8Y4eOGxLfOVq2vJKG
-         t4vwT/mkI6dQwQWBRLZkNzvPrVhvXUIy0TJ8fWqvRtDGuMvrG4jNKTJVBcKfRTYFRY2S
-         zj87l++7r3ZR1xEir/siuABgvRZe5ekkmmNNr48mhyRfRRw8XBQfWPikgPw15fKHGSNp
-         7dLQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796046436; x=1796651236;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gKpPBMnyQAoEf1eZfWK9lMkhJsuBImrts0qFYM9hP3E=;
-        b=Mqdvijc+bDLC6x+ez2iweVhCN0a+Kk1JLWH1oWzYTen1DP5vHvg03/DMI9yLVjfDh1
-         //GxJ69S34RDkwaZ5vVlFBsma8VU6c7dSA2vD4KDRdKpIwR7qQCavT779p7Kcb9FiFVU
-         DGD6AnV7KvOiiL7uxVasZDBD3A/2tv5H+uS0E2S849hizKekf+J+zRJvqDKdFD9UWjlu
-         0Osdr42e4qHGNlHpOX6SrIiJcKhznGIon9uzY5phbG3FFtMLuPedeaV/DI3ApaZHnbfB
-         bJtBwPykHyuYHYV38382MKpw5hgt1jxn+ENRQ/s+TVPbDMz6UHA8YbO/9KgE5SkfMvZu
-         RK0A==
-X-Gm-Message-State: APuU4Z/sNydZgA8wBqphSW0ifpsCAZnXwUiDpNN77j27ZsiS/7yViyZE
-	pHYNZM6CiYY/4b3yzz/ZOghLX2xBxSlDotVtzfOMApSjl2ZFRHY8Z+gX
-X-Gm-Gg: AZFdTZcY0Sl+7UtbKQkUizu5+liQgGllguwaNdF56zXNfUSo2I4paN+0j2Fyw642g68
-	o7f+p38OETR37I3bGC8H41VKV6YJIPcfxwu6e1cchCBGJIu9UAWYh4HCkNqY3XFGR0K3sVm+OC6
-	TxwnL3D9CnmmuPYlSv9KuMPWdVDVuZayQuAaVYtoU7WwKbi4FpfnJAsTd9znifGSM8RkDklr+CE
-	jwFaZ4aL1SpEl1plGh7e80xoAdPT9DowUml4ODVuoqHKCl3jN2wEmn5S1ze5BMMK0DcAConBzTJ
-	07ciHDEWxmlnXFcb8n9js3rDajvK9qntVRZieNOB8sSPGKibMBzJIDOM6OjGnj+HVH65DFAYS/R
-	SSQwcEmGSAWxAX4E8i6Y71vCTdmFr/NwsxDK8ChyPy0jZ3dSrl+e7knHB2hOMHOy/1+8h2A7ib+
-	uCWTfiD7XjHt6R6ClxGKoLyvpHdVwXYzYSDa9o1mrmW4NYYZ1/oseBqr/hQP6jCUJ5V5LmktLK3
-	/wuQSrOLS6dSz+dbuAUediBC3LIDYna+k+4cQfHRfglAN1XvnBSD5QbU9LwSFETGGI5zw0o4wGE
-	s2+KvIUvFD7VT8IICvjf1VU/hVb4zHI6WaC8OQ==
-X-Received: by 2002:a05:6000:200f:b0:4c3:5e14:c4 with SMTP id ffacd0b85a97d-4c35e14011amr11360296f8f.11.1796046435498;
-        Mon, 30 Nov 2026 05:47:15 -0800 (PST)
-Received: from [10.32.31.199] ([212.58.121.92])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab9cf005f2sm54102610f8f.45.2026.11.30.05.47.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 05:47:14 -0800 (PST)
-From: Stanislav Aleksandrov <lightofmysoul@gmail.com>
-Date: Mon, 30 Nov 2026 13:46:26 +0000
-Subject: [PATCH v4 12/12] arm64: dts: qcom: Add Samsung Galaxy XR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cM+mD9eS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C8621F02EFF;
+	Mon, 30 Nov 2026 13:47:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796046448;
+	bh=csyd4/gbe6Uz4ZbsvB9Jc6DWRPxyLmBSJ6W8+ci8nOw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=cM+mD9eSsTNkLwCRpWHFPNMj8+ueWfgRCCnVY0ZV7UJ2B43YaNmNwhDMSh0Ww6uhS
+	 qtszONKYteHFHbJi/vCh0cQOHOME1kmeignYEPdYaPvyUSxk4yVfKGfSBHO99QMH2f
+	 D45rP3XupAVEGqNXRXiSzn+PDnInCm7QZ8VncUuyHJCl0CHJUSsOaFn/b7DhJ2PkeN
+	 GyJWNBaPrDFpTsuneHTpFVjrv1DSWg0e6ZJ/UbuFn3czMA5jt73CDEv1P0BPWiA1IG
+	 Fmfv1s5fopnzu8aPji051++J5tiq/L/YcyXFw/9iNJaDcqnNwo6RQEPYROBAoRG2lG
+	 SJg2JjC1eT+nA==
+Message-ID: <a9ced4ae-1693-48db-b00b-b4569048ea7a@kernel.org>
+Date: Mon, 30 Nov 2026 14:47:25 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -91,341 +51,148 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] platform/arm64: lenovo-yoga-slim7x-gen11-ec: add the mic
+ mute LED
+To: Oleg Keri <okerixx@gmail.com>, ilpo.jarvinen@linux.intel.com
+Cc: bryan.odonoghue@linaro.org, platform-driver-x86@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org
+References: <20261130133327.3015-1-okerixx@gmail.com>
+From: Hans de Goede <hansg@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <20261130133327.3015-1-okerixx@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-halliday-dts-v4-12-8bd36ef89b74@gmail.com>
-References: <20261130-halliday-dts-v4-0-8bd36ef89b74@gmail.com>
-In-Reply-To: <20261130-halliday-dts-v4-0-8bd36ef89b74@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Robert Marko <robimarko@gmail.com>, 
- Guru Das Srinagesh <linux@gurudas.dev>, Thomas Gleixner <tglx@kernel.org>, 
- Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>, 
- Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Wesley Cheng <wesley.cheng@oss.qualcomm.com>, Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, 
- Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
- Herbert Xu <herbert@gondor.apana.org.au>, 
- "David S. Miller" <davem@davemloft.net>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Viresh Kumar <viresh.kumar@linaro.org>, Amit Kucheria <amitk@kernel.org>, 
- Thara Gopinath <thara.gopinath@gmail.com>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Georgi Djakov <djakov@kernel.org>, 
- Sibi Sankar <sibi.sankar@oss.qualcomm.com>, Ulf Hansson <ulfh@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- iommu@lists.linux.dev, linux-usb@vger.kernel.org, 
- linux-phy@lists.infradead.org, linux-scsi@vger.kernel.org, 
- linux-crypto@vger.kernel.org, linux-pm@vger.kernel.org, 
- Stanislav Aleksandrov <lightofmysoul@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796046378; l=8003;
- i=lightofmysoul@gmail.com; s=20261108; h=from:subject:message-id;
- bh=0/jzbw28x2fK+F6XkamH+H90ALLhw70vTUFXLk2HSv8=;
- b=uUK72NP6kdzNDcWs8E47i6VsI36v1pOngPh5gzLNU6UW1leL3ljoIKRZpKfzBr9vsxr4nYMXP
- UbGXceDkB0qAH5MWfsTh0mhF/msn+xFczT8AoCoFcR/hYodyFrrP5vm
-X-Developer-Key: i=lightofmysoul@gmail.com; a=ed25519;
- pk=jeRUlfmkhE53CJPoeIIXgu7rTE0ybDRH0HQrEwbydzg=
 
-Add the device tree for the Samsung Galaxy XR headset, which is based on
-the Qualcomm Halliday SoC (SXR2250P).
+Hi,
 
-Supported so far: the PMICs and their regulators, the power and volume
-down keys, USB in high-speed peripheral mode and UFS storage.
+On 30-Nov-26 14:33, Oleg Keri wrote:
+> The mic mute key of the Yoga Slim 7x Gen 11 has an indicator LED which
+> the EC does not drive on its own. The key press is only reported as an
+> event and the LED stays dark.
+> 
+> The vendor ACPI tables implement the SetFeature method of the Lenovo
+> hotkey utility WMI interface (CE6C0974-0407-4F50-88BA-4FC3B6559AD8) for
+> this LED by setting or clearing bit 6 of the KBLT byte in the EC RAM,
+> the same byte that holds the keyboard backlight level in bits 1:0.
+> 
+> Expose that bit as the platform::micmute LED with the audio-micmute
+> default trigger, and select SND_CTL_LED so that the trigger is available,
+> as the ThinkPad T14s EC driver does. The LED is turned off across system
+> suspend by the LED core and restored on resume.
+> 
+> Signed-off-by: Oleg Keri <okerixx@gmail.com>
 
-The vendor firmware has separate device trees for rev22 and rev25.
-They differ in hardware that is not described here yet: the display
-panels, their supplies and the DMIC drive strength. So the two .dts
-files only set the compatible for now, and the rest is in
-halliday-samsung-xrvst2.dtsi.
+Thanks, patch looks good to me:
 
-Tested on a headset with board id 24, which gets rev22. The rev25 one
-is not tested on hardware.
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
 
-Signed-off-by: Stanislav Aleksandrov <lightofmysoul@gmail.com>
----
- arch/arm64/boot/dts/qcom/Makefile                  |   2 +
- .../dts/qcom/halliday-samsung-xrvst2-rev22.dts     |  12 ++
- .../dts/qcom/halliday-samsung-xrvst2-rev25.dts     |  12 ++
- .../boot/dts/qcom/halliday-samsung-xrvst2.dtsi     | 215 +++++++++++++++++++++
- 4 files changed, 241 insertions(+)
+Regards,
 
-diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-index 19310879349d..3db0b12bb432 100644
---- a/arch/arm64/boot/dts/qcom/Makefile
-+++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -26,6 +26,8 @@ dtb-$(CONFIG_ARCH_QCOM)	+= glymur-hp-elitebook-x-g2q.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= glymur-lenovo-yoga-slim7x.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= glymur-qcb.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= glymur-sip-crd.dtb
-+dtb-$(CONFIG_ARCH_QCOM)	+= halliday-samsung-xrvst2-rev22.dtb
-+dtb-$(CONFIG_ARCH_QCOM)	+= halliday-samsung-xrvst2-rev25.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= hamoa-advantech-som-db5830.dtb
- 
- hamoa-advantech-som-db5830-el2-dtbs	:= hamoa-advantech-som-db5830.dtb x1-el2.dtbo
-diff --git a/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev22.dts b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev22.dts
-new file mode 100644
-index 000000000000..5f9b5e29ce84
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev22.dts
-@@ -0,0 +1,12 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) 2026, Stanislav Aleksandrov <lightofmysoul@gmail.com>
-+ */
-+
-+/dts-v1/;
-+
-+#include "halliday-samsung-xrvst2.dtsi"
-+
-+/ {
-+	compatible = "samsung,xrvst2-rev22", "samsung,xrvst2", "qcom,halliday";
-+};
-diff --git a/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev25.dts b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev25.dts
-new file mode 100644
-index 000000000000..1996dce79c69
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev25.dts
-@@ -0,0 +1,12 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) 2026, Stanislav Aleksandrov <lightofmysoul@gmail.com>
-+ */
-+
-+/dts-v1/;
-+
-+#include "halliday-samsung-xrvst2.dtsi"
-+
-+/ {
-+	compatible = "samsung,xrvst2-rev25", "samsung,xrvst2", "qcom,halliday";
-+};
-diff --git a/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2.dtsi b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2.dtsi
-new file mode 100644
-index 000000000000..60a2049e0157
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2.dtsi
-@@ -0,0 +1,215 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) 2026, Stanislav Aleksandrov <lightofmysoul@gmail.com>
-+ */
-+
-+#define PMK8550VE_SID 5
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/input/input.h>
-+#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
-+
-+#include "halliday.dtsi"
-+#include "pm7550.dtsi"
-+#include "pm8550ve.dtsi"
-+#include "pm8550vs.dtsi"
-+#include "pmk8550.dtsi"
-+
-+/delete-node/ &adsp_mem;
-+/delete-node/ &cdsp_mem;
-+/delete-node/ &video_mem;
-+
-+/ {
-+	model = "Samsung Galaxy XR";
-+	chassis-type = "headset";
-+
-+	reserved-memory {
-+		video_mem: video-region@87c00000 {
-+			reg = <0x0 0x87c00000 0x0 0x700000>;
-+			no-map;
-+		};
-+
-+		adsp_mem: adsp-region@88300000 {
-+			reg = <0x0 0x88300000 0x0 0x3400000>;
-+			no-map;
-+		};
-+
-+		cdsp_mem: cdsp-region@8b700000 {
-+			reg = <0x0 0x8b700000 0x0 0xf00000>;
-+			no-map;
-+		};
-+
-+		sec_xbl_ramdump_mem: sec-xbl-ramdump-region@a7d00000 {
-+			reg = <0x0 0xa7d00000 0x0 0x300000>;
-+			no-map;
-+		};
-+
-+		uh_heap_mem: uh-heap-region@b0200000 {
-+			reg = <0x0 0xb0200000 0x0 0x40000>;
-+			no-map;
-+		};
-+
-+		uh_guest_mem: uh-guest-region@b1000000 {
-+			reg = <0x0 0xb1000000 0x0 0x1e00000>;
-+			no-map;
-+		};
-+
-+		splash_mem: splash-region@bfc00000 {
-+			reg = <0x0 0xbfc00000 0x0 0x7e90000>;
-+			no-map;
-+		};
-+
-+		sec_debug_pool_mem: sec-debug-pool-region@800100000 {
-+			reg = <0x8 0x00100000 0x0 0xff000>;
-+			no-map;
-+		};
-+
-+		sec_debug_log_mem: sec-debug-log-region@8001ff000 {
-+			reg = <0x8 0x001ff000 0x0 0x901000>;
-+			no-map;
-+		};
-+	};
-+};
-+
-+&apps_rsc {
-+	regulators-0 {
-+		compatible = "qcom,pm7550-rpmh-regulators";
-+		qcom,pmic-id = "b";
-+
-+		vreg_l1b_0p912: ldo1 {
-+			regulator-name = "vreg_l1b_0p912";
-+			regulator-min-microvolt = <912000>;
-+			regulator-max-microvolt = <912000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l3b_1p2: ldo3 {
-+			regulator-name = "vreg_l3b_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l10b_1p8: ldo10 {
-+			regulator-name = "vreg_l10b_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l13b_2p504: ldo13 {
-+			regulator-name = "vreg_l13b_2p504";
-+			regulator-min-microvolt = <2504000>;
-+			regulator-max-microvolt = <2504000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l15b_3p072: ldo15 {
-+			regulator-name = "vreg_l15b_3p072";
-+			regulator-min-microvolt = <3072000>;
-+			regulator-max-microvolt = <3072000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+	};
-+
-+	regulators-1 {
-+		compatible = "qcom,pm8550vs-rpmh-regulators";
-+		qcom,pmic-id = "c";
-+
-+		vreg_l2c_1p2: ldo2 {
-+			regulator-name = "vreg_l2c_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+	};
-+
-+	regulators-2 {
-+		compatible = "qcom,pm8550vs-rpmh-regulators";
-+		qcom,pmic-id = "d";
-+
-+		vreg_l1d_0p88: ldo1 {
-+			regulator-name = "vreg_l1d_0p88";
-+			regulator-min-microvolt = <880000>;
-+			regulator-max-microvolt = <880000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+	};
-+
-+	regulators-3 {
-+		compatible = "qcom,pm8550ve-rpmh-regulators";
-+		qcom,pmic-id = "f";
-+
-+		vreg_l2f_0p88: ldo2 {
-+			regulator-name = "vreg_l2f_0p88";
-+			regulator-min-microvolt = <880000>;
-+			regulator-max-microvolt = <880000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+	};
-+};
-+
-+&gcc {
-+	vdda-refgen-0p9-supply = <&vreg_l2f_0p88>;
-+	vdda-refgen-1p2-supply = <&vreg_l2c_1p2>;
-+};
-+
-+&pm8550vs_c {
-+	status = "okay";
-+};
-+
-+&pm8550vs_d {
-+	status = "okay";
-+};
-+
-+&pon_pwrkey {
-+	status = "okay";
-+};
-+
-+&pon_resin {
-+	linux,code = <KEY_VOLUMEDOWN>;
-+
-+	status = "okay";
-+};
-+
-+&sleep_clk {
-+	clock-frequency = <32764>;
-+};
-+
-+&ufs_mem_hc {
-+	reset-gpios = <&tlmm 224 GPIO_ACTIVE_LOW>;
-+
-+	vcc-supply = <&vreg_l13b_2p504>;
-+	vcc-max-microamp = <1300000>;
-+	vccq-supply = <&vreg_l3b_1p2>;
-+	vccq-max-microamp = <1200000>;
-+
-+	status = "okay";
-+};
-+
-+&ufs_mem_phy {
-+	vdda-phy-supply = <&vreg_l2f_0p88>;
-+	vdda-pll-supply = <&vreg_l2c_1p2>;
-+
-+	status = "okay";
-+};
-+
-+&usb_1 {
-+	dr_mode = "peripheral";
-+	maximum-speed = "high-speed";
-+	qcom,select-utmi-as-pipe-clk;
-+
-+	status = "okay";
-+};
-+
-+&usb_1_hsphy {
-+	vdda-pll-supply = <&vreg_l1d_0p88>;
-+	vdda18-supply = <&vreg_l10b_1p8>;
-+	vdda33-supply = <&vreg_l15b_3p072>;
-+
-+	status = "okay";
-+};
-+
-+&xo_board {
-+	clock-frequency = <76800000>;
-+};
+Hans
 
--- 
-2.55.0
+
+> ---
+>  drivers/platform/arm64/Kconfig                |  5 +-
+>  .../arm64/lenovo-yoga-slim7x-gen11-ec.c       | 46 +++++++++++++++++++
+>  2 files changed, 49 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/platform/arm64/Kconfig b/drivers/platform/arm64/Kconfig
+> index 3f879410b311..0a7054c66705 100644
+> --- a/drivers/platform/arm64/Kconfig
+> +++ b/drivers/platform/arm64/Kconfig
+> @@ -113,12 +113,13 @@ config EC_LENOVO_YOGA_SLIM7X_GEN11
+>  	depends on HWMON
+>  	select NEW_LEDS
+>  	select LEDS_CLASS
+> +	select SND_CTL_LED if SND
+>  	help
+>  	  Say Y here to enable the EC driver for the (Snapdragon X2 Elite,
+>  	  glymur-based) Lenovo Yoga Slim 7x Gen 11 laptop. The EC provides
+>  	  thermistors and CPU fan speed as hwmon channels, the keyboard
+> -	  backlight as an LED, Fn-lock as a sysfs attribute, and the mic-mute
+> -	  and airplane-mode keys.
+> +	  backlight and the mic-mute indicator as LEDs, Fn-lock as a sysfs
+> +	  attribute, and the mic-mute and airplane-mode keys.
+>  
+>  	  This is the Gen 11 (glymur) machine specifically. Its EC is a Compal
+>  	  design at i2c address 0x70 and speaks a different protocol from the
+> diff --git a/drivers/platform/arm64/lenovo-yoga-slim7x-gen11-ec.c b/drivers/platform/arm64/lenovo-yoga-slim7x-gen11-ec.c
+> index 36dcbff58755..2db46fbf1f75 100644
+> --- a/drivers/platform/arm64/lenovo-yoga-slim7x-gen11-ec.c
+> +++ b/drivers/platform/arm64/lenovo-yoga-slim7x-gen11-ec.c
+> @@ -49,6 +49,7 @@
+>  #define SLIM7X11_EC_KBLT_LEVEL	GENMASK(1, 0)
+>  #define SLIM7X11_EC_KBLT_AUTO	3
+>  #define SLIM7X11_EC_KBLT_MAX	2
+> +#define SLIM7X11_EC_KBLT_MIC_MUTE	BIT(6)
+>  
+>  #define SLIM7X11_EC_TEMP_FIRST	0x12
+>  #define SLIM7X11_EC_NUM_TEMP	6
+> @@ -60,6 +61,7 @@ struct slim7x11_ec {
+>  	struct mutex lock;
+>  	unsigned long temp_present;
+>  	struct led_classdev kbd_led;
+> +	struct led_classdev mic_led;
+>  	u8 kblt_level;
+>  	bool kblt_restore;
+>  	struct input_dev *keys;
+> @@ -234,6 +236,39 @@ static int slim7x11_ec_kbd_led_set(struct led_classdev *led, enum led_brightness
+>  	return slim7x11_ec_kbd_led_level(ec, brightness, NULL);
+>  }
+>  
+> +static enum led_brightness slim7x11_ec_mic_led_get(struct led_classdev *led)
+> +{
+> +	struct slim7x11_ec *ec = container_of(led, struct slim7x11_ec, mic_led);
+> +	u8 raw;
+> +
+> +	guard(mutex)(&ec->lock);
+> +
+> +	if (slim7x11_ec_ram_read(ec, SLIM7X11_EC_KBLT, &raw))
+> +		return 0;
+> +
+> +	return !!(raw & SLIM7X11_EC_KBLT_MIC_MUTE);
+> +}
+> +
+> +static int slim7x11_ec_mic_led_set(struct led_classdev *led, enum led_brightness brightness)
+> +{
+> +	struct slim7x11_ec *ec = container_of(led, struct slim7x11_ec, mic_led);
+> +	u8 raw;
+> +	int ret;
+> +
+> +	guard(mutex)(&ec->lock);
+> +
+> +	ret = slim7x11_ec_ram_read(ec, SLIM7X11_EC_KBLT, &raw);
+> +	if (ret)
+> +		return ret;
+> +
+> +	if (brightness)
+> +		raw |= SLIM7X11_EC_KBLT_MIC_MUTE;
+> +	else
+> +		raw &= ~SLIM7X11_EC_KBLT_MIC_MUTE;
+> +
+> +	return slim7x11_ec_ram_write(ec, SLIM7X11_EC_KBLT, raw);
+> +}
+> +
+>  static const struct hwmon_ops slim7x11_ec_hwmon_ops = {
+>  	.is_visible = slim7x11_ec_is_visible,
+>  	.read = slim7x11_ec_read,
+> @@ -453,6 +488,17 @@ static int slim7x11_ec_probe(struct i2c_client *client)
+>  	if (ret)
+>  		return dev_err_probe(dev, ret, "failed to register keyboard backlight\n");
+>  
+> +	ec->mic_led.name = "platform::micmute";
+> +	ec->mic_led.max_brightness = 1;
+> +	ec->mic_led.default_trigger = "audio-micmute";
+> +	ec->mic_led.flags = LED_CORE_SUSPENDRESUME;
+> +	ec->mic_led.brightness_get = slim7x11_ec_mic_led_get;
+> +	ec->mic_led.brightness_set_blocking = slim7x11_ec_mic_led_set;
+> +
+> +	ret = devm_led_classdev_register(dev, &ec->mic_led);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to register the mic mute LED\n");
+> +
+>  	if (client->irq) {
+>  		slim7x11_ec_register_keys(ec);
+>  
 
