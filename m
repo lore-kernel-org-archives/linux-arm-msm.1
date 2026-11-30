@@ -1,83 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796032988;
-	b=J+ZjdebR3Dgch3BDyzONlimmQ6JY7vzkNi1vt+vO3YozIW9fRvZVG02mGrxJbVXmGNge
-	 qfrM6tast9ei6rPIc3bAIgGkmkilVYZ3dCw5S4L6lJ78HgGcL8cXq5uIBvTEcSCPEDXrU
-	 qAJgO349YJRbbqvY8rPEH5BhkrsICkfQwUoe3MCix52NMl1M3JF+rhaim9VbBDR5T09BC
-	 14+DUVHBJd77gaeD/VYQJRPXolrPznrSD00OuKqg7SXy8EExWNdIWRj++hbdfns6mf0kI
-	 XgFHtpGB8aCR5TDw4RSL8WoCsVgkUz+4yeEAU3rKIcRexVKQl0a6ddkYCvd118o8NKQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796032988;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
-	 X-QCInternal:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=OBwCEQFrgX7rzjuXwnJriY1x5UXgwGtmcggSKczgZno=;
-	b=fJp0yuLEDgrUVba0jl2FK3LhMjJxx2+D7kSV3AP8HdB3Gr8QUK62i9i8afx0ZfdclAJS
-	 ZfGmdTKkszpdRRQ/pHdLMpXjKWQnJnYVGljimkddj5DDY8KBw4OUP7V/QeznW6jGlm6Po
-	 G0C19iNzSknBWVj6L4R5/URYL/WKfX3eChaLNSr6M9Yve3X5Eg2SCYtWqEKssBizzGC7q
-	 WYXXyokK6LByjdhQPTtXzYhbLYvbBeior9iaYtt7Q4f24d9VVhybGsarJP7mYeYOmP4G0
-	 T/ShBqHPMMhbNMqNmrau94psSAqm1CMoVlg+HVwk/WoBULzCFG8q+4dco6pDC7p+ZLg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796033067;
+	b=gYQ6i09HDHmkbPaC+ZynlIsEd6tpSJTYRpL1cseXqDSPOE+QsA91wyGD2q6kczFTNsIj
+	 Qs+Rld5C9/VgZOyKxIMKHpGKQdmbDI9ZGy5OcSLTc/t6M3NEeEECvgS8G1VKnhG8cKpl4
+	 3v7H4AyxvqbDDSW7D7nwiixiNL05+vQjLOvXhpO/6SQ8KAbr/CUNBcupzUQVVjpUnLBYf
+	 JDkJYSTX1rbOKsoJAsRVYhx5DdZeHoOe0GInI8CktU6bULRsvSxBl3TROIb3PMbWEqqRq
+	 hlDS+kKpHtGm9IXtuO39I/Rhj0z7kutCFxppFYRX/E1Sd07tW/UfGpr+EHsaomP99dA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796033067;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=L84l6fe02HIq9HaZxcb6MHT+eG5t9FD/jMHFHRvryag=;
+	b=ymU6o3AVwf0fiy4oC13QCXVIDh4JVQZUSA86qo8cdPcPblRbN+aUaIDAHTI5Dc9RWVxW
+	 NTTeZ/LdM4f+9xoDQ5jIKs3T3anEijiAsGw5XogEALUlA63EzICVVDSUhXejx/4YmlOmL
+	 a3IHRX4uafs+BfasMA1E1HQbtMU5Rm0NCpAbHBQoTld+FlwXHKfdtNOQJqN0CjXF558HQ
+	 aPa650KnvJdlHZxUi4s2p6a2lxwTiHCa9y0/Drog2KyBfBaLakuz8VRID8+W+smcX2rDF
+	 UFmanvL5IpVs7AwuJEyCCByk3YRlIon37jKifc+0uQ6m8JljrOox21DRX3pf8Z+eWog==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hxvHF+vm;
-	arc=none smtp.remote-ip=205.220.180.131
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Zu8SqUC1;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZHDuSbFk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B505C606A320;
-	Mon, 30 Nov 2026 10:03:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B505C606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B8B5606A320
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 10:04:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B8B5606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hxvHF+vm
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9VFZ6367430;
-	Mon, 30 Nov 2026 10:02:50 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Zu8SqUC1;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZHDuSbFk
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9XeEX3935037
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 10:04:25 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=OBwCEQFrgX7rzjuXwnJriY1x5UXgwGtmcgg
-	SKczgZno=; b=hxvHF+vmf2wtkOpTQQSqtJ//5QzPBDcCx9fpDmkrgw6LKMvuc0K
-	3up4f+HYltbpFsodLWxAcEyLO3qlmDzhj0ubczabWacEqzLuigw4iRkGU7PxwHIs
-	UJYrBFoqzYDsMkUw1VC7YnPBD1v6JYxqTE/N2nwWQGhX2tlTQABPKSTFQo92pcQW
-	iwbbNXp0P6KmtJ6tdLNUPW0C9GJ1sAFSotSurse+oqdB2lOsBcVS40wcDTxv4xzD
-	nE1HhGqhPfRCXCu2kNx2QZAm5EwdYbsgao3P6fMTG+qkdvfsVQQmoz02VDacP4pC
-	H49U8OCPjMSBHQo4OnEVqc+wiTfSog95ifw==
-Received: from aptaippmta01.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com [103.229.16.4])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j90c1shmw-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 10:02:49 +0000 (GMT)
-Received: from pps.filterd (aptaippmta01.qualcomm.com [127.0.0.1])
-	by APTAIPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUA2lcq2356441;
-	Mon, 30 Nov 2026 10:02:47 GMT
-Received: from ap-kernel-sh03-lnx.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
-	by APTAIPPMTA01.qualcomm.com (PPS) with ESMTPS id 6AUA2lmx2356433
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 10:02:47 +0000 (GMT)
-Received: by ap-kernel-sh03-lnx.qualcomm.com (Postfix, from userid 4851478)
-	id 26D0B410EB; Mon, 30 Nov 2026 18:02:46 +0800 (CST)
-From: Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>
-To: Mark Brown <broonie@kernel.org>, Srinivas Kandagatla <srini@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
-        Takashi Iwai <tiwai@suse.com>,
-        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-        shengchao.guo@oss.qualcomm.com, mohammad.rafi.shaik@oss.qualcomm.com,
-        bartosz.golaszewski@oss.qualcomm.com,
-        Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>,
-        Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-        linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>
-Subject: [PATCH v6] ASoC: qcom: audioreach: support multichannel PCM formats
-Date: Mon, 30 Nov 2026 18:02:28 +0800
-Message-ID: <20261130100228.3121617-1-zhangfei.gao@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	L84l6fe02HIq9HaZxcb6MHT+eG5t9FD/jMHFHRvryag=; b=Zu8SqUC1yVHD7ELO
+	Yl+zBYcfWavhhJXeH6fXsc1mRHd4T2526gX3OXxHpEAuy/ycQ89TsWy+1FoSFPRe
+	TODTpIG7IXkg+vGG7S1dC2nc0y6ci+PjPGv1r4uAhyFoeuhnpMq668iN7Eo17TTC
+	Jz42Bl6HN8bxttvQZJG1mBXDgPJkYXo2jxviYh0+gduhMkT3Del2kBrrS9qjos+c
+	bQgBZkBLR5P7ZUzYEoSkYSERXodEgfrbXlD4aRglM6vTO0wnob77DlG1wxosDsHa
+	m4RQEq6a70fli6ls57S0j9u9g5vccDfTm/jJUV/xMYWq9jg7nffFtFnQThLI6e0h
+	a749/g==
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j8skyj86h-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 10:04:25 +0000 (GMT)
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8a0688a43d3so7461696b3a.0
+        for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 02:04:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796033064; cv=none;
+        d=google.com; s=arc-20260327;
+        b=d+lXGzB9jweRRzH2qFXnbSB8TpmmqgqiDRszwCw5l870nqjH6JbnV8WDTkj0Z1ymt5
+         fh6WmgywspVYI+L11Jt0sf3XyiJ+VRPTcg2yDF1gUOJRi/5n1o+0yY7pzP+goFgfmN2r
+         sEREsZim0DnaE38HKK/utIMjm5XKowZrgMJVPbAcx7tgg8okc5GNnEKlBGgR4VU8uFch
+         9vjVK+yAhjCGibRZP96W7yVyNHqcNnWWaOxkKGxKbFhau54dp03HV6HNRyINh8jQ2ROJ
+         /LVIKL77d79ZV+Glt9bIIImf6e6xpbhUoKSQWrrRy7jcChs87WOn7r43ZvxkOn8XuYE9
+         6Tag==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=L84l6fe02HIq9HaZxcb6MHT+eG5t9FD/jMHFHRvryag=;
+        fh=KWbUdrMSM+WUc3cQ39hHHtm/ylpFo3hEvqQojXwmwbM=;
+        b=QphCpR3ePUTIBjlJyWPEX46NU1cK9BSZTkKjpSt748Je4p0HEdFxPrxd6NF1dsNWyZ
+         aLYdQwyXzKmsF+RJonmbId4xob5GHinBojjl4g2K7Oxw/74Cgpy1+d6MbUopWkonRNgT
+         /VIbD2VNPC7eRits5/dKmVly19pyJaWAW/cz3IpKkS22OAkhVKY4NIJRFaCDeZDyq2oe
+         GfreZz0qVJGBfrgNYRzLjdCjD6zWL9ibbC+yF9VPZ114Xm6VH9J274wVfMYWyfiECsIi
+         5A/9xs5zGC/PLVC9FvAb/WKTuqLMp9o7psXXmRVEhG27+sFneDqT/mw8RxkRPwsZgvSV
+         IPrQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796033064; x=1796637864; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=L84l6fe02HIq9HaZxcb6MHT+eG5t9FD/jMHFHRvryag=;
+        b=ZHDuSbFkmVmIauqrsmtgzRplq3FlswQcpNZqbLYf7msnt++haXBM1VIc9tmL+kIB+0
+         g4plH29sZBsC9UQYCSSEXvy+ZkgvoQN6dUtk0JFUM6uBzME3TIHjXYSRIFs6GkdnLIce
+         s2LjV0v27eaQj+Ug2kHQ1Z6hCinWOUF36mKVYQUGTT8JQTFNP//318HtRIQyJHkxeHyF
+         sKRb6dwo08PGNUefhZSr2wcAFPxiShZmjxkme5tiMtKIAgMPMW4NfSlFJ1XscRmHNbyn
+         E+odSOAx3XTNsNVdkLSANSbPyJUnYZ61F9TNz8wl3I5bXh7C80NVXQgvVDvDoVUBtaqC
+         JpfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796033064; x=1796637864;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=L84l6fe02HIq9HaZxcb6MHT+eG5t9FD/jMHFHRvryag=;
+        b=LQEymhKvwTzUWM+KLz7B1ngWimJFVAgxUBVlu82EqD6DcVbWivOZ5nVtO72DFIyVsn
+         j+uElEsrLFoohwymSIcHCPdoXE/oiIHLPJ8yI5vF3WfPjqtD2KlPIEmPXE88lF5IIhoi
+         5hvpj262t8v3W1xVQepv+Bj6vmqXNUZl5Jc0YELUP8prIT2H35g0cQutCvQFdmVjf5dx
+         NgyDGoJNTn2G8MbZlynk71/zDySxoMnd/55b4RduCCs+uBC/w1CczZ1SWoHSfXLjx2bP
+         8KuKnojZwPQztDJTYHahzBjnP+sGr/83kgK4vOFvmd69VPI2zftmEESYGa0fRKMdlEY2
+         DKXw==
+X-Forwarded-Encrypted: i=1; AL+hErGn/Shkqrp1qzVvL2vvZXBJ5hoc5qwMzHXk8slTwqSwDerrfFm7l7NpGmkQVulC2FSh2L74cz5hx0fnjoXm@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Nfv+Gf3aBHmQIm1vdhBrPC+CXX+A1uuhDFwMlR49nPjPYI0xS
+	SJHkXzLkrWOpHvmoPmX1nPwmVGf1fNIgJoh0jWs46dV0LvNFa/3i0cAJMD0vbjlQZDXcsjnwyj2
+	PAbd92PC1A1aP0oKFaWQPtolz/lMGXIYiMfJxZA4i/qg32SSorfNNOQzql4B7FfWV28XKfSfCic
+	i+yYEoSJx4r3Rdc8CIq/B4r+y0+v1WrbluwmYU67rq4IY=
+X-Gm-Gg: AZFdTZfYeqB3B4FoyZK1xhn+oBgIunxGVeu418zZye0XDoQBIGQnyYUKipohjrMXRl3
+	Vn5hPvU/9Ir5tTDVhMEZrZn+L0J1LU177HhTn71O1ar2WzSslZT6WrsuWcRAYKmO+OqaFvOtKB3
+	DzsZaISzGm3KNkxltQPKoRAZ+XT05xRUWqpZllqWGF3l9r3Xd6kEwWEd2hVA==
+X-Received: by 2002:a05:6a00:230a:b0:8b6:594d:702e with SMTP id d2e1a72fcca58-8c87d805b36mr33399145b3a.53.1796033064316;
+        Mon, 30 Nov 2026 02:04:24 -0800 (PST)
+X-Received: by 2002:a05:6a00:230a:b0:8b6:594d:702e with SMTP id
+ d2e1a72fcca58-8c87d805b36mr33399102b3a.53.1796033063680; Mon, 30 Nov 2026
+ 02:04:23 -0800 (PST)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -87,278 +127,78 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Authority-Analysis: v=2.4 cv=R7+WitRX c=1 sm=1 tr=0 ts=6b0d49ca cx=c_pps
- a=nuhDOHQX5FNHPW3J6Bj6AA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=rJkE3RaqiGZ5pbrm-msn:22 a=EUspDBNiAAAA:8 a=Sw036wB_Sbj6ZPNlFA4A:9
-X-Proofpoint-ORIG-GUID: WrKeKGD_4JOno9wHOZ5yGgAbe6SseiOh
-X-Proofpoint-GUID: WrKeKGD_4JOno9wHOZ5yGgAbe6SseiOh
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzOSBTYWx0ZWRfX1YAtdoBUDDsT
- DsPRE/Zp224axcVvxf1Jik0Ja1R3JSJkfVlUPb5EJtN4yW+Hngt2Tj4M6mEX2wmaBV0pbjPYS2E
- ztTItShIUeJydMfsyKHCzwy9UKCdWqT+5mUyQD1XmMzcj4zoWq+rpAKE41gTdG7atYGdRxMHSVU
- BRczVm9Ld20EtY1w9wvFqTS7PO2aus957W/+H9LW7QuyVmMfZCTzHIlyClGc3FlrmkJgpKACq/n
- xfsUE20e9b59ZoXNAYW+TlMgWLvEg+ymTq2L3xX0sNmLHmqcnw5Zzl8AkzwaCLzYDFH9kPLcVLL
- WuX9gjLgVZMRTkWAgjrXDsst+W0daaMiWWuwBQ8uYzKfX6fyqXzeum0r5tMdKuj+LseJMNidO1X
- 2i64jtlcUB2u53kM4vKGAxwbnG0qfnHB3kC4mKD5Cxh5JTymFNiwy3/aLoRIZrNehS7JRXp1uvx
- XTdY8r1jh9v4e7M4/lg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzOSBTYWx0ZWRfX6rKfqIYOn7mC
- ifC46xkTczz66Et6J9bf74qotdqo433EQVUtt85dNK6iHj6vpgw2gQJI6Fm1Nav5zYQ4ETKG2lR
- 1x8QZ8+x1eeNkaH0EknebdXveEUs/Qs=
+References: <20261118151847.2702711-1-zhangfei.gao@oss.qualcomm.com> <aw03Rzw8n36kNFtQ@QCOM-aGQu4IUr3Y>
+In-Reply-To: <aw03Rzw8n36kNFtQ@QCOM-aGQu4IUr3Y>
+From: Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 18:04:11 +0800
+X-Gm-Features: Aa3M54qOhRD7Qc-wU0tsFAvEe0gxc4v-yyDHPcdd7I65vYMiCFCyE2CahhWvJdY
+Message-ID: <CAFkd8hvTWCmqvi2yyHAXdUjn+7vgY1ED7WNRRC3gbK=xsmgWXw@mail.gmail.com>
+Subject: Re: [PATCH v5] ASoC: qcom: audioreach: support multichannel PCM formats
+To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Cc: Mark Brown <broonie@kernel.org>, Srinivas Kandagatla <srini@kernel.org>,
+        Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
+        Takashi Iwai <tiwai@suse.com>,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+        mohammad.rafi.shaik@oss.qualcomm.com,
+        bartosz.golaszewski@oss.qualcomm.com,
+        Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>,
+        Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+        linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzOSBTYWx0ZWRfX6Dz4SVJnx4o5
+ tutLenCAXcYRewjJnvj/hatLIvEopoo+B856a2QXF3km63sbUpYRfuvChl6a8ySnhX77RDeW2df
+ 73Lx8L0fLYyAweSmeZPOeuPOZowMjC5AXpQ0X6vIbxeDaBRCc4/AU8xrqTszXN5LdqId/AAVodh
+ sqI/8TxHituFhikegfHIyn+bV3IMdbzPPMpZ39SxANBYU/akvwdkZs9+HON8aYAbQnkMgXVmfUn
+ 0GQ/XKn98jHVXncuLRDvSW5Be4+naTMmGnP6ak6F6f12BhfrK1vepgSGJ3h3E05ZgufPzF8vd0m
+ NdMowW2/mQ3hjs3w6hq0pF1EAPTnxBpbx3CHv6ZjCPYJC5m/jjTgp0ALxFPZTVQMyqzSY0OMfzJ
+ i26W7mMjZ+oXdHnVSXouRmMnwcl1etOPIVPYoBcBwdxHjadoWyatavi5I136jT7I1TAMaQQhRXV
+ Tlrb5Khm99S5a3zs3Ew==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzOSBTYWx0ZWRfX1rh5u297LJt+
+ o9gb9k23tKUd0Dr6oy+0H+E1tar67bhwr9dUy+nrfIgj5UEny2zZO8C3y0PqNe1pMeIf83nuv5/
+ m4/qGq9HIjNzquclXyEgTPnqN+6z2vc=
+X-Proofpoint-ORIG-GUID: iXPqWl6cTl_INxWn_5ggXEnCOCfWBiuD
+X-Proofpoint-GUID: iXPqWl6cTl_INxWn_5ggXEnCOCfWBiuD
+X-Authority-Analysis: v=2.4 cv=Ie4Symqa c=1 sm=1 tr=0 ts=6b0d4a29 cx=c_pps
+ a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8 a=_LpRk2n8-sDezK4FkoYA:9
+ a=QEXdDO2ut3YA:10 a=2VI0MkxyNR6bbpdq8BZq:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 lowpriorityscore=0 malwarescore=0 spamscore=0 bulkscore=0
- priorityscore=1501 clxscore=1015 impostorscore=0 suspectscore=0 phishscore=0
+ lowpriorityscore=0 priorityscore=1501 bulkscore=0 malwarescore=0 adultscore=0
+ suspectscore=0 clxscore=1015 impostorscore=0 phishscore=0 spamscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300039
 
-AudioReach currently rejects PCM streams with more than four channels in
-the PCM and shared-memory media format paths.
+On Mon, Nov 30, 2026 at 4:43=E2=80=AFPM Shawn Guo
+<shengchao.guo@oss.qualcomm.com> wrote:
+>
+> On Wed, Nov 18, 2026 at 11:18:47PM +0800, Zhangfei Gao wrote:
+> > AudioReach currently rejects PCM streams with more than four channels i=
+n
+> > the PCM and shared-memory media format paths.
+> >
+> > This prevents TDM links that expose more channels, such as the 6-channe=
+l
+> > playback path used on SA8797P Ride, from being configured.
+> >
+> > Reuse q6dsp_map_channels() to support multichannel PCM formats and use
+> > the common PCM channel limit definition.
+> >
+> > Reviewed-by: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
+> > Reviewed-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+> > Tested-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+> > Signed-off-by: Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>
+> > ---
+> >
+> > v5: Rebased onto sound.git/for-next at fcfcd6db32adbd and resolved the
+> >     conflict with commit 347e02073b08 ("ASoC: qcom: q6apm-lpass-dais:
+> >     Reset the codec DMA channel map in hw_params").
+>
+> It doesn't apply to next-20261127. You might need another rebasing.
 
-This prevents TDM links that expose more channels, such as the 6-channel
-playback path used on SA8797P Ride, from being configured.
-
-Reuse q6dsp_map_channels() to support multichannel PCM formats and use
-the common PCM channel limit definition.
-
-Reviewed-by: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
-Reviewed-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Tested-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Signed-off-by: Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>
----
-v6: rebased onto next-20261127 (Shawn)
-v5: Rebased onto sound.git/for-next at fcfcd6db32adbd and resolved the
-    conflict with commit 347e02073b08 ("ASoC: qcom: q6apm-lpass-dais:
-    Reset the codec DMA channel map in hw_params").
-v4: Rebased onto sound.git/for-next
-v3: reuse PCM_MAX_NUM_CHANNEL to replace AR_PCM_MAX_NUM_CHANNEL (Srinivas)
-v2: reuse q6dsp_map_channels
-
- sound/soc/qcom/qdsp6/audioreach.c       | 36 ++++---------------------
- sound/soc/qcom/qdsp6/audioreach.h       |  5 ++--
- sound/soc/qcom/qdsp6/q6apm-dai.c        | 12 ++++++---
- sound/soc/qcom/qdsp6/q6apm-lpass-dais.c | 16 +++++------
- 4 files changed, 24 insertions(+), 45 deletions(-)
-
-diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index aa1f4e2967647..5b5289bf6d139 100644
---- a/sound/soc/qcom/qdsp6/audioreach.c
-+++ b/sound/soc/qcom/qdsp6/audioreach.c
-@@ -306,22 +306,6 @@ void *audioreach_alloc_apm_cmd_pkt(int pkt_size, uint32_t opcode, uint32_t token
- }
- EXPORT_SYMBOL_GPL(audioreach_alloc_apm_cmd_pkt);
- 
--void audioreach_set_default_channel_mapping(u8 *ch_map, int num_channels)
--{
--	if (num_channels == 1) {
--		ch_map[0] =  PCM_CHANNEL_FL;
--	} else if (num_channels == 2) {
--		ch_map[0] =  PCM_CHANNEL_FL;
--		ch_map[1] =  PCM_CHANNEL_FR;
--	} else if (num_channels == 4) {
--		ch_map[0] =  PCM_CHANNEL_FL;
--		ch_map[1] =  PCM_CHANNEL_FR;
--		ch_map[2] =  PCM_CHANNEL_LS;
--		ch_map[3] =  PCM_CHANNEL_RS;
--	}
--}
--EXPORT_SYMBOL_GPL(audioreach_set_default_channel_mapping);
--
- static void apm_populate_container_config(struct apm_container_obj *cfg,
- 					  const struct audioreach_container *cont)
- {
-@@ -760,7 +744,7 @@ static int audioreach_codec_dma_set_media_format(struct q6apm_graph *graph,
- 	intf_cfg->cfg.intf_index = module->hw_interface_idx;
- 	intf_cfg->cfg.active_channels_mask = 0;
- 	/* Convert the physical channel mapping into a bit field */
--	for (i = 0; i < AR_PCM_MAX_NUM_CHANNEL; i++)
-+	for (i = 0; i < PCM_MAX_NUM_CHANNEL; i++)
- 		if (cfg->channel_map[i])
- 			intf_cfg->cfg.active_channels_mask |= BIT(i);
- 
-@@ -883,7 +867,7 @@ static int audioreach_mfc_set_media_format(struct q6apm_graph *graph,
- 	media_format->bit_width = cfg->bit_width;
- 	media_format->num_channels = cfg->num_channels;
- 	/* Convert the physical mapping to a logical mapping of the channels */
--	for (i = 0, j = 0; i < AR_PCM_MAX_NUM_CHANNEL && j < cfg->num_channels; i++) {
-+	for (i = 0, j = 0; i < PCM_MAX_NUM_CHANNEL && j < cfg->num_channels; i++) {
- 		if (!cfg->channel_map[i])
- 			continue;
- 		media_format->channel_mapping[j++] = cfg->channel_map[i];
-@@ -1185,11 +1169,6 @@ static int audioreach_pcm_set_media_format(struct q6apm_graph *graph,
- 	int payload_size;
- 	int i, j;
- 
--	if (num_channels > 4) {
--		dev_err(graph->dev, "Error: Invalid channels (%d)!\n", num_channels);
--		return -EINVAL;
--	}
--
- 	payload_size = APM_PCM_MODULE_FMT_CMD_PSIZE(num_channels);
- 
- 	struct gpr_pkt *pkt __free(kfree) =
-@@ -1223,7 +1202,7 @@ static int audioreach_pcm_set_media_format(struct q6apm_graph *graph,
- 	 */
- 	media_cfg->bits_per_sample = mcfg->bit_width == 24 ? 32 : mcfg->bit_width;
- 	/* Convert the physical mapping to a logical mapping of the channels */
--	for (i = 0, j = 0; i < AR_PCM_MAX_NUM_CHANNEL && j < mcfg->num_channels; i++) {
-+	for (i = 0, j = 0; i < PCM_MAX_NUM_CHANNEL && j < mcfg->num_channels; i++) {
- 		if (!mcfg->channel_map[i])
- 			continue;
- 		media_cfg->channel_mapping[j++] = mcfg->channel_map[i];
-@@ -1280,11 +1259,6 @@ static int audioreach_shmem_set_media_format(struct q6apm_graph *graph,
- 	int i, j;
- 	void *p;
- 
--	if (num_channels > 4) {
--		dev_err(graph->dev, "Error: Invalid channels (%d)!\n", num_channels);
--		return -EINVAL;
--	}
--
- 	payload_size = APM_SHMEM_FMT_CFG_PSIZE(num_channels) + APM_MODULE_PARAM_DATA_SIZE;
- 
- 	struct gpr_pkt *pkt __free(kfree) =
-@@ -1319,7 +1293,7 @@ static int audioreach_shmem_set_media_format(struct q6apm_graph *graph,
- 		cfg->endianness = PCM_LITTLE_ENDIAN;
- 		cfg->num_channels = mcfg->num_channels;
- 		/* Convert the physical mapping to a logical mapping of the channels */
--		for (i = 0, j = 0; i < AR_PCM_MAX_NUM_CHANNEL && j < cfg->num_channels; i++) {
-+		for (i = 0, j = 0; i < PCM_MAX_NUM_CHANNEL && j < cfg->num_channels; i++) {
- 			if (!mcfg->channel_map[i])
- 				continue;
- 			cfg->channel_mapping[j++] = mcfg->channel_map[i];
-@@ -1442,7 +1416,7 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
- 
- 	cm_cfg->cfg.num_channels = num_channels * 2;
- 	/* Convert the physical mapping to a logical mapping of the channels */
--	for (i = 0, j = 0; i < AR_PCM_MAX_NUM_CHANNEL && j < num_channels; i++) {
-+	for (i = 0, j = 0; i < PCM_MAX_NUM_CHANNEL && j < num_channels; i++) {
- 		if (!mcfg->channel_map[i])
- 			continue;
- 		/*
-diff --git a/sound/soc/qcom/qdsp6/audioreach.h b/sound/soc/qcom/qdsp6/audioreach.h
-index 0a50b93377382..542775f493f10 100644
---- a/sound/soc/qcom/qdsp6/audioreach.h
-+++ b/sound/soc/qcom/qdsp6/audioreach.h
-@@ -6,6 +6,7 @@
- #include <linux/soc/qcom/apr.h>
- #include <uapi/sound/snd_ar_tokens.h>
- #include <sound/soc.h>
-+#include "q6dsp-common.h"
- struct q6apm;
- struct q6apm_graph;
- 
-@@ -805,7 +806,6 @@ struct param_id_hw_ep_power_mode_cfg {
- #define PARAM_ID_HW_EP_DMA_DATA_ALIGN	0x08001233
- #define AR_HW_EP_DMA_DATA_ALIGN_MSB	0
- #define AR_HW_EP_DMA_DATA_ALIGN_LSB	1
--#define AR_PCM_MAX_NUM_CHANNEL		8
- 
- struct param_id_hw_ep_dma_data_align {
- 	uint32_t dma_data_align;
-@@ -998,7 +998,7 @@ struct audioreach_module_config {
- 	u16	nslots_per_frame;
- 	u16	slot_width;
- 	struct snd_codec codec;
--	u8 channel_map[AR_PCM_MAX_NUM_CHANNEL];
-+	u8 channel_map[PCM_MAX_NUM_CHANNEL];
- };
- 
- /* Packet Allocation routines */
-@@ -1009,7 +1009,6 @@ static inline u16 audioreach_gpr_dest_domain(gpr_device_t *gdev)
- 
- void *audioreach_alloc_apm_cmd_pkt(int pkt_size, uint32_t opcode,
- 				   uint32_t token);
--void audioreach_set_default_channel_mapping(u8 *ch_map, int num_channels);
- void *audioreach_alloc_cmd_pkt(int payload_size, uint32_t opcode,
- 			       uint32_t token, uint32_t src_port,
- 			       uint32_t dest_port);
-diff --git a/sound/soc/qcom/qdsp6/q6apm-dai.c b/sound/soc/qcom/qdsp6/q6apm-dai.c
-index 362f306790200..3d667d7c612e2 100644
---- a/sound/soc/qcom/qdsp6/q6apm-dai.c
-+++ b/sound/soc/qcom/qdsp6/q6apm-dai.c
-@@ -21,6 +21,7 @@
- #include <asm/div64.h>
- #include <asm/dma.h>
- #include "q6apm.h"
-+#include "q6dsp-common.h"
- 
- #define DRV_NAME "q6apm-dai"
- #define POS_BUFFER_BYTES	4096
-@@ -354,7 +355,10 @@ static int q6apm_dai_prepare(struct snd_soc_component *component,
- 	cfg.num_channels = runtime->channels;
- 	cfg.bit_width = prtd->bits_per_sample;
- 	cfg.fmt = SND_AUDIOCODEC_PCM;
--	audioreach_set_default_channel_mapping(cfg.channel_map, runtime->channels);
-+	ret = q6dsp_map_channels(cfg.channel_map, runtime->channels);
-+	if (ret)
-+		return ret;
-+
- 	/*
- 	 * A second prepare finds the stream running. Stop .ack from queueing
- 	 * while the graph and its buffers are replaced.
-@@ -1156,8 +1160,10 @@ static int q6apm_dai_compr_set_params(struct snd_soc_component *component,
- 		cfg.num_channels = 2;
- 		cfg.bit_width = prtd->bits_per_sample;
- 		cfg.fmt = codec->id;
--		audioreach_set_default_channel_mapping(cfg.channel_map,
--						       cfg.num_channels);
-+		ret = q6dsp_map_channels(cfg.channel_map, cfg.num_channels);
-+		if (ret)
-+			return ret;
-+
- 		memcpy(&cfg.codec, codec, sizeof(*codec));
- 
- 		ret = q6apm_graph_media_format_shmem(prtd->graph, &cfg);
-diff --git a/sound/soc/qcom/qdsp6/q6apm-lpass-dais.c b/sound/soc/qcom/qdsp6/q6apm-lpass-dais.c
-index c63622629f151..d43d97d138410 100644
---- a/sound/soc/qcom/qdsp6/q6apm-lpass-dais.c
-+++ b/sound/soc/qcom/qdsp6/q6apm-lpass-dais.c
-@@ -94,7 +94,7 @@ static int q6dma_set_channel_map(struct snd_soc_dai *dai,
- 			return -EINVAL;
- 		}
- 
--		if (tx_num > AR_PCM_MAX_NUM_CHANNEL) {
-+		if (tx_num > PCM_MAX_NUM_CHANNEL) {
- 			dev_err(dai->dev, "invalid tx num %d\n",
- 				tx_num);
- 			return -EINVAL;
-@@ -147,7 +147,9 @@ static int q6hdmi_hw_params(struct snd_pcm_substream *substream,
- 	cfg->bit_width = params_width(params);
- 	cfg->sample_rate = params_rate(params);
- 	cfg->num_channels = channels;
--	audioreach_set_default_channel_mapping(cfg->channel_map, channels);
-+	ret = q6dsp_map_channels(cfg->channel_map, channels);
-+	if (ret)
-+		return ret;
- 
- 	switch (dai->id) {
- 	case DISPLAY_PORT_RX_0:
-@@ -173,16 +175,14 @@ static int q6dma_hw_params(struct snd_pcm_substream *substream,
- 	struct q6apm_lpass_dai_data *dai_data = dev_get_drvdata(dai->dev);
- 	struct audioreach_module_config *cfg = &dai_data->module_config[dai->id];
- 	int channels = hw_param_interval_c(params, SNDRV_PCM_HW_PARAM_CHANNELS)->max;
--	int i;
-+	int ret;
- 
- 	cfg->bit_width = params_width(params);
- 	cfg->sample_rate = params_rate(params);
- 	cfg->num_channels = channels;
--	memset(cfg->channel_map, 0, sizeof(cfg->channel_map));
--	audioreach_set_default_channel_mapping(cfg->channel_map, channels);
--	for (i = 0; i < channels && i < AR_PCM_MAX_NUM_CHANNEL; i++)
--		if (!cfg->channel_map[i])
--			cfg->channel_map[i] = i + 1;
-+	ret = q6dsp_map_channels(cfg->channel_map, channels);
-+	if (ret)
-+		return ret;
- 
- 	return 0;
- }
--- 
-2.43.0
+Thanks Shawn, has rebased and send v6.
