@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796018432;
-	b=d9Yf3iiawFETFhPzXyEV1jqmPaXOpuB3lTSzxKOfg7PixfNPPIPig97p5FnciUN2bejt
-	 EAL3Sr2j3TzNQck+LBjc2y0LO4rGZ5rn9IX6qZt5/te9j6iaUCKijR+8v16gFtXJe0oW/
-	 37NyFjGYgRJX19PL3MCeAdUKvLsPj7/HmoT7x5+gtoSlotMcc46OULQIqcnSt//CVOQfZ
-	 8Pfod/VoKRMX1mp/uqALAPMfWnDWB33vFD4GmAEEK6dCuH6e/f2+tIaB3ZOEkfo0CgeEO
-	 jDKWGF+B+v3zJm8ZajIX8XBS9IAkyD5kbXmnSx2Sp6NnMdNiKa07JFi86H2jLTLv2Vg==
+	t=1796018429;
+	b=5L1ijCnB0KSdu8Uuw7UIySuAjintkM5fS9T63nj+6waHIehPZiNSfTw5Z7TRW4dlH6wi
+	 Z/+gzNJlP9HOKaEzcUnPiuMP3j0Ltf6gJRzRlxVhG8Qi/PY3Tlwj3K8LMhGb0v1CmnDP4
+	 e2qab1qgxfiiK3gZMONWYktpHsoU41rrFERqpLyJ+ENZZO4ILKmhCOJyWa6kJ0S4OlJXg
+	 mV+vr/sub/lqjNZz1nhqZE5fi897j3efG1X3uOqqYA55m//04GgKxQnTTS9t8pSLrVyQj
+	 vXyNo51OP3o133RhRlObkukmP1elbdbl5xCv2XtpxT96xixEvvbK7VlAWe7RI8oHaCg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796018432;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796018429;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QrWnLWXptaI7oriXMk4Ca9YxiNdEuz+8bjPeLHA7FDg=;
-	b=MUVGCwlwgtKmmfxzSzW+GBQTc6LncY7X5EiErZZuIcaOQ26C1NNBFPOx40y4H8Gry25A
-	 8P14CjNAx+SJldZnCKo8wOp4ISc30lXOZu61b/bw+dTjgY8tulBruhQXe6qx9l+NspYI+
-	 6w70Mv5pjV+97rbIBMJojKdvtxd2rguz79wmFdz4q7RQzA9eLg9XSiUpAV2MhHs61ia8f
-	 2H74DIKaGZtvLJHPxe7YW09adzIK67dn3kpHu7G9JMqX2nLy7QaOr9lO4JTBXZck487QI
-	 POkY2pyAi29704Zv78h25crHLyXsyWneTdoCYWe2xD9M7g1ql9RCfQkiMlaGjTTeTlw==
+	bh=JAsEkvzbRwP/RyNB9iSQzWRtUfLd93NuBkz0+GIVWa4=;
+	b=UqaeXvyiu7MDEcAeDoUHFyx+D4oDaFOc1TBO5LELaa9hx3P6aAOogi0dR7lp8mGdKa3C
+	 G8JL3C9YXzmvXTTLOC9vdW8LkwGnHFxHg65Ja7LLOdLb9wl8MtYoMuo506cg51PVEVAZT
+	 hKd0F9WnhWNkJ0DdSsxQwAwasYqF2FeK9lzZghzKVtI++nTcAsDTpOJbzGion5DLUXDYL
+	 pLtN5qXhFuoh1aVeVCztnSLOJDmwHFZyjhn+famkkBX0ZkfexIvMb0axmUaIr7RsfL7a0
+	 yT75QeB7rsoYbnlkqQ+IeRQ4q2AMlmzg+8ii1IJe+RvJGpFfycyhAgTTAJztokcrxpQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l6XPyGlb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PmXuAy0G;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C9C3606A339;
-	Mon, 30 Nov 2026 06:00:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67804606A32E;
+	Mon, 30 Nov 2026 06:00:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l6XPyGlb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PmXuAy0G
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796018431;
-	b=RqovTf3AOimCAwVJwvoY/T2DMCuTg+9chWo9Ui+HxXcYOaB49sQc24zrVGZvr1Vmu0e3
-	 SZDyFB/ZrS+YU6KoSV05tW1jHs5yFOIR6WwH0ISHh8fdyIXJh8g+jPaMwQmRIWW2Z3Yrq
-	 kIRo8mjZjkS3XfkoKW4eGt84ouHCeqta2TOJ4aIHtD3U0Nq0+1J4xgMo7x/urBb0ESCZK
-	 vuSkeHSorerF3v1Yo0e1U0euWBxS7UxmCaK6BJpRl7cuOhC0i4F1k1IfqL4a8VvD/Iccn
-	 zri2hgra215OymmUbKoujxRsmkqIcIiZgTP3RZLw5p++RETbs7uTfL1Bu7ME5Gqr6AQ==
+	t=1796018428;
+	b=cEOvk6juIedw6xBx7XLmWPNTFb/55CxeuSQ5ZhV3a5lNM/O8t2vWvH8pVXhmchEYg6Lm
+	 EWUHfyh56YzApBG2iJ828W1KpaHkcM0ahJDHuM2zo+gKalIR4hGTdROelrLF1YjWCTbCC
+	 eRYldeDULkLUYSg59e3VkqfGdYNzNqGvZ6ydILoqbJBc6TKGmYAynQ62LNR41dS+w+E4l
+	 n/K3kHgKcoGTvdUYpBPOAhht+e2a0CpNAu3upChRsQAiUFg1WKu/tVdMehTlWnhIxlwKC
+	 L2BxONhTT0HfOnN8kNd97z9Vi3HruTZvXcEex70FSXTe4LEnpfnwW6xGje2kEhcoWyQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796018431;
+	c=relaxed/relaxed; t=1796018428;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QrWnLWXptaI7oriXMk4Ca9YxiNdEuz+8bjPeLHA7FDg=;
-	b=gmt1FSYkw9YOQ1KekPs7z4Z2QQWtITqRYeaVgAWQaK1guWvHlm+UZOXm2BOloNWA4zvL
-	 YvgGG8qZliNVvASfH8VeBuyfET6evYuAR4/p56XQ/mfA5XY61Nl2p7i1XXkhfrkExX4Ph
-	 FKEaM5kS08pASM80qKwCLJGFSzLLOs32OiBR3S5Q37jyB7c8PNdAYptxgQeyI1xhyZJqZ
-	 LCkZaybehEckj3+f2imCj77pQekvpVASO0B/JgujAQCvby3y7c9jToMhS5kzN1S5hPLPO
-	 TyMQY98WDGRtjn3rJ4N5btyjuXrecPfpLRvK93Pc5LQl0K0mCGNXzKTMVAxNj3CNwsg==
+	bh=JAsEkvzbRwP/RyNB9iSQzWRtUfLd93NuBkz0+GIVWa4=;
+	b=KBWZgfqeRcHIz6InUP4SPQv0w0/SLtxGOcIxZIAlnuLZmwbhxVib/q4Q16qabxQN0qlp
+	 sJ6PIjC9jnl1AAr1BEaACei2dX3NZPOFdskpbGU9VyGegL3HBjzqoBOy65noLFN+4ZsXS
+	 5jdhhVwUKH1LdY4szrMsRAvj6/n7zujpI/73gYE9GX3VhxRqPbYky5qS0+bloys7Gqpiz
+	 PBAVkDdT/F/NiO9xyLkyK1tGyGXoX9TXOXXrqoK5Ca0Tr9qwwo1wkifQLbFeMeDPNfXf0
+	 FkJyNwckUmOgHq5dSczo3xbLEoT64UpJ5Z2ytJq5tJRf6YP4rgpm3BBGfmdr/9vm0uQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2EE3D1F00899;
+	by smtp.kernel.org (Postfix) with ESMTPS id 4FB801F00896;
 	Mon, 30 Nov 2026 06:00:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796018431;
-	bh=QrWnLWXptaI7oriXMk4Ca9YxiNdEuz+8bjPeLHA7FDg=;
+	s=k20260515; t=1796018428;
+	bh=JAsEkvzbRwP/RyNB9iSQzWRtUfLd93NuBkz0+GIVWa4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=l6XPyGlby3mtb5JZkXcLQ+V4Hi9z1ZdWwA/6WQHjANSgIWZczQ5epU0rEj3eKFWn2
-	 00T6aWxhIO/ZFMMN35oNgKqRbiUdsbc9mu7w7IXQAm8985fowPMC53TSb6+6y6zDay
-	 Rq1RzANMfW9VGfmmzxSty+MdqWBHiwfYyQwHF761GHWQDq/fWQIuhganUMcOPH/W4K
-	 qC+h0g5cS+1F6hoeLxS2g3TQhxAPHEfFr3iDyckkmECVty+kIKVs2ND5eNS6Qi9HzV
-	 q1xJrSyaHvcOsPIjl9UXPSg5t1ikUtT5ljkTp4ZWwbqgbYYlkGbTY1WbHnqktU/v8E
-	 fElXcVIXYYhEQ==
+	b=PmXuAy0GYLCMI31VYV/yFFHZ5j/QnQUkI6TIB9T1hpxJoC6JLF+3ao2Bb8Ij1RHNS
+	 LOP45YD9WYzWlxFDDrGDu6hfzix6cE8aeY8yo7hYx6GJkPxJB85hCtg2Hu+3w/frw6
+	 L/X4XQgYuEoKxDmQn4sM7+0rJCei2S9sVZ21utb17Cv68pfhJcvfBk5q0wWk7kqwA9
+	 drdMaOKuI7RZypHRqhMyyQvzU/vM7vWb8WJCKdFFVELIyHZeOOUX+qpDg+/MNig9+f
+	 tl3jgVNNB1z0acWzSRSpc95cpWDUs60lXiT2DYqLc3nFgxZT0YF8EbLz915Uh6xbez
+	 H9bDLmQN80tIA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AFB6D4E6B1;
+	by lkml.kernel.org (Postfix) with ESMTP id CFA684E6C4;
 	Mon, 30 Nov 2026 06:00:24 +0000 (UTC)
 From: Demeter Barna via B4 Relay <devnull+me.fromdisposition.org@kernel.org>
-Date: Mon, 30 Nov 2026 05:59:42 +0000
-Subject: [PATCH 1/4] dt-bindings: vendor-prefixes: Add Razer
+Date: Mon, 30 Nov 2026 05:59:43 +0000
+Subject: [PATCH 2/4] dt-bindings: arm: qcom: Document Razer Edge
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-razer-edge-v1-1-7cc9274057ab@fromdisposition.org>
+Message-Id: <20261130-razer-edge-v1-2-7cc9274057ab@fromdisposition.org>
 References: <20261130-razer-edge-v1-0-7cc9274057ab@fromdisposition.org>
 In-Reply-To: <20261130-razer-edge-v1-0-7cc9274057ab@fromdisposition.org>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -92,11 +92,11 @@ To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
 Cc: devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Demeter Barna <me@fromdisposition.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796018424; l=811;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796018424; l=902;
  i=me@fromdisposition.org; s=20261012; h=from:subject:message-id;
- bh=lG/mel5yQVFoK8DE0y28/tGK1uqIE/adjABFJlCpgbI=;
- b=9Po/+63rU1vfo2359Ph5VfX8eO2WDAh92mbYsUk/+8XIqDtFqDzJrmym9wZHiFigvGuLQCIfa
- yPygs54MPoCB+IT4se0pdPhOGDANVJ1WKkns0EFX+WzNhU8mZFN+VVJ
+ bh=XH+8MIvBVq/HxaQm0BgZUh+pjd6tMNOzT2a0qhklUTI=;
+ b=5kHHfewCuM1X5IkEXe95T8MggaDtNzTyE3r3peDGstekm75hJs8GcdYBqQ2x8Rkh/WMp0oVbm
+ o3vByFjp3r3DO52PQMgPJu6AbIGXFhyUZwhuMZ/IqgCiw+90AhEMwHF
 X-Developer-Key: i=me@fromdisposition.org; a=ed25519;
  pk=S0QFlGq1BQEaAtPPdAH8YKEOXMeRuSkTgctXuvtU+1Y=
 X-Endpoint-Received: by B4 Relay for me@fromdisposition.org/20261012 with
@@ -107,26 +107,28 @@ Content-Transfer-Encoding: 7bit
 
 From: Demeter Barna <me@fromdisposition.org>
 
-Razer Inc. makes gaming hardware, including the Razer Edge handheld.
+The Razer Edge (codename nicole) is a gaming handheld based on the
+Snapdragon G3x Gen 1, an SM8350 derivative. It is sold as a 5G and a
+Wi-Fi model.
 
 Signed-off-by: Demeter Barna <me@fromdisposition.org>
 ---
- Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+ Documentation/devicetree/bindings/arm/qcom.yaml | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-index d307d3f62..4e11de551 100644
---- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-+++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-@@ -1435,6 +1435,8 @@ patternProperties:
-     description: Raydium Semiconductor Corp.
-   "^raystar,.*":
-     description: Raystar Optronics, Inc.
-+  "^razer,.*":
-+    description: Razer Inc.
-   "^rda,.*":
-     description: Unisoc Communications, Inc.
-   "^realtek,.*":
+diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
+index a71577958..c2079b07d 100644
+--- a/Documentation/devicetree/bindings/arm/qcom.yaml
++++ b/Documentation/devicetree/bindings/arm/qcom.yaml
+@@ -1197,6 +1197,8 @@ properties:
+               - microsoft,surface-duo2
+               - qcom,sm8350-hdk
+               - qcom,sm8350-mtp
++              - razer,nicole-5g
++              - razer,nicole-wifi
+               - sony,pdx214-generic
+               - sony,pdx215-generic
+           - const: qcom,sm8350
 
 -- 
 2.53.0
