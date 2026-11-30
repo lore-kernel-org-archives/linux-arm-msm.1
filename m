@@ -1,45 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048852;
-	b=p/sK/GZ+RnIGClCRZBYqQqhU9EeeMq7R7IvZWot/aodXAXuhRdF6aq9czTegTzG9LJsD
-	 qQUkWbxucjAa5cvS/qVwjnbL5YL8b6vTp8uKPWOOhRYXDooCQ+J6Vx1/aLkw8QRbTjfYG
-	 LMFFKTWuFKWXxNYs4emFtv1FgBtOgYUK6ch6gfKFHYuN17EMXVA5CSElDiuO1S94QFg+R
-	 HCFm/3bhUokBaLnCkSceqtwdL0cx8UWxV5DGFN5IVoOE/Zit//QZ6+IeedB1twqJvLlK2
-	 p864bm8QuB8yPnwwx1rdksVI9Y1OMipew+Ms1+RiOAlqPZzO9LgOLbicpzlIC0yr6lQ==
+	t=1796049053;
+	b=qcLWs2nyWTVHlW9bWdx6U5jPRLFy68nZNVcYNVfTKkkJT4ZgOaR1j4Up5pM4TAxDc4NC
+	 FL0uggbGt8oUIW9XUHGEI4JfjzHE1kKMNNbkoqVgL99iZWZU4Zwubw5LMgh4q/YDz6Pot
+	 Z8OsNbODI86aULP3IK2AGJKGoNy3E+ECk3owMoBISqvRfiPm7DBuyWGldwgklannCGwYs
+	 q4ELUAcJHgXVByNRVvN2/5/m/4PSY0Rd2ciYI7mrH0lteZN1cwP/TUj9UNNsyki1fY9pN
+	 QMIzZ5X31TsvbtEENEvbHdJ+RIY327HtF57nkDlLK/Sura1EP5uk8PXdYTp16b2IQ/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048852;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=NyeIgSJs/fzIGYSr0sczwCnF4Zag3Rdr5n/Bd1JsXsA=;
-	b=KPFIYH0ZTxqnHOA0vgGZcIP/2x9pUAFWL/Ooi+HJ4T/K6jkrl05AdwgI5c0H43n1KLMT
-	 qJr2ccbceRfxQ3RVRFgUtWrz/Gksx8PqjG5BSLKdxb9jJfhwCGYf53/svewCFx9LkzzQI
-	 v/bWMgj9mXbR42/kMRaMPx1OnjbamBAsxzyNSVHd6ZkHZWltnQ1dMD8myAiMenTdqrKCT
-	 /s0uJ35ZCPpirrlWOeKmQCqNeo3aPxfs/DxR0QmX7gcV63SJEnzgH00IVmlb78iz+0xpi
-	 If9FztLZdIk1sCYeU+wP5RTXmzd+fTeyv4ktJc2jtFYVe0g8KNUY74oMUzeZvUyPH+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796049053;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=jMCVu4DU6cKVA3+HhdpOlk/bG3HkufIEPptSCT8Fetg=;
+	b=H6cZSEt6Q02bq6DICeLLKAzUkYGk2+2G5tngcE7AJu7h71AMw1h1pyJBNcUcwmROpi57
+	 QEsMMY6RHHMn7B+3zT8EgEiTCJCxc4iqySbHPUBhmypPfu2+pBXgFWRssWSMny7vMuh5c
+	 ctYz5emb55ad+xOAEfs5l1vuUsvH3j/8ow69vF0TgEDbU9wMi5zPLrn80lfEZeHf8cYaK
+	 eI6WpeXhszEg/XY3UKa/5E+DCIp2i2PrTG3lDphidcgPpd/kWuvVLPMM25FvyQiEkYPZq
+	 z8JXMJLoWhnLTOy58mVT0j7yprWkf/SSBwWL27LQ0u7OsnM+jzMF40MI9GSv92/UgxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cMQd3ARQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=en7ax5gl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF4AB606A329;
-	Mon, 30 Nov 2026 14:27:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2487A606A325;
+	Mon, 30 Nov 2026 14:30:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cMQd3ARQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 423E01F00897;
-	Mon, 30 Nov 2026 14:27:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=en7ax5gl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 869461F00896;
+	Mon, 30 Nov 2026 14:30:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796048851;
-	bh=NyeIgSJs/fzIGYSr0sczwCnF4Zag3Rdr5n/Bd1JsXsA=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=cMQd3ARQRP3bZAp0vQV695M55i2CSx+8OFfhYVJblNJ3vwLoc3JLojILeOz9M076S
-	 2/oIL81dna6ITuOZXg8Hv7DevLaS2CNKFuXM1P47lMT/cn/I0lyCD3N+GBoorfCdRC
-	 TeL0BxAQiEkG2MF39+7UpxTHrEmIAZcpatpgbK9y4MCwBMqr1Ye17KgdnrL70lk3x7
-	 W8Xv736ERYhCfR2DGgEYh2VGNdHuWRbLTw8eOwJtQo6NNx2462RKz8MCk8PJDDtFEf
-	 RkwkKK7+c9mipJ1YsIKAFnme0snops5It8tey/S+UuMIKJ9I3ll1FIfozFgJ1ge1Eo
-	 IScgfKrQ6QdPQ==
+	s=k20260515; t=1796049052;
+	bh=jMCVu4DU6cKVA3+HhdpOlk/bG3HkufIEPptSCT8Fetg=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=en7ax5glWSUnmuyJ7N2HA5tgnKNRDkgbVPRvfM0AiahS7SwMucuMc+oY4kLVgf8OB
+	 KSqLxGbI3jnlVko5bnnkr04/Kj2NDKT85FChZFxqca6yt0e+H2M4rL0KlR0xU0BTCM
+	 eV1N6g2Vj2JIZkhmc3wL45pdMvzCMKf66Xg/ChOC4ZJrNriPHwV0VzRmiSsOgtfx9j
+	 ubJ3kDrmriEYDmXZ6MDefo8F2yggsVL3rteF4hwd/PZmTJbZJGU1XwDhTT8lSOpIfO
+	 WLvzYcErWqxVnJEjiaZCq3gAhU8X3DFdN1c26uOfp2o4/WxQcGI95/z/uN/QP8ngSp
+	 hFT7J16DVDVrA==
+From: Mark Brown <broonie@kernel.org>
+To: Liam Girdwood <lgirdwood@gmail.com>, Cong Nguyen <congnt264@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261128164039.1831620-1-congnt264@gmail.com>
+References: <20261128164039.1831620-1-congnt264@gmail.com>
+Subject: Re: [PATCH] regulator: qcom-labibb: use the platform device in
+ dev_err_probe()
+Message-Id: <179604303634.253439.6911609186261922134.b4-ty@b4>
+Date: Mon, 30 Nov 2026 12:50:36 +0000
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -51,81 +60,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 4/4] media: iris: Wake up blocked clients when the
- driver is removed
-From: bod@kernel.org
-To: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Hans Verkuil <hverkuil@kernel.org>, 
- Stefan Schmidt <stefan.schmidt@linaro.org>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
- Hungyu Lin <dennylin0707@gmail.com>, linux-media@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>, stable@vger.kernel.org
-In-Reply-To: <20261119-iris-handle-unbind-v3-4-52d467a13907@oss.qualcomm.com>
-References: <20261119-iris-handle-unbind-v3-0-52d467a13907@oss.qualcomm.com>
- <20261119-iris-handle-unbind-v3-4-52d467a13907@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 14:27:25 +0000
-Message-Id: <179604884531.1329975.8372974849481692297.b4-reply@b4>
-X-Mailer: b4 0.17-dev-cdd92
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1872; i=bod@kernel.org;
- h=from:subject:message-id; bh=JujaUXnsHlo0PaUg11SOR5HfJ2p4JHg2lNJPb3ogb8U=;
- b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrDYfNvn5nBTDS2salRvRD+POWmJZEOL5CM+OFP
- cYNbY9LzwGJAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCaw2HzQAKCRAicTuzoY3I
- Ol1eEACEfdcpSe0pqXzYbon73EQAHzepdv6/VtZzTHu6mmg1I6tWnOO0XjU5D5/xSU7Wm5hxVHr
- OvopERMd2QBZF9BesnINKET/LW3H82V/JjYeWQt+N0D8veUgzEmk1Hnh16U6gO9jirvaGrYlBJf
- KYZb2p83usgnNLIp4ro9c5t3jzaBQoi0I53SPJp5wl8hqxo+cgtlOXf5Mi9uTwPIanfhLYdwZTY
- x3+raXvEDbh+rQ4o8D7wSHH+3YQH7j5LwGnZ8IFcrzNZhrJjYBKjTGX8qvwIbutKurRB7MYPw6v
- Y6l2mOlkWSD2WskUJqA7BHNG4BI/Pr4xZpqTnw5NZtSgoY3AZw62Mbh4d+OiTNNNjqgRMNn5ls5
- zqmmXaysxoPLvKnhFJ8MvropPytl8dyYUPpRoAsdukkSqWQV4QNLc2xMz1mQLbCe50clJleWRqB
- ihX0vU+orLWN/3f9h6fZjeXSS0/LwfBWnw4Y9aSaXq+XHQ29i+GzlN1Q27kPG5ZhNFGjczTgi5A
- n7LTq4PKncjy8cLj5J9gUwsXLldsp+qW+8Hp3/akqWIHDbmq/9ts134iYQglNIOrz7papozCO4E
- 6f9TfNg6Ixa/DdRN6xIXifB/QCGjxfPnDBcP4xHkNrzTlQnXROqIz88LOhZ9HtgPERelDl6duh3
- Y+ghnAdyWGeHApw==
-X-Developer-Key: i=bod@kernel.org; a=openpgp;
- fpr=E693FB2AABA36DE117AB6FB422713BB3A18DC83A
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1157; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=JZsP5eyrihyYrO+rL23vOnocfirDnzV2+su4LgmCkcM=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ5O2YqTvo2W/GU8KGA/tyrgrMW8bBwazYdaQvanDQ5q
+ +3bwkelHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZjIzFqGf0Y1jx3W/YwJCU3u
+ bDvgpzz7+TdtPoZkK+fbb7TOSt2W3crwh/O56zQd/YPP34c5bMi1DWHpPlm+dtXmhW9/feeNTph
+ 1nR8A
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On 2026-11-19 17:15 +0530, Vishnu Reddy wrote:
-> iris_remove() does not wake up a client that is blocked in
-> VIDIOC_DQBUF or poll() on an open session. The client stays blocked and
-> keeps its file descriptor open.
-> 
-> Flag the vb2 queues of all open instances as errored after the core is
-> shut down. This wakes up the blocked clients, which fail with an error
-> and can close the file descriptor. Skip the instances that are already
-> closing, as iris_close() releases their queues.
-> 
-> Fixes: 38506cb7e8d2 ("media: iris: add platform driver for iris video device")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-> ---
->  drivers/media/platform/qcom/iris/iris_instance.h |  2 ++
->  drivers/media/platform/qcom/iris/iris_probe.c    | 16 ++++++++++++++++
->  drivers/media/platform/qcom/iris/iris_vidc.c     |  5 +++++
->  3 files changed, 23 insertions(+)
-> 
-> diff --git a/drivers/media/platform/qcom/iris/iris_instance.h b/drivers/media/platform/qcom/iris/iris_instance.h
-> index 771269e705d9..cb84753e4f91 100644
-> --- a/drivers/media/platform/qcom/iris/iris_instance.h
-> +++ b/drivers/media/platform/qcom/iris/iris_instance.h
-> @@ -50,6 +50,7 @@ struct iris_hfi_session_ops;
->   * @icc_data: structure of interconnect data
->   * @m2m_dev:	a reference to m2m device structure
->   * @m2m_ctx:	a reference to m2m context structure
-> + * @closing: set on close, skips the queue error during removal
->   * @sequence_cap: a sequence counter for capture queue
->   * @sequence_out: a sequence counter for output queue
->   * @tss: timestamp metadata
-> @@ -98,6 +99,7 @@ struct iris_inst {
->  	struct icc_vote_data		icc_data;
->  	struct v4l2_m2m_dev		*m2m_dev;
->  	struct v4l2_m2m_ctx		*m2m_ctx;
-> +	bool				closing;
+On Sat, 28 Nov 2026 23:40:39 +0700, Cong Nguyen wrote:
+> regulator: qcom-labibb: use the platform device in dev_err_probe()
 
-There's already a state variable, why do we need another flag ?
----
-bod
+Applied to
+
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-7.5
+
+Thanks!
+
+[1/1] regulator: qcom-labibb: use the platform device in dev_err_probe()
+      https://git.kernel.org/broonie/regulator/c/21cff6dd85cb
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
