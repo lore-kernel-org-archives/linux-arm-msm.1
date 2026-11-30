@@ -1,104 +1,105 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796078432;
-	b=Fce1QHLs2eopdurB31XXz2nod91liRb6lfVvoKdZfI587TshZceqlQ3Y7D4Ko9wrcOki
-	 BdW5nVNbHTifQnBMS+j247f2KjWIC+Fw/71MPFBk+ViDSDqA4cue3BPErr3KSLvT7W5JK
-	 7rT55RGTBHKh3RHWQwyf/LNbWJxDWRpDDrRiu2aPyK5NpXuefN/1C3wkWW6pNdwmqBMsQ
-	 K0PAaEUx7OlgeGZcstV9kC8TMzprKntLobKIIR/uviBNckCpg5Eap0RoheeDOIh09OC8c
-	 WPhqCsRtwmL1A9Hayhppa9kijbpelybcLknzR8UgRn6SQizOgyiAbqKZhDI45jOXbKg==
+	t=1796078434;
+	b=CvFBfkJPrFmus0PJk+F+027wk9QMD9kpbB3+5QWKn5qY2NZhROg6Zuyq4cIBiTWb+5Z2
+	 Mm0N5dcxO7LwrzvcOuLwZeqQ2MgVOqRSb5QheRoPr3SnTDnQtLUdKOlVNr3RKXEjW8Fai
+	 449YQiPmICmy/HRAJjAXKqK3WgAaBgeL1tiLgmu7FonLZNI+lbrgkY7wYfFfKm946IM+t
+	 EfqMUqByUpIG5JhpOohkkYJxN4XIGna5bT+YB6jGylfWqf7tO7d4J7UxV9Rpotp9ChO3q
+	 qEsXnaAkRDTBei8x4OWQg940816KEb7pK0P5gmSCWRbfiwsT8eshIEiav2r8NEYWQtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796078432;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796078434;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=IV5KP2kFg37VY9giXGuFf/rCi7TXj7HTUConjf2lTII=;
-	b=Z3cHEGjyDB48cgt4QCZxGHyYIUEumvr9hIw1/dCoQJmyc435jJVBLuFYH4ErHgYQI2cE
-	 lo2SHLZggKEYnzHzt7ReSjA9Yz6hxtbxcDkF+usCAwkRnSRbjjvXcdtJ4QYZ9/jnkJvIG
-	 hYVV9TJayWwgLU29w65capjb6I7qQ39q7TzfMs18nVcR90te/FDej6Bvq3MUJnOGl4nMv
-	 VSdAPjtGWCwuM+qIPMBkuqUyF2H1WOlq37T4uPDUEe7YzLynFrm7DIaIUdZNnOxwAS5Le
-	 hp8gUJk2FG2x6GynJng28vFARL2FwDNxxF+oTKD5ESpTM3l0HTIxZ2nr3/pLYQD/L3A==
+	bh=8G8smYH4Y7LoV2oBlziDvIdwLCw9WLSumuJ1Bp8fppI=;
+	b=vF2uHzcPaWgACvuNrqfMJVB/crD5+U7HRANbjPzP4oEsoDrWslm+bcExvYzHPq6FYgsS
+	 HrWtaLtU5G4r7KoKLDKbLhNPWZ2PvNJzXOwnR/cJ+4S6fdleDPlKn2k9+tDN0UZXctYy9
+	 1rf9MAI/cW0BAFRJ5ihZ+rG5LQkQGUmPpyJaNLCBzORfvTwRPZ3Hc0rXCEZ71qURZAwMo
+	 2H/83nCHpk/BB86jur1y5JZGRmvwn2g/S86bFAyjCjE46b0d12Vsyohs/Bf2FbcU3zb27
+	 kLgZqv/D4yFQO3AeucNjth0NveJCLLI7aXCvHw/5qS8BQuoNlVer6DIyNVukuRL5Rhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BQsv+j3S;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TVJaoZTZ;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mgMg8bDm;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=R2uanBxV;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70D9B606A327
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 22:40:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70D9B606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7740606A327
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 22:40:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7740606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BQsv+j3S;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TVJaoZTZ
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mgMg8bDm;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=R2uanBxV
 Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUKQB5E4082920
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 22:40:30 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUKQB5F4082920
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 22:40:33 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=IV5KP2kFg37VY9giXGuFf/rCi7TXj7HTUCo
-	njf2lTII=; b=BQsv+j3ScmKvX6cTpjfREU+l3o98SDgirY+n8N+lfM9LxJ4eM5v
-	OWEGWtyAX89WCCS/VeczXAsYnZS4Uq9Nk0C7ljGKJM1sHbYefQVB1eV9ZCsXMLJT
-	9BM8ZZpkcezUrXstyR4tsI2rUGdPy0opDanpeFXUbFN6y4ShAr9FKGMBwb+z41LC
-	YyKS8IWyodsLZjzkbEOJnsFghtUzeQ6qt5JZxNpz5zgqF2PdRJRFGyhH8Pp9vzKv
-	YUu3DNSEOADIv9RENFOBxqJwfz62elGJrtEayJn9q1Ga3aV2sVWJCr3DSFbTNDrO
-	uuWaB5CaXICsU72vA3XaUVYped1BFy5WlAg==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j98udagtv-1
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=8G8smYH4Y7L
+	oV2oBlziDvIdwLCw9WLSumuJ1Bp8fppI=; b=mgMg8bDmSvS9h/75+ry0r3hwfXG
+	g77l1lRGD4LuSqVx6p4roR1Q29MDswrd/9eqdTgREvvdx0/5ZXgpT9ev9ZsN+t3I
+	5xFqfsfu0vA+ajVUltLfaDBGTkwRlcuev5BigGhWswIuTZ5Od8cdI4mTloOJQk04
+	OQa2LxI17hf1iE3+uLsfy369xlaUHPXSir+u9c3Dr+UeEaTviJG0BI6uzRRr5ioQ
+	qlvcW7FlP85E7iteCV9KRyI9OhaH6YXOEpjmlg811lo9O2QniFURUHnFk0IuHxyh
+	1DG63cq9I/td4OC5UGfwdz0adqqurWZ+LbAYxblppkZuggh37lzPYZvt92w==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j98udagu3-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 22:40:30 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-947a607ec40so1123074885a.3
-        for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 14:40:30 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 22:40:33 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93cb7f9bb86so2078272985a.2
+        for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 14:40:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796078430; x=1796683230; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IV5KP2kFg37VY9giXGuFf/rCi7TXj7HTUConjf2lTII=;
-        b=TVJaoZTZcPZ1phNqEVOM4hG7w98ndEQHvVQzmXhJsE1EXEBtOYor5fKDqdYySk/mby
-         dotauxe9cil9Q16JeIEWrsi4A1l4OfEr7WDo261QnXGc3eKNq7kYkaN1vstxjhKBTGfm
-         ko7NEj/kmFYIzthHD9XCQwAq46tx7X1YpM6oFiYkrPjEc0PZjZI+9aHPj2Sn951Rtnn2
-         CAydw/llKwl9H6fsE9KAVutYBUUpQZI3yYAEKJC4uUC0BXQlj07bAa8pSyeNIcj70Aqr
-         ssm5MXnkRVJUBNj904gesBSvXWaj5/0OA4IgdKNbRtqnHNXboGgcXtsjdNUz15/5fckS
-         J19g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796078430; x=1796683230;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=oss.qualcomm.com; s=google; t=1796078432; x=1796683232; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IV5KP2kFg37VY9giXGuFf/rCi7TXj7HTUConjf2lTII=;
-        b=rXXGiAvx9Kji020W1f1KCwCd7CYWuvDQ5hy0vq27MEXYBmRORnFZho8fxfdJmzQIfV
-         D8r2kZuLxbrjUb4jk5BqRN7ytAepdiAhFfuYgpabPSP7PQ6cZFLdNzG263YsE0GYLJ0O
-         wUDsa357DT2RDcyM63EDiOx8OOuyLrACBy6SUcN8d2E0PU1RRusS24sn+s3pqNnWEZbw
-         ChCGpvRpDcBgG/eBLzK08upGt0k3LUtGUVEqr5wnidPyaLh0tFSAtJTnHQMrqU3TOUBU
-         Bl3fVk1zLXVMJqvmYlSTYN2x+SS7TUyQmD5MTmEfqABxlyygEgw+/cRFk/RtImWY3Lww
-         EuCA==
-X-Forwarded-Encrypted: i=1; AL+hErEmMGz0JM/ecm5FvH74Yy1qRt8ZHYfhJ5Am829me7tOcMNl8ri37iJw1VTJVBj0eVh12BFALEnX8iBWUc3P@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ccK3Urqud/ZGFl9zRtN+jLU6Pa6gi7gU1JWdcWISyWrNN+D6W
-	fFxJCoNaSgf8DpMi8Xis/AYVY9Q0MLJfqCGjpaOOzO9976dB2AkdUctZE6izNe0/pl/9sysM/lr
-	gvNu7IUxaQ0TLbgwbj4zaD3g8lmDwj+hnXLyOhrEwJ9M67f9dbtJ1IlJLxTcdqHQ+/3RV
-X-Gm-Gg: AZFdTZealWlGWHJ8YxLr7sjG211HXftA3r8ZPOhMNI75e85ZA1ITNPDMenbDeXyBH6+
-	bh8Fc2W7EGnPnkD2WcsQNxln7t1NCDX+NFI1VJuDPEP02TWNb28uLrImqsSN4BMtKt60lZqPW3J
-	YQySdkPxcI/Hmh9+N4Z6++xIF9u6WL5Qqo065cA2Soy/jVqQBa897C1B8QQOKRrppJZEWjYy6Kx
-	BrLOrrBDl1JNbdlQJKayGOK6ah8C2smAFyFqRCb+luTXSBv1IA3GQkwZoaZQjiu8V6fMqaANnwQ
-	XcA4aQ+W3QIq7g5IxwkcQl3ZbyaX9Ky5RZoh7YMjzYzawFgS3i7+sR/++gO8wksGOBlA725m5zB
-	45QCZyNEKKo+g+xcsfx5ZLgmpMNMIJ0lA2tIgIdt/HAbQqEQ3Qk5wd+fJtgFpcxMR
-X-Received: by 2002:a05:620a:2610:b0:947:920d:3408 with SMTP id af79cd13be357-949bab188famr6789293485a.46.1796078429386;
-        Mon, 30 Nov 2026 14:40:29 -0800 (PST)
-X-Received: by 2002:a05:620a:2610:b0:947:920d:3408 with SMTP id af79cd13be357-949bab188famr6789289185a.46.1796078428793;
-        Mon, 30 Nov 2026 14:40:28 -0800 (PST)
+        bh=8G8smYH4Y7LoV2oBlziDvIdwLCw9WLSumuJ1Bp8fppI=;
+        b=R2uanBxVTvBG/NsyaRmdMYuBXs/8T2PPm61g/Dj0UwyDXNeKNE6HLjrjicCfaJ9awV
+         L0hOZc3Q8tBrfqyOZBkv/u1+qDOxHHPWfpcthTo5rDdEtdJu/OZvcIjUDuEV8Ay6ndhW
+         o873s7um2msO3nwvVltPp1O8jLmIe9GOeHL1oatGvtkpnTcSUWOGuje1/Egp2UiYcOAx
+         mf9qtJsgaew2/KH9OElqdQCzfcXaRXAFhsROEXHYEPsCMYk9GpftBJNJcfMWDz8OmyCd
+         HgboamgoqXci3PULvgIwyKeCdc0pFfF2i2kwhvjgnfjKl3+MwRWOGHuZXQDuAl2hb+qJ
+         ho+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796078432; x=1796683232;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8G8smYH4Y7LoV2oBlziDvIdwLCw9WLSumuJ1Bp8fppI=;
+        b=q/c+axXhOu/9JuFnz/mlOWNNdoG9nkhkDf7rte6qYAzL4GNU/blVx95YGDQkvuA6Or
+         oaYZx5l2GArWK6ohYtBbfUCUsDDU9jLA6TQeec5vxFo8VCaRHvuFc4UVUYkw4WTDKjoy
+         hbe9DW3YcQ3LaM89Pcw0KPNsyEuSkVkBrndrzgLInt6woGW8v+bPVO9VzjhVQj2FfP6n
+         bK5jDIbMgTo6rkwouzevwZ3W9GKeMRrAcXh52EBkv74LOcMUfdL5vvJ03JbU/syHz0CN
+         B7fwYoUiFv0DVsRWBShHpprnszerkKJXZKZNo0e+GVYnWJuyiSrKfeMbeeiRvlazEPM+
+         p8/Q==
+X-Forwarded-Encrypted: i=1; AL+hErHkxN6qEzmKDJ3hYodLYE6UzROTbmg6YJkmgEUwmNj+NbNHbtBX4F6uYinm/2q3Y9uo0oLlQ6U/oiBJN4mx@vger.kernel.org
+X-Gm-Message-State: APuU4Z8jP8Kth9S1lyzZMHlZgsdWxpXQnZtmMJGdx9fQSmJtgOC5OIYR
+	WnZgV3G4SgLVhRecl9FypEm8KFFl8WEL/HqvRWtlvLucESbVKMM53FkJ3W8YztdyY2ZPYQsaRQZ
+	jtxCqfDHd/I1tN4qxWCRYYve1aJHUT4EF0CL4xCk+GkduK1gCeuPij9GMTy+W4KMUxy4O
+X-Gm-Gg: AZFdTZcAy8Wln3hKZMjO0kys989LcwZcipV3PEjKYnZPv/nw+RXPPs9shc5/sdoY0wk
+	fFsMWAHkQ9hx629rAS1j8raKacTgWzUlPHCS9r47LdF/85KQCY2W9QzznnGpjBNHE9wPGvveMzu
+	zOSCxXiwyKfp2VmYOAynTjcJraP9ItcKciKdiI3P/JwYQdTOlwDbQJK/V+iVHr7i9d7PEXocehn
+	CHwgUji36bdvUXOXT1guJ1EWw0izkEZNizxBccKuB6omAADsK8F7+xRu4XN/4SVE1yN0wCWvX8C
+	xhQDSxxy36yXT7Q9YYz15g5vUOaqASUwaBP1zs++o8RBttwp+z7Umw0o5aoxZNYVg8cnKAb0T0p
+	EqTT0uFCLXsrEPgRVBBbl/kjstGQvaaP+gdRxWrI/R8HjGFbViJCdWov1qJ9xRn+s
+X-Received: by 2002:a05:620a:2a0f:b0:93f:2aa8:c550 with SMTP id af79cd13be357-949ba95df8cmr6336866785a.26.1796078431834;
+        Mon, 30 Nov 2026 14:40:31 -0800 (PST)
+X-Received: by 2002:a05:620a:2a0f:b0:93f:2aa8:c550 with SMTP id af79cd13be357-949ba95df8cmr6336858685a.26.1796078431050;
+        Mon, 30 Nov 2026 14:40:31 -0800 (PST)
 Received: from debian ([5.133.47.210])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb42absm66697503f8f.1.2026.11.30.14.40.27
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb42absm66697503f8f.1.2026.11.30.14.40.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 14:40:28 -0800 (PST)
+        Mon, 30 Nov 2026 14:40:30 -0800 (PST)
 From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 To: Vinod Koul <vkoul@kernel.org>, Bard Liao <yung-chuan.liao@linux.intel.com>
 Cc: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
@@ -110,10 +111,12 @@ Cc: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
         alsa-devel@alsa-project.org, linux-sound@vger.kernel.org,
         linux-arm-msm@vger.kernel.org, linux-doc@vger.kernel.org,
         linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 0/2] soundwire: multi-direction stream API
-Date: Mon, 30 Nov 2026 22:40:16 +0000
-Message-ID: <20261130224018.20359-1-srinivas.kandagatla@oss.qualcomm.com>
+Subject: [PATCH] soundwire: stream: add multi-direction stream lifecycle API
+Date: Mon, 30 Nov 2026 22:40:17 +0000
+Message-ID: <20261130224018.20359-2-srinivas.kandagatla@oss.qualcomm.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261130224018.20359-1-srinivas.kandagatla@oss.qualcomm.com>
+References: <20261130224018.20359-1-srinivas.kandagatla@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -124,24 +127,24 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA5MSBTYWx0ZWRfX8LIKdzYgZbh6
- axwwu/HkSkEZtmmjuFpglZuAZqHB/6uH2EDdR+D/suA1YRCxo+nGuKQ5iNBkXVniVgk2oGzdj4m
- g/EeFzRakl6UFQoWxG0G+75jxXWFs6Y=
-X-Authority-Analysis: v=2.4 cv=edqo7LEH c=1 sm=1 tr=0 ts=6b0dfb5e cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA5MSBTYWx0ZWRfXw0c9wFA4fJdO
+ M4VC86SjY5HsYBPSF9sNue2wWk3uP9gsr54YyiIuiRW3unURIR8dAfd3TOQvWWHvPa88tUv6BKo
+ C5+b+7Nu1/strlv+T7r8+f6ZUDRCTy0=
+X-Authority-Analysis: v=2.4 cv=edqo7LEH c=1 sm=1 tr=0 ts=6b0dfb61 cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
  a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=tSXitxaNE1rt3D8SdI0A:9
- a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA5MSBTYWx0ZWRfX60I0t0iAowub
- 2WbqAJCDDdxZML7ccSN3TyatPzczYYUiDI9/Amr97uzs5WLozhmPzx0mV4hHB7C9zhUMx6IU/12
- 84EgpoMTAg2l/PX9j3gsteZLalvh2lwcuf7sC+7UUDn2kXyb6+BO6JhLg1p8uRI++kflLxNVB+u
- ywr3flMjB8Bx8fTykoR84gSApWY/SAF+i4ccfCfHMq6/OfgOx6ctDY8AGX5Jte6CRK8Y3qpNUp+
- jMywwRgB7qLP44X6sRYxC5d8W9nEyq/HhVTR4zWo5lPn6hsygmCMP8zqLeZwuzRJOhLY4X+SQXy
- rhl8u7r68CQaZ6J6o3yEv7uzSkds8u6Fy4e4/AmUTbTFumSE7Ka9f29VY4rUXC4OvpdPR0YtKiv
- ie6iO8lh+2GY5BMEHWj3DQqidj6K/kbamcjLzOj3QR/h4zcXHmxq6fxAXb+Xmra4rPzrLzByczO
- RdmWZzHx4y+DBe2WAoQ==
-X-Proofpoint-GUID: 5t7LyOQtzxzvftiST0Em9eICVwzfGLgC
-X-Proofpoint-ORIG-GUID: 5t7LyOQtzxzvftiST0Em9eICVwzfGLgC
+ a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8
+ a=b_-vVuZpxMNaxh346j0A:9 a=IoWCM6iH3mJn3m4BftBB:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA5MSBTYWx0ZWRfXxgKhnUWfFLAh
+ BQ/SsEbOfhQ1JvWkZuV+1W9cCltRo7FHbtLWmyl8IBQKHT+NoKjCmnysXXrR88pSDTpXMhY+Voe
+ rlisU0uivRLhn9Hh3pWqV7OeEss9QW4/gnBQAX6pKidm2tjLPZeZKuC7nM/b/G7pduUjKRdZ2he
+ j29YoUhIvjOV5h+KGFygT2NTcccfX4cW/80oCRt9NySG14xf5CPBcv0hxpA6mcYz+zZAicbKdYT
+ rMeHjkidEqMiGCGP+e35Jts9lvUiZjf7lzXYn24tf+M2eGhE5fNmUATq2Glzg0f+BpJPU38F3u2
+ gnZoMO7nSff4rH8bln/lHhBDzAF8aOq64osUyse3Kbj0rRFTBOxMx6szuiuS07+4XVCM1U2HiK7
+ oxxdWe2/XC1PZ+2L3QWt9GIZFZbjNmeVyTrRmKKxzF6JBNfmPRRUPIiBScyKgVVWVq2e14FO2Ub
+ 1FdL/CDcJPZa66KBY9A==
+X-Proofpoint-GUID: -8An2xZaedAxg1EVT3XRPrJ2LuD5jhvd
+X-Proofpoint-ORIG-GUID: -8An2xZaedAxg1EVT3XRPrJ2LuD5jhvd
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
@@ -151,94 +154,337 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300091
 
-During Speaker Protection patches for Qualcomm SoCs, Pierre suggested
-that we should add support to multi-direction in sdw_stream.
+Add sdw_multi_direction_stream, a lightweight group that aggregates one
+or more sdw_stream_runtimes that share a lifecycle on the bus.  New
+entry points:
 
-This patchset is to start that discussion on how these apis should look
-like.
+  sdw_multi_direction_stream_alloc / _release / _add
+  sdw_prepare_multi_direction_stream
+  sdw_enable_multi_direction_stream
+  sdw_disable_multi_direction_stream
+  sdw_deprepare_multi_direction_stream
 
-Some SoundWire codec-codec links drive more than one direction on the
-same BE and the two directions are coupled on the bus: they share a
-bring-up sequence and want to fail or succeed together. The first
-in-tree case is WSA playback plus V/I-sense feedback on the same BE
-(DSP speaker protection and thermal/excursion feedback).
+A multi-direction stream group with a single constituent behaves
+exactly like the direct sdw_prepare_stream() path, so callers can use
+this API unconditionally without having to branch on how many
+directions a dai_link uses.
 
-Today callers like sound/soc/qcom/sdw.c hand-roll that: call
-sdw_prepare_stream() / sdw_enable_stream() per direction, open-code
-rollback when the second direction fails. The branching lives in
-every driver that wants a multi-direction codec-codec link.
+Groups with more than one constituent currently iterate the per-stream
+primitives with all-or-nothing rollback on prepare/enable errors.
+This already gives callers a uniform API and well-defined failure
+semantics but still triggers one bank switch per constituent stream.
 
--- DO NOT APPLY THIS PATCH ---
+The follow-up step is to split _sdw_prepare_stream() and
+_sdw_enable_stream() into "params" and "commit" halves so the group
+can program every constituent stream's bus parameters first and then
+trigger a single do_bank_switch() across them.  That is left out of
+this change to keep the diff reviewable and because it touches the
+SoundWire core state machine; it can land on top without changing
+the public API introduced here.
 
-This RFC proposes a small first-class object for the concept, so the
-coupling is expressed in the type rather than left to caller
-discipline:
+Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+---
+ Documentation/driver-api/soundwire/stream.rst |  43 ++++
+ drivers/soundwire/stream.c                    | 184 ++++++++++++++++++
+ include/linux/soundwire/sdw.h                 |  37 ++++
+ 3 files changed, 264 insertions(+)
 
-  struct sdw_multi_direction_stream;
-
-  void sdw_multi_direction_stream_init   (struct sdw_multi_direction_stream *md,
-                                          const char *name);
-  struct sdw_multi_direction_stream *
-       sdw_multi_direction_stream_alloc  (const char *name);
-  void sdw_multi_direction_stream_release(struct sdw_multi_direction_stream *md);
-  int  sdw_multi_direction_stream_add    (struct sdw_multi_direction_stream *md,
-                                          struct sdw_stream_runtime *stream);
-
-  int sdw_prepare_multi_direction_stream  (struct sdw_multi_direction_stream *md);
-  int sdw_enable_multi_direction_stream   (struct sdw_multi_direction_stream *md);
-  int sdw_disable_multi_direction_stream  (struct sdw_multi_direction_stream *md);
-  int sdw_deprepare_multi_direction_stream(struct sdw_multi_direction_stream *md);
-
-A group with one constituent behaves exactly like calling the matching
-sdw_prepare_stream() / ... directly, so callers can use this
-unconditionally instead of branching on dai_link->multi_direction_codecs.
-
-prepare/enable do all-or-nothing rollback: on failure at step N the
-earlier streams are torn down in reverse order. disable/deprepare are
-best-effort (first error returned, all entries walked) so the bus
-always ends up quiesced.
-
-sdw_multi_direction_stream_init() exists for callers that want to
-embed the handle in their own state (dai_link drvdata) and avoid any
-allocation on the PCM hot path; _alloc() is kept for callers that
-prefer a heap handle. Both expose the same lifecycle entry points.
-
-Patch 2 illustrates the shape at the call site by converting
-sound/soc/qcom/sdw.c. qcom_snd_sdw_prepare() and _hw_free() lose their
-hand-rolled rollback and funnel single-direction and multi-direction
-links through the same code. Patch 2 depends on the WSA
-speaker-protection series for the multi_direction_codecs dai_link
-flag; it is included here to validate the API shape and is not
-intended to land through the SoundWire tree.
-
-Open questions
---------------
-
-1. Future: coalescing the bank switch.
-2. SDW_MULTI_DIRECTION_STREAM_MAX is set to 4 - comfortably covers
-   WSA+VI (2) and leaves headroom for future TX+RX+companion-amp
-   topologies. Let me know if a different ceiling or a growable
-   backing array is preferred.
-3. Bank switching.
-
-Build-tested and exercised on Qualcomm X1E (Glymur CRD) and Lenovo
-ThinkPad T14s Gen 7 with the WSA speaker-protection series, which
-is the first in-tree user of a multi-direction codec-codec link.
-
-
-Srinivas Kandagatla (2):
-  soundwire: stream: add multi-direction stream lifecycle API
-  ASoC: qcom: sdw: use multi-direction stream lifecycle for
-    prepare/hw_free
-
- Documentation/driver-api/soundwire/stream.rst |  50 +++++
- drivers/soundwire/stream.c                    | 202 ++++++++++++++++++
- include/linux/soundwire/sdw.h                 |  39 ++++
- sound/soc/qcom/sdw.c                          | 113 +++++-----
- 4 files changed, 353 insertions(+), 51 deletions(-)
-
+diff --git a/Documentation/driver-api/soundwire/stream.rst b/Documentation/driver-api/soundwire/stream.rst
+index 58b05f2d0b0e..c8f593f2ee4f 100644
+--- a/Documentation/driver-api/soundwire/stream.rst
++++ b/Documentation/driver-api/soundwire/stream.rst
+@@ -518,6 +518,49 @@ typically called during a dailink .shutdown() callback, which clears
+ the stream pointer for all DAIS connected to a stream and releases the
+ memory allocated for the stream.
+ 
++Multi-direction stream lifecycle
++================================
++
++Some dailinks run more than one sdw_stream_runtime that must come up
++and go down together on the bus: for example a WSA playback link whose
++V/I-sense capture ports have to track playback prepare/enable, or any
++multi-direction codec-codec link where the FE opens a single substream
++but the BE drives one runtime per direction.
++
++The SoundWire core exposes a lightweight group, sdw_multi_direction_stream,
++that aggregates one or more sdw_stream_runtimes and lets the caller
++drive the shared lifecycle through a single API:
++
++.. code-block:: c
++
++  struct sdw_multi_direction_stream *sdw_multi_direction_stream_alloc(const char *name);
++  void sdw_multi_direction_stream_release(struct sdw_multi_direction_stream *md);
++  int sdw_multi_direction_stream_add(struct sdw_multi_direction_stream *md,
++                              struct sdw_stream_runtime *stream);
++
++  int sdw_prepare_multi_direction_stream(struct sdw_multi_direction_stream *md);
++  int sdw_enable_multi_direction_stream(struct sdw_multi_direction_stream *md);
++  int sdw_disable_multi_direction_stream(struct sdw_multi_direction_stream *md);
++  int sdw_deprepare_multi_direction_stream(struct sdw_multi_direction_stream *md);
++
++A group with a single constituent is handled by calling the matching
++sdw_prepare_stream() / sdw_enable_stream() / ... directly, so callers
++sdw_prepare_stream() / sdw_enable_stream() / ... directly, so callers
++that may or may not need more than one direction can use this API
++unconditionally without branching on the count.
++
++With more than one constituent the primitives iterate the per-stream
++calls in insertion order, with all-or-nothing rollback on prepare and
++enable errors: on failure at step N the API tears down streams 0..N-1
++in reverse order before returning the error, so the bus is left in the
++same state it was in before the call.
++
++Current limitation: each constituent still triggers its own bank
++switch, so a two-direction group costs two switches on prepare and two
++on enable. The public API is final; a later change can split the
++per-stream primitives into "params" and "commit" halves so the group
++can program every constituent's bus parameters first and then issue a
++single do_bank_switch(), without breaking callers.
++
+ Not Supported
+ =============
+ 
+diff --git a/drivers/soundwire/stream.c b/drivers/soundwire/stream.c
+index eccb279ea662..84d349c6663f 100644
+--- a/drivers/soundwire/stream.c
++++ b/drivers/soundwire/stream.c
+@@ -1884,6 +1884,208 @@ int sdw_deprepare_stream(struct sdw_stream_runtime *stream)
+ }
+ EXPORT_SYMBOL(sdw_deprepare_stream);
+ 
++/*
++ * SoundWire multi-direction
++ *
++ * The multi-direction acts as a lifecycle coordinator across multiple constituent
++ * streams.  Today the lifecycle primitives (prepare/enable/disable/
++ * deprepare) are implemented by iterating sdw_*_stream() on each
++ * constituent stream; this already gives callers a single API surface
++ * and a well-defined atomic rollback on error, but still performs one
++ * bus parameter recompute + bank switch per stream.
++ *
++ * TODO: coalesce the per-stream bus programming + bank switch into one
++ *	 pass across all constituent streams.  This requires splitting
++ *	 _sdw_prepare_stream() / _sdw_enable_stream() into "params" and
++ *	 "commit" halves so that params for every constituent stream can
++ *	 be programmed before a single do_bank_switch() is triggered.
++ *	 Left out of this RFC to keep the diff reviewable.
++ */
++
++/**
++ * sdw_multi_direction_stream_init() - initialise a caller-owned handle
++ * @md: multi-direction handle to initialise
++ * @name: identifier used in diagnostics
++ *
++ * For callers that embed the handle in their own state (e.g. dai_link
++ * drvdata) to avoid allocation on PCM hot paths.  The paired teardown
++ * is a no-op; callers must not invoke sdw_multi_direction_stream_release()
++ * on a handle that was set up with _init().
++ */
++void sdw_multi_direction_stream_init(struct sdw_multi_direction_stream *md,
++				     const char *name)
++{
++	memset(md, 0, sizeof(*md));
++	md->name = name;
++}
++EXPORT_SYMBOL(sdw_multi_direction_stream_init);
++
++/**
++ * sdw_multi_direction_stream_alloc() - allocate a SoundWire multi-direction
++ * @name: identifier used in diagnostics
++ *
++ * Return: a new multi-direction handle, or NULL on failure.
++ */
++struct sdw_multi_direction_stream *sdw_multi_direction_stream_alloc(const char *name)
++{
++	struct sdw_multi_direction_stream *md;
++
++	md = kzalloc(sizeof(*md), GFP_KERNEL);
++	if (!md)
++		return NULL;
++	md->name = name;
++	return md;
++}
++EXPORT_SYMBOL(sdw_multi_direction_stream_alloc);
++
++/**
++ * sdw_multi_direction_stream_release() - release a SoundWire multi-direction
++ * @md: multi-direction handle
++ *
++ * The constituent sdw_stream_runtimes are not freed; the caller still
++ * owns them and must release them with sdw_release_stream().
++ */
++void sdw_multi_direction_stream_release(struct sdw_multi_direction_stream *md)
++{
++	if (!md)
++		return;
++	kfree(md);
++}
++EXPORT_SYMBOL(sdw_multi_direction_stream_release);
++
++/**
++ * sdw_multi_direction_stream_add() - add a stream to a multi-direction
++ * @md: multi-direction handle
++ * @stream: stream to add
++ *
++ * Return: 0 on success, -ENOSPC if the multi-direction is full.
++ */
++int sdw_multi_direction_stream_add(struct sdw_multi_direction_stream *md,
++			 struct sdw_stream_runtime *stream)
++{
++	if (!md || !stream)
++		return -EINVAL;
++	if (md->num_streams >= SDW_MULTI_DIRECTION_STREAM_MAX)
++		return -ENOSPC;
++	md->streams[md->num_streams++] = stream;
++	return 0;
++}
++EXPORT_SYMBOL(sdw_multi_direction_stream_add);
++
++static int multi_direction_rollback_prepare(struct sdw_multi_direction_stream *md, int upto)
++{
++	int i;
++
++	for (i = upto - 1; i >= 0; i--)
++		sdw_deprepare_stream(md->streams[i]);
++	return 0;
++}
++
++static int multi_direction_rollback_enable(struct sdw_multi_direction_stream *md, int upto)
++{
++	int i;
++
++	for (i = upto - 1; i >= 0; i--)
++		sdw_disable_stream(md->streams[i]);
++	return 0;
++}
++
++/**
++ * sdw_prepare_multi_direction_stream() - prepare every constituent stream
++ * @md: multi-direction handle
++ *
++ * On error, any streams that were prepared successfully are rolled back
++ * (deprepared) so the caller always sees an all-or-nothing outcome.
++ */
++int sdw_prepare_multi_direction_stream(struct sdw_multi_direction_stream *md)
++{
++	int ret, i;
++
++	if (!md || !md->num_streams)
++		return -EINVAL;
++
++	for (i = 0; i < md->num_streams; i++) {
++		ret = sdw_prepare_stream(md->streams[i]);
++		if (ret) {
++			multi_direction_rollback_prepare(md, i);
++			return ret;
++		}
++	}
++	return 0;
++}
++EXPORT_SYMBOL(sdw_prepare_multi_direction_stream);
++
++/**
++ * sdw_enable_multi_direction_stream() - enable every constituent stream
++ * @md: multi-direction handle
++ *
++ * On error, any streams that were enabled successfully are rolled back
++ * (disabled) so the caller always sees an all-or-nothing outcome.
++ */
++int sdw_enable_multi_direction_stream(struct sdw_multi_direction_stream *md)
++{
++	int ret, i;
++
++	if (!md || !md->num_streams)
++		return -EINVAL;
++
++	for (i = 0; i < md->num_streams; i++) {
++		ret = sdw_enable_stream(md->streams[i]);
++		if (ret) {
++			multi_direction_rollback_enable(md, i);
++			return ret;
++		}
++	}
++	return 0;
++}
++EXPORT_SYMBOL(sdw_enable_multi_direction_stream);
++
++/**
++ * sdw_disable_multi_direction_stream() - disable every constituent stream
++ * @md: multi-direction handle
++ *
++ * Disables are best-effort; the first error is returned but all streams
++ * are walked so the bus ends up quiesced.
++ */
++int sdw_disable_multi_direction_stream(struct sdw_multi_direction_stream *md)
++{
++	int ret, first_err = 0, i;
++
++	if (!md || !md->num_streams)
++		return -EINVAL;
++
++	for (i = md->num_streams - 1; i >= 0; i--) {
++		ret = sdw_disable_stream(md->streams[i]);
++		if (ret && !first_err)
++			first_err = ret;
++	}
++	return first_err;
++}
++EXPORT_SYMBOL(sdw_disable_multi_direction_stream);
++
++/**
++ * sdw_deprepare_multi_direction_stream() - deprepare every constituent stream
++ * @md: multi-direction handle
++ *
++ * Deprepares are best-effort; the first error is returned but all
++ * streams are walked.
++ */
++int sdw_deprepare_multi_direction_stream(struct sdw_multi_direction_stream *md)
++{
++	int ret, first_err = 0, i;
++
++	if (!md || !md->num_streams)
++		return -EINVAL;
++
++	for (i = md->num_streams - 1; i >= 0; i--) {
++		ret = sdw_deprepare_stream(md->streams[i]);
++		if (ret && !first_err)
++			first_err = ret;
++	}
++	return first_err;
++}
++EXPORT_SYMBOL(sdw_deprepare_multi_direction_stream);
++
++ *  - A playback-only ASoC FE whose BE link carries both the audio stream
++ *    (RX direction on the wire) and a companion V/I-sense capture
++ *    stream (TX direction) that the DSP consumes; the two directions
++ *    share the same clock and must be enabled atomically.
++ *  - Companion-amp device-to-device (D2D) streams that mirror a host
++ *    stream.
++ *  - Any set of streams that need one bank switch rather than N.
++ *
++ * Each stream still lives in its own sdw_stream_runtime; the multi-direction is a
++ * lightweight container that coordinates the lifecycle.
++ */
++#define SDW_MULTI_DIRECTION_STREAM_MAX	4
++
++struct sdw_multi_direction_stream {
++	const char *name;
++	struct sdw_stream_runtime *streams[SDW_MULTI_DIRECTION_STREAM_MAX];
++	unsigned int num_streams;
++};
++
++struct sdw_multi_direction_stream *sdw_multi_direction_stream_alloc(const char *name);
++void sdw_multi_direction_stream_release(struct sdw_multi_direction_stream *md);
++int sdw_multi_direction_stream_add(struct sdw_multi_direction_stream *md,
++			 struct sdw_stream_runtime *stream);
++
++int sdw_prepare_multi_direction_stream(struct sdw_multi_direction_stream *md);
++int sdw_enable_multi_direction_stream(struct sdw_multi_direction_stream *md);
++int sdw_disable_multi_direction_stream(struct sdw_multi_direction_stream *md);
++int sdw_deprepare_multi_direction_stream(struct sdw_multi_direction_stream *md);
++
+ int sdw_stream_add_master(struct sdw_bus *bus,
+ 			  struct sdw_stream_config *stream_config,
+ 			  const struct sdw_port_config *port_config,
 
 base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
--- 
-2.53.0
-
