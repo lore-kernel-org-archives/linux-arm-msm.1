@@ -1,78 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795997675;
-	b=y1+h6dTxPDDaF7jR9jqTzl6cnTGL6CGXJkTIx3P4I5BDrly36vZf5y/SPkYG+iGnoVWT
-	 HOdOzv81Zw42LnHiWOHxtX+/OxzXyMIFh2hsPF9IZgm+qKYFgmxuzZX0K1V1uZxvnobtW
-	 AM3iLnGhpjY47EZXx+0nRKGdvFv2cLZcC0mJx3C/+VNvtaHI2pUrMzSUpKOWya3U/zXho
-	 2RuXTXoeGB/IW9Ri1de4LkhzclqwiKxT1mEpCNWlZU/EZrMiK7K6FDPxue2dKTKj2Qa3z
-	 NzNONwqdnnw5QTNsqOX/M5GEGLtoPKiqTDoE9axXaNRaE2hrG8END+1A2FvGUFkctAA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795997675;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=IXq5jkmzTsDjM3Ng6G3wQT74ZwHNnONopA3sMPqOnq4=;
-	b=BSNWdsnUgmPl7Zm7iTNxikOdgnIPE8VVPrKm9MH5GwvmLPP3PwbCDFjPS5zYf9ZgouTy
-	 /FqsrXstduE8LV3YOjNxx94ReWw+/x5Mn1wE3qbSG/lrHK/Rc1BfyPJL/MAXpM+DXBiuI
-	 Ifpq3bDsy0wu6IpWiqlHZiTemKbFm6XNZ20WhlLy5HweCis1t7iH740Kh8/KU+sENHea7
-	 XIR0qRNjU71sqScmrj7ByKnG9vtC0y3OFofJSTVALP5Czjeoqc659tAS7jq4CB30uWUdz
-	 fCy9uX8Qzdm4WpRbIktqmD5ciLAxWD8xfCdyUTVt0BIxYeHqG/hDi9Wreui6sbD4I0A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQvSsKys;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795998352;
+	b=O8fqMJDMJqb+zCE/deqo+QQtZzpfZQ16AYtdH8gu24Jisk+zYK1uv2vy8Lre1WJ59KFR
+	 Q2AOwFVZnUm10faKWMWJ1yVKMUjRq0pMUBbT2RnDzzvQi1vDYeLtptm0yYzRhB+wAgbmk
+	 ENNqgjSl4LR5cxjGqxo/8KBezxIbZrCH7BbXo5grCYgU8j8Ye9wk/kUStpa8eT8XK/KxC
+	 stxyLedeUuZdTW5IfCiCC6zxhO0Y0q5ktUJsdj4uoAJItGFvwo8uuV0DYLriHcy0YQktJ
+	 PykXVUGrFJUaU7Wk84hX3iRsf11Yha5yDnT0lS/ss4eApyKVMhA2KcKkxb1Pb6HaJUA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795998352;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=JEXrh9i9wspnESxWO7FBtapSviXWA3K0n1kTgB7m7uI=;
+	b=VM28YIgenLItYajL6hH99TnxGyGYAULNVJucpX2vwdZ5JRb1STAxazNA27wUJQLsr02j
+	 pGIvQFUGACIvTU9CGiCrZhuOYUP1xqrQPbwIiok/TMYQvi93o/8K/zrCf9gdmCMGobyZf
+	 z74sDLxjpMvzs2UbFmt+jj3wmokRYwlADE89uDyOZr/IJY+JPZZJrES1QTlTz6i8CTcPn
+	 BEOZEDUL79tOL5L/ZcgdmohR3P8tZVpibKI9Pj0/isPSLWJk4hroK7F/APGGEEofeYD4F
+	 9XLyndb8IFygMCi/JejyFwSVimpXxOK0s7DhMxlsITWGQ/aW81qivwzVf3Z1TSfzTLA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EzWg0cq5;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8D8F606A68D;
-	Mon, 30 Nov 2026 00:14:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67E48606A31C
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 00:25:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQvSsKys
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795997675;
-	b=KJO46klkhF3CFkrN0TgouOB1wi5mw+qOtw/iz/Mj7Sz2P2z/wYV4LcEWH+RyXEj2WjYj
-	 N9ELHMR4T3jB0aCSl93U/larvDtIuWLhNWATkcYnhzNkOhu7Xeo9Ha9iZwSRn7Ju5Eyzs
-	 96iAiQsMAoYV7Z9ZwWv2JypWd82ZVxTx0FBgEZ5a0EUJ3GkMYoOuKqrgynWOOwNsVzg79
-	 B4z+tXIwVh4ASOZdhwCiNPuodTizqreMLINPDWPM5FmiqLiYNYfeLvy0znoz2Nt2AYRCD
-	 g4TfKv1xVWChyCtLjC8mckvLzuZMokbarbC30bTb5arRR1U73WPJtAb1UqUXMrEsC5A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795997675;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=IXq5jkmzTsDjM3Ng6G3wQT74ZwHNnONopA3sMPqOnq4=;
-	b=IbmbiHqebYqoemdrY6HhwXHil12a910YsVmNRKiQaAUtb6wcyqSZz4Ai3L35fipXV3RY
-	 4BFTDfGyhZ5RqaaKC3+49XUBh3e7uQgIR/ws1FOnRajcpWzNY9amiXD58ArJXEaB7Xwi5
-	 QUwxvnR61hfMFcst3NfwS0t0pMgni3gtjTssPX/U+fsU6q1wOuJqiPIBhk0cpn3RPaD4p
-	 L/he4e9UlJjt9PXha0S317PXlKXS8wOeyOARKjHR7RSNgIITvi7p5x/NCymxQ9W5eKmz8
-	 P6gmyWG4GecLOOYMz+cZ4Ebv+ZyacHTNjuBdSuQJs2h1/VBtEAcpVZXP1H60u6h8bIw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5F18D1F00A22;
-	Mon, 30 Nov 2026 00:14:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EzWg0cq5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CBC91F0089A
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 00:25:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795997675;
-	bh=IXq5jkmzTsDjM3Ng6G3wQT74ZwHNnONopA3sMPqOnq4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SQvSsKysedH/sqAfS58vAUybRuR1vlZwLwKGeNlF3HusQ4khEbdOZdvgY4oGwk+a1
-	 MPNLoA61vP8HHZG9y2qCRB4Py91UJvJKIM6HkKjp7oz1ROFS/BSQiYwMZB9wfkASDg
-	 jELS42qaynI0rWhvgLLMyXHRMh93D3VtIwAvioXgZcj+XpJcZIXKhdf9swxDfTVj8O
-	 FqFYIBpdZhdXgwUsejsJO9XtjXWNiUzYC82Dt51WRd+yj6d9VQVctzllCTYnqJZSVr
-	 8RrNwl4IJWse2FyxzA5CFrh1AkprihmauVt9j1wDQcXuV7l6PBMXfbfhL6epx0tSsu
-	 12WEP2i7KZHUQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 717E74E611;
-	Mon, 30 Nov 2026 00:14:00 +0000 (UTC)
-From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
-Date: Mon, 30 Nov 2026 01:13:55 +0100
-Subject: [PATCH v8 8/9] arm64: dts: qcom: pm660: Add haptics node
+	s=k20260515; t=1795998352;
+	bh=JEXrh9i9wspnESxWO7FBtapSviXWA3K0n1kTgB7m7uI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=EzWg0cq5sp/P3kMxWfFFZ4iI+lus3CS3b45qYVwPYcd9jEWxG8K6sAQF6gb/Qe5Ra
+	 v+2wOG7xBKouBkfsMISMeYwnHrecqG3amwBo3qBMUde4XBnPcmptxrph+jl97Tk8S8
+	 J5JUuXbj+ZKJetah9hiC2P7A6iTBkmXZFFUe4BugN4Z6IZPKT+ePSAml0ew6ECHmIt
+	 FS91w1B8Ey0B/nGWUUJFKagxrPE7o6dRBbydl5uyKcVZaywiA+RTp0YTxQrdYcxfXF
+	 G7H02H2+ifBOxTYrS0JFTtL4cRzzLE2Z7njfOIk7ilagd3wqcmamGqadYWpki/u5to
+	 r2sbtTMectiEA==
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5bfa65c8617so2194247e87.0
+        for <linux-arm-msm@vger.kernel.org>; Sun, 29 Nov 2026 16:25:52 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEzWGhyFiaTD7hx//sAUUaTst2W8saUtN3W/cuZNgZVUYWki01FTAgSsdYM6b3uuuAzG1pOKBEexjgz0+Hv@vger.kernel.org
+X-Gm-Message-State: APuU4Z8wUqv52zMVVe86ih9OqEtRixyRHa5x+bkILzn0FU61MwfSfoNh
+	wtVedoF6dJWklGAO8oqfkhbDh4dn/ZFaItoPnZ5/smg5C6due4ldPbxro38e8WV/EV3H9t5KFBp
+	XmxXvfZ4XPj6wQdU0TVD6PeHMGP9UZqM=
+X-Received: by 2002:ac2:4f0e:0:b0:5c3:282d:4ee9 with SMTP id
+ 2adb3069b0e04-5c3282d4f55mr5429579e87.48.1795998349836; Sun, 29 Nov 2026
+ 16:25:49 -0800 (PST)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -82,85 +59,67 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-qcom-pmi8998-haptics-v8-8-a64ecd72d3bb@ixit.cz>
-References: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz>
-In-Reply-To: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- David Heidelberg <david@ixit.cz>
-Cc: David Collins <david.collins@oss.qualcomm.com>, 
- Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>, 
- Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>, 
- Fenglin Wu <fenglin.wu@oss.qualcomm.com>, 
- Casey Connolly <casey@connolly.tech>, linux-arm-msm@vger.kernel.org, 
- linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, mfd@lists.linux.dev, 
- phone-devel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1038; i=david@ixit.cz;
- h=from:subject:message-id;
- bh=aH/7D+12P099xOVYZgC1mCJhDNnZREwK2lnzWQ51/LI=;
- b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrDL/GkrClYL8taixLZabsLZRzsLEpoGXNhYYIy
- xZRhK2V+t2JAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCawy/xgAKCRBgAj/E00kg
- ctiED/4uiDA95t6OhzoIKTnbu5ZH6sVgev6Q64UDcN5650LoO6JYl1rspfV1E6x9lqf3i6VaXiY
- +VhFdst19AFIHAs+xS2mgZxl9RSDZBjUc8x9+xicL/YayuOuSc718DSGciFk/GaPD351P8Hd1tn
- 3GmFZL0Er2gpnxvZx6a35q8o1hfbJbVQqMlEO1Er86ByvI/vApMWaiJfe7qffOUPiQa7aSmgqKI
- /ouDPORqI6O0hUhF1EOtVHjmO43v/jbqGac9VZOZDAX2d4rx9AWm5POFmaRisa12S1+LzFaPNJq
- nc5YHN2LKOeZjgyRMq5wwnWYtyjBUKV5l3/FP42mC4Lhx9bLLZ1SN+mggNOsdZRf7WDVQjeOinX
- fFjc6gyBDL1ALXg0Xo03zay4x88UNnZvkDi1c2H0nreV/WGQqmzoQ7/q1dLymFn6pv/w80JFPcJ
- s9WzMg22q8A/Tt2KKnq86TbkA2gUJIt2dSMs/wX/uOib3MVE6d4/3sLWlczdQzf4uHcrUHtz/ou
- 5r9HmYZ2ZLHZxq1cnz1VRA4snCmMj7Scn29i26hcmZzRcIszF3FTalIkRp8qBOxofjfv1HLtCx+
- M818sm1j4HTLUk65oZs4WsLdEFCwKPW5f8gfy2IG5W9XQMaADseI/GsSpJQW4QmkN6k8F374gr6
- ipTR+TzrJz/scEg==
-X-Developer-Key: i=david@ixit.cz; a=openpgp;
- fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
-X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
-X-Original-From: David Heidelberg <david@ixit.cz>
-Reply-To: david@ixit.cz
-Content-Transfer-Encoding: 7bit
+References: <20261114-irqchip-cleanup-api-v1-1-4a9d598b0bdb@nxp.com>
+In-Reply-To: <20261114-irqchip-cleanup-api-v1-1-4a9d598b0bdb@nxp.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Mon, 30 Nov 2026 01:25:36 +0100
+X-Gmail-Original-Message-ID: <CAD++jLmT-D8gbeJM+w+s6=MYuYnHN1pF7t0Osbwn4nxM_Y1CBQ@mail.gmail.com>
+X-Gm-Features: Aa3M54ozV4kMo1J7VtYrlzDggA1CUr1VdoqjrnoVzCJUDm0WakBPQGzWS0HfFNw
+Message-ID: <CAD++jLmT-D8gbeJM+w+s6=MYuYnHN1pF7t0Osbwn4nxM_Y1CBQ@mail.gmail.com>
+Subject: Re: [PATCH] irqchip: Convert chained handlers to guard_chained_irq()
+To: Peng Fan <peng.fan@linux.dev>
+Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+	Krzysztof Kozlowski <krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, 
+	Alim Akhtar <alim.akhtar@samsung.com>, Andrew Lunn <andrew@lunn.ch>, 
+	Gregory Clement <gregory.clement@bootlin.com>, 
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, Ryan Chen <ryan_chen@aspeedtech.com>, 
+	Benjamin Herrenschmidt <benh@kernel.crashing.org>, Joel Stanley <joel@jms.id.au>, 
+	Andrew Jeffery <andrew@codeconstruct.com.au>, Billy Tsai <billy_tsai@aspeedtech.com>, 
+	Tan Siewert <tan.siewert@9elements.com>, Eddie James <eajames@linux.ibm.com>, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, Ray Jui <rjui@broadcom.com>, 
+	Scott Branden <sbranden@broadcom.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Caleb James DeLisle <cjd@cjdns.fr>, 
+	Marc Zyngier <maz@kernel.org>, Miodrag Dinic <miodrag.dinic@mips.com>, Frank Li <Frank.Li@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Herve Codina <herve.codina@bootlin.com>, 
+	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, 
+	Jiaxun Yang <jiaxun.yang@flygoat.com>, Vladimir Zapolskiy <vz@mleia.com>, 
+	Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, Anup Patel <anup@brainfault.org>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Samuel Holland <samuel.holland@sifive.com>, 
+	Qin Jian <qinjian@cqplus1.com>, Changhuang Liang <changhuang.liang@starfivetech.com>, 
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, Nishanth Menon <nm@ti.com>, 
+	Tero Kristo <kristo@kernel.org>, Santosh Shilimkar <ssantosh@kernel.org>, 
+	Michal Simek <michal.simek@amd.com>, Anirudha Sarangi <anirudha.sarangi@amd.com>, 
+	Tushar Nimkar <tushar.nimkar@amd.com>, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+	linux-i2c@vger.kernel.org, openbmc@lists.ozlabs.org, 
+	linux-aspeed@lists.ozlabs.org, linux-rpi-kernel@lists.infradead.org, 
+	linux-mips@vger.kernel.org, imx@lists.linux.dev, loongarch@lists.linux.dev, 
+	linux-riscv@lists.infradead.org, linux-stm32@st-md-mailman.stormreply.com, 
+	linux-sunxi@lists.linux.dev, git@amd.com, linux-arm-msm@vger.kernel.org, 
+	Peng Fan <peng.fan@nxp.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: David Heidelberg <david@ixit.cz>
+On Sat, Nov 14, 2026 at 4:06=E2=80=AFPM Peng Fan <peng.fan@linux.dev> wrote=
+:
 
-Add the haptics module of the PM660 PMIC at 0xc000 on USID 1. It stays
-disabled until a board configures its actuator.
+> From: Peng Fan <peng.fan@nxp.com>
+>
+> Use the scope-based guard_chained_irq() helper in all chained handlers
+> under drivers/irqchip/ so that chained_irq_exit() is always invoked when
+> the handler returns. Handlers that duplicated the exit call on an error
+> path or jumped to a common exit label simply return now and rely on the
+> guard.
+>
+> No functional changes.
+>
+> Signed-off-by: Peng Fan <peng.fan@nxp.com>
 
-Signed-off-by: David Heidelberg <david@ixit.cz>
----
- arch/arm64/boot/dts/qcom/pm660.dtsi | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Nice.
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
-diff --git a/arch/arm64/boot/dts/qcom/pm660.dtsi b/arch/arm64/boot/dts/qcom/pm660.dtsi
-index 156b2ddff0dcb..b1fcf39232267 100644
---- a/arch/arm64/boot/dts/qcom/pm660.dtsi
-+++ b/arch/arm64/boot/dts/qcom/pm660.dtsi
-@@ -220,10 +220,21 @@ pmic@1 {
- 		compatible = "qcom,pm660", "qcom,spmi-pmic";
- 		reg = <0x1 SPMI_USID>;
- 		#address-cells = <1>;
- 		#size-cells = <0>;
- 
- 		pm660_spmi_regulators: regulators {
- 			compatible = "qcom,pm660-regulators";
- 		};
-+
-+		pm660_haptics: haptics@c000 {
-+			compatible = "qcom,pm660-haptics";
-+			reg = <0xc000>;
-+
-+			interrupts = <0x1 0xc0 0x0 IRQ_TYPE_EDGE_BOTH>,
-+				     <0x1 0xc0 0x1 IRQ_TYPE_EDGE_BOTH>;
-+			interrupt-names = "short", "play";
-+
-+			status = "disabled";
-+		};
- 	};
- };
-
--- 
-2.55.0
-
-
+Yours,
+Linus Walleij
