@@ -1,67 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796031266;
-	b=zF0yFBZs4FUUoZmGzYCuk2H72bnhWc3TPsxmiVGq8rZeBaAoc/RT+L/DQNNPrS8M/W23
-	 BskY3SalFvixV7RiUYk8POMWvKyY9fI1Dgx/BEf8dYEfWxi6y6gdX6VclnLuDNj3hbtmc
-	 3aJGLyVeFvbrPCtz9GBSRU03YYyWMshcbOeCskD/etNCOlAW/EgqNHswEdvjij9S57Wed
-	 1c8c+sQS3CGim4cCaCK7nK9fVGZrsxFODafvyIlHtuZNDOod0ac78Y2HYUwl3NaV8syZV
-	 uxTiKS3sQ9OG9k7YwFAUnCRIrtfpTaeU2/sh8uD5/6u+e9t2ZoN8K4Dq3DGNeOyvQ5Q==
+	t=1796031531;
+	b=bTHuGzt+gW/Gb69hVXfkyM896zLrYhLGrZCtOSc8booD/znDejijjqZFjSOLbQsM0Iyi
+	 I1UwfsVZuluPo+NIsv7MmmpSujZH/5lvPiOiuYqWSvgu/1Q7kbjFQy49pPI50adb7m/x6
+	 dg0rb1eg/LBV6uYaeSVxWS4uurqP+fgkpPlLKzF9UljVMP3sSgWi3876A5S4rImhXTTF6
+	 HapHngD70Rb+lMSPNz36B4+GkVtbsG3tH/U1DXhFnw304EB1E6Q3wbvHulHM3inrxkByT
+	 dGjVn0bRmKCLvawwvt+bR6LHFqHScOjlEx10OSt+XUzHD3mbIg6KwWi+sSVoZtoLzZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796031266;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=ZnOOaGqU0Zx2W760mN+zWoz9X6OJJpSNomgNwyOniBY=;
-	b=N8LRtO9M8IQFwsrKb0i4gt9UMBWFPQP937lMHNaTZV9T8MhOWHoVEMVsN6U1kA2g/s8f
-	 wP0oyrUqZll7x4hKJB8a8WW0ZUsERSXx7AFHD4pCL73FUAQuEEt2dGurW53vIJhU/s/DG
-	 fEBT67jP1bCjh9EJisv2aUhU/w4Z0s1HevulBbDDhq4tNt73wAAIvSam2ZrSlMuBVHEXv
-	 Sh6ewXuwEqP2bvxNGP1HQdlGN7OFZLA9dNESiQqLGaIrV+fekc3QdLnqcJd0HroItK6l4
-	 K9bnTMA/vUZVDpGozM7NFHRH/z8pslTTLp5tPDIW3XvKoPkIIw1nrw0kL9DLFZYe8zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796031531;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=X5QQgo8U8cOi/cxS3HDb/CNasj3mOzO7k2rMXURVvs4=;
+	b=3vpbwY5MTR0FNrckaukzJVgwnpzjHDS2KHAPvrCDG5n1TO/JN6+JU+JV5PfFSDYGvZmg
+	 S2I3DPWuBNsOFoVrumn0eOcbDoY7kCntJBG0dj3OwtPzW8BL6nuapLV+NPHq1wZnlZjr/
+	 j44IT2YpPnOMTe2Fo/d5KKpwqFN79Wyl3vEO+TS3tnhy4pV/iX9iXlK2248DQ9aB5gMpa
+	 7ONyxmY4cxKoLPLOjp7LgTRSGNhhF1gc9tzlzEhDVAwkqWxfdNejV+pjkvaEa2kpHC+ry
+	 ESCPsys4Qp/ixP9A/zvF/l2OtD7rqeK6Luk7/tUjWxGLtoamZJmwSe/pdYGHZNdxkOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BFoTiJ0r;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=etZx+FbH;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=mgXzMPEH;
+	arc=none smtp.remote-ip=103.168.172.151
+Received: from fout-a8-smtp.messagingengine.com (fout-a8-smtp.messagingengine.com [103.168.172.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BF81606A332;
-	Mon, 30 Nov 2026 09:34:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3A81606A33B
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 09:38:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3A81606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BFoTiJ0r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45BB61F00919;
-	Mon, 30 Nov 2026 09:34:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796031265;
-	bh=ZnOOaGqU0Zx2W760mN+zWoz9X6OJJpSNomgNwyOniBY=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=BFoTiJ0rLvFTkWSxG9bmMbrNzP7ye+Xxfn/QA+yxmwBKp64GntgArwSlPaClfQKk1
-	 3kfVrmpPP2QAOqyg2lGHP2xIOxjJpb6x32Mv+2/JbXL7zMPt6Oo4TFCroh8TPkGzo8
-	 pvbzhTLInoPE/f9rkFARC1w7+i9Woj2X7MEVREyuMEognOGHeQsed6UrIA0CC8/f1T
-	 iaJSz6kExtFjj8NHeMeb2UzfHMVkEPBpQptne819d3au76IdIBsKi/5kpkx4frnSge
-	 l2e2MCDXnxJrnFmxpYDHCX4TqUFQpzQ7FEJyyfpyGZWALLw0O1rVgFbxYwJfjRGQxV
-	 SaR2wBxX19vVQ==
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, 
- Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-pci@vger.kernel.org, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261114-monaco_ep-v3-0-7fe227cdfac0@oss.qualcomm.com>
-References: <20261114-monaco_ep-v3-0-7fe227cdfac0@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v3 0/6] PCI: qcom-ep: Add PCIe Endpoint
- support for Monaco
-Message-Id: <179603125980.22856.6633130298071699280.b4-ty@b4>
-Date: Mon, 30 Nov 2026 15:04:19 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=etZx+FbH;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=mgXzMPEH
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.phl.internal (Postfix) with ESMTP id 68052EC0C44
+	for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 04:38:49 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Mon, 30 Nov 2026 04:38:49 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796031525;
+	 x=1796117925; bh=X5QQgo8U8cOi/cxS3HDb/CNasj3mOzO7k2rMXURVvs4=; b=
+	etZx+FbHqmvjCY2wcCf8SQNHgciURben/PfZlfwbndJ4kl2ohGaeC/t9Jf8Uq5a5
+	a5AfDwTG5BVk8yeFOpetgSeCTkFLCWRQ/ucntcdyiF27Ge1Wp0p7uGpX/RF/2YUR
+	JCuM0cG6y5insnqCT5VsZl+yDWEoaPDUw7yfz5F2XONlzEy4gF5KsD4glNDWTHek
+	og/GTDAxYc+4TN2vufiBg5P57H5EcePGZv5W5KfDf9wbQcQhfmcC7+FTr8l3GvA1
+	wBw3tekxBrQvJtcrU7DdrAR9Xv4toOQ4yjKqqMpf+kd3oAal0M8lumpgF0FRgV4k
+	ZQysS3eLYguNBgfOHeNEVg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796031525; x=
+	1796117925; bh=X5QQgo8U8cOi/cxS3HDb/CNasj3mOzO7k2rMXURVvs4=; b=m
+	gXzMPEHcSEB/CxlFEiRskGQyr9ghzv9J50EhkHVjYuw/FCTGlj9PpBas/bDRYEtU
+	E1dptlcGx47TC3Rl7n3ERebp+7qNwxLUsIOwDgs4FXf/jB0aqSBtFI0K+Zs0V/WV
+	Xffx1ulz7McQmqZRHgr2yTHp4pYP8J/rGJjCvi0TkDsFROpoMcP8v2Eo6yvmy2tx
+	HytuavIZTD/WZsTxp6In+RwG1+TiPjRyNHBi4KLkNhnu42sonchsdsBhV1pPmsLB
+	yzXjmjhhjMZS8zadfe31M84uf2i/jBXM5VgEAvDJL3xIwE7X09UwT5Fkyd9MV+mN
+	eae2Q4w7gYsvcZNQKGx0A==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796031525; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==;
+	s=fm3:rsa-sha256:eUuWkipWmZpfbwW+Vrd7Yaue8EdpWBuC0PtsdCtH0vRd8sG
+	LtNRBt5JfdB6EfhNVW15GFOHIuOSV45XQRGqWt9l3wR/uwOMeiidU8fadWKPoUBI
+	IYuacUhNr0pBmTjNJQRgbMTlHiFLconIoliuirupsvaFAdizVTQ+TZc+Ut6WKquv
+	TMaBFmv+Q/doN1D7PUTUmb35+51flDbNiBGyA2vvFK+eTbWnLDjHMHJmxe8hGKwQ
+	iO7a2TUm1+fklNWzYmSHG2LTFtBdbDWv96R7j7LtKw80J8nr3sSEypc1wYibXf2E
+	9ZJPbyYnqh/m5kG9ePj0qWk+F1qpSXg/Ouqyyfw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:8VRqSDxpZhqJuuP8zbI3Ptevud+GS9p5arauy+aeWM8=:KZeZ78usV7ckKeobQx4vWigitdtbhd6+vnKecekUtRY=;
+X-ME-Sender: <xms:IEQNawKxtXbw0v2d1OuNC89oNZJ6e5BXrXqfIyCYdD_bwo1lcgCtbA>
+    <xme:IEQNa6_9yo1a99LXQnmNBLBoek62VqUdz21yRMh2aUvOlzNZnD4aEKvUi_Qz8AemF
+    94NuvQdl8ohZFI8wUl5NPk3CaIAscfu_os6dN5bkvQKtD6JorBM8yg>
+X-ME-Proxy-Cause: dmFkZTEEXd4GX/Td+H76RuGOIUvGcKnyV8QqQGper0GUQzsYcTEOlDlvfBsjrP7NC19Ded
+    /mch9Csoc5Bhn4Z5Ik8NmGwkCSI3CVEQK6e91fLmW8uWEYsdQ3mYv35iA3EHicG2yIMJID
+    Q5K9t+mvtWg8+zaao0iGTHDm4DqTUNhsDk4AfkOJ3XfoXzSuwYnQrR87oegnaC7UdY95P5
+    qC1LSvsQuD4FxmcfsqwnHqlQ72iURQkMyddYH6ODHI7/O1U6uDbY8Ut3LnQY0Zv+xzQ6mx
+    HtlOWktm5hYIAc1GCgqBYMxjHMNuSPMV+X9D9l+UkvsK5qLXNRB6GjcFYpCO1efOeFADhq
+    mD+k8iivxxMpZ0AGsU/zbnkJh6hn+MSRbPlGfrcH5NhR0fAJRBOgln2lcNFxVEg3jjS6zG
+    9MOozxvR13gZIwdlqdEzWFpHHW3+9uzWzhshtdvdEBCpGQD7YDMMJjYujG5FPk8uxx5aFy
+    eWt9eycyBgDX2TrVQsvV6AMLxUFqzgY8SON5ooI6ZwFoQktMewbaKjBpx7gTrSy7WyS5By
+    7Gcii2kZdxGcDPxezJawIHK5CrLCEBn+bffcm8lAi1mJT+lF2nRmdNklMtNag3QG3pNUOM
+    4m6/Hm3QpmcwxGdZAD5xUt0Uv2BLnhoqkr4URkD9YtkZnktTSwkyL8oN5Z4w
+X-ME-Proxy: <xmx:IkQNay0HUijRVE2rGAeKyHwbHQhmFAmHmezg5R3m39lQ7ecp42FrmQ>
+    <xmx:IkQNa7Hz3VkRFBy5nSfEHHhnWo55_nrfEL08RTd2-_R-z_Fie8gH5g>
+    <xmx:IkQNa1sxXmW1gy1lXaYxkd7Szz6pgRrxDs9yp6Hu9FLKfep0w_DamA>
+    <xmx:IkQNa2rWyPUWDGFsH7eodL6KO1Tf0x2jXjISMtSc4H1UJE88BRoqrg>
+    <xmx:JUQNa1aka8wA2QiK8HrZgY0xd04eWiCIvpccOGNd7kMAaQvn-osJ4_IA>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id D221132A0099; Mon, 30 Nov 2026 04:38:40 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -71,46 +115,111 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.16.0
+X-ThreadId: AthCWVl4bt_o
+Date: Mon, 30 Nov 2026 10:38:20 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Abhinav Parihar" <abhinav.parihar@oss.qualcomm.com>,
+ "Srinivas Kandagatla" <srinivas.kandagatla@linaro.org>,
+ linux-arm-msm@vger.kernel.org
+Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ quic_bkumar@quicinc.com, "Ekansh Gupta" <ekansh.gupta@oss.qualcomm.com>,
+ linux-kernel@vger.kernel.org, quic_chennak@quicinc.com,
+ dri-devel@lists.freedesktop.org
+Message-Id: <87f09bc1-d064-49c5-8821-a7e01efa01d9@app.fastmail.com>
+In-Reply-To: <2c58c159-3062-4afd-8b28-0c7afc996345@oss.qualcomm.com>
+References: <20261124120604.2640046-1-abhinav.parihar@oss.qualcomm.com>
+ <6db57a38-ddf9-4345-996b-82db8a790b7a@app.fastmail.com>
+ <2c58c159-3062-4afd-8b28-0c7afc996345@oss.qualcomm.com>
+Subject: Re: [PATCH v3] misc: fastrpc: Add cache maintenance for non-coherent platforms
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
+On Mon, Nov 30, 2026, at 10:11, Abhinav Parihar wrote:
+> On 11/24/2026 5:59 PM, Arnd Bergmann wrote:
+>> On Tue, Nov 24, 2026, at 13:06, Abhinav Parihar wrote:
+>>> Some platforms using fastrpc do not support DMA coherency on
+>>> The coherency capability is determined using the "dma-coherent"
+>>> device tree property and stored per session context.
+>> The dma-mapping abstraction is meant to hide this from drivers,
+>> why does this driver need to know?
+>
+> I added that check because I thought coherency varied across targets and 
+> wanted to avoid unnecessary operations
+> for IO coherent targets.
+>
+> The data flow is that userspace allocates the dma-buf (system heap), 
+> FastRPC driver attaches and maps it for the HLOS SMMU,
+> and the resulting IOVA is passed to the DSP, which maps and accesses the 
+> buffer in its own address space. Goal is that inbufs
+> are updated in DDR before DSP reads them and outbufs cache lines are 
+> invalidated before HLOS reads the DSP results.
 
-On Sat, 14 Nov 2026 06:43:02 +0530, Krishna Chaitanya Chundru wrote:
-> This series adds PCIe Endpoint mode support for the Monaco (QCS8300)
-> SoC, which has two PCIe controllers capable of operating as Endpoints.
-> 
-> - Patch 1 documents the dedicated 16 GT/s x4 QMP PCIe PHY compatible
->   for QCS8300, correcting an earlier gap where this PHY variant had no
->   QCS8300-specific compatible of its own.
-> - Patch 2 documents the QCS8300 compatible for the PCIe Endpoint
->   controller binding, with SA8775P as its fallback.
-> - Patch 3 adds the corresponding Endpoint PHY register configuration
->   to the QMP PCIe PHY driver, reusing the existing SA8775P programming
->   for the 16 GT/s x2 PHY and adding a new configuration for the 16
->   GT/s x4 PHY.
-> - Patch 4 fixes clock-enable ordering in the qcom-ep controller driver:
->   some platforms require the interconnect bandwidth vote to be set
->   before enabling clocks, otherwise certain clocks can get stuck off.
-> - Patch 5 fixes the existing pcie1_phy node's compatible string to
->   list the new QCS8300-specific compatible first, ahead of the
->   SA8775P fallback, matching the order used elsewhere in this series.
-> - Patch 6 adds the Endpoint device tree nodes for both Monaco PCIe
->   controllers, covering register regions, clocks, interrupts,
->   interconnects, IOMMU mappings, resets, power domains, and PHY
->   connections.
-> 
-> [...]
+I don't know what HLOS is, but the dma-mapping interface generally
+does handle this through the ownership model if you use it correctly.
 
-Applied, thanks!
+I would generally recommend to have one of the devices that share
+the buffer allocate it instead of using the system heap that makes
+things a bit more complicated here.
 
-[2/6] dt-bindings: PCI: qcom-ep: Add QCS8300 compatible
-      commit: c8cdc9fe39d73138246a7bbbc7d202ed9809d8fe
-[4/6] PCI: qcom-ep: Set initial interconnect bandwidth before enabling clocks
-      commit: e6bc973ce2b273f0e48a1c73006fdd65532d3b50
+Aside from FastRPC, what are the other devices that you expect
+to access the dma-buf? Is FastRPC the only one that may not be
+coherent, or are there others as well?
 
-Best regards,
--- 
-மணிவண்ணன் சதாசிவம்
+>>> +		if (rpra[raix].buf.len && (ctx->olaps[i].mstart ||
+>>> ctx->olaps[i].do_cmo)) {
+>>> +			dma_buf_begin_cpu_access(map->buf, DMA_TO_DEVICE);
+>>> +			dma_buf_end_cpu_access(map->buf, DMA_TO_DEVICE);
+>>> +		}
+>>> +	}
+>>> +}
+>> This does not look like an appropriate interface: the driver
+>> should not have to worry about platform specific details
+>> of 'flush' or 'invalidate' and only access the data between
+>> 'begin' and 'end' here. E.g. if there is an iommu or swiotlb,
+>> the buffer may become inaccessible again after 'end'.
+>>
+>> Can you change this to have separate loops to manage
+>> ownership before and after the access?
+>
+>
+> I was calling dma_buf_begin_cpu_access() and dma_buf_end_cpu_access() 
+> back-to-back to trigger cache maintenance.
+>
+> Currently we are treating these calls as flush/invalidate primitives.
 
+Right, my point was that this is not a portable way to do this
+because you rely on implementation details of the interface in order
+to do the exact thing that the interface was designed to do for you.
 
+> Since FastRPC passes the mapping to the DSP rather than accessing the 
+> buffer contents in the kernel, could you advise which
+> interface is appropriate for this case?
+
+Documentation/core-api/dma-api.rst explains the concept of
+the ownership model, the idea being that a buffer is at any
+point owned by either the device or the CPU, and you use
+dma_sync_single_for_{cpu,device}() to switch between the
+kernel. dmabuf extends this to allow multiple devices using
+dma_buf_begin_cpu_access() and dma_buf_end_cpu_access(),
+but the concept remains the same.
+
+You can generally choose between having the mapping normally
+be on the device side and enclosing the CPU access in
+a dma_buf_begin_cpu_access()/dma_buf_end_cpu_access() pair,
+or conceptually tying it to the CPU and enclosing the device
+access in the reverse dma_buf_end_cpu_access()/dma_buf_begin_cpu_access()
+pair. Since you seem to be dealing with multiple devices, you
+probably want the latter so the buffer is only ever owned
+by one of the devices.
+
+If the buffer is also mapped into userspace, you have the
+added complication of preventing userspace access while the
+buffer is owned by a device. You have the choice between
+risking data corruption for misbehaving userspace (which
+can be acceptable for certain types of data but not others),
+removing the user mapping during device access, or using a
+coherent mapping which requires expensive uncached user access
+if the device itself is not cache-coherent but avoids the
+explicit ownership management.
+
+      Arnd
