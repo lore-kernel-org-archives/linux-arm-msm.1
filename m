@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054441;
-	b=rC8YbNM2Ta0ddP21yx8FzyWyDqjFpOahiYtkutGmP68oLviRy/JoWPyzTnIJeThKmuay
-	 mw7H5KaRQtk1Oc0g7BeN3gOktz7/z6yYT4GJ0f3zrtw2rH6OHo6IKmd2spmaHXmsQ8IRM
-	 +DXGH5lIDjC5nX/FopTWFhDO/wN9CJxuZdjrDB0/lkyzcPeh9dy+09kqAi1W1AyTfrMUF
-	 ZtyV0YGpCiePhr96x0CI+XNioDH8G8nxzK5J1ZzT7fmPbHcyfSAZAK0OxzfSL9UViIVCs
-	 6cJIqZZ0M3n6HEp7XxR2QOw6gVINn047DZ3IWBhd9hb1hmZQvobDt4XA8IUNWfVXdFw==
+	t=1796055006;
+	b=fFSx07kUuFmZd+r26AQQk/vP53UJWnOHcrvgpfuDx9f4UiemCLWgWsUkwt6Ua9YjWkVC
+	 0WJPvO9RsUIUxp+cHMC/CjSQ+bAwZPM7gBQepm+jKDSLE6wda0P6UrR/71BMyzi7Pcvmb
+	 mTE2pY9hbAKHPtEjKeJTYiQ5PMdW17ru2YJlgUQyaqZcBkWkUZMuakEzndqcVzk9EWLPB
+	 qmoSy4Y6N4mvGY7rnIBmmr/slOiAxgZwYGDnHE4NHpJcEcpN7hFhxw6CUcxdokaFpAZ0O
+	 UlOSe0JoO9wcLWEccMq5xegCPh0mzTV2FkC+2FiN7YbuMvQFvtimKhRjncRfxIHg0og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054441;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055006;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=TO34eGIyvIRvlnWb2sdGv4FdIEModqo6bTiYwLPUHSs=;
-	b=3bqUez774tka3fKOBtRz5+hjgyVkjPtOcipe9uhD7asandRu+VITfZ5jlmT4Lz7fG7pp
-	 G5FMSBwlIJIsRCx7a7PrZOAIeaokf4q+Sc8JrUhKoUom6gzqU3SKNJOMWCTNHpEulx8jF
-	 ZwUqLQ0CS9K0azJoYAAq2pi0K+4j9E7qfVzkciMjQyokZgNLRtpfKrWMIGtj9nCH699oo
-	 /4Jy8UxtPRQ3UTLV9RRXY++BIec73d5jKR/Ys0uQksH1SegjqctWqQ3f8eKTDHoFKGNtn
-	 Q+LTyFgFC+gXvQmI/Qk0HLmn459FkfKDsWCZj16Q5YgtLRET14mLGmNExbQucwHVD4Q==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 User-Agent;
+	bh=47Wl+PhIR9IdnsGX/u67nUI6t8ehqQovmBrRDNyjCJA=;
+	b=q355uenARtq05q7CK+iFzOBxqkRdN13jlosAkq4Mqyvqo8qtFK6iC+Kf8JayuyhPcr5A
+	 zoXclZzEjg6ODjNG8d9yLXh6W5LUF6E0nCkGuy/W+/7QrrXucprpq439+KZ1zOlwLkROJ
+	 aJ42GSbKMzPc0h2q7z9o6Kr5AJJL29TtuBcma1nImiIp8PZbAULtJdjKomtPE6qJeed6T
+	 IsTNdzJEKyEaFkPM3azWVQrwPKzD4FKWkoLGcybMwTW/uaAbMHqrndDJeFy9pKROh7SB8
+	 kwWRRKqqaV56Sa752snYicfBdUFFH/IBHqkVLakILISgc8ZtSDKpouK5fi8a1bPjM2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NIvKwRSq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bipHGv1S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 91EA6606A31C;
-	Mon, 30 Nov 2026 16:00:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A938606A31C;
+	Mon, 30 Nov 2026 16:10:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NIvKwRSq
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8B6F41F000C1;
-	Mon, 30 Nov 2026 16:00:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bipHGv1S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 902311F000C1;
+	Mon, 30 Nov 2026 16:10:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796054441;
-	bh=TO34eGIyvIRvlnWb2sdGv4FdIEModqo6bTiYwLPUHSs=;
+	s=k20260515; t=1796055005;
+	bh=47Wl+PhIR9IdnsGX/u67nUI6t8ehqQovmBrRDNyjCJA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NIvKwRSqqT+sjJqkV0SbMTDcT83KDGhjSj1EX+1MJLc/0JNCI5xk6jZYVbMjhog8A
-	 wPct5aAtS3unppob8H6SBPwSLBjMUZr0EO/VWTNgctL+Iud6TxUy7m2qu7wmL6Srdu
-	 dtcY5udMMF2x4u+zhLzqr736gJjnYN7Hr1aQ7+yEn0jVkcOHQtAhSqlnJ3GaDxOlEw
-	 ZnOOVKiF6z7oTv6Iwk03dVZZmLafdsJfmhXhMuBM4vtpGLlD0ss8n5+UuB6I/RodfF
-	 ANvvbjG/XKZE/dzHwU7R0t3V+TMQHcqoH55Bg9iL1N73+ukFMEy44FHVl0VvpTFJBW
-	 xaTZ3xO3P/n9Q==
-Date: Mon, 30 Nov 2026 17:00:37 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Neil Armstrong <neil.armstrong@linaro.org>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
-	Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Srinivas Kandagatla <srini@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
-	linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] dt-bindings: pinctrl:
- qcom,sm8650-lpass-lpi-pinctrl: document clocks and power domaines when ADSP
- is not used
-Message-ID: <uxdgf2br6ycn5vrwucps7njibmlfgg54kxyogjhiqt64tbk6bo@ufuyh3c77ryl>
-References: <20261124-topic-sm8650-el2-pinctrl-v2-0-fd05c8378a08@linaro.org>
- <20261124-topic-sm8650-el2-pinctrl-v2-1-fd05c8378a08@linaro.org>
+	b=bipHGv1SE6rxPpk75hL8qcPfiVZy7N2LK0N1zcJNbSYtLJv4ZHInXJwzVObicRM2n
+	 Fil9pyfBDj9hW3SRLjTbR4JuOIrC937Okw4mK/+Hs3GlQsK90CrgUtfdxrcKkls/LK
+	 u4O3kPt3ZwMu23QBdyNRGAj6cvZLko0mvrxFObbL4nx77tZ6Flb6DQk68HSL6p8WPC
+	 bDdXOsk4zv2yizASpRxbvVI1iEjtu1W/X6zvF01HnFgxpdK1IeKrQanTTAOx2nb5a6
+	 k89Zd5PxVaQbZKuSbmUCiDlCT9OZDnRnlOvpWlzDgF0/QkSzYVVLwLYRgHFit0J+ol
+	 kvahBDhBDVoTA==
+Date: Mon, 30 Nov 2026 11:10:03 -0500
+From: Brian Masney <masneyb@kernel.org>
+To: Bjorn Andersson <andersson@kernel.org>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-clk@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
+	Taniya Das <taniya.das@oss.qualcomm.com>
+Subject: Re: [GIT PULL] Qualcomm clock fixes for v7.4
+Message-ID: <aw2f2899fZRKVz1M@x1g10>
+References: <20261126194442.8026-1-andersson@kernel.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -64,56 +62,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261124-topic-sm8650-el2-pinctrl-v2-1-fd05c8378a08@linaro.org>
+In-Reply-To: <20261126194442.8026-1-andersson@kernel.org>
+User-Agent: Mutt/2.4.3 (2026-10-09)
 
-On Tue, Nov 24, 2026 at 06:14:22PM +0100, Neil Armstrong wrote:
-> On platforms where the ADSP is not used and the LPASS TLMM
-> is entirely handled by the OS, the LPASS TLMM block requires
-> a different set of clocks and power-domains to replace the
-> clocks exposed by the ADSP firmware interface.
+On Thu, Nov 26, 2026 at 08:44:41PM +0100, Bjorn Andersson wrote:
 > 
-> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
-> ---
->  .../bindings/pinctrl/qcom,sm8650-lpass-lpi-pinctrl.yaml      | 12 +++++++++++-
->  1 file changed, 11 insertions(+), 1 deletion(-)
+> The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 > 
-> diff --git a/Documentation/devicetree/bindings/pinctrl/qcom,sm8650-lpass-lpi-pinctrl.yaml b/Documentation/devicetree/bindings/pinctrl/qcom,sm8650-lpass-lpi-pinctrl.yaml
-> index 1bf08860a4ba..7ca09c2c2dea 100644
-> --- a/Documentation/devicetree/bindings/pinctrl/qcom,sm8650-lpass-lpi-pinctrl.yaml
-> +++ b/Documentation/devicetree/bindings/pinctrl/qcom,sm8650-lpass-lpi-pinctrl.yaml
-> @@ -29,11 +29,21 @@ properties:
->        - description: LPASS LPI TLMM Control and Status registers
->  
->    clocks:
-> +    minItems: 1
->      items:
->        - description: LPASS Core voting clock
-> -      - description: LPASS Audio voting clock
-> +      - description: LPASS Audio voting clock, only for ADSP based platforms
->  
->    clock-names:
-> +    minItems: 1
-> +    items:
-> +      - const: core
-> +      - const: audio
-> +
-> +  power-domains:
-
-Needs minItems too?
-
-> +    maxItems: 2
-> +
-> +  power-domain-names:
->      items:
->        - const: core
->        - const: audio
+>   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 > 
-> -- 
-> 2.34.1
->
+> are available in the Git repository at:
+> 
+>   https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux.git tags/qcom-clk-fixes-for-7.4
+> 
+> for you to fetch changes up to 60521e4ff9e7f1b41758f387842d73667a7f0410:
+> 
+>   clk: qcom: gcc-glymur: use collapse-voting for PCIe GDSCs (2026-11-07 18:13:36 -0600)
+> 
+> ----------------------------------------------------------------
+> Qualcomm clock fixes for v7.4
+> 
+> Fix Glymur GCC power domain handling for PCIe and USB.
+> 
+> - Use collapse voting for PCIe and PCIe PHY power domains shared with
+>   other masters, including domains enabled by boot firmware.
+> - Retain USB and USB PHY power domains to preserve configuration and
+>   fix USB host controller resume from suspend.
+> 
+> ----------------------------------------------------------------
+> Jagadeesh Kona (1):
+>       clk: qcom: gcc-glymur: Use PWRSTS_RET_ON flag for USB GDSCs
+> 
+> Taniya Das (1):
+>       clk: qcom: gcc-glymur: use collapse-voting for PCIe GDSCs
+> 
+>  drivers/clk/qcom/gcc-glymur.c | 46 +++++++++++++++++++++++++++++++++----------
+>  1 file changed, 36 insertions(+), 10 deletions(-)
 
-I think you need stricter constraints. This applies to sm8750 and glymur
-as well, is this expected? Are combinations such as one clock, no power
-domains, or two clocks two pds allowed? It looks like they would match.
+Pulled into clk-fixes.
 
-Bart
+I'll send these to Linus today.
+
+Brian
