@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141299;
-	b=rNOrFMXll6V2dJCHZzl/7oJesTSMghovSo5TpZYUXw5FfJHNOg6quq8UlDnam6Gxh+h/
-	 RDMb8/lyP/ZgyA5G6biZhN0QuCDJM6YZ5UTSl7C4NstOiVHjmR1hJUrQMQaPiOJ7W50Df
-	 tVn7lCKASC82iqLiM+Qe0MCL2Qfou74djAVZC3xSbI80ubVwkp+28T86Ya2+tPYniB195
-	 +LUtgzwV0spw85hgm4dAsWDDP3OFGzgWNs+T1EG5lcxs7/J8WGQOrgMouJAySS6tB34L7
-	 TbZZ6hppBWpNu0HztR595rKFj9eU0WO4VWRrl9nIHD+n/Yf/UJMeApiBQKT+ngb25Cg==
+	t=1796141301;
+	b=PaDNf4NhBIA099El+7Fzb3kEt17NpI0qmMLoSjG6c8dWeUvyczpoJgZ5MWpdaohFFek6
+	 58wi2MdFAFe2KIWA0tF7903URoOHKEmXfrNWrfkG47Fe0QgyG5h30JnWWc035WuPh5R3E
+	 0XWnBttVZowr94zkJjJa07nLyUD1h2/7dVVlCfybzw7+qhnUO9PlKGqpZ8rGwZl93xsd9
+	 60ebmTDiVijU9lorjxiaxeR2+ngFhqYTlsOhE3qn6e5hGwuIy82jZFeeZDC5xLEJqAbu9
+	 CWRlebKPGBSQ1LWP188H4U8Sh27LRYgXaO0fgcVZ3LM0YxT8V0sHCfDJzRSTmX4wBPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141299;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141301;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xAnJ2BtaDHWa0bp+tM/u6Hcz5dqDuT2ZDIuRI5F8TP0=;
-	b=T8ad43b6r8G5UE8c8zCrJxdsqEOucP/B5p9newsM0LcjXqaapOkGu2yJn3TBw59bDF85
-	 uMgi69V0/gWmLOOvX1TVQd6SLkkJ/L40Yydrmgx0prRbD5j84d4y0t7sATCQJKVqphb1k
-	 9iK/EhM5gJr6Jl3J76eMwXx923KAP0MxBIVeN4zWiG6mEcydRalTm8woaLv7OwC+x9OBa
-	 ysQfJRiRih2GdRO3bX7IKpu7hF3dTyWUuCuIEjGAvm8LyyH/AXRdgrczocMERZ0gls0YP
-	 gmtvDoNmrVjcZgISlHJmTKx8e/us9mkZeijkPUkUGPtTO7IhvAGhuJMi+7dbP1uPlDQ==
+	bh=Wq+EttqbXCWG/3UnZh/jPtP5ciPooQ+9xzWs5FKwDrU=;
+	b=4RBQIsrSGFtQmkIfTHwBGngP+6iLRSixHaCQrZFsS43u7vHsPV/Iruqif1oF5oZ8RVbf
+	 ZqtRD0a8Jm4gVyuc0oNEQY8E1I+30pEI6t4gTmDZQGBCNTVQBbePFQJij0eWNe2IjI1Zu
+	 PsNfJoQGAQb7C+K1EaGxGqEUtyS5rdCA2+6uJTGzABBKvAA7oogo7OYCTjBWMKd5hPkEO
+	 SD699NU352IhCoz8z0oRTDjlIgkxf1QnZ4XinBlgrALRkw2VYeGniEHknwO3i4j/84YJ5
+	 UxXLG2jQrzBK76HotMTkf4cslhzXW7/lToBRPmiT7JdsOVb5aEKE/NxfqDsue8DVH8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=riscstar.com;
 	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b="3X4DY/rf";
-	arc=none smtp.remote-ip=209.85.210.48
-Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com [209.85.210.48])
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=BtLNHFwO;
+	arc=none smtp.remote-ip=209.85.210.50
+Received: from mail-ot1-f50.google.com (mail-ot1-f50.google.com [209.85.210.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70513606A68F
-	for <linux-arm-msm@vger.kernel.org>; Tue,  1 Dec 2026 16:08:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70513606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35DCF606A69B
+	for <linux-arm-msm@vger.kernel.org>; Tue,  1 Dec 2026 16:08:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35DCF606A69B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=3X4DY/rf
-Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-862b98b2e47so4824639a34.2
-        for <linux-arm-msm@vger.kernel.org>; Tue, 01 Dec 2026 08:08:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=BtLNHFwO
+Received: by mail-ot1-f50.google.com with SMTP id 46e09a7af769-844a8bf7e25so6665424a34.1
+        for <linux-arm-msm@vger.kernel.org>; Tue, 01 Dec 2026 08:08:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1796141298; x=1796746098; darn=vger.kernel.org;
+        d=riscstar.com; s=google; t=1796141300; x=1796746100; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xAnJ2BtaDHWa0bp+tM/u6Hcz5dqDuT2ZDIuRI5F8TP0=;
-        b=3X4DY/rfZ+H2iQM0AKP14KoCZXkZ0JM4dpmNMUlpqwP19mRjYFc2ap1VvE89xBXrXg
-         3yIbBSvK/DBn4oCRbLlR5MOztoYl8LB2UkYz/HNxcLbXjVIDy7QnhcUkarRcwB90bPXk
-         qLaDdiO9jDgYeLQxyM/BdUrfdWwyBmxLkgGQswehBcyLaOobRR91T0x8lSTXlofvpFe+
-         TPKZWObyGpjdV6Zkyij5CMJaPRPYkLVEOzL2KAHXMIo2udfKBUXwJysfQ2ZUpiEibDYl
-         X4GzfcUmy4m1N8NagHpDvXu2j2UJsa+xCOKKPWfd0rhj/bnDozNd3IwBKFsTjxfszy5L
-         sQhA==
+        bh=Wq+EttqbXCWG/3UnZh/jPtP5ciPooQ+9xzWs5FKwDrU=;
+        b=BtLNHFwOmocTob16ehh6fUIXnymKCapm51MML84SNHPiiiK5dzZhYIIgCDNsQ5awqo
+         pUMgaZPsmQlOAkfYmq3Ywyxp6jiHSoPsYkjV1d4tr9tpK1xTxuDymDKUj8Vt7vegyrr7
+         yiS4HX7W/NjnzINhtiPS0NLl+gm5qE6xUqX3UzM+kjATsxH0yrrDWGSobyU3PFGQdIw0
+         0t5wWU3SHl94WDkIOGgst/rgbHvr9HUAip6vvA/fAT3ZHVOXlFnhouUPvsLQ8JsJhOr2
+         W3afD5msAicY+yTbzO8psSJaNhW0W4IS0Oa7ENfCquN5Nh4ZWmBu9q4rLs6HFN9e7MVr
+         sG5w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796141298; x=1796746098;
+        d=1e100.net; s=20260707; t=1796141300; x=1796746100;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xAnJ2BtaDHWa0bp+tM/u6Hcz5dqDuT2ZDIuRI5F8TP0=;
-        b=AXjHbJuhLsgw1juNnxP+vcBMFwLZQK9QrlB/qwczj+/EXwMxaeex9a4hulA9CNqbcN
-         G+oTw9exW10zpWq8IptXyxtY4aw0r7s8iMP0PBPW0ZXNhKoUJx0cLqOoR7K2hnjsiXHf
-         GNIwIHenuxZD3pzP7GjU7EMintkoMCIcxolTipw76Ti0NMUiZHWacspv1UnftY4uZhOX
-         LxSgpKFQxxp0iC3XE9n8/gau22zQs2ZPle5V9V+I19uMzRrXDfGtD7V3nMtX0ueGK8y1
-         yTWuXGnrncUe3NjNOE5y2bgvSkR90aRbNyR+TcgbLxnhM52HJjo8iI2DCeLKjQ4yQuEt
-         aaUQ==
-X-Forwarded-Encrypted: i=1; AL+hErHdGVj0rxy2Twh9OMJcbHKwjfQtDkihoicNLwJm902g/3+h7cbjV7P5nW9VGLGtzH7K1VovJt474IbUth3R@vger.kernel.org
-X-Gm-Message-State: APuU4Z99TvY4K4EldqBCKVb1M4GJ3DDNOGMdMtzi+Wvmxvhtyv/v9Lv8
-	uqPqutIZYv+V3YIw4CO2B/+r6j+7yfaGyb/B+ZLlN7yV2qOPx4XOePisuz+m2MpsRD0=
-X-Gm-Gg: AZFdTZc7si4gcPnJA76aQdS9P8pOVmLPykfTjqzgBD8NLpBMkV8jqIYEerUJVyNM6aI
-	glEj1PwfuM8CPtZzRpLAII7O8qUl8Kb7QFrPmNrgNgghAcGQTi3I9NWApBPaeMfIEGzOw9qbDE/
-	Ai9ebyHA9sRxW7JpRzNVVpKhuLdtjNC6NR+OtxrEf+4EHBxNsinzESHh3+gtWb6mz4a8XB5MXQg
-	vi+gUSQfPRiUTIvqE2C7stsyVN2QrVusKADdWXKwjJYDM4hHW5owEowneblzmXSOjLf8K+4DhY6
-	9qfjwErN3IJZrrzsoDbcSa2r+ajpbVr6bLGoGvWOs2KB5Omq10e5YvP4xo0qLzI/KxF9/3mAsad
-	RJ957hVrL+B62FufaWErW3mecHHkDTCIxzXWhSMTUA2zDxvPdilnyBYs6BdYKncpfhRG7CMiLsu
-	1XnCWG+2XNRzt5Cu95SzU7bGydcnfRzidkWdsv9Y8103F9GiyTucn5/go8TsDRmPkHHd+mO98rl
-	LC9lE1Q0IyRCOhtFCXzXBtuRcg5sgNOum9FHaDQHlGuWJGPktQw6prxoVpYj9AiFjl2wymyPM0F
-	yoRQZIdHDGM0S42xMbI9IxXAZhs/6YrAnRZJ
-X-Received: by 2002:a05:6830:2e13:b0:822:95ff:43f3 with SMTP id 46e09a7af769-863157b02famr47630560a34.24.1796141298356;
-        Tue, 01 Dec 2026 08:08:18 -0800 (PST)
+        bh=Wq+EttqbXCWG/3UnZh/jPtP5ciPooQ+9xzWs5FKwDrU=;
+        b=YYE63zJ4XwYklItXMfRhAA1JpGAhx5+jk2fc/oHILXZC2GLNvsdz/iGprYj7Z7OQhn
+         o1d/wnKGAAW+Xscf7VKAFVMmKOb9sRAFnySme8qn2zGaC5XKoGLUweJNHKd7grmIkoZ8
+         ircp+9y97eVGEYnpvWuF00sZvuEu/v3kSZLLKP4qFMLhvjFn/bj49C+nZdhEs+HLnfqH
+         pIfF4J9Mcms5WSGfiu0gditu7VfHGm5q4gnXlj6ISOU+a/I8hh0q/9V1/4zhSxCWnb8l
+         O31EwT2woKhWdgaEXsww1ix4kg6zPfCeukduiU80ZD9d3vQ0Gnu0G51Km4Hz3h/ifILp
+         tx/w==
+X-Forwarded-Encrypted: i=1; AL+hErEtzqx38BWSCGTUNZmSi62OoK37bbMRyq6jgiod4JIsQLZ/G9owXLhpSwpFqhgBVdMmHkzkzXKioItBMqWI@vger.kernel.org
+X-Gm-Message-State: APuU4Z95rIVOcPXJ0PBTkJ6Up+7HOmMiwsfb3sl5gQFQHZyEh2Rs8GGY
+	2Mf8YtR3h6RGg71w8U/Nap/k/4UvJrxBGNdDvw/sPiYtBS85NhFV5fPFwYP/F4vfKKE=
+X-Gm-Gg: AZFdTZfvGbtFkJigeykUB4PSIGQD7eGE5i7DR7gxq6X+6xvLqb+p7wq+c+Zpzf7fWKY
+	cuj/tpTISoWwie+RZFK9ftnkPmcMtRykmc2vMtoig7gdqXrm1T2RHsqGab6mK8Psz43tk2gggZI
+	Py8fuysPGLH+esH/NsrfnRnU+HfACylx4Jf2nd2RVv/hNUn+PtDN1iYI5szOcJlt5IQ6lkvVpQo
+	I/xB8MPCNDwIoeCQsWSsZi/q65AFINg0bYaA08Ilu1p84ecWs+h98xY07s+Wr6OiBY5byehPV6r
+	AOFsdYvVDFacyy1L9ZrC35Vb5EGVy4KcVgZHdGltr+NT4wu/Q8gD0bPXhLEmjZa7K+KTqml4S4s
+	FHAhXRVEPreqHH8TpKNUuxbEPv98tj8bGw7uG9/2O5sNSvEoh3vWvWvpva55TxnjmF/x64Ly+SL
+	3GzBm0Fq7OOl3ncsWqehQ8r/2hLXS2biuVPWhA02zESnVc2bmd97BEeW10vF9ljEJPMPVz71QCG
+	MvedZNEf3MeOOwtOK0KlIPblxc5F2KCvKefl8hsGTe2m4aJdN2uV35uuQ7YbJPf36AbiKuqdFZ7
+	BqTYerMNSHcrIOXJ95gTFuq9L5EZpTp4Q7i8
+X-Received: by 2002:a05:6830:2b08:b0:862:a0ce:f554 with SMTP id 46e09a7af769-863157c3eb9mr38616376a34.9.1796141300169;
+        Tue, 01 Dec 2026 08:08:20 -0800 (PST)
 Received: from zippy.localdomain ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8631690fd36sm27182439a34.20.2026.12.01.08.08.16
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8631690fd36sm27182439a34.20.2026.12.01.08.08.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:08:18 -0800 (PST)
+        Tue, 01 Dec 2026 08:08:19 -0800 (PST)
 From: Alex Elder <elder@riscstar.com>
 To: sboyd@kernel.org,
 	bmasney+clk@redhat.com,
@@ -102,9 +102,9 @@ Cc: daniel@riscstar.com,
 	devicetree@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 2/4] clk: toshiba: introduce a TC9564 clock driver
-Date: Tue,  1 Dec 2026 10:08:07 -0600
-Message-ID: <20261201160810.2422466-3-elder@riscstar.com>
+Subject: [PATCH v4 3/4] reset: toshiba: introduce a TC9564 reset driver
+Date: Tue,  1 Dec 2026 10:08:08 -0600
+Message-ID: <20261201160810.2422466-4-elder@riscstar.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261201160810.2422466-1-elder@riscstar.com>
 References: <20261201160810.2422466-1-elder@riscstar.com>
@@ -119,111 +119,105 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Define a new platform driver that manages clocks implemented by the
-Toshiba TC9564 SoC.  There are 21 gate clocks that can be enabled
-and disabled, but currently only the clocks that are (or will soon be)
-used are defined to be controllable.  The I2C and PCIE clocks marked
-as CRITICAL to prevent their state from ever changing.
+Define a new auxiliary device driver that manages resets implemented
+by the Toshiba TC9564 SoC.  The TC9564 clock driver creates the reset
+device, which will bind to this driver.
 
-Two registers in an MMIO region manage the state of the clocks.  The
-region is provided via a BAR on one of the PCI functions embedded in
-the TC9564 SoC.
+The reset controller uses two registers to control a set of 13 resets
+that can be asserted or deasserted.  Only a subset of the resets can
+currently be managed.  The I2C and PCIE resets treated as CRITICAL,
+meaning their state should never change (and any attempt to do so
+results in a warning).
 
-This driver creates an auxiliary device responsible for managing the
-reset controller implemented within the SoC.  Some common definitions
-are added to <linux/soc/qcom/tc9563.h> to define the interface between
-the clock and the reset driver.
+The MMIO region containing the two control registers is mapped by
+the clock controller driver, and passed via the auxiliary device's
+platform data.
 
-The clock driver should normally be present whenever the TC9564 PCI
-driver is enabled, so have TC9564_PCI *imply* the clock driver's config
-option, COMMON_CLK_TC9564.
+The reset driver should normally be present whenever the TC9564 clock
+driver is enabled, so have the COMMON_CLK_TC9564 config option *imply*
+the reset driver's config option, RESET_TC9564.
 
 Co-developed-by: Daniel Thompson <daniel@riscstar.com>
 Signed-off-by: Daniel Thompson <daniel@riscstar.com>
 Signed-off-by: Alex Elder <elder@riscstar.com>
 ---
-v4: - The clocks are now separated by type.  A clk_hw pointer is maintained
-      for the PLL; a hw_onecell_data array holds the clk_hw pointers for
-      the fixed rate clocks; and a separate hw_onecell_data array holds
-      clk_hw pointers for the gate clocks.
-    - The reset controller code has been removed from the clock driver
-      and placed in a new source file (found in the next patch).
-    - This clock driver now creates a reset controller auxiliary
-      device, to bind with the separate reset driver.
-    - The clock driver and reset device name are now defined in an
-      existing header file, <linux/soc/qcom/tc9563.h>.  This header
-      is now included by both the clock and reset drivers.  A data
-      structure that describes what is passed from the clock driver
-      to the reset driver via platform data is defined there as well.
-    - The function that creates each clock's name is now called
-      clock_name_alloc() to make it obvious the caller must free
-      the returned pointer.
-    - Calls to clock_name_alloc() now all assign the result to a
-      local variable declared with __free(kfree), so that the
-      returned pointer gets automatically freed.
-    - COMMON_CLK_TC9564 no longer depends on TC9564_PCI, and does
-      not assign a default value.  Instead, TC9564_PCI now *implies*
-      COMMON_CLK_TC9564, meaning no default value is required.
-    - The driver's probe_type is no set to prefer asynchronous probing.
+v4: - This is a new patch containing a new auxiliary driver for the
+      reset device.  This code was previously included in the clock
+      driver.
+    - Checking for attempts to update "critical" resets is no longer
+      done at assert/deassert time.  Instead, the reset controller
+      defines a new fwnode_xlate callback to check it at "get" time.
+    - The spinlock used to wrap read/modify/write updates to the
+      reset control registers is now handled by guard().
 
- MAINTAINERS                     |   1 +
- drivers/clk/Kconfig             |   8 +
- drivers/clk/Makefile            |   1 +
- drivers/clk/clk-tc9564.c        | 401 ++++++++++++++++++++++++++++++++
- drivers/misc/Kconfig            |   1 +
- include/linux/soc/qcom/tc9563.h |   9 +
- 6 files changed, 421 insertions(+)
- create mode 100644 drivers/clk/clk-tc9564.c
+ MAINTAINERS                  |   1 +
+ drivers/clk/Kconfig          |   1 +
+ drivers/reset/Kconfig        |   7 ++
+ drivers/reset/Makefile       |   1 +
+ drivers/reset/reset-tc9564.c | 190 +++++++++++++++++++++++++++++++++++
+ 5 files changed, 200 insertions(+)
+ create mode 100644 drivers/reset/reset-tc9564.c
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 0a30100222123..aa52ede9a1aa3 100644
+index aa52ede9a1aa3..8fe319f72eace 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -28729,6 +28729,7 @@ M:	Alex Elder <elder@kernel.org>
+@@ -28744,6 +28744,7 @@ M:	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+ M:	Alex Elder <elder@kernel.org>
  M:	Daniel Thompson <danielt@kernel.org>
  S:	Maintained
- F:	Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
-+F:	drivers/clk/clk-tc9564.c
- F:	include/dt-bindings/clock/toshiba,tc9564.h
++F:	drivers/reset/reset-tc9564.c
+ F:	include/dt-bindings/reset/toshiba,tc9564.h
  
- TOSHIBA TC9564 PCI DRIVER
+ TOSHIBA WMI HOTKEYS DRIVER
 diff --git a/drivers/clk/Kconfig b/drivers/clk/Kconfig
-index 6bfa2c8fffe1b..a3d89c55f17a5 100644
+index a3d89c55f17a5..c78c5a817adec 100644
 --- a/drivers/clk/Kconfig
 +++ b/drivers/clk/Kconfig
-@@ -185,6 +185,14 @@ config COMMON_CLK_CDCE706
- 	help
- 	  This driver supports TI CDCE706 programmable 3-PLL clock synthesizer.
+@@ -187,6 +187,7 @@ config COMMON_CLK_CDCE706
  
-+config COMMON_CLK_TC9564
-+	tristate "Toshiba TC9564 clock support"
+ config COMMON_CLK_TC9564
+ 	tristate "Toshiba TC9564 clock support"
++	imply RESET_TC9564
+ 	help
+ 	  This enables support for the clock controller embedded in the
+ 	  Toshiba TC9564 SoC.  It is also required to support the embedded
+diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
+index 673bca1e594e0..fe46877ea1cda 100644
+--- a/drivers/reset/Kconfig
++++ b/drivers/reset/Kconfig
+@@ -369,6 +369,13 @@ config RESET_SUNXI
+ 	help
+ 	  This enables the reset driver for Allwinner SoCs.
+ 
++config RESET_TC9564
++	tristate "Toshiba TC9564 reset controller driver"
 +	help
-+	  This enables support for the clock controller embedded in the
-+	  Toshiba TC9564 SoC.  It is also required to support the embedded
-+	  reset device, which is represented as an auxiliary device created
-+	  by the clock controller driver.
++	  This enables support for the reset controller embedded in the
++	  Toshiba TC9564 SoC.  The device is created by the TC9564 clock
++	  controller driver as an auxiliary device.
 +
- config COMMON_CLK_TPS68470
- 	tristate "Clock Driver for TI TPS68470 PMIC"
- 	depends on I2C
-diff --git a/drivers/clk/Makefile b/drivers/clk/Makefile
-index 99377a13ebc57..d67cfb6d623d3 100644
---- a/drivers/clk/Makefile
-+++ b/drivers/clk/Makefile
-@@ -111,6 +111,7 @@ obj-$(CONFIG_COMMON_CLK_SI570)		+= clk-si570.o
- obj-$(CONFIG_COMMON_CLK_SP7021)		+= clk-sp7021.o
- obj-$(CONFIG_COMMON_CLK_STM32F)		+= clk-stm32f4.o
- obj-$(CONFIG_COMMON_CLK_STM32H7)	+= clk-stm32h7.o
-+obj-$(CONFIG_COMMON_CLK_TC9564)		+= clk-tc9564.o
- obj-$(CONFIG_COMMON_CLK_TPS68470)      += clk-tps68470.o
- obj-$(CONFIG_CLK_TWL6040)		+= clk-twl6040.o
- obj-$(CONFIG_CLK_TWL)			+= clk-twl.o
-diff --git a/drivers/clk/clk-tc9564.c b/drivers/clk/clk-tc9564.c
+ config RESET_TENSTORRENT_ATLANTIS
+ 	tristate "Tenstorrent atlantis reset driver"
+ 	depends on ARCH_TENSTORRENT || COMPILE_TEST
+diff --git a/drivers/reset/Makefile b/drivers/reset/Makefile
+index 2fe527a7be8e1..2144095c14b3d 100644
+--- a/drivers/reset/Makefile
++++ b/drivers/reset/Makefile
+@@ -47,6 +47,7 @@ obj-$(CONFIG_RESET_SKY1_AUDSS) += reset-sky1-audss.o
+ obj-$(CONFIG_RESET_SOCFPGA) += reset-socfpga.o
+ obj-$(CONFIG_RESET_SUNPLUS) += reset-sunplus.o
+ obj-$(CONFIG_RESET_SUNXI) += reset-sunxi.o
++obj-$(CONFIG_RESET_TC9564) += reset-tc9564.o
+ obj-$(CONFIG_RESET_TENSTORRENT_ATLANTIS) += reset-tenstorrent-atlantis.o
+ obj-$(CONFIG_RESET_TH1520) += reset-th1520.o
+ obj-$(CONFIG_RESET_TI_SCI) += reset-ti-sci.o
+diff --git a/drivers/reset/reset-tc9564.c b/drivers/reset/reset-tc9564.c
 new file mode 100644
-index 0000000000000..ec72a0207fd87
+index 0000000000000..017ea9f962a2b
 --- /dev/null
-+++ b/drivers/clk/clk-tc9564.c
-@@ -0,0 +1,401 @@
++++ b/drivers/reset/reset-tc9564.c
+@@ -0,0 +1,190 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +
 +/*
@@ -232,429 +226,188 @@ index 0000000000000..ec72a0207fd87
 +
 +#include <linux/auxiliary_bus.h>
 +#include <linux/bits.h>
-+#include <linux/clk-provider.h>
 +#include <linux/io.h>
 +#include <linux/module.h>
-+#include <linux/platform_device.h>
 +#include <linux/reset-controller.h>
 +#include <linux/slab.h>
 +#include <linux/soc/qcom/tc9563.h>
 +
-+#include <dt-bindings/clock/toshiba,tc9564.h>
++#include <dt-bindings/reset/toshiba,tc9564.h>
 +
 +/*
-+ * Two registers implement the bits that control whether our clocks are
-+ * enabled.  These offsets are relative to the address space defined in
-+ * devicetree.
++ * Two registers implement the bits that control whether our resets are
++ * asserted.  These offsets are relative to the mapped memory passed
++ * as platform data from the TC9564 clock driver.
 + */
-+#define CLOCK0_OFFSET	0x0
-+#define CLOCK1_OFFSET	0x8
++#define RESET0_OFFSET	0x4
++#define RESET1_OFFSET	0xc
 +
-+/* This struct just allows two structures to be allocated/freed together */
-+struct reset_aux {
-+	struct auxiliary_device adev;
-+	struct tc9564_aux_data aux_data;
++struct tc9564_reset {
++	void __iomem *reg;	/* Mapped register base address */
++	spinlock_t lock;	/* Protects register updates */
++	struct reset_controller_dev rcdev;
 +};
 +
-+/*
-+ * A PLL driven by a 25 MHz input oscillator provides a clock source to
-+ * the chip.  A set of fixed rate clocks is derived from the PLL, and a
-+ * set of gate clocks are children of the fixed rate clocks.
-+ */
-+struct tc9564_clock {
-+	void __iomem *ioaddr;	/* Mapped clock/reset registers */
-+	spinlock_t lock;	/* Protects reset register updates */
-+	struct clk_hw *pll_hw;
-+	struct clk_hw_onecell_data *fixed_data;
-+	struct clk_hw_onecell_data *gate_data;
++struct reset_init {
++	u16 offset;		/* Control register offset (0x4 or 0xc) */
++	u16 bit;		/* Bit in the control register (0-31) */
 +};
 +
-+/* Indexes into the fixed_init[] array */
-+enum fixed_clock {
-+	TC9564_CLK_62_5M,
-+	TC9564_CLK_125M,
-+	TC9564_CLK_250M,
-+	TC9564_CLK_312_5M,
-+};
-+
-+struct fixed_init {
-+	const char *name;
-+	unsigned int div;	/* Rate is PLL rate divided by this */
-+};
-+
-+struct gate_init {
-+	const char *name;
-+	enum fixed_clock parent;
-+	u8 offset;		/* Control register offset (0x0 or 0x8) */
-+	u8 bit;			/* Bit in the control register (0-31) */
-+	bool critical;
-+};
-+
-+static const struct fixed_init fixed_init[] = {
-+	[TC9564_CLK_312_5M] = {
-+		.name = "312.5MHz",
-+		.div = 4,
-+	},
-+	[TC9564_CLK_250M] = {
-+		.name = "250MHz",
-+		.div = 5,
-+	},
-+	[TC9564_CLK_125M] = {
-+		.name = "125MHz",
-+		.div = 10,
-+	},
-+	[TC9564_CLK_62_5M] = {
-+		.name = "62.5MHz",
-+		.div = 20,
-+	},
-+};
-+#define FIXED_COUNT	ARRAY_SIZE(fixed_init)
-+
-+static const struct gate_init gate_init[] = {
-+	[TC9564_CLK_MAC0_TX] = {
-+		.name = "MAC0-TX",
-+		.parent = TC9564_CLK_312_5M,
-+		.offset = CLOCK0_OFFSET,
++static const struct reset_init reset_init[] = {
++	[TC9564_RST_MAC0_MAC] = {
++		.offset = RESET0_OFFSET,
 +		.bit = 7,
 +	},
-+	[TC9564_CLK_PCIE] = {
-+		.name = "PCIe",
-+		.parent = TC9564_CLK_250M,
-+		.offset = CLOCK0_OFFSET,
++	[TC9564_RST_PCIE] = {
++		.offset = RESET0_OFFSET,
 +		.bit = 9,
-+		.critical = true,
 +	},
-+	[TC9564_CLK_I2C] = {
-+		.name = "i2c",
-+		.parent = TC9564_CLK_62_5M,
-+		.offset = CLOCK0_OFFSET,
++	[TC9564_RST_I2C] = {
++		.offset = RESET0_OFFSET,
 +		.bit = 12,
-+		.critical = true,
 +	},
-+	[TC9564_CLK_MAC0_RX] = {
-+		.name = "MAC0-RX",
-+		.parent = TC9564_CLK_312_5M,
-+		.offset = CLOCK0_OFFSET,
-+		.bit = 14,
-+	},
-+	[TC9564_CLK_MSIGEN] = {
-+		.name = "msigen",
-+		.parent = TC9564_CLK_125M,
-+		.offset = CLOCK0_OFFSET,
++	[TC9564_RST_MSIGEN] = {
++		.offset = RESET0_OFFSET,
 +		.bit = 18,
 +	},
-+	[TC9564_CLK_MAC0_125M] = {
-+		.name = "MAC0-125MHz",
-+		.parent = TC9564_CLK_125M,
-+		.offset = CLOCK0_OFFSET,
-+		.bit = 29,
++	[TC9564_RST_MAC0_PMA] = {
++		.offset = RESET0_OFFSET,
++		.bit = 30,
 +	},
-+	[TC9564_CLK_MAC0_ALL] = {
-+		.name = "MAC0-ALL",
-+		.parent = TC9564_CLK_250M,
-+		.offset = CLOCK0_OFFSET,
++	[TC9564_RST_MAC0_XPCS] = {
++		.offset = RESET0_OFFSET,
 +		.bit = 31,
 +	},
-+	[TC9564_CLK_MAC1_TX] = {
-+		.name = "MAC1-TX",
-+		.parent = TC9564_CLK_312_5M,
-+		.offset = CLOCK1_OFFSET,
++	[TC9564_RST_MAC1_MAC] = {
++		.offset = RESET1_OFFSET,
 +		.bit = 7,
 +	},
-+	[TC9564_CLK_MAC1_RX] = {
-+		.name = "MAC1-RX",
-+		.parent = TC9564_CLK_312_5M,
-+		.offset = CLOCK1_OFFSET,
-+		.bit = 14,
++	[TC9564_RST_MAC1_PMA] = {
++		.offset = RESET1_OFFSET,
++		.bit = 30,
 +	},
-+	[TC9564_CLK_MAC1_125M] = {
-+		.name = "MAC1-125MHz",
-+		.parent = TC9564_CLK_125M,
-+		.offset = CLOCK1_OFFSET,
-+		.bit = 29,
-+	},
-+	[TC9564_CLK_MAC1_ALL] = {
-+		.name = "MAC1-ALL",
-+		.parent = TC9564_CLK_250M,
-+		.offset = CLOCK1_OFFSET,
++	[TC9564_RST_MAC1_XPCS] = {
++		.offset = RESET1_OFFSET,
 +		.bit = 31,
 +	},
 +};
-+#define GATE_COUNT	ARRAY_SIZE(gate_init)
++#define RESET_COUNT	ARRAY_SIZE(reset_init)
 +
-+/* Caller must free the returned pointer if non-null */
-+static const char *clock_name_alloc(struct device *dev, const char *name)
++static int reset_update(struct reset_controller_dev *rcdev,
++			unsigned long id, bool assert)
 +{
-+	return kasprintf(GFP_KERNEL, "%s-%s", dev_name(dev), name);
-+}
++	struct tc9564_reset *reset = dev_get_drvdata(rcdev->dev);
++	const struct reset_init *init = &reset_init[id];
++	void __iomem *reg = reset->reg + init->offset;
++	u32 mask = BIT(init->bit);
++	u32 val;
 +
-+/* Initialize the PLL (parent is the input oscillator); called from probe */
-+static int pll_setup(struct device *dev)
-+{
-+	const char *name __free(kfree) = clock_name_alloc(dev, "pll");
-+	struct tc9564_clock *clock = dev_get_drvdata(dev);
-+	struct clk_hw *hw;
-+	int ret;
++	guard(spinlock_irqsave)(&reset->lock);
 +
-+	if (!name)
-+		return -ENOMEM;
-+
-+	hw = devm_clk_hw_register_fixed_factor_index(dev, name, 0, 0, 50, 1);
-+	if (IS_ERR(hw))
-+		return dev_err_probe(dev, PTR_ERR(hw),
-+				     "failed to register pll\n");
-+
-+	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get, hw);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to add pll provider\n");
-+
-+	clock->pll_hw = hw;
++	val = readl(reg);
++	if (assert)
++		val |= mask;
++	else
++		val &= ~mask;
++	writel(val, reg);
 +
 +	return 0;
 +}
 +
-+/* Initialize the fixed rate clocks (PLL is parent); called from probe */
-+static int fixed_clock_setup(struct device *dev)
++static int reset_assert(struct reset_controller_dev *rcdev, unsigned long id)
 +{
-+	struct tc9564_clock *clock = dev_get_drvdata(dev);
-+	const struct fixed_init *init = &fixed_init[0];
-+	struct clk_hw_onecell_data *fixed_data;
-+	struct clk_hw *pll_hw = clock->pll_hw;
-+	int ret;
-+
-+	fixed_data = devm_kzalloc_flex(dev, *fixed_data, hws, FIXED_COUNT);
-+	if (!fixed_data)
-+		return -ENOMEM;
-+	fixed_data->num = FIXED_COUNT;
-+
-+	for (u32 i = 0; i < FIXED_COUNT; i++, init++) {
-+		const char *name __free(kfree) = clock_name_alloc(dev, init->name);
-+		struct clk_hw *hw;
-+
-+		if (!name)
-+			return -ENOMEM;
-+
-+		hw = devm_clk_hw_register_fixed_factor_parent_hw(dev, name,
-+								 pll_hw, 0,
-+								 1, init->div);
-+		if (IS_ERR(hw))
-+			return dev_err_probe(dev, PTR_ERR(hw),
-+					     "failed to register fixed %s\n",
-+					     init->name);
-+
-+		fixed_data->hws[i] = hw;
-+	}
-+
-+	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get,
-+					  fixed_data);
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "failed to add fixed clock provider\n");
-+
-+	clock->fixed_data = fixed_data;
-+
-+	return 0;
++	return reset_update(rcdev, id, true);
 +}
 +
-+/* Initialize the gate clocks; called from probe */
-+static int gate_clock_setup(struct device *dev)
++static int reset_deassert(struct reset_controller_dev *rcdev, unsigned long id)
 +{
-+	struct tc9564_clock *clock = dev_get_drvdata(dev);
-+	const struct gate_init *init = &gate_init[0];
-+	struct clk_hw_onecell_data *fixed_data;
-+	struct clk_hw_onecell_data *gate_data;
-+	int ret;
-+
-+	gate_data = devm_kzalloc_flex(dev, *gate_data, hws, GATE_COUNT);
-+	if (!gate_data)
-+		return -ENOMEM;
-+	gate_data->num = GATE_COUNT;
-+
-+	fixed_data = clock->fixed_data;
-+	for (u32 i = 0; i < GATE_COUNT; i++, init++) {
-+		const char *name __free(kfree) = clock_name_alloc(dev, init->name);
-+		unsigned long flags = init->critical ? CLK_IS_CRITICAL : 0;
-+		void __iomem *reg = clock->ioaddr + init->offset;
-+		struct clk_hw *parent_hw;
-+		struct clk_hw *hw;
-+
-+		if (!name)
-+			return -ENOMEM;
-+
-+		/* Each gate clock's parent is a fixed rate clock */
-+		parent_hw = fixed_data->hws[init->parent];
-+
-+		hw = devm_clk_hw_register_gate_parent_hw(dev, name, parent_hw,
-+							 flags, reg, init->bit,
-+							 0, NULL);
-+		if (IS_ERR(hw))
-+			return dev_err_probe(dev, PTR_ERR(hw),
-+					     "failed to register gate %s\n",
-+					     init->name);
-+
-+		gate_data->hws[i] = hw;
-+	}
-+
-+	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get,
-+					  gate_data);
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "failed to add gate clock provider\n");
-+
-+	clock->gate_data = gate_data;
-+
-+	return 0;
++	return reset_update(rcdev, id, false);
 +}
 +
-+
-+static void reset_dev_release(struct device *dev)
++static int reset_status(struct reset_controller_dev *rcdev, unsigned long id)
 +{
-+	of_node_put(dev->of_node);
++	struct tc9564_reset *reset = dev_get_drvdata(rcdev->dev);
++	const struct reset_init *init = &reset_init[id];
++	void __iomem *reg = reset->reg + init->offset;
++
++	return readl(reg) & BIT(init->bit) ? 1 : 0;
 +}
 +
-+static struct reset_aux *adev_to_reset_aux(struct auxiliary_device *adev)
++static const struct reset_control_ops reset_control_ops = {
++	.assert = reset_assert,
++	.deassert = reset_deassert,
++	.status = reset_status,
++};
++
++static int reset_fwnode_xlate(struct reset_controller_dev *rcdev,
++			    const struct fwnode_reference_args *reset_spec)
 +{
-+	return container_of(adev, struct reset_aux, adev);
++	unsigned int id = reset_spec->args[0];
++
++	if (id >= rcdev->nr_resets)
++		return -EINVAL;
++
++	/* Warn on any attempt to get a critical reset */
++	if (WARN_ON(id == TC9564_RST_I2C) || WARN_ON(id == TC9564_RST_PCIE))
++		return -EINVAL;
++
++	return id;
 +}
 +
-+static void reset_adev_remove(void *data)
++static int tc9564_reset_probe(struct auxiliary_device *adev,
++			      const struct auxiliary_device_id *id)
 +{
-+	struct auxiliary_device *adev = data;
-+
-+	auxiliary_device_delete(adev);
-+	auxiliary_device_uninit(adev);
-+	kfree(adev_to_reset_aux(adev));
-+}
-+
-+/* Create the TC9564 reset auxiliary device */
-+static int devm_reset_setup(struct device *dev)
-+{
-+	struct tc9564_clock *clock = dev_get_drvdata(dev);
++	struct reset_controller_dev *rcdev;
 +	struct tc9564_aux_data *aux_data;
-+	struct auxiliary_device *adev;
-+	struct reset_aux *reset_aux;
++	struct device *dev = &adev->dev;
++	struct tc9564_reset *reset;
 +	int ret;
 +
-+	reset_aux = kzalloc_obj(*reset_aux);
-+	if (!reset_aux)
-+		return -ENOMEM;
-+	adev = &reset_aux->adev;
++	aux_data = dev_get_platdata(dev);
++	if (!aux_data)
++		return dev_err_probe(dev, -EINVAL, "no register pointer\n");
 +
-+	aux_data = &reset_aux->aux_data;
-+	aux_data->reg = clock->ioaddr;
-+
-+	adev->id = 0;
-+	adev->name = TC9564_RESET_DEV_NAME;
-+	adev->dev.parent = dev;
-+	adev->dev.platform_data = aux_data;
-+	adev->dev.release = reset_dev_release;
-+	device_set_of_node_from_dev(&adev->dev, dev);
-+
-+	ret = auxiliary_device_init(adev);
-+	if (ret) {
-+		of_node_put(adev->dev.of_node);
-+		kfree(reset_aux);
-+		return ret;
-+	}
-+
-+	ret = auxiliary_device_add(adev);
-+	if (ret) {
-+		auxiliary_device_uninit(adev);
-+		kfree(reset_aux);
-+
-+		return ret;
-+	}
-+
-+	return devm_add_action_or_reset(dev, reset_adev_remove, adev);
-+}
-+
-+static int tc9564_clk_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct tc9564_clock *clock;
-+	struct device_node *np;
-+	int ret;
-+
-+	/* Make sure the reset driver uses the proper module name */
-+	BUILD_BUG_ON(__builtin_strcmp(KBUILD_MODNAME, TC9564_CLK_MODNAME));
-+
-+	np = dev_of_node(dev);
-+	if (!np)
-+		return dev_err_probe(dev, -EINVAL, "no devicetree node\n");
-+
-+	clock = devm_kzalloc_obj(dev, *clock);
-+	if (!clock)
++	reset = devm_kzalloc_obj(dev, *reset);
++	if (!reset)
 +		return -ENOMEM;
 +
-+	clock->ioaddr = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(clock->ioaddr))
-+		return dev_err_probe(dev, PTR_ERR(clock->ioaddr),
-+				     "failed to map registers\n");
++	reset->reg = aux_data->reg;
++	spin_lock_init(&reset->lock);
 +
-+	dev_set_drvdata(dev, clock);
++	/* This needs to be set before registering */
++	dev_set_drvdata(dev, reset);
 +
-+	ret = pll_setup(dev);
++	rcdev = &reset->rcdev;
++	rcdev->ops = &reset_control_ops;
++	rcdev->owner = THIS_MODULE;
++	rcdev->dev = dev;
++	rcdev->of_node = dev_of_node(dev);
++	rcdev->fwnode_reset_n_cells = 1;
++	rcdev->fwnode_xlate = reset_fwnode_xlate;
++	rcdev->nr_resets = RESET_COUNT;
++
++	ret = devm_reset_controller_register(dev, rcdev);
 +	if (ret)
-+		return ret;
-+
-+	ret = fixed_clock_setup(dev);
-+	if (ret)
-+		return ret;
-+
-+	ret = gate_clock_setup(dev);
-+	if (ret)
-+		return ret;
-+
-+	return devm_reset_setup(dev);
++		return dev_err_probe(dev, ret,
++				     "failed to register reset controller\n");
++	return 0;
 +}
 +
-+static const struct of_device_id tc9564_clock_match[] = {
-+	{ .compatible = "toshiba,tc9564-clock", },
++static const struct auxiliary_device_id tc9564_reset_ids[] = {
++	{ TC9564_CLK_MODNAME "." TC9564_RESET_DEV_NAME },
 +	{ }
 +};
-+MODULE_DEVICE_TABLE(of, tc9564_clock_match);
++MODULE_DEVICE_TABLE(auxiliary, tc9564_reset_ids);
 +
-+static struct platform_driver tc9564_clk_driver = {
-+	.probe = tc9564_clk_probe,
-+	.driver = {
-+		.name = KBUILD_MODNAME,
-+		.of_match_table = tc9564_clock_match,
-+	},
++static struct auxiliary_driver tc9564_reset_driver = {
++	.name = KBUILD_MODNAME,
++	.probe = tc9564_reset_probe,
++	.id_table = tc9564_reset_ids,
 +};
-+module_platform_driver(tc9564_clk_driver);
++module_auxiliary_driver(tc9564_reset_driver);
 +
-+MODULE_DESCRIPTION("Toshiba TC9564 Clock Driver");
++MODULE_DESCRIPTION("Toshiba TC9564 Reset Driver");
 +MODULE_LICENSE("GPL");
-diff --git a/drivers/misc/Kconfig b/drivers/misc/Kconfig
-index c40e89cc57243..391d0ba79c96f 100644
---- a/drivers/misc/Kconfig
-+++ b/drivers/misc/Kconfig
-@@ -574,6 +574,7 @@ config TC9564_PCI
- 	tristate "Toshiba TC9564 PCI function support"
- 	depends on PCI_DYNAMIC_OF_NODES
- 	depends on PCI_QUIRKS
-+	imply COMMON_CLK_TC9564
- 	default m
- 	help
- 	  This enables support for two PCI functions implemented by the
-diff --git a/include/linux/soc/qcom/tc9563.h b/include/linux/soc/qcom/tc9563.h
-index 086f37a40d801..2045ffb179133 100644
---- a/include/linux/soc/qcom/tc9563.h
-+++ b/include/linux/soc/qcom/tc9563.h
-@@ -16,4 +16,13 @@
- #define TC9563_GPIO_CONFIG		TC9563_GPIO_EN0_OFFSET
- #define TC9563_RESET_GPIO		TC9563_GPIO_OUT0_OFFSET
- 
-+/* Name of the clock driver and the reset auxiliary device it creates */
-+#define TC9564_CLK_MODNAME	"clk_tc9564"
-+#define TC9564_RESET_DEV_NAME	"tc9564-reset"
-+
-+/* Platform data passed by the TC9564 clock driver to its auxiliary device */
-+struct tc9564_aux_data {
-+	void __iomem *reg;
-+};
-+
- #endif /* __QCOM_TC9563_H */
 -- 
 2.53.0
 
