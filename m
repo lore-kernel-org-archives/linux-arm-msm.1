@@ -1,64 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126550;
-	b=1OzKUEY+qWokYW3dmKayaLnJbJh9hz6o9rcUFh6krQyriTwkBaf/Dc37vsROssMpnCmD
-	 RGmMQBBnG989G0QoRE6ERsB/QnEc9Rs4ckyZa8QHfWGOUwkVS0yVy4m4DMIASOTMYZWlS
-	 uq17LuUYmp9BEtdg/s6NPH5EXZNqqdIBkzVDv9JhCGHh8FfymM1vqOiZ0V44TQAmDjEnf
-	 PtXzzSV5V0mLIWoreQ9Y2FcIwC934FaJPcW4u9dBthg59LaNz1g86YyV7A5yC9iC0YFzU
-	 Z8FNm1OOn3b65DOnNz13YWxl9qbPfrn6N1Snx8bOWhpFVPxkvkC7+VQ1QQlkDTramlw==
+	t=1796126559;
+	b=AGQDDmikvR0V7aq4rrlNupJ7uVSmvCGLSz971a9bnd/pU9hsleAP/l/Xm8GCNLyVxgHn
+	 O6L8jstlSScvZO2ntYLzhCawOKAhvhSXO9gMpowge3ABfIIj1e/v96sX78l44DRw0DGzN
+	 JU3aZmRByqjxK+Y00omB/MXvcrshpOD6uiE59eic/+oRK+pCmf6nHsUxDbfz0PWV5xsjv
+	 MCX7tODSJgjeYMRgx8gtQxvOHGhHIKHgj4kOkQwLRrSMmGep1Ff4JbNywfnwknawWq9iR
+	 GVCmBEiG8X8ioeZTt0E4InHtpGcx1eLdS+qEmlz616i4kRqaOgvV4dgNh51Ca7ugfSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126550;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126559;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=jfFojdBNa2y89m8kK7lvC+AH/TNlFF0EqJGNx944dus=;
-	b=LIHTqqfj7PY9XFNIyPraNQ+X97rFshulGS9bddqv7aR2CVL3TUJmNJP/X9NzIIoWaWTW
-	 Rpzz0Vwjdo+puXT00d2kOvaYMolmEsSscG7rCZn1BcdmpEYINuzrGc0wDZgxy66spwTqk
-	 SsLqqoqsIuZ4L/tvJdbdsn5bl6rp4EAw8G4M2K7jvuk6tyuKzfdtqQvfqBFZWZ/sadCUz
-	 G3KLqI75X93hFrnCkIkBgHKHuTztHbZcb3O8brtb/ztslJuSPfFhwDEgVkUa81gkeb8Dd
-	 Phu6bstfQmcA//l9bXSyO/94jm697lqukfuOKocVJ+M7BIaM1PGi5dORMBWtoS7dUyQ==
+	 X-Mailer;
+	bh=mq5zo64b63gR//CZwWur30jsmZpd3p+478JKyuJLBDw=;
+	b=pnCiR1kdyi4reELLwgYqX7JZ89X9Mw+wbJ/m/H688+P4PZA8xyNvD7Rj/c3p2WeI0dw6
+	 XpA/DH9wizCcixzhd7DUHZNwc2k1/krZLIE92VGRgWBHZ9hwMEOBCRL9j0pU3DmFoG/1p
+	 h4RwYS3XQIcstEXvMI8iilcpzLptgiII12hbF6+oKHnQBjuC3AbK7uI/QlzpUlwCjIzAD
+	 uiesFtmS+EoF23+J04u3k/Xqf8HQMbtraTWNIkXhiVotM+yfrdUMxfKfBvUeZKeT4yxJA
+	 FuqgJ+RHesRyBWPekmUL/G57Xy5ajpyQHBmYfu8sDeCy74BXQenclCUVIFIwop4VFnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZJxkutS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VvlrzkyA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 733A3606A320;
-	Tue,  1 Dec 2026 12:02:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD546606A325;
+	Tue,  1 Dec 2026 12:02:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZJxkutS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEAEF1F000C1;
-	Tue,  1 Dec 2026 12:02:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VvlrzkyA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C82DB1F000C1;
+	Tue,  1 Dec 2026 12:02:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796126550;
-	bh=jfFojdBNa2y89m8kK7lvC+AH/TNlFF0EqJGNx944dus=;
+	s=k20260515; t=1796126559;
+	bh=mq5zo64b63gR//CZwWur30jsmZpd3p+478JKyuJLBDw=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=JZJxkutSNeMapdGS0U0sXnPl2s5zq+veSsfdmvhNrETmLClAjo+K8fHwMGttHzYHf
-	 fXRMxzpt4dGYGiGy/bMD9Ua6/PUdsrx1h7VxTnH24t2BMdBJG23D+Z+kntYBuXnFPa
-	 GxYjiPCVymH3q5RdvuNOp9tHS5V2zFX4mEApcos5ffOPTciDfTnzRuurdMc9wN5u6c
-	 /H66jndveG1ehUdnrSfQQ2SvTC6A1GQKgI546YKgbpYI+TP1l+Oz7VYh3mVAVb7vsk
-	 Tem72Fh5vP8OSBQnMWfS9+F+lXuS82RggPQeL42jJtOA8LEsd1fZ9xS1KqfLqP7tF0
-	 J42CJs3i5msqA==
-From: Mark Brown <broonie@kernel.org>
-To: Srinivas Kandagatla <srini@kernel.org>, 
- Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, 
- Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Cc: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>, 
- Abel Vesa <abelvesa@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
- linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261130012014.181326-1-gianfranco.mariotti94@gmail.com>
-References: <20261130012014.181326-1-gianfranco.mariotti94@gmail.com>
-Subject: Re: (subset) [PATCH 0/3] ASoC: qcom: sc8280xp: decouple Arduino
- Monza config from qcom,qcs8275-sndcard
-Message-Id: <179606624050.253439.7288786545989325061.b4-ty@b4>
-Date: Mon, 30 Nov 2026 19:17:20 +0000
+	b=VvlrzkyAJG7cskY+qybydWcRV5H1iKGlocGwjpT7KaxoxnwS6YuOA7Y2HIbP33lcc
+	 kYA7H3gFGlmt/Au/GR9Etnlomk4L7fBWDcTMpcMvhyPDHB0AKCbrRtWLYcr9BmLLUW
+	 B+60h6FcHrH7upI0qPzjehmvEDMKjMNAhvqGetmMPJ7/BfGmhsaFrp6EiU99v5LIse
+	 lHJ6O2hDl5+5JGchkoE0T+ukp4ioGtYVU7cA9+1jHW32ryEGKPMbzrqO0CPP/Wo4Ur
+	 5plep/PZ0FvZxJsUWfGeP/6BOe3yNIe7r3h4kWIEA7MlLJX9hvGU++S5kJM7d/wo5q
+	 leoY8eXgi6kGQ==
+From: Srinivas Kandagatla <srini@kernel.org>
+To: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, 
+ Arnd Bergmann <arnd@arndb.de>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Anandu Krishnan E <anandu.e@oss.qualcomm.com>, 
+ Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
+Cc: Bharath Kumar <bkumar@qti.qualcomm.com>, 
+ Chenna Kesava Raju <chennak@qti.qualcomm.com>, 
+ Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>, 
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ stable@vger.kernel.org
+In-Reply-To: <20261127-fix-put-work-irq-deadlock-v1-1-3aa66fe4f2c9@oss.qualcomm.com>
+References: <20261127-fix-put-work-irq-deadlock-v1-1-3aa66fe4f2c9@oss.qualcomm.com>
+Subject: Re: [PATCH] misc: fastrpc: make put_work scheduling lock-free
+Message-Id: <179612655757.44969.14911275802501042575.b4-ty@kernel.org>
+Date: Tue, 01 Dec 2026 12:02:37 +0000
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -70,55 +67,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1705; i=broonie@kernel.org;
- h=from:subject:message-id; bh=3vjEI/P0Koz4yMMhZJQjb6rOAjx2cFBq5V38p0eqqVU=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL5tgeWTAwS8tgyueDN4bopus+mPOV5/yB85Z130vuu7
- DzLVvIlrKOUhUGMi0FWTJElLov7ZX3J6zV8Bxe2wcxhZQIZwsDFKQATCZdnZLixkm1O0/3O3xNn
- /45XdA17JrmZIT58st7LT4XrH0r8Ccxg+KfYeVs7ovYFm1jel0/vijwv7VHS25DYuX8Pb//M0pn
- HTBkA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+X-Mailer: b4 0.14.3
 
-On Mon, 30 Nov 2026 02:20:11 +0100, Gianfranco Mariotti wrote:
-> ASoC: qcom: sc8280xp: decouple Arduino Monza config from qcom,qcs8275-sndcard
+
+On Fri, 27 Nov 2026 15:34:09 +0530, Vinayak Katoch wrote:
+> fastrpc_context_schedule_put_work() guards the once-only schedule_work()
+> with fl->lock. That helper is called from fastrpc_rpmsg_callback(), which
+> runs in hard-IRQ context on the glink rx interrupt, while every other
+> user of fl->lock takes it with a plain spin_lock() in process context
+> with interrupts enabled.
 > 
-> Commit 4ba2678ad03e ("ASoC: qcom: sc8280xp: add monaco/monza controls for
-> qcs8275") attached Arduino VENTUNO Q (Monza) MAX98090 widgets, pin
-> switches, DAI format, and 256*fs codec sysclk setup directly to
-> qcs8275_priv_data, which backs the generic "qcom,qcs8275-sndcard"
-> compatible already shared by Monaco EVK, Monaco AC EVK, and other QCS8275
-> carrier boards.
+> If the glink interrupt fires on a CPU that is already holding fl->lock,
+> for example fastrpc_context_put_wq() -> fastrpc_context_free() or
+> fastrpc_free_map() running in a kworker on that CPU, the handler spins
+> on the lock the interrupted code holds. The holder can never run again,
+> so the CPU hangs with interrupts masked, an RCU stall is reported for
+> it, and the system is eventually reset by the watchdog. It is easy to
+> hit because schedule_work() queues onto the local CPU's worker pool, so
+> the worker that takes fl->lock tends to run on the very CPU that
+> receives the glink interrupt.
 > 
 > [...]
 
-Applied to
+Applied, thanks!
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.4
+[1/1] misc: fastrpc: make put_work scheduling lock-free
+      commit: a14e8ddc12f6f7ef91e4a6a7724783d66b7af63a
 
-Thanks!
-
-[1/3] ASoC: dt-bindings: qcom,sm8250: add arduino,monza-sndcard compatible
-      https://git.kernel.org/broonie/sound/c/bace70c91d6c
-[2/3] ASoC: qcom: sc8280xp: move Arduino Monza config out of qcs8275_priv_data
-      https://git.kernel.org/broonie/sound/c/9ad29504a610
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
+Best regards,
+-- 
+Srinivas Kandagatla <srini@kernel.org>
 
