@@ -1,113 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.242.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141303;
-	b=MWsMMtmrDHXoVlzmobEYqOsFKP7GV0CFMBhiWwAGzyUgACJ+bXikLGiRSssmcQNh/b2G
-	 puWzoADzbb3aR+JsMesD/1ajptbhRbVgr/AssZJVNlSU5Cj1uIori3znFx0G05JJveSPI
-	 Ovhye79/sV2i/7vF+HLTkh1K5LoDH4w/6DbnA4W5hPrX/pqX93Jfm0HrOlrJpnfdP7ZMb
-	 M5vNv073Go1uYe9Uxl9wNcTLaMYrDUy9ADViFsojjVX2bKLZs23WquekNNzqmb4dn1/+H
-	 +vZXyb28UzkGxnCBvOl/9rT58lVFF7uSD6SYD6tGHeScnk+6+a9DoZpOMYmvGPgFgpg==
+	t=1796141358;
+	b=U1nW4i7HazitI1FVFW2WuZD+Ng1w4AO2rrhx4KUQGpjHd0UxWKGMwvsVBWsOp6+PB9ve
+	 3kjEtKsT3Qnux7lnkwmZa0vqyu852FM1i6YYs5q/c6cGWrLxmf6iNXuPp/Pawj9odcPd8
+	 4FXqyI91uiMexudzDr39fnCStFj08xiyl2v6U3n9L7EM8B86ClkzeFC9gibhtIF0s9sHX
+	 leX9p1JihWUs2J4YOgYFV4bGjm2m+76NUNFcNjiH9b60032URrQFXV84Rg5waNH+Of/jG
+	 muuhuuJMldtNt8OIN9rPaskFf3pq9+Gp5RnIWIl6aRvKMcRcJvH28isoETkKiweY48g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141303;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=GQAruLgljT+1v3VsFEYDnlk59+zIHBYS6nlmDYwg4Rk=;
-	b=lJ2RQysXeRiao9QyT7RCt698j3nnj0+OdXyWqATi/hIOGoU2ZivFpQh8cWvePITf4o5o
-	 hZkkFd28VJoARUFB4dgIO7V/NJ5pIZFiqaBWc8FpUuDQX3k+neX6f8GOFs5fCEtNF8pw7
-	 MlAmflnRP4ZiNqsVpq5e6taBtLRDYvjmVpTVzlHr7mGXqPvOhAhS9op1p7DTWwtPupWcY
-	 o3hlxZbZXWx4ZVz0zPAs7rdYC3syZs6Ddnk1ZijCYfbXJ4mup+RWqGso624CGZIaCrobW
-	 Q6s1eOf1or+x4/t78GJA0wPAKxc8wYqfRR5W8mp5ed8LQoDl+rV9O5mDJ1D5qTgIQBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141358;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=uddvD47+KJS7DcPYhNLR5uI9CEzFuJ+s1iWBlnGnIaA=;
+	b=1tWnaHfGaHfZTkVmk3O7tX2RRcSj/Z4O+Anv1qiulwZBz26AvUV3D2Ox/wk9s7htyJ9r
+	 EVOEZOckMs2P28MASNioRhx1kJImNXnvpxDHgXemh7vQhfQAUtke74GZKxsdv3I4tW3OL
+	 XmfLEPnpCMNEtaqoB9JM6F/3UjRIlFM7gZEs92dKQ86G/pIQr9SJmWVRRSrSX81PPaq7N
+	 H6EK4J5G/tYU3H9OXLQnkjQKFxgRFPeOjJ5dX1W+3kDwRBJAdh+tq15glQSb/eMm/ohhE
+	 bJGWhvP44CxZhPFl3VXHeYpWpOd53+T3K5vi37xZcKZN1YXYWu+ZVi4ILkrkhimX3vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=3EWwgHq1;
-	arc=none smtp.remote-ip=209.85.210.41
-Received: from mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=r6s62Ge0;
+	arc=none smtp.remote-ip=106.10.242.38
+Received: from sonic303-21.consmr.mail.sg3.yahoo.com (sonic303-21.consmr.mail.sg3.yahoo.com [106.10.242.38])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0206C606A6B5
-	for <linux-arm-msm@vger.kernel.org>; Tue,  1 Dec 2026 16:08:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0206C606A6B5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53DBB606A32D
+	for <linux-arm-msm@vger.kernel.org>; Tue,  1 Dec 2026 16:09:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53DBB606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=3EWwgHq1
-Received: by mail-ot1-f41.google.com with SMTP id 46e09a7af769-8629c7cc36eso6743900a34.3
-        for <linux-arm-msm@vger.kernel.org>; Tue, 01 Dec 2026 08:08:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1796141302; x=1796746102; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GQAruLgljT+1v3VsFEYDnlk59+zIHBYS6nlmDYwg4Rk=;
-        b=3EWwgHq1SxN+O0Vz0eggF7Wvfc7BmUKOX1VHY1c4PgT8VlBZ7bOtj1cwmfBuZ5r7lU
-         vI6hhIX8VzGfEU2d48sAfvpiPwPIcw6uwg0NJ7StTjuoASeAiMU07LdTQE/Tbe3jTHiG
-         VdKzWPxMKR7N/3e0PMdMgPaFi5YHS350ABh30d2Yy+tolfHjJxrkJV8aThG9XRnYD1OL
-         cLJpV1FAjTrJDHSB3XO0UeUXR7uFv4scEAm6q/aTZ4uAOYd8Gs0HKJHWkOw4H0+A7qUn
-         ZAHwk52/8+hs4V+vZ62tgyyNRUoVlGTsi891JgekBgEOk4jNWbrGJj2PfI/NRXR6QKlM
-         8WEA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796141302; x=1796746102;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GQAruLgljT+1v3VsFEYDnlk59+zIHBYS6nlmDYwg4Rk=;
-        b=HKe7m3+stGXWbwhwfP6kg3Yuyjzi2CV8vO112hxcPTxCEp9DedFLina7rxBkaetuIc
-         zO5MKq1IYesJort7+Y/iNX9xUwCPAVDDHZ2JyswWqWbkvqQ6+8UStuHJ6CKsO5RLRzR4
-         VVa0yIZ62oLgEb2bWDaPRM5XR4LbNeAmfOzaZTWkFVk0mrG+OjuzFE8FaYGgovrHSy1J
-         WlK+SejhM6xZC1BrfFvBLLm/PoQEoG1hAYt869kuUukERvyZR0v2g6oBcWCLnGvrBO9c
-         iRiWlEvBO5Yz8GiqLuirkI3obpjoSCn36w9c7QSJ/vJWx8Tl3KWsxNB87Z0yPtjUIWQG
-         nSVA==
-X-Forwarded-Encrypted: i=1; AL+hErEjApMYLWuc2zy1mLarQEhpUoaLQKdQrJD9m4h+YircWARhOLQTUZZ9aTKXRLpBQohBEGr8eNa7UfTvPNRY@vger.kernel.org
-X-Gm-Message-State: APuU4Z+4TXiDBxv26bx4mvXz2CVsJtkG8MSY7IEIc3NSWewhnIkmpS7S
-	w/kzoGp+HbSHkLfPJEEbs86FDkmxiZ+8yhEo6jUBRAaYismnF96H1VmLOM35Rs2ZHIw=
-X-Gm-Gg: AZFdTZdg4gLeRfcmJClW+Dc/Da2vEpvrdx4pG61splJhspmudNS+Nods+n0MR2130E/
-	dRVB+1qATjNtnTXEWul+wO/0F7CrTspJEkCS+nQRur6lqmGV8aArrJF8oTOAN5k8tb64JUIWJbv
-	68LvVDLcgqx3O/nZBB1A0pWqzE3rEm3my3snO3Gm26jTcBYfuX9BLxoG/J6WL3uNclXM3SX1Ma0
-	9zQBe9JQyk/rUIlvBNAZQfvXeCOcckOhMtVHtIbVHZRXSU7FH0aiFeXMrZYIoi6jKEo62dSvvOh
-	KIxvw7MF8Rf77lVpxvB9Z4VoUg/nAZ3EAxizlujBEGvgw+67gIiUd8JtV3tkbK+1xmvTswVs7TB
-	LhOfASy7sl537YyqeVpd4YXG+RoLUfDWdleowe9drXm2YXwjypKLZ1K3fD0Is2Mk2VD+/EyjaK9
-	ND67veVEhgS8mX0c7djUcNcfdngczjCX7w6dvBOZvCn0ti5FKbBfC+lhxzd+d5aTksvZNt4cZr+
-	SgDLtB3hmDseSQV+EfGUtee0FivXA+5HFeit0SayoQW2ogWQkeQBYkw/JX+1QkRzdoAV/Fj3M3C
-	sL/CmRcMjO0a5ODqzmEVqdLFHVkcRNYtXrjiGA==
-X-Received: by 2002:a05:6830:43a4:b0:862:9239:b5f4 with SMTP id 46e09a7af769-86315a0a4e1mr40582106a34.28.1796141301898;
-        Tue, 01 Dec 2026 08:08:21 -0800 (PST)
-Received: from zippy.localdomain ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8631690fd36sm27182439a34.20.2026.12.01.08.08.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:08:21 -0800 (PST)
-From: Alex Elder <elder@riscstar.com>
-To: sboyd@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	p.zabel@pengutronix.de,
-	andersson@kernel.org,
-	konradybcio@kernel.org,
-	abelvesa@kernel.org,
-	arnd@arndb.de,
-	gregkh@linuxfoundation.org
-Cc: daniel@riscstar.com,
-	mohd.anwar@oss.qualcomm.com,
-	lorenzo.bianconi@oss.qualcomm.com,
-	fabrice.gasnier@foss.st.com,
-	alexandre.torgue@foss.st.com,
-	marex@nabladev.com,
-	changhuang.liang@starfivetech.com,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=r6s62Ge0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796141355; bh=uddvD47+KJS7DcPYhNLR5uI9CEzFuJ+s1iWBlnGnIaA=; h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type; b=r6s62Ge0p7PUAtDaFj93j7xqTd/2JkY1VTeZbhjOI+A6x8eFiSNpEz4fl4vXpC1ZY7iBl5LmDRtlNwf2ppTvIgWXM4PGDC7LbUJeCLG0E9UjC1sDD6ppK18sBGvlqqrtLF2BWk1rL8zpQPR2mB2Lrf0o2A39xxAmbS/Ziv8oiQ3soz7tBcc3bVVjZUN4EN15WNqXbpaymb133+kKGfXXANHYi4Pi+ZPEidq8E/XNBAzrDEbMY9S1r8nFmGT7iLZDVIkg8yn9N10wxAqhqGKKofntr4uyNOhg6tglMwaZ/SOzuauB9gwSTxXZdGiDdgvRFWRq0eyFAX5UUBAkXs+brA==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796141355; bh=Ks5c/oo2m3pItvMvtsl5KzPgKlV3GhqdmoquBR82LIP=; h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=hEpWLzulHMjZABAz1oIQCCU72ok8i4NFYDoz0tqVqJpulBc2MJaoqvvVYyVDRaaUeKmiWafn0l9c7Ze7Z4LPrjSzr8AvkUifX5FPkrj+xtSh4OAPsQ0MxNads30pdwHHyEcJirB6AGaRr6GEoHALwTfnPMG05oXuI5nFQdQIZfTxu5Z05PrwTLV21IZmfIt0ZVvZBdqg1dFzgqSnIcJPfzsmZvdXYFcyWvANcxcIySxk02u3CRfDe0xHjXJGZVaXEcbJNKGi0W2MYSYx2PwU+UZgo1GcpCADzlVKbN+BvOdhCOMJK7uPtflKtP0BTezSeUm0Lg2oHafiD7ehxu1y+w==
+X-YMail-OSG: 5NwcDQUVM1nmpXCemtMRNg.CkAW7OoROlxllp8tyrCHbIAHyj3n4eanOkBwvCD1
+ khcRDLRSedogOs3hrxSe_8wTxoeC3Xxa3mDOehZ8PSVbFl.Uq1v72IbNhQ_ZEQhYhdGmNXD3tQ8O
+ CmFwaBdDrK2wIf8qdeKbxW2cly5e0hhjIIfPj4X9J8Emmz.0D43lpDyXkZCUE2zCAN.H7fTeRtFX
+ GS5PuIdEsYbXFmBkoSLXR2ijrTnezLHRWQolUHt97HfnCvLKZbsnzFQ0F4eGwo8DomTOuhH6ezI5
+ x.qM8TYjJfF290sEPPSYcxxBHAxEArQZ.TVX8MxaKAwRzQhERVeBaM04o3vE3Ak0EHbhucBPrJBq
+ JRyHZC8f4Q2IrkmOIRbW1Im2XI61elrMxkA.DH4XRgmb0Q.MMANU6rURYPcB2Cfg6A1UeH2xyuO.
+ caCtYYS4bYnPd3W56ITPkOEpv_1A5sCZrxKhWtQAMKIgAwU7ooX4cwWt5q198W3pTzUo8dTEE31l
+ DQPTK3RBsgPQE5A4t0yepTOs1hZlM6ZYREK_BCHxjJCLTvrJG1b9U9qgqjUOwewJhrGnVRsL0H8Y
+ OZjDW89LggO1iHlEZv1A09OLlo5W5LTdyXVuYhIdnd5hzSNa.3hKgka0tz1gi1DaGZVwGogSQwI_
+ VTiMUWa0Cp8eTrLvw4yQ5hDYSxyfJOfH.IqUaSyXkgFZRVW_svxXpSjX5SvyoXFfp0Dy2_sw9LOh
+ y2x3qhqCelqvhZnFdOGoAln8327_f_NyEHJRxEr7u1CFdasTMjakJskTvmnY3xDaurF2_dx33JSo
+ ADWiucMtn89nXzYqt9No3.yFP2lV9TcDoUsy8iw.aV.xFeRFZ.AdTTHzFeB75Qz7gt41vM9K5_an
+ __78BYKeqUIenyoXAirrrxtSSx4NxzgXWGoiftyiBwlvmRf94jjUDJwXR3o2.KvIVXTyFyzgG5JN
+ 9vchEoGMjRjpR5X6h1YoLhD4eQoeAmZHqhrz_BJ.WIy77KGgImLv9lyYvGvN6vFnImTbar.9biLL
+ XrXq5d_YXTv1PQKFC7pqQ_8psXfRa8_x1vck6kk..fyHUIBT_F.LxW5vaOZ1BjiFlqZKqj5BvHIR
+ nYgPIRgKPjjKM2fHSot5k4WF08Xdl3SgfMjsnCkS63gDODh2KE5XJ6EWhPIKPHiAQZQB7ms5CD8Q
+ gTFw8Eg52fL_oDvpynWI9w1xAXom.aBvPZABUF9IxKIPkllDxORp9fkz7OgU63pCXHtyqDNIUKje
+ QTan8GfoKeVI01KsUuVB39ceuWibivj_GzGuww5eBwU_xUPjTti7O5U0vm5MZsPsnMrBaPXQavOQ
+ slR.bj_Bxgm1qIzYSnTaGiw85RqBOSV7YvdmpXGBS_f.9W1kGg8pE8_JH2JZYl.lflQr3j0jpiC5
+ .UxMBEuByVSJFlIkdpLiv3_4ml8z5EM_WOJMqABDJjwsuuho2cAk08wiz7mXhDhr4Fm0VQ.z3Y5N
+ nLLxWS3w6QFgcApOc1CWFNuHE1gN8CWIaRi7OHOKUJSu8urTDs.k7zfshH33KEMDcjWh.wX_6BvT
+ dyBAPUqdGS8I7dT9_g6UUP8KPwxojf5hZa_X3Tax_IjYGBlM.3mweAuFyjd0IzZx4h4PRsHT0Xs_
+ R0IbNL2hSoZVhyabmoX8rnEUEIh0dbhQ9S3Y4SFXMQ67Gf0tVjfLdy3klyfl5o4KncRG8sDXaMna
+ lg0aAjt_JF3gsy9imGEYtYM6HzjQA6gSvoVIY28iY7JFYr5R9..th.piQf5oJpamHpN0djkdJfSN
+ F.qJG0H7pIwzonooNfvCRtO6GkWMIbAkLDVg0Rx6.6u3IYYn0JPA_fEFSlb8ESnickbANMu_gsCC
+ fSykEvBKlgdHTLGhcE7qGJTdHoNmks9u.5vkl63FPRWnhfwXLrk1cQ7mSpabgLc2Wc.hudgE5Ul7
+ jrArT0urVgp0xtF895edXEe2kxP3drB7nW6qa.kBCFQsAaGMLthNFwkYRBerFRDA6bWp_Ap9BVED
+ 6Km5XwiBI_ZAdZ.Gjg9_BhRNJIVUXjzfYW1TJ..yDu_Mmbpm55i32VU.N2TddgwfOx7RI7r5RfgP
+ nPsu3M8.zLeKFMG.dUnxNrQCnhE9SAAia0UGwWtp2QmgH9AVAxBzO42ruDMd8RMU3x7h1bz6qkVD
+ keuZashZP5ERjRBMXcJNRSoOszDba__W0C54q_MmzvemCX88khdjCPIOoR.lpCJA2.v9kuOXSaSc
+ twYP1XSbvsdlyvzz4I98HqRTQvM9Jjodm0rS9t4co
+X-Sonic-MF: <venkat.yadlapati@yahoo.com>
+X-Sonic-ID: 056598ec-009f-4e91-9185-80cd515a1322
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic303.consmr.mail.sg3.yahoo.com with HTTP; Tue, 1 Dec 2026 16:09:15 +0000
+Received: by hermes--production-sg3-5ff9d6888d-hlwwr (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID ad54adfc369060ad62232fc58c9eb06f;
+          Tue, 01 Dec 2026 16:09:14 +0000 (UTC)
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Sebastian Reichel <sre@kernel.org>,
 	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 4/4] arm64: dts: qcom: qcs6490-rb3gen2: add TC9564 clock node
-Date: Tue,  1 Dec 2026 10:08:09 -0600
-Message-ID: <20261201160810.2422466-5-elder@riscstar.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201160810.2422466-1-elder@riscstar.com>
-References: <20261201160810.2422466-1-elder@riscstar.com>
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Joonhoe Kim <26rote@gmail.com>
+Subject: Re: [PATCH 2/2] power: supply: qcom_battmgr: Don't limit the input current of chargers
+Date: Tue,  1 Dec 2026 21:38:53 +0530
+Message-ID: <20261201160910.169252-2-venkat.yadlapati@yahoo.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <ce316693-ce9e-4b7d-add5-f220ae1d8e37@oss.qualcomm.com>
+References: <20261116-vantage-battmgr-v1-0-7b59157377b7@yahoo.com> <20261116-vantage-battmgr-v1-2-7b59157377b7@yahoo.com> <ce316693-ce9e-4b7d-add5-f220ae1d8e37@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -119,55 +96,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a node for the clock and reset controller found within the
-Toshiba TC9564 SoC.  Also add a node representing the fixed
-rate 25 MHz crystal that supplies the chip.
+On 12/1/26 4:39 PM, Konrad Dybcio wrote:
+> On 11/15/26 9:20 PM, Venkat Yadlapati via B4 Relay wrote:
+>> +	switch (battmgr->usb.usb_type) {
+>> +	case POWER_SUPPLY_USB_TYPE_SDP:
+>> +	case POWER_SUPPLY_USB_TYPE_CDP:
+>> +	case POWER_SUPPLY_USB_TYPE_PD:
+>> +		break;
+>> +	default:
+>> +		return -EINVAL;
+>
+> msm-5.10 doesn't allow SDP here. What's your downstream tree?
 
-Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Co-developed-by: Daniel Thompson <daniel@riscstar.com>
-Signed-off-by: Daniel Thompson <daniel@riscstar.com>
-Signed-off-by: Alex Elder <elder@riscstar.com>
----
-v4: - The 25 MHz clock node is no longer defined as inside the PCI switch
-      within the TC9564.  It's a board-level oscillator.
-    - Added Lorenzo's Reviewed-by tag.
+The Motorola kernel for the Signature (SM8845):
 
- arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+https://github.com/MotorolaMobilityLLC/kernel-msm/blob/MMI-A171WVH.21-16-16/drivers/power/supply/qti_battery_charger.c
 
-diff --git a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts b/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
-index 682bcbc0b466b..87035745b6720 100644
---- a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
-+++ b/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
-@@ -49,6 +49,13 @@ mcp2518fd_osc: can-clk {
- 			clock-frequency = <40000000>;
- 			#clock-cells = <0>;
- 		};
-+
-+		tc9564_xo_board: clock-25000000 {
-+			compatible = "fixed-clock";
-+			#clock-cells = <0>;
-+			clock-frequency = <25000000>;
-+			clock-output-names = "tc9564_xo_board";
-+		};
- 	};
- 
- 	dp-connector {
-@@ -969,6 +976,14 @@ pci-ep-bus@4 {
- 					#size-cells = <1>;
- 					/* Map 0x0-0x1fffff to BAR 4 */
- 					ranges = <0x0  0x4 0x0 0x0  0x200000>;
-+
-+					clock-controller@1004 {
-+						compatible = "toshiba,tc9564-clock";
-+						reg = <0x1004 0x10>;
-+						clocks = <&tc9564_xo_board>;
-+						#clock-cells = <1>;
-+						#reset-cells = <1>;
-+					};
- 				};
- 			};
- 
--- 
-2.53.0
+Its usb_psy_set_icl() reads USB_ADAP_TYPE and allows SDP, PD and CDP:
 
+	/* Allow this only for SDP, CDP or USB_PD and not for other charger types */
+	switch (pst->prop[USB_ADAP_TYPE]) {
+	case POWER_SUPPLY_USB_TYPE_SDP:
+	case POWER_SUPPLY_USB_TYPE_PD:
+	case POWER_SUPPLY_USB_TYPE_CDP:
+		break;
+
+SDP is also the case this series is about: the phone connected to a
+computer, where dwc3 reports 500 mA (USB 2.0) or 900 mA (USB 3.x)
+after enumeration and the firmware otherwise stays at 100 mA.
+
+> It also has a provision to reset this limit whenever the psy
+> type changes
+
+Right. As far as I can see, the reset there only clears the cached
+value (bcdev->usb_icl_ua), in usb_psy_set_icl() for other types and in
+the notification handler when the type stops being SDP/CDP/PD. That
+cache is only used to re-apply the last limit after the firmware
+restarts. Nothing is written to the firmware when the type changes.
+
+v2 keeps no cached value once the service is up, so the reset has
+nothing to clear yet. If v3 goes with the late registration you
+suggested on 1/2, it keeps no cache at all. Re-applying the limit
+after a firmware restart, the way downstream does, would need the
+cache, and then the reset on a type change as well. Do you want that
+in this series, or as a separate change?
+
+Thanks,
+Venkat
