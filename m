@@ -1,97 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130750;
-	b=i8ykAsNLxV7u6SFKeqk3NZGjfyXD8NB4FIESTZmUQ90vmXeMmUoLv09zLRf6jqyLwjIk
-	 p8CTapSbVTB2X+DZ3e+13/v+TWsYrPYH10Sdz3Na3h6voQnZuyg1dvGmolzFmh/wbEO+d
-	 lEOCTsR1VBjDfm/occmMpAMQnMgwI6Bp0ffNC5KY5bfMRWriJLn+3rMug5Hcbtpy6yCXB
-	 gIT+m4tMYtlRuu9PKk4IVVr9fV7/0uDIrcdlvwjIaYm9IsWBdxXDs3l7ltgWNKu9j7PmI
-	 TuD74qtWEHjsw+yERIsXfpnJhMiiiWstxPfJWMiRarb52dkkBfHrvpJ9nOwcUvJsN/A==
+	t=1796130753;
+	b=y8OnVAc9FIyTEeYQEJA/+sjJuvFFekxmgewAlIniMoSMY0R/JNfts81Vd9bkP99m+ML7
+	 uZHLGH/7WNlHpaPEk33nH1/5q1xUtDUeaSJHxwEQV/p25JUAh97vds+PryoVhY8q/8iVW
+	 f2Y/1KjymAcj1iqzoeUJM32PIfGa/YJJBspG4vawJgDJiGnh/qHnosueUTo3Nd8Ep5h82
+	 AnTj8yjdEqNt1gSAubg0eShm4fPWW4ogycwh/yoXEeLYbGofeTmLMajf5A522+UctMSBG
+	 kEC0RiPXrHt+tfE/qR/QY/Kq/HEJWTZddqjuPLwvF5RLcH1y3MznyafqDA9jFdv+DyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130750;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130753;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type;
-	bh=CCeGKVbd8SpTwi8Fn+wNzWTt5NekAM4K4eiwHzMFPl0=;
-	b=y0AuFXznCurjiqaI1urqdc2YIbvHR46UGGLRTq+djQTWki2s2BrLXTOpaYxu7ifjC9RK
-	 k9r8fhAmO2musbyCkPi6qRUlXFF3IIWeJCXcrf7VyIfM5AW80GYDRhHUmKEsaLemRUhfG
-	 /IzebspL2JV3CJ6PIsWWQAigZW6CLMrZqKqJeVSBMclLpJ0cKbqd/l8/zEJH6GE1xak4s
-	 Gudz74lyuL5RWxSNpQ5R6RJrHoa5szURtemtP/3QKQtaQP9nnamjgNzs7CCcE4OHOFfI6
-	 UBb9QHOjHKcu/y7R9MmCwIukMMm4giPoClUkNfujzivyxw2hVgp3xWrqzNrRaUJwxvw==
+	bh=dW9ep9+3U5mlV4D/pGNDApFLEa4SjR3vhb9uY1tzpzE=;
+	b=EBoiUKwpV8BDoRLLFmdTUFTbqmfF7hhNfTpkUk50keKnEhJZvuRMBwFXlRVCDYjpD/3o
+	 K8OH42xmAVbfEGrBaroSEabpbvL1j+f0jvpaUV7XLyPLIzK/Jel41ebQ8zx0btehqpHnO
+	 jxspj+kUDg5d0hKh6fCQuHqWKWrKiqPspEhpnce+QbGiMUDHVbxoEDKyTCqQsybEYiFgc
+	 tR//GdG/wh4kuVaBVKbZihMX9SRN2gIEmb0CSXiFa82TQtN7HWrl3ru8u4u9g3nGq4hEb
+	 oliNu/c9DtUcIwT4NQrTBcAJo6jN0UwgKoXNYLCIDl78eZmHXHQBqRdqWlVMFEJJW1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arduino.cc;
 	spf=pass smtp.mailfrom=arduino.cc;
-	dkim=pass header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=WPsoq92R;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=jEW1V2aJ;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62445606A32D
-	for <linux-arm-msm@vger.kernel.org>; Tue,  1 Dec 2026 13:12:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62445606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D698606A33A
+	for <linux-arm-msm@vger.kernel.org>; Tue,  1 Dec 2026 13:12:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D698606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arduino.cc
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arduino.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=WPsoq92R
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so149848755e9.1
-        for <linux-arm-msm@vger.kernel.org>; Tue, 01 Dec 2026 05:12:29 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=jEW1V2aJ
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-49d05d51553so80876375e9.2
+        for <linux-arm-msm@vger.kernel.org>; Tue, 01 Dec 2026 05:12:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=arduino.cc; s=google; t=1796130748; x=1796735548; darn=vger.kernel.org;
+        d=arduino.cc; s=google; t=1796130752; x=1796735552; darn=vger.kernel.org;
         h=content-type:mime-version:references:in-reply-to:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=CCeGKVbd8SpTwi8Fn+wNzWTt5NekAM4K4eiwHzMFPl0=;
-        b=WPsoq92RxyqginD131907T8YfrAylKuio4f47NZW1xhZE0YHzdPy/gjJc86w7gIaaB
-         v5GfrwX0PhwiOU+m1iR+N1T3e64mE9igLEQM4Fc9HaoMA+cXi42gFvxXy89F3PW4w7hR
-         40yPz1T5HYng148q/ErCVw73mmErE/mDJRx4s=
+        bh=dW9ep9+3U5mlV4D/pGNDApFLEa4SjR3vhb9uY1tzpzE=;
+        b=jEW1V2aJkmdd65Rt1H21gmjCrNmt1YBpg+RbDGKLiqwGuiJWFCfYr8BtkDimfEzt6I
+         F5IDCGzz9MzKoiznT7Hh+IMVLYuG2OcxtiANa2AXxsntbY8oKijWcyYX5ng40wk/LLs9
+         oHr2WYNK2tAXEZPcV4nKT72jctM7HrECOw/Pw=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796130748; x=1796735548;
+        d=1e100.net; s=20260707; t=1796130752; x=1796735552;
         h=content-type:mime-version:references:in-reply-to:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=CCeGKVbd8SpTwi8Fn+wNzWTt5NekAM4K4eiwHzMFPl0=;
-        b=QOyno1Nt0grKzudacH7KAP1SGwjync+SNaWBtSy9M21qMUjBzV3LbWWYK8Avc29bbr
-         BiJWJVn4KGUa7JmhYAZrvNHMKVdL1Qot1iSp0eHfpHgE0t+0JahWqM0qidzhg6V0in+Y
-         /VIexlnn0J0+lOUQZhwNylhUW/I+etaexxx1yaMJokBaZnbucwY9kJACvqEdz0j6Krl0
-         9FPKsFAtstNhWtOr+T3n7TExTw6E1v0Vm+CwLCZbNEMItsQZkxiBApotcv+EwRRKCeZD
-         PQOsNEpGZ1NgmyEGnI3uXbDgy06aUgmX3F2f/3nu+prwlUH7Hnnu55yGYl771ybhpx2O
-         hKig==
-X-Forwarded-Encrypted: i=1; AL+hErG1QbVD1bophczLSmuKHtQ5L4Uw1Q+pqFoH8OcV/WbDU4Wl4Y5j60rNpxOXN8mNcmEyofLspraitTFDD9NP@vger.kernel.org
-X-Gm-Message-State: APuU4Z+BeKp/+rntjnzS8Q9RptmxZI7dV26gAIX/IlHKfv4Ek7X89/R/
-	SgXXuPxsY7QNiEUl/atL6Nz1z+b+q44BEZBWdyBSQS4AQs49htxdnAL54+fctVwBSYVenRqeZYE
-	Qs+Hk1sQlRT+nFamUamn/BAubhcp1Q6LWANWFX+5omsGN5dqdm44NTqt3c9pW
-X-Gm-Gg: AZFdTZc9h4kAVLlq7QXHs3CC2aqbWy/Sx2eewqXJK97XDQ1TVGJ7yDWKjQ9fxlEYeMM
-	ZTraNuIsHFmzRLXFpYJusE7uJPPyZYjMt7/MNC3JVI4C9AjFkcbdks3DmAd27JObeE1NGQREHXh
-	Ut8kILAHCqM1H0qurb18vtx9YCGgHfrhXtwk8c65APxo+MyxdTHjB/TFbiphxFIyKkKBCPZlGKf
-	SRpRsyJNk2EPwMkODzJmisTKH4AE965Oti8H0u9w1rnIGyEf/Q8Meu+XKFvyN10YGMGY0d82o7S
-	ypVH5lQ8vZULMVMswXuSmXQjQC1NPWfMAlGtHdt+Xy7z98EKJXhWbBw/ltm2eZGp5RTQoidtFmh
-	816LHmjfIvPcnAy/Grz+4XShofgESxJvK7IgijhFusvHkMug5cSMJM5IvFaG+l0gMZ9OLMXv4Km
-	PhEZgPCwzRNEfCtFvDm7jmjjyTuXURxxTxb3QCFKpH3EYtgDEPM+tXw+KR9I6pPNgKJP5yMVNpr
-	u4rA/SRxNx92U15fH9GPcebYdy6bDQFVpvA3Q23BjZsO8V9R+650yTpBHdpleZWPBbL30cfTO1p
-	ksj4boTq5ceukemWX3mYc8wAoPySYwVoMsKXGupp3acwUypZTm9AoHJtzhiebQ==
-X-Received: by 2002:a05:600c:80c1:b0:4a2:10d:5e0d with SMTP id 5b1f17b1804b1-4bb8615a739mr550965045e9.14.1796130747830;
-        Tue, 01 Dec 2026 05:12:27 -0800 (PST)
+        bh=dW9ep9+3U5mlV4D/pGNDApFLEa4SjR3vhb9uY1tzpzE=;
+        b=z0tGYc4Ia/LqXl6QBffa/zCcPqEV1lCPR3qoIm8DVode7nmUZbuQnje+TCq5Tsfc56
+         IPl/VPKtxSN6vhXZH0i2TWVJDr2l6fL345x3ACil9kAMyI/VrRvM+J4wedZXgmwacVHQ
+         zyzVSP0Xw66NWZuaBT+DB1rWnjYpAtG/Np297lGmQtgcbavi0LXtTVzMnJozX1kcPqj1
+         lUbP87TiZftdMrIl9i97DFL89Zi+YWQ4dtTkki6XkULIDnk9sL8QbK8eppm6sJYmLxEL
+         sPAjUOfvOUCDjjMxkScHM48vrv0MxoA69pIRbkh2BkyyjFlk9xpunm9DhA3YR+D6tuSI
+         40bA==
+X-Forwarded-Encrypted: i=1; AL+hErGnzxXmb3O9wB8pdWA1kOg1bIF9lybsP1TX3yGCvTbIhg1XCR5AnLrsv0p9mpHtRbbBZw1MVk7rvN/1isjs@vger.kernel.org
+X-Gm-Message-State: APuU4Z+goHIEIVEwQ3yKCCIqwEKfBSGUCVXKsWGPsXpPn6fYa98HlCZp
+	x10pDf2lwEn1MhMK5S8ri5fAxdzTAc8GgCbbErDiqmc3iyejNlU7ESnLpQTlAktPAaK8g5wBLeY
+	tgUSk14brBuFafIBodfK/vpKu7shEveCHLSnJ8XosRRLHQCz+M3UFCJiHDw4s
+X-Gm-Gg: AZFdTZf8+iynPILRj73dJaImFSlQLQpBImk3u2eh9oZwoIrW+6iTDnJwrVibegA7TWK
+	SOAfuyJgcK87QOOHG+HLNiFNMtaBHvkCukdI68Cd/fiJlC2H+Mhvx7XjZe8skp4/ViazLBSjIaC
+	J7l0lcxCHWJnLbVnjHvi8TbcJ4HkF5DqQWlt/UCl/zEPKrb7u2Lkcc1oPQGyiGj42J9JUA9O9bB
+	r/A0tSooh94zjbFeQ5iBhvXSOE7L+xAQe8EhP3nY5/9kmPhV09GR6pW6HqThlCWTxOrwb5AR7bR
+	3UQrcjY0ieejH0zvfAw4W4MN4Mf2OGXrTi3xKyWLIhQiwhP3yz+AZiX6rZcHL8BUwNTFMV9lkPD
+	MB07XbaKsHvsxJqaiqlFUY4D31Rq5lQj48aYkBcHSurCP+KMEmg1AX1FVLHq2+m4QT7MUfx7JrU
+	St26Eyi+hol3fXQ5aiwQMOTQnXohvWtmdmItCXfiBtMCTyuued9sHqpZfpVWQ1xeWvygJKbERSw
+	++zaHwazuSLucVIQVXtRdxC7ZSfIgrwkKOLzkd6HCoeFU7zrJwUiQQ9gDD9TzzRE/t0AUZRPupP
+	/5ccELAtCqhuwuEoZA+plzX5VAswGOQzwmWNYt8g5OYKXXL4W72xQdkSIxr1cw==
+X-Received: by 2002:a05:600c:a08e:b0:4bb:647d:dabe with SMTP id 5b1f17b1804b1-4bb887c3afamr783584545e9.3.1796130751671;
+        Tue, 01 Dec 2026 05:12:31 -0800 (PST)
 Received: from riccardo-work (public.toolboxoffice.it. [213.215.163.27])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61e53asm77939587f8f.59.2026.12.01.05.12.27
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61e53asm77939587f8f.59.2026.12.01.05.12.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:12:27 -0800 (PST)
+        Tue, 01 Dec 2026 05:12:31 -0800 (PST)
 From: Riccardo Mereu <r.mereu.kernel@arduino.cc>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Robert Foss <rfoss@kernel.org>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Xin Ji <xji@analogixsemi.com>
 Cc: linux-sound@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Riccardo Mereu <r.mereu@arduino.cc>,
-	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Subject: [PATCH 3/6] ASoC: qcom: sm8250: support 32-bit MI2S slots
-Date: Tue,  1 Dec 2026 14:12:06 +0100
-Message-ID: <20261201131212.161224-4-r.mereu.kernel@arduino.cc>
+	Riccardo Mereu <r.mereu@arduino.cc>
+Subject: [PATCH 4/6] dt-bindings: display: bridge: analogix,anx7625: add #sound-dai-cells
+Date: Tue,  1 Dec 2026 14:12:07 +0100
+Message-ID: <20261201131212.161224-5-r.mereu.kernel@arduino.cc>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
 References: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
@@ -108,199 +117,43 @@ Content-Type: text/plain; charset="US-ASCII"
 
 From: Riccardo Mereu <r.mereu@arduino.cc>
 
-The MI2S backends always run at S16_LE with the bit clock fixed at
-MI2S_BCLK_RATE (1.536 MHz), which only fits 48 kHz, 2 channels and
-16-bit slots. That does not work for every codec: the ANX7625 DP bridge
-on QRB2210 boards has its I2S channel length fixed to 32 bits, so it
-needs 32-bit slots and twice the bit clock.
+The ANX7625 driver registers an hdmi-codec device when
+analogix,audio-enable is set, so boards wire the bridge into a sound
+card as a DAI provider. The binding does not allow #sound-dai-cells,
+and with additionalProperties: false any DT doing this fails
+dtbs_check.
 
-Board compatibles cannot carry this: the Qualcomm RB1 uses the same
-qcom,qrb2210-sndcard with an LT9611 HDMI bridge on the same port, at
-S16_LE. Take the setting from the dai-link node instead: with
-dai-tdm-slot-width = <32> in the cpu node, the backend runs at S32_LE.
-The DSP sizes the slots from the sample width, so this gives 32-bit
-slots. An S16_LE front end goes out MSB first at the top of each slot,
-which is the standard I2S layout.
+Allow #sound-dai-cells with a value of 1. The cell selects the
+hdmi-codec DAI; 0 is the I2S input, the only one the driver exposes
+today. This matches other hdmi-codec bridges such as lontium,lt9611.
 
-Set the bit clock in hw_params from the rate, the physical sample width
-and the channel count, instead of the fixed value at startup, and map
-each MI2S DAI to its IBIT clock in one helper, so startup does not
-repeat the same block for every port. Without the property, every
-current user still runs at S16_LE and 1.536 MHz.
-
-Co-developed-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 Signed-off-by: Riccardo Mereu <r.mereu@arduino.cc>
 ---
- sound/soc/qcom/sm8250.c | 114 ++++++++++++++++++++--------------------
- 1 file changed, 56 insertions(+), 58 deletions(-)
+ .../devicetree/bindings/display/bridge/analogix,anx7625.yaml  | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/sound/soc/qcom/sm8250.c b/sound/soc/qcom/sm8250.c
-index d0015e5f5257..c4edceb71443 100644
---- a/sound/soc/qcom/sm8250.c
-+++ b/sound/soc/qcom/sm8250.c
-@@ -16,8 +16,6 @@
- #include "usb_offload_utils.h"
- #include "sdw.h"
+diff --git a/Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml b/Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml
+index 6ad466952c02..e9eff7b43806 100644
+--- a/Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml
++++ b/Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml
+@@ -21,6 +21,9 @@ properties:
+   reg:
+     maxItems: 1
  
--#define MI2S_BCLK_RATE		1536000
--
- struct sm8250_snd_data {
- 	bool stream_prepared[AFE_PORT_MAX];
- 	struct snd_soc_card *card;
-@@ -65,6 +63,28 @@ static void sm8250_snd_exit(struct snd_soc_pcm_runtime *rtd)
- 
- }
- 
-+static int sm8250_mi2s_bclk_id(int dai_id)
-+{
-+	switch (dai_id) {
-+	case PRIMARY_MI2S_RX:
-+		return Q6AFE_LPASS_CLK_ID_PRI_MI2S_IBIT;
-+	case SECONDARY_MI2S_RX:
-+		return Q6AFE_LPASS_CLK_ID_SEC_MI2S_IBIT;
-+	case TERTIARY_MI2S_RX:
-+		return Q6AFE_LPASS_CLK_ID_TER_MI2S_IBIT;
-+	case QUINARY_MI2S_RX:
-+		return Q6AFE_LPASS_CLK_ID_QUI_MI2S_IBIT;
-+	case SENARY_MI2S_RX:
-+		return Q6AFE_LPASS_CLK_ID_SEN_MI2S_IBIT;
-+	case LPI_MI2S_RX_0:
-+		return Q6AFE_LPASS_CLK_ID_INT0_MI2S_IBIT;
-+	case LPI_MI2S_TX_3:
-+		return Q6AFE_LPASS_CLK_ID_INT3_MI2S_IBIT;
-+	default:
-+		return -EINVAL;
-+	}
-+}
++  "#sound-dai-cells":
++    const: 1
 +
- static int sm8250_be_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
- 				     struct snd_pcm_hw_params *params)
- {
-@@ -73,11 +93,24 @@ static int sm8250_be_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
- 	struct snd_interval *channels = hw_param_interval(params,
- 					SNDRV_PCM_HW_PARAM_CHANNELS);
- 	struct snd_mask *fmt = hw_param_mask(params, SNDRV_PCM_HW_PARAM_FORMAT);
-+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
-+	struct qcom_snd_tdm_slot_cfg cpu_cfg, codec_cfg;
- 
- 	rate->min = rate->max = 48000;
- 	channels->min = channels->max = 2;
- 	snd_mask_set_format(fmt, SNDRV_PCM_FORMAT_S16_LE);
- 
-+	/*
-+	 * The DSP sizes the MI2S slots from the sample width, so run the
-+	 * backend at S32_LE when the board asks for 32-bit slots.
-+	 */
-+	if (sm8250_mi2s_bclk_id(cpu_dai->id) >= 0 &&
-+	    !qcom_snd_get_dai_tdm_slots(rtd, &cpu_cfg, &codec_cfg) &&
-+	    cpu_cfg.slot_width == 32) {
-+		snd_mask_none(fmt);
-+		snd_mask_set_format(fmt, SNDRV_PCM_FORMAT_S32_LE);
-+	}
-+
- 	return 0;
- }
- 
-@@ -89,70 +122,34 @@ static int sm8250_snd_startup(struct snd_pcm_substream *substream)
- 	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
- 	struct snd_soc_dai *codec_dai = snd_soc_rtd_to_codec(rtd, 0);
- 
--	switch (cpu_dai->id) {
--	case PRIMARY_MI2S_RX:
--		codec_dai_fmt |= SND_SOC_DAIFMT_NB_NF | SND_SOC_DAIFMT_I2S;
--		snd_soc_dai_set_sysclk(cpu_dai,
--			Q6AFE_LPASS_CLK_ID_PRI_MI2S_IBIT,
--			MI2S_BCLK_RATE, SNDRV_PCM_STREAM_PLAYBACK);
--		snd_soc_dai_set_fmt(cpu_dai, fmt);
--		snd_soc_dai_set_fmt(codec_dai, codec_dai_fmt);
--		break;
--	case SECONDARY_MI2S_RX:
--		codec_dai_fmt |= SND_SOC_DAIFMT_NB_NF | SND_SOC_DAIFMT_I2S;
--		snd_soc_dai_set_sysclk(cpu_dai,
--			Q6AFE_LPASS_CLK_ID_SEC_MI2S_IBIT,
--			MI2S_BCLK_RATE, SNDRV_PCM_STREAM_PLAYBACK);
--		snd_soc_dai_set_fmt(cpu_dai, fmt);
--		snd_soc_dai_set_fmt(codec_dai, codec_dai_fmt);
--		break;
--	case TERTIARY_MI2S_RX:
-+	if (sm8250_mi2s_bclk_id(cpu_dai->id) >= 0) {
- 		codec_dai_fmt |= SND_SOC_DAIFMT_NB_NF | SND_SOC_DAIFMT_I2S;
--		snd_soc_dai_set_sysclk(cpu_dai,
--			Q6AFE_LPASS_CLK_ID_TER_MI2S_IBIT,
--			MI2S_BCLK_RATE, SNDRV_PCM_STREAM_PLAYBACK);
- 		snd_soc_dai_set_fmt(cpu_dai, fmt);
- 		snd_soc_dai_set_fmt(codec_dai, codec_dai_fmt);
--		break;
--	case QUINARY_MI2S_RX:
--		codec_dai_fmt |= SND_SOC_DAIFMT_NB_NF | SND_SOC_DAIFMT_I2S;
--		snd_soc_dai_set_sysclk(cpu_dai,
--			Q6AFE_LPASS_CLK_ID_QUI_MI2S_IBIT,
--			MI2S_BCLK_RATE, SNDRV_PCM_STREAM_PLAYBACK);
--		snd_soc_dai_set_fmt(cpu_dai, fmt);
--		snd_soc_dai_set_fmt(codec_dai, codec_dai_fmt);
--		break;
--	case SENARY_MI2S_RX:
--		codec_dai_fmt |= SND_SOC_DAIFMT_NB_NF | SND_SOC_DAIFMT_I2S;
--		snd_soc_dai_set_sysclk(cpu_dai,
--			Q6AFE_LPASS_CLK_ID_SEN_MI2S_IBIT,
--			MI2S_BCLK_RATE, SNDRV_PCM_STREAM_PLAYBACK);
--		snd_soc_dai_set_fmt(cpu_dai, fmt);
--		snd_soc_dai_set_fmt(codec_dai, codec_dai_fmt);
--		break;
--	case LPI_MI2S_RX_0:
--		codec_dai_fmt |= SND_SOC_DAIFMT_NB_NF | SND_SOC_DAIFMT_I2S;
--		snd_soc_dai_set_sysclk(cpu_dai,
--			Q6AFE_LPASS_CLK_ID_INT0_MI2S_IBIT,
--			MI2S_BCLK_RATE, SNDRV_PCM_STREAM_PLAYBACK);
--		snd_soc_dai_set_fmt(cpu_dai, fmt);
--		snd_soc_dai_set_fmt(codec_dai, codec_dai_fmt);
--		break;
--	case LPI_MI2S_TX_3:
--		codec_dai_fmt |= SND_SOC_DAIFMT_NB_NF | SND_SOC_DAIFMT_I2S;
--		snd_soc_dai_set_sysclk(cpu_dai,
--			Q6AFE_LPASS_CLK_ID_INT3_MI2S_IBIT,
--			MI2S_BCLK_RATE, SNDRV_PCM_STREAM_CAPTURE);
--		snd_soc_dai_set_fmt(cpu_dai, fmt);
--		snd_soc_dai_set_fmt(codec_dai, codec_dai_fmt);
--		break;
--	default:
--		break;
- 	}
- 
- 	return qcom_snd_sdw_startup(substream);
- }
- 
-+static int sm8250_snd_hw_params(struct snd_pcm_substream *substream,
-+				struct snd_pcm_hw_params *params)
-+{
-+	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
-+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
-+	int clk_id, bclk;
-+
-+	clk_id = sm8250_mi2s_bclk_id(cpu_dai->id);
-+	if (clk_id < 0)
-+		return 0;
-+
-+	/* The DSP clocks out whole slots, so use the physical sample width */
-+	bclk = snd_soc_calc_bclk(params_rate(params),
-+				 params_physical_width(params),
-+				 params_channels(params), 1);
-+
-+	return snd_soc_dai_set_sysclk(cpu_dai, clk_id, bclk, substream->stream);
-+}
-+
- static int sm8250_snd_prepare(struct snd_pcm_substream *substream)
- {
- 	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
-@@ -173,6 +170,7 @@ static int sm8250_snd_hw_free(struct snd_pcm_substream *substream)
- 
- static const struct snd_soc_ops sm8250_be_ops = {
- 	.startup = sm8250_snd_startup,
-+	.hw_params = sm8250_snd_hw_params,
- 	.shutdown = qcom_snd_sdw_shutdown,
- 	.hw_free = sm8250_snd_hw_free,
- 	.prepare = sm8250_snd_prepare,
+   interrupts:
+     description: used for interrupt pin B8.
+     maxItems: 1
+@@ -226,6 +229,7 @@ examples:
+             vdd10-supply = <&pp1000_mipibrdg>;
+             vdd18-supply = <&pp1800_mipibrdg>;
+             vdd33-supply = <&pp3300_mipibrdg>;
++            #sound-dai-cells = <1>;
+             analogix,audio-enable;
+             analogix,lane0-swing = /bits/ 8 <0x14 0x54 0x64 0x74>;
+             analogix,lane1-swing = /bits/ 8 <0x14 0x54 0x64 0x74>;
 -- 
 2.56.1
 
