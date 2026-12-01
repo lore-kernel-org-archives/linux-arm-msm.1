@@ -1,53 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796123986;
-	b=Mk1CRnHpYzpWi8HbhwdO9qVNs9yNxfgct6SqCIejSkno6g2SLYLIxpQphe6rM7rv5lQp
-	 gvc+gAbpb8gn0XBUlmkqc+vbnQxWqSZiuY+YNpuOC6OHpLTZyciILeaEiB4UY3PDly1QA
-	 70BFtURnyXR/NdLZfQirO8nxXAsEgksaaQ/dgy54dXbL7IhcUrAh/vqH/Nqv/CIZK+fm8
-	 sKRcJYlOKhvC4EJ51GPQOv5dYpavCzZ/SvvL/OUCHucw6gYpO8KpVmDMRuXL5nX280mEo
-	 Y+J8jLJumd314sL5ulOmvCZVZgGZUQZLNGMXp8FMmtn0IbM9zhxthO+cw2EafDEf7jQ==
+	t=1796123998;
+	b=eJ5D6I5jezGptbz8isGpz29UQ9wHprnlF6nvav65sibZEIK6fieKUX3EHIE7hfzoKb52
+	 hLE5zsmOFvjMoSWk0NPyDj47PzaGscuItqwoiTFmSNKweNI3oscaExrq9F9D7bARzONL/
+	 H+31xaFwkaBpMlnLVX+KiAo/Cat9zsGTwI/ycpbXngUggDDca/gcn3z+obUV+Q1r/8AtO
+	 x9+Ofp0DJen/bvgAsDj4Bp7fwSPYdSN1B6TZf51t3XmEDkVyK3nThZTI/oN5WcIM0r5ml
+	 9dY8rEk/JE3Z/nbUCqaDdCE3GtiCixrwvTn35YW1pftjbXl7Ts8Y2lXZu5Ked+4lLdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796123986;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=c6Nhp3a8csHxk1CEeVzY7Ln1n+LaLkWYm3LdHdE1x9c=;
-	b=dmiLrIfI/VHBVQIxi79B9lwEZCgg5VpBjVajMRaj1H/VgQz1+uQn1a8vGPF/fm4DwP4R
-	 Yvud9aKzHUZtEQzn9s03jrk51UKyRMe7c2jwyXsAaL9CxtZIsvRHKglYE3X6uWSmiijOP
-	 uS2ydUtoGgNmoH2y+k2vz/8GWl9SbBbvUDGox2wRnr7B1XIOTHE0BsNNHagOCkyHna7oR
-	 bXAT1BSnzik6A41gY4/LNUQyTJSEg5T72Na/wQwfSOO4++z9gmjQIcYObFDDFoco9Lvfm
-	 /jhqhw4m2g6FsRESMMC7+gtYc0KTZ8FOR3hef2vKp2hFqdh6ufiyr/HbSLLgBhxXzgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796123998;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
+	bh=X3XX3fwHlpik3eUaEL8dbUmQh4m6ePClOtBhEY0eTEc=;
+	b=bwR8hGMabYKGOxjUfFKMrhvxW4WSYkb4ZE9bMNoRDRUnvLSicrLsP6tKCVMuylR63uac
+	 qfvNNKha60qaVXERsPepNhi82zygBQwI1JtEIlwWdfvtNl51mhQgAweY8PMncMNUIpWvf
+	 x5Ro5qzS2BIjR3ZACQBeS9UnAWGAk4YLyePQwFbTsOMT8VmYnOLeKgBTR6Yzzb2ntNIEu
+	 D71NCrhER2v3h5+eQ2m57N2+U/DMQAVWj8JW8ZY0H3mjbLmb2IkowB/74/ZJN+jnR3fFx
+	 2CoQGN7/7QIqkhngzCu3FKLF7QkGBZHLUpOlhq7H/aMcpQdnelEBpazSgVtgK5Q3fTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1sqogeG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b="X0qvt/uz";
+	arc=none smtp.remote-ip=188.68.63.166
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.166])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F03EF606A329;
-	Tue,  1 Dec 2026 11:19:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A80A3606A31A;
+	Tue,  1 Dec 2026 11:19:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A80A3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1sqogeG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8BC31F000C1;
-	Tue,  1 Dec 2026 11:19:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796123985;
-	bh=c6Nhp3a8csHxk1CEeVzY7Ln1n+LaLkWYm3LdHdE1x9c=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=T1sqogeGzpv8oQT5w9CfiUzK6LAM9VVk9orISNRH0FceT95qxvZHCFu+sspBds8YH
-	 1E007mdfh2548jRzQDSTvsAoRUrjcw0MHIsjlZOT0FTpvF3saIf8EnOWUQRHpI9C4g
-	 qADDQJv5Z9ZKNClAVLnzXfFTjNICffstBgMQXMOsQx87OsdsO2uHU3NqZRntNft28D
-	 HDJ7ly5HrhLR0qQbz6hYPSU+v5Kc7vmkHYvR0XMsyAWo2XLO9chnfTOXkGIP7P0Il4
-	 lnMumaPPDfPdc2Yt75wv7X9y9LcD4MBsnPrqt03wSUrnJJKicUxVyXiKRNiCjEkNXR
-	 qTr7X8aZkX9nw==
-From: Mark Brown <broonie@kernel.org>
-To: lgirdwood@gmail.com, Pengpeng Hou <hppiscas@163.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261130131710.81970-1-hppiscas@163.com>
-References: <20261130131710.81970-1-hppiscas@163.com>
-Subject: Re: [PATCH] regulator: qcom-refgen: select the MMIO regmap backend
-Message-Id: <179606487631.253439.11969167382263236426.b4-ty@b4>
-Date: Mon, 30 Nov 2026 18:54:36 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=X0qvt/uz
+Received: from mors-relay-8202.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jdz194Pdwz46XP;
+	Tue,  1 Dec 2026 12:19:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796123949;
+	bh=8Rfh1PxYQAG+wq3IMzvJ8Zh6/yeD78yyC2jvioKQM3M=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=X0qvt/uz/mXMyYPXNNRIpa2d54Tx9oActNcOLIeHh+zeHeTwO8UX6APw9dhFIzNmv
+	 4NPQHmxtzvgFpyO9cVK0nEh5wN2bbWxlPoL594o05GazY+x4Y9PxTxQqlJgiVx9zSO
+	 0QGjQppVL5DxcK5rGcDxP56nKN0HCj0iQcUsvr8uJdltTmUjw1Ku8NV5wamX48qbIL
+	 20cidK2uvWmzkGZNR3nQ8wOSR4WT1gL7ian+mPmntypFZ839ypYa9dcXOZINnMul3G
+	 3VuW/IzljRq+w28wnbrHLOn+AR12yTBq3jd1KxmnAknG19/83uBARqde0SAfPWdzhR
+	 Rp0RCXMgiyKIw==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jdz0n2gqdz4JkT;
+	Tue,  1 Dec 2026 12:18:49 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.901
+X-Spam-Level: 
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jdz0m2Xy1z8v5w;
+	Tue,  1 Dec 2026 12:18:48 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 68C6F5FBC0;
+	Tue,  1 Dec 2026 12:18:47 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <dadc3866-dbad-4990-accf-c662a5bcf529@leemhuis.info>
+Date: Tue, 1 Dec 2026 12:18:17 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -57,46 +78,74 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
+To: Burke Cates <burke.cates@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ David Airlie <airlied@gmail.com>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ robin.clark@oss.qualcomm.com, Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Xilin Wu <sophon@radxa.com>,
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ regressions@lists.linux.dev,
+ Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+References: <20261104072048.3486286-1-burke.cates@gmail.com>
+ <0212b0be-857c-475c-98a3-165df9de34c7@leemhuis.info>
+ <6052053c-5e1c-46e4-98e3-e6e7608683c1@gmail.com>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <6052053c-5e1c-46e4-98e3-e6e7608683c1@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1134; i=broonie@kernel.org;
- h=from:subject:message-id; bh=XHwty8A84Z1SStwd6z1V0iSTHv6PjKmREDF3PUvF1bA=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL51vptiP2yZFmhy83i91OldPqatSzeWoenqU/blKoZU
- Sr04IFLRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACbys5mR4cJblYL4OXd5dLaH
- P9tnwXsqTe3CxAa/aqk0o/U8ab2HTBj+51z6ttbkxZ61fmqn57pzMrmuNHjOHWyYd2TFa+M3Yq+
- vcQIA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+X-PPP-Message-ID: <179612392807.428530.9562591872503840632@mxe9fb.netcup.net>
+X-NC-CID: mjqHd6OANweroVQtlipf2oZodlT9iCgZuSO9YkguJg2Z1UXpMS8=
 
-On Mon, 30 Nov 2026 21:17:10 +0800, Pengpeng Hou wrote:
-> regulator: qcom-refgen: select the MMIO regmap backend
+On 11/23/26 17:25, Burke Cates wrote:> On 23/11/2026 03:00, Thorsten
+Leemhuis wrote:
+>> Was this regression ever resolved through the proposed or another
+>> patch[1]? Looks like it feel through the cracks, but it's easy to miss
+>> something from the outside.
+> 
+> No, it is still open, and there has been no reply from the
+> maintainers.
 
-Applied to
+That is still the case afaics (please correct me if I'm wrong).
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-7.5
+Given that we are close to -rc6 (which is where Linus wants all known
+regressions to be fixed), I'm considering to ask Linus to pull this
+straight from the list.
 
-Thanks!
+Dave, Sima: Or do you want to pick this up for this weeks -fixes pull?
 
-[1/1] regulator: qcom-refgen: select the MMIO regmap backend
-      https://git.kernel.org/broonie/regulator/c/4d32d493d6fb
+Ciao, Thorsten
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
+> 1bda647ce61b was not reverted, and nothing in
+> drivers/gpu/drm/msm/dp has changed this path in v7.4-rc4 or
+> next-20261120: msm_dp_display_unprepare() still calls
+> msm_dp_ctrl_off_link() after a failed enable. The patch applies
+> unchanged to both.
+> 
+> Two other postings touch the same function, but as far as I can tell
+> neither covers this path:
+> 
+> - Gianfranco Mariotti's 7/7 has a Fixes: tag for 1bda647ce61b. It
+>   gates the dongle power-down and PHY re-init on dp->plugged for a
+>   cable unplug; the off_link() call stays unconditional.
+>   https://lore.kernel.org/all/20261121214105.32596-8-gianfranco.mariotti94@gmail.com/
+> - MST v9 08/29 replaces power_on with active_stream_mask. After a
+>   failed enable no stream bit is set, so unprepare() still runs
+>   off_link(). My patch would need rework on top of it.
+>   https://lore.kernel.org/all/20261119-msm-dp-mst-v9-8-ca61be4edfc3@oss.qualcomm.com/
+> 
+> Xilin Wu's broader rework (hdr10 v2 09/20) has no newer revision.
+> 
+> I'm happy to send a v2 or test a different approach on the A16.
+> 
+> An AI coding assistant helped check the trees and draft this reply.
+> 
+> Thanks,
+> Burke
 
