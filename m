@@ -1,90 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.242.210
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141362;
-	b=zLG56Q1hyhZBrQF9MBWNnASh1qMM9EA+IlTDFt4mOrvhzlr6QwOxZxpYBOARxEALOBai
-	 cuesJ7beufj6DQAR0HkiBSxpoCSi6SxL49L+dTOf1vl3xcla3Bug/B9RqE1J0Gj/FN55V
-	 ivNVHxD4afM8j5j0Ra21WsSyT8XkxwjknjJ0nkNR2FZvaR8hXAc0U+N9KJLbb0EynVzb5
-	 SOmDudBWktTi+PHZMVyc8RYcj6F5LdadJR7VWI47pTgLiSHye+KbhUShqDNh87LxZpdXz
-	 4NGtlZdIoE1yU/HOOe8xQ3Idv7ZPNNUI+0GQdBX9Lu/QpIBYVdcksw8aSzCF2/+xdkw==
+	t=1796141374;
+	b=5jAhSr+BKsfSvDY1H7sKqRYtrDBnUD41vRRR6sbAJ5he18OxN0SlKuK7lxKtUC35bwgk
+	 lGGKktiblKGg1IZsITlgeAmFzArriMG1uz/VCQZSKIWr1ikua/BFFBhPBQTjhGOxKR4fP
+	 KXcujzQAJw6388x6wGykyLjIFa9aUvh4bd8liDK4WzXrB1TcSlC4mePTmtzAm2I1h6yjJ
+	 10ABOuiGF2kKWgOcfWVJp7MUAUWKBs13l4qGk/Oynx11gfTmaQBaHEE1JKz9gQWIR8Pdq
+	 zT+FFeT8SNqDvNNCPc09A7qmmVzdwhafRyHQ3OEPqggVLmfUt/lEpUjXW0kQHU4HurQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141362;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=i3JjWonwAGruw21W0PASNsqw8Gwl50omaIvXWqQHyt4=;
-	b=xyoYEdqxPT9AIvrmv9jmqxk3uNzaoDgwom0JbtiqCs/1kluDtgvc3i9xtWP6poCdnPrh
-	 ORZ1jr9xiEDDMLBt7teXmg8jTFuP49/NgotPtSkQznnQRAHQCBapwyGKtwABdaw1D5S3c
-	 0Z5m307euUSL9F+wd4Ocl2KPW1ZK8BSGEqZaCDKLdyFavGOaJrqbBaTL8VtenJhV65NI2
-	 eZoR2oTgAa8LuGX04G5KE40TOoqYWMsCyDfU0pZizewP/YGwOLY6FqiwkoJ8TmJixu8ES
-	 2PHYwkAfqhupjXAYLE4JkhPEU0Dmp4Q5aIVDuPTV0G6A5g9cdqhxFzIBFuOfSQnR5MQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141374;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=j5tBYJldCP4vSFjaz/yLSnDcdCp1HKxfJoI+8sFFXXs=;
+	b=aqWv/osu/mSl5DbzGCNv0c4Ih8lNrt80lqCnS34rIjwuu4a0roJal0WZjWJ9kn/5GBer
+	 y7mGUp7a2DjpMP2Thom9P9J3ELqGOS/wpDvbEwrjtzNqqEId42jzkCxwlMLuFLQIvjyXe
+	 X5k1WhI7/NKJazMZxnhHI44jo0KGUasoMviqi8oGsAQCxAA+t/w0rOlJcu7dLi9GMx2Pz
+	 /I+yjjlT6XFP31E72ZHIykYfa6eR79Op2Suq4ui7GXtQsDpLFM9WoNQQtTDZq6Y1UwUFf
+	 lCKToqeNczRn/WyyGC9ppL3SOZxvEVnF4tzZ1jE9V0HpYGpEO3I6BGhAZcwu9mZmvXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=ffydfLWA;
-	arc=none smtp.remote-ip=106.10.242.210
-Received: from sonic304-20.consmr.mail.sg3.yahoo.com (sonic304-20.consmr.mail.sg3.yahoo.com [106.10.242.210])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YezsUL96;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CB29606A68B
-	for <linux-arm-msm@vger.kernel.org>; Tue,  1 Dec 2026 16:09:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CB29606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D606D606A322;
+	Tue,  1 Dec 2026 16:09:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=ffydfLWA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796141359; bh=i3JjWonwAGruw21W0PASNsqw8Gwl50omaIvXWqQHyt4=; h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type; b=ffydfLWAL5Xcj1OT4ypwesihd7zVUIUJVR9FBi/FsvrMCqUnt0uIcziTkHWraqD37rfLF85SxTeHhkP3n31U/bRDhvb2BWvMgHbA6GyUab9ND5za4K+A9XGzGWVeXRwDaglh2ALfN2Nsq7O1ssb7+xZil+9fG0iWlMOQw3g0smm8n1xgHPv4lGeVsAYQwMg49PuC3fnXIRMOxdeutpo8soRcx4AfEfPGaO1Q4JSsEsrcgm+Qa10AGsRVP3VO+hz2N2aDy5J7hETWc+ATFUBwFAAuWvBqgHOY7gMJq4gjDTBhjE808JtYBDrbbPWe8for6XZ/MUzNPjfc9gQG2ifihg==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796141359; bh=fkB7b0Vgd9abJWNmd0hUrM8KMeh5aNcGiIyieaCXZhK=; h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=Ah2++DrVbU+c0V4tFwlkJoyz9dQOWeMG1jBBfMxr2Wm+lPE0O7i3xNM083kpEmTkcJ3GjAJoclDjP/c8mpYPLONDdZsiVxXjuRYPxdQx+PZxp9FdT6MGQMDZKCHLqrttELp2O4D7HcJLIlw2I4zKjMJEkUi+RTDoc0F3UM5Pg2tQxQYOd6h/hocl/eeHVcZQGHWlWX2m5DrQ34+2sET3Z+K14tC2MAenHXknONy7Ez/coXdR0cGRIrtuQ1gvh+wpqpgYPpo+Hmv2E1PzN1k36UgZIpbMj7hAWzytdBaF5KWleAxUcUbZAZjS2rA7gUnVEon2yp/frEsceIbq1gemPw==
-X-YMail-OSG: sU7FylgVM1m8ZcHM8RUKzUHiEx8JD3zLdxnx2aa1FbLZdSgQCSkV_ZiPU8C9Uo5
- jBMHXc20NucuGztbiKg7ntol79jHO6JKexL2kq4sSmOTjdNwHDfe17ThWMIB39UlX43inD.Zavrr
- D6bGYxyvYPCN5xNaWaGXhCkrHfPA7VKj6uTavgda1D9cckqmrpoZNDbDkhKzbis.TArRZ4ye5sYb
- M6BVCFZhKlrAUHxIGzzMHZqdA2jLby_3Y3na2HThz1e7htSRNrlUZnA.7BYfrOj_n9gYnVby8Z3X
- 3dQvbS7BptU6NuHEFL9ypZyNHYtimeVLXLpy2czb4TYpjc4EwpoXHde5UlN3d_qlbdo_jJx1zlzg
- of_uYTnfNULq2kL0P4JqqDLIDzNqHMGlBsm9tIpUcPGnsRPqr1EJ2iue.LcCncnPBm0Y79qW_Mjf
- qsV1zWxslYovuLb50OeDK4Hhy3s2_pmsE8sE5v6gx7RLIr3WCE1ISfDK7pypgivtt7hpIy5Tqhth
- SMF8WEtUpHjM1mOo8yRoAaUws1ZoxIwR_f0huxU4TbCONkIVtM7ch2lJ1k4IRtoOxCWgZERomK8S
- D7Mxem6GaOu7QLJ45Knwf6WxWTFtNIVl8DKa7X6kSwQsgoH4RPbpx2bJFaTI4rYZQ82GCBx.Vw1g
- eRMzlkbJNjv_tyBh41iMrN.Nw0Xd0CCllurAOdCWy7XYcO1ZdLVx30dO8UTGkydrml6IGJgYQhSe
- nl0KGvSKON7rniw_j2KPAtvt7s7Gfm.YeAnG9biaEcgb51rERm8m8fnUtSofgzQsEbdLhmg7TbHM
- 4zMLjK.0miyCOEfpnb6qKMOUjlTGzO8E3WWzohBY5_divQZW_345x5yZKB3spzWvWIYdbyY.O1ZT
- KcVULbSI91YTs8KEZ2owg8nz6swcua1o001RdLQX6l9..U0zgH0LhfbAiTagupNLZUMCm2HGPgcn
- Vmm4RUXAqbpwMdyj7.45vhsb__u6KJMr_cV7akr9teptD8K2PpGHkeH3YwLzBbBfuSclnDT8KbI7
- Cqi444UkXXR8yZc72LrFLA2OxpN6bUKJLFVSmw1qOhREG9uxdHYfmuV0wEJ2okN0uWwYTQdrv5Fo
- 1s30XtWfCuclKIszXXLRhkS6kj7RosFYh9LnsJoJL6.qEy2Fp4LNIJCHNSzL5OkeocCOHmgVgHz6
- OkX.IGe.Fe6HbceaIuSPvFWwEY_Hfl9KnXOV21VG5UBXeAb4SEKfeABCP4el5S_V2goRrp3hGBko
- ULU9tERWE4MK5cCS6WVsADwq5P7D05yFPqUpY8jkTA6CYmvmZyssvPtgFQzZKqytu3SBHQGRCEPe
- zytUDfMZ6T6_Po4RLM7dk9mDu3b9QpC6AXZzfiEHFgR_Plm1dU.VZuKi6RT264aBA6L.sTMw.WXa
- ZXI.BOsdVY3ttr.3SxI1Yi2zi2QK0.ot4YiJEXW9Wj7C2giVrksksngcjd_liaKO8ETCYndFFjC7
- TCasx8VWFzCFTpZ6SG1xPhSp_VkVDbVUx.9o8_8PUfKm5g9ocIgobajAa75uomJasI0yMzgj_3Jm
- 6E3n6KuxqD9oC4YqRGB8PkUqKKJ.YqPd_Vl1s7kfvd7a48kYui_MutqrwDgZp7o9_0OuXs.VeRxf
- llGf0ZMHWYYg58YKWZSvzaJFKVQfVVgOCKJ7ciEI7Sl8LPvFspS3So7nAvaFdDkVwXZK626cRIpe
- bn4PGdg22NerjOWoOdEZuyqUh4We9K1oslMFQdn6Cp9XZi3MkMAKbb_hF8.qWymDptQCwG3urxLh
- YUL9gYb_gg_ohkvI604gM66Z6HZFZZWSyiQ42HkpdUL5c.5YK490S_prGsF2sljSEl0DddhQ7jef
- DIlTQHVamWev.feDQeoTX1eU8vI4A8OYdYWNEE.SPMp4syJACBz2RfpcmVebxIlj4kJa967IyxTh
- Ui6SYGen.fhiucUtomt4FWJsVy6ctoZA1ijdPANhjvUpTeTy0UhUIz3RDo0Gs3FVfZPi7Ytcs0qE
- mCPPJony0T9hj9Q1HuFdfUw8RENYNG3IBrlPGtSFqkr4NtLz1ygc.pOd0M_uQrrt6d6Y7AnZZpiP
- U.9.XjVhNr7BrBenC3f7MhTkxEcUV9oBli_K_6geJJOMMFH03zN5VpnIdXjq6bHBomTKFThLGMjH
- rW.h3xifEqTDtHcAcvfJ7FzxdLRb_dUsV1IonJ.bpJ7_nmr1LDsbUTYkuK3zi7FHQkdnAkvmD2_o
- 1rrXZflYRQy0eL3WxsVMdS.Abu2Qvge.m0RmnbXhpZhQ-
-X-Sonic-MF: <venkat.yadlapati@yahoo.com>
-X-Sonic-ID: 10558898-4f48-44e1-90fe-0e2b2980f1ba
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic304.consmr.mail.sg3.yahoo.com with HTTP; Tue, 1 Dec 2026 16:09:19 +0000
-Received: by hermes--production-sg3-5ff9d6888d-hlwwr (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID ad54adfc369060ad62232fc58c9eb06f;
-          Tue, 01 Dec 2026 16:09:14 +0000 (UTC)
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: Sebastian Reichel <sre@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Joonhoe Kim <26rote@gmail.com>
-Subject: Re: [PATCH 1/2] power: supply: qcom_battmgr: Apply a USB input current limit set early
-Date: Tue,  1 Dec 2026 21:38:52 +0530
-Message-ID: <20261201160910.169252-1-venkat.yadlapati@yahoo.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <f86abf69-8e3c-47d1-ab73-b6847963142a@oss.qualcomm.com>
-References: <20261116-vantage-battmgr-v1-0-7b59157377b7@yahoo.com> <20261116-vantage-battmgr-v1-1-7b59157377b7@yahoo.com> <f86abf69-8e3c-47d1-ab73-b6847963142a@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YezsUL96
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A0711F00933;
+	Tue,  1 Dec 2026 16:09:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796141374;
+	bh=j5tBYJldCP4vSFjaz/yLSnDcdCp1HKxfJoI+8sFFXXs=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=YezsUL96Xlf+eFUZ+JgkSGslNMZWrRIPTrttE5ggnxuyb3RKkxeuuPddvraVSAQA4
+	 R8vmKft6ih2Imi9VCk8LlKZm9lNMgc6CvDl2cTiybk18sAZOhtQbkd1f3N6MILx6Uh
+	 d6pjomSmQEhNZNxzIYq1YrNxsXk2lMWg+Pz3+KOQOqK2ipnSEAr72n8wMsatet6vlr
+	 fV8mMjw1cOpQuMGt+JrqMjRUvogYD85W/X/UIboM4OD3itobSNAZbpeKZYsZdWxpzx
+	 esIkghGqg8swXfnbQfwoZVXYJ2hB51y+wK1UTnoogB1AZHck4861pdQdoFu++RLG6w
+	 ZMULvy0mm39Zw==
+From: Mark Brown <broonie@kernel.org>
+To: Srinivas Kandagatla <srini@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, 
+ Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
+In-Reply-To: <20261201-shikra-machine-v4-0-5c7261806dae@oss.qualcomm.com>
+References: <20261201-shikra-machine-v4-0-5c7261806dae@oss.qualcomm.com>
+Subject: Re: [PATCH v4 0/5] ASoC: qcom: Shikra machine driver and DT
+ binding support
+Message-Id: <179613546262.59486.546368047611910711.b4-ty@b4>
+Date: Tue, 01 Dec 2026 14:31:02 +0000
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -94,79 +67,66 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2099; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=jd2QSGkDHzCDdq56KZpGR5KK7N7RXPaHVcK/DRUU/xw=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL5Plo6N06TX7FVqEKGY4JM7Lcn59bx/vqla7p+6jwTs
+ 9gy9elSHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZjIWS1Ghn19MzefcmV5urBb
+ UowjsvmZ0zuBjT/NuHnf/dl3Xfn1VV1GhrmffzfL/5e0SI/i9JjlfDDOPMiWz3OF3l+fXXWac3x
+ LmAA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On 12/1/26 4:14 PM, Konrad Dybcio wrote:
-> On 11/15/26 9:20 PM, Venkat Yadlapati via B4 Relay wrote:
->> Assisted-by: LLM
->
-> This tag is no longer valid, please switch to linux-next/master as
-> your base and run checkpatch
+On Tue, 01 Dec 2026 03:00:33 +0530, Mohammad Rafi Shaik wrote:
+> ASoC: qcom: Shikra machine driver and DT binding support
+> 
+> This series adds Qualcomm Shikra sound-card variant support in DT
+> bindings and in the sc8280xp machine driver.
+> 
+> Shikra EVK variants use different audio components and processing
+> architectures:
+> - CQM/CQS use an I2S-based path with WSA885x amplifiers and
+>   PM4125 + Rouleur codec components.
+> - CQS uses modem-DSP based audio processing.
+> - IQS uses a third-party MAX98091 codec with modem-DSP support.
+> 
+> [...]
 
-Thanks for the review. That line is already gone in v2 [1], which is
-based on next-20261120 and otherwise has the same code as v1, so the
-comments below apply to v2 as well. v3 will be on a current linux-next
-and checked with checkpatch again.
+Applied to
 
->> +	mutex_lock(&battmgr->lock);
->> +	ret = qcom_battmgr_request_property(battmgr, BATTMGR_USB_PROPERTY_SET,
->> +					    USB_INPUT_CURR_LIMIT, icl);
->> +	mutex_unlock(&battmgr->lock);
->> +
->> +	return ret;
->
-> guard(mutex)(&battmgr->lock)
->
-> return qcom_battmgr_...
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-Will do.
+Thanks!
 
->> +	if (!battmgr->service_up) {
->> +		battmgr->usb_icl = pval->intval;
->> +		battmgr->usb_icl_pending = true;
->> +		return 0;
->> +	}
->
-> This is the easiest workaround, but I fear this may spiral out of
-> control, as the same would apply to essentially any parameter
-> that's writeable.
->
-> I'm thinking about whether we should perhaps defer the
-> registration of the power supplies until the service first appears.
-> I'm not sure of how much collateral damage that would cause. Upon
-> a "service goes down" event, we could keep the "return -EAGAIN"
-> behavior
+[1/5] ASoC: dt-bindings: qcom,sm8250: add Shikra sound card compatibles
+      https://git.kernel.org/broonie/sound/c/1bed11068213
+[2/5] ASoC: qcom: sc8280xp: add backend handling for Shikra sound cards
+      https://git.kernel.org/broonie/sound/c/6d2524f0d360
+[3/5] ASoC: qcom: sc8280xp: Add shikra-cqm-evk compatible support
+      https://git.kernel.org/broonie/sound/c/37b79af6e915
+[4/5] ASoC: qcom: sc8280xp: Add shikra-cqs-evk compatible support
+      https://git.kernel.org/broonie/sound/c/16d980fa3d84
+[5/5] ASoC: qcom: sc8280xp: Add shikra-iqs-evk compatible support
+      https://git.kernel.org/broonie/sound/c/899f8d4437cf
 
-Agreed, and for the dwc3 case it looks like the cleaner fix. dwc3
-already copes with a supply that shows up late: since 7c87ef27af79
-("usb: dwc3: avoid probe deferral when USB power supply is not
-available") it waits on the power supply notifier instead of deferring
-its probe, and when the supply appears it sends the current it has
-stored in the meantime. So with the supplies registered from the first
-SERVREG_SERVICE_STATE_UP, the limit reaches the firmware without any
-caching in battmgr, and dwc3 is not held back while the ADSP boots.
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-The other users I can think of (the userspace battery tools, power
-supply links from other drivers) already have to deal with supplies
-that appear later, but I may be missing a user on the laptops.
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
-I would do that in v3: register the power supplies from the
-enable work on the first "up" notification instead of in probe, keep
-returning -EAGAIN while the service is down after that, and drop the
-usb_icl_pending caching from this patch.
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
 
-One thing I noticed in the current version: the pending limit is
-applied right after the notifications are enabled, and with 2/2 the
-charger type is read at that point. It can still be unknown then, in
-which case 2/2 rejects the limit. The downstream driver sleeps 200 ms
-before re-applying the limit for that reason. With late registration
-dwc3 sets the limit only after the supply is registered, but the type
-may still not be known yet, so I will look at that in v3 too.
-
-v3 will take a while, as the phone is going in for repair and I
-don't want to send it untested.
-
-[1] https://lore.kernel.org/all/20261123-vantage-battmgr-v2-0-03a419078d0a@yahoo.com/
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
 
 Thanks,
-Venkat
+Mark
+
