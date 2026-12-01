@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796125023;
-	b=VQVQ84oDWx6QvaJEbFTn3LWIRhr/YpnlXHJ1L/tznoZBxWUa9UJrPYqZDvOnERr3uGNp
-	 xtNNRMHXLoy/5nrCH5CUcM9GBT1E2kBSISGK8No45IbsOXATBamPZ8Ylex034UflvgYjw
-	 jSBUWKkNWHTxN5Hk8OWeGLMR0GPuD04f23nVT/EJ7F5lFFZg/Klurg86u3WvS1MbmxgJC
-	 PVMocuH5Sj/jnMvge1HyN5LTycR4ciCG3pDoHBNKwRDAmf9VCJ9Ux9LOHmjQzlNv0v+xC
-	 Ab/Yhp2S/ZoIzZPehXIjbtAPXRXDnRzYCsNhT7sQu11/AoZc625jFPnmkm3HxbIiVNg==
+	t=1796125025;
+	b=RaW9gJpw1bkqjES/uG2sBsuiwa2xJ5iiDR1tcW62MpFppKTjYLkaIWNlxobdzO4WWkpy
+	 /Tnb5+M/V6criMipnVmr0Fj2baSgBTO8f2Inqu6VJ+y+b32dBQKQVbjC/HfLIMdJ+pIHh
+	 1AIK8KzBkC70QH0ec4VQgH5kAz2442heaOxRtFnAn0gFBrT8ye5/3K1T0tiw8LR7n1FrO
+	 9n9z39eT0KvXPIAn+ekpXZ5qX76SHIdk6MV1TlvTP65b8vqC+A5YaiimAgXNadwyszE6i
+	 +LRW0Pw9r61IdYIyzspIeMqJskG3W/bijZx5dECvj0jkyJkUrS+ZrJA6fNpv5N7ffCQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796125023;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796125025;
 	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
 	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=Sk8tPSsbn/DNlpkO+SIT/GYa+4bIXPY4FUFYC+veZjo=;
-	b=PNLFlU2gD7vvbpoP7lnCMvvNEw/1FWuzGRkFdoqn6ibDFDznCszBAutZhWSL38qX7gAp
-	 daG94sAYKBCq3CdKPEHqrjOQAfVpKAiu0neBCpVRKUoIuLFZj9KKBsk9/VelZRQagz3EO
-	 f0U1bO12WiKWH5Ux193aieARxMFPAObtd4rA+NABn5kOF0uiWX5vpve+5IAzsYhnjmtln
-	 x/iPr46x2QxDgKrbK0SYEo00xxLfzyvoUpwSkv87iKqnq4okxJnYu8JYhmkR/kPojCf9y
-	 bddf2gIex73tXSgEtMHoYJ2MJOtR+Z74goyFnrehQlSVhdhWdUGU9Y1rqREQ6Rq7kAw==
+	bh=FmMDqFawZTIJD0P0uoxfEp+C7YfI2lKd82JZoOca0kk=;
+	b=2APZStWt4zzcdmGs2vcEZXt3/CJnu86n8q/BsG5QktfiluXb5sal+UKQvg0dxiFrbSGQ
+	 9Kqq7Nq4WtvPuC9f/UCEhItDMmpB9CyN9/CQ29Qk/4vskbGAMIk01tuF7VREgiCTOOKPI
+	 iNUZ1EPGtPSNmPQDFst2ZQOfWfJNndE62QvHIzJXjCw+1Kq6qnIh+jnHfssnIGmeCX3uJ
+	 Su50RDLLBdmyM2LMUjfXVtwSQXqSUADUDMRLfBC7f/VMqJ+TQ7r/bIQOUsCGHoG080+sc
+	 vlybKPZKzooVQXqumBHi7AdtO1u/eoo/wICSRTZAuPjTFSqWQQhy4lhwEC3UyB0BZwQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Fwx/2CaY";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SCp9rb7Q;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C23FB606A69D;
-	Tue,  1 Dec 2026 11:37:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B68FE606A68D;
+	Tue,  1 Dec 2026 11:37:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fwx/2CaY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SCp9rb7Q
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796125023;
-	b=MLwv0ttu2p1yqf00tsBAhFvo+XBn2YGGiOtyjLdoMGM6gfjbX9xuJS6u14tIiUDCL4sy
-	 ZgRt0U5VsYoro6UNcEe46qfCB6+cJ4XyNB19ohwasf/DnvmV/mSx6t1Yd9ZgHPDTkLFjs
-	 Jtn39aC/8UiXHvpdjpJBKe5384AcRY411h6p+0HiJUYygVEEZegvWtYuSJqZ4II/OYKSa
-	 yr2r1FiuUeu4F4Ov1gzIo8AYB6ToaWcPf5nmb9XkZZwt9WpNcZN4EHbfL9RbZKYw9/QFP
-	 4JUOJlmWKNvcuIl6JCDpi5cYz0AbHdkz2Z3m4eO8VNzY7myQaQ+5i7CYd7EUsYRpeRQ==
+	t=1796125025;
+	b=Q4JgxzrKRMiruq4Z45Rr5TBe5+LXFH9ougceGWiDp13s5kvroRR/PT0NSUW8WKrejXNa
+	 vUGx62V10DUaN/zD13IFPQvq/ou9dqZtMqfpEVxqlPjQp9SMwpU3oNr7urqhtT/UbHj94
+	 RJVC1DKRrGmOKixLenOJW3n0amvMj/KbT4LoE7FbFuP/nPCi/LKy7irrxDu9+XoODNxJM
+	 D/cQHiHPEMQb8k8ljFRjXUJUenWVlmpidIW1E+SbmvR24SSKEewwj4RUOYtfPKdyOqYac
+	 RupjW5DXddNq8wF2OO0KBJIsPpW3epDEMfi3y8FyuwGEEah4vicgpxzuX5GRLdVA6SA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796125023;
+	c=relaxed/relaxed; t=1796125025;
 	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
 	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=Sk8tPSsbn/DNlpkO+SIT/GYa+4bIXPY4FUFYC+veZjo=;
-	b=nebbkIn06Tagd3srBblXJaGFypWhH1CacplRwTuxr8GSk7Mf8T0g8/yfm6igHd3NWvtP
-	 rTbGWsElukrWO/KQx9KyD8EUdGPpA4rJpbZ3YA63CSxvD7Emxl1ICc7f9m5pqIjj55ztZ
-	 vqpNyrRDHMd/UkOJiobjYp+AVd18Qrq+md8WqlFjNsfhdB7UEJV9to7ULOMSlZBHaACIo
-	 NQgf70d97mNMc1lkpibDvSiliGzH/kJZ6MJurKc9kZjwSXzKNwqGqIqOGc+8K5vaiGMDo
-	 0DfR6YxXPSJDxFLroMA7yoh7K739vC1fW7vda3mssb/llfCLtn3/AdIEViNetuyIjyw==
+	bh=FmMDqFawZTIJD0P0uoxfEp+C7YfI2lKd82JZoOca0kk=;
+	b=z/+2vrHbUVEmmukbVEmmA3mlS34ahKoTlp96TZbRNPjTAWhkRt+a4lUKXV+gU/+MO5U6
+	 y7wDCbr8IouOCHbCwR2iaKr3E/KOfF/XlZTaPD2Z/3kKimP0ABsXn8jzbmAPLhvOE7FWW
+	 kcpdSuqFJgBI3tULLqhtIy2uxjlYH5fgVcYEMDzefgriAFkpVOdf8P+5i+p6dqdoc8JQD
+	 O4/HkhabSqEN4aD9NH5UvRyyLdNqWMHArOuT5RbhbTBAn53jbLup/Geiolq6pw0vnvU8j
+	 pVp8SBKsgm3zlYYnGUuNFHQ0nXXuGPGIjrB/zkBKAuJK+vaItYC+XXf4XXxRv+kIy3Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 00BC81F00919;
-	Tue,  1 Dec 2026 11:36:41 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6529E1F00A25;
+	Tue,  1 Dec 2026 11:36:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796125023;
-	bh=Sk8tPSsbn/DNlpkO+SIT/GYa+4bIXPY4FUFYC+veZjo=;
+	s=k20260515; t=1796125025;
+	bh=FmMDqFawZTIJD0P0uoxfEp+C7YfI2lKd82JZoOca0kk=;
 	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Fwx/2CaY6eUGTyOv9SDm2EKrjBgU9L+L5UPWDNvETyWBMU1G7eEP+T9l7jg2FN0MT
-	 36h/wpJGRhhVw+N4MTWe/ZGj87nxblinK4QMr8mpeQBKRtVyJh7tw3XigDIpMnpMRZ
-	 sMVrefi+b8GWBXgr0iBWTjltin+esPMfr6ZmuAmeUTl8/bNLxNVL36Jg4zeVaU1wVM
-	 f87g+j27xSFbmrw0AtahFmod8lU4PDOdewj/JRl7R9t+jyC6wyYtyCkLLtjZpWjFbJ
-	 Zb3jw3dCYa5fri7Hz+t8jXqiebW81ykJQK5OFS621WH8Aoqr+R8IwNah+FRNWRLhzo
-	 ZDt0q6wYGb8hQ==
+	b=SCp9rb7Q/F8EorxgWN3Uv4oy3Sw2R9U8JAo5VOjKmzdtJog3mjxqTG6TLBB7fp3d5
+	 BTQnW9O4bkXPaiV5mkuRn8H3T3q83tWTKBKJUC2O7aOQ+srW7eTKhubSqhoKDWe2Xq
+	 PWFKICsSvINF6snHHC6Y6FZMCezq6Ss4nHp+tMkgYqMrphclerrUEV3++/eVNTXw3J
+	 6EnCxsq4OaKW1rKhCMuDFaEoSK3rs/81j6W9m1d7yu042iixqN5Wb4vjetPs7tMpgw
+	 gjNbYTx5Bk6Nan3viteyLcCg1Koj7m+0w8a6nD7nGvYobAJ112WC+Fmo8Bef7To4L8
+	 Ok3eX3JU5DMSw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7BCA64ED57;
-	Tue,  1 Dec 2026 11:36:41 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id C7C6C4ED84;
+	Tue,  1 Dec 2026 11:36:44 +0000 (UTC)
 From: Birk Skyum via B4 Relay <devnull+birk.skyum.pm.me@kernel.org>
-Subject: [PATCH 0/3] arm64: dts: qcom: Add the Acer Aspire 14 AI and 16 AI
-Date: Tue, 01 Dec 2026 12:36:40 +0100
-Message-Id: <20261201-qcom-acer-aspire-ai-v1-0-384ff2fe30fe@pm.me>
+Subject: [PATCH 0/2] arm64: dts: qcom: Add the ASUS ProArt PZ14 (HT7407NA)
+Date: Tue, 01 Dec 2026 12:36:43 +0100
+Message-Id: <20261201-qcom-asus-proart-pz14-v1-0-84d98e88d8d2@pm.me>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -85,10 +85,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CQAxG4auQrm3CdBQSr2JcjMMvlETAVo0J4
- e6OuvwW763kMIXTsVrJ8FLXeSoIu4rykKYerF0xSS1NkDrwPc83ThnGyRc1cFKO7T5Kh9jKQai
- Ui+Gq79/1dP7bn5cR+fFd0bZ9AEIYhUZ3AAAA
-X-Change-ID: 20261201-qcom-acer-aspire-ai-37432de37252
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CQAxA0auQrm3CDCDRqxgWdSxSE5mxBWMk3
+ J1Rlm/x/wLGKmxwLhZQfotJHDPcoYAw0HhnlFs2+NIfnS8dvkJ8ItlsmDSSTpi+rsaTb9qK6ra
+ piCG3SbmXz/976XbbfH1wmH4zWNcNx8Jd1XkAAAA=
+X-Change-ID: 20261201-qcom-asus-proart-pz14-92573a4753ae
 To: Bjorn Andersson <andersson@kernel.org>, 
  Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -96,11 +96,11 @@ To: Bjorn Andersson <andersson@kernel.org>,
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Birk Skyum <birk.skyum@pm.me>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796125000; l=1429;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796125004; l=1193;
  i=birk.skyum@pm.me; s=20261201; h=from:subject:message-id;
- bh=fUnpStjDWDNgu3wYkYeDZA5DK24TJ2C4Ipj9tuWcMMQ=;
- b=wZ4uDnYI28jRJsFXlvAPHUoIUlbERAsbgR8DXuasg2d+V/4J0d4fIFYSmTDc/M3lxkiDA7X5l
- 7Qb50m2rCqiBuUvnehswtMP4/58s52iCufKBqpbH4Eb36AG8nG73k3Y
+ bh=Kfkfhwyr5++en/LKD7u93GK0URzVMetGNNshlKsIce0=;
+ b=CcPoeAISIjka7DtsG0fv+fMMN10Tq7uSfLfXU9iLjekjiG9c+Ec2gp9k0tlwkyDC0oz5v3iAv
+ 4YT8VLuOurTDjecMOo2n1Gg50EOsHPm1aJNCX1wq2ZEb0dUD1vNYj9V
 X-Developer-Key: i=birk.skyum@pm.me; a=ed25519;
  pk=larBsKApouuUWo4r/sm8B5rrJR9lnlpxuR0Cc29nYu8=
 X-Endpoint-Received: by B4 Relay for birk.skyum@pm.me/20261201 with
@@ -108,35 +108,31 @@ X-Endpoint-Received: by B4 Relay for birk.skyum@pm.me/20261201 with
 X-Original-From: Birk Skyum <birk.skyum@pm.me>
 Reply-To: birk.skyum@pm.me
 
-This series adds device tree bindings, QSEECOM allowlist entries, and
-device trees (including -el2 overlays) for the Acer Aspire 14 AI
-(A14-11M) and Aspire 16 AI (A16-11M), built on the Snapdragon X
-(Purwa) platform.
+This series adds the device tree binding and device tree for the ASUS
+ProArt PZ14 (HT7407NA), a 14-inch OLED tablet with a detachable USB
+keyboard cover built on the Snapdragon X2 Elite (Glymur, X2E-88-100).
 
-Hardware testing confirmed boot, eDP display, keyboard, Wi-Fi, audio,
-and Iris H.264/HEVC video decoding on owner machines.
+Hardware testing confirmed installation and daily operation with the
+2880x1800 @ 144 Hz OLED panel, Adreno GPU compositing, USB keyboard
+cover, NVMe storage, and Wi-Fi.
 
 Verified with make dt_binding_check DT_SCHEMA_FILES=arm/qcom.yaml,
-make W=1 on drivers/firmware/qcom/qcom_scm.o and all four DTBs/overlays,
-and make CHECK_DTBS=y (zero warnings on both board DTBs).
+make W=1, and make CHECK_DTBS=y (zero new warnings beyond the
+pre-existing glymur.dtsi fastrpc compute-cb schema notices).
 
 Signed-off-by: Birk Skyum <birk.skyum@pm.me>
 ---
-Birk Skyum (3):
-      dt-bindings: arm: qcom: Add the Acer Aspire 14 AI and 16 AI
-      firmware: qcom: scm: Allow QSEECOM on the Acer Aspire 14 AI and 16 AI
-      arm64: dts: qcom: Add the Acer Aspire 14 AI and 16 AI
+Birk Skyum (2):
+      dt-bindings: arm: qcom: Add the ASUS ProArt PZ14 (HT7407NA)
+      arm64: dts: qcom: Add the ASUS ProArt PZ14 (HT7407NA)
 
- Documentation/devicetree/bindings/arm/qcom.yaml    |    2 +
- arch/arm64/boot/dts/qcom/Makefile                  |    4 +
- .../boot/dts/qcom/x1p42100-acer-aspire-14-ai.dts   |   31 +
- .../boot/dts/qcom/x1p42100-acer-aspire-16-ai.dts   |  273 ++++
- .../boot/dts/qcom/x1p42100-acer-aspire-ai.dtsi     | 1621 ++++++++++++++++++++
- drivers/firmware/qcom/qcom_scm.c                   |    2 +
- 6 files changed, 1933 insertions(+)
+ Documentation/devicetree/bindings/arm/qcom.yaml    |    1 +
+ arch/arm64/boot/dts/qcom/Makefile                  |    1 +
+ .../dts/qcom/glymur-asus-proart-pz14-ht7407na.dts  | 1017 ++++++++++++++++++++
+ 3 files changed, 1019 insertions(+)
 ---
 base-commit: ef922b721a5e99348fc1f5801fdeb427ee14ee9f
-change-id: 20261201-qcom-acer-aspire-ai-37432de37252
+change-id: 20261201-qcom-asus-proart-pz14-92573a4753ae
 
 Best regards,
 --  
