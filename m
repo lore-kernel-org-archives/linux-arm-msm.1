@@ -1,54 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796146277;
-	b=bvjKHwB1Y3uCEzYNz8COGhK0p/rdZFTBuq1jHXgjIW4pYqZD1MDfYT9Fi1MDUd3lEA/D
-	 yoT7TMNWePntbndgW0IyWwD1vfw32COWQoLJaMSPPlU0ftL8f10XDTUzv31OYVWFPWuoo
-	 8HvWo11AZXlfZlhZWoqbvrFgp7iJCH18D/8tAUMTLq7SDnggaVwWwFKg6p+rwp3agKmUs
-	 wRLDlCbz8UU/twt8VP+kufvN5xSFYy6aZM2Iq+BvZEQJMRcMcZr6ukBhz9R+VvsnzDFOB
-	 gN5h1pAbc6l/Ik68RHrDjUxPHDX+BpFbSuIwWvMefUpQqvpR6X+GF6vIEy5DsfU70tA==
+	t=1796146448;
+	b=42J370D3WJ1AvOrZ7Uqs5v69qfE6NZ3gPxrf+EET4wSCy48tALr7T2YUBj3oGJaT2kTy
+	 uwat4qMUv0PSqgMddxEBCaFgIsAsrw+taa6L5InBU05G5uVc5rngDgglF5eCwqXByDEyA
+	 6HnwFN81tBq15sku/pgSH6kTwut/qARimWaH3PqBJ26njwNM6KiFr8FO9KUbBA4JPYYub
+	 mNCdpk+6RSx7ibJeCfJq8o6HtGhdRS0J75skVvYQUqDLV42OUutkW+rESXqmhOPFWzjrH
+	 +uqwbpU9SE/ctTC9THH5XQrcmmojEZqKbX9mO/7EFZgE/eCHsyZTpBTDjpiPQ1rGxVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796146277;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=6erbuMEgqp6DZ1WsNEykCbs4XsenWbKp5Fn26anOU84=;
-	b=W6iy2qIvok89n4J1Th6GDnFK1wyfuILR6iFlmdZ/F04IKexmf7I8FxoQzr56oS3MYw5Q
-	 Z4l10fbJMyf2cFX3zfl7wSK61uGAD8WwOQfGZU47Ij+S96BOS9gijwxK12SDycR29OEGk
-	 BSHaAoKrRJG/xPH2QiKxYXHtEcEAy7r9VNKkKA7J86W0NpIhbgratTgdZiyD7iRY1W1EA
-	 EqjE5wXVbq0SC6qp4uurOaNGrOODXBRhrvh3sVSXkJcj61B/+vURnUi6w4WWjR+z4NCax
-	 8k7K+lT76+4llBIuB8Aya0Z0lJuCOZBVb2nS3dT4bF4CKflswGibWdyCIx83H+xvK0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796146448;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=eZlFcTNq7+c5sZAjqYvHwj07394LVnhOmPOehluecgA=;
+	b=yqMTugCy4ix6KRm+iQUuTdTHGYfcg9yK/3XCX/9znpxvyUEpHQ3YzT4D/tXBGoF3Pf9v
+	 7onGjys5cliP+qrOZYRzIZTUnYuMrDfV34QfLg90dMSomQz5M0no9e/kGHQpU4uWVTIlv
+	 SzhG/QTOonhgXcBz4iYBp/WEINRhwGQNO1iVK06jZsdst3q9qLJ5hizM1xfwQstK+Fyky
+	 pQ7xn8Ou23Bze7p58MCE4GtZAWq3saZ9+5xebMd8MjZDKEghByv4kbnakVKd/jmiYRqHl
+	 ErdxQvhhq2sZ6uQmUR/2FX+Fbl1pi1a+cEyTigzl1F7H7jv2AThSLbmYo7Zs4KtZJaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Yl1avfmB;
-	arc=none smtp.remote-ip=91.218.175.173
-Received: from mta0.migadu.com (out-173.mta0.migadu.com [91.218.175.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hl7HVzo7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67557606A31A
-	for <linux-arm-msm@vger.kernel.org>; Tue,  1 Dec 2026 17:31:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67557606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22ECB606A31A;
+	Tue,  1 Dec 2026 17:34:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Yl1avfmB
-X-Envelope-To: linux-arm-msm@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=kYgEaFgrXQALnqHRmB2j7y9KGx6cW+eq5wmHjejoTTo=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796146274; v=1; x=1796751074;
- b=Yl1avfmBE+l3mJOWhJ9j6YBX7Gsz4FR4aLTKHWlmwwujXMLEx6AHOrLKboV5wyWTj6cJnecZ
- tkrMSoKJUawrYR6PQFfKFJeWNQbPcR96rYwHwGJZyt6iE6oOl1jJRhl8KUP9+vtird6wmje5GSW
- eMAdyDUt1TgQbeQ4k6ORUIjs=
-X-Envelope-To: linux-arm-msm@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 91b4f8bee4bdac7c;
-	Tue, 01 Dec 2026 17:31:14 +0000
-X-Mizu-Trace-ID: 91b4f8bee4bdac7c
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <15407490-13c6-432a-80f6-ceb8acf5112f@linux.dev>
-Date: Tue, 1 Dec 2026 17:44:55 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hl7HVzo7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F10FA1F00897;
+	Tue,  1 Dec 2026 17:34:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796146447;
+	bh=eZlFcTNq7+c5sZAjqYvHwj07394LVnhOmPOehluecgA=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=hl7HVzo7VqNZ4RcUv7gDTqXQYwo4V2SAeIQzg0gO9fheGpBnQqleuvJ2Uy1OK+ZUa
+	 moaJoUHA2a2h8VFZRn3ay9984z63+sH0/G+62tX72z3JOtzlhV5E4hcqKQ0w8951m8
+	 MQo1zD/4DPJJpGdk3ypENxtsU798Z9PFNVE7uaUe7RBinntv6QF+LHQ2j6kDiVspBs
+	 e+enu3FssfMMSOXoM4smQAAYFAXX353AAuzGzxmGJkbxmKG7wm7OIaDVFBAiLNfvAv
+	 FTWzE7GMySaXY+wQhRGKXtpgHIC/LQgppNEIjFSpkrvMWMzCu9Ife4OVEy6TDcaWBW
+	 kDMKLrT+cQmuA==
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -58,146 +49,114 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 0/2] soundwire: multi-direction stream API
-To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
- Vinod Koul <vkoul@kernel.org>, Bard Liao <yung-chuan.liao@linux.intel.com>
-Cc: Sanyog Kale <sanyog.r.kale@intel.com>, Mark Brown <broonie@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, alsa-devel@alsa-project.org,
- linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261130224018.20359-1-srinivas.kandagatla@oss.qualcomm.com>
-From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-Content-Language: en-US
-In-Reply-To: <20261130224018.20359-1-srinivas.kandagatla@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] bus: mhi: host: Only expose controller sysfs
+ attributes on the controller device
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Jeff Hugo <jeff.hugo@oss.qualcomm.com>
+Cc: Slark Xiao <slark_xiao@163.com>, mani@kernel.org, mhi@lists.linux.dev, 
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <ca6de262-80e3-4c38-8f3c-122712d3f54d@oss.qualcomm.com>
+References: <20261111115659.11943-1-slark_xiao@163.com>
+ <826c1746-137b-4a5a-968e-8e0449a25e78@oss.qualcomm.com>
+ <3cb75687.54e4.1a1ed794488.Coremail.slark_xiao@163.com>
+ <ca6de262-80e3-4c38-8f3c-122712d3f54d@oss.qualcomm.com>
+Date: Tue, 01 Dec 2026 23:04:01 +0530
+Message-Id: <179614644105.121678.8972170254912502442.b4-reply@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3810;
+ i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
+ bh=RvI9Blk4Ym9EOdh+RzZC5J9nWddG5yTx3NxASOUidL4=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrDwULWaEZ9281CnGX6giSY+FhxUC8Ixy0jBBsT
+ Q3w/Ufh3XqJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaw8FCwAKCRBVnxHm/pHO
+ 9dmFB/sHfDAbISqyAWteVkC/tEAX1Muh69FZXG60u650Kqb2HYQovBg93aDZXSCLKgbZicEFjr/
+ FSaLYkF+j7yVgpDZoMcBcN5l81T5iY+xpfOoOC4DFdry/qAz8803frFUWuIO57VRJl6+tbeqtII
+ N6196JbncyCz3EWVoJCZcq3hq0taB6vG04EX8w4gdFQg6xZsWC95qr5c9W6nLTJltOIQbXUZZ93
+ G/xgWvrLlZTrvONeYXZwOiSqvcAI+vPeT905P4XygjHO4mdbmIaLZiocE2x6c0+hnfr5blbbVVM
+ 9JVm0wxjTBVifW52ElTrOcq+Qse/dwjzYWkORV4Ge61/dsIp
+X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
+ fpr=C668AEC3C3188E4C611465E7488550E901166008
 
-
-
-On 11/30/26 11:40 PM, Srinivas Kandagatla wrote:
-> During Speaker Protection patches for Qualcomm SoCs, Pierre suggested
-> that we should add support to multi-direction in sdw_stream.
+On 2026-11-20 09:45 -0700, Jeff Hugo wrote:
+> On 11/18/2026 12:05 AM, Slark Xiao wrote:
+> > 
+> > At 2026-11-14 02:42:46, "Jeff Hugo" <jeff.hugo@oss.qualcomm.com> wrote:
+> >> On 11/11/2026 4:56 AM, Slark Xiao wrote:
+> >>> The serial_number, oem_pk_hash and soc_reset attributes are registered
+> >>> through mhi_bus_type.dev_groups, so the driver core creates them for
+> >>> every device on the MHI bus.  MHI client devices (the per-channel
+> >>> devices such as mhi0_DUN or mhi0_MBIM) are also MHI bus devices, so
+> >>> each of them ends up with its own copies of these files even though
+> >>> they all operate on the same mhi_controller:
+> >>>
+> >>>     $ ls /sys/bus/mhi/devices/mhi0_DUN/
+> >>>     driver  oem_pk_hash  power  serial_number  soc_reset  subsystem  uevent
+> >>>
+> >>> This is wrong for several reasons:
+> >>>
+> >>>     - The attributes describe the controller, not the channel.  Their
+> >>>       callbacks all dereference mhi_dev->mhi_cntrl and read BHI registers
+> >>>       or issue a controller-wide SoC reset, so writing soc_reset through
+> >>>       mhi0_DUN resets the whole device while looking like a per-channel
+> >>>       operation.
+> >>>     - oem_pk_hash reports failures with dev_err(dev, ...), so a single
+> >>>       failing controller produces one log line per registered channel
+> >>>       device instead of one.
+> >>>     - Userspace has no way to tell which copy is authoritative.
+> >>>
+> >>> Move the attributes off the bus and attach them to the controller
+> >>> device only.  mhi_register_controller() now installs the group via
+> >>> mhi_dev->dev.groups before device_add(), while the channel devices
+> >>> created by mhi_create_devices() are left untouched.  No functional
+> >>> change for the controller device; the files stay at the paths listed
+> >>> in Documentation/ABI/stable/sysfs-bus-mhi.
+> >>>
+> >>> Note that trigger_edl was already handled this way, through an explicit
+> >>> sysfs_create_file() on the controller kobject, which is why it never
+> >>> appeared on the channel devices.
+> >> I agree with the rationale, but this does appear to change uAPI. Are you
+> >> sure no one is using these on the channel devices?
+> >>
+> >> -Jeff
+> > Hi Jeff,
+> > For oem_pk_hash and serial_number, all interface returns same value.
+> > I think there is no need to keep these interfaces under the channel
+> > devices.
+> > 
+> > For soc_reset, it write the register directly and it works for the entire
+> > device rather than a single channel.
+> > 
+> > So I think there is no problem to remove them.
 > 
-> This patchset is to start that discussion on how these apis should look
-> like.
-
-Thanks for starting this!
-
-> Some SoundWire codec-codec links drive more than one direction on the
-> same BE and the two directions are coupled on the bus: they share a
-> bring-up sequence and want to fail or succeed together. The first
-> in-tree case is WSA playback plus V/I-sense feedback on the same BE
-> (DSP speaker protection and thermal/excursion feedback).
-
-Humm, maybe before we start looking further, can you clarify if the 
-feedback has the same format as the playback PCM? I vaguely recall that 
-some amplifiers use custom formats, e.g. 10bits, for IV sense. The 
-resolution doesn't need to be as precise as for PCM, does it?
-
-I initially thought that we could combine all ports for all 
-'constituents', but if they transport different data formats we do have 
-to stick with the rule 'one stream - one data format'.
-
-The second question is whether the goal is to only deal with the 
-direction problem, or if we want a way to 'link' or 'bind' data streams 
-that need to be prepared together and later activated together. In that 
-case you could simplify the API to 'sdw_multi_stream' and forget about 
-the direction?
-
-The feedback in your example does flow in the opposite direction, but 
-for companion amps the data comes from the main amp. SDCA also has a 
-concept of a DSP-generated 'enhancement' stream that would flow in 
-parallel to the main playback stream.
-
-One important point is also that the concept of multiple streams is 
-'hidden' below the ASoC dailink level, where I don't think we can 
-work-around the direction. This API would only be for low-level data 
-that is not exposed to userspace, ever. IOW the Linux drivers would 
-provide configuration capability but no PCM devices/DMA support for 
-those auxiliary streams.
-
-> Today callers like sound/soc/qcom/sdw.c hand-roll that: call
-> sdw_prepare_stream() / sdw_enable_stream() per direction, open-code
-> rollback when the second direction fails. The branching lives in
-> every driver that wants a multi-direction codec-codec link.
+> These are uAPI. The golden rule of the kernel is that we do not break 
+> userspace. It does not matter that their existence is a "bug", if there 
+> is userspace using them, then we must keep them.
 > 
-> -- DO NOT APPLY THIS PATCH ---
-> 
-> This RFC proposes a small first-class object for the concept, so the
-> coupling is expressed in the type rather than left to caller
-> discipline:
-> 
->    struct sdw_multi_direction_stream;
-> 
->    void sdw_multi_direction_stream_init   (struct sdw_multi_direction_stream *md,
->                                            const char *name);
->    struct sdw_multi_direction_stream *
->         sdw_multi_direction_stream_alloc  (const char *name);
->    void sdw_multi_direction_stream_release(struct sdw_multi_direction_stream *md);
->    int  sdw_multi_direction_stream_add    (struct sdw_multi_direction_stream *md,
->                                            struct sdw_stream_runtime *stream);
-> 
->    int sdw_prepare_multi_direction_stream  (struct sdw_multi_direction_stream *md);
->    int sdw_enable_multi_direction_stream   (struct sdw_multi_direction_stream *md);
->    int sdw_disable_multi_direction_stream  (struct sdw_multi_direction_stream *md);
->    int sdw_deprepare_multi_direction_stream(struct sdw_multi_direction_stream *md);
-> 
-> A group with one constituent behaves exactly like calling the matching
-> sdw_prepare_stream() / ... directly, so callers can use this
-> unconditionally instead of branching on dai_link->multi_direction_codecs.
-> 
-> prepare/enable do all-or-nothing rollback: on failure at step N the
-> earlier streams are torn down in reverse order. disable/deprepare are
-> best-effort (first error returned, all entries walked) so the bus
-> always ends up quiesced.
 
-sorry, I am confused by the prepare/enable notation. Did you mean that 
-all streams are prepared in all-or-nothing manner, and separately that 
-the enable is also all-or-nothing? we're not combining prepare and 
-enable, are we?
+That's certainly true.
 
-edit: the patch2 does suggest combining prepare and enable in the same 
-routine, that's how I understand qcom_snd_sdw_build_multi_direction_stream()
-This isn't how the Intel/AMD implementations work, see 
-sound/soc/sdw_utils/soc_sdw_utils.c. There are different callbacks for 
-prepare and trigger, not sure how they could ever be combined.
-> sdw_multi_direction_stream_init() exists for callers that want to
-> embed the handle in their own state (dai_link drvdata) and avoid any
-> allocation on the PCM hot path; _alloc() is kept for callers that
-> prefer a heap handle. Both expose the same lifecycle entry points.
+> I could agree with you assessment that having these items on the channel 
+> device is a mistake (and I do), but that does not change the rule.
 > 
-> Patch 2 illustrates the shape at the call site by converting
-> sound/soc/qcom/sdw.c. qcom_snd_sdw_prepare() and _hw_free() lose their
-> hand-rolled rollback and funnel single-direction and multi-direction
-> links through the same code. Patch 2 depends on the WSA
-> speaker-protection series for the multi_direction_codecs dai_link
-> flag; it is included here to validate the API shape and is not
-> intended to land through the SoundWire tree.
+> So far you have not provided any data to say that userspace is in fact 
+> not using these, and therefore removing them would have no impact.
 > 
-> Open questions
-> --------------
+> Without that analysis, I am sorry to say I am uncomfortable proceeding 
+> with this change.  Mani is free to ignore my concerns and apply this 
+> patch at his own risk.
 > 
-> 1. Future: coalescing the bank switch.
 
-I think you mean that all 'constituents' of a multi_stream would start 
-at the same time on the same frame boundary?
+No. I didn't suggest dropping the sysfs attributes from the channel devices
+altogether. Since these channel attributes are ABIs, they need to be documented
+in 'obsolete' directory in the ABI documentation first with a proposed removal
+version and then the existing entries in 'stable' needs to be tweaked to be
+controller specific. And then we can remove the channel specific attributes
+only after the proposed kernel version.
 
-I wonder how difficult that would be - in theory it's a broadcast write 
-command that doesn't depend on the number of ports, directions or 
-configuration.
+But now I'm really thinking if it is worth doing or not.
 
-One could push-back and argue that a single bank switch isn't really 
-needed, given the internal delays inside the peripherals and the lower 
-resolution of those additional data streams. Another point is that no 
-one will have a test rig to check if the synchronous start is actually 
-happening.
+- Mani
 
-Ironically I think the prepare case is more complicated. One could have 
-a first pass to configure the bandwidth needs for the regular stream, 
-then a second pass for the next constituent. If that requires a clock 
-scaling or the use of another data lane this could be interesting to unroll.
 
-At any rate, this is a very interesting extension indeed, thanks again 
-for starting this thread.
