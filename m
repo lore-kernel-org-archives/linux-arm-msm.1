@@ -1,56 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796119072;
-	b=vsQANxcisya8EGJNxNB/vtMOGIc+l6G0ODrIpZhzB2evfZi1RSXaN+GmQUeSx3XB+rrs
-	 YH9CH7E478bmtwl0UJP5kQ2DZ3x0XJhSqf5OXjE/y+/aaa8QK1pmGN33whFh6mbZYeYJa
-	 /aedTpsdIrWP3iLJmwImZJxrURtchLsemyUlf4Tx5C6jJ9gzRaAwpD+5NdQYjb7eET8qo
-	 se61NEQcVfxnz7r+4nmhQVmyvdjVEZiJwTqIkGOuqG4YwWPrcNJy/ftOrfFcukgqobxG/
-	 NQ4aIgr8KJZUv+4airOk57RLohY1pqurr61Z/ap27Kcf7YMxNeYxdtPEdekK1eiJprw==
+	t=1796119327;
+	b=KloOzSov8cr2k9aknc3Ew9Oqztz5qxBHb0LFEMieyZcgyY87+C6iKl3vyrnEA5wKq0ux
+	 8ky7wVDQsbLSTHFaxBbqFH5WP33cpc9kLr5/+xMmdJERLL9u6NGFA5imOHVMffd3JsXwa
+	 l2qskkKZdlsazZp6YeJG5yNlI2njggdCo6HGX8Sqyv7mXygzs8SnYNWkxswaSsNv5mwuQ
+	 U/kDVd/W0cbVXlTobY2Ia2n2iS9cCx1wkRgCq9qzIwIGZ7jEt6eYccd89FDlTaIgjTxB/
+	 eyPUWgVaJRTt3FdVoL5KOzEMHA2JPff9uVNATD6NUcgafcz9m3efO6zvHyWKPdE4uVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119072;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=iH5oAxT21MSj8si1DOEpqsQN7bc6DUs29qwyd2FkYBY=;
-	b=0UIqwjUJeJKvFXmmMYqrkoG6KH+v6Oe/+LXsCg0QC5jmcMUvuKs+FjZA6IxTYWp/FgaE
-	 F2khKj5fm8HZUs4G0IjR5l2YIjvsWALFe+QzUx2LClMuZHwYuUwY9vQ5lvDz4vesVezFs
-	 iKeMt20xOrlTHsCJ0qq2OtsblZnJwFVylCO7qydZox2VWCR8rvH+FG5I0sXD0BogwhCfA
-	 NdV3MwIBn7Dk4fHsfn6AzlxCYr9IJ81LaCgG5bS9OcXkFO+4n4WExbVWVS3eHehbaOJW6
-	 4Sgo/Td3PoEO2BM7EbBM9lFRGIaM/ALz4uODgxx57Sc9n4dLYt79WDzcJgvAnFKAj4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119327;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=xtl0dexmjfIZw7nj7uA5tvGjjUSxQ20Bzi4NREtSAmk=;
+	b=pIc0uq39zpCOKztqXHMqlAWirOoui5ekA+rX+sIqoc0PRsnjPha5DZ9gPzKT3LF3UxCe
+	 RY3g/rYWhqsvdM+Kih0CkYJN2uwYIVrZ/SFV4kRI8J7YMl5+IoTPmFefbk5BwRUzuPlsa
+	 s44pguvTiK1bTHskcoVFi2T/rUp8pS9pcjK1zpzeHQiFbSBLz/K9BF5SbqNsvbCHVN6Ag
+	 lo2Lguolxd3bjibSp4xXXTrJ/7PmiM70f6R9SlDPtSSp8jJHH8MTUqMeyaHvYi/eS3qc9
+	 OVPfcGbQpQ10P4HygYQoFQPOViA1sdZKbtJIYz8wwHxgVSIkvxHwlvn4bvYG3Gv66oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=aJE9bvK8;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bSiiIBQb;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KPGev1wC;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AD84606A31A;
-	Tue,  1 Dec 2026 09:57:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AD84606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87881606A327
+	for <linux-arm-msm@vger.kernel.org>; Tue,  1 Dec 2026 10:02:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87881606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=aJE9bvK8
-Received: from [IPV6:2a02:830a:f787:8f00:d622:eaa3:3dd6:8f5e] (unknown [IPv6:2a02:830a:f787:8f00:d622:eaa3:3dd6:8f5e])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 9B01553403FE;
-	Tue, 01 Dec 2026 10:57:47 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1796119067;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=iH5oAxT21MSj8si1DOEpqsQN7bc6DUs29qwyd2FkYBY=;
-	b=aJE9bvK8EofNdzcAmEodJz21v015XYnOUv+Pjh/6ybdHrnPoh96j8IlSJrPznuftJVZI8m
-	hyWZd0XtH75Qu00R0R230OO9W3PKY5Bnl0AQ6SaI2WjNL/K28UUMi272EVxzRHhgCvNqGO
-	p7VD1MqLsVn7tQj8h8kDWoTxVFYnEp0=
-Message-ID: <fc9d0000-5a7f-4b1e-8ec9-3cefd185350f@ixit.cz>
-Date: Tue, 1 Dec 2026 10:57:47 +0100
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bSiiIBQb;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KPGev1wC
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B16nVJr1232530
+	for <linux-arm-msm@vger.kernel.org>; Tue, 1 Dec 2026 10:02:06 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	xtl0dexmjfIZw7nj7uA5tvGjjUSxQ20Bzi4NREtSAmk=; b=bSiiIBQbEOxmDQ0b
+	mmuJ3UmnFSIt8bcNJJijFi2+s3p1WRnZyp44gVnSXFsfei5RWO1fG/GepctOh4RI
+	fuhs72k2jtsXAXnKIaGd9Bbp3x8wO/4lbCtHLzVSnWJxNh5xZFnUNcnryJ+EV7iR
+	UylQWArVcaRMUG9i4tPyn39pRXINJPzFTpeyE7wNumaFqOfwsPj2+GkC44caQCYP
+	Dz5ycqSpwXWPFBr+tFf6dQdcOFF1RCts4ru1jiXpIW+AAC8YStDyrxqfn2JGLEcQ
+	XOHNmNPdf2wFCJ/kCCMnZEGOYBl0ckGZK7SeIVn5DKmslBLAZ1hj788NYuvARToZ
+	D3erBg==
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9sadgtf1-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Tue, 01 Dec 2026 10:02:06 +0000 (GMT)
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f040c6e0ceso106690715ad.1
+        for <linux-arm-msm@vger.kernel.org>; Tue, 01 Dec 2026 02:02:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796119324; x=1796724124; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xtl0dexmjfIZw7nj7uA5tvGjjUSxQ20Bzi4NREtSAmk=;
+        b=KPGev1wCpIrhHyouwvBfpCuvwshJPm9J7HUKn0pcQc3bMP/V9piNc7jPROdfUi/J9o
+         5nXC3ZpoLubTmoHRtj90sRMyx7y72nwFDOx+z7jwwbnBZOryGvyRZ7IAt022W5dJWG9Q
+         5B/2vkVTfnqBOzQZCb+piYbD03h8hO7pP2AoKisroU+dYHOzL4iVN2t5eKZgW0VjHJvv
+         JUNHbcOSQyyGETmAvXKGVSmu7mMNs35K0qxBdVEUnHUgNapeMhPxBLn3z3yfFf33m10+
+         63Sy6vV8/sli+D69v49Y60IoiJ3iriA8ibmzJXS0nA3AlTKJ4h7smTVpYqKHfAsLYgrp
+         aQow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796119324; x=1796724124;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xtl0dexmjfIZw7nj7uA5tvGjjUSxQ20Bzi4NREtSAmk=;
+        b=JgLAJxW6QSbuzkCvBOoAOSMBr1mTwgd2mMW4BSbBP8oG6ViyjHbDT8BdIABEWBILPZ
+         XZ7Pr1wjqnyZM2rN4SGXBIIvYTzGkQodSAF7LhBbcmQX1ngRBMdf7QCRUuhUAh8D2og2
+         faKAYYfjVaU07NvjO4vNRCFCvoeoYbudDpeDSf7HbWNJRD/RodmQh0EPXFZCmGSvoWzy
+         hRO5xM5jVU3kPrrEjqN6O9sxCSdG1RvsWA6DZaLnJIvQyiNjiO8ZzvJa+FEKxoUgg+K0
+         C3nWHvVmp3CPnLIGqwjVBGX21Rr5/1Yj4X1TcZQnFrr5mmlWYT7oaof2R6SqksjwnX3n
+         Ez6w==
+X-Forwarded-Encrypted: i=1; AL+hErGmhCB7negSj3u193IQlns+XNyf1RembeWTnsFbqdRQkDy3U8c+ESyu0YSTStD5zLrZ739UIMgsSEYE7yOp@vger.kernel.org
+X-Gm-Message-State: APuU4Z9rTVVQ/lMTtXL4Brep36s9alAheZZ+d++1HyUYh16b3YLNEQFQ
+	w93LzuigeycbUnpA+XNO3By9F/A4VNIHeJLfS7GEXd7ouFoOj9L09/7Z2p7lclLWeo4b9CVEtJO
+	Wm4V8T9OVwAQjNslkbLSPqV+2sqUG8hpIXzT/aVosETT207X+U4OXz6AAzoTdapC3g/EA
+X-Gm-Gg: AZFdTZfQDHaxtDy4U9WnYSi4QSidtSNvHDKOEc9pfklfBGPhkDp01RrFFulNPXgIxYN
+	PPLa/BZRtui5EAOOOWdZEVEknBUzyawQ+OR3BZPOBsxE4+lUIdGgW7lDKZN1WESdYU3HAqxjJgx
+	CTaT7L4s2GRcGCo5/zXIg+3ScwdIqjuzlF2HogrNoFC2WIpVuP6124YAKnbwDMYpntfz1vYDqI0
+	D2Ao6ObPtCnfupk6NxW7amurAJorFNgNXT45HqhukqDTqU3YBOonWz9iWmu58LxzmGa4yajBlnY
+	SnBA4PUjS6d4rbFwvtz/H84B/7Qn/FDli+j6xcrM78ac3FbgZ4oNpDIKsGhwAW5yBE/hoZSqJZB
+	A3PJ1uoM/7fUeh+MRDCAfgvXmf+HgO0xfqJS0c4pvddb57/z9dhG2mh5cg055nzflnwF8mhqGgR
+	gq
+X-Received: by 2002:a17:903:1a06:b0:2e9:8202:5083 with SMTP id d9443c01a7336-2f03f181800mr331424615ad.55.1796119324569;
+        Tue, 01 Dec 2026 02:02:04 -0800 (PST)
+X-Received: by 2002:a17:903:1a06:b0:2e9:8202:5083 with SMTP id d9443c01a7336-2f03f181800mr331424325ad.55.1796119324099;
+        Tue, 01 Dec 2026 02:02:04 -0800 (PST)
+Received: from [10.219.56.59] ([202.46.23.19])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f051a566f7sm169953575ad.41.2026.12.01.02.02.00
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 02:02:03 -0800 (PST)
+Message-ID: <0fc5f49a-963e-4083-bd55-1544feb4334f@oss.qualcomm.com>
+Date: Tue, 1 Dec 2026 15:31:58 +0530
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,135 +117,55 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 3/9] Input: qcom-pmi8998-haptics - Add Qualcomm PMI8998
- haptics driver
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Subject: Re: [PATCH] dt-bindings: misc: qcom,fastrpc: Add adsp1 and adsp2
+ labels
+To: Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+        Srinivas Kandagatla <srini@kernel.org>
 Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
- Stephen Boyd <sboyd@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
- Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
- Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
- Casey Connolly <casey@connolly.tech>, linux-arm-msm@vger.kernel.org,
- linux-input@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
- phone-devel@vger.kernel.org
-References: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz>
- <20261130-qcom-pmi8998-haptics-v8-3-a64ecd72d3bb@ixit.cz>
- <e2198b0a278df12f939c0264cdf6be2b@gmail.com>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <e2198b0a278df12f939c0264cdf6be2b@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+        Conor Dooley <conor+dt@kernel.org>,
+        Anandu Krishnan E <anandu.e@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261201090219.414376-1-shengchao.guo@oss.qualcomm.com>
+Content-Language: en-US
+From: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+In-Reply-To: <20261201090219.414376-1-shengchao.guo@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: bLALZUx9-na88NlR4AI0K_-3vO9o64W0
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzOSBTYWx0ZWRfXwb0ZrIKPSiqL
+ OcW8I7J9W0ML3zPsbZAlMKTTN/q9euGuqJvbDEt2+f0By8Ad7/TM/gzqudowajJMygJSAy/NSG2
+ rcLY6A365uwcMe8/Jun+pJ++xJtbM85V0Y0kNFjvwFGeYwO8w+Jsbop0H9qealzliTXD7dK29IN
+ 5y9Zj3p7xBhlBE+FTRuyIqOYG/IDi3jNTfyHaSGmZo0b2kYDLlSkQPJA/r69KFgRkvxbgSiHJvF
+ wDeeHlHDwzeGxRQ/NMQKTisJPh8lLEZhVrB1Y38FP5W39TxFmxeb9/aUsYJ/cAYBFtZToqAYi2q
+ hbrcbMCBSUF8rWPFjDewMdw6K0pYqrMk6PhAdwS1peJWFr2Oy1Xd2j6K3HSIMqdfKtxeg5EC+8I
+ hSPdo8CqDbVlY5qLL858JBNUDD9kJwKlEaL2z+waIe37peBQSSFjfr6cNtWjbI9ECr1c0hobt5E
+ z+W5U38ouqGFMXS3FWQ==
+X-Proofpoint-ORIG-GUID: bLALZUx9-na88NlR4AI0K_-3vO9o64W0
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzOSBTYWx0ZWRfX8BWbAQ9rO/N1
+ RyHB3nMYrnai2PRo72rKIm84pWpB+pmmGHGjfvvvM96zPaa1rdr1k77cNg6OnGwBrvT0AAMDV6x
+ RprMwMbE9FitCzyTWf/VMcup2bqhUcE=
+X-Authority-Analysis: v=2.4 cv=SpUFe/O0 c=1 sm=1 tr=0 ts=6b0e9b1e cx=c_pps
+ a=cmESyDAEBpBGqyK7t0alAg==:117 a=j4ogTh8yFefVWWEFDRgCtg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=EUspDBNiAAAA:8 a=jadRUFQIl0nd7cZS4csA:9 a=QEXdDO2ut3YA:10
+ a=1OuFwYUASf3TG4hYMiVC:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 adultscore=0 phishscore=0 priorityscore=1501 impostorscore=0
+ lowpriorityscore=0 malwarescore=0 clxscore=1015 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010039
 
-On 01/12/2026 05:48, Dmitry Torokhov wrote:
-> Hi David,
+On 01-12-2026 14:32, Shawn Guo wrote:
+> Nord has three ADSP instances. Add labels for adsp1 and adsp2.
 > 
-> On Mon, Nov 30, 2026 at 01:13:50AM +0100, David Heidelberg wrote:
->> Add a driver for the haptics module in the Qualcomm PMI8998 PMIC, based
->> on the downstream qpnp-haptics driver and using the input force-feedback
->> framework.
->>
->> Both linear resonant actuators (LRA) and eccentric rotating mass (ERM)
->> motors are supported in direct and 8-sample buffer play modes.
->> FF_RUMBLE, FF_CONSTANT, FF_PERIODIC (FF_SINE and FF_CUSTOM) effects and
->> FF_GAIN master gain are supported, with requested strength scaled
->> linearly between 116 mV and the board's qcom,vmax-microvolt and timed
->> effects stopped automatically after replay.length ms. For LRA actuators,
->> the module's auto-resonance measurement is polled while driving to track
->> resonance drift within the configured variation bounds; ERM actuators
->> disable auto-resonance and use the configured sample play rate. Active
->> braking and short-circuit fault handling (which shuts down the module if
->> shorts persist) are supported. Audio and PWM waveform sources, overdrive
->> and multi-set waveforms are not implemented.
->>
->> PMI8941, PMI8994 and PMI8996 carry a similar block; they can be added
->> once tested.
->>
->> Based on work of Casey Connolly.
->>
->> Signed-off-by: David Heidelberg <david@ixit.cz>
-> 
-> Thank you for the driver. Please also mention PM660 in the commit
-> description since the driver adds support for qcom,pm660-haptics.
-> 
-> The biggest issue here is that the driver grew to over 2000 lines mostly
-> because it uses input_ff_create() and implements its own asynchronous FF
-> scheduler (effect array, request queue, spinlock, and multiple work
-> items). Since this hardware has no autonomous effect memory or replay
-> timer, please switch to input_ff_create_memless() like the other
-> vibrator drivers in drivers/input/misc/. That gives proper handling of
-> replay.delay, repeat counts, FF_GAIN, envelopes, and effect combining,
-> avoids hand-rolling partial FF_SINE and FF_CONSTANT support, and drops
-> the custom queue and work races (including the work()/erase() race
-> Sashiko pointed out).
+> Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+> ---
+>  Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml | 2 ++
+>  1 file changed, 2 insertions(+)
 
-Hi Dmitry.
-
-What about our waveform buffer the HW has, I wouldn't be able to utilize it with 
-ff-memless, if I'm correct. While I currently dislike the extra complexity, the 
-problem why I went with this approach was mostly because ff-memless couldn't do 
-much.
-
-> 
-> As a heads up, I am looking into reworking the FF core and ff-memless to
-> better handle suspend, resume, and "slow" (sleepable) memoryless
-> devices. There is no need to wait on that work, though: a slim driver
-> built on the existing input_ff_create_memless() with a single
-> work_struct will be straightforward to adapt once those changes land.
-
-If I go for the memless, are there planned at least some changes to, f.e. use 
-the waveform buffers, e.g. opposite of memless?
-
-Thank you
-David
-
-P.S. I won't mind if you use your own wording instead of LLM replies, as I 
-remember these were historically just fine.
-
-[...]
+Reviewed-by: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
