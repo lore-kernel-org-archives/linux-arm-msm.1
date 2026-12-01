@@ -1,52 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796128296;
-	b=K4C0HaZx+FXy6Rt4QJLRjoX8couIt7UdngcaN8s9wziTc5WbN0X67jxv3b0T542hNN/k
-	 +en++HOoOMJJoShaK6fLz+eayXnC2yLRgLYLbEAidjEnnYeELNJ4Hq5mcn/T25oErEVBw
-	 ulHuYmXgEMAw8vFEC1WxJyDKiYJLymj02mxQF2ut0n61z6Y9bA+w4KLgBml8u3is69979
-	 2DuwrMDdX6+Mrob8RT3UFzxyLYDdILoAciBABn+i3L4McAhCTm0O4c8KkDOxfWEjtmq9y
-	 TglsQFahmAfB6DHKElJAWb7LcPcS7G7YyRo3kKRnwVwh95kBS0rCV/fG8Qo5CfrwetQ==
+	t=1796128600;
+	b=Q4Yvwn3HZw1XoEDPk8/LBulE+/xmM7CTU2so5eWXAeFwQ5r2T7pg8DFM+qYhNgHULqC/
+	 lYEt7+ijSdZ/88/dYCDVQ9OmttIJ7mrAtsAU3Uj5dHqCHlGOCx8gSKtjMcTrCEOhrsvBl
+	 ye/UdrjXZF3h9QGKl1TsAeajTZOckn1MZTFAQhN0neeIGnpJmLlaU6qhM/rf1htlPG5PO
+	 8VZ/ji6iRmRFmLr68UM6hpefhLEH4/4HMYcBYXNkhG8r1gI80KzN3yYFNnmMgoMJPopPZ
+	 3e1dmN/kjo0ZNNv/fdppncNAXYp3Uf/zzTAh+L5mez8yhijJL2ZjjLAxe8q66v4N68A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796128296;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=nDoBIRMVcCBrSB5Ttp62yPuHHhKk2K6YAxFp7Yb4dFo=;
-	b=StUYeUe2j6RVMb9xjdDxatLlIQdPb5GP4TqAkz3QIzujBGaTsCI54UhF9/KW6kJiUWr4
-	 Wo2JlSu39MLsKKD3sX/X5lghFN36VeYxs4aBZnvq9rfJxuiwFoqx3gdF33+os35naMSDB
-	 cENowKCf4DhJFnCZQ4b7YMn590s7RjGq5r7/8ueDd9vFj1U1CT+hAYDyD+7BnP6SALibL
-	 dZUv/qgjW0dkhPqKxBPW3B0YeIZIwMOpwb66ZwvzANMIvnkWZvGNXzp9u34qrGmes24Po
-	 hrHyBD+3SqGNdtFuC7PimSJEuGlltRvEevkbN1LlGIz6u/2/OE1nfWfaRMPHWvjsykg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128600;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=asbt3oDGjp6tpEVexhb2h85ioG5b5yUp2llE6JLy//0=;
+	b=rcWo4fBDaVZVkkRbzgg4BljCZhyaZTTTs2lzzIWK3RqvrDzfPLaLxEeK/2S9o9eV+bSK
+	 rKcDBUvTDbaW5K1Uz3UAm+xDZe5h+ts1FGMgdQVpaAHWM98wVlLEcqrhjrLu6DoMKNP1w
+	 dKD/+elT8kX6tk+/SmKJIIzW9xzci5+exD8VvIaDwCnffPC5hGZomjSmsYNuqeOPoh3Fc
+	 wpA2enqti06G3hOvy+CFUjLVYN9zTf10KW7AyZpGSITdRBJrXCHd57bLSH4zR+cQFG7qh
+	 OAPztUncV91Bu6CljbM/eCkaFHna4yLXqdKd2WA4JCWA95reObHBX3+w8E03dqIeJqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=FinsJoqk;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=athIkcmn;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5D0B606A320;
-	Tue,  1 Dec 2026 12:31:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5D0B606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB440606A31A;
+	Tue,  1 Dec 2026 12:36:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB440606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=FinsJoqk
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 56af123ad;
-	Tue, 1 Dec 2026 20:31:31 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: tglx@kernel.org
-Cc: radu@rendec.net,
-	shawn.guo@linaro.org,
-	maz@kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org
-Subject: [PATCH] irqchip/qcom-mpm: Fix potential stale power domain on probe failure
-Date: Tue,  1 Dec 2026 20:31:30 +0800
-Message-ID: <20261201-52610d65e6-irqchip-qcom-mpm@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=athIkcmn
+Received: from [IPV6:2a02:830a:f787:8f00:d622:eaa3:3dd6:8f5e] (unknown [IPv6:2a02:830a:f787:8f00:d622:eaa3:3dd6:8f5e])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 122C3534030F;
+	Tue, 01 Dec 2026 13:36:37 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1796128597;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=asbt3oDGjp6tpEVexhb2h85ioG5b5yUp2llE6JLy//0=;
+	b=athIkcmnjOZn8tgCwmqFEqjftHOxD8Pl4f7CfAQSo7UuVVXULYQJRubRpZTECno7zETYNl
+	uirkd2yok1FDBoX1cZfX5F7u5ToEUb4PLtgIOXe8mB0rsIhUCZsreHwsW4pllOaJko+yii
+	wAGrdTqXD3TluWOPiVr4pSLjXRs3kzE=
+Message-ID: <27873012-04b4-49e5-b8c7-48389d0d6b29@ixit.cz>
+Date: Tue, 1 Dec 2026 13:36:36 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -56,53 +60,94 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa23196bba103a1kunm09e20392530d52
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTh5OVh4fSE1OT0kdHxgeGlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=FinsJoqk/1JXUybA0VzhIk/HwRdiiGEUvqAP2VADxxIViHiAp4ZK6lelGUGkjB57F2NGcAjdAS1bQE6yHLJro89oShS1H1JEUV4kUk9gGotkRVE1E/fsAXqjViVEWUaNqaFvn+P/gB5DbCEG4/y9LueWMOr3h01XGWSpYbTCOjg=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=nDoBIRMVcCBrSB5Ttp62yPuHHhKk2K6YAxFp7Yb4dFo=;
-	h=date:mime-version:subject:message-id:from;
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/9] dt-bindings: display: panel: s6e3ha8: Adjust to
+ reflect the DDIC and panel used
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Dzmitry Sankouski <dsankouski@gmail.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Marco Mattiolo <marco.mattiolo@hotmail.it>,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Petr Vorel <petr.vorel@gmail.com>, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, phone-devel@vger.kernel.org
+References: <20261125-crosshatch-panel-v4-0-120adc58e737@ixit.cz>
+ <20261125-crosshatch-panel-v4-1-120adc58e737@ixit.cz>
+ <20261201-annoying-mega-gorilla-cddeec@quoll>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ xsFNBF5v1x4BEADS3EddwsNsvVAI1XF8uQKbdYPY/GhjaSLziwVnbwv5BGwqB1tfXoHnccoA
+ 9kTgKAbiXG/CiZFhD6l4WCIskQDKzyQN3JhCUIxh16Xyw0lECI7iqoW9LmMoN1dNKcUmCO9g
+ lZxQaOl+1bY/7ttd7DapLh9rmBXJ2lKiMEaIpUwb/Nw0d7Enp4Jy2TpkhPywIpUn8CoJCv3/
+ 61qbvI9y5utB/UhfMAUXsaAgwEJyGPAqHlC0YZjaTwOu+YQUE3AFzhCbksq95CwDz4U4gdls
+ dmv9tkATfu2OmzERZQ6vJTehK0Pu4l5KmCAzYg42I9Dy4E6b17x6NncKbcByQFOXMtG0qVUk
+ F1yeeOQUHwu+8t3ZDMBUhCkRL/juuoqLmyDWKMc0hKNNeZ9BNXgB8fXkRLWEUfgDXsFyEkKp
+ NxUy5bDRlivf6XfExnikk5kj9l2gGlNQwqROti/46bfbmlmc/a2GM4k8ZyalHNEAdwtXYSpP
+ 8JJmlbQ7hNTLkc3HQLRsIocN5th/ur7pPMz1Beyp0gbE9GcOceqmdZQB80vJ01XDyCAihf6l
+ AMnzwpXZsjqIqH9r7T7tM6tVEVbPSwPt4eZYXSoJijEBC/43TBbmxDX+5+3txRaSCRQrG9dY
+ k3mMGM3xJLCps2KnaqMcgUnvb1KdTgEFUZQaItw7HyRd6RppewARAQABzSBEYXZpZCBIZWlk
+ ZWxiZXJnIDxkYXZpZEBpeGl0LmN6PsLBlAQTAQgAPgIbAwULCQgHAgYVCgkICwIEFgIDAQIe
+ AQIXgBYhBNd6Cc/u3Cu9U6cEdGACP8TTSSByBQJl+KksBQkPDaAOAAoJEGACP8TTSSBy6IAQ
+ AMqFqVi9LLxCEcUWBn82ssQGiVSDniKpFE/tp7lMXflwhjD5xoftoWOmMYkiWE86t5x5Fsp7
+ afALx7SEDz599F1K1bLnaga+budu55JEAYGudD2WwpLJ0kPzRhqBwGFIx8k6F+goZJzxPDsf
+ loAtXQE62UvEKa4KRRcZmF0GGoRsgA7vE7OnV8LMeocdD3eb2CuXLzauHAfdvqF50IfPH/sE
+ jbzROiAZU+WgrwU946aOzrN8jVU+Cy8XAccGAZxsmPBfhTY5f2VN1IqvfaRdkKKlmWVJWGw+
+ ycFpAEJKFRdfcc5PSjUJcALn5C+hxzL2hBpIZJdfdfStn+DWHXNgBeRDiZj1x6vvyaC43RAb
+ VXvRzOQfG4EaMVMIOvBjBA/FtIpb1gtXA42ewhvPnd5RVCqD9YYUxsVpJ9d+XsAy7uib3BsV
+ W2idAEsPtoqhVhq8bCUs/G4sC2DdyGZK8MRFDJqciJSUbqA+5z1ZCuE8UOPDpZKiW6H/OuOM
+ zDcjh0lOzr4p+/1TSg1PbUh7fQ+nbMuiT044sC1lLtJK0+Zyn0GwhR82oNM4fldNsaHRW42w
+ QGD35+eNo5Pvb3We5XRMlBdhFnj7Siggp4J8/PJ6MJvRyC+RIJPGtbdMB2/RxWunFLn87e5w
+ UgwR9jPMHAstuTR1yR23c4SIYoQ2fzkrRzuazsFNBF5v1x4BEADnlrbta2WL87BlEOotZUh0
+ zXANMrNV15WxexsirLetfqbs0AGCaTRNj+uWlTUDJRXOVIwzmF76Us3I2796+Od2ocNpLheZ
+ 7EIkq8budtLVd1c06qJ+GMraz51zfgSIazVInNMPk9T6fz0lembji5yEcNPNNBA4sHiFmXfo
+ IhepHFOBApjS0CiOPqowYxSTPe/DLcJ/LDwWpTi37doKPhBwlHev1BwVCbrLEIFjY0MLM0aT
+ jiBBlyLJaTqvE48gblonu2SGaNmGtkC3VoQUQFcVYDXtlL9CVbNo7BAt5gwPcNqEqkUL60Jh
+ FtvVSKyQh6gn7HHsyMtgltjZ3NKjv8S3yQd7zxvCn79tCKwoeNevsvoMq/bzlKxc9QiKaRPO
+ aDj3FtW7R/3XoKJBY8Hckyug6uc2qYWRpnuXc0as6S0wfek6gauExUttBKrtSbPPHiuTeNHt
+ NsT4+dyvaJtQKPBTbPHkXpTO8e1+YAg7kPj3aKFToE/dakIh8iqUHLNxywDAamRVn8Ha67WO
+ AEAA3iklJ49QQk2ZyS1RJ2Ul28ePFDZ3QSr9LoJiOBZv9XkbhXS164iRB7rBZk6ZRVgCz3V6
+ hhhjkipYvpJ/fpjXNsVL8jvel1mYNf0a46T4QQDQx4KQj0zXJbC2fFikAtu1AULktF4iEXEI
+ rSjFoqhd4euZ+QARAQABwsF8BBgBCAAmAhsMFiEE13oJz+7cK71TpwR0YAI/xNNJIHIFAmX4
+ qVAFCQ8NoDIACgkQYAI/xNNJIHKN4A/+Ine2Ii7JiuGITjJkcV6pgKlfwYdEs4eFD1pTRb/K
+ 5dprUz3QSLP41u9OJQ23HnESMvn31UENk9ffebNoW7WxZ/8cTQY0JY/cgTTrlNXtyAlGbR3/
+ 3Q/VBJptf04Er7I6TaKAmqWzdVeKTw33LljpkHp02vrbOdylb4JQG/SginLV9purGAFptYRO
+ 8JNa2J4FAQtQTrfOUjulOWMxy7XRkqK3QqLcPW79/CFn7q1yxamPkpoXUJq9/fVjlhk7P+da
+ NYQpe4WQQnktBY29SkFnvfIAwqIVU8ix5Oz8rghuCcAdR7lEJ7hCX9bR0EE05FOXdZy5FWL9
+ GHvFa/Opkq3DPmFl/0nt4HJqq1Nwrr+WR6d0414oo1n2hPEllge/6iD3ZYwptTvOFKEw/v0A
+ yqOoYSiKX9F7Ko7QO+VnYeVDsDDevKic2T/4GDpcSVd9ipiKxCQvUAzKUH7RUpqDTa+rYurm
+ zRKcgRumz2Tc1ouHj6qINlzEe3a5ldctIn/dvR1l2Ko7GBTG+VGp9U5NOAEkGpxHG9yg6eeY
+ fFYnMme51H/HKiyUlFiE3yd5LSmv8Dhbf+vsI4x6BOOOq4Iyop/Exavj1owGxW0hpdUGcCl1
+ ovlwVPO/6l/XLAmSGwdnGqok5eGZQzSst0tj9RC9O0dXO1TZocOsf0tJ8dR2egX4kxM=
+In-Reply-To: <20261201-annoying-mega-gorilla-cddeec@quoll>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Failures after registering the power-domain provider leave it pointing
-to managed storage that probe cleanup frees. The mailbox allocation
-failure also skips removing the domain itself.
+On 01/12/2026 07:05, Krzysztof Kozlowski wrote:
+[...]
+>>   properties:
+>>     compatible:
+>> -    const: samsung,s6e3ha8
+>> +    oneOf:
+>> +      - const: samsung,s6e3ha8-amb577px01
+> 
+> Just make it an enum already, to avoid changing the same lines twice.
 
-Unregister the provider and remove the domain on these error paths.
+Thanks for the review(s), sent (hopefully) final revision incl. change to enum 
+early :)
 
-This issue was found by our static analysis tool under development.
+David
 
-Fixes: a6199bb514d8 ("irqchip: Add Qualcomm MPM controller driver")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
----
- drivers/irqchip/irq-qcom-mpm.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> 
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> 
+> Best regards,
+> Krzysztof
 
-diff --git a/drivers/irqchip/irq-qcom-mpm.c b/drivers/irqchip/irq-qcom-mpm.c
-index 86cc3589cdf1..94407bea184e 100644
---- a/drivers/irqchip/irq-qcom-mpm.c
-+++ b/drivers/irqchip/irq-qcom-mpm.c
-@@ -440,7 +440,7 @@ static int qcom_mpm_probe(struct platform_device *pdev, struct device_node *pare
- 	if (IS_ERR(priv->mbox_chan)) {
- 		ret = PTR_ERR(priv->mbox_chan);
- 		dev_err(dev, "failed to acquire IPC channel: %d\n", ret);
--		return ret;
-+		goto remove_provider;
- 	}
- 
- 	parent_domain = irq_find_host(parent);
-@@ -472,6 +472,8 @@ static int qcom_mpm_probe(struct platform_device *pdev, struct device_node *pare
- 	irq_domain_remove(priv->domain);
- free_mbox:
- 	mbox_free_channel(priv->mbox_chan);
-+remove_provider:
-+	of_genpd_del_provider(np);
- remove_genpd:
- 	pm_genpd_remove(genpd);
- 	return ret;
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
