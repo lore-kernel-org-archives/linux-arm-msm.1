@@ -1,94 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796124315;
-	b=GK0dpG+Lv/5SVnWzcdpSm0Cr3IytbCDKMWisag5OeYcw0vcD9ectkIlR5wm9s03Hn/fj
-	 8SSwTwhrHUjK4Cm51u3PMw/bUic0MLvrjiDG+O5he2WuiXjXX8XUSqByEGK7aMyo/VHdW
-	 KwKaoiB5kaheZsNKclxAoCQayYySnzYmYf7kSmHT/4qC8d4H5/W3jkd/VHmukvafScn8u
-	 6XkTL2qs/k3Yn+JojTc63KENPaDcEwsRc0Ge2nRCZezc+kh/b1xM3/yRn96GCWK1v/lW2
-	 Ef+PCq9A7D3fhO53v9OWlwrIZaSlw0NM+8K6g4o8z4AKNRrEQpmynk37Jxov8ZP+OQA==
+	t=1796124550;
+	b=FeQY2r0axEs77MfJV0hb0167uLixcIV8bybtyxFthNgIGrU+2VLiNcocCxrDgcvFtT55
+	 aUnIJKc4P7rt1noNQ1RhGlHCKbMXfPAW6Sg4FZ5jOKefZwE4AYAZKOiuotJCSSBaYbMh3
+	 aet3OKvCugS4C/9Pe9gOYXNHXDVmFFk3an5c22i1wK1fqXZakrs996u0MM5UHTxJd7TEr
+	 fT8OfoDRKxZH8nkqOUZdk6LsfyyS/eHHNp7ZnACIJDnqUBqHDoUI9berasZDkWnHTY2KT
+	 LXdvLW232IkEOT6Pjj0Ar8OhVkJ/tudMNI4m2G8NoJrBkpix9jZLEabcklGZuuh+SAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124315;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type;
-	bh=LyUqoS3yNEJ1c+VDKrgpviF4BCp7IN8pTE1D57G6Jhs=;
-	b=oDVvHept/3WkdudjD7l5OxrXoNK1xdKB7tefPV6F4jfMx4OS6KnnhDX//K99VIR8DT7g
-	 Y/dPuMZmi1pukRn4S3Z61nU1BW+7J8A90pj0QRxC0u16LfI4urlUKlx5LVgz7b7zjv331
-	 KKZPEH9XKw5P04r70MLkn/7K+TvZCb8bgGqBZYBxIfHeRohAUHCH62ozwTcL+4IEBD/p7
-	 jt+9ukE/kA8c6XQd6I/LvZYgk2APMirXwSAoOZ24kHNPFm/6F4aonxqLtR9W9pv/nsYfR
-	 gdpvZqJKAolGOVtYaGNOyiW3CqBqriokZvXTVKI7cSQ3Sz3N1IYC+JEgDWUzcTXkbvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124550;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-Proofpoint-Reinject:
+	 X-QCInternal:X-QCInternal:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=eHrdQkcXd4SnRaP65wuGQ7ptZn4mcji8EiSWvwZ2Z/M=;
+	b=bnCJE+YNphqg0Ymzox+/VF/rSsoNBu7Cdf1m5oCcGwtg7NcfpF3iuo16dfZOoJpACCfz
+	 f+nDJlY6wBR+JMm+qwz2XDjjQQoPCteE9zznb25dQK4eaeFQGnORwgHdggq6XttQpCTHR
+	 UUW4NSFJLcbPtvUrMsQBIEl7N2LEjLLc5mnJAepUG5PSLy3FAWVb4Oi+I950mG2n8HJGt
+	 xQV4Q2V/DoelZ0A6WTH4+03zGJBLeFMH/oL8iYICNQE1ymHnXv4OvMcrY3OisbEy34mY+
+	 rVIUF9kSUewt3JipL6e6GQaKZnr3aEO3UMLKG31qEQOaG5sJKmM+swhTFoPCTLHb65w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arduino.cc;
-	spf=pass smtp.mailfrom=arduino.cc;
-	dkim=pass header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=dywNtMgN;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OEX5GcoT;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14923606A680
-	for <linux-arm-msm@vger.kernel.org>; Tue,  1 Dec 2026 11:25:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14923606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arduino.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arduino.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF577606A31A;
+	Tue,  1 Dec 2026 11:29:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF577606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=dywNtMgN
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4aa5833c263so11217981f8f.2
-        for <linux-arm-msm@vger.kernel.org>; Tue, 01 Dec 2026 03:25:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=arduino.cc; s=google; t=1796124313; x=1796729113; darn=vger.kernel.org;
-        h=content-type:mime-version:references:in-reply-to:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LyUqoS3yNEJ1c+VDKrgpviF4BCp7IN8pTE1D57G6Jhs=;
-        b=dywNtMgNgSCZfxkm3+NXsYUQo8xZXwGSLY8+Dy3MAmV6A35xH5BvAalasp9QU05/XI
-         EyK1bs3k8QhLaLPklAEMH4+NZAkiuFNGAXsT9E5mKTJdzuYGEx1K3sxGw0bq1024cCnW
-         BRPEzjFrLguxEUOA83Hr4jmI3Yl+20vwN/RVE=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796124313; x=1796729113;
-        h=content-type:mime-version:references:in-reply-to:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LyUqoS3yNEJ1c+VDKrgpviF4BCp7IN8pTE1D57G6Jhs=;
-        b=fOwkqeVEugMGhqWFA29d3E/OsYt0NGH9oF9GH18P5MGSXIMgTodBMWG6ReZhuElHpr
-         khZXXDAOAOTMhoMZ0km6yDA172fQ1RF7PRdnPgMgUGuiKWzfAbKRXYi1EhUtDnSeLXZ7
-         WaZna7U7x/uPpmkcf4TDZCAU544RB6n1chjhJxI685BeaLUmIN7Q+7BBlKEE52ml/9x7
-         i7oIA0xLPBtMm5Uub2HiWST6GREfqjWb4sj33Ece2vtdtyItEgt1uR2dtl5klfl0WG0p
-         iqpa7XnQpdQstuPDuYRpoTX3MBPDDZSnR+PT8wNndtGK+MaBX8cBlBNJnaAofJzeJ5t7
-         qe1g==
-X-Forwarded-Encrypted: i=1; AL+hErF9JIp7Ah37YRg2b5YWOUyf/oZhgrVCzu5c4XkYFzLG07Vd+ZFyhhiNjVWyP92+Q059l06qyOA9YrW/Vycx@vger.kernel.org
-X-Gm-Message-State: APuU4Z9zs6Yi163m1J499ARMgYg83m+0DhwSPgagrm949Vpy0sAxOt21
-	pEO29YAMzwaru1ZrxWbhYFw0OjhdT2LIbca1oU9nt53u9cn4+UnGdd/TGtm6BvRm2i6XVxOPc2z
-	YvGurla5yi0VkT8+QMSx/L7dBLaoybo83DFG0u4d2RQqg+Wxc8BOCQ3qP1pYS
-X-Gm-Gg: AZFdTZeBsLHQkSsrF7NK9wOdCSkogfUhxAwHRNz74InQAt+yp3opRMetcJs7kwlOMf/
-	w+DT8NlEc0keZwzuZFwP8psqIR8GvqZNjZrfjMqRqJdH4b/f/luIhAPvGIti9E/ahHtUKIX76uu
-	oRG5+3xeJUomMglXULCjQqexq9Cyw+Vjs5PZ5eM9UQIxQVs9KRWyO/QzTj6NG6fyJln2MPnjFAI
-	1XT+mhYMluibehX3pbtJsEwYNZrJriIjwpF5d9cA0QyQha0IVD8eOJfUpSqs5PQ3d7PJ6dc9NQK
-	LiqoXrV3yaMVujoofVrdNx+IL6tUaQB7JyqMGW7HwcDtRgfJvqLBaxSfbW6+YrZhZ9qgLH+Rfww
-	RKqFDctwaFmxi/IZoxTqne1XtPUw+WMVSv7lH+RiSFpm7vDJ8y8lFzNignPleQORhtNpC48feUu
-	2rll6i4OIFGeLD7L2C/cbcsloca8Kmjqmh+m2atTUtBSOyyP1/gUcW51A89XCYU+IifLQXyuzRK
-	LuWxyAlLemgxXDp4mve9bE0gwRc0u2sakDaNo6V3qloiHvL3JVWiKL0YbQRSiOcvP3Zh+OL0gkf
-	7+HPt+10XzkQBSOK8+w7ZHj/+5TZlnzKjT5pKR3rV/mPsIyg4A/ULB62CJX9eg==
-X-Received: by 2002:a5d:65c8:0:b0:492:ac00:b3b7 with SMTP id ffacd0b85a97d-4abb2ecfbabmr57316221f8f.27.1796124313311;
-        Tue, 01 Dec 2026 03:25:13 -0800 (PST)
-Received: from riccardo-work (public.toolboxoffice.it. [213.215.163.27])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bb989eesm69963890f8f.50.2026.12.01.03.25.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 03:25:13 -0800 (PST)
-From: Riccardo Mereu <r.mereu.kernel@arduino.cc>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
-	Bard Liao <yung-chuan.liao@linux.intel.com>,
-	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-	linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH] soundwire: qcom: skip DPn_BLOCK_CTRL_1 for ports without a word length
-Date: Tue,  1 Dec 2026 12:25:10 +0100
-Message-ID: <20261201112510.150238-1-r.mereu.kernel@arduino.cc>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201104714.142340-1-r.mereu.kernel@arduino.cc>
-References: <20261201104714.142340-1-r.mereu.kernel@arduino.cc>
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OEX5GcoT
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1AQG9s827437;
+	Tue, 1 Dec 2026 11:28:34 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=eHrdQkcXd4SnRaP65wuGQ7pt
+	Zn4mcji8EiSWvwZ2Z/M=; b=OEX5GcoTD+MQv5Zdu6C2bxm76+RgXNBQXMVmgMpw
+	ruQp9sLtluKLhzyMx/EtrseBmNhfVIP/JPRjcQn1qY4b1TJ65O/c5EmRZRLbvQYm
+	zf3gQen9nhJTLFwveOHToVtV6/xh+hiKBO9ogktqZCtBcu+koR7WqA4BYhZPmIN/
+	k2d3h9PfyJ43NPufIDZZaLvpxpodSNT4u3UmSoMqfoiL0FHu44MztDMNdHGaV/e1
+	+A7/GVGLbsvLmIKXOLT7B9BaVQMDCF++FWcmbLDNfmD8Z/ed5fevAiLKYehdR4cO
+	LyIAUBemu/v8leJFv3BpepDDidopOnL5UdeG7bv9kVI+7w==
+Received: from apblrppmta01.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9pts1s37-4
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 11:28:34 +0000 (GMT)
+Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
+	by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1BGtRL065257;
+	Tue, 1 Dec 2026 11:16:55 GMT
+Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-bibekkum-hyd.qualcomm.com [10.147.243.199])
+	by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6B1BGsYZ065251
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 11:16:54 +0000 (GMT)
+Received: by hu-devc-hyd-u22-c.qualcomm.com (Postfix, from userid 4253010)
+	id F0B3B5FF; Tue,  1 Dec 2026 16:46:53 +0530 (+0530)
+Date: Tue, 1 Dec 2026 16:46:53 +0530
+From: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
+To: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Cc: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, linux-arm-kernel@lists.infradead.org,
+        iommu@lists.linux.dev, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH RESEND v4 19/20] arm64: dts: qcom: hawi: Add GEM_NOC
+ interconnect for adreno SMMU
+Message-ID: <20261201111653.s2pfjakcnmkwpslm@hu-bibekkum-hyd.qualcomm.com>
+References: <20261120-smmu_interconnect_addition-v4-0-be30526391d9@oss.qualcomm.com>
+ <20261120-smmu_interconnect_addition-v4-19-be30526391d9@oss.qualcomm.com>
+ <6yjftfrc3e5xsxqpzpab53x745utqey7ivz3hws3l34qmlxdho@jbcmzbhdq4aj>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -98,32 +90,58 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="US-ASCII"
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Disposition: inline
+In-Reply-To: <6yjftfrc3e5xsxqpzpab53x745utqey7ivz3hws3l34qmlxdho@jbcmzbhdq4aj>
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA0NSBTYWx0ZWRfXwOmkk0fyWPuE
+ QxGi//PyQ2lXzMu+IcMYNMyinHl2+WSGxczV0VBkfbtOGcFel9s30Hf0Ija0ZH+vkhegjkgm8bk
+ nEYnH1/k2br6KTVXJyNAZwV5NfsxFz1HJYWZz9oAcsABd99WSBQ/m44EG/PxXHsDwjg3GosmMik
+ Rqwb5TWI6eR+RWng+qDtXlM4HzgozOW8HMUtc9Bt1EDwkQyhMKc6rX80XWYBqRApBczSfvX8+NJ
+ aBOQW0GUJ6IdOoihUqRJscqZ+Pz4ZVnYhrxNpMeg+HbEH1qLPty9lp2za/0fFFkzOepqVI3kPbI
+ upZwR48+N8/lXskd7sxKhUI3FncbZAePVMbDgCtD9bOkzKwEX+72CkMkhXlPvSMwx2u2+ffghTY
+ j+bit5sodmSJ/DaGLWbGSPSs3/6M9nUL5VI0FvB0VQTmXeWP4tqS7WfreXqlZJKH3SXA/k2bM24
+ kaXY/YQYLuTbxfTU9fg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA0NSBTYWx0ZWRfX0/a3C/ntkuy9
+ wFUACX9DUsEtI69RW9VutGp96Sadk4UCZbObZc/sn+kan/xnTHFBQS2+v/w8+JuozHWGYB3IPsm
+ cvQeJX5L9rj+u3MsWSwS0WuhVYsZLEc=
+X-Authority-Analysis: v=2.4 cv=Cqoq4X4D c=1 sm=1 tr=0 ts=6b0eaf62 cx=c_pps
+ a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=EUspDBNiAAAA:8
+ a=y26n0vliR8c25vmWeE8A:9 a=CjuIK1q_8ugA:10 a=zZCYzV9kfG8A:10
+X-Proofpoint-ORIG-GUID: kTDwbzM4fJ6FKWDxeHsxeDZG6RTAsIlR
+X-Proofpoint-GUID: kTDwbzM4fJ6FKWDxeHsxeDZG6RTAsIlR
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_02,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 adultscore=0 priorityscore=1501 suspectscore=0 malwarescore=0
+ spamscore=0 lowpriorityscore=0 impostorscore=0 bulkscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010045
 
-On Tue, Dec 01, 2026 at 11:47:14AM +0100, Riccardo Mereu wrote:
-> qcom_swrm_compute_params() fills a port's port_params only when the DT
-> gives that port a word length (qcom,ports-word-length != 0xff).
+On Nov 23, Abel Vesa wrote:
+>On 26-11-20 19:11:50, Bibek Kumar Patro wrote:
+>> On Hawi the Adreno SMMU GPU TCU is a separate hardware block with a
+>> dedicated alm_gpu_tcu master port on GEM_NOC. Without an explicit
+>> interconnect bandwidth vote, the GEM_NOC path to DDR can be left
+>> unvoted during sleep/wakeup transitions, causing intermittent SMMU
+>> register access failures.
+>>
+>> Add the required interconnect to ensure reliable register access.
+>>
+>> Signed-off-by: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
+>
+>BTW, can you please check Eliza SoC as well?
+>
 
-Please drop this one. Srinivas already posted a more complete fix for
-the same problem:
+Ah yes, I see Eliza also would be needing this interconnect field,
+since it's MMU-500 variant. Should I make it a part of same series?
 
-https://lore.kernel.org/all/20261125103825.936939-2-srinivas.kandagatla@oss.qualcomm.com/
+Thanks & regards,
+Bibek
 
-Sorry for the noise, I had missed it.
-
-Thanks,
-Riccardo
-
--- 
-
-
-
-
-
-Privacy and Confidentiality Notice: This email and all attachments are 
-confidential and for the designated recipient(s) only. They may also be 
-privileged. If you are not the intended recipient or among the intended 
-recipients, you may not use, read, retransmit, disseminate, store/copy the 
-information in any medium or take any action in reliance upon it. Please 
-notify the sender that you have received it in error and immediately delete 
-the entire communication, including any attachments.
+>Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
