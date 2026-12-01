@@ -1,45 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796145006;
-	b=N9St+no4xeQ/pjCH6joLlV4JvIcvegypH31aW77tsdh1tNgqaBQwrUjd6L5BNOJoTUci
-	 Q0hKR6+2UeqQnlEs65C6xoqhtXjIg0BaGdZnlPqGnADpkMfYY0RBiRKIj521XR0Y5O3uL
-	 +S919iRHeRxersBjVWg0kbsP9N5RqllirfuIacFTgiyTjPzqO/kTTsSuH/E3OJ56k53/v
-	 9idFZjI7KTDInyvjTCZCT5JPrW0ZHzSAZlEaO1H1nveu+1n1yJb66S7gjNwd8oXqlf9z+
-	 yn5aI/0DJCAoX5mYi8cZOi3VC5WctaANEixkWtKxguecEhsJ3IoZG72Qf4CsFS5PduQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145006;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=NFTACIpWfFG7yhHVgVJeoMy5dVp1Da3VGKgZ9W0aQN8=;
-	b=iXtslpZlVGYfj9ht8n/4dmLKmotu1BNRq5bjuyYhcOTQ8MdzaS0ACf+r+zh++p6r9YLK
-	 rVMKR0xm2gm6v1w4oJjNwPX/FE/dO4gAPtaSB8hw22WiokdoGJ/LsMoQUtR3QqywELwW8
-	 iTjYJZfpFhNXnpbdJTo6DHbQ+My6hZkVLAA3LmHWvb3ZKGQpnbt0ffoT5etthYljb1p+/
-	 xnEdeH70Z6mWkMV8iG2Dw+XFD7DconcAwMKM0AGZYXlS0rnHl+pzxhdngEH0MIM/Vs0r7
-	 KNIFjmcAoN3N15zqi932mLprBiWH6OS0WPR4divvT+mbIyXduNd8T/LPhhvJX2VdJGg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hGPyuFZv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796145107;
+	b=oJp/Nv3M8jXzfVdQoTjbD9Ad/hXZjAEOGHXCe/S2fvYkc81ZvknEVM5bZ+4PTuXQTa/6
+	 OcAM8YTXenPFnMzcMe6usBjA9uHWJndGB+e8UjaOkO38UQCjGxlZ7RSgdV35cY5zahJsm
+	 q/+LHX65Rm0Ptq9kJPn7rayEnTraowtxa05NwlY7Tx5zwhAxtOBvvagCCXZ0tf19AP5g0
+	 aA7ZdCLC6NvsHg/m7Ce4nijuXRvQO2k5LfCBnd/pvxisSRN0J/qCE4U4c1/hgzeOalbxU
+	 pqh4Huv9zfe8qUWdkFFvCmAfq3ATV/8FkIrEepBq/QivZuIvDOrQG4UtpXTGnT74Ugg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145107;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=CihyyLgNqZtt2BK9T7Ni86A451KKb7PMTcSf1K2dVwM=;
+	b=w/B5Juxy695N9Tblsgfhqp3R7aee7vHkPoEADv0JxBs0G6q6k2jgdYX/qZ3Wy3AKfKtp
+	 vcXKatBSSnkWBbH/9Xt6u/InYFZoU1EVxII0GK73DvCkvaHwgvbqrUdfb8JUK396TrO4m
+	 oYTaEgvHKccExGNPUoGKSCCkjkHInkgiXIthiCPey59RHXVCbCRZN8SLhi1ala7+1GNcV
+	 cJ91k2rbMU/ohRfm/hbcerYmADq+wQHMKYIbJLcO9vzqtVG0FWGqqEtXet7J+KwVSF6v/
+	 8prUt0s4ILoShJwoRnLui0xYbzRNCENEBM9UJah9EltG9sT71XQDMrwNVPQRKeXOsWw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="QC4/nw86";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4ED0606A322;
-	Tue,  1 Dec 2026 17:10:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3365606A31A;
+	Tue,  1 Dec 2026 17:11:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3365606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hGPyuFZv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74A371F000C1;
-	Tue,  1 Dec 2026 17:10:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796145006;
-	bh=NFTACIpWfFG7yhHVgVJeoMy5dVp1Da3VGKgZ9W0aQN8=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=hGPyuFZv1BltdExJZaBX6jr21gAi8nhRPM1yBN243mileHrF+8/U/Ri8mBJbcNSb9
-	 jIsM0/rTus+bh7KBJLQfx7AmiUm1qYAWaPy1qhqpRSs1oSKaaWK8s8R6aGCLcCEvwE
-	 GNKzpsM52283gY5w7mTbHi0c05ozLAji0PXg7R9zZZkwPlMuo/simkdFLSj4NJHGq7
-	 fUVaBWg1wtz02diFUW2Ihrcpy0JqFX7yOaywYFBmxeRwYa268w3Sr3Cq9mgkG8hkW+
-	 6o56uAF5VXfxkS1aPlVk1f3kZ5VStO5PXCfp5S5CxY42o3yGr5Dv+EshTX0eMVyCA1
-	 0vtp7Cz8NXAgA==
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QC4/nw86
+Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
+	(Authenticated sender: pza@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 4CD7A201911;
+	Tue, 01 Dec 2026 18:11:39 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796145099;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=CihyyLgNqZtt2BK9T7Ni86A451KKb7PMTcSf1K2dVwM=;
+	b=QC4/nw86RkJgawukL0aHV2Oh5fYACIh+zWo+Vk/if9MJy0F3r0TcXrDAHCMayABvKsv25E
+	Qf/bYzlz+N89bSiXTgBpuffHAvOWS/I67c8jsHFBXwawKPZMdV9TI088pvs/eoFcgp5Uk6
+	hlc29iYApHEAm8I48dRJvR54iOWa9D6dJcvVxpB1/p3CBrKwoiHCdT1ZSKJeMH7CFpok7/
+	7AO9R7ute8heWnXD/UP2vpQB2unxBS8MggemrcR5qgkCaeRitNniXD4yULVNkp/O3M4qap
+	5b8Q5ndlUnwlWh6wJPBp6lSsAXsjUWKA0xUgldzTwDQamayFZ8wCzJhwogqEGw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796145099;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=CihyyLgNqZtt2BK9T7Ni86A451KKb7PMTcSf1K2dVwM=;
+	b=OOSru2ioXZlAMu4en6jjqzN/OR39aJV3WU9IIRuuTPb7OChksm1Vlx9Vvv74YDhoLhCPhN
+	3Lqi2bPpX/9LwBfjRP3iOS3dF+eVK8LRzhgAowz/5Mvp/tITpwITkJgRO1bQNLGRDV3ojp
+	WmojzsGOAqZrzal53Si/hLSWdsYeu+CLPEFoXxxbhaq4w4LNlGx8gn1CaB6CyNnIcu+ODj
+	InK8VmnGMhqmgyzHCjtkJdoqgevQ3/RnAI33V3Pka+KIIiU1YSOe/tZeiMjcFFvsQWeiQy
+	jzhafMAy3QTs0oCQf8OZr5bF6SDAtCKd4H58W20Q3NWL1KIymBNUx1KKjJl0FA==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796145099; a=rsa-sha256;
+	cv=none;
+	b=VN+yo7SKOCwKRzdSu6p8zU/Kqs5s4wBqhBK9WOkwxdsr3qPDnp039u5gdkaQzXfPwhtxDk
+	pxIKIJXKv/M1I5ZUGjz7rbu02UMSSzlY+SvpxSJ5b8JrvaqlHH4kZ5xVHtzX4nga6qXdLp
+	NHkX87GXB33xswgGUUplgGj7Mx2ug0qqza5tP95bxmIcXqq4NUYnyHB3ExRfOkuQegVxir
+	fpst68ZujI9Cw1Ispy2UAzeSRlYrJRWG4nGdMhA4YUkoZ91kCwXrNAME60kSVU69ZGLpvZ
+	AH/T3iSmFRazx4ngirZMgsg0Az53cvZfTED4cFnf566jHkjF7cDfqI0p4kAdqA==
+Message-ID: <177dec54772e01a5ee48feaf27fc600f7fd4708d.camel@pengutronix.de>
+Subject: Re: [PATCH v4 3/4] reset: toshiba: introduce a TC9564 reset driver
+From: Philipp Zabel <p.zabel@pengutronix.de>
+To: Alex Elder <elder@riscstar.com>, sboyd@kernel.org,
+ bmasney+clk@redhat.com, 	jbrunet+clk@baylibre.com, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, 	andersson@kernel.org,
+ konradybcio@kernel.org, abelvesa@kernel.org, arnd@arndb.de, 
+	gregkh@linuxfoundation.org
+Cc: daniel@riscstar.com, mohd.anwar@oss.qualcomm.com, 
+	lorenzo.bianconi@oss.qualcomm.com, fabrice.gasnier@foss.st.com, 
+	alexandre.torgue@foss.st.com, marex@nabladev.com, 
+	changhuang.liang@starfivetech.com, linux-clk@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 18:11:39 +0100
+In-Reply-To: <20261201160810.2422466-4-elder@riscstar.com>
+References: <20261201160810.2422466-1-elder@riscstar.com>
+	 <20261201160810.2422466-4-elder@riscstar.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -49,81 +101,74 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH RFC v2] bus: mhi: host: pci_generic: Add MBIM-mode
- config for generic SDX65
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Haipeng Lin <jimmie.lin@gmail.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>, 
- Jeff Hugo <jeff.hugo@oss.qualcomm.com>, mhi@lists.linux.dev, 
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- daleyo@gmail.com, Johan Hovold <johan@kernel.org>
-In-Reply-To: <20261110-mhi-sdx65-mbim-rfc-v2-1-f1d71a5ac9ab@gmail.com>
-References: <20261110-mhi-sdx65-mbim-rfc-v2-1-f1d71a5ac9ab@gmail.com>
-Date: Tue, 01 Dec 2026 22:39:59 +0530
-Message-Id: <179614499964.121678.13541281586934066290.b4-reply@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2200;
- i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=0Ob1qSbUBEPTnSWoMivCjZY6Ey3S3NKKQAhKTNNDN0g=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrDv9qRE0Dklq5j8LlJGvUy+9Qe/y5uMdJbke5m
- vm5O5+mmCKJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaw7/agAKCRBVnxHm/pHO
- 9auTB/0QuiavrKPoQN+RpX/aGAuC7KCX+mgC9ZBk+3sFt5c9XRQ22TrY2Z/+rp+VRuGzpB3IXxX
- zh80pvmo+obTG2s2JHWRDE4wUN3WDClsgNEdNUFPvXeww7/8MhxcAKaG7gbn2eO0G2UNvENseb4
- BAz4TbtuFaaG39AaLzMG8UKis/86WofXfdEgDXIWyA41uLHZ6aqj7HWArVehmjiIlIMoal5zlkv
- xokZQgwG31nOdFX9vj//csch7RZ1izf1gAdM2+ypSOGJSGEa9aVWLADEupzF/+45al1teBgRQxY
- tnNLcR3M6oj/Lmbg+FNcsUGczj753n831kNcQGtYTWcLt1D1
-X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
 
-On 2026-11-10 20:06 -0500, Haipeng Lin wrote:
-> The Surface Pro 11 5G carries an SDX65 that enumerates with Qualcomm's
-> generic IDs (17cb:0308, subsystem 17cb:0308) but runs the MBIM-mode
-> firmware it ships with for Windows.
-> 
-> Control is MBIM only (the QMI channel never answers), and data on
-> channels 100/101 is framed as MBIM NTBs: the modem reports a WDA data
-> format of raw IP with MBIM aggregation, up to 32 KiB downlink.
-> 
-> The generic qcom-sdx65m entry names channels 100/101 "IP_HW0", which
-> binds mhi_net. mhi_net expects raw IP, so no data session can work.
-> The MBIM-mode modules in this driver name them "IP_HW0_MBIM" instead
-> which binds mhi_wwan_mbim.
-> 
-> Boards with a Qualcomm-ID modem in MBIM mode have so far been told
-> apart by subsystem ID, like the SC8280XP CRD's SDX55 (17cb:010c).
-> This modem carries the generic subsystem ID, so select an MBIM
-> configuration by machine compatible instead.
-> 
-> Like the SC8280XP CRD entry, reuse the Foxconn SDX55 channel config
-> which works with this firmware. The MRU is 32 KiB to match the
-> modem's downlink aggregation size.
-> 
-> Tested on a Surface Pro 11 5G (Surface_Pro_with_5G_11th_Edition_2077,
-> modem firmware 251216-DE-dc49bb9-00197) on a v7.2.11-based kernel:
-> ModemManager registers the modem on wwan0mbim0, uses wwan0 for data and
-> wwan0at0 for AT commands, and connects over LTE and 5G NR.
-> 
-> Assisted-by: LLM
-> Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
+On Di, 2026-12-01 at 10:08 -0600, Alex Elder wrote:
+> Define a new auxiliary device driver that manages resets implemented
+> by the Toshiba TC9564 SoC.  The TC9564 clock driver creates the reset
+> device, which will bind to this driver.
+>=20
+> The reset controller uses two registers to control a set of 13 resets
+> that can be asserted or deasserted.  Only a subset of the resets can
+> currently be managed.  The I2C and PCIE resets treated as CRITICAL,
+> meaning their state should never change (and any attempt to do so
+> results in a warning).
+>=20
+> The MMIO region containing the two control registers is mapped by
+> the clock controller driver, and passed via the auxiliary device's
+> platform data.
+>=20
+> The reset driver should normally be present whenever the TC9564 clock
+> driver is enabled, so have the COMMON_CLK_TC9564 config option *imply*
+> the reset driver's config option, RESET_TC9564.
+>=20
+> Co-developed-by: Daniel Thompson <daniel@riscstar.com>
+> Signed-off-by: Daniel Thompson <daniel@riscstar.com>
+> Signed-off-by: Alex Elder <elder@riscstar.com>
 > ---
-> Hi Mani and Jeff,
-> 
-> A follow-up to the RFC I sent last month (linked below). 
-> 
-> I tested the Foxconn SDX55 channel configuration on this modem and it
-> works, so v2 reuses it like the SC8280XP CRD entry does, and only the
-> selection is new. Hope this makes the patch clearer.
-> 
-> I would appreciate comments on whether matching the machine compatible
-> in probe is the acceptable approach, or if you would prefer a property
-> on the PCIe endpoint's DT node (although that would be a bigger patch)
-> 
+> v4: - This is a new patch containing a new auxiliary driver for the
+>       reset device.  This code was previously included in the clock
+>       driver.
+>     - Checking for attempts to update "critical" resets is no longer
+>       done at assert/deassert time.  Instead, the reset controller
+>       defines a new fwnode_xlate callback to check it at "get" time.
+>     - The spinlock used to wrap read/modify/write updates to the
+>       reset control registers is now handled by guard().
+>=20
+>  MAINTAINERS                  |   1 +
+>  drivers/clk/Kconfig          |   1 +
+>  drivers/reset/Kconfig        |   7 ++
+>  drivers/reset/Makefile       |   1 +
+>  drivers/reset/reset-tc9564.c | 190 +++++++++++++++++++++++++++++++++++
+>  5 files changed, 200 insertions(+)
+>  create mode 100644 drivers/reset/reset-tc9564.c
+>=20
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index aa52ede9a1aa3..8fe319f72eace 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -28744,6 +28744,7 @@ M:	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcom=
+m.com>
+>  M:	Alex Elder <elder@kernel.org>
+>  M:	Daniel Thompson <danielt@kernel.org>
+>  S:	Maintained
+> +F:	drivers/reset/reset-tc9564.c
+>  F:	include/dt-bindings/reset/toshiba,tc9564.h
+> =20
+>  TOSHIBA WMI HOTKEYS DRIVER
+> diff --git a/drivers/clk/Kconfig b/drivers/clk/Kconfig
+> index a3d89c55f17a5..c78c5a817adec 100644
+> --- a/drivers/clk/Kconfig
+> +++ b/drivers/clk/Kconfig
+> @@ -187,6 +187,7 @@ config COMMON_CLK_CDCE706
+> =20
+>  config COMMON_CLK_TC9564
+>  	tristate "Toshiba TC9564 clock support"
+> +	imply RESET_TC9564
 
-Sorry for the delay. Got held up with business travel. I've just replied to your
-RFC: https://lore.kernel.org/mhi/179614425365.121678.10359650275079684909.b4-reply@b4/
+I'd make RESET_TC9564 default COMMON_CLK_TC9564 instead.
 
-- Mani
+Otherwise,
+Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
 
-
+regards
+Philipp
