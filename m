@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796152213;
-	b=jj/O/aJPManadNd/++ILHEJNRGhxr1r8HEEF5vN6C/XcRHbHNmrmbhXyEooZRRu+I4Ap
-	 AuMLxaiEfsNTqk14SWa6+mjHveVyfYbOiZtn8+WVClXcWiWFz35EmXrEqAg4n9de8Hgk0
-	 DcjItD92u9S9Rnfmb5RR+9aZxQ6MVIdcWd7kNufwtxWLCvXj50AP9yYDSZBZr5EJ/WU/y
-	 s8IuoxMYfa4VgQxhMdZR1QUgWfu3tBSGia1pxNko2GQ0Ox4Q/xOJEU4gHtEOSdJwn521i
-	 SAGmuP1ZcZKwIWJpmLpFh/9rA96Ha347ua6mW6WxTXUW/ivvnX89W55Fg20QHE05Afw==
+	t=1796152223;
+	b=GhS5209BQQwXPsxBM7AX9/Mfbodh7wV2AXQIxKQAgLUnTqf9oSyOnvQKy/uuMHiXvg2H
+	 Ovq5WXAkSniKKY9aU1JxoDbvW7B01JE5vNmMgwL4yPe01o+Ls7qL04Sno5CsTcIXEp4Dw
+	 wR60JwFGj7Zx5w4SML6mJ23vw6gCFHJpAU5llk75C7cjOuKrlmGDZrUdVGUKCIv8T7iaS
+	 BgrfpfZBRyJ8t4iE9L3UqeBKy7c1pOhT5CuW4WbrbJBFZAD+wk9l5UOAqfkFy3KK0FY4j
+	 Oog0EWEIWuhfPi/NtaSVGxlV2LBVAp14QDYVjmV7SR47eu0cfDmQD30bG9owmRvScbA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796152213;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796152223;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Y3wQbb6qI06etnkswfzJmIZspESchdLaeB2F51ppCdA=;
-	b=c+70JgeBtQh9nbRT3EuGlZVcajlWU3XNT7lbXbRKq1Kea/ZTcnxijtM6M++m26O9d3F4
-	 QZ36+7RgyjThYbKeogJzvf+2umDOHBdVnIhdrOU1/3IiC/TWCUD0LEqsLWDFzfTkYeLEH
-	 gZRD1jHDRwrd8iCucL4xUZTi0ciaHRbU+ZQnnlc7k03tlhdLT24QxRnczn6LDW9zeG87e
-	 V2FAmRru3Fw913452dkcX07IhJPYsp5/prRcTuoHp1d25EALrFNCxTg7PEBeHnILBIE87
-	 8Bp/UhltJ789RxJ0qFSKYpxpg03InRH+deeG8A+0kOjmG53Cfqm2WqVG4lv547CALtg==
+	bh=gsOdkxpfjLELFLCq2DcKXJejNi2R0JQ0LTSJ78XhLp4=;
+	b=xaIYkMHRPC1P9tQsYPjL9EC2Cxz0pQN7vR1BDMvCz1211FH+MsCQWjoVjT5WgH3RAGZ+
+	 UH/wGXEtRJe3EPkG1cwtzzzSrEtVpCcFwh0MisjpPWGogN0BzOROHz1kQ+wa3IASTrYa0
+	 0n8UVadDWoxskNC3+lwvCpeNSPHMj6NYdZ/viw8y68bYvx1pUoG8wiK5wBc9Y8ZaaXcIw
+	 zIyQprqwxWCGnevN+OSGCgF9ttjwP6v+HVeSNxYu6kETWbADFl4FyKAMwMAD0XFGeE8B4
+	 2TV7/d8ZCFcVL+A54iVcKfpBdRMtxQjXiSAPOnU4vRx4qfnN/nIrponAjMPXIqEsG2A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cECJ00y0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kpUgmrda;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B464606A32A;
-	Tue,  1 Dec 2026 19:10:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 991BB606A320;
+	Tue,  1 Dec 2026 19:10:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cECJ00y0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kpUgmrda
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796152213;
-	b=kkXh5TioVjI+7noXkLHCn5/goxpjXG10m5ys32OupTNDHC3kEAjUwI0EQ2H+6j1V+WIF
-	 /pffm2aG1EcL9klkdpQFV+fPpDlK2d+4MUoJJ4Cvt+W8NnLEi32np3O0c3e+VY3fAUsr0
-	 ohvmL9JJmpDTdpgfJc/wLY1dRN/VCmcnRiQJq3wOI6XitMCAiGpwfQ9LDSv/9k3yLvSnA
-	 1obiEZkz9zbxL0pb8XjVlMwqIoW2SRhZFPIVkpqyhozuhS7ARducasK2/G72NUkclLBzJ
-	 MbPu7zyh/kyTlERFJehmUVnpaoFT+h/gZly8zeXvDFqhMMhwM97J+A7eBLhPA6hfZDw==
+	t=1796152223;
+	b=fqY+0haYeBFDHAknm8a4V3+GamDyOEAqBzJrq6eR7TOYkY6MixoNwziFDu0q2m28ys1T
+	 wphnQqWLTxmoHz8KIfmZvI8ai4Syj97zu/nTMQHhi2pyzslgOtpuNkJDDg9kdYoSqCpI1
+	 jIxP10zLV9yN0naDq7Tt7YTOHnm8Db365MCH87CB8PX8b2ZR7UQyXlFN59IFPPgJSxKxb
+	 GVeVeikiAw6WA35SApkUYT6rgrHpd3ka8KQapMwd3kMW4yEUg17aTD845pF34jAM2rkS+
+	 Llx9YCaBxs9Ujkb7kq2Wnv6blbBTIRC4l7ZNu8PbxHq30rxrLZSWhE+iQAgFFJHSJ/Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796152213;
+	c=relaxed/relaxed; t=1796152223;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Y3wQbb6qI06etnkswfzJmIZspESchdLaeB2F51ppCdA=;
-	b=YzD/5zMlZxHHra1eCrqBAgDnsyq6OGGTI2vVBkAi3I+XJSXijUFYrSXWDF4rmJZ5lL4R
-	 Ily0cewlKRzwL3+oHZmBaX+kOjT0SW8CpQ2BlhuJ2we0q70SmcxrHN8QZ8VzVoZPEMIbl
-	 sRX6bwctrhf+hK6RhRDBDH6/KmCVNmiPhWjDm2FrIFzmDPdUvV7rsGO4F0IHrfPRMosiG
-	 mgKWzgwt+AX38Qmq4BJtzWrw8DurAwEFr7FS4WVCcP/S4AzKdMGZibjeE6cd3yQNByiF1
-	 BGWlxdWNPQ24R8z0ARcbMepvcRgh+/BSw+s4YhOIPOWOADqXCbGeFbgBbeu/d3J5xVw==
+	bh=gsOdkxpfjLELFLCq2DcKXJejNi2R0JQ0LTSJ78XhLp4=;
+	b=mh8OxMoehWJ+ZK3gJiSx90tyRBVowAh0cVWOs6tDeKcxd6vP3VzeTpXAmamUb0AIISXT
+	 pGvhnPJ0XOo9nWjwyzp4cd5wYpNJNX3JcNb1nnVF3iSuA7grXo9so0cm7h5puckqq7ic1
+	 uSdHvdlNzRn7JRzy1I3+JqRvxrY94pfPX4K2PJ9kxJVMdg6SXcCeASP775yrgCMSM9O7V
+	 b1bSUaWEt5mgL4fz8dSsYpJ4XwkhAFijBNJNJ9JOjLNGfG4mx8yoSCN5s16HvbDMnTGyc
+	 rlmL8UsHBp7HljniPa9kb0l/AwSCpv+5Q2K7tTj2Cb7wpuco3QG7aBcfss6DilSnwEg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8E6B71F00899;
+	by smtp.kernel.org (Postfix) with ESMTPS id D61651F0089F;
 	Tue,  1 Dec 2026 19:10:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796152213;
-	bh=Y3wQbb6qI06etnkswfzJmIZspESchdLaeB2F51ppCdA=;
+	s=k20260515; t=1796152223;
+	bh=gsOdkxpfjLELFLCq2DcKXJejNi2R0JQ0LTSJ78XhLp4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=cECJ00y0kTPUlsJUe6QV4b55iYgdfSjA83pCOIGB0Bgkz3FC01JLDV6C1sWkF6Y4w
-	 UWsE3sZdjpTMyM3iVXxidQafrE0AiB1iwBS6X8113BkmGxMu4dFERW1Pjbjw0ygdhc
-	 VWjg5+KC8ThR6nuNGkXJZ/Nl7XIllcNO/a5ZOsYOvNNowkt+A7rGE2BDFqT6b7ey4q
-	 aFWwKbxOhb2X1U88GPt/K0dOG2lCE19+BhZ0UCj32Uvoaqi+lqnwuWsIUHdGe/WTsD
-	 XKKxE1EhiUzTr8/m1PLk9t5ZT4l44fL7sjiC1N3hQ3xiFdRbI9WiM5r7o6iDHZ1cv6
-	 rHjQen55MeanA==
+	b=kpUgmrdarevS2P98Bf3o9Lb8tDXYEpvEaT6Kqn+w45+q/lVY4mXdTJ6dooAwrfq5z
+	 pDfsJXBqYm10E/AVCFDxigFsMLM1onnYzjT9tDj4qq3ZzO9QSdcnENI47Kucu/II84
+	 DdndgdPLlzbx67qo4siBoIurP1q51MbjFBLC7nFmA/yRHMM7t4rDgwKcsVtAbv1T2o
+	 oecAia21KGeyoCXIpKfkKpTTvMo2Jm6mT6JnPy2e1vyU3YwxLFA86JS58BnzxeGK3j
+	 BE4mJ7X8711Tp782OS4HhWKGDOVkosC8RU53BQIYQsiHTjJ6xnTegFq6guSHUkQtvE
+	 cTbao5OYXJArg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1AEA14EF60;
+	by lkml.kernel.org (Postfix) with ESMTP id 60F774EF68;
 	Tue,  1 Dec 2026 19:10:12 +0000 (UTC)
 From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Tue, 01 Dec 2026 23:07:01 +0400
-Subject: [PATCH 2/6] ASoC: cs35l34: Disable runtime PM on component
- registration failure
+Date: Tue, 01 Dec 2026 23:07:03 +0400
+Subject: [PATCH 4/6] ASoC: es9356: disable runtime PM in remove
+ unconditionally
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-s2p-asoc-rpm-v1-2-477189293ad4@mbzuai.ac.ae>
+Message-Id: <20261201-s2p-asoc-rpm-v1-4-477189293ad4@mbzuai.ac.ae>
 References: <20261201-s2p-asoc-rpm-v1-0-477189293ad4@mbzuai.ac.ae>
 In-Reply-To: <20261201-s2p-asoc-rpm-v1-0-477189293ad4@mbzuai.ac.ae>
 To: David Rhodes <david.rhodes@cirrus.com>, 
@@ -99,11 +99,11 @@ Cc: linux-sound@vger.kernel.org, patches@opensource.cirrus.com,
  linux-arm-msm@vger.kernel.org, 
  Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152210; l=970;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152210; l=1312;
  i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=kBlioHFaoNCPHgKYIYhDx3m1fhghdvvzE9GtSWqU8Iw=;
- b=UYGua3t/Y3J9cYPE97XOSQb/Vsk0triNc+q24fhireTM5lzlAoms9/30m61Z5V3sDygYrK8p0
- C8WeGQkAw/cDpXICf9lCrkBzTq/PapmWz6xJ1r43x54W5B8QfaAFr+5
+ bh=1bjqHTeO2WmnLTLT0EiuRT9QpnH8G5khLpleTH238hY=;
+ b=yBTM1E+ZZWggi74nR2eJzeF2Hq8IMGNrQRHD/rlKWvlWWcq7EPVP7wIfRMJlHe64eUzRClWbM
+ j6I2rTLlNXUDCtLk2aWlYcuvdhfNLpdDI5lfuQUSaMGcDkMHt88Xzv/
 X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
  pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
 X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
@@ -114,31 +114,39 @@ Content-Transfer-Encoding: 7bit
 
 From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-cs35l34_i2c_probe() enables runtime PM before it registers the
-component, but the error path of the registration does not disable it
-again. remove() is not called after a failed probe, so the next probe
-warns about an unbalanced pm_runtime_enable().
+es9356_sdca_init() enables runtime PM at probe time, before the codec
+is enumerated. es9356_sdw_remove() calls pm_runtime_disable() only if
+first_hw_init is set, and that flag is set in es9356_sdca_io_init()
+once the codec has attached for the first time.
 
-Disable runtime PM on that error path.
+If the driver is unbound before the codec ever attached, runtime PM
+stays enabled on the SoundWire device. The next probe calls
+pm_runtime_enable() again and the PM core prints "Unbalanced
+pm_runtime_enable!".
 
-Fixes: c1124c09e103 ("ASoC: cs35l34: Initial commit of the cs35l34 CODEC driver.")
+Disable runtime PM in remove unconditionally, as max98373-sdw and
+rt711-sdca do.
+
+Fixes: 5d9cb740cd38 ("ASoC: es9356-sdca: Add ES9356 SDCA driver")
 Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
- sound/soc/codecs/cs35l34.c | 1 +
- 1 file changed, 1 insertion(+)
+ sound/soc/codecs/es9356.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/sound/soc/codecs/cs35l34.c b/sound/soc/codecs/cs35l34.c
-index 26ac3c2d6e9c..3ba52b23f772 100644
---- a/sound/soc/codecs/cs35l34.c
-+++ b/sound/soc/codecs/cs35l34.c
-@@ -1093,6 +1093,7 @@ static int cs35l34_i2c_probe(struct i2c_client *i2c_client)
- 	if (ret < 0) {
- 		dev_err(&i2c_client->dev,
- 			"%s: Register component failed\n", __func__);
-+		pm_runtime_disable(&i2c_client->dev);
- 		goto err_reset;
+diff --git a/sound/soc/codecs/es9356.c b/sound/soc/codecs/es9356.c
+index cc69336dff79..267db423b691 100644
+--- a/sound/soc/codecs/es9356.c
++++ b/sound/soc/codecs/es9356.c
+@@ -1150,8 +1150,7 @@ static void es9356_sdw_remove(struct sdw_slave *slave)
+ 		cancel_delayed_work_sync(&es9356->button_detect_work);
  	}
  
+-	if (es9356->first_hw_init)
+-		pm_runtime_disable(&slave->dev);
++	pm_runtime_disable(&slave->dev);
+ 
+ 	mutex_destroy(&es9356->disable_irq_lock);
+ 	mutex_destroy(&es9356->pde_lock);
 
 -- 
 Git-157)
