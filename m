@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796119626;
-	b=ObOzwbq989uRQ2Qow32RrtGHVy0oX7We9aXdv2IiVcAl2fCs5qUI+cY7HJKm0oZIA2rN
-	 9u7pBEd/2RA/mnryCY+VBN2t2tslp7mHvOxrEIyii1bSmao4Hga3Jsk090ofxX0oIJkgu
-	 vuv5pfU9k0+JS9w4oYHwHUp6ANUuztqhYg3jlj+9pOCfKTtQxU1hFrj9c+pgQm38HMD+H
-	 O90uYt/1ERUl/aKpGlG3CrfCVqo50816F6n6ZkrAC4tk0v+HUxxcKWbGvHZ/Ej/sUYjnb
-	 bD2mSZ+qyKJN/TkHvZOcXZ9fmQ3W2NRxM5mM3FJbZ4iPLGqhzkhuweHQS8nFt3sWf4w==
+	t=1796119632;
+	b=RSrptJKKtuD0wrzaT24q7GKWeq0vuZrSSE42fnL6ZhEn9pyWZgZLgAU5UtENCNh0y4/i
+	 mN7uMWs3gwzEa79caexnzbNRwNn9cEgE6GA4xUAv7fbmDsK9ipa431sKtHFY7D9vTdNVp
+	 n9SxKicxO+6yh9x9ol5wWvhXQg/ANILsutcTsNgUFD5pAkhmgO0xJDQFDy/Lk8UNJE7Ht
+	 r4rmiv0lVN24Q9yMem9iW808metK33V09oHhZw7p4vfrFAvZbp//fohuUhMExFbYAnW1q
+	 Yz7ZsVYX7TJYFMkTxeb600rqvQu/qZYnZcXzjBP97Eh6gljvK8ZLyd6UsR/iQ3D1DHQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119626;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119632;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xEFJvnTyLnrY6aUtcvpZ3n5qP5ZGPfed7oTSj3kSsQ0=;
-	b=tKPbXutzMSF16YUQ+dJp43HTtMxFozViZGEC1tZdkYVEatbrUXuCrEWGSAwscgH+tP8J
-	 X+HBBaQpY3RmcnrFohjI6TlqQXg6bS0yRsHH1eF6tP+n4B13z7ByXQK8Sl8owLqDrzwEF
-	 iQjF6J4uWsAqIyXZEYjkDCzErxgrcmfUaDK4oyyKy3GMLGjt2ThsRfrngwJRxBH/mcnF2
-	 lKdDLCG0BLq3zBl+84aIP3n9tC863Sku/SUfpOmtihMGoKJ3vXdBRFaoUOJH/PYFXZR6q
-	 pmyQgscEggmkWv+5VjsJQYPOTxCjqkNo4plub33CFdHI3mSbI2HNsHXcxn7Fg/N/9ng==
+	bh=cZlQfXVoty5vttY4RuDkOPKbmDSQbM9vCQjOGMPDTNg=;
+	b=D5fTfdYBhAWOmvBWjPRXk2N+aSyMoJyQZZ9MGz4Bp9vuhjmoKIu+Gy5n0Irm0dL3BHWv
+	 uESS1sdWwC7oTlZidbiBH7u/9atQwMU+fvGUt8W2WEs/JFRHcrcL8PES8VqkycM0xOfAb
+	 bBBG34s4srIZXAIG2nRi0VuqfTLstVrmwanqwU3GmqWYhBm1zpaLB6GGN9hvmphrDrGln
+	 TUANembEpd4Y3nxpi64CZIbppZobhm+pIcTvB3x0YoWQoZNd7+5Pve5X6HCT4Eyu6NJ2T
+	 rL43oqj+HW5yLh+SzoGT4FmUQePF386IKkeKw7218Dx2psK4sfYYhU2YIqCwwLaKT8A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XSrf+U0+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f5wFiuQM;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3F31606A31A;
-	Tue,  1 Dec 2026 10:07:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE348606A6A0;
+	Tue,  1 Dec 2026 10:07:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XSrf+U0+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f5wFiuQM
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796119626;
-	b=FrdOE7YeTLF4vLjnyOenYLZyxF2oDllMHlMQGRlns0ZhsbgiWzIcrXw+HiT72rkNtjKI
-	 1gKF4HfJ0e/dCev2QLSA2UhWtegRJIypOTahsGJZHW40evBCxvFimkltRpnOaOkp2phBW
-	 sP++JGWHtjjkPb+NmRpHpejlq5cGnwbsgvlqoi3/SqCLhgFaavHaAsCEWnHkUgQvoOj3t
-	 5YKU7dSJyEOzgCGhXfbLgyX8j5DIF4L1tqy3w527h64XX1VtFMeeP/VhvQTp2KDJ89ZOE
-	 JaFPTQufAAMM7+JFZOQH9yfxt2XVHvpPPd+7otrOJ4waiE7BvX+hnUUth9eoLRvZwkQ==
+	t=1796119632;
+	b=xKWgTJ6FWGpVSg4Jemm4K5M3YVIg9vhlqu0UmZmSWwhiOL7zGGCDLN7D/hEA7upJUsSH
+	 2dzXDcAx1SKDdsZRM+iwWm0UNNZnJ6+ZtHw5xMTApCHJQWGkbu6Xd/29c8dhgFv0L7e6B
+	 5OQJXXCUiFusih8H5adqO4KvXP5ePyv67im5lbOLEEcotw+iq87NgJxX6jkB40FrKrJuB
+	 /1Xp2QeaFT6EbKLf8xweJGZuXtnNB7lWIstHxdQuP7qNP5H6VmXafjkyjjfWGH9o103Oy
+	 rLJsUe/C9U4FPVGELi2SjFWThPe2wpkNAEroErveWtHBJE9AB9b0+oUoEgpElKpYIuA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796119626;
+	c=relaxed/relaxed; t=1796119632;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xEFJvnTyLnrY6aUtcvpZ3n5qP5ZGPfed7oTSj3kSsQ0=;
-	b=fuMBmRbFRp6Md38hB4+jwOu+axKCCUCw8bP0sBWwkWA8av62JDo4sBnQKaEl2GK9SRIo
-	 2esoQ4v1Sz/JdNaiiA2X2SwR6kGbYMumaE4RvqpwLi63xJSvPvwXFx9y2qsZTlDT5A56w
-	 BZtBM1IfWHEAu2tT6XxhtYhVc2G3Te1LEIczTJ/9JnK7ZVARNJejSWbcl/4a2ZAVnh43T
-	 RpDxnb7iOiJ5OEkaIQbvx29YocYO+8XtEQp96XGw4foRnAvbP6sFmZ04KYxeqD8akHfsb
-	 kU/ZSWxGL3VYK0WY8X3qYTKqy8DJIB6he2oFDUocPFq5EyCL4rkQZYVARXHw6oGhv+w==
+	bh=cZlQfXVoty5vttY4RuDkOPKbmDSQbM9vCQjOGMPDTNg=;
+	b=XkE4xxORKanku8TUfp/EffulNBolDXTjGzY1bxLQGXmr5Wb8fQucFNYp4KWIOW8My7Ht
+	 LGViIaZicGJoZHSIeOoePAPLpx1NeH4Ar/OdkU/11Kw8d3XHBlJVeAh2gvZxDHmXSilIn
+	 utyCV4DdfEMLEBJ6sxoPmwwCfW1crsL2dYajwoALoqiueSphARdHFol4p7XxJ23To0S3W
+	 lBgR60FFAUN5Nn8LM5GIK6CxVQxM29Qcj4GQe/1pK1q7z2mPyEzxNlthyPfdSDd6y/URv
+	 NCk5QwBfjw4FLkzWM2rF5Yi1FfTvLTI4DOxgFyfmmP1Zn6ctdL766w/bVsIXHaG+lAw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 692841F00897;
+	by smtp.kernel.org (Postfix) with ESMTPS id 927BE1F0089A;
 	Tue,  1 Dec 2026 10:07:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796119626;
-	bh=xEFJvnTyLnrY6aUtcvpZ3n5qP5ZGPfed7oTSj3kSsQ0=;
+	s=k20260515; t=1796119632;
+	bh=cZlQfXVoty5vttY4RuDkOPKbmDSQbM9vCQjOGMPDTNg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=XSrf+U0+8jKrQ+BY02Ed8oJVZaUwto0V66erqJlEc165H5nMaJxKRaGZzWYqCJYUt
-	 N+aqs0JdaJ3gE4Ici+qnavOC9LnG7KnWl3q5zGH2w8ownTfR8wj3bdCH1b2SVzB1BQ
-	 uf87vr8GSqcdgZiEoxxrix8zd1cydDxIdjTABKDk8VWJxYjPSd1DnLX3GMGFt2Syyw
-	 Kq2wwtVkYfjuudPmQvASh/K++TBYwbTC/eytFBX4T+83XDF1hn0zv4L+9rweC2pU0o
-	 T8O/pZ3wpogUlDLgiKfC6/E46qmgNQlwmVUWHavDIN/S2Nh2j3VDE74hMICcThIu1e
-	 Gv5SlZlVXKTog==
+	b=f5wFiuQMG4bP0dTRTMJmv5iBVzcizIQzkJbyVeD8pzW4LrC4peta647/kDUISKeKS
+	 Xt9vHmJzc89yVuMN4Od3y/y9Ym/1HT08gTwpjWJWlcbudGKMo4l0upOepVCmkdzCzR
+	 VDsDqjlL5+a0EJHN3ScyaMWe/rwI9N/pAjKrcssYH7ewumpV2ZiMlCUzDxUITHIc59
+	 +PVxugSWnqgWJIlGuWgiAct1LV45XvgyM/LwD+6EJSyaDrtQf4osEqzZ7UJWaF710y
+	 AcA+6BsRqEh3O9iMsHl20/ysspmAAKEFYOzZb1EKQNQHFgFTBGy1zMS8AL0Fe6IC4v
+	 HUlVk0ONt/Mag==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E5E0A4ECCE;
-	Tue,  1 Dec 2026 10:07:00 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1A5D34ECD6;
+	Tue,  1 Dec 2026 10:07:01 +0000 (UTC)
 From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
-Date: Tue, 01 Dec 2026 11:06:58 +0100
-Subject: [PATCH v5 1/9] dt-bindings: display: panel: s6e3ha8: Adjust to
- reflect the DDIC and panel used
+Date: Tue, 01 Dec 2026 11:06:59 +0100
+Subject: [PATCH v5 2/9] dt-bindings: display: panel: s6e3ha8: Add
+ AMB630QY01 panel
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-crosshatch-panel-v5-1-fe5a8c0a7fb2@ixit.cz>
+Message-Id: <20261201-crosshatch-panel-v5-2-fe5a8c0a7fb2@ixit.cz>
 References: <20261201-crosshatch-panel-v5-0-fe5a8c0a7fb2@ixit.cz>
 In-Reply-To: <20261201-crosshatch-panel-v5-0-fe5a8c0a7fb2@ixit.cz>
 To: Dzmitry Sankouski <dsankouski@gmail.com>, 
@@ -104,21 +104,21 @@ Cc: Marco Mattiolo <marco.mattiolo@hotmail.it>,
  David Heidelberg <david@ixit.cz>, 
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3232; i=david@ixit.cz;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2564; i=david@ixit.cz;
  h=from:subject:message-id;
- bh=SutssE/4EPHeMtuLdHf0BeKBtXeuLKVEjitR0DX/gDs=;
- b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrDpxDboyl68Fiu3SgtahYDWzmGDgpu1yunnNR0
- P4Oq2xYFkSJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaw6cQwAKCRBgAj/E00kg
- cpYSEACTbhsKCuHSjtsK1VNS+MxI3N9EaJuyM56k0/Wc418LIaKRXSoWzALbJX4n8JUXUPey+HD
- yxMxtvESGXfbCR5VY3GwInAN9wMSHiBTSuJlzr/x7/nkw75yV4QJiwGJSCsjyEtM6mbvjJW+7pA
- E7Jnm/yrVrAN/7wiWkEIYsli5aJCupjct6DnTC3Vy0n28Yu5pZUNKBPxUC+VbU3dvTTxF4d9koY
- 013/H19vDCgWZscBqCPKJEo18G0RyuSKcrv/gj0UXddJX1yUfktbWzMswjFtRLYcyAYzynZTsQv
- +4UvejLYVPpjrUtUsGokoT8lNXyHs8gnkmlnEQqIswcAAKAidqtNAE9qIb+kcDD6eFixBoo/is1
- UUVST1I68YMrPQM8jes3mklD20mHP3LKQVuZvdvJ5dDfU/4Gb8NcfEED/GyiuiIzABnEFhOZuoV
- wL78jjg0yCGG/FJAPcAXpzom55GQP4p15K/lowSvRtqQxHaplCvAtntDPJivAoc2UwTlOvAGJYm
- l1An6bApgJbhp+Zqp2ilHkH8AOomckuoYxxEr4/IUlrolmMaS8RpHARx7bMSAXUgWoKya3n+U/I
- 4jYWdyUH0YQSTyf/ZyQLxUm3UVb/5OtulHuKAFc0VkMx9HE5cOInhuU2b1WJjaZ3BgQHiink5JP
- cXN7eO65f8xcsWA==
+ bh=UyKxMuE6Wqx37iAQ6Vds3Y0EZu49Yl4XtbsWP+qTv2s=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrDpxDHoKGvvE1ptYT96lxzsOu2qDeszMJ6/rWM
+ T018XOyqp2JAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaw6cQwAKCRBgAj/E00kg
+ cil/D/4vgG1ONV+eolbyMdkAZCGwK6HizBIR2zgsqVz4Orudx2VI49sAydJ+fxziEg9poTRlYej
+ i1PocXVKBtCDGMmYHBRVkn+u7JwxhSWyNXDMnPoVXNLhQtb6RnwnioRI+fqVFyDQMdtInwW2Pp9
+ 8eI5XfQXw5VoaD1U5S8P93xQc1OPRWr13OUcAlQrlS26thgpb0dBu0TJofA4jYhosqlmocarzr7
+ SkNIqHnXHZvQ718zsSR+4s3Lcnpz9pAUGjxfapLKEUJWjKAQMqeLg3ZEo/I4f5va5PEf3AtN8qr
+ Cjf3pYD5l5zPeJKCF9t0kn6WU5/or1gYgrq23ruJxzEi2rG4rZ2tNDs53mqZMHzNiqPJeAGt++v
+ Z5H20BtxNXY1rF8B4/v2fDPt2TLsQ9pHu/D115M29Fx2qLDrAO6fcqlSU9S3XxAgRtepoB+yk2D
+ xjUr3Sf1NhbrOcnPZev+8ruwUQODXeofq2waUdWxpL+YuTNfcB0kCL0ptJ6RdXnaFeu1D3oofaN
+ J8wis4yQ20Q1HP+tv3nSzy1fhLJ8UAxEqrmXnyJU+9VI6tJ9L8ep3dT7cT7eP9SFUuCEtyVQrm0
+ XPLFgDZfqC3dH+L6wT0pNs61q29kymyA52IJSsGep0iROo/p5Rk/e35ImdVfDb6cG1kZZxxreAl
+ uoDoAj/LIcRXDFA==
 X-Developer-Key: i=david@ixit.cz; a=openpgp;
  fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
 X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
@@ -128,62 +128,45 @@ Content-Transfer-Encoding: 7bit
 
 From: David Heidelberg <david@ixit.cz>
 
-S6E3HA8 is the DDIC, while the panel used on the Samsung Galaxy S9 is
-the Samsung AMB577PX01. Introduce a compatible reflecting that using
-established practice 'vendor,ddic-panel' format. Adjust the example,
-and deprecate the DDIC-only samsung,s6e3ha8 compatible as
-the DDIC isn't able to auto-detect the panel attached anyway.
-
-We're going to introduce another panel with different sequence, so keep
-calling original panel sequence just by the DDIC name is confusing.
-While we're at it, we can cleanly fix reversed GPIO polarity.
-
-Update the polarity to better match newly introduced compatibles with
-fixed logic.
+The Google Pixel 3 XL uses a Samsung AMB630QY01 6.3" 1440x2960 flexible
+AMOLED panel with direct ELVDD/ELVSS supplies.
 
 Reviewed-by: Petr Vorel <petr.vorel@gmail.com>
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: David Heidelberg <david@ixit.cz>
 ---
- .../bindings/display/panel/samsung,s6e3ha8.yaml        | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ .../bindings/display/panel/samsung,s6e3ha8.yaml    | 34 +++++++++++++++++++---
+ 1 file changed, 30 insertions(+), 4 deletions(-)
 
 diff --git a/Documentation/devicetree/bindings/display/panel/samsung,s6e3ha8.yaml b/Documentation/devicetree/bindings/display/panel/samsung,s6e3ha8.yaml
-index 00ce5a4e1c6be..dc6bf819585a0 100644
+index dc6bf819585a0..db7ebda59c13c 100644
 --- a/Documentation/devicetree/bindings/display/panel/samsung,s6e3ha8.yaml
 +++ b/Documentation/devicetree/bindings/display/panel/samsung,s6e3ha8.yaml
-@@ -1,28 +1,36 @@
- # SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
- %YAML 1.2
- ---
- $id: http://devicetree.org/schemas/display/panel/samsung,s6e3ha8.yaml#
- $schema: http://devicetree.org/meta-schemas/core.yaml#
- 
+@@ -7,49 +7,75 @@ $schema: http://devicetree.org/meta-schemas/core.yaml#
  title: Samsung s6e3ha8 AMOLED DSI panel
  
--description: The s6e3ha8 is a 1440x2960 DPI display panel from Samsung Mobile
--  Displays (SMD).
-+description: |
-+  The s6e3ha8 is a display driver IC used in 1440x2960 AMOLED panels from
-+  Samsung Mobile Displays (SMD).
-+
-+  Known panels:
-+    - AMB577PX01, 5.77", Samsung Galaxy S9 (samsung,s6e3ha8-amb577px01)
+ description: |
+   The s6e3ha8 is a display driver IC used in 1440x2960 AMOLED panels from
+   Samsung Mobile Displays (SMD).
+ 
+   Known panels:
+     - AMB577PX01, 5.77", Samsung Galaxy S9 (samsung,s6e3ha8-amb577px01)
++    - AMB630QY01, 6.3", Google Pixel 3 XL (samsung,s6e3ha8-amb630qy01)
  
  maintainers:
    - Dzmitry Sankouski <dsankouski@gmail.com>
  
- allOf:
-   - $ref: panel-common.yaml#
- 
+-allOf:
+-  - $ref: panel-common.yaml#
+-
  properties:
    compatible:
--    const: samsung,s6e3ha8
-+    oneOf:
-+      - enum:
-+          - samsung,s6e3ha8-amb577px01
-+      - const: samsung,s6e3ha8
-+        deprecated: true
+     oneOf:
+       - enum:
+           - samsung,s6e3ha8-amb577px01
++          - samsung,s6e3ha8-amb630qy01
+       - const: samsung,s6e3ha8
+         deprecated: true
  
    reg:
      maxItems: 1
@@ -192,32 +175,53 @@ index 00ce5a4e1c6be..dc6bf819585a0 100644
      description: VDD regulator
  
    vci-supply:
-@@ -44,23 +52,23 @@ examples:
+     description: VCI regulator
+ 
+   vddr-supply:
+     description: VDDR regulator
+ 
++  vddpos-supply:
++    description: positive boost supply regulator (ELVDD)
++
++  vddneg-supply:
++    description: negative boost supply regulator (ELVSS)
++
+ required:
+   - compatible
+   - reset-gpios
+   - vdd3-supply
+   - vci-supply
+-  - vddr-supply
++
++allOf:
++  - $ref: panel-common.yaml#
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - samsung,s6e3ha8
++              - samsung,s6e3ha8-amb577px01
++    then:
++      required:
++        - vddr-supply
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: samsung,s6e3ha8-amb630qy01
++    then:
++      required:
++        - vddpos-supply
++        - vddneg-supply
+ 
+ unevaluatedProperties: false
+ 
+ examples:
    - |
      #include <dt-bindings/gpio/gpio.h>
  
      dsi {
-         #address-cells = <1>;
-         #size-cells = <0>;
- 
-         panel@0 {
--            compatible = "samsung,s6e3ha8";
-+            compatible = "samsung,s6e3ha8-amb577px01";
-             reg = <0>;
-             vci-supply = <&s2dos05_ldo4>;
-             vddr-supply = <&s2dos05_buck1>;
-             vdd3-supply = <&s2dos05_ldo1>;
-             te-gpios = <&tlmm 10 GPIO_ACTIVE_HIGH>;
--            reset-gpios = <&tlmm 6 GPIO_ACTIVE_HIGH>;
-+            reset-gpios = <&tlmm 6 GPIO_ACTIVE_LOW>;
-             pinctrl-0 = <&sde_dsi_active &sde_te_active_sleep>;
-             pinctrl-1 = <&sde_dsi_suspend &sde_te_active_sleep>;
-             pinctrl-names = "default", "sleep";
- 
-             port {
-                 panel_in: endpoint {
-                     remote-endpoint = <&mdss_dsi0_out>;
-                 };
 
 -- 
 2.55.0
