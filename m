@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796152217;
-	b=MsvDdvTXRY0yz4z7ZmFvtb97+Vwk5J7IJegmpkK8C4CcfpvPfEmu93mY1l/mXYRj/0m2
-	 71mUpbTuJe6A60ry6+PWRVUB0VQ+j5y1GTydMUbMGUQ6rFr4ufe5EVjAZaPr9s4zaOS03
-	 7akd5RLmHcI1rWXUo7LIR2yE9pubgL94foZcldIyOWMHKFglfmivkVg6tymEx+es47GxL
-	 UvnYW0oJpdoO88noLk4tyh4WZ9Ojo0lgDi3qaQ4nZbx+CDhQ++OgXDEeHao0Wwx4p8wYE
-	 ZkjuA5jswlEwRXBgM5WR/Mt4KRFzV02cG38Y8ryYyNCgsUtbfkp/X9jakBq6yVnYaeg==
+	t=1796152213;
+	b=jj/O/aJPManadNd/++ILHEJNRGhxr1r8HEEF5vN6C/XcRHbHNmrmbhXyEooZRRu+I4Ap
+	 AuMLxaiEfsNTqk14SWa6+mjHveVyfYbOiZtn8+WVClXcWiWFz35EmXrEqAg4n9de8Hgk0
+	 DcjItD92u9S9Rnfmb5RR+9aZxQ6MVIdcWd7kNufwtxWLCvXj50AP9yYDSZBZr5EJ/WU/y
+	 s8IuoxMYfa4VgQxhMdZR1QUgWfu3tBSGia1pxNko2GQ0Ox4Q/xOJEU4gHtEOSdJwn521i
+	 SAGmuP1ZcZKwIWJpmLpFh/9rA96Ha347ua6mW6WxTXUW/ivvnX89W55Fg20QHE05Afw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796152217;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796152213;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=G91KkJQWNrOAlcxoZh5y7RHt5ClpaXMT1IGDuHAmNDY=;
-	b=0NAsr8Ky5Usrf7m4MvVM1K/oJKQ/Flwql1LeWi3MSUNrMe+n4U1Rp8rrjsPI5qgjpPxj
-	 MNyIJ5A/XYh2dv43oE7imtrRBeozTuqZ4X/3R8wT8rm9VMehKxupDgtY8G9WzYk7V8yGt
-	 RKjb8JoaLI7RmzUSG1OaaNjkBZtM5nVjap0OjwoJS6KsCdefwNJC1pgCBt/0+XSjM5yuP
-	 uJb1sAv93wl3SJ87VfnwXRU7QVoO/A/XJRWbE3HDa6l+QL5lfZJbj/K4uWlSCHE63b0D9
-	 fPLMKuyZ7LFgYebxpInxbaGjj2dRGRHtxaV4tuQd/LuZzBo3n7yBTdDobTNHyrSHl8A==
+	bh=Y3wQbb6qI06etnkswfzJmIZspESchdLaeB2F51ppCdA=;
+	b=c+70JgeBtQh9nbRT3EuGlZVcajlWU3XNT7lbXbRKq1Kea/ZTcnxijtM6M++m26O9d3F4
+	 QZ36+7RgyjThYbKeogJzvf+2umDOHBdVnIhdrOU1/3IiC/TWCUD0LEqsLWDFzfTkYeLEH
+	 gZRD1jHDRwrd8iCucL4xUZTi0ciaHRbU+ZQnnlc7k03tlhdLT24QxRnczn6LDW9zeG87e
+	 V2FAmRru3Fw913452dkcX07IhJPYsp5/prRcTuoHp1d25EALrFNCxTg7PEBeHnILBIE87
+	 8Bp/UhltJ789RxJ0qFSKYpxpg03InRH+deeG8A+0kOjmG53Cfqm2WqVG4lv547CALtg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LWrKTuHb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cECJ00y0;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30754606A320;
-	Tue,  1 Dec 2026 19:10:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B464606A32A;
+	Tue,  1 Dec 2026 19:10:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LWrKTuHb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cECJ00y0
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796152216;
-	b=b8oV+4fIJI/YbptwcNOz6N5LSGqzxatf3suXZ/H84TvnZQwSUSgcj4rXubrbMudArmUz
-	 0k7uhz4MxUdFMmZdMeMEQWdLXZAEjpM8ccLJ+LL7Zuf8Ls8BQW7ti9HfVYeM5+Y5QKLug
-	 uvbdF41Gs1G/vnapfpds7jPsxbGZPvJpcKYVbH8B2OBjTM/qNa9uxCSDU+nHiqbmrtkK0
-	 d7p7zMBruKR6pBWEr4+iaJh0MeS6yty2T7fatndgwl1Np7UIVYXt89jDiMdqq6goBSRPR
-	 ylPQGb4jCkKh5qpBG2d/v08Vzgo69qTqUrWQPYFB7GEQgizqy1D1tlGLOi4tki1L71A==
+	t=1796152213;
+	b=kkXh5TioVjI+7noXkLHCn5/goxpjXG10m5ys32OupTNDHC3kEAjUwI0EQ2H+6j1V+WIF
+	 /pffm2aG1EcL9klkdpQFV+fPpDlK2d+4MUoJJ4Cvt+W8NnLEi32np3O0c3e+VY3fAUsr0
+	 ohvmL9JJmpDTdpgfJc/wLY1dRN/VCmcnRiQJq3wOI6XitMCAiGpwfQ9LDSv/9k3yLvSnA
+	 1obiEZkz9zbxL0pb8XjVlMwqIoW2SRhZFPIVkpqyhozuhS7ARducasK2/G72NUkclLBzJ
+	 MbPu7zyh/kyTlERFJehmUVnpaoFT+h/gZly8zeXvDFqhMMhwM97J+A7eBLhPA6hfZDw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796152216;
+	c=relaxed/relaxed; t=1796152213;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=G91KkJQWNrOAlcxoZh5y7RHt5ClpaXMT1IGDuHAmNDY=;
-	b=xwcoKzcxwlzvXTUMfMJTTOY2kBzZKj2wYtrYQd+YOh7NDdo2CrCQEFXIYzc96cpcksr6
-	 CRrNUl1ijClCGPvy0YZBQuq8Z0YAGdu8ufWhsv46MMfrC2lX67k73zhaMKCjoOBMSxWpO
-	 ZXr2L0tti7+quwBtxYTJJywpq4tdxa8jvXDSLcFY08y6moepCpXs3+cIEZjx5ncsPfKur
-	 KXP3hiug6MRi/QETlInOiXa9pKI4s4xpkmfBygUsGqCkQzjH2CDsXk415GrAzNYmb+wDV
-	 TEvoMDvwbjMeQAl6H+tljFNSYdlKBeaCVzdwJ2YuXa6rAKTylabRMlMbjgMFqde92rw==
+	bh=Y3wQbb6qI06etnkswfzJmIZspESchdLaeB2F51ppCdA=;
+	b=YzD/5zMlZxHHra1eCrqBAgDnsyq6OGGTI2vVBkAi3I+XJSXijUFYrSXWDF4rmJZ5lL4R
+	 Ily0cewlKRzwL3+oHZmBaX+kOjT0SW8CpQ2BlhuJ2we0q70SmcxrHN8QZ8VzVoZPEMIbl
+	 sRX6bwctrhf+hK6RhRDBDH6/KmCVNmiPhWjDm2FrIFzmDPdUvV7rsGO4F0IHrfPRMosiG
+	 mgKWzgwt+AX38Qmq4BJtzWrw8DurAwEFr7FS4WVCcP/S4AzKdMGZibjeE6cd3yQNByiF1
+	 BGWlxdWNPQ24R8z0ARcbMepvcRgh+/BSw+s4YhOIPOWOADqXCbGeFbgBbeu/d3J5xVw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B1F3B1F000C1;
+	by smtp.kernel.org (Postfix) with ESMTPS id 8E6B71F00899;
 	Tue,  1 Dec 2026 19:10:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796152216;
-	bh=G91KkJQWNrOAlcxoZh5y7RHt5ClpaXMT1IGDuHAmNDY=;
+	s=k20260515; t=1796152213;
+	bh=Y3wQbb6qI06etnkswfzJmIZspESchdLaeB2F51ppCdA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=LWrKTuHb7PkgMKRruIyyWh2XLtkFHVbKlINxHSHJH9dE0DIrGWdmpY8dSAMb9NeFi
-	 tIpIVY3GbR6itATQUzUEIcPoBN1PpqeVhj+XuFIscGYygHpyYUs/FsdqmdaSXWGLqY
-	 RMAu4P06xC/jZmUrT5+Bku4arBQaXqpWi53cbFMXePq6JE12D75cjFUFgmXiR3MMPw
-	 5U+sHqj3n8OG0BsMjfW7YnFnyTeY1+79KpF/h8SJkO4JhyDRToPJ/1F/dxaSpfs4Vf
-	 rn5SAzDs7zQppcyUIpFOExiyWR4SBO0ZY16DjosPsoS0+ex4Ay0F8KuIKsBV+mCe5V
-	 KkRCJtcUmG97A==
+	b=cECJ00y0kTPUlsJUe6QV4b55iYgdfSjA83pCOIGB0Bgkz3FC01JLDV6C1sWkF6Y4w
+	 UWsE3sZdjpTMyM3iVXxidQafrE0AiB1iwBS6X8113BkmGxMu4dFERW1Pjbjw0ygdhc
+	 VWjg5+KC8ThR6nuNGkXJZ/Nl7XIllcNO/a5ZOsYOvNNowkt+A7rGE2BDFqT6b7ey4q
+	 aFWwKbxOhb2X1U88GPt/K0dOG2lCE19+BhZ0UCj32Uvoaqi+lqnwuWsIUHdGe/WTsD
+	 XKKxE1EhiUzTr8/m1PLk9t5ZT4l44fL7sjiC1N3hQ3xiFdRbI9WiM5r7o6iDHZ1cv6
+	 rHjQen55MeanA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3E1084EF64;
+	by lkml.kernel.org (Postfix) with ESMTP id 1AEA14EF60;
 	Tue,  1 Dec 2026 19:10:12 +0000 (UTC)
 From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Tue, 01 Dec 2026 23:07:02 +0400
-Subject: [PATCH 3/6] ASoC: cs47l24: Disable runtime PM on probe failure
+Date: Tue, 01 Dec 2026 23:07:01 +0400
+Subject: [PATCH 2/6] ASoC: cs35l34: Disable runtime PM on component
+ registration failure
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-s2p-asoc-rpm-v1-3-477189293ad4@mbzuai.ac.ae>
+Message-Id: <20261201-s2p-asoc-rpm-v1-2-477189293ad4@mbzuai.ac.ae>
 References: <20261201-s2p-asoc-rpm-v1-0-477189293ad4@mbzuai.ac.ae>
 In-Reply-To: <20261201-s2p-asoc-rpm-v1-0-477189293ad4@mbzuai.ac.ae>
 To: David Rhodes <david.rhodes@cirrus.com>, 
@@ -98,11 +99,11 @@ Cc: linux-sound@vger.kernel.org, patches@opensource.cirrus.com,
  linux-arm-msm@vger.kernel.org, 
  Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152210; l=1453;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152210; l=970;
  i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=YFPO8uCWl2z/KAhH+hb3RgKzDFsQ+BV/3ip3VZpHOSo=;
- b=2yURfKq+pAd9MD341mq/vNQ6qr44qciNRdqLK0Z/79+h05wmsDprViLY1XM5SR6nzrNZEb+vW
- vb87sDwbeQ/BvrS7TL0hgdOyB1V/aPCd1EDRHm9pMrVhYV+xk6MkxYD
+ bh=kBlioHFaoNCPHgKYIYhDx3m1fhghdvvzE9GtSWqU8Iw=;
+ b=UYGua3t/Y3J9cYPE97XOSQb/Vsk0triNc+q24fhireTM5lzlAoms9/30m61Z5V3sDygYrK8p0
+ C8WeGQkAw/cDpXICf9lCrkBzTq/PapmWz6xJ1r43x54W5B8QfaAFr+5
 X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
  pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
 X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
@@ -113,43 +114,31 @@ Content-Transfer-Encoding: 7bit
 
 From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-cs47l24_probe() enables runtime PM and then requests the DSP IRQ and
-registers the component. If arizona_request_irq() or
-devm_snd_soc_register_component() fails, probe returns the error
-without disabling runtime PM. The remove callback is not called after
-a failed probe, so runtime PM stays enabled and a later probe of the
-device gets the "Unbalanced pm_runtime_enable!" warning.
+cs35l34_i2c_probe() enables runtime PM before it registers the
+component, but the error path of the registration does not disable it
+again. remove() is not called after a failed probe, so the next probe
+warns about an unbalanced pm_runtime_enable().
 
-Disable runtime PM on the probe error paths, as wm5110_probe() does.
+Disable runtime PM on that error path.
 
-Fixes: 6610550c4c26 ("ASoC: cs47l24: Add driver for Cirrus Logic CS47L24 and WM1831 codecs")
+Fixes: c1124c09e103 ("ASoC: cs35l34: Initial commit of the cs35l34 CODEC driver.")
 Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
- sound/soc/codecs/cs47l24.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ sound/soc/codecs/cs35l34.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/sound/soc/codecs/cs47l24.c b/sound/soc/codecs/cs47l24.c
-index 744a610cd1af..95636e2df08d 100644
---- a/sound/soc/codecs/cs47l24.c
-+++ b/sound/soc/codecs/cs47l24.c
-@@ -1278,7 +1278,7 @@ static int cs47l24_probe(struct platform_device *pdev)
- 				  cs47l24);
- 	if (ret != 0) {
- 		dev_err(&pdev->dev, "Failed to request DSP IRQ: %d\n", ret);
--		return ret;
-+		goto err_pm_disable;
+diff --git a/sound/soc/codecs/cs35l34.c b/sound/soc/codecs/cs35l34.c
+index 26ac3c2d6e9c..3ba52b23f772 100644
+--- a/sound/soc/codecs/cs35l34.c
++++ b/sound/soc/codecs/cs35l34.c
+@@ -1093,6 +1093,7 @@ static int cs35l34_i2c_probe(struct i2c_client *i2c_client)
+ 	if (ret < 0) {
+ 		dev_err(&i2c_client->dev,
+ 			"%s: Register component failed\n", __func__);
++		pm_runtime_disable(&i2c_client->dev);
+ 		goto err_reset;
  	}
  
- 	ret = arizona_set_irq_wake(arizona, ARIZONA_IRQ_DSP_IRQ1, 1);
-@@ -1312,6 +1312,8 @@ err_spk_irqs:
- err_dsp_irq:
- 	arizona_set_irq_wake(arizona, ARIZONA_IRQ_DSP_IRQ1, 0);
- 	arizona_free_irq(arizona, ARIZONA_IRQ_DSP_IRQ1, cs47l24);
-+err_pm_disable:
-+	pm_runtime_disable(&pdev->dev);
- 
- 	return ret;
- }
 
 -- 
 Git-157)
