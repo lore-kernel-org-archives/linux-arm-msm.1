@@ -1,60 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796103143;
-	b=rtWbNO0+Z/WMPnqCiX+7/TXzw1b0xkb0lTpXNpspkpcr9+YOl39YqIGXJVmCqqj3Rs+l
-	 yjs3qQYeqqz7+WOyWnv2Qr4CEoTpZtqHo0rKU9b1GO9w1NqiTm+rP0dX64TI/BxnWkWKA
-	 omFG5kM4U7HUcidMwNOqK4WPIvfKthSWkjC23fgJ2MrNH83MJlnli+S43ytDhx2r1/6XY
-	 f51e6DKvAjHetsDBMtxljtC05IxfsL8PpHYkL5t4h6OPbOyV1sjOiLjqwwYq8+3Y131t5
-	 YJNMhJ0uR4fjaZU1syDci3CSvBdy/t1AnBXvIQ+m1GWdSUxh0q84ruN+t7LV39F6kbA==
+	t=1796103355;
+	b=Yr5PzXP5CRERnlnHXk2cuPGCUFm5iydgBa2NniAM+qG7goFCoqKLSBxKgV3Dw2GQ9GBl
+	 k60zKncEa4k0iSilki+45KUx1hQ5POALsK4AseBoSLroM2cdziz2k25KLw+ItWzz/Z1Kc
+	 EQZqJ7E2hOzUVP/DmAmqx2IaSDzkjcuDizkhJuScpA/FrgoGd8AN9T1/xIOPqGP7AWleF
+	 dgk0OZ0rF1ckyHzcHwIwaybN3IERh50rsIVI/bAG3DNhmMR206PqnE3n3a+RzsUYImIpy
+	 xnZGVvYylag2OQZEfLZ5olMnyjscSQr3lyJeU78A6KyXVdXbUAFeKkNRKNnSSXwlHzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796103143;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796103355;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=aKWik2VLZSJOHY5KTKAvMIoh0/m9dXf6b7ooMz2IWaY=;
-	b=JZ9kWF+7shpQYnRF1U+d3j4+IVrWOCsDrSYvTGGj3izv83zApd6dmbZf2hzrDp0BUIjQ
-	 F1LQ2hrG/rYtFzJVVUW0XJGcZKqzTaaeKoH4vQh7rrD1FZnW7Ek0f4+TQdJa/exmqXTJ6
-	 crXguX7NAbKwXmYsTADwm9xxt4+VI2cGzewrTFQdXmiXliotpq+FcYZQpgNoedVnqefqE
-	 pMbWBMmYBC8BzbBwf2T8SMJZm2Qh54rH2imIS469xKU5WxMu/mzrLoQJIaVQvwvJrapuJ
-	 Wqhlbvvvhmk7WkwubnyjpMJnjf3HJeZ6Mgao9Uhy9kdK+l5CUU7OJxTkfX9U28c+5tA==
+	bh=6azs8HZxnSdSjzFsLlyeWBS1F7ni66TZ78g2lCtksUM=;
+	b=lcCynPYuySDs76frOWVDgKEdcF/+2Np7SIIE0C2zP5h6qp5X+R8mTnGI78yurfid3n7W
+	 xA2lq81fLOFVq080JR+w2MxBrD/dKSFSBDDf/yozNQGJsWl6uMZZz402QD6R3GhlBlAvc
+	 OngNKnYA665rA7ELB7M4qLJSfLC90OMFUOCXwgvvZg/wbL5Jev+bYs98Zg4b8xqI8X/dc
+	 cf8iqhXnFJkKu2nFDD51LOhDcpHEAAGmiiFhOTlLLQtWKNoWz7ppclu6XXX+IyQlsqN8y
+	 zISIzyRIYl8izZrRwd/KeBHC59UgScxeLLPhfPUq9M4TZmqazjsrr8Rkfp5uHPBOxYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S2xGmdNw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F8nfkke1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B16CA606A31A;
-	Tue,  1 Dec 2026 05:32:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C120C606A31A;
+	Tue,  1 Dec 2026 05:35:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S2xGmdNw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65F171F000C1;
-	Tue,  1 Dec 2026 05:32:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F8nfkke1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93C371F000C1;
+	Tue,  1 Dec 2026 05:35:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796103143;
-	bh=aKWik2VLZSJOHY5KTKAvMIoh0/m9dXf6b7ooMz2IWaY=;
+	s=k20260515; t=1796103355;
+	bh=6azs8HZxnSdSjzFsLlyeWBS1F7ni66TZ78g2lCtksUM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=S2xGmdNwCUHaq4eNVdlv1q50AjhIpDUFHbNVDE1vvve2yxFVUcHSyJJvBkBHHrYTA
-	 ta9vVtETrQXJGhYHnhWBvP4l+l1AZg6aQzWUpMIPTf+ov36EsdjrRHg1xhzaz8x6NC
-	 CXZR5QXrKoA8t/E9S8eqyIVO3VDp2BlsUWMox40ftVsOyyXE/QcvymdPkF5DeF2ICZ
-	 +qSWTAJ0m6IGZLnfIhPiIT7pVH8NQ5r224xn9ojcqVoTpsLc7RC75tvTHX7R6QyQSG
-	 AYi+R2gPwiITrZHuwDwJj68uO26Tf6XUDRRaPRhsIKik3nqvqD+DyY7AfLBOlSRLVv
-	 mZ/utk5K73Log==
-Date: Tue, 1 Dec 2026 06:32:19 +0100
+	b=F8nfkke1dn9oOhU+SXBHWMUpFvNi3Nv+ViJ2Do6Nr4ZpIfoAWA7gO2dVJaohDEDJ2
+	 gV+o8OSi9BMpNMlx073Goq1KrQ1hhpSLGrwGw74IDlB8owWePPa6sKnuBNUPMgsCVj
+	 O/8JfEZA9ZusGjNNn868VhG0TY33/mXcZwAu1rm8n6SoqmRUeJBe26hYjfLwxGqyts
+	 +V3jTuMoEY18KMrIDK6mnFnlNvTYcNpsPcwc2QXNizlRu0rpge8N6K9sOYKTzVRrPw
+	 xJthsqiHPsO+iMcpMbtWWTcQ5fhUdpTxq8pTTZ5lFcFQqE8/SxVmeYi+HY4C8wtRxR
+	 /erBJ6oAjKzoA==
+Date: Tue, 1 Dec 2026 06:35:51 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
-Cc: Bryan O'Donoghue <bod@kernel.org>, 
-	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, Loic Poulain <loic.poulain@oss.qualcomm.com>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
+To: SignKirigami <prcups@krgm.moe>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
 	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
-	Suresh Vankadara <svankada@qti.qualcomm.com>, Vikram Sharma <vikram.sharma@oss.qualcomm.com>, 
-	linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 1/3] dt-bindings: media: Add CAMSS device for Hawi and
- Maili
-Message-ID: <20261201-vagabond-agouti-of-weather-863de1@quoll>
-References: <20261125-hawi-camss-v5-0-d48c4feb1c2e@oss.qualcomm.com>
- <20261125-hawi-camss-v5-1-d48c4feb1c2e@oss.qualcomm.com>
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 0/2] Add Qualcomm Netrani TLMM support
+Message-ID: <20261201-mighty-inventive-crab-d13a23@quoll>
+References: <20261127-netrani-tlmm-v5-v5-0-f60f7b45c3dd@krgm.moe>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -66,29 +61,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261125-hawi-camss-v5-1-d48c4feb1c2e@oss.qualcomm.com>
+In-Reply-To: <20261127-netrani-tlmm-v5-v5-0-f60f7b45c3dd@krgm.moe>
 
-On Wed, Nov 25, 2026 at 02:13:00PM +0530, Nihal Kumar Gupta wrote:
-> From: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
+On Fri, Nov 27, 2026 at 08:51:55PM +0800, SignKirigami wrote:
+> Add the devicetree binding and pinctrl driver for the Qualcomm Netrani
+> (SM7435) TLMM controller. The controller provides 142 GPIOs, pin
+> configuration, eGPIO, dedicated SDC/UFS pins and a PDC wakeup mapping.
 > 
-> Add bindings for Camera Subsystem (CAMSS) on the Qualcomm Hawi platform.
+> Changes in v5:
+> - Move GP_MN on GPIO18 from selector 2 to selector 4.
+> - Add GP_PDM_MIRA on GPIO14 (selector 4) and GPIO15/17 (selector 3).
+> - Add GP_PDM_MIRB on GPIO59/60 (selector 2) and GPIO61 (selector 1).
+> - Add RFFE0_CLK/DATA through RFFE4_CLK/DATA on GPIO76-85 at selector 1.
+> - Add GRFC0-GRFC9 on GPIO76-85 at selector 2, plus GRFC12 on GPIO86,
+>   GRFC0_MIRA on GPIO87 and GRFC10/11 on GPIO90/91 at selector 1.
+> - Rebase onto the latest brgl/pinctrl-qcom/for-next branch.
 > 
-> The Hawi platform provides:
-> - 6 x CSIPHY (CSI Physical Layer)
-> - 3 x TPG (Test Pattern Generator)
-> - 3 x CSID (CSI Decoder)
-> - 2 x CSID Lite
-> - 3 x VFE (Video Front End), 5 RDI per VFE
-> - 2 x VFE Lite, 4 RDI per VFE Lite
+> Link to v4:
+> https://lore.kernel.org/all/20261127-netrani-tlmm-v4-20261127-v4-0-a77415255784@krgm.moe/
 > 
-> Signed-off-by: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
-> Co-developed-by: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
-> Signed-off-by: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+
+Please keep complete changelog here.
+
+> Signed-off-by: SignKirigami <prcups@krgm.moe>
 > ---
->  .../devicetree/bindings/media/qcom,hawi-camss.yaml | 317 +++++++++++++++++++++
->  1 file changed, 317 insertions(+)
+> SignKirigami (2):
+>       dt-bindings: pinctrl: Add Qualcomm Netrani TLMM
+>       pinctrl: qcom: Add Netrani TLMM support
+> 
+>  .../bindings/pinctrl/qcom,netrani-tlmm.yaml        |  144 ++
+>  drivers/pinctrl/qcom/Kconfig.msm                   |   10 +
+>  drivers/pinctrl/qcom/Makefile                      |    1 +
+>  drivers/pinctrl/qcom/pinctrl-netrani.c             | 1489 ++++++++++++++++++++
+>  4 files changed, 1644 insertions(+)
+> ---
+> base-commit: 55d571be69fa9b1ecf8b417fdf768c4eb8b28d23
+> change-id: 20261127-netrani-tlmm-v5-b798d86c3837
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Heh? What happened here? How are we suppose to track this changeset if
+it is changing EVERY time?
+
+b4 diff '20261127-netrani-tlmm-v5-v5-0-f60f7b45c3dd@krgm.moe'
+Looking up 20261127-netrani-tlmm-v5-v5-0-f60f7b45c3dd@krgm.moe
+Checking for older revisions
+Grabbing search results from lore.kernel.org
+---
+Analyzing 4 messages in the thread
+Could not find lower series to compare against.
 
 Best regards,
 Krzysztof
