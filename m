@@ -1,110 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796100527;
-	b=Qwiy25rwUPZ042qPDKp53DbPwCasWm5YVzqmr+cUNfnN6b18TNGeceYUFgdcSVfz1dqU
-	 OYxv7kpl0e2za7NkSh3mG4LHwHzaypotXMi+grMr5NrJThyUWjZb3vdo12QNirvEstKTT
-	 vcYjcZrbLvMgSpr47v5ipk87fRkrjc/appjgztJkAldWokflQVL5MNCaFjKaCZpXJhLIe
-	 6MugZtzx97zT8nNqea+z26LfnGwN2OHM2dF/zglST9iXmt+HRXnsETPa0u8jgt8C7VbOt
-	 ffu1Q7R7D4QD42J2zLahvXJgB0emls7gll40UWBhV+t3FWa7frviE3BCU4LdtAfJW4Q==
+	t=1796101605;
+	b=EBvD2sKSyN9wFhqBqC652KG5/bt/0StEMzORABTm0XVMSl6wLMrbP3ZUe7Upw+9wZMTD
+	 t/CmD9uG2vCMphirhNl5yjZ6qbGDsBfkAYlLxST5ShoUMl7USd1CjsbtMDgDxDHDsPO/L
+	 yQIrC7LJ6C1evF1SzVcgg43pmwE14qxcnZZYVkPpwo2As1b31Vy9+JzdZfmlW/ELe0caV
+	 lcQMO+SUIuU3Z1j4t9rshOreFeZ5je3g18rQKM3ibzRi6Xz+gbsnah57EvkxoGTpGHsPz
+	 LzyDOzuFfTRVxMIk5xiXqB7xkzUIXSTIMizKyal4on6TNfMW/JHyr3V0BoNtF0qfo+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796100527;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=zsscbweRSf4gHTtwrxkj9sSo1qHJd9FMOCvai14bitY=;
-	b=UWe0UYTTv5GehACTKMO1M/DOqPm5BEdroPl1sbivy4swq8Uffe0jG5VizBBEXeNTaQYO
-	 bneUJZiN39nlLuluu0Du5tpGk8rdZVvHOD+O6qbU4sTiIO9Nc/FG1ZIBXesOegprHsaUm
-	 HPGDPr2wI8fZPwmPJQv00fJ5WV2c7Rd6uJrsL3DMiKJ34TItK02vhxhzYCUb9mC8aiX0T
-	 RZa387F0jpv/SVbI7/Kr5eWpv5Cg5aUOcqUIdb5Wmsi32Wq4sPgrk3chuckQ47mqhrTrI
-	 da7UqUgpQLwkDI5AyHKWUSZODeudreVXLadlkIsHWVCoiER11lwnin0ul4xTH6OR+/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796101605;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=j15KlJhYLVnYJMuQlSTlaBjsEDvGesMcb7E0lkTWdnA=;
+	b=hGJT/ldL+vGE02RrKOv0Y80K1xQEiTRdlQZna6hbCDgRQjbKNdlTd9/KbNn7l19I0nED
+	 K12Qi/foNcuPTVcFKz8k0iQ8dnqLGh3HKbf6SssKsgfMDuraeqFCd46TAkz3aMJQLTzk1
+	 2e0ECmXobUTD0rMi2lOS7LjznOSsy9zejUq0/lnLBU2TaYg7OykBmBi4jaJOmUY2Vxwhj
+	 DtC+eyaov5BCczd8EPRvhT38UNCYyxeQZrX/AmhYgUecdZ29vzGPoK/oza3MOthd0nlqE
+	 lz3ygmwLmhGtxiDbzNyy/pYeDKkdE+Uprm/5TgelnEFsVvuo519RkJl+Kg00Y5nxN2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XYTo6fH6;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=W9NcH1WU;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QKjwJTJX;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65377606A320
-	for <linux-arm-msm@vger.kernel.org>; Tue,  1 Dec 2026 04:48:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65377606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53A2E606A320
+	for <linux-arm-msm@vger.kernel.org>; Tue,  1 Dec 2026 05:06:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53A2E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XYTo6fH6
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b546061d58so1574278c88.1
-        for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 20:48:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=W9NcH1WU;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QKjwJTJX
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12L8FP4081866
+	for <linux-arm-msm@vger.kernel.org>; Tue, 1 Dec 2026 05:06:44 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	j15KlJhYLVnYJMuQlSTlaBjsEDvGesMcb7E0lkTWdnA=; b=W9NcH1WUw6hPfm3h
+	yU1G2LVd/oYnOgHfWU5xgB9AG2mQueKqnkjfPWTMzvl/y3pHiSGqcUqQiLiUEaC8
+	V1+8wScMnFqm2Rw8ZN0WH4cIaIbo9n9bm8zdUhJWxRauONNmhxAZfnzVpCwRaY0+
+	XJzm91rAIzAS2qUIoDOQJZgSJTUE45Sgcm9LCYljq+a6Lyq6EY7ECqJCeavoJq2k
+	K3Hju0U4U77wZu55OpGOVIb5uLJNuW/7MawcknSpF4cjz528BMhGWxS88nL4npJj
+	vDdamwyF6OM1CHukWRSQYD2aB/OytueYhTxSWKoQ4CatbzXkIxfU8csSpXudGQLA
+	crxk8g==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9793m49e-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Tue, 01 Dec 2026 05:06:44 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b3fc6a0083so9676739a91.0
+        for <linux-arm-msm@vger.kernel.org>; Mon, 30 Nov 2026 21:06:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796100526; x=1796705326; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zsscbweRSf4gHTtwrxkj9sSo1qHJd9FMOCvai14bitY=;
-        b=XYTo6fH6SmOCYoDn4q5Hz9abjHktb/ikhwVqJnnJOSUTLDbjrJg9XM7P6E0M/hnnSM
-         79yVlBCQZRbCNebJk2ZOshF1YgaiTuKBFWqZ9OA4MI+Yk8duZKFU6xRJe+NJdOfWhfB+
-         w9XwbciKGc90K1skM/vptMvSiTU7P0KzNyPEfWX/FG6aP1gorNbOv/4PDCLq+evoE3n8
-         e2Kg9xrKsC+Tn3tm7Yep16y9WSSauNk8pbZhZAniSesX7Lja9Ws4AmHCyml1ied6EurI
-         x9wcPpwtrWWKmBflnVXV7I+0Q5O1minoYnz9VoLzlWgKcaDgHUmuZQkcGnUdBVa1FKoi
-         cb0A==
+        d=oss.qualcomm.com; s=google; t=1796101603; x=1796706403; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=j15KlJhYLVnYJMuQlSTlaBjsEDvGesMcb7E0lkTWdnA=;
+        b=QKjwJTJXJ7xqDjOCCkPXWEoPFP0qZqDXWVaMfNfQRJScwBdWVFC/evIu+Z/ybKhx9Z
+         r8ZjcEF4eRy7BJpsxrb5cg/aa2ZW1WJn4YDQzAsKfirgVrbNuxn0aRxjwpZc0DQj+7Lx
+         HqbwN66ON/yrt2ZR2DT7BiuuT9tK/J2GJjmZ4Wou6v/GWRSMY+FGWHJr3d1PrjS1Ho71
+         oJLn4SU/iDIfz8CySEdLKAp27OPVWDsgFdb1MjdLbbw5nAihe3IgIOynnYgJbTb7gBx+
+         edLVXkQzyWdjZRL5snBaIIw6rI3JfADm3EhPKboCLTy+q5CP2AK1SD6qRNdj7JtCr52y
+         p6xw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796100526; x=1796705326;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=zsscbweRSf4gHTtwrxkj9sSo1qHJd9FMOCvai14bitY=;
-        b=W0ZDKNyC5sveVjM1LkG47Ze1VdiQbE1zBSISn/qjp9zVd/JLiewjdlbAq0rJ1PFKCn
-         XyLMOvbtllQ32A4EMzoKXL3/pJxQCQedlE4bOQbYdS7kajcm6/zNkSQYVyYk0FgdUIl0
-         d0YpxF+gnW76pul6Qpdc1BdQWOlC0p8R0FeChkn3aOSERM7AgVlytHyq6RSBVGFIy1LU
-         wjLiIM5dt1ipSyC7ZvX/4XliU7wpDBCazxMeymF0TLvqGafyJ454n/MPmvkCwdSaORKH
-         5GqMiGYjK/496PquHqq1XtYrQHeO7efm7p9n3xc6Nsy63YtJgRoqNIadB4/0sDjvX1Bo
-         +s/g==
-X-Forwarded-Encrypted: i=1; AL+hErHaxEairjbYHaLlM9EQYPQI59Ye+zLqpo4ibcdcpqxddGX54xCq98wrkwmvR7cxQ3Z/MAR9ZeygLDso96MR@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ESkD3y4x90jFfW7PuwjdU0MqQbBMkvwm4mKfK/RhV8d7N6TjK
-	3wgkqMThQ3L6FU+lv2+9gPUVUlcxdgxisn4WcffF0Ck1db5Q8jbpxxT+
-X-Gm-Gg: AZFdTZdAJw1BRi13vY1Y8BD620eTHqK5L0q5MNZlogrJo1Oqt0b31JqzzS1kO+U5ucH
-	SdKEZuzmc4R0nOCL8c1sVFRmoYMU22vIphoCEji8mG6+ddokJ1MMX1G5oG3Wt49RIKMwH0jY92o
-	e6nzsHmNmosC+Kkwi0xLbW1+0IFCavMY5B3W5UpqoWS4yn1EmSfhpVpeC2wWb3SPOBvU19t/nB3
-	ij5OGGHmFrXTw58hJFjNfPzDiscmAJH1FmTLzvQFFQogg+rZXSnyJfQ2JcN0DiOS8TqvFXAv+cE
-	okL6yk7LheoLiDWbymWn3xxU6yb+X66e0r/E9Y+oN9y1+mUjovOhhlEEsX5Xwn1KIBRHrzrfea7
-	lOhJDoQ5JlKSTjflKcRSJpZDuJz058Na9eXHw19ueLggingpwaxf6/WUJx63SRMLsJSoYe5GNOE
-	pN9UqN+FXLh16KFs9IvnHF/y+SeCOWCZh1FNcheGc6Ypd58GmvvW033v/BPY5betriNsWz4tePZ
-	orvlWUiel0tvE1ajASuybl+UY7Cqq+SsjFCzEIsB9BqafbqPf8SxVOQTPZ/f8LwBlbRlSHmex23
-	FkQ7EptBYhnESVVcyTymgTjlJ+MBPKWyk0JS7sspp37VaLOH8WI6IVrFwWdLhlVfBtYg0g==
-X-Received: by 2002:a05:701a:844a:20b0:1b5:ade5:da90 with SMTP id a92af1059eb24-1b5ade5db51mr6280507c88.1.1796100526406;
-        Mon, 30 Nov 2026 20:48:46 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:9f42:1ffe:38c8:d6a])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5566c3052sm80866761c88.1.2026.11.30.20.48.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 20:48:45 -0800 (PST)
-Date: Mon, 30 Nov 2026 20:48:44 -0800
-Message-ID: <e2198b0a278df12f939c0264cdf6be2b@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: David Heidelberg <david@ixit.cz>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
-	Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
-	Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
-	Casey Connolly <casey@connolly.tech>,
-	linux-arm-msm@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH v8 3/9] Input: qcom-pmi8998-haptics - Add Qualcomm PMI8998 haptics driver
-In-Reply-To: <20261130-qcom-pmi8998-haptics-v8-3-a64ecd72d3bb@ixit.cz>
-References: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz> <20261130-qcom-pmi8998-haptics-v8-3-a64ecd72d3bb@ixit.cz>
+        d=1e100.net; s=20260707; t=1796101603; x=1796706403;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=j15KlJhYLVnYJMuQlSTlaBjsEDvGesMcb7E0lkTWdnA=;
+        b=DH/oE8esnZJWWIjeZbw8laYRgEXmam5iDfrS7z3ophdv3x1fKdqVAsx1rv0nSbmHAK
+         pTgvyt8IW8lLK16p6A3Ttu2g3qiZwrFXfd7j6FqjLR5Ev3A1XajZ5PDfezeoy6Aj5KuN
+         SJXv82p+jojqaDuFr6r+/783Ua+Ds3MZxkxAiloheaO7AOJb1qQHmei2JG9OZAbDTrKm
+         qfX14KlcvoojQ9P849QgidBUnJsLoPA4sG9a3/1il5UwwG9uBR4HXE2J5tIa/YoJ0vGB
+         1s+b6TTv0JBc7V/kzoZeyiJ6yymqUdaaVGAbmu28zKICxqjroMi+NVif15EHBFNfSqFw
+         KNrQ==
+X-Gm-Message-State: APuU4Z+UhrpJrfCAs8PyzlTP/VKvkek2Sz/Sjh8YPvIV9deb2W8uc0WR
+	Oo1M1bpdwGDiwiwQlj79MEFTzoBLYCUEA3505TtdbvrBx9JGNxwUO5pg709MgEqy8J91vGO31y0
+	WbWl0gzMKldtCMFHJLT3ZyUGDsOGeK5zAEieEAM5WlpTauOht5r2oaWOmwvQxBLgxlILG
+X-Gm-Gg: AZFdTZdY9ItR3F/cZhcOcNpc2NlgmD2rTGC2vlO6IqEvTNsMEXJCin9SP3pUGxU28vA
+	emPGNjn+Mmua5MCVsRsvvxfa6/OgHI3tfby8EvDEko9sFmencT1ZTcmk36plERQWr8wEfgDeHSf
+	Xv7IdFwnAWLOBmvYbmPllSzjhqajHEXGEgg7BR0pK24kmFrkH6d0iuymhPCa9LkBu84KtjVlki5
+	enF4crymrCsbErzeRhWuk9X2tbjnnhCVyaTIYwQoWUvdps0rOiCnIIDvVaymhR77qS5QWQaiYku
+	3NlewerGF4WLt9Cz1UYoO3rCU+p/5eQnvrXbN/c0NGfSuWEyYu95SjDBFOS8qT6CMtWb8d8JHSx
+	NfM81T0L28uIXe6tvr63OzadNsxbq6jD0Bl2yPr9YLdHOkx+TYK798dw6YPbE/IUcLoOI//ri0T
+	Fp8qg=
+X-Received: by 2002:a17:90b:3810:b0:3b4:ac3:8af2 with SMTP id 98e67ed59e1d1-3b41c9cf6famr33696774a91.27.1796101602952;
+        Mon, 30 Nov 2026 21:06:42 -0800 (PST)
+X-Received: by 2002:a17:90b:3810:b0:3b4:ac3:8af2 with SMTP id 98e67ed59e1d1-3b41c9cf6famr33696748a91.27.1796101602360;
+        Mon, 30 Nov 2026 21:06:42 -0800 (PST)
+Received: from [10.92.180.119] ([202.46.23.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b73b2b3sm27716701a91.2.2026.11.30.21.06.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 21:06:41 -0800 (PST)
+Message-ID: <67ee24a7-c39a-425c-85f0-4a2adec83eeb@oss.qualcomm.com>
+Date: Tue, 1 Dec 2026 10:36:38 +0530
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -114,243 +114,292 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/4] crypto: qce - Bound AEAD input DMA to the programmed
+ segment
+To: Wenjia Zhang <wenjia.zhang@oss.qualcomm.com>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Herbert Xu <herbert@gondor.apana.org.au>,
+        "David S. Miller" <davem@davemloft.net>
+Cc: linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org,
+        Wenjia Zhang <wenjz@qti.qualcomm.com>
+References: <20261201-codex-qce-dma-bounds-upstream-20261201-v1-0-c15d01b45bce@oss.qualcomm.com>
+ <20261201-codex-qce-dma-bounds-upstream-20261201-v1-1-c15d01b45bce@oss.qualcomm.com>
+Content-Language: en-US
+From: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+In-Reply-To: <20261201-codex-qce-dma-bounds-upstream-20261201-v1-1-c15d01b45bce@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAyMCBTYWx0ZWRfX2HarxczlzK69
+ W6ZvHrC9dEcD7NhsMKbAPrFZNtAVumhVnq3fNsFSTB8/1wkgt9juYIMP7KFMVaDdlpO7z1sMgaH
+ 8c1x0hpEuymmFp1VxMZlnzW3/+neyuY=
+X-Proofpoint-ORIG-GUID: V3k-LBvOtkSGlyP5VXdHpdGvRAXMO0rw
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAyMCBTYWx0ZWRfX8FOKpyZ3wb+g
+ zeXT/ZN5naGX4o7JueNLyKxrUYihm0R+DH6hiDkXmWdxGYZW1wgHrJUDTIVroKM/njq+cgMc4d1
+ Jjg36a6ZZCQc3TmG7voS4vt6e/fsCNBZ17kGYmqUxrH1gW/kscR9YG6cAo/gniNw4R0jXlbs5xU
+ lX1/gBALH3QNMPPC3Wcyf2pyuk6yV7tohMgF66DQ/EwZoK/+Y612e3jNO5sXDnVAsHSoc+gh+Ko
+ yi+nnM7yuPPSwrAww8a1SmWejVoSOC7et/Mlcmykz8fo70fIj1PrGjbIqP3o8N2y3bMvo9KzjZD
+ 5Lln9tGro+/MOFZjlid3OQp5QMZwGYyWnSIzTcX7eV+O2IXTnN6aXi5q/DVm686K2xBUofCfeLf
+ dLf61S+6H9w0YLikK8Kq5D/4dVgA+/U74/8jMh+/GM32wE912d2rirSwVu90hemfpiEsUWDq6s8
+ Aq/53AhY4PWP/H2xV5g==
+X-Proofpoint-GUID: V3k-LBvOtkSGlyP5VXdHpdGvRAXMO0rw
+X-Authority-Analysis: v=2.4 cv=GP2dgeNK c=1 sm=1 tr=0 ts=6b0e55e4 cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=j4ogTh8yFefVWWEFDRgCtg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=EUspDBNiAAAA:8 a=J_GMnFMhFVqKdFKspk8A:9 a=QEXdDO2ut3YA:10
+ a=uKXjsCUrEbL0IQVhDsJ9:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 phishscore=0 priorityscore=1501 malwarescore=0 impostorscore=0
+ bulkscore=0 suspectscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010020
 
-Hi David,
+On 01-12-2026 08:24, Wenjia Zhang wrote:
+> From: Wenjia Zhang <wenjz@qti.qualcomm.com>
 
-On Mon, Nov 30, 2026 at 01:13:50AM +0100, David Heidelberg wrote:
-> Add a driver for the haptics module in the Qualcomm PMI8998 PMIC, based
-> on the downstream qpnp-haptics driver and using the input force-feedback
-> framework.
->
-> Both linear resonant actuators (LRA) and eccentric rotating mass (ERM)
-> motors are supported in direct and 8-sample buffer play modes.
-> FF_RUMBLE, FF_CONSTANT, FF_PERIODIC (FF_SINE and FF_CUSTOM) effects and
-> FF_GAIN master gain are supported, with requested strength scaled
-> linearly between 116 mV and the board's qcom,vmax-microvolt and timed
-> effects stopped automatically after replay.length ms. For LRA actuators,
-> the module's auto-resonance measurement is polled while driving to track
-> resonance drift within the configured variation bounds; ERM actuators
-> disable auto-resonance and use the configured sample play rate. Active
-> braking and short-circuit fault handling (which shuts down the module if
-> shorts persist) are supported. Audio and PWM waveform sources, overdrive
-> and multi-set waveforms are not implemented.
->
-> PMI8941, PMI8994 and PMI8996 carry a similar block; they can be added
-> once tested.
->
-> Based on work of Casey Connolly.
->
-> Signed-off-by: David Heidelberg <david@ixit.cz>
+Please check below.
 
-Thank you for the driver. Please also mention PM660 in the commit
-description since the driver adds support for qcom,pm660-haptics.
+> 
+> An AEAD source scatterlist can contain bytes beyond the input segment,
+> such as space reserved for an output authentication tag.
+> sg_nents_for_len() counts the entries covering a length but does not
+> shorten the final entry. Mapping the original list can therefore pass
+> those trailing bytes to BAM, exceeding the programmed crypto segment and
+> causing transfer errors or timeouts.
+> 
+> Build a bounded source table for separately mapped input lists,
+> referencing the original pages and limiting the final entry to the
+> required length. Validate the total mapped input length against the
+> configured segment. Include the authentication tag for CCM decryption,
+> where hardware consumes it, but exclude it for authenc decryption, where
+> software verifies it.
+> 
+> Handle the zero return from dma_map_sg() as a mapping failure and
+> release the allocated scatterlist tables on completion and preparation
+> or submission errors.
+> 
+> Signed-off-by: Wenjia Zhang <wenjz@qti.qualcomm.com>
 
-The biggest issue here is that the driver grew to over 2000 lines mostly
-because it uses input_ff_create() and implements its own asynchronous FF
-scheduler (effect array, request queue, spinlock, and multiple work
-items). Since this hardware has no autonomous effect memory or replay
-timer, please switch to input_ff_create_memless() like the other
-vibrator drivers in drivers/input/misc/. That gives proper handling of
-replay.delay, repeat counts, FF_GAIN, envelopes, and effect combining,
-avoids hand-rolling partial FF_SINE and FF_CONSTANT support, and drops
-the custom queue and work races (including the work()/erase() race
-Sashiko pointed out).
+Please fix your S-o-b/From email address for all the submissions.
+No submissions should be from qti email.
 
-As a heads up, I am looking into reworking the FF core and ff-memless to
-better handle suspend, resume, and "slow" (sleepable) memoryless
-devices. There is no need to wait on that work, though: a slim driver
-built on the existing input_ff_create_memless() with a single
-work_struct will be straightforward to adapt once those changes land.
+Did you run full selftests and userspace kcapi_convenience test both?
 
-Also, is there an actual userspace consumer for FF_CUSTOM? Right now it
-exposes an undocumented driver-private binary format (1 to 8 s16 values
-restricted to the signed 8-bit range, and -1/-2 end up encoded as
-negative zero 0x80) that is also incompatible with the layout proposed
-in qcom-spmi-haptics. Unless something depends on it today, I would drop
-FF_CUSTOM from the initial submission and discuss adding it later with a
-documented ABI.
-
-Because switching to ff-memless removes roughly half the code, I skipped
-most issues inside the custom scheduler. Besides Uwe's comments
-(dropping linux/mod_devicetable.h, dropping "=" alignment) and Sashiko's
-note on explicit error checks instead of tail returns in multi-failure
-functions, a few comments on the parts that will remain are below.
-
-...
-> +static int pmi8998_haptics_write(struct pmi8998_haptics *haptics,
-> +				 u16 offset, u8 *val, int len)
+> ---
+>  drivers/crypto/qce/aead.c | 117 +++++++++++++++++++++++++++++++---------------
+>  1 file changed, 79 insertions(+), 38 deletions(-)
+> 
+> diff --git a/drivers/crypto/qce/aead.c b/drivers/crypto/qce/aead.c
+> index 2065c46162c217484016021bbe3ee2f2db082e65..793913b33da6fc01f96a1e7612807f5e5d413439 100644
+> --- a/drivers/crypto/qce/aead.c
+> +++ b/drivers/crypto/qce/aead.c
+> @@ -48,18 +48,8 @@ static void qce_aead_done(void *data)
+>  
+>  	dma_unmap_sg(qce->dma_dev, rctx->dst_sg, rctx->dst_nents, dir_dst);
+>  
+> -	if (IS_CCM(rctx->flags)) {
+> -		if (req->assoclen) {
+> -			sg_free_table(&rctx->src_tbl);
+> -			if (diff_dst)
+> -				sg_free_table(&rctx->dst_tbl);
+> -		} else {
+> -			if (!(IS_DECRYPT(rctx->flags) && !diff_dst))
+> -				sg_free_table(&rctx->dst_tbl);
+> -		}
+> -	} else {
+> -		sg_free_table(&rctx->dst_tbl);
+> -	}
+> +	sg_free_table(&rctx->src_tbl);
+> +	sg_free_table(&rctx->dst_tbl);
+>  
+>  	error = qce_check_status(qce, &status);
+>  	if (error < 0 && (error != -EBADMSG))
+> @@ -291,11 +281,40 @@ qce_aead_ccm_prepare_buf_assoclen(struct aead_request *req)
+>  	return ret;
+>  }
+>  
+> +static int qce_aead_prepare_src_buf(struct aead_request *req,
+> +				    unsigned int len)
 > +{
-...
-> +	if (is_secure_addr(addr)) {
-...
-> +	} else {
-> +		if (len > 1)
-> +			err = regmap_bulk_write(haptics->regmap, addr, val, len);
-> +		else
-> +			err = regmap_write(haptics->regmap, addr, *val);
-
-Please drop pmi8998_haptics_read(), pmi8998_haptics_write(), and
-pmi8998_haptics_write_masked() (as well as the trivial single-caller
-register wrappers) and call the regmap helpers directly. Seven of the
-nine write call sites are single-byte and only two are multi-byte, so
-there is no reason for a generic wrapper with a "len > 1" split. The
-is_secure_addr() loop here is also dead code since HAP_TEST2_REG is the
-only secure register, and logging dev_err() inside the wrappers produces
-duplicate (sometimes triple) error prints with the callers. Please also
-drop __func__ from dev_err() and dev_dbg() messages.
-
-...
-> +	if (is_secure_addr(addr)) {
-> +		err = regmap_write(haptics->regmap,
-> +				   haptics->base + HAP_SEC_ACCESS_REG,
-> +				   HAP_SEC_ACCESS_UNLOCK);
-> +		if (err < 0) {
-> +			dev_err(haptics->dev, "Error writing unlock code - err %d\n",
-> +				err);
-> +			return err;
-> +		}
+> +	struct qce_aead_reqctx *rctx = aead_request_ctx_dma(req);
+> +	struct scatterlist *sg;
+> +	gfp_t gfp;
+> +	int ret;
+> +
+> +	rctx->src_nents = sg_nents_for_len(req->src, len);
+> +	if (rctx->src_nents < 0)
+> +		return rctx->src_nents;
+> +
+> +	gfp = (req->base.flags & CRYPTO_TFM_REQ_MAY_SLEEP) ?
+> +		GFP_KERNEL : GFP_ATOMIC;
+> +	ret = sg_alloc_table(&rctx->src_tbl, rctx->src_nents, gfp);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* The last entry may include tag space or unrelated trailing bytes. */
+> +	sg = qce_sgtable_add(&rctx->src_tbl, req->src, len);
+> +	if (IS_ERR(sg)) {
+> +		ret = PTR_ERR(sg);
+> +		sg_free_table(&rctx->src_tbl);
+> +		return ret;
 > +	}
+> +	sg_mark_end(sg);
+> +	rctx->src_sg = rctx->src_tbl.sgl;
 > +
-> +	err = regmap_update_bits(haptics->regmap, addr, mask, val);
-
-The parent SPMI regmap uses REGCACHE_NONE and has no native
-reg_update_bits() handler, so regmap_update_bits() issues an SPMI read
-between unlocking HAP_SEC_ACCESS_REG and writing HAP_TEST2_REG. If the
-register already holds the target value, no write occurs and SEC_ACCESS
-remains unlocked.
-
-Please replace this with a small helper for HAP_TEST2_REG that reads the
-register first, returns early if unchanged, and then writes
-HAP_SEC_ACCESS_UNLOCK followed directly by regmap_write().
-
-...
-> +	/* default from the upstream driver */
-
-s/upstream/downstream/
-
-...
-> +	/*
-> +	 * The upper nibble of the high byte holds bits [11:8] of the
-> +	 * measured drive period.
-> +	 */
-> +	rate = ((u32)(buf[1] & 0xf0) << 4) | buf[0];
-
-Use a named GENMASK() and FIELD_GET() here to match the rest of the
-driver (and GENMASK(1, 0) for HAP_BRAKE_PAT_MASK).
-
-...
-> +static void pmi8998_haptics_auto_res_work(struct work_struct *work)
-
-Sashiko's report about an already-dispatched worker blocked on play_lock
-defeating cancel_delayed_work() (including the PM660 hw_auto_res polling
-case) is valid and still needs to be addressed after switching to
-ff-memless.
-
-...
-> +	if (!(val & SC_FLAG_BIT)) {
-> +		haptics->sc_count = 0;
-> +		return IRQ_HANDLED;
-> +	}
-> +
-> +	temp = ktime_get();
-> +	sc_delta_time_us = ktime_us_delta(temp, haptics->last_sc_time);
-> +	haptics->last_sc_time = temp;
-> +
-> +	if (sc_delta_time_us > SC_COUNT_RST_DELAY_US)
-> +		haptics->sc_count = 0;
-> +	else
-> +		haptics->sc_count++;
-> +
-> +	/* Clear the interrupt flag */
-> +	val = SC_CLR_BIT;
-> +	err = pmi8998_haptics_write(haptics, HAP_SC_CLR_REG, &val, 1);
-> +	if (err < 0)
-> +		return IRQ_HANDLED;
-> +
-> +	if (haptics->sc_count > SC_MAX_COUNT) {
-
-The binding and DTS specify IRQ_TYPE_EDGE_BOTH for the "short"
-interrupt. Since handle_edge_irq() does not keep the line masked while
-the threaded handler runs, does clearing SC_FLAG_BIT via HAP_SC_CLR_REG
-trigger a falling edge where !(val & SC_FLAG_BIT) resets sc_count back
-to 0? Also, why reset sc_count here (or use IRQ_TYPE_EDGE_BOTH instead
-of IRQ_TYPE_EDGE_RISING) when the 1-second timeout already clears it?
-
-Also:
-- Returning early when the HAP_SC_CLR_REG write fails skips the
-  sc_count > SC_MAX_COUNT shutdown check.
-- Starting at sc_count = 0 on the first fault and checking ">" against
-  SC_MAX_COUNT (5) means it takes 7 faults to shut down rather than 5.
-- Once perm_disable is latched and logged with dev_crit(), please do not
-  emit an unratelimited dev_err() on every subsequent playback request
-  from userspace.
-
-...
-> +	haptics = devm_kzalloc(dev, sizeof(*haptics), GFP_KERNEL);
-
-Use devm_kzalloc_obj(dev, *haptics).
-
-...
-> +	haptics->sc_irq = platform_get_irq_byname(pdev, "short");
-> +	if (haptics->sc_irq < 0)
-> +		return dev_err_probe(dev, haptics->sc_irq,
-> +				     "Failed to get short-circuit IRQ\n");
-
-platform_get_irq_byname() already logs via dev_err_probe(), so just
-return the error directly. This can also be a local variable since
-haptics->sc_irq is unused outside probe().
-
-> +
-> +	haptics->vmax = haptics->vmax_limit;
-> +	for (int i = 0; i < HAP_WAVE_SAMP_LEN; i++)
-> +		haptics->wave_samp[i] = HAP_WF_SAMP_MAX;
-
-haptics->wave_samp is overwritten in pmi8998_haptics_start_buffer()
-anyway (and can use memset() where initialization is actually needed).
-
-Also, probe() can be shortened quite a bit by factoring DT parsing out
-and sharing helpers for the repeated power-of-2 repeat counts, variation
-percentage properties, and play-rate bounds check.
-
-...
-> +	err = devm_add_action_or_reset(dev, pmi8998_haptics_teardown, haptics);
-
-This looks redundant with input_dev->close, which input core already
-calls on input_unregister_device() if the device is open.
-
-...
-> +static int pmi8998_haptics_suspend(struct device *dev)
-
-Suspend and resume should take input_dev->mutex to serialize with open
-and close (and note that in the current code upload_effect() can still
-restart hardware without going through the disabled works).
-
-...
-> +static void pmi8998_haptics_shutdown(struct platform_device *pdev)
-> +{
-> +	struct pmi8998_haptics *haptics = platform_get_drvdata(pdev);
-> +
-> +	pmi8998_haptics_stop_all(haptics);
+> +	return 0;
 > +}
-
-Agree with Uwe on checking whether shutdown() is really needed. If a
-reboot can leave the actuator running, please document why and use
-disable_work_sync() / disable_delayed_work_sync() instead of
-cancel_work_sync(), since the input device is still registered here.
-
-A few general cleanups for the next version:
-- Drop unused code and definitions: HAP_PAUSE / HAP_PAUSE_BIT,
-  HAP_ILIM_SEL_400_MA, HAP_ILIM_SEL_800_MA, HAP_SC_DEB_32_CYCLES, and
-  HAP_LRA_AUTO_RES_HI_REG.
-- Use "if (err)" consistently instead of "if (err < 0)" for helpers that
-  only return 0 or a negative errno.
-- Trim comments that merely restate the next line and boilerplate
-  kerneldoc on trivial static helpers.
-
-Thanks.
+> +
+>  static int qce_aead_prepare_buf(struct aead_request *req)
+>  {
+>  	struct qce_aead_reqctx *rctx = aead_request_ctx_dma(req);
+> -	struct qce_alg_template *tmpl = to_aead_tmpl(crypto_aead_reqtfm(req));
+> -	struct qce_device *qce = tmpl->qce;
+>  	struct scatterlist *sg;
+>  	bool diff_dst = (req->src != req->dst) ? true : false;
+>  	unsigned int totallen;
+> @@ -305,17 +324,11 @@ static int qce_aead_prepare_buf(struct aead_request *req)
+>  	sg = qce_aead_prepare_dst_buf(req);
+>  	if (IS_ERR(sg))
+>  		return PTR_ERR(sg);
+> -	if (diff_dst) {
+> -		rctx->src_nents = sg_nents_for_len(req->src, totallen);
+> -		if (rctx->src_nents < 0) {
+> -			dev_err(qce->dev, "Invalid numbers of src SG.\n");
+> -			return -EINVAL;
+> -		}
+> -		rctx->src_sg = req->src;
+> -	} else {
+> -		rctx->src_nents = rctx->dst_nents - 1;
+> -		rctx->src_sg = rctx->dst_sg;
+> -	}
+> +	if (diff_dst)
+> +		return qce_aead_prepare_src_buf(req, totallen);
+> +
+> +	rctx->src_nents = rctx->dst_nents - 1;
+> +	rctx->src_sg = rctx->dst_sg;
+>  	return 0;
+>  }
+>  
+> @@ -327,6 +340,7 @@ static int qce_aead_ccm_prepare_buf(struct aead_request *req)
+>  	struct scatterlist *sg;
+>  	bool diff_dst = (req->src != req->dst) ? true : false;
+>  	unsigned int cryptlen;
+> +	int ret;
+>  
+>  	if (rctx->assoclen)
+>  		return qce_aead_ccm_prepare_buf_assoclen(req);
+> @@ -336,8 +350,9 @@ static int qce_aead_ccm_prepare_buf(struct aead_request *req)
+>  
+>  	cryptlen = rctx->cryptlen + ctx->authsize;
+>  	if (diff_dst) {
+> -		rctx->src_nents = sg_nents_for_len(req->src, cryptlen);
+> -		rctx->src_sg = req->src;
+> +		ret = qce_aead_prepare_src_buf(req, cryptlen);
+> +		if (ret)
+> +			return ret;
+>  		sg = qce_aead_prepare_dst_buf(req);
+>  		if (IS_ERR(sg))
+>  			return PTR_ERR(sg);
+> @@ -397,6 +412,30 @@ static int qce_aead_create_ccm_nonce(struct qce_aead_reqctx *rctx, struct qce_ae
+>  	return 0;
+>  }
+>  
+> +static int qce_aead_check_input(struct aead_request *req, int mapped_nents)
+> +{
+> +	struct qce_aead_reqctx *rctx = aead_request_ctx_dma(req);
+> +	struct qce_aead_ctx *ctx = crypto_aead_ctx(crypto_aead_reqtfm(req));
+> +	struct scatterlist *sg;
+> +	u64 dma_len = 0;
+> +	unsigned int expected = rctx->cryptlen + rctx->assoclen;
+> +	int nents, i, ret;
+> +
+> +	/* CCM decrypt consumes the tag; authenc verifies it in software. */
+> +	if (IS_CCM(rctx->flags) && IS_DECRYPT(rctx->flags))
+> +		expected += ctx->authsize;
+> +
+> +	nents = sg_nents_for_len(req->src, req->assoclen + req->cryptlen);
+> +	if (nents < 0)
+> +		return nents;
+> +	for_each_sg(rctx->src_sg, sg, mapped_nents, i)
+> +		dma_len += sg_dma_len(sg);
+> +
+> +	ret = dma_len == expected ? 0 : -EINVAL;
+> +
+> +	return ret;
+> +}
+> +
+>  static int
+>  qce_aead_async_req_handle(struct crypto_async_request *async_req)
+>  {
+> @@ -410,6 +449,9 @@ qce_aead_async_req_handle(struct crypto_async_request *async_req)
+>  	bool diff_dst;
+>  	int dst_nents, src_nents, ret;
+>  
+> +	rctx->src_tbl.sgl = NULL;
+> +	rctx->dst_tbl.sgl = NULL;
+> +
+>  	if (IS_CCM_RFC4309(rctx->flags)) {
+>  		memset(rctx->ccm_rfc4309_iv, 0, QCE_MAX_IV_SIZE);
+>  		rctx->ccm_rfc4309_iv[0] = 3;
+> @@ -441,7 +483,7 @@ qce_aead_async_req_handle(struct crypto_async_request *async_req)
+>  		ret = qce_aead_prepare_buf(req);
+>  
+>  	if (ret)
+> -		return ret;
+> +		goto error_free;
+>  	dst_nents = dma_map_sg(qce->dma_dev, rctx->dst_sg, rctx->dst_nents, dir_dst);
+>  	if (!dst_nents) {
+>  		ret = -EIO;
+> @@ -450,8 +492,8 @@ qce_aead_async_req_handle(struct crypto_async_request *async_req)
+>  
+>  	if (diff_dst) {
+>  		src_nents = dma_map_sg(qce->dma_dev, rctx->src_sg, rctx->src_nents, dir_src);
+> -		if (src_nents < 0) {
+> -			ret = src_nents;
+> +		if (!src_nents) {
+> +			ret = -EIO;
+>  			goto error_unmap_dst;
+>  		}
+>  	} else {
+> @@ -461,6 +503,10 @@ qce_aead_async_req_handle(struct crypto_async_request *async_req)
+>  			src_nents = dst_nents - 1;
+>  	}
+>  
+> +	ret = qce_aead_check_input(req, src_nents);
+> +	if (ret)
+> +		goto error_unmap_src;
+> +
+>  	ret = qce_dma_prep_sgs(&qce->dma, rctx->src_sg, src_nents, rctx->dst_sg, dst_nents,
+>  			       qce_aead_done, async_req);
+>  	if (ret)
+> @@ -478,17 +524,12 @@ qce_aead_async_req_handle(struct crypto_async_request *async_req)
+>  	qce_dma_terminate_all(&qce->dma);
+>  error_unmap_src:
+>  	if (diff_dst)
+> -		dma_unmap_sg(qce->dma_dev, req->src, rctx->src_nents, dir_src);
+> +		dma_unmap_sg(qce->dma_dev, rctx->src_sg, rctx->src_nents, dir_src);
+>  error_unmap_dst:
+>  	dma_unmap_sg(qce->dma_dev, rctx->dst_sg, rctx->dst_nents, dir_dst);
+>  error_free:
+> -	if (IS_CCM(rctx->flags) && rctx->assoclen) {
+> -		sg_free_table(&rctx->src_tbl);
+> -		if (diff_dst)
+> -			sg_free_table(&rctx->dst_tbl);
+> -	} else {
+> -		sg_free_table(&rctx->dst_tbl);
+> -	}
+> +	sg_free_table(&rctx->src_tbl);
+> +	sg_free_table(&rctx->dst_tbl);
+>  	return ret;
+>  }
+>  
+> 
 
 -- 
-Dmitry
+Regards
+Kuldeep
+
