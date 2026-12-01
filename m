@@ -1,102 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122158;
-	b=0uCQl88sfupcqiS6cp+lR5q6z0oDp3lG6qfyhqJrt1+3FcFs96qDM+u3KZWSjFUFSM+j
-	 67DKkFm/dZLqnImWpXXsPKsEDFJYYTVal456+3dVUEYcxg66yYPlxWFKPBiTFsp8vS1I1
-	 Ejgod2Kae1VvKs1WJiCpv1YkCZ9Zxvd/DWSuy0V3TUhKfXh8FwytYKl7WETxUSkvd+5d/
-	 Y1nY89rzBEe7OitkI3HG1ZHhFT7pVS4n9lpwH/ZP9DEC58t3L0VDkBoSnCCYH2K9l4UcL
-	 A8RMcYp2xJ6tPduH6zINXEZArr25qZJmmXAgfI0ZoeKWnJuas1u+PMkBFSsfK/qdHtQ==
+	t=1796122326;
+	b=DNEpIqLYBrECyZanMCw/Cg+kCyuGuWX/tISm8mdxLnfiC02CIaaxx92xGUz8PuxsLGYJ
+	 SmyGcyeQnzP7HdE/cNtWJqVuJSRPaDAcmaFXRBXAMhVaJTwHCAw8Nrwa9AMCe+GTlcHWP
+	 o9yHzppDdaCzqYBu2Nnh9qgTgwmtPlxq3P0gyircEOFN5DMU7LnZvdwyWI8Bt3yrUC8d1
+	 xn2kcKiQfP39XB2LLv77wwpfLtE/UcM3An0U8xpIfPlGKw8u0DF+S9BTbpUQbhUGGtF5j
+	 ek66o6BlAoLSUenhahEGdAS2hQuWHob6EHxuBpG8R1NaR09woLBIQsb0hwCj58Byrqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122158;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122326;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=sf1tG74bGYBEsZveviYvmaqSxSbnQyhRyYm4YMGtoH0=;
-	b=Mn3ei7rwQjI5EgNzyuFEJKGyC7A+1bYU8fAzgPm5MHLBKiGlGTPjzC5nRPh8KiVhdox5
-	 DjGscHjPFNa7iKsOoQQXrykh63pGmVS91/yyCovT+kbKEj5NQbFfo+0P7hm3atXLzuTcA
-	 W/r9P6/rao29KG5A6a07DYRjy1hMbnt3qZeICSSjEib1QLmZINgVAB0nS1ISqwJM55+/I
-	 /PwpsQQufTCwIQugS9vytRZ+BLboc4+yybq9/dYFF8lDjxwwm/XQeoFRtaHG4ixYNqCBa
-	 4u2BAmICgfgBkkqGJBtGKqMllXkVzHZqCOCckmojL2FCZVnOTlL7tHe6DKv0sBwFP4Q==
+	 MIME-Version:Content-Type;
+	bh=yo4/FtwI6FCP7+LJW7dtsD3QRgMYJ8EIBe90X5oA7ZA=;
+	b=TKsyZ7s4BUrctOI++JMo9xeGIM2c5Al8OlcERjhHSPFCoVVWw0qMbuzYfKJKwFLvFFk5
+	 Q+B08O8ubamo202yLGYYyu+4CyoCLDe83D3K39SfIEEdDEQbk+iDCsv7eE21Lb/rWa6yL
+	 5C1n5ks/LhuEXg8GNXX0QOLYMQouPU0oTK/6Zd9zq5euzh6VtwJEtjXKrkhecAGYYxwCS
+	 PARL3NQsRHrNMTIMJEQJQTrHKEXmeJylfQikWGkMMYnfZj4J17tLNzKGCkwF4CKfuZamA
+	 5XKiyKkvgit5DWS25NIsNT+HstTUTn2kj0goXoCTB3eQ4PqOhbgH0uXp2pzMdtTGBBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TOatp+u9;
-	arc=none smtp.remote-ip=74.125.229.9
-Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
+	dmarc=pass header.from=arduino.cc;
+	spf=pass smtp.mailfrom=arduino.cc;
+	dkim=pass header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b="AsUjQ/ig";
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70616606A320
-	for <linux-arm-msm@vger.kernel.org>; Tue,  1 Dec 2026 10:49:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70616606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66E36606A320
+	for <linux-arm-msm@vger.kernel.org>; Tue,  1 Dec 2026 10:52:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66E36606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arduino.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arduino.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TOatp+u9
-Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-3678f64d078so13278337eec.1
-        for <linux-arm-msm@vger.kernel.org>; Tue, 01 Dec 2026 02:49:18 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=AsUjQ/ig
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-492f0a1b685so8362086f8f.0
+        for <linux-arm-msm@vger.kernel.org>; Tue, 01 Dec 2026 02:52:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796122158; x=1796726958; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sf1tG74bGYBEsZveviYvmaqSxSbnQyhRyYm4YMGtoH0=;
-        b=TOatp+u9wj01I0ZUx7RvQiUC6UL2RKjYHYCqpR1FZA43yFBFLtuYqDxG/mpQWNyL/R
-         z2uljEwkeS7mIIqJbUNufJrIGz1UggP6uc/WBRsSWKXd2gc0lGMZk2MAE2KMLXaFn50X
-         LqM4m+uPtrQmh4IU8bKiOhGuJn3M1q2tzJTvFk4By0XgVaoWytZ78H/7VAI5NmXWSQfA
-         AWC5LA0Ise9fzpPBHlkOKBMv7ystjA/cjxOxRR2YigGicrJiKdj7vthcztn+sX4in2N6
-         drAay59lZt6J3BseKxtpJD8KYqClIGynnxXpThm7/WJp5lJsAOa3NXEHPaGnkQCqkMcz
-         n5GA==
+        d=arduino.cc; s=google; t=1796122325; x=1796727125; darn=vger.kernel.org;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yo4/FtwI6FCP7+LJW7dtsD3QRgMYJ8EIBe90X5oA7ZA=;
+        b=AsUjQ/ig8Qsa2ZeANpd7zRw9riHRwui2af++Zx4ET73lkvQFPz+Lnh6pJpwQu0REM0
+         dMs5pP32Oj3mssUe+y4GlM7KZxxT5bTULBN6oEgMq1QrfURArHqSHMtYkMsFDHGy9xxz
+         823GCtDLmNydFlqky8wslGyRLJlmUUWt3nsxE=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796122158; x=1796726958;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sf1tG74bGYBEsZveviYvmaqSxSbnQyhRyYm4YMGtoH0=;
-        b=xb+EPwrGXiElApRCQZQcU9aRzXdV+VYvt91JHk7j+5J01LqofnluB4GSSY4/Qnb53r
-         tPIrNVHu9TDSKQCD2L/QYZKZJB4WjBKc4MG1Xrx3kR7fva8SZTgFWKiImJoxmlt9ULGX
-         5tyq/0MVT9Le2gJJrKY1J/7DfdBWsunsQHeQkSOwlLndZpvgqaE5Q/Hl3lA41UxHuNdt
-         kuKIgrGNX7EsbxGG61kYllAL8uiB9gL9qoI9VrYrTBbzmg//UuICMcQPznHUHgHt68Ij
-         Z6blBNqnxUOyrKwat00hXdsRUetbJFLueqtZn9SK+Y6lnX8hLHoWFEr9XT217ZaUp5XO
-         /RWg==
-X-Forwarded-Encrypted: i=1; AL+hErEwj6foCck7G4LjdsLutMS308LW5wYPdV9i2JS5gyFxcp1thCKdDmWmoHwOadDqNVbqN2cSCIZLMJmBMdBs@vger.kernel.org
-X-Gm-Message-State: APuU4Z9A5qwvyT59fSaJ1IGOhBT2lWssPYwAz7ZOGprSRFO7VI1o/9w4
-	8qLP7QkKb8GEsgrlsL9AUOALN+vxBkuqr+D35Z7QWZwMRATD16G0FXU=
-X-Gm-Gg: AZFdTZfu5A6eH8A/Ua7zkWggbWE9pV2txRzxtiOIdD+zb4cB9oZAZwTvVczLTyNV+yE
-	xSHmJsUqbrmqVaYT5+faybXYM+PU8kOikwD2YRJn8UMeo/ihLTnh/qrAgJyi10rKzFRTLD3mZ/7
-	N9Q0C9l8+4ERyVs1hvVbZ9F44k8APD6mDtn01vh3X4PoNNA2ieQnnfwqBzq2hYp+NvtC7dg0Bar
-	nKP+Q2F8211sokP8F+OeEiW7PFEeIS71xDupe6dHYl8aidjId/ZQUNzzWSQ97VbPvZvslsw12oU
-	lqib8UhvZiD8N+gEn7kGF8reDW930Ih/ehQ9wk0R7tzE2VUtqkpgdXuQwC08D7GmO3WGOtm2pHy
-	xLYi9l+57AhzyglgtQb24wCqazyqWsNqhdpQYkPDNk/nSFOAMbHjo8DvBp5X0NGW8JaSPlWwIMp
-	qTg/A/d6i5Qcp/WGMka6mIZvD4XN+M5dIZ4JD3H4AOYmafPXIhbiO37i60qNyKvlOE2pL17ZxIo
-	ZE2Y+ucdaEu1YtDsTsldGWA0vp0N2XaSYgvMHmPwv3QrqQ/YsDV9fImDli09RCgSiyD7geemFKD
-	zeCxCZsKoN1gZkk/5XgX
-X-Received: by 2002:a05:7300:f789:b0:386:abe8:32b0 with SMTP id 5a478bee46e88-386abe835b7mr30126252eec.8.1796122157364;
-        Tue, 01 Dec 2026 02:49:17 -0800 (PST)
-Received: from localhost ([2a09:bac1:3680:40::243:9e])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386b9bdafb5sm74962060eec.9.2026.12.01.02.49.12
+        d=1e100.net; s=20260707; t=1796122325; x=1796727125;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yo4/FtwI6FCP7+LJW7dtsD3QRgMYJ8EIBe90X5oA7ZA=;
+        b=hPJg2oiltj60K8EgGjj7B6+WXEVDl9Ra1qzHO5D7SQRMQA0wDGyREAEJLO8+PU+J0Z
+         S/ts4t9ib0u7mf3X4/xG9ZQDRl7LpCl5kcRrGkjLONHbHOG6nkzXbiAMI4Jjtr280ADL
+         0HDBO3fVknEslEJmVHDnIIEwnjUrciKFWzun1XnaCc0KTn+ejBLdENw2scMXnK18bV+c
+         +eyNttx5siJVDYz4P8+dxHfTeK7C3WgPgGpds9V/zO9bfUgxZPxbeEcgKkyCc2bm7+SX
+         kNSkuzJTXvjAdbZskbFw8vUr+2Qgna2OIWS0WBzO6d/lIUNnx1RDUzQvDpV3AsFfRmwL
+         Jelg==
+X-Forwarded-Encrypted: i=1; AL+hErEy5w9z7HGotxoaHwSzUqq20f94JTiGf4wPhpO7lZlGOtF1+Gfzk4QSp+3Jc3zOYYV6xgMFaURDK/uqDoQz@vger.kernel.org
+X-Gm-Message-State: APuU4Z965f5pAV5z8NwnRYLv9Pggy7RXU43BfqgdOutKplf5ScSkSrAt
+	R8j+50XBiXDOlU9C+sYFSjqnid6p4gMdUkCDH0NbDm/DkinpgSYGvUnRtAf3Zvr0nfCBoFSVVeT
+	k/OjXjZVc+SjTMVcXoUtph1+z10glSxiLkwSFUetIymDQIAZKodkHKTPGbI0V
+X-Gm-Gg: AZFdTZcQry/6ZJWZ4p3IfotfwlhBeUF5PUfuQ9nlmNRfXt+/YPcEPq0uY4p7KAQceP1
+	tTDmE+gjvt7dmQtwk6hNlBH+qCBYVkZ/e5TN0uvbPGuwBEH/eQtGzHnCYJiaVlipivrvBkW+8iu
+	feBrwJXMPSgE7K3y6Yr/ywvq0aW/eMbB1tyGImkn3dC62oXGfl4Z5zLZ70tGc1usS8OqwFhtGiF
+	P1R1em9VK276TjHrXczSBvNvbqT9FHqczO/W9TdSwrQ7bltaBRZfql0dIN4o36e3YFgtkZf92hu
+	fxRrhBGQcd8m8znubhYkF+fsb5cuHX3gd6DAu/SjDk9TGUCaY3rkRRmjyhrmNSNWJ1eqeZMTDy4
+	BhdcSbfTfq2F+IOXYhwgblxNuPSU6v8AJ2XL3oaMZqq/KrD0uInNLf8W+ou81j5vVFJoX04YPt6
+	fEL6dL6/XH6XXsvzOJTb06Flhl8ZUrK5AqpNQ9Cj6jC0hpK3jAcfN/xXcjnU49/xROsZMmIIAQW
+	IweQXbycBNKyyVR3/Z4d0ozJH3Vk7C9FelEbv4CdwMhZxEv0IdZsSJgJI9LhHt+XHHue0IHxXQQ
+	JfuabvLf0SXn90Ezps5BEiGXWbg+Ac/qdyxnSPvCpoSwNgVCImOSzGSnOddHWg==
+X-Received: by 2002:a05:6000:4616:b0:4a8:714:7ae2 with SMTP id ffacd0b85a97d-4abb32a3f61mr70817815f8f.29.1796122324872;
+        Tue, 01 Dec 2026 02:52:04 -0800 (PST)
+Received: from riccardo-work (public.toolboxoffice.it. [213.215.163.27])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf680fsm80377311f8f.14.2026.12.01.02.52.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 02:49:17 -0800 (PST)
-From: Murali Krishna <muralikrishna2444b@gmail.com>
-To: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
-Cc: Murali Krishna <muralikrishna2444b@gmail.com>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>,
+        Tue, 01 Dec 2026 02:52:04 -0800 (PST)
+From: Riccardo Mereu <r.mereu.kernel@arduino.cc>
+To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Cc: Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	Michael McAllister <me@michaelmcallister.org>,
+	Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>,
+	Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>,
+	linux-sound@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	quic_bkumar@quicinc.com,
-	quic_chennak@quicinc.com,
-	dmitry.baryshkov@oss.qualcomm.com
-Subject: Re: [PATCH 1/2] misc: fastrpc: query the dsp capabilities during probe time
-Date: Tue,  1 Dec 2026 16:18:37 +0530
-Message-ID: <20261201104847.46613-1-muralikrishna2444b@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261127-master-v1-1-f998ec22497b@oss.qualcomm.com>
-References: <20261127-master-v1-1-f998ec22497b@oss.qualcomm.com>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] ASoC: qcom: q6asm: fix 24-bit PCM level via media format V4/V5
+Date: Tue,  1 Dec 2026 11:52:02 +0100
+Message-ID: <20261201105202.143108-1-r.mereu.kernel@arduino.cc>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261126115738.1765949-2-srinivas.kandagatla@oss.qualcomm.com>
+References: <20261126115738.1765949-2-srinivas.kandagatla@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -106,117 +104,91 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="US-ASCII"
 
-On Fri, Nov 27, 2026 at 03:26:38PM +0530, Anandu Krishnan E wrote:
-> 	/*
-> 	 * Linked into cctx->users so fastrpc_rpmsg_remove() can abort us
-> 	 * via fastrpc_notify_users() instead of waiting out the timeout.
-> 	 */
+Hi Srinivas,
 
-I think this abort path currently deadlocks, and that the series makes
-an existing bug much easier to reach rather than introducing one.
+On Thu, Nov 26, 2026 at 11:57:37AM +0000, Srinivas Kandagatla wrote:
+> Both the V4 and V5 multichannel PCM media formats carry the sample word size
 
-The work links fl onto cctx->users and then calls
-fastrpc_get_info_from_dsp(), which goes through
-fastrpc_internal_invoke() -> fastrpc_context_alloc(), and that puts a
-ctx on fl->pending. So for as long as the query is outstanding, the
-throwaway fl is on cctx->users with a non-empty fl->pending. That is
-exactly the state fastrpc_notify_users() walks, and on this base it
-does:
+I see Mark has already applied both patches, so just a test report for
+the record.
 
-  fastrpc_notify_users():            spin_lock(&user->lock);
-  fastrpc_context_schedule_put_work(): spin_lock(&ctx->fl->lock);
+Tested on the Arduino UNO Q (QRB2210), on next-20261127 with our DP
+audio patches on top. ADSP firmware ADSP.VT.5.4.1.c4-00013-KAMORTA
+(Debian firmware-qcom-dsp 0~20261019).
 
-with ctx->fl == user, since fastrpc_context_alloc() sets ctx->fl to the
-same fl it links the ctx onto. Same spinlock twice on one CPU, and
-fastrpc_rpmsg_remove() is holding cctx->lock with interrupts masked
-while it does this, so it is a hard lockup rather than a stall.
+The ADSP reports ASM API version 2, so this board takes the V5 path for
+both playback and capture, on every frontend and format (bps/word size
+16/16, 24/24, 32/32), with no DSP errors. The 8-entry channel map in the
+V5 structs works fine on this firmware.
 
-Vinayak's "misc: fastrpc: make put_work scheduling lock-free" fixes
-that lock, and I think this series needs it underneath rather than
-alongside: both are based on a9c48428cbd8 and neither mentions the
-other. That patch now carries Ekansh's Reviewed-by and a Tested-by
-from Shawn Guo, who hit the same deadlock on Nord and reports it
-firing on every remoteproc stop of a DSP with an active fastrpc user,
-so none of this is theoretical.
+DP playback (MultiMedia4 -> SEC_MI2S_RX -> ANX7625), checked on the I2S
+lines with a logic analyser (32-bit slots, BCLK 3.072 MHz, WS 48 kHz):
 
-Worth noting how much this series changes the exposure. Today you need a
-userspace process with an invocation in flight at unbind time. With
-this series the driver itself has an invocation in flight on every
-probe, for up to the full timeout, and the mechanism it deliberately
-relies on to be aborted is the one that hangs. An unbind shortly after
-bind would hit it.
+  format     left marker   right marker  bit walk
+  S16_LE     0x40010000    0x20020000    15 bits, slot 30..16
+  S24_3LE    0x40000100    0x20000200    23 bits, slot 30..8
+  S32_LE     0x40000001    0x20000002    31 bits, slot 30..0
+  S24_3LE,   0xbfffff00    0xdffffe00    sign in bit 31
+  negated
 
-There is a third change in this area now, too: Shawn Guo's "misc:
-fastrpc: Keep compute-cb devices across channel removal", posted today,
-reworks fastrpc_cb_devices_create() and fastrpc_cb_devices_destroy()
-and adjusts both fastrpc_rpmsg_probe() and fastrpc_rpmsg_remove() --
-the same two functions this series restructures, with overlapping
-hunks. Together with the put_work fix that makes three changes in
-flight against the same teardown path. It seemed better to say so than
-to let it turn up as a conflict.
+All bit-exact, and S16/S24/S32 have the same loudness on a DP monitor
+(before, S24 played about 48 dB too quiet). Headphones (codec DMA) play
+S16_LE, S24_3LE and S32_LE without plug conversion, at the same level.
 
-Second, a behaviour change I did not see mentioned. Before this patch
-fastrpc_rpmsg_probe() called fastrpc_device_register() itself, from the
-domain switch, so the device nodes existed by the time probe()
-returned. Now probe() queues the work and returns, and the nodes appear
-only after the query finishes. fastrpc_get_info_from_dsp() is a kernel invoke, so
-fastrpc_wait_for_response() uses wait_for_completion_timeout(&ctx->work,
-10 * HZ): on a DSP that never answers, /dev/fastrpc-* shows up ten
-seconds after the device is bound. Anything that binds and then opens
-the node, a udev rule or an init script, now races where it did not
-before. If that is an acceptable trade it would be good to have it in
-the commit message, since it is the kind of thing that gets bisected to
-later.
+Headset mic capture (MultiMedia3 <- TX_CODEC_DMA_TX_3): S16_LE and
+S24_3LE are now within 2 dB of each other with the same speech and sound
+clean; before, S24 capture crackled. The low 8 bits of S24_3LE are
+always zero here, but that is expected: the codec DMA backend runs at
+S16_LE, so the DSP only pads.
 
-It also looks avoidable for most domains. fastrpc_register_devices()
-only consults the queried attributes for ADSP_DOMAIN_ID; for MDSP,
-SDSP, CDSP and GDSP the result does not affect which nodes are created,
-yet all of them now wait for it. Queueing the query only for ADSP, and
-leaving the other domains registering inline as they do today, would
-keep the new asynchrony confined to the domain that actually needs it.
+PipeWire, without our S16 workaround, now opens DP and headphones at
+S32_LE and the headset at S24_3LE, and all sound right.
 
-Which leads to a question rather than a comment. The capability is
-already queried lazily and cached in cctx->dsp_attributes behind
-cctx->valid_attributes on the FASTRPC_IOCTL_GET_DSP_INFO path, so the
-only reason to ask at probe time is to decide the ADSP node. Does
-compute-capability vary by firmware image at runtime, or only by SoC?
-If it only varies by SoC, soc_data already carries that sort of
-per-platform difference and would settle it without the workqueue, the
-throwaway user and session, the cancel_work_sync() dance, or the new
-cctx->rpdev re-checks in fastrpc_device_open() -- 264 added lines to
-learn one bit. If it really is per-image then that does not work and
-the query is needed, but it seemed worth asking, and it is close to the
-question already raised on 2/2 about dropping the domain_id handling.
+Also fine: 20 open/close cycles in a row, 44.1 kHz S24_3LE resampled to
+the 48 kHz backend, and DP plus headphones running at the same time.
 
-Two small things:
+Tested-by: Riccardo Mereu <r.mereu@arduino.cc>
 
-checkpatch --strict has one complaint on 1/2:
+Two nits, if you touch this code again:
 
-  CHECK: Alignment should match open parenthesis
-  +	data->cap_wq = alloc_ordered_workqueue("fastrpc_cap_wq_%s",
-  +						WQ_HIGHPRI, domain);
+> + * uses V4, which the QDSP6 firmware has supported since its introduction. (The
+> + * old V2 format, which lacks the word size, is no longer used for playback.)
 
-And, pre-existing rather than yours, but in a function you are
-restructuring anyway: fastrpc_device_open() publishes fl on cctx->users
-and drops cctx->lock before kref_init(&fl->refcount) runs, so fl is
-briefly reachable from the list with a refcount of zero. Nothing takes
-a reference off that list today, so it is latent, but moving the
-kref_init() above the list_add_tail() would cost nothing.
+Capture moved to V4/V5 too (__q6asm_open_read() and
+q6asm_enc_cfg_blk_pcm_format_support()), so "no longer used" without
+"for playback" would be more accurate.
 
-On the mechanical side, on linux-next next-20261127:
+After this patch ASM_MEDIA_FMT_MULTI_CHANNEL_PCM_V2 and
+struct asm_multi_channel_pcm_enc_cfg_v2 have no users left in q6asm.c.
 
-  git apply --check     clean, 1/2 then 2/2 in order
-  make W=1 fastrpc.o    0 warnings
-  sparse 0.6.4 C=1      only the two pre-existing of_device_id
-                        warnings, unchanged
-  checkpatch --strict   1/2: 0 errors, 0 warnings, 1 check (above)
-                        2/2: clean
+Unrelated to this series, but found while testing: since commit
+55207a5b6959 ("soundwire: qcom: add multi-master support") every boot
+on this board hits the WARN_ON_ONCE() in qcom_swrm_port_target(), on the
+first prepare of the codec DMA path. qcom_swrm_compute_params() leaves
+port_params zeroed for ports whose qcom,ports-word-length is 0xff
+(agatti.dtsi has several), and qcom_swrm_port_params() then writes
+0xffffffff to DPn_BLOCK_CTRL_1(offset, 0). The write itself is old, the
+WARN only made it visible. I've sent a small fix that skips those
+ports: "soundwire: qcom: skip DPn_BLOCK_CTRL_1 for ports without a word
+length".
 
-I have no Qualcomm hardware, so none of this was run; it is all reading
-the code and building it. I may well have the firmware-versus-SoC
-question backwards, in which case most of the above falls away.
+https://lore.kernel.org/r/20261201104714.142340-1-r.mereu.kernel@arduino.cc
 
 Thanks,
-Murali Krishna
+Riccardo
+
+-- 
+
+
+
+
+
+Privacy and Confidentiality Notice: This email and all attachments are 
+confidential and for the designated recipient(s) only. They may also be 
+privileged. If you are not the intended recipient or among the intended 
+recipients, you may not use, read, retransmit, disseminate, store/copy the 
+information in any medium or take any action in reliance upon it. Please 
+notify the sender that you have received it in error and immediately delete 
+the entire communication, including any attachments.
