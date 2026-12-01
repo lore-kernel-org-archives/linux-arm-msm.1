@@ -1,72 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.58
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796146952;
-	b=ZpEKs2auKfXAPDV6/grTt6RkEPKRj3VnxArvbCDVtxRZEgSOVzqWEi/40ye5OxDKIYi7
-	 gkqm8jDP6OncK3jeJH5Wj+8tuUp2eKQ+MmomL693UwNU77CCPW5jhmhGZUvQ7pnUPycKj
-	 UDprdiAlh1h8eFIFxebSlvRU4MZ02TY5q8Z/wLaeZwpo/d1vsC96D0BNmhrdvmNvkrdFH
-	 L7xmfW84c7A/Z4YQemnWZ0fyAnY7kVRB04whjGQ2FH9MzFqOFTWK27xthf06EXllKgK3G
-	 FH/dyEeH9lH5eM+6792J1A+cz1fUJ4hK5hTQQvazTex4JygMejNdLVHIR8nzGs71IQA==
+	t=1796147900;
+	b=b5q1SmhpTyFP4d1O+E+dsO4QH7cncREaql6dIimcSWj16x1g3itV7O7nApYI6Df95eI+
+	 QI0NPzcJvt2fAqC01rg/GcDwyhiTD+CMgYV8veFFZutE7AERdBv+Ca9s2WVDa5ax8MhDl
+	 KnMn0m6N05r5T5OAcWs8vvj2cSL1ZjIIte+hsSpjk7vlyGkn3xZ2GBm5b72NCiv6aBC1f
+	 z09gofVk29TDpq7WztbTh2dwo02nrd0jooNX2SFc/Fya3oZHkG6dL1XzHP2Bz4LxE0hdM
+	 LGHfbX2yBEN69EGc9M5aT2TyEkwNhPlVmTiHhXZFfDLlaxT3IGs3B3n6J/0fyPRHtAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796146952;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=ABMJK9yGucpmzJjbnLrU2tmLmsD8crf5MwIT6j+YNgg=;
-	b=34XyzVRxpyKK2IHdPSDOTOwSjoYccUYEWLmGhAV/ldg6UTkP6OLnRB9zCNZatNO5hAqQ
-	 FrqPmwsJU85+ktWd+W94a0J/3oIIyId91FLmIYW+ZzQ3ZeoIH113pEqeT2QY7HDXtKc7B
-	 G+gIYNYct3gINK71I3E184BD0Gi7bEBy4zGpwklv+9vhKbTTZOPYiT29ipWD5GSImZ+KP
-	 l78vxvgazVNeRni8ZqjYj6gJZpV8N9xXZOAATNPX9dRMgTxjgzldwZHhrWh6Ki07QrEwW
-	 0C2gh53IVQ81asMySreWGGKLrBm1dZvzso1CiRYNa8OplHiB7Ux0BXcZznsiJDyAZZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147900;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Xe19ZJIUKSRT1m6sOCLtV16DOjDFIEmUIpru9b7xKJQ=;
+	b=ttWW1j5+T7SAGFhKAL5WQu+LFbzw7vnC7EKUrmFwoNchp7DiLa2RWdybgHD9259q0UL5
+	 vf48mai+leSgAvHt3kZjTp0XSReKJvo04zOtDmPHZ/cRcjGYMOyBxZNB5dOc6ofIYujG8
+	 M3ylkAXd9BhVAEk/ekyn0tuoa1cwXGOt3RnHgoVjPDq2COYtqY2TnrOCwqZAOKAoyzVRP
+	 +7JsY19Lq7wiGIbnE0gpM9bAtUPfnbyM4S5+j16PWXIivUOrilQtBIrbBqIQfv5qbnkb8
+	 oGYJe2SBm8euR5UWZ2bTjITU7dXprbr6Ew8+W9P7odtXk/PqF2cWWmsKJjeI82JTFxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ISnivxH1;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dmarc=pass header.from=packett.cool;
+	spf=pass smtp.mailfrom=packett.cool;
+	dkim=pass header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=Lr66HLxh;
+	arc=none smtp.remote-ip=95.215.58.58
+Received: from mta1.migadu.com (out-58.mta1.migadu.com [95.215.58.58])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9058B606A320
-	for <linux-arm-msm@vger.kernel.org>; Tue,  1 Dec 2026 17:42:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9058B606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE4D4606A31A
+	for <linux-arm-msm@vger.kernel.org>; Tue,  1 Dec 2026 17:58:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE4D4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=packett.cool
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=packett.cool
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ISnivxH1
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38531c1a566so12368715eec.1
-        for <linux-arm-msm@vger.kernel.org>; Tue, 01 Dec 2026 09:42:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796146952; x=1796751752; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ABMJK9yGucpmzJjbnLrU2tmLmsD8crf5MwIT6j+YNgg=;
-        b=ISnivxH1ESy1pN/A0S0bPN//SES1zGJ+DUVBy1Ddy11qq6fSDg6qc4hlWw8P4xEEZL
-         aqCXx5jRsEaXszbJ84Jz3miPJgeaDufyV+lnwXvqnfB3otikz1K1ZcTnzLE13RYinID7
-         /f5DhM1nZRPhWgAeQxCOVj6cndY2HRhMR1CbeNiFAWQl9lCu+du9sH2D2MyldMp349/V
-         NUPheXDk/oJH1Vz9sP4ZyV4EHoCmuWUJE9jTqv8rwnyCGop4uYZJpHS++ZG2L/cKixVx
-         zWupoItUfowjwrpE16iox5GeqPMPVcJKrgpPEf7TsqADLqvQX4zEkx5fW44q8Ln4C3XM
-         hZXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796146952; x=1796751752;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ABMJK9yGucpmzJjbnLrU2tmLmsD8crf5MwIT6j+YNgg=;
-        b=terA7JFvIfUJGSTrcJ8CdFKywyjg+l31VMmwE8KH34J3M63aXB5xa9ykxwUxHGUxim
-         c5D7AVbe8SYknFmaRRRs8zwzNzGWckzhbaK4qYziDJNNpQrHto6wKz/OlG1szRQCooqR
-         LQcd08XlMW1vbAmtaJVWboQgEdQyYlzT8+h2si0j1M3onaJVH8K2H84A+4g4MvHwWgEl
-         0v2sd70QnYFxrMjhGuITNSgT1ospuvhq78OEFtkoMAcXaNVziEoYymd/2qeirQfs4dQB
-         EdbkpDKbWYPmMEjdXcTGDwTu8CekMmg8JD8DCaDBuSE7hpFZG3seQxsT0p13nRLs1JGC
-         lXtA==
-X-Forwarded-Encrypted: i=1; AL+hErED4jm3UIXInHRW9fywF3r5M4SqNUQxufvQhs+6BcX1Rw+uUDfjv2A+xxWsdtMaWkuO8NaC4BjyS755UI1+@vger.kernel.org
-X-Gm-Message-State: APuU4Z+6IiyojtEJjxz1VxKpquWz3suNDAYPSTJ1mRu8VS0Sc1418oqH
-	8aX3BiiPHm6+Dzl0OLUITHLdNFdO5JxSHW+lD1eCSvrhk5QuDoyuRk0L65ySp1id5aRiEc3eQrM
-	1JxEBnkXE9g==
-X-Received: from dyaw26-n1.prod.google.com ([2002:a05:693c:415a:10b0:359:a8c8:38e2])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:6018:b0:381:9593:9984
- with SMTP id 5a478bee46e88-3857151d6abmr34216667eec.37.1796146951228; Tue, 01
- Dec 2026 09:42:31 -0800 (PST)
-Date: Tue,  1 Dec 2026 09:42:06 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=Lr66HLxh
+X-Envelope-To: linux-arm-msm@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=/74EB8mnnnmMnfHZCM+jZVfaqjV388LTtcLZN+jXiDA=;
+ c=simple/simple; d=packett.cool;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796147896; v=1; x=1796752696;
+ b=Lr66HLxhLW2s0lz8amkn40IJxG8wNWJSjI22YusbAjSsX8azUl693b1dwEQ6G6g/BUa21BHM
+ ZKq8oDrtS4ywQgRN3Dw6fFL3VzTW1i/qJZktD3X+rGPh1ZXBmj2nwnMie7D8efqQJg+XCWMvPDC
+ UOhW9FOSjU5Md+PpMwc5gA5/4CxKCWgQyQZWxCjboVZ+Qh1Esepw3Iyzqi4rty/yKXsG/t6dGqu
+ Mte03tTt0wx4JFDOHbVBDSLrCtDryLh5y1QKzJupunVGmjq9wKXQVGgbgSdgdDWCAAMqFEmYYUE
+ T/xXxk6gX8TWM6yHzfN4+sJEUeVEaJCrFXx/fVg0fLeqQ==
+X-Envelope-To: linux-arm-msm@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 273f106e7cea212e;
+	Tue, 01 Dec 2026 17:58:16 +0000
+X-Mizu-Trace-ID: 273f106e7cea212e
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <8ce228b8-b148-4454-866f-64099c34e9ac@packett.cool>
+Date: Tue, 1 Dec 2026 14:58:08 -0300
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -75,85 +59,87 @@ List-Subscribe: <mailto:linux-arm-msm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261201174206.1431879-1-irogers@google.com>
-Subject: [PATCH v2] drm/msm/dp: Return MODE_ERROR in dp_display and drop dead
- eDP check
-From: Ian Rogers <irogers@google.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov <lumag@kernel.org>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: Guodong Xu <guodong.xu@oss.qualcomm.com>, Abhinav Kumar <abhinav.kumar@linux.dev>, 
-	Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
-	Marijn Suijten <marijn.suijten@somainline.org>, linux-arm-msm@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
-	Elkin Cruz <elkin@google.com>, Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC 2/2] usb: dwc3: qcom: Vote ICC DDR bandwidth based on
+ connected device speed
+To: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>,
+ Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Pratham Pratap <pratham.pratap@oss.qualcomm.com>,
+ Jack Pham <jack.pham@oss.qualcomm.com>,
+ Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
+ Peter Chen <peter.chen@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
+ linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261130-dynamic-icc-voting-v1-0-1a05a5320adc@oss.qualcomm.com>
+ <20261130-dynamic-icc-voting-v1-2-1a05a5320adc@oss.qualcomm.com>
+Content-Language: en-US
+From: Val Packett <val@packett.cool>
+In-Reply-To: <20261130-dynamic-icc-voting-v1-2-1a05a5320adc@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-msm_dp_display_mode_valid() and msm_edp_bridge_mode_valid() return
-enum drm_mode_status, yet both returned -EINVAL (-22) on an invalid
-parameter check for !dp || !mode_pclk_khz || !dp->connector.
+Hi,
 
-Today neither check can trigger because drm_mode_validate_basic()
-rejects mode->clock == 0 before bridge .mode_valid() runs, and dp and
-dp->connector are initialized before mode validation. Keep the guard in
-the shared msm_dp_display_mode_valid() helper but return MODE_ERROR
-instead of -EINVAL, and drop the unreachable check from the static
-msm_edp_bridge_mode_valid() callback.
+On 11/30/26 2:41 PM, Krishna Kurapati wrote:
+> In host mode the actual transfer speed is not known at probe time. The
+> DDR interconnect bandwidth has historically been voted at the maximum
+> (SuperSpeed) value unconditionally, wasting power when only a
+> Full/High-Speed device is attached.
+>
+> Add a USB notifier that fires on USB_DEVICE_ADD / USB_DEVICE_REMOVE for
+> devices directly attached to the DWC3 root hub.  On addition, inspect
+> all USB 3.x root-hub ports via xhci_portsc_readl(). If at least one
+> SuperSpeed connection is active, vote SS bandwidth, otherwise vote HS
+> bandwidth. On removal, drop the vote back to the idle/unknown level.
+>
+> [..]
+> @@ -749,8 +828,12 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
+>   			qcom->current_role = USB_ROLE_DEVICE;
+>   	}
+>   
+> -	qcom->dwc.glue_ops = &dwc3_qcom_glue_ops;
+> +	if (qcom->current_role == USB_ROLE_HOST) {
+> +		qcom->host_nb.notifier_call = dwc3_qcom_host_notifier;
+> +		usb_register_notify(&qcom->host_nb);
+> +	}
+>   
+> +	qcom->dwc.glue_ops = &dwc3_qcom_glue_ops;
+>   	qcom->dwc.dev = dev;
+>   	probe_data.dwc = &qcom->dwc;
+>   	probe_data.res = &res;
+> [..]
 
-Found with Clang's -Wassign-enum on an x86_64 allyesconfig build; Gemini
-helped analyze the callers and prepare the patch and commit message.
-Compile-tested on dp_display.o and dp_drm.o with LLVM=1 W=1 (-Werror)
-and -Wassign-enum; not runtime-tested because Qualcomm Snapdragon
-DP/eDP hardware is not available.
+Seems like it might be registering with a NULL function ptr or something?
 
-Signed-off-by: Ian Rogers <irogers@google.com>
----
+CONFIG_DEBUG_NOTIFIERS's `!func_ptr_is_kernel_text(nb->notifier_call)` 
+check fires when busses are probed upon booting:
 
-Notes:
-    v2:
-      - Return MODE_ERROR instead of MODE_BAD in msm_dp_display_mode_valid()
-        to match the "invalid params" error (Guodong Xu).
-      - Drop the dead if (!dp || !mode_pclk_khz || !dp->connector) check in
-        the static msm_edp_bridge_mode_valid() callback and drop Fixes tags
-        since the checks are currently unreachable (Guodong Xu).
-    
-    v1: https://lore.kernel.org/r/20261119171046.1536673-1-irogers@google.com
 
- drivers/gpu/drm/msm/dp/dp_display.c | 2 +-
- drivers/gpu/drm/msm/dp/dp_drm.c     | 5 -----
- 2 files changed, 1 insertion(+), 6 deletions(-)
+[   17.606811] xhci-hcd xhci-hcd.1.auto: xHCI Host Controller
+[   17.606825] ------------[ cut here ]------------
+[   17.606826] Invalid notifier called!
+[   17.606833] WARNING: kernel/notifier.c:80 at 
+notifier_call_chain+0x80/0x1b0, CPU#0: kworker/0:0/10
+[   17.607029] CPU: 0 UID: 0 PID: 10 Comm: kworker/0:0 Tainted: G     W  
+          7.4.0-rc5-next-20261130-uwu+ #250 PREEMPT(full)
+[   17.607034] Tainted: [W]=WARN
+[   17.607035] Hardware name: Dell Inc. Latitude 7455/0FK7MX, BIOS 
+2.13.0 09/19/2025
+[   17.607037] Workqueue: events_freezable __dwc3_set_mode
+[   17.607045] pstate: 61400009 (nZCv daif +PAN -UAO -TCO +DIT -SSBS 
+BTYPE=--)
+[   17.607091] Call trace:
+[   17.607093]  notifier_call_chain+0x80/0x1b0 (P)
+[   17.607097]  blocking_notifier_call_chain+0x4c/0x80
+[   17.607100]  usb_notify_add_bus+0x28/0x40
+[   17.607105]  usb_register_bus+0x88/0xb8
+[   17.607111]  usb_add_hcd+0x144/0x4b0
+[   17.607115]  xhci_plat_probe+0x4f4/0x6f0
 
-diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
-index c0c150e2c575..e01a43b17ca3 100644
---- a/drivers/gpu/drm/msm/dp/dp_display.c
-+++ b/drivers/gpu/drm/msm/dp/dp_display.c
-@@ -759,7 +759,7 @@ enum drm_mode_status msm_dp_display_mode_valid(struct msm_dp *dp,
- 
- 	if (!dp || !mode_pclk_khz || !dp->connector) {
- 		DRM_ERROR("invalid params\n");
--		return -EINVAL;
-+		return MODE_ERROR;
- 	}
- 
- 	msm_dp_display = container_of(dp, struct msm_dp_display_private, msm_dp_display);
-diff --git a/drivers/gpu/drm/msm/dp/dp_drm.c b/drivers/gpu/drm/msm/dp/dp_drm.c
-index c1e4147bfef1..c21e2bf4f22c 100644
---- a/drivers/gpu/drm/msm/dp/dp_drm.c
-+++ b/drivers/gpu/drm/msm/dp/dp_drm.c
-@@ -249,11 +249,6 @@ static enum drm_mode_status msm_edp_bridge_mode_valid(struct drm_bridge *bridge,
- 
- 	dp = to_dp_bridge(bridge)->msm_dp_display;
- 
--	if (!dp || !mode_pclk_khz || !dp->connector) {
--		DRM_ERROR("invalid params\n");
--		return -EINVAL;
--	}
--
- 	if (msm_dp_wide_bus_available(dp))
- 		mode_pclk_khz /= 2;
- 
--- 
-2.56.1.839.g22a8290db9-goog
+...
+
+
+Thanks,
+~val
 
