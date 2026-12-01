@@ -1,166 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.33.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796163774;
-	b=nImLFWWVsfef3gbIgbwr2V+oOzWarIlmN4e8LRofZxmUlLIUOZQbg14dso51TdcLWlms
-	 UxkoXPMZr8BQgdWLrAaCEEfJa9RPL1Wgt2TMLEbir6g+LAj4XRr49dzxT9aJqkS7Hrdh2
-	 fXAB80hdsvI6lB2GRygcG3zJSczwy9LQ3g0cVeUT5l4/wD6BIhlkcjIHgpfX8tCoMv6x/
-	 D2jOUn8t2ne9c8Izl8Ty4hwsjUiODJywC5qR8HrO491uBlPr3CUktIu5oZ1/Q6B+u/Wd7
-	 u2RgjG/fCtYaWvZbLPBIM8dTQJtyUECmpMU1oFN4xO3P6QUCbBHDE0OTp4wkFkwzuFA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796163774;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=uh1zzW1DevJRG3qxWNgHDGOyTmzPGrKzzVmVaTvNvlg=;
-	b=h/0YsREzVUjxmbDbNep25nQ6DfooRtL5G+20L7tdhZORmSu+PDNDXBfQIHClP0upoL2A
-	 WKRr6GHCxjtuc6YpV38atqv1+Qbe00Di3WuCsQbsgfT+gPFza2F+e4CHeOWNh84ticBMG
-	 r5WoVRgPRwEjJR8Kr5J6/B8Q8NRF/KyUOSLEgvvdnnoL1XqEpfMaDyREJLH+bC53NviRw
-	 kNfVizXdHXTOxj21Mhp2lnTd2XaeG3fNNOimXQeHHzGWSDZtujDzDKbNeJ6CSFyPJzirS
-	 GAm9dYdfXWgvrG9RbihC2Rmlxr88xVDv+MiGLkB1jhTAT0oKI8BQZJg8Ow8MPjZ9rug==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hotmail.it;
-	spf=pass smtp.mailfrom=hotmail.it;
-	dkim=pass header.d=HOTMAIL.IT header.i=@HOTMAIL.IT header.a=rsa-sha256 header.s=selector1 header.b=e9rVoUwB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.33.15
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazolkn19013015.outbound.protection.outlook.com [52.103.33.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796164453;
+	b=r7rBb/Q0YxDaGXcufQr6uGu9AtPEi7iydWAWYFB30xXUpLtaMCj7vIgeLFDkojIlLTXE
+	 osSf41m/dDwbNGy3//qO7d/nyUeIHjqJp1gJdfLWbaAI/lu2lgcKc9P+bXQtNmQDmusBv
+	 nOB6M/nydywN/0fhwEECQ4xcJxc8XjH/sDk8thlOScOrk9FwGbuqUEluycDyLaLXhypbA
+	 TZ0VypsM1+w1bsYWQeXwd2of93u6u1pbXxv080fRH6R/gdFWylhTHzqvDTkb/lw2FuJiN
+	 4XEUn9jYcdG+DvsvkNWjxG9XsNk/2eT1pN1ejGzwuJWXEbHE1UxMiwmCp3NZeFGeKSg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796164453;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=tscgBkvy+q9SUSat8VGtFJUQYbUzMsU3d4trEEEZXek=;
+	b=VE/mwt79GjuEI4eSmT+060nUzU62sUq78yWUu57PwV/qdUC7GTvsC8Ut5vSn6e04rezT
+	 7ncQ75jpOMZWClNi3uuu5h25wCbP4PaQBczeOlavfmjp6Go8r3EMzus/cF8kxkZpNWB/5
+	 HL77a3D3QA5nyy0P6u5DjN6/zEMaPmxZyH6Y6Rh45SObH4KJvQmb3pvhbZDKNGk9po3Yl
+	 gOOmHh4PByakay8a0hEJxQP98t3XAnMyFxjB5EpbDmlSgLzo5sCGwULIZ/dKRvnH63QcG
+	 AGk2KJ5yXir7ifovisiY3fpZLsS48w342CEgvOVmcn+gKp9vfynb5wWgrIwkOqC3jeQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nWe4WQQ2;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QxVLENa+;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0130606A329;
-	Tue,  1 Dec 2026 22:22:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0130606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D791606A322
+	for <linux-arm-msm@vger.kernel.org>; Tue,  1 Dec 2026 22:34:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D791606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=HOTMAIL.IT header.i=@HOTMAIL.IT header.a=rsa-sha256 header.s=selector1 header.b=e9rVoUwB
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=eYOisAX0S5qnSOss237ZIolZCzoSt0sDvojWML2+oNov567nrEaUShm64cqhnI2vMejII3vMsGKcUBr5NaEekTWmJOGN7uduVVrNygGrZ3PEOuhdB1IeMJug9BG/tipqqoGauUeMmV+68NLvsPGZ7f9LcdH+b+Q2tTCS8pPRmnOKONJBxcD/2l25gDwOS/em6/p9eJmPsmZ/exLP2KWCLiIDAn3kyP80F7KBmeVkZLx6Ffva6z/7GNhIW7N6XsC0J4QkHxV3wihJQxPGVbA7h6PIuf4i5woqoKoLTwoQtgRE2n+FyKTHkaGWP/1ixJgp6suey8pySbgsAGdsOGDNYw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=uh1zzW1DevJRG3qxWNgHDGOyTmzPGrKzzVmVaTvNvlg=;
- b=QCi4KHKRjD9PQjGl7Nqf4ZiacfxGFtw2xemwpQmzjipX4/xiksJyV/humZs4WmUvSftMM7rQOuDt/PjK/sZDZSvWCPfTKTHpPb1BCyrmPuXsx476I3ZgAVCjPm2qm32h/sk4ZQaORkzwRXfzcP6lUOSThUgnCQO5WxaDyxbojwVFGGrdJbUYPsxdaBJ0rIEgNDqYlVcqB6UpYTr0BARYS8vMXXNs/Y9WNlyX+PaIQW1fEyJx3lTfbx/XcOT/HacPz5ZmK+Eu8+5InkMANDW+zDNNfQpwb9L5mPLcwSchavurCOdgECfw0CEz+R5+msQcPtdeJM5FHksApmk62ZuhxQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=HOTMAIL.IT;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=uh1zzW1DevJRG3qxWNgHDGOyTmzPGrKzzVmVaTvNvlg=;
- b=e9rVoUwBcbjMNg9UkpFOSqNWqJH3RoW3hVxG6BPPFw4QVqNPbs0SGcpIXjRZOzSH8mF0PsHBEnZETX5/gIZ/AXuI433rDwNZB9fPK/5uayjre1rtoQ6JOQHarPqV/kKBsebZJWFCMzKksmGguqGwSfEXGZJthcRKbGA0bfZoqFv9JjBu6GAHKEQZp8z5jpwOWV5/cOGaQRyzPd8AGf59e3TSVNA/wR+WpkwXH8w5Jug3+yy0nP4rIVN9WY88qbYkNfrMBZBlDB8RsVcQey4HVzArWpYr4RlZBEATwcQugH//VDcOQ5GsmSAUO0wDAprXh4MXCwLpL7+8f+3xssWbYw==
-Received: from PRAP251MB0706.EURP251.PROD.OUTLOOK.COM (2603:10a6:102:294::21)
- by PAXP251MB0334.EURP251.PROD.OUTLOOK.COM (2603:10a6:102:20b::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 22:22:51 +0000
-Received: from PRAP251MB0706.EURP251.PROD.OUTLOOK.COM
- ([fe80::830d:4c6d:e6b7:769f]) by PRAP251MB0706.EURP251.PROD.OUTLOOK.COM
- ([fe80::830d:4c6d:e6b7:769f%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 22:22:51 +0000
-From: Marco Mattiolo <marco.mattiolo@hotmail.it>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, Rob Herring
-	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
-	<conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, Bjorn Andersson
-	<andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa
-	<abelvesa@kernel.org>
-CC: "linux-input@vger.kernel.org" <linux-input@vger.kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>, David
- Heidelberg <david@ixit.cz>, Marco Mattiolo <marco.mattiolo@hotmail.it>
-Subject: [PATCH 4/5] arm64: dts: qcom: sdm845-google: Group touchscreen pins,
- add mode-switch pin
-Thread-Topic: [PATCH 4/5] arm64: dts: qcom: sdm845-google: Group touchscreen
- pins, add mode-switch pin
-Thread-Index: AQHdgeKARdoaXww+wUigiXvm69WQKA==
-Date: Tue, 1 Dec 2026 22:22:51 +0000
-Message-ID: <20261201-crosshatch_touchscreen-v1-4-1bea3e2ecaaf@hotmail.it>
-References: <20261201-crosshatch_touchscreen-v1-0-1bea3e2ecaaf@hotmail.it>
-In-Reply-To: <20261201-crosshatch_touchscreen-v1-0-1bea3e2ecaaf@hotmail.it>
-Accept-Language: it-IT, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: PRAP251MB0706:EE_|PAXP251MB0334:EE_
-x-ms-office365-filtering-correlation-id: 0cfe5117-ad33-4083-7bb5-08df4ff9a342
-x-microsoft-antispam:
- BCL:0;ARA:14566002|55001999006|24021099003|37011999003|25010399006|51005399006|25031999004|31061999003|38102599003|8060799015|8062599012|19110799012|15080799012|40105399003|102099032|3412199025|440099028|1710799026;
-x-microsoft-antispam-message-info:
- =?utf-8?B?KzJKY3plbklQSTJxMUkzQ3gxbjBTMmlpODA3amVVQm1FaDFLdGMzMDhOSCt6?=
- =?utf-8?B?Um1ycFVteGVJR01nVHB2NnliYm1FQklzcDRHWmU5TnRnZENBZFpIRXRwa245?=
- =?utf-8?B?UFhTQTMrZm5SMGs2QzB5STVycm9UWDBvUmlPMGdoRVVlR2lNTVFUSFVrYTVo?=
- =?utf-8?B?YVR1cmpWQ1c4WEVCdUJVY2RCZlRMT1hPVXM3NFV2aFZlSnJHQnk2Qms5NU5l?=
- =?utf-8?B?VjhaWGt0MllwdTdYZ1lzcGVTeVZndktWejhDWXdYRVZjeDQ2UkFCN3h3WGoy?=
- =?utf-8?B?OXVCeUtzZzhzb04zM3ZiRkxueXpURy9DL2NjbUtIZWltc0lOTm9ESFQ5eG9Y?=
- =?utf-8?B?blVqMktrcUlHbHQ1WlM4YVdFc1JZdSsrZUlwSGFwUkdLbVE5VnQrU1JLMFI1?=
- =?utf-8?B?cG9YSWFmWXhTdlRoY2pnZXN4V3VDM3ZiL1JvMTVqcFQ2V21zMkx4UjZsdnpU?=
- =?utf-8?B?cWN3NGI1bGhSMXNBdE0wWWxQR3lLNlAwdE9IeEVIK1pKNy83Nk1LM2FwaTNB?=
- =?utf-8?B?OExxWENiMWRESWo0K05PTm1wTlBuaThVaVZaL2N5ZFVCclJiKzJ4Ty8zdDlI?=
- =?utf-8?B?WHdTeGU3NHU3K0VLRDJCT1JQZ1duTFRDcitVMHA4bHVPU2s2UmZVdkJWdzNo?=
- =?utf-8?B?MmFMZG5Ua0FLam5IVWtsZVNNbXI2cUswcGN2eFFBVUxibE1LT1RHWkpVbHhw?=
- =?utf-8?B?WFFHOG1OYWF4d0syYW1PV01BL0xVYi9yekVwbkRXSnMydG13RFFkZmxhT1Q0?=
- =?utf-8?B?WWRQUzdGa0hDeUFnUmc2MXUzRndaT3I1bXUxSUVJSUxJRmUzcXpHbXdlYy9U?=
- =?utf-8?B?SnJCS0RFZW9Db2lxWDVmWUVVcGdEUmdTUWhjTVptRWVQbDV3aFl1ZlZ6QjI2?=
- =?utf-8?B?dnZXcWhEOUIxZlRIYlFNcTVUSzNOb01DKytqbFZNKzdaZk9KMzBDNmVoeXdv?=
- =?utf-8?B?QjNtNGw3ZUE1SW11dlNWSlpHL2NEU2h4RkRKYXBZbEc1TS9IL2U1QUVlTjZH?=
- =?utf-8?B?NDF5Y3puV3FDeExjSUVyMld6bFB5ekcvRzZhNWpRZVBYSmpXcUx1SGtjbmVG?=
- =?utf-8?B?YjFvUktmQVBHWUJXU01DQUJjVkRZRlpkV2FVMHZJVWc3UnR5YU1jM1BDZVNm?=
- =?utf-8?B?MTlneFhVbFZSNmhZWGo4THptVHo2ZSthSWY0QU5LUDgrV21XekFnd0k4cWFl?=
- =?utf-8?B?MGtRZCtJQ0R0MU91MDVpMmlmUldyNFFmeUdmeVptcmJhakErK2hyNDlvcHZm?=
- =?utf-8?B?Z2xncjBOaUhCU1oxZUdkYTZubjZXbEVLYUVnYmxKc2tkU01YclY2aW1CbjlN?=
- =?utf-8?B?bFFXVmhETVBDcm5obThjdmhpME4rNVc1c2ExUXNuSWRnVWMweHpDWEpJVEtH?=
- =?utf-8?B?ZXdKMDEwZXF1L0xnMEhvb2JRRU5oVzhFY2laYko2WmVqTTlkbXRBM3p2R0RG?=
- =?utf-8?B?WGV2N25wd3ZJbSt5U3NqRHo2OWZKbUlaU09rZENBPT0=?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?bEpJM0xZQjVjMFByVDI2czY5YS9ZTHk3YWx2WFBGeGY3eEYveWZ6bXBIbkV5?=
- =?utf-8?B?VHlZc2tBUlZTMVp6Q0NqZkVrQXhUaDM4cmxpU3RpUzZXR3J3eXcwbUo1U2RZ?=
- =?utf-8?B?b20rL25nUmtQUGNpZkUycWVGaTA5UXc2d255d0RuUS9BUVB4OTlQOTVGbzRC?=
- =?utf-8?B?SUlpYUhLQXR6UTZyRGE3R2tNaTNmbkcwTkFMSWJGeGJ4bkdMUURaVnQwSGp4?=
- =?utf-8?B?cEZzeTQ2TWh3RHc1OEkvVHQ3SFQwVGVRejVyRi8vKzl2RTd4WENKTjNNcWdH?=
- =?utf-8?B?MWhLYmJIWGwrcXFld3BhQXdJSGRuYkwzUzVzL2xRYU1JTTNNZ1E2b09WQXRI?=
- =?utf-8?B?ZVRITW5hUGY4R2xWQ1RxdXN3TmYxWXZjOUpEZjdTNmNKS0dVK1JBSVR2alR0?=
- =?utf-8?B?d2xGNWpPWUczNjZMVi9sV3J0bytWTVBscDBtY2JHY1YxaWFaemtabnFJNlBX?=
- =?utf-8?B?enpmUXFHYm1nQlpkREdlK1pHdEpoMW1UUFhHVFNrTFlCamVLOUh4WDYvN01m?=
- =?utf-8?B?Q0I0eDA2K00rZ1VwdVZJRmt5NXpnNGp1K2R6YjkvOFovb0d1c05DbWNodldN?=
- =?utf-8?B?dkRnWmszTk1ucVRjdG1pa1RVK2Z3ajBMRXdpQjVJQ1krSlpXSUNlWTRUSUlB?=
- =?utf-8?B?eVI3WUs1a25ISHRiYlpOU0NTNFNHMC9YR3dCbjErUGFHclZ6ZVQ3SVBwd1hH?=
- =?utf-8?B?NmpvNC9JV0FVQVdzaWJVOUdkdjljK2prMFJFWVkwUlhYM1F5TkprNHZzeHVj?=
- =?utf-8?B?YnBlcWZoa0JqQU91L3Q5ZDljd0RIS3grOGEyQXMvK2pzd0d6SUJ5T0ZVeXE3?=
- =?utf-8?B?WnZWcE9YNzF6Z2lhaC8ycnF3cEgrZUhGR1lTc0pTbjB3TFBlSzVsRGtkQnBQ?=
- =?utf-8?B?NHJmM0w5NHA2S2ZqNGg2L0RmeGhGb09iaHJMVnJsSVVxTkRVWkxLNm1oYzBB?=
- =?utf-8?B?REJKWDlEY2s3YVVaVTJQd05Oa2xHMTI2L2Z1Skhob1dLM0JrMjBCNC8rd1g0?=
- =?utf-8?B?RVdhZDB3OFdkUm5uU1lIMW8xQVRtZWNmMW5lQjNjN1liSCs2VHQ0MUZIQzkr?=
- =?utf-8?B?eVJPdzNkSVFTVXZFODEyaldoeVRBL05PV0RXS1VBZDVUZE00MC8reVljMVVI?=
- =?utf-8?B?VzhPTTRuMUVIVWRTbUpwdExSZzZ6ZGx3Yys2VHVScTFvVG9RMGk0L0JGS3I1?=
- =?utf-8?B?dlRFNng0NWZnbFFoUXovelY1cEF0Zm9KUVN5K2pZTW9Yc05JN3d4L1BjeUw0?=
- =?utf-8?B?Vk8yN25aWWgrendVZUNXakxjaXhPOURGcUc4eHRtek1xNmFWSTkzV2psN3Zl?=
- =?utf-8?B?RndGVFVyWnZQRnBoWEh0WVFaRDVCUjM2bjM2RlZnRFVWSnhRbnFXcDFMQzVk?=
- =?utf-8?B?U1dzclhVME1tc1hyTXQ3UkU5UHhPTjk0Skl5THhJQlBQVER6TkFIYitvSEE4?=
- =?utf-8?B?aTNaUVU0c1hGa3BzbkxJREJJRHVMd3JGNnpqTTF6cXlBcktFOWcrYmVLSkhu?=
- =?utf-8?B?NjJjWkZ1SFZ1L1MzOHc1bW96d3BkeFpXc1g4K0dlaDU4RGl3UmIvdkhFL1pj?=
- =?utf-8?B?TDBvUGZYejVRWU5ES1g5OFFpekdYeGdmRytZU1BOZWV5WWMxVWROQklJVDBG?=
- =?utf-8?B?bkwxU0RSeXNZMzVaNERwQUNnazhGY0pLWE9MbU1OYUFEeVhDai9NTkEzRHhz?=
- =?utf-8?B?Q0RLSllrV2ZleHNWcksxaWJ0VVZBazRONlpsVHZ2VEZJWERVc241cFkzUVYw?=
- =?utf-8?B?dG5XUUh3dnpEeEFORUhOUnRmcjlFQzJyekFxRDE2ZDU2dm9OK0F1WktqLy96?=
- =?utf-8?B?VGlxc2k0allyWEhkUFRNZDNOTEkxTi9uNHF2ZGsrVWV1YjA3aFhndGhXWkJr?=
- =?utf-8?Q?2rxXVDezS6Iao?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <11E9C05DFB8894409054D848367E8A9D@EURP251.PROD.OUTLOOK.COM>
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nWe4WQQ2;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QxVLENa+
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1Ks8tE1066545
+	for <linux-arm-msm@vger.kernel.org>; Tue, 1 Dec 2026 22:34:12 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=tscgBkvy+q9SUSat8VGtFJ
+	UQYbUzMsU3d4trEEEZXek=; b=nWe4WQQ2AgaI7c/ZKszmhhnlwMJXWSbt4+wbcN
+	aGqBsDCcvUuz0WM2nB2pLLeKgYQ2Jb8T7XFgm5GKLFtDdjouRdQfjaF4vywv+452
+	snVQtQzJubpCJB/4UweSWX0KEArqPF+0PF357BmLNC34LkOs643KIbLzXvFbLQga
+	MnFrFapzQrY98/5v/NXNheFExuxQSUU5Qitzr4OyfMng3NRslmYSOCvo9p9Cb4ko
+	6Ec17sCzA4kAKwipdb/3eFbmBjk+EB37ilFHv1CUwPyT/JgVJc6mpjY/jnHbm05d
+	Ik4VB9xBN35p+/dc5XNS2IlTnqm9rPFT8OsSo4FdJlvDtmbQ==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja5p9g9rp-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Tue, 01 Dec 2026 22:34:12 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-382af5cfc58so4846149eec.0
+        for <linux-arm-msm@vger.kernel.org>; Tue, 01 Dec 2026 14:34:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796164452; x=1796769252; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=tscgBkvy+q9SUSat8VGtFJUQYbUzMsU3d4trEEEZXek=;
+        b=QxVLENa+zhmwr/DpnX5N2iXaQ7tQ14myYolqOHNfMYSh+llcj/62nDuOxYe4i0soEh
+         I+jwfTJpvdi4cuzCP2fwsweIlsDb59DgoCe1rKEs79tdlWFHsVtAeWNh27WjC10k4due
+         lvFwUB0rwqZCswfMWZwRj0v810D2R36q269ddrNL/CIU9wpdoV0qdO5oL3iR0YgD6tf/
+         J1sGbzmHz+SLmB8XRyfZT0YOXm/Rsy9VGJ0GYhy5z4yam+qEg6iWXZWgJLOk4B5p59gT
+         GqN4IVwPUQEmd4h32Wg4H4HXP/G0QzT5Y5ZDHonF8SFokP0KkFn4/rsLN3MuQw9Mhfr8
+         4d4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796164452; x=1796769252;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=tscgBkvy+q9SUSat8VGtFJUQYbUzMsU3d4trEEEZXek=;
+        b=xCiuuE0ZxcYb130AmslN3AK0I2VdPTIaFoFeNA/Ev23TWuk/Yn2GLF15R1Ik4gJ1vA
+         wLRku7xgDVQbGSxaVFZ5uaR6uSSBnIMdhopufK/VEsTK4c8LgeRYpSzHIhoiLQ7YHkaC
+         2RlarkTiyTv3eRMzaV6O2HAf2X2Ai4MSzt4YoDZlU86JRv05rbyn1iDZv6/5JPStxill
+         6RCorQ0HgDFOVkTFeiYl0wapIs9ELyY2tALxthHJ22rZmpWbpp2pbchsT0ZCgpcvadHc
+         loVEWWuWbAV5ehb4Dpuf8Sewf+7YjEWKNNqqCmWNqbYFc5zRQSlQSNibYGmeXa/mKy3n
+         GZ0g==
+X-Forwarded-Encrypted: i=1; AL+hErF9/DX7S6AD0LzFMtykqU4hS8xgZ8RmfVGFOfQaRn+QyuXSBhCado3/XGzqf4REQ7NZbcAGRxDFs/MpkZ8G@vger.kernel.org
+X-Gm-Message-State: APuU4Z8mzC79r7XkGhiNFaPf9/ABV6AAhLI/SeDbN7bnjXAKq8NDsh7Z
+	bhyi6hVvTzh0PBD8WD2okLB+OZd+Lm9IMU02Tn9YCgH3SssKA5fuzUFRt7LgM4w+3sNDdFsrHEx
+	QURdvuekqXp75SUwz8DRtNCPDkGF62ylk0GW0qbtQRmG0NLonzYFWFXIEHoGT4Atr+Yai
+X-Gm-Gg: AZFdTZcYWxAXXd15ubh1qE1wRK0hnoL/4jbfcIe0yiR0iNOZ3788TrgpYDvaNWsTbRD
+	+n+h8ZTghof3Yaa255xYsHJ86cSeL0oyXmO0Nzhn5w4x4qgJ9iMmT00i10K7s1X59hfweUc80Bh
+	nQZj5dI7bpta+dk3uubByP5tV0uprD9pY9VfObVfpI2lA7zku4r6V8UKdHt1B7FBKxUojro6Zy+
+	DFL+szBxwk1RNCEdwGu2wyeX1LIBBC9jsYBaqM/dOXQis7VZl9l/fOUFGXCsE2oN4yqgFZ+5i3s
+	CD0GwfMUkWXDvXEuiVDG7YZTDUVbSQREkpE8nyht39DOCsIiioO+UWK8zcp9KG+oidDET1+Xygo
+	3xCghQCyo3C70Diz9VJXGDQZuKpppBDfmNLz/k6rKltO4Pya6Yonux2NdC90RHPzY9thfbsDveU
+	dc7WDTMTs=
+X-Received: by 2002:a05:7301:1506:b0:386:a554:1074 with SMTP id 5a478bee46e88-386a554157emr33489345eec.25.1796164451584;
+        Tue, 01 Dec 2026 14:34:11 -0800 (PST)
+X-Received: by 2002:a05:7301:1506:b0:386:a554:1074 with SMTP id 5a478bee46e88-386a554157emr33489303eec.25.1796164450837;
+        Tue, 01 Dec 2026 14:34:10 -0800 (PST)
+Received: from hu-kuldsing-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38707b612cbsm48570539eec.4.2026.12.01.14.34.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 14:34:10 -0800 (PST)
+From: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+Subject: [PATCH RFC 0/2] Add support to display QTEE/OPTEE secure logs on
+ Qualcomm platforms
+Date: Wed, 02 Dec 2026 04:03:38 +0530
+Message-Id: <20261202-qcom_secure_log_rfc-v1-0-9eaf98f14605@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -170,58 +116,548 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-fe3f5.templateTenant
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: PRAP251MB0706.EURP251.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0cfe5117-ad33-4083-7bb5-08df4ff9a342
-X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 22:22:51.3690
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXP251MB0334
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAEJLD2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIKFbmJyfG1+cmlxalBqfk58eX5SWrGtsYJKYmmJpmmSWZKIE1FlQlJq
+ WWQE2NVopyM1ZKRYiWFyalJWaXAIyT6m2FgABKvxrfAAAAA==
+X-Change-ID: 20261202-qcom_secure_log_rfc-304aed95b6b4
+To: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Authority-Analysis: v=2.4 cv=Ft6QbGrq c=1 sm=1 tr=0 ts=6b0f4b64 cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=NEAV23lmAAAA:8 a=EUspDBNiAAAA:8 a=Fz9So4aP_TtSPEGc40cA:9 a=QEXdDO2ut3YA:10
+ a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA4OSBTYWx0ZWRfXxhzih8cusKUQ
+ 2TNGVkC0XSKQ9Q4Y1zxtOThTa+7DmYltwxkBKxvdIYV9iApiE33TYLM7RqMGXKNSH6Y4JnLKWcm
+ vAn+ZruLocfueiGsF2T1xQKV52Pk1ns=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA4OSBTYWx0ZWRfX21xhIsdwK8jJ
+ KKwkI2BNnutWXbX//JPTLZv/OS9X+/rq1Io7j83d0HVGW64ZIEAcmUlEr/8yzw1xMjD2ui/7MkD
+ i3N0HZEkY0dF1jFwkTsf3ZuHZaEmeStF69CxIL1JH/C+C/4I2HcqiCzJBgoOkb++Vw5wKkCakSg
+ 8qLLUDUycSrDkp/+Torqkaikbu2uz8sXtXeJblKmuvTMphRJk+NRF1jiDcnbQV+txD0D09dg0lX
+ 6R+tK5epwrsJKzyknXMgPXwN9OqtSa9FLfZx34Y5ykjLEFCJWNy0NdFT8ysKk45ra5JqxvUXxmG
+ EsQA1avl8Zwv8r/FGgiE2/FwK61oEK9rK93KvXahHM0fP5DGDsOSbJbpMtAiBNsu3DriVV6fUD5
+ 8IMBej2fNH7LjpMiL15UD3TwMAVb8Mg7EdN0P+rWc7pYOT79BHmNej83R9xm+NE/yi4RSYZq8ZE
+ weSqAP4mbGkpnvM09RQ==
+X-Proofpoint-ORIG-GUID: 56J2YlIuK-OaGVFhe8B28SgWwd-8AV9l
+X-Proofpoint-GUID: 56J2YlIuK-OaGVFhe8B28SgWwd-8AV9l
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_04,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 phishscore=0 malwarescore=0 adultscore=0 suspectscore=0
+ priorityscore=1501 lowpriorityscore=0 bulkscore=0 clxscore=1015
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612010089
 
-UGl4ZWwgMyBhbmQgUGl4ZWwgMyBYTCB1c2UgZGlmZmVyZW50IHRvdWNoc2NyZWVuIGNvbnRyb2xs
-ZXJzIG9uIHRoZSBzYW1lCnBpbnM6IHJlc2V0IG9uIGdwaW85OSwgaW50ZXJydXB0IG9uIGdwaW8x
-MjUsIGFuZCB0aGUgQVAvU0xQSSBJMkMgYnVzCnN3aXRjaCBvbiBncGlvMTM2LiBNb3ZlIHRoZSBy
-ZXNldCBhbmQgaW50ZXJydXB0IHBpbiBjb25maWd1cmF0aW9uIGludG8gYQpzaW5nbGUgdG91Y2hz
-Y3JlZW4tZGVmYXVsdC1zdGF0ZSwgYWRkIHRoZSBzd2l0Y2ggcGluIHRvIGl0LCBhbmQgdXNlIHRo
-ZQpncm91cGVkIHN0YXRlIG9uIGJsdWVsaW5lLgoKU3VnZ2VzdGVkLWJ5OiBEYXZpZCBIZWlkZWxi
-ZXJnIDxkYXZpZEBpeGl0LmN6PgpTaWduZWQtb2ZmLWJ5OiBNYXJjbyBNYXR0aW9sbyA8bWFyY28u
-bWF0dGlvbG9AaG90bWFpbC5pdD4KLS0tCiAuLi4vYXJtNjQvYm9vdC9kdHMvcWNvbS9zZG04NDUt
-Z29vZ2xlLWJsdWVsaW5lLmR0cyB8IDE5ICsrKysrKysrKysrKy0KIGFyY2gvYXJtNjQvYm9vdC9k
-dHMvcWNvbS9zZG04NDUtZ29vZ2xlLWNvbW1vbi5kdHNpIHwgMzEgKysrKysrKysrKysrKystLS0t
-LS0tLQogMiBmaWxlcyBjaGFuZ2VkLCAzOCBpbnNlcnRpb25zKCspLCAxMiBkZWxldGlvbnMoLSkK
-CmRpZmYgLS1naXQgYS9hcmNoL2FybTY0L2Jvb3QvZHRzL3Fjb20vc2RtODQ1LWdvb2dsZS1ibHVl
-bGluZS5kdHMgYi9hcmNoL2FybTY0L2Jvb3QvZHRzL3Fjb20vc2RtODQ1LWdvb2dsZS1ibHVlbGlu
-ZS5kdHMKaW5kZXggYTAwMGM3NTQ5NGYxYy4uYTQxMmQyZTkzODUwYSAxMDA2NDQKLS0tIGEvYXJj
-aC9hcm02NC9ib290L2R0cy9xY29tL3NkbTg0NS1nb29nbGUtYmx1ZWxpbmUuZHRzCisrKyBiL2Fy
-Y2gvYXJtNjQvYm9vdC9kdHMvcWNvbS9zZG04NDUtZ29vZ2xlLWJsdWVsaW5lLmR0cwpAQCAtMjYs
-NyArMjYsMjQgQEAgJmkyYzIgewogCiAJc3RhdHVzID0gIm9rYXkiOwogCi0JLyogU1QsRlRTIEAg
-NDkgKi8KKwl0b3VjaHNjcmVlbkA0OSB7CisJCWNvbXBhdGlibGUgPSAic3Qsc3RtZnRzNSI7CisJ
-CXJlZyA9IDwweDQ5PjsKKworCQlwaW5jdHJsLTAgPSA8JnRvdWNoc2NyZWVuX2RlZmF1bHQ+Owor
-CQlwaW5jdHJsLW5hbWVzID0gImRlZmF1bHQiOworCisJCWludGVycnVwdHMtZXh0ZW5kZWQgPSA8
-JnRsbW0gMTI1IElSUV9UWVBFX0xFVkVMX0xPVz47CisKKwkJbW9kZS1zd2l0Y2gtZ3Bpb3MgPSA8
-JnRsbW0gMTM2IEdQSU9fQUNUSVZFX0hJR0g+OworCQlyZXNldC1ncGlvcyA9IDwmdGxtbSA5OSBH
-UElPX0FDVElWRV9MT1c+OworCisJCWF2ZGQtc3VwcGx5ID0gPCZ2cmVnX2wxOWFfM3AzPjsKKwkJ
-dmRkLXN1cHBseSA9IDwmdnJlZ19sMTRhXzFwOD47CisKKwkJdG91Y2hzY3JlZW4tc2l6ZS14ID0g
-PDEwODA+OworCQl0b3VjaHNjcmVlbi1zaXplLXkgPSA8MjE2MD47CisJfTsKIH07CiAKICZtZHNz
-X2RzaTAgewpkaWZmIC0tZ2l0IGEvYXJjaC9hcm02NC9ib290L2R0cy9xY29tL3NkbTg0NS1nb29n
-bGUtY29tbW9uLmR0c2kgYi9hcmNoL2FybTY0L2Jvb3QvZHRzL3Fjb20vc2RtODQ1LWdvb2dsZS1j
-b21tb24uZHRzaQppbmRleCAzYzk2NTZiODhiNjk2Li5hNzA2ZWZlYzFiMTBlIDEwMDY0NAotLS0g
-YS9hcmNoL2FybTY0L2Jvb3QvZHRzL3Fjb20vc2RtODQ1LWdvb2dsZS1jb21tb24uZHRzaQorKysg
-Yi9hcmNoL2FybTY0L2Jvb3QvZHRzL3Fjb20vc2RtODQ1LWdvb2dsZS1jb21tb24uZHRzaQpAQCAt
-NTIzLDE4ICs1MjMsMjcgQEAgZmlybXdhcmUtcGlucyB7CiAKIAl9OwogCi0JdG91Y2hzY3JlZW5f
-cmVzZXQ6IHRzLXJlc2V0LXN0YXRlIHsKLQkJcGlucyA9ICJncGlvOTkiOwotCQlmdW5jdGlvbiA9
-ICJncGlvIjsKLQkJZHJpdmUtc3RyZW5ndGggPSA8OD47Ci0JCWJpYXMtcHVsbC11cDsKLQl9Owor
-CXRvdWNoc2NyZWVuX2RlZmF1bHQ6IHRvdWNoc2NyZWVuLWRlZmF1bHQtc3RhdGUgeworCQlyZXNl
-dC1waW5zIHsKKwkJCXBpbnMgPSAiZ3Bpbzk5IjsKKwkJCWZ1bmN0aW9uID0gImdwaW8iOworCQkJ
-ZHJpdmUtc3RyZW5ndGggPSA8OD47CisJCQliaWFzLXB1bGwtdXA7CisJCX07CisKKwkJaXJxLXBp
-bnMgeworCQkJcGlucyA9ICJncGlvMTI1IjsKKwkJCWZ1bmN0aW9uID0gImdwaW8iOworCQkJZHJp
-dmUtc3RyZW5ndGggPSA8Mj47CisJCQliaWFzLWRpc2FibGU7CisJCX07CiAKLQl0b3VjaHNjcmVl
-bl9waW5zOiB0cy1waW5zLWdwaW8tc3RhdGUgewotCQlwaW5zID0gImdwaW8xMjUiOwotCQlmdW5j
-dGlvbiA9ICJncGlvIjsKLQkJZHJpdmUtc3RyZW5ndGggPSA8Mj47Ci0JCWJpYXMtZGlzYWJsZTsK
-KwkJc3dpdGNoLXBpbnMgeworCQkJcGlucyA9ICJncGlvMTM2IjsKKwkJCWZ1bmN0aW9uID0gImdw
-aW8iOworCQkJZHJpdmUtc3RyZW5ndGggPSA8Mj47CisJCQliaWFzLWRpc2FibGU7CisJCX07CiAJ
-fTsKIH07CiAKCi0tIAoyLjUzLjAKCg==
+Hi,
+
+This RFC explores an approach for retrieving diagnostic logs produced by
+Qualcomm secure firmware while keeping firmware-specific log parsing
+outside the kernel. This logging mechanism will be able to dump TZ/QSEE
+logs for QTEE(COTS devices and upcoming) and for OPTEE enabled
+devices(TZ diag only).
+
+There are two classes of logs considered here:
+
+  - TZ diagnostic logs
+  - QSEE logs
+
+The two log sources have different buffer ownership and discovery
+models. In addition, QSEE logs can be made available through different
+interfaces depending on the capabilities provided by the secure
+firmware.
+
+The intent of this RFC is therefore not to introduce a common logging
+transport. Instead, existing kernel mechanisms are used to provide
+controlled access to the underlying buffers, while userspace handles
+the firmware-specific log format.
+
+The proposed model is:
+
+                                     Secure firmware (QTEE)
+                                      /                 \
+                                     /                   \
+                              TZ diagnostic             QSEE
+                                   logs                  logs
+                                    |                  /      \
+                                    |                 /        \
+                           firmware-owned        legacy SCM   CSecureLog
+                              buffer               |           IDL
+                                    |              |           |
+                              existing           Kernel    QCOMTEE MO
+                          discovery(Kernel)      buffer        |
+                                    |              |          TEE
+                                    |              |           |
+                                    +--------------+-----------+
+                                                   |
+                                               userspace
+                                                   |
+                                           parse / format /
+                                               persist
+
+Please go through below information first, to refer how userspace
+implementation looks like:
+
+https://github.com/qualcomm/minkipc/pull/125/changes
+
+Please note, not doing complete implementation in the series as wanted
+to hear early feedback on design and then conclude on final set of
+changes. The series is compiled tested to display an overall design
+idea.
+
+Also, taken LLM assistance for the current implementation.
+
+1. TZ diagnostic logs
+=====================
+
+The TZ diagnostic buffer is owned and populated by secure firmware.
+Secure firmware publishes the physical address of the diagnostic region
+through a known location in OCIMEM memory.
+
+First, HLOS maps the corresponding OCIMEM location:
+
+                         OCIMEM
+                            |
+                +------------------------+
+                | TZ diagnostic pointer  |
+                +------------------------+
+                            |
+                         readl()
+                            |
+                            v
+                    diagnostic buffer PA
+
+The value read from this location is the physical address of the
+firmware-owned TZ diagnostic region. HLOS then maps that second region:
+
+                    diagnostic buffer PA
+                            |
+                         ioremap()
+                            |
+                            v
+                +-------------------------+
+                | TZ diagnostic metadata  |
+                |                         |
+                | ring state              |
+                |                         |
+                | TZ diagnostic log data  |
+                +-------------------------+
+                            ^
+                            |
+                       TZ/QTEE writes
+
+The complete discovery path is therefore:
+
+                  known OCIMEM location
+                            |
+                     first ioremap()
+                            |
+                         readl()
+                            |
+                            v
+                    TZ diagnostic PA
+                            |
+                    second ioremap()
+                            |
+                            v
+                  TZ diagnostic region
+
+The first mapping is used only to discover the physical address of the
+diagnostic region. It is not the log buffer itself.
+The second mapping provides access to the actual diagnostic region
+populated by secure firmware.
+
+After locating and validating the diagnostic region, the proposed
+kernel interface provides controlled read-only access to the actual
+diagnostic region:
+
+                         TZ/QTEE
+                            |
+                       writes logs
+                            |
+                            v
+                 TZ diagnostic region
+                            |
+                     kernel mapping
+                            |
+                  controlled RO access
+                            |
+                            v
+                        userspace
+                            |
+                  TZ diagnostic parser
+                            |
+                     console / file
+
+Capturing tz diag base address in kernel is needed as userpsace cannot
+map physical to virtual address. Kernel will basically do necessary
+mapping and share memory via mmap to userspace for log dump logic etc.
+
+Userspace is not given access to the OCIMEM pointer location. It only
+gets access to the validated diagnostic region containing the
+firmware-generated data.
+
+The kernel therefore needs to understand only the discovery mechanism
+and the boundaries and memory attributes of the diagnostic region. It
+does not need to understand the TZ diagnostic header, ring-buffer
+producer state, wrap handling, or individual diagnostic records.
+
+Please note, Optee-os contains logs at same physical region and hence,
+this feature interface can be reused to display optee-os logs too.
+
+2. Legacy QSEE logging through SCM
+==================================
+
+Secure firmware also provides the register_qsee_log_buf SCM interface
+over qcom_scm driver.
+
+For this mechanism HLOS allocates the QSEE log buffer and registers the
+physical buffer with secure firmware.
+
+Conceptually:
+
+                         kernel
+                            |
+                    allocate QSEE
+                      log buffer
+                            |
+                            v
+                  +-----------------+
+                  | QSEE log buffer |
+                  +-----------------+
+                            |
+                 register_qsee_log_buf
+                         SCM call
+                            |
+                            v
+                         TZ/QSEE
+                            |
+                       writes logs
+                            |
+                            v
+                  +-----------------+
+                  | same HLOS-owned |
+                  | buffer          |
+                  +-----------------+
+                            |
+                    read-only access
+                            |
+                            v
+                        userspace
+                            |
+                     parse / display
+
+The kernel owns the buffer in this case because its address and
+lifetime are provided directly to secure firmware through the SCM ABI.
+
+The corresponding kernel driver therefore needs to:
+
+  - allocate memory satisfying the SCM ABI requirements;
+  - register its address and size with secure firmware;
+  - retain the memory for as long as firmware can access it;
+  - perform any required synchronization for secure-world writes; and
+  - provide controlled read-only access to a userspace consumer.
+
+The kernel does not parse the QSEE log-buffer format.
+
+3. QSEE/secure logging through CSecureLog idl interface
+=======================================================
+
+Some QTEE firmware versions provide a QCOMTEE CSecureLog IDL service.
+
+This is a separate mechanism from register_qsee_log_buf and should not
+be implemented on top of the legacy SCM registration call.
+
+When CSecureLog is available, userspace can create a memory object using
+the existing QCOMTEE memory-object infrastructure and provide that object
+to the CSecureLog service using the QCOMTEE/SMCInvoke interface.
+
+Conceptually:
+
+                       userspace
+                           |
+                    create QCOMTEE
+                     memory object
+                           |
+                           v
+                  +----------------+
+                  | shared MO      |
+                  +----------------+
+                           |
+                   CSecureLog IDL
+                    via SMCInvoke
+                           |
+                           v
+                         QTEE
+                           |
+                    registers/maps
+                          the MO
+                           |
+                      writes logs
+                           |
+                           v
+                  +----------------+
+                  | same shared MO |
+                  +----------------+
+                           |
+                       userspace
+                           |
+                     parse / display
+
+No register_qsee_log_buf SCM call is involved in this path.
+
+Support for this path is conditional on the corresponding service being
+provided by the QTEE firmware.
+
+4. Kernel/userspace boundary
+============================
+
+Although the buffers are obtained differently, the same responsibility
+split is proposed for all of them.
+
+Kernel responsibilities:
+  - allocate and register the QSEE buffer when the legacy SCM ABI is
+    used;
+  - provide QCOMTEE memory-object and SMCInvoke mechanisms where the
+    CSecureLog service is used;
+  - maintain memory lifetime and access permissions;
+  - perform the required memory/DMA synchronization;
+
+Userspace responsibilities:
+  - understand TZ and QSEE diagnostic buffer formats;
+  - validate firmware-specific headers;
+  - track producer/consumer positions;
+  - handle ring-buffer wrapping and overwritten data;
+  - format individual diagnostic records;
+  - select whether logs are printed, persisted or forwarded.
+
+The goal is to keep the kernel independent of the firmware diagnostic
+record formats.
+
+5. Why not implement log parser in the kernel?
+==============================================
+
+The buffers contain diagnostic information rather than kernel-owned
+state.
+
+Parsing the logs in the kernel would require Linux to understand and
+maintain firmware-specific details including:
+
+  - diagnostic format versions;
+  - TZ/QSEE header layouts;
+  - producer state;
+  - ring-buffer wrapping;
+  - individual diagnostic record formats;
+  - differences between firmware revisions.
+
+These operations do not inherently require kernel privilege.
+
+Keeping the parser in userspace leaves the kernel responsible for the
+operations which do require it: physical memory access, SCM calls,
+QCOMTEE memory sharing, memory lifetime, permissions and secure-world
+notification.
+
+It also avoids making each firmware diagnostic format part of the
+kernel implementation.
+
+6. Can use same /dev/secure_log interface for TZ and QSEE logs?
+===========================================================
+
+One approach can be to expose log source through a single interface such
+as /dev/secure_log for both logs i.e TZ and QSEE logs.
+
+However, the buffers have substantially different ownership models:
+
+  TZ diagnostic log:
+
+        secure firmware owns memory
+                |
+        HLOS discovers it
+
+  legacy QSEE log:/CSecureLog
+
+        kernel owns memory
+                |
+        Kernel registers memory with QTEE
+                |
+        QTEE will write content in buffer and userspace will read.
+
+Forcing all three mechanisms behind another common character-device
+UAPI adds an abstraction without removing these underlying lifetime
+and ownership differences.
+
+This RFC therefore tries to reuse the existing SCM and QCOMTEE
+interfaces rather than introducing a new common secure-log transport.
+
+The legacy TZ and QSEE cases may still require a restricted userspace
+interface because their buffers are not originally userspace-owned.
+
+Keeping different nodes for TZ diag and QSEE logs for time being as it's
+in discussion phase.
+
+7. Notification(Future)
+======================
+
+Access to a shared buffer and notification of new data are separate
+problems.
+
+Mapping or otherwise exposing a log buffer allows userspace to read it,
+but does not tell userspace when secure firmware has produced new data.
+
+For existing firmware an explicit log notification may not be
+available.
+
+In that case userspace can either:
+
+  - periodically inspect the producer state; or
+  - where appropriate, use relevant QCOMTEE activity as an opportunity
+    to inspect the buffer again.
+
+A secure call or callback completion must not be interpreted as
+guaranteeing that new log data exists.
+
+After any such trigger userspace still checks the producer state in the
+shared buffer.
+
+For RFC, didn't implement notification interface and would rather do
+polling to get logs for specific duration. This can be scaled in future
+to even write logs to a file right after bootup and create daemon to
+basically let kernel notify userspace about new log activity in tz/qsee
+buffers.
+
+8. Future FF-A support
+======================
+
+Certain QTEE firmware versions support required FF-A shared-memory and
+notification functionality, secure logging can become event driven.
+
+Conceptually:
+
+                         HLOS
+                           |
+                    shared memory
+                           |
+                    FF-A sharing
+                           |
+                           v
+                         QTEE
+                           |
+                     writes logs
+                           |
+                    notification /
+                       doorbell
+                           |
+                           v
+                         kernel
+                           |
+                    wake userspace
+                           |
+                           v
+                       userspace
+                           |
+                     parse buffer
+
+This separates the two paths cleanly:
+
+        data:
+
+          QTEE -> shared memory -> userspace
+
+        notification:
+
+          QTEE -> FF-A notification -> kernel -> userspace
+
+This RFC does not implement the FF-A mechanism. The exact sharing and
+notification semantics should be defined against firmware providing
+the corresponding functionality rather than introducing speculative
+kernel interfaces.
+
+9. Resulting capability model
+=============================
+
+The resulting architecture is:
+
+                           Secure logs
+                               |
+                +--------------+--------------+
+                |                             |
+             TZ logs                      QSEE logs
+                |                             |
+        firmware-owned            +----------+----------+
+          diag buffer             |                     |
+                |              legacy SCM          CSecureLog
+                |                 |                     |
+        existing discovery     kernel buffer       userspace MO
+                |                 |                     |
+                |          register_qsee_log_buf   QCOMTEE /
+                |                 |                 SMCInvoke
+                |                 |                     |
+                +-----------------+---------------------+
+                                  |
+                              userspace
+                                  |
+                           firmware parser
+                                  |
+                          +-------+-------+
+                          |               |
+                       console          file/etc.
+
+                                |
+                    future capability:
+                                |
+                      FF-A + notification
+                                |
+                     event-driven wakeup
+
+10. Questions for discussion
+=============================
+
+I would appreciate feedback on the following:
+
+  1. Is keeping the firmware-specific TZ/QSEE ring-buffer parsing in
+     userspace the appropriate kernel/userspace boundary?
+
+  2. What would be the preferred upstream mechanism for controlled,
+     read-only access to the existing firmware-owned TZ diagnostic
+     buffer?
+
+  3. For firmware using register_qsee_log_buf, is an HLOS-owned buffer
+     managed by a small kernel driver and exposed read-only to userspace
+     an acceptable model?
+
+Really appreciate feedback on series and suggestions/improvements etc.
+Please let me know if something unclear or better way to portrait the
+design.
+
+Thanks,
+Kuldeep Singh
+
+---
+Kuldeep Singh (2):
+      firmware: qcom: Introduce qcom_secure_log interface to display QTEE logs
+      firmware: qcom: Add legacy QSEE secure log support
+
+ drivers/firmware/qcom/Kconfig           |   9 +
+ drivers/firmware/qcom/Makefile          |   1 +
+ drivers/firmware/qcom/qcom_scm.c        |  34 +++
+ drivers/firmware/qcom/qcom_scm.h        |   3 +
+ drivers/firmware/qcom/qcom_secure_log.c | 393 ++++++++++++++++++++++++++++++++
+ include/linux/firmware/qcom/qcom_scm.h  |   2 +
+ 6 files changed, 442 insertions(+)
+---
+base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+change-id: 20261202-qcom_secure_log_rfc-304aed95b6b4
+
+Best regards,
+--  
+Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+
