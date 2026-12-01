@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796125021;
-	b=blqYNUYzggYrc9xokehy8dCq3t+PAqeSFqI/hJ9C5u2afAR9Schath12ncFapo7vWSPE
-	 cgNqubW+kJtnbz2v9qUqbHX3fCXYderDizG9G2Ku8juxlZSZmgxGNcOCMAD1Cf84u/yyi
-	 RNdBuIFlbUGsUFv08HcE6IN3kJtDPGomFFXolr6N3DmmPjBJ4i8we+b2ixF/ft5Zc5h5b
-	 aq1IVsgumqMCDQoEdC9iFHanBHt8KOLH3DavxToTTVjJ6IgWdT+waEfmVrH/iJ/Km0nl3
-	 5+RRifYUIT9+zb0D2E0hw4o4Wy32xLaGAxNEUo1skOEmLEDsG3rXLD7SnSOiB2n4JMA==
+	t=1796125027;
+	b=ALTuFFa5+4gjKJP6td0ryoj5n82IPW1YtpLcorfY21hFm9/SZna9WRpOoAS36iEiZoVX
+	 xRPmLIgHnm+w4oPSSHmgzvCOH7q279syoU99b4zFK9xvPTcWT6a3cHGDoKDaqeWrFUBfH
+	 4TCrhhqwYAsroZtWeXSMZvhFssjo+tCHvSdfGrB0Zx1P+lJCltbTEWjiTUkvmMpFxZdGK
+	 nAj28wP7c1FWpuGRY/d12fvbBsleIDpHVFbqdPoxll7tISlmtfd2y1RWXKVJDYOlupbsp
+	 GCOPnFsUtoPxhkr42SZbOadP5UIiujjivV58zlXoLouN7o6l4UFOV7I3pmGo9/e9UvA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796125021;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796125027;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=V00+BuujXGaY5oOqLPHv3kqmnaBukMHt2ZQdPQbQORA=;
-	b=ZWa5j0DHaM8WgNO79aE/QkpgXEYqRVZfVI8Z4wCAIv9xjlWVnXHKD6ui1GarleBCN66/
-	 +YeVuxDZ6a+9KnCcDh6K6NhtCVOn8fyXDTiygkabVHKL6pNLlwjjHYWi/hHAR1Hg4h4Wl
-	 mIskQtgag2nOp3723NmGOlqLuneZR9GNxgTn5yfSFuehNeiGkFoPV6iv2Fo8kfyvDoucf
-	 Vba5QYuQx4Cn0KJUynBko2w8xEO6ULXdhn+cU/VUc4Fu/Fj6GC/3naZPUUWvQZW1epYKz
-	 /uk1pEOO4d0mVJfk1BNBSYN4142AbmpF6xl8NdJPRhdb8AXFYV0tXXDUbaLDipi4Z8w==
+	bh=5Qk3KZB59F+GFHvyy0u5z+fErBvHOLzsn/YIx3D/clE=;
+	b=Hz0jRoSgl3cOshMSUtxT2QSTs8o2GqhEs3LzRfY6IsVTIwZ5waWBot/2yfixu9d9on/p
+	 f7mQmd2RVJ2MHi/Z0k7dImLwrjq37OKnk5oggtFndS8LKTlZpMMsHNkhq/aMD9hfMCNEm
+	 i5CHA85/6IFOSDuBV0JqsPOw5RD/VAJMgWlr/87ZVFNGo8y6P1oabJXtlzGyLnkTUw8oa
+	 /h0oJ/cKZzFj+uwYCuL4tvF2cw87wP3mB5xHOoxqK5g+WjP5vUwLz2En2Tvm5Cp+vONOB
+	 XvWXgwyXw6rmWesPyxdjSQ1hSWUAvZYG8xymXQezhAiWgq4Ir6DgcU4pzaaji/NoeTg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QEqFheL6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3Ubd9Fw;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38C0D606A32E;
-	Tue,  1 Dec 2026 11:37:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58F3860A2605;
+	Tue,  1 Dec 2026 11:37:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QEqFheL6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3Ubd9Fw
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796125020;
-	b=ebzHSmp5cj8PcPyUjMjXUZYPag8ljCWkevE+oCosc8a4UWYmWk6CVfphAC9uW0Q3qMC7
-	 UfT0Jkn7RXtb6AOoq9gvpwD4pBVlK0lvN68LMaRYO3cKU4UtoKgL5tkr90ieQfmwauvt4
-	 EwnCFmIvrFEUKyn7VW04KF5+IrxZa51etbfHr42niOegRMnOiB3sIg23fnx/p1pdm31HQ
-	 rECazZLBITnBOmmX5O21lX5FVpxyIEImq2DpLEFoZusqBOrpf9nypIC830WzazNAJ8lf6
-	 YhsaYKYScr4LHEpXUu8AatzB21X2LFuD6TkMReq2CQcXTvPVQrC8gbcHhBETXNnAmmg==
+	t=1796125026;
+	b=HW7WA1qcaI6xZZK8pmMPty66oBu0CdEN+8yR/mxCmQNxB3lNf3KM2Ncb9oI5nx1pLi8r
+	 859w2TungCgsozGQsy48l9D5u4tCbBTnmlB2bM9hRFuJujtVhIBrnoppd4xvjMosCDppb
+	 TC5TTj9fNpNREUoixKv46C1sFtN3w5+61vpFoOTLioMzJDHUrwswOP72HOCES1HUUZsJQ
+	 n0FgMLovntBBE8HXXwloSZZHmPxUW8u6lISPgeyFYBYc+ihUYs/itVtEC1odw0vtUE6no
+	 YG9Nk4kNpQvG51YGadlFRoOM0ivetQfhdQ92xYFeGdWLhIzi5+cXixgHw8XHEGWBejQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796125020;
+	c=relaxed/relaxed; t=1796125026;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=V00+BuujXGaY5oOqLPHv3kqmnaBukMHt2ZQdPQbQORA=;
-	b=E+8E/UrmPMK4Ne1vZRE4Wl5pGPPLGvF1kY0rAthNdxre7hu+PGYPThuxnuiL5bB+DhYb
-	 CO17Mz7R5os0yU64Apb9SFk5Xj2yJjgMRTYiclZaPE4Na6ahFr84+H3nDxkmqUTGGnUht
-	 SE2ylMrIHPXsGHAr/gxx8XyNQ1xt2vdxhgxvyAUL49qwNEFse638fMnTvqBhA3UGSFh22
-	 2cwVZDGzJvX9nU1gljjxv3AYw11Dk6nHu3oDKUbTLwNqE24yhMSmnBjL93LGAlfQ6Ohre
-	 riqdyMZ2LzMABSJaULkn8+qVR10wlOHj2vq3LOySYj9VnKaM2G6zSbCdoGIwjss8aiQ==
+	bh=5Qk3KZB59F+GFHvyy0u5z+fErBvHOLzsn/YIx3D/clE=;
+	b=UO13g97LRp525+5v8PuKym8QpDOErnHvjdffSed/hwBLiDEwyt+ZqdlIUAz69zWF49tH
+	 yYJqdSmTgZsrsMPMq8/8SjaUOShxRQ77yxmXNBU3WntSSG/w7d3Y4KiHm4ofpnNl0YxLc
+	 G50KvbLVTmsZbIS2vcp0+zJJRmHRmKCgBP1TTWAj+RVveTlB5i9xE6pZmIywPPt5N8Hy0
+	 qrRQhYn5DqC2xQtoage8ZP8coipkrl7hAnRgId/n6jVIcSV3HTzaALehJk8xAUcR7q6wc
+	 AZ9zsXsN0fLQ+CHNnBxKRtqYOC63Mnsva0FpKh/9rcKh3R0e6RbP/FPWRxlKZvRC2Kg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A9C701F00A15;
-	Tue,  1 Dec 2026 11:36:47 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 700011F00A21;
+	Tue,  1 Dec 2026 11:36:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796125020;
-	bh=V00+BuujXGaY5oOqLPHv3kqmnaBukMHt2ZQdPQbQORA=;
+	s=k20260515; t=1796125026;
+	bh=5Qk3KZB59F+GFHvyy0u5z+fErBvHOLzsn/YIx3D/clE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=QEqFheL6lC4u+wc+AYj/BuJ8u4s7O8f4zXx2FSmE00N1zxM1IFDl30EbzLk0XKTEt
-	 VPjfhVL3GMyjhwbU5wn3XhloHPAedcoLhGzNyJz3bvOlPyXipJWLtxuSzjm8qjMO2x
-	 0slMMAra1grHZZCC91ZfjECQohkILCTi4pt6uWmxqaIoon9wjCGz/AZtSsINP5hI8a
-	 9EltrTohB4+NV5W5DSxSUs8mgBNqAJnrGpg9LCPvpy/+DnscJIkPX+oL1x9vmxMLRX
-	 o24UHt7IHqN/CEZ0y3ogN1drJszxUOfsB2yL8KxnTpI142oFFEQ3ThYxQVpupihyyU
-	 Uqyk2LEbWvwWg==
+	b=f3Ubd9FwDDRwTNmO2iowDZfU15eNFkHOZ0f+DZssno8lNzqmHemf/h9KGrT0q7JHK
+	 h9P+qW9pYGyB8vXVAn4GV3TBXCdxUqVM/BduZIeBvPewnCJMiqQJUurxYLalGbRXWk
+	 KhX4DUAkvEf5sAMcEvUjYJNHNTeQuidhEhZAIeW/oISR+0bISDOSXwlE/ct9CG1UW0
+	 CHyFDQJyDzSdTXRnJ0vmeCwC+BSdq5PsbkVv1ZfO2XvXmPVDRYFmRliqWodAHI6qX8
+	 5QJd+APpKgB4pGvvbpBHjIkcgwgLVUlaBIR5JuGYIrJqjGXGl6il+3iz6yc82D5bD/
+	 RjkPF0a55LRFA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1F0654ED8B;
-	Tue,  1 Dec 2026 11:36:45 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id EB1674ED80;
+	Tue,  1 Dec 2026 11:36:41 +0000 (UTC)
 From: Birk Skyum via B4 Relay <devnull+birk.skyum.pm.me@kernel.org>
-Date: Tue, 01 Dec 2026 12:36:45 +0100
-Subject: [PATCH 2/2] arm64: dts: qcom: Add the ASUS ProArt PZ14 (HT7407NA)
+Date: Tue, 01 Dec 2026 12:36:43 +0100
+Subject: [PATCH 3/3] arm64: dts: qcom: Add the Acer Aspire 14 AI and 16 AI
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,9 +83,9 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-qcom-asus-proart-pz14-v1-2-84d98e88d8d2@pm.me>
-References: <20261201-qcom-asus-proart-pz14-v1-0-84d98e88d8d2@pm.me>
-In-Reply-To: <20261201-qcom-asus-proart-pz14-v1-0-84d98e88d8d2@pm.me>
+Message-Id: <20261201-qcom-acer-aspire-ai-v1-3-384ff2fe30fe@pm.me>
+References: <20261201-qcom-acer-aspire-ai-v1-0-384ff2fe30fe@pm.me>
+In-Reply-To: <20261201-qcom-acer-aspire-ai-v1-0-384ff2fe30fe@pm.me>
 To: Bjorn Andersson <andersson@kernel.org>, 
  Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -93,11 +93,11 @@ To: Bjorn Andersson <andersson@kernel.org>,
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Birk Skyum <birk.skyum@pm.me>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796125004; l=26067;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796125000; l=47153;
  i=birk.skyum@pm.me; s=20261201; h=from:subject:message-id;
- bh=rGU0/jNZIy5ZXxsN8JGTyWWRSxjER3Vm8B5/fVuPoQo=;
- b=yDnxTjGn/2yN6ivDha8T5BJs67NI3Ws2ZOlUdjx16f+5zaq/8h7WPGPzTOhNRkQ1YAVUxMbQs
- 61rjFLiHdchD0W0Of6covZl2H8cwrfRmyELpvGvmr1NFhFg53yzjBVg
+ bh=l9ki3xKcjmYu7I/cBq0vJQdtfqIdvAcKR+GsEzzQ5XM=;
+ b=mGXYq9OesJPOjDkTwYF374HM6J8NfiGx5wJUHHu1DiayTV25QOHqp44xgY6RcyPE6s9gfykXK
+ tdz6TA0XYBaBZLAfbSzhk3V1rd7EphV7x2BxRxN79ohcl0sE7gIpjXx
 X-Developer-Key: i=birk.skyum@pm.me; a=ed25519;
  pk=larBsKApouuUWo4r/sm8B5rrJR9lnlpxuR0Cc29nYu8=
 X-Endpoint-Received: by B4 Relay for birk.skyum@pm.me/20261201 with
@@ -108,120 +108,425 @@ Content-Transfer-Encoding: 7bit
 
 From: Birk Skyum <birk.skyum@pm.me>
 
-The ProArt PZ14 (HT7407NA) is a 14 inch OLED tablet on the Snapdragon X2
-Elite X2E-88-100, with a keyboard cover on a connector at its lower
-edge. Its board is close to the Zenbook A14 (UX3407NA): the PEP power
-tables of the two DSDTs are the same apart from the Zenbook's keyboard
-I2C bus and one touchscreen pin state, so the tree starts from
-glymur-asus-zenbook-a14-ux3407na.dts.
+Add device trees for the Acer Aspire 14 AI (A14-11M) and Aspire 16 AI
+(A16-11M), built on the Snapdragon X X1-26-100 (Purwa). The two
+laptops' ACPI tables list the same I2C, GPIO and interrupt resources,
+so they share x1p42100-acer-aspire-ai.dtsi while each board .dts sets
+its model, compatible, firmware paths and board-verified nodes.
 
-What differs, from this machine's DSDT and the devices Windows
-enumerates on it:
+The shared dtsi describes:
+- the keyboard and touchpad (HID over I2C), Acer's HID device, the lid
+  switch, and the touchscreen of the -11MT models (disabled)
+- the eDP panel on DP3 through the generic panel driver and PWM backlight
+- both USB-C ports through pmic-glink with PS8830 retimers
+- both USB-A ports on the multiport controller with PTN3222 repeaters
+- HDMI on the third QMP PHY in DP mode
+- the NVMe SSD on PCIe 6a
+- the WCN7850 Wi-Fi and Bluetooth module on PCIe 4 and UART14
+- the ADSP, CDSP and GPU with firmware under qcom/x1p42100/ACER/<model>/
 
-- No keyboard, touchpad or keyboard LEDs on I2C or GPIO. The keyboard
-  cover is a USB device (0b05:1cd9) on the high-speed only controller,
-  so usb_hs is on as a host. The controller's device owns TLMM 9 as an
-  output, the reset of the USB 2.0 repeater on the reference board. The
-  repeater's I2C address is not in the DSDT, so it is not described,
-  its reset is held released and its 3.3 V rail stays on.
-- No HDMI port, the third USB controller is off, and Windows does not
-  enumerate the multiport controller. So the HDMI bridge, usb_2's PHY,
-  mdss_dp2, usb_mp and its two repeaters are gone.
-- The touchscreen is a FocalTech FTCS1000 at 0x10 on the same bus and
-  interrupt (TLMM 51). Its reset, TLMM 48, is driven high while the
-  device is on.
-- PCIe 5 is populated, with a Realtek RTS5264 SD Express card reader
-  (10ec:5264). Reset, clock request and wake are TLMM 152, 153 and 154,
-  and the PHY runs from L2F_E0 and L4H_E0.
-- The Wi-Fi and Bluetooth card is a FastConnect C7700 (QCC2072,
-  17cb:1112, subsystem 105b:e14f), the card of the Zenbook A16
-  (UX3607OA). It is powered the way that board's tree does it.
-- The panel is a BOE NB140B9M-T03, which panel-edp identifies by its
-  EDID.
-- The ADSP and CDSP firmware are this model's, under
-  qcom/glymur/ASUSTeK/HT7407NA/.
+The Aspire 16 AI .dts additionally enables:
+- the sound card (X1P42100-ACER-Aspire-16-AI): two WSA8845 speaker
+  amplifiers on WSA SoundWire (shared shutdown on LPASS GPIO 12), the
+  WCD9385 headset codec (reset on GPIO 191), two lid microphones on VA
+  DMIC0/DMIC1 at 2.4 MHz, and DisplayPort audio on both USB-C ports and
+  HDMI
+- the Iris hardware video encoder/decoder (qcvss8380_pa.mbn)
 
-The lid sensor (TLMM 92), the embedded controller's HID device (0x17 on
-i2c10, TLMM 43), the NVMe and Wi-Fi ports and the two USB Type-C ports
-are where the Zenbook A14 has them. The interrupts were mapped back
-from the GPIO controller's wake interrupt list through the PDC ranges.
-
-The tablet has two speakers and two digital microphones like the
-Zenbook A14, so the sound card keeps that machine's name and loads its
-topology.
-
-Not described: the volume buttons (PMIC lines the DSDT names by an
-index that is not mapped yet), the embedded controller at 0x76 on i2c9,
-the two cameras and the sensors behind the ADSP.
-
-Nothing here has run on the tablet yet.
+Hardware testing:
+- Aspire 16 AI (A16-11M): verified end-to-end on installed Linux (panel,
+  backlight, keyboard, touchpad, NVMe, USB-C, USB-A, battery, Bluetooth,
+  speakers/headset/microphones, and hardware H.264/HEVC decode on
+  /dev/video0).
+- Aspire 14 AI (A14-11M): verified booting a live USB image with display
+  and keyboard working; audio and Iris are left out of its .dts until
+  verified on an installed A14-11M unit.
 
 Signed-off-by: Birk Skyum <birk.skyum@pm.me>
 ---
- arch/arm64/boot/dts/qcom/Makefile                  |    1 +
- .../dts/qcom/glymur-asus-proart-pz14-ht7407na.dts  | 1017 ++++++++++++++++++++
- 2 files changed, 1018 insertions(+)
+ arch/arm64/boot/dts/qcom/Makefile                  |    4 +
+ .../boot/dts/qcom/x1p42100-acer-aspire-14-ai.dts   |   31 +
+ .../boot/dts/qcom/x1p42100-acer-aspire-16-ai.dts   |  273 ++++
+ .../boot/dts/qcom/x1p42100-acer-aspire-ai.dtsi     | 1621 ++++++++++++++++++++
+ 4 files changed, 1929 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-index 193108793..1e82724c7 100644
+index 193108793..842683379 100644
 --- a/arch/arm64/boot/dts/qcom/Makefile
 +++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -19,6 +19,7 @@ dtb-$(CONFIG_ARCH_QCOM)	+= eliza-cqs-evk-ufs.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= eliza-mtp.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= eliza-nothing-froggerpro.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= glymur-asus-ascent-qn10.dtb
-+dtb-$(CONFIG_ARCH_QCOM)	+= glymur-asus-proart-pz14-ht7407na.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= glymur-asus-zenbook-a14-ux3407na.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= glymur-asus-zenbook-a16-ux3607oa.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= glymur-crd.dtb
-diff --git a/arch/arm64/boot/dts/qcom/glymur-asus-proart-pz14-ht7407na.dts b/arch/arm64/boot/dts/qcom/glymur-asus-proart-pz14-ht7407na.dts
+@@ -553,6 +553,10 @@ x1e80100-microsoft-romulus15-el2-dtbs	:= x1e80100-microsoft-romulus15.dtb x1-el2
+ dtb-$(CONFIG_ARCH_QCOM)	+= x1e80100-microsoft-romulus15.dtb x1e80100-microsoft-romulus15-el2.dtb
+ x1e80100-qcp-el2-dtbs	:= x1e80100-qcp.dtb x1-el2.dtbo
+ dtb-$(CONFIG_ARCH_QCOM)	+= x1e80100-qcp.dtb x1e80100-qcp-el2.dtb
++x1p42100-acer-aspire-14-ai-el2-dtbs	:= x1p42100-acer-aspire-14-ai.dtb x1-el2.dtbo
++dtb-$(CONFIG_ARCH_QCOM)	+= x1p42100-acer-aspire-14-ai.dtb x1p42100-acer-aspire-14-ai-el2.dtb
++x1p42100-acer-aspire-16-ai-el2-dtbs	:= x1p42100-acer-aspire-16-ai.dtb x1-el2.dtbo
++dtb-$(CONFIG_ARCH_QCOM)	+= x1p42100-acer-aspire-16-ai.dtb x1p42100-acer-aspire-16-ai-el2.dtb
+ x1p42100-asus-vivobook-s15-el2-dtbs	:= x1p42100-asus-vivobook-s15.dtb x1-el2.dtbo
+ dtb-$(CONFIG_ARCH_QCOM)	+= x1p42100-asus-vivobook-s15.dtb x1p42100-asus-vivobook-s15-el2.dtb
+ x1p42100-asus-zenbook-a14-el2-dtbs	:= x1p42100-asus-zenbook-a14.dtb x1-el2.dtbo
+diff --git a/arch/arm64/boot/dts/qcom/x1p42100-acer-aspire-14-ai.dts b/arch/arm64/boot/dts/qcom/x1p42100-acer-aspire-14-ai.dts
 new file mode 100644
-index 000000000..f7bbc0fb9
+index 000000000..63c57bfcb
 --- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/glymur-asus-proart-pz14-ht7407na.dts
-@@ -0,0 +1,1017 @@
++++ b/arch/arm64/boot/dts/qcom/x1p42100-acer-aspire-14-ai.dts
+@@ -0,0 +1,31 @@
 +// SPDX-License-Identifier: BSD-3-Clause
 +/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ * Copyright (c) 2026, Birk Skyum <birk.skyum@pm.me>
++ * Acer Aspire 14 AI (A14-11M).
 + */
++
 +/dts-v1/;
 +
-+#include "glymur.dtsi"
++#include "x1p42100-acer-aspire-ai.dtsi"
 +
-+#include "pmcx0102.dtsi"
-+#include "pmh0101.dtsi"
-+#include "pmh0110-glymur.dtsi"
-+#include "pmh0104-glymur.dtsi"
-+#include "pmk8850.dtsi"
-+#include "smb2370.dtsi"
++/ {
++	model = "Acer Aspire 14 AI (A14-11M)";
++	compatible = "acer,aspire-a14-11m", "qcom,x1p42100";
++};
 +
++&gpu_zap_shader {
++	firmware-name = "qcom/x1p42100/ACER/A14-11M/qcdxkmsucpurwa.mbn";
++};
++
++&remoteproc_adsp {
++	firmware-name = "qcom/x1p42100/ACER/A14-11M/qcadsp8380.mbn",
++			"qcom/x1p42100/ACER/A14-11M/adsp_dtbs.elf";
++
++	status = "okay";
++};
++
++&remoteproc_cdsp {
++	firmware-name = "qcom/x1p42100/ACER/A14-11M/qccdsp8380.mbn",
++			"qcom/x1p42100/ACER/A14-11M/cdsp_dtbs.elf";
++
++	status = "okay";
++};
+diff --git a/arch/arm64/boot/dts/qcom/x1p42100-acer-aspire-16-ai.dts b/arch/arm64/boot/dts/qcom/x1p42100-acer-aspire-16-ai.dts
+new file mode 100644
+index 000000000..42aeaffdb
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/x1p42100-acer-aspire-16-ai.dts
+@@ -0,0 +1,273 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/*
++ * Acer Aspire 16 AI (A16-11M).
++ */
++
++/dts-v1/;
++
++#include "x1p42100-acer-aspire-ai.dtsi"
++
++/ {
++	model = "Acer Aspire 16 AI (A16-11M)";
++	compatible = "acer,aspire-a16-11m", "qcom,x1p42100";
++
++	wcd938x: audio-codec {
++		compatible = "qcom,wcd9385-codec";
++
++		pinctrl-0 = <&wcd_default>;
++		pinctrl-names = "default";
++
++		qcom,micbias1-microvolt = <1800000>;
++		qcom,micbias2-microvolt = <1800000>;
++		qcom,micbias3-microvolt = <1800000>;
++		qcom,micbias4-microvolt = <1800000>;
++		qcom,mbhc-buttons-vthreshold-microvolt = <75000 150000 237000 500000
++							  500000 500000 500000 500000>;
++		qcom,mbhc-headset-vthreshold-microvolt = <1700000>;
++		qcom,mbhc-headphone-vthreshold-microvolt = <50000>;
++		qcom,rx-device = <&wcd_rx>;
++		qcom,tx-device = <&wcd_tx>;
++
++		reset-gpios = <&tlmm 191 GPIO_ACTIVE_LOW>;
++
++		vdd-buck-supply = <&vreg_l15b_1p8>;
++		vdd-rxtx-supply = <&vreg_l15b_1p8>;
++		vdd-io-supply = <&vreg_l15b_1p8>;
++		vdd-mic-bias-supply = <&vreg_l13b_3p0>;
++
++		#sound-dai-cells = <1>;
++	};
++
++	sound {
++		compatible = "qcom,x1e80100-sndcard";
++		model = "X1P42100-ACER-Aspire-16-AI";
++		audio-routing = "SpkrLeft IN", "WSA WSA_SPK1 OUT",
++				"SpkrRight IN", "WSA WSA_SPK2 OUT",
++				"IN1_HPHL", "HPHL_OUT",
++				"IN2_HPHR", "HPHR_OUT",
++				"AMIC2", "MIC BIAS2",
++				"VA DMIC0", "MIC BIAS3",
++				"VA DMIC1", "MIC BIAS3",
++				"VA DMIC2", "MIC BIAS1",
++				"VA DMIC3", "MIC BIAS1",
++				"TX SWR_INPUT1", "ADC2_OUTPUT";
++
++		displayport-0-dai-link {
++			link-name = "DisplayPort0 Playback";
++
++			codec {
++				sound-dai = <&mdss_dp0>;
++			};
++
++			cpu {
++				sound-dai = <&q6apmbedai DISPLAY_PORT_RX_0>;
++			};
++
++			platform {
++				sound-dai = <&q6apm>;
++			};
++		};
++
++		displayport-1-dai-link {
++			link-name = "DisplayPort1 Playback";
++
++			codec {
++				sound-dai = <&mdss_dp1>;
++			};
++
++			cpu {
++				sound-dai = <&q6apmbedai DISPLAY_PORT_RX_1>;
++			};
++
++			platform {
++				sound-dai = <&q6apm>;
++			};
++		};
++
++		displayport-2-dai-link {
++			link-name = "DisplayPort2 Playback";
++
++			codec {
++				sound-dai = <&mdss_dp2>;
++			};
++
++			cpu {
++				sound-dai = <&q6apmbedai DISPLAY_PORT_RX_2>;
++			};
++
++			platform {
++				sound-dai = <&q6apm>;
++			};
++		};
++
++		wcd-playback-dai-link {
++			link-name = "WCD Playback";
++
++			codec {
++				sound-dai = <&wcd938x 0>, <&swr1 0>, <&lpass_rxmacro 0>;
++			};
++
++			cpu {
++				sound-dai = <&q6apmbedai RX_CODEC_DMA_RX_0>;
++			};
++
++			platform {
++				sound-dai = <&q6apm>;
++			};
++		};
++
++		wcd-capture-dai-link {
++			link-name = "WCD Capture";
++
++			codec {
++				sound-dai = <&wcd938x 1>, <&swr2 1>, <&lpass_txmacro 0>;
++			};
++
++			cpu {
++				sound-dai = <&q6apmbedai TX_CODEC_DMA_TX_3>;
++			};
++
++			platform {
++				sound-dai = <&q6apm>;
++			};
++		};
++
++		wsa-dai-link {
++			link-name = "WSA Playback";
++
++			codec {
++				sound-dai = <&left_spkr>, <&right_spkr>,
++					    <&swr0 0>, <&lpass_wsamacro 0>;
++			};
++
++			cpu {
++				sound-dai = <&q6apmbedai WSA_CODEC_DMA_RX_0>;
++			};
++
++			platform {
++				sound-dai = <&q6apm>;
++			};
++		};
++
++		va-dai-link {
++			link-name = "VA Capture";
++
++			codec {
++				sound-dai = <&lpass_vamacro 0>;
++			};
++
++			cpu {
++				sound-dai = <&q6apmbedai VA_CODEC_DMA_TX_0>;
++			};
++
++			platform {
++				sound-dai = <&q6apm>;
++			};
++		};
++	};
++};
++
++&gpu_zap_shader {
++	firmware-name = "qcom/x1p42100/ACER/A16-11M/qcdxkmsucpurwa.mbn";
++};
++
++&iris {
++	firmware-name = "qcom/x1p42100/ACER/A16-11M/qcvss8380_pa.mbn";
++
++	status = "okay";
++};
++
++&lpass_tlmm {
++	spkr_01_sd_n_active: spkr-01-sd-n-active-state {
++		pins = "gpio12";
++		function = "gpio";
++		drive-strength = <16>;
++		bias-disable;
++		output-low;
++	};
++};
++
++&lpass_vamacro {
++	pinctrl-0 = <&dmic01_default>, <&dmic23_default>;
++	pinctrl-names = "default";
++
++	vdd-micb-supply = <&vreg_l1b_1p8>;
++	qcom,dmic-sample-rate = <2400000>;
++};
++
++&remoteproc_adsp {
++	firmware-name = "qcom/x1p42100/ACER/A16-11M/qcadsp8380.mbn",
++			"qcom/x1p42100/ACER/A16-11M/adsp_dtbs.elf";
++
++	status = "okay";
++};
++
++&remoteproc_cdsp {
++	firmware-name = "qcom/x1p42100/ACER/A16-11M/qccdsp8380.mbn",
++			"qcom/x1p42100/ACER/A16-11M/cdsp_dtbs.elf";
++
++	status = "okay";
++};
++
++&swr0 {
++	status = "okay";
++
++	pinctrl-0 = <&wsa_swr_active>, <&spkr_01_sd_n_active>;
++	pinctrl-names = "default";
++
++	/* WSA8845, left speaker */
++	left_spkr: speaker@0,0 {
++		compatible = "sdw20217020400";
++		reg = <0 0>;
++		reset-gpios = <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
++		#sound-dai-cells = <0>;
++		sound-name-prefix = "SpkrLeft";
++		vdd-1p8-supply = <&vreg_l15b_1p8>;
++		vdd-io-supply = <&vreg_l12b_1p2>;
++		qcom,port-mapping = <1 2 3 7 10 13>;
++	};
++
++	/* WSA8845, right speaker */
++	right_spkr: speaker@0,1 {
++		compatible = "sdw20217020400";
++		reg = <0 1>;
++		reset-gpios = <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
++		#sound-dai-cells = <0>;
++		sound-name-prefix = "SpkrRight";
++		vdd-1p8-supply = <&vreg_l15b_1p8>;
++		vdd-io-supply = <&vreg_l12b_1p2>;
++		qcom,port-mapping = <4 5 6 7 11 13>;
++	};
++};
++
++&swr1 {
++	status = "okay";
++
++	/* WCD9385 RX */
++	wcd_rx: codec@0,4 {
++		compatible = "sdw20217010d00";
++		reg = <0 4>;
++		qcom,rx-port-mapping = <1 2 3 4 5>;
++	};
++};
++
++&swr2 {
++	status = "okay";
++
++	/* WCD9385 TX */
++	wcd_tx: codec@0,3 {
++		compatible = "sdw20217010d00";
++		reg = <0 3>;
++		qcom,tx-port-mapping = <2 2 3 4>;
++	};
++};
++
++&tlmm {
++	wcd_default: wcd-reset-n-active-state {
++		pins = "gpio191";
++		function = "gpio";
++		drive-strength = <16>;
++		bias-disable;
++		output-low;
++	};
++};
+diff --git a/arch/arm64/boot/dts/qcom/x1p42100-acer-aspire-ai.dtsi b/arch/arm64/boot/dts/qcom/x1p42100-acer-aspire-ai.dtsi
+new file mode 100644
+index 000000000..5865e32cd
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/x1p42100-acer-aspire-ai.dtsi
+@@ -0,0 +1,1621 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/*
++ * Copyright (c) 2025 Qualcomm Innovation Center, Inc. All rights reserved.
++ * Copyright (c) 2025 Aleksandrs Vinarskis <alex.vinarskis@gmail.com>
++ *
++ * Acer Aspire 14 AI (A14-11M) and Aspire 16 AI (A16-11M), Snapdragon X
++ * X1-26-100. Written from the two laptops' ACPI tables on the Asus Zenbook
++ * A14 tree, whose ACPI tables describe the same USB-C, USB, GPU and HDMI
++ * wiring.
++ */
++
++#include <dt-bindings/gpio/gpio.h>
 +#include <dt-bindings/input/gpio-keys.h>
 +#include <dt-bindings/input/input.h>
 +#include <dt-bindings/pinctrl/qcom,pmic-gpio.h>
++#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
++
++#include "purwa.dtsi"
++#include "hamoa-pmics.dtsi"
++
++/delete-node/ &pmc8380_6;
++/delete-node/ &pmc8380_6_thermal;
++/delete-node/ &pmc8380_6_die_temp;
 +
 +/ {
-+	compatible = "asus,proart-pz14-ht7407na", "qcom,glymur";
-+	model = "ASUS ProArt PZ14 (HT7407NA)";
++	chassis-type = "laptop";
 +
 +	aliases {
-+		i2c8 = &i2c8;
-+		i2c10 = &i2c10;
-+		serial0 = &uart14;
++		serial0 = &uart21;
++		serial1 = &uart14;
 +	};
 +
-+	clocks {
-+		sleep_clk: sleep-clk {
-+			compatible = "fixed-clock";
-+			clock-frequency = <32000>;
-+			#clock-cells = <0>;
-+		};
++	backlight: backlight {
++		compatible = "pwm-backlight";
++		pwms = <&pmk8550_pwm 0 416667>;
++		enable-gpios = <&pmc8380_3_gpios 4 GPIO_ACTIVE_HIGH>;
++		power-supply = <&vreg_edp_bl>;
 +
-+		xo_board: xo-board {
-+			compatible = "fixed-clock";
-+			clock-frequency = <38400000>;
-+			#clock-cells = <0>;
-+		};
++		pinctrl-0 = <&edp_bl_en>, <&edp_bl_pwm>;
++		pinctrl-names = "default";
 +	};
 +
 +	gpio-keys {
@@ -240,12 +545,59 @@ index 000000000..f7bbc0fb9
 +		};
 +	};
 +
++	/*
++	 * The DP to HDMI converter is a guess: the ACPI tables wire HDMI
++	 * hotplug (gpio126) like the Zenbook A14 but do not name the chip.
++	 */
++	hdmi-bridge {
++		compatible = "parade,ps185hdm";
++
++		pinctrl-0 = <&hdmi_hpd_default>;
++		pinctrl-names = "default";
++
++		ports {
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			port@0 {
++				reg = <0>;
++
++				hdmi_bridge_dp_in: endpoint {
++					remote-endpoint = <&usb_1_ss2_qmpphy_out_dp>;
++				};
++			};
++
++			port@1 {
++				reg = <1>;
++
++				hdmi_bridge_tmds_out: endpoint {
++					remote-endpoint = <&hdmi_con>;
++				};
++			};
++		};
++	};
++
++	hdmi-connector {
++		compatible = "hdmi-connector";
++		type = "a";
++
++		port {
++			hdmi_con: endpoint {
++				remote-endpoint = <&hdmi_bridge_tmds_out>;
++			};
++		};
++	};
++
 +	pmic-glink {
-+		compatible = "qcom,glymur-pmic-glink",
++		compatible = "qcom,x1e80100-pmic-glink",
++			     "qcom,sm8550-pmic-glink",
 +			     "qcom,pmic-glink";
++		orientation-gpios = <&tlmm 121 GPIO_ACTIVE_HIGH>,
++				    <&tlmm 123 GPIO_ACTIVE_HIGH>;
 +		#address-cells = <1>;
 +		#size-cells = <0>;
 +
++		/* USB-C port 0, retimer on i2c3 */
 +		connector@0 {
 +			compatible = "usb-c-connector";
 +			reg = <0>;
@@ -259,21 +611,30 @@ index 000000000..f7bbc0fb9
 +				port@0 {
 +					reg = <0>;
 +
-+					pmic_glink_hs_in: endpoint {
-+						remote-endpoint = <&usb_0_dwc3_hs>;
++					pmic_glink_ss0_hs_in: endpoint {
++						remote-endpoint = <&usb_1_ss0_dwc3_hs>;
 +					};
 +				};
 +
 +				port@1 {
 +					reg = <1>;
 +
-+					pmic_glink_ss_in: endpoint {
-+						remote-endpoint = <&usb_0_qmpphy_out>;
++					pmic_glink_ss0_ss_in: endpoint {
++						remote-endpoint = <&retimer_ss0_ss_out>;
++					};
++				};
++
++				port@2 {
++					reg = <2>;
++
++					pmic_glink_ss0_con_sbu_in: endpoint {
++						remote-endpoint = <&retimer_ss0_con_sbu_out>;
 +					};
 +				};
 +			};
 +		};
 +
++		/* USB-C port 1, retimer on i2c7 */
 +		connector@1 {
 +			compatible = "usb-c-connector";
 +			reg = <1>;
@@ -287,23 +648,40 @@ index 000000000..f7bbc0fb9
 +				port@0 {
 +					reg = <0>;
 +
-+					pmic_glink_hs_in1: endpoint {
-+						remote-endpoint = <&usb_1_dwc3_hs>;
++					pmic_glink_ss1_hs_in: endpoint {
++						remote-endpoint = <&usb_1_ss1_dwc3_hs>;
 +					};
 +				};
 +
 +				port@1 {
 +					reg = <1>;
 +
-+					pmic_glink_ss_in1: endpoint {
-+						remote-endpoint = <&usb_1_qmpphy_out>;
++					pmic_glink_ss1_ss_in: endpoint {
++						remote-endpoint = <&retimer_ss1_ss_out>;
++					};
++				};
++
++				port@2 {
++					reg = <2>;
++
++					pmic_glink_ss1_con_sbu_in: endpoint {
++						remote-endpoint = <&retimer_ss1_con_sbu_out>;
 +					};
 +				};
 +			};
 +		};
 +	};
 +
-+	vreg_edp: regulator-edp {
++	reserved-memory {
++		linux,cma {
++			compatible = "shared-dma-pool";
++			size = <0x0 0x8000000>;
++			reusable;
++			linux,cma-default;
++		};
++	};
++
++	vreg_edp_3p3: regulator-edp-3p3 {
 +		compatible = "regulator-fixed";
 +
 +		regulator-name = "VREG_EDP_3P3";
@@ -313,7 +691,23 @@ index 000000000..f7bbc0fb9
 +		gpio = <&tlmm 70 GPIO_ACTIVE_HIGH>;
 +		enable-active-high;
 +
-+		pinctrl-0 = <&edp_pwr_en>;
++		pinctrl-0 = <&edp_reg_en>;
++		pinctrl-names = "default";
++
++		regulator-boot-on;
++	};
++
++	vreg_edp_bl: regulator-edp-bl {
++		compatible = "regulator-fixed";
++
++		regulator-name = "VBL9";
++		regulator-min-microvolt = <3600000>;
++		regulator-max-microvolt = <3600000>;
++
++		gpio = <&pmc8380_3_gpios 10 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
++
++		pinctrl-0 = <&edp_bl_reg_en>;
 +		pinctrl-names = "default";
 +
 +		regulator-boot-on;
@@ -326,14 +720,14 @@ index 000000000..f7bbc0fb9
 +		regulator-min-microvolt = <3300000>;
 +		regulator-max-microvolt = <3300000>;
 +
-+		gpio = <&pmh0110_f_e0_gpios 6 GPIO_ACTIVE_HIGH>;
++		gpio = <&pm8550ve_8_gpios 6 GPIO_ACTIVE_HIGH>;
 +		enable-active-high;
 +
 +		pinctrl-0 = <&misc_3p3_reg_en>;
 +		pinctrl-names = "default";
 +
-+		regulator-always-on;
 +		regulator-boot-on;
++		regulator-always-on;
 +	};
 +
 +	vreg_nvme: regulator-nvme {
@@ -343,13 +737,140 @@ index 000000000..f7bbc0fb9
 +		regulator-min-microvolt = <3300000>;
 +		regulator-max-microvolt = <3300000>;
 +
-+		gpio = <&pmh0101_gpios 14 GPIO_ACTIVE_HIGH>;
++		gpio = <&tlmm 18 GPIO_ACTIVE_HIGH>;
 +		enable-active-high;
 +
 +		pinctrl-0 = <&nvme_reg_en>;
 +		pinctrl-names = "default";
 +
 +		regulator-boot-on;
++	};
++
++	vreg_rtmr0_1p15: regulator-rtmr0-1p15 {
++		compatible = "regulator-fixed";
++
++		regulator-name = "VREG_RTMR0_1P15";
++		regulator-min-microvolt = <1150000>;
++		regulator-max-microvolt = <1150000>;
++
++		gpio = <&pmc8380_5_gpios 8 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
++
++		pinctrl-0 = <&usb0_pwr_1p15_reg_en>;
++		pinctrl-names = "default";
++
++		regulator-boot-on;
++	};
++
++	vreg_rtmr0_1p8: regulator-rtmr0-1p8 {
++		compatible = "regulator-fixed";
++
++		regulator-name = "VREG_RTMR0_1P8";
++		regulator-min-microvolt = <1800000>;
++		regulator-max-microvolt = <1800000>;
++
++		gpio = <&pm8550ve_9_gpios 8 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
++
++		pinctrl-0 = <&usb0_1p8_reg_en>;
++		pinctrl-names = "default";
++
++		regulator-boot-on;
++	};
++
++	vreg_rtmr0_3p3: regulator-rtmr0-3p3 {
++		compatible = "regulator-fixed";
++
++		regulator-name = "VREG_RTMR0_3P3";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++
++		gpio = <&pm8550_gpios 11 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
++
++		pinctrl-0 = <&usb0_3p3_reg_en>;
++		pinctrl-names = "default";
++
++		regulator-boot-on;
++	};
++
++	vreg_rtmr1_1p15: regulator-rtmr1-1p15 {
++		compatible = "regulator-fixed";
++
++		regulator-name = "VREG_RTMR1_1P15";
++		regulator-min-microvolt = <1150000>;
++		regulator-max-microvolt = <1150000>;
++
++		gpio = <&tlmm 188 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
++
++		pinctrl-0 = <&usb1_pwr_1p15_reg_en>;
++		pinctrl-names = "default";
++
++		regulator-boot-on;
++	};
++
++	vreg_rtmr1_1p8: regulator-rtmr1-1p8 {
++		compatible = "regulator-fixed";
++
++		regulator-name = "VREG_RTMR1_1P8";
++		regulator-min-microvolt = <1800000>;
++		regulator-max-microvolt = <1800000>;
++
++		gpio = <&tlmm 175 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
++
++		pinctrl-0 = <&usb1_pwr_1p8_reg_en>;
++		pinctrl-names = "default";
++
++		regulator-boot-on;
++	};
++
++	vreg_rtmr1_3p3: regulator-rtmr1-3p3 {
++		compatible = "regulator-fixed";
++
++		regulator-name = "VREG_RTMR1_3P3";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++
++		gpio = <&tlmm 186 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
++
++		pinctrl-0 = <&usb1_pwr_3p3_reg_en>;
++		pinctrl-names = "default";
++
++		regulator-boot-on;
++	};
++
++	vreg_vph_pwr: regulator-vph-pwr {
++		compatible = "regulator-fixed";
++
++		regulator-name = "vph_pwr";
++		regulator-min-microvolt = <3700000>;
++		regulator-max-microvolt = <3700000>;
++
++		regulator-always-on;
++		regulator-boot-on;
++	};
++
++	vreg_wcn_0p95: regulator-wcn-0p95 {
++		compatible = "regulator-fixed";
++
++		regulator-name = "VREG_WCN_0P95";
++		regulator-min-microvolt = <950000>;
++		regulator-max-microvolt = <950000>;
++
++		vin-supply = <&vreg_wcn_3p3>;
++	};
++
++	vreg_wcn_1p9: regulator-wcn-1p9 {
++		compatible = "regulator-fixed";
++
++		regulator-name = "VREG_WCN_1P9";
++		regulator-min-microvolt = <1900000>;
++		regulator-max-microvolt = <1900000>;
++
++		vin-supply = <&vreg_wcn_3p3>;
 +	};
 +
 +	vreg_wcn_3p3: regulator-wcn-3p3 {
@@ -359,106 +880,29 @@ index 000000000..f7bbc0fb9
 +		regulator-min-microvolt = <3300000>;
 +		regulator-max-microvolt = <3300000>;
 +
-+		gpio = <&tlmm 94 GPIO_ACTIVE_HIGH>;
++		gpio = <&tlmm 214 GPIO_ACTIVE_HIGH>;
 +		enable-active-high;
 +
 +		pinctrl-0 = <&wcn_sw_en>;
 +		pinctrl-names = "default";
 +
-+		/*
-+		 * The power sequencer only holds this rail while it runs, so
-+		 * without this the card loses power once unused regulators
-+		 * are switched off.
-+		 */
-+		regulator-always-on;
 +		regulator-boot-on;
 +	};
 +
-+	/* Stands for the card's own regulator, fed from its 3.3 V rail */
-+	vreg_wcn_0p95: regulator-wcn-0p95 {
-+		compatible = "regulator-fixed";
-+
-+		regulator-name = "VREG_WCN_0P95";
-+		regulator-min-microvolt = <950000>;
-+		regulator-max-microvolt = <950000>;
-+
-+		regulator-always-on;
-+
-+		vin-supply = <&vreg_wcn_3p3>;
-+	};
-+
-+	reserved-memory {
-+		linux,cma {
-+			compatible = "shared-dma-pool";
-+			size = <0x0 0x10000000>;
-+			reusable;
-+			linux,cma-default;
-+		};
-+	};
-+
-+	sound {
-+		compatible = "qcom,glymur-sndcard";
-+		/*
-+		 * Two WSA8845 speakers and two digital microphones, the same
-+		 * layout as the Zenbook A14 (UX3407NA), whose topology this
-+		 * name loads.
-+		 */
-+		model = "GLYMUR-ASUS-Zenbook-A14-UX3407NA";
-+
-+		audio-routing = "SpkrLeft IN", "WSA WSA_SPK1 OUT",
-+				"SpkrRight IN", "WSA WSA_SPK2 OUT",
-+				"VA DMIC0", "vdd-micb",
-+				"VA DMIC1", "vdd-micb";
-+
-+		va-dai-link {
-+			link-name = "VA Capture";
-+
-+			codec {
-+				sound-dai = <&lpass_vamacro 0>;
-+			};
-+
-+			cpu {
-+				sound-dai = <&q6apmbedai VA_CODEC_DMA_TX_0>;
-+			};
-+
-+			platform {
-+				sound-dai = <&q6apm>;
-+			};
-+		};
-+
-+		wsa-dai-link {
-+			link-name = "WSA Playback";
-+
-+			codec {
-+				sound-dai = <&left_speaker>, <&right_speaker>,
-+					    <&swr0 0>, <&lpass_wsamacro 0>;
-+			};
-+
-+			cpu {
-+				sound-dai = <&q6apmbedai WSA_CODEC_DMA_RX_0>;
-+			};
-+
-+			platform {
-+				sound-dai = <&q6apm>;
-+			};
-+		};
-+	};
-+
-+	/* Qualcomm FastConnect C7700 (QCC2072, NCM820A), Wi-Fi on PCIe and Bluetooth on UART */
 +	wcn7850-pmu {
 +		compatible = "qcom,wcn7850-pmu";
 +
 +		vdd-supply = <&vreg_wcn_0p95>;
-+		vddio-supply = <&vreg_l15b0>;
-+		vddaon-supply = <&vreg_l15b0>;
-+		vdddig-supply = <&vreg_l15b0>;
-+		vddrfa1p2-supply = <&vreg_l15b0>;
-+		vddrfa1p8-supply = <&vreg_l15b0>;
++		vddio-supply = <&vreg_l15b_1p8>;
++		vddaon-supply = <&vreg_wcn_0p95>;
++		vdddig-supply = <&vreg_wcn_0p95>;
++		vddrfa1p2-supply = <&vreg_wcn_1p9>;
++		vddrfa1p8-supply = <&vreg_wcn_1p9>;
 +
 +		wlan-enable-gpios = <&tlmm 117 GPIO_ACTIVE_HIGH>;
 +		bt-enable-gpios = <&tlmm 116 GPIO_ACTIVE_HIGH>;
 +
-+		pinctrl-0 = <&wcn_wlan_bt_en>;
++		pinctrl-0 = <&wcn_bt_en>, <&wcn_wlan_en>;
 +		pinctrl-names = "default";
 +
 +		regulators {
@@ -507,85 +951,153 @@ index 000000000..f7bbc0fb9
 +
 +&apps_rsc {
 +	regulators-0 {
-+		compatible = "qcom,pmh0101-rpmh-regulators";
-+		qcom,pmic-id = "B_E0";
++		compatible = "qcom,pm8550-rpmh-regulators";
++		qcom,pmic-id = "b";
 +
-+		vreg_l1b0: ldo1 {
-+			regulator-name = "vreg_l1b0";
++		vdd-bob1-supply = <&vreg_vph_pwr>;
++		vdd-bob2-supply = <&vreg_vph_pwr>;
++		vdd-l1-l4-l10-supply = <&vreg_s4c_1p8>;
++		vdd-l2-l13-l14-supply = <&vreg_bob1>;
++		vdd-l5-l16-supply = <&vreg_bob1>;
++		vdd-l6-l7-supply = <&vreg_bob2>;
++		vdd-l8-l9-supply = <&vreg_bob1>;
++		vdd-l12-supply = <&vreg_s5j_1p2>;
++		vdd-l15-supply = <&vreg_s4c_1p8>;
++		vdd-l17-supply = <&vreg_bob2>;
++
++		vreg_bob1: bob1 {
++			regulator-name = "vreg_bob1";
++			regulator-min-microvolt = <3008000>;
++			regulator-max-microvolt = <3960000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_bob2: bob2 {
++			regulator-name = "vreg_bob2";
++			regulator-min-microvolt = <2504000>;
++			regulator-max-microvolt = <3008000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l1b_1p8: ldo1 {
++			regulator-name = "vreg_l1b_1p8";
 +			regulator-min-microvolt = <1800000>;
 +			regulator-max-microvolt = <1800000>;
 +			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
 +		};
 +
-+		vreg_l7b0: ldo7 {
-+			regulator-name = "vreg_l7b0";
++		vreg_l2b_3p0: ldo2 {
++			regulator-name = "vreg_l2b_3p0";
 +			regulator-min-microvolt = <3072000>;
 +			regulator-max-microvolt = <3072000>;
 +			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
 +		};
 +
-+		vreg_l8b0: ldo8 {
-+			regulator-name = "vreg_l8b0";
-+			regulator-min-microvolt = <3304000>;
-+			regulator-max-microvolt = <3304000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			/*
-+			 * Feeds the USB 2.0 repeater of the keyboard connector
-+			 * and the display, neither of which is described.
-+			 */
-+			regulator-always-on;
-+		};
-+
-+		vreg_l15b0: ldo15 {
-+			regulator-name = "vreg_l15b0";
++		vreg_l4b_1p8: ldo4 {
++			regulator-name = "vreg_l4b_1p8";
 +			regulator-min-microvolt = <1800000>;
 +			regulator-max-microvolt = <1800000>;
 +			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			/* Provides reference voltage for many undescribed components */
-+			regulator-always-on;
 +		};
 +
-+		vreg_l18b0: ldo18 {
-+			regulator-name = "vreg_l18b0";
++		vreg_l6b_1p8: ldo6 {
++			regulator-name = "vreg_l6b_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <2960000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l8b_3p0: ldo8 {
++			regulator-name = "vreg_l8b_3p0";
++			regulator-min-microvolt = <3072000>;
++			regulator-max-microvolt = <3072000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l9b_2p9: ldo9 {
++			regulator-name = "vreg_l9b_2p9";
++			regulator-min-microvolt = <2960000>;
++			regulator-max-microvolt = <2960000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l10b_1p8: ldo10 {
++			regulator-name = "vreg_l10b_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l12b_1p2: ldo12 {
++			regulator-name = "vreg_l12b_1p2";
 +			regulator-min-microvolt = <1200000>;
 +			regulator-max-microvolt = <1200000>;
 +			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+
-+			/*
-+			 * This is also reference voltage for &pcie3b wake and
-+			 * reset signals.
-+			 */
 +			regulator-always-on;
++		};
++
++		vreg_l13b_3p0: ldo13 {
++			regulator-name = "vreg_l13b_3p0";
++			regulator-min-microvolt = <3072000>;
++			regulator-max-microvolt = <3072000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l14b_3p0: ldo14 {
++			regulator-name = "vreg_l14b_3p0";
++			regulator-min-microvolt = <3072000>;
++			regulator-max-microvolt = <3072000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l15b_1p8: ldo15 {
++			regulator-name = "vreg_l15b_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-always-on;
++		};
++
++		vreg_l17b_2p5: ldo17 {
++			regulator-name = "vreg_l17b_2p5";
++			regulator-min-microvolt = <2504000>;
++			regulator-max-microvolt = <2504000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
 +		};
 +	};
 +
 +	regulators-1 {
-+		compatible = "qcom,pmcx0102-rpmh-regulators";
-+		qcom,pmic-id = "C_E1";
++		compatible = "qcom,pm8550ve-rpmh-regulators";
++		qcom,pmic-id = "c";
 +
-+		vreg_l1c1: ldo1 {
-+			regulator-name = "vreg_l1c1";
-+			regulator-min-microvolt = <912000>;
-+			regulator-max-microvolt = <912000>;
++		vdd-l1-supply = <&vreg_s5j_1p2>;
++		vdd-l2-supply = <&vreg_s1f_0p7>;
++		vdd-l3-supply = <&vreg_s1f_0p7>;
++		vdd-s4-supply = <&vreg_vph_pwr>;
++
++		vreg_s4c_1p8: smps4 {
++			regulator-name = "vreg_s4c_1p8";
++			regulator-min-microvolt = <1856000>;
++			regulator-max-microvolt = <2000000>;
 +			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
 +		};
 +
-+		vreg_l2c1: ldo2 {
-+			regulator-name = "vreg_l2c1";
++		vreg_l1c_1p2: ldo1 {
++			regulator-name = "vreg_l1c_1p2";
 +			regulator-min-microvolt = <1200000>;
 +			regulator-max-microvolt = <1200000>;
 +			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
 +		};
 +
-+		vreg_l3c1: ldo3 {
-+			regulator-name = "vreg_l3c1";
-+			regulator-min-microvolt = <936000>;
-+			regulator-max-microvolt = <936000>;
++		vreg_l2c_0p8: ldo2 {
++			regulator-name = "vreg_l2c_0p8";
++			regulator-min-microvolt = <880000>;
++			regulator-max-microvolt = <880000>;
 +			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
 +		};
 +
-+		vreg_l4c1: ldo4 {
-+			regulator-name = "vreg_l4c1";
++		vreg_l3c_0p9: ldo3 {
++			regulator-name = "vreg_l3c_0p9";
 +			regulator-min-microvolt = <912000>;
 +			regulator-max-microvolt = <912000>;
 +			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
@@ -593,44 +1105,52 @@ index 000000000..f7bbc0fb9
 +	};
 +
 +	regulators-2 {
-+		compatible = "qcom,pmh0110-rpmh-regulators";
-+		qcom,pmic-id = "F_E0";
++		compatible = "qcom,pmc8380-rpmh-regulators";
++		qcom,pmic-id = "d";
 +
-+		vreg_l2f0: ldo2 {
-+			regulator-name = "vreg_l2f0";
-+			regulator-min-microvolt = <936000>;
-+			regulator-max-microvolt = <936000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
++		vdd-l1-supply = <&vreg_s1f_0p7>;
++		vdd-l2-supply = <&vreg_s1f_0p7>;
++		vdd-l3-supply = <&vreg_s4c_1p8>;
++		vdd-s1-supply = <&vreg_vph_pwr>;
 +
-+		vreg_l3f0: ldo3 {
-+			regulator-name = "vreg_l3f0";
-+			regulator-min-microvolt = <912000>;
-+			regulator-max-microvolt = <912000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+	};
-+
-+	regulators-3 {
-+		compatible = "qcom,pmh0110-rpmh-regulators";
-+		qcom,pmic-id = "F_E1";
-+
-+		vreg_l1f1: ldo1 {
-+			regulator-name = "vreg_l1f1";
-+			regulator-min-microvolt = <904000>;
-+			regulator-max-microvolt = <904000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l2f1: ldo2 {
-+			regulator-name = "vreg_l2f1";
++		vreg_l1d_0p8: ldo1 {
++			regulator-name = "vreg_l1d_0p8";
 +			regulator-min-microvolt = <880000>;
 +			regulator-max-microvolt = <880000>;
 +			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
 +		};
 +
-+		vreg_l4f1: ldo4 {
-+			regulator-name = "vreg_l4f1";
++		vreg_l2d_0p9: ldo2 {
++			regulator-name = "vreg_l2d_0p9";
++			regulator-min-microvolt = <912000>;
++			regulator-max-microvolt = <912000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l3d_1p8: ldo3 {
++			regulator-name = "vreg_l3d_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++
++	regulators-3 {
++		compatible = "qcom,pmc8380-rpmh-regulators";
++		qcom,pmic-id = "e";
++
++		vdd-l2-supply = <&vreg_s1f_0p7>;
++		vdd-l3-supply = <&vreg_s5j_1p2>;
++
++		vreg_l2e_0p8: ldo2 {
++			regulator-name = "vreg_l2e_0p8";
++			regulator-min-microvolt = <880000>;
++			regulator-max-microvolt = <880000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l3e_1p2: ldo3 {
++			regulator-name = "vreg_l3e_1p2";
 +			regulator-min-microvolt = <1200000>;
 +			regulator-max-microvolt = <1200000>;
 +			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
@@ -638,27 +1158,102 @@ index 000000000..f7bbc0fb9
 +	};
 +
 +	regulators-4 {
-+		compatible = "qcom,pmh0110-rpmh-regulators";
-+		qcom,pmic-id = "H_E0";
++		compatible = "qcom,pmc8380-rpmh-regulators";
++		qcom,pmic-id = "f";
 +
-+		vreg_l1h0: ldo1 {
-+			regulator-name = "vreg_l1h0";
-+			regulator-min-microvolt = <936000>;
-+			regulator-max-microvolt = <936000>;
++		vdd-l1-supply = <&vreg_s5j_1p2>;
++		vdd-l2-supply = <&vreg_s5j_1p2>;
++		vdd-l3-supply = <&vreg_s5j_1p2>;
++		vdd-s1-supply = <&vreg_vph_pwr>;
++
++		vreg_s1f_0p7: smps1 {
++			regulator-name = "vreg_s1f_0p7";
++			regulator-min-microvolt = <700000>;
++			regulator-max-microvolt = <1100000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++
++	regulators-6 {
++		compatible = "qcom,pm8550ve-rpmh-regulators";
++		qcom,pmic-id = "i";
++
++		vdd-l1-supply = <&vreg_s4c_1p8>;
++		vdd-l2-supply = <&vreg_s5j_1p2>;
++		vdd-l3-supply = <&vreg_s1f_0p7>;
++		vdd-s1-supply = <&vreg_vph_pwr>;
++		vdd-s2-supply = <&vreg_vph_pwr>;
++
++		vreg_s1i_0p9: smps1 {
++			regulator-name = "vreg_s1i_0p9";
++			regulator-min-microvolt = <900000>;
++			regulator-max-microvolt = <920000>;
 +			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
 +		};
 +
-+		vreg_l2h0: ldo2 {
-+			regulator-name = "vreg_l2h0";
++		vreg_s2i_1p0: smps2 {
++			regulator-name = "vreg_s2i_1p0";
++			regulator-min-microvolt = <1000000>;
++			regulator-max-microvolt = <1100000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l1i_1p8: ldo1 {
++			regulator-name = "vreg_l1i_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l2i_1p2: ldo2 {
++			regulator-name = "vreg_l2i_1p2";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l3i_0p8: ldo3 {
++			regulator-name = "vreg_l3i_0p8";
 +			regulator-min-microvolt = <880000>;
 +			regulator-max-microvolt = <880000>;
 +			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
 +		};
++	};
 +
-+		vreg_l4h0: ldo4 {
-+			regulator-name = "vreg_l4h0";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
++	regulators-7 {
++		compatible = "qcom,pm8550ve-rpmh-regulators";
++		qcom,pmic-id = "j";
++
++		vdd-l1-supply = <&vreg_s1f_0p7>;
++		vdd-l2-supply = <&vreg_s5j_1p2>;
++		vdd-l3-supply = <&vreg_s1f_0p7>;
++		vdd-s5-supply = <&vreg_vph_pwr>;
++
++		vreg_s5j_1p2: smps5 {
++			regulator-name = "vreg_s5j_1p2";
++			regulator-min-microvolt = <1256000>;
++			regulator-max-microvolt = <1304000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l1j_0p9: ldo1 {
++			regulator-name = "vreg_l1j_0p9";
++			regulator-min-microvolt = <912000>;
++			regulator-max-microvolt = <912000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l2j_1p2: ldo2 {
++			regulator-name = "vreg_l2j_1p2";
++			regulator-min-microvolt = <1256000>;
++			regulator-max-microvolt = <1256000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l3j_0p8: ldo3 {
++			regulator-name = "vreg_l3j_0p8";
++			regulator-min-microvolt = <880000>;
++			regulator-max-microvolt = <880000>;
 +			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
 +		};
 +	};
@@ -668,16 +1263,244 @@ index 000000000..f7bbc0fb9
 +	status = "okay";
 +};
 +
-+&gmu {
-+	status = "okay";
-+};
-+
-+&i2c8 {
++&i2c0 {
 +	clock-frequency = <400000>;
 +
 +	status = "okay";
 +
-+	/* FocalTech FTCS1000 */
++	/* FocalTech FTCS1012, fitted instead of the PixArt pad on some units */
++	touchpad@38 {
++		compatible = "hid-over-i2c";
++		reg = <0x38>;
++
++		hid-descr-addr = <0x1>;
++		interrupts-extended = <&tlmm 3 IRQ_TYPE_LEVEL_LOW>;
++
++		pinctrl-0 = <&tpad_default>;
++		pinctrl-names = "default";
++
++		wakeup-source;
++	};
++
++	/* Keyboard behind the embedded controller, ACPI QTEC0001 */
++	keyboard@3a {
++		compatible = "hid-over-i2c";
++		reg = <0x3a>;
++
++		hid-descr-addr = <0x1>;
++		interrupts-extended = <&tlmm 67 IRQ_TYPE_LEVEL_LOW>;
++
++		pinctrl-0 = <&kybd_default>;
++		pinctrl-names = "default";
++
++		wakeup-source;
++	};
++
++	/* PixArt PIXA3449 (A14-11M), PIXA384A (A16-11M) */
++	touchpad@68 {
++		compatible = "hid-over-i2c";
++		reg = <0x68>;
++
++		hid-descr-addr = <0x20>;
++		interrupts-extended = <&tlmm 3 IRQ_TYPE_LEVEL_LOW>;
++
++		pinctrl-0 = <&tpad_default>;
++		pinctrl-names = "default";
++
++		wakeup-source;
++	};
++};
++
++&i2c3 {
++	clock-frequency = <400000>;
++
++	status = "okay";
++
++	/* USB-C port 0 */
++	typec-mux@8 {
++		compatible = "parade,ps8830";
++		reg = <0x08>;
++
++		clocks = <&rpmhcc RPMH_RF_CLK3>;
++
++		vdd-supply = <&vreg_rtmr0_1p15>;
++		vdd33-supply = <&vreg_rtmr0_3p3>;
++		vdd33-cap-supply = <&vreg_rtmr0_3p3>;
++		vddar-supply = <&vreg_rtmr0_1p15>;
++		vddat-supply = <&vreg_rtmr0_1p15>;
++		vddio-supply = <&vreg_rtmr0_1p8>;
++
++		reset-gpios = <&pm8550_gpios 10 GPIO_ACTIVE_LOW>;
++
++		pinctrl-0 = <&rtmr0_default>;
++		pinctrl-names = "default";
++
++		retimer-switch;
++		orientation-switch;
++
++		ports {
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			port@0 {
++				reg = <0>;
++
++				retimer_ss0_ss_out: endpoint {
++					remote-endpoint = <&pmic_glink_ss0_ss_in>;
++				};
++			};
++
++			port@1 {
++				reg = <1>;
++
++				retimer_ss0_ss_in: endpoint {
++					remote-endpoint = <&usb_1_ss0_qmpphy_out>;
++				};
++			};
++
++			port@2 {
++				reg = <2>;
++
++				retimer_ss0_con_sbu_out: endpoint {
++					remote-endpoint = <&pmic_glink_ss0_con_sbu_in>;
++				};
++			};
++		};
++	};
++};
++
++&i2c5 {
++	clock-frequency = <400000>;
++
++	status = "okay";
++
++	/* USB-A, usb_mp port 0 */
++	usb_mp0_repeater: redriver@43 {
++		compatible = "nxp,ptn3222";
++		reg = <0x43>;
++		#phy-cells = <0>;
++
++		vdd3v3-supply = <&vreg_l13b_3p0>;
++		vdd1v8-supply = <&vreg_l4b_1p8>;
++
++		reset-gpios = <&tlmm 6 GPIO_ACTIVE_LOW>;
++
++		pinctrl-0 = <&usb_mp0_repeater_reset_n>;
++		pinctrl-names = "default";
++	};
++
++	/* usb_2, high speed only */
++	usb_2_repeater: redriver@47 {
++		compatible = "nxp,ptn3222";
++		reg = <0x47>;
++		#phy-cells = <0>;
++
++		vdd3v3-supply = <&vreg_l13b_3p0>;
++		vdd1v8-supply = <&vreg_l4b_1p8>;
++
++		reset-gpios = <&tlmm 7 GPIO_ACTIVE_LOW>;
++
++		pinctrl-0 = <&usb_2_repeater_reset_n>;
++		pinctrl-names = "default";
++	};
++
++	/* USB-A, usb_mp port 1 */
++	usb_mp1_repeater: redriver@4f {
++		compatible = "nxp,ptn3222";
++		reg = <0x4f>;
++		#phy-cells = <0>;
++
++		vdd3v3-supply = <&vreg_l13b_3p0>;
++		vdd1v8-supply = <&vreg_l4b_1p8>;
++
++		reset-gpios = <&tlmm 184 GPIO_ACTIVE_LOW>;
++
++		pinctrl-0 = <&usb_mp1_repeater_reset_n>;
++		pinctrl-names = "default";
++	};
++
++	/* ENE embedded controller @0x70, no Linux driver */
++
++	/* Acer vendor HID device, ACPI 1025179A */
++	hid@71 {
++		compatible = "hid-over-i2c";
++		reg = <0x71>;
++
++		hid-descr-addr = <0x2>;
++		interrupts-extended = <&tlmm 91 IRQ_TYPE_LEVEL_LOW>;
++
++		pinctrl-0 = <&acer_hid_default>;
++		pinctrl-names = "default";
++	};
++};
++
++&i2c7 {
++	clock-frequency = <400000>;
++
++	status = "okay";
++
++	/* USB-C port 1 */
++	typec-mux@8 {
++		compatible = "parade,ps8830";
++		reg = <0x08>;
++
++		clocks = <&rpmhcc RPMH_RF_CLK4>;
++
++		vdd-supply = <&vreg_rtmr1_1p15>;
++		vdd33-supply = <&vreg_rtmr1_3p3>;
++		vdd33-cap-supply = <&vreg_rtmr1_3p3>;
++		vddar-supply = <&vreg_rtmr1_1p15>;
++		vddat-supply = <&vreg_rtmr1_1p15>;
++		vddio-supply = <&vreg_rtmr1_1p8>;
++
++		reset-gpios = <&tlmm 176 GPIO_ACTIVE_LOW>;
++
++		pinctrl-0 = <&rtmr1_default>;
++		pinctrl-names = "default";
++
++		retimer-switch;
++		orientation-switch;
++
++		ports {
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			port@0 {
++				reg = <0>;
++
++				retimer_ss1_ss_out: endpoint {
++					remote-endpoint = <&pmic_glink_ss1_ss_in>;
++				};
++			};
++
++			port@1 {
++				reg = <1>;
++
++				retimer_ss1_ss_in: endpoint {
++					remote-endpoint = <&usb_1_ss1_qmpphy_out>;
++				};
++			};
++
++			port@2 {
++				reg = <2>;
++
++				retimer_ss1_con_sbu_out: endpoint {
++					remote-endpoint = <&pmic_glink_ss1_con_sbu_in>;
++				};
++			};
++		};
++	};
++};
++
++/*
++ * Only the touch models (A14-11MT, A16-11MT) have a touchscreen: ACPI shows
++ * it when a touch panel flag is set, and neither report's laptop has one.
++ */
++&i2c8 {
++	clock-frequency = <400000>;
++
++	status = "disabled";
++
 +	touchscreen@10 {
 +		compatible = "hid-over-i2c";
 +		reg = <0x10>;
@@ -685,38 +1508,9 @@ index 000000000..f7bbc0fb9
 +		hid-descr-addr = <0x1>;
 +		interrupts-extended = <&tlmm 51 IRQ_TYPE_LEVEL_LOW>;
 +
-+		pinctrl-0 = <&ts_default>;
-+		pinctrl-names = "default";
-+
-+		wakeup-source;
-+	};
-+};
-+
-+&i2c10 {
-+	clock-frequency = <400000>;
-+
-+	status = "okay";
-+
-+	/* The embedded controller's HID device for the tablet's keys */
-+	hid@17 {
-+		compatible = "hid-over-i2c";
-+		reg = <0x17>;
-+		interrupts-extended = <&tlmm 43 IRQ_TYPE_LEVEL_LOW>;
-+		hid-descr-addr = <0x1>;
-+		wakeup-source;
-+
-+		pinctrl-0 = <&hid_app_default>;
++		pinctrl-0 = <&ts0_default>;
 +		pinctrl-names = "default";
 +	};
-+};
-+
-+&lpass_vamacro {
-+	vdd-micb-supply = <&vreg_l1b0>;
-+
-+	pinctrl-0 = <&dmic01_default>;
-+	pinctrl-names = "default";
-+
-+	qcom,dmic-sample-rate = <2400000>;
 +};
 +
 +&mdss {
@@ -739,6 +1533,14 @@ index 000000000..f7bbc0fb9
 +	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
 +};
 +
++&mdss_dp2 {
++	status = "okay";
++};
++
++&mdss_dp2_out {
++	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
++};
++
 +&mdss_dp3 {
 +	/delete-property/ #sound-dai-cells;
 +
@@ -748,14 +1550,11 @@ index 000000000..f7bbc0fb9
 +	status = "okay";
 +
 +	aux-bus {
-+		panel {
-+			/* BOE NB140B9M-T03, 2880x1800 OLED at 144 Hz */
++		panel: panel {
 +			compatible = "edp-panel";
-+			enable-gpios = <&tlmm 18 GPIO_ACTIVE_HIGH>;
-+			power-supply = <&vreg_edp>;
++			power-supply = <&vreg_edp_3p3>;
 +
-+			pinctrl-0 = <&edp_bl_en>;
-+			pinctrl-names = "default";
++			backlight = <&backlight>;
 +
 +			port {
 +				edp_panel_in: endpoint {
@@ -774,34 +1573,10 @@ index 000000000..f7bbc0fb9
 +};
 +
 +&mdss_dp3_phy {
-+	vdda-phy-supply = <&vreg_l2f1>;
-+	vdda-pll-supply = <&vreg_l4f1>;
++	vdda-phy-supply = <&vreg_l3j_0p8>;
++	vdda-pll-supply = <&vreg_l2j_1p2>;
 +
 +	status = "okay";
-+};
-+
-+&pcie3_phy {
-+	vdda-phy-supply = <&vreg_l3c1>;
-+	vdda-pll-supply = <&vreg_l2c1>;
-+
-+	vdda-refgen0p9-supply = <&vreg_l1c1>;
-+	vdda-refgen1p2-supply = <&vreg_l4f1>;
-+
-+	status = "okay";
-+};
-+
-+&pcie3b {
-+	vddpe-3v3-supply = <&vreg_nvme>;
-+
-+	pinctrl-0 = <&pcie3b_default>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+};
-+
-+&pcie3b_port0 {
-+	reset-gpios = <&tlmm 155 GPIO_ACTIVE_LOW>;
-+	wake-gpios = <&tlmm 157 GPIO_ACTIVE_LOW>;
 +};
 +
 +&pcie4 {
@@ -812,8 +1587,8 @@ index 000000000..f7bbc0fb9
 +};
 +
 +&pcie4_phy {
-+	vdda-phy-supply = <&vreg_l1c1>;
-+	vdda-pll-supply = <&vreg_l4f1>;
++	vdda-phy-supply = <&vreg_l3i_0p8>;
++	vdda-pll-supply = <&vreg_l3e_1p2>;
 +
 +	status = "okay";
 +};
@@ -823,8 +1598,8 @@ index 000000000..f7bbc0fb9
 +	wake-gpios = <&tlmm 148 GPIO_ACTIVE_LOW>;
 +
 +	wifi@0 {
-+		compatible = "pci17cb,1112";
-+		reg = <0x10000 0 0 0 0>;
++		compatible = "pci17cb,1107";
++		reg = <0x10000 0x0 0x0 0x0 0x0>;
 +
 +		vddaon-supply = <&vreg_pmu_aon_0p59>;
 +		vddwlcx-supply = <&vreg_pmu_wlcx_0p8>;
@@ -838,171 +1613,179 @@ index 000000000..f7bbc0fb9
 +	};
 +};
 +
-+/* Realtek RTS5264 SD Express card reader */
-+&pcie5 {
-+	pinctrl-0 = <&pcie5_default>;
++&pcie6a {
++	vddpe-3v3-supply = <&vreg_nvme>;
++
++	pinctrl-0 = <&pcie6a_default>;
 +	pinctrl-names = "default";
 +
 +	status = "okay";
 +};
 +
-+&pcie5_phy {
-+	vdda-phy-supply = <&vreg_l2f0>;
-+	vdda-pll-supply = <&vreg_l4h0>;
++&pcie6a_phy {
++	vdda-phy-supply = <&vreg_l1d_0p8>;
++	vdda-pll-supply = <&vreg_l2j_1p2>;
 +
 +	status = "okay";
 +};
 +
-+&pcie5_port0 {
++&pcie6a_port0 {
 +	reset-gpios = <&tlmm 152 GPIO_ACTIVE_LOW>;
 +	wake-gpios = <&tlmm 154 GPIO_ACTIVE_LOW>;
 +};
 +
-+&pmh0101_gpios {
-+	nvme_reg_en: nvme-reg-en-state {
-+		pins = "gpio14";
++&pm8550_gpios {
++	rtmr0_default: rtmr0-reset-n-active-state {
++		pins = "gpio10";
 +		function = "normal";
++		power-source = <1>;
 +		bias-disable;
++		input-disable;
++		output-enable;
++	};
++
++	usb0_3p3_reg_en: usb0-3p3-reg-en-state {
++		pins = "gpio11";
++		function = "normal";
++		power-source = <1>;
++		bias-disable;
++		input-disable;
++		output-enable;
 +	};
 +};
 +
-+&pmh0110_f_e0_gpios {
++&pm8550ve_8_gpios {
 +	misc_3p3_reg_en: misc-3p3-reg-en-state {
 +		pins = "gpio6";
 +		function = "normal";
++		power-source = <1>;
 +		bias-disable;
 +		input-disable;
 +		output-enable;
 +		drive-push-pull;
-+		power-source = <1>; /* 1.8 V */
 +		qcom,drive-strength = <PMIC_GPIO_STRENGTH_LOW>;
 +	};
 +};
 +
-+&pmk8850_rtc {
-+	qcom,no-alarm;
++&pm8550ve_9_gpios {
++	usb0_1p8_reg_en: usb0-1p8-reg-en-state {
++		pins = "gpio8";
++		function = "normal";
++		power-source = <1>;
++		bias-disable;
++		input-disable;
++		output-enable;
++	};
 +};
 +
-+&remoteproc_adsp {
-+	firmware-name = "qcom/glymur/ASUSTeK/HT7407NA/qcadsp8480.mbn",
-+			"qcom/glymur/ASUSTeK/HT7407NA/adsp_dtbs.elf";
-+
-+	status = "okay";
-+};
-+
-+&remoteproc_cdsp {
-+	firmware-name = "qcom/glymur/ASUSTeK/HT7407NA/qccdsp8480.mbn",
-+			"qcom/glymur/ASUSTeK/HT7407NA/cdsp_dtbs.elf";
-+
-+	status = "okay";
-+};
-+
-+&remoteproc_soccp {
-+	status = "okay";
-+};
-+
-+&smb2370_j_e2_eusb2_repeater {
-+	vdd18-supply = <&vreg_l15b0>;
-+	vdd3-supply = <&vreg_l7b0>;
-+};
-+
-+&smb2370_k_e2_eusb2_repeater {
-+	vdd18-supply = <&vreg_l15b0>;
-+	vdd3-supply = <&vreg_l7b0>;
-+};
-+
-+&swr0 {
-+	status = "okay";
-+
-+	/* WSA8845, left */
-+	left_speaker: speaker@0,0 {
-+		compatible = "sdw20217020400";
-+		reg = <0 0>;
-+		reset-gpios = <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
-+		#sound-dai-cells = <0>;
-+		sound-name-prefix = "SpkrLeft";
-+		vdd-1p8-supply = <&vreg_l15b0>;
-+		vdd-io-supply = <&vreg_l18b0>;
-+		qcom,port-mapping = <1 2 3 7 12 14>;
++&pmc8380_3_gpios {
++	edp_bl_en: edp-bl-en-state {
++		pins = "gpio4";
++		function = "normal";
++		power-source = <1>;
++		input-disable;
++		output-enable;
 +	};
 +
-+	/* WSA8845, right */
-+	right_speaker: speaker@0,1 {
-+		compatible = "sdw20217020400";
-+		reg = <0 1>;
-+		reset-gpios = <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
-+		#sound-dai-cells = <0>;
-+		sound-name-prefix = "SpkrRight";
-+		vdd-1p8-supply = <&vreg_l15b0>;
-+		vdd-io-supply = <&vreg_l18b0>;
-+		qcom,port-mapping = <4 5 6 7 13 15>;
++	edp_bl_reg_en: edp-bl-reg-en-state {
++		pins = "gpio10";
++		function = "normal";
 +	};
++};
++
++&pmc8380_5_gpios {
++	usb0_pwr_1p15_reg_en: usb0-pwr-1p15-reg-en-state {
++		pins = "gpio8";
++		function = "normal";
++		power-source = <1>;
++		bias-disable;
++		input-disable;
++		output-enable;
++	};
++};
++
++&pmk8550_gpios {
++	edp_bl_pwm: edp-bl-pwm-state {
++		pins = "gpio5";
++		function = "func3";
++	};
++};
++
++&pmk8550_pwm {
++	status = "okay";
++};
++
++&qupv3_0 {
++	status = "okay";
++};
++
++&qupv3_1 {
++	status = "okay";
++};
++
++&qupv3_2 {
++	status = "okay";
++};
++
++&smb2360_0 {
++	status = "okay";
++};
++
++&smb2360_0_eusb2_repeater {
++	vdd18-supply = <&vreg_l3d_1p8>;
++	vdd3-supply = <&vreg_l2b_3p0>;
++};
++
++&smb2360_1 {
++	status = "okay";
++};
++
++&smb2360_1_eusb2_repeater {
++	vdd18-supply = <&vreg_l3d_1p8>;
++	vdd3-supply = <&vreg_l14b_3p0>;
 +};
 +
 +&tcsr {
-+	vdda-qrefrpt0-0p9-supply = <&vreg_l2f1>;
-+	vdda-qrefrpt1-0p9-supply = <&vreg_l2f1>;
-+	vdda-qrefrpt2-0p9-supply = <&vreg_l2f1>;
-+	vdda-qrefrpt3-0p9-supply = <&vreg_l2h0>;
-+	vdda-qrefrpt4-0p9-supply = <&vreg_l2h0>;
-+	vdda-qrefrx0-0p9-supply = <&vreg_l2f1>;
-+	vdda-qrefrx1-0p9-supply = <&vreg_l2f1>;
-+	vdda-qrefrx2-0p9-supply = <&vreg_l2f1>;
-+	vdda-qrefrx4-0p9-supply = <&vreg_l2h0>;
-+	vdda-qrefrx5-0p9-supply = <&vreg_l3f0>;
-+	vdda-qreftx0-0p9-supply = <&vreg_l3f0>;
-+	vdda-qreftx0-1p2-supply = <&vreg_l4h0>;
-+	vdda-qreftx1-0p9-supply = <&vreg_l1f1>;
-+	vdda-refgen3-0p9-supply = <&vreg_l2f0>;
-+	vdda-refgen3-1p2-supply = <&vreg_l4h0>;
-+	vdda-refgen4-0p9-supply = <&vreg_l1f1>;
-+	vdda-refgen4-1p2-supply = <&vreg_l4f1>;
++	vdda-qrefrpt0-0p9-supply = <&vreg_l3c_0p9>;
++	vdda-qrefrpt1-0p9-supply = <&vreg_l3i_0p8>;
++	vdda-qrefrpt2-0p9-supply = <&vreg_l3i_0p8>;
++	vdda-qrefrpt3-0p9-supply = <&vreg_l3j_0p8>;
++	vdda-qrefrpt4-0p9-supply = <&vreg_l1d_0p8>;
++	vdda-qrefrx0-0p9-supply = <&vreg_l3c_0p9>;
++	vdda-qrefrx1-0p9-supply = <&vreg_l3i_0p8>;
++	vdda-qrefrx2-0p9-supply = <&vreg_l3i_0p8>;
++	vdda-qrefrx3-0p9-supply = <&vreg_l3j_0p8>;
++	vdda-qrefrx4-0p9-supply = <&vreg_l1d_0p8>;
++	vdda-qreftx0-0p9-supply = <&vreg_l3j_0p8>;
++	vdda-qreftx0-1p2-supply = <&vreg_l2j_1p2>;
++	vdda-qreftx1-0p9-supply = <&vreg_l3j_0p8>;
++	vdda-qreftx1-1p2-supply = <&vreg_l3e_1p2>;
++	vdda-refgen0-0p9-supply = <&vreg_l3i_0p8>;
++	vdda-refgen0-1p2-supply = <&vreg_l3e_1p2>;
++	vdda-refgen2-0p9-supply = <&vreg_l3j_0p8>;
++	vdda-refgen2-1p2-supply = <&vreg_l2j_1p2>;
 +};
 +
 +&tlmm {
-+	gpio-reserved-ranges = <4 4>, /* EC Secure */
-+			       <10 2>, /* OOB UART */
-+			       <44 4>, /* TPM */
-+			       <65 1>, /* EC reset */
-+			       <90 2>; /* TPM */
++	/*
++	 * The ACPI tables don't list the pins TrustZone keeps. This is every
++	 * range the Zenbook A14, OmniBook X 14 and Swift 14 AI trees reserve;
++	 * none of them is used by this board's nodes.
++	 */
++	gpio-reserved-ranges = <34 2>,  /* Unused */
++			       <44 4>,  /* SPI11, TZ protected */
++			       <65 1>,  /* EC reset */
++			       <72 2>,  /* Secure EC I2C connection (?) */
++			       <90 1>,  /* Unknown, TZ protected */
++			       <238 1>; /* UFS reset */
 +
-+	/* Reset of the USB 2.0 repeater in front of the keyboard connector */
-+	kbd-usb-repeater-reset-hog {
-+		gpio-hog;
-+		gpios = <9 GPIO_ACTIVE_HIGH>;
-+		output-high;
-+		line-name = "kbd-usb-repeater-reset-n";
-+	};
-+
-+	edp_bl_en: edp-bl-en-state {
-+		pins = "gpio18";
++	acer_hid_default: acer-hid-default-state {
++		pins = "gpio91";
 +		function = "gpio";
-+		drive-strength = <16>;
-+		bias-disable;
++		bias-pull-up;
 +	};
 +
-+	hid_app_default: hid-app-default-state {
-+		pins = "gpio43";
-+		function = "gpio";
-+		bias-disable;
-+	};
-+
-+	ts_default: ts-default-state {
-+		reset-n-pins {
-+			pins = "gpio48";
-+			function = "gpio";
-+			bias-disable;
-+			output-high;
-+		};
-+
-+		int-pins {
-+			pins = "gpio51";
-+			function = "gpio";
-+			bias-disable;
-+		};
-+	};
-+
-+	edp_pwr_en: edp-pwr-en-state {
++	edp_reg_en: edp-reg-en-state {
 +		pins = "gpio70";
 +		function = "gpio";
 +		drive-strength = <16>;
@@ -1015,30 +1798,29 @@ index 000000000..f7bbc0fb9
 +		bias-disable;
 +	};
 +
-+	wcn_sw_en: wcn-sw-en-state {
-+		pins = "gpio94";
-+		function = "gpio";
-+		drive-strength = <2>;
++	hdmi_hpd_default: hdmi-hpd-default-state {
++		pins = "gpio126";
++		function = "usb2_dp";
 +		bias-disable;
 +	};
 +
-+	wcn_wlan_bt_en: wcn-wlan-bt-en-state {
-+		pins = "gpio116", "gpio117";
++	kybd_default: kybd-default-state {
++		pins = "gpio67";
 +		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
++		bias-pull-up;
 +	};
 +
-+	edp0_hpd_default: edp0-hpd-default-state {
-+		pins = "gpio119";
-+		function = "edp0_hot";
++	nvme_reg_en: nvme-reg-en-state {
++		pins = "gpio18";
++		function = "gpio";
++		drive-strength = <2>;
 +		bias-disable;
 +	};
 +
 +	pcie4_default: pcie4-default-state {
 +		clkreq-n-pins {
 +			pins = "gpio147";
-+			function = "pcie4_clk_req_n";
++			function = "pcie4_clk";
 +			drive-strength = <2>;
 +			bias-pull-up;
 +		};
@@ -1058,10 +1840,10 @@ index 000000000..f7bbc0fb9
 +		};
 +	};
 +
-+	pcie5_default: pcie5-default-state {
++	pcie6a_default: pcie6a-default-state {
 +		clkreq-n-pins {
 +			pins = "gpio153";
-+			function = "pcie5_clk_req_n";
++			function = "pcie6a_clk";
 +			drive-strength = <2>;
 +			bias-pull-up;
 +		};
@@ -1081,27 +1863,89 @@ index 000000000..f7bbc0fb9
 +		};
 +	};
 +
-+	pcie3b_default: pcie3b-default-state {
-+		clkreq-n-pins {
-+			pins = "gpio156";
-+			function = "pcie3b_clk";
-+			drive-strength = <2>;
-+			bias-pull-up;
-+		};
++	rtmr1_default: rtmr1-reset-n-active-state {
++		pins = "gpio176";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-disable;
++	};
 +
-+		perst-n-pins {
-+			pins = "gpio155";
-+			function = "gpio";
-+			drive-strength = <2>;
-+			bias-disable;
-+		};
++	tpad_default: tpad-default-state {
++		pins = "gpio3";
++		function = "gpio";
++		bias-pull-up;
++	};
 +
-+		wake-n-pins {
-+			pins = "gpio157";
-+			function = "gpio";
-+			drive-strength = <2>;
-+			bias-pull-up;
-+		};
++	ts0_default: ts0-default-state {
++		pins = "gpio51";
++		function = "gpio";
++		bias-pull-up;
++	};
++
++	usb1_pwr_1p15_reg_en: usb1-pwr-1p15-reg-en-state {
++		pins = "gpio188";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	usb1_pwr_1p8_reg_en: usb1-pwr-1p8-reg-en-state {
++		pins = "gpio175";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	usb1_pwr_3p3_reg_en: usb1-pwr-3p3-reg-en-state {
++		pins = "gpio186";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	usb_2_repeater_reset_n: usb-2-repeater-reset-n-state {
++		pins = "gpio7";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-disable;
++		output-low;
++	};
++
++	usb_mp0_repeater_reset_n: usb-mp0-repeater-reset-n-state {
++		pins = "gpio6";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-disable;
++		output-low;
++	};
++
++	usb_mp1_repeater_reset_n: usb-mp1-repeater-reset-n-state {
++		pins = "gpio184";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-disable;
++		output-low;
++	};
++
++	wcn_bt_en: wcn-bt-en-state {
++		pins = "gpio116";
++		function = "gpio";
++		drive-strength = <16>;
++		bias-disable;
++	};
++
++	wcn_sw_en: wcn-sw-en-state {
++		pins = "gpio214";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	wcn_wlan_en: wcn-wlan-en-state {
++		pins = "gpio117";
++		function = "gpio";
++		drive-strength = <8>;
++		bias-disable;
 +	};
 +};
 +
@@ -1123,77 +1967,144 @@ index 000000000..f7bbc0fb9
 +};
 +
 +&uart21 {
-+	status = "disabled";
-+};
-+
-+&usb_0 {
-+	status = "okay";
-+};
-+
-+&usb_0_dwc3_hs {
-+	remote-endpoint = <&pmic_glink_hs_in>;
-+};
-+
-+&usb_0_hsphy {
-+	vdd-supply = <&vreg_l3f0>;
-+	vdda12-supply = <&vreg_l4h0>;
-+
-+	phys = <&smb2370_j_e2_eusb2_repeater>;
++	compatible = "qcom,geni-debug-uart";
 +
 +	status = "okay";
 +};
 +
-+&usb_0_qmpphy {
-+	vdda-phy-supply = <&vreg_l3f0>;
-+	vdda-pll-supply = <&vreg_l4h0>;
-+	refgen-supply = <&vreg_l2f0>;
++&usb_1_ss0_hsphy {
++	vdd-supply = <&vreg_l3j_0p8>;
++	vdda12-supply = <&vreg_l2j_1p2>;
++
++	phys = <&smb2360_0_eusb2_repeater>;
 +
 +	status = "okay";
 +};
 +
-+&usb_0_qmpphy_out {
-+	remote-endpoint = <&pmic_glink_ss_in>;
-+};
-+
-+&usb_1 {
-+	status = "okay";
-+};
-+
-+&usb_1_dwc3_hs {
-+	remote-endpoint = <&pmic_glink_hs_in1>;
-+};
-+
-+&usb_1_hsphy {
-+	vdd-supply = <&vreg_l3f0>;
-+	vdda12-supply = <&vreg_l4h0>;
-+
-+	phys = <&smb2370_k_e2_eusb2_repeater>;
++&usb_1_ss0_qmpphy {
++	vdda-phy-supply = <&vreg_l1j_0p9>;
++	vdda-pll-supply = <&vreg_l2j_1p2>;
 +
 +	status = "okay";
 +};
 +
-+&usb_1_qmpphy {
-+	vdda-phy-supply = <&vreg_l1h0>;
-+	vdda-pll-supply = <&vreg_l4h0>;
-+	refgen-supply = <&vreg_l2f0>;
-+
-+	status = "okay";
-+};
-+
-+&usb_1_qmpphy_out {
-+	remote-endpoint = <&pmic_glink_ss_in1>;
-+};
-+
-+/* The keyboard cover's connector, USB 2.0 only */
-+&usb_hs {
++&usb_1_ss0 {
 +	dr_mode = "host";
 +
 +	status = "okay";
 +};
 +
-+&usb_hs_phy {
-+	vdd-supply = <&vreg_l2h0>;
-+	vdda12-supply = <&vreg_l4h0>;
++&usb_1_ss0_dwc3_hs {
++	remote-endpoint = <&pmic_glink_ss0_hs_in>;
++};
++
++&usb_1_ss0_qmpphy_out {
++	remote-endpoint = <&retimer_ss0_ss_in>;
++};
++
++&usb_1_ss1_hsphy {
++	vdd-supply = <&vreg_l3j_0p8>;
++	vdda12-supply = <&vreg_l2j_1p2>;
++
++	phys = <&smb2360_1_eusb2_repeater>;
++
++	status = "okay";
++};
++
++&usb_1_ss1_qmpphy {
++	vdda-phy-supply = <&vreg_l2d_0p9>;
++	vdda-pll-supply = <&vreg_l2j_1p2>;
++
++	status = "okay";
++};
++
++&usb_1_ss1 {
++	dr_mode = "host";
++
++	status = "okay";
++};
++
++&usb_1_ss1_dwc3_hs {
++	remote-endpoint = <&pmic_glink_ss1_hs_in>;
++};
++
++&usb_1_ss1_qmpphy_out {
++	remote-endpoint = <&retimer_ss1_ss_in>;
++};
++
++&usb_1_ss2_qmpphy {
++	vdda-phy-supply = <&vreg_l2d_0p9>;
++	vdda-pll-supply = <&vreg_l2j_1p2>;
++
++	/delete-property/ mode-switch;
++	/delete-property/ orientation-switch;
++
++	status = "okay";
++
++	ports {
++		port@0 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			/delete-node/ endpoint;
++
++			usb_1_ss2_qmpphy_out_dp: endpoint@0 {
++				reg = <0>;
++
++				data-lanes = <3 2 1 0>;
++				remote-endpoint = <&hdmi_bridge_dp_in>;
++			};
++		};
++	};
++};
++
++&usb_2 {
++	dr_mode = "host";
++
++	status = "okay";
++};
++
++&usb_2_hsphy {
++	vdd-supply = <&vreg_l2e_0p8>;
++	vdda12-supply = <&vreg_l3e_1p2>;
++
++	phys = <&usb_2_repeater>;
++
++	status = "okay";
++};
++
++&usb_mp {
++	status = "okay";
++};
++
++&usb_mp_hsphy0 {
++	vdd-supply = <&vreg_l2e_0p8>;
++	vdda12-supply = <&vreg_l3e_1p2>;
++
++	phys = <&usb_mp0_repeater>;
++
++	status = "okay";
++};
++
++&usb_mp_hsphy1 {
++	vdd-supply = <&vreg_l2e_0p8>;
++	vdda12-supply = <&vreg_l3e_1p2>;
++
++	phys = <&usb_mp1_repeater>;
++
++	status = "okay";
++};
++
++&usb_mp_qmpphy0 {
++	vdda-phy-supply = <&vreg_l3c_0p9>;
++	vdda-pll-supply = <&vreg_l3e_1p2>;
++
++	status = "okay";
++};
++
++&usb_mp_qmpphy1 {
++	vdda-phy-supply = <&vreg_l3c_0p9>;
++	vdda-pll-supply = <&vreg_l3e_1p2>;
 +
 +	status = "okay";
 +};
