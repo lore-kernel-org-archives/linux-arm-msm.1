@@ -1,112 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796138973;
-	b=gUvAWZmIrE1QABWEsR7sV84OA4XieMekpx3ws45LDzzpllWWYOKKGo7zpgt0XjDIC87L
-	 U4bybm1zqUv4Jl8Us79EisvZmO2/gB4KBTEfRlghH9duxMO4Ox5k8K1Gp7g81VFUkXsKI
-	 nJy9kj+RLIEzA9lX9RKLfc9Fr9+Drsahlplp6OMXT9rkTY/845d8JqVXr6lVqaMT46NT+
-	 4XcdQuGVEYubP/bLbv4lhR1rFEvu+JLui710XyaARoLhzN8uOQL6uVq6+k4mBV1SE1tG9
-	 Bd3VcHA6Ad0it5Jmpw765F3VjPxui6LduFRw+aaZ4zD+6vk+RF3h+9PLnIexkaN5BmQ==
+	t=1796139119;
+	b=CRdfE2pxqmgIAHKa5nh9v0FDLsGc4vPT4Qpq9jSPxW7hoRZKOAKXhCHS1ZLfqNvMu50Y
+	 JgOmrmXP7XiTSM4LCGmZ5o8NwO0I7eaXQW0JYvcd8n2uRsyUQ0uHCNcPnV17iEyBK0tnU
+	 5o04H2j2NK+bZVRDE7Vdhs9TPKK1lhp5JMpKJAbsA3cl8lIfNshN13aWGg74LWPwuHwUP
+	 s6DuF5Yy66yBVU3ZGCyyRCJB8R9mE4T5K4GCq9sr5otvwLM3zGtBFaYucHqcTBtSAldkY
+	 VbPWlf0HC9vcjm7taRwu6gMfb1f3ALqvPjPFioxEFuy0G6MUG4kRLPNZEt/l/QW9+wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796138973;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796139119;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=b+k5IcstV32kygMq3H60loQimai1iGxbehHAisxXKKk=;
-	b=TXiBwgCjxm3qxQuDNAz2oRgd7yeYeDfRuBhpnv18w+AAmSgQlvzDgdA+AaExAIK6O66e
-	 Zpy3xLsA/bsBCoyH9ocCezi/CriXVQRpZIM7beghGcztVzTZqb+CAPM04PzcLVjlinSe5
-	 mFPL/FZFPFuRNOaIe1pz+TwthTL6vZFYfQISqTUwunZdec1akJRz0Z8CTS2nD7D+B/La1
-	 uaAXIf/gG8YGRoj+PMz7w7kZUqT8jRu+kECfjul9ZnjoS+8xseyPfSHNwI6FCEouLrUq7
-	 KSVBMOys0dcVo+yvXb1N+t8j/T7fqMu2telLVXFcKFvtFPlnsPymYNqgw36n/U1oX8w==
+	bh=mn8ZR1jij3ezicmi0CQJJyKVSd0MQXH0x18COIksDMM=;
+	b=4RSvluK2+VVicZMWrl9Dcz1bXZwdiDXOfZEWfdv99yeyA2hlbbzmlrCO7fMJLeFBxTEm
+	 WgA+EP5bJadTb4cv+vQ6gnAK67y3UFg8RCcUKjzR7HXVgErK37mXxNO26tFHXbpUfP30g
+	 NJa19aQqYB0im5p56xifEN4XJ2je2Nwp9owj9AoSMnGDv4kzJYBDeXb8TZwI1krpZhJ+5
+	 uLqqsfihFfNzrFJm2dwsbXtux75gg5G4gWZ+pEkzTyQcP5XtbzwYM/Eme5EC3lsUiHxfM
+	 ikGoYLUXG709EkDj6U9c8bpb2aqeiJn9lRtHIomz6siECtUCVNte194GCJzjtwKFc7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lciMmx8i;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GFWo2FNP;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OaOQXKZv;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jDMF119S;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6594C606A32C
-	for <linux-arm-msm@vger.kernel.org>; Tue,  1 Dec 2026 15:29:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6594C606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 158C4606A31A
+	for <linux-arm-msm@vger.kernel.org>; Tue,  1 Dec 2026 15:31:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 158C4606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lciMmx8i;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GFWo2FNP
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1F707W1451605
-	for <linux-arm-msm@vger.kernel.org>; Tue, 1 Dec 2026 15:29:31 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OaOQXKZv;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jDMF119S
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1F6lZH085482
+	for <linux-arm-msm@vger.kernel.org>; Tue, 1 Dec 2026 15:31:58 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	b+k5IcstV32kygMq3H60loQimai1iGxbehHAisxXKKk=; b=lciMmx8iIe/lvSDu
-	dmB1y+pelZ7FLb0epaO3ZBGsFyTeO2SghcuiqYXpZQ6D+H+YyQ/ozZX8w4y5yfaJ
-	LGrr1NWPkL+3XtyIar/KpfKN4C/nEz+KDxSBVFXU1sD4H11s9NJjoOwaVabQ3vKb
-	h8B+S650Elga1UrY+FvkINkRBjT4xIpnCTRJJTC+pir/VmKmVd8TcnIzbgirqDN7
-	G1jwQzNMGZKZNgC+hSGWBJjmfYkTkzNdq3P8rPjE867cV+FpY07t2U5Ti8RcrI0w
-	s/uKFXpomwKWvetels1uAJgtEYCYWOjssKFxCWWf5OkFP45DaxHvfNCXRUlolwbC
-	dEn5MA==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9pts2pjd-1
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=mn8ZR1jij3ezicmi0CQJJy
+	KVSd0MQXH0x18COIksDMM=; b=OaOQXKZvqn2hH3FBgV4RWteosLi8/V7n7RrdOB
+	JfKdMGUVRRec/4JZMuIAFLniwNw7R/Y0mt8c3k9qoTxXCRYj/A3reGgqKh5cbVSp
+	8eQeE5Yoh4yCeZSVcKBqOKOX9pcACvetsJ9edvLxFqBTvhAmDq4HdXjLHarkw2Gf
+	7aS7OY7P95FUmIHV8RR7RAKr70u+ob4yet5ITAh7Bvi+BCUBZBGoh6vTqX26q1T+
+	dirYA/zNMFDihOSlxiwbR9qlWUUy5qKaruKWAkM9LiuDGqw5CP8PoOrZ/O6WtGgL
+	adqAhkCS1BiqgWotJ/caQr5piycqrAxFUuBgAKRfY5oRZabA==
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9vw7930g-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Tue, 01 Dec 2026 15:29:31 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-30c58d35c0aso1635085eec.0
-        for <linux-arm-msm@vger.kernel.org>; Tue, 01 Dec 2026 07:29:31 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Tue, 01 Dec 2026 15:31:57 +0000 (GMT)
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-33713e5e6daso17595106eec.0
+        for <linux-arm-msm@vger.kernel.org>; Tue, 01 Dec 2026 07:31:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796138971; x=1796743771; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=b+k5IcstV32kygMq3H60loQimai1iGxbehHAisxXKKk=;
-        b=GFWo2FNPFb8evjJ0hZY1MzHCJPWkQq7v4cTVgQQvZk7Ud1+BODkIDGZkw7vtdl6qst
-         40JqWTVS+pKOw69EulSt3/9SMjMJ0HR2tTtM9pVwnB5tdr2HEr+eAuFy7dtaNuwGiSUz
-         q6LIpJK4peOVEIgePSHqdpgND4/nLKRbmeLkSBTgNp+Ex3Phf3zO/0YnLf3ts4s8kXwE
-         mJ2nocusloSIDcvqf8yF2USGdYQDCz5VrtpPrljp+Jc/GUpYCbUhoxi6RaL/Ew1HgwWg
-         WGK5xN4Wk1NFFctEUgFPyJHw0UsaTRuGKSBRNKv3oRNon32qhSQLK9CCrHxLBf6rkE6x
-         QiIQ==
+        d=oss.qualcomm.com; s=google; t=1796139117; x=1796743917; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=mn8ZR1jij3ezicmi0CQJJyKVSd0MQXH0x18COIksDMM=;
+        b=jDMF119SmkLtXt3FyL0frahYclefuJWNPlh2o8DbdMtFpF8cT7EMR68a9UiC7U9cf4
+         Bp/4XHsSi6qatdNgsPPOTQu1SnQzsVUvTeV0wRA/vuofR8WeDB4st3VwRiApVxkYrQrW
+         zQiL6paIxguLAEenZJZLOghmKhrAClDMb9aUWjtRUn+zyMwbsOSauIf5ZpqEQBvvn3mU
+         ihpUFhgPIz61ZUcvW0sKvfJnDNN3U4F5RwLWRaNDNFFTPrvZ1a0W+IfumTmJ5C0gGzeI
+         9kNrAJ1cgHfQKCHvvBq16Ig+WZmQ7L/OQ27ts4ioQskrxRFuqOjCZWxRKnsjPXAyTMnu
+         TIFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796138971; x=1796743771;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=b+k5IcstV32kygMq3H60loQimai1iGxbehHAisxXKKk=;
-        b=0qUdK21j6lzr2RI38mbSCR1R7dD4fIOeYTrWtq1s/mmBlbWqX4RpqtvN18VWtksuhW
-         8Vrd5P72wy7dgtjO08smJWf+w+K6s2eyyCEBeEDBbxdTKMM2elwkztKaONu72jRRPoG7
-         p/MDoUrNSV3YRIBB2OQH/an+VPoe/ZEUyzn/6lp2L+COrHlkUdwY9p1XHii7t7Co5cZB
-         V6Ew4ljYq6LWnOwrzXbX1zcI9ZhqbIX7XS6ojdTBRlFJfqkdfWepPdI0tS4Dj4H25Qng
-         oOQ1DAmflIODwJN01SenOHw2/8Vs/RtmMWvhyIUuPWr9Hwv12nZVUpuSvmPgD6+zrcfN
-         QOvA==
-X-Forwarded-Encrypted: i=1; AL+hErER154+BWh45jOWZxLNFQxlGSqIkvtohJfpKGOfh/70gYUEfHqJW+kwIRX9TCJ2tCkmR11JVBPvW4oW6Bxo@vger.kernel.org
-X-Gm-Message-State: APuU4Z/nK9OHJh8vMGbJBRP09VRRnzMAGhDqOmTyuAg8KV85vsx9JkDb
-	hxFFYmmSvnzE4QSMW127d+otk3UnTSbwBfeBIK6K2xCcYnD4MtzuGcfrxU3USufW9/y1CBaJVIj
-	Lj7f/x7nsVlDd8raLFP54woyseSPjLe3HnTQD2DJVVTAMfhrXLFCIA/c7DdL1t70ejLVW
-X-Gm-Gg: AZFdTZf3GCddbJfB3Z5Pk6nYwogqCcmMSRPb57VY78wKo7D1Bi+9G1Efkn2n4iD53yE
-	q6UqwwpJx2YuC9j66H7dZ6hILduakB7fJKkwBfDe3dg4ChPtVGCfSsu2Rc8dd2/z769F0nEQUVz
-	daiGFpdGWaUFrwi/ZEZqR9UDp3fadO3+vV4B6fQ3Y+vUjTcuHe3pQmNx3FC7vXDy+RwUXo9jDqp
-	9rQViYtT/0iwVV3Tw3UKO6j59o3hPg54u4oJCLl+uxUGDqnTpaobahSX860zNS0m0M7o5qCKGi4
-	gaZJpuQB39RaW3i+mIuLWhedDPGhrnKc7+nnEjJVA5Foam79qDnn3dc95Y/LR2rpgEmNqR/0xaG
-	IK81fe88FkDjS78NjKqTwTh8/kwwddWdrpTY/EDcncHoYI3+lx9CKFRVyarH8Z6vbgR/AmP+6Us
-	z92Y08zBA7i15JGQeTw/BZVgSMaQ5OcCPYkuU=
-X-Received: by 2002:a05:7022:7f12:b0:1b4:fc41:3b2f with SMTP id a92af1059eb24-1b5568a1b89mr51902877c88.2.1796138970444;
-        Tue, 01 Dec 2026 07:29:30 -0800 (PST)
-X-Received: by 2002:a05:7022:7f12:b0:1b4:fc41:3b2f with SMTP id a92af1059eb24-1b5568a1b89mr51902795c88.2.1796138969551;
-        Tue, 01 Dec 2026 07:29:29 -0800 (PST)
-Received: from [10.110.62.177] (i-global254.qualcomm.com. [199.106.103.254])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55681301asm86463837c88.8.2026.12.01.07.29.27
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 07:29:29 -0800 (PST)
-Message-ID: <32426ce2-baf0-4b3e-be11-ca7fa382123c@oss.qualcomm.com>
-Date: Tue, 1 Dec 2026 07:29:26 -0800
+        d=1e100.net; s=20260707; t=1796139117; x=1796743917;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=mn8ZR1jij3ezicmi0CQJJyKVSd0MQXH0x18COIksDMM=;
+        b=lgcJP0LbouXCeydERLlvGFXnjatp9jsSioJAFA/aukOikOb/bPPCovO/dULIwctC0Q
+         +amf5wYbuElb39Hyhe0MHanxS75sUnTrDp/RfLIhJ0PfD4B5JNlj+pRXM2B1qja6VyUQ
+         Hr6PDlD72XGtsoOXgUZQBsIKOHMqKKi7T9J/QjrDpo7VecnSoEkr97RrPuwCYcQ8L7Kd
+         FAyO2PTu/MlAbPqyi/BuTluiyvC82Dpi9BbtXn6Pd1o46UvQ48GJ926pv9n4lrKNsOJ6
+         eZAWcLM3mAXM4pQqzj5dgpjaf9QLnmmwtscbvWx23apm0K0XqZEQvVMseeQFUjQFIx1o
+         wsUQ==
+X-Forwarded-Encrypted: i=1; AL+hErEAT4XcQnOcd29WZJ9vyzje0Wm4V/HNXmCAjG7geJzOC+PPhiBhZYCDILAOF2bE0PlgnBnRKHMa9/wD50TW@vger.kernel.org
+X-Gm-Message-State: APuU4Z/J5PP5ILIwzqkf4G2pSk7GE+D8jjKCFK3sS+PlMQ3PY7ODvsOB
+	v+90tCzaSfWw8ODD+j8rlnszyvDBeke0bATxC1JSW3dP/UiC32lAPBP79birKNCQhhA4fobtnmk
+	haSLKir05acGgwoVTAbVEEQ3BmpWVAM97TE14vYofzGFdQ9HYSYeNa7b58+xFCdYZyQqN
+X-Gm-Gg: AZFdTZfBZ9oFn3BXsdE41R/jgTafCDy4FwreBnauFCOZHYFIL9jN3fPtaXK03SQCyds
+	owHAx6lbzWsrdhCkHnTLSMsrb3be9u2AcGN+9gUkdmqSZczyhdFHvtJoj5qjyIuGDqKPC+nQWig
+	ePfJvB+wZUffO44TFB0Da6dkQV1uOoScTYlvJA7QWqt0q9i7vbjMZZuvHp1qzrXzbEW4LNN9Fbm
+	0K41RL+AfdlH4882FOHAZS1AD/chQ/XImkUvt6jAlha2Yg7B1WuW48ppk0tEfFTAcQkEX/N0sS3
+	OD9ncLjUQiNTkN1amW56AEQvnuxdA8PwMbhEoAxSeO+CWDLND5G7+FDWLB4iSGAhjIl9GTdU9Wt
+	fpmlowH2vwy6pwQgKLs1ofwa2H2GfnBswL6FO+vYTGPKfXxk2fvJc4PgMSjDKIyyWs8+klxxuPd
+	0AokzN
+X-Received: by 2002:a05:7300:dd08:b0:386:ce6a:b256 with SMTP id 5a478bee46e88-386ce6ab415mr21138682eec.7.1796139116462;
+        Tue, 01 Dec 2026 07:31:56 -0800 (PST)
+X-Received: by 2002:a05:7300:dd08:b0:386:ce6a:b256 with SMTP id 5a478bee46e88-386ce6ab415mr21138623eec.7.1796139115633;
+        Tue, 01 Dec 2026 07:31:55 -0800 (PST)
+Received: from hu-bibekkum-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385646633d0sm188496439eec.3.2026.12.01.07.31.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 07:31:55 -0800 (PST)
+From: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
+Subject: [PATCH v5 00/21] iommu/arm-smmu: Add interconnect bandwidth voting
+ support
+Date: Tue, 01 Dec 2026 21:01:30 +0530
+Message-Id: <20261201-smmu_interconnect_addition-v5-0-4d22c4b85e30@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -116,96 +116,218 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 3/3] media: iris: Use firmware reported count for
- output buffers
-To: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>,
-        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Bryan O'Donoghue <bod@kernel.org>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Vedang Nagar <quic_vnagar@quicinc.com>,
-        Hans Verkuil <hverkuil@kernel.org>,
-        Stefan Schmidt <stefan.schmidt@linaro.org>,
-        Hans Verkuil <hverkuil+cisco@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Bryan O'Donoghue <bryan.odonoghue@linaro.org>, stable@vger.kernel.org
-References: <20261125-fix_dec_seek-v3-0-66c9889def2a@oss.qualcomm.com>
- <20261125-fix_dec_seek-v3-3-66c9889def2a@oss.qualcomm.com>
-Content-Language: en-US
-From: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
-In-Reply-To: <20261125-fix_dec_seek-v3-3-66c9889def2a@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA2MSBTYWx0ZWRfXzkUXNusvXhYl
- Ny/hBdk4sdiG0sH3jMKX5cR1R3bhL2YM75DOboAeksdXEGjc5vqlHzlPDn5joHfXd2peem2Xwa+
- vvZPQQkWkRANRB69GzoKQqK4AU5CDiZEffDovLfwPDn/VTDG9wq94dNoDCcY491SooIeSJ3mJZD
- c6Vc1v5nLPTNfBCKVvNIsDmVWJpHTgce1eM04LlPWglabowZDsF3yOjkyINyEv3ZA6JgysRgnQp
- cLs8uYff3DBXrmr1Q5nhSQ8CtbQMQS7QPohPji7R6x5bbF+QbKqb8GM896YkVidAVi5AwPWu0vN
- TCh/rePradAlFL2gBfKna6Xv0LcGWRnBAgLTN8LAsgdUaMMhQFfonzy93/XhVbjU7AipT0Ov8GF
- IvK7BWmMXCT3pYZUeN30u4TZVA0i0tjLskcV+O7XapX5eT2ApXEHLJu7iX8H6NFyvAqdTUtHZSO
- b5xItQK0FuMktdoQcdg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA2MSBTYWx0ZWRfX2LK36DvKhIFG
- fjgfgQB63BIBfaIJS77c+GyOmBg92yW8cFv0QE4WGvpoddbtXNXnC7eWGCgimfZINRY5RFrsHmY
- h08dxB6+kD8m0pvAt96z+WSneYeaQ8E=
-X-Authority-Analysis: v=2.4 cv=Cqoq4X4D c=1 sm=1 tr=0 ts=6b0ee7db cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAFLoDmsC/42NywrCMBREf0WyNiVtmj5c+R9SSh5XG7GJJmlRS
+ v/dpC4FcTNwYObMgjw4DR4ddgtyMGuvrYnA9jskB24ugLWKjApSVITlFfbjOPXaBHDSGgMy9Fw
+ pHeIMq5ZVNaMMWlWjKLg7OOvnJj91H/aTuMZNMqbGoH2w7rW9z2XqbUd5XpBfR3OJCZZcNACNA
+ CLo0XqfPSZ+k3YcsxhJ/rdJACWsqGibq/bb1K3r+gYh2pJWJwEAAA==
+X-Change-ID: 20260516-smmu_interconnect_addition-d9567535e9d7
+To: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org,
+        Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+        Val Packett <val@packett.cool>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796139108; l=8902;
+ i=bibek.patro@oss.qualcomm.com; s=20260617; h=from:subject:message-id;
+ bh=quCcDRTivDOghCf10qm/UK5+sKNeL8aqlD2KNFuHtqc=;
+ b=lXroko2ZfDXT99kZ7cii44qk8ikwX3I3qxIN2GcP9bx6+VVFfv5P0X63BDEmNGh3/VQ3l4205
+ k005+wH5cKcBSlCnjzH9YoeG8VYSzQpMHTC/7Ed+DAzqP/dXnphrhdc
+X-Developer-Key: i=bibek.patro@oss.qualcomm.com; a=ed25519;
+ pk=DkrbE5dhskZJmBAKR5LygWRsAydEOSN+T0/YxNYxDLM=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA2MSBTYWx0ZWRfX4wn2lck5n7eV
+ S1Lb6o+CUP/gqDCObNuT4TLM1vq7gfryeo6aIBv/6IVRa7QzQjxsRuFmUWJAIr5kfimMXAin/Xt
+ QcixUGyjsAS1HdMQuVitlm58Aaoi0v6KNiLugev7EEj2XTWJogs7eDZPr+saUW8dEyZdN1w0RM7
+ ZtpVRiggP6EPXp7UPQsMTQA/kW9Y0IyK4nJYJnungSSFvr71T6Okb3mJq91s1lEL8Zmdi3ei9fm
+ si5y5ivtt05uMTmLbuoHE+s7AvjjTxqZRmARYUUhjAw3WtiF5PJymVnYvK7aVb8H6hT1lRW3N4+
+ E8oQWDeD3WwQv41r9UcpJrLaTyygQ+x2DXgYdp00oeN/in4u08SHtP6L/bLjqwcGPpt94jOjs49
+ gc1qNxiWPx9xqXTb1WciJSzFHk0bB0tE6vvlpPm8pxdEIl00sBU9l42OoXO9Aef3VGSJqKmVYDY
+ zTewtNrZu4Q3bArHAHg==
+X-Proofpoint-ORIG-GUID: 2D_OWhEd28T23NYJiIM5exzxXyiYRGZL
+X-Proofpoint-GUID: 2D_OWhEd28T23NYJiIM5exzxXyiYRGZL
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA2MSBTYWx0ZWRfX8mlusGHN4MOW
+ EqeiyL++z/O9Z/2CMr1Of4leG4sCu7b7ZRrwSa9jEX1/0JZqebcw9JpUWVUlkDPEXz1vIych4Bm
+ wmma8F40nAnTitGghqPJcnD/ACuJMuQ=
+X-Authority-Analysis: v=2.4 cv=AItH9idw c=1 sm=1 tr=0 ts=6b0ee86d cx=c_pps
+ a=Uww141gWH0fZj/3QKPojxA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=9EQrpMpjZpN_LU763MwA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-ORIG-GUID: atO9rmFSdxbOq265dX5ytV9S2mD6EXe1
-X-Proofpoint-GUID: atO9rmFSdxbOq265dX5ytV9S2mD6EXe1
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=XLp-2bVmR4r6Ik0PVnMA:9 a=QEXdDO2ut3YA:10
+ a=PxkB5W3o20Ba91AHUih5:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-01_03,2026-12-01_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 adultscore=0 priorityscore=1501 suspectscore=0 malwarescore=0
- spamscore=0 lowpriorityscore=0 impostorscore=0 bulkscore=0 clxscore=1015
+ impostorscore=0 adultscore=0 lowpriorityscore=0 spamscore=0 suspectscore=0
+ malwarescore=0 phishscore=0 priorityscore=1501 bulkscore=0 clxscore=1015
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010061
 
+On Qualcomm platforms using the ARM MMU-500 as the adreno SMMU,
+the GPU TCU is a separate hardware block with its own AXI master
+port (alm_gpu_tcu) on GEM_NOC, independent of the GPU rendering
+data ports. Without an explicit interconnect bandwidth vote, the
+GEM_NOC path to DDR can be left unvoted during sleep/wakeup
+transitions while the TCU is still active, causing intermittent
+SMMU register access failures and SError aborts.
 
-On 11/24/2026 9:40 PM, Vishnu Reddy wrote:
-> Once the firmware reports its minimum output buffer count, the driver
-> still caps it to 4 for VP9 and AV1. After a seek, the output buffer
-> count can be lower than the minimum required by the firmware for VP9
-> streams. This causes the firmware to report insufficient output buffers
-> and the seek operation can fail. Use the firmware reported minimum count
-> without capping it.
+On earlier platforms using QSMMU (SMMU-v2), the TCU is integrated
+inside the SMMU block and shares the GPU data AXI port, so no
+independent vote is required.
 
-The commit message needs rewording: ".. the driver caps it at 4 for VP9 and AV1."
-"The output buffer count can be greater than".
-Current logic chooses min in case of split mode.
+This series adds interconnect bandwidth voting support to the
+arm-smmu driver for all Qualcomm platforms using qcom,smmu-500
+as the adreno SMMU, starting from SM8150 (Snapdragon 855) where
+this topology was introduced.
 
-> Fixes: e1f5d32608ec ("media: iris: Add internal buffer calculation for HEVC and VP9 decoders")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-> ---
->   drivers/media/platform/qcom/iris/iris_vpu_buffer.c | 10 ++--------
->   1 file changed, 2 insertions(+), 8 deletions(-)
->
-> diff --git a/drivers/media/platform/qcom/iris/iris_vpu_buffer.c b/drivers/media/platform/qcom/iris/iris_vpu_buffer.c
-> index a8170e5fa9e6..57467c952f42 100644
-> --- a/drivers/media/platform/qcom/iris/iris_vpu_buffer.c
-> +++ b/drivers/media/platform/qcom/iris/iris_vpu_buffer.c
-> @@ -2375,14 +2375,8 @@ static int output_min_count(struct iris_inst *inst)
->   	int output_min_count = 4;
->   
->   	/* fw_min_count > 0 indicates reconfig event has already arrived */
-> -	if (inst->fw_min_count) {
-> -		if (iris_split_mode_enabled(inst) &&
-> -		    (inst->codec == V4L2_PIX_FMT_VP9 ||
-> -		     inst->codec == V4L2_PIX_FMT_AV1))
-> -			return min_t(u32, 4, inst->fw_min_count);
-> -		else
-> -			return inst->fw_min_count;
-> -	}
-> +	if (inst->fw_min_count)
-> +		return inst->fw_min_count;
->   
->   	if (inst->codec == V4L2_PIX_FMT_VP9)
->   		output_min_count = 9;
->
+Changes in v5:
+- arm-smmu: Fix runtime_suspend() clock ordering: call impl->runtime_suspend()
+  before clk_bulk_disable() so that if icc_set_bw() fails the clocks remain
+  enabled and the device stays in a consistent active state.  Mirror fix
+  applied to the shutdown path. (sashiko-bot)
+- arm-smmu: Fix probe error paths after impl->runtime_resume() succeeds:
+  convert bare 'return err' exits to 'goto err_impl_suspend' so that probe
+  failures cleanly release the ICC vote and disable+unprepare clocks. (sashiko-bot)
+- arm64: dts: qcom: lemans: Move interconnects to lemans-embedded.dtsi
+  where gem_noc and mc_virt are defined; fixes build failures for targets
+  using lemans-gearvm.dtsi (SCMI-managed, RPMh interconnect absent). (sashiko-bot)
+- arm64: dts: qcom: eliza: Add GEM_NOC interconnect for adreno SMMU (Abel).
+- Link to v4 RESEND: https://lore.kernel.org/all/20261120-smmu_interconnect_addition-v4-0-be30526391d9@oss.qualcomm.com/
+
+Changes in v4 RESEND:
+- Fixed accidental gfx-mem interconnect-names field removal on some
+  platforms during rebase.
+- Link to v4: https://lore.kernel.org/all/20261120-smmu_interconnect_addition-v4-0-cab8ee8be0b3@oss.qualcomm.com/
+
+Changes in v4:
+- dt-bindings: Changed interconnect constraint from items:-based
+  compatible matching to allOf/contains: approach as requested by
+  Dmitry Baryshkov. The new form matches any compatible string
+  combination that contains both qcom,smmu-500 and qcom,adreno-smmu,
+  rather than enumerating specific compatible strings, making the
+  constraint future-proof.
+- iommu/arm-smmu: Moved qcom_adreno_smmu_icc_init() into a function
+  pointer hook icc_init in qcom_smmu_match_data as requested by
+  Dmitry Baryshkov. The init is dispatched via data->icc_init() in
+  qcom_smmu_create(), keeping the hook architecture consistent with
+  other Qualcomm impl callbacks.
+- iommu/arm-smmu: Replaced #include <linux/interconnect.h> in
+  arm-smmu-qcom.h with a forward declaration struct icc_path; as
+  requested by Dmitry Baryshkov, to avoid propagating the full
+  interconnect header to all includers.
+- DTS: Extended platform coverage from 4 (kodiak, lemans, monaco,
+  talos) to 18 platforms, adding sm8150, sm8250, sm8350, sc8180x,
+  sc8280xp, sm8450, sm8550, sm8650, hamoa, kaanapali, glymur, milos,
+  hawi, and sar2130p. Note: glymur uses hsc_noc/MASTER_GPU_TCU
+  instead of gem_noc; sm8550 and sm8650 use MASTER_GFX3D instead of
+  MASTER_GPU_TCU.
+- DTS: Kept QCOM_ICC_TAG_ALWAYS (not changed to QCOM_ICC_TAG_ACTIVE_ONLY
+  as initially discussed). The GPU TCU is a separate AXI master on
+  GEM_NOC that may fetch page tables from DDR during CPU sleep while
+  the GPU remains powered. Using TAG_ALWAYS ensures the interconnect
+  vote is held across both active and sleep states, preventing the
+  vote from being dropped before the SMMU is fully powered down.
+- Link to v3: https://lore.kernel.org/r/20260706-smmu_interconnect_addition-v3-0-afdca0125a65@oss.qualcomm.com
+
+Changes in v3:
+- iommu/arm-smmu: Moved ICC voting from generic arm-smmu.c to
+  Qualcomm-specific arm-smmu-qcom.c via new runtime_resume and
+  runtime_suspend hooks in struct arm_smmu_impl, as suggested by
+  Konrad Dybcio.
+- iommu/arm-smmu: Moved icc_path from arm_smmu_device to
+  qcom_smmu to keep Qualcomm-specific fields out of the generic
+  driver.
+- iommu/arm-smmu: Restructured arm_smmu_icc_get() error path to
+  exit early on success as suggested by Dmitry Baryshkov.
+- iommu/arm-smmu: Dropped if (smmu->icc_path) guards from
+  icc_enable/disable since icc_set_bw() handles NULL path safely.
+- iommu/arm-smmu: Changed WARN_ON() to WARN_ON_ONCE() and
+  propagate error code to callers.
+- iommu/arm-smmu: Changed ARM_SMMU_ICC_PEAK_BW_HIGH from 1000
+  to 1 kBps as a minimal keep-alive vote.
+- Link to v2: https://lore.kernel.org/r/20260526-smmu_interconnect_addition-v2-0-2a6d8ca30d63@oss.qualcomm.com
+
+Changes in v2:
+- dt-bindings: Cleaned up 'interconnects' property description --
+  removed "Optional" prefix and driver implementation details as
+  flagged by Krzysztof Kozlowski.
+- dt-bindings: Added allOf conditional using 'items' to restrict the
+  'interconnects' property to Adreno SMMU nodes only (qcom,adreno-smmu
+  with qcom,qcs615-smmu-500, qcom,qcs8300-smmu-500,
+  qcom,sa8775p-smmu-500 or qcom,sc7280-smmu-500 compatible), so
+  non-Adreno SMMU nodes on the same SoC cannot use this property.
+- Added DTS patches for kodiak, lemans, monaco and talos to add
+  the GEM_NOC interconnect path for the adreno_smmu node on each
+  platform.
+- Link to v1: https://lore.kernel.org/all/20260516-smmu_interconnect_addition-v1-0-f889d933f5c1@oss.qualcomm.com/
+
+Signed-off-by: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
+---
+Bibek Kumar Patro (21):
+      dt-bindings: iommu: arm,smmu: Document interconnects property
+      iommu/arm-smmu: Add interconnect bandwidth voting support
+      arm64: dts: qcom: kodiak: Add GEM_NOC interconnect for adreno SMMU
+      arm64: dts: qcom: lemans: Add GEM_NOC interconnect for adreno SMMU
+      arm64: dts: qcom: monaco: Add GEM_NOC interconnect for adreno SMMU
+      arm64: dts: qcom: talos: Add GEM_NOC interconnect for adreno SMMU
+      arm64: dts: qcom: sm8150: Add GEM_NOC interconnect for adreno SMMU
+      arm64: dts: qcom: sm8250: Add GEM_NOC interconnect for adreno SMMU
+      arm64: dts: qcom: sm8350: Add GEM_NOC interconnect for adreno SMMU
+      arm64: dts: qcom: sc8180x: Add GEM_NOC interconnect for adreno SMMU
+      arm64: dts: qcom: sc8280xp: Add GEM_NOC interconnect for adreno SMMU
+      arm64: dts: qcom: sm8450: Add GEM_NOC interconnect for adreno SMMU
+      arm64: dts: qcom: sm8550: Add GEM_NOC interconnect for adreno SMMU
+      arm64: dts: qcom: sm8650: Add GEM_NOC interconnect for adreno SMMU
+      arm64: dts: qcom: hamoa: Add GEM_NOC interconnect for adreno SMMU
+      arm64: dts: qcom: kaanapali: Add GEM_NOC interconnect for adreno SMMU
+      arm64: dts: qcom: glymur: Add HSC_NOC interconnect for adreno SMMU
+      arm64: dts: qcom: milos: Add GEM_NOC interconnect for adreno SMMU
+      arm64: dts: qcom: hawi: Add GEM_NOC interconnect for adreno SMMU
+      arm64: dts: qcom: sar2130p: Add GEM_NOC interconnect for adreno SMMU
+      arm64: dts: qcom: eliza: Add GEM_NOC interconnect for adreno SMMU
+
+ .../devicetree/bindings/iommu/arm,smmu.yaml        | 25 +++++++++
+ arch/arm64/boot/dts/qcom/eliza.dtsi                |  2 +
+ arch/arm64/boot/dts/qcom/glymur.dtsi               |  2 +
+ arch/arm64/boot/dts/qcom/hamoa.dtsi                |  2 +
+ arch/arm64/boot/dts/qcom/hawi.dtsi                 |  2 +
+ arch/arm64/boot/dts/qcom/kaanapali.dtsi            |  2 +
+ arch/arm64/boot/dts/qcom/kodiak.dtsi               |  2 +
+ arch/arm64/boot/dts/qcom/lemans-embedded.dtsi      |  2 +
+ arch/arm64/boot/dts/qcom/milos.dtsi                |  2 +
+ arch/arm64/boot/dts/qcom/monaco.dtsi               |  2 +
+ arch/arm64/boot/dts/qcom/sar2130p.dtsi             |  2 +
+ arch/arm64/boot/dts/qcom/sc8180x.dtsi              |  2 +
+ arch/arm64/boot/dts/qcom/sc8280xp.dtsi             |  2 +
+ arch/arm64/boot/dts/qcom/sm8150.dtsi               |  2 +
+ arch/arm64/boot/dts/qcom/sm8250.dtsi               |  2 +
+ arch/arm64/boot/dts/qcom/sm8350.dtsi               |  2 +
+ arch/arm64/boot/dts/qcom/sm8450.dtsi               |  2 +
+ arch/arm64/boot/dts/qcom/sm8550.dtsi               |  2 +
+ arch/arm64/boot/dts/qcom/sm8650.dtsi               |  2 +
+ arch/arm64/boot/dts/qcom/talos.dtsi                |  2 +
+ drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c         | 50 ++++++++++++++++++
+ drivers/iommu/arm/arm-smmu/arm-smmu-qcom.h         |  4 ++
+ drivers/iommu/arm/arm-smmu/arm-smmu.c              | 61 ++++++++++++++++++----
+ drivers/iommu/arm/arm-smmu/arm-smmu.h              |  2 +
+ 24 files changed, 169 insertions(+), 11 deletions(-)
+---
+base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+change-id: 20260516-smmu_interconnect_addition-d9567535e9d7
+
+Best regards,
+--  
+Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
+
