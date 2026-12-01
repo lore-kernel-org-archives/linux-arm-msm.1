@@ -1,109 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796117952;
-	b=H5kXt+a6yDcS1xqFhSl6ljCXQ455nGLLV77Dgjsnxoy9TybSFY6SsPF0ZRBROVMpx83D
-	 iAXmdYNuZx1wtnibI5VpGTfLTmD6U2t3CF0UsukvQ7W+erzb2hF968UTnILxD7EaFpMz8
-	 s8rcBTgXnpdKlQtSaIAWw2q2CmwjPywl2JCh9x0YBpOzu5RorYWuBy+SA2z/+rF/ZL9hC
-	 GX+DMxjj03uEwM8xpZRqLyDQbAXdKg0PKErwJlIkJCh2oW9PVc3n3fJlUJFH/PjMPlSlD
-	 YrnlWRQQm2aTZZoN/j/qu7ws4MCfTMsvLCSl1yW2xyP7VUpHmHCIxi2N17by8tU+4Zg==
+	t=1796118123;
+	b=mC44Huo9UVCcAJNvgTo/F59bSRkJVfPcNHehbqXKiLRSDmakH3fG0oIlKu0L5SzNf/tE
+	 esKmFApU3t/zPGjcfzpDQi6a+QZlaKF36Ib9Ttzj+v/mbWIRQ6GckS/rLXVgE993EDb/x
+	 utvsQvP5+yHNHjJLI3TYLpqpXuGGiwpSZkm4r1HoiakdYh2+rsp69O8Lv+jFa7sbGUxQR
+	 oeZWE/xfD7ixX2G9TOHsG7o4xIuFYlf2+N3rvxl6aFIOOC8ej9IxPYaJ6kJtPfr72uYWS
+	 Uivh5NcAFEAuRismTz9WSyP3xkWrQpmRPsniAROFhvkot855xvL24cY+YDMb6C74G8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796117952;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118123;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:From:Subject:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=UrIxnxHMI8gezbN6gFNjRbtB4Gh3K7IDe7P+1/m+lEY=;
-	b=nqkeCY4MneRwWhixfpenVYPt4H0O7mJ4z8YIkuIGOtiyOGjy6XDPiPhijoxe56deqZVN
-	 pnD72ZGzvmS+kLbFqacCIZKehXD08znWGvtbOCAxFeoipd5/HDuvWbTrNNP/jqHyKq2pd
-	 P1ib8Eclx5avsUg9AHV7L4ayCN/Q7BiHZ2zpVEoQ4YJcd44YTYzz/z+y60Y5czS7ssPT+
-	 jJRfkxvBtG6g3RW2kz/Au4h3v/qcqZNvYvNW4ZfVYRKFpi8N2saG8uy80dYseEa1WQQuw
-	 QR8MV1PyK4lSsh0JwQ96jslHu7q4v/OCBYP1C4VAnRoQFCe9usRKGym1m+EpMYJiXhw==
+	bh=MhHf/lBA+NDGzHNYzCy3pfwoX7cJ/GZVZc5v/EfhAYQ=;
+	b=X17kLteb/4BUpzX1z1SjMcbnOi84D9SpCBdBnaRryokNUYbb2wqAQAN5qRkAoNkiAy4m
+	 4R30W5gRpNmpW9F9sjrgk2ayX6UPqSHH4Ydaw/N4qvOA/CgxMfm9kMsekGicbNLPnNuT+
+	 1hn15V4B1/QHnGsyOAQIDKsJadPXkwnTgxpZJ5TgY6Ts1MwRICq/bCH3KAK3G5Ay5Q9O1
+	 3AQjYGIkwqC+nAzj9D9D0PNgrr7nLbrU05Rfc/ZQLsRCA2EnuPbnF4sxbHQ7YJ17DH745
+	 /q9Cc+2u+Hn13E6NIuMSq7Vncm2oBLSpbf4GPYh8d59uXOiQ2Px34Vj5MMHqTt+gkgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GTWaSxn7;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=e5ejGyD2;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kFyRtrpy;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="OjexF/m0";
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5032E606A320
-	for <linux-arm-msm@vger.kernel.org>; Tue,  1 Dec 2026 09:39:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5032E606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ABB0606A320
+	for <linux-arm-msm@vger.kernel.org>; Tue,  1 Dec 2026 09:42:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7ABB0606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GTWaSxn7;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=e5ejGyD2
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B17uvpG2693582
-	for <linux-arm-msm@vger.kernel.org>; Tue, 1 Dec 2026 09:39:10 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kFyRtrpy;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OjexF/m0
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B18HLZf1044322
+	for <linux-arm-msm@vger.kernel.org>; Tue, 1 Dec 2026 09:42:01 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	UrIxnxHMI8gezbN6gFNjRbtB4Gh3K7IDe7P+1/m+lEY=; b=GTWaSxn7UkOVgMBi
-	x+0jy4LPGqPIlEpfgCm7zUEu2x8m28bFN2acwNDLnjhWMH3a1/Gldt9l/nfHiBRy
-	5O5jlBDnSMowhmGGxHui3SsdHRGgJTH2yU6nkqZ/P7hLRJDKvlUrCJ9YS1M0OfL5
-	iAXERNO5p9DacQxRsbqrsC0v3oeqRL+JCgy+WTgY2r5EWP5BqF2+wIVfhMkeJixi
-	wYfTiL6kELyhpzXcKjpwbNyVL4z5KpOP2pDJygx563Le3AUBjuJPTVNS7lFFfCEL
-	YdBu5g80tvicK6njA8zp8kUc8XJ6PLAVhJDpX/qzgLH4Hdv1o038SWHiLJ4euLfE
-	wjiKSg==
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9ta1ge8r-1
+	MhHf/lBA+NDGzHNYzCy3pfwoX7cJ/GZVZc5v/EfhAYQ=; b=kFyRtrpyFDpGSgn5
+	GEa4Cx8AFVLgZnmPY+rrR0TbKtJyOsWbpsC8MJtYOokiY6ZZY9thgPegIoy9f1Ew
+	qwXvdpS2UtHDy9VSvJIEfWMjKOmJscmyzyVmvabvEnZjr6SDJBw+b/+8L91b6yc+
+	pYk6lC8f7dGvn/ZgiL6PUgQ7g5pHPPvOvWpFUA54U2Xcv+7PI4m8O9wkSnnJaDzp
+	8pjAgjSnGuHjiR7+ExQGlQcvIjaWsKVh/lf2vSXvLONd60Hyf6ZfMJFkV2Xpri7F
+	py82tKeCvkJW+r9bCddae7uBXyFUt7MKcGjK3l74TINCO2ukBTEZYOeDuBEl9jJ3
+	ANRFTg==
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9ke321r0-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Tue, 01 Dec 2026 09:39:09 +0000 (GMT)
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cdd97f89731so6850501a12.1
-        for <linux-arm-msm@vger.kernel.org>; Tue, 01 Dec 2026 01:39:09 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Tue, 01 Dec 2026 09:42:01 +0000 (GMT)
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-9212b7c455fso24751726d6.0
+        for <linux-arm-msm@vger.kernel.org>; Tue, 01 Dec 2026 01:42:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796117949; x=1796722749; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UrIxnxHMI8gezbN6gFNjRbtB4Gh3K7IDe7P+1/m+lEY=;
-        b=e5ejGyD2QFZ69OZzu+ov/smIyX4SXQc8tjA0Ezl9MsAMM/bVf5zNyNeUEX9OWi+dZW
-         pD1CihIiTfvChPXdx1Q+/9fNvoOVj+vinLwAqYPO40j/78t+2GlwK5g1GcYwwK+7VnIx
-         LznJvlQd1e9M5oHAuUbAia1e8ACi8BRGemp4ND00gVlBEVdngSEIbji30yHLi+SFQ2pV
-         iBhOLJB7dvXpVfpASnzjB1dbTqiHL+kjFWOmti8rPNSxeie4WkUWG98TEJZI1CP9SyiG
-         J8zgktOSP0QqYvAQNgHu5o8HF2BCvWg+e3nr2VMl9Vjd/zryttIEMQpqv2z+zM3IdtoP
-         Zlow==
+        d=oss.qualcomm.com; s=google; t=1796118121; x=1796722921; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MhHf/lBA+NDGzHNYzCy3pfwoX7cJ/GZVZc5v/EfhAYQ=;
+        b=OjexF/m0WEnRDQcIqGyalL8YGjUHiUpNrua+QJl3zifYUnT61Bfh1RJU23RYgjJgJE
+         6DU8EPPxDFf4qqB/EX/amHnV6RMe3kLbOwqxVjZFpl+9iy9td/6h3A+PKjWO9vpBh/9b
+         hdVltaO4EbUw9DmfWYGaVRNlKWQjnXRbEZzE6u6qczyv6pdHpwEfCMw55k+476Apb9m/
+         jNQFlwOA3kyfwarRDbCVxAG5hPp0T0U79Wmsbhvn/wiZAtFidxUUt01by1k34zXZI4gR
+         tnxG0Ci2S9Lh+K6edtZQGd6asjhCC6i8aFbv/mxtS0D38p8WvczfleBshzX7XukT0F1t
+         x7Mw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796117949; x=1796722749;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796118121; x=1796722921;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UrIxnxHMI8gezbN6gFNjRbtB4Gh3K7IDe7P+1/m+lEY=;
-        b=H2K8EHHNXd3L4BkW3yDYFJR+fbPilLR1fHcNUcNXlfIWWVruF9G6dtY9XOR2nDDQ6B
-         IhTkQBTxz1Tcw2sFgnTCKkaUHA7AeLnJSw4Ld2E7chfK4eqaKrseVSzve0KqFHJ+lMeS
-         bnaG8JzbIMEpYxu3xHunZ/awH+Mozl6Qe4jso1BhNnAaUTgj6mJuqrycIuFnjbkrbBu6
-         +N+mfSt5I8XyyxylvAectec/aSDaRCRatsXPcH4oSmAAcKLB0hrb8a1rcJfanZ+ztpdp
-         8oFKLbtLriz1uRlS8GRcsEcBw9ACCZM1GdKsoro6lTWVa41FozR/mowIX4f203glPdR/
-         6nBg==
-X-Gm-Message-State: APuU4Z+hJb8NTAc0JCYFwjASvYkrunSyHG09GjZ4PxdSw3gN3u5HzjrG
-	TMnrG+5qpT96ufcTxoQtf+ftIwAX6aK4MBjjOyhTRXrYZYBdGTuAI4XmPbZlGBInwF9PzGc+SFS
-	yaGVCnUGE2E2THbP9BTLlCwNL6+KCmy4shtuZpc+rsbrsYt8dmDu1Mt2jXra2YpkEOP1U
-X-Gm-Gg: AZFdTZc4Y5Gds/R78fl+tfn4dEic04NV2evn9VLbWAMQl95/x2JRMfwNZpmiWp/XPgn
-	L0zBb+lIWGA9l2Fo7ziYB0BvQ6USraF1r4ydld5xG8AB5wlgt4KsvPYyJhT2wwTIHByejhFziat
-	9UNfN7qrwL2N9OiXgojmjv2t8UzHythVYGXZuSe0YxVbp1oZjDEk2c7+WQuqqNFHmpb27FERQ9G
-	vjxGTrxqi6IslMAtLtJGdh7uONSz99chHbzLUJIwoQKyH1s01a6W88oINkkeYj8nJzBp6pzkKB6
-	ZZqOdWWVZm60Y/WlMzVahcDw2EQAumapYmhvJbUBlD+PiHuwnHHetfZp6V+jtk81oq1oQt1XFpv
-	8iiTfe9c3XaZesvMsP6q00kSZGdlztCeI1lyQkgGWFY02y5KmXJo2WupaU+INcwtih9XitXLYRj
-	pvRJIs
-X-Received: by 2002:a05:6a21:e113:b0:3de:48ab:3b90 with SMTP id adf61e73a8af0-4014db62867mr30720788637.26.1796117948512;
-        Tue, 01 Dec 2026 01:39:08 -0800 (PST)
-X-Received: by 2002:a05:6a21:e113:b0:3de:48ab:3b90 with SMTP id adf61e73a8af0-4014db62867mr30720765637.26.1796117947868;
-        Tue, 01 Dec 2026 01:39:07 -0800 (PST)
-Received: from [10.218.39.50] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87077fe3fsm20060093b3a.4.2026.12.01.01.39.04
+        bh=MhHf/lBA+NDGzHNYzCy3pfwoX7cJ/GZVZc5v/EfhAYQ=;
+        b=x+JnW0740quCo0zytc4ZVei6inmPF3lZQSQgKjCeGmROhXXDmlt4pCQmX1Yf9hqfjO
+         frAoh0N2j4zrYR57uU6Jlh97IXhJnDy7RIFR03pXdK4UBRIxJbxSpaKh9uu7oo8MNvSv
+         z6HbwyrjKA3qXfwUXabfG8/EWx+EpqOruVtbGRWlw1DIeh+U4ZiM+9LiZxIxmFWSuHfE
+         rRdBJbOXnOTGs2YmGD8QbLSmi77Fib0eJK15B2zE+oFdkclAnDE5FO+7YrANnIiYfZfF
+         k4ZNkyGJtDKVe5FwMBsAxUGFZWLpWDHX5SXv3repEUlwfFhHD14dbkNmDA3wMUT05+/k
+         yC0g==
+X-Forwarded-Encrypted: i=1; AL+hErHnHe+Di3bdljIvIPBCE6oLwlj8oqnvmOsXxaRSWcP9cabTz3QKEZa8+7hzF4WDdFkIL28NQwMqqGryNHt9@vger.kernel.org
+X-Gm-Message-State: APuU4Z9HAm0jAzyH9bwmSuDv8t7WUHqZHiqpLggKMCVVlWJfeJlYEEqN
+	uOMyS5Zf5uB8f5B9UXZ2r74ertGLDLJe5t3ayeYdqUrQqN07CFDO3EibzoMJvI6C3q751DMAvU5
+	eE6ZiFqGoSZQhNWqBMemqs4Ruonwbs7mgzCSQpUaRvj6L4JwhCI+FUOnuT+WccNBSLowf
+X-Gm-Gg: AZFdTZegd12QtCvvKjxhzBoj+jzsKWzKcyih1MRd1pa0M5j4xPbRfv/F2IAxwCwiYnC
+	0jUVGoYyBpbz6FsXG1UYEOHDg5KT1uJF6wG71Q/YHGPZ7pleK5L7dZs45xxwbnUurWS2x/WwY0y
+	1EVnFNzT/bD6vC8F6JCk+cNRv9pLrmBfAmCizcGy1f7Em4KXReAyDqW0yxhmxUn8TUfJqPXofO2
+	Wblkwkgw2gq9JnFj0ehSItOEdrX1X6MVQy63mC/9S6eOULVlj2VuST2s9POVZfiqxdC8uV0o8x2
+	0nmNriMVfpFgIFSicAXRKnlN9FGwrHe6/YBIAHMjEGa5vB1aungY3ls76Bhx5o7vzHj9NY2Ysl0
+	kDTdiwCp1yBdvY8EpSEgHXZxPlfG4rhpZOsbeKxPwkdED5Bcs8ePasp1t2jJbbEYZkP2LDQ==
+X-Received: by 2002:a05:620a:8b8b:b0:949:5a32:af48 with SMTP id af79cd13be357-949ba96eaf6mr5272659585a.3.1796118120639;
+        Tue, 01 Dec 2026 01:42:00 -0800 (PST)
+X-Received: by 2002:a05:620a:8b8b:b0:949:5a32:af48 with SMTP id af79cd13be357-949ba96eaf6mr5272656385a.3.1796118120137;
+        Tue, 01 Dec 2026 01:42:00 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51beef9244sm614297166b.28.2026.12.01.01.41.58
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 01:39:07 -0800 (PST)
-Message-ID: <6ea181d4-3b6c-4ad9-9aba-30a8d596e8a0@oss.qualcomm.com>
-Date: Tue, 1 Dec 2026 15:09:03 +0530
+        Tue, 01 Dec 2026 01:41:59 -0800 (PST)
+Message-ID: <3bb9e3fa-7813-4bd4-8abb-19f66cb93584@oss.qualcomm.com>
+Date: Tue, 1 Dec 2026 10:41:57 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -114,504 +116,76 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-From: Vijayanand Jitta <vijayanand.jitta@oss.qualcomm.com>
-Subject: Re: [PATCH v5] iommu/io-pgtable-arm: Add support for contiguous hint
- bit
-To: Robin Murphy <robin.murphy@arm.com>, Will Deacon <will@kernel.org>,
-        "Joerg Roedel (AMD)" <joro@8bytes.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
-        Prakash Gupta <prakash.gupta@oss.qualcomm.com>
-References: <20260921-iommu_contig_hint-v5-1-e7fbd1c3774d@oss.qualcomm.com>
- <2a2a81fc-5402-4f07-aaf2-a0dc853f1bad@arm.com>
+Subject: Re: [PATCH v2] soundwire: qcom: wait for the link to stop before
+ gating the clock
+To: Luke Macken <luke@phorex.org>, srini@kernel.org, vkoul@kernel.org,
+        yung-chuan.liao@linux.intel.com
+Cc: pierre-louis.bossart@linux.dev, okerixx@gmail.com,
+        gopi.kanala@oss.qualcomm.com, linux-sound@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261130195511.1713480-1-luke@phorex.org>
 Content-Language: en-US
-In-Reply-To: <2a2a81fc-5402-4f07-aaf2-a0dc853f1bad@arm.com>
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261130195511.1713480-1-luke@phorex.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: ZmnWMSmD_FAB6_VY5-sgFFNjEazbNpbs
-X-Authority-Analysis: v=2.4 cv=SpkFe/O0 c=1 sm=1 tr=0 ts=6b0e95bd cx=c_pps
- a=Qgeoaf8Lrialg5Z894R3/Q==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=bC-a23v3AAAA:8 a=7CQSdrXTAAAA:8
- a=tA7aZXjiAAAA:8 a=JfrnYn6hAAAA:8 a=hXNdBlZ-3iUmYrvAi5UA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=x9snwWr2DeNwDh03kgHS:22 a=FO4_E8m0qiDe52t0p3_H:22
- a=a-qgeE7W1pNrGK8U0ZQC:22 a=kIIFJ0VLUOy1gFZzwZHL:22 a=1CNFftbPRP8L7MoqJWF3:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzOCBTYWx0ZWRfX+r7ux6ZryTHf
- ADN/uPOKn9cTK90DCLBdENsDpxwmlOuQ61K0g75R+ICGZ6XpA2BUS6GNQdXjtoRk/Tt9T/TiiHW
- YTl+frDKT09zKSKe+3suT5r2fPPDyZs=
-X-Proofpoint-GUID: ZmnWMSmD_FAB6_VY5-sgFFNjEazbNpbs
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzOCBTYWx0ZWRfX9TkBQ6jx4Q/T
- FXY3K9Ymppviy72UImQQbOB6xb2pncsU7ySNOu6CX9Zi2G4WW/8eNMXVWyAOk0ZwGmzhaEL5P57
- P4wIn5SnHfu5rLDGuBP5pERACR30SkuYuNom20+mZHQeDl14FMnrT+a8L9bSQnW4eg6jmX3eHJd
- m9lv2SJhiwIJpC1ziNsww7xR2qkEYvRXwvRgLdQpKA6UYPYtv1Hz/JhIC+wQliPdCT28C8otNZD
- KwcuXPufjh5P97F29g4A8BY41SXq9oDsdLKMi3bwct9RFgd9ZvIcuJaVziRCjs1F2HrUaP7fPPn
- +fl9bgNlSatnRoshulkLNpvou7Ut1qTmLZskIpIOJX7eSC8386CylahXfaOpQvVFHtAbDqK3mKQ
- c0oXdfuN/jNmkST9F7aEnP20Dhig6D376mRlmZiiNG+X3zrbk76H+6dQxYNpJCfmuMhh91pfBAT
- hXoHjJJe+8TUQxhhMVw==
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: ymVM78tUiBQheSdhElq5XXWPVNuK7Nn8
+X-Proofpoint-GUID: ymVM78tUiBQheSdhElq5XXWPVNuK7Nn8
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzOCBTYWx0ZWRfX5u6O2luRAeBx
+ Au6S3QLiSNYn/DsLbWAERhxBnaPu86lEqZ+VP33HmEr9vlhTHy0vnRVQBmA5tUj8xZcGV2/TgCP
+ ZHm/uk+wA5FbqIn8xM7cbikiieGNS/5k5gebO2be8iJa0xlRMnuSzShYiX5kIJJnhIqBdtX0XE0
+ 9CIsOQiIwfjlkzVezn8Ww2353c1ue3gG5K5dF+7tMKOMp+OKcXYw0fjK7ZDlCLjn8MAVd0gb+RB
+ iP/iih6wDY7Ao7qU1WFk7hsleSUMYed4cptAsLrZrFWUCXyl/Fzt653Z2CsDhTS7nJ5np06aYbY
+ cp69O0/0AwAjXXTxSlZXTIDqCwcaIAwapi2PloJrDCjysUp0MXt/bwxu+doc5hbGfxQAetalZ5r
+ Ts2ejnxj7I0+G+TgeTjI0Z4SGUAVwHHELa9kvrRwyn0N9jmE7xdllIlY+RzDNwGG6j0vSubyzza
+ VjVdUx1CgmwLeXit27g==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzOCBTYWx0ZWRfX4UKl3JC5OXkp
+ c1wntSAaZ8wZMycWfR6KvQl3sNEpSeeiHmmqksjaNWKaQvoptnjsPHg3Oa0OyNWbG6vRUH3rMjR
+ 7BhC900CjxZXSQc1EKeunOTEOrQhvu4=
+X-Authority-Analysis: v=2.4 cv=H8BOUOYi c=1 sm=1 tr=0 ts=6b0e9669 cx=c_pps
+ a=7E5Bxpl4vBhpaufnMqZlrw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=_dRij9bGa7NbiKAu:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=8nCAa18PhslszeKlf1sA:9 a=QEXdDO2ut3YA:10 a=zgiPjhLxNE0A:10
+ a=pJ04lnu7RYOZP9TFuWaZ:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 malwarescore=0 bulkscore=0 impostorscore=0 spamscore=0
- phishscore=0 adultscore=0 clxscore=1015 priorityscore=1501 lowpriorityscore=0
+ spamscore=0 lowpriorityscore=0 malwarescore=0 phishscore=0 priorityscore=1501
+ bulkscore=0 adultscore=0 impostorscore=0 clxscore=1015 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010038
 
+On 11/30/26 8:55 PM, Luke Macken wrote:
+> swrm_runtime_suspend() gates hclk after sdw_bus_clk_stop() returns
+> without checking that the frame generator has stopped. On the ThinkPad
+> T14s Gen 7 (v3.1.0 controller) hclk comes from the LPASS WSA macro, and
+> gating it turns off the macro's SoundWire clock. A trace shows that the
+> frame generator can still be enabled when sdw_bus_clk_stop() returns.
+> 
+> On this laptop the speakers sometimes stay silent when playback starts
+> after a runtime suspend. A failure may leave one or both of these in
+> the log:
 
+[...]
 
-On 10/10/2026 12:27 AM, Robin Murphy wrote:
-> On 21/09/2026 12:14 pm, Vijayanand Jitta wrote:
->> From: Prakash Gupta <prakash.gupta@oss.qualcomm.com>
->>
->> Add support for the contiguous hint (CONT) bit in ARM LPAE page tables.
->> When a set of consecutive PTEs map a naturally aligned contiguous block of
->> memory, set CONT on every descriptor in that group so the hardware can
->> combine translations and improve TLB reach.
->>
->> Advertise the supported CONT group sizes in pgsize_bitmap. Callers select
->> those sizes through the normal page-size selection path; io-pgtable-arm
->> then installs the corresponding tagged descriptors directly. A partial
->> unmap of a tagged CONT group is rejected before modifying any descriptor,
->> so a rejected request cannot leave the group partly unmapped.
->>
->> The IO_PGTABLE_QUIRK_ARM_NO_CONT_HINT quirk allows SMMU drivers to disable
->> CONT support for hardware with implementation-specific errata.
->>
->> Suggested-by: Robin Murphy <robin.murphy@arm.com>
->> Signed-off-by: Vijayanand Jitta <vijayanand.jitta@oss.qualcomm.com>
->> Signed-off-by: Prakash Gupta <prakash.gupta@oss.qualcomm.com>
->> ---
->> Changes in v5:
->> - Keep CONT sizes that exactly span the configured IAS or OAS, allowing a
->>    valid mapping at address zero.
->> - Derive CONT sizes from the architecture-valid base page-size bitmap and
->>    constrain the final result by IAS and OAS, replacing the bespoke
->>    arm_lpae_get_cont_sizes() helpers.
->> - Guard CONT-size expansion against 32-bit overflow.
->> - Let callers select exact CONT sizes through pgsize_bitmap, and remove the
->>    internal prefix/group/suffix promotion path.
->> - Reject a partial CONT-group unmap before any PTE is cleared, making the
->>    rejection a complete no-op.
->> - Link to v4: https://lore.kernel.org/all/20260804-iommu_contig_hint-v4-1-d7a47ed5db98@oss.qualcomm.com/
->>
->> Changes in v4:
->> - Merge each run of consecutive aligned (or consecutive non-aligned)
->>    num_cont windows within arm_lpae_install_leaf() into a single
->>    arm_lpae_init_pte() call instead of one call per window. idx and
->>    paddr both advance by block_size per entry, so once a window
->>    qualifies (or fails to qualify) for the CONT hint, every later whole
->>    window in the same call does too - collapsing the common fully-
->>    aligned or fully-unaligned case back down to one call, matching v2's
->>    call count without reintroducing v2's alignment gaps.
->> - Fix min_t(int, pgcount, max_entries) truncating pgcount (size_t) to a
->>    signed int in both __arm_lpae_map() and __arm_lpae_unmap(), which
->>    could go negative and spin the caller's while (pgcount) loop forever
->>    for a large enough single request - especially reachable now that
->>    pgcount is scaled by num_cont (up to 128) for whole-CONT-group
->>    requests. Compare in size_t via min_t(size_t, ...) instead; the
->>    result remains bounded by max_entries before being stored back into
->>    the int num_entries. Reported by the Sashiko AI review bot on v3.
->> - Stop short of the offending entry instead of returning 0 outright
->>    when __arm_lpae_unmap() detects a misaligned CONT group mid-loop.
->>    Earlier entries in the same call may already have had non-leaf
->>    sub-tables torn down and freed, so returning 0 both under-reports
->>    the actual unmap progress to the caller and skips the bulk
->>    clear/gather for those already-freed entries. Breaking out of the
->>    loop at the current index lets the existing post-loop clear/gather
->>    path handle entries [0, i) correctly and report i * size unmapped.
->>    Reported by the Sashiko AI review bot on v3.
->> - Link to v3: https://lore.kernel.org/all/20260722-iommu_contig_hint-v3-1-10923a683441@oss.qualcomm.com/
->>
->> Changes in v3:
->> - Collapse arm_lpae_cont_ptes()/arm_lpae_cont_blks()/
->>    arm_lpae_cont_pte_size()/arm_lpae_cont_blk_size()/
->>    arm_lpae_find_num_cont() into a single arm_lpae_num_cont(size_t size)
->>    helper, since leaf/block/L1-block sizes never overlap across granules.
->> - Fix arm_lpae_pte_is_contiguous_range() never checking that iova/paddr
->>    are aligned to the contiguous group size, by removing it entirely -
->>    __arm_lpae_map()'s new arm_lpae_install_leaf() helper scans for
->>    aligned sub-chunks and independently verifies paddr alignment for
->>    each one before applying the CONT hint.
->> - Fold the CONT case into __arm_lpae_map()'s existing size == block_size
->>    leaf path instead of duplicating arm_lpae_init_pte() in a separate
->>    branch. A request whose size exactly matches a whole CONT group is
->>    normalized down to block_size/scaled pgcount so it reaches that path;
->>    arm_lpae_install_leaf() then walks the resulting range in chunks,
->>    tagging only the sub-chunks that are both index-aligned and
->>    paddr-aligned to the group size, since a single map_pages() call at
->>    the plain block_size can still contain such an aligned group midway
->>    through a larger, otherwise ungrouped range.
->> - Replace the unmap-side WARN_ON_ONCE(!IS_ALIGNED(iova, size)) with a
->>    check on the actual ARM_LPAE_PTE_CONT bit of the PTEs being cleared.
->>    The previous check incorrectly warned on any unmap whose size
->>    happened to numerically match a CONT group size, even when the
->>    underlying PTEs were never CONT-tagged (e.g. because the original
->>    iommu_map() wasn't group-aligned), and even though iommu_unmap() can
->>    legitimately assemble such a size from multiple independent prior
->>    iommu_map() calls.
->> - Close a leak where ARM_MALI_LPAE would gain CONT-sized entries in its
->>    pgsize_bitmap despite the format having no CONT bit, by having
->>    arm_mali_lpae_alloc_pgtable() set IO_PGTABLE_QUIRK_ARM_NO_CONT_HINT
->>    internally rather than special-casing the format in the shared
->>    arm_lpae_restrict_pgsizes()/arm_lpae_get_cont_sizes() path.
->> - Gate each contiguous-hint size in arm_lpae_get_cont_sizes() on whether
->>    a single group actually fits within the configured IAS/OAS, so e.g. a
->>    16G level-1 CONT group is never advertised for an IAS too small to
->>    address it.
->> - Link to v2: https://patch.msgid.link/20260721-iommu_contig_hint-v2-1-90c731a41163@oss.qualcomm.com
->>
->> Changes in v2:
->> - Extend contiguous hint support to level-1 (1G) blocks for the 4K granule,
->>    adding a CONT L1 (16G) grouping alongside the existing CONT PTE/CONT Block
->>    sizes.
->> - Replace the compile-time CONFIG_IOMMU_IO_PGTABLE_CONTIG_HINT Kconfig option
->>    with a runtime quirk, IO_PGTABLE_QUIRK_ARM_NO_CONT_HINT, so SMMU drivers
->>    can opt out per page table instance instead of at build time.
->> - Simplify __arm_lpae_map() to program the CONT-sized block directly via
->>    arm_lpae_init_pte() instead of recursing into the next level with an
->>    adjusted pgcount.
->> - Reject unmaps that are not aligned to the contiguous group size with
->>    WARN_ON_ONCE(), instead of clearing the CONT bit on a partial group before
->>    invalidation.
->> - Link to v1: https://patch.msgid.link/20260618-iommu_contig_hint-v1-1-4502a59e6388@oss.qualcomm.com
->>
->> Changes in v1:
->> - Initial version.
->>
->> To: Will Deacon <will@kernel.org>
->> To: Robin Murphy <robin.murphy@arm.com>
->> To: "Joerg Roedel (AMD)" <joro@8bytes.org>
->> Cc: linux-arm-msm@vger.kernel.org
->> Cc: linux-arm-kernel@lists.infradead.org
->> Cc: iommu@lists.linux.dev
->> Cc: linux-kernel@vger.kernel.org
->> ---
->>   drivers/iommu/io-pgtable-arm.c | 125 ++++++++++++++++++++++++++++++++++++-----
->>   include/linux/io-pgtable.h     |   3 +
->>   2 files changed, 115 insertions(+), 13 deletions(-)
->>
->> diff --git a/drivers/iommu/io-pgtable-arm.c b/drivers/iommu/io-pgtable-arm.c
->> index 476c0e25631af..01d98959c514f 100644
->> --- a/drivers/iommu/io-pgtable-arm.c
->> +++ b/drivers/iommu/io-pgtable-arm.c
->> @@ -86,6 +86,21 @@
->>   /* Software bit for solving coherency races */
->>   #define ARM_LPAE_PTE_SW_SYNC        (((arm_lpae_iopte)1) << 55)
->>   +/* PTE Contiguous Bit */
->> +#define ARM_LPAE_PTE_CONT        (((arm_lpae_iopte)1) << 52)
->> +
->> +/*
->> + * Contiguous hint group sizes per granule:
->> + *
->> + *------------------------------------------------------------------
->> + *| Page Size | CONT PTE |  Block  | CONT Block | L1 Block | CONT L1 |
->> + *------------------------------------------------------------------
->> + *|     4K    |   64K    |   2M    |    32M     |    1G    |   16G   |
->> + *|    16K    |    2M    |  32M    |     1G     |          |         |
->> + *|    64K    |    2M    | 512M    |    16G     |          |         |
->> + *------------------------------------------------------------------
->> + */
->> +
->>   /* Stage-1 PTE */
->>   #define ARM_LPAE_PTE_AP_UNPRIV        (((arm_lpae_iopte)1) << 6)
->>   #define ARM_LPAE_PTE_AP_RDONLY_BIT    7
->> @@ -453,6 +468,24 @@ static arm_lpae_iopte arm_lpae_install_table(arm_lpae_iopte *table,
->>       return old;
->>   }
->>   +static int arm_lpae_num_cont(size_t size)
->> +{
->> +    switch (size) {
->> +    case SZ_4K:
->> +    case SZ_2M:
->> +    case SZ_1G:
->> +        return 16;
->> +    case SZ_64K:
->> +    case SZ_32M:
->> +    case SZ_512M:
->> +        return 32;
->> +    case SZ_16K:
->> +        return 128;
->> +    default:
->> +        return 1;
->> +    }
->> +}
->> +
->>   static int __arm_lpae_map(struct arm_lpae_io_pgtable *data, unsigned long iova,
->>                 phys_addr_t paddr, size_t size, size_t pgcount,
->>                 arm_lpae_iopte prot, int lvl, arm_lpae_iopte *ptep,
->> @@ -462,20 +495,41 @@ static int __arm_lpae_map(struct arm_lpae_io_pgtable *data, unsigned long iova,
->>       size_t block_size = ARM_LPAE_BLOCK_SIZE(lvl, data);
->>       size_t tblsz = ARM_LPAE_GRANULE(data);
->>       struct io_pgtable_cfg *cfg = &data->iop.cfg;
->> -    int ret = 0, num_entries, max_entries, map_idx_start;
->> +    int num_cont = arm_lpae_num_cont(block_size);
->> +    size_t cont_size = 0, entries_per_map;
->> +    int num_entries, max_entries, map_idx_start;
->> +    bool cont = false;
->> +
->> +    if (num_cont > 1 && block_size <= SIZE_MAX / num_cont)
->> +        cont_size = num_cont * block_size;
-> 
-> Again, why can't this just be:
-> 
->     if (num_cont > 1 && size / num_cont == block_size) {
->         size = block_size;
->         pgcount *= num_cont;
->         prot |= ARM_LPAE_PTE_CONT;
->     }
-> 
-> Although TBH even just one non-constant division is still more than necessary, as "block_size * num_cont == size" will actually work correctly for 32-bit anyway (since unsigned overflow in C is well-defined and "size" cannot be 0).
-> 
-> (I guess if you really really wanted to then you could put an "#ifdef CONFIG_64BIT" around the "case SZ_1G:" in arm_lpae_num_cont(), but I'd hope it's sufficiently obvious already why it could never realistically matter.)
-> 
+> +static void swrm_wait_for_frame_gen_disabled(struct qcom_swrm_ctrl *ctrl)
+> +{
+> +	int retry = SWRM_LINK_STATUS_RETRY_CNT;
+> +	u32 comp_sts;
+> +
+> +	/*
+> +	 * Downstream only checks the link status from v1.6 on, where HCLK
+> +	 * and MCLK are decoupled.
+> +	 */
+> +	if (ctrl->version <= SWRM_VERSION_1_5_1)
+> +		return;
 
-Ack, simplified as suggested.
+note:
 
->>       /* Find our entry at the current level */
->>       map_idx_start = ARM_LPAE_LVL_IDX(iova, lvl, data);
->>       ptep += map_idx_start;
->>         /* If we can install a leaf entry at this level, then do so */
->> -    if (size == block_size) {
->> +    if (size == block_size ||
->> +        (!(cfg->quirks & IO_PGTABLE_QUIRK_ARM_NO_CONT_HINT) &&
->> +         size == cont_size)) {
->> +        int ret;
->> +
->> +        cont = size == cont_size;
->> +        if (cont && (!IS_ALIGNED(iova, size) || !IS_ALIGNED(paddr, size)))
->> +            return -EINVAL;
-> 
-> We don't validate that the addresses are aligned to "size" in any other case, so why complicate this one? Either we trust callers to interpret pgsize_bitmap correctly, or we don't.
-> 
+if (!(ctrl->version >= VERSION_1_6)
 
-Ack, dropped the CONT alignment validation and rely on callers to honour pgsize_bitmap, consistently with the existing map_pages() contract.
+would be more robust if say v1.5.7 comes around
 
->> +
->> +        entries_per_map = size / block_size;
-> 
-> Why are we recalculating something we know already (cont ? num_cont : 1), in about the most expensive way possible!?
-> 
-
-Ack, removed entries_per_map and use num_cont directly.
-
->>           max_entries = arm_lpae_max_entries(map_idx_start, data);
->> -        num_entries = min_t(int, pgcount, max_entries);
->> -        ret = arm_lpae_init_pte(data, iova, paddr, prot, lvl, num_entries, ptep);
->> +        num_entries = min_t(size_t, pgcount,
->> +                    max_entries / entries_per_map) * entries_per_map;
-> 
-> This is so confusing - what does "per_map" mean, and what does the whole thing even achieve? Is it once again just conditionally multiplying by num_cont in about the most expensive way possible?
-> 
-
-Ack, this was unnecessary since aligned CONT groups cannot cross a table boundary. Removed it and retained the existing num_entries calculation.
-
->> +        if (!num_entries)
->> +            return -EINVAL;
-> 
-> How could that ever happen at all!?
-> 
-
-Ack. removed this aswell.
-
->> +        if (cont)
->> +            prot |= ARM_LPAE_PTE_CONT;
->> +
->> +        ret = arm_lpae_init_pte(data, iova, paddr, prot, lvl,
->> +                    num_entries, ptep);
->>           if (!ret)
->> -            *mapped += num_entries * size;
->> -
->> +            *mapped += num_entries * block_size;
->>           return ret;
->>       }
->>   @@ -660,12 +714,18 @@ static size_t __arm_lpae_unmap(struct arm_lpae_io_pgtable *data,
->>   {
->>       arm_lpae_iopte pte;
->>       struct io_pgtable *iop = &data->iop;
->> +    size_t block_size = ARM_LPAE_BLOCK_SIZE(lvl, data);
->> +    int num_cont = arm_lpae_num_cont(block_size);
->> +    size_t cont_size = 0, entries_per_map;
->>       int i = 0, num_entries, max_entries, unmap_idx_start;
->>         /* Something went horribly wrong and we ran out of page table */
->>       if (WARN_ON(lvl == ARM_LPAE_MAX_LEVELS))
->>           return 0;
->>   +    if (num_cont > 1 && block_size <= SIZE_MAX / num_cont)
->> +        cont_size = num_cont * block_size;
->> +
->>       unmap_idx_start = ARM_LPAE_LVL_IDX(iova, lvl, data);
->>       ptep += unmap_idx_start;
->>       pte = READ_ONCE(*ptep);
->> @@ -675,9 +735,27 @@ static size_t __arm_lpae_unmap(struct arm_lpae_io_pgtable *data,
->>       }
->>         /* If the size matches this level, we're in the right place */
->> -    if (size == ARM_LPAE_BLOCK_SIZE(lvl, data)) {
->> +    if (size == block_size ||
->> +        (!(data->iop.cfg.quirks & IO_PGTABLE_QUIRK_ARM_NO_CONT_HINT) &&
->> +         size == cont_size)) {
->> +        entries_per_map = size / block_size;
->>           max_entries = arm_lpae_max_entries(unmap_idx_start, data);
->> -        num_entries = min_t(int, pgcount, max_entries);
->> +        num_entries = min_t(size_t, pgcount,
->> +                    max_entries / entries_per_map) * entries_per_map;
->> +        if (!num_entries)
->> +            return 0;
-> 
-> All the same comments as before for all this lot, although in this case we could actually do with the "bool cont" for the sake of the validation below.
-> 
-
-
->> +
->> +        /*
->> +         * A CONT group must be invalidated as a unit. Reject a request that
->> +         * starts or ends inside a tagged group before changing any PTEs.
->> +         */
->> +        if ((READ_ONCE(*ptep) & ARM_LPAE_PTE_CONT &&
-> 
-> We already have the first entry read into "pte", we don't need to read it again.
-> 
-
-Ack.
-
->> +             !IS_ALIGNED(iova, cont_size)) ||
->> +            (READ_ONCE(ptep[num_entries - 1]) & ARM_LPAE_PTE_CONT &&
->> +             !IS_ALIGNED(iova + num_entries * block_size, cont_size))) {
-> 
-> How's that ever going to do anything if we've already rounded "num_entries" down to to a multiple of "num_cont" (i.e. the confusingly quasi-redundant "entries_per_map") above?
-> 
-> That said, I think this could be even simpler anyway - for any _valid_ unmap of a cont range the original "size" will be the cont size, so it should simply be the case that if we ever see PTE_CONT set when the original size was _not_ the cont size (i.e. just the base block_size) then it must be an erroneous partial unmap, so that can just be an extra condition in the loop below where we're checking every PTE already.
-> 
-> Again as for the IOVA alignment, we should either factor the cont size into the ARM_LPAE_LEVEL_IDX() calculations to be consistent with the existing behaviour (perhaps another argument for having it as a cont_shift rather than a num_cont), or if we did want to change and start checking for bogus usage which should never exist anyway then we should just test "iova & (pgsize - 1)" right after we validate "pgsize" itself at the very beginning. What we should not have is inconsistently different behaviour depending on the request size.
->
-
-Agreed. I simplified this as suggested, a valid CONT unmap is identified when it is the effective CONT size at the current level; otherwise, seeing PTE_CONT in the existing descriptor loop indicates an invalid
-partial unmap. Also made IOVA alignment a uniform iova & (pgsize - 1) validation at unmap_pages() entry.
-
- 
->> +            WARN_ONCE(true, "Unmap of a partial CONT IOPTE group is not allowed");
->> +            return 0;
->> +        }
->>             /* Find and handle non-leaf entries */
->>           for (i = 0; i < num_entries; i++) {
->> @@ -691,7 +769,8 @@ static size_t __arm_lpae_unmap(struct arm_lpae_io_pgtable *data,
->>                   __arm_lpae_clear_pte(&ptep[i], &iop->cfg, 1);
->>                     /* Also flush any partial walks */
->> -                io_pgtable_tlb_flush_walk(iop, iova + i * size, size,
->> +                io_pgtable_tlb_flush_walk(iop,
->> +                              iova + i * block_size, block_size,
->>                                 ARM_LPAE_GRANULE(data));
->>                   __arm_lpae_free_pgtable(data, lvl + 1, iopte_deref(pte, data));
->>               }
->> @@ -702,9 +781,10 @@ static size_t __arm_lpae_unmap(struct arm_lpae_io_pgtable *data,
->>             if (gather && !iommu_iotlb_gather_queued(gather))
->>               for (int j = 0; j < i; j++)
->> -                io_pgtable_tlb_add_page(iop, gather, iova + j * size, size);
->> +                io_pgtable_tlb_add_page(iop, gather,
->> +                            iova + j * block_size, block_size);
->>   -        return i * size;
->> +        return i * block_size;
->>       } else if (iopte_leaf(pte, lvl, iop->fmt)) {
->>           WARN_ONCE(true, "Unmap of a partial large IOPTE is not allowed");
->>           return 0;
->> @@ -943,8 +1023,23 @@ static void arm_lpae_restrict_pgsizes(struct io_pgtable_cfg *cfg)
->>       }
->>         cfg->pgsize_bitmap &= page_sizes;
->> +    if (!(cfg->quirks & IO_PGTABLE_QUIRK_ARM_NO_CONT_HINT)) {
->> +        unsigned long sizes = cfg->pgsize_bitmap;
->> +
->> +        while (sizes) {
->> +            unsigned long size = BIT(__ffs(sizes));
->> +            int num_cont = arm_lpae_num_cont(size);
->> +
->> +            if (size <= ULONG_MAX / num_cont)
->> +                cfg->pgsize_bitmap |= num_cont * size;
->> +            sizes &= ~size;
->> +        }
->> +    }
-> 
-> Open-coded for_each_set_bit()?
-> 
-
-ACK. Moved to for_each_set_bit().
-
->> +
->>       cfg->ias = min(cfg->ias, max_addr_bits);
->>       cfg->oas = min(cfg->oas, max_addr_bits);
->> +    cfg->pgsize_bitmap &= GENMASK_ULL(cfg->ias, 0);
->> +    cfg->pgsize_bitmap &= GENMASK_ULL(cfg->oas, 0);
-> 
-> This is new behaviour for all users irrespective of the new functionality - we never did it before, why start doing it now?
-> 
-
-ACK. will remove this.
-
->>   }
->>     static struct arm_lpae_io_pgtable *
->> @@ -1001,7 +1096,8 @@ arm_64_lpae_alloc_pgtable_s1(struct io_pgtable_cfg *cfg, void *cookie)
->>                   IO_PGTABLE_QUIRK_ARM_TTBR1 |
->>                   IO_PGTABLE_QUIRK_ARM_OUTER_WBWA |
->>                   IO_PGTABLE_QUIRK_ARM_HD |
->> -                IO_PGTABLE_QUIRK_NO_WARN))
->> +                IO_PGTABLE_QUIRK_NO_WARN |
->> +                IO_PGTABLE_QUIRK_ARM_NO_CONT_HINT))
->>           return NULL;
->>         data = arm_lpae_alloc_pgtable(cfg);
->> @@ -1103,7 +1199,8 @@ arm_64_lpae_alloc_pgtable_s2(struct io_pgtable_cfg *cfg, void *cookie)
->>       typeof(&cfg->arm_lpae_s2_cfg.vtcr) vtcr = &cfg->arm_lpae_s2_cfg.vtcr;
->>         if (cfg->quirks & ~(IO_PGTABLE_QUIRK_ARM_S2FWB |
->> -                IO_PGTABLE_QUIRK_NO_WARN))
->> +                IO_PGTABLE_QUIRK_NO_WARN |
->> +                IO_PGTABLE_QUIRK_ARM_NO_CONT_HINT))
->>           return NULL;
->>         data = arm_lpae_alloc_pgtable(cfg);
->> @@ -1224,6 +1321,8 @@ arm_mali_lpae_alloc_pgtable(struct io_pgtable_cfg *cfg, void *cookie)
->>           return NULL;
->>         cfg->pgsize_bitmap &= (SZ_4K | SZ_2M | SZ_1G);
->> +    /* Mali LPAE has no CONT bit - never advertise CONT page sizes */
->> +    cfg->quirks |= IO_PGTABLE_QUIRK_ARM_NO_CONT_HINT;
->>         data = arm_lpae_alloc_pgtable(cfg);
->>       if (!data)
->> diff --git a/include/linux/io-pgtable.h b/include/linux/io-pgtable.h
->> index e19872e37e067..7b2097aaffb09 100644
->> --- a/include/linux/io-pgtable.h
->> +++ b/include/linux/io-pgtable.h
->> @@ -86,6 +86,8 @@ struct io_pgtable_cfg {
->>        *
->>        * IO_PGTABLE_QUIRK_ARM_HD: Enables dirty tracking in stage 1 pagetable.
->>        * IO_PGTABLE_QUIRK_ARM_S2FWB: Use the FWB format for the MemAttrs bits
->> +     * IO_PGTABLE_QUIRK_ARM_NO_CONT_HINT: Disable use of the contiguous
->> +     *    hint for hardware affected by implementation-specific errata.
->>        *
->>        * IO_PGTABLE_QUIRK_NO_WARN: Do not WARN_ON() on conflicting
->>        *    mappings, but silently return -EEXISTS.  Normally an attempt
->> @@ -103,6 +105,7 @@ struct io_pgtable_cfg {
->>       #define IO_PGTABLE_QUIRK_ARM_HD            BIT(7)
->>       #define IO_PGTABLE_QUIRK_ARM_S2FWB        BIT(8)
->>       #define IO_PGTABLE_QUIRK_NO_WARN        BIT(9)
->> +    #define IO_PGTABLE_QUIRK_ARM_NO_CONT_HINT    BIT(10)
-> 
-> I'm not changing my mind that this chould be a positive opt-in - again, Panfrost and Panthor still don't want it, and while it is architectural for true VMSA users I'd still be a little wary of whether Adreno might get confused by suddenly getting extra sizes in its bitmap (in the case where it doesn't immediately remove them all anyway). Also it's perhaps notable that historically ipmmu-vmsa only supported cont at L3 (64KB), but I don't know if that was for a specific reason or just that it didn't expect to ever be mapping 32MB+ at once (it also didn't support 1GB blocks either).
-> 
-> Thanks,
-> Robin.
-> 
-
-Sure, Have made it to opt-in in v6. 
-
-Thanks,
-Vijay
-
->>       unsigned long            quirks;
->>       unsigned long            pgsize_bitmap;
->>       unsigned int            ias;
->>
->> ---
->> base-commit: 5dd1818b15d98d4a20806cd00b1b40320b06004f
->> change-id: 20260618-iommu_contig_hint-71ae491fbb52
->>
->> Best regards,
->> -- 
->> Vijayanand Jitta <vijayanand.jitta@oss.qualcomm.com>
->>
-> 
-
+Konrad
