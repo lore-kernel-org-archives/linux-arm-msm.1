@@ -1,109 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796120160;
-	b=hkTYGG1KuYbVDUnaGVThH6jQqAZjy45cSbYVvxGgGIFxuC2zjJSm9O4/7L1QlAkCCK9I
-	 E9SFQcyeN31S8xyUKiJ8XLNl1Joj0AVFcw0V8X8O4ay4wNB+RG6olmKOUFgOFIxBDt4Oq
-	 dSiHpo9Yck+/sL6wJZQLEetKSkxNJGwD/32zkXEQv06gsXxehp9zZtHlmwh/+yptklq0w
-	 BltE5l9BzI/Coh8SUqh+Q0N6xqIGUBxG5dDUAPPjdQ7kxAC08TIkAMOSq78DFI5rng6Q+
-	 XRigRz65psUJeuk6W7R40MdEtArW0s+ILJsBIuANxfUF6koPnVByp78D+Q+uS/5SDQQ==
+	t=1796120502;
+	b=Bq+XF/3/H2dHC898fSsGzR3FVorlGi8o7iLnBug8L0bVmUX4bWdb7TywAiOs8VAB7TlK
+	 nUoWU6v9JWkLU+1IpyrvrV13ipf2a/YD6uKGm7t5SHmP8NLsVBcUmXtZhxyaySAm8DNAm
+	 W+CZ4aD86gAxn3TLr0mje6utIp0t19nvZ79fHslJXiRyIde9KvRaWkY0mKqeMilPNfpsN
+	 SdQporRclAAnMh2SxYvMRqbFsC7Yma34MwzyCd3986IWUwwN5CMGQheb0pVqAACkCW7yL
+	 znxDe/uhbJEkuVY4HsmatKstDRgkT4bfSLtMyS4mCHR3C+AYsES91eTkax5IDUGxv8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120160;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=B6p7ZqmmzUZVmAUADGof2zAC2eqPT9ToS9H/N0+xSV0=;
-	b=mtvV4lBn0WgtSH+noYvJV9LL0F4qD/gc+aO78ZkVtyJu7pkFlKT7+KF1QrVfgfeDtY/y
-	 ck9OKsql8ihCEt1bnRjt3jx8eupnxmp9JUQ3RWUngh5pyf42OjbaZB1s1mhHNsAp+mfaZ
-	 NVHZQCSkkNjl9DE3hZC4E0ZkSwWriVfuwS98UxLRka4nIrR5mSuLYKkWZXq3SEtuNujbv
-	 AXe7UPyScrTZJobftJWiL/GwVFBS0sWUUA2Fzafh5PEpt5ejJ2dE5ffiPLjfKBYRWcfdC
-	 PAeohkPmM1sgxfmho9tE+Ex6webY6Pg1gFIx/GxkDEYu7/GJlgHhbrsd13ZJk5USC3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120502;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=vno6Hfboyo72WeeFkMTfNw3brD3JZ/uzmy+ZEBWieHc=;
+	b=BWgpZyG/EfwxviCM3XKinTCo/74HhmpH89sQpxAtXXO+kfINWhfYZWpaBPwJgW3Saf4H
+	 NNeeifx+kva6xfqawOoFJppAU613Mf9oSeIz9DDuemzeD/V5rTjvTwvAgn0tN/9XtQ0+s
+	 +W92JKMe03zD4RlgmtJFqR+1GNI7HEHiuPR+qFx3C+9QajY9X/khi0OYrqu9T8s60d1qr
+	 X+QX/8NIq5QwcvFeGQ5FdPkrJGUl0U+GLPnxfBWPsp/R5yOIE1260qqBZlD4bluQlMGFN
+	 LfNI/M5L7IKauYVPpb80fsEADB58CSdhJ3LMgZcpHmGAofVuFfjIzbUblOy3+OkXH6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=F3RAvRIK;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PNRNSqz9;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2Rv1LIu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21C79606A320
-	for <linux-arm-msm@vger.kernel.org>; Tue,  1 Dec 2026 10:15:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21C79606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93791606A32E;
+	Tue,  1 Dec 2026 10:21:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=F3RAvRIK;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PNRNSqz9
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B183AoK1239094
-	for <linux-arm-msm@vger.kernel.org>; Tue, 1 Dec 2026 10:15:59 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	B6p7ZqmmzUZVmAUADGof2zAC2eqPT9ToS9H/N0+xSV0=; b=F3RAvRIKMNaPAroL
-	0PdbOJXYL6cadE2mlfKPDvKmYwmtgDUph9DMOlwB9/0SNCYD4pVTEicrlb/7L/gq
-	xpBSJTOSHcALMs4hf6Px4pzsng+M3Jbv3RMPcZ5GLHh58gHFMDSh6VaSaDueFKcY
-	+qOeLQ3KHG3bORZnj2DRW+bA5w/NIU8DX8/T18ndLs+tEa1d6ZnFSrLv4yJYAdD4
-	7bG/TuhybpG7a7tkBT6tRMFBF73Dyle/hnuTEWGLOVtoys4j9ASxhA7DfnwZGr2a
-	+jMh7aU9GVWhMrzC5k4/ML1FNlt0Y9feqJ802DLoioGL0iVV6mbjf33tYyXvmV8h
-	wYFPYg==
-Received: from mail-vk1-f197.google.com (mail-vk1-f197.google.com [209.85.221.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9nb61sh8-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Tue, 01 Dec 2026 10:15:59 +0000 (GMT)
-Received: by mail-vk1-f197.google.com with SMTP id 71dfb90a1353d-5ec78f43e7fso569181e0c.0
-        for <linux-arm-msm@vger.kernel.org>; Tue, 01 Dec 2026 02:15:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796120158; x=1796724958; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=B6p7ZqmmzUZVmAUADGof2zAC2eqPT9ToS9H/N0+xSV0=;
-        b=PNRNSqz9pB1VAorz/q84uNfxFLJvIdwNA+lt9sH5YCQ7gz5ARpS8bJOVFEvo6qpTBF
-         no4l/j635WYSMDG5Hq9Y/D2yba5OqYYdZxvornN5rlBFM8DC1rZbolAv4op1yZ6uDl1S
-         uuduoQI18S36xL1pwwO9BCjZZuNxkn7dgBx9gtLfwoquyhAfeuIqvJolpYOOn1smDAjH
-         /zTG1tG5zjO7HzjIg3Nd1S9/8LATWLLIUMnfph0rja+K6+4DqwNU3B9Akvs6prAFf9p8
-         9Yr8+OA6d6fbgmIpO5iI2kBWtm/a/QGC14oJQgwlyULBmXoggKaoZWH9IceakNijz6Kv
-         NQ3A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796120158; x=1796724958;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=B6p7ZqmmzUZVmAUADGof2zAC2eqPT9ToS9H/N0+xSV0=;
-        b=LYRFP6Jba/UeYR8Jm1A2ghKNGzvaYK809SunuGnKgFu5piXEuXNPR/N/rqXCUtL8n5
-         bTZYQBToJBcmdmwwVBwmtqH5Z/31291OCXHBmoV+z7YY5PeecuW02XiLJaCxDbEcZMPt
-         fh9LGlOU/uIhDecPTKApS+bZQtk1ALguSfYKNupn/0MGboPf8VDcjdJUnwzUQVqK/ucP
-         qPLUzlbk02777MvItzhQqIczRbbjy3GXhlQm+1SJd+L7U6v6Y6WD8+Xq3lSh8FTY9hHd
-         kYjhE5y7IFGdJszaqqUNjVxM2VL2+v7b/OPj70F+BHHS/Cgv5nNB3+FWk2huQawW/ylb
-         s5Rg==
-X-Gm-Message-State: APuU4Z8PQM/JoZbefYftazCb5usEPnchCUkxdkgEGzFyBx4nhwoqxALA
-	VilAdd71rtxeGM3KMVB6Hrli9ZtloDer2AmYeYRskZ301xp7tTqZKjCjSWn+jVXGJw4HUX+E1Y5
-	WE28ja1LobYziz0o/haqxSX6Q6AJjNe2z8Tuylq9feQzGgjCP6YrSPokQL4QUnLjYRp6Q
-X-Gm-Gg: AZFdTZffDFDzoemf5e1DGa4psMmqWl7FhZtaQfaQRiyeDoFEdvzbx/NftGTkEMaQrzA
-	zAPJU4gaf27PcC/r3MrD2LnzYamU9m5jx2qVeYZoCrEhWgg5tKE+z1yjfSFT2AjFMIXHbn71nLu
-	BabAZpKD5CIJspKkrsbPP4SUcqM7wmfP2OkeipPHt282w54sYSpvYjYJQeE2tkkWqoeD3JA+sFR
-	3OT6aCQqmiGszZ5xjHa1tuk2nRhE4cIkyjaUITZgwi7b3vuMwEQqy3ZWRqlfsGS+DovlOcVAKQS
-	DHPApwShakJLYkSpNV/4gYoKkICS2QST69gT/WjaQjAhI+x2YXWiw6TqybAmlE2GyRQp/2gxmjo
-	9os/Ck+Ald3soly+wrEce87lU10fh6Z0twXuYAGe95Tnm++e7U5qoyvLy2eCjkt6MMTG0QQ==
-X-Received: by 2002:a05:6122:3a19:b0:5ea:c3bc:c584 with SMTP id 71dfb90a1353d-5ee8ade9b2bmr32496149e0c.1.1796120158224;
-        Tue, 01 Dec 2026 02:15:58 -0800 (PST)
-X-Received: by 2002:a05:6122:3a19:b0:5ea:c3bc:c584 with SMTP id 71dfb90a1353d-5ee8ade9b2bmr32496130e0c.1.1796120157710;
-        Tue, 01 Dec 2026 02:15:57 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bb1b93a8efsm8307759a12.7.2026.12.01.02.15.54
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 02:15:56 -0800 (PST)
-Message-ID: <e6a3b908-3387-4fe2-bfc6-f762ef8a9ca0@oss.qualcomm.com>
-Date: Tue, 1 Dec 2026 11:15:53 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2Rv1LIu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D1B91F0089A;
+	Tue,  1 Dec 2026 10:21:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796120502;
+	bh=vno6Hfboyo72WeeFkMTfNw3brD3JZ/uzmy+ZEBWieHc=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=a2Rv1LIu/JlJB6zPJTHwwZCh+23I0e7aIltbNqfUzlDgvfvy8jOwM+dTVtBq2LkeV
+	 ZU+LFxPvuk4533IkX/cgo4ps6jsUmDHq9JJvIlVWRViJ8M7y2KBqKV8xZ4gVzz/Vys
+	 uX5lQ4Ojm72mmwvnKThINVhvo5ufatSlBIvGrHB1UiRYcf/1+YjPhr6ZhIOzgxVwwt
+	 ioY/Lsd6Sh+SnJKtutEiapUXvbFLWE2Rd6hz1W37VHY96yhthvai9OPCsb/cQHpCSP
+	 TXehqz9n23gct1btq/LsxdUcF+wzGEXCBD5dZ7PhgdA51MBsaPAiaU1Kn2wY1IexcQ
+	 uz6FeA78bObXA==
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -113,106 +49,91 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v15 3/8] thermal/qcom/lmh: Switch to match data for SoC
- CPU-to-node mappings
-To: Sreeshankar K <sreeshankar0910@gmail.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-        Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Taniya Das <taniya.das@oss.qualcomm.com>,
-        Amit Kucheria <amitk@kernel.org>,
-        Thara Gopinath <thara.gopinath@gmail.com>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
-        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Robert Marko <robimarko@gmail.com>,
-        Guru Das Srinagesh <linux@gurudas.dev>,
-        Viresh Kumar <viresh.kumar@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-pm@vger.kernel.org
-References: <20261116-sm7250-v15-0-6acbb232fef8@gmail.com>
- <20261116-sm7250-v15-3-6acbb232fef8@gmail.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261116-sm7250-v15-3-6acbb232fef8@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA0MCBTYWx0ZWRfX84rBcSBUAAJh
- 5Mkd+S0ARK2c/2XuNFI6m3EMQPMa5GwGjtb+/+aPl8SuvU+PYgu3Lkwi7qtgiQLJhjT8kU852uE
- PdfTM3LLkKMGpq0BMkFZXtg4rQ7ZBO0=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA0MCBTYWx0ZWRfXyCqvnmWSud2U
- f+LNazKZ0D74jz5iC7Po/pZPVHKrguUlWX3mdB8Mg2w0h+n+9+Xe2YKDNapwAqVc4XjFVvBvJFk
- gx6nXAWAewwhua1Zmsd8Vb6li2lgofLEpFyuY2rovOE79i7R5cc5c8slPWNHORt/pa5DezVlmfq
- VSSMiZoNmDI0qvLW7lrS60x3VJmmmkgNc4O6COjZD55rctn+sJIXWp89+t8+oNA364DzuvOyonX
- g80cjLQrtrVkkRB5ibH1hgDRjfR9kX0faE4umL9vJeXXG09HkqzHB3caNz7jFIejvofmespWco9
- VAMm7oZxUwMAKs/9YMIuShezbpyYoiGbSVcdrWd0/Pe3vQtdNNQigkdBz3rO+kr4b8k2izVVfei
- xDHA+Zaczjf69h0WiwxplCuAPBGZa1HUNDosY21+FQrGW3msVydzuiiQcu/wdRFEpm6ogocWi2K
- bZsvvTOLhny5b+k8gCg==
-X-Authority-Analysis: v=2.4 cv=fc44WEQF c=1 sm=1 tr=0 ts=6b0e9e5f cx=c_pps
- a=JIY1xp/sjQ9K5JH4t62bdg==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=IHLTdnNS0O4C5h_P0CcA:9 a=QEXdDO2ut3YA:10 a=tNoRWFLymzeba-QzToBc:22
-X-Proofpoint-ORIG-GUID: CJGVnjwImH64O4vTA69EmVs1FpGFnqoK
-X-Proofpoint-GUID: CJGVnjwImH64O4vTA69EmVs1FpGFnqoK
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 lowpriorityscore=0 impostorscore=0 phishscore=0 adultscore=0
- suspectscore=0 clxscore=1015 bulkscore=0 priorityscore=1501 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010040
+Subject: Re: [PATCH v3 3/3] media: qcom: iris: Skip register access in IRQ
+ handler after power-off
+From: bod@kernel.org
+To: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ Hungyu Lin <dennylin0707@gmail.com>, 
+ Stefan Schmidt <stefan.schmidt@linaro.org>, 
+ Hans Verkuil <hverkuil@kernel.org>, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, linux-media@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <20261120-fix-disable-irq-safely-v3-3-82f9561394cb@oss.qualcomm.com>
+References: <20261120-fix-disable-irq-safely-v3-0-82f9561394cb@oss.qualcomm.com>
+ <20261120-fix-disable-irq-safely-v3-3-82f9561394cb@oss.qualcomm.com>
+Date: Tue, 01 Dec 2026 10:21:36 +0000
+Message-Id: <179612049621.1465785.10396053242614247680.b4-reply@b4>
+X-Mailer: b4 0.17-dev-cdd92
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2318; i=bod@kernel.org;
+ h=from:subject:message-id; bh=RQsyPEDSHkPqu2yksehnCwGFEfC30pqBCA6CbvT1BZw=;
+ b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrDp+wm6Br0ewyj+qST4qJLifCblEu5djwIT1WL
+ Gaavw+ZWWqJAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCaw6fsAAKCRAicTuzoY3I
+ OlKHEACAIkYJTJx07mnX68kW7oH4RP1jetIuGZj+RDrK+8djiZ5pDYh7DejvNHDmjHVmqizsPXa
+ ODtSr2hc/3ajcNPYdbGhuZM16xiNCfNXrDHrBZ6b9PohzG6EvMzDRPmRUZqSDVibM2Ri3OxTRlk
+ XIf+T8UrphcyUkmdPuUz/vYofzhntB9rvee2y8n5FIwn2qZCX3f576c/Biv2LgKpqj95z01OezI
+ vuHHyMsEbU/qfujO4W3+CSpDxb9fxEO9xGNivHjlN9yKUe6BMFh9n2AXzpmI/54xhdgMHB+u4vC
+ 4WMe/uVsZrNB9AuxFO8AsMJxJCMZX1C5TSUnNSbmc0exJ0UUO97ds/MOx18S3RMhU7+pvqUSb96
+ AcbCPDUHs11YyC9OPXgClw+1kikmhY2URK2ilf4ajnIrAqk6sst01opXTuukbGq8Vx+lkU14CYK
+ XaCQCDui0fKdMJxUWAvJ+jioG6Hnt0B6lSXKtTYu8G9m3l8VCXgAwnYgzLORr3xo2ayj7YBBnvf
+ nVXXtP7VWufF3Rj4rZ9TrEc3FOzCJY/3KdFfoUFbLKZ+WuoHv4iJ3smeytFJgfwCnZ7gYj5nKzf
+ rvN6yMPxuymkD3bOnH7MnuTXVcG1DY7DHs7n7K6KjYGdBSN8csdHMOOx/Os8VoDHSEFppqnTjFh
+ /GddBU28SiUF0sw==
+X-Developer-Key: i=bod@kernel.org; a=openpgp;
+ fpr=E693FB2AABA36DE117AB6FB422713BB3A18DC83A
 
-On 11/16/26 6:33 AM, Sreeshankar K wrote:
-> lmh_probe() hardcodes the mapping of logical CPU IDs to LMh
-> hardware cluster node IDs: CPU 0 maps to LMH_CLUSTER0_NODE_ID, and CPU 4
-> maps to LMH_CLUSTER1_NODE_ID.
+On 2026-11-20 13:12 +0530, Vishnu Reddy wrote:
+> The threaded IRQ handler reads and clears the interrupt registers
+> under core->lock. Power-off disables the IRQ without waiting for a
+> queued handler. If the handler is woken and queued around the same
+> time power-off is entered, it runs after the VPU is powered down and
+> accesses the registers of powered-off hardware.
 > 
-> This assumption only holds true for 4+4 big.LITTLE architectures like
-> SDM845 and SM8150. On platforms with asymmetric cluster layouts, such as
-> the 6+2 topology on SM7250 where the big cluster starts at logical CPU 6,
-> lmh_probe() fails with -EINVAL. Consequently, the second LMh node does
-> not register its interrupt domain, which in turn causes dependent drivers
-> like qcom-cpufreq-hw to fail or indefinitely defer probing via fw_devlink.
+> disable_irq() cannot be used to wait for the handler. The caller of
+> power-off holds core->lock and blocks in disable_irq() waiting for the
+> handler, while the handler blocks waiting for core->lock.
 > 
-> Address this by introducing a SoC descriptor structure (struct qcom_lmh_soc_data)
-> and an explicit mapping table (struct qcom_lmh_node_map) associated with of_device_id
-> match data. This encapsulates both the algorithm enable flags and the CPU-to-node
-> mappings per compatible string.
+> Track the power state in core->powered, which power-on and power-off
+> change under core->lock. The handler checks it after taking the lock
+> and returns without touching the hardware when the VPU is off.
+> 
+> Fixes: bb8a95aa038e ("media: iris: implement power management")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+> ---
+>  drivers/media/platform/qcom/iris/iris_core.h       | 2 ++
+>  drivers/media/platform/qcom/iris/iris_hfi_common.c | 6 ++++++
+>  drivers/media/platform/qcom/iris/iris_vpu_common.c | 2 ++
+>  3 files changed, 10 insertions(+)
+> 
+> diff --git a/drivers/media/platform/qcom/iris/iris_core.h b/drivers/media/platform/qcom/iris/iris_core.h
+> index 468ccb551ec3..ca1a55bec334 100644
+> --- a/drivers/media/platform/qcom/iris/iris_core.h
+> +++ b/drivers/media/platform/qcom/iris/iris_core.h
+> @@ -70,6 +70,7 @@ struct qcom_ubwc_cfg_data;
+>   * @message_queue: shared interface queue to receive responses from firmware
+>   * @debug_queue: shared interface queue to receive debug info from firmware
+>   * @lock: a lock for this strucure
+> + * @powered: VPU is powered on, protected by @lock
+>   * @wdt_irq_disabled: IRQ was disabled by the handler on a watchdog interrupt
+>   * @response_packet: a pointer to response packet from fw to driver
+>   * @header_id: id of packet header
+> @@ -117,6 +118,7 @@ struct iris_core {
+>  	struct iris_iface_q_info		message_queue;
+>  	struct iris_iface_q_info		debug_queue;
+>  	struct mutex				lock; /* lock for core related operations */
+> +	bool					powered;
 
-Please re-wrap the commit messages at 72 chars.
+Instead of adding flags the thing to do is rework the watchdog
+disable/enable/mask logic so the flags aren't necessary.
+---
+bod
 
-The struct names you mentioned in there don't match the diff.
-
-[...]
-
-> +struct lmh_soc_data {
-> +	uintptr_t flags;
-
-This should be an unsigned int, since we need to carry a bitmask
-and no longer need to make sure that it's compatible with the
-match table's .data (which is a voidptr)
-
-
-> +	const struct lmh_soc_map *map;
-> +	size_t num_nodes;
-> +};
-> +
-> +static const struct lmh_soc_map sdm845_map[] = {
-> +	{ .cpu_id = 0, .node_id = LMH_CLUSTER0_NODE_ID },
-> +	{ .cpu_id = 4, .node_id = LMH_CLUSTER1_NODE_ID },
-> +};
-
-Let's do "cluster_cpu04_map" or something like this
-
-Konrad
