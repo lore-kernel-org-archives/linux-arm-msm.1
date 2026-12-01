@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796152219;
-	b=VmRrzrn1AymY9tHWA24y3rqUwraSQDtgNmNKkx9uVH5foJcvY+SM0392ZEDmU5hpEXbj
-	 ykTNJkwYhQjnkHWCm+DvFR1Olmjnrhig2HUtwSo5uPVNG5Itwu2nKwec2s3hjMUU42jo4
-	 YiOvq9Ecz+JmH2Ks1zjsWEhUIWkkf3ZMJYGx9BG23GqAyTMnvgNkO8aWq5kny5DkVyMrR
-	 SoWVyr6MqlJNddSuUxHp5+kfT8hzHmuuK+k4+VDLfgQ3j9R5YGrmKpNoY/zlu4kG+xW3l
-	 KG9AKoY/lHSXrzGZVcmyoNMLapIP7hr//ley8f4I2TQKfgt1qLZzsejGyGAnHMbC/eg==
+	t=1796152227;
+	b=4ILtVVa+4ODPJYNRituWQqAH0tb/Fz4ycKphiCkzxqFItfBvPSf5qgPpTxLAAGEFSvqS
+	 2ASMklnNJYtvN6N3b+Z45GR2KTFkJlM/c9WL0n2MvkMH7gRcRrO/vYDfFKQnhrrmw1nIa
+	 mXD79TlknUPIBhbPUCOdE04VwsCQ29uaJQJcoNeHAQbTHHzYUnnUJ6u/ggaKSpt4Mf1tW
+	 6igyxicxbZNdQihZ0h7XaoCWtFN45s2s+JMjoy8WNtaKDwdYrRzToKK3s3Tsg9vf+JK1d
+	 cU80wNmrqZSfQvKlPB7z6Wp3nbKnIJW+91kRifxL3uxmOnvxeiMOXF3ZhsIUEbLfzYg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796152219;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796152227;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Q758HQoVYr390N/Ok2lG/rlaMUzwVnNAYhluyLr2Ubg=;
-	b=WIuFvLJlS2vZKz6ht6VJABV3eaCDtshfu+f03zye5zzj16PTACr7gAe073plgQrrwuej
-	 ISuqN0CJGH5dRaJJCAK5UR8rwGBEnOwym+je4VgE6+s4iBqtJwDk9PhlPSc/qy37H/wGS
-	 oH0mbT6oASoQO7OXmRQkAulpTAvircPBbIHy93Hz6nQtuNwVmI3sFOSmExRaImQU0iBoR
-	 KPBg4iLdyuJkeOMea2UOfHILEFrS1oZNCB84fVUM0iPaxc2PXcTVyeoaWeOZLcjs3se0g
-	 OEQRfc3CQt8euPw0nkASVwyyMe1RmkMzjL0crlpz6YNlzyZLMYrhuoslU9oJwWXHl9g==
+	bh=LTpl+Bh82U4BOZW57wLNVHlzkJtg7PtMfeYqDRuvYUc=;
+	b=2rZvYoL9KppVrqYQTEFQevBT7LU0dQPG8tRdDQZaLcQgmB+SRH03wSmrJkg046ouUJqZ
+	 8GOfMx0zq9utVL6yMeWsTlrp51fG/LiHkLmkYAjAKxjRjm9IueWnv5oT9FxEkZYZ6LosR
+	 tf+lHrcSSixq9dwFWLdlMRoYtXeRuL/Y6YjQWndtgYtwLHV9We8wiJemJ7EzOKtF9orCL
+	 M4s/zMe+41+lM7GkwNFFqIsOvsxhHihP91frCIsVicERsPBISoFgITWif7OYIhTr6lw+B
+	 bx7XhW8ogOnODcY/gf7cP8qV1NmRNLZXv9WGV31lVpos6WcOlpQbRUHutek3sSZ3Vqw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cl/eQQy/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ue4YIMGf;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E244606A31A;
-	Tue,  1 Dec 2026 19:10:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21584606A31A;
+	Tue,  1 Dec 2026 19:10:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cl/eQQy/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ue4YIMGf
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796152219;
-	b=nJbOWrYalmoZIB3ExMiO4gHe+XDwMRD9kbfi9ELbEOD3XnK21HEuu7iqVDfLIYwsZpua
-	 7zkRcSmPvhPcMddkCL4UA6a55fifNCWPqbFOIbjrQENf9IlvC8O8AilmAF88Jv3NqqbOF
-	 bewsjbSZStF2Sv3eFHee6eTZBrpnt5V9NGq6snP3D2du+eMMK7B2QPRNbC719QMqFevOp
-	 3KFObQdbtodIRWxvwYdX26hEd15TREOPmlX9oNomCg9ZJu+5gRCNZu3AEf24nofQy+Uui
-	 Ma9W+JOTPiLnemAKxES+Y5DicbPcDOE+8jmQv5IbmK28WpJyBODNvQpLb3/1dK3x0bw==
+	t=1796152226;
+	b=hxjf+PJe8FeQaJsdQC425kcGLvOqf52dT3fTVRblv81B8XkUr0utf8p+tJqRLX4MPAPh
+	 LtGLvgOrT5OjMa/KgGCGGzBxckBHK8vQwJVDNLE82lrW4uBlFZpZerQqeVplNXmVh5CdP
+	 tZTJKhkIFq/Ph33VWO4eO9a3sZ24tFOw2nqb6J3VYDP7wUITjx0xT5urkwS1QBjqJBqJq
+	 QzBAFYsPcsCX+00m0NQo8u0VWzuRLRim063cKlm/Ar7tXvuZC0d9Qh1hFZiDdZEEy5Vmd
+	 wPa5bzCm4lhKxvx/IV9I5QF/cIkh/qyLYAYOeptbUQeTlKlSblL/XVVoo0U4XClln2A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796152219;
+	c=relaxed/relaxed; t=1796152226;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Q758HQoVYr390N/Ok2lG/rlaMUzwVnNAYhluyLr2Ubg=;
-	b=Yx5YOAjEq5uMPvyw77xbfvokp9FC+hJ85EfaVXEjehEN3LA/7TgEJduPs358Jwhjse0H
-	 L2d9Wr7jIsQKB2ZZyRrXiNM43DmEUu+7fH1+ZOHQC5oKIwilz6GJmDrtzuoCQlWJIG19F
-	 XPCl2Kony/5Jdk5ne9pJWQfG8JVggvrB8n0uFRXAInRSWSsfT1B05Dlgulmd4HJWgRghG
-	 KglSkJUiZPaP3ktOINp2Mi5k6XIYmjJtKh/tETnoXrLqi1B5C/zDp09WbbTlAvECt9Xcv
-	 TiIxGt4pUA9RTh4lE4AnlUMrrSQWALN4YQ1vv3RhK8Y1Us5v9lfqdxdG4e4/eaRqQjA==
+	bh=LTpl+Bh82U4BOZW57wLNVHlzkJtg7PtMfeYqDRuvYUc=;
+	b=b+Xs/F9szIcPTON4/GTNL5Wby4kNutYsfkVB0xlUnWNxWVEoFwqabYbtez+FP8RKu9Vw
+	 ryHDXAJF5P1eTKyaXwZnK/tUG4EEEFksLpqmu0TzYrEaEUzAVziSB2oDxG7bibMhCP1cy
+	 HlFPd7WGo/6cc6kf9M+zhVyC8RV5qPp+V4Mo+FUjCJmnAdrXsXmcQmizpBpCICDSpBPzO
+	 Pri2IIC6k6jb+nHBSF57rNNMfdZ6PhhK1tpy6FjwFRxTG9rcJAC6oTtkc/6vA4mmW39IP
+	 8e/1hKfJRZxc2qGEK5hoMhcOQVSr0VnoQ9NZQfytWw1ufCeSgEUFM4A9gOYgmC8NvAw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 53EE71F0089C;
+	by smtp.kernel.org (Postfix) with ESMTPS id 51CD81F00893;
 	Tue,  1 Dec 2026 19:10:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796152219;
-	bh=Q758HQoVYr390N/Ok2lG/rlaMUzwVnNAYhluyLr2Ubg=;
+	s=k20260515; t=1796152226;
+	bh=LTpl+Bh82U4BOZW57wLNVHlzkJtg7PtMfeYqDRuvYUc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=cl/eQQy/lD/Ob5SQuJ0qlZODFZvp0ll0+AnYhEwjbHhGlEjOduFnaqan2Vnfi67wt
-	 GiaJX3iY/ANfROLwgaIPkbc4i4wRTGguMAEEL65+ZPAltmQY2pJDXVI9DBU3DKhxU3
-	 gziO+T43Mm4qlmd9I7JDP2A9LQwM9KenIKfYArqSyZMdtjvY6th7IYtjIQNOSCLe92
-	 9Bun9VV7bgwmLYh9/KySH58z92ZHYWXbWh2A1+/aR+XdCbhpWXbF07QbXVdGH3No+m
-	 Nq+6VrHtCCklAUypx0FjuaLoB/2qODoTL55xOUXau/BDPKC8bvsbwtM86Jprgu5jdl
-	 dS0wxPPtSpqtg==
+	b=Ue4YIMGffFDuhptmVMxAAIi3rOzDLMXPLFPaz80vJzA/snSMjbb1x3RaF3xP0jfae
+	 HzJ57Cx9nfJ9sB4CVd0EGvJv8UGXknUEaWloS2NwbA8evkqA8TFJ8xGlOfl/ckqeql
+	 Ece52LAVJ/BwI/7rnktR6rGDPSkmxJn0BPJdvpuWjNiX2313SZ2vNTZ9mV2/kUxBBB
+	 RQNCqdBmz87te+KAztGcg9lxxKNU4saMB6q/p3qHANvBPRgk1w8uvDSIwD2m+gWpVD
+	 4uJWkVkAeQy0nltU+7LjOC8O2pVS2RZO9UKczMhqkagvpZxUWmaBxu3/N5EVepeOnt
+	 xaELUwvsR0kNw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A7F594EF70;
+	by lkml.kernel.org (Postfix) with ESMTP id 8440E4EF6C;
 	Tue,  1 Dec 2026 19:10:12 +0000 (UTC)
 From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Tue, 01 Dec 2026 23:07:05 +0400
-Subject: [PATCH 6/6] ASoC: codecs: wsa881x: Disable runtime PM on unbind
+Date: Tue, 01 Dec 2026 23:07:04 +0400
+Subject: [PATCH 5/6] ASoC: codecs: rtq9128: Drop runtime PM reference on
+ probe errors
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-s2p-asoc-rpm-v1-6-477189293ad4@mbzuai.ac.ae>
+Message-Id: <20261201-s2p-asoc-rpm-v1-5-477189293ad4@mbzuai.ac.ae>
 References: <20261201-s2p-asoc-rpm-v1-0-477189293ad4@mbzuai.ac.ae>
 In-Reply-To: <20261201-s2p-asoc-rpm-v1-0-477189293ad4@mbzuai.ac.ae>
 To: David Rhodes <david.rhodes@cirrus.com>, 
@@ -98,11 +99,11 @@ Cc: linux-sound@vger.kernel.org, patches@opensource.cirrus.com,
  linux-arm-msm@vger.kernel.org, 
  Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152210; l=1497;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152210; l=1713;
  i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=k+wtTbJGVvORlDhDKtAK7ZhlhFVAgyOuTIbHfrRmwrE=;
- b=sg/1PMhbBQ3gYB1AMldTI/RKYOirSeglQ+4O0TjNiXdvdvOx3+K7SJSjnUj/tO54nX1+JuvGj
- IB/bsIHxnBBDb58yUVkQnhdwtNskV23g5JKX6lRY8bnf0Gdct8sHq51
+ bh=U8PztCVEeiiGCg6BWVTLpQz9qXG7l5S9dT2jhHybOcU=;
+ b=DCdr/7N55xf50vYrfqazesUrgz9Dq6YqQasT1q/XdkVukkxRCgjLc8AW67+B8qYTQFOA/gP4/
+ Z1zlN6+Nq0PCEqxJZt3SVA7RBV4YY6gxNiWzt4/Zpp5qKM3Rqc+JrIx
 X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
  pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
 X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
@@ -113,46 +114,53 @@ Content-Transfer-Encoding: 7bit
 
 From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-wsa881x_probe() enables runtime PM, but the driver has no remove
-callback and nothing disables it on unbind or when
-devm_snd_soc_register_component() fails. Runtime PM stays enabled on
-the SoundWire device and the next probe prints "Unbalanced
-pm_runtime_enable!".
+rtq9128_component_probe() takes a runtime PM reference with
+pm_runtime_resume_and_get() and then writes the init table and, for
+RTQ9154, the AUTO ULQM register. If one of these
+snd_soc_component_write() calls fails, the function returns without
+calling pm_runtime_put(). The usage count stays raised and the device
+cannot runtime suspend.
 
-Use devm_pm_runtime_enable(), as wsa883x and wsa884x do. Runtime PM is
-then disabled after the component is unregistered and before the
-regmap and the powerdown GPIO used by wsa881x_runtime_suspend() are
-released.
+Leave through a common exit that drops the reference on these error
+paths as well.
 
-Fixes: 8dd552458361 ("ASoC: codecs: wsa881x: add runtime pm support")
+Fixes: 736064c64cf3 ("ASoC: codecs: Add Richtek rtq9128 audio amplifier support")
+Fixes: 6be9ea62afed ("ASoC: codecs: rtq9128: Add compatible changes for rtq9154")
 Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
- sound/soc/codecs/wsa881x.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ sound/soc/codecs/rtq9128.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/sound/soc/codecs/wsa881x.c b/sound/soc/codecs/wsa881x.c
-index f6cba55288e0..d2599b142199 100644
---- a/sound/soc/codecs/wsa881x.c
-+++ b/sound/soc/codecs/wsa881x.c
-@@ -1110,6 +1110,7 @@ static int wsa881x_probe(struct sdw_slave *pdev,
- {
- 	struct wsa881x_priv *wsa881x;
- 	struct device *dev = &pdev->dev;
-+	int ret;
+diff --git a/sound/soc/codecs/rtq9128.c b/sound/soc/codecs/rtq9128.c
+index a6d4a81ff181..8635ccba39a5 100644
+--- a/sound/soc/codecs/rtq9128.c
++++ b/sound/soc/codecs/rtq9128.c
+@@ -484,7 +484,7 @@ static int rtq9128_component_probe(struct snd_soc_component *comp)
+ 	for (i = 0, curr = table; i < table_size; i++, curr++) {
+ 		ret = snd_soc_component_write(comp, curr->reg, curr->val);
+ 		if (ret < 0)
+-			return ret;
++			goto out_put;
+ 	}
  
- 	wsa881x = devm_kzalloc_obj(dev, *wsa881x);
- 	if (!wsa881x)
-@@ -1149,7 +1150,9 @@ static int wsa881x_probe(struct sdw_slave *pdev,
- 	pm_runtime_use_autosuspend(dev);
- 	pm_runtime_mark_last_busy(dev);
- 	pm_runtime_set_active(dev);
--	pm_runtime_enable(dev);
-+	ret = devm_pm_runtime_enable(dev);
-+	if (ret)
-+		return ret;
  
- 	return devm_snd_soc_register_component(dev,
- 					       &wsa881x_component_drv,
+@@ -492,13 +492,14 @@ static int rtq9128_component_probe(struct snd_soc_component *comp)
+ 		/* Enable RTQ9154 Specific AUTO ULQM feature */
+ 		ret = snd_soc_component_write(comp, RTQ9154_REG_AUTOULQM, RTQ9154_AUTOULQM_VAL);
+ 		if (ret < 0)
+-			return ret;
++			goto out_put;
+ 	}
+ 
++out_put:
+ 	pm_runtime_mark_last_busy(comp->dev);
+ 	pm_runtime_put(comp->dev);
+ 
+-	return 0;
++	return ret;
+ }
+ 
+ static const struct snd_soc_component_driver rtq9128_comp_driver = {
 
 -- 
 Git-157)
