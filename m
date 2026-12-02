@@ -1,80 +1,109 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796209791;
-	b=iRMsAatbzsyVWVuX157YBSyjCKzryA/klrnMGVxRpXp7hfgWplMu2eVdlP0cmKfE08+e
-	 I/KRQ0IKBXSZU/+nPKaotUAAcLG1PzcJuaEyRtzZlFwsajXhoZECjx+CwwRqyOY5/Hnr9
-	 V7wOoz9+iP60zobTYGgI3Zq8BnQ4yf3JUEu1Ucdj2epvAb+3qditZ3vpy86q/F8RbZ5Wj
-	 MSR3Pwiz0ciJ77SdrfLPFJIL1DMgjSrrnARKm2f9HtlPXxS2xNSmael6AkCqf/BIRAyX9
-	 ex2lrxAlIHdqrIvgu2/1myZWMLJKRwABnzM0VKH76oQdZnxBp2wziLN5oNlcBM2vBSQ==
+	t=1796209831;
+	b=4/5ybFihl9sCJe7wE3vcXwBbI1E5UqM42nvpq5TS5nZ6yxAaHpidrlZnoWrwp6emN32T
+	 P2CNY2U/SjUUPOXm4C/NmP8vQNDGeHvKzn4WK4rC6VY0N6ezXzo43+9z2yKPh+8nx63DA
+	 LvwPSY4gMpfbbBdhiXSEXzGdAKHadzSh8WCW2VKWbAVJPEmuUXpxn4jVGD4DJDCwYzovJ
+	 349XHB24OopX/Wm1Kd5+y5k4f4NXubcyaWOhR4zUsgQ8guTuGkkBb+BDEYAruwm1GBLe0
+	 qbbPWVSGNVCc/JZdHIibqCo1jw/npdTSUCREtoLDaLaDcdYL8sX+AQapKq18aBRiJYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796209791;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
-	 X-QCInternal:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=Jh0LuaLlpMi9kakmrwVcy05K5ksRhDdeEJgimkFy71A=;
-	b=p4iT0wi5OJ/JaKsbBHQGznVezdCqc7/zzGyMmsl8kH+FVGusKfJdBmYW2ayuFjWALXtw
-	 btHV5K3i0+UsRJkaYucknzYjRrh5q8brjUKFuyXb8A4MuVlrJO1oAs7b+VUqC4xvW+uEf
-	 DeOafVpmkbMe/7oSeIULHPLU8sTEtMZwRw/gIQfr0uLcdWZsFPuGy3718Eahj+QY7F/vl
-	 WUh0yWHfcxK580VEQaapu/w48QP+TyyZJIJysQWeUCRu4fuusdQvMuirgeN0QuMDRxo4B
-	 EYkI3XrhBs708OWWANYY+Ycnb74TfBWV+njiO4zrjqBLFvrUZwtEA/7avKAcMAzxGeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209831;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=KZxc7m/By/6X3fbvYjsmvy7oxWC54R6qtfppKcdZPTg=;
+	b=UkVUm7f2wDTuQcv/EAftby7qMl8DkQJUonauR4G6MpX9OJ8XFKGuVApQsZxznSE6Jq+8
+	 MXIAecVPDa48vGy1zZRtEIYMXsHXd0zV/x3PKfODgplPgHFznzhoQJO4nvAB5wCsvfzxg
+	 brc61RnXX5EAK4E+by8CQY1MLlyCWATi1+j8jjju73sm7/WHLepJYX4dSNp5B2YH8IeKA
+	 /jgu0eL36F1Wv/GmrXdD5RM0tXMjz60y1dIGyErdFyQD1mBMIAmraKvbRkil7RCsJaHtb
+	 2WCIa9zFxxPt5mRSqNZjcPyH71E1BCyv8g9kuFhx82o8aic4BLf3UatlJzxyQwtoMyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WetlRyry;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="I7OS/xqF";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eP+S10Fq;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A5CD606A322;
-	Wed,  2 Dec 2026 11:09:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A5CD606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22482606A325
+	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 11:10:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22482606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WetlRyry
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2B2dQD848594;
-	Wed, 2 Dec 2026 11:09:38 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=I7OS/xqF;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eP+S10Fq
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2B5II44159919
+	for <linux-arm-msm@vger.kernel.org>; Wed, 2 Dec 2026 11:10:30 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=Jh0LuaLlpMi9kakmrwVcy05K5ksRhDdeEJg
-	imkFy71A=; b=WetlRyryPw0z4IsEYSh7En4yDPXHwrkZMkQYozWRWBksu06Rr0T
-	xALxTY2UOtm1iJYrgdb/I0hSr9Zfi5nlFREXdIkWC8Nj6oD8z4nHC7vSD63rApGI
-	oGVyzId5KlpBYspLpYDn8LYsZE/NDpBgOURjKwSA6r7baJJYGXqFBi1pRdhLtCYX
-	ozuv/O75rKIxbYrM9QaexK6dhay1cxRWhb0oaeFfXVs9rg3VvyURsUTn57YnyC4P
-	vrGDQLEAb5gDBLTy3aCe7D8j/Rae8sTnB61urFvWpRsJhiKjJpskNYZAF+R2kbMK
-	qbIdoYl/s4aXFYuw0P5ntanqAy8Px4wgXzQ==
-Received: from aptaippmta02.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com [103.229.16.4])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jaj430140-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 11:09:37 +0000 (GMT)
-Received: from pps.filterd (aptaippmta02.qualcomm.com [127.0.0.1])
-	by APTAIPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2B9Z541736993;
-	Wed, 2 Dec 2026 11:09:35 GMT
-Received: from shuaz-gv.ap.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
-	by APTAIPPMTA02.qualcomm.com (PPS) with ESMTPS id 6B2B9Y4X1736984
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 11:09:35 +0000 (GMT)
-Received: by shuaz-gv.ap.qualcomm.com (Postfix, from userid 4467449)
-	id F123668D; Wed,  2 Dec 2026 19:09:33 +0800 (CST)
-From: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
-To: Bartosz Golaszewski <brgl@kernel.org>,
-        Marcel Holtmann <marcel@holtmann.org>,
-        Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org,
-        linux-kernel@vger.kernel.org, chejiang@qti.qualcomm.com,
-        quic_chezhou@quicinc.com, wei.deng@oss.qualcomm.com,
-        jinwang.li@oss.qualcomm.com, mengshi.wu@oss.qualcomm.com,
-        Shuai Zhang <shuai.zhang@oss.qualcomm.com>,
-        Cheng Jiang <cheng.jiang@oss.qualcomm.com>
-Subject: [PATCH v1] Bluetooth: hci_qca: Wait for baudrate change event on WCN6750/6855/7850/QCC2072
-Date: Wed,  2 Dec 2026 19:09:33 +0800
-Message-Id: <20261202110933.2986272-1-shuai.zhang@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	KZxc7m/By/6X3fbvYjsmvy7oxWC54R6qtfppKcdZPTg=; b=I7OS/xqF2us56far
+	fYROflEgvEV6K0SVnXR9R3IToft+BqwIp/G6fbANDpq5Ha4XBv4iOiAfjKy+nwg9
+	dOar0dHYeS4kSW18OHmDrVb5M86U4kttASREMEslIWucTth7LGIyAjOdgsVPbUi9
+	3cC1WGwYan7JVCXzrlrT4D1KuaUH4lVWlPY2M75hKYhCbMzA3RGTeBa0BumlYVCF
+	wF23SSlW9vraMbNglqQjuikJgYHRiCNAZiMgjjIx700lDHjWRp7QRbXoy1WlM3r5
+	QgY4zUby2FeNweRhTNeP6OAYXAt/0J8p3cnZnfXsJW6tFEmHi4dMt6sSmv+3r4lP
+	ivU/Jw==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jaj5a00qm-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 11:10:30 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94a39a014daso32842385a.1
+        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 03:10:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796209829; x=1796814629; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KZxc7m/By/6X3fbvYjsmvy7oxWC54R6qtfppKcdZPTg=;
+        b=eP+S10Fq7OiMU93P81aALPD28RocJIBnQBilJOoQRbFSJ4exsWzMdwVtBVOitdPd1W
+         Ty6OjHVm5dg5lmCqSF+Wo3iADzfZ41e2eT50PrexSyJ+/DHUSh9Z30kyf0hpupNIMqt7
+         g2MtjrXfeybYU0bTz3JjYgumVaBoKBexia/A9GXydWAfCh9BhXf8MNDcEvHiPqsZW2u0
+         EB8MfMWj/7Xd7J7mpkYOTBoaX+k+pmVmaNem4W9yDsC6/Ld+ROe8HN6d6nUOX6x5K7BW
+         fHM2VbCq5AtV69Xivs+2SDr3US6iuvOEFeISrQfkuq05xkU72U/aQ3OrVYnuiWZ2pM55
+         cgtw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796209829; x=1796814629;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KZxc7m/By/6X3fbvYjsmvy7oxWC54R6qtfppKcdZPTg=;
+        b=hbNrBadBspqs/7SnA9zQnvIXCCO6JVc15pycl8ZgWLXy38UtUVBjEl0xL0tm3j55VK
+         fmNOoptvjuByclc7N5/aOEgkQEaPUH0UlbarGRBBRvEZVgg8Cn2dSd3mFpuRXtv4Db12
+         U+ZA49YEQKMCZ/FpWrgEMy4V1fcFRik/oZvA2sILMuvuLjnIJRMBLza923oVUBqnW2iT
+         AqZecUr/gI7+vubv6Pzo+tdO+b3U9BHyaQ9wZM3JwkIenRDHXYm5Myb2Hdwe+TUeVper
+         jc4KvvVhwfJ3d2CytqOftEU/Jm6C9ftKQaER9NLN4vwXL4dbKPYE/bSjeRVxBYfTbxEj
+         ZCdw==
+X-Gm-Message-State: APuU4Z8b3TJncBJco5GeRoVpc7Y8S/wg810MhVwKKGtqGuCGpnJmlfP9
+	63bP7rPnxDM9KgmJmIG6kVoNnUSz/WgEooXLx8ljcQt7J+Vst9nyyBMD9sUjZ+y+LGjEe3edTaQ
+	LzaoiSgWEDNsav/3cRW927YNUrBz5yumG+1rFug6GRyL7SXlbjrcS2JkQdBYs9W0U6BMP
+X-Gm-Gg: AZFdTZeVWUIHOfWNBtrnPqDH9crNhJ+wg+zn5fAaOaIhrBCcshaAx3Rc+u93at7J2oC
+	4lJIC7xYvG9vYQhwEZYKOoqt1l+S33pgXa7RZnivoMr4gXMwt5+2Itwweo6vVSf3cnrbiJAPLdx
+	jbyQC6NpM5dk9M8LQYLZjD5dP15HqTmQZQeCDvHcUdDcvUWkgBFDfwmvHiZ8eKRIyM0//VzVlHs
+	9PRajbzKGHOQ3go2trP3Qizx9m2L7t0XnCWRKh3dI6qiR2zQbInwc9vH8TpnnMKJWZoo5LTamql
+	U0WtWWr+4tvwrEx58KijgHZ3tSeIWfO0oubc4VDpMZbQjBp0DgAh+280ZJX5LPWTXQF2pm5A9um
+	N2TDvJxxO6Zb/dc9NpYsz9w3oIuzujq1mpH2o0bQlnC+EveobD/1E2q65vrHEC/HVsmlIAw==
+X-Received: by 2002:a05:620a:5636:b0:949:436e:45f1 with SMTP id af79cd13be357-949ba6c7b41mr7518684785a.0.1796209829231;
+        Wed, 02 Dec 2026 03:10:29 -0800 (PST)
+X-Received: by 2002:a05:620a:5636:b0:949:436e:45f1 with SMTP id af79cd13be357-949ba6c7b41mr7518679385a.0.1796209828649;
+        Wed, 02 Dec 2026 03:10:28 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae688f8sm1367317966b.25.2026.12.02.03.10.26
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 03:10:27 -0800 (PST)
+Message-ID: <6ea8c987-c1d1-4f6f-bce0-835384692498@oss.qualcomm.com>
+Date: Wed, 2 Dec 2026 12:10:25 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -84,95 +113,144 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0NCBTYWx0ZWRfX2ixRjGAzlhis
- t7fo1ARDoz9CmTkbZv3f6SHm44m20vQPwAlZcBmZ6SfAebU8IJU6h6Id89P0h97qgHfJ6H5whOR
- 74JlGFG+K75teBTYbf53PoGZ3e2czEpE7sX8OPkmRjMa23rhgA5TTkJdvUISlb4d1Dfo5gU+XHd
- TfndsHn5GLNZzbx/czaXZY1XVGP5Nn3MeYK89xtOukPCzanXRTv7jJcNDxQpYbc1PXBWHkskuTp
- A4RujnjMKn/LYn2Ue3DctnJZyONHQJN8zQotqhgQWKI0zmJhJJTRM3FvRCMawvD4L56ArxIMeg1
- HehFtbWIh/uUuouySs5YDDzP7y5uDF3kyfQomDygzNNpN5war0twaIcM/L9PAAir7FxdtzuFZvk
- ZUJl1sweAKq3EqNwYgKw0zmfqhm6vnp0VaVB6BHJzWhF42EEgiw+73J4cR8KJhsbQ3TzEZ0nXdz
- wrfuVPHbMTgxY38Ukpg==
-X-Authority-Analysis: v=2.4 cv=X7nHu2Te c=1 sm=1 tr=0 ts=6b0ffc71 cx=c_pps
- a=nuhDOHQX5FNHPW3J6Bj6AA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8 a=HMeSDyb2hytlkPiQSC0A:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0NCBTYWx0ZWRfX82rsdsWiTm+z
- hFsh7+vCK74qMbJpC+a3pVO8gD52UWyCGoxNF0ikJZQ9Do24e11v5iMLKJndmuhO+qtbOyEvJqf
- VsRSjdmm8N77km81zLYmix3BBhOhoeQ=
-X-Proofpoint-GUID: NOZ03-OccWYaEIRZYcZ_qW0VU37HThy4
-X-Proofpoint-ORIG-GUID: NOZ03-OccWYaEIRZYcZ_qW0VU37HThy4
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] power: supply: qcom_battmgr: treat a start threshold of 0
+ as none
+To: turbinebmw <turbine.bmw@gmail.com>, Sebastian Reichel <sre@kernel.org>,
+        linux-pm@vger.kernel.org
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Val Packett <val@packett.cool>,
+        Fenglin Wu <fenglin.wu@oss.qualcomm.com>
+References: <20261128012449.323479-1-turbine.bmw@gmail.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261128012449.323479-1-turbine.bmw@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: 7SuLQNWP1HCjHiaiLbB4-e5fEeTI2NC1
+X-Authority-Analysis: v=2.4 cv=TYYDJhQh c=1 sm=1 tr=0 ts=6b0ffca6 cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=e5mUnYsNAAAA:8 a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8
+ a=ofIOSlU0oNnTgC1vPo0A:9 a=QEXdDO2ut3YA:10 a=IoWCM6iH3mJn3m4BftBB:22
+ a=Vxmtnl_E_bksehYqCbjh:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0MyBTYWx0ZWRfXyyGYGttlDwU0
+ +05wd11qtG2zDqxFGwHnJDCmCYfY3xy5gfKQ325a7KQ9lF9xvpCYNlUmUzIXDnmgnZEAKnAUIKQ
+ EykxF/3pQ9SMla5oPuPN7pAHoA17qbym4++wMn/y5lH4NNm5nBTX3uxnfuC6sPisJIgeX+o/1fV
+ pIxVNwfUsBssEm2b3YB0XIxwFyFwQEufY+LMwztMAeHXNPAd1DPmFXTwSeCsjobTRE42Jl/PiNy
+ JL/6at2q37ycj4eHxoaLqoZnfLx1zD4PW6QDcyK3vFL/If2gjNlQZRWFPrnhKA8utJUdNC2v1UP
+ 0rpU//+NrtXu+dR4hIjkfE5LZUuyJWgGfkaT1y8mVf1oN/nIUwuQCCm1izQG1jBhuwruwN8uUls
+ bmBFepSxIv83KB6ejBJeDqEhQMUcXHyTS1dNxl6xHTGZdY9ellwVan9NEnMHfLDNPiYz+EOoFPF
+ p/EOEchL5mDT2Xml0mQ==
+X-Proofpoint-GUID: 7SuLQNWP1HCjHiaiLbB4-e5fEeTI2NC1
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0MyBTYWx0ZWRfX9HOsZiuk07YJ
+ dJ49M0kuBdtdHRarI7z9vtPs7h1bIi9dC+V3bh6QDC/VXOU+mBF9CdC1kEsf+0/nP1r9EbgIjDd
+ gVJ9HD58T4+csano8b0UHkYLnBgaJc0=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 adultscore=0 bulkscore=0 clxscore=1015
- priorityscore=1501 spamscore=0 malwarescore=0 lowpriorityscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612020044
+ bulkscore=0 impostorscore=0 priorityscore=1501 adultscore=0 malwarescore=0
+ phishscore=0 spamscore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020043
 
-The baudrate change command (0xfc48) is written straight to the UART, so
-the HCI core does not track it. WCN6750, WCN6855, WCN7850 and QCC2072
-answer it with a Command Complete event. The event arrives while the
-first firmware download command is pending and ends up as:
+On 11/28/26 2:24 AM, turbinebmw wrote:
+> From: Brandon Williams <turbine.bmw@gmail.com>
+> 
+> UPower turns a charge limit off by writing 0 to
+> charge_control_start_threshold and 100 to charge_control_end_threshold.
+> Since commit 8809980fdc8a ("power: supply: qcom_battmgr: clamp charge
+> control thresholds") the driver raises the 0 to
+> CHARGE_CTRL_START_THR_MIN, so the firmware is told to charge to 100%
+> but resume only below 50%. A battery that the limit had stopped at its
+> end threshold, say 80%, then stays at "Not charging" until it drains
+> below 50%, and turning the limit off appears to do nothing.
+> 
+> Disabling charge control through the request's enable bit was tried
+> and reverted, as the firmware did not behave as expected with it.
+> Instead, take a start threshold of 0 to mean that there is none: keep
+> the end threshold and use the smallest step, CHARGE_CTRL_DELTA_SOC, so
+> that charging resumes as soon as the level drops below it. The start
+> sent to the firmware stays within [50, 95], as the end threshold is at
+> least 55. The start is remembered as 0, so a following end threshold
+> write keeps the small step, whichever order userspace writes them in.
+> 
+> Tested on a Microsoft Surface Pro 11 (X1E80100) with UPower 1.91.5: with
+> the battery held at 80% on a 75-80 window, turning the limit off set
+> 95-100 and the battery charged at once; turning it back on restored
+> 75-80.
+> 
+> Link: https://gitlab.freedesktop.org/upower/upower/-/issues/327
+> Fixes: 8809980fdc8a ("power: supply: qcom_battmgr: clamp charge control thresholds")
+> Cc: Val Packett <val@packett.cool>
+> Cc: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
+> Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+> Assisted-by: Claude:claude-opus-5-5
 
-  Bluetooth: hci0: unexpected event for opcode 0xfc48
+This tag is deprecated, checkpatch should have pointed that out
 
-Handle these SoCs like WCN3988/WCN3990: drop the event in
-qca_recv_event() and wait for it in qca_set_speed().
+> Signed-off-by: Brandon Williams <turbine.bmw@gmail.com>
+> ---
+> Based on sre/linux-power-supply for-next. Hardware-tested as a backport
+> to 7.3.6 (the same logic laid out with a goto, on top of a local change
+> that returns the request status like ffce9bb777f2); a userspace harness
+> running both versions' setters over 120000 random threshold writes gave
+> identical firmware requests and sysfs values. Compile-tested with W=1.
+> 
+> This keeps the 50% floor Fenglin explained in the thread on Val's series
+> and does not use the enable bit, whose removal is 8e8856396b54.
+> 
+>  drivers/power/supply/qcom_battmgr.c | 43 +++++++++++++++++++----------
+>  1 file changed, 29 insertions(+), 14 deletions(-)
+> 
+> diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/qcom_battmgr.c
+> index 0789303..45bd1ff 100644
+> --- a/drivers/power/supply/qcom_battmgr.c
+> +++ b/drivers/power/supply/qcom_battmgr.c
+> @@ -762,21 +762,36 @@ static int qcom_battmgr_set_charge_start_threshold(struct qcom_battmgr *battmgr,
+>  	u32 target_soc, delta_soc;
+>  	int ret;
+>  
+> -	start_soc = clamp(start_soc, CHARGE_CTRL_START_THR_MIN, CHARGE_CTRL_START_THR_MAX);
+> -
+> -	/*
+> -	 * If the new start threshold is larger than the old end threshold,
+> -	 * move the end threshold one step (DELTA_SOC) after the new start
+> -	 * threshold.
+> -	 */
+> -	if (start_soc > battmgr->info.charge_ctrl_end) {
+> -		target_soc = start_soc + CHARGE_CTRL_DELTA_SOC;
+> -		target_soc = min_t(u32, target_soc, CHARGE_CTRL_END_THR_MAX);
+> -		delta_soc = target_soc - start_soc;
+> -		delta_soc = min_t(u32, delta_soc, CHARGE_CTRL_DELTA_SOC);
+> +	if (start_soc <= 0) {
 
-Getting the event also confirms that the controller really switched to
-the new baudrate. Without the wait, a mismatch between host and
-controller only shows up later as a firmware download timeout.
+From Documentation/ABI/testing/sysfs-class-power:
 
-Signed-off-by: Cheng Jiang <cheng.jiang@oss.qualcomm.com>
-Signed-off-by: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
----
- drivers/bluetooth/hci_qca.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+What:           /sys/class/power_supply/<supply_name>/charge_control_start_threshold
+Date:           April 2019
+Contact:        linux-pm@vger.kernel.org
+Description:
+                Represents a battery percentage level, below which charging will
+                begin.
 
-diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
-index b6d7d0120..73722bbf1 100644
---- a/drivers/bluetooth/hci_qca.c
-+++ b/drivers/bluetooth/hci_qca.c
-@@ -1229,7 +1229,10 @@ static int qca_recv_event(struct hci_dev *hdev, struct sk_buff *skb)
- 		 * vendor command).
- 		 */
- 
--		if (hdr->evt == HCI_EV_VENDOR)
-+		/* Newer SoCs answer the baudrate change with a Command Complete
-+		 * instead of a vendor event. Drop it too.
-+		 */
-+		if (hdr->evt == HCI_EV_VENDOR || hdr->evt == HCI_EV_CMD_COMPLETE)
- 			complete(&qca->drop_ev_comp);
- 
- 		kfree_skb(skb);
-@@ -1527,6 +1530,10 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
- 
- 		switch (soc_type) {
- 		case QCA_WCN3990:
-+		case QCA_WCN6750:
-+		case QCA_WCN6855:
-+		case QCA_WCN7850:
-+		case QCA_QCC2072:
- 			reinit_completion(&qca->drop_ev_comp);
- 			set_bit(QCA_DROP_VENDOR_EVENT, &qca->flags);
- 			break;
-@@ -1563,6 +1570,10 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
- 
- 		switch (soc_type) {
- 		case QCA_WCN3990:
-+		case QCA_WCN6750:
-+		case QCA_WCN6855:
-+		case QCA_WCN7850:
-+		case QCA_QCC2072:
- 			/* Wait for the controller to send the vendor event
- 			 * for the baudrate change command.
- 			 */
--- 
-2.34.1
+                Access: Read, Write
+                Valid values: 0 - 100 (percent)
 
+so let's test for if start_soc == 0
+
+
+> +		/*
+> +		 * A start threshold of 0 means there is none: charging resumes
+> +		 * as soon as the level drops below the end threshold. Userspace
+> +		 * writes it, with an end threshold of 100, to turn the limit
+> +		 * off. Use the smallest step below the end threshold, which
+> +		 * keeps the start within the firmware's range, and remember 0
+> +		 * so that a following end threshold write keeps that step.
+> +		 */
+
+Opus is of course very chatty, please drop the comments
+
+Konrad
