@@ -1,111 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796202337;
-	b=KOrG/kdrJkBHLQ4l3rO70JB2IAr2tAToiF8uynF9vZVYE+ACUBbjXB4vmiUc8A1TIFmQ
-	 o8ef+52U7ILKjjJMOGjiLxqWBfvu1umCLF/sQ++pZ6rIl2jtsdtqr9HZR6R9zZiBBY/l7
-	 e15Dgrzb6DcRnry3aov7rIOZI0LuBvz/luDaRvlAIsKas+ncNMmPVHJynwS/+r25G5hHq
-	 Qrhbq6Qa9wuq/+LZzFw/XVve9jdD+fRa5NdZhvJB/I5zsQKtAqnLJfMJA45dpBr22qj7w
-	 nQADbtZ8ydJRIKh9oNQMhGJ/ezPEgLe8h5jYsyO32EjjOyEFX4x2YhJdwbtL5DugQuQ==
+	t=1796202588;
+	b=TVx6g33lXyylNR0VN4AuqXFNeJYz2GZweR66iF0fdSfHms2FOqK7dJGxvYJDsME7ZJWK
+	 rYgNSIYjwDh3paGYXlhcgixEcJ7ocoiEGOVxBoKI2Vy5LjYPlgztmGh++KtJJNb+Vg+BA
+	 MIHU49iCUHc75abhZ/gLCiHaxAStvlOGP3s9UuVgybViSCiEEEc7ocIkZVa1zSFK+7zvD
+	 bZ7aHnxoy1AiSOuvf5AmfcCACYpjcId9te4++6T9U0bKnqqf7Wn7f3WkKUezcXAswyuVV
+	 8egPGK3fVJvsls7r4q0J2/qylPbTjeMrhchASybgyCWtdf++JJ447/WN5Iz+cTeywcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796202337;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=frLM1lnFtp0S6jYFX4bdMpUokD2HDGoj1VtjbC9y3Cc=;
-	b=e1MsiGEmIQFxeFEWDQ8QyFQwHDbvLy2AWHOobsiD0KzahEg4qgtIUDZynTe8C+ksp3pO
-	 Pnr0WuRm5xMYJ3gbZ9tWivQS3ziSSxDQLsz+alJe+gcF/aQa42BPHxWLWJiGeOIpn62jW
-	 TXSbJdMdyxrxr+Me037K99YQp9J8fkkA/qM3sCvCb/+J8+yF6QMEDZ6N2xRsaZemBHBib
-	 8txU3d0UPnPU2ezeT+xuVkyFoBqxg2vcKHrNvCZJm045PeFGU/qKNh0mZDl3jqOar1rM4
-	 W14y/8plws/F/1k7XSPRX5BMmaOiao0/nnHyJkJYifGB3DDr+Q8zptkE5wFGRz87BmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202588;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:separately:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=ed7dvCnRkVhpCOP0sZ6yfXT5z9VDZWxBZ/I/dOYJhE0=;
+	b=G1UjSH8NW9wd2cdqdxpuUUjkHtV0h6iE2GfOTPcwlp7kmYf9hJsbwTyJaZbINn3caafg
+	 0BJ7LQq1apFn50FqnVvf2UfsC33WODBSlUDeU+NUNoLcQwz+fnHzbRzvktRNGBFzE6zW3
+	 AXIwlSFIKwZLa3zbxtDAEbibVSvSzB+f+eL9nzpxvduLBGQwxylSw5TnKR06iXfP8TDZF
+	 0Lp0vjC4/AruPzCES5nseHON2Rq5xZmZPrdzHvKNpM+nQq4cRw74o+a0LA3nU5AoBgJ/I
+	 NW/GsZ0zysIU4AEgZrrdD/n061W4J839tBvXOqTgQVMkTkuBUAxxij2i/2QJHVaKaQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pe3B7ue9;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YlxkXrc8;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CAB8606A31A
-	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 09:05:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CAB8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=mxlJWaJR;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 337D4606A336;
+	Wed,  2 Dec 2026 09:09:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 337D4606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pe3B7ue9;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YlxkXrc8
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26pGP03829953
-	for <linux-arm-msm@vger.kernel.org>; Wed, 2 Dec 2026 09:05:35 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	frLM1lnFtp0S6jYFX4bdMpUokD2HDGoj1VtjbC9y3Cc=; b=pe3B7ue9HoWAyHkK
-	Zb8xAiPQ04kYUSbPDdIHRqB9h5CRsUAUlFI/P4Z30RARSI61uih16/YZ1x2kkfBb
-	HO04a8FQ0CAjoOPzq+b59dZKXnSXFSjta6wnNmKmnMHiSa5+fLROx3raO75ZH7xK
-	RKkcyo8cg4tdVsW62nx931pI6s9BQaCF6YHLAJ1sEm5SsAgTzlbkgEGD9f2svz+2
-	B3+sMfIeRVqhLszLTcEMtfcbf8L7Q5Aj0fZmZSteKtQUPY4bpr65pjQv5uREGlGi
-	kurFOCtSJkkVfD6QacUAiC3J3QMl4afQvdZRfZSX9Fz598UuWYbNs2N3K9SqU3dT
-	iV6Lug==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4m9jpmx-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 09:05:35 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-530cd3dff25so29258001cf.0
-        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 01:05:35 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=mxlJWaJR
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796202335; x=1796807135; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=frLM1lnFtp0S6jYFX4bdMpUokD2HDGoj1VtjbC9y3Cc=;
-        b=YlxkXrc83gdq5UVjzVi/slf/OfgoZxEV+E+JQcaXuL5sXXjhA0L2CcgcS2pc0qsc2Y
-         XETnJtQ9qGtEYyD9D4W8D3ifJ9zMD3ILWbBdcjsbi5uEb/cXiTkJuSpwpcuctsZOk4e3
-         zVTjpSaenoAzt8mk5l7XpldsyVdPmSL97zAgtwT0UpjWTN6a8NPLt/F1drzdfZ8b/lE1
-         k2zIM7jnk8dRlsS+vp35eW3B5Ht2tnzDkkYksTbXPRkqf+XkkQDJnpMClEmSRtZ/NqcU
-         BZRt5dWoi22NrRCx2p1YEwK4TyNC8JdcLq254Dg7/HSDUtB0sXqLnQpErKJYWMVxrbMD
-         ykQw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796202335; x=1796807135;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=frLM1lnFtp0S6jYFX4bdMpUokD2HDGoj1VtjbC9y3Cc=;
-        b=gR4FS87jv3dsFHY6WyULMbpXRq4k0wgXOhTO22Jq//U4lQuUd0kamUjfDbs0vELIVB
-         ZDFl1YR+09ky0gKMoo9eOTYmHt93A3Yp4o+/A0ziHNbiZi75u4wCJGVBempymMo1wQgw
-         zglBMKTfo3SKr7OZ5ZbDY9SESZBNAQPJ2YfcDxtQxmTCLcqL7gxWOSbYLwpf4AIgKGQE
-         61iwURoqV+vjVDFWPgv4bmnup+1+2mkA3mXZYNc5LiE1WrlSE1VB6bzixzvchBRsiZl+
-         Vy+OhGrCArZvfznbfzfAPn96XrmWSQ6OZeJwYQaXQ6niW7WCkBqXkGloQeq00hyGBkf1
-         dK+Q==
-X-Forwarded-Encrypted: i=1; AL+hErEg3xdgpfMAbsajn/HGPtNC54fIPY3UKv2LFYNjz5XBaYKvJpXNr3qoP1X2ICnB8nlNi65Bsz8UQONu+4Q5@vger.kernel.org
-X-Gm-Message-State: APuU4Z92Es1Kt9gXOPmZyRMKlEswEkBeCCbw8ACvRfE+8Wf2e1zAqGFh
-	a2Hx/P2OCxt4B9uJyNtO3lt5UIZ1UvxANze0KhS9DhRNlCPWS6OBuk+B++aZo0aInFDFLYUtBR5
-	11/GqoErPil2hcp/+TnW4qnQn/fqZmjhEuWCc6ICP7t4x+BGThYRSnjIRiR37UGpwwv8b
-X-Gm-Gg: AZFdTZecIT4ejYB3rVlJiYHaexa3IxYm6luyKXWq6ff0mqsvc+KRcfi4bIOby91xKVs
-	6WQXhWQBFz1bUyX6Ite7v9TJEo495fp6tebQEVBMX+IA74eHaX43gvg+MzUtOS6Q+shPDaOciWV
-	fVLDrQ+WANJRxzRbmKc37BGfm56j61wIVcv151K3KXWqKQY+Cz/Er9EZRSGeK9vhTcieV3sN0tn
-	Mw+YwVaEz2MWs0OMCnxZ/Pd50ngSvoL9/qVSYhv8djtFELM08ZLhJlYVakrbXF9wv7dxdB0Rojn
-	YLQWxi3njJXKq8C3p8y9xMDljZbvH3HGKr/T3hZCrkjUQOe9rkNv2gAV2aNpyCLV1VHW5Ws5iD7
-	1hnKtXGJHkTm4X/wYuYyKjnAPPKz63H7fPBEyJ2xY3AEuwX/hIft2j1kH2qtJgUTxMSL9Ug==
-X-Received: by 2002:ac8:6ec1:0:b0:55d:3b63:28b6 with SMTP id d75a77b69052e-55d768c9f37mr748804631cf.2.1796202334717;
-        Wed, 02 Dec 2026 01:05:34 -0800 (PST)
-X-Received: by 2002:ac8:6ec1:0:b0:55d:3b63:28b6 with SMTP id d75a77b69052e-55d768c9f37mr748804001cf.2.1796202333988;
-        Wed, 02 Dec 2026 01:05:33 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afe01a0sm1332200466b.68.2026.12.02.01.05.31
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 01:05:33 -0800 (PST)
-Message-ID: <3cc43dcf-eeab-4daf-b15b-55f0f9ec3022@oss.qualcomm.com>
-Date: Wed, 2 Dec 2026 10:05:30 +0100
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:separately:Content-Transfer-Encoding;
+	bh=ed7dvCnRkVhpCOP0sZ6yfXT5z9VDZWxBZ/I/dOYJhE0=; b=mxlJWaJRF3Ju1
+	UWqvirM6a2zCIN8adwX9UrD8zjfvn/Ll/1pXUhpt19BY+BrmES7cHNYPwshnU1pA
+	FHtsRbNTC+I2TTNgnlxU46r/g6p9ATyrfeIsK77n6CnJ78tRtghkAvlAkJio/5KJ
+	0FStvNO6lE4IV0bNOBJycdGYiZSpiU=
+Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.184.233])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgCnJzxN4A9rpSQcAQ--.730S2;
+	Wed, 02 Dec 2026 17:09:34 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org
+Cc: devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>
+Subject: [PATCH v6 0/3] drm/msm/mdss: reset all block resets described in DT
+Date: Wed,  2 Dec 2026 17:09:30 +0800
+Message-ID: <20261202090933.3989092-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -115,72 +62,51 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6/6] ASoC: codecs: wsa881x: Disable runtime PM on unbind
-To: arina.kharlamova@mbzuai.ac.ae, David Rhodes <david.rhodes@cirrus.com>,
-        Richard Fitzgerald <rf@opensource.cirrus.com>,
-        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
-        Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-        Charles Keepax <ckeepax@opensource.cirrus.com>,
-        Zhang Yi <zhangyi@everest-semi.com>,
-        Oder Chiou <oder_chiou@realtek.com>,
-        ChiYuan Huang <cy_huang@richtek.com>,
-        Srinivas Kandagatla <srini@kernel.org>
-Cc: linux-sound@vger.kernel.org, patches@opensource.cirrus.com,
-        linux-arm-msm@vger.kernel.org
-References: <20261201-s2p-asoc-rpm-v1-0-477189293ad4@mbzuai.ac.ae>
- <20261201-s2p-asoc-rpm-v1-6-477189293ad4@mbzuai.ac.ae>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261201-s2p-asoc-rpm-v1-6-477189293ad4@mbzuai.ac.ae>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: _ZYv_oMTpGc5A6_6LOOki00lWl3GtfFj
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzNSBTYWx0ZWRfX3dwRkl2U6VGi
- Shcz61kSv9FuB3WK7oA9vw7q54Mkm0ZJdnlxQ6cCRgDyJ6LA4A+Y7fBR+4LRnUuy7VV6/NBvb6W
- PFhSHVJTTiJLdgliv5rD5xwIh37t9O4=
-X-Authority-Analysis: v=2.4 cv=Y+1tIReN c=1 sm=1 tr=0 ts=6b0fdf5f cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=E2AErkAvhsGc34OyyFcA:9 a=QEXdDO2ut3YA:10
- a=uxP6HrT_eTzRwkO_Te1X:22
-X-Proofpoint-ORIG-GUID: _ZYv_oMTpGc5A6_6LOOki00lWl3GtfFj
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzNSBTYWx0ZWRfX0LIC/8nI7uDj
- 6As1Ea5ZexxLMOc/sOU72x3MswYltGqY8XV0ldfDgAiGrnjicvpuSljku6x1sOS3H50x5+gqW/H
- Wen5lt2a97Fk5kxEacqKeXEfqJn4pTOJOfwQAGf1WP9TqwX4hVacKMOolffYrVsYeFj01SKUao2
- HUM5BPG/aOiDn0DwrCrw2zSz6HeaSjdbbr2NWjnHZAx39K0MDkne9FbuznMBQvSLn8RvDJWhN98
- lp9+AB47OfHnUcMS+4Yckkf/Heqap95yTn3ylevbMaQiBehX2+YGsSEG6HC9Kz1qVWv+HqrBV0c
- OVTzWWmNd7ZrINfhhCVt4mswT6lMMSqIyNzU9yGZXIja4JgF7gwu4PvJVqabjATKQq+fGdreIWG
- LkNK2FZ1xeiIa+ShBcI/+hXJi0AU/mYs2K+T445RoEpHv1WTMnxBlD2YP5VYN/J2P6km/ztGi27
- WPMJlyBXi3yTio2Z8/A==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 spamscore=0 adultscore=0 lowpriorityscore=0 impostorscore=0
- malwarescore=0 priorityscore=1501 suspectscore=0 clxscore=1015 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020035
+separately: it has its own GDSC (mdss_int2_gdsc) and its own clock family
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgCnJzxN4A9rpSQcAQ--.730S2
+X-Coremail-Antispam: 1UD129KBjvdXoWrtrykGFW7uF1UuFy5uFykKrg_yoWDZrb_Z3
+	40ya45G3yjqF9xCF9akr4SvFyF9rWDAr1rur95tFyjyry7ZFyDAFyDKa95Kr13Ca13t39x
+	CF9xXas3ZrnxWjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbckYjsxI4VW3JwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
+	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWDJVCq3wA2z4x0Y4vE2Ix0
+	cI8IcVCY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I
+	8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
+	64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv67AKxVW8JVWxJw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1l
+	42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJV
+	WUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAK
+	I48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26F4j6r
+	4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAI
+	cVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x07jF_M3UUUUU=
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREJB2sPWKIDYAA1sW
 
-On 12/1/26 8:07 PM, Arina Kharlamova via B4 Relay wrote:
-> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-> 
-> wsa881x_probe() enables runtime PM, but the driver has no remove
-> callback and nothing disables it on unbind or when
-> devm_snd_soc_register_component() fails. Runtime PM stays enabled on
-> the SoundWire device and the next probe prints "Unbalanced
-> pm_runtime_enable!".
-> 
-> Use devm_pm_runtime_enable(), as wsa883x and wsa884x do. Runtime PM is
-> then disabled after the component is unregistered and before the
-> regmap and the powerdown GPIO used by wsa881x_runtime_suspend() are
-> released.
-> 
-> Fixes: 8dd552458361 ("ASoC: codecs: wsa881x: add runtime pm support")
-> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-> ---
+Changes in v6:
+ - 1/3 and 2/3: the second reset is not a reset for the MDSS core INT2
+   interrupt controller; it belongs to the dispcc domain described above,
+   and the commit messages said otherwise. Only the messages changed.
+Changes in v5:
+ - 3/3: the same correction in its commit message, with the diff unchanged
+   since v4 and all three Reviewed-by tags kept
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+3/3 is unchanged since v5.
+*** AI-assistance disclosure ***
+Prepared with the help of an LLM coding assistant. The author reviewed
+every line, checked each claim against the tree and his own logs, and
+takes full responsibility for the content.
 
-Konrad
+
+Qianhui Xu (3):
+  dt-bindings: display: msm: mdss-common: describe additional block resets
+  drm/msm/mdss: reset all block resets described in DT
+  arm64: dts: qcom: sm8750: describe the second MDSS block reset
+
+ .../bindings/display/msm/mdss-common.yaml          | 15 +++++--
+ drivers/gpu/drm/msm/msm_mdss.c                     | 10 +++--
+ arch/arm64/boot/dts/qcom/sm8750.dtsi               | 12 ++++++-
+ 3 files changed, 31 insertions(+), 6 deletions(-)
+
+-- 
+2.53.0
+
