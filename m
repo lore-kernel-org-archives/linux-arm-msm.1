@@ -1,55 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796254420;
-	b=hccw+hGDML17jUvlpWj/uvSzbBbXMQQE51IVn3CigR1/FdcZrYlDL9hontx1KrqpyuV7
-	 0at39sEsqyU9nfMo7BVjwO+8zEaw6RzcAUElC1QEAJZYFYUQPQXTOIb6l83Cj73hMdZzk
-	 uYmtnlY0NNNDzxtUaPI+RGTcxupnURWi+LG/QkeankHjjjFWcPQeqtMyotHSLshOYNk9b
-	 bn8h1kpq1Th0DfZlRYG7zgCmcN6sTXGTjFCwApozApPZ9gCfypVMInUwr+3eBmZR4VLlx
-	 3NiGG1vgqkvtFoWDbQ/sA0i5AKsp5MIjhl37v59sFtLCmzP/WVQEaGHL0DL+VvNYsxw==
+	t=1796255209;
+	b=KXukwzFwGAmNbqtZFH5FTdlic4dBzu1GY2qHOLaeVy+QPCFiPU2CQ+qjUl2DSFj4xkMH
+	 V17+xD8QQDWST4OylY4Ma5eZ2HRuL/Gc3wi27LnvktLK38tljCo0XY+Zf18emTCQRkIVu
+	 vhZCGIaxfQ+8heXBmCK0KyYj5wA9ETEC69L5fma78f54x1XvjEFX2KDTsDoa0zyiyTGmk
+	 z8g8lgAjL1d0069ryfLT6mfJv3UxBn/7rNZOevS6jAxOliekAhUiZl1YlW0BVp+3j5VfY
+	 ub1rRqwdhbsUxNJJS60VXmU2Mf0csGFCHfZmrw7Iw9Ue4jQay9xZIBvZHZ+e+eXsf8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796254420;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3Nz4yUkDDlqG2QvIC/OxY6inFPbe2kR1rA0yIXwWc6I=;
-	b=TwNUCsxv3dD768A5gj9NC/O9fqMnfj4RRc1bNuJihN/nN9964b9ckqoU0R0G/VZAU4SO
-	 /iP9X7uaS8jO0NOfLt9p5FetnjqfqwanSZN6Lt7LPf/dJ0VHv4AK3of+gbAIVbdxS+uvw
-	 go2Te7lUrP/QFPA6B7HANCX8t0NI/6Gof2QdHyEDW1a/5C0En9m4FMn4WCuQRix61ZoH6
-	 +wm5RFYbD8n6ffImA/yBTRWc/BzrbwK15zk+DXYlX0KZb63z50EcPXsERqaCnT+5KIg3B
-	 ho52ceVyk5ALm2rd5633pZllXL6kKEd6nOJS1/UFUU5D9MEO8rMOH7J99kmjMD1BfAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796255209;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1uE5MWLiFgtEL+pihryVdQm30mMouNFhk/jzGTf7CGg=;
+	b=BYlAgDxmZWHg+aE50rjyhNW1XMIMNrDiU1uWh4c1MCzzCQas+QUeQLI62B/tNiO6GKLq
+	 WTfN4NwjswXea8v7BiB58waevTddLITOIkydel35a74yD9V5YRXZVPJapUi6n0DX4JvD7
+	 1gTwpp+W2Kh6p8jK+696gZxYbBqBhKnddsTl/bz0a782hUWYMVsEsZJqDgSeEnk66dYQ7
+	 qG1jb8AUiD/bs58szUhkBTUIVB4qq84U8HFc8bVz1YTurDzP3jAdB8VcPFhOQwXaPzyp8
+	 PkzbmpfoPvp+pyRLMmwkC2BRmTqpvjacRi7IUx5WnSaukOUkB9pqsWqTbcXaRYfVTwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TIIVXlk8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XCujcm7H;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11C7F606A6AD;
-	Wed,  2 Dec 2026 23:33:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A6DF606A322
+	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 23:46:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A6DF606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TIIVXlk8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0304F1F00A26;
-	Wed,  2 Dec 2026 23:33:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796254419;
-	bh=3Nz4yUkDDlqG2QvIC/OxY6inFPbe2kR1rA0yIXwWc6I=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TIIVXlk82BuxSKDyIuChAjvJR/7i0ueut3WQlFShFv5m3iULP1Tv5Rvfl6+l0JscL
-	 kjIYv3i3Ut6oElVgb91prIydIOXCkEOVcplz4pucUesNUfQ9tsFxxEcpMcFgf4sQCC
-	 4P62D9MZo4tBRbq/C7F186yLi4j+Fhd7H3roFo2Nt/40AIG8VZgeZzR34GKCFbFp4F
-	 ZoZbp754lCkOjX40DLe3nHSw5t3GQkDWZmjF+6Q296FCuyZUjEmn8nw31Y+aT5dmqI
-	 t39AHtG8x9P73OJPy7feDNe/54hdkYBxBijOvo3JGPwHjwpk08/yEuiQ3njuVy36gU
-	 JExtGC3f64I4w==
-Date: Wed, 2 Dec 2026 17:33:36 -0600
-From: Bjorn Andersson <andersson@kernel.org>
-To: Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Alexandre Belloni <alexandre.belloni@bootlin.com>, 
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, linux-rtc@vger.kernel.org, 
-	Raj Aryan <raryan@qti.qualcomm.com>
-Subject: Re: [PATCH v2 1/2] soc: qcom: pmic_glink: Add RTC client support
-Message-ID: <axCpIsH-ZPlcZHt4@zenbook>
-References: <20261103-rtc-glink-cleanup-v2-0-895eb6e8d890@qti.qualcomm.com>
- <20261103-rtc-glink-cleanup-v2-1-895eb6e8d890@qti.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XCujcm7H
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso3067164f8f.3
+        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 15:46:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796255207; x=1796860007; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1uE5MWLiFgtEL+pihryVdQm30mMouNFhk/jzGTf7CGg=;
+        b=XCujcm7HPF69itTU1y9PcvnQSquK7ZRVuA40Dbgcy8w8MiNEJ9i8i1IFfHSzEJDn89
+         gWZWzKQRmIweM1Pt0GVuE37dD1hSVnWEDIjWGlcmTT0YyobSkNF44COjoUWplerI+mhX
+         NiNNWqH4Cnrsa5t/Uf8Nxael3iefvUR4HoESv2GDOarFRhajcr8EBokNw+vceIZt/osq
+         hNzOTuE7QPlYTKHQ3aKp4OZGPEblC+d5h/bcQ66SReMXa9emjXCQNMTmdhrNIWzLmV0S
+         Vd5Js8YAeV/IVhp7EJWO9WhESroGtreocOEn9i8xHS4PgLnBixTFZWTZo2nsgjHAL16w
+         jYxg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796255207; x=1796860007;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1uE5MWLiFgtEL+pihryVdQm30mMouNFhk/jzGTf7CGg=;
+        b=Z4pqMMWjBPTN4KbsSpPog8YkxYFf553l/AReRvOiQC7GjwpXmQvRq4cqUxGw3Nd6M4
+         7s3qolUzKSrSacPiKgZHB6ew7mJa8xcQSNmwtS0eD5p9x6OsKEF0+oozjAzPKXVQnPF2
+         v+LYgfFKZKMgD7ajFxPS1f688pRvVbG6RQjbyzylUF17HAydpFMX76e2gODEGe4V5HQ8
+         B22VluOAJ/NnRVCP4d0jmPSr/+D3l6s3X6KngdekJwfAttWe4SWOZPJ1ISiFRXFlCpbk
+         umtB/C2Hn/LHYUyOxFsHT3qow99MCnZ+72wZ3tpGyEFnG3vveb3pcjNMqGh9PkPKeMaE
+         B/dQ==
+X-Forwarded-Encrypted: i=1; AL+hErFY9sqpRM2bNSsPjjqNta5kTGAaze0KvmDzMvyEa4jkJgS91AU+nMr8eUrjvbtlz0vsZMuv7mQTUFwVMU7+@vger.kernel.org
+X-Gm-Message-State: APuU4Z+eqJX5pBxHuYjKfgEohJJvUTUU7gArcs/Wsh61P0P8wKxYD5ej
+	6wsKU9CfnVwAMUtvlnxlHv93dHBrhM1FcVJsvifjS1lbo7FoHaN3gC0=
+X-Gm-Gg: AZFdTZeq2KsMEueygR9cAlEkQSUHAQsllLWwtnf0NAuN2q0aYV2Fz8+lHDBhY1By1za
+	ksEfXpwIap/1yIkTEv6S33vj/gBWp3TZM1pO/ckIkvn/bFLFAhzRBZ7axKbcrv+GoXU9Ew+oEJC
+	BIl8qHvMPUMv0HGpvET8LMLZrpJwpz+fdL5WUJRD7z03F2qItghHpi/ouRRge+kdB1BQ1eIpIYt
+	8a1/yJ53tZFfqQg2jChaNlTmEg+sIw9e279+9wNYFA4FznNeE8QBqvREY5kwydLEsL8cMnlz5G2
+	ZlDhQuyrU7JpikETapYjDPqWxjrABWAvSvz8xPXFZ3J9l1bRUUNQAkT0/+zh5qkF4KykyqVENMw
+	lopKOlFpIYnqprO9rBiPp9FjbryxXkqN0EyUmiRpg5M83ILKHe5Da+wxM5DxG6EiJVuV9r1SawE
+	Vv69gEQYwhZgDBMgFQXp8cj8VYvPAcZPaGD69JGEHQ4lVPeAJVv/0k46dMI3C55liMM2iMkl5A2
+	139X+6fLEAHdIIZNGC5LlkCDsoEyyetxclTKa8lvltXAuegu+xO6yXilfTajvA5OPLcwuiLGg/V
+	kwhZionxFoKqgaqTMhegsUaV4THseBE/JVO88rZ81baBvzCE02RdSAJJXbRYHdpiere1bHIexFn
+	uv2npCylVyJJQdek=
+X-Received: by 2002:a05:6000:22c2:b0:4ad:5e91:8fcb with SMTP id ffacd0b85a97d-4ad5e918ff5mr95387009f8f.25.1796255207244;
+        Wed, 02 Dec 2026 15:46:47 -0800 (PST)
+Received: from localhost.localdomain ([193.207.72.118])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4cedd6e042asm1627649f8f.41.2026.12.02.15.46.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 15:46:46 -0800 (PST)
+From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>
+Cc: Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+	Xiangxu Yin <xiangxu.yin@oss.qualcomm.com>,
+	Dale Whinham <daleyo@gmail.com>,
+	Stephen Boyd <swboyd@chromium.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+Subject: [PATCH v3 00/11] drm/msm/dp: fix DisplayPort hotplug, link training, PHY lifecycle, and external HPD
+Date: Thu,  3 Dec 2026 00:46:29 +0100
+Message-Id: <20261202234640.9379-1-gianfranco.mariotti94@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -59,173 +111,157 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261103-rtc-glink-cleanup-v2-1-895eb6e8d890@qti.qualcomm.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Nov 03, 2026 at 04:12:17AM +0530, Kamal Wadhwa wrote:
-> On some Qualcomm targets like Hamoa and Glymur, PMIC RTC is only reachable over
-> the GLINK interface,
+On platforms with a native DisplayPort connector using direct HPD
+interrupts, DisplayPort initializes on cold boot, but physical cable
+unplug and re-plug cycles leave the display blank even though link
+training and stream enable callbacks report success. Platforms using an
+external HPD bridge (such as USB Type-C AltMode or display-connector
+with hpd-gpios) also fail link-rate/lane downshifting, EDID unplug
+checks, AUX resets, and branch dongle disconnect checks because internal
+HPD state registers remain disabled.
 
-The fact being described here isn't true, we can read the RTC just fine.
+This series fixes the underlying PHY lane setup, DPCD link-info caching,
+SST training-pattern handover, link maintenance completion/stream
+handling, external-HPD state checks, and HPD / sink_count / runtime-PM /
+PHY / EDID state tracking issues:
 
-> so add a new RTC auxiliary device ("rtc-glink") to let the
-> new RTC glink driver bind against it, mirroring the existing
-> altmode/UCSI/power-supply clients.
-> 
-> Also add pmic_glink_client_unregister() so the RTC aux client can detach from the
-> clients list before unregistering the RTC in order to avoid use-after-free issue
-> in a scenario when an alarm IRQ is received during teardown.
-> 
+1. Configure PHY voltage swing and pre-emphasis across all active lanes
+   and refresh lanes/link_rate in msm_dp_ctrl_set_vx_px().
+2. Zero out cached link_info in msm_dp_panel_read_dpcd() so re-plugging
+   a different sink does not reuse stale rate, use_rate_set, or
+   capability flags.
+3. Avoid redundant back-to-back link training in
+   msm_dp_display_prepare_link() and keep DP_TRAINING_PATTERN_SET active
+   until msm_dp_ctrl_on_stream() is ready to switch REG_DP_STATE_CTRL to
+   DP_STATE_CTRL_SEND_VIDEO.
+4. Guard msm_dp_ctrl_push_idle(), reinitialize ctrl->video_comp, keep
+   training pattern active until stream clocks are enabled in
+   msm_dp_ctrl_link_maintenance(), disable the stream pixel clock if
+   waiting for video ready fails in msm_dp_ctrl_on_stream(), and
+   serialize stream enable/disable under dp->plugged_lock.
+5. Use asynchronous pm_runtime_put() on HPD unplug/notify paths called
+   from msm_dp_display_irq_thread() to avoid a synchronous disable_irq()
+   self-deadlock in msm_dp_pm_runtime_suspend().
+6. Track drm_dp_read_sink_count_cap() in link->has_sink_count, keep
+   sink_count and prev_sink_count synchronized across plug and unplug,
+   and reset sink_count if msm_dp_display_process_hpd_high() fails.
+7. Keep dp->plugged, AUX transfer enablement, and runtime PM references
+   balanced across plug, unplug, detect, prepare_link, and branch dongle
+   downstream plug/unplug notifications.
+8. Track link preparation via dp->prepared under dp->plugged_lock and
+   keep the DP PHY initialized across msm_dp_display_unprepare() and
+   system sleep while a sink remains plugged in (removing now-unused
+   msm_dp_ctrl_reinit_phy()).
+9. Re-read EDID on demand in msm_dp_display_get_modes() when
+   edid_blob_ptr is NULL (e.g. after DRM_FORCE_OFF).
+10. Track internal HPD block enablement via msm_dp_aux_is_hpd_enabled()
+    so external-HPD platforms do not abort link-rate/lane downshifting,
+    EDID reads, AUX resets, or branch dongle disconnect checks on
+    disabled internal HPD status, while keeping msm_dp_bridge_detect()'s
+    !priv->plugged && !ret guard unconditional so USB Type-C connectors
+    using drm_aux_hpd_bridge stay disconnected until AltMode mux and
+    orientation setup notify HPD.
+11. Dispatch DP_DP_IRQ_HPD_INT_MASK to msm_dp_irq_hpd_handle(), skipping
+    sink requests when mainlink clocks are off and emitting bridge HPD
+    notifications on branch DS_PORT_STATUS_CHANGED events (kept at the
+    end of the series so it can be dropped if superseded by in-flight
+    DRM_CONNECTOR_DP_IRQ_HPD changes).
 
-This wouldn't hurt to be a commit on its own.
+Changes in v3:
+- Patch 4: serialize msm_dp_display_enable(), msm_dp_display_disable(),
+  and msm_dp_display_atomic_disable() under dp->plugged_lock so stream
+  bring-up and teardown cannot race with msm_dp_ctrl_link_maintenance(),
+  and disable the stream pixel clock in msm_dp_ctrl_on_stream() if
+  msm_dp_ctrl_wait4video_ready() fails.
+- Patch 6: reset dp->link->sink_count to 0 if
+  msm_dp_display_process_hpd_high() fails after reading link caps.
+- Patch 7: re-run msm_dp_display_process_hpd_high() in
+  msm_dp_hpd_plug_handle() when dp->plugged is already set with
+  sink_count == 0, reset dp->link->has_sink_count on initial plug error
+  unwind, check dp->plugged and sink_count before
+  pm_runtime_resume_and_get() in msm_dp_display_prepare_link(), check
+  live drm_dp_read_sink_count() and clear downstream sink state in
+  msm_dp_display_is_dongle_plugged() when a downstream monitor is
+  unplugged from an attached branch dongle via external HPD or detect(),
+  and require dp->plugged in msm_dp_display_enable().
+- Patch 8: track link preparation explicitly via dp->prepared under
+  dp->plugged_lock so msm_dp_display_unprepare() skips link teardown and
+  runtime PM put when prepare_link() did not bring up the link, and
+  msm_dp_hpd_unplug_handle() does not call phy_exit() while the PHY is
+  still powered on.
+- Patch 10 (new): track msm_dp_aux_is_hpd_enabled() and check
+  drm_dp_dpcd_read_link_status() <= 0 in msm_dp_ctrl_on_link() so
+  external-HPD platforms (USB Type-C AltMode, display-connector with
+  hpd-gpios) properly downshift link rate/lanes, reset AUX, and handle
+  branch dongles without breaking USB-C cold-boot ordering in
+  msm_dp_bridge_detect().
+- Patch 11 (was 10): reuse msm_dp_display_clear_downstream_sink() in
+  msm_dp_display_handle_ds_port_status().
+- Link to v2: https://lore.kernel.org/r/20261127101417.24303-1-gianfranco.mariotti94@gmail.com
 
-> Enable the RTC client on Glymur and Hamoa/X1E80100 variants, as only those
-> currently support this RTC client from the firmware side.
-> 
+Changes in v2:
+- Add Jens Glathe's Tested-by on unchanged patches 1, 3, and 5.
+- Patch 1: clarify commit message regarding persistent ctrl->phy_opts
+  staleness on link maintenance and update Fixes tag to 937f941ca06f.
+- Patch 2: zero out the entire link_info struct (rate, use_rate_set,
+  and capabilities) before parsing DPCD.
+- Patch 4: drop redundant msm_dp_ctrl_configure_source_params() call,
+  guard msm_dp_ctrl_push_idle() and training-pattern clear with
+  stream_clks_on, and update Fixes tag to 8ede2ecc3e5e.
+- Reorder and split HPD changes (was patch 7) into four focused patches
+  (patches 6-9).
+- Patch 10 (was 5): move to end of series, guard with link_clks_on and
+  dp->plugged, and handle branch DS_PORT_STATUS_CHANGED with
+  non-reentrant drm_bridge_hpd_notify().
+- Link to v1: https://lore.kernel.org/r/20261121214105.32596-1-gianfranco.mariotti94@gmail.com
 
-This paragraph looks clumsy, if you make the premise clearer above the
-thing you're trying to say here will be obvious to the reader.
+Testing:
+Hardware-tested across cold boot, unplug/re-plug, monitor swap (4K60
+native DP and DP-to-HDMI branch adapters), connector DPMS/off cycles,
+and IRQ_HPD link-retrain cycles on:
+- QCS8275 (Monaco, SECO F86 SMARC): 4-lane native DisplayPort with
+  internal HPD.
+- QCS6490 (SC7280, SECO E81 SMARC):
+  - Direct 2-lane DisplayPort + USB3 and direct 4-lane DisplayPort over
+    the QMP USB3+DP Combo PHY with internal HPD (dp_hot_plug_det) and
+    with external GPIO HPD (display-connector hpd-gpios).
+  - USB Type-C DisplayPort AltMode via pmic_glink_altmode
+    (drm_aux_hpd_bridge) and gpio-sbu-mux (SECO G15 carrier).
+All tests were run on v6.18 + the FROMLIST DP HPD/MST series (Qualcomm
+Linux / QLI 2.0), then forward-ported and build-tested against msm-next.
 
-> Assisted-by: Claude:claude-sonnet-5
+Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 
-Since July this was supposed to be Assisted-by: LLM and since October
-this line should be dropped entirely.
+Gianfranco Mariotti (11):
+  drm/msm/dp: configure voltage swing and pre-emphasis for all active
+    lanes
+  drm/msm/dp: reset cached link_info before reading DPCD capabilities
+  drm/msm/dp: keep training pattern active until stream video is ready
+  drm/msm/dp: reinit video_comp and guard stream state on link
+    maintenance
+  drm/msm/dp: avoid synchronous runtime PM put from HPD IRQ thread
+  drm/msm/dp: track DP_SINK_COUNT capability and sync prev_sink_count
+  drm/msm/dp: fix HPD plugged, AUX gate, and runtime PM tracking
+  drm/msm/dp: keep PHY initialized while plugged across link unprepare
+  drm/msm/dp: re-read EDID on demand in get_modes when blob is missing
+  drm/msm/dp: guard internal HPD state checks when external HPD is used
+  drm/msm/dp: dispatch native IRQ_HPD directly to
+    msm_dp_irq_hpd_handle()
 
-> Signed-off-by: Raj Aryan <raryan@qti.qualcomm.com>
+ drivers/gpu/drm/msm/dp/dp_aux.c     |  13 +-
+ drivers/gpu/drm/msm/dp/dp_aux.h     |   1 +
+ drivers/gpu/drm/msm/dp/dp_ctrl.c    |  62 +++---
+ drivers/gpu/drm/msm/dp/dp_ctrl.h    |   1 -
+ drivers/gpu/drm/msm/dp/dp_display.c | 299 +++++++++++++++++++++-------
+ drivers/gpu/drm/msm/dp/dp_link.c    |  26 ++-
+ drivers/gpu/drm/msm/dp/dp_link.h    |   2 +
+ drivers/gpu/drm/msm/dp/dp_panel.c   |  20 +-
+ 8 files changed, 310 insertions(+), 114 deletions(-)
 
-That means Raj should be author/From - but you are, so the S-o-b chain
-is broken.
 
-> Signed-off-by: Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>
-> ---
->  drivers/soc/qcom/pmic_glink.c       | 43 ++++++++++++++++++++++++++++++++++++-
->  include/linux/soc/qcom/pmic_glink.h |  1 +
->  2 files changed, 43 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/soc/qcom/pmic_glink.c b/drivers/soc/qcom/pmic_glink.c
-> index 84fd0c82c0c4..8af6f4a65e61 100644
-> --- a/drivers/soc/qcom/pmic_glink.c
-> +++ b/drivers/soc/qcom/pmic_glink.c
-> @@ -21,6 +21,7 @@ enum {
->  	PMIC_GLINK_CLIENT_BATT = 0,
->  	PMIC_GLINK_CLIENT_ALTMODE,
->  	PMIC_GLINK_CLIENT_UCSI,
-> +	PMIC_GLINK_CLIENT_RTC,
->  };
->  
->  struct pmic_glink_data {
-> @@ -40,6 +41,7 @@ struct pmic_glink {
->  	struct auxiliary_device altmode_aux;
->  	struct auxiliary_device ps_aux;
->  	struct auxiliary_device ucsi_aux;
-> +	struct auxiliary_device rtc_aux;
+base-commit: d024361c631b3f020a26c07d683e5103404b0fbf
+-- 
+2.25.1
 
-The order here has no technical relevance and the other entires are
-sorted alphabetically, please do the same.
-
-Regards,
-Bjorn
-
->  
->  	/* serializing client_state and pdr_state updates */
->  	struct mutex state_lock;
-> @@ -118,6 +120,17 @@ void pmic_glink_client_register(struct pmic_glink_client *client)
->  }
->  EXPORT_SYMBOL_GPL(pmic_glink_client_register);
->  
-> +void pmic_glink_client_unregister(struct pmic_glink_client *client)
-> +{
-> +	struct pmic_glink *pg = client->pg;
-> +	unsigned long flags;
-> +
-> +	spin_lock_irqsave(&pg->client_lock, flags);
-> +	list_del_init(&client->node);
-> +	spin_unlock_irqrestore(&pg->client_lock, flags);
-> +}
-> +EXPORT_SYMBOL_GPL(pmic_glink_client_unregister);
-> +
->  int pmic_glink_send(struct pmic_glink_client *client, void *data, size_t len)
->  {
->  	struct pmic_glink *pg = client->pg;
-> @@ -342,6 +355,12 @@ static int pmic_glink_probe(struct platform_device *pdev)
->  			goto out_release_altmode_aux;
->  	}
->  
-> +	if (pg->data->client_mask & BIT(PMIC_GLINK_CLIENT_RTC)) {
-> +		ret = pmic_glink_add_aux_device(pg, &pg->rtc_aux, "rtc-glink");
-> +		if (ret)
-> +			goto out_release_ps_aux;
-> +	}
-> +
->  	if (pg->data->charger_pdr_service_name && pg->data->charger_pdr_service_path) {
->  		service = pdr_add_lookup(pg->pdr, pg->data->charger_pdr_service_name,
->  					 pg->data->charger_pdr_service_path);
-> @@ -359,6 +378,9 @@ static int pmic_glink_probe(struct platform_device *pdev)
->  	return 0;
->  
->  out_release_aux_devices:
-> +	if (pg->data->client_mask & BIT(PMIC_GLINK_CLIENT_RTC))
-> +		pmic_glink_del_aux_device(pg, &pg->rtc_aux);
-> +out_release_ps_aux:
->  	if (pg->data->client_mask & BIT(PMIC_GLINK_CLIENT_BATT))
->  		pmic_glink_del_aux_device(pg, &pg->ps_aux);
->  out_release_altmode_aux:
-> @@ -385,11 +407,20 @@ static void pmic_glink_remove(struct platform_device *pdev)
->  		pmic_glink_del_aux_device(pg, &pg->altmode_aux);
->  	if (pg->data->client_mask & BIT(PMIC_GLINK_CLIENT_UCSI))
->  		pmic_glink_del_aux_device(pg, &pg->ucsi_aux);
-> +	if (pg->data->client_mask & BIT(PMIC_GLINK_CLIENT_RTC))
-> +		pmic_glink_del_aux_device(pg, &pg->rtc_aux);
->  
->  	guard(mutex)(&__pmic_glink_lock);
->  	__pmic_glink = NULL;
->  }
->  
-> +static const struct pmic_glink_data pmic_glink_glymur_data = {
-> +	.client_mask = BIT(PMIC_GLINK_CLIENT_BATT) |
-> +		       BIT(PMIC_GLINK_CLIENT_ALTMODE) |
-> +		       BIT(PMIC_GLINK_CLIENT_UCSI) |
-> +		       BIT(PMIC_GLINK_CLIENT_RTC),
-> +};
-> +
->  static const struct pmic_glink_data pmic_glink_adsp_data = {
->  	.client_mask = BIT(PMIC_GLINK_CLIENT_BATT) |
->  		       BIT(PMIC_GLINK_CLIENT_ALTMODE) |
-> @@ -404,10 +435,20 @@ static const struct pmic_glink_data pmic_glink_soccp_data = {
->  		       BIT(PMIC_GLINK_CLIENT_UCSI),
->  };
->  
-> +static const struct pmic_glink_data pmic_glink_x1e80100_data = {
-> +	.client_mask = BIT(PMIC_GLINK_CLIENT_BATT) |
-> +		       BIT(PMIC_GLINK_CLIENT_ALTMODE) |
-> +		       BIT(PMIC_GLINK_CLIENT_UCSI) |
-> +		       BIT(PMIC_GLINK_CLIENT_RTC),
-> +	.charger_pdr_service_name = "tms/servreg",
-> +	.charger_pdr_service_path = "msm/adsp/charger_pd",
-> +};
-> +
->  static const struct of_device_id pmic_glink_of_match[] = {
-> -	{ .compatible = "qcom,glymur-pmic-glink", .data = &pmic_glink_soccp_data },
-> +	{ .compatible = "qcom,glymur-pmic-glink", .data = &pmic_glink_glymur_data },
->  	{ .compatible = "qcom,kaanapali-pmic-glink", .data = &pmic_glink_soccp_data },
->  	{ .compatible = "qcom,pmic-glink", .data = &pmic_glink_adsp_data },
-> +	{ .compatible = "qcom,x1e80100-pmic-glink", .data = &pmic_glink_x1e80100_data },
->  	{}
->  };
->  MODULE_DEVICE_TABLE(of, pmic_glink_of_match);
-> diff --git a/include/linux/soc/qcom/pmic_glink.h b/include/linux/soc/qcom/pmic_glink.h
-> index 7cddf1027752..c78dc7a8c99e 100644
-> --- a/include/linux/soc/qcom/pmic_glink.h
-> +++ b/include/linux/soc/qcom/pmic_glink.h
-> @@ -29,5 +29,6 @@ struct pmic_glink_client *devm_pmic_glink_client_alloc(struct device *dev,
->  						       void (*pdr)(void *, int),
->  						       void *priv);
->  void pmic_glink_client_register(struct pmic_glink_client *client);
-> +void pmic_glink_client_unregister(struct pmic_glink_client *client);
->  
->  #endif
-> 
-> -- 
-> 2.43.0
-> 
