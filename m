@@ -1,99 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796170829;
-	b=v/NTmslweP1aLHOQEaSIrFjeJUtZQ2hr1VyaN6bt7WFUB23Y8ecMZkPToBC98qxrMVZR
-	 3BkIHt7Z6yR2MZ+rkaDGxGnvIFX0rh222kS9/fBnjP8Nwsyta0u1+m28G/V+RblP0WuU9
-	 Ou+Zb2iXcCArJjfz2WNyFwa3W5wIxzI4VF/aZYbhAVHOnIfAiRCJll2XF6lkxSeMmY7xH
-	 20a9Ft/bdmSYt+nFL0Vt8BnLgWBuVtSMpUGxGhCv28lPnt38i4nGlwClqqs23vpRdY6EI
-	 wbUmEC/hZww9I0H41IAtZ6NKeHMscdka1+577lsTLplD72BhYZsU9dE5YVooN4qQDmg==
+	t=1796171522;
+	b=BqNpsnsQ3nnMdHWwRO5HDFM55wpDd2zuMhPtz63qfc7qZ/7ZbqX+eFCJIUQHz2WMAzCl
+	 YgdYy9Bg1xvTLeDKy+t4RAJMLk2b6Y+IfGya0dlI33TfshkSEJX3/iJMRPu049RzBV6tJ
+	 rD+E5HV8fku3dFdbn835078gE5zO9R7kIQXgmU2aM35gDBBp/XmunYwD4tycNyEAwqhS1
+	 /rYmZwJ0hLA7nhowKb//ODaNe1QDJCd5WhHyYkWf/1dvO3BB9SCFqjKXuEPcrUYu1K1ge
+	 n3awN44DfWsoyF+QwNCERcMoTSjdEkc7CJDadbeddHXSxbEwYcbAjwwQnWZZ5tlhTfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796170829;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6diwxPt/WpiIAVXK9jyHzKkWOK5hCDcregGoPkKQwio=;
-	b=Im162RYOlnF9w2FTXlyOJVdaY8s/GAcrvGh16RjtnAyknyFFqXOTQXT5Lk48ukZaa5T8
-	 Y52B6K/iibsuZikkt7Bs/xl7S4ju5lWokZ91/FZvwd81ne59qoHNNwEvtDAqbJn3TfK41
-	 //3SSATsW0cl5Yh/auHf34Xlh8rkWtfI3320z+ZFUL7BGL3P4/JRcqIjsMvzf4zUJXlbc
-	 lHNXKxtfrasFPEyioJfsGYhdylBdHcM1arcRLDPcyYZ+gT45MQTP+miwFSiVZ5p9tNJWs
-	 wc/wcETqSdEOuCyAjaWp835rjHo7J7wzxMJdl2MBvJaMbJfclkK3MGXvEKReOGXoPHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796171522;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=AGFdsZgE09ReSA/+R9JKsT9bAbSax2vv33jjEU+K0Cg=;
+	b=g2AlD7etOa084/SBWlKVYRnZUpwauLjmscCrDbIRKpONm7Dwdqxf62NnhoQGVgNqCfDo
+	 d3u2Phf4Kuew74ijven1Gj8r9nnGZ0hElDqGArTm79uXf4S9wOIiY9BSnqb/nHpqghKdr
+	 3Ao8MQTi+zCLcUVX8eQizW0vVK8lRkh4tEZv2CmTVZp1t3DJjkUuUOBP65pFEOlHlmDMp
+	 2MfZWoqjPIefe6LIMnBs9SvFgKdhinsXijXbH/e/B4Wa28UejSlskZ27amX8b6Bzt3lBC
+	 Yi69l1SjrdzpBqVF/Hftc+RzJ7n34CO0osyg4kKjI+f+AdAsGRS6dFxYIMtE+3ZuwYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XiM94Um8;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D813B60A2633
-	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 00:20:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D813B60A2633
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b="JvP/8zTn";
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2C11A606A31A;
+	Wed,  2 Dec 2026 00:31:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C11A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XiM94Um8
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a358881793so6611544f8f.0
-        for <linux-arm-msm@vger.kernel.org>; Tue, 01 Dec 2026 16:20:28 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=JvP/8zTn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796170827; x=1796775627; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6diwxPt/WpiIAVXK9jyHzKkWOK5hCDcregGoPkKQwio=;
-        b=XiM94Um8F1NgL4RCX8eA073skpJnpHs916c2a6YQftmRYNWrHVuZT+MX0EM0aA3VZC
-         4DUs1xzBmGUMLq80S3l6NNuT9PBuvREqnkSxquwmNGF+8DOqsOIZipGjEE/l1IyGjQMW
-         /ibfe//s1ITVRk8fkhX6TPZK1MmiLQrKnESNkmVPkSZ4Ja1XkoQw+pvmNSLnYUZFRJLC
-         aCTWTTzrYKAtsaTo1WCFVz9sTQQ9eWJtntdHo1S+RV2SWCAIka2tcfGqZREB85Vy1LJQ
-         gOOKz+WyTxt4eyaU97lK5KuLD58GEo101yDUgdhJHlRvCA8XLGdxzXVvCpFsGr2bdeKA
-         5ksw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796170827; x=1796775627;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6diwxPt/WpiIAVXK9jyHzKkWOK5hCDcregGoPkKQwio=;
-        b=OHjuKihBamKRTDKJxKD/JHU/7cPecEds62I/h7tcubAK1LcjHRQw7RUe5OfuKIOW/a
-         gsjeAxBDHSFZHrxDhVK6jKdgx1lszlK8DRYt55ktH84gTcmpEHxIztmfwjgQO84sqmit
-         YrRbinWQZN8f08a01DIp2KCx3kPJu7y4th0FDkFLRP30e7S/rzmAEi227K1Sv6/tRpjZ
-         oT8FFCpZ1Rq+eR4XS90sXUpSz9ulg5CchGY2fYx0CSticCRsge2Dkm+iTX5N1AXcl12U
-         liCG2mD0Kq8Xx3eh8qfl964hbfN26TqqnWZp8qvz8n50xhkTNlRr6zsNcADPP4KCeevi
-         EEGA==
-X-Forwarded-Encrypted: i=1; AL+hErGS6+xNX35G0zkJ7pktlbgpjbJBlojejr6iMK/pLX5P/PMSpKSus8MT14hTUEdZUekSLylyidTY6X0jyk34@vger.kernel.org
-X-Gm-Message-State: APuU4Z8KR4DgDD4/axVgl9+9PJY0q9eXHapUymV0aMgaOdNJnueECGX7
-	c9q7YjH2atbOKQQ02E8zWUn5ef7CI2M/r1b+mWwr7gZ6sO4qPYTDZT49
-X-Gm-Gg: AZFdTZfgwLo+ovQc5kzZJlSC7tCmbHVHb3i5zTn2RdiCDG4YQgL6fjNbmG3lU9qzP2S
-	kqAvU4D4Pat7/SwFHOj2OU9Om8EyKC9xSO1WaOHFcnZyrp7YwNFFeh1zCLfM3Tb/IVDlEsnQZ80
-	5ScNTLe1a+pXsTFe0+yEJtrUXZeot4PEES5ppNMw4PtwQKB0AbX5t2gJRWwnqxC5G2nlCSrUU9C
-	ok70U6KujRe3MrmzsoKIXKtiiCJaG0fLf0uqA/zS2Dv1Dn8wfR9b+WDc0pUMEuTrbKrfOER93la
-	y26obmeox7UCC5p5f8ut3s1UqNE066eUmg/YN1g8rfzloaGjhRw/B+AYqHD+YnCLAQdtkXsFdpX
-	udLAnDQlIEGWjoloDUtlHQJexl2bZaBsNw/6napHqC1Xz7eemXfgaTYFf3l+sIUu1ftoNUTMirE
-	Ju8/GXZn6Q7nE7rpu76CsT2NTk03DHcYAPB+s0OymUxL8tsskOJRL8SbABKiAsRYxSE8pad+Qc/
-	bA0bLl0qq1mam9idZLAj3ZGF6Gvj008n6p9wNkmsBFpD8ZJJyGy1jAoZqLqOmCKBEqnB8RVlbkZ
-	2o/AZnsdxuZ6NkzOsaoVEVoelnIGOlBdIJU69R46gzvwsSFSU7TgYWVHuEMZvIhbPmo1TBVjfmA
-	=
-X-Received: by 2002:a5d:64c4:0:b0:48e:7b12:ac9f with SMTP id ffacd0b85a97d-4abb5fa17f2mr79774278f8f.40.1796170827142;
-        Tue, 01 Dec 2026 16:20:27 -0800 (PST)
-Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b9add26sm73933670f8f.44.2026.12.01.16.20.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 16:20:25 -0800 (PST)
-From: Vladimir Bely <vlwwwwww@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>,
-	Stephan Gerhold <stephan.gerhold@linaro.org>,
-	Nikita Travkin <nikita@trvn.ru>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=AGFdsZgE09
+	ReSA/+R9JKsT9bAbSax2vv33jjEU+K0Cg=; b=JvP/8zTnMm4ehwOE88JFVuHAL7
+	XoRrD8Bg3l3uQYGC4fUAaHSdHG21Ghmy3BDKQZdIi+EbeSF5XU7bzUn133aeMdsk
+	IsA3MuC5R3GWmB/uc471SxOrFAK9jbYSu7lVC1yaMkvY7Im+ratvYEi3y3K9m2w1
+	sYznMQFLrfKoQfFbo=
+Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.184.233])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgBn0yf6Zg9rXXwZAQ--.1995S2;
+	Wed, 02 Dec 2026 08:31:54 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: srini@kernel.org,
+	broonie@kernel.org,
+	lgirdwood@gmail.com
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	linux-sound@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] arm64: dts: qcom: msm8916-samsung-a3u-eur: Enable external cap for MICBIAS1
-Date: Wed,  2 Dec 2026 03:20:23 +0300
-Message-ID: <20261202002023.441356-1-vlwwwwww@gmail.com>
-X-Mailer: git-send-email 2.43.0
+Subject: [PATCH] dt-bindings: sound: qcom,sm8250: document widgets
+Date: Wed,  2 Dec 2026 08:31:54 +0800
+Message-ID: <20261202003154.1321334-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -104,45 +65,62 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgBn0yf6Zg9rXXwZAQ--.1995S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7tw1fuFWDWw1DJw4rKryDKFg_yoW8Aw1fpa
+	93CrnrKF9rtr1fu3yIqr1xC3yfZFn7Aa15tF98X34UtFn0q3WSqr1akw15WF15ArykGas8
+	WFW3WrZ5tr13CF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvCb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVWxJr0_GcWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xv
+	F2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r
+	4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kI
+	c2xKxwCY1x0262kKe7AKxVWUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbV
+	WUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF
+	67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42
+	IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF
+	0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2Kf
+	nxnUUI43ZEXa7IU8fpnPUUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREJB2sPWKIDYAACsh
 
-The Samsung Galaxy A3 (2015) uses an external bypass capacitor on
-MICBIAS1 (matching the downstream vendor devicetree). Without
-qcom,micbias1-ext-cap, MICBIAS1 noise drowns out AMIC1/AMIC3 capture
-(noise floor ~1850 vs ~55 with the property enabled, tested on
-SM-A300F).
+The Qualcomm sound card common parser (sound/soc/qcom/common.c:198)
+reads the "widgets" property via snd_soc_of_parse_audio_simple_widgets(),
+and qcom,apq8016-sbc-sndcard.yaml already documents the same property
+with the same wording.  The qcom,sm8250 binding (which also covers
+sc7280/sm8450/sm8650/sm8750 sndcards) never gained it, so sound cards
+that declare widgets fail dtbs_check with "'widgets' does not match any
+of the regexes: '.*-dai-link$', '^pinctrl-[0-9]+$'".
 
-Enable qcom,micbias1-ext-cap on &pm8916_codec.
+Document the property with the non-unique string array type, mirroring
+the qcom,apq8016-sbc-sndcard.yaml declaration.  No DT or driver change.
+The patch has no dependency on any other change, so it is sent alone.
 
-Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Found while auditing a qcom,sm8750-sndcard board.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
-Changes in v2:
-- Drop patches 2/3 and 3/3 (SM-A300F binding and separate DTB) per
-  Nikita Travkin's review -- SM-A300F is hardware-identical to SM-A300FU
-  for DT purposes and should reuse msm8916-samsung-a3u-eur.dts.
-- Collect Reviewed-by from Konrad Dybcio.
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates recorded in the send report; the design decisions and
+any errors are the author's.
 
-v1: https://lore.kernel.org/linux-arm-msm/20261129001334.988276-1-vlwwwwww@gmail.com/
-
- arch/arm64/boot/dts/qcom/msm8916-samsung-a3u-eur.dts | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/qcom/msm8916-samsung-a3u-eur.dts b/arch/arm64/boot/dts/qcom/msm8916-samsung-a3u-eur.dts
-index 906d31f1ea..7c889ab7b1 100644
---- a/arch/arm64/boot/dts/qcom/msm8916-samsung-a3u-eur.dts
-+++ b/arch/arm64/boot/dts/qcom/msm8916-samsung-a3u-eur.dts
-@@ -109,6 +109,10 @@ &mdss_dsi0_out {
- 	remote-endpoint = <&panel_in>;
- };
+diff --git a/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml b/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
+index 1536fcd96..1745a8844 100644
+--- a/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
++++ b/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
+@@ -73,6 +73,10 @@ properties:
+     $ref: /schemas/types.yaml#/definitions/string
+     description: User visible long sound card name
  
-+&pm8916_codec {
-+	qcom,micbias1-ext-cap;
-+};
++  widgets:
++    description: User specified audio sound widgets.
++    $ref: /schemas/types.yaml#/definitions/non-unique-string-array
 +
- &touchkey {
- 	vcc-supply = <&reg_touch_key>;
- 	vdd-supply = <&reg_key_led>;
-
-base-commit: dde0308a2f8867806a444df1fdd7e685b1c56d5b
+ patternProperties:
+   ".*-dai-link$":
+     description:
 -- 
 2.43.0
+
