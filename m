@@ -1,63 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796251663;
-	b=F5uJAU+Cfck+CLqT5EyQYEaGgqtYWr44X1d0iQB6s2vuwUstgneGaoh1IPLONxLcf4ec
-	 UNLUssUicXcRdyr5Se+F0smeQay+NmzKPoUUSTqtR/GwRwQlvxLFlc5gX22ZntnWtwzrB
-	 VHN1I3xY/fGjOqr1Xh1eliLNWNqZUSnqyGySciN7qsRgLfl0TVzz2wDv8cbJ/CvAX04ap
-	 1j12eAnsG5Cy6xwSw2B1O91+khkl3SlWoG6vunxaIcKwMNprdH4Wu4Oc0++k4gjFYAThQ
-	 OFUOWbjfDVbL3guSWWE7d2AMQ4CYQcVaRdYHTy4xozytkUsujQdxKW6c0cvrExGm7SA==
+	t=1796251667;
+	b=rhoXRTgIlL+IJLSVSSaSI5xP0m6ZhzKkoV8dx3fm6f4+8iHKtrII13FD4tevE0z0Jh4r
+	 CIfWFJ30dneRn2el8hz8m9vEt4sIERBVdrvaoWT7C90hrKtBf7RIOJ7X77O+cYFu2c1to
+	 +XhJALccavLm91LhpB6LlDO4iFv1p/QRyJ+9UoD6TNZYBYE7j/xYnu5QSX9fWI0Ulpx+7
+	 RbCDN5nebId3sYO0c/WDswHQI0Paf515Ijwotz7M6b5tlPHI9TtDJE+rhzQDW7+0OIcDS
+	 Jq8ctAntunonpbTVxdqK12MpMLn0LoaUVKpMkQ77omTMgeo6Cnb1rNZThkcsSl4/oGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796251663;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796251667;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=BCYEVxVIpm6VzbNoCZkqN4tdQSr8VkOzG3vQWv3ZO1Q=;
-	b=DU4dIFaNwZtnOqYz8eaBFFLV/dXFTkg4VXiyLhirAzeuRiSyoRD1A5utf7a6xL5r/VHQ
-	 0jWHK8gtiHFJIgXeQtDoQdd0VW88ZjmSMiNMvndM9bbVoiwA1OhReNcyrjfjxxr4dxzv0
-	 UlTGzqJB9DwbXulcJTvsXXiRFvGJ7F699b+teo/DCO+CWqrem3Nntg6r0nUXnNbv7qitj
-	 ZWnuly2wSFu05lOl9VQHFvO/8qoIeJy6jMXeXafI8PobjeRbZ6UWnFgyRSuELq4oJhs1w
-	 u5Gg/RF4jL4rBwVVHhk+WXHY1G4+WM296fsNc0Znj/oWO8P1SNmvgBiwfq2SMsCgGNA==
+	bh=tJLS5wOXb3JHPLC5HV058EnLei8CVVumvwd0ErP7aJY=;
+	b=izRMUP8ZCmZU6dT/L2nEZ9kpn/uc2PaNerYDr2kwLw7EIWMYYSb685TZ2xarjbf6OAnX
+	 TzZeOqrcCPY+n5K8sz7RJt8+iP7wH+U9erIoe+6iMMpfOU5v9zB1IWiiQBgBps/br3Dud
+	 7vbU4mHPQ2kgXGHj19K8UnFuKve03+6mrornzzKC/0WOiJXfp2W3PhGRwjIo6kqklwlYV
+	 hAyBEHtHDr57pT9uRFgl1CpchneeMMtnNW1ukRzVBSvdbWb1X8Zq52w/Ioi8//qKtd2cd
+	 PzZOen/d6cTYiO4uhYbpKja/H0e06upET/kSRQCgfhPYZn3PxzM79QPQ9xp5WwW3QTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JURYMOHx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TXBzri56;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4323606A33F;
-	Wed,  2 Dec 2026 22:47:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22802606A6A5;
+	Wed,  2 Dec 2026 22:47:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JURYMOHx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43FA71F0092A;
-	Wed,  2 Dec 2026 22:47:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TXBzri56
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A69971F0093A;
+	Wed,  2 Dec 2026 22:47:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796251663;
-	bh=BCYEVxVIpm6VzbNoCZkqN4tdQSr8VkOzG3vQWv3ZO1Q=;
+	s=k20260515; t=1796251666;
+	bh=tJLS5wOXb3JHPLC5HV058EnLei8CVVumvwd0ErP7aJY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JURYMOHxtFxnyxECWrrIgH61nlsgSli2CStcKJVwGY58OycUV8hBx5xMjIWdNLP6G
-	 iPHWSQVQCdiBxUpe6I9Uch4KphkpzqclMfg4zj0L+KzqA8lA+Tnb11qfx9Uok3v4DO
-	 njM7qvtdbMGHzuzXXieHvBDVrzqtrprv5UvymUr3jzf8P2DERpTVka4r0PrPebl51x
-	 ECx+lpySNuXZOg6h2xJcXY5jwwvjdsQhLj7b6aE7txpSbn31gcLPlUOgRYbbFRYihg
-	 V3h04LNGHMf27BRu8GDHM5XygIvgibVZTNa73EMRxjpJx79CtdFIEgo1xUrnFS0W2n
-	 Nn3NiMK5V0rWg==
+	b=TXBzri568ihJSnsDYWXYEWqu1/JtRsGwei0tybptAxe5cYIMPsWfTrzE3ShTs0wcl
+	 7FrDIgkTkGd5TsqMAL8J6Vxjxotu0lz2v9EWyA24hTEMjVGxGqWokdOuJfWlFyOUpJ
+	 7tQkeGLKZNMK6IR280+g6e0Ouf5FuGtBssee9FNeMhoPKAgMHCKUURoBkDaj17tow9
+	 4ho7OlZqU3JPl58La5FIy02AlLiziKoYGgcUCzhCGSeK5wNuxleshYatlYlJmB0ajc
+	 2RxIlK4Vjc0qb74kgDgGTQjo7+bGOzp6cx0UTpgOw9H5+TwdNEY9NEixJZQfRZGxRE
+	 5moxe6zhCcRfA==
 From: Bjorn Andersson <andersson@kernel.org>
-To: konrad.dybcio@oss.qualcomm.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
+To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
-	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org,
+	Chen-Yu Tsai <wenst@chromium.org>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
 	devicetree@vger.kernel.org,
-	alsa-devel@alsa-project.org,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: (subset) [PATCH v2 0/7] arm64: qcom: enable WCD9378 headset and DisplayPort audio on Glymur boards
-Date: Wed,  2 Dec 2026 16:47:20 -0600
-Message-ID: <179625164021.296460.11741841288081271642.b4-ty@b4>
+	linux-arm-msm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	linux-usb@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: qcs6490-rb3gen2: Fix GL3590 USB hub port numbers
+Date: Wed,  2 Dec 2026 16:47:22 -0600
+Message-ID: <179625164005.296460.83212562277213489.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261127155520.358909-1-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261127155520.358909-1-srinivas.kandagatla@oss.qualcomm.com>
+In-Reply-To: <20261130113021.611298-1-wenst@chromium.org>
+References: <20261130113021.611298-1-wenst@chromium.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -71,23 +73,26 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Fri, 27 Nov 2026 15:55:13 +0000, Srinivas Kandagatla wrote:
-> Wire up the WCD9378 (Tambora) SDCA headset codec and the DisplayPort
-> audio DAI links on three Glymur boards: the reference CRD, the
-> Lenovo ThinkPad T14s Gen 7 (Mahua) and the ASUS Zenbook A16.
+On Mon, 30 Nov 2026 19:30:20 +0800, Chen-Yu Tsai wrote:
+> Per the USB device DT binding (usb-device.yaml), the reg property of a
+> child node under a USB host controller specifies the host-controller
+> port number to which the device is attached. On an xHCI controller,
+> ports are numbered 1..MaxPorts across both USB 3.0 and USB 2.0
+> protocols.
 > 
-> On all three boards swr2 is the SDCA primary and swr1 is a DATA-only
-> multi-master dependent (lanes 2/3); playback and capture run through
-> the LPASS RX/TX macros.  The WCD9378 SoundWire port-shaping arrays
-> live on the SoC swr2 node in glymur.dtsi since every Glymur-based
-> laptop uses the same codec wiring.
+> According to the Renesas uPD720201 User's Manual (Hardware, Rev. 2.00,
+> sections 3.4.8, 3.7.2, and 5.2), the controller exposes 8 root hub
+> ports with USB 3.0 SuperSpeed on ports 1-4 (USB3 Compatible Port
+> Offset = 1, Count = 4) and USB 2.0 on ports 5-8 (USB2 Compatible Port
+> Offset = 5, Count = 4), paired across connectors C1-C4 as (1, 5),
+> (2, 6), (3, 7), and (4, 8).
 > 
 > [...]
 
 Applied, thanks!
 
-[7/7] arm64: defconfig: enable SDCA class driver and WCD9378 codec
-      commit: cf58c9bc9519563bc429b37a5bc6345428ed6df9
+[1/1] arm64: dts: qcom: qcs6490-rb3gen2: Fix GL3590 USB hub port numbers
+      commit: eba979cb2d943ed1b4a3c60e6294ac6b563c7905
 
 Best regards,
 -- 
