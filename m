@@ -1,130 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796200457;
-	b=V6RXe/JDqcMDjv13a49EXvQNjl1JBPnzk7Zh6BOgmR7oH+PvDptYTAHLB/G0BPMspiXZ
-	 8mT98/aHHaivxL1L1+U/0jpJdKSBy+DJUwLIbIZ2UZMU5wDPhRV70o0aQVo/MtX7yXDmx
-	 /u3f1DJ1Fs0rbNVIyK5xonIHDJorJOaE8Pw+cbF4NuG9GSaj8T1f3bY5w7BnKTDZ1pxwG
-	 GCb4rECMNJMsGgiG8KnkCCuiVazey4/EfRLRq2RLrgHJR2SIcmiMadN4ptRsuJAckAUod
-	 Lfj5lisDaCqjIXz367uf2XewMgwmwTj1scitxlELJQz1nItku5NwtI3AZac7x+J+cmw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200457;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Yw3IB1vrryucRduKdezDCwIzq8wRux9TiSfdud4igCo=;
-	b=mUUdvtB8yILO5PAebT1bNiq3zdsEp71HCTgL60S+oUyCGdsc2Vy3qbXbHno3E5c+g7wf
-	 INHGSW/OtxE/QCoVJJILRlf/y6bpAgDbmgt8XHA1hESb81/Wr19YjCjJaZYiMQ4aEt7NH
-	 KzhfY7H2oVIz65/N4eFODMHQgt0Nj6ExZciDGN7a/E4hUOlCYTHyZJTBB4+F/sntSOZkq
-	 9c97h0KsTkiT+Nr48l1W+iKYfKdJ2nMu647Q8oLcUAfIs/p0sd/qPP87oJkp/uBUdNPu+
-	 P8UU4NJJDe9PUtkI07pEvvMjmNEazJnfuFmKTnYscWqqtDMqgNRnICiZQ7w+G5jvQPQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MKvB9iXV;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="dCCmOcN/";
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796201053;
+	b=L4aXocin2JcaSUjzJC70i1qnMJNsac1kYdjmffJXYt9Y9+FqvLmajILRkXVzvkZlCaTt
+	 b9OWrm703o/uydNfqlFJCU2yIPEnMgoE70RHp0+lXCOcOrpZfto/zEopeuH5nXMgih2Sr
+	 +V8oFIWRlO7uphP5kjEBTr/W9Ot1bXkaB1MCehmOm0xOXIzEVxj1BN8Cs5hpzouMGB7fc
+	 DKSE70+m9KJrsrL10tPF/TZsaTZdAaX4jl5Fgb3HNDtPw2grELIZTdHrtl+4eRVN+q6oT
+	 RM2cSGq4AT5u0fsDa7QTq9MMIDTLd7lOP+pUZE5/cf+ZgamFo7PlUd0qVmEZdnVNDdw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201053;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=5iDuFr3g72Bv4xR3UDv1vW3Vgt2BCduz8ZvJPpW3bEs=;
+	b=dR4a+AS0D8q0VN7bsMwXjB7ACHTB58wYF/w9eF+m+j28zs0eKdiH6YLzsBS0rHZ6+/nf
+	 mSQMltG0VQr+BLaMxcq7jzqa5ZFPy4QoAKLUvdaG6svRcs6dEkiuonK/pQRWL00f/tRhb
+	 jPF7gpi6kJX+1AkEY60S3sd4T5Td1c3bx3XAUL8Kh4tGc3c9g+lLUnDH8vyJvfRSlgrk2
+	 82iNEe6GFl88hctrzAmNlpjQpdgJNRrBVErRG0XsJFA3iVZOo+AgbpLp4rHyPRv9KMJA2
+	 h09xT63iY/deUgdP5dyLmx8S8daK6g7YC+TnFoEdGepTEGq1/rVdHoMjK4hl7wPODvg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFc58Qxx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B81606A322;
+	Wed,  2 Dec 2026 08:44:13 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFc58Qxx
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796201052;
+	b=B8QByVeNWdGIXhaXSgbu3gfdyOTJ1qB4YNK7Fza0Cn7ehKrxhZpE4KCk5et63pIJuc3m
+	 tdRzOpCyFQomE5MaFz+5jwlUBIzmft3w4dd3jwhBtHoGUiJk4as44ZQEeYzlGzXrM4Obd
+	 XlPYvD0J/lHuMWInDX4n3dNCIKjgnx28IeJ8yK8Fq8suX6vRsUWSDQMXxJGXCQw5ByLL8
+	 iU3sCDmZgJjOSW5GmMxQR1HXyYS6OQYgXcuz0IjKkVCSaRmyo2xQ4b/4mPkScoDlQs4AL
+	 nMkAa0sMoGbeJ7aMKs0YvWdt6/yjWfIxb7jEVm7ztDA39VFkEB0ytUVgrAKyfoK+QQQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796201052;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=5iDuFr3g72Bv4xR3UDv1vW3Vgt2BCduz8ZvJPpW3bEs=;
+	b=pnlawePkVuCuGQkdNK1tKMVva1Og2cMxDpFwC7lL0vmx8Tw4iE/tUvVytMAncPNFqKs2
+	 GSvICm8fbUKmIn4osOknrnmWZUsHejB763XwdFL1wMcijSjXR3qIMsZSysD25Ba4aE1Ai
+	 LC7rsd+/pn+ehh0B5M+zenmieeK8qLNMGhoeZYERv7CvCcM8TYZJxveC1x1hu7NYQT87V
+	 mZr5AinVvvAzNdkBMSZCteUUlJLp61JiwRC2U9WpF/ehMqgN7eRm4KqQ5ssD3alQA8zp3
+	 5Rqy5n1TqShhQ5Pbwn88G9sv2VZQ0JOPeURP/vzZx2BFQfjC0YrYCI1fqofG94oOVtA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 108C8606A6A2
-	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 08:34:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 108C8606A6A2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MKvB9iXV;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dCCmOcN/
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26p8993576326
-	for <linux-arm-msm@vger.kernel.org>; Wed, 2 Dec 2026 08:34:16 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Yw3IB1vrryucRduKdezDCwIzq8wRux9TiSfdud4igCo=; b=MKvB9iXVReB7pIGa
-	kl800lad2Y797RKK9HKV38JdrKMgedsT8gWIWP78hy+50Lzhw4XznBwRHGG90mn6
-	jXzV9JjB5WdwveDNv+lbhRl7LtEb9SDNQVGGZIJMxT/xZncZIrENHJpumnWcQPcc
-	iwWsT7p0FM436A9lCvzIfoPHwBwXrfzUkWO3LjAlPS83G+UjOj4/FtPVqeYv4lKu
-	ioJxkKxzfysQgxmv84cap1RDgchBdiGNaaWyU/GG8ZDwp1I9VribbuRklgri7y1B
-	p/zh/lHuGYrl88aBCS0ZZoZgBMwNjaThGGRCR+yYjG3sRfAzC4uO1hiAhJtI9cRR
-	jsMFPw==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja3aj2y2v-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 08:34:16 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-949b0d3232fso1721367485a.1
-        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 00:34:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796200455; x=1796805255; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Yw3IB1vrryucRduKdezDCwIzq8wRux9TiSfdud4igCo=;
-        b=dCCmOcN/MkEXCB2ciTXJbZylxVDvCTChJjruMXQRzymjTpv+Hqwzkv1uO2voYagR91
-         K7SW8Lk+rEL9AjBnSYzIHnLbQfANd62mCc0Ce6k7p+QFrmyUcfQrkXDUov7CLC/yVnCk
-         pOdGm0nngLg+4klLPh4Jf5CHKE/o5P7HV2llu9kVAXn38qGmhCFYL3vhQrPTfgVi6V5a
-         CrrlWYF6ooSwtxbBEr35fq5PMzdiEL3QPLyYd48Rmok2jPJCfhyxnQrQiDIY4uznVcN/
-         ONWzoPaohqCyU154IdIiklg6qr1rMjfJ+YE3ZAsPmkaPRrEE3fTPGz6Xvuw809IAe7CF
-         cVYg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796200455; x=1796805255;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Yw3IB1vrryucRduKdezDCwIzq8wRux9TiSfdud4igCo=;
-        b=LQIfCWyLl+U+xGrNhg4nYuazCI+eWch0fjGOVsl/5r53jBQ4uZ7UBwRaHk+5ZazQkl
-         wwZFhMudFsRUBj1edCouar090delCKQkr/CtjGZpXYsGcsDFlCU5qz/ESAy9N5foO9dt
-         xkJcCOzXFh3TzSCKmz6HXIuEIgW2C7frCwjxnwYTczBopS3+tqOaRxbknSTkvt5iDO6u
-         WNWhov+DqqXOiUk7appKxjzzjbx7dHyhuUmMQtRnp1p1+OzEEHn128Bt4X2XRUC10YHC
-         EtDkQ7oj2IxlI0D33naYLA6J6t/paK5Nd95jP+CCPuvB7TPxRAz4FA1Bhp/LZgzIBhJ9
-         TAwg==
-X-Gm-Message-State: APuU4Z+NIH22T+gb2Vnn93ctAsOYceF2T2VPTzZERnP/mA+FFIABVsVX
-	ZrU5oucrt5btdGBxbRjm2Lil8TN2OEj4LayLnTJoeaxFPYhHf4wDcG0M5Qqc9Kvk+Tcs7rWzowX
-	qNd38xc5BIh8XypZszdk1AzDwcFll7lyoNA9Mldcz4W1HCg+XeOD/LNJ997W1qn7hsP0L
-X-Gm-Gg: AZFdTZdhtLioMgRrJ08ZF3wtRTKyjQHVyoiQQw1o9Fabw5aBLhYzUEM7ZGIpZhzsa9c
-	2yaVxNE0iwy8hMsSu80iSzSsU4uDcKxAMjT5muD/yXgj/AOa7J+HO3jWAq1DUQxoQgNuwgqX/3K
-	IgLAQfkC0KY+H0FdioVWtmfikhIJ458/tKgB56G9Dg2z8hyFWht6TqucGAJqXisd6iPq623h27F
-	Ai8dvf4gSDC3Ec1iWWi7Prsq/DzqGO8ym51LBef39DIVWOp1NkK0LSnlXLUCu8CIv2+qA0anCIX
-	JnlVDeCertlTOgHMuyBcu9/xiBMhAQPS8Zq8d+mVZ/OUtFS9SNVZV6s7yv07l0ZNDt3aCI/PDWb
-	EfXsOl4FAOaIDabS7lVp2k/gWvGNLsErJTre22ftq5x5xq2refuXL+dJdk2b2g8ozce7IdMiPb5
-	fty3yla01nl9fHSmpuItcN84pdbpUe0BMUKZuKpzCkVQ+SNRNU3bDxPqcyJBnDYw==
-X-Received: by 2002:a05:620a:458e:b0:949:5dea:16b0 with SMTP id af79cd13be357-949bac9bb0bmr7737666785a.81.1796200455075;
-        Wed, 02 Dec 2026 00:34:15 -0800 (PST)
-X-Received: by 2002:a05:620a:458e:b0:949:5dea:16b0 with SMTP id af79cd13be357-949bac9bb0bmr7737661785a.81.1796200454617;
-        Wed, 02 Dec 2026 00:34:14 -0800 (PST)
-Received: from brgl-qcom.home (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bba6a0d65fsm601416905e9.3.2026.12.02.00.34.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 00:34:13 -0800 (PST)
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Luca Weiss <luca.weiss@fairphone.com>,
-        Sivaprakash Murugesan <sivaprak@codeaurora.org>,
-        Selvam Sathappan Periakaruppan <speriaka@codeaurora.org>,
-        Rajkumar Ayyasamy <arajkuma@codeaurora.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Martin Botka <martin.botka@somainline.org>,
-        Srinivas Kandagatla <srini@kernel.org>,
-        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
-        devicetree@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>,
-        Sricharan Ramabadhran <quic_srichara@quicinc.com>
-Subject: Re: [PATCH 0/7] dt-bindings: pinctrl: qcom: fix issues in pins patterns
-Date: Wed,  2 Dec 2026 09:34:11 +0100
-Message-ID: <179620044930.5020.3927372950050993951.b4-ty@oss.qualcomm.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261201-pinctrl-qcom-pins-pattern-fixes-v1-0-4cc1a5c7ef72@oss.qualcomm.com>
-References: <20261201-pinctrl-qcom-pins-pattern-fixes-v1-0-4cc1a5c7ef72@oss.qualcomm.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id A94FC1F00896;
+	Wed,  2 Dec 2026 08:44:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796201052;
+	bh=5iDuFr3g72Bv4xR3UDv1vW3Vgt2BCduz8ZvJPpW3bEs=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=dFc58Qxxwayn2/pu7mlLqL6PXIaw00MRIdvzYXwfj23zlmPJ2arUSe8SrwlB49gJi
+	 OtUvzRxJz794GQNIYJQhwRBMewuBau0CRHR5sRz5ngpcAFjRXDnWqaVy9ZENuM4pg+
+	 EOrUIz+AQtfeaOXc0YHk9X8KREoeaVN6qFWPXsL4DyJLBwXO7jNmA4jHJavTl/iYYM
+	 +Ru3XCH6UkXXy+Rb4SDjZS/wKK5tdmMR9XXnFCu2g25nhjDwf3VIXPjFc2uXtfj76q
+	 6rJZ8l72Byf4QF3X3qGhkMkyq1S19tE4xkBbKdH5D9gExfjupOs7XVH7Rn8YmIMu5E
+	 6Gy/8sO2jYL4Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0910B4F323;
+	Wed,  2 Dec 2026 08:44:04 +0000 (UTC)
+From: Manivannan Sadhasivam via B4 Relay <devnull+manivannan.sadhasivam.oss.qualcomm.com@kernel.org>
+Subject: [PATCH 0/2] bus: mhi: host: Do not abort system suspend when the
+ MHI device is busy
+Date: Wed, 02 Dec 2026 09:43:55 +0100
+Message-Id: <20261202-mhi-suspend-fix-v1-0-451bdce5733c@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -136,58 +86,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=Y7xtIReN c=1 sm=1 tr=0 ts=6b0fd808 cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=gDogOLyY-4KLuatRMjsA:9 a=QEXdDO2ut3YA:10
- a=NFOGd7dJGGMPyQGDc5-O:22
-X-Proofpoint-GUID: SS6U0nWPfN4V1Ez1PetDy8Qb_9vEBm-A
-X-Proofpoint-ORIG-GUID: SS6U0nWPfN4V1Ez1PetDy8Qb_9vEBm-A
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzMyBTYWx0ZWRfX2IDVNalnAgAW
- 59FfbZFjOLOqahHNwXkiKmudV7UcASjlTMopPYllYdi5iOlFoaYoVDnrsxwMut6FPpe4YYII/iU
- YZ4+6zL4TuB9JAWG3tdcc7JUbsgO+T8=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzMyBTYWx0ZWRfX6X7R+GFwvnSN
- XK50ITZL03pJJW5K2QT+vJKbpdB/DO8pOcYDQ5fk6JD0B2bCn1Xs3EFTDjNNwaoDJwQYLB9uLib
- Q+L0cGlahTwK8Ki+zTqcOhCiyVE0NuS56P1JqAFPcXBZvVk26s6GLHeCMABp9lI1h+ig+xjIaie
- 1Jrk4OZIGLMVFK4d1lA9tFMW5S2jiID1PzslmvNxrucwu8DBeaJ6bbvhPlk8vnqI2j06zYLPrnT
- epjawqBcltMeDhZCZRjgarvjIwuYYinWC/pER2Lq+ZS3qP/BkxVNjDcU5MjWTpWsYxu+2cywm9W
- 0qd/9y4nHBXA03NFfTEpdDAAY9YuQZSan5r3svZdAiecKaqyvw8vMs6VXwPOHb0U26LekDulHHT
- XYk1v1gB60y3ndhe3rUfwteabu+vma2iP+YTnalYXaXsWMf5fP8Te8rjcdLx5+LPO43DP//0OH3
- L2KjJ+5iVWA/hp0MkLw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 suspectscore=0 malwarescore=0 clxscore=1015 spamscore=0
- phishscore=0 priorityscore=1501 impostorscore=0 adultscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020033
+X-B4-Tracking: v=1; b=H4sIAEvaD2sC/yWMQQqDQBAEvyJzdmDXg0S/EnIwO504ghvZiSEg/
+ t1JvDRUQ9VGhqIw6quNCj5q+soOsa4ojUN+glWcqQlNG314HpVttQVZ+KFfHi4BEpGCSEduLQV
+ +/4vX28m23iek9y9D+34ApVCA4nMAAAA=
+X-Change-ID: 20261202-mhi-suspend-fix-a80ed1ec0dd9
+To: Manivannan Sadhasivam <mani@kernel.org>, 
+ Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
+ Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: mhi@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Abel Vesa <abel.vesa@oss.qualcomm.com>, 
+ Len Brown <len.brown@intel.com>, 
+ Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1713;
+ i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
+ bh=2VVmi4atJdKbt06tYU+GCm9g+0MK8JEjcYGIxW1aUKs=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrD9pRj+Aiu70wXKcGjzuQWIxZWsNX5hF7hcR5+
+ ZkOH8z1DA2JATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaw/aUQAKCRBVnxHm/pHO
+ 9W4fB/9zN1Cj4WPe5TVnsev51MVMrotgRXjVXOhzsW42tgiP65yironXCXletBC5A+NkFPFM/4f
+ 1CUJT4+hSdu4pWquM5uHXwDFAavbNNkHqFU1/XOMprmZa6Mpw99qaRoqWbJ4GdeOqDz9GKMjD4M
+ VoLn8iXkZ8Qz83tWLDmOBMjHTYoVBUP9ToszPs+QM867yQErITCKvmbziLDqpKmHRhTSJ8NYLFU
+ cwqJxaHqdFhFFbN/LJynSJy/PcltyeFdLRhNQVFGqDkOO0R9q34h4uVkuPVcT8ikUa7uZbS2X+q
+ qPhtq7eeU6afzhDYywuIMkCp5nkmuU3Mw6aY9CBDQ09MmHCq
+X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
+ fpr=C668AEC3C3188E4C611465E7488550E901166008
+X-Endpoint-Received: by B4 Relay for
+ manivannan.sadhasivam@oss.qualcomm.com/default with auth_id=461
+X-Original-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Reply-To: manivannan.sadhasivam@oss.qualcomm.com
 
+Hi,
 
-On Tue, 01 Dec 2026 16:47:50 +0100, Bartosz Golaszewski wrote:
-> Fix several issues in the pins property patterns across DT bindings for
-> Qualcomm pin controllers.
-> 
-> 
+This series fixes the system suspend issue reported on both Qcom Glymur based
+laptops and Lenovo Thinkpad T16. The MHI driver was preventing the system
+suspend by erroring out the suspend callback if the device was busy. But now,
+the series tries to drain the in flight uplink transfers and proceeds with the
+system suspend upon timeout. During resume, the resume callback will recover
+the device if needed.
 
-Applied, thanks!
+This series supersedes the series from Len Brown [1], which just ignored the
+error returned by the suspend callback. That lets system suspend proceed, but
+the failed suspend has already cleared MHI_PCI_DEV_SUSPENDED, so the resume
+callback bails out early and never recovers a device that lost power while
+suspended.
 
-[1/7] dt-bindings: pinctrl: qcom,milos-tlmm: drop nonexistent gpio167 from pins
-      https://git.kernel.org/brgl/c/51d29b7964cf64546874329176a5e0b47c2841ac
-[2/7] dt-bindings: pinctrl: qcom,ipq8074: drop nonexistent gpio70 from pins
-      https://git.kernel.org/brgl/c/27d8465570db8313352a86db5acf0f970a2dbe92
-[3/7] dt-bindings: pinctrl: qcom,ipq6018: fix the pins pattern range
-      https://git.kernel.org/brgl/c/2e52e0a65a791fd6f44e3ab5e481aa5eafac45a3
-[4/7] dt-bindings: pinctrl: qcom,mdm9607-tlmm: fix the pins pattern range
-      https://git.kernel.org/brgl/c/a7b1e45bed662a5b8292e3242129d76522de7dca
-[5/7] dt-bindings: pinctrl: qcom,sm6125-tlmm: add missing parentheses to pins pattern
-      https://git.kernel.org/brgl/c/05c185724e4b6e9d728c1d923fab75d1f1120ae8
-[6/7] dt-bindings: pinctrl: qcom,sm8350-lpass-lpi: fix the pins pattern range
-      https://git.kernel.org/brgl/c/561487f66f0f3fe76dac0410367df18fdba6de3f
-[7/7] dt-bindings: pinctrl: qcom,sa8775p-tlmm: fix an off-by-one bug in GPIO count
-      https://git.kernel.org/brgl/c/83ce5ad7e1115b39f71fdd961da6b1b05bf2592b
+[1] https://lore.kernel.org/mhi/20261113151940.2922539-1-lenb@kernel.org
+
+Testing
+=======
+
+I've tested this series on Glymur CRD. But testing needs to be done on Lenovo
+Thinkpad T16. I hope Len can test it on his machine.
+
+Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+---
+Manivannan Sadhasivam (2):
+      bus: mhi: host: Add mhi_pm_suspend_force() API
+      bus: mhi: host: pci_generic: Use mhi_pm_suspend_force() for system suspend
+
+ drivers/bus/mhi/host/internal.h    |  3 +++
+ drivers/bus/mhi/host/pci_generic.c | 18 +++++++++++++-----
+ drivers/bus/mhi/host/pm.c          | 38 ++++++++++++++++++++++++++++++++------
+ include/linux/mhi.h                | 14 ++++++++++++++
+ 4 files changed, 62 insertions(+), 11 deletions(-)
+---
+base-commit: c1d8ed37bf1b82c83c10a390890609e1165bdca4
+change-id: 20261202-mhi-suspend-fix-a80ed1ec0dd9
 
 Best regards,
--- 
-Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+--  
+மணிவண்ணன் சதாசிவம்
+
+
