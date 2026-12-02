@@ -1,80 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796217294;
-	b=FsMUWEdNgaUrmM0CRzh+5mdwqSi2z1kbs4Xo3qki8UBkaRUDraGNz61eQUK+M2SBl2hv
-	 6ZQU03K/gkQl3LIMOdpcbKBN1PDT/TjasU5cSvgr9hbQCP7q9Sf9PV3PgC8ZiH6GCBvrJ
-	 AAqW2zfmfszaGp6WcepbHECPnrUsOQK0ohJoJgL01rJ1v76vmCHCh7KIM/GoKcrBef/al
-	 RmvNq6PN7RZ84/vaozxXaUgBP8s+WFhrqcS4Aou1eQAtrwxjzeAeAvnARjGtLOhJnXdv8
-	 4tV13/qhAYUKo9wiT1yk9avp1qQh3hqbBu3VCMClSxYC2l4yk9zrP5OSN87kymIS/mw==
+	t=1796217594;
+	b=WNG91qWx9OmdLJsGVOf6CvPUT2tvNAHE/f2mSDM4S+QRVH73jyok/66CqAZ/2voUC1RB
+	 4n+eCNcQgVFEQw0P7pzst2V+2YQeMSJ7ss7ReF0u7GF5ai65IyTCgfsi+4GCUyTTtl5ZN
+	 9tNzCidxwM3sKXDbql8AKqBgZjmMBk/+dgo4tj6h8Qs0Tl2vPpl6jO+udHRyuHBJgstM7
+	 dh972A3XQMjA0iC1uqHvG3Ksh7/mrgtBB1q6kLKJMyKSJohoZVg+mAh58tp0yN5rsOOfM
+	 GCWmoxCm8ONJuieGH6hic0ihKgivH+iRWXQ055B1THMbUYGlT4AmSToH3A73/LVanPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217294;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
-	 X-QCInternal:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=iHNozJnUidQRsDa6eLocZxpJ50PsB4cJV5PbjDTjkV8=;
-	b=MGVi4kun3SkgL2PU3hetUKVyKMzBGnDyP7yenUuzh17VPOdOi4Axe9snEMsgE+YS6h/u
-	 Uxai/bJHdT1W6Qa1OIi/0TpscjvDPEJcPVljSEKyEpYpnW2XtkJ81x9FZ9IspajRnwV+3
-	 IaMYZnPW5C85EB0B+TPgoB+U0+Pnic/mr46Vxsxbc/2GmPM1DR5n0x55ToToSMxToIUSq
-	 0F81qSQjJ16nQUzgiBBfhcWe6+oD8iROhGkxskCgUNPTbyITo8tWOPG8OTVQVaL59ilJ3
-	 IzO+ywaw342BcyL0otSQxmzUTGmCN7uUdMTpgUk1lq/fMd7UlyWK5B/foOGWv4t6YbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217594;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=xY7c0XE5kZG9IGAlM6BPqBG8zOCR/MTak8EC6oMrC4U=;
+	b=shfAh1IRMOSYemGzD6dvWzx9j0RGJ594IeLVO4tbprrZDeNLpuTmOI5xeeuEOvQDVPlv
+	 SmnqiIcB6VANLotBmeXxRExIOzex8EuQj781Q6B3Njxgp1VbRFXhONz0lrVf4fumdcvRg
+	 xp6jMkaqmlZ2f9V8Wr5CrpxCS2uKaW80QcbH0LTnXe50kwV/tkAJhUdOAjr4SxVua3zY2
+	 4BM5cXIWMo4Ek6wJgLFYsoprSkI/Qub+e8xC080UiMc1+lhSH+AR45Tz1BlZ4WXJpNHjA
+	 x46OxDl/5AEz9mZLOgFm7abKFyEPZebTW8DiB75BSafo3CHXMG3viEXvYRo1HYActlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CpMYTQRG;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GarB4f2Y;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D630606A31A;
-	Wed,  2 Dec 2026 13:14:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D630606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C6A6606A329;
+	Wed,  2 Dec 2026 13:19:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CpMYTQRG
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BkSac672453;
-	Wed, 2 Dec 2026 13:14:45 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=iHNozJnUidQRsDa6eLocZxpJ50PsB4cJV5P
-	bjDTjkV8=; b=CpMYTQRGWSrEDsjvDeXROj0zO1OgMsc0BmptLR0tIKniE/YtcSD
-	9L+vPK+MO51udIlFuXBUsx0fwz0/MP65eLMaSn6kftFb+H8yThgTPmRbLAC5Kwz+
-	XoZOZl4tORufaq4tnAzY0Tul5Qv5vZRHeL+NZWr/s92WaV1akXzfN2qZSh+I0pA2
-	BRZByxxw3+yq+fYyU6FYGNMn6Cfn4wMhOezqXXyYQi/ploI8mUq4+W+mBVktosyy
-	rwJiiS5GKtQ/qetsDQfsDBJD5xrBozbXKJJlBqoZOr6cBw5t3rL6IWNYUx/i3q7Z
-	b/glYxl+sRCmyIVG5+Ugjy7cAehZJBP/cYA==
-Received: from aptaippmta02.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com [103.229.16.4])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4jm3pqf-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 13:14:44 +0000 (GMT)
-Received: from pps.filterd (aptaippmta02.qualcomm.com [127.0.0.1])
-	by APTAIPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2DECwb1886016;
-	Wed, 2 Dec 2026 13:14:42 GMT
-Received: from shuaz-gv.ap.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
-	by APTAIPPMTA02.qualcomm.com (PPS) with ESMTPS id 6B2DEfgh1886529
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 13:14:42 +0000 (GMT)
-Received: by shuaz-gv.ap.qualcomm.com (Postfix, from userid 4467449)
-	id EA4965F1; Wed,  2 Dec 2026 21:14:40 +0800 (CST)
-From: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
-To: Bartosz Golaszewski <brgl@kernel.org>,
-        Marcel Holtmann <marcel@holtmann.org>,
-        Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org,
-        linux-kernel@vger.kernel.org, chejiang@qti.qualcomm.com,
-        quic_chezhou@quicinc.com, wei.deng@oss.qualcomm.com,
-        jinwang.li@oss.qualcomm.com, mengshi.wu@oss.qualcomm.com,
-        Cheng Jiang <cheng.jiang@oss.qualcomm.com>,
-        Shuai Zhang <shuai.zhang@oss.qualcomm.com>
-Subject: [PATCH v2] Bluetooth: hci_qca: Wait for baudrate change event on WCN6750/6855/7850/QCC2072
-Date: Wed,  2 Dec 2026 21:14:36 +0800
-Message-Id: <20261202131436.3448000-1-shuai.zhang@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GarB4f2Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98AA01F00893;
+	Wed,  2 Dec 2026 13:19:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796217593;
+	bh=xY7c0XE5kZG9IGAlM6BPqBG8zOCR/MTak8EC6oMrC4U=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=GarB4f2YOHQyx0tSkIjk1/UfBKeaSrDFupjnD5k+buF2yHPot6fm4nmh5XNlT4xSd
+	 OildKvgjfrIA+fcZWldl0QZ2fPZqe0/X+6oILI4M9MM3nicTxNya68ZIUjbkxhUoei
+	 E2WBzeMKN69K+s8xEd4W6hOveP66GTPuvoH95OIeo530l/Ep7i3ZtT7a+UUTmlHIIy
+	 XRQg5yv6JAU8V0w+54WL9lvhRGVDOB9NXFi3/d/ujxTWVt/OROXW4h+SiXG53paDIH
+	 XXgUUw6L6FATW+N/zVIKBAJjrgjuMFMSAMTAZQg8j3OsRfugjLuFv9iwYDHZ69TKmJ
+	 jf+iystjO8pBA==
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -84,102 +49,69 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1MiBTYWx0ZWRfX0+PH/xvRluhD
- 97R2cTaAgB9bLQl3Dgv78OlQ4YvGNbnl7KXsKigf9oSvdAllQo1Oyc/fMxW2mXeIRbFAO3gHztZ
- 2IlPnRBnHoDYZuWRRB8XgCbtEqBY8SY=
-X-Proofpoint-ORIG-GUID: WUNZP-bTJDdCjgvrzyOI6Qj9U-0raYax
-X-Proofpoint-GUID: WUNZP-bTJDdCjgvrzyOI6Qj9U-0raYax
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1MiBTYWx0ZWRfXwfH8dtEQoygE
- YiPsjemM3lUa+M4sGVTfS5XEbLaqFP08W1kqA/FdDjHTPAI48i19k3DbzCugHP901YQP6ZmjYGs
- dKmmwSCa5pYPENoaOh5DYPL94zoIcc38LC/Vx+PtrBrkV7iG8XEeR8FZeHRo5i2y9ooMzbBLIij
- uOSe3JDBSvukQNhvyMwHfZdj1J6hNaA/tbHRTaoQ2HtqxQJUJO0Kae09ovK7cVN5ZBUNy9qH9XJ
- 3M5nmOi03QrwJ+SteS/jA4T910NVi1H14oWqi7dYJSDQeV7dtVZgpSXUMtDLt3/iaimM0ctDX6B
- /munq6fzrnbda8N/3AVp9v4q+q0ULJ/Mum8wGFnWoz/LXO9LuBhZ5mE1dZWD5NwvDtW/2PpFwW7
- FP/M40ubddlvswC0hS1lircNHOVRKkH9/yh0qkin8YTtCh9rVF7986Jol4Bc+H+pue2jlifhRgn
- cugWnJFP+tIUQBQR5fQ==
-X-Authority-Analysis: v=2.4 cv=KYBHIgYD c=1 sm=1 tr=0 ts=6b1019c5 cx=c_pps
- a=nuhDOHQX5FNHPW3J6Bj6AA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=_glEPmIy2e8OvE2BGh3C:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
- a=HMeSDyb2hytlkPiQSC0A:9
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 malwarescore=0 spamscore=0 lowpriorityscore=0
- priorityscore=1501 adultscore=0 clxscore=1015 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020052
+Subject: Re: [PATCH 1/2] bus: mhi: host: Add mhi_pm_suspend_force() API
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: manivannan.sadhasivam@oss.qualcomm.com, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Jeff Hugo <jeff.hugo@oss.qualcomm.com>, mhi@lists.linux.dev, 
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Abel Vesa <abel.vesa@oss.qualcomm.com>, Len Brown <len.brown@intel.com>, 
+ stable@vger.kernel.org
+In-Reply-To: <CAFEp6-1xoB3j1QEXZJHe-1ektFxXdg=cr6=mwGbUuX0XB0dEvw@mail.gmail.com>
+References: <20261202-mhi-suspend-fix-v1-0-451bdce5733c@oss.qualcomm.com>
+ <20261202-mhi-suspend-fix-v1-1-451bdce5733c@oss.qualcomm.com>
+ <CAFEp6-1xoB3j1QEXZJHe-1ektFxXdg=cr6=mwGbUuX0XB0dEvw@mail.gmail.com>
+Date: Wed, 02 Dec 2026 18:49:46 +0530
+Message-Id: <179621758635.121678.9242560214471179720.b4-reply@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1743;
+ i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
+ bh=Y1Fm/ns8KhhyKsXPMxEe1peeRsyddCejO9/IzWXLUZM=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrEBr1npDG8Q96ho0qsJ3kOj0Ut4oEcESAaTM90
+ DGWmSBd4waJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxAa9QAKCRBVnxHm/pHO
+ 9fY0CACM8ecbNEs0e34PBOe3H0xMWjbrE5pdy3tetCr2sQb2XGdswJnEJ/MWAKLgXGfajF+ZkUp
+ HFaJvMpZ8rr1zHeU8PvXEWw/LxeNfecHC+Z8RCNZZc2FB4y850uRgHakEeRKkTLjywzWhcPewNg
+ PeUKX0DI67qUpPINevDBQF2DSX0D1+xb8zfu/2wtW6iR75nxf/Zq4CKajdJFlTEKPD199qBrhjb
+ Ygb3j5106gGoXmRCanaNtV7B54UNSF+28HMjz+PHDqZic+lkVkiS5Z9Srg+ro3cJsY2ErC92kCQ
+ AokIL3NWJ3gU0mvUnr98D0fJutLVnl7Ihp7pxyjWZLfxbxKY
+X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
+ fpr=C668AEC3C3188E4C611465E7488550E901166008
 
-From: Cheng Jiang <cheng.jiang@oss.qualcomm.com>
+On 2026-12-02 11:15 +0100, Loic Poulain wrote:
+> On Wed, Dec 2, 2026 at 9:44 AM Manivannan Sadhasivam via B4 Relay
+> <devnull+manivannan.sadhasivam.oss.qualcomm.com@kernel.org> wrote:
+> >
+> > From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+> >
+> > Currently, mhi_pm_suspend() returns -EBUSY when suspend is not completed
+> > due to device asserting WAKE or packets pending to be transferred to the
+> > device. While this suspend abort works fine for runtime suspend, it is a
+> > disaster for system suspend, because a single driver aborting suspend
+> > aborts the entire suspend process.
+> >
+> > So to fix this issue, introduce a new API mhi_pm_suspend_force(), which
+> > forces the MHI stack to trigger suspend instead of bailing out. It does so
+> > by waiting 100ms for the pending packets to be drained and ignoring device
+> > WAKE. Even if the device is wakeup capable, suspend can proceed and the
+> > device can wakeup the system later.
+> 
+> Why ignoring device wake? can we have more info on this.
+> 
 
-The baudrate change command (0xfc48) is written straight to the UART, so
-the HCI core does not track it. WCN6750, WCN6855, WCN7850 and QCC2072
-answer it with a Command Complete event. The event arrives while the
-first firmware download command is pending and ends up as:
+My wording was slightly off in the above paragraph. I wrote it in such a way to
+sound like the API deals with device's wakeup capability, but it is just the
+wakeup count of the device enforced by the MHI host.
 
-  Bluetooth: hci0: unexpected event for opcode 0xfc48
+To your question, we should not see any driver holding dev_wake during system
+suspend as all of them just do mhi_device_get_sync() to access the device and
+make sure it stays in M0 and call mhi_device_put() to allow it to enter M3.
+But userspace can hold the device_wake through debugfs. So if device_wake is set
+during system suspend, most likely it would come from userspace vote and the MHI
+stack can do nothing about it, other than forcing system suspend.
 
-Handle these SoCs like WCN3988/WCN3990: drop the event in
-qca_recv_event() and wait for it in qca_set_speed().
+- Mani
 
-Getting the event also confirms that the controller really switched to
-the new baudrate. Without the wait, a mismatch between host and
-controller only shows up later as a firmware download timeout.
-
-Signed-off-by: Cheng Jiang <cheng.jiang@oss.qualcomm.com>
-Signed-off-by: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
----
-changes for v2
- -- Change the commit author
- -- Link v1
-    https://lore.kernel.org/all/20261202110933.2986272-1-shuai.zhang@oss.qualcomm.com/
----
- drivers/bluetooth/hci_qca.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
-index b6d7d0120..73722bbf1 100644
---- a/drivers/bluetooth/hci_qca.c
-+++ b/drivers/bluetooth/hci_qca.c
-@@ -1229,7 +1229,10 @@ static int qca_recv_event(struct hci_dev *hdev, struct sk_buff *skb)
- 		 * vendor command).
- 		 */
- 
--		if (hdr->evt == HCI_EV_VENDOR)
-+		/* Newer SoCs answer the baudrate change with a Command Complete
-+		 * instead of a vendor event. Drop it too.
-+		 */
-+		if (hdr->evt == HCI_EV_VENDOR || hdr->evt == HCI_EV_CMD_COMPLETE)
- 			complete(&qca->drop_ev_comp);
- 
- 		kfree_skb(skb);
-@@ -1527,6 +1530,10 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
- 
- 		switch (soc_type) {
- 		case QCA_WCN3990:
-+		case QCA_WCN6750:
-+		case QCA_WCN6855:
-+		case QCA_WCN7850:
-+		case QCA_QCC2072:
- 			reinit_completion(&qca->drop_ev_comp);
- 			set_bit(QCA_DROP_VENDOR_EVENT, &qca->flags);
- 			break;
-@@ -1563,6 +1570,10 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
- 
- 		switch (soc_type) {
- 		case QCA_WCN3990:
-+		case QCA_WCN6750:
-+		case QCA_WCN6855:
-+		case QCA_WCN7850:
-+		case QCA_QCC2072:
- 			/* Wait for the controller to send the vendor event
- 			 * for the baudrate change command.
- 			 */
--- 
-2.34.1
 
