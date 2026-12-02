@@ -1,75 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.130.44.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796175367;
-	b=nSEaUXz2LuwwaFNwzGrV/HpcNA+pWuwlqb7C0R7xKtaVeF7WGMmsA0nYW3nFzz/Zfo2x
-	 FhLwrAFWAwiJPMSwN/2nwDFo3SwLgm26lui/JBccbyhUTe5atOlGdxk3uKDELAbE0p8NL
-	 FMNT87vJRRBW+QJxaJTazRgaeP6iy+PRlEp4oZC2JHDXdmVsrYFXQfCUErAIsmXlrr4IR
-	 pp9o9s4S0aAR8urrYkhpEAQbD6x68/3zWt0WYhWH5qqUlPpgNREfbMhIOy7yUqhRmMXe1
-	 43d992NqiLM2MHPt4zErg85uR4DWH+aBWowGBnQFn8z2V5qcieAGg439rDAV6LJqtRQ==
+	t=1796176138;
+	b=eGiQycWGMpTdK34NCCgjh2M7gHQniW5yHXacR/gl6SOfYJ0qvR+Eu9llJD6uof/31/j8
+	 +VnmQAnEZbG6zRnlQ95pCj4q2eEx8fUfMP2MDk/Jz4i03ZekDBz9IfHO6J26Ue6oBiWmc
+	 lEIWMps6jDmjrAJiglEnTaH0nUepyw6WBEyLBHQzQiWb9lApREmrJWyspmK6oloD5Lo0l
+	 tejztfBkj2pSMLq9IDNutg3g5x0H4v5eCnszjYx6lAQvJdPhmqAgrsntSVQOWnI7qz+eQ
+	 RioGcPNq6TtLSWcWV6ulVC8Gojb66WnJZVVsPw2QM/kWgv0TiYzgt8hk+fbLhMay8bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796175367;
-	h=DMARC-Filter:X-MailGates:DKIM-Signature:Received:Received:Received:
-	 Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZEEMshD+PyhI+qUSG7mQI/BoKcVNpeFmGa8DutnH1sc=;
-	b=XL0dcL4VCezmdNFjb6emfBCkUjPjPYADcTTzZgMLalcFWyNBY0DBu6qDTChl8fXAq3A/
-	 +v5bLgCnjDHPk1FxasLTc/hDqYK2LgxIIW+qljO06jTVbsfavdQk3HXiDSHtLeg0+jaTb
-	 GqGV5twU5fH7KQvIqKFyzwYKQsYGaHv9GXNXdtkxJZ4BK9Ag0mWHNzV0CWDgMnPVLbEsR
-	 zmXuxQYEVI07tI9cBx30qPwYGdS8pP2cgG8Pefm85Tyu4taqouWE/xNDrvFOFEp/gwgbg
-	 SyoYprqe1+FK4gSSTUL92WPRGVlR2NP5J+2VCscz7NYyrn8M8rKgaGn8P7639Qj7w7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796176138;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Originating-IP:Date:From:To:
+	 Cc:Subject:X-Priority:X-Mailer:In-Reply-To:References:X-NTES-SC:
+	 Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
+	 X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=qazZ8jFNkVUf6GT3rY0TM2mAWUXhXWWlYhlXIFGQty0=;
+	b=Ez5aYNway7d+6ZiUvR2bPm4RvEhqRQpkbQK3pIy2c/KdKiYbmq9i3VTM0zOTHin7ZegY
+	 xlT3/y0nYpQcfuLG2eotxSHDSIuQrLs7++WsRwxU4/Rb4/HMZDPKdwdKE1/Cj7Mf0Aemq
+	 qiC97uTuGBEptWDMrR055GinkJoD+vzdid8Ia95BpMe2YaQBUo9eK0ZlEB6ti3L1qr7Ky
+	 Gg3PRrLNQoRgrjcwIt/2tSnmljeTc64oa6fJbnQT1zm6ByFEIOIGnTRLA4rXqvKCDxXEL
+	 AhC5uqa6niJcPc+Lb/gdV/TH2bA9CEQBSS/d8yujx11TaZGpdkFLVmSpqlb8mpz75wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=richtek.com;
-	spf=pass smtp.mailfrom=richtek.com;
-	dkim=pass header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=LReWK+UL;
-	arc=none smtp.remote-ip=220.130.44.152
-Received: from mg.richtek.com (mg.richtek.com [220.130.44.152])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oMZcNKey;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62FA0606A31A;
-	Wed,  2 Dec 2026 01:36:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62FA0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=richtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=richtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B6DE606A31A;
+	Wed,  2 Dec 2026 01:48:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B6DE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=LReWK+UL
-X-MailGates: (SIP:2,PASS,NONE)(compute_score:DELIVER,40,3)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=richtek.com;
-	s=richtek; t=1796175362;
-	bh=ZEEMshD+PyhI+qUSG7mQI/BoKcVNpeFmGa8DutnH1sc=; l=1972;
-	h=Date:From:To:Subject:Message-ID:MIME-Version;
-	b=LReWK+ULRH0vuVl+4B/3WmM8faLmK/KdsCDCqoF6xBFm8gevoRGqj7tbwmR5rLwLn
-	 YAKxlZ3+stFviIS7vjI612aCk0aTLU4BHXc0rxZfCtuXdT4y86XG6zp8dnfQiekPAH
-	 3ysyfOYNbWk8E9rppYebrPybx12ev9hvrCiouw49B1PboejmQBevyZ2hVNHeonRLvC
-	 VfmPOW7PPpLyAt2LItdWlwIJ2kSVJhJY/noT6uv8qHKfGJlbadPHfyJnpSP3HGfEpc
-	 hKXNFuhqxVZHkXm79szqCJmS3fBIXI1vE4exd3qp4QWwBn6HTjXxeWkrn23BdTKwMP
-	 zTRHu4uQm/d4Q==
-Received: from 192.168.10.47
-	by mg.richtek.com with MailGates ESMTPS Server V6.0(2325276:0:AUTH_RELAY)
-	(envelope-from <cy_huang@richtek.com>)
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256/256); Wed, 02 Dec 2026 09:31:57 +0800 (CST)
-Received: from ex6.rt.l (192.168.10.47) by ex6.rt.l (192.168.10.47) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.53; Wed, 2 Dec
- 2026 09:31:57 +0800
-Received: from git-send.richtek.com (192.168.10.154) by ex6.rt.l
- (192.168.10.45) with Microsoft SMTP Server id 15.2.2562.53 via Frontend
- Transport; Wed, 2 Dec 2026 09:31:57 +0800
-Date: Wed, 2 Dec 2026 09:31:57 +0800
-From: ChiYuan Huang <cy_huang@richtek.com>
-To: <arina.kharlamova@mbzuai.ac.ae>
-CC: David Rhodes <david.rhodes@cirrus.com>, Richard Fitzgerald
-	<rf@opensource.cirrus.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark Brown
-	<broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai
-	<tiwai@suse.com>, Charles Keepax <ckeepax@opensource.cirrus.com>, Zhang Yi
-	<zhangyi@everest-semi.com>, Oder Chiou <oder_chiou@realtek.com>, Srinivas
- Kandagatla <srini@kernel.org>, <linux-sound@vger.kernel.org>,
-	<patches@opensource.cirrus.com>, <linux-arm-msm@vger.kernel.org>
-Subject: Re: [PATCH 5/6] ASoC: codecs: rtq9128: Drop runtime PM reference on
- probe errors
-Message-ID: <aw91DaoQkWaa3oLP@git-send.richtek.com>
-References: <20261201-s2p-asoc-rpm-v1-0-477189293ad4@mbzuai.ac.ae>
- <20261201-s2p-asoc-rpm-v1-5-477189293ad4@mbzuai.ac.ae>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oMZcNKey
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
+	Message-ID; bh=qazZ8jFNkVUf6GT3rY0TM2mAWUXhXWWlYhlXIFGQty0=; b=o
+	MZcNKeyUqBVc0zRxkd9d1f0EU6DiBuTQ+EMq7KxYqjut1dCFVpcvvLbQi1bneFTR
+	YBdwrQIHC8B9AALQMhTMuOqMAVO5mZd/kcXoXmjiOXOzPWi5nRLbGOidGupLboPB
+	N2LPS5RGQbXJwmi1V33aGiiAn54+i23w2FcD+fIacY=
+Received: from slark_xiao$163.com (
+ [2409:895a:3875:a37f:c825:f731:a05a:c3ef] ) by ajax-webmail-wmsvr-40-135
+ (Coremail) ; Wed, 2 Dec 2026 09:48:35 +0800 (CST)
+Date: Wed, 2 Dec 2026 09:48:35 +0800 (CST)
+From: "Slark Xiao" <slark_xiao@163.com>
+To: "Manivannan Sadhasivam" <mani@kernel.org>
+Cc: "Jeff Hugo" <jeff.hugo@oss.qualcomm.com>, mhi@lists.linux.dev,
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re:Re: [PATCH] bus: mhi: host: Only expose controller sysfs
+ attributes on the controller device
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
+ 20260511(2e539873) Copyright (c) 2002-2026 www.mailtech.cn 163com
+In-Reply-To: <179614644105.121678.8972170254912502442.b4-reply@b4>
+References: <20261111115659.11943-1-slark_xiao@163.com>
+ <826c1746-137b-4a5a-968e-8e0449a25e78@oss.qualcomm.com>
+ <3cb75687.54e4.1a1ed794488.Coremail.slark_xiao@163.com>
+ <ca6de262-80e3-4c38-8f3c-122712d3f54d@oss.qualcomm.com>
+ <179614644105.121678.8972170254912502442.b4-reply@b4>
+X-NTES-SC: AL_Qu2SBP2cuUkq4yKbZukckk4WhuY7WcOyuPkg2YZSc98FuyzCyAAgfXZpB1vP6em1CQ2LoQmGeTt1zv5/XYx/sp5bizbFHiYybyq+BbDL+w==
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=GBK
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -79,66 +72,96 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261201-s2p-asoc-rpm-v1-5-477189293ad4@mbzuai.ac.ae>
+Message-ID: <30037a03.15b5.1a23470762a.Coremail.slark_xiao@163.com>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:hygvCgD3v6_zeA9rme1CAA--.5266W
+X-CM-SenderInfo: xvod2y5b0lt0i6rwjhhfrp/xtbC5xP4XWsPePPqLwAA37
+X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
 
-On Tue, Dec 01, 2026 at 11:07:04PM +0400, Arina Kharlamova via B4 Relay wrote:
-> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-> 
-> rtq9128_component_probe() takes a runtime PM reference with
-> pm_runtime_resume_and_get() and then writes the init table and, for
-> RTQ9154, the AUTO ULQM register. If one of these
-> snd_soc_component_write() calls fails, the function returns without
-> calling pm_runtime_put(). The usage count stays raised and the device
-> cannot runtime suspend.
-> 
-> Leave through a common exit that drops the reference on these error
-> paths as well.
-> 
-> Fixes: 736064c64cf3 ("ASoC: codecs: Add Richtek rtq9128 audio amplifier support")
-> Fixes: 6be9ea62afed ("ASoC: codecs: rtq9128: Add compatible changes for rtq9154")
-> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+CkF0IDIwMjYtMTItMDIgMDE6MzQ6MDEsICJNYW5pdmFubmFuIFNhZGhhc2l2YW0iIDxtYW5pQGtl
+cm5lbC5vcmc+IHdyb3RlOgo+T24gMjAyNi0xMS0yMCAwOTo0NSAtMDcwMCwgSmVmZiBIdWdvIHdy
+b3RlOgo+PiBPbiAxMS8xOC8yMDI2IDEyOjA1IEFNLCBTbGFyayBYaWFvIHdyb3RlOgo+PiA+IAo+
+PiA+IEF0IDIwMjYtMTEtMTQgMDI6NDI6NDYsICJKZWZmIEh1Z28iIDxqZWZmLmh1Z29Ab3NzLnF1
+YWxjb21tLmNvbT4gd3JvdGU6Cj4+ID4+IE9uIDExLzExLzIwMjYgNDo1NiBBTSwgU2xhcmsgWGlh
+byB3cm90ZToKPj4gPj4+IFRoZSBzZXJpYWxfbnVtYmVyLCBvZW1fcGtfaGFzaCBhbmQgc29jX3Jl
+c2V0IGF0dHJpYnV0ZXMgYXJlIHJlZ2lzdGVyZWQKPj4gPj4+IHRocm91Z2ggbWhpX2J1c190eXBl
+LmRldl9ncm91cHMsIHNvIHRoZSBkcml2ZXIgY29yZSBjcmVhdGVzIHRoZW0gZm9yCj4+ID4+PiBl
+dmVyeSBkZXZpY2Ugb24gdGhlIE1ISSBidXMuICBNSEkgY2xpZW50IGRldmljZXMgKHRoZSBwZXIt
+Y2hhbm5lbAo+PiA+Pj4gZGV2aWNlcyBzdWNoIGFzIG1oaTBfRFVOIG9yIG1oaTBfTUJJTSkgYXJl
+IGFsc28gTUhJIGJ1cyBkZXZpY2VzLCBzbwo+PiA+Pj4gZWFjaCBvZiB0aGVtIGVuZHMgdXAgd2l0
+aCBpdHMgb3duIGNvcGllcyBvZiB0aGVzZSBmaWxlcyBldmVuIHRob3VnaAo+PiA+Pj4gdGhleSBh
+bGwgb3BlcmF0ZSBvbiB0aGUgc2FtZSBtaGlfY29udHJvbGxlcjoKPj4gPj4+Cj4+ID4+PiAgICAg
+JCBscyAvc3lzL2J1cy9taGkvZGV2aWNlcy9taGkwX0RVTi8KPj4gPj4+ICAgICBkcml2ZXIgIG9l
+bV9wa19oYXNoICBwb3dlciAgc2VyaWFsX251bWJlciAgc29jX3Jlc2V0ICBzdWJzeXN0ZW0gIHVl
+dmVudAo+PiA+Pj4KPj4gPj4+IFRoaXMgaXMgd3JvbmcgZm9yIHNldmVyYWwgcmVhc29uczoKPj4g
+Pj4+Cj4+ID4+PiAgICAgLSBUaGUgYXR0cmlidXRlcyBkZXNjcmliZSB0aGUgY29udHJvbGxlciwg
+bm90IHRoZSBjaGFubmVsLiAgVGhlaXIKPj4gPj4+ICAgICAgIGNhbGxiYWNrcyBhbGwgZGVyZWZl
+cmVuY2UgbWhpX2Rldi0+bWhpX2NudHJsIGFuZCByZWFkIEJISSByZWdpc3RlcnMKPj4gPj4+ICAg
+ICAgIG9yIGlzc3VlIGEgY29udHJvbGxlci13aWRlIFNvQyByZXNldCwgc28gd3JpdGluZyBzb2Nf
+cmVzZXQgdGhyb3VnaAo+PiA+Pj4gICAgICAgbWhpMF9EVU4gcmVzZXRzIHRoZSB3aG9sZSBkZXZp
+Y2Ugd2hpbGUgbG9va2luZyBsaWtlIGEgcGVyLWNoYW5uZWwKPj4gPj4+ICAgICAgIG9wZXJhdGlv
+bi4KPj4gPj4+ICAgICAtIG9lbV9wa19oYXNoIHJlcG9ydHMgZmFpbHVyZXMgd2l0aCBkZXZfZXJy
+KGRldiwgLi4uKSwgc28gYSBzaW5nbGUKPj4gPj4+ICAgICAgIGZhaWxpbmcgY29udHJvbGxlciBw
+cm9kdWNlcyBvbmUgbG9nIGxpbmUgcGVyIHJlZ2lzdGVyZWQgY2hhbm5lbAo+PiA+Pj4gICAgICAg
+ZGV2aWNlIGluc3RlYWQgb2Ygb25lLgo+PiA+Pj4gICAgIC0gVXNlcnNwYWNlIGhhcyBubyB3YXkg
+dG8gdGVsbCB3aGljaCBjb3B5IGlzIGF1dGhvcml0YXRpdmUuCj4+ID4+Pgo+PiA+Pj4gTW92ZSB0
+aGUgYXR0cmlidXRlcyBvZmYgdGhlIGJ1cyBhbmQgYXR0YWNoIHRoZW0gdG8gdGhlIGNvbnRyb2xs
+ZXIKPj4gPj4+IGRldmljZSBvbmx5LiAgbWhpX3JlZ2lzdGVyX2NvbnRyb2xsZXIoKSBub3cgaW5z
+dGFsbHMgdGhlIGdyb3VwIHZpYQo+PiA+Pj4gbWhpX2Rldi0+ZGV2Lmdyb3VwcyBiZWZvcmUgZGV2
+aWNlX2FkZCgpLCB3aGlsZSB0aGUgY2hhbm5lbCBkZXZpY2VzCj4+ID4+PiBjcmVhdGVkIGJ5IG1o
+aV9jcmVhdGVfZGV2aWNlcygpIGFyZSBsZWZ0IHVudG91Y2hlZC4gIE5vIGZ1bmN0aW9uYWwKPj4g
+Pj4+IGNoYW5nZSBmb3IgdGhlIGNvbnRyb2xsZXIgZGV2aWNlOyB0aGUgZmlsZXMgc3RheSBhdCB0
+aGUgcGF0aHMgbGlzdGVkCj4+ID4+PiBpbiBEb2N1bWVudGF0aW9uL0FCSS9zdGFibGUvc3lzZnMt
+YnVzLW1oaS4KPj4gPj4+Cj4+ID4+PiBOb3RlIHRoYXQgdHJpZ2dlcl9lZGwgd2FzIGFscmVhZHkg
+aGFuZGxlZCB0aGlzIHdheSwgdGhyb3VnaCBhbiBleHBsaWNpdAo+PiA+Pj4gc3lzZnNfY3JlYXRl
+X2ZpbGUoKSBvbiB0aGUgY29udHJvbGxlciBrb2JqZWN0LCB3aGljaCBpcyB3aHkgaXQgbmV2ZXIK
+Pj4gPj4+IGFwcGVhcmVkIG9uIHRoZSBjaGFubmVsIGRldmljZXMuCj4+ID4+IEkgYWdyZWUgd2l0
+aCB0aGUgcmF0aW9uYWxlLCBidXQgdGhpcyBkb2VzIGFwcGVhciB0byBjaGFuZ2UgdUFQSS4gQXJl
+IHlvdQo+PiA+PiBzdXJlIG5vIG9uZSBpcyB1c2luZyB0aGVzZSBvbiB0aGUgY2hhbm5lbCBkZXZp
+Y2VzPwo+PiA+Pgo+PiA+PiAtSmVmZgo+PiA+IEhpIEplZmYsCj4+ID4gRm9yIG9lbV9wa19oYXNo
+IGFuZCBzZXJpYWxfbnVtYmVyLCBhbGwgaW50ZXJmYWNlIHJldHVybnMgc2FtZSB2YWx1ZS4KPj4g
+PiBJIHRoaW5rIHRoZXJlIGlzIG5vIG5lZWQgdG8ga2VlcCB0aGVzZSBpbnRlcmZhY2VzIHVuZGVy
+IHRoZSBjaGFubmVsCj4+ID4gZGV2aWNlcy4KPj4gPiAKPj4gPiBGb3Igc29jX3Jlc2V0LCBpdCB3
+cml0ZSB0aGUgcmVnaXN0ZXIgZGlyZWN0bHkgYW5kIGl0IHdvcmtzIGZvciB0aGUgZW50aXJlCj4+
+ID4gZGV2aWNlIHJhdGhlciB0aGFuIGEgc2luZ2xlIGNoYW5uZWwuCj4+ID4gCj4+ID4gU28gSSB0
+aGluayB0aGVyZSBpcyBubyBwcm9ibGVtIHRvIHJlbW92ZSB0aGVtLgo+PiAKPj4gVGhlc2UgYXJl
+IHVBUEkuIFRoZSBnb2xkZW4gcnVsZSBvZiB0aGUga2VybmVsIGlzIHRoYXQgd2UgZG8gbm90IGJy
+ZWFrIAo+PiB1c2Vyc3BhY2UuIEl0IGRvZXMgbm90IG1hdHRlciB0aGF0IHRoZWlyIGV4aXN0ZW5j
+ZSBpcyBhICJidWciLCBpZiB0aGVyZSAKPj4gaXMgdXNlcnNwYWNlIHVzaW5nIHRoZW0sIHRoZW4g
+d2UgbXVzdCBrZWVwIHRoZW0uCj4+IAo+Cj5UaGF0J3MgY2VydGFpbmx5IHRydWUuCkl0IHNlZW1z
+IHVucmVhbGlzdGljIHRvIGV4cGVjdCBhbiBNSEkgIGNvbnRyaWJ1dG9yIHRvIHByb3ZlIHRoYXQg
+dGhlcmUgYXJlCm5vIHVzZXJzIHV0aWxpemluZyBpdCBhdCB0aGUgdXNlciBsZXZlbC4gSSBjYW4n
+dCBndWFyYW50ZWUgdGhhdCB0aGVyZSBpc24ndCBzb21lb25lCnVzaW5nIHRoZSBpbnRlcmZhY2Ug
+dW5kZXIgY2hhbm5lbCBkZXZpY2UuIEluc3RlYWQsIEkgYmVsaWV2ZSB0aGUgb3JpZ2luYWwKc3Vi
+bWl0dGVyIHNob3VsZCBjbGFyaWZ5IHRoZSBpbnRlbnQgYmVoaW5kIHRoaXMgZGVzaWduLiBVbmZv
+cnR1bmF0ZWx5LAp0aGUgb3JpZ2luYWwgc3VibWl0dGVyIHNlZW1zIHRvIGJlIHVucmVhY2hhYmxl
+LiAgSGlzIGVtYWlsIGlzIG5vIGxvbmdlcgp2YWxpZC4KCj4KPj4gSSBjb3VsZCBhZ3JlZSB3aXRo
+IHlvdSBhc3Nlc3NtZW50IHRoYXQgaGF2aW5nIHRoZXNlIGl0ZW1zIG9uIHRoZSBjaGFubmVsIAo+
+PiBkZXZpY2UgaXMgYSBtaXN0YWtlIChhbmQgSSBkbyksIGJ1dCB0aGF0IGRvZXMgbm90IGNoYW5n
+ZSB0aGUgcnVsZS4KPj4gCj4+IFNvIGZhciB5b3UgaGF2ZSBub3QgcHJvdmlkZWQgYW55IGRhdGEg
+dG8gc2F5IHRoYXQgdXNlcnNwYWNlIGlzIGluIGZhY3QgCj4+IG5vdCB1c2luZyB0aGVzZSwgYW5k
+IHRoZXJlZm9yZSByZW1vdmluZyB0aGVtIHdvdWxkIGhhdmUgbm8gaW1wYWN0Lgo+PiAKPj4gV2l0
+aG91dCB0aGF0IGFuYWx5c2lzLCBJIGFtIHNvcnJ5IHRvIHNheSBJIGFtIHVuY29tZm9ydGFibGUg
+cHJvY2VlZGluZyAKPj4gd2l0aCB0aGlzIGNoYW5nZS4gIE1hbmkgaXMgZnJlZSB0byBpZ25vcmUg
+bXkgY29uY2VybnMgYW5kIGFwcGx5IHRoaXMgCj4+IHBhdGNoIGF0IGhpcyBvd24gcmlzay4KPj4g
+Cj4KPk5vLiBJIGRpZG4ndCBzdWdnZXN0IGRyb3BwaW5nIHRoZSBzeXNmcyBhdHRyaWJ1dGVzIGZy
+b20gdGhlIGNoYW5uZWwgZGV2aWNlcwo+YWx0b2dldGhlci4gU2luY2UgdGhlc2UgY2hhbm5lbCBh
+dHRyaWJ1dGVzIGFyZSBBQklzLCB0aGV5IG5lZWQgdG8gYmUgZG9jdW1lbnRlZAo+aW4gJ29ic29s
+ZXRlJyBkaXJlY3RvcnkgaW4gdGhlIEFCSSBkb2N1bWVudGF0aW9uIGZpcnN0IHdpdGggYSBwcm9w
+b3NlZCByZW1vdmFsCj52ZXJzaW9uIGFuZCB0aGVuIHRoZSBleGlzdGluZyBlbnRyaWVzIGluICdz
+dGFibGUnIG5lZWRzIHRvIGJlIHR3ZWFrZWQgdG8gYmUKPmNvbnRyb2xsZXIgc3BlY2lmaWMuIEFu
+ZCB0aGVuIHdlIGNhbiByZW1vdmUgdGhlIGNoYW5uZWwgc3BlY2lmaWMgYXR0cmlidXRlcwo+b25s
+eSBhZnRlciB0aGUgcHJvcG9zZWQga2VybmVsIHZlcnNpb24uCj4KPkJ1dCBub3cgSSdtIHJlYWxs
+eSB0aGlua2luZyBpZiBpdCBpcyB3b3J0aCBkb2luZyBvciBub3QuCj4KPi0gTWFuaQo+CkluIGZh
+Y3QsIGFzIGEgbG9uZy10ZXJtIGNvbnRyaWJ1dG9yIGFuZCB1c2VyIG9mIE1ISSwgSSBoYXZlIG5l
+dmVyIHV0aWxpemVkIHRoZSBzeXNmcwppbnRlcmZhY2UgdW5kZXIgdGhlIGNoYW5uZWwuIEFkZGl0
+aW9uYWxseSwgbmVhcmx5IGhhbGYgb2YgdGhlIGRldmljZXMgdGhhdCBzdXBwb3J0Ck1ISSBhcmUg
+cHJvZHVjdHMgZnJvbSBGb3hjb25uLiBJIGhhdmVuJ3QgaGVhcmQgb2YgYW55IGRlbWFuZCBmb3Ig
+c3VjaCB1c2FnZQpmcm9tIGZhY3RvcmllcywgT0RNIG1hbnVmYWN0dXJlcnMsIFBDIHZlbmRvcnMs
+IG9yIGVuZCB1c2Vycy4gV2hpbGUgSSBjYW5ub3QKcmVwcmVzZW50IGFsbCBwcm9kdWN0cywgdGhp
+cyBkb2VzIHJlZmxlY3Qgc29tZSBnZW51aW5lIGZlZWRiYWNrIHJlZ2FyZGluZyBNSEkKcHJvZHVj
+dHMuCgpJIGhhdmUgdG8gc2F5IHRoYXQgZHVyaW5nIHVzZSwgc2VlaW5nIHRoZXNlIGV4dHJhIGVu
+dW1lcmF0ZWQgcG9ydHMgcmVhbGx5IG1ha2VzCm1lIGZlZWwgdW5jb21mb3J0YWJsZSggSSBhbSBu
+b3QgcXVpdGUgc3VyZSBpZiBJIG1pZ2h0IGJlIGEgYml0IG9ic2Vzc2l2ZSkuCgpJZiB5b3Ugc3Rp
+bGwgaGF2ZSBhICBwbGFuIHRvIGZpeCB0aGlzLCBwbGVhc2UgbGV0IG1lIGtub3cuCgpUaGFua3M=
 
-Reviewed-by: ChiYuan Huang <cy_huang@richtek.com>
-
-ChiYuan
-> ---
->  sound/soc/codecs/rtq9128.c | 7 ++++---
->  1 file changed, 4 insertions(+), 3 deletions(-)
-> 
-> diff --git a/sound/soc/codecs/rtq9128.c b/sound/soc/codecs/rtq9128.c
-> index a6d4a81ff181..8635ccba39a5 100644
-> --- a/sound/soc/codecs/rtq9128.c
-> +++ b/sound/soc/codecs/rtq9128.c
-> @@ -484,7 +484,7 @@ static int rtq9128_component_probe(struct snd_soc_component *comp)
->  	for (i = 0, curr = table; i < table_size; i++, curr++) {
->  		ret = snd_soc_component_write(comp, curr->reg, curr->val);
->  		if (ret < 0)
-> -			return ret;
-> +			goto out_put;
->  	}
->  
->  
-> @@ -492,13 +492,14 @@ static int rtq9128_component_probe(struct snd_soc_component *comp)
->  		/* Enable RTQ9154 Specific AUTO ULQM feature */
->  		ret = snd_soc_component_write(comp, RTQ9154_REG_AUTOULQM, RTQ9154_AUTOULQM_VAL);
->  		if (ret < 0)
-> -			return ret;
-> +			goto out_put;
->  	}
->  
-> +out_put:
->  	pm_runtime_mark_last_busy(comp->dev);
->  	pm_runtime_put(comp->dev);
->  
-> -	return 0;
-> +	return ret;
->  }
->  
->  static const struct snd_soc_component_driver rtq9128_comp_driver = {
-> 
-> -- 
-> Git-157)
-> 
-> 
