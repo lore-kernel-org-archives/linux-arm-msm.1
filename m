@@ -1,134 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796197941;
-	b=LL3+adCsy6zNPNYYAUdxYN8T7Bt/NHV6D0uoqJfEoVt7+I1irvlmH5lC2U/QWJIn3gXz
-	 uqIeLUhnir8NxDgR/IlbqOYBrgDG110cRHDE7myTFF2ygW9R/MlNgibQM9K9oTjsAqvgM
-	 nlZLjDRrsr3aQzVsCaQqTcDOAlO0KZl03XrUaLZQIYJQINwpojQVyvGlpdF5ceDDm+lRr
-	 vMBeRlOjB16YcmZiiVf5h1rwFg+No0w0mHtSuJVOXUcyQHLX+NFu6AEnMW2zK+5BXnVAT
-	 7SPoRovBrSXho9K/5ltYnc7KCmYs9weuQ6iKOXy8ImAYpT+vbwe0z1F3nIKqe4bdatQ==
+	t=1796198145;
+	b=QERoSVPZzrUWRwdbvjzy+syZkoe3pxcQ76QLd9wKfXJSBJcPnipT2C7k4Rv4H1qhS+IO
+	 9ZwGeMpzAQJBgfC5HxjXwglfP3W8fLbhZTG9Tl/VGpIXGKzJosymxcyw4UAvj6UsCDU/b
+	 BtUn75fVh8BoqysF1CX+qn2cNKd3V5qjWMxqe7+8/+3VJGG+ZGWiw/s99Y52YDFkmFisl
+	 fi3CNZhaiQfPF7iC3YCI/xaJu44GHLxvZ6JDDCDk/ab4zeJQ/sKTNy3dR3CvYnd0dxC9W
+	 lCjlGcfGcObtNdIk9fzfyF6fOAOMVNTGpD3uXUg+GpC3J9g6ChIa3zmTl3Q9UmBir/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796197941;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Flag;
-	bh=MQ7ncocp4L+BuFFGzHGNTJsgzxG+ByA069poR2htCp4=;
-	b=EGIJxHIScIqeYahl42XrmVA0AVvmQrn+GWGuiuolB8vgBftFgoTGZsrvUHlkgspU4bXg
-	 KFZHALzjE3CcN20TYar8RLXWxjE5Ju/Xv1J9Tvm004oQ/7w3zUYYBKpvUAHY9Pda335ZT
-	 yUt/gHTGoFO4kG/PKI/pXa8W9/6pmqjN0WOAlseT3Bf7O5qhFN0qh7ZM98nvcfOYFfHbt
-	 v26Gdd1rcHRv4zHkk7m7thysxVr86vYPEYNt1UW4KJRI209mvdiyMuTl+gPXPLNaIF+LF
-	 ERZaEg96uMZbG1JIITKnv/iXt5IsJzRfba4jdXOnxYAS1ZF8d1ZFMOlhdsVA3h4PbhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796198145;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
+	 X-QCInternal:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=g4CBZGFbWD9Vn7/+70YO2tTTlUUR/uYVZrzG0GMGX1M=;
+	b=1Sa8KUftMcvVTIHYC6hS0NWiUx9RwJRpY//dsQ83Tc2Iad57WquiUmgO5XPBrqRBMMvf
+	 YZbz1CgTA79n7hLI9FoNydQlJe/qvrarA0qRE3Kf5Mod56s/Wz1MYO/XuK3LyQMoi1yNl
+	 yVlPgvur69u8OtxYS4mnodxqGd1SaJhwjuy/YbjxQoIysf/RebDm3sjZeUz7tUVsmvk2i
+	 lNUw+A+4QF32ZgHyOeeA0iBkA+QW/s1PpCHMAsqhg5EkVJVU9vpUnIh5+1osZmtfOec98
+	 w4bLzzn7FeAK/fwwKaU1vvbwJQUurQFtE0ak6H52iigQiQ4c2fmGABXirFTdd9nxfNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=FKyysEAO;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Vk6pLTvE;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=FKyysEAO;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Vk6pLTvE;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KQ1nRDlJ;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40DDE606A31A;
-	Wed,  2 Dec 2026 07:52:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40DDE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6550A606A322;
+	Wed,  2 Dec 2026 07:55:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6550A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=FKyysEAO;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Vk6pLTvE;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=FKyysEAO;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Vk6pLTvE
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 0E1BE221A3;
-	Wed,  2 Dec 2026 07:52:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796197939; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=MQ7ncocp4L+BuFFGzHGNTJsgzxG+ByA069poR2htCp4=;
-	b=FKyysEAOiluAj6a0qyVJuRbwwlVh2oPD1g3UEGDZLen7LWMNItA3/tdmDnX/0YMAg1rBFK
-	qbcfTZpa6pknySAvQv+fwwORCUxSc3w0v5Tm48VfYD3FpKZb33vMs1JpgeGoJyCnHwpeaF
-	HE2JrUnKBE7dEc2IknTHAUvbwur2rzM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796197939;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=MQ7ncocp4L+BuFFGzHGNTJsgzxG+ByA069poR2htCp4=;
-	b=Vk6pLTvEWuAWajsXLVhTrSonb0UIHAH78skDLQXa9DzdbfbKSMuVt4LZSfys5dbUf5Yp0V
-	HNgAY+bxvKHtDICQ==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796197939; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=MQ7ncocp4L+BuFFGzHGNTJsgzxG+ByA069poR2htCp4=;
-	b=FKyysEAOiluAj6a0qyVJuRbwwlVh2oPD1g3UEGDZLen7LWMNItA3/tdmDnX/0YMAg1rBFK
-	qbcfTZpa6pknySAvQv+fwwORCUxSc3w0v5Tm48VfYD3FpKZb33vMs1JpgeGoJyCnHwpeaF
-	HE2JrUnKBE7dEc2IknTHAUvbwur2rzM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796197939;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=MQ7ncocp4L+BuFFGzHGNTJsgzxG+ByA069poR2htCp4=;
-	b=Vk6pLTvEWuAWajsXLVhTrSonb0UIHAH78skDLQXa9DzdbfbKSMuVt4LZSfys5dbUf5Yp0V
-	HNgAY+bxvKHtDICQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 39F361348F;
-	Wed,  2 Dec 2026 07:52:18 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id hV3wBDLOD2uXSAAAD6G6ig
-	(envelope-from <pvorel@suse.cz>); Wed, 02 Dec 2026 07:52:18 +0000
-From: Petr Vorel <pvorel@suse.cz>
-To: sreeshankar0910@gmail.com
-Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	abelvesa@kernel.org,
-	amitk@kernel.org,
-	andersson@kernel.org,
-	bmasney+clk@redhat.com,
-	conor+dt@kernel.org,
-	daniel.lezcano@kernel.org,
-	devicetree@vger.kernel.org,
-	jbrunet+clk@baylibre.com,
-	konradybcio@kernel.org,
-	krzk+dt@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux@gurudas.dev,
-	lukasz.luba@arm.com,
-	mani@kernel.org,
-	rafael@kernel.org,
-	robh@kernel.org,
-	robimarko@gmail.com,
-	rui.zhang@intel.com,
-	sboyd@kernel.org,
-	thara.gopinath@gmail.com,
-	viresh.kumar@linaro.org,
-	Petr Vorel <pvorel@suse.cz>
-Subject: Re: [PATCH v17 2/8] clk: qcom: Add Global Clock Controller (GCC)
-Date: Wed,  2 Dec 2026 08:52:05 +0100
-Message-ID: <20261202075205.144762-1-pvorel@suse.cz>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201-sm7250-v17-2-1477c54422e1@gmail.com>
-References: <20261201-sm7250-v17-2-1477c54422e1@gmail.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KQ1nRDlJ
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26p81T3576326;
+	Wed, 2 Dec 2026 07:55:17 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=g4CBZGFbWD9Vn7/+70YO2tTTlUUR/uYVZrz
+	G0GMGX1M=; b=KQ1nRDlJYuevpSAS+knrUFK2eAYns8w20gev+PM0/3g7mCsFagW
+	SwlJHWOkzQowE0rfU3kGhbZASdc4SBe6OgCeJYT3kPXprS7R3xzZTzMYe1QnAm6o
+	aWTVNpll354Gi5eIk/lwbes2i9BSRmccUAuzmUTcKxMMTaFQosVteFMm5UAReQck
+	4RAsv+ygaDv04ZUakfR14KGpLwHodzHnTtMlmBugtN6t0c2KiSrpGa8d7TjNqp8J
+	1xuWaE/u7bYPOlJplxWUb/QHCP1nl1mmYAeC10G6/sqj6+i9pGSNVUVA3w2fj49z
+	xPloaNJUE5O31DbL7LubYMxKlIT8cUEHhTA==
+Received: from apblrppmta02.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja3aj2sxd-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 07:55:16 +0000 (GMT)
+Received: from pps.filterd (apblrppmta02.qualcomm.com [127.0.0.1])
+	by APBLRPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B27pFZY3246643;
+	Wed, 2 Dec 2026 07:55:13 GMT
+Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-mohis-hyd.qualcomm.com [10.147.253.64])
+	by APBLRPPMTA02.qualcomm.com (PPS) with ESMTPS id 6B27tD3T3251437
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 07:55:13 +0000 (GMT)
+Received: by hu-devc-hyd-u22-c.qualcomm.com (Postfix, from userid 4840500)
+	id 808F465D; Wed,  2 Dec 2026 13:25:12 +0530 (+0530)
+From: Mohit Sharma <mohit.sharma@oss.qualcomm.com>
+To: Srinivas Kandagatla <srini@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Mark Brown <broonie@kernel.org>
+Cc: Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>,
+        Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+        Joerg Roedel <joro@8bytes.org>, Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
+        Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+        linux-kernel@vger.kernel.org,
+        Mohit Sharma <mohit.sharma@oss.qualcomm.com>
+Subject: [PATCH v2 0/4] Fix Shikra q6apm DAI under KVM/EL2
+Date: Wed,  2 Dec 2026 13:25:08 +0530
+Message-Id: <20261202075512.3112173-1-mohit.sharma@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -139,130 +93,89 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-10.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	R_MISSING_CHARSET(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCPT_COUNT_TWELVE(0.00)[27];
-	FREEMAIL_TO(0.00)[gmail.com];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[oss.qualcomm.com,kernel.org,redhat.com,vger.kernel.org,baylibre.com,gurudas.dev,arm.com,gmail.com,intel.com,linaro.org,suse.cz];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.cz:email,checkpatch.pl:url];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TAGGED_RCPT(0.00)[clk,dt];
-	R_RATELIMIT(0.00)[to_ip_from(RLm6st7xr7wozumjanhgxrzyza)];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com]
-X-Spam-Score: -10.30
-X-Spam-Level: 
-X-Spam-Flag: NO
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Authority-Analysis: v=2.4 cv=Y7xtIReN c=1 sm=1 tr=0 ts=6b0fcee5 cx=c_pps
+ a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=_K5XuSEh1TEqbUxoQ0s3:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
+ a=FdZBeAntQVJhsXRJsjQA:9
+X-Proofpoint-GUID: yy6r1hri97fnMsc3AbHTOdMvoLfnIPwg
+X-Proofpoint-ORIG-GUID: yy6r1hri97fnMsc3AbHTOdMvoLfnIPwg
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzMSBTYWx0ZWRfX+/uX8wHWGeiY
+ YPCeFlhgEisNRNamfbttxEVj/7ftJImzpXOvDdKWMhBoa6cNtYyYEScG3IIG/lc21D3wsAN5AyI
+ rKjGHCpt8eI/1GMuAEZ+LWMMrx1hEuw=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzMSBTYWx0ZWRfXyrYD1HZ4AO7O
+ RtVeNnJU1xVji5br5FGuYP0J39hhO88nLkr8K+39HfTBbXsK5usmJAQ2a7E7bk0tLKx4AIn8XYo
+ 99NvkSC7aFrruMSSRfKdFEPQRtV6UdXTba0NUJwmJO8eUm5LapOvcVakF3v6MV/Dd93qKQsDRBz
+ hUNIcy4qG3eJV4v4RkznOgldpceKEyVgequFy0QCbdHv63B8GnCX/s2XdClyKhOI4sis+3t0pzA
+ mQIRbvBq7BzKSBV6Rj9N1TnKA0HU2x3Tm6NYnY2aDEcj+NoQHrHacF1wt0z3rzxwWwDwKYQBrCg
+ WR6wXWs82/5BpbNcuge6yQQIpznwWUJuFNcS//Vd/MTu2s+59qz0rfq6MiKVLxCMpS3YqKnXCRw
+ LFwnJZxSWHrKO6LnesyshOozbo7x6GQQOXuztrbR+S5ppiY+6cHpefBjP6peEaYjOHH+wS0xEDN
+ 9R0s5QkXPs5jMZP3Z1g==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 suspectscore=0 malwarescore=0 clxscore=1015 spamscore=0
+ phishscore=0 priorityscore=1501 impostorscore=0 adultscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020031
 
-I was able to generate similar code from downstream sources with LLM help.
+Shikra's q6apm DAI is hosted on the modem DSP. In the hypervisor
+configuration its shared memory is assigned directly, but when Linux runs
+at EL2 it owns the apps SMMU and the audio stream must be described and
+mapped there. Using the normal translating domain causes context faults
+because the firmware consumes SID-tagged physical addresses.
 
-Reviewed-by: Petr Vorel <pvorel@suse.cz>
+Shikra also retains its reserved-memory carveout as the backing pool for
+the audio DMA heap. The EL2 overlay adds an IOMMU description over the
+base DTB, so the resulting DAI node contains both memory-region and
+iommus. Allow both properties while continuing to require at least one.
 
-> 
-> Add support for the global clock controller found on SM7250
-> based devices.
-> 
-> Signed-off-by: Sreeshankar K <sreeshankar0910@gmail.com>
-> ---
->  drivers/clk/qcom/Kconfig      |   10 +
->  drivers/clk/qcom/Makefile     |    1 +
->  drivers/clk/qcom/gcc-sm7250.c | 2278 +++++++++++++++++++++++++++++++++++++++++
->  3 files changed, 2289 insertions(+)
+Select an identity domain for the Shikra q6apm DAI. Also allow
+modem-domain q6apm DAIs carrying an IOMMU specifier to use the DMA/IOMMU
+path, while retaining SCM assignment for modem-domain DAIs without an
+IOMMU.
 
-...
-> +static struct clk_rcg2 gcc_sdcc1_apps_clk_src = {
-> +	.cmd_rcgr = 0x26024,
-> +	.mnd_width = 8,
-> +	.hid_width = 5,
-> +	.parent_map = gcc_parent_map_3,
-> +	.freq_tbl = ftbl_gcc_sdcc1_apps_clk_src,
-> +	.clkr.hw.init = &(const struct clk_init_data){
-> +		.name = "gcc_sdcc1_apps_clk_src",
-> +		.parent_data = gcc_parent_data_3,
-> +		.num_parents = ARRAY_SIZE(gcc_parent_data_3),
-> +		.flags = CLK_OPS_PARENT_ENABLE,
-> +		.ops = &clk_rcg2_floor_ops,
-> +	},
-> +};
-> +
-> +
-nit: here is extra blank line. Reported by checkpatch.pl (always worth to run
-before posting).
+The series is ordered as follows:
 
-./scripts/checkpatch.pl --strict -f --terse --no-summary drivers/clk/qcom/gcc-sm7250.c
-drivers/clk/qcom/gcc-sm7250.c:525: CHECK: Please don't use multiple blank lines
+  1. Add the Shikra-specific compatible and allow both memory properties.
+  2. Select an identity domain for that compatible.
+  3. Add the compatible to the Shikra q6apm DAI node.
+  4. Select SCM or IOMMU operation from the presence of an IOMMU stream.
 
-> +static const struct freq_tbl ftbl_gcc_sdcc1_ice_core_clk_src[] = {
-> +	F(100000000, P_GPLL0_OUT_EVEN, 3, 0, 0),
-> +	F(150000000, P_GPLL0_OUT_MAIN, 4, 0, 0),
-> +	F(300000000, P_GPLL0_OUT_MAIN, 2, 0, 0),
-> +	{ }
-> +};
-...
+The Shikra EL2 overlay is expected to provide the q6apm DAI SMMU stream
+description. That overlay change is maintained separately from this
+series.
 
-> +static int gcc_sm7250_probe(struct platform_device *pdev)
-> +{
-> +	return qcom_cc_probe(pdev, &gcc_sm7250_desc);
-The only significant difference is the probe function.  It disables the GPLL0
-active input and keeps some clocks always on (various camera or audio) and then
-use qcom_cc_really_probe(). This is similar to some of other sm[78] clocks. But
-I see you already use struct qcom_cc_driver_data members .clk_cbcrs and
-.num_clk_cbcrs i.e. modernized code, similarly to 361b375a4bb17 ("clk: qcom:
-gcc-sm8250: Use common clock controller probe data") merged in v7.4-rc1 in
-4517b5a6c8745 ("Merge tag 'clk-for-linus' of
-git://git.kernel.org/pub/scm/linux/kernel/git/clk/linux")
+Validated on a Shikra EVK booted under KVM/EL2. The q6apm DAI probes
+through the IOMMU path without the previous SCM/IOMMU mutual-exclusion
+failure, and playback and capture use the per-stream identity domain.
 
-And you keep on 3 more clocks (GCC_NPU_CFG_AHB_CLK, GCC_SYS_NOC_CPUSS_AHB_CLK,
-GCC_NPU_BWMON_CFG_AHB_CLK), which is probably correct.
+Changes in v2:
+- Updated the patch subjects to follow the conventions used by the
+  respective subsystems.
+- Replaced the q6apm-dai schema's oneOf requirement with anyOf. The
+  Shikra EL2/KVM overlay adds iommus to a base node that already contains
+  memory-region, so the final node legitimately contains both properties.
+  The schema continues to require at least one of the two memory
+  descriptions.
+- Link to v1:
+  https://lore.kernel.org/all/20261119164705.1594066-1-mohit.sharma@oss.qualcomm.com/
 
-...
-+static const struct of_device_id gcc_sm7250_match_table[] = {
-+	{ .compatible = "qcom,gcc-sm7250" },
-+	{ }
-+};
+Mohit Sharma (4):
+  ASoC: dt-bindings: qcom,q6apm-dai: Add Shikra support
+  iommu/arm-smmu-qcom: Use identity domain for Shikra q6apm DAI
+  arm64: dts: qcom: shikra: Add q6apm DAI compatible
+  ASoC: qcom: q6apm-dai: Allow the mDSP IOMMU path
 
-Maybe this would be worth to change to "qcom,sm7250-gcc". In the past [1] I
-asked Dmitry about preferred header files pattern, so it might not apply to
-actual .compatible value, but looking at gcc-sm8750.c (new one, has
-"qcom,sm8750-gcc") or gcc-sm8450.c (which has older .compatible
-"qcom,gcc-sm8450" and 3 years later added "qcom,sm8475-gcc") => both follow
-pattern of "gcc" being after SoC (not before).
+ .../devicetree/bindings/sound/qcom,q6apm-dai.yaml        | 8 ++++++--
+ arch/arm64/boot/dts/qcom/shikra.dtsi                     | 3 ++-
+ drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c               | 1 +
+ sound/soc/qcom/qdsp6/q6apm-dai.c                         | 9 ++-------
+ 4 files changed, 11 insertions(+), 10 deletions(-)
 
-Kind regards,
-Petr
-
-[1] https://lore.kernel.org/linux-arm-msm/jioy2avjhyo2g7m6igrr3opikbnpp32heucpamiebqbx3udvlj@itrwcbog2m5w/
-
-> +		.of_match_table = gcc_sm7250_match_table,
-> +	},
-> +};
-> +
-> +static int __init gcc_sm7250_init(void)
-> +{
-> +	return platform_driver_register(&gcc_sm7250_driver);
-> +}
-> +subsys_initcall(gcc_sm7250_init);
-> +
-> +static void __exit gcc_sm7250_exit(void)
-> +{
-> +	platform_driver_unregister(&gcc_sm7250_driver);
-> +}
-> +module_exit(gcc_sm7250_exit);
-> +
-> +MODULE_DESCRIPTION("QTI GCC SM7250 Driver");
-> +MODULE_LICENSE("GPL");
+-- 
+2.34.1
