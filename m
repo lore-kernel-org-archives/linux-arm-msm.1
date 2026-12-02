@@ -1,124 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796208411;
-	b=V0j5JJ9LrZ3vJzOCHEnuI5150QcZ2zS7Nq71bL6tz+BaIg36nM5MwMzVkF+ueR0Gx6Sz
-	 2M2nbLOb87WOXECC9XTMPtGiPclxLPhfmH6vFkx9lODy0x/Cn52We7qgawLCNBqfN1gTx
-	 vKbqqnIDQp/YjTuXQ9ovKZZab9HF/3b1zF/mSTT6FvKyQYkn/QV3D12YbwV3Ozy/d0bex
-	 svc91ldjvUIl1n2fm+Wjg12X5lRd36C7TKIg8xSIsRopO8UxUq7/yX+BajZ+yxqXgDvqx
-	 xZS14DrKxp3eH2fVnka1relQfTgy01yR2B9Xi+wWfN+tLJN7oRKCGkE6xHAM/99f1gQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796208411;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=+hZ51BwF2rniMquxLOTscGHW2ceIeqI3dQOlUJXuur0=;
-	b=C1Vl0QTf442hYGn7EujqpSrx4+WazdrBFfFXl4rQM0G+nt1p+BnsiGwJlmXPFovS3tFm
-	 Chewb711gJQP0I8cCoiOvyPzor1FJEw0RjqXqEIoNkUwvFHvlJ0gLHLHRz5twARBlQptJ
-	 L3q/RPZsZ5TTG1z63lioyr7LhWWFZcMyXTzlEnhJ9ubmUm1eO2N5iox8tbZQRtwwgPmnE
-	 /UKrdgmJcOOuqMFcdzzvqRzZhWxI09DEypHns4aJZ+nvQKBkmiUoxvbpi60CX0cx9+lBx
-	 HcqyYEH8kwrLkktL9XPdM52pwqJvmv+wDProTJhYOAT08BLksPlyI/zYLO+5SlEhF0g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OsgQ4lkg;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="BN/rUIZr";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796209017;
+	b=iy0kY9oLwCcwIviMZfhL1PApFk1tlHMQ9lfFSzk7yA/dHv4Q/pnHAaKHux75UXTqlTuJ
+	 3+C4m+n8LM7u2GcI0FjVDJQCPNxLfZiiYzhu6CnkhxvqDdMe9tEVJ1SfI33SX7SkdNiju
+	 cnB0xM9r8EPaOBDluwxcMpsnyQJJZ/BiZEoFq15KeUbUdDsIBD8WelY0tcxEO6r04LZX2
+	 cqRsBsbdrFEiNnD/NFqRC6baH+AABN8t70JefdkcdWboqYfAAeCdyJunaTMrf7lKYycvq
+	 kQAiUx+bIg1No9BxOjPqdM0OxsEbZ2a/4TPv3ccoUaM9bwXyRzQKLQqxLVRghMtbqGA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209017;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=3/ONLzxLqOA+G8XRo0ttoTODXFsuOM6iAdK3TAV6+4c=;
+	b=bBuwbNq7Xh1gbEcJVYWSMKwyCnq2JyaQh1EtJA6kBM8qUK+1cW8i9AxUeppBs1w8mpc2
+	 8ugaa3cUwNE6EhC7i3cZGNkI9BiIv9sIKwzwe6woc+u3XhVFGFojYTGRJkqtS/UHXAA14
+	 cckbOBbmCaLfOx+B8aAiYjgdfN6vDcTtri6MJr4+IErE5I0MkUNSHLZdg6g40JHmcsioU
+	 HXn8ipGNAH9UGaD53OWFEc2kklTUfHBdd5vKq92A148LMyil/Nqv57R+rmlSypE3FBPsZ
+	 KUKMdrl3lLmAWCjm8tu1xo2fnXTofy4IE0lUHlRIYeyT5EGIJ/81DIlOLtwlFdOlObw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qeNDdCX+;
+	arc=none smtp.remote-ip=209.85.208.169
+Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA238606A339
-	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 10:46:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA238606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07613606A322
+	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 10:56:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07613606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OsgQ4lkg;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BN/rUIZr
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26pJip672446
-	for <linux-arm-msm@vger.kernel.org>; Wed, 2 Dec 2026 10:46:47 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	+hZ51BwF2rniMquxLOTscGHW2ceIeqI3dQOlUJXuur0=; b=OsgQ4lkgu3JqderD
-	hvsmiT4u9e7OLNkZHrv24HsgFhFrt+mXDO5fRD3wN0tyA+0qkFjjyUo3tL7bGds2
-	5nPb4fUbaMZOF+B0jbbDwizyL9V7PJM8bMGyg3yz2QIs7Pxz9KJPbBghPMUNKq4k
-	JKAK/M5Z7mCtsdsPDgrPyqRIi9ISn4JEWGQHMF8ZvCUTiGgWRLdWdd+sd/3cscjs
-	6rsU9q6cVHRbdsT0tRBF5jkN/+RNkpRaseqgy35/XfQ1yQZrlVezqjCjETwXCnh5
-	bPO+za2HvVMdBByAxbOtwE8QrTv/uY5+Vmfeql1eC5ctY3RLqq5IZ1dZGAAMqw/v
-	k5SH6g==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4jm35p9-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 10:46:47 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94a37bdbae0so550175585a.0
-        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 02:46:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796208407; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hvL11hWkUk94GWqL6y0K2MnyeBnlChqlvR7v3an9aoiJwsK78y+JpV3f6k/TN/ojPp
-         l+ofBjhVFuIoGPYCvV1W3AcFDZbVVMC5e3s+J6SrRxyyZ4CeILkAomJsmE/M2N+oSKAR
-         ofX71egqf6OrhWgvY6B96jwJBejtBqt73yMB+LiSReX02GDvJEuJwy2dXa23ZdMEHSN/
-         DYFbzK23X+8SJLXDDvG7zw98eYvx+rMQ0Ozc3vukSpv43ooGe2fhq2F+2aJNT7jORl71
-         Ud4vk85AMsxbKGot394tI467DC5SPh6WzINhWEo71RFBLAqzxFWKsuWcf7DDuUbic5kf
-         Z1zQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=+hZ51BwF2rniMquxLOTscGHW2ceIeqI3dQOlUJXuur0=;
-        fh=YVpDKNAdv2PdSV0l8QW0XoFMbz4XUrIt86jaHpwQnmg=;
-        b=DsCkLM1vkWje8mI7LiXqld4ODLy75RmbfqS4lFfg/glUR4iO2lsGBkoZD2LOp6Wp7m
-         BV93p21BGTDrJnicLLXj9Ok+YKRKsbwrHKpjwCwxQkTwBNZbmWCOYFa1YFXqJTuZCMXl
-         3xkVmv6Kng/ldG3KcrPSnWHekOgtonIucBvS38KXZrWwAgvE8KC2fusQsG6mCDCmyMGT
-         pCH8D8jqFfgKptufKObdgOU2HvaiDAzJJwDXkFGJpF8YTaia1DXBBuHOxF2uc13pozNu
-         mK8y5we8ZGphzZ9Z64r62y/TLRbnRCrD31GK7LPAXDCTjQrxpJg88G1nGSwtLdxB5gve
-         maFg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qeNDdCX+
+Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3ab1bb9666aso9591711fa.3
+        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 02:56:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796208407; x=1796813207; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+hZ51BwF2rniMquxLOTscGHW2ceIeqI3dQOlUJXuur0=;
-        b=BN/rUIZrbCTX6qmYLS9UfrnPtacyL3NprRL6QYLEYwoXQwlOor1HaM4YQMfEq+3Wdr
-         IJ1LeCY/RqdfS7pIXK1pPLSFSd7j5LRxtuTdZ+dOpOg+/v6dIhQ1j9yrg5RGsJjlsdxb
-         v8TBNN8LelBGzM2YKNkJ35fKPdcZ7Q84I21kiKqNlcTVBBDE2rkAj0JyT8m1EcIZwnlE
-         RWWiRX/wvIF/zAxQSn+6lt1SYefhq7OMDjt/2sQHKACWyuCuSNBSVpCV39V0OayfsqOn
-         DfIL4btqLE24aYfVl8aG84PW1PnCCZN9nYzCI3T9NJL+kpECrCQeBaIoX5hxR+Yz+3Z9
-         sncA==
+        d=linaro.org; s=google; t=1796209015; x=1796813815; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=3/ONLzxLqOA+G8XRo0ttoTODXFsuOM6iAdK3TAV6+4c=;
+        b=qeNDdCX+4DSiQSbTtbOlFjMxS+QTNk5jFyvahqoUqjzKwmnBS7TCsvOdwmUwAhdhfn
+         H5DZvJOWWWWadfpf9D3cnwhjvZvz/hhQw9ql6lgY+jOz56BGIOnvqvc/vNoQykDtwwap
+         FLYK37eikr8dgG+K36gsnyZ5WSsHt+l/1rsrj7tLt5xyiIZeQcL03L49CCEuei5bJnOF
+         mkg4XneY4nk3mHWE2FOiSmoXcQrfP93hjRuleKFbIYOPQeFCnZt7LKXBfWY2Ez5kekwr
+         LID+5RnJNfCXCrwqqB5Zsrm5QQgBnW1c8Jz0jZE4FkIEl4wLyL1l3fbINf2jPOFuRNBs
+         rSdg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796208407; x=1796813207;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796209015; x=1796813815;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+hZ51BwF2rniMquxLOTscGHW2ceIeqI3dQOlUJXuur0=;
-        b=u1cL/DKD8sJz4Gz9M7oNtio69e2nlIdKiCDy8zNHdFVbd5PeI0pmTmBMRcbcCJY6Bk
-         b3EscaF9HYOfKA88ahI3C36Ilqrvj6ZMwlIdPzDoBfNi4Um9KuLNrjNqJTm7thZXdqME
-         F7zXXJtE/JJ8kvUcIjaTa/ATRCir9qddpvWCC0+XRnEQRxcwdei+JDVPnvD/Gk/MSdE3
-         79AygEw59mK23Ww2t2dJAMAFay+2bbO16akKdbpDfmeipUU4KEBN8Agx74HSksNVG0kB
-         xo7gkgNag5vr/JBYEUcEXf8xc2gMLqQRaBjq3d3mfkRRIzAnjbzIq97xhAGWTXfT3VtC
-         rbUA==
-X-Forwarded-Encrypted: i=1; AL+hErGix3sRzIkP0X8W73e8Tcak9T+JA7HHQ1xSA8/uf3ajTd++4ELtjTTZg1hsT5FjhmhjR8/D9jV7yqCLYJ88@vger.kernel.org
-X-Gm-Message-State: APuU4Z/9RsD9pGRql8UA/V6lw4MJTsFp9bmAraKY09+rDxgc1NZsVVqz
-	RWUx1a2husXmNariot1ZSViQdOnqvDErY2vmIBhCPEK+1Gu5Q3Sx3KLD2DkvLaHy4A87/v0sp0M
-	wqNHXVPzkAuaM1p7Po0Yjbo4DHSgEWzZFakqAWTXXLtjWfMUBT1St5Po7UfRftfdjzu142hOIFJ
-	xX8ELpclGsjp9hy2KBCsj2yZcdhOzm/0sF1cvKhjFhvxY=
-X-Gm-Gg: AZFdTZd1iq8/bYvYlFsPND++6oYeOtmwMhBElf6h47clxDKNehfQrGsmNd2lDBiEIGW
-	JmGFytfwaanxcQVcOhXROn3DrLcRxVSn4XcZZbWMilJ+ZIv1MSyje/uJCyPEA+gzhr2pHlA6oqK
-	/AxzQ2u8vCsNipjDpO6Y3p/cJTMrZqG4b+rLzZdq7IbArQCKaeBrFHHqeVQS1vzA3g9em1xq79R
-	IGcM9K2Allh8+Qa47MqLP5Wy4X71my5XdRqbNUVS5PAmriuPf93DbMOQKEOB4jdQLHoY8EwDe8=
-X-Received: by 2002:a05:620a:6c15:b0:946:c54c:f8be with SMTP id af79cd13be357-949ba823485mr6501269785a.8.1796208406945;
-        Wed, 02 Dec 2026 02:46:46 -0800 (PST)
-X-Received: by 2002:a05:620a:6c15:b0:946:c54c:f8be with SMTP id
- af79cd13be357-949ba823485mr6501265285a.8.1796208406459; Wed, 02 Dec 2026
- 02:46:46 -0800 (PST)
+        bh=3/ONLzxLqOA+G8XRo0ttoTODXFsuOM6iAdK3TAV6+4c=;
+        b=vLbmBhJtgeb0K5NWkln2ICiEOXkaLKZ7ZA4vlclAf030IjwQuyyp2gnQXrHNNQ7R8i
+         XPTsdUzaU7MjTERJ2h2pVoJhx5LxnyiqJRhaEPHydb+hIDtw937rEKINmaravbDohUE6
+         yc5eCIzpNRGs5aP66jGsDiiR9/LnIcL4zbvt8k363cFsnfvIURV9+kBrK7zel8lYoXeS
+         HBMcRbshowAI7nqGDdpoagwvIQjOerByoGLfOxhFK1z0IcX+Z61/TQ3veldPTuN+DxIO
+         twuqQTqDAL2cbveGyZZ+4MoC9HX8X1THYEtyLerjWUm5V3PJSvwd+j4ToLMJrJ1Q8HFI
+         UXCQ==
+X-Forwarded-Encrypted: i=1; AL+hErFd5iYJB37s/Qk4o9XRibZGMupe8ohVnxERawLYNmARRqkwyQKWUmSj88zYEzg9GE4zdnOanPeQ99bwk3hQ@vger.kernel.org
+X-Gm-Message-State: APuU4Z8YCA38kNXOlkp5UP4f8UDHjV/EpB70Cqd6o1Zl9fzQnEQH0aNX
+	NpwJ6ALatQECOPdBDpWtqwzLh4DG7Q+WLL5mpMpZ5I+hKOsRaqYCF/gBKI7Zhmsym5Q=
+X-Gm-Gg: AZFdTZcG2OrTRL2t/QcjvZ/BT5r4ANhgZGGMHFHQ3iuwNArO3D+I9kj+lozOIpHr0Bn
+	8tqMlAQt0xoGZASIRtc8UfDRzDhy+LW7sA21rYSR235xOr26QvmMbLghwD5OZ3J/GpvNxR0UV5U
+	FdIbnudLgbHoBJij/wizqs0olgvtwooJRW6sJjDfs9BxdWj0An/wvi2JXVzu7pseHAm0TyjtjXw
+	ggZknBABi5Wv/1NJ3JmtpxeaVX+s1Q3sLGOIUIUXgU0lll1iPxyAGrz8I5YvEWuoRj/LFcocefo
+	LA6lVLJSxF5SBaLGbqXdQKUrsYFDV9aJE+OBRT7vQBVzLL7PcXBAmGvGgUChuczIU/ibng9k77n
+	J9NFeqKEAwOHyMzfNQoH1f6GtYeB+Ve+Cc6Js0k+IbKNzsziBkZsyLjCJAFPfsafe6k4YGJgsAi
+	G8Jg7TriRsMYBFRk7Ijl9x9Z63ZB2n1FpajXXdUXbBZJTrrknb5RaU81AfcK8woNWTpSAv/JKYt
+	FyLAHF3eEL5yRZIJQZWtPsDhptsXOnAk4WZJbeClV8fHkhu4jtSHgDnIgMdrkIzQhiYuhrDliQa
+	dhNmM8sKSpQ5zDryy/rv+Ct/KQDOXXxjRfnZbeZncahnhLRzB3tHT47bLcavuVNaJgN2i++4Kd5
+	z4PAtbTzMsZiXrSlgbeUo1SVDYJ4=
+X-Received: by 2002:a05:6512:1318:b0:5c0:465:3fc6 with SMTP id 2adb3069b0e04-5c1bc8601a5mr14023727e87.4.1796209015137;
+        Wed, 02 Dec 2026 02:56:55 -0800 (PST)
+Received: from [192.168.1.100] (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3ae8056f133sm96221291fa.38.2026.12.02.02.56.54
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 02:56:54 -0800 (PST)
+Message-ID: <bdcb6846-bda9-4993-ae2a-a70da669ffff@linaro.org>
+Date: Wed, 2 Dec 2026 12:56:53 +0200
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -128,161 +91,146 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 16/23] arm64: dts: qcom: sm8750-qrd: Enable S5KJN1
+ camera sensor
+To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
+ Bryan O'Donoghue <bod@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>,
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, Robert Foss
+ <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Frank Li <Frank.Li@nxp.com>
+Cc: linux-phy@lists.infradead.org, linux-media@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org
 References: <20261202-add-support-for-camss-on-sm8750-v8-0-a07210023c55@oss.qualcomm.com>
- <20261202-add-support-for-camss-on-sm8750-v8-6-a07210023c55@oss.qualcomm.com>
-In-Reply-To: <20261202-add-support-for-camss-on-sm8750-v8-6-a07210023c55@oss.qualcomm.com>
-From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Wed, 2 Dec 2026 11:46:35 +0100
-X-Gm-Features: Aa3M54oBSTQQHlSecIDnOh3kMOEPDG_91iKWtSYX6TPPIm3rG_pKzQcfCoXTfvk
-Message-ID: <CAFEp6-1Jfw4OKAYoYmoXe_RcMkgrA4tTdJbJU83H1BxMJu+CjA@mail.gmail.com>
-Subject: Re: [PATCH v8 06/23] media: qcom: camss: Add SM8750 compatible
-To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
-Cc: "Bryan O'Donoghue" <bod@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>,
-        "Bryan O'Donoghue" <bryan.odonoghue@linaro.org>,
-        Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-        linux-phy@lists.infradead.org, linux-media@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0MiBTYWx0ZWRfXw8FEdTh0QSYh
- e+kuwldSLXrnp31R+Gi/gm5UswSp9BegKTcay2ipTgtM44230ocuDUajK5xsIA2tNY7VNOOnW8s
- aDg5J/YUhSptxzZjLjKC5tkb+M8USZ8=
-X-Proofpoint-ORIG-GUID: ZNKd-8Lzrf8vnYeTiFVnL-jUPSCTggJn
-X-Proofpoint-GUID: ZNKd-8Lzrf8vnYeTiFVnL-jUPSCTggJn
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0MiBTYWx0ZWRfX3LGJrVJbThSy
- fsgluYVRNRjI9IDHwnTbJxOsbDgAJ/6I4MgoBZ/bKKbaXEo3qJICkGWEoZ1bIX/zAGpsFmMwpqx
- ZN6MlX9oewAsfwhen0fsMZ4wMBkRm93R3awRTlFLHVCrSX7zy6C2LzFFX241hgd/VChxBKiOAPW
- 0JWhp0cQv6jBuEWixzd9GEIU7F2lLIJ5/OWRN3bnc07sEsnT+xQ98a5fq2APsaQ5Dgqkg/mEQI/
- v9Yqt9yUeDsr2UeFwIdu8LRln6jVqR9GTi4iTzYEZscMunK6UP7o9YciLIDFSEWAd802Zq5dsZN
- 5QQSRxSH/VWN/d2IXIcr5B/Y/mh0W/LZ6wOXMMAvB8pF7ks8NtdkED/s+rGXJlE2zcWf28beH7a
- PTFzYwKSIM+HdBZW4uVI+lJXG08SBP28KCwdexKzfx+qnSCF/W3uOp9idStA87cJZVmzrm434/N
- pfutfyjRqSy2aJJLYUA==
-X-Authority-Analysis: v=2.4 cv=KYBHIgYD c=1 sm=1 tr=0 ts=6b0ff717 cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8 a=KKAkSRfTAAAA:8
- a=uNJOEc8VL5cz-77KbgoA:9 a=QEXdDO2ut3YA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
- a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 malwarescore=0 spamscore=0 lowpriorityscore=0
- priorityscore=1501 adultscore=0 clxscore=1015 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020042
+ <20261202-add-support-for-camss-on-sm8750-v8-16-a07210023c55@oss.qualcomm.com>
+From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+In-Reply-To: <20261202-add-support-for-camss-on-sm8750-v8-16-a07210023c55@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Wenmeng,
-
-On Wed, Dec 2, 2026 at 11:00=E2=80=AFAM Wenmeng Liu
-<wenmeng.liu@oss.qualcomm.com> wrote:
->
-> From: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
->
-> Add support for SM8750 in the camss driver. Add high level resource
-> information along with the bus bandwidth votes. Module level detailed
-> resource information will be enumerated in the following patches of the
-> series.
-
-Why not fully describe the device here? It looks like this patch
-introduces a non-working device.
-
-
->
+On 12/2/26 11:59, Wenmeng Liu wrote:
+> Enable CAMSS, CCI1 and CSIPHY3 on the SM8750 QRD board. The S5KJN1
+> camera sensor is connected to CCI1 I2C bus 0, uses MCLK3 at 24 MHz and
+> connects to CSIPHY3 over a 4-lane D-PHY link.
+> 
+> Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
 > Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-> Signed-off-by: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
 > Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
 > ---
->  drivers/media/platform/qcom/camss/camss.c | 23 +++++++++++++++++++++++
->  drivers/media/platform/qcom/camss/camss.h |  1 +
->  2 files changed, 24 insertions(+)
->
-> diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/pl=
-atform/qcom/camss/camss.c
-> index 3a5b7c665d3a913e06489e985348b38af97c2f39..b0a1ff5ec1f913a5af4478556=
-33e5dd46a39de9c 100644
-> --- a/drivers/media/platform/qcom/camss/camss.c
-> +++ b/drivers/media/platform/qcom/camss/camss.c
-> @@ -4529,6 +4529,20 @@ static const struct resources_icc icc_res_sa8775p[=
-] =3D {
->         },
->  };
->
-> +static const struct resources_icc icc_res_sm8750[] =3D {
-> +       {
-> +               .name =3D "ahb",
-> +               .icc_bw_tbl.avg =3D 150000,
-> +               .icc_bw_tbl.peak =3D 300000,
-> +       },
-> +       /* Based on 4096 x 3072 30 FPS 2496 Mbps mode */
-> +       {
-> +               .name =3D "hf_mnoc",
-> +               .icc_bw_tbl.avg =3D 471860,
-> +               .icc_bw_tbl.peak =3D 925857,
-> +       },
+>   arch/arm64/boot/dts/qcom/sm8750-qrd.dts | 71 +++++++++++++++++++++++++++++++++
+>   1 file changed, 71 insertions(+)
+> 
+> diff --git a/arch/arm64/boot/dts/qcom/sm8750-qrd.dts b/arch/arm64/boot/dts/qcom/sm8750-qrd.dts
+> index 75927e1f7b9ab0316781c64dbcc82d3394c414f6..020652e2b892e5dffaf79bffa139c1f997256f7d 100644
+> --- a/arch/arm64/boot/dts/qcom/sm8750-qrd.dts
+> +++ b/arch/arm64/boot/dts/qcom/sm8750-qrd.dts
+> @@ -7,6 +7,7 @@
+>   
+>   #include <dt-bindings/gpio/gpio.h>
+>   #include <dt-bindings/leds/common.h>
+> +#include <dt-bindings/media/video-interfaces.h>
+>   #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
+>   #include "sm8750.dtsi"
+>   #include "pm8010.dtsi"
+> @@ -858,6 +859,69 @@ vreg_l7n_3p3: ldo7 {
+>   	};
+>   };
+>   
+> +&camss {
+> +	status = "okay";
 > +};
 > +
->  static const struct camss_subdev_resources csiphy_res_x1e80100[] =3D {
->         /* CSIPHY0 */
->         {
-> @@ -6403,6 +6417,14 @@ static const struct camss_resources sm8650_resourc=
-es =3D {
->         .vfe_num =3D ARRAY_SIZE(vfe_res_sm8650),
->  };
->
-> +static const struct camss_resources sm8750_resources =3D {
-> +       .version =3D CAMSS_8750,
-> +       .pd_name =3D "top",
-> +       .icc_res =3D icc_res_sm8750,
-> +       .icc_path_num =3D ARRAY_SIZE(icc_res_sm8750),
-> +       .csiphy_num =3D 6,
+> +&camss_csiphy3_in_port {
+> +	camss_csiphy3_in_ep: endpoint {
+> +		data-lanes = <1 2 3 4>;
+> +		remote-endpoint = <&csiphy3_out_ep>;
+> +	};
 > +};
 > +
->  static const struct camss_resources x1e80100_resources =3D {
->         .version =3D CAMSS_X1E80100,
->         .pd_name =3D "top",
-> @@ -6454,6 +6476,7 @@ static const struct of_device_id camss_dt_match[] =
-=3D {
->         { .compatible =3D "qcom,sm8250-camss", .data =3D &sm8250_resource=
-s },
->         { .compatible =3D "qcom,sm8550-camss", .data =3D &sm8550_resource=
-s },
->         { .compatible =3D "qcom,sm8650-camss", .data =3D &sm8650_resource=
-s },
-> +       { .compatible =3D "qcom,sm8750-camss", .data =3D &sm8750_resource=
-s },
->         { .compatible =3D "qcom,x1e80100-camss", .data =3D &x1e80100_reso=
-urces },
->         { .compatible =3D "qcom,x1p42100-camss", .data =3D &x1p42100_reso=
-urces },
->         { .compatible =3D "qcom,glymur-camss", .data =3D &x1e80100_resour=
-ces },
-> diff --git a/drivers/media/platform/qcom/camss/camss.h b/drivers/media/pl=
-atform/qcom/camss/camss.h
-> index 734023839abe9ec6a89b1a5c2a0bd5e545846c0e..18ff09834f57092d9fa7498aa=
-a16ae154ae99e94 100644
-> --- a/drivers/media/platform/qcom/camss/camss.h
-> +++ b/drivers/media/platform/qcom/camss/camss.h
-> @@ -96,6 +96,7 @@ enum camss_version {
->         CAMSS_845,
->         CAMSS_8550,
->         CAMSS_8650,
-> +       CAMSS_8750,
->         CAMSS_8775P,
->         CAMSS_KAANAPALI,
->         CAMSS_X1E80100,
->
-> --
-> 2.34.1
->
+> +&cci1 {
+> +	status = "okay";
+> +};
+> +
+> +&cci1_i2c0 {
+> +	camera@56 {
+> +		compatible = "samsung,s5kjn1";
+> +		reg = <0x56>;
+> +
+> +		reset-gpios = <&tlmm 109 GPIO_ACTIVE_LOW>;
+> +		pinctrl-0 = <&cam_mclk3_default &cam3_reset_default>;
+> +		pinctrl-names = "default";
+> +
+> +		clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK3_CLK>;
+> +		assigned-clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK3_CLK>;
+> +		assigned-clock-rates = <24000000>;
+> +
+> +		vdda-supply = <&vreg_l4m_2p8>;
+> +		vddd-supply = <&vreg_l2m_1p056>;
+> +		vddio-supply = <&vreg_l5m_1p8>;
+> +
+> +		port {
+> +			s5kjn1_out_ep: endpoint {
+> +				data-lanes = <1 2 3 4>;
+
+Drop 'data-lanes' property, the sensor does not support any other configuration.
+
+> +				link-frequencies = /bits/ 64 <700000000>;
+> +				remote-endpoint = <&csiphy3_in_ep>;
+> +			};
+> +		};
+> +	};
+> +};
+> +
+> +&csiphy3 {
+> +	vdda-0p9-supply = <&vreg_l1f_0p88>;
+> +	vdda-1p2-supply = <&vreg_l3g_1p2>;
+> +
+> +	status = "okay";
+> +};
+> +
+> +&csiphy3_in_port {
+> +	csiphy3_in_ep: endpoint {
+> +		bus-type = <MEDIA_BUS_TYPE_CSI2_DPHY>;
+> +		data-lanes = <1 2 3 4>;
+> +		remote-endpoint = <&s5kjn1_out_ep>;
+> +	};
+> +};
+> +
+> +&csiphy3_out_port {
+> +	csiphy3_out_ep: endpoint {
+> +		remote-endpoint = <&camss_csiphy3_in_ep>;
+> +	};
+> +};
+> +
+>   &gpu {
+>   	status = "okay";
+>   };
+> @@ -1081,6 +1145,13 @@ &tlmm {
+>   	/* reserved for secure world */
+>   	gpio-reserved-ranges = <36 4>, <74 1>;
+>   
+> +	cam3_reset_default: cam3-reset-default-state {
+> +		pins = "gpio109";
+> +		function = "gpio";
+> +		drive-strength = <2>;
+> +		bias-disable;
+> +	};
+> +
+>   	sdc2_card_det_n: sd-card-det-n-state {
+>   		pins = "gpio55";
+>   		function = "gpio";
+> 
+
+-- 
+Best wishes,
+Vladimir
