@@ -1,124 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796206562;
-	b=5DTFKUmzMVP/9Hk33QnZ2WThr8g1yoSXesNYGM6VBdMM4yMZBlwdabx3BFywkyezCzXr
-	 /JL0i82OkKNMq+xv5pukyfRlDblhUcQehL9sHS+o/fyZeUN+8dSqfq/2fzNeH9S7kWubs
-	 9BB0iyBK3Gj40bzaKtqHgbDxE7jfcRo4VgWti2yvKHO7X9otN8TrkAG7HlnTuzz493nM6
-	 0mGWQcgpcioAuvLboaj3m4yCWAiwjLmOTamjvqNfHroF0YMC+K4oeylUMtIMl7C8BMtX8
-	 p12u96IGTPnk8qxuyL8gtm2G/qi2IVloP1ZB6lSWNKzDAOD9YBV1fENt6Raa39sEIxw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206562;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796206769;
+	b=DxwPBWtg/9RhsRO6cqkgeZ8dC18wXgj7JabHfzgjtvU9PZaOdaIojduRDE7AT7LUMgeq
+	 jofJ4kRrF8MgcDvrzaQTTNCJMuIRkl9Ls50SeTsZvODzdg7QR79YaQWBWQ+ei5cLZT1W6
+	 wqyFQwoMXC71zp2Ug4mfI/GaEOpg/vXWAf/Xx3sCu6nAET2VT9G36ndpSWPkH2COHeZ8o
+	 kRbl5IUKBhOTkISIOfr9e23XWi0TGyTTx096POpUQGuC2mcC/vv2OkjQqIWKECVrB7N00
+	 c1NG79YgFCS0H9T8bT5zdXNgqzDUdKfY6ar87mC6kf8ssiyREYwuBm7u/L26eovBQyg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206769;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=1Dk+rxp5PjbYIIFd/7tMxRFQh0keMVzt/YNwwHTXxUc=;
-	b=kM52I1zF2Z3oow+G0BDbnkmh33F0dfjuPCWEYMd+RaYrh02y7TPGgstM/cId8OtVIyYf
-	 XRAlLEYgG0RSNynT+rkT2WezQqA5VxWMkJ4mazM19C/iaPenbgoEMQkRKYH3dHPL4cxhW
-	 +4iU2QvNSbwcw0Gk8ulOWL0NvSINJc8gWLpkvXgnyfNhoJXgDdwRYqd9ItEI4xB4Svd1X
-	 V354Yu+9ocMNubj+Ibl8+zOfrWvbU7RXEB3zO3af00sM5z8THIFmsDfUiuABWgbmWuCVG
-	 ndAvKkiTQ7KGQGtSdjr+P2x4BIojmJRm/5DRUjY/KxltTsR4Fk9VV3P8qlEChnoSp1g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=ehLnqcIJKtTwmyh7Xtr2pz+MPqQCGryt3c+3rBqcmZ4=;
+	b=3L82pO1y6NXxaouRPOTdabU6/dp5XQbtaXPwiXe9Xp7kj9uPKm0mYNBRGFx2TqNRAORq
+	 xmrQ4hJicRdHZNSQTlCejtKRDr+2YZtgPtirsiN37tDz3D9V/1JcRVAlUE5OZMAEcGhDL
+	 lS2ZJmZUwNSQCq3xdnPDnhqvQW9RijDYX5hDUpeYVHcN/59C5aaQH1ajxMMMZL3PVJoF5
+	 wt2Ct3wBDUQEAY5UqeQGX14iWhGeXzmOglF6yhlriPRvyq6svIusv9SGukZi6j851Sfr5
+	 XsP5E5P9Qzb6ouRhl7sgK4wECAxvi5gnfF9zmrBWXOS/LAZW5wjzYMQqu3xC+n+YJBg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="aTDt9/PE";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JldXiQNq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FvYqKU9L;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KRosXuKU;
+	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAA31606A323
-	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 10:16:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAA31606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06EA0606A31A
+	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 10:19:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06EA0606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aTDt9/PE;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JldXiQNq
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26p9GK018889
-	for <linux-arm-msm@vger.kernel.org>; Wed, 2 Dec 2026 10:15:59 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FvYqKU9L;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KRosXuKU
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26p8XI3684733
+	for <linux-arm-msm@vger.kernel.org>; Wed, 2 Dec 2026 10:19:26 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	1Dk+rxp5PjbYIIFd/7tMxRFQh0keMVzt/YNwwHTXxUc=; b=aTDt9/PEbA7goA89
-	KGyrk6woyhLmPSW3yZvcXtnnd1xCaONSR1MSmh1CcUuwHlWR6c0eccl6EKdmcD+5
-	yCUdUTmK2X4JWMcikdvDfFTdlh40qljZWs7Spoxzw19P7PsAhc1sQ3bJ/oEEwNXi
-	OJONIDnBgS2NGT4jVqXXKhqZITZLmJuu8VjfxdyL3UQu7geRalDaEuHDPl5rQQf+
-	NgNdFWZnRLud9mcATYsVeAPsfO0SMTpHWa07AVj7Kw9z1w5UsvUfR5kA4X0zcY0p
-	uuW5LvrrvowmomapVp3r8pWBI/xz2/lnA2oW/O4ZEpd+US5LhZ5bF/lsRIHFrKnz
-	RTFcjg==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4k0b0gw-1
+	ehLnqcIJKtTwmyh7Xtr2pz+MPqQCGryt3c+3rBqcmZ4=; b=FvYqKU9LsrYBUvDD
+	njDZm/6I0fVCgDzmxOXE8EZwoB+rRy+6xTSsOj19skUhRAqKFg3tSzosyy/K9z0s
+	310cb4yFbVPHgjag1SyxqOA/OP1mV0UfNfIdqOUJxH/LJ0Kn2ICzzWHT98lKMdpM
+	dAU7I2v0rzRC5GPv1NFV2WYq2b6pNOtr7xqNzon710H95CpJUFo5BH22XMsnQkyP
+	ZtDaTu7WUwuPkddjWZTN+exRV/wrBIPVkKMxKhRNAON3miAItqQNITuG63uYgpZH
+	2Mfpb66gVhu9vbSoXmBJe+KFfNrX076GoOhwID71Et99mhrr76cEFWxqj3ijdwPu
+	w/qzxQ==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4k1b2yc-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 10:15:59 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93f26dd2165so3116513685a.3
-        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 02:15:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796206559; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Nt+0dSxpp7lHnMexBVQVBQjg/bYNZ9mwGYuH4pDxhaen8uSOumHJWcWuspSiZ5vHNN
-         Dge3BXZdbDe3pOXCNMjrvXA7yR05u04GEh8wKy6w9Gqbm4AQlyKz5jkykgK14aXIpTla
-         qcoMGUwchtu3U11tQeGloXp4Y696eEZhwf4l6NFJvxxr8OVPjQEIS8hkE0+pukPg4bJ5
-         FYzgUcSTO1kkvXA8bc/HnAn2d4/pHiiRrryU5iY+fCC05Ea8vWwJXlSRnHXUuPWqpjYJ
-         hDzE8+l6s3Z5GQCW73DzEi3dWWNAwnmBqip5GEAi/0f1aV+NBoX5Mm6lckE206QNlsc7
-         nUHg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=1Dk+rxp5PjbYIIFd/7tMxRFQh0keMVzt/YNwwHTXxUc=;
-        fh=apnhHMdlL6DK0QtqOqZCviimDZtVdxTDoTLe8oNtARM=;
-        b=Jl58c5nQjgwvIxiHZ79MuvcHhg543rJXxWFw4y64uCeWhbif+pBNN2MpNISmh5pPmn
-         DSB92dyH6J+eU8eORv6CvlH4o8G/OtpQJ/TMhQJ24nV8Kumm7dFop4f2vR8DWVeRZebZ
-         0+kYFOThaBGwttEntzIKLx5+gdb49LDIY+q8zXlPslrk8+pHJDzmlX6UfziQCDEqqHZ9
-         7WL1Bf4GpKh3X4nurBq0jjSsHmGQZjiQ91uDs+0ezldyJQCXlU9c/X3x0t1hgJUvkmx4
-         xlRkvWq5l6FOje2HwF/UJE33hPoBNAeu62fPDxDIBweXlHtfYnInshoETGfpTuNqtgtS
-         inNA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 10:19:26 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f053f95aadso117625595ad.2
+        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 02:19:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796206559; x=1796811359; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1Dk+rxp5PjbYIIFd/7tMxRFQh0keMVzt/YNwwHTXxUc=;
-        b=JldXiQNq6xM57EcUH5VWTO0n1YGRHYTwFHtXQTJQUGm1WNinXipfJqMJ3K8xnD7CNe
-         WScVBHN5vwwwIXCn7G24ZolXSaA2/d/QBSywePRFfxYiT0VbsSSWY0XW8E15JBgndnDV
-         g/Afs4m+YhHzPG2u1PQD+vzNDXpPiHH/rlk/bYK3P19G1s8keLivfmwVvBGbbmvjcHMH
-         49h6zdCozJvGEILcyhoL+l+6zke599J4At3x+svd83HUmg4aDb1bPmOQ4oQosznPWjiZ
-         CSR1mD13D6Gqwuh77Vu3LgLWfE3v5e04SBHSzDPLlNmlDcZsXHLHNBE3U5zqss92MM8k
-         IuMw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796206559; x=1796811359;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1796206766; x=1796811566; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1Dk+rxp5PjbYIIFd/7tMxRFQh0keMVzt/YNwwHTXxUc=;
-        b=ovHwnB6oqhuNUqAs7li8MPlYkIih99TELmoqZGrKaUfVjK7vS7QlsnkbWZ59s1eH6J
-         3z5HgNpgVuLOv3Y8Zzj/9qJN65PfOUEMvApg8rGsAzRTFCpHTXNj77wDtO/cFcZ3/k9x
-         SwhZl/hOxu7iaBGET7zVOAQFH7qETom4S8rIFgsxyfS/yPSzZ3I+r2MUv0+PFSSLoNM4
-         V8xZagEPg46z0qmHH2VyALejDPwGXY5844dx3ENqWKuMjZ12h3jtYK83UjN7ki6h63BI
-         ZpovTLS+OZGhf4dh9lb4jYMQpmhd39Cy+gDCsARTlEOyLPgFYrVg4t3Yj2j8iD6KJPF8
-         YOkw==
-X-Forwarded-Encrypted: i=1; AL+hErHBy32jluzrAEHPl0AMJkGzg6nFM5PmrZRrT58MLMI0Pamw9hs8p4gMF6ORHpLH+LoEGSU3qLav89gfBMMk@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Fb7GR6QZluX7Iwe2pYVZ/Zc5VIYHNlp/lCLjohs1+T3vOwi8g
-	uAMp1loaSfM3nWMCmFB0rdvPydlmJReYimJ3d7DU2eaz2XtnUcNq/oq/J9YJFWQ1dmfs6gHg9Gq
-	B8kOg94tUkRxK4yvWPUxElfocrcQrUaUJn5FbJt3Rcj1o8UbfSuTueOCWxJK+UF+FYRyfdPl5Bx
-	MLDVpsZT/GIEhGVPXqxQ9FPY79LsOO32UC86GqnGOgK5s=
-X-Gm-Gg: AZFdTZf6k3T9dZdYDGiy9VXgMdzJaistSm89GxCF9pu9fZ59rTRhIkBR5w5ghTQyIJH
-	s5ZkNiq5EY3LIOCR+yAbkuWqCq8cQCfgQ8IaplJbRQ4ga2qA6PM2SkfFttt9WwnPCPMdeZVy+Pu
-	EZ/u0Mi06P0CW0LbtMv7gXK9fST2WbNfbIZQ1CqPZw8EW4yoPT+BEs0uDlOcSznKGKmHYx/MT6Z
-	kzfVx8+jsPQNZnbvK2wGPljzHfeEEAJ/BcKF+IaKgAIIK9XjOZSMi8lVyp+mudkRf8PWpcBHkk=
-X-Received: by 2002:a05:620a:1725:b0:93e:f931:a886 with SMTP id af79cd13be357-949bab0ee9bmr7581146085a.57.1796206558897;
-        Wed, 02 Dec 2026 02:15:58 -0800 (PST)
-X-Received: by 2002:a05:620a:1725:b0:93e:f931:a886 with SMTP id
- af79cd13be357-949bab0ee9bmr7581143285a.57.1796206558379; Wed, 02 Dec 2026
- 02:15:58 -0800 (PST)
+        bh=ehLnqcIJKtTwmyh7Xtr2pz+MPqQCGryt3c+3rBqcmZ4=;
+        b=KRosXuKUp1EopYt+68Zrtq6xvIY8zKq6urhEdGoqkQ7XJ7RfP5vvSWXPYuc2n8HUtM
+         eCuMII+il8xSBbD19NefK1De8IxONoIF6srDOu0A41s0t9R4pmV54XkzTrfetB2g025e
+         a3aQKkLJZ3dqrrEkAQ3UmtZo2VQCV2koMB7aaItjC70RFZmUAOr4FI4Q+pDR6o48HAko
+         X/Rj8aBVLaMyaJh5U9HXLDZeVjWpV+G054dq0NZxCAacZL/5WtQ1kXvxkt6Uc3fQAIOh
+         iY3m6t2ZjlffMqaTIcZ+d2QDIDw3QKXHZzdqDDDd1qUo3zqQgPlEpQ2U4n6XxENEMtpr
+         yjoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796206766; x=1796811566;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ehLnqcIJKtTwmyh7Xtr2pz+MPqQCGryt3c+3rBqcmZ4=;
+        b=Te7wfxMFtODVXhmRmb4GU5ScNuLWTUs9clI2vpezh3WFPossyuxcENdZGvUgqJq+eN
+         g4xNg1pvEmTVwT1lP9AK378kpbS7nI1DTuP+mynjNsXDpx5m3tec1nhhR4BWkFr10nKH
+         j7dcb12lJvyu8W5LJjZVYFKT5pZQi6xZtopCRupWK69144ZZLbx1cqi7DZEHR9oYZD4Y
+         vNw7PZwbDnTZvBaH8QsoNLNVUeQ8myze5ZX1g2Ja3ovOFQWd+oPKA/uHPiYuvaKeOwCs
+         D4JyZbBIi5gIx9H5wleJk3xECDuupmUk3wXxCLFgKjRtcvNZ8zRDsOGQyyA8fhAQ3oDW
+         z7RQ==
+X-Forwarded-Encrypted: i=1; AL+hErEwx2S8sRjCA1kWbnC83LeE8Wq4dPrhhsR6JOWuultc636bZ+zHgGYzcgdNqjGLNIst8Tgp93jbzICXnyKR@vger.kernel.org
+X-Gm-Message-State: APuU4Z9o+r3+l7l/6xPeps5G6R7LrX+J62G5t6q6ITlsWUxGzkhxJ96O
+	JoPmCJfjjj7lKcQAqgdzDZEDwcFEHWykTS4hxrObCVt+0yZMC3nrDh5zQw1FWdzswlFvJkUaxDf
+	a7po4TrKULOT8QNPFVYpwrtXr0KsprWfBs5b0ckWQSwGzlD6XeEYjzV2Sd12NYCRI9N5T76YNYQ
+	hJ
+X-Gm-Gg: AZFdTZfVXDYqP3I7kY4OCCgb5a/bYTDJ+DJvv3dowoVo4sxmOWYSFNgWfRR3mvMLFZ9
+	+R7lQoN+jlq1rgPSDw1LYAJqvBQqpqBkvj2g18oqgmLRubuLfIBT9391xz8JgiprUwxZ/nsVqJ8
+	GlwD2cXJv7fKeElx/iX51+ZXO74i4B7QqEYcItek9EYd1MfZgWU7V1jUM7/yfrBaEwKyAnDIT9R
+	PcQ+tF3VGpc4R8cMMWtfHlMtOo70wUDpzr80aDPKZEojOGroZZZof8ZjwQIfC/RGloovd198yvc
+	cF/eMrjN6MYdiSgwzYqV76C7iQlawxeKlWpyXhnN1RRBJH7uJ0l45/LVwMOOT7S7v9D7ixnQbqE
+	n4JHqhnVxjCsIxA5k1UjeERIMGIQpX929h7OTplh3fAuOJokZfnzDfqPxYh3RXVA0KHOItCcWBv
+	obFJc=
+X-Received: by 2002:a17:902:fc86:b0:2f1:2761:b2d4 with SMTP id d9443c01a7336-2f12761b541mr151357045ad.1.1796206765578;
+        Wed, 02 Dec 2026 02:19:25 -0800 (PST)
+X-Received: by 2002:a17:902:fc86:b0:2f1:2761:b2d4 with SMTP id d9443c01a7336-2f12761b541mr151356645ad.1.1796206765007;
+        Wed, 02 Dec 2026 02:19:25 -0800 (PST)
+Received: from [10.204.101.118] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0ff28fda8sm98821145ad.56.2026.12.02.02.19.21
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 02:19:24 -0800 (PST)
+Message-ID: <e8ede0fc-f7c1-4395-a7fa-ac5e286eb254@oss.qualcomm.com>
+Date: Wed, 2 Dec 2026 15:49:19 +0530
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -128,221 +117,341 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202-mhi-suspend-fix-v1-0-451bdce5733c@oss.qualcomm.com> <20261202-mhi-suspend-fix-v1-1-451bdce5733c@oss.qualcomm.com>
-In-Reply-To: <20261202-mhi-suspend-fix-v1-1-451bdce5733c@oss.qualcomm.com>
-From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Wed, 2 Dec 2026 11:15:47 +0100
-X-Gm-Features: Aa3M54ow0lTccGXG3wcPxKQrQeKYPmodzDOZ6lDkH8bfuLAaEE95zmgdpXRuxfU
-Message-ID: <CAFEp6-1xoB3j1QEXZJHe-1ektFxXdg=cr6=mwGbUuX0XB0dEvw@mail.gmail.com>
-Subject: Re: [PATCH 1/2] bus: mhi: host: Add mhi_pm_suspend_force() API
-To: manivannan.sadhasivam@oss.qualcomm.com
-Cc: Manivannan Sadhasivam <mani@kernel.org>,
-        Jeff Hugo <jeff.hugo@oss.qualcomm.com>, mhi@lists.linux.dev,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>,
-        Len Brown <len.brown@intel.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0MCBTYWx0ZWRfX92x5sea9x3pP
- G1XceDkFrRlFtvdUzVdtKWXqPvAmDYwqf5ulEXqeAItLb7yyqKhaBMH35TVFLa9YvKcBboZ71MT
- OYXupOUm8wKy9t1Zhebo1XZdHzPouL/UJnxI13Y52PcmsratAP2ZCfDfiydAGbEzGwIEWQW2pkV
- PDxMQ0glve25e1UHkXNjd3HV97G7IJwJlDILC/bKfRm0ZzF3DXYKXDn8YNe73dzn6EvZkkYYvpx
- LmC7ZmfWnifa5JG1QaGAT18gfdM+fFNmPf/XXgZnlLoRR95snXDSEoWmS20j1Y4KKLkA9zDGPBw
- CtC3EJR+kdxk/X4EI8DecqiYXtBfBTI22HVt/fa0uerFM7diFkOKVfy2HZSYKYsMYcgB1FocaBW
- FZigQlJfkEArO7TWPaaOo1gw5RG23o2o7u9wYbWUVnkZD3kU2OxZYsyLX52JSct2/VFPlLn7d7C
- VQY5SDxHkS/s5dcwg8A==
-X-Proofpoint-GUID: nU02Si0yDtJWj-jo51cNBFqnaTHpq9X2
-X-Proofpoint-ORIG-GUID: nU02Si0yDtJWj-jo51cNBFqnaTHpq9X2
-X-Authority-Analysis: v=2.4 cv=I+Tw19gg c=1 sm=1 tr=0 ts=6b0fefdf cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=gowsoOTTUOVcmtlkKump:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
- a=DRiT3I104j46ApGga5cA:9 a=QEXdDO2ut3YA:10 a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0MCBTYWx0ZWRfXyqIpaxHW606i
- KJ0RMaj478Ez1F/kXBQzEwmf31PEJOTUVqWSwrQf8nH8p44Zvj0xO4S7c1KvMkkjGMwTsNctP+i
- bdJ5c0YTiZhGwm35SO4NpeqU8hOI6a4=
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/2] media: qcom: iris: venc: drop operating rate to
+ match spec
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Bryan O'Donoghue <bod@kernel.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Hans Verkuil <hverkuil+cisco@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org
+References: <20261125-topic-iris-encoder-fixes-v2-0-fe6af9761f83@linaro.org>
+ <20261125-topic-iris-encoder-fixes-v2-2-fe6af9761f83@linaro.org>
+Content-Language: en-US
+From: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
+In-Reply-To: <20261125-topic-iris-encoder-fixes-v2-2-fe6af9761f83@linaro.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: WtKsb6TRZ9b86W25NNN9opB9zJsy3W4j
+X-Proofpoint-ORIG-GUID: WtKsb6TRZ9b86W25NNN9opB9zJsy3W4j
+X-Authority-Analysis: v=2.4 cv=F5DC5ahN c=1 sm=1 tr=0 ts=6b0ff0ae cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=KKAkSRfTAAAA:8 a=JzkpqZHCnYGDmLc2Iw4A:9 a=QEXdDO2ut3YA:10
+ a=324X-CrmTo6CU4MGRt3R:22 a=cvBusfyB2V15izCimMoJ:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0MCBTYWx0ZWRfX0zGKZGojYsOV
+ nmmL7gPf8m1lD1Nol78iDZTzuDxWKfYFOmNqqkQHTzeDbTNHpzF+oK7X0WqxYq3UHB5PZGQY28Q
+ JLWCOsGGUSh061eiL/nFlcKTxtKMOU/Z8UgwOrz3PcDwL1CRWBSVRwCL6uAn/BiNriXZsywzIt9
+ DaOxB+TcMSrz9bDYPcvSetvA/RAFEtJqJxtBA6YmCFWEdHPHWHts/bYapjTunyufdrxP8sJUduv
+ eBf2ZhqrfZ5Z00EBWobpNaddiVf9aOVd7cUwKPz20NA/QnT9nxkL/rBrM0N0SEFEtJXUrl6bJLc
+ YCMgs+trTmN6xbryfNs23pdaY8s5gqUaWKfdM15Rz/VnWIiRaIrQVshtsNgf8eLm7zGYbbHyHQC
+ KyjMfJ/tY0AsgFW4cAD9uqB9iMGgHVJUqhXhFdYQ8uf7HwfNLhvL2udEKCcitJi9HHt4jbbHV5r
+ KoV60m/FLRY18ieaa0g==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0MCBTYWx0ZWRfXzE5uWWCwe0hl
+ vLXdioVQtYD58N4n7yryxOco7B4+fg0NtPWlZodPH8u8TX2YTg4BLHeqnKtjYI7v7afY6y7zFmk
+ KYH34sfLJUKX1XVxcKrdkSfwZGxzui4=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 suspectscore=0 clxscore=1015 malwarescore=0 spamscore=0
- phishscore=0 adultscore=0 lowpriorityscore=0 bulkscore=0 priorityscore=1501
+ spamscore=0 suspectscore=0 malwarescore=0 lowpriorityscore=0 impostorscore=0
+ phishscore=0 priorityscore=1501 adultscore=0 clxscore=1015 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020040
 
-On Wed, Dec 2, 2026 at 9:44=E2=80=AFAM Manivannan Sadhasivam via B4 Relay
-<devnull+manivannan.sadhasivam.oss.qualcomm.com@kernel.org> wrote:
->
-> From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
->
-> Currently, mhi_pm_suspend() returns -EBUSY when suspend is not completed
-> due to device asserting WAKE or packets pending to be transferred to the
-> device. While this suspend abort works fine for runtime suspend, it is a
-> disaster for system suspend, because a single driver aborting suspend
-> aborts the entire suspend process.
->
-> So to fix this issue, introduce a new API mhi_pm_suspend_force(), which
-> forces the MHI stack to trigger suspend instead of bailing out. It does s=
-o
-> by waiting 100ms for the pending packets to be drained and ignoring devic=
-e
-> WAKE. Even if the device is wakeup capable, suspend can proceed and the
-> device can wakeup the system later.
-
-Why ignoring device wake? can we have more info on this.
-
->
-> If the packets are not drained within the 100ms timeout, -EIO is returned
-> to the caller and the caller is expected to handle that failure
-> accordingly.
->
-> Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.=
-com>
-> Cc: stable@vger.kernel.org
+On 11/25/2026 3:43 PM, Neil Armstrong wrote:
+> Per the V4L2 Stateful Video Encoder UAPI documentation:
+>   Set the raw frame interval on the OUTPUT queue via VIDIOC_S_PARM().
+>   This also sets the coded frame interval on the CAPTURE queue to the same value.
+> 
+> This implies setting the frame interval on the OUTPUT queue _should_ be
+> supported as a single operation, and setting the frame interval on the
+> CAPTURE queue can be considered as optional since the S_PARM on
+> the OUTPUT queue will set the same frame interval on the CAPTURE
+> queue.
+> 
+> The current iris implementation maps:
+>  - inst->operating_rate to OUTPUT
+>  - inst->frame_rate to CAPTURE
+> 
+> Only inst->frame_rate is set to the firmware, and inst->operating_rate
+> is used in combination with inst->frame_rate to calculate
+> the entire iris bandwidth in iris_check_core_mbps() plus
+> returing the frame interval with G_PARM on the CAPTURE queue.
+> 
+> So per the Documentation, the two major V4L2 Stateful Video Encoder
+> client implementation (FFMpeg & GStreamer) only calls S_PARM
+> on the OUTPUT queue, leaving inst->frame_rate to DEFAULT_FPS,
+> and only setting inst->operating_rate.
+> 
+> Since inst->operating_rate is currently useless and breaks the
+> conformance, let's just remove operating_rate entirely
+> and just set inst->frame_rate only with S_PARM on the OUTPUT
+> queue.
+> 
+> The two rate variables were probably added to allow scaling
+> the iris OPP to allow faster encode speed, but wasn't yet
+> properly implemented and breaks the S_PARM compliance.
+> 
+> Fixes: 4ff586ff28e3 ("media: iris: Add support for G/S_PARM for encoder video device")
+> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 > ---
->  drivers/bus/mhi/host/internal.h |  3 +++
->  drivers/bus/mhi/host/pm.c       | 38 ++++++++++++++++++++++++++++++++---=
----
->  include/linux/mhi.h             | 14 ++++++++++++++
->  3 files changed, 49 insertions(+), 6 deletions(-)
->
-> diff --git a/drivers/bus/mhi/host/internal.h b/drivers/bus/mhi/host/inter=
-nal.h
-> index 7b0ee5e3a12d..a11a00b2eda5 100644
-> --- a/drivers/bus/mhi/host/internal.h
-> +++ b/drivers/bus/mhi/host/internal.h
-> @@ -292,6 +292,9 @@ struct mhi_chan {
->  /* Default MHI timeout */
->  #define MHI_TIMEOUT_MS (1000)
->
-> +#define MHI_PKT_DRAIN_POLL_US (1 * USEC_PER_MSEC)
-> +#define MHI_PKT_DRAIN_TIMEOUT_US (100 * USEC_PER_MSEC)
-> +
->  /* debugfs related functions */
->  #ifdef CONFIG_MHI_BUS_DEBUG
->  void mhi_create_debugfs(struct mhi_controller *mhi_cntrl);
-> diff --git a/drivers/bus/mhi/host/pm.c b/drivers/bus/mhi/host/pm.c
-> index ced83fbb1a51..847774f19161 100644
-> --- a/drivers/bus/mhi/host/pm.c
-> +++ b/drivers/bus/mhi/host/pm.c
-> @@ -9,6 +9,7 @@
->  #include <linux/dma-direction.h>
->  #include <linux/dma-mapping.h>
->  #include <linux/interrupt.h>
-> +#include <linux/iopoll.h>
->  #include <linux/list.h>
->  #include <linux/mhi.h>
->  #include <linux/module.h>
-> @@ -856,7 +857,7 @@ void mhi_pm_st_worker(struct work_struct *work)
->         }
->  }
->
-> -int mhi_pm_suspend(struct mhi_controller *mhi_cntrl)
-> +static int __mhi_pm_suspend(struct mhi_controller *mhi_cntrl, bool force=
-)
+>  drivers/media/platform/qcom/iris/iris_instance.h   |  2 -
+>  .../platform/qcom/iris/iris_platform_common.h      |  1 -
+>  .../media/platform/qcom/iris/iris_platform_milos.h |  1 -
+>  .../platform/qcom/iris/iris_platform_qcs8300.h     |  1 -
+>  .../platform/qcom/iris/iris_platform_sm8550.h      |  1 -
+>  .../media/platform/qcom/iris/iris_platform_vpu2.c  |  1 -
+>  .../platform/qcom/iris/iris_platform_vpu_ar50lt.c  |  1 -
+>  drivers/media/platform/qcom/iris/iris_utils.c      |  8 ++-
+>  drivers/media/platform/qcom/iris/iris_venc.c       | 58 +++++++---------------
+>  9 files changed, 22 insertions(+), 52 deletions(-)
+> 
+> diff --git a/drivers/media/platform/qcom/iris/iris_instance.h b/drivers/media/platform/qcom/iris/iris_instance.h
+> index 771269e705d9..8eaeae5aff5f 100644
+> --- a/drivers/media/platform/qcom/iris/iris_instance.h
+> +++ b/drivers/media/platform/qcom/iris/iris_instance.h
+> @@ -59,7 +59,6 @@ struct iris_hfi_session_ops;
+>   * @last_buf_ns: start time of received input buffer for current one second FPS window
+>   * @frame_counter: input buffer counter for current one second FPS window
+>   * @frame_rate: frame rate of current instance
+> - * @operating_rate: operating rate of current instance
+>   * @hfi_rc_type: rate control type
+>   * @enc_raw_width: source image width for encoder instance
+>   * @enc_raw_height: source image height for encoder instance
+> @@ -107,7 +106,6 @@ struct iris_inst {
+>  	u64				last_buf_ns;
+>  	u32				frame_counter;
+>  	u32				frame_rate;
+> -	u32				operating_rate;
+>  	u32				hfi_rc_type;
+>  	u32				enc_raw_width;
+>  	u32				enc_raw_height;
+> diff --git a/drivers/media/platform/qcom/iris/iris_platform_common.h b/drivers/media/platform/qcom/iris/iris_platform_common.h
+> index cf5ae420f646..d346eb668f6a 100644
+> --- a/drivers/media/platform/qcom/iris/iris_platform_common.h
+> +++ b/drivers/media/platform/qcom/iris/iris_platform_common.h
+> @@ -123,7 +123,6 @@ struct platform_inst_caps {
+>  	u32 mb_cycles_fw;
+>  	u32 mb_cycles_fw_vpp;
+>  	u32 max_frame_rate;
+> -	u32 max_operating_rate;
+>  };
+>  
+>  enum platform_inst_fw_cap_type {
+> diff --git a/drivers/media/platform/qcom/iris/iris_platform_milos.h b/drivers/media/platform/qcom/iris/iris_platform_milos.h
+> index 8a45a4aa9e86..e92dac972389 100644
+> --- a/drivers/media/platform/qcom/iris/iris_platform_milos.h
+> +++ b/drivers/media/platform/qcom/iris/iris_platform_milos.h
+> @@ -21,7 +21,6 @@ static struct platform_inst_caps platform_inst_cap_milos = {
+>  	.mb_cycles_vsp = 25,
+>  	.mb_cycles_vpp = 200,
+>  	.max_frame_rate = MILOS_MAXIMUM_FPS,
+> -	.max_operating_rate = MILOS_MAXIMUM_FPS,
+>  };
+>  
+>  #endif
+> diff --git a/drivers/media/platform/qcom/iris/iris_platform_qcs8300.h b/drivers/media/platform/qcom/iris/iris_platform_qcs8300.h
+> index 3cfecae80d1e..5cab6df0115c 100644
+> --- a/drivers/media/platform/qcom/iris/iris_platform_qcs8300.h
+> +++ b/drivers/media/platform/qcom/iris/iris_platform_qcs8300.h
+> @@ -16,7 +16,6 @@ static struct platform_inst_caps platform_inst_cap_qcs8300 = {
+>  	.mb_cycles_fw = 326389,
+>  	.mb_cycles_fw_vpp = 44156,
+>  	.max_frame_rate = MAXIMUM_FPS,
+> -	.max_operating_rate = MAXIMUM_FPS,
+>  };
+>  
+>  #endif
+> diff --git a/drivers/media/platform/qcom/iris/iris_platform_sm8550.h b/drivers/media/platform/qcom/iris/iris_platform_sm8550.h
+> index 3c9dae995bb2..46fed17b611e 100644
+> --- a/drivers/media/platform/qcom/iris/iris_platform_sm8550.h
+> +++ b/drivers/media/platform/qcom/iris/iris_platform_sm8550.h
+> @@ -24,7 +24,6 @@ static struct platform_inst_caps platform_inst_cap_sm8550 = {
+>  	.mb_cycles_fw = 489583,
+>  	.mb_cycles_fw_vpp = 66234,
+>  	.max_frame_rate = MAXIMUM_FPS,
+> -	.max_operating_rate = MAXIMUM_FPS,
+>  };
+>  
+>  #endif
+> diff --git a/drivers/media/platform/qcom/iris/iris_platform_vpu2.c b/drivers/media/platform/qcom/iris/iris_platform_vpu2.c
+> index becbe3776544..e31f27fa6a15 100644
+> --- a/drivers/media/platform/qcom/iris/iris_platform_vpu2.c
+> +++ b/drivers/media/platform/qcom/iris/iris_platform_vpu2.c
+> @@ -58,7 +58,6 @@ static struct platform_inst_caps platform_inst_cap_vpu2 = {
+>  	.mb_cycles_vsp = 25,
+>  	.mb_cycles_vpp = 200,
+>  	.max_frame_rate = MAXIMUM_FPS,
+> -	.max_operating_rate = MAXIMUM_FPS,
+>  };
+>  
+>  static const struct icc_info iris_icc_info_vpu2[] = {
+> diff --git a/drivers/media/platform/qcom/iris/iris_platform_vpu_ar50lt.c b/drivers/media/platform/qcom/iris/iris_platform_vpu_ar50lt.c
+> index 43460b82ae77..aebda855a549 100644
+> --- a/drivers/media/platform/qcom/iris/iris_platform_vpu_ar50lt.c
+> +++ b/drivers/media/platform/qcom/iris/iris_platform_vpu_ar50lt.c
+> @@ -80,7 +80,6 @@ static struct platform_inst_caps platform_inst_cap_ar50lt = {
+>  	.mb_cycles_fw = 733003,
+>  	.mb_cycles_fw_vpp = 225975,
+>  	.max_frame_rate = 120,
+> -	.max_operating_rate = 120,
+>  };
+>  
+>  const struct iris_platform_data qcm2290_data = {
+> diff --git a/drivers/media/platform/qcom/iris/iris_utils.c b/drivers/media/platform/qcom/iris/iris_utils.c
+> index 1096cc4b01c3..6384b4a438b6 100644
+> --- a/drivers/media/platform/qcom/iris/iris_utils.c
+> +++ b/drivers/media/platform/qcom/iris/iris_utils.c
+> @@ -128,13 +128,11 @@ int iris_check_core_mbps(struct iris_inst *inst)
 >  {
->         struct mhi_chan *itr, *tmp;
->         struct device *dev =3D &mhi_cntrl->mhi_dev->dev;
-> @@ -869,10 +870,24 @@ int mhi_pm_suspend(struct mhi_controller *mhi_cntrl=
-)
->         if (MHI_PM_IN_ERROR_STATE(mhi_cntrl->pm_state))
->                 return -EIO;
->
-> -       /* Return busy if there are any pending resources */
-> -       if (atomic_read(&mhi_cntrl->dev_wake) ||
-> -           atomic_read(&mhi_cntrl->pending_pkts))
-> -               return -EBUSY;
-> +       if (force) {
-> +               int pkts;
-> +
-> +               ret =3D readx_poll_timeout(atomic_read, &mhi_cntrl->pendi=
-ng_pkts, pkts,
-> +                                        !pkts || MHI_PM_IN_ERROR_STATE(m=
-hi_cntrl->pm_state),
-> +                                        MHI_PKT_DRAIN_POLL_US, MHI_PKT_D=
-RAIN_TIMEOUT_US);
-> +
-> +               if (ret || MHI_PM_IN_ERROR_STATE(mhi_cntrl->pm_state)) {
-> +                       dev_err(dev, "Could not drain pending packets, PM=
- state: %s\n",
-> +                               to_mhi_pm_state_str(mhi_cntrl->pm_state))=
-;
-> +                       return -EIO;
-
-That would probably deserve a dedicated flush/drain helper, but
-otherwise looks good.
-
-> +               }
-> +       } else {
-> +               /* Return busy if there are any pending resources */
-> +               if (atomic_read(&mhi_cntrl->dev_wake) ||
-> +                   atomic_read(&mhi_cntrl->pending_pkts))
-> +                       return -EBUSY;
-> +       }
->
->         /* Take MHI out of M2 state */
->         read_lock_bh(&mhi_cntrl->pm_lock);
-> @@ -897,7 +912,7 @@ int mhi_pm_suspend(struct mhi_controller *mhi_cntrl)
->
->         write_lock_irq(&mhi_cntrl->pm_lock);
->
-> -       if (atomic_read(&mhi_cntrl->dev_wake) ||
-> +       if ((!force && atomic_read(&mhi_cntrl->dev_wake)) ||
->             atomic_read(&mhi_cntrl->pending_pkts)) {
->                 write_unlock_irq(&mhi_cntrl->pm_lock);
->                 return -EBUSY;
-> @@ -959,8 +974,19 @@ int mhi_pm_suspend(struct mhi_controller *mhi_cntrl)
->
->         return 0;
->  }
-> +
-> +int mhi_pm_suspend(struct mhi_controller *mhi_cntrl)
-> +{
-> +       return __mhi_pm_suspend(mhi_cntrl, false);
-> +}
->  EXPORT_SYMBOL_GPL(mhi_pm_suspend);
->
-> +int mhi_pm_suspend_force(struct mhi_controller *mhi_cntrl)
-> +{
-> +       return __mhi_pm_suspend(mhi_cntrl, true);
-> +}
-> +EXPORT_SYMBOL_GPL(mhi_pm_suspend_force);
-> +
->  static int __mhi_pm_resume(struct mhi_controller *mhi_cntrl, bool force)
+>  	struct iris_core *core = inst->core;
+>  	struct iris_inst *instance;
+> -	u32 total_mbps = 0, fps = 0;
+> +	u32 total_mbps = 0;
+>  
+>  	mutex_lock(&core->lock);
+> -	list_for_each_entry(instance, &core->instances, list) {
+> -		fps = max(instance->frame_rate, instance->operating_rate);
+> -		total_mbps += iris_get_mbpf(instance) * fps;
+> -	}
+> +	list_for_each_entry(instance, &core->instances, list)
+> +		total_mbps += iris_get_mbpf(instance) * instance->frame_rate;
+>  	mutex_unlock(&core->lock);
+>  
+>  	if (total_mbps > core->iris_platform_data->max_core_mbps)
+> diff --git a/drivers/media/platform/qcom/iris/iris_venc.c b/drivers/media/platform/qcom/iris/iris_venc.c
+> index 2f2c56bf9122..7393505087a8 100644
+> --- a/drivers/media/platform/qcom/iris/iris_venc.c
+> +++ b/drivers/media/platform/qcom/iris/iris_venc.c
+> @@ -66,7 +66,6 @@ int iris_venc_inst_init(struct iris_inst *inst)
+>  	inst->crop.width = DEFAULT_WIDTH;
+>  	inst->crop.height = DEFAULT_HEIGHT;
+>  
+> -	inst->operating_rate = DEFAULT_FPS;
+>  	inst->frame_rate = DEFAULT_FPS;
+>  
+>  	inst->enc_raw_width = DEFAULT_WIDTH;
+> @@ -174,7 +173,7 @@ int iris_venc_enum_fmt(struct iris_inst *inst, struct v4l2_fmtdesc *f)
+>  			return -EINVAL;
+>  
+>  		f->pixelformat = fmt;
+> -		f->flags = V4L2_FMT_FLAG_COMPRESSED | V4L2_FMT_FLAG_ENC_CAP_FRAME_INTERVAL;
+> +		f->flags = V4L2_FMT_FLAG_COMPRESSED;
+>  		break;
+>  	default:
+>  		return -EINVAL;
+> @@ -396,24 +395,17 @@ int iris_venc_s_param(struct iris_inst *inst, struct v4l2_streamparm *s_parm)
 >  {
->         struct mhi_chan *itr, *tmp;
-> diff --git a/include/linux/mhi.h b/include/linux/mhi.h
-> index 65e8a397cc50..63823214f3fb 100644
-> --- a/include/linux/mhi.h
-> +++ b/include/linux/mhi.h
-> @@ -674,6 +674,20 @@ void mhi_unprepare_after_power_down(struct mhi_contr=
-oller *mhi_cntrl);
->   */
->  int mhi_pm_suspend(struct mhi_controller *mhi_cntrl);
->
-> +/**
-> + * mhi_pm_suspend_force - Force MHI into a suspended state
-> + * @mhi_cntrl: MHI controller
-> + *
-> + * Like mhi_pm_suspend(), but instead of returning busy as soon as the d=
-evice
-> + * has pending work, it waits a bounded time for the uplink transfers to=
- drain
-> + * and ignores the device WAKE vote. A wakeup capable device can still w=
-ake the
-> + * system up later. This API is intended for system suspend, where one d=
-river
-> + * refusing to suspend aborts the whole transition.
-> + *
-> + * Return: 0 if the suspend succeeds, a negative error code otherwise
-> + */
-> +int mhi_pm_suspend_force(struct mhi_controller *mhi_cntrl);
+>  	struct platform_inst_caps *caps = inst->core->iris_platform_data->inst_caps;
+>  	struct vb2_queue *src_q = v4l2_m2m_get_src_vq(inst->m2m_ctx);
+> -	struct vb2_queue *dst_q = v4l2_m2m_get_dst_vq(inst->m2m_ctx);
+>  	struct v4l2_fract *timeperframe = NULL;
+>  	u32 default_rate = DEFAULT_FPS;
+> -	bool is_frame_rate = false;
+> -	u32 fps, max_rate;
+> +	u32 fps;
+>  
+>  	int ret = 0;
+>  
+> -	if (s_parm->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
+> -		timeperframe = &s_parm->parm.output.timeperframe;
+> -		max_rate = caps->max_operating_rate;
+> -		s_parm->parm.output.capability = V4L2_CAP_TIMEPERFRAME;
+> -	} else {
+> -		timeperframe = &s_parm->parm.capture.timeperframe;
+> -		is_frame_rate = true;
+> -		max_rate = caps->max_frame_rate;
+> -		s_parm->parm.capture.capability = V4L2_CAP_TIMEPERFRAME;
+> -	}
+> +	if (s_parm->type != V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)
+> +		return -EINVAL;
 > +
->  /**
->   * mhi_pm_resume - Resume MHI from suspended state
->   * @mhi_cntrl: MHI controller
->
-> --
-> 2.43.0
->
->
+> +	timeperframe = &s_parm->parm.output.timeperframe;
+> +	s_parm->parm.output.capability = V4L2_CAP_TIMEPERFRAME;
+>  
+>  	if (!timeperframe->denominator || !timeperframe->numerator) {
+>  		if (!timeperframe->numerator)
+> @@ -426,18 +418,14 @@ int iris_venc_s_param(struct iris_inst *inst, struct v4l2_streamparm *s_parm)
+>  	if (!fps)
+>  		return -EINVAL;
+>  
+> -	if (fps > max_rate) {
+> +	if (fps > caps->max_frame_rate) {
+>  		ret = -ENOMEM;
+>  		goto reset_rate;
+>  	}
+>  
+> -	if (is_frame_rate)
+> -		inst->frame_rate = fps;
+> -	else
+> -		inst->operating_rate = fps;
+> +	inst->frame_rate = fps;
+>  
+> -	if ((s_parm->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE && vb2_is_streaming(src_q)) ||
+> -	    (s_parm->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE && vb2_is_streaming(dst_q))) {
+> +	if (vb2_is_streaming(src_q)) {
+>  		ret = iris_check_core_mbpf(inst);
+>  		if (ret)
+>  			goto reset_rate;
+> @@ -449,12 +437,8 @@ int iris_venc_s_param(struct iris_inst *inst, struct v4l2_streamparm *s_parm)
+>  	return 0;
+>  
+>  reset_rate:
+> -	if (ret) {
+> -		if (is_frame_rate)
+> -			inst->frame_rate = default_rate;
+> -		else
+> -			inst->operating_rate = default_rate;
+> -	}
+> +	if (ret)
+> +		inst->frame_rate = default_rate;
+
+Before, only operating_rate was reset here, which the firmware never
+used. Now it is frame_rate, which is sent to firmware and used for
+clock/bandwidth calculation.
+Example: application sets 60 fps and starts streaming, then tries 120
+fps and mbps check fails. frame_rate goes back to 30 while the firmware
+still runs at 60. A failed S_PARM should not change existing setting,
+so please restore the previous value instead of DEFAULT_FPS.
+
+>  
+>  	return ret;
+>  }
+> @@ -463,17 +447,13 @@ int iris_venc_g_param(struct iris_inst *inst, struct v4l2_streamparm *s_parm)
+>  {
+>  	struct v4l2_fract *timeperframe = NULL;
+>  
+> -	if (s_parm->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
+> -		timeperframe = &s_parm->parm.output.timeperframe;
+> -		timeperframe->numerator = 1;
+> -		timeperframe->denominator = inst->operating_rate;
+> -		s_parm->parm.output.capability = V4L2_CAP_TIMEPERFRAME;
+> -	} else {
+> -		timeperframe = &s_parm->parm.capture.timeperframe;
+> -		timeperframe->numerator = 1;
+> -		timeperframe->denominator = inst->frame_rate;
+> -		s_parm->parm.capture.capability = V4L2_CAP_TIMEPERFRAME;
+> -	}
+> +	if (s_parm->type != V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)
+> +		return -EINVAL;
+
+Could you please confirm v4l2-compliance passes on an encoder node,
+with G_PARM/S_PARM returning -EINVAL on the CAPTURE queue?
+
+> +
+> +	timeperframe = &s_parm->parm.output.timeperframe;
+> +	timeperframe->numerator = 1;
+> +	timeperframe->denominator = inst->frame_rate;
+> +	s_parm->parm.output.capability = V4L2_CAP_TIMEPERFRAME;
+>  
+>  	return 0;
+>  }
+> 
+
+Regards,
+Gourav
