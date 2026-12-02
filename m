@@ -1,109 +1,110 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796209831;
-	b=4/5ybFihl9sCJe7wE3vcXwBbI1E5UqM42nvpq5TS5nZ6yxAaHpidrlZnoWrwp6emN32T
-	 P2CNY2U/SjUUPOXm4C/NmP8vQNDGeHvKzn4WK4rC6VY0N6ezXzo43+9z2yKPh+8nx63DA
-	 LvwPSY4gMpfbbBdhiXSEXzGdAKHadzSh8WCW2VKWbAVJPEmuUXpxn4jVGD4DJDCwYzovJ
-	 349XHB24OopX/Wm1Kd5+y5k4f4NXubcyaWOhR4zUsgQ8guTuGkkBb+BDEYAruwm1GBLe0
-	 qbbPWVSGNVCc/JZdHIibqCo1jw/npdTSUCREtoLDaLaDcdYL8sX+AQapKq18aBRiJYQ==
+	t=1796209869;
+	b=xfWaXLFHTNgPUfMty9YuLfMYRsn0lItR58zpwi99MizpqEy6Z6hGRQGxbh0iC2z0POPa
+	 Fo2vfShQEDbGtn73KKsuLgXH5d3vP0R/Y1YcIJyq1uk8bVaSwaZRrFSycmrBAC3kSaRtr
+	 jjn9CTJdSmXAGKuS9kDG6fxRFZu1S0zmvbOU3Y8QDPXcjGU2cvNyqp0YOgMxbnDtstSC2
+	 KWx8tHzwculRWbOG/qmVcSKjt8BlHN8bLx26nm4eRjalQz7Bm320DDwdkr2gKTYP29orH
+	 NUffRK4PicihIyPMNtcr9cgLbdzI2MMtUAcv3Y+NZPttve3Ma4QcHdeyaLyXInSCPcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796209831;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209869;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=KZxc7m/By/6X3fbvYjsmvy7oxWC54R6qtfppKcdZPTg=;
-	b=UkVUm7f2wDTuQcv/EAftby7qMl8DkQJUonauR4G6MpX9OJ8XFKGuVApQsZxznSE6Jq+8
-	 MXIAecVPDa48vGy1zZRtEIYMXsHXd0zV/x3PKfODgplPgHFznzhoQJO4nvAB5wCsvfzxg
-	 brc61RnXX5EAK4E+by8CQY1MLlyCWATi1+j8jjju73sm7/WHLepJYX4dSNp5B2YH8IeKA
-	 /jgu0eL36F1Wv/GmrXdD5RM0tXMjz60y1dIGyErdFyQD1mBMIAmraKvbRkil7RCsJaHtb
-	 2WCIa9zFxxPt5mRSqNZjcPyH71E1BCyv8g9kuFhx82o8aic4BLf3UatlJzxyQwtoMyw==
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=RYbk3Ilf0xL5pBTNc+DuwnQiljm1R7MX+/MMpK7fl9A=;
+	b=cG2A69M0EQKPL+gq/F80X0Fpa8vLufsBhk3qtcbNA8Y9t3IXd/2Ak8ga86klR/NnqA5F
+	 j+gol9cK+QpzUYj8BWqtQpG0qqVoYhDOR2+Tx4Bt1NpFWcphePja43ZjJrBuUlz70Cxqy
+	 LqjlRZtnhcFXM/xHfmozvDAOlBhzrmo/2e/RnmFM72MZ0lkumc9+WBvtwFgFz7svS3ZfA
+	 NOM/TA6OwujkeG02c1vQy/+hVt5mrfGL3c8R9ZBOCbgEMCiqdlx0Bjikux1psxYNgCsPx
+	 VE1Q1pk+Ye9aDgNNoNCsxIUh5PXs5IDYQvbCx8Rypn7ZKJAkpopU54sGKwlgWDhMFig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="I7OS/xqF";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eP+S10Fq;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fDEvRnHC;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EUu+nHPQ;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22482606A325
-	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 11:10:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22482606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B132606A31A
+	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 11:11:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B132606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=I7OS/xqF;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eP+S10Fq
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2B5II44159919
-	for <linux-arm-msm@vger.kernel.org>; Wed, 2 Dec 2026 11:10:30 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fDEvRnHC;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EUu+nHPQ
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2B2c76848572
+	for <linux-arm-msm@vger.kernel.org>; Wed, 2 Dec 2026 11:11:07 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	KZxc7m/By/6X3fbvYjsmvy7oxWC54R6qtfppKcdZPTg=; b=I7OS/xqF2us56far
-	fYROflEgvEV6K0SVnXR9R3IToft+BqwIp/G6fbANDpq5Ha4XBv4iOiAfjKy+nwg9
-	dOar0dHYeS4kSW18OHmDrVb5M86U4kttASREMEslIWucTth7LGIyAjOdgsVPbUi9
-	3cC1WGwYan7JVCXzrlrT4D1KuaUH4lVWlPY2M75hKYhCbMzA3RGTeBa0BumlYVCF
-	wF23SSlW9vraMbNglqQjuikJgYHRiCNAZiMgjjIx700lDHjWRp7QRbXoy1WlM3r5
-	QgY4zUby2FeNweRhTNeP6OAYXAt/0J8p3cnZnfXsJW6tFEmHi4dMt6sSmv+3r4lP
-	ivU/Jw==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jaj5a00qm-1
+	RYbk3Ilf0xL5pBTNc+DuwnQiljm1R7MX+/MMpK7fl9A=; b=fDEvRnHCgWk1VJe7
+	qsdbz/kGe7fPU8RXGU/cwptvHwVAJ65YvGIJYQGTYvhzmNNdiDqpAR92mZ4Qz7hu
+	Q1Sq+r3FfvcYWduGb/3/D1n50R4rCTNodVndl/2Eg3RmuJrP3NQButAOi2BynUSl
+	4S9ABSJTkpSbSXHZHSIlu0YxKIvUSHhGE1xFDHk0gqb9hqNs5qQjswdDp5DPX0TK
+	HcIAiyYvnUNE0oDMFYCIkdDmD8qlEN88e4aP59x7FrDxoKTIUPxde+5W2DKiEkLm
+	eGBGyD1IQTr4QtcsLiU7lakrdE8ZHu71XUk0eWz9vwzMB0IItVJfcZgoP8dvoUCV
+	HAPDhw==
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jaj4301b2-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 11:10:30 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94a39a014daso32842385a.1
-        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 03:10:30 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 11:11:07 +0000 (GMT)
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cddf142187aso7134955a12.2
+        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 03:11:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796209829; x=1796814629; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KZxc7m/By/6X3fbvYjsmvy7oxWC54R6qtfppKcdZPTg=;
-        b=eP+S10Fq7OiMU93P81aALPD28RocJIBnQBilJOoQRbFSJ4exsWzMdwVtBVOitdPd1W
-         Ty6OjHVm5dg5lmCqSF+Wo3iADzfZ41e2eT50PrexSyJ+/DHUSh9Z30kyf0hpupNIMqt7
-         g2MtjrXfeybYU0bTz3JjYgumVaBoKBexia/A9GXydWAfCh9BhXf8MNDcEvHiPqsZW2u0
-         EB8MfMWj/7Xd7J7mpkYOTBoaX+k+pmVmaNem4W9yDsC6/Ld+ROe8HN6d6nUOX6x5K7BW
-         fHM2VbCq5AtV69Xivs+2SDr3US6iuvOEFeISrQfkuq05xkU72U/aQ3OrVYnuiWZ2pM55
-         cgtw==
+        d=oss.qualcomm.com; s=google; t=1796209867; x=1796814667; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RYbk3Ilf0xL5pBTNc+DuwnQiljm1R7MX+/MMpK7fl9A=;
+        b=EUu+nHPQCNe/w5JTeADLo0pgnotncYUXWr6FsBKuxIkQlUcsNOkgRH6bbmhakMc46Z
+         n8oyuZDntyOlFVs3XYa5r/LVtA6EybU38RqqVeUkXijpiH6G3DMAi86n8N2o2kMN2OcC
+         ULcosklBi4B+64q+j/x87Yq1MOhtDGg/H9Ryb8p1o8gUn8nO33NEhBdTQq9WJuMfpB/x
+         XWQuCtRvQ+p1ZIgq8rY6tTbE1c2NIR12z/Mwvd4htLpmDsmoOD+2rI0D9i3NQuixo0lp
+         UZSPJpVKIAbbvktdkcN+rvuuU80sHhHGZ9haC5TCQk3pyh62VbjH342YGC3FC74l2+mu
+         09vw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796209829; x=1796814629;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796209867; x=1796814667;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KZxc7m/By/6X3fbvYjsmvy7oxWC54R6qtfppKcdZPTg=;
-        b=hbNrBadBspqs/7SnA9zQnvIXCCO6JVc15pycl8ZgWLXy38UtUVBjEl0xL0tm3j55VK
-         fmNOoptvjuByclc7N5/aOEgkQEaPUH0UlbarGRBBRvEZVgg8Cn2dSd3mFpuRXtv4Db12
-         U+ZA49YEQKMCZ/FpWrgEMy4V1fcFRik/oZvA2sILMuvuLjnIJRMBLza923oVUBqnW2iT
-         AqZecUr/gI7+vubv6Pzo+tdO+b3U9BHyaQ9wZM3JwkIenRDHXYm5Myb2Hdwe+TUeVper
-         jc4KvvVhwfJ3d2CytqOftEU/Jm6C9ftKQaER9NLN4vwXL4dbKPYE/bSjeRVxBYfTbxEj
-         ZCdw==
-X-Gm-Message-State: APuU4Z8b3TJncBJco5GeRoVpc7Y8S/wg810MhVwKKGtqGuCGpnJmlfP9
-	63bP7rPnxDM9KgmJmIG6kVoNnUSz/WgEooXLx8ljcQt7J+Vst9nyyBMD9sUjZ+y+LGjEe3edTaQ
-	LzaoiSgWEDNsav/3cRW927YNUrBz5yumG+1rFug6GRyL7SXlbjrcS2JkQdBYs9W0U6BMP
-X-Gm-Gg: AZFdTZeVWUIHOfWNBtrnPqDH9crNhJ+wg+zn5fAaOaIhrBCcshaAx3Rc+u93at7J2oC
-	4lJIC7xYvG9vYQhwEZYKOoqt1l+S33pgXa7RZnivoMr4gXMwt5+2Itwweo6vVSf3cnrbiJAPLdx
-	jbyQC6NpM5dk9M8LQYLZjD5dP15HqTmQZQeCDvHcUdDcvUWkgBFDfwmvHiZ8eKRIyM0//VzVlHs
-	9PRajbzKGHOQ3go2trP3Qizx9m2L7t0XnCWRKh3dI6qiR2zQbInwc9vH8TpnnMKJWZoo5LTamql
-	U0WtWWr+4tvwrEx58KijgHZ3tSeIWfO0oubc4VDpMZbQjBp0DgAh+280ZJX5LPWTXQF2pm5A9um
-	N2TDvJxxO6Zb/dc9NpYsz9w3oIuzujq1mpH2o0bQlnC+EveobD/1E2q65vrHEC/HVsmlIAw==
-X-Received: by 2002:a05:620a:5636:b0:949:436e:45f1 with SMTP id af79cd13be357-949ba6c7b41mr7518684785a.0.1796209829231;
-        Wed, 02 Dec 2026 03:10:29 -0800 (PST)
-X-Received: by 2002:a05:620a:5636:b0:949:436e:45f1 with SMTP id af79cd13be357-949ba6c7b41mr7518679385a.0.1796209828649;
-        Wed, 02 Dec 2026 03:10:28 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae688f8sm1367317966b.25.2026.12.02.03.10.26
+        bh=RYbk3Ilf0xL5pBTNc+DuwnQiljm1R7MX+/MMpK7fl9A=;
+        b=H7ZxSIlg07qA63Npg/6dc0X5E0bb8VsMde20hW673VLOc9XBJYlFFFVM1usrySlJCZ
+         q/r5uYnB1KgGf9mgTSLqYOpD+kiIVbVwVuVyeSBVM62gj1cHd2/a/zkEhbi878YeTg4h
+         eNKNTWV9dlwXh6QEpBoO0revW0sSCvlEh/6UGNEiFqvKMIK7cRR3RqX5SnxQPHu68mO1
+         PQknqOeKZEcUs6k5n90LAapErLvNAhfzCtFeBfn+eL1qUc3zY/oQ+oWI9Tt/+Th1Ws4z
+         zGguyzqb4vHFwkJdBLMm3sIH0vujmye+5sfOUa9ikRMAwDkQj2Y2jED6tlkIysO5dEjL
+         aj4w==
+X-Forwarded-Encrypted: i=1; AL+hErE62JjuUMV4lXrN/gmE3PG2M/FYt7ovsEn535hEM+p5dyWADl4csyBOEFigl4cuy95cRbWkYb+LZbZSD8Rj@vger.kernel.org
+X-Gm-Message-State: APuU4Z+QmmYY54pAs8mS4cnQDZdEY0javUt1Ms2LiXdX3E+V4RXJNTSL
+	ieoUk4At+3w63O1kARN8QwnshI5ezTFv0B6Tx7rParQXSANnT8JAPkMmpGW4cYQvGH2LYLPiggk
+	CTV+zpvDrYOqO2IqlS5RlSZL+0fZ5aVDolg+Gm48UvfTLOwElKNnTb/FTDEY/ecwi5IMY
+X-Gm-Gg: AZFdTZdx/CvbuNstdabQ4nkCGpzfEXWEbaojqegW1FKJZ12BazCvODqhqgip1h2r8nL
+	FeOZ0nCrgitRB7N+qRKHjuiSJsHTBiUldopGeo658icZ4hjHjd5Tg97sU7u3AysXL7o16EizBvW
+	imcLI/Mlta55FhNli9rS6MqX3uc+Ml1Hzd6fsO0KhD5dQXOM5pX0Aiv5xb8WJdV2XubFzj9hSdi
+	lTOWDWW1yZlp5JvrnD8lYEGOylp01q+p7KG+Wgc0efCR4i+9eqAcQxCZ2kTe2WuFerrbBn2CXiw
+	nnzQ4cdk0Ao5/nyhbPCSqM+irh2SLtMIzJurs65WGoAs3f1RBhVV/lmXhTcwWvSnzXtz+F7Jl89
+	U5mIJagMo2bKUO5IEBWKcJ1zV/1bHV3Ja2uO9y6urwK9VT+bkfydX4yDij7Kif1AG0KHHNGUtdi
+	maFO6stNjdkoAkXdhgcdCbNoTuIJxDrBgFxScVHE2xcqa2
+X-Received: by 2002:a05:6372:a70f:b0:3f7:b6c5:bc64 with SMTP id adf61e73a8af0-4014e15fa3emr36177482637.79.1796209866725;
+        Wed, 02 Dec 2026 03:11:06 -0800 (PST)
+X-Received: by 2002:a05:6372:a70f:b0:3f7:b6c5:bc64 with SMTP id adf61e73a8af0-4014e15fa3emr36177450637.79.1796209866260;
+        Wed, 02 Dec 2026 03:11:06 -0800 (PST)
+Received: from ?IPV6:2403:6200:8872:d30d:549f:f7e8:96c0:3605? ([2403:6200:8872:d30d:549f:f7e8:96c0:3605])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cfcadffsm21706492a12.9.2026.12.02.03.11.02
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 03:10:27 -0800 (PST)
-Message-ID: <6ea8c987-c1d1-4f6f-bce0-835384692498@oss.qualcomm.com>
-Date: Wed, 2 Dec 2026 12:10:25 +0100
+        Wed, 02 Dec 2026 03:11:05 -0800 (PST)
+Message-ID: <93281c03-4ee6-4378-ab57-1c58f8dc3739@oss.qualcomm.com>
+Date: Wed, 2 Dec 2026 12:11:00 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -114,143 +115,77 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] power: supply: qcom_battmgr: treat a start threshold of 0
- as none
-To: turbinebmw <turbine.bmw@gmail.com>, Sebastian Reichel <sre@kernel.org>,
-        linux-pm@vger.kernel.org
-Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Val Packett <val@packett.cool>,
-        Fenglin Wu <fenglin.wu@oss.qualcomm.com>
-References: <20261128012449.323479-1-turbine.bmw@gmail.com>
+Subject: Re: [PATCH] soc: qcom: apr: accept packets without payload
+To: Riccardo Mereu <r.mereu.kernel@arduino.cc>,
+        Srinivas Kandagatla <srini@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>
+Cc: Riccardo Mereu <r.mereu@arduino.cc>,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>, linux-sound@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org
+References: <20261201131537.161860-1-r.mereu.kernel@arduino.cc>
+From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261128012449.323479-1-turbine.bmw@gmail.com>
+In-Reply-To: <20261201131537.161860-1-r.mereu.kernel@arduino.cc>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: 7SuLQNWP1HCjHiaiLbB4-e5fEeTI2NC1
-X-Authority-Analysis: v=2.4 cv=TYYDJhQh c=1 sm=1 tr=0 ts=6b0ffca6 cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=e5mUnYsNAAAA:8 a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8
- a=ofIOSlU0oNnTgC1vPo0A:9 a=QEXdDO2ut3YA:10 a=IoWCM6iH3mJn3m4BftBB:22
- a=Vxmtnl_E_bksehYqCbjh:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0MyBTYWx0ZWRfXyyGYGttlDwU0
- +05wd11qtG2zDqxFGwHnJDCmCYfY3xy5gfKQ325a7KQ9lF9xvpCYNlUmUzIXDnmgnZEAKnAUIKQ
- EykxF/3pQ9SMla5oPuPN7pAHoA17qbym4++wMn/y5lH4NNm5nBTX3uxnfuC6sPisJIgeX+o/1fV
- pIxVNwfUsBssEm2b3YB0XIxwFyFwQEufY+LMwztMAeHXNPAd1DPmFXTwSeCsjobTRE42Jl/PiNy
- JL/6at2q37ycj4eHxoaLqoZnfLx1zD4PW6QDcyK3vFL/If2gjNlQZRWFPrnhKA8utJUdNC2v1UP
- 0rpU//+NrtXu+dR4hIjkfE5LZUuyJWgGfkaT1y8mVf1oN/nIUwuQCCm1izQG1jBhuwruwN8uUls
- bmBFepSxIv83KB6ejBJeDqEhQMUcXHyTS1dNxl6xHTGZdY9ellwVan9NEnMHfLDNPiYz+EOoFPF
- p/EOEchL5mDT2Xml0mQ==
-X-Proofpoint-GUID: 7SuLQNWP1HCjHiaiLbB4-e5fEeTI2NC1
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0MyBTYWx0ZWRfX9HOsZiuk07YJ
- dJ49M0kuBdtdHRarI7z9vtPs7h1bIi9dC+V3bh6QDC/VXOU+mBF9CdC1kEsf+0/nP1r9EbgIjDd
- gVJ9HD58T4+csano8b0UHkYLnBgaJc0=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0NCBTYWx0ZWRfX2BUHZxeA1hSg
+ JqAWICCb9x8f34M61LRJvomRJVdRN5SCM0OdpAz88GxL8KAvKpCjFNamzHPSYlj/LjtHmoj1Up9
+ Ahe9mBxH5UGbMqaIWZ32c02FBhTX802IcuhqxsirResallrMaEizcgIPWX8HhhdYwyWowyby9Ab
+ wCRrlU6NrdVDvNHJveV1NTBbQML/I7paTpd/FROUpUvcOGj8isMzWYPi/BSVQBHAz1GG6LTGzxo
+ r0afLypquoO6fnquQYZ0itHUUOstVco59xdEkOsA9wxO3tnnMlPvdXCSDzkC8RhkXiNJxq0b0Et
+ Y4M53mTpVC+e77i6/WnmUuMB5qLvsC2r7cNv2FGldQOh02gskascDfryBWQJbaCm2CDF8HcJdwC
+ qqNv2rFzwNSH1ylvHTxcP+zCHSgtW1lp2uyFbn9MMNaf6AIwbavgbX0vAqlCZw4/+4GWcGfv42w
+ tM76KkSSgN0sLyeGNrA==
+X-Authority-Analysis: v=2.4 cv=X7nHu2Te c=1 sm=1 tr=0 ts=6b0ffccb cx=c_pps
+ a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8
+ a=bq7zxi6rIkZPHWc0a_sA:9 a=QEXdDO2ut3YA:10 a=_Vgx9l1VpLgwpw_dHYaR:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0NCBTYWx0ZWRfX10dMOjyX3f2I
+ 0nyb/HHTn5U3wiXzLdxzTP4esWWYs3E+x6+KansbuqhkEE2eeEzeN5Zp1+rwZR89zO2F9kz8Sjn
+ e8J8ju0IQ9vPr/2J5pFhEuwMFP//dyg=
+X-Proofpoint-GUID: rH8W-oJEZkU1WYJnAOi7GTye9CvXQFbY
+X-Proofpoint-ORIG-GUID: rH8W-oJEZkU1WYJnAOi7GTye9CvXQFbY
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 impostorscore=0 priorityscore=1501 adultscore=0 malwarescore=0
- phishscore=0 spamscore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020043
+ impostorscore=0 phishscore=0 adultscore=0 bulkscore=0 clxscore=1015
+ priorityscore=1501 spamscore=0 malwarescore=0 lowpriorityscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612020044
 
-On 11/28/26 2:24 AM, turbinebmw wrote:
-> From: Brandon Williams <turbine.bmw@gmail.com>
+On 01/12/2026 14:15, Riccardo Mereu wrote:
+> From: Riccardo Mereu <r.mereu@arduino.cc>
 > 
-> UPower turns a charge limit off by writing 0 to
-> charge_control_start_threshold and 100 to charge_control_end_threshold.
-> Since commit 8809980fdc8a ("power: supply: qcom_battmgr: clamp charge
-> control thresholds") the driver raises the 0 to
-> CHARGE_CTRL_START_THR_MIN, so the firmware is told to charge to 100%
-> but resume only below 50%. A battery that the limit had stopped at its
-> end threshold, say 80%, then stays at "Not charging" until it drains
-> below 50%, and turning the limit off appears to do nothing.
+> The check added to reject a header larger than the packet also rejects
+> a packet that is exactly as large as its header. Such packets are
+> valid: the DSP sends events and command responses that carry no
+> payload, for example ASM_DATA_EVENT_RENDERED_EOS. They are now dropped
+> with
 > 
-> Disabling charge control through the request's enable bit was tried
-> and reverted, as the firmware did not behave as expected with it.
-> Instead, take a start threshold of 0 to mean that there is none: keep
-> the end threshold and use the smallest step, CHARGE_CTRL_DELTA_SOC, so
-> that charging resumes as soon as the level drops below it. The start
-> sent to the firmware stays within [50, 95], as the end threshold is at
-> least 55. The start is remembered as 0, so a following end threshold
-> write keeps the small step, whichever order userspace writes them in.
+>   qcom,apr ...apr_audio_svc.-1.-1: APR: Wrong packet size
 > 
-> Tested on a Microsoft Surface Pro 11 (X1E80100) with UPower 1.91.5: with
-> the battery held at 80% on a 75-80 window, turning the limit off set
-> 95-100 and the battery charged at once; turning it back on restored
-> 75-80.
+> and the service driver never sees them. On a QRB2210 board this
+> happens each time a q6asm playback stream is stopped and prepared
+> again, so the stream never learns that the DSP rendered the last
+> buffer.
 > 
-> Link: https://gitlab.freedesktop.org/upower/upower/-/issues/327
-> Fixes: 8809980fdc8a ("power: supply: qcom_battmgr: clamp charge control thresholds")
-> Cc: Val Packett <val@packett.cool>
-> Cc: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
-> Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> Assisted-by: Claude:claude-opus-5-5
-
-This tag is deprecated, checkpatch should have pointed that out
-
-> Signed-off-by: Brandon Williams <turbine.bmw@gmail.com>
+> Only a header that does not fit in the packet makes the payload size
+> negative, so reject that case alone, for APR and GPR.
+> 
+> Fixes: e6f64f9b76d5 ("soc: qcom: apr: Reject packets with header size larger than packet size")
+> Signed-off-by: Riccardo Mereu <r.mereu@arduino.cc>
 > ---
-> Based on sre/linux-power-supply for-next. Hardware-tested as a backport
-> to 7.3.6 (the same logic laid out with a goto, on top of a local change
-> that returns the request status like ffce9bb777f2); a userspace harness
-> running both versions' setters over 120000 random threshold writes gave
-> identical firmware requests and sysfs values. Compile-tested with W=1.
-> 
-> This keeps the 50% floor Fenglin explained in the thread on Val's series
-> and does not use the enable bit, whose removal is 8e8856396b54.
-> 
->  drivers/power/supply/qcom_battmgr.c | 43 +++++++++++++++++++----------
->  1 file changed, 29 insertions(+), 14 deletions(-)
-> 
-> diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/qcom_battmgr.c
-> index 0789303..45bd1ff 100644
-> --- a/drivers/power/supply/qcom_battmgr.c
-> +++ b/drivers/power/supply/qcom_battmgr.c
-> @@ -762,21 +762,36 @@ static int qcom_battmgr_set_charge_start_threshold(struct qcom_battmgr *battmgr,
->  	u32 target_soc, delta_soc;
->  	int ret;
->  
-> -	start_soc = clamp(start_soc, CHARGE_CTRL_START_THR_MIN, CHARGE_CTRL_START_THR_MAX);
-> -
-> -	/*
-> -	 * If the new start threshold is larger than the old end threshold,
-> -	 * move the end threshold one step (DELTA_SOC) after the new start
-> -	 * threshold.
-> -	 */
-> -	if (start_soc > battmgr->info.charge_ctrl_end) {
-> -		target_soc = start_soc + CHARGE_CTRL_DELTA_SOC;
-> -		target_soc = min_t(u32, target_soc, CHARGE_CTRL_END_THR_MAX);
-> -		delta_soc = target_soc - start_soc;
-> -		delta_soc = min_t(u32, delta_soc, CHARGE_CTRL_DELTA_SOC);
-> +	if (start_soc <= 0) {
-
-From Documentation/ABI/testing/sysfs-class-power:
-
-What:           /sys/class/power_supply/<supply_name>/charge_control_start_threshold
-Date:           April 2019
-Contact:        linux-pm@vger.kernel.org
-Description:
-                Represents a battery percentage level, below which charging will
-                begin.
-
-                Access: Read, Write
-                Valid values: 0 - 100 (percent)
-
-so let's test for if start_soc == 0
 
 
-> +		/*
-> +		 * A start threshold of 0 means there is none: charging resumes
-> +		 * as soon as the level drops below the end threshold. Userspace
-> +		 * writes it, with an end threshold of 100, to turn the limit
-> +		 * off. Use the smallest step below the end threshold, which
-> +		 * keeps the start within the firmware's range, and remember 0
-> +		 * so that a following end threshold write keeps that step.
-> +		 */
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Opus is of course very chatty, please drop the comments
+Although please fix your mailer, because it adds confidentiality notice.
+You can use b4 relay to send emails avoiding corporate Outlook stuff.
 
-Konrad
+Best regards,
+Krzysztof
