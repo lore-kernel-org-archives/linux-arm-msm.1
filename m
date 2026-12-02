@@ -1,109 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796195640;
-	b=FhG1Vq7FQYIUUV+fggIpsrHARXiGH7LOEywnaIHGsIilNqxCSIVCMvFuDTwiKPeXrPeq
-	 ZB8iWNIaef+GnCOXFKIL1NFqR1MJWjikv4HwYznU/iOjA5w+gv2A4fSLEv/QNK2Ij95eL
-	 9Vl8tTZ2ow1MxGHilGpe3vXYpHtE4P6jOuJTbuxZZwXyihMdeI4zgz1b9BVfBdtEbOqyG
-	 sq8xSeqi291V9Eq0wL4ESPXsl5rJ+08cMlz9+a9zm6LbZE6q/HeCmzsYn9QeP35F6V0Or
-	 c80iMZHmm7FaU2s6Ch8F3jgeLH12bxWJV7wb0XxT4paaVogNXvu1OXKRxlEa4IiOFEw==
+	t=1796196640;
+	b=Au2OhmsmY2mESZkDbLCrXTcCIZFXKMwaP6p3GdK9ENPGj36ylBlri+Sv2l00eBo1xci+
+	 IDC2mr/XhO80ldfwhEW8S8wpNqOP/XG46B2c+hM42FpSIPxnbIOzLnUuRvKB1ptA815Tf
+	 syNO2JW2rb/FCI0dMWHI23OgHqzTKDUN64b25f8kYP91+mIiizjmKt6I3lZzWs6E3Uh1X
+	 FIeKmI/6VLUw25QPwM0y6CFE0qTGIH5KFZ6uL2GZUVkjOYWhIes/4afRPYj9jfBSGZAMl
+	 5Ru3jEfxhtRFAOwYH76Hmyn6QbYNcEVhTDWzi66TK8Jd7s6AFZdfrFoQClLkiksy3cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796195640;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796196640;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=jodT8uWb6FT30xVmP/LTiZD2BxS1N6uqrdSii5AFOhg=;
-	b=qAgGpBF1KsT7yU1se0yVP2ucRHjClNSNee0Pn9YsVatUpurPIQJV4o9vVFrSSCwZSuai
-	 Qk+MfmDmwgdOQjorFoC//qmo6F1NPDwtS3d3XiQmTo11J49DpyCv42a2Dh1xKDTdwzwSc
-	 WUzWAOorZox6nFNJ3E1QMHPTuD48Pxh0AM39/yphAC/Mk8IHCC8wfFN/5UTWrEkoLo/vs
-	 oiwngrHrakIY1ufp+Zv3/KhE+a3l8A8QVRH20NMemzUMnoejKfVb8aOdwRByhzdxIMtIh
-	 MB5zRGVLfjhd4lZ82Sm8zzoEJJ82TOoUlbbBRV0/BlJfjZj1HcgzRWMG3vBIT5aqsTw==
+	bh=smhvkvrsGJxBkfhxJVqWDlaNFQ8b6WeGls/qAhDIFOQ=;
+	b=fhEeNadMo6hs+xAi3RkeXLj9izJC8wr9fIyGtEDIDG66AkdnGIjjxJ57wAogApKIJamh
+	 jO2ef/qKZHNBPN6S202SKcjNcAVg7xKWf6aYk1kq3hcA/ubBe03xOmVHEI1udG4OwmSr7
+	 6hekbRLXaLiQLvDPjtfrWoLoEl0mDMrqCTpea+youLqmmmZAYa55T3GRH0jD8V2VeGRxU
+	 WBFfxP7PatA7S/vdFGTErX4/CDowF2ROhfbWEtXkkMMTA6EKPLYCs4D0yXAhmllDMIfwR
+	 RhJPsjHZOd2SlCbZPIvqKFjEMmN6B01FKAP4VCfAbWMo9b/G4d1YyPvFBihspJhinLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VkpddyAU;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="cNUzzcj/";
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="DH7SqDT/";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fPwL4kLH;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9022B606A322
-	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 07:13:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9022B606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AE86606A32A
+	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 07:30:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AE86606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VkpddyAU;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cNUzzcj/
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26qBgY1566313
-	for <linux-arm-msm@vger.kernel.org>; Wed, 2 Dec 2026 07:13:52 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DH7SqDT/;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fPwL4kLH
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26p8pH018820
+	for <linux-arm-msm@vger.kernel.org>; Wed, 2 Dec 2026 07:30:38 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	jodT8uWb6FT30xVmP/LTiZD2BxS1N6uqrdSii5AFOhg=; b=VkpddyAU8QJkr4o9
-	rNjvYoFI379Ge7trgEIBI/CyFcILOch4sDGRDIWGlY5/p3TBJbEIFuFOYKqt6Qbg
-	3zv4/JRaUdelmxRZ/CxvI5WQFlJyLG4tDpT3CuKnoADE1kplJ2T3/mM/D9HaVBIr
-	C2zrJVRaKJAfE8Tk9GKJLJjQ68u0KXK7NvE+rHHVlmQCANS8NNuhYr0EohuQRZIR
-	uNyBJwN5M2D3UUN4G491rZd4bbRYGvgPy2exZo13qwsKu9Ap7XurVKL1kqirGdC6
-	E2ZszzllhThxzfwIfeQtrK6NZFZzFgfZ1p3pLVXoRm6IRhmRZxHe5OsEQuKy+m2c
-	PkzajQ==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4m8a8bw-1
+	smhvkvrsGJxBkfhxJVqWDlaNFQ8b6WeGls/qAhDIFOQ=; b=DH7SqDT/6dC2mG6V
+	gK8l5HsX31xk8vSvRKRpRqUWVHcKqzYbGpt/fM3mrfsWIv3OIDvb+GCzOkacrJ7E
+	fq7K6W2/dvws/vJDIH2szPBpPOgw9Od2iGKi+M+NcWarlntlKJ/76rvTMlKZPy3z
+	T25mzA9cS1dyw5qNB2IsonfCwGfREXCyHshLzSl3CFmf6XlmGd6WR9qmBqAjkT+d
+	HKjm/9RUaYRmHsk50NLcMU12v/nIFjTBCwYZrVFa8b9U1BA5nsz8hsZlAMVkY5cq
+	r83d6ZfzRgXWDAG8ts2xSopTTGSFJI8g44C3sBgR7vBeDO5m26qNBQkTuJsOrVlp
+	LjSt3Q==
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4k0a9r9-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 07:13:52 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-93f5844e383so1841761285a.1
-        for <linux-arm-msm@vger.kernel.org>; Tue, 01 Dec 2026 23:13:51 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 07:30:38 +0000 (GMT)
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-89e05d31e54so9128001b3a.1
+        for <linux-arm-msm@vger.kernel.org>; Tue, 01 Dec 2026 23:30:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796195631; x=1796800431; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jodT8uWb6FT30xVmP/LTiZD2BxS1N6uqrdSii5AFOhg=;
-        b=cNUzzcj/+OEEdfLgreW05YPpISFL/1v4UfQn4oG36NogI5IZk9iIv3297iDn+C9+hK
-         7LVQ5u10Jf5UlTezfDxdUwyhkAqxZiwgpgFIQnZ2OlvEXqfdHbyTlQdbsDfheX/2gT9t
-         pq7CDZCjM4dFHEXtrtauTjj0W0MFU9/oooAH/XIC7FL36fvcqf3lUjfU5eq+lMD5wMCJ
-         L0RVcshCR9NcdL+PAXmPvGamkywMSZwMjkXLOGRACNoCZE+cHy9WyaxP+5snnBMDtXBY
-         rbwsWINQgaRwNURwUCA2yXmZOlve6+7gx8qvRXCyTedJ8fygcWloRutSurVxAQtmJTRL
-         R3Rw==
+        d=oss.qualcomm.com; s=google; t=1796196637; x=1796801437; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=smhvkvrsGJxBkfhxJVqWDlaNFQ8b6WeGls/qAhDIFOQ=;
+        b=fPwL4kLHNmakNI6Fc7/Y3jrtn0aIDCRJExZQKbrQUMPOAuB6DWLLM42HdRCtV0TiEY
+         uHz5pReTmaZNg2yqYc4hThXTRTlwMfZMPS8y1cg30xcCTsNRyzCnsITlXhw9qdfuVyqr
+         YeflgKDsOEwuuz+uZP96s+7mvcva4nF46abV0ViwPUdosYBgK4GUbyBk33womlhLRfVW
+         zJAbUF6zwWaMKyZFTMvlXXpfLfeUTke0sOiP1Vd6Y8qYXayt5YC8TNBkL37MIIZ7eQHd
+         4ZrZD69CizC8K4V/ay9p5bQi5bkuQoKBitv4rQ8GS8dpfpZZezVzAQfLmCdADQoof906
+         ZJJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796195631; x=1796800431;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796196637; x=1796801437;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jodT8uWb6FT30xVmP/LTiZD2BxS1N6uqrdSii5AFOhg=;
-        b=B6f2BbollybWA+EA/WP/inrCq1LmIjvRtE/lSjL7H32w9rgeBPQWtpoxsDy0UkGPKc
-         yYc7zr/DLhE8n5/kfCwMOMIo/ITgj6fNogKcT/6nY9p3xTSna0Huu8WgCArLD5cquk3I
-         4hPN3nJFwhVtkpv1nRvVpspYP1E5J8MbWBRqqV0eEudiuAGGA1YNsE/wHqN9L/Yd+aBx
-         Uk8c64lNECZeWlm2uZTzCx894CC8cZ8yhXmKydUGmtzX4lSv1qeogcJZDtofGv8ELOgL
-         OrnOVGOkEVb04zeXeDeGhCHzAd0T/AzuYk0cwWwU7KNwfJqsdbCZPkodg22v/5BvfMl6
-         xfng==
-X-Gm-Message-State: APuU4Z/Tmg1tL1eV/v2ZajT90BKQ49H7ZMFKBEIZs8yG2BTohEkL+s/M
-	ygWKQl181xJMkB0cjfwYbUP3PEoIGDQJ7vLCffXbpIRG3qmjhuZ+uRhqlC7Mz9jXHrB/rXbIw6V
-	9m/k8ix3FVb7TfJtH3f0PDglKCWYDnadnUKMZRsbUtrWkC5YUWvhoZJuUdk+dRJSN0bQy
-X-Gm-Gg: AZFdTZcwE+WsVR/HEdAnwzx4ZTLNZI7uU3GFLCX6mPaJFOvH1Om0B+HWdfI1tqVcNxY
-	kDSOgh34t0n8tjgXzjGBQfWx6dLVSYyRfpu7fdmwOLOE09FwKCzOgQ5KkMgxUHmfFm9ceY4MtBV
-	ysvNDeuzpJhk4rvGwrK9q0DU0gQ7SLlXiMwPjjo0m2GA99iy0ZVZ7G3W0Di2q0OcBTHrInQNXER
-	Q7F0ksocKOo5MHVUpFVNQpsEfGlkcQswRhs4BLLL8k5KXQnONEUNVCiURvLPNeISStalILeSucl
-	FqQ3T/vDs780+5faqSpVWhlPkgPb8rWyxiMdpLVyzx6MoM3uyCk53vulmpg3VeYn7uzVU1+Iitp
-	Htf0XUsmpd066HwLhD842MOit2lGaaBi+EoMeCd/fZD96M2fF1vAXYvBrpxZ6MCJhwzyoo36hFR
-	qz
-X-Received: by 2002:a05:620a:2a05:b0:93f:57c5:3e38 with SMTP id af79cd13be357-949bab0d48emr7768665185a.65.1796195631237;
-        Tue, 01 Dec 2026 23:13:51 -0800 (PST)
-X-Received: by 2002:a05:620a:2a05:b0:93f:57c5:3e38 with SMTP id af79cd13be357-949bab0d48emr7768663085a.65.1796195630757;
-        Tue, 01 Dec 2026 23:13:50 -0800 (PST)
-Received: from [192.168.68.120] ([5.133.47.210])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4ab6bb989b3sm75185325f8f.51.2026.12.01.23.13.49
+        bh=smhvkvrsGJxBkfhxJVqWDlaNFQ8b6WeGls/qAhDIFOQ=;
+        b=EfjompOc32WfLL25NZx9bfKUhhzCe46XkeQUJaskDtW7YIwvHkDyXlr5HYcuLQgj5W
+         35EuuBipdlHOE8lQHLZ4jhxnIEmjX57UqYprQIo5N2hVaoH4P6bP0q+YkashLfUAI9I0
+         TwvZ/yw/I2l+PaMY/zW8/Vxwf0b/HjHzBFMSRJ9fuUrIRvmcbrWHq1ufDkZQLWo6FnKZ
+         5Yq1b63sWaRZtYZPow/qRgA3HFqOtUgHNGp3l6iquylx1RfauR1NTJZl/10vxuladB/O
+         csoOxXBWXRgUtH7l/JEYI8bIMQ6SWPbbJ2wDULtUlBp3hmMqHR/LEMASwe7Fp2v5e+2K
+         +nig==
+X-Forwarded-Encrypted: i=1; AL+hErHMICRSSBsjP7weDVoaF6dvd4OVfyGWWf/RJGm3nDFXg8Ne9IlILWWgoQHOD+5V0Y4/VTyEShB/Sdtgx8ZL@vger.kernel.org
+X-Gm-Message-State: APuU4Z+XDeqwhRQK32UsT8SoQ3+21AnrzfkVCXjEA84vQXOL5egu91tn
+	j2wijvUKSy8pvt3W4FFVc8IEpMMkdLYDDZh3Vpj9Jw2hMlJSrn5rtp/C43/f8Q65CMHn0gr70Yk
+	hxaU4wfg8O1amQ9bfB3isoEUt8ciyOG8vg3qGfZ/7WyH2CZGin+L/SUbcZFKmfpjAYjbE
+X-Gm-Gg: AZFdTZdBErZ26T4saXDPKk/VERkWf6EDkAt8AmUU1I/nYGWAiMz9jOT3NMYDy5zGR4F
+	PYV7Mx1KoOQC1N54/0b+STxFKjjRH4Uyoh6PNVUbmBWYIZQeKmyAuVLntFxjnfobs3ITiPFmGGI
+	Rca9WXoqd/lCoOs1xtIVKqXIPC8yDYFaDJpc4TLv67bNlslsi2ZKnnw+OghPEbyWc1oTR6jyssJ
+	L+aB1UfK71KQUkRK5CVQwW6Q7oCNeFraC4T0KyBeeJwjtsuugKnaXulvIfmtWHQfQcamSRP9DgM
+	s++Fpfzqmjt0tsfmNjOd9EFvheFuYa5oyZkF9ulCXxh6GRSnc/r2R2L76dWfpqPXxT1t5lqxedU
+	00ub6kpUxQxvqLF460YI+Ur/bkzDsDv7Lzg1BLeK598laYr1PDwMb/NuvuQccUEkdScNWowekPg
+	==
+X-Received: by 2002:a05:6a00:1d93:b0:89a:5:92c1 with SMTP id d2e1a72fcca58-8c87d51b324mr35037051b3a.56.1796196637231;
+        Tue, 01 Dec 2026 23:30:37 -0800 (PST)
+X-Received: by 2002:a05:6a00:1d93:b0:89a:5:92c1 with SMTP id d2e1a72fcca58-8c87d51b324mr35037020b3a.56.1796196636791;
+        Tue, 01 Dec 2026 23:30:36 -0800 (PST)
+Received: from [10.217.216.99] ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8cc4eb26293sm17740206b3a.16.2026.12.01.23.30.29
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 23:13:49 -0800 (PST)
-Message-ID: <6ebd7ef7-beac-49e5-b24f-0ea1d6a2baf8@oss.qualcomm.com>
-Date: Wed, 2 Dec 2026 07:13:49 +0000
+        Tue, 01 Dec 2026 23:30:36 -0800 (PST)
+Message-ID: <cb1aef10-41fc-4d5c-96b8-6c4738bce194@oss.qualcomm.com>
+Date: Wed, 2 Dec 2026 13:00:27 +0530
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -114,347 +117,86 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v15 2/2] clk: qcom: Add LPASS VA CSR heartbeat pulse clock
-To: sarath.ganapathiraju@oss.qualcomm.com, andersson@kernel.org,
-        abelvesa@kernel.org, sboyd@kernel.org, bmasney+clk@redhat.com,
-        jbrunet+clk@baylibre.com, robh@kernel.org, krzk+dt@kernel.org,
-        conor+dt@kernel.org
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        prasad.kumpatla@oss.qualcomm.com
-References: <20261130-master-v15-0-274a1526c9d8@oss.qualcomm.com>
- <20261130-master-v15-2-274a1526c9d8@oss.qualcomm.com>
-From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Subject: Re: [PATCH 1/8] clk: qcom: gdsc: Use GenPD hwmode to keep GDSC
+ enabled across suspend
+To: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+        Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Vinod Koul <vkoul@kernel.org>,
+        Neil Armstrong <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+        Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+        Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
+        Imran Shaik <imran.shaik@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+        linux-usb@vger.kernel.org, linux-phy@lists.infradead.org,
+        linux-pci@vger.kernel.org
+References: <20261127-usb-pcie-gdsc-suspend-v1-0-485a08ffdc6f@oss.qualcomm.com>
+ <20261127-usb-pcie-gdsc-suspend-v1-1-485a08ffdc6f@oss.qualcomm.com>
 Content-Language: en-US
-In-Reply-To: <20261130-master-v15-2-274a1526c9d8@oss.qualcomm.com>
+From: Taniya Das <taniya.das@oss.qualcomm.com>
+In-Reply-To: <20261127-usb-pcie-gdsc-suspend-v1-1-485a08ffdc6f@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAyOCBTYWx0ZWRfX7O8U8wCoaFQs
- okJBpPuFtv3hXjXJ4MTCtV5m8RdTCmtLCyG2OUpBCsQcejRGiVvDHLjFlsJjnVv4kyewHqXVjHm
- kqrd7kMPqeqouE+PizIHTNiBPPd1Ypc=
-X-Authority-Analysis: v=2.4 cv=P6CvFSAu c=1 sm=1 tr=0 ts=6b0fc530 cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAyOSBTYWx0ZWRfX2n6MXN6cuKLS
+ NVaRwDXKxH21+tR/Puzxz8/xh7E2YrVtI9BnHbbgp19cenAp69QbA8Si9Q5vfcJ15AvhquTYtqy
+ S8ClKGPzwWjSfrxvhPLzsmyg+d/lRdmSuaDaA9d6HQphBr4sLI8DejE9BmS/eIKskG265C+i60U
+ P7TShbWnEhzosBrDDjAj+/klrsH4s+mGZG9P0gCCRmmr4M0yqd2PNhHg5Rq7Urt7QTaxYDtiDar
+ FLo9rYR6x+UNiE8HsIkjMlH+ARY5DDizJpta5zCPQHHlbRQBdvM0u/DCBHcoKKCslDrqacSKi1I
+ BsRKEUa49O45S60k9ap33hYbB9dAxWQrZ1zICCycIAZS2yGDERvgLRkD2NbUcAx4oU1qhEeFfWF
+ e+vo13z67QRcwCQLlMj5Se93cX6Vg7fsa/MIJtBvo0eKfY/o5JfjKmCgA0/Tye7iQ6bIgYbJ8Lj
+ aKY0wccKHV8a6Nvz1LQ==
+X-Proofpoint-GUID: _ftEOc-ECgupLtnUf2IQ0eyGO_lvUvZR
+X-Proofpoint-ORIG-GUID: _ftEOc-ECgupLtnUf2IQ0eyGO_lvUvZR
+X-Authority-Analysis: v=2.4 cv=I+Tw19gg c=1 sm=1 tr=0 ts=6b0fc91e cx=c_pps
+ a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=EUspDBNiAAAA:8 a=LehUhHGcymRZP_ZdWPIA:9 a=QEXdDO2ut3YA:10
- a=bTQJ7kPSJx9SKPbeHEYW:22
-X-Proofpoint-ORIG-GUID: -s_cArstyUVnWiTvFMjx4x00blL3srCy
-X-Proofpoint-GUID: -s_cArstyUVnWiTvFMjx4x00blL3srCy
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAyOCBTYWx0ZWRfX/B7S6bi9osvY
- e6q3qM8srZF6UGA8WBpphfSXFelzEfGNMHHnm38guFAMqddDMkLuMPncsywY7IW2qHGrWN2Bu1e
- brSKJALmavB34S4HR8tVUCwE/wERm11qDWLjyG/qhemU7tNYJa7N/s5h19DXth5l/7NBoolfndZ
- B6CE2RfA92lHVG2o5uRX4dq0854KtayxbwnIWUlYQH2ZRWVk7q2mIL+J7XnWI8pcZRYmSMvvdNt
- JUFb9LKplUJ0wzGT4gvGr11Mh7KRvsyF1SoMsZHyY6vn4EBa3AJh6mCoM022pglpbguB7G6smaC
- hVNDPF6Kx969+Z01fjY2JSTSJc0AoTim6gE7C/uL+fGH2pEXPCjspZu5NH91fReYxEq9nBonyrH
- pBTsUVcAySIl8YWV22Pj1avy8k8oJHuGlNB3Shzzj3L5Q9UARIyjrqC4ue6jPa3FpWfR6vrobXn
- WdJD25tMZv6z8qfM71g==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=EUspDBNiAAAA:8 a=MjB6iF4OtMoVdDMQ9_EA:9 a=QEXdDO2ut3YA:10
+ a=zc0IvFSfCIW2DFIPzwfm:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAyOSBTYWx0ZWRfXxFLaAeg5O9Ev
+ h1D8tmUFx2/DoWhTF+EA4mf5A3zy/SK1TfZP4Cj3v+50AKShhEB7APiFztIStBI8pgepYWk9UUY
+ t7yQClJqYWyjK3SLKD4V616RtGKG/FY=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 lowpriorityscore=0 adultscore=0 clxscore=1015
- priorityscore=1501 bulkscore=0 malwarescore=0 spamscore=0 phishscore=0
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612020028
+ impostorscore=0 suspectscore=0 clxscore=1015 malwarescore=0 spamscore=0
+ phishscore=0 adultscore=0 lowpriorityscore=0 bulkscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020029
 
-On 11/30/26 3:34 PM, Sarath Ganapathiraju via B4 Relay wrote:
-> From: Sarath Ganapathiraju <sarath.ganapathiraju@oss.qualcomm.com>
+
+
+On 11/27/2026 12:27 AM, Jagadeesh Kona wrote:
+> USB and PCIe GDSCs need to remain enabled across system suspend for
+> certain use cases, such as USB host mode and PCIe non-D3cold. These
+> GDSCs currently use PWRSTS_RET_ON, which keeps them enabled after
+> their first enable even when consumers no longer require them.
 > 
-> The HeartBeat Pulse, also known as RateGen Pulse, synchronizes the
-> start of DMAs and Codec Interfaces for the audio usecases and can
-> serve as a periodic wakeup source for the DSP.
+> These GDSCs have a HW mechanism to stay enabled during suspend while
+> allowing the parent voltage rails to turn off, with HW handling the
+> parent transition to active voltage rails. Use the existing GenPD
+> hwmode interface to let consumers dynamically request this behavior
+> only when required, and clear it once no longer needed, allowing the
+> GDSC to be powered off when unused.
 > 
-> Add the LPASS VA CSR driver that models the rate generator as a clock
-> provider so consumers can enable and disable it through the common
-> clock framework.
-> 
-> Attach the DT vote clocks to runtime PM and program the rate generator
-> counter and delay registers from runtime resume after the votes are
-> enabled. This restores the state if the LPASS register context is lost
-> across runtime suspend.
-> 
-> Rely on the clock core provider runtime PM handling around clock
-> prepare and unprepare to keep the votes active for regmap gate
-> accesses. Use the same runtime suspend and resume callbacks for
-> system sleep so the vote clocks are enabled before restoring the
-> rate generator after suspend. Track the heartbeat gate state in the
-> clock callbacks and restore LPASS_RATE_GEN_CTRL on resume when the
-> clock was enabled before the LPASS register context was lost.
-> 
-> Signed-off-by: Sarath Ganapathiraju <sarath.ganapathiraju@oss.qualcomm.com>
+> Signed-off-by: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
 > ---
->  drivers/clk/qcom/Kconfig        |  15 +++
->  drivers/clk/qcom/Makefile       |   1 +
->  drivers/clk/qcom/lpass-va-csr.c | 210 ++++++++++++++++++++++++++++++++++++++++
->  3 files changed, 226 insertions(+)
-> 
-> diff --git a/drivers/clk/qcom/Kconfig b/drivers/clk/qcom/Kconfig
-> index e6c58e8b1849..f4f4b48e1e5d 100644
-> --- a/drivers/clk/qcom/Kconfig
-> +++ b/drivers/clk/qcom/Kconfig
-> @@ -2159,6 +2159,21 @@ config CLK_GFM_LPASS_SM8250
->  	  Support for the Glitch Free Mux (GFM) Low power audio
->            subsystem (LPASS) clocks found on SM8250 SoCs.
->  
-> +config QCOM_CLK_LPASS_HEARTBEAT_PULSE
-> +	tristate "Qualcomm LPASS VA CSR heartbeat pulse clock provider"
-> +	depends on COMMON_CLK
-> +	depends on ARM64 || COMPILE_TEST
-> +	depends on PM_CLK
-> +	select REGMAP_MMIO
-> +	default m if ARCH_QCOM
-> +	help
-> +	  Qualcomm LPASS VA CSR block contains the rate generator hardware
-> +	  that produces the HeartBeat Pulse (also known as RateGen Pulse).
-> +	  This driver models the rate generator as a clock provider so
-> +	  that consumers can enable or disable it via the common clock
-> +	  framework, and it can be used to synchronize the start of DMAs
-> +	  and Codec Interfaces or as a periodic wakeup source for the DSP.
-> +
->  config SM_VIDEOCC_8450
->  	tristate "SM8450 Video Clock Controller"
->  	depends on ARM64 || COMPILE_TEST
-> diff --git a/drivers/clk/qcom/Makefile b/drivers/clk/qcom/Makefile
-> index f84d7343a3a4..89cdc43a6b03 100644
-> --- a/drivers/clk/qcom/Makefile
-> +++ b/drivers/clk/qcom/Makefile
-> @@ -112,6 +112,7 @@ obj-$(CONFIG_QCOM_A7PLL) += a7-pll.o
->  obj-$(CONFIG_QCOM_CLK_APCS_MSM8916) += apcs-msm8916.o
->  obj-$(CONFIG_QCOM_CLK_APCC_MSM8996) += apcs-msm8996.o clk-cpu-8996.o clk-cbf-8996.o
->  obj-$(CONFIG_QCOM_CLK_APCS_SDX55) += apcs-sdx55.o
-> +obj-$(CONFIG_QCOM_CLK_LPASS_HEARTBEAT_PULSE) += lpass-va-csr.o
->  obj-$(CONFIG_QCOM_CLK_RPM) += clk-rpm.o
->  obj-$(CONFIG_QCOM_CLK_RPMH) += clk-rpmh.o
->  obj-$(CONFIG_QCOM_CLK_SMD_RPM) += clk-smd-rpm.o
-> diff --git a/drivers/clk/qcom/lpass-va-csr.c b/drivers/clk/qcom/lpass-va-csr.c
-> new file mode 100644
-> index 000000000000..b4257e8d74e4
-> --- /dev/null
-> +++ b/drivers/clk/qcom/lpass-va-csr.c
-> @@ -0,0 +1,210 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + */
-> +
-> +#include <linux/clk-provider.h>
-> +#include <linux/device.h>
-> +#include <linux/module.h>
-> +#include <linux/of_clk.h>
-> +#include <linux/pm_clock.h>
-> +#include <linux/platform_device.h>
-> +#include <linux/pm_runtime.h>
-> +#include <linux/regmap.h>
-> +
-> +#include "clk-regmap.h"
-> +
-> +#define LPASS_RATE_GEN_CTRL		0xd000
-> +#define LPASS_RATE_GEN_COUNTER_0	0xd004
-> +#define LPASS_RATE_GEN_DELAY		0xd010
-> +
-> +#define LPASS_RATE_GEN_MAX_REG		LPASS_RATE_GEN_DELAY
-> +
-> +#define LPASS_RG_CTRL_EN		BIT(0)
-> +
-> +struct lpass_va_csr_data {
-> +	u32 counter_0;
-> +	u32 delay;
-> +};
-> +
-> +static const struct lpass_va_csr_data hawi_csr_data = {
-> +	.counter_0 = 0x960,
-> +	.delay = 0x16,
-> +};
-> +
-> +static const struct regmap_config lpass_rate_gen_regmap_config = {
-> +	.name = "lpass_rate_gen",
-> +	.reg_bits = 32,
-> +	.val_bits = 32,
-> +	.reg_stride = 4,
-> +	.max_register = LPASS_RATE_GEN_MAX_REG,
-> +};
-> +
-> +struct lpass_va_csr {
-> +	const struct lpass_va_csr_data *data;
-> +	struct clk_regmap hb;
-> +	bool hb_enabled;
-> +};
-> +
-> +static int lpass_va_csr_hb_enable(struct clk_hw *hw)
-> +{
-> +	struct lpass_va_csr *csr = container_of(to_clk_regmap(hw),
-> +					       struct lpass_va_csr, hb);
-> +	int ret;
-> +
-> +	ret = clk_enable_regmap(hw);
-> +	if (ret)
-> +		return ret;
-> +
-> +	csr->hb_enabled = true;
-> +
-> +	return 0;
-> +}
-> +
-> +static void lpass_va_csr_hb_disable(struct clk_hw *hw)
-> +{
-> +	struct lpass_va_csr *csr = container_of(to_clk_regmap(hw),
-> +					       struct lpass_va_csr, hb);
-> +
-> +	clk_disable_regmap(hw);
-> +	csr->hb_enabled = false;
-> +}
-> +
-> +static const struct clk_ops lpass_va_csr_hb_ops = {
-> +	.enable = lpass_va_csr_hb_enable,
-> +	.disable = lpass_va_csr_hb_disable,
-> +	.is_enabled = clk_is_enabled_regmap,
-> +};
-> +
-> +static int lpass_va_csr_runtime_resume(struct device *dev)
-> +{
-> +	struct lpass_va_csr *csr = dev_get_drvdata(dev);
-> +	const struct lpass_va_csr_data *data = csr->data;
-> +	int ret;
-> +
-> +	ret = pm_clk_resume(dev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = regmap_write(csr->hb.regmap, LPASS_RATE_GEN_COUNTER_0,
-> +			   data->counter_0);
-> +	if (ret)
-> +		goto err_pm_clk_suspend;
-> +
-> +	ret = regmap_write(csr->hb.regmap, LPASS_RATE_GEN_DELAY, data->delay);
-> +	if (ret)
-> +		goto err_pm_clk_suspend;
-> +
-> +	if (csr->hb_enabled) {
-> +		ret = regmap_update_bits(csr->hb.regmap, LPASS_RATE_GEN_CTRL,
-> +					 LPASS_RG_CTRL_EN, LPASS_RG_CTRL_EN);
-> +		if (ret)
-> +			goto err_pm_clk_suspend;
-> +	}
-> +
-> +	return 0;
-> +
-> +err_pm_clk_suspend:
-> +	pm_clk_suspend(dev);
-> +	return ret;
-> +}
-> +
-> +static int lpass_va_csr_runtime_suspend(struct device *dev)
-> +{
-> +	return pm_clk_suspend(dev);
-> +}
-> +
-> +static int lpass_va_csr_probe(struct platform_device *pdev)
-> +{
-> +	struct device *dev = &pdev->dev;
-> +	const struct lpass_va_csr_data *data = of_device_get_match_data(dev);
-> +	struct lpass_va_csr *csr;
-> +	struct clk_init_data init = {
-> +		.name = "lpass_heartbeat_pulse",
-s/lpass_heartbeat_pulse/lpass-heartbeat-pulse
+>  drivers/clk/qcom/gdsc.c | 21 +++++++++++++++++++++
+>  drivers/clk/qcom/gdsc.h |  2 ++
+>  2 files changed, 23 insertions(+)
 
-> +		.ops = &lpass_va_csr_hb_ops,
-> +	};
-> +	struct regmap *regmap;
-> +	void __iomem *base;
-> +	int ret;
-> +
-> +	csr = devm_kzalloc(dev, sizeof(*csr), GFP_KERNEL);
-> +	if (!csr)
-> +		return -ENOMEM;
-> +
-Pl get the data here.
-data = of_device_get_match_data(dev);
-> +	if (!data)
-> +		return dev_err_probe(dev, -EINVAL, "missing match data\n");
-you should never have this error because your dirver will never be
-probed without the matching compatiblity.
+Reviewed-by: Taniya Das <taniya.das@oss.qualcomm.com>
 
-> +
-> +	base = devm_platform_ioremap_resource(pdev, 0);
-> +	if (IS_ERR(base))
-> +		return PTR_ERR(base);
-> +
-> +	regmap = devm_regmap_init_mmio(dev, base,
-> +				       &lpass_rate_gen_regmap_config);
-> +	if (IS_ERR(regmap))
-> +		return dev_err_probe(dev, PTR_ERR(regmap),
-> +				     "failed to init regmap\n");
-> +
-> +	csr->data = data;
-> +	csr->hb.regmap = regmap;
-> +	csr->hb.enable_reg = LPASS_RATE_GEN_CTRL;
-> +	csr->hb.enable_mask = LPASS_RG_CTRL_EN;
-> +	csr->hb.hw.init = &init;
-> +
-> +	platform_set_drvdata(pdev, csr);
-> +
-> +	ret = devm_pm_clk_create(dev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = of_pm_clk_add_clks(dev);
-> +	if (ret < 0)
-> +		return dev_err_probe(dev, ret, "failed to get vote clocks\n");
-> +
-> +	ret = devm_pm_runtime_enable(dev);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to enable PM runtime\n");
-> +
-> +	ret = pm_runtime_resume_and_get(dev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = devm_clk_register_regmap(dev, &csr->hb);
-> +	if (ret) {
-> +		pm_runtime_put_sync(dev);
-> +		return ret;
-> +	}
-> +
-> +	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get, &csr->hb.hw);
-> +	if (ret) {
-> +		pm_runtime_put_sync(dev);
-> +		return ret;
-> +	}
-> +
-may be just add err label here and goto from the two err cases.
-
-Once those are addressed.
-
-Reviewed-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
---srini
-> +	pm_runtime_put_sync(dev);
-> +
-> +	return 0;
-> +}
-> +
-> +static const struct of_device_id lpass_va_csr_dt_match[] = {
-> +	{ .compatible = "qcom,hawi-lpass-va-csr", .data = &hawi_csr_data },
-> +	{}
-> +};
-> +MODULE_DEVICE_TABLE(of, lpass_va_csr_dt_match);
-> +
-> +static DEFINE_RUNTIME_DEV_PM_OPS(lpass_va_csr_pm_ops,
-> +				 lpass_va_csr_runtime_suspend,
-> +				 lpass_va_csr_runtime_resume, NULL);
-> +
-> +static struct platform_driver lpass_va_csr_driver = {
-> +	.driver = {
-> +		.name = "qcom-lpass-va-csr",
-> +		.of_match_table = lpass_va_csr_dt_match,
-> +		.pm = pm_ptr(&lpass_va_csr_pm_ops),
-> +	},
-> +	.probe = lpass_va_csr_probe,
-> +};
-> +
-> +module_platform_driver(lpass_va_csr_driver);
-> +
-> +MODULE_DESCRIPTION("Qualcomm LPASS VA CSR heartbeat pulse clock provider");
-> +MODULE_LICENSE("GPL");
-> 
+-- 
+Thanks,
+Taniya Das
 
