@@ -1,67 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796251652;
-	b=COst/wJqMWOmkPclleQe8ML5Uke/9I0r3BpX8roZA+CG24fpphH/fjrvoeDr+AHyD2Ja
-	 Pq8VZvWAY54HKL9QDyn1R+st08YmUJm87OUyZ23KzJTXe52uzYohoZixkCfUe+O4OmICK
-	 NOQwtX4f+V/CCvoips0tXWvJJrGRBGuVoeDHrsYgLy2vYAOOg9ZR3IofTPSWPvvtn12q0
-	 4tPqXBlDGVGVZnQnFsJN0meSULF+nmF9Vp06bHAGn8EvYm7Gqcoux2hoMINnxPKaGzJ8M
-	 6m+TXINulbgJNs9BdZYNVcYbC01mP3BX8dyoF1eRo0HW3e30/DhDPQzyVe4gvHtwevw==
+	t=1796251655;
+	b=tqmqSDGr054LvEgrU4NKG5NxTWZXWg41H/U6R/f66tSKK8NqVVk5FUWlyXUFOc9orqYc
+	 O6nWsNykcYiScQrubmpGTRG4SpQlgtD0yMiSfALzyw6wQQtnHfV+cvBhfewZaAjWP9VNF
+	 +r8YdybDJZndNfi4dt6YQrhHtQeDJ+tCkSv9Ysw8xqvHNgy9TS+jzZHe4CxMam4VE5C0R
+	 0sHBeQsfouU0R//U2PuhGt4EsSXif4FjJ7escgCIC06pQ0U7ZBwWsO7SxbiufL58nhWDW
+	 4nx8oeoRkVFbWCoD36lBR1fEd/GsaB229ysSJnFd3vx6o1giL+wevNdlppgHdqpq3MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796251652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796251655;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Ki2U3x5UowFA24WYZtTktHfxSparZS1ntx32EaYwyeE=;
-	b=upNKBye45YASrUWkvQwCnx2LXSoEBcJ52waQhlkD8lPKf8jiQqmFvMomAlp5sIXuMrbU
-	 AhJyMICZVMpWhJfUGGkzzrcBH0/eHYkIqH2y6JSevQP4iSTcNs8KN8n/2ihznNjJMX74P
-	 dn6HEyFkgIgzyz8mGunQzm0cShI7kApT2q4EcFE/wb4CtlVZE1ifVH9M288x8azeGVuXS
-	 KpBus6QbhVfEewlXwtSBFjh2KBzyM3ggU57KIwUMsEW4nVLJzeAz3nGfh/1K9Z6aoubaD
-	 C5rA14jJ30rqVhbWbEfoI9OTV9qG8XRy55UUfrx939m1jEfUG9COHTFcG1aQco94hEg==
+	bh=yVG29yWd1n2zzqx1Zp6Sk66GMTj7mn7CFvrmUqnAEJM=;
+	b=Un52tJzq1grrYPkKhcSV1vcxcHVzPQ4VdkfMCwPtdIbBUL3UlCEqOk176IobprQhdTaW
+	 nTMGHRX5kFuLSWHu+I855Zed1+NZ964LkOtk/QEXUV0P/3XIZsscQJpSUK0zMrnyD24re
+	 mlFAJEN+SIVJ1LY/PV1bms7V2/G+RqClsYHBa8FxxbhvV506Ek4wnNFFpADNDcMblY4mW
+	 2fs6VLIHj8+YSuv8+JtuBioABQHGZTL9XJPInyDRjptpdWl2MOhIB1+fuhhpTq1briuDE
+	 lZOixjl8Bs/5Rfa8c41f9WHqoaD349LRxhtJo6iXa7sPaW6ox2FzpxwWVEMht2jT/2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J9aB50Xi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m+sEYxO3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDDEB606A339;
-	Wed,  2 Dec 2026 22:47:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D672606A691;
+	Wed,  2 Dec 2026 22:47:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J9aB50Xi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 395931F0089C;
-	Wed,  2 Dec 2026 22:47:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m+sEYxO3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A9111F0092B;
+	Wed,  2 Dec 2026 22:47:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796251652;
-	bh=Ki2U3x5UowFA24WYZtTktHfxSparZS1ntx32EaYwyeE=;
+	s=k20260515; t=1796251655;
+	bh=yVG29yWd1n2zzqx1Zp6Sk66GMTj7mn7CFvrmUqnAEJM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J9aB50XifmbEwdmEyiTUA09zoSp3UDPcbbDGtGrJlgaov4gnvzUtgeZZ1J3VN41XU
-	 sI7bkCIdMQR5RizVyuRupMaLXR4Ak3mghpw3ZNORl+s/Jo9glTU2RJUJzhUcB/CZ4p
-	 B1s65WGBaQxnsukFgeL5gmncJ2SsONSiHaqVcD1YdBy/nC13WyxAKZRbMisRoLESzh
-	 V+JgYinmIwrDuLoyinS6xIu0xQesKHiwaN1SoHYX4TKjtOTYn5uTH66sL+aU5i5NJy
-	 qHj+ZfrsEZZ0aNQZ2d/wzlrM7Mk3IZUW7NNZEU5cu13upBEKql/NH+Lm/Wfs4jhCEP
-	 5u3+U7LcTYpNg==
+	b=m+sEYxO3MDlb5ca3ID1XsHRGjHdQdxtYHwwdSvLnUVUEARN+rf9/9JeW0q/29b1YR
+	 c5jxXGQFnlDRtlbG+Nz0pEB7pqGikP+XU3+sKgEgGGVwyURDwOSu4D/wDJElftlO6L
+	 WiTFTKwXmUlwacLT0xxxSuMnAoKlDWF53pfsMS5y13T7Y8cz1uD00vNU/9SpVU7Qfs
+	 nZCAxftt1Pz5rv82Y/mxOUjoW8isMFf1WetXWoUuvwv3ISyJ/EVHpgbKeBFooowBgU
+	 Dmk1Xl2nDB5s5JGKEMgRN94oDxMCSlCdZCgCIBZlxLNfH0iNORGRH5RclSnf5XPJ3o
+	 H9yAVQFKRe4ng==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-	Andrew Halaney <ahalaney@redhat.com>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org,
+To: Ajit Singh <blfizzyy@gmail.com>
+Cc: konradybcio@kernel.org,
+	abelvesa@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v4 0/2] arm64: dts: qcom: sa8255p: add ethernet nodes
-Date: Wed,  2 Dec 2026 16:47:13 -0600
-Message-ID: <179625164019.296460.12992932864930523335.b4-ty@b4>
+	linux-kernel@vger.kernel.org
+Subject: Re: (subset) [PATCH v4 0/1] arm64: dts: qcom: Add Vicharak Axon Pro
+Date: Wed,  2 Dec 2026 16:47:15 -0600
+Message-ID: <179625164027.296460.7193929375444626612.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261127-sa8255p-emac-dts-v4-0-f0c5a95cc6c0@oss.qualcomm.com>
-References: <20261127-sa8255p-emac-dts-v4-0-f0c5a95cc6c0@oss.qualcomm.com>
+In-Reply-To: <20261126094818.77473-1-blfizzyy@gmail.com>
+References: <20261126094818.77473-1-blfizzyy@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -75,20 +69,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Fri, 27 Nov 2026 17:07:36 +0100, Bartosz Golaszewski wrote:
-> This series adds the ethernet nodes for the gearvm variant of lemans and
-> enables them on the ride development board.
+On Thu, 26 Nov 2026 15:18:17 +0530, Ajit Singh wrote:
+> Add initial devicetree support for the Vicharak Axon Pro SBC based on
+> the Qualcomm QCS9075 platform.
 > 
-> The first patch is a fix to the iommu SID mask - it was wrong all along
-> but only triggered a crash with recent firmware. This should be queued
-> for v7.4 and backported to stable branches.
+> The board description includes the debug UART, UFS, USB 2.0 host with
+> an onboard hub, PCIe1 (NVMe), GPIO LEDs, GPU and DSPs.
+> 
+> The compatible string was merged separately as a917cf9dc0e9
+> ("dt-bindings: arm: qcom: Add Vicharak Axon Pro").
 > 
 > [...]
 
 Applied, thanks!
 
-[2/2] arm64: dts: qcom: lemans-sa8255p: add ethernet nodes
-      commit: 88b58557a2661f7139b2f55351ef670ae68faa1c
+[1/1] arm64: dts: qcom: lemans: Add Vicharak Axon Pro
+      commit: a975def376c2d53c4fe20354c4f4173f5f9752f9
 
 Best regards,
 -- 
