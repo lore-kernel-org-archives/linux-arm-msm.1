@@ -1,84 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796255219;
-	b=2e1zNvJtuKBxykODZk3I1JNwnQnVbu3toBkHv7XSCZHKXUNJTmMiEWuhZUiZ7ifbFNaz
-	 KCNMC8JTOZLacpmT4nKo1ZkBdINYAg5Tx8lUqyCOKj95wWwjmGv/2BS9TORfm7QoCjyDm
-	 FFVuWJg6LvhcTp+pdHoLJ2K5+qJgvKkb0jZfaEjSEdQKfAmFhceJ0LYHfGSjrRMOZSWTy
-	 bOzMSfdEEA4J1iA+3bIADSEXrp3KEpS7i5FVF0p7zefv9G6CsMfLHxb+GrKiCflu0IK8r
-	 QY/BCWR9/bTpPc+/lSNxKis6iTU7fVhHQfic1jQ9sjg4+NVdbEXKWlbYZIGS+g1DBgQ==
+	t=1796255224;
+	b=GlE0eJekyujcwSJ0MkoXz4hDTERP0suOsdMeI03NBmlHF5/yyRSr+Ns1LjiTff0IzA7w
+	 1N8tU9kSQqsJn7KE7Mz3H2a1gH1NKNJGvPVX8ws8kzHTGp9F4t1RCyZSAod3BrojjnOp7
+	 Uj6Nvp9bHQ2z4Z3JJKO6E4x3uggSu+0SxytQBwJL9VA6Om44fdIDHEzkwlUaEQ6R+pn1t
+	 iyWvamqIWo/JCgCue3Zq0vpoOGaLmW1GPhA2vB2SVCnYsyY0KNGvyEcW35JXyyg1atSIK
+	 s5SV/qFDtsn/et/ikSc+krD5a3MsxNS5dPbRbo1mHSIup4b2i21Iti4eDnqheajU+vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796255219;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796255224;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VSg9Kn74OkCQcB6KhoXv2JtR+YhRGwhYz7MXIFUrtLE=;
-	b=WS1h07vT+ThKD1J10m+dM/80KqoLpxzEDARQoRzl3Q1RH3xtTTlm7XJVlzbDSTnklwAX
-	 qSedH3/TdaxwrfrYs3csTXP/ykHxhp0eyUwPG+ymYrCI3OJYebBS4hgrsSM+vXPYZVL71
-	 0NlWLsC0Z7+aS3WKidcSzDOeLJfO5Uz2uJ4fPX49oEzFnUitvRvXjvtNjRfWcXvHgIBFu
-	 ScI7R8ZfPEkGCWkAO/1MMXqW2TWeV4/ylMakr99EDu1FWkkf1pZtVsLj0ioAMT1U45MRt
-	 qLxayN03zqmRepH9zAlssoUHQltmn5abA7eNma1l1G79wewqyneg7bhgqWDoIqLcMVw==
+	bh=ORVH2upX9YrM+jpV/a/pBOfYH5Y/2vihG1GlJdzc73Q=;
+	b=4xza5MCt/TyHMID6qASN+4k3O16vwnJziT9Sx2i4VU/K84/7qe0GoZIwynvGy+7p3eb6
+	 bhUQg3Pa5cFzCFfvbu1Dv5zh5/1negDnFkJdbYkecm/CCZ3zQCqt4c/tK++hiWqwFbLNM
+	 4V/X83eMVj4H83eLBNumRvspqET6rN2UC9t3smqGRXZesOqXa/8VQas8NJuKl/QwOcB3+
+	 sZ3Sab3XU4XWEmUa2S39CpsQ5Ub3mo3xBZvQq34oytSBYxYsiGenhii17mWbUnYNgjc1+
+	 RD0K59SQozpTIjM2lezHYvkF/d20SJ6RIDOeJbZybJaZRAbFyWGGoc6wMEzlbb49jRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OdsjgIpt;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="PskaV/wi";
 	arc=none smtp.remote-ip=209.85.221.41
 Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16C97606A332
-	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 23:46:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16C97606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD6D3606A33B
+	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 23:47:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD6D3606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OdsjgIpt
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a358881793so7320601f8f.0
-        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 15:46:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PskaV/wi
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso11993138f8f.0
+        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 15:47:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796255217; x=1796860017; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796255222; x=1796860022; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VSg9Kn74OkCQcB6KhoXv2JtR+YhRGwhYz7MXIFUrtLE=;
-        b=OdsjgIpt+dF9dnSkcmfcUIf+WIlogZ0URGf7zh/mWuISiHRCnrGdEzCb/u1xfu/BOs
-         Wf3dgrY1rMTM0BUsA95uofnYyi+AmM45sVPpmIyRVdkKWzOyo2kIU0C8sivoB/kcXxvf
-         YHTlJJ0oh57xZf/JJFFe9k60s/pyGSuPPYWofndVZNSF0JWdjtabCZN9csokQBDlLM6A
-         Enw2aultFInAlzorn+n/EpEsaSc/R43UyM6rSu1QBdV1n6fJfFsCklFgbz5MLXvs0SK0
-         RAyiJE0Dw9GR+zU2X+2/sODHW9uBpB303ZgBa536WWKO1AJrsIiHHUJWPzDMx/EyCA5D
-         VFfw==
+        bh=ORVH2upX9YrM+jpV/a/pBOfYH5Y/2vihG1GlJdzc73Q=;
+        b=PskaV/wiRohWj5VAO4h33GDfv80KFw0IS4w6NzkDp9RWIRvQVyyR3QKxpU4/ANhTj9
+         n17iEBogs89Otd9sCsqEp4sipcdB+imyyQV+TYC5gehGp8YCG5fNgd9PeICTyDQK7lnQ
+         RjtaZ26GztW52oJ4k8cX+XStl04f5HUh5mgZ1fwCgCyVuSDRz23IlncfrwwxXOF/SZHF
+         gxIp1YM0ShyYH28NfOkoP4mk+8ECSVFpA8diLzp8xE7m4PBJon+saRgyjvMVMElN8y8J
+         9ST1pR79smcbKh/qkjnDX7+tjdoDZTc5M1duLGiyOzRZKQEvSUBx/MKMOBLVOnaE0PeW
+         XNWw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796255217; x=1796860017;
+        d=1e100.net; s=20260707; t=1796255222; x=1796860022;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VSg9Kn74OkCQcB6KhoXv2JtR+YhRGwhYz7MXIFUrtLE=;
-        b=mFk6IDA3zFOB7Qi5xEQG+oG7TQfE6W+qr+ZOQe7Jh5AJGtK3U0qQHqZNes0ig04Zgi
-         SSF2oC2MI+31gEnIIBYYtHXVe/xU2YLdRwU6itnu7bQ7PE5gyYSW3ttUrbh4YWwQ7oQZ
-         EG4BtjgWFBxbHM4i4kFPW8LaC+NibzK/2NJeXVPJpf4BIAjnV4Mh53kqnDIowsJid/nD
-         LS9zhZx9EAuKlE0QrewdnJAjMVwxbvdcs0+Spvqyk5Hf2C5QakhF2nid+QVVbVIayQ1p
-         F+2cCemSPiKcFNjYdf5kW9fgvdKrxKCtTrzSoaKnXryApXFwZbHMehVWQ7aZzmemzQnk
-         Wawg==
-X-Forwarded-Encrypted: i=1; AL+hErGSc/rhYuv5tl0vYJqhXGupCfnRvQfVzIrmkqTEM5Zn/aNt9epHBxEu6bHi+7uLcfVGCpuNOlZgOZqIngvN@vger.kernel.org
-X-Gm-Message-State: APuU4Z+bT7/CC41mqUPkwNCfN4Z9Ve0DhLny3wFKW16L7xcMDwzknwGD
-	ZF6MELzUZ4m1Xa4+xbKw7QHE9FFk+o4n1b3uzDjb6FVt/6G9njSe5xg=
-X-Gm-Gg: AZFdTZf6M6LC3Nv02PAR1auP2mNlt05sN66lJiqePFr+jnJbXirsJVT69n7UN6Eryy1
-	sDc1Ek6vZAJxiVF8jaEWjWgKd9HgB9i+MB40erzz9HIGOyRgLrrC1zwlm7nAywTNwiLGLXJ2bio
-	vg/PlTxotf20z+h4diFocoaJm2N27zFT/di5uzekDKjz4ChDTK08SU4928hwUAFsswH8TYzML+v
-	wSGeZy4OlPhO76VRlaJbD0h6cw7Q0P+hPICzsAsW/4S6l84xU3jQ1jTWq92wesOBsDA57GwIgmH
-	jVwh1AEUskz9VuYXIgMsQI1ZNKWpyXpuyqWt1u8asv5KeSSpkiRO95WuIEtxay+Vuz5/fEXyMIU
-	5MALEGaIF694JnvodWy9fUgXzxiJzdypkdy1d+xBImXK+S4d4nuXpuKmUw/vQDSiaOKRi3ttJrl
-	VQGJkti0iu+hUB/o2+iKslBNybapJ9r3z5M6LfdsUWriseAOXGoAAt7tWGQ1Hw4r4vy25W7qcdK
-	UP13POjm9tTdtflEOSsrGhA4j6/hVePTR3CJfsGA7wE8xCK5vp7v7IllCom6YdHUDdkPGAySXAE
-	BWgnp2yr5GSo9PHyBAY2igtX3AbKXNhcm2GCHhVGiQs+op3vuq3fSmWc2PDZ4yXYwtDyPm7DQoW
-	I3rC9Qb1Di1iWGpw=
-X-Received: by 2002:a05:6000:184f:b0:4bf:4439:a67c with SMTP id ffacd0b85a97d-4bf4439a6b1mr36222900f8f.15.1796255217309;
-        Wed, 02 Dec 2026 15:46:57 -0800 (PST)
+        bh=ORVH2upX9YrM+jpV/a/pBOfYH5Y/2vihG1GlJdzc73Q=;
+        b=0inF0LKXE5lSPBu/1kvM+PbXnBEMr+3T497Pgv6TcJetK6dDZAEdjj21sLZiFYxyb4
+         dod1Q2E0rBNr4Ksi4YoKcWrmXcLJGz5cRIIYIBNZACvdxoLFyKe7kYAVJduIiDBtF5Iy
+         OOOkBHa5kjBQ/qe3QI+d9SNF2UQL07F2vnQq9FZ2koKKPH9a5wI/dLMeISlag5uvyEkO
+         aGbUBBYhufFaqUmaQHtiT4Tl/irO0s0TFpoP613NU+ZwdbotKdrAsuakam1W5rqTXprV
+         uerPKOk/IGnreRxLDQ7bufIRwXilCUsSzg3/K+tmH1xUTZOvI06L09d3S80O/jAU1xrp
+         BHWA==
+X-Forwarded-Encrypted: i=1; AL+hErFpQ7YsgXTfNGzJNzVjtSYwW+a7I9SrfR/SlIXrocdQ44wEyb3ETPR3MsvLkBEjo/K+wc5tIFthDkThdmYX@vger.kernel.org
+X-Gm-Message-State: APuU4Z+hiQQKTIGBAKOfnp15HkHbvdoaqdtJPy8budzK0Otwi7hbEe8J
+	+3g4N3wb4VOTQopWpwXsaGN37WnPtCHedCxUZDS5vRf+tgUuHa+bI2Q=
+X-Gm-Gg: AZFdTZcbR6UafZIMmmDLoH/EdqTECEsiRtcvigAvdz+BYUMEnRfbmmOkJ4V1ZZaVqYO
+	LIp+5tcZ4HC+sj04P0yc3UCE+PLLj3428Eh0X+HbQVTm1q6RsOhn+DEK4Ju8kNvNKcaMOMtGzEq
+	mKFC8Whx2rpD18HcIYkmvyiL5OT3KBxUOUVhpvHdEcFiD8Xp0au3LGVta5JKkuHP3+0SnTkydHQ
+	BVJerfjAUdvNTCR4u7/RhQaGCbzKQXbg9PNXGtZrKWx6Bd/9KjfNgE08j6aZoDyUoL8LwIXZiEs
+	qWbBT+kcXXaCBh8k4XEjKG/G//nzMvBYFnb091JD8TSWnAFNnqosQ0BiHoAa0LM0RF9a05dQiov
+	r/AR5xLrkaq3bYdcCrCYEVw5sbJctVGEySUrPoOEYi8xxwszyBOoo6nn1iW2THc6MQebC5XNxrP
+	pf2MCE3AafJoPOCJXWuan6I0+wt4JU3sJw1vx6uM7pTPsvuo9XYY2Gv44IFPNJvS6BBBpsxjLtt
+	tiBwb3HzsCquHQlEjH73BpUxMgUGMIcJUyb5w8m0ZTmXkt13cc08f9tR3lqqnr2jf79PJIMLVsI
+	dpRcHY/kEyUk7F62p3bM5YYqzSp6yqgQ/HFzDhsF+arnve00e4PwL1huxToKQTVEQTea3j6PJPw
+	olzha1uw1+dHJB5U=
+X-Received: by 2002:a05:600c:4f10:b0:4bb:60bd:5398 with SMTP id 5b1f17b1804b1-4bb88804d35mr937368995e9.10.1796255222318;
+        Wed, 02 Dec 2026 15:47:02 -0800 (PST)
 Received: from localhost.localdomain ([193.207.72.118])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4cedd6e042asm1627649f8f.41.2026.12.02.15.46.54
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4cedd6e042asm1627649f8f.41.2026.12.02.15.47.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 15:46:56 -0800 (PST)
+        Wed, 02 Dec 2026 15:47:02 -0800 (PST)
 From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>,
 	Dmitry Baryshkov <lumag@kernel.org>,
@@ -99,9 +99,9 @@ Cc: Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
 	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Subject: [PATCH v3 04/11] drm/msm/dp: reinit video_comp and guard stream state on link maintenance
-Date: Thu,  3 Dec 2026 00:46:33 +0100
-Message-Id: <20261202234640.9379-5-gianfranco.mariotti94@gmail.com>
+Subject: [PATCH v3 06/11] drm/msm/dp: track DP_SINK_COUNT capability and sync prev_sink_count
+Date: Thu,  3 Dec 2026 00:46:35 +0100
+Message-Id: <20261202234640.9379-7-gianfranco.mariotti94@gmail.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261202234640.9379-1-gianfranco.mariotti94@gmail.com>
 References: <20261202234640.9379-1-gianfranco.mariotti94@gmail.com>
@@ -116,105 +116,170 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-msm_dp_ctrl_link_maintenance() waits on ctrl->video_comp without
-reinitializing it first, causing msm_dp_ctrl_wait4video_ready() to
-consume a stale completion left over from initial stream bring-up.
+msm_dp_panel_read_link_caps() only checked DP_SINK_COUNT on branch
+devices (without checking count < 0 for AUX errors or updating
+panel->link->sink_count when non-zero), while
+msm_dp_link_parse_sink_status_field() unconditionally read DP_SINK_COUNT
+on every sink.
 
-In addition, if link maintenance runs while no video stream pixel clock
-is active (for example in the window between msm_dp_display_prepare_link()
-and msm_dp_ctrl_on_stream()):
-- Driving DP_STATE_CTRL_PUSH_IDLE via msm_dp_ctrl_push_idle() without an
-  active stream times out waiting for idle_comp.
-- Clearing DP_TRAINING_PATTERN_SET while REG_DP_STATE_CTRL has not yet
-  transitioned to DP_STATE_CTRL_SEND_VIDEO re-enables the sink
-  descrambler against unscrambled TPS symbols, and waiting for video
-  ready cannot succeed.
+On non-branch SST sinks that do not implement DP_SINK_COUNT and return 0
+at DPCD 0x200, sink_count stayed 0 or flipped between 1 and 0 on
+subsequent IRQ_HPD requests, causing msm_dp_display_prepare_link() to
+bail out with -ENOTCONN or msm_dp_link_process_ds_port_status_change()
+to misclassify link maintenance pulses as DS_PORT_STATUS_CHANGED.
 
-Guard msm_dp_ctrl_push_idle() on ctrl->stream_clks_on, reinitialize
-ctrl->video_comp before retraining, and return early after
-msm_dp_ctrl_setup_main_link() when the stream pixel clock is off so the
-training pattern stays active until msm_dp_ctrl_on_stream() enables
-video. Also disable the stream pixel clock in msm_dp_ctrl_on_stream()
-if msm_dp_ctrl_wait4video_ready() fails so ctrl->stream_clks_on is not
-left enabled while power_on remains false, and serialize
-msm_dp_display_enable(), msm_dp_display_disable(), and
-msm_dp_display_atomic_disable() under dp->plugged_lock so stream
-bring-up and teardown cannot race concurrently with
-msm_dp_ctrl_link_maintenance().
+Query drm_dp_read_sink_count_cap() in msm_dp_panel_read_link_caps() and
+record it in link->has_sink_count, default sinks without DP_SINK_COUNT
+support to sink_count = 1, keep sink_count and prev_sink_count
+synchronized via msm_dp_link_set_sink_count(), and clear both on unplug.
 
 Fixes: 8ede2ecc3e5e ("drm/msm/dp: Add DP compliance tests on Snapdragon Chipsets")
+Fixes: b7ba5db9c863 ("drm/msm/dp: Use drm_dp_read_sink_count() helper")
 Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 ---
- drivers/gpu/drm/msm/dp/dp_ctrl.c    | 11 ++++++++---
- drivers/gpu/drm/msm/dp/dp_display.c |  6 ++++++
- 2 files changed, 14 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/msm/dp/dp_display.c | 11 +++++++++--
+ drivers/gpu/drm/msm/dp/dp_link.c    | 26 +++++++++++++++++++++-----
+ drivers/gpu/drm/msm/dp/dp_link.h    |  2 ++
+ drivers/gpu/drm/msm/dp/dp_panel.c   | 19 +++++++++++++++----
+ 4 files changed, 47 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/dp/dp_ctrl.c b/drivers/gpu/drm/msm/dp/dp_ctrl.c
-index 779f743f9418..12a889a563d7 100644
---- a/drivers/gpu/drm/msm/dp/dp_ctrl.c
-+++ b/drivers/gpu/drm/msm/dp/dp_ctrl.c
-@@ -2089,13 +2089,16 @@ static int msm_dp_ctrl_link_maintenance(struct msm_dp_ctrl_private *ctrl,
- 	int ret = 0;
- 	int training_step = DP_TRAINING_NONE;
- 
--	msm_dp_ctrl_push_idle(&ctrl->msm_dp_ctrl);
-+	if (ctrl->stream_clks_on[panel->stream_id])
-+		msm_dp_ctrl_push_idle(&ctrl->msm_dp_ctrl);
- 
- 	ctrl->link->phy_params.p_level = 0;
- 	ctrl->link->phy_params.v_level = 0;
- 
-+	reinit_completion(&ctrl->video_comp);
-+
- 	ret = msm_dp_ctrl_setup_main_link(ctrl, panel, &training_step);
--	if (ret)
-+	if (ret || !ctrl->stream_clks_on[panel->stream_id])
- 		goto end;
- 
- 	msm_dp_ctrl_clear_training_pattern(ctrl, panel, DP_PHY_DPRX);
-@@ -2666,8 +2669,10 @@ int msm_dp_ctrl_on_stream(struct msm_dp_ctrl *msm_dp_ctrl, struct msm_dp_panel *
- 	msm_dp_write_link(ctrl, REG_DP_STATE_CTRL, DP_STATE_CTRL_SEND_VIDEO);
- 
- 	ret = msm_dp_ctrl_wait4video_ready(ctrl);
--	if (ret)
-+	if (ret) {
-+		msm_dp_ctrl_off_pixel_clk(msm_dp_ctrl, panel->stream_id);
- 		return ret;
-+	}
- 
- 	mainlink_ready = msm_dp_ctrl_mainlink_ready(ctrl);
- 	drm_dbg_dp(ctrl->drm_dev,
 diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
-index b8373740275b..d522b7d254b4 100644
+index 1b179596d796..dfa643380a8e 100644
 --- a/drivers/gpu/drm/msm/dp/dp_display.c
 +++ b/drivers/gpu/drm/msm/dp/dp_display.c
-@@ -667,6 +667,8 @@ static int msm_dp_display_enable(struct msm_dp_display_private *dp,
- 	int rc = 0;
- 	struct msm_dp *msm_dp_display = &dp->msm_dp_display;
+@@ -292,8 +292,10 @@ static int msm_dp_display_process_hpd_high(struct msm_dp_display_private *dp)
+ 	if (!drm_edid) {
+ 		DRM_ERROR("panel edid read failed\n");
+ 		/* check edid read fail is due to unplug */
+-		if (!msm_dp_aux_is_link_connected(dp->aux))
+-			return -ETIMEDOUT;
++		if (!msm_dp_aux_is_link_connected(dp->aux)) {
++			rc = -ETIMEDOUT;
++			goto end;
++		}
+ 	}
  
-+	guard(mutex)(&dp->plugged_lock);
-+
- 	drm_dbg_dp(dp->drm_dev, "sink_count=%d\n", dp->link->sink_count);
- 	if (msm_dp_display->power_on) {
- 		drm_dbg_dp(dp->drm_dev, "Link already setup, return\n");
-@@ -724,6 +726,8 @@ static int msm_dp_display_disable(struct msm_dp_display_private *dp,
- {
- 	struct msm_dp *msm_dp_display = &dp->msm_dp_display;
+ 	msm_dp_link_process_request(dp->link);
+@@ -318,6 +320,8 @@ static int msm_dp_display_process_hpd_high(struct msm_dp_display_private *dp)
+ 	msm_dp_link_reset_phy_params_vx_px(dp->link);
  
-+	guard(mutex)(&dp->plugged_lock);
-+
- 	if (!msm_dp_display->power_on)
- 		return 0;
+ end:
++	if (rc)
++		msm_dp_link_set_sink_count(dp->link, 0);
+ 	drm_edid_free(drm_edid);
+ 	return rc;
+ }
+@@ -477,6 +481,9 @@ static int msm_dp_hpd_unplug_handle(struct msm_dp_display_private *dp)
+ 	if (dp->link->sink_count == 0)
+ 		msm_dp_display_host_phy_exit(dp);
  
-@@ -1504,6 +1508,8 @@ void msm_dp_display_atomic_disable(struct msm_dp *dp)
- 
- 	msm_dp_display = container_of(dp, struct msm_dp_display_private, msm_dp_display);
- 
-+	guard(mutex)(&msm_dp_display->plugged_lock);
++	dp->link->has_sink_count = false;
++	msm_dp_link_set_sink_count(dp->link, 0);
 +
  	/*
- 	 * If .atomic_enable() bailed out - link training failure is the common
- 	 * case - the mainlink was never brought up and ->power_on stayed false.
+ 	 * We don't need separate work for disconnect as
+ 	 * connect/attention interrupts are disabled
+diff --git a/drivers/gpu/drm/msm/dp/dp_link.c b/drivers/gpu/drm/msm/dp/dp_link.c
+index 34a91e194a12..b619707b8e3b 100644
+--- a/drivers/gpu/drm/msm/dp/dp_link.c
++++ b/drivers/gpu/drm/msm/dp/dp_link.c
+@@ -720,12 +720,16 @@ static int msm_dp_link_parse_sink_status_field(struct msm_dp_link_private *link)
+ 	int ret;
+ 
+ 	link->prev_sink_count = link->msm_dp_link.sink_count;
+-	ret = drm_dp_read_sink_count(link->aux);
+-	if (ret < 0) {
+-		DRM_ERROR("DP parse sink count failed\n");
+-		return ret;
++	if (link->msm_dp_link.has_sink_count) {
++		ret = drm_dp_read_sink_count(link->aux);
++		if (ret < 0) {
++			DRM_ERROR("DP parse sink count failed\n");
++			return ret;
++		}
++		link->msm_dp_link.sink_count = ret;
++	} else {
++		link->msm_dp_link.sink_count = 1;
+ 	}
+-	link->msm_dp_link.sink_count = ret;
+ 
+ 	ret = drm_dp_dpcd_read_link_status(link->aux,
+ 					   link->link_status);
+@@ -1348,3 +1352,15 @@ struct msm_dp_link *msm_dp_link_get(struct device *dev, struct drm_dp_aux *aux)
+ 
+ 	return msm_dp_link;
+ }
++
++void msm_dp_link_set_sink_count(struct msm_dp_link *msm_dp_link, u8 sink_count)
++{
++	struct msm_dp_link_private *link;
++
++	if (!msm_dp_link)
++		return;
++
++	link = container_of(msm_dp_link, struct msm_dp_link_private, msm_dp_link);
++	msm_dp_link->sink_count = sink_count;
++	link->prev_sink_count = sink_count;
++}
+diff --git a/drivers/gpu/drm/msm/dp/dp_link.h b/drivers/gpu/drm/msm/dp/dp_link.h
+index 76125e9c07e9..11be55ade0a8 100644
+--- a/drivers/gpu/drm/msm/dp/dp_link.h
++++ b/drivers/gpu/drm/msm/dp/dp_link.h
+@@ -72,6 +72,7 @@ struct msm_dp_link {
+ 	u32 test_response;
+ 
+ 	u8 sink_count;
++	bool has_sink_count;
+ 	struct msm_dp_link_test_video test_video;
+ 	struct msm_dp_link_test_audio test_audio;
+ 	struct msm_dp_link_phy_params phy_params;
+@@ -112,6 +113,7 @@ static inline u32 msm_dp_link_bit_depth_to_bpp(u32 tbd)
+ }
+ 
+ void msm_dp_link_reset_phy_params_vx_px(struct msm_dp_link *msm_dp_link);
++void msm_dp_link_set_sink_count(struct msm_dp_link *msm_dp_link, u8 sink_count);
+ u32 msm_dp_link_get_test_bits_depth(struct msm_dp_link *msm_dp_link, u32 bpp);
+ int msm_dp_link_process_request(struct msm_dp_link *msm_dp_link);
+ int msm_dp_link_get_colorimetry_config(struct msm_dp_link *msm_dp_link);
+diff --git a/drivers/gpu/drm/msm/dp/dp_panel.c b/drivers/gpu/drm/msm/dp/dp_panel.c
+index e633afdf2b47..0f81aaa7e6db 100644
+--- a/drivers/gpu/drm/msm/dp/dp_panel.c
++++ b/drivers/gpu/drm/msm/dp/dp_panel.c
+@@ -332,6 +332,7 @@ int msm_dp_panel_read_link_caps(struct msm_dp_panel *msm_dp_panel,
+ {
+ 	int rc, bw_code;
+ 	int count;
++	struct drm_dp_desc desc;
+ 	struct msm_dp_panel_private *panel;
+ 
+ 	if (!msm_dp_panel || !connector) {
+@@ -356,12 +357,22 @@ int msm_dp_panel_read_link_caps(struct msm_dp_panel *msm_dp_panel,
+ 		return -EINVAL;
+ 	}
+ 
+-	if (drm_dp_is_branch(msm_dp_panel->dpcd)) {
++	rc = drm_dp_read_desc(panel->aux, &desc, drm_dp_is_branch(msm_dp_panel->dpcd));
++	if (rc)
++		return rc;
++
++	panel->link->has_sink_count =
++		drm_dp_read_sink_count_cap(connector, msm_dp_panel->dpcd, &desc);
++
++	if (panel->link->has_sink_count) {
+ 		count = drm_dp_read_sink_count(panel->aux);
+-		if (!count) {
+-			panel->link->sink_count = 0;
+-			return -ENOTCONN;
++		if (count <= 0) {
++			msm_dp_link_set_sink_count(panel->link, 0);
++			return count < 0 ? count : -ENOTCONN;
+ 		}
++		msm_dp_link_set_sink_count(panel->link, count);
++	} else {
++		msm_dp_link_set_sink_count(panel->link, 1);
+ 	}
+ 
+ 	rc = drm_dp_read_downstream_info(panel->aux, msm_dp_panel->dpcd,
 -- 
 2.25.1
 
