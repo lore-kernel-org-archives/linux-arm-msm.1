@@ -1,62 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796251657;
-	b=R4qAeSXe6IusnhJxMIloxvcL/jwa3WMWLigTqE7EEVqgfqT58MHRQK+O76QV/PPaAXAb
-	 Ce+w3mrIAjHJMv7TQPdWBUN5C/j/BDDtpcfL0a8z/ZpICKYd902R0tMB2YgaZsly2RGXD
-	 Y9j78R5P65u5DmpnBQVPTUc9XtdT6/bjhwEL/8JtnGcwgZx5BQmS45QxHrNK7A8JmGrrN
-	 YatowsTdKkUuD4p9BK0y8W2l2FMUbMaICZIIXBlaHfQNpxMIi3JPWCLzXklgrAegQHIpI
-	 vLadNrQCjtTHbQ1qMY9xPr4NcpLMaDrHhOJOoSeZQmuXJFKyTnNEzFM2Pkt1qQbMfmQ==
+	t=1796251654;
+	b=xU1UP2Yi78YFvuxYXp7HDQLOxMRoUoRRW10gw1Qd9Xyv3XBt4ezI7asfzaJZJHT17NX9
+	 rlMes9P+6v5DnsMK7cTvBU56b3N8Yf/++NmzHPv+OdtRNRTZdw2tu7WrhcSiCw6Aqex/K
+	 cEGVZA30QFLp/M/w5Pqdut+D9anGyTUFgmD6NvjJ8yCebCwYao6AzhLeQP9gQkTcvE9IN
+	 TwsUEgpELInfBy+eCyHNSxfKWoabWQ5/wUtTO3XuGnzSk6BLR+redvN7IwAAkrZHGDZnW
+	 pe0D2itNTtphieF6U7BUgPCP8NG/vD6kwXwZE7cYgiJPE9NwTianYybv3smywxVUV7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796251657;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796251654;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=AwOPpWzrCP4N0PowQLZ3t/zbFC2VghYKPLeOAyYiTNs=;
-	b=YR+50cO9Tq0NUYNa/kUPyaNS48liwUFft9uRcFWP/LxCxkbCbqq4CvRgJ1FNYHsYbcsG
-	 YZ9iDGQy253fLAhUElNmPlawnZok3PAPqIw3lVrGW1jf7f6i3B5uNsMrNHWVfvuq0LHoa
-	 U6UpH9hOfLY0oT8lsZ7oI6qARMQfOFedjh49y9JIZREzutE2k5MpaC7ML86x/N6cPgLZr
-	 mxD742t1Y8O59gRm64cSbHPa/B/d8Xi3r4BoItU6gVNwqXsvJF0GQpXNbkBDrGsq1v2gH
-	 V9QqQMlt9PQtb8hMd8mNXm93TdtwQcLoe1sqQp2AukJPORNVOM7ewheuWuQyR+JSIcg==
+	bh=3Yfu3KOKOwtVubtnsUcuKE/hkfsk5GAFFso7txY2LUw=;
+	b=3fdrcnTvSqFzRu9FVWxsZN+iI5qIBLp4PUOOSx1QqKO8aLz8N1Z6JR/2wFdDMpBYXc2G
+	 OlNot2EHfE/XBLE6nkQf8+NYAS9ueRvU1UQ0I0FH0L6WKKRvq42p4Gq2yE+DAoMumWuM1
+	 SFVUVlYen6KwXiaL0EQVlJfrdIB3+uneIH5cJk9Gn41r9pUE+ho3DjYCajUBtM/zqy8OG
+	 vSFRJZ/TUpqyFieCcMMxikMRjDILzTQBX/yKGEjWRPxxq3nAqtM/ntOWxkWH9w1F+Z97H
+	 0YIFE39I8er5ia8nJBs+NiPL0oKRwKYySg5/N/H0ynLht++5S65Izx55n6AeUpbcrWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D8xhwwDE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fHNopA/k";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 777E160A2609;
-	Wed,  2 Dec 2026 22:47:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5961E606A33A;
+	Wed,  2 Dec 2026 22:47:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D8xhwwDE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 242651F0089C;
-	Wed,  2 Dec 2026 22:47:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fHNopA/k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D0D61F00939;
+	Wed,  2 Dec 2026 22:47:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796251656;
-	bh=AwOPpWzrCP4N0PowQLZ3t/zbFC2VghYKPLeOAyYiTNs=;
+	s=k20260515; t=1796251653;
+	bh=3Yfu3KOKOwtVubtnsUcuKE/hkfsk5GAFFso7txY2LUw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=D8xhwwDEd1KqhCE90YpRH7vEjlcsoQ563UGpZqmmUZG3lY+mHL6p34vvfTCn/S4IM
-	 nHh0/c1XtCQrFCjuzNd7kSelKXmXRzaeBZ3WXe5wUam0b6K9c9NoeqAl3NXQemclrV
-	 +4fr7O5yq281n4NiQHn5QYaE6pTZbcfzmB/dssNDVmv5Cq2phjiJVPoozxv1s2UJyI
-	 wzSlcACcX8Zh/pNZSiiyc7zu3uzXS649g8hYcsjuoIRHOEiDkEruBzlajS9yhD9mqq
-	 7v85+ESf9+cMFCzt/X6N4G+JbKtLOlmlEWveDZJ4IYnpiUTN2rZTCnA9ALip6aQYSX
-	 H/g8Stm5Jq2VA==
+	b=fHNopA/k1A7n+U+CBhwpDiCi56i+63ROJJNWAARHxihiCAqBTljNJfe/UQwlFyxmh
+	 DChOmxjFsUV+qsfmrbO2fZQ6zqo2A3CHA1szzemJp9D0sP8g48BW2m/ALpfrgCMo3Q
+	 yu1VdyEcTNXLrfCu3/ADTVKgO1x5iErm0Bj9w5dtMFkrCRGux+OZ2Jbz4hpjJSG0JY
+	 WQZfZ0+0obn9GHG+sWFRRiuwS5WSJBqO4/aPHSPa5uXykdAYMWWPyPMTRHE+jYF2Px
+	 7XBr1MZK5U9sraLlPUPO4RBZnIpwWqLgcFfjg4ZhDZT7pxRalNe8vkIBq8Z5skYZtg
+	 Ceu3yhkMVStUQ==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org,
+To: Ajit Singh <blfizzyy@gmail.com>
+Cc: konradybcio@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: [PATCH v2 0/2] arm64: dts: qcom: agatti: EL2 overlay and QUP firmware for the Arduino UNO Q
-Date: Wed,  2 Dec 2026 16:47:16 -0600
-Message-ID: <179625164026.296460.11874656919936324316.b4-ty@b4>
+	linux-kernel@vger.kernel.org
+Subject: Re: (subset) [PATCH v2 0/2] arm64: dts: qcom: Add Vicharak Axon Pro
+Date: Wed,  2 Dec 2026 16:47:14 -0600
+Message-ID: <179625164001.296460.1518685298580802957.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261126-agatti-el2-v2-0-1ed468b4c52b@oss.qualcomm.com>
-References: <20261126-agatti-el2-v2-0-1ed468b4c52b@oss.qualcomm.com>
+In-Reply-To: <20261030074404.33517-1-blfizzyy@gmail.com>
+References: <20261030074404.33517-1-blfizzyy@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -70,27 +68,26 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Thu, 26 Nov 2026 13:11:38 +0100, Igor Opaniuk wrote:
-> The Arduino UNO Q (QRB2210) can boot an open firmware chain: TF-A and
-> OP-TEE in place of QTEE, no hypervisor, so Linux runs at EL2. These
-> two patches are the DT side that this chain needs and that does not
-> belong in the base board file.
+On Fri, 30 Oct 2026 13:14:02 +0530, Ajit Singh wrote:
+> Add initial devicetree support for the Vicharak Axon Pro SBC, based on
+> the Qualcomm QCS9075 platform.
 > 
-> - Patch 1 names the GENI QUP firmware, so geni-se loads it when the
->   boot firmware has not. Where the engines are already programmed, as
->   with QTEE, the drivers do not read the property.
-> - Patch 2 adds agatti-el2.dtso, following the existing -el2 overlays:
->   zap shader off, SMMU streams for the ADSP remoteproc and for the
->   WLAN firmware (as kodiak-el2.dtso has it).
+> The board description includes the debug UART, UFS, USB 2.0 host with
+> an onboard hub, PCIe1 (NVMe), GPIO LEDs, GPU and DSPs.
+> 
+> Changes in v2:
+> - Use the "lemans" subject prefix and name the SoC as QCS9075.
+> - Drop the PMIC gpio-line-names, which did not match this board.
+> - Drop Ethernet and audio to keep this to initial support. They will be
+>   sent separately.
+> - Link to v1: https://lore.kernel.org/linux-arm-msm/20261029133654.6585-1-blfizzyy@gmail.com/
 > 
 > [...]
 
 Applied, thanks!
 
-[1/2] arm64: dts: qcom: qrb2210-arduino-imola: name the QUP firmware
-      commit: 24b61c1b77237eafa52b3a1b4e184d3103092f88
-[2/2] arm64: dts: qcom: agatti: add an EL2 overlay
-      commit: 646e4caca4432df3dc96fa71edb43b4ec1cf2f44
+[2/2] arm64: dts: qcom: lemans: Add Vicharak Axon Pro
+      commit: a975def376c2d53c4fe20354c4f4173f5f9752f9
 
 Best regards,
 -- 
