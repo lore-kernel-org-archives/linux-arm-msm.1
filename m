@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796209017;
-	b=iy0kY9oLwCcwIviMZfhL1PApFk1tlHMQ9lfFSzk7yA/dHv4Q/pnHAaKHux75UXTqlTuJ
-	 3+C4m+n8LM7u2GcI0FjVDJQCPNxLfZiiYzhu6CnkhxvqDdMe9tEVJ1SfI33SX7SkdNiju
-	 cnB0xM9r8EPaOBDluwxcMpsnyQJJZ/BiZEoFq15KeUbUdDsIBD8WelY0tcxEO6r04LZX2
-	 cqRsBsbdrFEiNnD/NFqRC6baH+AABN8t70JefdkcdWboqYfAAeCdyJunaTMrf7lKYycvq
-	 kQAiUx+bIg1No9BxOjPqdM0OxsEbZ2a/4TPv3ccoUaM9bwXyRzQKLQqxLVRghMtbqGA==
+	t=1796209277;
+	b=hGDzTA0O6F0OMZ6Hi3S+aLRTGpK0uZWGKQG01j+t7zBeG9aIxxeT6pr6yEWBaxZXlWgL
+	 v8xwd5NIaWvXE3vL18HfSqb2H7ze1mzsLsaAx9rgwGyYx1pvCwKNE/z/yayheRZ/I3V3+
+	 pWrYJoD/mKlbTC0HK1CvI9hI7IQbWJYuyms1Fk9+ktdZrD+R6BX31dRnEWNvo/9UyRGh1
+	 VhP6IXVtFO2lqA2nw/11ORqHD4Z/8kTmYVrCRlmYRA+P+6b9ry96ZS6pTs6D2OB/dtX1B
+	 boEcNuXbACbD/YeQCBd2vX7ysgAytSeS9U+MSf/Be4t1bQ5DsZ97/C4q7/H9P9yvMJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796209017;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209277;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=3/ONLzxLqOA+G8XRo0ttoTODXFsuOM6iAdK3TAV6+4c=;
-	b=bBuwbNq7Xh1gbEcJVYWSMKwyCnq2JyaQh1EtJA6kBM8qUK+1cW8i9AxUeppBs1w8mpc2
-	 8ugaa3cUwNE6EhC7i3cZGNkI9BiIv9sIKwzwe6woc+u3XhVFGFojYTGRJkqtS/UHXAA14
-	 cckbOBbmCaLfOx+B8aAiYjgdfN6vDcTtri6MJr4+IErE5I0MkUNSHLZdg6g40JHmcsioU
-	 HXn8ipGNAH9UGaD53OWFEc2kklTUfHBdd5vKq92A148LMyil/Nqv57R+rmlSypE3FBPsZ
-	 KUKMdrl3lLmAWCjm8tu1xo2fnXTofy4IE0lUHlRIYeyT5EGIJ/81DIlOLtwlFdOlObw==
+	bh=WHSa7+OEATiomfqjRjNtAhCKi9NkLoE0McgoXDXSaPk=;
+	b=jHmwazu/W7zJFVM989aEBoi9Xm5SctmBQsy3GN30WnZanl/4gvLTfFEVJJkHaXsaYiD3
+	 ya7cMBfSFNYPa8yl61fX2vTtZfuKhN4XXDLN0g3fx8Bl7410p+PAYWtqnqY9qxK9G8OYe
+	 muLg6datEDeox9IJNW7/v1m7wUPH952Att0u3qX19/wVP/N7gV8B+fvd2v1UpLM+rcmld
+	 aKQwH/9NXl/6yzsPdXVjiNztffJ/e8kmBZ09HDAzmZmHkVB/JAelukB+hKEBka8Pkdo/J
+	 E03qeT643dxO/ygfBGUdcLlCFshc1QiWhaU4FxSCKj9BHFk7EkHDkx0oL8iXL0uC/Iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qeNDdCX+;
-	arc=none smtp.remote-ip=209.85.208.169
-Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="s+1bgj/Y";
+	arc=none smtp.remote-ip=209.85.167.51
+Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com [209.85.167.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07613606A322
-	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 10:56:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07613606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E80A606A327
+	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 11:01:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E80A606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qeNDdCX+
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3ab1bb9666aso9591711fa.3
-        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 02:56:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=s+1bgj/Y
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c0f0e04628so1146594e87.1
+        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 03:01:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796209015; x=1796813815; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796209275; x=1796814075; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from:references
          :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=3/ONLzxLqOA+G8XRo0ttoTODXFsuOM6iAdK3TAV6+4c=;
-        b=qeNDdCX+4DSiQSbTtbOlFjMxS+QTNk5jFyvahqoUqjzKwmnBS7TCsvOdwmUwAhdhfn
-         H5DZvJOWWWWadfpf9D3cnwhjvZvz/hhQw9ql6lgY+jOz56BGIOnvqvc/vNoQykDtwwap
-         FLYK37eikr8dgG+K36gsnyZ5WSsHt+l/1rsrj7tLt5xyiIZeQcL03L49CCEuei5bJnOF
-         mkg4XneY4nk3mHWE2FOiSmoXcQrfP93hjRuleKFbIYOPQeFCnZt7LKXBfWY2Ez5kekwr
-         LID+5RnJNfCXCrwqqB5Zsrm5QQgBnW1c8Jz0jZE4FkIEl4wLyL1l3fbINf2jPOFuRNBs
-         rSdg==
+        bh=WHSa7+OEATiomfqjRjNtAhCKi9NkLoE0McgoXDXSaPk=;
+        b=s+1bgj/YuhUeU5UfKYAcsVv8hFOcEy0lPclcHqTJKJPo4BxYTqHz/op24/75XSSet5
+         wItOl68X2fGBt6biVEXxhDIZSwWSav4lCfX48Baw/m6HF+f8ePLFEETHbM3Gf+TtWOFj
+         JesgS7waLqVKy8FzhfrxD2M12oNlZquB0RudZbbW11kEpPBix8inAn/29H1qnvViRInZ
+         xcFaGLpRhBN9vwWrv69k9zQ03qOpAOkocM0U+9YhgGrxbuVHfv8S3dNRnOWKvUMtGy+F
+         GRiHm1rlXyYYTbuK55LQ+A+61Vfw+wP1g2/HKzlOkyfIT29faCuFzJbYyfz6Qwp7RymI
+         KYNg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796209015; x=1796813815;
+        d=1e100.net; s=20260707; t=1796209275; x=1796814075;
         h=content-transfer-encoding:content-type:in-reply-to:from:references
          :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3/ONLzxLqOA+G8XRo0ttoTODXFsuOM6iAdK3TAV6+4c=;
-        b=vLbmBhJtgeb0K5NWkln2ICiEOXkaLKZ7ZA4vlclAf030IjwQuyyp2gnQXrHNNQ7R8i
-         XPTsdUzaU7MjTERJ2h2pVoJhx5LxnyiqJRhaEPHydb+hIDtw937rEKINmaravbDohUE6
-         yc5eCIzpNRGs5aP66jGsDiiR9/LnIcL4zbvt8k363cFsnfvIURV9+kBrK7zel8lYoXeS
-         HBMcRbshowAI7nqGDdpoagwvIQjOerByoGLfOxhFK1z0IcX+Z61/TQ3veldPTuN+DxIO
-         twuqQTqDAL2cbveGyZZ+4MoC9HX8X1THYEtyLerjWUm5V3PJSvwd+j4ToLMJrJ1Q8HFI
-         UXCQ==
-X-Forwarded-Encrypted: i=1; AL+hErFd5iYJB37s/Qk4o9XRibZGMupe8ohVnxERawLYNmARRqkwyQKWUmSj88zYEzg9GE4zdnOanPeQ99bwk3hQ@vger.kernel.org
-X-Gm-Message-State: APuU4Z8YCA38kNXOlkp5UP4f8UDHjV/EpB70Cqd6o1Zl9fzQnEQH0aNX
-	NpwJ6ALatQECOPdBDpWtqwzLh4DG7Q+WLL5mpMpZ5I+hKOsRaqYCF/gBKI7Zhmsym5Q=
-X-Gm-Gg: AZFdTZcG2OrTRL2t/QcjvZ/BT5r4ANhgZGGMHFHQ3iuwNArO3D+I9kj+lozOIpHr0Bn
-	8tqMlAQt0xoGZASIRtc8UfDRzDhy+LW7sA21rYSR235xOr26QvmMbLghwD5OZ3J/GpvNxR0UV5U
-	FdIbnudLgbHoBJij/wizqs0olgvtwooJRW6sJjDfs9BxdWj0An/wvi2JXVzu7pseHAm0TyjtjXw
-	ggZknBABi5Wv/1NJ3JmtpxeaVX+s1Q3sLGOIUIUXgU0lll1iPxyAGrz8I5YvEWuoRj/LFcocefo
-	LA6lVLJSxF5SBaLGbqXdQKUrsYFDV9aJE+OBRT7vQBVzLL7PcXBAmGvGgUChuczIU/ibng9k77n
-	J9NFeqKEAwOHyMzfNQoH1f6GtYeB+Ve+Cc6Js0k+IbKNzsziBkZsyLjCJAFPfsafe6k4YGJgsAi
-	G8Jg7TriRsMYBFRk7Ijl9x9Z63ZB2n1FpajXXdUXbBZJTrrknb5RaU81AfcK8woNWTpSAv/JKYt
-	FyLAHF3eEL5yRZIJQZWtPsDhptsXOnAk4WZJbeClV8fHkhu4jtSHgDnIgMdrkIzQhiYuhrDliQa
-	dhNmM8sKSpQ5zDryy/rv+Ct/KQDOXXxjRfnZbeZncahnhLRzB3tHT47bLcavuVNaJgN2i++4Kd5
-	z4PAtbTzMsZiXrSlgbeUo1SVDYJ4=
-X-Received: by 2002:a05:6512:1318:b0:5c0:465:3fc6 with SMTP id 2adb3069b0e04-5c1bc8601a5mr14023727e87.4.1796209015137;
-        Wed, 02 Dec 2026 02:56:55 -0800 (PST)
+        bh=WHSa7+OEATiomfqjRjNtAhCKi9NkLoE0McgoXDXSaPk=;
+        b=CxkIQ39YrNuNT1aRPm6aL2B01beya8nwTPVriwMZyjsxnMWSX52iASWEcf7F22q+JO
+         hV2DuC/ED+XFs4X7YKCm23AHduj0jLAfgGK4vpYngdtZRu2onW6lbAEKOisl136p2kSe
+         yZuE8gd3iRODhVzfRob58vdSrvoTSPFAKR26w7aWlFXF6VgmXedwwSQbMzc7T7nQTzbK
+         +jy14TwjwDW2t+E0dhvknWN3a6c4TlAJZO2AJloaF/wKx7UeFr9sBppx6M5l76GS0v78
+         fzCpW2HdDg5mykTi5k2SGk/yTp4sMUs12xMqeRf8YWvee9eCi+V6an0k9A34V8/c8fnf
+         DQJQ==
+X-Forwarded-Encrypted: i=1; AL+hErH4o2002x0fcRYTmFqOikI/a8PWFYBQnMkDMnn8GnEgkLfDAJsulEe2MRfrFz+DZ6C48tQ0EQhxtwUElE2u@vger.kernel.org
+X-Gm-Message-State: APuU4Z+lh/gJC/0YDAhPydui+2PgIehg5S3rIPM+H7o85Dm65WlSpLnk
+	iumVpIjci6XRaNaT91o56/JzZuV1DEtP0JcEcmzrO9E13mELDbF3uB0DpxxYQ1JDlFU=
+X-Gm-Gg: AZFdTZfcV22/gSdEskZ0BD+++ShXQ1uF/HCNw8wotStZd8TTTppS57ubHL5acefo5m6
+	6t2yv2DdzMXW8BRNxPFpmSJlPlsNo0LUTrfO4Xm83Yh2zI7RMSX+up5cwdDny5PHyhkQ5Ah+tBN
+	jGDstLorYU57TSUoKhxOkXCAxfjqVUmyoCBs5zrZpd60yTdb+F7jKrST26mZbp8LPiemSQ1xq21
+	9r66kF/C5jg/NsKrFV7TyxiVHqHfgP0ZDStpnf6kr4oqCtCU/8l563hC2DiGvNvzlY5wCOUfSUG
+	M85pC9KjGbUbOR0YtpqcZfC3e86NF4z/4qRkrAvJZFdAZhmZyFx6FsHwfL+NPy+F20PbYa1gFiZ
+	ZnvUf4QmpnrcwyIeUYFw9/3OEG/NWIt0wwpJefthzHXKDmRCZqcL7cX1PgTC6cHeUeqNOEMK0zA
+	n53NMbq3qNeYcNbpXHex342bvcQTW5zMPhSqeGEcIGQI8/cmv8eplDy0qmyolnrvk0j2nfXsvGp
+	ITfyjo4ZmVCfTDi1Y7NIsHDqZ1cjjECpmfT49RRsNV98ddL3+jLJ2aXivo/s3WDXIadamA1Frjx
+	yo+SsfjwM/yAfC/7840CbVpc+hJJuUKQuaIRyo4hH/+n4YmczZoBY+l7GobYTiFVsc43DvtEmR7
+	KUM9pGO9yXP1pzi45fbZqXsXXtiVf
+X-Received: by 2002:a05:6512:2514:b0:5bf:a66f:e5e with SMTP id 2adb3069b0e04-5c1bc57989bmr14842979e87.0.1796209274517;
+        Wed, 02 Dec 2026 03:01:14 -0800 (PST)
 Received: from [192.168.1.100] (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3ae8056f133sm96221291fa.38.2026.12.02.02.56.54
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd06432asm10027783e87.69.2026.12.02.03.01.13
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 02:56:54 -0800 (PST)
-Message-ID: <bdcb6846-bda9-4993-ae2a-a70da669ffff@linaro.org>
-Date: Wed, 2 Dec 2026 12:56:53 +0200
+        Wed, 02 Dec 2026 03:01:14 -0800 (PST)
+Message-ID: <a623c7d1-cd5e-4eec-9bbb-9752cc896e06@linaro.org>
+Date: Wed, 2 Dec 2026 13:01:13 +0200
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -92,8 +92,8 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 16/23] arm64: dts: qcom: sm8750-qrd: Enable S5KJN1
- camera sensor
+Subject: Re: [PATCH v8 15/23] arm64: dts: qcom: sm8750: Add camera MCLK
+ pinctrl
 To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
  Bryan O'Donoghue <bod@kernel.org>, Vinod Koul <vkoul@kernel.org>,
  Neil Armstrong <neil.armstrong@linaro.org>,
@@ -110,126 +110,97 @@ To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
  Frank Li <Frank.Li@nxp.com>
 Cc: linux-phy@lists.infradead.org, linux-media@vger.kernel.org,
  linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org
+ linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 References: <20261202-add-support-for-camss-on-sm8750-v8-0-a07210023c55@oss.qualcomm.com>
- <20261202-add-support-for-camss-on-sm8750-v8-16-a07210023c55@oss.qualcomm.com>
+ <20261202-add-support-for-camss-on-sm8750-v8-15-a07210023c55@oss.qualcomm.com>
 From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-In-Reply-To: <20261202-add-support-for-camss-on-sm8750-v8-16-a07210023c55@oss.qualcomm.com>
+In-Reply-To: <20261202-add-support-for-camss-on-sm8750-v8-15-a07210023c55@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 On 12/2/26 11:59, Wenmeng Liu wrote:
-> Enable CAMSS, CCI1 and CSIPHY3 on the SM8750 QRD board. The S5KJN1
-> camera sensor is connected to CCI1 I2C bus 0, uses MCLK3 at 24 MHz and
-> connects to CSIPHY3 over a 4-lane D-PHY link.
+> From: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
 > 
-> Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-> Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+> Define pinctrl definitions to enable camera master clocks on SM8750.
+> 
+> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+> Signed-off-by: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
 > Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
 > ---
->   arch/arm64/boot/dts/qcom/sm8750-qrd.dts | 71 +++++++++++++++++++++++++++++++++
->   1 file changed, 71 insertions(+)
+>   arch/arm64/boot/dts/qcom/sm8750.dtsi | 56 ++++++++++++++++++++++++++++++++++++
+>   1 file changed, 56 insertions(+)
 > 
-> diff --git a/arch/arm64/boot/dts/qcom/sm8750-qrd.dts b/arch/arm64/boot/dts/qcom/sm8750-qrd.dts
-> index 75927e1f7b9ab0316781c64dbcc82d3394c414f6..020652e2b892e5dffaf79bffa139c1f997256f7d 100644
-> --- a/arch/arm64/boot/dts/qcom/sm8750-qrd.dts
-> +++ b/arch/arm64/boot/dts/qcom/sm8750-qrd.dts
-> @@ -7,6 +7,7 @@
+> diff --git a/arch/arm64/boot/dts/qcom/sm8750.dtsi b/arch/arm64/boot/dts/qcom/sm8750.dtsi
+> index 91358e5d1406144b762176e584d14ab56bddc8a4..46622f392c7f4cbb5d4b28f673167218c42e45ce 100644
+> --- a/arch/arm64/boot/dts/qcom/sm8750.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/sm8750.dtsi
+> @@ -4428,6 +4428,62 @@ tlmm: pinctrl@f100000 {
+>   			gpio-ranges = <&tlmm 0 0 216>;
+>   			wakeup-parent = <&pdc>;
 >   
->   #include <dt-bindings/gpio/gpio.h>
->   #include <dt-bindings/leds/common.h>
-> +#include <dt-bindings/media/video-interfaces.h>
->   #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
->   #include "sm8750.dtsi"
->   #include "pm8010.dtsi"
-> @@ -858,6 +859,69 @@ vreg_l7n_3p3: ldo7 {
->   	};
->   };
->   
-> +&camss {
-> +	status = "okay";
-> +};
-> +
-> +&camss_csiphy3_in_port {
-> +	camss_csiphy3_in_ep: endpoint {
-> +		data-lanes = <1 2 3 4>;
-> +		remote-endpoint = <&csiphy3_out_ep>;
-> +	};
-> +};
-> +
-> +&cci1 {
-> +	status = "okay";
-> +};
-> +
-> +&cci1_i2c0 {
-> +	camera@56 {
-> +		compatible = "samsung,s5kjn1";
-> +		reg = <0x56>;
-> +
-> +		reset-gpios = <&tlmm 109 GPIO_ACTIVE_LOW>;
-> +		pinctrl-0 = <&cam_mclk3_default &cam3_reset_default>;
-> +		pinctrl-names = "default";
-> +
-> +		clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK3_CLK>;
-> +		assigned-clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK3_CLK>;
-> +		assigned-clock-rates = <24000000>;
-> +
-> +		vdda-supply = <&vreg_l4m_2p8>;
-> +		vddd-supply = <&vreg_l2m_1p056>;
-> +		vddio-supply = <&vreg_l5m_1p8>;
-> +
-> +		port {
-> +			s5kjn1_out_ep: endpoint {
-> +				data-lanes = <1 2 3 4>;
-
-Drop 'data-lanes' property, the sensor does not support any other configuration.
-
-> +				link-frequencies = /bits/ 64 <700000000>;
-> +				remote-endpoint = <&csiphy3_in_ep>;
+> +			cam_mclk0_default: cam-mclk0-default-state {
+> +				pins = "gpio89";
+> +				function = "cam_mclk";
+> +				drive-strength = <2>;
+> +				bias-disable;
 > +			};
-> +		};
-> +	};
-> +};
 > +
-> +&csiphy3 {
-> +	vdda-0p9-supply = <&vreg_l1f_0p88>;
-> +	vdda-1p2-supply = <&vreg_l3g_1p2>;
+> +			cam_mclk1_default: cam-mclk1-default-state {
+> +				pins = "gpio90";
+> +				function = "cam_mclk";
+> +				drive-strength = <2>;
+> +				bias-disable;
+> +			};
 > +
-> +	status = "okay";
-> +};
+> +			cam_mclk2_default: cam-mclk2-default-state {
+> +				pins = "gpio91";
+> +				function = "cam_aon_mclk2";
+> +				drive-strength = <2>;
+> +				bias-disable;
+> +			};
 > +
-> +&csiphy3_in_port {
-> +	csiphy3_in_ep: endpoint {
-> +		bus-type = <MEDIA_BUS_TYPE_CSI2_DPHY>;
-> +		data-lanes = <1 2 3 4>;
-> +		remote-endpoint = <&s5kjn1_out_ep>;
-> +	};
-> +};
+> +			cam_mclk3_default: cam-mclk3-default-state {
+> +				pins = "gpio92";
+> +				function = "cam_mclk";
+> +				drive-strength = <2>;
+> +				bias-disable;
+> +			};
 > +
-> +&csiphy3_out_port {
-> +	csiphy3_out_ep: endpoint {
-> +		remote-endpoint = <&camss_csiphy3_in_ep>;
-> +	};
-> +};
+> +			cam_mclk4_default: cam-mclk4-default-state {
+> +				pins = "gpio93";
+> +				function = "cam_aon_mclk4";
+> +				drive-strength = <2>;
+> +				bias-disable;
+> +			};
 > +
->   &gpu {
->   	status = "okay";
->   };
-> @@ -1081,6 +1145,13 @@ &tlmm {
->   	/* reserved for secure world */
->   	gpio-reserved-ranges = <36 4>, <74 1>;
->   
-> +	cam3_reset_default: cam3-reset-default-state {
-> +		pins = "gpio109";
-> +		function = "gpio";
-> +		drive-strength = <2>;
-> +		bias-disable;
-> +	};
+> +			cam_mclk5_default: cam-mclk5-default-state {
+> +				pins = "gpio94";
+> +				function = "cam_mclk";
+> +				drive-strength = <2>;
+> +				bias-disable;
+> +			};
 > +
->   	sdc2_card_det_n: sd-card-det-n-state {
->   		pins = "gpio55";
->   		function = "gpio";
+> +			cam_mclk6_default: cam-mclk6-default-state {
+> +				pins = "gpio95";
+> +				function = "cam_mclk";
+> +				drive-strength = <2>;
+> +				bias-disable;
+> +			};
+> +
+> +			cam_mclk7_default: cam-mclk7-default-state {
+> +				pins = "gpio96";
+> +				function = "cam_mclk";
+> +				drive-strength = <2>;
+> +				bias-disable;
+> +			};
+> +
+>   			cci0_0_default: cci0-0-default-state {
+>   				sda-pins {
+>   					pins = "gpio113";
 > 
+
+Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
 
 -- 
 Best wishes,
