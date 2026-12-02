@@ -1,59 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796251651;
-	b=aaDUWEp+98HvikuBt3FNKR/6LBY7xSkdNWyYUTvgpVhTymU8x3BlEhA39YADkxCLcOY3
-	 eKNInGMq2ik2QbmuUczaNbAr78E9XDl7HgBZlf+dJLGHuh8J5wwA3W+ai2Jd6qepoLhQU
-	 dpjrzXs1oYUzDuhHY4aOi+XlCekcR5vhebx1MrdqrufYTuIXH//vPnHQXAwJ/j0hQHnlB
-	 1/8mbbl3J7Yhp7OS/kD1RKtwfD1Z01jIOJqCSn0uVWOG0hAJw9dYX7WaKXDKpe74it2wX
-	 N9eajt4pHGffpct8NDGE6Mo5Bmbu/ercm6ToATsCfKslB3xQW52Qe9ImSnaL5Gv2TiA==
+	t=1796251652;
+	b=COst/wJqMWOmkPclleQe8ML5Uke/9I0r3BpX8roZA+CG24fpphH/fjrvoeDr+AHyD2Ja
+	 Pq8VZvWAY54HKL9QDyn1R+st08YmUJm87OUyZ23KzJTXe52uzYohoZixkCfUe+O4OmICK
+	 NOQwtX4f+V/CCvoips0tXWvJJrGRBGuVoeDHrsYgLy2vYAOOg9ZR3IofTPSWPvvtn12q0
+	 4tPqXBlDGVGVZnQnFsJN0meSULF+nmF9Vp06bHAGn8EvYm7Gqcoux2hoMINnxPKaGzJ8M
+	 6m+TXINulbgJNs9BdZYNVcYbC01mP3BX8dyoF1eRo0HW3e30/DhDPQzyVe4gvHtwevw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796251651;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796251652;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=VUIjRzxTNAEHCd+XfXCYW5cvjilDXl5riPXv35Rz58U=;
-	b=z0H+V43fjrF51OXwoF+MvRl9TKlzfHBeoB0FF/eamkRtakrrdK7juWnE//Ipraqt2ncF
-	 CRJ+JN35cp9Isxuy/+HkSphpcupDUl1Wk6nbvvosyzF+WA5Rsh6BBevDIJJyAQZtaiWp7
-	 13MYdTtC+DfbyiXfznBYgC1tlqeE5C53mhpkLKMKZCzRi4QiHmB2hObYW1nvKztcNrAsv
-	 ynBvuo7EjKLY6tTfdkJ8OJBzFqnptIyl2l2QBiOB2xYWhHYyOouXYnPYf1McHgQz9ap/e
-	 IfccdF7UtLKX/6JeP6Gtb1CnIzmddb/77e5w+p/UPvlFmRi9AgNTx3I+DaE9eSRb7AA==
+	bh=Ki2U3x5UowFA24WYZtTktHfxSparZS1ntx32EaYwyeE=;
+	b=upNKBye45YASrUWkvQwCnx2LXSoEBcJ52waQhlkD8lPKf8jiQqmFvMomAlp5sIXuMrbU
+	 AhJyMICZVMpWhJfUGGkzzrcBH0/eHYkIqH2y6JSevQP4iSTcNs8KN8n/2ihznNjJMX74P
+	 dn6HEyFkgIgzyz8mGunQzm0cShI7kApT2q4EcFE/wb4CtlVZE1ifVH9M288x8azeGVuXS
+	 KpBus6QbhVfEewlXwtSBFjh2KBzyM3ggU57KIwUMsEW4nVLJzeAz3nGfh/1K9Z6aoubaD
+	 C5rA14jJ30rqVhbWbEfoI9OTV9qG8XRy55UUfrx939m1jEfUG9COHTFcG1aQco94hEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxsCH8Cd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J9aB50Xi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A567606A332;
-	Wed,  2 Dec 2026 22:47:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDDEB606A339;
+	Wed,  2 Dec 2026 22:47:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxsCH8Cd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AF611F00896;
-	Wed,  2 Dec 2026 22:47:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J9aB50Xi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 395931F0089C;
+	Wed,  2 Dec 2026 22:47:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796251650;
-	bh=VUIjRzxTNAEHCd+XfXCYW5cvjilDXl5riPXv35Rz58U=;
+	s=k20260515; t=1796251652;
+	bh=Ki2U3x5UowFA24WYZtTktHfxSparZS1ntx32EaYwyeE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IxsCH8CdhRWrEKTLcQjCbciQyNvlNAapAtZ8llclnigKmb0vOjdVFFygS9rZFzqd3
-	 t/kwVB3yESid5psm8QKK0P1+OQtxiLMKx5k2BrDvKAkK1XBMQC7PdIeVT1zbruyT+H
-	 Knape7F5AE2gj4Pj4IQRApnCOP2rYI5XZ6vSYMdXWmMh0bdKDqBCj83J+NRufE9fzn
-	 vQbTm2qVhergnIfhIhkwsdAhSjZkNlqqbNn6NuINEEv9cgCkefYdvwRNwey5nHeYUW
-	 tAyGQ2DZk+PeHlNLUmJ16IohN/nS8am8DRlulUuyPD6RnTHRAInOsyQShWF+Z5eFid
-	 7uoBb7OAZlWcw==
+	b=J9aB50XifmbEwdmEyiTUA09zoSp3UDPcbbDGtGrJlgaov4gnvzUtgeZZ1J3VN41XU
+	 sI7bkCIdMQR5RizVyuRupMaLXR4Ak3mghpw3ZNORl+s/Jo9glTU2RJUJzhUcB/CZ4p
+	 B1s65WGBaQxnsukFgeL5gmncJ2SsONSiHaqVcD1YdBy/nC13WyxAKZRbMisRoLESzh
+	 V+JgYinmIwrDuLoyinS6xIu0xQesKHiwaN1SoHYX4TKjtOTYn5uTH66sL+aU5i5NJy
+	 qHj+ZfrsEZZ0aNQZ2d/wzlrM7Mk3IZUW7NNZEU5cu13upBEKql/NH+Lm/Wfs4jhCEP
+	 5u3+U7LcTYpNg==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
-	Thara Gopinath <thara.gopinath@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Anup Vishwakarma <anup.vishwakarma@oss.qualcomm.com>
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+	Andrew Halaney <ahalaney@redhat.com>,
+	Richard Cochran <richardcochran@gmail.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 0/2] soc: qcom: aoss: fix cooling device teardown and bound cooling children
-Date: Wed,  2 Dec 2026 16:47:12 -0600
-Message-ID: <179625164012.296460.5240191442898390386.b4-ty@b4>
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: Re: (subset) [PATCH v4 0/2] arm64: dts: qcom: sa8255p: add ethernet nodes
+Date: Wed,  2 Dec 2026 16:47:13 -0600
+Message-ID: <179625164019.296460.12992932864930523335.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261128-b4-aoss_cooling_upstream-v1-0-55c1b0578582@oss.qualcomm.com>
-References: <20261128-b4-aoss_cooling_upstream-v1-0-55c1b0578582@oss.qualcomm.com>
+In-Reply-To: <20261127-sa8255p-emac-dts-v4-0-f0c5a95cc6c0@oss.qualcomm.com>
+References: <20261127-sa8255p-emac-dts-v4-0-f0c5a95cc6c0@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -67,23 +75,20 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Sat, 28 Nov 2026 21:40:02 +0530, Anup Vishwakarma wrote:
-> The first patch leaves the cooling devices and their array to devres,
-> and queues the channel close and free as a devres action after
-> qmp_open(). Before this, the cooling devices were unregistered by hand
-> in the probe error path and in qmp_remove(), and qmp_remove() could read
-> the array after the error path or the no-children path had freed it. If
-> a later cooling device fails to register, the earlier ones now stay
-> registered until removal, and probe still succeeds, as before.
+On Fri, 27 Nov 2026 17:07:36 +0100, Bartosz Golaszewski wrote:
+> This series adds the ethernet nodes for the gearvm variant of lemans and
+> enables them on the ride development board.
+> 
+> The first patch is a fix to the iommu SID mask - it was wrong all along
+> but only triggered a crash with recent firmware. This should be queued
+> for v7.4 and backported to stable branches.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/2] soc: qcom: aoss: fix cooling device use-after-free on teardown
-      commit: 94281d663d9129d907e24506fbd905adecd4a102
-[2/2] soc: qcom: aoss: bound the cooling devices to the binding
-      commit: 7e497fd52fa2220f1e64bb8360f0ae982f217476
+[2/2] arm64: dts: qcom: lemans-sa8255p: add ethernet nodes
+      commit: 88b58557a2661f7139b2f55351ef670ae68faa1c
 
 Best regards,
 -- 
