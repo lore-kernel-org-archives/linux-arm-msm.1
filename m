@@ -1,81 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211956;
-	b=vqFpGd6nf9nSqsBSiBAdtPx4noss0Tsfe87cucuMzR3/mYeUnONqcnotsR3iJ4v6sjkj
-	 LPfNkHYF+Cv3/emzZWfKjd5+PaYjtGua0kfHpxHwNfbtmt6OKG+u+w6u2PB8OJ8unyq0X
-	 H9sNjQDORLr4pJ18DVeqkI1pYMtPN9LAi3lpktWEAPGTaaSjQDuIdwDSzy9oU7FSwbAGk
-	 QrbPg7Eeyc5CxmSfUQ/1gzSDGrnVtlzZFHi+QjH+/FCeRwtP0BIkMrxTBgM5REzUxAV2G
-	 KQZFDHG1h4LvEUDbuDHKPlSPCE/3BANtzYiVdw0uV/HxHGGsbjHDml8s1fhtjE0muHQ==
+	t=1796212523;
+	b=1uQTmMSw5pLWDlGvx/aSn8fjA/R8137tNgDaFIERkx6EMlge+DknBGIw5Y4CKcIVreSZ
+	 JGg7vvbbQems7A+Yn4f09cCR8DLLhb90nIpV5TpEiELyEU97oUuY3gNuKkUvIk07hLbBu
+	 8pbBFfqdVwV3N4BtRWdC+uYYcf/lRFeldzQE7VuyXAx4qyk+X+b9Hi2EKp164f4+QK6cM
+	 EmiqXZbUGeSB6xKUoZHnJKI8McjBNI71HaAZhqYovdB5N40B0Q1mf8+kpoOYO8Kfeijfe
+	 q+EL28CUxN4cj/htlsOgCmaFfBqucc2ZlV0ht0Ghv0rngWc6tSAMss1r4ZhZThoBh4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211956;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=3kKyelT8Iic+USmLCpYxXUQohpsnv6YY9rRcpMnNsPw=;
-	b=rEl+DAjDtvCjhA4zJ0lPnxBQR602Q/EeLbWN5UYXFr5eJpVdINzTUTYhjvXRot+CFmr/
-	 nJc2dkZSqo/fx9s/TqJhVug5oHg/o1t6JLl51o44+XHCYKYIrMcrsAPcenzrQXdlWbzeF
-	 Mt6I8d6JMILb3SL871fJxyUhc5cQNSi4CxdHcvR/oP0cS2YwiOvDl7zKldmU4UNQaIT1m
-	 z6sXKL5KlN7Ln9J32gWuzwS4h0YwO9OKjkf1cBXBzwg/s0cBC3yiaRXE+XQ1qllmSEKCc
-	 eA8vl0Pz/nFkfOKcA3y0j4DBs0r1hu0zFXHIlUL+7/ehgD1sGUk+AEq34siwFzDU7Rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796212523;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Reinject:X-QCInternal:X-QCInternal:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=eJLncmZKrId3hj6flXy4Ikw4ispLhcg04lBTe6CSjLQ=;
+	b=w4R16meeAskS0F4Nk/3UCUkmIwKcn6T6ojFXSm5OlK6yUikxw1Fo6ONiYKtUXKisEl57
+	 4LUPC2JR+FANA9R+ksIT/8zi41st898p8NKSqn+CNAuDIAF23YmVOD3LlUb7JbOVrWB6D
+	 72yd05+vRa7Jzhmv4sinYVnjsj2dLTpudT3Evu78sMR8tlaf9v0wS5JZQoW4wfGwmkDwZ
+	 v46tIZu8EQ1tVVn0RhAkZvp1DAaIRe15SwgqEYjjspUxaPseyfx6d4+lSO8dm5h/fAFcU
+	 YrVawHrwzMifS/Jbglg3Jz0B7s1NtkRK3rBU2B3EzEERgbvjuxTVMN8oNVYNoIQ9aew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkfWhxQP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GOvJRcFQ;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 706FD606A31A;
-	Wed,  2 Dec 2026 11:45:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DAF3606A325;
+	Wed,  2 Dec 2026 11:55:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DAF3606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkfWhxQP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29FB61F00896;
-	Wed,  2 Dec 2026 11:45:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796211956;
-	bh=3kKyelT8Iic+USmLCpYxXUQohpsnv6YY9rRcpMnNsPw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fkfWhxQP0yio8lCunj1VLXR76A2hmLCicueloO37EzysdCZEjHhdgXcFuFlD/qwDJ
-	 GkCR/+RgjJS0Sw8QX4uvwN9jwYmDGL4hKXnKfmDPCSYlqawYF+2XBW3U/MzvPvJxCo
-	 hJYCQuDR4+LwlKWIdFpFaxgRX82Nklmuj26/wTZW8DF1IEvy53ldipB0QuXXLDzPlJ
-	 7+9oVS7tSmHqMuf2D/mL2WWlgNIecEYTxR8OMYh7CnuVxyFYaBPNlALODHdiyHqKNb
-	 4fY/1lRdJ8iM/9Cs14xbFrfil1NAymzT54Ee0EHFvbn0L+xAMJH1N/iJVA9oJxzuNU
-	 AVT9VC5FZAS0w==
-Date: Wed, 2 Dec 2026 11:45:40 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Paul Moore <paul@paul-moore.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Juergen Gross <jgross@suse.com>, Stefano Stabellini <sstabellini@kernel.org>, 
-	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Shrikanth Hegde <sshegde@linux.ibm.com>, Haiyang Zhang <haiyangz@microsoft.com>, 
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>, 
-	"Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
-	Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, Jan Kara <jack@suse.com>, 
-	Stephen Smalley <stephen.smalley.work@gmail.com>, Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>, 
-	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
-	Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Jens Wiklander <jenswi@kernel.org>, 
-	Sumit Garg <sumit.garg@kernel.org>, Scott Branden <scott.branden@broadcom.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Arnd Bergmann <arnd@arndb.de>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Richard Cochran <richardcochran@gmail.com>, 
-	David Woodhouse <dwmw2@infradead.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, xen-devel@lists.xenproject.org, 
-	linux-kernel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org, 
-	linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev, linux-sgx@vger.kernel.org, 
-	selinux@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-aspeed@lists.ozlabs.org, linux-arm-msm@vger.kernel.org, op-tee@lists.trustedfirmware.org, 
-	netdev@vger.kernel.org, linux-mm@kvack.org
-Subject: Re: [PATCH v2 06/13] selinuxfs: convert mmap hooks to mmap_prepare
-Message-ID: <axAEv-44Uw5tOsBE@gremlin>
-References: <20261124-late-2026-mmap_prepare-v2-0-0b0d99d655f9@kernel.org>
- <20261124-late-2026-mmap_prepare-v2-6-0b0d99d655f9@kernel.org>
- <CAHC9VhSmBBCFSsG8jXm7fKfPEBLY+sSy4mca3-iwMK2H_Niq8w@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GOvJRcFQ
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BsdtP3830013;
+	Wed, 2 Dec 2026 11:55:09 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	eJLncmZKrId3hj6flXy4Ikw4ispLhcg04lBTe6CSjLQ=; b=GOvJRcFQwXS0nqIO
+	u2mJ826bt80HGgMHpQi0/Di597uUPIe1C11NvoCsRpWf0rvIr+bmoWy3gFjeG0DY
+	NYJXSGpEHdgi+Iv16ftLm4lRoKcUNozqTfD6Lw+5IcHuBGsz7twPybP+t/cbau1P
+	jQb/LM5PIr7sFpoeGOdj+PTaPg9hNBILFew86hZJnMpcGKHVUEHouSMZsXvdO9sJ
+	BNIpSp6RuYUhh17bRVV5NY537LhyO/KwZ8goFjYAP2nzS6gpFf0p/87lWAkWSXz8
+	L44iIrNi8kclQb4r+ssrJ4jDEfwqRlwg71Ai+uoPtwktIMMaWhK5+zTaqSra79kv
+	Ol9RIw==
+Received: from apblrppmta01.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4m9kcd9-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 11:55:09 +0000 (GMT)
+Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
+	by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2Bt5GQ2243066;
+	Wed, 2 Dec 2026 11:55:05 GMT
+Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-mohis-hyd.qualcomm.com [10.147.253.64])
+	by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6B2Bt5vo2243059
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 11:55:05 +0000 (GMT)
+Received: by hu-devc-hyd-u22-c.qualcomm.com (Postfix, from userid 4840500)
+	id 982DA66D; Wed,  2 Dec 2026 17:25:04 +0530 (+0530)
+From: Mohit Sharma <mohit.sharma@oss.qualcomm.com>
+To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Cc: Mohit Sharma <mohit.sharma@oss.qualcomm.com>,
+        Srinivas Kandagatla <srini@kernel.org>,
+        Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Mark Brown <broonie@kernel.org>,
+        Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>,
+        Liam Girdwood <lgirdwood@gmail.com>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+        linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 2/2] soc: qcom: apr: Publish GPR callback before client probe
+Date: Wed,  2 Dec 2026 17:24:58 +0530
+Message-Id: <20261202115458.3298480-1-mohit.sharma@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <bfd794ab-7c62-4627-9c96-44a8a3bf5d3e@oss.qualcomm.com>
+References: <20261022144130.2443667-1-mohit.sharma@oss.qualcomm.com> <20261022144130.2443667-3-mohit.sharma@oss.qualcomm.com> <bfd794ab-7c62-4627-9c96-44a8a3bf5d3e@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -85,34 +92,49 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAHC9VhSmBBCFSsG8jXm7fKfPEBLY+sSy4mca3-iwMK2H_Niq8w@mail.gmail.com>
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Proofpoint-GUID: dHvRjahRLfaJru4JeuogQCQswbXQ6ZrQ
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0NyBTYWx0ZWRfXyMwEjH2w0/21
+ o49H6ZVz17vg+6kVLGK2kgzw7+JStMr/JNb6Zwhly8LgtC1A0yn9yFlxLiq//6pEuCZ52YvoA+d
+ NybIFKqixg7jfFooEG2wVPB/DGkVfPE=
+X-Authority-Analysis: v=2.4 cv=Y+1tIReN c=1 sm=1 tr=0 ts=6b10071d cx=c_pps
+ a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=Yq6GGctWnLMAwFqkn9kA:9
+ a=QEXdDO2ut3YA:10 a=zZCYzV9kfG8A:10
+X-Proofpoint-ORIG-GUID: dHvRjahRLfaJru4JeuogQCQswbXQ6ZrQ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0NyBTYWx0ZWRfX8u2jnjk9I3HO
+ torAhcxVG8Imgo3yaPXBTz2/LkzdoKGahFtv7bkXh8PTHS5BwihF0xpRSBdy69XZosi0aZzvAce
+ XdBRZOMHRur/yAu91gOC0grGSnT1eJr3xu9NS2Cca+qByk684RShX4mNyw1FSQ3LW/rgsjZEvaN
+ Om9Zr7jcVN9f8OrmGAoc8Tu0uOE7S5uI/pKkYrhF54Mk5l0AfVAVQVBEx2QRgHzEOjpLbVNOms/
+ hzgk+vEd5rpITjvCblwUtvklOVPIBUGOwvk3HP4jh0VkusQHD3Far6Sw9PT43/YHFJK5gLdTB8F
+ K3ArFZVffK1ESYOvPpMIX8XIZtuNpISt9UzKT1pT3m3zqRlgrEvH2gwgvBtLdLUx9hNcnTNZYim
+ z9wGKi1Pm8qJ1CliLaGEfEf73sumCldQr3nVXGPMCI/6XUttyHB64uwEyFb22F5Bw6+nlVEmpgK
+ MkrifuQ8Q/Yt0ZfDsXw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 spamscore=0 adultscore=0 lowpriorityscore=0 impostorscore=0
+ malwarescore=0 priorityscore=1501 suspectscore=0 clxscore=1015 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020047
 
-On Tue, Dec 01, 2026 at 10:53:18PM -0500, Paul Moore wrote:
-> On Tue, Nov 24, 2026 at 9:04 AM Lorenzo Stoakes (ARM) <ljs@kernel.org> wrote:
-> >
-> > Move from the deprecated mmap hook to the new mmap_prepare hook for the
-> > policy and status files.
-> >
-> > The policy file only sets VMA flags and operations. The status file remaps
-> > a single page, so use the PFN remap mmap action to do so.
-> >
-> > Acked-by: Paul Moore <paul@paul-moore.com>
-> > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> > ---
-> >  security/selinux/selinuxfs.c | 24 +++++++++++-------------
-> >  1 file changed, 11 insertions(+), 13 deletions(-)
->
-> Similar to the vma_flags_t patch, I didn't see this get picked up so I
-> just merged it into the selinux/dev branch.  If you are merging this
-> via another route let me know so I can drop it.
+Thanks for reviewing.
 
-Andrew's taken it, but I guess similar to vma_flags_t stuff he can drop it so
-you can keep this in your tree?
+I added the PR_TYPE_GPR checks as a mechanism to keep the legacy APR paths
+unchanged and avoid causing regressions. The GPR RX path dispatches through
+svc->callback, whereas the APR RX path resolves the bound apr_driver and
+invokes adrv->callback() directly. Therefore, only GPR requires early
+publication of svc->callback. The matching check on the failure path only
+undoes the early callback publication performed for GPR.
 
-Andrew?
+If removing these checks and using the same callback assignment ordering for
+APR is preferable, I will update this in a new series. Please let me know.
 
---
-Cheers, Lorenzo
+Thanks,
+Mohit
