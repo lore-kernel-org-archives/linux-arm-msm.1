@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796205142;
-	b=GURvis/PXbkhddf3vNCzn651OFViDNSY3JYGPolM5CSFjgaNMer6+wJFJshPbA3eku9d
-	 cPCom9THhI6tOWzIVLQTp+3EWxAjz3taqZhtvK7yxUyxFsQRx/Hqfvpowm+NA/B5RC42a
-	 6kA++PHcHejzzLoogUTDNChAfX8nhY2bMDYy6IqCppIWnd3SMkhzTqWtdioDhr7oaH2FD
-	 ca0HHnWrVD87UYy0TJteR8l2/NhMwA0gx/SGPoigZaO0MFFuSyPrRSTR96ZeXlCoKlLmU
-	 O2QM0nFlXCss6pUO/sekpiYLannguMxqLlH2E9buRCuYvy7moWoaTVEJFcXjvXfP0cg==
+	b=YcIGOrEY+dIQFEK9Jz4TXkXKv6yDhCs8+9mVkbRqrmkbrCzVp12auDvdlAU1f/7mIPGQ
+	 qcnA0ZwiyQ4E3vAV0ujNvOoBQbJpIxrKLGFNKwCbVWDAAIo4DzBPBcSCec5EOIY+rL6Un
+	 r5yDIMf02xjRVOnZLHwZgRu0kPVzuatTmIt5KOixrQ7S8iGkowYn5tvkhx88QHa4iKaoo
+	 epq/kyxdmpH7XMSISp++JPMD5/vjgOwzvqOqec1rurUr9KthGqh/jhETGXEV6aGDEkTwH
+	 EqPwfaTIkvVxzcyKmwzUr0tLiApPj/no2KRe3wtyWrKqhkLD3p+0Rs4P8rU49jWzUDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796205142;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=l7K0Dg7TzfEcTjzdUVmtjTOqD3LSXMA3WLlrQDXwWVc=;
-	b=1oBq/s2YQzF8c9JXV8eVMsmFXVCMTMk87S6GtlLpBONqi7z0chsPC4E26kiBxCst5J10
-	 wh4VOR5r1EUOlbUVdKYUuuYqzEIEflGyal+5xch2FaUQhmff+2IPzIZe0Ci0+83SoRqjP
-	 nmaQJrLmd1TZ52VZ5ouITx5QDi57iBEg/ZYSSqZTVd27G13ERGuRNy5oPstStFaUsLRj6
-	 82BN+bDPmkha68FwYsOcf9YTSHeBpnpW6Luw+f2oQ/HG2zurRgh7+r2KVq1ATIdnVDZGR
-	 QmKnhnYa3XZz5gbhQ5xIC9bGRdD1IMQ2tZ0/9+pbUOwhkoDThTAncSMVwvlVKgsYXoA==
+	bh=4QKrJ4JikA7p1VjHSNMrto4qR7v3j0QN+LBcM/hV0BA=;
+	b=nBMrCRCRMvxepXzA2G2mYbPBglXGj1n8hLd+YNf7OKR2tJ//4SwfkRCM8u5p/YSekhJC
+	 DwQWNHxtUePhEenAifqCsGInAXVUON0NbfIwWUHkfVccsgvMr9j1Cp0bGigTgA0AWAyDy
+	 By/7pAZqTm1XFiGeNqaBlSHhQ4sb3hTa/cDA8sdE/2hRbH4haZOjxHnl4x99vE0mOuGRS
+	 JMDV++My5/wqfAjJ16K8HedFGnLs4358OLk1TDDOgti3HRrjm7qyDmmFztUubJ7ZAZl40
+	 AUfROLF+byyYu6DXXUY6pppuvUA/5FvvPg/ibBKXHs2v3A7I1GEUiEt2x4zI3OC4muA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=oQwf80Kr;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=oYj9Y3IH;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13133606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A189606A339
 	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 09:52:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13133606A32D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A189606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=oQwf80Kr
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so75840165e9.1
-        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 01:52:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=oYj9Y3IH
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a2d6d01ecbso67933425e9.0
+        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 01:52:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796205140; x=1796809940; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=l7K0Dg7TzfEcTjzdUVmtjTOqD3LSXMA3WLlrQDXwWVc=;
-        b=oQwf80KrdOTqwGPAVKqo4DCOzpzaUZRaF1r1w17aEaovW1ePnFqtscmDsVmIqBraPG
-         OIhGZlOAj8tHDQHp4L4xQY1zn/C4tBctInn7s45uYQ0SYKBhw+A1X2qPelslgCGL8oe2
-         la0BJ6TQogrxnTBejmSXnMFHM+3bKeZ+ZB38BKVNxJqI2clfrfJMmQVrLoAeyH+LgGhP
-         535dXuOFR4zyEYz/a+jcegFpKDV1942wQzEYo1GFm02Lk6leq62qcJuMcb/+qa8IKFF/
-         zqVmo494oJmAfDhp0KA6cntaLyQxk32Tst0VA76U4bcRJ1/aE80qtHLgwj61a5Crz6ck
-         Hu9w==
+        d=linaro.org; s=google; t=1796205139; x=1796809939; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=4QKrJ4JikA7p1VjHSNMrto4qR7v3j0QN+LBcM/hV0BA=;
+        b=oYj9Y3IH9VEvxzS5SNOyBzgeC3YE6Yn0TQd0rr2X0WkW99T64hcAThxocNYW0XWYV4
+         XONT3F/tGhoo+WHEqH23GSumJJ8cTLLUI22ujdnJOJUhmagX+gcz2AsL8FNvLnxL24Ar
+         5b3VKToR7/xILdlJAFFGMfYLSQfOyk0imgeq22OaGVxp80rZW7PjvXaLT9ZbkCl1ueu/
+         INX03Gj7nZrIVaZrNuC94opjKyXzCzyWBmec3u9pHInfiBfI/9/KgbzuVnqFfDH27lRw
+         LE/wkm5fKIIA4ZpwzqYciUwJ65sOYr1/Qw/ROSHojwgWuSbYBnaAbEJrunUyfydw0W+q
+         afZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796205140; x=1796809940;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=l7K0Dg7TzfEcTjzdUVmtjTOqD3LSXMA3WLlrQDXwWVc=;
-        b=KozTA+gjA7tPWGrh2wYxC2GDCeW7vADrjzTeQAo87z49tHB08HIYwN759yq4OZQWP+
-         i/fucdE/0Qi+Wo9vkqVAJ3/g0RkJCS5fuLyG1wPHYrB8LHKHqS6fhTRFbccXksxGqupe
-         Qg8m3lqs0fyW4A++bm+4yrGnaDLV0Y7BewgAQoztWQFkvwISh6pkk9fXq760Pv7f1u8q
-         ttUhDTta5b7R+BH0K0X/by4sp1qqT3IsNJGdZfhV5VLXMyoR3KfU3JzHYKJNM82EEDwT
-         BpjNtJR9UmrGmHf2BRunJOgCQTc+vHfqH8aCzb1emoLYJakPGo2oSzMhPQhqDl0E5t3Q
-         TzAw==
-X-Forwarded-Encrypted: i=1; AL+hErFZSnG8wwFopio4pD8W1uezDEYIIrZmsCvoQG63EGWuMMGEy6d7Uho4a3C0KVDozpmITiT/l2FnThCCiU1w@vger.kernel.org
-X-Gm-Message-State: APuU4Z9IkXOTrDjlsKBlMVQhSSQkU63qPDOJnvvh3zbc3Rn2+q5kGvCx
-	1VEsoQ77rcEWK8yNY25l62PdvutdfSDa5WxmahAACkkYVkgeu4XUlAovKBO6jguTis8=
-X-Gm-Gg: AZFdTZc0uM9iCfrDDHDWB7xO4AINGwzVkBs/Ymnrm/a9+e4NKuEshqigElDXEdaOqUo
-	qvPrbVieiPbGb4gpTv3jmyzop119grRr3BOA9V2wWFdNqRLkxBposUp89ED0g2dnSejU8l8QO40
-	d/qsrWvQOQMtWJHm++7Wli+E2+MtsF+jN6SLbrbUw4MvWLQ9g6zdkIvi3k7r2yDNcsuCWNb3AQB
-	J84O3daWrU4kXKO6kAn0i0FIW59jD0cjTiVnOQnkUvIaLHhMXnHB/igP/w0lX4lNYgzXfDwgUFV
-	ZwwaCdn3TztpLUXesyn/r8j1FnbbGG5sK0QKwo/eVZpKLGrmtBdu8S2Jdz+2k0FN08Me4iJs4DK
-	gO6xmVUBWhOZj8zEBYxsprxWYkwG+tgdCLfKJ7gWR98v6DtvdnbfXn0+NTySUCafynhHeE9lpfX
-	0nlxPMrwAC33Rm0dXPnmgqeFj2Ec7Rkf/MXXBbubllSXVllTvrJ6PkxwYwVaMrHTejt/fGcj1Yh
-	koQiBjvDT9rvMZQWGa9n0ngJT2gUj6dMcXVi+hmSoMGEzPcw567jioTZ6XfOn25gJbB/v+5Mno3
-	66bGCME8Ba69asFNnP/WHbLGZrA2pX9Rm7b8yY41VRAJIMRsmgJB/CVvaDMz/I7xVYuOelU=
-X-Received: by 2002:a05:600c:3508:b0:4b2:3c81:d1 with SMTP id 5b1f17b1804b1-4bb88826921mr804011375e9.5.1796205140254;
-        Wed, 02 Dec 2026 01:52:20 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796205139; x=1796809939;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=4QKrJ4JikA7p1VjHSNMrto4qR7v3j0QN+LBcM/hV0BA=;
+        b=ly3xIOpyY8x1aQ3nqSt65RFG+knCfjiaCacq5uj6rxiPIexBhL7fSzmJI0Q7Uhtg7Z
+         uqm3A+F+VaX3oAaez6psvtH3frhl7GFGKjB/n7ojgB0uRNO93bx+ajAbns4txJAhdQXC
+         gnCz3GiXETreX7JVqHgnw2AtvEf2vNjVAwDbO3u8wfX/a1Wy8eQ2ZNwy1I1uXZbt4pye
+         k3B0dfQi9iCZhEMhHt9hZ74C3A6GaIRiikU2jbKkooG1mz16aQrifIIukNSLIL3IFAzl
+         r8TmE6o5PRwmgCPrcfrrOp2yKokkZ28q2KNMEMp2bc9r89xSlsIz/4U1GeaHqJ6YyO5V
+         vkuQ==
+X-Forwarded-Encrypted: i=1; AL+hErEByFUF/WxhdMv0T1fiQkSZniI0pv0TlhUTFEKM17SZXBRQ3FHD/NNn4h0SvgR36gfKtJALxG0Pv/Yx92Gp@vger.kernel.org
+X-Gm-Message-State: APuU4Z+AnKemmlv1ePSUF/zvKeJFeVx5C36uPdQ8q0Tb44BPPjbvBgM5
+	HXgtlwlr95kwVGyKCaShjBZHmZj8ta6g4bLiPztN+8BKXER/etWrmFMS2VxXgn5NV+4=
+X-Gm-Gg: AZFdTZf7oKi4cLzUskc1+u88HUUcPtdD912ewiZvtdiElTWK3cjW9b5qJUBSqrbyg5Q
+	ZHx1+MIj5Lglm+VSdhFSoM3kGbEaojrGWJaCzmPwWVt0SfCV9m/i47quN7YtiOihkvOu1NXzNsY
+	CkvDZ7B2lRbWqmyFPHcnQnuE1R2TAHAMSs2cP7eIBebb5CFQFHKS8RZDp9N6oK2ly/vYndvmJTN
+	UNpnZj/oBqlB+hSgQTVrj9z/wxeW7D+1aHXU8urC9D57G0LCAKjPpnEVX7Z6Oft2DV7tdOXPqAS
+	/GUVKiHOFdSOXmA7i9Jx4FCAnuC+wEA04bLSTgHhO3J1Q/b1YTJkk4nIlLc4mjNZPt22/axPY27
+	gJBrx0uE5nulpVfiyd1JF0OmW7tqCkWUUc3ZfQTDqHpWsTKAMWL13BTjh2OTu63uddm589jDnwR
+	9aJwx+FseoaDtq8yzc62zjNLDKNB6r3RS6OFSyqfsQbzuL+cGuU4uW38FADpBpOvl+Oduuwnv/d
+	+at071mlg15o9xSvfeYavMPcdVQ+3gTkLnkO3+XkK6NA59FZnx2xQDnRdWHrz3KlPd+dK2GAt/M
+	DYWCf9USedy/drKNeK0PSOLzQUfrnFMfvoN6yRygFffd4j3Erw==
+X-Received: by 2002:a05:600c:6219:b0:4a1:d087:f6ab with SMTP id 5b1f17b1804b1-4bb8880badfmr770794335e9.18.1796205139407;
+        Wed, 02 Dec 2026 01:52:19 -0800 (PST)
 Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b3a7sm1201505885e9.3.2026.12.02.01.52.19
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b3a7sm1201505885e9.3.2026.12.02.01.52.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 02 Dec 2026 01:52:19 -0800 (PST)
 From: Neil Armstrong <neil.armstrong@linaro.org>
-Date: Wed, 02 Dec 2026 10:52:15 +0100
-Subject: [PATCH 1/2] media: iris: add firmware loading in EL2
+Subject: [PATCH 0/2] media: iris: add firmware loading from EL2
+Date: Wed, 02 Dec 2026 10:52:14 +0100
+Message-Id: <20261202-topic-sm8650-el2-iris-v1-0-18a504583922@linaro.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -94,9 +94,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-topic-sm8650-el2-iris-v1-1-18a504583922@linaro.org>
-References: <20261202-topic-sm8650-el2-iris-v1-0-18a504583922@linaro.org>
-In-Reply-To: <20261202-topic-sm8650-el2-iris-v1-0-18a504583922@linaro.org>
+X-B4-Tracking: v=1; b=H4sIAE/qD2sC/3WQ22rDMBBEf8XouRt0sSXLlNL/KMHI0jrd4lss2
+ xRC/r2yE/rUviwM7J6dmRuLOBNGVmU3NuNGkcYhCfGSMf/phgsChaSZ5FKLNGAZJ/IQ+1IXHLC
+ TQDNFsJgrVI2TCjlLt9OMLX0f3I/zQ8e1+UK/7LDnxozXNT1cHmuscRHBj31PS5UFocrCarRtK
+ SVXKre8kVgYg16i03krnZO59juqxxjd4bTKXg+jySm4EGpKtLWe9xwRthI4BMvzUlujGqPexxh
+ P19V1+9NTGm//0IR9pEyFhA5hHRoaAmwq8QoZcm2cUJabv3m/NVbZTuOGC9im9emNxs3VB5eGC
+ xRFSqytE63w1WbY+X7/AYgx7CWiAQAA
+X-Change-ID: 20261202-topic-sm8650-el2-iris-9e43e3ba23e0
 To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
  Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
  Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
@@ -109,334 +113,72 @@ Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
  devicetree@vger.kernel.org, Neil Armstrong <neil.armstrong@linaro.org>, 
  Stephan Gerhold <stephan.gerhold@linaro.org>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9950;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2616;
  i=neil.armstrong@linaro.org; h=from:subject:message-id;
- bh=Tzu9kMMB8LFscig1xUpfA7W+cX5D//d0SgmuwmK9j9M=;
- b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrD+pRM16whERjvPsZtt/5bx3+xSUh/unNKQz/XnCw
- z7X7cYCJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaw/qUQAKCRB33NvayMhJ0QAxEA
- CeXTm9zc4QvQ1o7iAJN9whJgeRo/XateetOMfS2niP+ukimedJSSamQErRCA8Bb/Q3pDpI4LUv2R82
- +08L2MyvPy5sZQnWAT72CCjq9T8EuqBQJLhln2acJSm2I34i5iocrglksL3ZECWpuOIz1oJCjvdy4P
- smu8TnQ9S6ybq8UqZpzbOA294Io2QIAoHrHK9zUUhATI6cixlwYqe5mODuPzr3Ht7MCvzEXJeT8hzu
- MbyUMXY0lUICONl2BAvDGuvtKD+yrI3zrs02S1ecFtk5pbmTH6C9Z/vYcRAuiUsA03bdoyGk0EU/pp
- 7YO4FKUsBWSS9qTO8UIFzeRtrE6U4QOfFb665R/N6YOGcqGLqWw+YvV/nT34ImB8JgYTYQmXZGVa09
- +JY01Gs69/9msywllVU+LylSYy8QMNY15zktNjSvg0D+B3gc0gMcMgO441cpzn/okVcnWDW1U/jd06
- /ZCZKuM5X1H9Y9yMgC2nW+SbVfRBpVsVGdJYcrz3q+t5Z+H+nJLVGkOAIdut9bDsUiI9Gv1AoYhNsn
- /cH7h5PdFklRUluaLnGvuAJFGyWmVUfz4YvlvforXcBR1byjXcRGCO/lgwzOgFOVsIxqA5ZOUvaQpD
- hAvugMkZVusH2BOtKcsqzbfd78hgazNy9ypklFtjbjhYxRs6djJTJdCNy+eQ==
+ bh=iiYzqwOc5iTq0910kxT2FRcipk8Fm/SLUe+7rbrxBX4=;
+ b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrD+pRhzHYXcLXFXAQUDdZwgtpMp632Dv7n5bF9Y63
+ tywVTCmJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaw/qUQAKCRB33NvayMhJ0bJxD/
+ 9HEkNCSTcvcNCLVT6VlX/5MouiCjfBve02ItJgecu5OjlhkPvLnl//Az1rcrNLMQiggYCFJ7bTeV/p
+ 2hmsV8lnVUyxr/QzhiKJHjr18HEo3nV6OF5Xyxg3lS+tLQysUtqmB2FMwDrxIRM92iuyWYWrq93lql
+ lRxLhPHbR7rbV+Sd2pZHclinSZiP6QztSYPrIMc0VPUP/Dd3PXCp4CRTGiuOWa97YhNHMKJO8z2vu+
+ wiadX4JzZr6Bo0hcorLn/OIsMeN63S3U8FfijbTgWn6+7mllRjZnJ5gnC7hJHWcCbyOgEQVEYiYvKP
+ bRCjbtZlO/YtgQ/Af30OoWjuPa0HVFikzgrW8wFADTcbVEn+13O2fz/baRXD8BJT5y2uX4FtkmeD6s
+ RgIzSzCdJe0lHutKtBMiGsLwrOssT6ykZdbKgrXTJEd7MK7cygPb2lj6ZsHJaO5g3oZ+av2R+4X+Un
+ wBh/iW7vOTo9exIrpXcBKyWsVjHb7KQmSCcTdPIFyNtUeWnAEvslVSlFBe/lyRVfz2Bvw0UKh4F8td
+ p7mp24xy/OwB9lDdulLxIRZykwfx7a//NUiVjwRv6DCV/9NQRYQMvIcACf4lBJxtuiL4/CUM8OQwMK
+ 5foiEPxiY5fHBPcBVfe2WG8rG/IiR80lQakDIMETPxJNhlYtNA8DMu2rdQrA==
 X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
  fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
 
-From: Stephan Gerhold <stephan.gerhold@linaro.org>
+Depends on:
+- https://lore.kernel.org/all/20261120-vpu_iommu_iova_handling-v7-0-25a771235a7f@oss.qualcomm.com/
 
-Add support to load firmware on devices running in EL2 without support
-for the firmware PAS service in the TZ or hypervisor firmware. The code is
-largely copied as-is from venus/firmware.c, except with the old A9SS
-sequence removed.
+Which adds proper context-bank support and allow video-firmware subnode,
+so adapt the venus-inspired EL2 firmware loading to use the context-bank
+infrastructure.
 
-This implementation uses a fw_dev associated to a firmware context bank,
-and stores the state in the driver data.
-
-Signed-off-by: Stephan Gerhold <stephan.gerhold@linaro.org>
-[narmstrong: adapted to the context-bank handling]
 Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 ---
- drivers/media/platform/qcom/iris/iris_core.h     |   2 +
- drivers/media/platform/qcom/iris/iris_firmware.c | 126 ++++++++++++++++++++++-
- drivers/media/platform/qcom/iris/iris_firmware.h |   8 ++
- drivers/media/platform/qcom/iris/iris_probe.c    |  21 +++-
- 4 files changed, 154 insertions(+), 3 deletions(-)
+Neil Armstrong (1):
+      arm64: dts: qcom: sm8650-valve-deckard: enable iris
 
-diff --git a/drivers/media/platform/qcom/iris/iris_core.h b/drivers/media/platform/qcom/iris/iris_core.h
-index 236824d06c3b..1c651b765b73 100644
---- a/drivers/media/platform/qcom/iris/iris_core.h
-+++ b/drivers/media/platform/qcom/iris/iris_core.h
-@@ -42,6 +42,7 @@ struct qcom_ubwc_cfg_data;
-  * @dev: reference to device structure
-  * @np_dev: reference to non-pixel device structure
-  * @p_dev: reference to pixel device structure
-+ * @fw_dev: reference to firmware device structure
-  * @reg_base: IO memory base address
-  * @irq: iris irq
-  * @v4l2_dev: a holder for v4l2 device structure
-@@ -92,6 +93,7 @@ struct iris_core {
- 	struct device				*dev;
- 	struct device				*np_dev;
- 	struct device				*p_dev;
-+	struct device				*fw_dev;
- 	void __iomem				*reg_base;
- 	int					irq;
- 	struct v4l2_device			v4l2_dev;
-diff --git a/drivers/media/platform/qcom/iris/iris_firmware.c b/drivers/media/platform/qcom/iris/iris_firmware.c
-index 21f57d37da18..7c6278b7a8b6 100644
---- a/drivers/media/platform/qcom/iris/iris_firmware.c
-+++ b/drivers/media/platform/qcom/iris/iris_firmware.c
-@@ -6,7 +6,9 @@
- #include <linux/firmware.h>
- #include <linux/firmware/qcom/qcom_pas.h>
- #include <linux/firmware/qcom/qcom_scm.h>
-+#include <linux/iommu.h>
- #include <linux/of_address.h>
-+#include <linux/of_device.h>
- #include <linux/of_reserved_mem.h>
- #include <linux/soc/qcom/mdt_loader.h>
- 
-@@ -15,6 +17,20 @@
- 
- #define IRIS_PAS_ID				9
- 
-+#define WRAPPER_TZ_BASE_OFFS		0x000C0000
-+
-+#define WRAPPER_TZ_XTSS_SW_RESET	(WRAPPER_TZ_BASE_OFFS + 0x1000)
-+#define WRAPPER_XTSS_SW_RESET_BIT	BIT(0)
-+
-+#define WRAPPER_CPA_START_ADDR		(WRAPPER_TZ_BASE_OFFS + 0x1020)
-+#define WRAPPER_CPA_END_ADDR		(WRAPPER_TZ_BASE_OFFS + 0x1024)
-+#define WRAPPER_FW_START_ADDR		(WRAPPER_TZ_BASE_OFFS + 0x1028)
-+#define WRAPPER_FW_END_ADDR		(WRAPPER_TZ_BASE_OFFS + 0x102C)
-+#define WRAPPER_NONPIX_START_ADDR	(WRAPPER_TZ_BASE_OFFS + 0x1030)
-+#define WRAPPER_NONPIX_END_ADDR		(WRAPPER_TZ_BASE_OFFS + 0x1034)
-+
-+#define IRIS_FW_START_ADDR		0x0
-+
- /* Detect Gen2 firmware by scanning the blob for:
-  *   QC_IMAGE_VERSION_STRING=<version>
-  * and then checking:
-@@ -171,6 +187,72 @@ static void iris_detect_firmware(struct iris_core *core, const char *fw_name,
- 	core->iris_firmware_desc = desc;
- }
- 
-+static void iris_reset_cpu_no_tz(struct iris_core *core)
-+{
-+	struct iris_firmware_state *state = dev_get_drvdata(core->fw_dev);
-+
-+	writel(0, core->reg_base + WRAPPER_FW_START_ADDR);
-+	writel(state->mem_size, core->reg_base + WRAPPER_FW_END_ADDR);
-+	writel(0, core->reg_base + WRAPPER_CPA_START_ADDR);
-+	writel(state->mem_size, core->reg_base + WRAPPER_CPA_END_ADDR);
-+	writel(state->mem_size, core->reg_base + WRAPPER_NONPIX_START_ADDR);
-+	writel(state->mem_size, core->reg_base + WRAPPER_NONPIX_END_ADDR);
-+
-+	/* Bring XTSS out of reset */
-+	writel(0, core->reg_base + WRAPPER_TZ_XTSS_SW_RESET);
-+}
-+
-+static int iris_set_hw_state_no_tz(struct iris_core *core, bool resume)
-+{
-+	if (resume)
-+		iris_reset_cpu_no_tz(core);
-+	else
-+		writel(WRAPPER_XTSS_SW_RESET_BIT, core->reg_base + WRAPPER_TZ_XTSS_SW_RESET);
-+
-+	return 0;
-+}
-+
-+static int iris_boot_no_tz(struct iris_core *core)
-+{
-+	struct iommu_domain *domain = iommu_get_domain_for_dev(core->fw_dev);
-+	struct iris_firmware_state *state = dev_get_drvdata(core->fw_dev);
-+	int ret;
-+
-+	ret = iommu_map(domain, IRIS_FW_START_ADDR,
-+			state->mem_phys, state->mem_size,
-+			IOMMU_READ | IOMMU_WRITE | IOMMU_PRIV, GFP_KERNEL);
-+	if (ret) {
-+		dev_err(core->fw_dev, "could not map video firmware region: %d\n", ret);
-+		return ret;
-+	}
-+
-+	state->mapped = true;
-+
-+	iris_reset_cpu_no_tz(core);
-+
-+	return 0;
-+}
-+
-+static int iris_fw_unload_no_tz(struct iris_core *core)
-+{
-+	struct iommu_domain *domain = iommu_get_domain_for_dev(core->fw_dev);
-+	struct iris_firmware_state *state = dev_get_drvdata(core->fw_dev);
-+	size_t ret;
-+
-+	writel(WRAPPER_XTSS_SW_RESET_BIT, core->reg_base + WRAPPER_TZ_XTSS_SW_RESET);
-+
-+	if (state->mapped) {
-+		ret = iommu_unmap(domain, IRIS_FW_START_ADDR, state->mem_size);
-+
-+		if (ret != state->mem_size)
-+			dev_err(core->fw_dev, "failed to unmap firmware\n");
-+		else
-+			state->mapped = false;
-+	}
-+
-+	return 0;
-+}
-+
- static int iris_load_fw_to_memory(struct iris_core *core)
- {
- 	const struct iris_firmware_desc *desc = NULL;
-@@ -209,8 +291,18 @@ static int iris_load_fw_to_memory(struct iris_core *core)
- 
- 	memset(mem_virt, 0, res_size);
- 
--	ret = qcom_mdt_load(dev, firmware, fw_name,
--			    IRIS_PAS_ID, mem_virt, mem_phys, res_size, NULL);
-+	if (!core->fw_dev)
-+		ret = qcom_mdt_load(dev, firmware, fw_name,
-+				    IRIS_PAS_ID, mem_virt, mem_phys, res_size, NULL);
-+	else {
-+		struct iris_firmware_state *state = dev_get_drvdata(core->fw_dev);
-+
-+		state->mem_phys = mem_phys;
-+		state->mem_size = res_size;
-+
-+		ret = qcom_mdt_load_no_init(dev, firmware, fw_name,
-+					    mem_virt, mem_phys, res_size, NULL);
-+	}
- 
- 	if (!ret)
- 		iris_detect_firmware(core, fw_name, mem_virt, res_size, desc);
-@@ -233,6 +325,14 @@ int iris_fw_load(struct iris_core *core)
- 		return ret;
- 	}
- 
-+	if (core->fw_dev) {
-+		ret = iris_boot_no_tz(core);
-+		if (ret)
-+			dev_err(core->dev, "boot failed: %d\n", ret);
-+
-+		return ret;
-+	}
-+
- 	ret = qcom_pas_auth_and_reset(IRIS_PAS_ID);
- 	if (ret)  {
- 		dev_err(core->dev, "auth and reset failed: %d\n", ret);
-@@ -257,10 +357,32 @@ int iris_fw_load(struct iris_core *core)
- 
- int iris_fw_unload(struct iris_core *core)
- {
-+	if (core->fw_dev)
-+		return iris_fw_unload_no_tz(core);
-+
- 	return qcom_pas_shutdown(IRIS_PAS_ID);
- }
- 
- int iris_set_hw_state(struct iris_core *core, bool resume)
- {
-+	if (core->fw_dev)
-+		return iris_set_hw_state_no_tz(core, resume);
-+
- 	return qcom_pas_set_remote_state(resume, 0);
- }
-+
-+int iris_fw_init(struct iris_core *core)
-+{
-+	struct iris_firmware_state *state;
-+
-+	if (!core->fw_dev)
-+		return 0;
-+
-+	state = devm_kzalloc(core->fw_dev, sizeof(*state), GFP_KERNEL);
-+	if (!state)
-+		return -ENOMEM;
-+
-+	dev_set_drvdata(core->fw_dev, state);
-+
-+	return 0;
-+}
-diff --git a/drivers/media/platform/qcom/iris/iris_firmware.h b/drivers/media/platform/qcom/iris/iris_firmware.h
-index e833ecd34887..b416ecb90d11 100644
---- a/drivers/media/platform/qcom/iris/iris_firmware.h
-+++ b/drivers/media/platform/qcom/iris/iris_firmware.h
-@@ -8,8 +8,16 @@
- 
- struct iris_core;
- 
-+struct iris_firmware_state {
-+	phys_addr_t mem_phys;
-+	size_t mem_size;
-+	bool mapped;
-+};
-+
-+int iris_fw_init(struct iris_core *core);
- int iris_fw_load(struct iris_core *core);
- int iris_fw_unload(struct iris_core *core);
- int iris_set_hw_state(struct iris_core *core, bool resume);
- 
-+
- #endif
-diff --git a/drivers/media/platform/qcom/iris/iris_probe.c b/drivers/media/platform/qcom/iris/iris_probe.c
-index 3c6c170a3d75..d03d19cb7edb 100644
---- a/drivers/media/platform/qcom/iris/iris_probe.c
-+++ b/drivers/media/platform/qcom/iris/iris_probe.c
-@@ -15,6 +15,7 @@
- #include "iris_buffer.h"
- #include "iris_core.h"
- #include "iris_ctrls.h"
-+#include "iris_firmware.h"
- #include "iris_instance.h"
- #include "iris_vidc.h"
- 
-@@ -257,9 +258,17 @@ static int iris_init_cb_devs(struct iris_core *core)
- 
- 	core->p_dev = dev;
- 
-+	dev = iris_create_cb_dev(core, "video-firmware");
-+	if (IS_ERR(dev))
-+		goto unreg_np_dev;
-+
-+	core->fw_dev = dev;
-+
- 	return 0;
- 
- unreg_np_dev:
-+	if (core->fw_dev)
-+		platform_device_unregister(to_platform_device(core->fw_dev));
- 	if (core->np_dev)
- 		platform_device_unregister(to_platform_device(core->np_dev));
- 	core->np_dev = NULL;
-@@ -273,6 +282,8 @@ static void iris_deinit_cb_devs(struct iris_core *core)
- 		platform_device_unregister(to_platform_device(core->p_dev));
- 	if (core->np_dev)
- 		platform_device_unregister(to_platform_device(core->np_dev));
-+	if (core->fw_dev)
-+		platform_device_unregister(to_platform_device(core->fw_dev));
- }
- 
- static int iris_register_video_device(struct iris_core *core, enum domain_type type)
-@@ -376,6 +387,8 @@ static void iris_remove(struct platform_device *pdev)
- 	v4l2_device_unregister(&core->v4l2_dev);
- 
- 	iris_unreserve_iova_region(core->dev, core->iova_state);
-+
-+	iris_deinit_cb_devs(core);
- }
- 
- static void iris_sys_error_handler(struct work_struct *work)
-@@ -454,9 +467,13 @@ static int iris_probe(struct platform_device *pdev)
- 	if (ret)
- 		goto err_unresv_iova_region;
- 
-+	ret = iris_fw_init(core);
-+	if (ret)
-+		goto err_destroy_cb_devs;
-+
- 	ret = v4l2_device_register(dev, &core->v4l2_dev);
- 	if (ret)
--		goto err_unresv_iova_region;
-+		goto err_destroy_cb_devs;
- 
- 	ret = iris_register_video_device(core, DECODER);
- 	if (ret)
-@@ -491,6 +508,8 @@ static int iris_probe(struct platform_device *pdev)
- 	video_unregister_device(core->vdev_dec);
- err_v4l2_unreg:
- 	v4l2_device_unregister(&core->v4l2_dev);
-+err_destroy_cb_devs:
-+	iris_deinit_cb_devs(core);
- err_unresv_iova_region:
- 	iris_unreserve_iova_region(dev, core->iova_state);
- 
+Stephan Gerhold (1):
+      media: iris: add firmware loading in EL2
 
--- 
-2.34.1
+ arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dts |   8 ++
+ drivers/media/platform/qcom/iris/iris_core.h      |   2 +
+ drivers/media/platform/qcom/iris/iris_firmware.c  | 126 +++++++++++++++++++++-
+ drivers/media/platform/qcom/iris/iris_firmware.h  |   8 ++
+ drivers/media/platform/qcom/iris/iris_probe.c     |  21 +++-
+ 5 files changed, 162 insertions(+), 3 deletions(-)
+---
+base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+change-id: 20261202-topic-sm8650-el2-iris-9e43e3ba23e0
+prerequisite-message-id: <20261120-add_iommu_ranges-v8-0-d90486973b73@oss.qualcomm.com>
+prerequisite-patch-id: 99bdcac6ebf8b12961e5288bad65e7cd62888f91
+prerequisite-patch-id: 5ea5af6f15d0c88dab1b192d74ef4cd938e69227
+prerequisite-patch-id: 792dd9c2022019b38a169cb1e6ab84d87316b833
+prerequisite-patch-id: cda71b749bf72bc68adae87d8a34bbbb9aecc5f7
+prerequisite-message-id: <20261119-iris-handle-unbind-v3-0-52d467a13907@oss.qualcomm.com>
+prerequisite-patch-id: ea985fc3b351931adea7940855e5219be3a2bed0
+prerequisite-patch-id: 5b6c27159dcaa5c06b59ed92ad39824e002a9f93
+prerequisite-patch-id: d9bd004033c1a7b4f02f5fc1390a5e21ee6b38c7
+prerequisite-patch-id: a2ea5644cca938dfb766227030f1200fe9e08cdc
+prerequisite-change-id: 20260701-vpu_iommu_iova_handling-556e969a1f1c:v7
+prerequisite-patch-id: e1330b5a848460d14cd6574877fcf607d269d9a1
+prerequisite-patch-id: 20d099e89443a097b9ec5b297f0129d9874ca54b
+prerequisite-patch-id: 2a36ab03d78d8e9c19c900e203b05739a9fd1123
+prerequisite-patch-id: dfda0feb821780a590738c201122de76d537e599
+prerequisite-patch-id: b8676ee747123905b4a1818b6e6c41df0ab2b103
+prerequisite-patch-id: 54d5a2f9c8c8e18e9bdf0e60035324c4966182fc
+prerequisite-patch-id: e34741f76b6919db19236ead27c966b789736e66
+prerequisite-patch-id: 359d24229ad496633892e70b1cf88c2d88dfad24
+prerequisite-patch-id: f6d197d4cffc20ab304ee3c206dd8061d37af192
+prerequisite-patch-id: 3e5fe6ef2271be5263a4bf7ffbd77b0996037b27
+prerequisite-patch-id: e051524017c9f39f8593fb9d2e982e6a4c39fb35
+prerequisite-patch-id: 1b4863f7a7f3a8390c825d76805e8e99de97a2a7
+
+Best regards,
+--  
+Neil Armstrong <neil.armstrong@linaro.org>
 
