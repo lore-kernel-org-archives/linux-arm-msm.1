@@ -1,88 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205143;
-	b=FASY8qI69eufOGL/9SkOghsc+s1GbJsDkNdlikAVYRynuQRDT5pmgSWN+2tefjS7JNPq
-	 g7iFkkLPtdWYQsTi9AzXhyMESMce85zoOK0fy+Ion8/Olrjb9GyESHHSnWzPyTvPsLGEA
-	 Aas4jbzmSiOzvEcKPPvmz8W+sGSvIrbW1Qqm5T4fF3bmPZbQ0JP/TSKVwxPYhcC+pza+E
-	 c/O0M2PNpSiwQ8s6axPUtPRgdXQc9HPM5itJ3yI3EYtgypXsZUpaVewVoMppqbn12jU1A
-	 Bebxo4gLLCEm3d6GC7DWgLZTbLYi1F0MEU6kWqFElQPmN206Tg3/7YweyW4jT4XTI2g==
+	t=1796205284;
+	b=QFNlS9fCDBYR3EF+vXcXFYh2IvwW7guP76dubS7yHe1KeIYDcEUNtiRoIarQhylRS+fj
+	 digOqt+SVXn+xPzYYXTY4L8gP6RTZy8yn3G3K/qmwCWIiZ7WWNmTe3inhitzDB4LQsEGw
+	 +QFNFEcaIHJTZoqOpa7LArUgq2lF1Ix6M1i3Bwod45V/NUlSZhC32CXZYFOlsBOtnqhvK
+	 DrGuu2fPlasYriNKbt9fEXqP9LuaDG5ShmHqyPXsg2iRqfdpm7R4TSi4brH2sWvtfmsI9
+	 fG0BA8QzluxrBzRLkZBVcX/0he4h+6aRPsfZ8gyoJs9MflcD4XxY7LW/AwjDBxHGOGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205143;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=wo9/5LjLXNxwDiV6tWQqWXw+kYGGvmbuoJGqhT+Wrcg=;
-	b=av3rDSXiw47RB8dnvFaaL2ig5KrIIKCl4bZhgNr8faFeMXN7bXNH6fUbGJLVHqLDniCr
-	 MWPJ5pAx+PpLB0fDwujsz4XfYR57hXS3IB3hEQlf46DOmPTRt62Wu4VOdDqfERuQC4Ate
-	 FtTt56tz1Bkocg/0zdXmPdcAYwlsKTDOgAzddz7JohU5hubEjKxokelfXEsv/YrE/eyID
-	 93CARFopkNKeNHg12N7Qbe1teb6auQU46NAPBq+tkp9DGe/ztfAIiWddVZz3V7RLwxUiR
-	 hEFfgbekxeLuDpfPR+FQwaFYNCxlr/o3/TqoxD/9GWVtnC274ZpCEghuaaBcQN0rErw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205284;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=m4RECwAggg/TyT8pV5JP/DdvBHIlROOXcCKplBR0MDI=;
+	b=Geyxt5wc1jc1nvJ+GxbTsbUxRO8K4U1g2E0SR7H3Qn5zH/wdDovL1ieZT7tWk2iim1ml
+	 LhJafU6KAD8/PYJ2oMizjwk7KZ5jbU41xkiV6ali3GuPVNYQU2krme49LJ/hyBOuUpq+h
+	 I14bYVrqxYiixwRq1DrhazOgiAw97mE0Zp/JsVxicFzZtpDfhX1Efvu1OVHuI166l7NgZ
+	 6YvbnSaYmET6J9NdH61GYn5ogDBdryz3OOS/3K91HKqvc6oRCBifXffSqjCG8kWmJeYZk
+	 6+/7P7lalLayzBGYh3d0oFPjJLjahn4DLTo+hHv4ycdk03smZjNWAYY5LmYpJ3/bLuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ux06giPE;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B57AE606A687
-	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 09:52:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B57AE606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	dmarc=pass header.from=mail.zgclab.edu.cn;
+	spf=pass smtp.mailfrom=mail.zgclab.edu.cn;
+	dkim=pass header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b="O25/gG8C";
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EA268606A322;
+	Wed,  2 Dec 2026 09:54:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA268606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.zgclab.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.zgclab.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ux06giPE
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so118631495e9.1
-        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 01:52:22 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=O25/gG8C
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796205141; x=1796809941; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wo9/5LjLXNxwDiV6tWQqWXw+kYGGvmbuoJGqhT+Wrcg=;
-        b=ux06giPEThS1XwxUmle2f6BvdYMyxtA8rTASEJZofgOCdV6kPT0q4JRBa4Ech1irRx
-         9VKKjH5Hpf3VRx9UfUlk4Jz9+kjVKNHeHMc5zDMCXzVfYPgYiaiWBggegAqSdjv+JbkF
-         zgxBkSdoabUDtHWg57nC5e6KkcE9CYy/PRSges0n9bDVugiCVeZ17M7SLPjxjwUpouXj
-         ICqJzma5Ayll+BBBsJac/5d7jrljn1sj6Zl0ZtW4URoD9iu6LAOGN4U+UY7j6hW69nkz
-         9tDZWnT+nzA9WgjHkHFz4dZbLgTxajxncYih7MdwpN1vjR0AjxDQMBor2Uv9GnHkZSti
-         evOQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796205141; x=1796809941;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wo9/5LjLXNxwDiV6tWQqWXw+kYGGvmbuoJGqhT+Wrcg=;
-        b=HnKW4Oc4D+ABeJV6LjVdxqkLAwIikvMx/fxBwAB8AZ1QldteTbKwnqiyth5/lQxizG
-         eU813YKyySBUTn6tdmZKEcfx4gl97g7J88tH0nJ/bEj2XTWEFJujWFpbdyhqUl/9r/F7
-         ck6Phow0DWgy9YBtkA2TnqBkH/G16DWjB2mgWifAXH/BLfiUlRci0VZm69h0aSr3xPNz
-         Ig2ZicQoNPt2HxydEvNRHH28NORdhIROahlL6ljaFdjeztAzmsYdI1lAd9S1Sl/CQOVU
-         /QuX82Xl1VCvIwkNQfgnt3duVIv+17hJ3akvASoWUB9scrt6p3Z3zqCUW8RHGNZIpylr
-         Cblg==
-X-Forwarded-Encrypted: i=1; AL+hErENPenSIQRfO0y7y6H+SzBC9y088uvoZWloq172VrSTbCJ+Ud30by3+236nQd1yDzKgOVmCwqobozBZtw6r@vger.kernel.org
-X-Gm-Message-State: APuU4Z8dhJJKxxXG/29KqbY6+MLirdpdaSfqR6KWkWSn994NMHeuBCDF
-	gne6jMhTVq9xZFnBVpGQlOWK9fKMbjpr0gRZe/z8hmA23yC2jx69t6qDw4gWmXMrNaM=
-X-Gm-Gg: AZFdTZdmGV4mfLaa8uvO5R18FyKfvrUvo3ij44MYHKqvW5mkeIjcvqoITuj11iI2sCW
-	Ao19lPavojuKproG7CozQPA0PAEQjd6dUTY+uoaQHLFID5GSd9s4PZHe1iUURBCfK2eH/drNnRK
-	1QDHo6KcfYbKwl0H2K6P+KQlC+d80aeqm5gjCYR/ID35IIRRgDsmPILSQ0WDL+307PWoJkuRKxY
-	6mOQiMvdMQSvhjp7CR3Ue3lhc3h+AiDuf+HzcFw0upVCgC8VeSPM8xjoTZTmM+AiBINFBlttbvm
-	YQzc/1mBiGblFUaX5ibe3ynR+iwxYudiCSYjr2YFp4RcAem9MO264Gkg8wXmpqfzirKP/OD1ENi
-	w443H/Lw581MvMzA+3POenIEAQxDGZ0EdnKAYvdZcOjkXKjYoqIxEj1ODKC7I8lIFd8eyk9tyVx
-	S15h0ad67CK06rCvXmq54M6NAjmRPMPu5kQJ8l2USr3Lj9vJUCkjT11J+c6vQxbyQsCoMCXmWtN
-	Z4poxuzAJlsZDrbIuhdvlyy2UuoIeIqd1/TUjLECpi1wFf2sNqLQ+G+yeq/45uG5J4dkynvbTHR
-	PhO7jAvK/+8ElM7umla5iK1rUcj63dZKiZywhBzQLWRDzMV5yFd4J4ER8QJCClap5C9UeYo=
-X-Received: by 2002:a05:600c:4f42:b0:4bb:5c5c:8130 with SMTP id 5b1f17b1804b1-4bb8881c726mr1005444885e9.5.1796205140990;
-        Wed, 02 Dec 2026 01:52:20 -0800 (PST)
-Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b3a7sm1201505885e9.3.2026.12.02.01.52.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 01:52:20 -0800 (PST)
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Date: Wed, 02 Dec 2026 10:52:16 +0100
-Subject: [PATCH 2/2] arm64: dts: qcom: sm8650-valve-deckard: enable iris
+	d=mail.zgclab.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=m4RECwAggg/TyT8pV5JP/DdvBHIlROOXcCKplBR0MDI=; b=O25/gG8CME0lh
+	uYdiIhOBnOcjwBbZFY/M+6KulgKnW4kGwTnb+p3elm4Zkv6RAJJb8urI2r7RrKOk
+	q9CIJhjApCuTtOFwlnpwSvmBAtVbX0PYHqFzqShuWecJ7ukds4HxYh4678tuZ574
+	Nw20TIxBRqKZK69e2yZVeNQwo+vKlw=
+Received: from qaic_v2_final.eml (unknown [58.206.202.11])
+	by web4 (Coremail) with SMTP id ywQGZQBXEwHR6g9r9QN0Ag--.23707S2;
+	Wed, 02 Dec 2026 17:54:25 +0800 (CST)
+From: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
+To: Jeff Hugo <jeff.hugo@oss.qualcomm.com>, Carl Vanderlip <carl.vanderlip@oss.qualcomm.com>
+Cc: Oded Gabbay <ogabbay@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>, Christian König <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2] accel/qaic: hold dma_resv lock when mapping imported buffers
+Date: Wed, 02 Dec 2026 17:53:54 +0800
+Message-ID: <179620523445.1748.9890336734113660703@mail.zgclab.edu.cn>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -92,67 +55,75 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-topic-sm8650-el2-iris-v1-2-18a504583922@linaro.org>
-References: <20261202-topic-sm8650-el2-iris-v1-0-18a504583922@linaro.org>
-In-Reply-To: <20261202-topic-sm8650-el2-iris-v1-0-18a504583922@linaro.org>
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- devicetree@vger.kernel.org, Neil Armstrong <neil.armstrong@linaro.org>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=797;
- i=neil.armstrong@linaro.org; h=from:subject:message-id;
- bh=UoTOQ5a7kN0zU3AjHefgLGxAmngXC4Q76OQs1F95He4=;
- b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrD+pSQ7WdF/lHqmv10XlQZ+Puvj2zs0Dr4emmewsn
- TDV1wOKJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaw/qUgAKCRB33NvayMhJ0asaEA
- CBrtXqcno4W2s2w9ISA8sbpFNjkPiXP7UEuQy/chj8naoagOdjCoIanO5LeNskuEHhI6wfLxM5v2OC
- XbTmyvID72lpQ5WPbfkVsHStvZ67JEhL+h7KZeaNNkM+OmalUjlmgiF7t6dQju2mfNtwoRVqk9ZO2o
- su0d+Aq4JJgmAUXX/QJ7rf2cI68RZ9YLw6s3jnRUczLvNdV85QNVVqdX8iIsVnjEScOPfecCCWsmF9
- NDF97a4CsPxRZPxqrzOORULTE5vI/r0wL9AJn1LPeLogjEDqMVs3w6/OOlRm13+tYokbpmsL7yk9fR
- vB1B/mfUr4aUuniQOcmVVuawC3HRnb2fIyBCp7ovt7K5REm7t7HS1JSVkjORoWJNh/rByj9cnM/sRP
- DGxyXGWKSz/2BNC8CEfx5kRbZIQZr71rBtW5ur4OSaO2eW9YQ/7RtL9DjseKRgvEHf7bAZ9yd+9gJe
- z7dHq0ubRcsMZagBg0IL6jLEigZmg4r/i+SOawACzu5yZp0IN9kgK2MnXbJaNBen569F3MkqzPdfRu
- G7+wp56Rvg6k5Xr7PwwnWazvqKzmZF8E079piO2oRSr5cmGaDbUavg9qfh+kOrz+i2fc3O6FFK0q80
- UW7V2srUqQ+8n0MOlHZ/gNgg6k1meLCoIcZzYsd9Ji34Q/idgzIGRzvxO2nA==
-X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
- fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:ywQGZQBXEwHR6g9r9QN0Ag--.23707S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7ZF15Gry8CrW7tw43tF1fWFg_yoW8uF4UpF
+	WFgr9rCrZ0qrWUZFWUZ3yUGr1Y9w4Yk345uF4DJa4fZFn8WrnIqr18KFnxAFn8Wr9rAF90
+	vr17uwn3ur9rAF7anT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPqb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2kKe7AKxVWUXVWUAwAac4AC62xK8xCEY4vEwIxC
+	4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7
+	IYx2IY67AKxVWUXVWUAwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4U
+	M4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14v26r1q6r43Mx
+	kIecxEwVAFwVW8uwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s02
+	6c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw
+	0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvE
+	c7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14
+	v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x
+	07bF18QUUUUU=
+X-CM-SenderInfo: pzdqwxbusqjlo62juzldeovvfxof0/1tbiAQQJD2sP2tohsQAAs3
 
-Enable iris with the video firmware iommu to allow starting the
-firmware from EL2.
+qaic_prepare_import_bo() maps an imported dma-buf with
+dma_buf_map_attachment() and qaic_unprepare_import_bo() unmaps it with
+dma_buf_unmap_attachment().  Those are the locked variants: the dma-buf
+locking convention requires importers to hold the buffer's reservation
+lock when calling them, and both assert it via dma_resv_assert_held(),
+i.e. lockdep_assert_held() on attach->dmabuf->resv.
 
-Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+qaic calls both without holding the reservation lock, so on a
+lockdep-enabled kernel every slice attach/detach against an imported
+buffer trips the lockdep assertion (a WARNING with a backtrace).
+
+Use the dedicated dma_buf_map_attachment_unlocked() and
+dma_buf_unmap_attachment_unlocked() helpers, which take the reservation
+lock around the map and unmap calls.
+
+Fixes: ff13be830333 ("accel/qaic: Add datapath")
+Signed-off-by: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
 ---
- arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dts | 8 ++++++++
- 1 file changed, 8 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dts b/arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dts
-index 6e7a8606d179..24a32400dd8e 100644
---- a/arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dts
-@@ -1004,6 +1004,14 @@ eeprom@50 {
- 	};
- };
+Changes in v2:
+- Use dma_buf_map_attachment_unlocked() and
+  dma_buf_unmap_attachment_unlocked() instead of open-coding
+  dma_resv_lock()/dma_resv_unlock() (suggested by Jeff).
+
+ drivers/accel/qaic/qaic_data.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/accel/qaic/qaic_data.c b/drivers/accel/qaic/qaic_data.c
+index ee35e13091b3..1fd24418f6f4 100644
+--- a/drivers/accel/qaic/qaic_data.c
++++ b/drivers/accel/qaic/qaic_data.c
+@@ -895,7 +895,7 @@ static int qaic_prepare_import_bo(struct qaic_bo *bo, struct qaic_attach_slice_h
+ 	struct sg_table *sgt;
+ 	int ret;
  
-+&iris {
-+	status = "okay";
-+
-+	video-firmware {
-+		iommus = <&apps_smmu 0x1942 0x0000>;
-+	};
-+};
-+
- &pcie0 {
- 	wake-gpios = <&tlmm 96 GPIO_ACTIVE_HIGH>;
- 	perst-gpios = <&tlmm 94 GPIO_ACTIVE_LOW>;
-
--- 
-2.34.1
+-	sgt = dma_buf_map_attachment(obj->import_attach, hdr->dir);
++	sgt = dma_buf_map_attachment_unlocked(obj->import_attach, hdr->dir);
+ 	if (IS_ERR(sgt)) {
+ 		ret = PTR_ERR(sgt);
+ 		return ret;
+@@ -936,7 +936,7 @@ static int qaic_prepare_bo(struct qaic_device *qdev, struct qaic_bo *bo,
+ 
+ static void qaic_unprepare_import_bo(struct qaic_bo *bo)
+ {
+-	dma_buf_unmap_attachment(bo->base.import_attach, bo->sgt, bo->dir);
++	dma_buf_unmap_attachment_unlocked(bo->base.import_attach, bo->sgt, bo->dir);
+ 	bo->sgt = NULL;
+ }
+ 
 
