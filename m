@@ -1,72 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796190395;
-	b=oKwE66EsoiBVkDo6cRztYlHJiVtssVAVmvu5m4MPivkvHRjms4WU/LSNoau9w0qeZ5CR
-	 qNDjyqsGqoRe0dtJjztJRuCAbdvxwVwU6nLILS9u4of6NBryZ1CaVaG6XXtKhMRJpK6MB
-	 Pk0DySFZZa9OiYtZlc/VeSJUD2TCxbn+xCyvyEuaQLSyUFKMg8N6RmstL1tXpV9HTs1z1
-	 HrgHgZAdypwhZrEltVjH09D0QAOeKn1sz98mOZ0/Y3OEBxi3fJMabaWxk2cHoyjs1hyLw
-	 jDp2hMnBS5Qi+Me98kkJ/SjKQWLpwak7d7mICvbeyPzK1Nd5v/MeB6t6hO4BUmi3pug==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796190395;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
-	 X-ZohoMailClient;
-	bh=AII/WK/zSy9rRMdNlM4LypKtpr6pb4PkVgCQoa13bzo=;
-	b=rVKLL+/O5BcVeZb5qa4Pa161HscG51hpqQsRQwjTI8ZGik6hXMy8NXm73zwEiVLqjqA4
-	 XNG7E+HdjAfgr4i2yWVOSRi+tRsCNNNVk/P1b5qi3Go9Nu1Vsk14LH9IzSsiWg3elKuBs
-	 ex8edN7qHSvNvlZ8JpSpWW1c3i+nkxLbLKCCdqVWZAolIF2z8n/lL/EOhVLHno3cifacN
-	 WtCIxrkZNPACZBV6WpKn6IC9DYm5R1GdDWr4NDechLTy75/p4Axyu2gDuY7ulWE19rIba
-	 a8c/4HUHoGVLoAcq3yEatNMm+sO47cCWHCJjLRQK5lfVaIO3yTXrX/rAExm51cE4oug==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=DtDM+DRt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796190667;
+	b=2N78NVHRNt+nFFh6x//zq3iD5Vi6gFFr0Put7ahh4LDyQ5FseVZfgeGy/S7mFqkk3+3H
+	 XNg425fM6aSzt1Hv2rzMuBi6CNunzRlG4e7mgahxvLxtbDiffp1wUQSLMS5TzhsKi7EvS
+	 6dKmpsDUMhP8vuo5R4yBQpp4eEIO7maLwqjL+5s4Z9q1nDeA/QqUrPglyebavLpr3vC49
+	 5KDMmtBIvCGixhBVaeyQGyNLok425pwtG1kmzD/1B8bQuQy8SFGFq93luVH9ZFOUjfD/K
+	 IjXpLj4mPtJYO6yJ4Dn+cJubXaOnlFo35PF7SuKexZXZ2Pd04A2Yb/ScQlhFofPGlng==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796190667;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=RhDWhZSUEr7wlqZZiHzRqWBQfjzOCRND6t8eq+9z7bI=;
+	b=XVAYsZnuTboWbUKNWJez/+E7wlieyyS/g/pMDbbZ3miGSnEexoAv9N7NZqWjsdHeq0me
+	 qpV8xSVhCiYom/fK3VDChQBgDkLnfcQsymDrfWibGwfH0YxSnmUTyaYUZpekY8d2UoTTc
+	 nCzRlhGq6WanRRvfmnU/JPv4ub5sZYXw47JVl+8kESEOOwQ1zz3akin8QbzaG7Odzayhh
+	 ReTxevI2Flr0C4O+X3RVT6fv6gEV6wUcVNPej/+yP3063uYew2YmpRxv8NCcbs3fpZ3AC
+	 f2huqbAsA/XVGyWrrCQbo/1yreX3b2OD836rw6CCawgB/FoA5IfeHCl40gE6ZDPWR3A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QlBLmBcR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D128A606A33D;
-	Wed,  2 Dec 2026 05:46:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D128A606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 358ED606A331;
+	Wed,  2 Dec 2026 05:51:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=DtDM+DRt
-ARC-Seal: i=1; a=rsa-sha256; t=1796190348; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=G2ciWuvuRdUrMjh34w/amdpb+aTTYOB4b1r8tCrBNBaPmHI7q88S3PqDgTtnNgxBcop3UpmgLLffxCgB0QNuRqQU7iDyJXzGljbl6kRpTB1bsMPvjHEVw9PFnMTnl0rUBWEIkYXAWKJmq44lsPMI7ipdMFkGvGnLfnUJDmPKhOM=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796190348; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=AII/WK/zSy9rRMdNlM4LypKtpr6pb4PkVgCQoa13bzo=; 
-	b=B1HgKXTxN9KGNrV/rtF9iEwd6ldraW7s4tURVemsi4cHsczaTxcNs+7QFFyLVsTqPrh9FiGtc3VwjdPrR2ocAVrm+n1qyOQvAW95b6S1A/7OioKDuWUSBR9KKpT2UrYAPNYxN0E+j1Ui+wLOBJSu8yg1XFOGCb7fGgElzWZ76Hs=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
-	dmarc=pass header.from=<sebastian.reichel@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=DtDM+DRt/Hq9drlKIMKRvCVfRb4TsIybSoPYgZuF4nVkrARl8nyICaYbko85Zz0focm80o5IqS85LzJIen/2HEiFFQ2kFvrUShsuRuk73ogoyoSsrzrofPlg4dd8Jksqi5Dz7jIIdF8zwyhkAecOjH5mINyQMRwRW5d0tcEbslw=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=AII/WK/zSy9rRMdNlM4LypKtpr6pb4PkVgCQoa13bzo=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796190346904165.2784218983361;
-	Tue, 1 Dec 2026 21:45:46 -0800 (PST)
-Received: by venus (Postfix, from userid 1000)
-	id A8F7518205A; Wed, 02 Dec 2026 03:56:41 +0100 (CET)
-Date: Wed, 2 Dec 2026 03:56:41 +0100
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: david@ixit.cz
-Cc: Abel Vesa <abelvesa@kernel.org>, 
-	Alexey Minnekhanov <alexeymin@minlexx.ru>, Bjorn Andersson <andersson@kernel.org>, 
-	Casey Connolly <casey.connolly@linaro.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
-	Markus Rathgeb <maggu2810@mailbox.org>, Rob Herring <robh@kernel.org>, Robin Snyders <robin@snyders.xyz>, 
-	Wesley Cheng <quic_wcheng@quicinc.com>, Richard Acayan <mailingradian@gmail.com>, 
-	devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-pm@vger.kernel.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH v3 04/12] power: supply: qcom_smbx: Stop clearing
- software control select
-Message-ID: <aw-Iwgd3mBTWXCMh@venus>
-References: <20261121-pmi8998-vbus-v3-0-91ba2e61a877@ixit.cz>
- <20261121-pmi8998-vbus-v3-4-91ba2e61a877@ixit.cz>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QlBLmBcR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 379FA1F000C1;
+	Wed,  2 Dec 2026 05:51:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796190666;
+	bh=RhDWhZSUEr7wlqZZiHzRqWBQfjzOCRND6t8eq+9z7bI=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=QlBLmBcR3j8glw9UThALVig9vHWjAw714hNq1QHOD317z24oaDwx6QkxnRtmxpggA
+	 PGAPOJ6vuDw64qXX3UzBaXBhWn8Imdf3qlIekmJQ3+0onRTiSkea38+kPS3kCrJWhH
+	 ud3IailLdrMBLLcSuefayssXhEFCOOXaSIgDDZReVSwRW9F/sFdYfmg+nZP6ZBpDPV
+	 Aitt2Rh0kWrsYrt3wUsijO2C6EqX7etdO0tyke279mq0ggBmIWNs15NChvO+wjRqSH
+	 JR7bFxgoP+YeZQeAWB6nc0N+dBefDfdU20Ct0kFLi8fJV4/9zWsbEfAZrQARoLq2PP
+	 m9ntmwRPb6iyw==
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -76,123 +49,172 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ggj2bqfcuoajlczj"
-Content-Disposition: inline
-In-Reply-To: <20261121-pmi8998-vbus-v3-4-91ba2e61a877@ixit.cz>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.168.99
-X-ZohoMailClient: External
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v4] bus: mhi: host: pci_generic: Add MBIM-mode config
+ for generic SDX65
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Haipeng Lin <jimmie.lin@gmail.com>
+Cc: Manivannan Sadhasivam <mani@kernel.org>, 
+ Jeff Hugo <jeff.hugo@oss.qualcomm.com>, mhi@lists.linux.dev, 
+ linux-arm-msm@vger.kernel.org, daleyo@gmail.com, 
+ Johan Hovold <johan@kernel.org>, linux-kernel@vger.kernel.org
+In-Reply-To: <20261201-mhi-sdx65-mbim-rfc-v4-1-8dbf4ae54083@gmail.com>
+References: <20261201-mhi-sdx65-mbim-rfc-v4-1-8dbf4ae54083@gmail.com>
+Date: Wed, 02 Dec 2026 11:20:59 +0530
+Message-Id: <179619065985.121678.2467009720191804582.b4-reply@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6154;
+ i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
+ bh=KM6HEXJIIiPuJE2mcfc0DrAZ3lyCq9dgWY9IuSEe998=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrD7HHAxANKqEJ70wNEGWN1NUWpM2XZt2l6KVLt
+ jrUsXtywBOJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaw+xxwAKCRBVnxHm/pHO
+ 9bDPB/0dUd0Ryrhoq2uBqlKwbqBbfQ+Dcl0E+4QP+MG6IPlayK7Km2tbOKxjuIRXkQkKY1gFPzU
+ 8jDeMDkcNf2zbaMLlj8ySmtsZ/B6Zdoe+pSA0dGb1ijIjZ7bfT/HRM/R2mSEutx55dxm/+WUtxM
+ RCh3Rnz90b1QXm0BffOKAAl9tGn/aDP/gi/CGRTwc375YS/YAe/KeR7npzeRY4GC87PKaoABKlM
+ 5quY+Ur4VORFAMAtGNw+HWUWeMoqjHRx0vkA0/27tjb9iS9+3PZhwujjCha9uTrcnuj83nO46Vf
+ mQJ2rJ6ASEpSnTezV3m+httWUcWgcd0cuR3w9qmOgVHiBTZG
+X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
+ fpr=C668AEC3C3188E4C611465E7488550E901166008
 
-
---ggj2bqfcuoajlczj
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v3 04/12] power: supply: qcom_smbx: Stop clearing
- software control select
-MIME-Version: 1.0
-
-Hi,
-
-On Sat, Nov 21, 2026 at 11:37:58PM +0100, David Heidelberg via B4 Relay wro=
-te:
-> From: David Heidelberg <david@ixit.cz>
->=20
-> Charger should not touch OTG block registers now handled by the vbus
-> driver. This change stops clearing OTG_EN_SRC_CFG_BIT (software control
-> select).
->=20
-> Signed-off-by: David Heidelberg <david@ixit.cz>
+On 2026-12-01 21:39 -0500, Haipeng Lin wrote:
+> The Surface Pro 11 5G carries an SDX65 that enumerates with Qualcomm's
+> generic IDs (17cb:0308, subsystem 17cb:0308) but runs the MBIM-mode
+> firmware it ships with for Windows.
+> 
+> Control is MBIM only (the QMI channel never answers), and data on
+> channels 100/101 is framed as MBIM NTBs: the modem reports a WDA data
+> format of raw IP with MBIM aggregation, up to 32 KiB downlink.
+> 
+> The generic qcom-sdx65m entry names channels 100/101 "IP_HW0", which
+> binds mhi_net. mhi_net expects raw IP, so no data session can work.
+> The MBIM-mode modules in this driver name them "IP_HW0_MBIM" instead
+> which binds mhi_wwan_mbim.
+> 
+> Boards with a Qualcomm-ID modem in MBIM mode have so far been told
+> apart by subsystem ID, like the SC8280XP CRD's SDX55 (17cb:010c).
+> This modem carries the generic subsystem ID, so add a DMI match table
+> that overrides the configuration the PCI IDs selected, and list the
+> Snapdragon-based Surface Pro 11 5G machines there. DMI identity comes
+> from SMBIOS, which UEFI provides on this machine even when booted with
+> devicetree, so the same table serves DT and ACPI hosts.
+> 
+> There is no known way to query the modem for MBIM mode before the
+> channels are set up. As a limitation, a separate SDX65 using generic
+> IDs on a matching machine (e.g., via USB4 PCIe tunneling) would also
+> get the MBIM config.
+> 
+> Like the SC8280XP CRD entry, reuse the Foxconn SDX55 channel config
+> which works with this firmware. The MRU is 32 KiB to match the
+> modem's downlink aggregation size.
+> 
+> Tested on a Surface Pro 11 5G (Surface_Pro_with_5G_11th_Edition_2077,
+> modem firmware 260519-DE-2268f6b-00197) on a v7.3.4-based kernel:
+> ModemManager registers the modem on wwan0mbim0, uses wwan0 for data and
+> wwan0at0 for AT commands, and connects over LTE and 5G NR.
+> 
+> Suggested-by: Manivannan Sadhasivam <mani@kernel.org>
+> Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
 > ---
+> Hi Mani and Jeff,
+> 
+> As suggested in Mani's RFC reply this revision switches the machine
+> matching from the dt root compatible to a DMI match table. The Surface
+> Pro 11 exposes SMBIOS through UEFI even when booted with devicetree so
+> the same table serves DT and ACPI hosts.
+> 
+> I listed the four Snapdragon-based Surface Pro 11 5G SKUs. The Intel-
+> based SKUs are left out since I do not know whether they carry the same
+> module and have no way to test.
+> 
+> Jeff - due to significant changes in v4 I dropped your Reviewed-by from
+> v3. Please feel free to review v4's updated approach.
+> 
+> LLM was used to draft the MBIM configuration patch and assisted with
+> testing on device.
+> 
+> Thanks,
+> ---
+> Changes in v4:
+> - Match the machine by DMI instead of the devicetree root compatible,
+>   per Mani's suggestion, so ACPI hosts can use the same table.
+>   https://lore.kernel.org/mhi/179614425365.121678.10359650275079684909.b4-reply@b4/
+> - Match all four Snapdragon-based Surface Pro 11 5G SKUs by DMI SKU.
+> - Rebase onto mhi-next (v7.4-rc1 base).
+> - Retest on device with current modem firmware 260519-DE-2268f6b-00197.
+> - Link to v3: https://lore.kernel.org/r/20261120-mhi-sdx65-mbim-rfc-v3-1-20741d24da0c@gmail.com
+> 
+> Changes in v3:
+> - Drop RFC prefix
+> - No code changes
+> - Commit message updated to note limitation for SDX65 dongles on
+>   matching machines as raised by Jeff Hugo.
+> - OEM PK hash method ruled out in discussion: https://lore.kernel.org/all/088d0be9-5d45-4454-b160-efff83e7a647@oss.qualcomm.com
+> - Dropped Assisted-by trailer and clarified in cover letter per 7.4 guidance.
+> - Link to v2: https://lore.kernel.org/r/20261110-mhi-sdx65-mbim-rfc-v2-1-f1d71a5ac9ab@gmail.com
+> 
+> Changes in v2:
+> - Reuse modem_foxconn_sdx55_config instead of adding a channel table.
+>   This adds the DUN channel (tested: answers AT commands) and drops
+>   IPCR which is unused by the Surface Pro 11.
+> - Link to v1: https://lore.kernel.org/r/20261011-mhi-sdx65-mbim-rfc-v1-1-8089b4d33d5b@gmail.com
+> ---
+>  drivers/bus/mhi/host/pci_generic.c | 73 ++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 73 insertions(+)
+> 
+> diff --git a/drivers/bus/mhi/host/pci_generic.c b/drivers/bus/mhi/host/pci_generic.c
+> index a7c0af7c82b2..af9a0513ae6d 100644
+> --- a/drivers/bus/mhi/host/pci_generic.c
+> +++ b/drivers/bus/mhi/host/pci_generic.c
+> @@ -10,6 +10,7 @@
+>  
+>  #include <linux/delay.h>
+>  #include <linux/device.h>
+> +#include <linux/dmi.h>
+>  #include <linux/mhi.h>
+>  #include <linux/module.h>
+>  #include <linux/pci.h>
+> @@ -692,6 +693,19 @@ static const struct mhi_pci_dev_info mhi_foxconn_t99w760_info = {
+>  	.sideband_wake = false,
+>  };
+>  
+> +/* Generic SDX65 (17cb:0308) running MBIM mode firmware */
+> +static const struct mhi_pci_dev_info mhi_qcom_sdx65_mbim_info = {
+> +	.name = "qcom-sdx65m-mbim",
+> +	.fw = "qcom/sdx65m/xbl.elf",
+> +	.edl = "qcom/sdx65m/edl.mbn",
+> +	.edl_trigger = true,
+> +	.config = &modem_foxconn_sdx55_config,
+> +	.bar_num = MHI_PCI_DEFAULT_BAR_NUM,
+> +	.dma_data_width = 32,
+> +	.mru_default = 32768,
+> +	.sideband_wake = false,
+> +};
+> +
+>  static const struct mhi_channel_config mhi_mv3x_channels[] = {
+>  	MHI_CHANNEL_CONFIG_UL(0, "LOOPBACK", 64, 0),
+>  	MHI_CHANNEL_CONFIG_DL(1, "LOOPBACK", 64, 0),
+> @@ -1103,6 +1117,56 @@ static const struct pci_device_id mhi_pci_id_table[] = {
+>  };
+>  MODULE_DEVICE_TABLE(pci, mhi_pci_id_table);
+>  
+> +/*
+> + * DMI-based config overrides for modems advertising generic PCI IDs
+> + * that require a different configuration than the generic fallback.
+> + */
+> +struct mhi_pci_dmi_override {
 
-Acked-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+Let's use 'mhi_pci_dev_override' as we may end up extending this quirk for pure
+DT based platforms without SMBIOS. So the comment also needs rewording.
 
-Greetings,
+> +	const struct mhi_pci_dev_info *generic_info;
 
--- Sebastian
+Instead of comparing the generic_info pointer, you should compare the actual PCI
+IDs. So you need to have 'const struct pci_device_id' pointer here and populate
+the table with the actual device IDs needing the quirk.
 
->  drivers/power/supply/qcom_smbx.c | 14 --------------
->  1 file changed, 14 deletions(-)
->=20
-> diff --git a/drivers/power/supply/qcom_smbx.c b/drivers/power/supply/qcom=
-_smbx.c
-> index c6188c915703a..a4f5ffd3cd6e5 100644
-> --- a/drivers/power/supply/qcom_smbx.c
-> +++ b/drivers/power/supply/qcom_smbx.c
-> @@ -96,28 +96,16 @@
->  #define USBIN_ICL_CHANGE_RT_STS_BIT			BIT(6)
->  #define USBIN_SOURCE_CHANGE_RT_STS_BIT			BIT(5)
->  #define USBIN_PLUGIN_RT_STS_BIT				BIT(4)
->  #define USBIN_OV_RT_STS_BIT				BIT(3)
->  #define USBIN_UV_RT_STS_BIT				BIT(2)
->  #define USBIN_LT_3P6V_RT_STS_BIT			BIT(1)
->  #define USBIN_COLLAPSE_RT_STS_BIT			BIT(0)
-> =20
-> -#define OTG_CFG						0x153
-> -#define OTG_RESERVED_MASK				GENMASK(7, 6)
-> -#define DIS_OTG_ON_TLIM_BIT				BIT(5)
-> -#define QUICKSTART_OTG_FASTROLESWAP_BIT			BIT(4)
-> -#define INCREASE_DFP_TIME_BIT				BIT(3)
-> -#define ENABLE_OTG_IN_DEBUG_MODE_BIT			BIT(2)
-> -#define OTG_EN_SRC_CFG_BIT				BIT(1)
-> -#define CONCURRENT_MODE_CFG_BIT				BIT(0)
-> -
-> -#define OTG_ENG_OTG_CFG					0x1C0
-> -#define ENG_BUCKBOOST_HALT1_8_MODE_BIT			BIT(0)
-> -
->  #define APSD_STATUS					0x307
->  #define APSD_STATUS_7_BIT				BIT(7)
->  #define HVDCP_CHECK_TIMEOUT_BIT				BIT(6)
->  #define SLOW_PLUGIN_TIMEOUT_BIT				BIT(5)
->  #define ENUMERATION_DONE_BIT				BIT(4)
->  #define VADP_CHANGE_DONE_AFTER_AUTH_BIT			BIT(3)
->  #define QC_AUTH_DONE_STATUS_BIT				BIT(2)
->  #define QC_CHARGER_BIT					BIT(1)
-> @@ -811,18 +799,16 @@ static const struct smb_init_register smb_init_seq[=
-] =3D {
->  	  .val =3D VCONN_EN_SRC_BIT },
->  	/*
->  	 * Disable Type-C factory mode and stay in Attached.SRC state when VCONN
->  	 * over-current happens
->  	 */
->  	{ .addr =3D TYPE_C_CFG,
->  	  .mask =3D FACTORY_MODE_DETECTION_EN_BIT | VCONN_OC_CFG_BIT,
->  	  .val =3D 0 },
-> -	/* Configure VBUS for software control */
-> -	{ .addr =3D OTG_CFG, .mask =3D OTG_EN_SRC_CFG_BIT, .val =3D 0 },
->  	/*
->  	 * Use VBAT to determine the recharge threshold when battery is full
->  	 * rather than the state of charge.
->  	 */
->  	{ .addr =3D FG_UPDATE_CFG_2_SEL,
->  	  .mask =3D SOC_LT_CHG_RECHARGE_THRESH_SEL_BIT |
->  		  VBT_LT_CHG_RECHARGE_THRESH_SEL_BIT,
->  	  .val =3D VBT_LT_CHG_RECHARGE_THRESH_SEL_BIT },
->=20
-> --=20
-> 2.55.0
->=20
->=20
+Rest LGTM!
 
---ggj2bqfcuoajlczj
-Content-Type: application/pgp-signature; name="signature.asc"
+- Mani
 
------BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsPiOEACgkQ2O7X88g7
-+prTvQ//dqod7bAKtE3Y5iby+xffP1eWqrbDIAhqA8TZNz9DI7/973Kag5DtgrJ+
-0nBJw6MgmcVCunFSGh0tTQkQz3vJd1l4nTYENkkik3ATWM4Bun+3Q6hn1U/bBr8T
-8BwAxQoigek8sUV6V0s+jnUhJEeb5IadXEg5O5Ykpx9evQWdzG5+8corX8UqyuG6
-GWlrfhABAM0+dIBf86gzIpvPAiNPQpUwtPOymEdOcGmCKeWkQary3CV4Xt6zoKzO
-DyvpRUMHXQmgznfW81zQgMdUJfztZ1cakMxWgt1cBsXgx/lsF/tbSznwr7ZDl0rb
-DFzqUwgUiW7/miJShL3r2ntvWrFc5wJ6crAEFLEITCI7OfGh+njB3hlbRDs4cj6n
-D3cM4P6eCEl49Qd7JZu56ahUy9CuqutcMVTcAZF0aeplJY7DPVc7zBEu0tAHIxbN
-uv16Q6sKKq5wHIh3odRa6c38jTjG6Ir4HswrRg6uUedzzg8C1GK2idxV9uC4fM8A
-BMviwdM1eE+VwyF8X5Zun6H398RGRJ+/7+3Em0xs+DeiD9T+zDDbbAKuIHBzCxIL
-KnkEGxphhlihdEYebhxr0BFJlgXkkaeFSyvupoHwFKo0VaOJsrsP2X/UzLnphZGq
-nmWhXcuidbQvBJYB+GqCNkEtsiji/P3pQ2gSlf3TUz5bXvWCxJ0=
-=g5iQ
------END PGP SIGNATURE-----
-
---ggj2bqfcuoajlczj--
