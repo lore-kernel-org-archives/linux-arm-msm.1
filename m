@@ -1,83 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796219664;
-	b=3eUF+Ji1xFz5v1X4bvTX1qClMFszbYX3VRnASrO500U4mMg//sbwMlJDhuh3kYiWy1Gd
-	 pzDQLBl/aKnYpyfgsegeG05fVco2z10hM77e0BXz1ToCfmkYZB/0dnZfMhaivteFEOhLp
-	 q6Uu0QENNyJU5Uyji2gttpnl+Uss2J+/d1iownYnA/WYgiDF467kY4m08UV3Amja+5ngg
-	 hees2W0MgVotmXkZh+NCP3C3EQIqeDFOqk+is+PVcbTGS0vaZC+ZA8M9/9jNUDDEiUCTz
-	 Nv9FLBHZtAQue1+0l4UDABkwdamc2kA0TnSnnM1pxXxIBYQ/EFkzgp39lZIpni4oQkg==
+	t=1796219700;
+	b=eOkR1x3/n60gvPHWhGmJipjGl8SlJdFZwA9u/VH4EiZdTdPh8VVztOdvmIAZsyYiE04O
+	 fgOCkVsG4RqvdsIiukuVi6gsPw2TlOZRmnkL2pZCGgCRWYnH6mkgVkNjwpGpI1LyCDq6p
+	 X4ps7P9Mef8L8lfkdxdLveOhekfGEeDSyIh5LkOzjvXXg972Jj8GEr1dGkCsHryzbuZYO
+	 LiLqvIF3KFZPZx28cIR1sL7bPl3XGqU3f3YO68E100u81wy9rz3KBA+yy5zlfI1dbYGu0
+	 BCFQAA668n5P+sY3ejO6ZzjseLPlYtPmE/bIPma6dLeMf7Q/w11UlcFBctRnowbWa/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219664;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To;
-	bh=BGJjPBHHfYYXs8cucWhQ48Wq0a1dqXaOjQIs9OyAO4E=;
-	b=Gz9dL1cgH0uIRQKcV7izJ4DRCifX0ey4f8PwEXNZJLtHvrwpkCZrT4C6PCD1kj2UArSb
-	 nHxYEoWvU+JHHrSwZwoUdA/1mk1PzYanZFSajW6g+SXKDe/P1i8ZVD5kHyNiaYQrxKp6Q
-	 TUwOcgNCpotnMwQZPa383BufWfrLxbKDsAQTdxiTjxVKopKgyy1qgpD3bimrgN7yNLNvZ
-	 k+gsw2Ml1ZYYgM3J0lk+kbDf8LZzmD6mYSpNTQ7HK5htyQbTD+FUTtFa2MvJ16Q+FcusO
-	 7TpoqwJVYTZ6/XFwj7Fx7rftuLvy3p6LbUFFAwe88F+cy6EDI8h+XH6kfpM148OBFcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219700;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=DBoP0jf8mkJMitb2LXFObdMn+d56t+RaE4JI1K59VGU=;
+	b=WbLRcc2S4xMTrI+TQ8ydoMCEC3DqXgrNJ965NUpVKNLUfwjLHl/RTQFBV8IJ0v7OOQIt
+	 kqxGo6L7YxiW9bvswbp8u8ZysvNZG0rPIRic3szTELKyLM2hkjeLF75uySr/ZNEaYrfuR
+	 Txe6eQww8bFg/P8GqGIwC4pr0wpCW6Ftu5zZlRKTV8dOyJgwXj3Zc8GQG9pJ1IGf3mOie
+	 tEruZlg4ppcmNViZywe3njnoswL2m4HDacYJtmn4dvl7XIu9+mCYFqmhXhGVWmf+2+O2r
+	 bMn5eVBiMsbZea6Uu1SIIw6+2AUkdAl/xfik5xHfXcxIwT6YIJt5Gjhqwvux+0CUC8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fairphone.com;
-	spf=pass smtp.mailfrom=fairphone.com;
-	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b="QOh/CYFB";
-	arc=none smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgULqpyS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77707606A31A
-	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 13:54:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77707606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F209E606A323
+	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 13:54:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=QOh/CYFB
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c51373ae637so1074337466b.3
-        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 05:54:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=fairphone.com; s=fair; t=1796219662; x=1796824462; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=BGJjPBHHfYYXs8cucWhQ48Wq0a1dqXaOjQIs9OyAO4E=;
-        b=QOh/CYFBuRasUflpVnmCi2qLJOF22DMHaiBshy4tLlTVaPN+BujfTDQgA92mQ+SyqY
-         Lkxmf5Vh0RsFvqscjMRseg1XPqg6fjwjWq/Hubwdtd8kyiEcgQwXCvOKN+uynOK3xm5K
-         hroSR58IJKf1TZxH38kcLZ9RJQYG5KdkknqNAtvzifPS9dycKVtsH5HxLO7WZFKDceKO
-         8oJxpS8V+o1cjpb7nex0sP1yhLtJhca+z7DpEtj6L9AylYyEKTvPeBg8YNgBAourotpH
-         KQFMfHrUsn3nIypa879Slbv85E6uZn6zuYw1bpuCSQPQiN9c9iYFWJpo0ZNBcpRY+yAf
-         1Ruw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796219662; x=1796824462;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BGJjPBHHfYYXs8cucWhQ48Wq0a1dqXaOjQIs9OyAO4E=;
-        b=0sYshznj/qY5VE9Z4tHe3UYM3i9KS5khk0q1LqSMvNnHqVLCwv8x9nwg16ANXMrkSl
-         N2u6u/BjI4FoFHmTpo/JtqKMCtEY9TKHwTWTbIZ8SLH7Wb5RKf3H5tkoa7ejeOTzi0WG
-         xfRIxXd62j5SN7+O2/qsAcgg1zj4Kkuh9Rgz6P+7yMyPrpVuq9Mp4Nd00YvyvBtm8l43
-         mey86kiaPXJ5gotMmocXK6ecGjsRkPwbLvCZcuDd3z4k27j8IpcH42xTrtWybR+7axuo
-         qQhohXKGJrNVOvtAXtiZ4lN6M6HwQA6bywwqUzfi95/18ltgEVPs1fIc3XotpO0kV4Pu
-         iqvg==
-X-Gm-Message-State: APuU4Z/cqsSNTG28Kwk+MNjdwFZfe+aT6Nm1YXvja6sWu3gQX6o4A6j6
-	wJkWm8A9PikVbOUQ4dc8BqK6EpeNJbQspcknS/DR6J0T4VY9BONoHhT3IlKCikv/EG8=
-X-Gm-Gg: AZFdTZee4BhVz4qLAqjN8Pe6Adoh90+3deDc+lYcQS4Ibhznh9sbvOJMFZO+Pgf+pJY
-	mF+5SnQzuvze00ijR5QTpp9jwMNU8h5uc0s0JChiN8Hupsk0pwhI81Fp4t7K9qlMR5SJpv5Oqax
-	J32N8vAsnO6Xg+duYwlydrPRDlQ3NgED2ert7iSyuqCWBl0wwjp9c2iOL7XTQJVlJ3mfn4YyWHI
-	A7Y/962Uphpuqi8WI11GYA1q/IYPzCnuY7rakCRsj7dgo7SPs3ItJPyehDPNM6KLLowmrtHT9AB
-	B3Vhbq3TnWZpPL63xGXVC/kgLdN96PB/aY197j9KbK4czE3gNclXiOv945RGZLcXw8GD7+QBnE5
-	S+60AAsvlsCTYq7k9+BnysBWoPvW1v+3383/oPpjOr1dYftXfkE53DiId310KcBm7U6e04fytO9
-	ptemlcSxw4LLuENdX6xqwXeT3wO+ngs04xBwTT9USrE8NiPoMGfSkaiLLIMv72cTUBgQqOHhtBR
-	V8tdTSG+N05ncpIDjS75andgMR9cC8YPAaZV7bCqaSPoS7Dy/HPYTFpHSTtVkAoK0ipX/SNTcqv
-	k00Va6KbTSXKSnqO1wW/o/F/xisoB+KApQ==
-X-Received: by 2002:a17:906:b18b:b0:c42:4750:8d33 with SMTP id a640c23a62f3a-c513a9abf0dmr2547243466b.28.1796219661873;
-        Wed, 02 Dec 2026 05:54:21 -0800 (PST)
-Received: from localhost ([185.104.138.186])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5202b190esm160686987b3.18.2026.12.02.05.54.07
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 05:54:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgULqpyS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A2CD1F00924;
+	Wed,  2 Dec 2026 13:54:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796219699;
+	bh=DBoP0jf8mkJMitb2LXFObdMn+d56t+RaE4JI1K59VGU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QgULqpySmajbK06xx4AjVjhIuguuV4JkWRvFK4P54bf6ZoOFPq+4ghTpiQGxkfK0m
+	 6RB/cDG1VuipTLyiIq5fv2Bg6Jh2rgOqchTONhijqZ+pt/J2REJ8qKY/IfFZBqYJfY
+	 Xu3AC0WdIi/qdj/3SidvgAmZ9KNXoC9IyOmODNu0e7OzDPXx65Ve4K2qbHxZT+var1
+	 BMpY+IZ2euSGOjceysa/UERDEQAauYZGSzQtbhe4bNJtPBAGCeuO8f2JwhxVHud/jJ
+	 VT/XrRSZDTi6PFsKwM+9D0CHzr6+QFbPZTIYoSS3GdD/V5mtY8yRkHHEdcQD0LeYsb
+	 Ck3C6uDgun5Rg==
+Date: Wed, 2 Dec 2026 14:54:56 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Bjorn Andersson <andersson@kernel.org>
+Cc: arm@kernel.org, soc@kernel.org, linux-arm-msm@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, Waqar Hameed <waqar.hameed@axis.com>, 
+	Hardeep Sharma <hardeep.sharma@oss.qualcomm.com>
+Subject: Re: [GIT PULL] Qualcomm Arm32 DeviceTree updates for v7.5
+Message-ID: <20261202-feathered-merry-camel-adcc2e@quoll>
+References: <20261126203922.14074-1-andersson@kernel.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -86,76 +56,38 @@ List-Subscribe: <mailto:linux-arm-msm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 14:53:55 +0100
-Message-Id: <DNAAPX3EDXIR.Q7P93NE9DLP0@fairphone.com>
-Cc: <linux-arm-msm@vger.kernel.org>, <linux-remoteproc@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>, "Luca Weiss"
- <luca.weiss@fairphone.com>
-Subject: Re: [PATCH 2/2] ARM: dts: qcom: msm8974: Use pronto-v1 for the
- WCNSS remoteproc
-From: "Luca Weiss" <luca.weiss@fairphone.com>
-To: <arapaille@atlr-engineering.com>, "Bjorn Andersson"
- <andersson@kernel.org>, "Mathieu Poirier" <mathieu.poirier@linaro.org>,
- "Val Packett" <val@packett.cool>, "Konrad Dybcio"
- <konrad.dybcio@oss.qualcomm.com>, "Konrad Dybcio" <konradybcio@kernel.org>,
- "Abel Vesa" <abelvesa@kernel.org>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley"
- <conor+dt@kernel.org>, "Luca Weiss" <luca@lucaweiss.eu>, "Alexandre
- Messier" <alex@me.ssier.org>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3-dirty
-References: <20261202-pronto-v1-send-v1-0-dff86afc652f@atlr-engineering.com>
- <20261202-pronto-v1-send-v1-2-dff86afc652f@atlr-engineering.com>
-In-Reply-To: <20261202-pronto-v1-send-v1-2-dff86afc652f@atlr-engineering.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261126203922.14074-1-andersson@kernel.org>
 
-Hi Alexandre,
+On Thu, Nov 26, 2026 at 09:39:21PM +0100, Bjorn Andersson wrote:
+> 
+> The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+> 
+>   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+> 
+> are available in the Git repository at:
+> 
+>   https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux.git tags/qcom-arm32-for-7.5
+> 
+> for you to fetch changes up to ae2005cea2e4f84692268e54199bb03f5c6f4558:
+> 
+>   arm: dts: qcom: sdx65: Align multiple property data (2026-11-07 16:00:03 -0600)
+> 
+> ----------------------------------------------------------------
+> Qualcomm Arm32 DeviceTree updates for v7.5
+> 
+> Add initial DeviceTree support for the Qualcomm Kuno SoC and Kuno IDP,
+> including the CPU, clocks, power domains, interconnect, pin controller,
+> shared memory and UART console.
+> 
+> Clean up formatting across Qualcomm Arm32 SoC, board and PMIC DeviceTrees.
+> 
+> ----------------------------------------------------------------
 
-On Wed Dec 2, 2026 at 2:49 PM CET, Alexandre Rapaille via B4 Relay wrote:
-> From: Alexandre Rapaille <arapaille@atlr-engineering.com>
->
-> The pronto-v2 data asks VDD_MX for a fixed 1.2875 V, the msm8916 value.
-> msm8974 boards cap pm8841_s1 at 1.05 V, so the vote fails with
-> "s1: unsupportable voltage range: 1287500-1050000uV".
->
-> The downstream msm8974 kernel asks 0.95-1.15 V, which is the pronto-v1
-> data. The two entries differ in nothing else. Changing the pronto-v2 data
-> instead would break older msm8916 DTs, which give it a real MX regulator.
+Thanks, applied
 
-Thanks for looking into this and sending the patch!
-
-> Fixes: c7c0edecfba8 ("ARM: dts: msm8974: Introduce the wcnss remoteproc n=
-ode")
-> Reported-by: Luca Weiss <luca@lucaweiss.eu>
-
-Actually originally suggested by Alexandre Messier in
-https://github.com/msm8974-mainline/linux/pull/12#discussion_r1527896241
-:)
-
-Regards
-Luca
-
-> Closes: https://github.com/msm8974-mainline/linux/issues/15
-> Signed-off-by: Alexandre Rapaille <arapaille@atlr-engineering.com>
-> ---
->  arch/arm/boot/dts/qcom/qcom-msm8974.dtsi | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi b/arch/arm/boot/dts=
-/qcom/qcom-msm8974.dtsi
-> index f300de74c47d..240e92a8618b 100644
-> --- a/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi
-> +++ b/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi
-> @@ -766,7 +766,7 @@ rng@f9bff000 {
->  		};
-> =20
->  		pronto: remoteproc@fb204000 {
-> -			compatible =3D "qcom,pronto-v2-pil", "qcom,pronto";
-> +			compatible =3D "qcom,pronto-v1-pil", "qcom,pronto";
->  			reg =3D <0xfb204000 0x2000>, <0xfb202000 0x1000>, <0xfb21b000 0x3000>=
-;
->  			reg-names =3D "ccu", "dxe", "pmu";
-> =20
-
+Best regards,
+Krzysztof
 
