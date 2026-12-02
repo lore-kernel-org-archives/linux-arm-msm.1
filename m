@@ -1,109 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796222550;
-	b=oJ5t2kIyyXclNZtBkrxVVzv3eUFX1XSU0t5IoykLhvTokGkzcBf3+bkglGi72T3d4UHV
-	 hTJQIsNthAFYLFu3kOS4owyH1ODun1fBEhpk4qD12PSCDer52ymyiRfw/hl6q+O8JPU/Q
-	 RwXUEc9E3E7Hemp9JhIMITH04UO1e4VH7d5Pavr5mkI1D+6jsbcTxNBhLql2crmgMm/Yr
-	 NAf56KLArMB3y2Cs7Vo+TMDOyeypPAsvta70ugu4FDGrkEmXletvoHAcKe6PdquX7ogaa
-	 5JFhhzVo6Nwwdhfa3o88JHjO3KTXGI2YY4xP0xhQaME08POJb2ljIB94d/JfmyKJTwA==
+	t=1796222552;
+	b=Musc/PVd5hYXWbcKx4wTHAD8LD3LoSWtNnQpXO6WiUx5IRGNXWM32GGXuUfkVxXBC7Nx
+	 y8XxcGeLt4gVyffjVlII1Jv+MYmDdd8i0iI0z4dIsDt/htLl7oXQTPCQ8h3Y6jHY0+RHx
+	 M20UfbnkRVrNOcwX2hywWdeQHDhY2BbUiv9q7k8eou5rUMxskJjhBMzQeQVAwlCTC6E/d
+	 2/ArbYos5SClE65WuxuxMzZud1g7WeJVffCrjZY8V9dUWslaz+nQSp4pfHU0SXICvrJKt
+	 Baa+8BfwvNOOJuCXrPxG9jd8UoVv3g0o2tedQ6AiRpty/yBlV9I1WklSj4NhTUuzSuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796222550;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796222552;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=u51uDNDvC+zg2Mja/eL60ITNiDPq6QlxqtdfICg0Z1g=;
-	b=1JJfUWUAtRnkcnJXGq9W9qB6JWmPyFISd3EX4Uw6CaJyGPByf+a4f1zAEnFgckR/eJZW
-	 ubZ801u89DBWnGRo4ywR/HrC6Ar6DU9T5aZBdpH5hl7bnUJn6WnSVyP9cOoRC+fmAeoPV
-	 QYRBiLOn5Q8sgaUwoi6kOGJWzMJLIWvN/5wUFWvsMFLXXs4dfPy/kRa98agXDOSdWBAiS
-	 QlEwL19yRzcSjEf90m30rf7gz0UR1fIUwUD3mQLKmA2Y8grrMM8ZkKJ8LUsIyCykky7Ai
-	 sokDASxEHEEMqU2Dn45oMJshqjZUlb6I3x6pzq/dubCXekHuGFs/RX1Ru46zQDHH/Qw==
+	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=o443dWc+BzCjVIdqsUl0UpaF/SY6kb4wZMFvpXquVBw=;
+	b=ZJwFPjNpwm9A4qnUnYEvT6aWdUKYWVr5lc45eZ9df0qoWDggPAirtd0cGRci75oVN8rF
+	 PUEzPEj2cJ+8c+zEi5lSZ6574GpXCh7cMPcTF0TEutJEFsCCT+NM2eZNrAE6CgsJOnnqT
+	 HKdJNkR73og6LlcB1WtiFlPqRejoXo9+cpn8bg5nDe/HMUTBu+zzrT3IYkgpMpqRIpUni
+	 6oImlfSsO897O/ts+UpnjMp5okCjpvpxLhIYYSFr0tSbbsJdEfgD/fyhMrTxcksupf2Wo
+	 yGGek2O20wKSIqde52qXvYx7505mA3pWA4sclBH3dj4W8WqauSGiKyMZ0CkMum9umTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=M6j18RLC;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XTz57zE9;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="b/uhrHxr";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FDXw+Ahc;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23BE1606A31A
-	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 14:42:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23BE1606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B822606A688
+	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 14:42:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B822606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=M6j18RLC;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XTz57zE9
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2EQCM01304548
-	for <linux-arm-msm@vger.kernel.org>; Wed, 2 Dec 2026 14:42:29 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=b/uhrHxr;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FDXw+Ahc
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2EQPQu3414344
+	for <linux-arm-msm@vger.kernel.org>; Wed, 2 Dec 2026 14:42:31 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=u51uDNDvC+zg2Mja/eL60I
-	TNiDPq6QlxqtdfICg0Z1g=; b=M6j18RLC5tbc/jFoXO91IjJKZ8ElNo7ooAeN81
-	qKk4NMHsThcX7ElCGmA3clogClBvcx0Xwjsy/MywGuYZzV0rp50AY4u+dPSCMXck
-	5cZlhKdigzwFHNyQUrUiktU+pYRnMtTwDlOJYV3MlHvkbRKe+BM4E4oy4vVd9JFu
-	rLGrL1DAqQon+sARar5xfaH/5k1zXWkxMHjeY/oqklTOLIn9rhz9vTob1xNdfkjb
-	uE1rCI2FuIgPzOhcYKac2UgVSsSzcSemm8U0b0O9C+9HyowKr+sU/SZbmVqhgIft
-	R+txVbXAsx8O0VRvbhTmehbGe8NH3Cj+1po13XMoj1Es4Acw==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jaj430uu3-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	o443dWc+BzCjVIdqsUl0UpaF/SY6kb4wZMFvpXquVBw=; b=b/uhrHxr8WYh1ChN
+	+rsoHglaA4i3lYfOn3iLMO++3iLo+tIxVDQmk8VUpjRtShFTa33oRrgohFTGzfLb
+	0MmJaSlsGsB+ezvs1mNqodEAejm0hS7eeEu3e9GPoEu1fhUg4dtCJIKNyEumrg2r
+	LaUoTFBFGVBYiR9BwIXe1fFlwMcTm0bN9mZsJ+OZc5K/7tBdjqu+em6hrYGeEx53
+	Vmw4q11jqhO8QYVx1K074cecNvzn0EhkbuQ2N9JEgZmEQxmA+xVplBjS86vGOewA
+	YVbQ0BvF1TItXXHPB5aM9qufpbezHR3wHA6hFsZ5dD4erDjj0xYHnvw++x3egtH6
+	XX+9qw==
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jam9egatg-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 14:42:29 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-3869accaac2so8666114eec.1
-        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 06:42:29 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 14:42:31 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38355b03cb8so12341355eec.0
+        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 06:42:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796222548; x=1796827348; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=u51uDNDvC+zg2Mja/eL60ITNiDPq6QlxqtdfICg0Z1g=;
-        b=XTz57zE9g7THlQPvekbIVGNzhv6jT73QqbXc36uJsXQxyggwc66tzYulvtgPAjSsM+
-         DWPwrY1WEoOAlyRUZbhW3OlWd6SaDTu9mMnMf3v1tSDLgKIapAyniIyzLhFtwVGRjCcG
-         jlkrJ2YPUkDk16/HfgnWYgdgyA/kiyNGWLijKJs09kc6gQG55/PZ3GzsbtChi8B6UmGM
-         Jtcm+M6ysm2jNEYJIKOEeqeg8toeQHcBlIDUvdQdVRPKawmF7vinQjqu3cj5EKIgjafk
-         rZEH7l5/CBOHiHBqmu/WQXGIIWixBf+ZWxlIrYp7UCJYR+Qb892WgX74DcFq9g2pTuNV
-         4w1Q==
+        d=oss.qualcomm.com; s=google; t=1796222551; x=1796827351; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=o443dWc+BzCjVIdqsUl0UpaF/SY6kb4wZMFvpXquVBw=;
+        b=FDXw+Ahc1axFan1tUDNryPQ/5DzQDqJ4YvdwDbpf9NA1C5Z4B8ebCTUvxY8QOYDWQa
+         Gv4hkTgteTz3skNyI0JDUvZHTj7MlEc3ebJLFs6jq2anGES5Uqf0IEhUW+Upms6AIuX7
+         E1A1kfhop/U8bALieYpcnk+byzcyqUZW0n1adMtSyNxRG/RWHRz/CUuThrKXAy+Bz9Rf
+         TdDHgrIsOPoxG4pNxOntj9YOnmoAM3dOZnp1VAYfe+sC6Kanq67M74YWYah7G4bD1zQa
+         ub9Eekf6W/y3hB+2sJPHQ2pX+BUGaQTFgJ2Q5F5uR+HtEUqHzBEFX4b/B+Iq4jCCW7Zi
+         WTkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796222548; x=1796827348;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=u51uDNDvC+zg2Mja/eL60ITNiDPq6QlxqtdfICg0Z1g=;
-        b=AnTRh+yXWcv0mlVUdqzwZWzAcgWMoVAqLppgxTxmhV5A+IqF7jJNtZ+Lw2H2/sSHKt
-         3yaajeJKIlZHdTDG7ZEzxmiz3tVGktT1KjOPJZMzU8fpLkkNdT1XQzyIio7NpnBqS5Vu
-         +bZofl4t/7v1z6rw4n3YZ7kbFmOpv7AIbWJlCviPorRuNapTrUNyv/9FltMq6jEIBHhf
-         fBacc3FpnJR54VRULQI6nkvIefpKe6t7Xq95dbxOyCUvtos5szpIN+dkE05teW5rZ/Ic
-         /Iayg1jMXbo7dEri2aOp8LU0erHQqF1yWVbZJWwmDVkvkQCMzUgTMHMZZ1GBtOOEFO9n
-         MO2A==
-X-Gm-Message-State: APuU4Z9Mgl2SE8FCEyDMX9+NQZgp1TCNmRq2Ghc6LvCXvzZGVssH9Jpb
-	ZXtTFdq508DvfD9QA9Ult+3S5ybnVbQXax2qODlfK9Jufi0S7ifGNS8Gh49ceTA/oTh+wNkhYhW
-	FS0Xep4tH8Rw2ei8Tqob0TMo+uyUlJ3kLpxp7/67cHZE2XkStEDzco0jv+UIJvlWFbR/S
-X-Gm-Gg: AZFdTZeM/aZWwOCv65AZf5XACk8COX1Yb3esagHSCZnvnCRmE00WrWkm9M3LgZlsXyt
-	Tz3VQ1Tbh3H3Zw7sZ5CqX95/55EfkeYjaanUg+lwNpjVxMY+JrdRkAHADZ+bzaoLI/2X0IO3HpP
-	nt4MtW19tIKj7g/5GinsSn4+K0KaO4K86xFGqLeIylUzHcTPepd992kjvxyjDg1xTRWX4ufg1N5
-	gcAfu7JDRTev2LHDI5EfXbhTv39blrD6uhDjxPwkCmR1z2TIbcuiNryZcQiIn9jyjqP1EISNRIr
-	kifSL95Ds7FXMoji1eaZ69snPdZKnc0y9lgdXVGaCVTSw68JG6zHlOiZrsjPsHv60/dN/cUKEBZ
-	HQUgP+q6PKq+sKkmCSzJyKY25G2E6e1cbjVhWb/wXHhgIHRQx7hLXxLs+vMPQvnkJ2MAUiDwire
-	+3bywx/DPDIC0LYs/5rG5CTLnq47j+gS9VJuabcxGF6YVsjL8UcSeBlTr15LE=
-X-Received: by 2002:a05:7301:4283:b0:386:96fb:28c with SMTP id 5a478bee46e88-38696fb2022mr41406047eec.18.1796222547966;
-        Wed, 02 Dec 2026 06:42:27 -0800 (PST)
-X-Received: by 2002:a05:7301:4283:b0:386:96fb:28c with SMTP id 5a478bee46e88-38696fb2022mr41406004eec.18.1796222547135;
-        Wed, 02 Dec 2026 06:42:27 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796222551; x=1796827351;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=o443dWc+BzCjVIdqsUl0UpaF/SY6kb4wZMFvpXquVBw=;
+        b=wBiJTF2Ql0viiqprikxanxEWVhqAAz2ykivCmxS9v7wEQRTbvHsocWJ+TB2cZS4nRz
+         vA0Yc9RTiAuSgOVSaEK7T2+T8VClnNpazPRs963as5DJiIDrJL7dHtqQNKRgTRRRcLs3
+         sPgKQbVp3x8bxmckAg8sMHbXes+6JBVKeY1yoPqzv1hIzQm9vLs+ZPoZiMDANlBrUEZg
+         O3XbQokDTaHkdAzajbhklsuo0oGvdkkP5ATmiD4eWOMkK07GAOwxV/LrazIKBiHyTY/z
+         +IYg/xwBGqIZFmEe+1tsvJ5nuP9nbNavLsqvGVhHEL89kjuBpxsfForfm0TfS6JPu5K8
+         P7rw==
+X-Gm-Message-State: APuU4Z/ng4DY4omrgWb23KpHcdL+2DFikOoE3asbvdZFKre2qvOCZJVO
+	difx82XRj8yJdrga1qhT86tf9FTKq7/tRog4iAIQQs0ymPx2OTh4AHh2fFdL6rN0YLomgkI+5FW
+	OUnzyyvvS1wA+PXGAIVl8lHdhrZBaAYONIXD+04CaLgkgQ9eQqJeCH75L82KrtAeSUPmY
+X-Gm-Gg: AZFdTZfqh4WVjNgbn0B27YyVmKcaUKRptqik5qAhUgUzzXX8Lt2aQcTbFmQVCphj72G
+	pxo7n9r1WMV0K03zHD44r3m22bwNXSLcFHr1wps2FYEEdRwsByN94cdiURlJnTHTouObZ52ji4C
+	2RPFnv2P+sVqWxkJOt9qK4dDRiKgcLaaltIU+s62o5ke8AbW3gRzdW+uGA0Zve+bmkbsbHRIWEM
+	r723qthRe1zrCT26grRBik1f1TysuK001iu7UTk3AjInOINHDwTATRTkgPgOzxLQtV6agzxQQ/X
+	C96qeKiCLEEbAUo8qqXU+/qCWBOdI/SeiGHSGPjdZNvvC65LnY7923PjpmM5X4JfPZp9lt5wSWn
+	MtYOM7rwYTskiV57hHchdQ2KBGqQ2IsCp7h/J6ginFfVJixhaJmjY2qAPVQ3CrHzmsSZbfbtx+E
+	xLDcIByLyZ/+P+tuPivJJ5VB3elufl9bEGDq3GWVktJcjktjxJO3JAANFWJCU=
+X-Received: by 2002:a05:693c:88d4:20b0:386:a8de:2bfc with SMTP id 5a478bee46e88-386a8de2f67mr32077044eec.6.1796222550191;
+        Wed, 02 Dec 2026 06:42:30 -0800 (PST)
+X-Received: by 2002:a05:693c:88d4:20b0:386:a8de:2bfc with SMTP id 5a478bee46e88-386a8de2f67mr32077018eec.6.1796222549528;
+        Wed, 02 Dec 2026 06:42:29 -0800 (PST)
 Received: from hu-hangxian-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd40c5sm147714345eec.10.2026.12.02.06.42.25
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd40c5sm147714345eec.10.2026.12.02.06.42.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 06:42:26 -0800 (PST)
+        Wed, 02 Dec 2026 06:42:29 -0800 (PST)
 From: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
-Subject: [PATCH v26 0/4] media: qcom: camss: Add Kaanapali support
-Date: Wed, 02 Dec 2026 06:42:21 -0800
-Message-Id: <20261202-kaanapali-camss-v26-0-1b7285860a7d@oss.qualcomm.com>
+Date: Wed, 02 Dec 2026 06:42:23 -0800
+Subject: [PATCH v26 2/4] arm64: dts: qcom: kaanapali: Add CCI controller
+ nodes
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -115,15 +117,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XTzU7kMAwH8FcZ9UxR7Hxz2vdYcUgTZ6lgZqAZR
- iA0745TJFppk0ulRPUvkf3P11BomakMD4evYaHrXObziRdo7g5DfAqnfzTOiTcGFGgEAI7PIZz
- Ca3iZxxiOpYxWWotJKcrZDlz1ulCeP1by7+PPeqG3d5YvP5vDFAqN8Xw8zpeHw4k+LmPFAQUMt
- eBpLpfz8rle6QqwlnRP5x9GMToglbUPOgn351zK/dt7eKkn3PNnRa8gN0gL14AkQ6gVJEdaGw0
- 9SG0Q36kBKYbImowmBGN8F9IbZFE0IM1QFBNEAGOjTj3IbJDnov8hUyGfZTZZgROxB9kdhK0eW
- YZSZChJm63pQu4XAiFkA3J1anYKiiYSaer2yO+h1o08QxNG7SRlLUh0IBQ7CBrN5gGI0UjyLpI
- PsdsjhD3UGD/WQAqVE7rkQEfTg3AHoWpAyJBNQVJQPrrQ6xHKPdToEdZke51Rc5YcP7QetCUbW
- GpANdnJTG5NkjG5B+kd1Hq0WJMNyQqftc3StqZ2u92+AWLvdQyeBAAA
-X-Change-ID: 20260112-kaanapali-camss-73772d44eff7
+Message-Id: <20261202-kaanapali-camss-v26-2-1b7285860a7d@oss.qualcomm.com>
+References: <20261202-kaanapali-camss-v26-0-1b7285860a7d@oss.qualcomm.com>
+In-Reply-To: <20261202-kaanapali-camss-v26-0-1b7285860a7d@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>,
         Konrad Dybcio <konradybcio@kernel.org>,
         Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
@@ -134,330 +130,396 @@ Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
         jeyaprakash.soundrapandian@oss.qualcomm.com,
         Vijay Kumar Tumati <vijay.tumati@oss.qualcomm.com>,
         Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>,
+        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
         Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
         Abel Vesa <abel.vesa@oss.qualcomm.com>,
-        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-        Loic Poulain <loic.poulain@oss.qualcomm.com>,
-        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-        Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+        Loic Poulain <loic.poulain@oss.qualcomm.com>
 X-Mailer: b4 0.16.1-dev-17221
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1OCBTYWx0ZWRfXxzK9oTNuqYxm
- 0P6/ye5FKT3zeRzHY6s84HDsjWp53Q5VZtBHAZ9P2JSiNApxz264ByTkEosrfFCmSpjCZ93Ap9u
- fyDv7Q2kGkMl0OvsE+sOAr6VRT+oq5PFjilF5xNIIUUuck2y1T71bknRORMa6qWHYMphuBuCBqn
- k7BAd85rHLKnPNILuLitNv7lOw4aiynCFALNzm6BryObrljlVIQvubQ0nYzPIAYIoOWEtxndy0r
- bTjvnuxDDvWhwl0Wa8DxKW58o8OPQkdxSdyRAEAXt9l53eYQ1moKpYgw4TyO+RXDO3r9StHoEWP
- 98MzjCkIaNuc8w7Wn3XIkNO8Qw7z2zxxwMwHSeftUy79pMtgPIVWl9ic066yNHUppP5CR2SenC5
- Jjh3ZcPh4J7l+uoyThMG6pE2gyXZYF2uwzpgOHarpQt4QCPVTlT3r1pfQ1Bygbv1cQ70Ye0zwIl
- dPr1pkiH6lvzdZaRBQw==
-X-Authority-Analysis: v=2.4 cv=X7nHu2Te c=1 sm=1 tr=0 ts=6b102e55 cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1OCBTYWx0ZWRfXxtxRY2grX/m5
+ JhRvrvQNa6XqzJJHLcYOHXDsQtjsABVudEztF8PexnAidtqK5aUTohnoE3ctrah8DrJ1gkzJ1XQ
+ hBpPLPOA0h9IRIDAmXfHCG5xW83FEUg=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1OCBTYWx0ZWRfX0eNva5ZUwv4q
+ EJEVhytIRzYxOf8P/q5DLcsFiw86gvOxJHbiZJM3ccX8o1Efc1nX93C+6ecT8Ql5Yu4+daP3EEc
+ zG+L9nQbVP0IPkWIfKgA0SS0p1XDFOuEwTDYdg2tT0ztYRDUzi51fVEUcX/fyfV7QvFQ7B0ZZaJ
+ YsFGavGjtmmIm6RqRJFBBJ6Z2ABwP2l4QV6w1XAx/uQSP76yt1hVUsGl3l8Z2XoU+gFf7c7AtOC
+ EjKNma2wMRFQWqDqEMV+raq1gHu4yHFUPd+a3mM4LjwQhDJHjXcfvQp4j+SlyDeklyODKZChcmv
+ 4LzyS1DJAzk6gYw2g3gpGlFxzVtGfv8U+C+15xwtOjNKggnewnUurkfb43Ie56iSwfNmJJwPT1F
+ juRvZRqJ/vBRaxPGHFQFS4KPa8avvFqoJcqShSA67eujjkkD735zE5bOXMGX5ES6o6nQYB45ldy
+ Y0taOyW+PZ/r1DmBxwQ==
+X-Proofpoint-GUID: 3Rj5oa0jH85hWB0d1SriWrgdpF8jj0gk
+X-Proofpoint-ORIG-GUID: 3Rj5oa0jH85hWB0d1SriWrgdpF8jj0gk
+X-Authority-Analysis: v=2.4 cv=NZdzRGD4 c=1 sm=1 tr=0 ts=6b102e57 cx=c_pps
+ a=cFYjgdjTJScbgFmBucgdfQ==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=evSYKa1S7t0lYFehcVYA:9
- a=Ay1gAUeqXQ1B2lvP:21 a=QEXdDO2ut3YA:10 a=PxkB5W3o20Ba91AHUih5:22
- a=FO4_E8m0qiDe52t0p3_H:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1OCBTYWx0ZWRfXx86bB3ZIiTVM
- 1Ky0ZrYlYWtFMR20WG26yuNHst40MPtEr7ptMvg/y9KSbyRkAnIUOlYnk4FHggxBvJM+HuTmFH8
- JB0PgtonxEDlHUnrHBVK9Tk+4WXF22o=
-X-Proofpoint-GUID: IorpDC96lK2YA_a7cK4c2aieG212ud3c
-X-Proofpoint-ORIG-GUID: IorpDC96lK2YA_a7cK4c2aieG212ud3c
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=KKAkSRfTAAAA:8 a=EUspDBNiAAAA:8 a=09nyjJ-fxQ_OzqxZyrIA:9 a=QEXdDO2ut3YA:10
+ a=scEy_gLbYbu1JhEsrz4S:22 a=cvBusfyB2V15izCimMoJ:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_04,2026-12-01_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 adultscore=0 bulkscore=0 clxscore=1015
- priorityscore=1501 spamscore=0 malwarescore=0 lowpriorityscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ malwarescore=0 suspectscore=0 lowpriorityscore=0 priorityscore=1501
+ phishscore=0 impostorscore=0 clxscore=1015 spamscore=0 bulkscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
  definitions=main-2612020058
 
-Add support for the RDI only CAMSS camera driver on Kaanapali. Enabling
-RDI path involves adding the support for a set of CSIPHY, CSID and TFE
-modules, with each TFE having multiple RDI ports. This hardware
-architecture requires 'qdss_debug_xo' clock for CAMNOC to be functional.
+Add the three Camera Control Interface (CCI) controllers present on the
+Kaanapali SoC. Each controller provides two I2C hosts used for camera
+sensor control, so define the controller nodes and their pinctrl states.
 
-Kaanapali camera subsystem provides:
-- 6 x CSIPHY (CSI Physical Layer)
-- 3 x TPG (Test Pattern Generator)
-- 3 x CSID (CSI Decoder)
-- 2 x CSID Lite
-- 3 x VFE (Video Front End), 5 RDI per VFE
-- 2 x VFE Lite, 4 RDI per VFE Lite
+The first bus has two CCI bus master pinouts:
+cci_i2c_sda0 = gpio109
+cci_i2c_scl0 = gpio110
 
-This series has been tested using the following commands with S5KJN5 sensor.
-- media-ctl --reset
-- media-ctl -V '"msm_csiphy2":0[fmt:SGBRG10/4096x3072]'
-- media-ctl -V '"msm_csid0":0[fmt:SGBRG10/4096x3072]'
-- media-ctl -V '"msm_vfe0_rdi0":0[fmt:SGBRG10/4096x3072]'
-- media-ctl -l '"msm_csiphy2":1->"msm_csid0":0[1]'
-- media-ctl -l '"msm_csid0":1->"msm_vfe0_rdi0":0[1]'
-- yavta  --capture=20 -I -n 5 -f SGBRG10P -s 4096x3072 -F  /dev/video0
+cci_i2c_sda1 = gpio111
+cci_i2c_scl1 = gpio112
 
-PHY driver part for maintainer Vinod Koul (3):
-[1] dt-bindings: phy: qcom,x1e80100-csi2-phy: Add Kaanapali CSI2 PHY
-[2] phy: qcom-mipi-csi2: Parametrise the common status register offset
-[3] phy: qcom-mipi-csi2: Add Kaanapali support
+The second bus has two CCI bus master pinouts:
+cci_i2c_sda3 = gpio113
+cci_i2c_scl3 = gpio114
 
-CAMSS driver part for maintainer Bryan O'Donoghue (8):
-[1] media: qcom: camss: Add addr_update hooks and guard CSID reg_update
-[2] media: dt-bindings: Add CAMSS device for Kaanapali
-[3] media: qcom: camss: Add Kaanapali compatible
-[4] media: qcom: camss: Add PM clock definitions for Kaanapali
-[5] media: qcom: camss: Allow CSI2 PHY devices without CSIPHY resources
-[6] media: qcom: camss: csid: Add support for CSID 1080
-[7] media: qcom: camss: vfe: Add support for VFE 1080
-[8] media: qcom: camss: tpg: Add support for v2.4.0 TPG
+cci_i2c_sda4 = gpio107
+cci_i2c_scl4 = gpio160
 
-DTS part for maintainer Bjorn Andersson (4):
-[1] arm64: dts: qcom: kaanapali: Add CAMSS and CSIPHY block definitions
-[2] arm64: dts: qcom: kaanapali: Add CCI controller nodes
-[3] arm64: dts: qcom: kaanapali: Add camera MCLK pinctrl
-[4] arm64: dts: qcom: kaanapali-mtp-camera-s5kjn5: Add DT overlay
-  
+The third bus has two CCI bus master pinouts:
+cci_i2c_sda5 = gpio108
+cci_i2c_scl5 = gpio149
 
+cci_i2c_sda6 = gpio115
+cci_i2c_scl6 = gpio116
+
+Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+Acked-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 Signed-off-by: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
 ---
-Changes in v26:
-- Rebase on tip of next-20261201
-- Drop merged PHY and CAMSS driver part and resolve Makefile conflict
-- Link to v25: https://patch.msgid.link/20261112-kaanapali-camss-v25-0-1d709f57f370@oss.qualcomm.com
+ arch/arm64/boot/dts/qcom/kaanapali.dtsi | 303 ++++++++++++++++++++++++++++++++
+ 1 file changed, 303 insertions(+)
 
-Changes in v25:
-- Rebase onto the tip of next-20261112 to resolve a conflict
-- Reverse TPG hw_version and reset order, as reset depends on it - bod
-- Link to v24: https://patch.msgid.link/20261102-kaanapali-camss-v24-0-d6b8f3f6f66f@oss.qualcomm.com
+diff --git a/arch/arm64/boot/dts/qcom/kaanapali.dtsi b/arch/arm64/boot/dts/qcom/kaanapali.dtsi
+index 807bca6d5bfa..382939c33915 100644
+--- a/arch/arm64/boot/dts/qcom/kaanapali.dtsi
++++ b/arch/arm64/boot/dts/qcom/kaanapali.dtsi
+@@ -3763,6 +3763,117 @@ camss_csiphy5_in_port: port@5 {
+ 			};
+ 		};
+ 
++		cci0: cci@941b000 {
++			compatible = "qcom,kaanapali-cci", "qcom,msm8996-cci";
++			reg = <0x0 0x0941b000 0x0 0x1000>;
++
++			interrupts = <GIC_SPI 426 IRQ_TYPE_EDGE_RISING>;
++
++			clocks = <&camcc CAM_CC_CAM_TOP_AHB_CLK>,
++				 <&camcc CAM_CC_CCI_0_CLK>;
++			clock-names = "ahb",
++				      "cci";
++
++			power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
++
++			pinctrl-0 = <&cci0_i2c0_default &cci0_i2c1_default>;
++			pinctrl-1 = <&cci0_i2c0_sleep &cci0_i2c1_sleep>;
++			pinctrl-names = "default", "sleep";
++
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			status = "disabled";
++
++			cci0_i2c0: i2c-bus@0 {
++				reg = <0>;
++				clock-frequency = <1000000>;
++				#address-cells = <1>;
++				#size-cells = <0>;
++			};
++
++			cci0_i2c1: i2c-bus@1 {
++				reg = <1>;
++				clock-frequency = <1000000>;
++				#address-cells = <1>;
++				#size-cells = <0>;
++			};
++		};
++
++		cci1: cci@941c000 {
++			compatible = "qcom,kaanapali-cci", "qcom,msm8996-cci";
++			reg = <0x0 0x0941c000 0x0 0x1000>;
++
++			interrupts = <GIC_SPI 427 IRQ_TYPE_EDGE_RISING>;
++
++			clocks = <&camcc CAM_CC_CAM_TOP_AHB_CLK>,
++				 <&camcc CAM_CC_CCI_1_CLK>;
++			clock-names = "ahb",
++				      "cci";
++
++			power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
++
++			pinctrl-0 = <&cci1_i2c0_default &cci1_i2c1_default>;
++			pinctrl-1 = <&cci1_i2c0_sleep &cci1_i2c1_sleep>;
++			pinctrl-names = "default", "sleep";
++
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			status = "disabled";
++
++			cci1_i2c0: i2c-bus@0 {
++				reg = <0>;
++				clock-frequency = <1000000>;
++				#address-cells = <1>;
++				#size-cells = <0>;
++			};
++
++			cci1_i2c1: i2c-bus@1 {
++				reg = <1>;
++				clock-frequency = <1000000>;
++				#address-cells = <1>;
++				#size-cells = <0>;
++			};
++		};
++
++		cci2: cci@941d000 {
++			compatible = "qcom,kaanapali-cci", "qcom,msm8996-cci";
++			reg = <0x0 0x0941d000 0x0 0x1000>;
++
++			interrupts = <GIC_SPI 428 IRQ_TYPE_EDGE_RISING>;
++
++			clocks = <&camcc CAM_CC_CAM_TOP_AHB_CLK>,
++				 <&camcc CAM_CC_CCI_2_CLK>;
++			clock-names = "ahb",
++				      "cci";
++
++			power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
++
++			pinctrl-0 = <&cci2_i2c0_default &cci2_i2c1_default>;
++			pinctrl-1 = <&cci2_i2c0_sleep &cci2_i2c1_sleep>;
++			pinctrl-names = "default", "sleep";
++
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			status = "disabled";
++
++			cci2_i2c0: i2c-bus@0 {
++				reg = <0>;
++				clock-frequency = <1000000>;
++				#address-cells = <1>;
++				#size-cells = <0>;
++			};
++
++			cci2_i2c1: i2c-bus@1 {
++				reg = <1>;
++				clock-frequency = <1000000>;
++				#address-cells = <1>;
++				#size-cells = <0>;
++			};
++		};
++
+ 		csiphy0: phy@9523000 {
+ 			compatible = "qcom,kaanapali-csi2-phy";
+ 			reg = <0x0 0x09523000 0x0 0x2000>;
+@@ -4552,6 +4663,198 @@ tlmm: pinctrl@f100000 {
+ 			#interrupt-cells = <2>;
+ 			wakeup-parent = <&pdc>;
+ 
++			cci0_i2c0_default: cci0-i2c0-default-state {
++				scl-pins {
++					pins = "gpio110";
++					function = "cci_i2c_scl";
++					drive-strength = <2>;
++					bias-disable;
++				};
++
++				sda-pins {
++					pins = "gpio109";
++					function = "cci_i2c_sda";
++					drive-strength = <2>;
++					bias-disable;
++				};
++			};
++
++			cci0_i2c0_sleep: cci0-i2c0-sleep-state {
++				scl-pins {
++					pins = "gpio110";
++					function = "gpio";
++					drive-strength = <2>;
++					bias-disable;
++				};
++
++				sda-pins {
++					pins = "gpio109";
++					function = "gpio";
++					drive-strength = <2>;
++					bias-disable;
++				};
++			};
++
++			cci0_i2c1_default: cci0-i2c1-default-state {
++				scl-pins {
++					pins = "gpio112";
++					function = "cci_i2c_scl";
++					drive-strength = <2>;
++					bias-disable;
++				};
++
++				sda-pins {
++					pins = "gpio111";
++					function = "cci_i2c_sda";
++					drive-strength = <2>;
++					bias-disable;
++				};
++			};
++
++			cci0_i2c1_sleep: cci0-i2c1-sleep-state {
++				scl-pins {
++					pins = "gpio112";
++					function = "gpio";
++					drive-strength = <2>;
++					bias-disable;
++				};
++
++				sda-pins {
++					pins = "gpio111";
++					function = "gpio";
++					drive-strength = <2>;
++					bias-disable;
++				};
++			};
++
++			cci1_i2c0_default: cci1-i2c0-default-state {
++				scl-pins {
++					pins = "gpio114";
++					function = "cci_i2c_scl";
++					drive-strength = <2>;
++					bias-disable;
++				};
++
++				sda-pins {
++					pins = "gpio113";
++					function = "cci_i2c_sda";
++					drive-strength = <2>;
++					bias-disable;
++				};
++			};
++
++			cci1_i2c0_sleep: cci1-i2c0-sleep-state {
++				scl-pins {
++					pins = "gpio114";
++					function = "gpio";
++					drive-strength = <2>;
++					bias-disable;
++				};
++
++				sda-pins {
++					pins = "gpio113";
++					function = "gpio";
++					drive-strength = <2>;
++					bias-disable;
++				};
++			};
++
++			cci1_i2c1_default: cci1-i2c1-default-state {
++				scl-pins {
++					pins = "gpio160";
++					function = "cci_i2c_scl";
++					drive-strength = <2>;
++					bias-disable;
++				};
++
++				sda-pins {
++					pins = "gpio107";
++					function = "cci_i2c_sda";
++					drive-strength = <2>;
++					bias-disable;
++				};
++			};
++
++			cci1_i2c1_sleep: cci1-i2c1-sleep-state {
++				scl-pins {
++					pins = "gpio160";
++					function = "gpio";
++					drive-strength = <2>;
++					bias-disable;
++				};
++
++				sda-pins {
++					pins = "gpio107";
++					function = "gpio";
++					drive-strength = <2>;
++					bias-disable;
++				};
++			};
++
++			cci2_i2c0_default: cci2-i2c0-default-state {
++				scl-pins {
++					pins = "gpio149";
++					function = "cci_i2c_scl";
++					drive-strength = <2>;
++					bias-disable;
++				};
++
++				sda-pins {
++					pins = "gpio108";
++					function = "cci_i2c_sda";
++					drive-strength = <2>;
++					bias-disable;
++				};
++			};
++
++			cci2_i2c0_sleep: cci2-i2c0-sleep-state {
++				scl-pins {
++					pins = "gpio149";
++					function = "gpio";
++					drive-strength = <2>;
++					bias-disable;
++				};
++
++				sda-pins {
++					pins = "gpio108";
++					function = "gpio";
++					drive-strength = <2>;
++					bias-disable;
++				};
++			};
++
++			cci2_i2c1_default: cci2-i2c1-default-state {
++				scl-pins {
++					pins = "gpio116";
++					function = "cci_i2c_scl";
++					drive-strength = <2>;
++					bias-disable;
++				};
++
++				sda-pins {
++					pins = "gpio115";
++					function = "cci_i2c_sda";
++					drive-strength = <2>;
++					bias-disable;
++				};
++			};
++
++			cci2_i2c1_sleep: cci2-i2c1-sleep-state {
++				scl-pins {
++					pins = "gpio116";
++					function = "gpio";
++					drive-strength = <2>;
++					bias-disable;
++				};
++
++				sda-pins {
++					pins = "gpio115";
++					function = "gpio";
++					drive-strength = <2>;
++					bias-disable;
++				};
++			};
++
+ 			hub_i2c0_data_clk: hub-i2c0-data-clk-state {
+ 				/* SDA, SCL */
+ 				pins = "gpio66", "gpio67";
 
-Changes in v24:
-- Reorder Kaanapali CSI2 DPHY compatibles alphanumerically - Abel
-- Refine the CSI2 PHY binding commit description - Vladimir
-- Use 8775p TPG resources instead of x1e resources - Vladimir
-- Align tpgX and csiphy_rx clock names with the 8775p platform - Vladimir
-- Remove the unused gcc_axi_sf clock - Vladimir
-- Remove redundant CSIPHY resource definitions by introducing
-  compatible-specific code and keeping .csiphy_num instead in the
-  resource list to denotes the CSIPHY number - Vladimir
-- Remove redundant .is_lite entries from CSID and VFE resources - bod
-- Link to v23: https://patch.msgid.link/20261028-kaanapali-camss-v23-0-95f250b18612@oss.qualcomm.com
-
-Changes in v23:
-- Add the CAMSS top register region to the DTS - Loic
-- Use the GPIO function with bias disabled for CCI sleep states - Loic
-- Move the common CPAS/GCC AHB and AXI clocks to the pm_clks array
-  in a separate patch and drop them from the VFE clock lists - Loic
-- Replace the CSID AUP/RUP union with separate reg_update/addr_update
-  field pairs to simplify the logic - Loic
-- Link to v22: https://patch.msgid.link/20261024-kaanapali-camss-v22-0-7da3ea49c8a1@oss.qualcomm.com
-
-Changes in v22:
-- Add addr_update operation function to CSID and VFE to extend the
-  CAMSS capability for split AUP/RUP in CSID instead of traversing
-  the media graph to dig out CSID reg_update capability - Loic/bod
-- Modify CSID 1080 and VFE 1080 to adapt the split AUP/RUP design
-- Add SOF and EOF enable bits with top level RDI status offset to
-  allow their corresponding interrupts but not configured on - bod
-- Remove redundant space between the specific property and its
-  paired property name - Konrad
-- Collect RBs and Acks from Bryan and Konrad
-- Link to v21: https://patch.msgid.link/20261011-kaanapali-camss-v21-0-04fd28d815c6@oss.qualcomm.com
-
-Changes in v21:
-- Drop reg_update_after_csid_config flag. Skip the VFE-side stream-on
-  REG_UPDATE only when the connected CSID implements reg_update - bod
-- Add address and size cell properties in camera node to avoid
-  potential warnings during compilation
-- Link to v20: https://patch.msgid.link/20261010-kaanapali-camss-v20-0-63e98ce9ac0c@oss.qualcomm.com
-
-Changes in v20:
-- Remove the redundant null check for reg_update_clear in VFE - bod
-- Define the port property for CSIPHY nodes and align the style of
-  CAMSS and CSIPHY nodes - bod
-- Replace bias-pull-up and bias-pull-down with bias-disable for the
-  SCL/SDA pins of CCI nodes in TLMM, as internal weak pull is inproper
-  with existing board level pull up resistors - Loic
-- Align the if-else condition in TPG version judgement and remove the
-  redundant comments in TPG code but describe the hardware changes in
-  commit description
-- Add Kaanapali camera subsystem and S5KJN5 enablement dtso
-- Link to v19: https://patch.msgid.link/20261008-kaanapali-camss-v19-0-b2c583ef50e0@oss.qualcomm.com
-
-Changes in v19:
-- Remove the internal CSIPHY hardware operations for CAMSS - bod
-- Collect RBs tags from Bryan and Rob for CAMSS binding - bod/Rob
-- Split the PHY and CAMSS into separate parts and document the
-  corresponding maintainers in cover letter - bod
-- Link to v18: https://patch.msgid.link/20261003-kaanapali-camss-v18-0-87ba4ebe0db1@oss.qualcomm.com
-
-Changes in v18:
-- Rename CSID and VFE hardware version from Gen4 to 1080 - bod
-- Correct the description for CAMSS ports in binding - Krzysztof
-- Add lane count fallback path for CSID RX configuration - Sashiko
-- Align the TFE lite line count with the commit description - Sashiko
-- Use hyphenated pattern for MCLK node names - Sashiko
-- Resolve conflicts introduced by Glymur in CSI2 PHY binding
-- Correct the spelling mistakes in cover letter and enhance commit
-  description for compatible and CSIPHY
-- Link to v17: https://lore.kernel.org/r/20260928-kaanapali-camss-v17-0-dcf3fd37f76c@oss.qualcomm.com
-
-Changes in v17:
-- Rebase due to CSIPHY re-arch dependencies merged - bod
-- Remove redundant CSIPHY resources in CAMSS block
-- Enhance the commit title description for CAMSS and CSIPHY blocks
-- Collet RBs from Loic
-- Link to v16: https://lore.kernel.org/r/20260915-kaanapali-camss-v16-0-c9f3f6f4180c@oss.qualcomm.com
-
-Changes in v16:
-- Remove RBs for binding, CSIPHY and CAMSS DT as tags stale due to
-  split-CSIPHY re-arch - Krzysztof
-- Update CAMSS bindings and driver support for the standalone CSI2 PHY
-  provider and graph-based PHY lookup model - bod
-- Add the CDM IOMMU stream and simplify CAMSS binding example part by
-  removing redundant subnodes - bod
-- Improve commit descriptions for CAMSS compatible, CSID, VFE, TPG
-- Clarify the common-status-offset change with x1e80100 compatibility
-  details and future SoC offset considerations
-- Add Kaanapali camera DT descriptions, including CAMSS, six CSIPHYs,
-  three CCI controllers, camera-control I2C, and MCLK pinctrl states
-- Rename I2C and MCLK pinctrl nodes to include interface identifiers
-- Link to v15: https://lore.kernel.org/r/20260720-kaanapali-camss-v15-0-c0b1c1167c5d@oss.qualcomm.com
-
-Changes in v15:
-- Add TPG v2.4.0 support
-- Drive the CSIPHY through the standalone phy-qcom-mipi-csi2 DPHY
-  driver, which let CAMSS csiphy_res only carry id, ops and formats
-- Add a preparatory patch parametrising the PHY common status offset
-- Add the mipi_csi2_dphy_3nm_kaanapali config and "qcom,kaanapali-csi2-phy"
-  based on the new split-csiphy arch
-- Link to v14: https://lore.kernel.org/r/20260601-kaanapali-camss-v14-0-e76f26aa6691@oss.qualcomm.com
-
-Changes in v14:
-- Define 'CSI2_RX_CFG0_PHY_SEL_BASE_IDX' locally in camss-csid-gen4.c - bod
-- Align csiphy lane registers value capitalization and case rule for 2.4.0
-- Rebase this series due to conflict - bod
-- Link to v13: https://lore.kernel.org/r/20260508-kaanapali-camss-v13-0-2541d8e55651@oss.qualcomm.com
-
-Changes in v13:
-- Remove prerequisite dependencies that have been merged upstream
-- Remove redundant empty 'regulators' initializers in csid and vfe  - bod
-- Revert binding from full hardware description to CAMSS-only scope for
-  modular and incremental development - bod
-- Rename icc path names and vfe clock names to drop redundancies - Krzysztof
-- Separate port index from VC value in csid_configure_stream(). Previously
-  vc was used as both the loop iterator and the hardware VC, causing
-  misconfiguration on RDI path starting from 1 - bod
-- Link to v12: https://lore.kernel.org/all/20260112-kaanapali-camss-v12-0-15b7af73401e@oss.qualcomm.com/
-
-Changes in v12:
-- Add CSIPHY regulator current due to regulator interface changed - bod
-- Link to v11: https://lore.kernel.org/r/20260112-kaanapali-camss-v11-0-81e4f59a5d08@oss.qualcomm.com
-
-Changes in v11:
-- Rebase this series due to conflict - bod
-- Update binding commit message to align with previous generations
-- Link to v10: https://lore.kernel.org/r/20251211-add-support-for-camss-on-kaanapali-v10-0-39e8874dcd27@oss.qualcomm.com
-
-Changes in v10:
-- Update interconnect and CX domain AXI clock names to be consistent with
-  previous generations - bod
-- Update the struct name for csiphy lane register settings to make it reusable
-  for other compatible chipsets
-- Updated power domain names to IFE for consistency - Krzysztof
-- Add description for acronyms listed in binding commit message - Dmitry
-- Link to v9: https://lore.kernel.org/r/20251208-add-support-for-camss-on-kaanapali-v9-0-3fcd31258415@oss.qualcomm.com
-
-Changes in v9:
-- Updates the names of some of the resources in DT bindings to be consistent
-  with previous generations and improve the commit its message. The name
-  changes are also applied to csiphy and vfe camss resource lists - bod
-- Link to v8: https://lore.kernel.org/r/20251130-add-support-for-camss-on-kaanapali-v8-0-143a8265e6e8@oss.qualcomm.com
-
-Changes in v8:
-- Change csid and vfe driver file names as 'gen4' to reuse for other SOCs - bod
-- Add missing register descriptions to binding and cover letter commit log - bod
-- Link to v7: https://lore.kernel.org/r/20251120-add-support-for-camss-on-kaanapali-v7-0-de27f9a67ce6@oss.qualcomm.com
-
-Changes in v7:
-- Add ICP SYS registers to camss binding - bod
-- Rename 'is_deferred' to 'reg_update_after_csid_config' to do rup/aup
-  after csid config to make it clearer and simplify its call path - bod
-- Remove unnecessary bitwise AND while configuring image address to bus- bod
-- Tidy up a comment and a couple of hex values and csid/vfe - bod
-- Link to v6: https://lore.kernel.org/r/20251113-add-support-for-camss-on-kaanapali-v6-0-1e6038785a8e@oss.qualcomm.com
-
-Changes in v6:
-- Modified the bindings to represent the whole of the camera hardware on
-  KNP than just what is exercised by the CAMSS driver by extending the
-  descriptions and the properties, the regs, clocks, interrupts, power
-  domains, iommus etc. In addition, use the word 'vfe' everywhere in the
-  bindings to be clear that all of those resources are referring to the
-  same front end modules. - Krzysztof/bod
-- Change camss vfe power domain names to align with the binding file
-- Link to v5: https://lore.kernel.org/r/20251030-add-support-for-camss-on-kaanapali-v5-0-f8e12bea3d02@oss.qualcomm.com
-
-Changes in v5:
-- Refine v4 change log - Krzysztof
-- Fix typo by removing redundant numerical version in kaanapali camss binding
-  comment description - Krzysztof
-- Add missing tags that should be posted with v4 revision - Krzysztof/Andi
-- Link to v4: https://lore.kernel.org/r/20251028-add-support-for-camss-on-kaanapali-v4-0-7eb484c89585@oss.qualcomm.com
-
-Changes in v4:
-- Add detailed hardware descriptions and revise message title to follow the
-  standard comment format for kaanapali camss binding file - Krzysztof
-- Format kaanapali camss binding file to keep style consistency, by reverting
-  power domain name from TFE to IFE and keeping clocks name order as last
-  generation - Krzysztof
-- Separate the 1.2 and 0.9 voltage supply DT flags for each CSIPHY to allow
-  for arbitrary board design with common or unique supplies to each of the PHYs
-  in kaanapali camss binding example, based on v2 comments - bod/Vladimir
-- Link to v3: https://lore.kernel.org/r/20251023-add-support-for-camss-on-kaanapali-v3-0-02abc9a107bf@oss.qualcomm.com
-
-Changes in v3:
-- Use the name 'ahb' for 'cam_top_ahb' clock in cci binding file - Vladimir
-- Reduce and simplify CSIPHY supply, port properties in camss bindings - Vladimir
-- Resolve the dependency issues in the camss bindings file using ephemeral
-  DT nodes - Vladimir/Dmitry
-- Update hf mnoc name and bandwidth values for icc module - bod
-- Split CSIPHY status macro changes into a separate patch series - bod
-- Add clear functions for AUP/RUP update in csid and vfe for consistency - bod
-- Clarify why the RUP and AUP register update process is deferred - bod
-- Clarify the necessity to keep NRT clocks for vfe - Vijay
-- Link to v2: https://lore.kernel.org/r/20251014-add-support-for-camss-on-kaanapali-v2-0-f5745ba2dff9@oss.qualcomm.com
-
-Changes in v2:
-- Aggregate CSI2_RX_CFG0_PHY_SEL_BASE_IDX definition into 'camss-csid.h' - bod
-- Remove 'camss-csid-1080.h' and use 'camss-csid-gen3.h' header instead - bod
-- Remove redundant code in 'camss-csid-1080.c' and align the namespaces - bod
-- Slipt 'camnoc_rt_axi' clock in vfe matching list into a single patch - bod
-- Add whole vfe write engine client mappings in comment - bod
-- Remove hardcoded image buffer number but use 'CAMSS_INIT_BUF_COUNT' - bod
-- Remove SoC specific logic for vfe ops->reg_update and add a new variable
-  to determine whether ops->reg_update is deferred or not - bod
-- Add description to explain why 'qdss_debug_xo' should be retained - bod
-- Add the procss node in csiphy register list comment - bod
-- Rename the variable 'cmn_status_offset' to 'common_status_offset' and
-  align this with macro in csiphy register structure to avoid ambiguity - bod
-- Aggregate Kaanapali items into the definition that introduced by
-  'qcom,qcm2290-cci' in cci binding file - Loic
-- Format 'kaanpali-camss.yaml' binding file
-- Link to v1: https://lore.kernel.org/r/20250924-knp-cam-v1-0-b72d6deea054@oss.qualcomm.com
-
----
-Hangxiang Ma (4):
-      arm64: dts: qcom: kaanapali: Add CAMSS and CSIPHY block definitions
-      arm64: dts: qcom: kaanapali: Add CCI controller nodes
-      arm64: dts: qcom: kaanapali: Add camera MCLK pinctrl
-      arm64: dts: qcom: kaanapali-mtp-camera-s5kjn5: Add DT overlay
-
- arch/arm64/boot/dts/qcom/Makefile                  |   5 +
- .../boot/dts/qcom/kaanapali-mtp-camera-s5kjn5.dtso |  81 +++
- arch/arm64/boot/dts/qcom/kaanapali-mtp.dts         |   7 +
- arch/arm64/boot/dts/qcom/kaanapali.dtsi            | 758 +++++++++++++++++++++
- 4 files changed, 851 insertions(+)
----
-base-commit: 7de7fb8ebb0c9ebc7ad6677974d715ee630496ea
-change-id: 20260112-kaanapali-camss-73772d44eff7
-
-Best regards,
---  
-Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
+-- 
+2.34.1
 
