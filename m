@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796255216;
-	b=iJNZBudQlwlR+owIpMOj1cs0U7Tw2zhZj4UAVwQ1/4HN8EdCVA2wZsJDz/aOc1x9hF0P
-	 kDPXmcXjTa0pAKBpHr9GmTWWOSXmLjwZzrkp6RhcpgRrgoG6InxxnBNsc+dpAoqop3vc/
-	 SC5aX78Hrs5DUwhEw6B381zxy0eMfD6U9n5nPPdGABwc4oFj9K9lGGWw+9kQVqiKdttX6
-	 U7YjMmU5fnoM1+IcZr9ap0dxVZN930x4rnEspQdBO2Dy4DkxJBVjToNh7P7D5c5PLt4Un
-	 d1zz3uqC0jV5G2BMYVvVayyl6TiKtw3UxbNdHjoC0ssQRBhFT7O/PXbGVjzDK1qhE7A==
+	t=1796255219;
+	b=2e1zNvJtuKBxykODZk3I1JNwnQnVbu3toBkHv7XSCZHKXUNJTmMiEWuhZUiZ7ifbFNaz
+	 KCNMC8JTOZLacpmT4nKo1ZkBdINYAg5Tx8lUqyCOKj95wWwjmGv/2BS9TORfm7QoCjyDm
+	 FFVuWJg6LvhcTp+pdHoLJ2K5+qJgvKkb0jZfaEjSEdQKfAmFhceJ0LYHfGSjrRMOZSWTy
+	 bOzMSfdEEA4J1iA+3bIADSEXrp3KEpS7i5FVF0p7zefv9G6CsMfLHxb+GrKiCflu0IK8r
+	 QY/BCWR9/bTpPc+/lSNxKis6iTU7fVhHQfic1jQ9sjg4+NVdbEXKWlbYZIGS+g1DBgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796255216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796255219;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tA+J6mGbIT9WLOmGI7WGSCcbG+FEuLz9DTzxi1U99nI=;
-	b=yMmxTKHPPRiPUA3b7NqkfTXCLOYA373fcbC+9FWui4WE7106tlWdpOAV442ihUVBot1W
-	 9HSw9vhx347d7uCIw37k6DttX08BXA5NSxs5iUA8VwsqWuWT2D7RWfkcbsCQGHrOpb0ZE
-	 HNW1ow7bL/GO1VqbGL5k1bNbN6cryR1Xsl1kVsdcSDamx/CJVHFyp2W/Uj6v3Jpx0lD0U
-	 h7me7XMVdiNkIDc+Pnt0g+fAGoMNHsUButbzwZO60skk3yMbA++5FMorwQi40BvQjU4To
-	 Y9BK0lbNmH2FL22kGGFskKfijYSB9zftzwpaI9enxTXh+7c06Qhd5GqbmMxSkkDt2pw==
+	bh=VSg9Kn74OkCQcB6KhoXv2JtR+YhRGwhYz7MXIFUrtLE=;
+	b=WS1h07vT+ThKD1J10m+dM/80KqoLpxzEDARQoRzl3Q1RH3xtTTlm7XJVlzbDSTnklwAX
+	 qSedH3/TdaxwrfrYs3csTXP/ykHxhp0eyUwPG+ymYrCI3OJYebBS4hgrsSM+vXPYZVL71
+	 0NlWLsC0Z7+aS3WKidcSzDOeLJfO5Uz2uJ4fPX49oEzFnUitvRvXjvtNjRfWcXvHgIBFu
+	 ScI7R8ZfPEkGCWkAO/1MMXqW2TWeV4/ylMakr99EDu1FWkkf1pZtVsLj0ioAMT1U45MRt
+	 qLxayN03zqmRepH9zAlssoUHQltmn5abA7eNma1l1G79wewqyneg7bhgqWDoIqLcMVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tHCxs8o5;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OdsjgIpt;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0601F606A32D
-	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 23:46:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0601F606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16C97606A332
+	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 23:46:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16C97606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tHCxs8o5
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso82743f8f.2
-        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 15:46:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OdsjgIpt
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a358881793so7320601f8f.0
+        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 15:46:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796255214; x=1796860014; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796255217; x=1796860017; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tA+J6mGbIT9WLOmGI7WGSCcbG+FEuLz9DTzxi1U99nI=;
-        b=tHCxs8o5SmjjuEzszIN0lZFmQ5QCxDTDStyd5aXMW3fRGmljaxoROmIyHH9PFpuWaa
-         DNXOYBo8xU/SefPC89eiXGIEvgxmBVnx7WnRY1sFKOuShYPZrdxB1NJivVwK9GdwnDtk
-         BJps8T6+ztlPzjk8F7mAMk5f51sPrGPPNraiNd4zFPueQcV9315Ghv3SGW9Jl3vjPwS7
-         9u38Rjr09yAsO3ilW6/dJPH9+jjMHpK7ZN21DSywi5PSUP8CKkedJ3lVHY3eOmAV/+QO
-         cobthWX1ZXjmQpZVaH8NgtFQC8MBJdMaOD3ZEDXOrwxb2CpR50hUTqJHOaBflU6nKgsQ
-         n9AQ==
+        bh=VSg9Kn74OkCQcB6KhoXv2JtR+YhRGwhYz7MXIFUrtLE=;
+        b=OdsjgIpt+dF9dnSkcmfcUIf+WIlogZ0URGf7zh/mWuISiHRCnrGdEzCb/u1xfu/BOs
+         Wf3dgrY1rMTM0BUsA95uofnYyi+AmM45sVPpmIyRVdkKWzOyo2kIU0C8sivoB/kcXxvf
+         YHTlJJ0oh57xZf/JJFFe9k60s/pyGSuPPYWofndVZNSF0JWdjtabCZN9csokQBDlLM6A
+         Enw2aultFInAlzorn+n/EpEsaSc/R43UyM6rSu1QBdV1n6fJfFsCklFgbz5MLXvs0SK0
+         RAyiJE0Dw9GR+zU2X+2/sODHW9uBpB303ZgBa536WWKO1AJrsIiHHUJWPzDMx/EyCA5D
+         VFfw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796255214; x=1796860014;
+        d=1e100.net; s=20260707; t=1796255217; x=1796860017;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tA+J6mGbIT9WLOmGI7WGSCcbG+FEuLz9DTzxi1U99nI=;
-        b=QNMdKHdriSgA3CCc1tAuVXdOE8XTauAMKJdMzK9mbiHSKZL93x09QqcxQiZVPT+vZi
-         EujI41PLq7ZowPf6MN4pVdkBzhdxl8KH6RJb7ORs/OmmPFWI2JtDpZIZka7cH5jHXx6+
-         zjh/VTxKNciY1N2iwAsAE/TulHnuYiCrfpP/IDFaByDmOe/IY2XX3HPAjYStZA6wcb3c
-         mF0k/VnF2jGfJ0zeIdxvq16g32yWZgxkwlh1CMb+PrcG8DLs6fF0RPR80LoY2ay3FdYY
-         to3FkhPNUJn1sv7d1WIer1dDq++7jzyaVAeG823re1LO5xgIJDjMXBOIROC2SW+v+RU8
-         tJuA==
-X-Forwarded-Encrypted: i=1; AL+hErFluz8QdFTrkDaiwBouHfFmb5Ip/QiwGCDmnuYRz8H8fj9jURA/ydDh7yhTnvkWW8d8m1PWTt5VS654mAF3@vger.kernel.org
-X-Gm-Message-State: APuU4Z/c/HBTSjzuUTuVouTvgH1FU7d7oklWu5Hc9FHpRQ75D8VDk+3b
-	K69vQsV22qCFmblgf2AQBxJdVQU+JQpTjQUe0ZAgsL+6MtbL9DcCQIA=
-X-Gm-Gg: AZFdTZclTeiT2f+a2lI5tOLEW+uppUBXTVTYWx2pHsWxFNEVZy+S3mojZV++WZuK+r6
-	E+pIDcbW/3oR7yUtAih3ouGLHw+Gz1c14/h4u3YyfGiTV6KNfJdyU41589NTHkbwtAYs4OT6enT
-	hb8pzmrVv+6f4rvbnl/BbZoKTjk9uLnVn4gcMq4vKzzZvlqFQgqHG1leHl1TCyZ3nsWidMAeEp+
-	liMBaVFB/6C52zS5X/HrZEvtqrK6waaTUCh0JVttdXmlz45eQyDGyrmngvg6R0RXIfiaJNtAlQX
-	LQA+28EgKYDh5XlHzNOLwI5LzUWBAXv7lrk8lsmYe4il1PeKYQbx3v4Xez7vHTe2S3bvyyJVjHF
-	d4N/zZPydf+8GG0HNdakjquH17fmH5rVcc8gVWJv8zVVMJFAsfqIJKtKAFOHLmnxVOM7fu65eL1
-	40vbUGLtWLphp3kzg9yCmz1aP/aokbuMCawZHgTe+1BUdBh3axeKwouTzn8DdS+AbeZuPWxf5fX
-	Tre7hABtxDDXzp07yy4Ve2W81F0jJwjnAXZbHW2byTbZWcHcPRjLW63xc1OEaVId/uMLeLf+w3Y
-	dQW/Vhw33gnKMOiHCqNl0k5yY/RCkJlINynB0HoHKfWH9/MNppS4DerqipqxZYacX4DxoqWpzc+
-	+51ALvJP2Gb29fcE=
-X-Received: by 2002:a05:6000:2906:b0:4a3:777a:a964 with SMTP id ffacd0b85a97d-4aba58de987mr84546771f8f.0.1796255214501;
-        Wed, 02 Dec 2026 15:46:54 -0800 (PST)
+        bh=VSg9Kn74OkCQcB6KhoXv2JtR+YhRGwhYz7MXIFUrtLE=;
+        b=mFk6IDA3zFOB7Qi5xEQG+oG7TQfE6W+qr+ZOQe7Jh5AJGtK3U0qQHqZNes0ig04Zgi
+         SSF2oC2MI+31gEnIIBYYtHXVe/xU2YLdRwU6itnu7bQ7PE5gyYSW3ttUrbh4YWwQ7oQZ
+         EG4BtjgWFBxbHM4i4kFPW8LaC+NibzK/2NJeXVPJpf4BIAjnV4Mh53kqnDIowsJid/nD
+         LS9zhZx9EAuKlE0QrewdnJAjMVwxbvdcs0+Spvqyk5Hf2C5QakhF2nid+QVVbVIayQ1p
+         F+2cCemSPiKcFNjYdf5kW9fgvdKrxKCtTrzSoaKnXryApXFwZbHMehVWQ7aZzmemzQnk
+         Wawg==
+X-Forwarded-Encrypted: i=1; AL+hErGSc/rhYuv5tl0vYJqhXGupCfnRvQfVzIrmkqTEM5Zn/aNt9epHBxEu6bHi+7uLcfVGCpuNOlZgOZqIngvN@vger.kernel.org
+X-Gm-Message-State: APuU4Z+bT7/CC41mqUPkwNCfN4Z9Ve0DhLny3wFKW16L7xcMDwzknwGD
+	ZF6MELzUZ4m1Xa4+xbKw7QHE9FFk+o4n1b3uzDjb6FVt/6G9njSe5xg=
+X-Gm-Gg: AZFdTZf6M6LC3Nv02PAR1auP2mNlt05sN66lJiqePFr+jnJbXirsJVT69n7UN6Eryy1
+	sDc1Ek6vZAJxiVF8jaEWjWgKd9HgB9i+MB40erzz9HIGOyRgLrrC1zwlm7nAywTNwiLGLXJ2bio
+	vg/PlTxotf20z+h4diFocoaJm2N27zFT/di5uzekDKjz4ChDTK08SU4928hwUAFsswH8TYzML+v
+	wSGeZy4OlPhO76VRlaJbD0h6cw7Q0P+hPICzsAsW/4S6l84xU3jQ1jTWq92wesOBsDA57GwIgmH
+	jVwh1AEUskz9VuYXIgMsQI1ZNKWpyXpuyqWt1u8asv5KeSSpkiRO95WuIEtxay+Vuz5/fEXyMIU
+	5MALEGaIF694JnvodWy9fUgXzxiJzdypkdy1d+xBImXK+S4d4nuXpuKmUw/vQDSiaOKRi3ttJrl
+	VQGJkti0iu+hUB/o2+iKslBNybapJ9r3z5M6LfdsUWriseAOXGoAAt7tWGQ1Hw4r4vy25W7qcdK
+	UP13POjm9tTdtflEOSsrGhA4j6/hVePTR3CJfsGA7wE8xCK5vp7v7IllCom6YdHUDdkPGAySXAE
+	BWgnp2yr5GSo9PHyBAY2igtX3AbKXNhcm2GCHhVGiQs+op3vuq3fSmWc2PDZ4yXYwtDyPm7DQoW
+	I3rC9Qb1Di1iWGpw=
+X-Received: by 2002:a05:6000:184f:b0:4bf:4439:a67c with SMTP id ffacd0b85a97d-4bf4439a6b1mr36222900f8f.15.1796255217309;
+        Wed, 02 Dec 2026 15:46:57 -0800 (PST)
 Received: from localhost.localdomain ([193.207.72.118])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4cedd6e042asm1627649f8f.41.2026.12.02.15.46.51
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4cedd6e042asm1627649f8f.41.2026.12.02.15.46.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 15:46:54 -0800 (PST)
+        Wed, 02 Dec 2026 15:46:56 -0800 (PST)
 From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>,
 	Dmitry Baryshkov <lumag@kernel.org>,
@@ -99,9 +99,9 @@ Cc: Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
 	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Subject: [PATCH v3 03/11] drm/msm/dp: keep training pattern active until stream video is ready
-Date: Thu,  3 Dec 2026 00:46:32 +0100
-Message-Id: <20261202234640.9379-4-gianfranco.mariotti94@gmail.com>
+Subject: [PATCH v3 04/11] drm/msm/dp: reinit video_comp and guard stream state on link maintenance
+Date: Thu,  3 Dec 2026 00:46:33 +0100
+Message-Id: <20261202234640.9379-5-gianfranco.mariotti94@gmail.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261202234640.9379-1-gianfranco.mariotti94@gmail.com>
 References: <20261202234640.9379-1-gianfranco.mariotti94@gmail.com>
@@ -116,99 +116,105 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit ca16db3d18cf ("drm/msm/dp: break up dp_display_enable into two
-parts") introduced two regressions on DisplayPort re-plug:
+msm_dp_ctrl_link_maintenance() waits on ctrl->video_comp without
+reinitializing it first, causing msm_dp_ctrl_wait4video_ready() to
+consume a stale completion left over from initial stream bring-up.
 
-1. msm_dp_display_prepare_link() called msm_dp_ctrl_on_link() on every
-   prepare (even when power_on was already true) and unconditionally set
-   force_link_train = true when !power_on, causing
-   msm_dp_ctrl_prepare_stream_on() to immediately re-run link training a
-   second time right after msm_dp_ctrl_on_link() succeeded. Only call
-   msm_dp_ctrl_on_link() when !power_on, and pass force_link_train =
-   false to msm_dp_ctrl_prepare_stream_on() so it only retrains if
-   channel equalization was lost.
+In addition, if link maintenance runs while no video stream pixel clock
+is active (for example in the window between msm_dp_display_prepare_link()
+and msm_dp_ctrl_on_stream()):
+- Driving DP_STATE_CTRL_PUSH_IDLE via msm_dp_ctrl_push_idle() without an
+  active stream times out waiting for idle_comp.
+- Clearing DP_TRAINING_PATTERN_SET while REG_DP_STATE_CTRL has not yet
+  transitioned to DP_STATE_CTRL_SEND_VIDEO re-enables the sink
+  descrambler against unscrambled TPS symbols, and waiting for video
+  ready cannot succeed.
 
-2. Splitting msm_dp_ctrl_on_stream() left
-   msm_dp_ctrl_clear_training_pattern() in
-   msm_dp_ctrl_prepare_stream_on(), clearing DP_TRAINING_PATTERN_SET
-   (DPCD 0x102 = 0x00, which re-enables the sink descrambler) ~45 ms
-   before msm_dp_ctrl_on_stream() enables the pixel clock, programs the
-   TU, and switches REG_DP_STATE_CTRL to DP_STATE_CTRL_SEND_VIDEO.
-   During that window the DPTX remains in MR_LINK_TRAINING2 transmitting
-   unscrambled TPS symbols, causing SST monitors to lose symbol lock.
+Guard msm_dp_ctrl_push_idle() on ctrl->stream_clks_on, reinitialize
+ctrl->video_comp before retraining, and return early after
+msm_dp_ctrl_setup_main_link() when the stream pixel clock is off so the
+training pattern stays active until msm_dp_ctrl_on_stream() enables
+video. Also disable the stream pixel clock in msm_dp_ctrl_on_stream()
+if msm_dp_ctrl_wait4video_ready() fails so ctrl->stream_clks_on is not
+left enabled while power_on remains false, and serialize
+msm_dp_display_enable(), msm_dp_display_disable(), and
+msm_dp_display_atomic_disable() under dp->plugged_lock so stream
+bring-up and teardown cannot race concurrently with
+msm_dp_ctrl_link_maintenance().
 
-Move msm_dp_ctrl_clear_training_pattern() back into
-msm_dp_ctrl_on_stream() immediately before DP_STATE_CTRL_SEND_VIDEO.
-
-Fixes: ca16db3d18cf ("drm/msm/dp: break up dp_display_enable into two parts")
-Tested-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz> # x1p42100-lenovo-ideacentre-mini
+Fixes: 8ede2ecc3e5e ("drm/msm/dp: Add DP compliance tests on Snapdragon Chipsets")
 Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 ---
- drivers/gpu/drm/msm/dp/dp_ctrl.c    |  6 +++---
- drivers/gpu/drm/msm/dp/dp_display.c | 16 +++++++---------
- 2 files changed, 10 insertions(+), 12 deletions(-)
+ drivers/gpu/drm/msm/dp/dp_ctrl.c    | 11 ++++++++---
+ drivers/gpu/drm/msm/dp/dp_display.c |  6 ++++++
+ 2 files changed, 14 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/gpu/drm/msm/dp/dp_ctrl.c b/drivers/gpu/drm/msm/dp/dp_ctrl.c
-index b896196cf244..779f743f9418 100644
+index 779f743f9418..12a889a563d7 100644
 --- a/drivers/gpu/drm/msm/dp/dp_ctrl.c
 +++ b/drivers/gpu/drm/msm/dp/dp_ctrl.c
-@@ -2616,9 +2616,6 @@ int msm_dp_ctrl_prepare_stream_on(struct msm_dp_ctrl *msm_dp_ctrl,
- 	if (force_link_train || !msm_dp_ctrl_channel_eq_ok(ctrl))
- 		msm_dp_ctrl_link_retrain(ctrl, panel);
+@@ -2089,13 +2089,16 @@ static int msm_dp_ctrl_link_maintenance(struct msm_dp_ctrl_private *ctrl,
+ 	int ret = 0;
+ 	int training_step = DP_TRAINING_NONE;
  
--	/* stop txing train pattern to end link training */
--	msm_dp_ctrl_clear_training_pattern(ctrl, panel, DP_PHY_DPRX);
--
- 	return ret;
- }
+-	msm_dp_ctrl_push_idle(&ctrl->msm_dp_ctrl);
++	if (ctrl->stream_clks_on[panel->stream_id])
++		msm_dp_ctrl_push_idle(&ctrl->msm_dp_ctrl);
  
-@@ -2663,6 +2660,9 @@ int msm_dp_ctrl_on_stream(struct msm_dp_ctrl *msm_dp_ctrl, struct msm_dp_panel *
+ 	ctrl->link->phy_params.p_level = 0;
+ 	ctrl->link->phy_params.v_level = 0;
  
- 	msm_dp_ctrl_setup_tr_unit(ctrl, panel);
- 
-+	/* stop txing train pattern to end link training */
-+	msm_dp_ctrl_clear_training_pattern(ctrl, panel, DP_PHY_DPRX);
++	reinit_completion(&ctrl->video_comp);
 +
+ 	ret = msm_dp_ctrl_setup_main_link(ctrl, panel, &training_step);
+-	if (ret)
++	if (ret || !ctrl->stream_clks_on[panel->stream_id])
+ 		goto end;
+ 
+ 	msm_dp_ctrl_clear_training_pattern(ctrl, panel, DP_PHY_DPRX);
+@@ -2666,8 +2669,10 @@ int msm_dp_ctrl_on_stream(struct msm_dp_ctrl *msm_dp_ctrl, struct msm_dp_panel *
  	msm_dp_write_link(ctrl, REG_DP_STATE_CTRL, DP_STATE_CTRL_SEND_VIDEO);
  
  	ret = msm_dp_ctrl_wait4video_ready(ctrl);
+-	if (ret)
++	if (ret) {
++		msm_dp_ctrl_off_pixel_clk(msm_dp_ctrl, panel->stream_id);
+ 		return ret;
++	}
+ 
+ 	mainlink_ready = msm_dp_ctrl_mainlink_ready(ctrl);
+ 	drm_dbg_dp(ctrl->drm_dev,
 diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
-index bce641d7d893..b8373740275b 100644
+index b8373740275b..d522b7d254b4 100644
 --- a/drivers/gpu/drm/msm/dp/dp_display.c
 +++ b/drivers/gpu/drm/msm/dp/dp_display.c
-@@ -632,7 +632,6 @@ static int msm_dp_display_prepare_link(struct msm_dp_display_private *dp)
+@@ -667,6 +667,8 @@ static int msm_dp_display_enable(struct msm_dp_display_private *dp,
+ 	int rc = 0;
+ 	struct msm_dp *msm_dp_display = &dp->msm_dp_display;
+ 
++	guard(mutex)(&dp->plugged_lock);
++
+ 	drm_dbg_dp(dp->drm_dev, "sink_count=%d\n", dp->link->sink_count);
+ 	if (msm_dp_display->power_on) {
+ 		drm_dbg_dp(dp->drm_dev, "Link already setup, return\n");
+@@ -724,6 +726,8 @@ static int msm_dp_display_disable(struct msm_dp_display_private *dp,
  {
  	struct msm_dp *msm_dp_display = &dp->msm_dp_display;
- 	int rc = 0;
--	bool force_link_train = false;
  
- 	drm_dbg_dp(dp->drm_dev, "sink_count=%d\n", dp->link->sink_count);
++	guard(mutex)(&dp->plugged_lock);
++
+ 	if (!msm_dp_display->power_on)
+ 		return 0;
  
-@@ -650,17 +649,16 @@ static int msm_dp_display_prepare_link(struct msm_dp_display_private *dp)
+@@ -1504,6 +1508,8 @@ void msm_dp_display_atomic_disable(struct msm_dp *dp)
  
- 	if (!msm_dp_display->power_on) {
- 		msm_dp_display_host_phy_init(dp);
--		force_link_train = true;
--	}
+ 	msm_dp_display = container_of(dp, struct msm_dp_display_private, msm_dp_display);
  
--	rc = msm_dp_ctrl_on_link(dp->ctrl, dp->panel);
--	if (rc) {
--		DRM_ERROR("Failed link training (rc=%d)\n", rc);
--		// TODO: schedule drm_connector_set_link_status_property()
--		return rc;
-+		rc = msm_dp_ctrl_on_link(dp->ctrl, dp->panel);
-+		if (rc) {
-+			DRM_ERROR("Failed link training (rc=%d)\n", rc);
-+			/* TODO: schedule drm_connector_set_link_status_property() */
-+			return rc;
-+		}
- 	}
- 
--	return msm_dp_ctrl_prepare_stream_on(dp->ctrl, dp->panel, force_link_train);
-+	return msm_dp_ctrl_prepare_stream_on(dp->ctrl, dp->panel, false);
- }
- 
- static int msm_dp_display_enable(struct msm_dp_display_private *dp,
++	guard(mutex)(&msm_dp_display->plugged_lock);
++
+ 	/*
+ 	 * If .atomic_enable() bailed out - link training failure is the common
+ 	 * case - the mainlink was never brought up and ->power_on stayed false.
 -- 
 2.25.1
 
