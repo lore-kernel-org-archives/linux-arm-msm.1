@@ -1,119 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796236467;
-	b=sx2BsVSO5E5ye+Bq9SA3oylxysqWplLh1mk2nhLj5nX4be9Kxi01eTSX5mew6wXHP+jP
-	 ubmLSbj0s47M6oCvGwAuZTnPtvhcQ7OIFx/tKMKTW25cUswekMFL/PGSvcnyAg4H3Qvbg
-	 9nlcSrQV3NCSSOTjvKX7FOhnpa9/mxrBeAdPzet96h0FTbQmU3GcyaHvUB5sRW+wWTwCF
-	 mzWpumq24TlfuJVWrPeOx2dE+bE7UdaTP9hdNf+T0xXDWN54naSAYUI+WThwCYpsWWmD0
-	 Ao5rEoON7vXoqH2hG3jdE6Z0Pno75oBsZpdMLyizOjn0fWbcm3atqx61rGyYv17b5YQ==
+	t=1796236855;
+	b=c6m0BuzPphcayMXn1TbF79i7bFSYu0ld7hjqO7kaTOtaBNZlgb1RJ56GM2OsECs7rPDO
+	 +Ae9x16OSZCxuMdK2H9OPc0ybSpU40J/vsSG3RgKNWS/JKVQ8Baw9cupu9oSkL46RwIt7
+	 O3JwGUUJptqo8epv8sXJwRwf1b4HpX6JJ2anSjH3l3F+WPw0KOFxD/rWaBrSgdGYjm1Be
+	 Zp5ait68ALGCGp+zY6eWCdrh6FsuEuK2IIr/l8gqxxPAnma0//3ep8fAaqCpUv2rdaKcE
+	 r3Zz8Q2x2T25fWuMJoxZVrfSHgwuaCMyOADxatYzm4fX4uhezjEPIEtdO3RoWua6ufg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796236467;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=pRS/4xMiOFfI9mPd5NRw99o5Qg2W9qImzVn2bHZMuC0=;
-	b=kOsL90joB/jG4ZiF63Op/iPBFOot1a+vEtnAZh9WStVp2R/GAd/ojEcPTfWvzNfFNCR8
-	 NKxhen3AkIhca4ADf7SLpi7lSbRHcRvByP8OmkrLnez0QYYofjiCQqEEbTizARVIWZ/qK
-	 1cRz9IDq2TUozt53u4Ss0m3v/w3WXofDrCvxPSxJSCioNB87ic+Yme/Sr3A1a5YHgKKMq
-	 jPuNdbKUjSOSnz9U/iNVsG0FsHOxMKvbRp37y9RLYKeeNU2UJYu9aD2BFZAeX4z7yX7+g
-	 51SWHiAtkpgcNmgLzHwdWSxLJfpRPN77/SSTHcuJxLXEHkJthsruoRJ02bO4PBPvRbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796236855;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=fP2TffZBgm1nPEwblRvijHtpdM/2N5zwPqddxtKFr7g=;
+	b=yNTzOtWXkB6dppUlsVtk8FiHgFAIMUMIu9g92q8lYY6heYU2QUuY9S2H7fIG5qbolxHd
+	 CCKxss1ijCDXmstPm+RpIutZjG9xvyZa8dYRjn0zrEtV/26tyHT/2MT0pSnxHE8+LAsMo
+	 ggpnN23m/snAN0FAJlwCWylt4O5fhAiCvCWX9WKi7o8l0zhzYC6ldjTEb8bZuQio8neTG
+	 XHeKZum9+YgD3IeOQTieL/NMxvjZPToLr3gGWGK15Zqn0rNSPjuy04SU9Br7PgLQ4biQH
+	 +jE8Hz9zI5TlVfqDjT5xuX3cion6c5SOOZHKFkZZzLikfWoYbZdKijcsmu76GOg4TPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WsjlDI34;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=W055qSfu;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="EYNPC/Vo";
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ED43606A68D
-	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 18:34:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ED43606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8AAB606A6B3
+	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 18:40:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8AAB606A6B3
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WsjlDI34;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=W055qSfu
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2I5xsP1550917
-	for <linux-arm-msm@vger.kernel.org>; Wed, 2 Dec 2026 18:34:25 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=pRS/4xMiOFfI9mPd5NRw99o5Qg2W9qImzVn
-	2bHZMuC0=; b=WsjlDI34Z8rcEYBZiq5x2VGmmqfhQLThk95lgciexi9ZJqe7zVL
-	lc1PMt+6+61LJK2IZU78E5qbfCDXFbS4mG6kyMcnvxCr4h9l6F8G/zBYgAfJx1kX
-	utIMMDhQbXQpivJyOvsLo2UtAf28CxKH9kuSmh1yzdb52kC+rNwUZFdlNAegIsiG
-	RExZnDbGDOHZSLf84xzSRNnFXIGcJE3uEUBVNK9tWPakTUcYBzqwt7z43YaFOBJ2
-	0ZYBdn2d5XzdU+lHvPCeeScKqPXTVnUZSdm1NIo0q9b0Xba50Pnl/WB6DDYFIs2z
-	oyG65hCy3qGSaSywfN5Ve+ZtudRc9Kk9x/g==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jamhys7v1-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 18:34:25 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f09a37f41dso103292125ad.3
-        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 10:34:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796236464; x=1796841264; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pRS/4xMiOFfI9mPd5NRw99o5Qg2W9qImzVn2bHZMuC0=;
-        b=W055qSfuNvBN/9Vy1X72xt82SgZxFzZ6m0rNcjAxm40YNRjzeBEI8mEFuS8gbJpM/0
-         Q34Emfj+ukjyDTOtzlbCjIViDFOSY3e/KJ4xVJf2OOU96DyuRHJ2hwGf7r1lc0R76/lF
-         ywZivOGhxU7TPFi62IAeErQLrNoYwu9V+jo0PSAh0VHRIFjFtbn7xrHIKTL5AiHnUzpz
-         TevOby5oNs2fGtu+YT0UMUw/0DgzzzUTs3IWTaqpyboo8mfne7LluoOatNzn8NzHqW//
-         eKlZOMGZaa2NQuqk3iBg2b3bztl0o5En6sn0PKYGII8fFgie3d0wzFIdsvcP2GZWLZPn
-         4urQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796236464; x=1796841264;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pRS/4xMiOFfI9mPd5NRw99o5Qg2W9qImzVn2bHZMuC0=;
-        b=XacIzCU0ObOdp/89adoShQ5JrhveONQl/n6uL/y2FmUjzdQ1x+d2FILhPLRlHGpW+u
-         MNZ2h9A+UFE/2sBJD0E7M1/kxi16Mjq7hiZjnVdqoe2Odg43NoktQsnlWC044970fRrr
-         nxNO1PxzwWg71T1B9YPiUcJ3VI+7i7sxrsRiE4AMTBXCKqr5JjT67Clu7/g/mdaAvVyy
-         lucJYDibs8kzfv1XqL4ne+2Ak4GUajAAWREgR8QyMHUIOy44tIAsQKktSMw19qbj4nJX
-         jjgHJ2JuEj37dtiJT5zqQqsCFR+qlRYjx8piiEEJvRVcywHblGashZ+UMbPGK7eDJBv5
-         1Qrw==
-X-Gm-Message-State: APuU4Z++/muDwntRBSJRupF9fwRDa4JAwTbw3W+KtFgI8Gr1TZ6QChNd
-	3lgt2h5cmE2lleQnNhVQvyAxn47NpMVBLtmmaAhlmQGyoB/kHv34HAYYdzCS7IxX2rCZi21j1nf
-	ZZHtY6aByQ0oWSwqZbOYQO8CNnosX/G0VxUnv2urnmVNISpkwNi4GKMrUbPaJLs+VInal
-X-Gm-Gg: AZFdTZdFVkWw2Upf1mk7Ip7THPzv7pFvU3ixfI93UStugAHrah9NGAxGEIE7dqsqX8t
-	yJgjcIMM/zTo7d+DTr82xTlYDqu69Q+ZoNlxjvP+2AYVgFE40zyEvGbLkIP0lAEntFO/1+5PKTz
-	ceqybATBYa7kpNcHYQZNa7Wg/lQckPtftIJh3sQcrF1FpT9ZlJOTdMzJorNk+LddRb+zuuWIyHg
-	tYhATS7yg65Xbr4xfpOZVmCKVFsiksk5XW2gA7hMub+/Y2VwEGx8ZDeHFD42sbcWecDWPMTpc20
-	7INE7NBuUQUYnyn1Zuq93fBBKP2sc/toFzvixapDxS9uJbC26Sz/PI/yO2c2mHyK5q4baBZUz03
-	5xpVpu1moH6P4k71W7MGUrwc2PJqTpxy+b9SmNJ3RUaRxMDojoxFAO09WHQ6Hm9D3UCTptZGGCA
-	U3jOaTkN5ghxnYx5515WoT3Ykpdp92u7X41zYJxb0NqICcSGpe0oBQALONu5aV+A==
-X-Received: by 2002:a17:903:acb:b0:2e9:b7ca:cd5e with SMTP id d9443c01a7336-2f03f270681mr463536015ad.62.1796236464332;
-        Wed, 02 Dec 2026 10:34:24 -0800 (PST)
-X-Received: by 2002:a17:903:acb:b0:2e9:b7ca:cd5e with SMTP id d9443c01a7336-2f03f270681mr463535715ad.62.1796236463761;
-        Wed, 02 Dec 2026 10:34:23 -0800 (PST)
-Received: from localhost (c-67-168-198-145.hsd1.or.comcast.net. [67.168.198.145])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f099a4d875sm165209515ad.37.2026.12.02.10.34.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 10:34:23 -0800 (PST)
-From: Rob Clark <robin.clark@oss.qualcomm.com>
-To: dri-devel@lists.freedesktop.org
-Cc: linux-arm-msm@vger.kernel.org, freedreno@lists.freedesktop.org,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Mahadevan P <mahadevan.p@oss.qualcomm.com>,
-        Luca Ceresoli <luca.ceresoli@bootlin.com>,
-        linux-kernel@vger.kernel.org (open list)
-Subject: [RFT PATCH] drm/msm: Fix separate_gpu_kms for multi-gpu
-Date: Wed,  2 Dec 2026 10:34:12 -0800
-Message-ID: <20261202183415.22149-1-robin.clark@oss.qualcomm.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=EYNPC/Vo
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 153034E4184E;
+	Wed,  2 Dec 2026 18:40:48 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D3BA96075F;
+	Wed,  2 Dec 2026 18:40:47 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5FE4211EA1CD4;
+	Wed, 02 Dec 2026 19:40:34 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796236842; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=fP2TffZBgm1nPEwblRvijHtpdM/2N5zwPqddxtKFr7g=;
+	b=EYNPC/VoSGSMUdifmocHs4XDuoCo1HIoMWaNKDc8ticD93/JBz2Cj3hyLkm5TkVk1dXK2N
+	vxvN7BVgM3X1DtXqJlTt9AjtREhTfDtpDgys0VE+XRq9i5mppNs1rmNyW2wF2ElAujx4+k
+	KGybjNQqM9Z+1BEBI0sjB9zHA+K815UyHoI3SYf1QynJ0vzoVDv4yRvjy84i5eoZH1wYVQ
+	mxTsvg4YpddWEcFYhwRmhKI33ksFR4ytjp4rxPfjGRrt0IYVB3wwYIZf2LsQfxtmAPIUsm
+	m4XizxBZ9xTZjJ7UsfC1Cp+x703KJCFGu2RSjzyVwYYXSa9N+e5SXLwKFuNvuA==
+Message-ID: <1d7fd36f-12bc-462e-b363-a390cc8453a5@bootlin.com>
+Date: Wed, 2 Dec 2026 19:40:33 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -123,198 +62,114 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: 3QX5tuEaE2kF2I_08ie-M1U0F6OyFESv
-X-Proofpoint-ORIG-GUID: 3QX5tuEaE2kF2I_08ie-M1U0F6OyFESv
-X-Authority-Analysis: v=2.4 cv=EYBd0/mC c=1 sm=1 tr=0 ts=6b1064b1 cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=6Rn/7xRx7Ub4NEhlm8k1cw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
- a=iCPuYxxTThw-t6DSdD8A:9 a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA3MyBTYWx0ZWRfX1Gxxpnjo377U
- OPqhdB1nhaEfXCulkam3Qo7SWn7PESC1Pr7GZIllAVu0Ykd1rPLBiTNriOc3wc3T0z7nuG9M1JJ
- X4LFDX8/xKpWm4581V3h5sruSWVnrM0=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA3MyBTYWx0ZWRfX8GOuQuw7W+Mm
- z/Phh69XxPStk6GtT5vbMdWGQuxdyj/E01Bw9vvjr0apy1jwX9jtzQ4fRiEgAPYqTLA271VaTbu
- b8a4uaqlyUsIayzWyNFL+pLhtBqYNsl4sPO294cUXDzihEyb8o2I6hlLyZLsZyZDcrqtNT92f8P
- dycnYiNpVFalLPex1EB1S8hUdSutBCWPcs5erz3n2Ng1kBAChBMb3xpiwTBslPuCFaq6zUWdB+G
- 365+PjKtWw3hYUEJ5KJAcw4aielJwzbsk+IkSyeL5wXCX1dh7fU8wUxZ6SRPTQ1sfqg+biBFWru
- Npw5zPlsD7vxV4CybnpwAF4OzweFRY0fiZb6u8hwqtIzLUvHvXMw+jymuJB6qv5A9KLOnOrqe0J
- nrAHNewNWeeSxf7yXMnPukzecbK1azVee+T5tQOUBgumYkR2Rx+PJVAYk208n7sLmWyzf617L7U
- 7yxNgjO3Z5CMKEoLkPA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_04,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 lowpriorityscore=0 spamscore=0 adultscore=0 bulkscore=0
- clxscore=1015 priorityscore=1501 suspectscore=0 malwarescore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020073
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: stmmac: xgmac: fix RX split header length on
+ multi-descriptor frames
+To: Sagar Cheluvegowda <sagar.cheluvegowda@oss.qualcomm.com>,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, mcoquelin.stm32@gmail.com,
+ alexandre.torgue@foss.st.com, Jose.Abreu@synopsys.com
+Cc: netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, lorenzo.bianconi@oss.qualcomm.com,
+ hongmei.xu@oss.qualcomm.com, abhishek.chauhan@oss.qualcomm.com,
+ sarosh.hasan@oss.qualcomm.com
+References: <20261125192531.1940982-1-sagar.cheluvegowda@oss.qualcomm.com>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261125192531.1940982-1-sagar.cheluvegowda@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-The default of auto-pick was not handling the case of multiple GPU
-devices.  Handle this by matching GPU and DPU devices, so if a SoC
-has an equal # of display and GPU devices, they get paired up one-
-by-one.
+Hi,
 
-Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
----
-I don't have such a device at hand.  But this at least works when
-there is a single GPU+DPU.  I'd appreciate if someone could test
-this on such a device.
+On 11/25/26 20:25, Sagar Cheluvegowda wrote:
+> dwxgmac2_get_rx_header_len() only reads the split header length (HL)
+> from RDES2 when RDES3.L34T is non-zero. L34T, like all RDES3 status
+> fields other than bits [31:28], is only valid on the last descriptor
+> (LD set). HL, on the other hand, is only valid on the first descriptor
+> (FD set), and the databook's "Header Length Availability in RDES2"
+> table states that HL is available in RDES2[9:0] when FD=1 and LD=0,
+> without any dependency on L34T.
+> 
+> A frame spans multiple descriptors when it is larger than the RX buffer
+> size. This can happen at any MTU, as XGMAC_CORE_INIT_RX sets GPSLCE and
+> WD with GPSL = XGMAC_JUMBO_LEN (16368), so the MAC accepts frames up to
+> 16368 bytes while dma_buf_sz is only 1536 at an MTU of 1500.
+> 
+> For such a frame, the first descriptor has FD set and LD clear, and
+> L34T is not valid there. When it reads as zero, hlen stays 0 and
+> stmmac_rx_buf1_len() falls through to the rx_not_ls path, which counts
+> buffer 1 as a full dma_buf_sz although it only holds the split header.
+> The frame length accounting is then wrong and the skb is built with
+> the wrong data.
+> 
+> Read HL whenever the first descriptor is not also the last one, and
+> keep the L34T check for single-descriptor frames. Also return early
+> when FD is not set, as HL is not defined there. The caller already
+> ignores the header length for non-first descriptors, so this part
+> does not change the current behaviour.
+> 
+> Fixes: 96147375d49f ("net: stmmac: xgmac: Only get SPH header len if available")
+> Co-developed-by: Abhishek Chauhan <abhishek.chauhan@oss.qualcomm.com>
+> Signed-off-by: Abhishek Chauhan <abhishek.chauhan@oss.qualcomm.com>
+> Co-developed-by: Sarosh Hasan <sarosh.hasan@oss.qualcomm.com>
+> Signed-off-by: Sarosh Hasan <sarosh.hasan@oss.qualcomm.com>
+> Signed-off-by: Sagar Cheluvegowda <sagar.cheluvegowda@oss.qualcomm.com>
 
- drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c |  7 ++++--
- drivers/gpu/drm/msm/msm_drv.c            | 28 ++++++++++++++++++------
- drivers/gpu/drm/msm/msm_drv.h            |  8 +++----
- drivers/gpu/drm/msm/msm_mdss.c           |  7 ++++--
- 4 files changed, 35 insertions(+), 15 deletions(-)
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 
-diff --git a/drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c b/drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c
-index ad08a040982f..e3d27e0020a0 100644
---- a/drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c
-+++ b/drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c
-@@ -16,14 +16,17 @@
- #include "mdp4_kms.h"
- 
- static const struct of_device_id mdp4_dt_match[];
--int msm_count_mdp4(void)
-+int msm_count_mdp4(struct device_node *target_np)
- {
- 	struct device_node *np;
- 	int count = 0;
- 
- 	for_each_matching_node(np, mdp4_dt_match) {
--		if (of_device_is_available(np))
-+		if (of_device_is_available(np)) {
- 			count++;
-+			if (target_np == np)
-+				return count;
-+		}
- 	}
- 
- 	return count;
-diff --git a/drivers/gpu/drm/msm/msm_drv.c b/drivers/gpu/drm/msm/msm_drv.c
-index cd59daa02bf9..49bac1ec64db 100644
---- a/drivers/gpu/drm/msm/msm_drv.c
-+++ b/drivers/gpu/drm/msm/msm_drv.c
-@@ -98,14 +98,17 @@ static inline bool msm_gpu_node_present(struct device_node *np)
- 	return np && of_device_is_available(np) && adreno_has_gpu(np);
- }
- 
--static int msm_count_gpus(void)
-+static int msm_count_gpus(struct device_node *target_np)
- {
- 	struct device_node *np;
- 	int count = 0;
- 
- 	for_each_matching_node(np, msm_gpu_match) {
--		if (msm_gpu_node_present(np))
-+		if (msm_gpu_node_present(np)) {
- 			count++;
-+			if (target_np == np)
-+				return count;
-+		}
- 	}
- 
- 	return count;
-@@ -113,11 +116,10 @@ static int msm_count_gpus(void)
- 
- static bool msm_separate_gpu_kms_auto(void)
- {
--	int gpus = msm_count_gpus();
--	int display_subsystems = msm_count_mdss() + msm_count_mdp4();
-+	int gpus = msm_count_gpus(NULL);
-+	int display_subsystems = msm_count_mdss(NULL) + msm_count_mdp4(NULL);
- 
--	/* Single card if there is exactly one GPU and one display subsystem */
--	if (gpus == 1 && display_subsystems == 1)
-+	if (gpus != display_subsystems)
- 		return false;
- 
- 	return true;
-@@ -125,7 +127,7 @@ static bool msm_separate_gpu_kms_auto(void)
- 
- bool msm_separate_gpu_kms_components(void)
- {
--	if (msm_count_gpus() == 0)
-+	if (msm_count_gpus(NULL) == 0)
- 		return true;
- 
- 	switch (separate_gpu_kms) {
-@@ -1105,6 +1107,18 @@ static int add_gpu_components(struct device *dev,
- 	if (!np || !msm_gpu_node_present(np))
- 		return 0;
- 
-+	unsigned disp_idx = msm_count_mdss(dev->of_node) + msm_count_mdp4(dev->of_node);
-+	unsigned gpu_idx = msm_count_gpus(gpu_np);
-+
-+	pr_err("disp_idx=%u, gpu_idx=%u\n", disp_idx, gpu_idx);
-+
-+	/*
-+	 * If we have multiple GPUs, we should match the N'th GPU with the
-+	 * N'th DPU.
-+	 */
-+	if (disp_idx && (disp_idx != gpu_idx))
-+		return 0;
-+
- 	drm_of_component_match_add(dev, matchptr, component_compare_of, np);
- 
- 	struct device_node *gmu_np __free(device_node) = of_parse_phandle(np, "qcom,gmu", 0);
-diff --git a/drivers/gpu/drm/msm/msm_drv.h b/drivers/gpu/drm/msm/msm_drv.h
-index b65702ac0140..63d9ded69bb7 100644
---- a/drivers/gpu/drm/msm/msm_drv.h
-+++ b/drivers/gpu/drm/msm/msm_drv.h
-@@ -394,11 +394,11 @@ static inline bool msm_dp_wide_bus_available(const struct msm_dp *dp_display)
- #ifdef CONFIG_DRM_MSM_MDP4
- void msm_mdp4_register(void);
- void msm_mdp4_unregister(void);
--int msm_count_mdp4(void);
-+int msm_count_mdp4(struct device_node *target_np);
- #else
- static inline void msm_mdp4_register(void) {}
- static inline void msm_mdp4_unregister(void) {}
--static inline int msm_count_mdp4(void) { return 0; }
-+static inline int msm_count_mdp4(struct device_node *target_np) { return 0; }
- #endif
- 
- #ifdef CONFIG_DRM_MSM_MDP5
-@@ -420,11 +420,11 @@ static inline void msm_dpu_unregister(void) {}
- #ifdef CONFIG_DRM_MSM_MDSS
- void msm_mdss_register(void);
- void msm_mdss_unregister(void);
--int msm_count_mdss(void);
-+int msm_count_mdss(struct device_node *target_np);
- #else
- static inline void msm_mdss_register(void) {}
- static inline void msm_mdss_unregister(void) {}
--static inline int msm_count_mdss(void) { return 0; }
-+static inline int msm_count_mdss(struct device_node *target_np) { return 0; }
- #endif
- 
- #ifdef CONFIG_DEBUG_FS
-diff --git a/drivers/gpu/drm/msm/msm_mdss.c b/drivers/gpu/drm/msm/msm_mdss.c
-index fb0261ae9c78..a320345a5736 100644
---- a/drivers/gpu/drm/msm/msm_mdss.c
-+++ b/drivers/gpu/drm/msm/msm_mdss.c
-@@ -77,14 +77,17 @@ static int msm_mdss_parse_data_bus_icc_path(struct device *dev,
- 
- static const struct of_device_id mdss_dt_match[];
- 
--int msm_count_mdss(void)
-+int msm_count_mdss(struct device_node *target_np)
- {
- 	struct device_node *np;
- 	int count = 0;
- 
- 	for_each_matching_node(np, mdss_dt_match) {
--		if (of_device_is_available(np))
-+		if (of_device_is_available(np)) {
- 			count++;
-+			if (target_np == np)
-+				return count;
-+		}
- 	}
- 
- 	return count;
--- 
-2.56.1
+Thanks for addressing this,
+
+Maxime
+
+> ---
+> This fix was split out of the net-next L2 split header series after
+> review of v5, where the multi-descriptor case was pointed out to be
+> reachable with the current GPSL setting and to need a separate fix.
+> The net-next patch will be reposted on top of this once it is in
+> net-next.
+> 
+> v5 of the net-next patch:
+> https://lore.kernel.org/netdev/20261120005243.3724402-1-sagar.cheluvegowda@oss.qualcomm.com/
+> Review comment:
+> https://lore.kernel.org/netdev/179548403438.3135.1804854034587814346@kernel.org/
+> 
+>  drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h       | 1 +
+>  drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c | 9 ++++++++-
+>  2 files changed, 9 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
+> index f8ab347f7b5b..0cdc0bc695c2 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
+> @@ -437,6 +437,7 @@
+>  #define XGMAC_RDES3_OWN			BIT(31)
+>  #define XGMAC_RDES3_CTXT		BIT(30)
+>  #define XGMAC_RDES3_IOC			BIT(30)
+> +#define XGMAC_RDES3_FD			BIT(29)
+>  #define XGMAC_RDES3_LD			BIT(28)
+>  #define XGMAC_RDES3_CDA			BIT(27)
+>  #define XGMAC_RDES3_RSV			BIT(26)
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c
+> index 6719ac6e395b..ed38aa358642 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c
+> @@ -292,7 +292,14 @@ static int dwxgmac2_get_rx_hash(struct dma_desc *p, u32 *hash,
+>  
+>  static void dwxgmac2_get_rx_header_len(struct dma_desc *p, unsigned int *len)
+>  {
+> -	if (le32_to_cpu(p->des3) & XGMAC_RDES3_L34T)
+> +	u32 rdes3 = le32_to_cpu(p->des3);
+> +
+> +	/* HL is only defined on the first descriptor */
+> +	if (!(rdes3 & XGMAC_RDES3_FD))
+> +		return;
+> +
+> +	/* L34T is only valid on the last descriptor */
+> +	if (!(rdes3 & XGMAC_RDES3_LD) || (rdes3 & XGMAC_RDES3_L34T))
+>  		*len = le32_to_cpu(p->des2) & XGMAC_RDES2_HL;
+>  }
+>  
 
