@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796255209;
-	b=KXukwzFwGAmNbqtZFH5FTdlic4dBzu1GY2qHOLaeVy+QPCFiPU2CQ+qjUl2DSFj4xkMH
-	 V17+xD8QQDWST4OylY4Ma5eZ2HRuL/Gc3wi27LnvktLK38tljCo0XY+Zf18emTCQRkIVu
-	 vhZCGIaxfQ+8heXBmCK0KyYj5wA9ETEC69L5fma78f54x1XvjEFX2KDTsDoa0zyiyTGmk
-	 z8g8lgAjL1d0069ryfLT6mfJv3UxBn/7rNZOevS6jAxOliekAhUiZl1YlW0BVp+3j5VfY
-	 ub1rRqwdhbsUxNJJS60VXmU2Mf0csGFCHfZmrw7Iw9Ue4jQay9xZIBvZHZ+e+eXsf8g==
+	t=1796255211;
+	b=rw2B4ZK8WPxIsUgnHsR42dgR0/2K7xhF6vnquvRR3If0fYaNVo+DnYHRHCR89QGftzZI
+	 FQ79zmRFQ4P0TH67pwSA2qVxHl0DEOBn3O4JwTayvpqXgKovt5ONqK6b2Jr+adGqlcefU
+	 BpNvfh+Mfa+f1xo3vay7OdNXVthri3NKiGQtj4a95SBbR5sMD9SqcTPsIL89tXvebbPcR
+	 9FHSQqRNWnd3c4Ly0VZq7gaiExO+JeflYmv++uYUttFJLJOaiggF5IhTqOC591zN77KNM
+	 JHRWJzWrJHMlV3oPtJhSacMYxfQFBIHLSXznHXZWFiCQrmJcu1Mc6yBq1OlZn1sprzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796255209;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796255211;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=1uE5MWLiFgtEL+pihryVdQm30mMouNFhk/jzGTf7CGg=;
-	b=BYlAgDxmZWHg+aE50rjyhNW1XMIMNrDiU1uWh4c1MCzzCQas+QUeQLI62B/tNiO6GKLq
-	 WTfN4NwjswXea8v7BiB58waevTddLITOIkydel35a74yD9V5YRXZVPJapUi6n0DX4JvD7
-	 1gTwpp+W2Kh6p8jK+696gZxYbBqBhKnddsTl/bz0a782hUWYMVsEsZJqDgSeEnk66dYQ7
-	 qG1jb8AUiD/bs58szUhkBTUIVB4qq84U8HFc8bVz1YTurDzP3jAdB8VcPFhOQwXaPzyp8
-	 PkzbmpfoPvp+pyRLMmwkC2BRmTqpvjacRi7IUx5WnSaukOUkB9pqsWqTbcXaRYfVTwA==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=mLyO4AhRjnRtKKiwchzwSdvyP2jX085GcQOLd7xPquo=;
+	b=yaGbdQKhheLxkdIm8i1I91OogHLmWvBeoUNdVyjPiRmjjt0qMwNgRF9u2ESqsDOiAdct
+	 Q2gzZdb+TsaXT3a8h6bMxKJVrL0kA97Z2gu/eHHlqKseLxe+ObAqtDUQKgDLIO0E8kuzT
+	 Gtm6FoVL9xUbY2Kea6cMY3lWUWrYE/bh0eXLEdgAElJLtzcPg110JsNTDVUpoc821ZyMo
+	 1vW9JjBGZtX9YCXlyD7U+2yoDEXhWKcCNJLzdZ2ISODs45xn2IIc08/+mVPJernx8l0IN
+	 9RcUN+KOGIxCX8iMqclaHgMsmmOcYy2SCvXlUD49I4TBjz4qKFvrtzpNWauupFSlHaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XCujcm7H;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l5NrQdX+;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A6DF606A322
-	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 23:46:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A6DF606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04C5D606A336
+	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 23:46:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04C5D606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XCujcm7H
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso3067164f8f.3
-        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 15:46:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l5NrQdX+
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-48e20ed3b9dso12225068f8f.2
+        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 15:46:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796255207; x=1796860007; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1uE5MWLiFgtEL+pihryVdQm30mMouNFhk/jzGTf7CGg=;
-        b=XCujcm7HPF69itTU1y9PcvnQSquK7ZRVuA40Dbgcy8w8MiNEJ9i8i1IFfHSzEJDn89
-         gWZWzKQRmIweM1Pt0GVuE37dD1hSVnWEDIjWGlcmTT0YyobSkNF44COjoUWplerI+mhX
-         NiNNWqH4Cnrsa5t/Uf8Nxael3iefvUR4HoESv2GDOarFRhajcr8EBokNw+vceIZt/osq
-         hNzOTuE7QPlYTKHQ3aKp4OZGPEblC+d5h/bcQ66SReMXa9emjXCQNMTmdhrNIWzLmV0S
-         Vd5Js8YAeV/IVhp7EJWO9WhESroGtreocOEn9i8xHS4PgLnBixTFZWTZo2nsgjHAL16w
-         jYxg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796255207; x=1796860007;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796255209; x=1796860009; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1uE5MWLiFgtEL+pihryVdQm30mMouNFhk/jzGTf7CGg=;
-        b=Z4pqMMWjBPTN4KbsSpPog8YkxYFf553l/AReRvOiQC7GjwpXmQvRq4cqUxGw3Nd6M4
-         7s3qolUzKSrSacPiKgZHB6ew7mJa8xcQSNmwtS0eD5p9x6OsKEF0+oozjAzPKXVQnPF2
-         v+LYgfFKZKMgD7ajFxPS1f688pRvVbG6RQjbyzylUF17HAydpFMX76e2gODEGe4V5HQ8
-         B22VluOAJ/NnRVCP4d0jmPSr/+D3l6s3X6KngdekJwfAttWe4SWOZPJ1ISiFRXFlCpbk
-         umtB/C2Hn/LHYUyOxFsHT3qow99MCnZ+72wZ3tpGyEFnG3vveb3pcjNMqGh9PkPKeMaE
-         B/dQ==
-X-Forwarded-Encrypted: i=1; AL+hErFY9sqpRM2bNSsPjjqNta5kTGAaze0KvmDzMvyEa4jkJgS91AU+nMr8eUrjvbtlz0vsZMuv7mQTUFwVMU7+@vger.kernel.org
-X-Gm-Message-State: APuU4Z+eqJX5pBxHuYjKfgEohJJvUTUU7gArcs/Wsh61P0P8wKxYD5ej
-	6wsKU9CfnVwAMUtvlnxlHv93dHBrhM1FcVJsvifjS1lbo7FoHaN3gC0=
-X-Gm-Gg: AZFdTZeq2KsMEueygR9cAlEkQSUHAQsllLWwtnf0NAuN2q0aYV2Fz8+lHDBhY1By1za
-	ksEfXpwIap/1yIkTEv6S33vj/gBWp3TZM1pO/ckIkvn/bFLFAhzRBZ7axKbcrv+GoXU9Ew+oEJC
-	BIl8qHvMPUMv0HGpvET8LMLZrpJwpz+fdL5WUJRD7z03F2qItghHpi/ouRRge+kdB1BQ1eIpIYt
-	8a1/yJ53tZFfqQg2jChaNlTmEg+sIw9e279+9wNYFA4FznNeE8QBqvREY5kwydLEsL8cMnlz5G2
-	ZlDhQuyrU7JpikETapYjDPqWxjrABWAvSvz8xPXFZ3J9l1bRUUNQAkT0/+zh5qkF4KykyqVENMw
-	lopKOlFpIYnqprO9rBiPp9FjbryxXkqN0EyUmiRpg5M83ILKHe5Da+wxM5DxG6EiJVuV9r1SawE
-	Vv69gEQYwhZgDBMgFQXp8cj8VYvPAcZPaGD69JGEHQ4lVPeAJVv/0k46dMI3C55liMM2iMkl5A2
-	139X+6fLEAHdIIZNGC5LlkCDsoEyyetxclTKa8lvltXAuegu+xO6yXilfTajvA5OPLcwuiLGg/V
-	kwhZionxFoKqgaqTMhegsUaV4THseBE/JVO88rZ81baBvzCE02RdSAJJXbRYHdpiere1bHIexFn
-	uv2npCylVyJJQdek=
-X-Received: by 2002:a05:6000:22c2:b0:4ad:5e91:8fcb with SMTP id ffacd0b85a97d-4ad5e918ff5mr95387009f8f.25.1796255207244;
-        Wed, 02 Dec 2026 15:46:47 -0800 (PST)
+        bh=mLyO4AhRjnRtKKiwchzwSdvyP2jX085GcQOLd7xPquo=;
+        b=l5NrQdX+eXo8xEJ58zl2opJ3gP2tKA0pcfdfS1IKhr6GhKK1fuVGEAYDTM7hTIqtom
+         nMUgJpodgX/uqJjsJq8ECRl+5riqEhUJwbBSHAe+Viy4d5mN7Js8s0bTGI13AM72T82k
+         9UJvO3C1dmKO4IzRkiMEBdivOeWo2IAXofoCox5W2fQLoTQm9sia3h6w4UE66V3l4TEv
+         oAshyudSRRFkq/slgrLA+X6M/kbwypzQpECkqXhojO5BVZ8RStwyLG7ybFB/6OOVxLmj
+         piQBoBjI6e6Utc7f+DCV1uJ89p9CMJ1Cy61RapCP7skxCDtnUDOdxFsd72Z+p/g0f298
+         AXQA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796255209; x=1796860009;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mLyO4AhRjnRtKKiwchzwSdvyP2jX085GcQOLd7xPquo=;
+        b=qfUwD58HcSz8hLzpnIguspLen9LgHYC0Sx2AtiaRoi6JQsQ0ipb8J98EvtWeDa4cB/
+         qKQxah8g3yavfix3iB5p0OIFy8WjPLWZqqoaqWSRg7Iyou+V59+7rHJF8Y3pl38IjzUZ
+         5cGHNh/BMLyuRQKo1xym6xC0lWSTH0AMYTy9a9ZVqndQxUprPzsT2o6+8Tq+Z/CJnAGq
+         Snn8IkWOoezeU58YCs1GydsGkifQkuXiFyDBwu8F1q9iaOvF41A3aruYR4NNQ+9MD2Hr
+         DyCeFhGB683nq5I7mlD1EJPtzJogT/MIH69oHIMpIKj0n5szf8DRQkg+iUCwGh2XO9xJ
+         UDIA==
+X-Forwarded-Encrypted: i=1; AL+hErEUbwEIor6w7JXdvf2vU7bBrf2DLGxndl2h/rX6ICkNVbzgkJDo/r+5H5aFyjsIIjN7pxRSAPS46hn5WsPC@vger.kernel.org
+X-Gm-Message-State: APuU4Z8RubrlHEY8xQUwOs/uO6KZY9+17HA1U7+zIplVRoY9JGVaPPYX
+	oNBUq/D4YNzKFlV580qTpFhxQza9z5iiSPRhs7btSss1Ti9HTauefwE=
+X-Gm-Gg: AZFdTZdK9GKXYjyjDelOop+mdYRBYHT2++gklvA1PQkX4nG3kGfs0Y+tnNun8pmHP5G
+	rm8IdAtI3JHdWwRXFpbnOHvMZb3vDjQr+jFuBdLkmHp/XDRkl2V/dlFq5QKx6sPPbGr0/+ZxBMG
+	bGd9FYKTTADIqT9v44aT+32LoeDBSbbhXC4AezF/k7FsRmIvX9yQc9vCExzqxzTMNzc5Ur8Dn4K
+	tq6DtWzFKkJIUNp4m24LQMX8JXekRSS6GI7S3LSjKPsT35faY92XWqLksYfbTtplpY1+xE0/fHo
+	pioOfYC5dGqtlR7DkQI2a9XPhpunbWdouDlq/Qz6I+WF9bXWUuxdzg5yagyjEGx9grcwGf0VqaJ
+	2AfxBqWGkPK3Ldof10aQ8hYxaVdsw0goDRJyVh2XpYeK9zzp7OY5iE1VGLL15CTgqqPOBTaxdgu
+	L+KUXFPtMkn0yYYcGq34lHoA4WsuTutGJqeuLm+CAgYM4J9e2Mi/hB+i/zt+rZnNVD3vzJv39Vi
+	tBpGgCrEHNkDkg7BHRwd2ZdjES8t/Bi248u9/cDxUg7kbioKHugMiVrIetCzWaXm+UB5r9OqEnZ
+	fM2WGHPcWzLmY0dx0CThnD7gAiLB4ZuRNloiMsiehm5nfSI5o2D3vpIs+yadQu+8V3exEhnUcUU
+	g3uCmG3HhDbIU6qA=
+X-Received: by 2002:a05:6000:4705:b0:48f:c4fb:6bb6 with SMTP id ffacd0b85a97d-4abb400bb83mr79936222f8f.12.1796255209357;
+        Wed, 02 Dec 2026 15:46:49 -0800 (PST)
 Received: from localhost.localdomain ([193.207.72.118])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4cedd6e042asm1627649f8f.41.2026.12.02.15.46.43
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4cedd6e042asm1627649f8f.41.2026.12.02.15.46.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 15:46:46 -0800 (PST)
+        Wed, 02 Dec 2026 15:46:49 -0800 (PST)
 From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>,
 	Dmitry Baryshkov <lumag@kernel.org>,
@@ -98,10 +99,12 @@ Cc: Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
 	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Subject: [PATCH v3 00/11] drm/msm/dp: fix DisplayPort hotplug, link training, PHY lifecycle, and external HPD
-Date: Thu,  3 Dec 2026 00:46:29 +0100
-Message-Id: <20261202234640.9379-1-gianfranco.mariotti94@gmail.com>
+Subject: [PATCH v3 01/11] drm/msm/dp: configure voltage swing and pre-emphasis for all active lanes
+Date: Thu,  3 Dec 2026 00:46:30 +0100
+Message-Id: <20261202234640.9379-2-gianfranco.mariotti94@gmail.com>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261202234640.9379-1-gianfranco.mariotti94@gmail.com>
+References: <20261202234640.9379-1-gianfranco.mariotti94@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -113,155 +116,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On platforms with a native DisplayPort connector using direct HPD
-interrupts, DisplayPort initializes on cold boot, but physical cable
-unplug and re-plug cycles leave the display blank even though link
-training and stream enable callbacks report success. Platforms using an
-external HPD bridge (such as USB Type-C AltMode or display-connector
-with hpd-gpios) also fail link-rate/lane downshifting, EDID unplug
-checks, AUX resets, and branch dongle disconnect checks because internal
-HPD state registers remain disabled.
+msm_dp_ctrl_set_vx_px() only populated voltage[0] and pre[0] in struct
+phy_configure_opts_dp and relied on phy_opts->dp.lanes and
+phy_opts->dp.link_rate remaining unchanged since
+msm_dp_ctrl_enable_mainlink_clocks(), which leaves them stale if link
+parameters change during link maintenance (e.g. DP_TEST_LINK_TRAINING).
 
-This series fixes the underlying PHY lane setup, DPCD link-info caching,
-SST training-pattern handover, link maintenance completion/stream
-handling, external-HPD state checks, and HPD / sink_count / runtime-PM /
-PHY / EDID state tracking issues:
+Populate phy_opts->dp.lanes and phy_opts->dp.link_rate from the active
+link parameters and program voltage swing and pre-emphasis across all
+active lanes to match the generic PHY DP configuration contract.
 
-1. Configure PHY voltage swing and pre-emphasis across all active lanes
-   and refresh lanes/link_rate in msm_dp_ctrl_set_vx_px().
-2. Zero out cached link_info in msm_dp_panel_read_dpcd() so re-plugging
-   a different sink does not reuse stale rate, use_rate_set, or
-   capability flags.
-3. Avoid redundant back-to-back link training in
-   msm_dp_display_prepare_link() and keep DP_TRAINING_PATTERN_SET active
-   until msm_dp_ctrl_on_stream() is ready to switch REG_DP_STATE_CTRL to
-   DP_STATE_CTRL_SEND_VIDEO.
-4. Guard msm_dp_ctrl_push_idle(), reinitialize ctrl->video_comp, keep
-   training pattern active until stream clocks are enabled in
-   msm_dp_ctrl_link_maintenance(), disable the stream pixel clock if
-   waiting for video ready fails in msm_dp_ctrl_on_stream(), and
-   serialize stream enable/disable under dp->plugged_lock.
-5. Use asynchronous pm_runtime_put() on HPD unplug/notify paths called
-   from msm_dp_display_irq_thread() to avoid a synchronous disable_irq()
-   self-deadlock in msm_dp_pm_runtime_suspend().
-6. Track drm_dp_read_sink_count_cap() in link->has_sink_count, keep
-   sink_count and prev_sink_count synchronized across plug and unplug,
-   and reset sink_count if msm_dp_display_process_hpd_high() fails.
-7. Keep dp->plugged, AUX transfer enablement, and runtime PM references
-   balanced across plug, unplug, detect, prepare_link, and branch dongle
-   downstream plug/unplug notifications.
-8. Track link preparation via dp->prepared under dp->plugged_lock and
-   keep the DP PHY initialized across msm_dp_display_unprepare() and
-   system sleep while a sink remains plugged in (removing now-unused
-   msm_dp_ctrl_reinit_phy()).
-9. Re-read EDID on demand in msm_dp_display_get_modes() when
-   edid_blob_ptr is NULL (e.g. after DRM_FORCE_OFF).
-10. Track internal HPD block enablement via msm_dp_aux_is_hpd_enabled()
-    so external-HPD platforms do not abort link-rate/lane downshifting,
-    EDID reads, AUX resets, or branch dongle disconnect checks on
-    disabled internal HPD status, while keeping msm_dp_bridge_detect()'s
-    !priv->plugged && !ret guard unconditional so USB Type-C connectors
-    using drm_aux_hpd_bridge stay disconnected until AltMode mux and
-    orientation setup notify HPD.
-11. Dispatch DP_DP_IRQ_HPD_INT_MASK to msm_dp_irq_hpd_handle(), skipping
-    sink requests when mainlink clocks are off and emitting bridge HPD
-    notifications on branch DS_PORT_STATUS_CHANGED events (kept at the
-    end of the series so it can be dropped if superseded by in-flight
-    DRM_CONNECTOR_DP_IRQ_HPD changes).
-
-Changes in v3:
-- Patch 4: serialize msm_dp_display_enable(), msm_dp_display_disable(),
-  and msm_dp_display_atomic_disable() under dp->plugged_lock so stream
-  bring-up and teardown cannot race with msm_dp_ctrl_link_maintenance(),
-  and disable the stream pixel clock in msm_dp_ctrl_on_stream() if
-  msm_dp_ctrl_wait4video_ready() fails.
-- Patch 6: reset dp->link->sink_count to 0 if
-  msm_dp_display_process_hpd_high() fails after reading link caps.
-- Patch 7: re-run msm_dp_display_process_hpd_high() in
-  msm_dp_hpd_plug_handle() when dp->plugged is already set with
-  sink_count == 0, reset dp->link->has_sink_count on initial plug error
-  unwind, check dp->plugged and sink_count before
-  pm_runtime_resume_and_get() in msm_dp_display_prepare_link(), check
-  live drm_dp_read_sink_count() and clear downstream sink state in
-  msm_dp_display_is_dongle_plugged() when a downstream monitor is
-  unplugged from an attached branch dongle via external HPD or detect(),
-  and require dp->plugged in msm_dp_display_enable().
-- Patch 8: track link preparation explicitly via dp->prepared under
-  dp->plugged_lock so msm_dp_display_unprepare() skips link teardown and
-  runtime PM put when prepare_link() did not bring up the link, and
-  msm_dp_hpd_unplug_handle() does not call phy_exit() while the PHY is
-  still powered on.
-- Patch 10 (new): track msm_dp_aux_is_hpd_enabled() and check
-  drm_dp_dpcd_read_link_status() <= 0 in msm_dp_ctrl_on_link() so
-  external-HPD platforms (USB Type-C AltMode, display-connector with
-  hpd-gpios) properly downshift link rate/lanes, reset AUX, and handle
-  branch dongles without breaking USB-C cold-boot ordering in
-  msm_dp_bridge_detect().
-- Patch 11 (was 10): reuse msm_dp_display_clear_downstream_sink() in
-  msm_dp_display_handle_ds_port_status().
-- Link to v2: https://lore.kernel.org/r/20261127101417.24303-1-gianfranco.mariotti94@gmail.com
-
-Changes in v2:
-- Add Jens Glathe's Tested-by on unchanged patches 1, 3, and 5.
-- Patch 1: clarify commit message regarding persistent ctrl->phy_opts
-  staleness on link maintenance and update Fixes tag to 937f941ca06f.
-- Patch 2: zero out the entire link_info struct (rate, use_rate_set,
-  and capabilities) before parsing DPCD.
-- Patch 4: drop redundant msm_dp_ctrl_configure_source_params() call,
-  guard msm_dp_ctrl_push_idle() and training-pattern clear with
-  stream_clks_on, and update Fixes tag to 8ede2ecc3e5e.
-- Reorder and split HPD changes (was patch 7) into four focused patches
-  (patches 6-9).
-- Patch 10 (was 5): move to end of series, guard with link_clks_on and
-  dp->plugged, and handle branch DS_PORT_STATUS_CHANGED with
-  non-reentrant drm_bridge_hpd_notify().
-- Link to v1: https://lore.kernel.org/r/20261121214105.32596-1-gianfranco.mariotti94@gmail.com
-
-Testing:
-Hardware-tested across cold boot, unplug/re-plug, monitor swap (4K60
-native DP and DP-to-HDMI branch adapters), connector DPMS/off cycles,
-and IRQ_HPD link-retrain cycles on:
-- QCS8275 (Monaco, SECO F86 SMARC): 4-lane native DisplayPort with
-  internal HPD.
-- QCS6490 (SC7280, SECO E81 SMARC):
-  - Direct 2-lane DisplayPort + USB3 and direct 4-lane DisplayPort over
-    the QMP USB3+DP Combo PHY with internal HPD (dp_hot_plug_det) and
-    with external GPIO HPD (display-connector hpd-gpios).
-  - USB Type-C DisplayPort AltMode via pmic_glink_altmode
-    (drm_aux_hpd_bridge) and gpio-sbu-mux (SECO G15 carrier).
-All tests were run on v6.18 + the FROMLIST DP HPD/MST series (Qualcomm
-Linux / QLI 2.0), then forward-ported and build-tested against msm-next.
-
+Fixes: 937f941ca06f ("drm/msm/dp: Use qmp phy for DP PLL and PHY")
+Tested-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz> # x1p42100-lenovo-ideacentre-mini
 Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+---
+ drivers/gpu/drm/msm/dp/dp_ctrl.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-Gianfranco Mariotti (11):
-  drm/msm/dp: configure voltage swing and pre-emphasis for all active
-    lanes
-  drm/msm/dp: reset cached link_info before reading DPCD capabilities
-  drm/msm/dp: keep training pattern active until stream video is ready
-  drm/msm/dp: reinit video_comp and guard stream state on link
-    maintenance
-  drm/msm/dp: avoid synchronous runtime PM put from HPD IRQ thread
-  drm/msm/dp: track DP_SINK_COUNT capability and sync prev_sink_count
-  drm/msm/dp: fix HPD plugged, AUX gate, and runtime PM tracking
-  drm/msm/dp: keep PHY initialized while plugged across link unprepare
-  drm/msm/dp: re-read EDID on demand in get_modes when blob is missing
-  drm/msm/dp: guard internal HPD state checks when external HPD is used
-  drm/msm/dp: dispatch native IRQ_HPD directly to
-    msm_dp_irq_hpd_handle()
-
- drivers/gpu/drm/msm/dp/dp_aux.c     |  13 +-
- drivers/gpu/drm/msm/dp/dp_aux.h     |   1 +
- drivers/gpu/drm/msm/dp/dp_ctrl.c    |  62 +++---
- drivers/gpu/drm/msm/dp/dp_ctrl.h    |   1 -
- drivers/gpu/drm/msm/dp/dp_display.c | 299 +++++++++++++++++++++-------
- drivers/gpu/drm/msm/dp/dp_link.c    |  26 ++-
- drivers/gpu/drm/msm/dp/dp_link.h    |   2 +
- drivers/gpu/drm/msm/dp/dp_panel.c   |  20 +-
- 8 files changed, 310 insertions(+), 114 deletions(-)
-
-
-base-commit: d024361c631b3f020a26c07d683e5103404b0fbf
+diff --git a/drivers/gpu/drm/msm/dp/dp_ctrl.c b/drivers/gpu/drm/msm/dp/dp_ctrl.c
+index abd3dcdad03c..b896196cf244 100644
+--- a/drivers/gpu/drm/msm/dp/dp_ctrl.c
++++ b/drivers/gpu/drm/msm/dp/dp_ctrl.c
+@@ -1374,13 +1374,18 @@ static int msm_dp_ctrl_wait4video_ready(struct msm_dp_ctrl_private *ctrl)
+ }
+ 
+ static int msm_dp_ctrl_set_vx_px(struct msm_dp_ctrl_private *ctrl,
+-			     u8 v_level, u8 p_level)
++				 u8 v_level, u8 p_level)
+ {
+ 	union phy_configure_opts *phy_opts = &ctrl->phy_opts;
++	int i;
++
++	phy_opts->dp.lanes = ctrl->link->link_params.num_lanes;
++	phy_opts->dp.link_rate = ctrl->link->link_params.rate / 100;
+ 
+-	/* TODO: Update for all lanes instead of just first one */
+-	phy_opts->dp.voltage[0] = v_level;
+-	phy_opts->dp.pre[0] = p_level;
++	for (i = 0; i < phy_opts->dp.lanes; i++) {
++		phy_opts->dp.voltage[i] = v_level;
++		phy_opts->dp.pre[i] = p_level;
++	}
+ 	phy_opts->dp.set_voltages = 1;
+ 	phy_configure(ctrl->phy, phy_opts);
+ 	phy_opts->dp.set_voltages = 0;
 -- 
 2.25.1
 
