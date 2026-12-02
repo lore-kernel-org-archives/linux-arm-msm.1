@@ -1,67 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796251661;
-	b=exm6GMsXxvV/tQd+rjRpm5SbhWYAo8j4JZqqk/lWYEIDi9Wa08NE1f3VFmwmlDeNrsN9
-	 HbGhXcvf8cc+FV/uAykB6s4+BcL/Ny4rPfvZem40/Y2KvfbZHPGkw3Y594y/kLHb4baD/
-	 pR3f4+Ak0r1jzxFSWgF8GUPLD1gnH7kCh3IQOPGCBsqDMe397cZIODcsmIIyN67zQScFA
-	 aCxzJjgHZ+OUvgJsnyXiMhXkfEeU+Ov7/w8ssSzcwX//X3uXJ80psTC5RoapMQZizKD88
-	 O5k1u2iaY2Wif8QC4VqjQw23iw8Gw6ZBuN1uWxmldZn8s47Kv7OaosfjPdqJ/MsDifA==
+	t=1796251658;
+	b=Ex0v+I4pL2mvHnL1Pi6qgHFA2Bs6dIoIFaWkFaA/YeM0u8YhmEWdAegTbc8Ws5pSP71K
+	 MZNQHWBh54z/5R/mt+lpj/mcanYjSHknvNcQfy3D+jPB1RbUKvfePHwjPfyw065cz3Fsq
+	 882UNjHWjBJ1sLWhehNEh/kVFYfpieuEf9CdmRJcXNfYjKvC9DCHavB9MK3zgC/KJLVQF
+	 WL8Ubg4AVV9l0vkFf4jrjWWwNvLBj22YvmMNkmKJArxSRtOWHseAHGrRXtx2kKsC6LQvd
+	 91qnzsX4fz6LJfvxmpDn6H6RWdldh0UFzc4yMbLmY+bLQg9k4V74LekX7qA4KAJsouA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796251661;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796251658;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=aKwd2lakGOR8anohevj++ovsNiOuv0aGwbOIkLxy2vg=;
-	b=e3atAUaEKnEGMfXbP3LeLF5E/xYUrvNm6TgAk3GotGirqXjHUs8mUc0ay0khUzOS+Mlk
-	 eZWi/PQ3+qdbYV7/tauyjh8Z4pt6ao7EwKw+69zuJEqMrmvUxE4Xv1/gROtk5XMZC/L4K
-	 PWos0iR0k8sNn82saLoE4omF/UzL9L3ixiZoKdOmHF+AToYWjj4WpaHzbHLxNrRS2iOL1
-	 pTo/z70pajz1IeGsvRZhcMYBn1IbjER/duCiYXMEMhZ6ZSdXTP17AhzYjZttFYeC/eqdF
-	 2blNmWDYtdQI+d111/05DV8oe1Ql4UvJoiQXr/OptC07xqL9seokZ7P3ky5IcEZwr+A==
+	bh=f1/fcgg4clBSfBOjUUNtolkhk+7ngFF9dyGh4KebMHg=;
+	b=alz4aIVZ0c/VeTBF5KrMrPVE1VIAa3n7+eQuTKJHrvG6m/IaPjJkzZB2I9tAxq9Pi0GB
+	 U7tF2xGp5G334I0Axk+VKWXagyNeuJKtG2nsCNocf47UQd1u/tJQPgykKMDSQ5rXTnqcA
+	 yFtlj/ZEOI9EKsoKnlHc1f+J41EW1XPG8QaOvGP2vVDVIo7eolaKp122HBnac0mHXz2VN
+	 nJtEaMOlD7Qfc2QEV21aFBvttOOl4VU8RUm8UJ2aWpjINyHkHJG4tyAWoS9170iWmCpvZ
+	 mcibdL5tfmRQe5pvdbrlaGpPKtEswm8Wfl4aqZtOZm/OILKS3SV9kD5fD7052OBUDmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nb+XfsgO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X3XMM7im;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDEAE606A6BF;
-	Wed,  2 Dec 2026 22:47:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1B5860A2637;
+	Wed,  2 Dec 2026 22:47:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nb+XfsgO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F47D1F008A0;
-	Wed,  2 Dec 2026 22:47:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X3XMM7im
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E0511F01833;
+	Wed,  2 Dec 2026 22:47:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796251661;
-	bh=aKwd2lakGOR8anohevj++ovsNiOuv0aGwbOIkLxy2vg=;
+	s=k20260515; t=1796251658;
+	bh=f1/fcgg4clBSfBOjUUNtolkhk+7ngFF9dyGh4KebMHg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nb+XfsgOzzljNs6zowPRFB9zGsQR0VBQ4VS7l6eCUsHYx7d3/Aa5DlvEN1UphrJJA
-	 5ks7lqu3nKMAQFTgVmJ/1e25oz+GhgN+LLcpyQhNSjQzd79Cl6HGgfoJKM0zpv7B9W
-	 tkQsBaJV5ILnMIJGrHdbbOkRma7Czn8NkFFqS0jsnYbJqiCner04HE9rVRohq7k6n6
-	 gvpzi6jQsvNO6qlgd3kg2UKqZnrUL+EtspO1Fz/mJf0LB2DXbZPE3XKYvW/AF4341a
-	 /SG2qaYd27GrUY4684epuvqzEcZMgrU0SoVfQPMsAMCrKqdISZdGHS8LurbHwfH09J
-	 T6LBhxRZJJKnw==
+	b=X3XMM7im1RxlO+t4AWl/9B8E38CRgBLQIEg7937j2vUjNVqobuu3f0RMzahFFUPBe
+	 ENcRS0uIpGw4+LHG9TMfA7AhggDO8tPsgbY7iAVrqtHB/D184nwmjnr98JvPPUiSvK
+	 69t288NSJ8R6ujKZAsTT1EowRjhrWNvVUxAjU7PDxSmDcAF+t1ZDlmBgsokp/FAJuu
+	 MT+XLNjEl//Rn3hwKale1gSrSS4BbVbm8oZzaQStG9lvoqabPThzbZXjXtDcmgvzxK
+	 myCBFyLCQ2YeydXCVXIx3NHq/urOUf6Lq0GJ/1LeiC2ZDKw4llQHAZVWELCTkjS6CT
+	 MevIc1wU121Qg==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
+To: devicetree@vger.kernel.org,
+	Jianfeng Liu <liujianfeng1994@gmail.com>
+Cc: Jianhua Lu <lujianhua000@gmail.com>,
 	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Amir Dahan <system64fumo@tuta.io>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	David Heidelberg <david@ixit.cz>,
-	Paul Sajna <sajattack@postmarketos.org>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	phone-devel@vger.kernel.org,
-	~postmarketos/upstreaming@lists.sr.ht
-Subject: Re: [PATCH v2] arm64: dts: qcom: sdm845-lg-judyln: Drop qcom,te-source property
-Date: Wed,  2 Dec 2026 16:47:19 -0600
-Message-ID: <179625164015.296460.15955522628832910733.b4-ty@b4>
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	linux-arm-msm@vger.kernel.org
+Subject: Re: (subset) [PATCH v2 0/2] arm64: dts: qcom: Distinguish Xiaomi elish display panel variants
+Date: Wed,  2 Dec 2026 16:47:17 -0600
+Message-ID: <179625164024.296460.14944576618373003618.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261127-judyln-panel-glitch-fix-v2-1-f47fd12a04d9@postmarketos.org>
-References: <20261127-judyln-panel-glitch-fix-v2-1-f47fd12a04d9@postmarketos.org>
+In-Reply-To: <20261127101942.3215633-1-liujianfeng1994@gmail.com>
+References: <20261127101942.3215633-1-liujianfeng1994@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -75,20 +69,23 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Fri, 27 Nov 2026 09:51:14 -0700, Paul Sajna wrote:
-> It was introduced without proper verification, and causes
-> graphical glitches on the display.
+On Fri, 27 Nov 2026 18:19:18 +0800, Jianfeng Liu wrote:
+> The Xiaomi Mi Pad 5 Pro (elish) ships with either a BOE or a CSOT display
+> panel. The two variants already have separate device trees, but their
+> root compatible lists are identical. Loaders such as Stubble cannot use
+> those lists to select the device tree for the detected panel.
 > 
-> The default value of mdp_vsync_p is correct.
-> 
-> Fixes: c6c66aa3ef33 ("arm64: dts: qcom: sdm845-lg-judyln: Add display panel")
+> Document a board compatible for each panel variant, then prepend it to
+> the corresponding device tree's root compatible list. Keep xiaomi,elish
+> and qcom,sm8250 as fallbacks. The binding now describes the panel-specific
+> compatible lists in place of the generic-only entry.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: sdm845-lg-judyln: Drop qcom,te-source property
-      commit: 8b9ed8e58dd61600a1a3fe1adaea9095dd0d2339
+[1/2] dt-bindings: arm: qcom: Document Xiaomi elish panel variants
+      commit: 2f7fbbe5931b74ecea6fbd4a215b4ecd3b050435
 
 Best regards,
 -- 
