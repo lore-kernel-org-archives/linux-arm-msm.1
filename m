@@ -1,92 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214823;
-	b=z6R3U7Ol34nXevPKu4KK0IUoyVNa6oybr6JLZYOEPo0Yj+wV2pSlJcFOFm8V0+Nrvx8b
-	 J/d4cd45v3Qmliy1jRJz7vvsgl9gpZ1pY/Ye/X4Hnib/qxJCxL7KxqV4rlBbG8Sa4N6mh
-	 Nn8D4fMX5zPilVFP7HXwKNibC2e/tryNGLsonuzvl9D402ZR7/qLV9gPXNpkrA+bSIwya
-	 KVKnxVBYAwlwHlpdVgB+ST4Eydb4VkW0pE2quGOItVAy6ZogFSxR7JjS4GZ1xJD5IUeu5
-	 7noEqqLPj7KjYbZpSDELpRd276QPG0kV6wqWSCi4rmlcRwtWwCAFeGeJBp20iNBYEsA==
+	t=1796214883;
+	b=nb++BGFopMF5SIIsVogwcx/z4xPeFKVsUX0gmGO5usbbIM2PHwRZhCgw5O7bXXSeKxqJ
+	 FbdCfzsxRqroK5wDFvfQbt//lmU8Z6bkm7um6kJrYysAjudXEiZlcluf1e67Ap3nqeaW9
+	 66iQIOmYBOUGlyZUsKXi0HMvze8lWe3lUUu8k+bu1AVa/a8Ma1Yi5tv3VItmxYbpLp+Mp
+	 75pPtzRKMxpL96vc6DtKeNax7KTkZd4GSyxM5y/PltCxRSDzQD+/RkGHfBmHe2zWscrHE
+	 zsxTnfF1RJIj0e/vTZRSZXb8qb5iZmEW0PyNyUdVU50N6uM2NOey2Fc7Fm8Jj8n6yog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214823;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=SZeC6Hw9FQHchXMFXDyfhMztEtnWCD0NaU8xuKa+9O4=;
-	b=rzFXAv8/dAsSGRzd1sn3kYDtJJ1OBt3le02YSL+D40xhFq0s6LZLcKIIpgTAEIgpzDr6
-	 ELwcbCv3MtKHuKHYnhaCaxr+pxpvqK+Q47Jyjzl4Z6iKVfEu3f87vRcSCrHrMzGHz8acO
-	 J11GtsT6t1Ge92FNKjT73i6HGBmcs4k+cypdOD7Cp/n8zDU3rcFIB1cKM7L//uWNc8yrf
-	 dkx+hyxqUbGtW/7WV7E8FbTP2asffAnxZ8tUxtJST4ko+JeFuKf5sk6s7vp/fUqmdgoUz
-	 f0nyBPyCFNChgNI9Yx1zdr83HGbLQuZg1bG31TUlI0rr8jg9EwuU+tLxYrI2/uhGbZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214883;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=8IhsLZ/90kK/d205TPnSxCdo0EUTcAR/Laa4zQIt4P0=;
+	b=TwnssN8Qh8EJCCEhSMeSGONe/8puB8TAKp+pBsCDovJN0hfG4ZFzj6lbwEaHm7Ba3Jrv
+	 e+oK6WwNcU5LrEZ6POCmv+IDP+jGg+LnHoLUR8oqXZocBoxrn39RMCAgseOyZSMaCSD7T
+	 s1L/S1Gz4F1Yp8ym1rwTfJkV5a2RcEx24xo12NetVd31rkz5At3XEHjbcvaM7oLMwdpU8
+	 dRG0khFFs7uZNS46rA0rtDVqqZPZOzgEZSeLeUOZrmxatP0HAVkLdeAZdQ7lwh07gdPU6
+	 eg+c3xRa4vZ9TvS/UaTVjmIbf1pngNA1vuZG16gnFm7muak7QEF8gyAHYrlUquGN0Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KauOGzMA;
-	arc=none smtp.remote-ip=74.125.224.49
-Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OwkOypY6;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RBzzgss5;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 471B7606A327
-	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 12:33:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 471B7606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BE3C606A322
+	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 12:34:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BE3C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KauOGzMA
-Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-67df3b1ca06so14547606d50.2
-        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 04:33:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OwkOypY6;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RBzzgss5
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BPGfI018889
+	for <linux-arm-msm@vger.kernel.org>; Wed, 2 Dec 2026 12:34:42 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	8IhsLZ/90kK/d205TPnSxCdo0EUTcAR/Laa4zQIt4P0=; b=OwkOypY6jCLinKBh
+	WnBrveaCbB6gCW8x7GDQ77aN28in/5hI6s0HiPPWsqgOZyavKoSgF5H/l7zk+NHq
+	eF7zMSph0nYG1U9PfgnAB7mFXaXlbRoJukFMtxHJjaRezbxvraxH9CGnCnL9+5++
+	CspimWvwBGQYWq7BHHjzXuhQay3E3EoT9ipV6mGRNMABRTGn9k8Sd1enhyjVBqoO
+	oHFZRRqDmjJ2XAzFKWIW6nbbXvT7mZpz0Ki5VDIDVotVEuk7FC80iAxYxoeqx8v6
+	Lgb2Hpu7R+uEk8AKPLTQsbqZpnSPOtGDXpVUNhQ0l182WNo6SrXSGN+7jJdQOyk4
+	pDnrTg==
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4k0bhd2-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 12:34:42 +0000 (GMT)
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8bfe396acb4so8511228b3a.1
+        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 04:34:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796214822; x=1796819622; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SZeC6Hw9FQHchXMFXDyfhMztEtnWCD0NaU8xuKa+9O4=;
-        b=KauOGzMAm+1dBTLVkKETBIrdxualloW4CkPeq6ADbrt0mVYDsmUOUI/+EZSJwAfXs1
-         6pUaECFfu35WipptNa3sv9ajdZ9US8m5gJHDjL15CVJlAdUxp6sjSxQvvsvayMuHiIA7
-         E41ZGyCnUBXmGe+tc41U1F8OP17uLYZ4cTVfFDyaM4OE0qMFdZ+z3wQGbz39AgPBIlIR
-         8hyDWy3GtLDHzfHRvTfTGpqYh90SY8zAc5PQ31ws46+T+H1CvrlGZjSqwzRBKXLipbnn
-         BE56Yu1XskZKfjwyBau04GcWS95+MGFZcfUwKOOJzawYbVWnTLNpi6WgdBk7F2Zn/lod
-         Raww==
+        d=oss.qualcomm.com; s=google; t=1796214881; x=1796819681; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8IhsLZ/90kK/d205TPnSxCdo0EUTcAR/Laa4zQIt4P0=;
+        b=RBzzgss5fA/8znQUGTJ3xCjbDYGXdIEOUXq3dMdbAdwzZ8v/PeEmRilna8zYVaVzQl
+         9Ql+iF34O7ZR1zyKVrBQxlNdopIDnEYon9oUd6T82n8BG0lM0NQLqPr2r8W5Uc5wYw2J
+         y/8F1mSGqhstCc72b9iRbE4EW9R6qEoEP2nZXv2UztT1lA0oaGX3qe1vUrWhxTE1zpvQ
+         txUH8VBJbVMyKFRT80m8kvykhjgEo9Yxd5roVkB5Ff715o3uaQqY9ipQboL/uOYWPo37
+         LIr/R/hpLO9bNzVoW289sHHNtfmO3qyTsty3DNeQFqqekiUVJXE9tjtY+2/LnsMRwSTU
+         iCkw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796214822; x=1796819622;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796214881; x=1796819681;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SZeC6Hw9FQHchXMFXDyfhMztEtnWCD0NaU8xuKa+9O4=;
-        b=h5pds7hyYY4uqGCN6cRLpwyL9mUmlyN+SZQbPEGvwgjw8qCZL/f8fwzDdfej/h3nAF
-         9Y3bhrn6a9yEbPDXoF6YuibIx+NSY81T9HHCJh6VdqxCkN+BHZRnLJCVSO62xVUAxB/H
-         rgy7R13ln+MQb11D7ixzg2wr+0LAh4oCFjOCt/igHIbrCpsR3hoWjH710jV5z7z6YqIZ
-         rwMPE5I+qWoK+Cb1q22oPcdLAL119c0v7LlhGayS8fpjFyrEgJbG0IXofbJGjQFdlQi9
-         rzJceF1cQ6F2UB24K1KRgTyaNzj72ZAVYhkroUnNzVuGE5aJGCQtNpCoMqQiDK7I9tY9
-         AJwQ==
-X-Gm-Message-State: APuU4Z/6BNfvXH2UeZiUs43AKO4cxz6JwVXdKszg1IT5jsU+KAq2Ux0u
-	MGcfgc5vwxNYTfSMsIgzBXKG0HU2Eb/OABZbLB3DuZssN1PsKxVkvkQu
-X-Gm-Gg: AZFdTZf98gmBaSrESUvWAXEyt5/vnnVYg/SztuvSyIglgU0y7XPyy4RSDL3FSgjOG9i
-	RNk+5YRRreV7EjYtEjMPoZ3MKgfLeNoUn874iMpNq6ofj4PtPlvSi9BjIF49sU4t5jPfn8EM6tt
-	Ka59/3mthrM21X5oGpHUl/Krj1RGydgXt5GYXVkPY8pruIW5Hr/7e3BwczfxjHRFmwSdx26IJKl
-	U5guW0qso1OCq5oKt32Ks6kRHIseqaITNeKEAGnwCCYwpZjzbo/xaY+WldNDBTyKm2Wy6yVXujd
-	JfTghVNwknHczH9lmm2x/UDg7ZEBhxpJ2tY8LtS/TZstNQR9v/DZIOy8gG29HyA2DNVXGOPdgSX
-	oLXYtbqkUI8CgtuKNe/6zKDipS2n/TL80YURnckLRqK50S7udWOAs+StEFQWmyGwuv8Dj5k77Wd
-	MPiPZvBINtc7VRslidGo+9TpCK2We0yAQfJOhsOPtASmLy/Y401w+rbS+RV39cfRTyWVALvlAY9
-	xumgTQ1yWvhXUeLzWOB9WRyGFChShLNmfNhTJzWqxECtBx1QbfWThSTrFE83Wfw4eMlBBhg5/DM
-	Bdb9zuFtu1O7sADQHj5FgROGok6ntcy6IVdXR6umSA==
-X-Received: by 2002:a05:690c:6381:b0:8ad:bc2e:aad1 with SMTP id 00721157ae682-8b52042e7b9mr179185407b3.17.1796214822079;
-        Wed, 02 Dec 2026 04:33:42 -0800 (PST)
-Received: from WillzDenali.lan ([2600:1702:7a80:3c5e::c81])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b52028c7f5sm158763707b3.12.2026.12.02.04.33.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 04:33:41 -0800 (PST)
-From: Brandon Williams <turbine.bmw@gmail.com>
-To: Sebastian Reichel <sre@kernel.org>,
-	linux-pm@vger.kernel.org
-Cc: linux-arm-msm@vger.kernel.org,
-	Brandon Williams <turbine.bmw@gmail.com>,
-	Val Packett <val@packett.cool>,
-	Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: [PATCH v2] power: supply: qcom_battmgr: treat a start threshold of 0 as none
-Date: Wed,  2 Dec 2026 07:29:52 -0500
-Message-ID: <20261202122952.592981-1-turbine.bmw@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        bh=8IhsLZ/90kK/d205TPnSxCdo0EUTcAR/Laa4zQIt4P0=;
+        b=cAxG7f3Yb6rRBUYdhfe7+vgGGhibMK/uHFotDYjuNb5eq/cXE89To5nO1Tp/SIYhZp
+         tet7kk7XoZqftJXtbsovEW8VcEjPKi2ymh80JiTWiiMbSvQAmERpEWxZnJhy+onRshZl
+         Iqu1gunu3pkQE5lKXRi0JMJKzUd/Zf5NsXQne4cM03kJdFRwrV+Tz/8+BJre4+cv97M9
+         meKfC5NptphjfXtAss/ff4OMGArk4dPbcFLjy991MPsNy+DmF03r8tQ0ocE/GFUj8CoW
+         9QePEs9SfrBOJVrduNLYAjIuy7/gaJVFKLDP7LyGPPCazHz9VRIq5dYzEMK7wDAw8dzO
+         vbwg==
+X-Gm-Message-State: APuU4Z/NdTAh2e2SWOwY62m/sJXdVT4PgEyFReWoMiAxNFWkQ9rkQi5u
+	ocuinbMFxam6hnc9eT3RNKyFpu8olZ/Y7Dg0XYfH/NWgfGVM7+5zTOSLz7YCgHKSJTuIDG0Yehb
+	xU5yd/LsmFSq/tVP9YOQ9JngAsQ3FJsbFralv+qzdo149WpZGOEfRGVkcHAn52D6Gdgi+R91hQl
+	QHBHc=
+X-Gm-Gg: AZFdTZfkVHmDBBXrLCdVhxbtS/1E2hQbMff0P90TUqXU4gA1UOGUnT4fMJ/rmFW0P+2
+	+XuU7ZtqJWhjfhVCnV9Qn3N976oPDWMva4TdES5c0WgghywUsH5pRRCl6ZkOVVB5LcVLqJhew+w
+	B3UDttiU+Dehaw2Lp+2f8tIUnhpKHLC5QBzv24MMfoDEzYsBZ9bftl2O4TdP5McUjjtmbN4CZ6n
+	BQ3lftiJvumgmdbhXQIIP7kDqaa22xvzAf4feB/ys9j0dnEPEbhYlOED+Fhunx9WWjYkyd1xOlk
+	FXkwGF+DkSLRykMkWAOLYTMP1FXLvKfXHiIWHbgmoe5xFSACBJBHRrMdTDtlcgwPXUlyzbghNx8
+	paaIxPR1XOd2LjTkeb9DbiYpQU7D5SyIf4j16zBCF160nbHheymhvDny0jCMDXSWjvcDtQxTAtD
+	8MlCiZB3gEHOGOjc1PyxQkuZOQtiNmEjMgQdgdnLpi5kq03njDoV5VxoR8KjqUNqo5
+X-Received: by 2002:a05:6a00:4189:b0:8a3:23c1:c0e3 with SMTP id d2e1a72fcca58-8c87ded5130mr39957257b3a.59.1796214881186;
+        Wed, 02 Dec 2026 04:34:41 -0800 (PST)
+X-Received: by 2002:a05:6a00:4189:b0:8a3:23c1:c0e3 with SMTP id d2e1a72fcca58-8c87ded5130mr39957235b3a.59.1796214880669;
+        Wed, 02 Dec 2026 04:34:40 -0800 (PST)
+Received: from [10.79.116.36] (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e45eccsm22168374b3a.31.2026.12.02.04.34.39
+        for <linux-arm-msm@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 04:34:40 -0800 (PST)
+Message-ID: <da46bd19-a14a-419c-a212-a06f0f42692d@oss.qualcomm.com>
+Date: Wed, 2 Dec 2026 18:04:38 +0530
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -96,105 +115,209 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] arm64: dts: qcom: glymur-qcb: Add PCIe3a support
+To: linux-arm-msm@vger.kernel.org
+References: <20261202-glymur_qcb_pcie3a_1202-v3-1-df47f4fee7d2@oss.qualcomm.com>
+Content-Language: en-US
+From: Pankaj Patil <pankaj.patil@oss.qualcomm.com>
+In-Reply-To: <20261202-glymur_qcb_pcie3a_1202-v3-1-df47f4fee7d2@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0OSBTYWx0ZWRfX0lWgFNCsG8NW
+ wbqQ6N29OT+4OMEqvkNI0rD038qiHnxQ7f/teU6ep0rNYhm0URYrp2yv+BKkKxs/UepIuYkR/rQ
+ 6q2wTNaLIVMxWFgL0Krsqu+mFs4Y8PArG050GjBN5cmouvI+pxrRMfAINJ4lhOHlKlzWBiRdAOe
+ mz6xcfs3rvvkm9z/Eh7OobTJmO6JY2dmRFt3iuTeFVJ7DdqqZW1sKWM0CepVtGU25WT2Mzr82zN
+ bpJlWvrMmFS5f5+3A2L64aQJVc1g+ew2MwBYcwifHz/fY2lh75yZsxFj8hB/Dc2mAprAKjMe/3H
+ 70ZcL4CwGfFRq4yYf1hW9RY+Udzpn7SU0ukWJAUxKo5VsIn92XZlBp9sA6tfMRvx8KcrTezdiwM
+ 9DTnI/ZMGRQDl0jIbAUhv1SaoyKQPHai1k0jscMjdXbbnsXayLmt7HaoIxq7xAaol7eF/Euv2xO
+ DRg8o4vcRRI15o5WeeQ==
+X-Proofpoint-GUID: Nx0O7xKuwKNUhKWeQacwbaBEqGhQ9jwZ
+X-Proofpoint-ORIG-GUID: Nx0O7xKuwKNUhKWeQacwbaBEqGhQ9jwZ
+X-Authority-Analysis: v=2.4 cv=I+Tw19gg c=1 sm=1 tr=0 ts=6b101062 cx=c_pps
+ a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=XacW19Y0JvJYgn99H_YA:9 a=QEXdDO2ut3YA:10
+ a=IoOABgeZipijB_acs4fv:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0OSBTYWx0ZWRfX7xyJvsNAF6RF
+ ofh2ESDo2A5VFh/ua+V+aIHOIwJ9kFfbzIa37v7PtenjEmoM7YBbtvd2D3AQGJsT1sL+gFGE5ke
+ YMKE7g8ag/vsu0pY9x/65v6cX932z2o=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 suspectscore=0 clxscore=1015 malwarescore=0 spamscore=0
+ phishscore=0 adultscore=0 lowpriorityscore=0 bulkscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020049
 
-UPower turns a charge limit off by writing 0 to
-charge_control_start_threshold and 100 to charge_control_end_threshold.
-Since commit 8809980fdc8a ("power: supply: qcom_battmgr: clamp charge
-control thresholds") the driver raises the 0 to
-CHARGE_CTRL_START_THR_MIN, so the firmware is told to charge to 100%
-but resume only below 50%. A battery that the limit had stopped at its
-end threshold, say 80%, then stays at "Not charging" until it drains
-below 50%, and turning the limit off appears to do nothing.
+On 12/2/2026 2:26 PM, Qiang Yu wrote:
+> Add support for the PCIe3a x8 slot on the Glymur QCB board, wiring up its
+> regulators, pinctrl states, and PHY/port power supplies.
+> 
+> Signed-off-by: Qiang Yu <qiang.yu@oss.qualcomm.com>
+> ---
+> Changes in v3:
+> - Rebase on latest linux-next master branch
+> - Link to v2: https://lore.kernel.org/all/20261110-glymur_qcb_pcie3a_1110-v2-1-5f00e79613c4@oss.qualcomm.com/
+> 
+> Changes in v2:
+> - Rebase on patch series [PATCH 0/4] arm64: dts: qcom: Add support for Mahua QCB
+> - Drop output-enable and output-high from pcie_x8_12v, pm_aux_3p3_en and pm_main_3p3_en.
+> - Link to v1: https://lore.kernel.org/all/20261105-pcie3a_x8_1105-v1-1-d09aa0601186@oss.qualcomm.com/
+> ---
+>  arch/arm64/boot/dts/qcom/glymur-qcb.dts  | 45 +++++++++++++++++++++++
+>  arch/arm64/boot/dts/qcom/glymur-qcb.dtsi | 63 ++++++++++++++++++++++++++++++++
+>  2 files changed, 108 insertions(+)
+> 
+> diff --git a/arch/arm64/boot/dts/qcom/glymur-qcb.dts b/arch/arm64/boot/dts/qcom/glymur-qcb.dts
+> index 3242f8ffbba5..42ef34c2bbbf 100644
+> --- a/arch/arm64/boot/dts/qcom/glymur-qcb.dts
+> +++ b/arch/arm64/boot/dts/qcom/glymur-qcb.dts
+> @@ -13,6 +13,51 @@ / {
+>  	compatible = "qcom,glymur-qcb", "qcom,glymur";
+>  };
+>  
+> +&pcie3a {
+> +	pinctrl-0 = <&pcie3a_default>;
+> +	pinctrl-names = "default";
+> +
+> +	status = "okay";
+> +};
+> +
+> +&pcie3_phy {
+> +	status = "okay";
+> +};
+> +
+> +&pcie3a_port0 {
+> +	vpcie12v-supply = <&vreg_pcie_12v>;
+> +	vpcie3v3-supply = <&vreg_pcie_3v3>;
+> +	vpcie3v3aux-supply = <&vreg_pcie_3v3_aux>;
+> +
+> +	reset-gpios = <&tlmm 143 GPIO_ACTIVE_LOW>;
+> +	wake-gpios = <&tlmm 145 GPIO_ACTIVE_LOW>;
+> +};
+> +
+> +&tlmm {
+> +	pcie3a_default: pcie3a-default-state {
+> +		clkreq-n-pins {
+> +			pins = "gpio144";
+> +			function = "pcie3a_clk";
+> +			drive-strength = <2>;
+> +			bias-pull-up;
+> +		};
+> +
+> +		perst-n-pins {
+> +			pins = "gpio143";
+> +			function = "gpio";
+> +			drive-strength = <2>;
+> +			bias-disable;
+> +		};
+> +
+> +		wake-n-pins {
+> +			pins = "gpio145";
+> +			function = "gpio";
+> +			drive-strength = <2>;
+> +			bias-pull-up;
+> +		};
+> +	};
+> +};
+> +
+>  &ufs_mem_hc {
+>  	reset-gpios = <&tlmm 250 GPIO_ACTIVE_LOW>;
+>  
+> diff --git a/arch/arm64/boot/dts/qcom/glymur-qcb.dtsi b/arch/arm64/boot/dts/qcom/glymur-qcb.dtsi
+> index 7173ab5bbeba..af9530bf374c 100644
+> --- a/arch/arm64/boot/dts/qcom/glymur-qcb.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/glymur-qcb.dtsi
+> @@ -64,6 +64,48 @@ vreg_nvme: regulator-nvme {
+>  		regulator-boot-on;
+>  	};
+>  
+> +	vreg_pcie_12v: regulator-pcie-12v {
+> +		compatible = "regulator-fixed";
+> +
+> +		regulator-name = "VREG_PCIE_12V";
+> +		regulator-min-microvolt = <12000000>;
+> +		regulator-max-microvolt = <12000000>;
+> +
+> +		gpio = <&tlmm 26 GPIO_ACTIVE_HIGH>;
+> +		enable-active-high;
+> +
+> +		pinctrl-0 = <&pcie_x8_12v>;
+> +		pinctrl-names = "default";
+> +	};
+> +
+> +	vreg_pcie_3v3: regulator-pcie-3v3 {
+> +		compatible = "regulator-fixed";
+> +
+> +		regulator-name = "VREG_PCIE_3P3";
+> +		regulator-min-microvolt = <3300000>;
+> +		regulator-max-microvolt = <3300000>;
+> +
+> +		gpio = <&tlmm 135 GPIO_ACTIVE_HIGH>;
+> +		enable-active-high;
+> +
+> +		pinctrl-0 = <&pm_main_3p3_en>;
+> +		pinctrl-names = "default";
+> +	};
+> +
+> +	vreg_pcie_3v3_aux: regulator-pcie-3v3-aux {
+> +		compatible = "regulator-fixed";
+> +
+> +		regulator-name = "VREG_PCIE_3P3_AUX";
+> +		regulator-min-microvolt = <3300000>;
+> +		regulator-max-microvolt = <3300000>;
+> +
+> +		gpio = <&tlmm 136 GPIO_ACTIVE_HIGH>;
+> +		enable-active-high;
+> +
+> +		pinctrl-0 = <&pm_aux_3p3_en>;
+> +		pinctrl-names = "default";
+> +	};
+> +
+>  	vreg_wcn_0p95: regulator-wcn-0p95 {
+>  		compatible = "regulator-fixed";
+>  
+> @@ -434,6 +476,27 @@ wake-n-pins {
+>  		};
+>  	};
+>  
+> +	pcie_x8_12v: pcie-12v-default-state {
+> +		pins = "gpio26";
+> +		function = "gpio";
+> +		drive-strength = <16>;
+> +		bias-disable;
+> +	};
+> +
+> +	pm_aux_3p3_en: pcie-aux-3p3-default-state {
+> +		pins = "gpio136";
+> +		function = "gpio";
+> +		drive-strength = <16>;
+> +		bias-disable;
+> +	};
+> +
+> +	pm_main_3p3_en: pcie-main-3p3-default-state {
+> +		pins = "gpio135";
+> +		function = "gpio";
+> +		drive-strength = <16>;
+> +		bias-disable;
+> +	};
+> +
+>  	wcn_wlan_bt_en: wcn-wlan-bt-en-state {
+>  		pins = "gpio116", "gpio117";
+>  		function = "gpio";
+> 
+> ---
+> base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+> change-id: 20261201-glymur_qcb_pcie3a_1202-ced242461b3a
+> 
+> Best regards,
+> --  
+> Qiang Yu <qiang.yu@oss.qualcomm.com>
+> 
+> 
 
-Disabling charge control through the request's enable bit was tried
-and reverted, as the firmware did not behave as expected with it.
-Instead, take a start threshold of 0 to mean that there is none: keep
-the end threshold and use the smallest step, CHARGE_CTRL_DELTA_SOC, so
-that charging resumes as soon as the level drops below it. The start
-sent to the firmware stays within [50, 95], as the end threshold is at
-least 55. The start is remembered as 0, so a following end threshold
-write keeps the small step, whichever order userspace writes them in.
-
-Tested on a Microsoft Surface Pro 11 (X1E80100) with UPower 1.91.5: with
-the battery held at 80% on a 75-80 window, turning the limit off set
-95-100 and the battery charged at once; turning it back on restored
-75-80.
-
-Link: https://gitlab.freedesktop.org/upower/upower/-/issues/327
-Fixes: 8809980fdc8a ("power: supply: qcom_battmgr: clamp charge control thresholds")
-Cc: Val Packett <val@packett.cool>
-Cc: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Signed-off-by: Brandon Williams <turbine.bmw@gmail.com>
----
-Changes in v2:
-- Drop the deprecated Assisted-by tag (Konrad)
-- Test start_soc == 0 instead of start_soc <= 0 to match the 0-100 ABI
-  range, and drop the redundant start_soc = 0 assignment (Konrad)
-- Drop the added inline comment (Konrad)
-- Link to v1: https://lore.kernel.org/all/20261128012449.323479-1-turbine.bmw@gmail.com/
-
-Based on sre/linux-power-supply for-next. Hardware-tested as a backport
-to 7.3.6 (the same logic laid out with a goto, on top of a local change
-that returns the request status like ffce9bb777f2); a userspace harness
-running both versions' setters over 100000+ random non-negative
-threshold writes gave identical firmware requests and sysfs values.
-Compile-tested with W=1.
-
-This keeps the 50% floor Fenglin explained in the thread on Val's series
-and does not use the enable bit, whose removal is 8e8856396b54.
-
- drivers/power/supply/qcom_battmgr.c | 34 +++++++++++++++++------------
- 1 file changed, 20 insertions(+), 14 deletions(-)
-
-diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/qcom_battmgr.c
-index 0789303..3277743 100644
---- a/drivers/power/supply/qcom_battmgr.c
-+++ b/drivers/power/supply/qcom_battmgr.c
-@@ -762,21 +762,27 @@ static int qcom_battmgr_set_charge_start_threshold(struct qcom_battmgr *battmgr,
- 	u32 target_soc, delta_soc;
- 	int ret;
- 
--	start_soc = clamp(start_soc, CHARGE_CTRL_START_THR_MIN, CHARGE_CTRL_START_THR_MAX);
--
--	/*
--	 * If the new start threshold is larger than the old end threshold,
--	 * move the end threshold one step (DELTA_SOC) after the new start
--	 * threshold.
--	 */
--	if (start_soc > battmgr->info.charge_ctrl_end) {
--		target_soc = start_soc + CHARGE_CTRL_DELTA_SOC;
--		target_soc = min_t(u32, target_soc, CHARGE_CTRL_END_THR_MAX);
--		delta_soc = target_soc - start_soc;
--		delta_soc = min_t(u32, delta_soc, CHARGE_CTRL_DELTA_SOC);
-+	if (start_soc == 0) {
-+		target_soc = battmgr->info.charge_ctrl_end ?: CHARGE_CTRL_END_THR_MAX;
-+		delta_soc = CHARGE_CTRL_DELTA_SOC;
- 	} else {
--		target_soc =  battmgr->info.charge_ctrl_end;
--		delta_soc = battmgr->info.charge_ctrl_end - start_soc;
-+		start_soc = clamp(start_soc, CHARGE_CTRL_START_THR_MIN,
-+				  CHARGE_CTRL_START_THR_MAX);
-+
-+		/*
-+		 * If the new start threshold is larger than the old end
-+		 * threshold, move the end threshold one step (DELTA_SOC)
-+		 * after the new start threshold.
-+		 */
-+		if (start_soc > battmgr->info.charge_ctrl_end) {
-+			target_soc = start_soc + CHARGE_CTRL_DELTA_SOC;
-+			target_soc = min_t(u32, target_soc, CHARGE_CTRL_END_THR_MAX);
-+			delta_soc = target_soc - start_soc;
-+			delta_soc = min_t(u32, delta_soc, CHARGE_CTRL_DELTA_SOC);
-+		} else {
-+			target_soc = battmgr->info.charge_ctrl_end;
-+			delta_soc = battmgr->info.charge_ctrl_end - start_soc;
-+		}
- 	}
- 
- 	mutex_lock(&battmgr->lock);
-base-commit: 4f9bf356cbfb8aa6e73b1d05e182445723a4bb49
--- 
-2.56.1
+Reviewed-by: Pankaj Patil <pankaj.patil@oss.qualcomm.com>
 
