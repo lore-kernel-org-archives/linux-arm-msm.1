@@ -1,115 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214133;
-	b=kdMSfilmBsQjqHUyB6dEXuCmUIwG9YkpU6nPYVVGoM4rRFljjGJPh5dx/h1RFwuHqrav
-	 zZ9Rhl4BZa/Cgnm5uIDrNC3M1x/t/5sU/kwdpfFZaymYEq0B72kMiqIRCJAt+iTfLatNy
-	 JcgkXuvZhD0nEvOyAjstDlNdu7wgntRtohFEAfrB3IXxj2D5iupkNWj103O2OzJS32nxQ
-	 cioIs/NOL4cc1aGeGG5r8yYomQSil8GuUS4SG2T/v33b2S8adQhwoCCHW7lA0AVkJhy2H
-	 o2d4Ajo6K8xuzgIw2AXcE5aLYUee4mbQ2S7a0yn+yMUhsY+ry8lABrD7TOdkli6BapA==
+	t=1796214134;
+	b=S7UK4LDz2E0tAX86Zso8NUkWIQsMgbUCESiMi+7msfjhS645T+P1JRAWxeUbsoNeFOMz
+	 zUEJr6QQz/7x2QQvbNYzaWtRy36Wm6pM0j1Dh+h0TwIS0OMyytdn8B/sMGyd2t8WL0Tt7
+	 mmkvXLU/XDKiaHtYcByGOb/qQ9oIHlhR7JL+SbFjNHJ7d6qjnrTY78L0ZOgLn/lUySNR5
+	 ABfZCUCa3iqlylYXlq4TDdlKprzNLe3JosuKRMbN2dthuPkTcgZVcFeAV/rZyXimmhErb
+	 MI3f87JUeytdSN2NHv0DeEPQJRK4lmYv/HkjEOtYuN4P6Fs/4NkJUeC0bpZz05Ov7Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214133;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=f7+P6j0haNK2e91fzlUh1cTIAt4CqPV+7lH/ShZmLZ8=;
-	b=n4XpZ2jqtMeR1/sFfcKjmvbk+mZeZStP3xYT3l0kD9/6FAZJ98StSb3IhnuhVgk2Hth8
-	 tVa+++K1J1ghBvvcpmC8le4sLGE3ic0lI7vIRowIg60Ra5xjclBT7RfJAmd9j30UDyLcO
-	 3u9tAWH4kVqS+biYa6vujafOmz4B8AogbEKymWuXwULw89UFBxnxkWqUkW3kMcTt/6AZ5
-	 l2MvF6dkKtThaDEGCOUfBqjSFIBhGWCTxkXQr8TAi8wmziXzGcOTrR/b+wjDgGgfqmiE0
-	 KvibJ1kJ6nNPSO93dOj08sGvpa0WOsto4+CULPgeNxs1dJEsnvS9BVbHIgaxym6WS6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214134;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Ejvj49m7ZYgEtqJec+RIWSwG5tatzuEAOjabz830rko=;
+	b=0cDBX/slsMsw3p+gO5cwyCZ6XgIu3S17ucAY8BCoxUm4Grb6h4ucjjhar6TdvHqLrtWH
+	 +leK69YGo9eHDQ2QIEi59tQzDEobp5pWkl52NyU3Mkf5XkW2/U02c15c42GzZeWp7SW74
+	 nPnM4Uxmoqv4wsRScPPvoqvHvxLqi+3gIt/v81kpldoqgDOteWDdaKHh09j5OMB0i8EXg
+	 mApYYpb9vvgvOboBI9iC85/WZf0EFt5jQHxV6EGyHgGB+xr+fQ/51u5UDG5kDjuI/fX/m
+	 0hHwF/CcWGNWQTp1vrL8wKwVLT5/njbzRNTbzDrDqX/9544Kvn+GlvvzVtHNmDHOmQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i3JLyCAS;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="gZxKE/VH";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjnsUqqf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE97E606A322
-	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 12:22:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE97E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9B7B606A322;
+	Wed,  2 Dec 2026 12:22:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i3JLyCAS;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gZxKE/VH
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BrItd3684733
-	for <linux-arm-msm@vger.kernel.org>; Wed, 2 Dec 2026 12:22:11 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=f7+P6j0haNK2e91fzlUh1cTIAt4CqPV+7lH
-	/ShZmLZ8=; b=i3JLyCAS18+Pn0s+y0Cf9ZU4kga8E1+64rzPK9T07llKTWzp8Vw
-	OiR29lHVo86+jajT9QQSbvyFcb/qjN4wZo5T+aE/hljESIokrBRCKgWp/DlrVAxQ
-	clFgd6nKfm5ErR0e0zIPhadwPU7wrVNuINPcZvUlpTg08/U4xiq1tjXtE5WQxh6+
-	x9HRg3j+tN8FC8rPX8PQZAa+LqIw1JvbiGevTTvrmtA9BrXr5QMQIDjLt1WOqd1G
-	RknoYCeQOzvXuGVlkqRslAukM52fZRcojiet6BEAPwzWNXv6SqGYaLt670MbOKy0
-	p6g4cGqiAqjwworsgMxmAczn9b7ZOCIGzdQ==
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4k1bhfy-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 12:22:11 +0000 (GMT)
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cde75c957a7so7900334a12.0
-        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 04:22:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796214131; x=1796818931; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=f7+P6j0haNK2e91fzlUh1cTIAt4CqPV+7lH/ShZmLZ8=;
-        b=gZxKE/VHclNpDIobglaD/m5oUpblHeThDWcHWJMdiLaqnL/H/KItzkHxF8TWIMC+vy
-         Z9j81Z8TVUy8/MVq2fyG6X1E0/SbDdVgAuZeJy9tSlbZGIse1VR1z7RVtyTJjV2HEO71
-         gx02v2CWvT8R5pbINCHEmQyXXVsASyTr3CKb+IkIki/lSiwWGU7FctubFKKgI84A2ZQQ
-         sBE059+lx5OPbd8WRYnLI4Pfw1CThpODfHLhYo4KVCtC4YHatVW1XcVLQFx22Xnm9swO
-         kx9uZrtw9aa1S5e0W2mQV4UJXmbBn1lj2baC/RT3PwGuSYsAjUCNoI2EwNeZYayhzfKp
-         xyzg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796214131; x=1796818931;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=f7+P6j0haNK2e91fzlUh1cTIAt4CqPV+7lH/ShZmLZ8=;
-        b=oi4uTKRgngsxZhQk1gkVddeeaml+mIJVPt7JHxzBHeDXnLGP6dXWQ+5Q6EkgM2iHOn
-         x4EveAHASga8dZcwHhZKFUAi90oqJ3qqGkQ6M9FeEBucS9U7gogYKb6RkfqbcMGpprmF
-         LrBFicE8ApJ3SATzEC7Dqmer6rmA5zuBeOTAKgcbsO250DFRCuWI0oyQh88WjFcefP5r
-         462CM01Andkt8j94/XZXhWwBp5G8NuRu1kqTTrjef2PLYF5lq4/72fxx8XaFkJoeO7Uq
-         DRWFdLCjbWppvl7dq7ML64CJ2RfkePxXVnF9/mXPDi1hjtEAT1vSLbhoIAxRLUE+yEKO
-         61mw==
-X-Gm-Message-State: APuU4Z+Zis0GNeSnKY5mnJ9N8Z+nPjyusxLfV1HELdqNAaHCdtkmihIS
-	BwaIu7iAejpBXFbJMtYU2L7upS0xI9wQHvoaiCzk0vzjvq+OAzmXvPvv0QuEqW4ZJ1R4hYSOR//
-	HUXF1fHe9YdSTQ8Vgs7i9m0C4vwajqO7d7afccjV9J99Bc60LE/f7QEJeKhWxWW7C//s1
-X-Gm-Gg: AZFdTZfut0a1aVNafUBWxM5cLIY3u0T8JV54xyuQuHe3vmP5FqTjatwZWge/0IuoPJX
-	O1Sd+zteeDAHVsRvL/xHZCpMheppy1N6hqd7iVzrH0lysQjBUC1kh4YdfLvNrS4H4ARpaY6QmvJ
-	/qpP4CkVNSoP7D0MHpF6gZ26obTc9JYpRfnQu8Y3n++x+WC3DdWnbdMnbR8biXNy5QwP2mb8Mfc
-	Y3uNaPjiXYKcGBG8LHUIPlm5nalNgj/usaN54x8xtYkNHuikZsmJKcPxQ6qpkaX0DFitX5/NoHx
-	l6crI1ndylFvULLzBLQEAX/ZE1ofp44V3LLOqOF3iKYTq4wZz3n+ugjpr10+0+FaZgYMG/LsKaW
-	etoUYX3JK+iiFaYp/0zYCcS78kbXK5d1VAAeBOEKhihCLFH14tCInwYAuLWAvBqljjnTdP3KzUH
-	MN9ZNNRghsps3gWfTqcYYls4yr1Fl1mhg4bFYoDOeHwTZKDJPY2VsLDjRL
-X-Received: by 2002:a17:90b:2f8f:b0:3a0:d82b:237b with SMTP id 98e67ed59e1d1-3b41c938926mr26725933a91.25.1796214130509;
-        Wed, 02 Dec 2026 04:22:10 -0800 (PST)
-X-Received: by 2002:a17:90b:2f8f:b0:3a0:d82b:237b with SMTP id 98e67ed59e1d1-3b41c938926mr26725918a91.25.1796214130045;
-        Wed, 02 Dec 2026 04:22:10 -0800 (PST)
-Received: from hu-ymg-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad0b52dsm67248260a91.5.2026.12.02.04.22.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 04:22:09 -0800 (PST)
-From: Yadu M G <yadu.mg@oss.qualcomm.com>
-To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        devicetree@vger.kernel.org
-Subject: [PATCH v2] dt-bindings: interrupt-controller: qcom,pdc: Document Seca PDC
-Date: Wed,  2 Dec 2026 17:52:04 +0530
-Message-ID: <c0abcd9333f66bc8a61126bf450f808e69354fb3.1796214124.git.yadu.mg@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjnsUqqf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E4A71F000C1;
+	Wed,  2 Dec 2026 12:22:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796214133;
+	bh=Ejvj49m7ZYgEtqJec+RIWSwG5tatzuEAOjabz830rko=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=IjnsUqqfvazazd65alArsQnIr5WQyqiajd19Jqt80IWjk4g7vZ0i+ZLjCtE+faGpe
+	 Lkr8l+q2d9p56VDwTI+2E3Y/iOioRSq1qOq6N7XJ4eEMM2Q1sXpKQgURL09BY46y2c
+	 /USS3yu8pTeTVIBaI1oUNJiYI6xA8dZ5Wuu+L0LqvS5n4QljtSPyLH8xswaJJXkYYa
+	 s8VLw2ygzNlfAs+kpnZG4I+3Eaa8+VWZe+K7lPYysMj3koDCdI3NDQncVw9ythmw/f
+	 buBXvyaeIIMe6effELYo+3O/fNLqcQ1TleIoUSBSnCBNBjWePizH0Y7GOYR58nhWzY
+	 r5t85KFXV1CZg==
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -119,73 +49,153 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: 4Decyb9oz6x41zsLTnQNs7kvOYTezNsl
-X-Proofpoint-ORIG-GUID: 4Decyb9oz6x41zsLTnQNs7kvOYTezNsl
-X-Authority-Analysis: v=2.4 cv=F5DC5ahN c=1 sm=1 tr=0 ts=6b100d73 cx=c_pps
- a=Qgeoaf8Lrialg5Z894R3/Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=lHObh2IfMKzVuqTG74EA:9 a=x9snwWr2DeNwDh03kgHS:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0OSBTYWx0ZWRfX22yEhQ4EovU8
- 006D2ZJWx0YwdXLjHdnTZnrZ9ihv0sJ3xEupIFn88Qi/UpRz117gGwOWxexfhOP3SDXgEuHDjDm
- CbqoWdl0N19Lg24ahhLNgRjIjNokQKtVKuXtTyrCQYZDQV3bk7iRw1azYZlOHYMI8ZrYpgszVcU
- M72excQJASBqMZK5R3hk8uBTyxlvCp0dysyP+Kkh7Lsz2QOHJJH5d5TH78rs6VXp8UHjrwVbTQY
- 9ngejAAI+fSgxnts5iueRO35aY8h4GRO4whtNpUHMyQeqvK3j6uNEbl1mVckucVGzYJNXDHDduc
- v/QTVESi9yKHQGCehFMkZ3UNM0jQ//Vusw+WNGh6lEYTesbaNa0kQ0g69iAMkGifs7GvSRd9j03
- Mjj0XlXmYQJYiyyXT+OA/VbwRnX8DfRP1mgmdMlCOW7lPSZ/Y4969ki7L/J8qC79TfbI3Awa8Gx
- jBZr3B0s5BajPs2YUgQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0OSBTYWx0ZWRfX/+5HMAzBcm3K
- 0QlDPo3AJkURlLWlZkiQoMCQK+EBuxsZELEG89JzHfFjL2Dj/1hFN63gMKLEzqCuBx2CA2tiTOS
- O0ZuE0QtQT6ivArjlr3HMn5y/xWLCPg=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 suspectscore=0 malwarescore=0 lowpriorityscore=0 impostorscore=0
- phishscore=0 priorityscore=1501 adultscore=0 clxscore=1015 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020049
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re:Re: [PATCH] bus: mhi: host: Only expose controller sysfs
+ attributes on the controller device
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Slark Xiao <slark_xiao@163.com>
+Cc: Manivannan Sadhasivam <mani@kernel.org>, 
+ Jeff Hugo <jeff.hugo@oss.qualcomm.com>, mhi@lists.linux.dev, 
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <30037a03.15b5.1a23470762a.Coremail.slark_xiao@163.com>
+References: <20261111115659.11943-1-slark_xiao@163.com>
+ <826c1746-137b-4a5a-968e-8e0449a25e78@oss.qualcomm.com>
+ <3cb75687.54e4.1a1ed794488.Coremail.slark_xiao@163.com>
+ <ca6de262-80e3-4c38-8f3c-122712d3f54d@oss.qualcomm.com>
+ <179614644105.121678.8972170254912502442.b4-reply@b4>
+ <30037a03.15b5.1a23470762a.Coremail.slark_xiao@163.com>
+Date: Wed, 02 Dec 2026 17:52:06 +0530
+Message-Id: <179621412688.121678.17368488975674313839.b4-reply@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5662;
+ i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
+ bh=vCceCqJ4gajq2xokTlGqJiXjXekookJqF+nP/2dAb5U=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrEA1ynHS7s3n8gXyTXSF4mheppC7INJl6An67O
+ O4heODDOniJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxANcgAKCRBVnxHm/pHO
+ 9aulB/sGybSmQEIe0Z9gDknZTHN1SlM+kt6AxTeNpMKglopfo2StBlekkjQZ/W/kT4stbaZ+EqM
+ xqxBPZkQzo3MOmSpMUrpuMXg7nBWcih/qPWpOhk/587SVpBrUgY+N0fJu/iMPpPG6ak8ZVsiD56
+ DRELjLjWUd/M2DwPpxw8k7IV0usGwXJiXJmGSgbNuHBrp9V1s+2VDe4+NhVVlMY4x8oPpUNOC8X
+ 5C7hKCCiihJn/ZneBUlOJusWmZb8CGrRQ+TQ860e8BUJ9Re1IiGmflhTvC/8/XzXewOr4MtFpYW
+ R1ZZu5Bs/ygw7s6ZulBS1rr+c2vnyGk7ajll0lPwFWPf/b8h
+X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
+ fpr=C668AEC3C3188E4C611465E7488550E901166008
 
-Add qcom,seca-pdc compatible string for the Power Domain Controller
-in Qualcomm Seca SoC.
+On 2026-12-02 09:48 +0800, Slark Xiao wrote:
+> 
+> At 2026-12-02 01:34:01, "Manivannan Sadhasivam" <mani@kernel.org> wrote:
+> >On 2026-11-20 09:45 -0700, Jeff Hugo wrote:
+> >> On 11/18/2026 12:05 AM, Slark Xiao wrote:
+> >> > 
+> >> > At 2026-11-14 02:42:46, "Jeff Hugo" <jeff.hugo@oss.qualcomm.com> wrote:
+> >> >> On 11/11/2026 4:56 AM, Slark Xiao wrote:
+> >> >>> The serial_number, oem_pk_hash and soc_reset attributes are registered
+> >> >>> through mhi_bus_type.dev_groups, so the driver core creates them for
+> >> >>> every device on the MHI bus.  MHI client devices (the per-channel
+> >> >>> devices such as mhi0_DUN or mhi0_MBIM) are also MHI bus devices, so
+> >> >>> each of them ends up with its own copies of these files even though
+> >> >>> they all operate on the same mhi_controller:
+> >> >>>
+> >> >>>     $ ls /sys/bus/mhi/devices/mhi0_DUN/
+> >> >>>     driver  oem_pk_hash  power  serial_number  soc_reset  subsystem  uevent
+> >> >>>
+> >> >>> This is wrong for several reasons:
+> >> >>>
+> >> >>>     - The attributes describe the controller, not the channel.  Their
+> >> >>>       callbacks all dereference mhi_dev->mhi_cntrl and read BHI registers
+> >> >>>       or issue a controller-wide SoC reset, so writing soc_reset through
+> >> >>>       mhi0_DUN resets the whole device while looking like a per-channel
+> >> >>>       operation.
+> >> >>>     - oem_pk_hash reports failures with dev_err(dev, ...), so a single
+> >> >>>       failing controller produces one log line per registered channel
+> >> >>>       device instead of one.
+> >> >>>     - Userspace has no way to tell which copy is authoritative.
+> >> >>>
+> >> >>> Move the attributes off the bus and attach them to the controller
+> >> >>> device only.  mhi_register_controller() now installs the group via
+> >> >>> mhi_dev->dev.groups before device_add(), while the channel devices
+> >> >>> created by mhi_create_devices() are left untouched.  No functional
+> >> >>> change for the controller device; the files stay at the paths listed
+> >> >>> in Documentation/ABI/stable/sysfs-bus-mhi.
+> >> >>>
+> >> >>> Note that trigger_edl was already handled this way, through an explicit
+> >> >>> sysfs_create_file() on the controller kobject, which is why it never
+> >> >>> appeared on the channel devices.
+> >> >> I agree with the rationale, but this does appear to change uAPI. Are you
+> >> >> sure no one is using these on the channel devices?
+> >> >>
+> >> >> -Jeff
+> >> > Hi Jeff,
+> >> > For oem_pk_hash and serial_number, all interface returns same value.
+> >> > I think there is no need to keep these interfaces under the channel
+> >> > devices.
+> >> > 
+> >> > For soc_reset, it write the register directly and it works for the entire
+> >> > device rather than a single channel.
+> >> > 
+> >> > So I think there is no problem to remove them.
+> >> 
+> >> These are uAPI. The golden rule of the kernel is that we do not break 
+> >> userspace. It does not matter that their existence is a "bug", if there 
+> >> is userspace using them, then we must keep them.
+> >> 
+> >
+> >That's certainly true.
+> It seems unrealistic to expect an MHI  contributor to prove that there are
+> no users utilizing it at the user level. I can't guarantee that there isn't someone
+> using the interface under channel device. Instead, I believe the original
+> submitter should clarify the intent behind this design. Unfortunately,
+> the original submitter seems to be unreachable.  His email is no longer
+> valid.
+> 
 
-Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
----
-Seca is a Qualcomm automotive SoC.
+He is no longer working with Qcom. But judging from the code, I would assume
+that exposing these attributes from controller devices were an oversight.
 
-The Seca SoC device tree using this compatible will be posted
-separately, once the bindings are in place.
+> >
+> >> I could agree with you assessment that having these items on the channel 
+> >> device is a mistake (and I do), but that does not change the rule.
+> >> 
+> >> So far you have not provided any data to say that userspace is in fact 
+> >> not using these, and therefore removing them would have no impact.
+> >> 
+> >> Without that analysis, I am sorry to say I am uncomfortable proceeding 
+> >> with this change.  Mani is free to ignore my concerns and apply this 
+> >> patch at his own risk.
+> >> 
+> >
+> >No. I didn't suggest dropping the sysfs attributes from the channel devices
+> >altogether. Since these channel attributes are ABIs, they need to be documented
+> >in 'obsolete' directory in the ABI documentation first with a proposed removal
+> >version and then the existing entries in 'stable' needs to be tweaked to be
+> >controller specific. And then we can remove the channel specific attributes
+> >only after the proposed kernel version.
+> >
+> >But now I'm really thinking if it is worth doing or not.
+> >
+> >- Mani
+> >
+> In fact, as a long-term contributor and user of MHI, I have never utilized the sysfs
+> interface under the channel. Additionally, nearly half of the devices that support
+> MHI are products from Foxconn. I haven't heard of any demand for such usage
+> from factories, ODM manufacturers, PC vendors, or end users. While I cannot
+> represent all products, this does reflect some genuine feedback regarding MHI
+> products.
+> 
 
-Changes in v2:
-- Use the qcom,pdc subject prefix
+No matter what, stable ABIs are meant not to be broken. But there is a process
+for marking them obsolete and removing them, which I quoted in my reply.
 
-v1: https://lore.kernel.org/r/69d22406d920bb2ca437604092b22648fc14384e.1795517650.git.yadu.mg@oss.qualcomm.com
+> I have to say that during use, seeing these extra enumerated ports really makes
+> me feel uncomfortable( I am not quite sure if I might be a bit obsessive).
+> 
+> If you still have a  plan to fix this, please let me know.
+> 
 
-This series was prepared with help from an AI coding assistant
-(Claude). It assisted with review on the device tree, bindings and
-driver (formatting and alignment fixes), rewording commit messages,
-and running the validation steps (checkpatch, dt_binding_check,
-dtbs_check and W=1 builds). All changes were reviewed and tested on the
-Seca Ride board.
----
- .../devicetree/bindings/interrupt-controller/qcom,pdc.yaml       | 1 +
- 1 file changed, 1 insertion(+)
+Sorry, I don't have a plan to fix it now. I have more boiling issues to fix than
+this ;)
 
-diff --git a/Documentation/devicetree/bindings/interrupt-controller/qcom,pdc.yaml b/Documentation/devicetree/bindings/interrupt-controller/qcom,pdc.yaml
-index 8401d3b48e0f..e6ff08a4e979 100644
---- a/Documentation/devicetree/bindings/interrupt-controller/qcom,pdc.yaml
-+++ b/Documentation/devicetree/bindings/interrupt-controller/qcom,pdc.yaml
-@@ -49,6 +49,7 @@ properties:
-           - qcom,sdx55-pdc
-           - qcom,sdx65-pdc
-           - qcom,sdx75-pdc
-+          - qcom,seca-pdc
-           - qcom,sm4450-pdc
-           - qcom,sm6350-pdc
-           - qcom,sm7250-pdc
+- Mani
 
-base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
--- 
-2.43.0
 
