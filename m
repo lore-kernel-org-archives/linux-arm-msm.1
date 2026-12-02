@@ -1,110 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796217168;
-	b=EyX3dHtlzUXfJQkPlrKoKzc0WXmceeoTekXc3JQGoYHV55Y5PklSx6knxvnEtsN4JmWr
-	 im8wo5jRRUy2F8aqQ+oZHkpu3zgpMnXTDQUB8wzGIdxiguQqO3PWVYqijxVGQEu0mm2T1
-	 1jQ0yFNs5IeOYg+nFVSn1MOj2BQ4J5ZFiVMPVrvgtdLsUjZV7PNaSkXitm4G8tpT4LO3c
-	 YTJ2Xr8be2tJO+y/kuRdcWoD/3WY41DmCUl8Bl7ocnLAi+bFW/8ptuFEuEft7Hep0lL59
-	 7TbAP7Fl6H9sZHy/Pj0eX9r/gwq6gVadDQdPWsCS//Qog5LNbUogfA1m5tlYWHff1Kg==
+	t=1796217294;
+	b=FsMUWEdNgaUrmM0CRzh+5mdwqSi2z1kbs4Xo3qki8UBkaRUDraGNz61eQUK+M2SBl2hv
+	 6ZQU03K/gkQl3LIMOdpcbKBN1PDT/TjasU5cSvgr9hbQCP7q9Sf9PV3PgC8ZiH6GCBvrJ
+	 AAqW2zfmfszaGp6WcepbHECPnrUsOQK0ohJoJgL01rJ1v76vmCHCh7KIM/GoKcrBef/al
+	 RmvNq6PN7RZ84/vaozxXaUgBP8s+WFhrqcS4Aou1eQAtrwxjzeAeAvnARjGtLOhJnXdv8
+	 4tV13/qhAYUKo9wiT1yk9avp1qQh3hqbBu3VCMClSxYC2l4yk9zrP5OSN87kymIS/mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217168;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7Xgv3xGWlY/UeP9gmfyjGY97Z1zxVRXq14pK83aHdU4=;
-	b=t8Yxpdj5vS6n21zw+LJhM/zHFqmjRM0kCg2BtHHIm/lM7ZCP5Sydu7rIc1dGC3hicRSI
-	 rVKXLo7wgb9QWIqEZdMQhywtGE/6sg5nRJGgR9N+KLE4HSDGo63THKE6q3W/jx6hHZuSc
-	 fBTziUrMPQ9qzzm5ZhSbKA3JtbpP3w4CcRc+Ek3bu2vHqTTg3hH9K4zs9InyenGZYDec7
-	 HfaiPE2Fth/+9NdFPTRk6uTzTrHNuIxeo6D5wIKKgs9sn+s34GN/LshPKAU1uODvZJbTW
-	 wTPTr4Do4Pc2DHEL4ODfjmQdtKWMRsag31YK77kT4pcMKiRuRmu5p0zvbfpLKFmk5fw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217294;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
+	 X-QCInternal:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=iHNozJnUidQRsDa6eLocZxpJ50PsB4cJV5PbjDTjkV8=;
+	b=MGVi4kun3SkgL2PU3hetUKVyKMzBGnDyP7yenUuzh17VPOdOi4Axe9snEMsgE+YS6h/u
+	 Uxai/bJHdT1W6Qa1OIi/0TpscjvDPEJcPVljSEKyEpYpnW2XtkJ81x9FZ9IspajRnwV+3
+	 IaMYZnPW5C85EB0B+TPgoB+U0+Pnic/mr46Vxsxbc/2GmPM1DR5n0x55ToToSMxToIUSq
+	 0F81qSQjJ16nQUzgiBBfhcWe6+oD8iROhGkxskCgUNPTbyITo8tWOPG8OTVQVaL59ilJ3
+	 IzO+ywaw342BcyL0otSQxmzUTGmCN7uUdMTpgUk1lq/fMd7UlyWK5B/foOGWv4t6YbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=thinkoid.org;
-	spf=none smtp.mailfrom=thinkoid.org;
-	dkim=pass header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=YD9g126O;
-	arc=none smtp.remote-ip=209.85.222.169
-Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CpMYTQRG;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAB5A606A31A
-	for <linux-arm-msm@vger.kernel.org>; Wed,  2 Dec 2026 13:12:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAB5A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thinkoid.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=thinkoid.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D630606A31A;
+	Wed,  2 Dec 2026 13:14:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D630606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=YD9g126O
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-93a40a9a01aso1596739285a.0
-        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 05:12:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=thinkoid-org.20260707.gappssmtp.com; s=20260707; t=1796217167; x=1796821967; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7Xgv3xGWlY/UeP9gmfyjGY97Z1zxVRXq14pK83aHdU4=;
-        b=YD9g126OdVjnhGG+FFphbunUY/Vmdo+i1ifKaW+U6R2lfB14m9O4TicAGCyTlyo4t8
-         mvs5qhTsuIkOKiz8hGe+YVYPS+/AGekJ1WfrGeziqGny4hF8ZgQtqf8vFbKgDJDk96PI
-         qQ7g7iSZMmhO59zK9judcT91LJn8mlfrz6032vHTAaiCOjWKhGmGJNC/gtjjfpb/84Y6
-         A8TlLBjJ4sjRcMqgUS9vEnHqwR00bQmdVdqKftqCgRpCOk5QOGRCj/9x2arNPNhIR6nk
-         ZE4WUnuRPQFJA6rkznXruSMC4B9Cg/hkrVzffB/vPDsE+lF5krOu1YBATlAou7yTI1+W
-         KWcw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796217167; x=1796821967;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7Xgv3xGWlY/UeP9gmfyjGY97Z1zxVRXq14pK83aHdU4=;
-        b=sUb/y2SjQ3EB8RXV4XFCwTYqOOurGwA+xztN2OXAUy+O5aNY878DlDnSalDQCcOCEt
-         pHi9E0hJoVhXLq77ASQT9CeoGwaw8JW2Q+nRbF10kAQivM93lm9tm5Ye2mkAY8WCzWP7
-         ksA3skZGKbrJ0ppLdZnxM54QHmsJk77aIr/2gfdLL2Pd/92XjrsvKZkjUnUfUulvjmqn
-         ZeA4CgHfInH40stNB4CCYyvdeXwoXles+s2PXCmSFnPTKDJuEAt04be1dWT8paikwUGM
-         avXRzzUBctF3eLOT3ZA8g7yI1SipHgSiYZ+MC3MhWGkD65WJx2HSuAxYYpO3G3KZfxUb
-         DKrA==
-X-Forwarded-Encrypted: i=1; AL+hErES8HcusAE88GeI6l6lfo74o/oxQCqmhZlmwzSzcjsQTEgTdnz4wyA/6Tp3R2Ns8uOnHaqKBN1H7KAMLC1I@vger.kernel.org
-X-Gm-Message-State: APuU4Z/zgLyGnYW5fqmDDcjvTFIEqqg4cwMI2jMw+L3UmMypDI4EHyp9
-	8SPjlLb90DxhenYk2BoxT9p1ujzjFc5epEOOGJ4nH0BsnqaQVxDTAHT1kEGByErpG+b93ddxDvA
-	R9OXbS281Mw==
-X-Gm-Gg: AZFdTZcFIb+Rb7TX4o3q5MaMJGPY5Wj4jwjNjz7+ooSjRX6QPJqPFQVvkOgNqSFoUuR
-	NMrE7ySiiQ7Xjg5tdeivICeYa4+Wx+azf7HCwKA0+v/ihHAHpC9jlVnMgbjIbGfyeWNBJv5pD7p
-	tSUj68oh0c0wahe7ilSPoKQQBNU0sBjybsFaT78KXzBxqY8YfjA61oB3GoG3wsTwcYDw7v72DIh
-	p7S9dXtvlUyl2KGlER556uqesJyFdWyib55tPIeWgbCdlE6KeJdILhf6VLL5t5TaVNVvc0Iq/N4
-	SWIcZ5g3bQnL+RDG4zHLggxkHGnZI2b/ILc/WWD9rZPGNk14ZJWrmJUVTmdoAySOBhLIeG6AnQ1
-	7rPovz1xXAsGls5Ctg4zA2rtHCol4HoAz0FrY5XX1E3094eXj4s+TH8nkIKkRnWLpi7ixnrewGd
-	ltgQT9UZBNrEkIHjd5JENKkUzngPEUyNckefzfAOIoCcF59sftE5I8MXSRC0PhIL0f9Cp3ObrDg
-	m9Mdp57QdxWZBbpYXW7/4EMeHWiz2KlJrc/AjhW7BUTlOcc80z49/kYiGcgi/gRJTu7cXAQaA0M
-	7rJifw==
-X-Received: by 2002:a05:620a:2792:b0:93e:64ac:5dfd with SMTP id af79cd13be357-949b3402246mr6992834485a.3.1796217166542;
-        Wed, 02 Dec 2026 05:12:46 -0800 (PST)
-Received: from armok ([2605:a601:9b7d:cc00::4])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949c555faf9sm2986484285a.0.2026.12.02.05.12.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 05:12:46 -0800 (PST)
-From: Liviu Nicoara <lnicoara@thinkoid.org>
-To: Thorsten Leemhuis <regressions@leemhuis.info>,
-	Burke Cates <burke.cates@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	David Airlie <airlied@gmail.com>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	robin.clark@oss.qualcomm.com,
-	Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Xilin Wu <sophon@radxa.com>,
-	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
-Date: Wed,  2 Dec 2026 08:12:30 -0500
-Message-ID: <20261202131230.26167-1-lnicoara@thinkoid.org>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <dadc3866-dbad-4990-accf-c662a5bcf529@leemhuis.info>
-References: <dadc3866-dbad-4990-accf-c662a5bcf529@leemhuis.info>
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CpMYTQRG
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BkSac672453;
+	Wed, 2 Dec 2026 13:14:45 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=iHNozJnUidQRsDa6eLocZxpJ50PsB4cJV5P
+	bjDTjkV8=; b=CpMYTQRGWSrEDsjvDeXROj0zO1OgMsc0BmptLR0tIKniE/YtcSD
+	9L+vPK+MO51udIlFuXBUsx0fwz0/MP65eLMaSn6kftFb+H8yThgTPmRbLAC5Kwz+
+	XoZOZl4tORufaq4tnAzY0Tul5Qv5vZRHeL+NZWr/s92WaV1akXzfN2qZSh+I0pA2
+	BRZByxxw3+yq+fYyU6FYGNMn6Cfn4wMhOezqXXyYQi/ploI8mUq4+W+mBVktosyy
+	rwJiiS5GKtQ/qetsDQfsDBJD5xrBozbXKJJlBqoZOr6cBw5t3rL6IWNYUx/i3q7Z
+	b/glYxl+sRCmyIVG5+Ugjy7cAehZJBP/cYA==
+Received: from aptaippmta02.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com [103.229.16.4])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4jm3pqf-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 13:14:44 +0000 (GMT)
+Received: from pps.filterd (aptaippmta02.qualcomm.com [127.0.0.1])
+	by APTAIPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2DECwb1886016;
+	Wed, 2 Dec 2026 13:14:42 GMT
+Received: from shuaz-gv.ap.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
+	by APTAIPPMTA02.qualcomm.com (PPS) with ESMTPS id 6B2DEfgh1886529
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 13:14:42 +0000 (GMT)
+Received: by shuaz-gv.ap.qualcomm.com (Postfix, from userid 4467449)
+	id EA4965F1; Wed,  2 Dec 2026 21:14:40 +0800 (CST)
+From: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
+To: Bartosz Golaszewski <brgl@kernel.org>,
+        Marcel Holtmann <marcel@holtmann.org>,
+        Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org,
+        linux-kernel@vger.kernel.org, chejiang@qti.qualcomm.com,
+        quic_chezhou@quicinc.com, wei.deng@oss.qualcomm.com,
+        jinwang.li@oss.qualcomm.com, mengshi.wu@oss.qualcomm.com,
+        Cheng Jiang <cheng.jiang@oss.qualcomm.com>,
+        Shuai Zhang <shuai.zhang@oss.qualcomm.com>
+Subject: [PATCH v2] Bluetooth: hci_qca: Wait for baudrate change event on WCN6750/6855/7850/QCC2072
+Date: Wed,  2 Dec 2026 21:14:36 +0800
+Message-Id: <20261202131436.3448000-1-shuai.zhang@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -115,57 +85,101 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1MiBTYWx0ZWRfX0+PH/xvRluhD
+ 97R2cTaAgB9bLQl3Dgv78OlQ4YvGNbnl7KXsKigf9oSvdAllQo1Oyc/fMxW2mXeIRbFAO3gHztZ
+ 2IlPnRBnHoDYZuWRRB8XgCbtEqBY8SY=
+X-Proofpoint-ORIG-GUID: WUNZP-bTJDdCjgvrzyOI6Qj9U-0raYax
+X-Proofpoint-GUID: WUNZP-bTJDdCjgvrzyOI6Qj9U-0raYax
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1MiBTYWx0ZWRfXwfH8dtEQoygE
+ YiPsjemM3lUa+M4sGVTfS5XEbLaqFP08W1kqA/FdDjHTPAI48i19k3DbzCugHP901YQP6ZmjYGs
+ dKmmwSCa5pYPENoaOh5DYPL94zoIcc38LC/Vx+PtrBrkV7iG8XEeR8FZeHRo5i2y9ooMzbBLIij
+ uOSe3JDBSvukQNhvyMwHfZdj1J6hNaA/tbHRTaoQ2HtqxQJUJO0Kae09ovK7cVN5ZBUNy9qH9XJ
+ 3M5nmOi03QrwJ+SteS/jA4T910NVi1H14oWqi7dYJSDQeV7dtVZgpSXUMtDLt3/iaimM0ctDX6B
+ /munq6fzrnbda8N/3AVp9v4q+q0ULJ/Mum8wGFnWoz/LXO9LuBhZ5mE1dZWD5NwvDtW/2PpFwW7
+ FP/M40ubddlvswC0hS1lircNHOVRKkH9/yh0qkin8YTtCh9rVF7986Jol4Bc+H+pue2jlifhRgn
+ cugWnJFP+tIUQBQR5fQ==
+X-Authority-Analysis: v=2.4 cv=KYBHIgYD c=1 sm=1 tr=0 ts=6b1019c5 cx=c_pps
+ a=nuhDOHQX5FNHPW3J6Bj6AA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=_glEPmIy2e8OvE2BGh3C:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
+ a=HMeSDyb2hytlkPiQSC0A:9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 phishscore=0 malwarescore=0 spamscore=0 lowpriorityscore=0
+ priorityscore=1501 adultscore=0 clxscore=1015 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020052
 
-On Tue, 1 Dec 2026 12:18:17 +0100, Thorsten Leemhuis wrote:
-> Given that we are close to -rc6 (which is where Linus wants all known
-> regressions to be fixed), I'm considering to ask Linus to pull this
-> straight from the list.
->
-> Dave, Sima: Or do you want to pick this up for this weeks -fixes pull?
+From: Cheng Jiang <cheng.jiang@oss.qualcomm.com>
 
-Another data point for taking this in -rc6: this regression also hits
-organically on mainline-supported X1E80100 (Dell XPS 13 9345, external
-USB-C DisplayPort monitor) running v7.4-rc5 with unmodified
-drivers/gpu/drm/msm (the only local patches are board DTS additions for
-audio, camera, and thermal zones).
+The baudrate change command (0xfc48) is written straight to the UART, so
+the HCI core does not track it. WCN6750, WCN6855, WCN7850 and QCC2072
+answer it with a Command Complete event. The event arrives while the
+first firmware download command is pending and ends up as:
 
-When the external DP attach fails to enable ctrl_link (-16) during
-.atomic_enable() and the connector is then turned off, the unguarded
-msm_dp_ctrl_off_link() in msm_dp_display_unprepare() takes an EL1
-synchronous external abort and the machine resets seconds later:
+  Bluetooth: hci0: unexpected event for opcode 0xfc48
 
-  [   21.612656] disp_cc_mdss_dptx1_link_clk status stuck at 'off'
-  [   21.612665] WARNING: drivers/clk/qcom/clk-branch.c:87 at clk_branch_toggle+0x180/0x1a4, CPU#5: tyler/1463
-  [   21.612999] Failed to enable clk 'ctrl_link': -16
-  [   21.613001] [drm:msm_dp_ctrl_enable_mainlink_clocks [msm]] *ERROR* Unable to start link clocks. ret=-16
-  [   21.613013] [drm:msm_dp_display_atomic_enable [msm]] *ERROR* Failed link training (rc=-16)
-  [   21.613024] [drm:msm_dp_display_atomic_enable [msm]] *ERROR* DP display prepare failed, rc=-16
-  [   22.134699] Internal error: synchronous external abort: 0000000096001610 [#1]  SMP
-  [   22.134828] CPU: 5 UID: 1001 PID: 1463 Comm: tyler Tainted: G   M    W           7.4.0-rc5-1.1-aarch64-ARTIX #1 PREEMPT(full)
-  [   22.134832] Hardware name: Dell Inc. XPS 13 9345/0W8JXV, BIOS 2.15.0 08/31/2026
-  [   22.134836] pc : msm_dp_ctrl_off_link+0x4c/0xa8 [msm]
-  [   22.134853] lr : msm_dp_ctrl_off_link+0x44/0xa8 [msm]
-  [   22.134888] Call trace:
-  [   22.134889]  msm_dp_ctrl_off_link+0x4c/0xa8 [msm] (P)
-  [   22.134901]  msm_dp_display_atomic_post_disable+0x64/0x190 [msm]
-  [   22.134911]  msm_dp_bridge_atomic_post_disable+0x18/0x40 [msm]
-  [   22.134921]  drm_atomic_bridge_chain_post_disable+0x88/0x260 [drm]
-  [   22.134934]  drm_atomic_helper_commit_encoder_bridge_post_disable+0xf8/0x19c [drm_kms_helper]
-  [   22.134940]  drm_atomic_helper_commit_modeset_disables+0x2c/0x80 [drm_kms_helper]
-  [   22.134944]  msm_atomic_commit_tail+0x198/0x590 [msm]
-  [   22.135032] Code: 9129c063 97f5b6aa f9401a61 d503201f (b9400020)
+Handle these SoCs like WCN3988/WCN3990: drop the event in
+qca_recv_event() and wait for it in qca_set_speed().
 
-From the disassembly of msm_dp_ctrl_off_link+0x4c, the faulting
-instruction (b9400020: ldr w0, [x1]) is the first REG_DP_MAINLINK_CTRL
-read inside msm_dp_ctrl_mainlink_disable(), before DP_SW_RESET is
-reached.
+Getting the event also confirms that the controller really switched to
+the new baudrate. Without the wait, a mismatch between host and
+controller only shows up later as a firmware download timeout.
 
-On v7.2.14 (before 1bda647ce61b), the same disp_cc_mdss_dptx1_link_clk
--16 failure hit six times in one boot without taking an abort, because
-msm_dp_display_disable() returned early on !power_on.
+Signed-off-by: Cheng Jiang <cheng.jiang@oss.qualcomm.com>
+Signed-off-by: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
+---
+changes for v2
+ -- Change the commit author
+ -- Link v1
+    https://lore.kernel.org/all/20261202110933.2986272-1-shuai.zhang@oss.qualcomm.com/
+---
+ drivers/bluetooth/hci_qca.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-I have not rebuilt with Burke's patch yet, so no Tested-by, just
-confirming the regression is live on mainline X1E80100.
+diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
+index b6d7d0120..73722bbf1 100644
+--- a/drivers/bluetooth/hci_qca.c
++++ b/drivers/bluetooth/hci_qca.c
+@@ -1229,7 +1229,10 @@ static int qca_recv_event(struct hci_dev *hdev, struct sk_buff *skb)
+ 		 * vendor command).
+ 		 */
+ 
+-		if (hdr->evt == HCI_EV_VENDOR)
++		/* Newer SoCs answer the baudrate change with a Command Complete
++		 * instead of a vendor event. Drop it too.
++		 */
++		if (hdr->evt == HCI_EV_VENDOR || hdr->evt == HCI_EV_CMD_COMPLETE)
+ 			complete(&qca->drop_ev_comp);
+ 
+ 		kfree_skb(skb);
+@@ -1527,6 +1530,10 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
+ 
+ 		switch (soc_type) {
+ 		case QCA_WCN3990:
++		case QCA_WCN6750:
++		case QCA_WCN6855:
++		case QCA_WCN7850:
++		case QCA_QCC2072:
+ 			reinit_completion(&qca->drop_ev_comp);
+ 			set_bit(QCA_DROP_VENDOR_EVENT, &qca->flags);
+ 			break;
+@@ -1563,6 +1570,10 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
+ 
+ 		switch (soc_type) {
+ 		case QCA_WCN3990:
++		case QCA_WCN6750:
++		case QCA_WCN6855:
++		case QCA_WCN7850:
++		case QCA_QCC2072:
+ 			/* Wait for the controller to send the vendor event
+ 			 * for the baudrate change command.
+ 			 */
+-- 
+2.34.1
 
-Thanks,
-Liviu
