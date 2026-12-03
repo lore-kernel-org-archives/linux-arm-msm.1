@@ -1,55 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796326170;
-	b=Pp4OBMXJgorfc166md67azfRPkkYQjm31xmS2Krs9YQWx+5ciiftyBlVFz357++tl5XH
-	 z/0sW+eUwstuMkTH2kAhwyuPTsSwz/uj/YrOkcjdXRYI8+EnVseL7cVg90aShzQhNfWk3
-	 7cw9gd2WSVA4zY7RQ9pPzALZmM0Qa/OJRCPhANx0SIPjTJbvykaIhKAO3XpTk0shi5zCF
-	 1yR37W+CcAzmB3RR5Tya3slkXlUrot7AY2DqZXqQVlTqeMCxqsPtwhid/cDI5bojQ7p+7
-	 S5KYvAVLu3s54ZhXXOD7R2e9Tqpb/E0gjqa4D/zKnfnDxdtZaSLBkAT8majNGPVaZEA==
+	t=1796326609;
+	b=s/KZWxvgKV2S3mKHk93k7dUhZcyANtcZgkQcLmMuivVQAO/Q31XiM2EH4UZtd1Da3E+l
+	 nPsiKBVwR0jbK9RqCQuKj7e0Rxg6ponTHI2lBX1W03ogT11XADlQ83cyAAydN/IxVDBh7
+	 azurmyzU9P8MHYnaO3IEC1vRfwuBqB3XZMFLNaxInyTcB6CayDOPtnthworf+Xdw91Srf
+	 MQaujFn/nYd7kFfL9rigQVOGiRaoC2OI8v+uBdW5XuhphVw47WR36V10vSDxI84zVvLL7
+	 x9rDzVCxo3hsIFTfLEj/lay6hj9LB7g+ABzlWnDYZk55+0uzbpeE3dCMDPgBh/lN6hA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796326170;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=nEsXnho0pS4ZwPYip2U45ZjNNv5HoatDk35Ke5LrIX0=;
-	b=U3DGL2hK23qn8NfMFIYf86tbAjJGvzvluMeVaxay9f7w+BrMKwyXMoZP/NlLWro7U9k9
-	 y3CdqWnudkLeXmtu4XRzeXQJnoAEi6GC/VXxpg3ZK3qPw7BsAZ5o22D4VPEIc5csbYxnD
-	 LatLwqStLe+MMzntfCJvCD/z0hxxQLqiPmvieOOEim4dK7bMHSJ1sQ3w5jG5eRSndgg0U
-	 qM6u3pJABGcT1pDBfo3KMyIde189hhqNatC1KrYlK8e/zqX2SKY7xRz7IcUBNX0AhDx83
-	 SnWJFQBLZT6wabhtwsSJpvDYv6D3xLYIy9aKPXkmg00BCm+KQC7zyDuSkt7dWcy8dWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796326609;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=Ezl5IU8oQIy9JhUodA4kLq0UFMYJKar7NA4oyCG/u1I=;
+	b=q5AFIIreUbia9JVC7nKoi+UbyVNYNK4tooNxoEVjEHfuROh8GyPEGm16a03Z23oRzoRj
+	 rMG6rXSd7t2+HrqzGXiVmp3yo2vFFoU0qHTojaDTIfQa+QX7LR1X5cUaVFF288AgnIcse
+	 zYDKdWndjnL77tcP2r0wGCq9mCfqC0ObssxUKPUFZ8iYcLWCO6fx0hhFRuvCQhYRF4Y3s
+	 5XHR4zAU/jnTvrInl7UwdazlIg8uL5vluQCRxcKnUUi/1j0pEvpu9SBOePFAUIzYjqlpH
+	 bkmEnf1PEDA/MlencYaX8GzqscuvQozUvmkOrAhZl+nuwB2QCgxhaX5kGVhEpWLTJig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=YBSMlchi;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=LRR4znlo;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E164606A698
-	for <linux-arm-msm@vger.kernel.org>; Thu,  3 Dec 2026 19:29:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E164606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06A0E606A6A1
+	for <linux-arm-msm@vger.kernel.org>; Thu,  3 Dec 2026 19:36:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06A0E606A6A1
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=YBSMlchi
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:From:Reply-To;
-	bh=nEsXnho0pS4ZwPYip2U45ZjNNv5HoatDk35Ke5LrIX0=; t=1796326165; x=2111686165; 
-	b=YBSMlchijV3WG3GKCwn7aiPl+Lhz36N6AJLK55nn9PrB/C2+1ghuXiulzIUOiBJZcy30fLSXbPa
-	9Au6UlKNvDubGv8GTZa1SufBv0AhvTYkgRK4PVT8gnRhVzn50yn49MUxwLDgpJgEwFawHQRRXWU1X
-	zfpccKgkRb8v049gfh/Gxcx2e3RA/JkBTVYMmOXSmMYBMvsa0xgCqN4N0y06UpLHS9TamK89zGKJs
-	EzKXyc5APQzc8NoDXxFcZrWsHhnTYpzxy/pyc/CrB9hUqABZ0N6tfUNjnwKJKxefZSUxGJImN5tsc
-	TrsfHCoNvyRpMtaM6xeUO5lrykuvn9xgwq+A==;
-Received: from [179.105.94.163] (helo=[192.168.0.6])
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
-	(envelope-from <mcanal@igalia.com>)
-	id 1xZCUM-00000001mdd-3PyD;
-	Thu, 03 Dec 2026 20:29:07 +0100
-Message-ID: <a0744d15-47da-4db7-9fbf-fcc6c6d93a78@igalia.com>
-Date: Thu, 3 Dec 2026 16:29:00 -0300
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=LRR4znlo
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a2d6d01ecbso898395e9.0
+        for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 11:36:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796326607; x=1796931407; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ezl5IU8oQIy9JhUodA4kLq0UFMYJKar7NA4oyCG/u1I=;
+        b=LRR4znlooI72wuEkbIVIFrwkWsHmiYfUzkIRxISrJYIV5qyySN6Jll1RbSnG1/u7iA
+         tyjpWtK7Cd3MymY8whAJJbmf3ra4DtdbYeIS/TC1J1MRmmbYQSLiv75YA+mLG4v7ByA0
+         6EQEm0bcPAGi0bCTq76tC9QsYJyH2+BHndn99Oi0/d317VpybzomGzbpWvpJ85eG8z9j
+         9iail9VBfOD8sgCxqTUdaAerz509829TLj528vSaC31iXVdM5JoGuG2kUlnhHVkiL91T
+         /zxiua7TSxRDN/ysb0hGsIo9zdItlYQHL0dLOv4YqQ2PwQW94I0Hycmb/UuRyM4f1Isi
+         OMsA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796326607; x=1796931407;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ezl5IU8oQIy9JhUodA4kLq0UFMYJKar7NA4oyCG/u1I=;
+        b=nFsWt6c0Zlkef9ikyL8OotytP6Bb6azxkCiIhYGDVXM1Sux7FutjUb5npy+/Us5b4B
+         IpWywRIqZCOvxxhSaSdgZqXVCDcbSTW0cjlkQAzYRRq2vPfAwzpwBLdvcP+P5h+tnWxd
+         O22gewayIp8LoZJIkvfA2D65V3kX6lF6hcVJnf3vbU0gSVyEMQdFNGbVGKIllNzC96PA
+         4c12S4Mq4vaDkgKcVGhzHf4Pv1jT/D7EXmFWEsoRxdCO/7VfOySusJOUOErCfwXP+1e7
+         GfsOcRaAyrBmSIUa0chj4bMpBlImWkfOp9xRVGGieKPar9JmcLjo1UUeEHiqAiVVCrMm
+         kfww==
+X-Forwarded-Encrypted: i=1; AL+hErHP6Va+uqGyTYvmjy7ZgfdvUuA2onYQLA+wj563T4VkyhEQh4jKDYOaoYdY6Kdgs1LzoR9AuSz0h7qsBfxi@vger.kernel.org
+X-Gm-Message-State: APuU4Z8j2tQIGYzX56e53kXWLvv4Q2f4Pz4XVpEUqJJJT6zBcfL5CWSu
+	zjkZmT6vRrDTC1MEdnV5Yl+53/uZtmE7nI0CfyzFOdEDZW/UipofvYrWCKOffl4Oxcc=
+X-Gm-Gg: AZFdTZcpi8jG3bASbIyLt/N02N/V4OhwItKBxul0L6NOZ8k4tSlDrqUW0OAwTv20fjl
+	5O2HGulan6a3TRVHHiAHkxjxlcYshe/jy3gHkBbp9lGEdg+st/akadJgyuxzBv4vEnafeb+DvWr
+	R8YF4hilKHHTlCxLhYdJv9s1rpq7ba+IW61L/mgnIjBc3HQJo2ieiAd9Y1i5Zw/b57ckWXvr+Y/
+	F9hz3JPRcVwOChQppKD5Tsvz/0bjdrA03AfFp7FBig6edDpCLWgMahJzDlJXIrcJhVie1I8P91l
+	ZV2+E9Ze7K4IkkmNJ00jfC+TN2U0yzFR+a3AAEheQkKQmpyRj4mN4+GHwG9QKtB4bUwhZQMlSGx
+	vwIYRzD/I1HdAxYxOdx0C6TKA0TbUXagZgZyMVNHGGVS3I64f5o9ECOaUCB5joeGSqr/awNU9Xh
+	ry6HNs0buj+wsApQmHLgCM1HsPzn+xTR4OED+Z6EtzM3xcRaSYA2J7uK/HslWbouNchowxgAeJE
+	/VCQA2Ll+ak3stw+qR/afzsLljN95b3pk03oeX9S1XJbxER6VGdaOU1ToXKMLLzqkRhpnLtJ5hr
+	YcuBXmMW8GGoDMtn/Zyf83QnvXAYj410/FHl8GKcY4dyg39ntA==
+X-Received: by 2002:a05:600c:3ba3:b0:4bb:7571:5743 with SMTP id 5b1f17b1804b1-4bb88813444mr1017697315e9.27.1796326607405;
+        Thu, 03 Dec 2026 11:36:47 -0800 (PST)
+Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe008d0c8sm105223395e9.6.2026.12.03.11.36.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 11:36:47 -0800 (PST)
+From: Neil Armstrong <neil.armstrong@linaro.org>
+To: Dzmitry Sankouski <dsankouski@gmail.com>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ David Heidelberg <david@ixit.cz>
+Cc: Marco Mattiolo <marco.mattiolo@hotmail.it>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ Petr Vorel <petr.vorel@gmail.com>, dri-devel@lists.freedesktop.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, phone-devel@vger.kernel.org, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Abel Vesa <abel.vesa@oss.qualcomm.com>
+In-Reply-To: <20261201-crosshatch-panel-v5-0-fe5a8c0a7fb2@ixit.cz>
+References: <20261201-crosshatch-panel-v5-0-fe5a8c0a7fb2@ixit.cz>
+Subject: Re: (subset) [PATCH v5 0/9] Pixel 3 XL display panel support
+Message-Id: <179632660653.1541542.12377092224886458793.b4-ty@b4>
+Date: Thu, 03 Dec 2026 20:36:46 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -59,117 +110,40 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 00/10] drm/sched: Entity handling cleanups
-To: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
- dri-devel@lists.freedesktop.org
-Cc: kernel-dev@igalia.com, =?UTF-8?Q?Christian_K=C3=B6nig?=
- <christian.koenig@amd.com>, Danilo Krummrich <dakr@kernel.org>,
- Matthew Brost <matthew.brost@intel.com>, Philipp Stanner
- <phasta@kernel.org>, Lucas Stach <l.stach@pengutronix.de>,
- Russell King <linux+etnaviv@armlinux.org.uk>,
- Christian Gmeiner <christian.gmeiner@gmail.com>,
- Rob Clark <robin.clark@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
- freedreno@lists.freedesktop.org, etnaviv@lists.freedesktop.org,
- amd-gfx@lists.freedesktop.org
-References: <20261203140128.6813-1-tvrtko.ursulin@igalia.com>
-From: =?UTF-8?Q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>
-Content-Language: en-US
-Autocrypt: addr=mcanal@igalia.com; keydata=
- xsBNBGcCwywBCADgTji02Sv9zjHo26LXKdCaumcSWglfnJ93rwOCNkHfPIBll85LL9G0J7H8
- /PmEL9y0LPo9/B3fhIpbD8VhSy9Sqz8qVl1oeqSe/rh3M+GceZbFUPpMSk5pNY9wr5raZ63d
- gJc1cs8XBhuj1EzeE8qbP6JAmsL+NMEmtkkNPfjhX14yqzHDVSqmAFEsh4Vmw6oaTMXvwQ40
- SkFjtl3sr20y07cJMDe++tFet2fsfKqQNxwiGBZJsjEMO2T+mW7DuV2pKHr9aifWjABY5EPw
- G7qbrh+hXgfT+njAVg5+BcLz7w9Ju/7iwDMiIY1hx64Ogrpwykj9bXav35GKobicCAwHABEB
- AAHNIE1hw61yYSBDYW5hbCA8bWNhbmFsQGlnYWxpYS5jb20+wsCRBBMBCAA7FiEE+ORdfQEW
- dwcppnfRP/MOinaI+qoFAmcCwywCGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQ
- P/MOinaI+qoUBQgAqz2gzUP7K3EBI24+a5FwFlruQGtim85GAJZXToBtzsfGLLVUSCL3aF/5
- O335Bh6ViSBgxmowIwVJlS/e+L95CkTGzIIMHgyUZfNefR2L3aZA6cgc9z8cfow62Wu8eXnq
- GM/+WWvrFQb/dBKKuohfBlpThqDWXxhozazCcJYYHradIuOM8zyMtCLDYwPW7Vqmewa+w994
- 7Lo4CgOhUXVI2jJSBq3sgHEPxiUBOGxvOt1YBg7H9C37BeZYZxFmU8vh7fbOsvhx7Aqu5xV7
- FG+1ZMfDkv+PixCuGtR5yPPaqU2XdjDC/9mlRWWQTPzg74RLEw5sz/tIHQPPm6ROCACFls7A
- TQRnAsMsAQgAxTU8dnqzK6vgODTCW2A6SAzcvKztxae4YjRwN1SuGhJR2isJgQHoOH6oCItW
- Xc1CGAWnci6doh1DJvbbB7uvkQlbeNxeIz0OzHSiB+pb1ssuT31Hz6QZFbX4q+crregPIhr+
- 0xeDi6Mtu+paYprI7USGFFjDUvJUf36kK0yuF2XUOBlF0beCQ7Jhc+UoI9Akmvl4sHUrZJzX
- LMeajARnSBXTcig6h6/NFVkr1mi1uuZfIRNCkxCE8QRYebZLSWxBVr3h7dtOUkq2CzL2kRCK
- T2rKkmYrvBJTqSvfK3Ba7QrDg3szEe+fENpL3gHtH6h/XQF92EOulm5S5o0I+ceREwARAQAB
- wsB2BBgBCAAgFiEE+ORdfQEWdwcppnfRP/MOinaI+qoFAmcCwywCGwwACgkQP/MOinaI+qpI
- zQf+NAcNDBXWHGA3lgvYvOU31+ik9bb30xZ7IqK9MIi6TpZqL7cxNwZ+FAK2GbUWhy+/gPkX
- it2gCAJsjo/QEKJi7Zh8IgHN+jfim942QZOkU+p/YEcvqBvXa0zqW0sYfyAxkrf/OZfTnNNE
- Tr+uBKNaQGO2vkn5AX5l8zMl9LCH3/Ieaboni35qEhoD/aM0Kpf93PhCvJGbD4n1DnRhrxm1
- uEdQ6HUjWghEjC+Jh9xUvJco2tUTepw4OwuPxOvtuPTUa1kgixYyG1Jck/67reJzMigeuYFt
- raV3P8t/6cmtawVjurhnCDuURyhUrjpRhgFp+lW8OGr6pepHol/WFIOQEg==
-In-Reply-To: <20261203140128.6813-1-tvrtko.ursulin@igalia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-Hi Tvrtko,
+Hi,
 
-On 03/12/26 11:01, Tvrtko Ursulin wrote:
-> Stricter rules around entity initialization, removing the single scheduler
-> special case which fixes the priority override for amdgpu single IP instance
-> entities and addressing of fence_seq FIXME by pulling the entity->lock up from
-> drm_sched_entity_select_rq().
+On Tue, 01 Dec 2026 11:06:57 +0100, David Heidelberg wrote:
+> Introduce Samsung AMB630QY01 (Google Pixel 3 XL) panel.
 > 
-> In the last round sashiko complained about the first patch breaking legacy v3d
-> but Maíra has confirmed that is an unused path so no problem to make it
-> stricter. Lets see what sashiko finds in this round.
-
-Just to let you know, I already submitted a series to remove V3D < 4.2
-[1]. I'm just waiting for DT maintainers feedback.
-
-Thank you for the series!
-
-[1] 
-https://lore.kernel.org/dri-devel/20261122-v3d-remove-33-41-v1-0-52152b454ad8@igalia.com/T/
-
-Best regards,
-- Maíra
-
+> Includes refactoring and improvements to the S6E3HA8 DDIC which is also
+> used by Samsung S9 (Korea version).
 > 
-> v2:
->   * New patches in the series:
->     * Fix amdgpu VCN potential usage of un-initialized schedulers.
->     * Make entaviv and msm check drm_sched_entity_init return value.
->     * Mark drm_sched_entity_init as __must_check.
->     * Clamp priority levels against all schedulers in drm_sched_entity_init().
+> Patches 7 and 9 switch to the new compatibles, so they must not reach
+> the qcom tree before the driver patches land.
 > 
-> Cc: Christian König <christian.koenig@amd.com>
-> Cc: Danilo Krummrich <dakr@kernel.org>
-> Cc: Matthew Brost <matthew.brost@intel.com>
-> Cc: Philipp Stanner <phasta@kernel.org>
-> Cc: Maíra Canal <mcanal@igalia.com>
-> Cc: Lucas Stach <l.stach@pengutronix.de>
-> Cc: Russell King <linux+etnaviv@armlinux.org.uk>
-> Cc: Christian Gmeiner <christian.gmeiner@gmail.com>
-> Cc: Rob Clark <robin.clark@oss.qualcomm.com>
-> Cc: Dmitry Baryshkov <lumag@kernel.org
-> Cc: linux-arm-msm@vger.kernel.org
-> Cc: freedreno@lists.freedesktop.org
-> Cc: etnaviv@lists.freedesktop.org
-> Cc: amd-gfx@lists.freedesktop.org
-> 
-> Tvrtko Ursulin (10):
->    drm/amdgpu/vcn3: Fail job submission if VCN0 decode is disabled under
->      SR-IOV
->    drm/etnaviv: Release context id on failure
->    drm/etnaviv: Check drm_sched_entity_init() return value
->    drm/msm: Check drm_sched_entity_init() return value
->    drm/sched: Mark drm_sched_entity_init() as __must_check
->    drm/sched: Disallow initializing entities with un-initialized
->      schedulers
->    drm/sched: Clamp priority againsts all provided schedulers
->    drm/sched: Ignore stopped entity attempt to change its run-queue
->    drm/sched: Remove the single scheduler special case
->    drm/sched: Address the fence_seq fixme
-> 
->   drivers/gpu/drm/amd/amdgpu/vcn_v3_0.c    |  4 ++
->   drivers/gpu/drm/etnaviv/etnaviv_drv.c    | 26 ++++---
->   drivers/gpu/drm/msm/msm_submitqueue.c    |  9 ++-
->   drivers/gpu/drm/scheduler/sched_entity.c | 89 +++++++++++++++---------
->   drivers/gpu/drm/scheduler/sched_fence.c  |  6 +-
->   drivers/gpu/drm/scheduler/sched_main.c   |  7 +-
->   include/drm/gpu_scheduler.h              | 59 +++++++++-------
->   7 files changed, 129 insertions(+), 71 deletions(-)
-> 
+> [...]
+
+Thanks, Applied to https://gitlab.freedesktop.org/drm/misc/kernel.git (drm-misc-next)
+
+[1/9] dt-bindings: display: panel: s6e3ha8: Adjust to reflect the DDIC and panel used
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/a16d739987d029d76025e1a57a06cf63ba1034ae
+[2/9] dt-bindings: display: panel: s6e3ha8: Add AMB630QY01 panel
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/081bedc7cf324211011ea3c77e2a1ce47c826c72
+[3/9] drm/panel: s6e3ha8: Introduce AMB577PX01 panel compatible
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/9b1b064eb3c7e1841e3a34bf59283a4c2177659b
+[4/9] drm/panel: s6e3ha8: Prepare for supporting multiple panels
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/f092969d56bac4c31b4ca5dcc8ee4d7dfb28a494
+[5/9] drm/panel: s6e3ha8: Correct the polarity logic within
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/b42a60aeb1391e3fe1008f190af35d8b6435c826
+[6/9] drm/panel: s6e3ha8: Assert reset GPIO in unprepare
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/d50fa31a7069000228bcfc6ee7e507b97cf8856c
+[7/9] drm/panel: s6e3ha8: Add Samsung AMB630QY01 (Google Pixel 3 XL) panel
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/3475fc73c9382a0bd3d54632a7969a3aa7ce5835
+
+-- 
+Neil
 
