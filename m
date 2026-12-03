@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305214;
-	b=kZ91M5r1aqGppu/2W1leFzjFHq9KDC4vCeuEdFbUQlkRrddFgCdJf5Z8r5M8nTF5R7rr
-	 PMr5T1rjmwD4aZyThPckT0jsm1HZ5qEsN4CAR+TLOs08hU4YNU1QdQKOFTwaRZJX5+mOW
-	 sx/UliZpCo3kHIHXPNDXjhxJC0PXnoXYAOhnPcTBcs4XgqUa/dh6Vnxmg9/ZkLFN5vA9X
-	 PfrVBa35HsVkDkKXfLvMKLbjiBpnryFuuNk3iw7vYZQr3hGoDd6wI+j+Y4bE4e3oFg9EB
-	 S/7b+UAGnXXKScGPrfji7M+wnMq2IAsfKI0LwHOZvGxnLBTs4WF+a+LMcLndaLbNvmw==
+	t=1796305261;
+	b=ftMAAaa1yWTj4R3JU+7Yuw1v+m8bttJqG/TUrkaZ/VHZgDm5q8jXuFrE4P+18C+Ti6Sd
+	 AkM+Z8rcN4u2x61MY85GxPXYrUAwIsJoUsS3IPhB3sCl81OAMcPe9+kWc5otOKzUiVlK8
+	 4xJX8Xe9LiENTBGNKEZLfMH/VklxLC9pzZFHN3P0o9Dvb5P1lg7j7rYIS1DsVDlWNhXpg
+	 ifN0NYn9KALGwiFejcHUf7qDIHdlJ8pNqhWFM1i8wZQaNaeus0khET1NFlhwz2cXazhvM
+	 jtYUpo0jON9ayYy0fmueVKNTK3nh6/OTD9DnxN+G+FfXrJOA2C3yKv/K4sYSvlQnalw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305261;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer;
-	bh=ZxBvWvig6xaflynt3HrVqXrpnK8uJT4MBwpFdMjPeFg=;
-	b=bYtCIKYHp6i1kqcRjQEssjgqWBJHa/HydQjD6wHhauINgbElr8BCdMz4EwUF1j7vg6Cc
-	 hDEzf5IvNUeZOmYlzqUvUrxucllEfgxVQjb4iAX1pNjaMevNm4zHXgklUNp12+4+RfdOc
-	 6n+NGbtpDJYp1X5Z6Aoo1huj5u8Hqonnjm7aJ4+p6ndZLY6KcohJK8ZP8v6hAmOaZKfgX
-	 JiTLp3yB2YyFz5CF0WaXSX7KNury44HFGmRMVeALHGXVWlLi2m/AdwdcoAzVppFROG3Ue
-	 RQSF4Y1JKxp73iRS9+SOs9k+bycU2u+Za4STmWGCLauXVT/EzcYdjd21xyYQBZUQcnw==
+	bh=+rfioGrFspHYgCnWfzxNjDm6AWnex/rfuZ21b6UdNkg=;
+	b=VRhEEMk/7zVTdKMnOwaETzNBlPQJbw0SqugvaR2iiMemIhiziD5Y4s29Jb8131JCxFI3
+	 k+yNvYZlNQftVkGmONeNBLQmlqQcXFTJtQb1UkN8r2kxs4xRL8z+wEpFWs4N7gx8EW/5D
+	 kjM0GAgoOWsssuH7XrlcXtNst1V9IvBtcOWVf0SYQN6kreCDIO7uV0Rv9lu1JUfCbwm5x
+	 C5bPx+curEXRHzTm0Lvp8tJPk7BzwohcTP6S1JWKPrm7kwpssPbKtGdbzQG5yWIwYzDQU
+	 E7d9MmanHlg3Kt2YifENn+PJn49mlwFw1kpKfiEM7e70Qde6KZn+wwGdEemVQTVUxmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J7yEdKHe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a36f7wPq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3399606A333;
-	Thu,  3 Dec 2026 13:40:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82F19606A332;
+	Thu,  3 Dec 2026 13:41:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J7yEdKHe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A2171F000C1;
-	Thu,  3 Dec 2026 13:40:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a36f7wPq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4598F1F00898;
+	Thu,  3 Dec 2026 13:40:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796305214;
-	bh=ZxBvWvig6xaflynt3HrVqXrpnK8uJT4MBwpFdMjPeFg=;
+	s=k20260515; t=1796305261;
+	bh=+rfioGrFspHYgCnWfzxNjDm6AWnex/rfuZ21b6UdNkg=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=J7yEdKHegkx4dYjA+fE2blaNl7pYDlZzK+CNery2OFkFd8f05BsCqzrNqVGtShGCh
-	 c1FvI1ZvXSw6MKaM+d0Zl3TJrkl1SLRit2fQpEH0zmiWM5FvcPwesW5PWrZoMwdHSY
-	 S+DK2unII14k6/uRL+mQoXrn3KoWtodJMESbMECj22Lw15ZGqzkRyebV7zDsziJekY
-	 eY6KjJtwrhqx6bdfolnry5iOoyUsI+JjztQzh0w0LsNBBOxiRWA1Q8v2+KbTPey4uI
-	 r3l/NMYyF4F1K+qkdXjlk4al6bZqYoG5nTg4+LL7FBC8jKL+CxEvPw19P73LSJZv3O
-	 oTWJtH+wy2cjw==
+	b=a36f7wPqq+PYDfwe9J/AA3K3bVNETJYE4zQHC5eLQs97+nGgLMJDkebGxYWROHYqC
+	 HUXAxKRrGsvhMFI2WvuyqMlg54gCvxviXU2Xd46461p2HdlEkXIzQG1UL2/Jpn96NP
+	 v2jCfas3QuFp4pKTfGArKqCnec3bj7mxzxwPfpGFBO6nmrButCU/TAqTQU7B2FZ5yT
+	 miILpK9bmbZIHeIQKo8JLQ5Mn+NN5iQwB1YtcQrIajQYMpKPgvzMsDoOry7SZmQL+J
+	 O1Q0YgcXZT7eQMuGHcL/ABXXFbq6vHjUbHs2X+0gAANbvuzrfrc5X1S8KXNKkp/BP+
+	 SlvPNNy0PMJMg==
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -51,47 +51,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 1/2] dt-bindings: firmware: qcom,scm: Document SCM
- on Seca SoC
+Subject: Re: [PATCH v2] dt-bindings: thermal: qcom-tsens: Document the Seca
+ Temperature Sensor
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yadu M G <yadu.mg@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Robert Marko <robimarko@gmail.com>, 
- Guru Das Srinagesh <linux@gurudas.dev>, 
- Praveen Talari <praveen.talari@oss.qualcomm.com>, 
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+Cc: Amit Kucheria <amitk@kernel.org>, 
+ Thara Gopinath <thara.gopinath@gmail.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
  Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <cfe9dc6360c2af11d0115c8a2ac62e829c61f715.1796219194.git.yadu.mg@oss.qualcomm.com>
-References: <cover.1796219194.git.yadu.mg@oss.qualcomm.com>
- <cfe9dc6360c2af11d0115c8a2ac62e829c61f715.1796219194.git.yadu.mg@oss.qualcomm.com>
-Date: Thu, 03 Dec 2026 14:40:10 +0100
-Message-Id: <179630521075.127483.2821077139106016069.b4-reply@b4>
+In-Reply-To: <5eb53455418350f2f2a515ff39c95ab438eb2a05.1796213729.git.yadu.mg@oss.qualcomm.com>
+References: <5eb53455418350f2f2a515ff39c95ab438eb2a05.1796213729.git.yadu.mg@oss.qualcomm.com>
+Date: Thu, 03 Dec 2026 14:40:57 +0100
+Message-Id: <179630525743.127483.4498258982260539674.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
-On 2026-12-02 19:16 +0530, Yadu M G wrote:
-> Add qcom,scm-seca compatible string for the secure channel manager
+On 2026-12-02 17:45 +0530, Yadu M G wrote:
+> Add qcom,seca-tsens compatible string for the temperature sensor
 > in Qualcomm Seca SoC.
 > 
 > Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
 > ---
->  Documentation/devicetree/bindings/firmware/qcom,scm.yaml | 1 +
->  1 file changed, 1 insertion(+)
+> Seca is a Qualcomm automotive SoC.
 > 
-> diff --git a/Documentation/devicetree/bindings/firmware/qcom,scm.yaml b/Documentation/devicetree/bindings/firmware/qcom,scm.yaml
-> index 40a267c54b00..c52ece62c9bb 100644
-> --- a/Documentation/devicetree/bindings/firmware/qcom,scm.yaml
-> +++ b/Documentation/devicetree/bindings/firmware/qcom,scm.yaml
-> @@ -70,6 +70,7 @@ properties:
->            - qcom,scm-sdx55
->            - qcom,scm-sdx65
->            - qcom,scm-sdx75
-> +          - qcom,scm-seca
+> The Seca SoC device tree using this compatible will be posted
+> separately, once the bindings are in place.
+>
 
-Confusing - not secaau like in some other patches? Anyway, this is
-incomplete. You miss SoC stuff - boards, DTSI, bindings for the
-SoC/board.
+Same questions.
 
 Best regards,
 Krzysztof
