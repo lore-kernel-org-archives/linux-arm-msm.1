@@ -1,65 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267049;
-	b=puZwI1Sj1Gk7EWeRlxFy+Pw+EvyMYOvwJi57VaInfxpvSwcj7yC0W6jYrAiT68gUdCw0
-	 nApiNRFQA2c3rtww1BJ+yDmBuTaGz+zCoQqlbqLcj2XmWe2mCK4vZivTj39CjMudvqqcH
-	 2+ABu0BsJkWaCt3SH2DwhQidMduKFDcN1aNkwsQJBaZ+VKqv4LSixq5Szs6eP4PODqSwg
-	 ZrX+eJfnmJ3snrtMIBFXN3di3+1ZIGvq0G2jZkcCSDrBjeDrigARRnuNs+2bJjXED6q8V
-	 IwBtWf5+YaBSkOHr4DcmuGyZLhjSX02qlEp893eSth34EjsjeSRfoIcCvwf0osaWEZA==
+	t=1796267044;
+	b=SxQUCQmFx5ikBFvsuN64cWs9edGkXefcyELDIb4Ne4ZvpTRdxZ59Udn5QSFRvqzJVp+N
+	 afqjwNDb9pNouOF6WXjdEHpGhuYK4qoZpfDG5zI0NG6siYjNt6dzK3WrL0KV7Q+qDqB1n
+	 TUUctBuifN79STNIWR9vj8Aycqchq2zLtMq8Ab6ltT6doU6Z/TTWU+PNMiH272aZwuLVB
+	 K1O1g+K9mmY59OPSctmXrt6rBdNsbH1xRuXNWH0O5DA9jwZms5wgXCMDD0Zjkz08xyURO
+	 gDcvWIwqZQypDTCaoa/GNdNLAQYI+vE0jGyEUNkEvU3Jl7wyAs/JvEBlboO7ohrnvTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267049;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796267044;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=1x9eb3CJoR45/PlOhbpgRoSXHLqY7Zpu5B8nCdbunCk=;
-	b=H+Sv3n98U3SRPtAQQxJQrjXFCVH4aWYkLOldJXVcpEDzR3bO7Jcqzvvu1E5sjIaBN4a9
-	 2zorghQ8G1CW1Y7ksXMc3tea9tNi59gl6FtEadW9pDly1ji1RUG5t/vMFX5cHTtC+BbIx
-	 pr1gPxTQ5lrc+j3/dj2wxFyj9unWeC33huKYbDO9gyftHb3ztjLQA0Y1mIy8rOz03PcJ9
-	 UTSCuTtObqjhEGK3dQy/vXcyjfZjbVrZoqg0CGxPb9VVDOhF2pLyIpjtkFT5gUfuYZp+k
-	 rpRSTDz2nVTbPs5QiVRFu/+8TtLhCCZLrMGfOo7C8lpw80rt2GMm6wCD7kci8Mmxw2Q==
+	bh=LU1WMZlKe372QPC4+5vgrrbzQqoP+UoYf4dBE83rUTo=;
+	b=l1R53bV112+LUODoYiQ+AlhGIKIynUmlaa1f0tEhgv6iHRTBuRoQIEW0und2aLqkUwTh
+	 x0YM+M5e1xI+SmFfJ4z5bfxJESaQywfqfUh2mEO3cJpUWrL0MehNU/0zcLCmVPLX+rojq
+	 CoG4684B8+UrzoyCkS3q5sqosNGQLRbH9Dakt0OHzMVOCf2UBLVeUOJGx6jC7qAEg3poO
+	 UJW267WKssfzgAlya6BnQVH8Q3ygSZCnXvvzBvNs+Vr45Ek9O1QsE17WJ+jJZhNLD5lS4
+	 ZEhJtCIlJFc/5WZ32zLrYy+EXId8l2eSyUbxMNSWSDh/Pi/bFpcuUqNhZSf5tSQGWKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8f5YjXY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCe8fpPs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F02C606A695;
-	Thu,  3 Dec 2026 03:04:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F02B606A6AD;
+	Thu,  3 Dec 2026 03:04:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8f5YjXY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9554C1F0092B;
-	Thu,  3 Dec 2026 03:04:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCe8fpPs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67AA01F00899;
+	Thu,  3 Dec 2026 03:04:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796267049;
-	bh=1x9eb3CJoR45/PlOhbpgRoSXHLqY7Zpu5B8nCdbunCk=;
+	s=k20260515; t=1796267044;
+	bh=LU1WMZlKe372QPC4+5vgrrbzQqoP+UoYf4dBE83rUTo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=S8f5YjXY+evEWtQmRDl86gGG4uRUSnsPyNbYI4H/joN3UCsJJlSk/wYvvDLLQhLzO
-	 3y71eGJZwCkaGAlcklvXQrZDBfidtB5GurKAULouUXn2ty69rvIOtfGh2lJBGYKEnC
-	 1A+2/drFlI7xpLE0zTrlpwAE+n+VwvNf9f33wsAk9sQrB94/nf0VIgxlGmTkTwJ0Dv
-	 3pAcZ50uteVMMDYmunCcnrPqi9oBdKgrCj2NaaXgbLOe7J8J5ibRZzJTsDNX8oMkv7
-	 LefcGKpVtPpBFbjMEyjZOFAV68m6XJL/LEHfwmmpdyhfhMvhHyDJhcub43orD9Dr+Z
-	 M3CLe3EdfAS+Q==
+	b=BCe8fpPsW1eL892Mc5bl3mW9lXVOhtg7tJTPt2MM6+XnjcohKb0L8aHv4qwjAzZaI
+	 zyxRNpqe00x4tq0Q2iYnUAjThw2fGid9VMkf6wIYv4A0+fsObBnGTmHZ44+hP4ISl7
+	 +kk5Wqs9j4ST3LDqyby0GDHN6uqPAsFhHfRKYCM1dgBLxHDxXBgp3kvMjCGVo5jBKM
+	 2+1kpL0uMvTlz6DD5MBDkmkl5gnMRQsXiyPuVb0/4ORX05nwXmB1J0i+K9VYZFeVIc
+	 TiwuvuJX2SrhJ6UcwTfUJ3Xv827tWZX354JQVlRWpsWAKs+KgFubz5T/rux5srcSIe
+	 uai88bzkg4Hdw==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Souradeep Chowdhury <quic_schowdhu@quicinc.com>,
-	Konrad Dybcio <konradybcio@kernel.org>,
+To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>
+	=?UTF-8?q?S=C3=A9rgio=20Ferreira?= <ferreira@se-rg.io>
 Cc: linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Elson Serrao <elson.serrao@oss.qualcomm.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v3 0/3] arm64: dts: qcom: QCM2290: add the Embedded USB Debugger
-Date: Wed,  2 Dec 2026 21:03:39 -0600
-Message-ID: <179626702999.392760.18161245480404818587.b4-ty@b4>
+	Georg Gottleuber <ggo@tuxedocomputers.com>,
+	Ettore Chimenti <ek5.chimenti@gmail.com>,
+	Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
+	Srinivas Kandagatla <srini@kernel.org>
+Subject: Re: [PATCH v2] arm64: dts: qcom: x1e80100-medion-sprchrgd-14-s1: Add PWM backlight
+Date: Wed,  2 Dec 2026 21:03:37 -0600
+Message-ID: <179626702976.392760.14528641822269100095.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261124-qcm2290-eud-dts-v3-0-b3e5af3701e7@oss.qualcomm.com>
-References: <20261124-qcm2290-eud-dts-v3-0-b3e5af3701e7@oss.qualcomm.com>
+In-Reply-To: <20261025-medion-sprchrgd-14-backlight-v2-1-bf2979485ec2@se-rg.io>
+References: <20261025-medion-sprchrgd-14-backlight-v2-1-bf2979485ec2@se-rg.io>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -73,23 +73,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Tue, 24 Nov 2026 18:48:50 +0100, Igor Opaniuk wrote:
-> Describe the Embedded USB Debugger of the QCM2290 and enable it on the
-> Arduino UNO Q.
+On Sun, 25 Oct 2026 08:51:26 +0100, Sérgio Ferreira wrote:
+> The eDP panel (CSOT MNE007ZA3-2, IPS LCD) cannot have its brightness
+> set over eDP AUX. With no backlight phandle on the panel, panel-edp
+> falls back to the DP AUX backlight, which registers dp_aux_backlight
+> with a maximum brightness of 0, so brightness control has no effect.
 > 
-> These are patches 2/5, 4/5 and 5/5 of the v2 EUD series: the binding
-> (the "qcom,qcm2290-eud" compatible and the "qcom,tcsr-reg" property) and
-> the DTS, split from the USB driver patches as Krzysztof asked. The
-> driver change that writes the register named by "qcom,tcsr-reg" is in
-> the series "usb: misc: qcom_eud: add the QCM2290 Embedded USB
-> Debugger", v3 [1].
+> Brightness is driven by PWM instead. UEFI leaves PM8550 LPG channel 3
+> running and the PWM output configured on PM8550 GPIO 8, and drives
+> PMC8380_3 GPIO 4 high as the backlight enable:
 > 
 > [...]
 
 Applied, thanks!
 
-[1/3] dt-bindings: soc: qcom: eud: add the QCM2290 EUD
-      commit: b990e0cc9a29dae523d903199ffb09d6bbbde409
+[1/1] arm64: dts: qcom: x1e80100-medion-sprchrgd-14-s1: Add PWM backlight
+      commit: d23b4f82786d51406a99baf8b3fdd010ea5a628e
 
 Best regards,
 -- 
