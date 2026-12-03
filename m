@@ -1,113 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796281172;
-	b=IlzMvdTirbAsDfTTpBoy7VuwOCHfo0f0N7GWRUw4eLwNhowPj2/TLktiG4qGQBYPe/9e
-	 swQ2A/NlpHGbDKFxKHx7sp75EQtYtYIJo2+8CfhPNuYpHsxtlUupWtEFOlPVlLAL/5VtI
-	 z+VL95Z5pixp3doBiGDLKLGrknQjzbCYNok6umR6L5NFqfizNHK0tyaCpB++y2zq3Q35O
-	 LcaQmVldCy5NFQsKznSbngWnRjn+mPMVPraGXs0VZG/awqatfU5cY1sWBcAp7IBbkZaTt
-	 MiFCNZHRRm8mzxJE6yu0cVbx24VgFbD5kAddR9vZQeuWseY6hp3IGTbt1dvMJlOWjsA==
+	t=1796281178;
+	b=seFXfBNfFsSGa7bpPEB/P/G2SHC6jQit1dk8iiTHAiu5ChA/JKq9WCwta2Q6N3YQl8Uf
+	 omJtYSAtgKujptdwg0Drla9toOZ0CtULdENZSIt048M9bXiC0s88WmpuHu9tedtvrGm8X
+	 CqBJG3WXXRpncYrWM7YRaRidLcGjG4gMv/EiAyCLi+o17XFWdvQNXYBiLCtJgHjtZpJ23
+	 iuN4XalW17WqrnoT2kQ+d6zLxmnJiC1g+uFAgDQudAw/GuQawhuF54xz0RG2nTHFkaZ52
+	 5ZSWJnog9DPfBxCPEB0B8VDxkkdBldM9ghnpzavTbG0L+f6FK/YMgzROQTZIJAtmrMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796281172;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796281178;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=ECQP51sICgesDfR9oOxAXwCGlOrHaIeZowX+jnu55sc=;
-	b=aKgoOTBwd/9t+y1Yew/YlchsO1Cn+hh2HA26nGR+WGIr4ri/Wv+7H6pR4xNn2RMw9jkq
-	 w7C1/mhH35m+eWSfJaMGNyYEydQvJIItOrZx2VaqQ8yMjFdT3cVm44HGCPIp52A6xCWkK
-	 2hR2GoSn2gpeOlSHcVLzwcH/IelB+1Wkhf7nM/TvZkqqVNnRUeaL1/Di3jf6qYRVKhT69
-	 l6dfrR9atTJZilmcADXb+AQ+0wS/dLU/YVj3iehHvlvzfYz3fCrtcBUQIyG5E/Cu6ATGY
-	 SaQv50xU0RInDEHXU6IPvd5A3RaE+A99wHKooRk7TO6CzJTE8ckZ3cPa3OaEvjK1RKw==
+	bh=02SMHsXJ4UuT7avTFECAsB9Bt7kJ2KPtaRE7mLP2JRI=;
+	b=q/SvrWuB+AiOhETRPgnBMSm8Sdgc2zavJF9gXPIU2UHFFYrrUZtzzVutkYp4iXoht0XS
+	 57wDbaUxoksjdwOkctuYld/6YYCiadyaxj5sZuGnxU5fg7QKdZhJdlUrHkxuRDfJ86CcS
+	 MNf0ZKX4dl4HEjueo+AAVR0CGCzw909F5uWKQkD+jw1LI46tmSwTecoAImohyuKrSudoZ
+	 Uc7HRNoP3nLnzm1+9UzZAmX0V8z2xZ7HWqKUb0trGTm6kJRxR+Ad+shoZHdZtmigRAnb/
+	 RqFo4lzvAWDz8adBkBLAiUGCGyjxLETFky6KhU2ttLdupFb4PATgw2YIVDR9l1lUFCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pzXkFx3c;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bV1d8Z5y;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KQBD92Qd;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bA0Xitus;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD15606A32D
-	for <linux-arm-msm@vger.kernel.org>; Thu,  3 Dec 2026 06:59:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFD15606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 164E6606A330
+	for <linux-arm-msm@vger.kernel.org>; Thu,  3 Dec 2026 06:59:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 164E6606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pzXkFx3c;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bV1d8Z5y
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B36jlXZ2205340
-	for <linux-arm-msm@vger.kernel.org>; Thu, 3 Dec 2026 06:59:31 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KQBD92Qd;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bA0Xitus
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B36juH42837697
+	for <linux-arm-msm@vger.kernel.org>; Thu, 3 Dec 2026 06:59:37 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	ECQP51sICgesDfR9oOxAXwCGlOrHaIeZowX+jnu55sc=; b=pzXkFx3cta9hnHzW
-	3H3Dx1Ah6meuNUc1X3T3G6VPH55hHiRH9VFqtV179qV6W2YQRbKeA2r/ypYruIPE
-	OWuaaem9fsQCpWWz/P5v5C7WaGH2ekaP1Pdm4WevkP0pRgOGX2ZJT8Dtc4j8Mf63
-	0nrKjixI68ZzHoQq+bdRTJh+pTcVth/X8sc1oiEZ+59ldWiHNwUNC6IPIZeOOAsx
-	IKTm5kihFgrDCiol/JNoieIaLZrnhlIaQ3psuEre6G/3+3qey4VcpnMbbDqcz4SE
-	FHBkR8fZWlDmclbvMoE82AWGUUteU2aV/Ugs842X+nO5oTUVzURCHZy3vmS6gRYr
-	j7+i2w==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb28g8ceg-1
+	02SMHsXJ4UuT7avTFECAsB9Bt7kJ2KPtaRE7mLP2JRI=; b=KQBD92Qd8cpU6WX5
+	Pysu7NOFg4rlIfsWlEgwpYeovKGo1gamP4DX9AXDyWRmqMEy+EkQI9fV30M5CtmF
+	/y8sOrRZvbgYsjtI/3I1pIGKtRNgvosv42DxN6LHyrTGtBWwJZ2LUUTymVziotZz
+	PFqUVG841uO6OdSe5MleG5ybIRRvpYhnrv6DrFDBZ0XyrCcwagRFv3iaGsDSzMXm
+	e3YDe3ljTA9wwlamqFmAAD+re4O+yZYMB9jhGNw9JBHEaxhqA2I/7EsCIO4yH6Tx
+	KFL9SlE9om4WJhIryGUdUP9GA1izHxf6PoGdp9OklZZzcczVl8pC32weDeGJ2fd2
+	yvuzSA==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb1y78emp-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 06:59:31 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b4092b645aso12479834a91.2
-        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 22:59:31 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 06:59:36 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b3fd219d07so11721358a91.3
+        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 22:59:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796281170; x=1796885970; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796281176; x=1796885976; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ECQP51sICgesDfR9oOxAXwCGlOrHaIeZowX+jnu55sc=;
-        b=bV1d8Z5yFn50huNbl/g/Vce8dHoDY+GHGpM2qrhtamCqSBIRfCs/EiH7OSAVgiagyk
-         z/kd/epbSjqPU+p2mkQ/R/k2QLJPGnB3B5ICFibRlzNJLK1TI32QPKy9oSD7j8/N4VR2
-         WP7T8Nax62dACktygL1+bkEpq+H2QWb/w8An7NPT5Meo3x0/ZFhVtJPRGtDRCX8fd5wM
-         wXQk6bFpJmTH6XTQjmPCw7jV0mqTxpXCu6HZ3JySfZZbydxCeYQnRqqypolByVS/YuFp
-         1UcOEh70n1amGYsGnHGa2skmUdAho3x0Fay3f63yy8x8XEstmsy0kf+atycQBog1gBcS
-         PUxw==
+        bh=02SMHsXJ4UuT7avTFECAsB9Bt7kJ2KPtaRE7mLP2JRI=;
+        b=bA0XitusfXFbl43wzk+G4bszsXt2xCA5I/npY7sOW4WSv6YV4GNwjLOAUWDu8aman/
+         ZI6gj66JPLYpZut3RXCdJg5Ocr5M2F3ofUjez3IB2mAmnzwa4v44RpN+Imp5g7njo+th
+         AA/3kUEFKmG9V3LarwX7m3O5FkaI9FvJ2kK8aNo46MbbGZw2hpCC+AqciO6C9sRf1nrx
+         FAHcKa/Naw7QcOhhtrNv2DGXaU1upDQY/rD1H7TH4ZNDxlxOVj+fLpynwem8RSVEjcGq
+         Kta4SYDtA0b/5WbWe+cJf4eWZts3zWJe2cGvI3o8FIxQvR8Pe/lsda9/R5q/OQz4RDCP
+         cZWw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796281170; x=1796885970;
+        d=1e100.net; s=20260707; t=1796281176; x=1796885976;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ECQP51sICgesDfR9oOxAXwCGlOrHaIeZowX+jnu55sc=;
-        b=ZWH8/QfZ9YkloBk88wuk2+Q9d+jXfUxU9m1jnr327p+G3Vz24wINrWgGMxkIdjxSt4
-         SpG/0MPDryCkWJ3HOqC1z6ej18Or+BSPBuZnWPN7KWo0E+Adz8anUu4CKi/AU2rst7+s
-         2wNans0V3bcLyDL15KAEL2eFciWdMDl9fUyE31vgo77sWjLSbsd7PiKhLD8yzemCpR1p
-         tPQmJFjiAJk3y+18c2tfCkJPASniwS4R6MN4XSNYiMAoeQRX1510aDcPtWrGYv6G/GMr
-         huM/CbL1dlqYn1rOaNqF+oj6ffg5i3mQIphZl9q3mOiV5rWqjwBkhsuCPJxOc5Ns1/eV
-         BxYg==
-X-Forwarded-Encrypted: i=1; AL+hErH1cGeUbi+Qd4e/YfGw0Um14emU5gCzzsVM9BbMyuvddUtnZetriCKwNRbIDLVzsYZg1s62xYWTSXv30cWf@vger.kernel.org
-X-Gm-Message-State: APuU4Z+BJtyorLCKNpwNhjK3hz1NxpAF8tIa7cmg97VdXfUAB/3bRuXF
-	QOWxGKd1nfACiT9OR6UwIapXfjxhLU5B7ROhUqev7U0l+ZLk9xcXIKDP9wGMsCFNKmVeDbsdKKH
-	BXacjwDlK+e8czPxpQW/gSJq0jRohZ2iXHPrUz5SA/uAMsusWl/8VV2sMcQfy9RizWKWu
-X-Gm-Gg: AZFdTZfqpdoA8bqg1ip5PNMRIGLyYMeZzpmfU3l9vaHvJ3tjDKuB+nEwWhNo2lvMic2
-	sSeCCZ8PvYByz1ZxWd58pB61LV4PPANeOAKHRRjRHchLTejo6pTND1bMWFKSB+od9mCqNWv1g/W
-	1uOAJ/u4K/284EM9AQYaVpKIg3Kd21LYdMXHj7WCMSbh1RPKNraG3CHGZcU/G0ReL3Y2OwlySW2
-	C/mvDIktNqhwM8cV3e3HoiRKWUKBoAWUFMcandaj0bNcGFLKAe8vNv2NkaAYwa9dqkDutS1L5fn
-	IULJxHStR8aCMSyuDgca8nwKudz0WHhLDge4CCPK5UcwfaVATRJmBCBcTjDxZXf4p0Vn2z2C6sC
-	5Gxn7UiNhD4emMZMHpV9/kP6+IUX7eVma7QyFVhB2fpW2yVslhpy1lzWcq0X4CrGi8wrtfy5oZw
-	fpqbfodSY=
-X-Received: by 2002:a17:90b:3d4d:b0:3b4:1ada:3c81 with SMTP id 98e67ed59e1d1-3b41c9080fdmr42356298a91.34.1796281170505;
-        Wed, 02 Dec 2026 22:59:30 -0800 (PST)
-X-Received: by 2002:a17:90b:3d4d:b0:3b4:1ada:3c81 with SMTP id 98e67ed59e1d1-3b41c9080fdmr42356272a91.34.1796281170052;
-        Wed, 02 Dec 2026 22:59:30 -0800 (PST)
+        bh=02SMHsXJ4UuT7avTFECAsB9Bt7kJ2KPtaRE7mLP2JRI=;
+        b=Ft7zzAT0w4nJR6td1/PValVF00tMXiiaq71NuMebpnS15uHYwMcNb8Wpj0DPSrEIMb
+         G+eJyjS5uE9Pk/43Z3mbezY921uZUTmqhYZ2Tts6SDmOlv0Ry332+4ylRRR2bafHwhIc
+         l21VBliJF6dJRDU9+xatkasWY8Jj+ox0KRa5W62xUQr8BfWeYIHp8j5f17hw4Ggjwa1L
+         U+t81itnkPERmbhVue9MXQjFLNjb0M6lBPkoMc5DPWlLHvEXhcgvqttUU4/uS+7KZBTT
+         2pG1d3jqJXPlCkoStuxk+FVYac8TD2YdES47L3XJnL+TSIRcNYuCttTlI76e0w2AiIOW
+         6EDw==
+X-Forwarded-Encrypted: i=1; AL+hErH+qPNKGY8Ub+vZgSNnaLpy1DFnkaOks37sxZ8OB2un5A+62BWGbI23TUHFrF8KsRXJq19Du4SUr2/RsmaA@vger.kernel.org
+X-Gm-Message-State: APuU4Z8fVPyaI2+PzcwqI2GKVZcGnUWhQ4bSyZhDyJcs22k1QhxyqV7I
+	ehJBuXc/SAV++pNvSquutoZ7gyPQFDC4S3zr6yI51WRGoyXN2hCJKXP0FtraSzDm5k72uTWNWeW
+	WnKDWqw6wIYemjBOxHaA3Aix0tY0li6+KZ0PZz6DXy9wbwJZOLpDRh871ZTpUSGTVUAvt
+X-Gm-Gg: AZFdTZeZqjGkJiMpPvO4d3SfSUQJuNSVykZUZem1A6E0aKrKICxO2RezdlfB2mVmh+t
+	o08JdI7tRemXjEFAv9Umf/jHGq89NSpz+G7GI+MnZihbgRZqUy6wups/JCcK3jJBS4cy7cR/xYR
+	SJaR9FUCPJoi7Sc1YaaBnV+YDhexVyvabCr+6FUN+11oh5U5PMndBxjOpSoZSgiA8cA1al7imt1
+	agx3YVUCBG5vW89lZQPjN5qs9rk2bum+jO/MRiQqR2o+MY4rEqXGsVz1jTIagFjp/Ejw+P/T/2i
+	goETNMbCajOqKqaoornZ7iQHibH1foBnfzGQrEqK37jlklGu9LimaZjhud498fMdZMfrvzJcKkQ
+	JGWkCGnAnK3ianPnjc4FbAgR2ZAPzkLtmpi9wteKyDX/RUvp53kQdTeuhLiHGMuDanU56WlFAm5
+	QQ27zhajE=
+X-Received: by 2002:a17:90b:586e:b0:3b5:7edc:2f7b with SMTP id 98e67ed59e1d1-3b57edc307bmr12327185a91.45.1796281175721;
+        Wed, 02 Dec 2026 22:59:35 -0800 (PST)
+X-Received: by 2002:a17:90b:586e:b0:3b5:7edc:2f7b with SMTP id 98e67ed59e1d1-3b57edc307bmr12327157a91.45.1796281175207;
+        Wed, 02 Dec 2026 22:59:35 -0800 (PST)
 Received: from hu-bvisredd-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d32fe5sm2886842a91.7.2026.12.02.22.59.25
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d32fe5sm2886842a91.7.2026.12.02.22.59.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 22:59:29 -0800 (PST)
+        Wed, 02 Dec 2026 22:59:34 -0800 (PST)
 From: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-Date: Thu, 03 Dec 2026 12:29:05 +0530
-Subject: [PATCH v4 1/3] Revert "media: qcom: iris: use disable_irq() during
- power-off"
+Date: Thu, 03 Dec 2026 12:29:06 +0530
+Subject: [PATCH v4 2/3] media: qcom: iris: Fix IRQ disable depth imbalance
+ on watchdog interrupt
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-fix-disable-irq-safely-v4-1-2774a9e036b2@oss.qualcomm.com>
+Message-Id: <20261203-fix-disable-irq-safely-v4-2-2774a9e036b2@oss.qualcomm.com>
 References: <20261203-fix-disable-irq-safely-v4-0-2774a9e036b2@oss.qualcomm.com>
 In-Reply-To: <20261203-fix-disable-irq-safely-v4-0-2774a9e036b2@oss.qualcomm.com>
 To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
@@ -137,74 +137,181 @@ Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>, linux-media@vger.kernel.org,
         Vishnu Reddy <busanna.reddy@oss.qualcomm.com>, stable@vger.kernel.org,
         Wangao Wang <wangao.wang@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796281159; l=1475;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796281159; l=6024;
  i=busanna.reddy@oss.qualcomm.com; s=20260216; h=from:subject:message-id;
- bh=YXMWNeV1pkqXZzNjOFu43kvMcBuSWjdiPLEN2L97reM=;
- b=GcmYDFWmEe0ztZle2w1Jwb2rcb1k5X59VPjmEfI4TeM9TcaqNtAgQPcB1UPFv4bMRcrEBSVwS
- klz5eU6rwpvD+mJuNpdVtS7KD+7dGLA1Pg91Uk505Lz5I6FBhvKtoLC
+ bh=3Qp+RmeT7HuPd39v82BlhYTfCXYut14MTiraX2nTiYs=;
+ b=+ELiImvpJZRPp8VWoBhjXNA6clHXJZA+qDN79HmB+4fvTjHe/kQwKxjpy82jd/zzoMSNnxM7i
+ y+cLZq05VjyAaBRBb3KsYOHlLKxMaNPb4N7lyLU8CDlC0/zyo4ryqHU
 X-Developer-Key: i=busanna.reddy@oss.qualcomm.com; a=ed25519;
  pk=9vmy9HahBKVAa+GBFj1yHVbz0ey/ucIs1hrlfx+qtok=
-X-Proofpoint-ORIG-GUID: 3eiMU4uLuHX8CWo3q6FA_xTvhKGm3QE0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAyNyBTYWx0ZWRfX30wha6diK6BR
- kmKLNFmiv84QisHJhpkqGCl/LSjjZV/WogQWVsbTwt1GItBwXlnhYpWcnEytw9lfc+/NIku/v45
- V7Xghzx2uspQRcpCjpWo8qRj0fVSXNymhl5kaWIYpHCHsw2LO0wfGkWuhdpy7UZadqCSth2EoFP
- K/X/tcI7A3h/YUQku8DaCCihiqKo/PDeAeGZMd4HkxXHa/lMVegfLlrZHtwXPqyLVvi1tdqC1xy
- XShQOo+ZpyYZ4eXSMG38fBAG9y/zHTlN3xrtJRBfDXMXUT4Bx3Ex/64LXxvH1TRdaiwnEoyBlRM
- XfuQ0KzfsMgPdcVQrtbHJzq3sB9hi0VkMXvAkbVIzF7R1f6vZRaQlbH/WC5fLA0bmTQj5S5nzS5
- aZMxTHBfiEz0hWG3JSuKkSDp7o/s+ZNYwj5gJId/nibT4NWirdO+Zhvd59MiOXf7CLLgvr3i5EU
- naNk2pEN+jolXyC8fGw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAyNyBTYWx0ZWRfX9psXi/BMtTZc
- 2hwI43WPFf2fA4ZrerJOyeRMbi9GlUhMAxjtiX0CyhnHgr+4AXqpEFKSjwX4t0cXtKueqPoTI2R
- iamT4LZ0vZm/egkiHOOQxdYVOC5qUg0=
-X-Proofpoint-GUID: 3eiMU4uLuHX8CWo3q6FA_xTvhKGm3QE0
-X-Authority-Analysis: v=2.4 cv=Za+IpcVA c=1 sm=1 tr=0 ts=6b111353 cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAyNyBTYWx0ZWRfX1McJRAfBCjYQ
+ UkAC6DvM9PQeUj8ZqZpFiVmy3g7b6QxU5YcDorBfydHOjfqeDkMzw9VY2COn/Ta66InjlJBmnkV
+ DAbR1KdxA5BN7vHDa4kgjR17RplnNOWmjy5AJlBSZqE52xWJD5YYPyMwkSuJ5X0gx+K+K4jKcxY
+ KDXZmSVcMyl0BJuxsIt7CEc/dLXB4I9LiBtKM9ltdeL5tnJzoac10ujR6P5n6U7PMHNFG9h5AnO
+ S0cBX1wu6P5X6TqIIvqumAlZKWmTXkDtf+zrOGyoKKatn7aXvezhzysVISI+IvKd1sgbXomhaVF
+ ZQZFEsYrDag5iugSvleR2legYpc3/FL3T6ujlvqhu/ma47I9XfIvfje/pMd/WccDs+Hg4EO0f7q
+ jOb1m9OyrqImW7ovEor7dQjMxSTb0IeyKF7d5oGOLne6lUcERGMPBldQpwZ6jQeNmXpHeK19/ju
+ TU3nakwSOLflYwgDlzw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAyNyBTYWx0ZWRfXzutaxSP+B4Hp
+ YMnaaSo2NuENIFqkKeMrvJVD+zP5oBlw1W4tYIKci/15bAOnQnhw1p5fFabM8VCAfK4CMNvLccs
+ JB+UnK+dvobBNYyt9FP/4dv0UP/5n+U=
+X-Proofpoint-ORIG-GUID: kB6ug80HFvMA7xVvtytFwr2_amZXFiqT
+X-Proofpoint-GUID: kB6ug80HFvMA7xVvtytFwr2_amZXFiqT
+X-Authority-Analysis: v=2.4 cv=a+elZkSF c=1 sm=1 tr=0 ts=6b111358 cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=f9qQdqNCIvW5R771ZgcA:9 a=QEXdDO2ut3YA:10
- a=mQ_c8vxmzFEMiUWkPHU9:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=iPBTl0qi3TRRIXdJ6hQA:9 a=QEXdDO2ut3YA:10
+ a=rl5im9kqc5Lf4LNbBjHf:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-03_02,2026-12-02_07,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 spamscore=0 bulkscore=0 clxscore=1015
- impostorscore=0 priorityscore=1501 lowpriorityscore=0 malwarescore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030027
+ malwarescore=0 clxscore=1015 lowpriorityscore=0 adultscore=0 suspectscore=0
+ priorityscore=1501 spamscore=0 bulkscore=0 impostorscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030027
 
-iris_vpu_power_off() is always called with core->lock held. Its callers
-are core init, core deinit and the runtime PM suspend and resume
-callbacks, and each of them takes core->lock before calling it.
+Currently, the hard IRQ handler disables the IRQ for every interrupt
+to keep the level triggered IRQ from firing again until the threaded
+handler clears its source. The threaded handler then re-enables it for
+non-watchdog interrupts. Instead of doing this manually, IRQF_ONESHOT
+can be used, which keeps the IRQ masked until the threaded handler
+completes.
 
-The threaded IRQ handler also requires core->lock to proceed. If the
-handler is woken and queued around the same time power-off is entered,
-it cannot acquire core->lock because it is held by the power-off caller.
-disable_irq() waits for the handler to complete, resulting in a
-deadlock.
+If power-off runs after the hard handler disables the IRQ but before
+the threaded handler updates core->intr_status, and the stale status
+indicates a non-watchdog interrupt, power-off disables the IRQ again.
+The watchdog handler does not re-enable the IRQ, so the two disables
+are not balanced by the single enable in power-on.
 
-Fixes: b9c2215bdedc9c ("media: qcom: iris: use disable_irq() during power-off")
+Request the IRQ with IRQF_ONESHOT and remove the hard IRQ handler.
+The watchdog interrupt stays asserted until the VPU is reset, so mask
+it in the wrapper interrupt mask register when it fires to prevent
+repeated triggering. The next power-on unmasks it again when it
+initializes the interrupts. Power-off disables the IRQ once and
+power-on enables it once.
+
+Fixes: bb8a95aa038e ("media: iris: implement power management")
 Cc: stable@vger.kernel.org
 Reviewed-by: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
 Tested-by: Wangao Wang <wangao.wang@oss.qualcomm.com>
 Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
 ---
- drivers/media/platform/qcom/iris/iris_vpu_common.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/media/platform/qcom/iris/iris_hfi_common.c | 12 ++----------
+ drivers/media/platform/qcom/iris/iris_hfi_common.h |  1 -
+ drivers/media/platform/qcom/iris/iris_probe.c      |  5 +++--
+ drivers/media/platform/qcom/iris/iris_vpu_common.c | 13 +++++++++++--
+ drivers/media/platform/qcom/iris/iris_vpu_common.h |  1 +
+ 5 files changed, 17 insertions(+), 15 deletions(-)
 
+diff --git a/drivers/media/platform/qcom/iris/iris_hfi_common.c b/drivers/media/platform/qcom/iris/iris_hfi_common.c
+index dad906d03fdc..ed8d6e0368b4 100644
+--- a/drivers/media/platform/qcom/iris/iris_hfi_common.c
++++ b/drivers/media/platform/qcom/iris/iris_hfi_common.c
+@@ -90,13 +90,6 @@ int iris_hfi_core_init(struct iris_core *core)
+ 	return hfi_ops->sys_interframe_powercollapse(core);
+ }
+ 
+-irqreturn_t iris_hfi_isr(int irq, void *data)
+-{
+-	disable_irq_nosync(irq);
+-
+-	return IRQ_WAKE_THREAD;
+-}
+-
+ irqreturn_t iris_hfi_isr_handler(int irq, void *data)
+ {
+ 	struct iris_core *core = data;
+@@ -107,14 +100,13 @@ irqreturn_t iris_hfi_isr_handler(int irq, void *data)
+ 	mutex_lock(&core->lock);
+ 	pm_runtime_mark_last_busy(core->dev);
+ 	iris_vpu_clear_interrupt(core);
++	if (iris_vpu_watchdog(core, core->intr_status))
++		iris_vpu_mask_watchdog_interrupt(core);
+ 	mutex_unlock(&core->lock);
+ 
+ 	if (core->hfi_sys_ops)
+ 		core->hfi_sys_ops->sys_hfi_response_handler(core);
+ 
+-	if (!iris_vpu_watchdog(core, core->intr_status))
+-		enable_irq(irq);
+-
+ 	return IRQ_HANDLED;
+ }
+ 
+diff --git a/drivers/media/platform/qcom/iris/iris_hfi_common.h b/drivers/media/platform/qcom/iris/iris_hfi_common.h
+index 16099f9a25b6..366c9b81675c 100644
+--- a/drivers/media/platform/qcom/iris/iris_hfi_common.h
++++ b/drivers/media/platform/qcom/iris/iris_hfi_common.h
+@@ -157,7 +157,6 @@ int iris_hfi_core_init(struct iris_core *core);
+ int iris_hfi_pm_suspend(struct iris_core *core);
+ int iris_hfi_pm_resume(struct iris_core *core);
+ 
+-irqreturn_t iris_hfi_isr(int irq, void *data);
+ irqreturn_t iris_hfi_isr_handler(int irq, void *data);
+ 
+ #endif
+diff --git a/drivers/media/platform/qcom/iris/iris_probe.c b/drivers/media/platform/qcom/iris/iris_probe.c
+index 343e44c6b9c4..cecd2282e29c 100644
+--- a/drivers/media/platform/qcom/iris/iris_probe.c
++++ b/drivers/media/platform/qcom/iris/iris_probe.c
+@@ -311,9 +311,10 @@ static int iris_probe(struct platform_device *pdev)
+ 	if (IS_ERR(core->ubwc_cfg))
+ 		return PTR_ERR(core->ubwc_cfg);
+ 
+-	ret = devm_request_threaded_irq(core->dev, core->irq, iris_hfi_isr,
++	ret = devm_request_threaded_irq(core->dev, core->irq, NULL,
+ 					iris_hfi_isr_handler,
+-					IRQF_TRIGGER_HIGH | IRQF_NO_AUTOEN,
++					IRQF_TRIGGER_HIGH | IRQF_NO_AUTOEN |
++					IRQF_ONESHOT,
+ 					"iris", core);
+ 	if (ret)
+ 		return ret;
 diff --git a/drivers/media/platform/qcom/iris/iris_vpu_common.c b/drivers/media/platform/qcom/iris/iris_vpu_common.c
-index 243bd845349f..1e183fc4e58c 100644
+index 1e183fc4e58c..a1bab1fb236a 100644
 --- a/drivers/media/platform/qcom/iris/iris_vpu_common.c
 +++ b/drivers/media/platform/qcom/iris/iris_vpu_common.c
-@@ -240,7 +240,7 @@ void iris_vpu_power_off(struct iris_core *core)
+@@ -135,6 +135,16 @@ int iris_vpu_watchdog(struct iris_core *core, u32 intr_status)
+ 	return 0;
+ }
+ 
++void iris_vpu_mask_watchdog_interrupt(struct iris_core *core)
++{
++	u32 wd_intr_mask = core->iris_platform_data->wd_intr_mask;
++	u32 mask_val;
++
++	mask_val = readl(core->reg_base + WRAPPER_INTR_MASK);
++	mask_val |= wd_intr_mask;
++	writel(mask_val, core->reg_base + WRAPPER_INTR_MASK);
++}
++
+ int iris_vpu_prepare_pc(struct iris_core *core)
+ {
+ 	u32 wfi_status, idle_status, pc_ready;
+@@ -239,8 +249,7 @@ void iris_vpu_power_off(struct iris_core *core)
+ 	core->iris_platform_data->vpu_ops->power_off_controller(core);
  	iris_unset_icc_bw(core);
  
- 	if (!iris_vpu_watchdog(core, core->intr_status))
--		disable_irq(core->irq);
-+		disable_irq_nosync(core->irq);
+-	if (!iris_vpu_watchdog(core, core->intr_status))
+-		disable_irq_nosync(core->irq);
++	disable_irq_nosync(core->irq);
  }
  
  int iris_vpu_power_on_controller(struct iris_core *core)
+diff --git a/drivers/media/platform/qcom/iris/iris_vpu_common.h b/drivers/media/platform/qcom/iris/iris_vpu_common.h
+index a62b6184bde7..7ab77c786e35 100644
+--- a/drivers/media/platform/qcom/iris/iris_vpu_common.h
++++ b/drivers/media/platform/qcom/iris/iris_vpu_common.h
+@@ -32,6 +32,7 @@ int iris_vpu_boot_firmware(struct iris_core *core);
+ void iris_vpu_raise_interrupt(struct iris_core *core);
+ void iris_vpu_clear_interrupt(struct iris_core *core);
+ int iris_vpu_watchdog(struct iris_core *core, u32 intr_status);
++void iris_vpu_mask_watchdog_interrupt(struct iris_core *core);
+ int iris_vpu_prepare_pc(struct iris_core *core);
+ int iris_vpu_power_on_controller(struct iris_core *core);
+ int iris_vpu_power_on_hw(struct iris_core *core);
 
 -- 
 2.34.1
