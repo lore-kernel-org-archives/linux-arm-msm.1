@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796342154;
-	b=RVEnJWn73S4ZhGroZb6tsKwxjuLEXUYI+9tVrkxqumYpqcAzrkyfKAQTJlPt2WQ7GLYw
-	 QrclC4ojnJw+h8TqtrvsFd+DVuNPJw5twyHXqqKMZ5ssNxZ3UG8wxFq+JWRKFdsAYMwsk
-	 FU/lxaMWqmljX/ENOGFuwKudrmE3Wt1bUl7SceupWjdpG98Dt875vKyazViDWfoV5TVDJ
-	 N10c39ak4AvKl6fVm/63aHzvXCAuCK+XWHOIkOzLE2TVupk5DO6Ebx/29C6PZDF6eLGKG
-	 nCOiG/ef6smglTjZ31NA0bUutf6qZ6ioaTGrcWNCpVHfIgNSfVSKrBQUZiS5bnKtf1Q==
+	t=1796342156;
+	b=nXCxM/iWMSWSGFf1+Tsiyqp5oUfy956CabuDr3QlL6UnIeeZB5pMJiFmNC2pf4KCBSTn
+	 9e7YYsY2WK9HMl9Hk1R0iVYAJeRI3zgrkERoxvhy3im8IRvER8ZWwiYYXQYuvtzVUyEcH
+	 XrjYhg20VDaIbFn3mEpTfzeoiIE7Sn8lIZ9b2N0tC/BYJrl6W+0yGV9MgRuXa5Vr6uYNb
+	 qqeoKIIqblYWu0Aki1kT33K0LubEfzOfRdEaEVTYOZVPTZ5HRHJPHR3FHv6ZthdYx9E36
+	 OwW/7o6+6ZTL9FQRv99DZSfDYsFK4aUedemhBKeftcWAoXYn2WgyPTD48NDkY2NOrDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796342154;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796342156;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
@@ -17,97 +17,97 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=OxdmP1ZXt/82Gla2WZmw+ibuDRz0VJj44iHjvcbW1Aw=;
-	b=4G0uGUICp5wZbgWO28ZeE3bn0rU/7gR6w9brNaor0wv7xE4SL/tJViosVMVQunyYGuKD
-	 ihGB/7jqyvAY7pnHXXYev1ZeWO47xwhlESostHc2jIKUzaXNBW6IPqAEOijPx9fPwrxVG
-	 lQnKb8OZ/sSXO3aUjvDg3V5r5b+ZX8I5ITDaKMruvsmCkwTNc1oP+komTgXx7+LZIC3of
-	 zCBiutbte6jg2So6j0vtfh2kAg6FQ8L/hqfrPV9Y2f+pzKVAw1+kh6aSSobANUFiQr4M/
-	 E+CyUHDVPsT2VKvRZ72U8QpNAJTJfBB3qTqJBvi5L9WS7grVRd1ivksmDNnFjFX382g==
+	bh=g2xB28x5tFq/i+P+yjee3msopUUOoQ+g80Z96/sxrIE=;
+	b=Mz9loJ77wGpMvGBn7Wth71yZ5zDPZqi95IF6xqw1Yc5KV+Y7oSnRWvYu0Sk4Ad6lzk2y
+	 vZEJPZ5MP45LDBJ7HqS6CjWkmPegCJittJuv+6gjZuF1yJl4yMqLz/q6eRXZEcMClhmvj
+	 FYCaMSq39oDjwo07xT34qFcUbX3n6Vf4W9oQeLAEdmjkW9jD/s8Gi3mvCBk4ZoK0O68ry
+	 2t1gTWlrOB8xRV8IdHi7Vn4sA13gvRXNcDcIrfVlvYINNsdrssbXyoMmTMCXY2HtwvvN/
+	 r3Pf1YPrSm120GE7XciN8Y/Wqq3aK9kcwp2sqmKTFnFBLclI3ns0pJZzj0YMr2U0ZIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=f9sQlkEr;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KEl4d0Aa;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kCWKBcWB;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ed5lNDcC;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CBDA606A682
-	for <linux-arm-msm@vger.kernel.org>; Thu,  3 Dec 2026 23:55:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CBDA606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2110606A686
+	for <linux-arm-msm@vger.kernel.org>; Thu,  3 Dec 2026 23:55:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2110606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=f9sQlkEr;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KEl4d0Aa
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kCWKBcWB;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ed5lNDcC
 Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3L6BMb605230
-	for <linux-arm-msm@vger.kernel.org>; Thu, 3 Dec 2026 23:55:53 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3L6BMc605230
+	for <linux-arm-msm@vger.kernel.org>; Thu, 3 Dec 2026 23:55:55 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	OxdmP1ZXt/82Gla2WZmw+ibuDRz0VJj44iHjvcbW1Aw=; b=f9sQlkErbsFX7NDl
-	jJ9lms9GIT5u8N14vOtSLZHIWz60FQ0RzXbsbkdtICUxcXhIEYDfb+KrSY6yMcYN
-	WzYDXKZP2pUK9agE1YBYEtAlrYtfEDhmrtCxcFUGF5cpZPNO7KWjh1y12fxLr20I
-	HgRVSlqdbhN+rkv2/DMiTGZQKq0fPrem7p37L+K0hKTefSbgFUemAJhynaLf7N/4
-	Kj08sM3UoQqItIkASn0iggNUnZDoxBGqaPlfYS3gT9079pLgTIJvn2xggP0FH/Vp
-	oph2tXNAz0z4t883QZg4uTouVu0AP3zogghWLCLiLRL/tTtZBUzUnYLdQZTEGJ5g
-	U2ecpg==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbg20gnwc-1
+	g2xB28x5tFq/i+P+yjee3msopUUOoQ+g80Z96/sxrIE=; b=kCWKBcWBcwZ1CCFV
+	Y7WqVv5ea3WcWNFwyhOEjWdubVPxbJkIpEjQHya+cah169qKKFDA1wDL8O77PQ+I
+	l7FGH8DZLeQUzJoS0vDjRmFy/uO/vSGL2O+bzt8u7TmkbiyGVKwbdpkKnj51iOO4
+	zVnduPOE+xFHjjSRRVROcuBKmJWJR5YOXXAxtCtjzSyT1+5BNJxmCTln5IYPgI9G
+	pMmbFRCmK3mNGdsUu/NzrGlmGDkAYlYDsarxEqlMgyIqvl4Fc6n77aYIpsmO0wMp
+	jpVQEPq2HukwoT5ZW1A3pyTBlQ5IGu4+ZvNvJMi0g1bgSetlgcBKPoFzTfUHhCfz
+	oBHl6g==
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbg20gnwj-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 23:55:53 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-313c7315becso64679eec.2
-        for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 15:55:53 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 23:55:54 +0000 (GMT)
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38745a7c44cso44505eec.1
+        for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 15:55:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796342152; x=1796946952; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796342154; x=1796946954; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OxdmP1ZXt/82Gla2WZmw+ibuDRz0VJj44iHjvcbW1Aw=;
-        b=KEl4d0Aakl5iLfqfYJHeJkkWbVwIH948bl6s9crBKKvV5t5g9Uk8Dal2j24PaEmwJF
-         HSetkFkv6elWAgADXJv9buK3ndrSTNtEQSMUYZIB/bJ3WPdnnqkAJhhvam03HShN7KHM
-         QgnzCHAmUUDRuiYlxb2Jur8V+wMQ8WYlF9DbOW1Ix4beJ/H9pKmsTc9Bgc2spRPv3fXK
-         71TxmAeFDrfr3yvoD0RKF1bGg3ufHUg/WOtoe87PvbYqCdb2puEsM8JOMoc/jYCh9oT4
-         C0BPb1EBwEa5anLMAJkRDpTl2VeKnbsx3skNKhym44dkxRkJg0F8Jd+C5joHr1CYYm2J
-         +GSQ==
+        bh=g2xB28x5tFq/i+P+yjee3msopUUOoQ+g80Z96/sxrIE=;
+        b=ed5lNDcCv7pO8BKN+Q22AWGZCmkO6xTbE4UAj5h6ePqV1w4y2cmFfbU0vvp6Hho1m/
+         Wx8rbPkQEyiVZOr43PaOBjEc85qHbme5CY4VqU/Xs/N0bImI24MGjVzmIAa7Npd8kSbG
+         2f3vTDm8uP+3o423YB4inzf6MXiloLRuDCi7UTO3nKo7Ww0sMCH7cZ2x7Sh+QkCLRmO0
+         ooTobSEX4VTvdgUqjvrdAazQp04OJRgRr7EugwUMAJZvFEVivgff+TdrEzfbB1upz89G
+         G2Et+hWD0WIaNpfvvE6Zc+qDWbgG4cScL+wJ0uyi6RrvTQJ8m4sZB532G2X7yYqaRlC2
+         W9oQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796342152; x=1796946952;
+        d=1e100.net; s=20260707; t=1796342154; x=1796946954;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=OxdmP1ZXt/82Gla2WZmw+ibuDRz0VJj44iHjvcbW1Aw=;
-        b=QIEV95IUYznWvFxqIgvCrBewt0EjB7HkXjg/zj6I9ZjJLBh3DSGBJV2Si+ZTmpFcKe
-         pItuAVjifMml6I8UDtldIg3UboVDJ6Sq/Tq+jwKBM9TaKvxk/DvVv7UmoYliMa/cmI2j
-         dYS5CXlAFpi9JwNw9aMG+9GrmG+v220QDsrfmYR6qi0y8OQmJ2AUlLR5CKBE2EOCBypH
-         BQmOQ9wwLn7KKlN9RZMnGymsIwGr5mURWJQPBuLK+Lx2KLoo4JBJc8w63TwV5R7XQIcY
-         8C8X/fb8/XbvF+iPxhqWPU/HFmS/mGad8yZn1hxm6WrZwoehMM0D1wTNnvIWRfi151mR
-         Z84w==
-X-Forwarded-Encrypted: i=1; AL+hErHE6/a4TFo4LjAIfOq6x+QQwxWlUhQsrizFm/u4S58tSdHz+gj8572XExjeyRsVASkjXxr94/T/HYbTyDxZ@vger.kernel.org
-X-Gm-Message-State: APuU4Z9jSR8AE24KZa7QN0gocAF1MFcp30nVKWQMHazjuyf4JV0G9EFr
-	7UncIpARk7lhRsatP3hoIV08MbNXt2V+NVpQT4EtFiC5ozI0L2xUJyZV1G9VX96YX8kcc4y8OmJ
-	OVsQum4K0ZEZgeigLDo6aVRwlpgzFrzeach4gbMvaAhZnclDId5ScdZtQBjtyOx/y6rzB
-X-Gm-Gg: AZFdTZfyqlNwn70cgwqsraT5hHscenyOFtZOwouYNDP3SlRi1m8Cpk6X38xmOGMMuxm
-	U01sRBkfjrbVDqvScSmI/7e/TKpOiks2B4lwt11DdiQIG18hqYZ2gLLXaVZ4xb9kEqDJcIjjgsz
-	KGrsGP9gYoDuLilLCeqPhKIdTHWrr/N3QZlME1kS26x/NjWcdsZjh73Qu5l2NeR9Ljx/WZgBDSJ
-	RF5+ibWQs6iOINpgFCuQM5gf24kA1e3vsL7d5xutem4Hyhp2ReivY5CvzW38UntzZU6hPgeniFM
-	WsYgu+9ALKucH1zVLGvVnopCNsIvWs0iFo20eHDlR5nYDSF+/wlZmtNrKyIK7v0As4glZtHoCpZ
-	ZfzVPe5D7q8BUCVr7IXSZ57Nr66l0hT8kndsI4O5Wi5ixAs6HFNlSC1RTTqUv5yjCzZK9w9dL1O
-	M/UZHizFjeI5suJQnr3mXW+TarWnNeF5Bp
-X-Received: by 2002:a05:7022:b157:20b0:1b3:a881:a67b with SMTP id a92af1059eb24-1b5d70a7f4fmr651329c88.1.1796342151788;
-        Thu, 03 Dec 2026 15:55:51 -0800 (PST)
-X-Received: by 2002:a05:7022:b157:20b0:1b3:a881:a67b with SMTP id a92af1059eb24-1b5d70a7f4fmr651300c88.1.1796342151163;
-        Thu, 03 Dec 2026 15:55:51 -0800 (PST)
+        bh=g2xB28x5tFq/i+P+yjee3msopUUOoQ+g80Z96/sxrIE=;
+        b=f5Duty6QAZMeloAYYh2nDFE32YVttwg0TPVTLkyBDHuWC6O8THwO6ZB87pMV+s9h2f
+         nCGn49zk3shw5FMMyjbTXqRqjr3cgLk5rhLZR4I2hUCBjH7GRhza/QI4KqhvqTNTnWF3
+         tLBezURwx5BkHn1QBf8JBIKmsl0OewnL63ndy0pNxConQm3YNojy/pDtqfyfBsfMFLIK
+         2ETJvUa4cOPkmgptZRhmbmOqAtv7NRyzlTPo+jTIHvnpBH4QidbOwzcbSg6pmXIRh4d7
+         t4fecECj3oXdge5h8OK3UndSVfCTpihBzokVLH8iohoIU1X871k4MrApQ2YTicRVBJZv
+         LB0A==
+X-Forwarded-Encrypted: i=1; AL+hErEAm1MOnyO3PA+wDgKtuBlge/8hRriWtx7v85FbAibA729BgQWwh3N476NDiTtNODEVjnAhsvEk0oE9uKmN@vger.kernel.org
+X-Gm-Message-State: APuU4Z+WRwTXOhTkqU4iypfqVom4FCW3Ad6qDcpHWz+UX2+xjpuj6yeW
+	HJX5L+JErqVmoB/R1RuTBbd+tIeRpi0xGYTylulSVKmF8uTyxj4/kDjF4dC1gYv4aBYMOqOuUWI
+	iEmfIwhu9aI7LpPIl57dgVEkfCz8aZhAdJt9Wk3+hmalZ186TBsaDSaiXaRUvwhzisS7+
+X-Gm-Gg: AZFdTZdaa+NLJ/Eywack1FxMX6u+koOkrducPANZlGqJ0V8bUQ6v3+ZQoz7Cz5qTCF/
+	eIwSPUruJhEQ2RcxHcWm/fJYp6tE2qL3J0HFIY/B8bCWoEqvlXvzEZcfFdspyOgETyjZrCA4yhE
+	r/M7+APoYat+y3SW+ObQNJB2IrhuH7JqykXCTK59fi5iTsxMx9kPLEeVOV3awM6VOXeXV2/aeDe
+	GG2TaDxx/K8pZmAM3+rHXXe8AsrKxKvTcPncBuGKEppWZE1393QCNT8dAdGdzjYITT/Seo0z1uu
+	EwSMJQv1op5O03LoG59ew2XB4dZBCyZcjgeL2j1ob1ktDNewDuogQwlAYujFjU6AMVRB1um6Xuq
+	FSPuGGc0T5ou0Z30g/MV5FXxjP+er7I89Us5pZSejlYrvQAlKVSvy6LG1BZEVPOVh2KKPF6AInL
+	ZiVJNwb3M+SOVyUTFcpN/dqKnY/HBBwn5r
+X-Received: by 2002:a05:7301:d80d:b0:384:a0cb:a6d0 with SMTP id 5a478bee46e88-387520a10e0mr544636eec.1.1796342153414;
+        Thu, 03 Dec 2026 15:55:53 -0800 (PST)
+X-Received: by 2002:a05:7301:d80d:b0:384:a0cb:a6d0 with SMTP id 5a478bee46e88-387520a10e0mr544591eec.1.1796342152597;
+        Thu, 03 Dec 2026 15:55:52 -0800 (PST)
 Received: from gu-dmadival-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c61esm1141237eec.4.2026.12.03.15.55.50
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c61esm1141237eec.4.2026.12.03.15.55.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 15:55:50 -0800 (PST)
+        Thu, 03 Dec 2026 15:55:52 -0800 (PST)
 From: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
-Date: Thu, 03 Dec 2026 15:55:44 -0800
-Subject: [PATCH v13 1/6] media: v4l2-core: add new control type
- V4L2_CTRL_TYPE_S8
+Date: Thu, 03 Dec 2026 15:55:45 -0800
+Subject: [PATCH v13 2/6] media: uapi: Introduce new control for video
+ encoder ROI
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-enc_roi_enable-v13-1-d10229418161@oss.qualcomm.com>
+Message-Id: <20261203-enc_roi_enable-v13-2-d10229418161@oss.qualcomm.com>
 References: <20261203-enc_roi_enable-v13-0-d10229418161@oss.qualcomm.com>
 In-Reply-To: <20261203-enc_roi_enable-v13-0-d10229418161@oss.qualcomm.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>,
@@ -133,32 +133,32 @@ Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
         kernel test robot <lkp@intel.com>,
         Hans Verkuil <hverkuil+cisco@kernel.org>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796342148; l=8019;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796342148; l=5949;
  i=deepa.madivalara@oss.qualcomm.com; s=20250814; h=from:subject:message-id;
- bh=3h8pZyNAgbI1LK8jhQfbBWUCKbwZ0GlgMNvlszeKfko=;
- b=OrXH317IHTUtJ66UJ+xRtrduG2BK/p20uXy14uBaD34pfKOkyh2Id/USKZCtUVFE7UYx9o9AD
- yO0AQ2KIgY8AgjMcXmZxPf+aeD40eMyLsFJCsF39aU23FFPonGoZOLN
+ bh=sv026//BjLrrFT/a9FBRofcr2RzwFWoIJXG9YvN4haE=;
+ b=v57Plk0q+TkBisAPu3jn6HG3fgLsEq5WM/73rS8ZXKbMFdhlKeyZEaUpu1TXGCk22WrJxNEqf
+ YafDBL+d1HNCRTDDeKGsYEiHURr6NBBoejD6TnBD1ZsgKI7EJUPBM9K
 X-Developer-Key: i=deepa.madivalara@oss.qualcomm.com; a=ed25519;
  pk=MOEXgyokievn+bgpHdS6Ixh/KQYyS90z2mqIbQ822FQ=
-X-Authority-Analysis: v=2.4 cv=KfpHIgYD c=1 sm=1 tr=0 ts=6b120189 cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+X-Authority-Analysis: v=2.4 cv=KfpHIgYD c=1 sm=1 tr=0 ts=6b12018a cx=c_pps
+ a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=ZvH2QzoBumBvrUatZloA:9 a=QEXdDO2ut3YA:10
- a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-ORIG-GUID: TfG77iiLNh64-A8t_PUYgyQz_sE6YnlV
-X-Proofpoint-GUID: TfG77iiLNh64-A8t_PUYgyQz_sE6YnlV
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA5NSBTYWx0ZWRfX6Gjgh3J9aWIa
- 1IowT2/AkdJTRhuSmRQyld6BGcBkHDN5pZ2KBfZdmSmd82DGhwZ1d7BfcSlse4Uzh8QapRgGCfF
- IEI9G/GY6EUNe/ypxFvToejxSvxFzJM=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA5NSBTYWx0ZWRfXzMOeUuKm/PBx
- oDPWN+ys2t41a8qtggEtn44ymWVm5e2gD3d/bq3JgYGOoLnY0z+8SgZzvtvdnTkGo0T0ZzhQ5xx
- Ptu/zvCRwIuMKiHNK6/BmVC+2x42VfwqLuT6HF7JdSztXxs7Lc08aVvWE8jA0eklBwRC+yjLl3S
- W0lZ0MOB1kadepBbNSs84pJjqScxrTrgMST1OnfF5lSKQ+1hDsZzk9TEKzmgUhGgR+VwF0NcmoN
- b52jhw8nB+3GhNoqgkTN/FbSMC/Ahyo0uCrIk8VNOOxOQrP52VfedYxrX7w4fIn362hiAmorbAY
- wXn4cHQvhvUow3tB8LDe6Zyq7DcQIyElENl6VnzZHZOPvPlNFaZujfC+LXLDPQWhUb2qhgL9TrZ
- KXzAVIT7sTvquHUu4kZFZ4XedWctjIM8X3bTBNHQaKVUZDb7Kg/r3lAYZ5HDMmvTD6aP/cXk6Ia
- V3El+CYBiW++Esvd61g==
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=Ap6q5WERqFDIfUOaLDQA:9 a=QEXdDO2ut3YA:10
+ a=6Ab_bkdmUrQuMsNx7PHu:22
+X-Proofpoint-ORIG-GUID: RCQd0ip6ExZ6cRmt42xoMkG2f3XYlt2X
+X-Proofpoint-GUID: RCQd0ip6ExZ6cRmt42xoMkG2f3XYlt2X
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA5NSBTYWx0ZWRfX6Y0wHf+4HXWn
+ 4ApOfIDEWi4hir2L4jJCxTJqiklSqOIzuF3EwmaGLaYN34EzWVJD1bOZpGTY2mcHt64VZrSoONy
+ wh/eIy3uWjNxAoE+bZoB8wjAsc/P3gE=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA5NSBTYWx0ZWRfX4vW2Bfpc97OK
+ lMxOUef1x7Rz/xwzzFI5rlW91/i8Gz9ajlAoHUSM9QhMYezpKpu59Duk4HCC19fBEVOVrIiL6xE
+ H8iHWIOuYGjBKxN1ltXJjo+cPCSTieKpRZZ4D5l+iqaTeml20w9C9nXw8nrBQy7S+mLEvEnuuXk
+ kVgIs396ftLQcivp0Jg3Er44bk+8hYMCpVr4QLnNnfBYUhrNYwdfpdAQkrxtfLHnsD+mn6trowH
+ fzA/QqhcFNS+oWl1ocEXZ/SHYJrq95VqcwzZi+kWVBHYfptM9SkHU5xXzLJvW1FPlVfDPliMghE
+ A7DG/de4NN+uOheFRrA5VKGJCLa2WN6KrvOHdZIljfLVgF4OgcuXyTZ9WLzcewqGfXOpex8eywQ
+ /6STaey4TE3wRDxwIBRS1PW1R7ac8bwnc8IiaVwJw2mdi4gEZrrOynlBz8EuAjO45XasC8W+fMk
+ jJaHZUKEv8Ald3rIZVg==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-03_05,2026-12-03_04,2025-10-01_01
@@ -168,181 +168,119 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612010000 definitions=main-2612030095
 
-Introduce V4L2_CTRL_TYPE_S8 (enum value 0x0103) as a new
-control type for signed 8-bit values. Add necessary support in
-v4l2_ext_control, v4l2_ctrl_ptr and handling in v4l2-ctrls-core,
-v4l2-ctrls-api.
+Add array control, V4L2_CID_MPEG_VIDEO_ROI_MB_DELTA_QP for
+video encoder Region of Interest to allow applications to specify
+different quality levels for specific regions in video frames. Define
+V4L2_CID_MPEG_VIDEO_ROI_MB_SIZE to retrieve supported MB size based on
+codec from the hardware encoder and set the corresponding ROI MB delta_qp
+map that adjusts quantization relative to the frame QP's base value.
+
+This enables use cases like prioritizing quality for faces in video
+conferencing or important objects in surveillance footage while reducing
+bitrate for less critical areas.
 
 Reviewed-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 Signed-off-by: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
 ---
- .../userspace-api/media/v4l/videodev2.h.rst.exceptions   |  1 +
- .../userspace-api/media/v4l/vidioc-g-ext-ctrls.rst       |  4 ++++
- .../userspace-api/media/v4l/vidioc-queryctrl.rst         |  6 ++++++
- drivers/media/v4l2-core/v4l2-ctrls-api.c                 |  1 +
- drivers/media/v4l2-core/v4l2-ctrls-core.c                | 16 ++++++++++++++++
- include/media/v4l2-ctrls.h                               |  2 ++
- include/uapi/linux/videodev2.h                           |  2 ++
- 7 files changed, 32 insertions(+)
+ .../userspace-api/media/v4l/ext-ctrls-codec.rst    | 27 ++++++++++++++++++++++
+ drivers/media/v4l2-core/v4l2-ctrls-core.c          |  3 +++
+ drivers/media/v4l2-core/v4l2-ctrls-defs.c          | 10 ++++++++
+ include/uapi/linux/v4l2-controls.h                 |  2 ++
+ 4 files changed, 42 insertions(+)
 
-diff --git a/Documentation/userspace-api/media/v4l/videodev2.h.rst.exceptions b/Documentation/userspace-api/media/v4l/videodev2.h.rst.exceptions
-index 6182b4e2d2ee002c0d3562e1cc3bc2fd9c4286d6..b036ed3ec2f0744175cad1cbc4e73fe828e0c955 100644
---- a/Documentation/userspace-api/media/v4l/videodev2.h.rst.exceptions
-+++ b/Documentation/userspace-api/media/v4l/videodev2.h.rst.exceptions
-@@ -141,6 +141,7 @@ replace symbol V4L2_CTRL_TYPE_STRING :c:type:`V4L.v4l2_ctrl_type`
- replace symbol V4L2_CTRL_TYPE_U16 :c:type:`V4L.v4l2_ctrl_type`
- replace symbol V4L2_CTRL_TYPE_U32 :c:type:`V4L.v4l2_ctrl_type`
- replace symbol V4L2_CTRL_TYPE_U8 :c:type:`V4L.v4l2_ctrl_type`
-+replace symbol V4L2_CTRL_TYPE_S8 :c:type:`V4L.v4l2_ctrl_type`
- replace symbol V4L2_CTRL_TYPE_MPEG2_SEQUENCE :c:type:`V4L.v4l2_ctrl_type`
- replace symbol V4L2_CTRL_TYPE_MPEG2_PICTURE :c:type:`V4L.v4l2_ctrl_type`
- replace symbol V4L2_CTRL_TYPE_MPEG2_QUANTISATION :c:type:`V4L.v4l2_ctrl_type`
-diff --git a/Documentation/userspace-api/media/v4l/vidioc-g-ext-ctrls.rst b/Documentation/userspace-api/media/v4l/vidioc-g-ext-ctrls.rst
-index d78328152b7552f8f0d30a9e2f7c104bfd4b70d3..fe5f8992389c32d8f35f432229ef2f734002644e 100644
---- a/Documentation/userspace-api/media/v4l/vidioc-g-ext-ctrls.rst
-+++ b/Documentation/userspace-api/media/v4l/vidioc-g-ext-ctrls.rst
-@@ -188,6 +188,10 @@ still cause this situation.
-       - ``p_u32``
-       - A pointer to a matrix control of unsigned 32-bit values. Valid if
- 	this control is of type ``V4L2_CTRL_TYPE_U32``.
-+    * - __s8 *
-+      - ``p_s8``
-+      - A pointer to a matrix control of signed 8-bit values. Valid if
-+	this control is of type ``V4L2_CTRL_TYPE_S8``.
-     * - __s32 *
-       - ``p_s32``
-       - A pointer to a matrix control of signed 32-bit values. Valid if
-diff --git a/Documentation/userspace-api/media/v4l/vidioc-queryctrl.rst b/Documentation/userspace-api/media/v4l/vidioc-queryctrl.rst
-index 82c8b52e771ce9301491b3f752e501a8fe7e2434..57e1652ae72e0324742142446acf32a16b94941c 100644
---- a/Documentation/userspace-api/media/v4l/vidioc-queryctrl.rst
-+++ b/Documentation/userspace-api/media/v4l/vidioc-queryctrl.rst
-@@ -425,6 +425,12 @@ See also the examples in :ref:`control`.
-       - any
-       - An unsigned 32-bit valued control ranging from minimum to maximum
- 	inclusive. The step value indicates the increment between values.
-+    * - ``V4L2_CTRL_TYPE_S8``
-+      - any
-+      - any
-+      - any
-+      - A signed 8-bit valued control ranging from minimum to maximum
-+	inclusive. The step value indicates the increment between values.
-     * - ``V4L2_CTRL_TYPE_MPEG2_QUANTISATION``
-       - n/a
-       - n/a
-diff --git a/drivers/media/v4l2-core/v4l2-ctrls-api.c b/drivers/media/v4l2-core/v4l2-ctrls-api.c
-index 93d8d4012d0f4fef004e417d0aee2ae44b1b30bd..7d41cfd7378baaa929d4da0266c45f731bb54285 100644
---- a/drivers/media/v4l2-core/v4l2-ctrls-api.c
-+++ b/drivers/media/v4l2-core/v4l2-ctrls-api.c
-@@ -980,6 +980,7 @@ int __v4l2_ctrl_modify_range(struct v4l2_ctrl *ctrl,
- 	case V4L2_CTRL_TYPE_U8:
- 	case V4L2_CTRL_TYPE_U16:
- 	case V4L2_CTRL_TYPE_U32:
-+	case V4L2_CTRL_TYPE_S8:
- 		if (ctrl->is_array)
- 			return -EINVAL;
- 		ret = check_range(ctrl->type, min, max, step, def);
+diff --git a/Documentation/userspace-api/media/v4l/ext-ctrls-codec.rst b/Documentation/userspace-api/media/v4l/ext-ctrls-codec.rst
+index ab865a1a6ba929f1725ce2ab0fd3aeee4a69329a..28a47ca7b14397d3b7358c6a105f13092c6770f7 100644
+--- a/Documentation/userspace-api/media/v4l/ext-ctrls-codec.rst
++++ b/Documentation/userspace-api/media/v4l/ext-ctrls-codec.rst
+@@ -1674,6 +1674,33 @@ enum v4l2_mpeg_video_h264_hierarchical_coding_type -
+     Codecs need to always use the specified range, rather then a HW custom range.
+     Applicable to encoders
+ 
++``V4L2_CID_MPEG_VIDEO_ROI_MB_DELTA_QP (__s8 array)``
++    This control is a dynamically sized 1-dimensional array,
++    V4L2_CTRL_FLAG_DYNAMIC_ARRAY flag must be set when using it.
++    This array control is used to set ROI MB map delta_Qp for the whole frame.
++    The frame is divided into a grid of MB Size by MB Size pixels (MB Size is
++    obtained from querying ``V4L2_CID_MPEG_VIDEO_ROI_MB_SIZE``). Each block
++    is configured with delta_Qp in raster order. The valid range for delta_Qp
++    is encoder dependent. Driver can ignore the control if it is not set
++    along with the current frame.
++    Applicable to encoders.
++
++``V4L2_CID_MPEG_VIDEO_ROI_MB_SIZE`` (integer)
++    A read-only control that reports the MB Size used for the ROI delta_QP map.
++    The supported MB Size depends on the encoder codec.
++    Only square MBs are supported. The value returned represents the
++    width and height of each block in pixels. The ROI delta_QP map provided
++    through the ROI control must use the MB Size reported by this control.
++    The number of entries in the ROI delta_QP array is determined by the
++    frame resolution and the reported MB Size. If frame_width or frame_height
++    is not MB Size aligned, they must be ceiled using ceil(frame_width/MB Size)
++    ceil(frame_height/MB Size) for calculating the array size.
++    For example, for a QCIF frame if reported MB Size is 16,
++    the delta_QP array must contain 99 entries, ceil(176/16) * ceil(144/16) = 99.
++    For frame resolutions that are not aligned to the MB size, for example
++    1920x1080, if the reported MB size is 32, the delta_qp array
++    must contain ceil(1920/32) * ceil(1080/32) = 2040 entries.
++
+ .. raw:: latex
+ 
+     \normalsize
 diff --git a/drivers/media/v4l2-core/v4l2-ctrls-core.c b/drivers/media/v4l2-core/v4l2-ctrls-core.c
-index 6e751a043a210618fd7829df16e99e535e9f45cc..a34eb2a21abafe7b0f1e9509939edb9fbedf8030 100644
+index a34eb2a21abafe7b0f1e9509939edb9fbedf8030..7eeea60aeab174b89a621dd46375b5d6914dfaac 100644
 --- a/drivers/media/v4l2-core/v4l2-ctrls-core.c
 +++ b/drivers/media/v4l2-core/v4l2-ctrls-core.c
-@@ -297,6 +297,9 @@ static void __v4l2_ctrl_type_op_init(const struct v4l2_ctrl *ctrl, u32 from_idx,
- 			memset(ptr.p_u32 + from_idx, 0, elems * sizeof(u32));
- 		}
+@@ -1442,6 +1442,9 @@ static int std_validate_compound(const struct v4l2_ctrl *ctrl, u32 idx,
+ 			return -EINVAL;
  		break;
-+	case V4L2_CTRL_TYPE_S8:
-+		memset(ptr.p_s8 + from_idx, (u8)value, elems);
+ 
++	case V4L2_CID_MPEG_VIDEO_ROI_MB_DELTA_QP:
++		break;
++
+ 	default:
+ 		return -EINVAL;
+ 	}
+diff --git a/drivers/media/v4l2-core/v4l2-ctrls-defs.c b/drivers/media/v4l2-core/v4l2-ctrls-defs.c
+index e062f2088490470c42d6c579ff7675be454a29b0..8f895060799ea13443143edd398dfb97f4ba0085 100644
+--- a/drivers/media/v4l2-core/v4l2-ctrls-defs.c
++++ b/drivers/media/v4l2-core/v4l2-ctrls-defs.c
+@@ -974,6 +974,8 @@ const char *v4l2_ctrl_get_name(u32 id)
+ 	case V4L2_CID_MPEG_VIDEO_AVERAGE_QP:			return "Average QP Value";
+ 	case V4L2_CID_FWHT_I_FRAME_QP:				return "FWHT I-Frame QP Value";
+ 	case V4L2_CID_FWHT_P_FRAME_QP:				return "FWHT P-Frame QP Value";
++	case V4L2_CID_MPEG_VIDEO_ROI_MB_DELTA_QP:		return "Encoder ROI MB Delta QP";
++	case V4L2_CID_MPEG_VIDEO_ROI_MB_SIZE:			return "Encoder ROI MB Size";
+ 
+ 	/* VPX controls */
+ 	case V4L2_CID_MPEG_VIDEO_VPX_NUM_PARTITIONS:		return "VPX Number of Partitions";
+@@ -1622,6 +1624,14 @@ void v4l2_ctrl_fill(u32 id, const char **name, enum v4l2_ctrl_type *type,
+ 	case V4L2_CID_COLORIMETRY_HDR10_MASTERING_DISPLAY:
+ 		*type = V4L2_CTRL_TYPE_HDR10_MASTERING_DISPLAY;
+ 		break;
++	case V4L2_CID_MPEG_VIDEO_ROI_MB_DELTA_QP:
++		*type = V4L2_CTRL_TYPE_S8;
++		*flags |= V4L2_CTRL_FLAG_DYNAMIC_ARRAY;
++		break;
++	case V4L2_CID_MPEG_VIDEO_ROI_MB_SIZE:
++		*type = V4L2_CTRL_TYPE_U8;
++		*flags |= V4L2_CTRL_FLAG_READ_ONLY;
 +		break;
  	default:
- 		for (i = from_idx; i < tot_elems; i++) {
- 			switch (which) {
-@@ -377,6 +380,9 @@ void v4l2_ctrl_type_op_log(const struct v4l2_ctrl *ctrl)
- 	case V4L2_CTRL_TYPE_U32:
- 		pr_cont("%u", (unsigned)*ptr.p_u32);
+ 		*type = V4L2_CTRL_TYPE_INTEGER;
  		break;
-+	case V4L2_CTRL_TYPE_S8:
-+		pr_cont("%d", *ptr.p_s8);
-+		break;
- 	case V4L2_CTRL_TYPE_AREA:
- 		pr_cont("%ux%u", ptr.p_area->width, ptr.p_area->height);
- 		break;
-@@ -1474,6 +1480,8 @@ static int std_validate_elem(const struct v4l2_ctrl *ctrl, u32 idx,
- 		return ROUND_TO_RANGE(ptr.p_u16[idx], u16, ctrl);
- 	case V4L2_CTRL_TYPE_U32:
- 		return ROUND_TO_RANGE(ptr.p_u32[idx], u32, ctrl);
-+	case V4L2_CTRL_TYPE_S8:
-+		return ROUND_TO_RANGE(ptr.p_s8[idx], u8, ctrl);
+diff --git a/include/uapi/linux/v4l2-controls.h b/include/uapi/linux/v4l2-controls.h
+index d17e41d51d2ec1ccb9e8ceb3ccc89ebc4381a4cd..be484156ed35a19229be23ad24fd224cb5a8a0cc 100644
+--- a/include/uapi/linux/v4l2-controls.h
++++ b/include/uapi/linux/v4l2-controls.h
+@@ -941,6 +941,8 @@ enum v4l2_mpeg_video_av1_level {
+ };
  
- 	case V4L2_CTRL_TYPE_BOOLEAN:
- 		ptr.p_s32[idx] = !!ptr.p_s32[idx];
-@@ -1533,6 +1541,10 @@ int v4l2_ctrl_type_op_validate(const struct v4l2_ctrl *ctrl,
- 		if (ctrl->maximum == 0xffffffff && ctrl->minimum == 0 && ctrl->step == 1)
- 			return 0;
- 		break;
-+	case V4L2_CTRL_TYPE_S8:
-+		if (ctrl->maximum == S8_MAX && ctrl->minimum == S8_MIN && ctrl->step == 1)
-+			return 0;
-+		break;
+ #define V4L2_CID_MPEG_VIDEO_AVERAGE_QP  (V4L2_CID_CODEC_BASE + 657)
++#define V4L2_CID_MPEG_VIDEO_ROI_MB_DELTA_QP  (V4L2_CID_CODEC_BASE + 658)
++#define V4L2_CID_MPEG_VIDEO_ROI_MB_SIZE  (V4L2_CID_CODEC_BASE + 659)
  
- 	case V4L2_CTRL_TYPE_BUTTON:
- 	case V4L2_CTRL_TYPE_CTRL_CLASS:
-@@ -1764,6 +1776,7 @@ int check_range(enum v4l2_ctrl_type type,
- 	case V4L2_CTRL_TYPE_U32:
- 	case V4L2_CTRL_TYPE_INTEGER:
- 	case V4L2_CTRL_TYPE_INTEGER64:
-+	case V4L2_CTRL_TYPE_S8:
- 		if (step == 0 || min > max || def < min || def > max)
- 			return -ERANGE;
- 		return 0;
-@@ -2069,6 +2082,9 @@ static struct v4l2_ctrl *v4l2_ctrl_new(struct v4l2_ctrl_handler *hdl,
- 	case V4L2_CTRL_TYPE_U32:
- 		elem_size = sizeof(u32);
- 		break;
-+	case V4L2_CTRL_TYPE_S8:
-+		elem_size = sizeof(s8);
-+		break;
- 	case V4L2_CTRL_TYPE_MPEG2_SEQUENCE:
- 		elem_size = sizeof(struct v4l2_ctrl_mpeg2_sequence);
- 		break;
-diff --git a/include/media/v4l2-ctrls.h b/include/media/v4l2-ctrls.h
-index cec9217d97ac698cd447574f5d079dd913a9ef6f..cbda866197d894657b571ee5d57b4956818b7ee0 100644
---- a/include/media/v4l2-ctrls.h
-+++ b/include/media/v4l2-ctrls.h
-@@ -30,6 +30,7 @@ struct video_device;
-  * @p_s32:			Pointer to a 32-bit signed value.
-  * @p_s64:			Pointer to a 64-bit signed value.
-  * @p_u8:			Pointer to a 8-bit unsigned value.
-+ * @p_s8:			Pointer to a 8-bit signed value.
-  * @p_u16:			Pointer to a 16-bit unsigned value.
-  * @p_u32:			Pointer to a 32-bit unsigned value.
-  * @p_char:			Pointer to a string.
-@@ -61,6 +62,7 @@ struct video_device;
-  * @p_const:			Pointer to a constant compound value.
-  */
- union v4l2_ctrl_ptr {
-+	s8 *p_s8;
- 	s32 *p_s32;
- 	s64 *p_s64;
- 	u8 *p_u8;
-diff --git a/include/uapi/linux/videodev2.h b/include/uapi/linux/videodev2.h
-index 5373dba640fae3d19247ab1c74ba336e05dc0fe0..ac588d0093df9cc35c11d0b9d41d052d5e800925 100644
---- a/include/uapi/linux/videodev2.h
-+++ b/include/uapi/linux/videodev2.h
-@@ -1884,6 +1884,7 @@ struct v4l2_ext_control {
- 		__s64 value64;
- 		char __user *string;
- 		__u8 __user *p_u8;
-+		__s8 __user *p_s8;
- 		__u16 __user *p_u16;
- 		__u32 __user *p_u32;
- 		__s32 __user *p_s32;
-@@ -1961,6 +1962,7 @@ enum v4l2_ctrl_type {
- 	V4L2_CTRL_TYPE_U8	     = 0x0100,
- 	V4L2_CTRL_TYPE_U16	     = 0x0101,
- 	V4L2_CTRL_TYPE_U32	     = 0x0102,
-+	V4L2_CTRL_TYPE_S8	     = 0x0103,
- 	V4L2_CTRL_TYPE_AREA          = 0x0106,
- 	V4L2_CTRL_TYPE_RECT	     = 0x0107,
- 
+ /*  MPEG-class control IDs specific to the CX2341x driver as defined by V4L2 */
+ #define V4L2_CID_CODEC_CX2341X_BASE				(V4L2_CTRL_CLASS_CODEC | 0x1000)
 
 -- 
 2.34.1
