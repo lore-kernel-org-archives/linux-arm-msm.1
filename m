@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293616;
-	b=oDx+dxoP2BB50rxnI/2awfytGFVaK4GQbc0LZtvlPY8XNXj5M0+G9ukykTz2+oG08YpJ
-	 sIjUgWlvFEHxOM4NdSe3IqbjbfpQdaLL05vn6nRbN91+8gc4OzCW2SXNmZ4x9iZh5xT0R
-	 wnuh2R3o+IjntMxEo5PZmTOaFMwikinDJxwKTH47n4cp+bjivZRgyUnZk5UvkgihJI3dP
-	 JgQrOvU5lpl6xttP50dq2PrkkuqA2kKdqZ4C8YytsZRN9luR9cLXMKT0GvFCWG31Mdy7j
-	 IpKRwwCEykLchkKDLMUDOs//DfmFLv6emDolKlcNC6rmy82M8PacLYrOgta6yl/ZYVQ==
+	t=1796293984;
+	b=Hsfu+EB+bBB/Ala1NtDjpXyE9U8eY9Z8WfFLMccoC1K+THdMcfI0sK5DzbSkRgXekcUn
+	 todXs7vph0wt27+A+NYP4AyRXzh89tCTrxcaA9PGNoLByg9cFzq1hvnJ3nVTvapRXgr4k
+	 qTn1reW4c15rbx8Jty7CGmj6PTB4Bg1UDIxLcGt2QhIqeYqCNCBPrp61PglVmsBNzA36V
+	 vKHk+Y4Lo6c+MWjsvjQUkM9Jy0QfBOYWjwFoPkaZbHb5YT0OIFmcLsNvJ+5tSR9ODfLiH
+	 QkEdVQSfC6XnK8AJl8BS8gaDq9GzWAAG6ZBL++Lif9ZW4fO0VSXZH7C0u1lh5AYFXnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293616;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796293984;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
 	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=+rmcjiDtHte7pyH2CouypInVoxPk2bIRe13spShavPg=;
-	b=ilVbq/tdlBbYAxz9cr7bWbKHbX/xqq1zL7RHi/1KvKnCdWJLaPa6N1Cd7RcUnFM1k+27
-	 Fs+1D1WuUpcvTX7HFQGSoYqJ8vKT5qjLdcauAXL9ZgwpoM+SqLI21igZ8byUu4XZ6jjwj
-	 WJtjE3zCY0yWuljitWSuM45tYVEb/RBA9GuVHtrT+keacTdb1eGQVgSY8tGUZKSOX81BT
-	 cT3vzyoESxoYXCN7wS5bAShw3VP90JpAeCB2ix2g7bYmhCAKLwnVOPnYtOrkti+VnthJq
-	 lpw4oLa5P1A+bVWyUBsWXomRf/jPLQ486ZJrY/vDRhHrd/z3NOXNgDzJ8jpU1YC709A==
+	bh=1uO/xwKfbjbbWUbV9C6b1tTxIm6TOCEGzU8Y2yuGjWU=;
+	b=frouvxM9M40ZNBIW0baZBVbnp/DJgAGS3jtYY4sZ4gkRZr7F5I/y1FXIpbh6tlxoDqjJ
+	 3NcD6YWUWNlY3nuOQksiqx61iX26fzXJF1sqx+dceiVNM/KqWdyOgEN1+XtBErp+4oUFs
+	 yxSM8ae+vxKrqvpv7cg+xbZ5mwrpwsV1QpkL+Fu+xgYPGxESmFVOkGi5RKZ+VhjfWR/kF
+	 9v0o9zhbjZP2u3rmCuyZLP8YzmZJDtnnAMmvAiac3XkReR5OQKU+3NSJgadwm3I8yk0ZH
+	 cYzMAXcWqeZqXELCDFyHQqv9O+geg7lfZPc20d5H7UnqSTR6/c//d1wiDK2UAbrS62Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=E8KrBZEs;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=f10BLeFp;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C068606A32C
-	for <linux-arm-msm@vger.kernel.org>; Thu,  3 Dec 2026 10:26:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C068606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11AA1606A322
+	for <linux-arm-msm@vger.kernel.org>; Thu,  3 Dec 2026 10:33:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11AA1606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=E8KrBZEs
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-498f5fa5103so8489288f8f.2
-        for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 02:26:55 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=f10BLeFp
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so112229685e9.3
+        for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 02:33:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796293614; x=1796898414; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796293982; x=1796898782; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+rmcjiDtHte7pyH2CouypInVoxPk2bIRe13spShavPg=;
-        b=E8KrBZEs3jUcj46WATR/x8w1gAdckEnHjtm7e8uQ+LoyQnPLac+eY01qn7sFgzJFTd
-         xEFL22WcL5E3MPy9bguqM9Aq0gLFNxVk/8QJ62hnxqQOGu2mEY4wccPNAuDFFo5g+/rx
-         itPRPWGuzcwwiEcGzoGPhvJCrk4ErWY0r3qoL1kD6o5MdejIvLZM3AQ/vwmubeD4eFD+
-         I2Cq1TRCg6nEQBA4AVCXHvKCTzb58VMkGl41Gsn+EIsOxZ3GvREUxN3rMvZVsZstOzld
-         UVB7AUDRPQb4GllqiMWSXboKkMEp0jckeRSf2i4fZRH/fmMmbis58sap3zz0KNNzYuCe
-         R63A==
+        bh=1uO/xwKfbjbbWUbV9C6b1tTxIm6TOCEGzU8Y2yuGjWU=;
+        b=f10BLeFpxgpcETIhi3KCrrxOMYR4l6N+CboeTSWwx06qcxoNo4XqxNo0xwYWzi3QnD
+         SkQbb2keWuN8RF7r9dXX3LWhe0ebWzrn/8R+NNLBIhKDDhMBGtkGb7nuU/GEwigKXmNd
+         BqYay2WKqsVlPjyHrQ03ThNuMmP3AC5uVwsq/NQgVgpWqR3vvpkInEE6qyZu33wa8lvg
+         Uwbl8YBK8+wTsQ437br6r/z11yW0TtWolpIC6xm3LHLuIOfikWsh1RzlW7xoTLlnWheO
+         DDmbDNw0r/MJqfjEsj4uM1KxLCzDU5++px8jhVxbFQevJok5YUW1JA9LpPlTBZioV2Ae
+         16pA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796293614; x=1796898414;
+        d=1e100.net; s=20260707; t=1796293982; x=1796898782;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+rmcjiDtHte7pyH2CouypInVoxPk2bIRe13spShavPg=;
-        b=YPUjDkoSdsRQ3IiVSP10hgXWqT2eBfLnwMTLuS9svaKbwboRHlO7zJ1wG0vJryA9gL
-         hNIpFny5SA5e4t6slKDQE09Uy8a+91KvP8Wf1m/fCqVgAJFiEw5zm1Z6Nu+YjOOae+Qk
-         VlT8VXQXpG5yMLVEE59FRevyteQ0PxvoMz6LNY/q4gNOjj5SuZenhDIbUQxcvsfZaqba
-         wN9u7gzIU+1dg+ZzGxnDr/8n3cV8x0+dVLn16lKNqmzD6dFBX4HGqf7RI5TcNfXK06NQ
-         YTpv8iKvgNOGrllxeaAJaX28PeFI0kk458f7MmdQPJpAsBCfBkhaO25izn3IlLNkCxZy
-         8l2Q==
-X-Forwarded-Encrypted: i=1; AL+hErHYtLjOCZqHvnQ/CkaZ/tsQC3pN7vdOrvflaYySe7DJZpxjxcitDN+I6ITWrxMAlR4C4h0V/yo5IIGA4eBT@vger.kernel.org
-X-Gm-Message-State: APuU4Z9xUTdB+bza6kyZoEPAarDzCleOKSOz9YpO1lLZK5wMvj/PkheT
-	gMI+P78a5LW5J3G49oHVyk40tCM6kcPWirtxNIykSRpJMMbcmS4XtGpR/OrIZCiqomI=
-X-Gm-Gg: AZFdTZeoWJiNE1yJmbm1dMVDjmJaSOj/KXmdbGksBdUk8SkDLkcB9VSDeqei1K/ZasE
-	ANY2o+DN17kJrSxH+LiJ/6YuPuEGbUpExC+vzLQIi6UY8tJejqcypkb4I9sxT5LSVq+NGAVcxh9
-	5RczUHiRWTkvQSWB2G6lESGtVD0EmlkiK9J/Um3oU+x/6NpFm3azPEdQ6VAI2ueN9um20NuUVYX
-	arbfTXsULiQrZIhGiix8T22d8ic1YRO3mqdZDWEYXZtTZ0I86oViwsmJxo0OsIP1Pxs8MkGXi4Z
-	2TbROorRQ6JiOuOZs0jHYAEt65fUXxgwiztDIObFdKAQWJ7KfTFiL1EVcFrPgejlgDYzymB3qUs
-	Etpb1riDUx2x48jaotJORwtf+mrJpiaQnR3H4+oMKYpuGyi/0/i0GVpGIP7oq6eq+QjyOw9LPV1
-	xevsppf79Rd5NU1rD+HwBn4v4Y9RM7M9oGdv2AWtYX1yxPi9NY4H1zNo62J1iyS2XqyQ2iiEYL0
-	jf57zUYLt4fqF21PBzDoPymfdTInCdZArMqG4c8DLB5rDiAihoxM7YWevSQhJ/UaSBm2Qg6EuFu
-	EixLY3MX8FzBW2Tp/EWlPnoOUMG+YrRaYKA48wxjgv00cXuvP/ggj+kdHQ4pLsn7ewX9f93z1O0
-	Z2ogB2nQ=
-X-Received: by 2002:a05:6000:4501:b0:4cb:7c18:892f with SMTP id ffacd0b85a97d-4cb7c188eecmr8002908f8f.15.1796293614458;
-        Thu, 03 Dec 2026 02:26:54 -0800 (PST)
+        bh=1uO/xwKfbjbbWUbV9C6b1tTxIm6TOCEGzU8Y2yuGjWU=;
+        b=skRzZM2HszmcuxOv3bhGbXq0MoHVrocelNhIMEZdalCPQ9kaueXuK69sjmi9UwGUwf
+         MFZySQqjYAZ91aamh43fZqtD9n0GeItF7HpF3/Zg2K3GP4kjqhc5gE51xMUth2oleog5
+         LZ33cWWkjnVWEFem67NEzwHh5bvGn4kVUUp+yOBRvNDD1HUD6oN4eXPjEppGvpTUMlnv
+         A0VAfkS4cCjsm9APv48RFdTIY0U07jb0jEKjtNPiQC1oodUKUvYjRgORETSdlnQSPQcA
+         JaIByRXb1RgHu1CFegu7nH9TJA2AdUbDfuYOUhiqWD5kTRe3WUUXXv8jS47w++IBnz6L
+         JT4w==
+X-Forwarded-Encrypted: i=1; AL+hErGxZSiWIFzaK2WUHnb1SbbZzp9N0d8gJMPAHDxDdgypkPYc6r5+PD79igow2i4lAPKkhA9KmSU9HE2c9MEI@vger.kernel.org
+X-Gm-Message-State: APuU4Z+1GEKjMLko4Rhd4KiasHE48qaCimN8zH5FetiHuAc3FHiGkmer
+	cyVNcWYz2ysAIXCxwLBCooaXWhi1H5WFjI4XEJK6oM3BsPW32sweAMyXDoIi/idwKDE=
+X-Gm-Gg: AZFdTZd+Hu1qQLrwmJlEQfeIJlvdIqNiusqUvmu/1CRM1ztTjAvacKsU9LwIk9LTeea
+	5jR0/QJeA2Um1zzF0MmsGuFXgbycT5Yz0YzXaY7biSq9ZLKDLeRBYSF/MxLhY+aXIVn++wnXrlY
+	rs8MDwYnIlwp8cyo2qNlPb951HdMy9NK/N9mQAfKfUgg3VWJr4ZSj+e6XCsUNUdsdVsMSf6XStH
+	YMb1aaY+nuAfxnMdjCkG8wfSqoK3aojo1G7LRR+UfzedM0aFE08LZVnTbRD9Ds01me1o9DDk1Cq
+	RQeI+SrCoqYAm7/Wxr3XiybcZJvcj3Hp8fNI9sXBaHDiEL49cRNTQ+VhNiycyUCmywXvl+NyLvw
+	1xhZ4jiJYC8klh+WZVUhgjE2dmUg1qtFDiv/0i50b06VbXMcyXRJ4x51MUeU9SE+yc9fa8BlTSY
+	i62aoIFw4Bf1skAoS2s17iWgUdfd3l1Eu2B/lqXLQEt0wgBnXBs6CtPZzn5E13VsO4cB2274inD
+	egv8YaVUet9YPvwsc9OpN3PXLqKtCjj/tJSwsE5cB5g1JAgQGj6YiJcDJe3HpscvNGzh3AUO7Z+
+	7x44SyWTWkHwKpIP6KK5k4kjbvlbV2/nYf4B3jO2VO8uTHvsWZuezn/hUlyxe8HWwvkDPRY0rH7
+	aBLPZHgq3
+X-Received: by 2002:a05:600c:848d:b0:4ac:86c9:b09c with SMTP id 5b1f17b1804b1-4bb88811da9mr873965835e9.13.1796293982287;
+        Thu, 03 Dec 2026 02:33:02 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b? ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2d60sm83820694f8f.3.2026.12.03.02.26.52
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0070470sm65185955e9.14.2026.12.03.02.33.00
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 02:26:54 -0800 (PST)
-Message-ID: <16a3cff1-d0e7-4d41-8131-6a389262c955@linaro.org>
-Date: Thu, 3 Dec 2026 11:26:50 +0100
+        Thu, 03 Dec 2026 02:33:01 -0800 (PST)
+Message-ID: <f3c8e8a0-b2c8-4d91-8e6a-1299bfcaf5d4@linaro.org>
+Date: Thu, 3 Dec 2026 11:32:58 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -96,22 +96,21 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: Neil Armstrong <neil.armstrong@linaro.org>
 Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH 4/5] drm/panel: s6e88a0-ams452ef01: move display off to
- disable callback
-To: Vladimir Bely <vlwwwwww@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+Subject: Re: [PATCH v2 03/10] drm/panel: novatek-nt36672e: Fix the reset GPIO
+ polarity
+To: Vladimir Zapolskiy <vz@kernel.org>, Jessica Zhang
+ <jesszhan0024@gmail.com>, Ritesh Kumar <quic_riteshk@quicinc.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov <lumag@kernel.org>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- Stephan Gerhold <stephan@gerhold.net>, Michael Srba
- <Michael.Srba@seznam.cz>, dri-devel@lists.freedesktop.org,
- linux-arm-msm@vger.kernel.org, freedreno@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-References: <20261129130026.581466-1-vlwwwwww@gmail.com>
- <20261129130026.581466-5-vlwwwwww@gmail.com>
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, Conor Dooley <conor+dt@kernel.org>,
+ devicetree@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>,
+ linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org
+References: <20261126134508.320700-1-vz@kernel.org>
+ <20261126134508.320700-4-vz@kernel.org>
 Content-Language: en-US, fr
 Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
@@ -138,69 +137,92 @@ Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
  QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
 Organization: Linaro
-In-Reply-To: <20261129130026.581466-5-vlwwwwww@gmail.com>
+In-Reply-To: <20261126134508.320700-4-vz@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 11/29/26 14:00, Vladimir Bely wrote:
-> Currently the driver has no .disable callback and only sends
-> MIPI_DCS_SET_DISPLAY_OFF in unprepare(), after the DSI host has already
-> stopped the video stream. Because this is a video-mode AMOLED panel
-> without internal frame memory, leaving display-on active after video
-> stops produces ~160 ms of visible noise/stripes on every screen blank.
+On 11/26/26 14:45, Vladimir Zapolskiy wrote:
+> The RESET_N pin of NT36672E panels is an active low signal, however
+> the driver drives the reset GPIO with inverted logical values, thus
+> the reset GPIO has to be described as active high in device trees,
+> which contradicts the panel hardware as well as the panel-common.yaml
+> convention.
 > 
-> Add a .disable callback that sends display-off and waits 35 ms while
-> the video stream is still active, keeping sleep-in in unprepare().
-> Tested on Samsung Galaxy A3 (SM-A300F).
+> Fix the driver to assert the reset GPIO to put the panel into reset,
+> and to deassert it to release the panel from reset along with adding
+> a gpiolib-of quirk, which enforces the active low polarity of the
+> NT36672E panel reset GPIO. With the quirk the reset signal levels
+> remain unchanged for dtbs, which describe the reset GPIO as active
+> high, and device trees, which describe it as active low, start to work.
 > 
-> Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
+> To: Linus Walleij <linusw@kernel.org>
+> To: Bartosz Golaszewski <brgl@kernel.org>
+> Cc: linux-gpio@vger.kernel.org
+> Signed-off-by: Vladimir Zapolskiy <vz@kernel.org>
 > ---
->   .../drm/panel/panel-samsung-s6e88a0-ams452ef01.c | 16 ++++++++++++++--
->   1 file changed, 14 insertions(+), 2 deletions(-)
+>   drivers/gpio/gpiolib-of.c                      | 9 +++++++++
+>   drivers/gpu/drm/panel/panel-novatek-nt36672e.c | 8 ++++----
+>   2 files changed, 13 insertions(+), 4 deletions(-)
 > 
-> diff --git a/drivers/gpu/drm/panel/panel-samsung-s6e88a0-ams452ef01.c b/drivers/gpu/drm/panel/panel-samsung-s6e88a0-ams452ef01.c
-> index a4063a5af..43502a3ea 100644
-> --- a/drivers/gpu/drm/panel/panel-samsung-s6e88a0-ams452ef01.c
-> +++ b/drivers/gpu/drm/panel/panel-samsung-s6e88a0-ams452ef01.c
-> @@ -82,8 +82,6 @@ static void s6e88a0_ams452ef01_off(struct s6e88a0_ams452ef01 *ctx)
+> diff --git a/drivers/gpio/gpiolib-of.c b/drivers/gpio/gpiolib-of.c
+> index 8bc4562608e1..2e14173196e9 100644
+> --- a/drivers/gpio/gpiolib-of.c
+> +++ b/drivers/gpio/gpiolib-of.c
+> @@ -248,6 +248,15 @@ static void of_gpio_try_fixup_polarity(const struct device_node *np,
+>   		 * compatible.
+>   		 */
+>   		{ "sdw10217201000",	"powerdown-gpios", false },
+> +#endif
+> +#if IS_ENABLED(CONFIG_DRM_PANEL_NOVATEK_NT36672E)
+> +		/*
+> +		 * The RESET_N pin of Novatek NT36672E panels is an active low
+> +		 * signal, however the panel driver and the device trees used
+> +		 * the inverted polarity and described the reset GPIO as
+> +		 * active high.
+> +		 */
+> +		{ "novatek,nt36672e",	"reset-gpios",	false },
+>   #endif
+>   	};
+>   	unsigned int i;
+> diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36672e.c b/drivers/gpu/drm/panel/panel-novatek-nt36672e.c
+> index 85902338f10d..364e0855280f 100644
+> --- a/drivers/gpu/drm/panel/panel-novatek-nt36672e.c
+> +++ b/drivers/gpu/drm/panel/panel-novatek-nt36672e.c
+> @@ -372,12 +372,12 @@ static int nt36672e_power_on(struct nt36672e_panel *ctx)
+>   	 * Reset sequence of nt36672e panel requires the panel to be out of reset
+>   	 * for 10ms, followed by being held in reset for 10ms and then out again.
+>   	 */
+> -	gpiod_set_value(ctx->reset_gpio, 1);
+> -	usleep_range(10000, 20000);
+>   	gpiod_set_value(ctx->reset_gpio, 0);
+>   	usleep_range(10000, 20000);
+>   	gpiod_set_value(ctx->reset_gpio, 1);
+>   	usleep_range(10000, 20000);
+> +	gpiod_set_value(ctx->reset_gpio, 0);
+> +	usleep_range(10000, 20000);
 >   
->   	dsi->mode_flags &= ~MIPI_DSI_MODE_LPM;
->   
-> -	mipi_dsi_dcs_set_display_off_multi(&dsi_ctx);
-> -	mipi_dsi_msleep(&dsi_ctx, 35);
->   	mipi_dsi_dcs_enter_sleep_mode_multi(&dsi_ctx);
->   	mipi_dsi_msleep(&dsi_ctx, 120);
->   }
-> @@ -110,6 +108,19 @@ static int s6e88a0_ams452ef01_prepare(struct drm_panel *panel)
 >   	return 0;
 >   }
+> @@ -387,7 +387,7 @@ static int nt36672e_power_off(struct nt36672e_panel *ctx)
+>   	struct mipi_dsi_device *dsi = ctx->dsi;
+>   	int ret = 0;
 >   
-> +/* Blank the panel while the video stream still runs, it shows noise without */
-> +static int s6e88a0_ams452ef01_disable(struct drm_panel *panel)
-> +{
-> +	struct s6e88a0_ams452ef01 *ctx = to_s6e88a0_ams452ef01(panel);
-> +	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
-> +
-> +	ctx->dsi->mode_flags &= ~MIPI_DSI_MODE_LPM;
-> +	mipi_dsi_dcs_set_display_off_multi(&dsi_ctx);
-> +	mipi_dsi_msleep(&dsi_ctx, 35);
-> +
-> +	return dsi_ctx.accum_err;
-> +}
-> +
->   static int s6e88a0_ams452ef01_unprepare(struct drm_panel *panel)
->   {
->   	struct s6e88a0_ams452ef01 *ctx = to_s6e88a0_ams452ef01(panel);
-> @@ -156,6 +167,7 @@ static int s6e88a0_ams452ef01_get_modes(struct drm_panel *panel,
->   }
+> -	gpiod_set_value(ctx->reset_gpio, 0);
+> +	gpiod_set_value(ctx->reset_gpio, 1);
 >   
->   static const struct drm_panel_funcs s6e88a0_ams452ef01_panel_funcs = {
-> +	.disable = s6e88a0_ams452ef01_disable,
->   	.unprepare = s6e88a0_ams452ef01_unprepare,
->   	.prepare = s6e88a0_ams452ef01_prepare,
->   	.get_modes = s6e88a0_ams452ef01_get_modes,
+>   	ret = regulator_bulk_disable(ARRAY_SIZE(ctx->supplies), ctx->supplies);
+>   	if (ret)
+> @@ -544,7 +544,7 @@ static int nt36672e_panel_probe(struct mipi_dsi_device *dsi)
+>   	if (ret < 0)
+>   		return ret;
+>   
+> -	ctx->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
+> +	ctx->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
+>   	if (IS_ERR(ctx->reset_gpio))
+>   		return dev_err_probe(dev, PTR_ERR(ctx->reset_gpio), "Failed to get reset-gpios\n");
+>   
 
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+Acked-by: Neil Armstrong <neil.armstrong@linaro.org>
 
 Thanks,
 Neil
