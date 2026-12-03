@@ -1,61 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269748;
-	b=vekygGkWAvo37/iOWyTxus+wTy01bgcJOR/+lexFgXZfbH9Qj+L/9u4acnpo8cudDibE
-	 2ECn127vzE7q+Ne623vRPKhuLqXswI48GkkZx3oS/331Chi5LzQ86qFNFc1qfIFP+hM1z
-	 UJZSu2tTEdxUOmtrQUBUs3D9yhuS+eMKQ9at6yevOv0beAYRz7VBndxpNgirXqkdZ3VbF
-	 cT4gVjDLgTxk16ltp7oBLGh6uvjc8lHe1NicbGbN2PcxVj6985V1rBhY/7CDFzdiehJqf
-	 qUv92BsndB82ui9ga/ux1tcymtT7nBzFcRi+5iir7Vwdmc67K3Zm30q8LP5DczAKoBQ==
+	t=1796269754;
+	b=Mf1mdoTlsE9uHcYbSoF5oia5SYgYw++vqRxOG/u/cuEZoCbmQouSg84/vqhPgAtZs3nb
+	 tjNucAVMMAQZTiXN1/XGvdCCFlfFcsuKVTQqMrL+hwNeCldjg8PapKll0buEe/BKg2fIr
+	 1rPlWOSiYO4DEaqB4FcX+FDKBTNj2xjFxitfWlsX+uwt3jgWS2YsQgcI6teBJpRv+pkzx
+	 Fha4kDDXynBp5fwdCyXYEOQAhbD7I/ohL1lok0sz++kus86Y1yNfE3xwARMczW0o2OeFS
+	 LDSK6Kvugkb1+IYGwzKkwK0O3KISNvUaCUzSOO+ZwvHujkoKHONZZYV8RGyeK3g+DhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269748;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269754;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Ru70qgn+1RvKYAgZHHneQ82dADZGxE1Gqb7ndbaAMSM=;
-	b=wsTxz2YZazoRyJ+OZcs8qEtnDbbedtwFz454JMbQ9/7/N5X9GaewhglXNSD3BaNhWVib
-	 5Ev1zz8LqLm5ul9zl3UyiLctJJ0GuwUDIirEDc5Z8a8i750QvJsGXo0cXn6bo3CYbSgnC
-	 m2esEcqnPXR/QQcdzYSdgOtT8MPZD4R2SB9XJs6uTT0gzAfqIQhDy50oHU3s0OczOdG0o
-	 PjwbTXF6UOqGqbWtPD3K2mdUYt4vfq4ncOqGNSGH2lnfHVDoDRo5pUKXGQYLeivGDdQ/M
-	 Dxqn/BEdgB5em/LbGA/Pf5ytAP7XNT/78hPg7DTG4axDzr87YXN0hTVKRZ8AL1KLm0A==
+	bh=SyFXC6zIw5m0uc1udZyGZvD/bTdQosG9poNQRcfByAg=;
+	b=b9vxLGGDxB3qryG71rqaX3vnRyd4l/ZTLZE8EuOMwfjqj/M59Uxnb3cU37G35fBYJBJW
+	 m0Offl4gxv3qnbuss+s5d2749TUzEuzELGwrEEfZwdQ9YH4ztTGE/ADNsNviSgjA9ZKbq
+	 gWEkDdcJgMENUlXr2Md3yZNGYEYKR56132J44qeXvDa+RwOJ/PpAOmIk5hJZvBqJ82+xL
+	 DCPVWNf5+TFlcgpVdU9zrQNIYHOssebTjE3eif+apZqBJSScheBjTvlF+L/BFLcnC1WwV
+	 hNufBGEPzJL/BYzFSDeBroGnCNaVgC4ATdL+pMoesG6/JGKmE7BqpxvIVJ0KyAfn3CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EnuFm66V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nzlema1Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFC9A606A336;
-	Thu,  3 Dec 2026 03:49:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DB3D606A6AD;
+	Thu,  3 Dec 2026 03:49:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EnuFm66V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2F131F008A0;
-	Thu,  3 Dec 2026 03:49:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nzlema1Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEE5E1F00923;
+	Thu,  3 Dec 2026 03:49:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269747;
-	bh=Ru70qgn+1RvKYAgZHHneQ82dADZGxE1Gqb7ndbaAMSM=;
+	s=k20260515; t=1796269754;
+	bh=SyFXC6zIw5m0uc1udZyGZvD/bTdQosG9poNQRcfByAg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EnuFm66VgO3EytyJMrqhvWT4lWzuHRn0jB0zXC7P0LuqW0Zcy5oCkP77P/U5h68yW
-	 U6iB/YvBql1vs2/EnrxXyQcOOwEtybchD0ycMTACe3JiKg8eN1RpxboXKeGe/JCLC6
-	 gYWO/LHuU9G7iyN4gSWBi1rCvhdVGHTNNUGRRwhQ2odA89eNrjwhUa/NW1alMRMrqp
-	 kjh3DqJjQ/vh/ovlNa34ZWJgMNV77qz1WekFTwzXylsO2W0p59kobawZhwvqk6MVjV
-	 PY+2IJ2Py+Er+FpUOnrObzpzA8vwCMfixfBnd4xL53IgFJqCzahpIEclPq30ZUtFQQ
-	 Hoek/1uf5gGdA==
+	b=Nzlema1Z4CD71u60gVFebopIer3lNL2Mi/QlSBXR42uAtnBsQwaZS+94xE8iZAUVc
+	 AT/enqJkEnQUtL0aTLhnHSN0TagsfJD9mRGVeas18AvMtmuP/n4+aJWG687/1cSFAO
+	 lDLKiKxFkF/hFGCIO3Uj+YPm0JmMOY3Z2EJYW+4ZKI91kkLmaYKnzsEKgLQgUo7kkP
+	 bt07QnCgNxddp4rZpNkiq8WpVAdK70SbTAu/7XcrtEpBZyB4uBzuAuQYVsfdn21n/L
+	 i10n6ZECXuVXMMM4/4f/BwEeFoDce5FSW/RQfthRJDgwgG3glZElQKRL0Dvk6ZWWfK
+	 ZnQMPBltdRQVg==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
+To: Abel Vesa <abelvesa@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Nabige Aala <nabige.aala@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org,
+	Richard Cochran <richardcochran@gmail.com>,
+	Taniya Das <taniya.das@oss.qualcomm.com>
+Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
+	Imran Shaik <imran.shaik@oss.qualcomm.com>,
+	Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: mahua-crd: Enable DisplayPort
-Date: Wed,  2 Dec 2026 21:48:36 -0600
-Message-ID: <179626972595.564856.2273967404711774065.b4-ty@b4>
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>
+Subject: Re: [PATCH v3 0/2] clk: qcom: Add I2C and TSC clock support for Nord
+Date: Wed,  2 Dec 2026 21:48:42 -0600
+Message-ID: <179626972565.564856.8177977818665721841.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261109-mahua-dp-v1-1-c1fdfb8eedb5@oss.qualcomm.com>
-References: <20261109-mahua-dp-v1-1-c1fdfb8eedb5@oss.qualcomm.com>
+In-Reply-To: <20261120-gcc_i2c_tsc_support-v3-0-e631872e670b@oss.qualcomm.com>
+References: <20261120-gcc_i2c_tsc_support-v3-0-e631872e670b@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -69,16 +79,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 09 Nov 2026 21:20:00 +0530, Nabige Aala wrote:
-> Mahua CRD uses the same DisplayPort configuration as Glymur CRD.
-> Enable the two DisplayPort controllers associated with the
-> Type-C ports and define the supported link frequencies for
-> their outputs.
+On Fri, 20 Nov 2026 16:14:19 +0530, Taniya Das wrote:
+> The Nord SE GCC provides clocks and reset controls for its I2C slave and
+> TSC subsystem. The clock IDs for those resources are not currently
+> exported, preventing device-tree consumers from referencing them.
+> 
+> Add the binding IDs, then describe the I2C slave and TSC clocks, resets,
+> and TSC parent PLL in the Nord SE GCC driver.
+> 
+> [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: mahua-crd: Enable DisplayPort
-      commit: a1f14615c352cc3bc7ada4ecf49d91c9538a443e
+[1/2] dt-bindings: clock: qcom: Add I2C and TSC clocks for Nord
+      commit: acd27296c4322a6c8fd5ed60fefbb776d787ef88
+[2/2] clk: qcom: segcc-nord: Add I2C and TSC clock support
+      commit: 2c2061b3ca5e0e9551b40fceb95307e45a256199
 
 Best regards,
 -- 
