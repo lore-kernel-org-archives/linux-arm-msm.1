@@ -1,85 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796314716;
-	b=t1dLcMLTlMn+iyjQ6AKaBPtY7Vf8q9uop09oIYv1yocZey+SsBn+aBeQJ1PS7P9Xu8Il
-	 j8u5W7bm7RLlGX+peum0BGXT4g/SpnsVNP2O01cwJqKjimJ4lmO14xejfEQOs7pm9bwMN
-	 VWH1TX3AHxNZ6qQOFwhJ+dctH01qsWyg/P/pfFd8aZq95fJVPI9Txjsro7NksxOTcTu/g
-	 2k76DeuZhFMEqVMqYAFEsh9MPeqYpaxvsELTUM7ifQgnbpWbj3tsUHrg0JEko5b4m6xrt
-	 Rm5x/RgcK/wyEKI8SjgpnB4GgPjr96FNnW9Y+i16xEVvFQSNPX9m0SfMFPgIv1D3Y+Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796314716;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=8nOF/NHEW4PLxUnnBWFr5OweSVG320SVnWlusxDqalc=;
-	b=fAD6HMcQLSlG+4gbdBO7kFXr3J8/sYZZ8FRLu1lwhh57PSfRBJVde2XnU4EmH+vaGvQi
-	 l+MqPUHMYWHikGxZMORko/GaBRH7IydpEk/S/RAxf2DPuk1dcMWcM6tk2buTS8y5b03Nl
-	 CsdBrLPxLV679MPLYq3xihONtZVGBfsGETjIitdWsRWksOngVPtYQ7leet3I55VEPd+el
-	 BwBbn6qTmMA/DAAGnkl5D10gfiBLEpWkoA9ca39YBzKL1Ut+z5lmm5Kz35t0GOtrntivD
-	 TH2h6Bej0Jhw0opGt+m3+EdYkVFJrZ8cSn5Ij6+LT17wkFX9iyc3GHSyrG+TKSRImmw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=exWGV2dP;
-	arc=none smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796314756;
+	b=3/92qAJL6Gp0EKKU466YFdnPHmL1QQ5tp0dy/UdFirfqVQLC7VaucYAxMV+oAgXprKX4
+	 OlszM5Pp8C6Z8zUV6qNu+YcZ3EuJP8V6dOWr/c2Nu9b9eEvZ8R4LzdpFrZ46+owXw/8Ni
+	 d0WttbDdPEuMG6Esg154yoHk9Qi4TGBjPEaKQ0AvSwrJUjoZ44QuXdEJNHQYIOG2fWyFn
+	 FMh1n9UabW2gaqdJ/XtfUVUhGsY2tiuT2DVPUSoxBmEbcz22JVYlvfSHEGxmbTOArBngU
+	 e+55m1pnujTbbS2HO1UPzOwBsirZYhQwixEJTReAiKIdUwviBnjicKrkWBSKll8dzcw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796314756;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=jYJw3O9FIMrJ6bEdlbZmHzEiLf3ZMSYoLH5BbL+MVqU=;
+	b=V2FMkULo0M4EmoFPgELiqTQxU1+/eMkHlbILOrgbLII6+xFUnhwTJkg4aCpkfPn7X4+E
+	 PMwf1AK4wzGd7VpgUqpFrLcw1TEdBR2nRG21RsCBI1wZjzjTqB9//0+65GG0bLosuzAmg
+	 EtFCYg79Jvaw4X3GF+2XTNPR05PwYh0mFYjf9KihQceBV4unJ7PNpHbgpSVC4lufR+l9R
+	 gG7n5ma4v8GU9mfumroTWd3hkq/i2E3nEpIhtBCV64yrEyLJodEQ+2aGWFfaQcrCyiS3b
+	 vjiY6v5zB1FW3Ce8YS8Wr8ST2bARq5cW5Pfynx+hpaSfZT65v3iqsCcE+t4Q/cFGyTA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ryhnJMNN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.49
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013049.outbound.protection.outlook.com [52.101.72.49])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94481606A334
-	for <linux-arm-msm@vger.kernel.org>; Thu,  3 Dec 2026 16:18:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94481606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A16D606A330;
+	Thu,  3 Dec 2026 16:19:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A16D606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=exWGV2dP
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c525857cddcso3531366b.3
-        for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 08:18:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796314715; x=1796919515; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=8nOF/NHEW4PLxUnnBWFr5OweSVG320SVnWlusxDqalc=;
-        b=exWGV2dP3HOCRnKl8KJJoArKUYvvra4dGDAedSAA2jbet2If5QMNrbSw/q7hIJEUdt
-         ka8lVq/4p1dF5QIQI82TpmCx3cVOCwDlLaIKGwawLghfnw1NqD7aHeXIR66nfS8UQ7mv
-         FDu1DPB00CZz5JbkvsXrUe5qYEYD2oPNGPvWOrOSNGE9o1ud/BCwqPx4tCT3l8uZ/Ixw
-         pdjoiPHrSC742j1B/6/O+KYGmXJ+JJVC2kbScQ7eo5JTujkwD1shUh9U+x1x7fQlj0bh
-         4V7v5b/EZbLOux8FZgxQnHR+l5dRBLzM8J2WSSII/7y8Ea/nVGr94uu1+dYu1yEoO+Rb
-         ioUg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796314715; x=1796919515;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8nOF/NHEW4PLxUnnBWFr5OweSVG320SVnWlusxDqalc=;
-        b=YHCz4DsOgFt4LPw1AuqX13bcVZmHB4VKn6XU/gBH887TTzm7L9Sv/UEwEfAbzwWkg5
-         pL6l4oeh8idtBr5EWKWd58Ffi33vycqdBV8YH4IzJz8UrpdrUJiz230FHjM/4qixAXA9
-         kkqIW6k7ZyWQ39LkNnw95AwR9A5CK5pdSIH/xnErWKm8hvymBv+9AzYGEb1Caz5G4/fs
-         KQLXkfyiDwHG938WVETayjsaSkSsGXtyyL+QQL/18Ga1jmkIMrBUsHMjge5IbfnL0By/
-         hpBNR+jSM0FIGf5V5l095rHAsOaxqPT1akRU0GxX9iJEzOkICjZbt8N1KCU2Rak61iwk
-         eatg==
-X-Forwarded-Encrypted: i=1; AL+hErHuJ+g10CxYW30Tdgoea6iPjCZSBqMsrdVMIZT6WFxJHfAV1d5YkY1vWmKxtbctfXT5zbApqUZUvg1DE2NV@vger.kernel.org
-X-Gm-Message-State: APuU4Z/biKYSqroocqwT+93ENB+HGSTgaiw4tXmtqxHjjN2FNPzvqr4p
-	3GIu6TBMbtMziPhWs2Fkw4pXm9Z2An3vRIhqluzCbDq6SimEgg4M8wwUV2Hi58tfNCI=
-X-Gm-Gg: AZFdTZdKnjm5s0dDxNDICTAxB30PErWevRu/0AFqKEVZd7o70rAEyFegufj9mN33egb
-	hgsUT1aZJBETGjA7pQIgLI1U78p7BM3ORoZtWtX3rGuXwpn/vSPsrw9OLO2uLkb3SEzxOEz2fk8
-	dYjiK21K9qj9Y433jKRX67bB6n0KZoIQf1DWTKAZAyPMPKprlGrG05Qdi6eSMDXYd9iyQM11CWl
-	HgSsxiAMpzR1l4KoP+FJ+Gdxwtlox1icQOEMIXGCON/3yaiVFIb/sSUB4aOxaokHMRlBRo1JTRp
-	/ZTE2wp4NVlJelVpRbfDEwyfYcTTwwNjxI9n9hCOe0w6B4lgSuhh436D8QVlCafqdxNV2WUqHYS
-	6Brq+2eT30n6xeqcDrNFmQfBoKXpR5z+t2ZrihnDzlcK/ZCPWLFzmLIT3UwHHBOk1eFctYTXY67
-	kf+sF1eqMFtzVX6NjCNA/goxG55MpmNMGgRjqPJ4bS4Ocw8x6wScjc45Owog65LWL2k4auO1TQm
-	1ARNv4K2f3d5oGoMIheSoq0jKC1808wNxnOE20btTVvh5j0IZG6pgO65IdpSFbGiFIlGt7nc7bH
-	9EISUITHnprFpgoLwxNsVhfVKjiBoPIrd7MVVvpOUJxQgLSA
-X-Received: by 2002:a17:906:eb15:b0:c24:4128:c19f with SMTP id a640c23a62f3a-c513a5ed086mr2687193966b.11.1796314712620;
-        Thu, 03 Dec 2026 08:18:32 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afecbb5sm1470591466b.71.2026.12.03.08.18.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 08:18:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ryhnJMNN
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=QvKFv0XlpW4JKxyjkT/2/Q75iCw/fX2wED2Tc7exLKRucaqpdoKAFCtapHtgrxgfmfGuXVwwTdK4EEPgrGibgC1Y5pIQxux9O+g/vwOwvR+PetPK95PTFkQvKsrbtQBBueSjs2tSLd9nFMEqzJVvLIafKKGbLEeLnB/Yg5Elu7/l0FCkVqb9j/Uc015+nTYeZ/zIy+wSrJI7NvyPbiOM3YelVwIkTu7IIfOXHr433SlChLh8DDVXOQpTKabsH03b/CM6dgKy74wWt7ITHCkl+cUME/N6T7rv/ab3KwtuuSMz7jdtsKkB1yLNhtKw8wEBY10vU2niqKdi7mW7F5NG7A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=jYJw3O9FIMrJ6bEdlbZmHzEiLf3ZMSYoLH5BbL+MVqU=;
+ b=Ve1OwBnxkIyuR4U3+NhswKKtmGqA1u3v6iYh27Jy6RIjL390DtGO2oiZLjp8ZZn/Su7BD7OaPeZMk1KgjnDYgqntnRSh89rkE5Oy0XJhl8516yqHTH2gF2q6hzP3kVomTISZWZe6IpzEyUrjMW3Camc1GckTJhox4t6aeY44ZOSk9H9vOrjCRNI3YvK9O67QRIbKWVrhe/nQ7oLD5dZF3W5bLgoJk5Dsb4BjQIuxiP/yJsbah+o+iIX5Fr0CUCBDAdrJaHhVbX1Cv7gDx0ONHSvN8if5lYPpHDnjyslhyWkEvGlY8x1Fcj9kN/7RxtcctkpvameGfQ7KyLwc6J1FKA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=jYJw3O9FIMrJ6bEdlbZmHzEiLf3ZMSYoLH5BbL+MVqU=;
+ b=ryhnJMNN8egI8WPtWdvwHaz8VjQhwr4zECQtrkLgmrULFweL20oqP4txz4OP88mVR9KM3jQ678ivqfqlurO7dTF0x3UjNccFQfuuMePx2J8ew/gN9+PYMsmSsEKxohQiLDEBD1R9Td3fp2Sj25PMXmC92RVAJ/ibx2EtHVzT6GFfV7oOxcu+h7T7lsOu6kPFERSYejQ3xSiIgRPtEoLmLIFXAYAfEQH8BKTpLmK7I5XQThwlDIy19wMnLsr0IvDFtiHQ1NJVf5ujwUfwD9A870gkCvoxWGG/qTYPmc4V3JlJzf8B/WVw2IkGNaRIGp3+cqJwlUG2N2TajWA10FeOZQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by PA1PR04MB10441.eurprd04.prod.outlook.com (2603:10a6:102:447::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 16:19:11 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 16:19:11 +0000
+Date: Thu, 3 Dec 2026 10:19:00 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+	Stephan Gerhold <stephan@gerhold.net>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Sergey Ryazanov <ryazanov.s.a@gmail.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
+Subject: Re: [PATCH net-next 1/3] dmaengine: qcom: bam_dma: report residue
+ for completed RX transfers
+Message-ID: <axGWdAF-wBmvywQW@SMW015318>
+References: <20261203-qcom-bam-dmux-qmap-v1-0-abc2e80a03af@oss.qualcomm.com>
+ <20261203-qcom-bam-dmux-qmap-v1-1-abc2e80a03af@oss.qualcomm.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-qcom-bam-dmux-qmap-v1-1-abc2e80a03af@oss.qualcomm.com>
+X-ClientProxiedBy: PH0PR13CA0024.namprd13.prod.outlook.com
+ (2603:10b6:510:343::16) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -89,122 +107,164 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v4 3/4] reset: toshiba: introduce a TC9564 reset driver
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Jerome Brunet <jbrunet@baylibre.com>, Alex Elder <elder@riscstar.com>, 
- sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, 
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
- andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org, 
- arnd@arndb.de, gregkh@linuxfoundation.org, daniel@riscstar.com, 
- mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com, 
- fabrice.gasnier@foss.st.com, alexandre.torgue@foss.st.com, 
- marex@nabladev.com, changhuang.liang@starfivetech.com, 
- linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <c81b6076e3c9db151c033850df90dbdace78507a.camel@pengutronix.de>
-References: <20261201160810.2422466-1-elder@riscstar.com>
- <20261201160810.2422466-4-elder@riscstar.com>
- <177dec54772e01a5ee48feaf27fc600f7fd4708d.camel@pengutronix.de>
- <179630588443.3767986.11954138491151588195.b4-reply@b4>
- <c81b6076e3c9db151c033850df90dbdace78507a.camel@pengutronix.de>
-Date: Thu, 03 Dec 2026 17:18:31 +0100
-Message-Id: <179631471105.3767986.8257648807787287380.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3996; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=Pfl+Ftp+cD6RTiMWGGKBeOzl5ZTYC/6wvq+Va/h+n+A=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmC08KnbAmP/249b25p3tyNsy4/02wqv+wuqsX249RzZ
- rt/9vbRHaUsDGJcDLJiiiw13NXi7yS1vsyarnMbZg4rE8gQBi5OAZjIzgeMDLd/TpFx6dp1TD1A
- MoWzlyvL9d5G5obSVQ1Fyw/dVvnUPInhr/AStU/dJiKR2dELm/9GtFbvipwfXGM9vTCuKeS54+u
- TLAA=
-X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
- fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA1PR04MB10441:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7a47d818-f184-4813-d048-08df51592a37
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|23010399003|1800799024|7416014|376014|366016|4143699003|22082099003|18002099003|56012099006|261022075727099003|10067099003|11063799006|261026121527099003|261026140227099003|261028144727099003|261021121427099003|261009223027099003|261102123227099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	/sFqWnRXucObYvO7q32VD/pbIR4PVIZOdEvOm+BiZwg1Nb2jPKQ0ZMBRIKzFQ08qqhSaISalm56303+7FJCuhrz8FwmBm9fShroD0TECOVHgpbeuaR1fxu+81cijME68hEQXE2059yA8fB5Zt7rdKm7/QIP23sWfyjn8IAK27xYruLMXb5ttJuA7AeHEMkRSrD3nSCLo3+oR7noAijzOmtRisNFh7Mbc5hDgMi9QpRebzro3qyerC+bic3rroMYsPNiAo2dsPXQAs8tmfTM0FvbgUPdJ4nEB93WODkNo4vRF69emnVj+x4PnsvdaU6cK+aLFotVTrDPVRfHg+CsLc4RUvguanmir/KGe1qt7/2oOyoAOKVKQyq1JoRXtlyQQZZxNw8ETqptFCnWPCiKvfm01RmWYLwaC4pHsDDTckKnwzzgqAWnRL5S2aFUzlDDYbjhiT6oBGZ/IutBCyeP/g8KpiE16hES8Wu8eq8T/CE+30pl02CCmdQv3bQsrGT9p5QnUJOhN9PFBHUAvzqvMQH0lWnWiLpybTOw10/MrYmAR75x3Izk8tNeGDTUOIbM6QptFXAYSnKd3Jw3aVDIcjZYRDvw4EdhcpChiNQC10gjl8f+8v7TBWazEZAdPfWeZ/cFTbZtKHsiCPefdC3gqRxyXTUxfGAKBBeLudsGdbO4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(1800799024)(7416014)(376014)(366016)(4143699003)(22082099003)(18002099003)(56012099006)(261022075727099003)(10067099003)(11063799006)(261026121527099003)(261026140227099003)(261028144727099003)(261021121427099003)(261009223027099003)(261102123227099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?tlVf2B9jPP1PKtfwuT3UVSapihgw6gCKG9AT0cDwk1c1xcxGcgmkFm+1kQh+?=
+ =?us-ascii?Q?q42ph6QsG9wmmYiiQEP6lvb6cKFu8VD6ai4C1XOcB+/sIzs4bxVaPbenieSa?=
+ =?us-ascii?Q?CyVJRSGs9T9btKPqyn6y+xkba4qODBfq1TSVodoQDCj+eOb2YtD8oNuQenv6?=
+ =?us-ascii?Q?0ZH26NKIR1jUrdg5AOPv1c7ErY0biMCUPGy2iJFy0AhdqQIp6fis/qMmls7y?=
+ =?us-ascii?Q?LwvAarpTxfCkiDTKzWVKeI2/duSMGpP8qm3hcla+CSQqLE4PzhSA0VvKdDLE?=
+ =?us-ascii?Q?bukrOSELm/qUSHLPpXEmWcwaYhaFXFLFrkKYZ6fUXOMm/pVEabe5EUxMHwTv?=
+ =?us-ascii?Q?RC1ncgr/wIR8BogOj+VMZGkJlFhHiHTHZIVOqcz6MxSqjSvVCkMIg2kmz0uw?=
+ =?us-ascii?Q?lQx3sHpbGptNAYZMxfYPk9z3359Y7RSk9YQ4hB/ymbd4rXxoDvRPV2ALisMb?=
+ =?us-ascii?Q?WCyP/kWN9WrJzhjAQyQ1TxDh9fo/s+IMHVWiC50WCm1Dxo/V3kyeacj4WOmK?=
+ =?us-ascii?Q?hVLv0bGLYsxVYWMrbw2oW1Xhn6/ZxO1icqD4li8dpc+R5VShdaGbiZ4QGEYd?=
+ =?us-ascii?Q?+Q5nbxtVkgH6T+AY02lLQ86l6er8g9ZXYY9fb/egx5FNY3nQyatn4SJHCTbd?=
+ =?us-ascii?Q?jhbbDIc8X9Ytd2CXTrAce/pbBN0IiWMrdl6rCRV5jxE50CSXGlAe0KRj5p73?=
+ =?us-ascii?Q?+RADJUJhLwzSFQt7csMetenoMhObR1HzQ51aKNmMRbQEwBgC9QFgXgnNLSnP?=
+ =?us-ascii?Q?u+KfaCDp0V4FfWxnOzIF8EgaJ9chSwWYz2zg/do2t9VXkqvJ1pz3roYlvhda?=
+ =?us-ascii?Q?YTezszc6nx13adT1CPhLyCXjFbILHtpjhFrOtWw3VTMrjCPOV0Ds38dDFwC4?=
+ =?us-ascii?Q?8GlUPhLrCWh6V8hYY8obdNAaydVbSiRr5JojV5SBnjAMEsgAp6NI2m1z+VEs?=
+ =?us-ascii?Q?SBnYfBLx/xGah+Q9BUqXByTiFw19JtXLPw1DwFK7sCribpkUZqbpLJqc62T+?=
+ =?us-ascii?Q?fHwbKsDu9ZsV3TE0JME/5QcJbL4+mJKCWk+HYd3d1EUJIc7WrAdAd+kZnkfl?=
+ =?us-ascii?Q?BFx1UUhOFiRfLMhe0JmMJjBtruLIUUPRvehHSYygH9gnizTAVNvxAXZ10ebY?=
+ =?us-ascii?Q?cDtVa3RqrKIa1mgwz5Fq90vwXuFF6zz0rd3hkdbvx6koeG+Q90SQjq55w4tN?=
+ =?us-ascii?Q?LbA9ayyrcF5I/nG4TKWRWAXdc6xQ9cBLPMm4U24SMuQ7WVUMMhkGJqC9roty?=
+ =?us-ascii?Q?GHv7/mVetb/p4VCFc2zh9deVpTEOc/mMrcc2NMLrun3Rn5seWKTocQ8W0EeZ?=
+ =?us-ascii?Q?Y6JHwfhGIW96xSfJKc6LypVG6WG/2ePbK0gXIoeX1B3wKX/kDSfOgw5QbIQK?=
+ =?us-ascii?Q?xFa2n83CJ0lKNhTKcjPPvKr8bqB7X8LjGLPNNZZlOugPjwHbG0rQXMLUQstV?=
+ =?us-ascii?Q?STwBJ9pWpCTRcqxcsxRQbFzK8vcWfJBex51MdNufBxTqfJl7q8ATqCEDkDev?=
+ =?us-ascii?Q?wKVnJ9Sbc3vtMlEJihN+SFPSZc3SqiuyJt+NTNej+ZyDnmQVyelrkE0+JGqN?=
+ =?us-ascii?Q?7n8/QmJG6ugP6IqeGF7FR12qu1BMnXentlJXz9CubWCTOeZlP0waML9G9onf?=
+ =?us-ascii?Q?sSe5uNnBC0mxjTjMnw/U0J/i2hcOl37JRQ8ds7vrk/jIr2C/RpsAOAp07u+6?=
+ =?us-ascii?Q?ejDq7uX7VHk0KRjt6zAXy8YTdy+wJOXQs/lBJ649VT4wISbBHJTJTRrsXwmg?=
+ =?us-ascii?Q?B+jmgML2wDvi4x5Y2cXC29ZfqAazl0UB0yjv7KfaXrd/KCMEldIL?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7a47d818-f184-4813-d048-08df51592a37
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 16:19:11.4488
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: fVe/MN1wkiEWb+VKApfifn3ujs/Cx29g7fROZYReI5eN/EuK4CedVqV3YS5ReppQgUIn7ln3J5x4Gn8r8Ay9ovxgwdbrXwdokKIpeLh1k1XogKwD7F+P1zIbwXLil051
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR04MB10441
 
-On 2026-12-03 15:56 +0100, Philipp Zabel wrote:
-> On Do, 2026-12-03 at 14:51 +0100, Jerome Brunet wrote:
-> > On 2026-12-01 18:11:39+01:00, Philipp Zabel wrote:
-> > > On Di, 2026-12-01 at 10:08 -0600, Alex Elder wrote:
-> > > 
-> > > > Define a new auxiliary device driver that manages resets implemented
-> > > > by the Toshiba TC9564 SoC.  The TC9564 clock driver creates the reset
-> > > > device, which will bind to this driver.
-> > > > 
-> > > > The reset controller uses two registers to control a set of 13 resets
-> > > > that can be asserted or deasserted.  Only a subset of the resets can
-> > > > currently be managed.  The I2C and PCIE resets treated as CRITICAL,
-> > > > meaning their state should never change (and any attempt to do so
-> > > > results in a warning).
-> > > > 
-> > > > The MMIO region containing the two control registers is mapped by
-> > > > the clock controller driver, and passed via the auxiliary device's
-> > > > platform data.
-> > > > 
-> > > > The reset driver should normally be present whenever the TC9564 clock
-> > > > driver is enabled, so have the COMMON_CLK_TC9564 config option *imply*
-> > > > the reset driver's config option, RESET_TC9564.
-> > > > 
-> > > > Co-developed-by: Daniel Thompson <daniel@riscstar.com>
-> > > > Signed-off-by: Daniel Thompson <daniel@riscstar.com>
-> > > > Signed-off-by: Alex Elder <elder@riscstar.com>
-> > > > ---
-> > > > v4: - This is a new patch containing a new auxiliary driver for the
-> > > >       reset device.  This code was previously included in the clock
-> > > >       driver.
-> > > >     - Checking for attempts to update "critical" resets is no longer
-> > > >       done at assert/deassert time.  Instead, the reset controller
-> > > >       defines a new fwnode_xlate callback to check it at "get" time.
-> > > >     - The spinlock used to wrap read/modify/write updates to the
-> > > >       reset control registers is now handled by guard().
-> > > > 
-> > > >  MAINTAINERS                  |   1 +
-> > > >  drivers/clk/Kconfig          |   1 +
-> > > >  drivers/reset/Kconfig        |   7 ++
-> > > >  drivers/reset/Makefile       |   1 +
-> > > >  drivers/reset/reset-tc9564.c | 190 +++++++++++++++++++++++++++++++++++
-> > > >  5 files changed, 200 insertions(+)
-> > > >  create mode 100644 drivers/reset/reset-tc9564.c
-> > > > 
-> > > > diff --git a/MAINTAINERS b/MAINTAINERS
-> > > > index aa52ede9a1aa3..8fe319f72eace 100644
-> > > > --- a/MAINTAINERS
-> > > > +++ b/MAINTAINERS
-> > > > @@ -28744,6 +28744,7 @@ M:	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-> > > >  M:	Alex Elder <elder@kernel.org>
-> > > >  M:	Daniel Thompson <danielt@kernel.org>
-> > > >  S:	Maintained
-> > > > +F:	drivers/reset/reset-tc9564.c
-> > > >  F:	include/dt-bindings/reset/toshiba,tc9564.h
-> > > >  
-> > > >  TOSHIBA WMI HOTKEYS DRIVER
-> > > > diff --git a/drivers/clk/Kconfig b/drivers/clk/Kconfig
-> > > > index a3d89c55f17a5..c78c5a817adec 100644
-> > > > --- a/drivers/clk/Kconfig
-> > > > +++ b/drivers/clk/Kconfig
-> > > > @@ -187,6 +187,7 @@ config COMMON_CLK_CDCE706
-> > > >  
-> > > >  config COMMON_CLK_TC9564
-> > > >  	tristate "Toshiba TC9564 clock support"
-> > > > +	imply RESET_TC9564
-> > > 
-> > > I'd make RESET_TC9564 default COMMON_CLK_TC9564 instead.
-> > 
-> > That was my suggestion Philipp. Both are Ok Kconfig wise
-> > The idea with imply is both reference are on single side
-> > Both Kconfig and driver string are on the clock side.
-> > 
-> > With default, the Kconfig ref in in reset while aux driver
-> > reference is still in clock. It feels a little less neat to me
-> 
-> If you're fine with this, I won't object. I just got triggered by the
-> optics of a "reset:" patch touching drivers/clk/Kconfig. Because of the
-> shared dependency on patch 1, I expect this patch to go through the
-> clock tree anyway.
+On Thu, Dec 03, 2026 at 09:40:52PM +0530, Vishnu Santhosh wrote:
+> For device-to-memory transfers, the BAM writes the number of bytes it
+> transferred back into the size field of each completed descriptor in the
+> FIFO. The driver ignores this and always reports a residue of zero, so
+> clients cannot tell how much data was received.
+>
+> BAM-DMUX needs this, because the modem can send packets whose length is
+> only given by the size of the transfer.
+>
+> Read the written-back sizes when a transfer completes, and report the
+> unused part of the buffers as residue through callback_result. If the
+> BAM reports more bytes than were queued, mark the transfer as
+> DMA_TRANS_WRITE_FAILED. If a descriptor other than the last one is
+> short, the received data is not contiguous and cannot be described by a
+> residue, so mark the transfer as DMA_TRANS_ABORTED.
+>
+> All existing users set the plain callback, which does not receive the
+> result, so they are not affected.
+>
+> Co-developed-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
+> Signed-off-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
+> Signed-off-by: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
+> ---
+>  drivers/dma/qcom/bam_dma.c | 53 ++++++++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 53 insertions(+)
+>
+> diff --git a/drivers/dma/qcom/bam_dma.c b/drivers/dma/qcom/bam_dma.c
+> index e62e411dc8f8b24ecb9443b0c7eafb73ecfe8f01..b5d661b9af3df05ebd1ef909dea66a98ba938915 100644
+> --- a/drivers/dma/qcom/bam_dma.c
+> +++ b/drivers/dma/qcom/bam_dma.c
+> @@ -834,6 +834,57 @@ static int bam_resume(struct dma_chan *chan)
+>  	return 0;
+>  }
+>
+> +/**
+> + * bam_update_rx_result - account for bytes received by completed descriptors
+> + * @bchan: bam channel
+> + * @async_desc: descriptor whose hardware descriptors have completed
+> + *
+> + * On a producer pipe the BAM writes the number of bytes it transferred back
+> + * into the size field of each completed descriptor in the FIFO. Report the
+> + * unused part of the buffers as residue, so that clients using
+> + * callback_result know how much data was received. Only the last descriptor
+> + * of a transfer may be short, otherwise the transfer is marked as aborted.
+> + * Clients that rely on the residue should therefore use a single buffer of
+> + * at most BAM_FIFO_SIZE bytes per transfer. The residue is undefined if the
+> + * result is not DMA_TRANS_NOERROR.
+> + */
+> +static void bam_update_rx_result(struct bam_chan *bchan,
+> +				 struct bam_async_desc *async_desc)
+> +{
+> +	struct bam_desc_hw *fifo = PTR_ALIGN(bchan->fifo_virt,
+> +					    sizeof(struct bam_desc_hw));
+> +	u32 i;
+> +
+> +	if (async_desc->dir != DMA_DEV_TO_MEM)
+> +		return;
+> +
+> +	/* Read the written back sizes only after reading BAM_P_SW_OFSTS */
+> +	dma_rmb();
+> +
+> +	for (i = 0; i < async_desc->xfer_len; i++) {
+> +		u16 expected = le16_to_cpu(async_desc->curr_desc[i].size);
+> +		u16 received = le16_to_cpu(fifo[(bchan->head + i) %
+> +						 MAX_DESCRIPTORS].size);
+> +
+> +		if (received > expected) {
+> +			async_desc->vd.tx_result.result = DMA_TRANS_WRITE_FAILED;
+> +			async_desc->vd.tx_result.residue += expected;
+> +			continue;
+> +		}
+> +
+> +		/*
+> +		 * The next descriptor writes from its own address, so a short
+> +		 * write before the last one leaves a hole in the buffer that
+> +		 * cannot be described by the residue.
+> +		 */
+> +		if (received < expected && i != async_desc->num_desc - 1 &&
+> +		    async_desc->vd.tx_result.result == DMA_TRANS_NOERROR)
+> +			async_desc->vd.tx_result.result = DMA_TRANS_ABORTED;
 
-The reset patch shouldn't have touched the clock part, if the order
-had be been right, as I pointed on the cover ;)
+Suppose need break loop here. Need check following desc.
 
--- 
-Jerome
+Frank
 
+> +
+> +		async_desc->vd.tx_result.residue += expected - received;
+> +	}
+> +}
+> +
+>  /**
+>   * process_channel_irqs - processes the channel interrupts
+>   * @bdev: bam controller
+> @@ -881,6 +932,8 @@ static u32 process_channel_irqs(struct bam_device *bdev)
+>  			if (avail < async_desc->xfer_len)
+>  				break;
+>
+> +			bam_update_rx_result(bchan, async_desc);
+> +
+>  			/* manage FIFO */
+>  			bchan->head += async_desc->xfer_len;
+>  			bchan->head %= MAX_DESCRIPTORS;
+>
+> --
+> 2.34.1
+>
