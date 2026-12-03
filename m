@@ -1,56 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796268725;
-	b=NbO4zzHnPyDV/XyfMEljkvNW0XK8LBUR7S6RTwljqYJT+9kJmUvW6nHN8MRu6cALtwZa
-	 D0gVjVVnpRhwHXlcexiVqFZIRInViuWYHRxsnYOAV27Iuf6r5Clbxs5l7lcr8SxvquDdJ
-	 OENrzQZWSGzFv4O3ZcUWT0iu16yzaKRbxj+aq1JP0Yr+H6j06vetv1bp4ldmZcU/8h7Qz
-	 wpQrHyzuWaA0V+6UXoNmOZRCFh0O5eHCzSFZcpsV8aS0LAjRGyo21FZsDDvHvwdidlkey
-	 7Jdo8jG/Czgvzxe5uht4OCw2RL3tbQQqHfFgG3zAJ0kxQbhEYSLsG9Wc1zVSfF5OlAw==
+	t=1796269733;
+	b=r7uJyD1FF0AJ4k5rc7mpm46yP8ME8285fz+T/RZgZQ++/rMOaIwcXna8xjMYKfjbtx66
+	 wIUeR9RsQ+D8ygR3ZQJUOYjprAVbwP+627NzY5RcFp4PNvHj+PXKdTrDw78cU2w+6qkLR
+	 ZE9Zor8zmf2OScy1xeRCtVBqCZjNhgRJw00AWqbsa7AQV9HkQAxuWf0KIHZ+Ydihdki9P
+	 zy9gckXe4iRlWvxrtWMv6obh85A5yZpzOVCU18Yl10cG4/YFrLJ+w4fN2/y62Dn6N8Lia
+	 ETrx8He9jeWZKXV5+hp8aEAw36uYCKYJ/aDy8oZdy60RpWdDzXvGaxUuIedYIGYCQsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796268725;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=RJ44f+CIfPDwRFde2SKZmAaesM2XFwJ2V2P5sxODg0M=;
-	b=3rQ6aVHL0G88ikdIi7eKcdOONwbVFIJV6JO03Hq/uCweZVfdI/zkqSmhsF9pKXmn+eLE
-	 J7Z1zzHaSK48mL9fstwLxrESAr/8N1ScElL4wsY+F0sc5ZnQ9rdoTsHdkdVwt1VgdE5u3
-	 qHeozfGJWZAKdnmf9aql/8qkKCV2t/mF1AP3GWbkN8QvY5I1J7jJaGZ3GSJIYPox7+lE7
-	 /SFg/ZAaatBGmYQ1yvhRRbI7fhlNz2ccUZ0fVXvPZk+p2DgLuoTaRdSvYMwS0Yn6O2cb8
-	 /9ik0ZcsmDKy5QjWJu1flehnOMe/ht9wL7Iy6kMe0jPqJqTnWMRxmwbq35vaAkBxdXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269733;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Xg1yhZaAdOFSoLZtFsa+mEwiJwYvJOMLKYjuaC8jsDA=;
+	b=WWh3oEgK8zW5iGe0Yiine12H/2xKo5FjptdCZv5D/8+r37eO9m9XhH8V2PwQXRiWaYWf
+	 DSUfVd1CZHucWa+IERP8BzdzAkZG9XwSOm7yo6F6bRK0agXEmgQBMqCoKbeL9yaibw/FU
+	 HvqdexEBtJ+6B0eDq5fbWbsPlxqlO6lEOENsJwsqseBWxQL286TN+ui7DnhK++1y20YT6
+	 5YNpEayJTVQF2bEeOdavcjt+20I69qhIKyEgQtWte6ScRGZH/sK+Hyuvw10Eg9JgQL8ER
+	 KmU8pNmOcI0ZQ2x8M2cYZg74AMAuejQYP3A/qxpD7/oBHApWJHKafe+mMckWZJf2/dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9MhIMIi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RRI46APv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E671606A335;
-	Thu,  3 Dec 2026 03:32:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46EB0606A685;
+	Thu,  3 Dec 2026 03:48:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9MhIMIi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F26C81F0089C;
-	Thu,  3 Dec 2026 03:32:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RRI46APv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8EE51F00898;
+	Thu,  3 Dec 2026 03:48:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796268724;
-	bh=RJ44f+CIfPDwRFde2SKZmAaesM2XFwJ2V2P5sxODg0M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=C9MhIMIij8a7h8V3TCrCBh7rYiI/HGXHrwxInfGUanxqHsyEJmrh3fPZxeQYpx9tE
-	 llg8F8+4geFdk68Zpg9+KmcYSMVCvY5LH9bgxGRPXPGYf98IfTIxuxwxmP6NzubUJC
-	 QnygAgLRNzigj1+sP4CGZ+TBdRbHeptPJkbh5xrvBfFugLRNKjjJAylp+QNPugMZqw
-	 Ydmk6qZSA1LJkVLCja+TYw53d43clb8JNU25Xdy4rCpi8VeT5u1NpslzBHsAZa+8fp
-	 EKnL33uC8JmlOlpSi9+A5B1sa2WrLT/TqJL/ELeQ2TZsnJR0YjLBSXlG9SPvMylx+E
-	 XJNog/HvdfQPg==
-Date: Wed, 2 Dec 2026 21:31:57 -0600
+	s=k20260515; t=1796269732;
+	bh=Xg1yhZaAdOFSoLZtFsa+mEwiJwYvJOMLKYjuaC8jsDA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=RRI46APvJzyPiBDg0E6O8IrNnPpI/8CL3DbnpCOII0CQOYpMODAKmqgCsPSM0W2fZ
+	 i0BG08TJ9QJxUGXtnu+6ed7IMdAMfNkBUFPbf1c+FkQMumpCY1GnJSgx+BL6b/Isb2
+	 fKnegralP/Z7OwfLbkE0wlC5fyVRji0QxGgD86L+A34ryfspiCRvvyR+ngSgF6ZgjW
+	 fohM+zfD33AtEmO3Gj69UAebyw+JO/s+S+N1v/XtvtvgpCE0dpjcfcA1Rwbnvss/tZ
+	 46pxB1LAtUr5/VI0BeQwP8p3RU70uw5UMzOHHLMZLjBQYvhukYuzfz4+qS0XorrHiT
+	 otfHdTO/jZArQ==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Bartosz Golaszewski <brgl@kernel.org>, devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: nord: Fix GPI DMA wiring of QUP SPI
- engines
-Message-ID: <axDifvgQfaRaZ2Qk@zenbook>
-References: <20261118112407.103412-1-shengchao.guo@oss.qualcomm.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Akash Kumar <akash.kumar@oss.qualcomm.com>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH] clk: qcom: gcc-shikra: Use retention for USB power domains
+Date: Wed,  2 Dec 2026 21:48:21 -0600
+Message-ID: <179626972577.564856.10860094564185181006.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261117170854.3257471-1-akash.kumar@oss.qualcomm.com>
+References: <20261117170854.3257471-1-akash.kumar@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,23 +67,27 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261118112407.103412-1-shengchao.guo@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On Wed, Nov 18, 2026 at 12:24:07PM +0100, Shawn Guo wrote:
-[..]
-> @@ -1229,6 +1241,10 @@ spi17: spi@88c000 {
->  				reg = <0x0 0x0088c000 0x0 0x4000>;
->  				interrupts = <GIC_SPI 585 IRQ_TYPE_LEVEL_HIGH>;
->  
-> +				dmas = <&gpi_dma2 0 3 QCOM_GPI_SPI>,
-> +				       <&gpi_dma2 1 3 QCOM_GPI_SPI>;
-> +				dma-names = "tx", "rx";
 
-arch/arm64/boot/dts/qcom/nord-ride-embedded.dtb: geniqup@8c0000 (qcom,geni-se-qup): serial@88c000: Unevaluated properties are not allowed ('dma-names', 'dmas' were unexpected)
+On Tue, 17 Nov 2026 22:38:30 +0530, Akash Kumar wrote:
+> The USB subsystem does not expect to lose its state on suspend:
+> 
+>   xhci-hcd xhci-hcd.1.auto: xHC error in resume, USBSTS 0x401, Reinit
+>   usb usb1: root hub lost power or was reset
+> 
+> To maintain state during suspend, the relevant GDSCs need to stay in
+> retention mode, like they do on other similar SoCs. Change the mode to
+> PWRSTS_RET_ON to fix.
+> 
+> [...]
 
-?
+Applied, thanks!
 
-Regards,
-Bjorn
+[1/1] clk: qcom: gcc-shikra: Use retention for USB power domains
+      commit: fa1dd94e3c296a13b7fa3a85fa1b99533a50d21c
+
+Best regards,
+-- 
+Bjorn Andersson <andersson@kernel.org>
