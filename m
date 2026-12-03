@@ -1,60 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796302104;
-	b=l3n6zC+R++4neNXS1tLVxlNsbdKOzCCGfB4QJwUSreLhVt4PKvaUGRiQdwwBFl3X6KaE
-	 dQPo8YJyw+bT5tZvjRE/0NAmtvAoyFvMJKWANPFkGZknesNxaY0nMZB0AVY7dq3YS6TlM
-	 Alha0JS5t+YOGlKRdFF7MdQGQqkx0vTE39z9HzH+sOal0lpyftv7Ahs4k+wTK6F1i3ru4
-	 H258HZl0Dg8Vt4ufYC09ev5U99Of5l1M9iVNIuDl/fs7NRWPYuxmj99gLRvXdFXfY0RT9
-	 Pr6P6Bm7YGPYoxcFuCOllygbf52qollfD/PEmBDzHODWbJURgLifi5amomXb2Bq0kpg==
+	t=1796302501;
+	b=JCEyK9ZVw+9CHRLdPRqFG1gtfAiHLuAeuDqzphBH9fAVPKznJWB9efY4S/DjcAiIG23m
+	 YL7UEscjH7BopFsVyiYpL9IguAe46ZAUE1hhGgGJXv7OxQAKbDQF8D7rzaBwUNk744UdZ
+	 FTZfwfsn4Vo7MGeNZPsu5eOBoUShZPtaLC6wiVuTHceMW/cZs7AKXwyzQWmyNBU+fCqqY
+	 1r/efARBiLUr4AgNrzYOfeSxzXZ0eyKKWvoNWRoLyhRe5dd6Bq8DKh2e13ghysuAU38j4
+	 oKSi0p7gqwE6htzy2ypsvLnHTNkyGIZUbw+Z6KNfhIFVMhyZ54EYytykvEU6+aFkq8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796302104;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=soYOQ5PRpbtkCwKdX6yZkdKpguT9OlRbu7HHP5C2sn8=;
-	b=0WrT/BRXeHg0oHu+1Q5C/lyasF4/LbJGs4JUKzJQCbqFJ/lR1KJyI5eoUeCXbHgRUNAw
-	 ES03XYpAKp35zThi0Y40HvgE0440BvdcYp7aKqe0s4evITWl2g1q+Ot/K+0+xPpyr4HKy
-	 mWA48NZ5LMDLemRmHS1KGcxYWx94XBd7RZDJmwKyM3FY2kdAnDATdEmzGJns/YJ/AK53K
-	 e3Fnn1e+Uz/VBzYeC66srTGxYKxKa/ndC+U+W6oKwdi8MVDuIUPVA5AO5Yoabox2/eNAn
-	 nahf/kXl0iVS++S3zEp4STOCeHHcjaCI3Pkx/kBqL4Qak51UftLCxasTMUMdJYkR78w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796302501;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=N3ZSP68w4u6DkoUJ3zzELhbGBCprQNhDWUeCjHzJXM0=;
+	b=q25KGqbdN5rwj8J1VBrNn9vK19YLwUTjDoM71P/VhqFyxacrsyhSqpGPmbeX8u9xT9jV
+	 EpL+KS/2pmYQk8wAqGHaenYPxCdt4i3sa9rlMqkMytvBavh4cKKJVTdRxe7nvElCB6mAG
+	 czx78yo8lAX3TCmDh/McDEtk83f1qnZ/AYKKt9sNk+iA9w0BwgfqLbg7FwrMc4NihkbxG
+	 AUXQIsF9NIZx6BZk6Ue+EkhYX2cgNbELRyaLMRRgaAs4103/+f+NdS6VMkAGyxAN45wM0
+	 LCBZXcuYgxfg9qwwgQk5sB+90flrkJDHxnA5iV8zF+RUuPmgryoeUyqXG0BhDaTfrlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhzyEN9J;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Kv2Iuug2;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MG3rks3Y;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 372C9606A32C;
-	Thu,  3 Dec 2026 12:48:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 340D8606A32C
+	for <linux-arm-msm@vger.kernel.org>; Thu,  3 Dec 2026 12:55:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 340D8606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhzyEN9J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EF491F00899;
-	Thu,  3 Dec 2026 12:48:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796302103;
-	bh=soYOQ5PRpbtkCwKdX6yZkdKpguT9OlRbu7HHP5C2sn8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=PhzyEN9JvOvLjZSGd81+rK664CtUmYh2FvZU3OprE/9YhgUERw1VwhRoITybNFWA4
-	 k7P9ZeIyBMEY8oORobvseb3TDS7UZfRy/Tv4479f8LWQ416EHhow2KkiZYuOm8C0rU
-	 cCluvbTmS3E0nCs1zfmEaYFpUcnWrAqnYTihENH0bWNQTZ/LkJOKiA85gHNkO2RNfR
-	 ZduELpnDihkzDVXc7B6fS8rZoQRBFAhLGyiTDm1SRFGp8LnbSzDkNIPU1+zKv2lsRf
-	 UKp6LENgC+laUqR6ctyXIUTKK/NaWw3ziSDdUUvPlQo6+p2HvOtTPH83cRbfMZrwfU
-	 MwJBJDDUiXBQA==
-Subject:
- Re: [PATCH net-next v3] selftests: net: add tests for the QRTR socket family
-From: netdev-bot+sashiko@kernel.org
-To: muralikrishna2444b@gmail.com
-Cc: mani@kernel.org, shuah@kernel.org, hangbin.liu@linux.dev,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 12:48:22 +0000
-Message-ID: <179630210271.3146.11727363632224442979@kernel.org>
-In-Reply-To: <20261202120303.257866-1-muralikrishna2444b@gmail.com>
-References: <20261202120303.257866-1-muralikrishna2444b@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Kv2Iuug2;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MG3rks3Y
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AGVgh192081
+	for <linux-arm-msm@vger.kernel.org>; Thu, 3 Dec 2026 12:55:00 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	N3ZSP68w4u6DkoUJ3zzELhbGBCprQNhDWUeCjHzJXM0=; b=Kv2Iuug2dxglEsn+
+	p41Qs5wzGHhhjmNdbfe9X8d6EZSIhbnprkRt5N29XYuRDTGE94ugE6fxYpmTYmFP
+	GMz6+vYFNvuO62/Bq0UxU5YVZihWtloJnMUcadfaf7wT6f+J5O+seRgoB4dvXILL
+	AkjqHr+XyS2tCBLBNxkVY1caZY3Y5AilqMDcxfBQnevBpEanbCaUsloqDOxlGQYg
+	JtrPilZ9IARgFFt/NPNrw+BAxjkNtkjlrUqcawxoaSnEy0wl1cWom3MNe3blkUvn
+	2ezavt6S55aqlaOEs3iRxceyMcdlD9pxjJVUELIlFr5FPjzFFJEYfJkbBl3ucmLk
+	tyhPQQ==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb6cnrnqv-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 12:54:59 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-550b1b21674so29846901cf.1
+        for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 04:54:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796302499; x=1796907299; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=N3ZSP68w4u6DkoUJ3zzELhbGBCprQNhDWUeCjHzJXM0=;
+        b=MG3rks3YyYZYtzf7zX91bgn2f4EFF/bUt2o3pCsfwDBPmypwcknCWk5XqWkSbls/8x
+         XNsVT7ZLH0B64xDi6oU1Dv5ARluBWza8LYu3PB3/JVCBEEYE81lVOPhjFUhCj55q7Nur
+         L7DDYz1pxhKNkfnYMJhGYoH9EKXazedZyw0Xz5XV4uSJQND+mR3qRzhVyn6pbOiTX2bf
+         k4uCNP+Tf73+VC5eBvhtwshyzjsHgLqhZ/iJPR8useFykd8H3la2poQx2r28OXkpRLt5
+         NrLB5PDTq91n2zri+1apTIIX1KCWy0OZb6GVlfjYgAp14aPQrBn/iEY4/vzwMRRELazQ
+         ixCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796302499; x=1796907299;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=N3ZSP68w4u6DkoUJ3zzELhbGBCprQNhDWUeCjHzJXM0=;
+        b=NouwJy8lWfIfHiBwHQ6P28+rowNn4TxxKa1b8VEKwwJG+MIvoUguRkuQqytfMeo0v/
+         Qy7a8hqr6CJ3DC9grjuFU9O7eGovCs2IeS2MTIVcZB+X0dZBmG3KphnSLgUZTLZnuSQk
+         M9JqeGpPY8FA6J7q/aDTZ5y1g58E3koMDqWznGD6/Y4AXlKKpn4u5N5MQ//gzNw62O8x
+         biijiiu1f7pdpO+1n0r/Qpxdc0RcqvKaigP4LxMYtzCu5A6bZYqMUcj9oW3kbrtYDuEL
+         PFqMH0lQkWx6eofk5RiFXIZ4QOkVzGQD55E8bj+YAYgIyGGPU4/akJ9AhABomvusnsOe
+         vtCg==
+X-Forwarded-Encrypted: i=1; AL+hErF0u2ckaGsfJkUIvyS+vKaR9MoIlEzXhWUj3BbAdcqr/zR+YLejL9jckVqhae65ICPQqpnxRf/D+0Hrfxrh@vger.kernel.org
+X-Gm-Message-State: APuU4Z82HHPRGUjQ1YQ8Wb4+YxJrZG/AsSlJLHMFDXdinA4r80njXN92
+	h6NQNdERGBadTRKe1czZ7rw/SRPBwEQo6+423KBgGm8Ia+Qz0d4bBwU4GzDOBoBms5c2E1TLecD
+	OltUX4Tmh8Ckr7+SaEXN8LmNORJgWHm1kId8mUO/WatmX7jqJjFTXDKN13XZKodXSMCfl
+X-Gm-Gg: AZFdTZecd2pOyOIiSM67qPejr3n7jogHmTOg77sYp0PuHyuOu5r9OnwpyzmCQL4NM7t
+	3UsaV5mT2EBLqcXyYIzohZaJwiqGLV+tXi+m1tqxVIdaLotCAKrKz9QlmLCqNbaoDEk2yD28qcV
+	hAuX1Qu8iaSGMsN6M3F6VeepFs2c6A0mWQB4WIj9JHXOs5yaXmou0vC41OZfFTqKaOg2/zt6qgr
+	zE2ib9cGwnwQx7hRc70FlOd7HmuGlIv8bZO1QEG0m2/1gizdxvYACdSPIooCiiIgCvNEmxln0Cn
+	hg/0b/BjPX7kBhbcW61fBDt6wNAzr6XG2fnqzHo121T5Wur/57sZ3TMNa/xmSO3Jsf7ajR3zH6h
+	DG23L2+QhVIVeCKnel74DtD/UtQscyMClmRlZmhnYCafKnrgG/1wsZwZSpQ+vkRpSD+NzkQ==
+X-Received: by 2002:a05:622a:a6c9:b0:55d:3798:5ff3 with SMTP id d75a77b69052e-55e2a9d28f9mr25883201cf.5.1796302499080;
+        Thu, 03 Dec 2026 04:54:59 -0800 (PST)
+X-Received: by 2002:a05:622a:a6c9:b0:55d:3798:5ff3 with SMTP id d75a77b69052e-55e2a9d28f9mr25882601cf.5.1796302498396;
+        Thu, 03 Dec 2026 04:54:58 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc2d97sm1441909166b.59.2026.12.03.04.54.55
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 04:54:57 -0800 (PST)
+Message-ID: <33925458-dca5-4bd8-bd2d-0663cd18b11d@oss.qualcomm.com>
+Date: Thu, 3 Dec 2026 13:54:54 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -64,319 +115,197 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/3] soc: qcom: Add pmic-gio GIO framework driver
+To: Fenglin Wu <fenglin.wu@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>,
+        Alexandre Belloni <alexandre.belloni@bootlin.com>
+Cc: David Collins <david.collins@oss.qualcomm.com>,
+        Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
+        Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
+        linux-kernel@vger.kernel.org, linux-rtc@vger.kernel.org
+References: <20261118-gio-framework-rtc-driver-2026-10-12-v3-0-52d78a8f43ee@oss.qualcomm.com>
+ <20261118-gio-framework-rtc-driver-2026-10-12-v3-1-52d78a8f43ee@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261118-gio-framework-rtc-driver-2026-10-12-v3-1-52d78a8f43ee@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: 9JAzZYBShbqkfmwXtZ2MbzoaOZgZ8qYz
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA1MSBTYWx0ZWRfXyRA6mpacGEOh
+ /n6bejq4gRtxIjk33HwHClscYl3Xbyy9aQmrjuPwPxrYjk5TYgY3OiJnB0VUOQMScbYQvtwMwaV
+ +O7pSI4dKOtaMqxbZNkZ4Vhh8kSL3HI=
+X-Authority-Analysis: v=2.4 cv=drBOmFg4 c=1 sm=1 tr=0 ts=6b1166a3 cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=EUspDBNiAAAA:8 a=YKf3b3oSeGsKM-ocnpoA:9 a=QEXdDO2ut3YA:10
+ a=dawVfQjAaf238kedN5IG:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA1MSBTYWx0ZWRfX0ESD2DrLehUW
+ UEhHzp7IAjYwuuf32S78D8ZEBj0jqahUjmaCsLFG51jCXgnQpxflRIwnQuOt0EwCcI13gWoZr1J
+ TIjQ4NBTQ9LIpZ7UpAvv6dVljlDWH4asEkdTmiLPMBQ9InkAiJ3dooEc4C92LITp+Z0h9vcs5Rh
+ UJaBjfAh3ZkwsvDBC3ih+4plJtZdZJRsZuXxr5A+/jLVutxFf/IBjM+WpTjStl9Ieiqv58uPCXg
+ jjMCcpLJRtlWGu87Kp+UCOlqSyOST7QnmE3Oh5Y8T4hk23VptLyf+UzC4i4AN7p5nvEkdpUuG08
+ Bc//pPU6o3T7+UXF6XmgfMbUutjlHIGRNZDfGYibsJxt+iopYp5T/I6DGmSu17KWh7kZ7frptts
+ GvfigGo07Q7QhxbfnFEMpOnRq07LIwSMZTM/AdxPB61ozjSFnKV542lstUGLeES4iGKLH1FCpDo
+ zOmxm+11e2uQuYSAGpQ==
+X-Proofpoint-GUID: 9JAzZYBShbqkfmwXtZ2MbzoaOZgZ8qYz
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 adultscore=0 malwarescore=0 bulkscore=0 spamscore=0
+ suspectscore=0 clxscore=1015 priorityscore=1501 lowpriorityscore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612030051
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
+On 11/19/26 7:55 AM, Fenglin Wu wrote:
+> Qualcomm SoCCP battery-management firmware on Glymur platform
+> introduces a new interface which is called General I/O (GIO).
+> It exposes functions through fixed-size register blocks grouped
+> into virtual peripherals such as core, battery, USB-C, service,
+> settings, debug, and OEM, etc. The data blocks must be accessed
+> using block-aligned transactions. It also generates alert
+> notifications which could be identified by a pair of peripheral
+> and alert ID.
+> 
+> Add a transport-agnostic PMIC GIO framework that validates register
+> accesses against the common GIO register definitions, and exposes the
+> firmware register space through regmap using transport-provided read
+> and write operations. The framework tracks transport availability
+> and notify consumers when its state changes, and route alerts through
+> a virtual IRQ domain while retaining their payload data. It also
+> provides a group of managed helpers for registering GIO transports,
+> state notifiers, IRQ mappings, and auxiliary consumer devices required
+> by the transport and the consumer drivers.
+> 
+> Signed-off-by: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
+> ---
 
-Critical: 0 · High: 0 · Medium: 4 · Low: 1
+[...]
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> +#include <linux/auxiliary_bus.h>
+> +#include <linux/device.h>
 
-- [Medium] qrtr_endpoint.c gives the fake /dev/qrtr-tun endpoint the
-  fixed node id TEST_SRC_NODE = 5.
-- [Medium] qrtr.sh passes on only the binaries' failure status, so it
-  exits 0 (PASS) whenever nothing actually runs: - CONFIG_QRTR is not…
-- [Medium] The commit message says the suite covers the CAP_NET_ADMIN
-  boundary, but bind_privileged_port in qrtr_sock.c does not test it…
-- [Medium] The qrtr_endpoint.c header comment (lines 11-12) and the
-  commit message say each frame is malformed in exactly one way, so a…
-- [Low] Since commit 3b536db8fb32, qrtr_create() in net/qrtr/af_qrtr.c
-  returns -EAFNOSUPPORT for any network namespace other than init_net…
+Also need cleanup.h
 
---
+[...]
 
-selftests: net: add tests for the QRTR socket family
-
-This adds tools/testing/selftests/net/qrtr with two programs. qrtr_sock
-tests the AF_QIPCRTR bind, port and send rules on the local node.
-qrtr_endpoint writes crafted frames to /dev/qrtr-tun to test the frame
-validation in qrtr_endpoint_post(), and a qrtr.sh wrapper loads the
-modules and runs both.
-
-Link: https://lore.kernel.org/r/20261201104515.45339-1-muralikrishna2444b@gmail.com [v2]
-Link: https://lore.kernel.org/r/20261124150753.115914-1-muralikrishna2444b@gmail.com [v1]
-
-> diff --git a/tools/testing/selftests/net/qrtr/qrtr.sh b/tools/testing/selftests/net/qrtr/qrtr.sh
-> new file mode 100755
-> index 0000000000000..031cadd842a1f
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/qrtr/qrtr.sh
-> @@ -0,0 +1,26 @@
-
-[ ... ]
-
-> +# Only failure is propagated. kselftest_harness exits KSFT_PASS even when
-> +# every test skipped, so a skip cannot be detected from the exit status here.
-> +
-> +modprobe -q qrtr 2>/dev/null
-> +modprobe -q qrtr-tun 2>/dev/null
-> +
-> +ret=0
-> +
-> +for t in qrtr_sock qrtr_endpoint; do
-> +	echo "# $t"
-> +	./"$t" || ret=$?
-> +done
-> +
-> +exit $ret
-
-[Severity: Medium]
-Doesn't this script still report PASS whenever nothing actually ran?
-
-The modprobe results are ignored, and only a non-zero exit from the
-binaries is passed on. kselftest_harness ends with ksft_exit(ret == 0),
-which exits KSFT_PASS even when every test skipped.
-
-So the suite reports PASS when:
-
-- CONFIG_QRTR is not set and every test skips.
-- The script runs as non-root. modprobe then fails silently, and all 13
-  qrtr_endpoint tests skip with "/dev/qrtr-tun needs root" because the
-  node is mode 0600.
-- The run is outside init_net (see the qrtr_sock.c comment below).
-
-The v3 notes say qrtr.sh was added so the suite does not report skips
-as passes. As written, it only handles the case where the module exists
-but is not loaded.
-
-A skip can't be seen in the binaries' exit status. Could the script
-check its own prerequisites first instead, and exit with ksft_skip (4)
-as other net selftest wrappers do? It could check for root, run
-[ -c /dev/qrtr-tun ], and confirm that modprobe succeeded.
-
-> diff --git a/tools/testing/selftests/net/qrtr/qrtr_endpoint.c b/tools/testing/selftests/net/qrtr/qrtr_endpoint.c
-> new file mode 100644
-> index 0000000000000..c38bc69cb4ce9
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/qrtr/qrtr_endpoint.c
-> @@ -0,0 +1,350 @@
-
-[ ... ]
-
-> + * The frames below are deliberately malformed in one way each, so a failure
-> + * names the specific check that regressed.
-
-[Severity: Medium]
-The commit message makes the same claim:
-
-  Each test malforms a frame in exactly one way, so a failure names the
-  check that regressed.
-
-Does that hold for every test here? qrtr_endpoint_post() ends with:
-
-net/qrtr/af_qrtr.c:qrtr_endpoint_post() {
-    ...
-	if (!size || size > len || len != ALIGN(size, 4) + hdrlen)
-		goto err;
-    ...
-}
-
-The final length check rejects several of these frames by itself. Those
-tests would still pass if the check they are named after were removed.
-For reference, sizeof(struct qrtr_hdr_v1) is 32 and
-sizeof(struct v1_frame) is 52:
-
-- unaligned_length writes 51 bytes with size=20. Without the len & 3
-  check, 51 != ALIGN(20, 4) + 32 still rejects it.
-
-- truncated_v1_header and truncated_v2_header use len < hdrlen, which
-  can never equal ALIGN(size, 4) + hdrlen. Without the len < sizeof(*v1)
-  and len < sizeof(*v2) guards, the kernel would read past the
-  kzalloc(len) buffer from qrtr_tun_write_iter() and still return
-  -EINVAL. Only KASAN would notice.
-
-- zero_size sends 52 bytes with size=0. Without the !size check,
-  52 != 0 + 32 still rejects it. Only a 32-byte header-only frame would
-  test that check alone.
-
-- size_exceeds_frame uses size=116 and len=52. Without the size > len
-  check, 52 != 116 + 32 still rejects it.
-
-Could these frames be built so that the named check is the only one
-that fails? Otherwise, could the comment and changelog be changed?
-
-[ ... ]
-
-> +/* A node id for the test endpoint, distinct from the local node (1). */
-> +#define TEST_SRC_NODE		5
-
-[Severity: Medium]
-Is node 5 safe to use on Qualcomm hardware? The only reason given is
-that it differs from the local node. On many Qualcomm SoCs, 5 is a real
-remote processor's QRTR node id, commonly the ADSP. Since net/qrtr is
-added to the default TARGETS, this suite will also run on Qualcomm
-boards.
-
-Suppose the real node already owns nid 5. valid_hello,
-legacy_control_port and valid_v2_hello send HELLO frames with
-src_node 5 to QRTR_PORT_CTRL. qrtr_node_assign() ignores the
-radix_tree_insert() failure, but still sets the tun node's nid to 5:
-
-net/qrtr/af_qrtr.c:qrtr_node_assign() {
-    ...
-	radix_tree_insert(&qrtr_nodes, nid, node);
-	if (node->nid == QRTR_EP_NID_AUTO)
-		WRITE_ONCE(node->nid, nid);
-    ...
-}
-
-The HELLO then reaches the name server:
-
-qrtr_endpoint_post()
-  HELLO queued to the name server socket
-ctrl_cmd_hello()
-  announce_servers()
-    NEW_SERVER for every local service sent to node 5 by kernel_sendmsg()
-
-Node 5 resolves to the real remote processor, so the selftest sends
-unsolicited control traffic to live firmware.
-
-Now suppose the tun node takes nid 5 first, for example while the ADSP
-boots or restarts during the test. Traffic for node 5 is then routed to
-/dev/qrtr-tun. When the fd closes, qrtr_endpoint_unregister() sends a
-BYE for node 5 to the name server. ctrl_cmd_bye() then deletes every
-server registered under node 5.
-
-The changelog only says "the suite is harmless on non-Qualcomm
-configs". Would a node id that Qualcomm firmware does not use avoid
-both cases? It would need to be a high value that still fits in the
-16-bit v2 header.
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/net/qrtr/qrtr_sock.c b/tools/testing/selftests/net/qrtr/qrtr_sock.c
-> new file mode 100644
-> index 0000000000000..592e4e429b975
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/qrtr/qrtr_sock.c
-> @@ -0,0 +1,298 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * Tests for the AF_QIPCRTR socket address family.
-> + *
-> + * These exercise the port assignment contract documented above
-> + * qrtr_port_assign() in net/qrtr/af_qrtr.c, the bind() address rules in
-> + * qrtr_bind(), and local datagram delivery between two sockets on the local
-> + * node. No QRTR endpoint and no Qualcomm hardware is required: the local
-> + * node always exists.
-> + */
-
-[ ... ]
-
-> +FIXTURE_SETUP(qrtr)
+> +static const struct pmic_gio_reg_block *pmic_gio_validate_access(unsigned int reg,
+> +								 size_t len)
 > +{
-> +	struct sockaddr_qrtr sq = {};
-> +	socklen_t len = sizeof(sq);
+> +	const struct pmic_gio_reg_block *block = pmic_gio_find_reg_block(reg);
 > +
-> +	self->fd = socket(AF_QIPCRTR, SOCK_DGRAM, 0);
-> +	if (self->fd < 0 &&
-> +	    (errno == EAFNOSUPPORT || errno == EPROTONOSUPPORT))
-> +		SKIP(return, "AF_QIPCRTR not supported (CONFIG_QRTR=n?)");
-
-[Severity: Low]
-The header comment and the commit message both say "the local node
-always exists". Is that still true outside init_net? Since commit
-3b536db8fb32, qrtr_create() returns -EAFNOSUPPORT for any namespace
-other than init_net:
-
-net/qrtr/af_qrtr.c:qrtr_create() {
-    ...
-	if (!net_eq(net, &init_net))
-		return -EAFNOSUPPORT;
-    ...
-}
-
-run_kselftest.sh -n/--netns runs each test in its own namespace. In
-that mode, this fixture skips all 12 qrtr_sock tests with "AF_QIPCRTR
-not supported (CONFIG_QRTR=n?)". data_to_normal_port and
-control_type_to_normal_port in qrtr_endpoint.c skip with "cannot bind
-AF_QIPCRTR port (CONFIG_QRTR=n?)". qrtr.sh still exits PASS.
-
-The tests were run on a 7.0.0-44-generic distro kernel, which may be
-older than this restriction.
-
-Could the skip messages name the init_net restriction? Could qrtr.sh
-also detect and report a run outside init_net?
-
-[ ... ]
-
-> +/* A port at or above the ephemeral range may be claimed by any user. */
-> +TEST_F(qrtr, bind_unprivileged_port)
-> +{
-> +	const __u32 want = QRTR_MIN_EPH_SOCKET + 0x1000;
+> +	if (!block || !len)
+> +		return NULL;
 > +
-> +	ASSERT_EQ(0, qrtr_bind_port(self->fd, self->node, want));
-> +	EXPECT_EQ(want, qrtr_port(_metadata, self->fd));
+> +	if (reg != block->base || len != block->size)
+> +		return NULL;
+
+The reg != block->base check will never hit since _reg_block()
+returning non-null already guarantees that
+
+> +
+> +	return block;
 > +}
 > +
-> +/*
-> + * A port below the ephemeral range requires CAP_NET_ADMIN. As a normal user
-> + * this must fail with EACCES; as root it must succeed. Both directions are
-> + * checked so the test says something either way.
-> + */
-> +TEST_F(qrtr, bind_privileged_port)
+> +static bool pmic_gio_readable_reg(struct device *dev, unsigned int reg)
 > +{
-> +	int ret = qrtr_bind_port(self->fd, self->node, 0x100);
+> +	const struct pmic_gio_reg_block *block = pmic_gio_find_reg_block(reg);
 > +
-> +	if (geteuid() == 0) {
-> +		EXPECT_EQ(0, ret);
-> +	} else {
-> +		EXPECT_EQ(-1, ret);
-> +		EXPECT_EQ(EACCES, errno);
-> +	}
+> +	return block ? true : false;
 > +}
 
-[Severity: Medium]
-The changelog says qrtr_sock covers "the CAP_NET_ADMIN boundary
-documented above qrtr_port_assign()". Do these two tests actually cover
-it?
+This could be just `return !!pmic_gio_find_reg_block(reg);`
 
-The kernel checks a capability, not the uid:
+[...]
 
-net/qrtr/af_qrtr.c:qrtr_port_assign() {
-    ...
-	} else if (*port < QRTR_MIN_EPH_SOCKET && !capable(CAP_NET_ADMIN)) {
-		rc = -EACCES;
-    ...
-}
 
-qrtr_create() only requires init_net, not init_user_ns, so the result
-of geteuid() == 0 and capable(CAP_NET_ADMIN) can differ:
+> +++ b/include/linux/soc/qcom/pmic_gio.h
+> @@ -0,0 +1,153 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only */
+> +/*
+> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+> + */
+> +#ifndef __SOC_QCOM_PMIC_GIO_H__
+> +#define __SOC_QCOM_PMIC_GIO_H__
+> +
+> +#include <linux/auxiliary_bus.h>
+> +#include <linux/err.h>
+> +#include <linux/kconfig.h>
+> +#include <linux/notifier.h>
+> +#include <linux/types.h>
+> +
+> +/* Native access granularity of the GIO regmap: bytes per register. */
+> +#define PMIC_GIO_REG_GRANULARITY	4
+> +#define PMIC_GIO_ALERT_PAYLOAD_SIZE	16
+> +
+> +/* GIO peripherals id */
+> +#define GIO_CORE_PERIPHERAL_ID	0x00
+> +#define GIO_BATT_PERIPHERAL_ID	0x01
+> +#define GIO_USBC_PERIPHERAL_ID	0x02
+> +#define GIO_SVC_PERIPHERAL_ID	0x03
+> +#define GIO_OEM_PERIPHERAL_ID	0x0C
 
-- A uid 0 process without CAP_NET_ADMIN gets EACCES, but the test
-  expects 0. This includes a host-network container with default caps,
-  unshare -U -r without a new netns, and capsh --drop=cap_net_admin.
-- A non-root process with CAP_NET_ADMIN from file or ambient caps
-  succeeds, but the test expects EACCES.
+nit: lowercase hex is preferred
 
-qrtr.sh needs root for modprobe and /dev/qrtr-tun, and it does not
-drop privileges for qrtr_sock. Under the intended runner, the EACCES
-branch never runs. bind_unprivileged_port likewise cannot show that the
-range is open to non-root users.
 
-If the capable() check were removed, would anything in this suite fail?
+> +
+> +/* GIO Alert IDs in each peripherals */
+> +#define GIO_ALERT_BATT_STATUS_CHANGE			0x80
+> +#define GIO_ALERT_BATT_INFO_CHANGE			0x81
+> +#define GIO_ALERT_BATT_MAINTENANCE_STATUS_CHANGE	0x82
+> +#define GIO_ALERT_BATT_POWER_STATE_CHANGE		0x83
+> +#define GIO_ALERT_BATT_POWER_SOURCE_INFO_CHANGE		0x90
+> +
+> +#define GIO_ALERT_USBC_UCSI_CCI				0x80
+> +#define GIO_ALERT_USBC_PAN				0x40
+> +
+> +#define GIO_ALERT_SVC_POWER_OK_CHANGED			0x01
+> +#define GIO_ALERT_SVC_SHUTDOWN				0x02
+> +#define GIO_ALERT_SVC_RESET				0x03
+> +
+> +#define GIO_ALERT_OEM_OP_NOTIFY				0x80
+> +
+> +struct device;
+> +struct regmap;
+> +
+> +struct pmic_gio_device;
 
-The tests also never probe the edge of the range. They use 0x100 and
-QRTR_MIN_EPH_SOCKET + 0x1000, but not QRTR_MIN_EPH_SOCKET - 1 or
-QRTR_MIN_EPH_SOCKET, so changing < to <= would go unnoticed.
+Don't need these, we only have pointers to these, and the sizes of
+pointers are always known, regardless of type
 
-This part is pre-existing and was not introduced by this patch, but the
-boundary is also unclear in the kernel. The comment above
-qrtr_port_assign() says:
+[...]
 
- *   >QRTR_MIN_EPH_SOCKET: Specified; available to all
+> +/* USBC */
+> +#define GIO_USBC_IF_VERSION_ADDR		0x20000
+> +#define GIO_USBC_IF_VERSION_SIZE		4
+> +#define GIO_USBC_ALERT_STATUS_ADDR		0x20010
+> +#define GIO_USBC_ALERT_STATUS_SIZE		4
+> +#define GIO_USBC_LAST_ALERT_ADDR		0x20014
+> +#define GIO_USBC_LAST_ALERT_SIZE		20
+> +#define GIO_USBC_UCSI_VERSION_REG		0x20100
+> +#define GIO_USBC_UCSI_VERSION_SIZE		4
+> +#define GIO_USBC_UCSI_CCI_REG			0x20104
+> +#define GIO_USBC_UCSI_CCI_SIZE			4
+> +#define GIO_USBC_UCSI_CONTROL_REG		0x20108
+> +#define GIO_USBC_UCSI_CONTROL_SIZE		8
+> +#define GIO_USBC_UCSI_MESSAGE_IN_REG		0x20200
+> +#define GIO_USBC_UCSI_MESSAGE_IN_SIZE		64
+> +#define GIO_USBC_UCSI_MSGINX_REG		0x20240
+> +#define GIO_USBC_UCSI_MSGINX_SIZE		192
+> +#define GIO_USBC_UCSI_MESSAGE_OUT_REG		0x20300
+> +#define GIO_USBC_UCSI_MESSAGE_OUT_SIZE		64
+> +#define GIO_USBC_UCSI_MSGOUTX_ADDR		0x20340
+> +#define GIO_USBC_UCSI_MSGOUTX_SIZE		192
+> +#define GIO_USBC_UCSI_PAN_ADDR			0x20400
+> +#define GIO_USBC_UCSI_PAN_SIZE			64
+> +#define GIO_USBC_PAN_CMD_ADDR			0x20440
+> +#define GIO_USBC_PAN_CMD_SIZE			0x08
 
-while the code treats >= QRTR_MIN_EPH_SOCKET as unprivileged.
+Sizes should be dec
 
-Could the test check CAP_NET_ADMIN directly, for example with capget()?
-It could then drop the capability for the deny case and probe both
-QRTR_MIN_EPH_SOCKET - 1 and QRTR_MIN_EPH_SOCKET.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202120303.257866-1-muralikrishna2444b%40gmail.com
+Konrad
