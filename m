@@ -1,133 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.9
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796282321;
-	b=PBVDVKy3YURejAveCzr7M/7e1WxO96newSNvzx+po8u3cJOFr+WxBzlzggw5P0PYa4Vt
-	 iPMdQLxS7m3IaCYm5J24Zum3Z4z6my5A/ZVGIXfmO6aYSV3a2iVWGfwHUVp0wgbtApMfN
-	 2JOuzSFDtLUxKSZ35ZIek/ZUt7XFc6YoGGzw4bU23R0XRIJs3/aQpmSYrRDhDZOU0QVkc
-	 /D43I+wGdjF7HfZjqH8EL3UuN+VszwXweb/V8hfqkxqOreAOd9CXlIaiN6DjfMM7ylo8G
-	 /5ut29UzNx+fONDL/j5R1TlR12rzguzeAV4C0P1011IBYdNltx0/+E3xzaGXSo54mSA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796282321;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=XDrjbDm5sr3BPoQVUes54jVre4c4QClOFEFrWd/y0sY=;
-	b=MHn2EuSY9pZGUWEHuOj/6MISsFWUk+inF/Lmthdw7ruqM81i8h55h3vV6FyVRiyxvH5A
-	 yF8kXJK3UGs0iuRkPNw9XFv7mCEatAFFNwDIsgrAah3okgS9Mvo0cNeTNX+qNsdZqgmuq
-	 7RncFCPAmj1ASn48g/A7utPSCwSTKuLVptsIO6AH8btzktmjAqjGguUSlD6TbRcB46zmB
-	 7OOU8sFP2QXc5cP+ixrvQVonN4f/BpOq1IwLNPXgkxfibjfWEAeOjxTuOxyG13qniMJvs
-	 UnNKw2Hd3OAvG2V2E6BTGUK1U1IBo58ZkWdRm/A4xwwZrMCcspGtVC5IBm2ojZEt/Qg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ffCysXlv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796282557;
+	b=w3ZfcaQmiR9kmKzPQ+zF4iupfwE9FEAy+EDNLf+JcRHgU9Zp8LmDM0ztYXsaKRi/UnPc
+	 ny7D9R9Dor11YP4PHOEaqyOmtA+zo3uRQJExGm7Cc8IPleC1zya7BjKVg73VzqXzJx6ga
+	 oEysZgdfs7VM9tzUPgCTZCtc/KwPaEeXuYdosmUbV96+KTkjj8LXSFon5gK63914CmQkj
+	 OmDhh+qGcvjhjteQ4NFy46+9ta2wmIB/L9s7FlLu+WGtGrcchvF0iAZefZgawTVyvjZys
+	 2vZCqJceVLLrdNwKdNB0OgSAADWZMkIPo+ZlMynAQPMz85ZYZ37TUNS2jprEvJUvrMA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796282557;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=gZ/GI2+e1BNkmB3n5fo+I3o/i/nA1ly3WLysocl7QT0=;
+	b=l2iXyK3T5LyhzDX4VrR0S5t+2OEljGVpxZbAyy80PrCp7GyDrOjloGc93VG4oyx9IeYl
+	 YJ/p0VHIWSP+A7+6HxTEOMeFuz0pX7BWrTF7Ccp7uCY7a6LWr+IFIsGbkkzWGMYnkjYiv
+	 PaNedUDDJ0bq0/ykHLfjIgFRQHn+44OvpkicZhRG/CzmGucsSTW/Ekg3gnRu69e6YsbmK
+	 fogIevx5KqMpjs1sQVcQRmbdgKSk0a0XMt5vnDUxTbQQKxapQc4bRWceiNq0rE+w4tkBy
+	 8rQPHC2BsSdNnHxwvhU51IYp7v/imIxtSsgFtw7/Wjv1ZoshQ++uaygiE9uAFL/k/DQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TRglw9Pa;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZsevP9Bg;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA6BC606A322;
-	Thu,  3 Dec 2026 07:18:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA6BC606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87A44606A334
+	for <linux-arm-msm@vger.kernel.org>; Thu,  3 Dec 2026 07:22:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87A44606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ffCysXlv
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TRglw9Pa;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZsevP9Bg
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B36kXJu607859
+	for <linux-arm-msm@vger.kernel.org>; Thu, 3 Dec 2026 07:22:35 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	gZ/GI2+e1BNkmB3n5fo+I3o/i/nA1ly3WLysocl7QT0=; b=TRglw9PaQq19hFz1
+	2SkIX9Xr5UzYNKLCb3NPfP64vTqZxB4hBXDXp4JezCNKQqthzX9ztslyWBuh6yek
+	irXVAJy+ffxZvaNVEYC0ejVQ25VGwGJDW9gVhsY/yc9M/X9Figf4g+Cqn4u7QVqq
+	xemVAvLGKHD1n2k51rPoo9zZorjhOfKRvnEXAfSxKLaprGqwOWobF9QVeUbxD1JA
+	1ov00uCkLQmfQgxnaMJmHnlE2yUyfXd7ifImBgg2Mf/k4lIqQUykabrYKE7eHFBd
+	Zo8j6Z+ewHxSXdTnvS7ncroe9VnFObxjuksCNTG32z+WWWdUOTZoLYHYTD/WSbXX
+	oUnG1A==
+Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jayjds7ff-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 07:22:35 +0000 (GMT)
+Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cdebc913d7cso5040758a12.1
+        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 23:22:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796282320; x=1827818320;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=XDrjbDm5sr3BPoQVUes54jVre4c4QClOFEFrWd/y0sY=;
-  b=ffCysXlvrayyh7eZGL9hqfuLjiMyneV2Y46HbqRBNq1hiN4eLUEYA8OI
-   y8kP0FRG4Qgq0n/IE5e4f7XtnND7mEfNoRQaEVOzS9bdyhLJoTG0TrRvX
-   B1bZPtys7Jd0s8HnbrWN85i5H4rtnCto/RlQeZy/kEDsIPlkM4bknhzef
-   lUs9IzQ1quGJek6eVKw98DAlFlA0XSpItQaJFC5tgN+4ifegWyI1x63OP
-   8s3uScxV0WLKxI90Gp4pW9W8tMbz+xO61dLCJookgormx8oZ0IT9MPqdD
-   V7TXjeYn8waeVhtsG/6mnZ3B6x7Jnt8FQZdbGOBy3OL9820EBWG8qb3U2
-   Q==;
-X-CSE-ConnectionGUID: eBEa6LAhTGGWIUmCty690A==
-X-CSE-MsgGUID: uxPfv1f0QCyk+AllGD3JNw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5137109"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5137109"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 23:18:39 -0800
-X-CSE-ConnectionGUID: Xtb6fqagTY+1Grw9r4rDaA==
-X-CSE-MsgGUID: MaIRLs6oT1KJ7ghJH5LrZQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="14133238"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
-  by orviesa009.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 23:18:36 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 23:18:33 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 23:18:33 -0800
-Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.15) by
- edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 23:18:33 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=SB9WRnL6EtWbHVmkLQRD4cHEVnClACf2kNyQjIB1aBQjzflJpkFhsr8hiqO05XufBABIgR54R93xUMZK5jCumYcN2n5RXu5Pz1wTslekPIfMsXlAM8dJVom/I9R3Te7d6LNEqbLj1WPq4Aq/x0M8H2vD1Ju5KUI3bswvdNsmPG0z7Lrb/609hlTqp6ERbpyuFc2DPJBj5Pj4560U1WJjE9ojNL6o6bMfKrYfnO0BIWsesMCkjuHNnYQTA3fxrGVAsXAnZkbNLgDNUGNp6KKOTEfOX8LyJZ5MQHozFoxbVQXUxKWJMxTSwI/byQn+Nwz+NoSwUxKA2HZIaeM5MY5D5A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=XDrjbDm5sr3BPoQVUes54jVre4c4QClOFEFrWd/y0sY=;
- b=dWvAD62EhxlJi8l5dHZbm3BDMHKQC6JUckKa4ey7qgvr4PkqOIm0KlscO6AJQsZGSist+GpqzDrN5LxJPlNYAgWAMmksYegLwDCOATXlpwKj/h1R5+w9knj8hKQX2tCNDRcvTpFBkO9GgXlkhydO2ep9ylXsWLO1+fGVY+m6ytl5Ozm3zDYiwv7kB1Vt5B3NOIxFDTFWtanzOmzLQWpBUOuuq1DsPqI7Zr6qrENEJbXGCg3lqALUhc+MJ7hlBRgYHHu0HOZydFrgdN2TfX+bskBiNSIcxhyo9SmvNzW4Cv1OYq0odi4jfZS5mkj2YjFPUxWabCQvLaIo9GzGykwcpg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from IA1PR11MB7198.namprd11.prod.outlook.com (2603:10b6:208:419::15)
- by PH7PR11MB5958.namprd11.prod.outlook.com (2603:10b6:510:1e1::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 07:18:25 +0000
-Received: from IA1PR11MB7198.namprd11.prod.outlook.com
- ([fe80::2c4e:e92a:4fa:a456]) by IA1PR11MB7198.namprd11.prod.outlook.com
- ([fe80::2c4e:e92a:4fa:a456%2]) with mapi id 15.21.0688.010; Thu, 3 Dec 2026
- 07:18:25 +0000
-Message-ID: <57ab3186-9886-485d-b742-b459f64d26d8@intel.com>
-Date: Thu, 3 Dec 2026 09:18:20 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] mmc: sdhci-msm: Disable clocks when runtime resume
- fails
-To: Suyuan Wang <shyckless@gmail.com>, <ulfh@kernel.org>
-CC: <konrad.dybcio@oss.qualcomm.com>, <linux-arm-msm@vger.kernel.org>,
-	<linux-mmc@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-References: <20261127163447.238-1-shyckless@gmail.com>
-Content-Language: en-US
-From: Adrian Hunter <adrian.hunter@intel.com>
-Organization: Intel Finland Oy, Registered Address: c/o Alberga Business Park,
- 6 krs, Bertel Jungin Aukio 5, 02600 Espoo, Business Identity Code: 0357606-4,
- Domiciled in Helsinki
-In-Reply-To: <20261127163447.238-1-shyckless@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: DU2PR04CA0043.eurprd04.prod.outlook.com
- (2603:10a6:10:234::18) To IA1PR11MB7198.namprd11.prod.outlook.com
- (2603:10b6:208:419::15)
+        d=oss.qualcomm.com; s=google; t=1796282554; x=1796887354; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gZ/GI2+e1BNkmB3n5fo+I3o/i/nA1ly3WLysocl7QT0=;
+        b=ZsevP9BgbhjJOol1dWduPQw9jOtL8kUrPvU1mFqKthgtMWIS0CgO/S+rKQRlDZljkt
+         1E/6ZFxucojzTajRzUnrJbw8m+AYQ5Ntqdz4FECAIllAcA8TQUlFsLI0W2w29E16OaHT
+         b+rhIhoPysMDHF26qYVb1GzkxORXL9mtc/WTGuP5as3oMvT0bfWcEMbntBtTyKQJP4XW
+         0CnK9IDzlIZ0jTjfkasQbNwlQerp4GIty+nFQ2+eO5yFlOGJKhLoJBiw7LM3jGRNpLk8
+         m9Gr5kMw325+IbcRKUqy4R3ZQ/si7mSOEiv9f6jvV58wcGsY57rgKNejiVy5F4U//67W
+         rUfA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796282554; x=1796887354;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gZ/GI2+e1BNkmB3n5fo+I3o/i/nA1ly3WLysocl7QT0=;
+        b=bz9crQJiS2GDvstEwVip+gvS4xYXQTtm/0TC9GUz31bhQW8Bn67ZaGnLR5kyzNHkYb
+         LF4GNmUsNuP8sSkt3+MfvhARf4H0FBnj+w1JiQ6g7Az5suuMgDYPqmSWhMRPtbD/bFa9
+         VvmGYdRcR55nnVA45iTICjKCZS6T4kNuOmfizdrTXLVdgITn3fP3/YRA+8D7+M0u8q0v
+         Z1mOHJCNDJt++f9VjaiDRAqeg8jwWO87ciU5ktNXJ14bX56X+kpfKXUuVYUfZEeuourA
+         6gFtyxfdPS5s5BkQIUbUdqzjIgQve0LLKNvh1y0585NbbdbGHIu2aGooknS9RwSTTQyd
+         cqDA==
+X-Forwarded-Encrypted: i=1; AL+hErHziMF3YKVZ8kss8nOpVR3SP/dTZXe7rH1ipE3c/EQcWUCEji0nVcyc7A57lJKa4lbIv0E3UL8d6elZm0dM@vger.kernel.org
+X-Gm-Message-State: APuU4Z8euk91fQqzNBhF5I8b68zbk0WPnki/9FdR9xHX5quKeNtZeziJ
+	WUC7WeHM8hSj9ilc4hjpH/kDDb0NtvSYuwo8+r4udIcIJ6SygXh43eqEaR+5LiOhERrKGko96R4
+	LE5IEoqBYDHOy1tAnhgx59N5/sZYuExrYm6wZOFynDJf50u/UOhOIYmiZfx99i0fSCDZVpWc0iT
+	QG
+X-Gm-Gg: AZFdTZemmn58RW/ZFbL/c1SzzqbIIU5A5kehhDzOMv4rP6F9Hl0IU9cSHEXf0YkapG4
+	ZFaF1d4w4dQdOVhi8nRVaDd1VI0qEXP51KNlT/fyvhtxD97ZeCzfgLx1GKg8ZKZSlrdmF/aqjhc
+	PFY5q5LAI0XCOlx3ZTxRVCB3N5n7mNVFvk1GpxdoJrcis3oqbfpH7bcLRq+MfDgpsuvNyxVSvsR
+	tt4+ep7Ds3i76lFSNViExy3rpj5/geYfHDMm2IWf5OvDqD74u87uEGTKiBnhbQt2bO32vscubht
+	8KlmD1bPiqPqEL6Y/5weItWT1zhGrk6nZGzITy3IeVGp1QGMunJpRp2fBUKXuOAJ62OHhas9Wuy
+	AAJPqJIe9Q+UaKCx5Mt5PczqiuiTuFHPKwTc66mvYLty8wEG0XjjSZxIQ95R53oQXUoQ1rTNWkz
+	W+p6g=
+X-Received: by 2002:a17:90b:2f8f:b0:3b0:d070:3c46 with SMTP id 98e67ed59e1d1-3b41c98a389mr38592714a91.12.1796282553688;
+        Wed, 02 Dec 2026 23:22:33 -0800 (PST)
+X-Received: by 2002:a17:90b:2f8f:b0:3b0:d070:3c46 with SMTP id 98e67ed59e1d1-3b41c98a389mr38592698a91.12.1796282553147;
+        Wed, 02 Dec 2026 23:22:33 -0800 (PST)
+Received: from [10.204.101.118] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10d11sm2898438a91.6.2026.12.02.23.22.29
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 23:22:32 -0800 (PST)
+Message-ID: <cc7ce37e-4d2b-4f85-87ac-40d989cedb32@oss.qualcomm.com>
+Date: Thu, 3 Dec 2026 12:52:28 +0530
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -137,147 +117,311 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA1PR11MB7198:EE_|PH7PR11MB5958:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2ac5f1e3-1735-4bbd-2830-08df510d9ec2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|11063799006|5023799004|22082099003|18002099003|261009223027099003|10067099003|56012099006|261102123227099003|261026140227099003|261021121427099003|261026121527099003|261022105027099003|261022075727099003|261021123027099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info: Rtb9p+X4ix9p3t7gNU42naEHqnHbQ/nYK+DXkTK8us0nMFVUMdh4pBvLfNTTsydNjNwEiwdE6jDY4cGxNig40KPmoKYxkVlTPuDxJ1mOLgXfTBPc7t7KIMYxDe9L2CjSvocCaq/oPquGehmEIbBvAAbFgf1lRrs321+v7w73ozCHeBxTn4nEcu1LnRbXHHysnofPLIyJdK/93K/sY9uN9iwo3POt8gnsUuiR2EMOlHJXQAp7evfQZaUAJS3M8aYBre3AfWDHcQaaiIWHvXsir0K6B4gMyI6f7bTqUWNyAXs8Gf21G9cJ1jFg27mpF0H/bA3T1GnSY3QubC+wqNvFg3v3DdOiSkBcq29ltggbPxCUEKHDNnq/vNUhSuijX+k9LDp/pByEvYOxdqo6zZA/U63VShExoqSsMLHHQr+okXQ1l79/WG/IQYHPxj4ekeTfwQ6C5r3QHxhTGVrPF2e0IqVMe+rW0tcojvzXZSuJvX3X2BC1iVTnDa+415hy6BLaQGIlvvntvSsMzFLNOIiujWlvpjyr4Neo4BVuKS1G0vdaqeBtN3tLQJF+8gycyQ9kdls+GclyZsINW//7yc9+jOo6R2xhdGbcACVZsIiGq1mAoHSSvhE8cOULZMzvIKPJ
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR11MB7198.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(11063799006)(5023799004)(22082099003)(18002099003)(261009223027099003)(10067099003)(56012099006)(261102123227099003)(261026140227099003)(261021121427099003)(261026121527099003)(261022105027099003)(261022075727099003)(261021123027099003)(261028144727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RDYxWlU2TDJac3pmZ0grL2puWXkwZU5kaHFadHNVTjVoYklIa3hDSmlEeUpz?=
- =?utf-8?B?aiszRVgwd09GbEpUaHg2dDN4cjRJYmpHZkdsNWN0MUM3em9FYlJuTEE3TzZM?=
- =?utf-8?B?bnp4T0lKdzNhL0VKWDRqWjZ5QWpUcDBmVHRFOXBhbmlDSGNrWDFkUzRqakNt?=
- =?utf-8?B?eXJ6NU1vMEl0WWtOVVFxQ3Fqdk42NnVTZGMzMTZPQVBkQ2ZNS1JCRDkwRUZz?=
- =?utf-8?B?U2dKTkxJOWNZbmJTd0VxRzdta1JQRHNKeUZEcHlWNExVcklDdGM0YjNWdmdm?=
- =?utf-8?B?MXM3OE5xWW5yOElTRlZWNzhrQ0krZ3ZxYlBaY3FpcW5ZN1djQStvd3pyZk52?=
- =?utf-8?B?UU05TDhKdWFSczlxakdNaVFwcVdLUjBMYkU0ZklIMm4vSmdZbWdGQ2dwU2s5?=
- =?utf-8?B?U1hzZXI0SlYydW85NW9JK2Q0T24rVytDRGF3ZnpaUGduOFBDK1FzOXFoeG5L?=
- =?utf-8?B?QkN3SXNqNFJEQmhBVG4zMEZRd1BGS3dDTnFwcnA1WHVUYk51Um5sUWpNbDAv?=
- =?utf-8?B?RU1qTjAzeXU1UmsrZ0JyenRqSlFJUDJabXRBNkxobEJlQUQ5Z2xpQjFMQytx?=
- =?utf-8?B?NW5nNHdHSkx6SEFRbnprZ1dWQkt5UFZMcDFNR2JxdVkzbzZocFZod2d0bHlx?=
- =?utf-8?B?ZFo5Yk5MQlVRSWJLRE1hUkEyNmNJdURBd2RoU29FWHRycnBtSzFXb1p0d1NL?=
- =?utf-8?B?UU1xOGdIbmVCbkkrV2UvVXpTdTROcDVHTTF2bmQzUnFxZ0xncFJCNEc5QWlv?=
- =?utf-8?B?R0k5N2RPcVhRcmFSM0kxMHYzUDY4c2FqRHNWamFCNUkya2llN3JHSUYxeGt4?=
- =?utf-8?B?MWdva3JYNmZQV1ZkSlMydVNOcGdYUXh6Z2NxWXdCbkw2VCtaUnZPanRVeXQ2?=
- =?utf-8?B?Zm1GcWRoSXNWL2ZCK0c0ZGpmaW1YaEJZeXFqa0toKzQ3c1Fxajh0dkxhVkR6?=
- =?utf-8?B?bG45Yjg5WHdqandZM3hVMm0rMWM0SDl4SWVJMnFJdmVKR203ZHdMWm5nMzgv?=
- =?utf-8?B?S09GZU9Tck5vUWEvdmJjcXdHc0t0bFR6NVN5azZvM0hKaFpsZTllUjQyQitT?=
- =?utf-8?B?NzRBbTZDT1owVjNIRTlWZVptNEQwUEEwell4dENRaHMxVitTSDV0bHNtZ013?=
- =?utf-8?B?K0FuU1FnSUJNVlU4Nnd5akRpYk9zdFkzbDhZbW42RHNmd0dudUcyLzJxOFFF?=
- =?utf-8?B?MW5RU3VuRXowc0VQdnBmanNOS0xDaG53bzVzYmFGNjJRR0FxZCtRWFZhTlFL?=
- =?utf-8?B?NDBoVU1VYjc4MEpvRXFDUk1rMXRLN044Nkg0RVJ5S2RLSDE5ZzNDanJ3TFI2?=
- =?utf-8?B?SVhBZ3h4L0ZOdzJ1a3dISWEwMlZHUkVKUCtVemJBamJJM1NzQVFIZXdUbisy?=
- =?utf-8?B?dzZXbGFiaUwvYmtFaEczdWs1ZUYweXFwYmRtQTFiTHFsd3FmRHVQVzdiaXQx?=
- =?utf-8?B?TUZWMTZ6L3F6cENzdW92ODN3SHRHc2xzR0FFVUpOM1NlZHcxM1c2TXcya3NI?=
- =?utf-8?B?K051MUpnQ1hrLzYreW1kM1RGeU5QTFVnazJYL3prYlcrdVJPaDdHK3ExSzhm?=
- =?utf-8?B?dklvR1dvajNLSzM2UEtxZyt6TVFhaStrQnZBYmNBVy9jWHA0dmMvMXpzMnFl?=
- =?utf-8?B?MnA1ZmUvdU5EQVdSZEVqM01QemFZbE10U0laM1Q4K3Q1akdJRm9LMXRxdDVu?=
- =?utf-8?B?ZzJMVWFscFRtb3k4QUs1ZnFGU1A0am9TeDZrQXlQNTRScmFYTDk5aE44YS9q?=
- =?utf-8?B?UzdtbEJxdE15R2RXM0drU1l1d1JLck9kcGxreHBtWXJjTWRjTitBODNvdnhS?=
- =?utf-8?B?b2RHenlDWnVSWXpqbkdiL0hvK1NSNkY0ZFJDdHBzMGMvNnZRRUFYUm5VT1Bp?=
- =?utf-8?B?bkhxdVF1TDk4Qy9JRUlHdExpVHhHVHRUdnJIOHV4MlgzdG5IZlNvRlJJWWVl?=
- =?utf-8?B?a0FNZVU0UWxMVnB3Y2hUR3pkZmJ3MERZOEh2S1k5R29VZC82dDdkcU8rNk5T?=
- =?utf-8?B?bFhnRGFZSFNPOEx0M284NUFaRFh0QmFYL2VEWGtldUNvaGdKNG96dHpheURD?=
- =?utf-8?B?YnpKbGZJa2FEOXNvM3IrSXRPdTJuazgwQzdOUzY4b0w2SXVFMUxCUkszWXJn?=
- =?utf-8?B?aEkvY0kzZEVwQWxVWm4vVnNtUEJwbVV6enE5c3EvRGtrc0JXTzhONHAzVlk0?=
- =?utf-8?B?cWVkYlg3OEo4cnp4ZDg5TjFwWG41YzVoM0xkdkY2ZGZlV2t6cmdoeGdObTZQ?=
- =?utf-8?B?ZUpBVW4yMUthVlVqb0pXdUlyNlVtYmdkblNnNzU4MjBrb2NhZTRsR0V3LzVC?=
- =?utf-8?B?UzFDMEREbWhiWU1vZkJHNUxxV3J1S3lPVVE1VVFuTlpkRFVPMjBNL3A5NEFp?=
- =?utf-8?Q?vXcgD9uPrZ69fAwg=3D?=
-X-Exchange-RoutingPolicyChecked: ARO+HN5jelNCfb05c097Y1U1oCpD/4wukCrUPCXa5dbppt3OvRo20RO65sVW0MHs8utbhbWgx54MxMg3Oj2QpVkKm7jzJhR/cPg0gTYzqZPSQ/+65luVUUaeLmDnJgMNk1zUVW8XKPlI9V2+sGa95kO4QuBXRYzKs1mfXENAZrU+y5QJ4M0rHXGAp2ryIUlxpo7AyAzY0NzkOteTqODXgNO73hlnm9Pbq+Qm3I1d8vNhHoo4lBaIL0XJW9jzxeALJs2tLcviyv/wN3YKZJMW9ndZENoReTFlRKefvCIBKC3AzP6vE1rMun6DeQId5itq2s/tU0h4d5OIdpRiAPo55g==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2ac5f1e3-1735-4bbd-2830-08df510d9ec2
-X-MS-Exchange-CrossTenant-AuthSource: IA1PR11MB7198.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 07:18:25.3571
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: DJ1K6i0qFxkKbulvHdlq5+699cEgoMwHyPAzjxhwCzzjPrCjOSmOXJxZF4FO3w1jApYjAWrCA7I377tSNyDNoA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB5958
-X-OriginatorOrg: intel.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/3] media: qcom: iris: improve probe error reporting
+To: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>, linux-media@vger.kernel.org
+Cc: vikash.garodia@oss.qualcomm.com, dikshita.agarwal@oss.qualcomm.com,
+        abhinav.kumar@linux.dev, bod@kernel.org, mchehab@kernel.org,
+        p.zabel@pengutronix.de, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261106153126.120858-1-dipayaan.roy@oss.qualcomm.com>
+ <20261106153126.120858-2-dipayaan.roy@oss.qualcomm.com>
+Content-Language: en-US
+From: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
+In-Reply-To: <20261106153126.120858-2-dipayaan.roy@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: HocgeHMUu34YIECPJvsotZ0ZD4cgmAJR
+X-Proofpoint-GUID: HocgeHMUu34YIECPJvsotZ0ZD4cgmAJR
+X-Authority-Analysis: v=2.4 cv=QpLLTlyd c=1 sm=1 tr=0 ts=6b1118bb cx=c_pps
+ a=oF/VQ+ItUULfLr/lQ2/icg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=EUspDBNiAAAA:8 a=8uMNyUy4aQJ3eW2DilUA:9 a=QEXdDO2ut3YA:10
+ a=3WC7DwWrALyhR5TkjVHa:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAyOSBTYWx0ZWRfXwp++iYExMZu3
+ Vpv5+IGQB9mNwRFJw1XqsEPrtCl0/RSoLMoIbrvV4rVAaJsixP30owa6QTeLJFc52dLnfZqp5vb
+ gF0TGH/tpZE/F8iwyss4dtG9qVE1Bhg=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAyOSBTYWx0ZWRfXwY5Ax3tV/Knf
+ sMdO06vaYLoraRcW1By6eR0MCgX1MPFETlIWFVKEP5tgmCXffEZ/1weHC2jD/NtZGmHMpqqUfDL
+ T+Csu167erUeP7K1NSW4MDo5Co/TEZgJ3y9t+BYS7n+JGM+Q+zPsDjkZWdKNKkAaKa48E8N4R9I
+ DI6sKaYpA9h4ohl+zEgun6qPmg+Q33BXoKLEXzH5S1DAVrmUZEF0yWE3TB0IxrToiJplfFPD1KM
+ G62jj15Gn33J631TlnhVqDj0BE8kU+pv2oXv0fQ1C4ceLIHWkR3Z2KMwmqdqTmbMsEDwkoUr/P4
+ fhM6LTIeFRfY/rgv8CF/SCdAhNKfcakHxPgyivVinCULnDvtqYQ7GQdN0Rofxd/Jc86nGHwB8P/
+ VOX0s4yobar5w3fM7944OxGwg/Jka9RzMuiFprfYYSNk5rPrf4Xc3h/3IqSkmOWXyBRQJWWw0jD
+ wCpL8tVzMN5YR2bo+/g==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_02,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 malwarescore=0 spamscore=0 bulkscore=0 adultscore=0
+ phishscore=0 impostorscore=0 priorityscore=1501 lowpriorityscore=0
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612030029
 
-On 27/11/2026 18:34, Suyuan Wang wrote:
-> From: Suyuan Wang <stevewong@hust.edu.cn>
+On 11/6/2026 9:01 PM, Dipayaan Roy wrote:
+> The Iris probe path returned errors from resource initialization and
+> device registration without identifying the operation that failed. This
+> made failures difficult to diagnose, especially when several resources
+> were acquired during probe.
 > 
-> sdhci_msm_runtime_resume() enables the bulk clocks first. If restoring
-> the SDR DLL config or resuming the ICE fails after the clocks have been
-> enabled, the callback returns the error without undoing the clock
-> enable. On the ICE error path the OPP performance vote also stays in
-> place.
+> Use dev_err_probe() at probe and resource initialization failure paths to
+> report useful context while preserving deferred-probe handling. Also
+> validate the platform match data before it is dereferenced.
 > 
-> The PM core then keeps the device in the suspended state, so
-> sdhci_msm_runtime_suspend() does not run and nothing drops the vote or
-> disables the clocks.
+> Successful probe behavior and existing cleanup paths remain unchanged.
 > 
-> On both error paths, disable the clocks first and only then drop the
-> performance vote with dev_pm_opp_set_opp(dev, NULL), so the clocks are
-> never left running after the vote is gone. On the DLL error path the
-> vote has not been taken again yet; the OPP core returns early in that
-> case, so dropping it there is harmless.
-> 
-> Found with a static analysis tool and checked by hand.
-> 
-> Fixes: 21f1e2d457ce ("mmc: sdhci-msm: Re-initialize DLL if MCLK is gated dynamically")
-> Fixes: c93767cf64eb ("mmc: sdhci-msm: add Inline Crypto Engine support")
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-
-Acked-by: Adrian Hunter <adrian.hunter@intel.com>
-
+> Signed-off-by: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
 > ---
-> Compile tested on arm64 (W=1, sparse). I don't have the hardware.
+>  drivers/media/platform/qcom/iris/iris_probe.c | 98 ++++++++++++++++++++-------
+>  1 file changed, 74 insertions(+), 24 deletions(-)
 > 
-> sdhci_msm_runtime_suspend() also drops the vote before disabling the
-> clocks. I left it alone to keep this fix small, and can send a separate
-> patch for it if you want.
-> 
-> Changes in v2:
-> - Disable the clocks before dropping the OPP vote, and drop it with
->   dev_pm_opp_set_opp(dev, NULL). dev_pm_opp_set_rate(dev, 0) does not
->   touch the clock, and calling it first left the clock running without
->   the vote (Konrad)
-> - Link to v1: https://lore.kernel.org/r/20261124-sdhci-msm-v1-1-75c70ed6569f@gmail.com
-> ---
->  drivers/mmc/host/sdhci-msm.c | 11 +++++++++--
->  1 file changed, 9 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/mmc/host/sdhci-msm.c b/drivers/mmc/host/sdhci-msm.c
-> index 32b1bcba4..967843a30 100644
-> --- a/drivers/mmc/host/sdhci-msm.c
-> +++ b/drivers/mmc/host/sdhci-msm.c
-> @@ -2978,20 +2978,27 @@ static int sdhci_msm_runtime_resume(struct device *dev)
->  	if (msm_host->restore_dll_config && msm_host->clk_rate) {
->  		ret = sdhci_msm_restore_sdr_dll_config(host);
->  		if (ret)
-> -			return ret;
-> +			goto err_disable_clks;
+> diff --git a/drivers/media/platform/qcom/iris/iris_probe.c b/drivers/media/platform/qcom/iris/iris_probe.c
+> index 41dec90f3e2b..dd48fa750013 100644
+> --- a/drivers/media/platform/qcom/iris/iris_probe.c
+> +++ b/drivers/media/platform/qcom/iris/iris_probe.c
+> @@ -19,6 +19,7 @@
+>  static int iris_init_icc(struct iris_core *core)
+>  {
+>  	const struct icc_info *icc_tbl;
+> +	int ret;
+>  	u32 i = 0;
+>  
+>  	icc_tbl = core->iris_platform_data->icc_tbl;
+> @@ -36,7 +37,12 @@ static int iris_init_icc(struct iris_core *core)
+>  		core->icc_tbl[i].peak_bw = 0;
 >  	}
 >  
->  	dev_pm_opp_set_rate(dev, msm_host->clk_rate);
->  
->  	ret = sdhci_msm_ice_resume(msm_host);
->  	if (ret)
-> -		return ret;
-> +		goto err_disable_clks;
->  
->  	spin_lock_irqsave(&host->lock, flags);
->  	host->runtime_suspended = false;
->  	spin_unlock_irqrestore(&host->lock, flags);
->  
->  	return ret;
+> -	return devm_of_icc_bulk_get(core->dev, core->icc_count, core->icc_tbl);
+> +	ret = devm_of_icc_bulk_get(core->dev, core->icc_count, core->icc_tbl);
+> +	if (ret)
+> +		return dev_err_probe(core->dev, ret,
+> +				     "failed to acquire interconnects\n");
 > +
-> +err_disable_clks:
-> +	clk_bulk_disable_unprepare(ARRAY_SIZE(msm_host->bulk_clks),
-> +				   msm_host->bulk_clks);
-> +	/* Only drop the performance vote once the clocks are off. */
-> +	dev_pm_opp_set_opp(dev, NULL);
-> +	return ret;
+> +	return 0;
 >  }
 >  
->  static int sdhci_msm_restore(struct device *dev)
+>  static int iris_init_power_domains(struct iris_core *core)
+> @@ -62,7 +68,8 @@ static int iris_init_power_domains(struct iris_core *core)
+>  
+>  	ret = devm_pm_domain_attach_list(core->dev, &iris_pd_data, &core->pmdomain_tbl);
+>  	if (ret < 0)
+> -		return ret;
+> +		return dev_err_probe(core->dev, ret,
+> +				     "failed to attach power domains\n");
+>  
+>  	ret =  devm_pm_domain_attach_list(core->dev, &iris_opp_pd_data, &core->opp_pmdomain_tbl);
+>  	/* backwards compatibility for incomplete ABI SM8250 */
+> @@ -73,13 +80,20 @@ static int iris_init_power_domains(struct iris_core *core)
+>  						 &core->opp_pmdomain_tbl);
+>  	}
+>  	if (ret < 0)
+> -		return ret;
+> +		return dev_err_probe(core->dev, ret,
+> +				     "failed to attach OPP power domains\n");
+>  
+>  	ret = devm_pm_opp_set_config(core->dev, &iris_opp_clk_data);
+>  	if (ret)
+> -		return ret;
+> +		return dev_err_probe(core->dev, ret,
+> +				     "failed to configure OPP clocks\n");
+>  
+> -	return devm_pm_opp_of_add_table(core->dev);
+> +	ret = devm_pm_opp_of_add_table(core->dev);
+> +	if (ret)
+> +		return dev_err_probe(core->dev, ret,
+> +				     "failed to add OPP table\n");
+> +
+> +	return 0;
+>  }
+>  
+>  static int iris_init_clocks(struct iris_core *core)
+> @@ -88,7 +102,8 @@ static int iris_init_clocks(struct iris_core *core)
+>  
+>  	ret = devm_clk_bulk_get_all(core->dev, &core->clock_tbl);
+>  	if (ret < 0)
+> -		return ret;
+> +		return dev_err_probe(core->dev, ret,
+> +				     "failed to acquire clocks\n");
+>  
+>  	core->clk_count = ret;
+>  
+> @@ -97,8 +112,10 @@ static int iris_init_clocks(struct iris_core *core)
+>  
+>  static int iris_init_reset_table(struct iris_core *core,
+>  				 struct reset_control_bulk_data **resets,
+> -				 const char * const *rst_tbl, u32 rst_tbl_size)
+> +				 const char * const *rst_tbl, u32 rst_tbl_size,
+> +				 const char *name)
+>  {
+> +	int ret;
+>  	u32 i = 0;
+>  
+>  	*resets = devm_kzalloc(core->dev,
+> @@ -110,25 +127,34 @@ static int iris_init_reset_table(struct iris_core *core,
+>  	for (i = 0; i < rst_tbl_size; i++)
+>  		(*resets)[i].id = rst_tbl[i];
+>  
+> -	return devm_reset_control_bulk_get_exclusive(core->dev, rst_tbl_size, *resets);
+> +	ret = devm_reset_control_bulk_get_exclusive(core->dev, rst_tbl_size,
+> +						    *resets);
+> +	if (ret)
+> +		return dev_err_probe(core->dev, ret,
+> +				     "failed to acquire %s resets\n", name);
+> +
+> +	return 0;
+>  }
+>  
+>  static int iris_init_resets(struct iris_core *core)
+>  {
+> +	const struct iris_platform_data *data = core->iris_platform_data;
+>  	int ret;
+>  
+>  	ret = iris_init_reset_table(core, &core->resets,
+> -				    core->iris_platform_data->clk_rst_tbl,
+> -				    core->iris_platform_data->clk_rst_tbl_size);
+> +				    data->clk_rst_tbl,
+> +				    data->clk_rst_tbl_size,
+> +				    "clock");
+>  	if (ret)
+>  		return ret;
+>  
+> -	if (!core->iris_platform_data->controller_rst_tbl_size)
+> +	if (!data->controller_rst_tbl_size)
+>  		return 0;
+>  
+>  	return iris_init_reset_table(core, &core->controller_resets,
+> -				     core->iris_platform_data->controller_rst_tbl,
+> -				     core->iris_platform_data->controller_rst_tbl_size);
+> +				     data->controller_rst_tbl,
+> +				     data->controller_rst_tbl_size,
+> +				     "controller");
+>  }
+>  
+>  static int iris_init_resources(struct iris_core *core)
+> @@ -195,6 +221,8 @@ static int iris_reserve_iova_region(struct device *dev, struct dma_iova_state **
+>  	return 0;
+>  
+>  err_free_iova:
+> +	dev_err(dev, "failed to reserve IOVA range %#lx-%#lx\n",
+> +		end - chunk, end - 1);
+
+probe also prints "failed to reserve IOVA region" when this func
+fails, so  same failure is reported twice. One message is enough.
+The one here has the useful range information, so caller can just return.
+
+>  	iris_unreserve_iova_region(dev, state);
+>  	dev->bus_dma_limit = dma_limit;
+>  
+> @@ -204,8 +232,17 @@ static int iris_reserve_iova_region(struct device *dev, struct dma_iova_state **
+>  static int iris_register_video_device(struct iris_core *core, enum domain_type type)
+>  {
+>  	struct video_device *vdev;
+> +	const char *name;
+>  	int ret;
+>  
+> +	if (type == DECODER)
+> +		name = "decoder";
+> +	else if (type == ENCODER)
+> +		name = "encoder";
+> +	else
+> +		return dev_err_probe(core->dev, -EINVAL,
+> +				     "invalid video device type %d\n", type);
+> +
+>  	vdev = video_device_alloc();
+>  	if (!vdev)
+>  		return -ENOMEM;
+> @@ -220,18 +257,18 @@ static int iris_register_video_device(struct iris_core *core, enum domain_type t
+>  		strscpy(vdev->name, "qcom-iris-decoder", sizeof(vdev->name));
+>  		vdev->ioctl_ops = core->iris_v4l2_ioctl_ops_dec;
+>  		core->vdev_dec = vdev;
+> -	} else if (type == ENCODER) {
+> +	} else {
+>  		strscpy(vdev->name, "qcom-iris-encoder", sizeof(vdev->name));
+>  		vdev->ioctl_ops = core->iris_v4l2_ioctl_ops_enc;
+>  		core->vdev_enc = vdev;
+> -	} else {
+> -		ret = -EINVAL;
+> -		goto err_vdev_release;
+>  	}
+>  
+>  	ret = video_register_device(vdev, VFL_TYPE_VIDEO, -1);
+> -	if (ret)
+> +	if (ret) {
+> +		dev_err_probe(core->dev, ret,
+> +			      "failed to register %s video device\n", name);
+>  		goto err_vdev_release;
+> +	}
+>  
+>  	video_set_drvdata(vdev, core);
+>  
+> @@ -306,17 +343,22 @@ static int iris_probe(struct platform_device *pdev)
+>  		return core->irq;
+>  
+>  	core->iris_platform_data = of_device_get_match_data(core->dev);
+> +	if (!core->iris_platform_data)
+> +		return dev_err_probe(dev, -ENODEV,
+> +				     "missing platform match data\n");
+>  
+>  	core->ubwc_cfg = qcom_ubwc_config_get_data();
+>  	if (IS_ERR(core->ubwc_cfg))
+> -		return PTR_ERR(core->ubwc_cfg);
+> +		return dev_err_probe(dev, PTR_ERR(core->ubwc_cfg),
+> +				     "failed to get UBWC configuration\n");
+>  
+>  	ret = devm_request_threaded_irq(core->dev, core->irq, iris_hfi_isr,
+>  					iris_hfi_isr_handler,
+>  					IRQF_TRIGGER_HIGH | IRQF_NO_AUTOEN,
+>  					"iris", core);
+>  	if (ret)
+> -		return ret;
+> +		return dev_err_probe(dev, ret, "failed to request IRQ %d\n",
+> +				     core->irq);
+>  
+>  	iris_init_ops(core);
+>  
+> @@ -327,11 +369,14 @@ static int iris_probe(struct platform_device *pdev)
+>  	ret = iris_reserve_iova_region(dev, &core->iova_state, IRIS_NP_RESERVE_IOVA_START,
+>  				       IRIS_NP_RESERVE_IOVA_SIZE);
+>  	if (ret)
+> -		return ret;
+> +		return dev_err_probe(dev, ret,
+> +				     "failed to reserve IOVA region\n");
+>  
+>  	ret = v4l2_device_register(dev, &core->v4l2_dev);
+> -	if (ret)
+> +	if (ret) {
+> +		dev_err_probe(dev, ret, "failed to register V4L2 device\n");
+>  		goto err_unresv_iova_region;
+> +	}
+>  
+>  	ret = iris_register_video_device(core, DECODER);
+>  	if (ret)
+> @@ -346,8 +391,11 @@ static int iris_probe(struct platform_device *pdev)
+>  	dma_mask = core->iris_platform_data->dma_mask;
+>  
+>  	ret = dma_set_mask_and_coherent(dev, dma_mask);
+> -	if (ret)
+> +	if (ret) {
+> +		dev_err_probe(dev, ret, "failed to set DMA mask %#llx\n",
+> +			      (unsigned long long)dma_mask);
+>  		goto err_vdev_unreg_enc;
+> +	}
+>  
+>  	dma_set_max_seg_size(&pdev->dev, DMA_BIT_MASK(32));
+>  	dma_set_seg_boundary(&pdev->dev, DMA_BIT_MASK(32));
+> @@ -355,8 +403,10 @@ static int iris_probe(struct platform_device *pdev)
+>  	pm_runtime_set_autosuspend_delay(core->dev, AUTOSUSPEND_DELAY_VALUE);
+>  	pm_runtime_use_autosuspend(core->dev);
+>  	ret = devm_pm_runtime_enable(core->dev);
+> -	if (ret)
+> +	if (ret) {
+> +		dev_err_probe(dev, ret, "failed to enable runtime PM\n");
+>  		goto err_vdev_unreg_enc;
+> +	}
+>  
+>  	return 0;
+>  
+> 
 
