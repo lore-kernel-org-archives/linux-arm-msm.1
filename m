@@ -1,96 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294610;
-	b=AqFr3gP42tTZhx5qbqWiFJxnwwSyx9Ka5vgwEPPg8azCJELG76piGE3TVFZHbeXMlHYP
-	 V8mSUeLtEMybQomg6i1JNEw+6FaCrzkQ3/BDa0xnP11OMwhN8Pb9et7ymyzMgnrY+CVU4
-	 iXyI3U25hCY0JzGc24js+Wuk1zwAyv6eK4gyYdFR5kTqnt45oaEmXbTdzmPXcxlu9RTBK
-	 c0K4Is2m0sFwP587OdUWAVcd+mGVk5QicIMF0PyOHSl1ECu2tIA59P3uHXlIbGlclDDs1
-	 0nLY7+5eRsUssl6C4fXYQ4waOvZkPrE5FbfEWnE6ZPOhOUA3aoykb5IxuajLHlgOuSg==
+	t=1796294809;
+	b=pUaIBlyO55RxHdFgggu2sQDWu2HVgjFcj8JX1/CK2qLrfQ9FA26KQawyyjOnerLlfrp2
+	 pGKvwXIQnIqIBf81qJWMr2GcPIGIUnYMNinhWWObHhfh8kNI/q5qmI2Z6YbhUY5I4cd4L
+	 4c7DPHfONVnUGaNX6N5Hn7nFVe/TtXupqbieWBRnHQDLQ2RjQZVxu9zV6KbhCLYWLivw+
+	 Pb/iBt3d1/NHMWFLmg+oxiNjRJm0O3zVPc2jCfrX50UAZp9sUacSCUwYgyKbFV4MkTTnP
+	 B+8dPYFWjT4MPc1sfgZjRw02kFSphXju1f2BLImkn8ArF+TCcT21eXD+5KvsdmrsW+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294610;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=DW9gM+gtKVHSCBIqXimRJjK7iVWnUX/DftZfWWaSW2o=;
-	b=I/WgA0YE0lLJh6mdR/lqpDKSKuigz1uLzqCZDQfs0oDfDICkjEMm3K94HR4pSeKR0u0N
-	 maNsL2eWv+vVK/3ZZwAaiIJ3OxtFSgLkUSJzjXQoUkUkIOvRgYRFTJ2BJFF6pDeAArr9r
-	 UVCI1NopK3e4ljnfGxcrnKijCPqZY2fhSpvQVPeQEKmvJCDAV+UhtQzwwArPOJTLN4BIY
-	 G/dM3sdoIELfM5HFUasDUzStCUd7J2Ba1B3CRzzRBJR2Xj2nNNRLDmJDpAiDfg6BvVTdN
-	 MA0vj4TLze8ZWfR4rPHr43ZYqgMLpqTJi8eFq/GtqaA0CA/x22orU9hr1nKMzCxsFWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294809;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=FXFIt1ZcNiolGFAfGp2fXz1N2/eeEFstnTi03NpC18A=;
+	b=hsGjT226Myn4ol3qY6ugIteUaQSMIgSkBpQWWM9gaZ1XtWx+Wwg1WZCLzRm8W1KcHc6b
+	 yMXystdM/5Qoyq30/8gjK3v2WEFoYkVHpMCJ/fUyXlzabZqSJBPzkhXJfnleiCai6096R
+	 cee9G8NP3myw5w1ey3ksyh8+bUlNO6ZUqQ0cCEeoPckwly3TwuoDrNwe0S4eiSmQGNy6E
+	 sg9FfbzRYNcfPiYm+jQ0SDqA+PmncQL7ZB5tFlp/Useiw/bKB85CyBoZySHfD622xJpvM
+	 jfSZwnzdVb28zFmxZ7UFwgJFe2mBR4X4Pvjzszhj4Tt1HCUSkR8zOY17z0Tn0vmuOig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Bz+s4gcV;
-	arc=none smtp.remote-ip=209.85.208.176
-Received: from mail-lj1-f176.google.com (mail-lj1-f176.google.com [209.85.208.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UybTi4ef;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EB83606A32C
-	for <linux-arm-msm@vger.kernel.org>; Thu,  3 Dec 2026 10:43:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EB83606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 350EF606A339;
+	Thu,  3 Dec 2026 10:46:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 350EF606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Bz+s4gcV
-Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3aff2407bc9so434291fa.1
-        for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 02:43:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796294607; x=1796899407; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DW9gM+gtKVHSCBIqXimRJjK7iVWnUX/DftZfWWaSW2o=;
-        b=Bz+s4gcVNkcUxap/PcSiye7YuCOzukmlPvilYC5eWfU/I9yEnn6yn32UVXXe3iRDzX
-         mHH0sbkUWMbOCLdR9MOAyZFUeMqMO+upIbz2IFozE9FnMSgHtdYdcXGjLFpK+j2RTFP8
-         DvpaE7QuvWZ820QkO+m9Wra7DjNKKl4ORchROj2JEhnxBk2vljsRX4hKEhjIrxhrsmH3
-         oWgyf1Ks0Hc1USskHUwdlvGEyOXIta7jX8mmMad6Ykq/2+Wdwrnb0CLWC/RtgSjNP94b
-         yWcV+13VSh2rYJnAvZbEAejJ6TnFsaX5NBUIU8qsnFpWaYR+JaHtqQJRJ/+nzew+D7ML
-         t8nA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796294607; x=1796899407;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DW9gM+gtKVHSCBIqXimRJjK7iVWnUX/DftZfWWaSW2o=;
-        b=w0GqEkrFMVhcZYY8SsALhl9jziL7x8V1Yg1nmhwWHQLRcF8qa+8+M06dWB1L9bEYEp
-         74Vvg1txLolNgMktzpeG7obkCzaXsCI+1AaJ2oVlu/p7pFr3OwgQfwi0QYopukIN5rNF
-         3geH3nxMwEZdwS4eopnDLMiRh54BXHNg5z2VM5pcWo7OJeRnXHk+qqblhZdV/MPxN47N
-         GxaeOv3JYurfgu/NxCd8dbkOxqQqRK9ao+UBsX7Gu/azAqZns8CEg3eXSudpHA8MtDby
-         oho1ryflWtr3fTBiFFbjzulYzPY+xaZ8HGB4PC2iDPtl++i2ck10cFImgm7MGlntb+/U
-         fJjQ==
-X-Forwarded-Encrypted: i=1; AL+hErHS0SI5y+2pDM1x5S9wjT0cSVY5FFCQA6FArBIX3XNIIjpHvx5JI5JinKyDz+d3JhesTaAWqNtvN9MbB0rA@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Hx8W9eMk8LkYvwOr9GhA9jpFbe2valRXW1X9TJ7EX2qHNamt1
-	HdEDq7EUVuIDjKFxl7VxV0E0vaxyeInOXcmG4F6zrFixEoz7hz7KR8k9onoBfOxKlyQ=
-X-Gm-Gg: AZFdTZeF8pBbHYpUQscn7C5ER851XWXOQo7u4xTzOKINTCIDPT4P3qSyEEbFkpN2bvo
-	BOQY/nuQLBYdXJVpxh6+mmheO7HYswnPNZk+6N4HY1/yv+YB5UR0ubg1PANMgdprxP7yZNz1f78
-	/8boEoWlAirgk5ImWUsc3cwTeXqezBf9gBmjwXsbmxlGjutclICjgTBTaA2hGtxOKJ/vLg2Ej7Z
-	wEQKltvtM4GakAEtx3811v51TQO7eLgKT9IgtalyPy6m5nL5gF2Ws7+ax6WMVkZUBZw7PRI2355
-	MFKfyzP2p9aDZfpobUMP5jndA0oRcw2Uc1wqlAXOZZK7T7eNlFNTgtEZqF8q+zzXj8JjwWKqIgo
-	6yxTzFCn8CJ2E+b6l2vgdzlBMzk66WImedimc8dGL9kTdf99IZYzrxnuAFES4cNN3QbBPgellrc
-	0msWGi3kwa0iZjVUb3Srh5YKXZUYPoAnusZ1THi+HNr8ydFiFewRoeSq2uIXQty45SkLhRhksc2
-	y/kf+hREFeTjB8ZXcApCTdOiqzkq9gORElvnIX6hrtrsmlQI49kVIVt6RZGggLWaDhSV7aD1BEp
-	mQ5Xdq+vtH5jZTw5pAt5WxSdzGk6mYISCYSxGqlnTBrdRgtiewpMYy+pK28ZzSUqiuhBBBs=
-X-Received: by 2002:a05:6512:3991:b0:5c3:3a8b:9e9 with SMTP id 2adb3069b0e04-5c37b3181f3mr538754e87.4.1796294607109;
-        Thu, 03 Dec 2026 02:43:27 -0800 (PST)
-Received: from thyme (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bcf3392fsm10638938e87.9.2026.12.03.02.43.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 02:43:26 -0800 (PST)
-From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-To: Manivannan Sadhasivam <mani@kernel.org>,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>
-Cc: Bart Van Assche <bvanassche@acm.org>,
-	Nitin Rawat <quic_nitirawa@quicinc.com>,
-	Can Guo <quic_cang@quicinc.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	linux-scsi@vger.kernel.org
-Subject: [PATCH] scsi: ufs: qcom: Keep the PHY powered while the link is active
-Date: Thu,  3 Dec 2026 12:43:15 +0200
-Message-ID: <20261203104315.1658784-1-vladimir.zapolskiy@linaro.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UybTi4ef
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id E3DBCC0133F;
+	Thu,  3 Dec 2026 10:46:56 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 665A660767;
+	Thu,  3 Dec 2026 10:46:45 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CC87211EA04BD;
+	Thu, 03 Dec 2026 11:46:07 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796294801; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=FXFIt1ZcNiolGFAfGp2fXz1N2/eeEFstnTi03NpC18A=;
+	b=UybTi4eflF4xsfECjYh6vCkjYLQITA5rta8x3XuKmefafr+0DD8i3a5/1hP5waYHwFfSXB
+	zh7uzunl54rxPvCZPlhu5/GvAMJ0nK0nr56uWH5rqLB8DEbhXHiB19T8b/f7JnOx+E13jx
+	KwWYuOyQS+zAwP1GD/yLI6eQIbP+gJVQUE1/9w88M6IGhkmE5cNJbV6N9l6pGpl4H0qH9b
+	LUpbIkJU2J0EtIGjjYyoWZCEOfVUl/fA+xi/y8MdkamEfi18CXqWNGJI80bI74Q+GkRgus
+	qM+dK7QcFIgUlLQ/NV2+tS+6OtPaNb/iPe8yR2voeFPEnHvVS0Npmn/rzFbPDA==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
+ <vigneshr@ti.com>,  linux-mtd@lists.infradead.org,
+  linux-kernel@vger.kernel.org,  Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>,  Srinivas Kandagatla <srini@kernel.org>,
+  Tze Yee Ng <tze.yee.ng@altera.com>,  Richard Cochran
+ <richardcochran@gmail.com>,  Jonathan Lemon <jonathan.lemon@gmail.com>,
+  Vadim Fedorenko <vadim.fedorenko@linux.dev>,  Yuqiang Sun
+ <izaiahsun@gmail.com>,  Amit Kumar Mahapatra
+ <amit.kumar-mahapatra@amd.com>,  Luca Ceresoli
+ <luca.ceresoli@bootlin.com>,  Bernhard Frauendienst
+ <kernel@nospam.obeliks.de>,  "Gustavo A. R. Silva"
+ <gustavoars@kernel.org>,  Kees Cook <kees@kernel.org>,
+  linux-hardening@vger.kernel.org,  Arseniy Krasnov
+ <AVKrasnov@sberdevices.ru>,  Boris Brezillon <bbrezillon@kernel.org>,
+  Brian Norris <computersforpeace@gmail.com>,  Jernej Skrabec
+ <jernej.skrabec@gmail.com>,  linux-arm-kernel@lists.infradead.org,
+  linux-sunxi@lists.linux.dev,  Samuel Holland <samuel@sholland.org>,
+  Chen-Yu Tsai <wens@kernel.org>,  David Woodhouse <dwmw2@infradead.org>,
+  Thomas Gleixner <tglx@kernel.org>,  Vitaly Wool <vitalywool@gmail.com>,
+  David Woodhouse <David.Woodhouse@intel.com>,  Russell King
+ <rmk+kernel@arm.linux.org.uk>,  Mike Rapoport <rppt@kernel.org>,
+  Alexandre Torgue <alexandre.torgue@foss.st.com>,  Christophe Kerello
+ <christophe.kerello@st.com>,  Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+  Jason Roberts <jason.e.roberts@intel.com>,  Boris Brezillon
+ <boris.brezillon@collabora.com>,  Michal Simek <michal.simek@amd.com>,
+  Mason Yang <masonccyang@mxic.com.tw>,  Ramuthevar Vadivel Murugan
+ <vadivel.muruganx.ramuthevar@linux.intel.com>,  Lucas Stach
+ <dev@lynxeye.de>,  Dmitry Osipenko <digetx@gmail.com>,  Jonathan Hunter
+ <jonathanh@nvidia.com>,  linux-tegra@vger.kernel.org,  Stefan Agner
+ <stefan@agner.ch>,  Thierry Reding <thierry.reding@kernel.org>,
+  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+  Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>,
+  linux-mediatek@lists.infradead.org,  Matthias Brugger
+ <matthias.bgg@gmail.com>,  Heiko Stuebner <heiko@sntech.de>,
+  linux-rockchip@lists.infradead.org,  Yifeng Zhao
+ <yifeng.zhao@rock-chips.com>,  Alexandre Belloni
+ <alexandre.belloni@bootlin.com>,  Claudiu Beznea
+ <claudiu.beznea@tuxon.dev>,  Nicolas Ferre <nicolas.ferre@microchip.com>,
+  Keguang Zhang <keguang.zhang@gmail.com>,  linux-mips@vger.kernel.org,
+  Shan-Chun Hung <schung@nuvoton.com>,  Jacky Huang <ychuang3@nuvoton.com>,
+  Fabio Estevam <festevam@gmail.com>,  Frank Li <Frank.Li@nxp.com>,
+  imx@lists.linux.dev,  Pengutronix Kernel Team <kernel@pengutronix.de>,
+  Sascha Hauer <s.hauer@pengutronix.de>,  Han Xu <han.xu@nxp.com>,
+  linux-renesas-soc@vger.kernel.org,  Wolfram Sang
+ <wsa+renesas@sang-engineering.com>,  Jerome Brunet <jbrunet@baylibre.com>,
+  Kevin Hilman <khilman@baylibre.com>,  Liang Yang
+ <liang.yang@amlogic.com>,  linux-amlogic@lists.infradead.org,  Martin
+ Blumenstingl <martin.blumenstingl@googlemail.com>,  Neil Armstrong
+ <neil.armstrong@linaro.org>,  linux-arm-msm@vger.kernel.org,  Manivannan
+ Sadhasivam <mani@kernel.org>,  Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>,  Kamal Dasu
+ <kamal.dasu@broadcom.com>,  Piotr Wojtaszczyk
+ <piotr.wojtaszczyk@timesys.com>,  Vladimir Zapolskiy <vz@mleia.com>,
+  Harvey Hunt <harveyhuntnexus@gmail.com>,  Paul Cercueil
+ <paul@crapouillou.net>,  Maxim Levitsky <maximlevitsky@gmail.com>
+Subject: Re: [PATCH v5 00/58] mtd: rawnand: retain chip and controller state
+ across removal
+In-Reply-To: <CADvTj4opS_oL0AZjL=eBArgpbqtyH-MQxxSC1KdTxDm88OXpKw@mail.gmail.com>
+	(James Hilliard's message of "Sat, 21 Nov 2026 13:41:14 -0700")
+References: <20261115-submit-rawnand-retained-handle-lifetime-v1-v5-0-cbc49c5c5e74@gmail.com>
+	<87v75tc7i5.fsf@bootlin.com>
+	<CADvTj4opS_oL0AZjL=eBArgpbqtyH-MQxxSC1KdTxDm88OXpKw@mail.gmail.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Thu, 03 Dec 2026 11:46:07 +0100
+Message-ID: <878q26k5g0.fsf@bootlin.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -100,63 +127,63 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-Since commit 77d2fa54a945 ("scsi: ufs: qcom : Refactor phy_power_on/off
-calls"), ufs_qcom_setup_clocks() powers the PHY off whenever the host
-clocks are turned off. With the PM levels that keep the link active
-(rpm_lvl and spm_lvl 0 and 2), ufshcd_suspend() turns the clocks off
-after the W-LUN suspended with the link still active, so the link is
-lost. On SM8650 no request completes after the next resume until the
-host is reset, and every access after a runtime suspend stalls for
-8 to 11 seconds.
+Hi,
 
-Power the PHY off and on only when the link is not active, as it is
-already done for the device reference clock.
+>> Maybe the problem is MTD refcounting? Maybe the problem is the devm_
+>> orderging? I don't know, I haven't looked in depth at all the
+>> patches. But the current approach is clearly not acceptable.
+>
+> The issue is what the MTD reference owns. The change in [1] defers MTD
+> core cleanup until the last reference is dropped. In raw NAND, though,
+> the mtd_info is embedded in the nand_chip. An MTD reference doesn't
+> keep the driver's allocation containing that chip alive. Reordering
+> devres cleanup can't protect a close that happens after detach.
+>
+> One way to keep the fix in the core would be to give consumers an MTD
+> object whose storage is separate from the chip. At unregister, the core
+> could disconnect that object from the driver and drain operations that
+> already have access to it, much like NVMEM does for provider operations
+> [2]. The driver could then free its private state. Reads and writes on
+> the old file would return -ENODEV, and close would drop the reference
+> without calling the driver. The main change for raw NAND is that it
+> could no longer recover the chip from the consumer's mtd_info by
+> assuming one is embedded in the other.
 
-Fixes: 77d2fa54a945 ("scsi: ufs: qcom : Refactor phy_power_on/off calls")
-Signed-off-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
----
- drivers/ufs/host/ufs-qcom.c | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+We already have helpers (nand_to_mtd, mtd_to_nand) doing that, so the
+transition could be rather smooth. But storing the framework device in
+the driver data is very common practice, so there must be another way to
+handle the problem.
 
-diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
-index 6afb8498b8c2..cdde7a363d64 100644
---- a/drivers/ufs/host/ufs-qcom.c
-+++ b/drivers/ufs/host/ufs-qcom.c
-@@ -1499,21 +1499,23 @@ static int ufs_qcom_setup_clocks(struct ufs_hba *hba, bool on,
- 			if (!ufs_qcom_is_link_active(hba)) {
- 				/* disable device ref_clk */
- 				ufs_qcom_dev_ref_clk_ctrl(host, false);
--			}
- 
--			err = phy_power_off(phy);
--			if (err) {
--				dev_err(hba->dev, "phy power off failed, ret=%d\n", err);
--				return err;
-+				err = phy_power_off(phy);
-+				if (err) {
-+					dev_err(hba->dev, "phy power off failed, ret=%d\n", err);
-+					return err;
-+				}
- 			}
- 		}
- 		break;
- 	case POST_CHANGE:
- 		if (on) {
--			err = phy_power_on(phy);
--			if (err) {
--				dev_err(hba->dev, "phy power on failed, ret = %d\n", err);
--				return err;
-+			if (!ufs_qcom_is_link_active(hba)) {
-+				err = phy_power_on(phy);
-+				if (err) {
-+					dev_err(hba->dev, "phy power on failed, ret = %d\n", err);
-+					return err;
-+				}
- 			}
- 
- 			/* enable the device ref clock for HS mode*/
--- 
-2.53.0
+> The other way to free the chip at removal is to keep the current layout
+> and have every consumer drop its MTD pointer at unregister.
 
+There is already an mtd_unregister* call, so that would be pretty self
+contained.
+
+> That could
+> work for mtdchar, but it would also have to cover in-kernel consumers
+> such as UBI. Fixing the close path alone wouldn't be enough.
+>
+> A shared allocation helper or a per-provider reference, as proposed for
+> SPI NOR [3], would keep the allocation until the last put. That's not a
+> permanent leak, but an idle file could still pin driver-private memory
+> indefinitely.
+
+What's the problem? Isn't that normal behavior? If there is an user,
+there is an user. I don't get why that's a problem.
+
+> Waiting for the last put during removal would instead let
+> the same file block removal indefinitely.
+>
+> Would it make sense to pursue the core-owned MTD object, so an open
+> file can survive removal without keeping any driver-private memory
+> alive?
+
+You can try, but I will definitely discard v1's idea.
+
+Thanks,
+Miqu=C3=A8l
