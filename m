@@ -1,69 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269744;
-	b=QFwmrcTj1NiqM9W6nz3f/jEQl55ujnU4GQS81f2cJgE++SVVx2XzF5d/YsD8oWEp2W/5
-	 XRBmmJ4SPTBEabnospIcMt232rz+mIcevLUOxOZ5JFRd3EDRGBcAEZwA4VvBwObNucEal
-	 CpxvbS29ZdPno3bzXOeTt5ToSnOx59NH95nC4sw8mmTxg+9gU2v5d7Li09w0fLF37WCxd
-	 usFR7zFbrd7Cj2umNMvuLTHtBl1a2TTu2kiOhpnOeQJvg7U9rrCT8BuE/ibKEubRnawPV
-	 aZVehhgBVyMpDswwUsjIITKhJsTwyFa+Lc/lpLMPdL/t0e6US8VT4WhbNs2y3EtzjAg==
+	t=1796269739;
+	b=sRdLjsYOw0mlO8fTMU9jFGF8xbWtIBkSb7C0UTrBYrP+FbEZg5KYSC5eIORk9gYGcVZf
+	 dl5x1tGpNVDYCPt70IPMavb8TDgrV67fy/LvYFbl1IuKQP+u7SZXXl1epY6S3JX+uGhRy
+	 uZLBEyqf6RZ+9gSDnVrUhVfOBKwWbniWJ6LJ7syOj5/UvctQ8xSp48++DEh/BR6fPxkxD
+	 lFY/C2tgLKzFgDdxcaXwx/rsxJ7Xxia5yqzQGiJm9UzWadzYL2+kEooM+oaZVO63EGFe2
+	 isHtZYdi4IxzhSbNm0QYaV+joc0/ECuKy0Xkg7RL8c/CXWDuTJ0C4CwbS0eZ65p/GOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269744;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269739;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=1OGEHzRJjTUlJ5I2GOqhYVcVE9XvCIfL/CX5NdhB43E=;
-	b=nyyhC7OsAqYUiyoRF3AFzaO5sD/l51q870cmixoy1gp/PPoATYw8y+EfHAPmeqFVtlWj
-	 YlJuE7jhtiziYFdldhOXWTRV1suHhVHRj5jv1YjtSEO+ltg4V+yfxjdahN5Pp7BD5EgRt
-	 Akj+AT9pZ3m1pwMvgjlblcsig3B31JR4L0HJZmtT/uQZxrJBvAh3cT3xvNfrFrbnwXjnV
-	 V5Je2tzMYWmnsx6yzS4DByreTSxhHM4ZmT05gmvRjOLMLI1FMS+1Y6sUfWiWzmgaone9S
-	 U4LiD3eMqvsiBVlV77VhjsVN7uyv+DQXX1z+HG/YHSmIy4/G7kQDSXbC8ZUCj4pWJnQ==
+	bh=dj3b8Q6toqY/LQbklWTWoJ+1wOBe5eh7FcYeeOk4+Gg=;
+	b=JMAtB29Z69XKemQ5kdT57gSHPSLCR39XRK9v+XIIsTDeMGN0cvNNnDKAcZMN36+707QT
+	 KP3COUwG2jL69PE2UT7mdaqNHf48WPC/vANgoh1c4yIxwiz1wwBTRwa0qfxpVN2/Ko4ot
+	 O9rEH8rL99Bi2DbpNPLX2bf9RzfxLuTyeeCHUwlj3By9lACnY4HL9wjWdnEcUEeSPnEtV
+	 UYkeypANUQdI64FQuJncxg7nweYzIW88GTeMTKVJhSqT+YA3A49dGPz0dKUMoRpd42KGk
+	 Y/FuAB14ChqK5o3SxKZ9OzRNFVO/zt/v+cbKO23K4oW4D0d5zUOLJGFLqejxjYV+R7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U2Eem9Wm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RR6SFTzs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E51D5606A68F;
-	Thu,  3 Dec 2026 03:49:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB6C2606A332;
+	Thu,  3 Dec 2026 03:48:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U2Eem9Wm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94B1E1F00924;
-	Thu,  3 Dec 2026 03:49:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RR6SFTzs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E6A21F0089B;
+	Thu,  3 Dec 2026 03:48:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269743;
-	bh=1OGEHzRJjTUlJ5I2GOqhYVcVE9XvCIfL/CX5NdhB43E=;
+	s=k20260515; t=1796269739;
+	bh=dj3b8Q6toqY/LQbklWTWoJ+1wOBe5eh7FcYeeOk4+Gg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U2Eem9WmMj1jCuTETGz8kqASfENG+eAK8+nDRmmDNxVlWrLZgnXe7OUmhZAIH0xH0
-	 rO4b5c8k+pqWxxhMJTuC5gwDZxTT5mv3Wg6MlewglicEshQ00STxv1F6mTvO27Zgtk
-	 sCaET3IEWtwZZqNQqD/SpiIpNsOgtwCdAfk4ae/jO1ic+/CykcwkuPKvqDvv9lW/wh
-	 mlDYS8b4TPTze3Svl5KOSGY6vhhNSBWBssmYXVSwzomcMVqtHSESyXHOyuGSPSh05o
-	 wsk8ZAtaCi63rvEY56ogFc3N7ryKgvRIytvXrcgrgpGivjDMJ/sHfV82vJJ/6x5djO
-	 rFK05A/NA6h8A==
+	b=RR6SFTzskfuKRCtlL8Ma3jvznOMqGOE86CRWq+sAhCj1GuyM/mpqAnRbFsHhzb9CE
+	 3b7SOwhSuO2LuW72uPSiBhwTeCmJSTnX66bRIAC8yiA4W6BhEhKn8CdxSc/405Gx6k
+	 GFEDnWFUsXDAduCRizBMXg5X3/3mU/5l9U14VSTLCPhvJzvgqy3exe3uAU6rx5SdhM
+	 pyufijWZlrFaQBoT6fpoSG/JdINEyuYseq1xXaSAbJMw28Tk21WMLUL70CUlEdfKxR
+	 fJ0//UegkGoXdFP54+1ZthVKlIP8wth6ZWotWbxUv9lxUHWZ7Z6rf8URArchA9PaHZ
+	 A+r0yU8usZbQw==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Taniya Das <taniya.das@oss.qualcomm.com>,
-	Stanislav Aleksandrov <lightofmysoul@gmail.com>
-Cc: Qiang Yu <qiang.yu@oss.qualcomm.com>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
+	Linus Walleij <linusw@kernel.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Hardeep Sharma <hardeep.sharma@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: Re: [PATCH v2 0/5] Add RPMh and global clock controller support for Qualcomm Halliday (SXR2250P)
-Date: Wed,  2 Dec 2026 21:48:32 -0600
-Message-ID: <179626972580.564856.7802941155052286252.b4-ty@b4>
+	linux-arm-kernel@lists.infradead.org,
+	kernel test robot <lkp@intel.com>
+Subject: Re: [PATCH] ARM: dts: qcom: kuno: Add unit address to memory node
+Date: Wed,  2 Dec 2026 21:48:27 -0600
+Message-ID: <179626972586.564856.10523106150154420547.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261116-halliday-clk-v2-0-28208928da36@gmail.com>
-References: <20261116-halliday-clk-v2-0-28208928da36@gmail.com>
+In-Reply-To: <20261111-kuno-dts-memory-unit-addr-v1-1-89e965f2c3ac@oss.qualcomm.com>
+References: <20261111-kuno-dts-memory-unit-addr-v1-1-89e965f2c3ac@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -77,29 +73,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 16 Nov 2026 21:24:18 +0000, Stanislav Aleksandrov wrote:
-> Add the RPMh clocks and the Global Clock Controller of the Qualcomm
-> Halliday SoC.
+On Wed, 11 Nov 2026 21:45:49 +0530, Hardeep Sharma wrote:
+> The /memory node has no unit address. The dtschema root node schema
+> does not allow a bare "memory" node, and dtc warns about the missing
+> unit name with W=1:
 > 
-> The GCC has the clkref_en gates on the outputs of the QREF block, whose
-> supplies are shared with the UFS PHY. Patch 4 lets drivers built on
-> qcom_cc_desc register clk_ref clocks next to their other clocks, so
-> that the GCC can vote for those supplies.
+>   qcom-kuno.dtsi:89.9-93.4: Warning (unit_address_vs_reg): /memory:
+>     node has a reg or ranges property, but no unit name
+>   qcom-kuno-idp.dtb: / (qcom,kuno-idp): False schema does not allow
+>     {'device_type': ['memory'], 'reg': [[0, 0]]}
 > 
 > [...]
 
 Applied, thanks!
 
-[1/5] dt-bindings: clock: qcom: document the Halliday RPMh Clock Controller
-      commit: 46653387085fd0278ca5db65a56dbebcba27ef49
-[2/5] clk: qcom: rpmh: Add support for RPMh clocks on Halliday
-      commit: 98032aa6f852e180e15c25d6524836e21293b649
-[3/5] dt-bindings: clock: qcom: document the Halliday Global Clock Controller
-      commit: a22bd550656a48914e7099dd3884233803a821be
-[4/5] clk: qcom: common: Register clk_ref clocks from qcom_cc_desc
-      commit: bd5d4cb7ebeeddd37254ae5754c34b59283b1ede
-[5/5] clk: qcom: Add support for Global clock controller on Halliday
-      commit: 5a1d8fd8370a1d2609e3721ce3a16472b40754f5
+[1/1] ARM: dts: qcom: kuno: Add unit address to memory node
+      commit: e610bb097b5d84dd4e988da2495753bfc67a77a7
 
 Best regards,
 -- 
