@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286498;
-	b=i/uMuZkESwvyfSkv3MmP6TEM+fQF/4jWZIbU0fw0/AseSK9AQDo3y7IcvqwB34ERVDPV
-	 QFEdtQsQYsLOcMNq9uV7qje2sJild9SV83dq2VlEbZMxKYj9UpnnEOrZWN18xr+wqizPB
-	 vDCN1sgVpKyQMmoNL3w0Y55ZMijjApzphAjxfz/TyTcA66chMKqc1rEE1x+mYRZPAYpED
-	 p818kQy09EZ8O6x+hM2p+ZQ1hVyNY4PAWM7XP6Yf1sVxGqSNeVjprmQleXGDtX03IseLa
-	 xlwG+OCQL0288279x0gJ9I1T5a63QYg82BETzfANLJTl/48Vw7OQ2ep9KNKA7KUxYlw==
+	t=1796286507;
+	b=RRBLIqzxHGzmjD9bhHJ2fzXNFtAU+wKkvXdAzsztwnJlQHWLaB7QCBy+iX9kkTvQ25kI
+	 cHapjD/iUI+/j5sq4cvF+tbAJpMF0mudfvyJUCXfzsLyYZANFopKU+/ixUD8l3Xttcuy0
+	 SZN+dKq31tzc00pX2cZytjc07Z6zb4fXxq8I9XW3UKgISoRvkSs8HmW1egQJDgqnMgZur
+	 c3BmLaiR8ykAmEsV4pykdmPPHSumAgM/4pAsjzodZDfri9fnPKjMDqZkxIaLcHBzhyv+3
+	 0lTh+/cztyt1eW1AQmEe0sj8Sc1CteLTI/eTF0TNl/pAQeuHhThaUg47PDr+cCMNt0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286498;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286507;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=AO10cJocNSMspVPaLeqZLJgQ8irTVJRwH7XrAQ73QAw=;
-	b=oiLgNXIGYJPofaUxo4JIUoDryj6npXKY1rj21BCAcgFA3t/7cCwSjWOUuJujCoEb11UA
-	 qTZWDgg7d/UpkppfSH4cfqygwtNjBGAA2Hi7KOemYso4IZELzRi4SaAZ2em8zXlja7Thp
-	 5L7cJ/gd8D5i6VD2eKjgYgfSf9PFtyy+LzaDDZ4FKb0d7QOaqIbwevDJFMAaRTrmki3MV
-	 Dd31i8ygXv49GjltrvvWBUTXV+17p8aEH7T1WBl8XY33RhwL+XhaNJAcQol69y5Kbhhxa
-	 Y6iO9PqJAJmgu17j84F2EPmlP24XfBxzhKknn8swzQcDEZpkV8BYeZwLAQst5WMKkqg==
+	bh=w+PtdFsy9KA2mWi6qHJJufCMSJAzRZY1eWPEB2puXJs=;
+	b=o/DHx6iyYwNKIjJp9dcZa1VDGEby4cIywpZNEP3xnMk3ePNs6zFFW0Rzz3nqE9TePt1+
+	 EY2+kjMhZEx6ZF6je4/MzwC/fpJb+bNHJxOQXiXu54VvpR0k2B1YiuHuTAeV/IHUSrz7Y
+	 TLrQ7Jw0TXuB8dGUdVaa7YCGSLXjj3XUq5W301pz1j7j507DTUgjCj5T1MRwoBTw8fpAI
+	 e0mleapawynZJEjVJeoxJL7CaJ7/sHGQ/ZR8D4Vf/AYY5C/lmKgy2h7LMI0jJVuo9rYdu
+	 IKE6mIDRp95ZMKzoNBZj5pHzpreebVvxYEcnosF0OpMuWJjRjhA2s2I4wgBsxYmbo0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tekzc97p;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7W0k9DM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6DC7606A32D;
-	Thu,  3 Dec 2026 08:28:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A34F3606A338;
+	Thu,  3 Dec 2026 08:28:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tekzc97p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25EC41F00896;
-	Thu,  3 Dec 2026 08:28:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7W0k9DM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC3BB1F0089B;
+	Thu,  3 Dec 2026 08:28:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796286498;
-	bh=AO10cJocNSMspVPaLeqZLJgQ8irTVJRwH7XrAQ73QAw=;
+	s=k20260515; t=1796286507;
+	bh=w+PtdFsy9KA2mWi6qHJJufCMSJAzRZY1eWPEB2puXJs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Tekzc97peXtTLXpolopDgAo9ygg8pLXgsXGR7tkFE9Wyn//Tcp0UeE0avZM1kK1kL
-	 2CXMOFWlKLSa8FRHMuQ1GXOvo/OGUigz7IhPAupwOLmWBs55qPCzd40eY9uap+0tKd
-	 2QgNR1pWCCwRGXEG/1v1jnpFLBs5J4bHxKq4P6HkVFCkAobvLygoJ0bvmFPhskLSX6
-	 o0iJ+puwlIvlCL9da0GT6XuN+/T/d0uVAotX54aWWfWTuIPYFx/id8kAQ6BxIhQQXr
-	 W2foXpXmXVlTpwMdWVgQzcnY2tnZE0ogsu2IURNToP1ro1YbgXLHLYU2nKVbo6G/s9
-	 3cpuna9348/3g==
+	b=T7W0k9DMe1gpQ6ceIOIqfvugYL9U1XVKeiMFpvOxc/j7L0ILzrLKg2ZZ0VNZKkU2a
+	 nTFrCVo6X8Jgnf9qfunUoyGPmrLYfsis7OsNzLx/MMMTXT+0UcUN4tswXV2pgpQfVp
+	 +cxoDf7VjjqlwSauPmrBHQdBn45O98OoqCuje4Tte9GgVb0hOaBOUUDGFaqPPVd1cx
+	 i0CVAighlgp3qrcJ7VSm6yVXZeyiU37YaiPo6A/gQNaqSrgscSjeGuFFDjdR8TMmOd
+	 VlfdRKkafKr1qDXFi0kGlgYtWeuNJafOpLEsustBhQMKDt0HCt0APpyaCQvxZbmqdt
+	 sKqHzIo4EOHHw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
-	Huang Yiwei <quic_hyiwei@quicinc.com>,
+	Bjorn Andersson <andersson@kernel.org>,
 	Jassi Brar <jassisinghbrar@gmail.com>,
 	Kumar Gutta <vnkgutta@codeaurora.org>,
 	linux-arm-msm@vger.kernel.org,
-	Manivannan Sadhasivam <mani@kernel.org>
-Subject: [PATCH 01/10] mailbox: qcom-ipcc: Skip of_node_put() on phandle parse failure
-Date: Thu,  3 Dec 2026 08:28:01 +0000
-Message-ID: <07e8f9f574705f164bcbe11e6842c8aec50242b9.1796286447.git.lee@kernel.org>
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Raghavendra Rao Ananta <rananta@codeaurora.org>
+Subject: [PATCH 06/10] mailbox: qcom-ipcc: Remove IRQ domain via devm to avoid ISR use-after-free
+Date: Thu,  3 Dec 2026 08:28:06 +0000
+Message-ID: <461b81989c852bbc9f1340e98f81dba49b828667.1796286447.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796286447.git.lee@kernel.org>
 References: <cover.1796286447.git.lee@kernel.org>
@@ -67,52 +68,94 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qcom_ipcc_setup_mbox() declares curr_ph on the stack without
-initialising it and unconditionally calls of_node_put(curr_ph.np)
-immediately after of_parse_phandle_with_args(), before checking whether
-the call succeeded.  If of_parse_phandle_with_args() fails on the first
-iteration, of_node_put() dereferences an uninitialised stack pointer;
-on subsequent iterations it drops the reference to the previous node a
-second time.
+qcom_ipcc_probe() registers qcom_ipcc_irq_fn() using devm_request_irq(),
+but qcom_ipcc_remove() manually removes ipcc->irq_domain before devres
+frees the interrupt.  If an interrupt fires during unbind,
+qcom_ipcc_irq_fn() dereferences the freed IRQ domain.
 
-Skip the remainder of the loop iteration when
-of_parse_phandle_with_args() returns an error, and only release
-curr_ph.np on success.
+Register irq_domain_remove() via devm_add_action_or_reset() immediately
+after irq_domain_create_tree() and drop qcom_ipcc_remove() so devres
+tears down the IRQ, mailbox controller, and IRQ domain in strict reverse
+order.
 
-Fixes: e9d50e4b4d04 ("mailbox: qcom-ipcc: Dynamic alloc for channel arrangement")
-Closes: https://sashiko.dev/#/bug/linux-2052db5b-c6e1-4da3-aab4-7612dc67c78b
+Fixes: fa74a0257f45 ("mailbox: Add support for Qualcomm IPCC")
+Closes: https://sashiko.dev/#/bug/linux-f9f9c7a3-ce00-42b7-9a78-843c2f3712eb
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
-Cc: Huang Yiwei <quic_hyiwei@quicinc.com>
+Cc: Bjorn Andersson <andersson@kernel.org>
 Cc: Jassi Brar <jassisinghbrar@gmail.com>
 Cc: Kumar Gutta <vnkgutta@codeaurora.org>
 Cc: linux-arm-msm@vger.kernel.org
 Cc: Manivannan Sadhasivam <mani@kernel.org>
+Cc: Raghavendra Rao Ananta <rananta@codeaurora.org>
 
- drivers/mailbox/qcom-ipcc.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/mailbox/qcom-ipcc.c | 26 +++++++++++---------------
+ 1 file changed, 11 insertions(+), 15 deletions(-)
 
 diff --git a/drivers/mailbox/qcom-ipcc.c b/drivers/mailbox/qcom-ipcc.c
-index bb54295e03ce..19fea341bd12 100644
+index 19fea341bd12..7481f88527d2 100644
 --- a/drivers/mailbox/qcom-ipcc.c
 +++ b/drivers/mailbox/qcom-ipcc.c
-@@ -239,9 +239,12 @@ static int qcom_ipcc_setup_mbox(struct qcom_ipcc *ipcc,
- 		for (j = 0; j < i; j++) {
- 			ret = of_parse_phandle_with_args(client_dn, "mboxes",
- 						"#mbox-cells", j, &curr_ph);
--			of_node_put(curr_ph.np);
--			if (!ret && curr_ph.np == controller_dn)
-+			if (ret)
-+				continue;
-+
-+			if (curr_ph.np == controller_dn)
- 				ipcc->num_chans++;
-+			of_node_put(curr_ph.np);
- 		}
- 	}
+@@ -287,6 +287,11 @@ static int qcom_ipcc_pm_resume(struct device *dev)
+ 	return 0;
+ }
  
++static void qcom_ipcc_irq_domain_remove(void *data)
++{
++	irq_domain_remove(data);
++}
++
+ static int qcom_ipcc_probe(struct platform_device *pdev)
+ {
+ 	struct qcom_ipcc *ipcc;
+@@ -324,31 +329,23 @@ static int qcom_ipcc_probe(struct platform_device *pdev)
+ 	if (!ipcc->irq_domain)
+ 		return -ENOMEM;
+ 
++	ret = devm_add_action_or_reset(&pdev->dev, qcom_ipcc_irq_domain_remove, ipcc->irq_domain);
++	if (ret)
++		return ret;
++
+ 	ret = qcom_ipcc_setup_mbox(ipcc, pdev->dev.of_node);
+ 	if (ret)
+-		goto err_mbox;
++		return ret;
+ 
+ 	ret = devm_request_irq(&pdev->dev, ipcc->irq, qcom_ipcc_irq_fn,
+ 			       IRQF_TRIGGER_HIGH | IRQF_NO_SUSPEND |
+ 			       IRQF_NO_THREAD, dev_name(&pdev->dev), ipcc);
+ 	if (ret < 0)
+-		goto err_mbox;
++		return ret;
+ 
+ 	platform_set_drvdata(pdev, ipcc);
+ 
+ 	return 0;
+-
+-err_mbox:
+-	irq_domain_remove(ipcc->irq_domain);
+-
+-	return ret;
+-}
+-
+-static void qcom_ipcc_remove(struct platform_device *pdev)
+-{
+-	struct qcom_ipcc *ipcc = platform_get_drvdata(pdev);
+-
+-	irq_domain_remove(ipcc->irq_domain);
+ }
+ 
+ static const struct of_device_id qcom_ipcc_of_match[] = {
+@@ -363,7 +360,6 @@ static const struct dev_pm_ops qcom_ipcc_dev_pm_ops = {
+ 
+ static struct platform_driver qcom_ipcc_driver = {
+ 	.probe = qcom_ipcc_probe,
+-	.remove = qcom_ipcc_remove,
+ 	.driver = {
+ 		.name = "qcom-ipcc",
+ 		.of_match_table = qcom_ipcc_of_match,
 -- 
 2.56.1.911.g883d8bcb20-goog
 
