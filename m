@@ -1,49 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796317980;
-	b=N4NUGJQlOHQbvsEijazolN9SVwdf1qofMwOQn6wlHlObxB/a5jSWsHwFEmBuqK5CI5/C
-	 xSPtKoBtEKT1RnB/opmYs10ENHIN+4Me7B+Nee7CKrcTJAQfiHQtqjNh/gxhpJWBvJY//
-	 520B3wHRfUrObUFDEDOKZV0MBpoKbg7blRQLY1EKy7VuGkui6WgWpqEwjS3LwfGQ4Sygs
-	 HzKXV6l2mhkBhBCbG1C2DJf3nsyRlwqZ0S8fGijC9oeKkVo7407tgegVJcf4fFhrOrvjW
-	 1570gDr0EWkaknVDMkIBxaL+wuC2Y0PNd48wpf+rJkkdKY8at+PCf72BmSg8Xwl56Fg==
+	t=1796319270;
+	b=1RAYa/E15vgXoGB/KkXsbPn4attnOk43KHyTgaoWMSpV3lOPUF6Q7K8RKZdXLmDtl3PT
+	 EMy8tbAmM6D7/gIIt23NCS3GnB3eG+sXzURAybJCNzmLgb6l/AaxG6nDduQ1nJfgXpVlH
+	 k8vthhvqxL6sElAsEev93bWnZJbof94PbkssCOYxkXm4NlSB1p9Ioxo0qPmRYq9qfoZyd
+	 7AUyzINw4TSrgvscFpWtddBCt6vtF4uGEQ6udV6EGFAwXV4Coa/ON5CJ0OwxO23kRtSLp
+	 Tj0841PgyxbqGHWqWfraYzMnoE75N9XH0bZndOp1DSccNcRpXz0I/ice3MDJaGWLiAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317980;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ANJvJeI54P6eayp9zekFHTYektDMiGDX1SdeqQys+lw=;
-	b=F3JG1X1jiB1F0qnVJlxSWnyqKH1VqFI0ZoHRJZitKvHqEO6eSuDPKhzvdaaTVABjYBay
-	 VbU6b+TbE2cTm8eMKkPQl2eW9D3NUy+dliNGgfW6L+hx4JpqSg7wS4dih5Xa1SUFCTfxC
-	 rO3ucZW6Yu3wkEXuVEAxdSc4rDSEGGzz3/gdJJ4C6Nt6s8lU8g2Wd+tOiOt6WTieP99HC
-	 ZeGMrEvJ25DUGD34W3UzbWsfItU7YRkW15RCIsiIPJNeCT/0D8pnrd4Fo6AsZThaSS/w7
-	 ycd2z7lYVx8auqQBpe3KmuLVPq/n+3Gd/p6KtT5W6JGu8PnOnzhlz9n0/JgocqvW8Pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796319270;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=7+jEKiGiW3axlJtDpwe6fw9xSpzWI1UtjUlNLOgyoyE=;
+	b=TpXSHIW5b6Ihl9EKPmAK03HQLBaVuyL7tjjcxPaVjZdB3LJ6ZZcbAaP/mZ3F9RK2IIXS
+	 uI1iJDi99hQ7KJ85D0rz6H8iTF/V6File3tCo8GwwgTYUfh60ZcZ3ffspiGWzyrbkntTF
+	 NFA7maqN0zhoyeUKxcm51wAOSKC6WLtB6a/TPCZ0mWRDNIoxTvlUoe9MpDqvatFLzuiJd
+	 HrevGHkkr5u7Lj3nkEZEAAjbgdXOiaCqoi6crweaNmRV5OxXuHixmp7+Cd2OauDEWgYkB
+	 BmMDqB1l70RAIYMy12o/+G4/DeZDcDcHUYZneEyK6D4FKH1iotxjOHvpYBC91ke3NMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rfpvHe63;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8EE1B606A322;
-	Thu,  3 Dec 2026 17:12:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EE1B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b1vwtIHh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81D73606A322;
+	Thu,  3 Dec 2026 17:34:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rfpvHe63
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E9B981477;
-	Thu,  3 Dec 2026 09:12:55 -0800 (PST)
-Received: from [10.57.33.131] (unknown [10.57.33.131])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 45ABA3F7D8;
-	Thu,  3 Dec 2026 09:12:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796317978; bh=RkjaO2UTWu1YNSH1IsgbiDwLZ336lidtNRHyhsahsFQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=rfpvHe63PDVpWykRVly0F5EUQAvnv9GtHWMWMLOcolcT16naEmjgO8XapG8n7F/oj
-	 jaG1xCjH7P/6rcd+fZhRspfFSNjQ9qS4IHpRHwZSiD7vqehgJYqnd0TfcWvkroN1d6
-	 1OyyuTVmpnSl/PIkYvWu2TK6YT4Ce+JcoCv03sdo=
-Message-ID: <d6e12a58-ddc4-40db-9037-6993bec6bd5a@arm.com>
-Date: Thu, 3 Dec 2026 17:12:50 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b1vwtIHh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C8E41F00893;
+	Thu,  3 Dec 2026 17:34:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796319269;
+	bh=7+jEKiGiW3axlJtDpwe6fw9xSpzWI1UtjUlNLOgyoyE=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=b1vwtIHh6TYkE1crp1fxH5CJagi22dcGNei3YSi1Qqf0+iLRVjDJEu7jKONmFVrmL
+	 wVUMxU8/drP0UtzbH5Wgs1IQunyIjw8IwPm3/Wn8D3JtMZNS5Eqo4d23Co29LKd6u9
+	 tlDFqhikKvWTbzW2Z8NoVqkyzD5ndwoY7pXO/0BNMCHOzaz35XAOu2N5LOfcMjZzFO
+	 ggir2/VtDZf8Kko/ELat7ME7yWb9mGaZn+9kfUhYvTaRQ2ckouGwxhzNT5qYFj7/ly
+	 shesQQ6ZNp1dtfTmz3lwQzP35mRdWrNZZEFugWvqEdue6s5+XCcpvDfr6paeh8if1x
+	 f4XmCYLOnX+8g==
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -53,62 +49,51 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] dt-bindings: arm: qcom,coresight-tpdm: Allow
- arm,primecell-periphid
-Content-Language: en-GB
-To: Joonhoe Kim <26rote@gmail.com>, mike.leach@arm.com,
- james.clark@linaro.org, andersson@kernel.org, konradybcio@kernel.org
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- leo.yan@arm.com, jinlong.mao@oss.qualcomm.com, tao.zhang@oss.qualcomm.com,
- jie.gan@oss.qualcomm.com, jingyi.wang@oss.qualcomm.com, abelvesa@kernel.org,
- linux-arm-msm@vger.kernel.org, coresight@lists.linaro.org,
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261203145953.1889-1-26rote@gmail.com>
- <20261203145953.1889-2-26rote@gmail.com>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <20261203145953.1889-2-26rote@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 3/4] ASoC: codecs: wcd938x: check component match
+ allocation
+From: Mark Brown <broonie@kernel.org>
+To: Zhiqi Zhang <zhiqizhangg@gmail.com>
+Cc: Srinivas Kandagatla <srini@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org
+In-Reply-To: <20261130074502.98224-4-zhiqizhangg@gmail.com>
+References: <20261130074502.98224-1-zhiqizhangg@gmail.com>
+ <20261130074502.98224-4-zhiqizhangg@gmail.com>
+Date: Thu, 03 Dec 2026 17:34:25 +0000
+Message-Id: <179631926505.72655.17101962038783615714.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=903; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=m2MhGSwHaunAmEMDh3LpN+bC7+CkdysvU2aJmYIPJKY=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFVyh5eV6eVn7dfo743m/Ca1SKJqp/9HfK8vZnmRB/W
+ r5a6eTDjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEzkwAlGhpk9JQyrZnL9faA1
+ cUar9DOjFe0pF1e9iL74IEdG99XV75WMDJvz+EXfGS1doSYQuaWowPzmx2WFJ1/zn3dglag+IKH
+ YwAMA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Hi Rob, Krzystoff
+> component_match_add_release() reports allocation failures by storing an
+> ERR_PTR in the caller supplied match pointer. The wcd938x helper ignores
+> that state and can later pass the error pointer to
+> component_master_add_with_match(), which dereferences match->num.
 
-On 03/12/2026 14:59, Joonhoe Kim wrote:
-> On the Lenovo Y700 Gen 5 (TB323FU) with recent firmware, reading the
-> CoreSight ID registers of the Kaanapali DCC TPDM hangs the bus. The AMBA
-> bus reads them to match a driver unless arm,primecell-periphid gives
-> the ID.
-> 
-> Allow the property. primecell.yaml is not referenced because this
-> binding also covers qcom,coresight-static-tpdm, which is not an AMBA
-> device; primecell.yaml still sets the property type for AMBA nodes.
-> 
-> Signed-off-by: Joonhoe Kim <26rote@gmail.com>
-> ---
->   .../devicetree/bindings/arm/qcom,coresight-tpdm.yaml          | 4 ++++
->   1 file changed, 4 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/arm/qcom,coresight-tpdm.yaml b/Documentation/devicetree/bindings/arm/qcom,coresight-tpdm.yaml
-> index c7301f1b28c13..7eb49815c26c6 100644
-> --- a/Documentation/devicetree/bindings/arm/qcom,coresight-tpdm.yaml
-> +++ b/Documentation/devicetree/bindings/arm/qcom,coresight-tpdm.yaml
-> @@ -83,6 +83,10 @@ properties:
->       description:
->         Description of a coresight device.
->   
-> +  arm,primecell-periphid:
-> +    description:
-> +      Fixed peripheral ID, for a TPDM whose ID registers cannot be read.
-> +
+> The failed add also does not take ownership of the phandle reference
+> passed as compare data, so the current rx or tx node must be released by
+> the caller.
 
-Do we need such DT bindings changes ? This is indeed a documented 
-property for AMBA (arm,primecell) and is used by the AMBA bus driver
-alone. What is the recommendation ?
+> @@ -3457,6 +3458,12 @@ static int wcd938x_add_slave_components(struct wcd938x_priv *wcd938x,
+>  
+>  	component_match_add_release(dev, matchptr, component_release_of,
+>  				    component_compare_of, wcd938x->rxnode);
+> +	if (IS_ERR(*matchptr)) {
+> +		ret = PTR_ERR(*matchptr);
+> +		of_node_put(wcd938x->rxnode);
+> +		wcd938x->rxnode = NULL;
+> +		return ret;
 
-Suzuki
+This needs to clean up the mux selection as well.
 
->     clocks:
->       maxItems: 1
->   
-
+-- 
+Mark Brown <broonie@kernel.org>
