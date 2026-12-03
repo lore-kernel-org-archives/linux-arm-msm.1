@@ -1,134 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295668;
-	b=5AFEOl+HZiFdwE7V1ltlwNiuNnN2b2kpkfj0D0KSixNudtNNTSezhhX5vcResdqNdbHe
-	 8CjEFS4F+9IKPXyLwZ+HGKbv+UHZfG1MDE0wg4DKr7S6fuwObWALp5rCkBvJfWDK5Lkcy
-	 qdKSCWtLTX8qu6sJiK3fY1/qM1+mtKuV0xqdEXBfD6/+TCxWhJaRlJznjRiaWWCgwzkrU
-	 ca70u8EgDjHjesQGcqyyDgPOtwyvO7LwnAvlxvoee2+ewf3ED21gyEwNvoWs+lEReJfHq
-	 DSY92+xBfbighv5SckYRjZq8pFoKE+UYRHJ6otCBMv/gxkCOedxZVL/vvBv+AqYRcLQ==
+	t=1796296069;
+	b=V+hLFV3HDJyDpXv+Ltr7L90bTUrtC1K4u7jEOyq3XEZe6nLzPfyIlB49t2HuIylD18Im
+	 mrtdSvPWyUJ1VpX1k+ZrrDjQheTWf7iAPcDUV8W7dGWoBOylPyOoIPnIcejyhjXfBT3kb
+	 U+ICq60rlJ3ojDgMXkGCVXuGoH5uq1HH6M81kvh4z1Yw8DQXXupDrxFpuLiCpjscAJKy+
+	 g49xz0ZeTm6Cw5dOjtMDwi5rLCd/qC3UvTJwBOsWN8JQewT53GGi5NfNlu3+fYwyVc+ri
+	 Mt/wWzKlytK7sTUlXuDu3+fG3ND/xEhCesNK1wkwYcEionh+N/UWOTIE30zeonRZ8BQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295668;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Flag;
-	bh=gSk1Me+mWD+LnqIdZ865Pq/0KywHEWjbJPScqSYmzGg=;
-	b=C6EZOdd9JumdFLaUSSf24ZIFhy7oaTv3x4ZsYYETwqaN3S7pyPUdysNwG4cUIOyYs0tW
-	 xZxrG8oxxJ4jGPxDDOAthTuT64PiaH2U6wrRLrT/qjDV0Jn09OdQhGCdNjFbetbOSAqFJ
-	 /qSlgx8nUkvrJa1bCGv0ShGk/lAgk5OfueLBfzBRicMpoxsShBpxc5xZWFUxsfQf9C218
-	 G+oQ+Fesn00Jda7SG8apS4u/W/2oLyKADADAvoUr0984A7VhN8R72BAK0GRqCeY9kJpDA
-	 g9dKicK7lUkOz1De4VT/c6NyLZHIz7ZSOETLugAO+j7TCul6R/1hGguAbYmh47dTI8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796296069;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 X-Google-Original-From:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=D7iUOAQ5hBUiaYGzTGBfHQQhK4IDtYKmQpBlWZSV6h4=;
+	b=d07hQBTb9K2e5z4d9ahQRQZ5Nfv+Ma/BZBINCOD+Y2vvvGvoNoHjpZflnH3aB6rr1fYL
+	 KH3Qg4f71doWzsIrLOkfYFRYLwyZH2WRVMaig2NpyLkQ5RQN3i+hYpCPiiDWZ59vDp5Do
+	 f8iRxE4i+2m4WwNVpZjmpR/juTUU0sFG5oYvgtSfMPMMkMY+w+YxuUKNBDHJqEKA4w6h2
+	 PnwJ54mQIQqU4brBHkY+gXfWnp4ki2YTLyBTZpKGFjCE+qPDYKknE63oR7QHIWLk7pz7I
+	 5lAgcW0w+mCLNQWwuzuoKL5CyS/IPawOg/r01KwnXsQtegpqX/SIzGnEBF2rY8wwY7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=AgqU4Gvt;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=szsVZx6u;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=njbo6LPr;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Zxgw7zK0;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="Q2/xBlwl";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EGOYTex1;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 355CF606A322;
-	Thu,  3 Dec 2026 11:01:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 355CF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6773606A336
+	for <linux-arm-msm@vger.kernel.org>; Thu,  3 Dec 2026 11:07:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6773606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=AgqU4Gvt;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=szsVZx6u;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=njbo6LPr;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Zxgw7zK0
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 2246D1FBA0;
-	Thu,  3 Dec 2026 11:01:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796295666; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=gSk1Me+mWD+LnqIdZ865Pq/0KywHEWjbJPScqSYmzGg=;
-	b=AgqU4Gvt6TdGSKgWyiZE2PIoOuUrkd4LwKYmENDfLUFJylbG/PnprA1Jpc2/dFv7OhUUwY
-	fpXZJNCvA8QWeZ1z06Ub3yfVOjK8b2HJe9FfHlQfBk91RAcMb36yue2LWN755oHs69TiKF
-	uB+OW3q+gasV/nOY8k840Xy5QvXRjBA=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796295666;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=gSk1Me+mWD+LnqIdZ865Pq/0KywHEWjbJPScqSYmzGg=;
-	b=szsVZx6uqdTJiull6uNcGg9KldiswdTsqLxP7B8eU4ddwpksnaTUArCxypTig7yAeB0NJs
-	1XfkXLnajztFVUCw==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796295665; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=gSk1Me+mWD+LnqIdZ865Pq/0KywHEWjbJPScqSYmzGg=;
-	b=njbo6LPrAc7LXKkZ6zNaHGD4rHO5WDznqmsV+YLhU/Wwrg7P48NrIYpwdyJc4zVsP1mqHu
-	zPA/YD6K4puHb5V8vYkVB1h1Nfl/RPDKx2JSlfQOLgP6lJMNZlVcxjmUpCP0jRvSM6uMuO
-	X3Smkx9Q0jftf/zpe3oCw1fY45Q7nG8=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796295665;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=gSk1Me+mWD+LnqIdZ865Pq/0KywHEWjbJPScqSYmzGg=;
-	b=Zxgw7zK0pkzZpbnDmg5e2MEVLPtePEeFMHuq+I2g9YU23G0beSqryp9WofXLAnchJCxyHv
-	+tXUQKcQdtDqdTCw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 72B59134F6;
-	Thu,  3 Dec 2026 11:01:04 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id p/IcDfBLEWuuQgAAD6G6ig
-	(envelope-from <pvorel@suse.cz>); Thu, 03 Dec 2026 11:01:04 +0000
-From: Petr Vorel <pvorel@suse.cz>
-To: sreeshankar0910@gmail.com
-Cc: abelvesa@kernel.org,
-	amitk@kernel.org,
-	andersson@kernel.org,
-	bmasney+clk@redhat.com,
-	conor+dt@kernel.org,
-	daniel.lezcano@kernel.org,
-	devicetree@vger.kernel.org,
-	jbrunet+clk@baylibre.com,
-	konradybcio@kernel.org,
-	krzk+dt@kernel.org,
-	krzysztof.kozlowski@oss.qualcomm.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux@gurudas.dev,
-	lukasz.luba@arm.com,
-	mani@kernel.org,
-	rafael@kernel.org,
-	robh@kernel.org,
-	robimarko@gmail.com,
-	rui.zhang@intel.com,
-	sboyd@kernel.org,
-	thara.gopinath@gmail.com,
-	viresh.kumar@linaro.org,
-	Petr Vorel <pvorel@suse.cz>
-Subject: Re: [PATCH v17 6/8] dt-bindings: firmware: qcom,scm: Document SM7250
-Date: Thu,  3 Dec 2026 12:01:01 +0100
-Message-ID: <20261203110101.228913-1-pvorel@suse.cz>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201-sm7250-v17-6-1477c54422e1@gmail.com>
-References: <20261201-sm7250-v17-6-1477c54422e1@gmail.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Q2/xBlwl;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EGOYTex1
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AGAYi1683692
+	for <linux-arm-msm@vger.kernel.org>; Thu, 3 Dec 2026 11:07:47 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	D7iUOAQ5hBUiaYGzTGBfHQQhK4IDtYKmQpBlWZSV6h4=; b=Q2/xBlwlCyLo3ORH
+	KbYDEEi9cz5jkhRCm6QyCwzcd7SxC6FkDknllukIyxUxiF+tkPursd0yk2hAvBoj
+	XFYQhg8MJf9cPl6YfbBz+60UgLHuM4oo4iXYy6HtDIHWglTU5M0FCAGTDGnze6wd
+	z6r/fOk0mxD72YAKUjt15/dtvwW/sF54yXC7elF8evmkEv7YYsckXN9aFB+psf7N
+	Yz4wRfGQ5pkgtxrS2u8W5JgGG6gYxNTtZKIoQqfaik3aD/0zRwXhGByc0Bed0KIs
+	Bzwya3xs1v2NZBSgOUqsGFA9iLKYUuZhPcMeYTiHpksbk0Ih4T29THM1OitKEat/
+	PTBPvg==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb6dur80y-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 11:07:47 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b4232374d6so19157564a91.2
+        for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 03:07:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796296067; x=1796900867; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:user-agent:mime-version:date:message-id
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=D7iUOAQ5hBUiaYGzTGBfHQQhK4IDtYKmQpBlWZSV6h4=;
+        b=EGOYTex1X4E+86f+7TmsyxWVReyhpVN+Jl2xT8N7HyuK7ZRyuhINjAUbO1su5spPQp
+         LIPmzfYYQpcdzA/EK1vlxtsc8UrwIIzxrOhuWafnxQmFdaThrFzWDGh6XCFKTU+hMhTC
+         6FRyYYyYbZ1owWoKDPEVZpYWUvgkKhxXL22qbqTuZWf1+rajdc4mOepuHmcOtL0ZzuEm
+         zHapBK3FbgsG+EER+wxwiSQM1mbI9yZc79g1OZJw7AQ0hkdpfJ99W8ghHvnWe0RhNGXe
+         0YDXzlnfxJFSrxP9Fo5q/b7EcSogUnG7xOd4TrqV++iZNgE4vUNB45i6HpX99DLhCYF8
+         sveg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796296067; x=1796900867;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:user-agent:mime-version:date:message-id
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=D7iUOAQ5hBUiaYGzTGBfHQQhK4IDtYKmQpBlWZSV6h4=;
+        b=Omec5xE1PVn/l0iictBHPBq+PLbe2WXjAqCrtBkab6ktFKoi3YpRthEAQAefO8ofe2
+         j3MOCsIsQi8m5ozgGnRomW89ZxJJK2HCKpw0TffWD4Eo+2kzB6LCZCTm87PVQ9gwZ51a
+         oRTln9xKX1uT+Hul4FHV4ucrThuklUnz51fFsLdyFWEKx2O8IzoKyNqqDDjwWF1L7/jN
+         JZWRGfhNJELuxnuTsLEWd139ejUneKRpNWh12jhVYfJd+BZ/trDfjfQ0syl6Pp8ntZnl
+         c1Ukerj7qPx+GwP/mfwKM1HxDI8ercEwrXqOV2nnf3hxDFPRN6Kxi19Q7AaJ/t5DuvaN
+         jk6Q==
+X-Forwarded-Encrypted: i=1; AL+hErGW62u68UDmxiUYeMNtrqBituq5LfTmAK8EkrzpYNbluIypvCiqwGLAJo/xrSRNdBjQIQVPZ+Wn73yoEbDZ@vger.kernel.org
+X-Gm-Message-State: APuU4Z8wn6TkJ8xe29GgAyaWvcCUJPrJS6smSnYw+spt0zHI6gBK7khu
+	dg4zcrQk5CoUxUK5sApYxJYsE6VSI7gtlSRRwz/rRiddmxwEoux4Jiw88v4Q/CojW+gwfYDB/2k
+	ozALWj3HXFCskphOWBpKH3wEQae+YiDgqz48E55QLqpis5FXQ0Ky5wgVNXTQfQMPe+uPK
+X-Gm-Gg: AZFdTZfI7+lbikso3cLJg31zcLEoopHAtR22dtCLvj0cqR5pltZNJjS+UeXJjd2MdSy
+	HTLBXOSkBkC6K6HlmGH7JYMnSWpzwVxqCYQV/hMpRLXW7+dLR6p6XjGimoI5K74kGkiKHpSUqkh
+	1z/pLzRuNXvzuBN6j/n8NY/4C4fkJvD35qwAxsRfRCLjz6Yr6qCMauCqVKz02TH2pSXm3Ouzory
+	jlC0KunwmQ8kc18V16Rfe+5BBQBIJ9M1nanrWhfe4x2sumgxHrTT7lzHqZ4OQtHrDalIwvGsJkH
+	s+85avbPRf4djwcCMn5N9QRcWxs2vr1y7vOcxtvTs4jzNJ+/xy1eaBIJUY9992q8gvQNayUjLqj
+	c++FL5iLT/Hhxzf2OtY0EDI+1zVSKhb3s00MTUHbPRfCGDwTl8hNHJykX/4uetu29HmVmdr5yAo
+	Qmq8GP7Q==
+X-Received: by 2002:a17:90b:2e47:b0:3b4:a63:d56d with SMTP id 98e67ed59e1d1-3b41c7e119bmr44161752a91.1.1796296066458;
+        Thu, 03 Dec 2026 03:07:46 -0800 (PST)
+X-Received: by 2002:a17:90b:2e47:b0:3b4:a63:d56d with SMTP id 98e67ed59e1d1-3b41c7e119bmr44161713a91.1.1796296065835;
+        Thu, 03 Dec 2026 03:07:45 -0800 (PST)
+Received: from [10.204.79.28] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d32fe5sm3998121a91.7.2026.12.03.03.07.36
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 03:07:45 -0800 (PST)
+From: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+X-Google-Original-From: Jayant Shekhar <jshekhar.shekhar@oss.qualcomm.com>
+Message-ID: <c631b3f6-77fd-4249-8f8b-ad96adda5ae8@oss.qualcomm.com>
+Date: Thu, 3 Dec 2026 16:37:35 +0530
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -138,43 +117,558 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 01/13] dt-bindings: display: msm: Add Qualcomm DCP
+ bindings
+To: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        "Michael S. Tsirkin" <mst@redhat.com>
+Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
+        Dmitry Baryshkov <lumag@kernel.org>,
+        Abhinav Kumar
+ <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Sumit Semwal <sumit.semwal@linaro.org>,
+        =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+        Philipp Stanner <phasta@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+        Robin Murphy <robin.murphy@arm.com>, linux-arm-msm@vger.kernel.org,
+        dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+        iommu@lists.linux.dev
+References: <20261015-jshekhar-drm-msm-dcp-v1-v1-0-48aad0fe4f72@oss.qualcomm.com>
+ <20261015-jshekhar-drm-msm-dcp-v1-v1-1-48aad0fe4f72@oss.qualcomm.com>
+ <hprf3vrsveovq3hwcgjrfj6uhmlxlq5u5bx4lkbswgxe476qwz@pacalsdgrjx7>
+ <ea81fcc1-c7e4-4b80-b65e-f483487bd1a1@oss.qualcomm.com>
+ <f7926ef7-1edf-4d74-9758-2ee0c8a795bc@oss.qualcomm.com>
+ <jv334lyhqugggwmagmcsygmymzpb4aa5lncmwl2aosvpe54yr3@do4dp4dztogt>
+ <7bda5e3c-84eb-422f-b53b-9438fabe559d@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <7bda5e3c-84eb-422f-b53b-9438fabe559d@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-10.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	R_MISSING_CHARSET(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[27];
-	MIME_TRACE(0.00)[0:+];
-	FREEMAIL_CC(0.00)[kernel.org,redhat.com,vger.kernel.org,baylibre.com,oss.qualcomm.com,gurudas.dev,arm.com,gmail.com,intel.com,linaro.org,suse.cz];
-	TAGGED_RCPT(0.00)[clk,dt];
-	FROM_HAS_DN(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:email,imap1.dmz-prg2.suse.org:helo];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	FREEMAIL_TO(0.00)[gmail.com];
-	TO_DN_SOME(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com]
-X-Spam-Score: -10.30
-X-Spam-Level: 
-X-Spam-Flag: NO
+X-Proofpoint-GUID: VFyRou1dQCRAei7PIqXjSDERFTUzI8go
+X-Proofpoint-ORIG-GUID: VFyRou1dQCRAei7PIqXjSDERFTUzI8go
+X-Authority-Analysis: v=2.4 cv=ZsJ4uN7G c=1 sm=1 tr=0 ts=6b114d83 cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=gEfo2CItAAAA:8 a=EUspDBNiAAAA:8 a=IFJ9y-M9WCi1uIdVt7wA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=mQ_c8vxmzFEMiUWkPHU9:22 a=sptkURWiP4Gy88Gu7hUp:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0NCBTYWx0ZWRfX10/y/Mkq0AOm
+ Fz4UnuJ+UMNm9LuZo0Pt2UCvq9qT2a59sPcvhrEw6EbynOsA8tJv7lyPUdkL0QElv4YRKTRuQI8
+ CmAsbZpWw5JCOLzWchl+XbMjqPN2UPtp5vKgbldy6jJUnxZaNYrM1AcqNETBMvRKkBvndEwhY3U
+ 9JldIN8cBGJdFURDfXrrhCxlXK+0uw5pQgSH/CEbYfvXoJ0BWsfui81eXRwKXuvPFpAkLGIq753
+ nLPH9jO5M34ei5NeO5Q9R4HmuBzpNa7GlHjPYhrlTSN0uxcMSegutO8pUI484bqeODfE7iFouLy
+ 2R+/CO2SY5J7bQQHw6FqCZ9TMyZPJ47nzQGy4Dy0swlVDhLAoX0K5H1DXgoBSzuGh92N4CLez7I
+ mzaLwQ5aWlg3vWG3W2c25eW/gx9KrsCRqbZfzduJ5HPQ078pTjwLPrrKPeuVEksNnfdXZYLUPKX
+ LeC6bvcZ05ZlGMP+9EA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0NCBTYWx0ZWRfXx9qL7NXfLaJP
+ NBVpozaaFDsNKouSnSRxyxSBuzQ81sncmijs8abcBjy37ZrKCAaoFmG3PrIensS/F2108+JyLhG
+ i6iXMvyvNwJWTrCi5C5TPdrsebhqvzM=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 phishscore=0 priorityscore=1501 impostorscore=0
+ suspectscore=0 spamscore=0 adultscore=0 malwarescore=0 bulkscore=0
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612030044
 
-Obviously correct.
 
-Reviewed-by: Petr Vorel <pvorel@suse.cz>
+On 02-12-2026 15:04, Jayant Shekhar wrote:
+>
+> On 22-10-2026 18:25, Dmitry Baryshkov wrote:
+>> On Wed, Oct 21, 2026 at 05:09:15PM +0530, Jayant Shekhar wrote:
+>>> On 21-10-2026 14:15, Jayant Shekhar wrote:
+>>>> On 15-10-2026 17:47, Dmitry Baryshkov wrote:
+>>>>> On Thu, Oct 15, 2026 at 01:08:21PM +0530, Jayant Shekhar wrote:
+>>>>>> DCP platforms place the display pipeline under firmware control,
+>>>>>> so Linux
+>>>>>> cannot discover display resources through direct register
+>>>>>> access. The DRM
+>>>>>> driver therefore needs device-tree descriptions of the firmware
+>>>>>> transport,
+>>>>>> display topology, IOMMU contexts, and panel connections.
+>>>>>>
+>>>>>> Add bindings for the Qualcomm DCP VirtIO display function,
+>>>>>> including the
+>>>>>> INTF graph and DSI host outputs. Document the framebuffer IOMMU
+>>>>>> context,
+>>>>>> IPCC power-notify mailbox and interrupts, firmware display
+>>>>>> topology, and
+>>>>>> firmware-visible IOVA window supplied by the parent VirtIO-MMIO
+>>>>>> transport.
+>>>>>>
+>>>>>> Signed-off-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+>>>>>> Assisted-by: LLM
+>>>>>> ---
+>>>>>>    .../bindings/display/msm/qcom,dcp-dsi.yaml         | 75
+>>>>>> +++++++++++++
+>>>>>>    .../bindings/display/msm/qcom,dcp-virtio.yaml      | 113
+>>>>>> +++++++++++++++++++
+>>>>>>    .../devicetree/bindings/display/msm/qcom,dcp.yaml  | 119
+>>>>>> +++++++++++++++++++++
+>>>>>>    3 files changed, 307 insertions(+)
+>>>>>>
+>>>>>> diff --git
+>>>>>> a/Documentation/devicetree/bindings/display/msm/qcom,dcp-dsi.yaml
+>>>>>> b/Documentation/devicetree/bindings/display/msm/qcom,dcp-dsi.yaml
+>>>>>> new file mode 100644
+>>>>>> index 000000000000..f7178c66c09e
+>>>>>> --- /dev/null
+>>>>>> +++ 
+>>>>>> b/Documentation/devicetree/bindings/display/msm/qcom,dcp-dsi.yaml
+>>>>>> @@ -0,0 +1,75 @@
+>>>>>> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+>>>>>> +%YAML 1.2
+>>>>>> +---
+>>>>>> +$id: http://devicetree.org/schemas/display/msm/qcom,dcp-dsi.yaml#
+>>>>>> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+>>>>>> +
+>>>>>> +title: Qualcomm DCP DSI host
+>>>>>> +
+>>>>>> +maintainers:
+>>>>>> +  - Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+>>>>>> +
+>>>>>> +description: |
+>>>>>> +  A MIPI DSI host exposed by the Qualcomm DCP VirtIO device (see
+>>>>>> +  qcom,dcp.yaml). DCP is a firmware protocol shared across multiple
+>>>>>> +  Qualcomm SoCs, not specific to any one of them; Hawi is its first
+>>>>>> +  platform. The DSI host and its connection to a panel are 
+>>>>>> described
+>>>>>> +  using the standard DSI controller and OF graph properties.
+>>>>>> +
+>>>>>> +allOf:
+>>>>>> +  - $ref: /schemas/display/dsi-controller.yaml#
+>>>>>> +
+>>>>>> +properties:
+>>>>>> +  reg:
+>>>>>> +    maxItems: 1
+>>>>>> +    description: Index of this DSI host among its siblings.
+>>>>>> +
+>>>>>> +  status: true
+>>>>>> +
+>>>>>> +  ports:
+>>>>>> +    $ref: /schemas/graph.yaml#/properties/ports
+>>>>>> +    description: |
+>>>>>> +      port@0: Input from the DCP virtio device's DPU INTF output 
+>>>>>> port.
+>>>>>> +      port@1: Output to the attached panel.
+>>>>>> +    properties:
+>>>>>> +      port@0:
+>>>>>> +        $ref: /schemas/graph.yaml#/properties/port
+>>>>>> +      port@1:
+>>>>>> +        $ref: /schemas/graph.yaml#/$defs/port-base
+>>>>>> +        unevaluatedProperties: false
+>>>>>> +        properties:
+>>>>>> +          endpoint:
+>>>>>> +            $ref: /schemas/media/video-interfaces.yaml#
+>>>>>> +            unevaluatedProperties: false
+>>>>> Why do we need OF graph here? Would it be enough to link one of the
+>>>>> ports of the root node with the panel's input?
+>>>>>
+>>>>>> +
+>>>>>> +required:
+>>>>>> +  - reg
+>>>>>> +  - ports
+>>>>>> +
+>>>>>> +unevaluatedProperties: false
+>>>>>> +
+>>>>>> +examples:
+>>>>>> +  - |
+>>>>>> +    dcp-subsystem {
+>>>>>> +        #address-cells = <1>;
+>>>>>> +        #size-cells = <0>;
+>>>>>> +
+>>>>>> +        dsi@0 {
+>>>>>> +            reg = <0>;
+>>>>>> +            #address-cells = <1>;
+>>>>>> +            #size-cells = <0>;
+>>>>>> +
+>>>>>> +            ports {
+>>>>>> +                #address-cells = <1>;
+>>>>>> +                #size-cells = <0>;
+>>>>>> +
+>>>>>> +                port@0 {
+>>>>>> +                    reg = <0>;
+>>>>>> +                    dcp_dsi0_in: endpoint {
+>>>>>> +                        remote-endpoint = <&dcp_intf1_out>;
+>>>>>> +                    };
+>>>>>> +                };
+>>>>>> +
+>>>>>> +            };
+>>>>>> +        };
+>>>>>> +    };
+>>>>>> diff --git
+>>>>>> a/Documentation/devicetree/bindings/display/msm/qcom,dcp-virtio.yaml
+>>>>>> b/Documentation/devicetree/bindings/display/msm/qcom,dcp-virtio.yaml
+>>>>>> new file mode 100644
+>>>>>> index 000000000000..018694310dfb
+>>>>>> --- /dev/null
+>>>>>> +++
+>>>>>> b/Documentation/devicetree/bindings/display/msm/qcom,dcp-virtio.yaml
+>>>>>> @@ -0,0 +1,113 @@
+>>>>>> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+>>>>>> +%YAML 1.2
+>>>>>> +---
+>>>>>> +$id: 
+>>>>>> http://devicetree.org/schemas/display/msm/qcom,dcp-virtio.yaml#
+>>>>>> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+>>>>>> +
+>>>>>> +title: Qualcomm DCP VirtIO host
+>>>>>> +
+>>>>>> +maintainers:
+>>>>>> +  - Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+>>>>>> +
+>>>>>> +description: |
+>>>>>> +  Qualcomm's DCP VirtIO host provides the generic VirtIO-MMIO
+>>>>>> transport and
+>>>>>> +  the host-side IPCC channel used to wake the DCP firmware.
+>>>>>> +
+>>>>>> +properties:
+>>>>>> +  compatible:
+>>>>>> +    contains:
+>>>>>> +      const: qcom,dcp-virtio
+>>>>>> +
+>>>>>> +  reg:
+>>>>>> +    maxItems: 1
+>>>>>> +
+>>>>>> +  iommus:
+>>>>>> +    maxItems: 1
+>>>>>> +
+>>>>>> +  iommu-ranges:
+>>>>>> +    $ref: /schemas/types.yaml#/definitions/uint32-array
+>>>>>> +
+>>>>>> +  interrupts-extended:
+>>>>>> +    minItems: 2
+>>>>>> +
+>>>>>> +  interrupt-names:
+>>>>>> +    items:
+>>>>>> +      - const: virtio
+>>>>>> +      - const: dcp_power_notify_irq
+>>>>>> +
+>>>>>> +  dma-coherent: true
+>>>>>> +
+>>>>>> +  mboxes:
+>>>>>> +    maxItems: 1
+>>>>>> +
+>>>>>> +  mbox-names:
+>>>>>> +    const: dcp-power-tx
+>>>>>> +
+>>>>>> +  dcp-subsystem:
+>>>>>> +    $ref: qcom,dcp.yaml#
+>>>>>> +
+>>>>>> +required:
+>>>>>> +  - compatible
+>>>>>> +  - reg
+>>>>>> +  - interrupts-extended
+>>>>>> +  - interrupt-names
+>>>>>> +  - iommus
+>>>>>> +  - dcp-subsystem
+>>>>>> +
+>>>>>> +additionalProperties: false
+>>>>>> +
+>>>>>> +examples:
+>>>>>> +  - |
+>>>>>> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+>>>>>> +    #include <dt-bindings/mailbox/qcom-ipcc.h>
+>>>>>> +
+>>>>>> +    virtio@9be8000 {
+>>>>>> +        compatible = "qcom,dcp-virtio", "virtio,mmio";
+>>>>> Is it really compatible with virtio,mmio? Can it be handled 
+>>>>> completely
+>>>>> by virtio,mmio?
+>>>>
+>>>> There are two possible approaches:
+>>>>
+>>>> Option 1 — Use the standard VirtIO-MMIO parent (preferred)
+>>>>
+>>>> Keep the parent as:
+>>>>
+>>>> compatible = "virtio,mmio";
+>>>> reg = <...>;
+>>>> interrupts = <...>;
+>>>> iommus = <...>;
+>>>> iommu-ranges = <...>;
+>>>> dma-coherent;
+>>>>
+>>>> The generic virtio/mmio.yaml binding would be extended only to 
+>>>> document
+>>>> the generic iommu-ranges property.
+>>>>
+>>>> The DCP-specific resources would be placed on the virtio,deviceXX 
+>>>> child:
+>>>>
+>>>> dcp-subsystem {
+>>>>      compatible = "virtio,deviceXX";
+>>>>      iommus = <...>;
+>>>>      interrupts-extended = <&ipcc ...>;
+>>>>      mboxes = <&ipcc ...>;
+>>>>      mbox-names = "dcp-power-tx";
+>>>> };
+>>>>
+>>>> The parent uses the standard VirtIO-MMIO interrupts property. The 
+>>>> child
+>>>> has one DCP-specific interrupt, so interrupt-names is unnecessary and
+>>>> the driver uses interrupt index 0.
+>>>>
+>>>> Option 2 — Add a Qualcomm-specific VirtIO-MMIO parent binding
+>>>>
+>>>> Keep a Qualcomm-specific compatible such as:
+>>>>
+>>>> compatible = "qcom,dcp-virtio", "virtio,mmio";
+>>>>
+>>>> and extend the parent binding to describe iommu-ranges, the additional
+>>>> IPCC interrupt, mailbox, and related DCP resources.
+>>>>
+>>>> However, this approach duplicates the generic VirtIO-MMIO binding 
+>>>> and is
+>>>> only justified if the transport requires Qualcomm-specific handling.
+>>>> Since the DCP transport is handled completely by the standard
+>>>> VirtIO-MMIO driver.
+>>>>
+>>>> Which one do you prefer?
+>>>>
+>>>> I will be addressing other comments in v2.
+>>>>
+>>>>
+>>>> Thanks
+>>>>
+>>>> Jayant
+>>>>
+>>>>
+>>> I think Option 1 is not suitable because the IPCC power-notify 
+>>> sequence is
+>>> required before the first VirtIO-MMIO register access. The standard
+>>> VirtIO-MMIO driver would otherwise probe the DT node directly and 
+>>> access the
+>>> registers before Qualcomm-specific initialization is complete.
+>>>
+>>>    Would the following Qualcomm-specific transport approach be 
+>>> acceptable?
+>>>
+>>>    - qcom,dcp-virtio is the DT-compatible Qualcomm wrapper. It 
+>>> initializes
+>>> IPCC and sends the required power notification before creating a 
+>>> synthetic
+>>> virtio-mmio platform device.
+>>>    - The unchanged generic VirtIO-MMIO driver probes the synthetic 
+>>> child,
+>>> accesses the MMIO registers, creates the VirtIO queues, and 
+>>> registers the
+>>> VirtIO device.
+>>>    - The DCP VirtIO driver binds to the resulting VirtIO device 
+>>> through its
+>>> VirtIO device/vendor ID table and initializes HFI, firmware 
+>>> capabilities,
+>>> and DRM/KMS.
+>>>    - The virtio,deviceXX DT child is discovered by the VirtIO core and
+>>> describes the DCP-specific IOMMU context, DSI hosts, display graph, and
+>>> panels.
+>> Anyway, for the next iteration of the patches please be sure to CC
+>> VirtIO maintainers and virtio-related mailing lists.
+>>
+>>>    The flow is:
+>>>
+>>>    qcom,dcp-virtio
+>>>        → IPCC power-up
+>>>        → synthetic virtio-mmio device
+>>>        → generic VirtIO-MMIO driver
+>>>        → virtio,deviceXX DT child
+>>>        → DCP HFI/DRM driver
+>>>
+>>>    Since the Qualcomm wrapper creates and owns the synthetic 
+>>> VirtIO-MMIO
+>>> device, the parent node uses only:
+>>>
+>>>    compatible = "qcom,dcp-virtio";
+>>>
+>>>    It should not also advertise "virtio,mmio", because the generic 
+>>> driver
+>>> must not probe the parent directly before IPCC initialization.
+>
+>
+> Dmitry, what do you think about this. This way, we won't need a custom 
+> transport.
+>
+> Do you see any issue?
+>
+>
+> dcp: dcp-power {
+>
+>         compatible = "qcom,dcp-power";
+>
+>         #power-domain-cells = <0>;
+>
+>         #address-cells = <2>;
+>
+>         #size-cells = <2>;
+>
+>         ranges;
+>
+>         mboxes = <&ipcc 13 5>;
+>
+>         mbox-names = "dcp-power-tx";
+>
+>         interrupts-extended = <&ipcc 13 5 IRQ_TYPE_EDGE_RISING>;
+>
+>         interrupt-names = "dcp-power-rx";
+>
+>         dcp_virtio: virtio@9be8000 {
+>
+>             compatible = "virtio,mmio";
+>
+>             reg = <0x0 0x09be8000 0x0 0x1000>;
+>
+>             interrupts = <GIC_ESPI 956 IRQ_TYPE_LEVEL_HIGH>;
+>
+>             power-domains = <&dcp>;
+>
+>             iommus = <&apps_smmu 0x15a3 0x0>;
+>
+>             iommu-ranges = <0x0 0x84000000 0x0 0x04000000>;
+>
+>             dma-coherent;
+>
+>             display-subsystem {
+>
+>                 compatible = "virtio,device34";
+>
+>                 iommus = <&apps_smmu 0x400 0x2>;
+>
+>                 #address-cells = <1>;
+>
+>                 #size-cells = <0>;
+>
+>                 ports {
+>
+>                     #address-cells = <1>;
+>
+>                     #size-cells = <0>;
+>
+>                     port@1 {
+>
+>                         reg = <1>;
+>
+>                         dcp_intf1_out: endpoint {
+>
+>                         };
+>
+>                     };
+>
+>                 };
+>
+>                 interface@1 {
+>
+>                     reg = <1>;
+>
+>                     #address-cells = <1>;
+>
+>                     #size-cells = <0>;
+>
+>                     dcp_dsi0: dsi@0 {
+>
+>                         reg = <0>;
+>
+>                         #address-cells = <1>;
+>
+>                         #size-cells = <0>;
+>
+>                     };
+>
+>                 };
+>
+>             };
+>
+>         };
+>
+>     };
 
-Kind regards,
-Petr
 
-           - qcom,scm-sm8150
-           - qcom,scm-sm8250
-           - qcom,scm-sm8350
+Hi Dmitry,
+
+Thinking in a directionto move away from custom transport.
+
+The DT describes the host as compatible = "virtio,mmio". The upstream 
+virtio_mmio driver handles MMIO registers, feature negotiation, 
+virtqueues, and the GIC interrupt.
+
+The DCP DRM driver is the VirtIO function driver. It discovers the 
+virtio,device34 function node and uses standard VirtIO APIs to set up 
+its HFI queues.
+
+The qcom,dcp-power parent provides the Qualcomm-specific glue: its 
+power-domain callback sends the IPCC wake notification before the 
+child’s MMIO probe, and its IPCC callback notifies the HFI response queue.
+
+  So DCP-specific IPCC handling remains, but the MMIO VirtIO transport 
+itself is standard. The registration-order hunk makes the function 
+driver available before the power provider creates the virtio-mmio 
+child, allowing it to bind as soon as the standard host registers the 
+VirtIO device.
+
+VM will have IPCC access. All VMs have independent IPCC access through 
+its own dedicated APPS NS client interfaces since IPCC HW has 
+virtualization friendly support. So in our case IPCC can be considered 
+as part of guest interface as well.
+
+
+Call flow like below:
+
+SUSPEND - child first, parent last
+
+   virtio-mmio child
+     virtio_mmio_freeze()
+       → virtio_device_freeze()
+         → dcp_virtio_freeze()
+           → stop HFI
+
+   dcp-power parent
+     dcp_power_suspend()
+       → enable IPCC IRQ wake
+       → send suspend notification and wait for acknowledgement
+       → set system_suspended on success
+
+   genpd suspend
+     → mark the domain off
+
+
+   RESUME  - genpd phase, then parent, then child
+
+   genpd resume (no-IRQ phase)
+     → call dcp_power_domain_on() if the domain is off
+       → see system_suspended and return without sending IPCC
+
+   dcp-power parent
+     dcp_power_resume()
+       → send resume notification and wait for acknowledgement
+       → clear system_suspended
+       → disable IPCC IRQ wake
+
+   virtio-mmio child
+     virtio_mmio_restore()
+       → restore VirtIO-MMIO state
+       → virtio_device_restore()
+         → dcp_virtio_restore()
+           → recreate HFI queues and restore HFI queue state
+
+What is your opinion?
+
+
+Thanks, Jayant
+
+
