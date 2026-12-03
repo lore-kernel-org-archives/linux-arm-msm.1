@@ -1,83 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307182;
-	b=eC9xmjBSqkcGQLhjMuNn95QLcBVaJwhNi9SrJ3S3G3IjmZbMNPBRKZNv9VIXDhwQKTYq
-	 3ViITw3JFic66kSXnXVBWGHg1NzYaA2Jel5QGN85sFgweSNwQmUAg1u3uvcVxmixDih2n
-	 JPI+CabMhj5BdD2Y+NvHC1tdEHuvvIE52C0VUpMTOHzSrIJ+sTUDl8cvAr/uEHPdnwSFG
-	 lJfcyrxTdRx6UR+iBTHgtNs92qgoEnE2tUcSyn9QbQn5G7t5+k/AGLgP7VePD7nc4IRo8
-	 IiL+YmpzScNWzUyvlTmCLj/wLZTne8ixhsjUl06YscMXryt/BTPm1KZtikH1mYwdQsA==
+	t=1796307465;
+	b=XbYS/z2/NkIfA7se/sFVd94dC8RLPGSncu+7PefEylcOT4kmEkC7lnjQCtyTBpPQ3cWt
+	 8/iopYZbMRCEUcKcG4oBcoURG90iTInYvP47cXT+MzaYj+l39cQ7tV2wFxUar/yK0C72r
+	 m08kAPR/kHMP0ogdq/pPX/E+GiNZxscyUMs1OFutP7tVZVjNiqfU6D6w00KypsN3RSAII
+	 JzpkT0q2p4xSd1ajD5c/8/DelFhhdWAyduhn25Ewr7QteZf2gQhfHMSNi1SAF38HYO0aK
+	 s/38TbIsuxNOmoW7PV1bFNzQGaYEDKPl2nd02H6efoAWhpp1ToM8WxiwquOSdgARk0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307182;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:X-Amp-Original-Verdict:Received:Received:
-	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=wrk/FyvIkJOFUFon8EUNubCxjJ8Aqo2OZerHhO4/P2M=;
-	b=N9F/52CDhqnhSUGHK7giRilakVQiqQOlA+kmxNFtyHLzFrxQP+9xI/hVVZLoN7Wp0cc8
-	 uRUkcxmx7uP6oqK811H/L0MIrhEk6pSNYzcyjzZDggkM6sr0WVNCUkP8Ldz2Ekw3PeZcU
-	 Y9LCAObN4p6B8mGhvIdWyrij40fQmMBeYVYZT8c4NqWw7cYUXAsRuXiAF1FGoqS7mnrwZ
-	 BF9rN5hnX1TSEpC79MqgpHL8NmYPrCtOSj97CTRPaLP+osBpklQWhf7SPGtWkJSBtYbrE
-	 kN36J1InMKlqZiYGekNwO+xy41sIwgnmBHNVWWlYli0wf83jD5ZafxS9h46TJ+vpAKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307465;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=JXsStPoMb3luc6/v5d2+f3Q2SjIHYPU7tbbu3Srqnuo=;
+	b=J7xR2aRm4+rogLvWRdrjlJB7TUSzi7ASPLBzqh/39XZZRGwGER+oqkJHsP9XOw1HTcRS
+	 mRsFVSbHAERYM+IZsmwo0OscRgGXCpCsItEfL7c+rA5XijmbgVJN2t+Jvo1MghAZy9/KC
+	 yAsDkN+J3OYnnyq7pYUMJNDgzIi+7YBkal9MiPWT9//PtrQQ2/VwgmtT8ryzISOfvrnNy
+	 X2/RhX8nOemO3W3kwgT+PPGBqxAeI5lbduDHwojt55/MpbYFN48fsrv2k6VEpZPkKdJE3
+	 swz3IeJ2k6P1jQmjx6s3s0TW9ckq6dBp+0ntjlrBPbbZD55LoDpbP5i/j9iuF78BCxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=MNflHWNd;
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rwoPu6JT;
+	arc=none smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 985F4606A330;
-	Thu,  3 Dec 2026 14:13:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 985F4606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 038E3606A322
+	for <linux-arm-msm@vger.kernel.org>; Thu,  3 Dec 2026 14:17:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 038E3606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=MNflHWNd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796307181; x=1827843181;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=tM+5FwCGf5vx3tuYBpP9swDuQhzEHbCepCGdNwTo18Q=;
-  b=MNflHWNdBfxOe0ktVkfnvKOynwYzYy3yiglgfJE4ykrfsBRu929zmMZP
-   v3N2LaQP6GS6hPSJefQl3iMFluFhGTvZshhJtMGT5K+8dGvc3n8P56E9k
-   PnrIXgaJY0FgbsBkz0pusYl1UqxTHEiORwdkv7enl2j+KppPCYsKmYHUh
-   q4UIIDA3eJjfvSa/53A6N/yjxL9jfbSRFOc2vdfDECFpm7T/O5y3ocMVn
-   muLHDnPU3QE6BefTY2eHRKs0L/g1IWYhQmLcrg39OCKP3QwF7PVFX/qqT
-   jamgN8ZUK1zJ1JOoBp88Ipj83jfcf/iBJx7jaDjX6AfUpnzYQ7UjUM/Qw
-   Q==;
-X-CSE-ConnectionGUID: lJFUSAkIR1yI7c6jDrXU3Q==
-X-CSE-MsgGUID: B4pkms6XSoukMmT2/piLmA==
-X-IronPort-AV: E=Sophos;i="6.29,248,1794898800"; 
-   d="asc'?scan'208";a="234430376"
-X-Amp-Result: UNKNOWN
-X-Amp-Original-Verdict: FILE UNKNOWN
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa6.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 07:13:00 -0700
-Received: from chn-vm-ex02.mchp-main.com (10.10.87.72) by
- chn-vm-ex4.mchp-main.com (10.10.87.33) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Thu, 3 Dec 2026 07:13:00 -0700
-Received: from wendy (10.10.85.11) by chn-vm-ex02.mchp-main.com (10.10.85.144)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
- Transport; Thu, 3 Dec 2026 07:12:58 -0700
-Date: Thu, 3 Dec 2026 14:12:51 +0000
-From: Conor Dooley <conor.dooley@microchip.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-CC: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Bjorn
- Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Conor Dooley <conor@kernel.org>, Jonathan
- Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, <linux-arm-msm@vger.kernel.org>,
-	<devicetree@vger.kernel.org>
-Subject: Re: [PATCH 1/2] dt-bindings: cache: qcom,llcc: document the LLCC on
- Seca
-Message-ID: <20261203-famished-tacking-2be5db6a412c@wendy>
-References: <20261130-seca-llcc-v1-0-c44750b05f34@oss.qualcomm.com>
- <20261130-seca-llcc-v1-1-c44750b05f34@oss.qualcomm.com>
- <179630630797.127483.15554865989425074560.b4-reply@b4>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rwoPu6JT
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c4d28f75d62so2448394066b.0
+        for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 06:17:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796307463; x=1796912263; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JXsStPoMb3luc6/v5d2+f3Q2SjIHYPU7tbbu3Srqnuo=;
+        b=rwoPu6JTxuEFsIsefoQnLEf8ltkb3Z7eciPEidaEZ6UyRHTCxqXDvj2j4pvW9jJrm0
+         9QYfV1Kh0HUZukZFDE+h9bFwPSS+gjtmjkIzGtuWALhP9hAoz3k8aS9pbws6xnKOu/8+
+         RKfeX4yHD0AAzHt61wgE7wSoHLqS1l0IR9gbUMF8dJXhUZe9ncukkB1UPo5ih13MjXI2
+         Kzk+LXEGOtVvll7ni39kaSWqgLki0VUI9W6ef77kJvusejXOmQ1nEUdq0FzH3ocjHzmP
+         nR0oCKPwT99xF4RpNDWscR7WsiCVvduvHfFjZybFPuOR4vAQN/KqyNesOXAvOXS9zg7+
+         wQ2g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796307463; x=1796912263;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JXsStPoMb3luc6/v5d2+f3Q2SjIHYPU7tbbu3Srqnuo=;
+        b=VmSdWXyIxHkF4umf1LiznB+2P0b7C1s/tkP3T/zzgU719iqOGKxhqNxWwEtEuGrUIh
+         OBHQiuBlrEbyE7mffCiq1bLigGGPodrOiA31r0tw59Z302Dn7noMi9ViwWP35XNCaR+t
+         bovMrlQH3FJFVP26cstj31LkC05E73QbpT9+iV4jhNqF7zEB6gVcCaaERzS9z54dI5Nk
+         5tu0hrdOSGjThh8vY9u3cfuIt4TAq7kcJePQHxmO/28TICbH9cNXfL55DaeGoSwEh41g
+         zU4iKD2MDkInjwIcCo2+df0voLjgnFmntvvnNsjAEIrzdcPwucQunkgBsf7sgR1CQaKV
+         4lfw==
+X-Gm-Message-State: APuU4Z9bjZY02wfvJyHt8wdXNLTrI78M5e0lyF3n4zRL6hDgpVBJ0AgP
+	rmATHHpBTKSU8JzfofMDrT83Nf2V9dJKOqCUrTGWHSdB/VZt6PUQtyxHRAdsBJZh
+X-Gm-Gg: AZFdTZfw2T0dLcE/R5subej8AOI8s2rMazimwCuH8C0p0a3cWKbpjN4DMO7tvNc9sEh
+	guLxZZDBlBWiBT+Bt0X+gYbOlmyWyE5emxrJDYGLWNtdX14u7d58QJFUh/BJoA5IUhrG0V0QV/6
+	Z4cJPgJrv1lKavAvCHKYLKIGWj4vYNfihdVhjQgDbjCFTz5iz9YmfZ1vcOz44we3alta9HgoS2d
+	utt5116Hcwo9Bntq/pNumBmVyTKYcjxfQmewfOI2/9xhQFALsuNw1xO2CGZZWQuhnw0GCQvBmZa
+	uzG57Lo0mojdshq/irH38+c/wZWGTo0NFK2j0frd0P6370uCMB8M/tyJPigHSh2+ckY5DiaIEyi
+	NQRlkUrDqH624L99Plszn4ZQmJSXG59M3p6T8kIP/ReOXqx+oOuzm6p0PQjss4UYcedmNwwxUgs
+	aXFKmS30Zvy01tNbxaVmiKW0evn4NRuCGrKaefVaTWAfbZM9/8TEVWhE5T8/myqXld5uDdo+5h0
+	RxvbPGnoiZggYKlTV/ABIlGhdeQelkU26g3FkIcX01fqHDoUUNh3NKgaE8nseoIoS4dPk6SiKAm
+	M4TZv6aBGYrmhioma9atLbWjKUPqKG4GjM9fTUqUldI7LervAv3opwUzTas9j0jdPHQ1TCqA8Fn
+	2DhpFyqqGu2FlYpfrNL2H7nRV
+X-Received: by 2002:a17:907:3e06:b0:c2e:2944:d6cb with SMTP id a640c23a62f3a-c513aace994mr3384393966b.13.1796307463192;
+        Thu, 03 Dec 2026 06:17:43 -0800 (PST)
+Received: from [192.168.1.30] (23-239-166-62.ftth.glasoperator.nl. [62.166.239.23])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c524df5499fsm57666766b.24.2026.12.03.06.17.42
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 06:17:42 -0800 (PST)
+Message-ID: <7ca4fea0-f4f0-4cc9-8fb2-bac4aeea3e37@gmail.com>
+Date: Thu, 3 Dec 2026 15:17:41 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -87,71 +91,75 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
-	protocol="application/pgp-signature"; boundary="b0UDfI0CjIzRtAAW"
-Content-Disposition: inline
-In-Reply-To: <179630630797.127483.15554865989425074560.b4-reply@b4>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 0/3] Add Xiaomi 12 Lite 5G (taoyao) battery support
+To: Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Sebastian Reichel <sre@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org
+References: <20261005164303.1208127-1-zstaseg@gmail.com>
+Content-Language: en-US
+From: Stanislav Zaikin <zstaseg@gmail.com>
+In-Reply-To: <20261005164303.1208127-1-zstaseg@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
---b0UDfI0CjIzRtAAW
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On 10/5/26 6:43 PM, Stanislav Zaikin wrote:
+> Xiaomi 12 Lite 5G (taoyao) has an additional property with ID 12 that
+> breaks the parsing in qcom_battmgr. Fix that by introducing separate
+> maps for lookups properties in both directions.
+> 
+> The other approach that I tried is manual shifting properties:
+> 
+> +	if (battmgr->variant == QCOM_BATTMGR_TAOYAO && prop > BATT_CHG_CTRL_LIM_MAX)
+> +		prop++;
+> ...
+> +		if (battmgr->variant == QCOM_BATTMGR_TAOYAO && property > BATT_CHG_CTRL_LIM_MAX + 1)
+> +			property--;
+> 
+> But I found that more obscure.
+> 
+> Will be happy to switch if the maintainers prefer this one.
+> 
+> Changed in v5:
+> - Fixed the commit message (patch #1)
+> 
+> Changes in v4:
+> - Added Konrad's r-b (patch #2)
+> - Dropped RFC tag
+> 
+> Changes in v3:
+> - Fix QCOM_BATTMGR_TAOYAO enum ordering (patch #2)
+> - Order in qcom_battmgr_of_variants[] is already right (no change)
+> - Revert the qcom,sm7325-pmic-glink SoC fallback (patch #1 and #3)
+> - Rephrased commit message (patch #3)
+> - Design question from v1/v2 still open: lookup tables vs. inline shift
+> 
+> Changes in v2:
+> - Keep the qcom,sm7325-pmic-glink SoC fallback in the compatible chain
+>    of the taoyao pmic-glink node (review feedback, patch #1 and #3)
+> 
+> Stanislav Zaikin (3):
+>    dt-bindings: soc: qcom: qcom,pmic-glink: Document Xiaomi taoyao
+>      compatible
+>    power: supply: qcom_battmgr: add Xiaomi taoyao support
+>    arm64: dts: qcom: sm7325-xiaomi-taoyao: switch to device-specific
+>      pmic-glink compatible
+> 
+>   .../bindings/soc/qcom/qcom,pmic-glink.yaml    |  1 +
+>   .../boot/dts/qcom/sm7325-xiaomi-taoyao.dts    |  2 +-
+>   drivers/power/supply/qcom_battmgr.c           | 86 ++++++++++++++++++-
+>   3 files changed, 84 insertions(+), 5 deletions(-)
+> 
 
-On Thu, Dec 03, 2026 at 02:58:27PM +0100, Krzysztof Kozlowski wrote:
-> On 2026-11-30 16:25 +0100, Bartosz Golaszewski wrote:
-> > The LLCC on Qualcomm Seca has eight banks and the broadcast OR and AND
-> > regions, the register layout already described for X1E80100. Add the
-> > compatible to that list.
-> >=20
-> > Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.co=
-m>
-> > ---
-> >  Documentation/devicetree/bindings/cache/qcom,llcc.yaml | 2 ++
-> >  1 file changed, 2 insertions(+)
-> >=20
->=20
-> Please organize your patches per patchsets targetting the same
-> subsystem. This is qcom-soc, so should not be sent separately from other
-> qcom-soc patches.
+Hello Bjorn, Konrad,
 
-As far as I can tell, it may as well be qcom-soc. Since the cache subdir
-was made, I reached out about the qcom llcc stuff but was ignored.
-I decided that I didn't care since the driver was in soc and going to
-stay in soc because it didn't match the role of the drivers in the cache
-subdir, and this stuff going with the user was more straightforward than
-splitting it.
+A friendly ping on the remaining patch. The binding and driver were
+applied to the power-supply tree on Nov 9.
 
->=20
->=20
-> > diff --git a/Documentation/devicetree/bindings/cache/qcom,llcc.yaml b/D=
-ocumentation/devicetree/bindings/cache/qcom,llcc.yaml
-> > index 3efe68b08d58a112cac2a1e7a669208b2dc98a44..eca0741a02b938806580b77=
-c9db83d1097dd0201 100644
-> > --- a/Documentation/devicetree/bindings/cache/qcom,llcc.yaml
-> > +++ b/Documentation/devicetree/bindings/cache/qcom,llcc.yaml
-> > @@ -40,6 +40,7 @@ properties:
-> >            - qcom,sc8280xp-llcc
-> >            - qcom,sdm670-llcc
-> >            - qcom,sdm845-llcc
-> > +          - qcom,seca-llcc
->=20
-> Same confusion about naming, though.
->=20
-> Best regards,
-> Krzysztof
->=20
-> --=20
-> Krzysztof Kozlowski <krzk@kernel.org>
+-- 
+Best regards,
+Stanislav
 
---b0UDfI0CjIzRtAAW
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYIAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxF44wAKCRB4tDGHoIJi
-0uXJAP9L8VtOv9SuAxXB/rwrw0E+FfBcTE84wGS95pL+LLQsqQEAjIg6ARNuaEML
-vE4KYMCdvLP82EypwqQAUvZRrftw2gk=
-=pNuq
------END PGP SIGNATURE-----
-
---b0UDfI0CjIzRtAAW--
