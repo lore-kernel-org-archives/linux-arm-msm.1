@@ -1,99 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796309808;
-	b=VQg8+LrwAGTl61Jw/brqpoNcQuxKLMWTtXL/qRUxTCJoqWJKjVyLdK+JJHGtzeVd/FLg
-	 +HcDjUUDpYnubj0mQrkr52frpuImf9c4LPAzPKZa26iPISaCYgsH7xpHwXukaoLfbXp0J
-	 EeL+vWHn7CrTvh1uw1oQzHoBTwRtSabMKeIqf0D3afLSU+j0lCWpy67vhSPXrggT6WhFV
-	 7DPS+wdROkLHMau51y3LBYeOX/jJEiEJP+Koq5/YhkatwsN/WPIIbKeR+jU+RocyJxXeK
-	 /SRBpt8VodSlOVGppV/LkwdVwQGN0JsaRv4TCCJn1D8bKrjO8/2kHF2XYtihsYVFEDw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309808;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=a5DFGvnSvFsKhSEh3h8JcXx7ieTLVaY+OINw5AsQuqw=;
-	b=IEZsUaRS4F/1Mej/oY+inpzbeQJ9NO/Vp6cQIcIpAIMYLNTWtnMK1fYRGAwIpucYbXwc
-	 hP2g66Q9nt6EjuB/f0cYHZT4uLaSmLY9xMWNesJmq0j/f/wwj8eVCIxaTb6Ca7m5W5Cd0
-	 m6ge7rCs6HmpNwuaef26ljloAGG5iB20jbfdIH5eWcg7UvTouta509A4Li2F9OJsBNu6b
-	 thXF+GvNR6BpdKvGUwMGkGD9JJJEVp+MKL6KG15VsWWJTuHMp1/2kkkROQD4mFmvRdr2U
-	 JWgN2qKD1tGbxakI1Exf1ZN8EiPPNksfLXyXNX0Rs1VFud6P9v6xoWSGON1SogtXhvQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Gdmy6HJK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796310002;
+	b=NZbKieEMA0AIT5b7hDf93D8SHU/U+HrwSksY7XTBcP4g6IcPbqDbJH8aelBRQbKhuzXr
+	 2Yl+KqkAfPUg8nyetjD54s+12IjNcaQLkeZGVodK3XrXRFGVH+q4dkXCVyQ8Pn4f++uNK
+	 fGo8UXVEzaU3y1mCbi9pE/KZXc1pYNOmRLWUeGcuKZ/OYR1YdXAHNNDUddhS0Vd1I2Ike
+	 YzWJA/vsd9cP9VUKKnpBqRI34BwDcqjdbAvcvxjqW/fE81PipxqT9U91LAbBWmUDU1/7y
+	 Lqc7VjZrB42t3d/2WWHYFaxJIIqMrdmSGrVUmnGxgiaFAj3JUVlrZ+qdTYeHWfnJ2EQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310002;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=KHqdont1seoczR4Qixhc0RDzUKSx7NwJCu5TipI6VhA=;
+	b=08f/0DZOY/U8NkFj6g0liKQrb3AklMkvPfEYjRRYW6u4pN6Y7/WPzbippA4BqVxPSNKs
+	 /5Xvs/90VvqFNsnnhW4ChXenWTPCjbCRRPSiQpjl1giNgV3gydduvfLyeAnfh5vKvsEGL
+	 XAeFsIda0At4zXPnT30EPxWxLOREEzjQc/4v/pQm5HE7Lg3GfhV2CNMRrRMQAyniOwPlw
+	 JMIJ5/QyolV5AN7cvDlSBJwi7f6xzY7eZoZjb0F3m734hcjR23TZEN6havQNUWb3vAN/d
+	 ZnO7z0e2vjxKYtuuX1XjFs+OzZri0nN9Y6eKnvZ0f5WGKGvOvOxCzcoG9H/Kg1PvmWw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="m675/wXq";
+	arc=none smtp.remote-ip=209.85.215.177
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A741606A322;
-	Thu,  3 Dec 2026 14:56:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A741606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71CD3606B389
+	for <linux-arm-msm@vger.kernel.org>; Thu,  3 Dec 2026 15:00:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71CD3606B389
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Gdmy6HJK
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id C67E8201923;
-	Thu, 03 Dec 2026 15:56:40 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796309800;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=a5DFGvnSvFsKhSEh3h8JcXx7ieTLVaY+OINw5AsQuqw=;
-	b=Gdmy6HJK+9yKsAucvpLMLOiOti8hEsqXFK+MKxYBJj92LKxGVGoZabh18zXMeccJ/gJKqp
-	kB8Xghexm/008y/sZfwAG326+Q+k1g2KM1u5AM6+y02eTxM+qDR9MSdoX+lmzYhwPN1/oI
-	Wm7Fjh8qcdhMH34agOTU9SagCf1mHmuYkUiA/ccchTQoBlCKakXQd7667pCqTQvldjhTm2
-	BR6SSYIvy5thgHJWLv7A1VALk+atQgdOsvHTbawcKk2QMd6oaDKFMepBtPPK9BEGSqHzAH
-	yJH0f3qD/wijhGis885TUugzUUKh4iVtZUqI9AvviKysUpS9V3gaZrYmgpIqQQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796309800;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=a5DFGvnSvFsKhSEh3h8JcXx7ieTLVaY+OINw5AsQuqw=;
-	b=QVMu3CkLllTiFb2Qf+wITTaufISOBWZS9t3mzupAG0KxBTHe+SfVb+xLNre83/AUXxbo53
-	3+CrjOTclAWeY7jEiKgLm9p4hIaKJV4+d7Vfc8PTDkwL85QaSD78lx21h8uKet0NjcPna1
-	pxsCHMOe9N8d7ssVYvC87ofzPRquvos+Sgwwh6iJu9fQoyfejD2Fjqp5PQfZXFPbA3dvHg
-	xsZqoUjVYlFmjhGXL4eONpCpiNr1OTbhJ7vI/pZ8HS5clJZJdBIV3QgsbquOGTozN1Rz2W
-	n4BchH10NLwAlXVa0eYyJidoaFEHfYFET8+m61Oq+Qy6nYf23bY8WuZQ/7qyfg==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796309800; a=rsa-sha256;
-	cv=none;
-	b=MZFnmNEblmMRl2lJOXGU4BpJs/LzlDOWcGAR87AUYvG2vL1wwTzCqNhjr/KHaQLS8R5Vq1
-	VBZsEQM7g8dSsLvpLoZagiCYOOqGZXZh+dlSqocjBchlMKTJgIlgIrrJXW8LSBPu86z9ZN
-	BINQGyjT7YygUtvy1WR91JMUNC2KjzmzIY8P2+3ZckzweIYFfdVtj1Yipp9ULh4J5cG46I
-	IAU2oO0xKb4YQP+DyBK2kp2B4YmMu12BZbybr5SRF82+1EHzcXL5L3AuwLK3foy0cog9hP
-	G6ba86QpLszFitKv9VLd7hsFlKuEK8JUHwjM2fAcZmt8UzmvptfHV2Z7ITvZ2A==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-Message-ID: <c81b6076e3c9db151c033850df90dbdace78507a.camel@pengutronix.de>
-Subject: Re: [PATCH v4 3/4] reset: toshiba: introduce a TC9564 reset driver
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: Jerome Brunet <jbrunet@baylibre.com>
-Cc: Alex Elder <elder@riscstar.com>, sboyd@kernel.org,
- bmasney+clk@redhat.com, 	jbrunet+clk@baylibre.com, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, 	andersson@kernel.org,
- konradybcio@kernel.org, abelvesa@kernel.org, arnd@arndb.de, 
-	gregkh@linuxfoundation.org, daniel@riscstar.com,
- mohd.anwar@oss.qualcomm.com, 	lorenzo.bianconi@oss.qualcomm.com,
- fabrice.gasnier@foss.st.com, 	alexandre.torgue@foss.st.com,
- marex@nabladev.com, 	changhuang.liang@starfivetech.com,
- linux-clk@vger.kernel.org, 	devicetree@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, 	linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 15:56:40 +0100
-In-Reply-To: <179630588443.3767986.11954138491151588195.b4-reply@b4>
-References: <20261201160810.2422466-1-elder@riscstar.com>
-	 <20261201160810.2422466-4-elder@riscstar.com>
-	 <177dec54772e01a5ee48feaf27fc600f7fd4708d.camel@pengutronix.de>
-	 <179630588443.3767986.11954138491151588195.b4-reply@b4>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m675/wXq
+Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-cdeaf4ea5e0so499306a12.1
+        for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 07:00:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796310001; x=1796914801; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KHqdont1seoczR4Qixhc0RDzUKSx7NwJCu5TipI6VhA=;
+        b=m675/wXq8DDb1k32NxPJ7oU4faziAzKwb+mun8gfwlH10f0T9ipzPQN+opBJmvXHtT
+         6d6213bsS1ZqcAFOZSW35Kw0MKQH13oYu9WsnnTD8DyMqFcMYIdm6iiTkIG65r+CYfdb
+         IaFIcBM+0aAz1V0zZYMS1wzIUGJCG/4Jcopczv7UtmlYZwGh6D4EptGtN1ENETGGdiqD
+         vEhRpvb86FLiNFYlhNLm1eLyRgGn2C2O3lVUSoV23OgrSGRUsXVVlMz2bAgwjIONy1a6
+         4m9D+1lvctdaVBodsB3NylV9YwN04NxKnN3PH2EnBSQfDcu7BW7m1BBjJhAw2htMtZ9P
+         4VMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796310001; x=1796914801;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KHqdont1seoczR4Qixhc0RDzUKSx7NwJCu5TipI6VhA=;
+        b=Z6layGSv/h5v8MVccWb7lLo3NTWTOcZY9yyBAhhx+fq+EMvTv8qoUGLeCQjuoyKcLl
+         BElXEtuIL4Hq4MZd3R8AIIck8NL6NCgMKVmDk6712Duloc7rJDb/3ysrrsdPWp5YjS1S
+         nW885wF35mkhJmc3nvFmzJMqLvexdm4NWxHyPk6k4pirLzIe7P52rDw0idvEoxfPbJFj
+         FZy/QWHrFxdZ0QfypxHmDKXS/g09h0r/Bz1CYjL/VCG5a4/eIxC9uSKE+VJhhfwXHYBf
+         /XBl5O47RgipAnI/HpddTlNUtlu1KCAXXl05PoXAJBtApYk0tW4Lup6irsVyU1B6JlgC
+         gL2A==
+X-Forwarded-Encrypted: i=1; AL+hErG0tZV0fp9DsjKKJ/sFjzDsfA7wBAVY6JkqyOmEbsDz2hRZpjYsXDD9wj4C689FVzJ0MCJM+7Sf9cB1L3cg@vger.kernel.org
+X-Gm-Message-State: APuU4Z/AV3JN7klsWgCdl79NqynLvq+XCKGusKIF4xqNhfshHaX2qUlh
+	xxuNLkm9rmzgoKeqAQsqsc8yuG6y3Fv2FdLbGOBh07e/EfxF76vBMjLz
+X-Gm-Gg: AZFdTZeRKCQ9fxZKeL8CEz4XqCjvqyfYYzLjeBzbo0QfDU+1hQHG9Cb6ZRV0lTMDbHD
+	8LjSFdZXxEll8UZTN0+ECgDyWTLtb12yaCXvTedcl6IadvY/YKPRSyPIJqOq3u5ozZlzbkLfQCJ
+	hXiQsl6J/OGY4iuz6XDEgqm1RkI9L9yhBcwhHPr+TjgWYgP44SHoLMv+l66aBGp3a43Q6agwYRh
+	IGYcgn5W3uNkWU4zN8tSoO04jJ4MWvT7d0VoLigqlCtPRTKnsz9rTYiadioGmvJqWxDpzz7qFC+
+	xs2evLwvFtshahoe+dfvc2U/EDDcWxK2QbUTmjGZHe7oYUhjnPcyoxqMTeXnb2+KxgUaWwO39b2
+	Dp9SzbF0navzur7pYdSUQ7cCrs4ph6IsyCs0oixaLBnBiWUUXx1tSZsqLM+1/HBVXhobhukOxcv
+	30W0WY3ec76+5GUNHK8eG3w9v8VTD8glp4QBYnfKxQjtRiQTamgb3Ot49qy+V6CmmvYvTYRl40E
+	eUD3KKHOqeuri3iUL1bp6xfjiyEcEuMPWPA6r0yr1AnBbrUxnWYaSZ4p3d5lPk0BX4/8QuTzcKD
+	x7ZTBVOkprB/1p+a7PO5rQNptpLmxrEPtBN88cIotrE4d8zDYUhQDxqRcg==
+X-Received: by 2002:a17:90b:2e8d:b0:3ac:b6eb:e0de with SMTP id 98e67ed59e1d1-3b5cb5f62d4mr1409743a91.4.1796310000643;
+        Thu, 03 Dec 2026 07:00:00 -0800 (PST)
+Received: from DESKTOP-NM9EKIA ([2001:e60:9548:cb42:810d:3937:188:4f69])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10dadsm4713721a91.5.2026.12.03.06.59.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 07:00:00 -0800 (PST)
+From: Joonhoe Kim <26rote@gmail.com>
+To: suzuki.poulose@arm.com,
+	mike.leach@arm.com,
+	james.clark@linaro.org,
+	andersson@kernel.org,
+	konradybcio@kernel.org
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	leo.yan@arm.com,
+	jinlong.mao@oss.qualcomm.com,
+	tao.zhang@oss.qualcomm.com,
+	jie.gan@oss.qualcomm.com,
+	jingyi.wang@oss.qualcomm.com,
+	abelvesa@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	coresight@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] Set the peripheral ID of the Kaanapali DCC TPDM
+Date: Thu,  3 Dec 2026 23:59:51 +0900
+Message-ID: <20261203145953.1889-1-26rote@gmail.com>
+X-Mailer: git-send-email 2.55.0.windows.5
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -103,92 +110,42 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Do, 2026-12-03 at 14:51 +0100, Jerome Brunet wrote:
-> On 2026-12-01 18:11:39+01:00, Philipp Zabel wrote:
-> > On Di, 2026-12-01 at 10:08 -0600, Alex Elder wrote:
-> >=20
-> > > Define a new auxiliary device driver that manages resets implemented
-> > > by the Toshiba TC9564 SoC.  The TC9564 clock driver creates the reset
-> > > device, which will bind to this driver.
-> > >=20
-> > > The reset controller uses two registers to control a set of 13 resets
-> > > that can be asserted or deasserted.  Only a subset of the resets can
-> > > currently be managed.  The I2C and PCIE resets treated as CRITICAL,
-> > > meaning their state should never change (and any attempt to do so
-> > > results in a warning).
-> > >=20
-> > > The MMIO region containing the two control registers is mapped by
-> > > the clock controller driver, and passed via the auxiliary device's
-> > > platform data.
-> > >=20
-> > > The reset driver should normally be present whenever the TC9564 clock
-> > > driver is enabled, so have the COMMON_CLK_TC9564 config option *imply=
-*
-> > > the reset driver's config option, RESET_TC9564.
-> > >=20
-> > > Co-developed-by: Daniel Thompson <daniel@riscstar.com>
-> > > Signed-off-by: Daniel Thompson <daniel@riscstar.com>
-> > > Signed-off-by: Alex Elder <elder@riscstar.com>
-> > > ---
-> > > v4: - This is a new patch containing a new auxiliary driver for the
-> > >       reset device.  This code was previously included in the clock
-> > >       driver.
-> > >     - Checking for attempts to update "critical" resets is no longer
-> > >       done at assert/deassert time.  Instead, the reset controller
-> > >       defines a new fwnode_xlate callback to check it at "get" time.
-> > >     - The spinlock used to wrap read/modify/write updates to the
-> > >       reset control registers is now handled by guard().
-> > >=20
-> > >  MAINTAINERS                  |   1 +
-> > >  drivers/clk/Kconfig          |   1 +
-> > >  drivers/reset/Kconfig        |   7 ++
-> > >  drivers/reset/Makefile       |   1 +
-> > >  drivers/reset/reset-tc9564.c | 190 +++++++++++++++++++++++++++++++++=
-++
-> > >  5 files changed, 200 insertions(+)
-> > >  create mode 100644 drivers/reset/reset-tc9564.c
-> > >=20
-> > > diff --git a/MAINTAINERS b/MAINTAINERS
-> > > index aa52ede9a1aa3..8fe319f72eace 100644
-> > > --- a/MAINTAINERS
-> > > +++ b/MAINTAINERS
-> > > @@ -28744,6 +28744,7 @@ M:	Lorenzo Bianconi <lorenzo.bianconi@oss.qua=
-lcomm.com>
-> > >  M:	Alex Elder <elder@kernel.org>
-> > >  M:	Daniel Thompson <danielt@kernel.org>
-> > >  S:	Maintained
-> > > +F:	drivers/reset/reset-tc9564.c
-> > >  F:	include/dt-bindings/reset/toshiba,tc9564.h
-> > > =20
-> > >  TOSHIBA WMI HOTKEYS DRIVER
-> > > diff --git a/drivers/clk/Kconfig b/drivers/clk/Kconfig
-> > > index a3d89c55f17a5..c78c5a817adec 100644
-> > > --- a/drivers/clk/Kconfig
-> > > +++ b/drivers/clk/Kconfig
-> > > @@ -187,6 +187,7 @@ config COMMON_CLK_CDCE706
-> > > =20
-> > >  config COMMON_CLK_TC9564
-> > >  	tristate "Toshiba TC9564 clock support"
-> > > +	imply RESET_TC9564
-> >=20
-> > I'd make RESET_TC9564 default COMMON_CLK_TC9564 instead.
->=20
-> That was my suggestion Philipp. Both are Ok Kconfig wise
-> The idea with imply is both reference are on single side
-> Both Kconfig and driver string are on the clock side.
->=20
-> With default, the Kconfig ref in in reset while aux driver
-> reference is still in clock. It feels a little less neat to me
+On the Lenovo Y700 Gen 5 (TB323FU, Kaanapali) with recent vendor
+firmware, the kernel hangs early in boot when the AMBA bus reads the
+CoreSight ID registers of the DCC TPDM at 0x10003000. The vendor
+devicetree sets arm,primecell-periphid on this node; patch 2 does the
+same, and patch 1 allows the property in the TPDM binding.
 
-If you're fine with this, I won't object. I just got triggered by the
-optics of a "reset:" patch touching drivers/clk/Kconfig. Because of the
-shared dependency on patch 1, I expect this patch to go through the
-clock tree anyway.
+Patch 1 can go through the CoreSight tree and patch 2 through the
+Qualcomm tree; patch 2 needs patch 1 for dtbs_check. The series is
+based on next-20261202, since the TPDM node was added by f73959d86c15
+and is not in a release yet.
 
-> The reset needs to select the AUX BUS though
+With the vendor value the upstream TPDM driver no longer binds to this
+TPDM. If you would prefer 0x001f0e00, or disabling the node instead, I
+can ask the users with that firmware to test it.
 
-Agreed.
+The board devicetree for this tablet is not upstream yet. The change
+goes into kaanapali.dtsi because the vendor sets the property in its
+SoC devicetree, for all boards.
 
-regards
-Philipp
+On this tablet with firmware 18.0.12.104, where the read works, the
+board boots with this change and the TPDM reports the fixed ID. Users
+with firmware 18.0.12.187 (global) and ZUXOS 2.0.12.043 (China)
+reported that the same change fixes the boot.
+
+Joonhoe Kim (2):
+  dt-bindings: arm: qcom,coresight-tpdm: Allow arm,primecell-periphid
+  arm64: dts: qcom: kaanapali: Set the peripheral ID of the DCC TPDM
+
+ .../devicetree/bindings/arm/qcom,coresight-tpdm.yaml          | 4 ++++
+ arch/arm64/boot/dts/qcom/kaanapali.dtsi                       | 1 +
+ 2 files changed, 5 insertions(+)
+
+
+base-commit: 799dd936553182df5770dde7f38d94c8337df75a
+-- 
+2.53.0
+
