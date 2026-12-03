@@ -1,64 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269737;
-	b=odSDtupwpXn5dVeoUoIAgXXYAptpFHjrKOfvif9kjcVoVbTIi4Hum/rZqYaAGE45fh4D
-	 +lI5w6r39KD8s2ego+LzIxAl+rN6uMbkYOawFAHx6YNRDeYbS0NhiDs2dIStnXpN2CDDV
-	 nvDGaLm3YaLZOFTUiaHpN6sLf4k8qtQW1ZZ0eaA0gPkGxgYJuvrqQ2bP+75b5VSrR0WNC
-	 ZXvgg2lh8IskccfpIaTkxUi32oFEyMZwTRj55kdyFWvSe6oXDW4reo76G/MigFGtnVS2B
-	 ZrEKupuB+yG2wa78bTRGU1ZifRIFLwQsdceU3AUl/iF5cRHdH2zgL7NQ9QeOU4JSTUQ==
+	t=1796269738;
+	b=tg/u+fd4O1A/7amtSLepi/jecPWDCciEUygtI2W+pPwWV1XXEUzFR6M5IeH/Rqy9hdev
+	 WgiKvYjNr0JkDH1dtvsmKxKSJS24mbaaHikr3TgA/SNwTV6e6YOliup/AHsG+t0O7Fqk6
+	 gF8mh5lVqUckZl/N2U93y644zI7D6ILqZUVEUoL8Izk6zKItpfLRvxw+r2aUfGEnzVxC/
+	 H56nDAZOVoZC5kFFyoZ6dfXbKod1zZiNzKHmw8LWySR9Ricxi90RtcePpXIfqEXW42ofs
+	 n6HaPyFbeCBO2Ph9o4VyBcOVvMZR9xl0Gvv88IvLkO2DKfdwQhx3qZZ6y/4gAz0D4Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269737;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269738;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=2ZN9Lf40jo2q6D5phDjEwEHsULwVvD4k55FPPjaDpm8=;
-	b=hXmsUbsgMbWAqeAzlvC8fYzRDLC2c41184iAvbz7LoYXbFrVZST5Qezt3D85wiKFTqGN
-	 HUQ8K/5US6eh2P7haVtpvfrhKBF3iYB1z4SjSp1GcO3pYO13eUkkeqyr3sJWzTVfBRquI
-	 r6ZZ/EfbKJzyzzoMH99xYwYAumY2w5ApSg38rBB+mh8j3BcJxK9jVQYd8n8+ivuP22och
-	 FL3yQN8RPOMBlR2m5vcQp0sXu3sXAF7u1liuZkPxmW1P6gtFruXN2cUVEc83Mt5pRawqq
-	 Pnzm2bM4AHQx8ADCEMYbmrx1zHQR4hVSvLaBkhytA27eiL2duQFXr980LpG+cCGPnxA==
+	bh=mgrYuh+LX1rRMl9Kqh1/1gwuQtMkVQ5+Ma93rG1mTdM=;
+	b=LfsEWtePsMUVbY1VwyCPBffyMnulk7N7QQq3fkPd+0qEXbMxT/JqEAfoLsypzZgAjpO4
+	 KjhmBhh5i9Zh4vx24xQBAlURXi8FLcQihiOTOunnmbLehAMlTWGfP8nexuPKlmyd652yn
+	 Gg1JS3o0KzIUIDLPUq098wEiFH1Fe6qBFInRuhEyX23qRRPqT/UR3uRec6OeJXMC64AdE
+	 E1eJSnmN9WAg762mqC18dmD++mYzgvPQ3+XNizSAfdeQK2Ogi6AG5LhQ/aMh0PN67FazL
+	 IKfrPJJBIsbmd+x5AVITaqZn0exDEwUwd9t45e6UZD6sQufde4P0fZSpTudMHGTCoeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GZyvhKVP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IFBefi6q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB523606A33C;
-	Thu,  3 Dec 2026 03:48:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55C0E606A683;
+	Thu,  3 Dec 2026 03:48:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GZyvhKVP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 775B41F00898;
-	Thu,  3 Dec 2026 03:48:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IFBefi6q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 974531F0089F;
+	Thu,  3 Dec 2026 03:48:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269737;
-	bh=2ZN9Lf40jo2q6D5phDjEwEHsULwVvD4k55FPPjaDpm8=;
+	s=k20260515; t=1796269738;
+	bh=mgrYuh+LX1rRMl9Kqh1/1gwuQtMkVQ5+Ma93rG1mTdM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GZyvhKVPvOoqRNcGYROCjTVrrZ3aVOwmF+93Ope59x22ypKn3xB3Eks+viATsHIW5
-	 mWb76HtEGteZUS7cRQ+9Ew5Q0EZwUQdqL2NvVnmVNI4maJA7LCsj/nERMmtCu9dcZX
-	 CCsEKXcEovCrPXBN7/DsU6N4QwC1aSexyDUqrvDAMvWMwKw7oTjje7UU2NWFBBeT/D
-	 Y4FMXeooRp1JmiWoctYvq13yo1hKf2Cxnbp/duAK5zHSTkiyhhCGdVqMGfHscr1cEL
-	 MJ85WIKhGAd73ybjUX+tm+/rf2w3YtJpkMn+v8JwXfWkoC1vIdY+G5mAtt43gdLv0o
-	 51TUqjLxq77DA==
+	b=IFBefi6qap6zLgxX+vn6eoFDLNPvtMZfh86oBjOBjr4wkVDtXYgYgKI8q6y52nonT
+	 IxdPcRj7VPVrVrEDPkJZBOx2w5HbujJt165kZt3tZ2vLJk07nn3LfM3Vjeo3L3pCe5
+	 nI82fBccFv4ickPF4kcyZQ0QuQqDHcyPtBXJot4Tg2G7Z7OKPSItOtrlpcq+XSywtd
+	 ixepxQ3ReYeKdpRS726rshYMYTS2zLmtmloJZiIJ+fxJu9ryj0fXuM8zKCNhWF9cZL
+	 Mx0vVdkssAw8c8MsZyjxZCjAP8IlhRMlBToULV65jR8//qADQV7l8T6WhhTnwGkSbM
+	 2XML+aMvLowsw==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Dipa Ramesh Mantre <dipa.mantre@oss.qualcomm.com>
+To: brgl@kernel.org,
+	konradybcio@kernel.org,
+	abelvesa@kernel.org,
+	quic_eberman@quicinc.com,
+	Haoxiang Li <haoxiang_li2024@163.com>
 Cc: linux-arm-msm@vger.kernel.org,
-	linux-remoteproc@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	gaurav.kohli@oss.qualcomm.com,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: Re: [PATCH v2] arm64: dts: qcom: shikra: Enable CDSP & Modem cooling
-Date: Wed,  2 Dec 2026 21:48:25 -0600
-Message-ID: <179626972567.564856.2783115793576063593.b4-ty@b4>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] firmware: qcom: tzmem: Clean up SHM bridge on pool add failure
+Date: Wed,  2 Dec 2026 21:48:26 -0600
+Message-ID: <179626972571.564856.750963519715571294.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261119-b4-shikra_qmi_tmd-v2-1-87089ab2acbe@oss.qualcomm.com>
-References: <20261119-b4-shikra_qmi_tmd-v2-1-87089ab2acbe@oss.qualcomm.com>
+In-Reply-To: <20261118132343.2350034-1-haoxiang_li2024@163.com>
+References: <20261118132343.2350034-1-haoxiang_li2024@163.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -72,20 +67,21 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Thu, 19 Nov 2026 21:53:45 +0530, Dipa Ramesh Mantre wrote:
-> Unlike the CPU, the CDSP/Modem does not throttle its speed automatically
-> when it reaches high temperatures in shikra.
+On Wed, 18 Nov 2026 21:23:43 +0800, Haoxiang Li wrote:
+> If gen_pool_add_virt() fails after qcom_tzmem_init_area() succeeds,
+> qcom_tzmem_pool_add_memory() frees the DMA memory and area descriptor
+> but leaves the SHM bridge and its handle allocated.
 > 
-> Set up CDSP/Modem cooling by throttling the CDSP and modem when they
-> reach 115°C using the QMI TMD cooling device framework.
-> 
+> Since the area has not been added to pool->areas, pool destruction
+> cannot reclaim these resources. Call qcom_tzmem_cleanup_area() before
+> freeing the DMA memory to delete the bridge and release its handle.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: shikra: Enable CDSP & Modem cooling
-      commit: 859a995a75038d77f4a225adbfa28012719caa6f
+[1/1] firmware: qcom: tzmem: Clean up SHM bridge on pool add failure
+      commit: 5abc75a5f8dfbdc05928946c52e14e3c5f2fc356
 
 Best regards,
 -- 
