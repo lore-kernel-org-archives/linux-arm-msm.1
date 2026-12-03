@@ -1,65 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267044;
-	b=SxQUCQmFx5ikBFvsuN64cWs9edGkXefcyELDIb4Ne4ZvpTRdxZ59Udn5QSFRvqzJVp+N
-	 afqjwNDb9pNouOF6WXjdEHpGhuYK4qoZpfDG5zI0NG6siYjNt6dzK3WrL0KV7Q+qDqB1n
-	 TUUctBuifN79STNIWR9vj8Aycqchq2zLtMq8Ab6ltT6doU6Z/TTWU+PNMiH272aZwuLVB
-	 K1O1g+K9mmY59OPSctmXrt6rBdNsbH1xRuXNWH0O5DA9jwZms5wgXCMDD0Zjkz08xyURO
-	 gDcvWIwqZQypDTCaoa/GNdNLAQYI+vE0jGyEUNkEvU3Jl7wyAs/JvEBlboO7ohrnvTg==
+	t=1796267051;
+	b=KFYYtqXNdqhLodlL/+b/3fYxQvBwQraA+6EAKQR3BWjn0lHQ6zAmHpsUYfQEtflyPeQQ
+	 TKJNxpBabsVMILFDAGGiK2pi4Dc7x2Ap/TkMPmfZcNyTAt/G/amHiSl7SIwfXhvsVh4c/
+	 WU/nI6toVRZYmFCWftSzG9Ei1Ep2UBZ+gtfp9K4LnkEqjectOSinuswHVTutjJnCN+27f
+	 iTGJ0gHTGQpi7EQ8mnNWwjXUHOFtXtWRzWnrGFQ+DTMjr2drOD3TzJpPZfPSdcaE1gOBt
+	 T15H336eYSByLKxDz1r87HpKt4RgDTd1aH1xSlkZnqgkrAddkpGXU5TW6L81jWLMeXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267044;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796267051;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=LU1WMZlKe372QPC4+5vgrrbzQqoP+UoYf4dBE83rUTo=;
-	b=l1R53bV112+LUODoYiQ+AlhGIKIynUmlaa1f0tEhgv6iHRTBuRoQIEW0und2aLqkUwTh
-	 x0YM+M5e1xI+SmFfJ4z5bfxJESaQywfqfUh2mEO3cJpUWrL0MehNU/0zcLCmVPLX+rojq
-	 CoG4684B8+UrzoyCkS3q5sqosNGQLRbH9Dakt0OHzMVOCf2UBLVeUOJGx6jC7qAEg3poO
-	 UJW267WKssfzgAlya6BnQVH8Q3ygSZCnXvvzBvNs+Vr45Ek9O1QsE17WJ+jJZhNLD5lS4
-	 ZEhJtCIlJFc/5WZ32zLrYy+EXId8l2eSyUbxMNSWSDh/Pi/bFpcuUqNhZSf5tSQGWKQ==
+	bh=NpZ5Y1OqrMjQAHuxBdggno7zFr99Dlg9I4gv/UU3XA8=;
+	b=DpNwak+DSufspCq2NUGxMAAr7Y/kQilTpIvOcs/tbqnjwxRw8ANzc4bzZpG1VQkIzMxI
+	 Z5mjSku+japu4UQdYI3xKkO+hAowRnucT1CXLPFkZEvvvUorgifayLossWZVVfK8na6wD
+	 M+c9O9n6YD8NmPrADeHLtF+L41UKMQPn9XehlLdH7NXKx2SwDoDAz2TqB+3gXdJamObQv
+	 B+DjUBxm22ozwSnDUI6E50YjjS9rsi+oefAA5YgGVR2NbiZzcVNb6dBOLHDGVuqZViBQo
+	 4ruX3unBcM3vYKYj/Xke8YV3Ovi9N7x80j3thFU70hQdkav6Sp32yTkGHxe9DgPfirA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCe8fpPs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UeI24fio;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F02B606A6AD;
-	Thu,  3 Dec 2026 03:04:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9415D606A322;
+	Thu,  3 Dec 2026 03:04:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCe8fpPs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67AA01F00899;
-	Thu,  3 Dec 2026 03:04:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UeI24fio
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B807B1F00A1B;
+	Thu,  3 Dec 2026 03:04:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796267044;
-	bh=LU1WMZlKe372QPC4+5vgrrbzQqoP+UoYf4dBE83rUTo=;
+	s=k20260515; t=1796267051;
+	bh=NpZ5Y1OqrMjQAHuxBdggno7zFr99Dlg9I4gv/UU3XA8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BCe8fpPsW1eL892Mc5bl3mW9lXVOhtg7tJTPt2MM6+XnjcohKb0L8aHv4qwjAzZaI
-	 zyxRNpqe00x4tq0Q2iYnUAjThw2fGid9VMkf6wIYv4A0+fsObBnGTmHZ44+hP4ISl7
-	 +kk5Wqs9j4ST3LDqyby0GDHN6uqPAsFhHfRKYCM1dgBLxHDxXBgp3kvMjCGVo5jBKM
-	 2+1kpL0uMvTlz6DD5MBDkmkl5gnMRQsXiyPuVb0/4ORX05nwXmB1J0i+K9VYZFeVIc
-	 TiwuvuJX2SrhJ6UcwTfUJ3Xv827tWZX354JQVlRWpsWAKs+KgFubz5T/rux5srcSIe
-	 uai88bzkg4Hdw==
+	b=UeI24fioKNh6bvHYA3GbY9zXkVaGZoyWox7csIXjquiaUkCTbC3HL3IGpORRkZ6uz
+	 lp0zGUrGbFVRT9UqdjGoQ34XJAiXutOb8ckiOL998lt1QI+GoI9TBUhYWD4Bq3kdm3
+	 ZbD5Ie5UE5sIcYdBKp4CwhufGwpKZxYO5mSjzyKVQbkj4dZ9fU3x0+Y6QioHyQNXE2
+	 UbQM2L0QRMwgMhmRILD6GZ6t2o+Yp9wdx8YeVfXIHBuk3UmrmZqWyePC7I6mkoI9jr
+	 wWvlfVl6b90qdhRvVnb/jaxob2y41HIlVqQkvCRNX4jYFG8kMvpaA5cHyBgEpfZQj/
+	 DJF/2yZ87kSvg==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
+To: Abel Vesa <abelvesa@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	=?UTF-8?q?S=C3=A9rgio=20Ferreira?= <ferreira@se-rg.io>
+	Vinod Koul <vkoul@kernel.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Georg Gottleuber <ggo@tuxedocomputers.com>,
-	Ettore Chimenti <ek5.chimenti@gmail.com>,
-	Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
-	Srinivas Kandagatla <srini@kernel.org>
-Subject: Re: [PATCH v2] arm64: dts: qcom: x1e80100-medion-sprchrgd-14-s1: Add PWM backlight
-Date: Wed,  2 Dec 2026 21:03:37 -0600
-Message-ID: <179626702976.392760.14528641822269100095.b4-ty@b4>
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH 0/3] SC8280XP USB4 clock fixups
+Date: Wed,  2 Dec 2026 21:03:40 -0600
+Message-ID: <179626703001.392760.15117737249964702162.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261025-medion-sprchrgd-14-backlight-v2-1-bf2979485ec2@se-rg.io>
-References: <20261025-medion-sprchrgd-14-backlight-v2-1-bf2979485ec2@se-rg.io>
+In-Reply-To: <20261124-topic-8280_usb4_clks-v1-0-be083a711eb4@oss.qualcomm.com>
+References: <20261124-topic-8280_usb4_clks-v1-0-be083a711eb4@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -73,22 +72,20 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Sun, 25 Oct 2026 08:51:26 +0100, Sérgio Ferreira wrote:
-> The eDP panel (CSOT MNE007ZA3-2, IPS LCD) cannot have its brightness
-> set over eDP AUX. With no backlight phandle on the panel, panel-edp
-> falls back to the DP AUX backlight, which registers dp_aux_backlight
-> with a maximum brightness of 0, so brightness control has no effect.
+On Tue, 24 Nov 2026 14:30:15 +0100, Konrad Dybcio wrote:
+> This is an echo of the Glymur series [1] for SC8280XP, as it has the
+> same issues. Not validated on hw, but matches the docs.
 > 
-> Brightness is driven by PWM instead. UEFI leaves PM8550 LPG channel 3
-> running and the PWM output configured on PM8550 GPIO 8, and drives
-> PMC8380_3 GPIO 4 high as the backlight enable:
-> 
-> [...]
+> https://lore.kernel.org/linux-arm-msm/20261123-topic-usb4_clks-v1-0-531ab5635c03@oss.qualcomm.com/
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: x1e80100-medion-sprchrgd-14-s1: Add PWM backlight
-      commit: d23b4f82786d51406a99baf8b3fdd010ea5a628e
+[1/3] dt-bindings: clock: qcom,gcc-sc8280xp: Add USB4 MISC resets
+      commit: fe7ca82c6375188fed6f5b550a834fd903795d99
+[2/3] clk: qcom: gcc-sc8280xp: Describe USB4 MISC resets
+      commit: 7b628f14adffd757dd3a778bfbacc0c453f77977
+[3/3] clk: qcom: gcc-sc8280xp: Keep USB4 uC memory powered
+      commit: 4e6c474528c2b417468d7d07039c3ea89a28e403
 
 Best regards,
 -- 
