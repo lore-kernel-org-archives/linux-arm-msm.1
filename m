@@ -1,64 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269755;
-	b=O32SHbsDoJtGdc6RXZMaxcj3WsHsm1i+VdFRzsi1BuvCfALsEV4a6L/fBROe4w54Wa56
-	 fRLS1wDnDAu6xwh+aqWTcSaMok2+0UiktSRlENa80pEVrwu8P2kNWQfDrSDeYu2ufMZLB
-	 Bt0FUj6SP6pol7zcGARWVCyJicHkTQOMOqoqacXmmpXdjA9arO2O+O2I/AbO2mzE//wjK
-	 W6+7peluVYvQB1+Qz/hkBjaprO6M+6QRWjBm3SS+I81ia4blKlMjx6ZoZ+b1OT2eRYedL
-	 DkEfL2gFP9lazcl3yN0ogcc29wzWbETVGoxtuVYz4mobfcj7eHjTnL4c3y7FmcM9o3w==
+	t=1796269756;
+	b=YPdS9PdSE0FmvFhXkjU24vd7RfHRJtdq38VhKx4kWBRe27LUtkozViySGzZc2SLU2mtn
+	 F9wxfdTIqLj855yNDsRUJtpyfdoACygyjeIBE4KFAwuEYX5nkDlolI6kH1OvtDL8PMug2
+	 awprtdmAyp1NK0aRIXuBXTg2pTbict1AUfXdck1S2c0cjZWnoW+Tew91FGsKRVlZKbyfK
+	 p/oZ97Wfx7AXapEmq/Jjn+ePYJ54OMC2+hDoEbs7pi21KcwdmTt1HlfkfE0Lo/H64P8Ar
+	 B54bISgpGcf3G7vi5R3iLA5jD1g16nzUZAH+MMqn79cIe4MJllOgD3a2BpyNgmvsdsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269755;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269756;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=KS08r1efEzw/952NjEydTUYTEBtSwXG7EimE511AcLk=;
-	b=WfMTJcxGz6nGZWGp+dVadeLEkVPeMC8N+Z+pl2mMUGqt93m/hgGz11bcNU1o3ZZ0fDGC
-	 fk7xj7eDBwmGfTwnbQnC/IDhdmRhxN1uGykMvVsmUmlcbygi8mM7IHWnakuOlfYBz/2by
-	 RFSwbTR5Ko+cE3nB/E4WMRC9IVkLjHDJIU9xyKsJOgxPVOvcJYAvOKA+eVG5+wPELVjhI
-	 hLlEzZfzR2YRQ5ioH4n8qSqGiYtfJFKMXP74AJFO7W/ZsZyqtUmr1+K1+cyps/B8YE833
-	 ConKQFWydE9AGb/37CPmBCpcPEd1Ke7Jf52mqAodoOEcnJQzCxk8wWy88QXTYb/xD9w==
+	bh=Sh/UBJG3Y3ZemfvCQBzZrMbbDl0yLsBAStTTmevW+y4=;
+	b=I0MIaUe66B8Usvk3VYqdhhS8er7MprPgRVTgacpJ274hpVOU2GEWvKUgp1syNik8iHPp
+	 yVLrwLTGKh5rkG/km+rgK0iMguYOx28bgJIyYLH5PayCH2dYbvW1tIReQ1Rc5AZYui8e0
+	 mVlIajKhNJQ8pljNE8Zr8r5fXGRAVo9Fp2cOKKZeOzbjZ6BCwZukma+P3zfoLyE5nPBry
+	 pZ3/+eIxCS1o8nBpZLEFb/gjalqyeKW2ZgDy3bEILFpOtnEn+6RySsKgH2Xk15MASpBvr
+	 UOYNPaBDU2c1pfFqlBq6j2LcJLTxCzBgiWxz2c0fNaaB4NZe2K0z3F87k7uhHbxSQgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WLYVIV+L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQe74rl1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94EEB60A3802;
-	Thu,  3 Dec 2026 03:49:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8C3E606A68F;
+	Thu,  3 Dec 2026 03:49:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WLYVIV+L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 621EA1F00899;
-	Thu,  3 Dec 2026 03:49:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQe74rl1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E5EE1F0089B;
+	Thu,  3 Dec 2026 03:49:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269755;
-	bh=KS08r1efEzw/952NjEydTUYTEBtSwXG7EimE511AcLk=;
+	s=k20260515; t=1796269756;
+	bh=Sh/UBJG3Y3ZemfvCQBzZrMbbDl0yLsBAStTTmevW+y4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WLYVIV+Lih2MYPUkL28rfLo6f4IqmlF0NoSuR1MeMdSYlXhB054EKbrI+e+TuUb20
-	 m7xvjHFZe5W0Tn7mxzM79SlxP26gwfu7cT0g0hNW6yUnmlTubLYsUdO9V+9o6ZOAZX
-	 4EYSGN3dJGfvSvgGkbe+ryDWueNVEwN1kuV96z0h71951RBuoLQTe4R/7OiR6LX4Pw
-	 1lzzZNB7Z9y8Z5SLSkboa8JtVa9FGRWBWdmzzFNdNhNWNk+AxDT6SEz/WhVNvdVRqH
-	 kc16Lk5OkbuJCXElyHYZRCggC12Og8edlfemYaHxVawmWQOJuoh2zMYbj4dI4VODVP
-	 Ixt+ICpilE5uQ==
+	b=TQe74rl1MBJJN7dRBEUQyVtUMpuXUAMXFV58szvfKdpmyc31mD7wCzAX61pdBD2sy
+	 XfqofcfiRK1TA9wC+UyLIoPCZB0x9YH4ZA3cqChAqqZ2YqYZzZLlo95HADh7/FLyCm
+	 otK26sYql5KVE3cxsdm9JPj5vvFT8ggNYZP/OgmMMq5HSTjrIoisF+L69nMVa1eyvK
+	 5fIuzdV2wWBiDERTvuHVlnRrO60ovYCO5A2kOEYwS06gmqrnPrJqkRg2q7WVMDVPxz
+	 58/ZCt3SCl6GKPD5MPYtCZoXjodbxwW3/N9UFAQXgExtROj5wdEltEOwxYAnCl35y8
+	 LkET7zBgfOyYQ==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Vladyslav Tymoshchuk <tvlad744@gmail.com>
-Cc: Abel Vesa <abelvesa@kernel.org>,
+To: Abel Vesa <abelvesa@kernel.org>,
 	Stephen Boyd <sboyd@kernel.org>,
 	Brian Masney <bmasney+clk@redhat.com>,
 	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Melody Olvera <melody.olvera@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
 	Taniya Das <taniya.das@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org,
+	Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Cc: linux-arm-msm@vger.kernel.org,
 	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] clk: qcom: gcc-sm8750: Use retention for USB power domains
-Date: Wed,  2 Dec 2026 21:48:43 -0600
-Message-ID: <179626972593.564856.15320260596788234086.b4-ty@b4>
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	phone-devel@vger.kernel.org,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>
+Subject: Re: [PATCH v2 0/2] clk: qcom: Add the Molokai GPU clock controller
+Date: Wed,  2 Dec 2026 21:48:44 -0600
+Message-ID: <179626972560.564856.6518879301036766698.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261110213346.1359-1-tvlad744@gmail.com>
-References: <20261110213346.1359-1-tvlad744@gmail.com>
+In-Reply-To: <20261120-molokai-gpucc-v2-0-e84a0869693f@yahoo.com>
+References: <20261120-molokai-gpucc-v2-0-e84a0869693f@yahoo.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -72,25 +77,23 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Tue, 10 Nov 2026 23:33:46 +0200, Vladyslav Tymoshchuk wrote:
-> The USB controller does not expect to lose its state in system suspend.
-> The controller node is a wakeup source, so in host mode dwc3 keeps the
-> core initialized across suspend, while genpd still powers the USB GDSCs
-> off. With a USB stick on the port, the xHCI comes back from s2idle with
-> an SMMU fault and is given up:
+On Fri, 20 Nov 2026 21:22:31 +0530, Venkat Yadlapati wrote:
+> The graphics clock controller of the Qualcomm Molokai (SM8845) SoC is the
+> Kaanapali one, except for the PLL0 CONFIG_CTL_HI value and three branch
+> clocks that sit one register further. This documents a compatible for it
+> and handles it in the Kaanapali driver.
 > 
->   arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x669fd3200, fsynr=0x370011, cbfrsynra=0x40, cb=5
->   xhci-hcd xhci-hcd.3.auto: WARNING: Host System Error
->   xhci-hcd xhci-hcd.3.auto: xHCI host not responding to stop endpoint command
->   xhci-hcd xhci-hcd.3.auto: xHCI host controller not responding, assume dead
->   xhci-hcd xhci-hcd.3.auto: HC died; cleaning up
+> The SoC devicetree that uses it is sent separately in "Add support for
+> the Qualcomm Molokai (SM8845) and the Motorola Signature".
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] clk: qcom: gcc-sm8750: Use retention for USB power domains
-      commit: a884b889eed9b479e77608259a66268a52c41d9c
+[1/2] dt-bindings: clock: qcom: sm8450-gpucc: Add Molokai GPU clock controller
+      commit: c02aa8190961412c36e79be68a3f19f65d398210
+[2/2] clk: qcom: gpucc-kaanapali: Add support for Molokai
+      commit: ea3583e498d8b8a5dd46344e7134e6df6dac9828
 
 Best regards,
 -- 
