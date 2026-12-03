@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269751;
-	b=iPPzUIJOLWPEtrtpGdsS93wBsIlnIeZ5c3sNkiqau8RhnSyzn60pOW0Sj2eS6/niHx/G
-	 7RieF607aIrkFXf+3d6ROvZCr4D+NOlsD0964k0vOYcDICD9gEAuFy4Py9ZoKihojqcsK
-	 6qpHuA6AZOzoHv9/5fiEF2xRm9yLGNpkI8fGrEz9VxWZXfKxX9Ir/XnLcO0mBXYeeg/Y9
-	 zRx37o0Xk+6Wmee7AzlHdjEU5NuQBohKIjAtHu4PQSO+0qLSkGij8ygShnwZadScAyoo+
-	 lxzMhNkURMqgFvcHlK4HuwKzgkExJ0COHNPf2Yibg8bnwbxlPlKH/TvRTqcWWzPuQ5g==
+	t=1796269748;
+	b=vekygGkWAvo37/iOWyTxus+wTy01bgcJOR/+lexFgXZfbH9Qj+L/9u4acnpo8cudDibE
+	 2ECn127vzE7q+Ne623vRPKhuLqXswI48GkkZx3oS/331Chi5LzQ86qFNFc1qfIFP+hM1z
+	 UJZSu2tTEdxUOmtrQUBUs3D9yhuS+eMKQ9at6yevOv0beAYRz7VBndxpNgirXqkdZ3VbF
+	 cT4gVjDLgTxk16ltp7oBLGh6uvjc8lHe1NicbGbN2PcxVj6985V1rBhY/7CDFzdiehJqf
+	 qUv92BsndB82ui9ga/ux1tcymtT7nBzFcRi+5iir7Vwdmc67K3Zm30q8LP5DczAKoBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269751;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269748;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=2HLTXawU1l6EICNFiNkejxWTO+UJNkDsh+eC2JZQwVY=;
-	b=nOaGJSEa94F7Up0oU8n4UKlsZyM+i24jHFlJRDWdNm4+qynQd6R1YDEEAmQQGCDVrmTQ
-	 8ezhy0weJNb4yyc0BoIkrXLV+9W4BbqQaMMrEBvS7y5rPYaBssSSIBS4R6lYjC7iFdj95
-	 TplQcKeHDihpvNf06ywHMQXks9d3TZ76lCydOwmCNoC6et0WvpjwGqdS7K4WU3p7fvpdQ
-	 bXcKHHW8EYGC612xc1aQcyiatC5EvvdfqokoaJH0Dw3G1mRXY7KyfBbvWZLaIvrw3YErV
-	 R1LwN+LAejGoPBvBcnCMJJP/k2NDaKYLgA9axeobfyg1k6SfZy4bmzjVkx4O+RsSrvA==
+	bh=Ru70qgn+1RvKYAgZHHneQ82dADZGxE1Gqb7ndbaAMSM=;
+	b=wsTxz2YZazoRyJ+OZcs8qEtnDbbedtwFz454JMbQ9/7/N5X9GaewhglXNSD3BaNhWVib
+	 5Ev1zz8LqLm5ul9zl3UyiLctJJ0GuwUDIirEDc5Z8a8i750QvJsGXo0cXn6bo3CYbSgnC
+	 m2esEcqnPXR/QQcdzYSdgOtT8MPZD4R2SB9XJs6uTT0gzAfqIQhDy50oHU3s0OczOdG0o
+	 PjwbTXF6UOqGqbWtPD3K2mdUYt4vfq4ncOqGNSGH2lnfHVDoDRo5pUKXGQYLeivGDdQ/M
+	 Dxqn/BEdgB5em/LbGA/Pf5ytAP7XNT/78hPg7DTG4axDzr87YXN0hTVKRZ8AL1KLm0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HFVZvyUX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EnuFm66V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 895C4606A687;
-	Thu,  3 Dec 2026 03:49:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFC9A606A336;
+	Thu,  3 Dec 2026 03:49:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HFVZvyUX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B975F1F00896;
-	Thu,  3 Dec 2026 03:49:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EnuFm66V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2F131F008A0;
+	Thu,  3 Dec 2026 03:49:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269751;
-	bh=2HLTXawU1l6EICNFiNkejxWTO+UJNkDsh+eC2JZQwVY=;
+	s=k20260515; t=1796269747;
+	bh=Ru70qgn+1RvKYAgZHHneQ82dADZGxE1Gqb7ndbaAMSM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HFVZvyUX2tUuoN/z3SaLlmpEXanlJ6wqfqugWLYE+WtWS/fATuAmiPc43P1I4iB52
-	 CKXLiv4bD76BlZGzZoyZYA/2azQWbLsOTx5qjRzZFts0Q802zOqMq1g5okc76ljrXQ
-	 0ivWNA7eVkeSkoIv8prsQTyjtpXFoGfpFgdIwglz9SKmyjfJeko+uDo26/bJLoxlFu
-	 f4AAjsKqeW7GkKOqmtsVYp9eQlz2ehlvF+H/9RlJSCuZwha/41A1Z4JOByvcWGovE5
-	 XLf8g7V1py4haU0NE/x2rtW13UTksShYHrhoL1k07hmLWownWn1hhXt7GacPEnZcyT
-	 fOV5T464lVTWA==
+	b=EnuFm66VgO3EytyJMrqhvWT4lWzuHRn0jB0zXC7P0LuqW0Zcy5oCkP77P/U5h68yW
+	 U6iB/YvBql1vs2/EnrxXyQcOOwEtybchD0ycMTACe3JiKg8eN1RpxboXKeGe/JCLC6
+	 gYWO/LHuU9G7iyN4gSWBi1rCvhdVGHTNNUGRRwhQ2odA89eNrjwhUa/NW1alMRMrqp
+	 kjh3DqJjQ/vh/ovlNa34ZWJgMNV77qz1WekFTwzXylsO2W0p59kobawZhwvqk6MVjV
+	 PY+2IJ2Py+Er+FpUOnrObzpzA8vwCMfixfBnd4xL53IgFJqCzahpIEclPq30ZUtFQQ
+	 Hoek/1uf5gGdA==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
-	Andy Gross <agross@codeaurora.org>,
-	Sneh Mankad <sneh.mankad@oss.qualcomm.com>
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Nabige Aala <nabige.aala@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] soc: qcom: smd-rpm: Avoid out-of-bounds write on empty error message
-Date: Wed,  2 Dec 2026 21:48:40 -0600
-Message-ID: <179626972573.564856.576009375401237422.b4-ty@b4>
+Subject: Re: [PATCH] arm64: dts: qcom: mahua-crd: Enable DisplayPort
+Date: Wed,  2 Dec 2026 21:48:36 -0600
+Message-ID: <179626972595.564856.2273967404711774065.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261118-smd_rpm_oob_fix-v1-1-e233c4262caf@oss.qualcomm.com>
-References: <20261118-smd_rpm_oob_fix-v1-1-e233c4262caf@oss.qualcomm.com>
+In-Reply-To: <20261109-mahua-dp-v1-1-c1fdfb8eedb5@oss.qualcomm.com>
+References: <20261109-mahua-dp-v1-1-c1fdfb8eedb5@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -66,21 +69,16 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 18 Nov 2026 18:19:58 +0530, Sneh Mankad wrote:
-> For an error response the RPM driver copies the error string from IO
-> memory into a fixed size stack buffer and NUL terminates it at
-> msgbuf[len - 1].
-> 
-> The copy length is derived from the message length advertised by the
-> RPM firmware, so a message that carries no payload leaves len at zero
-> and the NUL termination writes one byte before the buffer.
-> 
-> [...]
+On Mon, 09 Nov 2026 21:20:00 +0530, Nabige Aala wrote:
+> Mahua CRD uses the same DisplayPort configuration as Glymur CRD.
+> Enable the two DisplayPort controllers associated with the
+> Type-C ports and define the supported link frequencies for
+> their outputs.
 
 Applied, thanks!
 
-[1/1] soc: qcom: smd-rpm: Avoid out-of-bounds write on empty error message
-      commit: 0da87f9221116664d9ce560e02210b862f506144
+[1/1] arm64: dts: qcom: mahua-crd: Enable DisplayPort
+      commit: a1f14615c352cc3bc7ada4ecf49d91c9538a443e
 
 Best regards,
 -- 
