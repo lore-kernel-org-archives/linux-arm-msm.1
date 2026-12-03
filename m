@@ -1,55 +1,136 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796292630;
-	b=u16S0ZGEde4dqVb6xXJWz+Ft4g4mHgu5hsubmsa77lTN59DuC3rLZEXS0avQP0QXA0iu
-	 SQOOzj+kYtV8Jdu9DvrPwgFt1vJKzMMvXW61EyrVtZ/6lqSaQpA/a9c+4kBQg7N5gKq0x
-	 nTNzv+35kdf/SHiX79aMLnuxwa93PPR6JBIBmnaVzxjIqxb6v8WxMIA3y374tz4YVJ+Ti
-	 f804udMB0W99RtY240GGBlwYxKoDzrjwp5VCOEj11BsWPfR0MbtGyF/3OfshSZp/ccw0E
-	 i4OwWnVXOEsI0dCEoTmEjBd2FHALawTwHElSOe33CDR+okSWknh6P5u/kKR+JukIUcQ==
+	t=1796293309;
+	b=Mg1msHsYvSRC6DD8dtt9psg+3z8wa7+QCnW7Wjqcyz7EA4cVVNRkXxqUVb6WA92oqmZ4
+	 +ZM8++RMg6aFUl2e+9/gdfkADT4kyPKwkje+wSNUP0+9WV1h+FEGBQV4i4LSMN+JD9rc3
+	 BH/NqTLXGyF4dGD+jDLZiaKrvojJfJvFd30+mtbTDdOh7x+0HOReQjpi43kaPzlW2vz1E
+	 FFMs83PHiEmrqr/8RZHJQim056bplyHWXjHihCzfN4LTQcbFW6vg8a7n268XegF0Dxgai
+	 5YHgmMcRtXOc8axP17JIPsOl+al+wRvZwg8tp6mCBsUvZH10SITsT/GCe0kIQXKlHvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796292630;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=8eHp0EHa7XHhunnJ3clf7OgNPXsXwMCWml1BVrt8JLw=;
-	b=e2f0WZjaznmKH6/0WaMJ7PiqglXRA4QJJjccBaSjR/kelEtgz2MB6orTtS/JljmHLQZ7
-	 ebN58StZIKbGSTGU6bK9PAT/5HWk57yOjVuiKzsrGW9ez4h0QKWorwgWHRpABcdiM1hC5
-	 GpVQbUwg68O6Xs7wFOgJwfMNhdGH6A1ilmCHSJGk0qvUo4cmjD7IuUX9slVbAjCa0xSCf
-	 o/IkprtcfN8yB9Yj9sV0dLmq64SJY9SI8kMRNiQIlMsQi4knzVcniFqhV57BH7wAgg26U
-	 hN5sUVIvk0jBr6lL6dPFs2ZMl7/NLjy7NpHUxTH4MjhozZGlqiWXW+rUjyohXuLRARA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796293309;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Server:
+	 X-Rspamd-Action:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Rspamd-Queue-Id;
+	bh=GTPZgyZIKz6FVoZNyD58o/gR7T5IpB/ubGSiO9AM3sw=;
+	b=tu1KnT0oqcwg8zf1sT+74rYcDQ7RNnsRLksLUBwPOkHtJCUXuLr/ABLQH1aNjH1/pBsf
+	 w10IXB+nFZtNXIFYK+UluNGf0zcNsld4MbKyb62Ewm5ZE483fDKQEnxrqNRvp0XRGPoI1
+	 ALMntNCc2EsIFo02HVsaFAkOTvyFvb5AjC7kVfV67Ys35Zf8oQoLi/6qph7CjJazfndUk
+	 EDWHEQE0QWmrQq4lf0azNqtYoVG8G6tmWuZeFCr4cAML1A69Xg8gd59+RDHj1yTxE6raF
+	 HrquYZV/wz24Po9wyg0mZz4xrUGNxSIqp82ySb8uDUgggErPSbVsv6fK3IGlpAtguPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLDbC9NV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QAfGztXv;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="oXc/nAew";
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QAfGztXv;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="oXc/nAew";
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55365606A322;
-	Thu,  3 Dec 2026 10:10:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B8C1606A33E;
+	Thu,  3 Dec 2026 10:21:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B8C1606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLDbC9NV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FBB21F00893;
-	Thu,  3 Dec 2026 10:10:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796292630;
-	bh=8eHp0EHa7XHhunnJ3clf7OgNPXsXwMCWml1BVrt8JLw=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=aLDbC9NV981EXwBopbZwIVbKYGQgKW9MR9gF0gawLFY24chiod79IQhcQ42D6YV7X
-	 YHJfz/mKiPIRGSJIrt0wZ07VFRKWRlTFvLjlyurF7CAZnDDhEg4O53bV+a6WmCZrU2
-	 DS24eRFrZQMbZJCl7QUwHiyXSVBh9tvteQDoDFTXEj3I/wMB5Ee9N+AEq0n9VTb+2m
-	 1r9YmByw5C2p0IzUbtIVILltEvo6o1bAPM8oHoXvt5kdKDtgF61UnRSJPZ7O1Ijmqo
-	 xgGWekgILZVKHL/6X4MgRFq4Mbt4bJS5My5PUTfuy4e77xokzNS9+xQ7VveADcHnX8
-	 Ij8MPVIFOywIA==
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: jeff.hugo@oss.qualcomm.com, Muhammad Huda Nugroho <mhudan21@gmail.com>
-Cc: mhi@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261129175239.Kyoce%mhudan21@gmail.com>
-References: <20261129175239.Kyoce%mhudan21@gmail.com>
-Subject: Re: [PATCH] bus: mhi: host: pci_generic: Enlarge the generic
- Qualcomm IP_HW0 rings to 512
-Message-Id: <179629262791.35761.13448916196715355089.b4-ty@b4>
-Date: Thu, 03 Dec 2026 15:40:27 +0530
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QAfGztXv;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=oXc/nAew;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QAfGztXv;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=oXc/nAew
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 90A9434423;
+	Thu,  3 Dec 2026 10:21:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796293306; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GTPZgyZIKz6FVoZNyD58o/gR7T5IpB/ubGSiO9AM3sw=;
+	b=QAfGztXvptxeYIfXhklJyszOkvzZFGW9ynKnLzGgpDi5JLX174f2YMzUCN+1gjrczNjU1d
+	pqySPHILiV78tFrNwtwsAhohJr8uEJKw5IGER/D5HriMMT7+4VswyBz6jw84Ht20kUtSib
+	ct0LtB6b8ry6EqiyeaLgzuR3qWyOinQ=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796293306;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GTPZgyZIKz6FVoZNyD58o/gR7T5IpB/ubGSiO9AM3sw=;
+	b=oXc/nAewuTfXX8pZvjUCDatRy29Y1bNW7utXrPi6Av7I3sWtKpPA+vHbT8riG5MziCnQiz
+	d+8esNPt1vqfOXDQ==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=QAfGztXv;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b="oXc/nAew"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796293306; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GTPZgyZIKz6FVoZNyD58o/gR7T5IpB/ubGSiO9AM3sw=;
+	b=QAfGztXvptxeYIfXhklJyszOkvzZFGW9ynKnLzGgpDi5JLX174f2YMzUCN+1gjrczNjU1d
+	pqySPHILiV78tFrNwtwsAhohJr8uEJKw5IGER/D5HriMMT7+4VswyBz6jw84Ht20kUtSib
+	ct0LtB6b8ry6EqiyeaLgzuR3qWyOinQ=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796293306;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GTPZgyZIKz6FVoZNyD58o/gR7T5IpB/ubGSiO9AM3sw=;
+	b=oXc/nAewuTfXX8pZvjUCDatRy29Y1bNW7utXrPi6Av7I3sWtKpPA+vHbT8riG5MziCnQiz
+	d+8esNPt1vqfOXDQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id C7402134F6;
+	Thu,  3 Dec 2026 10:21:45 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id pcAkKblCEWu+GQAAD6G6ig
+	(envelope-from <pvorel@suse.cz>); Thu, 03 Dec 2026 10:21:45 +0000
+From: Petr Vorel <pvorel@suse.cz>
+To: sreeshankar0910@gmail.com
+Cc: abelvesa@kernel.org,
+	amitk@kernel.org,
+	andersson@kernel.org,
+	bmasney+clk@redhat.com,
+	conor+dt@kernel.org,
+	daniel.lezcano@kernel.org,
+	devicetree@vger.kernel.org,
+	jbrunet+clk@baylibre.com,
+	konrad.dybcio@oss.qualcomm.com,
+	konradybcio@kernel.org,
+	krzk+dt@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux@gurudas.dev,
+	lukasz.luba@arm.com,
+	mani@kernel.org,
+	rafael@kernel.org,
+	robh@kernel.org,
+	robimarko@gmail.com,
+	rui.zhang@intel.com,
+	sboyd@kernel.org,
+	thara.gopinath@gmail.com,
+	viresh.kumar@linaro.org,
+	Petr Vorel <pvorel@suse.cz>
+Subject: Re: [PATCH v17 3/8] thermal/qcom/lmh: Switch to match data for SoC
+Date: Thu,  3 Dec 2026 11:21:34 +0100
+Message-ID: <20261203102134.220936-1-pvorel@suse.cz>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201-sm7250-v17-3-1477c54422e1@gmail.com>
+References: <20261201-sm7250-v17-3-1477c54422e1@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -59,30 +140,48 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.16.0
+X-Spamd-Result: default: False [-10.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[99.99%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_MISSING_CHARSET(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[27];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	FREEMAIL_TO(0.00)[gmail.com];
+	FREEMAIL_CC(0.00)[kernel.org,redhat.com,vger.kernel.org,baylibre.com,oss.qualcomm.com,gurudas.dev,arm.com,gmail.com,intel.com,linaro.org,suse.cz];
+	RCVD_TLS_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:email,suse.cz:dkim];
+	TAGGED_RCPT(0.00)[clk,dt];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com]
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spam-Score: -10.51
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 90A9434423
 
+LGTM.
 
-On Mon, 30 Nov 2026 00:52:39 +0700, Muhammad Huda Nugroho wrote:
-> modem_qcom_v1_mhi_channels gives the hardware-accelerated IP_HW0 UL/DL
-> channels 128 ring descriptors. On a Quectel RG520N-EB (SDX6x) behind a
-> dual-core Cortex-A53 (IPQ5018) that is too shallow: under sustained
-> downlink the DL ring drains faster than mhi_net's delayed-work refill can
-> replenish it, the ring runs empty, and the modem's hardware DL engine then
-> stops for good - rx frozen, tx still flowing, link still up, and nothing
-> short of a modem reset recovers it. It wedged after 30-43k packets, a few
-> tens of MB.
-> 
-> [...]
+Reviewed-by: Petr Vorel <pvorel@suse.cz>
 
-Applied, thanks!
-
-[1/1] bus: mhi: host: pci_generic: Enlarge the generic Qualcomm IP_HW0 rings to 512
-      commit: cc3a63ee69b35a0d81bad731c56557c083403856
-
-Best regards,
--- 
-மணிவண்ணன் சதாசிவம்
-
-
+Kind regards,
+Petr
