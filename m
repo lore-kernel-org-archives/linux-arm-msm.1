@@ -1,71 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269754;
-	b=Mf1mdoTlsE9uHcYbSoF5oia5SYgYw++vqRxOG/u/cuEZoCbmQouSg84/vqhPgAtZs3nb
-	 tjNucAVMMAQZTiXN1/XGvdCCFlfFcsuKVTQqMrL+hwNeCldjg8PapKll0buEe/BKg2fIr
-	 1rPlWOSiYO4DEaqB4FcX+FDKBTNj2xjFxitfWlsX+uwt3jgWS2YsQgcI6teBJpRv+pkzx
-	 Fha4kDDXynBp5fwdCyXYEOQAhbD7I/ohL1lok0sz++kus86Y1yNfE3xwARMczW0o2OeFS
-	 LDSK6Kvugkb1+IYGwzKkwK0O3KISNvUaCUzSOO+ZwvHujkoKHONZZYV8RGyeK3g+DhQ==
+	t=1796269755;
+	b=O32SHbsDoJtGdc6RXZMaxcj3WsHsm1i+VdFRzsi1BuvCfALsEV4a6L/fBROe4w54Wa56
+	 fRLS1wDnDAu6xwh+aqWTcSaMok2+0UiktSRlENa80pEVrwu8P2kNWQfDrSDeYu2ufMZLB
+	 Bt0FUj6SP6pol7zcGARWVCyJicHkTQOMOqoqacXmmpXdjA9arO2O+O2I/AbO2mzE//wjK
+	 W6+7peluVYvQB1+Qz/hkBjaprO6M+6QRWjBm3SS+I81ia4blKlMjx6ZoZ+b1OT2eRYedL
+	 DkEfL2gFP9lazcl3yN0ogcc29wzWbETVGoxtuVYz4mobfcj7eHjTnL4c3y7FmcM9o3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269754;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269755;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=SyFXC6zIw5m0uc1udZyGZvD/bTdQosG9poNQRcfByAg=;
-	b=b9vxLGGDxB3qryG71rqaX3vnRyd4l/ZTLZE8EuOMwfjqj/M59Uxnb3cU37G35fBYJBJW
-	 m0Offl4gxv3qnbuss+s5d2749TUzEuzELGwrEEfZwdQ9YH4ztTGE/ADNsNviSgjA9ZKbq
-	 gWEkDdcJgMENUlXr2Md3yZNGYEYKR56132J44qeXvDa+RwOJ/PpAOmIk5hJZvBqJ82+xL
-	 DCPVWNf5+TFlcgpVdU9zrQNIYHOssebTjE3eif+apZqBJSScheBjTvlF+L/BFLcnC1WwV
-	 hNufBGEPzJL/BYzFSDeBroGnCNaVgC4ATdL+pMoesG6/JGKmE7BqpxvIVJ0KyAfn3CQ==
+	bh=KS08r1efEzw/952NjEydTUYTEBtSwXG7EimE511AcLk=;
+	b=WfMTJcxGz6nGZWGp+dVadeLEkVPeMC8N+Z+pl2mMUGqt93m/hgGz11bcNU1o3ZZ0fDGC
+	 fk7xj7eDBwmGfTwnbQnC/IDhdmRhxN1uGykMvVsmUmlcbygi8mM7IHWnakuOlfYBz/2by
+	 RFSwbTR5Ko+cE3nB/E4WMRC9IVkLjHDJIU9xyKsJOgxPVOvcJYAvOKA+eVG5+wPELVjhI
+	 hLlEzZfzR2YRQ5ioH4n8qSqGiYtfJFKMXP74AJFO7W/ZsZyqtUmr1+K1+cyps/B8YE833
+	 ConKQFWydE9AGb/37CPmBCpcPEd1Ke7Jf52mqAodoOEcnJQzCxk8wWy88QXTYb/xD9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nzlema1Z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WLYVIV+L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DB3D606A6AD;
-	Thu,  3 Dec 2026 03:49:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94EEB60A3802;
+	Thu,  3 Dec 2026 03:49:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nzlema1Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEE5E1F00923;
-	Thu,  3 Dec 2026 03:49:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WLYVIV+L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 621EA1F00899;
+	Thu,  3 Dec 2026 03:49:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269754;
-	bh=SyFXC6zIw5m0uc1udZyGZvD/bTdQosG9poNQRcfByAg=;
+	s=k20260515; t=1796269755;
+	bh=KS08r1efEzw/952NjEydTUYTEBtSwXG7EimE511AcLk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Nzlema1Z4CD71u60gVFebopIer3lNL2Mi/QlSBXR42uAtnBsQwaZS+94xE8iZAUVc
-	 AT/enqJkEnQUtL0aTLhnHSN0TagsfJD9mRGVeas18AvMtmuP/n4+aJWG687/1cSFAO
-	 lDLKiKxFkF/hFGCIO3Uj+YPm0JmMOY3Z2EJYW+4ZKI91kkLmaYKnzsEKgLQgUo7kkP
-	 bt07QnCgNxddp4rZpNkiq8WpVAdK70SbTAu/7XcrtEpBZyB4uBzuAuQYVsfdn21n/L
-	 i10n6ZECXuVXMMM4/4f/BwEeFoDce5FSW/RQfthRJDgwgG3glZElQKRL0Dvk6ZWWfK
-	 ZnQMPBltdRQVg==
+	b=WLYVIV+Lih2MYPUkL28rfLo6f4IqmlF0NoSuR1MeMdSYlXhB054EKbrI+e+TuUb20
+	 m7xvjHFZe5W0Tn7mxzM79SlxP26gwfu7cT0g0hNW6yUnmlTubLYsUdO9V+9o6ZOAZX
+	 4EYSGN3dJGfvSvgGkbe+ryDWueNVEwN1kuV96z0h71951RBuoLQTe4R/7OiR6LX4Pw
+	 1lzzZNB7Z9y8Z5SLSkboa8JtVa9FGRWBWdmzzFNdNhNWNk+AxDT6SEz/WhVNvdVRqH
+	 kc16Lk5OkbuJCXElyHYZRCggC12Og8edlfemYaHxVawmWQOJuoh2zMYbj4dI4VODVP
+	 Ixt+ICpilE5uQ==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>,
+To: Vladyslav Tymoshchuk <tvlad744@gmail.com>
+Cc: Abel Vesa <abelvesa@kernel.org>,
 	Stephen Boyd <sboyd@kernel.org>,
 	Brian Masney <bmasney+clk@redhat.com>,
 	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Taniya Das <taniya.das@oss.qualcomm.com>
-Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
-	Imran Shaik <imran.shaik@oss.qualcomm.com>,
-	Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
+	Melody Olvera <melody.olvera@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Taniya Das <taniya.das@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	linux-arm-msm@vger.kernel.org,
 	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: Re: [PATCH v3 0/2] clk: qcom: Add I2C and TSC clock support for Nord
-Date: Wed,  2 Dec 2026 21:48:42 -0600
-Message-ID: <179626972565.564856.8177977818665721841.b4-ty@b4>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] clk: qcom: gcc-sm8750: Use retention for USB power domains
+Date: Wed,  2 Dec 2026 21:48:43 -0600
+Message-ID: <179626972593.564856.15320260596788234086.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261120-gcc_i2c_tsc_support-v3-0-e631872e670b@oss.qualcomm.com>
-References: <20261120-gcc_i2c_tsc_support-v3-0-e631872e670b@oss.qualcomm.com>
+In-Reply-To: <20261110213346.1359-1-tvlad744@gmail.com>
+References: <20261110213346.1359-1-tvlad744@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -79,22 +72,25 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Fri, 20 Nov 2026 16:14:19 +0530, Taniya Das wrote:
-> The Nord SE GCC provides clocks and reset controls for its I2C slave and
-> TSC subsystem. The clock IDs for those resources are not currently
-> exported, preventing device-tree consumers from referencing them.
+On Tue, 10 Nov 2026 23:33:46 +0200, Vladyslav Tymoshchuk wrote:
+> The USB controller does not expect to lose its state in system suspend.
+> The controller node is a wakeup source, so in host mode dwc3 keeps the
+> core initialized across suspend, while genpd still powers the USB GDSCs
+> off. With a USB stick on the port, the xHCI comes back from s2idle with
+> an SMMU fault and is given up:
 > 
-> Add the binding IDs, then describe the I2C slave and TSC clocks, resets,
-> and TSC parent PLL in the Nord SE GCC driver.
+>   arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x669fd3200, fsynr=0x370011, cbfrsynra=0x40, cb=5
+>   xhci-hcd xhci-hcd.3.auto: WARNING: Host System Error
+>   xhci-hcd xhci-hcd.3.auto: xHCI host not responding to stop endpoint command
+>   xhci-hcd xhci-hcd.3.auto: xHCI host controller not responding, assume dead
+>   xhci-hcd xhci-hcd.3.auto: HC died; cleaning up
 > 
 > [...]
 
 Applied, thanks!
 
-[1/2] dt-bindings: clock: qcom: Add I2C and TSC clocks for Nord
-      commit: acd27296c4322a6c8fd5ed60fefbb776d787ef88
-[2/2] clk: qcom: segcc-nord: Add I2C and TSC clock support
-      commit: 2c2061b3ca5e0e9551b40fceb95307e45a256199
+[1/1] clk: qcom: gcc-sm8750: Use retention for USB power domains
+      commit: a884b889eed9b479e77608259a66268a52c41d9c
 
 Best regards,
 -- 
