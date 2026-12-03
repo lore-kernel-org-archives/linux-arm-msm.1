@@ -1,111 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305954;
-	b=OJpj77h4xYS7IZEs1nf4TER+mDFbF+U7U0YPI3HdOsBWTZ9efWS5WlSseUuVetxzFVDT
-	 28SoJVt/rVP+KnenhxuTWRGu1LM54t/jVn+0DcTfXXMqATOGMKtjnJN1FjMzDhutQJTIN
-	 v6NFuF/ptMQXtAJTmZkt66YfXhrpDomrnesGB7rWzYwa29HM/Wco6Qyzt3Ok8F5lo6uy2
-	 ctQpNQfX56EiZoaAG5kTiXYBWqCSc6622vS3JhlV28I0t4/wRrrqA9DzKduzD96pnlFh2
-	 opPGkBJ38OOBuEM5mwZkuXiWZdBkZ20sn3pPUAN4fqDrXVFuNPXh7sqwfcH8OJU/mUA==
+	t=1796305955;
+	b=XNnrt7UeppelMFtW0s4NL4BdMUFgv5oe2KGyXRkSMVY2jXTjk8C6snpuUM4IfIQNb2/B
+	 jLSklLQVjSZPYGm2iT1OdYwag0SgTwG//mGXaJSzVfQl2OZWSDxEunXNQVfH20k4ohPNR
+	 2Dr5jL9KWqd1B3qib/nmPziBrJA/jnWb6ihCVivtMX7p7lXUNu5D1DBIUHHJMTbmH4PBd
+	 Aq776ICe0LAdYpGXwA23+s1BGfGeR4/VzVxO2i8ehE05RetjYfZKB5pXHS+VgXvlo1P+i
+	 vsvsFmEGnWG31++3NJyuzeX9njRG1zAvftc7vsGYiPwofzdU5e6eL1goXpPq811dq5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305954;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=w0xjny+LKG6f2/00FwkqcXZq6qiBl/MY4MTq147NtAw=;
-	b=xFaHVZPjSnJI6BswmfX4V60WjCWdVNaJgAEm41NW898iwZD0UlxQ07NwMVg94jJFcJ/a
-	 vy37uiwvUD7buRkV2Awi1eeCmvBQiU1ICwgNYyWxJu3/m9wYu7KDyh8YeqAKYAZg5yZhi
-	 kH97K7RcoLWUcwJO51xa4WCXRjlfjCAbhKHZxsxcIWkNrdGiDNS32sGKMcxycRL5u14s+
-	 IzELg7ByKouEP/H/7NJ4c/JIWGu15UFCOMpmjji04JfbmtLvu1PRr2Nv9D7i5fmXf1NlI
-	 jo+IT8tKi7sZmiNAAeT0KrAwKF3vhvnnO/A/VoOqRmqdxGDrGA7KY2luM9B7k9UfM7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305955;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=bu+vyEvz+dFGawI2S2A1RsOgUhEf5zYtgg8TIphuW3I=;
+	b=odzK+vJzNFh3VDRHdXvvmtjBRvEdgFx2mSDPTphEftUOfEIzFlb5CdLm10HJ9RebWMwh
+	 NVMCSg+tPz0Yfn9YUnK39lI1IwO5AishbW+4fzeoWS4+uY2PwCvljJ8caUIs6pZF+PBO6
+	 IDog2hdcEsJEXVMCx9j9NEGiS0wn1Chu/F0GcHYL/EU3j6eMidmCdjg1mUfQ5y0K9mYL3
+	 aWwJOJrgJMBEygHIsdGIrYWSGHFBEu7BKU4W8BcTMvewbcefjD1ZhuUXNq3VvzWeIpFXp
+	 Zpfi5qqVPgiwI5fHNFHxQIYgQ6e617+yx4PkPpeAyAmBHg2XNMQMqU6Z4saarwc/CGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TiJKuc2G;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DwLD+9NX;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=fUj3KQzI;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FAF2606A332
-	for <linux-arm-msm@vger.kernel.org>; Thu,  3 Dec 2026 13:52:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FAF2606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BAA8606A33D
+	for <linux-arm-msm@vger.kernel.org>; Thu,  3 Dec 2026 13:52:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BAA8606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TiJKuc2G;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DwLD+9NX
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3DmQ9f1565821
-	for <linux-arm-msm@vger.kernel.org>; Thu, 3 Dec 2026 13:52:32 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	w0xjny+LKG6f2/00FwkqcXZq6qiBl/MY4MTq147NtAw=; b=TiJKuc2GMqi2wx+k
-	FGtO+jXs4gZoJ6iOiFZtWg4q8ktCRgiIulrUEU2Ca22opKaVvIdce3D4HQi9eVBk
-	FMl2H4Qn6qfxpXY0i7+BiLNl4Nh88UTP8N7pK/AWTjuxtODupMXJWgzofdUzHYed
-	aaetOSi8+KWq7GlQO5joTDbDjOKvrglanNlrBE/IUXSvqyUyWuhFLVp04mE8/Od4
-	vEoVvFjAdwwQQQiNY96Mvl5o6dtb6JmIhmFOO0ikolTPEKXTk3gsiZQKJTOE/bEL
-	7a4aleGjXlf274jM3xecUFuRBO+OoZhBXfUdSquVvgL1tQ7s1dloCZaLO9AQusBv
-	LFQ+FA==
-Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com [209.85.221.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jayjdttcr-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 13:52:32 +0000 (GMT)
-Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5eaab6f56c7so895538e0c.1
-        for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 05:52:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=fUj3KQzI
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so8559731f8f.3
+        for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 05:52:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796305951; x=1796910751; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=w0xjny+LKG6f2/00FwkqcXZq6qiBl/MY4MTq147NtAw=;
-        b=DwLD+9NXuWPIwgdxWvRufLQc6bDRkfAoXPanZ+rSrXczXFwJ2YJEJfgBg7K/znKWMp
-         tUwBFoOgMC//nCP4kQhIYfqDHUHhHLSbf06u1/bHYHHrbUHBifPcHEEb332gcM3ASbjl
-         fkSP4EwiwkoZzUIcmHflu04QHW65FB4HAVAMvEKSwE/6xb61Kf7UfhHXJFe8Xqv4Xf0a
-         zCsI0N/acfs6Tq4rHZU+P+lHiqMjV5pxH9usj6KTZ/JyL5rmcBTJadOH9NM5109wZHvP
-         t90ISqvPsPwPRdw3JjTTNqS6thfNqLTUyD1tvbHaLHlg7Lrs0sIEqxBv5plQ23SziTqL
-         N1IA==
+        d=baylibre.com; s=google; t=1796305953; x=1796910753; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=bu+vyEvz+dFGawI2S2A1RsOgUhEf5zYtgg8TIphuW3I=;
+        b=fUj3KQzIEXitaIGTIpwJiFw4/C/hywD5BwiMOniwXlCA3fscgSeiTvjAezFSi3YdYr
+         l5gTJ6WMw+SZsebcAkAce60f57AhubViOpHl5wLeptSDKXIiVEVAXddwLlIoXzrYH7WY
+         A4uiYWyYEoeSjGrQdcn26vuavT2EPkK+Yk8+qBpmMLeYqfXL+5eR247LDftKjJJvNKeA
+         wQvtfub7/DzWsm4xWvsTIwGBXAnuMGuggIU+98UCsRLr4k4clbthcemvAFACi7DYAXeE
+         yYGosU8LiL7ZfaX1MO1328J8XU5xtw03+rgrhqXsFjVbPWRBtXXdtiqKP0LMlK2x7b/b
+         Waiw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796305951; x=1796910751;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=w0xjny+LKG6f2/00FwkqcXZq6qiBl/MY4MTq147NtAw=;
-        b=qRcszwAYfQUYPbeyrDCzzSLX6tiu3ZhsvcP3YNTMAWm/xN0kvt7W3r/zvgAmv9qYq4
-         NqSm3PhaUukl/6vNfLnThtO82o4RvkEXwh2+wYo6jLziJOV7edmGNOfKFHH9zPCg+hxT
-         GI8CJDA9mCeTEPSLFLwo/TkQUrtbWktgJodIitSoGLXGXxHb2292OirhHFRaHKNI6jb7
-         tjD4VpvDvkK3TRWJg2GZBhoXHojssTotjW1CwdiBuOVEMzrN6XDlekbgwZpnl1kr1DpM
-         E01w2If4noaom+zzpE3qRcekv92K1hhRzvWPjRn0TjdqLodoMiFlPG9RDik0GQ/YeHuf
-         +6og==
-X-Forwarded-Encrypted: i=1; AL+hErEcaGRBk9iF2ARS1m/l10erRZTueEVISrk8DtEqhvvocHfaGZ9LvhKpSTQ295kAPI2S5dqYp/LcnxeS7xqM@vger.kernel.org
-X-Gm-Message-State: APuU4Z+FR0kbEOkybnxuNOnde9FRa7RWi0caGC6+23AW/POngL6zxtr7
-	ojTbDPQ7a8v1f1oUAxvDTzSilk6SSBY1H+m+MKTQ8H6R/W4cu51S+Eo1EVJx2Qby6gnjC+HjbGs
-	weFaph4jBucHoOC3mhEJBgri8GSu137pSxFh8x7T1n4+PMgzsMo0guedHkWOc+JxWkP4b
-X-Gm-Gg: AZFdTZensM0tRUvOYoVJCbSKOatzwnt0Wd0Hl3lzN4VaaG0hgrCuNQa+oovLd45XV68
-	iNztriAUL27Ylp/OPfKyKTJDjT0z6KdvzRJ6jy2ZAcGFvyI3LHM5cW3SwdkxMze8+1J/Q4KQwHS
-	dUxTwcAg/A0SvcBnV41Bb6A9CEuooZ0SQyXSKUmIyYGCcRipWjCyRfiwbX1agSbUioU01QO62ze
-	gIHwKeRQ/vlI4EURLmPk/e7sqBba88cNOTY1Pnp4DaKN8ZIoMBklPRbQem0t2JDKneX4blAwg8V
-	n+U7YFhzF+pb6NNgcKmQdr7peB5IDvg79z/wrzB0nklvNn4NMVIg+KLskATKgFd6mJtL+EIlO0O
-	Azxhw6nfcpK6IjAN97DqPEQs86k9itYNAv/se6wfHmrCBO0a8em/K46IRaZapVEgPM7eysw==
-X-Received: by 2002:a05:6122:500b:20b0:5ec:b437:e670 with SMTP id 71dfb90a1353d-5f00f7a6597mr950901e0c.3.1796305951310;
-        Thu, 03 Dec 2026 05:52:31 -0800 (PST)
-X-Received: by 2002:a05:6122:500b:20b0:5ec:b437:e670 with SMTP id 71dfb90a1353d-5f00f7a6597mr950879e0c.3.1796305950804;
-        Thu, 03 Dec 2026 05:52:30 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513acfe3b0sm1468510566b.8.2026.12.03.05.52.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 05:52:30 -0800 (PST)
-Message-ID: <e0be0b6c-6ac8-464e-9556-4505211b3f79@oss.qualcomm.com>
-Date: Thu, 3 Dec 2026 14:52:28 +0100
+        d=1e100.net; s=20260707; t=1796305953; x=1796910753;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bu+vyEvz+dFGawI2S2A1RsOgUhEf5zYtgg8TIphuW3I=;
+        b=h03DzZO7PG8H1zmS6T3ebXrRyilsE+Bc1YjWhkSTevP8Tass9mEM7mhAj/fvkIHrkQ
+         zdBWeU0jwVYdZuMMHdugMZkE3X40P8R9wsAgMt1kw5vKdiQ/DVd0afd6Tply7lSZk4XV
+         IYdXusT1mICJmRvTWfsMPoWvDdaaZkMQIlNDvTzLKHtUcLt4fZEcEu3DxRgwPVLQfkNo
+         CxONdijaL6PGBinecuEYGzkNoys1zhe93vpEwVkW99JgK8tehKeDj8YTaypCWxAC8pb6
+         krxq68zyhPLxqg4HY8nKRJBErMdgj3tAAS+60OcgsZXat33EwlYFiEfhNF4nqCdzwGLP
+         V3Rw==
+X-Forwarded-Encrypted: i=1; AL+hErE+OV+0E672IG1nFLcqk2wsOs3JNzoMXauFDdGbuhx/2J1nC7kBrFZTsVjIQQd5A6t5tNAGcxjMngE0+kBC@vger.kernel.org
+X-Gm-Message-State: APuU4Z/iZvGFAtweUgaD9jFIXAEGxwd82eJ7Dhp5meK5w61MsRf033k4
+	dhnZaCBWbY1F72EAuwkwlSRMv+jSsh5L5hnJuWO2Ob937Qfu+CQguFJJVHr+bFwekao=
+X-Gm-Gg: AZFdTZd6yPSogsj+OfWjapq/UbFf6OXgv6SPgckpYZ2Gs6RHh88TKFss8zZ3B6ktypY
+	LLbaooWLzNJCmZ+FF57wCIUx+enGx/aP0Dt/bthYLMKdlGsmzr5NhZObQMG8s1F9iyDSoPMh7Dd
+	t+rwGQCwoYwlF4yniUWCoRB8xQBe0jreGAmAsJfWnhBRktZporkGfvvHjbDlETtJ9QzhmgabHsK
+	QrcFJtl2UhfMrE3TuOz77kj0IKjT30rKNJeRxb3YEVQxxCKkfyu+2FJUuPD/RJNb0VVrV0dpzQV
+	S8DErIpevUtEfBJa+HVFUKyKzRTL2ALnvDFdZTxpvUcvxUNKASezjH9mV3yc2rAlB+GMjXTSLqV
+	ZmZWyVh0+Ujdmbv6WmVRmyfY33/2yekWHZLjK30FGV8l284vxGSeBYLxMmYEeT8q+abbyJhq0zY
+	iTrTDjvSzY4wy1TVEaHQa7+ZdIeB9iAGqDqgQ9fT0ueYsxNV25tC47nBqtu49nPXbLgPNrXCsjd
+	1wanfFmupqfN/V38lgKts+ktZfT0zaZ3DJaTY3JWCtI1rFa14PLxF8F7LgdsefLsRwP0uYjHJYX
+	xX6/kX18jVFYT9iMbl5FUdqLlTsOkxbxM6+2LQA9+sqQgXN8qXCgROSuQKlf3wjjMDRRJw==
+X-Received: by 2002:a5d:4d4a:0:b0:4aa:9a7c:71ea with SMTP id ffacd0b85a97d-4abb5fa133amr61218583f8f.57.1796305952966;
+        Thu, 03 Dec 2026 05:52:32 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ca120cbee5sm15750607f8f.32.2026.12.03.05.52.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 05:52:32 -0800 (PST)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -115,70 +89,83 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6/6] arm64: dts: qcom: sm6115: Add Motorola Moto G9 Power
- (cebu)
-To: Val Packett <val@packett.cool>, Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: =?UTF-8?B?QmFybmFiw6FzIEN6w6ltw6Fu?= <barnabas.czeman@mainlining.org>,
-        Michael McAllister <me@michaelmcallister.org>,
-        Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>,
-        "Guilherme G. Piccoli"
- <gpiccoli@igalia.com>,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        phone-devel@vger.kernel.org, ~postmarketos/upstreaming@lists.sr.ht,
-        linux-kernel@vger.kernel.org
-References: <20261109221453.658316-1-val@packett.cool>
- <20261109221453.658316-7-val@packett.cool>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261109221453.658316-7-val@packett.cool>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: AfWQlhACfGZNchLSVrKG1ZqKtg6hjvOM
-X-Proofpoint-GUID: AfWQlhACfGZNchLSVrKG1ZqKtg6hjvOM
-X-Authority-Analysis: v=2.4 cv=QpLLTlyd c=1 sm=1 tr=0 ts=6b117420 cx=c_pps
- a=1Os3MKEOqt8YzSjcPV0cFA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=IYARjNXci0ppEEgDRxoA:9 a=QEXdDO2ut3YA:10 a=hhpmQAJR8DioWGSBphRh:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA1NCBTYWx0ZWRfX+YW7WQXPiF+R
- cDPHr1JASNukdIF+QnQUU/hYRn/gMRRYWW8FCaNxRAvQ9vQiOjhZ71O0Z/MOlVUUd5pb9aDasim
- vJnPF4zBMmsDvdbZAOS3oKY8KvMVB8M=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA1NCBTYWx0ZWRfX01DOpwEXHi+g
- p5S0LqMwt6dyKp4d1JlDx25CDrpKqx39dbFdgoXjxBWhpTuWEndUBoN4TmAu29EPTqvAre7bN/O
- 029NkjeJ4SkIGMZYdLsYZsiXiiu1sXQtRDR1mAgvO4NFmORSKrmXFyTdLFYxsxtPiiU8y0/ndfx
- ftwHjfPEw0xT1FpNj8ImhgjDWh9thM2k832ee16UB/WnJZUxKxxpKTGqYL1ei0UZoswoK0kmYZo
- sM2DrWSFGwIAHNGBejAwuqRrtSOsLOP6yNmAJAGOtbWaftoL/5oCkj6Ix3mkAnzGcMulZ1rWUyM
- v7HOPLdWTlkDX6Pjw7K8nUgtdg/5EuzWapOovMiNTa2QH8VPBBw5bXubYCv90D1t0mNMjp2MCdj
- gzL3c4eI3gMqvVZPna5rF9PAUy/o1X4G4i/LEOh/pZ83VMrzkZnWNuZbw6GAjoCarm+qgSlKoeO
- SYh3uZFUQwkzRwiNcTw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_03,2026-12-03_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 malwarescore=0 spamscore=0 bulkscore=0 adultscore=0
- phishscore=0 impostorscore=0 priorityscore=1501 lowpriorityscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030054
+Subject: Re: [PATCH v4 0/4] clk: tc9564: introduce clock and reset drivers
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Alex Elder <elder@riscstar.com>
+Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, 
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+ p.zabel@pengutronix.de, andersson@kernel.org, konradybcio@kernel.org, 
+ abelvesa@kernel.org, arnd@arndb.de, gregkh@linuxfoundation.org, 
+ daniel@riscstar.com, mohd.anwar@oss.qualcomm.com, 
+ lorenzo.bianconi@oss.qualcomm.com, fabrice.gasnier@foss.st.com, 
+ alexandre.torgue@foss.st.com, marex@nabladev.com, 
+ changhuang.liang@starfivetech.com, linux-clk@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Jerome Brunet <jbrunet@baylibre.com>
+In-Reply-To: <20261201160810.2422466-1-elder@riscstar.com>
+References: <20261201160810.2422466-1-elder@riscstar.com>
+Date: Thu, 03 Dec 2026 14:52:29 +0100
+Message-Id: <179630594987.3767986.1784199712519828196.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2478; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=DtolJeWlk9Lunkw01cH073D+itgJKjkE1SWbh1+6FtY=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmCJfJFzqyme0r0Nv2yuX/FjyNgNYvoTlmPwp4ZfqtkO
+ j4nGM/rKGVhEONikBVTZKnhrhZ/J6n1ZdZ0ndswc1iZQIYwcHEKwEQW7GVk2J+R+nnLyeh7B9Ic
+ +KNeZMaulJ4458Ks2JXpeTZOxZ1unQz/y7mZxDzTbl2c/3PVEdcWH6kdua2zpgombH1/Jmvl/6C
+ 1bAA=
+X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
+ fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 
-On 11/9/26 11:14 PM, Val Packett wrote:
-> Add a device tree for the Moto G9 Power with the Tianma display panel
-> based on the Novatek NT36525B DDIC. The panel driver will be added
-> and enabled here in separate commits.
+> This series introduces a devicetree binding for a clock and reset
+> controller, along with a clock driver and an auxiliary reset driver,
+> to support the clock and reset components present within the Toshiba
+> TC9564 chip.
 > 
-> Signed-off-by: Val Packett <val@packett.cool>
-> ---
-[...]
+> The Toshiba TC9564 is an SoC that attaches to a host system via PCIe.
+> It includes a PCIe switch with three downstream ports.  To one of
+> these ports an embedded PCIe endpoint is attached, and that implements
+> two PCI functions.  BAR 4 for both PCI functions provides access to
+> registers controlling blocks within the SoC, including the clock and
+> reset controllers supported by this series.
+> 
+> This version of the series addresses feedback received on version 3.
+> It includes adding an "imply" statement in the Kconfig for the PCI
+> driver (located under drivers/misc).
+> 
+> 					-Alex
+> 
+> Version 3 is available here:
+>   https://lore.kernel.org/all/20261125202141.1288493-1-elder@riscstar.com/
+> 
+> Between version 3 and version 4:
+>   - The reset driver functionality has been separated from the clock
+>     platform driver source code, into its own auxiliary device driver.
+>   - The clock driver now creates an auxiliary device representing the
+>     reset controller.
+>   - A few definitions are placed in an existing common header file,
+>     to define the interface between the clock and reset drivers.
+>   - Reset IDs are defined in a header file separate from the clock IDs.
+>   - The three clock types implemented by the clock driver (PLL, fixed
+>     rate, and gate) now have distinct zero-based identifiers, and are
+>     no longer represented within a single clk_hw_onecell_data->clk_hw[]
+>     array.
+>   - Clock and reset ID symbols now have a "TC9564_" prefix.
+>   - The function that formats clock names using kasprintf() now has the
+>     suffix "_alloc", to make it more obvious the caller must free the
+>     returned pointer.
+>   - The clock driver no longer *depends on* the TC9564_PCI config option
+>     (for the TC9564 PCI driver).  Instead, the PCI driver *implies* the
+>     clock driver config option.
+>   - The clock driver no longer specifies that it prefers asynchronous
+>     probing.
+>   - The reset and clock drivers have separate Kconfig options, and the
+>     reset driver config option is *implied* by the clock driver.
 
-> +&i2c1 {
-> +	/* awinic,aw99703 backlight @ 36 */
+It needs to come before the clock patch is the series then, for the Kconfig
+symbol to exist before you reference it
 
-I have no idea if that helps whatshowever but I see there's a
-aw9970*6*.c
+-- 
+Jerome
 
-Konrad
