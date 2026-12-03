@@ -1,61 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269760;
-	b=J1zJ2yXkrHsDB6tpeHjD95CIwE6H90Zaeg9uNY1dzBr8+tAtHsbq1g3NSOKEephb9R0k
-	 sqQr3S1uDYhnXfz974EWokXBkKiRTpmKidHjA3BBPpDpbYe5C2S/WUVr2yy4e4+JCw4Rw
-	 YvKg+yeHwW9LVUwZ+JWDX+RFmi2Pd/cybOmxmwLorWMJI+Gi8CuWvE41eDYW5bBVaW9iE
-	 q7wLhlT7oNV0yFHVfOXeyhfVzjntsBQzcV/L2FBWsrnLzwG6n+zfchZE1YEsKk58gbLrn
-	 rBlzLzaGSM8GvQ+1AtjmieshtQYCtc68ZOGIc6CpdY3/xB0PGYptg+ovpxZwkxJXivg==
+	t=1796269762;
+	b=otKJ4bLPqTE6v7gURW7GlyeqUL7DO+KhDwXnrn7ZrAQ8jEOUmnBtIZg3ymne7EnmIihq
+	 5jtDbUQhDYdEfNZAaPxDZ6dGDCXBQqtQEmgMmNCRXe0643+DOjjKMZpmMce32YZIF/jGO
+	 /R8oB2JiDdHmbFQQZc8jcMHazmEv8WSA4Adesx9T0tSLNVTfDVYqSnXC5AtGn/mALVFeV
+	 Tr6cLf8Y5LBenxAXWkun1qXC7wvEZW2duSQHS5LWXSpDsgqY6G4IjIoQPH6F7z5lWaF96
+	 Ue3KBEgHm9T3WuGVAbeZJyErsPs0I4CrPabOW9+ikFiMQblGSrAOFPsHP2x4j4RE40g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269760;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269762;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=eVIXwhAxjZfaT8NSMllFzFJM2K9zYLIDuGcfJQM0j+E=;
-	b=da2jXDDyUAEnWpUjtD5TbFCmx85gLm4CAmoWxYCoQKwOGD68FXldRF67ithwIplzXePz
-	 2JOl8HBTogZ1rFYhGvPF/J4wOs2+Ps3Yejo7XO+D97zWmnbYeDgCJ53BvuckzWYPQ/j2N
-	 sWNTx1H3/8K9L18i7FVOEgekz8pW3cfJWDFosG0Ac9xJe08LdKcfmCpIAmJrsgmbBUcY6
-	 8ysxgqpYqo78uL+qoZaS5Em9Nmk4macupB9vLxlvYrOgLUPyEyo5PTZZ/ZejAxSDWpABi
-	 lPSk+nu6GZYUZasBNv04rqTPOleh2m9Y8/dK1dc50dtgK1LoK6jXs91mrJyUkvmzeGg==
+	bh=HbhELQsbLrg304R6OZr9jBEVV5IuBqzAmYRVpAE1Mhk=;
+	b=dYU/O7JqgyhLb0jv7e7IHMDfOgAnPgLz3KCmtza0wp0gBc8afSpX43KhsfkGLxJ1Hlw9
+	 dxd2PzW5o5wYh7GttLOBTiR6fDwRgyaVrRhn1fh1ktU+RRWk864XubgBoNEJLlJ4lUmy7
+	 EsVAj4C2NJuTkKsP8eRX7Er0EY1/t4zatI/DOslubm0tjFYFHxSyazpZZi3WMd711jmHN
+	 QRJJ12FM+qoxZIA2XrBztEanw1FIEhAo4LS/KJNSGUhiZLzdb9EpxwU5V1aZMBXhsbwde
+	 wTSPv48VfPd0BGNRVs9o3dt2Mg/oPyDOYC4FjBL8NFXBfw3/X6j7gEB1XRLbDb0i/2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bPafd63q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDyeG4Fg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59AC2606A69C;
-	Thu,  3 Dec 2026 03:49:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09FD860A262B;
+	Thu,  3 Dec 2026 03:49:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bPafd63q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 882611F0093A;
-	Thu,  3 Dec 2026 03:49:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDyeG4Fg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CFC31F00898;
+	Thu,  3 Dec 2026 03:49:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269760;
-	bh=eVIXwhAxjZfaT8NSMllFzFJM2K9zYLIDuGcfJQM0j+E=;
+	s=k20260515; t=1796269761;
+	bh=HbhELQsbLrg304R6OZr9jBEVV5IuBqzAmYRVpAE1Mhk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bPafd63qQvhOZ4bu3NP60438y7Nu9VKBzF9DWHep8TmTw2DfxmCCNNl22vkYIgxhq
-	 +zaakWEjK8SZBt9JaV0+9Y2nc4UCbtx0UDQkXlfr7hbo+6H6xGc2/bcpNcFn0nVmwc
-	 mwzOHF7FS38RtyOV2blBTcGNwECMn5EtTy1IpGAsX38ClrmtIPPkFeiHsijFhLXPnN
-	 WFhk+GwsTbMsteGREFA1YD8wMb0APRsdmxUiqiNS+Q0OoxUMii5HC60RIF0E2ELfbQ
-	 z9Vkm/wsffviJXuOhYpIlf11yeddMMthEbk+Un7OQYEzpuz56k4z3IxCqTXk1gCzRx
-	 9c7yaNNM8TMjg==
+	b=UDyeG4FgknTBqzFj1lR7b3sr9BaRo1YQrzXOreRSn08vKxkFsf80nW8D/cOXJxfrT
+	 wtNRS/79t1a96m1ITBKQOt+ejGMZviTS1mDeAcCskfJIW1GQO59YeXywe4Bq3AUB28
+	 3PsMAUOl12pfpepw92yJExnM+T+Lg/SawtPVaIzXT3A2Rsdn4utm9Jd6k77CJUKxl2
+	 gZS9vCtEG+Re1WoynSExeg7EE4xcEgruTwxLxAj/jbSoXPGUA/C58kIzrVfjx54wil
+	 v4t8+P8zXRf5uqejwyWzzjVFrLRH0PiRJpfipJ33dbFgi0uIGgvPzQG7QACLviWZJ0
+	 vSM0CFQrclaVw==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>,
-	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-Cc: Taniya Das <taniya.das@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	mani@kernel.org,
+	vkoul@kernel.org,
+	neil.armstrong@linaro.org,
+	Ziyue Zhang <ziyue.zhang@oss.qualcomm.com>
+Cc: Sudarshan Shetty <tessolveupstream@gmail.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	qiang.yu@oss.qualcomm.com,
+	krishna.chundru@oss.qualcomm.com,
+	peter.chen@oss.qualcomm.com,
 	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org
-Subject: Re: (subset) [PATCH 1/2] clk: qcom: gcc-qcs615: Fix GPLL0 AUX2 parent of CPUSS AHB RCG
-Date: Wed,  2 Dec 2026 21:48:47 -0600
-Message-ID: <179626972537.564856.10901384943219848611.b4-ty@b4>
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v1] arm64: dts: qcom: talos-evk-som: disable PCIe L1SS for QCA6698
+Date: Wed,  2 Dec 2026 21:48:48 -0600
+Message-ID: <179626972583.564856.11285247809177411518.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261126074024.1440367-1-vladimir.zapolskiy@linaro.org>
-References: <20261126074024.1440367-1-vladimir.zapolskiy@linaro.org>
+In-Reply-To: <20261112022619.277383-1-ziyue.zhang@oss.qualcomm.com>
+References: <20261112022619.277383-1-ziyue.zhang@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -69,25 +77,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Thu, 26 Nov 2026 09:40:23 +0200, Vladimir Zapolskiy wrote:
-> The always-on parent data of the CPUSS AHB RCG lists GPLL0 twice, while
-> gcc_parent_map_0 describes mux input 6 as the GPLL0 AUX2 output, which is
-> modelled by the gpll0_out_aux2_div fixed divider clock, and the non
-> always-on gcc_parent_data_0 refers to it accordingly.
+On Thu, 12 Nov 2026 10:26:19 +0800, Ziyue Zhang wrote:
+> The CLKREQ# signal for PCIe port0 is not properly routed on the
+> QCS615 Talos EVK board. This prevents the QCA6698 WLAN device from
+> driving CLKREQ# low to maintain the reference clock during L1 PM
+> Substate (L1SS) entry. As a result, the reference clock is gated
+> prematurely when L1SS is enabled.
 > 
-> The RCG frequency table has only the XO entry, so the kernel never selects
-> the GPLL0 AUX2 input itself, however if a bootloader leaves the RCG on it,
-> then the clock framework takes GPLL0 as the parent, and the RCG rate is
-> reported twice higher than the actual one.
+> Add the 'aspm-no-l1ss' Device Tree property to the PCIe port0 node so
+> the ASPM driver disables L1SS on this link.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/2] clk: qcom: gcc-qcs615: Fix GPLL0 AUX2 parent of CPUSS AHB RCG
-      commit: 32aed78d4990b18353e7811608a0ae409442d62a
-[2/2] clk: qcom: camcc-sc8280xp: Remove unused PLL2 AUX parent of MCLK RCGs
-      commit: c89917243fb82eeb5c7823ed4481793e875e34d1
+[1/1] arm64: dts: qcom: talos-evk-som: disable PCIe L1SS for QCA6698
+      commit: f4634fe0e611158a5eb5bdd3993247bf30f47124
 
 Best regards,
 -- 
