@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269740;
-	b=jChiIdhGWXQBdVbJipPPW3OHMetm/+5z8/VvDR0CV8F8Cp9k6ZtuJEFDhbFa7Mp0z660
-	 6CGayGACiacYzKK3EnWUOipFxJkFvpyphvjeASe/eFyowDPJsSoLMzmXzClt1fiOsY8UC
-	 Ito2zHAVXGHwoFydpHB0ruYwJ1PoS/BAPiTmZJVF5g7Ao8KfnsL0fBi0kyjAuGhz3TcPU
-	 qmL7u+FmoeB263MEd8HPwcMI6Vi/SvP+ahhTVgo0tlScaS5eumuRD+uZb/SSUSC06ajrn
-	 cKeugCtL6dD47CKDIRwDqI1Cfb0SjMLB31PiLk6JTx2BQxZRuIrJvObPHw+lD6UXbFQ==
+	t=1796269741;
+	b=wE6gldUZjDTI4MfMjvaYQlkQEfPlUZG8yxrzRVt9KTbt/2/UpmdAtj5qXr4ZPbd9X9Wy
+	 2y95c8ql42q60WHn3dAXmpRMlGjCviTHL5F+NDX6Qc7gYNlfLsV1qmnLaliHQZpQM6joB
+	 tPVQjeDyR/rpRdz/2S+SjZvn5aU310ZQL3JFRU+jcTYl42avnHd96s4ntuHAFd0Gg/jSx
+	 XEzZ+bOl1VHwq3HIDycIX9qeIYNtFnrB9M92dIf78tnz3pFHadZGsPEO9Vedzv5XOif8H
+	 vbIa7dosoJOUZ/rRwd9NaofJG7mGWaKKxOMMXXIfzriUaIvXJ1qY9af1wlpi1eTocRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269740;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269741;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ghP8k2DBkYFth0mNNrCvqGnmu5/ZkPmw1BycCW3Qnx8=;
-	b=4IwkPZrjH2IN8S+bQ0IemOVgBWUFEVnu3yxXWaqc9GJCU5a3SH527BLqY3uV8UMwK8A7
-	 UlAtsqn/q/G0CKvsXmDxmFoMXCCcc+aXos1CYRgzWD2uLKiGwtHGz/pxR4rXXpeSzyE9x
-	 e1vCQGuiwYoFG4USDQHU7pyLbeZsWY4+o9bDNS7oa/crXh8mzpD7tJ2UkV4BFo0ukX3g2
-	 FVxcit4uYhG90C4j7AFC15vnetDX8E7au928rhpLTzONCU+OCUotQB5ly0byA7iea6o1x
-	 HNllIJDmzkcHtK/Lw7X79x1AClEUs7MpTEyvKs5PG7vricnUtv+WMEBF8tp8R4VWqSw==
+	bh=X3xb0MbbBy4R/LrpGtKkdhz0/GL8aFcZ0ed/2gsPCNQ=;
+	b=pDMZFv2jgI6fqI6xwbH/xQfxlkwO/mnaUzafJfd/kJq2HWZKWEJ7L+GLzj2HzmMxQdef
+	 9u1zDmb9lcu+20/F/780MK27yLXIRrQtXZJy+Rjy+gmt9O14Nsb/hoGW96srtRYkvMq8e
+	 t5wfk51Wo8s3zLOZz4wU1hODEnrhF1ZNrQ9wrHmeOwwv9u5wo9IXKFz3muskkXK8bM6h8
+	 jJuKIyJlnVR0PKDdo8DPbMmPS9es8JyBqxEBuImHJkd6EggAYgVGl56tJbScz2s1yoARI
+	 d3lOVgGiUeLA3tYLQP7+O0A4QXHm51eMBx0FVv5K3L9ow6xmPicoZen4AvDaMI1vcjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghS67Ma4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QpmDSHph;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C54C4606A32F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 349F7606A6A3;
 	Thu,  3 Dec 2026 03:49:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghS67Ma4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99F501F00924;
-	Thu,  3 Dec 2026 03:48:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QpmDSHph
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B6761F0089B;
+	Thu,  3 Dec 2026 03:49:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796269740;
-	bh=ghP8k2DBkYFth0mNNrCvqGnmu5/ZkPmw1BycCW3Qnx8=;
+	bh=X3xb0MbbBy4R/LrpGtKkdhz0/GL8aFcZ0ed/2gsPCNQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ghS67Ma4I0J7YYMNXVwzNiyqrCHgPUC09w56DeYN+DGqHwtFpD4D6w1sghwyo67yx
-	 1YSflREAtSpoQOiEzaznzyDtwl1fmVrXBYYIs6QxTYrkj96qShtvIrcrSos4BJIIsk
-	 4rsInAEjl5/2sYFPcsRtDmXhp33b8EvTLrg8TSm9KAmC8oylM6IjuM7tfqOM2PP6BN
-	 rKlLYQ04XUMf82E47ZDaN7B2ILkg+tiPK/LjjLH2H/SVz0iiVgQhVvfFoUEXK65eCj
-	 fdKPEDjG1FjtWE7Pejy0A+tAecy3zF4oj711zjGPR8j6DhFhDjQzKnED8OeteDK58j
-	 6YKUjYVfTX4Ng==
+	b=QpmDSHphHDX0xz724icVFGTnUQbsfN9MflRAiXgMqS+IEddASzkJuc0fViCCU/7Su
+	 np1efSEPqjTQRL2t1uQQAiOclFHd1lvXCJJqJ0NSE3342MKb2UC/KXgQfjtKqFVsmZ
+	 fotBEpRZ+/WWDDvqGyWkJtUSGyfRp/j4mQts+vONbdWurylESKycSIyjCW5RtmB7uS
+	 IGTZJrnTP72hAfg54pvN1Npnz6KEzjrstGElWh2Vm9SeTXAk6S3YvtUC6j9vZL90rS
+	 QA3VyTc3ByW7U5LGFq2mbZfcut1d0VSuXRUgqEO1uDK9RlA0ghgzKrpS6VPpFhDNdr
+	 Qfl1LrdZm4tDw==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>
+To: Abel Vesa <abelvesa@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>
 Cc: linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v2] arm64: dts: qcom: x1e78100-lenovo-thinkpad-t14s: Fix touchscreen power on
-Date: Wed,  2 Dec 2026 21:48:28 -0600
-Message-ID: <179626972569.564856.9778844929942854725.b4-ty@b4>
+	linux-kernel@vger.kernel.org,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: Re: [PATCH v2] soc: qcom: socinfo: Add missing PMIC identifiers
+Date: Wed,  2 Dec 2026 21:48:29 -0600
+Message-ID: <179626972599.564856.13829169362871063496.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261118162343.16197-1-johannes.goede@oss.qualcomm.com>
-References: <20261118162343.16197-1-johannes.goede@oss.qualcomm.com>
+In-Reply-To: <20261110-topic-socinfo_pmics-v2-1-14811aa728c2@oss.qualcomm.com>
+References: <20261110-topic-socinfo_pmics-v2-1-14811aa728c2@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -66,22 +65,15 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 18 Nov 2026 17:23:43 +0100, Hans de Goede wrote:
-> When the i2c-hid driver is builtin the touchscreen on the ThinkPad T14s
-> fails to probe at boot. When the driver is builtin the touchscreen gets
-> probed immediately after being taken out of reset. At this point
-> the touchscreen is not ready to talk on the I2C bus yet, causing
-> the probe to fail.
-> 
-> The touchscreen on this laptop needs a delay of 200ms (taken from ACPI
-> power-sequences) before it will accept I2C transfers.
-> 
-> [...]
+On Tue, 10 Nov 2026 08:58:17 +0100, Konrad Dybcio wrote:
+> Many indices within pmic_models[] were skipped. Fill out the ones I was
+> able to confirm and leave comments for values which to the best of my
+> knowledge are reserved.
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: x1e78100-lenovo-thinkpad-t14s: Fix touchscreen power on
-      commit: 89367cea4a34eccee6dc99b4a9ac73b5614ddb3e
+[1/1] soc: qcom: socinfo: Add missing PMIC identifiers
+      commit: 8ce5e26d7cd1690ee81b0e9143816b6c56f4382f
 
 Best regards,
 -- 
