@@ -1,109 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310012;
-	b=HNREGqgedLoBM1FqCWv3J1I0GxHVkyspae2SODxa0Yyk0IZoB5LXqwRDc6BNOLLxIbvA
-	 lCty6R+PWpIkAGmX6ytzYMycIWdogW+g8u060Kw0vx1qxK5rdD54/xCJV5eKy/BM2BtDm
-	 klA254Z1E0rf8xu/1AdbkR4oZZHexyrlXaM/23hHbVQgMY3hHaziFxcHRiZ1Vrgrc7ZIr
-	 iZtxvunel7lYAspxDAzVOYJyJJ23kN3wSlacrxtuC5HVJLNENPwGvp7ZVVdnFZSNRj4+g
-	 kVEuJAfCNG7bgOjLrhrUP6WQ5LiJxsa4wjbYYkGS/lb/fdQ98i5eVyufJ0YMptN+qNQ==
+	t=1796310115;
+	b=TpQR42LbI4HCaySn4U/VzmAIF67odwwBQKHiVW2c7HdShAx8/zRHLVk+naSF6dDKJyej
+	 7hYEPe0iG05LQnFmrYGWPEO9x+I7PqapI1vHJYGSENuc4UjLkHeHK/nmVOHdD90Sp3tt2
+	 RWC/Zih1KYfXSp3b6k7+ky/w8XlXajJkLyWkYY8leWXVmiG/Q6zyje1mIQyUl3xBtePi1
+	 tGaCA2gBA3v9vLqIhf/DT+SBNlLHpL8rPEbGZRP7wb8hr305RcFzbgbntJQOwvP2OLBwd
+	 dcWHbEM8D1NEk+Xs1VAUAqNTuaOeod0mWmA2sMUKqdmG8s8a1qHtvA5lh4QdupxZbDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310012;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=5T6B8wof2Y9sfrCFOOBvJQjlH26bBqToo2SclkwBvEY=;
-	b=aVh8orfe50ZLWeiOiP+ah09JBKOCbMdSyalw+S+f4s5xDH8YGkIcYTgBfc/ghmWC6oX0
-	 fT7s6taSM1sX/+crjMUifvUZcCwYuBwvAmmhzaKvjn9hQxT5U22cqd33KGAbrW8LW+DCO
-	 Fzvme881byDlK6ugf4lvm+UKEx/J8DT/SeTKsILQgtCcJyXe9VnqTpIHojFidIXPglbGQ
-	 7Cb7xrFTEDaBLvsxDnfWqtkqAoPPYyHD/OvSykaO3Bc5i4rIdNuYORZ8yNUYT9pehVDXl
-	 21+QtZMvRj46LsD3vCQC9XQkdWKYRgcjtl1oS3i+Cg1L+wlMF9M7AmqMJMZg2uQYcDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310115;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=qIRhhz41xhS87sx+punWlJNRGpMMZOmC9id8epawlS8=;
+	b=wyANeeof6dtu78X0MXRNg3QSzY1lJS5As3kWOHNliu6rF/I7bALrVdNi4z+yrkPa2Lrw
+	 G+g2cEd9R7xtVIy2aX2VJNk7A1VoH3UA1qUevSwBMyBxlYooQ7d4pno1L/U+pM9e7huH7
+	 s3tve9ozeGLFYCAZLDDKkVUmngFX79Cxzb1Ns1OVnNE0kSImJNKBJA9gd/Hiz6P98uGK3
+	 k9CLSvaUJxf77agSSWreBiju1F+6J9OEApx0OASmvwWZZDkd4g+sbZ9OTf2keGZA/yMJi
+	 vHb5y6l6CcFMju2BTgk3OAS65OiY3I+2a+yBT4/QI3wo8B14UU+w7eqRRB9JUf2i91A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cuiyksxq;
-	arc=none smtp.remote-ip=209.85.215.174
-Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RHVfFWut;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59C2E606AC74
-	for <linux-arm-msm@vger.kernel.org>; Thu,  3 Dec 2026 15:00:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59C2E606AC74
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 735E5606A33E;
+	Thu,  3 Dec 2026 15:01:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cuiyksxq
-Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-cdb2dfcca94so6256872a12.1
-        for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 07:00:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796310011; x=1796914811; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5T6B8wof2Y9sfrCFOOBvJQjlH26bBqToo2SclkwBvEY=;
-        b=cuiyksxqtsuc961tmrVSY4ir2NuCEkI1D9LMOZ6HskGfx4lfskWKEwGLzXAPnE3Ozh
-         KzhnCIMHZQmI1wHbShhDZJG9JS1Ew69JqGK/wMEAF2BoMVKdblBdGdc9oairkKLftyWr
-         HEZCCPdn3ThtXwgZZU2WzZVND0y4tKy39Pjv+6sRom7P+QrzanZx8q3cJmmCTT4Km7f3
-         W8F9XLOrrDgR6jTY8KdBE086xUB9Qx50j78vBiiE0jQKYz4QzhTUMWzoM+fXM/S/zBRm
-         ctmVIGB6xJQ7zUW6Y5CbWhlku2QSe/9JR1jRuur60V7WRu2c1P4J/8gVG/GReh6otmqw
-         kuIQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796310011; x=1796914811;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5T6B8wof2Y9sfrCFOOBvJQjlH26bBqToo2SclkwBvEY=;
-        b=1TAvMwm4KmDaAVUndVQFHimJ2cD8H3vD7p1LFtvT7ilIefDgDsokkI1KWcPGdmFEGF
-         V2nxXG7JTtcwn0wKxsnmaA/l9ZmAwQWuHBugInHgOgcb43hZnaAtOlbUb3yDNwxtUe/T
-         h+1Pn+Yxi6IiW1o/WKYyje6y4zyPVyEbsDQ+rhUbGuAGCwj630CsLBmHgAYfJgJU2lw8
-         6edpXyyIgAxYRqFSLHwAl+d5316RMhAznDhiH59vTtGv4rHe0HWmMlcTYQkbU5keNnlu
-         J0y5gVHJvx8muU/tsJ8MUcGqFXjifwHTLRZrNnYxMsQEm+crAyrOBsizf0xb9fB8tQmJ
-         oH0Q==
-X-Forwarded-Encrypted: i=1; AL+hErHmO3gPv1//+FIVWl4P/IB+kkmzAJU2BV2EKU33w8Qm0QYgb3FHFxRbmR/rLy5SMjb8PMm9QYTQ9H9Xt00v@vger.kernel.org
-X-Gm-Message-State: APuU4Z9vef4M3K/S5ejwv4e2wsUkYPgfvbjNhIPZHE5QXYidnajpwBiD
-	p43hWQDcT/rJHK65ucVsgoMgPeQb3Nz4M82aPAEMxH1AyJ6S8O86vX0w
-X-Gm-Gg: AZFdTZcsUhY7I+hf6e4X/G+w6fiW54SAmQZAezc7v+/TQmTsznCe6bD+/mz8+OL2pKx
-	gl9SZ2IbuFyERjOCd6CaAXwg1lUBV3sv6nm36ITgTkTP7j0LvqI2dsZ1uvZDzhVQ0bcwkyOqeKt
-	oCxee9CgtzbbrAXkiRRbuwBJK5HtS1M4y8AJpqILtBsy/qGg9wihDELkd4X42L+2hHvfLVKER9A
-	Dj5Xjko9kmvhqMPYvmZYJk+RAJZ6ryOGUar2Krwv4a9KSv5kAa/XDZb2Ll6/iz3fwdL2PtbM/fy
-	Tz6vHCw0GjbQfIwIGfz6UsjD7cmlFbureVXrApM1q+KvnYnguCPs8deOxDbIsduwQvH6x8NVEdQ
-	QOd9/7Xe4H6Hv3dwPw8NEC6kTC3HIjqf7nIT4CfXh/P3pcaK+t5EGffs9ll7+WysXqJLLjJbmKK
-	0DIrw1RQg3LZNsFCNr54crO6L4iLDPcXGM42u3mj0aXTodQn5Udnzw7WHlUKVQxErJ1Pv2ORVD7
-	rfm1ofZTn5AVb/vIIP8qPz4krdLAuPgha/WZ4mJfecw97Oovw7vyFeVcIKNUgstn2RTp01waM5T
-	LJH/w2NlniJB3ZyyylwZQh5xBf/baSj5LuBeEZSmuhVJLpNOjDAR3mwG9A==
-X-Received: by 2002:a17:90b:2c84:b0:3b0:9fbf:894c with SMTP id 98e67ed59e1d1-3b41c8fe256mr41609285a91.17.1796310010379;
-        Thu, 03 Dec 2026 07:00:10 -0800 (PST)
-Received: from DESKTOP-NM9EKIA ([2001:e60:9548:cb42:810d:3937:188:4f69])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10dadsm4713721a91.5.2026.12.03.07.00.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 07:00:10 -0800 (PST)
-From: Joonhoe Kim <26rote@gmail.com>
-To: suzuki.poulose@arm.com,
-	mike.leach@arm.com,
-	james.clark@linaro.org,
-	andersson@kernel.org,
-	konradybcio@kernel.org
-Cc: robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	leo.yan@arm.com,
-	jinlong.mao@oss.qualcomm.com,
-	tao.zhang@oss.qualcomm.com,
-	jie.gan@oss.qualcomm.com,
-	jingyi.wang@oss.qualcomm.com,
-	abelvesa@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	coresight@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] arm64: dts: qcom: kaanapali: Set the peripheral ID of the DCC TPDM
-Date: Thu,  3 Dec 2026 23:59:53 +0900
-Message-ID: <20261203145953.1889-3-26rote@gmail.com>
-X-Mailer: git-send-email 2.55.0.windows.5
-In-Reply-To: <20261203145953.1889-1-26rote@gmail.com>
-References: <20261203145953.1889-1-26rote@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RHVfFWut
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E2FC1F0089B;
+	Thu,  3 Dec 2026 15:01:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796310115;
+	bh=qIRhhz41xhS87sx+punWlJNRGpMMZOmC9id8epawlS8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=RHVfFWutF6y53JwtP2JUzYnoJKwjJX7zPF3cj1UHXfjTiMglxTZ3f2PmB67JHlBHi
+	 X0i6JJSrVd5bLyZXJ3CDYL+Sfc61h4+SAJIu2GiPPRw86nqYv+xadScNQT28C7owg9
+	 XclZirwZbue8z1hsxvNzOA+w47s0m9R79lDASm7GZlqjeGwT91E5tgmmk9RI9HQmJ1
+	 z1TKY5p48Pdmn2dfGxM7C/ZUej+tbQs4vJD9ZsoWsNsxg4kcMc9Ab711Ia/5VYjD7W
+	 xDuwnvoEbrsztqizxF9HI24a9E+0SVrgdBWaqL/2D/BxUH3Yez3pPF88b2xTNp51pR
+	 Oxr/Z3PVvCP9A==
+Message-ID: <7f0a9c6c-a730-4909-8634-5b0333e1bf38@kernel.org>
+Date: Thu, 3 Dec 2026 16:01:48 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -113,40 +51,76 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] scsi: ufs: qcom: dt-bindings: document the Seca UFS
+ controller
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+ Manivannan Sadhasivam <mani@kernel.org>,
+ Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>,
+ Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-scsi@vger.kernel.org,
+ devicetree@vger.kernel.org
+References: <20261127-seca-scsi-ufs-v1-1-4af7bb40c4aa@oss.qualcomm.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261127-seca-scsi-ufs-v1-1-4af7bb40c4aa@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On the Lenovo Y700 Gen 5 (TB323FU) with recent firmware, reading the
-CoreSight ID registers of the DCC TPDM at 0x10003000 hangs the bus. The
-AMBA bus reads them to match a driver, so the boot stops there and the
-watchdog resets the board. Older firmware on the same device allows the
-read and returns 0x001f0e04.
+On 27/11/2026 12:43, Bartosz Golaszewski wrote:
+> Document the UFS Host controller on Seca SoC. Seca uses the same
+> IP as Nord.
+> 
+> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> ---
+>  Documentation/devicetree/bindings/ufs/qcom,sm8650-ufshc.yaml | 3 +++
 
-The vendor devicetree for this SoC sets arm,primecell-periphid on this
-node, so the registers are never read. Use the same value. The upstream
-TPDM driver (0x001f0e00, mask 0x00ffff00) does not match it and no
-longer binds to this TPDM. A value it matches would let its probe read
-TPDM registers, which I could not test on the affected firmware.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Fixes: f73959d86c15 ("arm64: dts: qcom: kaanapali: add coresight nodes")
-Suggested-by: OnickerMeow <277483795+OnickerMeow@users.noreply.github.com>
-Link: https://github.com/joonhoekim/tb323fu-linux/issues/9
-Signed-off-by: Joonhoe Kim <26rote@gmail.com>
----
- arch/arm64/boot/dts/qcom/kaanapali.dtsi | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/arch/arm64/boot/dts/qcom/kaanapali.dtsi b/arch/arm64/boot/dts/qcom/kaanapali.dtsi
-index 132577d540bfb..ab87d6b7ad295 100644
---- a/arch/arm64/boot/dts/qcom/kaanapali.dtsi
-+++ b/arch/arm64/boot/dts/qcom/kaanapali.dtsi
-@@ -4761,6 +4761,7 @@ stm_out: endpoint {
- 		tpdm@10003000 {
- 			compatible = "qcom,coresight-tpdm", "arm,primecell";
- 			reg = <0x0 0x10003000 0x0 0x1000>;
-+			arm,primecell-periphid = <0x000f0e00>;
- 
- 			clocks = <&aoss_qmp>;
- 			clock-names = "apb_pclk";
--- 
-2.53.0
-
+Best regards,
+Krzysztof
