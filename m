@@ -1,110 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796265245;
-	b=zM12uGjGQGiMzwpvkEnrIpabktQhbLvkx1lZIPeo+99C7s+KfITcWFQACp/ZJVXMWZS/
-	 bHT3WwPOX2SPLBEEto9DeGy4INJvI28rg0dwG21nOrg22iYdnyPv3p7QrunPTjeYAyXxn
-	 kcAU63Cq5aYPVmjRLm2QRGwAmp0NZbAkEhjVHKq6b4TPO0LNmacZ0iYbA8NszoxyR/nRa
-	 jMfnZ0OOsFRmSA+NKKXdtaxfcghEN+N+FgaYnv9Fl0nY/LIN7m5XfkWnFnQ8w+xyuSrsP
-	 aZbV07c3SSpoH8Awz+HqDSggdAlcBHSbd7gxIebDB651GHTCxZvuL8CqjvINqYJibTA==
+	t=1796265669;
+	b=1drDhJsFP08FOfNIchRlpafuyRknyy5uAo3sw5fSUDgDBir/gBKVbehXnTDzahmE274B
+	 2lSvK/z+VQm9SqAMY4sa1Q1LuZ3tiyEidRiaviP4krrb0qM1vVCEAL8Zy+ngW9TGt56zq
+	 uHVAaddQGOrQl3oP5Uo9dPWyxEgWLjbnz6Thb39tQow7J+pt4kKwvYXfnFeFLWyWO02+T
+	 s+sGFr/nF2Zif2UFUsXxrfSOsL4p2k+Vmf4vnJ08lK6Ylj8kDD9oGm1mjttZBUb3eUOFf
+	 m7BxmA9leyfqw8mjfzyfiLAoWA6kYonf1ov0GlE+Eq8pclYhPKqZ7rQImqEn8MvGBtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796265245;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=KR46BJ2LATi9k4LLTFv4NJvFX9dIhV6a0amZccPTAHo=;
-	b=UblCiv49N4kwI9NnkpR39S7seSlMXNr0owP9iAf2qkcySCzDgaou6cwZAlHv7NVHTcV6
-	 Cekj9eycrPTfJbeyXVc/CtZIwIRuhZv87N65tabIUJagGtZHcA80nXDjuIbFQAg7q2lNm
-	 DAd2JDnNhIFTBNxnCijnEPnIFuAz/xBmcloYvRbsBxUme2TUW7mnzBA7qbC67rYi/MSCc
-	 TbmTAqPG5iOmxcRB93TE4yTc+2dU5vxhRqiDbOs2zqOomZ+AO7nCp+n/aAxghQd0FR9vD
-	 gGsfmSp3MiLsc32snW5dLwhVaD8PJQtkXsLpZeJfoXvlHx5i3sOQ9q10My5ea4JaJTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796265669;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=LAliKIqrfFC1wyTp/8YEn1PZ0A1ZkBPr1FVAzPaVjLo=;
+	b=RjQ3ibMn7DfdPVK/bmrQVO0OCwiNmGDOWp1ho5QpsKcs92MbOg1tar0ccavyuJwAFH9G
+	 tVjkPVh9w3Fkdni555wOFaNFAcKGnsy6UQm8dyHDWW138fIOgicnUvLusKD486qtw/1No
+	 x28tOYcltvnXmTWGBOa0w/qZJo+VPKDaKglNx63gF+2G4MCpbTaUcPC86N1+NOOrIokx5
+	 KehyKQmobLGyjNNmlvKLxd2uL/+kiUgrwm6fMbm6s5whoGHxz5k7kS0i6/9ldZwLaHngl
+	 wiVpMPJe0olFjcctLMrzkXugeT4DhiTiS28MmnfpxzXO84Z5G7co4dpFgiDZFiDsXJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=idCKCoqh;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A8ixmGgE;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=THm4nHUi;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9208606A322
-	for <linux-arm-msm@vger.kernel.org>; Thu,  3 Dec 2026 02:34:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9208606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C86A1606A322;
+	Thu,  3 Dec 2026 02:41:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C86A1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=idCKCoqh;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A8ixmGgE
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3064VH490744
-	for <linux-arm-msm@vger.kernel.org>; Thu, 3 Dec 2026 02:34:04 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	KR46BJ2LATi9k4LLTFv4NJvFX9dIhV6a0amZccPTAHo=; b=idCKCoqhZFLVSvmW
-	o/0fvqa4UCmqWDAFuIuhZYngNUdLb7cLXH2v4bQGvprJ5G9Sx7OVZuvkozoT9cQw
-	ntgThG7lCAhAVxJ31EOQqZlLd7Xu5C0T5Krs1DHJ6da4jRMZ8+LPVg9rjBAXR6tu
-	W9WzJkXm9vSGHVMEl64DDXqqIwPKR2RMQDzR85cVkWQ/bdiA0w7dRz4FPVZmj81w
-	cMgo8DHLnTQnzfHsnBXyyuQ2f5c/BVoBr7F7IurcFov8ECO1mncC1TiWSPcOxE35
-	XXEdMZYATQoneP2eEziwKmvtph0BBNctECRrfxXyPfTtsZUyzKPBiaX1R+KuH9m+
-	ewnYwg==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jam9ejvm4-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 02:34:04 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-536778a8137so244704881cf.2
-        for <linux-arm-msm@vger.kernel.org>; Wed, 02 Dec 2026 18:34:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=THm4nHUi
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796265243; x=1796870043; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=KR46BJ2LATi9k4LLTFv4NJvFX9dIhV6a0amZccPTAHo=;
-        b=A8ixmGgE57NnwloXuYNQR7qg1yHTcWgMTnfbuApuIGP/Inn2PStlu/zMeTUUWfktfa
-         JXcd0fXMdQ4OxYTK8f5T+54nDGqlD7MXDCXiPrlDqq1lyImVP61BDHWrCyo/M6UXHpVm
-         d+LXlR7W8uoOEgcCk7UHGlWSZulMolqkxtE5Y9rDMMRNrit1q42kcEq0Ti5ZWo0HMSn5
-         YowSNYlKWnZ0rs0/6E/Ap2L4QHw3UZacfpzF1njtSwec0p1kwhuF1tFzwPAZ6Acq5uuQ
-         ozYRvdHnccaDC1QHKYFBbFSka4zdBbhu0NJ2ojMp5B7ui4rki9uL+tVTfj17mnnv64ZI
-         0gNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796265243; x=1796870043;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KR46BJ2LATi9k4LLTFv4NJvFX9dIhV6a0amZccPTAHo=;
-        b=BqRYniQHoWGCHh4u4M+m+fsbQSn7ziWU18MQ4B/lvCMmAilIaAXStGOkbDrVKru0lR
-         Jhb3NedbXkEwYSHVfX4h6ewHZZmzXgy5pCA0ilzlsrPCF5NOJOLIDpNWattaSVm1sgXA
-         1m3yQjojGSUWbaNNZRapgrLWajTarhMTti/lK5KjbZq9KIyJPAoel2tL1n4JXKD+NFjS
-         6FuNUxhCtCK20Bbq9Eo09Mx1YSAirQN6L7fOgkMna4J39opRt0ZsOOj3coSlQGTcPgf/
-         Zgq2cKKDZs/K2nGYjArTdyUhfcD1BWcF7JySppFbqtTByFvhTWxUzd2u+cW77q7em+3R
-         oNHg==
-X-Forwarded-Encrypted: i=1; AL+hErEOpqT5VTAlddF4ajNuUHC7KpLk3R13BVoJWznYspmK+7xGiNVeiNOMCRwwCoAwMzcdlKv2OBb1n3UmRy5K@vger.kernel.org
-X-Gm-Message-State: APuU4Z82AlF4tQkduruRKEbP91FyfQbOWVafni2aqFw5cANVQ1idP4h7
-	b9Na3F89A30LzutNlE83SjXmFT2FB8QoSHWf1yXf7yN0diwgeqhy1f72zfUZ/aatfIlVY52QZ8C
-	XcPnWGGOf4+aVSRB10qLbMcVAT3/ngAC17RVPKaf6k64i3L9Edp5gmrlVWmtzpeANySVE
-X-Gm-Gg: AZFdTZfON2h/FEjmTna2rpyAOaEFLOk03xn6GqgbBjg5q7EBbC8Jh7fOA8gA3K4l+gP
-	gbeZOiJtACTb57QF5djakOTEKPPrTk8oBLmmvD6GA2S7BtuPv1kdre5n26R98qyn0sLBQtrBkju
-	kaqWQxfamoXWUWiAFedHOXr4cV8LCsK6gK61aGxbe8UIQEtm0sgLjDBTTLK6ipsZO1ZZCBcGiD3
-	Rv6KVHwkoFLwv3WOe1D6ejXueKm+XQouGKVA2Q/2cYKQAUyijiOVRGu8q770InjTatBXQP2u6Fn
-	zmhSrxyPFDZbDI2ZyPa3sZiG8pnQrceJWinX6BLfIgcN0BfvcD1MSmzm6y6WWYkLhzgsXfr/THJ
-	tZHi6lejL8XXxehZLupwREiBB5iKzXEU8lFErKsG/xPellYGLTYjHfDNc2dx0EaJCXnOvqV2QtK
-	xg0jndaAG8O6kxbr6b+LkeSVmU5ivx05l8gEs=
-X-Received: by 2002:ac8:5a53:0:b0:533:8f29:e5fd with SMTP id d75a77b69052e-55d769e8b63mr861710991cf.18.1796265243033;
-        Wed, 02 Dec 2026 18:34:03 -0800 (PST)
-X-Received: by 2002:ac8:5a53:0:b0:533:8f29:e5fd with SMTP id d75a77b69052e-55d769e8b63mr861710701cf.18.1796265242595;
-        Wed, 02 Dec 2026 18:34:02 -0800 (PST)
-Received: from [10.111.164.109] (Global_NAT1_IAD_FW.qualcomm.com. [129.46.232.65])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d7889f8absm345517221cf.27.2026.12.02.18.33.54
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 18:34:02 -0800 (PST)
-Message-ID: <167d7377-a48e-4c57-a691-1d8877157b5b@oss.qualcomm.com>
-Date: Thu, 3 Dec 2026 10:33:52 +0800
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796265669; x=1827801669;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=LAliKIqrfFC1wyTp/8YEn1PZ0A1ZkBPr1FVAzPaVjLo=;
+  b=THm4nHUi0SrLgz1pUfz8xlHpfu7LEVHUccJArJLEFFa8S+jww6YVxtFE
+   eLYiYGkSnTt0hCBh+M8vS/9jcPjqb0Gj68pi0wQPq2vQYjB/rkXylnECJ
+   liy7QsYbrrmDLRMAnOl5OxSaUX4rY7FZuLjZlL3WyUyuesxDzZM/Hy2HS
+   245bILJZcTYbWu7N6ejkqDlrzDNXoNMlEbh7RpJKlCn3F5LQxLRLpWugx
+   YXJXHdD9BzZeGQYfRIMYmGhB6m3rNUQSeu8g7zCxEQgEM0y+X4675PzMk
+   fSych8+liyp+XUtnKXvdQOr0RydQBCQwj5ag1QEB6G4035JK+mtiwVfIw
+   Q==;
+X-CSE-ConnectionGUID: 46QwR2ALRtellhqn0Oqe7g==
+X-CSE-MsgGUID: Q/MtvqkKRFiw/JnaOsrSsQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5058520"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5058520"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 18:41:07 -0800
+X-CSE-ConnectionGUID: NKOox1LwQQK9nV1F48eGdA==
+X-CSE-MsgGUID: WIUQRO72Qj2SPqphQkF6Tg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="13511327"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa004.jf.intel.com with ESMTP; 02 Dec 2026 18:41:04 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xYwkn-00000001gkz-3Bmz;
+	Thu, 03 Dec 2026 02:41:01 +0000
+Date: Thu, 3 Dec 2026 10:40:51 +0800
+From: kernel test robot <lkp@intel.com>
+To: Shuai Zhang <shuai.zhang@oss.qualcomm.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org,
+	linux-kernel@vger.kernel.org, chejiang@qti.qualcomm.com,
+	quic_chezhou@quicinc.com, wei.deng@oss.qualcomm.com,
+	jinwang.li@oss.qualcomm.com, mengshi.wu@oss.qualcomm.com,
+	Cheng Jiang <cheng.jiang@oss.qualcomm.com>,
+	Shuai Zhang <shuai.zhang@oss.qualcomm.com>
+Subject: Re: [PATCH v2] Bluetooth: hci_qca: Wait for baudrate change event on
+ WCN6750/6855/7850/QCC2072
+Message-ID: <20261203103436.SmEVip6z-lkp@intel.com>
+References: <20261202131436.3448000-1-shuai.zhang@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -114,176 +91,161 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 23/23] arm64: dts: qcom: eliza-evk-imx577-camera: Add
- DT overlay
-To: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-        Bryan O'Donoghue <bod@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Loic Poulain <loic.poulain@oss.qualcomm.com>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>,
-        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-        Robert Foss
- <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Frank Li <Frank.Li@nxp.com>
-Cc: linux-phy@lists.infradead.org, linux-media@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org
-References: <20261202-add-support-for-camss-on-sm8750-v8-0-a07210023c55@oss.qualcomm.com>
- <20261202-add-support-for-camss-on-sm8750-v8-23-a07210023c55@oss.qualcomm.com>
- <c1c0664f-b917-4c7c-9aa4-7e5b19f93c0b@linaro.org>
-From: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
-In-Reply-To: <c1c0664f-b917-4c7c-9aa4-7e5b19f93c0b@linaro.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAwOSBTYWx0ZWRfX1OP/mBae4Yrs
- bBIAZ3mk/bBJsGkI0NPUDTJ10p/7dVLjJlWcHMssGAzbHRRvvqnfB8svCufxX3FaSYIYI4uaCwR
- VGRC47asK82necCHl6FiQRGzWWO1pfM=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAwOSBTYWx0ZWRfX4ZUvRW1ZzAmk
- 6miedWX4hAfEI/Pf0n9ub6H7icH4XSq+m4xrp0iQKHV5qx3VqCLLCdsuVn/F2A/BoiK9TEDTRdy
- 0bZMTTpAX1/kVo1CyrcdWVU4syQBR6w1vyawgomxcD6sGMUqSKrnPr3LS/MA/gqPnZ/1rBlHA/K
- kpPdq04xQkUFYZRuhHRN5i752Z+IP9N1PUPQgqTu/gWO1TPs5TQtQAonvOGmP5FTpCN/7Lry2Oh
- 7ydxUuQ5CFmXBLyhV8zbmcqb3PABZ0jPWx+CGonoXmApQBPbIxFyygsnYPFgeY4K6S7I1phBbvy
- zrB+RPDuvm6pstpj1QBNz79mxMidC5Ogbdp4fmAP+UQUn1C+TrZk55bWzel4Tu3wlO2k3BDS4W8
- IZ7c4GTFNjfaZ3VW8tdN3lpXGHIjCguznJ0J7FWyeugzlniOOt4elstghOCWdyJp7XDOCQgfoa0
- HA4+k9gFG5OCAxjX4qQ==
-X-Proofpoint-GUID: 4pPTCqZhhQI_S-9QSAn6icsOX9pPsvGe
-X-Proofpoint-ORIG-GUID: 4pPTCqZhhQI_S-9QSAn6icsOX9pPsvGe
-X-Authority-Analysis: v=2.4 cv=NZdzRGD4 c=1 sm=1 tr=0 ts=6b10d51c cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=C3Dk8TwHQYyIj7nOf9RCJw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=KKAkSRfTAAAA:8 a=EUspDBNiAAAA:8 a=0nUv2WJllfG3Lt9oZs0A:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=dawVfQjAaf238kedN5IG:22 a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_07,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 suspectscore=0 lowpriorityscore=0 priorityscore=1501
- phishscore=0 impostorscore=0 clxscore=1015 spamscore=0 bulkscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030009
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202131436.3448000-1-shuai.zhang@oss.qualcomm.com>
+
+Hi Shuai,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on bluetooth/master]
+[also build test ERROR on bluetooth-next/master linus/master v7.4-rc5 next-20261202]
+[cannot apply to linux-review/Shuai-Zhang/Bluetooth-hci_qca-Wait-for-baudrate-change-event-on-WCN6750-6855-7850-QCC2072/20261202-190933]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Shuai-Zhang/Bluetooth-hci_qca-Wait-for-baudrate-change-event-on-WCN6750-6855-7850-QCC2072/20261202-211436
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth.git master
+patch link:    https://lore.kernel.org/r/20261202131436.3448000-1-shuai.zhang%40oss.qualcomm.com
+patch subject: [PATCH v2] Bluetooth: hci_qca: Wait for baudrate change event on WCN6750/6855/7850/QCC2072
+config: i386-randconfig-1000-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203103436.SmEVip6z-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203103436.SmEVip6z-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261203103436.SmEVip6z-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+>> drivers/bluetooth/hci_qca.c:1540:8: error: use of undeclared identifier 'QCA_QCC2072'; did you mean 'QCA_QCA2066'?
+    1540 |                 case QCA_QCC2072:
+         |                      ^~~~~~~~~~~
+         |                      QCA_QCA2066
+   drivers/bluetooth/btqca.h:156:2: note: 'QCA_QCA2066' declared here
+     156 |         QCA_QCA2066,
+         |         ^
+   drivers/bluetooth/hci_qca.c:1580:8: error: use of undeclared identifier 'QCA_QCC2072'; did you mean 'QCA_QCA2066'?
+    1580 |                 case QCA_QCC2072:
+         |                      ^~~~~~~~~~~
+         |                      QCA_QCA2066
+   drivers/bluetooth/btqca.h:156:2: note: 'QCA_QCA2066' declared here
+     156 |         QCA_QCA2066,
+         |         ^
+   2 errors generated.
 
 
+vim +1540 drivers/bluetooth/hci_qca.c
 
-On 12/2/2026 7:24 PM, Vladimir Zapolskiy wrote:
-> On 12/2/26 11:59, Wenmeng Liu wrote:
->> Add an overlay for optional IMX577 integration on the Eliza CQS EVK,
->> shared by the eMMC and UFS variants. The sensor is on CCI0 I2C bus 0,
->> uses MCLK0 with its reset on GPIO8 and connects to CSIPHY0 over CSI-2.
->> The overlay enables CAMSS, CSIPHY0 and CCI0.
->>
->> Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
->> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
->> ---
->>   arch/arm64/boot/dts/qcom/Makefile                  |  4 ++
->>   .../boot/dts/qcom/eliza-evk-imx577-camera.dtso     | 84 ++++++++++++ 
->> ++++++++++
->>   2 files changed, 88 insertions(+)
->>
->> diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/ 
->> qcom/Makefile
->> index 
->> 19310879349d0d9292bd48e5da54d9938ec92deb..e50c01c66e5864ba633f34ccfe6a941282b55a32 100644
->> --- a/arch/arm64/boot/dts/qcom/Makefile
->> +++ b/arch/arm64/boot/dts/qcom/Makefile
->> @@ -16,6 +16,10 @@ dtb-$(CONFIG_ARCH_QCOM)    += apq8096sg-db820c.dtb
->>   dtb-$(CONFIG_ARCH_QCOM)    += apq8096-ifc6640.dtb
->>   dtb-$(CONFIG_ARCH_QCOM)    += eliza-cqs-evk-emmc.dtb
->>   dtb-$(CONFIG_ARCH_QCOM)    += eliza-cqs-evk-ufs.dtb
->> +eliza-cqs-evk-emmc-imx577-camera-dtbs := eliza-cqs-evk-emmc.dtb 
->> eliza-evk-imx577-camera.dtbo
->> +eliza-cqs-evk-ufs-imx577-camera-dtbs := eliza-cqs-evk-ufs.dtb eliza- 
->> evk-imx577-camera.dtbo
->> +dtb-$(CONFIG_ARCH_QCOM)    += eliza-cqs-evk-emmc-imx577-camera.dtb
->> +dtb-$(CONFIG_ARCH_QCOM)    += eliza-cqs-evk-ufs-imx577-camera.dtb
->>   dtb-$(CONFIG_ARCH_QCOM)    += eliza-mtp.dtb
->>   dtb-$(CONFIG_ARCH_QCOM)    += eliza-nothing-froggerpro.dtb
->>   dtb-$(CONFIG_ARCH_QCOM)    += glymur-asus-ascent-qn10.dtb
->> diff --git a/arch/arm64/boot/dts/qcom/eliza-evk-imx577-camera.dtso b/ 
->> arch/arm64/boot/dts/qcom/eliza-evk-imx577-camera.dtso
->> new file mode 100644
->> index 
->> 0000000000000000000000000000000000000000..6f66fd0b68414548e4b2a9a4bcaf97257368d7c2
->> --- /dev/null
->> +++ b/arch/arm64/boot/dts/qcom/eliza-evk-imx577-camera.dtso
->> @@ -0,0 +1,84 @@
->> +// SPDX-License-Identifier: BSD-3-Clause
->> +/*
->> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
->> + */
->> +
->> +/dts-v1/;
->> +/plugin/;
->> +
->> +#include <dt-bindings/clock/qcom,eliza-cambistmclkcc.h>
->> +#include <dt-bindings/gpio/gpio.h>
->> +#include <dt-bindings/media/video-interfaces.h>
->> +
->> +&camss {
->> +    status = "okay";
->> +};
->> +
->> +&camss_csiphy0_in_port {
->> +    camss_csiphy0_in_ep: endpoint {
->> +        data-lanes = <1 2 3 4>;
->> +        remote-endpoint = <&csiphy0_out_ep>;
->> +    };
->> +};
->> +
->> +&cci0 {
->> +    status = "okay";
->> +};
->> +
->> +&cci0_i2c0 {
->> +    #address-cells = <1>;
->> +    #size-cells = <0>;
->> +
->> +    camera@1a {
->> +        compatible = "sony,imx577";
->> +        reg = <0x1a>;
->> +
->> +        reset-gpios = <&tlmm 8 GPIO_ACTIVE_LOW>;
->> +        pinctrl-0 = <&cam_mclk0_default &cam0_reset_default>;
->> +        pinctrl-names = "default";
->> +
->> +        clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK0_CLK>;
->> +        assigned-clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK0_CLK>;
->> +        assigned-clock-rates = <24000000>;
->> +
->> +        dovdd-supply = <&vreg_l7b>;
->> +
->> +        port {
->> +            imx577_out_ep: endpoint {
->> +                data-lanes = <1 2 3 4>;
-> 
-> For instance note the difference, here the 'data-lanes' property is
-> justified, because the sensor supports another option of 2-lane interface.
-> 
-> And even here it may be removed, if there is a match with a selected
-> "default" hardware configuration, though I didn't check the .yaml,
-> if it is the case or not.
-> 
+  1497	
+  1498	static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
+  1499	{
+  1500		unsigned int speed, qca_baudrate;
+  1501		struct qca_data *qca = hu->priv;
+  1502		int ret = 0;
+  1503	
+  1504		if (speed_type == QCA_INIT_SPEED) {
+  1505			speed = qca_get_speed(hu, QCA_INIT_SPEED);
+  1506			if (speed)
+  1507				host_set_baudrate(hu, speed);
+  1508		} else {
+  1509			enum qca_btsoc_type soc_type = qca_soc_type(hu);
+  1510	
+  1511			speed = qca_get_speed(hu, QCA_OPER_SPEED);
+  1512			if (!speed)
+  1513				return 0;
+  1514	
+  1515			/* Disable flow control for wcn3990 to deassert RTS while
+  1516			 * changing the baudrate of chip and host.
+  1517			 */
+  1518			switch (soc_type) {
+  1519			case QCA_WCN3950:
+  1520			case QCA_WCN3988:
+  1521			case QCA_WCN3990:
+  1522			case QCA_WCN3991:
+  1523			case QCA_WCN3998:
+  1524			case QCA_WCN6750:
+  1525			case QCA_QCA2066:
+  1526			case QCA_WCN6855:
+  1527			case QCA_WCN7850:
+  1528				hci_uart_set_flow_control(hu, true);
+  1529				break;
+  1530	
+  1531			default:
+  1532				break;
+  1533			}
+  1534	
+  1535			switch (soc_type) {
+  1536			case QCA_WCN3990:
+  1537			case QCA_WCN6750:
+  1538			case QCA_WCN6855:
+  1539			case QCA_WCN7850:
+> 1540			case QCA_QCC2072:
+  1541				reinit_completion(&qca->drop_ev_comp);
+  1542				set_bit(QCA_DROP_VENDOR_EVENT, &qca->flags);
+  1543				break;
+  1544	
+  1545			default:
+  1546				break;
+  1547			}
+  1548	
+  1549			qca_baudrate = qca_get_baudrate_value(speed);
+  1550			bt_dev_dbg(hu->hdev, "Set UART speed to %d", speed);
+  1551			ret = qca_set_baudrate(hu->hdev, qca_baudrate);
+  1552			if (ret)
+  1553				goto error;
+  1554	
+  1555			host_set_baudrate(hu, speed);
+  1556	
+  1557	error:
+  1558			switch (soc_type) {
+  1559			case QCA_WCN3950:
+  1560			case QCA_WCN3988:
+  1561			case QCA_WCN3990:
+  1562			case QCA_WCN3991:
+  1563			case QCA_WCN3998:
+  1564			case QCA_WCN6750:
+  1565			case QCA_QCA2066:
+  1566			case QCA_WCN6855:
+  1567			case QCA_WCN7850:
+  1568				hci_uart_set_flow_control(hu, false);
+  1569				break;
+  1570	
+  1571			default:
+  1572				break;
+  1573			}
+  1574	
+  1575			switch (soc_type) {
+  1576			case QCA_WCN3990:
+  1577			case QCA_WCN6750:
+  1578			case QCA_WCN6855:
+  1579			case QCA_WCN7850:
+  1580			case QCA_QCC2072:
+  1581				/* Wait for the controller to send the vendor event
+  1582				 * for the baudrate change command.
+  1583				 */
+  1584				if (!wait_for_completion_timeout(&qca->drop_ev_comp,
+  1585							 msecs_to_jiffies(100))) {
+  1586					bt_dev_err(hu->hdev,
+  1587						   "Failed to change controller baudrate\n");
+  1588					ret = -ETIMEDOUT;
+  1589				}
+  1590	
+  1591				clear_bit(QCA_DROP_VENDOR_EVENT, &qca->flags);
+  1592				break;
+  1593	
+  1594			default:
+  1595				break;
+  1596			}
+  1597		}
+  1598	
+  1599		return ret;
+  1600	}
+  1601	
 
-The IMX577 driver currently only supports 4 lanes and checks the DT lane 
-configuration accordingly. Therefore, this is required.
-
-Thanks,
-Wenmeng
-
->> +                link-frequencies = /bits/ 64 <600000000>;
->> +                remote-endpoint = <&csiphy0_in_ep>;
->> +            };
->> +        };
->> +    };
->> +};
-> 
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
