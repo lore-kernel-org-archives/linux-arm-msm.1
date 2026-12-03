@@ -1,71 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269759;
-	b=ouAXBZJNyEhcXTaPFlzzk9qTH/G4a7k7LxGIRLzvPS4Ogg+K5yR+noddbORpEQLBdkDa
-	 CCp9R0P38GaJXdpn8BSLUnWdOqMOUarITu2M6e9OkU9kPfExXIzL/ov/RAkVZ6rcp1uOr
-	 Kn832HOANVRMxt3Ap2nCOk67HVByFrgYBWRntc1Z1OjEmOHSv9h8gTX6ybGrIgG0/Tksv
-	 KSqP2gW/c6NAbul+GqM+qJf3XIc8ukIz8APY9/xsmHTv/AEkwMeMXFfiI4hYpZ/BKBmUj
-	 WmaPZwv7O2nMIxXNSG73LrqX96hKEYJEkNY6xrY6gYetmBvCcNb/a7eiS+zbSlF7qog==
+	t=1796269760;
+	b=J1zJ2yXkrHsDB6tpeHjD95CIwE6H90Zaeg9uNY1dzBr8+tAtHsbq1g3NSOKEephb9R0k
+	 sqQr3S1uDYhnXfz974EWokXBkKiRTpmKidHjA3BBPpDpbYe5C2S/WUVr2yy4e4+JCw4Rw
+	 YvKg+yeHwW9LVUwZ+JWDX+RFmi2Pd/cybOmxmwLorWMJI+Gi8CuWvE41eDYW5bBVaW9iE
+	 q7wLhlT7oNV0yFHVfOXeyhfVzjntsBQzcV/L2FBWsrnLzwG6n+zfchZE1YEsKk58gbLrn
+	 rBlzLzaGSM8GvQ+1AtjmieshtQYCtc68ZOGIc6CpdY3/xB0PGYptg+ovpxZwkxJXivg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269759;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269760;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ON7Aw0JT1XaOu54+iCXXwNjAt8aa4OxwTZcWWGZ0ZaA=;
-	b=K8pSsbDCsWLQI4/i+u5EYfWPtv5uYUFCy6/LTioopo1I6kfgTCvf3q08OCuvCVVffvn1
-	 JtNbaJoDDDVvh5PbK3ofwli5nnVrWjKBdlLoy6ytX5yDXJ4ALK4rKOuya2aMvhocn/0lG
-	 A1jk+uCJlCudoQycD9jNedjWeytgqq/625zAuTPLlGx+JxTvZKxbrG46Omlf2ee9zmfKa
-	 gnnfrDVDRtBr1fxTZAR3Qx1R86Wr0vbUgMcp6GP1ET1OCSTMH4PBao0MvygCtPRYIs//j
-	 3dfKjCeZuvElMv5OEYygGjFnszkz+oPr+intkVb7a0jO3ihZIF2LdxSqKzQmHSR7n2w==
+	bh=eVIXwhAxjZfaT8NSMllFzFJM2K9zYLIDuGcfJQM0j+E=;
+	b=da2jXDDyUAEnWpUjtD5TbFCmx85gLm4CAmoWxYCoQKwOGD68FXldRF67ithwIplzXePz
+	 2JOl8HBTogZ1rFYhGvPF/J4wOs2+Ps3Yejo7XO+D97zWmnbYeDgCJ53BvuckzWYPQ/j2N
+	 sWNTx1H3/8K9L18i7FVOEgekz8pW3cfJWDFosG0Ac9xJe08LdKcfmCpIAmJrsgmbBUcY6
+	 8ysxgqpYqo78uL+qoZaS5Em9Nmk4macupB9vLxlvYrOgLUPyEyo5PTZZ/ZejAxSDWpABi
+	 lPSk+nu6GZYUZasBNv04rqTPOleh2m9Y8/dK1dc50dtgK1LoK6jXs91mrJyUkvmzeGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPLMFCIf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bPafd63q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 769D9606A687;
-	Thu,  3 Dec 2026 03:49:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59AC2606A69C;
+	Thu,  3 Dec 2026 03:49:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPLMFCIf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06EF31F00919;
-	Thu,  3 Dec 2026 03:49:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bPafd63q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 882611F0093A;
+	Thu,  3 Dec 2026 03:49:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269759;
-	bh=ON7Aw0JT1XaOu54+iCXXwNjAt8aa4OxwTZcWWGZ0ZaA=;
+	s=k20260515; t=1796269760;
+	bh=eVIXwhAxjZfaT8NSMllFzFJM2K9zYLIDuGcfJQM0j+E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DPLMFCIfe0RsOreSBKuNVscavw1bym5rX0wcE1x640ziwWcFrmHDVQYMhhL267iae
-	 8bVvJYqDwLwE0Kxygm8jYoQfZ+ITwFeJi+tfxqSrAnVuqUYKWtdMCAwxjv176PaKYy
-	 ZBuLYa0bFvaYnZjiWC854dXMOdfsJAFhvAoAUEaikTbM71VXFjevTiOzpSTxeGH1lf
-	 EWC9VwUElZySpXevtqMUh5/s9MgKJhnV0tubdejtb2dyLXUx6Z3fRAtCAvHNPaXmOY
-	 056DFJlTy5K9NxxPw3+z30oqE4ttx0MJJOKuYcmVqx1uPXlGAKOUg4Lok3X5x8yroI
-	 qO2ubtlu1XUtw==
+	b=bPafd63qQvhOZ4bu3NP60438y7Nu9VKBzF9DWHep8TmTw2DfxmCCNNl22vkYIgxhq
+	 +zaakWEjK8SZBt9JaV0+9Y2nc4UCbtx0UDQkXlfr7hbo+6H6xGc2/bcpNcFn0nVmwc
+	 mwzOHF7FS38RtyOV2blBTcGNwECMn5EtTy1IpGAsX38ClrmtIPPkFeiHsijFhLXPnN
+	 WFhk+GwsTbMsteGREFA1YD8wMb0APRsdmxUiqiNS+Q0OoxUMii5HC60RIF0E2ELfbQ
+	 z9Vkm/wsffviJXuOhYpIlf11yeddMMthEbk+Un7OQYEzpuz56k4z3IxCqTXk1gCzRx
+	 9c7yaNNM8TMjg==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Raviteja Laggyshetty <raviteja.laggyshetty@oss.qualcomm.com>,
-	Imran Shaik <imran.shaik@oss.qualcomm.com>,
-	Xueyao An <xueyao.an@oss.qualcomm.com>,
-	Sneh Mankad <sneh.mankad@oss.qualcomm.com>,
-	Monish Chunara <quic_mchunara@quicinc.com>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
-Cc: Komal Bajaj <komal.bajaj@oss.qualcomm.com>,
-	Rakesh Kota <rakesh.kota@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
-	Kumar Patro <bibek.patro@oss.qualcomm.com>,
+To: Abel Vesa <abelvesa@kernel.org>,
+	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+Cc: Taniya Das <taniya.das@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
 	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/3] arm64: dts: qcom: Mark RPM message RAM as no-memory-wc
-Date: Wed,  2 Dec 2026 21:48:46 -0600
-Message-ID: <179626972553.564856.12483502755112208181.b4-ty@b4>
+	linux-clk@vger.kernel.org
+Subject: Re: (subset) [PATCH 1/2] clk: qcom: gcc-qcs615: Fix GPLL0 AUX2 parent of CPUSS AHB RCG
+Date: Wed,  2 Dec 2026 21:48:47 -0600
+Message-ID: <179626972537.564856.10901384943219848611.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261123-rpm-memory-non-wc-v2-0-3e868b4bfa48@oss.qualcomm.com>
-References: <20261123-rpm-memory-non-wc-v2-0-3e868b4bfa48@oss.qualcomm.com>
+In-Reply-To: <20261126074024.1440367-1-vladimir.zapolskiy@linaro.org>
+References: <20261126074024.1440367-1-vladimir.zapolskiy@linaro.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -79,26 +69,25 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 23 Nov 2026 11:48:55 +0530, Vishnu Santhosh wrote:
-> The RPM message RAM is shared with other subsystems, and parts of it
-> are not accessible to the APSS. On SoCs where it is described with the
-> "mmio-sram" compatible, the SRAM driver maps it as write-combined
-> (Normal Non-cacheable) memory. This allows speculative reads into the
-> protected parts, which results in XPU violations when Linux runs at
-> EL2 (KVM with VHE), where there is no stage-2 translation. When Linux
-> runs at EL1 under Gunyah, Gunyah maps the region as Device memory at
-> stage-2, and the stricter stage-2 memory type hides the issue.
+On Thu, 26 Nov 2026 09:40:23 +0200, Vladimir Zapolskiy wrote:
+> The always-on parent data of the CPUSS AHB RCG lists GPLL0 twice, while
+> gcc_parent_map_0 describes mux input 6 as the GPLL0 AUX2 output, which is
+> modelled by the gpll0_out_aux2_div fixed divider clock, and the non
+> always-on gcc_parent_data_0 refers to it accordingly.
+> 
+> The RCG frequency table has only the XO entry, so the kernel never selects
+> the GPLL0 AUX2 input itself, however if a bootloader leaves the RCG on it,
+> then the clock framework takes GPLL0 as the parent, and the RCG rate is
+> reported twice higher than the actual one.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/3] arm64: dts: qcom: shikra: Mark RPM message RAM as no-memory-wc
-      commit: cfd161cc44d24591c96d4c81933c9fa81dbc32fe
-[2/3] arm64: dts: qcom: agatti: Mark RPM message RAM as no-memory-wc
-      commit: 9c3a8192cfc74fe4e7534501364ed9f3d68adc59
-[3/3] arm64: dts: qcom: sm6375: Mark RPM message RAM as no-memory-wc
-      commit: 9fbbc736d3e9c7bcb930b0b0546c7af367f11fe3
+[1/2] clk: qcom: gcc-qcs615: Fix GPLL0 AUX2 parent of CPUSS AHB RCG
+      commit: 32aed78d4990b18353e7811608a0ae409442d62a
+[2/2] clk: qcom: camcc-sc8280xp: Remove unused PLL2 AUX parent of MCLK RCGs
+      commit: c89917243fb82eeb5c7823ed4481793e875e34d1
 
 Best regards,
 -- 
