@@ -1,111 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796300591;
-	b=pseNCUgf3JLQblj8Vx+wM0GSSNTUzoXpx5nkU+6Ja/kd84ZEOeXD2FgwEDq6OtX3TQe3
-	 XsAd/yFKQjFvJnq+Waqzhw9FowvDAk7aNjNgt8zPGuabl0EXUkx+vanZK/CBFKXfuHLr2
-	 kLF9FNdFCihxaCnLFGyONxXYbQ5D6VnjmD+w4p4+XyygHvdM6YGmBBZXCpNuGYoSLzheA
-	 3mLIz/f2z9H1xpbZ/blNMWzCiFPj7kw87TFfHuWQfQT+esM+BThavFwUNozR9Khs3aH/1
-	 PB/ncG/kKRZwatxEa7Q48Hs23kQTAWp3FwwuLyxQNmhFnIQf8ETQrwhhIWPnEpt4lfA==
+	t=1796300598;
+	b=h4OjUju//FeRwIY/vF6udY0QSEoXL271tcn5bDc3f30M/ggD9xoZIQ2bKAvMlzzZH7jv
+	 oFpf11PU//63QeGAMwq7Eh7hseXNRKStuXLC66EQRdpc7tJ/k3OWb82cP/55rro3kyHm/
+	 WV8CtjQCeM4jY5bindNomNzqO+itWOV4/DcH1Z4WQJdMYsII0NGT3qViCTnZUYmrTCmVu
+	 BvVzs/1uJBcr0cGiit6ss6AxayRfiBeIaSDBW7/gD2/Zc4Btr7p/wD+Yt7iS1NLu3y7zV
+	 +Irm7A7l/Ic4TFKV2U9sz6NX75r23mvtJtAWSlyEgtc8n70azyqpEpkWE9dnCk+qJ7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796300591;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796300598;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=xD7HdFGParrgV54yLYp33xNog3vH236Fr3L4ZbQ5oO8=;
-	b=BG22IKqoMBRO9NphdkrHasQJtLKuH+qtLO2xDU0f8ndpfZXS65lO0sEAaHe0QgNHqh7/
-	 NoQWUTYmzD+wFvttsPj0/aOtJ0H2O41FUtwBWQwrUmK6SDmEG85bT1SzdjM5x69k0A1cr
-	 x4f4ih3Zn9d2+PxXOtZpqSn5vYJGyF2O+9ouZpqx6//Cg31z/8q+5AulLXXyqenOY/zdI
-	 /EuM+5T8jjrNxtyIdmQo7g1Xuad1iiGFWsgwyplTvDSyZKqumyQwpZYc2+QeF+4ZJj9I6
-	 H52vTVHkAJur+O0OA+nFFe5+UqIKTwID22VGYoNIk66Q66mLzkLL9+jib2nGDPSxklg==
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=YzqdJSdbWzWTWncBHwxzfrzSxQbBWD+1RSfsxlbfNVM=;
+	b=Ymv9mAuEk/b1AUqezHpV88fh0iifJK1gw8S7uEn4sbyPz8jsX2oR++VrHTz3WEPyOiVM
+	 +nuj8sCkNR9y6avSEsuWmZqLc6GYfxtfgbJ8NrmI8E+v0gIFw3pRQ10sBdd8+oLfA4Y6/
+	 R5ylMcuc8npM1itqBZwJDyaaGJbj/IkH9biUlyX8R6dUqlhZxloq76KkmO2u7gyyjyg8N
+	 W15CD2j82BSsp4WLEiGKY1+9YK5Vi4tkfG1/nzb6DPgpfJbE6HbJGqdzNWqBexg4A2R6I
+	 4XzdQHDeWn33bE0MKFjJXryauO7bsY/iNLwDyqT+uXRPETiIqHOzW5TGZ6MbaQh696A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=f3sQPvTp;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=acOuXjIM;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TzCQG5qD;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cq6nRPlU;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E33A4606A32C
-	for <linux-arm-msm@vger.kernel.org>; Thu,  3 Dec 2026 12:23:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E33A4606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FE9A606A32F
+	for <linux-arm-msm@vger.kernel.org>; Thu,  3 Dec 2026 12:23:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FE9A606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=f3sQPvTp;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=acOuXjIM
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AGE1b3603766
-	for <linux-arm-msm@vger.kernel.org>; Thu, 3 Dec 2026 12:23:10 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TzCQG5qD;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cq6nRPlU
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3BrCXR3390703
+	for <linux-arm-msm@vger.kernel.org>; Thu, 3 Dec 2026 12:23:16 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	xD7HdFGParrgV54yLYp33xNog3vH236Fr3L4ZbQ5oO8=; b=f3sQPvTp3OydA6FX
-	Xxfy9ZLkbCr2/NeDi2/rocAjKZD5jz66AT02/43irIPH+Fp16wzOiSN60wgBwpJf
-	5ZJKR/8RNlViMXf4EEHldW/CqTFs7wfNEpaMmi+MNyCVlWVPmd1dX/m1LWWGMNP0
-	h73d5sUL/NtS2u4MIu6dfeZ5xa11gjT4qQE2lNoLRRzgf+FFPNWnmOCVhc6p7Oib
-	3pDRL8O4ACWkgkEymFskraFbpm9wnirsF+kKpK8Rog9ckNpyODvYDpIVA/7OS+ZU
-	jF7/m97w2VE+QlIjBy24Rht04U2d43ebxwtQQJzO7OCo0r3kmIH1cj+RRHzTKBOY
-	2MrcSA==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb4c997p4-1
+	YzqdJSdbWzWTWncBHwxzfrzSxQbBWD+1RSfsxlbfNVM=; b=TzCQG5qDXpAZTXxk
+	nxxYMjAIZ+n3XGoGzweDwbrLGSGZD4bvLadhRj90vF4qtiAutuD8iUETtQM++7Ld
+	WUYJt10e6hzuIj+PxjJRGjEt8eZFgl0yHdn5wSIdALhNYCbWmBPbdjSSnKqZiQzt
+	SzVbGJLZ3p5bzPEe+JBPEQ+cMyLDg5bIJbIcj5f8J/fLZ2zgZQirwVWEZGeZpJcp
+	2/tyhovozyO7A/2vTG+jV/HZUS7lU4A0SDFGToqYrqjOSV04a0N3s+krecQ3LSbK
+	2t4d92mANWNSZ5eelreSYG1lmMazNhKi9KWslMokDjZtA82yVoLP4cvCBLTsQ0jn
+	Jj6CRQ==
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb7xq03hx-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 12:23:10 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b40b011aa4so8445200a91.0
-        for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 04:23:10 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 12:23:16 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b4232374d6so19242806a91.2
+        for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 04:23:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796300590; x=1796905390; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796300595; x=1796905395; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xD7HdFGParrgV54yLYp33xNog3vH236Fr3L4ZbQ5oO8=;
-        b=acOuXjIMJZ1PaWDl5TNdNNmG829uP+zODH+fSs/+XrHe6ghJk5KL8bDKdFICHZf9JZ
-         jW+/XCPd4hxDyhK7VoexSytmKXMjZiUCnjMGhCgr1n/apgEIed3G0NF5w6Z7asRCHuSB
-         GwFGYHxT9IUpOxnPzM7dv0MAqBzQcTpmyMmBfoHtAL5bEnMLIW3LeXD2apXcI+uatasB
-         GWxk4+pP/63Dvp58jfd3TOsnw4YrAWyLw5bbiHXw+RcbIPYSn93/MK+70ZdplaZKG/Jf
-         aorxatQHQI5wmfFLRxK/LMJ2iznOYSqAuwDtn0ToMF4L7tDa1J6ajvroC49QkkLGU9hz
-         X3Ww==
+        bh=YzqdJSdbWzWTWncBHwxzfrzSxQbBWD+1RSfsxlbfNVM=;
+        b=cq6nRPlU5JbdjjcK+FhbLQh3UbRfSDdR68L3nt1TbWrWTNI3GdfPmUDGRRPA7x+B/w
+         oxsJH6q6NVWeaOOdXwfF3tuSg0lEhq1cEx3o5tZPk2q599OeE0MBZ20it7xu6Q1J45ES
+         CDvjGlgkOJvjgm3wTGN/YYuh7ITCUeVeWYqjQp9RPVkCUjXNGyLNeQirqu5wP51Vtjzl
+         8mbzweA25VuqnI+n6FapAvGg8Y60f6mBet1qPm7OWGO/tjPeC04kcNMec2wBjVQiNymh
+         RJBkODDlXiGUt4I/uzNCTA+2EqjveR4YTc+jVM+i7tFtrtK+uAb0b0lsLai1GeAiygOZ
+         56Kg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796300590; x=1796905390;
+        d=1e100.net; s=20260707; t=1796300595; x=1796905395;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xD7HdFGParrgV54yLYp33xNog3vH236Fr3L4ZbQ5oO8=;
-        b=bvxITxHXT1siG7ZcUKxeKb2mZGqrEGqY8U7gQGw85CzntUTRO6xBdCZ9B5AKQR+tcb
-         lE2Y+GsK8AB9e1065gfnnIvOJd7vlqWWnmeGqk9a6xhygPHkqItwZd0XzhPBKHG22wJA
-         zWIGXMY1P5yMCmd0B0mpo+O9tuz8c3CqM12yD2sOlDIgB2JPnvl+pYFtDd5A1uV5kHn6
-         BhF+t9RQaHgR3Ob/6vTwY3SAYkNq5luG6QTwsf7i8cQCLNd/hwh6HM7H4RYhpdD29iUm
-         aerjaZ6z170tLytd/3WpQEzjKtdTi/za23amYygfpazYlgAZR6oJKCrEZuHFCgact8Nu
-         thoA==
-X-Forwarded-Encrypted: i=1; AL+hErHxTtLRm6y1KhQZJ+Mzn/JaU2i58dKQTRfuPyYzY5N1f1fKcunn/Dhb58tL0WmM488WpRYRus46Bmg4i5w2@vger.kernel.org
-X-Gm-Message-State: APuU4Z/j0LkHcdPaYjCHFLJgB7hQJot9Ej5i9x+eVYGda/YRQx4/frJ7
-	U4L+K3yklH1QEtf3Xe59AeYHEcXiwVfwtZyqHbLGgzxknHPpkp2KkjBPDJJtA6MTfHmB2zIfPWU
-	KWssUlRrO74WJuL/OytHasBYnyR7ggq683oaawJcIc63Icp3zDJNhI2ao5sb/0S11bjrF
-X-Gm-Gg: AZFdTZdnrg/j8rqOxZ334beq41MJ8JmJGLnSatalvCCte1sgOov6/o1/Dw4f17GPHWc
-	KxPbKtcvUV/xC+nTjFGJKd3r1vrGF9yVOZqOfdDkUIWi6uSo7wJytCw12GXWmAha7UvsnZ4OYma
-	G1NJ+cFIs+QK2taD8lTQFBhw03q0YrdCTBCT9dVttamsfg1EUP1OBu7PLiU7P8YHPWTlgPdSE8S
-	HmabfIdYe6Lpp82ExB+pwlRb1oj2tkVvDlZioCVssw4SLmjxWEr+t5tQEyn0Rr9Ikc0JzJCV3hy
-	y2WM0UNyGtnUKWpfwVLPXbmMPAzWAhNG63toqOiqLh0uwQ48+jppPssy2iTpQAX9ShpkUddr7qp
-	0kEZXzMOo58b/2UiJpxVW6yW3Uwp26Kqtl93nR6A9zoYug4Vo6DS3G4oyoR9RrJYAaIOdUQK/i0
-	Hka86oIw==
-X-Received: by 2002:a17:90b:3e81:b0:3b3:ff66:4097 with SMTP id 98e67ed59e1d1-3b41c92a1cdmr40942478a91.26.1796300589411;
-        Thu, 03 Dec 2026 04:23:09 -0800 (PST)
-X-Received: by 2002:a17:90b:3e81:b0:3b3:ff66:4097 with SMTP id 98e67ed59e1d1-3b41c92a1cdmr40942446a91.26.1796300588908;
-        Thu, 03 Dec 2026 04:23:08 -0800 (PST)
+        bh=YzqdJSdbWzWTWncBHwxzfrzSxQbBWD+1RSfsxlbfNVM=;
+        b=AiPw474XtteAF+Z+ec5JXpuyEfVhOemAlRQlrvBKprxunPDKGrdKS0ZBpHC/WnnaHv
+         nCxVClQGKsGbw7s5OKcA3aCuQp/F/NeAaXmWyCssZ1/mg7Eijr/DvzGRBjJzKzfRSGYv
+         rMhYqaq1FO6Z9t1Lq41qmhPQ9UIqJC6xash0hqB26oTBDDKEDpo7hhJyiBBDr97hmHmG
+         zyAAae6ny1TGp2nqgEzCBcgiiPS7a3unavcIPGF8UFgD5xHU0HGZHOOV4TaFRQ4O/urB
+         NAcOzHT3kRxHMB0/2qLPqa65J5mrnOhyf/+jZkGP8Pm0CcEGa8HQcPuJwmE/bflE7YZS
+         skvg==
+X-Forwarded-Encrypted: i=1; AL+hErH99ZFYbFGLmAQvsCtRH6yjrzAinU4NwJk7zQuSqqqGBMa9w0oDVUoXo4VbRtvbqhvuB7EMXSNt+LKfW+kY@vger.kernel.org
+X-Gm-Message-State: APuU4Z9SEVxL6BdFS8qqI0wa//tnQKpQtOn75kv0lKxNPrU+D687jeJS
+	z5+zDSgwtrvbluJ/VM4D0MpvqKqBXh2XpdZXR02vCqyqZ6QKy0UOg05t6xXM3BuxiRt9V8XzQIo
+	ZecmS1hErN4i/wIK916+/6t5jlOPR0zj+4aBKjihPF/e0TARdNyIpIcXlG6mOZdHih0ps
+X-Gm-Gg: AZFdTZfECI4qDpW80GFEPpCvm9IoRc799hcGatouUERQRMB3idw2JPPTZHgJ9wJtCwD
+	MJwpKdZs4llwGk81ODdTqtvWPYGSZa6v+kftusSkOdoE8P3dBpFM1lpglMoR6U7abszgLgeE1F9
+	uBJxJtgCryx6IL0yK8vkuWKC5u5O6sx38kUeNcAldbuJ/W+Ym/2jUJvaAjhsxIeCPbM5d+YtMdG
+	GUdDM+X55QIwFGVZ+fnnD4BbttO5oMzLQ/VFI6afu9BCSTbEJDfOgN4CZZ0fh3DXUpdtbrp6ZVd
+	ZbOcMDzL4RV3IO3EOhudZ3rLLmWrJCaByfPw/EzJ2g6wMfbZwQeM+XanXOiEnYpjK90YQ+8JpER
+	M6vGRKr7ZQL+lN55apsXOnkJQRhlXrQ8TTMNUPvwHLub6PHw4ZWXfvyjQlkb2qNWOCvdZOsLBUf
+	j4iXcj4g==
+X-Received: by 2002:a17:90b:4d89:b0:3b5:b5f3:5300 with SMTP id 98e67ed59e1d1-3b5b5f356ffmr3833947a91.17.1796300595411;
+        Thu, 03 Dec 2026 04:23:15 -0800 (PST)
+X-Received: by 2002:a17:90b:4d89:b0:3b5:b5f3:5300 with SMTP id 98e67ed59e1d1-3b5b5f356ffmr3833927a91.17.1796300594910;
+        Thu, 03 Dec 2026 04:23:14 -0800 (PST)
 Received: from hu-kuldsing-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c764a033sm4320952a91.1.2026.12.03.04.23.03
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c764a033sm4320952a91.1.2026.12.03.04.23.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 04:23:08 -0800 (PST)
+        Thu, 03 Dec 2026 04:23:14 -0800 (PST)
 From: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
-Date: Thu, 03 Dec 2026 17:52:25 +0530
-Subject: [PATCH v3 4/6] soc: qcom: ice: Add runtime PM support
+Date: Thu, 03 Dec 2026 17:52:26 +0530
+Subject: [PATCH v3 5/6] ice: Link storage consumers for runtime PM
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -117,7 +117,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-qcom_ice_pm_enable-v3-4-86f79ce468b5@oss.qualcomm.com>
+Message-Id: <20261203-qcom_ice_pm_enable-v3-5-86f79ce468b5@oss.qualcomm.com>
 References: <20261203-qcom_ice_pm_enable-v3-0-86f79ce468b5@oss.qualcomm.com>
 In-Reply-To: <20261203-qcom_ice_pm_enable-v3-0-86f79ce468b5@oss.qualcomm.com>
 To: Abel Vesa <abelvesa@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
@@ -135,215 +135,226 @@ Cc: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
         linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org,
         linux-mmc@vger.kernel.org, linux-scsi@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Authority-Analysis: v=2.4 cv=HOVWhYtv c=1 sm=1 tr=0 ts=6b115f2e cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0OSBTYWx0ZWRfX59QIf0X29nzU
+ +cYgbguu4gYS0QPJFR/cI4sfQvL3gBN/i6wEGgmjkuN4yoMWw3jxkKGub2CrignIwlgyBdNomlk
+ IfpMtFOKcSV8OGfi8da7QJLRSkiGJTI=
+X-Proofpoint-ORIG-GUID: l8CJMjr4tBnonL7rAJlLpAq51SwliXAp
+X-Proofpoint-GUID: l8CJMjr4tBnonL7rAJlLpAq51SwliXAp
+X-Authority-Analysis: v=2.4 cv=cMh1IVeN c=1 sm=1 tr=0 ts=6b115f34 cx=c_pps
+ a=RP+M6JBNLl+fLTcSJhASfg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=EUspDBNiAAAA:8 a=imgcadgUv0ZqNOYUEoUA:9 a=QEXdDO2ut3YA:10
- a=mQ_c8vxmzFEMiUWkPHU9:22
-X-Proofpoint-ORIG-GUID: fMzto76_CVZa8xTjMfrU6zMslu8JmIPF
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0OSBTYWx0ZWRfX2MZoebs+jniS
- Lj8OAhaKU69rL+QexXzc9PGxNP9ch8ZE5NmOSfDG8a2NSN9qQAmCFjE/bZUjhyeqd6+vnEycnKA
- FznADEfut1hD5Q/QgDaURpYtSp70T6w9IBHu/Tscrqa/qLGz2e5u7eS6ETPMmm/SeUEKUQP/8c6
- M8l7tgNcVMz00BptSVg3N9lpJUVMvEJNK80jtAXSmfJc5GbneFqDe+LecWWdKMmBdhYapfEyz7B
- HTK+VFPyJkgf1xDG/NcVKybQqyWsQXnugYiENy8U6poyeHTxZ2VPJMg3sFrwLo7bUCow5fMkLFk
- o4m+wZXoSILppLDepsrbUk90yVIg9f8tsCT9GnYwAMU8TZyTC8EA4aVXbcu3DV+abqUTycXLVCD
- oRDLiy6ZrvCXScM+157e0vBlwAs69a98svIyqOwQBT0wk4xTVznD36IX6iznRVbHrb0R4ukJQLQ
- kWfIImq+0Ivp5vmf6mw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0OSBTYWx0ZWRfXzarR8Rgqilq2
- H/NLVoc1aw+ydA4oeCU3DkxtQoYwoShgnpGlkrU0AHD4TlGYs5HpO9S83EktkyvuE6Of/p9gCGE
- N5kL5HgQEZR4gm7MT3f7eLA2RfRSX3k=
-X-Proofpoint-GUID: fMzto76_CVZa8xTjMfrU6zMslu8JmIPF
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=EUspDBNiAAAA:8 a=FwM6uJs7xylH7oVSeEQA:9 a=QEXdDO2ut3YA:10
+ a=iS9zxrgQBfv6-_F4QbHw:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0OSBTYWx0ZWRfX+UMzCyYUYO6w
+ AabxG1amUJcGEgOYgqi4fjtuovJV54C1oXUSWuFebES9Vo+LNoEXAsKfdhhaVQ1HHM0TQYS7ETs
+ c5f1qNMD7lwOPnIkuJX2xYiumwPiV/B0aG+2FBSgXn5nLN80gqIHXJO0KJv2oYMGy2buichkdGA
+ AsX+s/wdGxqkljmkEFQk04vCCsxnm8ia/l5FPghVvANuE9/mL69t9F+MNRbuZF8uwZDbchU5i0G
+ IdUD23LXQdiUEUwggPkLQxdEyi0FOgEnxGlqoa8gvyQ1/k5viKHpokw0EVNQVd/z3K8KWt3ODyh
+ 4LFku5PLmAadnL/9XtAi8iWnBsh0IdwNikTRfy0L+8s9gdiGAkiNmJupLVUuQKY0UPgKKZ0YA7B
+ iSIwidUBgita5r8YLwTvckn3ilzqB9dK+E+yl/WlTCn8uRKvTY4Jx/xUslk0zIrxAcrau6ikXKn
+ 1Li0EQuZituFVKDMTnQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 priorityscore=1501 impostorscore=0 lowpriorityscore=0
- phishscore=0 clxscore=1015 adultscore=0 bulkscore=0 spamscore=0
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030049
+ clxscore=1015 malwarescore=0 spamscore=0 bulkscore=0 priorityscore=1501
+ lowpriorityscore=0 phishscore=0 impostorscore=0 adultscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030049
 
-Ice driver currently enables its clocks during probe and keeps them
-prepared/enabled even after probe is complete. On targets where ICE
-exists as separate DT node and storage consumers reference it through
-"qcom,ice", leaves ICE clock voted while the system is idle.
+Create a runtime PM device link from storage consumers to ICE supplier.
+This lets the PM core control ice runtime-resume/suspend too as per
+storage consumer.
 
-To mitigate this, add runtime PM callbacks to gate the core and iface
-clocks. During probe, enable the clocks to read the ICE version/fuse
-state, and then disable clocks and mark runtime PM state as suspended.
-
-For legacy binding, keep clock ownership with the storage consumer dev
-as it created the ICE instance.
+After defining the link, qcom_ice_resume/suspend calls are not needed in
+MMC and UFS driver as PM core itself will take care and hence, drop API
+usages.
 
 Signed-off-by: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
 ---
- drivers/soc/qcom/ice.c | 73 ++++++++++++++++++++++++++++++++++++++++++--------
- 1 file changed, 62 insertions(+), 11 deletions(-)
+ drivers/mmc/host/sdhci-msm.c | 36 ++----------------------------------
+ drivers/soc/qcom/ice.c       |  4 +++-
+ drivers/ufs/host/ufs-qcom.c  | 37 ++++---------------------------------
+ 3 files changed, 9 insertions(+), 68 deletions(-)
 
+diff --git a/drivers/mmc/host/sdhci-msm.c b/drivers/mmc/host/sdhci-msm.c
+index 32b1bcba47d6..73b2851c51c5 100644
+--- a/drivers/mmc/host/sdhci-msm.c
++++ b/drivers/mmc/host/sdhci-msm.c
+@@ -1969,22 +1969,6 @@ static void sdhci_msm_ice_enable(struct sdhci_msm_host *msm_host)
+ 		qcom_ice_enable(msm_host->ice);
+ }
+ 
+-static int sdhci_msm_ice_resume(struct sdhci_msm_host *msm_host)
+-{
+-	if (msm_host->mmc->caps2 & MMC_CAP2_CRYPTO)
+-		return qcom_ice_resume(msm_host->ice);
+-
+-	return 0;
+-}
+-
+-static int sdhci_msm_ice_suspend(struct sdhci_msm_host *msm_host)
+-{
+-	if (msm_host->mmc->caps2 & MMC_CAP2_CRYPTO)
+-		return qcom_ice_suspend(msm_host->ice);
+-
+-	return 0;
+-}
+-
+ static inline struct sdhci_msm_host *
+ sdhci_msm_host_from_crypto_profile(struct blk_crypto_profile *profile)
+ {
+@@ -2145,18 +2129,6 @@ static inline void sdhci_msm_ice_enable(struct sdhci_msm_host *msm_host)
+ {
+ }
+ 
+-static inline int
+-sdhci_msm_ice_resume(struct sdhci_msm_host *msm_host)
+-{
+-	return 0;
+-}
+-
+-static inline int
+-sdhci_msm_ice_suspend(struct sdhci_msm_host *msm_host)
+-{
+-	return 0;
+-}
+-
+ static inline void sdhci_msm_ice_restore(struct sdhci_host *host)
+ {
+ }
+@@ -2956,7 +2928,7 @@ static int sdhci_msm_runtime_suspend(struct device *dev)
+ 	clk_bulk_disable_unprepare(ARRAY_SIZE(msm_host->bulk_clks),
+ 				   msm_host->bulk_clks);
+ 
+-	return sdhci_msm_ice_suspend(msm_host);
++	return 0;
+ }
+ 
+ static int sdhci_msm_runtime_resume(struct device *dev)
+@@ -2983,15 +2955,11 @@ static int sdhci_msm_runtime_resume(struct device *dev)
+ 
+ 	dev_pm_opp_set_rate(dev, msm_host->clk_rate);
+ 
+-	ret = sdhci_msm_ice_resume(msm_host);
+-	if (ret)
+-		return ret;
+-
+ 	spin_lock_irqsave(&host->lock, flags);
+ 	host->runtime_suspended = false;
+ 	spin_unlock_irqrestore(&host->lock, flags);
+ 
+-	return ret;
++	return 0;
+ }
+ 
+ static int sdhci_msm_restore(struct device *dev)
 diff --git a/drivers/soc/qcom/ice.c b/drivers/soc/qcom/ice.c
-index beeaa6708206..ea4a79c98b23 100644
+index ea4a79c98b23..1fe1f1bb21c9 100644
 --- a/drivers/soc/qcom/ice.c
 +++ b/drivers/soc/qcom/ice.c
-@@ -16,6 +16,7 @@
- #include <linux/of.h>
- #include <linux/of_platform.h>
- #include <linux/platform_device.h>
-+#include <linux/pm_runtime.h>
- #include <linux/xarray.h>
+@@ -725,7 +725,9 @@ static struct qcom_ice *of_qcom_ice_get(struct device *dev)
+ 			return ice;
+ 	}
  
- #include <linux/firmware/qcom/qcom_scm.h>
-@@ -316,7 +317,7 @@ int qcom_ice_enable(struct qcom_ice *ice)
+-	link = device_link_add(dev, &pdev->dev, DL_FLAG_AUTOREMOVE_SUPPLIER);
++	link = device_link_add(dev, &pdev->dev, DL_FLAG_PM_RUNTIME |
++			       DL_FLAG_RPM_ACTIVE |
++			       DL_FLAG_AUTOREMOVE_SUPPLIER);
+ 	if (!link) {
+ 		dev_err(&pdev->dev,
+ 			"Failed to create device link to consumer %s\n",
+diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
+index 6afb8498b8c2..2e65b55f1405 100644
+--- a/drivers/ufs/host/ufs-qcom.c
++++ b/drivers/ufs/host/ufs-qcom.c
+@@ -223,22 +223,6 @@ static int ufs_qcom_ice_init(struct ufs_qcom_host *host)
+ 	return 0;
  }
- EXPORT_SYMBOL_GPL(qcom_ice_enable);
  
--int qcom_ice_resume(struct qcom_ice *ice)
-+static int qcom_ice_enable_clocks(struct qcom_ice *ice)
+-static inline int ufs_qcom_ice_resume(struct ufs_qcom_host *host)
+-{
+-	if (host->hba->caps & UFSHCD_CAP_CRYPTO)
+-		return qcom_ice_resume(host->ice);
+-
+-	return 0;
+-}
+-
+-static inline int ufs_qcom_ice_suspend(struct ufs_qcom_host *host)
+-{
+-	if (host->hba->caps & UFSHCD_CAP_CRYPTO)
+-		return qcom_ice_suspend(host->ice);
+-
+-	return 0;
+-}
+-
+ static int ufs_qcom_ice_keyslot_program(struct blk_crypto_profile *profile,
+ 					const struct blk_crypto_key *key,
+ 					unsigned int slot)
+@@ -327,16 +311,6 @@ static int ufs_qcom_ice_init(struct ufs_qcom_host *host)
+ 	return 0;
+ }
+ 
+-static inline int ufs_qcom_ice_resume(struct ufs_qcom_host *host)
+-{
+-	return 0;
+-}
+-
+-static inline int ufs_qcom_ice_suspend(struct ufs_qcom_host *host)
+-{
+-	return 0;
+-}
+-
+ static void ufs_qcom_config_ice_allocator(struct ufs_qcom_host *host)
  {
- 	struct device *dev = ice->dev;
+ }
+@@ -829,7 +803,7 @@ static int ufs_qcom_suspend(struct ufs_hba *hba, enum ufs_pm_op pm_op,
+ 		usleep_range(10000, 11000);
+ 	}
+ 
+-	return ufs_qcom_ice_suspend(host);
++	return 0;
+ }
+ 
+ static int ufs_qcom_resume(struct ufs_hba *hba, enum ufs_pm_op pm_op)
+@@ -859,25 +833,22 @@ static int ufs_qcom_resume(struct ufs_hba *hba, enum ufs_pm_op pm_op)
+ 		ufshcd_readl(hba, UFS_MEM_ICE_CFG);
+ 	}
+ 
+-	return ufs_qcom_ice_resume(host);
++	return 0;
+ }
+ 
+ static int ufs_qcom_fw_managed_suspend(struct ufs_hba *hba, enum ufs_pm_op pm_op,
+ 				       enum ufs_notify_change_status status)
+ {
+-	struct ufs_qcom_host *host = ufshcd_get_variant(hba);
+-
+ 	if (status == PRE_CHANGE)
+ 		return 0;
+ 
+ 	pm_runtime_put_sync(hba->dev);
+ 
+-	return ufs_qcom_ice_suspend(host);
++	return 0;
+ }
+ 
+ static int ufs_qcom_fw_managed_resume(struct ufs_hba *hba, enum ufs_pm_op pm_op)
+ {
+-	struct ufs_qcom_host *host = ufshcd_get_variant(hba);
  	int err;
-@@ -333,6 +334,24 @@ int qcom_ice_resume(struct qcom_ice *ice)
- 		clk_disable_unprepare(ice->core_clk);
+ 
+ 	err = pm_runtime_resume_and_get(hba->dev);
+@@ -886,7 +857,7 @@ static int ufs_qcom_fw_managed_resume(struct ufs_hba *hba, enum ufs_pm_op pm_op)
  		return err;
  	}
-+
+ 
+-	return ufs_qcom_ice_resume(host);
 +	return 0;
-+}
-+
-+static void qcom_ice_disable_clocks(struct qcom_ice *ice)
-+{
-+	clk_disable_unprepare(ice->iface_clk);
-+	clk_disable_unprepare(ice->core_clk);
-+}
-+
-+int qcom_ice_resume(struct qcom_ice *ice)
-+{
-+	int err;
-+
-+	err = qcom_ice_enable_clocks(ice);
-+	if (err)
-+		return err;
-+
- 	qcom_ice_hwkm_init(ice);
- 
- 	err = qcom_ice_wait_bist_status(ice);
-@@ -348,14 +367,23 @@ EXPORT_SYMBOL_GPL(qcom_ice_resume);
- 
- int qcom_ice_suspend(struct qcom_ice *ice)
- {
--	clk_disable_unprepare(ice->iface_clk);
--	clk_disable_unprepare(ice->core_clk);
- 	ice->hwkm_init_complete = false;
-+	qcom_ice_disable_clocks(ice);
- 
- 	return 0;
  }
- EXPORT_SYMBOL_GPL(qcom_ice_suspend);
  
-+static int qcom_ice_runtime_resume(struct device *dev)
-+{
-+	return qcom_ice_resume(dev_get_drvdata(dev));
-+}
-+
-+static int qcom_ice_runtime_suspend(struct device *dev)
-+{
-+	return qcom_ice_suspend(dev_get_drvdata(dev));
-+}
-+
- static unsigned int translate_hwkm_slot(struct qcom_ice *ice, unsigned int slot)
- {
- 	return ice->hwkm_version == QCOM_ICE_HWKM_V1 ? slot : slot * 2;
-@@ -579,6 +607,7 @@ static struct qcom_ice *qcom_ice_create(struct device *dev,
- 					void __iomem *base)
- {
- 	struct qcom_ice *engine;
-+	int err;
- 
- 	if (!qcom_scm_is_available())
- 		return ERR_PTR(-EPROBE_DEFER);
-@@ -599,25 +628,31 @@ static struct qcom_ice *qcom_ice_create(struct device *dev,
- 	 * Legacy DT binding uses different clk names for each consumer,
- 	 * so lets try those first. If none of those are a match, it means
- 	 * the we only have one clock and it is part of the dedicated DT node.
--	 * Also, enable the clock before we check what HW version the driver
--	 * supports.
- 	 */
--	engine->core_clk = devm_clk_get_optional_enabled(dev, "ice_core_clk");
-+	engine->core_clk = devm_clk_get_optional(dev, "ice_core_clk");
- 	if (!engine->core_clk)
--		engine->core_clk = devm_clk_get_optional_enabled(dev, "ice");
-+		engine->core_clk = devm_clk_get_optional(dev, "ice");
- 	if (!engine->core_clk)
--		engine->core_clk = devm_clk_get_optional_enabled(dev, "core");
-+		engine->core_clk = devm_clk_get_optional(dev, "core");
- 	if (!engine->core_clk)
--		engine->core_clk = devm_clk_get_enabled(dev, NULL);
-+		engine->core_clk = devm_clk_get(dev, NULL);
- 	if (IS_ERR(engine->core_clk))
- 		return ERR_CAST(engine->core_clk);
- 
--	engine->iface_clk = devm_clk_get_optional_enabled(dev, "iface");
-+	engine->iface_clk = devm_clk_get_optional(dev, "iface");
- 	if (IS_ERR(engine->iface_clk))
- 		return ERR_CAST(engine->iface_clk);
- 
--	if (!qcom_ice_check_supported(engine))
-+	err = qcom_ice_enable_clocks(engine);
-+	if (err)
-+		return ERR_PTR(err);
-+
-+	if (!qcom_ice_check_supported(engine)) {
-+		qcom_ice_disable_clocks(engine);
- 		return ERR_PTR(-EOPNOTSUPP);
-+	}
-+
-+	qcom_ice_disable_clocks(engine);
- 
- 	dev_dbg(dev, "Registered Qualcomm Inline Crypto Engine\n");
- 
-@@ -753,6 +788,7 @@ static int qcom_ice_probe(struct platform_device *pdev)
- 	unsigned long phandle = pdev->dev.of_node->phandle;
- 	struct qcom_ice *engine;
- 	void __iomem *base;
-+	int err;
- 
- 	guard(mutex)(&ice_mutex);
- 
-@@ -771,6 +807,15 @@ static int qcom_ice_probe(struct platform_device *pdev)
- 		return PTR_ERR(engine);
- 	}
- 
-+	platform_set_drvdata(pdev, engine);
-+	pm_runtime_set_suspended(&pdev->dev);
-+
-+	err = devm_pm_runtime_enable(&pdev->dev);
-+	if (err) {
-+		xa_store(&ice_handles, phandle, ERR_PTR(err), GFP_KERNEL);
-+		return err;
-+	}
-+
- 	xa_store(&ice_handles, phandle, engine, GFP_KERNEL);
- 
- 	return 0;
-@@ -790,12 +835,18 @@ static const struct of_device_id qcom_ice_of_match_table[] = {
- };
- MODULE_DEVICE_TABLE(of, qcom_ice_of_match_table);
- 
-+static const struct dev_pm_ops qcom_ice_pm_ops = {
-+	RUNTIME_PM_OPS(qcom_ice_runtime_suspend, qcom_ice_runtime_resume, NULL)
-+	SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, pm_runtime_force_resume)
-+};
-+
- static struct platform_driver qcom_ice_driver = {
- 	.probe	= qcom_ice_probe,
- 	.remove	= qcom_ice_remove,
- 	.driver = {
- 		.name = "qcom-ice",
- 		.of_match_table = qcom_ice_of_match_table,
-+		.pm = pm_ptr(&qcom_ice_pm_ops),
- 	},
- };
- 
+ static void ufs_qcom_dev_ref_clk_ctrl(struct ufs_qcom_host *host, bool enable)
 
 -- 
 2.34.1
