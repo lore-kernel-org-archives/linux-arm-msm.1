@@ -1,135 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796298044;
-	b=hQvPVffdMXJVSRzMPYtidgsYtXbESVeHFYYrGgijt7B4rPv1IlJGD+SXjxbaOCYTbWUm
-	 QQs1V/1PVzVphdxH0JHJSn9tOp5s1bwbEkd5vmXsFfS1BNqIwjO7+SO0u2G+t1R9EELDm
-	 5DJFdcTRmEuIUXna2+8O7DkcqjZsbn19ljIbVDhFZnAG7Znmo2PQH5VaRSKMZlVW2VbKM
-	 QXeZKs/s8C7B0lVoKLLoiaJKp1COsqNoiFMEwEK68T56R1c1hEkYx02cQk8HBzdBWSC9b
-	 hj7Er15SaWj68TToPg5HCAMsH2D+pR00BiQVf0FAOF8dhDyisioR6dudTwuWl4sUhSg==
+	t=1796298263;
+	b=a2YyRDY6yPJYiT6XL+yOkwgCIcmavzIt+F+Yp0F5yR3fVX7ichfzD2EaFsNeOpgD1D/u
+	 D8FhV1aGdm5aYNTqHF/0GDaowbq2Qw1XHfc4DYsQxUUZ0fFcfFQTUMb88A3TNI+Uxk07d
+	 r9Txqns876o8Z3feCRcqdtk2OA6RuZq7DEG8zeKQx1xsX/zQE39v/mW2Ify8p7F0ruhp/
+	 qxNTb+PytinXJ4+a2F9CYcRGxptiSf5GEw8vDhDR2CfHDc3WSKgLUhLPfSR/U3sOHPZG0
+	 yqurp/8G5QQyRIyqO5fhd79Ag65EmPyfckuGIt2GKgux5dSlyUwLHJRjMkMJRig261Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298044;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Zd4vV92mu/L3oIuoiKX2nzpiuGVYRnF5rMypsmrqyR4=;
-	b=G+LhU+AZpoXVGVDphe2TxTvNgIPgeUdCdtkdlJILcE7o1CdEeZWDHIQjATmV+jYGdRPU
-	 8ilNY7PK0rZhc2a9dV3MbHbWuiN4pICcJ6BKplet/io/Ku1vMys5WFgl/MGxbJu3qvVL6
-	 8oN1t+ReHk30QeHpnNIdnwK/Rp9Rwq/q/Rl0wUyaNmMYqtAy+yC7VbHrw0VxgXotV04d9
-	 L6b/8yLHNuVI7hFaz1o9hNxLgl1kwc8UgJ6kR42koFkSdP9qk/XjDMaQImsjEOou2Z0kO
-	 ZjVEv1ZNxhYvTNpGLf2JsKxLlWwTqqLSNnYuh2rDA+kfgC6bFums5KPdb7+PR8LzTfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298263;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=dwTXasgsBzo1vMlfy0bYWFhiaaJM9XFZ6bmEwvNrPjk=;
+	b=s8Pfee5vKd0LoXbsce68BvzoQX+i1nEuAsdU6J0FfU/iy3pRdBkm37COtrYpjJSnwG4p
+	 0dyUzutzsXEkBefP0ONMm0K/zRTBusV3+5P0n2leSF9reEIkiC3h3vD6snsnH9O7DhMwi
+	 6jGjhkKfRAoxUp0T+GhUONxVborh0k9gj7hq/bfSlrHDOr1cgRKm+g3XhNhiTHk/SxzS1
+	 cb+yW4XYo9zeQ+ZhBoCYM54Yn06GsYuOBXN9+Dakv1IV3xDcl8D4d7XwzGQ/qJVHc6YFc
+	 I9a61Cz49Ed5fLCd3dC7HZSlP7RhzljaahW6roEsdYFKnOGiz7OcmxkSrozuyBS7YyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NtByoTT2;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=G4KzJtc4;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mvbJjPAn;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71E2A606A32D
-	for <linux-arm-msm@vger.kernel.org>; Thu,  3 Dec 2026 11:40:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71E2A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BEEB606A32C;
+	Thu,  3 Dec 2026 11:44:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BEEB606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NtByoTT2;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=G4KzJtc4
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AG6O41873604
-	for <linux-arm-msm@vger.kernel.org>; Thu, 3 Dec 2026 11:40:43 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=Zd4vV92mu/L3oIuoiKX2nzpi
-	uGVYRnF5rMypsmrqyR4=; b=NtByoTT2zF+ggb20vqPJQaaNj9CHMkdeCN3Y5XOP
-	CunWY0V/CwraI8AeL6jZxiE4y9W0DkF8HUHqq6SsNKctkeYe2rYaj8Chuvg/tK5d
-	hIbLu+6W02NmJ5xgqqduaPivu8lErV4Aw+WILpH3678nl8WjoirEk0BmKpOd84wi
-	S3ADAGVL3Q6Q+FuinTZZtaYudIXCj+6rKFYcIssSwqBdvM6HQ1Z7T3KRWMlUfybi
-	Kk4uP7vKcsxWvELE/6x60bWYQ/PbmyQjm6UIeOt28gBx98Q7u2W6CC8YlvCpZw7e
-	YrH4io6185Hd4lihQaWZw79I5FkVSeITxbX82VqE3aybyw==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb3f2986u-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 11:40:43 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-3846d5f54c1so15472086eec.1
-        for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 03:40:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mvbJjPAn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796298043; x=1796902843; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Zd4vV92mu/L3oIuoiKX2nzpiuGVYRnF5rMypsmrqyR4=;
-        b=G4KzJtc4P3dDUUHl6zffiyj3vK3/h27nG5IhE53FrfGhTi4ExqRlbDdQGHWGM4L/QT
-         UyGy0WRfifRgzLZUrvnd3ZeVuPVok8Tr2EDZq4MPUW21mxnqd1iazVGG0zWmcNPkUb5J
-         nVYNPwa8zkc8Gx4+CDq5KlWIrdwEk1nwWk5M1VnzVAw3yKsm3wkjw/Hvksd7B5SIuRBJ
-         EO4gMiHyOmroyUHRkIIBAo6nNcqAw92gH1VvLCb4YbAV4WKVMlUe5fGDnFhtedjkBXTQ
-         oFuL9+UoFxrZ+JdMVBfV+tM8QBupEz2zCP2G9TVB3wyUpDSW5zbSF0Tkq59o7+AhmoHC
-         7AXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796298043; x=1796902843;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Zd4vV92mu/L3oIuoiKX2nzpiuGVYRnF5rMypsmrqyR4=;
-        b=C2Ws3iongezOVJZt1KMvL2xjcNrSsVChkxQ8zaDc3J4YY7eqlFHC65hmDLABeZyzkL
-         iKuRLV3b2Li3l0BLYSFB3zDFmnxxWUHQTbkft9ovfeCbc4XuI8LoIe45RYIuPeeId9wR
-         xCe9Q5AsNTXPJMw8ocMsBghgFmETlZ+GtHCzqc7jU7aMKmeEU/TyEf3rCuDAXOxvHb8I
-         wXgunrsqSFZIAtb1mN0JToQjt3novMjMZaANVlUqnAGDboAXpzcvr1b1eGLHFpPjw2Aj
-         RORwGk9NXs6TiWpLs2juktkGQ6Eo1sJ6B8YFaLNaLyB+b9enNJy7t4z230yGJ7BleARO
-         1axQ==
-X-Forwarded-Encrypted: i=1; AL+hErGfm7RDeLj5iobsHxEkmjLtSUFik7q4vj63YWmYH916xWzvoa4rQ6VC6L+qSTbeD8vqdqz+1bWEySk2uE38@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ALhFWT2PUvg4DroaOXnE+FDcuucBYwpBHE2T6QcvGP/1AuHz0
-	9dSMzAXRRWiv/KoVd5Mni34Cr6U4BZdM2wSKWi27nqsvqVxcyvAm5MyowtuYiq2mv+E5eg4S+k7
-	wja3kDn/7uSUZ2XTKd0Ld6pg2lUO0aGqZqor/nRi4dRwKDahEJiiprm+giklmF1/shAMTFMMvoL
-	0ZfOU=
-X-Gm-Gg: AZFdTZdV07yNM4F2qNK5Tq/8CJyasUfUZheLZqtY445Qruyi4xGkexGdezxo3P5DaSJ
-	YuXrBqQy2VPrQ2kAnXPnfmqep1loO+TWG9tPAm4lQT/ESs2wj5o/tlNX/tlp+aRngqj0OltJvHT
-	a5VZCcgneEMrVH6BCrnr+nOu6FnGQJ6Cmx+DFs8djItNjyBg70qPmW2ZoXBQb8lANG2zSBpAnzh
-	7KJWkOMH/Omc2UKPqF0F6FPZDBV9OnFyaXO+Zf7+S27Av+aL/MhSBPgfaOKMKUIWlQTNRbZ966T
-	GnDxO3n0Nc/JhZqTDZr5wuEL9ACjT8vW5xVw5P2bmLTMBXchuEfkgngQuOxsUmztHNmk9Jd+TBp
-	Qi5ro+Hrr9pwNt2Xnx64zDxDKEgmflxxQop4hTSjKHfUo7rarSM8I+QKmYwQ6aMaWLJL2p2U6gb
-	ZguVXfYAZFQYgJCNkxNrQH/g==
-X-Received: by 2002:a05:7301:1408:b0:387:490c:a366 with SMTP id 5a478bee46e88-387490cb58amr615026eec.41.1796298042771;
-        Thu, 03 Dec 2026 03:40:42 -0800 (PST)
-X-Received: by 2002:a05:7301:1408:b0:387:490c:a366 with SMTP id 5a478bee46e88-387490cb58amr615015eec.41.1796298042266;
-        Thu, 03 Dec 2026 03:40:42 -0800 (PST)
-Received: from hu-petche-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3866f299d0bsm113489084eec.19.2026.12.03.03.40.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 03:40:41 -0800 (PST)
-Date: Thu, 3 Dec 2026 03:40:39 -0800
-From: Peter Chen <peter.chen@oss.qualcomm.com>
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Johan Hovold <johan@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
-        Udipto Goswami <udipto.goswami@oss.qualcomm.com>,
-        Jack Pham <jack.pham@oss.qualcomm.com>,
-        Pratham Pratap <pratham.pratap@oss.qualcomm.com>,
-        Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>,
-        Prashanth K <prashanth.k@oss.qualcomm.com>,
-        Elson Serrao <elson.serrao@oss.qualcomm.com>,
-        "cros-qcom-dts-watchers@chromium.org" <cros-qcom-dts-watchers@chromium.org>,
-        "linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>,
-        "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
-        "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 0/1] usb: dwc3: qcom: Keep wakeup option default off
-Message-ID: <axFVN1Hexh9T9WmH@hu-petche-lv.qualcomm.com>
-References: <20261110092157.2989350-1-peter.chen@oss.qualcomm.com>
- <avUMs981FKk7Kr3a@vbox>
- <avV0Y5dLG0HOD1ny@hu-petche-lv.qualcomm.com>
- <awT8VH-ZccQXmw-G@vbox>
- <awZoaJ6Wlfuxvuit@hu-petche-lv.qualcomm.com>
- <axDSf7Fdaht9Qd9D@vbox>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796298263; x=1827834263;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=dwTXasgsBzo1vMlfy0bYWFhiaaJM9XFZ6bmEwvNrPjk=;
+  b=mvbJjPAnETtvHjXTPf3hPP+a7im9PouM2cGNl7F0qed1/JoYOIGtGCcn
+   +y6ErYd+qsMdqC7J3Po8DgGBOCZjvXWFvF9/fZ8RalIpy5RlqNRe1aTbM
+   9FKCDNKWpUJAumxkgFUgK9Va8s6p0TLO7jkMqu89ZFNpUa+Ey5Bk3pP4Z
+   hWf3AGYaTaNyzRafluplbotmQa9m2nfQKrOHg6NW92hfLiRIo0WOmzE1R
+   5KCZdc26/U0z0BBHCm3pftB2cOW6mL46+x+f0P0wEM3owp6vQvEGsDq4b
+   xIIFp94AAE6BJa9cPQpTrlhOerOe+LO96jiCEsINArb3NcWByemg3iloT
+   w==;
+X-CSE-ConnectionGUID: AAa7NYi9Q6Sz+PTUbArPgg==
+X-CSE-MsgGUID: gP8X+LpeTVemul3N+hkWBA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5165704"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5165704"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:44:23 -0800
+X-CSE-ConnectionGUID: xTC8IWlGT1W461+X9lUwQA==
+X-CSE-MsgGUID: S56x2cTmR76qHjDBomEc0Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="14186897"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:44:20 -0800
+Date: Thu, 3 Dec 2026 13:44:18 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Lee Jones <lee@kernel.org>
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>,
+	Jonathan Cameron <jic23@kernel.org>, linux-arm-msm@vger.kernel.org,
+	linux-iio@vger.kernel.org
+Subject: Re: [PATCH v3 2/3] iio: adc: qcom-spmi-adc5-gen3: Reject empty reg
+ property in probe
+Message-ID: <axFWEn9XpzXGD7FH@ashevche-desk.local>
+References: <cover.1796242847.git.lee@kernel.org>
+ <d9bad47b19f3a0401f3a9c460b385321b711686a.1796242847.git.lee@kernel.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -141,105 +86,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axDSf7Fdaht9Qd9D@vbox>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0NiBTYWx0ZWRfX5emvqYMGw6dA
- BIMGuzCAOP/1F6YSHUFPXnsYFHPthQsnV8lma2b3EYBpz0wilxDOK2T4+IgUo9W7bzBQ3E09Y7A
- VCcspcoQfmln70Sf+tatdzzBM5l0sE7i5kMJJdtLmdArTpGv1Ijyd47dPFoO5nJXA5T9+TBJKR/
- c6rs14Jf8cefbzOnJall8f053atAR34jMHmvtzxh/4nXL4s9PlrFjNBgtrEaN9YkUWLoi1kidbX
- 024n6hbEwNTeulFEGGLEgoeLOsaTK4VkJxUlN4hvXoJgKzIAe9uteLpdleqO1KejWcfq2at/pOu
- ApOBdbtUFJusgkDjx6IdCbQX2Y+wdnQ9LZc1OCIQ6crbLXlDf5NYyjTZP+FzgOIbmVD+opUUi9g
- PxNoYs8ny8NTFykzpBKonELM73TUfJ9nh0xkQ/sESE+U5P6UiuiwME63pUqh2YbN8MJc0OZ3/Uw
- WOp7SHm1iJHTWgu/9KQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0NiBTYWx0ZWRfXy6//VJrnI//V
- X0oL32Ix+5T0JqiZirN4IVyqEhJImWMlyS9b6Osw645sd0L53U8zzXCDus27t8PqaqswPnaIBZX
- Sp4RQqxITPHiemcKDAZu4lgV1c6B1WM=
-X-Proofpoint-ORIG-GUID: i0T-pOGcDE7QtJsc391V58QM_wbenv9f
-X-Proofpoint-GUID: i0T-pOGcDE7QtJsc391V58QM_wbenv9f
-X-Authority-Analysis: v=2.4 cv=QYPzLcbv c=1 sm=1 tr=0 ts=6b11553b cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=WU5iSnaOKphyWlRbLPIA:9 a=CjuIK1q_8ugA:10 a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 lowpriorityscore=0 phishscore=0 clxscore=1015
- impostorscore=0 malwarescore=0 adultscore=0 bulkscore=0 spamscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030046
+In-Reply-To: <d9bad47b19f3a0401f3a9c460b385321b711686a.1796242847.git.lee@kernel.org>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On 26-12-03 02:41:47, Thinh Nguyen wrote:
-> On Tue, Nov 24, 2026, Peter Chen wrote:
-> > On 26-11-24 03:11:17, Thinh Nguyen wrote:
-> > > On Thu, Nov 12, 2026, Peter Chen wrote:
-> > > > When talking about whole system wakeup chain for USB:
-> > > > dwc3 -> xhci-plat -> roothub -> downstream device
-> > > > it usually depends on user program (per user option), but not bind to
-> > > > kernel driver, considering some situations that USB device are disconnected
-> > > > and re-connected, its wakeup option may need to re-set, and one typical
-> > > > solution is enable wakeup options before system suspend.
-> > > 
-> > > I see. Looks like dwc->sys_wakeup is already false since
-> > > device_init_wakeup() is called after dwc3_core_probe(). Can we fix that
-> > > separately so xhci follows power/wakeup at suspend?
-> > > 
-> > 
-> > Sure, but first, we need to align what behaviours we want:
-> > 1. Who decides dwc3 core has wakeup capabilities?
-> > dwc3 core or glue layer driver?
+On Wed, Dec 02, 2026 at 08:21:11PM +0000, Lee Jones wrote:
+> If a firmware node supplies an empty reg property,
+> device_property_count_u32() returns 0, which passes the negative error
+> check in adc5_gen3_probe() and leaves num_sdams set to 0.  Subsequent
+> zero-length allocations return ZERO_SIZE_PTR, which is then dereferenced
+> when requesting the VADC SDAM interrupt, and num_sdams * 8 - 1 wraps in
+> unsigned comparisons when counting TM channels.
 > 
-> Glue driver since it depends on the platform.
-> 
-> > 2. How to decide dwc3 core has wakeup capabilities?
-> > Has wakeup capabilities by default (xhci/cadence/chipidea) or depends on
-> > DT/ACPI firmware setting like "wakeup-source" property?
-> 
-> It should be up to the glue driver.
-> 
-> > 3. Default on or off for wakeup option (value for power/wakeup)
-> 
-> It should be up to each platform. For qcom, it's up to you and Bjorn.
-> 
-> > 4. xhci-plat has wakeup capabilities by default, we only need to
-> > set its wakeup option as default on if dwc3 core does the same thing
-> > for question 3.
-> > 
-> 
-> The xhci should follow controller's power/wakeup setting at suspend. We
-> can do a check before suspend in pm_prepare(), perhaps something like
-> this (not tested):
-> 
-> int dwc3_pm_prepare(struct dwc3 *dwc)
-> {
-> 	...
-> 	if (dwc->xhci)
-> 		device_set_wakeup_enable(&dwc->xhci->dev,
-> 				device_may_wakeup(dwc->sysdev));
-> 	...
-> }
+> Return -ENOENT when device_property_count_u32() reports zero elements.
 
-Good suggestion, and I tested it works.
-
-If both wakeup capability and wakeup option are decided by glue layer,
-there is no reason dwc->sys_wakeup existed for dwc3 core, and there is
-no glue layer user for that. But there are behaviour changes, I am not
-sure if there is a regression.
-
-- At host mode: anything the user writes to xhci's own power/wakeup is
-overwritten at every prepare. Before, it could be set independently of the parent.
-
-- At device mode, current wakeup option depends on whether gadget start/stop
-or without binding gadget driver. If delete dwc->sys_wakeup, it
-totally depends on glue layer. For commit f9aa41130ac6 ("usb: dwc3: Properly set
-system wakeup"), it describes a bug of enabling wakeup when gadget driver
-is not bound, it seems some other places enable wakeup option, and read dwc3 wakeup
-option, do some settings later. So, I am afraid there may be regression
-for platforms which set wakeup option default on and rely on dwc3 gadget driver
-disable it.
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 
 -- 
+With Best Regards,
+Andy Shevchenko
 
-Thanks,
-Peter Chen
+
