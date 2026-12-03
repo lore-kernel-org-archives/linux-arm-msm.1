@@ -1,113 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796342160;
-	b=3Y55XMr8mkaGg8eToztxbtO8jAAKYyy2v4MMzRRatBnGzdHqtGDlvfmmVynAtX6395H5
-	 srkExHIm3/5k9KELum/ZWl3HGsrBv/vrx4JPb0JdnXnQvb+3HJ9nNWNWqeLvD7VUWwyD6
-	 +I2iA9AiQplKbC+4/+QBRSXyYvQBTogNLsAe/3zxyyyHYSFBddFQ1PCDSaBfUwJzYncP7
-	 5MtQCtb4UV4phZr1qR2kxqq1ePuee29qMGf0WoRq8nq+oDqARO4VTTipZ/LWiTVjHCkcI
-	 /UR6WycmBCOgnLElfFSOSAAuMM96PVqCVDtLiry5j2asSS2EEffdE07Wa/7KLi78/Bg==
+	t=1796342162;
+	b=4Hav/AoC/MpQAOx2P3bdXqNCeHELkPFYtxKH5n54WsUT2h64XUWXIlyzDymFt7XTDeG9
+	 ccShDgnZEyreu0Mj87bHidFE88bsMlG5t0L21iNnwmlGbEVVGCVXPW+aN8XRMJgk8NLjY
+	 lHyFGoqBQ6hxUwIQSBcammRBKNcnVTa6xc21nQIs/P0lY/j8mQZZZun8elk7QZA7Wm/I3
+	 mdnfKnVW/QCcKzBN9C8x2JrmBpoCUPl9pR5zyIuodrdA6JkI87P2gP7cdBWom+eV915BD
+	 YhDzI5ay/3drGj/LhH0eeDJgE7koyKe79hnwL0f25eVTFbxJ3ZnJS3PC07AZbY5Ybtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796342160;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796342162;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=DUBNu9eBkMpMGMfk+YcSZoTMuQge9+qL44WCBwTj5Sk=;
-	b=zgMNcRS7uxbt96VrykeZGJ9+83Ac1y1q4PWof8JyRoRRe20EoLoC6Kar/Y3cpSf70rtI
-	 Z74OqRQepY47l5Arj9KaIRnRLVp6Kz9BOyipIjDnXhxwQnZDcV0wRL0wLH+fu41p00OO3
-	 n5yKzcILVUdQiGYQfL8AQcjLw/Yap4KeQT8dqvU/PxGR/toYXjoV9Q8gFb4Fz5Gyjf8o2
-	 RAQa1bAONO3wbbKIPwz+ceur++8ilrJRxBLEg/2VQuz6h5v02NLlIDhEzmJKyceyoXh8w
-	 OgK+WH1PV7saQ+WZGDPSZTosXRy4dr/fPV4x/hcv/aVUQCoK15RHHuex2TGnvu0OGPQ==
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=ug55ptDrOQC0PotL28ZPonrD6VDY36rLarz5e7C18wA=;
+	b=sG7hrZ7OrNEQCDeDkJF5w46LBelmjtaHO7YWSmRVTbfgKwu1HH0p8lIgPpXB1q20CDS6
+	 z2VlcF+RDMD68FuJxGDu3vTxKSqbIS0RM1anAzbxBJlEj90nr6hT0oBImilPMwEKmnlw2
+	 Y3S0ahgcGtdyYqmu3u4bakwDQqAsr38LqPcicN4f0d26I+bxNolCHUN1s0CR0ZFguSOdV
+	 lAlpSIQ5pEWVAql3WJv7gOKRddOPf4UV9MRL7aGHQ7jtqMkDrFXIcmtsjSIyE73JvddQK
+	 Hn3t1vsPgqsYW12UanQSGuaUHOWXh4eGGVAdbC8/QdX8I/dWVmb6DtX6Glu+ylRpt0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RHRHH244;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=j+S0ta8Y;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RkIx+IpX;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XryACxba;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB718606A69A
-	for <linux-arm-msm@vger.kernel.org>; Thu,  3 Dec 2026 23:55:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB718606A69A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9173E60A2609
+	for <linux-arm-msm@vger.kernel.org>; Thu,  3 Dec 2026 23:56:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9173E60A2609
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RHRHH244;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=j+S0ta8Y
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3L6WN3890994
-	for <linux-arm-msm@vger.kernel.org>; Thu, 3 Dec 2026 23:55:59 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RkIx+IpX;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XryACxba
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3L6rN92564115
+	for <linux-arm-msm@vger.kernel.org>; Thu, 3 Dec 2026 23:56:00 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	DUBNu9eBkMpMGMfk+YcSZoTMuQge9+qL44WCBwTj5Sk=; b=RHRHH2448AARImco
-	9q73Ruf4WKFlaxMoXEcwp0n9gy52JYcnVeUKAYYrs5KAK7AUVJIebQ+bum3MnJ4h
-	4WRX9s9gciiEs6OhTlijJiFY1RMkSXVIfFJcrXkiBQ0+vde/WRcytWyu2S2lOd7l
-	Ds52LaYTy142iEleA3WIJjSYe5tG5HK7hezHqSSHdfGNYjWBmveminX6H+J6AOmf
-	0Pe3GZ+GwWIbk8uH0Dx3nus/YtcB65GGvc4jupV1n0Z6vVHY46HA78EIdmpOIHJX
-	iCjY4MdIUEVla6vtYTvt4sIYqeKR3mahjViIzWAWH/0t1JA6oCKSn7/knq/GfK39
-	7Te50Q==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbg22gp69-1
+	ug55ptDrOQC0PotL28ZPonrD6VDY36rLarz5e7C18wA=; b=RkIx+IpX7/zY2IWn
+	vdXN+F4fEjAw9qmkxguYbDpbZuV0eQ8XVW/eSk5tMaVhl7eTTrY0EftInqo+xHY2
+	g4Pi5kes7AXRndhrHASTgZjahgau+PxQuUnkKbJ1MZeUXEJuIl8awo1ZrEKTJAs2
+	wYtQmhELWxu7F+FIPYecR7IsgURBRmRtTyBhJoKP/Wbnr0M7vj1weCr9UpwKeQf4
+	uH7BurdlFytdpbPgouHtgfifj10deYs2icGVGYBLqp8xAyorhuSOrJ3G/0pirTNv
+	JwmRUx0Ox4sdh9wXjX7SpHuwV/BIaq1D92fjyIXUGK1+yM/+ioxqc7sxh4pm0IBq
+	ld+W4Q==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbg250ny0-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 23:55:58 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-3869c59c491so47444eec.0
-        for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 15:55:58 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 23:56:00 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-3847a8f4e77so66767eec.1
+        for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 15:56:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796342158; x=1796946958; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796342160; x=1796946960; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DUBNu9eBkMpMGMfk+YcSZoTMuQge9+qL44WCBwTj5Sk=;
-        b=j+S0ta8Y5EnJxk2uSg2gtLvueKglEkzMKOpP/v5W4dEqTzxVWyK0EqlsF05+TZPBtC
-         qyAlLckzusCx+UtdyB54M5EIudDH5BvpscEMCrdI5+uTaepSZ33d+++6wgiLNwXhE2MY
-         1kxTO2CkvCGLSP8L7kajPsyjnjjgG/p28NjyLRlwYeOIbkHqLJ2S2V0mpKinWOJac4D/
-         rARTOnYYUwin9qpEiI0S0ZhqtUIAAgQEJfe8NyZFqXQxMJBAfS5XlG9LsNHngDQ4p+gZ
-         h76Izp8BZNVND8Cjs/Oq6M2pgkq/8GrqC563EOBuLwNgA51eKuhhiz9V/k31bsvmMe0R
-         FD+A==
+        bh=ug55ptDrOQC0PotL28ZPonrD6VDY36rLarz5e7C18wA=;
+        b=XryACxbafcFf2KoxY8yPb3Cq8E7sucKHG+oepVVBi8lhy0X2py1hOK8+gsL9JyDeLB
+         zzg3wbVOztr5FyQC/md47GH/W2ltFuX64B2flcqcV0F/WKY4votZqBD+fznlCzS75Fq2
+         hgYDdX8U5NndEBHcnRGRF/z441yaUqNSpQulEyzYWJy/Wx0UEHcauQjZxSk7d7Ige11n
+         3MrFoBOpGLynhQK2vvhsg8+2aXjbSijiLoJXeSHlAYuG4s5rG2SktRD7ozVkWoZHOp00
+         Z3CdWGWzj+06spmdZ+UZ8uazwWbgEiLPvRuQuzvc5O05UmYpuGYCk/A7EFUfuoCIKNRU
+         H7eA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796342158; x=1796946958;
+        d=1e100.net; s=20260707; t=1796342160; x=1796946960;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=DUBNu9eBkMpMGMfk+YcSZoTMuQge9+qL44WCBwTj5Sk=;
-        b=DWdYSBAlVA6Xav1O53eP7W2JauKfDG8Df0MA57w2VyNOoIijDhxFqi9zKAkHUQeBWv
-         KtBU9BQvvaacWZnbcFDfDcO8399pU+OyGy+Dv2yD+XYjMgVqpMppTtSHZKLEfAM69lQh
-         a+AjpPb5+qmTxj49CMVEUQYc3qWSIS1Ii6kRDkLlF/tYlWY3wOXN7oGvV+VJ/bmjeq1n
-         S+aWxcFW+ESiMVmWDTzVJnV/AMlxjN1yQomyDFKIJr7fgOSX1xwKEc3ejLyTeiptwZ3u
-         VfFBdpkr6ndXlWUdg1xcJ9TGQHgcCBzKeLckCejZtnUG6aWwEklMK3uGEseYjEPpK2r0
-         NVDQ==
-X-Forwarded-Encrypted: i=1; AL+hErEVSGxQz37kNgrxH5UT1CRjlzfFMZBGXEJhOoOqXxsOMwL/B05xP9VeVsE6p8qM4KwsE4udz2A8bOYvoB/5@vger.kernel.org
-X-Gm-Message-State: APuU4Z96hbWjKoj7cDb+mXGI+UQ6VHQjqjXH5H1sJX9aG1THpzpgdT8t
-	tTZEy3nhirh8YMPZTaET2nXgjW/NcF5O7AM2XyJ1FkC6sHYWWa8Mb+NFXEbvk9r9iJrFdPSW3bY
-	boHB4UFACYsNCGMgUScIRLEXR0feQOlqaXUWFs4C+pUMZ8neQCJPat/DFZY2tENosv9b1
-X-Gm-Gg: AZFdTZf9sWYGop3v4e5G9dkMhStlUP4+TGo6qNe+t6qr/IqiYAycYlLriL/yimk/0mC
-	79g2u7I9G6GnNDTHB5/u31LJgqHmgQ0mRcZDTZopkk25oH5OXBhqYd3QQ5EBWQq9+cFzFju9Uqs
-	AhXMMn9s1/V7FO8baEmM1jiQmbSw8fQMWE3tCXSj2V4FaM2Z9SkpgK7LLx21F5qSqIRVuGxXZhj
-	WIsnZCTTCcMk9TVhX9KR5M5ltcTo3lbqopj1lg0YkQhvhv44fP+Aw8Ycs8cBJ6NL3sbUYOQgjlT
-	IkyaWKkrgwec0C1TpmFqa8pBxM1oyj4q5WMniYcQEDxDJ7pCgvt9zqtMns+sFH2Ob8KTBcRR9gU
-	YyzM6eObMANydG02rQXcEEkcMHo+WTYZfjid53tpWs1bRK4QqVKZ0oGfbGQ6stvM7B0w+mWVoYq
-	K7G9MXVfrTz/UgdJChNYvawbO0ts196E/9
-X-Received: by 2002:a05:7301:3c04:b0:36d:5fbc:8c8d with SMTP id 5a478bee46e88-387520a62cbmr681772eec.2.1796342158111;
+        bh=ug55ptDrOQC0PotL28ZPonrD6VDY36rLarz5e7C18wA=;
+        b=GduRdHHYL48gmbFd4Hg2TYp13+BCcJ7zsHt6Jr7EGWCb6Nl9gJy7AlWwJshX+PSL3f
+         8XFqOPZNp74ME8NpEAIab1FQSLII/FBbYT5AW/dWXWDVUf2JbQO39S4XrUn6rPhy/sXE
+         HFTNJ/WZIqxXnfzGdWANuUJexGZUgyCadtFsCrj6QzAXPTWYpYRtFSD/Q3J2koXqTRcX
+         0NY1lDmaFXvUDnfZ6ngVKxGJ9CSRhUWKW4C6LYC/hzoty6ZnTzQQsQNlfRA1c/AWGdcg
+         eybzUGWATiuOFbPk6zlslGrCc9lduv+VYhBowhxY/M1BTY8lSJ6GR/lWIjA3+/XUSRmn
+         XmqQ==
+X-Forwarded-Encrypted: i=1; AL+hErFdLVX7iT068wcha6ZNVB7A+pDAp5vqoE8Pnl42yV9Wdi8HpjG5UMw3PqGSSkgvKymXvrnC+7BXAPoGwkkA@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ld92iNO6QaudBoRR7q9nu7YiR4DdoVnQl1GvtIzMXnF1Fd6vS
+	ocGQp9ISsoMHtekhFVnTSq5ybrPln/GCAlPgE/AIZIlomBirSsTcmfIu91H9wT7Ej8ndWRDlw92
+	3caeSctBVl2DTFDzScB2yKE3XJ/INQ1FiJEr6tAPQi2WpXojF3tiyb4xsWWGcG9+Ap/0+
+X-Gm-Gg: AZFdTZetBtrlo7/ilL1dtqf6oaQUPiQFS1/O0InSKbZYtH2MEokrFMZax+b2Z4yFvKj
+	px2p+fobGGGeWmPPelEr/5O+CEjQFgIiFQ3iCt1zit78yz5HdHSpGRJDNAqOKlphNR128XCEjpN
+	TdGab0cZsa9qfROv+4p/YGSYGTUtYeUoimeN9AaXj+EM/0pFAxx+TDwFN8uht/4BGzsOX/jlDGh
+	tZUQIJaCxl/pRteXWzqamNQK/e/EmVHX1hqqN2/UgRWL40RU/v9OkW8kLcRQTwpKQsIAJVPeXdM
+	+578UaJRExuJAIx2zUmLcr4ED8jIpz7QifC/FZgzACPlFO5NiPnRSq+prZo2cipnfJPIN4s6jqg
+	l1ueRtLQ47bxXEVQvL7PGPXKeW4NSYczhve5DwmbgprxvRAURImDIxJW77XTRfAk4kvy4GqjUVe
+	N6fyFJCH2VaO3LldyA/H75gAOvHnBD4V6o
+X-Received: by 2002:a05:693c:65c4:b0:381:6297:8f99 with SMTP id 5a478bee46e88-3875209c343mr534766eec.2.1796342159315;
+        Thu, 03 Dec 2026 15:55:59 -0800 (PST)
+X-Received: by 2002:a05:693c:65c4:b0:381:6297:8f99 with SMTP id 5a478bee46e88-3875209c343mr534728eec.2.1796342158756;
         Thu, 03 Dec 2026 15:55:58 -0800 (PST)
-X-Received: by 2002:a05:7301:3c04:b0:36d:5fbc:8c8d with SMTP id 5a478bee46e88-387520a62cbmr681726eec.2.1796342157329;
-        Thu, 03 Dec 2026 15:55:57 -0800 (PST)
 Received: from gu-dmadival-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c61esm1141237eec.4.2026.12.03.15.55.56
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c61esm1141237eec.4.2026.12.03.15.55.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 15:55:57 -0800 (PST)
+        Thu, 03 Dec 2026 15:55:58 -0800 (PST)
 From: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
-Date: Thu, 03 Dec 2026 15:55:48 -0800
-Subject: [PATCH v13 5/6] media: iris: Add BUF_ROIMB_DELTAQP metadata buffer
- for ROI delta QP
+Date: Thu, 03 Dec 2026 15:55:49 -0800
+Subject: [PATCH v13 6/6] media: vivid: add VIVID_CID_S8_4D_ARRAY control
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -119,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-enc_roi_enable-v13-5-d10229418161@oss.qualcomm.com>
+Message-Id: <20261203-enc_roi_enable-v13-6-d10229418161@oss.qualcomm.com>
 References: <20261203-enc_roi_enable-v13-0-d10229418161@oss.qualcomm.com>
 In-Reply-To: <20261203-enc_roi_enable-v13-0-d10229418161@oss.qualcomm.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>,
@@ -130,385 +129,90 @@ To: Mauro Carvalho Chehab <mchehab@kernel.org>,
 Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
         linux-arm-msm@vger.kernel.org,
         Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>,
-        kernel test robot <lkp@intel.com>,
-        Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+        kernel test robot <lkp@intel.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796342148; l=13547;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796342148; l=1950;
  i=deepa.madivalara@oss.qualcomm.com; s=20250814; h=from:subject:message-id;
- bh=ul9umAMGlR1kEOMNQtI+ZQLXe2+aiHbUl0Qu52th5pM=;
- b=lGcBDNfni0dxp52dPVxFZqmi9ysKuASZvhev7ewLoMpSAUcQZburFbtwMqHB2S36hW294Orsc
- axPTQJLRdkYAEPO1nZ/tTMhwcUd0oEHDabmjguC9NQ0DwH4rbd1+8Mk
+ bh=phTucLpL9q/Ln4EuspmbLUgrEFTjSDEVwhc3zvWhwqo=;
+ b=pPTqaOCpxKtjtWhDNRh3OYG3cMM63BMDIpgYFMNyar1Z5Bd/NaOa020W18WZRxqhr3/yafAvL
+ YnIkUczBv5/Awa+0/tJuhtGqoKJBOC0G+WdwSCbrLwlULQFLYjA9rwq
 X-Developer-Key: i=deepa.madivalara@oss.qualcomm.com; a=ed25519;
  pk=MOEXgyokievn+bgpHdS6Ixh/KQYyS90z2mqIbQ822FQ=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA5NSBTYWx0ZWRfX6xnAvE0i+nqS
- E2RR0sOGcnAyJVL6znqH9M8hb7N0Yt4ehAdt46x0gNDo6sNhpXddf7/Nz8dRWmudl7BY7IAzoCo
- y33BNgK5OS9aynwIWRNIEg0zKSExV+A=
-X-Proofpoint-GUID: tDtYYi45NM4Wo6Ky77-VPxx5oHZw163Y
-X-Authority-Analysis: v=2.4 cv=cqcOAF4i c=1 sm=1 tr=0 ts=6b12018f cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA5NSBTYWx0ZWRfXz26ycPBa/2Je
+ SWL5cc2re0ulir5sFBvTgydfonSRQzifpNUvvmE7cNvoEkyPCPcKrAnSkO+zmSI2C57J36KBstP
+ 5jSm0IJW3VX/OFw9xbHsJPBkvraK4bE=
+X-Authority-Analysis: v=2.4 cv=Z655j3RA c=1 sm=1 tr=0 ts=6b120190 cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=EUspDBNiAAAA:8 a=s8F71vpxD9iY_bj2qIcA:9 a=QEXdDO2ut3YA:10
- a=6Ab_bkdmUrQuMsNx7PHu:22
-X-Proofpoint-ORIG-GUID: tDtYYi45NM4Wo6Ky77-VPxx5oHZw163Y
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA5NSBTYWx0ZWRfX5sAUvtwh94nj
- SfUe6lhL47YtN3yj/kNyVQvzyHpf+SiKZF23G1nyK6/OoAdiTV1OyrwPBSfU5EdwaatjitwnnlA
- qCduikAaeBvTPgBZsmhWqwauUtD2gdOBCTXcww0iESGXoCr+CuGFDAVwTaRUx6QZdExtUxl9eMV
- uaIGJ3vVj6EPxITUiqKH5YFkv5YJgOKj6QyorncT3mvVsYQkh9lS+VMls/cg4sxwTE8q6yCU8wn
- EUIOvvspB0y23CkymgxoDBvAzMQL8wddki4fVyOh8b0c7ithSk4r7CamOuzNuR7ST5DPJI1moSJ
- BMrS1uq2OJK4H7EU5w8VX5JFA4912UxJL8mng9qFvGh/1FR/CrRIDm24VCC2/3MbgtF+iFgoLNs
- mZnz5D38VxUklnFlhwW7lIBhsOS7jWMs+YPb4bv/0EvqN27WSIq7Ika1UdwQW2t96jVhALBdxFv
- EA3QPEPw4mry8T29J3A==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=EUspDBNiAAAA:8 a=sfkT7zIqho72fKKtG6sA:9 a=QEXdDO2ut3YA:10
+ a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-ORIG-GUID: qLMi79GR667R40CNW0o74kwOFOlgkZIx
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA5NSBTYWx0ZWRfX4CwFNd+nMIuD
+ bd1fzVGSb1DY9J8kjL3S6V6Skmpe158/iY8j6ksit+x9c3lE2Zp1vi3Xm8DZjpxCRu2B15sAzUn
+ sfVU2ZI17eLCtkPuC/NxWXSWqguBqIcE7J8WccjNK9aZXyzNJZkHuW/Aoxaef8nOYyrsFadgQUF
+ ELX8bHIi50vrm6d2r4nrg1IMQly3+MHFp+cjpHQnRgd6C1WspCs1It+A8QwBtxlUX3crrZbMhyh
+ rwApiiL3pJx6KBT2xCmtAQWatdNgECtKBuZ2FTNfAZqZBVsvyWLa8gKJJ6b3uaxNx9nYWBZJE8A
+ DYQjthd3kpaZ74toK1NVHeNrue/rvkki8q0yjJlzbFKbWtRc2GvrxS1V/LSyy4MaJ93CZPy4Emy
+ 0ysPCPFAMsSMYH4/8lzOHKvSjQ5yzopY5nVKn8vpZ/pRREY8xBBl8K1WjCcFZ53ZKyEJM7I/IiB
+ /UInkWvSuhNbr40Y5kw==
+X-Proofpoint-GUID: qLMi79GR667R40CNW0o74kwOFOlgkZIx
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-03_05,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 suspectscore=0 malwarescore=0 clxscore=1015 adultscore=0
- impostorscore=0 phishscore=0 priorityscore=1501 bulkscore=0 spamscore=0
+ spamscore=0 impostorscore=0 clxscore=1015 suspectscore=0 adultscore=0
+ malwarescore=0 phishscore=0 priorityscore=1501 bulkscore=0 lowpriorityscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612010000 definitions=main-2612030095
 
-- Introduce BUF_ROIMB_DELTAQP as a new internal buffer type to carry
-  per-macroblock ROI delta QP data to the firmware. This buffer is
-  allocated on demand when the application sets ROI parameters via
-  V4L2_CID_MPEG_VIDEO_ROI_MB_DELTA_QP, and is queued alongside each
-  raw input buffer as an HFI_BUFFER_METADATA packet on HFI_PORT_RAW.
+Add VIVID_CID_S8_4D_ARRAY to the vivid driver to test
+four-dimensional arrays of type V4L2_CTRL_TYPE_S8.
 
-- The metadata buffer layout follows the firmware-defined metabuf_header
-  and metapayload_header structures. The s8 per-MB delta QP values
-  supplied by userspace are widened to s16 as required by the firmware.
-
-Reviewed-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-Reviewed-by: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
 Signed-off-by: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
 ---
- drivers/media/platform/qcom/iris/iris_buffer.c     | 114 +++++++++++++++++++++
- drivers/media/platform/qcom/iris/iris_buffer.h     |   4 +
- drivers/media/platform/qcom/iris/iris_ctrls.c      |  28 +++++
- drivers/media/platform/qcom/iris/iris_ctrls.h      |   1 +
- drivers/media/platform/qcom/iris/iris_hfi_gen2.c   |   1 +
- .../platform/qcom/iris/iris_hfi_gen2_command.c     |  24 +++++
- .../platform/qcom/iris/iris_hfi_gen2_response.c    |   2 +
- drivers/media/platform/qcom/iris/iris_vidc.c       |   2 +
- 8 files changed, 176 insertions(+)
+ drivers/media/test-drivers/vivid/vivid-ctrls.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/drivers/media/platform/qcom/iris/iris_buffer.c b/drivers/media/platform/qcom/iris/iris_buffer.c
-index eb8de60c1177f5e1ab83b90a3c8c80e0b4d1f02e..b51976b4c28e1e2e1cb1db508fc75950f8aa5bc2 100644
---- a/drivers/media/platform/qcom/iris/iris_buffer.c
-+++ b/drivers/media/platform/qcom/iris/iris_buffer.c
-@@ -5,11 +5,13 @@
+diff --git a/drivers/media/test-drivers/vivid/vivid-ctrls.c b/drivers/media/test-drivers/vivid/vivid-ctrls.c
+index a8a134b36720eb56683fa6b3175032a090db1a2d..60ceb4e1804c24cff93afac9a59ec180e539093e 100644
+--- a/drivers/media/test-drivers/vivid/vivid-ctrls.c
++++ b/drivers/media/test-drivers/vivid/vivid-ctrls.c
+@@ -38,6 +38,7 @@
+ #define VIVID_CID_S32_ARRAY		(VIVID_CID_CUSTOM_BASE + 15)
+ #define VIVID_CID_S64_ARRAY		(VIVID_CID_CUSTOM_BASE + 16)
+ #define VIVID_CID_RECT			(VIVID_CID_CUSTOM_BASE + 17)
++#define VIVID_CID_S8_4D_ARRAY		(VIVID_CID_CUSTOM_BASE + 18)
  
- #include <media/v4l2-event.h>
- #include <media/v4l2-mem2mem.h>
-+#include <linux/slab.h>
- 
- #include "iris_buffer.h"
- #include "iris_instance.h"
- #include "iris_power.h"
- #include "iris_vpu_buffer.h"
-+#include "iris_hfi_gen2_defines.h"
- 
- #define PIXELS_4K 4096
- #define MAX_WIDTH 4096
-@@ -705,6 +707,20 @@ int iris_destroy_dequeued_internal_buffers(struct iris_inst *inst, u32 plane)
- 	return iris_destroy_internal_buffers(inst, plane, false);
- }
- 
-+int iris_destroy_roi_metadata_buffers(struct iris_inst *inst)
-+{
-+	struct iris_buffer *buf, *next;
-+	struct iris_buffers *buffers;
-+
-+	if (inst->domain == ENCODER) {
-+		buffers = &inst->buffers[BUF_ROIMB_DELTAQP];
-+		list_for_each_entry_safe(buf, next, &buffers->list, list)
-+			iris_destroy_internal_buffer(inst, buf);
-+	}
-+
-+	return 0;
-+}
-+
- static int iris_release_internal_buffers(struct iris_inst *inst,
- 					 enum iris_buffer_type buffer_type)
- {
-@@ -928,3 +944,101 @@ int iris_vb2_buffer_done(struct iris_inst *inst, struct iris_buffer *buf)
- 
- 	return 0;
- }
-+
-+static int iris_fill_roi_data(struct iris_inst *inst, struct iris_buffer *buffer)
-+{
-+	s8 *p_array = (s8 *)inst->fw_caps[ROI_PARAMS].p_array;
-+	u32 payload_offset, lcu_width, lcu_height, row_size;
-+	u32 array_size = inst->fw_caps[ROI_PARAMS].elems;
-+	struct metabuf_header *mbuf_hdr = buffer->kvaddr;
-+	struct metapayload_header *mbuf_payload_hdr;
-+	s16 *p_16, *p_temp;
-+
-+	memset(mbuf_hdr, 0, sizeof(struct metabuf_header) +
-+		sizeof(struct metapayload_header));
-+	mbuf_hdr->count = 1;
-+	mbuf_hdr->size = sizeof(struct metabuf_header) +
-+			 sizeof(struct metapayload_header);
-+	mbuf_hdr->version = BIT(16);
-+	mbuf_hdr++;
-+	mbuf_payload_hdr = (struct metapayload_header *)(mbuf_hdr);
-+	payload_offset = sizeof(struct metabuf_header) +
-+			 sizeof(struct metapayload_header);
-+
-+	mbuf_payload_hdr->type = HFI_PROP_ROI_INFO;
-+	mbuf_payload_hdr->version = BIT(16);
-+	mbuf_payload_hdr->offset = ALIGN(payload_offset, 256);
-+
-+	if (inst->codec == V4L2_PIX_FMT_HEVC) {
-+		lcu_width = DIV_ROUND_UP(inst->enc_raw_width, 32);
-+		lcu_height = DIV_ROUND_UP(inst->enc_raw_height, 32);
-+	} else {
-+		lcu_width = DIV_ROUND_UP(inst->enc_raw_width, 16);
-+		lcu_height = DIV_ROUND_UP(inst->enc_raw_height, 16);
-+	}
-+	/* Firmware expects each row to align to 8 LCU */
-+	row_size = ALIGN(lcu_width, 8);
-+	mbuf_payload_hdr->size = row_size * lcu_height * sizeof(s16) + 256;
-+
-+	if (array_size != (lcu_width * lcu_height))
-+		return -EINVAL;
-+
-+	/* Firmware expects 2bytes of delta_Qp, int16_t */
-+	p_16 = buffer->kvaddr + mbuf_payload_hdr->offset;
-+	for (int j = 0; j < lcu_height; j++) {
-+		p_temp = p_16 + j * row_size;
-+		for (int i = 0; i < lcu_width; i++)
-+			*p_temp++ = BIT(11) | ((p_array[j * lcu_width + i]
-+						   & 0x3F) << 4);
-+	}
-+
-+	return 0;
-+}
-+
-+int iris_hfi_gen2_session_alloc_roi_metadata_buffer(struct iris_inst *inst)
-+{
-+	struct iris_buffers *buffers = &inst->buffers[BUF_ROIMB_DELTAQP];
-+	struct iris_core *core = inst->core;
-+	struct iris_buffer *buffer, *next;
-+	bool found = false;
-+	int ret = 0;
-+
-+	if (!buffers->size)
-+		return 0;
-+
-+	list_for_each_entry_safe(buffer, next, &buffers->list, list) {
-+		if (buffer->attr & BUF_ATTR_DEQUEUED) {
-+			buffer->attr &= ~BUF_ATTR_DEQUEUED;
-+			list_move(&buffer->list, &buffers->list);
-+			found = true;
-+			break;
-+		}
-+	}
-+	if (!found) {
-+		buffer = kzalloc_obj(*buffer);
-+		if (!buffer)
-+			return -ENOMEM;
-+
-+		INIT_LIST_HEAD(&buffer->list);
-+		buffer->type = BUF_ROIMB_DELTAQP;
-+		buffer->buffer_size = buffers->size;
-+		buffer->dma_attrs = DMA_ATTR_WRITE_COMBINE;
-+
-+		buffer->kvaddr = dma_alloc_attrs(core->dev, buffer->buffer_size,
-+						 &buffer->device_addr, GFP_KERNEL,
-+						 buffer->dma_attrs);
-+
-+		if (!buffer->kvaddr) {
-+			kfree(buffer);
-+			return -ENOMEM;
-+		}
-+		list_add(&buffer->list, &buffers->list);
-+	}
-+
-+	buffer = list_first_entry(&buffers->list, struct iris_buffer, list);
-+	ret = iris_fill_roi_data(inst, buffer);
-+	if (ret)
-+		return ret;
-+
-+	return ret;
-+}
-diff --git a/drivers/media/platform/qcom/iris/iris_buffer.h b/drivers/media/platform/qcom/iris/iris_buffer.h
-index ee2d24bb69c57220b0a735d9b4aae4434a33daf6..df9d018493f3ec37fd5e6b0ba049dba0b5ae76e9 100644
---- a/drivers/media/platform/qcom/iris/iris_buffer.h
-+++ b/drivers/media/platform/qcom/iris/iris_buffer.h
-@@ -28,6 +28,7 @@ struct iris_inst;
-  * @BUF_SCRATCH_2: buffer to store encoding context data for HW
-  * @BUF_VPSS: buffer to store VPSS context data for HW
-  * @BUF_PARTIAL: buffer for AV1 IBC data
-+ * @BUF_ROIMB_DELTAQP: metadata buffer for ROI MB DeltaQp
-  * @BUF_TYPE_MAX: max buffer types
-  */
- enum iris_buffer_type {
-@@ -44,6 +45,7 @@ enum iris_buffer_type {
- 	BUF_SCRATCH_2,
- 	BUF_VPSS,
- 	BUF_PARTIAL,
-+	BUF_ROIMB_DELTAQP,
- 	BUF_TYPE_MAX,
+ #define VIVID_CID_VIVID_BASE		(0x00f00000 | 0xf000)
+ #define VIVID_CID_VIVID_CLASS		(0x00f00000 | 1)
+@@ -272,6 +273,18 @@ static const struct v4l2_ctrl_config vivid_ctrl_s64_array = {
+ 	.dims = { 5 },
  };
  
-@@ -139,5 +141,7 @@ int iris_queue_buffer(struct iris_inst *inst, struct iris_buffer *buf);
- int iris_queue_deferred_buffers(struct iris_inst *inst, enum iris_buffer_type buf_type);
- int iris_vb2_buffer_done(struct iris_inst *inst, struct iris_buffer *buf);
- void iris_vb2_queue_error(struct iris_inst *inst);
-+int iris_hfi_gen2_session_alloc_roi_metadata_buffer(struct iris_inst *inst);
-+int iris_destroy_roi_metadata_buffers(struct iris_inst *inst);
++static const struct v4l2_ctrl_config vivid_ctrl_s8_4d_array = {
++	.ops = &vivid_user_gen_ctrl_ops,
++	.id = VIVID_CID_S8_4D_ARRAY,
++	.name = "S8 2x3x4x5 Array",
++	.type = V4L2_CTRL_TYPE_S8,
++	.def = 0,
++	.min = -128,
++	.max = 127,
++	.step = 1,
++	.dims = { 2, 3, 4, 5 },
++};
++
+ static const char * const vivid_ctrl_menu_strings[] = {
+ 	"Menu Item 0 (Skipped)",
+ 	"Menu Item 1",
+@@ -1740,6 +1753,7 @@ int vivid_create_controls(struct vivid_dev *dev, bool show_ccs_cap,
+ 	dev->pixel_array = v4l2_ctrl_new_custom(hdl_user_gen, &vivid_ctrl_u8_pixel_array, NULL);
+ 	v4l2_ctrl_new_custom(hdl_user_gen, &vivid_ctrl_s32_array, NULL);
+ 	v4l2_ctrl_new_custom(hdl_user_gen, &vivid_ctrl_s64_array, NULL);
++	v4l2_ctrl_new_custom(hdl_user_gen, &vivid_ctrl_s8_4d_array, NULL);
  
- #endif
-diff --git a/drivers/media/platform/qcom/iris/iris_ctrls.c b/drivers/media/platform/qcom/iris/iris_ctrls.c
-index 8c02b4fec93b511d1d9bdd71a9038a7f7be5404f..91a3ec52d299e942fde18eafaf58ea6542afd0ec 100644
---- a/drivers/media/platform/qcom/iris/iris_ctrls.c
-+++ b/drivers/media/platform/qcom/iris/iris_ctrls.c
-@@ -1720,3 +1720,31 @@ int iris_set_metadata_delivery(struct iris_inst *inst, u32 plane)
- 
- 	return 0;
- }
-+
-+int iris_set_roi_params(struct iris_inst *inst, u32 plane)
-+{
-+	struct iris_buffers *buffers = &inst->buffers[BUF_ROIMB_DELTAQP];
-+	u32 height = inst->enc_raw_height;
-+	u32 width = inst->enc_raw_width;
-+	u32 metadata_header_bytes = 256;
-+	u32 lcu_height = 0;
-+	u32 lcu_width = 0;
-+	u32 lcu_size = 16;
-+	u32 n_shift = 0;
-+	u32 size = 0;
-+
-+	if (!inst->fw_caps[ROI_PARAMS].p_array)
-+		return -EINVAL;
-+
-+	if (inst->codec == V4L2_PIX_FMT_HEVC)
-+		lcu_size = 32;
-+
-+	n_shift = ilog2(lcu_size);
-+	lcu_width = (width + (lcu_size - 1)) >> n_shift;
-+	lcu_height = (height + (lcu_size - 1)) >> n_shift;
-+	size = ALIGN(lcu_width, 8) * lcu_height * 2;
-+	size += metadata_header_bytes;
-+	buffers->size = ALIGN(size, 4096);
-+
-+	return iris_hfi_gen2_session_alloc_roi_metadata_buffer(inst);
-+}
-diff --git a/drivers/media/platform/qcom/iris/iris_ctrls.h b/drivers/media/platform/qcom/iris/iris_ctrls.h
-index ef2c09485ad93719e4acc7f395899d7f67cb5b2d..d5fb33a8e2a19035a0ff5eb412ffb8167e6098f3 100644
---- a/drivers/media/platform/qcom/iris/iris_ctrls.h
-+++ b/drivers/media/platform/qcom/iris/iris_ctrls.h
-@@ -52,5 +52,6 @@ int iris_set_time_delta_based_rc(struct iris_inst *inst, enum platform_inst_fw_c
- int iris_set_slice_count(struct iris_inst *inst, enum platform_inst_fw_cap_type cap_id);
- int iris_set_properties(struct iris_inst *inst, u32 plane);
- int iris_set_metadata_delivery(struct iris_inst *inst, u32 plane);
-+int iris_set_roi_params(struct iris_inst *inst, u32 plane);
- 
- #endif
-diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen2.c b/drivers/media/platform/qcom/iris/iris_hfi_gen2.c
-index 0f4c6f955f4f408c45c50796332b47c116f52982..36d2517140ce67821962c200093a9887e5b6b392 100644
---- a/drivers/media/platform/qcom/iris/iris_hfi_gen2.c
-+++ b/drivers/media/platform/qcom/iris/iris_hfi_gen2.c
-@@ -1822,6 +1822,7 @@ static const struct platform_inst_fw_cap inst_fw_cap_sm8550_enc[] = {
- 		.hfi_id = HFI_PROP_ROI_INFO,
- 		.flags = CAP_FLAG_INPUT_PORT | CAP_FLAG_CUSTOM |
- 			 CAP_FLAG_DYNAMIC_ALLOWED,
-+		.set = iris_set_roi_params,
- 	},
- 	{
- 		.cap_id = MB_SIZE,
-diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c b/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
-index cf88dbe11e8e9faef826e661d8e9909fd7f16b94..a1b0c4982f0d789a807f22a1dffdf61decd20d28 100644
---- a/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
-+++ b/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
-@@ -134,6 +134,7 @@ static u32 iris_hfi_gen2_get_port_from_buf_type(struct iris_inst *inst,
- 		switch (buffer_type) {
- 		case BUF_INPUT:
- 		case BUF_VPSS:
-+		case BUF_ROIMB_DELTAQP:
- 			return HFI_PORT_RAW;
- 		case BUF_OUTPUT:
- 		case BUF_BIN:
-@@ -1267,6 +1268,8 @@ static u32 iris_hfi_gen2_buf_type_from_driver(u32 domain, enum iris_buffer_type
- 		return HFI_BUFFER_VPSS;
- 	case BUF_PARTIAL:
- 		return HFI_BUFFER_PARTIAL_DATA;
-+	case BUF_ROIMB_DELTAQP:
-+		return HFI_BUFFER_METADATA;
- 	default:
- 		return 0;
- 	}
-@@ -1328,6 +1331,7 @@ static struct iris_buffer *iris_queue_metadata_buffers(struct iris_inst *inst,
- static int iris_hfi_gen2_session_queue_buffer(struct iris_inst *inst, struct iris_buffer *buffer)
- {
- 	struct iris_inst_hfi_gen2 *inst_hfi_gen2 = to_iris_inst_hfi_gen2(inst);
-+	struct iris_hfi_buffer hfi_meta_buffer;
- 	struct iris_hfi_buffer hfi_buffer;
- 	u32 port;
- 	int ret;
-@@ -1349,6 +1353,26 @@ static int iris_hfi_gen2_session_queue_buffer(struct iris_inst *inst, struct iri
- 					     &hfi_buffer,
- 					     sizeof(hfi_buffer));
- 
-+	/* check if any metadata buffer is available not queued, queue it */
-+	if (port == HFI_PORT_RAW) {
-+		buffer = iris_queue_metadata_buffers(inst, BUF_ROIMB_DELTAQP, buffer->index);
-+		if (buffer) {
-+			iris_hfi_gen2_get_buffer(inst->domain, buffer, &hfi_meta_buffer);
-+			port = iris_hfi_gen2_get_port_from_buf_type(inst, buffer->type);
-+			iris_hfi_gen2_create_packet(inst_hfi_gen2->packet,
-+						    HFI_CMD_BUFFER,
-+						    HFI_HOST_FLAGS_INTR_REQUIRED,
-+						    HFI_PAYLOAD_STRUCTURE,
-+						    port,
-+						    inst->core->packet_id++,
-+						    &hfi_meta_buffer,
-+						    sizeof(hfi_meta_buffer));
-+
-+			buffer->attr |= BUF_ATTR_QUEUED;
-+			buffer->attr &= ~BUF_ATTR_DEQUEUED;
-+		}
-+	}
-+
- 	return iris_hfi_queue_cmd_write(inst->core, inst_hfi_gen2->packet,
- 					inst_hfi_gen2->packet->size);
- }
-diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c b/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c
-index ea1fc96077fdce83db9c6a6c1f753ec7978b0673..4f8f0b78f7b7559d985ea627f9a3224f36fb6f18 100644
---- a/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c
-+++ b/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c
-@@ -58,6 +58,8 @@ static u32 iris_hfi_gen2_buf_type_to_driver(struct iris_inst *inst,
- 		return BUF_PARTIAL;
- 	case HFI_BUFFER_VPSS:
- 		return BUF_VPSS;
-+	case HFI_BUFFER_METADATA:
-+		return BUF_ROIMB_DELTAQP;
- 	default:
- 		return 0;
- 	}
-diff --git a/drivers/media/platform/qcom/iris/iris_vidc.c b/drivers/media/platform/qcom/iris/iris_vidc.c
-index 05aab6e3005d5c3788f5dfe5857f2d6b782e7a83..ba56aca5c0d102869dcf7ad6c050579283000cd7 100644
---- a/drivers/media/platform/qcom/iris/iris_vidc.c
-+++ b/drivers/media/platform/qcom/iris/iris_vidc.c
-@@ -199,6 +199,7 @@ int iris_open(struct file *filp)
- 	INIT_LIST_HEAD(&inst->buffers[BUF_SCRATCH_2].list);
- 	INIT_LIST_HEAD(&inst->buffers[BUF_VPSS].list);
- 	INIT_LIST_HEAD(&inst->buffers[BUF_PARTIAL].list);
-+	INIT_LIST_HEAD(&inst->buffers[BUF_ROIMB_DELTAQP].list);
- 	init_completion(&inst->completion);
- 	init_completion(&inst->flush_completion);
- 
-@@ -321,6 +322,7 @@ int iris_close(struct file *filp)
- 	iris_destroy_all_internal_buffers(inst, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
- 	iris_check_num_queued_internal_buffers(inst, V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
- 	iris_check_num_queued_internal_buffers(inst, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
-+	iris_destroy_roi_metadata_buffers(inst);
- 	iris_remove_session(inst);
- 	mutex_unlock(&inst->lock);
- 	iris_inst_put(inst);
+ 	if (dev->has_vid_cap) {
+ 		/* Image Processing Controls */
 
 -- 
 2.34.1
