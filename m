@@ -1,58 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796355822;
-	b=rInu11Wrw2AGRYuGgVvBZt0j4EE6pHDs1tkTBgpj6OHG/EPMV2S9MYhKqlu5R7Csv1Gz
-	 92nbuHGjFzN9xs/pd1n3GHDPdOl6BrtmBe7SC0pCevUTejNKv0DcGExbxokwYTndM1JOV
-	 1c2j7CTnSzY8cwzOrtW48jZ1XoQQedvqSWEll1g8vip4IpfRQRo1lXTYFUA4DaSXkKxPo
-	 Fe4woQed7azJ3LgdxflpyU77W3WYiuHxLfbSwsKhDf733LZ6AuNYVFNT7N0zwL5HqJ576
-	 9C8ZRQs4qZ6NEGwn/0IRkiCefySg8pge1nVR4bFm2LRC9LfyGLVjdwH0DwZ6Onyddrw==
+	t=1796356120;
+	b=xf5lhJOQ0mImSuxBt+j+AJama5H+wwCphuvivM55IYWG2A9f/spCCtNr9sp+euZXpiE4
+	 s71GddsPdCIQKc65oG//vveCoyH7ldt2zZyCHkDMW9s8sZ1PJlZHLTC+dFUKuStV0lQqQ
+	 d5l0tcuNogYXwKX3Oali3iPuW8hlBotlGcRXpdyOlnpJNXVW+zuddi67fuLsEvfFj5yyV
+	 582xF3KNVjx7khPXavfnsgPhvBe2rCHclOhBQ0lfxTiz/xovxzYeKeCjGFi27OKGn5yn/
+	 VhzkuuaP/yK8ltYZrdvvB+0T83FbTsYKvj6dEjk1Q654BnyZO2E5bGLcIgSub/lmf+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796355822;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=n3KUm/8BMiZl+6pKj4ql9YJ2TlkJsrgTjbPoI27WCL0=;
-	b=zsyp++oaoIMGQukq0mTB9zIhVwz9PgJ4QeXOcTQ0NhRPHlpxRgM6NzLipIw9cOyLbnsz
-	 xF0h92wu147fdAVfMdDFE/6SeH0kn9J10lkM8MpF09hwVZwxLtFEjfPrJarHZCIkAiuDG
-	 DVNFsYZAAZ7f0jc9jYE23/smujiDmVC+X96fS8JzPSK2+aXRb4s741p1K4of1W430KxLt
-	 S7+Dkr0abzgPgas7ZoUwF6LbAz/w+6AVKR655CcFxsDC+YJAaSuH2Kti7JQ0OgRgcDZ65
-	 lM8I7GLuVdhujjbfSj0N2Kpk/NfDxTekSOe1HYZoAeLc5CnBxCmEgqY7Ah9IES7pDgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796356120;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pEF5h6D+ouUN6wQG0Hh037mjxSbZDvRCTM+QBx0UvCs=;
+	b=AtgtID8exGAU1epi7BwtDKnSn2p2xusZVnb9UC22AMx4dsKTbXLbbCd8NC86Dx222fuz
+	 BALitViRGx/sNwt9B89LIA0hYhZVniwTAXTKFVTlkBgdxB1FxbirD37EDIpj3evfs7Em4
+	 pKdtZcGk1beGjQ5OmrcBTWsXm2xPt2iwT6JysDdeLbKXjHyq5XnFpj0NmUArGj7wsOiMO
+	 c4o8qad7pINvAg8StVsX1rEkool8ZBAf6MzFMkMjwxbQRgyVVrAJy5sKapouBXsz4Rne9
+	 +dRCQ2Pc6k/LhV9HyqYn9+/L2Rx2LqaqXTW/wvrdGZiFByOZHWq4/PIOa3mZzcTvSzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WWeh7xq6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O6FNS8cT;
+	arc=none smtp.remote-ip=74.125.229.5
+Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 308B1606A322;
-	Fri,  4 Dec 2026 03:43:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E22B606A322
+	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 03:48:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E22B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WWeh7xq6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63C4C1F000CE;
-	Fri,  4 Dec 2026 03:43:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796355821;
-	bh=n3KUm/8BMiZl+6pKj4ql9YJ2TlkJsrgTjbPoI27WCL0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WWeh7xq6mhaTNrDprlSefoZ++445AgIOdK9iS6piR+hDV+eva8+aqwlHKwsr5PacO
-	 pKTtX1votPP5ffVwaFSv/tz0+FnaXTWuoO9phV2InKg8rSvMCaUmVu9Gsl5kOFzkj9
-	 eZS9vrt4QQ9xi8hOO4vy8l26OgiF7GwJwUwIgaZ8=
-Date: Thu, 3 Dec 2026 22:52:26 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Elson Serrao <elson.serrao@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Rob Herring <robh@kernel.org>, linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Peter Chen <peter.chen@kernel.org>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
-Subject: Re: [PATCH v10 3/7] usb: misc: qcom_eud: add per-path High-Speed PHY
- control
-Message-ID: <2026120309-papyrus-dipper-1f68@gregkh>
-References: <20261123182847.143892-1-elson.serrao@oss.qualcomm.com>
- <20261123182847.143892-4-elson.serrao@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O6FNS8cT
+Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-38748027e51so503206eec.0
+        for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 19:48:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796356119; x=1796960919; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pEF5h6D+ouUN6wQG0Hh037mjxSbZDvRCTM+QBx0UvCs=;
+        b=O6FNS8cTwxh+cCALFy84+D+7H9auC4R9tLYUwZqbeiuiNL7wJ6xQhrNQmAZQjK3VxU
+         jb7wUJJDl7BO5yOb5u9QQQJ0Ba0Mr7yxHadI/2a6sJQZeT+UgvmrXYhcIG7DbTgdGfHS
+         2Qt3R7I8mtTtvd5tLduNcepJ+UnrhaT7AVf+juVCB/vj5TxTrzZw/OSbDCDt0KW7zj8w
+         i4BvcHXganhTIkYgRJRqHKM2nfJWWV6dtwqPTEXmkHNi7NfSZ+6oOdGV+ZekJf+h5/6d
+         VnyN2pv8m+NzQOHbeUl0KwOFE85O2ZmHRcAGXzheaTlIFCFAbEfTMZY+qG+nB52+yriS
+         cBQQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796356119; x=1796960919;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pEF5h6D+ouUN6wQG0Hh037mjxSbZDvRCTM+QBx0UvCs=;
+        b=kOf1tcKS7XXaakx2i6NtjAKTZzwZTEqPdMYi+kG7ftJI8sUwHZONxWVyRoIHSVqFND
+         8RDDN/4rAsRcaSl9ZCgM3MdidG8PrIZ3hUIVaVvCpUu2HG0Z6f981bdsCTSXFbYR3BfA
+         Hq6ZAkbQKO8hOC3RAk6fdRdlSzXZ7Lz44OOBm6KL4XJnPOYLwOtXjVkw1khOx6GMlewh
+         NCUNAiKQp/zXtRRfj1hZsTi/tLl4YPkdS7Q6+NhTJnMWHl5QgdT3SoPTWqP1x2/6AA4m
+         hh9CtmWMZEtYV+YoWtL8U/GUYXpYrALYpx0tftaMW1Gf6yuM6QeCgq+XbTTtKtlfBnMt
+         mtsg==
+X-Forwarded-Encrypted: i=1; AL+hErF2K72ErjFJQPc3Ma1cXwgBN/AgaOPvkIJli9HIOi4iZTlOkNwsVKihSwVa3PB1AIMYMsR4WGmkjnduNbJT@vger.kernel.org
+X-Gm-Message-State: APuU4Z8xwTGWqz8075zKHNwLgQJI+3Y/ruUakFl2gQkOVZP71WPia4uv
+	vhkdOqKUsbExWcU4W5dPfsMaPMJ6wiVht80GYXBULq7m1DktPO6xp8oUVHeMuro=
+X-Gm-Gg: AZFdTZejEMOqPVhgxNRyHoKb8LQADR6QhJRKCilw1OKWdwV8cpyHHkFeRrtg7tDi59H
+	29ve67wuktaju5hYBpEtZaGuLcx+2k5CQDy/MPxD/wYAj68G/b2CcJPblxcq0+k8E1akcMukEQu
+	rpCAdQwQrMhkgesFnaYRYEG64iIuVhWRLX4xb5LdT+sviFHG7uaJmDfIeFGvH9R6NYvcg14kYZG
+	BbkH3TY8TinL4pjUPXii4h0c05Yns2+A1CCXlExU+S41nlG0mdgKzSmUT73qSJhbCicypASNTcZ
+	Mc3MeyojfE5kGnpsGWS1gf6VCHMWidOqLRSLU1QKQCx1ZZ0aEbVWZH6sDmzT7/Ymf+eQSFk1on9
+	YjSF5ANx4yptX4yQk5E96bhcEBlEZOW3hvrRhBiy3BOV7FVGzb2wvm1/cwdWn351l3PeS0KEObI
+	RbZBazood9LLNv7IsHl/fYAYgPagnMNBTaAYeyjQYv21L6qJapKv7kOQZlll2CSfQ6pPuaztMDI
+	bnMamQ8y/C2QrTyOKKQlMhB0HtKKDSDp1fQ4WJLm2LS24yHDceNF6No3ZzaxSrWkwxVcelvan2k
+	K+jJRLZh8rffKh1jH/BE/toF
+X-Received: by 2002:a05:7022:ea8d:b0:1b5:b312:1a59 with SMTP id a92af1059eb24-1b5d7102095mr913126c88.30.1796356119320;
+        Thu, 03 Dec 2026 19:48:39 -0800 (PST)
+Received: from localhost ([2a09:bac5:3fa8:16b4::243:63])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642de41sm2862893c88.3.2026.12.03.19.48.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 19:48:38 -0800 (PST)
+From: Murali Krishna <muralikrishna2444b@gmail.com>
+To: Manivannan Sadhasivam <mani@kernel.org>
+Cc: Murali Krishna <muralikrishna2444b@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Hui Peng <benquike@gmail.com>,
+	linux-arm-msm@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: [PATCH net] net: qrtr: ns: reject BYE from local sockets
+Date: Fri,  4 Dec 2026 09:17:27 +0530
+Message-ID: <20261204034736.44740-1-muralikrishna2444b@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -62,256 +102,75 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261123182847.143892-4-elson.serrao@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 23, 2026 at 10:28:43AM -0800, Elson Serrao wrote:
-> EUD hardware can support multiple High-Speed USB paths, each routed
-> through its own PHY. The active path is selected in hardware via the
-> EUD_PORT_SEL register. As a High-Speed hub, EUD requires access to
-> the High-Speed PHY associated with the active path. To support this
-> multi-path capability, the driver must manage PHY resources on a
-> per-path basis, ensuring that the PHY for the currently selected
-> path is properly initialized and powered.
-> 
-> This patch restructures the driver to implement per-path PHY management.
-> The driver now powers the appropriate PHY based on the selected and
-> enabled UTMI path, ensuring correct operation when EUD is enabled.
-> 
-> Historically, EUD appeared to work on single-path systems because the
-> USB controller kept the PHY initialized. However, EUD is designed to
-> operate independently of the USB controller and therefore requires
-> explicit PHY control for proper operation.
-> 
-> Reviewed-by: Peter Chen <peter.chen@kernel.org>
-> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> Tested-by: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
-> Signed-off-by: Elson Serrao <elson.serrao@oss.qualcomm.com>
-> ---
->  Documentation/ABI/testing/sysfs-driver-eud |   3 +-
->  drivers/usb/misc/qcom_eud.c                | 129 ++++++++++++++++++++-
->  2 files changed, 130 insertions(+), 2 deletions(-)
-> 
-> diff --git a/Documentation/ABI/testing/sysfs-driver-eud b/Documentation/ABI/testing/sysfs-driver-eud
-> index fb927a003596..f20b82b5a38a 100644
-> --- a/Documentation/ABI/testing/sysfs-driver-eud
-> +++ b/Documentation/ABI/testing/sysfs-driver-eud
-> @@ -20,7 +20,8 @@ Description:
->  		  primary   - Primary USB port
->  		  secondary - Secondary USB port
->  
-> -		Writing any other value returns -EINVAL.
-> +		Writing any other value returns -EINVAL. Writing a port
-> +		not supported on the current platform returns -EOPNOTSUPP.
->  
->  		The attribute is writable only while EUD is disabled.
->  		Writing it while EUD is enabled returns -EBUSY. Reading
-> diff --git a/drivers/usb/misc/qcom_eud.c b/drivers/usb/misc/qcom_eud.c
-> index 3e4647acd5aa..037b074318a5 100644
-> --- a/drivers/usb/misc/qcom_eud.c
-> +++ b/drivers/usb/misc/qcom_eud.c
-> @@ -11,6 +11,8 @@
->  #include <linux/kernel.h>
->  #include <linux/module.h>
->  #include <linux/of.h>
-> +#include <linux/of_graph.h>
-> +#include <linux/phy/phy.h>
->  #include <linux/platform_device.h>
->  #include <linux/slab.h>
->  #include <linux/sysfs.h>
-> @@ -40,26 +42,84 @@ static const char * const eud_port_names[] = {
->  	"secondary",
->  };
->  
-> +struct eud_path {
-> +	struct eud_chip		*chip;
-> +	struct phy		*phy;
-> +	u8			num;
-> +};
-> +
->  struct eud_chip {
->  	struct device			*dev;
->  	struct usb_role_switch		*role_sw;
->  	void __iomem			*base;
-> +	struct eud_path			*paths[EUD_MAX_PORTS];
->  	phys_addr_t			mode_mgr;
->  	unsigned int			int_status;
->  	int				irq;
->  	bool				enabled;
->  	bool				usb_attached;
-> +	bool				phy_enabled;
->  	u8				port_idx;
->  };
->  
-> +static int eud_phy_enable(struct eud_chip *chip)
-> +{
-> +	struct phy *phy;
-> +	int ret;
-> +
-> +	if (chip->phy_enabled)
-> +		return 0;
-> +
-> +	phy = chip->paths[chip->port_idx]->phy;
-> +
-> +	ret = phy_init(phy);
-> +	if (ret) {
-> +		dev_err(chip->dev, "Failed to initialize USB2 PHY for port %u: %d\n",
-> +			chip->port_idx, ret);
-> +		return ret;
-> +	}
-> +
-> +	ret = phy_power_on(phy);
-> +	if (ret) {
-> +		dev_err(chip->dev, "Failed to power on USB2 PHY for port %u: %d\n",
-> +			chip->port_idx, ret);
-> +		phy_exit(phy);
-> +		return ret;
-> +	}
-> +
-> +	chip->phy_enabled = true;
-> +
-> +	return 0;
-> +}
-> +
-> +static void eud_phy_disable(struct eud_chip *chip)
-> +{
-> +	struct phy *phy;
-> +
-> +	if (!chip->phy_enabled)
-> +		return;
-> +
-> +	phy = chip->paths[chip->port_idx]->phy;
-> +
-> +	phy_power_off(phy);
-> +	phy_exit(phy);
-> +	chip->phy_enabled = false;
-> +}
-> +
->  static int enable_eud(struct eud_chip *priv)
->  {
->  	int ret;
->  
-> -	ret = qcom_scm_io_writel(priv->mode_mgr + EUD_REG_EUD_EN2, 1);
-> +	ret = eud_phy_enable(priv);
->  	if (ret)
->  		return ret;
->  
-> +	ret = qcom_scm_io_writel(priv->mode_mgr + EUD_REG_EUD_EN2, 1);
-> +	if (ret) {
-> +		eud_phy_disable(priv);
-> +		return ret;
-> +	}
-> +
->  	writel(EUD_ENABLE, priv->base + EUD_REG_CSR_EUD_EN);
->  	writel(EUD_INT_VBUS | EUD_INT_SAFE_MODE,
->  			priv->base + EUD_REG_INT1_EN_MASK);
-> @@ -76,6 +136,8 @@ static int disable_eud(struct eud_chip *priv)
->  		return ret;
->  
->  	writel(0, priv->base + EUD_REG_CSR_EUD_EN);
-> +	eud_phy_disable(priv);
-> +
->  	return 0;
->  }
->  
-> @@ -131,6 +193,10 @@ static ssize_t port_store(struct device *dev, struct device_attribute *attr,
->  	if (port < 0)
->  		return port;
->  
-> +	/* Check if the corresponding path is available */
-> +	if (!chip->paths[port])
-> +		return -EOPNOTSUPP;
-> +
->  	/* Port selection must be done before enabling EUD */
->  	if (chip->enabled)
->  		return -EBUSY;
-> @@ -228,8 +294,54 @@ static void eud_role_switch_release(void *data)
->  	usb_role_switch_put(chip->role_sw);
->  }
->  
-> +static int eud_init_path(struct eud_chip *chip, struct device_node *np)
-> +{
-> +	struct device_node *controller_node;
-> +	struct eud_path *path;
-> +	u32 path_num;
-> +	int ret;
-> +
-> +	ret = of_property_read_u32(np, "reg", &path_num);
-> +	if (ret) {
-> +		/* Legacy DT uses 'ports' node without 'reg' property; treat as path 0 */
-> +		if (of_node_name_eq(np, "ports"))
-> +			path_num = 0;
-> +		else
-> +			return dev_err_probe(chip->dev, ret, "unexpected child node '%s'\n",
-> +					     np->name);
-> +	}
-> +
-> +	if (path_num >= EUD_MAX_PORTS)
-> +		return dev_err_probe(chip->dev, -EINVAL, "invalid path number: %u (max %d)\n",
-> +				     path_num, EUD_MAX_PORTS - 1);
-> +
-> +	path = devm_kzalloc(chip->dev, sizeof(*path), GFP_KERNEL);
-> +	if (!path)
-> +		return -ENOMEM;
-> +
-> +	path->chip = chip;
-> +	path->num = path_num;
-> +
-> +	controller_node = of_graph_get_remote_node(np, 0, -1);
-> +	if (!controller_node)
-> +		return dev_err_probe(chip->dev, -ENODEV,
-> +				     "failed to get controller node for path %u\n", path_num);
-> +
-> +	path->phy = devm_of_phy_get_by_index(chip->dev, controller_node, 0);
-> +	of_node_put(controller_node);
-> +
-> +	if (IS_ERR(path->phy))
-> +		return dev_err_probe(chip->dev, PTR_ERR(path->phy),
-> +				     "failed to get PHY for path %d\n", path_num);
-> +
-> +	chip->paths[path_num] = path;
-> +
-> +	return 0;
-> +}
-> +
->  static int eud_probe(struct platform_device *pdev)
->  {
-> +	struct device_node *np = pdev->dev.of_node;
->  	struct eud_chip *chip;
->  	struct resource *res;
->  	int ret;
-> @@ -258,7 +370,22 @@ static int eud_probe(struct platform_device *pdev)
->  		return -ENODEV;
->  	chip->mode_mgr = res->start;
->  
-> +	for_each_child_of_node_scoped(np, child) {
-> +		ret = eud_init_path(chip, child);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	/* Primary path is mandatory. Secondary is optional */
-> +	if (!chip->paths[0])
-> +		return dev_err_probe(chip->dev, -ENODEV, "primary path not found\n");
-> +
->  	chip->port_idx = readl(chip->base + EUD_REG_PORT_SEL) & EUD_PORT_SEL_MASK;
-> +	if (!chip->paths[chip->port_idx]) {
-> +		dev_info(chip->dev, "secondary path not available, falling back to primary\n");
-> +		chip->port_idx = 0;
-> +		writel(chip->port_idx, chip->base + EUD_REG_PORT_SEL);
-> +	}
->  
->  	chip->irq = platform_get_irq(pdev, 0);
->  	if (chip->irq < 0)
-> -- 
-> 2.34.1
-> 
-> 
+ctrl_cmd_bye() acts on whichever node sent the BYE. Any local socket,
+including an unprivileged one, can send to the name server's control
+port, and a local sender's node is the local node. Such a BYE makes the
+name server delete every server registered on the local node, announce
+DEL_SERVER for each to the other nodes and to local lookups, and free
+the local node's record. The services stay unlisted until they register
+again.
 
-This patch doesn't apply to my usb-testing branch.  Can you rebase and
-resend?
+The other handlers already stop a local sender from acting for anyone
+but itself: a local NEW_SERVER or DEL_SERVER applies to the sender's
+own port, a local DEL_CLIENT must come from the port being closed, and
+DEL_LOOKUP removes only the sender's lookups. A genuine BYE is always
+for a remote node: qrtr_endpoint_unregister() sends one for each node
+an endpoint carried, and a remote node can send its own. Reject a BYE
+from the local node.
 
-thanks,
+Hui Peng reported this with a patch that required a BYE to come from
+the control port [1]. As its review noted, a remote BYE can carry the
+legacy control port 0xffff as its source, since qrtr_endpoint_post()
+maps the legacy value only for the destination port, so that check
+could also drop genuine BYEs. Checking for a local sender, as the
+review suggested, leaves remote BYEs alone.
 
-greg k-h
+It was found again by an AI coding assistant while working on an IPA
+fix that involves the same BYE path, and reproduced as an unprivileged
+user on a distribution 7.0 kernel: after one socket sends a
+QRTR_TYPE_BYE control packet to the local control port, the name server
+no longer lists a service registered by another socket, and a lookup
+client gets DEL_SERVER for it, while a PING sent the same way changes
+nothing. The fix itself is build-tested only (arm64, W=1). The fix and
+this message were drafted with an LLM coding assistant and reviewed by
+me.
+
+Fixes: 0c2204a4ad71 ("net: qrtr: Migrate nameservice to kernel from userspace")
+Reported-by: Hui Peng <benquike@gmail.com>
+Closes: https://lore.kernel.org/20260919212850.3240353-1-benquike@gmail.com [1]
+Cc: stable@vger.kernel.org
+Signed-off-by: Murali Krishna <muralikrishna2444b@gmail.com>
+---
+Hui, your patch for this has been at changes-requested since September,
+so I picked it up and kept you as Reported-by. This version only rejects
+a BYE from a local sender, as the review of your patch suggested, and
+leaves its short-packet part alone.
+
+I have a small unprivileged test program that shows the problem and can
+send it to the maintainers if it helps.
+
+ net/qrtr/ns.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/net/qrtr/ns.c b/net/qrtr/ns.c
+index 8209573221a5..ab75992224e0 100644
+--- a/net/qrtr/ns.c
++++ b/net/qrtr/ns.c
+@@ -347,6 +347,10 @@ static int ctrl_cmd_bye(struct sockaddr_qrtr *from)
+ 	iv.iov_base = &pkt;
+ 	iv.iov_len = sizeof(pkt);
+ 
++	/* Only a remote node goes away; a local socket can't say BYE for one */
++	if (from->sq_node == qrtr_ns.local_node)
++		return -EINVAL;
++
+ 	node = node_get(from->sq_node);
+ 	if (!node)
+ 		return 0;
+
+base-commit: c1c39137dcc3134010566ff29a81c93124efa539
+-- 
+2.43.0
+
