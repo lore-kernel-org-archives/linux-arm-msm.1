@@ -1,85 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387309;
-	b=gJKP2fZvWDy5kyXRp8+1VX9X2KyBC8cInJYtvWnH5YywhP7QdISUX3XQ3KfTgY4Z0npn
-	 sMBJmG1FylccC0K4IybggWJlcjRxI8PBJn/xUGfKzUnTBsz4wZVP1XyLtssqOCB0eD56k
-	 AbkOYPs0p9xSRJKwpJkwpUqQBMEKI1q6o1qJE4Q4WaocnMeV9bDOUUjXBMataiOM7cle4
-	 YW2KtELUxWsNf8oa4FfRolKxUtUbyb7M1L7f1rBJyegtrj9sjKaFcKGUxIiyoclHpU9qv
-	 Y8zlOAGedkt1OubtsxLuYhc9CvRSTg/6h0tpwx9otx4G13FUEY+pUSfyzQVN3rZGvRA==
+	t=1796389125;
+	b=m1/t9v024j3j+jYABlwNYjLCTd9+6suA1+0OCFIPjb0Ev+38tVp6vtpwBsOwOltcd5nr
+	 kHQ96GJH0XxD+gNJI7G/ASs2vHufF05UWh2MRv1SzHhfJQ9rtl6Q+wwqV64ZmSYMUuYqi
+	 YoqJZycA8Eu1pK3Mi0pMBCEN3WsksYGxrtDVdrGzerWtcMYZlUH6rbj1wlRU/P1ZbKTKM
+	 hF9K/ynKlkghBoq2r421r6GRCZWEQoUK0zclPoclja3B/GVsWLMf1X+qUsTlCo8o1JeZm
+	 OlWBrWmmBILgF3PFesBdtquyUzCI//PrQd4Vbae15rD2p7lkJNrm3OqmwUNa2CEGX1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387309;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389125;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=3z77cflC75tH3V0GGBjQ3GBzAqM5ObkLfSeM5fyzF7E=;
-	b=C9XPsulXPHUwzYr51cxGrYbqHRfzxqLA0T6+5fU7UwqRUtEvE0yaI0PsTqd0W8Pm5p/z
-	 yMQ1OmQDSSu9C5L1cxm/rZ0WbzFdurEbRL3fynrZiEVFcqsyps8jWeIdpBhEeuUG88lWK
-	 wpC2u5fc8PFPaId6KhK2xkRE7T7FFBSqkl3hVUUTQ2Bkr6ZFcdeoJJq3ZRDu+VphzmWOO
-	 qeRpnZ8pjwtHHSCMsOTvOQTiSYJATCLv+WW39QFtrVhDJ/4SsN9EJrJKkLN1FViqewLiA
-	 sKOGRapcRTJ+nNjZMVyy8znXZqSveX/Blb2t6kdKuyRAYs3vAI+frRApP7rtm7/4ErQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=XZoC7SOfaFhmdML9CieZE+wRweb/gha+LQEntzSPB4M=;
+	b=s2hD0p3UTuj8/1ROEQpwhDAqU6gc8UjcS1W1dXzivYLOa/oGLLr4O3ckAUvxjD6K6m4B
+	 8nXPVKSGWafyfDrPfMD727QIjXzUKffurSw0/KFxFi9F06e25UG85CECy6BpiY4+XCBsQ
+	 IcRTIVq94nrDxkT+ubPC9MUQtGahQeKWZ3PQ09cICGS76T25rg88G4o3adm6YRoi7Hwwv
+	 3SO1cfuZECN87/7fy4HbcTgz1T5znGE7z5+eblqnbaWO0gfpUrck70l7UooT4s7qvC6rH
+	 YpWD+BMfeppjbWZx1+thq6xJQXaK7Op/EqZ96XgvH1MWVTURZTHGcG/uBWikDY48kgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t9k1nXqG;
-	arc=none smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rrXK26d1;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4AA1606A32D
-	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 12:28:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4AA1606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88FA1606A32F
+	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 12:58:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88FA1606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t9k1nXqG
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6bc48670261so3094160a12.1
-        for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 04:28:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rrXK26d1
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so605028a91.1
+        for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 04:58:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796387307; x=1796992107; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=3z77cflC75tH3V0GGBjQ3GBzAqM5ObkLfSeM5fyzF7E=;
-        b=t9k1nXqGo/D9qoWIeHDagdZtBwGKZVvZlIn+nVAxP6D0k3D3TmVgLpPPsyfdOSKqR+
-         eYcofkWNCPYb0FfJ53ptRca2YIpQRdGCRFwdilPEJDIKIZKSsWyx0Sdg7eWMpnYgAzz8
-         liFATSn6FAldxcmovm7ndq0rl1oTA+3IVwq5sarBLkdlVrkO4C0F+nZfl2mtxPJf6AU4
-         jzI5++PyONviqPtbP3aOwYf5WBjVXHrLBPY4djk80da3gM2unLeDIgsjClHnlQ0uKoYI
-         HjZyLt0qbCnmT7/fJ2KxENDglN7RCGYsh5+dLaIg2+tYJQOetHwq6KQvW1kPgBxijQ7V
-         qfxA==
+        d=gmail.com; s=20260707; t=1796389125; x=1796993925; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XZoC7SOfaFhmdML9CieZE+wRweb/gha+LQEntzSPB4M=;
+        b=rrXK26d1Ja8T7idao0iv+ePy1BAcr0osOfHR4kd7B+X30Kd54PPca344jbEC4hOsLL
+         kEUZkAlxXQguOFs6lXdvN0yJgmowV+9s3Yu78BTwrTUp0eF/yk/uOpPgo4UCnG1zqIL1
+         YmihMsMI40T2JZkTP4sLg3y/3lH6nhC8XWoY5VsDci5iUMPWTP4qeEv3N13PDxql8m0m
+         gG7ImXNjBprYNhGdosNV4UxCC/GFQZd3bxePh6I8EMuww7fizoScjYsGt83Ri+cqRsp8
+         OF9thuFPxkRHRItFcV2OvbAefqXcqJlpot1dy6AAiqEuE5104Lpa5m1qqmzSahMxPnVj
+         1x7w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796387307; x=1796992107;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=3z77cflC75tH3V0GGBjQ3GBzAqM5ObkLfSeM5fyzF7E=;
-        b=xcB5zwBxm/a99Pz3skEl/dSNqv/NtRwnFiPZhUzvsHBhZXt9DgjHXvy0xty9RD6wRT
-         TR6rxuDdyDy6lJ6ZK73UkBv/2dz/3Ls8Qj18yeBl5IqH1zIMprEBOAFYmLXsNCAkifM5
-         5HnTZOn+LAV0fioQcHOCPS77tmdVPvXD/wNeE1Rc4i+T7iOxCkWwsxo6BR1aqJMbDlN2
-         DkDUqBaXAKV1b62yWZSMCf1RleCrh0ziGuFBu6H0tucwmibIipHTFKLjdQdLFGJfsU1d
-         9MWKGu2/3pyltBJQl6drlQUbTzfs4CZG9hHcofPoWR4ZzCBJt3NAyk4dBp1X4LFw0o+1
-         2TvA==
-X-Gm-Message-State: APuU4Z8hMIMkAWt8UWJ61RO0gKrtzlhHF1UGaT+bKiZHQwCd4156CqUD
-	Wg64C6fxNPUFnYGqLLFk2NjYOnTz5plgKQMJ5ZY55y/BUTrnuTHNA1gvvB4ntKIw
-X-Gm-Gg: AZFdTZdnIJ/YaVB4KD2pgK4z1eynyFrVrBiy1IIThI+4I+RTuf3H5nj2zO8D6UEqZWe
-	OomRPiZSkUxT1WQiOjfvqw84GyBYH/87SVC24mffkF3lkFD85BQmagX+6kPotuKdRzP2nyrj5Ge
-	4PxhJyW5l2LtnlZObpY1uKWa8qAe01JUr0ZlhgJiVN3l3AjVB7sNjOgsE9eDJOERnFfo9nKtZFJ
-	RPiNW/+xjfEzTXo/R+cEt68ZcPaDjyAOyI8jMstFSmivkOxL4EciBtw1gyyxcBJ8klp2fe116dx
-	WSD2RwCdP6ipcp/3jTKRhbcqxCrHdenSfKPG+kYbmEnV3SD30ruMzhvhb1qQqR4bFdtwrh6NFox
-	m5y8Bo/AiiPU/B25LrCDdwXW1N+OhIt+aDvOEyCxiDJM7zaNkJu02b8+H/7upIONZQWPgS7/lxR
-	p9bcNU2311+0QA2wM2fTZRAg9l4pyncfWYnQR2BfqW4fPMyC7Kl1Bow8Vzv2Yt7heM1ckfN0vcM
-	Cu/HVLKUNNw+2H3jzIBFQxtY201iDb0zKFlkgByiP6syyLos0yyzabnr8AS0uBqQ1WWXbzV6aV4
-	OKRtTm2Z74y8k0MocuZRph1LV0WdgQ7omC4bjf+6+dU=
-X-Received: by 2002:a17:907:553:b0:c52:75aa:9bc0 with SMTP id a640c23a62f3a-c5275aa9d43mr7648566b.11.1796387307125;
-        Fri, 04 Dec 2026 04:28:27 -0800 (PST)
-Received: from crispy-cucumber.local ([79.133.247.80])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b42be89sm110905666b.59.2026.12.04.04.28.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 04:28:26 -0800 (PST)
-From: Erikas Bitovtas <erikas99876@gmail.com>
-Date: Fri, 04 Dec 2026 14:28:25 +0200
-Subject: [PATCH] arm64: dts: qcom: sm7125-samsung: add thermistors
+        d=1e100.net; s=20260707; t=1796389125; x=1796993925;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XZoC7SOfaFhmdML9CieZE+wRweb/gha+LQEntzSPB4M=;
+        b=k5+Bz4MkYbFrhjJq7cuOx8MkT4wXt3SdM9fpcg6mwl2imM5YqiHcN4CfddhJuKFAnM
+         A5V89B9kTOJE2FyfmtXRxR+Mj7KAFMv3vTHJ8t1iexLAmh46UV0gqA7SLu3FQaj7L/ZF
+         gFZGt0JJ/DnaehGorRB/GVUnCbOkxLBqCtA2fpmZAPOUjIDJXcPVIOONYaXxoQwZ8pWC
+         GMknUVc2sAiWynWW0+pE8HGXmI8iHw61v8JeuY/zFxkeNpT9ACAlPkLXoYT/9PyudoPu
+         GV7LUGyofUxuuvthOU92o+KE6hNf/bmDFJuZSamr1vdhRmcH/prJP9Slli7JldPdiStd
+         nPCg==
+X-Forwarded-Encrypted: i=1; AL+hErFlXV0+xiBzdyB0qrbPrBb/AqTGP6QgW0GHOEFJtIVJm18H2LdtzZmLGdnqysIRnr6/PF3BAgqui3dS1QnH@vger.kernel.org
+X-Gm-Message-State: AB4q+uGWPvgsmwrIG+TdYWhm2lu1XXt7t5z5cabMvo3Pd21OYTHaPhoa
+	qh5nEbWA3qudlfHcxhat+VW4ZZBtUfNZ+fKAW3V76LvQPBtwigZnirUH
+X-Gm-Gg: AZFdTZfbDSDUBhqZ8KqaYUhv1b8Uqe+cc19YxCP+k6xk4nSoI2NKKnjF+lTdMjOQucx
+	+iCvrTOk9QO5VMR3a05/eQ3533KM2l1eze9CSv/xpDZsmzS1zm56ymeansW17fkyk0hmWvOkzjL
+	BU1xvMbSBtHHhEFOY69vplX/Ah8oqc7AEs/phaTrpsojY6jhU6icMXzK3uwOSc6RbZ8ccQ8Rph8
+	KUfFA4fcrWzqhIBVLTuyVEjBMUXIeTTToTXEW7MMAoLHv6Yxc3cOTBLcYFCfw8Z5rn1KwlUERar
+	diQWZTkBMRqH/KtGdQSzObqIhjpfd3ozkSCnDSIuqWs59was78IYBbzHuhSKh0sdDUIWVUHB8Ol
+	GmINBGR5yxSoTaBk9aaXveRO8KRentDmFSv4ak7vZROQtyvL4LgJ/xiI00juFh4iff77Du4NhDh
+	cayJ5Nqf5On2Am0/Y+sps9+tqeZWgan1QEuMIM3O0jGNNMKWCOuCu8OHM3IzCO4ztWjBixNPV15
+	tPQIXA11NmBHpbsULQ3MY9Sf3cZ634ud9rCAxKrpQwDV6tTKRZ8oxjD/T1BKEvJgWmvib8jqKZj
+	8Gl5XwIRnIVabHITij7BdH/Xko2fpnpEPwqUNi6fuIh9hKPvNzWizB9fOoU+9cFCOqWXllYHJAQ
+	+ctAhGMaEhyA+KO0UqHusr+Q=
+X-Received: by 2002:a17:90b:2652:b0:3ac:8446:c1b5 with SMTP id 98e67ed59e1d1-3b5e067d7bfmr1810252a91.31.1796389124837;
+        Fri, 04 Dec 2026 04:58:44 -0800 (PST)
+Received: from LDYT9Q2G2M ([2a09:bac5:cad4:154b::21f:db])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d9893asm9268717a91.16.2026.12.04.04.58.41
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 04 Dec 2026 04:58:44 -0800 (PST)
+From: Zhiqi Zhang <zhiqizhangg@gmail.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Srinivas Kandagatla <srini@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	Zhiqi Zhang <zhiqizhangg@gmail.com>
+Subject: [PATCH v2 0/4] ASoC: codecs: handle component match allocation failures
+Date: Fri,  4 Dec 2026 20:58:33 +0800
+Message-ID: <20261204125837.81419-1-zhiqizhangg@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -89,182 +100,51 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-sm7125-samsung-thermistors-v1-1-df7032c1aed2@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSwqDMBAA0KvIrDuQxE/FqxQX0U51CokyE0UQ7
- 960Xb7NO0FJmBS64gShnZWXmGFvBYyzjxMhP7PBGddYZyrUcLeuRvVBtzhhmkkCa1pEsayrlpq
- hLcl4yMEq9OLjlz/6v3Ub3jSm7wjX9QGAawhVfgAAAA==
-X-Change-ID: 20261204-sm7125-samsung-thermistors-3548e6b83e0a
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org, 
- Erikas Bitovtas <erikas99876@gmail.com>
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
-Add board thermistors from pm6150 and their respective thermal zones to
-Samsung Galaxy A52 and A72.
+Hi,
 
-Signed-off-by: Erikas Bitovtas <erikas99876@gmail.com>
----
-Add PM6150 ADC thermistors used in Samsung Galaxy A52 and A72. The
-conn_therm and chg_skin_therm labeled thermistors are used by the fuel
-gauge to determine the temperature of the battery.
----
- .../arm64/boot/dts/qcom/sm7125-samsung-common.dtsi | 124 +++++++++++++++++++++
- 1 file changed, 124 insertions(+)
+I found the same low-memory error handling bug in four Qualcomm codec
+drivers. component_match_add_release() reports allocation failures by
+storing an ERR_PTR in the caller supplied match pointer, but these
+drivers did not check that state before passing the pointer to
+component_master_add_with_match().
 
-diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi b/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
-index 59ef4921f31e..be8ab2fd8602 100644
---- a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
-@@ -149,6 +149,64 @@ rmtfs_mem: memory {
- 		};
- 	};
- 
-+	thermal-zones {
-+		xo-thermal {
-+			polling-delay-passive = <0>;
-+
-+			thermal-sensors = <&pm6150_adc_tm 0>;
-+
-+			trips {
-+				trip-point0 {
-+					temperature = <125000>;
-+					hysteresis = <1000>;
-+					type = "passive";
-+				};
-+			};
-+		};
-+
-+		chg-skin-thermal {
-+			polling-delay-passive = <0>;
-+
-+			thermal-sensors = <&pm6150_adc_tm 1>;
-+
-+			trips {
-+				trip-point0 {
-+					temperature = <125000>;
-+					hysteresis = <1000>;
-+					type = "passive";
-+				};
-+			};
-+		};
-+
-+		conn-thermal {
-+			polling-delay-passive = <0>;
-+
-+			thermal-sensors = <&pm6150_adc_tm 2>;
-+
-+			trips {
-+				trip-point0 {
-+					temperature = <125000>;
-+					hysteresis = <1000>;
-+					type = "passive";
-+				};
-+			};
-+		};
-+
-+		sdm-skin-thermal {
-+			polling-delay-passive = <0>;
-+
-+			thermal-sensors = <&pm6150_adc_tm 3>;
-+
-+			trips {
-+				trip-point0 {
-+					temperature = <125000>;
-+					hysteresis = <1000>;
-+					type = "passive";
-+				};
-+			};
-+		};
-+	};
-+
- 	vibrator {
- 		compatible = "gpio-vibrator";
- 		enable-gpios = <&tlmm 57 GPIO_ACTIVE_HIGH>;
-@@ -379,6 +437,72 @@ &dispcc {
- 	status = "disabled";
- };
- 
-+&pm6150_adc {
-+	channel@4c {
-+		reg = <ADC5_XO_THERM_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time = <200>;
-+		qcom,pre-scaling = <1 1>;
-+		label = "xo_therm";
-+	};
-+
-+	channel@4d {
-+		reg = <ADC5_AMUX_THM1_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time = <200>;
-+		qcom,pre-scaling = <1 1>;
-+		label = "chg_skin_therm";
-+	};
-+
-+	channel@4f {
-+		reg = <ADC5_AMUX_THM3_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time = <200>;
-+		qcom,pre-scaling = <1 1>;
-+		label = "conn_therm";
-+	};
-+
-+	channel@53 {
-+		reg = <ADC5_GPIO2_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time = <200>;
-+		qcom,pre-scaling = <1 1>;
-+		label = "sdm_skin_therm";
-+	};
-+};
-+
-+&pm6150_adc_tm {
-+	status = "okay";
-+
-+	xo-therm@0 {
-+		reg = <0>;
-+		io-channels = <&pm6150_adc ADC5_XO_THERM_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time-us = <200>;
-+	};
-+
-+	chg-skin-therm@1 {
-+		reg = <1>;
-+		io-channels = <&pm6150_adc ADC5_AMUX_THM1_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time-us = <200>;
-+	};
-+
-+	conn-therm@2 {
-+		reg = <2>;
-+		io-channels = <&pm6150_adc ADC5_AMUX_THM3_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time-us = <200>;
-+	};
-+
-+	sdm-skin-therm@3 {
-+		reg = <3>;
-+		io-channels = <&pm6150_adc ADC5_GPIO2_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time-us = <200>;
-+	};
-+};
-+
- &pm6150l_gpios {
- 	key_vol_up_default: key-vol-up-default-state {
- 		pins = "gpio8";
+The failed add also does not take ownership of the current OF node
+reference, so each patch drops the rx or tx node reference that was not
+transferred to a match entry before returning the allocation error.
 
----
-base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
-change-id: 20261204-sm7125-samsung-thermistors-3548e6b83e0a
+The wcd938x driver also selects its optional us/euro mux before adding
+the SoundWire component matches, so that patch releases the selected mux
+state on the new probe-failure exits.
 
-Best regards,
---  
-Erikas Bitovtas <erikas99876@gmail.com>
+I kept the fixes per driver so each patch has a small, local ownership
+change. The wcd938x patch additionally shares the existing mux deselect
+path for probe failure and remove cleanup.
+
+I checked the series with scripts/checkpatch.pl --strict.
+
+Changes in v2:
+- Release the optional wcd938x us/euro mux on probe failure after it has
+  been selected.
+- Reuse a shared wcd938x mux deselect helper and clear mux_setup_done
+  after deselect.
+
+AI assistance disclosure: I found the bugs. Codex modified the code.
+I reviewed the changes.
+
+Zhiqi Zhang (4):
+  ASoC: codecs: pm4125: check component match allocation
+  ASoC: codecs: wcd937x: check component match allocation
+  ASoC: codecs: wcd938x: check component match allocation
+  ASoC: codecs: wcd939x: check component match allocation
+
+ sound/soc/codecs/pm4125.c  | 13 +++++++++++++
+ sound/soc/codecs/wcd937x.c | 13 +++++++++++++
+ sound/soc/codecs/wcd938x.c | 35 +++++++++++++++++++++++++++++------
+ sound/soc/codecs/wcd939x.c | 13 +++++++++++++
+ 4 files changed, 68 insertions(+), 6 deletions(-)
+
+-- 
+2.54.0 (Apple Git-157)
 
