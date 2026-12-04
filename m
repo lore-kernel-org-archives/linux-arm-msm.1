@@ -1,51 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413946;
-	b=YjJemJOzGEULevYRee3klIWYVpNxkg0NcrCjODMGiDQ1ADjY6A2AWu3ZIBCIyLuhqD3g
-	 ATBy2zTScVFz2ustBwcco7SBA4b95xW+jE7pvQYrfmoDrNXYHNOuQJA4J/uqSOdte3c4Y
-	 WZSFtqmGSgQoyXsSM7D+272OR+IiXL6VGW+rc3Mw8i+SJ8dh5cSEXyj1JwTTzBMkyVlbB
-	 fkVF7h4IIx0hUTYKhZg234q69GZObrJKB/MU++xVOQ8z/9XibX4tFH2WEEAmwcvl6KY6S
-	 CWBO3YlZsY27zO5nQy73YnGoOlXGYGk3FjrjINXwHWtLaO/5vBP5X6bVZu4t78tFy4g==
+	t=1796414146;
+	b=vJag3qvoBG/uApRVVS+j+GQXW1KUUvFX7rUpeFyPKbkX+KoA7RHYVaEkQrHRGEvWejgy
+	 mQat7pjbgx0OV1iCImGMgJzRZV1SNzQAuS+VKG9dSvTiJ5N1sZ+hK6M09EEgin1qCJvQ9
+	 HROv5y31NbDZCYSmU/D8u3gGHoQaaMzmR8yqtnjCSyFygcOlqhND07pIIHwWJMvEfTME4
+	 0KvUvJdjE947uJ/5ch+pI1TAhPabg0BBv3H/5notIxTADpi7DsNpp/uvKj6Y/ZgG0vjYo
+	 jlKoo4lrzHxkgBw8GkS+TxN7wiGAllbTKKrG0940IIPHuX0HAIy+xG5Bj2gDG3v7PSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413946;
-	h=DMARC-Filter:X-Pm-Submission-Id:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=sFb19Cv0feFv2pihIamvM5WaJ8Rw7J5UeiOtO0WtZ8U=;
-	b=EL5mF+qnVi67wdZEyU4V0NhoZ1tI36qpxRWO82LnTX6O1UKrX4qHgMWVIbI3yBahEpNE
-	 0MD0ztkoYCKvokJcF4+fBx8+oh/EM8kf0EhSk4EBq0IjZQ1NZcoEypBL6ziydz1Se5UZR
-	 IdpaZmYGl8YNcGaK4BBy5Yo5kPz9hpmdwkoCnJzI69jZZYwJGhlA6fwtDsu2a88pVmfvC
-	 52g/s8g3ATXgQiPNUpsEib9dqE8xZO73pI8xfte5PY+fIz6+aJpDWWzXy8+mT/DuGMotE
-	 vJ/nh0ZzG4p6eQlJ4DowhZVxlIqPga5eMvLb8BRcVW7ywzF06rsAFUAfsX7JCsTsMYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796414146;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=MjFY+f1GIlyqnmi8bVjStz53SC8YtMK/Bwa3Vzwkj2I=;
+	b=x5894wr3hmDiyMyYJ+s9/tDsHEUlJw0u2YELSkVXtbcbvTiyi6PeXGppCg2rF6WPQlTs
+	 mxyzQq+3CPY58O+i76TEwRPR5Eg9Mo897u2IZ/gOYtuBW4HcVRNdlMjp5SPvBM2u2Cvyz
+	 bGGzZzE6+TtjUu4NvKnAxHLeiAu+04lpzSMf9tH46kd+Q0dJw422MB954/Q2wiaYdu1QB
+	 XgiA5ym4lLXRTH033FGrOYy9glSnYHnW/XiWLFwXpoue5bmf3h0di3UMlACZfgnQ2OtLy
+	 ZY/QbseU5NOfdkmXRJ51STvqi3MfF4CEQVSfxvgWrmz7TmECGDA9KF934Z0MAevClpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=phorex.org;
-	spf=pass smtp.mailfrom=phorex.org;
-	arc=none smtp.remote-ip=185.70.43.171
-Received: from mail-43171.protonmail.ch (mail-43171.protonmail.ch [185.70.43.171])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BlACelwr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 226C0606A32D
-	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 19:52:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 226C0606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phorex.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phorex.org
-X-Pm-Submission-Id: 4jh2Fr2mJBz1DDLV
-From: Luke Macken <luke@phorex.org>
-To: srini@kernel.org,
-	vkoul@kernel.org,
-	yung-chuan.liao@linux.intel.com
-Cc: pierre-louis.bossart@linux.dev,
-	okerixx@gmail.com,
-	gopi.kanala@oss.qualcomm.com,
-	konrad.dybcio@oss.qualcomm.com,
-	linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Luke Macken <luke@phorex.org>
-Subject: [PATCH v3] soundwire: qcom: wait for the link to stop before gating the clock
-Date: Fri,  4 Dec 2026 12:52:10 -0700
-Message-ID: <20261204195210.3952887-1-luke@phorex.org>
-X-Mailer: git-send-email 2.43.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5192606A332;
+	Fri,  4 Dec 2026 19:55:46 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BlACelwr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E7291F0093B;
+	Fri,  4 Dec 2026 19:55:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796414146;
+	bh=MjFY+f1GIlyqnmi8bVjStz53SC8YtMK/Bwa3Vzwkj2I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BlACelwrdQWuKHstSKDYxJmaCD7CpqEhjVIBVT8z31e2W/c7MIi6EFwlXG+Hnl7c8
+	 Y9DSXwmqEfraqsHqu7p2YULDlrvOfwekFanaZckpz8y0oekicUvQlvO/F2SvgbHn15
+	 dsbQ2nuEEtgoPRODKBD83QztRI13LT1G4nFuAT5VAfJj9wdhmdzKeB14FI1OMpqR1k
+	 V24DdDxxByO/WCoS7lBr89oJBekYHDM4iBCAvHwnKNzjxiMtLrG9wMvLM+d4AI/+w6
+	 3b8oSl9tsvnMQLte87X4GNNl3/N5lInk1TK0XehUgsPEGbZ7nYp8HTOWzcGtS3wjzV
+	 I4za/ixPQgViA==
+Date: Fri, 4 Dec 2026 13:55:38 -0600
+From: Bjorn Andersson <andersson@kernel.org>
+To: Monish Chunara <monish.chunara@oss.qualcomm.com>
+Cc: dmitry.baryshkov@oss.qualcomm.com, konradybcio@kernel.org, 
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, mani@kernel.org, 
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	sarthak.garg@oss.qualcomm.com, pradeep.pragallapati@oss.qualcomm.com, 
+	nitin.rawat@oss.qualcomm.com, shiraz.hashim@oss.qualcomm.com
+Subject: Re: [PATCH V6 2/3] arm64: dts: qcom: monaco-evk: Enable SDHCI for SD
+ Card via overlay
+Message-ID: <axMafWsx1yK6Wfc1@zenbook>
+References: <20261105101955.3732723-1-monish.chunara@oss.qualcomm.com>
+ <20261105101955.3732723-3-monish.chunara@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -55,102 +61,153 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261105101955.3732723-3-monish.chunara@oss.qualcomm.com>
 
-swrm_runtime_suspend() gates hclk after sdw_bus_clk_stop() returns
-without checking that the frame generator has stopped. On the ThinkPad
-T14s Gen 7 (v3.1.0 controller) hclk comes from the LPASS WSA macro, and
-gating it turns off the macro's SoundWire clock. A trace shows that the
-frame generator can still be enabled when sdw_bus_clk_stop() returns.
+On Thu, Nov 05, 2026 at 03:49:54PM +0530, Monish Chunara wrote:
+> The monaco EVK board supports either eMMC or SD-card, but only one can
+> be active at a time.
+> 
 
-On this laptop the speakers sometimes stay silent when playback starts
-after a runtime suspend. A failure may leave one or both of these in
-the log:
+What does that mean?
 
-  qcom-soundwire 6c80000.soundwire: qcom_swrm_irq_handler: SWR bus clsh detected
-  wsa884x-codec sdw:1:0:0217:0204:00:1: Parity error detected
+> Make the base monaco-evk.dtsi storage-agnostic by removing eMMC-specific
+> configuration from it. This allows storage media selection to be handled
+> through device tree overlays.
+> 
 
-Qualcomm's downstream driver sleeps 100 us after ClockStopNow, then on
-newer controllers polls the link status until the frame generator has
-stopped [1]. Do the same. If the poll times out, warn and gate the clock
-anyway.
+Doesn't that imply that eMMC support is now gone?
 
-Before this change playback was silent in 34 out of 120 tries, each
-after a runtime suspend. With it, playback was never silent and neither
-message appeared.
+Regards,
+Bjorn
 
-Link: https://git.codelinaro.org/clo/la/platform/vendor/opensource/audio-kernel/-/blob/5adf8aa04e8f4d987a398c8be3e3d3cfd2feb9f9/soc/swr-mstr-ctrl.c#L2886-2895 # [1]
-Fixes: 74e79da9fd46 ("soundwire: qcom: add runtime pm support")
-Assisted-by: LLM
-Signed-off-by: Luke Macken <luke@phorex.org>
----
-Changes in v3:
-- Skip the poll below v1.6.0 instead of up to v1.5.1 (Konrad)
-- Link to v2: https://lore.kernel.org/r/20261130195511.1713480-1-luke@phorex.org
-
-Changes in v2:
-- Shorter commit log and notes, no code change
-- Link to v1: https://lore.kernel.org/r/20261129202258.2613829-1-luke@phorex.org
-
- drivers/soundwire/qcom.c | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
-
-diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
-index a4cb628971..50eda38e1d 100644
---- a/drivers/soundwire/qcom.c
-+++ b/drivers/soundwire/qcom.c
-@@ -31,6 +31,7 @@
- #define SWRM_FRM_GEN_ENABLED					BIT(0)
- #define SWRM_VERSION_1_3_0					0x01030000
- #define SWRM_VERSION_1_5_1					0x01050001
-+#define SWRM_VERSION_1_6_0					0x01060000
- #define SWRM_VERSION_1_7_0					0x01070000
- #define SWRM_VERSION_2_0_0					0x02000000
- #define SWRM_VERSION_3_1_0					0x03010000
-@@ -915,6 +916,30 @@ static irqreturn_t qcom_swrm_irq_handler(int irq, void *dev_id)
- 	return ret;
- }
- 
-+static void swrm_wait_for_frame_gen_disabled(struct qcom_swrm_ctrl *ctrl)
-+{
-+	int retry = SWRM_LINK_STATUS_RETRY_CNT;
-+	u32 comp_sts;
-+
-+	/*
-+	 * Downstream only checks the link status from v1.6 on, where HCLK
-+	 * and MCLK are decoupled.
-+	 */
-+	if (ctrl->version < SWRM_VERSION_1_6_0)
-+		return;
-+
-+	do {
-+		ctrl->reg_read(ctrl, ctrl->reg_layout[SWRM_REG_FRAME_GEN_ENABLED],
-+			       &comp_sts);
-+		if (!(comp_sts & SWRM_FRM_GEN_ENABLED))
-+			return;
-+
-+		usleep_range(500, 510);
-+	} while (retry--);
-+
-+	dev_warn_ratelimited(ctrl->dev, "link failed to disconnect\n");
-+}
-+
- static bool swrm_wait_for_frame_gen_enabled(struct qcom_swrm_ctrl *ctrl)
- {
- 	int retry = SWRM_LINK_STATUS_RETRY_CNT;
-@@ -1886,6 +1911,10 @@ static int __maybe_unused swrm_runtime_suspend(struct device *dev)
- 			dev_err(dev, "bus clock stop failed %d", ret);
- 			return ret;
- 		}
-+
-+		/* Let the link stop before its clock is gated */
-+		usleep_range(100, 105);
-+		swrm_wait_for_frame_gen_disabled(ctrl);
- 	}
- 
- 	disable_irq(ctrl->irq);
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
--- 
-2.43.0
-
+> Introduce an SD card overlay that enables the SD Host Controller
+> Interface (SDHCI) for SD-based storage on the monaco EVK board.
+> 
+> Signed-off-by: Monish Chunara <monish.chunara@oss.qualcomm.com>
+> ---
+>  arch/arm64/boot/dts/qcom/Makefile             |  4 ++
+>  .../boot/dts/qcom/monaco-evk-sd-card.dtso     | 72 +++++++++++++++++++
+>  arch/arm64/boot/dts/qcom/monaco-evk.dts       | 11 ---
+>  3 files changed, 76 insertions(+), 11 deletions(-)
+>  create mode 100644 arch/arm64/boot/dts/qcom/monaco-evk-sd-card.dtso
+> 
+> diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+> index 88230c4e00ea..1c5b2e95cb9d 100644
+> --- a/arch/arm64/boot/dts/qcom/Makefile
+> +++ b/arch/arm64/boot/dts/qcom/Makefile
+> @@ -82,6 +82,10 @@ dtb-$(CONFIG_ARCH_QCOM)	+= monaco-ac-evk-ifp-mezzanine.dtb
+>  dtb-$(CONFIG_ARCH_QCOM)	+= monaco-evk-el2.dtb
+>  monaco-evk-ifp-mezzanine-dtbs	:= monaco-evk.dtb monaco-evk-ifp-mezzanine.dtbo
+>  dtb-$(CONFIG_ARCH_QCOM)	+= monaco-evk-ifp-mezzanine.dtb
+> +
+> +monaco-evk-sd-card-dtbs := monaco-evk.dtb monaco-evk-sd-card.dtbo
+> +dtb-$(CONFIG_ARCH_QCOM) += monaco-evk-sd-card.dtb
+> +
+>  dtb-$(CONFIG_ARCH_QCOM)	+= msm8216-samsung-fortuna3g.dtb
+>  dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-acer-a1-724.dtb
+>  dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-alcatel-idol347.dtb
+> diff --git a/arch/arm64/boot/dts/qcom/monaco-evk-sd-card.dtso b/arch/arm64/boot/dts/qcom/monaco-evk-sd-card.dtso
+> new file mode 100644
+> index 000000000000..bc4ea12587a2
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/qcom/monaco-evk-sd-card.dtso
+> @@ -0,0 +1,72 @@
+> +// SPDX-License-Identifier: BSD-3-Clause
+> +/*
+> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+> + */
+> +
+> +/dts-v1/;
+> +/plugin/;
+> +
+> +#include <dt-bindings/gpio/gpio.h>
+> +
+> +/ {
+> +        vmmc_sdc: regulator-mmc-sdc {
+> +                compatible = "regulator-fixed";
+> +
+> +                regulator-name = "vmmc_sdc";
+> +                regulator-min-microvolt = <2950000>;
+> +                regulator-max-microvolt = <2950000>;
+> +        };
+> +
+> +        vreg_sdc: regulator-sdc {
+> +		compatible = "regulator-gpio";
+> +
+> +		regulator-name = "vreg_sdc";
+> +		regulator-type = "voltage";
+> +		regulator-min-microvolt = <1800000>;
+> +		regulator-max-microvolt = <2950000>;
+> +
+> +		gpios = <&expander1 7 GPIO_ACTIVE_HIGH>;
+> +		states = <1800000 1>, <2950000 0>;
+> +
+> +		startup-delay-us = <100>;
+> +        };
+> +};
+> +
+> +&sdhc_1 {
+> +	vmmc-supply = <&vmmc_sdc>;
+> +	vqmmc-supply = <&vreg_sdc>;
+> +
+> +	pinctrl-0 = <&sdc1_state_on>, <&sd_cd>;
+> +	pinctrl-1 = <&sdc1_state_off>, <&sd_cd>;
+> +	pinctrl-names = "default", "sleep";
+> +
+> +	cap-sd-highspeed;
+> +	no-1-8-v;
+> +
+> +	bus-width = <4>;
+> +	cd-gpios = <&tlmm 11 GPIO_ACTIVE_LOW>;
+> +	no-mmc;
+> +	no-sdio;
+> +
+> +	status = "okay";
+> +};
+> +
+> +&sdhc1_opp_table {
+> +	opp-100000000 {
+> +		opp-hz = /bits/ 64 <100000000>;
+> +		required-opps = <&rpmhpd_opp_low_svs>;
+> +	};
+> +
+> +	opp-202000000 {
+> +		opp-hz = /bits/ 64 <202000000>;
+> +		required-opps = <&rpmhpd_opp_svs_l1>;
+> +	};
+> +};
+> +
+> +&tlmm {
+> +        sd_cd: sd-cd-state {
+> +                pins = "gpio11";
+> +                function = "gpio";
+> +                bias-pull-up;
+> +        };
+> +};
+> diff --git a/arch/arm64/boot/dts/qcom/monaco-evk.dts b/arch/arm64/boot/dts/qcom/monaco-evk.dts
+> index 539c9c80a808..4c30dd110832 100644
+> --- a/arch/arm64/boot/dts/qcom/monaco-evk.dts
+> +++ b/arch/arm64/boot/dts/qcom/monaco-evk.dts
+> @@ -744,17 +744,6 @@ &remoteproc_gpdsp {
+>  	status = "okay";
+>  };
+>  
+> -&sdhc_1 {
+> -	vmmc-supply = <&vreg_l8a>;
+> -	vqmmc-supply = <&vreg_s2s>;
+> -
+> -	no-sd;
+> -	no-sdio;
+> -	non-removable;
+> -
+> -	status = "okay";
+> -};
+> -
+>  &serdes0 {
+>  	vdda-0p9-supply = <&vreg_l4a>;
+>  	vdda-1p2-supply = <&vreg_l5a>;
+> -- 
+> 2.34.1
+> 
