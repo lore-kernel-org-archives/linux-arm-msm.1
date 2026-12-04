@@ -1,56 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379131;
-	b=svJ450zSXL3P+UvqSjFBABLxfNOc37l6Jcvhi/Jc0Fk3LaMrICigOSetLe0w5kuPikGM
-	 k4aX9u8/qZ7rWj/1sbXfqxsF+PqnNVRY32RLYPNdYM3mpas1VH0CD1hXNXjbSQ8gIgc4W
-	 EgQin7itl7zlByZXBxofpc0pF419Q5KbXogRdA9JQLNFViCmYBFeSoAVa3Z2hNe6XeCao
-	 Q2Hm1v5URK4h19XS9UtdpqRYaLeyQoBr/r0+2jDVTPrOjUAQoJZQNhMgSubhUtq5mDm3M
-	 odZqHfsNmS89FdevD3xdfojxOt6xb16kHvx91XPcAk4mh3LiHHoeUHkWG2fewWarzwA==
+	t=1796379269;
+	b=PUn18GmZOz3DmNfhQuxWRA3HZNfmURxPap7/Oj0ZHRpYbCg6W5G/2ZJ/oY6t81t4bWfH
+	 lY1V+wbp6WqM8+Z76Gqe6ApbjWdPZIGoJIvE9XHLXS7jzxHoxy7ufXOKk52h3ysDSNbCs
+	 J5MIkoq02AWIsnqP/ihX87fe+m6Om4jz7RYwVG/X4KWBPkSr1gxBRGDn9saIGffibqHBV
+	 qVLffRLprjm1QZ1plDXBkaWaPvMCmFtuF6L7ZrFCp4Hlnha00VsnImh3IO19aGELKGi6C
+	 E6+UABhGMRKeO0H4KhG2sN59OdqIjTzlOHDtk4MV9N5sP0EfrlKBBau7yxN1/7TLwZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379131;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=QaBmpwF3NySRdZOOD5HmTzdXQF09nYn09zSd8298vQE=;
-	b=R9pxmpnMDzn2b9Kx34DTq8ctZTM02NvK0hjPX0Ym/jg5Rl1efGYISorjjtm2ziF5NFUc
-	 DbXVBSsnXbxnGdNDZvtPmKtRJmunIwayUeOQmAqusOeT/s0FV1cOE1tSkuxA+XFFf3Vu2
-	 sKqqrQLt/7cChH9wuVKhyFMkq3wxDmJ+Qey+jI0oBLGhKdNGDLvNkYJAcUpDGMdwKLToT
-	 Y35I/BKjRGe/PkX1oeXk9jo1CnC5XZ5zH3PCk68nX9CxX1wp8b3M4kgv7sgKlX2JM2V7L
-	 JuoLGRIBQHRxMQPqfqf8yDA1BDLe9IOaN5jsvjn/qx89eeeO1C0apGG2vhdXxdf24Cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379269;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=2/sLlDpaRjjJBP4mGymrjuE2CubvPgxzqMDmwbYoEvg=;
+	b=apTPosPCjxVUGVDeG5UkHQNpI6n3OBJKiMCa786TQrkY9d9sBH/ayYeosdD/D3h0c6QE
+	 ZlS6pzVXWiYCUPRoqZu9l9J8rh7Y0LuFnGuh05RtsPd5JZWbIwWdZbXgoJ3fkDiYWpXqq
+	 U5BSCkrF6WSVAlQh0/xEvIrYnwARzF8ceqiQ1y2iaBXilD2hTI5PI8oH6LrQkw8nQsj3d
+	 FrG7zxfCGq9qYV5kv4RpO10foqM5KYra9JoJ8zhzoRjkh76nC3NQ67sYFg83CR+6m73FA
+	 XHwC4QMyT/COZ9Hn/w0xnBnhKYS2hav98tUUOJDI7X5qHcaSGDXBNCnCLT2N7Z3GHLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=jFgSTryL;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=iJfXNsZ6;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8FC8606A322;
-	Fri,  4 Dec 2026 10:12:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8FC8606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9F07606A681
+	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 10:14:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9F07606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=jFgSTryL
-Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 58FD153401E9;
-	Fri, 04 Dec 2026 11:12:08 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1796379128;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=QaBmpwF3NySRdZOOD5HmTzdXQF09nYn09zSd8298vQE=;
-	b=jFgSTryLJoXlcu27XiMrChO7mLZ8DLnrSo1f7twB3GBbaUU+g+hetNi9g2NtKbjvqWHCaj
-	aMDVidMismGBrC/rCnvgfU1AmzzvMm/utgDXAsbDx/+ay+/mw3yIZxebY0EBaZ2eRY+r31
-	nwXVTN/x7303CZPCqXTeDVOJcIbgumM=
-Message-ID: <3e1eeb64-5db2-4c68-afdc-1c4992a08124@ixit.cz>
-Date: Fri, 4 Dec 2026 11:12:08 +0100
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=iJfXNsZ6
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so4136775e9.0
+        for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 02:14:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796379267; x=1796984067; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2/sLlDpaRjjJBP4mGymrjuE2CubvPgxzqMDmwbYoEvg=;
+        b=iJfXNsZ6LDjojWgfAB34SdzlQBj8sPZFw7ADyfibz9Ka8RBM9fgtZAfE411GiZtcLg
+         9PPH/8xte5l1WsTU3GO8RRt8TwNM8dhBRPBC1jxgx/Nsr+qtwI5xCn85NacYTWJnebak
+         3gNtO+mi+0jsm0rO2fY9z4D2EzUWPK0ZJbXs71Rtpo5cvaCAY8jYf6UJfb54DRnRdypC
+         K1eiYjPh5FRAzt51BNVWYn/KdN0jND2nAWBaXfJsxwloUSvatkEHgJFrgjRhddpsfXSJ
+         E9O8nVp4JAer5D/DAaXQadL4MN7KTBQ/790/ZpYPK10bWAiP0wrFP1lyDJs5u7Z9fJWB
+         BWlg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796379267; x=1796984067;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2/sLlDpaRjjJBP4mGymrjuE2CubvPgxzqMDmwbYoEvg=;
+        b=rGB/TOxsQdeo2tBy3FS2zU8lIAP/GyG4sg7xnTk7+pCV96GSetVXefLX+b2VffRtR8
+         bVNssKWguEiduJrWcJorc50tVmrUWx1s0dAg7h5xiYVT/Bj/deUyQ3oxdGmoX64aonka
+         ucu0YVBZanrtGfa5OyYA/5TNLzr4x04RYXPSEtxFGEszi+tG+Y+TIqHjpZXE6QDE632c
+         0mO6bqMcG4ivO5htBlyyJ+jQ1nsZJn9RhEdnt7uJPhnbWL7foGFFn+Kwwwkjb+o4Fuzv
+         0adidgHh2YC3vlLhHHxTUFW5ujycvtWuiGFviibyrIwEXl/AIAwWSi9V5letKJhyHnSa
+         83pQ==
+X-Forwarded-Encrypted: i=1; AL+hErE8G9e/Bdxi/ZD0fiA7fFMCyramxorBxqr/hsIQkNu4hthY5HeDcPKLxku4mQx6uB4OjkYbGFd+l8W5QbFl@vger.kernel.org
+X-Gm-Message-State: APuU4Z90nhT7CISk0oirQbzuLRgrBKca2y18qGcTlMT39hk+WpFmrBKT
+	VCHXIYKDLPwVbXsf3Xptqx3w48VbcdMx7+925pwYE7G48rDK1al8CbAXb+kGXs3/G9Q=
+X-Gm-Gg: AZFdTZf9+0tu9a6m1WPZ72KCmi0Mt/Eq0K2gIJBPzThpt5/E4TTEAK9PVEMWP3JziNT
+	QUGV2SPvwwoV6rRTuPT6YdNiTpOxP4IvHonWFR83BZoJ9pCjOB3bPMBbyn7yVLyr8zQmsvl4VzF
+	goaiciUg/nLEfY74wGxsvG2FpUDVdbRAy6DMx7lMrfwhZktGWIa5odg+Jd/D7rPsjn3uSm+JjG2
+	OR8YvgAzJFmn8YcVY8ZQvMKGShojkJvH5yMPtbO/rHvNUmk8AB4dU5uE6HBCx1lV5VJenSjOQ5e
+	uZKOBVmcVBloehriFMd7IRsN2pzIx6hmV7SliPwscXaJfCStthSUANrN0Qlik698sCOf+Fw7zgu
+	VxcPS/Lewt8OhpqpSDkAsNHIS6ZOOe4q/2UMPNDcGKTjRaJ85heqzgozT1y436mjN5fY57+wHIl
+	9gSudpdhnAHnzIHEDRJlPk1LPFlH4rV4XYQvbSL3D6Flz1pj/80pvU+UyouaEOwOjHUPSPiZJBG
+	jCKe+Pz6f0251YMNyoq/9RqUnbzWeq2pXrLPin4tg6I2/PgzhWKvitR/AMC6uEMK9BYQ1ykFPfI
+	lPWETc4jdNQKZP2jwa/DiYymo/8PA58aB0jZ1nA=
+X-Received: by 2002:a05:600c:2289:b0:4bb:e25c:ea10 with SMTP id 5b1f17b1804b1-4bbeb8f6cf9mr18201995e9.32.1796379267224;
+        Fri, 04 Dec 2026 02:14:27 -0800 (PST)
+Received: from linaro.org ([2a02:2454:ff25:4f10:9821:14d4:1c0d:e790])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d2f5494205sm959413f8f.6.2026.12.04.02.14.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 02:14:26 -0800 (PST)
+Date: Fri, 4 Dec 2026 11:14:24 +0100
+From: Stephan Gerhold <stephan.gerhold@linaro.org>
+To: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+	Stephan Gerhold <stephan@gerhold.net>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Sergey Ryazanov <ryazanov.s.a@gmail.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
+Subject: Re: [PATCH net-next 2/3] net: wwan: qcom_bam_dmux: use DMA transfer
+ size for RX packets
+Message-ID: <axKSgIkcbRwliRni@linaro.org>
+References: <20261203-qcom-bam-dmux-qmap-v1-0-abc2e80a03af@oss.qualcomm.com>
+ <20261203-qcom-bam-dmux-qmap-v1-2-abc2e80a03af@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,110 +108,62 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC 0/3] Input - Tap to wake for FT5452
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org,
- Bjorn Andersson <andersson@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-kernel@vger.kernel.org,
- Abel Vesa <abelvesa@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>,
- linux-arm-msm@vger.kernel.org, phone-devel@vger.kernel.org,
- Rob Herring <robh@kernel.org>, =?UTF-8?Q?Guido_G=C3=BCnther?=
- <agx@sigxcpu.org>
-References: <20261104-ft5x06-double-tap-v1-0-5a1bd80449cc@ixit.cz>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <20261104-ft5x06-double-tap-v1-0-5a1bd80449cc@ixit.cz>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-qcom-bam-dmux-qmap-v1-2-abc2e80a03af@oss.qualcomm.com>
 
-On 04/11/2026 13:54, David Heidelberg via B4 Relay wrote:
-> Sending RFC just to validate if this would be the correct approach to
-> implementing the tap toi wake functionality
+On Thu, Dec 03, 2026 at 09:40:53PM +0530, Vishnu Santhosh wrote:
+> With QMAP, the multiplexing protocol handled by the rmnet driver, the
+> modem sets the length in the header of DATA packets to 0xffff. This
+> means that the payload fills the rest of the DMA transfer, which can
+> hold several QMAP packets. The driver treats 0xffff as a real length
+> and drops every such packet:
 > 
-> I've tested this patch, it does wake up the phone.
-> The second assessment is let device shell to react to double-tap input
-> device when phone is only in screen-off mode, thus the second input
-> device to bind to (when touchscreen is in the runtime sleep).
-
-Hello Dmitry,
-
-would you like implementation tap to wake like this or should I figure out 
-something else, or do you have a better approach on your mind?
-
-Your decision early would help, as for full testing is better when compositors 
-can handle this scenario with two input devices (when screen is off, but 
-touchscreen is not suspended yet and need to show unlock screen after double 
-tap, for example).
-
-Thanks
-David
-
+>   Data larger than buffer? (65535 > 2040)
 > 
-> Feel free to skip detailed review for RFC v1, I'll polish the code for
-> upcoming v2 submission, after design discussion and approval.
+> Get the number of received bytes from the DMA result, and:
 > 
-> Thanks
+>  - drop the buffer if the transfer failed or is shorter than a header
+>  - take the payload length from the received size if the header says
+>    0xffff
+>  - drop packets that claim more data than was received, replacing the
+>    check against the buffer size, since a transfer cannot be larger
+>    than the buffer
 > 
-> Signed-off-by: David Heidelberg <david@ixit.cz>
+> Co-developed-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
+> Signed-off-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
+> Signed-off-by: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
 > ---
-> David Heidelberg (3):
->        dt-bindings: input: touchscreen: edt-ft5x06: Add wakeup gestures
->        Input: edt-ft5x06 - Add wakeup gesture support for FT5452
->        arm64: dts: qcom: sdm845-shift-axolotl: Wake the system on a touchscreen double tap
+>  drivers/net/wwan/qcom_bam_dmux.c | 38 ++++++++++++++++++++++++++++++--------
+>  1 file changed, 30 insertions(+), 8 deletions(-)
 > 
->   .../bindings/input/touchscreen/edt-ft5x06.yaml     |  37 ++++
->   arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts  |   6 +
->   drivers/input/touchscreen/edt-ft5x06.c             | 205 ++++++++++++++++++++-
->   3 files changed, 244 insertions(+), 4 deletions(-)
-> ---
-> base-commit: 2637bdec0535a2044cd830eba9a79363651d9043
-> change-id: 20261104-ft5x06-double-tap-8022020de323
-> 
-> Best regards,
-> --
-> David Heidelberg <david@ixit.cz>
+> diff --git a/drivers/net/wwan/qcom_bam_dmux.c b/drivers/net/wwan/qcom_bam_dmux.c
+> index e1cc3038a724ee2a3eba4a9d97715f1f5966452d..a7d05b1b8b1230d1d54e9a7abcbc16a16681797e 100644
+> --- a/drivers/net/wwan/qcom_bam_dmux.c
+> +++ b/drivers/net/wwan/qcom_bam_dmux.c
+> [...]
+> @@ -593,9 +611,13 @@ static void bam_dmux_rx_callback(void *data)
+>  		goto out;
+>  	}
+>  
+> +	/* The remote side may leave it to us to use the DMA transfer size */
+> +	if (hdr->cmd == BAM_DMUX_CMD_DATA && hdr->len == BAM_DMUX_LEN_FROM_DMA)
+> +		hdr->len = rx_len - sizeof(*hdr);
+> +
+>  	switch (hdr->cmd) {
+>  	case BAM_DMUX_CMD_DATA:
+> -		bam_dmux_cmd_data(skb_dma);
+> +		bam_dmux_cmd_data(skb_dma, rx_len);
+>  		break;
 
+We already check for if (hdr->cmd == BAM_DMUX_CMD_DATA ...) in the
+switch statement here, so I think the code would be easier to read if
+you move the if statement above directly into bam_dmux_cmd_data().
+
+I'm also not sure if we need to modify the hdr->len at all, since this
+is kind of a header/struct owned" by BAM-DMUX and not us.
+bam_dmux_cmd_data() could just read it into a variable and override it
+with your calculation from the BAM if it's BAM_DMUX_LEN_FROM_DMA.
+
+Thanks,
+Stephan
