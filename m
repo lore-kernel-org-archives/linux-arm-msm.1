@@ -1,64 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420434;
-	b=JRW/Ur97edV03UKzSqZpXxc03iQQmSUbytqUU7w7d4UjUUTSfhd+Qt4ZpQA7517FdE1f
-	 HnQrrgzkptAY5Dmy6/N4glGa1JxEastRWWYpjRoixeLnwydYNPOlUoRWju+D3u44TllpK
-	 6P8C/N1iZ6iFefWuPJuoW6dHdK1vXk1JlC772cdSRo+rv5b0HMNWF4ASV6866vOlIOoec
-	 NwZ7bumzc0iI+pUsxaiuENaWdtzY+C48oa2ZeSqjUXlM1Nwy2i+Q007CJyX6YbFUM2EmS
-	 MZgXQvprB1v09zMwnh7U0ZSprewk/ld+nv4maVJ4XOle1rV+flBu57RvH3Fh8hM2QkQ==
+	t=1796420435;
+	b=O0zlTX1PEIjiwhbY/x/2J6e1MaHyF/AFOZSZ4Dgi9VojcM0SLkPiwuuSorrHjg3o7HYS
+	 ECPs8WdL5TTnwqNIOaanLEK5BVNzU8E9fE8Al5BKyC7xpar/V3M0GFvuqsaDlPRAlC8So
+	 1b4xX0ULl/BaUhGldjO8to21xZCZkd8/tWr0K5ce98w7ga3ZSlMiYvG4yaJIT4kbhBy0V
+	 hOPA1kNYV/HlUMCl4B2GuFHcS59K+f86/72QcEm8DUDYlwaNeYaxkjWHHmg5OGyuGdiup
+	 FrSMNJL5UfL5zaxWyMFSmJg68JbcEo5h9VF2COpjgDL2SWYObfryZX0XlpYOp+VIouA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420434;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420435;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=fb2ZhB5EsuZRd64RHF6s1jUSg90xzjEMmkIF4/DQGnI=;
-	b=arOMDbSG4FSUWyHcOePF+ccORch2KiMTWMoReRYcZJPfjySXNQD5axDY/RvjSWWpNfFY
-	 9MXHDU9uYfxQFcJA+OKRB1GbR6MKe2nkS6FklmrgKJa09Nhgu8u10hRLJuIksrxRlveVu
-	 DLUJegTXOGedm8bAmKBSgwkRENH87TATgAqoXspsH6fdETNBegOMXta3jWGg1JrVjDr/9
-	 5JekfWDkHk7QGdEcBvrVCN1JFM0YaT+wxI2RO9UCZ+P64rBuYEpIxzlAzg7R/LptPb5dY
-	 lNF4QIETlURpUo2q1MM7fE+uhk2WHMvqCDSadr07zg3kleOPIw+ORYeelsVoe8YvYNA==
+	bh=180INdbBSPasa1oUMtn8t+6wA8R6FSTmt7ajTBpcSSI=;
+	b=HftY2ePpm0ic4CUCMfMFDa2yx9J40hzFPoh/ugA64XvkPeG4XW8jmM44zAsGY0s2Htf0
+	 g27Li2MdRBsunGtkhcgqosjNS0eQMy7dcpPaUqW6Cxkm10EXAjlErCmpqWl8HHAJN+Yto
+	 t17SdgaQRl/Hxn4RuAFTQvgKGCTz99uienEqAvma/cYBYwx604daybcV4tSFK0c+b+Car
+	 vICLY5Lvv6eDTBs4vnhEHL+cYsJuV4c2EP0hvHs/D0OldeFpVrJ+HJ6O4HsscaWGgbCFO
+	 uD+0Kh+kqu6YjZQLie66FnUkFXp1tLN8dmSZZWKfZlVJamoaznIa3i9luDJ8hmTeHZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTrHkRr8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+ZxZUa7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66129606A6BC;
-	Fri,  4 Dec 2026 21:40:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABA99606A6BE;
+	Fri,  4 Dec 2026 21:40:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTrHkRr8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 150621F00AC9;
-	Fri,  4 Dec 2026 21:40:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+ZxZUa7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 473B01F0093B;
+	Fri,  4 Dec 2026 21:40:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420434;
-	bh=fb2ZhB5EsuZRd64RHF6s1jUSg90xzjEMmkIF4/DQGnI=;
+	s=k20260515; t=1796420435;
+	bh=180INdbBSPasa1oUMtn8t+6wA8R6FSTmt7ajTBpcSSI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RTrHkRr817uL1DBI64UnZ2QC2u9U0B7gJIjYGSefUTv2o3+DaY/uVuY2iN1SkEy5y
-	 Lw3VmVYnyxTByIDLDpMIkyjL/YX4NWQA2Mlq7YL5sbIb0PKBjsgqCgobW92TkPoesZ
-	 NJfqzDC8WZYy4/NmKYPrRWlfRyMSnintOjkC+L+XtekFOoMGPqZ7ILJodlR+5/YHTV
-	 Ack7+9ZEb5ZJRYM+X9F/YdCjq9ONdT3wJHXBsrExmkRNeMPEeIGwEiOhu1CE5fdKjf
-	 Xhss9VJE4uGR+l4tzObzhZ7fImDcVGEcVo3+sjicN5AWfRNvSXQwZg5t03PApgdm/X
-	 0VjwLVliG6EUg==
+	b=P+ZxZUa7sxIduS5O3pOM7Rl4P/Mj9IpRo2/CAezNzci6dRCjnd+du4AEGT0xWTG+V
+	 HVxaSgB3xsB3fdZlULiy+VYPLXgYPIAzYmptfZHL3GICPYM8V1vBHDWBjEBUQo5LfJ
+	 owBFQ6G0tE4M/7yiR4b8eqOa6uphAAqz9U+ZqgmVWlQK1tPMpYXO41dD/pd0EkubI8
+	 ZAAXBtpoQAgZ/4p5FtCAmpN8Cieis0aCn7A5vGZxMzjH1xU621r/KyVt0UAR1qwh9y
+	 iGvpkAUPKxDfVv1OwdNWVLRGxoJRb1newOiASft1KjBmHo4/5doEnwn1FtbMQix1My
+	 vgZsX9c/c3hbA==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Kees Cook <kees@kernel.org>,
-	Tony Luck <tony.luck@intel.com>,
-	"Guilherme G. Piccoli" <gpiccoli@igalia.com>,
-	Vishal Balasubramanian <vishal.bala.nps@gmail.com>
+	Vishnu Saini <vishnu.saini@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: (subset) [PATCH v2 0/2] Add Samsung Galaxy Tab S7 FE LTE (gts7xllite)
-Date: Fri,  4 Dec 2026 15:39:55 -0600
-Message-ID: <179642032026.1328189.16598236331360817079.b4-ty@b4>
+	linux-kernel@vger.kernel.org,
+	venkata.valluru@oss.qualcomm.com,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Shashank Maurya <shashank.maurya@oss.qualcomm.com>
+Subject: Re: [PATCH v2] arm64: dts: qcom: monaco-arduino-monza: Add Waveshare 8" DSI touch overlay
+Date: Fri,  4 Dec 2026 15:39:56 -0600
+Message-ID: <179642032051.1328189.7660072628596005577.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261111-master-v2-0-5eb864e9f38d@gmail.com>
-References: <20261111-master-v2-0-5eb864e9f38d@gmail.com>
+In-Reply-To: <20261114-monza_waveshare_dtso-v2-1-d35703f59832@oss.qualcomm.com>
+References: <20261114-monza_waveshare_dtso-v2-1-d35703f59832@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -72,24 +72,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 11 Nov 2026 17:54:49 +0530, Vishal Balasubramanian wrote:
-> This series adds initial support for the Samsung Galaxy Tab S7 FE LTE
-> (SM-T735), a tablet based on the Qualcomm SM7225 SoC.
+On Sat, 14 Nov 2026 14:43:13 +0530, Vishnu Saini wrote:
+> The JMEDIA carrier card can be mounted on the Qualcomm Monaco Arduino
+> Monza platform and provides a 22-pin DSI0 connector. Add an overlay to
+> enable the Waveshare 8" DSI TOUCH-A kit on DSI0: the Waveshare GPIO
+> expander for panel supplies, resets and backlight, the Goodix GT9271
+> touch controller, supply regulators and the JD9365DA-based panel.
 > 
-> Supported in this initial version:
-> - Display via simple-framebuffer
-> - Volume keys and power button
-> - UFS and microSD
-> - USB
-> - Wi-Fi and Bluetooth (WCN3991)
-> - ADSP, CDSP and modem, including mobile data
+> The expander and touch controller are on the CCI0 I2C bus, so enable
+> cci0 for them.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/2] dt-bindings: arm: qcom: Add Samsung Galaxy Tab S7 FE LTE
-      commit: 25f33fcb8358e160bee2ea3f0f127ca2871ecd9b
+[1/1] arm64: dts: qcom: monaco-arduino-monza: Add Waveshare 8" DSI touch overlay
+      commit: 4f722b7633a94d0aec39a6258de7c2751157bb65
 
 Best regards,
 -- 
