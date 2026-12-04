@@ -1,64 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410410;
-	b=z3VEG1uuWzufJDPibwOUpBEiZT09YMslGNUaOhusoToWSCsw2Pn8Z4wCZsSrOUkIsX/j
-	 oFn7hE4O/cTwqulRJojqkGc0Om1qLEBaPsoTUyqMNDQYTXEYV5zSjIpXmeN45w9BoCNYQ
-	 uG9FXIeNaWdyDasmCRPupaIkJQJJirVnyLBoxiIG0At7i5DEGETEMdN2imP3aucWI2oYR
-	 Qw2xn88jRTjNUKpH0YHLyzP1cw/NjzZ6MOL3VRGparXTxow7wLmyb2HwpuT8NHoXp+aja
-	 342D1WmejJTUgYJ4ebKweuebJzyQYaUvUw142u6XpSUS53asHptdt+HwQeFjzu0K3TA==
+	t=1796410745;
+	b=toyDhSIRYF2WDwQ2QXdznDZHAp42BsgSylUkidrby7hT6lVUDeDJ746ftfVRNgjuMUd4
+	 VxysX97NTOW+9mJwwGW0CVncn1k11qGafmHrMF/MKTaNAwXpol1ljN56T/YHNy3LMxTSS
+	 53rDTfEKnfHLhNa5+j2uTZe1nBcf8BEgs9BeXLK2jj3vLExPdMMPgNgsz6cT6trO4Hg55
+	 fpjnEHVsoydDyJd4F5jWExMoe8cAdCUYoQ41i8D4E6kOJX4CE2RlmLh/c3SB6xeO1LYkW
+	 DDLvVABNNf2USVi73xxZ5aO+PuWIoR76wOPU4Oek2rGQWIb5PSbEOUUZfCajn6/7nDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410410;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410745;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=o12ZhHKqNr1jUUDEiZhYE7qn1YJN5fvgdJ1OQeBLk5M=;
-	b=ML1zH0CnrrjVQ1EnE+qZfAqegX8YnsY7GIFzZqqluL5hCd9YyaW8sabDTtqHkf7h53K9
-	 QDJziVRZonlc+BMK70bBf4QxW4XBzp4gx16zrqdIavUFgQD8IdZag4hjG3ITlgTfYs6R7
-	 k71b57DAYB/Kz8bpmhakiFJt06gqs4vl0lGBywLXv6uhK6UYLyyZQRlcjtqvqMwTy7LOZ
-	 7MqDlJFo5RZH5/20pxyjDMdmnGjxKhDUvYnMN5yah/ls88KJWutGg8+RrzvATibUKwlPr
-	 iUbWVSbaJIJS3n2aVfbuFqrcXUJpt3qvvb8jhuBLoj3cOzbUZl47s0toCBKcrPCR9oQ==
+	bh=M2zrR9e3BAyFMdOOmfCPdyRJjkYC6EuTohhmZFeYyiw=;
+	b=k7UMecGiFzIvsel+WqF9EJhKz8s8aC8E1fnVzwp/Fm9HJCwo/LBKUa4yqDN954wtJgdb
+	 MSu2lttq3e8oezwf9108ZLdBzsLJ+nTqj0G8vIDbbh+uxd0BMJN9lLpthi4421kT3vGXU
+	 xKkVeEIgCzw8KWlyLspaCMQC8fJDAGqEwCiT6lfMllvL5OrV8Nv4lzmHn0QrhCGCFcP1c
+	 SF5KNS1jWOcguuSQAQ0jWh1mxwdoq7g9VxQlw2fjRPUnwlYPTwPXw8OHR9r5D9LrR+Mo3
+	 mYu9esURoFl+lM+P+/4smYygGBm68dV0dnCxZi5HJjYBTURJ9Ni1/hjMvI8QFdCSwSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZF6mcE/c";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+B2OurA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D465606A322;
-	Fri,  4 Dec 2026 18:53:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6A84606A32C;
+	Fri,  4 Dec 2026 18:59:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZF6mcE/c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43E8E1F00936;
-	Fri,  4 Dec 2026 18:53:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+B2OurA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4D231F00936;
+	Fri,  4 Dec 2026 18:59:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796410410;
-	bh=o12ZhHKqNr1jUUDEiZhYE7qn1YJN5fvgdJ1OQeBLk5M=;
+	s=k20260515; t=1796410745;
+	bh=M2zrR9e3BAyFMdOOmfCPdyRJjkYC6EuTohhmZFeYyiw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZF6mcE/cRiqcGbP8lFzDRPYgqApFzXQs/JFk8L/hOBVG4qGfFMhxzbcp+67clSL3b
-	 cy87IL3Jt7pMYD+diP300XCUnjwXrHRx4n+k+jNCE2ZE73GDHWvJ4bs9D2Cz1hOC0R
-	 3kF1LZkuMsBoOBssn2TtgTulfTvmF1Z/f3iDu6WvwsGKlcOmvC+Q2pBuVMOqddKvPN
-	 3BjAqkVDZFs/usD+OtYAll64cfonXA/n4gNkWZXyRSfhPszdz0ZC/wj+8TS9wZoELv
-	 f1J378P65Jib0Mmkf5lZVy0tjmvTHcx6dYiFDX0oVSF0ZyJky+ZaAMZH9SZw7I0mve
-	 n3FgFpSquNjJQ==
-Date: Fri, 4 Dec 2026 12:53:25 -0600
+	b=F+B2OurAxET+r6gwQsQGJHOr+cer3u4vV4RcAzApp0ZscW215BH8BlaC90AKjGRwr
+	 bQ2G2yf6W1Mw1ZoN5yM4ior4clUroaHHGsxI0hatEj25jxEoZZz4WHS8rQ/CgJAcsU
+	 iIMmjLgcBgGld4R0jMUq4Go7Txw0xVqFncvZ04aivVpDKvNitpBvXDt7Ct1P1fEG6Y
+	 HThDV1A/i5Nm5r+UdMXgEPEdj5x8wiGACvXQ3jcjSXY/apQG8SzU+TFZUgM7TLIDOk
+	 9HlvIMtVbVzdbzrayyUUrLReLpZ/vqQlB1jSsx1qZiYXRI0GsfB5o0co2k1IpfUq7u
+	 yNu4iDOm/WBoA==
+Date: Fri, 4 Dec 2026 12:59:01 -0600
 From: Bjorn Andersson <andersson@kernel.org>
-To: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>, 
-	Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>, 
-	Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
-	Marijn Suijten <marijn.suijten@somainline.org>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, 
+To: Karthik S <karthik.s@oss.qualcomm.com>
+Cc: Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
 	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Kuogee Hsieh <quic_khsieh@quicinc.com>, Yongxing Mou <yongxing.mou@oss.qualcomm.com>, 
-	Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Mahadevan P <mahadevan.p@oss.qualcomm.com>, 
-	Mukesh Savaliya <mukesh.savaliya@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	freedreno@lists.freedesktop.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/5] dt-bindings: display/msm: dp-controller: Document
- Kaanapali
-Message-ID: <axMMELOneI3Dz0IF@zenbook>
-References: <20261022-kaanapali_dp-v3-0-b5ae8e6083c3@oss.qualcomm.com>
- <20261022-kaanapali_dp-v3-1-b5ae8e6083c3@oss.qualcomm.com>
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] arm64: dts: qcom: qcs6490-rb3gen2: Add WCD headset
+ playback and record for qcs6490-rb3gen2 industrial mezzanine
+Message-ID: <axMNHL2nK7x3aWlt@zenbook>
+References: <20261022125503.1231758-1-karthik.s@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -70,66 +60,211 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261022-kaanapali_dp-v3-1-b5ae8e6083c3@oss.qualcomm.com>
+In-Reply-To: <20261022125503.1231758-1-karthik.s@oss.qualcomm.com>
 
-On Thu, Oct 22, 2026 at 03:19:42PM +0530, Balaji Kalkonda wrote:
-> Document the DisplayPort controller on Qualcomm Kaanapali.
+On Thu, Oct 22, 2026 at 06:25:03PM +0530, Karthik S wrote:
+> Add WCD playback and capture DAI link to sound node. Add WCD
+> codec node and corresponding soundwire nodes to perform
+> headset playback and record.
 > 
-> Kaanapali uses its own DP compatible string and has a resource
-> layout with five register ranges and six clocks. Add SoC-specific
-> constraints for those resource counts.
+
+Doesn't pass dt-validate, please try again.
+
+> ---
+> Changes since v2:
+>     - Updated sound card model name to "QCS6490-RB3Gen2-Industrial-Mezz".
+>     - Fixed changelog placement (moved to below ---).
 > 
-> Signed-off-by: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>
+> Changes since v1:
+>     - "audio-codec" node moved before "regulator".
+>     - renaming node from "audio-codec-0" to "audio-codec".
+>     - dt-nodes sorted alphabetically.
+>     - patchwise run on the patch and indentation errors fixed.
+> 
+> Link: https://lore.kernel.org/all/eab2d0b8-a949-47d8-b953-fe34bd2fd869@kernel.org/ [v2]
+> Signed-off-by: Karthik S <karthik.s@oss.qualcomm.com>
 
-Reviewed-by: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
+Look at other patches on the list, none of them has this here. In fact,
+use b4 to prepare and send you patches instead of making these kind of
+manual mistakes.
 
-Regards,
+Thanks,
 Bjorn
 
 > ---
->  Documentation/devicetree/bindings/display/msm/dp-controller.yaml   | 2 ++
->  .../devicetree/bindings/display/msm/qcom,kaanapali-mdss.yaml       | 7 +++++++
->  2 files changed, 9 insertions(+)
+>  .../qcs6490-rb3gen2-industrial-mezzanine.dtso | 133 ++++++++++++++++++
+>  1 file changed, 133 insertions(+)
 > 
-> diff --git a/Documentation/devicetree/bindings/display/msm/dp-controller.yaml b/Documentation/devicetree/bindings/display/msm/dp-controller.yaml
-> index 094a6383bb77..63e1b515a355 100644
-> --- a/Documentation/devicetree/bindings/display/msm/dp-controller.yaml
-> +++ b/Documentation/devicetree/bindings/display/msm/dp-controller.yaml
-> @@ -19,6 +19,7 @@ properties:
->      oneOf:
->        - enum:
->            - qcom,glymur-dp
-> +          - qcom,kaanapali-dp
->            - qcom,sa8775p-dp
->            - qcom,sc7180-dp
->            - qcom,sc7280-dp
-> @@ -275,6 +276,7 @@ allOf:
->            contains:
->              # 2 streams MST
->              enum:
-> +              - qcom,kaanapali-dp
->                - qcom,sc8180x-dp
->                - qcom,sdm845-dp
->                - qcom,sm8350-dp
-> diff --git a/Documentation/devicetree/bindings/display/msm/qcom,kaanapali-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,kaanapali-mdss.yaml
-> index 9f935defd6b1..b4851d1d48ea 100644
-> --- a/Documentation/devicetree/bindings/display/msm/qcom,kaanapali-mdss.yaml
-> +++ b/Documentation/devicetree/bindings/display/msm/qcom,kaanapali-mdss.yaml
-> @@ -48,6 +48,13 @@ patternProperties:
->        compatible:
->          const: qcom,kaanapali-dpu
+> diff --git a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2-industrial-mezzanine.dtso b/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2-industrial-mezzanine.dtso
+> index 46bb52c667a4..e9713ec71dbf 100644
+> --- a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2-industrial-mezzanine.dtso
+> +++ b/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2-industrial-mezzanine.dtso
+> @@ -6,11 +6,35 @@
+>  /dts-v1/;
+>  /plugin/;
+>  #include <dt-bindings/gpio/gpio.h>
+> +#include <dt-bindings/sound/qcom,q6afe.h>
+>  #include <dt-bindings/clock/qcom,gcc-sc7280.h>
+>  #include <dt-bindings/pinctrl/qcom,pmic-gpio.h>
 >  
-> +  "^displayport-controller@[0-9a-f]+$":
-> +    type: object
-> +    additionalProperties: true
-> +    properties:
-> +      compatible:
-> +        const: qcom,kaanapali-dp
+>  &{/} {
+>  
+> +	wcd9370: audio-codec {
+> +		compatible = "qcom,wcd9370-codec";
 > +
->    "^dsi@[0-9a-f]+$":
->      type: object
->      additionalProperties: true
-> 
+> +		pinctrl-0 = <&wcd_default>;
+> +		pinctrl-names = "default";
+> +
+> +		reset-gpios = <&tlmm 83 GPIO_ACTIVE_LOW>;
+> +		vdd-buck-supply = <&vph_pwr>;
+> +		vdd-rxtx-supply = <&vph_pwr>;
+> +		vdd-px-supply = <&vph_pwr>;
+> +		vdd-mic-bias-supply = <&vph_pwr>;
+> +		qcom,micbias1-microvolt = <1800000>;
+> +		qcom,micbias2-microvolt = <1800000>;
+> +		qcom,micbias3-microvolt = <1800000>;
+> +		qcom,micbias4-microvolt = <1800000>;
+> +		qcom,hphl-jack-type-normally-closed = <1>;
+> +		qcom,ground-jack-type-normally-closed = <1>;
+> +		qcom,rx-device = <&wcd937x_rx>;
+> +		qcom,tx-device = <&wcd937x_tx>;
+> +
+> +		#sound-dai-cells = <1>;
+> +	};
+> +
+>  	vreg_0p9: regulator-0v9 {
+>  		compatible = "regulator-fixed";
+>  		regulator-name = "VREG_0P9";
+> @@ -48,6 +72,14 @@ st33htpm0: tpm@0 {
+>  	};
+>  };
+>  
+> +&lpass_rx_macro {
+> +	status = "okay";
+> +};
+> +
+> +&lpass_tx_macro {
+> +	status = "okay";
+> +};
+> +
+>  &pcie0 {
+>  	perst-gpios = <&tlmm 87 GPIO_ACTIVE_LOW>;
+>  
+> @@ -244,6 +276,101 @@ pcie@0,1 {
+>  	};
+>  };
+>  
+> +&sound {
+> +	model = "QCS6490-RB3Gen2-Industrial-Mezz";
+> +	audio-routing = "SpkrLeft IN", "WSA_SPK1 OUT",
+> +		"SpkrRight IN", "WSA_SPK2 OUT",
+> +		"IN1_HPHL", "HPHL_OUT",
+> +		"IN2_HPHR", "HPHR_OUT",
+> +		"AMIC2", "MIC BIAS2",
+> +		"TX SWR_ADC1", "ADC2_OUTPUT",
+> +		"VA DMIC0", "vdd-micb",
+> +		"VA DMIC1", "vdd-micb",
+> +		"VA DMIC2", "vdd-micb",
+> +		"VA DMIC3", "vdd-micb";
+> +
+> +	wcd-capture-dai-link {
+> +		link-name = "WCD Capture";
+> +
+> +		codec {
+> +			sound-dai = <&wcd9370 1>, <&swr1 0>, <&lpass_tx_macro 0>;
+> +		};
+> +
+> +		cpu {
+> +			sound-dai = <&q6apmbedai TX_CODEC_DMA_TX_3>;
+> +		};
+> +
+> +		platform {
+> +			sound-dai = <&q6apm>;
+> +		};
+> +	};
+> +
+> +	wcd-playback-dai-link {
+> +		link-name = "WCD Playback";
+> +
+> +		codec {
+> +			sound-dai = <&wcd9370 0>, <&swr0 0>, <&lpass_rx_macro 0>;
+> +		};
+> +
+> +		cpu {
+> +			sound-dai = <&q6apmbedai RX_CODEC_DMA_RX_0>;
+> +		};
+> +
+> +		platform {
+> +			sound-dai = <&q6apm>;
+> +		};
+> +	};
+> +};
+> +
+> +&swr0 {
+> +	status = "okay";
+> +
+> +	wcd937x_rx: codec@0,4 {
+> +		compatible = "sdw20217010a00";
+> +		reg = <0 4>;
+> +
+> +		/*
+> +		 * WCD9370 RX Port 1 (HPH_L/R)       <==>    SWR1 Port 1 (HPH_L/R)
+> +		 * WCD9370 RX Port 2 (CLSH)          <==>    SWR1 Port 2 (CLSH)
+> +		 * WCD9370 RX Port 3 (COMP_L/R)      <==>    SWR1 Port 3 (COMP_L/R)
+> +		 * WCD9370 RX Port 4 (LO)            <==>    SWR1 Port 4 (LO)
+> +		 * WCD9370 RX Port 5 (DSD_L/R)       <==>    SWR1 Port 5 (DSD)
+> +		 */
+> +		qcom,rx-port-mapping = <1 2 3 4 5>;
+> +
+> +		/*
+> +		 * Static channels mapping between slave and master rx port channels.
+> +		 * In the order of slave port channels, which is
+> +		 * hph_l, hph_r, clsh, comp_l, comp_r, lo, dsd_r, dsd_l.
+> +		 */
+> +		qcom,rx-channel-mapping = /bits/ 8 <1 2 1 1 2 1 1 2>;
+> +	};
+> +};
+> +
+> +&swr1 {
+> +	status = "okay";
+> +
+> +	wcd937x_tx: codec@0,3 {
+> +		compatible = "sdw20217010a00";
+> +		reg = <0 3>;
+> +
+> +		/*
+> +		 * WCD9370 TX Port 1 (ADC1)               <=> SWR2 Port 2
+> +		 * WCD9370 TX Port 2 (ADC2, 3)            <=> SWR2 Port 2
+> +		 * WCD9370 TX Port 3 (DMIC0,1,2,3 & MBHC) <=> SWR2 Port 3
+> +		 * WCD9370 TX Port 4 (DMIC4,5,6,7)        <=> SWR2 Port 4
+> +		 */
+> +		qcom,tx-port-mapping = <1 1 2 3>;
+> +
+> +		/*
+> +		 * Static channel mapping between slave and master tx port channels.
+> +		 * In the order of slave port channels which is adc1, adc2, adc3,
+> +		 * mic0, dmic1, mbhc, dmic2, dmic3, dmci4, dmic5, dmic6, dmic7.
+> +		 */
+> +		qcom,tx-channel-mapping = /bits/ 8 <1 2 1 1 2 3 3 4 1 2 3 4>;
+> +	};
+> +};
+> +
+>  &tlmm {
+>  	pcie0_tc9563_resx_n: pcie0-tc9563-resx-state {
+>  		pins = "gpio78";
+> @@ -283,6 +410,12 @@ pcie1_tc9563_resx_n: pcie1-tc9563-resx-state {
+>  		output-enable;
+>  	};
+>  
+> +	wcd_default: wcd-reset-n-active-state {
+> +		pins = "gpio83";
+> +		function = "gpio";
+> +		drive-strength = <16>;
+> +		bias-disable;
+> +	};
+>  };
+>  
+>  &wifi {
 > -- 
 > 2.34.1
 > 
