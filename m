@@ -1,105 +1,105 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383895;
-	b=GOc7YZPVY/rQFqA9POLENQDiz1hIpLdo30n3nVCSkUZ9IxK6Ju1vleuCQ/Ndy/0ngaaC
-	 KjvzBJya3DmLbyCFAX3przvdWc44cJ9IimDuZZNquVTEALUaeT1h2qucZDBt9ZIChMKEa
-	 o49dz2m2/UUWT7AVVMI1s6KFVtxOxMI+FJzer2w/pw9Y82hjmrd/eiyUh1uyAAe5K0qC9
-	 KPOe3BjUqwo4XtrboCH888CqR1KBIZU1OL4QssHwuEt1WHeawCLuAGzvyQc5qpUtPS4RE
-	 WHX+z632YZs3FELAKvEYCW1x2vPv7z/i3q1EGWZ+fB2QZwMDOzAwqpJA1c9IKE0H/QQ==
+	t=1796383900;
+	b=NkK10Yigh85Bq6Ydy5glyku5dyVpt3HBymKfKLr9CAUsi8zmSScbF8ufvSAuzUSeC2Jc
+	 ZTlJaFkhuWBvYVqFMX1zB7aI+ZedbGTN7sEpDtzL+K6cXRE+ZcYGYGjZoEpSS1W8Xk7ts
+	 SLO5wSyzvSCx+SXCw6IS64SqxohzORvurQEAkacpo/Ag5c2D2FC8NnaYQG0okpJizEa06
+	 wkZGkOXGOp0z1qC9DqrbYOVPafq/ARUXMnkWeTibzrDePQJd+rmnSKGAHNR8bL3r0J1a8
+	 Ds/q/Gg4w05iE7InhZ++djDRbCw62msE0+QB5DyB88eBOMpCszIXJg2cWwxIw2ZwGmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383895;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383900;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=VGMpmYFw4UfnxcucMFcKMjnTRYxX2/t+/qg0TbI8UdM=;
-	b=ns83p+IM+VOvPC8PRsBV04dgPMDdQa401Ocgh/aKmc4Esa4cR0DCoM4mg518AADjZSpu
-	 3jFE2SMTBb0VJnMeOKZ9PG2/pwwCsCwmbCyxTh1cM5cV/YRnZSOZx4T9C5u6T82MPjlxQ
-	 Qmy/2vZL0B9usgFF2/Zz5oQDa24CsHgOeSaMnrxUT6H+behijD/GvRDuT1zkvr39R3lLR
-	 IeezsPjNk4pUmswAfYFkK1Vfib65T2qUQ6BHZvcHkSCin8MoOdDDQMf4wiBzuIjG5AzTw
-	 Tg5lqyse7BG8xe51TU/Enl252kVoUKpzdOnWT8GgNtSL23d7JYVkqGzRneCVf/mrCtQ==
+	bh=YnYFJIo5vQ0kGvcGfwMvf4YsSo5pcGbUzk/LWhfTJag=;
+	b=Vu2Wiv0U7EMJTHsaiaYMeFIkasSUCoj5piLv8fBkPX14x+BOnB/1ku2lrrNAU15AMWH9
+	 GSV21ElQS+pbAZybmpTqDPZRCwJm6u6uFaFruWi/hz2aV4jLaBUqVwmH5M8rxg3ybFO3T
+	 g+F5N4d7+PoFAY+tAeXjEHokHUjq9sHfIW2vrfe0MH+t8cuwi054MEEL5NN0/6kAgpn7S
+	 DzwUrAA19rYXZxCsJ7s/IX8IrQYUi0CwKeqcI54VIyg24eNuC5qKm2socV9d6a/ykYshQ
+	 kScXpvIgezu57+ISW6LQCWzObdS620BVACgtivw3WfRm5C5aChxGZM+FEVl4zBLCOdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HkIecbhU;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DSiSHkPJ;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BgbWMzT+;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ai2tJnUi;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16BD9606A6A6
-	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 11:31:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16BD9606A6A6
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1216E606A6BC
+	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 11:31:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1216E606A6BC
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HkIecbhU;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DSiSHkPJ
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BI2G23556048
-	for <linux-arm-msm@vger.kernel.org>; Fri, 4 Dec 2026 11:31:34 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BgbWMzT+;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ai2tJnUi
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BIcZV241233
+	for <linux-arm-msm@vger.kernel.org>; Fri, 4 Dec 2026 11:31:39 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=VGMpmYFw4Uf
-	nxcucMFcKMjnTRYxX2/t+/qg0TbI8UdM=; b=HkIecbhU9PkdZO8fqHq/elOcAqS
-	pcViDkfu10QdRkRhyEKtZVPYqUuCq4s9UH/Hsv0VzO8V/uPmqE9lo6uEiNyVLOd6
-	XHniRxuv/j3m63pr6Y3OnigRgzO3vdYla4lOPkW/Ch2tdeR24+BqDhLmVCJqaDcr
-	s8ZHiwUybKJb/DV9HhJVYDdWSNHWR3dapWrG2z4rolkJosPbGKFwm2H5zMKDocQ+
-	e0e5vOJ6q8dfCntwT+7t1V6fieCvVXCx3JHefHdrhiskhADOsOaj11ATC2vCoc9D
-	TKOIXiT+KPU1L5Nnn5m1IBpM3Bh29IiueKSmbJ3fhUNy36YAio+npXZXQhg==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7s14c0-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=YnYFJIo5vQ0
+	kGvcGfwMvf4YsSo5pcGbUzk/LWhfTJag=; b=BgbWMzT+U8qBo/IWh3LAVNpW3eC
+	7Z0N3FjfeW+j8uc5hLPg2x9E5WFtTY7h0X89Unii8gCUx096COX5jsj6pU2SucSb
+	XZICjebtB9d8sRFSzH0uVaXTO4xCp6OnshvdJHvgKSiXDI+5PhEqWUFfCZAqKZmd
+	UAatvJ3tn0AZeYwHUedZvEZwOugY40x0WHpx+6I7OFLvTTJRtyPg1ptiAfMiSUnT
+	rwoHyYBU4dSi0LXVh+1PSKKxCvXDYnekGzrWMamkfOPC+2CKKhzMTvIyi13nRKUq
+	4+pMwbYukWpBqUnlYSpRQEBQDpFqOU5VfGRBauMSL878QBfL+qi2cP+09sA==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7w949m-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 11:31:34 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-93909014c85so121397485a.0
-        for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 03:31:33 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 11:31:38 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-934963b2bc0so138050285a.3
+        for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 03:31:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796383893; x=1796988693; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796383898; x=1796988698; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VGMpmYFw4UfnxcucMFcKMjnTRYxX2/t+/qg0TbI8UdM=;
-        b=DSiSHkPJVNXWOsug3LqDmvxDFj+Eeb1Be5bLYZxYPaIKLOvDECQFUgVlPVnEjpc8qx
-         ItXqjnG7PGx8BJqSh70qtsa8hFbbqW7xYW1DW37V+k2vcSrJf6ayzTSI3dXaZiqpMdDh
-         M4bhBQfhx9H532tnfuJ6Yq9qn7PmYDdoPl6p+smE6vektlZiqKEny8dSPUmTuYtLzeAt
-         lCK3SCGIC4v9RLa1RP1iW5jPMcmWHPBfO5gC0b0a0cP4YULhrFamgtM5hyRg0F134gYg
-         +5oW6m6/K95N4wFqNXf47zNku1qqES5Wc4OTZvI4osoPiVI3y444eKgQEF6C/AqY3e4W
-         qQeg==
+        bh=YnYFJIo5vQ0kGvcGfwMvf4YsSo5pcGbUzk/LWhfTJag=;
+        b=Ai2tJnUiRi0k9Z/vPCd0gU9CGyNuc8/fMr0mcEGbelnOzApAr+2i6MRx5g2mBzBSV4
+         uNyRLMgOY1Z9i9N7vsxbSUaBY56mjOft0u3deLGc+v6ygN9v8PQPvcTW7+euBTeWDxoG
+         U63TfWT2GbbIacEUrrphEK4wW0+Tx9lHH9gekH+3jJH+MTqHmRda/S1/TYplFf8vvtbL
+         cVlrLkoh0E9UqaQyi6C70TRoR5MuNyQS25GVvgzWM4YscrzymokSnPRf1RHuJDgKIe5l
+         mMB0pXmTfeQPaFnxw/eaI7ptkMuCzsVIzyD/uwoqNk2AIqcUJoRSsbeC3vZVOG6A/bVc
+         Z7Ug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796383893; x=1796988693;
+        d=1e100.net; s=20260707; t=1796383898; x=1796988698;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VGMpmYFw4UfnxcucMFcKMjnTRYxX2/t+/qg0TbI8UdM=;
-        b=BEolk1NfTClCaA+LaAa8g233DXLHtsrkdYyM8Xq5FzeIJ92ciYNTis//mJ2qz1eSxR
-         HxQ4fLN9bJ8hG5VMk3cZ/w0BU3O+r5577Jpns1wHZLc9tXa4I71PcpYxi8VnaflAX06i
-         dDYrjrkhwPlZfKCsjn4X5p2gvZl1fyk/TBzfBegoZkde17aLcbOjnZtmcJ0P3EMMPn4N
-         Oq7nyzH0Kxtfuasyrja6FcEgyHw+6tcP6LGh+PH4iqEDqDvnkaT02MQtfW+1SkMjGNCt
-         PmAqclZ/SV20/sQNvKyzqI+ya7Pp1pOX6/vusCASMNldez2T8TZgUj4qbdEGx7BhemQJ
-         WZvA==
-X-Forwarded-Encrypted: i=1; AL+hErG0B0Rf218Z/mknkc2B8B56rzu79zR4shbyCDqxL0twf2E+rcTVhVnS+h+5vlsxD1PuvR1ExXD6AKq0+Q40@vger.kernel.org
-X-Gm-Message-State: APuU4Z/QuQdwhsB+rM3ihzPg2sJivgCKmRpkg8ug6sVIl3bHm0KX15jx
-	WU+hnkDpIKDbFa6FEy04VHCg/N0HzLAb24sAX/Q8gyp+FNx8sW9RQTr6afG5Wteo52mZB2IgDDF
-	V7Kd7FJPm25EIs6Pj+k1CaO8MO+zsOqw9bU0gjZhVINZrNAFzvTu2DMT1b5YGFiQAFDWI
-X-Gm-Gg: AZFdTZei8HtEkIqMvCaFm5lvYiQGHfmJ0XoZ0chP3UdiXkzEQtAvqxNuzDdPievzikA
-	tYU9efzDz3CwZ1Of9jg/ZB/BIZNLKLBeipiGsJYJTHG3IwIkhvU/8ekl4Xp97LATTfGZQIGSglY
-	4+RJbUJ0DiHZ8d4KmWFWOK1n3+xWIDplzNt5hyptjEt5ekkOxJo6w9pz6i2Aszw7iiBEWRKYA14
-	7RxDBY0LwsaS9jsm0UXHPq3gD38ZyItd1usY1bwR1wPAcVDwSdVNUluhIJH0d5c55JXM2crq7n5
-	9ylbSZ6JyG8y5MgNKJDT0YRqZcLQ3S/X6x0d7tkiYOxo8vF/VG+em3tCTBChxEO49yDPT+7U1Oi
-	rSjJXCZ3bQBfmQ908tuRX4EJ5KulfEaKcCVKMjekjhVOSNNbnhLz9ebXx+hKID+Na
-X-Received: by 2002:a05:620a:4606:b0:949:a254:706a with SMTP id af79cd13be357-94a827d7337mr269379385a.14.1796383893242;
-        Fri, 04 Dec 2026 03:31:33 -0800 (PST)
-X-Received: by 2002:a05:620a:4606:b0:949:a254:706a with SMTP id af79cd13be357-94a827d7337mr269372985a.14.1796383892623;
-        Fri, 04 Dec 2026 03:31:32 -0800 (PST)
+        bh=YnYFJIo5vQ0kGvcGfwMvf4YsSo5pcGbUzk/LWhfTJag=;
+        b=Bt+Ffswub0jsvFAZ8xjG5E/IfQemuNysEhr1vB7R4pIOl77qaz4WdLGBuIiUzazU2J
+         1+0TmQOf9/1rJDZtzBZyBJ2ZVNJb1admFwjTzVLnwLCBWVWFOSZd3eIIbzmT9AGFWiSD
+         HLAK/uMdRTOZzRkBaCLPdUAO7hZNAWzLYNyXY1Nj8vmdHENsQCY/cWRnPeA6Txzwwdfc
+         q9aTOYOqdAEPJPb87ORt1mebgc0NBkcut2BIQlPH+++Xp5xs07knl92OjKvwFTZ4x030
+         r+jUTd6+WAZs4ck1Cp6x5eXGoCA0cY+YKvKMuY5gltRXmiuUEdleVxNbHuNIeh8qNuww
+         mZDA==
+X-Forwarded-Encrypted: i=1; AL+hErGPDeoZs2JX6yAnbD6g8vjzI32t9UtYNlup1ylrMtPTCUbH/B9K9uzFyZJY5ZWq1V4Mvu9bMXa5ksYsCvmf@vger.kernel.org
+X-Gm-Message-State: APuU4Z/KEJAEfoiZy9klAsrDLVJi7XkPRa106GiYhZD89tdCsvuDiHSU
+	VZKHCA3OcrpNiYbyeZxrSN/Wkeu+mLEmULY0XugWqqJoPH1ysQbGA6ozbMh3rmA1FGDi130UzMP
+	uUmZb184HH1xyQlgpRphA6B9uO6XarK+g+Dls9PUhqIWSJhkYVGL+gMqGDRfDcMbbjz46
+X-Gm-Gg: AZFdTZeJJy17SMLuI8Z5ahYX0V4a/MO+5gjAi4p2prWDgrZ1dLdpnQjgqKRSR9RYIEB
+	sr8BeW9eGYeAFygQtkslv6Uiqeq+G5soSLK/Nadc3pt77+ZAz6//5d1T7G/BDM7RhHUOAMZ0l0V
+	0INVnLN0f1+AhS0urv8OcJgbNJVo3/c2x0kjHEOw00TWnm5WsLhfNMWlmctPHq3+j23TQmao/ss
+	UmIPXipZlXIQvlctJDzYTsW9gyHICaMqr0egRakfBYs65ChGRRE1XobnknxDgW2SUu1HM1IP8fs
+	k1F9jpNicJmvtehohEEHn67+mqETfh38jOAxpL/nJuKieRCYUTsjV111lekoselKGGR7lBJ02To
+	Fd7IYZHIavHf52vYOdTNVFFKmKhWEpJaPa2YM/46cuju/kt6C3a+JAjzH3mijosOl
+X-Received: by 2002:a05:620a:459e:b0:949:5c62:e77e with SMTP id af79cd13be357-94a827e24b0mr235840985a.14.1796383898036;
+        Fri, 04 Dec 2026 03:31:38 -0800 (PST)
+X-Received: by 2002:a05:620a:459e:b0:949:5c62:e77e with SMTP id af79cd13be357-94a827e24b0mr235837085a.14.1796383897451;
+        Fri, 04 Dec 2026 03:31:37 -0800 (PST)
 Received: from debian ([5.133.47.210])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1737db151sm4562774f8f.34.2026.12.04.03.31.31
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1737db151sm4562774f8f.34.2026.12.04.03.31.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 03:31:31 -0800 (PST)
+        Fri, 04 Dec 2026 03:31:36 -0800 (PST)
 From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 To: Mark Brown <broonie@kernel.org>
 Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
@@ -116,10 +116,10 @@ Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
         linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
         alsa-devel@alsa-project.org, linux-doc@vger.kernel.org,
         linux-kernel@vger.kernel.org, Ravi Hothi <ravi.hothi@oss.qualcomm.com>,
-        Srinivas Kandagatla <srinivas.kandagatla@linaro.org>
-Subject: [PATCH v5 07/24] ASoC: codecs: wsa883x: add VI sense capture DAI
-Date: Fri,  4 Dec 2026 11:30:43 +0000
-Message-ID: <20261204113101.1141644-8-srinivas.kandagatla@oss.qualcomm.com>
+        Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Subject: [PATCH v5 10/24] ASoC: qcom: audioreach: run VI module in calibration mode with per-speaker events
+Date: Fri,  4 Dec 2026 11:30:46 +0000
+Message-ID: <20261204113101.1141644-11-srinivas.kandagatla@oss.qualcomm.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
 References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
@@ -133,239 +133,392 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX3x7XG9ZFzuCk
- CMx4pkMwkwmnYR2LU+A8XS9LZHtdyKD/Cz0wgsXrZNEPI5k2F1EUGBy35LU+wKgO5mdy8cgEVso
- Hz3vCNGs1gqEhXajdIvTQj0dBqaylUlFF1AOdC/yflCFoNcGPu4ZXUixiHMRhZbF3T2M/BbhT26
- SAbMIsnEjKFFnWVCmjA1hgevqWnJLbWVRt9AswR+Ll1yoQBiy4s2M3lv7ULh13WofxdHp7nRpKG
- IR41oBC7oYevJrDk1NOv6H5AQdnnsqXLErw6H2kOIWscwMwqhri6bz6aerTN7X8lKoSlzvBIS9P
- lFyvApXmt/D5NspWAV4XBGwc2rnHBbGLenU/ct/Zq6nchB//x08jn5o1h8pBYcRAdImJFIpaRyQ
- VPJLIi2V8xd5/xeFW4ZXnKdyoluIOD3yAoqUbOXegmogFMZ9IY6nZ2sjrEGeCHHNMAS3gnkBbL+
- 3/7V4h/PqlFNIJOgdVQ==
-X-Proofpoint-ORIG-GUID: n4EU0EDBjoFRQRmVPr-vRzRzqpKrfa1J
-X-Proofpoint-GUID: n4EU0EDBjoFRQRmVPr-vRzRzqpKrfa1J
-X-Authority-Analysis: v=2.4 cv=AOKPfg2Y c=1 sm=1 tr=0 ts=6b12a496 cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX2dreo/ppoaVo
+ XOrfvOmnJ5Jd5gYI0zSGJPvl7Vwx0ugzyUrJiqiUZfvULcoYs5wjlYTRWh5Pqgd27+cJ0H0Nxqx
+ ZIuogThG8t2Egs+zg+OVnzIwj1EmJHlEVFoDTUMwJSmbi8nVp7x6xecP2OVZPkKecmylZB4s+io
+ KMkpGBkO3/cLbyWTeIysVFZbTV8fFKuAoHyssqowmxagw+OUdSkNBqAQj3T7jGSntl6WpXO9ndf
+ OYx2fe2dY9OmK7Zgwn7f+ln/SbrThX6BIvmcPSTDlaFDNLq+2hKVXvXt878rTdTVp87NEs0/wa8
+ upiGLs7BDpHgj4qpdbM8E+jV9r8RWcPqw0NQW7mVPvieWoVSmpZ6aeAxd7SOZfEBbNVzrmx16jX
+ Rxi9B2CsB//ji3GIvytN+KU//PasQg7wDEt7PJGNEDA0BTS9GrxELVOnNMftWWju9UMN+1QDahm
+ mBxY2B/nfmg1bfR+1SA==
+X-Authority-Analysis: v=2.4 cv=S55MU4sP c=1 sm=1 tr=0 ts=6b12a49a cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
- a=KKAkSRfTAAAA:8 a=oWCxSNl6vTUgLWVSTv0A:9 a=NFOGd7dJGGMPyQGDc5-O:22
- a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX+WS+Zak0dktZ
- JZrFYkDzx6LS7LbuFr7fjAau6eW3qpjc+P7g1KjHvZ2Nee68oSmRPMFRwt+VEaD2cwHQwfJwMx/
- T+eGDZIg3FdAaRFwUAj6uhr2BywkHao=
+ a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8
+ a=O7Z6kjxyvqRgGoLCF3sA:9 a=IoWCM6iH3mJn3m4BftBB:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfXwnqymQKBXR4b
+ 7hZev0pkYtwbr+BIjC2Z3eeIjj+aHYdhGo9mWjUBWx/exzVtp2nk6czeynP5V3dwRZx+EwdLlLI
+ OJYlsdTJHkyDTiqvuqgFk+rYst1Zs9o=
+X-Proofpoint-GUID: nLp4hFPPuCP8tmgWL5ysrcl2iYn3MbZy
+X-Proofpoint-ORIG-GUID: nLp4hFPPuCP8tmgWL5ysrcl2iYn3MbZy
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 impostorscore=0 malwarescore=0 phishscore=0 bulkscore=0
- suspectscore=0 priorityscore=1501 spamscore=0 adultscore=0 lowpriorityscore=0
+ clxscore=1015 phishscore=0 malwarescore=0 adultscore=0 priorityscore=1501
+ impostorscore=0 bulkscore=0 lowpriorityscore=0 suspectscore=0 spamscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040044
 
 From: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
 
-The speaker's VISENSE port carries the voltage and current sense data
-the ADSP speaker protection VI module needs, but it was described as
-a sink port alongside the playback ports and had no DAI, so nothing
-could capture from it.
+Put the speaker protection and VI modules in calibration mode, number
+the V/I channel pairs consecutively (the VI capture packs one pair per
+speaker without gaps), and support up to MAX_SP_VI_SPEAKERS (4) speakers
+to cover laptops with four WSAs.
 
-Move VISENSE into the source port mask with its own dpn property,
-give it a capture DAI with its own ops and stream runtime, and skip
-it when wsa883x_hw_params() builds the playback port list so the two
-streams are configured independently.
+Register for EVENT_ID_VI_PER_SPKR_CALIBRATION on the VI module so each
+speaker's state and measured resistance are reported on their own, and
+dispatch the event from q6apm's graph callback into
+audioreach_vi_calibration_event(). The initial handler just logs each
+event at debug level; later patches add result caching and a userspace
+trigger on top.
 
-Each VISENSE frame word carries the voltage sense in its low half
-and the current sense in its high half, so this is a two channel
-port; a single channel mask would deliver only half the pair to the
-DSP. Matches what Qualcomm's own driver uses for both wsa883x and
-wsa884x.
-
-Also install a bus_config handler that programs SCP_HOST_CLK_DIV2 on
-the next-bank slot: wsa883x needs this to agree with the controller
-on the bus clock divider once a VI stream is enabled.
+The module event registration is scoped to the graph: the DSP releases
+it automatically when the graph is closed on stream close, so no explicit
+unregister is needed on the driver side.
 
 Signed-off-by: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
-Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@linaro.org>
+Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 ---
- sound/soc/codecs/wsa883x.c | 77 +++++++++++++++++++++++++++++++++++---
- 1 file changed, 71 insertions(+), 6 deletions(-)
+ sound/soc/codecs/wsa884x.c        | 20 +++----
+ sound/soc/qcom/qdsp6/audioreach.c | 90 ++++++++++++++++++++++++-------
+ sound/soc/qcom/qdsp6/audioreach.h | 57 ++++++++++++++++++++
+ sound/soc/qcom/qdsp6/q6apm.c      | 26 +++++++++
+ 4 files changed, 165 insertions(+), 28 deletions(-)
 
-diff --git a/sound/soc/codecs/wsa883x.c b/sound/soc/codecs/wsa883x.c
-index 64391d654a08..6de669288d6a 100644
---- a/sound/soc/codecs/wsa883x.c
-+++ b/sound/soc/codecs/wsa883x.c
-@@ -437,6 +437,8 @@
- #define WSA883X_VERSION_1_0 0
- #define WSA883X_VERSION_1_1 1
+diff --git a/sound/soc/codecs/wsa884x.c b/sound/soc/codecs/wsa884x.c
+index e5813ed139b3..d0a00aced220 100644
+--- a/sound/soc/codecs/wsa884x.c
++++ b/sound/soc/codecs/wsa884x.c
+@@ -1933,10 +1933,6 @@ static int wsa884x_get_temp(struct wsa884x_priv *wsa884x, long *temp)
  
-+#define SWRS_SCP_HOST_CLK_DIV2_CTL_BANK(m)	(0xE0 + 0x10 * (m))
+ 	guard(mutex)(&wsa884x->sp_lock);
+ 
+-	/* OTP trims read back as zero until the codec is initialised. */
+-	if (!wsa884x->hw_init)
+-		return -EAGAIN;
+-
+ 	if (wsa884x->pa_on) {
+ 		/*
+ 		 * Reading temperature is possible only when Power Amplifier is
+@@ -2071,7 +2067,15 @@ static int wsa884x_tz_get_temp(struct thermal_zone_device *tz, int *temp_mdeg)
+ 	long mdeg;
+ 	int ret;
+ 
+-	/* -EAGAIN means no reading yet; don't make the core poll the zone. */
++	/*
++	 * OTP trims read back as zero until the codec is initialised. Report
++	 * no reading rather than -EAGAIN, which makes the core poll the zone.
++	 */
++	if (!wsa884x->hw_init) {
++		*temp_mdeg = THERMAL_TEMP_INVALID;
++		return 0;
++	}
 +
- #define WSA883X_MAX_SWR_PORTS   4
- #define WSA883X_RATES (SNDRV_PCM_RATE_8000 | SNDRV_PCM_RATE_16000 |\
- 			SNDRV_PCM_RATE_32000 | SNDRV_PCM_RATE_48000 |\
-@@ -468,8 +470,11 @@ struct wsa883x_priv {
- 	struct regulator *vdd;
- 	struct sdw_slave *slave;
- 	struct sdw_stream_config sconfig;
-+	struct sdw_stream_config vi_sconfig;
- 	struct sdw_stream_runtime *sruntime;
-+	struct sdw_stream_runtime *vi_sruntime;
- 	struct sdw_port_config port_config[WSA883X_MAX_SWR_PORTS];
-+	struct sdw_port_config vi_port_config;
- 	struct gpio_desc *sd_n;
- 	struct reset_control *sd_reset;
- 	bool port_prepared[WSA883X_MAX_SWR_PORTS];
-@@ -522,7 +527,7 @@ enum {
- static const struct soc_enum wsa_dev_mode_enum =
- 	SOC_ENUM_SINGLE_EXT(ARRAY_SIZE(wsa_dev_mode_text), wsa_dev_mode_text);
- 
--/* 4 ports */
-+/* 3 sink ports, VISENSE is a source port */
- static struct sdw_dpn_prop wsa_sink_dpn_prop[WSA883X_MAX_SWR_PORTS] = {
- 	[WSA883X_PORT_DAC] = {
- 		.num = WSA883X_PORT_DAC + 1,
-@@ -548,14 +553,17 @@ static struct sdw_dpn_prop wsa_sink_dpn_prop[WSA883X_MAX_SWR_PORTS] = {
- 		.simple_ch_prep_sm = true,
- 		.read_only_wordlength = true,
- 	},
--	[WSA883X_PORT_VISENSE] = {
-+};
-+
-+static struct sdw_dpn_prop wsa_src_dpn_prop[] = {
-+	{
- 		.num = WSA883X_PORT_VISENSE + 1,
- 		.type = SDW_DPN_SIMPLE,
- 		.min_ch = 1,
- 		.max_ch = 2,
- 		.simple_ch_prep_sm = true,
- 		.read_only_wordlength = true,
--	}
-+	},
- };
- 
- static const struct sdw_port_config wsa883x_pconfig[WSA883X_MAX_SWR_PORTS] = {
-@@ -1125,8 +1133,16 @@ static int wsa883x_port_prep(struct sdw_slave *slave,
+ 	ret = wsa884x_get_temp(wsa884x, &mdeg);
+ 	if (ret == -EAGAIN) {
+ 		*temp_mdeg = THERMAL_TEMP_INVALID;
+@@ -2084,10 +2088,6 @@ static int wsa884x_tz_get_temp(struct thermal_zone_device *tz, int *temp_mdeg)
  	return 0;
  }
  
-+static int wsa883x_bus_config(struct sdw_slave *slave,
-+			      struct sdw_bus_params *params)
+-static const struct thermal_zone_params wsa884x_tzp = {
+-	.no_hwmon = true,
+-};
+-
+ static struct thermal_zone_device_ops wsa884x_tz_ops = {
+ 	.get_temp = wsa884x_tz_get_temp,
+ };
+@@ -2246,7 +2246,7 @@ static int wsa884x_probe(struct sdw_slave *pdev,
+ 		tz = thermal_tripless_zone_device_register(tz_name,
+ 							   wsa884x,
+ 							   &wsa884x_tz_ops,
+-							   &wsa884x_tzp);
++							   NULL);
+ 		if (IS_ERR(tz)) {
+ 			dev_warn(dev,
+ 				 "thermal zone '%s' registration failed (%ld); SP T0 kcontrol will read 0 for this codec\n",
+diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
+index f66d3ff68a44..c7444f8598c8 100644
+--- a/sound/soc/qcom/qdsp6/audioreach.c
++++ b/sound/soc/qcom/qdsp6/audioreach.c
+@@ -1436,6 +1436,22 @@ static int audioreach_gain_set(struct q6apm_graph *graph,
+ 	return q6apm_send_cmd_sync(graph->apm, pkt, 0);
+ }
+ 
++void audioreach_vi_calibration_event(struct device *dev,
++				     const struct event_id_vi_per_spkr_calibration *cali,
++				     u32 num_ch)
 +{
-+	sdw_write(slave, SWRS_SCP_HOST_CLK_DIV2_CTL_BANK(params->next_bank), 0x01);
-+	return 0;
++	unsigned int i;
++
++	/* A payload with no entries gives no new information */
++	if (!num_ch)
++		return;
++
++	/* Raised every frame; keep the per-event log at debug level */
++	for (i = 0; i < num_ch; i++)
++		dev_dbg(dev, "VI calibration channel %u: state %u\n",
++			i, cali->cali_param[i].state);
 +}
 +
- static const struct sdw_slave_ops wsa883x_slave_ops = {
- 	.update_status = wsa883x_update_status,
-+	.bus_config = wsa883x_bus_config,
- 	.port_prep = wsa883x_port_prep,
- };
+ static int audioreach_speaker_protection(struct q6apm_graph *graph,
+ 					 const struct audioreach_module *module,
+ 					 uint32_t operation_mode)
+@@ -1444,6 +1460,35 @@ static int audioreach_speaker_protection(struct q6apm_graph *graph,
+ 					 operation_mode);
+ }
  
-@@ -1335,6 +1351,25 @@ static const struct snd_soc_component_driver wsa883x_component_drv = {
- 	.num_dapm_routes = ARRAY_SIZE(wsa883x_audio_map),
- };
- 
-+static int wsa883x_vi_hw_params(struct snd_pcm_substream *substream,
-+				struct snd_pcm_hw_params *params,
-+				struct snd_soc_dai *dai)
++static int audioreach_register_events(struct q6apm_graph *graph,
++				      const struct audioreach_module *module)
 +{
-+	struct wsa883x_priv *wsa883x = dev_get_drvdata(dai->dev);
++	struct apm_module_register_events *payload;
++	struct gpr_pkt *pkt;
++	int rc, payload_size;
++	void *p;
 +
-+	wsa883x->vi_port_config = wsa883x_pconfig[WSA883X_PORT_VISENSE];
-+	wsa883x->vi_sconfig.frame_rate = params_rate(params);
-+	/* VISENSE carries the V and I sense pair */
-+	wsa883x->vi_sconfig.ch_count = 2;
-+	wsa883x->vi_sconfig.bps = 1;
-+	wsa883x->vi_sconfig.type = SDW_STREAM_PDM;
-+	wsa883x->vi_sconfig.direction = SDW_DATA_DIR_TX;
++	/* No event config payload, the packet is zeroed on allocation */
++	payload_size = ALIGN(sizeof(struct apm_module_register_events), 8);
++	pkt = audioreach_alloc_cmd_pkt(payload_size, APM_CMD_REGISTER_MODULE_EVENTS,
++				       0, graph->port->id, module->instance_id);
++	if (IS_ERR(pkt))
++		return PTR_ERR(pkt);
 +
-+	return sdw_stream_add_slave(wsa883x->slave, &wsa883x->vi_sconfig,
-+				    &wsa883x->vi_port_config, 1,
-+				    wsa883x->vi_sruntime);
++	p = (void *)pkt + GPR_HDR_SIZE + APM_CMD_HDR_SIZE;
++
++	payload = p;
++	payload->module_instance_id = module->instance_id;
++	payload->event_id = EVENT_ID_VI_PER_SPKR_CALIBRATION;
++	payload->is_register = 1;
++
++	rc = audioreach_graph_send_cmd_sync(graph, pkt, 0);
++
++	kfree(pkt);
++
++	return rc;
 +}
 +
- static int wsa883x_hw_params(struct snd_pcm_substream *substream,
- 			     struct snd_pcm_hw_params *params,
- 			     struct snd_soc_dai *dai)
-@@ -1344,6 +1379,9 @@ static int wsa883x_hw_params(struct snd_pcm_substream *substream,
+ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
+ 					    const struct audioreach_module *module,
+ 					    const struct audioreach_module_config *mcfg)
+@@ -1454,18 +1499,30 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
+ 	struct apm_module_sp_vi_ex_mode_cfg *ex_cfg;
+ 	int op_sz, cm_sz, ex_sz;
+ 	struct apm_module_param_data *param_data;
+-	int rc, i, payload_size, j;
++	int rc, i, j, payload_size;
+ 	struct gpr_pkt *pkt;
++	u32 num_speakers;
+ 	void *p;
  
- 	wsa883x->active_ports = 0;
- 	for (i = 0; i < WSA883X_MAX_SWR_PORTS; i++) {
-+		/* VISENSE is driven by the separate VI capture DAI */
-+		if (i == WSA883X_PORT_VISENSE)
-+			continue;
- 		if (!wsa883x->port_enable[i])
+-	if (num_channels > 2) {
++	if (num_channels > MAX_SP_VI_SPEAKERS) {
+ 		dev_err(graph->dev, "Error: Invalid channels (%d)!\n", num_channels);
+ 		return -EINVAL;
+ 	}
+ 
+-	op_sz = APM_SP_VI_OP_MODE_CFG_PSIZE(num_channels);
++	/* One 32-bit V/I word per speaker, so channels == speakers */
++	num_speakers = num_channels;
++	if (!num_speakers) {
++		dev_err(graph->dev, "Error: VI needs at least one channel\n");
++		return -EINVAL;
++	}
++
++	rc = audioreach_register_events(graph, module);
++	if (rc)
++		return rc;
++
++	op_sz = APM_SP_VI_OP_MODE_CFG_PSIZE(num_speakers);
+ 	/* Channel mapping for Isense and Vsense, thus twice number of speakers. */
+-	cm_sz = APM_SP_VI_CH_MAP_CFG_PSIZE(num_channels * 2);
++	cm_sz = APM_SP_VI_CH_MAP_CFG_PSIZE(num_speakers * 2);
+ 	ex_sz = APM_SP_VI_EX_MODE_CFG_PSIZE;
+ 
+ 	payload_size = op_sz + cm_sz + ex_sz;
+@@ -1483,8 +1540,9 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
+ 	param_data->param_id = PARAM_ID_SP_VI_OP_MODE_CFG;
+ 	param_data->param_size = op_sz - APM_MODULE_PARAM_DATA_SIZE;
+ 
+-	op_cfg->cfg.num_channels = num_channels;
+-	op_cfg->cfg.operation_mode = PARAM_ID_SP_VI_OP_MODE_NORMAL;
++	/* The DSP calls this field num_speakers for the VI module */
++	op_cfg->cfg.num_channels = num_speakers;
++	op_cfg->cfg.operation_mode = PARAM_ID_SP_VI_OP_MODE_CALIBRATION;
+ 	p += op_sz;
+ 
+ 	cm_cfg = p;
+@@ -1494,20 +1552,15 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
+ 	param_data->param_id = PARAM_ID_SP_VI_CHANNEL_MAP_CFG;
+ 	param_data->param_size = cm_sz - APM_MODULE_PARAM_DATA_SIZE;
+ 
+-	cm_cfg->cfg.num_channels = num_channels * 2;
+-	/* Convert the physical mapping to a logical mapping of the channels */
+-	for (i = 0, j = 0; i < PCM_MAX_NUM_CHANNEL && j < num_channels; i++) {
++	cm_cfg->cfg.num_channels = num_speakers * 2;
++	/* Number the V/I pairs consecutively, the capture has no gaps */
++	for (i = 0, j = 0; i < PCM_MAX_NUM_CHANNEL && j < num_speakers; i++) {
+ 		if (!mcfg->channel_map[i])
  			continue;
+-		/*
+-		 * Map speakers into Vsense and then Isense of each channel.
+-		 * E.g. for PCM_CHANNEL_FL and PCM_CHANNEL_FR to:
+-		 * [1, 2, 3, 4]
+-		 */
+-		cm_cfg->cfg.channel_mapping[2 * j] = (mcfg->channel_map[i] - 1) * 2 + 1;
+-		cm_cfg->cfg.channel_mapping[2 * j + 1] = (mcfg->channel_map[i] - 1) * 2 + 2;
  
-@@ -1363,7 +1401,10 @@ static int wsa883x_hw_free(struct snd_pcm_substream *substream,
- {
- 	struct wsa883x_priv *wsa883x = dev_get_drvdata(dai->dev);
+-		++j;
++		cm_cfg->cfg.channel_mapping[2 * j] = 2 * j + 1;
++		cm_cfg->cfg.channel_mapping[2 * j + 1] = 2 * j + 2;
++		j++;
+ 	}
  
--	sdw_stream_remove_slave(wsa883x->slave, wsa883x->sruntime);
-+	if (substream->stream == SNDRV_PCM_STREAM_CAPTURE)
-+		sdw_stream_remove_slave(wsa883x->slave, wsa883x->vi_sruntime);
-+	else
-+		sdw_stream_remove_slave(wsa883x->slave, wsa883x->sruntime);
+ 	p += cm_sz;
+@@ -1581,7 +1634,7 @@ int audioreach_set_media_format(struct q6apm_graph *graph,
+ 		break;
+ 	case MODULE_ID_SPEAKER_PROTECTION:
+ 		rc = audioreach_speaker_protection(graph, module,
+-						   PARAM_ID_SP_OP_MODE_NORMAL);
++						   PARAM_ID_SP_OP_MODE_CALIBRATION);
+ 		if (!rc)
+ 			rc = audioreach_module_enable(graph, module, true);
  
- 	return 0;
- }
-@@ -1373,7 +1414,10 @@ static int wsa883x_set_sdw_stream(struct snd_soc_dai *dai,
- {
- 	struct wsa883x_priv *wsa883x = dev_get_drvdata(dai->dev);
+@@ -1590,6 +1643,7 @@ int audioreach_set_media_format(struct q6apm_graph *graph,
+ 		rc = audioreach_speaker_protection_vi(graph, module, cfg);
+ 		if (!rc)
+ 			rc = audioreach_module_enable(graph, module, true);
++
+ 		break;
+ 	case MODULE_ID_AUDIO_IF_SOURCE:
+ 	case MODULE_ID_AUDIO_IF_SINK:
+diff --git a/sound/soc/qcom/qdsp6/audioreach.h b/sound/soc/qcom/qdsp6/audioreach.h
+index ea8679e41488..062727d09612 100644
+--- a/sound/soc/qcom/qdsp6/audioreach.h
++++ b/sound/soc/qcom/qdsp6/audioreach.h
+@@ -697,6 +697,8 @@ struct param_id_sp_op_mode {
  
--	wsa883x->sruntime = stream;
-+	if (direction == SNDRV_PCM_STREAM_CAPTURE)
-+		wsa883x->vi_sruntime = stream;
-+	else
-+		wsa883x->sruntime = stream;
+ /* Speaker Protection VI */
  
- 	return 0;
- }
-@@ -1401,6 +1445,12 @@ static int wsa883x_digital_mute(struct snd_soc_dai *dai, int mute, int stream)
- 	return 0;
- }
++#define MAX_SP_VI_SPEAKERS			4
++
+ #define PARAM_ID_SP_VI_OP_MODE_CFG		0x080011f4
+ #define PARAM_ID_SP_VI_OP_MODE_NORMAL		0
+ #define PARAM_ID_SP_VI_OP_MODE_CALIBRATION	1
+@@ -721,6 +723,58 @@ struct param_id_sp_vi_channel_map_cfg {
+ 	uint32_t channel_mapping[];
+ } __packed;
  
-+static const struct snd_soc_dai_ops wsa883x_vi_dai_ops = {
-+	.hw_params = wsa883x_vi_hw_params,
-+	.hw_free = wsa883x_hw_free,
-+	.set_stream = wsa883x_set_sdw_stream,
++/* VI per-speaker calibration event, raised every frame in calibration mode */
++#define EVENT_ID_VI_PER_SPKR_CALIBRATION	0x08001511
++
++/**
++ * enum vi_calibration_state - Calibration state of one speaker
++ * @VI_CALIBRATION_STATE_INCORRECT_OP_MODE: Not in calibration operation mode
++ * @VI_CALIBRATION_STATE_INACTIVE: Port not started
++ * @VI_CALIBRATION_STATE_WARMUP: Warming up
++ * @VI_CALIBRATION_STATE_INPROGRESS: Calibration running
++ * @VI_CALIBRATION_STATE_SUCCESS: R0/T0 within range
++ * @VI_CALIBRATION_STATE_FAILED: R0/T0 out of range
++ * @VI_CALIBRATION_STATE_WAIT_FOR_VI: Waiting for the V/I level to rise
++ * @VI_CALIBRATION_STATE_VI_WAIT_TIMED_OUT: Gave up waiting for the V/I level
++ * @VI_CALIBRATION_STATE_LOW_VI: V/I level fell below the threshold mid-run
++ *
++ * Reported by struct vi_per_spkr_calib_param.state. The DSP chooses these
++ * values, so they are fixed and must not be renumbered.
++ */
++enum vi_calibration_state {
++	VI_CALIBRATION_STATE_INCORRECT_OP_MODE	= 0,
++	VI_CALIBRATION_STATE_INACTIVE		= 1,
++	VI_CALIBRATION_STATE_WARMUP		= 2,
++	VI_CALIBRATION_STATE_INPROGRESS		= 3,
++	VI_CALIBRATION_STATE_SUCCESS		= 4,
++	VI_CALIBRATION_STATE_FAILED		= 5,
++	VI_CALIBRATION_STATE_WAIT_FOR_VI	= 6,
++	VI_CALIBRATION_STATE_VI_WAIT_TIMED_OUT	= 7,
++	VI_CALIBRATION_STATE_LOW_VI		= 8,
 +};
 +
- static const struct snd_soc_dai_ops wsa883x_dai_ops = {
- 	.hw_params = wsa883x_hw_params,
- 	.hw_free = wsa883x_hw_free,
-@@ -1423,6 +1473,19 @@ static struct snd_soc_dai_driver wsa883x_dais[] = {
- 		},
- 		.ops = &wsa883x_dai_ops,
- 	},
-+	{
-+		.name = "VI",
-+		.capture = {
-+			.stream_name = "VI Capture",
-+			.rates = WSA883X_RATES | WSA883X_FRAC_RATES,
-+			.formats = WSA883X_FORMATS,
-+			.rate_min = 8000,
-+			.rate_max = 352800,
-+			.channels_min = 1,
-+			.channels_max = 2,
-+		},
-+		.ops = &wsa883x_vi_dai_ops,
-+	},
- };
++/**
++ * struct vi_per_spkr_calib_param - Per-speaker calibration result
++ * @state: Calibration state of this speaker.
++ * @r0_cali_q24: Measured DC resistance in ohms, Q24. Filled in regardless of
++ *		 @state, so it is meaningful for both VI_CALIBRATION_STATE_SUCCESS
++ *		 and VI_CALIBRATION_STATE_FAILED.
++ */
++struct vi_per_spkr_calib_param {
++	uint32_t state;
++	int32_t r0_cali_q24;
++} __packed;
++
++/**
++ * struct event_id_vi_per_spkr_calibration - Per-speaker VI calibration result
++ * @num_ch: Number of speakers the result covers.
++ * @cali_param: Per-speaker calibration state and measured resistance.
++ */
++struct event_id_vi_per_spkr_calibration {
++	uint32_t num_ch;
++	struct vi_per_spkr_calib_param cali_param[];
++} __packed;
++
+ #define PARAM_ID_SAL_OUTPUT_CFG			0x08001016
+ struct param_id_sal_output_config {
+ 	uint32_t bits_per_sample;
+@@ -1059,6 +1113,9 @@ int audioreach_gain_set_vol_ctrl(struct q6apm *apm,
+ int audioreach_send_u32_param(struct q6apm_graph *graph,
+ 			      const struct audioreach_module *module,
+ 			      uint32_t param_id, uint32_t param_val);
++void audioreach_vi_calibration_event(struct device *dev,
++				     const struct event_id_vi_per_spkr_calibration *cali,
++				     u32 num_ch);
+ int audioreach_compr_set_param(struct q6apm_graph *graph,
+ 			       const struct audioreach_module_config *mcfg);
+ int audioreach_setup_push_pull(struct q6apm_graph *graph, phys_addr_t bphys,
+diff --git a/sound/soc/qcom/qdsp6/q6apm.c b/sound/soc/qcom/qdsp6/q6apm.c
+index 968fb7898aa4..c410e2f6e6a3 100644
+--- a/sound/soc/qcom/qdsp6/q6apm.c
++++ b/sound/soc/qcom/qdsp6/q6apm.c
+@@ -562,6 +562,29 @@ int q6apm_get_hw_pointer(struct q6apm_graph *graph, int dir)
+ }
+ EXPORT_SYMBOL_GPL(q6apm_get_hw_pointer);
  
- static int wsa883x_get_temp(struct wsa883x_priv *wsa883x, long *temp)
-@@ -1636,9 +1699,11 @@ static int wsa883x_probe(struct sdw_slave *pdev,
- 					WSA883X_MAX_SWR_PORTS))
- 		dev_dbg(dev, "Static Port mapping not specified\n");
++static void q6apm_vi_calibration_event(struct device *dev,
++				       const struct apm_module_event *event,
++				       int payload_size)
++{
++	const struct event_id_vi_per_spkr_calibration *cali;
++	u32 num_ch;
++
++	if (payload_size < 0 || payload_size < (int)(sizeof(*event) + sizeof(*cali))) {
++		dev_err(dev, "VI calibration event truncated (%d bytes)\n",
++			payload_size);
++		return;
++	}
++
++	cali = (const struct event_id_vi_per_spkr_calibration *)(event + 1);
++
++	/* Bound the array by the received payload, not by num_ch alone */
++	num_ch = (payload_size - sizeof(*event) - sizeof(*cali)) / sizeof(cali->cali_param[0]);
++	num_ch = min_t(u32, cali->num_ch, num_ch);
++	num_ch = min_t(u32, num_ch, MAX_SP_VI_SPEAKERS);
++
++	audioreach_vi_calibration_event(dev, cali, num_ch);
++}
++
+ static int graph_callback(const struct gpr_resp_pkt *data, void *priv, int op)
+ {
+ 	struct data_cmd_rsp_rd_sh_mem_ep_data_buffer_done_v2 *rd_done;
+@@ -585,6 +608,9 @@ static int graph_callback(const struct gpr_resp_pkt *data, void *priv, int op)
+ 			client_event = APM_CLIENT_EVENT_WATERMARK_EVENT;
+ 			graph->cb(client_event, hdr->token, data->payload, graph->priv);
+ 			break;
++		case EVENT_ID_VI_PER_SPKR_CALIBRATION:
++			q6apm_vi_calibration_event(dev, event, data->payload_size);
++			break;
+ 		}
  
--	pdev->prop.sink_ports = GENMASK(WSA883X_MAX_SWR_PORTS - 1, 0);
-+	pdev->prop.sink_ports = GENMASK(WSA883X_PORT_BOOST, 0);
-+	pdev->prop.source_ports = BIT(WSA883X_PORT_VISENSE);
- 	pdev->prop.simple_clk_stop_capable = true;
- 	pdev->prop.sink_dpn_prop = wsa_sink_dpn_prop;
-+	pdev->prop.src_dpn_prop = wsa_src_dpn_prop;
- 	pdev->prop.scp_int1_mask = SDW_SCP_INT1_BUS_CLASH | SDW_SCP_INT1_PARITY;
- 
- 	wsa883x_reset_deassert(wsa883x);
+ 		break;
 -- 
 2.53.0
 
