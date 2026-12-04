@@ -1,62 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365837;
-	b=3bcJXCGy9b+JRw0f0PsICYSAK52jVoaAoI4ULX0wLcEdPXdCm+myasMh2sUYPSAav1Ig
-	 5CnG7vwF3JkWu9iSJPeof8YKnpubl70950X0G1Mc0Yid/2ejJVvzHsoLAptCwx+QJ68eS
-	 TMwmRiEESwy5HPTuNV51vgoVMl8xbWWQl5bSTnt9RPmPFTqspz/dZawRRFFRBJAS9ouzv
-	 bf61hWu19ElJNAbYJKE/TRPXCMkPfeadN6YdCDsyCB5gJXr0x0wNpJ8NSbNSwEUgnbjIE
-	 v6hAIqJrLqwAn+essbH21P/pjyY1OQUZtoKJW3PuTcXazP7DuHRZAVb1w3w3hR8nh+w==
+	t=1796366879;
+	b=NYyrcoOEIgaM59UoDX2NfSqN3ENAmIUKzlkQ9p2HeXpaEBadI5Zbb3xhCIatzEwoRhzF
+	 PpDoQ8MfuglIQjA5TS6zW10dls2B1mO7qL3MxYbSTGV4SymHb2rJTuZgmfOU2aDrcn9NS
+	 l5FSDR5yJrKYvbJP5dY239SKX7jOfCTpmBVMdUH5ftfvIm4yGMBWW38GRnnMxWzXZvum+
+	 ou7haQofe5Frk9m8LPIFRAY9UEpxBWzaaLhVfmpOXmbIo+BmJmp3FKyWNfivPcHmS7syG
+	 KXoaUCee60pMyNGY+0pfG5OJFNKOHAD7NGmnS3w6/uQGH1Kmqh+AgJYYSpweVb+QRuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365837;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:In-Reply-To:
-	 References:Subject:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=tUfTpx21fHcJSUk7g83c0wpOaaTaFlbSgbNzPos5eAM=;
-	b=Ja6bSqbva1bfOu6NjE1m/0Et92CwoplB2zFXgv4l+zqaTONZ5hGRMKD7Fa64s9o/WQYA
-	 9jA+TodjJ+HyS0+RGUpVMtlsRBVyptOJ//nvi8eoejzdyyNEacrGT70K+vtUnx2UEZUuv
-	 h1y4ccdvhkItqWZFAvGrMQj2EoEKbVY7rBBUuK0fasu2CA9njg06FeFShUq0ahDbKp63/
-	 YKsqegKkudDszGCgKCQTzqX9IngjJ/eFuAV1Fsbp1YrYK+bDE+BShYoV9dXV1ACNPnAIO
-	 zE5dOSgRdzN1ElELf+JEraMiYqOLgSgXM0S2FxO2lD6dslDTUxqo2MzfY2czMIVyXcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366879;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=kgB8/nrAtjnR1M/LLpkH9tcflwA+zBW237XfaJLN9Hk=;
+	b=ucpjJlYXD9kMHbBX36QTjvlozXM75Ll0WTHx3BEvpkbVF9uyo0z3+WHd+QoUXG34vyUH
+	 Y2NN2KI9kzCBD5fT8HfEn3BygroS0eiw75Y5uc1XJe7P0YAWd3lO4dMYBh+5WsQlhR1QK
+	 3hBlJqGSYLWidEji7uAoHwxrW6ld4NKWh9LnhNoRoGwC08wCCOywH8mno+/K8G21NBbtI
+	 7clRYGk6F+KuMN4BUg6F4WGdjbGX5qf5EMUJYUGfSs236GTutEbBamUNAX/3bM5xmjHdz
+	 GV2YtQy+YBohOFMohCLBwdVgQI0vgqkPGdFvf3fmXsW3gf4IeR4bGTfJUrhpF1GyJzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LeLjUP1o;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6EC12606A32F;
-	Fri,  4 Dec 2026 06:30:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EC12606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ftzBLd/G";
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E200C606A32C
+	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 06:47:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E200C606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LeLjUP1o
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ftzBLd/G
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8d2d4cdb478so334220b3a.1
+        for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 22:47:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:In-Reply-To:
-	References:Subject:Date:Message-ID:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=tUfTpx21fHcJSUk7g83c0
-	wpOaaTaFlbSgbNzPos5eAM=; b=LeLjUP1of+INGSN999sS0sv7ReVaYbwQg8Pwh
-	XuY4KTNXziV02zTlJAplkXUCcGOc61yzwq5eIV6t962LRt5pSZELgYzXL/vO/XzT
-	wtSRKc76Vx/iIGLrhIdAtEaQawo47Rim/feFFJ/cmQ6uHLv1qmJMYvfANngue9O2
-	GX3sG8=
-Received: from [127.0.1.1] (unknown [114.214.180.187])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgD3ZSoAXhJr6K8nAQ--.1721S2;
-	Fri, 04 Dec 2026 14:30:24 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: linux-remoteproc@vger.kernel.org
-Cc: Bjorn Andersson <andersson@kernel.org>,
- Mathieu Poirier <mathieu.poirier@linaro.org>,
- Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261027132944.242550-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261027132944.242550-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261127064025.1948456-1-gopikrishna.garmidi@oss.qualcomm.com>
-Subject: Re: [PATCH] remoteproc: qcom_q6v5_pas: release the DTB firmware after
- loading it
-Date: Fri, 04 Dec 2026 14:30:24 +0800
-Message-ID: <179636582424.1319810.274845245692270149@mail.ustc.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+        d=gmail.com; s=20260707; t=1796366878; x=1796971678; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kgB8/nrAtjnR1M/LLpkH9tcflwA+zBW237XfaJLN9Hk=;
+        b=ftzBLd/Gq3WcnQpjx2+RCesVgb3v3QUyctN6/Q+996PWqCBNJdcMsBOywEztanhKUK
+         6VnbeJwvkUfvByw2K2F9LePwS8FiCFhPU0+JDyAGKVMRLO+rUVoy9++l0riYD77eQDPk
+         w9UyqeMgXzi4xoFJZ4f/1axaCOsVaqC+lBUn1Q8B8bo35bwWhkTfmh2BKisO99tkYgkb
+         ANvixyfK/t1yR6NWNW341oPouwBnDbx0LIZki5RpLbBhtIJBA4XOLh3aeBSkAuxB95X5
+         avvvWssl1TuVNWiUywchSVOEY9+7KIrSPeRAWOeTfahwnQrlBpT0YkrZg0bTEjzREYi1
+         YAyw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796366878; x=1796971678;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kgB8/nrAtjnR1M/LLpkH9tcflwA+zBW237XfaJLN9Hk=;
+        b=F30DyMVRyHrKEwDMCJXtoZqEKGor1iZ1wfUkhAyYSSjsyBJShJacr8w0fKgFkz8Be/
+         Xpy0MkHZdnK1rj/34Bg61NVggam8bJ5ktG6XMGJYtozDcIiLMiQzfUASRu8ekr/bNi7S
+         gY08mJpNzZzTysry2bvluP89WSd3sUIGf6XQLIAdb3sDHmorHvKYMKAtcfg9cdIqr6Qt
+         +AOvWaApLy401StYw8gScd6NXbsm3cmi4Uv2IEEIV7Fu3HdCbMbjZPs+jmBkdfmCnUDi
+         56KCQabRIqGYy2zLcpUOuJ7/oBZ+1MfZztMeQRuUQUHSBERLQI4YJvlNv1TCIXa8aMcx
+         DgUQ==
+X-Forwarded-Encrypted: i=1; AL+hErHanYRBw6cp8rdsVxQ71qLjmvixKySTPVDIV3jk5D/rghPhgQeEU+8CrcaCVsDwqS+aH8KzUT0UJnZXzOlr@vger.kernel.org
+X-Gm-Message-State: APuU4Z+J6t6iLpuPeUvmtKqA1fD7zRLGHPMa6lro/M1Pjjwy3kFD/Kwt
+	8Z5wmFZosDK/LId65KhvbWWRlySXOI4mJCFsmTaAtDIZgto+vrwb1aWK
+X-Gm-Gg: AZFdTZfUEd2EAEbaroJkzqeRVVgFkjgjWjSZVv8M8xM3KJMdyP2ImuDdu0eMtf2y78K
+	2YdoYPHcwv0emx/uorzz31n8ptWMXeS0aBJPRe794hA7xdF6ZVU3nhscnVe2ooeNZN5rGT68ASb
+	9JzDUnomWjpQM+TCm3C3nU4WYDOWcdNqc8L9e58FsdQ44HSDh+qbgLV5htFXJg6PskROjez6k3N
+	kHLMuczWMm94a+dq62tD9Ihg60IsygPTbhmjYdWQkbA7mjPcovX3+FDnR/QvCz2+uFGexUA99kJ
+	kRteml/GR4+QMeQETh5rbyTTOAazvwFSYEn3mdEoFXsD3XqsIedaju2Q8OCLWIYRx2XOphdNQrR
+	l+yWEnQrCjtpCHntDQ6110gbUDkTZyhTJ7zC4a+lMJA6Qw9RlQTJtHyM7KYqspmQViOOk1LOpx/
+	y8eWOyH19dWFfbMemLVOG5lIR5YQVx/5YWyj309ClIqNHIy2lLka0wFhLczqXF/RLsgGEXVjnnY
+	xYx7R1UXDkdkCuSMF5vm4VIngOfRI9kQjUvzaQzNnnchAijb3WQZbVavppecejiNPz7gpVYtyPN
+	raNNWEj9EG+dD2U=
+X-Received: by 2002:a17:90b:5904:b0:3ab:1b1c:8a70 with SMTP id 98e67ed59e1d1-3b5e06bbad5mr903332a91.38.1796366878079;
+        Thu, 03 Dec 2026 22:47:58 -0800 (PST)
+Received: from dell ([58.246.183.50])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce12355f3f4sm727078a12.7.2026.12.03.22.47.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 22:47:57 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>
+Cc: Sean Paul <sean@poorly.run>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] drm/msm: fix double put of memptrs_bo on msm_gpu_init() failure
+Date: Fri,  4 Dec 2026 14:47:42 +0800
+Message-ID: <20261204064742.851564-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -66,36 +106,70 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:3pYKCgD3ZSoAXhJr6K8nAQ--.1721S2
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYV7k0a2IF6F4UM7kC6x804xWl14x267AK
-	xVWUJVW8JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
-	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26F1j
-	6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIE14v26r
-	xl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv
-	0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z2
-	80aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVAF
-	wVW8AwCF04k20xvY0x0EwIxGrwCF54CYxVCY1x0262kKe7AKxVWUAVWUtwCFx2IqxVCFs4
-	IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1r
-	MI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJV
-	WUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j
-	6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYx
-	BIdaVFxhVjvjDU0xZFpf9x07j7J5rUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREKB2sQqiJ67AA3sP
+Content-Transfer-Encoding: 8bit
 
-Please drop this patch.
+In msm_gpu_init(), gpu->memptrs_bo is allocated with
+msm_gem_kernel_new(), which maps vaddr, pins the IOVA, and returns a GEM
+object with a single reference (refcount == 1).
 
-Gopikrishna Garmidi posted the same change on 2026-11-27
-(<20261127064025.1948456-1-gopikrishna.garmidi@oss.qualcomm.com>):
-qcom_pas_load() releases the DTB firmware once it is copied into the
-carveout. Mine only differs by dropping the pas->dtb_firmware member
-instead of leaving it NULL, which is not worth a second series on the
-same hunk.
+If creating a ringbuffer (msm_ringbuffer_new()) or initializing
+performance counters (msm_perfcntr_init()) subsequently fails and jumps
+to `fail:`, msm_gpu_init() destroys gpu->rb[i] and clears each slot to
+NULL, then calls msm_gem_kernel_put(gpu->memptrs_bo, gpu->vm) -- dropping
+the sole reference and freeing the GEM object -- without clearing
+gpu->memptrs_bo to NULL.
 
-I will review his version instead.
+All Adreno callers (a2xx_gpu_init(), a3xx_gpu_init(), a4xx_gpu_init(),
+a5xx_gpu_init(), and a6xx_gpu_init()) respond to a non-zero return from
+msm_gpu_init() by calling <gen>_destroy() -> adreno_gpu_cleanup() ->
+msm_gpu_cleanup(), which unconditionally calls
+msm_gem_kernel_put(gpu->memptrs_bo, gpu->vm) a second time on the
+already-freed object.
 
-Regards,
-Qianhui
+Exercising msm_gpu_init() followed by msm_gpu_cleanup() in an x86_64
+KASAN QEMU guest when msm_ringbuffer_new() fails with -ENOSPC triggers a
+use-after-free in msm_gem_kernel_put():
+
+  [drm:msm_gpu_init] *ERROR* could not create ringbuffer 0: -28
+  BUG: KASAN: slab-use-after-free in msm_gem_kernel_put
+  Call Trace:
+   msm_gem_kernel_put
+   msm_gpu_cleanup
+
+Set gpu->memptrs_bo = NULL after msm_gem_kernel_put() in msm_gpu_init()'s
+`fail:` path so the subsequent msm_gem_kernel_put(gpu->memptrs_bo, ...)
+in msm_gpu_cleanup() returns early on IS_ERR_OR_NULL(bo).
+
+Fixes: cd414f3d9316 ("drm/msm: Move memptrs to msm_gpu")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
-Prepared with AI assistance (pi coding agent); reviewed and edited by me.
+Testing:
+- Compiled drivers/gpu/drm/msm/msm_gpu.o with W=1 on x86_64
+  (CONFIG_DRM_MSM=y, CONFIG_COMPILE_TEST=y, CONFIG_KASAN=y) with 0
+  warnings and 0 errors.
+- Verified in an x86_64 KASAN QEMU guest using a reproducer module that
+  triggers msm_ringbuffer_new() failure (-ENOSPC) in msm_gpu_init()
+  followed by msm_gpu_cleanup(): before this fix it reliably triggered
+  KASAN slab-use-after-free in msm_gem_kernel_put() and a fatal wild
+  memory access panic; with this fix, 10 consecutive iterations returned
+  -ENOSPC cleanly with gpu->memptrs_bo == NULL and 0 KASAN, BUG, or
+  WARNING messages on unload.
 
+ drivers/gpu/drm/msm/msm_gpu.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/gpu/drm/msm/msm_gpu.c b/drivers/gpu/drm/msm/msm_gpu.c
+index 831911904..6d95d8cfd 100644
+--- a/drivers/gpu/drm/msm/msm_gpu.c
++++ b/drivers/gpu/drm/msm/msm_gpu.c
+@@ -1034,6 +1034,7 @@ int msm_gpu_init(struct drm_device *drm, struct platform_device *pdev,
+ 	}
+ 
+ 	msm_gem_kernel_put(gpu->memptrs_bo, gpu->vm);
++	gpu->memptrs_bo = NULL;
+ 
+ 	platform_set_drvdata(pdev, NULL);
+ 	return ret;
+-- 
+2.53.0
