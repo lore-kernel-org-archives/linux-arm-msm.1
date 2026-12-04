@@ -1,106 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796415827;
-	b=osdFzuZ5cXHjpdtVMdKkejRO91enUSbBfjnmyuDBcqHBIB4grA+K4grP3TXwUcUvOl+6
-	 2ctRCX/fL1WSEujJoWsOmLXgq5D5PrEXIB3c3UTq/YEqYHOaBEhhvxCOXDux2G3IUMF7r
-	 nV/hIbx/T6FCi6XkG+Trr5D4iMUddzTUFgZiMQy65Azpi87hR65pwngcWNpSDehgGnLOC
-	 pUaT+10voUrq2Fh1EgSkJd3dsF2czprVdtnSHPrExGXMF8F5FA//pQ6bwyWWI/RMDQ8ry
-	 b/WB9608nbJyhfTSO0Eo8Ilq5slURZ56QgI3dFv7G8oqGPPBwVSlCJcuPYDHllYWA7w==
+	t=1796416059;
+	b=Bf9LToJaZbl1RPwoqUBrhvoFSNcpgXTZdN3I2zCZD8Mrnn2wDliVHz7mV5CpTwZC9eP8
+	 pIpioiR2891ncH92W56n4+KHcetWLwq5AqOWMjduA1kiM+o2qqXTlIYSfRQQl/naxzjmj
+	 wAJrO7MuoR2G4ewTsge3M5cgg6EbohZWQge1x5gRoyi2kbA9G0Rau4t7z5dFGgP4O9Re0
+	 Ya+OmXjPfhSlyuL+3zC/sPCn1tqZNBsmI0xIdgn/p6JXcl7faK2rDRQigF/TndCD4Shwx
+	 f/zY2LIckTtF3dNj1M+9MKRzyMiQJOCxrmVwxuNvA/ECa/ekDXZHe1CRCvgeikLMeJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796415827;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=o+7frq3YTeco5ndla6TBwTy5OyrgPno+u5rojh8eNwk=;
-	b=oQxomxjXLiw4Hnd/vi5LDCFr72D7X3wrisQ6LgrQp/PyweroSdFMadJoGd/pxINME70u
-	 3WVhcRR0W82X+YFExebbnvrW06l3ZSrMuMqmcyhlfeW8PaV8vW2qy3uqDEApLi1KoP+ix
-	 UGWfsQzDnE9aglKgNgmRCIuzMuAssxqubh8fUwHtCisXiz/PZqgwDId9D9a1m//QrLeD0
-	 Y0DZXrRszIwi5GU5uhZgWrbwzVADjuPBQz/oUtioGP8ZGhLApyC0tnJuqopQzK9qLkDnh
-	 +7ZMWnYQCTn0XGuxgh4lKhWkNtYD7NPjC57K9ndgpNU/uwWn2zR/aGLwK/ZuwbzBtqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796416059;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=JJAScCTUFA07Psuxm1iZ7ZNiRKT4pYAV++hAYrPglk0=;
+	b=F5tvhMfWwsbD64mzfTNbzkG8RHLYf1SAe/nXs9Hd1lC8q3oCfWEQy+bNVKqsQ/86S5DG
+	 YhvUomUDvndzbJldtcumpFVcGEujZOfRdo15Wh6ArjnlZvJc27sw55z9SEpDsY8OqFU4q
+	 vR7/Bxr49cot4kcaKR3lBuFEP/wGyduQDtzNb4hx1Lj8FQVivb1kwu0418tC+/zyb4JUP
+	 tNO2ekEZ7JwxMg7cWiv5N83w5gOiEuY1usuARUu5+wJIk3G701lMZY3UTXgLF/XbR5Msc
+	 W0doBrOb8KXxngDx7KtY1IxePyJ7RSdpQMCoE41ioGvpwayf+EoOCvuuwQEZnOfsvUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dzbot7l3;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gD8ZoLN6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8764606A32C
-	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 20:23:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8764606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1F26606A322;
+	Fri,  4 Dec 2026 20:27:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dzbot7l3
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38699cf08dfso1764750eec.1
-        for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 12:23:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796415826; x=1797020626; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=o+7frq3YTeco5ndla6TBwTy5OyrgPno+u5rojh8eNwk=;
-        b=dzbot7l39lrMRkxFGPzOsT3YtaS06Mhb2a/xdy4MDPGBuBft/2/JgiPEU0jNSsDjnJ
-         iJ/zbTnVMx7lxQsqDDxxD6M+EU6g1AcAThmnqTII+uLXOlJTnlvw8bkvwe6ifWOo9xnJ
-         Q9qr4oLlN7khauKhzE+kpsgj/Eatvg1r84NUbHiBHRD6M8WK4sVeEzWb47ciou5Ck3qU
-         VcGrzA0HqL3n9zGIeUmnpFvDI3yn+pmRsYzhmNzgNveRqY0P1re0WlAUmOsAHd5vN4NB
-         BGeYYVOhfqs6i+GlCXPHzkCo2ggWSRjfGiERIF0KXLgcTkz9YQ9BNugaaqnAqM1RfjJR
-         Q/dw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796415826; x=1797020626;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=o+7frq3YTeco5ndla6TBwTy5OyrgPno+u5rojh8eNwk=;
-        b=h2pSTgodo5BICef8jckB2zuCAM5LltHk3lykRPgpE2vQhPM9dd08NrgVOqIfkJpZl0
-         J5oxaiJuQ+oLKJ3+LKJNDAt5mmmpwG3z0Nywsve1wG5PdTHD1O7fg3W+Fzl7XkrlFcr/
-         T+m/z268DqRxpbTRbHgIM5RsuTv7f9KIwPbvTd3zCvcu776ngOCiEdt4I+0dHPZ4eOQF
-         rDQuI0GqwQJnJYh6474f3d20WJpTZVlZY+tIk1kR//RBBZxuXrme7TfFMdXdXRZTuKlw
-         jsW6WrT9jBHZPG0sg5YXqBTDCR2tCnPuF6cf8cOmXCbLSEgzLZfESD/fouUG4YDWjuAO
-         0igw==
-X-Forwarded-Encrypted: i=1; AL+hErHJyuGAyWAGk6hecESHVU6F0x/vXqva8tz5ylaWG7R/83Oz48ZHKF6yysu0zc3Z0useYvJmqpfjZuLxNxJN@vger.kernel.org
-X-Gm-Message-State: AB4q+uFvlfHIHnvNTAnh4zwsm1JoNLpdaepAFBvv8Fo02NCWZaOEQg+v
-	K57QlQpI9QD2MtZgCOac9XNojMVieEt/HXlCsj/c5tVRq7KfMzho8j2c
-X-Gm-Gg: AZFdTZd4BtXyM/+tAdjEXdpx3/Sj1j+ff43cgqyYTfY1EE0Sw6fbpREVzCjFjPqaT8V
-	a7dtRJbpqeLSl9ImlXv9+1d9hgGtNt723rWVtW05kh32xkvP0Yvu8OtM+V+uFd8LyKXJHmVve/3
-	0wJlfp7uxXvTAzHiCB5BkfU3P6LWBIGWKn1BFAIqOxa1cbTYl4m95jjuKY75keLv5q7v7yTSdfc
-	nePaiSWI9vUY7vhR01XOKfMKSfh0V+k4eYBGEQaZ6a9z/9TA+0vq8ybkWZFzYii/d4YpsNt995m
-	pdEokNrW0L0J1xWq8Cb6GvASBACU8WFiPrdp81JAFIymPRNyFuzWVoD1AcZqPNZVJziUJKicipl
-	+iarapqENw3J5jimhB8tvW8gA9MmWz4MrlGn7S0S3xTEEIMkb7vK/HkVo267lUCeIn9zarXSQKJ
-	XIwhC2PtE8FDg4Lioxm+xYUS/u7lHksHD6b1GbwjMAzxZP//4AHVKFXJeZXSqPPR1syMSM5KD3p
-	ub15hRAHdivrsJehnigFk2lAZOn/j13DL28FVA4HfiTdgY/3+tQV+/secfNJpcvHUq9zawf5s4M
-	P+0Vsz0nFwZQbw8LnU4QYkqNzu454EkE9RlH
-X-Received: by 2002:a05:7300:fb8a:b0:36c:b7b4:407e with SMTP id 5a478bee46e88-387521455e9mr3754582eec.22.1796415825543;
-        Fri, 04 Dec 2026 12:23:45 -0800 (PST)
-Received: from DESKTOP-NM9EKIA ([2001:e60:8509:32cb:87b:3644:198f:9c15])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875222ff7fsm11037749eec.25.2026.12.04.12.23.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 12:23:44 -0800 (PST)
-From: Joonhoe Kim <26rote@gmail.com>
-To: andersson@kernel.org,
-	konradybcio@kernel.org
-Cc: suzuki.poulose@arm.com,
-	mike.leach@arm.com,
-	james.clark@linaro.org,
-	leo.yan@arm.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	jinlong.mao@oss.qualcomm.com,
-	tao.zhang@oss.qualcomm.com,
-	jie.gan@oss.qualcomm.com,
-	jingyi.wang@oss.qualcomm.com,
-	abelvesa@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	coresight@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] arm64: dts: qcom: kaanapali: Mark the DCC TPDM as failed
-Date: Sat,  5 Dec 2026 05:23:41 +0900
-Message-ID: <20261204202341.1456-1-26rote@gmail.com>
-X-Mailer: git-send-email 2.55.0.windows.5
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gD8ZoLN6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F5401F0093B;
+	Fri,  4 Dec 2026 20:27:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796416059;
+	bh=JJAScCTUFA07Psuxm1iZ7ZNiRKT4pYAV++hAYrPglk0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gD8ZoLN6yDtko+PN5aQnvA/ov0wrhX1oEpzrd0+yShv281ARuqatS6MdLEIj0Isuc
+	 Clibq0DFVsPe9CAzMnE5K+ytCixghWcdN7ZM5CQaXItLNo0v+GLTLemHQdC/rKovL9
+	 88CWNmWYTGRtHoDJaIr+ib053VW0tAulfsEMBmU6Em+ACpw/6G2pv9lWnnnv1bs47w
+	 NlxNu9uQPa7JM8NvwZOwYvARYoU+ZiOAH9X8NCn/FTcgUZDn6lgY0sHyCZd68AGjKt
+	 unH9bctEQgwzWe7e7lLIW/YGrUPuE56AVMG96hpWI5AQDpzkt6m3rc6i2SpxCV/uov
+	 wrLLH+y5gTVKQ==
+Date: Fri, 4 Dec 2026 14:27:37 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+Cc: Frank Li <Frank.Li@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Jingoo Han <jingoohan1@gmail.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	mhi@lists.linux.dev, Kishon Vijay Abraham I <kishon@kernel.org>,
+	Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>, linux-pci@vger.kernel.org,
+	devicetree@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>
+Subject: Re: [PATCH 07/11] dt-bindings: PCI: qcom-ep: Add Nord PCIe Endpoint
+Message-ID: <179641605715.1173308.9817664490954999393.robh@kernel.org>
+References: <20261122-nord_ep-v1-0-6d8839ffa9aa@oss.qualcomm.com>
+ <20261122-nord_ep-v1-7-6d8839ffa9aa@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -110,48 +71,26 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261122-nord_ep-v1-7-6d8839ffa9aa@oss.qualcomm.com>
 
-On the Lenovo Y700 Gen 5 (TB323FU) with recent firmware, reading the
-CoreSight ID registers of the DCC TPDM at 0x10003000 hangs the bus. The
-AMBA bus reads them to match a driver, so the boot stops there and the
-watchdog resets the board. Older firmware on the same device allows the
-read and returns 0x001f0e04.
 
-Set status = "fail", as shikra.dtsi does for its DCC TPDM, so no AMBA
-device is created for it. Boards whose firmware allows the access can
-set it to "okay".
+On Sun, 22 Nov 2026 08:26:20 +0530, Krishna Chaitanya Chundru wrote:
+> Add the qcom,nord-pcie-ep compatible for the PCIe Endpoint controller on
+> the Qualcomm Nord platform.
+> 
+> Like the other DMA-capable controllers, it has three interrupts, requires
+> an IOMMU and uses the same five clocks as sa8775p. The instance that
+> supports MSI-X additionally exposes a dedicated MSI-X BAR as an eighth
+> "msix" register region, so permit Nord to carry seven or eight reg
+> entries while leaving the other controllers at seven.
+> 
+> Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+> ---
+>  .../devicetree/bindings/pci/qcom,pcie-ep.yaml      | 38 +++++++++++++++++++++-
+>  1 file changed, 37 insertions(+), 1 deletion(-)
+> 
 
-Fixes: f73959d86c15 ("arm64: dts: qcom: kaanapali: add coresight nodes")
-Suggested-by: OnickerMeow <277483795+OnickerMeow@users.noreply.github.com>
-Link: https://github.com/joonhoekim/tb323fu-linux/issues/9
-Signed-off-by: Joonhoe Kim <26rote@gmail.com>
----
-Changes in v2:
-- Mark the node as failed instead of setting arm,primecell-periphid to
-  0x000f0e00, the ID that commit c8ea5f41b421 keeps out of the TPDM
-  match (Sashiko)
-- Drop the dt-bindings patch, no longer needed
-- Link to v1: https://lore.kernel.org/all/20261203145953.1889-1-26rote@gmail.com/
-
- arch/arm64/boot/dts/qcom/kaanapali.dtsi | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/qcom/kaanapali.dtsi b/arch/arm64/boot/dts/qcom/kaanapali.dtsi
-index 132577d540bfb..aa42f236a6926 100644
---- a/arch/arm64/boot/dts/qcom/kaanapali.dtsi
-+++ b/arch/arm64/boot/dts/qcom/kaanapali.dtsi
-@@ -4768,6 +4768,8 @@ tpdm@10003000 {
- 
- 			qcom,cmb-element-bits = <32>;
- 
-+			status = "fail";
-+
- 			out-ports {
- 				port {
- 					tpdm_dcc_out: endpoint {
-
-base-commit: 799dd936553182df5770dde7f38d94c8337df75a
--- 
-2.53.0
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
