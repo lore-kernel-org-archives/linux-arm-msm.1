@@ -1,109 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796359995;
-	b=i3xSU/z7OMOVbug7+ywsHjysDvOeWuE/+W9TDbkBkTKaE4BmTqyLSL4ln3FDr+oX6oVm
-	 lr8v66B7N/4qUKrShuB+JyBtmuFVstmNdMKBt3n4vrK7x/eozsPv3Xh7o7RpYMqo3MYet
-	 zVzZ+bldT2i5SFfxAg+BRnbQGzqI9s7fsXxrDoXw2WfGI22bjdB3T4hE/1c70Sw+bCOI+
-	 Pax3GP5h9Q7Eutu/3QC5EWjoyrx3l+AGg+vB4JPUUq3CdyHBTaAoyXbp26TvTcy25CA2u
-	 ziXn7uEjxWvmxP3Cq3vy9hASjzDAPDHjyPhnDFOWdt6oIUCPMVAytX8/H9wBEgv+FwA==
+	t=1796363440;
+	b=Jn/uzZI/CXxj/aWmt2gk66GcqKbTthtlpKiKkZIR3rICQtyzp1qcMWwJrp1Isr52OU7b
+	 tNwh+2fz3ai+HNwIdoEDb4+MMoQ6p/Of0hb3JEl9Wqdk/lxSuc1b1c6wWZT+5qDlzL/Qf
+	 wCvYDnfRKS6gdyFPtqbEsoEgYrJPI41yMyLuHAv02w/MnScYtrLuECCtrXBu8royz/3qY
+	 2iqLA+hA+IHs4jeAMT7Ccpnk6IBCEE+VxZ7kabVfiJhKYIncEziADlSI5n5/q9jCNHn4V
+	 r1X2o4ayC9DQpaLWZ+e//3Qo3CksOJNZOGTMIdXeyUSEFkBwRizd29qYflY2uIYKreA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796359995;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796363440;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Received:X-Received:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
 	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=KqUKNUAHzvxEI16l2XT36A177lYpXpi2HI7R0X9rYx4=;
-	b=RLWL02BtY4OvIDZ2tzKe4xdqfNhp8wkVmYGKBIaAOMAyQ4FrEap1sp8GY3h2SaVlj6jO
-	 1AtO92a8qsN1909fKGQ+OwI732olhxoeMmH7dPsmTbH7ps3GKphsMOtIVMZR4YKXH4hm8
-	 wpeqtYfA0P9AkIwhjOeePDkC2HqO1PZQfazMviyF0+MghUwhMPlYQqKoEKimVa7rH4Za7
-	 sUL5ivzeqrmcyvL5p3pfObHnF45n7IbCKeH46fi4Tm/Kt96DSfSZ8cpbRnLWR7rA6ysn+
-	 FzdKyJ+dYpI6p9yxfdZJfR9/yb5SsyEM+vhyosQ0hm5PP5kbaQi69NabSIpK4hgYyjg==
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=0xF8iA10msndCxBzzK1V1oxFmZa0m5FuYVE87+bESfA=;
+	b=TeaA//ODVxU7cOhbMxnKZMaPCbv6llO5gZb10wc6t3pxXLMSmd+SP43Lk7630p8Y6sZB
+	 YQKotxXt+5G06dTqbvyB+Bx1qfLY68g8SABoHE+L4f3RFpJejTrShKIf7rZqnnVv+lvxt
+	 MNXjXrJUzHZ6lxky6nSQbPT3VeseGu/ClEwIDxWhap+mMMbgH0QkP4XaS8PXGSXtRuU+i
+	 +UYJi1Zii1qXbQH73HS1UpfPDbg261efQoATkEFYJLu6FIryxu2vHz+lT0Dn/FKgWYdpl
+	 WI4ugAj4RsoFDnilpeXz+3x8BiMn18m/judQhwjYGJqqBu1tTJTbMnXX19cqP/dzKHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fBzIQSZD;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RnESgpxO;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=moe8PorQ;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="Zjg3gKB/";
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACB93606A333
-	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 04:53:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACB93606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A06D3606A32D
+	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 05:50:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A06D3606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fBzIQSZD;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RnESgpxO
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B40kGPk1100925
-	for <linux-arm-msm@vger.kernel.org>; Fri, 4 Dec 2026 04:53:13 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=moe8PorQ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Zjg3gKB/
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45Gl7X2348500
+	for <linux-arm-msm@vger.kernel.org>; Fri, 4 Dec 2026 05:50:39 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=KqUKNUAHzvxEI16l2XT36A
-	177lYpXpi2HI7R0X9rYx4=; b=fBzIQSZDTqGmRfZPMTfxGDU4LZCV7VLIkzRwgd
-	D06utinbw9t4MYpJKu0kKUkepwiCOkMgS8gENrIFfe2x4U6zeqEMryJZr55kRaPl
-	inzKxqEjf8QNpHpakbL9NpzbAJMFU5JPNvP4OIFu/mKVk0hFSHYNBBBT2u8aYQyA
-	udqMhjyjA0eL1Hf9hzOp8jTKplMexwlO+tb43VKq8jT1q2KA/81tJJry4gt1S8Mt
-	yaIADu9hEkUmjn7OUYP9gnmB9qQ2GXd0DIOVW3ekpJBqdC7yst7khT6gGBkaeq4+
-	GIn9plLuGy8HYbyUGJ9/vRwq92XSgWZjNdBH2DBMykRbKQUw==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbg20hhhs-1
+	:mime-version:subject:to; s=qcppdkim1; bh=0xF8iA10msndCxBzzK1V1o
+	xFmZa0m5FuYVE87+bESfA=; b=moe8PorQAvSGKXgecI1uF+UZB432alEzlFSe0r
+	EiIP99a4lOLYr7YcJm49VwhTzfsWxnI4ZeNWeJ96FBxi0gj59eSn4B4HEJEt5+y2
+	aVk+cgjZ3dEIjkw/cGWbWmWN0cJCKhDogtRwjKfitRzHGN/QDaVgeyCtqWXJxKa7
+	urWTtj4SIex8EZ3Vf+meCrRoTPr5hDFR8Glik4gL5XP/7B+CUpbzMKw2oAKUGz4i
+	pt946/jeN1cY5yM0UQo1fKlGpiG/RKebUJf2EZgdJZKjqCGztMwlZvOwp10ayk1E
+	TfFvhsVcBlTfdZSb6Bl2UD2ieWc2081Qw3MDBcCaxDL6njsw==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7ug39g-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 04:53:13 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2edd25534afso5335105ad.2
-        for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 20:53:13 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 05:50:38 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b0a7cbf164so662386a91.3
+        for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 21:50:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796359992; x=1796964792; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+        d=oss.qualcomm.com; s=google; t=1796363438; x=1796968238; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=KqUKNUAHzvxEI16l2XT36A177lYpXpi2HI7R0X9rYx4=;
-        b=RnESgpxOdPhrapTGWKFtCQ4xy4UNewfvjB0tMHfNPWPDn3ym2CvoVugyr2r5qHSRM4
-         BaUVQ7UwhUYjT+Lv4JCZ6iIlOYCZAo6WkaX+uRCKUFCIton/cBrgCpwxLncZO8UvufBc
-         p5J6rJZgpYOE36W/AVIZAkyVf39VzAGy0Gk3NGnc6vyl56D+BANQMatiP9vTETBrGD/1
-         Fjb6dfmYx5opvAydfEqg10nTsuIxbKeSBJiQX+GRvlYtiFAv/GEUrOpkfBTC93QnqOTe
-         tp6sUivpvzhj/QlasHd1XSnnAkncPa6qjq/t2PLoSoY3qG6s9HG2IulxSa7L1aM+mkEY
-         A0mg==
+        bh=0xF8iA10msndCxBzzK1V1oxFmZa0m5FuYVE87+bESfA=;
+        b=Zjg3gKB/lB8YxnfC8DxkqHWuTFIjPw7LCzXLtBZkebs/kTVCwJ3tC55+vQKWFQBY7x
+         DECskRnB7YeU0vVGJZJ/z/uI6w5bPNpCjL/Q56unZB+t/39QPIj2hV2GBg+FUUZZkbis
+         jTcg6ADZYZR35yQFsQfR3pE1JSCxIjcj2dCaEcbv/IwtP1MpwBAhhV09N5kcsg/eVJ9H
+         q7v9gSRfyeXzO9bjPVtVKqaWAA8Ybx1FA+nvFhPCTpdqHlox7awg3mjxCkJHP4sBgGOh
+         HD4nKDpcHGsVE3w+C58UGeJPX58K56mk73iDooHE3ASqj+A9uTYGIoUV5Tkn21YegEp7
+         vNOQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796359992; x=1796964792;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=KqUKNUAHzvxEI16l2XT36A177lYpXpi2HI7R0X9rYx4=;
-        b=luph5hEjp1jiO4x7g8IL+5mVLW/E9ZMkjMwMwSqJMw+935UCvlcQFAg/GcEkB+8zvA
-         t6/6zaK1lKs1V4d4KyEyUkv4Sl40fP1eCbGiEhCkr+6UOnNzjafOyiQHHMlQEkzl52XJ
-         0GDF1aO20ldsMfoBKjyLectVKPVmEozGaWpDPLgcBM1FIvcPANOh+LVz2sAqwILXn5Ka
-         08yaRPBahJnTBYbiAituAHfLx0+FlcgnZAXv/D3bDA2iTNERMDRFg+GvkxCN+pRwbfUy
-         Ph3r1ipOCxkKPiqM3uh3r7nt35QxvpjBOBpdOM3UD05VFLjtLuyxls2PnVfDS/ImnSfp
-         hnwA==
-X-Gm-Message-State: APuU4Z+J3sogUze4kDzen17Nhjq7e/J81yPJHKHoPccIbUg2sp4v0hz+
-	v09jMdnyo/nHKm+333PhS4bIKUbnXce+/NKbUpaTUPPZDVhF6VmlsdljbXlLzyWmOx+esUXXvrQ
-	h+DiuVIdIrDvCKrO9f6Slc58YNmGn8K2+olISq8Eto1pqMZVKtlMoTWHjQvm8yh6bBB6r
-X-Gm-Gg: AZFdTZcuXuRivBdI9XQE01u95HbDtXxuEBqabMrvl/iFv8DU1ik1obgvIFO5oSstimA
-	3VQJDuhFGQ1Q/giNb+jdk1zJYxhVi9IJu0i1kTYTAc8F/y5M2ZZLizXznwG/1BF4sOUeS9Vsy2S
-	PtJmwkX/hd1MYb7CYTq64rdTTPV38jy2nVhh0stB+/je0Cl4r/nYjQfGsUr/34m1A5WSp2jDOXV
-	tFJ9Jspu6u/1lyJzXlTv1hdGXufwFdsXw0GSXES283n3AaXOI7US8gvEFQQXTEdtcCFNxczibEE
-	6+G2gbS0F647QRG2aTssJOufhPt/0y1jn99xJ6IbV+xt/q4hoYNvKd7Zt1OEU6q3v2t04JDAhPm
-	3b2+Idme4jpSelTLYBxOspNNPAJXI2VyodDa2HAZNkf0JAnLgqCQg7wlNx/rJz4L9nei8+rwf09
-	Gxe6RE7uxL
-X-Received: by 2002:a17:903:22c2:b0:2ef:e864:e102 with SMTP id d9443c01a7336-2f1b9ec75dfmr8380015ad.6.1796359992273;
-        Thu, 03 Dec 2026 20:53:12 -0800 (PST)
-X-Received: by 2002:a17:903:22c2:b0:2ef:e864:e102 with SMTP id d9443c01a7336-2f1b9ec75dfmr8379795ad.6.1796359991761;
-        Thu, 03 Dec 2026 20:53:11 -0800 (PST)
-Received: from hu-vishsant-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78f9e40sm4388895ad.23.2026.12.03.20.53.07
+        d=1e100.net; s=20260707; t=1796363438; x=1796968238;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=0xF8iA10msndCxBzzK1V1oxFmZa0m5FuYVE87+bESfA=;
+        b=S4iC8D7SuCBRBLrcDJjHT31bR6X3k8sn73ksSaN/pcOmsMWlSJ5w8Cej9GlwupgKpV
+         CbTdAEEIpIiQ5oSp2iB5yBRwDwkzKUr+GHz0zFubXXUpNrTQRoqtcGGmwDwP8zSWsauW
+         zoY3bqnJiUYMKcyLx3Ot+/pMbAOfFus2GW/r//0DNpdf1Mpuw5nqVBgNEoMkFW9mxWA6
+         +EWVGso1Xtvqw7bD95uF7aylkhtCO6uhwGvVlf62jVrvpFU6qziy1vDbA59UrQqU0T5S
+         ZeEp2q5LLwy9DDwK3KdHgIPzApzsLyZOJvRJLKO4ECwQE7HuoEMD/VmxXVb8wWxYBERW
+         k1Ew==
+X-Gm-Message-State: APuU4Z8etATSh4hhhB38Hy8vo3Gk1o9qQhIDYiErKOE/D1cNWmSbhHeg
+	DIgIkuz37DZ7H4KLwaeBKQr7wEBlt5roZhk3BDahUtO9rSnt/Gk8Fjh7ZTFjjvsL7ql/9Nt6ips
+	oUQJPqsMvQLjRyft7waITjYDNYAAcRUu4dDZ9WCfhvBz41IzLbK5j85UTMK31o2eZJEN3
+X-Gm-Gg: AZFdTZfGY0VNlvouK2ZRDk/I5N3tuXSronMNZSdSPNNSl/Pqc/fu9LrbyutPhmZXREA
+	yyiXKpluMoDRS2UVs9Pwe7j48ZZNa/iwNMBueCij31ofTQnEQhnfRWyLMBBUX6BlZoDOtQ7UIQe
+	oS/xqsb/RMiJN7MTUQJqZmCl21iBzMzP3wCzRihOvLs+bSgqyVwdJyw5QiLOdfw+qgmqF3uGAlZ
+	zshfqR45Xrdp/bHP6gsBmHwqFvtgcoB+l4a1folVasjjvJq7ecBaR64+n/Y3rdswlpz7NIMDV9Z
+	C1HZpVCRkmELIOjQNF2mV2grfcdWxm4rNHsEStV/iTlkMhYV3p7cZONghJ7qjQztroljPljzngZ
+	t0ci+815wndNENbWYeLF2098m/ZdDrzmJP8FCMGu9fhPjIgVaD27G3f777cVQ+bFFxiNs
+X-Received: by 2002:a17:90b:53c8:b0:3b5:a3:442a with SMTP id 98e67ed59e1d1-3b5e0691245mr840446a91.40.1796363437981;
+        Thu, 03 Dec 2026 21:50:37 -0800 (PST)
+X-Received: by 2002:a17:90b:53c8:b0:3b5:a3:442a with SMTP id 98e67ed59e1d1-3b5e0691245mr840431a91.40.1796363437541;
+        Thu, 03 Dec 2026 21:50:37 -0800 (PST)
+Received: from [10.213.109.130] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7843c25sm7584988a91.1.2026.12.03.21.50.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 20:53:11 -0800 (PST)
-From: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
-Date: Fri, 04 Dec 2026 10:23:03 +0530
-Subject: [PATCH v4] dt-bindings: dma: qcom,bam-dma: Allow memory-region
- property
+        Thu, 03 Dec 2026 21:50:37 -0800 (PST)
+From: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
+Subject: [PATCH v6 0/8] mfd: qcom-pm8008: Add support for PM8010 over I2C
+Date: Fri, 04 Dec 2026 11:20:01 +0530
+Message-Id: <20261204-pm8010_i2c_support-v6-0-55c4146e1bd4@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -115,116 +115,164 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-qcom-bam-dma-vmid-ext-v4-1-9498ec8cac8d@oss.qualcomm.com>
-X-B4-Tracking: v=1; b=H4sIAC5HEmsC/4XNyw6CMBAF0F8hXTumD2rBlf9hXPQxaBMLQrHBE
- P7d6kI3EjeT3MmdMzOJOHiMZF/MZMDko+/aHMpNQexFt2cE73ImnPIdVayE3nYBjA7ggoYUvAO
- cRqi0ME5YaSlFkm9vAzZ+ervHU84XH8dueLzfJPba/hMTAwoWm0pZqYxy9tDFuO3v+prrYZsHe
- cGJf7Ga0zWMA4PSGdM0FKWy1QomPhijnK1hImO8roWUWDknzA9sWZYnZkQ+ElsBAAA=
-X-Change-ID: 20260714-qcom-bam-dma-vmid-ext-8a3bd3c5c00e
-To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-        Rob Herring <robh@kernel.org>,
+X-B4-Tracking: v=1; b=H4sIAIlUEmsC/3XNy07DMBAF0F+pvMaVPX7FrPgPhCq/Qo1IHewkA
+ lX5d5wioAtnFiNdaebcKyohx1DQ4+GKclhiielSg3w4IHc2l9eAo68ZAQFJNBV4HDpCySmCO5V
+ 5HFOeMCMSOFCmwDFUH8cc+vh5Q59ffnKZ7Vtw0yZtF+dYppS/bq0L3e5+C7pWwUIxwT4w5lXXG
+ 6/9Uyrl+DGbd5eG4VgX2noW+JMoobwpQZUs08KDZb2U3Y7E7iRGmhKrktYieBqcMgp2JP4v1Wl
+ KvEpccO2Mpa4LfEcS95JsSqJKQoK0hipHetuQ1nX9BuBaIFz1AQAA
+X-Change-ID: 20260915-pm8010_i2c_support-3062421372c3
+To: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>,
         Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Andy Gross <agross@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org,
+        Conor Dooley <conor+dt@kernel.org>,
+        Guru Das Srinagesh <linux@gurudas.dev>,
+        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev,
         devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>,
-        Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796359987; l=2670;
- i=vishnu.santhosh@oss.qualcomm.com; s=20251203; h=from:subject:message-id;
- bh=PrsP40dz78s2UZfZjho/tUmUmwm4aPmoIjo8IY41Rn4=;
- b=CmBi2GcMY4orTWrW8UMEvl2wNVIlHl7XyoRhpOt+m4LR3dbqrdA0hXDEdHwxr1KzsLcMlQ1FN
- nA8KEAaoCQvB3qYWTWy8VomgapLdPljSFVmJMy9L00OHQHSATo9bAtC
-X-Developer-Key: i=vishnu.santhosh@oss.qualcomm.com; a=ed25519;
- pk=G8/AJPecB1feGI7wxArGWGN0PPGQS0GUaD4THQCbdis=
-X-Authority-Analysis: v=2.4 cv=KfpHIgYD c=1 sm=1 tr=0 ts=6b124739 cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Dhruvin Rajpura <drajpura@qti.qualcomm.com>,
+        Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>,
+        Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
+        Oleg Keri <okerixx@gmail.com>, Burke Cates <burke.cates@gmail.com>,
+        Christian Cortner <ccortner@gmail.com>,
+        Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796363431; l=4809;
+ i=jishnu.prakash@oss.qualcomm.com; s=20251014; h=from:subject:message-id;
+ bh=8BG69mli0YPqEcjDq81tlUV7ypJ7hvYggtXwOY9q8tE=;
+ b=xANAGG++MsTWGzEuWII5oN8ePNe9j49qzDtwdbir1kprSMwx7mhSNovkTpVDtu5lBgdrMcE6q
+ oqZegP81QrLBmN4+RzXjOAYnR+gFPRLqXzweYk/PHfupMsTlpVY36tb
+X-Developer-Key: i=jishnu.prakash@oss.qualcomm.com; a=ed25519;
+ pk=g89pXdLVwRjdTeQ+uX1QzvBO346E3hQAc1N7fcTXgmk=
+X-Proofpoint-ORIG-GUID: jBuuU2QTr7Usg2wlt_88MeSpOqcBLUY4
+X-Authority-Analysis: v=2.4 cv=fo9J914f c=1 sm=1 tr=0 ts=6b1254ae cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=_tQzNdYRXts5BJOlV6YA:9 a=QEXdDO2ut3YA:10
- a=uG9DUKGECoFWVXl0Dc02:22
-X-Proofpoint-ORIG-GUID: jvPgVoCiiO7gqqIuNf7eFY0mEQ2M77eg
-X-Proofpoint-GUID: jvPgVoCiiO7gqqIuNf7eFY0mEQ2M77eg
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAxOSBTYWx0ZWRfX41KBQKQndwXo
- oMf0jEPU4Q6z9Qqhkx26ZE+3mLGeg3M+3GLCBu0CsoBSCA2NMQb0+s606OxVr+Ro6JmAMHIib6n
- zrMAEB2GHTd6MF2rUhzo09l9fmZmkcY=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAxOSBTYWx0ZWRfX8IY/KP4tx+yB
- Y6yV1ZKV1FIyvKAoJOguf8c/vGOUTvHf36008Tw/cC7ma16EBIT6z96aOeZChZyy7x1geCz2Qpe
- fi+0Wy4hoPzU1KgZOPhmQ1kJF5eG70ZtvcqHHJz0NlGl9GzWnBXD09LldNKbUsas+AqNlsT0hce
- 1Digif4CrPFZPnZ7WGJJyXalFDe76JgordPX3SnpIZ6pzGpXf5mC9N7jExuNn16IqZiMVQhydI2
- j/svuAWrNCsfE4KA7uYNhnpMMjujYbtKD/sefVamoFzxeLTaLC02Jp9xR0r4TLmUinwAB4F0Pc0
- 6GIuN5bDD48UFIRFWUwgcVzbf7mgaAMqxzAmftwIf00BCjzsIaNQ/DHTBgr0+9biVe6u2opV/Ke
- cXC6rGufw82Le4TRNUYkwZVZftbQLOlZFF36ksfK0B2JPE6LKlovP7QIcImQ3VyfVY88++amWTZ
- 8WgznDHMgKuJglT2K9w==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=ym9mYhtHRTPdRvi3qakA:9 a=QEXdDO2ut3YA:10
+ a=rl5im9kqc5Lf4LNbBjHf:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAyMyBTYWx0ZWRfXwSIq81hb+NTr
+ 21rXLeijgl80V3TMxSiF47Kj5CDVHW4ukM+eS6H0TYmTZP4f8HBda5OVLT5eiELPFxNg8HWEXfE
+ ptC7rC7sK1nc5//KrDDNn1ykR02/TlfGPQLWGN/5huNOH85u/7ZZKhzNNJ1AZbDu3GtBKyoE+gH
+ Kw66dX0MV/1QGtEi7HqE7jsV4fK9k53LrpG3a2RAwj3bwiqc65olNLeufegu5SAPQHNnYsVUofg
+ YNWO9t9IUyfg+Fgkysyjd44HcG78JgCnnJ0RS9HLWbryLsunZyDY4/hQ6nViCEn+5j+CkMQ7scG
+ 93YxQUZCRuSKVl5/TJ7Idjl/wtlqgG3KO339+AyJcGC8CjruxPLUSyMVu8o2vfyOwjCIh+urcNs
+ U9it6ebhlBytDkANsHAuEI6XHjAUeGMjay1hAffxdcgTBCJwmplbL5c7BNoc0/wvZbaKSGZr1u2
+ mam8UaV41MqqPngaTBQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAyMyBTYWx0ZWRfX3Fga7YuvP2qU
+ rjmTxNgvZxlLMUs0ghhJuA3H4EDYsUAzcRjDIl+vGi6trPzZN97CFgu+6ANx5yrDcgnBXH6vw4X
+ 12RLqYbqtmvpr4i96HStprG485y5Kx4=
+X-Proofpoint-GUID: jBuuU2QTr7Usg2wlt_88MeSpOqcBLUY4
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 lowpriorityscore=0 spamscore=0 priorityscore=1501
- bulkscore=0 suspectscore=0 adultscore=0 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612010000 definitions=main-2612040019
+ spamscore=0 phishscore=0 malwarescore=0 bulkscore=0 clxscore=1015
+ suspectscore=0 adultscore=0 priorityscore=1501 lowpriorityscore=0
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612040023
 
-Some Qualcomm SoCs, such as Shikra, run the modem in a separate security
-domain, preventing it from accessing BAM descriptor FIFOs allocated from
-arbitrary host memory.
+PM8010 is the next generation PMIC following PM8008 and has similar
+functionality, providing 7 LDOs that power camera sensors and associated
+hardware, with some differences from PM8008 LDOs. The series also adds
+support for skipping interrupt configurations which is needed to support
+SoCs where the PMIC's interrupt pin is grounded, such as Glymur.
 
-Add an optional memory-region property to constrain DMA allocations made
-by the BAM DMA controller to a restricted DMA pool. The pool is allocated
-dynamically by the kernel, so it is referenced through memory-region
-rather than described with dma-ranges. Access permissions for the remote
-execution environment are managed separately.
+Patch 1 adds the new compatible string for PM8010 over I2C
 
-Co-developed-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
-Signed-off-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
-Signed-off-by: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
+Patch 2 adds PM8010 LDO support
+
+Patch 3 adds dt-binding macros for PM8010 regulator modes and updates
+documentation for supported modes
+
+Patch 4 adds mode voting support for PM8010, which is not supported on PM8008
+
+Patch 5 drops GPIO support from the MFD driver, as the GPIOs have fixed
+functions and don't need SW configurations
+
+Patch 6 adds PM8010 support in the MFD driver
+
+Patch 7 updates documentation to make interrupt configuration optional
+
+Patch 8 updates the MFD driver to tolerate a missing interrupt
+
+Signed-off-by: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
 ---
+Changes in v6:
+- Rebased series to for-mfd-next tip, fixing merge conflicts from style changes
+  in of_device_id array in drivers/mfd/qcom-pm8008.c.
+- Made a binding patch to add mode macros for PM8010 regulators and documented
+  them, as suggested by Mark.
+- Updated mode voting support driver patch to use new PM8010 mode macros in
+  pm8010_regulator_of_map_mode().
+- Link to v5: https://patch.msgid.link/20261116-pm8010_i2c_support-v5-0-5626ba17c0fb@oss.qualcomm.com
+
+Changes in v5:
+- Corrected value of HPM threshold load currents for L1/L2 of PM8010.
+- Link to v4: https://patch.msgid.link/20261111-pm8010_i2c_support-v4-0-4549cab1c8e4@oss.qualcomm.com
+
 Changes in v4:
-- Explain in the commit message why memory-region is used instead of
-  dma-ranges (Rob)
-- Link to v3: https://lore.kernel.org/r/20261021-qcom-bam-dma-vmid-ext-v3-1-299355e8dd3b@oss.qualcomm.com
+- Made following changes to address Konrad's comment to implement mode voting
+  through load currents set by consumers:
+  - Specified threshold current values for HPM for LDOs supporting mode setting.
+  - Implemented .get_optimum_mode callback in PM8010 regulator ops.
+  - Assigned PM8010 regulator ops only for LDOs supporting mode setting
+    (L1 and L2 of PM8010 right now).
+- Removed ops member from struct pm8008_match_data and in probe, checked
+  hpm_min_load_uA in place of removed ops to identify LDOs supporting mode
+  voting.
+- Link to v3: https://patch.msgid.link/20261030-pm8010_i2c_support-v3-0-995ed1ec7a72@oss.qualcomm.com
 
 Changes in v3:
-- Drop the example changes (Krzysztof)
-- Link to v2: https://lore.kernel.org/r/20260920-qcom-bam-dma-vmid-ext-v2-1-4dbbff0e57c8@oss.qualcomm.com
+- Updated commit message of mode support patch and added regulator ops in match
+  data as suggested by Guru.
+- Updated pm8010_regulator_get_mode() to read LDO_MODE_CTL1_REG instead of
+  LDO_STATUS1_REG as suggested by Sashiko.
+- Added NULL check for of_device_get_match_data() as suggested by Sashiko and
+  updated TYPE_PM8008 from 0 to 1 to avoid confusion with this function
+  returning 0.
+- Link to v2: https://patch.msgid.link/20261014-pm8010_i2c_support-v2-0-b395d2b3f668@oss.qualcomm.com
 
 Changes in v2:
-- Replace the qcom,vmid property and BAM DMA driver SCM assignment with
-  the standard memory-region restricted DMA pool mechanism.
-- Rely on generic DMA handling to constrain descriptor FIFO allocations
-  to the restricted pool.
-- Drop the Shikra-specific BAM compatible and all BAM DMA driver changes.
-- Drop Rob's Reviewed-by, as the binding was substantially redesigned.
-- Link to v1: https://lore.kernel.org/r/20260714-qcom-bam-dma-vmid-ext-v1-0-cef87c57b7dc@oss.qualcomm.com
----
- Documentation/devicetree/bindings/dma/qcom,bam-dma.yaml | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/Documentation/devicetree/bindings/dma/qcom,bam-dma.yaml b/Documentation/devicetree/bindings/dma/qcom,bam-dma.yaml
-index e72adc172af102d8f400044ea0dc32db6b2365be..b7b348bf6ae2feba32ecaf17ca8696817a1ada4a 100644
---- a/Documentation/devicetree/bindings/dma/qcom,bam-dma.yaml
-+++ b/Documentation/devicetree/bindings/dma/qcom,bam-dma.yaml
-@@ -50,6 +50,13 @@ properties:
-     minItems: 1
-     maxItems: 7
- 
-+  memory-region:
-+    maxItems: 1
-+    description:
-+      Phandle to a reserved-memory node compatible with restricted-dma-pool.
-+      The BAM DMA controller uses the pool for DMA allocations, including
-+      channel descriptor FIFOs.
-+
-   num-channels:
-     $ref: /schemas/types.yaml#/definitions/uint32
-     description:
+- Simplified of_device_is_compatible() call in mode support patch as
+  suggested by sashiko.
+- Added a change to drop GPIO support in MFD driver as suggested by Konrad.
+- Replaced match_data parsing in probe in PM8010 MFD support patch with enum
+  identifier and switch() statement as suggested by Lee.
+- Moved interrupt configuration from probe into separate function in missing
+  interrupt support patch as suggested by Lee.
+- Added MFD cells for no-IRQ variants of PM8008/PM8010 and updated probe to
+  use them in missing interrupt support patch as suggested by sashiko.
+- Collected Rob's Acked-by tags on binding changes and Oleg's Tested-by tags
+  on regulator driver changes (not on MFD changes since some significant
+  changes are made in them now).
+- Link to v1: https://patch.msgid.link/20260918-pm8010_i2c_support-v1-0-de33d78fad9d@oss.qualcomm.com
 
 ---
-base-commit: 2e02fb103be058cf8b2fb24112a74a2715e090f0
-change-id: 20260714-qcom-bam-dma-vmid-ext-8a3bd3c5c00e
+Dhruvin Rajpura (1):
+      regulator: pm8008: Add mode voting support for PM8010
+
+Jishnu Prakash (2):
+      dt-bindings: mfd: pm8008: Add mode constants for PM8010 regulators
+      mfd: qcom-pm8008: Drop GPIO support
+
+Konrad Dybcio (5):
+      dt-bindings: mfd: pm8008: Add qcom,pm8010-i2c compatible
+      regulator: pm8008: Add PM8010 support
+      mfd: qcom-pm8008: Add PM8010 support
+      dt-bindings: mfd: pm8008: Make interrupts optional
+      mfd: qcom-pm8008: Tolerate missing interrupt
+
+ .../devicetree/bindings/mfd/qcom,pm8008.yaml       |  43 ++++-
+ drivers/mfd/qcom-pm8008.c                          | 172 +++++++++++++----
+ drivers/regulator/qcom-pm8008-regulator.c          | 206 ++++++++++++++++++---
+ .../dt-bindings/regulator/qcom,pm8008-regulator.h  |  19 ++
+ 4 files changed, 370 insertions(+), 70 deletions(-)
+---
+base-commit: 93360adf279353f5518e4afdc79a67c256dd352a
+change-id: 20260915-pm8010_i2c_support-3062421372c3
 
 Best regards,
--- 
-Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
+--  
+Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
 
