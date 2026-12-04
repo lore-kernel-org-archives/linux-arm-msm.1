@@ -1,98 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796356120;
-	b=xf5lhJOQ0mImSuxBt+j+AJama5H+wwCphuvivM55IYWG2A9f/spCCtNr9sp+euZXpiE4
-	 s71GddsPdCIQKc65oG//vveCoyH7ldt2zZyCHkDMW9s8sZ1PJlZHLTC+dFUKuStV0lQqQ
-	 d5l0tcuNogYXwKX3Oali3iPuW8hlBotlGcRXpdyOlnpJNXVW+zuddi67fuLsEvfFj5yyV
-	 582xF3KNVjx7khPXavfnsgPhvBe2rCHclOhBQ0lfxTiz/xovxzYeKeCjGFi27OKGn5yn/
-	 VhzkuuaP/yK8ltYZrdvvB+0T83FbTsYKvj6dEjk1Q654BnyZO2E5bGLcIgSub/lmf+A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796356120;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pEF5h6D+ouUN6wQG0Hh037mjxSbZDvRCTM+QBx0UvCs=;
-	b=AtgtID8exGAU1epi7BwtDKnSn2p2xusZVnb9UC22AMx4dsKTbXLbbCd8NC86Dx222fuz
-	 BALitViRGx/sNwt9B89LIA0hYhZVniwTAXTKFVTlkBgdxB1FxbirD37EDIpj3evfs7Em4
-	 pKdtZcGk1beGjQ5OmrcBTWsXm2xPt2iwT6JysDdeLbKXjHyq5XnFpj0NmUArGj7wsOiMO
-	 c4o8qad7pINvAg8StVsX1rEkool8ZBAf6MzFMkMjwxbQRgyVVrAJy5sKapouBXsz4Rne9
-	 +dRCQ2Pc6k/LhV9HyqYn9+/L2Rx2LqaqXTW/wvrdGZiFByOZHWq4/PIOa3mZzcTvSzg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O6FNS8cT;
-	arc=none smtp.remote-ip=74.125.229.5
-Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796359187;
+	b=P58EfuMV7HgsMe1OQWeL46+tc6MjNX5tPBGA/9FJmIqLWwFZD7ZxejgNRUEgoAb6LbnZ
+	 gpzd5/khuEfD+AGKGM2LObPMwhQCwYIpcQhIO3k9z+7U3W2lurqwzi4QP1oSrhnLpQg12
+	 9ka1lAq/A06kW0vLhACIG3tNyJxztbJPDy5G14Nth9qs1cfXA+4Zr5ltlYk1itVUSTXxO
+	 z97HlzlkLaQj99ts2IG7dz1oz/y4PK1WdGc6lXPBckfgIPAe4u5485XD7VP1MwuhUUPSJ
+	 fpfnOs2c/iXUn2l9DLJRi70keyL9r67xfIJcqPG4Ul04nXw1jeODTrF15tTbnGkvJNw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796359187;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
+	 X-ZohoMailClient;
+	bh=2CaxTSZ4e7YE0OKEYn8bhR2pSo+pQKBopEGTx/2K86E=;
+	b=whAe8Eok3ENUfi2+CCL+7pHDTpMQaugg8VkhdRDfYbxNNoUgJv6tf7NvWtheZhkokfWL
+	 aJz48+pknuI0W9cCBybwJqQDolEBqbjrSG/rdMWgVIznjxchZF/80BtXmqgLs8/1+IxqF
+	 dNKE1IwDrYvPY81ehBQT7K88gvYoaTi626/i8+Mibb80AWT+EQiXDe7Yo2uAiVAAkas6T
+	 IjvwljdbWb+y/V5GYeMRiYHna00K9Vf8wZFkAY1T4FJbnUxwp5U4Q+I7xgXhvoKCNTnVW
+	 lbrZbSR0HvWe/cgO7pFoXF7LIKt5oOY44XsnlrBByYjCgdpZxXoL22SSP8YIiS1ZfMQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b="QLBPLS/w";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E22B606A322
-	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 03:48:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E22B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1581606A338;
+	Fri,  4 Dec 2026 04:39:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1581606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O6FNS8cT
-Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-38748027e51so503206eec.0
-        for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 19:48:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796356119; x=1796960919; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pEF5h6D+ouUN6wQG0Hh037mjxSbZDvRCTM+QBx0UvCs=;
-        b=O6FNS8cTwxh+cCALFy84+D+7H9auC4R9tLYUwZqbeiuiNL7wJ6xQhrNQmAZQjK3VxU
-         jb7wUJJDl7BO5yOb5u9QQQJ0Ba0Mr7yxHadI/2a6sJQZeT+UgvmrXYhcIG7DbTgdGfHS
-         2Qt3R7I8mtTtvd5tLduNcepJ+UnrhaT7AVf+juVCB/vj5TxTrzZw/OSbDCDt0KW7zj8w
-         i4BvcHXganhTIkYgRJRqHKM2nfJWWV6dtwqPTEXmkHNi7NfSZ+6oOdGV+ZekJf+h5/6d
-         VnyN2pv8m+NzQOHbeUl0KwOFE85O2ZmHRcAGXzheaTlIFCFAbEfTMZY+qG+nB52+yriS
-         cBQQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796356119; x=1796960919;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pEF5h6D+ouUN6wQG0Hh037mjxSbZDvRCTM+QBx0UvCs=;
-        b=kOf1tcKS7XXaakx2i6NtjAKTZzwZTEqPdMYi+kG7ftJI8sUwHZONxWVyRoIHSVqFND
-         8RDDN/4rAsRcaSl9ZCgM3MdidG8PrIZ3hUIVaVvCpUu2HG0Z6f981bdsCTSXFbYR3BfA
-         Hq6ZAkbQKO8hOC3RAk6fdRdlSzXZ7Lz44OOBm6KL4XJnPOYLwOtXjVkw1khOx6GMlewh
-         NCUNAiKQp/zXtRRfj1hZsTi/tLl4YPkdS7Q6+NhTJnMWHl5QgdT3SoPTWqP1x2/6AA4m
-         hh9CtmWMZEtYV+YoWtL8U/GUYXpYrALYpx0tftaMW1Gf6yuM6QeCgq+XbTTtKtlfBnMt
-         mtsg==
-X-Forwarded-Encrypted: i=1; AL+hErF2K72ErjFJQPc3Ma1cXwgBN/AgaOPvkIJli9HIOi4iZTlOkNwsVKihSwVa3PB1AIMYMsR4WGmkjnduNbJT@vger.kernel.org
-X-Gm-Message-State: APuU4Z8xwTGWqz8075zKHNwLgQJI+3Y/ruUakFl2gQkOVZP71WPia4uv
-	vhkdOqKUsbExWcU4W5dPfsMaPMJ6wiVht80GYXBULq7m1DktPO6xp8oUVHeMuro=
-X-Gm-Gg: AZFdTZejEMOqPVhgxNRyHoKb8LQADR6QhJRKCilw1OKWdwV8cpyHHkFeRrtg7tDi59H
-	29ve67wuktaju5hYBpEtZaGuLcx+2k5CQDy/MPxD/wYAj68G/b2CcJPblxcq0+k8E1akcMukEQu
-	rpCAdQwQrMhkgesFnaYRYEG64iIuVhWRLX4xb5LdT+sviFHG7uaJmDfIeFGvH9R6NYvcg14kYZG
-	BbkH3TY8TinL4pjUPXii4h0c05Yns2+A1CCXlExU+S41nlG0mdgKzSmUT73qSJhbCicypASNTcZ
-	Mc3MeyojfE5kGnpsGWS1gf6VCHMWidOqLRSLU1QKQCx1ZZ0aEbVWZH6sDmzT7/Ymf+eQSFk1on9
-	YjSF5ANx4yptX4yQk5E96bhcEBlEZOW3hvrRhBiy3BOV7FVGzb2wvm1/cwdWn351l3PeS0KEObI
-	RbZBazood9LLNv7IsHl/fYAYgPagnMNBTaAYeyjQYv21L6qJapKv7kOQZlll2CSfQ6pPuaztMDI
-	bnMamQ8y/C2QrTyOKKQlMhB0HtKKDSDp1fQ4WJLm2LS24yHDceNF6No3ZzaxSrWkwxVcelvan2k
-	K+jJRLZh8rffKh1jH/BE/toF
-X-Received: by 2002:a05:7022:ea8d:b0:1b5:b312:1a59 with SMTP id a92af1059eb24-1b5d7102095mr913126c88.30.1796356119320;
-        Thu, 03 Dec 2026 19:48:39 -0800 (PST)
-Received: from localhost ([2a09:bac5:3fa8:16b4::243:63])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642de41sm2862893c88.3.2026.12.03.19.48.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 19:48:38 -0800 (PST)
-From: Murali Krishna <muralikrishna2444b@gmail.com>
-To: Manivannan Sadhasivam <mani@kernel.org>
-Cc: Murali Krishna <muralikrishna2444b@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Hui Peng <benquike@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: [PATCH net] net: qrtr: ns: reject BYE from local sockets
-Date: Fri,  4 Dec 2026 09:17:27 +0530
-Message-ID: <20261204034736.44740-1-muralikrishna2444b@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=QLBPLS/w
+ARC-Seal: i=1; a=rsa-sha256; t=1796359182; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=mrdczK9rq0IYbJJRqZj/BJi+76P4WeC6OI+vCC8ZiKCncey9zclF2eNbPqxwFWNOLL2rk4UbWAEcDg+MNh22sSyCzzSL0Tmc2HD9X20ppw2pBLXI+K2dbcFwAADganC50CpNLHZhMnFcWNhCNPKqZaNfaJFX8gwQQ3tWLZQFFr8=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796359182; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=2CaxTSZ4e7YE0OKEYn8bhR2pSo+pQKBopEGTx/2K86E=; 
+	b=NaGnktgzfF30EanLPXseHijK2Rf3efaCuVzOqWBbBgMXPVEYVQ8uotyTW1i1d/U2u/om/bxo1k03SKOGeTOXaVd3+L8YISRtxqmIcQSMG6X0WT2JhNhRYGr/dtmMxWqB3OXRADPCV1LfbLIj6ydmtLI/5/9tRuVPRk0DPBoCv0o=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
+	dmarc=pass header.from=<sebastian.reichel@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=QLBPLS/wA9ATRe8u7UniwG/yxdmHmo4SZBe2zQtqgXPku3mKg0ba4EEv/9+R9xsP2e8B3Tq7vNRfBpkyeeaY2RtlLKqr/CgOoSiIfFeRcKoKhoMSKyrPlSpTHHW8rS0tvw8ga7Tmbh+BjtIzPmdh5JYkx3gioVlIW0cWmw3AeVs=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=2CaxTSZ4e7YE0OKEYn8bhR2pSo+pQKBopEGTx/2K86E=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796359179344464.08452683987673;
+	Thu, 3 Dec 2026 20:39:39 -0800 (PST)
+Received: by venus (Postfix, from userid 1000)
+	id C71AB18205D; Fri, 04 Dec 2026 05:39:35 +0100 (CET)
+Date: Fri, 4 Dec 2026 05:39:35 +0100
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: venkat.yadlapati@yahoo.com
+Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Joonhoe Kim <26rote@gmail.com>, phone-devel@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] power: supply: qcom_battmgr: Apply a USB input
+ current limit set early
+Message-ID: <axJAJouH51Rymx_f@venus>
+References: <20261123-vantage-battmgr-v2-0-03a419078d0a@yahoo.com>
+ <20261123-vantage-battmgr-v2-1-03a419078d0a@yahoo.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -102,75 +69,176 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="qvuhfkyankssk3er"
+Content-Disposition: inline
+In-Reply-To: <20261123-vantage-battmgr-v2-1-03a419078d0a@yahoo.com>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.345.39
+X-ZohoMailClient: External
 
-ctrl_cmd_bye() acts on whichever node sent the BYE. Any local socket,
-including an unprivileged one, can send to the name server's control
-port, and a local sender's node is the local node. Such a BYE makes the
-name server delete every server registered on the local node, announce
-DEL_SERVER for each to the other nodes and to local lookups, and free
-the local node's record. The services stay unlisted until they register
-again.
 
-The other handlers already stop a local sender from acting for anyone
-but itself: a local NEW_SERVER or DEL_SERVER applies to the sender's
-own port, a local DEL_CLIENT must come from the port being closed, and
-DEL_LOOKUP removes only the sender's lookups. A genuine BYE is always
-for a remote node: qrtr_endpoint_unregister() sends one for each node
-an endpoint carried, and a remote node can send its own. Reject a BYE
-from the local node.
+--qvuhfkyankssk3er
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v2 1/2] power: supply: qcom_battmgr: Apply a USB input
+ current limit set early
+MIME-Version: 1.0
 
-Hui Peng reported this with a patch that required a BYE to come from
-the control port [1]. As its review noted, a remote BYE can carry the
-legacy control port 0xffff as its source, since qrtr_endpoint_post()
-maps the legacy value only for the destination port, so that check
-could also drop genuine BYEs. Checking for a local sender, as the
-review suggested, leaves remote BYEs alone.
+Hi,
 
-It was found again by an AI coding assistant while working on an IPA
-fix that involves the same BYE path, and reproduced as an unprivileged
-user on a distribution 7.0 kernel: after one socket sends a
-QRTR_TYPE_BYE control packet to the local control port, the name server
-no longer lists a service registered by another socket, and a lookup
-client gets DEL_SERVER for it, while a PING sent the same way changes
-nothing. The fix itself is build-tested only (arm64, W=1). The fix and
-this message were drafted with an LLM coding assistant and reviewed by
-me.
+On Mon, Nov 23, 2026 at 12:50:15AM +0530, Venkat Yadlapati via B4 Relay wro=
+te:
+> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+>=20
+> The USB controller can report the current a USB host grants, e.g. with
+> the usb-psy-name property of dwc3, before the battery manager service
+> is up. The input current limit is then rejected with -EAGAIN and the
+> firmware keeps the 100 mA allowed before enumeration, so a phone that is
+> in use discharges while it is connected to a computer.
+>=20
+> Remember the limit while the service is down and send it once the
+> service comes up.
+>=20
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> ---
+>  drivers/power/supply/qcom_battmgr.c | 45 +++++++++++++++++++++++++++++--=
+------
+>  1 file changed, 36 insertions(+), 9 deletions(-)
+>=20
+> diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/q=
+com_battmgr.c
+> index 431a35bcac80..fde9704d0acd 100644
+> --- a/drivers/power/supply/qcom_battmgr.c
+> +++ b/drivers/power/supply/qcom_battmgr.c
+> @@ -329,6 +329,10 @@ struct qcom_battmgr {
+> =20
+>  	bool service_up;
+> =20
+> +	/* USB input current limit set before the service was up, in uA */
+> +	bool usb_icl_pending;
 
-Fixes: 0c2204a4ad71 ("net: qrtr: Migrate nameservice to kernel from userspace")
-Reported-by: Hui Peng <benquike@gmail.com>
-Closes: https://lore.kernel.org/20260919212850.3240353-1-benquike@gmail.com [1]
-Cc: stable@vger.kernel.org
-Signed-off-by: Murali Krishna <muralikrishna2444b@gmail.com>
----
-Hui, your patch for this has been at changes-requested since September,
-so I picked it up and kept you as Reported-by. This version only rejects
-a BYE from a local sender, as the review of your patch suggested, and
-leaves its short-packet part alone.
+usb_icl_pending can be implied by usb_icl !=3D 0.
 
-I have a small unprivileged test program that shows the problem and can
-send it to the maintainers if it helps.
+> +	u32 usb_icl;
+> +
+>  	struct qcom_battmgr_info info;
+>  	struct qcom_battmgr_status status;
+>  	struct qcom_battmgr_ac ac;
+> @@ -1144,25 +1148,40 @@ static const struct power_supply_desc sc8280xp_us=
+b_psy_desc =3D {
+>  		     BIT(POWER_SUPPLY_USB_TYPE_APPLE_BRICK_ID),
+>  };
+> =20
+> +static int qcom_battmgr_usb_set_icl(struct qcom_battmgr *battmgr, u32 ic=
+l)
+> +{
+> +	int ret;
+> +
+This function should just use:
 
- net/qrtr/ns.c | 4 ++++
- 1 file changed, 4 insertions(+)
+guard(mutex)(battmgr->lock);
 
-diff --git a/net/qrtr/ns.c b/net/qrtr/ns.c
-index 8209573221a5..ab75992224e0 100644
---- a/net/qrtr/ns.c
-+++ b/net/qrtr/ns.c
-@@ -347,6 +347,10 @@ static int ctrl_cmd_bye(struct sockaddr_qrtr *from)
- 	iv.iov_base = &pkt;
- 	iv.iov_len = sizeof(pkt);
- 
-+	/* Only a remote node goes away; a local socket can't say BYE for one */
-+	if (from->sq_node == qrtr_ns.local_node)
-+		return -EINVAL;
-+
- 	node = node_get(from->sq_node);
- 	if (!node)
- 		return 0;
+for the mutex.
 
-base-commit: c1c39137dcc3134010566ff29a81c93124efa539
--- 
-2.43.0
+> +	mutex_lock(&battmgr->lock);
+> +	ret =3D qcom_battmgr_request_property(battmgr, BATTMGR_USB_PROPERTY_SET,
+> +					    USB_INPUT_CURR_LIMIT, icl);
+> +	mutex_unlock(&battmgr->lock);
+> +
+> +	return ret;
+> +}
+> +
+>  static int qcom_battmgr_usb_set_property(struct power_supply *psy,
+>  					 enum power_supply_property psp,
+>  					 const union power_supply_propval *pval)
+>  {
+>  	struct qcom_battmgr *battmgr =3D power_supply_get_drvdata(psy);
+> -	int ret;
+> -
+> -	if (!battmgr->service_up)
+> -		return -EAGAIN;
+> =20
+>  	if (psp !=3D POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT || pval->intval < 0)
+>  		return -EINVAL;
+> =20
+> -	mutex_lock(&battmgr->lock);
+> -	ret =3D qcom_battmgr_request_property(battmgr, BATTMGR_USB_PROPERTY_SET,
+> -					    USB_INPUT_CURR_LIMIT, pval->intval);
+> -	mutex_unlock(&battmgr->lock);
+> +	/*
+> +	 * The USB controller can report the current a host grants before the
+> +	 * firmware service is up, apply it once the service comes up.
+> +	 */
+> +	if (!battmgr->service_up) {
+> +		battmgr->usb_icl =3D pval->intval;
+> +		battmgr->usb_icl_pending =3D true;
+> +		return 0;
+> +	}
 
+battmgr->usb_icl =3D pval->intval;
+
+/* cached value is written when service is brought up */
+if (!battmgr->service_up)
+    return 0;
+
+return qcom_battmgr_usb_set_icl(battmgr, battmgr->usb_icl);
+
+> =20
+> -	return ret;
+> +	battmgr->usb_icl_pending =3D false;
+> +
+> +	return qcom_battmgr_usb_set_icl(battmgr, pval->intval);
+>  }
+> =20
+>  static int qcom_battmgr_usb_is_writeable(struct power_supply *psy,
+> @@ -1742,6 +1761,14 @@ static void qcom_battmgr_enable_worker(struct work=
+_struct *work)
+>  	ret =3D qcom_battmgr_request(battmgr, &req, sizeof(req));
+>  	if (ret)
+>  		dev_err(battmgr->dev, "failed to request power notifications\n");
+> +
+> +	if (battmgr->usb_icl_pending) {
+> +		battmgr->usb_icl_pending =3D false;
+> +		ret =3D qcom_battmgr_usb_set_icl(battmgr, battmgr->usb_icl);
+> +		if (ret)
+> +			dev_warn(battmgr->dev,
+> +				 "failed to set the USB input current limit: %d\n", ret);
+> +	}
+
+if (battmgr->usb_icl) {
+    ret =3D qcom_battmgr_usb_set_icl(battmgr, battmgr->usb_icl);
+    if (ret)
+        ...
+}
+
+>  }
+> =20
+>  static void qcom_battmgr_pdr_notify(void *priv, int state)
+
+Greetings,
+
+-- Sebastian
+
+--qvuhfkyankssk3er
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsSRAMACgkQ2O7X88g7
++pqnxxAAmjeQs9/85qFUUgr+uET0wrZQoxW/Mt4NoZBArUvwVhkan4ybritT6/Z9
+4YDo7Eff5KEC6dtMRIhesuAbpsqHigs+IkptxPIKrzaVYl3xs3aAhuTpoEkgpnQ8
+/uy14nn2aeDJrBc01U1Z7loGPwYGtu6kWjas2HTG88M/k1CPISuC4lxtSvG3dINw
+vAqQZ8HqANkR5G01Djfw/EumkfyDJ75OrU+aEkwra1Jtv7FA1mqRR2bV9xPamzyZ
+8D6lKigz5Qw26/Alho1FkxYonb0qBrlmWJe7mCuUGURhIHVxiy9yKISQXwME1jV4
+PJPaWBQl8PzF6+URBnqnfsiC+fd7MYym0YzxzbADs4L83498XR2FChHAaL5xY0Fu
+WN+TaJvkTklIplHSJ4R/cgppAjnAVakFG6mEgVa6foA/jNtgmxZMF3CWNEp3nqjE
+HobOwBre+b70UvFiZbTHhvif9DbebmkEGEJw5Q3ofzOjPkcSvtIFAj727GCZ5T6X
+FKNQRecbcjwCRk9qZH/iBkXfljpt1Tqt/9hPSwSV0gwgeWMtCLwR/FIuMHSvStCH
+ozLb+T0LLFVTCyeYrCcTWSwxSpO07TGtRj+okE77c8dCmYopH9+1508ZoLuBEOey
+4pV4zuJK1qIZO4aYucWAYCY1B9uTyP0Z0oj6AVrHfuSj7uEC5u0=
+=h3iS
+-----END PGP SIGNATURE-----
+
+--qvuhfkyankssk3er--
