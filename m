@@ -1,113 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796369520;
-	b=hqysNZQg1gGGq2+TpB4ayLYMJPawsDW7WfIgLpwCPbWtN/bTYdfoA0nuSiivD/0wqug+
-	 OlDU+CGrcZhbs1zT+IyoczNxzqjuuG3ukkP1s1PBpyedJD9hOAZGoPTcNlpiozK0m9usz
-	 lMF943t1azbzIJvZibGbpDQd+RFeGtES0wJMXA9P2TRXBHoa5idUKzRcAeH5STjessv0x
-	 VJoH9scdelc7DrmoQFijgpXekXvsyEmoREZRwkhMQmCd4P0t7cM/t2I4oVCnBm9/Tgwrc
-	 XbCeifk5KnqcPXY7RN8oCec/r+yvlgZ6SgEtMF6nAC+kYysQ+12nXBT1QHO2omnerGg==
+	t=1796370291;
+	b=4pNARz7Bv+XTliZiOcVud3SW7TQGyYw9UZ1uukXcQBKrmgmEGdYNEhXUqqzEaQ9IEfOP
+	 +PznmMPpgUIWeg3SFTxof6Bcq+rTIjjCr/cbwdRixqk8w2VeZvluhpJv/tk8/aNW2enSf
+	 zc+xSJGRjOQmsP7TwGGmdJTwLLUJUQwY1Ws5tGsB3h5+msBKJgIm4oIlJ2SW5XzKoDthq
+	 MfDiJgjTVpcp1XkFVANExcuGpvNclKP68ACvpJDrSGg+srHAFqzn/alafGyAPn2jseJ3I
+	 5J0tvtFWW9p51+Z/5nHwDOnhUITyxBlcSsxmSTEzSndXxXZsvWAua82uze6j8o0Rh0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796369520;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370291;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
 	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=pZmsolm1VZJomQyG7Btxlb46BMu/HQp6oHU5i/0LbX0=;
-	b=lITEbmbVHuJm4OKJZSoANxtaCm7blPC6qISZO1y47KErSlUUkcjYKMf6XDokDtBq6ciu
-	 EJ53uxI4hZEMD+72Xb5nYZCwmG6BvbdOgb3XV4T4M+UQ1m5NeuPiJdrfrKxb4aRoXKk85
-	 G9khJOVrhADO9ukEUGrdfuxHWEq1hnshD9gleE8w69HPinlNSKNMPGAFpesOla9WziQ4U
-	 5ipc3zWBSXGRr492efOmeqU3jecxgJxex1LKTZgMj7FiiYtjrjCnIMi3YrTKqB+oCdKdH
-	 0p3aRgJmEHi5Tf5yeMoWT9GWGqyhE/7pXO8/kZjkKCp1ZWqaaBscWGtZjIxpvT46k9g==
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=o4wag3xLD3Ry4BimCO4sx7Chj00zleyGpMCptc0HQIY=;
+	b=QW46h73umxbt7tSrLIwrRSBL/b7X0/O1Tk5uV2yrL9AAzfpj2zQ+NOgyDBIzcHGXh7Yb
+	 nHb2CIPvfxBSFmC5737iEROUxQiHX+lc7auoKtKN/abs9JesqDmJgyDdcl0FMhM/CEmF5
+	 YJ2eNebFgOcv0aU50wvL9TmG3+7iIhP32Ej94Je8A4dmYzG8rU9tOuXo9mMpZRyXi3Y5v
+	 Q6eCPbMhW8Ue4hodLK9NefoNWL/Ja7r6gcMeGt/pD1ppRASHm64wBZwsy0JvPCDk6UZwG
+	 Tu0q1jT4KDgfLHIRdDm1hRgYe8j97ffUYq1LLLl40E+m7mifefCcqqGh/CxfUupxgCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OvvXKMrY;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UPBuXnNz;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KuTM8NgP;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dClurBsh;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DA8B606A32D
-	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 07:32:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DA8B606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5C46606A32D
+	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 07:44:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5C46606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OvvXKMrY;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UPBuXnNz
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45K1Zg1546884
-	for <linux-arm-msm@vger.kernel.org>; Fri, 4 Dec 2026 07:31:53 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KuTM8NgP;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dClurBsh
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45GlJ12348500
+	for <linux-arm-msm@vger.kernel.org>; Fri, 4 Dec 2026 07:44:50 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	pZmsolm1VZJomQyG7Btxlb46BMu/HQp6oHU5i/0LbX0=; b=OvvXKMrY5gWrvZki
-	TQ7ix9fEIZeIOxnOPcnQcTlOrPgFaQOa5U4sPfoxOogcMuqaJYXiw/ofCcgTTwQY
-	TvUdjuxuk31+G/1Ovg9gmzu4rqgdbprIr6WF/xIu2bRO1KzQZIMy60VaODQUTiP4
-	jmM5norR+CjQV+x9q21dEw/lXs7vQ7vI+SP/KhRhHLipTLZnMIuQcrU0QvpaRCR3
-	kBiGnPTyTc9Thpb+ES7IBbS29bC3JZL6iOOQG/w4wvFVLhIdc0f328/yT3jHMgOI
-	h3mNfSm4BVunbtoK+FJKq0+jkDQO/e0D5/eRj9O/2kPw5JEQWcnHK7HCxVkGPz7b
-	+ta3sw==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq8ngcx3-1
+	o4wag3xLD3Ry4BimCO4sx7Chj00zleyGpMCptc0HQIY=; b=KuTM8NgPeBNbIYXo
+	u65s5FiGnKj0OJ1ict/+ns5zJ3XEjwQjnn/nhANS+TGKHHLDvAKOGQ/FYNslAC8C
+	DGPIaHjEBgwYrq/bWMg7DW34W0d1YN6va/9msfggnsbox3DSlZOYwDGwyzGEILbQ
+	BCBlc2KGpAeG8kADLjmQ3q8gsMI8rx3liP66TWdW8CfVqrXIsSOuUihohZP5hCNg
+	EPtjA5pBppaZQi4KLPj1bxlG7ezS93tZG80mhq4Fiw4YQzWr4fedGRkCjvHwLHkb
+	tjTy939rH1akdG6MYzex+XUTHxpgf/S16ZcH3GgcLcNdpJ9IRFfxQDvPuYkSaxKo
+	kde8CA==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7ugdaf-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 07:31:53 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-946038e22f5so133752685a.0
-        for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 23:31:53 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 07:44:49 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94a75bc3ba8so97831685a.0
+        for <linux-arm-msm@vger.kernel.org>; Thu, 03 Dec 2026 23:44:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796369513; x=1796974313; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796370289; x=1796975089; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=pZmsolm1VZJomQyG7Btxlb46BMu/HQp6oHU5i/0LbX0=;
-        b=UPBuXnNzCY9fZOPa5BBj9XT1N4PBYHftxCEr0Z5NvUuVIX6kychPGe7kAaGh3zfTu2
-         Rp5FJHWANueiJPclC98fz2EEnexTQMFcIHVQnJNku8pN/g1mphCkCTM0dtQ8C2laRYPH
-         JawbYphhSVRduu5z0vhYpiAk2bbWwLrviFH+qR1ot621I95mDhvdyw2zdJcapwKrgDpR
-         euyKcQclJ2xn/F15Gf0oz4wr8B9LZajed0NIaOpJsVpXeRJH0Pim5OSvlV/88pkNSrNW
-         EJO0YdY0SKG+HSPsi9kaQv0I6jdiJguHfcAnqt1EgvSd2vGY02Fr3TjLXHkOLp0+MUb9
-         BUog==
+        bh=o4wag3xLD3Ry4BimCO4sx7Chj00zleyGpMCptc0HQIY=;
+        b=dClurBshx5gmR07YnXsDs3p97b2ixewy71a7U54cBQcsZJzx7HfhApTWbRFmiIy1F5
+         DqSQ03F5cPQPILUJ33ZkDiqr1LrpF5/oCVi09Akp6oy1Ak6crJQX+Mw0r8n55isNOCrx
+         QVJi480Nj0iPrF3pmwg5JuglIuSJdjAIpshAvyj+W3jD3oAuFOKjvjUyHd/W0MQvU6tk
+         Hem4I6kf3wLeLXmQmU1BghyBHtbvFVd7WbVfJdNfES68mN6YyBLYIAzQExNLunvNMY1O
+         6f9/2IfxSgR0Mr1wDhv14a4UkG/qk237pTHXLAbI0SX3PotI2jnsrKu/DGP1AfVP/lfw
+         KgQQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796369513; x=1796974313;
+        d=1e100.net; s=20260707; t=1796370289; x=1796975089;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pZmsolm1VZJomQyG7Btxlb46BMu/HQp6oHU5i/0LbX0=;
-        b=OTiUAUFinBs0AGtGm+WqoJ9DIPJg2FpbOiSqUkjQh8Ts+W5sAyUXF/0m385045JDlP
-         VLd4ru2Nyveg/GJWi0f5AQybm5nJX0hc2z6Jc7cmTKc3/9q2NTUM7FZWMdY/QZ9aLKDK
-         yOOoUfbSyWTe+ufCalbRWiel2UlSd1qCfWlrhc6modHSB/l7HVfC3K1WM8AUQW3CfjfV
-         +nRuQ84ntLKL9i8hx3+XgcNVvA5LWa8pQtEyt3hjDcrQZUNwdfq1p2NBA6cSOI3uqzsS
-         4SFIAyAiHNzsT4R6JH2FjQKBkZG6CyWai3nRhBnIuOT/hVtYpXgFssTrI9hAzXHqwxAq
-         kJgw==
-X-Forwarded-Encrypted: i=1; AL+hErFxQTedE455SoWP1yViz8hMA2K81LRn9NwN4CNsrWLpkB7TxJHB773DATv6oqn06ILjd4a+ckl8TYaKvQ8c@vger.kernel.org
-X-Gm-Message-State: APuU4Z/AF5VXOZufvEKBP2ZWh5AiSOMQLXpOxvnibvc9loSR5zDqn+v0
-	vEpgWyno8E2q1Ijpz/KDL/C/I5USWqDsYXEWdyHRJu+22J4dLjRhIjbQgzj6vZg7B+qjqmb5kpB
-	nIiqh5y4omPj3FWiqBDYymNlLYyvqNS7TW0sNNFn2foyGDRdni5tqx4q08/T5iQ3bD9mo6uhmhj
-	cE
-X-Gm-Gg: AZFdTZfsFmIk1V2jYx9HiiuoyHglLehTSt9b/ftH7HwxEZ23H749C2J72vUZbiL3oa0
-	LUHPD8mjLElwTI7LaNK5MOOyR6ljQNm++2dnjjtLPErrI76YvSdac5PtDITvKSbNb3TBcKFQAyW
-	AMnqcdtNW7DhSww3pJDsnLofhU5PG1iIxWHTfiqeZt8Nwt/i7zHKAojhf2E5/ny+dkP0jRaUQNa
-	Gygh9W9IDHnvmcBsreh1osxFwiyqHFObTushmVsYXTlqswxD1ujd/rO3uNuGWlysWPKKu7FAttD
-	9ULEG6YAFhpXeaWr7Qj0CR6GtpNFXrA/droQAnI1Q8qqoaeQBnigA5HaqoDBaml5dUqPhQ/tqto
-	d1vV/B2TuJK+/VrRJe3UngnlbeAsvSC/T0M12jn6YzCdRlGbYEbCMato2yu6jg4EbwVQ5opgqCL
-	nh71gdqR+n827o
-X-Received: by 2002:a05:620a:4011:b0:93f:43a4:a47e with SMTP id af79cd13be357-94a827e7129mr203629685a.43.1796369512345;
-        Thu, 03 Dec 2026 23:31:52 -0800 (PST)
-X-Received: by 2002:a05:620a:4011:b0:93f:43a4:a47e with SMTP id af79cd13be357-94a827e7129mr203625785a.43.1796369511722;
-        Thu, 03 Dec 2026 23:31:51 -0800 (PST)
+        bh=o4wag3xLD3Ry4BimCO4sx7Chj00zleyGpMCptc0HQIY=;
+        b=ddIms8ArYKEcTnKkFfi+NozQnRlPeRjdXxqtHJkQol7gLX+kA1qguFyxnk22LwzYmm
+         j50FYp3M3oEF3sXQ4SBZtsuEi6U/gxHydkWEGZzUnssJSmc/DmPEVRfN/XAZSQ9XaD38
+         UQu0Q2jEmjTQsSXL/eYbiGDlwiMobYiBjn4+9iu9XH6FS6H3t9GaKFnGoR5kYIYnzcMS
+         OfGICQL3g4XOr4Xf97b1kZ2n2Sfz0jBxn/1qw+QyRYpwjOH4qBjFH6iEnDJF02d7+OSX
+         neFudCMT1kLE4MSpTxyBj8GCvgEe8vItCr9MsM1NHDztbF6LEfHniuUB+gwqAfSZYpWb
+         FkGw==
+X-Forwarded-Encrypted: i=1; AL+hErH3/v8K/8nmQkjWGkgzsLxA4AWNtUjTfaGOna8IQLgOOcZA0ydPPBEZ7aTx/D4A3FPw81rHQ4rKBSd1KSDs@vger.kernel.org
+X-Gm-Message-State: APuU4Z84V5wMQiWYg5Tni+hfJr+mkCgkhhacLdphoGr4NmVTVrnGHE8M
+	UvrnD/yoec9PmObjTLp2YJf79kxMIkksvQOmV4YVKEoWuQLZgkJUu2ZQW7w24htBPzd9UyedYfZ
+	lSiZmdPhayrnEHjCMxOnqFr2+lGppEF/0IdyF/K6ik5NFG0cOmG0PiwVUSxqexToHodjt
+X-Gm-Gg: AZFdTZeQ9CQVC8HiDkW8yE7ySduL7cX6jpOXRwqf7U866mqiJ6razNpEvLYRYCe6gqd
+	KuWlhUgZ7tL3EJHgGGfB7beiNDJA6lMk6RSNoNsxsV3kXqwgpuBM5GqKpMTwlgsEqbjxS/umiBW
+	5m7ky+tepe7ppR7Eb7RHeGzLgx0gGF7TT3B5SEQmIaEx6HpTwVjlA+PmS7d9bZ8SGSwt6GQtikA
+	Xzu2sBPBNk2RmrepSnWZh9noGJkdMNH2/D8IlSNgtJ/1xSCBPX35vZFepvUlsmbDROiD67XuQ8s
+	nKZsjq8IttOfAu8z4ER1d2ihNQHhXKvDOKUFalGrAFtRgOxv8fX4ClDiS4XJhVUTnWrzFdr2ZZA
+	l39IvnPNO6g5QPD/fMCzCBKikiQ0N1Ywe4kncZCbuDTMsM7AIv+4dd7bcgJEOwe9pg7j+nY704m
+	dapTuM07i1u+Vd
+X-Received: by 2002:a05:620a:1999:b0:94a:86a:496d with SMTP id af79cd13be357-94a827d7769mr173070285a.38.1796370288764;
+        Thu, 03 Dec 2026 23:44:48 -0800 (PST)
+X-Received: by 2002:a05:620a:1999:b0:94a:86a:496d with SMTP id af79cd13be357-94a827d7769mr173068685a.38.1796370288338;
+        Thu, 03 Dec 2026 23:44:48 -0800 (PST)
 Received: from [192.168.25.64] ([94.155.124.210])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00daf7fsm144515765e9.13.2026.12.03.23.31.50
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0030c6fsm149518755e9.2.2026.12.03.23.44.47
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 23:31:50 -0800 (PST)
-Message-ID: <d3218fc4-beb3-4d92-8ebf-a832f6fffd04@oss.qualcomm.com>
-Date: Fri, 4 Dec 2026 09:31:50 +0200
+        Thu, 03 Dec 2026 23:44:47 -0800 (PST)
+Message-ID: <39aeddf4-53b5-4057-beec-11d3ef4b1d94@oss.qualcomm.com>
+Date: Fri, 4 Dec 2026 09:44:47 +0200
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -118,8 +117,8 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 02/14] media: qcom: camss: csid: Add an operation to
- read the SOF timestamp
+Subject: Re: [PATCH v4 06/14] media: qcom: camss: csid-gen3: Fix the RDI
+ timestamp controls on Titan 690
 To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
         Mauro Carvalho Chehab <mchehab@kernel.org>,
         Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
@@ -127,360 +126,131 @@ To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
 Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
         linux-arm-msm@vger.kernel.org
 References: <20261203-camss-hw-ts-v4-0-c271022b4b0d@oss.qualcomm.com>
- <20261203-camss-hw-ts-v4-2-c271022b4b0d@oss.qualcomm.com>
+ <20261203-camss-hw-ts-v4-6-c271022b4b0d@oss.qualcomm.com>
 Content-Language: en-US
 From: "Gjorgji Rosikopulos (Consultant)"
  <gjorgji.rosikopulos@oss.qualcomm.com>
-In-Reply-To: <20261203-camss-hw-ts-v4-2-c271022b4b0d@oss.qualcomm.com>
+In-Reply-To: <20261203-camss-hw-ts-v4-6-c271022b4b0d@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: HGYCmV6vmqZw3BSaE9La-17ge3ZZtWrV
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAyOSBTYWx0ZWRfX4y5i+fLPqbtn
- MBZuTZaoZNOE0fQ4IkN9CpUFV0JX/jAbWgQnbw0atn8IYwwpw0/m0Qcu7oR/MzwEua/mFq2MgeD
- rHSnf2BqRyvIN68PCYie5hCG77YB4Sg=
-X-Authority-Analysis: v=2.4 cv=dqdOmFg4 c=1 sm=1 tr=0 ts=6b126c69 cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=eGCDHFSXubCXFTSSGhjuOA==:17
- a=n8IlR8rfZ27013JM:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=KKAkSRfTAAAA:8 a=EUspDBNiAAAA:8 a=azFTyTkHoo-1bBfbsA4A:9 a=QEXdDO2ut3YA:10
- a=PEH46H7Ffwr30OY-TuGO:22 a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAyOSBTYWx0ZWRfX3bKFO6GImFo+
- y2Xz5/c6koyjDFh2Y6nrVb791MTVFQTvPlzi1lZ3Z7bewkrJTIpgeEVBDMsSIYsaM187FFH2zvQ
- tippvmJtdu4wo8rbvSCUtpizKRzeMMovPz1eCHj6TzaYALigYKuz1P1fBoew+ljnYClzA/ygi4A
- xqzrT1cJ6+RZM+ewTM2f4jtdx3mgw2N+bcply3wvSsDiAtOcMBYXSff/4oSJf/CgX6JL8oRqh6i
- qhzBJ3OM0+maUjWnNbkHd47RNGZP++vI8BmpMAkKe1Qx1U5G5JPlmMDmVoL1aVau5GE1Jjeo+qb
- kxga3vhHTjXuwlVS4H3Rbqi9xe9mXSoleZqkzJ+FbCP5HFTadBaq83OTBjy2/9RrVa+WhNjo4Ts
- 51w8eY2cfTZDeLGynzlfvsrBOH6rKa0P/XUeCQ8d49FCVWqnWYk8GBS5hkdS1eSfbpb1bpFCq+R
- Myp6KiT+iT7isCAxMug==
-X-Proofpoint-GUID: HGYCmV6vmqZw3BSaE9La-17ge3ZZtWrV
+X-Proofpoint-ORIG-GUID: rl5o6wWbV8EsKLqFJ3zGlVgbxg_g7P8S
+X-Authority-Analysis: v=2.4 cv=fo9J914f c=1 sm=1 tr=0 ts=6b126f71 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=eGCDHFSXubCXFTSSGhjuOA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=EUspDBNiAAAA:8 a=bA9NzkR54MekYop0FngA:9 a=QEXdDO2ut3YA:10
+ a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAzMCBTYWx0ZWRfXzS5M8iA6+Umb
+ k4O4VhrhRdoOiILQu7HSO4R5ywwzrNsRxHH1EQKLZCT/ViaxGFfMXmUnKUIe39lt1EaDpDMqrmp
+ YbsEtRuAVOLLJgYjF+SyjZJBjqlQv88xcKYw4myvljEStABss5OZ3PyuQDUhfcuq8yCo+8bx9p3
+ 4yAcFJP2H/ljM0K1lRuF3bJOK5MlkeqbQHMxBmlRJZOBXOkaENd3KMUCVePuRuF2x1cz4oxAlNT
+ +IZA4jlhUn9L6d2YNKLDL+rOxZtcSj8PdiSofw0SXT3EfCT7nLzy4g63gKj0NAWh4eAlimpH0Go
+ 0EWd8ljcKsCE/lcj3suoB3YH5sVVDR3CoSyPIEfd88tFIyaQl/qGwnDPTb3rA6IYSdk6tR4uJA+
+ nO+CJ8jqBeASTJchOtZF+clz8KXhGltAU3rrhUKGaMqabyql0Nvq/w6OWYAwuX/sq5sqYI/C0X6
+ V4e3YrmKYwuqpSrw9Hw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAzMCBTYWx0ZWRfX/oR7rgkCO5M2
+ cCDQ+BWKTvr5gp2dOcd8XRY5kUeqK3Eo7NsnDNcaloNbStcyBs4L4cfKsVR6KGPUm5GKPBbcebt
+ kRnFd4t/HenYdRnRHzHD/+kzOAy2jnQ=
+X-Proofpoint-GUID: rl5o6wWbV8EsKLqFJ3zGlVgbxg_g7P8S
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 lowpriorityscore=0 bulkscore=0 spamscore=0 clxscore=1015
- phishscore=0 malwarescore=0 impostorscore=0 adultscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040029
+ spamscore=0 phishscore=0 malwarescore=0 bulkscore=0 clxscore=1015
+ suspectscore=0 adultscore=0 priorityscore=1501 lowpriorityscore=0
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612040030
 
 Hi Loic,
 
 On 12/3/2026 6:53 PM, Loic Poulain wrote:
-> Modern CSID revisions latch the global timestamp counter at SOF. That
-> counter is the ARM architected counter, so correlating it with
-> CLOCK_MONOTONIC through ktime_get_snapshot_id() turns the latched value
-> into the time the frame actually started, rather than the time the
-> interrupt handler ran.
+> The RDI timestamp enable and strobe select bits are programmed at fixed
+> positions in RDI_CFG0, but Titan 690 moved both controls to RDI_CFG1 and
+> narrowed the strobe select from bits [9:8] to bits [1:0]. On 8775P and
+> 8300 the current values therefore land on unrelated fields of RDI_CFG0
+> and the timestamp latch is never armed.
 > 
-> Add a hardware operation returning that counter value and do the
-> correlation in one place, leaving a CSID revision with nothing to do but
-> read its own registers. Keep the result for the frame being captured so
-> a consumer can pick it up the same way it already picks up the SOF
-> sequence number. Revisions not implementing the operation keep reporting
-> the time the SOF interrupt was handled.
+> Pick the register and the bit positions per SoC, and program them with a
+> read-modify-write of their own rather than folding them into the
+> RDI_CFG0 value, which is where they no longer necessarily belong.
 > 
-> Suggested-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+> No functional change on the SoCs that keep the controls in RDI_CFG0.
+> 
 > Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 > ---
->  drivers/media/platform/qcom/camss/camss-csid.c    | 119 ++++++++++++++++++++--
->  drivers/media/platform/qcom/camss/camss-csid.h    |  27 ++++-
->  drivers/media/platform/qcom/camss/camss-vfe-17x.c |   4 +-
->  drivers/media/platform/qcom/camss/camss-vfe.c     |   6 +-
->  drivers/media/platform/qcom/camss/camss-vfe.h     |   2 +-
->  5 files changed, 142 insertions(+), 16 deletions(-)
+>  .../media/platform/qcom/camss/camss-csid-gen3.c    | 23 +++++++++++++++++-----
+>  1 file changed, 18 insertions(+), 5 deletions(-)
 > 
-> diff --git a/drivers/media/platform/qcom/camss/camss-csid.c b/drivers/media/platform/qcom/camss/camss-csid.c
-> index 0f819c34e760e2df1aebf2215b8717521f11bb86..fd53e854454a6fc9d7cbe0c946a852a6f009cab3 100644
-> --- a/drivers/media/platform/qcom/camss/camss-csid.c
-> +++ b/drivers/media/platform/qcom/camss/camss-csid.c
-> @@ -8,14 +8,17 @@
->   * Copyright (C) 2015-2018 Linaro Ltd.
->   */
->  #include <linux/clk.h>
-> +#include <linux/clocksource_ids.h>
->  #include <linux/completion.h>
->  #include <linux/interrupt.h>
->  #include <linux/io.h>
->  #include <linux/kernel.h>
-> +#include <linux/math64.h>
->  #include <linux/of.h>
->  #include <linux/platform_device.h>
->  #include <linux/pm_runtime.h>
->  #include <linux/regulator/consumer.h>
-> +#include <linux/timekeeping.h>
->  #include <media/media-entity.h>
->  #include <media/mipi-csi2.h>
->  #include <media/v4l2-device.h>
-> @@ -37,6 +40,20 @@
->  
->  #define LANE_CFG_BITWIDTH 4
+> diff --git a/drivers/media/platform/qcom/camss/camss-csid-gen3.c b/drivers/media/platform/qcom/camss/camss-csid-gen3.c
+> index 6a538d825f78be5cf64691c351149b0a8fa68c3d..5dce6f722d05817f43341d22560cbe32def08cf0 100644
+> --- a/drivers/media/platform/qcom/camss/camss-csid-gen3.c
+> +++ b/drivers/media/platform/qcom/camss/camss-csid-gen3.c
+> @@ -80,8 +80,6 @@
+>  #define CSID_RDI_CFG0(rdi)	(csid_is_lite(csid) && IS_CSID_690(csid) ?\
+>  					(0x300 + 0x100 * (rdi)) :\
+>  					(0x500 + 0x100 * (rdi)))
+> -#define		RDI_CFG0_TIMESTAMP_EN		BIT(6)
+> -#define		RDI_CFG0_TIMESTAMP_STB_SEL	BIT(8)
+>  #define		RDI_CFG0_DECODE_FORMAT		12
+>  #define		RDI_CFG0_DT			16
+>  #define		RDI_CFG0_VC			22
+> @@ -103,6 +101,17 @@
+>  #define		RDI_CFG1_PIX_STORE		BIT(10)
+>  #define		RDI_CFG1_PACKING_FORMAT_MIPI	BIT(15)
 >  
 > +/*
-> + * The CSID latches the global timestamp counter on SOF. That counter is
-> + * the ARM architected counter, 56 bit wide and ticking at 19.2 MHz.
-> + *
-> + * Every CSID revision implementing this latches that same counter, so the
-> + * width and the rate are kept here. A revision latching something else
-> + * would have to describe it from its own implementation instead.
+> + * Titan 690 moved the timestamp controls from RDI_CFG0 to RDI_CFG1, with the
+> + * strobe selecting which event latches TIMESTAMP_CURRx at bits [1:0] instead
+> + * of [9:8].
 > + */
-> +#define CSID_TIMESTAMP_WIDTH	56
-> +#define CSID_TIMESTAMP_MASK	GENMASK_ULL(CSID_TIMESTAMP_WIDTH - 1, 0)
-> +#define CSID_TIMESTAMP_NS_MUL	10000	/* NSEC_PER_SEC / 19.2 MHz, reduced */
-> +#define CSID_TIMESTAMP_NS_DIV	192
-> +#define CSID_TIMESTAMP_MAX_AGE_NS	(2 * NSEC_PER_MSEC)
+> +#define CSID_RDI_TIMESTAMP_CFG(rdi)	(IS_CSID_690(csid) ?\
+> +						CSID_RDI_CFG1(rdi) :\
+> +						CSID_RDI_CFG0(rdi))
+> +#define		RDI_CFG_TIMESTAMP_EN		(IS_CSID_690(csid) ? BIT(4) : BIT(6))
+> +#define		RDI_CFG_TIMESTAMP_STB_SEL	(IS_CSID_690(csid) ? BIT(0) : BIT(8))
 > +
->  #define MSM_CSID_NAME "msm_csid"
->  
->  const char * const csid_testgen_modes[] = {
-> @@ -779,9 +796,11 @@ static int csid_set_stream(struct v4l2_subdev *sd, int enable)
->  	}
->  
->  	if (csid->phy.need_vc_update) {
-> -		/* Set to -1 as we want to do atomic_inc_return to read */
-> -		for (i = 0; i < MSM_CSID_MAX_SRC_STREAMS; i++)
-> -			atomic_set(&csid->sof_seq[i], -1);
-> +		for (i = 0; i < MSM_CSID_MAX_SRC_STREAMS; i++) {
-> +			/* Set to -1 as we want to do atomic_inc_return to read */
-> +			atomic_set(&csid->sof[i].seq, -1);
-> +			atomic64_set(&csid->sof[i].ts, 0);
-> +		}
->  
->  		csid->res->hw_ops->configure_stream(csid, enable);
->  		csid->phy.need_vc_update = false;
-> @@ -1367,7 +1386,7 @@ static inline unsigned int csid_pad_to_port(u32 pad)
->  	return pad - MSM_CSID_PAD_FIRST_SRC;
->  }
->  
-> -atomic_t *csid_get_sof_seq(struct media_pad *pad)
-> +struct csid_sof *csid_get_sof(struct media_pad *pad)
->  {
->  	struct csid_device *csid;
->  
-> @@ -1378,17 +1397,105 @@ atomic_t *csid_get_sof_seq(struct media_pad *pad)
->  	if (!csid->res->frame_sync_en)
->  		return NULL;
->  
-> -	return &csid->sof_seq[csid_pad_to_port(pad->index)];
-> +	return &csid->sof[csid_pad_to_port(pad->index)];
-> +}
-> +
-> +static u64 csid_timestamp_to_ns(u64 ticks)
-> +{
-> +	return mul_u64_u32_div(ticks, CSID_TIMESTAMP_NS_MUL, CSID_TIMESTAMP_NS_DIV);
-> +}
-> +
-> +/*
-> + * csid_timestamp_to_monotonic - Turn a latched counter value into a timestamp
-> + * @csid: CSID device
-> + * @ticks: Counter value the hardware latched
-> + *
-> + * Return @ticks expressed on CLOCK_MONOTONIC, or simply the CLOCK_MONOTONIC
-> + * time of this call if the architected counter isn't what drives timekeeping,
-> + * as there is then nothing to correlate the latched value against.
-> + */
-> +static u64 csid_timestamp_to_monotonic(struct csid_device *csid, u64 ticks)
-> +{
-> +	struct system_time_snapshot snap;
-> +	u64 delta, delta_ns, now;
-> +
-> +	ktime_get_snapshot_id(CLOCK_MONOTONIC, &snap);
-> +
-> +	if (!snap.valid) {
-> +		dev_warn_once(csid->camss->dev,
-> +			      "CSID%u: Can't use hardware timestamp, no clock snapshot\n",
-> +			      csid->id);
-> +		return ktime_get_ns();
-> +	}
-> +
-> +	now = ktime_to_ns(snap.systime);
-> +
-> +	/*
-> +	 * Translating requires reading the counter the CSID latched from.
-> +	 * If timekeeping is driven by something else there is nothing to
-> +	 * correlate against, so report the time this event was handled.
-> +	 * Below CSID means clock-source ID.
-> +	 */
-> +	if (snap.cs_id != CSID_ARM_ARCH_COUNTER) {
-> +		dev_warn_once(csid->camss->dev,
-> +			      "CSID%u: Can't use hardware timestamp, invalid clock source (%d)\n",
-> +			      csid->id, snap.cs_id);
-> +		return now;
-> +	}
-> +
-> +	/* How long ago, in counter ticks, the timestamp was latched */
-> +	delta = (snap.cycles - ticks) & CSID_TIMESTAMP_MASK;
-> +	delta_ns = csid_timestamp_to_ns(delta);
-> +
-> +	/* Fall back rather than reporting a nonsensical timestamp */
-> +	if (delta_ns > now) {
-> +		dev_warn_once(csid->camss->dev,
-> +			      "CSID%u: SOF timestamp predates CLOCK_MONOTONIC, ignoring\n",
-> +			      csid->id);
-> +		return now;
-> +	}
-> +
-> +	if (delta_ns > CSID_TIMESTAMP_MAX_AGE_NS)
-> +		dev_warn_ratelimited(csid->camss->dev,
-> +				     "CSID%u: Too slow! SOF timestamp is %llu us old\n",
-> +				     csid->id, delta_ns / NSEC_PER_USEC);
-> +
-> +	return now - delta_ns;
-> +}
-> +
-> +static u64 csid_hw_sof_ts(struct csid_device *csid, unsigned int id)
-> +{
-> +	const struct csid_hw_ops *hw_ops = csid->res->hw_ops;
-> +	u64 ticks;
-> +
-> +	if (!hw_ops->sof_ts)
-> +		return ktime_get_ns();
-> +
-> +	ticks = hw_ops->sof_ts(csid, id);
-> +
-> +	/*
-> +	 * For double-buffered CSID registers, the CSID configuration is
-> +	 * only latched on the first SOF, so no timestamp is captured for
-> +	 * that first SOF.
-> +	 */
-> +	if (!ticks && atomic_read(&csid->sof[id].seq) == -1)
-> +		return ktime_get_ns();
-> +
-> +	return csid_timestamp_to_monotonic(csid, ticks);
->  }
->  
->  void csid_sof_event(struct csid_device *csid, unsigned int id)
->  {
-> +	/* Read before the sequence number below, which arms the first SOF */
-> +	u64 ts = csid_hw_sof_ts(csid, id);
->  	struct v4l2_event event = {
->  		.type = V4L2_EVENT_FRAME_SYNC,
->  		.u.frame_sync.frame_sequence =
-> -			atomic_inc_return(&csid->sof_seq[id]),
-> +			atomic_inc_return(&csid->sof[id].seq),
->  	};
->  
-> +	atomic64_set(&csid->sof[id].ts, ts);
-> +
->  	if (atomic_read(&csid->frame_sync_users))
->  		v4l2_event_queue(csid->subdev.devnode, &event);
->  }
-> diff --git a/drivers/media/platform/qcom/camss/camss-csid.h b/drivers/media/platform/qcom/camss/camss-csid.h
-> index ccafdbf3a9fe0c282da68ccdd04661b3fab81ff5..4925ea714aa74081a2b602f08696734b1087babb 100644
-> --- a/drivers/media/platform/qcom/camss/camss-csid.h
-> +++ b/drivers/media/platform/qcom/camss/camss-csid.h
-> @@ -111,6 +111,15 @@ struct csid_hw_ops {
+>  #define CSID_RDI_IRQ_SUBSAMPLE_PATTERN(rdi)	(csid_is_lite(csid) && IS_CSID_690(csid) ?\
+>  							(0x348 + 0x100 * (rdi)) :\
+>  							(0x548 + 0x100 * (rdi)))
+> @@ -188,10 +197,8 @@ static void __csid_configure_rdi_stream(struct csid_device *csid, u8 enable, u8
 >  	 */
->  	int (*reset)(struct csid_device *csid);
+>  	u8 dt_id = port & 0x03;
 >  
-> +	/*
-> +	 * sof_ts - Read the counter value the hardware latched at SOF
-> +	 * @csid: CSID device
-> +	 * @id: CSID src-stream ID
-> +	 *
-> +	 * Return the raw counter value of the most recent SOF
-> +	 */
-> +	u64 (*sof_ts)(struct csid_device *csid, unsigned int id);
+> -	val = RDI_CFG0_TIMESTAMP_EN;
+> -	val |= RDI_CFG0_TIMESTAMP_STB_SEL;
+>  	/* note: for non-RDI path, this should be format->decode_format */
+> -	val |= DECODE_FORMAT_PAYLOAD_ONLY << RDI_CFG0_DECODE_FORMAT;
+> +	val = DECODE_FORMAT_PAYLOAD_ONLY << RDI_CFG0_DECODE_FORMAT;
+>  	val |= vc << RDI_CFG0_VC;
+>  	val |= format->data_type << RDI_CFG0_DT;
+>  	val |= dt_id << RDI_CFG0_DT_ID;
+> @@ -207,6 +214,12 @@ static void __csid_configure_rdi_stream(struct csid_device *csid, u8 enable, u8
+>  
+>  	writel(val, csid->base + CSID_RDI_CFG1(port));
+>  
+> +	/* Arm the SOF timestamp latch, whichever register holds its controls */
+> +	val = readl(csid->base + CSID_RDI_TIMESTAMP_CFG(port));
+> +	val |= RDI_CFG_TIMESTAMP_EN;
+> +	val |= RDI_CFG_TIMESTAMP_STB_SEL;
+> +	writel(val, csid->base + CSID_RDI_TIMESTAMP_CFG(port));
 > +
->  	/*
->  	 * src_pad_code - Pick an output/src format based on the input/sink format
->  	 * @csid: CSID device
-> @@ -155,6 +164,16 @@ struct csid_subdev_resources {
->  	const struct csid_formats *formats;
->  };
->  
-> +/*
-> + * struct csid_sof - What the CSID tracks at start of frame, per src stream
-> + * @seq: Frame sequence number, -1 until the first SOF of the stream
-> + * @ts: CLOCK_MONOTONIC time of the frame start, 0 until the first SOF
-> + */
-> +struct csid_sof {
-> +	atomic_t seq;
-> +	atomic64_t ts;
-> +};
-> +
->  struct csid_device {
->  	struct camss *camss;
->  	u8 id;
-> @@ -178,7 +197,7 @@ struct csid_device {
->  	struct v4l2_ctrl *testgen_mode;
->  	const struct csid_subdev_resources *res;
->  	atomic_t frame_sync_users;
-> -	atomic_t sof_seq[MSM_CSID_MAX_SRC_STREAMS];
-> +	struct csid_sof sof[MSM_CSID_MAX_SRC_STREAMS];
->  };
->  
->  struct camss_subdev_resources;
-> @@ -271,12 +290,12 @@ u32 csid_src_pad_code(struct csid_device *csid, u32 sink_code,
->  void csid_sof_event(struct csid_device *csid, unsigned int id);
->  
->  /*
-> - * csid_get_sof_seq - Get a pointer to the SOF frame sequence variable.
-> + * csid_get_sof - Get a pointer to the SOF state of a CSID source stream
->   * @pad: Remote pad of a consumer's sink pad
->   *
-> - * Return the counter or NULL if @pad isn't a CSID or the CSID doesn't support
-> + * Return the state or NULL if @pad isn't a CSID or the CSID doesn't support
->   * SOF tracking.
->   */
-> -atomic_t *csid_get_sof_seq(struct media_pad *pad);
-> +struct csid_sof *csid_get_sof(struct media_pad *pad);
->  
->  #endif /* QC_MSM_CAMSS_CSID_H */
-> diff --git a/drivers/media/platform/qcom/camss/camss-vfe-17x.c b/drivers/media/platform/qcom/camss/camss-vfe-17x.c
-> index 4972d3ab65078387735ef2e853bf1c9c3d82baee..75f83601da8ef671d8a9f63e8df264729bf256f2 100644
-> --- a/drivers/media/platform/qcom/camss/camss-vfe-17x.c
-> +++ b/drivers/media/platform/qcom/camss/camss-vfe-17x.c
-> @@ -491,8 +491,8 @@ static void vfe_isr_wm_done(struct vfe_device *vfe, u8 wm)
->  	}
->  
->  	ready_buf->vb.vb2_buf.timestamp = ts;
-> -	if (line->sof_seq)
-> -		ready_buf->vb.sequence = atomic_read(line->sof_seq);
-> +	if (line->sof)
-> +		ready_buf->vb.sequence = atomic_read(&line->sof->seq);
->  	else
->  		ready_buf->vb.sequence = output->sequence++;
->  
-> diff --git a/drivers/media/platform/qcom/camss/camss-vfe.c b/drivers/media/platform/qcom/camss/camss-vfe.c
-> index f9bd2367671f6e50c6948a6405f78b8c2b03e5f7..73320bffcd48936372a2b2c4f79b09d3575bdcec 100644
-> --- a/drivers/media/platform/qcom/camss/camss-vfe.c
-> +++ b/drivers/media/platform/qcom/camss/camss-vfe.c
-> @@ -475,8 +475,8 @@ void vfe_buf_done(struct vfe_device *vfe, int wm)
->  	}
->  
->  	ready_buf->vb.vb2_buf.timestamp = ts;
-> -	if (line->sof_seq)
-> -		ready_buf->vb.sequence = atomic_read(line->sof_seq);
-> +	if (line->sof)
-> +		ready_buf->vb.sequence = atomic_read(&line->sof->seq);
->  	else
->  		ready_buf->vb.sequence = output->sequence++;
->  
-> @@ -531,7 +531,7 @@ int vfe_enable_output_v2(struct vfe_line *line)
->  	}
->  
->  	csid_pad = media_pad_remote_pad_first(&line->pads[MSM_VFE_PAD_SINK]);
-> -	line->sof_seq = csid_get_sof_seq(csid_pad);
-> +	line->sof = csid_get_sof(csid_pad);
->  
->  	spin_lock_irqsave(&vfe->output_lock, flags);
->  
-> diff --git a/drivers/media/platform/qcom/camss/camss-vfe.h b/drivers/media/platform/qcom/camss/camss-vfe.h
-> index c37526caf9a6fc052c3f4ab4215e635167f6da95..b0921e348f2c73a5533c196400c70da187be2cee 100644
-> --- a/drivers/media/platform/qcom/camss/camss-vfe.h
-> +++ b/drivers/media/platform/qcom/camss/camss-vfe.h
-> @@ -94,7 +94,7 @@ struct vfe_line {
->  	struct vfe_output output;
->  	const struct camss_format_info *formats;
->  	unsigned int nformats;
-> -	atomic_t *sof_seq;
-> +	struct csid_sof *sof;
->  };
+>  	val = 0;
+>  	writel(val, csid->base + CSID_RDI_IRQ_SUBSAMPLE_PERIOD(port));
 
-Looks good to me now.
+Although i am not a fan of having all of those define wit is_lite IS_CSID etc. 
+It makes code difficult to track. But that is my opinion.
+
+That is not what this change introduces i am just noting. Appart from that:
+
+Looks good to me.
 
 Reviewed-by: Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
 
+~Gjorgji
+
+
+
 >  
->  struct vfe_device;
 > 
 
