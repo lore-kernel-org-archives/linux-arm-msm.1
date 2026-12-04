@@ -1,58 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796427436;
-	b=iuJmyx44+WcN7T+WTyJyosyED3Dyy2cxmhzYz3p0M56eYWsqdAyoQ+1umATZQ78e0yxE
-	 8wkzPbQDtX9+242XJZueVAaOSTmmyt0KEsT4LN77Zp4wYCMS9oAhLVRqD7YZpfsf0W7he
-	 NgWKrjfHrrENXqc95TH+Oad20uQx9a3LcroiMXyhAD+QeuD6OO53XKshZQsyNz087j1Qy
-	 w8pOktpq0ogQ604fvPf5GAGMdIf0Y/KqEPNVlgfOnNSgb+rU119JMJR1rsI9j/H7NEmk5
-	 qVjdcMyUhIJSv4uAMdJj/qvtuSyxy0UXBiL1J7XiKoDtjSnSX6c2TT97yqbi0I2JPwA==
+	t=1796427438;
+	b=hoLYjMxR8p7pjU6ckzv+S8q2Q+E547YKfwuRqqAm+WD57iuc0oDYt4kt6hxAZOomCuii
+	 ZmucbE3eBGuqTKo1AN1YUxEHCjYMF0kRmwNSbDuZdgRfJebS0/0wLo6xcJGjyNrIdgCLk
+	 b/IuvF/oOLobfXFHfHyTy9u2uH69yVNshPZeIsufyN53GoEqb+2tHZ+ygxnWQeF3Fh6dI
+	 njDyhcVVVFiQyp5ARRfHcQII6x7qnCnb3ITWFc9QxIzevvEOHKNbvVo1Yfs0rjnxjzgV/
+	 pENY3LNJj4+/NEm4f9MhZ0qSXewpx7Mxg8FNZgH8YRMkf6DzvRzKrT0cSVjCJ46aQUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427436;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796427438;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=twrtOfMe4P5OY/FRh9QwNXhlFrTZSRrR0fHoDLsAev4=;
-	b=s2w+wXKLJbeKUciGmN2ErxIcpMCmNiK5nUJ7udgWiXetmrKe7ZMaLFimn0IzuyWloE3j
-	 nM+YFon71jW5hnDn6t5dEcnX+qk8l0+20ORsSWEiM+6TCQNJEEhlAVdoQsoelgGMci1lr
-	 XbdQSx1cEj0iA61P8Aalv+73+G63d6v+x/k7KKq92EsNfamWZwk7pEhRTR3C1PStvdEIU
-	 ZaS97hRotdm85uLix+voiDjbPCU094hVKJp95fPypo3yF6TBXC+QmJoqVUE+POjDRlOA3
-	 gxpWBdl+K2sS7/+xalEZg8E+At1kOkboPs/2SMSt1BB1YRTFFZwIJ/sD52uwBp6gjYg==
+	bh=hu/Wl4EGXQ1DbXrnot0TSCkR6wCY7vN56RFc88DcaJw=;
+	b=nKXdAxwm80XMwLQnMfsPpzBEYHwo4/VHveOFuWEMK9ORCHAkof/ExGOAQ2JoU1EyWz6s
+	 AJ6vS/CoDwrlfCw3TI8ZjZpBEiiD29FK86C2Ul2UmXhpFe8TFfesx/+E9j1DwZs7iJkai
+	 wR0h0gw8xIO0KlwsGSHfmb8rMkIoAWbeAx/tyM0/oUEiGPuuNafPMM50tf1Da5Jhoarvg
+	 ibUZeN+XushWul2VJayQQWqqSJrHmoJi8ali5i3bG0lNa9TUTgx3Q5ws2UoDYPkj2F4nt
+	 WJmd2wmETC8hW9N2ZTXJJCiZMqu76uyeUnLgixupumMFIz/0DZHxuo/2FESkPjpTtag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHGY9IPs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9BMZ4Dc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D31B960A3819;
-	Fri,  4 Dec 2026 23:37:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07AE6606BA18;
+	Fri,  4 Dec 2026 23:37:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHGY9IPs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31A381F00A12;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9BMZ4Dc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E82221F00A22;
 	Fri,  4 Dec 2026 23:37:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796427436;
-	bh=twrtOfMe4P5OY/FRh9QwNXhlFrTZSRrR0fHoDLsAev4=;
+	s=k20260515; t=1796427437;
+	bh=hu/Wl4EGXQ1DbXrnot0TSCkR6wCY7vN56RFc88DcaJw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VHGY9IPsHRd2cnldMyaKi4leV18C5gf/AbOuSVegPGh9gOENAoHlmrTLwq6mPsWB/
-	 MVFcwAutH/slilr/QBadDHiGZ2LER/QeKwW8abk4ZgzhQdAtOIzmeJp1MJ7qDNoGDb
-	 OUb5s6jYNvZkujexqqbPF16MEWPsyZttREiy9FwKyUXPmoGphqnXz/RccKamthD5QK
-	 Objfkx6bbcb6g+KLcCrTFJTK5dW/aRKOd3Gzy/qNwfE7l5FgV4zJdtRVSFtV31pvWa
-	 Yc1ZAPdyDW4BTtWu+0gIudF17xLRQU3GpM4UIWaNMH/dZ1+IlF4XDPYbUz89w8JKMJ
-	 nkVZZjZvGT+xw==
+	b=X9BMZ4DcNybChkeUs4tAsIfRhf6l4lPJwkPyf7Gf/f32lFmf56z4IQAFCbLiUUS9u
+	 KHbR/VebKodKjQbcRlycEt8C2iOmTL5Mwops+Ku2D3u/r/lXLL/YdDjbzSbRyRepJB
+	 VHG4OoP15mOBtLkrMyneJ8jlZR1EUzXWzLCntX4RdFV8j4WipL6jUHPT2rNPVN7RQm
+	 m0cMunOLQDOPU1840WjIcDKFUEuFzn5JsN4gDAPwVrH0taPetanxsmYHM2RCU4/SJ+
+	 eOGzTU59tzEuhwtmefiRbWEiIcEVOda848EWsPu50Cw0tGXZ5jEfgb997d4M1IcZVm
+	 GeBDz5iGPJAVg==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Yige Jiang <yigejiang86@gmail.com>
-Cc: Abel Vesa <abelvesa@kernel.org>,
+To: shengchao.guo@oss.qualcomm.com,
+	konradybcio@kernel.org,
+	Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>
+Cc: bartosz.golaszewski@oss.qualcomm.com,
+	abelvesa@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
 	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] soc: qcom: llcc-qcom: Unregister the EDAC device on unbind
-Date: Fri,  4 Dec 2026 17:36:34 -0600
-Message-ID: <179642739336.1649732.13819572268204543899.b4-ty@b4>
+	devicetree@vger.kernel.org,
+	Jie Zhang <jie.zhang@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: Re: [PATCH v2] arm64: dts: qcom: nord: widen SoC bus to 40 bits
+Date: Fri,  4 Dec 2026 17:36:35 -0600
+Message-ID: <179642739326.1649732.8866131038462771305.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202233909.fe2f84b3eae2.llcc-edac@gmail.com>
-References: <20261202233909.fe2f84b3eae2.llcc-edac@gmail.com>
+In-Reply-To: <20261128032358.3754156-1-zhangfei.gao@oss.qualcomm.com>
+References: <20261128032358.3754156-1-zhangfei.gao@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -66,23 +72,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Thu, 03 Dec 2026 03:15:46 +0800, Yige Jiang wrote:
-> qcom_llcc_probe() registers the qcom_llcc_edac platform device but
-> keeps the returned pointer only in a local variable. Nothing unregisters
-> the child when the LLCC driver is unbound.
+On Sat, 28 Nov 2026 11:23:58 +0800, Zhangfei Gao wrote:
+> Nord exposes System RAM in the upper DDR window starting at
+> 0x8800000000, beyond the current 36-bit bus range. DMA mappings for
+> pages in this window are therefore treated as unreachable and may fall
+> back to SWIOTLB.
 > 
-> The child's platform data contains pointers to the LLCC device's
-> managed regmaps. Those are freed on unbind while the EDAC device
-> remains bound, so its polling work or interrupt handler can access
-> freed memory. The remaining child also prevents its replacement from
-> being registered on a subsequent bind.
+> Widen ranges and dma-ranges to 40 bits so capable devices can address
+> the complete DDR map. Devices with narrower address limits must
+> constrain their DMA masks individually.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] soc: qcom: llcc-qcom: Unregister the EDAC device on unbind
-      commit: 1e5bbf63105d0b367efc6df0bf87c7fde0f91995
+[1/1] arm64: dts: qcom: nord: widen SoC bus to 40 bits
+      commit: af534dd07eb74b1dca7d8df7dfe9397a7165364f
 
 Best regards,
 -- 
