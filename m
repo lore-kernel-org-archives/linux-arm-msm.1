@@ -1,62 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796427406;
-	b=u3lsmYRyvzjgrBOpRuvrikuoIDUmgNVEcGDI+nWVaSmwO9qxRNtEpx5R7pZ23hlCrFSD
-	 ehN8Q9tHPNV3FMG/2q5RSioyrsq+Xv2N9AWVvPAT5tiBnM10sM8Tw/oiytZRnZb9Qkpiu
-	 IhWqqWsjfQc9JgtXl4DqBxqpQWHypCEyP0As/tgRZdkArRD2RdO9lagjHx58l2KPOjjAF
-	 MisGe8XIVsN61USL+iaZ3LFXTubNXq930hNi0lEtkmuUcnyrOENIbJqNHrCg5bze8B7gt
-	 4cR8NOWhtMV5xG1sjGmDI230KV5LSBXZ4OiJU/d0jn2CkvdTvrjbLpxp4chOmOLCGHA==
+	t=1796427411;
+	b=dDs8guETDvPzLJr76mIlea6ByPhpWyCsk4mt1ln7FuA2aKLahYSjlvhqa0Imu9HDEpOP
+	 oGSj0eusgUELr28XjAb3codfIxXD6w4u6ElqUHKdLKenM1liPOBb9GMa890AqCcv/4moZ
+	 GGjqa2JbKtgF5c3y8+yI0KuROaA+fqjKMYfRh13yoo0rJcA5TAOlXr0x2TC4Nac+P9uNS
+	 Mnig+y6J6To+9VnsdoPJ2mdyMsUMLAAFKvvNciEE5/czehSG4qT4aWsump9Dh4THqDks1
+	 +aE5yCxIbILq43GMgiqq/ZQD8r2Uydm94z8pVGVwnH/dS0ziSa2WF/Wo6OV1fHl4MZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427406;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796427411;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=dIQHb2zCRouX9IdoRIuB4TlAovodn1s5KSKTTkDqFbw=;
-	b=ZfmlTHKfYhaDQsR2oQcSca2x7FjGWwps4hmshVV5MnDdK7PuLGZPRti296IfhWNcAgms
-	 /sdrveZ2QNxdDNle2E7fN5DZkuBzy0MMkt4gKMZ/JurbsstHnc3FQ0HALsOc+GNTOUcme
-	 x3cRknavGJfXibkVb0ENw7Ko4zngFn6p124ZhXapH4/Lg171ydnfqceZ0/wwLnIm5Kta7
-	 go5oqcPHDBmPSDvrVDkgsyn21iFhS4oeN79x2aoT8lTDrdQsEMb+MGYCdiBCVjrMnsaU2
-	 MYt7E9mMF6dFU1L148vuR/d4/KJIV08yYs0hvY6u65HLqC8i8Na8o+oO5NAOImZ3Cpg==
+	bh=NlmLog++TXSRFoZ6x53R08jl7QGEgT7G8tE2E9rBGE8=;
+	b=VNkH74w1EoMi55NiYZTeZYyc9nnqLzDT6J8pTpulmv2hwuVlWsUwteUDkdCBlHG1GR4d
+	 v6IoERmXXYMTIQP6Os/QpOgdf/zvsduMgPhKe2GNDG9GcrK3/NB0Tx9bYxukz8OmsCyxt
+	 1AgmtgtH92v2fWHHvp4jVPJIAY8IcDxaHDb8wh9KgnAL8U/V/AVucaVXBusYiCy1AnxLo
+	 WPJQIhREWrtqXc2VfoFID8CrlWuTb2QGIQtspuTZTzaUvraytAzCQmGpbf9AVCPD+a14V
+	 Td1VdnI8QQKW3mg1sAOFhfQS+C0ID6PP9emezDfxHmp+I2bFH9KoYmij+s3VXC7xHyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CQ0TCn89;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="P3Q/fGwz";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B240A606A692;
-	Fri,  4 Dec 2026 23:36:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6737460A380F;
+	Fri,  4 Dec 2026 23:36:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CQ0TCn89
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6ED9F1F0093B;
-	Fri,  4 Dec 2026 23:36:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P3Q/fGwz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B23BE1F00A22;
+	Fri,  4 Dec 2026 23:36:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796427406;
-	bh=dIQHb2zCRouX9IdoRIuB4TlAovodn1s5KSKTTkDqFbw=;
+	s=k20260515; t=1796427411;
+	bh=NlmLog++TXSRFoZ6x53R08jl7QGEgT7G8tE2E9rBGE8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CQ0TCn89BoBHARFF/IjYiTQdvCmi8uYvozGaimDN890C+iWmm34Se1cKQmqw/DS3L
-	 7mfC9/6Lg/SjfO7O9qNiRAkvm/BN3pFbSzwkPabbd98KkxdEx/Eqo2pqwqKbGUZP4j
-	 iJgZ8hPigkQjtM6Zl6k/RA8qgLidgjaJuwZWbkELFqr8j09rvtRmMTcn0wu5BcLTWc
-	 AgoepZAsOTwk07VwEKUuDHo44bPK0XEt/6qhgE7ggbpSaF7ZcrkAph5r4MM/C4iFOb
-	 kt70YljeE8Ko1CTo2zvV6+LzAz4R6jpf65om5oqKlQyWO0jVbaKm+Sy3hEXCvM7sFN
-	 lYvU+kUngwadw==
+	b=P3Q/fGwzCzDe9yhWHsh+8wXXJbpxmjWSguYmoSR4zEpSdzjpLxf5k4QrJgzUFzGyU
+	 63ZBLvdihwq31xqEMdPNY80bpezVftXqVPaJKzI4gzirNDwIAf4SZP3WHOZBa3h0CN
+	 WfsgwLOzwpMZGGKKs0chVuPeDyXvpOjL7fzb6oEc4gGdtsCvGRiX+ryTTXpLOAR22h
+	 VlnY/qWUuXFNJSg2enjWLGisk8JIX7AgPv8HzVBQtRZbPjqwSDBwm5nmWpxxQG0kf4
+	 5rp5OKpHl+dFsy5SJARuMeeQRdTi9kmayzsLAf5FzIRuzAXs4RXd3gPjIXBGOoBlfc
+	 gAe+SkznHJoqQ==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Erikas Bitovtas <erikas99876@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org,
+	Jingyi Wang <jingyi.wang@oss.qualcomm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Rob Herring <robh@kernel.org>,
+	Leo Yan <leo.yan@arm.com>,
+	Tingwei Zhang <tingwei.zhang@oss.qualcomm.com>,
+	Mike Leach <mike.leach@arm.com>,
+	James Clark <james.clark@linaro.org>,
+	Yuanfang Zhang <yuanfang.zhang@oss.qualcomm.com>,
+	Jie Gan <jie.gan@oss.qualcomm.com>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	~postmarketos/upstreaming@lists.sr.ht,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: sm7125-samsung: add thermistors
-Date: Fri,  4 Dec 2026 17:36:06 -0600
-Message-ID: <179642739345.1649732.2517805302554197881.b4-ty@b4>
+	coresight@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: (subset) [PATCH 0/4] Fix the TraceNoC probe issue on QCOM platform
+Date: Fri,  4 Dec 2026 17:36:10 -0600
+Message-ID: <179642739288.1649732.4961249508707856828.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204-sm7125-samsung-thermistors-v1-1-df7032c1aed2@gmail.com>
-References: <20261204-sm7125-samsung-thermistors-v1-1-df7032c1aed2@gmail.com>
+In-Reply-To: <20261118-fix-tracenoc-probe-v1-0-0298dc5f05ac@oss.qualcomm.com>
+References: <20261118-fix-tracenoc-probe-v1-0-0298dc5f05ac@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -70,14 +78,23 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Fri, 04 Dec 2026 14:28:25 +0200, Erikas Bitovtas wrote:
-> Add board thermistors from pm6150 and their respective thermal zones to
-> Samsung Galaxy A52 and A72.
+On Wed, 18 Nov 2026 15:01:42 +0800, Jie Gan wrote:
+> The traceNoC (Trace Network-On-Chip) node on kaanapali, sm8750 and glymur
+> is described with the "qcom,coresight-tnoc", "arm,primecell" compatible,
+> so the device is created on the AMBA bus. To bind an AMBA device, the bus
+> reads the peripheral and component ID registers (PID/CID) at the top of
+> the device's register block and matches them against the primecell ID.
+> On these platforms the Component ID returned by the hardware is
+> 0x00000000 instead of a valid AMBA Component ID, so the AMBA probe fails
+> and the traceNoC is left stuck in deferred probe indefinitely, leaving
+> its trace path unavailable.
+> 
+> [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: sm7125-samsung: add thermistors
-      commit: 286c11fc35dcd121fed499cbab4ca5f0dbc9f35d
+[1/4] dt-bindings: arm: coresight-tnoc: Allow arm,primecell-periphid
+      commit: 2709244c36f37b8ef01c592afb2736b6060e93ae
 
 Best regards,
 -- 
