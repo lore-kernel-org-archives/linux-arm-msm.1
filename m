@@ -1,60 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796427432;
-	b=w6wrqxPHZLp5imm2RwVc5F4pBuq2CYN+UuvObBANoyeJlgT7lKA4fUIk2oNQI9uYmbJ0
-	 lbbdVusM9YRX7wMxM9w84O+g8rNsCRYq1QB5Dt11Rq0kEU4vJrpjOz5Jt+vJtXU24DZtq
-	 DoINOlOPgEiQi+gHTwRi+E9WZ7EYpDNAXBaDX9Jkp7ZRAg6ToxnoDBq04UNRfKF2f3Utx
-	 RAhzBD3VxJKsBuWvoHo+HwGTdTL+2WyLwIJNrSYKpd6MgxzMbyymGneSfMiAXXNo64EA9
-	 Pyqr8tvIjL37aehMlaard6haG2UskarDQG21I/S4wNHL08QOh8JBi9nGeNEhtdIRgAw==
+	t=1796427430;
+	b=ukNLp6HGLUp0vnct7UnmNhp5B0bRry5sG7sRQoTMUnTYjG4WaB2QmWz1H2PmlyDJM61R
+	 r5rxtNHrZrLchWv8dAmBzaoiLAU2k13VnjXLn5dF81+VYJSZPpifFPOfzelvesFUyE/h6
+	 VdnwuNDiJGmaGQsxQwNU22J+i9ypSaRA4mBws5uM2I9tO2U9Rk53OY76ShUwOb3iB+8ZL
+	 9ud8vJ/hBmWsD3NenmbdB9+ia3zPeY6iBvAcvV/8Ve38dh7lBDSKBybbpnCFb9Jt1uh7F
+	 X/LlkS4S1HFElqvjM8ZD14ZcfGQJzvOl/QYILrgIRECcs09Edy5elXMSnpmYu0pb6dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427432;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796427430;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=oCIMW/od3vxoG/a7Ocs+Dgxnd9zmALOX0H2VfMwQ34w=;
-	b=PDuJypqPw4EXZVRdEGfzzdBLuJUHYbL09RkF+unrh8b2HyGKUkzh6klIMTi2ZdXOdBsR
-	 RvXIOkkF9YO5vFnhegptxUujXZYDNBki9lUM39fqv1qepb4nmBCdXogMy0AzcLb8d5nLH
-	 nszEIkdyYPkenwQ2YeP5pvZgbVvhMRdjDou9SBfB3eko6p9iCGH7HDxLpjI2xnqVw14Lk
-	 v9y3nL369Hfnx/4ak4MbaWYeqKa6hGWmyV5o8h1Hhy/Hi86kHcactvk2ko1W50tpbK6Ts
-	 a8h1tmIgA6ZeqdWYR44UaNEIk0Y7UHw2uuC3yovxmilGC9KTMjcDHbllijIx9FB23+w==
+	bh=5d1TOwaYxbCKrq1bMR2YAoBi2nRxEXftfA5jfZo39jc=;
+	b=yxWKmZ4AaeIQRdSV6YV3rQ50BLzn0jB1bF39OwBubAXRL9tYUBnCsKhN1OFieHHOvLSO
+	 B9boSlSGW2hfkP2EQ7XgPEeSYE+hLut7BlqoV70pVUn+hn4VHrFIdl9DGzpS4qSBXsVWe
+	 cveaxWG4vajroxNoCsNWvuz+WR9eIYeiV5QcCcS5ccrloqzSFxjM5x0VjPVeO6FRH/0hi
+	 bhZl8jl4tSrlhxQcQd1EnlnhoCKMgA2Ks38XabWbijWlc7GSdjf5l/0o0wZmwj8itgJCg
+	 2t3ZszFJ3pTfAeBdoisli97HnxZGNbPJQG/yKKuMA82rXxMps+ttLZfKCqofTydK8MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=debC8GIB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lyIOk1zH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7EB5606B149;
-	Fri,  4 Dec 2026 23:37:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D976606C7B0;
+	Fri,  4 Dec 2026 23:37:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=debC8GIB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4DC51F00A11;
-	Fri,  4 Dec 2026 23:37:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lyIOk1zH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D6991F00936;
+	Fri,  4 Dec 2026 23:37:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796427432;
-	bh=oCIMW/od3vxoG/a7Ocs+Dgxnd9zmALOX0H2VfMwQ34w=;
+	s=k20260515; t=1796427430;
+	bh=5d1TOwaYxbCKrq1bMR2YAoBi2nRxEXftfA5jfZo39jc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=debC8GIBgQLBkoQN2Pz2dOs4zxXPUQdXZfx05R+nF0J1YYCWWWXSbZ3JRXXt22rwZ
-	 SAPnxVAYrjBx6ckGtBIYq7w6IsykHUk9DNV/qhn2AhjkEByL1xMxkjnBiudfOTzLh+
-	 NEJl5eEGaJEAr8ROsM/ipJccimGFfB7hUyN6H2IWgoSkagZtHM026Xjqr4OM/4sY+s
-	 XUSy0n6cdr9dJ8YuMC7riFWiuT7VAEe8LlLRNBLCY3KWqE+ZNn4VmLGGJxIzI4N1MX
-	 TwIyVvWR8BanhUSXSr4p14KIzAaYy5MUdWrHPuZevjGaq5DPVm+YvEj9NmivWdUPWb
-	 U8xSmnT9Vb4tQ==
+	b=lyIOk1zH+Qx5EW1yKLXQ9DfOBexPMFfUJ/e+ohyLE2fcZULLXrELJGdQV+e4eiOPZ
+	 1dQ/0ztHmFW/NjmaV81gcZNq8NAxk68UWDDVWSIUv+TA1+zT/nkDEkoIce61+O/lsM
+	 S7h1z6Fz8MM+0WWXCMroBBmB8RZ0r7p13KLFk3aqFczZo/ygGLMmB9ug7tmoJW9sAl
+	 YRDXJLw7B2o8FiCEuOrbw5fdhI1blbDYFg6XU0OZK8SWcD8hXsMcx4l5E58vFI9Oji
+	 LTatZ/hTQjt1E3pW5kPlWlXF3d7ZJX0qi2OyhTSATt602eF8dYzEEXfF14iZ93f018
+	 rpIqqNILPfKTw==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Aaron Kling <webgeek1234@gmail.com>
+	Xilin Wu <sophon@radxa.com>
 Cc: linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH 0/4] arm64: dts: qcom: qcs8550-retroidpocket: Enable displays
-Date: Fri,  4 Dec 2026 17:36:30 -0600
-Message-ID: <179642739302.1649732.11184487377565705229.b4-ty@b4>
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	dragon@radxa.com
+Subject: Re: [PATCH] arm64: dts: qcom: sc8280xp: fix GPU peak bandwidth votes
+Date: Fri,  4 Dec 2026 17:36:28 -0600
+Message-ID: <179642739265.1649732.13813408313431980625.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261122-rp-qcs8550-display-v1-0-d513d9819a34@gmail.com>
-References: <20261122-rp-qcs8550-display-v1-0-d513d9819a34@gmail.com>
+In-Reply-To: <20261116-sc8280xp-gpu-bw-v1-1-cfffc13f2fbe@radxa.com>
+References: <20261116-sc8280xp-gpu-bw-v1-1-cfffc13f2fbe@radxa.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -68,20 +70,20 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Sun, 22 Nov 2026 15:46:15 -0600, Aaron Kling wrote:
-> This first cleans up unused / invalid backlight nodes, then enables the
-> panel for each device.
+On Mon, 16 Nov 2026 22:43:55 +0800, Xilin Wu wrote:
+> The GPU OPP peak bandwidths omit the four-byte DDR interface width.
+> As a result, the interconnect receives a quarter of the intended peak
+> bandwidth, which can limit performance under memory-intensive loads.
+> 
+> Include the interface width when converting the existing DDR frequency
+> levels to decimal kB/s.
+> 
+> [...]
 
 Applied, thanks!
 
-[1/4] arm64: dts: qcom: qcs8550-retroidpocket-nova: Remove pwm backlight
-      commit: d9f5592aa3feaf2aac574364706faa40721019be
-[2/4] arm64: dts: qcom: qcs8550-retroidpocket-nova: Enable panel
-      commit: 14a809d223bd81af8f689f56485079b9070a5a40
-[3/4] arm64: dts: qcom: qcs8550-retroidpocket-rp6: Remove pwm backlight
-      commit: c8d1b5aedffa0a7faba00b3a339d277420633aaa
-[4/4] arm64: dts: qcom: qcs8550-retroidpocket-rp6: Enable panel
-      commit: d000ff4b39c08466c3f3e35df9b3d12062aec6ff
+[1/1] arm64: dts: qcom: sc8280xp: fix GPU peak bandwidth votes
+      commit: d1b140869e055287ab19fe3eca6f242a82fb9a8c
 
 Best regards,
 -- 
