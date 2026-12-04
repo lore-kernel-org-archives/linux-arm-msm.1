@@ -1,62 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796427407;
-	b=0uIOIfUu7uCKaJOxHiLFdDOAJvMQSeA4uQ4JPc99ZAm//n9NZrAb0Shr9SYzeS5Wd+vh
-	 Y4pQWhfwbCpEctSzY8Bz8eA7XPvp445q5nTsSRaaCti7FJ2RKIb/8ZsXXKGkFiAFDSG7q
-	 X9qaa8VekDtOzS3j/rnJadQJmgtVpgYL35Akmx5JGTe2IMVrpQovmnROZ6Q8+W2g3B9+8
-	 Q9y/tXXhm3RIXbuNdA755UrTHymuNQomN5P4icAtjt0I1TFI8uRd7dStytkQ48zvaXk2/
-	 poSFStFrubwAa4vO4DcwYyAIvN3zza9bdxvzV+XhfjXPAFrePBFGvsbRN21hF7udUzg==
+	t=1796427408;
+	b=abdPixi1elR/e6lJVVK5VuOYIWFfG4WQXMSzu7vWX7xzMHfjwurTVQnWJInl11nFG7NH
+	 2WtZ7xcu99dGyxpJVRDs0ykKPM9tJNadJYiw2gZgZB+P3RKQaBUVer6LkEcgOcj8TLLTD
+	 7/KbBUoJfsvf0JZkebO8ztxpL5hueJR2MQHLik3tNxXsmZ75BLVovBEdG2Wf+KwKxe5wh
+	 kArAopZkL6Yl8U95JcVo4W8RfdJQ4KQJT3xVwHyVzsbg2dNXZzLLAPjHJhFUwNbxUZjZ4
+	 7qbv84AwRcVitmmZ0uD51mwVM4Avhk37ZN0Z5qZFnh92g9w/B8amlJJWmX3QQi6ZHMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427407;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796427408;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=gp61CSb1saqh0pTj2pMTnOQX1qhgrWC5vSEt78nx6Tk=;
-	b=UQqzjaouC7puVOzVhxJepjiX2VMN0lDAiPSLJQduZ8G9dH+XxJ9YnsZpL5hTrgrkzgSd
-	 tqOif7eIOeAxsIuk7hwH3as4XVUxb8vyfnaKGGAx3wYZaYwXsoxftP/Qs4tlU4+FTBCGa
-	 LwF0JCBlIGZe3C2x6aWV/BLgPZtKPeFYkf4/xs4+mM9dmCWupwuQiQP0s1qyvsVtK7yKb
-	 SzglcV60DY40ZA8Apo2VSdRmA1D934HLb4zOcaDt7ExMvZkD4PuwtXDtfkNNM/pWHu6uP
-	 FaMSY13lszIlMYRTaOkAUkquXJokc++eSME+tnDSAiaVRU7UNkUTFsZvoZJRnBtwcaA==
+	bh=0193eGPgyste/2qNy3UBLWXk08kYrNi0Dew9jrb7fWQ=;
+	b=G6FVocce8gmEf1kX2s6p2DwYOVyNJwjKbc4t6XDgW9jAwyrZWtKhTLmxtWlpfdqXuF+U
+	 oJr5osC/SdhVehdo0XMvjrsRry/5Pvf75XvCq/O1IxWF/r49SZZh8tJ2DO/1OvKjKsbn0
+	 SpMGiO1iE7/18yWqYZHQ2MALZFnNQsRt1mi0eI8kX4xv47fzMPQ2CnHpPHfLqpY4dn7eV
+	 V+43KgGUOrjnDZcf+JSAkq4cNLeDVE09E33E4G4uRdENUewfe/eUYPWmQYdfOXiKVmfrN
+	 DdhY1SuI7cQ0kyJ5hg+l/1jnE3qY7YdVPzi+PRvPsBdoRJmS0Qv+m7uDCDCT4bQ66aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhoiQonj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3ws+pTX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91DB6606A32F;
-	Fri,  4 Dec 2026 23:36:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEC8760A2615;
+	Fri,  4 Dec 2026 23:36:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhoiQonj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 770C31F00936;
-	Fri,  4 Dec 2026 23:36:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3ws+pTX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F18B1F0093B;
+	Fri,  4 Dec 2026 23:36:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796427407;
-	bh=gp61CSb1saqh0pTj2pMTnOQX1qhgrWC5vSEt78nx6Tk=;
+	s=k20260515; t=1796427408;
+	bh=0193eGPgyste/2qNy3UBLWXk08kYrNi0Dew9jrb7fWQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mhoiQonjGAhHjhZmPckHRZMdrgkPEOpHkTSZkX+zwFljPKXHtwNTc2JErRiTviWPi
-	 xEoBGbkOuV8AmjisicSbWijes9US4oKUKMBvd96ZkA2m5gtOMUFcAepcrY2fcXT1qC
-	 XZ+51HB02AI3I6dynBVJh8CoXwZ57aLdUyNZSjeWlGzz9T4qGUkp9U0rECrpdMaJxV
-	 sMWo1eal2dDoskcKne6Dn3yR7sxfZ8Cp+KDJa1UbweyFySuXzSmEN4E596AyUA55K7
-	 3LVQiOyQvNUCENUVC17WKxU9yKmsmm8bwqCwATHpKVUsgjfNDiGSUMOCXDKozYK/4a
-	 x53EPLN64Wy9Q==
+	b=U3ws+pTXRS7OpvnZlMeMfr4L/aLU1SfJi6yxZXJJM9QTcY56P4F7zzkvPGrUIDLwF
+	 K+HssSrpTBrLgmnnCnFbbDmoXzS9YhsGGY6PMhV5XRQmIEq9Dy+JVcyUrtZVU1XmSJ
+	 1Nh135a3jjVsdeol2HNhYArVDelL6bTlfCuMR/zrBOtXpOEDeQDu/qtawX8lKzkHTa
+	 rrUJ44sTvDNm9kQBZnbiE5wpXWVDoXNVOz0SIOetYxMX60W5As2l9TmbZ4qVI7XFK1
+	 BdJFj/tC28mTj91m/bkX+N6qdCOiEpMG6rwoTzvKAErL/OVvICpQHjFB4EKECQ+/LB
+	 nM9JM+yaVNweQ==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Fabricio Akio <fabricioakio@gmail.com>
-Cc: Rob Herring <robh@kernel.org>,
-	Craig Tatlor <ctatlor97@gmail.com>,
-	Taniya Das <taniya.das@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org
-Subject: Re: [PATCH] clk: qcom: gcc-sdm660: Use floor ops for the QUP SPI clocks
-Date: Fri,  4 Dec 2026 17:36:07 -0600
-Message-ID: <179642739343.1649732.18114426051226675212.b4-ty@b4>
+To: Souradeep Chowdhury <quic_schowdhu@quicinc.com>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Elson Serrao <elson.serrao@oss.qualcomm.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>
+Subject: Re: (subset) [PATCH v3 0/3] arm64: dts: qcom: QCM2290: add the Embedded USB Debugger
+Date: Fri,  4 Dec 2026 17:36:08 -0600
+Message-ID: <179642739316.1649732.2402152565708136329.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261203-sdm660-qup-spi-floor-v1-1-4836670e274c@gmail.com>
-References: <20261203-sdm660-qup-spi-floor-v1-1-4836670e274c@gmail.com>
+In-Reply-To: <20261124-qcm2290-eud-dts-v3-0-b3e5af3701e7@oss.qualcomm.com>
+References: <20261124-qcm2290-eud-dts-v3-0-b3e5af3701e7@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -70,21 +73,25 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Thu, 03 Dec 2026 22:29:17 -0300, Fabricio Akio wrote:
-> The QUP SPI driver sets each transfer's speed as the rate of its core
-> clock, and the SPI core takes that speed as a maximum. These clocks
-> round a request up to the next rate in their table instead, so a device
-> whose spi-max-frequency is 26 MHz is clocked at 50 MHz, the rate after
-> 25 MHz.
+On Tue, 24 Nov 2026 18:48:50 +0100, Igor Opaniuk wrote:
+> Describe the Embedded USB Debugger of the QCM2290 and enable it on the
+> Arduino UNO Q.
 > 
-> Use floor ops for them, as is done for the SDCC clocks.
+> These are patches 2/5, 4/5 and 5/5 of the v2 EUD series: the binding
+> (the "qcom,qcm2290-eud" compatible and the "qcom,tcsr-reg" property) and
+> the DTS, split from the USB driver patches as Krzysztof asked. The
+> driver change that writes the register named by "qcom,tcsr-reg" is in
+> the series "usb: misc: qcom_eud: add the QCM2290 Embedded USB
+> Debugger", v3 [1].
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] clk: qcom: gcc-sdm660: Use floor ops for the QUP SPI clocks
-      commit: 4c2e4f42d53e425b90f07dc4c78e7b89aa2e0081
+[2/3] arm64: dts: qcom: agatti: add the Embedded USB Debugger
+      commit: 6896bfc7354f5c8184260dd55f0c9ea2f44e6a5d
+[3/3] arm64: dts: qcom: qrb2210-arduino-imola: enable the EUD
+      commit: 00ab939908211c3de17c0fa6ecddf050840c7dd3
 
 Best regards,
 -- 
