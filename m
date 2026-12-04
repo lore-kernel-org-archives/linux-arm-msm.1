@@ -1,65 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413351;
-	b=gG3yzyW9ccD5GrBjY8Z1bHQsSup1TgEGSqeH1teJgjRIbd7qgFmMVunQd7GnhoDdCO0g
-	 ZuzM9ERt5Rt/qiVdYszoXTVxGHtX7sHDrmG2NN/Z6fTD6w44n1orZR0Bv1AQJTUjuhSBn
-	 JidyzZ4mlmN/l5BNo3RLOliaVxwgWo1axkKx9mPYmV8P6Dzq8C1JShtv4jmupBnsP8cK5
-	 GgsVC6PtOGTljR8kq8xL0mujN40sBO3tm1/vx4uPPqR0JhgkLckQWxHrvv2O4EwUaTBDs
-	 MDHnP5WBkHdqUVkt75h07yLu9qTux4PgJiFles9KUaLltQoBS7tl9XT9NICs2YJXUEQ==
+	t=1796413356;
+	b=cY094S/09bjL0u2JIf5vzE6RAKxnCJaIsGbZTfmrtxT/AGU69p3u7i6ZBN+zoBom0zrX
+	 s2EIz/ccv8r3KODsZiXQY5OhXqNou0CTPhLzLo6foJ/U2c24FyaFG2OdBDJvCv88Schl8
+	 B0laRH5LXOIb7VPenCzFUsFiRzYW0RxbD783WVTmXQ72V+5CUxTi9V0v8SoSmCsb0vR0w
+	 yi18RodO1AprY+ww8z5jeELwVFofWuPOHuWCeo6FjR3DdJq4QfIe6yQDWpgiph8ixcjJ7
+	 my7thLbk+FXPG/x/r6h0c5hKGGcz33eEjmmRiIdm/6b9db6YyZktfZlAmTYdZ22Lhxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413351;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413356;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=VUo2JF3B9t0fZOWtUB0LudST2u5qNbDKkB7Sy+JIWMU=;
-	b=CNGB9f+4rV2FQeTlQF6xPXGwBrLC5yar1P2rLNVTrt3cwvG1DWv4xJ0Nkn3tBuZQ9Rxl
-	 tE3N7WPuO1CelA0lImb6MI8rjui/VxzHKkLzLJzAo4mOH9mLcSK67J3zvZGhKKHkCP6bv
-	 ryEq9Ru47Z8lo5mSsPex+0ZnNmn0kANqTwBDQIM6BfUtH/tRXq9nsm8h/LdgPJvxk7B+P
-	 6xUIdcGovSy+DXdO0iOiJMDxAQSUGgOVGy7pDV7oAgiidAkqLZeUwDMjfEvq5Wq0mYYFU
-	 ZSoW4w6HYhUaHw5Z4Ug5y+G9WvLYD8bI5uDLCPaKLaKN0fix6how9P/R7tcWTzA/Y1w==
+	bh=QPXu+GWu3sWfdZJAa9vNDuxESmiglW/eafVaAHoQq+w=;
+	b=DgwkamGJHWOHarpT6hGmTmMyNQ835HwYzBcraJynyTmTJZS4tcKaXtpb3LBoKGBsp80O
+	 xs1DsQRpqPgw9/PQBGjv+tBM0EaogWvJAndYO8HPgkwGA93PNPB3WcdmSNVLH1IRYcTmB
+	 fRPLSmd66AcdZYTqV99nNpWthwSuHIVTsBBdWenz4On0xXh87aLO0dcpe5a4c5Bb5ys4K
+	 WjXJ4WNBJ7xDPCVPwd6aVqrjH3N0ase3nqZSZLnKl3vGP30UcUAWyzhYgTnSDUx9dgOn4
+	 ecwoQk7onG7l1SBuquS3kA0Gw6YRlIJ00pTlzwXWMS7lgzwOWY/Q4Pew7fhwV0XosCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oCJRRDZD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M1b44Aey;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50906606A32C;
-	Fri,  4 Dec 2026 19:42:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F85F60A2627;
+	Fri,  4 Dec 2026 19:42:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oCJRRDZD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D54B81F00936;
-	Fri,  4 Dec 2026 19:42:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M1b44Aey
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F6991F00A1B;
+	Fri,  4 Dec 2026 19:42:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413350;
-	bh=VUo2JF3B9t0fZOWtUB0LudST2u5qNbDKkB7Sy+JIWMU=;
+	s=k20260515; t=1796413356;
+	bh=QPXu+GWu3sWfdZJAa9vNDuxESmiglW/eafVaAHoQq+w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oCJRRDZDbMIKrtm8FE7xy+VuVC0xwiPud0vKarGhfYoxUXz74137PF4j90PkuepkG
-	 EMyVrbHaxHFosHmEYNL0TX5g5OSsTp6haLaa1OYKg6vE1PrAzFvlOkTmZlYXjUfaDp
-	 vXkb2HzapFQL/BWfUnDGRNt5jmPyYfoyl93BwfolR+BuqQIWe2S0ed2A9gUlFY4TDj
-	 sFsSsWlVC45CEeW1cz61ay7rWeqRoBN/auA8DsDmjrGAp6VjSqKk/RX4ziJpqzWKVu
-	 p+RusNVf1C1jzE01Yy3Rb1FY4Nw1A8+EDPb4EH0GmD6jIZOwAy8que8XJDixBLTuYW
-	 SeUsmdL77bCog==
+	b=M1b44Aeyb77BCqpvjInaTLdbZAuLYtC54MUf33IkWeuiyE55KR+tnunQZHkdErNut
+	 c6z+KT/XCtMnjYviQwxX0M5XzSWC7PDr+OjKJaI37PEL4CC6+L0yyVP4gSryDCPXpS
+	 aJ10MbC/WoLDD1/FjDiSoffekfI/I0Vo0FKgiuLKK3BhwfmjBN3+8iTgLiMG3uoJ3N
+	 TAmN0rMwFAwP0aMaDew42IAS1zM/T7nRmLrzJy2IGhF/qyTBjgM9JsrPKk1QT+bu33
+	 9gaQ2dNWvlw4z+2ntseDqF4aDcL6wcqCuvx2sjiPgrKnY/+fSnBV7MFyvdL+9fY/hS
+	 0j79K0Cmo02zg==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Stephen Boyd <sboyd@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>
-Cc: Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Taniya Das <taniya.das@oss.qualcomm.com>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] clk: qcom: gcc-eliza: Use retention for PCIe power domains
-Date: Fri,  4 Dec 2026 13:42:05 -0600
-Message-ID: <179641334340.1124094.5813334646139021365.b4-ty@b4>
+To: devicetree@vger.kernel.org,
+	Kaipeng Zeng <kaipeng94@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org,
+	conor+dt@kernel.org,
+	krzk+dt@kernel.org,
+	robh@kernel.org,
+	abelvesa@kernel.org,
+	konradybcio@kernel.org
+Subject: Re: (subset) [PATCH v6 0/3] Add device tree for Acer Swift Go Pro AI (SFA14-11)
+Date: Fri,  4 Dec 2026 13:42:11 -0600
+Message-ID: <179641334375.1124094.3483869838963258932.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261011-eliza-pcie-gdsc-retention-v1-1-9349dba7e0b6@oss.qualcomm.com>
-References: <20261011-eliza-pcie-gdsc-retention-v1-1-9349dba7e0b6@oss.qualcomm.com>
+In-Reply-To: <20261030064149.14736-1-kaipeng94@gmail.com>
+References: <20261030064149.14736-1-kaipeng94@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -73,20 +68,20 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Sun, 11 Oct 2026 22:59:35 +0300, Abel Vesa wrote:
-> When resuming from system suspend on Eliza CQS EVK, gcc_pcie_0_gdsc
-> gets stuck off when powering back on, preventing the system from resuming.
+On Fri, 30 Oct 2026 14:41:46 +0800, Kaipeng Zeng wrote:
+> The work started with x1-crd.dtsi as initial template.
+> HDMI refers to ThinkPad T14s.
+> Bluetooth refers to x1-crd.dtsi from the ubuntu-concept kernel [1].
+> PWM brightness control refers to Ratizux's GitHub repository [2].
 > 
-> Use retention for all four PCIe GDSCs, as on SM8550, to preserve their
-> state across suspend and allow the system to resume.
-> 
+> Tested on linux-next (next-20261027: 151a134a) / Ubuntu 26.04 LTS.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] clk: qcom: gcc-eliza: Use retention for PCIe power domains
-      commit: 06a90c2879a9e04294a37baebfc768c3ab338d83
+[2/3] arm64: dts: qcom: Add support for Acer Swift Go Pro AI (SFA14-11)
+      commit: 7bde0047368525887368ddf112ab590d2da6ea45
 
 Best regards,
 -- 
