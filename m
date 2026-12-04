@@ -1,86 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796424169;
-	b=snjnhFAexIRZvRT7Y/JBmxa4G3W/8eDWJHUBgfJoENKXm3UInzsY4Ex6vr1mZxKaEGTT
-	 SFbfZCqkNCAVmWgMHYNqkypJfcSc/hM1+aLbRI3kw+Si8fo1L2noHLg5rGJg7oo97VBsW
-	 bkCzs0D7gWh693RSE4RspNH4Y6DLqALn8nTLfDmknTGz7slnZ0W7hOKAvRsqpzz0ljDW+
-	 awQWrR7yv7j7kH1qsW2xdWUuLtJLSxcTzKnyGN4y6bU2OhLG77atG7uTSfebX2PK2DuVa
-	 tQMQ0nzSO3UR/Tyhm3hb2l/Hbv49UQfVgdRcrqm2sgQk5s3flF1bcthpm4EpSEPwKlQ==
+	t=1796424879;
+	b=4XO6IYde8Kum/JVK5KwsmtoORQJDCnM4yq571BpRUjj11K0ZDtYo2R5U6KOgD33ovfp4
+	 bOgiKDq5CqmU6TqwwmIMibkIcDgvqdScywuYLpdQyxHLf6isI6JL1pYpnlu3bnok81mz+
+	 Z0zue495JUg65vzD/CbNPhA2dHItMpEIPMIxpg4E6Fse0MpxmacwtrVChHW24dZxuHvua
+	 +H86Ymzt2guPXG++Hfty5ijR58V+xk7ilxOkW23J8P1Hq8/nvVRJ27IXZN83fnxscJvO0
+	 VmRJzysJAX+8ASctcMoVyCJMiiUqNJtJeP58qWgo8kPvso9VXXFSs1OCgwRME5M+4mA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796424169;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796424879;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=48GkOHqexmMHYRBFQDSPm111I1QJcIH96x2+dGq/G0c=;
-	b=tzqssN26udE5VxeP086bujUfDBBwlc/D6BhlAUHYF9UGw28tWCYEm2MHusRKFF1erlHP
-	 llm1kl//yzCZnBHIEqqW6nXc69TtOustX4RrT5ddx1nE6HFEWtz46VTeisFAw8gRSXwrR
-	 dt5q4mSwTtAgsPMYg/6SsstuQ0VuTBIhtxcVXGBeJ9/j0EdGZnWAdgqOzToPMbf6fDnBR
-	 x3R7NRT6FYFDKECJ9dUOsZAsapKXKDyUhyuvOyLY7F9jm1kSu/bBJ9sguWtINInbVVp0o
-	 gYoOqUFPR/7lBiVIzI9xb98kHnfOas1IqEv9PMTi1tCfr6nCEw4KBwaXpHKSmJ4r6gw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=+/GFTgTACE4qvKF4sWjOGt2V2zv1B9GJqd0es8LrULY=;
+	b=BZVbNdhjOSyesLD8myKOJofp6nDsogcq9hT65SCiNh5i3aFcOvThXNRBGLHqC0AVqX9d
+	 yT0nHFiWJ3jcfX8xoQ8Ol1ZhXK7egd+Ox1fDaZ7+IyiYPYTIyavyd8Mdo7oGPXTJIYr6W
+	 c54aCpCHlD4mokWpgF7RCQhhWqOT/bVutOV2SmfDmohzKkD50SiZTNd70uLMnpDjgEYDk
+	 VVZfW4vRkIiQ8Zwd+sdEcS1UeRfQIP7kwtLmofhk5i71UlvxB1XhOfQuzi7RXxV4dSLjO
+	 FthwL35NTS3aYkPqyOM3xd35BCVkWTGk7D7vAGgfCBSMsAhpCAeVyLSX7bEbW4sz9Qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=u+Oag4YA;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dmarc=pass header.from=ieee.org;
+	spf=pass smtp.mailfrom=ieee.org;
+	dkim=pass header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=R6ssUCk0;
+	arc=none smtp.remote-ip=209.85.219.49
+Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13DDD606A32F
-	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 22:42:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13DDD606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECDC2606A330
+	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 22:54:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECDC2606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ieee.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ieee.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=u+Oag4YA
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so11789595e9.3
-        for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 14:42:48 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=R6ssUCk0
+Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-921e1922e92so12749116d6.3
+        for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 14:54:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796424167; x=1797028967; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=48GkOHqexmMHYRBFQDSPm111I1QJcIH96x2+dGq/G0c=;
-        b=u+Oag4YAkcr18XF0BaFWeYTpY/3IWAq4DmjRvjuREEvCAoqiu3adyYmK0pDvgc80EX
-         WMsYOWdC6Bk5F7fZ3FSaCt0VIOQUg5CkSLg82Rnnn1j2WlWnV67vaGlUHhh0uUEpYKwd
-         lq0IcZ8eXtkQmz6mxHIrOP8J2lzXupv1NtfqoCMNdKdS9HvFtohJsCg33c7/Z7GP9/8l
-         UPE7ZEXMcUK3zstKh0SD7BJN1r2kV+FRhmdOaCvOxwONqpioaSVXZEuo95n8htKPC9Ox
-         rj1hZDS58Z3q+QRGrEiBIssRDB75k+4kxgGJD8HA+cwUzRyGulzbUoWPsPtc9osnVK2X
-         nfSA==
+        d=ieee.org; s=google; t=1796424877; x=1797029677; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+/GFTgTACE4qvKF4sWjOGt2V2zv1B9GJqd0es8LrULY=;
+        b=R6ssUCk0UhQi0nfMtYlDdzTcvhf5qi7Ls7NLaELul9xmqeOTyO5Fe4GP6zTt4AZBF0
+         1hACFLA3bhUDnBhAJMCcGA9xRhaq+SPmGRwW4H//15rCARxoqhhAjO3NhX4f7kA589wr
+         kBsXpadgHR1Tc3ZgSCo67msYuiZQMDNEIt8+k=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796424167; x=1797028967;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796424877; x=1797029677;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=48GkOHqexmMHYRBFQDSPm111I1QJcIH96x2+dGq/G0c=;
-        b=a8mKXVy17MDgam0oclZFWOrB7cf9etkYFqWXQ4jz8AjVsJFxxfD3THKd0KP2UdpIF3
-         z+D0K5OsuBxAHi6uw/D8dTJwHbzRJROkgcHo3YG9NAX6y7C+LDbzqfa6CdYRAMkU8ThB
-         2C/PI0Mv8QY67URAkgWn0pFlZnhqpt4GbggVCQRd/N1K7QfbenbvpN6xJA/OQrPb8oCc
-         umn6EdaMRD20D0YkdBeEbAmvXgB5Y4iSZEsKo+Yem8sFkRcCeMuVFUojmZOHHARvHmVO
-         EpdhhUUQVkfcgle4C0YccAWK0MgzDFwt6IvtPKj1nZ6bEieait6RoYxhL2VbFjt4YI4r
-         oEEw==
-X-Forwarded-Encrypted: i=1; AL+hErEjIaf0CROxZea1dXtoXFRhwUb6QtycjF2iMj668Z8Nyv6wqeLy345dUXc303aFZgD6AGhWdmPHMAW/wXbd@vger.kernel.org
-X-Gm-Message-State: APuU4Z88NXglCCC+LFrs6S1FYek5IHA9npjtFyngD/oFW3Epj6uvqg5M
-	390ZuiP6Z2CMjyxOLQ4mjvAYZQImuzDCjxkjCzHDQSqKihOV5GzI1t7CqShHKdA2BTI=
-X-Gm-Gg: AZFdTZeiXdj6t5QtvfudTYpmQjSXoNGUxRjCGCWsHabysINdpDErSQxgxkFjVmzl2d7
-	MWxU6nAy4tbdCcw4PNXKQZ4v7XiPjnz4eWFGY0mj2EhNQwZMrt7vHCO7ZoSJltvdpGESAMJSXZM
-	QSMMuEq5W+aPxI8Cj/WZ4T6dq0iEt/DBG42syOwhrcf99r3xXeaMIh+rHhQmYTYKBNy5lutSiGo
-	k4DlwuoWl5c58R7t8hetwfkmgX+0lVO/KUe0MpetIn+bMZIoy4OsHbXRPwReochBNirafIGDaqe
-	/Xlvam8bqldJRV0lGzm13Y2vDXoVJrs+lFFKTrGEyGgXdBBsQWlnAswyac5nBU2Fx41a5hWEi93
-	mdOdzHWuCceyOm8fFvMcVJNSK08diGJnbXENfnDb5lyBQCP61KwRp8yjFeLWJUxL0ieauiHGafg
-	/A44Dn8reWmmmOWTDQuOA6UN3A8fVhBTNNzKzfwEEkYnTjDLJHmOOuuu5kA8fI1EqLcMS2si26m
-	oUzSpQA8eH774kVRdEW2RsAH8Unlk7+jBM/BZJxYExUn9MULyilT5XEhxCu2fpQj8ngVT5uiN1i
-	ecqSMUMu1mXwYYHuAKaejUJOwaK3tF7Uxc+1Yf/i
-X-Received: by 2002:a05:600c:a0c:b0:4a5:1cf1:b7bd with SMTP id 5b1f17b1804b1-4bbeb8c97camr67023875e9.16.1796424167408;
-        Fri, 04 Dec 2026 14:42:47 -0800 (PST)
-Received: from [192.168.0.167] ([51.37.247.239])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe21895edsm180852025e9.15.2026.12.04.14.42.45
+        bh=+/GFTgTACE4qvKF4sWjOGt2V2zv1B9GJqd0es8LrULY=;
+        b=F6dElwd0kgZhX15HOSpFaDgfo6AqmzUIr/U3IEtBYHpUj6rFpGt0ezrIwhxQk9tP8x
+         FX/7FrOoyoWqVSuwuVl8ScqPrJueG+mRWKZap/ok9qg/c7KH8p3kVOb7n8b9vDQZ4Dux
+         S7zwo21qTDS3TyyBNTxdcFsWPVwq5nAnpU0Y3O73El5ERS006n0jWtVopDYHhIJ+xAhe
+         M1EdBoIMsUU4rYUyGvPVCIb6JJx12T84/pbcbgzAaXqznuh8mZ10sFX92yQJgONNopbv
+         bk1VLsLC65KZ4wR+hpJpRU1eSLTfWMGhlp6tMVEPQ8MsOTNmi9uumes5eXPyn4qvJJyv
+         zZTw==
+X-Gm-Message-State: AB4q+uE5eVb1DzYjwMvCjNV49uUqZBZAkG3uhqUQ8YTvkR18IgJ00dLH
+	aTNRU09BktjdLdoGbpO+z/S3UAysb00chkbH7bLc5wyX0UrmLHEEut+kzvvyVCvSSA==
+X-Gm-Gg: AZFdTZd8rY8v//tUQhym4RIZjsj+ZjCNQl6QWm3TbvC6QYGxbmxqWPMWR3NpYbsHh2o
+	GcoPRwLFwf58UTUFKN6A33td980Tz4CfkqdyHm7qzH7Ty5qvOtgL6PhJzzLNfB7yOWOlejX8Vwv
+	RreANAQi1Ji2/KCW2MV+pFBwk21gUbUOJrkzg4iEC1CxP+2niAk6RE0MwnNd0bV3XkMlcCjbMlY
+	Ru0JM31Iip69vXIb5X0NRn62DCO7EnXsf760ZPG4+TCBeJH1+vntCn6b+WQvKz4Zkyt+KCY9f9F
+	SC+q6FGgeKW4/j7QADkIz119FJat0JlE5V1TZYisaiJxQZKyhb5qg33/ZSLtw/ITexdHhSkUP/x
+	A8kjG4NKqgn0HDr9R3LRzDQTfVPRTob8I1QeMn5ECLdR+Fix3xm54/mM0EVBS8XQH6ipk3LwIIG
+	GBnBgsO0fzpmwF0LXm4xG7f/9rLDHVV1sw4TBL10dCnMRzYebFz7L0l5ofm6lPQZQFwwUMjxlia
+	FvNjJMzVdtEbwQXFg5tHSSHq3f4GPsVVMfTz41ZHiZ6h2m8HZpob3BBgrWEiNgyHlfaju9sFllR
+	NHgaWCOaMQMJUGlid7MAxgje/j8=
+X-Received: by 2002:a05:6214:f22:b0:921:2245:73c2 with SMTP id 6a1803df08f44-921e267e9cfmr55970596d6.20.1796424876847;
+        Fri, 04 Dec 2026 14:54:36 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.googlemail.com with ESMTPSA id 6a1803df08f44-921e8d35af6sm17869196d6.16.2026.12.04.14.54.35
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 14:42:46 -0800 (PST)
-Message-ID: <ab5b9790-26f7-4cb5-a278-5f54657e36b9@linaro.org>
-Date: Fri, 4 Dec 2026 22:42:44 +0000
+        Fri, 04 Dec 2026 14:54:36 -0800 (PST)
+Message-ID: <6bb44016-c84c-473f-89db-ff296241a0b3@ieee.org>
+Date: Fri, 4 Dec 2026 16:54:34 -0600
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -91,53 +88,310 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 1/3] clk: qcom: gcc-msm8953: fix csi_phytimer_clk_src
- 100MHz parent
-To: Hikmah Gumelar <hikmahgumelar@gmail.com>,
- Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>,
- Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Cc: =?UTF-8?B?QmFybmFiw6FzIEN6w6ltw6Fu?= <barnabas.czeman@mainlining.org>,
- Tuan Kiet Huynh <huynhtuankiet33@gmail.com>, linux-arm-msm@vger.kernel.org,
- linux-clk@vger.kernel.org, linux-media@vger.kernel.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
-References: <20261204-xiaomi-tissot-lkml-v6-v6-0-385bf76f42d5@gmail.com>
- <20261204-xiaomi-tissot-lkml-v6-v6-1-385bf76f42d5@gmail.com>
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Content-Language: en-GB
-In-Reply-To: <20261204-xiaomi-tissot-lkml-v6-v6-1-385bf76f42d5@gmail.com>
+Subject: Re: [PATCH net-next 2/3] net: ipa: add IPA v4.1 register definitions
+To: robertijtsma@gmail.com, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Alex Elder <elder@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261125-qcom-ipa-sc8180x-v1-0-48a889acbe6b@gmail.com>
+ <20261125-qcom-ipa-sc8180x-v1-2-48a889acbe6b@gmail.com>
+Content-Language: en-US
+From: Alex Elder <elder@ieee.org>
+In-Reply-To: <20261125-qcom-ipa-sc8180x-v1-2-48a889acbe6b@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 04/12/2026 13:49, Hikmah Gumelar wrote:
-> The 100 MHz entry in ftbl_csi_phytimer_clk_src selects P_GPLL0_DIV2
-> with a divider of 4, leaving gcc_camss_csi0phytimer_clk stuck off on
-> MSM8953 platforms.
+On 11/24/26 5:01 PM, Robert Ijtsma via B4 Relay wrote:
+> From: Robert Ijtsma <robertijtsma@gmail.com>
 > 
-> Switch the 100 MHz parent to P_GPLL0 with a divider of 8 (800 MHz / 8 =
-> 100 MHz), matching the downstream MSM8953 GCC clock table and verified
-> on MSM8953 hardware with CAMSS CSIPHY enabled.
+> Add the IPA v4.1 register table (ipa_regs_v4_1) and map IPA_VERSION_4_1
+> to gsi_regs_v4_0 so SC8180X IPA v4.1 hardware can be driven by the
+> Qualcomm IPA driver.
 > 
-> Fixes: 9bb6cfc3c77e ("clk: qcom: Add Global Clock Controller driver for MSM8953")
-> Signed-off-by: Hikmah Gumelar <hikmahgumelar@gmail.com>
+> Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
+
+Sashiko did a really nice job doing comparisons and asking
+about certain differences.  I haven't looked very closely
+at what it asks about/comments on, but they seem like the
+kind of thing I'd want to know.
+
+I don't have access to the Qualcomm documentation that
+would allow me to verify that you got all the right
+register offsets and bit positions and field widths.
+
+But of course you can find your way through these downstream:
+     drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_reg.c
+     drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_reg_i.h
+I don't verify all your bit positions and field widths, but
+I have confirmed all the register offsets you use and they
+match the downstream code.
+
+It would be very helpful if you would refer in your patches,
+somewhere (maybe in the cover page?) the downstream source
+code you used as a basis for what you do here.
+
+Overall this looks good, but there are a few formatting
+issues I point out.
+
 > ---
->   drivers/clk/qcom/gcc-msm8953.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
+>   drivers/net/ipa/Makefile           |   2 +-
+>   drivers/net/ipa/gsi_reg.c          |   1 +
+>   drivers/net/ipa/ipa_reg.c          |   2 +
+>   drivers/net/ipa/ipa_reg.h          |   1 +
+>   drivers/net/ipa/reg/ipa_reg-v4.1.c | 475 +++++++++++++++++++++++++++++++++++++
+>   5 files changed, 480 insertions(+), 1 deletion(-)
 > 
-> diff --git a/drivers/clk/qcom/gcc-msm8953.c b/drivers/clk/qcom/gcc-msm8953.c
-> index 8fe1d3e421440c42e50fdee1ccfc8cc91794707e..8aec5600e8375752a7882f15fb978bad5309da28 100644
-> --- a/drivers/clk/qcom/gcc-msm8953.c
-> +++ b/drivers/clk/qcom/gcc-msm8953.c
-> @@ -964,7 +964,7 @@ static struct clk_rcg2 csi2p_clk_src = {
->   };
+> diff --git a/drivers/net/ipa/Makefile b/drivers/net/ipa/Makefile
+> index e148ec3..2420af0 100644
+> --- a/drivers/net/ipa/Makefile
+> +++ b/drivers/net/ipa/Makefile
+> @@ -2,7 +2,7 @@
+>   #
+>   # Makefile for the Qualcomm IPA driver.
 >   
->   static const struct freq_tbl ftbl_csi_phytimer_clk_src[] = {
-> -	F(100000000, P_GPLL0_DIV2, 4, 0, 0),
-> +	F(100000000, P_GPLL0, 8, 0, 0),
->   	F(200000000, P_GPLL0, 4, 0, 0),
->   	F(266670000, P_GPLL0, 3, 0, 0),
->   	{ }
+> -IPA_REG_VERSIONS	:=	3.1 3.5.1 4.2 4.5 4.7 4.9 4.11 5.0 5.5
+> +IPA_REG_VERSIONS	:=	3.1 3.5.1 4.1 4.2 4.5 4.7 4.9 4.11 5.0 5.5
+>   
+>   # Some IPA versions can reuse another set of GSI register definitions.
+>   GSI_REG_VERSIONS	:=	3.1 3.5.1 4.0 4.5 4.9 4.11 5.0
+> diff --git a/drivers/net/ipa/gsi_reg.c b/drivers/net/ipa/gsi_reg.c
+> index e13cf83..bad9fc8 100644
+> --- a/drivers/net/ipa/gsi_reg.c
+> +++ b/drivers/net/ipa/gsi_reg.c
+> @@ -96,6 +96,7 @@ static const struct regs *gsi_regs(struct gsi *gsi)
+>   	case IPA_VERSION_3_5_1:
+>   		return &gsi_regs_v3_5_1;
+>   
+> +	case IPA_VERSION_4_1:
+>   	case IPA_VERSION_4_2:
+>   		return &gsi_regs_v4_0;
+
+It's nice that the GSI registers are the same.
+
+>   
+> diff --git a/drivers/net/ipa/ipa_reg.c b/drivers/net/ipa/ipa_reg.c
+> index 30bd69f..06dffc0 100644
+> --- a/drivers/net/ipa/ipa_reg.c
+> +++ b/drivers/net/ipa/ipa_reg.c
+> @@ -114,6 +114,8 @@ static const struct regs *ipa_regs(enum ipa_version version)
+>   		return &ipa_regs_v3_1;
+>   	case IPA_VERSION_3_5_1:
+>   		return &ipa_regs_v3_5_1;
+> +	case IPA_VERSION_4_1:
+> +		return &ipa_regs_v4_1;
+>   	case IPA_VERSION_4_2:
+>   		return &ipa_regs_v4_2;
+>   	case IPA_VERSION_4_5:
+> diff --git a/drivers/net/ipa/ipa_reg.h b/drivers/net/ipa/ipa_reg.h
+> index 61b7c44..8bf908e 100644
+> --- a/drivers/net/ipa/ipa_reg.h
+> +++ b/drivers/net/ipa/ipa_reg.h
+> @@ -631,6 +631,7 @@ enum ipa_reg_ipa_irq_uc_field_id {
+>   
+>   extern const struct regs ipa_regs_v3_1;
+>   extern const struct regs ipa_regs_v3_5_1;
+> +extern const struct regs ipa_regs_v4_1;
+>   extern const struct regs ipa_regs_v4_2;
+>   extern const struct regs ipa_regs_v4_5;
+>   extern const struct regs ipa_regs_v4_7;
+> diff --git a/drivers/net/ipa/reg/ipa_reg-v4.1.c b/drivers/net/ipa/reg/ipa_reg-v4.1.c
+> new file mode 100644
+> index 0000000..75f47b2
+> --- /dev/null
+> +++ b/drivers/net/ipa/reg/ipa_reg-v4.1.c
+> @@ -0,0 +1,475 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +
+> +/* Copyright (C) 2022 Linaro Ltd. */
+
+You should probably update at least the date on this copyright.
+
+> +#include <linux/array_size.h>
+> +#include <linux/bits.h>
+> +#include <linux/types.h>
+> +
+> +#include "../ipa_reg.h"
+> +#include "../ipa_version.h"
+> +
+
+In the downstream code, if a version of IPA does not define
+entries in an array (such as in the ipahal_reg_objs[][] array),
+the definitions should use the ones for the immediately *lower*
+version number.  So for IPA_4_1, the values in IPA_4_0 should
+be used.  (I think you know this, but I'm stating it for the
+benefit of anyone who doesn't know.)
+
+> +static const u32 reg_comp_cfg_fmask[] = {
+. . .
+
+All the same as IPA v4.2 here.
+
+> +
+> +REG_FIELDS(QSB_MAX_READS, qsb_max_reads, 0x00000078);
+> +
+
+I'm pretty sure IPA v4.2 is the only one that defines the
+FILT_ROUT_HASH_EN register.
+
+> +static const u32 reg_filt_rout_hash_flush_fmask[] = {
+> +	[IPV6_ROUTER_HASH]				= BIT(0),
+> +						/* Bits 1-3 reserved */
+> +	[IPV6_FILTER_HASH]				= BIT(4),
+> +						/* Bits 5-7 reserved */
+> +	[IPV4_ROUTER_HASH]				= BIT(8),
+> +						/* Bits 9-11 reserved */
+> +	[IPV4_FILTER_HASH]				= BIT(12),
+> +						/* Bits 13-31 reserved */
+> +};
+> +
+> +REG_FIELDS(FILT_ROUT_HASH_FLUSH, filt_rout_hash_flush, 0x000014c);
+> +
+
+. . .
+
+> +static const u32 reg_flavor_0_fmask[] = {
+> +	[MAX_PIPES]					= GENMASK(3, 0),
+> +						/* Bits 4-7 reserved */
+> +	[MAX_CONS_PIPES]				= GENMASK(12, 8),
+> +						/* Bits 13-15 reserved */
+> +	[MAX_PROD_PIPES]				= GENMASK(20, 16),
+> +						/* Bits 21-23 reserved */
+> +	[PROD_LOWEST]					= GENMASK(27, 24),
+> +						/* Bits 28-31 reserved */
+> +};
+> +
+> +REG_FIELDS(FLAVOR_0, flavor_0, 0x00000210);
+
+Are you sure IPA v4.1 has this register?  I don't see it in
+the downstream code, and I can't check the documentation.
+(If you read it and it reports sensible values, I'd trust
+that it's there.)
+
+> +
+> +static const u32 reg_idle_indication_cfg_fmask[] = {
+> +	[ENTER_IDLE_DEBOUNCE_THRESH]			= GENMASK(15, 0),
+> +	[CONST_NON_IDLE_ENABLE]				= BIT(16),
+> +						/* Bits 17-31 reserved */
+> +};
+> +
+> +REG_FIELDS(IDLE_INDICATION_CFG, idle_indication_cfg, 0x00000220);
+
+I concur, 0x220 for the IDLE_INDICATION_CFG register is
+correct for IPA v4.1, while 0x240 is correct for IPA v4.2.
+
+. . .
+
+> +static const u32 reg_endp_init_hol_block_en_fmask[] = {
+> +	[HOL_BLOCK_EN]					= BIT(0),
+> +						/* Bits 1-31 reserved */
+> +};
+> +
+> +REG_STRIDE_FIELDS(ENDP_INIT_HOL_BLOCK_EN, endp_init_hol_block_en,
+> +		  0x0000082c, 0x0070);
+> +
+> +static const u32 reg_endp_init_hol_block_timer_fmask[] = {
+> +	[TIMER_BASE_VALUE] = GENMASK(31, 0),
+
+Please align "= GENMASK..." the above with all the others.
+IPA v3.5.1 included this comment too, which might be appropriate:
+/* Entire register is a tick count */
+
+
+> +};
+> +
+> +REG_STRIDE_FIELDS(ENDP_INIT_HOL_BLOCK_TIMER, endp_init_hol_block_timer,
+> +		  0x00000830, 0x0070);
+> +
+> +static const u32 reg_endp_init_deaggr_fmask[] = {
+> +	[DEAGGR_HDR_LEN]				= GENMASK(5, 0),
+> +	[SYSPIPE_ERR_DETECTION]				= BIT(6),
+> +	[PACKET_OFFSET_VALID]				= BIT(7),
+> +	[PACKET_OFFSET_LOCATION]			= GENMASK(13, 8),
+> +	[IGNORE_MIN_PKT_ERR]				= BIT(14),
+> +						/* Bit 15 reserved */
+> +	[MAX_PACKET_LEN]				= GENMASK(31, 16),
+> +};
+> +
+> +REG_STRIDE_FIELDS(ENDP_INIT_DEAGGR, endp_init_deaggr, 0x00000834, 0x0070);
+> +
+> +static const u32 reg_endp_init_rsrc_grp_fmask[] = {
+> +	[ENDP_RSRC_GRP] = GENMASK(1, 0),
+
+Please align "= GENMASK..." the above with all the others.
+Also add this, as is done in *all* other definitions:
+			/* Bits 1-31 reserved */
+
+> +};
+> +
+> +REG_STRIDE_FIELDS(ENDP_INIT_RSRC_GRP, endp_init_rsrc_grp, 0x00000838, 0x0070);
+> +
+> +static const u32 reg_endp_init_seq_fmask[] = {
+> +	[SEQ_TYPE]					= GENMASK(7, 0),
+> +	[SEQ_REP_TYPE]					= GENMASK(15, 8),
+> +						/* Bits 16-31 reserved */
+> +};
+> +
+> +REG_STRIDE_FIELDS(ENDP_INIT_SEQ, endp_init_seq, 0x0000083c, 0x0070);
+
+. . .
+
+> +
+> +static const struct reg *reg_array[] = {
+> +	[ENDP_INIT_CTRL] = &reg_endp_init_ctrl,
+> +	[ENDP_FILTER_ROUTER_HSH_CFG] = &reg_endp_filter_router_hsh_cfg,
+> +	[COMP_CFG]			= &reg_comp_cfg,
+> +	[CLKON_CFG]			= &reg_clkon_cfg,
+> +	[ROUTE]				= &reg_route,
+> +	[SHARED_MEM_SIZE]		= &reg_shared_mem_size,
+> +	[QSB_MAX_WRITES]		= &reg_qsb_max_writes,
+> +	[QSB_MAX_READS]			= &reg_qsb_max_reads,
+> +
+
+Why a blank line here?
+
+					-Alex
+
+> +	[FILT_ROUT_HASH_FLUSH]		= &reg_filt_rout_hash_flush,
+> +	[STATE_AGGR_ACTIVE]		= &reg_state_aggr_active,
+> +	[IPA_BCR]			= &reg_ipa_bcr,
+> +	[LOCAL_PKT_PROC_CNTXT]		= &reg_local_pkt_proc_cntxt,
+> +	[AGGR_FORCE_CLOSE]		= &reg_aggr_force_close,
+> +	[COUNTER_CFG]			= &reg_counter_cfg,
+> +	[IPA_TX_CFG]			= &reg_ipa_tx_cfg,
+> +	[FLAVOR_0]			= &reg_flavor_0,
+> +	[IDLE_INDICATION_CFG]		= &reg_idle_indication_cfg,
+> +	[SRC_RSRC_GRP_01_RSRC_TYPE]	= &reg_src_rsrc_grp_01_rsrc_type,
+> +	[SRC_RSRC_GRP_23_RSRC_TYPE]	= &reg_src_rsrc_grp_23_rsrc_type,
+> +	[DST_RSRC_GRP_01_RSRC_TYPE]	= &reg_dst_rsrc_grp_01_rsrc_type,
+> +	[DST_RSRC_GRP_23_RSRC_TYPE]	= &reg_dst_rsrc_grp_23_rsrc_type,
+> +	[ENDP_INIT_CFG]			= &reg_endp_init_cfg,
+> +	[ENDP_INIT_NAT]			= &reg_endp_init_nat,
+> +	[ENDP_INIT_HDR]			= &reg_endp_init_hdr,
+> +	[ENDP_INIT_HDR_EXT]		= &reg_endp_init_hdr_ext,
+> +	[ENDP_INIT_HDR_METADATA_MASK]	= &reg_endp_init_hdr_metadata_mask,
+> +	[ENDP_INIT_MODE]		= &reg_endp_init_mode,
+> +	[ENDP_INIT_AGGR]		= &reg_endp_init_aggr,
+> +	[ENDP_INIT_HOL_BLOCK_EN]	= &reg_endp_init_hol_block_en,
+> +	[ENDP_INIT_HOL_BLOCK_TIMER]	= &reg_endp_init_hol_block_timer,
+> +	[ENDP_INIT_DEAGGR]		= &reg_endp_init_deaggr,
+> +	[ENDP_INIT_RSRC_GRP]		= &reg_endp_init_rsrc_grp,
+> +	[ENDP_INIT_SEQ]			= &reg_endp_init_seq,
+> +	[ENDP_STATUS]			= &reg_endp_status,
+> +	[IPA_IRQ_STTS]			= &reg_ipa_irq_stts,
+> +	[IPA_IRQ_EN]			= &reg_ipa_irq_en,
+> +	[IPA_IRQ_CLR]			= &reg_ipa_irq_clr,
+> +	[IPA_IRQ_UC]			= &reg_ipa_irq_uc,
+> +	[IRQ_SUSPEND_INFO]		= &reg_irq_suspend_info,
+> +	[IRQ_SUSPEND_EN]		= &reg_irq_suspend_en,
+> +	[IRQ_SUSPEND_CLR]		= &reg_irq_suspend_clr,
+> +};
+> +
+> +const struct regs ipa_regs_v4_1 = {
+> +	.reg_count	= ARRAY_SIZE(reg_array),
+> +	.reg		= reg_array,
+> +};
 > 
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+
