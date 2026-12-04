@@ -1,63 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796422187;
-	b=XRFbbm8E/tX4XiXn+Os7BmA1EyuYaSloWz0kIlOcp5Yph3I0xyEKrDMZG22zWkHDgX0q
-	 cOBahl7e5LluP6q9jofYzbqnFbfXYXBcTsO+pVSO6J0iWUteZkampX2lv/IhVoR2kOEDj
-	 pItTWJPQA9BMVw7kAL+BjpvsNa/lenae+N3x6TO+yx+acJvwnGPS7K16i8WZY1T++DHOz
-	 ZJ/RxPG9s5xTRl0A2dc+77CRGGRZ03LW1cGLHKpd77V8HfCDXKsuUqRKvyaGrgB6Tki38
-	 BHLhPqEY7upeoaG0k91w8RzOeNGIHqsi1Sl5yrj5mhlr6emcaGFEITrpmnUYtxNqWjw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796422187;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=37m5Ks88RuN2PZh8q+tB/5s/6dbB2Eoaj+eGmG/JncI=;
-	b=D80wb705y25vtyHIf/xHKzO/j7rzSwrhdDeB8iNNgdrqOICxnt9QGVUYqK0/v2cWv58v
-	 Ls0TGT+Zmu+XGxSw6AxiT3wMIBNvtxZwV/tVOamh2xcVFV6cib/vzFiX0qjTPUIAO10Wn
-	 8hD/sVMRgZal0XgSrODoQLaGiUJejD//PPr7h9BM0OaPdUjXwClwdP+6zzw/j4LIABw6E
-	 uVTyU3c7qqPBJAN054KOnhfRdrTvcyHUiFN3+ScBnlO3FEttQM9f72/SDuyp2I5KDMRCN
-	 WyneupQqf3ct4X9+9bmONuo5UIfgm57XySSc1KxJii3+rOy5ulv2f2pM0N314f9jjxA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7E+1rkg;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796422403;
+	b=igsgYvqtRSWFEAb3aJTRz0gQfiwgc0by8+wTDHkFsmAJJ/+dUiUTbnzQDfdfHiqnXPlQ
+	 amx1EFyxZqnGbhtUKqZodbn3P4sL7He9P5v19P1X//vrQfYlWXzqSNYssja9/UTm+U4hx
+	 H0+qCvB2CNYI9W8V4pTF2O/KNhSsf69DJz7R0NjQdjtF3ap/l828j/X16/P5JEPrGh0Gg
+	 7iYejL6YhrKiAxYPzGBMLXeS6IeS4sPKN4MwGvkJ2W932/7dp/VHHzKieUm/6JxDXjIU7
+	 iPCRQXS2/3mB2MSdiynk9IClElvscoVpJTI8EH6GrVPgNytpojqO5Q8euSRXwNpzYSA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796422403;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=oGZ7/9kyZAVcT5Yp+R3JFwYbL5vYEVm3lT+kt7CsYV8=;
+	b=0FQFFrwIB4JTmnXiyy7rkX7i5YA2CmaYtrsmtVYQxmUhWzL3nvaVx4wX9DfiTYDvcHeO
+	 aXLS8ETiFi7/ucywCdqpLUTNVOrCWmpYVmJUWFolaI/ZB0HSc6u4VakhjbxsGko4GTd3k
+	 LQsi7X+tyTa3h1L543Pvug2fWy+0reSfMEnsS1qbWeOPuAy5EhBv2uILdM99DGZPmSqNQ
+	 K8iYCeGaxr/wNsPkELKoOpApoJp4Vy5xNrJ8MzFj4PUL99f/9Hxgd58ZF4wirFKErHnYu
+	 TRNuTPDyYK0q/DeYXEeyaE+7Q2kYrAt9VGquEVy01iekRcZDr+kt6soEmqxt3Jdt+Zg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="be5F6Lx/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 266E8606A32D;
-	Fri,  4 Dec 2026 22:09:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64DC0606A33B;
+	Fri,  4 Dec 2026 22:13:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7E+1rkg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 280561F0093B;
-	Fri,  4 Dec 2026 22:09:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=be5F6Lx/
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796422403;
+	b=iqyXYKX9Ph0ofTMVv16t1Mrj1KocvUji+QLTCz/a94/GEI2OW9hFbc0WkJ7lRn5wRO8z
+	 GI4XE2LtPwWScy422DrTic3RlHfPF5zov09qng5KGuXCWxjMTKxL2kbkbwIWnFzNw5LKM
+	 M0FhE9ZoUPqgkg+IioDzns+mbrbjHKK09yJHiBO6y4WhvyEa0OFh1mObAZ5558dhRfXAD
+	 jEIXyHcJpQe7llPJ6HLkV1VD58cRF8UQJRJhPyo+bXrtPxCSjyaNbhXSljnTTaaAUF3pn
+	 /2hZf/WP0QJcuLktyIAqZSYLMc/Mdj5Hv5K82rm3ginzUYLK/bxkRvj+winPYgijDog==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796422403;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=oGZ7/9kyZAVcT5Yp+R3JFwYbL5vYEVm3lT+kt7CsYV8=;
+	b=RZMgYDH4+S7des7TTsbjmWR90jG51IZjVowSGDNuW4tF+MtLsCQcrVtyuuZiHoplHhi3
+	 Y7hAkYDYOiTlDtcmizdWteDyAk516ShHTvon1DvF9tf0OnNaezp+gGqVmFRvV6MSM/ubZ
+	 oMvzbsRqWMwHAasMBFfEXUX1c48ZLSe8sUbbIeYk8WEbpx1xpFfZl2rvHEnfdvsF2NHr8
+	 mXwSR8hdFRB7cy+D3/XeK61G9kMeHpZF8VspXiktaKd7uAL9qUhC1e2vR4tvyG9XIjZss
+	 2T08Xvl9HjNgb1HSNjwGaAtsG+kl5+9nIKVFtdfkMLLatg50NE5BSAcIfpDp9dyxolA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5F83E1F00A10;
+	Fri,  4 Dec 2026 22:13:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796422187;
-	bh=37m5Ks88RuN2PZh8q+tB/5s/6dbB2Eoaj+eGmG/JncI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=E7E+1rkg83joiU1x8ejMPjHDMx1NmQk4cWIeNc7gR614sOMgRpLZC9EHAZM7k8Fws
-	 BUKsRt6OOP2nMkvKdubfSDbffF+yHO6M8LfJCk1qk7V2U9aVF40N4r+GstGNwPPJgT
-	 nzs2ULVowOXeXFYSU2y93UaMLBUqMmjYb5F1X7R7To6vLDCvY8EX31mSkphFj3EWfL
-	 bU0KD3DZ/jxhXSuglTDflYq13f0iBMtwcLatZWvoqExB/63BJxOyykcxu0mk51FeIA
-	 dbU+Yb8hWygoU5Mes6yy/gJjV3XS363FImMUNoKcsTpJSQC+tkyQxMaIok/rOSTwX7
-	 ML8GDAZXSyPlQ==
-Date: Fri, 4 Dec 2026 16:09:41 -0600
-From: Bjorn Andersson <andersson@kernel.org>
-To: Puranam V G Tejaswi <puranam.tejaswi@oss.qualcomm.com>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Rob Clark <robin.clark@oss.qualcomm.com>, 
-	Sean Paul <sean@poorly.run>, Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
-	Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>, 
-	Jessica Zhang <jesszhan0024@gmail.com>, Marijn Suijten <marijn.suijten@somainline.org>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/6] firmware: qcom: scm: Add
- qcom_scm_gpu_init_regs_is_available()
-Message-ID: <axM6Eol0ublYe5IN@zenbook>
-References: <20261118-adreno-scm-fallback-v1-0-e99cdbf3121d@oss.qualcomm.com>
- <20261118-adreno-scm-fallback-v1-1-e99cdbf3121d@oss.qualcomm.com>
+	s=k20260515; t=1796422403;
+	bh=oGZ7/9kyZAVcT5Yp+R3JFwYbL5vYEVm3lT+kt7CsYV8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=be5F6Lx/2GoWT+7Lcc4XqWA9XlNAu7WdlvTWYdI1DZz6Q/4fi3CZ4EOpCcwME8FKq
+	 f0i/tiFdHQXA8klnX6SABxmKxS0+oUI6bKAyFul1t3I8xh4w9FskQ3WnCpboXkShwQ
+	 +oY2dSbVph6iVIh/UCjRuXRFaW7tvfx6NDSZcbU4LyW9/GkV5RqGY24/GH+fQLqmEn
+	 dOQp0F/Z3LNZFqxmK1ApiP36xFRwU4Kr2ZaN/GiVNyXgRwDzRIU0Hr6T2y7XrdDc9D
+	 J81PrRXyZZa3KfXbaUTfZtaVAutjPIpflI4h9Va/HobnQYbIldmRhrFMF82IloxZex
+	 27cDbJri0ywYw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E052850087;
+	Fri,  4 Dec 2026 22:13:21 +0000 (UTC)
+From: Marco Mattiolo via B4 Relay <devnull+marco.mattiolo.runbox.com@kernel.org>
+Date: Fri, 04 Dec 2026 23:13:15 +0100
+Subject: [PATCH 4/5] arm64: dts: qcom: sdm845-google: Group touchscreen
+ pins, add mode-switch pin
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -67,66 +83,132 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261118-adreno-scm-fallback-v1-1-e99cdbf3121d@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261204-crosshatch_touchscreen-v1-4-9f76ff10eab1@runbox.com>
+References: <20261204-crosshatch_touchscreen-v1-0-9f76ff10eab1@runbox.com>
+In-Reply-To: <20261204-crosshatch_touchscreen-v1-0-9f76ff10eab1@runbox.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, David Heidelberg <david@ixit.cz>, 
+ Marco Mattiolo <marco.mattiolo@runbox.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2500;
+ i=marco.mattiolo@runbox.com; h=from:subject:message-id;
+ bh=7Zh16EX6IKG/RfC4tQBk0tOGibpoVrISsS/Bd2/vAkk=;
+ b=owEBbQKS/ZANAwAKAXOPlyqe18XHAcsmYgBrEzr/qn7G6LlAFDVBYUFfn0r+7s7WlLBWLfuXX
+ 7N0QZTRF4SJAjMEAAEKAB0WIQQa0L7o5CIZYebcNTFzj5cqntfFxwUCaxM6/wAKCRBzj5cqntfF
+ x4lDD/wJJY9FNQyt9dbhq8VC8iYTImRKyVgWynyLtUxZuZSiM75PMx7uq1wjM/sz0YCoP04e+Wo
+ cTTpHTWe5AridfB1jC85q3R9TCNr/gn67iw2cBtZ4488J5Pxb2TO7G7hivUbelmPnozgAM7v+1a
+ Br7wE2xC1DmWaIrBIr974ZMuXAtZ1UbyV2NROWzqwEm/jTWPJniiFu/ADCxNxNnUMzNKEna0iPT
+ fe7WqiwuNUy6GO8NaoHSqekyfGRm9fAfNakN1x4vqvUrwdVp21I+bVeG3B+4O13T0AwdgVFSgjm
+ xTK0Sfrzs3ebe2OwxljwuZJsv60rBPSfoAJyHZaayBkfw90K9nRpXT9nDanz9k5PgWxf5jgc5u1
+ O36spHBMYwY9xj58+4JHd0W7D/aHt4VUsVhTzhNcnz1qTugRDPVNXAeU9cKeTtPS+9/D01/ln1y
+ atGzoG0gDgKijD8MbTWrZvBtIc4wCJhLaQQ2MefAtoUQlnDFOrMfnf0BWqn/xHoLKoqp1aBEHxB
+ 5pwSxGwj9ynMGkAU6LQO7kaR4srdSRd0rJaYVhGVWq7m2fkIIA1EQQhF3jfmM2Kl12nGEi5isBD
+ 2AotWrbcRXL2H7QujY4xozDcxCGL8Y4843aceOVsfpITwXfkMv18VNkQc6EtjxkeO+EFv4TvcqN
+ aE0GaVAE9/AN9fQ==
+X-Developer-Key: i=marco.mattiolo@runbox.com; a=openpgp;
+ fpr=1AD0BEE8E4221961E6DC3531738F972A9ED7C5C7
+X-Endpoint-Received: by B4 Relay for marco.mattiolo@runbox.com/default with
+ auth_id=1746
+X-Original-From: Marco Mattiolo <marco.mattiolo@runbox.com>
+Reply-To: marco.mattiolo@runbox.com
+Content-Transfer-Encoding: 7bit
 
-On Wed, Nov 18, 2026 at 06:38:25PM +0530, Puranam V G Tejaswi wrote:
-> The Adreno driver asks the secure world to initialize some GPU registers
-> through qcom_scm_gpu_init_regs(), and fails to power up the GPU if this
-> call fails.
-> 
-> Not every secure world implements this call. When it is missing, the
-> call fails in the same way as a real error, so the driver cannot tell
-> the two cases apart.
-> 
-> Add qcom_scm_gpu_init_regs_is_available(), similar to
-> qcom_scm_set_gpu_smmu_aperture_is_available(), so that the driver can
-> check whether the secure world supports the call before making it.
-> 
-> Signed-off-by: Puranam V G Tejaswi <puranam.tejaswi@oss.qualcomm.com>
+From: Marco Mattiolo <marco.mattiolo@runbox.com>
 
-Acked-by: Bjorn Andersson <andersson@kernel.org>
+Pixel 3 and Pixel 3 XL use different touchscreen controllers on the same
+pins: reset on gpio99, interrupt on gpio125, and the AP/SLPI I2C bus
+switch on gpio136. Move the reset and interrupt pin configuration into a
+single touchscreen-default-state, add the switch pin to it, and use the
+grouped state on blueline.
 
-Regards,
-Bjorn
+Suggested-by: David Heidelberg <david@ixit.cz>
+Signed-off-by: Marco Mattiolo <marco.mattiolo@runbox.com>
+---
+ .../arm64/boot/dts/qcom/sdm845-google-blueline.dts | 19 ++++++++++++-
+ arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi | 31 ++++++++++++++--------
+ 2 files changed, 38 insertions(+), 12 deletions(-)
 
-> ---
->  drivers/firmware/qcom/qcom_scm.c       | 7 +++++++
->  include/linux/firmware/qcom/qcom_scm.h | 1 +
->  2 files changed, 8 insertions(+)
-> 
-> diff --git a/drivers/firmware/qcom/qcom_scm.c b/drivers/firmware/qcom/qcom_scm.c
-> index 030e4ba90812..f4f34b7dd0b2 100644
-> --- a/drivers/firmware/qcom/qcom_scm.c
-> +++ b/drivers/firmware/qcom/qcom_scm.c
-> @@ -1941,6 +1941,13 @@ int qcom_scm_lmh_dcvsh(u32 payload_fn, u32 payload_reg, u32 payload_val,
->  }
->  EXPORT_SYMBOL_GPL(qcom_scm_lmh_dcvsh);
->  
-> +bool qcom_scm_gpu_init_regs_is_available(void)
-> +{
-> +	return __qcom_scm_is_call_available(__scm->dev, QCOM_SCM_SVC_GPU,
-> +					    QCOM_SCM_SVC_GPU_INIT_REGS);
-> +}
-> +EXPORT_SYMBOL_GPL(qcom_scm_gpu_init_regs_is_available);
-> +
->  int qcom_scm_gpu_init_regs(u32 gpu_req)
->  {
->  	struct qcom_scm_desc desc = {
-> diff --git a/include/linux/firmware/qcom/qcom_scm.h b/include/linux/firmware/qcom/qcom_scm.h
-> index a0a6bc0229c4..c9e88b2904e3 100644
-> --- a/include/linux/firmware/qcom/qcom_scm.h
-> +++ b/include/linux/firmware/qcom/qcom_scm.h
-> @@ -131,6 +131,7 @@ bool qcom_scm_lmh_dcvsh_available(void);
->   */
->  #define QCOM_SCM_GPU_TSENSE_EN_REQ BIT(3)
->  
-> +bool qcom_scm_gpu_init_regs_is_available(void);
->  int qcom_scm_gpu_init_regs(u32 gpu_req);
->  
->  int qcom_scm_shm_bridge_create(u64 pfn_and_ns_perm_flags,
-> 
-> -- 
-> 2.34.1
-> 
+diff --git a/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts b/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts
+index a000c75494f1..a412d2e93850 100644
+--- a/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts
++++ b/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts
+@@ -26,7 +26,24 @@ &i2c2 {
+ 
+ 	status = "okay";
+ 
+-	/* ST,FTS @ 49 */
++	touchscreen@49 {
++		compatible = "st,stmfts5";
++		reg = <0x49>;
++
++		pinctrl-0 = <&touchscreen_default>;
++		pinctrl-names = "default";
++
++		interrupts-extended = <&tlmm 125 IRQ_TYPE_LEVEL_LOW>;
++
++		mode-switch-gpios = <&tlmm 136 GPIO_ACTIVE_HIGH>;
++		reset-gpios = <&tlmm 99 GPIO_ACTIVE_LOW>;
++
++		avdd-supply = <&vreg_l19a_3p3>;
++		vdd-supply = <&vreg_l14a_1p8>;
++
++		touchscreen-size-x = <1080>;
++		touchscreen-size-y = <2160>;
++	};
+ };
+ 
+ &mdss_dsi0 {
+diff --git a/arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi b/arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi
+index 3c9656b88b69..a706efec1b10 100644
+--- a/arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi
++++ b/arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi
+@@ -523,18 +523,27 @@ firmware-pins {
+ 
+ 	};
+ 
+-	touchscreen_reset: ts-reset-state {
+-		pins = "gpio99";
+-		function = "gpio";
+-		drive-strength = <8>;
+-		bias-pull-up;
+-	};
++	touchscreen_default: touchscreen-default-state {
++		reset-pins {
++			pins = "gpio99";
++			function = "gpio";
++			drive-strength = <8>;
++			bias-pull-up;
++		};
++
++		irq-pins {
++			pins = "gpio125";
++			function = "gpio";
++			drive-strength = <2>;
++			bias-disable;
++		};
+ 
+-	touchscreen_pins: ts-pins-gpio-state {
+-		pins = "gpio125";
+-		function = "gpio";
+-		drive-strength = <2>;
+-		bias-disable;
++		switch-pins {
++			pins = "gpio136";
++			function = "gpio";
++			drive-strength = <2>;
++			bias-disable;
++		};
+ 	};
+ };
+ 
+
+-- 
+2.53.0
+
+
