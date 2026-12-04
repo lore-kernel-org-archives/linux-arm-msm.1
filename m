@@ -1,57 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796351060;
-	b=aW0KMPk8GIBfIS3lzyRqLDYzLNcy12hgN5Ib6pJq/Wmuh/XG8DtoNGg3uZbSsydwks/8
-	 +pv5ZgmzmGCHO7IwQS4Lb3gdjm8gQe9jX6TzTCFX7gevYTouS3l0OkWLnjxwEEdnC4oyu
-	 INpxFc5jKVVqK1wfGSxwhITev5xlVP4IFMv/X0/8MgVeqbNMrNYbuevSBE49gFiGNsy9g
-	 RykBFUdJWNui1gXjzJnaY3Dup4Jh/pWYnaK64o6IuVe68JLdm1z9V16HM2LrpkLTzNBZc
-	 M+mYiscooTd1DPv9LWkGmWRAZU6FtQxX3NNoDZkSkxv4UI9f8SjeZAVnkXuL+21eu2A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796351060;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Kz51uXlHcbXJVAfGKXv++bEYu3TWqXKtr+25tmlkaNU=;
-	b=SCZW8T1U0+4uPNvWBqobOWFYheoYbX8hTLvJG9q2A5wOfFhPQ0Pv/BNBmUhAItxj2WcF
-	 lqO3kKUilhUqk5MVMixB8vmi7Sr5mlRFb4Whj5pLz7Ovb8d1rtg3T7qUY3ZhpSK/wEN5T
-	 DSQ1OKVOfhBVd2kfAue9CuSt7QIXIrSSH38Y6I2aWhNUdspbtYppIMwzWcNEBsnncmuVU
-	 R7r6G7dKQz1adCsEK/ur35ScuyX7SOJqYLsx/AvJ5+rudW6MwY0ELHB8wPDA3oMjNv3AF
-	 BDFio6L7RkeGkHX0I7PH46oluK4/NosLQQvp8BYhoa3XskHvlcNb+RY6+5MYwmWFE8g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gZw8yU8u;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796351162;
+	b=Uad3/hfhUSlgeb7nvnfaXzvxPIb/Q9Lw+Oa36HvohLakS+j66eeTsx29KCfib4TbQPbh
+	 9c0mBDSW9zmE9vxbuPSKGKhBawKGqFATkS/dngebWV0BCMhjqVeVsbq4E3DkSkYcy8V37
+	 NtgpRHmQ70gzBFiO+FPrNX2dGqsRQNyvqUdoq8zqvbbRzDROm+S8OJTkJjSkJ21Oei5nY
+	 ToNR8MJX+vVsJSa+Gb+v6IUibr1AwI0ZP0IYpPoQiZINLJ5huE22hKKJViZkftPFdWa2M
+	 QLtqUeNO714mgnC17aIIueUjxFEJMSoee3UrOkIkk1+M1xVrus2NEA4iJmEwL3p9XAA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796351162;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=rxIqfBXTMCkaBvd6Qp4XnpoZQPCnjRT5o5uuMZkCwi0=;
+	b=w07e+CsIcnsaNWFxteXuOFKlTjH7QSkbolojIAfJG2TJiL34Nbldzhoix4RaIgSX2r3q
+	 ocimRThOHl1FybMc8+vJRCyI2A+gUPB9UvMzB3FKrSSl6VKG3gF5Sa8Au8mM921fgvuYj
+	 +t/QpihkVx0Jbyqe/yZmVifM7Stifga0l/hGk5cNiWaBQuWWMTg+Q6E6GkP+j1e7uN3vI
+	 ekT8uuWaVVJAGZGlGgNwyvpMpOCN2QbwKy1udl0GvixbB3i3EoxCe62LbrXCuXY7/E+M/
+	 jS5yHKX4jg6J2tdaVg7wxlBVOiDiH7vUzwrIKMZ+zbzwbMNJCsQE9bmd/vRWUZT6I0g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dLfvtuNH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D9FF606A322;
+	Fri,  4 Dec 2026 02:26:02 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dLfvtuNH
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796351162;
+	b=yR1lZGVUMdf3rtVEhxBOTOYiTDHAawBv9OqZxdBgiiu97lkGfTv/E2118E2TIc5SXsLN
+	 2zkJU+0NLLg/I0nvFFZh6AY0jEvo84HGwYt0+i5gbE70AgAl//xLfBVjbkoWfK+NQGG1i
+	 xpXRCcxYc1rGO+zU5qCN32FbRQaEMQ3z1h0JxcUXblynCctM7PAuTadBZopyg1jtA12fN
+	 wYi/p0pZah6smwoTix5q1jAH44tyDyE7GOtPLEll4kb9izP5nPfgOpFYL99DSpXdbvwOJ
+	 YCP2fryg3QwvLzwo75F/Uk7dLJSSTcujldf3wYBQgneb9nZqgoxfwGeKwQneSdY8XHQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796351162;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=rxIqfBXTMCkaBvd6Qp4XnpoZQPCnjRT5o5uuMZkCwi0=;
+	b=rjwn3AFDY/7qy7gRoStFGJ/LOLunkjDdTa91X776zPV1wMs7UYIub+6wLhArwaiY3pYU
+	 dxJSIwRhSlN/E9KhsEDzDrId9V/HA12Q79dhfflkHsBaPbHnAYlqpkGRfpoJpIC4QLenb
+	 cKndznncSDrUvYFoOi8AWjw6CY8gT8vTLZVknzcrMqQaurpL0zG6PdCfofQFq6HXNiEkL
+	 h27WcI60ISeUsoBaZNKhRd8Y8V+guVeDdRu4TFEgqDlIsWqCl9kU9tIgIkW/DDre0Pm9m
+	 HexkwTBkCPjtSp8miaCU8lvL9tzeu4aya6v54BShqJir1RdqX1/r7ufGl/SbRi6kieg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FFB0606A322;
-	Fri,  4 Dec 2026 02:24:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FFB0606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gZw8yU8u
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Kz
-	51uXlHcbXJVAfGKXv++bEYu3TWqXKtr+25tmlkaNU=; b=gZw8yU8uhzGohcuAOZ
-	OV1Zg0jvryOlNC+jLb6trPWlGyV6ovfmwerO7Eq5BoeQBUq0NTjaaXprcx+VpwiV
-	BExfGmbxW7jImlsLM+6sZyG2uDxqZN3BGCC8x0Tim6A9kkNfjp5j2a2JcMd81pi4
-	Hx5RHMyZEIgDSUwZDR02qR3y4=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3f6NDJBJrAw_eLQ--.51175S2;
-	Fri, 04 Dec 2026 10:24:03 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	Pengpeng Hou <hppiscas@163.com>
-Subject: [PATCH] usb: dwc3: qcom: use IS_REACHABLE(CONFIG_USB) for hub speed lookup
-Date: Fri,  4 Dec 2026 10:24:00 +0800
-Message-ID: <179635104069.74470.7311513117268429199@163.com>
-X-Mailer: git-send-email 2.50.1
+	by smtp.kernel.org (Postfix) with ESMTPS id 6A7241F000CE;
+	Fri,  4 Dec 2026 02:26:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796351161;
+	bh=rxIqfBXTMCkaBvd6Qp4XnpoZQPCnjRT5o5uuMZkCwi0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=dLfvtuNHonoQffhCkAVAJtsyfHx6rBgLrhoQ/p6YM6I34o8izQ8X82Zb8dBKNo56m
+	 +bFeozH5YFu3XuYFLiu/c7bAyNruOsAQZr3MLfkuBHnKDxL3oRhFC78OxflThavfn9
+	 hvrin/yx3OyTwrnRjw8wssTYBYdzX1+hdw3/UfC6SIi4/t59EteJnbGH+BvTrfguDr
+	 7Xt9ZcmXztZmKjT5e2AbsCaT8rU8mazcW4SEeqzLLphiwknHJfoq9r5tInhAhu2D1l
+	 ByQonRO20xGfmUfeKoCHUq0z7SWttW1OX3VvwUl54S95wGGhTNXTBQzzyfjKnTpxlr
+	 Dr2dK9GkOHTfg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BEFDF42211;
+	Fri,  4 Dec 2026 02:26:00 +0000 (UTC)
+From: Fabricio Akio via B4 Relay <devnull+fabricioakio.gmail.com@kernel.org>
+Date: Thu, 03 Dec 2026 23:25:59 -0300
+Subject: [PATCH] spi: qup: Decide HS mode from the rate set
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,64 +82,79 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3f6NDJBJrAw_eLQ--.51175S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Kw17Cr4Dur1rGryUJr1UJrb_yoW8KF43pa
-	yqgryUCa4kJF40vr45AF1kZFyrKwn0qrWUWFWfJayqvF1fJa13AF1UKa4rJr9xJF97Gw42
-	9FWkXwsavay3JaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pEl4EXUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7gN4QWsSJENiJQAA3N
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261203-spi-qup-hs-rate-v1-1-7beeb89dbcfd@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBBA0avIrE1CSYOriEXpYCyoDiIRd1cs3
+ +L/C4Q8k0AVXeDpYOFlDkjjCLrRzAMh22BQidKpSjIUx7juDkdBbzZC3WdlUapct9ZCqJynns/
+ vWDe/ZW8n6rZ3A/f9ALpu5lRzAAAA
+X-Change-ID: 20261203-spi-qup-hs-rate-6f3989246bdd
+To: Mark Brown <broonie@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-spi@vger.kernel.org, 
+ Fabricio Akio <fabricioakio@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796351160; l=2174;
+ i=fabricioakio@gmail.com; s=20260928; h=from:subject:message-id;
+ bh=zm6mYAk3scQdtMMiF/MrZNe0AtWgg7taVqdYA38Vf28=;
+ b=ODh8UV6HHGsIgd8Wum2LKGc+RvZGPLoDOnIqSGdRyjojzOy9YNoyFDp3tPe4ejFjsdzk8ZYHO
+ NJx1JWBDZqVABJyH3Y5K+69yVeQbZVG3RPi8N6+hdZuCJkD3ZOcC5U8
+X-Developer-Key: i=fabricioakio@gmail.com; a=ed25519;
+ pk=TlMUT8bPI/ZQzp2q24BIQTb2qSx/jdUTBlGEXIRCm54=
+X-Endpoint-Received: by B4 Relay for fabricioakio@gmail.com/20260928 with
+ auth_id=1076
+X-Original-From: Fabricio Akio <fabricioakio@gmail.com>
+Reply-To: fabricioakio@gmail.com
+Content-Transfer-Encoding: 7bit
 
-The Qualcomm DWC3 suspend path needs the attached USB2 device speed when
-selecting wake signals. The normal and legacy drivers both bypass the
-host-side query if USB host support is modular.
+From: Fabricio Akio <fabricioakio@gmail.com>
 
-Use IS_REACHABLE so modular host consumers can make the query without
-introducing a built-in reference to a module.
+HS mode is chosen from the transfer's requested speed, but the core
+clock is set to a rate from its table, which can be below or above
+that speed. A transfer at 26 MHz on a clock that rounds down to 25 MHz
+then runs with HS mode, and one at 25.5 MHz on a clock that rounds up
+to 50 MHz runs without it.
 
-The issue was found by our static-analysis tool and manually reviewed.
+Decide it from the rate the clock was set to.
 
-Fixes: c06795f114a6 ("usb: dwc3: qcom: fix gadget-only builds")
-Fixes: b958b03c82d2 ("usb: dwc3: qcom: Snapshot driver for backwards compatibilty")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
 ---
-The original patch was prepared with Gemini. Codex assisted with this
-review and revision (Assisted-by: gpt 5).
-Built both dwc3-qcom.o and dwc3-qcom-legacy.o on x86-64 with GCC and
-W=1, USB=m and USB_DWC3_QCOM=m. With the same configuration neither
-object referenced usb_hub_find_child before the change; both referenced
-it afterwards. No USB suspend or hardware test was run.
+Found on a Motorola Moto X4 (SDM630), whose board file is not in
+mainline yet, on sdm660-mainline's kernel, with the gcc-sdm660 patch
+that makes the SDM660's QUP SPI clocks round down:
+https://lore.kernel.org/r/20261203-sdm660-qup-spi-floor-v1-1-4836670e274c@gmail.com
+Its codec asks for 26 MHz and ran at 25 MHz with HS mode on. With this
+patch the HS_MODE bit of SPI_CONFIG, read as each transfer starts, is
+clear there; and with the codec at 25.5 MHz on a clock rounding up to
+50 MHz, it is set where it was clear. The codec's register map, read
+back over SPI 1000 times, does not change in any of the four cases.
 
- drivers/usb/dwc3/dwc3-qcom-legacy.c | 2 +-
- drivers/usb/dwc3/dwc3-qcom.c        | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+No error was seen with HS mode on at 25 MHz; this follows the vendor's
+driver, which compares the rate it set:
+https://github.com/LineageOS/android_kernel_motorola_msm8998/blob/ce9ea8f125c7302ae9b2fec84f23a69271e957c3/drivers/spi/spi_qsd.c#L615-L622
+---
+ drivers/spi/spi-qup.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/usb/dwc3/dwc3-qcom-legacy.c b/drivers/usb/dwc3/dwc3-qcom-legacy.c
-index 189f5447aa786ce1e9ee89dd6efa215f3e956a5c..47a0f717fd53e49ecb966949b913b7c2fbaea59b 100644
---- a/drivers/usb/dwc3/dwc3-qcom-legacy.c
-+++ b/drivers/usb/dwc3/dwc3-qcom-legacy.c
-@@ -328,7 +328,7 @@ static enum usb_device_speed dwc3_qcom_read_usb2_speed(struct dwc3_qcom *qcom, i
+diff --git a/drivers/spi/spi-qup.c b/drivers/spi/spi-qup.c
+index 6be0b942d7c4..3ec9dced67a3 100644
+--- a/drivers/spi/spi-qup.c
++++ b/drivers/spi/spi-qup.c
+@@ -829,7 +829,8 @@ static int spi_qup_io_config(struct spi_device *spi, struct spi_transfer *xfer)
+ 	 * HS_MODE improves signal stability for spi-clk high rates,
+ 	 * but is invalid in loop back mode.
  	 */
- 	hcd = platform_get_drvdata(dwc->xhci);
- 
--#ifdef CONFIG_USB
-+#if IS_REACHABLE(CONFIG_USB)
- 	udev = usb_hub_find_child(hcd->self.root_hub, port_index + 1);
- #else
- 	udev = NULL;
-diff --git a/drivers/usb/dwc3/dwc3-qcom.c b/drivers/usb/dwc3/dwc3-qcom.c
-index a2608416e04ecb8d3421421082ddbf7cae582de5..6501c00090c886b333599c0fee4dc919c16f2b68 100644
---- a/drivers/usb/dwc3/dwc3-qcom.c
-+++ b/drivers/usb/dwc3/dwc3-qcom.c
-@@ -240,7 +240,7 @@ static enum usb_device_speed dwc3_qcom_read_usb2_speed(struct dwc3_qcom *qcom, i
- 	 */
- 	hcd = platform_get_drvdata(dwc->xhci);
- 
--#ifdef CONFIG_USB
-+#if IS_REACHABLE(CONFIG_USB)
- 	udev = usb_hub_find_child(hcd->self.root_hub, port_index + 1);
- #else
- 	udev = NULL;
+-	if ((xfer->speed_hz >= SPI_HS_MIN_RATE) && !(spi->mode & SPI_LOOP))
++	if (clk_get_rate(controller->cclk) >= SPI_HS_MIN_RATE &&
++	    !(spi->mode & SPI_LOOP))
+ 		config |= SPI_CONFIG_HS_MODE;
+ 	else
+ 		config &= ~SPI_CONFIG_HS_MODE;
 
-base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+---
+base-commit: 799dd936553182df5770dde7f38d94c8337df75a
+change-id: 20261203-spi-qup-hs-rate-6f3989246bdd
+
+Best regards,
+--  
+Fabricio Akio <fabricioakio@gmail.com>
+
 
