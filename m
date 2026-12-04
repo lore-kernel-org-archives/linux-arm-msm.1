@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384034;
-	b=HED4TFNyMK+qVHrcbeT9pe+DzxUaLZXaTYpBVWOwG9pL2f9omtQAovrRn9HaYNsBkk72
-	 BhhcWr4FPXNyQyMysvDtUfYc6Kup+V+mqCPZejg1obytb6Ef+VqTtO12cBxgg5f1RLATV
-	 RXRunIYXxCDPagl2wncHq8iYGRsCHr3NYuP6VQBovbbyPZWUBnNBZwx8BBwxazsK1JyTN
-	 hcPPGnvegwvFyK903eaHcj0cxWfxPbAoh/HkHBq43dUTRqcCv35VHSNR1mTZtYBa5OQqh
-	 2iUAP8Aoq/0I65KHDfpkkJmoY2V42iWXYviKiDHu8Jd7R3kC9qdoRiW3wLrfBiI5y9g==
+	t=1796387138;
+	b=zhs1IqjcbZum7Dph8BHlsoapI8rbjYQa8xMm1s0dCG9YibQCXIBKCMdLSbrqbxWFjCxR
+	 Z3j2cDbi0nNAYbzX9rU0mZB+sjfh7iGmcY25oizd9xSJ5+QRoKfbm/WWY/lFZNX4yw7oY
+	 lAHvoqX9b+rb3PZ9FsYsN7PpPHnaRbMglxQl9uUHA1be24BYVeu3bHcbzFEr8iuCGXBYj
+	 EM0rSJ0GXt4dHHfFqf730SVCVFvnPl6VitnnZ1F0mUxI+UNE2rJghN5qO64bqQqfeoFEK
+	 Q33kf/6NYUpZBrO01kIYnGduqpFkj492RNUzL6b6Ll9ly9ny6EO/y8KARV/qREJf6QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384034;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387138;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=u+rPO+WWbDF0ula9MZQmE9TebXGghj3uxNR1QVNT9jE=;
-	b=Jm6WBTE9NTTQ8xaNDuXVvmOs78hjIn+yzTSpzyTFg3nFQGY63QsbJfwRCCp1UrvuOn8e
-	 hjaehfIcBSv0pOtNOyAStCr/Hz/nj1FhFDApMitNV4IFVrJ/cMKzPv0intqEcq4UlAWKs
-	 4BGvLwnXOj4dpg1IPssjsNENVt7hzvb6a1XF1g7oz9RShkhZzJPJNdkd6bxJ9qsxKsYHp
-	 sZ38ZYwijkMxxFoIQ7diV7HnPhxB/jYK27lf1UgWObr+HelurEFfNWAhNN5ajsRuNIdIr
-	 enSqQH65otbCz7Ixb0nmSY8QOS5FD1FJ715wxXWn1OBwXKUHyAoEHm3DNQfzXvAuuEw==
+	bh=azK9zB3TdNNcU/YQ/hoT7X8ocPoBFCXDNBNW32rEhEg=;
+	b=ioOcswehvXsrpYIEvjaGYIdthqVYENx1Qr1mnqeG/ucsgLo6IJPooUhHn/7CgNrfu7ZE
+	 LcGwrnfuY9f4hqE6dOD2J3IrkLoMIojDn180Vu8LFzgSFJZCaTpNVmu/q6m7j+McuaG5Q
+	 4EPHeQgLAMNqgHKRH6KbCpyUvVr0qtfvBJSGKtrEKE03w4ecXyE5wg/oTmJK3UgMJ6+CD
+	 KgPDVt2FId6MhIuXJVtarVxxXjPweQ04E16hhSkiKcgvxnjFLiKOUAvIVEttht4ULKoin
+	 Ivq7BjBr7Tseu4znG/GFcp3aXF+SLMnEgi5/KZPbQ0Ed72IoeesWJoHkhGGQV185AUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHA0kbW0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mBnna+J9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFA19606A322;
-	Fri,  4 Dec 2026 11:33:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AE0B606A322;
+	Fri,  4 Dec 2026 12:25:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHA0kbW0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AC4A1F0092C;
-	Fri,  4 Dec 2026 11:33:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mBnna+J9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A0571F000CE;
+	Fri,  4 Dec 2026 12:25:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796384033;
-	bh=u+rPO+WWbDF0ula9MZQmE9TebXGghj3uxNR1QVNT9jE=;
+	s=k20260515; t=1796387138;
+	bh=azK9zB3TdNNcU/YQ/hoT7X8ocPoBFCXDNBNW32rEhEg=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ZHA0kbW02chzJ6pcPm1S+/+yw8q8saQrzDw9wjFu6knGAgooapXDWlbBDKh6iClcK
-	 Jkjy57jnmJatDLaYENOkFHiXPsX9juvjRJAbjB98PhiMVMaPNjtqwMV9TvPLETM+Ze
-	 2VCroNc4aPYvW+11WYhkVCiW5TX/2dRz2K1+8g87WlByIg463x8R2RzSTfrcDcsI8y
-	 ZHstr4+SYLLDKwYvTQVANlY2b9NKSfwPZlPgr0mVSJFa0VSuE53sNbm2lkUVY7C9fY
-	 +ZYQAS7tSQJn1orEfBiLtKpUBwEdJ5WjILLd8LbG6mlxNBCiQKQELsPziKf1KJdPBf
-	 qGAk5aS+b6veQ==
-Message-ID: <a0a0c3c9-6689-4de3-b898-53ae0d1a0ee1@kernel.org>
-Date: Fri, 4 Dec 2026 11:33:47 +0000
+	b=mBnna+J9LkY9FWMvEc6WczG2Y5G03C/Hl/of8vhaJI/LNBYy3tfTc4BfeMetl8IoF
+	 FHhbEdhywsukRpHSyz4BBU5noFzovnwDomMRx/kWF7/+uMYZH3jhPzmmU0iuGSKJeD
+	 cLKC1kWUv+XJNqvsF1so4kCcf0LSYxiNyqVGeAlvqwvQIPL7zfemwOmpoXIfMVLIzy
+	 0N9T43JgzQSOg+Rolm+CheaDKluO3XyTnBS0BQiJ+YWfJkiOEj3JLr9cG6CxuL8nDl
+	 P0b4lpUpNtNOe/BC6ud3+N65X9N9rryuZQUcta6s+0WWz85qyJ0gEvJyV3LTnqUBnm
+	 xqJXZ/RINdg0g==
+Message-ID: <bf1acd88-83bf-4c33-aa81-d38ac66285b8@kernel.org>
+Date: Fri, 4 Dec 2026 14:25:27 +0200
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -54,7 +54,7 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v2 04/10] media: qcom: cam-icc: add the Titan camera NoC
  driver
-To: Atanas Filipov <atanas.filipov@oss.qualcomm.com>, djakov@kernel.org,
+To: Atanas Filipov <atanas.filipov@oss.qualcomm.com>, bod@kernel.org,
  linux-pm@vger.kernel.org, linux-media@vger.kernel.org
 Cc: mchehab@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
  abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
@@ -66,58 +66,16 @@ Cc: mchehab@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
  Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
  Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
 References: <20261204075339.4077387-1-atanas.filipov@oss.qualcomm.com>
- <JDN7ea8c8bdlciC03BAi5Ci_TdRjWjg07NqtB7QltS8Xbr0svSuJ9l_ixI0MiEp_odHCH2OzaWiQfEFGgWc2yQ==@protonmail.internalid>
  <20261204075339.4077387-5-atanas.filipov@oss.qualcomm.com>
-From: Bryan O'Donoghue <bod@kernel.org>
-Content-Language: en-GB
-Autocrypt: addr=bod@kernel.org; keydata=
- xsFNBGRJNSgBEADD7Vm2ZFa+v+JGJ2QYTJqQAkqis/uOHkhdFNXqpBarVBd47QU/DMNU5Rxg
- jedMQEmHoeDbJ6UOpjbrUQ63c5sgG1JbroHJJctwsEI75OOlekMuebEbjIJBLfgENGwPBMHv
- piv5TgCWr0VgYaXfp2eh2LINFywzqj823HiDPibQAXDrjzvF1ogksi/6cQZs8d4if8YQkLOr
- YISFouG+eR0nN1I7mUfIddXOWu6lJeTyqbWVurv58k2ekIXKaOC9ixLHFbcfYV0hOgRaTwQC
- B8CYF9nfqZla19iItfsN9QxN+ZdQjcRoYipp6HPCMfJlKH7GfaFcW93LKc4DKJ2lVL+pg/OQ
- lythZbjRPY492NG9kZ65aYstCs90uhMUEVVPuGUw7wBEku+6IEwZfrbMVKeWzLlPyM4Hv9hM
- 8ktxSmxWsPTPqpBC8eyeAQLalMELAyVcZlkaCtEcbj7w4l/JkYz+4l37obG8ZD+B34udBUUz
- MsAJ8foDFrBh2MOFA3hxD6G90D23mmWsri7pnKA2tZs92aQX7Ee+FbCyg6g5ln62Sq83ZDbf
- 53DdBs55EVpBadeInWmXhzCHPQx06H+CwTEjShTYIaMmBfrewvYUDKvFTC5iKQhAEUgt6i94
- JsbG7NoeqcxkUMcBOEUQ3uCQG1D70ugspgXc0wd3Rimiq6535wARAQABzSFCcnlhbiBPJ0Rv
- bm9naHVlIDxib2RAa2VybmVsLm9yZz7CwZEEEwEIADsWIQTmk/sqq6Nt4Rerb7QicTuzoY3I
- OgUCZ+R+mwIbAwULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgAAKCRAicTuzoY3IOimUD/94
- BwVEJX31JRe2sxbB/e1w2p8x1bxvTw5AeIzpV3ox7coJg1bSU2mnGuj1V4o0Yxf/3zmcJzCN
- VfVjwRF8Ii3GnC7uUXk2t+87piQfKTyJAYQABhZUKgoVJbjJq/S+C3XCKIyBA+EiezoUsgsA
- jTzwU+FzV7zVWIXFPJNtBERLwboE9w9U3KjAExOa1kSY8eLrsg6kOwlOHWy5UsQqYOjrS96M
- mzm2xuc1+RCjrndAyYhCnrOKvJ67HsPnBeJCjw7ImGD/U1GchwYbX8o3DO3JNHm3qfC86ZqX
- 2sCouENg4OzgPTtLKUrueM6xsu6KMM7gj17vxsiR3KQEoJnnMB8D1xtBofN3mFZE0wD9M24m
- 8yGunZbtntMCUHzIrlJgAPwKWKuGOYtA8UgMTFkccnUJtQrg9KotKtEF/FuftG9zLG9XEkt4
- 5ZdNgbSoLWgelu3T47mbOJ8LHhiLaCWP7yrovtVAvLUQ1BsiA42u8ECrFCFvQj9nrejE/ICv
- kP+uqcKtdDvP9HrIGycF1WZyfZLp0RvopKW92FLvI4I1QFWJ+wenk6+LGyJ5bzlrWzevjxmf
- nHcXE6sJBHrE7eijlbbImDAi3uLYN8Nd9Dm11IDAy4GAIQxSiQn0yblDhPiyGtchy80EVkCm
- g9k17Wol+2E2mC4DKgVdCkyUtTRSLgsJCs7BTQRkSTUoARAAuTnmWHBS6izRcEE93ajpzI7h
- dgQO4U3IRvOEsvIKR5NGcNEs0ngGebwsZ/lVULjN4vYU0LleqVhPBidNXUoZCN3A0F0Z2Ov8
- NZdef+2EhQPBVWxFO7JBzhe8Z3ALj+wFtlg8akJjBzU56azW/iJzAobqHVrudzKoO2b1/CMg
- VbiAQ+RXjgfN5kY/HqYDU7mw+hXuUV9PbtX1L8xqQQac95oM9rHzKHHpiVwxTeJnGQsa+THi
- Kze+YET3rCoGHMvOQEJhdrucTv5FpAakKdkOFNel9FFckLRKEuWgCzhpFsjQ7xbirQgFUxG9
- vlk1+q4hMRGNyEqoD6svYEeqbiUSd0oPUJeioiC3rNMRCNHLVrfZ2J6SCPkxfda08uzSdDQU
- 1/YPjOh8ZtQDMu7WctZ3XO288Z1gyBR49V7fbFs2w4sQxG+h/enlxqP7fdw1mjUlZjU5huCJ
- ielS0oEaIpmUpkugli7x4WhwLnhK2EbSoz7nLBC0y+ALUOdMlz/Y1l9xRt+bkDhpmf4O4IcI
- MxgZ0QMLq8rHDkGaEbsgZZHQPS58T0XE3IP30Q9SNxsruCMXtd2hYtBssf/wohc6JVsTtMg2
- VYTPDPIFNZFSXupEJB7jlqpDWJ8ooJfJRLBatbjT5+mVQaMYB7Hs/t+zWYWaJKHyc8O6WLEC
- NUV5Tdt5EkkAEQEAAcLBdgQYAQoAIBYhBOaT+yqro23hF6tvtCJxO7Ohjcg6BQJkSTUoAhsM
- AAoJECJxO7Ohjcg6LuIQALnXt36OUuK43wqw6UYt0cnN6EbUqJHApAF5eNFn0jCCB2XELjSz
- JKJwuNAweowBdabiBniJ+501WIW+ewEsz1uby5fUQjZuCEsIkuaIluyfUFPb73qrQyAGuusd
- 7teA4WT+/jUku9g7lX5sVoRCrKQPkd16f6Bzfztyqyjcn43/X5yQI+wlboQ6HuKe/3I3yiOx
- OgmCHzOawpC9PvhEcKj79RLM3Zz5Ts5AuHpRX70Jz8Be76LwVFLp5Msx3S24ZTU1lBo2uiJ3
- xSkay2lTpyVWRPx9vgcwzxGguOPJQJwsQeLb7wpoJMPpD3ERoaRii7Q7hvmxklpZjhKYWB3d
- t6nQ497Ek9loCrp3MIjRCSDN5xEGffiHks9yTeGMUQwO4tX8RE04uOJPkUY7uCFzFqN6/qey
- X3oFfPgkULMdiHofPAL1OskZSTzGPSfTYRE46NCJw8yoZBQ/oOyWeqaUQbK0wmW/g81wm8p7
- LKSGEglMpiX07M1AotgvylN5C8fjbouoK+/RAMsXkk8jba6rPfuuXPaDjCyyKn6zSVHETnHW
- 3AJbgVY50T8STpnxayBQvWbCvu+6NOEjXCbyaOJig+5l0zlGN9XHjdANXC5HnwmyaGRL9YDq
- Jh2nVXVJDincOdQRdKcJjYLqaOAoWrYWSDi1iZGspHBTDrnOvfMQzzHY
+From: Georgi Djakov <djakov@kernel.org>
+Content-Language: en-US
 In-Reply-To: <20261204075339.4077387-5-atanas.filipov@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 04/12/2026 07:53, Atanas Filipov wrote:
+Hi Atanas,
+
+On 12/4/26 9:53 AM, Atanas Filipov wrote:
 > Add an interconnect provider for the Titan camera NoC. CAMSS blocks
 > vote bandwidth on their camera NoC port to DDR and on the camera AHB
 > path. The driver sets the camera NoC AXI and AHB clock rates from the
@@ -142,12 +100,17 @@ On 04/12/2026 07:53, Atanas Filipov wrote:
 >   create mode 100644 drivers/media/platform/qcom/cam-icc/qcom-cam-icc-core.h
 >   create mode 100644 include/media/qcom-cam-icc.h
 > 
+
+This is an interconnect provider with bindings under bindings/interconnect/, but
+you put it in drivers/media/platform/qcom/, why? Maybe you should move it to
+drivers/interconnect/qcom/
+
 > diff --git a/drivers/media/platform/qcom/Kconfig b/drivers/media/platform/qcom/Kconfig
 > index 4f4d3a68e6e5..95ea812c4996 100644
 > --- a/drivers/media/platform/qcom/Kconfig
 > +++ b/drivers/media/platform/qcom/Kconfig
 > @@ -4,4 +4,5 @@ comment "Qualcomm media platform drivers"
-> 
+>   
 >   source "drivers/media/platform/qcom/camss/Kconfig"
 >   source "drivers/media/platform/qcom/iris/Kconfig"
 > +source "drivers/media/platform/qcom/cam-icc/Kconfig"
@@ -183,19 +146,7 @@ On 04/12/2026 07:53, Atanas Filipov wrote:
 > +	  To compile this driver as a module, choose M here: the module
 > +	  will be called qcom-cam-icc.
 > diff --git a/drivers/media/platform/qcom/cam-icc/Makefile b/drivers/media/platform/qcom/cam-icc/Makefile
-> new file mode 100644
-> index 000000000000..4d1cbf60fea0
-> --- /dev/null
-> +++ b/drivers/media/platform/qcom/cam-icc/Makefile
-> @@ -0,0 +1,4 @@
-> +# SPDX-License-Identifier: GPL-2.0-only
-> +qcom-cam-icc-y := qcom-cam-icc-core.o
-> +
-> +obj-$(CONFIG_QCOM_CAM_ICC) += qcom-cam-icc.o
-> diff --git a/drivers/media/platform/qcom/cam-icc/qcom-cam-icc-core.c b/drivers/media/platform/qcom/cam-icc/qcom-cam-icc-core.c
-> new file mode 100644
-> index 000000000000..dbfccdb30da3
-> --- /dev/null
+[..]
 > +++ b/drivers/media/platform/qcom/cam-icc/qcom-cam-icc-core.c
 > @@ -0,0 +1,670 @@
 > +// SPDX-License-Identifier: GPL-2.0-only
@@ -229,12 +180,22 @@ On 04/12/2026 07:53, Atanas Filipov wrote:
 > +#include "qcom-cam-icc-core.h"
 > +
 > +#define QCOM_CAM_ICC_MIN_BW_KBPS	3000000
+
+Why is this 3GB/s floor? Why not use kBps_to_icc() or MBps_to_icc() etc?
+
 > +#define QCOM_CAM_ICC_BUS_WIDTH		32
 > +#define QCOM_CAM_ICC_MARGIN_PCT		20
+
+Please explain this 20% margin? Is it an arbitrary number?
+
 > +#define QCOM_CAM_ICC_CFG_KBPS		76800
 > +#define QCOM_CAM_ICC_AHB_RATE		80000000
 > +/* Set minimum bandwidth required to keep data path functional */
 > +#define QCOM_CAM_ICC_HF_MIN_KBPS	1
+
+What actually needs the MM NoC up while the camera NoC is resumed - maybe the
+QoS writes? The "SF" path gets no such vote?
+
 > +
 > +#define QCOM_CAM_ICC_ERL_MAINCTL		0x08
 > +#define QCOM_CAM_ICC_ERL_MAINCTL_STALL_EN	BIT(0)
@@ -274,16 +235,15 @@ On 04/12/2026 07:53, Atanas Filipov wrote:
 > +		peak_bw /= 2;
 > +	}
 
-Deserves a comment
+Please explain this aggregation policy. With one or two equal clients behind an
+internal node, the un-halved port value wins. Looks like halving only matters from
+three clients up. Is that the intended behavior?
 
 > +
 > +	*agg_avg += avg_bw;
 > +	*agg_peak = max(*agg_peak, peak_bw);
 > +
 > +	return 0;
-
-Should this routine be void - you return static 0
-
 > +}
 > +
 > +static u64 qcom_cam_icc_axi_rate(struct qcom_cam_icc *camnoc)
@@ -298,9 +258,6 @@ Should this routine be void - you return static 0
 > +
 > +		if (!desc->rate_node || !node)
 > +			continue;
-
-Is !node expected to be a valid state ?
-
 > +
 > +		bw = max_t(u64, bw, max(node->avg_bw, node->peak_bw));
 > +	}
@@ -343,6 +300,9 @@ Is !node expected to be a valid state ?
 > +
 > +	return ret;
 > +}
+
+Have you tried to run this with a real client and PROVE_LOCKING enabled?
+
 > +
 > +static int qcom_cam_icc_update(struct qcom_cam_icc *camnoc)
 > +{
@@ -353,9 +313,6 @@ Is !node expected to be a valid state ?
 > +
 > +	rate = qcom_cam_icc_axi_rate(camnoc);
 > +	ahb_rate = (ahb && (ahb->avg_bw || ahb->peak_bw)) ? QCOM_CAM_ICC_AHB_RATE : 0;
-
-Is !ahb expected to be valid ? Why ? AHB is a fundamental clock.
-
 > +	if (rate == camnoc->axi_rate && ahb_rate == camnoc->ahb_rate)
 > +		return 0;
 > +
@@ -375,6 +332,9 @@ Is !ahb expected to be valid ? Why ? AHB is a fundamental clock.
 > +		ret = clk_set_rate(camnoc->ahb_clk, ahb_rate);
 > +		if (ret)
 > +			return ret;
+
+This will leave the AXI rate applied and cached if the AHB step fails?
+
 > +
 > +		camnoc->ahb_rate = ahb_rate;
 > +	}
@@ -446,6 +406,9 @@ Is !ahb expected to be valid ? Why ? AHB is a fundamental clock.
 > +
 > +	return ndata;
 > +}
+
+Looks like a copy of the existing qcom_icc_xlate_extended()
+
 > +
 > +static int qcom_cam_icc_icc_init(struct qcom_cam_icc *camnoc)
 > +{
@@ -468,6 +431,9 @@ Is !ahb expected to be valid ? Why ? AHB is a fundamental clock.
 > +	provider->aggregate = qcom_cam_icc_icc_aggregate;
 > +	provider->get_bw = qcom_cam_icc_icc_get_bw;
 > +	provider->xlate_extended = qcom_cam_icc_xlate;
+
+Why not use qcom_icc_xlate_extended() ?
+
 > +	provider->data = icc_data;
 > +	icc_provider_init(provider);
 > +
@@ -533,6 +499,10 @@ Is !ahb expected to be valid ? Why ? AHB is a fundamental clock.
 > +
 > +	writel(data->sbm->clear_val, camnoc->base + data->sbm->clear_reg);
 > +
+
+We dereference data->sbm unconditionally while err_logger is optional. Maybe make it
+consistent?
+
 > +	for (i = 0; i < data->num_irq_errs; i++) {
 > +		const struct qcom_cam_icc_irq_err *err = &data->irq_errs[i];
 > +
@@ -569,19 +539,12 @@ Is !ahb expected to be valid ? Why ? AHB is a fundamental clock.
 > +
 > +	if (pm_runtime_get_if_active(camnoc->dev) <= 0)
 > +		return IRQ_NONE;
-
-Why would the IRQ run if this is false ?
-
 > +
 > +	status = readl(camnoc->base + data->sbm->status_reg);
 > +	pending = status & camnoc->irq_mask;
 > +	if (!pending) {
 > +		pm_runtime_put(camnoc->dev);
 > +		return IRQ_NONE;
-
-As I read this, we run, we read a status and then we return 'nothing to 
-do' which seems odd to me.
-
 > +	}
 > +
 > +	if (data->err_logger && (pending & data->err_logger->sbm_mask))
@@ -769,19 +732,6 @@ do' which seems odd to me.
 > + * -EPROBE_DEFER if the camera NoC device is not created yet, or another
 > + * negative error code.
 > + */
-
-This is the only function with an explanatory header. Suggest you either 
-replicate this everywhere or zap it.
-
-Now that I review a bit later I see we have a new function 
-qcom_cam_icc_link() ... but why aren't we just describing the camnoc 
-interconnect exactly as we do any other interconnect ? Why do we need a 
-custom function ?
-
-Shouldn't it just be icc_set_bw() with the interconnect nodes between 
-jpeg, ife etc pointing the same way the root DT for this points to 
-interconnects provided elsewhere the EB ports to DRAM as an example ?
-
 > +int qcom_cam_icc_link(struct device *client)
 > +{
 > +	struct platform_device *pdev;
@@ -810,12 +760,11 @@ interconnects provided elsewhere the EB ports to DRAM as an example ?
 > +	put_device(&pdev->dev);
 > +
 > +	return link ? 0 : -EINVAL;
-
-Why -EINVAL and not -ENODEV, i.e. what's the bad input parameter we are 
-reporting @ -EINVAL, surely its no device here => -ENODEV;
-
 > +}
 > +EXPORT_SYMBOL_GPL(qcom_cam_icc_link);
+
+This is exported, but i see no user?
+
 > +
 > +static int qcom_cam_icc_probe(struct platform_device *pdev)
 > +{
@@ -829,6 +778,9 @@ reporting @ -EINVAL, surely its no device here => -ENODEV;
 > +
 > +	camnoc->dev = dev;
 > +	camnoc->data = device_get_match_data(dev);
+
+Should we check for NULL here?
+
 > +
 > +	camnoc->base = devm_platform_ioremap_resource(pdev, 0);
 > +	if (IS_ERR(camnoc->base))
@@ -937,6 +889,9 @@ reporting @ -EINVAL, surely its no device here => -ENODEV;
 > +#define QCOM_CAM_ICC_ENCERRSTATUS_LOW	0x190
 > +#define QCOM_CAM_ICC_ENCERRCLR_LOW	0x198
 > +#define QCOM_CAM_ICC_ENCERREN_LOW	0x1a0
+
+I don't see where all these are used? Please remove what is unused.
+
 > +
 > +enum qcom_cam_icc_merge {
 > +	QCOM_CAM_ICC_MERGE_SUM,
@@ -1056,6 +1011,10 @@ reporting @ -EINVAL, surely its no device here => -ENODEV;
 > +struct device;
 > +
 > +#if IS_ENABLED(CONFIG_QCOM_CAM_ICC)
+
+I would expect that with a tristate and an IS_ENABLED() stub, a built-in client
+against a modular provider will fail to link. Is this a possible scenario?
+
 > +
 > +int qcom_cam_icc_link(struct device *client);
 > +
@@ -1069,6 +1028,6 @@ reporting @ -EINVAL, surely its no device here => -ENODEV;
 > +#endif
 > +
 > +#endif
-> --
-> 2.34.1
 
+Thanks,
+Georgi
