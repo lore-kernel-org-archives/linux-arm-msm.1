@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796422820;
-	b=A9AYXbaVoA3FaoYvdtuD/vlwSWUPwmUDTHeIh3FtSbED/dzrjOhALn9Smq+9JZVehKef
-	 /ycCbAM1Aj/d58pJyHJkUEqtRH+B6N8Q+TeKdAKKmhpZgMg8waPtjAWOpWXVtZYqP//k2
-	 2kDhhWEgPZSYbYqrkYINptYT+CDAKXH2VSxPtmxSrbGkvuO5W3gt2HKQxU8OPfnuXJk+r
-	 VJknNSVL1jcZNl6LN+xj8Zz6F5YyQN8X+0KUWxc4wsq3EnWjaarzvlXIA3owo27lY2qf2
-	 kRlboyWhm2F9+hILcS2jrU53XIMekE9KeKo7gDREyuOgZafX2YUjspe6D1SwMkuIF1Q==
+	t=1796423076;
+	b=EnKkGUozT17EUx2mDQpMUtZEzIzaIaVbeF3A+sgg1t/8Tk20o/IP2iT9Tur5BBLgZtym
+	 apiC7G+8FT/Azsd05hC34Ydyz4bwVQdonQB5NdhmTlsi9CM/hkszSi0VS0GQwg01I161q
+	 x4tSyJ82eWCqDKqpQb8BkG7idGYFFAiY85R/6DhPXj8IbJarnN5k0c5r0NNrKEtsz5WKG
+	 zGDPrwWJgX2NYtJMaAFE9UEkJEoso0Nc+RU7L9NEs07cZbCMi5MPTNFELpUrute943J5K
+	 upeCcPionsv9uOfqAffjBi+eOUFvKRsFGrd9n10IVepFnMs6dZuJQmtHykW2iPFvJsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796422820;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796423076;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=E3allDKomp/6Kg9gbYUUut6yiTr7vYCS79sD1XTgJwM=;
-	b=T5bN2Y8tsfsqB5QQpxPUuPRw0XpcX5Cmet8OKCs9adpzQgGFBh6HkcW44erFCavF21rq
-	 kwQttG9q+RjJWZerV0uLhwGGsnnYqL6qO/B3YBjn8eE+bOza8pV/AhokDsZvTEWJr86Bv
-	 R3juXJEfI6Y/mgeQDHqk09X4QSIn0IFpz0GO9UPfLYOOO7EDV2nQ52Vpib6iO7bA+r3Or
-	 rKtpHvdhXxDmTpHGg9I/2ni3dOzeQjamgghHlu19ZwNaOIfe5W9BaTtCJCcdk14TOPpPn
-	 V1Vu3KB3kEwBwp4KSFBHLtp7km5xgqG43tYnR6Rogyzcr6GRfUJXRA7OkD4bXKyA38Q==
+	bh=p8BXPlM7C2sseCbqIjrxHbCgeFCd+MbkeuMfSjkOK3A=;
+	b=oo5qbSb0BthX9OchvJYpiOUT1AS3RdolBuuGs+suOZbn4MoJXgy81PhIf8mcL8XuxBWk
+	 5CPtXlTJ6LqQQSsnNevkrF2NNe+4CeInDT68fnmy6l4zetZpYWnd3NLQanGTvAbFjnhVI
+	 h8WamSl58J6zbH6GJDO/M98/QbX40wLx2A1oM1pEzAMTnmJdFXCvyi6Uj/bgKIYnLgKVy
+	 BMFvMT49zcT9XsPKDcMPo6LK9Y2366NFuSYsEEYg3ad1RiI4fI+41UMM0KKhxBkgrIESC
+	 3oG7Nt/MTdZBoxf5EXEa0JUGZVEg29vo6U//OmEwhiVJBjUEcd7iM5m4BzzEYahj5tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7y1EHiG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7vke6rO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0B2D606A322;
-	Fri,  4 Dec 2026 22:20:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26689606A322;
+	Fri,  4 Dec 2026 22:24:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7y1EHiG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 722091F0093B;
-	Fri,  4 Dec 2026 22:20:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7vke6rO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DF9C1F00936;
+	Fri,  4 Dec 2026 22:24:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796422820;
-	bh=E3allDKomp/6Kg9gbYUUut6yiTr7vYCS79sD1XTgJwM=;
+	s=k20260515; t=1796423076;
+	bh=p8BXPlM7C2sseCbqIjrxHbCgeFCd+MbkeuMfSjkOK3A=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=N7y1EHiGHhvcwG48+veAam2cziWurMR0b+VLmOGvF5NaSOVzogEGPEe6ryfFVn57R
-	 QQpHVG+i15Qpqco2JrYGHOpuNBp3YVhF5nRBSL53iOzTeqCIhCVaFcMacI5FRkISdy
-	 VE/isADAXzkCF+vLdW+qSRj22L2nlxz+mmUVCmF9uCNmkFftXm//7cq0yOpwpgvXTk
-	 9D5SxgeVtuk0878/mdBV6d5g6doCp2t2soNDxiOxX5hCJ5kNauxBuYAJHBxCbgJZ/c
-	 Ul+7huHt6gfsib2QZy7dAdjNK8BByMY7/oN+cRBswgfp4oGi5J50hE1beR0EUxzpeM
-	 fhsCV/pkx+KHg==
-Date: Fri, 4 Dec 2026 16:20:16 -0600
+	b=L7vke6rOjI73wqt9Bvi1J/tEkIGuZ4qLH8cNFJ58fBJKfb+JIqDRSg5gU4IHtogiJ
+	 BrOssdaeO2yJKUKTOqh3QTTTWWva+DKkFtH3/l5xoak8WV+XzvAanmsouWqRljFkL2
+	 IdgsR3ycIo+vH1X5hH8MgcIvJ8hpnp4p+HsvQspQqB6F8JaHMFfvbC6ZFPHJ6KAp49
+	 NFov6utsaBKD4TDxPqwenYXTVElwCpKfrYrIWmme9AKto2nNbRJntZdowtXrMbvZEZ
+	 LwBUMDjBOgWrtBqMciFZ00z0i5g0BXMSYl7EUCSwPhcUEpHfeKetHl1jCSQpNHhD9Q
+	 RRHDmJzNlNgrg==
+Date: Fri, 4 Dec 2026 16:24:32 -0600
 From: Bjorn Andersson <andersson@kernel.org>
-To: Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>
+To: emcp@enser.io
 Cc: Konrad Dybcio <konradybcio@kernel.org>, 
 	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
 	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>
-Subject: Re: [PATCH 0/4] arm64: dts: qcom: ipq9650: add and enable various
- devices
-Message-ID: <axM8i9ZuPp2m0Bef@zenbook>
-References: <20261120-ipq9650_various_devices-v1-0-14f53b84c42c@oss.qualcomm.com>
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ARM: dts: qcom: msm8974-hammerhead: Link the fuel gauge
+ to its charger
+Message-ID: <axM9kuOGxd_c6Uit@zenbook>
+References: <20261122-b4-hammerhead-gauge-supply-v1-1-7ea708ee19a7@enser.io>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -62,46 +61,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261120-ipq9650_various_devices-v1-0-14f53b84c42c@oss.qualcomm.com>
+In-Reply-To: <20261122-b4-hammerhead-gauge-supply-v1-1-7ea708ee19a7@enser.io>
 
-On Fri, Nov 20, 2026 at 02:29:05PM +0530, Kathiravan Thirumoorthy wrote:
-> This series adds device tree support for various IPQ9650 peripherals
-> and extends the RDP488 board support.
+On Sun, Nov 22, 2026 at 05:12:49AM +0000, EMCP333 via B4 Relay wrote:
+> From: EMCP333 <emcp@enser.io>
 > 
-> It adds QUPv3, download mode, QSPI NAND, BAM, CPU idle states, USB,
-> DSU PMU, LLCC, SMMU, and eMMC ICE support. It also introduces a common
-> RDP488 DT file shared by the eMMC and NAND variants and adds the RDP488
-> NAND variant.
+> The max17048 fuel gauge takes its STATUS from the power supply that
+> feeds it, but its node does not say which one that is, so the gauge
+> reports Unknown however the battery is being charged. Point it at the
+> bq24192 charger with power-supplies, as the max17040 binding's own
+> example does.
 > 
-> Additionally, fix the incorrect TCSR mutex address range.
+> The driver only reads the property since "power: supply: max17040: pass
+> the device fwnode to the power supply core", now in the power-supply
+> tree. Tested on an LG Nexus 5 with that same one-line driver change:
+> with a charger attached the battery's status reads Charging, as the
+> charger's does. Without the driver change this patch is harmless and
+> has no effect.
 > 
-> Signed-off-by: Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>
+> The code and this changelog were prepared with the help of an AI coding
+> assistant. The submitter has reviewed both and takes responsibility for
+> them.
+> 
+> Signed-off-by: EMCP333 <emcp@enser.io>
 
-This would add a bunch of dt-validation warnings, please check.
+Please use your real/full name.
 
 Thanks,
 Bjorn
 
 > ---
-> Kathiravan Thirumoorthy (4):
->       arm64: dts: qcom: ipq9650: fix the TCSR mutex address range
->       arm64: dts: qcom: ipq9650: add RDP488 common DT file
->       arm64: dts: qcom: ipq9650: add and enable various device nodes
->       arm64: dts: qcom: ipq9650: Add RDP488 NAND variant
+>  arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts | 1 +
+>  1 file changed, 1 insertion(+)
 > 
->  arch/arm64/boot/dts/qcom/Makefile                  |   2 +-
->  .../arm64/boot/dts/qcom/ipq9650-rdp488-common.dtsi | 376 +++++++++++++++++++
->  arch/arm64/boot/dts/qcom/ipq9650-rdp488-nand.dts   |  17 +
->  arch/arm64/boot/dts/qcom/ipq9650-rdp488.dts        | 183 +--------
->  arch/arm64/boot/dts/qcom/ipq9650.dtsi              | 411 ++++++++++++++++++++-
->  5 files changed, 806 insertions(+), 183 deletions(-)
+> diff --git a/arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts b/arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts
+> index e34d7b864e..48be1f9835 100644
+> --- a/arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts
+> +++ b/arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts
+> @@ -120,6 +120,7 @@ charger: bq24192@6b {
+>  	fuelgauge: max17048@36 {
+>  		compatible = "maxim,max17048";
+>  		reg = <0x36>;
+> +		power-supplies = <&charger>;
+>  
+>  		maxim,double-soc;
+>  		maxim,rcomp = /bits/ 8 <0x4d>;
+> 
 > ---
-> base-commit: adcad7f4e6332cff3d6d7165f41584899f598534
-> change-id: 20261012-ipq9650_various_devices-fcd1e358cd1e
-> prerequisite-change-id: 20260820-ctrl-6015e1503b24:v2
-> prerequisite-patch-id: 648145477ef49e49ea4eac0423acb592882281ce
+> base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
+> change-id: 20261122-b4-hammerhead-gauge-supply-6c0cf213ae0f
 > 
 > Best regards,
 > --  
-> Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>
+> EMCP333 <emcp@enser.io>
+> 
 > 
