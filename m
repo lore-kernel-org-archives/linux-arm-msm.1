@@ -1,62 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420440;
-	b=yJTvvbibLqtZfM+X3bbSwdQTVgcw3QUu7M8UsWcSFBDaysJu/D0wu2DU/MszOra3qesG
-	 /18KwmDS4GVWwz24bM7MZ/1X4M3FxtD7qac7nSBf5gLRcq+sCP8gH3tZ7jURWJugQdQXE
-	 syFllrbRxAiKUboI4+Swgsd54GlFsFFf8vjFRTsXC+06LYa16nNniAq7Sps5tGZvLO+lq
-	 HQiFOYWDsQq1+0R/0fHTPJaz74HvAy7Y8v6/2neB4OlmhMNIivbkvDSV6/DzUH/eSjZXh
-	 P0N2vfJGzDjWR/2CEZ4h2Xft+lys/6TmEhBHBOOciLlpWogdrK+fyNBETlvAMYQzeJg==
+	t=1796420595;
+	b=artgcdkvgdUlJ7nuG4M/SYuazqh0Ap6FffpIWjHf94dv5q5/p1l/39nFT/yAv5vJkLiY
+	 CPVn3M4LTlVh0RSbyhDYDkxVdk+Sr8XcULNfoc8btWEWgshPWR6kJVip5TEXemELcOIJ5
+	 jy/V3cbCHRFSsw2+KsO0fROoaNrQdJcEjyWfkWgIb41VLLIU/aQgaSH3vgxxyFJkD+60i
+	 HvyLpvdY6AFKMdUdh7R3YrhXtEaAA6BPz1fpURiBO1G1ONUGJ9ntV/7paq4CkMAjVhrjP
+	 aFOna65/P0cp4JieG3h/G9Hb8X4Up9d+QoD/IcTiGWUasic2ZAKvaTVIgoonmh+RWNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420440;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=E+Nrxr8UybpOYwb9obrM95HLgeDYeRR+vdn4waiz1sM=;
-	b=ZXypeFmskI1ssnOfLMB4LVOeAvZckqTFwP/YJb1QHsB6AvZuTzogbpIx5IAgSpF391Kk
-	 NGbP5yX7A7Fny45TxOZYh3wJS7JqPFV4gyl6ey0DQTsiOB+i7Iw3hUHydXkr3Cz1zMxjD
-	 qkO/FoBPDVD9RTilsc/nhPu33Knk8Pld+pReBvcy5GQqJ8B5+PwS9V9LNI8um1aQiC5eP
-	 zJY2Fbsmep302LzPihW0w6+3csrd76NTl43ZdMUjqb3TbnTt65yheMOpa3wqGJNZCkT7j
-	 HWbj12c1A6+tuSKcUI+yclaOIWrmvwouxR+Ew69b73FAndJYfB4XP0SPs4l89ZnbYlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420595;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=iUNhUGgIsGkVczsJPgMAp4uvY30Ys+si9NAE5dJEJoQ=;
+	b=uW4l8TFg7hgwDYlAEIhzqG0ncGaE19emOoo1lz7vB9KBLSZCr9yMIN9MVJTQlgkV+F/5
+	 XJ7SEIPzSUnytzROOf/s60Cvw8rd8FvHv0u0ye8KGtyEYod9nzbBb8smuw50WO/mVDcFL
+	 td53hf5INcYQnjRNkoZC8OPFYS0/zAqh1bi0XIHqVZjccTqZnsLOckr2LPZkHbwGfGIkr
+	 jHbPQuftrw4wiNtsRYQzHF+yAH92kPg4rWyO4Ar7WEG84PV1zQWXV25r39fTQjoY0TXNp
+	 G3O3DO48KPwc1+rIbIMnQPAIwwNiS0CAV9Zm2AJr6ciNRh+aavTq/5d9qx1xar5Gzkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aHGSiDDs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLSeTWDU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95FC260A262E;
-	Fri,  4 Dec 2026 21:40:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A3FA606A322;
+	Fri,  4 Dec 2026 21:43:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aHGSiDDs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 776C71F00AC6;
-	Fri,  4 Dec 2026 21:40:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLSeTWDU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD9571F0093B;
+	Fri,  4 Dec 2026 21:43:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420440;
-	bh=E+Nrxr8UybpOYwb9obrM95HLgeDYeRR+vdn4waiz1sM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aHGSiDDsFBdymXgXOzdH9Gk/yxIUJ4nLUmLZIEEAqMBc8DpxLB18nI/7E/zfycB/O
-	 qFWtaL0LAeWjJ9Jq9qggBZJyzn3UQNDtIZpg/bLk/VkxplzH6P5enQQXEiZBIend3n
-	 sxyY+GFLegON+XrlNRdoFkLAdkagXn8D/ud4ZuEMlpjTaE+CqwAxV+Us9QrMkeH+Pu
-	 8UIr/h8tlFXVthclN0awhW5jJ0Y5m54aaV8/0pukz9hS77vTwceiUIzcVq8h2wvFku
-	 r+nnW7kaZk1VhRtciVObu/MzKJONjwkFT3TwV5tBEGE87h7BzWYMlGTKgRhV27wLw5
-	 u6OxCW8e6E6yQ==
-From: Bjorn Andersson <andersson@kernel.org>
-To: konradybcio@kernel.org,
-	abelvesa@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	tingwei.zhang@oss.qualcomm.com
-Subject: Re: [PATCH] arm64: dts: qcom: hamoa-advantech-som-db5830: Enable DisplayPort
-Date: Fri,  4 Dec 2026 15:40:01 -0600
-Message-ID: <179642032029.1328189.7661772925196560512.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261112-hamoa_come_dp-v1-1-a77597e29e04@oss.qualcomm.com>
-References: <20261112-hamoa_come_dp-v1-1-a77597e29e04@oss.qualcomm.com>
+	s=k20260515; t=1796420595;
+	bh=iUNhUGgIsGkVczsJPgMAp4uvY30Ys+si9NAE5dJEJoQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OLSeTWDUq3mOLWpWOGzbs5/qNGdzXEsRQKQ8A4pzjmOQAEqeDkRptp42AV0H4MJEU
+	 CjN+oF/VYO1+4XmvNVGs6KFsZocLT+vrVbmaNXcD6UXEnAeLqKv36y0396UBukGhNl
+	 9p/AMp9MpFP9nEAt/KAd9hCHQukjnhM/mS1lgm4kF5fiALmWK+dJziKhe53vycYMC3
+	 zxA63KVHGtJJYQz4Mxinu0RKPje068yWQdSPTOX4RwblNBRDf4LRabRQreu6A3UXhv
+	 7/fhSaJMnSHeknv5LbB/LkbDvnAj59touZHlu5K4IBtVaUSdAB/KNuy8CW8T3bSrD+
+	 jee9DBVyIP0ig==
+Date: Fri, 4 Dec 2026 15:43:13 -0600
+From: Rob Herring <robh@kernel.org>
+To: Luca Weiss <luca.weiss@fairphone.com>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Laxman Dewangan <ldewangan@nvidia.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Hans de Goede <hansg@kernel.org>,
+	Jens Reidel <adrian@mainlining.org>,
+	Casey Connolly <casey.connolly@linaro.org>,
+	Val Packett <val@packett.cool>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v4 2/5] dt-bindings: thermal: generic-adc: Document
+ #io-channel-cells
+Message-ID: <20261204214313.GA1323955-robh@kernel.org>
+References: <20261117-bat-temp-adc-v4-0-14d5d309ebfa@fairphone.com>
+ <20261117-bat-temp-adc-v4-2-14d5d309ebfa@fairphone.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -66,29 +76,23 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261117-bat-temp-adc-v4-2-14d5d309ebfa@fairphone.com>
 
-
-On Thu, 12 Nov 2026 13:44:18 +0800, Yuanjie Yang wrote:
-> The Advantech SOM-DB5830 exposes two full-size DisplayPort connectors.
-> Both of them are driven by the DP0 and DP1 controllers, with all four
-> lanes of the USB_1_SS0 and USB_1_SS1 QMP combo PHYs routed to the DP
-> connectors, so these ports are limited to USB 2.0.
+On Tue, Nov 17, 2026 at 09:23:12AM +0100, Luca Weiss wrote:
+> Document the property to allow using this sensor with io-channels.
 > 
-> Describe the DP connectors and connect them to the QMP PHY DP output
-> endpoints, enable the MDSS, DP0 and DP1 controllers, and configure the
-> DP hot plug detect pins. Drop the mode-switch and orientation-switch
-> properties from the QMP PHYs since there is no Type-C connector, and
-> switch the corresponding DWC3 controllers to USB 2.0 only.
+> This means that the output of generic-adc-thermal can be used as an
+> input into a different node.
 > 
-> [...]
+> As a specific example, generic-adc-thermal takes in an ADC io-channel in
+> Volt, outputs temperature in degC, which can then be consumed by a fuel
+> gauge driver to provide the battery temperature readings to user space.
+> 
+> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
+> ---
+>  Documentation/devicetree/bindings/thermal/generic-adc-thermal.yaml | 4 ++++
+>  1 file changed, 4 insertions(+)
 
-Applied, thanks!
-
-[1/1] arm64: dts: qcom: hamoa-advantech-som-db5830: Enable DisplayPort
-      commit: f105660ab4a2db9bd3eb91b5e58ef3f09f5f42dc
-
-Best regards,
--- 
-Bjorn Andersson <andersson@kernel.org>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
