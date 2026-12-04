@@ -1,124 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796404770;
-	b=139O/aS9qQawVueI/QFlKAflXIfF+HRILNvYisSbrUOoipIu1sRs/s2D5tY0eSXD+/Vy
-	 /Py+VYnh0+QKKKD9NMhDUbYUaeg5spQaUfgYC1njs0b/suQw7mMeYTGmzZU4GxuMGknhx
-	 21VvKoqcbM+Czl8I6y+GNDSs+A/Nhvkm9OgCGtUDqJ+jGIGZyZyU0x5F0U/1fRnA0zgT8
-	 pvIWUgyVU8+SNIaFFrsdKE/ZDI52rJ7rsjFCSm9ks1eWIrVgUXj/wtJ2QSYYdn89kt2hU
-	 8HwrQQ7QzMrFpPhaCLENlKthXQYyToR07NR4wG6b55KC1tEoHkAyWeRjtqc57PMtUVg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404770;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:Reply-To:From:Date:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=5lbZ/idaX7Yoho8HYvwSCytXtDndeZrtLppPVl/oTG8=;
-	b=2aeBLXisBNaTPeq8wn75++xWaThEo4DKUpVSckJ/PO2SpzyU6R4idMPTUK4UFKkY2yZQ
-	 2IJ/DXyHa5VBHaPJ7HH8Go7Jnc/tV4CN7EDs58HHbJl52aNnQdj3Xi/U/GxfS1SjaJDPR
-	 xW+giIMTBEezqjtTTTRNS0asetr91iOGL8IdldtoyLE7XIFVq2BoaXsaWzmg/iU5cOdrN
-	 c70W4HAaOt78PNJsiQQpkndoP8mTtCbmsPnUgV/CXrmVIoSkg5+8hJRa3y16mC4/Mb8Pq
-	 QRA7jMBSGcYh0E8UahHwm7P53pK3r/1XodJs/hoTFPYgvPf8ktSU9AFMp6jy74tgFCg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UBllohE9;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="TG/1w+43";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796405994;
+	b=XHN4hhl2U+GYCNAU1dayKq17V0bMwet1ty8Y5nzYVJRJ24SYpiJd6xR/ceBprvfSDHYr
+	 jxWkJJzcmM409A5xihRkboVI+3q70GGJovCEro4/LW+iRnw0cDLktl+cAzBBeGLb6tp6W
+	 s6aRX03ZlkGpn1AACVxrIRzQnf5EFFuCA+mzPMg8QoUfdQFliYXgWE5Rhnccs5qvFYkju
+	 gC6AWyrrqYOj9aX+iSwSCDyfYpF8R9vr3NjrXxYNi7C/z7QqKtS74zA4A/maBWFGEgId8
+	 rSakZPQoej6LuBDwaKh0QaVUw6PYJKo74UL2AAVR9JoijlbLL5DByEd0ybXQGiEbMMg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796405994;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=S18Gz7HD8RmKwgw5iunQo7uc/Gkfrq0mUEXQJgBlrXM=;
+	b=VwSALTj21/7G3eB+3BSlP/pQ2xhcqsHXZLyruys4CTx6B68a5WZyYyh46GwTgqoHryp6
+	 KVXch9dzAUP9G23Lo/flB2aQ5P6y7wq699vlvUlQYYIFKapHW/I7LCEbO/N4Vx0fMZgkq
+	 pETtkWy5T8DSfO8Ui+XePcttqusbn0AJCmLlr9aee1d2aEvdWN05gnaXbM/jix1TJWQrO
+	 X98Uz4DwAcA9JEpHkIge46aXtHyZZe11PiQmkgG0n7rsm0QxiYCW77PjUCC0lePOxPb1k
+	 jvr0hQZlRA7xEyj240SLglAZ6NkhYVM51c9bAr0cVKZQSQ0zVXgxSXxHDzuAAe65ugQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J394kleT;
+	arc=none smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF650606A32D
-	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 17:19:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF650606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3D67606A32C
+	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 17:39:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3D67606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UBllohE9;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TG/1w+43
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4EQd9a3162633
-	for <linux-arm-msm@vger.kernel.org>; Fri, 4 Dec 2026 17:19:29 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:to; s=
-	qcppdkim1; bh=5lbZ/idaX7Yoho8HYvwSCytXtDndeZrtLppPVl/oTG8=; b=UB
-	llohE9yQFWm40p3MZK+YmXUV4djltYZRXoly3l9NJbMjNL4wv+TVzRf/LkPYY54g
-	JPINM0LDelDTz8dlSZZ6HpnaE0wreDjyDBfB/2HDKi5/jQTgfPpV9eY3llFo0meZ
-	L6UL79bxvJac1GKD4cyhl1wPgi9qsS4VHu26TCv3l6OiPFMy1r0/gSan7EcFdls5
-	3QcqQJO2ufjIgdL3PgVhKwXNyO1d09q0e6OR152/Vex2SvNF8XTCLsJNCiEVENu5
-	/AVqufH2fWOVF8TPBH/WtEHSY/xaDrVgODVwlPYrFAeI1Y/NtMIu7LZcRI1u1on0
-	/6DundIp8FlK6QmWCHkA==
-Received: from mail-oa1-f69.google.com (mail-oa1-f69.google.com [209.85.160.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7r27q6-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 17:19:28 +0000 (GMT)
-Received: by mail-oa1-f69.google.com with SMTP id 586e51a60fabf-4a68926c8c4so780825fac.0
-        for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 09:19:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796404768; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Qtg1U3CfZOrj7+ZH7foQwffLbX9JVnmGKco8svENr4A/th1vRoI9SnYMYJLfenSdaZ
-         UYAuATpZtH7zvs5OSX00jKUZxLR7AmuF1saRSeYd26OsivSoSl2DmYZ2W6PFXtGM4g5w
-         1iL6UT73rz9exVCMfu4Hiegf9Bu1+zbyONmgmxqQcaeOMF7MLwMbNlzTayHzMzvGKjPc
-         YJkoLJ1sth75zlYVEtOds/S7T2lQ8WFGuHjkpZDR50jIyXrhs0Qn4pRQkU03v/nrKK6T
-         w79rbzhS87B8WdSmoYqrafgbHIeaHlY1pN9tDceR2PsTDS3B8XE5shBOFiR3itA/3qBG
-         ZqQw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :reply-to:in-reply-to:references:mime-version:dkim-signature;
-        bh=5lbZ/idaX7Yoho8HYvwSCytXtDndeZrtLppPVl/oTG8=;
-        fh=3g9/Xg+P9TW/AGYkmmZH0oPK53rwYfE5t+wyyTYw1VE=;
-        b=T/5juq6kPdBA7xxr2scllO2HgEGdHT9fXvepI6621XUiBvgKr1bdSuo6om0KmMYY8I
-         iczyyv7MEaxqmyL/gKDDOhC5kdWQIuV7+NSLysz+NhVpwB6w99NcPyNpisuuZrJTkILq
-         zilXWBcG/IiyqsBBSbMFa6B3OCvjZCXgo81nZVgghSJlqNIiPHgWYuPreWlqc7B4P77u
-         Z5jOQ2hSFIXKmpa/XoJFSo3gkMmtLohxjZOWFwJNhQlqFzlLKwmXIaRnBYOSJxwrxCMK
-         rMk5oQ5juKbdblhAbimW3PNHw648B7IC26C9JVWCqAf2UC3psqSn20VxM5JTS0/sQItZ
-         7cdQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J394kleT
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-5365d725440so10291051cf.0
+        for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 09:39:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796404768; x=1797009568; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:reply-to:in-reply-to:references:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=5lbZ/idaX7Yoho8HYvwSCytXtDndeZrtLppPVl/oTG8=;
-        b=TG/1w+432nU8OgeG9wwkgQuo+iLwNG5q0/KDJQ0NXwEIZZkydClB4lCzuUeIoP6TAW
-         Cttv3iHvyQ1Xh50O33jIM7o2K6kDfgOuakYbUEDsP5dfWGB+0GJvcF3DkAnGuPBF/MKw
-         4pWtnZd7LC081dgUHKhmBhX9kT7qHXxCoaX0jsaO6oNVg0FAy7jloCfqVkBLH5+jbd4a
-         d0xZFeL+c67tbJBVQc+nWkE/1zHIE+dl+qli+0TLw0dCHXSM/OM7TkAn4flf6toXA2n3
-         S0FY/g4qtWJ5hyWE3zAiz5k3UDJyhJePLIjycaf+Y+Pk/w5tJq1g/SKVkx2L25h00YFp
-         wDZg==
+        d=gmail.com; s=20260707; t=1796405992; x=1797010792; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=S18Gz7HD8RmKwgw5iunQo7uc/Gkfrq0mUEXQJgBlrXM=;
+        b=J394kleTkORK2EBxR5iAe5mDpllDIKTYybC0ccTaknWIkWrAVOYb2dNISIQYjJG4i7
+         pv9cvJ9sVotKplRARcuI9PRHwphPpQojTsLZ5kj8Q3kBL8Rm5HKihyDD9jXRO7URwBcN
+         KAhwaNNoarGJenrB6E05EfOwXtpqWfU2bf4WLCIiDw0oak+cxjBXbli+IruGbgA7mFLY
+         WIK68iThkt5sHI1LdoXU1Izyx+ipA78G9HXQozKuZqnaTfuedGJ1ocBJxyU5r5uKq0AE
+         cWimgMZ/RtvYZDWHRaV05BVkRM5yjJtHtPZGps8/dHqVhZolyZxM1LgsEoPxUUGKJP2R
+         d9DQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796404768; x=1797009568;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:reply-to:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5lbZ/idaX7Yoho8HYvwSCytXtDndeZrtLppPVl/oTG8=;
-        b=S8b4+OoUN35JqwIYX9o6Qqyc6nvPnZ0dZgYH7YIVZotPDGiNJ9qwWfr10fM6hQJCwH
-         g39THrn7lDaFQLqU9zJQvTwzDt4SDv0GLv0+kDFc4lPCP5eEedBAc4UzYa9LnwO6HiAL
-         E6T+zclcIYC9RJVnvRDRtgpL4WzAwejQxcHI3+jewjHIEcnNnH1KS4gUAiy60wej6737
-         sgcxcwATloLzvvXAK5MgsmsbwPghIIyjN3zWyzjU3qFCI15MnAcg6A1mGbJD/D+2M59Q
-         OBUboPTZ5VMQCsws60wm/HBdXjbr+lCbDfC77lBwIdH7mc1rmSetEnorCCCYtTjuxofu
-         1aSw==
-X-Forwarded-Encrypted: i=1; AL+hErHTqnGAanDdgeJe+cAzTtcB3sOiEoqzkaK7drbK3noXwFG6Kc1YpVyOqLNN0zKS76GUnA17+gWwD/77ivR5@vger.kernel.org
-X-Gm-Message-State: AB4q+uFONwKwLfrgO6N2rXfCxqCBtl8Up9vtmRWH0Xj1kOlTqBbJE26O
-	A8OMG5pAr9r0uDiZDxauLuMz+m4juJmBtmfVtStTIa6cHvpWUjxmbUm0MxG/VPh824B53pFfixA
-	QjgWJjDnavsUdDH9JmD9LdowCdiyz5ZlTDyJcoe44dWwxWroXP2cOTrbe3yVRfzyv+s7ah2hF65
-	hnI8uMeujGlkVpUMlmU7DT/N9+lCJo9dFCaRAlCiXUUX8=
-X-Gm-Gg: AZFdTZcTiPel0srK0ymgRRA8fd/veEWAMWYC6bQ9cPLe4fesgZNfTvpU/jyzWJNycFW
-	EDYpxuDKnePqbxfeJLu1u4z0BnHbOZ/Z7I61DZH1fZqiKlEG+zXUv/CAn9vLYu3avxk3zxdeqJj
-	5Yy2N2JcuuuTD/DkE6w4+33sxKPwabIwsoHKfCgNc5PaldiCPO1CxObz5jM1+awZz2b9GpmHUyl
-	iGRa2yupg1ro5lq1N2RMQ==
-X-Received: by 2002:a05:6870:41d4:b0:4a7:6c8a:f47f with SMTP id 586e51a60fabf-4e3d70ef48emr2425204fac.37.1796404768037;
-        Fri, 04 Dec 2026 09:19:28 -0800 (PST)
-X-Received: by 2002:a05:6870:41d4:b0:4a7:6c8a:f47f with SMTP id
- 586e51a60fabf-4e3d70ef48emr2425186fac.37.1796404767609; Fri, 04 Dec 2026
- 09:19:27 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796405992; x=1797010792;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=S18Gz7HD8RmKwgw5iunQo7uc/Gkfrq0mUEXQJgBlrXM=;
+        b=zFL7vIjOcxNnkjtvPd8Yc3xcz8Yn+hLC1jWFdWnvkBsC5JNnXzdkueavmrfQolxacu
+         Gs0EXOInB0HlZDibWD72pgo0y24mKi9CT+1Ymg9Dg2dTzkut1Ywpr0LwRgbymFO8JjfQ
+         oo8PXWQegMugy2z+8F3ioTdBAqQcK3wDASpk6oeDo8qhmdYsRqKRl6ydRkw9qokUUpuD
+         I5bNbLc0gPkNtmK1ZTtQzVg64dog62pHoAcmzFrTnF46C2U67uOqtB9wjdIGnRUosJYl
+         4V9e5Rqe7Hv4fR62qRK5J0pY5AAJMhyJb03KxZKxPzTfUvrAL1oN24CkvwDIxDQD0bue
+         EFTw==
+X-Forwarded-Encrypted: i=1; AL+hErHHUJDaSJGXtfx2SjKkPh3Q/uo2psf/UDkGOAKHyVVRlTYwx6rs5LFoguF7MxjivM/q1YpIB0avLuygO0Fu@vger.kernel.org
+X-Gm-Message-State: APuU4Z+aHkpw5r389fTZQHGvZBf+vKRNr0tPseCQi9iQgsisym8ZfuFT
+	+/wWOytSFjc5rC5mf7lxOXNBJpdfveEJd/x9UpstmMuYrOsXErquYoev+S7n0XA3aNHrp8W2
+X-Gm-Gg: AZFdTZdcJx0K0w8JThBoecbgWbcBMU8+nAeev3/tVjMq+NztjdCsqohHtJhOTHn6kwn
+	xHKgGuNQBbxxgViuiXV01rxitawALPQkk8GPhcV7H255TEMVc3pTAiitnGqi2iow76A1sTDZewh
+	Q9DUYin7q7FZ8TkTNs/y9VCPbubkY3JYM+9CL7qNHnlRdyckrYD/3eEC/Wa1QLAXiVNljw3VgPE
+	eZGk1ryD+zMUIW6e3+nhoLerfKhim+SDpTQLlBfc5xY1We4izrfv/Wr+uFI0JcgqNu9iAmhRZWg
+	32s06qyQcYtFsItmAr3QpC7IP0T4sv/gl7WVrnxrcIVpMuQ3z5vj6Xw9AsJ6+AjWi4+1GvNxolW
+	HYGvgrBKFxha72lcSVdjA4K/VCYoDbz6kaFPu2OifgheLWhjIiR6nwZt1N1zIlwXRm55OlrtzLY
+	k6g+MIIdUWYIcByr3g62sL2+cnmIzkcytdalVMbfNSMHxFb3un5eOnv0FtwR9QQb0yzNioNPrUK
+	xNEuKFudR1hEwfbmZrdne/xaADdZXKlYwI9PN7lLSaNMyXVCkBioKDBkchMR9kkxvKqA4ny0hz5
+	v15mCLNKV/PxeQ9Gp8Xcj8cTClQ10W16JLlRvP1/2ENs40JCguprLKZyPKv6xwdOw3nwTFCFtIW
+	vA+zN/6c1emnaqU6ZQYzycm8sMLYZnW31KnF5U6PcMHaYiKRtyA/z/41A1AYECISOqQt5sM2ceT
+	431KpmePI0f8gJ8NMZGcQaNMV+PTATaZX1p3lEWdLpKYo7EE5D5sOqMa9jERmCbkWw7S5O+qVVM
+	LVuYmB95hArr6cfYuAC1OYUbKxMQQRch0/d/daGa/0iJaWkHD7S9XZKSQRDA20riQ==
+X-Received: by 2002:a05:622a:4806:b0:545:31d0:a4ef with SMTP id d75a77b69052e-55e38d6396emr42348211cf.55.1796405992469;
+        Fri, 04 Dec 2026 09:39:52 -0800 (PST)
+Received: from LRMS.tailf8556c.ts.net ([2600:4041:5046:1a00:a8d2:f87e:174:7c95])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e8d35af6sm12317496d6.16.2026.12.04.09.39.51
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 04 Dec 2026 09:39:52 -0800 (PST)
+From: Jesse Casco <jesse.casco@gmail.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Jesse Casco <jesse.casco@gmail.com>,
+	Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] arm64: defconfig: Build the Qualcomm CPUCP mailbox driver in
+Date: Fri,  4 Dec 2026 12:39:50 -0500
+Message-ID: <20261204173950.21188-1-jesse.casco@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -128,230 +103,42 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261129011759.1025516-1-vlwwwwww@gmail.com> <20261129090012.183245-1-vlwwwwww@gmail.com>
-In-Reply-To: <20261129090012.183245-1-vlwwwwww@gmail.com>
-Reply-To: rob.clark@oss.qualcomm.com
-From: Rob Clark <rob.clark@oss.qualcomm.com>
-Date: Fri, 4 Dec 2026 09:19:15 -0800
-X-Gm-Features: Aa3M54p29f6k-TPXxeN1eRPkgmooSc6tXgdDK0HnFVufOhbxFKbmV0FeD4DgMf0
-Message-ID: <CACSVV02yAxsUe--kSfdbBU=P-X27AzVk4XdHYPGiiCpE9HfjxA@mail.gmail.com>
-Subject: Re: [PATCH v3] drm/msm/gem: defer shared GPU VM teardown until last
- VMA user
-To: Vladimir Bely <vlwwwwww@gmail.com>
-Cc: Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-        stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA2OCBTYWx0ZWRfX69e37j1VhT8x
- N+qQkFkTxSfqiyFsoUHNZXsMf9EFroPmO/6AGus3ZGF+oq8/cGpjxYgpX84gV3lJkqAYOSxFehP
- +vo+dGRBtz6n+8a98J0yMxkefTVpLQX4QrdqbirLJpY09coZKr10TvSnPvGqiMyQiXLNLb2dAEr
- I0R+6XZhb0D+4iBdipuFsDS94rgHhh6AlxRIMkamAyVyhhPGK+6WomMpWXJtch/KT9Kwgj0fCUN
- wGisrwqBbXeL2yid9vqfGspzbVH71LaW1BMehR07MzkN76D6GBJmOla+z2DWZML1+0/Kfts7hWs
- EwZxgcrkPNlz1rlPNEyCdAhGme9zoDnwD3Y6M9g0uFTzrMNPZW2Z3+a/n+QwmjmGZryjjyJs4X8
- hvHQU6K+BkjSTHIt6oHKj7L7eItY9ZKWeWXQLJBSgb5rHN7lAFWB7m47OB3K17O0FE8GVSvPC8t
- G0ytbzZ/0jY476MSh+Q==
-X-Authority-Analysis: v=2.4 cv=VsC2kO2n c=1 sm=1 tr=0 ts=6b12f621 cx=c_pps
- a=zPxD6eHSjdtQ/OcAcrOFGw==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=yOCtJkima9RkubShWh1s:22 a=pGLkceISAAAA:8 a=VwQbUJbxAAAA:8
- a=tJUeW0cSnZiTI3YlG8cA:9 a=QEXdDO2ut3YA:10 a=y8BKWJGFn5sdPF1Y92-H:22
-X-Proofpoint-ORIG-GUID: 1QT-h5wHp4T_g9q1KgPpdAVKRjD-ncCP
-X-Proofpoint-GUID: 1QT-h5wHp4T_g9q1KgPpdAVKRjD-ncCP
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA2OCBTYWx0ZWRfX1GPRRSq9oqdW
- lxJkyFP1/w4eLIbD877Gu9X6bV09m0KfltaZtZvifjN4Ot+XECdkt6hK9CQ/0PbY2FzP+mzmarc
- rSwBwhMtUEm9wOwjzJ6uFWrW30QCvOs=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 bulkscore=0 spamscore=0 lowpriorityscore=0
- phishscore=0 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040068
+Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29, 2026 at 1:00=E2=80=AFAM Vladimir Bely <vlwwwwww@gmail.com> =
-wrote:
->
-> On GPUs without per-process pagetables (a2xx-a5xx), every context shares
-> priv->gpu->vm.  When a buffer is shared between two processes (for exampl=
-e,
-> an app and a compositor via dma-buf), closing the handle in one process
-> calls msm_gem_close() -> put_iova_spaces(obj, ctx->vm, ...), which tears
-> down the single shared GPU VMA while the other process is still rendering
-> with it.  On Adreno 306 (MSM8916), this triggers continuous GPU IOMMU
-> faults and display corruption.
->
-> Skip the per-handle teardown in msm_gem_close() when ctx->vm is the share=
-d
-> priv->gpu->vm, and instead tear down that mapping in msm_gem_vma_put() on=
-ce
-> vma_ref drops to zero =E2=80=94 matching how the shared priv->kms->vm is =
-already
-> handled.  Check has_vma() before waiting on fences or locking priv->gpu->=
-vm
-> so GPUs with per-process pagetables pay no extra cost.
->
-> After waiting unlocked for fences, re-check both vma_ref and fence
-> signaling under msm_gem_lock_vm_and_obj() before calling put_iova_spaces(=
-)
-> so a concurrent msm_gem_vma_get() (or a get/submit/put cycle) cannot race
-> with teardown.  Also re-check vma_ref under the lock for priv->kms->vm.
->
-> Fixes: 111fdd2198e6 ("drm/msm: drm_gpuvm conversion")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
-> ---
-> Changes in v3:
-> - Use msm_gem_lock()/msm_gem_unlock() directly in has_vma() instead of
->   guard(gem_lock) so the patch builds on v7.4/drm-misc-next/stable trees
->   as well as msm-next (reported by kernel test robot and Sashiko AI).
+On the ASUS Zenbook A16 (UX3607OA), scmi-cpufreq and scmi-perf-domain
+time out when QCOM_CPUCP_MBOX=m. The first SCMI Performance request is
+then sent after PSCI cpuidle has started, and no Performance reply
+raises a completion interrupt after that. BASE replies still interrupt,
+and cpuidle.off=1 avoids the failure.
 
-guard(gem_lock) should be in linux-next now.. but if you want
-something easier to backport, maybe make this a two-patch series with
-the 2nd patch converting to guard()
+Built in, the first request goes out before cpuidle starts and cpufreq
+works with cpuidle enabled. Build the driver in to work around this
+timing dependency.
 
-> - Fix the commit subject in the Fixes: trailer.
->
-> Changes in v2:
-> - Re-check vma_ref after the unlocked dma_resv_wait_timeout() and again
->   under msm_gem_lock_vm_and_obj() for both priv->gpu->vm and priv->kms->v=
-m
->   to close the TOCTOU race with concurrent msm_gem_vma_get() (reported by
->   Sashiko AI review).
-> - Re-check dma_resv_test_signaled() under the lock and loop if a new fenc=
-e
->   was added during an ABA vma_get/submit/vma_put cycle.
->
->  drivers/gpu/drm/msm/msm_gem.c | 63 ++++++++++++++++++++++++++++++++++-
->  1 file changed, 62 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/gpu/drm/msm/msm_gem.c b/drivers/gpu/drm/msm/msm_gem.=
-c
-> index 6ee0e7d14..d224082cd 100644
-> --- a/drivers/gpu/drm/msm/msm_gem.c
-> +++ b/drivers/gpu/drm/msm/msm_gem.c
-> @@ -53,8 +53,26 @@ static int msm_gem_open(struct drm_gem_object *obj, st=
-ruct drm_file *file)
->  static void put_iova_spaces(struct drm_gem_object *obj, struct drm_gpuvm=
- *vm,
->                             bool close, const char *reason);
->
-> +static bool has_vma(struct drm_gem_object *obj, struct drm_gpuvm *vm)
-> +{
-> +       struct drm_gpuvm_bo *vm_bo;
-> +       bool found =3D false;
-> +
-> +       msm_gem_lock(obj);
-> +       drm_gem_for_each_gpuvm_bo(vm_bo, obj) {
-> +               if (vm_bo->vm =3D=3D vm) {
-> +                       found =3D true;
-> +                       break;
-> +               }
-> +       }
+Link: https://lore.kernel.org/all/20261110200511.71673-1-jesse.casco@gmail.com/
+Signed-off-by: Jesse Casco <jesse.casco@gmail.com>
+---
+Boot-tested only on the Zenbook A16 (7.4-rc1 based). Build-tested arm64
+defconfig on qcom/for-next, where .config differs only in this symbol.
 
-At the cost of an extra get/put, this could just use drm_gpuvm_bo_find()
+ arch/arm64/configs/defconfig | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-BR,
--R
+diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
+index 5e14fad..374f7a7 100644
+--- a/arch/arm64/configs/defconfig
++++ b/arch/arm64/configs/defconfig
+@@ -1516,7 +1516,7 @@ CONFIG_BCM2835_MBOX=y
+ CONFIG_QCOM_APCS_IPC=y
+ CONFIG_TEGRA_HSP_MBOX=y
+ CONFIG_MTK_ADSP_MBOX=m
+-CONFIG_QCOM_CPUCP_MBOX=m
++CONFIG_QCOM_CPUCP_MBOX=y
+ CONFIG_QCOM_IPCC=y
+ CONFIG_CIX_MBOX=y
+ CONFIG_ARM_SMMU=y
 
-> +       msm_gem_unlock(obj);
-> +
-> +       return found;
-> +}
-> +
->  static void msm_gem_close(struct drm_gem_object *obj, struct drm_file *f=
-ile)
->  {
-> +       struct msm_drm_private *priv =3D obj->dev->dev_private;
->         struct msm_context *ctx =3D file->driver_priv;
->         struct drm_exec exec;
->
-> @@ -69,6 +87,15 @@ static void msm_gem_close(struct drm_gem_object *obj, =
-struct drm_file *file)
->         if (!ctx->vm)
->                 return;
->
-> +       /*
-> +        * Without per-process pagetables, all contexts share priv->gpu->=
-vm,
-> +        * so tearing down the VMA on handle close would break other user=
-s of
-> +        * an imported/shared buffer.  Leave it to msm_gem_vma_put() once=
- the
-> +        * last user is gone.
-> +        */
-> +       if (priv->gpu && ctx->vm =3D=3D priv->gpu->vm)
-> +               return;
-> +
->         /*
->          * VM_BIND does not depend on implicit teardown of VMAs on handle
->          * close, but instead on implicit teardown of the VM when the dev=
-ice
-> @@ -105,6 +132,39 @@ void msm_gem_vma_put(struct drm_gem_object *obj)
->         if (atomic_dec_return(&to_msm_bo(obj)->vma_ref))
->                 return;
->
-> +       /*
-> +        * Without per-process pagetables, every context maps the object =
-in
-> +        * the shared global GPU VM, see msm_gem_close().  Drop that mapp=
-ing,
-> +        * and the reference it holds on the object, once the last user i=
-s
-> +        * gone.  Check has_vma() first so GPUs with per-process pagetabl=
-es
-> +        * don't wait on fences or lock the global GPU VM.
-> +        */
-> +       if (priv->gpu && priv->gpu->vm && has_vma(obj, priv->gpu->vm)) {
-> +               struct drm_exec exec;
-> +
-> +               for (;;) {
-> +                       dma_resv_wait_timeout(obj->resv,
-> +                                             DMA_RESV_USAGE_BOOKKEEP, fa=
-lse,
-> +                                             MAX_SCHEDULE_TIMEOUT);
-> +                       if (atomic_read(&to_msm_bo(obj)->vma_ref))
-> +                               return;
-> +
-> +                       msm_gem_lock_vm_and_obj(&exec, obj, priv->gpu->vm=
-);
-> +                       if (atomic_read(&to_msm_bo(obj)->vma_ref)) {
-> +                               drm_exec_fini(&exec);
-> +                               return;
-> +                       }
-> +                       if (dma_resv_test_signaled(obj->resv,
-> +                                                  DMA_RESV_USAGE_BOOKKEE=
-P)) {
-> +                               put_iova_spaces(obj, priv->gpu->vm, true,
-> +                                               "vma_put");
-> +                               drm_exec_fini(&exec);
-> +                               break;
-> +                       }
-> +                       drm_exec_fini(&exec);
-> +               }
-> +       }
-> +
->         if (!priv->kms)
->                 return;
->
-> @@ -112,7 +172,8 @@ void msm_gem_vma_put(struct drm_gem_object *obj)
->         struct drm_exec exec;
->
->         msm_gem_lock_vm_and_obj(&exec, obj, priv->kms->vm);
-> -       put_iova_spaces(obj, priv->kms->vm, true, "vma_put");
-> +       if (!atomic_read(&to_msm_bo(obj)->vma_ref))
-> +               put_iova_spaces(obj, priv->kms->vm, true, "vma_put");
->         drm_exec_fini(&exec);     /* drop locks */
->  #endif
->  }
->
-> base-commit: dca2f1b25860f8caa0406f858e76a3a21671a012
-> --
-> 2.43.0
->
+base-commit: 57b1238da520b03793b7705b79a8eb233b7f1ad2
+-- 
+2.56.0
+
