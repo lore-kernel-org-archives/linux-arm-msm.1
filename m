@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796428314;
-	b=lksC+f7rptGYlSkCYkKFZKZCY8Xe4HXT9VvaKX0DykK3lQn3K4PJCELdA2BW+/sv4fAT
-	 6ZGgLSA4n1px8e/8RS9ehVsgUAIL3X2/T3PuWp5H2ya56MxOcFx1LgtuJwxq51UaYi4zX
-	 afFzcsAj/MCIxaNnYOd2F8c1hGVhX4M5oIkZHUQ5KMucdvIMA4IvGvwJH+SzwKByfGUd8
-	 wF/L7eDNbq6To4RXaEMygKes5kC/21J3L8+mVLziAP5FHDRv85R7Xy2pu2F85Sv4/KHBh
-	 BkI9y1T5dZgKdb2HwU8C/VLhwLRdSl1ZjiS8Cs8iY53Bbi0sNdBrZ36rru2cs9UOZBA==
+	t=1796428319;
+	b=LbKSZQyRpa9dwmz0ObPJNLlX1Y6xkxGChAo21gEcz9v6DbRSZG1nzgxE65JVHL9uaNru
+	 VCPIL3JKX+CWyMbb1GuFaLZxzl5xyjpQMdEz6iOA1nBuqsDtKr1ijmX4CMv1YDqPJDS48
+	 dWs2cZEIeC0+2zPnsNbekY1UT/nrOfxoaFkYSLRc5Ol1I3NCyppuCtRhDfLh9KQ4GVig4
+	 SeRV3MAWyUPSDo7tDTxLPhSExrJq8Jq9SWtUm88cCPE3N/GP0UFXUQmOdp6p/g2fRs5SA
+	 uZyWWqPcFjSCuDfBqntGFYBHTLHTI6odAYglW6rNX0fVgeP1+BMQgSWW7Cp0Pm13w4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796428314;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796428319;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=RxKTrJGX7BGXYgiVatGM2o+/trw90YHjxexIkg0DuoI=;
-	b=mE/qCGfciAqIYrFMlDwCy2hftoT8Aw4UEUiopfvEBOxoBBA9Cz85Lkz76JDFTf6NC22Z
-	 4FlQKQsiUNqMca1Uisce/5JvlbpQq7wAkhLYAbgnJ612cT5TWVEMq8Kx9KfRAUgFkl0qn
-	 Js+dgMgCl0CLE2JcTeXDQhG1rPHj2E7gpOggUAvadmeTp4bQXlb+KxOU2wwIuvQi1sBdv
-	 aR21r4A99Dp11RikOwx13E+BdbDulLJr72U2CdLf+h9TDP1d5AH08o/EPmfkDzxQO9rVH
-	 MtEUB2Cnrg3yD0XayN3KaIlJkVFhZgDe8ySPJUTDXCq8gfwvyJEULbmCSfk81DHWRlw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=58UvdGmdXZoajy25B0gzxvsYJhl+xpbjRnp6FOdpOAg=;
+	b=R7A0pbaCC0Cq0hF0wnABCstuKPUAUy6jiQ6HG/sLFekCFbho+Cr+wWeuVI5l8r2lUfEH
+	 rMT+Z//ep52WvoI31k2tiGKw/THyCDgys7G3PKaWXOoKbprl6IXXUwhsAgFBbZe+VLu6G
+	 DapU1MV2WNA5KLGrZ7GWqpVMfnr3BKZFRWLbIybk9dn2nofRC2aW1MSRKisjlGWG8/BJa
+	 netSRHuzX9xrurWoyzjkwHSqxCsg06mXg6n3fp1+YrRNoiEDv3MOvozV8ZBArB/nNog7s
+	 KoPbIQF7IwYC1w/nOaW1A9CTvGP0Fw8b8mk6vg3RFllK2pdd6CMpUvTKzmoanUpRIFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dT5PqEzm;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AUhnaakR;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3340F606A322
-	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 23:51:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3340F606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E388606A334
+	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 23:51:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E388606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dT5PqEzm
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-386ab9ab619so2450866eec.1
-        for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 15:51:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AUhnaakR
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-33fb4680717so867256eec.1
+        for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 15:51:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796428313; x=1797033113; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RxKTrJGX7BGXYgiVatGM2o+/trw90YHjxexIkg0DuoI=;
-        b=dT5PqEzmsiQHPOtMrnG/pPoe0T+IFAx9X6D67udQldSUzMkkilYWaus8qLqj0TJn/0
-         54l8O5oVj/J7h2RXIQ6+gSwpfmlzCBKUPB3a10a6WEOAg3y7MMS+D+gpc/UB8iTUl0Oq
-         IaiPZ4+sYvqlnaDDTHdS5/CF/8WO+dBn0tQnaNqpYe0xpGJ1UxRpF/oZLL9hPJIvGhNZ
-         r50RR9+iVhuMzqZwKWvabZXK/yH+rze38maUg0P+sPBuyFPJUqqHPDIHBDlESlsx3HjP
-         9Go6C5tTBDHjtKyNiuR8IPakTEPCgP1TWSQZ3xEhhKyrF4Brm42auGse6GoX889IGJCc
-         IwdQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796428313; x=1797033113;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796428319; x=1797033119; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RxKTrJGX7BGXYgiVatGM2o+/trw90YHjxexIkg0DuoI=;
-        b=ksoG63xiGiMG+2Ra4Cd3nxVxbyBkb5iZ6o/iHC/rdk48onwNcTjriLBn/U4oKMp5Rt
-         aKHFndh7unSnlo7zw1r3JWULVUtyrgvfmeJDNt9GlDuywRHlmk5sPVmVEQOuKwj1AGVY
-         CyJWfySUfNoF9gs4SGlsrgH9h+ZkAfVzlhMEJPsGeUDg0odtC94n1GZ0ZGFn6awYuHwQ
-         LqXATS/a98FBBfzPCClWSTkbqbcT7ewELzIVJlOVwADCdSh2DPSmtGvpMo2wmVzz0keS
-         h0dpa2iuv88CWRPJ3QrKmKSyGjhWo8v7z2yJUWxm8+nLgrEgLf/D0TpmtIeb+fqDZGQe
-         qzXw==
-X-Forwarded-Encrypted: i=1; AL+hErEAvL7pBRHv5vx+M1oPMMEsNpRqM22bJOzA5XPRVmtmg4G5jHc1Lk/slYu20unP96AjPZKCEONuA9cqGH5o@vger.kernel.org
-X-Gm-Message-State: AB4q+uEhO/PiHI765JNJi8YvMwcMorcfzF8b+e55IyXE6BoQV3mAoj6n
-	Gmc7BOv5oR3xXP5j0yPX6UZNYReYKEn4KBGeqxNJVuAi5243P+3Rh3MM
-X-Gm-Gg: AZFdTZeGJRp/XOSO8RyQQDaQVZGrkclrdtPj6k00TfeTbH15+3AfktfZtHiycWPZ1o9
-	0vNBSRIrslv2qEK3LY/M1/CqOGWoqamvcsEdIySJj2nK+hyaBlxJzWTjJFN1AIN3fL2sTm0LbQO
-	4xfU8Y9+cE86CWea7JNRDntuDP2o2mpwqScCpsjWER8LrrBO3CquRE01F9fqJyNx0z8l/rZQIw3
-	lF44CN5k2dHyipOV5m1NmUgM8ZJ9E8tRjYqE2PKV7odWCSmV2Kh4oHQ9fqvuCQ891QULoB3OaD2
-	+EJzjn6fiFMSK9V1HfDRX3+CwJc9B1FICzUCAGNfWIjmMiLpcscXAGn1BTesZV0XDrLMGcGHF6n
-	rIl4OtoeVeJekejHXX6EfmLJbhhjFcC1RBXRqK7Di5syzCFxQGv+xpq8t8mCoGgZMdhyHf0Bx07
-	XnCI/MCuBS7xLJrS57p949zkvKDyJKyzT4Q2v+x7+zTTgd34wPYOT9tLMmL4C34YMWJfzdIeOWz
-	sky+bGhD7xZ2S2dcUL7m4hfEE1F72+W7jl4DDdB/E3qdny+K59jJlxMdjjRBuJ9DMvOSpyRi88A
-	mHBSowCUjuEQMwpO3KDOQGwP+s/VqBy/TqTYWLc9Iuw+0eTx0yyOg33HauGG+guCtP6h4aYAG58
-	97g1QZ0qQYYPoAy+0xL2xlSBT64k=
-X-Received: by 2002:a05:693c:65c4:b0:386:c5b8:960b with SMTP id 5a478bee46e88-387520ed568mr3680520eec.17.1796428313292;
-        Fri, 04 Dec 2026 15:51:53 -0800 (PST)
+        bh=58UvdGmdXZoajy25B0gzxvsYJhl+xpbjRnp6FOdpOAg=;
+        b=AUhnaakRGGtu/HnOvJjQih16+xbzu43KiPBk5J3/FFIPeAJ98wTIABCVOCr/zsb+ig
+         tX77f+i3HxswwhfcibI4yGi3ucUtzSOcf9oAGs9PXdUq+g7vgz/QBnDm5KMXoxDk/XbP
+         6aBY5CaLJHgr0Xyv2QW4FcaW1Mf+c5goZ3GadiQhjf+nnkafECFs2BudPj2veNiheHFv
+         Y8TwFzg0N6aKKXvtienIghBLkR3Wf1oAVy63271N5b1fKb8GzAfa9CNHnRQXq32kYpBZ
+         S1rr3iyYkgVupDaQioz9/8y9JAed+7FiE9GpiGSn8u1yl6FJFZ3hoAnM8i9OMbdGq9hq
+         SJyw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796428319; x=1797033119;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=58UvdGmdXZoajy25B0gzxvsYJhl+xpbjRnp6FOdpOAg=;
+        b=Mt4rm0hzq9jHztLmakKQBh9x9DXoUwojWOZGEjNG+m7dJdlN3KkdES8oPvztWbpZ+b
+         vxkkkanCx3bgsAqLqx5eMBD5X6Sd3NHma+NCinxrXpLLXARp6VWK6cjoe0LLjOvhaxxd
+         wR2/ffIEfOrq2W8cgB0joR3oGEEJEfAnpL7tCQhk2CLJ4gRtyGaccmnuVHPKuK2VDt0P
+         0pQ0QMyZ/ImPif5k2wt33UhF6pM+3fDHmqi1BwOBQU32Zjm741FOteoMcmiqq/dLdylV
+         knkmk5aJ1+L+taqx0JP9V3MZHEo7Ky2yTKzxu0IyqWNI7rkKwiP3uLR2Q/EL5c9kwYrv
+         fUzA==
+X-Forwarded-Encrypted: i=1; AL+hErH5r5fTsoqPhMSfRQd5SZb3DmNLqTiZgTkUFaAFiqAVZU57GPXaunWZA6eicRZXebScS8ng/MvHjXPdPgpv@vger.kernel.org
+X-Gm-Message-State: AB4q+uHwkcxR56H8xjIlr3b49Vot1Ib+5d91aw9n8+YKPW5lzgOYInHF
+	YSGo9K3f/MBzrtcgh5rr+fv6HJcFG5bl8qB9l6eVsgOBi/usSyjiV3Eh
+X-Gm-Gg: AZFdTZebHbZYuQdT/x5+gmro57LncYQTQBDfnOlZWEeGqD+sbAvW+NrfmQgzMV8YuMo
+	g+Nx89yskaqrBe8YtHLaVTmu3wgy37AC93GyAFMnwImD5D0GqQ+HmOhu5ve8mFoj3o2Q8oMvRZC
+	gF92NTE3wAfvVV7snLkIlCehab3c8HI2SGuvSzAd3Mr62HvjwCFhbJrBfQ88tcy5rPVcbjLqSCb
+	FbprjmVsrRUiLbmV74sAMuDyzla3oHRbWp3qBccECOAcWaCIOkt6HI+ClWComUg4ilgNQ0J/85m
+	yYYcF2QGoJhf/1cmUrjqwYKHRxARFT6iVL5UKwK4RudFJ8TpqIWPP38e+xN8ALJF+r8uP9enRDQ
+	m/n2NkdDy0St3fzk4g+UQvdbcfAf8r7GpiC/HYwooEHmv7FutjK9z6yyaQscWEYu6PdluI4h+KJ
+	Rnh6JwnvkojnQkQiZJkwlZEowexB3V98ENPIPMwYQc6iOCp61vhGZSExRAcrI0v0ab9TYNn34gK
+	l+8edH6AeRuc7HA0sF/BfCyunnqQ2SE6qwABqlFJPXJv8r4jjNjAsN4DIIfsaMSrRuePNESAW3E
+	kVaQcpY3jieb/w4SKrni/c17IzHG6+tuhLWGIQ1PbRLovLr+R7sROhhKDUA3lI35c2tew1MqlC4
+	n6xUQ
+X-Received: by 2002:a05:693c:83ce:20b0:385:ce95:2e14 with SMTP id 5a478bee46e88-3875216af6amr3321933eec.30.1796428318632;
+        Fri, 04 Dec 2026 15:51:58 -0800 (PST)
 Received: from flipper.lan (2403-580b-35b2-8--9d8.ip6.aussiebb.net. [2403:580b:35b2:8::9d8])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb842sm11499796eec.15.2026.12.04.15.51.48
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb842sm11499796eec.15.2026.12.04.15.51.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 15:51:52 -0800 (PST)
+        Fri, 04 Dec 2026 15:51:58 -0800 (PST)
 From: Kel Modderman <kelvmod@gmail.com>
 To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
 	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
@@ -89,11 +90,14 @@ Cc: Kel Modderman <kelvmod@gmail.com>,
 	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
 	linux-media@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] media: qcom: Don't fail probe when the IOVA range is already reserved
-Date: Sat,  5 Dec 2026 09:51:37 +1000
-Message-ID: <20261204235141.1264368-1-kelvmod@gmail.com>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] media: iris: Skip the IOVA reservation when the range is already reserved
+Date: Sat,  5 Dec 2026 09:51:38 +1000
+Message-ID: <20261204235141.1264368-2-kelvmod@gmail.com>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261204235141.1264368-1-kelvmod@gmail.com>
+References: <20261204235141.1264368-1-kelvmod@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -105,41 +109,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since v7.3.4 Iris doesn't probe on the Radxa Dragon Q6A (QCS6490):
+iris_reserve_iova_region() allocates IOVA 0 to 0x25800000 with
+dma_iova_try_alloc() and fails the probe if it can't. A device tree
+can already reserve that range for the video codec with an
+"iommu-addresses" reserved-memory node, as the firmware device tree of
+the Radxa Dragon Q6A does. dma-iommu then keeps the range out of the
+IOVA allocator, so dma_iova_try_alloc() fails and Iris does not probe:
 
   qcom-iris aa00000.video-codec: probe with driver qcom-iris failed with error -12
 
-The board's firmware device tree already reserves IOVA 0 to 0x25800000
-for the video codec, with a reserved-memory node that has only
-"iommu-addresses". dma-iommu keeps that range out of the allocator, so
-the reservation added by "media: iris: Fix iova allocation from
-restrict region" can't get it and the probe fails. Venus got the same
-reservation in that series, so it gets the same change.
+The range can't be used for DMA mappings either way, so skip the
+reservation when an IOMMU_RESV_RESERVED region already covers it.
 
-I tested the Iris patch on the Dragon Q6A, on v7.3.5 stable with the
-patch built as a module: Iris probes again, H.264, HEVC and VP9 decode
-with ffmpeg and in Kodi, and there are no SMMU faults. The venus patch
-is compile-tested only.
+Claude Code (Claude Opus 5.5) found the cause, and wrote this change
+and its changelog, after being asked why Iris stopped probing on the
+board after a stable update. I reviewed the change and tested it on a
+Radxa Dragon Q6A with v7.3.5 stable: Iris probes again, and H.264,
+HEVC and VP9 decode with no SMMU faults.
 
-Both patches, their changelogs and the debugging behind them come from
-Claude Code (Claude Opus 5.5). I asked it to look into the probe
-failure, test a fix on the board and draft the patches. It found the
-stable backport and the device tree node from the probe error and the
-IOMMU group's reserved regions. I reviewed both patches and ran the
-tests above.
-
-Kel Modderman (2):
-  media: iris: Skip the IOVA reservation when the range is already
-    reserved
-  media: venus: Skip the IOVA reservation when the range is already
-    reserved
-
+Fixes: 200473c198b2 ("media: iris: Fix iova allocation from restrict region")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kel Modderman <kelvmod@gmail.com>
+---
  drivers/media/platform/qcom/iris/iris_probe.c | 26 +++++++++++++++++++
- drivers/media/platform/qcom/venus/core.c      | 26 +++++++++++++++++++
- 2 files changed, 52 insertions(+)
+ 1 file changed, 26 insertions(+)
 
-
-base-commit: fd568e1139cc43b39fad1108463d1f7681d82ce2
+diff --git a/drivers/media/platform/qcom/iris/iris_probe.c b/drivers/media/platform/qcom/iris/iris_probe.c
+index 41dec90f3e2..65fd5e993ab 100644
+--- a/drivers/media/platform/qcom/iris/iris_probe.c
++++ b/drivers/media/platform/qcom/iris/iris_probe.c
+@@ -5,6 +5,7 @@
+ 
+ #include <linux/clk.h>
+ #include <linux/interconnect.h>
++#include <linux/iommu.h>
+ #include <linux/module.h>
+ #include <linux/pm_domain.h>
+ #include <linux/pm_opp.h>
+@@ -158,6 +159,26 @@ static void iris_unreserve_iova_region(struct device *dev, struct dma_iova_state
+ 		dma_iova_free(dev, &iova_state[i]);
+ }
+ 
++static bool iris_iova_region_reserved(struct device *dev, unsigned long start,
++				      unsigned long size)
++{
++	struct iommu_resv_region *region;
++	LIST_HEAD(resv_regions);
++	bool reserved = false;
++
++	iommu_get_resv_regions(dev, &resv_regions);
++	list_for_each_entry(region, &resv_regions, list) {
++		if (region->type == IOMMU_RESV_RESERVED && region->start <= start &&
++		    region->start + region->length >= start + size) {
++			reserved = true;
++			break;
++		}
++	}
++	iommu_put_resv_regions(dev, &resv_regions);
++
++	return reserved;
++}
++
+ static int iris_reserve_iova_region(struct device *dev, struct dma_iova_state **iova_state,
+ 				    unsigned long start, unsigned long size)
+ {
+@@ -171,6 +192,11 @@ static int iris_reserve_iova_region(struct device *dev, struct dma_iova_state **
+ 	if (!state)
+ 		return ret;
+ 
++	if (iris_iova_region_reserved(dev, start, size)) {
++		*iova_state = state;
++		return 0;
++	}
++
+ 	end = start + size;
+ 	rem = end - max(start, PAGE_SIZE);
+ 	dev->bus_dma_limit = end - 1;
 -- 
 2.55.0
 
