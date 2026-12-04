@@ -1,103 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364304;
-	b=JhOWng6WrV9pC8zud3hv8//w75sTbosm2yXhvUtSroIkCR6SZX+QwTSbiHzepUl2xOtq
-	 cJdC5+3pbDtTwoYkjnyfWMBtDs1RyEDWwTaxrhyoJZC7rnGIoAQNt9lbaoNREjzoCeXi/
-	 vybDD5oTtzDeRvmEkjk6jOfXlTrC7ly+ILejzFVbbMfIzBPMDVDhdaOtFsdkt933rCJRH
-	 UW+3BJqd1rCLPjazi/qf8yPriczCZf4B7+9WwoYaR/UBIMoXFyJ2EfKfhfsGYN7J0GaOW
-	 JdTWSQHMFMj6DNWLutO/Syv4TIbTExPnJajYL+0Wu8NwD+9UaRE73vXAVAqlqSqNLjA==
+	t=1796365837;
+	b=3bcJXCGy9b+JRw0f0PsICYSAK52jVoaAoI4ULX0wLcEdPXdCm+myasMh2sUYPSAav1Ig
+	 5CnG7vwF3JkWu9iSJPeof8YKnpubl70950X0G1Mc0Yid/2ejJVvzHsoLAptCwx+QJ68eS
+	 TMwmRiEESwy5HPTuNV51vgoVMl8xbWWQl5bSTnt9RPmPFTqspz/dZawRRFFRBJAS9ouzv
+	 bf61hWu19ElJNAbYJKE/TRPXCMkPfeadN6YdCDsyCB5gJXr0x0wNpJ8NSbNSwEUgnbjIE
+	 v6hAIqJrLqwAn+essbH21P/pjyY1OQUZtoKJW3PuTcXazP7DuHRZAVb1w3w3hR8nh+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364304;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=8zeJcCAbJKk/oD/i9AC1YSVgn//g2LQg1U0WZj7bQwA=;
-	b=ueB8nonCh0i77mlaOWR1xfOElqzoUPxSgdrIR9SI0HwbSCcEpkZwuddq92plRnfrtQpn
-	 bMWnAzTeuBTzW6iU6iXO6q33+NHRAUgZrz8iZzkiav1FhkWPk8lLwtNtn5HKthmEnIgv9
-	 sbUCFK1BBZVVpt0mYDxUfJ/gm87KBWNLgOPFBS5Bt6GK4mxWsWhL/t7qb96xVqOHankI2
-	 l3Ps086+ESG52U6KTmbHc0OPrcOY2AA5lAnMiiZyX4yzsBYGDQhlUdjwrckSoZPe3TRrS
-	 XYMpbclInPNMGILxVOgIlmHCfJytnEM5ECPIJJUKJX9INRYVf2dzz/O//boMJaZIlew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796365837;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:In-Reply-To:
+	 References:Subject:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=tUfTpx21fHcJSUk7g83c0wpOaaTaFlbSgbNzPos5eAM=;
+	b=Ja6bSqbva1bfOu6NjE1m/0Et92CwoplB2zFXgv4l+zqaTONZ5hGRMKD7Fa64s9o/WQYA
+	 9jA+TodjJ+HyS0+RGUpVMtlsRBVyptOJ//nvi8eoejzdyyNEacrGT70K+vtUnx2UEZUuv
+	 h1y4ccdvhkItqWZFAvGrMQj2EoEKbVY7rBBUuK0fasu2CA9njg06FeFShUq0ahDbKp63/
+	 YKsqegKkudDszGCgKCQTzqX9IngjJ/eFuAV1Fsbp1YrYK+bDE+BShYoV9dXV1ACNPnAIO
+	 zE5dOSgRdzN1ElELf+JEraMiYqOLgSgXM0S2FxO2lD6dslDTUxqo2MzfY2czMIVyXcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gondor.apana.org.au;
-	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=DyktfAGp;
-	arc=none smtp.remote-ip=180.181.231.80
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D9B606A32D;
-	Fri,  4 Dec 2026 06:05:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63D9B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LeLjUP1o;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6EC12606A32F;
+	Fri,  4 Dec 2026 06:30:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EC12606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=DyktfAGp
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=8zeJcCAbJKk/oD/i9AC1YSVgn//g2LQg1U0WZj7bQwA=; 
-	b=DyktfAGpSXdLJyK6YKFLPyd6JxUXzYNgJQ2rfpwVEwvE8uSLF78Uc09XeZaqJTUiy2yfoBlh7JO
-	jULyeGOzc5JyKcBWHeje3Lfj4u3KGGWSU8XO+var8CVHNvTuYy5dTqUkbpoKVHdkHd2oPx5cM7wYY
-	xbNrtukhYpUu03Htp5s7q4bygDW7bYgoVArD6j3wriMBYCBdDSyeT7gNI2p0HjSQmCub3djy21Uag
-	5wNLeOEXsICytbaV0D0Dcf2UiP+usUjktPMTPF3+pfLoy75XE1bn0BW0xlEvZoX8uFI5ZXGQXwiAv
-	uhKT0PlEPUBwuq4NxB6Qa3Dm0uKw9TCJhfyg==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.100.1 #2 (Debian))
-	id 1xZMPW-00000005FAK-2jB6;
-	Fri, 04 Dec 2026 14:04:47 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 04 Dec 2026 14:04:46 +0800
-Date: Fri, 4 Dec 2026 14:04:46 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Horia =?utf-8?Q?Geant=C4=83?= <horia.geanta@nxp.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Aleksander Jan Bajkowski <olek2@wp.pl>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Antoine Tenart <atenart@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Bharat Bhushan <bbhushan2@marvell.com>,
-	bui duc phuc <phucduc.bui@gmail.com>,
-	Bulent Abali <abali@us.ibm.com>, Chen-Yu Tsai <wens@kernel.org>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Corentin Labbe <clabbe.montjoie@gmail.com>,
-	Dan Streetman <ddstreet@ieee.org>,
-	Evgeniy Polyakov <johnpol@2ka.mipt.ru>,
-	Haren Myneni <haren@us.ibm.com>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Kim Phillips <kim.phillips@freescale.com>,
-	linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
-	linux-crypto@vger.kernel.org, linux-sunxi@lists.linux.dev,
-	linuxppc-dev@lists.ozlabs.org,
-	Longfang Liu <liulongfang@huawei.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Meenakshi Aggarwal <meenakshi.aggarwal@nxp.com>,
-	Meng Yu <yumeng18@huawei.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Nicolas Royer <nicolas@eukrea.com>,
-	Pankaj Gupta <pankaj.gupta@nxp.com>,
-	Pascal van Leeuwen <pvanleeuwen@insidesecure.com>,
-	Paul Louvel <paul.louvel@bootlin.com>,
-	Robert Jennings <rcj@linux.vnet.ibm.com>,
-	Sahil Malhotra <sahil.malhotra@nxp.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Seth Jennings <sjenning@linux.vnet.ibm.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Srujana Challa <schalla@marvell.com>,
-	Stanimir Varbanov <svarbanov@mm-sol.com>,
-	Steffen Trumtrar <kernel@pengutronix.de>,
-	Thorsten Blum <blum@kernel.org>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Weili Qian <qianweili@huawei.com>, Zaibo Xu <xuzaibo@huawei.com>,
-	Zhiqi Song <songzhiqi1@huawei.com>
-Subject: Re: [PATCH 00/10] crypto: Assorted bug fixes across crypto drivers
-Message-ID: <axJX_jhO9JU-kgsp@gondor.apana.org.au>
-References: <20261123151055.2533735-1-lee@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LeLjUP1o
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:In-Reply-To:
+	References:Subject:Date:Message-ID:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=tUfTpx21fHcJSUk7g83c0
+	wpOaaTaFlbSgbNzPos5eAM=; b=LeLjUP1of+INGSN999sS0sv7ReVaYbwQg8Pwh
+	XuY4KTNXziV02zTlJAplkXUCcGOc61yzwq5eIV6t962LRt5pSZELgYzXL/vO/XzT
+	wtSRKc76Vx/iIGLrhIdAtEaQawo47Rim/feFFJ/cmQ6uHLv1qmJMYvfANngue9O2
+	GX3sG8=
+Received: from [127.0.1.1] (unknown [114.214.180.187])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgD3ZSoAXhJr6K8nAQ--.1721S2;
+	Fri, 04 Dec 2026 14:30:24 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: linux-remoteproc@vger.kernel.org
+Cc: Bjorn Andersson <andersson@kernel.org>,
+ Mathieu Poirier <mathieu.poirier@linaro.org>,
+ Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261027132944.242550-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261027132944.242550-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261127064025.1948456-1-gopikrishna.garmidi@oss.qualcomm.com>
+Subject: Re: [PATCH] remoteproc: qcom_q6v5_pas: release the DTB firmware after
+ loading it
+Date: Fri, 04 Dec 2026 14:30:24 +0800
+Message-ID: <179636582424.1319810.274845245692270149@mail.ustc.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -107,96 +66,36 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261123151055.2533735-1-lee@kernel.org>
+X-CM-TRANSID:3pYKCgD3ZSoAXhJr6K8nAQ--.1721S2
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYV7k0a2IF6F4UM7kC6x804xWl14x267AK
+	xVWUJVW8JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
+	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26F1j
+	6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIE14v26r
+	xl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv
+	0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z2
+	80aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVAF
+	wVW8AwCF04k20xvY0x0EwIxGrwCF54CYxVCY1x0262kKe7AKxVWUAVWUtwCFx2IqxVCFs4
+	IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1r
+	MI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJV
+	WUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j
+	6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYx
+	BIdaVFxhVjvjDU0xZFpf9x07j7J5rUUUUU=
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREKB2sQqiJ67AA3sP
 
-On Mon, Nov 23, 2026 at 03:09:51PM +0000, Lee Jones wrote:
-> These issues were reported by Sashiko.
-> 
-> None of these changes have been tested on physical hardware.
-> 
-> Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-> Cc: "David S. Miller" <davem@davemloft.net>
-> Cc: "Horia Geantă" <horia.geanta@nxp.com>
-> Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-> Cc: Aleksander Jan Bajkowski <olek2@wp.pl>
-> Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>
-> Cc: Antoine Tenart <atenart@kernel.org>
-> Cc: Bartosz Golaszewski <brgl@kernel.org>
-> Cc: Bharat Bhushan <bbhushan2@marvell.com>
-> Cc: bui duc phuc <phucduc.bui@gmail.com>
-> Cc: Bulent Abali <abali@us.ibm.com>
-> Cc: Chen-Yu Tsai <wens@kernel.org>
-> Cc: Claudiu Beznea <claudiu.beznea@tuxon.dev>
-> Cc: Corentin Labbe <clabbe.montjoie@gmail.com>
-> Cc: Dan Streetman <ddstreet@ieee.org>
-> Cc: Evgeniy Polyakov <johnpol@2ka.mipt.ru>
-> Cc: Haren Myneni <haren@us.ibm.com>
-> Cc: Herbert Xu <herbert@gondor.apana.org.au>
-> Cc: Jernej Skrabec <jernej.skrabec@gmail.com>
-> Cc: Kim Phillips <kim.phillips@freescale.com>
-> Cc: linux-arm-kernel@lists.infradead.org
-> Cc: linux-arm-msm@vger.kernel.org
-> Cc: linux-crypto@vger.kernel.org
-> Cc: linux-sunxi@lists.linux.dev
-> Cc: linuxppc-dev@lists.ozlabs.org
-> Cc: Longfang Liu <liulongfang@huawei.com>
-> Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
-> Cc: Meenakshi Aggarwal <meenakshi.aggarwal@nxp.com>
-> Cc: Meng Yu <yumeng18@huawei.com>
-> Cc: Michael Ellerman <mpe@ellerman.id.au>
-> Cc: Nicholas Piggin <npiggin@gmail.com>
-> Cc: Nicolas Ferre <nicolas.ferre@microchip.com>
-> Cc: Nicolas Royer <nicolas@eukrea.com>
-> Cc: Pankaj Gupta <pankaj.gupta@nxp.com>
-> Cc: Pascal van Leeuwen <pvanleeuwen@insidesecure.com>
-> Cc: Paul Louvel <paul.louvel@bootlin.com>
-> Cc: Robert Jennings <rcj@linux.vnet.ibm.com>
-> Cc: Sahil Malhotra <sahil.malhotra@nxp.com>
-> Cc: Samuel Holland <samuel@sholland.org>
-> Cc: Seth Jennings <sjenning@linux.vnet.ibm.com>
-> Cc: Shrikanth Hegde <sshegde@linux.ibm.com>
-> Cc: Srujana Challa <schalla@marvell.com>
-> Cc: Stanimir Varbanov <svarbanov@mm-sol.com>
-> Cc: Steffen Trumtrar <kernel@pengutronix.de>
-> Cc: Thorsten Blum <blum@kernel.org>
-> Cc: Tudor Ambarus <tudor.ambarus@linaro.org>
-> Cc: Weili Qian <qianweili@huawei.com>
-> Cc: Zaibo Xu <xuzaibo@huawei.com>
-> Cc: Zhiqi Song <songzhiqi1@huawei.com>
-> 
-> Lee Jones (10):
->   crypto: caam - Fix descriptor buffer overflow in caam_process_blob()
->   crypto: marvell - Fix AEAD key buffer overflow for SHA-384/512 HMAC
->   crypto: nx - Fix bounce buffer copy overflow in decompress()
->   crypto: sun8i-ss - Fix scatterlist array overflow for HMAC requests
->   crypto: hisilicon/hpre - Fix buffer overflow on odd ECDH input size
->   crypto: talitos - Remove duplicate IV unmap in AEAD encrypt path
->   crypto: safexcel - Check scatterlist errors before max() for in-place
->   crypto: qce - Pass mapped scatterlist count to qce_dma_prep_sgs()
->   crypto: qce - Terminate RX DMA channel if TX preparation fails
->   crypto: atmel-tdes - Update output IV before clearing busy flag
-> 
->  drivers/crypto/allwinner/sun8i-ss/sun8i-ss-hash.c  |  7 +++++--
->  drivers/crypto/atmel-tdes.c                        |  7 +++++--
->  drivers/crypto/caam/blob_gen.c                     | 12 ++++++++----
->  drivers/crypto/hisilicon/hpre/hpre_crypto.c        |  5 +++--
->  drivers/crypto/inside-secure/safexcel_cipher.c     |  7 +++----
->  drivers/crypto/marvell/octeontx/otx_cptvf_algs.h   |  2 +-
->  drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.h |  2 +-
->  drivers/crypto/nx/nx-842.c                         |  5 ++++-
->  drivers/crypto/qce/dma.c                           |  8 ++++++--
->  drivers/crypto/qce/sha.c                           |  9 +++++----
->  drivers/crypto/talitos.c                           |  4 ----
->  11 files changed, 41 insertions(+), 27 deletions(-)
-> 
-> -- 
-> 2.56.1.750.gf70dc682cf-goog
+Please drop this patch.
 
-Patches 2-10 applied.  Thanks.
--- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+Gopikrishna Garmidi posted the same change on 2026-11-27
+(<20261127064025.1948456-1-gopikrishna.garmidi@oss.qualcomm.com>):
+qcom_pas_load() releases the DTB firmware once it is copied into the
+carveout. Mine only differs by dropping the pas->dtb_firmware member
+instead of leaving it NULL, which is not worth a second series on the
+same hunk.
+
+I will review his version instead.
+
+Regards,
+Qianhui
+---
+Prepared with AI assistance (pi coding agent); reviewed and edited by me.
+
