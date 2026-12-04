@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796423105;
-	b=SKvjxoRrhigoESZNyFmx59ACaSfRS3nqiqpGMGSbhEvFhM0GiA+R3SqHcwtNghGdMsCN
-	 uhwl1aYbzmr09uL51n+N/VVIVCwpcyW0lGrqBgIWjODQe2jwtOlr6H6TfT5hkUSqEENkM
-	 DdDTQBb/lm30SFr8oF245zZFADv/tA0lhtGO8o2o75Yq3lr5il+tQkfK0l3JjFaH59/dD
-	 m84QWkD4wrfGf8ENcjlaZtWTBQYatLiNBemOMrYKTWRFbShYnh5kvtoP6++NrUkgM7Dfb
-	 /RkrbTjzJwUvdvP7L6XfyyA6xppYDKJ1kzuuF4BAfTbZfCs2vhlC7n5DyN2hDyyt6aw==
+	t=1796423499;
+	b=fq0mONgDL0osEdMZwwi8JLn4zwG7c30E/NB+mBsWgNEXNHLMiDSxZYkQ1hYmQPno/Wzq
+	 GdFwIInyypo8mnCE1c80cf3YOSBNZo9uWQKnEDuQFBwyfvbsrlkUb8bzznZSNYOm2oyq/
+	 cUU4NxN5skcuVlvfEj2OIEt9aq457aWMMSfQm+7j5CPHxDR+0Hy+U1HHV97/6dLCP+3yk
+	 +L6+h+ZCI9JKzkhVTaFbpSvbnbpXAiK9fnccCaXVLWCABZiDnKWGck+0yrRUn1AqonqSy
+	 WkCUI2OHUP2Rhy1l1D+OFevNKMBDfHn7/rnZM2qu5GcYlYm5CD/queJEE6Q1ulXPs9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796423105;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=EfGrdR+TxkR5BjfvzAS3ZruePe2Bnf2vmnMaZUjyHz0=;
-	b=GJtQ8/lxjGzRywDsZW9k0/UiAsJ0Pog55o8Y0RPSUzlD+qUimeX3D4m3/1kG31mYueq3
-	 qF7gpxMmJBdQoaZ+xikmplikLCKf23Lrl4XKNmShnRC1C509wYEzFsWfMlCZfQouIbBwS
-	 Zw1lKIEOCnI7PQnrMjqlM79kDR1GtGsed1uu83ScQB3gnjrGB+0RsC9zSzobfxQ0sY7dT
-	 jP8P5ThsbquX6n1Psaj0abW1c0xPLRgbXxdPdaklPrVkypwCTwZHDSqC6oA7hZd6q3QIl
-	 oW6yvhvqOywY7S5C4HCLNmkMEaKRly+23axOs53Z7EGnHsTcBoraXcza/MxZNP5fM6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796423499;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=lhB9WoZDl1cQ3FabsE0Wrf+z0bbq8aOkc7jUhu/cKzU=;
+	b=k2ktqi9ZeykeEtUB0tm1Xh3PCshuztPvv8ZjNcCfIfuX0EcDp4nCx9GPZHABWCB5XqNU
+	 MYgfesuFZK8ACpXv4IFUhKQVB6NQIpo+S7SaEppKlleGk29giTfQgFHmxZRW4MxfYmoPy
+	 3geedwhwbCiRleQfRDWgwK9m0UvmRaSKSVTwaNBtphmwrb2qQ+JtrhlGdbMx6VrZXTBWj
+	 CGviJbuES/JINoRUJj0lrTGxkcOyQ1mmYtR7xfPxUYI6a5d0IIOAruYKCiWU9e5Qh0Rjs
+	 0HOvnr68YQQcDcuM5Tak0FJa35bfThyV2XTVNIKLbb8lQshQf52WYievKzzh6SeELEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RvS/HgiK";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=KMP0FRvk;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B68CB606A322;
-	Fri,  4 Dec 2026 22:25:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D332606A322;
+	Fri,  4 Dec 2026 22:31:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D332606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RvS/HgiK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A1601F00936;
-	Fri,  4 Dec 2026 22:25:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796423105;
-	bh=EfGrdR+TxkR5BjfvzAS3ZruePe2Bnf2vmnMaZUjyHz0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RvS/HgiKXGMMB84w77kp1zhJvVYL5vdkfpwGRnMMXgFaw+fFzYoW1Mam0UIni7fE0
-	 1f/CHsDIcdXhMYRvFZOB9+4uqKHd/w3qik8LrF9K6FsYOVBuc/6dGqUnWSVz965vrE
-	 JJHFRCc8t6PVv74mR1IYsc4ECfwrQi1TTuH+L0q1FQQhd7rXrCHzgZU4774WG0K3Fd
-	 4pod4EnDi1xcH+/w2TMqFFOdVseyxogcFj9DOd8+PjCj53xBTZK/ZE2jwEG9NnVk6Y
-	 IAMTCANqcwxWhQxrV3vdysmwNRNv2ESEj+ndXAEPk1I/1sOyY0wDNWJyF5CGG+ulLU
-	 nv2dUu0ldvGCQ==
-Date: Fri, 4 Dec 2026 16:25:01 -0600
-From: Bjorn Andersson <andersson@kernel.org>
-To: emcp@enser.io
-Cc: Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Luca Weiss <luca@lucaweiss.eu>
-Subject: Re: [PATCH] ARM: dts: qcom: msm8974-hammerhead: Fix the IMU mount
- matrix
-Message-ID: <axM9r2Bk7ZbMbcmR@zenbook>
-References: <20261122-b4-hammerhead-imu-mount-matrix-v1-1-fa38561de9ca@enser.io>
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=KMP0FRvk
+Received: from [IPV6:2a03:a780:1ab:100::816] (unknown [IPv6:2a03:a780:1ab:100::816])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 7028453404AA;
+	Fri, 04 Dec 2026 23:31:35 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1796423496;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=lhB9WoZDl1cQ3FabsE0Wrf+z0bbq8aOkc7jUhu/cKzU=;
+	b=KMP0FRvkL9odhAgQgzBUeu8wdsc0sPMRINucgpw6sKwcpwoO1DXzSNH6kSa3fu2xZAdNfF
+	Dbi2V6SL/DYpXGZyaDnpBxkykBByIdCi6fCkH9akLXExDGZHArlgh3HRpcE8XN1IVcBo/q
+	sj/Pdog2wOs2SWF2/qXsuTbKHJh5oyk=
+Message-ID: <1fbe3a82-b7d2-43bc-a90a-73cb6f73f1c0@ixit.cz>
+Date: Fri, 4 Dec 2026 23:31:34 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,77 +60,177 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261122-b4-hammerhead-imu-mount-matrix-v1-1-fa38561de9ca@enser.io>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 5/5] arm64: dts: qcom: sdm845-google: Add STM FTS
+ touchscreen support
+To: Bjorn Andersson <andersson@kernel.org>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Henrik Rydberg <rydberg@bitmath.org>,
+ Konrad Dybcio <konradybcio@kernel.org>,
+ Petr Hodina <petr.hodina@protonmail.com>, linux-input@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Krzysztof Kozlowski <krzk@kernel.org>, devicetree@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, phone-devel@vger.kernel.org,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Abel Vesa <abel.vesa@oss.qualcomm.com>
+References: <20260925-stmfts5-v8-0-0fcf49e2c85f@ixit.cz>
+ <20260925-stmfts5-v8-5-0fcf49e2c85f@ixit.cz> <avKYaYOdaeSn2YoN@zenbook>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <avKYaYOdaeSn2YoN@zenbook>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sun, Nov 22, 2026 at 05:12:54AM +0000, EMCP333 via B4 Relay wrote:
-> From: EMCP333 <emcp@enser.io>
+On 10/11/2026 05:12, Bjorn Andersson wrote:
+> On Fri, Sep 25, 2026 at 11:22:23PM +0200, David Heidelberg via B4 Relay wrote:
+>> From: Petr Hodina <petr.hodina@protonmail.com>
+>>
+>> Basic touchscreen connected to second i2c bus.
+>>
+>> Signed-off-by: Petr Hodina <petr.hodina@protonmail.com>
+>> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+>> Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+>> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+>> Co-developed-by: David Heidelberg <david@ixit.cz>
+>> Signed-off-by: David Heidelberg <david@ixit.cz>
+>> ---
+>>   arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts | 19 ++++++++++++++++++-
+>>   arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi  |  2 +-
+>>   2 files changed, 19 insertions(+), 2 deletions(-)
+>>
+>> diff --git a/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts b/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts
+>> index fa89be500fb85..51c835dca43f1 100644
+>> --- a/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts
+>> +++ b/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts
+>> @@ -21,17 +21,34 @@ &framebuffer0 {
+>>   	stride = <(1080 * 4)>;
+>>   };
+>>   
+>>   &i2c2 {
+>>   	clock-frequency = <1000000>;
+>>   
+>>   	status = "okay";
+>>   
+>> -	/* ST,FTS @ 49 */
+>> +	touchscreen@49 {
+>> +		compatible = "st,stmfts5";
+>> +		reg = <0x49>;
+>> +
+>> +		pinctrl-0 = <&touchscreen_irq_n>, <&touchscreen_reset>;
+>> +		pinctrl-names = "default";
+>> +
+>> +		interrupts-extended = <&tlmm 125 IRQ_TYPE_LEVEL_LOW>;
+>> +
+>> +		mode-switch-gpios = <&tlmm 136 GPIO_ACTIVE_HIGH>;
 > 
-> The mount matrix added for the MPU6515 is the negative of the one the
-> vendor kernel uses. LG's hammerhead device tree maps the axes as
+> It's not clear to me how this worked or when it started failing, but due
+> to a conflict with the reboot-mode binding dt-validate crashes when we
+> reach this property.
 > 
-> 	axis_map_x = <1>; axis_map_y = <0>; axis_map_z = <2>;
-> 	negate_x = <0>;   negate_y = <0>;   negate_z = <1>;
-> 
-> that is x = y_raw, y = x_raw, z = -z_raw, while the current matrix gives
-> x = -y_raw, y = -x_raw, z = z_raw. Every axis is inverted, so a phone
-> lying face up reads -1 g on z (face down), and held upright in portrait
-> it reads -1 g on y, which orientation daemons take as upside down: the
-> screen rotates to 180 degrees when the phone is held normally.
-> 
-> The current matrix also has determinant -1, a reflection, which no
-> physical mounting can produce. The vendor mapping is a proper rotation
-> and gives +1 g out of the screen when face up, as
-> Documentation/devicetree/bindings/iio/mount-matrix.txt expects.
-> 
-> Tested on a Nexus 5 running the postmarketOS 6.16 kernel with only this
-> matrix changed in its DTB. Held upright, sideways both ways and lying
-> face up, it read +9.7 m/s^2 on y, +9.7 and -9.7 on x, and +9.4 to +10.0
-> on z, and the orientation daemon turned the screen the right way up in
-> each case. With the old matrix, portrait was shown upside down. On
-> v7.4-rc2 the DTB builds with no new dtbs_check warnings.
-> 
-> The code and this changelog were prepared with the help of an AI coding
-> assistant. The submitter has reviewed both and takes responsibility for
-> them.
-> 
-> Fixes: 73c9729f0fb5 ("ARM: dts: qcom: msm8974-hammerhead: add mount matrix for IMU")
-> Signed-off-by: EMCP333 <emcp@enser.io>
+> I opened a PR to handle it here:
+> https://github.com/devicetree-org/dt-schema/pull/212
 
-Please use your real/full name.
+Thank you,
 
-Thanks,
-Bjorn
+I see !212 is merged, is this one ready to go?
 
-> ---
->  arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
+Thanks
+David
+
 > 
-> diff --git a/arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts b/arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts
-> index e34d7b864e..9128c66125 100644
-> --- a/arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts
-> +++ b/arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts
-> @@ -213,9 +213,9 @@ mpu6515@68 {
->  		pinctrl-names = "default";
->  		pinctrl-0 = <&mpu6515_pin>;
->  
-> -		mount-matrix = "0", "-1", "0",
-> -				"-1", "0", "0",
-> -				"0", "0", "1";
-> +		mount-matrix = "0", "1", "0",
-> +				"1", "0", "0",
-> +				"0", "0", "-1";
->  
->  		i2c-gate {
->  			#address-cells = <1>;
+> Regards,
+> Bjorn
 > 
-> ---
-> base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
-> change-id: 20261122-b4-hammerhead-imu-mount-matrix-3baa8237755a
-> 
-> Best regards,
-> --  
-> EMCP333 <emcp@enser.io>
-> 
-> 
+>> +		reset-gpios = <&tlmm 99 GPIO_ACTIVE_LOW>;
+>> +
+>> +		avdd-supply = <&vreg_l19a_3p3>;
+>> +		vdd-supply = <&vreg_l14a_1p8>;
+>> +
+>> +		touchscreen-size-x = <1080>;
+>> +		touchscreen-size-y = <2160>;
+>> +	};
+>>   };
+>>   
+>>   &mdss_dsi0 {
+>>   	vdda-supply = <&vdda_mipi_dsi0_1p2>;
+>>   
+>>   	status = "okay";
+>>   
+>>   	panel@0 {
+>> diff --git a/arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi b/arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi
+>> index f1379857e2742..6ae1973aa8ac7 100644
+>> --- a/arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi
+>> +++ b/arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi
+>> @@ -504,17 +504,17 @@ firmware-pins {
+>>   
+>>   	touchscreen_reset: ts-reset-state {
+>>   		pins = "gpio99";
+>>   		function = "gpio";
+>>   		drive-strength = <8>;
+>>   		bias-pull-up;
+>>   	};
+>>   
+>> -	touchscreen_pins: ts-pins-gpio-state {
+>> +	touchscreen_irq_n: ts-irq-n-gpio-state {
+>>   		pins = "gpio125";
+>>   		function = "gpio";
+>>   		drive-strength = <2>;
+>>   		bias-disable;
+>>   	};
+>>   
+>>   	touchscreen_i2c_pins: qup-i2c2-gpio-state {
+>>   		pins = "gpio27", "gpio28";
+>>
+>> -- 
+>> 2.55.0
+>>
+>>
+
