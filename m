@@ -1,53 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796427342;
-	b=jhA7j9ZiV6YZvJnU/lguS8mDMW6KQdB/+ZaoKC2xFfiai8p3Pv87lOzZxLPgGy8Omvhs
-	 d+DDA5WpAqDcxPlL2c1KUrl9QIUfJhUf+ic3LB+iUC44h2Q2X6oE9M51PNHAl6Dfw9+Gd
-	 pvd1Y/+1xJ4ENKavTL2LHHvaFimAyZHId0hvBhQKJ/l3DlIbZn9zhp6NaNoa/AIlpQhFu
-	 z5JjddHey4i/Pz2mCz38mjOutNCX3h+ga2JE//9D8jY0tnYMxnmMaX7Tl2tfyWU0zr9am
-	 65TCPYCKow5IAd7nA7j3RU5xFgcUFTRlGwEUBxrH4lJGtb+fytAv3nbCYwXHd8woOPQ==
+	t=1796427401;
+	b=ApNHCiu7C3lb4vw3Ah80zjvrZ2Pg+mppUUqOts7A4MjK3iyzEFzo7iSdrh3EHhdocNXb
+	 lBXxRe6GWMmkaqJjvR0hJP1XabaCUId6nMpbWYqCDyT08jF23zI22aO49fDPDy7GJoibb
+	 qtjfyYOcit8GhkUcA6HRN5YSU22A4tTaBDnQdjoyOGSejWHbJL7LLlEdKKBKNmu3nLngC
+	 qkJJSmxcqlqW+vQLHbJiduA2Q9dZQr+qcwkJStP5wDOPMlplbC79k5TrE8khyjrWuOAtk
+	 FcFTATG9FUfT2BDxtgHLaogaexOqa7QPNklN0j7qyRh0CgaYBfw+pGhiq4XLWgdFEnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427342;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+B16b1CTql7dRrN4lX8DWPNOoT9VSmBZ6LKfeDFl1Ks=;
-	b=LSuj0PE3lUMSlAoyizQGOmh5eco3Pm6NW0tkfKqp5lFwsDO+mliystqt66B5doS0knI5
-	 /HBV9w7XTOrYf+gPIsKIAFRiCI4xHz7e5EjQ3eRYM7/jwkJBiZesC03GQaqg48QDb6JmW
-	 ZmkYEQjX3Kj+4FJgi5EhzPpcIox8j/m8z8r/1q8UvcMln9FMBW9ZwZuOp/qp6HuJiZPV4
-	 LjIbUwCMDTDab1I6E1oaVcsERtBbe2XIyJ+4nbyqmqdtmGEZrm2JNeASQ73XrHzo8AGbA
-	 zsoPCcdIlzdL5pOkjxJcdQVc8nVG2DwCX0GkoLFoAkca30QLDYDqz/GLb65ZCBeWQ/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796427401;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=RhP1H0gfDE6ZN+nCCOU0MdWrGh74OUCnHntgL6jsUX8=;
+	b=DpI1sWcm+BUhObauD/TRP8PmjToapf6mHfI56PFzqpwkifi69yKNLTZ6Nx/Ie+kXqbXG
+	 T3cS75nVkvrbV5vSo+CPlZ4wH90pSXnx2qszbw2Yi9BURB1Vya8ajUcG10CQHDF5i5CkZ
+	 vak/TFMYTyGzAbktUvIbTcckGNuMTmIvsT9LfYxT+1D047hRWWg8mV83xdf/dZ09npbFh
+	 FhaX95mlLV6yvoo5c6pG1Xs1AZXWVY8/D0Cohw1u5vZpEhisRRiX4FK94KWRROXIzFOeN
+	 ZUVIM4Y2UPBHIvl+rATjlatvrtXLtMsouQyOqBg0+KcUZwrCJOa2soPKbRDuNmJTGbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QXZBtxIG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KtSOLIoR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2E47606A32D
-	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 23:35:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75B6D606A68D;
+	Fri,  4 Dec 2026 23:36:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QXZBtxIG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4C701F0093B;
-	Fri,  4 Dec 2026 23:35:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KtSOLIoR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 837EE1F00A11;
+	Fri,  4 Dec 2026 23:36:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796427342;
-	bh=+B16b1CTql7dRrN4lX8DWPNOoT9VSmBZ6LKfeDFl1Ks=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QXZBtxIGktyC0+1OaCw6G9fhlkdyCiUfsOi27Kv1lBm+wMDB1V/imVN9nvtpHLMGW
-	 wW+RPR1DHWfV4KKkqRPqq+96xYiIL/3LHxPs8mmPOpXDWwzAQe/Jj9pNCAoTQdw/ZV
-	 dfS7hkqVGj4w3qBSX5b+aut+CcxJAIcn9UAvpgzMbO3PSTVOR29k2da4zj2uylHdMY
-	 IFkvKZbb3P7LCJNBnbr1atvbBEPWcbCe4YcQYaXtqEuVfT35c4RR8twN/aPqyHc/Zs
-	 w/PddTOPwkrftTmdmQSv2O9fmOOXmnQeA2npdlkWqz7LGY8o9HNEXPdgtjsUn5v5a+
-	 RKusDjney8Rlw==
-Date: Fri, 4 Dec 2026 17:35:39 -0600
+	s=k20260515; t=1796427401;
+	bh=RhP1H0gfDE6ZN+nCCOU0MdWrGh74OUCnHntgL6jsUX8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=KtSOLIoRg2449fgmgsVQU73ivVxy/0MICFM0FWjICiMNgL6FfdcBTQOMBVevx6AWn
+	 LmVF6EwnAmiN9XU6aCj/Zo43fmL53Uq3xBQElO8y73Eg4y3s3/royTKG3ik+KXaUvz
+	 4igP4/Ws6bJwRe2gJQguBfH9e1qFQ2W2khJ647HFEwLGWcFJYlibgYckGIcO6yNywf
+	 oHuhmyVHVvFQOziE4IkOUyaAkDXGOjjSGFEW5c2olJmjQDVhwjDCWmy8FHYLHH1maE
+	 jxKuEO5C8yfrmwtfhj1uMnEWTjpT4CFMORrf1vLgvO/qNtlaCjcfcUqDVgdkfvXIJP
+	 b+KGfDq+vrHqg==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org, 
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: [PATCH] soc: qcom: socinfo: Use GENMASK/FIELD_PREP/GET for
- SOCINFO ver helpers
-Message-ID: <axNOJ2hMh93oAeuD@zenbook>
-References: <20261203-topic-socinfo_genmask-v1-1-b38887d793a6@oss.qualcomm.com>
+To: konradybcio@kernel.org,
+	Joonhoe Kim <26rote@gmail.com>
+Cc: abelvesa@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	mani@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: kaanapali: Describe the UFS MCQ registers
+Date: Fri,  4 Dec 2026 17:36:01 -0600
+Message-ID: <179642739292.1649732.16213612454963537578.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261121164453.26-1-26rote@gmail.com>
+References: <20261121164453.26-1-26rote@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -57,65 +66,27 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203-topic-socinfo_genmask-v1-1-b38887d793a6@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 02:18:17PM +0100, Konrad Dybcio wrote:
-> From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> 
-> Define the bitfields explicitly and use the compile-time-checked
-> helpers to improve code hygiene.
-> 
 
-I think this looks good, but it doesn't compile for me on ARCH=arm
+On Sun, 22 Nov 2026 01:44:53 +0900, Joonhoe Kim wrote:
+> The UFS host on Kaanapali supports Multi-Circular Queue (MCQ) mode, but
+> its node only describes the standard register space, so ufshcd falls
+> back to the legacy single doorbell.
+> 
+> Describe the MCQ register region and the ITS MSI parent used for Event
+> Specific Interrupts (ESI). The region has the same address and size as
+> on Eliza, and the ITS device ID 0x60 is taken from the downstream
+> device tree.
+> 
+> [...]
 
-Regards,
-Bjorn
+Applied, thanks!
 
-> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> ---
->  include/linux/soc/qcom/socinfo.h | 14 +++++++-------
->  1 file changed, 7 insertions(+), 7 deletions(-)
-> 
-> diff --git a/include/linux/soc/qcom/socinfo.h b/include/linux/soc/qcom/socinfo.h
-> index ba823a0013c5..0a78decfab97 100644
-> --- a/include/linux/soc/qcom/socinfo.h
-> +++ b/include/linux/soc/qcom/socinfo.h
-> @@ -3,6 +3,7 @@
->  #ifndef __QCOM_SOCINFO_H__
->  #define __QCOM_SOCINFO_H__
->  
-> +#include <linux/bitfield.h>
->  #include <linux/types.h>
->  
->  /*
-> @@ -14,13 +15,12 @@
->  #define SMEM_SOCINFO_BUILD_ID_LENGTH	32
->  #define SMEM_SOCINFO_CHIP_ID_LENGTH	32
->  
-> -/*
-> - * SoC version type with major number in the upper 16 bits and minor
-> - * number in the lower 16 bits.
-> - */
-> -#define SOCINFO_MAJOR(ver) (((ver) >> 16) & 0xffff)
-> -#define SOCINFO_MINOR(ver) ((ver) & 0xffff)
-> -#define SOCINFO_VERSION(maj, min)  ((((maj) & 0xffff) << 16)|((min) & 0xffff))
-> +#define SOCINFO_VER_MAJOR		GENMASK(31, 16)
-> +#define SOCINFO_VER_MINOR		GENMASK(15, 0)
-> +#define SOCINFO_MAJOR(ver)		FIELD_GET(SOCINFO_VER_MAJOR, (ver))
-> +#define SOCINFO_MINOR(ver)		FIELD_GET(SOCINFO_VER_MINOR, (ver))
-> +#define SOCINFO_VERSION(maj, min) \
-> +	(FIELD_PREP(SOCINFO_VER_MAJOR, (maj)) | FIELD_PREP(SOCINFO_VER_MINOR, (min)))
->  
->  /* Socinfo SMEM item structure */
->  struct socinfo {
-> 
-> ---
-> base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
-> change-id: 20261203-topic-socinfo_genmask-4cf16cd87d82
-> 
-> Best regards,
-> --  
-> Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> 
+[1/1] arm64: dts: qcom: kaanapali: Describe the UFS MCQ registers
+      commit: 4f86905b3a6ceab55ff0d5a7c4140f571edf9093
+
+Best regards,
+-- 
+Bjorn Andersson <andersson@kernel.org>
