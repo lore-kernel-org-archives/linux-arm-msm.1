@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413371;
-	b=ZsyJ95Mfut2LSdiW4jeSc28cc3lCVn25iFFqj16pfCEY7EETDKBpLAQ+m0fnM2J8yk+m
-	 JpCJAOMBMZVQzjnziNIz0orAEcfRguilfId4+Usvfsr74p2VVVZYBBj04czVsRwwfPyNe
-	 kuzRBEiK6J3WEhIMsbSABeEQj5Ob3Naf/TOkctOuRUUOzhMRD2mrpwqBIfq9sPaRN+Ogn
-	 ZdRb1Hb8dKu1AgsJiUJxAS3L8Agv0HmVG5bjuyKTVqru9qDjzjBcMf8W2pjki+pabSfYg
-	 3ArcwUAOfr+25JsiD83IcYLr9xXGVCZ4VUnVDhWSq9tJoGfV3ukKjW6hFk8sOP8Qndg==
+	t=1796413571;
+	b=PEG9bLhhm0mZWV2Oi9x+/ItyAxC/61keZtuRWtBjtF25ElOdF9R1ASAg0g9JnXt3Z7w3
+	 v8PgN+qC0nj3eMj+l0E6uk8HOI/zX5VSVlEd0KA2uTOT9pGlnbyN8yAwxfV+ZTrOI2s8Z
+	 eagwv4A2P2GYmlYPQ2IPJysN9kIfDO5ZozWCL0VxxnsTnMIUYvrz5ky7QuYTKGbEUe1uS
+	 5rWHMP4rm7EDv0oPfJBy6Cmw08J9peZnfRwvg1QhcUQL4pvzpb3dAo4aqMbFVknzzOLDP
+	 +iCOPVXmpYSTvD/jvVCMCgdWXhrS0nuRFquiSvfl+u7UTVitOkMziBIFgT/R4ZU2c9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413371;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=K6GvKJPtrV0ukqD+TfKCkTUSspt3U8D483+3IgB0M94=;
-	b=Jv4EMHt/hz0MftvvMXSdMXL2OT08l27SO4TyAiRgAm3v0bWg/Ukeqq6L5MK1omF+07AU
-	 yjQrEmjdqiYek2HcSgwOVgROEQPJLJgXcgAPlXflQfWEr5Kq6i9zqGa/usWjQ8704AcYR
-	 cNlfvazVOwRTNb+hNaMAla01HjVZWTriOlYW8hOccUEO7w42tRX3u6IQWrae2Igd81zzq
-	 KcW51D6S5Acg5midygS31nbFw/o3CpRQdb65dI1Uc8i+FsGs6NV1F3MaQrr7NI6mvqPJq
-	 49PhMnOzicir46MV5QZWWvfeB8YLOWvJU7JiOP7lA9UcI+SShgAO+4ATXNajfrXhJDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413571;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=yKn3oGQLuzoUT9pBeXHrYJ8fUDw3WxscQ8OmofuavGA=;
+	b=Q3QRJDlboVatH4B86YyGvckky8Ekhe5u4dlxd6rzfic+gaShymOyVIvW4O8QvgHv+gcM
+	 rOLw3YzPjR29EuwQgQQinu/FhKJyzyOyiuLOEJELaiwSEyLrjgBPFs0eJbL1WCG33LF2N
+	 tXfWmvxiZbzvwk7WMguNlH6xKd2nOS7MqDgqjYisHZ4F+bN+Gec1wXU3At6Yh9rMaxTGt
+	 z6IFUXnid9dU4sGY000uNbb1yVTOqsKFygl4TmC0XGqdfiNYP3YqHqQqglhq1UzDce6jT
+	 E2E/M17bqqA0gMrJyRynb8AJK1npRryfWElFt8eP+ykp23XLYCRAbICyVy61mvFsA1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3TYemCp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jhgwVx20;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D08360A6F6C;
-	Fri,  4 Dec 2026 19:42:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D716E606A322;
+	Fri,  4 Dec 2026 19:46:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3TYemCp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43CB81F00A1B;
-	Fri,  4 Dec 2026 19:42:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jhgwVx20
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 240271F00936;
+	Fri,  4 Dec 2026 19:46:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413370;
-	bh=K6GvKJPtrV0ukqD+TfKCkTUSspt3U8D483+3IgB0M94=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k3TYemCp6nzeGOsWyzNyG0Y+N2gkbomcyl89GIAsmPJwj18UUI4LlJwvQh3lgyWvw
-	 3tPZunH59ixG6KmJ3K+PSIDGJLljD9NIdRvnXiQFBK/ljMgzJbmiN/GMjbdFoO+wvB
-	 nz48VLSCUUVoIE7YjYxa9WEvy/Ohjnl6Mg7890mDtHYSD/3vwrrgZK3ZDmXtOIONV7
-	 87PHoTYYSMYMzpIUKBPf/9eqF926tyoiHAk4oe5LWuc0vNQOqhcJIuE76/dhSbJykl
-	 dH5K2k0WMtc9PyiMuNuH393HG/VhXMmF82bTWBPalpDfxZbyXqIim6nsfLRasw1559
-	 qQyfp0YS9cQxA==
-From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>
-Cc: mukesh.savaliya@oss.qualcomm.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] soc: qcom: geni-se: Leave resource management to protocol drivers
-Date: Fri,  4 Dec 2026 13:42:24 -0600
-Message-ID: <179641334368.1124094.12998306248058620191.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261025-gen-se-remove-resources-handling-v1-1-e81da6707b5f@oss.qualcomm.com>
-References: <20261025-gen-se-remove-resources-handling-v1-1-e81da6707b5f@oss.qualcomm.com>
+	s=k20260515; t=1796413571;
+	bh=yKn3oGQLuzoUT9pBeXHrYJ8fUDw3WxscQ8OmofuavGA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jhgwVx20DX9yGZwzK0DI/uCyVqf2zof/fVZZUGmEoXejyvTfHqrR2Bs3d2llGpL5f
+	 BzB0fU6OHgrEOLuquXTddq1Ncm8Fmm/W6CDcNRmxgthrVAv6+1wzqZfQ5+hqWeDnFT
+	 DHcrmyPKe0yabPGl7NcGqPH+IcXRbUzHGborxW7dE3ePU/m0ieZwff/4BrS/xDY2rG
+	 Mb1cqTpyQo+LQ4ZWNfVEcxQIpx77F0v6nPUhyyeLCb3TkVBX30pGX0p+hlaRYb5Wox
+	 R0Lk8Dxanp/dGp/Bfw6PETDO3FG53RV1R91+N5pOxfeLCmbOBpqEW8I6KVZHjgOAXA
+	 Gwsj9ebsoGNFA==
+Date: Fri, 4 Dec 2026 19:46:06 +0000
+From: Simon Horman <horms@kernel.org>
+To: Robert Ijtsma <robertijtsma@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Alex Elder <elder@kernel.org>,
+	linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v2 2/3] net: ipa: add IPA v4.1 register
+ definitions
+Message-ID: <20261204194606.GD192805@horms.kernel.org>
+References: <20261126-qcom-ipa-sc8180x-v2-0-89eba621da95@gmail.com>
+ <20261126-qcom-ipa-sc8180x-v2-2-89eba621da95@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -63,26 +65,16 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126-qcom-ipa-sc8180x-v2-2-89eba621da95@gmail.com>
 
-
-On Sun, 25 Oct 2026 22:31:49 +0530, Viken Dadhaniya wrote:
-> Protocol drivers power the Serial Engine (SE) up and down from their
-> runtime PM callbacks. Firmware loading runs with a runtime PM reference
-> held, so the resources and interconnect paths are already enabled.
+On Thu, Nov 26, 2026 at 09:14:06AM +0100, Robert Ijtsma wrote:
+> Add the IPA v4.1 register table (ipa_regs_v4_1) and map IPA_VERSION_4_1
+> to gsi_regs_v4_0 so SC8180X IPA v4.1 hardware can be driven by the
+> Qualcomm IPA driver.
 > 
-> geni_load_se_fw() redundantly enables these resources and unconditionally
-> disables them after programming the firmware. This drops the protocol
-> driver's ICC vote while the device remains active.
-> 
-> [...]
+> Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
 
-Applied, thanks!
+Reviewed-by: Simon Horman <horms@kernel.org>
 
-[1/1] soc: qcom: geni-se: Leave resource management to protocol drivers
-      commit: 154677066dfbaa852e9e22745fb848932e40bd52
-
-Best regards,
--- 
-Bjorn Andersson <andersson@kernel.org>
