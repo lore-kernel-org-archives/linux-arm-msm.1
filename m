@@ -1,89 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796399615;
-	b=c3NLP7sKJFuLLa/9dLV8fo72niI22qBPQzk3JrH9ohnML4+jNwpirscvvZfcq7NAkpLT
-	 XDb9gdcs6SxaMv266mMUZM8WVEyVCk1Pb2MSRxQ7tsBNCtVcMi5NdUp5dAHIPrbukZwYn
-	 K6qEbZYY3glv6f86ekkQq+O1r1dmyP9ANeGvb8NL+g07J2uVAOS+E55q87rNgOnwgmBQ1
-	 EcXoqe/2csjuzjEwVUe/cgKHU1tj6iu0dcZy00zOAxeZsAqIKxbyRFcKt3bJqAZHy38sw
-	 cUMbizH0zf4Azw4z+YAxcsy9geovzpKuz5MQF0gYNCkkSVGBQVan0MrAnayyNdlo4LA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399615;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796399610;
+	b=ojjKrfTosMpvSPH/Iv39aucjRvHjfErevtmgDbunYCUmH2AbWrwO+sGYIA7DRGnYxoZ+
+	 ugpTF/E1IyJWAFoA9n0hik2CDtkVHKG011ugwIQ2BBlE3lpsML8WtvtOYBdUQ/2RgWh6i
+	 dXxWAlTzs0NnpSJdB4qhJRakUB5lvlEISkPQBuyLaOYoWEEvlRO69NT1yVvIkFmXPf5+D
+	 8idRbYvqxsPW6fJh7lwsy1tmPIAORzwDvsutmxnl6L6sRexF0jiNpMA7FwqIj2NRKUeMM
+	 BSKoYl36lbU1OB8jK4MHl0cUTxJQyxB2VtgPG20bxH7BiSSzUwYLdUSYKbufqSDi4dg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796399610;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=PSgD/W68YaH7efqr8taXp8ELBnYE9u43mcbHYxUuxMs=;
-	b=LYL0QlxjoTSB1vCFQAgA0UUH/GA5KUy0NFxT/FlYuGBcWqdY/HJYLH766MZ5bePyZvDz
-	 ALjgHAKUU5zIaJ00dxPaXZjWEAYvqhWz5Sw83RSUZJfo4EvgAv4ANTeOsnK9SH5w7SmUi
-	 vNLo0pkuSIKeFdasG+z3I/Pjrzx/W6G131Ed0qVIAC3j4alqKFoE42nip3mOYfM7//6HR
-	 BB+VK8G1Zqu4wR7bdH4zwTzbGOjSZX7ZXkUi3Uw/3rH7NFmhIP43ShSgwHe2QnbB1B7jP
-	 IOVn2tLzATkj2pSwQxiR6Gd7aRo0aS+KphsArKr/ep9OUsA2IskMi4UYuTEG/nV8M7A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GYpNNHsh;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=FUsWs920JrVkYLbbTjj6QnZbe2l3nX1V9IKqyhXfJKE=;
+	b=c/8CG6TDkRZz8rJolAcmGi4o2rC5QXkJfFOs714NVxlDeLIeR9pchIeJIkmK1nlgzgaW
+	 ncsdG0Lxw5+nVkh3lAWH37mJ9MBhH469qfE6l3oimxaq7UTYCA2GdMq+3eqeK688NmN/W
+	 bKOnqTXNhGGxthRTO5H6KMhgyEeyUodVhY9jg298aVYYkOV0VUqGN5dMG/rNQnpW2NsX3
+	 oIjg5E3OlkD+tJjfQLeO+0brt6pd+wmPh/bNpwfO9VXudj3iIre3m01COePelf/Qwr5ns
+	 aKQ3gNNJwSJGIzJ87u/ESOqXDNglO9uaLUbCdSpExRZVQCehwFbGF/jTnk71Eaka08Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i8nzdIei;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2857E606A6AC
-	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 15:53:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2857E606A6AC
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8122E60A260C
+	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 15:53:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8122E60A260C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GYpNNHsh
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-498f5fa5103so742757f8f.2
-        for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 07:53:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i8nzdIei
+Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b60552bebaso10453867b3.3
+        for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 07:53:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796399608; cv=none;
+        d=google.com; s=arc-20260327;
+        b=XPo3MNUQdJtY9rEk6pc4SgWKJwqLIulVQspXeqLlKsYz3grPtsTC44FOtET8Q79pjO
+         C+fBmRMi16v/oa/JVgBGkmJN4mQ3BwvMmGMTjE3ChP4ENSM3Bz0T+bksUuGAYMbDf+iE
+         Q7+r5J3/BnamXKD53U35KV3LLxJewg658JvqI3VQ5MQGh07kroxLmMF23fdZqJUlWm+a
+         7iu8cBIGZxnCVJopdqtyRQ1M6IU86SZfbQhDKvOXivdorNxETD1TUKc3Q+072ZtHKkAc
+         SC3NLCal1LqGPJFNSaDV1jo0GxXxdAq3oZ8x5DgtOKTASZvU9j8HMloMf+ZyPPZtxQ3W
+         bVoA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=FUsWs920JrVkYLbbTjj6QnZbe2l3nX1V9IKqyhXfJKE=;
+        fh=sGaf1Lc8D0vKpctLh3wUdCT1024BYVsp6Q3IlRlUcZ8=;
+        b=phxCf/xEDMvu6yIGBCv1FCA+6wzKTTaZaTwG+e8OFY89QKwqeIJyqodlvHHCzWhXpw
+         sylCfi/wglS/2+J4j4JQJ4EdDViSTL6NDGXJfaIxXyUGv7g7dPz/4vQtygrHGI4E9TEn
+         JqQLnq4Z/bls7IqYgg/CiH3klZPk9CH3a/0WCrYCB/Ue9/EjIQsjnp1WN1ml5xkfurvD
+         e5nHwZP8ubp8uZOi9GdLNQ5fDP1lJ7SCKDcjOiQeaZ5RCHHhQPzB3cyNScla4BI3Rjpf
+         I0iHIvVfz3oTjQZwUqrIS7uyKf9aDKOyLNKoVWapB4/uez591YXTr9bkEBU9PxThWI87
+         +ZTQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796399614; x=1797004414; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PSgD/W68YaH7efqr8taXp8ELBnYE9u43mcbHYxUuxMs=;
-        b=GYpNNHshUqwzbDDJ45HWKIM6wLtKZlTRP6jGEdlO0Ripki1kZwOIQxOE0p5ACwPofq
-         aurIA4KDm3EpSFbvrwT9S3ca1AcDGH28CfCb41WSZeX+7lVMi/lT1TVxE6EoWoMkknP9
-         PlFDbNMXtiDsfpQzqruTMDohw8LARpT8OC1tzGO0jO9Omegrv6qa8x4UfmkUp7u/cGDz
-         wPvJZO+PkO/kKmba9PHQcziVRG2KR2NEB4+MQNQ3bnCWFAqMZdTW6odeaXuyi7dIHUhB
-         9IjQW03T2sGAX+6+acVLyOGgEKd2CQUt79QnIYwsCpVx6haK5cjC1BIIb7hDsAUywMxm
-         e6fg==
+        d=gmail.com; s=20260707; t=1796399608; x=1797004408; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FUsWs920JrVkYLbbTjj6QnZbe2l3nX1V9IKqyhXfJKE=;
+        b=i8nzdIeiNXFvzy1A5qgj5NKPp/YG7jszE6egca7z1pWnWsjWHN+fmoXIlFPhh1ESao
+         hzr6iJhbGVJtOxFCx704pTcztPXbKs9wL0EYTehWihPLVbeCrupYducaH/1rfgMk2rP7
+         QSYUs7QppW0aOuASlrLaPAkVe5/OX/U01xyVKCEY6nxZ52VZkWDQfFl4h636sqfKfQO2
+         UUhriHhwq6hNS+XsDAtzH+wxQInfSnupb4nIIKoC/cs08foaWk2hfEa9UIstArxsM4/H
+         0+vAXtv/11jvjSYLzfN+SJnZ4jNtRM762h7R/D2PlwgZJ0ITHmh7RA2GVK3GmkpubxdM
+         cI7w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796399614; x=1797004414;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796399608; x=1797004408;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PSgD/W68YaH7efqr8taXp8ELBnYE9u43mcbHYxUuxMs=;
-        b=0xLPsW7fNYFL7LPpQTixkjcp3zbNHUGKB078VBQiaaup6dcvQGokOXT6Yh0Jpf7pWr
-         hHIlkWCgpoYWbDWl+DLMLiQiNFdSzMiaSOZ0GUbKQ5EotRxyvlm1cwL7ZezjvTM1I6s0
-         /g+1DpJkn9G94Wt6IFc21wkTc7XyatL95cZ/RMfe/6T0UF+uM0t7uIOEagTEXeDsxhcu
-         SYmyOALvKp2+DVGfvO/ZEDa+1PQ9ws4S5MBCO16iMCFM4zHnQFrAVpD+2nbOGGqUckT0
-         labX9GCHKuaF+IUSMnjXbBLWVtOg0L3IczI7smxq6Su9ou7ra23Z612DmLDH6XpSP774
-         IZ1A==
-X-Forwarded-Encrypted: i=1; AL+hErF/DohM49HC2Fc8ZQYXNGU55dc9HcXL4fFUgIwz0f5EJMUqxKWAwxx7hD2VfLF81AQjfs5PvBq032lBvWyQ@vger.kernel.org
-X-Gm-Message-State: AB4q+uEedBoB93wJ1Id6owB4V3wXr1sExZ6Y/H5v2o8QR9bdEPd1sTN/
-	MAmC/tLsHSVKLJ+jfD5Z1NVB/UFP1uPUEydCd4gkXq8TqNCCENqL/bUbYiAhZ9wh5zw=
-X-Gm-Gg: AZFdTZeW6/VuAKSWwCLAD3uPZ2r31wbVhk6S1nyL+ifRpRkZiFEQtUNo433vzTA3l/L
-	7x3nKFox3qJ+k4Uv87cMHHji6fH5SKg088L+TRqfyrJBcR9/Pmj4rAfRC+ZTJxFhGw7KQpFdNqV
-	EWMv9QOk+aC0tPQoEmqCOrN47IrUfHUQRNtyutHSlQmyuHBHJWV9ltmsqoPo9LyOBp3pfBKXvsi
-	y1BGw97kLMaRXYmSSgb/5rmVkTbDuzE/kTEfiDxOxt4nLTwMOTJK4r/sIxTIpWWQnk9BUO5JBpY
-	BtD3n5Jron6VIsEvzVQzOtwx1JFpsuuAreaYjTSXBh4lrEo08vdrJuy3yCjUAwXH3LqcJ1sK7CC
-	6BrDC/ZDlM81l30L1L17x1g2QakXY9WGxDrtP/vMRf5l96FJevcQ5sQucpVSmqkcgGHkOQ7Lty5
-	QJcE/4g40Tt6cMcn05yRxu1Qcn/lq+4vuviD9C3la1E42buNaFcEfNQiCcymRDmD1BH7Pspl/1K
-	k3ZfxhSbEDqzkU5wlqxckKiWS2Uf8Y5aiIgj5xM9YY5ZWCTjVWRpIMMxcKcNo8Q3KZEbUKAZuBB
-	1IYftM+Pcd2TcNpiesM3zXbN+glwX1b0aRwAzbagLboLgYuJaw==
-X-Received: by 2002:a05:6000:4a19:b0:497:9e2a:b1e with SMTP id ffacd0b85a97d-4d1e7999141mr5145342f8f.9.1796399613488;
-        Fri, 04 Dec 2026 07:53:33 -0800 (PST)
-Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfb63sm6397857f8f.37.2026.12.04.07.53.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 07:53:33 -0800 (PST)
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Date: Fri, 04 Dec 2026 16:53:20 +0100
-Subject: [PATCH v3 12/19] ASoC: qcom: lpass: add support for MI2S_SENARY &
- MI2S_SEPTENARY
+        bh=FUsWs920JrVkYLbbTjj6QnZbe2l3nX1V9IKqyhXfJKE=;
+        b=f7O1EklaJRuR/j+kdmJaRkFWGfffGQENUWEWHq/MkdaBjjADRAOUGGXGDTwFw6LXM+
+         a9vYu9q+SxatDzPi53jdUd3Xyn/dZiPxHcilnJp22mQMLXXhAvsxV48MzoUGHr8p4Rwt
+         WQYnBbA6lBQIx+9r59jx6zOxtx/dK2h6r2mPf1mAKUAT68PnczARXuJZ0k5RIdqoKZ0G
+         1kYzFK3biOmcubUn7P/53WMfg2oLwFikDi679QCh4Nmbb2wCDiuCvrk1noOa491OaNRN
+         ZA61Mw6isLaZdeWeNfxaoB0f9cT8UmE9aVfw1mYr3/KfmBQXI13t/T/BN+iCk2k1+1l9
+         SQXg==
+X-Forwarded-Encrypted: i=1; AL+hErHJoainn9hLMe/wZXPASyYFUQfkovpS/CO+PZoIy01zCF7L08L7j0MicGmXefLEZlJBaoZSD0tvLeGn3+/P@vger.kernel.org
+X-Gm-Message-State: AB4q+uHNxbpOHGDADcJyMjNIbTnEVT0uKjCCmLiPTMQbnsZPzpIh3Fu3
+	Wlyg6YeRsmDucSpEfcnE/0F6XOLXY0hCMkZCaTRjwtDDjmBqKRb/tdskEVEDC5mr2I0xCkmnVhi
+	HWLrjUndSJLcA08eJwo96rdI4AMQbZT4=
+X-Gm-Gg: AZFdTZfkreFm9UJqVnYna4hJa7H1Ps/0LszgOlZvsPG31gHIIr+dqrKKLY9W+AwM/TQ
+	T4GDlIeMkD/TKZY9YMV0DyX21wH3iViAWWuB+tylpnP9KoBzOx1le+UhwHVZKqzaWFwlkiniDJc
+	dHSAbOTklwUJzsUAEYwdorAB7lW/9oBfHTDMr3HC0C2XarA8MlOE9QiEc/bF2VoKyvhZVtTIroO
+	mFscbfGtZAQFL2rMny4ZJ7rrismJ+9DijepZTsb23eVFY3Lqwo+uW3OjHZAJl8x5xCTl4QxtiAk
+	Dcg5Azf2pQYQRkGF5copvPi/gQGOc/yAdddyvxDjlP+eDUIIUnyDee5TpzYXKhetcn+jyUNUtCj
+	1QM/XMVUHLnFQOeCjUQhF/9J7/i6qkhDVJQXxAbD1g4u6yqcv5wLjmSWzr0nPAc3K0o5iKRrc2P
+	jDHxHe8jyvqmnu4eknwX0rQ8GXl8aA4WkFeJ3WNv0Gxaro++UfrReILa6xwA+DFZKEDuoLUv1M7
+	3unrY6k
+X-Received: by 2002:a05:690c:3510:b0:8b1:f47:9c07 with SMTP id
+ 00721157ae682-8b660d4724fmr13560907b3.25.1796399608451; Fri, 04 Dec 2026
+ 07:53:28 -0800 (PST)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -93,166 +106,300 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-topic-sm8650-el2-v3-12-8384ef0ac751@linaro.org>
-References: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
-In-Reply-To: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
-To: Srinivas Kandagatla <srini@kernel.org>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Srinivasa Rao Mandadapu <quic_srivasam@quicinc.com>, 
- Venkata Prasad Potturu <quic_potturu@quicinc.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Rohit kumar <quic_rohkumar@quicinc.com>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Neil Armstrong <neil.armstrong@linaro.org>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4946;
- i=neil.armstrong@linaro.org; h=from:subject:message-id;
- bh=yVnb29DE2IGNQ7oDvcYRLuCZxgQifYpU3d0rHMopktY=;
- b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrEuHuPJTsVwAst4hmibJ8jJ51i3giHDIx24JIbz+a
- pUbp7LiJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaxLh7gAKCRB33NvayMhJ0REZD/
- 4+ZZV6kY+z5zJPt+O4zmKE1w/0LOB0LXL8zQsVwTL5dDKVVxIT61OuzqKpVekxvsEuBv4JmfKiPmKj
- 1CGNQvp+vpoWFY9NicfQ9oUiJZ1jgfS64sq2SO7nfMXG7M90SDcwmpnE82H1uA2sfXvWw5QceYAa/2
- mLdJB+dg8dnnOsGNAHAAclF09pJqkgVH3vZ3idVfBTcqu1xBc+XCt5UMteP7rLj/P6+NYsdfeTfako
- T4Bd+KmnkNtNndLwW82gOgGDWvdZGyIn/TiCyEEjKar5mDhZo0e2JwqWwRTJfBdT6YJolqsxJ8TZwf
- AV+ieM/EdgyNHMbRUGJM+tooiWqsrPbogI3sqO310EwfUaEMxyfRhNi/Vk+8BoYk8Gjg7fhxUUDmfw
- 1bn6NHYmIhmxH8h4Z4s5tAtX0TH1OEgqSA/BF7FNpss/+c6TaxuvTHzqZyWBdExsfBzfvH8Vcyjck2
- ledEBT5XoW314096C8hKicieiCjOA8Z84FL4vwGNdcy34rKwoqWE0g50vmaFamBShgpk8NsSMS45J3
- hMZHL6RdHrPekHE4fFhdoZtgK97yBmYSIe8qHjpqKHvNo9/TgZ0XXZMktXWFjgezu8uzh5T+APq67o
- 4utrp6UrAramVRhL5/ccbxbc0mFVM1YkVYSD7OmpXAuuwEIFvaDlKaw1mVqw==
-X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
- fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
+References: <20261130-pci-m2-bt-rework-v2-0-922fcad88987@oss.qualcomm.com> <20261130-pci-m2-bt-rework-v2-1-922fcad88987@oss.qualcomm.com>
+In-Reply-To: <20261130-pci-m2-bt-rework-v2-1-922fcad88987@oss.qualcomm.com>
+From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Date: Fri, 4 Dec 2026 10:53:17 -0500
+X-Gm-Features: Aa3M54rc1EQFYyAxM5JwsOS1uomEKEUarhnZKurOBoDTSwDICueLvz3xF0TD0KA
+Message-ID: <CABBYNZ+FRuQ8Yw7ZNFZ17nra6h8XNne+xLsmKqkm=CUorqbe8w@mail.gmail.com>
+Subject: Re: [PATCH v2 1/5] Bluetooth: hci_qca: Add auxiliary driver for PCIe
+ M.2 modules
+To: manivannan.sadhasivam@oss.qualcomm.com
+Cc: Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Manivannan Sadhasivam <mani@kernel.org>, Song Xue <song.xue_1@nxp.com>, Alex Zhou <alex.zhou@nxp.com>, 
+	Amitkumar Karwar <amitkumar.karwar@nxp.com>, Neeraj Kale <neeraj.sanjaykale@nxp.com>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-kernel@vger.kernel.org, 
+	linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	linux-pci@vger.kernel.org, linux-pm@vger.kernel.org, 
+	Wei Deng <wei.deng@oss.qualcomm.com>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Rahul Samana <rahul.samana@oss.qualcomm.com>, 
+	Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Now we use the helper to translate the DAI id into a proper
-MI2S port index, we can add support for the MI2S_SENARY &
-MI2S_SEPTENARY ports.
+Hi,
 
-Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
----
- sound/soc/qcom/lpass-platform.c | 14 +++++++++++++-
- sound/soc/qcom/lpass.h          |  3 +++
- 2 files changed, 16 insertions(+), 1 deletion(-)
+On Mon, Nov 30, 2026 at 7:20=E2=80=AFAM Manivannan Sadhasivam via B4 Relay
+<devnull+manivannan.sadhasivam.oss.qualcomm.com@kernel.org> wrote:
+>
+> From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+>
+> The QCA2066, WCN6855 and WCN7850 combo modules expose Bluetooth over
+> UART. Since these modules are attached over PCIe, these are not described
+> in firmware like devicetree. So these modules are discovered at runtime
+> over PCIe by the power sequencing driver, which allocates the UART serdev
+> and creates an auxiliary device carrying that transport and the power
+> sequencing target to power up the Bluetooth function.
+>
+> Add an auxiliary driver that binds to this device. It reuses the serdev
+> provided by the producer, brings up the controller through the existing
+> UART transport with hci_uart_register_device() and drives power through
+> the sequencer obtained with devm_pwrseq_get().
+>
+> Add a shared header describing the auxiliary device so that the power
+> sequencing driver and hci_qca agree on its layout.
+>
+> Tested-by: Wei Deng <wei.deng@oss.qualcomm.com> # QCC2072 over UART
+> Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.=
+com>
+> ---
+>  MAINTAINERS                       |   1 +
+>  drivers/bluetooth/Kconfig         |   1 +
+>  drivers/bluetooth/hci_qca.c       | 105 ++++++++++++++++++++++++++++++++=
+++++++
+>  include/linux/pwrseq/pcie-m2-bt.h |  38 ++++++++++++++
+>  4 files changed, 145 insertions(+)
+>
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 09713dc4c6a7..d670f691b6da 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -22219,6 +22219,7 @@ S:      Maintained
+>  F:     Documentation/devicetree/bindings/connector/pcie-m2-e-connector.y=
+aml
+>  F:     Documentation/devicetree/bindings/connector/pcie-m2-m-connector.y=
+aml
+>  F:     drivers/power/sequencing/pwrseq-pcie-m2.c
+> +F:     include/linux/pwrseq/pcie-m2-bt.h
+>
+>  POWER STATE COORDINATION INTERFACE (PSCI)
+>  M:     Mark Rutland <mark.rutland@arm.com>
+> diff --git a/drivers/bluetooth/Kconfig b/drivers/bluetooth/Kconfig
+> index b18482b5677f..c77f526495e5 100644
+> --- a/drivers/bluetooth/Kconfig
+> +++ b/drivers/bluetooth/Kconfig
+> @@ -258,6 +258,7 @@ config BT_HCIUART_QCA
+>         depends on BT_HCIUART_SERDEV
+>         select BT_HCIUART_H4
+>         select BT_QCA
+> +       select AUXILIARY_BUS
+>         help
+>           The Qualcomm Atheros protocol supports HCI In-Band Sleep featur=
+e
+>           over serial port interface(H4) between controller and host.
+> diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
+> index d51db761f5a6..1212520ab6f0 100644
+> --- a/drivers/bluetooth/hci_qca.c
+> +++ b/drivers/bluetooth/hci_qca.c
+> @@ -16,6 +16,7 @@
+>   */
+>
+>  #include <linux/kernel.h>
+> +#include <linux/auxiliary_bus.h>
+>  #include <linux/clk.h>
+>  #include <linux/completion.h>
+>  #include <linux/debugfs.h>
+> @@ -29,6 +30,7 @@
+>  #include <linux/acpi.h>
+>  #include <linux/platform_device.h>
+>  #include <linux/pwrseq/consumer.h>
+> +#include <linux/pwrseq/pcie-m2-bt.h>
+>  #include <linux/regulator/consumer.h>
+>  #include <linux/serdev.h>
+>  #include <linux/string_choices.h>
+> @@ -2920,15 +2922,118 @@ static struct serdev_device_driver qca_serdev_dr=
+iver =3D {
+>         },
+>  };
+>
+> +static int qca_bt_aux_probe(struct auxiliary_device *adev,
+> +                           const struct auxiliary_device_id *id)
+> +{
+> +       struct pcie_m2_bt_auxdev *bt_auxdev =3D to_pcie_m2_bt_auxdev(adev=
+);
+> +       struct serdev_device *serdev =3D bt_auxdev->serdev;
+> +       const struct qca_device_data *data;
+> +       struct device *dev =3D &adev->dev;
+> +       struct qca_serdev *qcadev;
+> +       struct hci_dev *hdev;
+> +       bool controllable;
+> +       int err;
+> +
+> +       data =3D (const struct qca_device_data *)id->driver_data;
+> +       if (!data)
+> +               return -ENODATA;
+> +
+> +       qcadev =3D devm_kzalloc_obj(dev, *qcadev);
+> +       if (!qcadev)
+> +               return -ENOMEM;
+> +
+> +       qcadev->serdev_hu.serdev =3D serdev;
+> +       qcadev->btsoc_type =3D data->soc_type;
+> +       serdev_device_set_drvdata(serdev, qcadev);
+> +
+> +       qcadev->pwrseq =3D devm_pwrseq_get(dev, bt_auxdev->pwrseq_target)=
+;
+> +       if (IS_ERR(qcadev->pwrseq))
+> +               return dev_err_probe(dev, PTR_ERR(qcadev->pwrseq),
+> +                                    "failed to acquire power sequencer\n=
+");
+> +
+> +       /*
+> +        * When the host cannot gate the BT power individually, treat it =
+as
+> +        * always-on.
+> +        */
+> +       controllable =3D pwrseq_is_controllable(qcadev->pwrseq);
+> +       if (!controllable) {
+> +               err =3D pwrseq_enable(qcadev->pwrseq);
+> +               if (err)
+> +                       return dev_err_probe(dev, err,
+> +                                            "failed to power on BT devic=
+e\n");
+> +               qcadev->pwrseq =3D NULL;
+> +       }
+> +
+> +       err =3D hci_uart_register_device(&qcadev->serdev_hu, &qca_proto);
+> +       if (err)
+> +               return dev_err_probe(dev, err,
+> +                                    "failed to register hci_uart device\=
+n");
+> +
+> +       hdev =3D qcadev->serdev_hu.hdev;
+> +
+> +       if (controllable) {
+> +               hci_set_quirk(hdev, HCI_QUIRK_NON_PERSISTENT_SETUP);
+> +               hdev->shutdown =3D qca_hci_shutdown;
+> +       }
+> +
+> +       if (data->capabilities & QCA_CAP_WIDEBAND_SPEECH)
+> +               hci_set_quirk(hdev, HCI_QUIRK_WIDEBAND_SPEECH_SUPPORTED);
+> +
+> +       if (!(data->capabilities & QCA_CAP_VALID_LE_STATES))
+> +               hci_set_quirk(hdev, HCI_QUIRK_BROKEN_LE_STATES);
+> +
+> +       if (data->capabilities & QCA_CAP_HFP_HW_OFFLOAD)
+> +               qcadev->support_hfp_hw_offload =3D true;
+> +
+> +       auxiliary_set_drvdata(adev, qcadev);
+> +
+> +       return 0;
+> +}
+> +
+> +static void qca_bt_aux_remove(struct auxiliary_device *adev)
+> +{
+> +       struct qca_serdev *qcadev =3D auxiliary_get_drvdata(adev);
+> +
+> +       hci_uart_unregister_device(&qcadev->serdev_hu);
+> +}
+> +
+> +static const struct auxiliary_device_id qca_bt_aux_id_table[] =3D {
+> +       {
+> +               .name =3D "pwrseq_pcie_m2.qca2066-bt",
+> +               .driver_data =3D (kernel_ulong_t)&qca_soc_data_qca2066,
+> +       },
+> +       {
+> +               .name =3D "pwrseq_pcie_m2.wcn6855-bt",
+> +               .driver_data =3D (kernel_ulong_t)&qca_soc_data_wcn6855,
+> +       },
+> +       {
+> +               .name =3D "pwrseq_pcie_m2.wcn7850-bt",
+> +               .driver_data =3D (kernel_ulong_t)&qca_soc_data_wcn7850,
+> +       },
+> +       { }
+> +};
+> +MODULE_DEVICE_TABLE(auxiliary, qca_bt_aux_id_table);
+> +
+> +static struct auxiliary_driver qca_bt_aux_driver =3D {
+> +       .name =3D "qca_bt",
+> +       .probe =3D qca_bt_aux_probe,
+> +       .remove =3D qca_bt_aux_remove,
+> +       .id_table =3D qca_bt_aux_id_table,
+> +};
+> +
+>  int __init qca_init(void)
+>  {
+>         serdev_device_driver_register(&qca_serdev_driver);
+>
+> +       auxiliary_driver_register(&qca_bt_aux_driver);
+> +
+>         return hci_uart_register_proto(&qca_proto);
+>  }
+>
+>  int __exit qca_deinit(void)
+>  {
+> +       auxiliary_driver_unregister(&qca_bt_aux_driver);
+> +
+>         serdev_device_driver_unregister(&qca_serdev_driver);
+>
+>         return hci_uart_unregister_proto(&qca_proto);
+> diff --git a/include/linux/pwrseq/pcie-m2-bt.h b/include/linux/pwrseq/pci=
+e-m2-bt.h
+> new file mode 100644
+> index 000000000000..39e7475d7962
+> --- /dev/null
+> +++ b/include/linux/pwrseq/pcie-m2-bt.h
+> @@ -0,0 +1,38 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only */
+> +/*
+> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+> + * Author: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com=
+>
+> + */
+> +
+> +#ifndef __POWER_SEQUENCING_PCIE_M2_BT_H__
+> +#define __POWER_SEQUENCING_PCIE_M2_BT_H__
+> +
+> +#include <linux/auxiliary_bus.h>
+> +#include <linux/container_of.h>
+> +
+> +struct serdev_device;
+> +
+> +/**
+> + * struct pcie_m2_bt_auxdev - Auxiliary device for the Bluetooth functio=
+n of a
+> + *                            PCIe M.2 module.
+> + * @adev: Auxiliary device.
+> + * @serdev: Serdev device representing the UART transport. Allocated and=
+ owned
+> + *          by the producer (power sequencing driver).
+> + * @pwrseq_target: Power sequencing target the consumer requests to powe=
+r up the
+> + *                 Bluetooth function.
+> + *
+> + * On M.2 modules exposing Bluetooth over UART, the controller is not de=
+scribed
+> + * in firmware. The power sequencing driver detects the module over PCIe=
+ and
+> + * publishes this auxiliary device so that the Bluetooth driver can bind=
+ to the
+> + * pre-allocated serdev transport and drive power sequencing.
+> + */
+> +struct pcie_m2_bt_auxdev {
+> +       struct auxiliary_device adev;
+> +       struct serdev_device *serdev;
+> +       const char *pwrseq_target;
+> +};
+> +
+> +#define to_pcie_m2_bt_auxdev(_adev) \
+> +       container_of(_adev, struct pcie_m2_bt_auxdev, adev)
+> +
+> +#endif /* __POWER_SEQUENCING_PCIE_M2_BT_H__ */
+>
+> --
+> 2.53.0
+>
 
-diff --git a/sound/soc/qcom/lpass-platform.c b/sound/soc/qcom/lpass-platform.c
-index 1e4fd1396b40..e2e1a6992871 100644
---- a/sound/soc/qcom/lpass-platform.c
-+++ b/sound/soc/qcom/lpass-platform.c
-@@ -274,6 +274,7 @@ static int lpass_platform_pcmops_open(struct snd_soc_component *component,
- 
- 	switch (dai_id) {
- 	case MI2S_PRIMARY ... MI2S_QUINARY:
-+	case MI2S_SENARY ... MI2S_SEPTENARY:
- 		port_id = mi2s_port_id(dai_id);
- 		map = drvdata->mi2s_lpaif[port_id]->map;
- 		drvdata->mi2s_lpaif[port_id]->substream[dma_ch] = substream;
-@@ -303,6 +304,7 @@ static int lpass_platform_pcmops_open(struct snd_soc_component *component,
- 	data->dma_ch = dma_ch;
- 	switch (dai_id) {
- 	case MI2S_PRIMARY ... MI2S_QUINARY:
-+	case MI2S_SENARY ... MI2S_SEPTENARY:
- 	case LPASS_DP_RX:
- 		ret = regmap_write(map, LPAIF_DMACTL_REG(v, dma_ch, dir, data->i2s_port), 0);
- 		if (ret) {
-@@ -361,6 +363,7 @@ static int lpass_platform_pcmops_close(struct snd_soc_component *component,
- 
- 	switch (dai_id) {
- 	case MI2S_PRIMARY ... MI2S_QUINARY:
-+	case MI2S_SENARY ... MI2S_SEPTENARY:
- 		port_id = mi2s_port_id(dai_id);
- 		drvdata->mi2s_lpaif[port_id]->substream[data->dma_ch] = NULL;
- 		break;
-@@ -400,6 +403,7 @@ static struct lpaif_dmactl *__lpass_get_dmactl_handle(const struct snd_pcm_subst
- 
- 	switch (cpu_dai->driver->id) {
- 	case MI2S_PRIMARY ... MI2S_QUINARY:
-+	case MI2S_SENARY ... MI2S_SEPTENARY:
- 		port_id = mi2s_port_id(cpu_dai->driver->id);
- 		if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
- 			dmactl = drvdata->mi2s_lpaif[port_id]->rd_dmactl;
-@@ -442,6 +446,7 @@ static int __lpass_get_id(const struct snd_pcm_substream *substream,
- 
- 	switch (cpu_dai->driver->id) {
- 	case MI2S_PRIMARY ... MI2S_QUINARY:
-+	case MI2S_SENARY ... MI2S_SEPTENARY:
- 		if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
- 			id = pcm_data->dma_ch;
- 		else
-@@ -481,6 +486,7 @@ static struct regmap *__lpass_get_regmap_handle(const struct snd_pcm_substream *
- 
- 	switch (cpu_dai->driver->id) {
- 	case MI2S_PRIMARY ... MI2S_QUINARY:
-+	case MI2S_SENARY ... MI2S_SEPTENARY:
- 		port_id = mi2s_port_id(cpu_dai->driver->id);
- 		map = drvdata->mi2s_lpaif[port_id]->map;
- 		break;
-@@ -518,6 +524,7 @@ static int lpass_platform_pcmops_hw_params(struct snd_soc_component *component,
- 	int id;
- 	int bitwidth;
- 	unsigned int dai_id = cpu_dai->driver->id;
-+	unsigned int port_id;
- 	int ret, dma_port;
- 
- 	dmactl = __lpass_get_dmactl_handle(substream, component);
-@@ -568,7 +575,9 @@ static int lpass_platform_pcmops_hw_params(struct snd_soc_component *component,
- 	case MI2S_TERTIARY:
- 	case MI2S_QUATERNARY:
- 	case MI2S_QUINARY:
--		dma_port = drvdata->mi2s_intf[dai_id] + v->dmactl_audif_start;
-+	case MI2S_SENARY ... MI2S_SEPTENARY:
-+		port_id = mi2s_port_id(dai_id);
-+		dma_port = drvdata->mi2s_intf[port_id] + v->dmactl_audif_start;
- 		ret = regmap_fields_write(dmactl->intf, id,
- 						LPAIF_DMACTL_AUDINTF(dma_port));
- 		if (ret) {
-@@ -811,6 +820,7 @@ static int lpass_platform_pcmops_trigger(struct snd_soc_component *component,
- 		case MI2S_TERTIARY:
- 		case MI2S_QUATERNARY:
- 		case MI2S_QUINARY:
-+		case MI2S_SENARY ... MI2S_SEPTENARY:
- 			reg_irqclr = LPAIF_IRQCLEAR_REG(v, LPAIF_IRQ_PORT_HOST);
- 			val_irqclr = LPAIF_IRQ_ALL(ch);
- 
-@@ -910,6 +920,7 @@ static int lpass_platform_pcmops_trigger(struct snd_soc_component *component,
- 		case MI2S_TERTIARY:
- 		case MI2S_QUATERNARY:
- 		case MI2S_QUINARY:
-+		case MI2S_SENARY ... MI2S_SEPTENARY:
- 			reg_irqen = LPAIF_IRQEN_REG(v, LPAIF_IRQ_PORT_HOST);
- 			val_mask = LPAIF_IRQ_ALL(ch);
- 			val_irqen = 0;
-@@ -1064,6 +1075,7 @@ static irqreturn_t lpass_dma_interrupt_handler(
- 	case MI2S_TERTIARY:
- 	case MI2S_QUATERNARY:
- 	case MI2S_QUINARY:
-+	case MI2S_SENARY ... MI2S_SEPTENARY:
- 		port_id = mi2s_port_id(dai_id);
- 		map = drvdata->mi2s_lpaif[port_id]->map;
- 		reg = LPAIF_IRQCLEAR_REG(v, LPAIF_IRQ_PORT_HOST);
-diff --git a/sound/soc/qcom/lpass.h b/sound/soc/qcom/lpass.h
-index 78125048b064..4407996fb145 100644
---- a/sound/soc/qcom/lpass.h
-+++ b/sound/soc/qcom/lpass.h
-@@ -45,6 +45,7 @@ static inline bool is_mi2s_port_id(int dai_id)
- {
- 	switch (dai_id) {
- 	case MI2S_PRIMARY ... MI2S_QUINARY:
-+	case MI2S_SENARY ... MI2S_SEPTENARY:
- 		return true;
- 	default:
- 		return false;
-@@ -56,6 +57,8 @@ static inline int mi2s_port_id(int dai_id)
- 	switch (dai_id) {
- 	case MI2S_PRIMARY ... MI2S_QUINARY:
- 		return dai_id;
-+	case MI2S_SENARY ... MI2S_SEPTENARY:
-+		return MI2S_QUINARY + (dai_id - MI2S_SENARY) + 1;
- 	default:
- 		return 0;
- 	}
+Netdev sashiko flagged quite a few problems with these changes:
 
--- 
-2.34.1
+https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130-pci-m2-bt-rewo=
+rk-v2-0-922fcad88987%40oss.qualcomm.com
 
+Please watch over these reviews, I won't merge until it is all green
+with sashiko.
+
+--=20
+Luiz Augusto von Dentz
