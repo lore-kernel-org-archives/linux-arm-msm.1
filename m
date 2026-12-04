@@ -1,88 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796374698;
-	b=QoCXGD0UfVGSjy2hf8Z4vg6Zrs3A3HPZbiB1kndquH4K1Nm0kTmWApZOBFrdjs5VL3RC
-	 e2StigmyeE1uqv1AnTVdP0TJdnlE+qyOp7jFUNe9ZFmxQhdU1Nwgkh2atX07hUzrL86zz
-	 o3zLZ9EC26ra4qXp32sEuHGJHpb18UeNLWduxuJ82yCZ1LwQDH2NX4cnfgZFR5R8egjnm
-	 Hedy5isWXB/m+oYKlivuwMMhYUq8xfCx7LxDQt1XLMf/yd/4uz3JMhXgnmICVP8wFqwUg
-	 nq33CCnrKQHwUJxnNTH5YgSdHAsACvw0haX5EAkxs7mbSn8hsxEn6s+jqiyn6XjcRGQ==
+	t=1796374961;
+	b=MvrSw+9N/l5eaq8kHHd9JxULM/UaKH5wRYMJj82aBQsML/3Ex6LJQDguTdmdg2pTY7us
+	 aW4TQFmdf2laYK1HEcH9R28PPSCObvByX4Bke93rFrfm7OzqBw1dUrmg21LNG6Bq1nrur
+	 uGvmbNx+aT0g5oPb5fM2lCS4EoHmkgzYxBXFpSNyVu73oX7D9Na7IBpkEaxBRUI0r9vlA
+	 LNrniGYQctrBgSmgAD61qROU0VXvaxZo0oDMwiQ9IZzNbQ2wVMRUUapcfZSqt6jdJE1Bc
+	 KHdqtB/ex4Cpzqpr75RdwhM1vUS0OpDtZitvwA404NyafcKbCWRIH1xL9xdqlny/m5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796374698;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=LCe1L1faUZxFKtpK0iTqnW1/UEOLppZNMA7j0aWiyzQ=;
-	b=vI+Hiay7zjaBHwCnkfLootvQUt0tbpjwfXOVTyJ9NWkcwKtRBeXUQgHjbk7zV0SpqeVv
-	 qeg+6wl/s1lk29uAlUk0Od6ng1u+cLdsZK8Bh6e0Qjm7bihJTNghartOScQzvWpMfL80E
-	 UrwmihNeVX+CtjAy5TclbHH/Xp/mgy9s4TUvezbUzyhRUYqQIr7v+1vALkwrkIsTpuWOK
-	 /no4uzQo1t5/c9w0IG7A8gzTotxn+rYA2e+/TSqqXPIyPMXzp4K8Y9w3UlR0wxgAUYjpS
-	 JK4v9ZkrjK3p5XGKHPVaxjipLRqpXkWgTDi2HDCUzJsZIoJVfQ5h879m2mA7AXB4maw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796374961;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=v3x86IIc/eu8Ch3zavDUxVS9rPBG10ECEfYwCl4u2NY=;
+	b=hM5JJ730JgGk7vNrvjyMCWLMuXUkUnDNG9vJq/5deq+duZmo3FNIMtviDQ7NzayLpQfj
+	 hb4hlbuv+Iuh+nxlfpSCRnqLc8wqxgX8uZJlDlixLcdnIY0J5GYNV2yBtGWUW2Rx8omN/
+	 V4D6XD9gAN9n9DceJuPK0/Agtf+lgqrFtrieGNpsVnOjlvQNLZWlepZBs5J1FpojakDgl
+	 TeOFIocWdY9gVae/XQrnjz0TPCSUNduFIqSvBWPOdmVy94CEPT1nSgsRflJclzKhxsykq
+	 n64F357GtEvNY/p/8uY55QcOpd+05kZYMPUj0mLg01ZRdQ8Tv+54TXrfCajTdyeSdSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jRHNRYMv;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iIrZJT0H;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B283606A322
-	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 08:58:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B283606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12FC9606A33A;
+	Fri,  4 Dec 2026 09:02:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jRHNRYMv
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f03920c477so7076465ad.2
-        for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 00:58:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796374698; x=1796979498; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LCe1L1faUZxFKtpK0iTqnW1/UEOLppZNMA7j0aWiyzQ=;
-        b=jRHNRYMvKQ0LTNKb6lXXQHG+vWb5NaDCa5zuBuoRie5wbolokkPwZhSjvDi7q3xthF
-         eHIqzWfrK0kY/GNzivlsW++3PcBV+NYda3wFrHWukumtRK9gWwqUaskbM+cJPomSF7o5
-         m8c0t93yRErN8xlpRmhnrSBJU3eb7nzz8CjmeTfyo49iI9tR78HA0i5x0tyZ9wixq/e+
-         qMSOXytxQjGR9qxnUFmsoftO1fhg/il89xnDKYebrutSUNoHRi2kN569ASJ/QcRpUxRB
-         GrmFGuFlL35vzK6+ZN5bKX8eX+2EFkJaUkk+x0zgGQFmeayfU7G3HZRe5xWSbCzDAUov
-         CkZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796374698; x=1796979498;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LCe1L1faUZxFKtpK0iTqnW1/UEOLppZNMA7j0aWiyzQ=;
-        b=1EhiIxXJJ2NSGSliTQYX70uPYVMkENszrgfZHgMvkXdOzSFUQUIU/K4t0EP8Szbgtk
-         i4UUyVaZJ1l4omZ8Xrv0QB/OxYlCF/MpOFUHraYomfIVRd3VxonX607Yr7p9AjT54Vru
-         hkAzrVHqOny486xPDdzC71paxRtNErpLDCjw2SSqfKifNbkApIKntdmRGtq54NpgMZIX
-         yvY1+sU0i1koRQDEDo1PdfxwuS62yJLES8mJpeKi9EfkB15MsXNw0bzwt7DOu88RXfco
-         prixViEVJifWuU1JJqk4pB93Go0JVAD4XdwgWQW/Lra8moWvPZH6Q/begUkwyf60vvZM
-         4dkQ==
-X-Forwarded-Encrypted: i=1; AL+hErHcE6kKCyYhlbrPhSqCB8aKCBxzcn5iXqmdsnxZ4/G5v1BEYYxd9cSmD3MUOPWTjOdWBz/oi8c832QyiB+0@vger.kernel.org
-X-Gm-Message-State: APuU4Z9altOKoB5j/HOnfRM3NhKGCK1bJUlcRhb3iUaXefNxIJBCZ8WH
-	1XLI1MPBqMcWB1upOSoREOhiqVnLU+XWOFIZskQ47a7XCTUn070qNF0=
-X-Gm-Gg: AZFdTZejcNny0AjlVk5WZE0se4QI+PATj729KyluYfYHZ9gBdjn9GhmT/wqygAadcqW
-	uiNLTKj8TyQyfi+wbRnRjF/xKBpIun3VRRMWwM2dcpLZEwd1c64r/hPfWo1TtqXolj0TYZQEvOj
-	18LOwULk22gfcfz6FTCzTQS/63zagRdCcms7dt4la0k84Xny0etgR5UEUpRON3fy53fXbAJ8cl7
-	JzaKlOxJUYeKBbl854UQXiAyM4zQqmSHMS4FHsY4rUVElHlZxlGVBXNM7Fcw3o1Qg2a949s1gzG
-	z1gkbPxXEnUY1UQrUNNGNAfyYa4awTIzgMnfOVhBXxchklZqzmyTArClqrpdArYnsXnhsairGy4
-	511BgxiQKGEW7uC7ooGyVJJTAioRocMtlMnxRaCk1kJnfV3OZHif0HT9Roero+XWkHYnIA3yZtc
-	Y/OsRvJmToxScKfLzRyvMNhyo/yDAssltORRj4HiGb8DmB2779IGz/VNbu2a0js3luw2lkkeFkb
-	WmzHbp51uwB5npqXOxxTwk+uts/R8e0xyMv4BFK/4wDLlDdl7S9llIvqYfzR7Rf4vam7mflf9pM
-	c670IFWPTXP07Zj4lryx0L7VKeXL8nxelz7+wUguj4rPJrNL6Yt0vfHZn4GPkQ==
-X-Received: by 2002:a17:90b:4c4d:b0:3a8:59d3:5317 with SMTP id 98e67ed59e1d1-3b5e067af58mr1074367a91.32.1796374697712;
-        Fri, 04 Dec 2026 00:58:17 -0800 (PST)
-Received: from [10.1.1.198] ([71.212.222.246])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10d11sm8426300a91.6.2026.12.04.00.58.16
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 00:58:16 -0800 (PST)
-Message-ID: <564c699b-394e-4111-b603-004be2e415e9@gmail.com>
-Date: Fri, 4 Dec 2026 00:58:15 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iIrZJT0H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AD401F00936;
+	Fri,  4 Dec 2026 09:02:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796374960;
+	bh=v3x86IIc/eu8Ch3zavDUxVS9rPBG10ECEfYwCl4u2NY=;
+	h=From:To:Cc:Subject:Date;
+	b=iIrZJT0HRAf7jNaYYus0c6ZQO6gkcz/nDlkqftLLFa5rAVMO8gyhFrLU8L055JG7C
+	 fzcISHLncqGAb/mEIX9Wa4oZpcJxtcylcx/SGXp8F3FGEayDPHDpxd0Zd2f0zBVk9Y
+	 B7DYZBV63z1ggbuM71pdrbEx4JiNdSnUE+K3M4pr7cNFynss5EgZENxdTzC3EZ0ifl
+	 FTkUWdohP1v9Ut25S3Ato+JE16+NH6FHP6vz4Z6r+Y/VlVQ95AjT2EjV9Y+7q2yq8N
+	 l+GDRD1xsFw/Qu4TB6ogbcCToUKPOuZKdnWz8FJ9dV+PS6AzxgZ4C0X4D3hSk3c5Q2
+	 PocuUcjz8+S/A==
+From: Geert Uytterhoeven <geert@kernel.org>
+To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>
+Cc: linux-arm-msm@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	Geert Uytterhoeven <geert+renesas@glider.be>
+Subject: [PATCH] ASoC: codecs: SND_SOC_LPASS_*_MACRO should depend on SND_SOC_QCOM
+Date: Fri,  4 Dec 2026 10:02:35 +0100
+Message-ID: <65d4068e5d8fe3d201083e6a51585599c9906776.1796374706.git.geert+renesas@glider.be>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -92,68 +61,56 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
-To: Liviu Nicoara <lnicoara@thinkoid.org>,
- Thorsten Leemhuis <regressions@leemhuis.info>,
- Simona Vetter <simona@ffwll.ch>, David Airlie <airlied@gmail.com>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- robin.clark@oss.qualcomm.com, Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Xilin Wu <sophon@radxa.com>,
- Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- regressions@lists.linux.dev
-References: <dadc3866-dbad-4990-accf-c662a5bcf529@leemhuis.info>
- <20261202131230.26167-1-lnicoara@thinkoid.org>
-Content-Language: en-US
-From: Burke Cates <burke.cates@gmail.com>
-In-Reply-To: <20261202131230.26167-1-lnicoara@thinkoid.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Wed, 2 Dec 2026 08:12:30 -0500, Liviu Nicoara wrote:
-> When the external DP attach fails to enable ctrl_link (-16) during
-> .atomic_enable() and the connector is then turned off, the unguarded
-> msm_dp_ctrl_off_link() in msm_dp_display_unprepare() takes an EL1
-> synchronous external abort and the machine resets seconds later:
+From: Geert Uytterhoeven <geert+renesas@glider.be>
 
-Thanks for the report. That failure is in msm_dp_ctrl_on_link(), so
-.atomic_enable() returns before power_on is set, and with the patch
-msm_dp_display_unprepare() skips msm_dp_ctrl_off_link() in that case.
-I expect it to cover your crash.
+The Qualcomm LPASS (Low Power Audio SubSystem) macro codecs are only
+present on Qualcomm SoCs.  Hence add dependencies on SND_SOC_QCOM, to
+prevent asking the user about these drivers when configuring a kernel
+without support for Qualcomm SoC audio support.
 
-> From the disassembly of msm_dp_ctrl_off_link+0x4c, the faulting
-> instruction (b9400020: ldr w0, [x1]) is the first REG_DP_MAINLINK_CTRL
-> read inside msm_dp_ctrl_mainlink_disable(), before DP_SW_RESET is
-> reached.
+Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
+---
+Exposed by commit acff34eebdc26f81 ("ASoC: codecs: lpass-macro: drop
+PM_CLK dependency").
+---
+ sound/soc/codecs/Kconfig | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-That answers the question my notes left open: the A16 resets without
-a log, so I could not tell which access faults. The commit message
-only mentions the write to REG_DP_MAINLINK_CTRL; if a v2 is wanted,
-I will say there that the read already faults.
+diff --git a/sound/soc/codecs/Kconfig b/sound/soc/codecs/Kconfig
+index 6239de3afa5a4711..d3736e76d9eaf051 100644
+--- a/sound/soc/codecs/Kconfig
++++ b/sound/soc/codecs/Kconfig
+@@ -3026,24 +3026,28 @@ config SND_SOC_LPASS_MACRO_COMMON
+ 
+ config SND_SOC_LPASS_WSA_MACRO
+ 	depends on COMMON_CLK
++	depends on SND_SOC_QCOM || COMPILE_TEST
+ 	select REGMAP_MMIO
+ 	select SND_SOC_LPASS_MACRO_COMMON
+ 	tristate "Qualcomm WSA Macro in LPASS(Low Power Audio SubSystem)"
+ 
+ config SND_SOC_LPASS_VA_MACRO
+ 	depends on COMMON_CLK
++	depends on SND_SOC_QCOM || COMPILE_TEST
+ 	select REGMAP_MMIO
+ 	select SND_SOC_LPASS_MACRO_COMMON
+ 	tristate "Qualcomm VA Macro in LPASS(Low Power Audio SubSystem)"
+ 
+ config SND_SOC_LPASS_RX_MACRO
+ 	depends on COMMON_CLK
++	depends on SND_SOC_QCOM || COMPILE_TEST
+ 	select REGMAP_MMIO
+ 	select SND_SOC_LPASS_MACRO_COMMON
+ 	tristate "Qualcomm RX Macro in LPASS(Low Power Audio SubSystem)"
+ 
+ config SND_SOC_LPASS_TX_MACRO
+ 	depends on COMMON_CLK
++	depends on SND_SOC_QCOM || COMPILE_TEST
+ 	select REGMAP_MMIO
+ 	select SND_SOC_LPASS_MACRO_COMMON
+ 	tristate "Qualcomm TX Macro in LPASS(Low Power Audio SubSystem)"
+-- 
+2.43.0
 
-> I have not rebuilt with Burke's patch yet, so no Tested-by, just
-> confirming the regression is live on mainline X1E80100.
-
-A Tested-by would help if you find the time.
-
-One update to my earlier reply: Gianfranco Mariotti's v3, posted on
-2026-12-02, now covers this path too. Its 08/11 adds dp->prepared and
-returns early from msm_dp_display_unprepare() when the link was never
-prepared:
-https://lore.kernel.org/all/20261202234640.9379-9-gianfranco.mariotti94@gmail.com/
-
-That patch is part of an 11-patch series based on msm-next, and
-sashiko-bot raised an open eDP PHY question on it, so for -rc I
-think the small fix is the safer choice; 08/11 would then need a
-trivial rebase. The patch still applies to current mainline and
-drm-fixes.
-
-An AI coding assistant helped check the trees and draft this reply.
-
-Thanks,
-Burke
