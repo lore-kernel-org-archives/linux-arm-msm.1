@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796425550;
-	b=2/E03UPcHioijcjopa9mDLv6I4WFyPrc78Nt6wqNvgVwj1JhmW5nf27hMwNj20bffBIf
-	 +c11M1FlChd6i911EiL3ugEEKLmLoljsLE0xPrOl9/NPAfHvLT5Z4ZplB4TfM4pOxckXn
-	 sG659cP8etanewo0QVxvf/jsEZiQK41F9azdesala6EtPl5OhatsM6gYvZw4L8eZUI916
-	 jWrXta6JnZ+L2PTPgLoYrbdjZQSc8+UE9c0j9a80S47I2W3FrLtprf2fX6+HkzmAqGB7h
-	 w20Nu+oBYjlYjKSKQJ7AhRzwoBvedvDeo9IMRKPsjzBcTWrRnJh7OFtlRSXUY3+19tw==
+	t=1796425864;
+	b=KjC64E5DCUKjfo4WDzbfB/gx6qC2eypeYhENs6bDgoH0WwRSdnR44XmcWL6ligVXrLOI
+	 J/EreY67yZDb3N0n6IMuLvVMJEZlalaYRZYpT5aiKRFdIUJtosNI96ahFMcyr6w02yCnK
+	 8SlnEwmHpNRIEOFSroJ0nn+tGKGFLSGVsw0AAyk9uaKiuuTbB36yv8/KeBDB9Wja24qGZ
+	 llsYIB1E8Dlsdv2iDyKjlU+ukGPMQebVHxxcjgRc8hUe5qFxJw9tbGYIhRLLYGMN2tuUh
+	 rwK+Szs/1XbCH1+2GY0GkrxkEKlI6tPsgM2blFBzIR+mAQWWFU1cmxYeWSRBrVjuL1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796425550;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=D5isXzgBlMOpSKreptIIuWMoO7Hd5Wotb87Wz6UTARA=;
-	b=E48E6owwptx3HsXXAnrwq6KyVQHeD2ODlVD6SmVozJ8M5Gql4gfKL4n84p48t9DEQnGb
-	 UhbVt306Z6zlWVUeKyee/nRnDf4S5ePcLviiz/5/jVodho0EQ2jXyfl/oBjKAS48Myw/X
-	 swByIY2MNe8E8AJk2PHYJaIihvBR54ob0T0JAhyDRElWVMEqBP95Mi7201sMi/3Q2BusR
-	 qX6IIUIEZUm02ASwVDtemw3vy/S5bSOTLnaQuhtF0DhQdcv5IcWTYaRPa8ngN3KSPq0hc
-	 KifjWBV8Eob/6FlxReo4D0otNDYFhvgvw01LoqOOWFi6cGMBC83EMQhB/gt4G2ny3dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796425864;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ib9K51/2qrxf7Q4yv7l8DJayg6DdXjkDFPpX4w4dvb8=;
+	b=VhOTNohY+5U130hfMBCCvemznwMDCzOpaaShf3GpJIWfFwLAmhzDO2+USG5d/xgS7tc8
+	 fhdSmBxWtEDFrdAi5sTEVTG2f1d9bLXbsw2X3j0i5wVD4DLRXDDdop88DIcPMeWbg6FTR
+	 iyFzvJ6eMAOWQ6mc7FdzzIkhhhm7Pl5n175LZEDlQZhifTrI0o9gR3469Z1dldK7zDdv4
+	 eHqR3/nV4fkBRel2lJIuWETgd66M6/Lmh/8GHM3IN4lVZaweNdIuDy6qL0u+IX/Zb3QWJ
+	 atRN7YKoWi4yjMUHPBIclt8qgTu2CGSXoOmbQD0vHPecBdb/evHii7Y1iyPz3E5Gu2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NfTViAe7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jAVGWFdR;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D001A606A322;
-	Fri,  4 Dec 2026 23:05:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B839606A338
+	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 23:11:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B839606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NfTViAe7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E62041F0093B;
-	Fri,  4 Dec 2026 23:05:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796425550;
-	bh=D5isXzgBlMOpSKreptIIuWMoO7Hd5Wotb87Wz6UTARA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NfTViAe7p1+pQxYp1IZQAV6Kj1vjcXkjG4kTFkw7AdSt6YXJzjy8QIOYNfWhqgxXh
-	 Z9WwAcnUoy18OmcGO7H2l/cL65I+gjNY/M5pC0Tf0H0EvgZpsxRhT3bjcf19BjCFw4
-	 jcnS323KzRU+1chqlVJt4XIO1ecP/l2okJvsp/QMHyg+fiSpvjLIY6awohkzyM755F
-	 M8xHwyy7cuuFfkJh6u03ep16vgYipeuFrup7POMKr5srp/xOEHHR+1Dza3myZ/V6Mg
-	 2PwXNl531TNUo3KSCUe+NEHc8N5W9LbcFen3cGOSTegprpig048EQaCdfZA2+5rzhm
-	 GWIknxAMq/FNw==
-Date: Fri, 4 Dec 2026 17:05:46 -0600
-From: Bjorn Andersson <andersson@kernel.org>
-To: Fernando.Monticelli@cern.ch
-Cc: Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	ggo@tuxedocomputers.com
-Subject: Re: [PATCH] arm64: dts: qcom: x1e80100-medion-sprchrgd-14-s1: Enable
- PWM backlight
-Message-ID: <axNG73XE-r2u8bY7@zenbook>
-References: <20261130-arm64-for-7-5-v1-1-c67eb7f42a47@cern.ch>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jAVGWFdR
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4aa5833c263so1152921f8f.2
+        for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 15:11:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796425862; x=1797030662; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ib9K51/2qrxf7Q4yv7l8DJayg6DdXjkDFPpX4w4dvb8=;
+        b=jAVGWFdRRqYNZvA3EI3/3PCji+8CNydXCM++YCzrluol+ww9GgOvBHAblQ8G3YUZJM
+         HQuVin12KYlnObUHn6Tb1a8NelHvLrGAKiTStf8QzuoipdKDjfFaF83k2LYxQtBUCUc9
+         xRXWUXLTkY6Fn8nVD5tUCW3xryBaSoMnYi+RmQIoriwmQNZNOKMnEND4lLas/rcta9GJ
+         bqFvSXldnvrG6RKQQLWbWLXcpu4I/CrLICvwBmdflWabeWGNrCdymFXLPUs0DzCgiVa1
+         CDjBoDuZ+tCFY95TwVIZjx9rY7Gs1SZ2MLHqM/+uK/66Q9RR0wMLqSdKGMiA6oF5mzjJ
+         oItg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796425862; x=1797030662;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ib9K51/2qrxf7Q4yv7l8DJayg6DdXjkDFPpX4w4dvb8=;
+        b=CryXHEfOPxq8Ln95sngjOkv0XyqG3xbcTFeHwV9BkwlD13I28yJZ0J6HGIyFdypPvD
+         zO0993aHWHLu/z4gCiRPlcgX8RENZWYREjikLE/vB2GF5yDRp9cRT3gPwBisC//DN6ZX
+         kPCw6qAoEX/EUUgXs9eDEc3nZm85Pijyex2SUSqGNIVAzrWiSMjSoyeq+o/pMUku8r7C
+         cy7ujaCZJjXGJn10yHcHKq2AmaeUyYfjQCP8fJx1w1lZeBNUKWNbrLIP+equRzOrDfrx
+         XFCW//2PmkHBmiS9qc9VrF3j19c1c5FF3Pwx84igJIU31hCwFZ/I7v+jstOqC5v5HV/y
+         jDMQ==
+X-Forwarded-Encrypted: i=1; AL+hErEoRvP8sb9HJmEX8dj/2gFqfLMjChL7OZMkWBhL5Jg+TWM3wzQ5qv8JykQYKPJ986diiOGQgUZPDmCderpB@vger.kernel.org
+X-Gm-Message-State: AB4q+uGGUb76bU7VMbRH2d7bD9HqGBThzzZRROYm+3t65CYT+iFIIUft
+	QlJA9SNBtLNf6mvLA/B6MYS9Oq+GtCm5kv5FX/j8eCaSQUZfJVrwjGgr
+X-Gm-Gg: AZFdTZfNaOYKrOXqDhngli1IJg5cBHPyXtZoaYjDG9TOBbADFigJDV1DCUhyP/3aXPj
+	urzx9CzSkPJ0saK/lG/9HxnhqvLWfHQaE+R7NnBMxrh0f+Yq/IP0Ucx3uOXlhfC+CICUhjN+mJE
+	YdKR4LH4OesiRQqdyxYIvhyc0274EEbaQXCi8KHNd/ajztI7LZNXTAtnwBrDMl12H94uQlN1Eze
+	TwpZwNXCCRHU0ncsmN8ZzDrtuqYPksFacuHsAp2ziteBEhWC7omPLXnjSzuTld4gxnc5iH6a4S9
+	MrFTuJbZe/kJDS3Vuxza+juB1V4eQPVekMu0RdCiDy2sTupQMpFZRV3IbWobAqVAbyhgbk+OpQu
+	0q6uh/Y0yYqT+k4BJvwiH348+FBefWijYB2qWXw+YYDg8fw9TBX3priAMw77GFvHvNMlCPJ9kIY
+	bbZc/FI5gbemu1OarCmyhGXxuymyZXsrfkrnsI4rfGVzkhfCvjUgT2YRia0f1JFTaLycuBycaDE
+	mXJ5izRJsTzsHNKEaoDvhpyHUGY9cBnfGpHp2B9norsro4YwVP+CdXoeYvX7AR4t836UNmF/lqd
+	ElVpoUVGMWaYFpCvL/h0oeZ/gE+KkkOAZWTNHcq/fHYkBvBTgWkpLRxayHqm0exMgvEZ2V1m06I
+	+
+X-Received: by 2002:a5d:5888:0:b0:4ad:d65:aaf9 with SMTP id ffacd0b85a97d-4d1ecde3293mr6458783f8f.56.1796425862407;
+        Fri, 04 Dec 2026 15:11:02 -0800 (PST)
+Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302b0c9sm7707857f8f.28.2026.12.04.15.10.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 15:11:01 -0800 (PST)
+From: Vladimir Bely <vlwwwwww@gmail.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 0/2] drm/msm/gem: defer shared GPU VM teardown until last VMA user
+Date: Sat,  5 Dec 2026 02:10:56 +0300
+Message-ID: <20261204231058.699120-1-vlwwwwww@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,136 +104,46 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130-arm64-for-7-5-v1-1-c67eb7f42a47@cern.ch>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 02:40:09PM -0300, Fernando Monticelli via B4 Relay wrote:
-> From: Fernando Monticelli <Fernando.Monticelli@cern.ch>
-> 
-> The CSOT MNE007ZA3-2 eDP panel used in this laptop only supports
-> brightness control through its PWM input pin (DPCD 0x702 = 0x81:
-> BACKLIGHT_BRIGHTNESS_PWM_PIN_CAP set, BRIGHTNESS_AUX_SET_CAP clear), so
-> the DP AUX backlight that panel-edp registers ends up with
-> max_brightness = 0 and brightness cannot be changed.
-> 
-> The Windows ACPI panel configuration (\_SB.GPU0._ROM) describes the
-> backlight as PMIC PWM on PMIC index 1 (pm8550), bank 3, 9 bit, 2 kHz.
-> The PWM input of the panel is connected to pm8550 gpio9. Routing LPG
-> channel 4 to that pin through function "func1" does not work on this
-> board (the panel stays dark at any duty cycle), but routing it through
-> the DTEST1 line does. The backlight enable is pmc8380_3 gpio4, which
-> the Windows display power sequence drives high and the firmware already
-> leaves high.
-> 
-> Describe the pwm-backlight and wire it up to the panel.
-> 
-> Tested on a Medion SPRCHRGD 14 S1 (X1E78100, BIOS 1.04): brightness
-> keys and the GNOME slider work across the whole range, and the
-> backlight survives suspend/resume.
-> 
+On GPUs without per-process pagetables (a2xx-a5xx), all contexts share
+priv->gpu->vm, so tearing down the GPU VMA in msm_gem_close() breaks
+other users of a shared/imported buffer.
 
-I already merged
-https://patch.msgid.link/20261025-medion-sprchrgd-14-backlight-v2-1-bf2979485ec2@se-rg.io
-but your change looks a bit more complete.
+Patch 1 defers the shared priv->gpu->vm teardown to msm_gem_vma_put()
+using explicit msm_gem_lock()/msm_gem_unlock() so it backports cleanly
+to stable kernels.  Patch 2 converts has_vma() to guard(gem_lock) on
+msm-next.
 
-Please review the current state of linux-next and submit incremental
-changes as necessary.
+Changes in v4 (addressing Rob Clark's review):
+- Patch 1: use drm_gpuvm_bo_find()/drm_gpuvm_bo_put() in has_vma()
+  instead of open-coding the drm_gem_for_each_gpuvm_bo() loop.
+- Patch 2: add follow-up patch converting has_vma() to guard(gem_lock)
+  so Patch 1 stays easy to backport to stable trees.
 
-Thank you,
-Bjorn
+Changes in v3:
+- Use msm_gem_lock()/msm_gem_unlock() in has_vma() instead of
+  guard(gem_lock) so the fix builds on v7.4/stable trees as well.
+- Fix the commit subject in the Fixes: trailer.
 
-> Signed-off-by: Fernando Monticelli <Fernando.Monticelli@cern.ch>
-> ---
->  .../dts/qcom/x1e80100-medion-sprchrgd-14-s1.dts    | 40 ++++++++++++++++++++++
->  1 file changed, 40 insertions(+)
-> 
-> diff --git a/arch/arm64/boot/dts/qcom/x1e80100-medion-sprchrgd-14-s1.dts b/arch/arm64/boot/dts/qcom/x1e80100-medion-sprchrgd-14-s1.dts
-> index 9b599917c15a..b161c98ba219 100644
-> --- a/arch/arm64/boot/dts/qcom/x1e80100-medion-sprchrgd-14-s1.dts
-> +++ b/arch/arm64/boot/dts/qcom/x1e80100-medion-sprchrgd-14-s1.dts
-> @@ -52,6 +52,20 @@ wcd938x: audio-codec {
->  		#sound-dai-cells = <1>;
->  	};
->  
-> +	backlight: backlight {
-> +		compatible = "pwm-backlight";
-> +		pwms = <&pm8550_pwm 3 500000>;
-> +
-> +		brightness-levels = <0 2048 4096 8192 16384 65535>;
-> +		num-interpolated-steps = <20>;
-> +		default-brightness-level = <80>;
-> +
-> +		enable-gpios = <&pmc8380_3_gpios 4 GPIO_ACTIVE_HIGH>;
-> +
-> +		pinctrl-0 = <&edp_bl_en>, <&edp_bl_pwm>;
-> +		pinctrl-names = "default";
-> +	};
-> +
->  	chosen {
->  		stdout-path = "serial0:115200n8";
->  	};
-> @@ -997,6 +1011,7 @@ &mdss_dp3 {
->  	aux-bus {
->  		panel {
->  			compatible = "edp-panel";
-> +			backlight = <&backlight>;
->  			power-supply = <&vreg_edp_3p3>;
->  
->  			port {
-> @@ -1084,6 +1099,11 @@ &pcie6a_port0 {
->  };
->  
->  &pm8550_gpios {
-> +	edp_bl_pwm: edp-bl-pwm-state {
-> +		pins = "gpio9";
-> +		function = "dtest1";
-> +	};
-> +
->  	rtmr0_default: rtmr0-reset-n-active-state {
->  		pins = "gpio10";
->  		function = "normal";
-> @@ -1103,6 +1123,16 @@ usb0_3p3_reg_en: usb0-3p3-reg-en-state {
->  	};
->  };
->  
-> +&pm8550_pwm {
-> +	/*
-> +	 * The panel PWM input is on pm8550 gpio9, which LPG channel 4 only
-> +	 * reaches through the DTEST1 line (the func1 path does not work).
-> +	 */
-> +	qcom,dtest = <0 0>, <0 0>, <0 0>, <1 1>;
-> +
-> +	status = "okay";
-> +};
-> +
->  &pm8550ve_9_gpios {
->  	usb0_1p8_reg_en: usb0-1p8-reg-en-state {
->  		pins = "gpio8";
-> @@ -1114,6 +1144,16 @@ usb0_1p8_reg_en: usb0-1p8-reg-en-state {
->  	};
->  };
->  
-> +&pmc8380_3_gpios {
-> +	edp_bl_en: edp-bl-en-state {
-> +		pins = "gpio4";
-> +		function = "normal";
-> +		power-source = <1>; /* 1.8V */
-> +		input-disable;
-> +		output-enable;
-> +	};
-> +};
-> +
->  &pmc8380_5_gpios {
->  	usb0_pwr_1p15_reg_en: usb0-pwr-1p15-reg-en-state {
->  		pins = "gpio8";
-> 
-> ---
-> base-commit: dde0308a2f8867806a444df1fdd7e685b1c56d5b
-> change-id: 20261130-arm64-for-7-5-caecf7bd4bed
-> 
-> Best regards,
-> --  
-> Fernando Monticelli <Fernando.Monticelli@cern.ch>
-> 
-> 
+Changes in v2:
+- Re-check vma_ref after the unlocked dma_resv_wait_timeout() and again
+  under msm_gem_lock_vm_and_obj() for both priv->gpu->vm and
+  priv->kms->vm.
+- Re-check dma_resv_test_signaled() under the lock and loop on an ABA
+  vma_get/submit/vma_put cycle.
+
+Link: https://lore.kernel.org/linux-arm-msm/20261129090012.183245-1-vlwwwwww@gmail.com/ [v3]
+
+Vladimir Bely (2):
+  drm/msm/gem: defer shared GPU VM teardown until last VMA user
+  drm/msm/gem: use guard(gem_lock) in has_vma()
+
+ drivers/gpu/drm/msm/msm_gem.c | 58 ++++++++++++++++++++++++++++++++++-
+ 1 file changed, 57 insertions(+), 1 deletion(-)
+
+
+base-commit: dca2f1b25860f8caa0406f858e76a3a21671a012
+-- 
+2.43.0
+
