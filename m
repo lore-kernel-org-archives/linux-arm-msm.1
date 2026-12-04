@@ -1,73 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420016;
-	b=AINHeBPKrH05ocsO9Id4GWPBK3f3EpeNJLUmWfkOfiRtTW1+Ip+QOryd8jK6OMR4uwrx
-	 cCZJ+wsLftcqp36fRcxg+0J0kPHbSHZpQ7G3n7I4Pdb1fN3EryDbFYage8u427qGoxAJI
-	 xFzCvx145iQE9FjwtEYO0LuXLyZb1jgy/3kLVFZOJBUpxghdGS5F9ebxMaodP4gM9fWBl
-	 g7Ba0jcf469jYxCU+AmnsdmLUKQaNz7eIOJjCdzN3uK2D0ijgy13ta+cfNYdMh4WNmO82
-	 a/FF0nAj8bygw0p+K3rHZWIIXlOZaKoYsPEZv7hT8VDx+l0L5UzCUuxM0gJwlYBviyg==
+	t=1796420410;
+	b=XAVuD5SfPo8nadS+XlnYAfn99EdTxP6ZToEyRrKwabDlx2Df9V6mw9/T3eQUGZz6ZtC7
+	 BkyKUxSP0xrBvxY0CqdLNyg5Ah+OgLtNWXm0EZ2rXXnuLEs57OQdTbGwdm37AvG1ZCzgJ
+	 yRjnmMmLQVzGK/Zn34/a3CO9LhASBEKwu1DOUypecQ3VeDwjXxbxbt+63YP5krPZ+DBK+
+	 i7rmxtOvrZYoIgeterRKkqeK4I502rOYYaORBIWc4EzG/JhrQCeugoK0S6sgoFZzS4XA/
+	 MkiKA1q1s6PXWMIXMessYsrlDkEv3R/EL5UrC15ifmti5Us6PjyEhA6R3cbsc5yZoUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420016;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=WBHznRnSictzzAu91Cr6O4fsRqn8mnCK6B+zZGNFn6s=;
-	b=cL8dhovDNp7GaPjuE5RKdW2zYetsu98/O/gkP1RNhTyX6MqUk1EVqnrIVzQ8GFuHKrov
-	 7ogHdSUJ5N0o0RsLo50V9jayrBeZ1NVd2VAPND/u0SWxkMTp39eTv2FbycL263jBpD61v
-	 gqLticJ0g+R+WejVrXx+ItuL/7IrRKnrwV6zQdJ34xStyGYhVGhud7Vtw5YN8XuQk5chl
-	 YPK7Ik+MWGqMBlo0LUw1PNUOuMy8fKl0NEFZOoe2PWW+U3Br9sEucLM1xXEAQyDdi6pCg
-	 Lnb/A4i1D1zEpa/p0YKBLTVKE+vEgwasaKuvff8M7ZEQMLq939rPKR6iZoSYc1ZSCbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420410;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=i7vZvb99+FRkr9aN4nergsB5nqwUkzRUE8qvBMZ+14U=;
+	b=wNn5GU0fefsTmr3ZdZ/7j1fZoiIpH6t7z6AGr2ysVMGnjAzgqPRsVygOSSwJJdCLIE83
+	 ekWmpkAvilhAPJb26Sb9jkwNkuOQGcasj++fNNKgyW/QqueQq4Fo31WuDrD4/EB6Opoc9
+	 ionMUOTn/zvvSKqYL4YIszECAK45YAmq+llfilHbrJ44JZPLbQLyTj6bE9VIW9s6ec20k
+	 RoEkq9GL878KrcnVrn2Ppa0sUR3lHr64YmU/y36v+CNTeL/WE9xY185n6TWgQpdXmPxkr
+	 OSIVC0/sb895tKDP6t7/5m+BuCd9Zj8x98cIpQRDSw6bmgmDvLWvvH7j3xFhR2f5SQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Hi2G7haG;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YZPMqJ/Y";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD36B606A322;
-	Fri,  4 Dec 2026 21:33:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD36B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9140606A680;
+	Fri,  4 Dec 2026 21:40:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Hi2G7haG
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 405D8C026DC;
-	Fri,  4 Dec 2026 21:33:46 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 3D15D603C4;
-	Fri,  4 Dec 2026 21:33:34 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1C8DF11EA1941;
-	Fri, 04 Dec 2026 22:33:25 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796420009; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=WBHznRnSictzzAu91Cr6O4fsRqn8mnCK6B+zZGNFn6s=;
-	b=Hi2G7haGSdG5mnYkUTbMARJa/pIoSdF8n9KkGuwTT4DQEap/GNDWb9hkyg8Tx+pidyOtHB
-	Zfkewh6RUccYqYS59LELjqRwB3EKNPgLaqqSXr7sISihkFYy30I6X3Ozn392OYgeVl0p+5
-	TcI8lx1GZxKnATwGpeyixAXOgyLIO2CklQU42ZLE2oSzvvaFMoYyKcQ5Rzt+x8K+i5XNhM
-	clbJ5KxxHLXNLDMEVpIkDqzMWDAXLs5rCnsa6EKE10RwMcnIAoo9nnJMSYbUui4Sq0S8ds
-	DzFzNBX7cNrw1p1h+zr79N20tobbIiQy1I3J0lrI6bnXUue9Z5YtuEpL9MJrDg==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Richard Weinberger <richard@nod.at>, 
- Vignesh Raghavendra <vigneshr@ti.com>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Christian Marangi <ansuelsmth@gmail.com>, 
- Sricharan R <quic_srichara@quicinc.com>, 
- Md Sadre Alam <quic_mdalam@quicinc.com>, 
- Boris Brezillon <bbrezillon@kernel.org>, 
- James Hilliard <james.hilliard1@gmail.com>
-Cc: linux-mtd@lists.infradead.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261108-submit-qcom-nand-child-probe-errors-v1-v2-0-4a8704cbf7b4@gmail.com>
-References: <20261108-submit-qcom-nand-child-probe-errors-v1-v2-0-4a8704cbf7b4@gmail.com>
-Subject: Re: [PATCH v2 0/4] mtd: rawnand: qcom: unwind failed child
- initialization
-Message-Id: <179642000570.1379194.9641439270893335662.b4-ty@bootlin.com>
-Date: Fri, 04 Dec 2026 22:33:25 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZPMqJ/Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1C9A1F00936;
+	Fri,  4 Dec 2026 21:40:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796420409;
+	bh=i7vZvb99+FRkr9aN4nergsB5nqwUkzRUE8qvBMZ+14U=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=YZPMqJ/Y76Mzq0sb0eVS1Vwz7qyrM0ONqUGup9XWH6IWmBSQC6geC5/fqmOXw8bwv
+	 kmqyuB+QabxOQNDmggZv9Ma5NpxZHxtjnf+nJUO8uLBZMzCBgAO6msoSDwT10f2hcp
+	 iKRgLw3JbzOEJNSXHvNW0pALbRv6o6uSX0bvWwUnKX3uv53quvVQcFnRbXwl+JwqLO
+	 MNvyJMYusi011n52EXk3cpCEbOIFyDyPOuDPhZKFAy91YHA9TiUrIz28UhjxierhG5
+	 VhCbogqgAMEPaXCK2PrcT9DyMxT1FFrfwlVu1c4nPnpo3tc3et57y7JsEj/+tlsmou
+	 9kZWw6ag8WHag==
+From: Bjorn Andersson <andersson@kernel.org>
+To: Linus Walleij <linusw@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Christoph Rudorff <chris@rudorff.com>
+Cc: linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: (subset) [PATCH v5 0/3] MSM8916: improve gp2ap002 proximity sensor
+Date: Fri,  4 Dec 2026 15:39:36 -0600
+Message-ID: <179642032015.1328189.16713670076198738038.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261106-iio-light-gp2ap002-v5-0-070631a7252c@rudorff.com>
+References: <20261106-iio-light-gp2ap002-v5-0-070631a7252c@rudorff.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -79,35 +73,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.14.3
-X-Last-TLS-Session-Version: TLSv1.3
 
-On Sun, 08 Nov 2026 15:42:07 -0700, James Hilliard wrote:
-> Keep the shared BAM transaction usable when resizing it fails, validate
-> the boot-partition layout before publishing a chip, and propagate child
-> probe failures after unregistering any previously published chips.
+
+On Fri, 06 Nov 2026 10:33:25 +0100, Christoph Rudorff wrote:
+> Samsung J5 is equipped with GP2AP002 proximity sensor.
+> Unfortunally the driver wasn't working, no irq received.
 > 
-> The first three patches fix layout validation, allocation failure and
-> controller-wide probe unwind. The fourth scans every chip before
-> publishing any MTD devices, so initialization cannot race with I/O
-> on an earlier chip using the shared controller state.
+> According to datasheet page 8 "Recommended external circuit",
+> it got tree pins to supply: vio, vdd and vled->leda.
+> 
+> It missed to power up the LED.
 > 
 > [...]
 
-Applied to nand/next, thanks!
+Applied, thanks!
 
-[1/4] mtd: rawnand: qcom: parse boot partitions before registering MTD
-      commit: 484f2e4311d61012c9daab1cbe2f2eeff00078ce
-[2/4] mtd: rawnand: qcom: retain the BAM transaction if replacement fails
-      commit: 2b20d0bcd1905cd02490e0dc18b58e975f5c2ed5
-[3/4] mtd: rawnand: qcom: unwind registered chips on child probe failure
-      commit: 3baa03774a8e8a0d353646f1906646ca25f2a7f5
-[4/4] mtd: rawnand: qcom: scan all chips before registering MTD devices
-      commit: fca4c786a78430ee4af189e71f173925e2997f65
+[3/3] arm64: dts: qcom: msm8916-samsung-j5: Add proximity sensor
+      commit: 21003f56f6e6bda6bf7e172563876bc36eb2e41e
 
-Patche(s) should be available on mtd/linux.git and will be
-part of the next PR (provided that no robot complains by then).
-
-Kind regards,
-Miquèl
-
+Best regards,
+-- 
+Bjorn Andersson <andersson@kernel.org>
