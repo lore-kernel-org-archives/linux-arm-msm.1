@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413354;
-	b=SASluNrcjzRrR0FxtnGIBT2JIILRsCkiAMhIi9PbZ+pIv8dR+gKR8X3CYyo501DO/YfL
-	 oWgveif8VEaem8uU5zGgmdbCjq7MUNkuToicK/PIIRlVi0LK12s3iwHAnC7ps6o5v2HmQ
-	 l4k72rV8FIOy+9nyKq6zQEnG3+pg40PgZ1Nlp+xzexyKhartlwOuNg0mh1aqT+x2E25Ev
-	 dRqvcsIMm1V9b5U2o/LEukaccVCWgXi1kItSlmGTO2PY8XpilEE8Fph6DCh7m96LmlV5x
-	 MEgREU3ZBtanmFkPAkRCto6wd1/TX4gXrtAph1rCg/z/0w5sBkYVWJk1ddZHGonF8Ig==
+	t=1796413355;
+	b=43T8R7B9UHEcbipf/z1GQBTx5Z+fn7PY81DloV0+TiEXQwwn8v4AeOMfmU4FGnSuYUYw
+	 V/Ok3ri8KxREwmtvs0wt72poqfsdHzZGpGdnhIiMZMZLQlv86E1Gf9ElPQ7i9NWWGGXZ6
+	 i89l9TH6HM6rHRt2x1FsxnlChgKr9/9c7pLV9Kh19kZWbWJq/zKXx7uMAewSGPHglFAoQ
+	 bcM7ToevNf1H6JWOH5os6sKxP8wFb4TYuXfSWqnMJfKqYe+cjQv/HOoqZjCmhWnCOzEvq
+	 JiRywx73Dga8u3GN9rj9kXXsw2ovBzJ3NbJsz6LJGQ3Oun23GlD8k3IVaQVxubbOVeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413354;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413355;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=KFi+bFuMudPE/173iE6fQZWOiG7NrFO0x0IrE7O9cPU=;
-	b=nlHwNue6BfgzuS71qEON4CK8loomfFbVIQ2mT03FxPDI9trOIZa7MdZU/2tzD0MH8d9L
-	 Q2+SqFZr05P1c/qDa1iiD3hQYhqN4Uz20ePn1TXO2VJ4rhndQdLDLIo+lDIf0Tr2qCF6s
-	 aEhKxKBi1u9lgOC9OWbI3hAtCGAywNWQPuZTNgMfix0E0ijYQMW3GjBEh4DIbgpQPW8kD
-	 VdM5/n4urBhw5+95ToSYSGroQlNbdcoyIH6or6JmhIH/Z7kpY3q+CgQRJTCv9B8GYW4hl
-	 EhM7NDrsS80uv7Yae3wLJIn7OKDeMI/6rYkFQh24NOrFIiFOG97xBAqrsVd8002xd8w==
+	bh=Z1tmF6zw5dm4gbZsH/utuSWpdzLYCvUZacjJMwS6ZAk=;
+	b=inskHaHXyD9I8TLQBfFaA74fAbXN3Uydn1EsaiAYSQ3d+p2b9oMvu0dfd2IGxYiNtZYj
+	 N9S8oJVMFetka0EQTax2VatkVEZwB2y1+pZOONAuoXdWe5C6AKFu6WjYgAgj+sVIytPd6
+	 WMC5dvuzQjcsxQQcExbgjbJYuBQAHJVLQmQtVYSOrfUGCvvWPQiFPBwffiW6vqWi0ldUZ
+	 H1lgplDw2bVZsefjwqUN/XjH+qF+m9TsKbJYygpzNIm4y0sljfIlrjpW99nYiqTk1XZ3R
+	 vu24oNU1s1gN9yV0SP3zRrks9nMkNsQFxvMwe3I1g9SEPek2iwX4Bwg8BAhr7S7kdMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQ9hOtYH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsidOt72;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE775606A699;
-	Fri,  4 Dec 2026 19:42:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8921960A261F;
+	Fri,  4 Dec 2026 19:42:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQ9hOtYH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6FFE1F00A06;
-	Fri,  4 Dec 2026 19:42:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsidOt72
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5A521F00A1A;
+	Fri,  4 Dec 2026 19:42:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413354;
-	bh=KFi+bFuMudPE/173iE6fQZWOiG7NrFO0x0IrE7O9cPU=;
+	s=k20260515; t=1796413355;
+	bh=Z1tmF6zw5dm4gbZsH/utuSWpdzLYCvUZacjJMwS6ZAk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MQ9hOtYH33r8IOVTsYDvGItryOiSQG29qGnCViEJICepxWINPjKGPBOrlja3qomiu
-	 UxeNnRTacg8f8VYWOuiLlrvx0udknJx1wn7m+D0QBA21ISQdWwS5yvIosT5lm328fG
-	 g/QaLEFw8qwL3FDamCALCFuPnZchT5uxmTcjf3+zGoW3UOqglFVwb3gbY/0TgBLEON
-	 nIL5RM/JokW2Mf53fW518xCshW3z219QBvSSQK7xH+Vto8CDxElgG4fRdd0R0fNfvP
-	 NzHFxuFjqjmxA3CemdVG+tQ5KiX+8+ciN6E794dZ0oYamshZMBNA8UYWiuUl+kDtG+
-	 WFhtCOroTKDmA==
+	b=RsidOt72LvRBFZOvF0mBJJ5GeOtxGvbP30c7d425dWovEUfaRdK+UQQnEQaB87BZ/
+	 60lshAlAD3akkQ49sQ6Th8Fzg0X1hWTccEuTTM9kg2zBoH6CgXJJQfTTXYDimgMuj8
+	 3dDIgFqeoLQKzuptEfhz631KZhXAn2jmmBKLlos0EuoHyHqM89h1eZtmct1MmPJQ66
+	 bDy1R9zOs+jPmYZqKL7Lou04BItEHYFQmIlZ60nsiHlndMqRerO0f7J2z9vXppEGkc
+	 TRDPDdotHcSxMAuvLkWaKIW5J4wjdSPizanCi7inDVmewTJryNSD3IpUx0gkj4jIyO
+	 lscD1n4S7uNuQ==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
-	Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>,
-	Chris Lew <chris.lew@oss.qualcomm.com>,
-	Fabricio Akio <fabricioakio@gmail.com>
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Juerg Haefliger <juerg.haefliger@canonical.com>
 Cc: linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] soc: qcom: smp2p: Reset the last values only when the remote restarted
-Date: Fri,  4 Dec 2026 13:42:09 -0600
-Message-ID: <179641334354.1124094.1492818239534262733.b4-ty@b4>
+Subject: Re: (subset) [PATCH 0/3] Add HP EliteBook 6 G1q support
+Date: Fri,  4 Dec 2026 13:42:10 -0600
+Message-ID: <179641334345.1124094.12462324213893022320.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261125-smp2p-ssr-reset-v1-1-ed442ed77950@gmail.com>
-References: <20261125-smp2p-ssr-reset-v1-1-ed442ed77950@gmail.com>
+In-Reply-To: <20261013-add-elitebook-6-dts-v1-0-f22e67fc7f9d@canonical.com>
+References: <20261013-add-elitebook-6-dts-v1-0-f22e67fc7f9d@canonical.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -67,21 +69,20 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 25 Nov 2026 23:50:23 -0300, Fabricio Akio wrote:
-> Once the SSR ack feature is negotiated, qcom_smp2p_check_ssr() clears
-> last_value of every inbound entry on each interrupt. Every bit that is
-> set is then reported as a new rising edge whenever the remote signals
-> anything: on the SDM630 ADSP, stopping the DSP raises its ready and
-> handover interrupts again.
+On Tue, 13 Oct 2026 16:40:55 +0200, Juerg Haefliger wrote:
+> This series adds initial support for the HP EliteBook 6 G1q laptop
+> (SKU B16TPAV, 32GB, WWAN), based on the Snapdragon X1P42100 SoC.
 > 
-> Clear the values only when a restart of the remote is detected.
+> It's very similar to the existing HP OmniBook X14 but comes with an
+> additional built-in fingerprint reader and Ethernet port, so the DT is
+> largely a copy-paste from OmniBook.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] soc: qcom: smp2p: Reset the last values only when the remote restarted
-      commit: 954c2b1bbd77ffe4777f664931f65b00a8362b59
+[1/3] dt-bindings: arm: qcom: Document HP EliteBook 6 G1q
+      commit: dce39a27ac5235ffa17e815778bc7b58bd9a1a80
 
 Best regards,
 -- 
