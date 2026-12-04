@@ -1,61 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.46.171.57
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796427434;
-	b=zHdSi2fsb7MC2nwA36KkwfKyqHxOzoAOIRxx5LEPzBngDOxOtLVTkPqBBT9lnGUtoEBC
-	 2xx5mX1qUvcgnsyy8RrFyvUhAD1tiUj73FHpu7Kslr1ugX15y+3Xm1n50nTm/gF0cwC5B
-	 m5ORSOEtAtudKQedrfT47eMiBxVjqHUC4yUElKSTQcGxfCuCjXdbcgJkyHVaoMjkwrMx3
-	 s5cGSDNJLVsEaYn3IYiv9fZGkjmLtAiLGI5F1VAbyWPzuSvQ4PBBqBLFfBY05AkowOOXV
-	 aO2hwVyb98iNWdMTk0Z0OSj5qzU6AkBQM6Pxi0T5kx87Fs/cNag/sqYJ0595gya+VMQ==
+	t=1796427620;
+	b=pAN8kNztASU5zGFeTUQmtoxwWyQikPBvIBw2/x/rwtxhSpR8Uck/aHRwLNa0zkyKg6lG
+	 d7UO8HAHJX4knFIr65K+309p0GK0FFGea7nYsanp87KC94PEDVPg2VgakOg5FgkbRKX44
+	 nwHjiScWRtZO7GjW9xYR/Xw9xRq0Zi4xvym8+IBou9yYDY6Lgh5XkFXrBsZykLJhAj8f0
+	 ZtO+P3njm9ZhPCrEirjmUZYh2WY8GDD6gJm9ABQL+UMwWEkdAX+h2yuXUgMeYm1P3/0Tc
+	 +L5zsCTtG+RYcN6ajNr812SqlthewnqMr6r4p2AkygB+YnAZknbrqjeJuwgLjqU4Mew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427434;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=jwJtflRK/0zkPaN34mwgsE01BgMHJJDKzs6GQG8oEUU=;
-	b=PE6cYauwSUgDwws3v/tDO9HoJ0DBloeXauEzu+/FhUhQu/TaD+IPc39RjSMQvmrH6KdS
-	 GcOE3v6Ht9N7Ca6YNmCvOaDhLi+gimGZyyKQ5bbv61qatVhIvVInqQU9ZSbK+uSfkNnzK
-	 c2JPNqNiheBnfsIcxbDSCV7bmQ8okETnAguK6VEgkyQ5kDNsu8qjgzYMwiMpwgzVZtMlR
-	 IXnHgTovlbfeDUiPi1JqQtkvg5ZNZxhH63Ije3DGUaN5afCCUVh/EAqgmkjWMvq0j/J4s
-	 kYBxFGIYzyNmn82lIupLmefkVN6EaXmQPhC2g8ntXU7QvmVQOz6hfEbP46jW47/88qA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796427620;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Received-SPF:
+	 Received:X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:X-PPP-Message-ID:X-PPP-Vhost:X-Virus-Scanned:
+	 X-Virus-Status;
+	bh=7Rpst0npO5EOT1iAowl4RsubD9DwcAAqZY6t8XoDma0=;
+	b=dRrBV8n5GWbHLtg/CSKaRhj+ARk8c4Qev4kNdQiQIv7e+O6GTvi9IKsZZuGRL8K5DMzu
+	 1Qqs+qk567TfMbefZsGjXDcww3CrAo1zDfPCGlmDLfx9LaV4OFhunR4CDpqk+t6PA67c2
+	 o0vkLpYh/Hrejj+TlsgXhSAiT0UZIdlaX8eeBQ6LwARDDH/t8kfwy++uGZgreL/u2NC3u
+	 a2cd3L9rbTtK5we5UK1NMwIXchWWNxok9iUDxEOJVQ7P/ea8lRE94kFowh4gpFQXJukSe
+	 T3RRQh32riqjtNuPOqvr/AwkppOLyuXNc4UipSjHIGc4p8RXF76pQqdQFMixPyrgySA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gBP1t8ig;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=antheas.dev;
+	spf=pass smtp.mailfrom=antheas.dev;
+	dkim=pass header.d=antheas.dev header.i=@antheas.dev header.a=rsa-sha256 header.s=default header.b=fH3xgrM2;
+	arc=none smtp.remote-ip=78.46.171.57
+Received: from relay11.grserver.gr (relay11.grserver.gr [78.46.171.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FFE2606B165;
-	Fri,  4 Dec 2026 23:37:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AB6D606A330
+	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 23:40:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AB6D606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=antheas.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=antheas.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gBP1t8ig
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9DAC1F00A12;
-	Fri,  4 Dec 2026 23:37:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796427434;
-	bh=jwJtflRK/0zkPaN34mwgsE01BgMHJJDKzs6GQG8oEUU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gBP1t8igFN3SdtbJVWz6EDoAJL+hcP7G3je04JkSCpsGUsfXzJPM8ISN+dFkarNNA
-	 aH+gD/FUxIiLj6SZeOCQtw2zi60LYx2N2/1XSGOOnddMfNSZXZB6aniodoj2tW5wYs
-	 F8846Ke9tm3pKbgclJiUaTUCC8sgGvz6UkFElBcns/zP/m3kmgsRk9iLVayG2GY49S
-	 /vbeAS0FeyMaGWKlFHcsQJI5AcDJLoC9qH9MnNBfAXkDjTRg6K8p9eqBHmQvvjjPLr
-	 4sKwJqwE8gd8wuAMeyylstZ6qTj4KG2K81/h5x66KKcCRJ3dq85DWdh2E2MWn48NAl
-	 h16//SFyTzRrA==
-From: Bjorn Andersson <andersson@kernel.org>
-To: linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-Cc: linux-kernel@vger.kernel.org,
-	Abel Vesa <abelvesa@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Rob Herring <robh@kernel.org>
-Subject: Re: [PATCH v7] arm64: dts: qcom: sm8750-lenovo-elden: add Lenovo Legion Y700 Gen4, a Qualcomm SM8750-based tablet
-Date: Fri,  4 Dec 2026 17:36:32 -0600
-Message-ID: <179642739274.1649732.2996923208286450967.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261117052029.31900-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261117052029.31900-1-xiaqinghuan@mail.ustc.edu.cn>
+	dkim=pass (2048-bit key) header.d=antheas.dev header.i=@antheas.dev header.a=rsa-sha256 header.s=default header.b=fH3xgrM2
+Received: from relay11 (localhost.localdomain [127.0.0.1])
+	by relay11.grserver.gr (Proxmox) with ESMTP id CE9B0BD96D
+	for <linux-arm-msm@vger.kernel.org>; Sat, 05 Dec 2026 01:40:11 +0200 (EET)
+Received: from linux3247.grserver.gr (linux3247.grserver.gr [213.158.90.240])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by relay11.grserver.gr (Proxmox) with ESMTPS id EB79BBDB60
+	for <linux-arm-msm@vger.kernel.org>; Sat, 05 Dec 2026 01:40:10 +0200 (EET)
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	by linux3247.grserver.gr (Postfix) with ESMTPSA id D57711FEACA
+	for <linux-arm-msm@vger.kernel.org>; Sat,  5 Dec 2026 01:40:09 +0200 (EET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=antheas.dev;
+	s=default; t=1796427610;
+	bh=7Rpst0npO5EOT1iAowl4RsubD9DwcAAqZY6t8XoDma0=;
+	h=Received:From:Subject:To;
+	b=fH3xgrM210hr/3+185ArJHbiLDQFiWN3fqHTRI2IekM7TfLpYnG6Vv+l2wqI5Vz7u
+	 y1ZuIxYl2SD3EGa6tzFzD27A5rv6Qw3IeVDUFlc5dws9iJg3IgB0w9toJr6dcxdQxk
+	 a/Pp2kWIcRy/KtvnYwRMsdP84nG3S0Uy9+4hMIrML8qj2gNhSd0UDoI8l89BFGyw7L
+	 KGnypt3iHkFEVS2McSCgydytBJaYaoXo1AhaYPQhWbwpPWY4qDzbwaM1TYE1v20LCS
+	 u5Pmb6MGA/2M5DZhys7t29ly6o48JLN/PRlSGSFFiOAqe6IEupIwfE5SkSdDFtuNq5
+	 tprp27+SrZ4ww==
+Authentication-Results: linux3247.grserver.gr;
+        spf=pass (sender IP is 209.85.214.180) smtp.mailfrom=lkml@antheas.dev smtp.helo=mail-pl1-f180.google.com
+Received-SPF: pass (linux3247.grserver.gr: connection is authenticated)
+Received: by mail-pl1-f180.google.com with SMTP id
+ d9443c01a7336-2f048476ab9so12306605ad.0
+        for <linux-arm-msm@vger.kernel.org>;
+ Fri, 04 Dec 2026 15:40:09 -0800 (PST)
+X-Forwarded-Encrypted: i=1;
+ AL+hErFLwgb2ULzNlQ10UYpWPzme9xUpnUqCx6paFcr9TWwRaJrk+MO0vlEcMA11CwPAumet/DzmOaUYuJh4qEaK@vger.kernel.org
+X-Gm-Message-State: AB4q+uG2vvCf84CZeCsOvonvWaZarHuN9AVbWFwKZMgwGfvjWVW5q5ks
+	Xvyix7xdt/C2wLy/JHKo6VMHJuFVlg9mzptMaXVLb8kF99k0YcZd3q1LTX0/qlnNbMS4+OGISJP
+	zGN2uH7if9/h/F9bOJvmdtq5hauQrNjc=
+X-Received: by 2002:a17:903:41c3:b0:2ed:379:159f with SMTP id
+ d9443c01a7336-2f1ba139d91mr30999485ad.20.1796427608403; Fri, 04 Dec 2026
+ 15:40:08 -0800 (PST)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -65,30 +82,76 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+References: <20261122184337.6551-1-mstoretv@cern.ch>
+ <179642739300.1649732.12686872861267546062.b4-ty@b4>
+In-Reply-To: <179642739300.1649732.12686872861267546062.b4-ty@b4>
+From: Antheas Kapenekakis <lkml@antheas.dev>
+Date: Sat, 5 Dec 2026 00:39:57 +0100
+X-Gmail-Original-Message-ID: 
+ <CAGwozwGG78C6kzss_BmPLkrm-0hGJu20nABFoocNh7iKnT9Y3w@mail.gmail.com>
+X-Gm-Features: Aa3M54q_jUrblvrUoTtX7ao-bmooPt5DYKo48FU9GM467mvpQWAoR7S5m5XFo2w
+Message-ID: 
+ <CAGwozwGG78C6kzss_BmPLkrm-0hGJu20nABFoocNh7iKnT9Y3w@mail.gmail.com>
+Subject: Re: (subset) [PATCH v9 0/3] Add initial DTS for Samsung Galaxy Book4
+ Edge
+To: Bjorn Andersson <andersson@kernel.org>
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	Maxim Storetvedt <mstoretv@cern.ch>, marcus@nazgul.ch,
+ marijn.suijten@somainline.org,
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, abel.vesa@oss.qualcomm.com, johan@kernel.org,
+	konradybcio@kernel.org, kirill@korins.ky
+Content-Type: text/plain; charset="UTF-8"
+X-PPP-Message-ID: 
+ <179642761018.3485067.10620179130113678537@linux3247.grserver.gr>
+X-PPP-Vhost: antheas.dev
+X-Virus-Scanned: clamav-milter 1.4.7 at linux3247.grserver.gr
+X-Virus-Status: Clean
 
+Hi Bjorn,
+if it is not too late since I spent time reviewing the series
 
-On Tue, 17 Nov 2026 13:20:28 +0800, Qianhui Xu wrote:
-> The Lenovo Legion Y700 Gen4 (TB322FC) is an SM8750 tablet.  Add its
-> devicetree with the board compatible, the chassis type, the GPIOs the boot
-> firmware reserves and the board clocks, which the SM8750 dtsi consumes: the
-> XO and sleep clocks and the two divided CXO derivatives, as on the other
-> SM8750 boards.
-> 
-> The camera devices are powered by a WL2868C camera PMIC on i2c10: LDO1
-> feeds the rear sensor DVDD, LDO2 the front sensor DVDD, LDO3 the front
-> sensor AVDD, LDO4 the rear sensor AVDD, LDO5 the VCM VDD, LDO7 the DOVDD of
-> both sensors and the VCM VDDIO, all at fixed voltages including the offsets
-> programmed by the stock firmware.  LDO6 is not wired out on this board.
-> 
-> [...]
+Reviewed-by: Antheas Kapenekakis <lkml@antheas.dev>
 
-Applied, thanks!
+Sorry, I have been busy lately
 
-[1/1] arm64: dts: qcom: sm8750-lenovo-elden: add Lenovo Legion Y700 Gen4, a Qualcomm SM8750-based tablet
-      commit: ca0eb21c27772d08352fa34281a7991ab1aaa898
+Best,
+Antheas
 
-Best regards,
--- 
-Bjorn Andersson <andersson@kernel.org>
+On Sat, 5 Dec 2026 at 00:37, Bjorn Andersson <andersson@kernel.org> wrote:
+>
+>
+> On Sun, 22 Nov 2026 19:43:17 +0100, Maxim Storetvedt wrote:
+> > This patch introduces devicetrees to support the hamoa Samsung Galaxy Book4
+> > Edge, and includes the X1E80100 14-inch SKU and X1E84100 16-inch SKU.
+> >
+> > It continues the earlier patch series started by Marcus Glocker, and the
+> > previously submitted v8 [1].
+> >
+> > Supported:
+> > - Keyboard
+> > - Touchpad
+> > - USB C (as init by firmware only)
+> > - USB A (on 16 inch)
+> > - Display
+> > - HDMI
+> > - WiFi
+> > - Bluetooth
+> > - ADSP / CDSP
+> > - GPU
+> > - UFS
+> > - Suspend
+> > - Touchscreen
+> >
+> > [...]
+>
+> Applied, thanks!
+>
+> [2/3] firmware: qcom: scm: Allow QSEECOM on the Samsung Galaxy Book4 Edge
+>       commit: b1e89add14cb737362e6ad117544495d73d71af1
+>
+> Best regards,
+> --
+> Bjorn Andersson <andersson@kernel.org>
+>
+
