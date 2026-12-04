@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420411;
-	b=MaAgLteSWouh4UpyBfVm0zMNiUcq2nxOgNOHlpXWGZHGvBcbrcl1wnJZVVskJBmEC50S
-	 QmAS9iGPQXx4Fl0Fk04vC3+8GImHoElYFaE/pjruo2wEAQaDp7DMypwgvTIm3ocX+TY/f
-	 lYzPBJqZYUGXZF3Ccn4KLfKghKZLyxE/MHIUecuphlA5cHE/AEPdQmrQrEnSym7h9DORy
-	 2ZVkD4d/EpO19+ToV+BdGiz3vLV+3SpPDIO+KfTi6ShSXKnm10ialrhTsQJZTqSNAJW9D
-	 97Z82kRQ9g2H0SDjF/QH5huGBHB7aYr5sfJWGB3xD7Fh0z+t6xfAzwO7MNiWGd1aWfQ==
+	t=1796420407;
+	b=XKfbNULPxvjqZobU+89Kv1BDnmidTZuR0sr8R/Nwkwy4qN7VgDAExPcvsiw9HE7P2n7c
+	 Cv1/kdfCpq/gULoYzOvzdqrMiDHMwgYzBgQqTeZT5znDiKrAODsfifjM6wfQFNkVsiR3k
+	 H/D3pQQUKi8S4/LA+YYZkcS+a0LwKoeeoeUyrZc7zbYJDpmS1OAzMDyzDdup5sKoun2QD
+	 b0ZNowwzB6D64WNsFgaXumPV9egPmak7Xsg64BnCDqDu2HsgS+tsoJ7ahQhALrEyY3+X7
+	 KxjCWihPNaeEwl0fe9smuGubFLmIc15YcbN4tBiaKqVyvr1DFMZKmR+Fc7BxV+/wlOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420411;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420407;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=99wZtmlWQ/q4lEOZbj9GHt6jnO/jBuY70cl4ukMDng0=;
-	b=Jk1L2fpWbECisQigLCEgRwqS2+DqdgacWgi6otUzM8Ggot7aWr8iA4hGU2+9/EZheKgm
-	 DcF6ssA5YXL1SLpbEDTR9kFO7PdkrIo8Ps9j/lc5RZDCb2RarWz2CnofV+2i+idaV5BKp
-	 AYDukvGo9PU4XauYW7btZR4JmEgkNzIY10vpT3hlCiIU2yesWl9Yq2LIKpRpKfRH62A1Z
-	 UOT9kwZbKHQtJBr8h3hpCEVMuaVFHtjNLN+ShfMI0s/PSUCyE0XoRMhii2fNbXn9eqcu0
-	 OtSlXnhfmEq5iZ3fq1v+hErpK4XR64oE3tWrSzEV0qM10FeTJhYyPBeLs8TtDm2BuJg==
+	bh=TtVWtHJti++PI72Y7RtENtILqt2XrBzON1ySF3Z6M/o=;
+	b=XflTFJ9fkLWZW9go7KFxIk+zUt0Xgin+g0kMaZBnyRSJHRHvsiKIf+osJV7Ye0AepQb0
+	 yardECagTG1c9HvrU6nB2DQh1unoHRODeMB01XNksr4ZfQZWp9aj6g2YIcLCu+8Xwag0f
+	 l2tSUpYYgKnRZwQ8rXOMVpn0NqFWYdXafyurjtzQ7DoHIqzvy+OCRAP48zp8hVE0IAgaf
+	 TAoEyAEBL1NLfTFE0YSAoGie3XApdKSrkEQFNvDGl/mIZhgXgOVuIpeJzyfHQNZBOBN76
+	 0H/4ZoA9uXxM884nIeo43pye8Lbwx36TDOfDClWNsfXg20tcpydeRTXa7+HqI91XwFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=apvNofyF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rz+RFnb6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A12C606A69B;
-	Fri,  4 Dec 2026 21:40:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DB1D606A322;
+	Fri,  4 Dec 2026 21:40:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=apvNofyF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F290F1F00936;
-	Fri,  4 Dec 2026 21:40:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rz+RFnb6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83BFA1F0093B;
+	Fri,  4 Dec 2026 21:40:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420411;
-	bh=99wZtmlWQ/q4lEOZbj9GHt6jnO/jBuY70cl4ukMDng0=;
+	s=k20260515; t=1796420407;
+	bh=TtVWtHJti++PI72Y7RtENtILqt2XrBzON1ySF3Z6M/o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=apvNofyFRqTVKN7t8iyrvm6kNta3LwQ0x7OP1tBhrMZBhMlldUVUtuAFnlQyOEPnc
-	 LjddXTBf8Y2YpausyXZgZPjqybO5NjPne5puOY7Tl6RgR5BViYfkDMbBzr+Wmjq2t/
-	 BdhHAVTATZf8tNdf1sB1wsDJWPRssiOdnQoC34mScjlknLAX27QiDK4KW5GxEBT7B4
-	 lZ5+wP9gY94QZ2FUhsrQwvfDyoe4i1THMoeNUz8R47AjMIW1iwKTvWFkdguIWrM+o7
-	 cjAZoh8RiazDFvWZ/5vbCbAgNmUsnaUVEdo1lr61XHDW+7DSvVETZcYsVSvu4w5gRk
-	 areOkZvF3OVzg==
+	b=Rz+RFnb6s0M7CfMOEV5E+dSQfjFbynplvdwy6rXyQug8jDDdBDfDgB/isEyx7azP2
+	 xyNqdVKIDQbGGrSxLEZmF/13FEJAUqtCMNNd/FRdr7OfNQyIqPcO41KDBEjHNBd1Xh
+	 ktApx8H0dtVtg7Tf9ByWwTlT2oQdgTFP+YONQO1EDdgl5pUPbcbaFOv6xEQbLjOkE3
+	 GWqgLxcFY08TA3XIqsxzmp28vMLkBYidZOG2fvoqu8Uz+KpRr0sg/pmgmESnDXqbhv
+	 2TtFwKgAsV7rstwyEtMN01jWXRAYLfexPhSJQeSY/wP37cumlq6y2jXrqXjaN2paKB
+	 LV9vx7SCutRYg==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
-	"Ingo A. Kubbilun" <ingo.kubbilun@gmail.com>
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] firmware: qcom: scm: allow QSEECOM on ASUS Vivobook S16 S3607QA
-Date: Fri,  4 Dec 2026 15:39:38 -0600
-Message-ID: <179642032046.1328189.3558994485693883960.b4-ty@b4>
+Subject: Re: [PATCH RFC] arm64: dts: qcom: mahua-lenovo-thinkpad-t14s-gen7: Describe the HDMI port
+Date: Fri,  4 Dec 2026 15:39:34 -0600
+Message-ID: <179642032020.1328189.2611373806334607229.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261113214514.229363-1-ingo.kubbilun@gmail.com>
-References: <20261113214514.229363-1-ingo.kubbilun@gmail.com>
+In-Reply-To: <20261109-t14s-gen7-hdmi-port-v1-1-1a691e6c180e@oss.qualcomm.com>
+References: <20261109-t14s-gen7-hdmi-port-v1-1-1a691e6c180e@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -65,20 +69,21 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Fri, 13 Nov 2026 22:45:04 +0100, Ingo A. Kubbilun wrote:
-> Enables the uefisecapp client (EFI variables, efibootmgr, RTC offset).
+On Mon, 09 Nov 2026 11:06:39 +0200, Abel Vesa wrote:
+> The HDMI port is driven by the third DisplayPort controller through the
+> DP lanes of the third USB/DP combo PHY and a Realtek RTD2171A DP to HDMI
+> bridge, with the HPD signal on GPIO 126. The USB3 lanes of this PHY are
+> not connected, the third USB controller only serves the eUSB2 port of
+> the fingerprint reader.
 > 
-> Developed with the help of an AI coding assistant (Anthropic Claude),
-> which drafted the changes from the Windows ACPI tables, existing device
-> trees and test logs; reviewed, built and tested on the device by the
-> submitter.
+> Describe all of this so the HDMI port works.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] firmware: qcom: scm: allow QSEECOM on ASUS Vivobook S16 S3607QA
-      commit: 9951341c689eb1619f0653b9811ac8ea02f29499
+[1/1] arm64: dts: qcom: mahua-lenovo-thinkpad-t14s-gen7: Describe the HDMI port
+      commit: 30208f5a3806bdbb6ff237aa166a5b11f552b67d
 
 Best regards,
 -- 
