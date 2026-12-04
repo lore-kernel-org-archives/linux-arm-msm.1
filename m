@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796399612;
-	b=HZOwUR6Rv60UZLt82KEGKfsGWzgYNhQdptPsHE/FUN62TH5fKODVGWsxg6250LZuX2Oy
-	 VYKGEDBjaiHyK5W5Z/H80msmIOJyMKDVz7MgGrKU5WaeFTeMF2LZAFFOTEL8RjkLMlli4
-	 jy24zvo6VwL/vDMlSH7D2srqCPLSLQLJRIeqNDItPrQNwOBymyTl81D3ZJRoBNBv80a3S
-	 bm/WecZcKvN0elWrcTiZLqy300lEvBQxQ3rxAVVAtaZerGmaHQg2NlsPGAIdCw3dwYmJ2
-	 9DftORzifyWVt1kb9HQHJM+nZlHuuigoFBTPQ04Fb8L70ViPmJH7MO6k0yF3NchYBnA==
+	t=1796399608;
+	b=QLP7KRtBGGhyWX17uHDHUfdfjEcLY5F67icaIWBS82LYLSq1L/w+e53SA6QrEV+rS1UV
+	 rZYtCAhMXcyHl/QHbMpgDEUETtT+O+gWktnkPa2vUBZaVPhg1Mixl0n2eM2JxyY1E/+Yq
+	 8YaLlAi2NSyfCLsuOnRUSgCju0gn5gZ8ycC1J+FSJ2BPfrgDrsWODyOy4Vtx8ViAay4f3
+	 Fcpzrb9IzWdEui8eexT3cYVUANsNEn3ajgIcV5XeYQlx9Oz/S4GegHDQzIOGy0BFUq41+
+	 d88s4zwxlWs2QPxYeXmylBJZzGV9TJ7ZGySJBY9gc7vwoFFkAAQX8cLhFBEhNzoO1wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399612;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796399608;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=4b2lj7LeSQnKMrc53uVKFHrTjjDc4fNnYGcUzqoHzTQ=;
-	b=pdNEDehYEvoai1V9ns8pU//MxaZJ3zsd7jix91U2gTIurBGoIjdJ8LLPLYoFbkaR5LU2
-	 wYXhN1TIV968SfNRDKxSjz/r6TpOz4zEpPlMnRx3FvSmjCD/KyCiHMo+ZO+V6HER7q/DB
-	 3lFaCb5Zet3OFQl21uhZE68AQxq2QTdXbNpmOwrGU1gUKzRBm0UUg6OK0cR1Q3xuet4g1
-	 zk/V5JfhgARXa3to7wjS04vbzeqMD6VXXaMfV/RESJJpPRXHfDKmuoIJ2/xJ0OdGkeVYf
-	 0rFMpA6HcQiSSKwPK/ckGsNwFhU863nDahrfLjVLXyv0DdmC/gFC+5q6nNVVQZQ6x9A==
+	bh=jEshvRp6EQwuEBaeT5Oajyx9wNgztr7Z8KLz4C48gAA=;
+	b=kKdqHO/By6AVTNvcFhRbQ6odVY5F1eZeh5WDuLWjw015hrzWfW+Nnib7OGCfy+EeAgVQ
+	 3nRiNaLFYy2zJfAndR4AowEBIV7CCHcvIc9m4AwsBvGaaSTaduXnG5WFE8RgeV7HMX0mb
+	 LTcki8C5w7wCxV57kuM6y97BVEITXl5w7/qPpXiVSpCVA99dzhM0x17RuyEaoqZLmY8UN
+	 myWCH4jAdksGFokHUY130hKOUmpcE7jALYfPMcztWVIQCtYZJZZc+SP7edi1B0kDoItMJ
+	 eqDzxdalc9a1i3uP58MnWj8Dmg1cNOaY21m8WfY5eR2k8Jp/oreWWzhNpIpTe20ltaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=okeepu1S;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ROm41zX8;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1FAB60A380E
-	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 15:53:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1FAB60A380E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00F75606A6B0
+	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 15:53:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00F75606A6B0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=okeepu1S
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so991297f8f.0
-        for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 07:53:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ROm41zX8
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so6517395e9.1
+        for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 07:53:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796399610; x=1797004410; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796399606; x=1797004406; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4b2lj7LeSQnKMrc53uVKFHrTjjDc4fNnYGcUzqoHzTQ=;
-        b=okeepu1Su++DzhsnoNIsuep0XMfpX9nX7bVivqNcBl1SL0tMMUXGtaug0+GVQPPdbg
-         jgH6FiorPI/CpS/InlyHiWOy2jTWSKTZsRaHwWfj3Kj2+cqaXvDBNb78Fh66gCvx3Cfm
-         5MAwEDQ6nE3KT40a7A3O7wBp3WLnNCyYBCR1WIWm920HybXWn0u81dqGKedhpbsFrDQK
-         Pd3vdoJ5EUZ8G2t2LZKwLmxZgJVIKjh9oHJPnVbP4wwTccW/ZV+NuPjqkGzK/Vh1C9cF
-         e+Ghk8x9fikgbRhprfwpyJrmJ+r+SiAIVY8c0lCLAF2FSc3uk11MLTFOx7b4LOEPcuV7
-         bfJA==
+        bh=jEshvRp6EQwuEBaeT5Oajyx9wNgztr7Z8KLz4C48gAA=;
+        b=ROm41zX8TZYuxnrsBo0JSNtcD764+/tynEmSIyp56aeDmbQqvePE/N+/CmP4vEv6YX
+         OsG8x3Hy82ivTPC9Ov9FBEYczcoMHktEgoB7We6+pppTQx3V6YDUK8AFCicPbaHZB41t
+         94XMzi8tjuV+kQaL1XgfV47/7/rh3YYjDIfuH2tKM8ZZ9w/HO8des/nNXZXf6DA8TaJ2
+         Na29CkWAFcyPwCPVlnVeaAcohr/uKbG+VgznI2bzqBQcxdkKeKPWa2pwtu5Njg2I91ES
+         AOpW3kWmE5QNqoQW5izoudjK5tRuprdfeZY6j2D6o2RCDgEYuQJLe0HJWIlBV8dRVbCc
+         1chw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796399610; x=1797004410;
+        d=1e100.net; s=20260707; t=1796399606; x=1797004406;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4b2lj7LeSQnKMrc53uVKFHrTjjDc4fNnYGcUzqoHzTQ=;
-        b=blcGTVeNZAq4BniPG/zXzT/3b8BBz7XMAby11McQHascJS9oNN/0P6/EOVwBld43K1
-         cuTrpWJ1dOTbLaO01VRlH2cmWuvq+BvSysoKv303Rl+0pANc3e3zzfqmB/ozytyLSs71
-         w48E+5xWDFox7jZ6pL9s5RQb3BiJv6dQNg5I8Qx3Ti4/PMddvDSHXcdhmQE8hHucajbX
-         gHVYl3rAz2ZNrcAMjS7X0g1U4H4ikiRD+oZ+Zckl3WcA9Yux9BKC0chxy5Qkqfi66Mkb
-         X443RKUC4WUQK+YMADgQ/zujYVieB+7RpZnnRC2UlFxyqJW0JPqsijjBvPr1Ok5IHiYm
-         9HPQ==
-X-Forwarded-Encrypted: i=1; AL+hErEKtOyn9j2lBdljV1et9237TUHPZx5qi0zXb8Me0BpZzefoUn7ce/gIYtXgC24vel8mqNdcNvlnkZ4lcOxs@vger.kernel.org
-X-Gm-Message-State: AB4q+uEqZ+PFEBQssUhhORlzAC9ZyqbjjiJhLlggojB2aAsifzhSU9RY
-	8aasOykCp/tTM0NDtNUCmPeR2rKG9zAfvxgQ3ERzJP7LeO+NYTCXKDRHbG9tl7MX+Ro=
-X-Gm-Gg: AZFdTZfBfTqNfOQ1clhuAb05yeT+nJEN+NsF72cYYMppQft0rzonsG2DpJX8ika8138
-	tTGuMUrhNkfsooGDV87Xj4lYFg0MArcCT8aszU7hTmR22VQrd8fvCfvgaoA0LpoP5zdgWByR/N6
-	YRb+RzN4bVvKyO8p1ZXuejebUwuFWErqXA8exILN9Iuahdg6pMA1ZDBsOsozP2j1A0/r1P60riI
-	hI5hQnGFf4qR4nKu4+7ipwONakKJmrhFR0/CAPATCWoteS0Pi3nNSX7VUWsB8SYmyl3OpRcwqOZ
-	lC05D1o0LjejrbUpAVUL4K8a59HY1PlarMYNunwVuSLkDroP1JTdZdhpBLgUHsrWV8/Ippz5Y9F
-	uUXA0RXbC/22CrfgBfZcttH4+/ZDr7r15AGEaaQSvXydmmuEIe9fqnvlC5kATv/sRWhgECjBjfC
-	UuLbCKlmV7llnTUfdvdZK/FQwrCvG48OthHbXRSifT9jUNyqxlDqTNYH5ekI1rNftmbYiTeFdB6
-	bP56j+hZ54n6srVWzZYQv5jdADu+xSLEl2/CpmYDY+ToGUBv5QRZivyC6gRC6hoMSwSJcG/6u+j
-	mt+4CpaRIyggUo/Yupb+Xid38oj3S/9VkVq9/tNpfWYc/h8o5w==
-X-Received: by 2002:a5d:5888:0:b0:487:1ac0:32af with SMTP id ffacd0b85a97d-4d1ec91ac4cmr4753423f8f.51.1796399610031;
-        Fri, 04 Dec 2026 07:53:30 -0800 (PST)
+        bh=jEshvRp6EQwuEBaeT5Oajyx9wNgztr7Z8KLz4C48gAA=;
+        b=a3rZ9IJXe/4vAs/lodrxI6sdzWTzQEnleyThwSVRYjYREcCzGjzI64kSZijOKlqkmn
+         SelZ4vOfYuKW8Pm3tGrVB3SGUi8f+JV3dTF30WgNX09JLewE4ppDZOrysWI/bQvm9Oz5
+         3C3jlhfT3gNebkZnqFkK62d21AXpCSRtHmOJ/0xQ0ycX0jj2zhAsLbuPh/P7nfHBfyqM
+         p5VhkIenzU6i+eczN+TK1U7J3EmvsRq1Th9XwfY6vmEmZIUhElVLQ8ziGJiflZby364d
+         vEc+Wxy0m+WZE0EBw9IbWl60WG7utV1/fAytbqmkNIce3WUIRw7SCx6GiaQ5opJZVBtl
+         kjjw==
+X-Forwarded-Encrypted: i=1; AL+hErECb/9f4JQUimWRuJNkbiPRC0RKgpEb1fhEnZeKFZJ/QpVYNoFNb1p7UAjcOFaiEPdSkoQONibKAk3B0rsl@vger.kernel.org
+X-Gm-Message-State: APuU4Z/JSCwIRFGhxRheC7wOIvWNndGk/a7Z+Vgv2S6HhaqvL+7qqfJ4
+	kmDBT4ntvm+/AWMKUYNTN7WvoqhxLEwxvsbYOJtonnL8Du5rJl58nyXj/OujlTlwSM0=
+X-Gm-Gg: AZFdTZdxqPbmq/EX5Sv1y/DWRa4asrp5y8DTDrYOCilVlEYqWgJTV6DTqqLCQ2QSZfu
+	oUfuHNXuRccQgjlGvy2X2PTD5KUZth6116yp9l1fsaFa/3Tz8jTYRBV04vYaZYQFmcn9ejYeIUA
+	+QgXEpzPJDkc1lgc7qvSXfDdmKIUrdVxeWtp2xMNYV4KwYoXzgTdVGmMrzsInpNcpSz3p1obwlt
+	gDTXtuYPTJdpL5eFdi6AsdFY5p2unWJBihWQ5MNJTZ9kaudfu/ySHPVoRAgXc/wapsX14hwP8ua
+	+VJPwWYTksg5kJ0AsaObw/QiXcCBG5alQeDVXMTCxkY78QPY6cmzGRQqhr3A2gtBOC8VVZFfAYA
+	PVy8p2ADDecPdDDlsUWk+ig3Inkn8zwn1mes3o3SRIunnRgMFoBAgJwizHp55y3gFyhcpI6abst
+	lKA4cQKiFoxyJieg8dL74tmRs91BLJn3hGbW23ioyBWjG9Fq+mAVq1HgliN5IGPFGq3e/aE8upg
+	nlQZud17UJBcRqrYetQ9Q+eU6jm1HozxIHM4kTxqFfIjVlJ1zbAfHSn43GlRCPvYsFXss8CIpvp
+	EukI8+FF5B4IYLwd9T1X8VWEpDg24vSG6OL1jOT2mLAdqFLWDA==
+X-Received: by 2002:a05:600c:8b67:b0:4a1:992f:d0e7 with SMTP id 5b1f17b1804b1-4bbeb8dc36emr45735555e9.16.1796399606287;
+        Fri, 04 Dec 2026 07:53:26 -0800 (PST)
 Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfb63sm6397857f8f.37.2026.12.04.07.53.29
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfb63sm6397857f8f.37.2026.12.04.07.53.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 07:53:29 -0800 (PST)
+        Fri, 04 Dec 2026 07:53:25 -0800 (PST)
 From: Neil Armstrong <neil.armstrong@linaro.org>
-Date: Fri, 04 Dec 2026 16:53:16 +0100
-Subject: [PATCH v3 08/19] ASoC: qcom: lpass-cpu: get the optional
- codec_mem3 clock
+Date: Fri, 04 Dec 2026 16:53:12 +0100
+Subject: [PATCH v3 04/19] ASoC: dt-bindings: qcom,lpass: add WSA RX and TX
+ channels ids
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-topic-sm8650-el2-v3-8-8384ef0ac751@linaro.org>
+Message-Id: <20261204-topic-sm8650-el2-v3-4-8384ef0ac751@linaro.org>
 References: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
 In-Reply-To: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
 To: Srinivas Kandagatla <srini@kernel.org>, 
@@ -107,63 +107,66 @@ To: Srinivas Kandagatla <srini@kernel.org>,
  Conor Dooley <conor+dt@kernel.org>, Rohit kumar <quic_rohkumar@quicinc.com>
 Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Neil Armstrong <neil.armstrong@linaro.org>
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1381;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1351;
  i=neil.armstrong@linaro.org; h=from:subject:message-id;
- bh=pXnTVAJqMJDc+ez9ePxnZpJ1MFfUD+R6xCuBW4vIYFQ=;
- b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrEuHsTAH4uTz2trKCupvoiMOkayLVTiyauMnWrGiT
- /u9m4sCJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaxLh7AAKCRB33NvayMhJ0XjyEA
- DLnpXhviUSsACHb4HZinP12XnjHa4htdWvdXcsU5OXfIHsB2Tc2rSHCoEN6/dOTFVtOE7P1pI93wM1
- 0osxDfL8+In20SsfJApliHNiHPqxMzK8RnwpecIOjpYUZQgDUMSjJKX1VtaPiofDmGIBVZItYMdkjJ
- izUZY6aYMuj/WWlq8GrnvMBj7O+zvksUptLxaL4hMON/qKuz298WUxoFvny7lHdSd05l3X6QYC18PZ
- KhHG4dSGn+KsEhZW13oweUurC2SL/1QJsajRU6A3sewMMw+TdxsmlQNVTeTbHjVVv1q2QsPx/dZeS7
- 84iBqPdzE1CExtg/Pq4IQBRjLlY1WEItGW7Asa95FX3ffc5wWsAszINOh/saKvSqBfl1uU7XEsZB7T
- Q6ZsXUtLJtJCoPSbCymxn2NKAq7NAUqDf/4vkre4DxHSfsHmAjryHwn5+gpRoI6p4z5y+oaqRom7X3
- 7dIK5fnzhriVgqHNRZAoEnqCSAM84cfZBzWEOiySaekySeAEmvs1Qw8qUNihUBtF9KuQjs6QKfPk7A
- pyq8EzdjWLLtx6hcWNCXW/Pp1AQWtXU3Hped6KYA2smWXrsfM0zjDqCK4XxL001Z9KBWOC62SgyzrE
- D84yZoClRdMHzBBCd+bZQRoaeMNsbwqZ3A65bbTxx9QBhDilTH9ZCsl71cgA==
+ bh=U0xnVaTD+NxJ/4onIkygCXvd04rvm56pAq7Ug8esB6I=;
+ b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrEuHrvqyplBRB/paNq4eteCMOSFetBigSDWvDCjPs
+ 7Ufo32iJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaxLh6wAKCRB33NvayMhJ0cyZD/
+ 4zBbmOvyPHXKAlNfDo6Cx2PYvNMSVQm/+A/yyOrAAzcjY9PRCXxKehe+byWRFv+VScTNZ824JnvCLn
+ qODtcaEXFomBI51Rq2TvBaTrgKQjG+CfpHv65yFOCQbCnayN4R+v6J0ddZPTUYzMNedpc3JijzkdXr
+ 0Rku1ArinlYWwf+USV96iFREG6AsnVeA84tkc0iicA8fMKDmArSf1SF75tQDrGIYVhjnNWMIdyTZKN
+ gTHX1ia+PGF8z7qREZExvD7TwD1+CPBhwCC9iJfJUu03Msf5uAKdKJmmWrTfx0CDBMK7KumSJ/CTaN
+ 0kyt7tlwa/+TmArJrzCw0jQjvcYxpCIOvNPzYabkNerLv9TVsnisF0IxyQY2AgSTTGoFsxCseu0GdI
+ OgbpORFFMzFlMG2R9liyGAa7hA20zrjNQQNfJjgZu9RulnwP+1JoBe/YisZj+3Gu76awywLHM0FSZG
+ ZBASkyrisZ6o9fIHgeDLh0sVmjQyEN+ajji4Yi3vwGB13QYZty+OIDjb2c2IwnNmpVs0I5eDID8eLK
+ IF2yBSNhromA4zGf8yfZ29LHF5x1CAgveE5OLM+HLkwTCAraRen88PuUIoXnqwrdj9yapfRbRgM7qA
+ 7kPBZqMVlZfHwHcdpsd1B7voFLgjAGEzLOb6024esK/Zb2xbGm0AKA3BcKQA==
 X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
  fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
 
-Some SoCs like SM8650 have a 4th codec LPM block, gated by its own
-codec_mem3 clock, which the driver doesn't get.
+Add the bindings to connect to the Qualcomm WSA interfaces.
 
-Get the optional audio_cc_codec_mem3 clock with the other codec DMA clocks.
-
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 ---
- sound/soc/qcom/lpass-cpu.c | 4 ++++
- sound/soc/qcom/lpass.h     | 1 +
- 2 files changed, 5 insertions(+)
+ include/dt-bindings/sound/qcom,lpass.h | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-diff --git a/sound/soc/qcom/lpass-cpu.c b/sound/soc/qcom/lpass-cpu.c
-index 5fb20e284afe..308910744223 100644
---- a/sound/soc/qcom/lpass-cpu.c
-+++ b/sound/soc/qcom/lpass-cpu.c
-@@ -1072,6 +1072,10 @@ static int of_lpass_cdc_dma_clks_parse(struct device *dev,
- 	if (IS_ERR(data->codec_mem2))
- 		return PTR_ERR(data->codec_mem2);
+diff --git a/include/dt-bindings/sound/qcom,lpass.h b/include/dt-bindings/sound/qcom,lpass.h
+index 22f5e1fcc8a6..5d8db5195dad 100644
+--- a/include/dt-bindings/sound/qcom,lpass.h
++++ b/include/dt-bindings/sound/qcom,lpass.h
+@@ -44,6 +44,27 @@
+ #define MI2S_SENARY	34
+ #define MI2S_SEPTENARY	35
  
-+	data->codec_mem3 = devm_clk_get_optional(dev, "audio_cc_codec_mem3");
-+	if (IS_ERR(data->codec_mem3))
-+		return PTR_ERR(data->codec_mem3);
++#define LPASS_CDC_DMA_WSA_RX0 36
++#define LPASS_CDC_DMA_WSA_RX1 37
++#define LPASS_CDC_DMA_WSA_RX2 38
++#define LPASS_CDC_DMA_WSA_RX3 39
++#define LPASS_CDC_DMA_WSA_RX4 40
++#define LPASS_CDC_DMA_WSA_RX5 41
++#define LPASS_CDC_DMA_WSA_RX6 42
++#define LPASS_CDC_DMA_WSA_RX7 43
++#define LPASS_CDC_DMA_WSA_RX8 44
++#define LPASS_CDC_DMA_WSA_RX9 45
 +
- 	data->va_mem0 = devm_clk_get(dev, "aon_cc_va_mem0");
- 	if (IS_ERR(data->va_mem0))
- 		return PTR_ERR(data->va_mem0);
-diff --git a/sound/soc/qcom/lpass.h b/sound/soc/qcom/lpass.h
-index 68b71039b981..4231466928d4 100644
---- a/sound/soc/qcom/lpass.h
-+++ b/sound/soc/qcom/lpass.h
-@@ -107,6 +107,7 @@ struct lpass_data {
- 	struct clk *codec_mem0;
- 	struct clk *codec_mem1;
- 	struct clk *codec_mem2;
-+	struct clk *codec_mem3;
- 	struct clk *va_mem0;
++#define LPASS_CDC_DMA_WSA_TX0 46
++#define LPASS_CDC_DMA_WSA_TX1 47
++#define LPASS_CDC_DMA_WSA_TX2 48
++#define LPASS_CDC_DMA_WSA_TX3 49
++#define LPASS_CDC_DMA_WSA_TX4 50
++#define LPASS_CDC_DMA_WSA_TX5 51
++#define LPASS_CDC_DMA_WSA_TX6 52
++#define LPASS_CDC_DMA_WSA_TX7 53
++#define LPASS_CDC_DMA_WSA_TX8 54
++
+ #define LPASS_MCLK0	0
  
- 	/* MI2S SD lines to use for playback/capture */
+ #endif /* __DT_QCOM_LPASS_H */
 
 -- 
 2.34.1
