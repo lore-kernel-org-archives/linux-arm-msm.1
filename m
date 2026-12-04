@@ -1,89 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796399623;
-	b=BNZX1AEBRskddys/Brqzjb2uqWXNvsLPc5CmC57Bnlp1CeLunWbPPYijeibjW2XJcs90
-	 1IEQsYlNl3mfQYczwR9avwfkamx6ty/DZzz4uFtwKBjKBGV38HPEyHLLNAQedNuNn1Yh1
-	 rBDt9aHTSD3cTieRGneNa4jISR8MZg34gcnwke9bKIg5hosHP1sCJdzSGWtum+OToHUH8
-	 M+R2PCL3mFmHo2Wq/X5dttnJ1ScPslwDJDZOXwZBefkK13rwIiIy3ygw2ZxbOd0vQ20S3
-	 Vj3EEo/eGwAYPbUxzjUViFd5PNPVjhceMgdRWmXxoXnsZRKkmOES2Dlf8VL8hcXvAYw==
+	t=1796400611;
+	b=ZdHAMJ885/kDV4dFPMcggvLDI2ArS+Vnj4MPAtU4X7VRvb4kGWObKy/VU3Nqk8EhpSCc
+	 DOantYtYvNMxIdV7bse1Un8mImLfLgL6ZjXJaVhl9JOeBqJgOgwOdy5qbH4la1wqPGVFO
+	 5I9OL3hFt1myZiw66SN7YES4MjFUdLq508BBcYqWxh3qpTYuOxE4/mdOXjEDnqmrT70yP
+	 Gne1t1JPohEKEkRbhbc/VUamceA0BEbGs2NLEGPSNEC6P9XbwPdddZEG8skdGDux/edsF
+	 MtPfomq/myBC3+liYuFA3Xm+EpGdRODp1+jsdim0rb3i4Vb8NmLV4/Nnr8GmeVnVG/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399623;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=EHJvKIQLqWLk79yNWgc+LZBLLQ5l6Gz9akyPDUp5syc=;
-	b=nrux5poDL/Ub1xXeIPMarDRfI5upqSl1TtCKqld2jLSkBnwoXe2eRzqnKtqC2q69CzJu
-	 PzC7RcIBdqvm9zF97vkguWEjA3C+8r1qbs1qY1A0ocwI31NGz98+fltYUmg8clWEh1phI
-	 +dVqtVx39oQ76VXlq5QmlCq26yqVwZVF1bB+X8JCw2HPlZGNGF3VmUudqrdU/xhjGEemA
-	 j3tJq+X5IFnBdp7QIzYdxkK7wWvVeIK2pQbBYjq3ssMJis+NsOQ3cy1C0+fqivaLLgzbx
-	 38J5z0TChupnmQNav89860XA9g6zch9kXYCsS58Cu+2mH7l/zrWQ/P6wgGaWQQ+prpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400611;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=LjLgWzdTflbCjOjoXTy+db1eWvSXZVpnvyj1FZ7XVm0=;
+	b=GvPNlrwilOk1NA3VZskmrihVI+h82Gn9lm9TjK8T9Cr9Y8HCagzlJze2EcH7qvtKB/+G
+	 cqvS3KnkCCVz5V/RnO/qFyiq6rDX8RxbdfKT86k2kSuiiehvgYO77WgvEChbr7Qrw7pDZ
+	 1PS2QS5Vd8NxEzpj6WYkCwwRgfF0mWGwrss8K3f0aHYEkN44yOOtP5FP+ghhVbeVezioi
+	 JnkSPFXZBMhw1PtERtrABIqWISvA0Y56akk7slqBO4deypWnkn6/Lo6mJbi+V+Rca97Zv
+	 HEFQGsGIQwf8t+iHBUTeJd41f8bfWXWNp8ZW8NHZxrWgrH4GfR/ZGSqVo2yXz1KqUwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=BzAlVU+m;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PjASYIP8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 302E6606BB16
-	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 15:53:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 302E6606BB16
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF40606A338;
+	Fri,  4 Dec 2026 16:10:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=BzAlVU+m
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a357b1c649so656016f8f.3
-        for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 07:53:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796399621; x=1797004421; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EHJvKIQLqWLk79yNWgc+LZBLLQ5l6Gz9akyPDUp5syc=;
-        b=BzAlVU+mGcsDnLSI5f98Rdbuo3FjcGr4+hfr85DlF1XFGLBDGmJfM67Kpt69jjfoKG
-         JoxKjZXIGJD39Xm056HVvP11pi0rpFHJOvNR+3LXSCrW/qMh0sOJJtfJWwl394wF90V4
-         hjQNJRDHpzhSF/wGhKLYslxLn+IKJ4Su4ek2Xtg33kEoGBJG16UmWq4Jsbe7Rx0IWMtR
-         p8fMzyBc6xANzqQSkaaXMrcXqgY/ada30ZQ0arzvWAUDFdAswaEzFl6S5QTKVouac70o
-         Ga58D+jbh+yH+SyC6iESgVWdXKPxHWVwHSJVRgFaq45KTE15gc1hG3ZQ4eQH/FD8bBZ+
-         URkg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796399621; x=1797004421;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EHJvKIQLqWLk79yNWgc+LZBLLQ5l6Gz9akyPDUp5syc=;
-        b=JtWiEplAyEd8fl1/cK9fCpVjktDvmWT+jGsiqOlvUjXEyEBEXNkzpaCsl5Iy/dhW5N
-         muqTgPwrR6+ndst7308BGdRDLrU+PSZcQQJoJRXt6zGbonkK2D898yImpYQdQpkgG+oj
-         wMbGbI3SENWtZJZpf5Wa1cYgoyOcZn1c/QQEO0M+B3cPRCKUFuZathT4lBs/NxtCnH/a
-         /IgoHO7Gpa8FNkdgaU2xOfgLSm3OhhWuWyiFnL/goVMTaYXXaE+kjBuRuQHx9OPFUTuJ
-         avB46ZXyPwc6BOnZN1b4CgC+ef0ncFI2WIQS0mG4cUVUYf6OLKHbHLgAbiJ0rxXz7Nlj
-         mBsA==
-X-Forwarded-Encrypted: i=1; AL+hErHhUx8s+65g1D2PxCdJ00cAP3tMLlsgynhxw5+Hjfcj6rOTfa2RVLnOapCQDSCeELIKaySjysME9NeXc2vu@vger.kernel.org
-X-Gm-Message-State: AB4q+uF9JhqxhYh4hTAsY52aYlFKqiRO9NZJZc/oeFkebtHlf7DWpvAt
-	q0+TNWFWR/U4hyZqnuvRdlD9D0B4kIKGmPrdRC4J3McWUIFMlBKesC+3miUzNG3xVEg=
-X-Gm-Gg: AZFdTZfAlsKq8YPa6eTpDYA2Bv2LTe1VOfQK3da7VfqDRfIpZdlmEcrYGzkriON7Aar
-	JNdG7Q3/ZGdToIuXEyiXmAaPQFrbuoV1IArgVZZyqgfBpcp/KLTN0ChD7c/yOSsUtoVTln2FVIx
-	6U6mRoT2pooM1joQXOVOh2BvhpavtBX2TvdIsaMym7weDd7snx1kl2OXpX2YyyKakactIRZe1YL
-	3zOf+7jQA8+Aw1NNEI8GxJMLXsURO9baEOXs9uEWPf39KQfGpJFFA5QDz/4oX9+cQTB7Uv8hlMx
-	U54GWs3mMfUNPLVLrH01GZgNDO8eF6binG8XF8F5PqWy5TJOmvqZhC5Cah+goqjkVzvUkbW1ic+
-	mj9YOxxtUY51ahtqVZx/gzCwHso/kfk9yd1QTQ11IdblxykZl8MgDDkyW+tRoGwRRi9o4ABi8PN
-	fOMPkAoJQv6MbUc9wmA8CONNYdlCC2z1lHDBMKypreHgN+KMxOTWy6JyicxH4hBP7HLE46gxuak
-	hLWQNV4FRjcrloB9HGjJyS3tz4bBVehhZyWuJlsBK176W0WXG50UMxaj/5tQbPND6U1VD0ptmeH
-	OreJoAr5C31kChSIlxVRVXaOeVKTZeVFWfJcsAlbRkR5+xMlKA==
-X-Received: by 2002:a05:6000:299c:10b0:4d1:73e9:44c2 with SMTP id ffacd0b85a97d-4d1eb8cc8aemr3677725f8f.54.1796399620389;
-        Fri, 04 Dec 2026 07:53:40 -0800 (PST)
-Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfb63sm6397857f8f.37.2026.12.04.07.53.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 07:53:39 -0800 (PST)
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Date: Fri, 04 Dec 2026 16:53:27 +0100
-Subject: [PATCH v3 19/19] ASoC: qcom: sc8280xp: allow using the sc8280xp
- card with lpass-cpu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PjASYIP8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A60441F00937;
+	Fri,  4 Dec 2026 16:10:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796400611;
+	bh=LjLgWzdTflbCjOjoXTy+db1eWvSXZVpnvyj1FZ7XVm0=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=PjASYIP8g4mjNEQ1pfTTlZflZgeBaEo7Q5DEzlukm7eunhLRGbE7ch35iu2pZ/t0G
+	 fMFggU2lKBAXSAjMiSK9fox8f2wrzKs5P3Y1hF16eeN/55ciaq1WoL6yXjihIC634N
+	 jZZKrEY5/aMd0TNUZs+RsujTuZl2I/siFXNNvRJcZW049+3ButZa2BFoD7/6/GkB21
+	 Zl1D+1trR9hTUjHiTm3S7DsRFGvhbxV7N4mibs2qkdIGBT/MJGb3sNGUzVh1BklwIf
+	 5PBEsz4T+sK//aahjWyySrVxQmKPwfoxxFDIz4nWqkA4EDZB/eogNJX8uECtv1L/ed
+	 gK0BBeBdk8llw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96A863808236;
+	Fri,  4 Dec 2026 16:10:11 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -93,244 +53,44 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-topic-sm8650-el2-v3-19-8384ef0ac751@linaro.org>
-References: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
-In-Reply-To: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
-To: Srinivas Kandagatla <srini@kernel.org>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Srinivasa Rao Mandadapu <quic_srivasam@quicinc.com>, 
- Venkata Prasad Potturu <quic_potturu@quicinc.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Rohit kumar <quic_rohkumar@quicinc.com>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Neil Armstrong <neil.armstrong@linaro.org>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6453;
- i=neil.armstrong@linaro.org; h=from:subject:message-id;
- bh=JGw0qD8rGUl5G85DJJqtBkRC8xyKsG6TYJSmel2fP6U=;
- b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrEuHxRMfnKsuJ6LNUFuoUFYnrl5Hez5td/6ineeCn
- ysbhS8CJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaxLh8QAKCRB33NvayMhJ0YR3EA
- DBBRw2AyyKmr9r8NU6xL+z4eSTtLGTKp/2ijGIvPDtne4a9CtHh/DmLgO0X5GFCWXGsCwTlEZjCose
- XHRbqrLQOdai+mTPsGJsEOKN3BVguSRIunjfPMGynhrHZFzqfVyZ6yoDbnK4WpZXYcrJl2SoWMMtBh
- mlLHFBHHEgP3dVUHJKQM95XhUhjqM8mdWYHIWNDFuzaPcQL1aRPjiHZEwTH6IC9cpMGV5akLlqQGp3
- CZ8xrlVtM7vBWeghTGol20/Gwbs42+MVgkuuHDYDy3/nOdW/KbukrUBQGHZm1Rykjo08TlkzrE9eRc
- CDymAWw9lnlbbbb6RoqWCQ9o6tZVBXwqm2dVIjChEv3tB50qlZOhw32JDSX7jm5u6oCVULCxq4/HMC
- 7A7ychOHhRWZ+9p7FZUzOUvPuwA3GCHCHnOKL73ojCoBPU8M8ttlgpsSqDGyS4zA3hjYBoPp1ChIKk
- TpMeQMptMSITPM1H2h+FqCGOMXWnIMxS0TMOantDgkNp82XVKgS5Zxk8iEA7q0v3/lyDB+XOXJktrY
- H2gb49hE1haqYx0yGXUh/iEr85vqguD7DHGxH1WiDXwhrcKL4X8ZrnlBH4zBcnVy5k6Bk5ZnFj0bUm
- 9fFYAwv3RhemhDyj0tiE6VVLrv4IuDJ1VvGbE+S2B3X91M0dACA33COq/t7g==
-X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
- fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH v3] Bluetooth: hci_qca: Reset the in-band sleep state on
+ power off
+From: patchwork-bot+bluetooth@kernel.org
+Message-Id: 
+ <179640061015.1250723.18422103884077012703.git-patchwork-notify@kernel.org>
+Date: Fri, 04 Dec 2026 16:10:10 +0000
+References: <20261201-bluetooth-hci-qca-ibs-reset-v3-1-87a25a8dc998@pm.me>
+In-Reply-To: <20261201-bluetooth-hci-qca-ibs-reset-v3-1-87a25a8dc998@pm.me>
+To: Birk Skyum <birk.skyum@pm.me>
+Cc: brgl@kernel.org, marcel@holtmann.org, luiz.dentz@gmail.com,
+ tvlad744@gmail.com, linux-bluetooth@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
 
-When the ADSP is not used, the sound card links use the LPASS CPU dais
-directly, those links are neither DPCM frontends nor backends.
+Hello:
 
-The LPASS CPU dai ids from qcom,lpass.h overlap with the DSP dai ids
-from qcom,q6dsp-lpass-ports.h, so add separate init and ops callbacks
-for those DSP Bypass links and keep the DSP backends handling unchanged,
-allowing the sm8650 sound card bindings to work with either the
-Audioreach or the lpass-cpu interfaces.
+This patch was applied to bluetooth/bluetooth-next.git (master)
+by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
 
-Also attach the WCD jack to the LPASS CPU TX codec DMA dais on the
-DSP Bypass links in qcom_snd_wcd_jack_setup().
+On Tue, 01 Dec 2026 18:29:37 +0100 you wrote:
+> From: Birk Skyum <birk.skyum@pm.me>
+> 
+> qca_power_off() cuts the power of the controller but leaves the host
+> side of the in-band sleep (IBS) protocol as it was. tx_ibs_state and
+> rx_ibs_state are initialised in qca_open() only, so a controller that
+> qca_setup() powers on again meets whatever state the last session ended
+> in.
+> 
+> [...]
 
-Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
----
- sound/soc/qcom/common.c   | 45 +++++++++++++++---------
- sound/soc/qcom/sc8280xp.c | 88 +++++++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 116 insertions(+), 17 deletions(-)
+Here is the summary with links:
+  - [v3] Bluetooth: hci_qca: Reset the in-band sleep state on power off
+    https://git.kernel.org/bluetooth/bluetooth-next/c/580b036260fe
 
-diff --git a/sound/soc/qcom/common.c b/sound/soc/qcom/common.c
-index 77845d43c219..4b7cda8070b3 100644
---- a/sound/soc/qcom/common.c
-+++ b/sound/soc/qcom/common.c
-@@ -2,6 +2,7 @@
- // Copyright (c) 2018, Linaro Limited.
- // Copyright (c) 2018, The Linux Foundation. All rights reserved.
- 
-+#include <dt-bindings/sound/qcom,lpass.h>
- #include <dt-bindings/sound/qcom,q6afe.h>
- #include <linux/module.h>
- #include <sound/jack.h>
-@@ -420,26 +421,36 @@ int qcom_snd_wcd_jack_setup(struct snd_soc_pcm_runtime *rtd,
- 	if (rval)
- 		return rval;
- 
--	switch (cpu_dai->id) {
--	case LPI_MI2S_RX_0:
--	case TX_CODEC_DMA_TX_0:
--	case TX_CODEC_DMA_TX_1:
--	case TX_CODEC_DMA_TX_2:
--	case TX_CODEC_DMA_TX_3:
--	case VA_CODEC_DMA_TX_1:
--		for_each_rtd_codec_dais(rtd, i, codec_dai) {
--			rval = snd_soc_component_set_jack(codec_dai->component,
--							  jack, NULL);
--			if (rval != 0 && rval != -ENOTSUPP) {
--				dev_warn(card->dev, "Failed to set jack: %d\n", rval);
--				return rval;
--			}
-+	if (qcom_snd_is_dsp_bypass_link(rtd)) {
-+		switch (cpu_dai->id) {
-+		case LPASS_CDC_DMA_TX0 ... LPASS_CDC_DMA_TX3:
-+			break;
-+		default:
-+			return 0;
-+		}
-+	} else {
-+		switch (cpu_dai->id) {
-+		case LPI_MI2S_RX_0:
-+		case TX_CODEC_DMA_TX_0:
-+		case TX_CODEC_DMA_TX_1:
-+		case TX_CODEC_DMA_TX_2:
-+		case TX_CODEC_DMA_TX_3:
-+		case VA_CODEC_DMA_TX_1:
-+			break;
-+		default:
-+			return 0;
- 		}
-+	}
- 
--		break;
--	default:
--		break;
-+	for_each_rtd_codec_dais(rtd, i, codec_dai) {
-+		rval = snd_soc_component_set_jack(codec_dai->component,
-+						  jack, NULL);
-+		if (rval != 0 && rval != -ENOTSUPP) {
-+			dev_warn(card->dev, "Failed to set jack: %d\n", rval);
-+			return rval;
-+		}
- 	}
-+
- 	return 0;
- }
- EXPORT_SYMBOL_GPL(qcom_snd_wcd_jack_setup);
-diff --git a/sound/soc/qcom/sc8280xp.c b/sound/soc/qcom/sc8280xp.c
-index f655b3ae1d5b..89f14d435005 100644
---- a/sound/soc/qcom/sc8280xp.c
-+++ b/sound/soc/qcom/sc8280xp.c
-@@ -1,6 +1,7 @@
- // SPDX-License-Identifier: GPL-2.0
- // Copyright (c) 2022, Linaro Limited
- 
-+#include <dt-bindings/sound/qcom,lpass.h>
- #include <dt-bindings/sound/qcom,q6afe.h>
- #include <linux/module.h>
- #include <linux/of.h>
-@@ -385,6 +386,37 @@ static int nord_snd_init(struct snd_soc_pcm_runtime *rtd)
- 	return 0;
- }
- 
-+static int sc8280xp_lpass_snd_init(struct snd_soc_pcm_runtime *rtd)
-+{
-+	struct sc8280xp_snd_data *data = snd_soc_card_get_drvdata(rtd->card);
-+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
-+	struct snd_soc_card *card = rtd->card;
-+
-+	switch (cpu_dai->id) {
-+	case LPASS_CDC_DMA_WSA_RX0:
-+	case LPASS_CDC_DMA_WSA_RX1:
-+		/*
-+		 * Set limit of -3 dB on Digital Volume and 0 dB on PA Volume
-+		 * to reduce the risk of speaker damage until we have active
-+		 * speaker protection in place.
-+		 */
-+		snd_soc_limit_volume(card, "WSA_RX0 Digital Volume", 81);
-+		snd_soc_limit_volume(card, "WSA_RX1 Digital Volume", 81);
-+		snd_soc_limit_volume(card, "SpkrLeft PA Volume", 17);
-+		snd_soc_limit_volume(card, "SpkrRight PA Volume", 17);
-+		break;
-+	case LPASS_DP_RX:
-+		return qcom_snd_dp_jack_setup(rtd, &data->dp_jack[0], 0);
-+	default:
-+		break;
-+	}
-+
-+	if (data->priv->wcd_jack)
-+		return qcom_snd_wcd_jack_setup(rtd, &data->jack, &data->jack_setup);
-+
-+	return 0;
-+}
-+
- static int sc8280xp_snd_hw_params(struct snd_pcm_substream *substream,
- 				  struct snd_pcm_hw_params *params)
- {
-@@ -549,6 +581,58 @@ static const struct snd_soc_ops sc8280xp_be_ops = {
- 	.prepare = sc8280xp_snd_prepare,
- };
- 
-+static int sc8280xp_lpass_snd_hw_params(struct snd_pcm_substream *substream,
-+					struct snd_pcm_hw_params *params)
-+{
-+	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
-+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
-+	struct sc8280xp_snd_data *data = snd_soc_card_get_drvdata(rtd->card);
-+	int mclk_freq = sc8280xp_get_mclk_freq(params);
-+	struct snd_soc_dai *codec_dai;
-+	int ret, i;
-+
-+	switch (cpu_dai->id) {
-+	case MI2S_PRIMARY ... MI2S_QUINARY:
-+	case MI2S_SENARY ... MI2S_SEPTENARY:
-+		for_each_rtd_codec_dais(rtd, i, codec_dai) {
-+			if (data->priv->codec_dai_fmt) {
-+				ret = snd_soc_dai_set_fmt(codec_dai,
-+							  data->priv->codec_dai_fmt);
-+				if (ret && ret != -ENOTSUPP)
-+					return ret;
-+			}
-+
-+			if (data->priv->codec_sysclk_set) {
-+				ret = snd_soc_dai_set_sysclk(codec_dai, 0, mclk_freq,
-+							     SND_SOC_CLOCK_IN);
-+				if (ret && ret != -ENOTSUPP)
-+					return ret;
-+			}
-+		}
-+
-+		/* The LPASS CPU dai sets its bit clock from the hw params */
-+		if (data->priv->mi2s_mclk_enable) {
-+			ret = snd_soc_dai_set_sysclk(cpu_dai, LPASS_MCLK0, mclk_freq,
-+						     SND_SOC_CLOCK_OUT);
-+			if (ret)
-+				return ret;
-+		}
-+		break;
-+	default:
-+		break;
-+	}
-+
-+	return 0;
-+}
-+
-+static const struct snd_soc_ops sc8280xp_lpass_ops = {
-+	.startup = qcom_snd_sdw_startup,
-+	.shutdown = qcom_snd_sdw_shutdown,
-+	.hw_params = sc8280xp_lpass_snd_hw_params,
-+	.hw_free = sc8280xp_snd_hw_free,
-+	.prepare = sc8280xp_snd_prepare,
-+};
-+
- static void sc8280xp_add_be_ops(struct snd_soc_card *card)
- {
- 	struct snd_soc_dai_link *link;
-@@ -570,6 +654,10 @@ static void sc8280xp_add_be_ops(struct snd_soc_card *card)
- 			link->exit = sc8280xp_snd_exit;
- 			link->be_hw_params_fixup = sc8280xp_be_hw_params_fixup;
- 			link->ops = &sc8280xp_be_ops;
-+		} else if (!link->dynamic) {
-+			/* DSP Bypass link, neither a DPCM frontend nor a backend */
-+			link->init = sc8280xp_lpass_snd_init;
-+			link->ops = &sc8280xp_lpass_ops;
- 		}
- 	}
- }
-
+You are awesome, thank you!
 -- 
-2.34.1
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
