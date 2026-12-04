@@ -1,69 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796427421;
-	b=D7N53R1sYHM0mZ7UKwxKl3oExDQUPF563MRa4YtxbjDfNW826hKwLJM467YXJfl5lPTc
-	 KCh+i7hunmGUW1M4d7HN5lYhpzc8GM1/MVaz4b6ejgrfdg5DMfPikZzsct2JZy1Y92r/E
-	 Qb5gDZmXjIOsfQ2s14W72Yb9bB3tvXlTShxfhn3wgMeHEuZ5SPwCu3RXMRubtpGLCv7wA
-	 jMZuNVdVcfmI7nUNnCF8k8mFQ98JCjWiZKUE1gI8mfEFzB7ymFcNHBSV7OzxhQO30P2K0
-	 vYH08V16VaL1AMCUo/CB7gzMG700xdgreHSpF1TvpCXE12kFVR/mV1cfapzwGlVDshw==
+	t=1796427431;
+	b=NZ7iatRPtomGgDMW3nQmkdEyAM/CPGEjBdErnNtID3bay8eckiOJj7WlpY2cDAyAIdBY
+	 7CuxrDt68eI/pUzowFtAfSu195QORibBcVyHllMA8pLc1P9A0Hbvp1cd+Y5TY3OrQbP5W
+	 hd+qR+8yB6AqfXgnCu96zhmPcVbVYs0jCNqmLhCfDkiY9bOcZNcV/w3dygihBIn6CaUcn
+	 kcgiuqOEDrjs1w1X2NFDl0C8m7blxA5SRKmVhvGVo53JSDVYuLV1B4fPqvXg9ps3sRhLw
+	 wsJjgGxulHhiY9v4hjhfEyZVV/0pSOcHRKgAPOMPoTGQ3EMhhevlzj3xfKOhaaOoAtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796427431;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=mvNQxuGNH/s04+g6EaAfZ0IGFwrCDK6Q4arBqtcf59Y=;
-	b=aRkX/sTM1Y7ximBdEzjnmraob54VgQxsK5XGbY3EMVhkWEKF6NBG3hDRUshl269Wzz2h
-	 5UlEw9rs3wsHOKraUpAgCAVUfTkeUuLODrtX9ySDZ4T35pYVeYfrDmRIJSz3SxnYQGPE4
-	 0e7G1qg5zlT24k5l8j0pUT/ArluJ6tK5wmveffCO7TVZNQMLy+8DxX6PSja1EKq6fLtDE
-	 92sV4Bb7EtlvkB5EZCup7xJfnI53gUPnSSzpRlQuhoDyeCrQHPr8FREyyUL3yzywoxDPp
-	 ursCOkBGLLPmIC/7WJdHRW7sODbgD3oH2YKGYJUJHrawbb7yzIS/XAq2gHtav+4knOw==
+	bh=piuIVp+MWoPm82Ra3LR3HHt+m0/Wj8tsMQ6GakKnh1Q=;
+	b=ZlycxCmGaa532yDSPK3y3I1FeprkLc/0KQawChD2Kz0dcjolnV+9SpZ63vaOWsFuy6/j
+	 j0Ld8EeW4/2Mkl/SJX7CuQmo+yS7D9Ri6wfHW8mwQ6Uh5ypgkuw13OG68UhJhSp5C0bV4
+	 I8qleqi2MYjxGeksjbN6Pq3znxgZSMdJQPb7AyEjThM+WPWJTij7qa7rkocYZS6mt+3jo
+	 XBKV9QsN6lOlsrJ1l2+zNYsRx/HClNdy7nbQkwht6X7nW7eoPxCkAYul5cBT7p11Pj6HI
+	 1SBX70+p9YVwnWd8otb4OXzdb8ke9BW1HVo4foGbVHliRTqnDmDYTld+ZJJhVmV3BJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lxjE5/P1";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FK20sb2D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C803B606A333;
-	Fri,  4 Dec 2026 23:37:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D841A60A263B;
+	Fri,  4 Dec 2026 23:37:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxjE5/P1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC4A71F00A1E;
-	Fri,  4 Dec 2026 23:36:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FK20sb2D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A375A1F00A06;
+	Fri,  4 Dec 2026 23:37:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796427421;
-	bh=mvNQxuGNH/s04+g6EaAfZ0IGFwrCDK6Q4arBqtcf59Y=;
+	s=k20260515; t=1796427431;
+	bh=piuIVp+MWoPm82Ra3LR3HHt+m0/Wj8tsMQ6GakKnh1Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lxjE5/P18wETJ2jTZ+BrueZdgp4VEqL08CO3jBbAwAoL+CGhGWZNhmOw1KTQbTH9/
-	 ptqMXKopTxFDW0MhNKqiz58RHWLwbD6+7hCMnhbY8HVin6axh6wiNsCGnehPEcagW2
-	 d+S+UJ+dxe0kkpzIhmrPpVsxvGn9I+5a3uhZZWkhm8XNkrlj4JeiUlzakb5+Ij0bBj
-	 nItZxXLcWgXNRzr3VP3wVQzvVQ4V4zJPH4PXIflZ7PdehuFPMeUNEGbg0qNQTR0Uf+
-	 WdXtjaTQkdb5mP4SsQp5TFzvlujCD6AvOpaWkghUrQTL6Ust8hq4x8O9dEgjWuXbuI
-	 U2lVeghcJJwRw==
+	b=FK20sb2D38UgzdzA0xLYcsyN/lE7zq3SLlzuKZEyFbHW3Ik/TMBaLELw0jCxBA6KF
+	 vl6kbHv0QvZQk0/URmvwyig2W00p/XkiIyWS3ET9qtO7SxrkDBSCEvSkA424EaKHnf
+	 lU7f9kkF4GZeOwcDXGE6gXIihh6OyfiQ9gtPfS6zR4j/DaciOR9yDz17ZhI8Lij1jr
+	 X5eLGXJhCbphgSI2czj0JkTCsBaYruX5Py+imJO6/k8mIdJ6S4lELaVKVWpB41PZTb
+	 +r+OUxt4xcH8IKyz46m2/CfokJssMS6nBINy6ec1B7PjJGU7PSPZjsJrob19ACQkwk
+	 CwkwRo91UkDXQ==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
+	Vladimir Bely <vlwwwwww@gmail.com>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	Stephan Gerhold <stephan.gerhold@linaro.org>,
+	Nikita Travkin <nikita@trvn.ru>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Ilia Lin <ilia.lin@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Cc: linux-kernel@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-pm@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] soc: qcom: socinfo: Drop DT bindings with IDs
-Date: Fri,  4 Dec 2026 17:36:19 -0600
-Message-ID: <179642739310.1649732.16200048724164511077.b4-ty@b4>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] arm64: dts: qcom: msm8916-samsung-a3u-eur: Enable external cap for MICBIAS1
+Date: Fri,  4 Dec 2026 17:36:29 -0600
+Message-ID: <179642739334.1649732.5736592403237818192.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261123-qcom-socinfo-id-dt-bindings-v2-0-4504c1ce869a@oss.qualcomm.com>
-References: <20261123-qcom-socinfo-id-dt-bindings-v2-0-4504c1ce869a@oss.qualcomm.com>
+In-Reply-To: <20261202002023.441356-1-vlwwwwww@gmail.com>
+References: <20261202002023.441356-1-vlwwwwww@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -77,22 +71,21 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 23 Nov 2026 23:12:09 +0100, Krzysztof Kozlowski wrote:
-> Changes in v2:
-> - Fix order of QCOM_ID_IPQ5404 and QCOM_ID_QCS9100
-> - Keep QCOM_ID_QRB5165 and QCOM_ID_SM7225, as these are the last ones
->   allowed to use that DT ABI
-> - Commit msg fixups
-> - Link to v1: https://patch.msgid.link/20261122-qcom-socinfo-id-dt-bindings-v1-0-eeee0ffa25da@oss.qualcomm.com
+On Wed, 02 Dec 2026 03:20:23 +0300, Vladimir Bely wrote:
+> The Samsung Galaxy A3 (2015) uses an external bypass capacitor on
+> MICBIAS1 (matching the downstream vendor devicetree). Without
+> qcom,micbias1-ext-cap, MICBIAS1 noise drowns out AMIC1/AMIC3 capture
+> (noise floor ~1850 vs ~55 with the property enabled, tested on
+> SM-A300F).
+> 
+> Enable qcom,micbias1-ext-cap on &pm8916_codec.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/2] soc: qcom: socinfo: Copy new SoC IDs from bindings
-      commit: d7875a9f4dbbfc4a37e612ac51c7f9ac5907b10d
-[2/2] dt-bindings: qcom: qcom,ids: Remove unneeded ID constants
-      commit: 8186173ce76b80dc4f5de1a90993bf08a846b853
+[1/1] arm64: dts: qcom: msm8916-samsung-a3u-eur: Enable external cap for MICBIAS1
+      commit: e8323da563e6fc77c25ff51c0c92eed5f4b5fa6a
 
 Best regards,
 -- 
