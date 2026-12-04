@@ -1,67 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796416059;
-	b=Bf9LToJaZbl1RPwoqUBrhvoFSNcpgXTZdN3I2zCZD8Mrnn2wDliVHz7mV5CpTwZC9eP8
-	 pIpioiR2891ncH92W56n4+KHcetWLwq5AqOWMjduA1kiM+o2qqXTlIYSfRQQl/naxzjmj
-	 wAJrO7MuoR2G4ewTsge3M5cgg6EbohZWQge1x5gRoyi2kbA9G0Rau4t7z5dFGgP4O9Re0
-	 Ya+OmXjPfhSlyuL+3zC/sPCn1tqZNBsmI0xIdgn/p6JXcl7faK2rDRQigF/TndCD4Shwx
-	 f/zY2LIckTtF3dNj1M+9MKRzyMiQJOCxrmVwxuNvA/ECa/ekDXZHe1CRCvgeikLMeJA==
+	t=1796416304;
+	b=BH2yGSeTur6JNtB6qVwn9+FkISaTuXH3gmmU7negHOUf+A2bhra0y+Y36u3bOijRpnUP
+	 ItQt0TvMiaTpe5/FVpNJlh7ifMB6dhsBLAyOU1E1EHNFW00i19d/7AVMQ5zTUz8KFCugc
+	 BAd52ia1Pt2Txb30ZR5Wzz4iUCnPHwoTMVNCmF1rPetNUWucn2xanqijz0zBiNANEEqYS
+	 dWJ3dJxajJvq98o3lm3t9jTWGa6waNcK5gU+1SlIvXqhE40iX7JxWDkjz4+ECeOfbpqcA
+	 voRevwalMLFNTAEqovgWuqiLyrTiNcUXsaB3XmLJ/ubuS6lwI1GuRQ3msW2by/Kvv2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416059;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=JJAScCTUFA07Psuxm1iZ7ZNiRKT4pYAV++hAYrPglk0=;
-	b=F5tvhMfWwsbD64mzfTNbzkG8RHLYf1SAe/nXs9Hd1lC8q3oCfWEQy+bNVKqsQ/86S5DG
-	 YhvUomUDvndzbJldtcumpFVcGEujZOfRdo15Wh6ArjnlZvJc27sw55z9SEpDsY8OqFU4q
-	 vR7/Bxr49cot4kcaKR3lBuFEP/wGyduQDtzNb4hx1Lj8FQVivb1kwu0418tC+/zyb4JUP
-	 tNO2ekEZ7JwxMg7cWiv5N83w5gOiEuY1usuARUu5+wJIk3G701lMZY3UTXgLF/XbR5Msc
-	 W0doBrOb8KXxngDx7KtY1IxePyJ7RSdpQMCoE41ioGvpwayf+EoOCvuuwQEZnOfsvUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796416304;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=eN9Eu33tHbl72Au28EywwghKCNJzBbTJPDzFU42wBZo=;
+	b=UpifHANgo8NykgQY/n87ORKVKNNWjA6t/DVlhlN4Pe5LiDaUjt+mUdYOFBkGzpboVdxS
+	 mDkb4ORodXqjwiFai7eA0ErUHEPvTGQPwOei7LBw3Gi6SKCMxTxvxAPZ8SUAtEWkADGxj
+	 rz0e/iKzaLl5HRk/XLrKxqq7rdaqRzfQMd9eeJmUJE7UZzucBgY5MIX8OFQX+FWFabWT+
+	 lluwUxMK2TXu0JzQRRZ7BpDY/XYdlju/C1OdhT4jcnCwHhltA5IoVXH2oKMPnNBK0xcKx
+	 sxu1J/hqfdtNeeQY1My2pgkCzqMIOUv2b2rVY+BUBehYsAi5PnO5/ItKZQJdXmf5F+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gD8ZoLN6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=ieee.org;
+	spf=pass smtp.mailfrom=ieee.org;
+	dkim=pass header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=eWpWASVu;
+	arc=none smtp.remote-ip=209.85.210.48
+Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com [209.85.210.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1F26606A322;
-	Fri,  4 Dec 2026 20:27:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED320606A32D
+	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 20:31:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED320606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ieee.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ieee.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gD8ZoLN6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F5401F0093B;
-	Fri,  4 Dec 2026 20:27:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796416059;
-	bh=JJAScCTUFA07Psuxm1iZ7ZNiRKT4pYAV++hAYrPglk0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gD8ZoLN6yDtko+PN5aQnvA/ov0wrhX1oEpzrd0+yShv281ARuqatS6MdLEIj0Isuc
-	 Clibq0DFVsPe9CAzMnE5K+ytCixghWcdN7ZM5CQaXItLNo0v+GLTLemHQdC/rKovL9
-	 88CWNmWYTGRtHoDJaIr+ib053VW0tAulfsEMBmU6Em+ACpw/6G2pv9lWnnnv1bs47w
-	 NlxNu9uQPa7JM8NvwZOwYvARYoU+ZiOAH9X8NCn/FTcgUZDn6lgY0sHyCZd68AGjKt
-	 unH9bctEQgwzWe7e7lLIW/YGrUPuE56AVMG96hpWI5AQDpzkt6m3rc6i2SpxCV/uov
-	 wrLLH+y5gTVKQ==
-Date: Fri, 4 Dec 2026 14:27:37 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-Cc: Frank Li <Frank.Li@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Jingoo Han <jingoohan1@gmail.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	mhi@lists.linux.dev, Kishon Vijay Abraham I <kishon@kernel.org>,
-	Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Niklas Cassel <cassel@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>, linux-pci@vger.kernel.org,
-	devicetree@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>
-Subject: Re: [PATCH 07/11] dt-bindings: PCI: qcom-ep: Add Nord PCIe Endpoint
-Message-ID: <179641605715.1173308.9817664490954999393.robh@kernel.org>
-References: <20261122-nord_ep-v1-0-6d8839ffa9aa@oss.qualcomm.com>
- <20261122-nord_ep-v1-7-6d8839ffa9aa@oss.qualcomm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=eWpWASVu
+Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-8633b750a12so624133a34.2
+        for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 12:31:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ieee.org; s=google; t=1796416302; x=1797021102; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eN9Eu33tHbl72Au28EywwghKCNJzBbTJPDzFU42wBZo=;
+        b=eWpWASVuAseN7ZaD97WS1LRpvUIT4jVYCp99AFptAj1Y5tlIyjAprkeyKBCtHdFTGa
+         N/+3BMZUketuP8ACoQUrIGOvceAVAC07tvgfhKl/icafafdi0fyEes5bwj3UMZxnfc3p
+         /qNNt0Q4wA5RBNF5bi3YgkBYU7wI18X5Adolc=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796416302; x=1797021102;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eN9Eu33tHbl72Au28EywwghKCNJzBbTJPDzFU42wBZo=;
+        b=UWe6Al7vZHNBGDzrtr6nwvDVUzGxLnwp34YBTR9pDfJKo64+AJ2PCRbFehws44FIso
+         kLSnpck2gOoeqc3dC57OKVXmEM/g5RtqxF1mPSs5bpGb/Wdu2staHuGvzx2pFg7VFZGU
+         sCKeZ81xjiBCwquJy2tc6TVSSEArZNyYpIf+vNwy0toDvUwCy6LS0B1trypNoD8nFjbR
+         41qhwR+SLi6+fI92Cbx4WZ/kZZXPsa5lAJMMwxSGaAgmMJYHTIMaki43CHkhuUZIKzQ0
+         1ei65F1N5xqwsToytNu58qxgoeJhtgTZv2r8fxO7SJVSGabrybaG8+kZsj9B+CZjEAN7
+         73Hg==
+X-Gm-Message-State: APuU4Z9hczBvy7oKomnZmrHN5AAUv2647JN/qT1M7Qcuhebh0PG6jFBM
+	8vnkEBPmm928dKAjkMiR/WX3wNpmOCIJHL5EbnWQ+RYnmyqLdc/yYISZxl86BUnJUg==
+X-Gm-Gg: AZFdTZd3oeBU/+1ga/sbadcWtay22UbhGUEa/nT0CQ2jM9bTjWYmu5qLb8vupUvUcK3
+	wYpX0mWTkuq83Q5PwLHwiOuf8RobTGQCqABCYAvngCJCapg9qmyoDGhqs0pKVwXufHgh5LVzaUj
+	odncwKSFPpkRt1Uz4uWbHHJ5lx94mxqKIhvcFqNYZewjpE9pBrODtR2dOqpa/QNR6553jCWFjwY
+	wgpZ9vX+9s0L8qFJB4COpi+q0Txai+vS/bSH5lKX7hV9oYcNXTY1FpcFi5o9iJdSQFv7ZR0ul4H
+	42O0BlwWd7fcHEmbPsvBaogpMv5o0x3CQHJtNz30PUH5AZNXevBR1hUaKr0msDyf4fdkpK1u/4r
+	Z9KZFq2Q83jbxTMj2TueRI+Egma7MeFIpDBTTCEbvnnfV9Mj3bwEr47d6n5o0eP0lRgE9115EfL
+	gd9hxchvK5lLWHu3xVTd+ofNcfstRFqLOsfOsXeYa4jzdtkE0iPa4nN82/hYxLWYoksYohaeUSb
+	H4EdhWyNrDCg6YVFtDnpaMtgeNh5L4vsa3Ex50/9jG219xnKmzVv7x14ilcxJyb71s50Cctsoar
+	FjPcf8GQ5lsQ92arlmujwvZnTA==
+X-Received: by 2002:a05:6830:230b:b0:862:c3b7:c2b0 with SMTP id 46e09a7af769-863f898c267mr4087737a34.9.1796416301957;
+        Fri, 04 Dec 2026 12:31:41 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.googlemail.com with ESMTPSA id 46e09a7af769-863f815f24dsm3124220a34.3.2026.12.04.12.31.40
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 12:31:41 -0800 (PST)
+Message-ID: <10a2087e-71bd-4601-8587-514d4736217d@ieee.org>
+Date: Fri, 4 Dec 2026 14:31:40 -0600
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -71,26 +87,56 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261122-nord_ep-v1-7-6d8839ffa9aa@oss.qualcomm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v2 1/3] dt-bindings: net: qcom,ipa: add
+ qcom,sc8180x-ipa compatible
+To: robertijtsma@gmail.com, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Alex Elder <elder@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+References: <20261126-qcom-ipa-sc8180x-v2-0-89eba621da95@gmail.com>
+ <20261126-qcom-ipa-sc8180x-v2-1-89eba621da95@gmail.com>
+Content-Language: en-US
+From: Alex Elder <elder@ieee.org>
+In-Reply-To: <20261126-qcom-ipa-sc8180x-v2-1-89eba621da95@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+
+On 11/26/26 2:14 AM, Robert Ijtsma via B4 Relay wrote:
+> From: Robert Ijtsma <robertijtsma@gmail.com>
+> 
+> Document the Qualcomm SC8180X (IPA v4.1) compatible string in the
+> Qualcomm IPA binding.
+> 
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
+
+Looks good.
+
+Reviewed-by: Alex Elder <elder@riscstar.com>
+
+(Looking at these patches now...)
 
 
-On Sun, 22 Nov 2026 08:26:20 +0530, Krishna Chaitanya Chundru wrote:
-> Add the qcom,nord-pcie-ep compatible for the PCIe Endpoint controller on
-> the Qualcomm Nord platform.
-> 
-> Like the other DMA-capable controllers, it has three interrupts, requires
-> an IOMMU and uses the same five clocks as sa8775p. The instance that
-> supports MSI-X additionally exposes a dedicated MSI-X BAR as an eighth
-> "msix" register region, so permit Nord to carry seven or eight reg
-> entries while leaving the other controllers at seven.
-> 
-> Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
 > ---
->  .../devicetree/bindings/pci/qcom,pcie-ep.yaml      | 38 +++++++++++++++++++++-
->  1 file changed, 37 insertions(+), 1 deletion(-)
+>   Documentation/devicetree/bindings/net/qcom,ipa.yaml | 1 +
+>   1 file changed, 1 insertion(+)
 > 
-
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+> diff --git a/Documentation/devicetree/bindings/net/qcom,ipa.yaml b/Documentation/devicetree/bindings/net/qcom,ipa.yaml
+> index 38e3830512feb375572c8801e06fbb97c33d9d89..99e5464dc47e53514dc8012ecd06654789ef6019 100644
+> --- a/Documentation/devicetree/bindings/net/qcom,ipa.yaml
+> +++ b/Documentation/devicetree/bindings/net/qcom,ipa.yaml
+> @@ -48,6 +48,7 @@ properties:
+>             - qcom,msm8998-ipa
+>             - qcom,sc7180-ipa
+>             - qcom,sc7280-ipa
+> +          - qcom,sc8180x-ipa
+>             - qcom,sdm845-ipa
+>             - qcom,sdx55-ipa
+>             - qcom,sdx65-ipa
+> 
 
