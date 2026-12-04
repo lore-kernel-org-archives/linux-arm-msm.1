@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413357;
-	b=hYf087Mlyl1cGqZWsq24JHrWA5TgM1rFXXLPYUtP3GVpKOWcmhBi3/fG8cqW3OSBBJ+k
-	 1FFgCy/mqiipqJEEdmu1MEyWEhmaEeS+RCs1s73KrhReQApe1O8OzZvMj9Qb8xNTJjkoj
-	 iDLSioM9V4dzCMm0v5siNeTi9x0oL0PmilQm+ZniEnYiQH101bWWQQbCI9lb8a40Ih1GH
-	 W401zpSTmGTZ6r5J38CTbD/fJFILXHs4SRJu1Av2nJWSYo5sfoUqipafJuLPn4j8N7JWQ
-	 iuDLlA3nrUNgfg3o8MQz/EFyaqspIeqxJD2O9rXhyeU5QrZieaMFOeTCnLS37mhZ2dA==
+	t=1796413358;
+	b=hqd9h+6EZoRdZQAqkjfr+CnfoCAX82qLrYz0pjED0ip52qxKHcoUK3lBc7nlz5zHHNkA
+	 8lySt1m5s8MDy90+mIfnTq1ReMhslqGWlxUJ7xb0T4EC7gUOrsLFDA/BKV+jcVV066f4M
+	 qlkIJ6M0/0imTGdo5v03hknsYNiNmHzUOHUUMStryUs6Czjxjsoxp3XCaCmXBqcdP/PD+
+	 XAfMGCiEOSBRcCftLlrSHgHkTsJX9/gBpQMAE9i/0el2Ua3DNpbmPkL3fL7cpbVWksUXf
+	 O37R28KNHJkY72zamr6im4j73Mh45QPBRHWbfGqN07Lg39ldUXWIBOJ1a6X1d1vVFcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413357;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413358;
+	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=G4nIPE3re/tnYLG8VM/NcrdpMIVwTrLAh/mDuh0SzaM=;
-	b=SdveOSVifMS1Y86aMd0OymLyoZsN0Lrxv0SY3yLLjcFVssP9SJGxsYyZqzchXNP9CiJi
-	 6NBtcKyXj6q3l2u/uXvLzchZ2RA1LiTMn9mAMHBUhPDAg4wo8CYQDhTapibo3Tm3xpFQV
-	 8jCT6W5rtvKiygw4IZOB5+t5ty74mCe/PhLb0lMvgk1nfGjGTr1T0F6987Kb2P9d/xuS8
-	 pkiCOCXmJ+OGYTbllHn+IcRFQT9jSi/Wo6GNoJy3s+da25FnNGdZhTqr2x7du8JIK8TXu
-	 HXXvCt77Fksd145VGvL8NBvatOiH0ucP4oMTqDtBGvjC6qVCHg8u96HkKcRV2ka/19w==
+	bh=Wuvu4aLCnMXKdFOI96VP/66QfhNP6cl5Lr9udRo0Nbs=;
+	b=YljFEvmnjn6YkSBRLoIMeGjO977aJYVtB9mWSKvauXT24r+zIou6cYLW9NqjqFKLIn3U
+	 0UDmUIudP7I3idx/QWg95OF//sJ4yXIYoshfkzZIDegk1ETtQO9CAYa2gbTI1nH1EjKtH
+	 CF2scnf4N8p1B/EHigfye04lfX+4aXgo/ogliOYlF62TUiq+ssD8K1kebQDtm/GMpmKBZ
+	 /sRolJQmf9KI3uSpMPKVkI38X8GnSf/JFSFIHM2nHNpb6/dybDVKlCnIxdN6w3e74eO7n
+	 9IL/e/OSiPPJ9FSlY4NkZIAciygP4vTIjYP2IK5iNOSIY7fVvU63IZf5T1ioWwTj/Iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKGmLHi5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oxgIEoV5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CB7D606A322;
-	Fri,  4 Dec 2026 19:42:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67F66606A680;
+	Fri,  4 Dec 2026 19:42:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKGmLHi5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 829051F00A1C;
-	Fri,  4 Dec 2026 19:42:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oxgIEoV5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 730BF1F00A15;
+	Fri,  4 Dec 2026 19:42:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413357;
-	bh=G4nIPE3re/tnYLG8VM/NcrdpMIVwTrLAh/mDuh0SzaM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fKGmLHi5nqhYrjt1RgAhbWpYo/zb6lsFxPljVeK7OeLauHostrdZv1aYi2GOFRNtA
-	 ldi8M00FHdL3qgtmc/h0jHkqbHhYGwwUAREBmzCezMg0AXIigXYn1hTbiDINObgnxJ
-	 2kQsKRnIFe8lTYp2QZVwSVjncJGF7qXdxWpR//MW4mxKAehISxpB6Hw8j5iT2f6s+F
-	 AcWQTscTg0W2aPyGOC7pkrtehtOhAYKm1g2gZDQNj4T8xSw5a2R0TrGu4xE/HlUo/g
-	 wJVDy7lbSRj6Not9jrCQUEkvQdSw3pRJiFcgri9goDD9ZLS3qEM1qj3soo9IdEnevk
-	 sWte+ZBBzJgfw==
+	s=k20260515; t=1796413358;
+	bh=Wuvu4aLCnMXKdFOI96VP/66QfhNP6cl5Lr9udRo0Nbs=;
+	h=From:To:Subject:Date:In-Reply-To:References;
+	b=oxgIEoV5iEkJ0D4gTZlMk0s4q605XcFH2NV4RKOIvcrjMwt0Xq32D7iqCfKJEvFlh
+	 38XXi5GwG3h4OxSpoEtuCKXstNzVTwDOImvNMy/VvGNGFUU5mqNGXriFIblRrgwdCG
+	 JBiAMidzQKGEW8rPj8s1w3XWDE4V928qumt21M2+KN5PsiUHIAwxAVWe5vRYw+2XkL
+	 MGsXhds0Xn8bb2v5/g1P1zHVzFvKGwBnq7g8F4SXWeVlYeuiUKhLAyZf2gj0IKlA+3
+	 R7NOfscUsDhvTSOuzj7gDezR5QePiAA04w+fB5KIx6CDapUIVSUAm7sP4v3MIE1NdN
+	 e5MHuuWf8sfvA==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Karthik S <karthik.s@oss.qualcomm.com>
-Cc: Abel Vesa <abelvesa@kernel.org>,
 	linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/3] arm64: dts: qcom: qcs6490-rb3gen2: Add HDMI and DP audio support
-Date: Fri,  4 Dec 2026 13:42:12 -0600
-Message-ID: <179641334370.1124094.5221106521111930616.b4-ty@b4>
+	linux-kernel@vger.kernel.org,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH] dt-bindings: arm: qcom: Fixup sorting of Eliza SoM entries
+Date: Fri,  4 Dec 2026 13:42:13 -0600
+Message-ID: <179641334343.1124094.3897117201052970549.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261026132517.1133138-1-karthik.s@oss.qualcomm.com>
-References: <20261026132517.1133138-1-karthik.s@oss.qualcomm.com>
+In-Reply-To: <20261012094843.66537-2-krzysztof.kozlowski@oss.qualcomm.com>
+References: <20261012094843.66537-2-krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -69,31 +69,16 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 26 Oct 2026 18:55:14 +0530, Karthik S wrote:
-> This series adds audio support for the QCS6490 RB3Gen2 (kodiak) board.
-> 
-> The board features an LT9611UXC HDMI bridge connected over secondary
-> MI2S and a USB-C DisplayPort output. This series enables audio output
-> over both paths:
-> 
-> Changes included in this series:
-> - Patch 1/3: Enable secondary MI2S pinctrl and add the MI2S dai-link
->   for HDMI audio output via the LT9611UXC bridge, and sort wsa-dai-link
->   to maintain alphabetical order
-> - Patch 2/3: Add #sound-dai-cells to the LT9611UXC node to allow it
->   to be referenced as a sound DAI provider
-> - Patch 3/3: Add a DisplayPort dai-link to enable audio over USB-C DP
-> 
-> [...]
+On Mon, 12 Oct 2026 11:48:44 +0200, Krzysztof Kozlowski wrote:
+> Commit be9222a4f92c ("dt-bindings: arm: qcom: Document Eliza CQS SoM and
+> its EVK board") when applying patch from the list, placed the entries
+> not in alphabetically sorted position of fallback entry (the list had
+> correct placement).  Fix sorting, so the code will be more readable.
 
 Applied, thanks!
 
-[1/3] arm64: dts: qcom: qcs6490-rb3gen2: kodiak: Enable secondary mi2s
-      commit: de9392271abd86d1d1870054e1c8435a7258a376
-[2/3] arm64: dts: qcom: qcs6490-rb3gen2: Add sound-dai-cells to lt9611
-      commit: 3a81bb6534c09b68545d59d4e435bac66fcb38be
-[3/3] arm64: dts: qcom: qcs6490-rb3gen2: kodiak: Enable DP audio
-      commit: 0b3376ae656721ab1bdefb3f946b92a306822bf3
+[1/1] dt-bindings: arm: qcom: Fixup sorting of Eliza SoM entries
+      commit: f24063a38b10f23735ff5a270804c179b995165b
 
 Best regards,
 -- 
