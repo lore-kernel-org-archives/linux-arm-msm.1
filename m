@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413363;
-	b=3+19E6lZBAGbcMMs+alOb0XgkWjxUaKRn+sLLLna6LsNFjhz4V6J+O6dk0/JTy036/hy
-	 4rTtb8YhEyIc6XnuUtN2qv2yViCXGsAfCqUIO5MOdz6ub9bkN/ajKLAczC6WSXQmQvQdN
-	 37iYgEXprJ0cGcJGCZODTd/fTlDoTsW8t6ViWzZOhZvqH9Jb1Oh3/fjVwp7EOBjm2+SV7
-	 Z/Tn2Pn3gVJAZYgGTBRkg0AE+9o067RXs71v1f4EEjF1sIcnolXr+5NScHmqY8gksKrcC
-	 EiCbzDcoT5LoSEGLZOcvhfr2cxVGBqeFg06xsccl8vqsYMrzLKmhjSFAkh622fTri5Q==
+	t=1796413365;
+	b=rqjqxFd/Opq7RFM8RKVZDBu5R3kc9KgJ6UuMYOlQ8ikjSLrfoKU6moDQrVWNasl+TywT
+	 HJRbZmQwQOcuLZEmAb86QjaVcNj/wSLAhRjSGIPvtk710MJcmGxYmfozOQLO2WCGQT/ug
+	 xBILkpa1ushc4PC21ercdKvXPUuKZcGfxi/SS+lbZjUQa8hik+tIJ+8EZPMPkIQtLuBfq
+	 6wm4iGT28Ar71QtfMrQXQhM73cj8G6XfeLTucWuqeMxxHq3Z7oScbRGtC7NTZEvIRZhYV
+	 vmvw7Zxs+Do7uuhFwkyquXRz2N8DIZcENe1St/4me0yRqr1P0RWUmPmIBz4QiYgy2mA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413363;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413365;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=1nkbCO1gprY8JCC7gn2Ue76V504ZmDg5PBLYwP+O7AA=;
-	b=4IDxt8pIkkFmK7LDmLs+KqCDY0AGMU769PwxZLbkfYp0XG39bG7ESIUQ29qg/6jjfFiV
-	 c1Z/sTXSdcnbB/AAw6DIcA83Rbis6wp0ZHLXMa6s6dBxc463AmLF5zXCbGPANA/EB4zCD
-	 xyJmb0TqAI/Hgx9Fn/OWUgnPslIcE72zNNBvC2G2VG1FoR4ShD45AZFILSsEi5+gLBOTG
-	 66rgvEfcBWGlw7u0ifHoe+rbxoM2JHXkEVL/IEVhOom1EknJGQ5XnbvJfpMHd4AiXeplh
-	 909vB1HbZEtr6rH17ipxxtl4iIRlOw55Dib4MNzVa3meBSy2STYIM+oJw2OfjK8FK5g==
+	bh=p7wl73SAa1LUoXYuizvMfpVpv3jTQvx1ZVq/VIvKY14=;
+	b=ACxxLUHAu/FyCqyZFkU5rvaVB5E3S6l+zLr2fudbkm8wDj+9cTqxKR+ViqWE1UOx3eZp
+	 D/jRYxtw4rq8wFEXIjhy+RwalC0krCWz6giozBIPoktopqWXHSUP+RTQjveW3IcTM+8z8
+	 Yz1CbHnHLF63gICf5U+4gtIk5h7xBpYbydB/4MLK82k1ncuBaBkYhE31B34OF9Sf6eno6
+	 7aK/dcDUuzZHSDwMWNV8gPHY7PQkXb3UCLGU8QYmNhIOXH7EVvXS2jCyySTvfIMXPtTWA
+	 qBxEN6D7aE97RZk0pzXhws1r5tP0yG5ffqlgZ9UqfL6KT3SCnkWpXCohhpkPm0Qi6BQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iSyRcWEM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYxY5keh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0824B606A338;
-	Fri,  4 Dec 2026 19:42:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B91F060A383A;
+	Fri,  4 Dec 2026 19:42:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iSyRcWEM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 651691F01D67;
-	Fri,  4 Dec 2026 19:42:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYxY5keh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 838011F0093B;
+	Fri,  4 Dec 2026 19:42:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413362;
-	bh=1nkbCO1gprY8JCC7gn2Ue76V504ZmDg5PBLYwP+O7AA=;
+	s=k20260515; t=1796413365;
+	bh=p7wl73SAa1LUoXYuizvMfpVpv3jTQvx1ZVq/VIvKY14=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iSyRcWEM6EWGsr8LY+LC38nS3fHAkGglqaLWu8/jvPrVEroO44Iyst2T6MB0NnjtN
-	 eShQo5rQbwb1QSqgEcGexImE0XUmAtU68FxyP4XlgNSweZXih4PAv0aEDfhjVJ4tlE
-	 ZBzxqw92KsOOOWuplpqtszylgvEORYvP2Xp+fSkPf44lYqxYDFOcSwsSqQOorryPJE
-	 PCszpqtPqgHCis/ZsU+VkNbc2uo9n1RLPGoZXjQzbmaP0J/dsR3B7V5m0oQriojdmh
-	 ev/TigF3/CLvWqIsuVoeHr6g8aQjzcYyQerCygh91yONQ5mwSbIZiagYFK/qPG31p5
-	 b/zQ5who2FA7w==
+	b=CYxY5kehSZuCNy07WyaC1JOlrHixvaPvgKGWJUEYTn+4Pc0xDilFp2fwBtmrh3l//
+	 G2H3MJWZnopaHczwxDzv7z+AoE7vKqY0oWT9+lbBa5fw1vqCdI6CrMyLnunms/t6ou
+	 Wc52qwKFRA2WeFDcav7RF6P7ig+gCoeiaNYgK5ipE2M06W7HMKWEUJoBYlz3QdyMnB
+	 w9dWsIkIYT1aHnARYyLT+kKraxw4Kaj0LnKjAfw7Dztv+tGsYsYKbBDIYMOpiorOyL
+	 uH1198PP5QvYTWM5NVPCnLkiiceI/RKZ8hEODiaX+7byJHRp5Jl7Os1n8kpOaE/Zbh
+	 G1tY4NotpM0JQ==
 From: Bjorn Andersson <andersson@kernel.org>
-To: konradybcio@kernel.org,
-	conor+dt@kernel.org,
-	ShiTou Hong <redstone.dcity@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org,
+To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Cc: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
 	devicetree@vger.kernel.org,
-	ShiTou Hong <dc_redstone@outlook.com>
-Subject: Re: [PATCH v3 0/6] arm64: dts: qcom: sm8250-hdk: Enable additional peripherals
-Date: Fri,  4 Dec 2026 13:42:17 -0600
-Message-ID: <179641334373.1124094.3630754729494064303.b4-ty@b4>
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: nord: Fix GPI DMA wiring of QUP SPI engines
+Date: Fri,  4 Dec 2026 13:42:19 -0600
+Message-ID: <179641334318.1124094.13551330026518404188.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261030013135.158157-1-dc_redstone@outlook.com>
-References: <20261030013135.158157-1-dc_redstone@outlook.com>
+In-Reply-To: <20261118112407.103412-1-shengchao.guo@oss.qualcomm.com>
+References: <20261118112407.103412-1-shengchao.guo@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -66,30 +70,20 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Fri, 30 Oct 2026 09:31:29 +0800, ShiTou Hong wrote:
-> This series enables additional peripherals on the Qualcomm SM8250 HDK.
-> 
-> It wires up the SDHC2 controller, the LT9611UXC HDMI bridge, the FSA4480
-> USB-C protocol chip, the PCIe ports, QCA6390 Wi-Fi/BT support, and the
-> PM8150B LEDs in the SM8250 HDK device tree.
-> 
+On Wed, 18 Nov 2026 12:24:07 +0100, Shawn Guo wrote:
+> Commit d8005dd04efc ("arm64: dts: qcom: nord: wire up GPI DMA for QUP
+> I2C/SPI engines") put the QCOM_GPI_SPI channels of SE 0-3, 7, 8, 11
+> and 12 into the uartN nodes instead of their spiN siblings, and left
+> spi4 and spi14..spi19 without any. The UART nodes now carry dmas
+> properties the GENI UART binding doesn't allow, and 15 of 18 SPI
+> engines can't use GPI DMA.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/6] arm64: dts: qcom: sm8250-hdk: Enable the sdhc_2 port
-      commit: 2acbb2fffe6296ab6edcda2727fce20550a76da9
-[2/6] arm64: dts: qcom: sm8250-hdk: Add LT9611UXC HDMI bridge
-      commit: 0195d8b4cc13923ee252970394feb0d0ea8a9bcb
-[3/6] arm64: dts: qcom: sm8250-hdk: Add FSA4480 USB-C protocol chip
-      commit: 66ffddacc4b533b87fca0f6f88d06372eb18297b
-[4/6] arm64: dts: qcom: sm8250-hdk: Enable the PCIe ports
-      commit: 138135217f32991f601c2e8d806cf61e81d60b17
-[5/6] arm64: dts: qcom: sm8250-hdk: Add support of QCA6390
-      commit: 7598083f0fddd4a594eee4c438e438e5fb1c9184
-[6/6] arm64: dts: qcom: sm8250-hdk: Add PM8150b LEDs
-      commit: 11b5ab1d7aebffacc049ac8e4677835682825f0f
+[1/1] arm64: dts: qcom: nord: Fix GPI DMA wiring of QUP SPI engines
+      commit: a2116845add7cc00b741914ad4f21338d508057a
 
 Best regards,
 -- 
