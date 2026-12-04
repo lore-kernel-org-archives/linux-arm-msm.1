@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413366;
-	b=GMv9/Zmq5exGA9KxACptJkF360xg+TueuXo/VorfEzP+VkgOh/rHPIEMiKTDDfCl5b/r
-	 PuiuJ6hP5GHB46OOYgGQ1vQMLkZmgBTiocFrk0KzM2so1Vj+t6td+EubVZKxzpxgT6qQm
-	 DRTav7ro3uw+3ZxS5vozL0XLIiHfQnhxpbW5bvX67CHKlxBIr/i49FZaC/Rj05a/nKtMq
-	 ZOB+Elli4c2FYypg1fd8fNh9jsvhi55bAKJRd3b4a0AGCrWq0/A60K1zd73HeUilX95lB
-	 Vtd6LZrgXQsaV3/7jyOJijyYgPpDCwkBnpxjJBC1Cm/vAldk4dNgBQ4lr/XXj8KNNcA==
+	t=1796413369;
+	b=FAKC2oiEdEOCoLg2JbjdDyB/gv0NsimRqwJ6d/aHyZISfa7qW0ep14dhPUcB5whnkYMD
+	 1GIuKo205z6xQRC5MfQ2QA1GmvaD7/0JhjgAttEJRLxnw+oGv/GJ50kaLHjGdhkJn60ms
+	 jq+iPurnREyKfSeGxQgZ6TLb9lS8dEyt6LIwdmaOXS/MWxS1V9XUZOQO1WnE7WDNGxQel
+	 zSkT82z6YZz/ZN4ZNoWIERPhjJUVcr+xVSmiffSj7lpsuBKYkkvfZFLNpPOqBImIJcgTt
+	 FTyT64ewNjTwkhyqJMlxEziK0Tbbkk7Xongob2IboBcbZL2f7xCbh+x/EDvgmu83naA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413366;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413369;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=k15RJNIubd2bi6j2OkC3V+vG21dyiSHiZzgAuCUkp3Q=;
-	b=y9E/pYXlnTfT/7ore96U1QGLrmaa/f7Ko7luJZLpfrKOrpM0BKLjeC9y7VP8AM66Bfdb
-	 EjKHJEdNOKHfXUHQ4moWPmr/t9VKGsbHQy1Ub+G0MZ91wuDCTHTcdksghg7HeWrARJJdl
-	 cw5gU4jiKdAO0hsoXqz0rdYwNarpFZcRAPuZPkTHG336p5bWyTWd1m7DZGXL2V4U/3Suw
-	 mdHQYjke6ejKQ/kYefm1dNDv6f4FJxf55w9cc0ksq4EWGzrPUY+oZaB+TEBdFeIfOr0Im
-	 AG24yUtQA7kYAFAhdKeBFGqUc/mZ2uaVjX9ocb+R/CduxE/SDKmQ4+QrcpXu8wz8WAg==
+	bh=e56HXtLtr2kr8D0YF0DNGHIENvpZ76fw4JXzv9jXavY=;
+	b=h0pQXrqPILIIAvof4lsSoM3f+z9GADVcw86TTrT7FI9DCz+OE8edbHLPDpU8S/T4gwce
+	 QydaxcF48wW7xQEdknkxftCL8PGvmtHUFAw4PuumAz7xaXs6gpUclmcuyBWOuHlzBXIEZ
+	 pwM87JXPbPKyvShg4EmRnmouwEKXRrlKdFrGKw6BpdP/F/I3QO2UjL/UQV+vLS960dV0t
+	 42pXAotwci5BXV4GJqNn5Gs1X2n2m4bA5KZPXqN/1HC/CY+JMxCNOSY/B5b9yLK5etggP
+	 jpXuu93kESn7halSmjDRdCynfzulWtATGRaia9pudFbEJYNK9C1z6cZrIr2LZ2QjO0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfQYzJMz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NS4yYsDu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9E9260A5BC9;
-	Fri,  4 Dec 2026 19:42:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48A2960A2620;
+	Fri,  4 Dec 2026 19:42:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfQYzJMz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85E161F00AC6;
-	Fri,  4 Dec 2026 19:42:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NS4yYsDu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B9931F00A17;
+	Fri,  4 Dec 2026 19:42:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413366;
-	bh=k15RJNIubd2bi6j2OkC3V+vG21dyiSHiZzgAuCUkp3Q=;
+	s=k20260515; t=1796413368;
+	bh=e56HXtLtr2kr8D0YF0DNGHIENvpZ76fw4JXzv9jXavY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hfQYzJMzV5jeEJIhfoLNSGtG/htei07JxaK/m+i/tS+0vuK61p7BeUS9LLDdLvHgV
-	 uhjANCtntQO5PPZ2MgWeOkRLXhVVjl0C9c9fYr+WaJp1x8vjTOKbhnZeA/oYeyYsyg
-	 EwJCt9KmKAbtIdRkucnrZUvdsBXtLBOMXX6W8kSyJdbb8LEsCx0RkZl7FNQ6XAwu1y
-	 edyrTOfEb0PRForHib2jzHQInGIxpB4CerDuOKsG1vfcI5ZDH9h9TD79gayanfsz2x
-	 6+pWulf3sOfGNCw7bx65qwRwCP5IMc30hAUoqmmdK8RKmn3zHzYforKSkkthOMlX4g
-	 PzEXxKvfJJN4w==
+	b=NS4yYsDuyesvM79MTLnphSRVXcuvBaZTdXSCjBGeviJX92pqRapKqrpqeTKKzp/f5
+	 /Br4A60gzf2bU/cZS9YJPfVzfNX3v9RalmtEQV/ghr+GZkcjYsHcmdd1fS2aDYtraY
+	 t94efyK/AmPpI+g9wJdHieu0LC71DavHTMaZ5nAGtx3phWs3knXfKpl+6Y7Kz7M92a
+	 YtkCFY7MCFYX6oB06HCqiEXcuGzbqfbJFT9tBjKNiBj4qPvVszoRVJuQWQm0NT5sM9
+	 UpKvIFUbC/1QbvGVcpN4hMYuNK3LosYvuFFkqC9c7AKswP2h/9xD0t8TxzYNxltB9/
+	 7bXv3K69skNaA==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Konrad Dybcio <konradybcio@kernel.org>,
+To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	devicetree@vger.kernel.org,
+	Val Packett <val@packett.cool>
+Cc: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
 	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: Re: [PATCH RESEND] arm64: dts: qcom: nord: Fix GPI DMA wiring of QUP SPI engines
-Date: Fri,  4 Dec 2026 13:42:20 -0600
-Message-ID: <179641334325.1124094.15927078234237014485.b4-ty@b4>
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: hamoa: add operating points for pcie4/5/6a
+Date: Fri,  4 Dec 2026 13:42:22 -0600
+Message-ID: <179641334335.1124094.12902646931144661102.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261203151226.4108394-1-shengchao.guo@oss.qualcomm.com>
-References: <20261203151226.4108394-1-shengchao.guo@oss.qualcomm.com>
+In-Reply-To: <20261007182251.24119-1-val@packett.cool>
+References: <20261007182251.24119-1-val@packett.cool>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -71,20 +71,14 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Thu, 03 Dec 2026 23:12:26 +0800, Shawn Guo wrote:
-> Commit d8005dd04efc ("arm64: dts: qcom: nord: wire up GPI DMA for QUP
-> I2C/SPI engines") put the QCOM_GPI_SPI channels of SE 0-3, 7, 8, 11
-> and 12 into the uartN nodes instead of their spiN siblings, and left
-> spi4 and spi14..spi19 without any. The UART nodes now carry dmas
-> properties the GENI UART binding doesn't allow, and 15 of 18 SPI
-> engines can't use GPI DMA.
-> 
-> [...]
+On Wed, 07 Oct 2026 15:22:48 -0300, Val Packett wrote:
+> Similarly to pcie3, add operating-points-v2 tables for the controllers
+> used for Wi-Fi cards, cellular modems and SSDs on X1E laptops.
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: nord: Fix GPI DMA wiring of QUP SPI engines
-      commit: a2116845add7cc00b741914ad4f21338d508057a
+[1/1] arm64: dts: qcom: hamoa: add operating points for pcie4/5/6a
+      commit: 988975e55f66bbe8164e8e399a1e61e9989d5c86
 
 Best regards,
 -- 
