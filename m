@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796427758;
-	b=VV7z2HqRpEgNSdJhbH9tJlRYtT93BdG7PIW99dBCKso/riOO5wQgymi1DYC5WB7uYLa+
-	 eS4l39ivKecbUToVOy6ogd8jhbwhutd8f5naLyPCBL5cuj7IZJQflOt+2I5yA0lik1xvD
-	 bi7r+RM4Z/IoG/6JevX0Xgoc9x7t0QMICt8Wy9TjT5KRxGrYEk4kTMSC+St/Fgv/dR43E
-	 ZDI62fHQeixcNdr6+YaePKJtLf4Ed0hXv6fENtsG70r03JNgMz765bSpm9Oc9Vxk4RRnf
-	 +dlqS3pkR5L9t3wFICmuvI9xzEDmwVWAQpfnomuPixdHQb8KshPyxCWa6O7GH3zsziA==
+	t=1796427759;
+	b=QmnSqaQs4F9l1kYoyKPngXY2NqC1gvKSG3nAfmdMqOJQ1Trbv/N1OUAi/lTmYgFkPEVk
+	 fRvUY5Lh3Yh4b+QhBZRsn1HThzP6+wOTBhNFWSfaqGVdtBb+QDzf2C2LYnxqtjdHI9er4
+	 L1l0Foe5WYQyLLcCzlcJmrdnHJVV7cQC6aU8mnapiaFz0H3IYKt6g/DmR9cblYAzoIpon
+	 8wpP4a3RJMTrztV68a2uO1tXmgbXFf029Sk1BxGRLvg6OA9cE+0rsVmV8dpWnoEw0AcqM
+	 ADAo8UaTqjRA/LTJ21ejYP1jOYFC2cyzjbLS1OLujbfPt6Df6gTPalk2JmUadGntXKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427758;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796427759;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=06B9lsEJfQBaAaQRCoWHW+BURxK078Gyf28YEwao9wM=;
-	b=jEpzi4MqK3ei85SmMWfnwluyxZGmuPboNPaNt3JDA8kWIbxns5qLVi5R3+n9TMmeZFEj
-	 xgo+JupusrCciP3uFiVJrMn/qnhSBfEOznYMSXVwBalxKC6+AKjmUBQ+H4zxn97gLuPB+
-	 ZBOVTjrsA5dL5r+sImrIVj+x7XDs98OLt5Z0Jn+7VNiCFFNWSlD5dwhg8TBaQ5zVX5kJJ
-	 82IrJjGERj8eppdyEOgb8laM+lWXwkF56RzZtAzrJ69dMsx35J95mR3GXz+TZa2LaLjeu
-	 agSdzSHPl5u0qcAhuJo3GAw6KXlR2luON8BWOYTR+6hrdGWfVXO2aq4MUcLdNsIbB/w==
+	bh=AXRVNYfdG35mc4Rn5rkS3g0cVK4tQHsaGOKMU8rUJ5A=;
+	b=m/w9Bvy8Co3VBloHD9iuB3cfFZSaC20/tx9WsSdJJLdzKDOkT1sxhmYAYwRjGJ12Yf8c
+	 EX6mMkgqzkuaVz+Cen5T+3jznrmaWn4F/y46vb3Hg4klSPkGGZG7tABp/GA3X6fQTta7w
+	 xaLS1JVThTEoE3yY65TIjiFzFuftEATCt/O8xiHm9bUV0c3W3m+vj4FR1f/M88RZMitdi
+	 8TT4Iq+wnC0NxwKc8ei2d6G1e/Pc+cV8U6OJE9ueOVBjkX/+YHqpdmFrgplneFxGx1Zy+
+	 1V3gyzrQdODmDi8Icbxxgrx2e5dIw2If7Hnl+LsUFs+AjtFy0K0BVLIul8r3R4JZfXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--gildekel.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RkH2aYrA;
-	arc=none smtp.remote-ip=209.85.222.200
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NNg2qAY0;
+	arc=none smtp.remote-ip=209.85.222.197
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC3EC606A333
-	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 23:42:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC3EC606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2082A606A333
+	for <linux-arm-msm@vger.kernel.org>; Fri,  4 Dec 2026 23:42:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2082A606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--gildekel.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RkH2aYrA
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93f2373e9b4so176972485a.1
-        for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 15:42:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NNg2qAY0
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94961511b61so236192285a.3
+        for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 15:42:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796427757; x=1797032557; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796427758; x=1797032558; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=06B9lsEJfQBaAaQRCoWHW+BURxK078Gyf28YEwao9wM=;
-        b=RkH2aYrAjPacZrT7MamAtPnMgU+OjmLn+1s7GuQvEtszR5fQqUCF/Kgsz+sVLnYBln
-         UqxKuQ1lC5MEYS5l2DJN8p0rXH0YXRjUkFWb7/k/RIabxuvrRjaUqAcm+rmdBbueRjj4
-         nT5D7WCFnM3HwWn2fpPJj73hp6ePhEyLTzJK0tZmzVY+dc6nJYZ2+mcpdFM6kDLv9dk/
-         dT7sVcUkay342gWlIEVDv6+cjXLPvVuc7jALZAxU9xq1XnDQ4PMAlhFLFyzYLoYqdPRw
-         85zRaL1qj6S6avpHU6UMU4EY5/JXHajszIvJVVri5gYgBS6KxNuWTJChly8bfRHlLQRK
-         S3Tg==
+        bh=AXRVNYfdG35mc4Rn5rkS3g0cVK4tQHsaGOKMU8rUJ5A=;
+        b=NNg2qAY0OGuEwnXhQqSWUNHVNDEMJ+aXqOJO+MDmOYKd2K1c2lxWoDL19kxAyqCpMd
+         rXX1xZnvIJFHEgNRE/gkhapKDZEBeQ22Qr4BJDxBn6Jw//B6b+W38y4rloX+lb8WrE1b
+         uPZTv8BlIlnLVmGwcc/hmaTYvdKOI9U8beHYfhPXgshYAC2M5m+aMU/TubGgXx0vfFmP
+         JSDhrs78WBkF9RxYmGK4Wz+6uVmdVqK+A6FTd0JEHTMH8AlavGRm6bO293TQglgmkU+L
+         VV0vRteyYRE79WrbJFCXKftq3B0zHQrbjxTxVNIWBSD3Y6g6wFtn4PUDs3/ZVhpYmnG4
+         n42Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796427757; x=1797032557;
+        d=1e100.net; s=20260707; t=1796427758; x=1797032558;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=06B9lsEJfQBaAaQRCoWHW+BURxK078Gyf28YEwao9wM=;
-        b=szLQ0B+rACEnrQNysUlAYabhnpWzGtOvYmBSzPDOuusMCR96otUu2UpkbV238MgNF7
-         /wIHmonOFFOr9tKYD2vjNtmQn8ZwdjXlDZcWK3at5TmvkDDWblcgYQOoNmQHo2hiUbp0
-         iqyrxqxjuzIV25+EbTiGCIPRKN2JUVcroc7l9mg0DOK1xDORc/76HB1vsB3ZHhAwp354
-         2uEiU1hA02HSNplXF7i9nrVNydIHBm7HPm9L86zZBl9FfFsBwX5txzB6F1NSE9taWEMT
-         tBeAo/q/VUgiqpuWjlX9ru+Phrp41byTpmInZXzAKVHwWtEbNeViaH2MqqVh+jYSd54z
-         6PAQ==
-X-Forwarded-Encrypted: i=1; AL+hErFMCAGTvVGLm9PM/B6RG/hs9rXSDwCi66GNRaQ7jnELTbqoKA/kZAnjCggUEGz9lLE76xbKNluPIqd7iu/h@vger.kernel.org
-X-Gm-Message-State: APuU4Z/lLS8ofAe6g4sZDrwdkL0nb8aSPtmgBMk1eiLPeSCEE7F/DRWT
-	po+Tjx6+icuKTStSl9acRStUh7bplLaPc0I07RIHYOWQU1q01pnRdKzZXEiJOQro09kPdHl2N9a
-	2mZld8BPw+gG04A==
-X-Received: from qkjb6.prod.google.com ([2002:a05:620a:cc6:b0:94a:58bd:f31a])
+        bh=AXRVNYfdG35mc4Rn5rkS3g0cVK4tQHsaGOKMU8rUJ5A=;
+        b=sfg1UrpY5+VIapr0bww18ZO1gaikNdNp0YHg2kDbdf0G1PvmoZwPF9qQVJxYCa/N5h
+         U2uhs/oenkqPBqhnHuPSY3ZIiEL+Td5C52PQEu1StW1moOKg9YwY4HgpwBX2Nk9KbaFl
+         Cosj9ITxqg3bwB/CAVkclGUGwOXt/WXFK3LBLitZvTv1dNH4e/tecy4q8ZQzQceJ+kCU
+         mAhg+0H1Rs+1Syd+jpo7KHNbgRwGskXr0xs8pk0tecPPhx+mGMxJfi34SDSmSQQwCXiQ
+         N34IAcNoL12becluG3XeeUFh/lKkJnTcAMvDN9cQ9TqZ5Ob4NVc+yHW4xvNUnj8wkOMw
+         GRcw==
+X-Forwarded-Encrypted: i=1; AL+hErGtX+vbd4AJIgT2Fk98xJEoY3l/vXTJ2aOmgGcbaZuICkY+rlemrxyRJ+Y57F9IzZ0oqr452K7i/wxFdnJU@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Roh/nf8zGe2a6s5vAfnXGyyp+H5Q92Vb5o8eRXs1aMgSq4thc
+	GjoDwgalSdEbKB/jSLaK08S2UKIEc/EzlHq8E42ELq0uThtbBdGZXKjeOZR8eGwf8dleYUdWrj0
+	YgGwyxmXanOx0YA==
+X-Received: from qkbd20.prod.google.com ([2002:a05:620a:31f4:b0:93f:2a4f:d0f6])
  (user=gildekel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:6313:10b0:94a:8337:5cb6 with SMTP id af79cd13be357-94a83375f31mr437483685a.45.1796427756606;
- Fri, 04 Dec 2026 15:42:36 -0800 (PST)
-Date: Fri,  4 Dec 2026 18:42:35 -0500
-In-Reply-To: <20261111160814.21326-9-mwen@igalia.com>
+ 2002:a05:620a:480b:b0:949:ba11:9612 with SMTP id af79cd13be357-94a82df42dcmr620368985a.69.1796427757992;
+ Fri, 04 Dec 2026 15:42:37 -0800 (PST)
+Date: Fri,  4 Dec 2026 18:42:37 -0500
+In-Reply-To: <20261111160814.21326-15-mwen@igalia.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -79,11 +79,11 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261111160814.21326-1-mwen@igalia.com> <20261111160814.21326-9-mwen@igalia.com>
+References: <20261111160814.21326-1-mwen@igalia.com> <20261111160814.21326-15-mwen@igalia.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204234235.2132255-1-gildekel@google.com>
-Subject: Re: [PATCH v5 08/15] drm/atomic: check if an active colorop has a
- blob if its type requires one
+Message-ID: <20261204234237.2132669-1-gildekel@google.com>
+Subject: Re: [PATCH v5 14/15] drm/atomic: make drm_atomic_add_affected_colorops()
+ static
 From: Gil Dekel <gildekel@google.com>
 To: Melissa Wen <mwen@igalia.com>
 Cc: dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, 
@@ -105,51 +105,20 @@ Content-Type: text/plain; charset="UTF-8"
 
 Hi Melissa,
 
-Enforcing DATA != NULL when !bypass makes sense in core (and by code
-inspection looks like it also closes a potential NULL blob->length deref
-on amdgpu, though I have not tested AMD). A few comments inline.
+Verified there are no remaining callers in i915, xe, vkms, or KUnit
+after 13/15. One tiny commit-message typo inline.
 
-> Clarify this in the documentation and reject the atomic commit if
-> colorop TYPE requires a DATA but set bypass to false and no blob
-> submitted.
+> After refactoring the AMD colorop state lifetime,
+> drm_atomic_add_affected_colorops() is no longer used anywhere but
+> drm_atomic_duplicate_state. Move this helper to drm_atomic_helper.c,
 
-Worth briefly noting here that i915 and vkms previously accepted
-BYPASS=0 + DATA=0 as pass-through and will now return -EINVAL
-(including on a deactivating commit that clears DATA while leaving
-BYPASS=0, if this behavior has not changed given the discussion on
-patch 06/15).
+Nit: drm_atomic_duplicate_state -> drm_atomic_helper_duplicate_state().
 
-> Fixes: e5719e7f1900 ("drm/colorop: Add 3x4 CTM type")
-
-Because this patch edits drm_atomic_colorop_check() introduced in 06/15
-(which has no Fixes tag), it cannot be cherry-picked to stable on its
-own for [1]. Introducing drm_atomic_colorop_check() in this patch first
-(before 06/15), or guarding !blob in drivers for stable, would avoid
-that dependency.
-
-> +	if (new_colorop_state->colorop->data_property &&
-> +	    !new_colorop_state->bypass && !new_colorop_state->data) {
-> +		drm_dbg_atomic(new_colorop_state->colorop->dev,
-> +			       "[COLOROP:%d:%d] enabled without a DATA blob\n",
-> +			       new_colorop_state->colorop->base.id,
-> +			       new_colorop_state->colorop->type);
-> +		return -EINVAL;
-> +	}
-
-Two notes here:
-1. As noted on 06/15, returning -EINVAL here also triggers the caller's
-   "isn't in an active color pipeline." log in drm_atomic_check_only().
-2. __drm_colorop_state_init() initializes bypass = true unconditionally
-   even when DRM_COLOROP_FLAG_ALLOW_BYPASS is not set, so a future DATA
-   colorop without a BYPASS property would not hit this check. No
-   in-tree driver creates one today, so should we either document that
-   limitation or handle it (e.g. in __drm_colorop_state_init() or by
-   checking !colorop->bypass_property here)?
-
-[1] https://lore.kernel.org/dri-devel/20251115000237.3561250-19-alex.hung@amd.com/
+With that fixed:
 
 Assisted-by: Gemini
 Assisted-by: Claude:claude-fable-5.2
+Reviewed-by: Gil Dekel <gildekel@google.com>
 
 Thanks,
 Gil
