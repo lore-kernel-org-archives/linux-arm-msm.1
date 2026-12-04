@@ -1,75 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796427414;
-	b=nGCNDtMQiHG1gjyGOuH5PFuwL4RSgWwjV/y4WnQlte3o97itGAvTS5ShO9ujwagH6qXl
-	 IV8Ze4irU6YqjKkx42eaD06TRucMx2JuWd6rmEeGPq/itMEV01suDig51rzAF3ggTPhAa
-	 nUxX4x4bDcO4c91OKXK9U8oKiToRvI6WSTBaRSN/exCw3BQVbG2xS7oeVW/USYUSbkKwb
-	 wSnb0MN9oq7Fa4UvEmk8zsMOqufY7aHMuXA0CAAnI1QLURSkDNBZey1DLRNagweY0dAPD
-	 VAXTqq/xiqohWrfk9fR15M0bV5kH/g1SaFvzB+zx4pqiiC3Z6q56bMt5MTSqXNog/PA==
+	t=1796427424;
+	b=GIw15tnaL96caScrLdXgPW2MGAv13bnQVXK2pUzA93yIfDhJt/ncLEkgkw0p4Pe6JEJe
+	 VrrFPUjAx3FqKNT8YT5UoQEY6OgOFbpb4K4P/XhgwVfrHcnJ5eQt1wsWJYqn1kz8kC/gs
+	 rOQbshpXsoG7/6q0IZTLzNgMZlQS9awVKVPS0LQeOjf6sTDnhfVMJ3JKLnDw9ZKeY3MCq
+	 KMa2uhK3On7ypfvivopbaB+If4RBlporKWsX/OdO/yhblUD9pxWySTntmrZ0MpxsKhW2a
+	 /WXEE4fzBUT46aqHnlbLiVZhNvTNXDFvrC37bNZMYmsLj+a+27nAqLTNdBxa09739Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427414;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796427424;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ISyLozEG+eIQ30ClrWAUVqjYU/ZUNVj4y7qm8BdrS/k=;
-	b=BLb6IGA+0kZZLAaG/780xw1DRn3lwwQ7Sfo8JwSf0uG7O2GirbLpWlnDncleXdGz2DfK
-	 abIEBDQAbSZP0J69Ln4c0E0UvSXPEIjxryNzdD02ziCaity+E2GwWIOHWjZg8ofhh/RGy
-	 x7L5f12skzbFGY8Co+eISPpabLeHRK1grbPISMcfRS72M8weSzerZ/LMDjTN43exX+YLC
-	 wFMc6/phYzlozd9kMp+hvxqRHSNLSC3vHmTK1QItkBe0flBJYTrNU4yb+2/es+VEv3GOm
-	 eh3dxJ1s9rJg6+Q9ly+wLUAGjckKSsCCAZRMEo3ajvpF/6RDLAdet8Qq6BVYzuVbh5g==
+	bh=92vMcCIHaP1EDGToZtbBNPL1V0ptbBNgL7c2qkSN5GM=;
+	b=NStERy1I/2oMHfLqUTlKwWc53Ldr6BduC6Z4lJD1pOsf7d4NK9WAmRBF/lT78Rbl4gPh
+	 h4G/bA/uEU1zyf3gvCHSsshn1kjDyOFD+2xcFjpf1FoHxASI1hmB3lsUeV45dn8FiQfKT
+	 Zfi2OU2YMQprnS7e3LOt9IQPNwJvxQfeSIEGHHuqj2BdxdFxI/KNfQwPn/qzxVi5J2/sM
+	 XDQECNUDEgD4ndTKfoTCKHW1bPUl0OpwZyE4uZHkSvHSnwrHueurFSnc1czQ2zmoIOvWA
+	 WNDicAt+WTXjb80f+1TGfKm2rVdoRC58l3006glsbQsBWLhWJExaJkLQRE8WMi7PXJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRF8qtCo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eUUIZalg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F688606A6B4;
-	Fri,  4 Dec 2026 23:36:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B59CD60A2623;
+	Fri,  4 Dec 2026 23:37:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRF8qtCo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF65C1F00ADD;
-	Fri,  4 Dec 2026 23:36:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eUUIZalg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B0311F00936;
+	Fri,  4 Dec 2026 23:37:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796427414;
-	bh=ISyLozEG+eIQ30ClrWAUVqjYU/ZUNVj4y7qm8BdrS/k=;
+	s=k20260515; t=1796427424;
+	bh=92vMcCIHaP1EDGToZtbBNPL1V0ptbBNgL7c2qkSN5GM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iRF8qtCoDda2bBOSJFMAfE4ugjBbMFtp2Y7xB7sTRvcN7I752fKpSOM1AgEOLCgku
-	 tUdNtMQl2jAA3O9gzrde3izVFXTSYbIn0swS+amSg1W1agSYG2lXV6Qqu+W6XQIren
-	 pusSkTtUh0QNKtiXTBu93t/VkqGxMLS1HamRSbQWaJBArZkvdJ0zu4cuzgzXQB6mMG
-	 68V6j41d6eX0jBleqRKRjLk++29YIherrY/KCrqY87yLqbZlc6L5WWgclBr1Y/3N3n
-	 QbsAnnmE0DibzFk8DbqekgMfFb0WqdXvV8T65N9VIbQtEuVenv69zRwRukvlK8c1zX
-	 vT70aFufbs+iA==
+	b=eUUIZalgbskd3I81/g97SXQv+x18mVr70CSO2E4mSjSHGmCMadiyY/1R2lRJwBqri
+	 NNXFc0yGQmrlail6DnXQQziKth8gxNlJhBpRiM+xig1cl0IcHy40M087e/CkTtKVs9
+	 cO5om+/YgZjpc5EDMVXG+yUM0YlDGuTrvyrrY27GFUqzf0FERCUoFH/jiZ+l3q12/D
+	 ENYLlatREfC6n6AAeBkpwZh7xIsYKDoAvdzAcapYjDAw4vWCQfYcFlbnI7hljts870
+	 K5I9H1OsiqkDZgk+pwV/k0efLQq3CtCldH7jkb2JChhIn42qUAP+hEG7NEhT7Pa3vw
+	 gBvVXi8Yph23w==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Georgi Djakov <djakov@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Luo Jie <jie.luo@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
+To: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	Maxim Storetvedt <mstoretv@cern.ch>
+Cc: lkml@antheas.dev,
+	marcus@nazgul.ch,
+	marijn.suijten@somainline.org,
+	linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	netdev@vger.kernel.org,
-	quic_kkumarcs@quicinc.com,
-	quic_linchen@quicinc.com,
-	quic_leiwei@quicinc.com,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v3 0/4] clk: qcom: Add NSS clock controller support for IPQ5210 SoC
-Date: Fri,  4 Dec 2026 17:36:12 -0600
-Message-ID: <179642739258.1649732.16745391994995867940.b4-ty@b4>
+	abel.vesa@oss.qualcomm.com,
+	johan@kernel.org,
+	konradybcio@kernel.org,
+	kirill@korins.ky
+Subject: Re: (subset) [PATCH v9 0/3] Add initial DTS for Samsung Galaxy Book4 Edge
+Date: Fri,  4 Dec 2026 17:36:22 -0600
+Message-ID: <179642739300.1649732.12686872861267546062.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261116-qcom_ipq5210_nsscc-v3-0-1eaf92698379@oss.qualcomm.com>
-References: <20261116-qcom_ipq5210_nsscc-v3-0-1eaf92698379@oss.qualcomm.com>
+In-Reply-To: <20261122184337.6551-1-mstoretv@cern.ch>
+References: <20261122184337.6551-1-mstoretv@cern.ch>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,25 +74,34 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 16 Nov 2026 02:19:47 -0800, Luo Jie wrote:
-> The NSS (Network Subsystem) clock controller on the IPQ5210 SoC provides
-> clocks and resets to the networking related hardware blocks such as the
-> Packet Process Engine (PPE), the six ports, XGMAC PTP reference clocks,
-> PON, EIP crypto engine, and the SoC-integrated EPHY (2.5G Ethernet PHY).
-> Its parent clocks are sourced from the GCC and CMN PLL blocks.
+On Sun, 22 Nov 2026 19:43:17 +0100, Maxim Storetvedt wrote:
+> This patch introduces devicetrees to support the hamoa Samsung Galaxy Book4
+> Edge, and includes the X1E80100 14-inch SKU and X1E84100 16-inch SKU.
 > 
-> The NSS NoC clocks are also enabled to use the icc-clk framework, enabling
-> the creation of interconnect paths for the network subsystem's connections
-> with these NoCs.
+> It continues the earlier patch series started by Marcus Glocker, and the
+> previously submitted v8 [1].
+> 
+> Supported:
+> - Keyboard
+> - Touchpad
+> - USB C (as init by firmware only)
+> - USB A (on 16 inch)
+> - Display
+> - HDMI
+> - WiFi
+> - Bluetooth
+> - ADSP / CDSP
+> - GPU
+> - UFS
+> - Suspend
+> - Touchscreen
 > 
 > [...]
 
 Applied, thanks!
 
-[2/4] dt-bindings: clock: qcom: Add NSS clock controller for IPQ5210 SoC
-      commit: 04ec4c08f276bb0558610e1b2739419505329310
-[3/4] clk: qcom: Add NSS clock controller driver for IPQ5210 SoC
-      commit: e41acc0d2073f022fefb50dd29a1da1f65a82b32
+[2/3] firmware: qcom: scm: Allow QSEECOM on the Samsung Galaxy Book4 Edge
+      commit: b1e89add14cb737362e6ad117544495d73d71af1
 
 Best regards,
 -- 
