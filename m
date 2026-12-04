@@ -1,45 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796406030;
-	b=vRbKhbTvbVEt/de+L+O71RM7vi0NRxuPvEF4pbp2bS1zEbAYe2JxwJZxL41WnK6nHhK2
-	 CrUsHmFrr6r5LZTw9Pced0rNi4275j9RGJitJL+bUWhQwe5JIqN0xkwIi9q27aFgSm6tq
-	 HEVJwkh2drmRSqmOLlO4WfRyknWIhXLZowkEkTIeST+SdTgWIR1z9bQxbKMg/XujGkl3G
-	 sFiowzg/4XcgtXMTdLy1/GLYmexfwYJ2XTwknzNYA12xsyIDByYDSlLuHaAENChQIAT0V
-	 F4lTvPsVjN7qheqFmu/jLHjEvEQwH1IvUdlbQe0CNY2NZ+dEYvBJ8b4FlKdWpJUtIEg==
+	t=1796406390;
+	b=VOg2WU2PP8g6BkLflgN7BE8GPFNEAjZbqSW/1t8kpzIUIH1ln28EHCchWbAmCYiXcIH3
+	 N95gdPLqHeXSbY2T6w1iVC44UBzglOR1MWqLzyPTBTMLgwxGUHvL9J4EER8kZH00qWcOg
+	 IBolFD6itjkTct1kCfWS7mV8xu/FAKwvrU01OSMNcW1SMUcEifrfx776+LKwa07E7Dge0
+	 571rrknui6HFwT7YeyzwklgGk2kl443MtE19YKn7nPIUthyCmLQspy5cgYPoUH2mfGaQd
+	 JnjID0hJbVez/xfODIQqwlzyd2kyvFKUyxXRpNvLwnr22BGAxYZkn5K4Ggrfs2JGNIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406030;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:From:Subject:Cc:To:References:
-	 In-Reply-To;
-	bh=SXNcbZMp9MD04ILVCsQ7clPuLpPfuY/E2nsSN3qaiRE=;
-	b=oDRRSgnJPgeS9CrC38iT1bgMyUbPQbEMhlxNKrH+YAd4DGkaNrOl+zWKZv/aHAD3s0DR
-	 0wh7FHnC7oKrA+F3uQ6PRHVB2s12oExCBPxBrJtYBdBs2XMbLM1dZD5Eic8nDorL/uzP1
-	 2LreMa40LPlE805+LzLMcYB6OW8jnbTNGlaDkQJBcu6nXD+gPZg2ZtiiHWxtnp0pEdHda
-	 WN7ljWAnCBOB2YFO2Fj+c0X0ofnKzm+Z6tCPN9TsExeO8Fm5h1+xbV2d6+v/WteR9LC3e
-	 mvksLVJmPEkJRPqBwo0RVWwU9r4LjmJJI/h2kUr35/c2BIBWw66xbObzjFET6gFrqcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406390;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=VYuQchBHlwHeF7HLJx+ag25mhnZ+EKER1UmWfCqLAbE=;
+	b=eEBAStQSjEpV5+PRZ0+uVQYJftPIJ21PJm/wmU4VNDs0Dx8likpNqw2NeK47QcgHnFU1
+	 SRUj31qqoJNdQ2YqaBRvkxBorWF2Z2q4TIyNP0QgMAMrmgZoOidez9t/srAWN+b9VF5Wd
+	 AvQRBoA/16h6BfnpqphmffzkFO9E//f6Vss1EDtK2llmBc2YQm0j9Z3zbjXs0wSav6tvP
+	 JHv7TYN9+W2y/5rJvK+X6bb6GVf+nmCDTpwbNVYOojYz8HmcViioyQNPS39JFlSXiwISn
+	 TOPT0fDSduTtvJhTdPgTJj1ZWcr10WE6+0X9PrlxSB1oBdf+lFYQ2gYAKLDvF65mSBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErhZoaEK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GHNmkrdb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F164606A330;
-	Fri,  4 Dec 2026 17:40:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FB04606A688;
+	Fri,  4 Dec 2026 17:46:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErhZoaEK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5116F1F0093B;
-	Fri,  4 Dec 2026 17:40:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GHNmkrdb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D1ED1F00A06;
+	Fri,  4 Dec 2026 17:46:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796406030;
-	bh=SXNcbZMp9MD04ILVCsQ7clPuLpPfuY/E2nsSN3qaiRE=;
-	h=Date:From:Subject:Cc:To:References:In-Reply-To;
-	b=ErhZoaEKkLX9qkguRbwWpQt8koNah6ZaSmmFchyasrXEZ8dRtyAj282cFmpup8IUY
-	 G841RsPA5V9rdr/4FapGa1gbMADlQQSYbXMvVOClm47KDkzOIQfskzraklycchoeV9
-	 7qVJXtq4qP5CvZ2BE3Y4f8G1nkG3rM6UwljESmuc8WbdL9x8V4L6gBiunj9Aq6/gKU
-	 DeX3jHBBxolzr+Z6GaBDUCEBDM8LKUwZneocsnT8tLg3CYh2g81gkaXBEchmQhtjg9
-	 sL9qZWE7b0UImYrkHlw81P9jGHQP2gDsfIVvz10qk+uVoiz8PwaT02gutgYPxPKsbe
-	 c12A3oehcgwOA==
+	s=k20260515; t=1796406390;
+	bh=VYuQchBHlwHeF7HLJx+ag25mhnZ+EKER1UmWfCqLAbE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=GHNmkrdb+6l7gFNXdMYjMWaVSjA4Yjm+98DK+CfY8WfHuULxGn0GN9kOZiakrt2DS
+	 k+wa9vO9KWjIvYzVIYvV00sAAH6kdXnqUguZP3huMO8038YUnqjNH709jRw4SGHW1W
+	 Lxt5wcWGcx0AQ9t4N4CDVMUtAKggU8kFWhNYa9MSu9KiYXJcDUBmUQOHxiTZ4OVIOI
+	 Y7qynkMspu0fDze8RnNgWTfKpNPSApDSt9X6MCOQrG13C1Wi2ih/WJZHajLi6XsweD
+	 wlogoav8pQ0OikQ0c4MRRwtCoycV584H7r1mjZISKrAbA21M4fsxPPg16S5vLg3ngz
+	 j7/RcfroV+GRg==
+Subject: Re: [PATCH net] net: qrtr: smd: hold packets that arrive before probe
+ has finished
+From: netdev-bot+sashiko@kernel.org
+To: gabin278@gmail.com
+Cc: mani@kernel.org, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, andersson@kernel.org,
+ netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org
+Date: Fri, 04 Dec 2026 17:46:28 +0000
+Message-ID: <179640638895.3146.13536976927342826919@kernel.org>
+In-Reply-To: <20261203170532.3598521-1-gabin278@gmail.com>
+References: <20261203170532.3598521-1-gabin278@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -48,148 +62,169 @@ List-Subscribe: <mailto:linux-arm-msm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 18:40:13 +0100
-Message-Id: <DNC4S9XJ6BSH.29EIQCPI9PCEY@kernel.org>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v3 00/11] driver core: Disable driver overriding by
- default
-Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Bjorn Helgaas"
- <bhelgaas@google.com>, "Alex Williamson" <alex@shazbot.org>, "Stephen Boyd"
- <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>, "Jerome
- Brunet" <jbrunet+clk@baylibre.com>, "Srinivas Kandagatla"
- <srini@kernel.org>, "Liam Girdwood" <lgirdwood@gmail.com>, "Mark Brown"
- <broonie@kernel.org>, "Jaroslav Kysela" <perex@perex.cz>, "Takashi Iwai"
- <tiwai@suse.com>, "Gary Guo" <gary@garyguo.net>, "Jonathan Corbet"
- <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy Dunlap"
- <rdunlap@infradead.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Johan
- Hovold" <johan@kernel.org>, "Michael Kelley" <mhklinux@outlook.com>,
- <linux-doc@vger.kernel.org>, <driver-core@lists.linux.dev>,
- <linux-kernel@vger.kernel.org>, <linux-trace-kernel@vger.kernel.org>,
- <linux-spi@vger.kernel.org>, "Bjorn Andersson" <andersson@kernel.org>,
- "Mathieu Poirier" <mathieu.poirier@linaro.org>,
- <linux-remoteproc@vger.kernel.org>, "Eric Farman" <farman@linux.ibm.com>,
- "Matthew Rosato" <mjrosato@linux.ibm.com>, "Halil Pasic"
- <pasic@linux.ibm.com>, "Vineeth Vijayan" <vneethv@linux.ibm.com>, "Peter
- Oberparleiter" <oberpar@linux.ibm.com>, "Heiko Carstens"
- <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger"
- <borntraeger@linux.ibm.com>, "Sven Schnelle" <svens@linux.ibm.com>, "Tony
- Krowiak" <akrowiak@linux.ibm.com>, "Jason Herne" <jjherne@linux.ibm.com>,
- "Harald Freudenberger" <freude@linux.ibm.com>, "Holger Dengler"
- <dengler@linux.ibm.com>, <linux-s390@vger.kernel.org>,
- <kvm@vger.kernel.org>, <linux-pci@vger.kernel.org>, "Nipun Gupta"
- <nipun.gupta@amd.com>, "Nikhil Agarwal" <nikhil.agarwal@amd.com>, "Ioana
- Ciornei" <ioana.ciornei@nxp.com>, "Longfang Liu" <liulongfang@huawei.com>,
- "Jason Gunthorpe" <jgg@ziepe.ca>, "Yishai Hadas" <yishaih@nvidia.com>,
- "Shameer Kolothum" <skolothumtho@nvidia.com>, "Kevin Tian"
- <kevin.tian@intel.com>, "Julian Ruess" <julianr@linux.ibm.com>, "Ankit
- Agrawal" <ankita@nvidia.com>, "Brett Creeley" <brett.creeley@amd.com>,
- "Giovanni Cabiddu" <giovanni.cabiddu@intel.com>,
- =?utf-8?q?Micha=C5=82_Winiarski?= <michal.winiarski@intel.com>, "Eric
- Auger" <eric.auger@redhat.com>, "Mostafa Saleh" <smostafa@google.com>,
- "Pranjal Shrivastava" <praan@google.com>, "Simon Song"
- <xinmengs@nvidia.com>, <qat-linux@intel.com>,
- <virtualization@lists.linux.dev>, <intel-xe@lists.freedesktop.org>,
- "Haiyang Zhang" <haiyangz@microsoft.com>, "Wei Liu" <wei.liu@kernel.org>,
- "Dexuan Cui" <decui@microsoft.com>, "Michael S. Tsirkin" <mst@redhat.com>,
- <linux-hyperv@vger.kernel.org>, "Abel Vesa" <abelvesa@kernel.org>,
- "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam"
- <festevam@gmail.com>, <linux-clk@vger.kernel.org>, <imx@lists.linux.dev>,
- <linux-arm-kernel@lists.infradead.org>, <linux-arm-msm@vger.kernel.org>,
- <linux-sound@vger.kernel.org>, "Sylwester Nawrocki"
- <s.nawrocki@samsung.com>
-To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-References: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
-In-Reply-To: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
+MIME-Version: 1.0
 
-On Fri Dec 4, 2026 at 11:47 AM CET, Uwe Kleine-K=C3=B6nig wrote:
-> Danilo Krummrich wrote that he expects a stable branch won't be needed
-> and just taking the whole patch set via driver-core should be fine. I'd
-> give him the responsibility to judge if the patches without maintainer
-> feedback should be picked, too. If you're such a maintainer, an ack
-> would be helpful for sure. That would be:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-On this point, I think it makes sense to provide some general context.
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
-For a treewide series that is a consequence of a subsystem API change, and =
-given
-that the changes are sufficiently trivial or purely mechanical, it should
-usually be fine if not all of the patches have explicit ACKs (and as always=
- this
-is also a case by case consideration).
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-In my opinion it is more important to make sure the underlying change (whic=
-h is
-often the more interesting one) has enough visibility to the other affected
-subsystems and drivers and that people have enough time to have the chance =
-to
-chime in.
+- [Medium] On SMD, a packet held during probe can now be lost, and
+  nothing logs it.
+- [Medium] While drvdata is NULL, the remote can fill the held queue
+  without limit.
 
-IOW, the interesting part is not necessarily the one that touches another
-subsystem's files. This patch series is a great example of this: It is the =
-first
-patch of the series which touches driver-core code that is a change for eve=
-ry
-bus that uses the driver-core's driver_override feature, whereas the other =
-10
-patches are purely mechanical to preserve the existing behavior in some pla=
-ces.
+--
 
-That said, I do of course prefer to gather as many explicit ACKs as possibl=
-e and
-I usually send a few reminders before picking up treewide series (which the
-driver-core has regularly).
+net: qrtr: smd: hold packets that arrive before probe has finished
 
-(For this series, you already did this in your cover letters; thanks for do=
-ing
-this!)
+This patch changes qrtr-smd so that packets arriving before probe has set
+the driver data are held in a devres-backed sk_buff_head. Once the QRTR
+endpoint is registered, the held packets are posted and drvdata is
+published under a global spinlock. The goal is to stop losing the remote's
+HELLO on GLINK, which ignores the callback's return value.
 
-With regards to routing, my experience has been that (most) people consider=
- it
-unnecessary noise to have to pick up trivial or mechanical changes that
-originate from another subsystem changing its API (contract).
+> diff --git a/net/qrtr/smd.c b/net/qrtr/smd.c
+> index 8b30b8275a2d9..e9e984db1e961 100644
+> --- a/net/qrtr/smd.c
+> +++ b/net/qrtr/smd.c
 
-When I generalized the subsystem-specific driver_override implementations i=
-n the
-driver core, I offered to route the conversions through the corresponding
-subsystem trees, since some were not entirely trivial.
+[ ... ]
 
-I remember that Linus questioned whether splitting them across those trees =
-had
-any advantage, given that they were adaptations to a driver-core interface
-change, and indeed, nobody seemed interested in picking them up themselves.
+> @@ -36,6 +49,91 @@ static int qcom_smd_qrtr_callback(struct rpmsg_device *rpdev,
+>  	return rc;
+>  }
+>  
+> +static int qcom_smd_qrtr_hold(struct rpmsg_device *rpdev, void *data, int len)
+> +{
 
-> - patch #6: PCI: Allow untainted driver_override for PCI stub drivers
->   Bjorn Helgaas <bhelgaas@google.com>
->
-> - patch #7: vfio: Allow untainted use of driver_override
->   Alex Williamson <alex@shazbot.org> (I assume that one is fine, too,
->   given he is the author of the patch)
->
-> - patch #8: uio: Allow untainted use of driver_override
->   Greg Kroah-Hartman <gregkh@linuxfoundation.org>
->
-> - patch #9: clk: imx: scu: Allow untainted use of driver_override
->   Stephen Boyd <sboyd@kernel.org>
->   Brian Masney <bmasney+clk@redhat.com>
->   Jerome Brunet <jbrunet+clk@baylibre.com>
->
-> - patch #10: slimbus: qcom-ngd-ctrl: Allow untainted use of driver_overri=
-de
->   Srinivas Kandagatla <srini@kernel.org>
->
-> - patch #11: ASoC: samsung: i2s: Allow untainted use of driver_override
->   Liam Girdwood <lgirdwood@gmail.com>
->   Mark Brown <broonie@kernel.org>
->   Jaroslav Kysela <perex@perex.cz> (?)
->   Takashi Iwai <tiwai@suse.com> (?)
+[ ... ]
 
-I'll pick this up soon and give it a few more days in driver-core-testing w=
-ith
-ACKs (and of course objections) still welcome.
+> +	skb = alloc_skb(len, GFP_ATOMIC);
+> +	if (!skb) {
+> +		rc = -ENOMEM;
+> +		goto out;
+> +	}
+> +	skb_put_data(skb, data, len);
+> +	__skb_queue_tail(held, skb);
 
-Thanks,
-Danilo
+[Severity: Medium]
+Is there a limit on how much the remote can queue here while drvdata is
+NULL?
+
+Each packet gets a GFP_ATOMIC copy, which is added to the held queue
+without any check on qlen or total bytes, and the function then returns 0.
+qcom_smd_channel_recv_single() only skips qcom_smd_channel_advance() when
+the callback returns a negative value. So SMD keeps reading from the FIFO.
+What used to be back-pressure in shared memory turns into kernel
+allocations.
+
+The window includes qrtr_endpoint_register(), which does GFP_KERNEL
+allocations and takes qrtr_node_lock. Under memory pressure the window can
+get longer.
+
+The window also seems to open again on unbind. rpmsg_dev_remove() calls
+rpdrv->remove() before rpmsg_destroy_ept(), and qcom_smd_qrtr_remove()
+does:
+
+	dev_set_drvdata(&rpdev->dev, NULL);
+
+Packets that arrive between those two calls are copied, only to be freed
+by devres_release_all().
+
+Later, qcom_smd_qrtr_post_held() drains the whole queue through
+qrtr_endpoint_post(). That is one more GFP_ATOMIC allocation per packet,
+plus sock_queue_rcv_skb() and the wakeups. All of it runs inside
+spin_lock_irqsave() on the global qrtr_smd_held_lock, which every qrtr-smd
+device shares.
+
+Does the time with IRQs off on the probing CPU then grow with the number
+of packets the remote queued?
+
+Would it help to cap the held queue, returning -EAGAIN on SMD when the cap
+is reached? The queue could also be spliced out under the lock, so that
+the posting happens with IRQs enabled.
+
+> +
+> +out:
+> +	spin_unlock_irqrestore(&qrtr_smd_held_lock, flags);
+> +
+> +	return rc;
+> +}
+> +
+> +/* Post the packets held during probe, then publish @qdev so the callback
+> + * posts directly. Both happen under the lock, so held packets are posted
+> + * before any packet that arrives later.
+> + */
+> +static unsigned int qcom_smd_qrtr_post_held(struct rpmsg_device *rpdev,
+> +					    struct qrtr_smd_dev *qdev)
+> +{
+> +	struct sk_buff_head *held;
+> +	unsigned int count = 0;
+> +	struct sk_buff *skb;
+> +	unsigned long flags;
+> +
+> +	spin_lock_irqsave(&qrtr_smd_held_lock, flags);
+> +
+> +	held = devres_find(&rpdev->dev, qcom_smd_qrtr_held_release, NULL, NULL);
+> +	if (held) {
+> +		while ((skb = __skb_dequeue(held))) {
+> +			qcom_smd_qrtr_post(qdev, skb->data, skb->len);
+> +			consume_skb(skb);
+> +			count++;
+> +		}
+> +	}
+
+[Severity: Medium]
+Can a held packet be lost here with nothing logged? The return value of
+qcom_smd_qrtr_post() is ignored, and the skb is consumed and counted
+whatever happens.
+
+qrtr_endpoint_post() can return -ENOMEM:
+
+	skb = __netdev_alloc_skb(NULL, len, GFP_ATOMIC | __GFP_NOWARN);
+	if (!skb)
+		return -ENOMEM;
+
+Before this patch, a packet that arrived on SMD while drvdata was NULL got
+-EAGAIN. qcom_smd_channel_recv_single() then left it in the RX FIFO to be
+delivered again:
+
+	ret = ept->cb(ept->rpdev, ptr, len, ept->priv, RPMSG_ADDR_ANY);
+	if (ret < 0)
+		return ret;
+
+	/* Only forward the tail if the client consumed the data */
+	qcom_smd_channel_advance(channel, len);
+
+Now qcom_smd_qrtr_hold() copies the packet and returns 0. SMD advances the
+tail, and the devres queue holds the only copy. If the GFP_ATOMIC
+allocation fails during this drain, the packet is gone for good. That
+packet is often the remote's HELLO. The "held packets: %u" debug line
+still counts it as passed on.
+
+The commit message doesn't mention that SMD moves from keeping the packet
+in the FIFO for a retry to copying and holding it. Is that change
+intended?
+
+Could rc be checked here, so the code at least warns or keeps the packet?
+Another option would be to keep returning -EAGAIN on SMD.
+
+> +
+> +	dev_set_drvdata(&rpdev->dev, qdev);
+> +
+> +	spin_unlock_irqrestore(&qrtr_smd_held_lock, flags);
+> +
+> +	return count;
+> +}
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203170532.3598521-1-gabin278%40gmail.com
