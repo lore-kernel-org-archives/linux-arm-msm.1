@@ -1,98 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796474396;
-	b=wo3ER6g59RtPVD2quOIR+5Y8Mx9PNL4GhAcR4Jb2BUyUn/fhcFPFTkjDW9qAOeiN5NVR
-	 Fj8K+dDoov6Vnydt3KWWJyfSRqjjPjik2Ok3lsUDOqR2ouqq5sEiKCjk97Lsg6nfKrvv1
-	 aDXO/zvkUPedWxm/srMebQMMrmhUEKYgwIIYyOca5lRW1jr54ePHHPBfIomLs9FLZcKW8
-	 f+pmL00Ye6QI8Y0CU32dJnGCcKtKNu+VEbgJAezSwqnJZwUlBVdls7Wm1/goJliOZb9X6
-	 LxBLlF7XmBuostC7DG/jURnX5tYZjmYVD5Kes6dxKb6fJG093LzDtvMDgRz8bKoE6Ew==
+	t=1796476768;
+	b=GXacq94+yjpBbVpyvmBPAPy3zfyY5+ujEHdmxlsUIfmF4vx9MzCrXJQAJwSdEehiflVo
+	 QonE5gUk5+T50DHcnk/JGrc8Wz55q2hjJujei1sH7NPjOUH+bmVnER0C6aT7VXRWmy+NE
+	 2ikBTIXPT41MRD6v2HZLzcCo5VS96RmqQAoAMTn8k4ZLyXQ7t2/5tT7QayJqO5UsDB1YL
+	 AYnVlcwJgLrjfKLSXCbum4NCXVFaZO9F43kQUMKLDVPAfBMAS5M3xvdaphXnml+aVO5Fg
+	 bsVjM/hmTY910vzrBWwtwONCb/70T94atOAMigHAEvZec2Mmln+NG2SWcnkQ9X3ptIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796474396;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=JPUs2L2zf4egwLQ/XMQx7X2wVl/+/xAh6ttMjwEgoX8=;
-	b=2qbvlJpaIAo6D4F/H2B6BeR6tpzgvIQ2x161t4/rZoIIqCrqh5cGIXGF6+9rQP/U1WOQ
-	 /DoJNTB29asH/wZPezHA0h1pm8+Xo793lF4o1MSFAh9YzsMM6QmhOwZiIwxC/Nm7cOVX6
-	 n7p3Ffe8SPseMaTMiTDhJJK2MDIkr9dKzE2L4pmXNorK+WAQYxKx036XVVXx2T1mMhSAW
-	 btPQ4AfFhlMoUfmY4Wwl3wSfdCstrm5ghffb8+/W8X4b0ydmmM5xaB9qMDpaE5SIJtLb5
-	 klES/XG7PnLneb3LpVkkqsIZL9EcC4u1gA+/NO5Psia91WK5kRL9sIWj8khnaVqbJuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796476768;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=lNNPes912AJ3Bfa3/mm3FFAEcAU6s46iqMp64Kc4Y1c=;
+	b=Ezo4v+SCTONlyAKyOjA4LGoK1QPTuC4MEBkmGRAiT7kGhsvTNnfg75CZSNLkXE+z9A1f
+	 93I5NcRY5VmMVKEsGNvFrBFByXSXKBZL+H1qKCq1pEcuE3uGZWMhKycei5T2Js9JqBqU7
+	 99k9lNoEAPv+PdKLVT6M7KyLYCFZ3IBfU2cC3fur4GIgzOwDo/7dz1o9IeYHQTQlmRXnr
+	 XpU0e5MH8m6kSutMIiHOffaobibM7fk5C5PUuQtYnouUT3pFpLq1MjE0bk/dIe1UdJ41J
+	 sEUUdM0XG/eBsBRXqlUZ8siKO2HMiLPHD4EhGhM6ZNqLRscx5KfYzxsyRlKBFWKyOQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FrUk8ozk;
-	arc=none smtp.remote-ip=209.85.208.181
-Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com [209.85.208.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+401NqH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FB74606A32F
-	for <linux-arm-msm@vger.kernel.org>; Sat,  5 Dec 2026 12:39:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FB74606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CCB8606A322;
+	Sat,  5 Dec 2026 13:19:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FrUk8ozk
-Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3ae22dcfdc3so15097661fa.1
-        for <linux-arm-msm@vger.kernel.org>; Sat, 05 Dec 2026 04:39:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796474393; x=1797079193; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JPUs2L2zf4egwLQ/XMQx7X2wVl/+/xAh6ttMjwEgoX8=;
-        b=FrUk8ozkyZHo+tjysbBHvDq0maB6ZyiT4FEy3p2+Rz+gOtucC5QQiusCK7kGIwam/g
-         hHfxx7DIdOZJ7TFKwMohQyYhA4GmppZ4gExi/EebVNgU3RpPV9F7epr8jUBgXTj5C2Jb
-         o5cvGtGM7z1TwEhMdASmfnYtAbsMTWyyE9jiuAmQUaqzsdIlC1O9cbTLv9d0QRMpwPeG
-         GrJUauuwqgDn8kXq6ZFs/J6t9nBGhAXeChX5Rr8tSVa7W/Pc+ciuhfL+9yps/EDXX6iq
-         YBvs0DicmDpsNd7s9232bXTAONX+LzmB61ZtnNfR+ZD9uybYIxTzd/2wj9wviX684P9m
-         eSyw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796474393; x=1797079193;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JPUs2L2zf4egwLQ/XMQx7X2wVl/+/xAh6ttMjwEgoX8=;
-        b=cZEonBxi7oyR6QwKSyDNzo/I3CJaamZ+9zniqY9JecYkxhuVHo2p+5wp6JkUfHXW5a
-         SaaXhKwA7mta/PeipZACIlmXfAHyKfYB8zBZEUCBXbO7+1ujWgSV2WcnZAfyZkFzJS4V
-         Gcfl0gLtkPwvp6ttsEHYpqDR+l63KFLZjKM1E0V2YvMtIcIvhkzRLkcpPAqWeYMj4HDS
-         Yn4rRzgDZv2KDMdcT0BggF0oYT4yibnlw1EHBqZKufvPuo3pTRP2BipWGI9UCg8Si1dm
-         alHVOudrkW/XwN3NbOXOgXo7FtddGHXtO3icg5O8jGhLi/W/IbTccdXZLbGx4O9M74H+
-         7jrQ==
-X-Forwarded-Encrypted: i=1; AL+hErHxzTE9qCdwcJeJecoDX0oalVCl5SImXRNxivVMsQtEI/NWHkoD8O4SYIeuSibagiMVHwjAvDYKghaPMGbb@vger.kernel.org
-X-Gm-Message-State: AB4q+uFXvYuqw/8VZjmMRjA4UWXTgHL2/Fo1wRhZLR5lmayuKslOJ7nt
-	UtOkHR6gRnVO6Lo4fcMj005YcAEJsGs2J0oJxiCclRDe2jKqObGQrKKj
-X-Gm-Gg: AZFdTZfTkq7hPGAmP3Zuhm4P+KonbAqfMiaXbG3D4u6KOVSBzFlKOS3e8Y5T5cURG3l
-	3OoPvM5MF71+JDH/eojjrlzqk5dxEyvsaQbO4NeFZwoEVi0HOFUKttDjoviihrBJx2xL0DhXSEM
-	mCc/ulUByVijbPOW98dNx0icgW1Ae9Oja4wRdBhcdShY3jCTus28Fq9PXa2S9j9fks9RF6Cg8Ie
-	1YWFgQT69kunaShMKjM+psOGCqo1vkIZoh/S1xFUOFmSYwU6ztwtCAjY4AnMVnW4fOjkGuRbuI7
-	0hUMemAonGm3MMjv955pTyAqSAwx9SfFO1k5MA4m215Ynivn1LPS90RZcos6JqTTOP5lV2f4+XU
-	lI5YG6nZafUJmJ7pwww/7I/CbwRKB55KgWBn64GRrVCuM+IjR1rYBGZDb/KyGyG6KMoFpyjfzSE
-	3TdVB7lyaUSyAoLbNuv1M/MVaxH/2qHKtbM49+wd3WmhuaBJGA0DJfZXOBCIVOoRA2Ad+6h+N0Q
-	124i/YauXxqDR6KcQfpUr3FmDeMAXy4EfTVthZbTZXxshnO48znKMfSuN5LXY5cpgzlXAn/dpRd
-	dIBi1oE0xo+SqQB3bamnd4EjG70vh86i5nQQuHbHiHzoRXKDQEYLFU4XTwWs6EXNN0mfG1SC1qS
-	ItagcSb0Btqwghc6aj7AYVw9o0ZmbgIHkrcftcVrdDuV8OB0NFdgyxw60ozGJVcMzxdGqcNf4Hk
-	5K9hIzhfXQs4m/WWJA6c7HypUWEcLL+fs=
-X-Received: by 2002:a05:6512:a86:b0:5c3:8280:3da7 with SMTP id 2adb3069b0e04-5c3861aa356mr1184544e87.63.1796474393170;
-        Sat, 05 Dec 2026 04:39:53 -0800 (PST)
-Received: from kompukter-Systems ([193.25.177.41])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384aa5564sm1441973e87.74.2026.12.05.04.39.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 04:39:52 -0800 (PST)
-From: Andrey Derkach <gabin278@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Richard Acayan <mailingradian@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: [PATCH] arm64: dts: qcom: sdm670: Mark the ADSP FastRPC node as non-secure
-Date: Sat,  5 Dec 2026 14:39:47 +0200
-Message-ID: <20261205123947.1063981-1-gabin278@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+401NqH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C28D1F0092B;
+	Sat,  5 Dec 2026 13:19:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796476768;
+	bh=lNNPes912AJ3Bfa3/mm3FFAEcAU6s46iqMp64Kc4Y1c=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=D+401NqHusn1/rmj6olCQDJUG8I91BGSNwkrC1UiXTG7MideTLoA9+dnoRAvAl1/E
+	 bWYpT3ajWFO69MV7SMPMEWEhLK0LhmzWyPjaqp3xS96W9Q4Eq+vCgcE9Sd8+GfBQ9X
+	 2o8+ppl69x8kBJpE3Il6KUhBfLffZzr/Vcm1MWqM9YMLBENtCdYv5rFK3QMj3VN0IF
+	 pRs45B6YVyZ4f8tgEC+R6RhQ5XdZyzRUfIbLicwtmJyxT2WWO1qRPeHf1Idfn8OK3T
+	 ddPDKVvpQB4v9fmeu8dfUxa+wco1UzW8KuADUcuS/dQvGJj1y/7AP/8WFkQXryGoo+
+	 zL1SXSsSSCcbQ==
+Message-ID: <00ce2e7a-b411-46a8-91fe-b65f272e0a40@kernel.org>
+Date: Sat, 5 Dec 2026 14:19:23 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -102,46 +51,93 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] dt-bindings: pinctrl: qcom: Add SM7250 TLMM
+To: Petr Vorel <petr.vorel@gmail.com>, linux-arm-msm@vger.kernel.org
+Cc: Bjorn Andersson <andersson@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ linux-gpio@vger.kernel.org, Sreeshankar K <sreeshankar0910@gmail.com>
+References: <20261204141059.90918-1-petr.vorel@gmail.com>
+ <20261204141059.90918-2-petr.vorel@gmail.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261204141059.90918-2-petr.vorel@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-The ADSP FastRPC node lacks qcom,non-secure-domain, so the fastrpc
-driver treats the ADSP as a secure domain and creates only
-/dev/fastrpc-adsp-secure. Userspace expects /dev/fastrpc-adsp:
-hexagonrpcd, which serves files to the ADSP's root and sensors PDs,
-opens it, so on SDM670 it fails to start unless the device is linked by
-hand. Without hexagonrpcd the sensors PD stalls and the ADSP restarts
-about 40 seconds after every start.
+On 04/12/2026 15:10, Petr Vorel wrote:
+> Add device tree bindings for the Top Level Mode Multiplexer (TLMM) block
+> found on the Qualcomm SM7250 platform.
+> 
+> Assisted-by: LLM
+> Signed-off-by: Petr Vorel <petr.vorel@gmail.com>
 
-Mark the domain as non-secure, as SDM845 and most other Qualcomm SoCs do
-for the ADSP, so that /dev/fastrpc-adsp is created.
+Please run scripts/checkpatch.pl on the patches and fix reported
+warnings. After that, run also 'scripts/checkpatch.pl --strict' on the
+patches and (probably) fix more warnings. Some warnings can be ignored,
+especially from --strict run, but the code here looks like it needs a
+fix. Feel free to get in touch if the warning is not clear.
 
-Tested on the Xiaomi Mi 9 SE (SDM712, which uses sdm670.dtsi):
-/dev/fastrpc-adsp appears, hexagonrpcd attaches to the root and sensors
-PDs, and the ADSP keeps running.
+Please use scripts/get_maintainers.pl to get a list of necessary people
+and lists to CC. It might happen, that command when run on an older
+kernel, gives you outdated entries. Therefore please be sure you base
+your patches on recent Linux kernel.
 
-Fixes: 2334f8419168 ("arm64: dts: qcom: sdm670: add adsp")
-Signed-off-by: Andrey Derkach <gabin278@gmail.com>
----
-Commit 6b032524be16 ("arm64: dts: qcom: sm8750: mark the ADSP fastrpc
-node as non-secure") in the qcom tree makes the same change for SM8750.
+Tools like b4 or scripts/get_maintainer.pl provide you proper list of
+people, so fix your workflow. Tools might also fail if you work on some
+ancient tree (don't, instead use mainline) or work on fork of kernel
+(don't, instead use mainline). Just use b4 and everything should be
+fine, although remember about `b4 prep --auto-to-cc` if you added new
+patches to the patchset.
 
- arch/arm64/boot/dts/qcom/sdm670.dtsi | 1 +
- 1 file changed, 1 insertion(+)
+You missed at least devicetree list (maybe more), so this won't be
+tested by automated tooling. Performing review on untested code might be
+a waste of time.
 
-diff --git a/arch/arm64/boot/dts/qcom/sdm670.dtsi b/arch/arm64/boot/dts/qcom/sdm670.dtsi
-index 1df63c38cf87..a03f44c53871 100644
---- a/arch/arm64/boot/dts/qcom/sdm670.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sdm670.dtsi
-@@ -2735,6 +2735,7 @@ q6routing: routing {
- 				fastrpc {
- 					compatible = "qcom,fastrpc";
- 					qcom,glink-channels = "fastrpcglink-apps-dsp";
-+					qcom,non-secure-domain;
- 					label = "adsp";
- 					#address-cells = <1>;
- 					#size-cells = <0>;
+Please kindly resend and include all necessary To/Cc entries.
 
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
--- 
-2.53.0
-
+Best regards,
+Krzysztof
