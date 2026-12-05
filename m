@@ -1,69 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796468727;
-	b=ZdLhOVJA6KxXxe+W9VOgOwwJxLB9VSwiQJiRHSYyAM0RkzixbnlDUeYUdutdt3L4W/I9
-	 rqYem+EMUZjWhwEHFQvi+7iZ6KrrenqloZp6vFz0elpNwmZGr4nYxunhVHk8ae6bkznz1
-	 vzOq+Dm8mfkMhiVHhAN8UUCyJ5VABjFtf5Tnv2wlaprvi9NVYx/l+5jns79121sqENi1E
-	 3cg+Pms7lzeMQrbfiV9ohEBaXL9uS+LpnoiIlTjpwrOgIlTxk47bbTfivO37/EPTVk9aP
-	 ykllzucvJzH4R021UZ1vFNLAuBCoHslKPHRYY1WyqQ4TlXuEfPX72hsZKU/m12NCXqg==
+	t=1796474387;
+	b=3rC4Q/G9csCvnvxxeQSpPMEP50K++n0eA/qUV2zwNPcB41igmg6MbKOuTYQsSFwAEIzn
+	 vg4tfkxs4yFR96+lO4GrNDZIg9i52YFwZgR0Rr9hOr7QQqdBiVrgqiDWJwQ7esz8kyAzf
+	 ZPT7axX94/2DiPbAjjF8nq4apmRSvBWHLSZHXZwoJIFgaBZlbGsWrsIWnLVsfEQ0otDzU
+	 op4nFcXofoA6/h4oXCmEawV0css/m3e6cC9GqDftgCNupEU2ewZOnhdpq4LSIWKzn6T+O
+	 HJIclBISxebm2C0y6UxiUuM9I64KTLVgbaWd55j3rbaVJyrZnVD4/T3ceYz4lWk7GSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796468727;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=MEg7FvD3biGtooPxIZKGP+kH8JjBNSyB2fADEPeiUmQ=;
-	b=MMz1Y5L98bqm+VGOEpQQ8tDE4mRkZ/IXdzFXUEq01GMCWd+76xqgIAB2rhm2jUER0kSK
-	 09RkAdUN0gNRz/qmR92yUP3+4Q6upIR7EQUhF3SeP8M6A4CG0/Ub0q974ul67yjD/ypHY
-	 A1NK8h6NsZ9uT064r9gXwtG7ZWR/BKfXYEotsRSNp4V3zr3IN4+5if6b8GaBZHq1h2baQ
-	 YJ3pnc4JO6Y61xZcAQD4Libpjq9/vKXHhpDBEZiKX/X7YhuDgZ7HlN7RCKHEr9VjQeX8u
-	 t0P7z0aAoJpY+0ceX6pdLz3oHJqTET56yiYN5486i8Ky06sSCjhdlf+1JXIcWzm2Zig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796474387;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=714RLtUOVUB9/aycsGDZNyeWnObyza1+LnZmUpXZjFM=;
+	b=QwoXC5wS0piMwgMpzEHxzm3DunbvE1ocKWo6SUE6qghuMD2hUE1ItjzmePFuXCWGDWlp
+	 fnc/4veC4JuRzaT7TI4RAwWf6u4ptskO1pT6zuoyjFt4nT++rzmw9zU/pXPPbjQmQDTUk
+	 0RZuCrLOhrOORnc9U+Bs8YH3IKo00vt9g+e6I+lRa1Wi3wdIypVYMlVNmlRfPrypkgTV/
+	 Vwhq09XvWEt8GGbvOUCRLNCLwQLBMaFmtV4J4/DdTgjDIBGDktGjM668lz+We9WJvfaLE
+	 nWoVHfKz0V8xvGti3zNnmTeGUvpvUxov00AREHA0h2Y+3vai8fTNu92XoR/D+DsJbVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wa0C50B1;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GCu8pwgj;
+	arc=none smtp.remote-ip=209.85.208.172
+Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A3F6606A322
-	for <linux-arm-msm@vger.kernel.org>; Sat,  5 Dec 2026 11:05:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A3F6606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6463606A32F
+	for <linux-arm-msm@vger.kernel.org>; Sat,  5 Dec 2026 12:39:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6463606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wa0C50B1
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 7A061C2AC64;
-	Sat,  5 Dec 2026 11:05:35 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 16C4860766;
-	Sat,  5 Dec 2026 11:05:23 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 42BFD11EA01A3;
-	Sat, 05 Dec 2026 12:05:15 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796468722; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=MEg7FvD3biGtooPxIZKGP+kH8JjBNSyB2fADEPeiUmQ=;
-	b=wa0C50B1ZulKSNzxXiC7ZXVqFWfALYJisknaFyA4AlHq8V9AT1LzKK1Stg/7YDmnMI4T/o
-	WHSdbWq9I9JXFdfibtMok8lrEtqCuJMJ/ExkOiLOEUELyPm6sU5hI8szu6cTLX+F1tLR3n
-	BKeW1LWU6643m/WUbpbvkzC9z1eaQhjOZZcf+hAfw/x6CZ2cc8tv0RH41p4qY5GWoZrywm
-	xyDFAU/V68YT5qdsmXKBzXUUP9E/IIai4jYmFB8c0AAv9UlsHbKYdLDisoH7ycwGr0ficM
-	a1OAoEthW3W/qX/TUwhdcBNvzMpPfRpKFR8jWbxeCbQ22JmoXxjR3MwvvwbrNA==
-Date: Sat, 5 Dec 2026 12:05:14 +0100
-From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	David Collins <david.collins@oss.qualcomm.com>,
-	Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
-	Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
-	linux-kernel@vger.kernel.org, linux-rtc@vger.kernel.org,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: [PATCH v3 3/3] rtc: Add Qualcomm GIO RTC driver
-Message-ID: <20261205110514d8fe89b2@mail.local>
-References: <20261118-gio-framework-rtc-driver-2026-10-12-v3-0-52d78a8f43ee@oss.qualcomm.com>
- <20261118-gio-framework-rtc-driver-2026-10-12-v3-3-52d78a8f43ee@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GCu8pwgj
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3b0082525edso10548991fa.1
+        for <linux-arm-msm@vger.kernel.org>; Sat, 05 Dec 2026 04:39:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796474385; x=1797079185; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=714RLtUOVUB9/aycsGDZNyeWnObyza1+LnZmUpXZjFM=;
+        b=GCu8pwgjklYsFsd433fY2AQmKEgCgdF+Jd3orVBa+CNUJ3tHMWQQjxjvC8g7PAw+wx
+         QrddxH7j/EzzIsFoTW7Ve7RU2wQXFPv/loDunUxLY3kOAJHaS8FagxeEZE97G/5bNcFV
+         h+7/VWm8OL+XgvW8zdBOvP0KoC0AgfpGhkNgK56yituEHONUKykBxVt0nJ7jA9PnwbWS
+         88LRgX6dRyefkUwTUenY4Xn8C5+zRyzkBl6CLHKrYDA2ZbiUf2dQFd2fEy8Knzznyhqi
+         ioe3uX1MiFNxBM4/L6HN7pXfnt9Vw+JBBdXCl1+MCiq/u+H26qwD+wh5CpGK4ZmfrC0I
+         eazQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796474385; x=1797079185;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=714RLtUOVUB9/aycsGDZNyeWnObyza1+LnZmUpXZjFM=;
+        b=iu8myrblRMkk+2ufXX0Cokt1xIsPNARWxLPLUu9ZKKndD6L4FZ1x24/VtC1LW7wq14
+         U4djj3XMN0RNhLin8w0UTYsxLeeJ2vBlwgr00xi5W5yLs9vpaoaoJDvKi4KDAS8FZ3ov
+         nKyp8JxBkogvizsAUGBhnvYMfes3GyQ7e5e7iGLiCcKzJBXvbMRxjn09z3e+E9hQBzXg
+         hlK4abHi3P/AOl6Aeq9ymMmY9Vw2biON6ifz8PsIpan43hY4QUf2Ka4bf1zkUFbaKJnI
+         MctB/j5tC4oE2eUezLh8kqX2hswY6QZNYsZz3lzwce+HuA7XKpeIwK2M8Z43qo8Zqdzq
+         4Gtw==
+X-Forwarded-Encrypted: i=1; AL+hErEFDsX/7VNMpYphx3Z5aua99XzrOY+pL6WwgW2jlG/G5V4wZp0jKQfzDiUKT54XTq04J7Oebwq/KD7vl5R/@vger.kernel.org
+X-Gm-Message-State: AB4q+uFccgEgvTSaEWuccg/QrOpB8yjMPEgoeD3dGZruezfvm4SiqpoK
+	8M/1cdPeRAU9sw+4dmgJe0KEgOxjpRGy9MmUbV15TB7efkgBp9DeU0qS
+X-Gm-Gg: AZFdTZckEu66TppvXPJHSXOHbqyXIHGhjEbSx1YDf/pvl4JJ90a9i70+5YS+ZoZs7I7
+	+QLqZVuNCAy0/6GmwBdsok5OaJ5OmEjy3pGhGuMKwfX2YsRfxyBa/ekkc4QY4fGowvxVd8MlZUN
+	dVlP8tyAaN7wUGf1q2I8otp7wp1JQl52gBm/XpFAee0DwKALzDxCbueMVqn/68HoK9NEh/Gtlf/
+	4Z9gVGC/9nhs2TndzDSreHDEv3wG/N7FiRj3tfJOqmCj5yQu/N4Vy7a2pbFJx0aeW5YEwRxIhPl
+	CxZjSS7kP5QcGYt36OBPzBD6wLqR3BaykZgjvE9melZrrjLC54LhFMuKFBYjrPxkY4yg5ZVEN8d
+	9RiPbL6QTJLUA50e5lU4zlQ/XnrvdOEL5D0sKxH6WWeb4IpyWZ2EduxDyAxyu+7bUsNWRwR+AsJ
+	8jOFT6lI/gBAVRiBiCQd+E2E/hsczaG/YbCSx0717vlvYigHvp4/dZHRBBAxVfyxEMndihPwx20
+	54lvhTXp37FpGCu8LbrLmwKqa2PampSY012YMWshJBhvtIG1B7UDNtb0EmSBhF/wP/2zwfsNF4M
+	a3H1c5cGNOZjtHhepy73gHTpzLXttoqrSVkgpEx9tPuJAbCQGP6Xwjt5ki5Gwawcz+jx8yJ89vZ
+	awUMoT8u14nlJtgGESPuC4N2NCLG704q66/MAyFqimmHzf+FNpYMh7u497hUuFwBO01N6w3xW+Y
+	JW1qvJ4XAB4xG/PVzXc85HpKxlrqVJZnQ=
+X-Received: by 2002:a05:6512:3e13:b0:5bf:b7d8:dc0c with SMTP id 2adb3069b0e04-5c3861d5508mr1278596e87.56.1796474384535;
+        Sat, 05 Dec 2026 04:39:44 -0800 (PST)
+Received: from kompukter-Systems ([193.25.177.41])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b00376fcb5sm18213331fa.12.2026.12.05.04.39.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 04:39:43 -0800 (PST)
+From: Andrey Derkach <gabin278@gmail.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>
+Cc: Richard Acayan <mailingradian@gmail.com>,
+	linux-arm-msm@vger.kernel.org,
+	linux-gpio@vger.kernel.org
+Subject: [PATCH] pinctrl: qcom: lpass-lpi: Don't touch reserved pins
+Date: Sat,  5 Dec 2026 14:39:13 +0200
+Message-ID: <20261205123913.1063058-1-gabin278@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -73,280 +99,80 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261118-gio-framework-rtc-driver-2026-10-12-v3-3-52d78a8f43ee@oss.qualcomm.com>
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-On 18/11/2026 22:55:46-0800, Fenglin Wu wrote:
-> On the Glymur platform, the GIO (General I/O) interface communicates
-> with the SoCCP battery-management firmware and provides a set of TAD
-> (Time-Alarm-Device) registers for reading and writing RTC time. The
-> platform also includes registers for configuring an alarm timer and
-> initiating device boot-up into different power stages, such as:
-> charging only or fully powered-on system, based on the applied power
-> source (AC/DC). However, repurposing this alarm timer has very limited
-> value for an RTC driver because it does not expose an interrupt when
-> the timer expires.
-> 
-> Add an auxiliary RTC driver that corresponds to the auxiliary device
-> created by the GIO driver, "pmic_gio.rtc", which manages the RTC timer
-> by accessing to the TAD real-time register block through the regmap
-> interface exposed by the GIO device.
-> 
-> Tested-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com> # Zenbook A16
-> Signed-off-by: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
-> ---
->  drivers/rtc/Kconfig               |  11 +++
->  drivers/rtc/Makefile              |   1 +
->  drivers/rtc/rtc-qcom-gio.c        | 153 ++++++++++++++++++++++++++++++++++++++
->  drivers/soc/qcom/pmic_glink_gio.c |  14 ++++
->  4 files changed, 179 insertions(+)
-> 
-> diff --git a/drivers/rtc/Kconfig b/drivers/rtc/Kconfig
-> index 73ec9230edfd..a298f7ae68f9 100644
-> --- a/drivers/rtc/Kconfig
-> +++ b/drivers/rtc/Kconfig
-> @@ -1863,6 +1863,17 @@ config RTC_DRV_PM8XXX
->  	  To compile this driver as a module, choose M here: the
->  	  module will be called rtc-pm8xxx.
->  
-> +config RTC_DRV_QCOM_GIO
-> +	tristate "Qualcomm GIO RTC driver"
-> +	depends on QCOM_PMIC_GLINK_GIO
-> +	help
-> +	  Say y here to support the real-time clock exposed in Qualcomm
-> +	  SoCCP battery management firmware through the GIO (General I/O)
-> +	  interface.
-> +
-> +	  This driver can also be built as a module. If so, the module will
-> +	  be called rtc-qcom-gio.
-> +
->  config RTC_DRV_TEGRA
->  	tristate "NVIDIA Tegra Internal RTC driver"
->  	depends on ARCH_TEGRA || COMPILE_TEST
-> diff --git a/drivers/rtc/Makefile b/drivers/rtc/Makefile
-> index 46f1a0fc2416..9cb76aac7897 100644
-> --- a/drivers/rtc/Makefile
-> +++ b/drivers/rtc/Makefile
-> @@ -142,6 +142,7 @@ obj-$(CONFIG_RTC_DRV_PM8XXX)	+= rtc-pm8xxx.o
->  obj-$(CONFIG_RTC_DRV_POLARFIRE_SOC)	+= rtc-mpfs.o
->  obj-$(CONFIG_RTC_DRV_PS3)	+= rtc-ps3.o
->  obj-$(CONFIG_RTC_DRV_PXA)	+= rtc-pxa.o
-> +obj-$(CONFIG_RTC_DRV_QCOM_GIO)	+= rtc-qcom-gio.o
->  obj-$(CONFIG_RTC_DRV_R7301)	+= rtc-r7301.o
->  obj-$(CONFIG_RTC_DRV_R9701)	+= rtc-r9701.o
->  obj-$(CONFIG_RTC_DRV_RPI)	+= rtc-raspberrypi.o
-> diff --git a/drivers/rtc/rtc-qcom-gio.c b/drivers/rtc/rtc-qcom-gio.c
-> new file mode 100644
-> index 000000000000..679b24f2a190
-> --- /dev/null
-> +++ b/drivers/rtc/rtc-qcom-gio.c
-> @@ -0,0 +1,153 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + */
-> +
-> +#include <linux/auxiliary_bus.h>
-> +#include <linux/bitfield.h>
-> +#include <linux/bits.h>
-> +#include <linux/device.h>
-> +#include <linux/module.h>
-> +#include <linux/regmap.h>
-> +#include <linux/rtc.h>
-> +#include <linux/soc/qcom/pmic_gio.h>
-> +#include <linux/soc/qcom/pmic_gio_regs.h>
-> +
-> +struct tad_rt {
-> +	u32 ymd;
-> +#define RT_YMD_DAY		GENMASK(31, 24)
-> +#define RT_YMD_MONTH		GENMASK(23, 16)
-> +#define RT_YMD_YEAR		GENMASK(15, 0)
-> +
-> +	u32 hms;
-> +#define RT_HMS_VALID		GENMASK(31, 24)
-> +#define RT_HMS_SEC		GENMASK(23, 16)
-> +#define RT_HMS_MINUTE		GENMASK(15, 8)
-> +#define RT_HMS_HOUR		GENMASK(7, 0)
-> +
-> +	u32 ms_tz;
-> +	u32 daylight;
-> +} __packed;
-> +
-> +static_assert(sizeof(struct tad_rt) == GIO_SVC_TAD_RT_SIZE);
-> +
-> +struct rtc_qcom_gio {
-> +	struct regmap *regmap;
-> +	struct rtc_device *rtc;
-> +};
-> +
-> +static int rtc_qcom_gio_read_time(struct device *dev, struct rtc_time *tm)
-> +{
-> +	struct rtc_qcom_gio *rtc = dev_get_drvdata(dev);
-> +	struct tad_rt rt;
-> +	int ret;
-> +
-> +	ret = regmap_bulk_read(rtc->regmap, GIO_SVC_TAD_RT_ADDR, &rt,
-> +			       sizeof(rt) / PMIC_GIO_REG_GRANULARITY);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/*
-> +	 * The firmware may return valid RTC values even when VALID is not set.
-> +	 * Only print out register values for potential debug if it's needed.
-> +	 */
-> +	if (!FIELD_GET(RT_HMS_VALID, rt.hms))
-> +		dev_dbg(dev, "RTC registers: ymd=%#010x hms=%#010x\n", rt.ymd, rt.hms);
+Since commit a22d2598a563 ("dt-bindings: qcom: lpass-lpi-common: add
+reserved GPIOs property") an LPI pin controller can have
+gpio-reserved-ranges. On SDM670 phones such as the Pixel 3a these are
+the sensor pins, which the firmware protects: reading their registers
+hangs the bus and freezes the SoC. gpiolib leaves reserved lines alone,
+but the LPI driver still reads them from the GPIO debugfs dump and from
+the pinconf-groups debugfs file, and pinmux does not refuse to mux
+them.
 
-Please elaborate on what is the meaning of RT_HMS_VALID.valid RTC values
-doesn't mean the time is valid e.g. when the time has never been set, we
-know it is not correct.
+Do what pinctrl-msm does since commit 691bf5d5a7bf ("pinctrl: qcom:
+Don't allow protected pins to be requested") and
+commit 27030ff78772 ("pinctrl: qcom: fail to retrieve configuration
+from invalid pin groups"): refuse pinmux requests for reserved pins,
+fail pinconf reads of them and leave them out of the GPIO debugfs dump.
 
-> +
-> +	tm->tm_year = FIELD_GET(RT_YMD_YEAR, rt.ymd) - 1900;
-> +	tm->tm_mon = FIELD_GET(RT_YMD_MONTH, rt.ymd) - 1;
-> +	tm->tm_mday = FIELD_GET(RT_YMD_DAY, rt.ymd);
-> +	tm->tm_hour = FIELD_GET(RT_HMS_HOUR, rt.hms);
-> +	tm->tm_min = FIELD_GET(RT_HMS_MINUTE, rt.hms);
-> +	tm->tm_sec = FIELD_GET(RT_HMS_SEC, rt.hms);
-> +
-> +	return 0;
-> +}
-> +
-> +static int rtc_qcom_gio_set_time(struct device *dev, struct rtc_time *tm)
-> +{
-> +	struct rtc_qcom_gio *rtc = dev_get_drvdata(dev);
-> +	struct tad_rt rt;
-> +	int ret;
-> +
-> +	/*
-> +	 * The firmware requires the whole TAD_RT block to be written in a
-> +	 * single transaction, so ms_tz/daylight (which this driver never
-> +	 * changes) have to be read back and carried through unmodified
-> +	 * rather than writing just the ymd/hms words we care about. This
-> +	 * leaves a small window where a concurrent firmware-side update to
-> +	 * ms_tz/daylight between the read and the write below is clobbered
-> +	 * with a stale value; accepted given the firmware doesn't support
-> +	 * partial-block writes.
-> +	 */
+Tested on the Xiaomi Mi 9 SE (SDM712), which reserves <0 18>, <26 6>:
+without this change reading /sys/kernel/debug/gpio freezes the SoC;
+with it the dump lists only GPIOs 18-25, and pinconf-groups shows the
+reserved groups without configs.
 
-But if we are never using ms_tz and daylight, do we actually care about
-having them set correctly? Or rather, shouldn't we set them to know
-values so we know the time is UTC?
+Signed-off-by: Andrey Derkach <gabin278@gmail.com>
+---
+Writing the pinctrl "pinmux-select" debugfs file calls .set_mux without
+.request, so it can still mux a reserved group. pinctrl-msm has the same
+gap; this patch leaves it alone.
 
-> +	ret = regmap_bulk_read(rtc->regmap, GIO_SVC_TAD_RT_ADDR, &rt,
-> +			       sizeof(rt) / PMIC_GIO_REG_GRANULARITY);
-> +	if (ret)
-> +		return ret;
-> +
-> +	rt.ymd = FIELD_PREP(RT_YMD_DAY, tm->tm_mday) |
-> +		 FIELD_PREP(RT_YMD_MONTH, tm->tm_mon + 1) |
-> +		 FIELD_PREP(RT_YMD_YEAR, tm->tm_year + 1900);
-> +
-> +	rt.hms = FIELD_PREP(RT_HMS_VALID, 1) |
-> +		 FIELD_PREP(RT_HMS_SEC, tm->tm_sec) |
-> +		 FIELD_PREP(RT_HMS_MINUTE, tm->tm_min) |
-> +		 FIELD_PREP(RT_HMS_HOUR, tm->tm_hour);
-> +
-> +	return regmap_bulk_write(rtc->regmap, GIO_SVC_TAD_RT_ADDR, &rt,
-> +				 sizeof(rt) / PMIC_GIO_REG_GRANULARITY);
-> +}
-> +
-> +static const struct rtc_class_ops rtc_qcom_gio_ops = {
-> +	.read_time = rtc_qcom_gio_read_time,
-> +	.set_time = rtc_qcom_gio_set_time,
-> +};
-> +
-> +static int rtc_qcom_gio_probe(struct auxiliary_device *adev,
-> +			      const struct auxiliary_device_id *id)
-> +{
-> +	struct device *dev = &adev->dev;
-> +	struct rtc_qcom_gio *rtc;
-> +	int ret;
-> +
-> +	rtc = devm_kzalloc(dev, sizeof(*rtc), GFP_KERNEL);
-> +	if (!rtc)
-> +		return -ENOMEM;
-> +
-> +	rtc->regmap = dev_get_regmap(dev->parent, NULL);
-> +	if (!rtc->regmap)
-> +		return -ENODEV;
-> +
-> +	dev_set_drvdata(dev, rtc);
-> +
-> +	rtc->rtc = devm_rtc_allocate_device(dev);
-> +	if (IS_ERR(rtc->rtc))
-> +		return PTR_ERR(rtc->rtc);
-> +
-> +	rtc->rtc->ops = &rtc_qcom_gio_ops;
-> +	rtc->rtc->range_min = RTC_TIMESTAMP_BEGIN_2000;
-> +	rtc->rtc->range_max = RTC_TIMESTAMP_END_2099;
-> +
-> +	ret = devm_rtc_register_device(rtc->rtc);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return 0;
-> +}
-> +
-> +static const struct auxiliary_device_id rtc_qcom_gio_id_table[] = {
-> +	{ .name = "pmic_gio.rtc", },
-> +	{},
-> +};
-> +MODULE_DEVICE_TABLE(auxiliary, rtc_qcom_gio_id_table);
-> +
-> +static struct auxiliary_driver rtc_qcom_gio_driver = {
-> +	.name = "rtc_qcom_gio",
-> +	.probe = rtc_qcom_gio_probe,
-> +	.id_table = rtc_qcom_gio_id_table,
-> +};
-> +
-> +module_auxiliary_driver(rtc_qcom_gio_driver);
-> +
-> +MODULE_DESCRIPTION("Qualcomm GIO RTC driver");
-> +MODULE_LICENSE("GPL");
-> diff --git a/drivers/soc/qcom/pmic_glink_gio.c b/drivers/soc/qcom/pmic_glink_gio.c
-> index 0ea338518873..d00588a943d9 100644
-> --- a/drivers/soc/qcom/pmic_glink_gio.c
-> +++ b/drivers/soc/qcom/pmic_glink_gio.c
-> @@ -113,6 +113,8 @@ struct pmic_glink_gio {
->  	bool service_up;
->  
->  	struct gio_write_req write_req;
-> +
-> +	struct auxiliary_device *rtc_aux;
->  };
->  
->  /* Must be called with pgio->lock held. */
-> @@ -338,6 +340,18 @@ static void pmic_glink_gio_init_work(struct work_struct *work)
->  
->  		pmic_gio_set_state(pgio->gio, PMIC_GIO_STATE_UP);
->  	}
-> +
-> +	/*
-> +	 * Create GIO consumers after PDR to ensure the transport
-> +	 * is up before consumers use the GIO regmap device.
-> +	 */
-> +	if (!pgio->rtc_aux) {
-> +		pgio->rtc_aux = devm_pmic_gio_add_consumer(pgio->gio, "rtc");
-> +		if (!pgio->rtc_aux) {
-> +			dev_err(pgio->dev, "failed to add RTC consumer\n");
-> +			return;
-> +		}
-> +	}
->  }
->  
+ drivers/pinctrl/qcom/pinctrl-lpass-lpi.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-I guess this could be a separate patch so it is easier to apply.
+diff --git a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
+index f693e5101a7b..de5bab0d28ec 100644
+--- a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
++++ b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
+@@ -171,7 +171,15 @@ static int lpi_gpio_set_mux(struct pinctrl_dev *pctldev, unsigned int function,
+ 	return 0;
+ }
+ 
++static int lpi_gpio_request(struct pinctrl_dev *pctldev, unsigned int offset)
++{
++	struct lpi_pinctrl *pctrl = pinctrl_dev_get_drvdata(pctldev);
++
++	return gpiochip_line_is_valid(&pctrl->chip, offset) ? 0 : -EINVAL;
++}
++
+ static const struct pinmux_ops lpi_gpio_pinmux_ops = {
++	.request		= lpi_gpio_request,
+ 	.get_functions_count	= lpi_gpio_get_functions_count,
+ 	.get_function_name	= lpi_gpio_get_function_name,
+ 	.get_function_groups	= lpi_gpio_get_function_groups,
+@@ -189,6 +197,10 @@ static int lpi_config_get(struct pinctrl_dev *pctldev,
+ 	int pull;
+ 	int ret;
+ 
++	/* Reserved pins may be protected, reading them can hang the bus */
++	if (!gpiochip_line_is_valid(&state->chip, pin))
++		return -EINVAL;
++
+ 	ret = lpi_gpio_read(state, pin, LPI_GPIO_CFG_REG, &ctl_reg);
+ 	if (ret)
+ 		return ret;
+@@ -466,6 +478,9 @@ static void lpi_gpio_dbg_show(struct seq_file *s, struct gpio_chip *chip)
+ 	unsigned int i;
+ 
+ 	for (i = 0; i < chip->ngpio; i++, gpio++) {
++		if (!gpiochip_line_is_valid(chip, i))
++			continue;
++
+ 		lpi_gpio_dbg_show_one(s, NULL, chip, i, gpio);
+ 		seq_puts(s, "\n");
+ 	}
 
->  static void pmic_glink_gio_alert_work(struct work_struct *work)
-> 
-> -- 
-> 2.43.0
-> 
-
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
 -- 
-Alexandre Belloni, co-owner and COO, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+2.53.0
+
