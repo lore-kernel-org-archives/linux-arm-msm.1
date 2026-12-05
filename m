@@ -1,119 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796430147;
-	b=X8F1bm7GKul9UQIJ6zra5tE41E/kP6S9/fT1kesAq6nXVeFu95vwaMlb9NqZCzci96uY
-	 FhF/EN9JTyp/VlQoZGtZHWCTJOR3G5WXQGOPPnV1blZzr4g+B1Y5rJYpgeFYZ0ZuHJO2i
-	 +jIfL2ykwW+VZuUqO0Zxdw1z6BpaQh7ZjVUzhHZM5WvniQviKxZ2Brb3S2dow07+FKUv2
-	 kqLi5/ROSHsxbPRNhTFr3zFL208ghBQb8VTlwuKVQZC0jsigptbVSqoAUS4elRLvbUeXO
-	 tKmPszpTQOSbiiSBcxHEiV9g1m1T9mwDzHQh2Q4bqd6T2eLurB1s5sKWRxsOhRGAGeA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796430147;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=4I6Z/rnr1pvhRRAY36PhunIJEEPB5MeAo5H+CaF1FE4=;
-	b=L9wy0JlcinZoC/asbDt3WlRE9j2x6uVDTHSSdhbmaLYNdOuHTesxyijBJLO+Pf+cHeOh
-	 qMgGml2mso+NI0+37KNtirZMbM2qlONnSS4Wz0/CorbHOCVH/WDl8pFtEMjv+89/Ho6Eh
-	 FGJTy6f39nLFkMY1w0ypIqZTd2UfBRaRPVl8HdMbTW6SzFRZE5V8v6nyMkNGX+bilNBgF
-	 /+VWJclJzTzsclE0U0FHwL9P698g0G6rHsJ/k1PUe5lc3gbxck6ap1VJ+TaNubUfO+EH2
-	 XDKb0dZ5PQWDoQAwTi0gWr+5VDOWriyTEvPU4XSS3E5XmB1bvh7bMtT1h0NH84OLi4w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PYLRiOUi;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WVjEDY0B;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796431789;
+	b=5L/QH8YSQbO7ZwgVGIzwwSj2fJ+keN/6rHw6qSP6d+TTxVd5jlanaZtvkC9eTKDqOT7s
+	 /mtr/ttSjDw4WDvlLvetzLW42NvO7hjjPiQUkEMt31RUWWzlQKHK2WAy6jdT6ebJCv5zi
+	 rqYaTNbsACukMf9qyTGBJsTCNsmj7uucV04fAtzGXEnLgrLTswYYDA7+nM12mAXOMYlMj
+	 fy+ZLB+euT8MM4PbzvIPXJiC3B8uMMFxrmrtGYlB50KXtQv9NE+naVis7YK6bsBCXvwe2
+	 Ppz8rHkwY8n/2ccZKfpwYpGAxiuJf60U+Kv5g/xkjp432L0Z4WF8IRmTObvkG+Ks/FQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796431789;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=SC+a+SN/QJldEgGlB3s9L4kzvlpxflZsPFJdRnuDZDk=;
+	b=2vj/vouhqCHeGoVSp4ree724cMlCvfQG44HUxRQ6nQKp2tHbzfo3q05qjv3nFeC2RBlI
+	 2qVSFddhu4qcXRVJUfnmL/j5B4IrzeNyMp8l2FN+AsKqIxgz4hhde6mswkYlamdxD++dF
+	 Uy16eMRV52dinjUlsylWfX/vT0AhzdWSYTuBEuEotM2gNYWqGRBXMoBxSy9s2o/WKsRB7
+	 SB/VTppL1IXEY7Xe9XN5/Kk+zGdb18qWRCPwCygC9TlvoaRTw7yrBM/r3rMagC7TmLrsm
+	 ys1M6w+0lXZT9K80pw1UODLrg3t/zNedpDJcZs+QWlV7ZV5o7NojNS2RAOXwgIzVTMw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bL1lh9lp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7E41606A333
-	for <linux-arm-msm@vger.kernel.org>; Sat,  5 Dec 2026 00:22:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7E41606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98E11606A322
+	for <linux-arm-msm@vger.kernel.org>; Sat,  5 Dec 2026 00:49:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98E11606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PYLRiOUi;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WVjEDY0B
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4Lc00H696771
-	for <linux-arm-msm@vger.kernel.org>; Sat, 5 Dec 2026 00:22:25 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=4I6Z/rnr1pv
-	hRRAY36PhunIJEEPB5MeAo5H+CaF1FE4=; b=PYLRiOUixTnW+sIGgE3NZyQeyN/
-	nJNLaE0IEAamjBLiX49ZL8kpRnSgVj+egOkRjpatYtbfflF+NfqrmPdUceFBoxOY
-	vDJTWdXQeuWK7EgC7ygjwd5mg0B5eQm4uy0kFszoIWHPtXwLXdCPys1d2KKIopOp
-	JbGA+tLu75j2E7e5A08Fb57dzlRAuEuSkXisep+PwwINcIA5mNNy/rMYWmrZyZWb
-	X5XGt/6ZS+/oxkbiyEZW6Wp8IGR6EmRLefG5SLRU3dBYqML4L5lkagSBISlv8yGz
-	jO8CPysNIWW80nHU+q6TgnKECikE5Rv6n/AUq8pDsmb1bRrWtn50T+DygHg==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jc3tvgpv9-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Sat, 05 Dec 2026 00:22:25 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-382af5cfc58so4145503eec.0
-        for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 16:22:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bL1lh9lp
+Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-5430f70c827so18132581cf.2
+        for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 16:49:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796431788; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EF83D9Q1BC9yCwN0QHkfCt1rL7KYeDuWLl2v4Nxbat8nscfgFclc/BxcLlde9qGqln
+         UPvjL+kZxUNnvJUXxaikvNXrzVQuqfbZtOZyyMwnt12Hsr++HjnTmknz592A30qLsW+M
+         RZEW+P78KNERNOueRcvfO6CladM3M79pDfVPJSL1ZO5BWC9IOvc/rt72ws1eZB9HndAO
+         bu6UNSQpcKuzkMU2WrvZA8ldxZGDrZu7aoZPXrSbYJqs5gwRSSLOplLk8nIbRzY6nJvo
+         IAQN+R6r/wI7abxbMIaK0MXikqEnam0kci+s9p/lmzEH+A3dRyAlPX5FPFaEsyKKeJhr
+         Wuzg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=SC+a+SN/QJldEgGlB3s9L4kzvlpxflZsPFJdRnuDZDk=;
+        fh=6r/OahAxfqQyx3ge3j21EQh7YBRw8L0YzQt2ly8N5wQ=;
+        b=RK8l37x+dbdkHPitOkLxyZjj8xVRI4Y/L6mLUGSxDLOBAxuUiNI/UOgghqFWFozdLb
+         LvngW5n63isN1iKd6NEaqZVNVB9BrqkWJBHnhRriv6cO1M8GEo3rwrBVQLtWamSJq6br
+         UIvqITFC/btTXYYv/iKNBKQAWPoLaN9/E7mUEzSLMaSJFcdUfWe14BdhLK8E+rIdBL8B
+         cN8uCFKAKSOgIABFk4aSjPNNU+7QvLL1n+xVW2vy6Q6wARLf081pSLzv5b1X5tK4LS85
+         J1KUx6GGaJWOROsP72+OCUj8YoREc32oDYagzrO1iY02HqjrA3ixtQMebJgeBUo17IaV
+         25hw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796430144; x=1797034944; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4I6Z/rnr1pvhRRAY36PhunIJEEPB5MeAo5H+CaF1FE4=;
-        b=WVjEDY0BDX3+DZ6JBwJcd3Xshi/iywHO+uxQHpMRO/fogSewtkUTedFOtNeZhW4/ol
-         QEWEHEy1YwBIdRDjvkED7ZNs1Y1i4GWal4UJXNMVUxWY3LCltSr81TvGFfeIrN2NBDRk
-         50Y7BKmeuyb+uI6Cx86lSXL62GVyj/JHwdbsBK6AKJ4iCTNxNO1vZJZOnayfk91pXaQV
-         LCLxDikTfTou9heOQx0A+I12gGYNQkAjrE5ydDMtwTRUUNA9TOyWngykmsW+MY8uAkuQ
-         DI9R0kKVcQd3DefEvu5Y0na43UfAvyfiBcKJzfw+1PBSUUuOf7b9bF8Y7oMYuwUDnti4
-         g5qA==
+        d=gmail.com; s=20260707; t=1796431788; x=1797036588; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=SC+a+SN/QJldEgGlB3s9L4kzvlpxflZsPFJdRnuDZDk=;
+        b=bL1lh9lpc3sDvBe0PZLc2m1oNm7Cz+22SoQrOuHApTGFNNWCYSY4Elxn1wPDgKLvIX
+         BYIsvHtd4ItuQS8Qn8z4SZ8lQOZaOp6zOeGcxuSZPjjLS9I//kzyE6gCVOSOD6KTBeCS
+         Yt4CIw/hrC6FmxsUJq9s1CORqQ6DHvLz8EbtL6uNZ+sjGGy89N5xarXbRPu42I5TxKvW
+         xCawez6ltmnvE51UFKP1f+2zsYGKhMAsHnTib7NTmplwBTmaGea7Bvp25JooYJzqT5NM
+         FJBGCMHsKAd3u19mEfDQGOaoFZ3PRYZXqAniBFrz78gp2PCPOOyWk1PDznU8ZtJ9HGRc
+         Nt9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796430144; x=1797034944;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4I6Z/rnr1pvhRRAY36PhunIJEEPB5MeAo5H+CaF1FE4=;
-        b=jTZ2HLwfs+bibkvysdhTgDukcMHwHbJVqvvEp9Tc8UHz3gtUFOigWmStvrLWNf1ftK
-         ib0JIgni1vwK9wMlR1AWyqLqdy/Gaem/bxyJpeBK/9pXtumJR9wcyVHBpik33w5rPHSF
-         zI725ySnsdFYRjLfAE1mpX4DWIWFlfya/utLekiJ2e11MtGL3tMVUBq63MLQhdyC2vDg
-         a3PrLIb8SF00HAgHISrMIEyQLeqeTArS+Xk/cE64+G9MLIt2SseBWBunx9pIjVpfMoVF
-         DszpFZNRWrvP8v290LLG3aPbdd5cfVux6l1M3/GsqsQcfIisfuUVbxqinsUEmEMRXzDR
-         spPg==
-X-Gm-Message-State: AB4q+uEbfNEunzs8C67L8ld6rWOmWpwAlWKSouB8e9c9BrYiPCz7ucWl
-	haUFkiBT0h+Nzxm0MPZMxjsaibXzYeRNWfYxa7WxRWurlr33Z7C9qnZ1peOxiKrOS5SUFCSKee1
-	YPpJXopNZk7fAdLnAqSItPsNsIRFsUjXvRL9mQrGdH9D1Rfi2GC0S4aOJ0CdnNlHe3c3W
-X-Gm-Gg: AZFdTZe5l8rb36RyvlNKOGoK5qprbJg6OM9lfYhRSydsOdakzm06aztVCqwo7LpDdwZ
-	YVIvePotee7qm58EczUvUSVekUS9ipSYgqfJ3RrwgpKgjTRIDSvwUxVqvM7uuBqKx7u/ieM/uuK
-	OTOATJ87sS6q9wSNRpgqtPvgf2ahqvqNUPyMdR267GD8R6vZCNOR5gRfEntziqVBXjI4rBeAafT
-	JQ4c32yGq67ZZ35mT/aD7z0S9UXBJAbvyQYGLb7DmxXg2cuwe8orM8G4yoj67f8F9TU9RDunt4m
-	Ps8yq0u1cpjYlQRphE1AsjI7Nin9EYen6qUyYadYm6OH/YOgRKdwrenGLm/DEnffB4TCALGDNCd
-	a++iVZpmpDUaOpni0HWoHlTGNFyVIq+E9UdUotXpQ3SvmLmVwj4ALOc3uQn8sHZd1S7Of+xx7ex
-	8j
-X-Received: by 2002:a05:7301:1804:b0:386:b0ea:3263 with SMTP id 5a478bee46e88-3875222ae8bmr3278017eec.40.1796430143986;
-        Fri, 04 Dec 2026 16:22:23 -0800 (PST)
-X-Received: by 2002:a05:7301:1804:b0:386:b0ea:3263 with SMTP id 5a478bee46e88-3875222ae8bmr3277987eec.40.1796430143313;
-        Fri, 04 Dec 2026 16:22:23 -0800 (PST)
-Received: from hu-ahari-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb368sm16370025eec.10.2026.12.04.16.22.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 16:22:22 -0800 (PST)
-From: Anjana Hari <anjana.hari@oss.qualcomm.com>
-To: ulfh@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
-        adrian.hunter@intel.com, anjana.hari@oss.qualcomm.com
-Cc: linux-arm-msm@vger.kernel.org, linux-mmc@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        shazad.hussain@oss.qualcomm.com,
-        manivannan.sadhasivam@oss.qualcomm.com, nitin.rawat@oss.qualcomm.com,
-        ram.gupta@oss.qualcomm.com
-Subject: [PATCH v2 v2 2/2] mmc: sdhci-msm: Add support for firmware-managed resource platforms
-Date: Sat,  5 Dec 2026 05:51:50 +0530
-Message-Id: <20261205002150.2655647-3-anjana.hari@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261205002150.2655647-1-anjana.hari@oss.qualcomm.com>
-References: <20261205002150.2655647-1-anjana.hari@oss.qualcomm.com>
+        d=1e100.net; s=20260707; t=1796431788; x=1797036588;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SC+a+SN/QJldEgGlB3s9L4kzvlpxflZsPFJdRnuDZDk=;
+        b=1CL5bBV4exgfrXP4/hGytbgMC1z9elvCvJ+ZZEkYnY3qEpYVgoDWXJOfs+r2SfHk1j
+         asc9NdUyK1Uz7r3HKvdIQ43LAFUkyV/GYJ95dymVYH/WbPc0iTP5vbNFPBtreBegyO6D
+         S3WB2IiQXJF+gry7/Iw+rLD3LNoAaUnWKEA2Hs11JgUWjHlC5rTd8KcYUHX45DlNFWSF
+         kZMe4O7TyojKyHIOOKj5RMMMU979cOZnpk1IXSBUd5w0B9ZW2tVPsT5PuTjKDw/9+2wA
+         15V8S6UVJMcbIIF+k1qX06gfPOQYKBcjod1ZiFJHxiGt3RBL6Yl/MdJ6d1uInsHchQmp
+         sjcw==
+X-Forwarded-Encrypted: i=1; AL+hErGz4RhNArGj7VsSK3Kcmiggf0JmTK2DjF81HmvLynj28esP1+FKANB6ehR8EXT2tR06JPFRJB06ITZFtN/5@vger.kernel.org
+X-Gm-Message-State: APuU4Z/66L1FwL+H77W6v0afEReWWhQx+kuZeYbAUI853c1hwHDgys00
+	/Wpo6MFU9tbXBFp6BnMrhq5+Ih735HwvnIsN45ugdWI3Gq4Pw2Hv6As0fcLUcY9kn+Gog1LjRpw
+	riPrMNhyD2zEJCBJnFMJ8CGunff+3uvo=
+X-Gm-Gg: AZFdTZfoZ13iQxdBYiJfeMYVSQcC2mFZFxPTmVumkniLXo39TN/Q3XmfLX+7rhH98dL
+	zFw6wq9ZrkmbJTKJX/joRH/u4wAkmPGBbTMgDsS64kgEDzshyYBDWH3xliqmoqpM57u4GbgqplV
+	ZwycSqgxgh+wSWgLpoNdb329aMlRX/60G7n4bYXb91jmwlTvuQbQkA6uIQR28iHD7Tuf09uosTi
+	0EWGnMSWq34RDvmaNgwcIN8q7qtXyJFOJnuPO1V9KjIWBIHrCkFg7CivfmVc3xvmX91QUydwIx9
+	JkL9pll6fqt5TXx4fGOweCQf7i6xOzZYiHrjBDb93KkQivVHjLLgz1yTFtuPavZ8+XN3XzN6i3o
+	sbMPYHGVpJ2vFPCeDnwYUSVx67dGcbpmKIYn5eA4vzaKgZ+0oiMruDhtL74MoNbpgM2aQ62Xs4R
+	m7VViy
+X-Received: by 2002:a05:622a:1a89:b0:55c:ec48:1999 with SMTP id
+ d75a77b69052e-55e38d72068mr69258111cf.58.1796431788424; Fri, 04 Dec 2026
+ 16:49:48 -0800 (PST)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -123,446 +105,69 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: KE8Ng1-3j5p_TAaUHHG0Jun5-2Fk_5Q8
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDAwMSBTYWx0ZWRfX0wuEanU+Mftz
- 68thJGTIffwvCoQsS3m9LvEaq+cS/8MYlTNonVEEPnmyyxEMpyOgYA0F2MNodd3ynj6E0kbaMi1
- aFqFlbJwHQ+bvQN9LO5wVqMpmmrgBfeOh9pr0WZK+nCTNJszdkV78AAUTYhjVPr9qpoogQWa1zq
- A+ZXuODQ5PHUw/z/k+94uHLYoZsg7hexSF+OnFdXgnRvkJiJbkVTxSb7m5v6gUNkWx1VzwWEDh2
- zzCC8amy+K8lQ7ZundH0+f+PQ0kCLz+iQxEhkXSHZ1f1Z942vxV884nEXWjWVXDXhVdDknkmzTY
- XHJl2OxVLnOqXYSDqQtNJVUmUSyIlVQx8kOhJAIiICh2gqJV1O7dwl6X0sa8KTmZzo0UP4zuqsj
- K+Xk+o21/e9xjXircTZ72c66RrwCNDKJKGhvVNxjbKYz9yeBnfz/9LpVDUWJitr18o6M+FgIgiO
- /f+KXm5CaxqlzgsVb8g==
-X-Authority-Analysis: v=2.4 cv=WbqZ+EhX c=1 sm=1 tr=0 ts=6b135941 cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
- a=tGE8Z9jcIeqfSwNaEeYA:9 a=PxkB5W3o20Ba91AHUih5:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDAwMSBTYWx0ZWRfXzEQHwxTwtuht
- 2OBBkk8jdGGLscxDRlAjZAM8qkcCm9/MNfFLEC1iFr0fDBd0IMukEKszIqlGCgCykre9OItvPaQ
- NTm4h2O5HMPMUWohmJ4KV2fSxEOIlKw=
-X-Proofpoint-ORIG-GUID: KE8Ng1-3j5p_TAaUHHG0Jun5-2Fk_5Q8
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_05,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 suspectscore=0 spamscore=0 bulkscore=0 phishscore=0
- adultscore=0 priorityscore=1501 clxscore=1015 impostorscore=0
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612050001
+References: <20261204235141.1264368-1-kelvmod@gmail.com> <p0Y8QxcKC-gxVlneR1jKaKMPDog5OPuZQ2r653WspVHIiwH01XYPNyReG_nC-4u7BLxCC85vUf41d-5UMYdBdg==@protonmail.internalid>
+ <20261204235141.1264368-2-kelvmod@gmail.com> <2f0f7621-3f38-4836-82a1-1340f59224ec@kernel.org>
+In-Reply-To: <2f0f7621-3f38-4836-82a1-1340f59224ec@kernel.org>
+From: Kel Modderman <kelvmod@gmail.com>
+Date: Sat, 5 Dec 2026 10:49:11 +1000
+X-Gm-Features: Aa3M54qI-DN8ht7fdNvMwpK28t9RPYGNRUQ4YsvGPLnRb4-k61_I8mlfDzW3Ugw
+Message-ID: <CAFcu4Sbys77t8KmKxTiCcF7ziJ7jHFADAV-uvESJRSnOg5OADA@mail.gmail.com>
+Subject: Re: [PATCH 1/2] media: iris: Skip the IOVA reservation when the range
+ is already reserved
+To: "Bryan O'Donoghue" <bod@kernel.org>
+Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
+	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, Abhinav Kumar <abhinav.kumar@linux.dev>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Vishnu Reddy <busanna.reddy@oss.qualcomm.com>, 
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, linux-media@vger.kernel.org, 
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On certain Qualcomm automotive SoCs such as Nord, platform resources
-including clocks, interconnect bandwidth, resets, and regulators are
-owned and managed by firmware rather than directly by Linux. The
-firmware abstracts these resources behind logical power domains and
-exposes control through the SCMI power protocol.
+Cheers Bryan,
 
-Introduce a firmware-managed variant of the sdhci-msm driver that
-operates through this abstraction instead of directly programming GCC
-clocks and PMIC regulators.
+Thank you. I understand your position; and mine is that the upstream
+device tree, when configured outside of the manufacturers firmware,
+leaves me without a working display for now. I'll try to nudge radxa
+on the device tree issue and hope for the best.
 
-The firmware-managed model uses two logical power domains, attached at
-probe time via dev_pm_domain_attach_list():
+Thanks, Kel
 
-  - "power" domain: governs SDCC rail power state. It is activated at
-    probe and released at remove via pm_runtime_resume_and_get() and
-    pm_runtime_put_sync() on the domain device. These calls are
-    translated by the SCMI power protocol into firmware power-state
-    requests.
-
-  - "perf" domain: the SCMI perf domain driver populates OPPs at probe
-    time by querying the firmware-reported performance levels via
-    perf_ops->device_opps_add(). Clock rate selection uses
-    dev_pm_opp_find_freq_floor() to locate the nearest OPP at or below
-    the requested frequency, then dev_pm_opp_set_opp() to apply it,
-    rather than directly programming the GCC clock tree.
-
-A new variant sdhci_msm_fw_v5_var is introduced with the compatible
-string "qcom,nord-sdhci". Detection is automatic at probe: a non-NULL
-pd_data.pd_names in the variant descriptor marks the platform as
-firmware-managed, causing probe to select firmware-specific platform
-data (sdhci_msm_fw_pdata) and ops (sdhci_msm_fw_ops).
-
-The firmware-managed ops provide:
-  - sdhci_msm_fw_get_max_clock: queries the perf domain OPP table
-    using dev_pm_opp_find_freq_floor() at ULONG_MAX to discover the
-    maximum supported frequency, replacing the direct GCC readout.
-  - sdhci_msm_fw_set_clock: routes clock rate programming through the
-    perf domain OPP path, reusing the existing bus-mode multiplier
-    logic to derive the target rate.
-
-Suspend and resume sequences bypass local clock and regulator management
-for firmware-managed platforms, as firmware handles those transitions
-autonomously in response to SCMI power-state transitions from the
-runtime PM framework.
-
-Co-developed by: Shazad Hussain <shazad.hussain@oss.qualcomm.com>
-Signed-off-by: Shazad Hussain <shazad.hussain@oss.qualcomm.com>
-Signed-off-by: Anjana Hari <anjana.hari@oss.qualcomm.com>
----
- drivers/mmc/host/sdhci-msm.c | 192 +++++++++++++++++++++++++++++++++--
- 1 file changed, 186 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/mmc/host/sdhci-msm.c b/drivers/mmc/host/sdhci-msm.c
-index 32b1bcba47d6..bec5d192a9be 100644
---- a/drivers/mmc/host/sdhci-msm.c
-+++ b/drivers/mmc/host/sdhci-msm.c
-@@ -8,8 +8,9 @@
- #include <linux/module.h>
- #include <linux/delay.h>
- #include <linux/mmc/mmc.h>
--#include <linux/pm_runtime.h>
-+#include <linux/pm_domain.h>
- #include <linux/pm_opp.h>
-+#include <linux/pm_runtime.h>
- #include <linux/slab.h>
- #include <linux/iopoll.h>
- #include <linux/regulator/consumer.h>
-@@ -168,6 +169,8 @@
- #define ICE_HCI_PARAM_CCI	GENMASK(7, 0)
- #define ICE_HCI_PARAM_CE	GENMASK(8, 8)
- 
-+#define DOMAIN_IDX_PERF		1
-+
- struct sdhci_msm_offset {
- 	u32 core_hc_mode;
- 	u32 core_mci_data_cnt;
-@@ -275,6 +278,11 @@ struct sdhci_msm_variant_info {
- 	bool restore_dll_config;
- 	const struct sdhci_msm_variant_ops *var_ops;
- 	const struct sdhci_msm_offset *offset;
-+	/*
-+	 * pd_names != NULL marks this variant as firmware managed;
-+	 * see fw_managed detection in sdhci_msm_probe().
-+	 */
-+	const struct dev_pm_domain_attach_data pd_data;
- };
- 
- struct sdhci_msm_host {
-@@ -285,6 +293,7 @@ struct sdhci_msm_host {
- 	struct clk *xo_clk;	/* TCXO clk needed for FLL feature of cm_dll*/
- 	/* core, iface, cal and sleep clocks */
- 	struct clk_bulk_data bulk_clks[4];
-+	struct dev_pm_domain_list *pd_list;
- #ifdef CONFIG_MMC_CRYPTO
- 	struct qcom_ice *ice;
- #endif
-@@ -302,6 +311,7 @@ struct sdhci_msm_host {
- 	u32 caps_0;
- 	bool mci_removed;
- 	bool restore_dll_config;
-+	bool fw_managed;
- 	const struct sdhci_msm_variant_ops *var_ops;
- 	const struct sdhci_msm_offset *offset;
- 	bool use_cdr;
-@@ -414,6 +424,45 @@ static void msm_set_clock_rate_for_bus_mode(struct sdhci_host *host,
- 		 mmc_hostname(host->mmc), achieved_rate, timing);
- }
- 
-+static int msm_fw_set_clock_rate_for_bus_mode(struct sdhci_host *host,
-+					      unsigned int clock)
-+{
-+	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
-+	struct sdhci_msm_host *msm_host = sdhci_pltfm_priv(pltfm_host);
-+	struct device *dev = mmc_dev(host->mmc);
-+	struct dev_pm_opp *opp;
-+	struct device *perf_dev;
-+	struct mmc_ios ios = host->mmc->ios;
-+	unsigned long clock_long = (unsigned long)clock;
-+	unsigned long desired_rate;
-+	unsigned int mult;
-+	int ret;
-+
-+	perf_dev = msm_host->pd_list->pd_devs[DOMAIN_IDX_PERF];
-+
-+	mult = msm_get_clock_mult_for_bus_mode(host, clock, ios.timing);
-+	desired_rate = clock_long * mult;
-+
-+	/* Find the nearest OPP at or below the requested frequency. */
-+	opp = dev_pm_opp_find_freq_floor(perf_dev, &desired_rate);
-+	if (IS_ERR(opp)) {
-+		dev_err(dev, "Failed to find OPP for freq %lu: %pe\n", clock_long, opp);
-+		return PTR_ERR(opp);
-+	}
-+
-+	ret = dev_pm_opp_set_opp(perf_dev, opp);
-+	dev_pm_opp_put(opp);
-+	if (ret) {
-+		dev_err(dev, "Failed to set OPP for freq %lu: %d\n", clock_long, ret);
-+		return ret;
-+	}
-+
-+	/* desired_rate was rounded down by find_freq_floor to the actual OPP rate. */
-+	host->mmc->actual_clock = mult ? desired_rate / mult : desired_rate;
-+	msm_host->clk_rate = desired_rate;
-+	return 0;
-+}
-+
- /* Platform specific tuning */
- static inline int msm_dll_poll_ck_out_en(struct sdhci_host *host, u8 poll)
- {
-@@ -1253,7 +1302,10 @@ static int sdhci_msm_execute_tuning(struct mmc_host *mmc, u32 opcode)
- 	 */
- 	if (host->flags & SDHCI_HS400_TUNING) {
- 		sdhci_msm_hc_select_mode(host);
--		msm_set_clock_rate_for_bus_mode(host, ios.clock, ios.timing);
-+		if (msm_host->fw_managed)
-+			msm_fw_set_clock_rate_for_bus_mode(host, ios.clock);
-+		else
-+			msm_set_clock_rate_for_bus_mode(host, ios.clock, ios.timing);
- 		host->flags &= ~SDHCI_HS400_TUNING;
- 	}
- 
-@@ -1847,6 +1899,28 @@ static unsigned int sdhci_msm_get_min_clock(struct sdhci_host *host)
- 	return SDHCI_MSM_MIN_CLOCK;
- }
- 
-+static unsigned int sdhci_msm_fw_get_max_clock(struct sdhci_host *host)
-+{
-+	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
-+	struct sdhci_msm_host *msm_host = sdhci_pltfm_priv(pltfm_host);
-+	unsigned long max_freq = ULONG_MAX;
-+	struct dev_pm_opp *opp;
-+	struct device *perf_dev;
-+	struct device *dev = mmc_dev(host->mmc);
-+
-+	perf_dev = msm_host->pd_list->pd_devs[DOMAIN_IDX_PERF];
-+
-+	opp = dev_pm_opp_find_freq_floor(perf_dev, &max_freq);
-+	if (IS_ERR(opp)) {
-+		dev_err(dev, "Failed to find opp for freq %lu\n", max_freq);
-+		return SDHCI_MSM_MIN_CLOCK;
-+	}
-+
-+	dev_pm_opp_put(opp);
-+
-+	return max_freq;
-+}
-+
- /*
-  * __sdhci_msm_set_clock - sdhci_msm clock control.
-  *
-@@ -1892,6 +1966,25 @@ static void sdhci_msm_set_clock(struct sdhci_host *host, unsigned int clock)
- 	__sdhci_msm_set_clock(host, clock);
- }
- 
-+static void sdhci_msm_fw_set_clock(struct sdhci_host *host, unsigned int clock)
-+{
-+	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
-+	struct sdhci_msm_host *msm_host = sdhci_pltfm_priv(pltfm_host);
-+
-+	if (!clock) {
-+		host->mmc->actual_clock = 0;
-+		msm_host->clk_rate = 0;
-+		goto out;
-+	}
-+
-+	sdhci_msm_hc_select_mode(host);
-+
-+	if (msm_fw_set_clock_rate_for_bus_mode(host, clock))
-+		return;
-+out:
-+	__sdhci_msm_set_clock(host, clock);
-+}
-+
- /*****************************************************************************\
-  *                                                                           *
-  * Inline Crypto Engine (ICE) support                                        *
-@@ -2550,6 +2643,17 @@ static const struct sdhci_msm_variant_info sdhci_msm_v5_var = {
- 	.offset = &sdhci_msm_v5_offset,
- };
- 
-+static const struct sdhci_msm_variant_info sdhci_msm_fw_v5_var = {
-+	.mci_removed = true,
-+	.var_ops = &v5_var_ops,
-+	.offset = &sdhci_msm_v5_offset,
-+	.pd_data = {
-+		.pd_flags = PD_FLAG_DEV_LINK_ON,
-+		.pd_names = (const char * []) { "power", "perf" },
-+		.num_pd_names = 2,
-+	},
-+};
-+
- static const struct sdhci_msm_variant_info sdm845_sdhci_var = {
- 	.mci_removed = true,
- 	.restore_dll_config = true,
-@@ -2566,6 +2670,7 @@ static const struct of_device_id sdhci_msm_dt_match[] = {
- 	{.compatible = "qcom,sdhci-msm-v5", .data = &sdhci_msm_v5_var},
- 	{.compatible = "qcom,sdm670-sdhci", .data = &sdm845_sdhci_var},
- 	{.compatible = "qcom,sdm845-sdhci", .data = &sdm845_sdhci_var},
-+	{.compatible = "qcom,nord-sdhci", .data = &sdhci_msm_fw_v5_var},
- 	{.compatible = "qcom,sc7180-sdhci", .data = &sdm845_sdhci_var},
- 	{},
- };
-@@ -2587,6 +2692,21 @@ static const struct sdhci_ops sdhci_msm_ops = {
- 	.set_timeout = sdhci_msm_set_timeout,
- };
- 
-+static const struct sdhci_ops sdhci_msm_fw_ops = {
-+	.reset = sdhci_and_cqhci_reset,
-+	.set_clock = sdhci_msm_fw_set_clock,
-+	.get_min_clock = sdhci_msm_get_min_clock,
-+	.get_max_clock = sdhci_msm_fw_get_max_clock,
-+	.set_bus_width = sdhci_set_bus_width,
-+	.set_uhs_signaling = sdhci_msm_set_uhs_signaling,
-+	.write_w = sdhci_msm_writew,
-+	.write_b = sdhci_msm_writeb,
-+	.irq	= sdhci_msm_cqe_irq,
-+	.dump_vendor_regs = sdhci_msm_dump_vendor_regs,
-+	.set_power = sdhci_set_power_noreg,
-+	.set_timeout = sdhci_msm_set_timeout,
-+};
-+
- static const struct sdhci_pltfm_data sdhci_msm_pdata = {
- 	.quirks = SDHCI_QUIRK_BROKEN_CARD_DETECTION |
- 		  SDHCI_QUIRK_SINGLE_POWER_WRITE |
-@@ -2597,6 +2717,16 @@ static const struct sdhci_pltfm_data sdhci_msm_pdata = {
- 	.ops = &sdhci_msm_ops,
- };
- 
-+static const struct sdhci_pltfm_data sdhci_msm_fw_pdata = {
-+	.quirks = SDHCI_QUIRK_BROKEN_CARD_DETECTION |
-+		  SDHCI_QUIRK_SINGLE_POWER_WRITE |
-+		  SDHCI_QUIRK_CAP_CLOCK_BASE_BROKEN |
-+		  SDHCI_QUIRK_MULTIBLOCK_READ_ACMD12,
-+
-+	.quirks2 = SDHCI_QUIRK2_PRESET_VALUE_BROKEN,
-+	.ops = &sdhci_msm_fw_ops,
-+};
-+
- static inline void sdhci_msm_get_of_property(struct platform_device *pdev,
- 		struct sdhci_host *host)
- {
-@@ -2665,8 +2795,21 @@ static int sdhci_msm_probe(struct platform_device *pdev)
- 	const struct sdhci_msm_offset *msm_offset;
- 	const struct sdhci_msm_variant_info *var_info;
- 	struct device_node *node = pdev->dev.of_node;
-+	bool fw_managed;
- 
--	host = sdhci_pltfm_init(pdev, &sdhci_msm_pdata, sizeof(*msm_host));
-+	var_info = of_device_get_match_data(&pdev->dev);
-+	if (!var_info)
-+		return -ENODEV;
-+	fw_managed = !!var_info->pd_data.pd_names;
-+
-+	/*
-+	 * Based on variant info, differentiate platform initialization
-+	 * for local and remote managed resource platforms.
-+	 */
-+	if (fw_managed)
-+		host = sdhci_pltfm_init(pdev, &sdhci_msm_fw_pdata, sizeof(*msm_host));
-+	else
-+		host = sdhci_pltfm_init(pdev, &sdhci_msm_pdata, sizeof(*msm_host));
- 	if (IS_ERR(host))
- 		return PTR_ERR(host);
- 
-@@ -2684,12 +2827,11 @@ static int sdhci_msm_probe(struct platform_device *pdev)
- 	 * Based on the compatible string, load the required msm host info from
- 	 * the data associated with the version info.
- 	 */
--	var_info = of_device_get_match_data(&pdev->dev);
--
- 	msm_host->mci_removed = var_info->mci_removed;
- 	msm_host->restore_dll_config = var_info->restore_dll_config;
- 	msm_host->var_ops = var_info->var_ops;
- 	msm_host->offset = var_info->offset;
-+	msm_host->fw_managed = fw_managed;
- 
- 	msm_offset = msm_host->offset;
- 
-@@ -2698,6 +2840,27 @@ static int sdhci_msm_probe(struct platform_device *pdev)
- 
- 	msm_host->saved_tuning_phase = INVALID_TUNING_PHASE;
- 
-+	if (msm_host->fw_managed) {
-+		ret = dev_pm_domain_attach_list(&pdev->dev, &var_info->pd_data,
-+						&msm_host->pd_list);
-+		if (ret < 0)
-+			return dev_err_probe(&pdev->dev, ret,
-+					     "Failed to attach power domains\n");
-+
-+		if (ret != var_info->pd_data.num_pd_names)
-+			return dev_err_probe(&pdev->dev, -ENODEV,
-+					     "Expected %d power domains, got %d\n",
-+					     var_info->pd_data.num_pd_names, ret);
-+
-+		/*
-+		 * Skip initializing clocks, regulators and reset in kernel
-+		 * for firmware managed platforms. The device link created by
-+		 * dev_pm_domain_attach_list() with DL_FLAG_PM_RUNTIME ensures
-+		 * the power domain is on before probe reaches this point.
-+		 */
-+		goto skip_resource_init;
-+	}
-+
- 	ret = sdhci_msm_gcc_reset(&pdev->dev, host);
- 	if (ret)
- 		return ret;
-@@ -2786,6 +2949,7 @@ static int sdhci_msm_probe(struct platform_device *pdev)
- 		}
- 	}
- 
-+skip_resource_init:
- 	/* Reset the vendor spec register to power on reset state */
- 	writel_relaxed(CORE_VENDOR_SPEC_POR_VAL,
- 			host->ioaddr + msm_offset->core_vendor_spec);
-@@ -2917,6 +3081,10 @@ static int sdhci_msm_probe(struct platform_device *pdev)
- bus_clk_disable:
- 	if (!IS_ERR(msm_host->bus_clk))
- 		clk_disable_unprepare(msm_host->bus_clk);
-+	if (msm_host->fw_managed) {
-+		dev_pm_domain_detach_list(msm_host->pd_list);
-+		msm_host->pd_list = NULL;
-+	}
- 	return ret;
- }
- 
-@@ -2934,6 +3102,11 @@ static void sdhci_msm_remove(struct platform_device *pdev)
- 	pm_runtime_disable(&pdev->dev);
- 	pm_runtime_put_noidle(&pdev->dev);
- 
-+	if (msm_host->fw_managed) {
-+		dev_pm_domain_detach_list(msm_host->pd_list);
-+		msm_host->pd_list = NULL;
-+	}
-+
- 	clk_bulk_disable_unprepare(ARRAY_SIZE(msm_host->bulk_clks),
- 				   msm_host->bulk_clks);
- 	if (!IS_ERR(msm_host->bus_clk))
-@@ -2951,6 +3124,9 @@ static int sdhci_msm_runtime_suspend(struct device *dev)
- 	host->runtime_suspended = true;
- 	spin_unlock_irqrestore(&host->lock, flags);
- 
-+	if (msm_host->fw_managed)
-+		return 0;
-+
- 	/* Drop the performance vote */
- 	dev_pm_opp_set_rate(dev, 0);
- 	clk_bulk_disable_unprepare(ARRAY_SIZE(msm_host->bulk_clks),
-@@ -2967,6 +3143,9 @@ static int sdhci_msm_runtime_resume(struct device *dev)
- 	unsigned long flags;
- 	int ret;
- 
-+	if (msm_host->fw_managed)
-+		goto clr_suspended;
-+
- 	ret = clk_bulk_prepare_enable(ARRAY_SIZE(msm_host->bulk_clks),
- 				       msm_host->bulk_clks);
- 	if (ret)
-@@ -2987,10 +3166,11 @@ static int sdhci_msm_runtime_resume(struct device *dev)
- 	if (ret)
- 		return ret;
- 
-+clr_suspended:
- 	spin_lock_irqsave(&host->lock, flags);
- 	host->runtime_suspended = false;
- 	spin_unlock_irqrestore(&host->lock, flags);
--
-+out:
- 	return ret;
- }
- 
--- 
-2.34.1
-
+On Sat, 5 Dec 2026 at 10:10, Bryan O'Donoghue <bod@kernel.org> wrote:
+>
+> On 04/12/2026 23:51, Kel Modderman wrote:
+> > "iommu-addresses" reserved-memory node, as the firmware device tree of
+> > the Radxa Dragon Q6A does.
+>
+> Not in upstream.
+>
+> grep iommu-addresses * -r
+>
+> arch/arm64/boot/dts/exynos/exynos7870-on7xelte.dts:                     i=
+ommu-addresses =3D
+> <&decon 0x67000000 (1080 * 1920 * 4)>;
+> arch/arm64/boot/dts/exynos/exynos7870-a2corelte.dts:                    i=
+ommu-addresses =3D
+> <&decon 0x67000000 (540 * 960 * 4)>;
+> arch/arm64/boot/dts/exynos/exynos7870-j6lte.dts:                        i=
+ommu-addresses =3D
+> <&decon 0x67000000 (720 * 1480 * 4)>;
+> drivers/iommu/of_iommu.c:               maps =3D of_get_property(it.node,
+> "iommu-addresses", &size);
+>
+> #( 12/05/26@12:08 )( deckard@sagittarius-a
+> ):~/Development/qualcomm/qlt-kernel@linux-7.4-rc1-ife-v2=E2=9C=97=E2=9C=
+=97=E2=9C=97
+>     git show HEAD~9
+> commit fd568e1139cc43b39fad1108463d1f7681d82ce2 (media-committers/next,
+> media-committers/HEAD, bod-media-committers/next, bod-media-committers/HE=
+AD)
+> Author: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+> Date:   Thu Dec 3 21:51:50 2026 +0530
+>
+>      media: qcom: camss: Add Glymur-specific resources
+>
+> Fix your downstream DTS
+>
+> ---
+> bod
