@@ -1,104 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796493850;
-	b=aeNqPKxrxavOjrhz+367/pP74Vml0SCxM+YTXLCJxfR0CFqPpXpj3cYhOs+RrUCS92nQ
-	 MkV+LpMwhjy8LEJOqkFGCfftK5L0zglNSv1rFpsy15ffe1TMMaQ2N4uU9gjmjW9TPnvk+
-	 TKQKZAh71GLXWRqMnEYzBsH91C6ataxw6xUffhZoX4PHoeO5KObxhW3NihicJKS/pEXQ8
-	 +BaLS+7es2zS7arlhze2bsTo+MExWj7Y50smggQXuJ79HcrLvk/Ae4j1cay/2Cuir8Y2I
-	 wrvPA3tizJCk6eeknik433bfDvt1KulHI675bOc2vTFEtSsqxoMDgKPB3mBjD3z9F2Q==
+	t=1796494190;
+	b=V9Rl1v1r0HOiz2Fh80kwyNQlAVAMIvCNsQdYIfmmr3ZfEUzYQgIqwAicn1QNoplhOVQU
+	 ZNZ+GiuT7zhSDMbjGEKM8O1X8SkjuEODBRNdAyypmb6gTNN7pPqNKVFFU3dj43iXol+KM
+	 AanOamDB26r5xL25RJ1mENnERPJpK1kq7/NOJE7FRJeEbLjGoMDQFCrkBfEJMaxo5YLug
+	 77XVIqoXN5HmiEOM5w45hNjkLXWeL9GhYEqHylDrOCVFfkDa4qTsuDBX3Gre+oq84VpmD
+	 +3Vxt5OpVbhNQE9XekIY/Zznbk4fhGMRR/Q/si5/BMSGiDhGUk3MDk/2tYiZytv+sNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796493850;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Type:MIME-Version:Content-Transfer-Encoding;
-	bh=PULJ6ylnP6HpxRy8V+Dcw6bm4fAHVCXF9u00rGwzEyc=;
-	b=459yNsySbHbhhl9usvLaw+Zswt7GzUmoB68xAGga4QUnLXcDcQAvEQfeyJatrM7NfijB
-	 JtCvMzL6YkmVb/qa16ZOFIXEMDSD3PGTgxVeAUiIib3KsOR/GKrRCun9XNfrtWsCWC2+Y
-	 r4/YlXYkju+osQtbxel6obnnHqQchaB0UlRVb6FyCw1BUkUNLqxxAMSHc+zseZ2bvXOCz
-	 CFKbdFqytB7sT7aqSJBiVxvcSIwdaZc1JaknnJ8mofSPERnBwSmA7tyMHhNtYMJIRQV0l
-	 DM8td+YV/hkYJC7zfq+ZO1sAo41fq8wkyAKW3lDXEPHsMR85L5BceG9hshUKuT2gR7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796494190;
+	h=Received:Received:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=8ymEc9WFQZuKXTeTGgWlkYd55XftlYa8zAl2iCU22n0=;
+	b=gWk3lL8NciFKgx/Imnvhod3i0sopgnJAiR9InV+FZElPyX1PT6A4v6cI3Xim2MVeUuh0
+	 3SXPRefxoBCXRbYwi9gtSSLNaQOJsaozcu831CsxqrBc56GJDf5S8+UdU7pYQMcKvE/tl
+	 gHpRbk+6MCPUo9EbgwA6NGMr76vSGWWo/fwaSKzqXqksduGfy2Ho2fzE1ncciojb6ymBi
+	 mj4FD+nECqrvi7F8zYXM7lyleQVep0BNT5YW77Y57h72AliI/bDgOvfdMW8Dvc4et0vIs
+	 idcIYu2eXIsPb8pl0m21xX9BDT6FInCxoPeI+aVvkQoVQ0pHMwjehQg1TUA670fSovQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A0UOBbi2;
-	arc=none smtp.remote-ip=209.85.208.171
-Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04CAB606A31F
-	for <linux-arm-msm@vger.kernel.org>; Sat,  5 Dec 2026 18:04:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04CAB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A0UOBbi2
-Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3afeb9b1549so17395221fa.3
-        for <linux-arm-msm@vger.kernel.org>; Sat, 05 Dec 2026 10:04:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796493848; x=1797098648; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=PULJ6ylnP6HpxRy8V+Dcw6bm4fAHVCXF9u00rGwzEyc=;
-        b=A0UOBbi2hZEyI1w0tWnKCji1epVqdpmnFrvL/aX2gJhzf09FifzNTTqYs7KuzdUlom
-         sb2yXZ8G6pQ0W/8mGx/u/z7P3A4V5RVsqcpybpw4C5ERSitu6nvUeqGBK5uXc7K9+77T
-         +KD3/XBnk9NkVsaUq2Npqib8lF+IcBw1cdefNHfytjGpcXZsRhb5CxBVR4b34f2+Imo0
-         /mI0uDxqqCUskhvKJgeRRSLpAk2ZEkOhCBXE/r3YQieaC/ja/wcTkE34shuI/xIhUl8O
-         l1Kfq5o2/8mGTkJQH1eqNpcUwMu1XnPQAVqSC1GznaEZb/6i0N2sEJgVsCSSePi1jZyV
-         no+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796493848; x=1797098648;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PULJ6ylnP6HpxRy8V+Dcw6bm4fAHVCXF9u00rGwzEyc=;
-        b=KuS4e5EB2gNQEFHuJsoYJPjKnvbVrj9xTL3gVSKknBfMMsjd8hEBYikQEmJ7ssqJv5
-         5E34DfC/M/PZaB14LBBBLvbRgLFPnPy8jTCMumivKtBUSy8QbI5VywHIcX76n2tybdk9
-         HqTRmzRUah2tfnnbJtPD+OPh3CEksoGCFHMfIyshmKmk1P8SLjzkFuVZp/I3zb02ZAZO
-         xa2DqXwUN3Bt5PmXzXJrRUlvzHBAzpsaPRSPMp+hvjFGf+fFxxIl6uO80UEQY0psn1UI
-         saQ7eykCNU5vany7DZVvSmWcXLgI2CyWLhyoITKH0/i1kHl51DaX0ZFqILGelFLGmjUf
-         hrtw==
-X-Forwarded-Encrypted: i=1; AL+hErH8bSAeyQBboAFR7BXrfi1iJ8lDp4sTEEBli1QPb+BDlHkG7ltwxHAnXSAMlopa58PSFTUyuoatPsQqk5/o@vger.kernel.org
-X-Gm-Message-State: AB4q+uGQ83WqYttmi+0ixhFm8oRhGE3pOVpuUcDYxeJD+AS7e0Td6YVR
-	L/FxKXxfsB10UrI6J5Z2ICbomGrScr0yq++QNN4a+YPSk6zv+JzLyNAy
-X-Gm-Gg: AZFdTZe/RIRl2KRjwRgEq4O3CknRFw388IhLhbpt/+fAHHbA+wWAXrPQjWYjHCiKKxx
-	C69UNhxMwbQJqtE2Xw70uViH6zVNr+XFIR//YNd7OO4wSoEm4rWYW3N++yCMhXH31S8RDyh+9+8
-	BsS2JoOmIRt0GYgk9iIlyYwWIfdikxiFeKnwhzccA5dAzgdotHp6zEXzyKjk7FeANRDURgRvozn
-	SkdArxgWEyjdZR5imFnVdLnPsNUnd9J3qYD4JOLq8Hs+6A2/zZzcQeT6AhuB9khrgjjNCaoh/Mz
-	/FSNUgv0AoTM6qKfm0o3X+TybGv/7/kYoGjYFWw/mONDB9/GaBF2odjewTd2v+EasXQZpp3DHUa
-	0yPV9Pn+pmqwcaxt2dlTJoML8yKcrTGj+Z4NfeM0GumcM0GgMkfBLqOj+a+eaYrRf9QbmGzl6G9
-	2axVAvhlzoRkMP2GjLjkBcRej1JxnbAVSlULhT4ZD+LJ/lTMcPYHEQxyoAaW7mqKOxzxYjGA2Yh
-	Yp0xipwcztFOfAZDrCb0qx4OdGWbrUmSqgyDV+sFWysTi7lzBApjRvlxaHghVotrYcElVxY3sCd
-	tefHgA7DCyxIFlVxhkOC8HVpszbpSOGPfU+jtd02DoeFeK23a+nSAuIIGDjjarPkhlcbkSP6DIQ
-	Dkz6d0yUi05enLWF0GJnjE3Y/iidshkumt+G78YhyOywZM3kbsF8B4ZGlBAD7IryXWveJw9e+aW
-	vtkdffSoO49zvH+eV9iblzSqBhwk68pxwOz1P/otl2KLh2S2xc9MJo
-X-Received: by 2002:a05:6512:1256:b0:5c1:b29a:1ba3 with SMTP id 2adb3069b0e04-5c3861d4c89mr1489287e87.29.1796493847951;
-        Sat, 05 Dec 2026 10:04:07 -0800 (PST)
-Received: from kompukter-Systems ([193.25.177.41])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0036cb9f9sm20906591fa.5.2026.12.05.10.04.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 10:04:07 -0800 (PST)
-From: Andrey Derkach <gabin278@gmail.com>
-To: David Heidelberg <david@ixit.cz>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-	Bryan O'Donoghue <bod@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Stanimir Varbanov <stanimir.varbanov@linaro.org>,
-	Mauro Carvalho Chehab <mchehab+samsung@kernel.org>,
-	linux-media@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] media: venus: vdec: signal EOS with a real buffer
-Date: Sat,  5 Dec 2026 20:03:52 +0200
-Message-ID: <20261205180353.1404720-1-gabin278@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20260928-venus-vdec-eos-v1-1-6e9eb3ce9849@ixit.cz>
-References: <20260928-venus-vdec-eos-v1-0-6e9eb3ce9849@ixit.cz> <20260928-venus-vdec-eos-v1-1-6e9eb3ce9849@ixit.cz>
-Content-Type: text/plain; charset="us-ascii"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCDB7606A31F;
+	Sat,  5 Dec 2026 18:09:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ED311F00A07;
+	Sat,  5 Dec 2026 18:09:50 +0000 (UTC)
+Received: by venus (Postfix, from userid 1000)
+	id 9A76718205E; Sat, 05 Dec 2026 19:09:48 +0100 (CET)
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: Sebastian Reichel <sre@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ =?utf-8?q?Alexandru_Andrie=C8=99?= <alex.andries.aa@gmail.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ linux-pm@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261119-upstream-qcom-battmgr-fixes-v1-v1-0-ca83700c08c1@gmail.com>
+References: <20261119-upstream-qcom-battmgr-fixes-v1-v1-0-ca83700c08c1@gmail.com>
+Subject: Re: (subset) [PATCH 0/3] power: supply: qcom_battmgr: fix
+ SM8350/SM8550 units, acks, and negative temp
+Message-Id: <179649418861.224255.8535524055285202851.b4-ty@b4>
+Date: Sat, 05 Dec 2026 19:09:48 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -108,31 +53,34 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
 
-On Mon, Sep 28, 2026 at 11:40:14PM +0200, David Heidelberg wrote:
-> Allocate a small buffer the first time a decoder instance is drained and
-> use its device address for the EOS command, so the firmware gets an
-> address that is mapped and outside the protected regions. The firmware
-> then drains normally: all frames are returned and the last capture
-> buffer carries V4L2_BUF_FLAG_LAST.
 
-Tested on a Xiaomi Mi 9 SE (SDM712, sdm845-venus-v2, firmware
-VIDEO.VE.5.0-00084), on the sdm670-mainline 7.3.7 tree with the phone's
-device tree, which is not upstream yet. That tree sends address 0 for
-the decoder EOS on HFI 4xx; I reverted that first, so the patch was
-tested against the upstream EOS path.
+On Thu, 19 Nov 2026 00:16:49 +0100, Alexandru Andrieș wrote:
+> Fix three issues in qcom_battmgr encountered while bringing up PMIC GLINK
+> battery reporting on a Xiaomi MIX 4 (xiaomi-odin, SM8350):
+> 
+> 1. Set battmgr->unit to QCOM_BATTMGR_UNIT_mAh on SM8350 and SM8550 so
+>    charge_full and charge_full_design stop returning -ENODATA.
+> 2. Complete &battmgr->ack on invalid payload length errors in both
+>    callbacks so callers receive -ENODATA immediately instead of stalling
+>    for 1s with -ETIMEDOUT and aborting power_supply_uevent().
+> 3. Change status.temperature and qcom_battmgr_sc8280xp_convert_temp() to
+>    int and cast SM8350 BATT_TEMP values to s32 before dividing by 10 so
+>    sub-zero temperatures do not wrap into large positive values.
+> 
+> [...]
 
-With ffmpeg's h264_v4l2m2m, hevc_v4l2m2m and vp9_v4l2m2m decoders, a
-1080p30 clip of 900 frames decodes to the end in each format, and every
-frame, the last one included, matches ffmpeg's software decoder. No
-driver or firmware errors are logged. With address 0, the HEVC drain
-never finished and the end of a VP9 session crashed the firmware.
+Applied, thanks!
 
-Tested-by: Andrey Derkach <gabin278@gmail.com> # Xiaomi Mi 9 SE (SDM712)
+[2/3] power: supply: qcom_battmgr: complete ack on callback payload errors
+      commit: cfbb37e60332cc8e47f13f0c63de4c0243874540
+[3/3] power: supply: qcom_battmgr: fix negative temperature values
+      commit: 1deea85dbbee9604bb17297178832399c43530b8
 
-The encoder has the same problem on this firmware: V4L2_ENC_CMD_STOP
-queues 0xdeadb000, the firmware rejects it with session error 1001, and
-an SMMU fault and a firmware crash follow. Giving the encoder a buffer
-the same way fixes it here: H.264, HEVC and VP8 encodes drain cleanly.
-I can send that as a patch on top of this series.
+Best regards,
+-- 
+Sebastian Reichel <sebastian.reichel@collabora.com>
+
