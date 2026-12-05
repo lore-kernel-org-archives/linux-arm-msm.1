@@ -1,47 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796440684;
-	b=4ryCIPs5NwXST0bfZW5ExGS5fHNQodyciiclphUUJ92g95lCq3yLl16ny0Z0WSwNkrz0
-	 ZKwpLo+xp1zFPLn1lZculnm+jPgu+FnEHMIDB4ytWsqmx20WwfShSzdVqFsmQEP43oMXt
-	 rWcuOcVDjsspJtXNjsrTNWzuS56CfPek/mniEB7zsn7AuojOc4wYoiaATHgmygQI4ZnmM
-	 Y91+RRkqEBjYhpCPUqDksv31lvmAmynSKOU1CrFmaYvf22DAYqt33e34a2KdN7Cx7Fhiw
-	 zsvFAhYhdEttJJC2iQKC1RASvTKP1gmtgl3T3jFkHRxIgcDjDgnhWk9uPjY0zMCrYrA==
+	t=1796446855;
+	b=Bym17bFwnLm8MwQUjy5jf2uixfzC2vRJm8VvMEtkiFkn6FqF5xKOTXRU3dSTscndUFIy
+	 bZe4766g60INYejJygYww62RQBBOfD8emD+bKaxa3Agps1fCfD7veOsuzRvGlPxclgnDX
+	 IrScMe9+qdqRRELk2hZaN7TUL8Y1M3QqawZlefxm110KI6D+/njeAa27MCzE4jfDGuDVC
+	 7Ldl2W42BlUBuT0/ZvoKnNlJd2WVcdThrMArWGRDQVMUHU4M/gQXk3RY+z73beY1eF+Yi
+	 jfpLWS8fEhNP5YgeSTgVqBsMiurHfJTr5BsAPnw6fO1cWtsQUbvF1yjY+gHYEKqepPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796440684;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=DVnFGxm6R2WzPQf2fMHAM2S63JMvcxSTNKGFILr+QoE=;
-	b=z939Xq+nUV28xq0uDC8xdscfmxD9PCdFt2JQCyuJ3YHqdS8lPm5zYnhvPsi1kc9AP7Nj
-	 /vgLXKJflzDqtavd45ST+32qmYxzxm4HF1XbQSRBx+Y/XHQhws+d6mDTF0+1ogug7CvUm
-	 nKAdszWVS8Aa97RNoNRFWTV5KuiQW9YX0cFyCzWAEpsT6ctK9GfGX3bAOoShrlMKd/PjP
-	 cinTzSRFd15BfgEz1gT1u4Ws6GoEHswYesdo4zUUodNFb6QHiTpqNitatrRIWOID6gY84
-	 jeWmY/JOqM0Ku/z7wj0mpAu3D9wVTGH4EmCFgfnlyLRT7f6QjWvQg17ul3CMxAZzpNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796446855;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=/hg3qTk2YGlfLjPhubGyF1uA74jsHrDqoOq251v0na4=;
+	b=I9SIqRPv/f+1ts69d1zdnjo1cPeITpqULuHviICfTjUsTmMw9ZIYCWOo2kjMIPazXxa9
+	 LW2hdHAulXGlgDwg0qKlCsz2AGl6S3AwalrlK1GTOhBMSpmqAldX4eDVsHoyLUtd4T55q
+	 yv48bRH9+CWZdoQZRsIH+4EIu2OzQ6CFzOEVShaWKtqqL7K9JWTfLdXzXpKG2E1f9eboh
+	 lI/q0QZKQABCeQO7JADJzCinU2RDRmhyIhVGnVB1UkffNNLzHF65IbAKZ4QlHAsKBAIjD
+	 8xH44cA1W+JigikulgzY0LteCAN/rLE8rj3/3t+wBQ8Y75VTpoabBgv4zUuZCl3c1tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ArL7why7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB852606A322;
-	Sat,  5 Dec 2026 03:18:03 +0000 (UTC)
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=SuvD0UtI;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9C012606A322;
+	Sat,  5 Dec 2026 05:00:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C012606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ArL7why7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C32251F00936;
-	Sat,  5 Dec 2026 03:18:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796440683;
-	bh=DVnFGxm6R2WzPQf2fMHAM2S63JMvcxSTNKGFILr+QoE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ArL7why744SLU3arCsbf9SseIWi5AHtqoZRVyd1lDyl//S9LOrsHO6/+HF32w98Ce
-	 PJnPrupyhUPosgHgXeMrDSnAKiYe7CjNpUudt0zNNqbzEfPRmpwKKD5a6xoYxIWyhG
-	 obHF5+Ie+L2Q2400tYkh267/id9yb2lP2f33F9jfTBaN1in5ubpRrYJfnnSuiNzTf4
-	 9Jm1MHednhY5WU8F6XtpK1Na1gMLJiZEftd2eHjsyDp6vo+USK25i7pfA3xovH7k/y
-	 VaNZMrwqCuGfgAWZRVIoA2jY+shTFXuG4oudvf7JQQ5/pTzzyjLZpNQKDZKfid2l9R
-	 C1dCwkpw4IWDw==
-Message-ID: <c5c7b9f4-6aab-4216-acc5-b25bb6ef3ceb@kernel.org>
-Date: Sat, 5 Dec 2026 04:17:57 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=SuvD0UtI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=/hg3qTk2YG
+	lfLjPhubGyF1uA74jsHrDqoOq251v0na4=; b=SuvD0UtINV7m62TMf8v4WHDOOr
+	HUhLEkSxrgmK12YfjOXPdwWotwm9x+QnXe3WJdw+cdKjp1R2URU6VUOWt5YcwVAf
+	5r/BwkV5XJ7MrKZqpyFP9shx3osTk8aGB2n4DW5N+c/8ZNoTt4f/CmigZi0sNpXK
+	M0qH5zxG2DGhBytUI=
+Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.178.189])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgBn8kaAmhNr9G4tAQ--.2324S2;
+	Sat, 05 Dec 2026 13:00:48 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	linux-bluetooth@vger.kernel.org
+Cc: Bartosz Golaszewski <brgl@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/2] Bluetooth: qca: add WCN7861 support
+Date: Sat,  5 Dec 2026 13:00:46 +0800
+Message-ID: <20261205050048.2994538-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -51,90 +64,64 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: defconfig: Build the Qualcomm CPUCP mailbox driver
- in
-To: Jesse Casco <jesse.casco@gmail.com>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-References: <20261204173950.21188-1-jesse.casco@gmail.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261204173950.21188-1-jesse.casco@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgBn8kaAmhNr9G4tAQ--.2324S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7uw13AF4DWF15CF1rWFy5CFg_yoW8Ww1xpr
+	4qqFnxGr4kJry29wn7Aa1xArWrZFsavFyUCF90qFyrCas5WF9Iqryay3WrXr17CrnYv3WS
+	9F48X343KFn0kaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I
+	8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
+	64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8Jw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkI
+	wI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r4rMxAIw28IcxkI7VAKI48JMxC20s
+	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
+	JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
+	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xva
+	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
+	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8fHUDUUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARELB2sR+6J5sgAfsr
 
-On 04/12/2026 18:39, Jesse Casco wrote:
-> On the ASUS Zenbook A16 (UX3607OA), scmi-cpufreq and scmi-perf-domain
-> time out when QCOM_CPUCP_MBOX=m. The first SCMI Performance request is
-> then sent after PSCI cpuidle has started, and no Performance reply
-> raises a completion interrupt after that. BASE replies still interrupt,
-> and cpuidle.off=1 avoids the failure.
-> 
-> Built in, the first request goes out before cpuidle starts and cpufreq
-> works with cpuidle enabled. Build the driver in to work around this
-> timing dependency.
-> 
-> Link: https://lore.kernel.org/all/20261110200511.71673-1-jesse.casco@gmail.com/
-> Signed-off-by: Jesse Casco <jesse.casco@gmail.com>
-> ---
-> Boot-tested only on the Zenbook A16 (7.4-rc1 based). Build-tested arm64
-> defconfig on qcom/for-next, where .config differs only in this symbol.
-> 
->  arch/arm64/configs/defconfig | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
+WCN7861 is a UART-attached Bluetooth controller that speaks the same
+protocol as the WCN7850 but ships its own firmware and PMU rails.  Boards
+therefore describe it with a dedicated compatible instead of reusing
+qcom,wcn7850-bt.
 
-defconfig does not fix the issue, because any user or any distro will
-set it to module and experience the same. The drivers should be simply
-fixed or made non-modules.
+1/2 adds the binding for that compatible, so board devicetrees validate
+and the regulator requirements are checked instead of being skipped as
+unmatched.  2/2 adds the matching entry to hci_qca and reuses
+qca_soc_data_wcn7850; the firmware file names come from the device tree,
+so no separate soc_type is needed.
 
-Best regards,
-Krzysztof
+Changes in v2:
+- 1/2: the example uses max-speed = <3200000>, which hci_qca maps to
+  QCA_BAUDRATE_3200000.  <8000000> has no entry in qca_baudrate and is
+  programmed into the controller as 115200.
+- 1/2: drop the local firmware-name node, already provided by
+  qcom,bluetooth-common.yaml.
+- 1/2: drop the top-level description, which described the schema split
+  rather than the hardware.
+- 1/2: the subject prefix follows the binding directory.
+- 2/2: unchanged.
+
+Qianhui Xu (2):
+  dt-bindings: bluetooth: qcom,wcn7861-bt: add binding
+  Bluetooth: hci_qca: add WCN7861
+
+ .../net/bluetooth/qcom,wcn7861-bt.yaml        | 72 +++++++++++++++++++
+ drivers/bluetooth/hci_qca.c                   |  1 +
+ 2 files changed, 73 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7861-bt.yaml
+
+---
+*** AI-assistance disclosure ***
+This series was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the checks quoted in the commit messages; the design decisions
+and any errors are the author's.
+
+-- 
+2.53.0
+
