@@ -1,72 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796505648;
-	b=ifyp4qiZ5VQdqUUl6HzeuJoWgS1R9rTV0r95g4ZZCX2sgkCtRMrTPa/dSnPxd85stPAv
-	 0m4+kqDzpdQlXrd29/Lk59psK7dHx+bCkDjNXjhhbm293zlwA+LjGBlk65T/cCit38Al1
-	 +jIgoXCoMBycDNP89g0pYivgKnED9DId9Bov3hr/gzqAzDf1HnDh+/K6pdd2hCyEKzqMP
-	 7QEw1ShPQlIkM6OAuvcJXQFRt8etzlSmcjxoKaJ6f6DokkRp62XW5LR7QgEZZQZ/iCZgm
-	 Ech//4H74STdCeeO7ZXcfUsJUfx+yt8ERMcyyB3eTUzQlqTiQaev6BN5graszBuEZDQ==
+	t=1796507692;
+	b=1rOMMJl05rIOculUqZl0R40JLWIFhav32CHGb0kKsI5tlnI4FUjhIGnyqzNtLSSjvbfC
+	 YaFf7OcPk0+w1VaH//a9pAIGsRRzoJz3Ewa5b9ia3Zx+nruWyZwv7PRFsHaDPII6tKcI3
+	 CDGOyRDhP4yfpXNFBPExEtWxIhCwIj2rS9L9qxCyH/NSlmPOEvJvLSjsZ3qlUkukRUnC4
+	 V9zh8jY8UOvIF+c1MtGONIslLBU4hj3q9o/rBexHTNX1F2omgUKNPmVVwy3lw3zzBUOIG
+	 YrwcGVrlAKoHhG81vBGpBtJmy/9x7CQ1CrorUUriwuXDXbAsrmW1Y95a9suAh1+8qKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796505648;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=sSgkNbxmlbkzVtregePSFgqWEquDvdkpDAzKF9fAJ4s=;
-	b=jk1Hh/o8MPYrmxg9ES/9grkGv8YiD7WMrp40jQhfTeGcOXr93c61Z3hnm1AU3eBiEfoC
-	 yZpXjyJfuAFENQmaNHzfSXYKNXYlM5lRVGfwIqG2zYhnXy/fOwcYoEh0YZ8vaM6RayDal
-	 U8qwwiMnZcrTH6slUPFpECFwLCzTbfM0x/jddXMC7/WsgA8ls6Ut35V8ZVzd/Hx0ZOusz
-	 ECnhWpax8ONnIPF/+/rLS0eEU22kluOnU1ecrbH1c/iBsK/KUhcAnBqKWKrSCt9579SMx
-	 FRUqOuja0RLwPcskmiJz93r906N3zvh/y8F/P91jtPmhv1TzcqcxNFXDa0U0LFrt+VQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796507692;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=SMwxIJ4qcml5aZMsuA7ffL7Eb5o2IN4AQzek4247jr8=;
+	b=DfEdk8ckRXlCKieXm+p3tr0fLQZQn7A0cB81yVs2I5tvczG6Ymig0ltp2RD+s2c7f8Xl
+	 MNyujZB+WThXrewNsMuAsZecaSIfaca7ftE64bUB3C3qub4IR+1Yuoc2q9snzivdwkp1d
+	 ykM0PVqwuIhErCPWNA87Y5TpcSgy5EywdytvMht4itMLTZ9+PyZxhM/x0yScjuRrJOFsa
+	 LuAMquDsKuK8ybfPohp90GZT8ZNDhPCI07uU96XBOpbJSTnaGIcPiIVjByjCWyoQEK6bz
+	 1ofUN15ypiVOx4Q4pkC37DOJrV3LlFM63aR8gSCQQdm8sITA6vjurFsiA5nqsqsKfHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yzt3lJ6c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+qvWwnO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0EBD606A31F;
-	Sat,  5 Dec 2026 21:20:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFB0C606A31F;
+	Sat,  5 Dec 2026 21:54:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yzt3lJ6c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0076D1F0092B;
-	Sat,  5 Dec 2026 21:20:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+qvWwnO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2270E1F00A07;
+	Sat,  5 Dec 2026 21:54:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796505648;
-	bh=sSgkNbxmlbkzVtregePSFgqWEquDvdkpDAzKF9fAJ4s=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Yzt3lJ6cjjac67wYEx2LuWc15R7p8sO72YVsxWxDDfF8C6sdUchQ/9qRrGvtFRJoi
-	 f+l4gackJmo7wtb2m0UUGE42yuIF6bJCCXgfO6PhwGNhvMjqSyWpQ6kVKPN9tulsTH
-	 2YYIQZngQpMLXtrvNzQG/SPdG/ssMImUAY0jK7IVD7yO0hOkbI6eB5hrygAxLCp2SX
-	 uKz8HNEffGX3zc9vm8fodhtq1dnyfUdHb3jETrsZT0eF4dQNqeBSptJiigfJtPxOLV
-	 Zk4/Gu2EnO09JuoRL8LjyXT63Vv9F3gD6jcQfQhh2CbPWhyZDgb6cX5oeonp9SeRt2
-	 TWRLxNXPMY9aA==
-Date: Sat, 5 Dec 2026 21:20:41 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: "Luca Weiss" <luca.weiss@fairphone.com>
-Cc: "David Lechner" <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, "Andy Shevchenko" <andy@kernel.org>, "Rafael J.
- Wysocki" <rafael@kernel.org>, "Zhang Rui" <rui.zhang@intel.com>, "Lukasz
- Luba" <lukasz.luba@arm.com>, "Rob Herring" <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
- "Laxman Dewangan" <ldewangan@nvidia.com>, "Bjorn Andersson"
- <andersson@kernel.org>, "Konrad Dybcio" <konradybcio@kernel.org>, "Hans de
- Goede" <hansg@kernel.org>, "Jens Reidel" <adrian@mainlining.org>, "Casey
- Connolly" <casey.connolly@linaro.org>, "Val Packett" <val@packett.cool>,
- "Daniel Lezcano" <daniel.lezcano@kernel.org>,
- <~postmarketos/upstreaming@lists.sr.ht>, <phone-devel@vger.kernel.org>,
- <linux-arm-msm@vger.kernel.org>, <linux-iio@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-pm@vger.kernel.org>,
- <devicetree@vger.kernel.org>
-Subject: Re: [PATCH v4 1/5] iio: adc: qcom-spmi-adc5: Add battery thermal
- channels
-Message-ID: <20261205212041.65757fe0@jic23-hlaptop>
-In-Reply-To: <20261129012456.526c5670@jic23-hlaptop>
-References: <20261117-bat-temp-adc-v4-0-14d5d309ebfa@fairphone.com>
-	<20261117-bat-temp-adc-v4-1-14d5d309ebfa@fairphone.com>
-	<20261122031305.0fdc69cd@jic23-hlaptop>
-	<DN2H797ASILD.3P89IOZH1IU1H@fairphone.com>
-	<20261129012456.526c5670@jic23-hlaptop>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1796507691;
+	bh=SMwxIJ4qcml5aZMsuA7ffL7Eb5o2IN4AQzek4247jr8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=f+qvWwnOo2IpnrKp+qM6Y4m6unPCW4WMm3dfMQbmYe7t8HUMtRMO7x8InwlIIvk6R
+	 tE+PnvOvgzvLQShZEtVsb6xoP7k1MaNNpg33g7iflClVxwy4caoJWS8q6VV53iG6fQ
+	 A6IAqP84VcJbv79nBHnz5ogta2qMUJc6JSJOwsxlpRqFFbzHFejm+qLz+f6DiThZPA
+	 rQvim7sIg0rCvKcITV2XY4eZqGFP74ISMLZWGQWUVha94gS+KpAfGrhAaEYCEDl1LS
+	 ZlD6kUWkqAlbshefWrRrpWfUvLBQOHQckMWbMp6hkRrZJH/dvImL5sWtgU1SEDz+us
+	 JxgMqgQi8U3Gw==
+Subject: Re: [PATCH net v2] net: qrtr: smd: hold packets that arrive before
+ probe has finished
+From: netdev-bot+sashiko@kernel.org
+To: gabin278@gmail.com
+Cc: mani@kernel.org, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, andersson@kernel.org,
+ netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org
+Date: Sat, 05 Dec 2026 21:54:50 +0000
+Message-ID: <179650769062.3148.8280707500727880191@kernel.org>
+In-Reply-To: <20261204210624.535124-1-gabin278@gmail.com>
+References: <20261204210624.535124-1-gabin278@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -76,150 +63,211 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
 
-On Sun, 29 Nov 2026 01:24:56 +0000
-Jonathan Cameron <jic23@kernel.org> wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-> On Mon, 23 Nov 2026 10:17:21 +0100
-> "Luca Weiss" <luca.weiss@fairphone.com> wrote:
-> 
-> > Hi Jonathan,
-> > 
-> > On Sun Nov 22, 2026 at 4:13 AM CET, Jonathan Cameron wrote:  
-> > > On Tue, 17 Nov 2026 09:23:11 +0100
-> > > Luca Weiss <luca.weiss@fairphone.com> wrote:
-> > >    
-> > >> Add the BAT_THERM channels with millivolt as output, which can then be
-> > >> used along with information regarding the NTC in the battery, to get the
-> > >> actual battery temperature.
-> > >> 
-> > >> A static lookup table in the ADC driver won't work since different
-> > >> devices have different Ohm and Beta values in their battery NTCs, for
-> > >> example a NTC can be 10kOhm & B=3435K.
-> > >> 
-> > >> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>    
-> > > Given this is independent of the following elements other than
-> > > the dtsi changes, do you want me to pick it up now?
-> > >
-> > > You may need to use numeric values in dtsi until the header
-> > > catches up then chase with a patch flipping to the defines next cycle.
-> > > That's how we normally avoid that dependency slowing things down.    
-> > 
-> > Sounds good from my side. Thank you!
-> > 
-> > I think realistically, there's no other option than what's implemented
-> > in this patch, even if PATCH 2/5 (dt-bindings change for generic-adc) is
-> > not reviewed yet. But I hope the dt maintainers will be okay with that
-> > as well.
-> >   
-> I'm going to hold off on this until patch 2 discussion resolves.
-> 
-Applied to the testing branch of iio.git.
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
 
-Thanks,
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Jonathan
+- [Medium] On SMD, this patch adds a way to lose a packet permanently,
+  and that packet can be the remote's HELLO.
+- [Low] The posted/dropped counts that qcom_smd_qrtr_post_held() reports
+  are wrong.
 
-> J
-> > Regards
-> > Luca
-> >   
-> > >
-> > > Thanks,
-> > >
-> > > Jonathan
-> > >    
-> > >> ---
-> > >>  drivers/iio/adc/qcom-spmi-adc5.c         |  6 ++++++
-> > >>  drivers/iio/adc/qcom-vadc-common.c       | 16 ++++++++++++++++
-> > >>  include/linux/iio/adc/qcom-vadc-common.h |  3 +++
-> > >>  3 files changed, 25 insertions(+)
-> > >> 
-> > >> diff --git a/drivers/iio/adc/qcom-spmi-adc5.c b/drivers/iio/adc/qcom-spmi-adc5.c
-> > >> index d57ba8526e0c..24ac84580570 100644
-> > >> --- a/drivers/iio/adc/qcom-spmi-adc5.c
-> > >> +++ b/drivers/iio/adc/qcom-spmi-adc5.c
-> > >> @@ -542,6 +542,12 @@ static const struct adc5_channels adc5_chans_pmic[ADC5_MAX_CHANNEL] = {
-> > >>  					SCALE_HW_CALIB_DEFAULT)
-> > >>  	[ADC5_XO_THERM_100K_PU]	= ADC5_CHAN_TEMP("xo_therm", 0,
-> > >>  					SCALE_HW_CALIB_XOTHERM)
-> > >> +	[ADC5_BAT_THERM_30K_PU]	= ADC5_CHAN_VOLT("bat_therm_30k_pu", 0,
-> > >> +					SCALE_HW_CALIB_THERM_VOLT)
-> > >> +	[ADC5_BAT_THERM_100K_PU] = ADC5_CHAN_VOLT("bat_therm_100k_pu", 0,
-> > >> +					SCALE_HW_CALIB_THERM_VOLT)
-> > >> +	[ADC5_BAT_THERM_400K_PU] = ADC5_CHAN_VOLT("bat_therm_400k_pu", 0,
-> > >> +					SCALE_HW_CALIB_THERM_VOLT)
-> > >>  	[ADC5_BAT_ID_100K_PU]	= ADC5_CHAN_TEMP("bat_id", 0,
-> > >>  					SCALE_HW_CALIB_DEFAULT)
-> > >>  	[ADC5_AMUX_THM1_100K_PU] = ADC5_CHAN_TEMP("amux_thm1_100k_pu", 0,
-> > >> diff --git a/drivers/iio/adc/qcom-vadc-common.c b/drivers/iio/adc/qcom-vadc-common.c
-> > >> index b03cf584b165..101b3c724f8d 100644
-> > >> --- a/drivers/iio/adc/qcom-vadc-common.c
-> > >> +++ b/drivers/iio/adc/qcom-vadc-common.c
-> > >> @@ -309,6 +309,10 @@ static int qcom_vadc_scale_hw_calib_therm(
-> > >>  				const struct u32_fract *prescale,
-> > >>  				const struct adc5_data *data,
-> > >>  				u16 adc_code, int *result_mdec);
-> > >> +static int qcom_vadc_scale_hw_calib_therm_volt(
-> > >> +				const struct u32_fract *prescale,
-> > >> +				const struct adc5_data *data,
-> > >> +				u16 adc_code, int *result_mV);
-> > >>  static int qcom_vadc7_scale_hw_calib_therm(
-> > >>  				const struct u32_fract *prescale,
-> > >>  				const struct adc5_data *data,
-> > >> @@ -333,6 +337,7 @@ static int qcom_vadc7_scale_hw_calib_die_temp(
-> > >>  static const struct qcom_adc5_scale_type scale_adc5_fn[] = {
-> > >>  	[SCALE_HW_CALIB_DEFAULT] = {qcom_vadc_scale_hw_calib_volt},
-> > >>  	[SCALE_HW_CALIB_THERM_100K_PULLUP] = {qcom_vadc_scale_hw_calib_therm},
-> > >> +	[SCALE_HW_CALIB_THERM_VOLT] = {qcom_vadc_scale_hw_calib_therm_volt},
-> > >>  	[SCALE_HW_CALIB_XOTHERM] = {qcom_vadc_scale_hw_calib_therm},
-> > >>  	[SCALE_HW_CALIB_THERM_100K_PU_PM7] = {
-> > >>  					qcom_vadc7_scale_hw_calib_therm},
-> > >> @@ -583,6 +588,17 @@ static int qcom_vadc_scale_hw_calib_therm(
-> > >>  				 voltage, result_mdec);
-> > >>  }
-> > >>  
-> > >> +static int qcom_vadc_scale_hw_calib_therm_volt(
-> > >> +				const struct u32_fract *prescale,
-> > >> +				const struct adc5_data *data,
-> > >> +				u16 adc_code, int *result_mV)
-> > >> +{
-> > >> +	*result_mV = qcom_vadc_scale_code_voltage_factor(adc_code,
-> > >> +				prescale, data, MICRO / MILLI);
-> > >> +
-> > >> +	return 0;
-> > >> +}
-> > >> +
-> > >>  static int qcom_vadc_scale_hw_calib_die_temp(
-> > >>  				const struct u32_fract *prescale,
-> > >>  				const struct adc5_data *data,
-> > >> diff --git a/include/linux/iio/adc/qcom-vadc-common.h b/include/linux/iio/adc/qcom-vadc-common.h
-> > >> index 3bf4c49726a7..7586016ff14d 100644
-> > >> --- a/include/linux/iio/adc/qcom-vadc-common.h
-> > >> +++ b/include/linux/iio/adc/qcom-vadc-common.h
-> > >> @@ -93,6 +93,8 @@ struct vadc_linear_graph {
-> > >>   *	voltage (uV) with hardware applied offset/slope values to adc code.
-> > >>   * @SCALE_HW_CALIB_THERM_100K_PULLUP: Returns temperature in millidegC using
-> > >>   *	lookup table. The hardware applies offset/slope to adc code.
-> > >> + * @SCALE_HW_CALIB_THERM_VOLT: Returns voltage in mV of a temperature channel.
-> > >> + *	The hardware applies offset/slope to adc code.
-> > >>   * @SCALE_HW_CALIB_XOTHERM: Returns XO thermistor voltage in millidegC using
-> > >>   *	100k pullup. The hardware applies offset/slope to adc code.
-> > >>   * @SCALE_HW_CALIB_THERM_100K_PU_PM7: Returns temperature in millidegC using
-> > >> @@ -114,6 +116,7 @@ enum vadc_scale_fn_type {
-> > >>  	SCALE_PMI_CHG_TEMP,
-> > >>  	SCALE_HW_CALIB_DEFAULT,
-> > >>  	SCALE_HW_CALIB_THERM_100K_PULLUP,
-> > >> +	SCALE_HW_CALIB_THERM_VOLT,
-> > >>  	SCALE_HW_CALIB_XOTHERM,
-> > >>  	SCALE_HW_CALIB_THERM_100K_PU_PM7,
-> > >>  	SCALE_HW_CALIB_PMIC_THERM,
-> > >>     
-> > 
-> > 
-> >   
-> 
-> 
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but there is a
+  NULL dereference or use-after-free in the unbind window.
 
+--
+
+net: qrtr: smd: hold packets that arrive before probe has finished
+
+Packets can arrive on the IPCRTR channel before qcom_smd_qrtr_probe() has
+set the driver data. This patch keeps those packets in a skb queue managed
+by devres, with a cap of 32. Once the endpoint is registered, probe posts
+the held packets and then publishes the driver data, both under one global
+spinlock.
+
+> diff --git a/net/qrtr/smd.c b/net/qrtr/smd.c
+> index 8b30b8275a2d9..f7b1fa340b790 100644
+> --- a/net/qrtr/smd.c
+> +++ b/net/qrtr/smd.c
+
+[ ... ]
+
+> @@ -36,6 +56,100 @@ static int qcom_smd_qrtr_callback(struct rpmsg_device *rpdev,
+>  	return rc;
+>  }
+>  
+> +static int qcom_smd_qrtr_hold(struct rpmsg_device *rpdev, void *data, int len)
+> +{
+
+[ ... ]
+
+> +	skb = alloc_skb(len, GFP_ATOMIC);
+> +	if (!skb) {
+> +		rc = -ENOMEM;
+> +		goto out;
+> +	}
+> +	skb_put_data(skb, data, len);
+> +	__skb_queue_tail(held, skb);
+> +
+> +out:
+> +	spin_unlock_irqrestore(&qrtr_smd_held_lock, flags);
+> +
+> +	return rc;
+> +}
+> +
+> +/* Post the packets held during probe, then publish @qdev so the callback
+> + * posts directly. Both happen under the lock, so held packets are posted
+> + * before any packet that arrives later.
+> + */
+> +static void qcom_smd_qrtr_post_held(struct rpmsg_device *rpdev,
+> +				    struct qrtr_smd_dev *qdev,
+> +				    unsigned int *posted, unsigned int *dropped)
+> +{
+
+[ ... ]
+
+> +	held = devres_find(&rpdev->dev, qcom_smd_qrtr_held_release, NULL, NULL);
+> +	if (held) {
+> +		while ((skb = __skb_dequeue(held))) {
+> +			rc = qcom_smd_qrtr_post(qdev, skb->data, skb->len);
+> +			if (rc) {
+> +				kfree_skb(skb);
+> +				(*dropped)++;
+
+[Severity: Medium]
+On SMD, can this lose a held packet for good? That packet could be the
+remote's HELLO.
+
+Before this patch, a packet that arrived before probe finished got
+-EAGAIN. qcom_smd_channel_recv_single() in drivers/rpmsg/qcom_smd.c then
+left it in the FIFO:
+
+	ret = ept->cb(ept->rpdev, ptr, len, ept->priv, RPMSG_ADDR_ANY);
+	if (ret < 0)
+		return ret;
+
+	/* Only forward the tail if the client consumed the data */
+	qcom_smd_channel_advance(channel, len);
+
+SMD would read the packet again later. The same happened when
+qrtr_endpoint_post() itself failed with -ENOMEM.
+
+Now qcom_smd_qrtr_hold() copies the packet and returns 0, so SMD moves
+the tail past it.
+
+In this loop, qrtr_endpoint_post() allocates with
+__netdev_alloc_skb(NULL, len, GFP_ATOMIC | __GFP_NOWARN) while
+qrtr_smd_held_lock is held with IRQs off. If that allocation fails, it
+returns -ENOMEM, the skb is freed here, and nothing retries it.
+
+The commit message says a held packet that can't be passed on "is dropped
+with a warning". Before this patch, though, the SMD transport could not
+lose a packet this way, and the commit message itself says that losing the
+HELLO crashes the modem.
+
+Could the SMD retry behaviour be kept for this case?
+
+> +			} else {
+> +				consume_skb(skb);
+> +				(*posted)++;
+
+[Severity: Low]
+Are these posted/dropped counts accurate? qcom_smd_qrtr_post() turns
+every -EINVAL from qrtr_endpoint_post() into 0:
+
+	rc = qrtr_endpoint_post(&qdev->ep, data, len);
+	if (rc == -EINVAL) {
+		dev_err(qdev->dev, "invalid ipcrouter packet\n");
+		/* return 0 to let smd drop the packet */
+		rc = 0;
+	}
+
+qrtr_endpoint_post() returns -EINVAL from its err: path after freeing the
+skb. It takes that path for a malformed header, when no socket is bound to
+the destination port, and when sock_queue_rcv_skb() fails:
+
+	ipc = qrtr_port_lookup(cb->dst_port);
+	if (!ipc)
+		goto err;
+	...
+err:
+	kfree_skb(skb);
+	return -EINVAL;
+
+This loop counts those discarded packets as posted. The new dev_warn() in
+qcom_smd_qrtr_probe() therefore counts only -ENOMEM drops, and the dev_dbg()
+summary can report a lost HELLO as posted.
+
+The "return 0 to let smd drop the packet" comment also no longer fits this
+caller, because nothing is returned to SMD for held packets.
+
+> +			}
+> +		}
+> +	}
+> +
+> +	dev_set_drvdata(&rpdev->dev, qdev);
+> +
+> +	spin_unlock_irqrestore(&qrtr_smd_held_lock, flags);
+> +}
+> +
+> +/* from smd to qrtr */
+> +static int qcom_smd_qrtr_callback(struct rpmsg_device *rpdev,
+> +				  void *data, int len, void *priv, u32 addr)
+> +{
+> +	struct qrtr_smd_dev *qdev = dev_get_drvdata(&rpdev->dev);
+> +
+> +	if (!qdev)
+> +		return qcom_smd_qrtr_hold(rpdev, data, len);
+> +
+> +	return qcom_smd_qrtr_post(qdev, data, len);
+> +}
+
+[Severity: High]
+This is a pre-existing issue, not one introduced by this patch. Can this
+callback run against a released qrtr node during unbind?
+
+rpmsg_dev_remove() calls the driver's remove() before it destroys the
+endpoint:
+
+	if (rpdrv->remove)
+		rpdrv->remove(rpdev);
+
+	if (rpdev->ept)
+		rpmsg_destroy_ept(rpdev->ept);
+
+qcom_smd_qrtr_remove() unregisters the endpoint before it clears the
+driver data:
+
+	qrtr_endpoint_unregister(&qdev->ep);
+
+	dev_set_drvdata(&rpdev->dev, NULL);
+
+qrtr_endpoint_unregister() ends with qrtr_node_release(node), which can
+free the node, and then sets ep->node = NULL. A packet that arrives in
+this window still sees a non-NULL qdev here and goes through:
+
+qcom_smd_qrtr_callback()
+  qcom_smd_qrtr_post()
+    qrtr_endpoint_post()
+      qrtr_node_assign(ep->node, ...)
+        radix_tree_insert(&qrtr_nodes, nid, node);
+
+With a NULL node, this oopses on node->nid. With a freed node, a dangling
+pointer ends up in the global qrtr_nodes radix tree.
+
+The notes below the commit message mention this ordering problem and
+promise a separate fix. Could that fix use the new qrtr_smd_held_lock to
+order clearing the driver data against the callback, before
+qrtr_endpoint_unregister() is called?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204210624.535124-1-gabin278%40gmail.com
