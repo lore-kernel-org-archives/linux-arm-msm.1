@@ -1,124 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796483872;
-	b=sohJ+NdADH8l7nNa3c/jve12XDWYEAWB3o+D6X7TKyuzR+GXf2yeghHx1HaWgcu08kWs
-	 rP6ftFM77VMKQKxWris/Lpa4zIYL5hZvyjL/zTnwep4TRsCRdMHF0E3MYdd2JQQbRChCp
-	 dfZ2+/FGn5AAPEWSiR4FvrMHN1css+rmU+5fxoFYHvCzZK9V2eYsyrzZ8cHHeKh4cReRp
-	 km/+lymQUD7iS83UaBinEiN/DRuhVy3+NZlxR10yL8386H2vHVX3+nSCU/Gy1khMn1OpH
-	 vFNmQoY+0QtkBS93LiPuyrHvBr9STcc4U48RlPvfKMd6u/WvZ4RqzHkHjW6/chyar0A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796483872;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:Reply-To:From:Date:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=dFmJF0GLV+lXPkR0RpwM1/TVHyUG8j9jAZqZkgI8N2w=;
-	b=5BlMvz2tPVtLYX+eMHloF4rhcaURxJZC4bpiZngubepMo3ufnKfXAuD4iq8ye991z2S2
-	 FYp9qBqKUp/eYcxPytlpXIVTdXD8WbWSyisfTAmsVD0G5Cy9DY4UaWuwCBnKDX9yMgMx7
-	 odeWRSXBCLfvtXaAv+slV0B3X1ZDEqYAoLaUG/YxSAM5F+KOxO9plulBAKSK7607f3bIQ
-	 BNmXzP3cyNt2wLekjiG7+sNx1uUIKy1zX98nhrCCxerYcty4ba+Oc3Cg24LZujUNd19P/
-	 mYLPnHBwOP1fFs1OIA1IZMXAbjAZaZDUoX17hrgm7s2Hy4vaaBz+ZeJWXyKZMhagh9w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Zv+fG72S;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Up0kwl7A;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.243.244.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796485255;
+	b=ND9dgecTzfP/qQcoUPbyJXbvm1xyE30oXQQRPjgzgtgfa92hUR4j0pMvCSX39xwoUVD3
+	 cMS9qG8jP+BXKSvCPkrx+G8osDekOFH0FRgxItdMdVsLmqFLESqYHZmsz3im+Fq8lup0+
+	 hCS7xfA4rDGTdhpGCbQYC5LVm5if/kKQeixYSqeGWjqLXn6i0elTQAFh71IGa8o4HD9wR
+	 TOw59aiXCkCT1gf4AC0YY2VdkxHARtfqdENmPJN3GCwPospwg2x5Bon3+g192iNj4AWQw
+	 zDirq1M9NSaGGc/RXtV4dIIbRXPPyL87XTIyyC0Z5mjvsrbHMDaLdHLpVVWK3JBl0fQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796485255;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
+	 X-QQ-RECHKSPAM;
+	bh=JNXz0WO0rjnGAk6smm/wMNhGbYu1aeNolmz7CTuPXyU=;
+	b=zjbIRaNdohLhIlf6DtfKqRJZFzAfQByMgPLUbSua/VtMqPHiAg6CznFnVTPa4mRX2zSw
+	 tFinjfNKJ1iVVC254kr7Mq7EpxEqB5u9D2p5mfPLbIxjOMMJdpdii5aMQ1L88FVg2rBkK
+	 U53sAi6Cc+hfOPrroRBV+oC8zLKF2wA/t99ezKwssoAp97p0DkEZwlr2/lom9hFT0frKV
+	 JEGUbzmQvpEb7v8/2QvL0B2Rp7q9DFHLtQMP7xZga5E/EaZjc2gwnG0KvQpjUDi7/xjQJ
+	 JDe9ZzGCvem/l/zIUjC176/QMJ9Qax/ZlxdE7vt9Amnd0s0SOK/uBfmAFnIBCou7OSw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=radxa.com;
+	spf=pass smtp.mailfrom=radxa.com;
+	arc=none smtp.remote-ip=54.243.244.52
+Received: from smtpbguseast3.qq.com (smtpbguseast3.qq.com [54.243.244.52])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EA5A606A330
-	for <linux-arm-msm@vger.kernel.org>; Sat,  5 Dec 2026 15:17:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EA5A606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Zv+fG72S;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Up0kwl7A
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B5D5tXt4082440
-	for <linux-arm-msm@vger.kernel.org>; Sat, 5 Dec 2026 15:17:50 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:to; s=
-	qcppdkim1; bh=dFmJF0GLV+lXPkR0RpwM1/TVHyUG8j9jAZqZkgI8N2w=; b=Zv
-	+fG72S702XRR9B+HWzKwVZKPdcse/JNbyKmF3DTKu0nGot1aBGs4w/A2hI56KtXz
-	H6O/cxwE4c2Omq6qhReX/VgxemAHIygihkPki9zDZyeLYF9pCjdigDtvFv10tlCU
-	z9Qpi17ifJ/ILONGHM356ztmeC/Eh09XxWQVQzf4cGPWJyAH22BYHFV/5AiPiMhT
-	z6FAmg4twJuK5Qyl6FQlJnTCRZB3t+FkgRde0+aIWiNfcDwVDRvtNwoGxIH0A8ze
-	Shg9ML4rT1fZ8TVSAloV/NBrnfYT6uxiSVcK9jrIy06BMxQF65wDeGob9aIZeWag
-	xPTZOy4MmVxut15Xn7kg==
-Received: from mail-oa1-f69.google.com (mail-oa1-f69.google.com [209.85.160.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbnvs832-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Sat, 05 Dec 2026 15:17:49 +0000 (GMT)
-Received: by mail-oa1-f69.google.com with SMTP id 586e51a60fabf-492f39f29c4so2280572fac.1
-        for <linux-arm-msm@vger.kernel.org>; Sat, 05 Dec 2026 07:17:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796483869; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KBTeQseTtV7Zg/e0Wlx4IlopovLPXrmgFeqXNz8LKCuInuEzEoPg1nGTTGuCEBEzEd
-         WyKRzuRx+0q60x3g6VLP/9vDE20Vy+J+YU/4rc/9Ng5JnPrTp2d+0PEiKw/Z+pUMeYMA
-         CfrWPOGNuWA5ZxC4bFnX9jstSCE5DwJGFbH7C9S9nhSInuu/8gX784v9GdMuhzbkkDqi
-         hgYWKLai3WsMUClBcXZpYFsCnc5+YN2EweoKMTIlKCtxIyTB0mS6IC1GoeFcLjx8g9lr
-         xVQ7ehN8g46tJhRGFnZAmvTJ2OD10ifjBY8X/9iDWu1M35YDsXjBi/xLv8pObP11/xts
-         n7Pg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :reply-to:in-reply-to:references:mime-version:dkim-signature;
-        bh=dFmJF0GLV+lXPkR0RpwM1/TVHyUG8j9jAZqZkgI8N2w=;
-        fh=jtmmM/lisKiMMBrZvh/LCBIhyP+eHPBcFFxE0y55XLg=;
-        b=hGRnVSyNAWqtkIKUIHme7M+SWiG1g8YGzEGugPK6wLp88DW+CsPk0Y0V7zfNLSN/qL
-         rShVPU0TSfM29Og9cpx8L+bIa/BaS1gt2f/0GNPBNPwW6/PY5+/xn+azfZ5faOiFAha8
-         YzGJ1vePVKKyznlCXvVZsbnQOPYvRjdQqCVq9PdqltllDBxPBIMjrlWUfGo8ktFHuncp
-         fDEUrN6b9ucc77HAJ+G5+FOuqrrTXuoaR+9GcMTsjLlzN495NG47PT6CRrt/dXm69fjE
-         /NHYgGjlWm+0Sfqv4UOEIvb/L1g0xWfFuDgvASqrn8M3hs5zLv4QI7ZeZAGTQ44R/zvR
-         Earw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796483869; x=1797088669; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:reply-to:in-reply-to:references:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=dFmJF0GLV+lXPkR0RpwM1/TVHyUG8j9jAZqZkgI8N2w=;
-        b=Up0kwl7Axi7BF+ZJZwfAhZ1D/JQAKDdDbu5zckWIMmGHCUo80e2qVuCw3Ut+lLPq03
-         +5Ldc6AxMmkiGlGR7sYmWZbaceRiTRD8FF0LdeF5EUYOWrrVGTFTXvlsETrf6w7P+lEx
-         ovvID2SG6Ibq9X0TwkjmJD5aJDVpnvbX1MqMmxorAkLqv6VaftDx7Uvkg7LzHlUTGbCm
-         5FTzQMB2aMv72fqflR6RuYH//FVK7znTxlNBw/fRLUWjYkID8nCMVRSIgk79tDNDmopU
-         hbxCa6P7WDaRejPoxdKorrLvz5iXUBl1hi/2DO/+AgVPsLxR/UnQNHbpoQB43oi1csjI
-         ObwQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796483869; x=1797088669;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:reply-to:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dFmJF0GLV+lXPkR0RpwM1/TVHyUG8j9jAZqZkgI8N2w=;
-        b=esQTokLlzfM7wtNyVDM0anR4ayjlAHG1sg6P3lXNmXYcva2x8tnhqahQnRP+MQvci6
-         zcVqzXlouEF6qlDsJ7M4AEo5iDC9mKFGgB/m0ycuFb+tVxugMqWNob9aRA3CD2lyEbN0
-         0e7VUI9OtpDqomAJ9MM2NeTrdO2bI4OOiHX0ZWOfHVnRnY4uojV/pWbhZtdYBptuGnFG
-         YU1yCYaVakR4mYZP7WFTuEqJVJIWtspNLTne90dIHMj79myDtH2Esbk2/PRuKWAEYeLW
-         0YTa4kmByucojGavXYhoiCjAmxudfrzD6uW1IZsrxSUzITLdkyspcnSJxNZwFS/LvIqF
-         65cQ==
-X-Forwarded-Encrypted: i=1; AL+hErGyIOuNq+FIuQBwr3FoNdsQa72Y01DZBVHJAt9fRYvW/XjWdPR4eYsIS0FAMKU+und2h7guIAl+Ry0W67FR@vger.kernel.org
-X-Gm-Message-State: AB4q+uHhV3XiV1IrB3ZLE0gQzBDNB9nSIc4pqGF9nCWQUoxSZLhQziHf
-	6hWk4NfmMt2gHbjUw9taL3Rw/ZGrx3j/AOCyIfAS9Via6SnoIgYaLZbWcf73Q2jCskJC+KA9Vma
-	8hAyt14thiqAkPIK6bTdeOQyO2UZIIx8ilq9vdIvV5sgJLQA6QFM6jRvbibCw8A8rr3N/qXMgoG
-	j4cO5R8qX71Fsr9zvMHbZ1O29LkW2uUfvtzcKGdDTl4t4=
-X-Gm-Gg: AZFdTZe0iRASR6ZyjuRBAxkRfsBahJy9hD+ksrNiZruyy1Za5bLICWnNgXrkI7/lWh8
-	no19BeU01gIfkBVqpubDGdc+z3ILKIr2znDgqKbPJ7XAIl4P7JFudIglwlK0ZEMzW0sO0lsFZoP
-	ulrZUuVSf8h2hbMc+HFwV/zZvBYoe+WK2Wt8W0sY4ikzurgInGdZl9VFTTX8n19ZYZElcw7kv2v
-	13stvQBC3I/c01ZUFNvPg==
-X-Received: by 2002:a05:6870:31a9:b0:4bc:cac9:2aaf with SMTP id 586e51a60fabf-4e3d5d356a0mr4431380fac.19.1796483869118;
-        Sat, 05 Dec 2026 07:17:49 -0800 (PST)
-X-Received: by 2002:a05:6870:31a9:b0:4bc:cac9:2aaf with SMTP id
- 586e51a60fabf-4e3d5d356a0mr4431368fac.19.1796483868600; Sat, 05 Dec 2026
- 07:17:48 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F889606A688;
+	Sat,  5 Dec 2026 15:40:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F889606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
+X-QQ-mid: zesmtpip3t1796485206tb5015353
+X-QQ-Originating-IP: 4vT3ruwBBME5RMumVUOQOIUZMs7EFxLHBG7/NUCqIvQ=
+Received: from [10.200.0.2] ( [localhost])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Sat, 05 Dec 2026 23:40:01 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 15212463417681069083
+EX-QQ-RecipientCnt: 9
+From: Xilin Wu <sophon@radxa.com>
+Date: Sat, 05 Dec 2026 23:39:58 +0800
+Subject: [PATCH] interconnect: qcom: sc8280xp: Keep CN1 and PCI0 alive in
+ the wake set
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -128,661 +54,95 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261106-preemption_aware_hangcheck-v3-1-852acf72102c@gmail.com>
-In-Reply-To: <20261106-preemption_aware_hangcheck-v3-1-852acf72102c@gmail.com>
-Reply-To: rob.clark@oss.qualcomm.com
-From: Rob Clark <rob.clark@oss.qualcomm.com>
-Date: Sat, 5 Dec 2026 07:17:37 -0800
-X-Gm-Features: Aa3M54qi9VIEZZndNsVNUQvJg6x1fmChMkbOvyqkGLCnNgd5wcJY0dx9oKEDkxU
-Message-ID: <CACSVV001OA1S0JLCovxzJTDZe=akV+iqUuhwf2XrPN3OXP2_0g@mail.gmail.com>
-Subject: Re: [PATCH v3] drm/msm: preemption aware hangcheck
-To: Anna Maniscalco <anna.maniscalco2000@gmail.com>
-Cc: Sean Paul <sean@poorly.run>, Konrad Dybcio <konradybcio@kernel.org>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Jessica Zhang <jesszhan0024@gmail.com>, linux-arm-msm@vger.kernel.org,
-        dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
-        linux-kernel@vger.kernel.org,
-        Akhil P Oommen <akhilpo@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-GUID: k2wLT0o8ac5DYFmogHY8jWtFgxDweptU
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDA2MCBTYWx0ZWRfX/1qlm+3KIXXW
- JqOFrKBMpOHGOW1VYD3NWmCR8JsA4D37544P4wLMACqDjcwJN1vI4rxcD+ahjjCE9LvTtT5b1tt
- o8GNK0dxfSVI5K58ZDW7rgKTUirWpnExbcFZUwAQkPae3QyWQVSHFFxd9Ag3Df/L2MqQfPUtELh
- vbZFlHDQqzMzd+buVPDDShVDEKPZuQ6FPKfQ8mKDTdmxyPL/S/6HTfgJ56RIX3e6eBhL+2fDUxf
- uhsAKAc/5JIhxWNyA9d08+yqJBWsZS+u1+G6Iqym3OOG/mg9hDejY7dE1Uf1Ck8kGCoasDEKzTA
- TAX5Nv9TZ5x6EaTnCtVulIcyGIgaRZKArcfEWZ8lWgNIwf2TdLhIHNkQLVG4vU1UoNLOnUCF2Ax
- tm9pP516lqaoR9EaGfpBiX57swBCLztNrK0wIFCp0SEjro3sQ3ZaP/+S12GgOhDeMnqKOMQ9g5k
- 9W5dJkwiXk5XQiuXuqQ==
-X-Authority-Analysis: v=2.4 cv=N5e8hG9B c=1 sm=1 tr=0 ts=6b142b1e cx=c_pps
- a=zPxD6eHSjdtQ/OcAcrOFGw==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=bC-a23v3AAAA:8
- a=pGLkceISAAAA:8 a=tVI0ZWmoAAAA:8 a=e5mUnYsNAAAA:8 a=1SCuDXUzBmRLjJoZ0KQA:9
- a=QEXdDO2ut3YA:10 a=y8BKWJGFn5sdPF1Y92-H:22 a=FO4_E8m0qiDe52t0p3_H:22
- a=-BPWgnxRz2uhmvdm1NTO:22 a=Vxmtnl_E_bksehYqCbjh:22
-X-Proofpoint-ORIG-GUID: k2wLT0o8ac5DYFmogHY8jWtFgxDweptU
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDA2MCBTYWx0ZWRfXwfgh58jZXG/t
- ZvXI6EI7BdkyrKAFWCpSMrfH06R8yBU0HR5sbVAXZUId88qPFkBcV+Q6WiOJXt+UfBCD1jX9skI
- FKU55cb0xEnGhCVtZVrywHfcuAazzG8=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-05_04,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
- priorityscore=1501 spamscore=0 malwarescore=0 bulkscore=0 clxscore=1015
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612050060
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261205-sc8280xp-icc-d3cold-v1-1-931b141891f5@radxa.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQqDMAyA4VeRnBeoKc6yVxEPNc00Y6g02xDEd
+ 1/njt/h/3cwySoGt2qHLB81XeaC+lIBT3EeBTUVAzm61uQaNA4U3LaiMmPyvDwTDrFtPQcvFCK
+ Ucs1y1+28dv3f9h4ewq/fCo7jC+YG0Px3AAAA
+X-Change-ID: 20261205-sc8280xp-icc-d3cold-ba773c83e28a
+To: Georgi Djakov <djakov@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
+ Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, 
+ Manivannan Sadhasivam <mani@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, 
+ dragon@radxa.com, Xilin Wu <sophon@radxa.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1843; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=q9bugQjdSXojh3RN3iGzck7PMDfF8Tv6oExHHWysrTY=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNkiBoHTX/dEbNPqc+J0Dr9TJMV2J+tKm8ya2h1pwqs+c
+ KSJPHveUcrCIMbFICumyKIQzzCXvTL32lOxUj2YOaxMIEMYuDgFYCK3zjL8L3BpsWH+4vdw7gQn
+ 33kFblF/sgK57Ws8l+wMbFNa8zTtCcNf2bPCoYf1z71IDxQ+WnrUz97hpgRX+HrTux+PfimNC57
+ FBAA=
+X-Developer-Key: i=sophon@radxa.com; a=openpgp;
+ fpr=205F009D07796DD6E516752E32C31567AD9E324E
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: MACXe2l6e7j9uTbt9YmMLbiCFEJT4rVAlu27PebBBOziJ7s1K1Rc9xd1
+	YpRsCrhS+c/1JH2B77rCcD1BRn17Ixeb3/SulbbxonW0zAjyc/h0GZBkmCAz3qFpPqo2H+L
+	fiJ29bOo/mrRAQuDN5W3CERMmuGsniv7we1XVHSSkMwWiCqv/1lntsBJiYQ3TZJmvJTY9i1
+	S1eKnK6AKVDzMqGVqeB/WkUNzHGsfWyXB5fIPTPYHwHqiWzlzV0XQl8DCHd9TgXlWpRssRZ
+	Jqfe5wP+EOCFbmqdBaBm10i4/eTJ9QnROC7Jkro0ohL7YlXtjAGaLdC5s4/UrolYuUWpao4
+	+Uvax0axUyp7Gn6m4vzQ1B4FXt2/gT8IWBBGWf0f7S9PQfIgXK8GUOrb9mRsA3wJ4b8pqO3
+	K7Bb5GCaT/zj8M/TBKuKxsb6zpVuSyiTt0DvCpd6ZnPf2nyVXvp3U2E06XTLsxyM0nAYcyl
+	MB29lTkIZWcTbpf6qKt4g5Hc8PhlCsMBiCrpdcqrcesEs3D3E8xkCOLmEQagmwzw/7DPdSL
+	BIa6OIXvKbNXUja3r0dtRNNox5bZiVJXagvXK6diY65qq9z+RSQ3IZ5W8nte4e6VwiWMJ7f
+	NjYLwAXUmDHLiI1M4J68kvQjrVD95l0ZLVLOv2KIVK7QJ4OpsrxB3XE/utfHfew8+NfbZAB
+	hdBRYx5mK7Yf2/Nx9OSWmAwoJlG3pvcFLAbtgWsUhsihC3sh/Mwq299KF0o7wEdP9heZnCW
+	pscp0pYIhuQV4MP8qOFN29qijc7z3MEaZ2FPECU7Np4CYhJEzXqFkt/lnGrrMXvwSFwNOYG
+	htKNitYztnh4vx5iaxPwT4W72eS4GCqsL5x7dvuPe/T5LWRbS6Cr7PlXf8DXh/vx4XoDEgG
+	fwszDyC55rduW3pi7PI+lvPZxhDA6HaHTbKEeRZkaKANW1mHt4CHfKO/WPonWfU4XexWLaJ
+	qlnnd/7vKq5WtgbSbg8FgW5Yy6x0hUQWUHk8OWo+BIxSLvpmzZEs0KUXx3bo0TYqrLrtrKf
+	e3dIcDk30C05ydSdZf5SrsLUcm26MmUOBwSQg4fw==
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+X-QQ-RECHKSPAM: 0
 
-On Fri, Nov 6, 2026 at 8:46=E2=80=AFAM Anna Maniscalco
-<anna.maniscalco2000@gmail.com> wrote:
->
-> Rework hangcheck code to work well toghether with preemption.
->
-> Track the time a job has spent in a ring by storing timestamps of the
-> `CP_ALWAYS_ON_CONTEXT` register at the beginning of a job and when
-> switching rings as well as reading it back if the ring is currently
-> active.
->
-> Signed-off-by: Anna Maniscalco <anna.maniscalco2000@gmail.com>
-> ---
-> Ever since we added support for preemption hangcheck has been somewhat
-> broken as it is not aware of multiple rings.
->
-> In some cases it might not recognize that one ring is stuck if the gpu
-> switches in and out of it.
->
-> depends on https://lore.kernel.org/linux-arm-msm/20261102190010.720443-1-=
-robin.clark@oss.qualcomm.com
-> ---
-> Changes in v3:
-> - Addressed sashiko's feedback
-> - Rebased on reworked IFPC disable series
-> - Link to v2: https://patch.msgid.link/20261029-preemption_aware_hangchec=
-k-v2-1-be0056e1f02d@gmail.com
->
-> Changes in v2:
-> - Various fixes
-> - Fix interaction with IFPC by using OOB vote
-> - Link to v1: https://lore.kernel.org/r/20250911-preemption_aware_hangche=
-ck-v1-0-974819876819@gmail.com
->
-> To: Rob Clark <robin.clark@oss.qualcomm.com>
-> To: Sean Paul <sean@poorly.run>
-> To: Konrad Dybcio <konradybcio@kernel.org>
-> To: Akhil P Oommen <akhilpo@oss.qualcomm.com>
-> To: Dmitry Baryshkov <lumag@kernel.org>
-> To: Abhinav Kumar <abhinav.kumar@linux.dev>
-> To: Jessica Zhang <jesszhan0024@gmail.com>
-> To: Marijn Suijten <marijn.suijten@somainline.org>
-> To: David Airlie <airlied@gmail.com>
-> To: Simona Vetter <simona@ffwll.ch>
-> Cc: linux-arm-msm@vger.kernel.org
-> Cc: dri-devel@lists.freedesktop.org
-> Cc: freedreno@lists.freedesktop.org
-> Cc: linux-kernel@vger.kernel.org
-> ---
->  drivers/gpu/drm/msm/adreno/a5xx_gpu.c     |  5 +--
->  drivers/gpu/drm/msm/adreno/a6xx_gmu.c     |  6 +---
->  drivers/gpu/drm/msm/adreno/a6xx_gpu.c     | 54 +++++++++++++++++++++++--=
-----
->  drivers/gpu/drm/msm/adreno/a6xx_gpu.h     |  1 +
->  drivers/gpu/drm/msm/adreno/a6xx_preempt.c | 32 +++++++++++++-----
->  drivers/gpu/drm/msm/adreno/a8xx_gpu.c     | 12 ++-----
->  drivers/gpu/drm/msm/adreno/adreno_gpu.c   |  3 +-
->  drivers/gpu/drm/msm/msm_gpu.c             | 56 ++++++++++++++++++++++++-=
-------
->  drivers/gpu/drm/msm/msm_gpu.h             | 11 ++++++
->  drivers/gpu/drm/msm/msm_ringbuffer.h      | 10 ++++++
->  10 files changed, 140 insertions(+), 50 deletions(-)
->
-> diff --git a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c b/drivers/gpu/drm/msm/=
-adreno/a5xx_gpu.c
-> index 16c7335c4b1f..8800352455df 100644
-> --- a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
-> +++ b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
-> @@ -1251,10 +1251,7 @@ static void a5xx_fault_detect_irq(struct msm_gpu *=
-gpu)
->                 gpu_read64(gpu, REG_A5XX_CP_IB2_BASE),
->                 gpu_read(gpu, REG_A5XX_CP_IB2_BUFSZ));
->
-> -       /* Turn off the hangcheck timer to keep it from bothering us */
-> -       timer_delete(&gpu->hangcheck_timer);
-> -
-> -       kthread_queue_work(gpu->worker, &gpu->recover_work);
-> +       msm_trigger_recovery(gpu);
->  }
->
->  #define RBBM_ERROR_MASK \
-> diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c b/drivers/gpu/drm/msm/=
-adreno/a6xx_gmu.c
-> index bba5468db42e..bcbe1b949217 100644
-> --- a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-> +++ b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-> @@ -28,11 +28,7 @@ static void a6xx_gmu_fault(struct a6xx_gmu *gmu)
->         /* FIXME: add a banner here */
->         gmu->hung =3D true;
->
-> -       /* Turn off the hangcheck timer while we are resetting */
-> -       timer_delete(&gpu->hangcheck_timer);
-> -
-> -       /* Queue the GPU handler because we need to treat this as a recov=
-ery */
-> -       kthread_queue_work(gpu->worker, &gpu->recover_work);
-> +       msm_trigger_recovery(gpu);
->  }
->
->  static irqreturn_t a6xx_gmu_irq(int irq, void *data)
-> diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gpu.c b/drivers/gpu/drm/msm/=
-adreno/a6xx_gpu.c
-> index 773c1727dd31..179e42119307 100644
-> --- a/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
-> +++ b/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
-> @@ -519,6 +519,9 @@ static void a7xx_submit(struct msm_gpu *gpu, struct m=
-sm_gem_submit *submit)
->         get_stats_counter(ring, rbbm_perfctr_cp0, rbmemptr_stats(ring, in=
-dex, cpcycles_start));
->         get_stats_counter(ring, cp_always_on_context, rbmemptr_stats(ring=
-, index, alwayson_start));
->
-> +       get_stats_counter(ring, cp_always_on_context,
-> +               rbmemptr(ring, last_job_start_ctx));
-> +
->         OUT_PKT7(ring, CP_THREAD_CONTROL, 1);
->         OUT_RING(ring, CP_SET_THREAD_BOTH);
->
-> @@ -1474,8 +1477,11 @@ static int hw_init(struct msm_gpu *gpu)
->         /* Always come up on rb 0 */
->         a6xx_gpu->cur_ring =3D gpu->rb[0];
->
-> -       for (i =3D 0; i < gpu->nr_rings; i++)
-> +       for (i =3D 0; i < gpu->nr_rings; i++) {
->                 gpu->rb[i]->cur_ctx_seqno =3D 0;
-> +               gpu->rb[i]->memptrs->last_job_start_ctx =3D 0;
-> +               gpu->rb[i]->memptrs->last_active_ctxcycles =3D 0;
-> +       }
->
->         /* Enable the SQE_to start the CP engine */
->         gpu_write(gpu, REG_A6XX_CP_SQE_CNTL, 1);
-> @@ -1838,13 +1844,10 @@ static void a6xx_fault_detect_irq(struct msm_gpu =
-*gpu)
->                 gpu_read64(gpu, REG_A6XX_CP_IB2_BASE),
->                 gpu_read(gpu, REG_A6XX_CP_IB2_REM_SIZE));
->
-> -       /* Turn off the hangcheck timer to keep it from bothering us */
-> -       timer_delete(&gpu->hangcheck_timer);
-> -
->         /* Turn off interrupts to avoid triggering recovery again */
->         gpu_write(gpu, REG_A6XX_RBBM_INT_0_MASK, 0);
->
-> -       kthread_queue_work(gpu->worker, &gpu->recover_work);
-> +       msm_trigger_recovery(gpu);
->  }
->
->  static void a7xx_sw_fuse_violation_irq(struct msm_gpu *gpu)
-> @@ -1861,11 +1864,8 @@ static void a7xx_sw_fuse_violation_irq(struct msm_=
-gpu *gpu)
->          * to legacy blending.
->          */
->         if (status & (A7XX_CX_MISC_SW_FUSE_VALUE_RAYTRACING |
-> -                     A7XX_CX_MISC_SW_FUSE_VALUE_LPAC)) {
-> -               timer_delete(&gpu->hangcheck_timer);
-> -
-> -               kthread_queue_work(gpu->worker, &gpu->recover_work);
-> -       }
-> +                     A7XX_CX_MISC_SW_FUSE_VALUE_LPAC))
-> +               msm_trigger_recovery(gpu);
->  }
->
->  static void a6xx_gpu_keepalive_vote(struct msm_gpu *gpu, bool on)
-> @@ -2293,6 +2293,39 @@ static u64 a6xx_get_timestamp(struct msm_gpu *gpu)
->         return gpu_read64(gpu, REG_A6XX_CP_ALWAYS_ON_COUNTER);
->  }
->
-> +static int a6xx_get_ctx_timestamp(struct msm_ringbuffer *ring, uint64_t =
-*value)
-> +{
-> +       struct msm_gpu *gpu =3D ring->gpu;
-> +       struct adreno_gpu *adreno_gpu =3D to_adreno_gpu(gpu);
-> +       struct a6xx_gpu *a6xx_gpu =3D to_a6xx_gpu(adreno_gpu);
-> +       int ret =3D 0;
-> +
-> +       /* Inhibit IFPC while accessing registers: */
-> +       guard(ifpc_disable)(gpu);
-> +
-> +       /*
-> +        * a6xx_gmu_set_oob cannot be called while holding a spinlock.
-> +        * Limit the scope.
-> +        */
+When the SoC leaves its deepest system low power state (CX collapse and
+AOSS sleep), the secure firmware (icbuarb_target_d4_exit()) restores the
+QoS and safety registers of the aggregate NoC, including those of the
+PCIe master ports, e.g. the XM_PCIE3_0 QoS generator at 0x1712000. If
+every PCIe controller is in D3cold, Linux holds no vote on the PCIe NoC
+(PCI0) and its configuration path (CN1), so these writes hit an
+unclocked NoC: a fatal NoC error, the secure watchdog expires and the
+board is reset by PS_HOLD during s2idle.
 
-I think this comment is left over from an earlier version?
+Mark both BCMs keepalive. They then get a minimal vote in the active and
+wake sets but none in the sleep set, so the NoCs are clocked again when
+the firmware runs on wakeup, without keeping the SoC out of CX collapse.
 
-> +       if (gpu->nr_rings =3D=3D 1) {
-> +               guard(spinlock_irqsave)(&a6xx_gpu->eval_lock);
-> +
-> +               /*
-> +                * Make sure the GMU keeps the GPU on while we read the r=
-egister
-> +                *
-> +                * This should normally not be waking up the gpu since th=
-e
-> +                * hangcheck timer shouldn't fire when the gpu is idle.
-> +                */
-> +               if (a6xx_in_preempt(a6xx_gpu) || ring !=3D a6xx_gpu->cur_=
-ring)
-> +                       return -EBUSY;
+Fixes: f29dabda7917 ("interconnect: qcom: Add SC8280XP interconnect provider")
+Fixes: 2cc0e7454c78 ("PCI: qcom: Add D3cold support")
+Signed-off-by: Xilin Wu <sophon@radxa.com>
+---
+ drivers/interconnect/qcom/sc8280xp.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-ig the `if (gpu_nr_rings)` part is inverted?  Otherwise the reset of
-this doesn't make sense
+diff --git a/drivers/interconnect/qcom/sc8280xp.c b/drivers/interconnect/qcom/sc8280xp.c
+index 15e284fcd89a..9b0221938188 100644
+--- a/drivers/interconnect/qcom/sc8280xp.c
++++ b/drivers/interconnect/qcom/sc8280xp.c
+@@ -1988,6 +1988,7 @@ static struct qcom_icc_bcm bcm_cn0 = {
+ 
+ static struct qcom_icc_bcm bcm_cn1 = {
+ 	.name = "CN1",
++	.keepalive = true,
+ 	.num_nodes = 67,
+ 	.nodes = { &qhs_ahb2phy0,
+ 		   &qhs_ahb2phy1,
+@@ -2141,6 +2142,7 @@ static struct qcom_icc_bcm bcm_nsb1 = {
+ 
+ static struct qcom_icc_bcm bcm_pci0 = {
+ 	.name = "PCI0",
++	.keepalive = true,
+ 	.num_nodes = 1,
+ 	.nodes = { &qns_pcie_gem_noc },
+ };
 
-> +
-> +               *value =3D gpu_read64(gpu, REG_A6XX_CP_ALWAYS_ON_CONTEXT)=
-;
-> +       } else
-> +               *value =3D gpu_read64(gpu, REG_A6XX_CP_ALWAYS_ON_CONTEXT)=
-;
-> +
-> +       return ret;
-> +}
-> +
->  static struct msm_ringbuffer *a6xx_active_ring(struct msm_gpu *gpu)
->  {
->         struct adreno_gpu *adreno_gpu =3D to_adreno_gpu(gpu);
-> @@ -2892,6 +2925,7 @@ const struct adreno_gpu_funcs a7xx_gpu_funcs =3D {
->                 .progress =3D a6xx_progress,
->                 .ifpc_update =3D a6xx_gmu_ifpc_update,
->                 .perfcntr_configure =3D a6xx_perfcntr_configure,
-> +               .get_ctx_timestamp =3D a6xx_get_ctx_timestamp,
->         },
->         .init =3D a6xx_gpu_init,
->         .get_timestamp =3D a6xx_gmu_get_timestamp,
-> diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gpu.h b/drivers/gpu/drm/msm/=
-adreno/a6xx_gpu.h
-> index c0d7ca0969e1..36cf6d7f3d44 100644
-> --- a/drivers/gpu/drm/msm/adreno/a6xx_gpu.h
-> +++ b/drivers/gpu/drm/msm/adreno/a6xx_gpu.h
-> @@ -105,6 +105,7 @@ struct a6xx_gpu {
->         struct drm_gem_object *preempt_postamble_bo;
->         void *preempt_postamble_ptr;
->         uint64_t preempt_postamble_iova;
-> +       uint64_t preempt_postamble_cntreset_end;
->         uint64_t preempt_postamble_len;
->         bool postamble_enabled;
->
-> diff --git a/drivers/gpu/drm/msm/adreno/a6xx_preempt.c b/drivers/gpu/drm/=
-msm/adreno/a6xx_preempt.c
-> index 1e599d4ddea1..e85a4d0e9257 100644
-> --- a/drivers/gpu/drm/msm/adreno/a6xx_preempt.c
-> +++ b/drivers/gpu/drm/msm/adreno/a6xx_preempt.c
-> @@ -21,14 +21,18 @@ static void a6xx_preempt_timer(struct timer_list *t)
->                 return;
->
->         dev_err(dev->dev, "%s: preemption timed out\n", gpu->name);
-> -       kthread_queue_work(gpu->worker, &gpu->recover_work);
-> +       msm_trigger_recovery(gpu);
->  }
->
-> -static void preempt_prepare_postamble(struct a6xx_gpu *a6xx_gpu)
-> +static void preempt_prepare_postamble(struct a6xx_gpu *a6xx_gpu, struct =
-msm_ringbuffer *ring)
->  {
->         u32 *postamble =3D a6xx_gpu->preempt_postamble_ptr;
-> +       uint64_t last_active_ctxcycles =3D 0;
->         u32 count =3D 0;
->
-> +       if (ring)
-> +               last_active_ctxcycles =3D rbmemptr(ring, last_active_ctxc=
-ycles);
-> +
->         postamble[count++] =3D PKT7(CP_REG_RMW, 3);
->         postamble[count++] =3D REG_A6XX_RBBM_PERFCTR_SRAM_INIT_CMD;
->         postamble[count++] =3D 0;
-> @@ -43,6 +47,17 @@ static void preempt_prepare_postamble(struct a6xx_gpu =
-*a6xx_gpu)
->         postamble[count++] =3D CP_WAIT_REG_MEM_4_MASK(0x1);
->         postamble[count++] =3D CP_WAIT_REG_MEM_5_DELAY_LOOP_CYCLES(0);
->
-> +       a6xx_gpu->preempt_postamble_cntreset_end =3D count;
-> +
-> +       if (last_active_ctxcycles) {
-> +               postamble[count++] =3D PKT7(ring ? CP_REG_TO_MEM : CP_NOP=
-, 3);
-> +               postamble[count++] =3D CP_REG_TO_MEM_0_REG(REG_A6XX_CP_AL=
-WAYS_ON_CONTEXT) |
-> +                       CP_REG_TO_MEM_0_CNT(2) |
-> +                       CP_REG_TO_MEM_0_IS_64B;
-> +               postamble[count++] =3D lower_32_bits(last_active_ctxcycle=
-s);
-> +               postamble[count++] =3D upper_32_bits(last_active_ctxcycle=
-s);
-> +       }
-> +
->         a6xx_gpu->preempt_postamble_len =3D count;
->
->         a6xx_gpu->postamble_enabled =3D true;
-> @@ -54,9 +69,9 @@ static void preempt_disable_postamble(struct a6xx_gpu *=
-a6xx_gpu)
->
->         /*
->          * Disable the postamble by replacing the first packet header wit=
-h a NOP
-> -        * that covers the whole buffer.
-> +        * that skips the counters reset part.
->          */
-> -       *postamble =3D PKT7(CP_NOP, (a6xx_gpu->preempt_postamble_len - 1)=
-);
-> +       *postamble =3D PKT7(CP_NOP, (a6xx_gpu->preempt_postamble_cntreset=
-_end - 1));
->
->         a6xx_gpu->postamble_enabled =3D false;
->  }
-> @@ -263,10 +278,9 @@ void a6xx_preempt_trigger(struct msm_gpu *gpu)
->         /* Enable or disable postamble as needed */
->         sysprof =3D msm_gpu_sysprof_no_perfcntr_zap(gpu);
->
-> -       if (!sysprof && !a6xx_gpu->postamble_enabled)
-> -               preempt_prepare_postamble(a6xx_gpu);
-> -
-> -       if (sysprof && a6xx_gpu->postamble_enabled)
-> +       if (!sysprof)
-> +               preempt_prepare_postamble(a6xx_gpu, ring);
-> +       else
->                 preempt_disable_postamble(a6xx_gpu);
->
->         /* Set the preemption state to triggered */
-> @@ -382,7 +396,7 @@ void a6xx_preempt_init(struct msm_gpu *gpu)
->         if (IS_ERR(a6xx_gpu->preempt_postamble_ptr))
->                 goto fail;
->
-> -       preempt_prepare_postamble(a6xx_gpu);
-> +       preempt_prepare_postamble(a6xx_gpu, NULL);
->
->         timer_setup(&a6xx_gpu->preempt_timer, a6xx_preempt_timer, 0);
->
-> diff --git a/drivers/gpu/drm/msm/adreno/a8xx_gpu.c b/drivers/gpu/drm/msm/=
-adreno/a8xx_gpu.c
-> index b6250a2bd113..f83de4de8b35 100644
-> --- a/drivers/gpu/drm/msm/adreno/a8xx_gpu.c
-> +++ b/drivers/gpu/drm/msm/adreno/a8xx_gpu.c
-> @@ -1184,10 +1184,7 @@ static void a8xx_fault_detect_irq(struct msm_gpu *=
-gpu)
->         a8xx_aperture_release(gpu, flags);
->         a8xx_aperture_clear(gpu);
->
-> -       /* Turn off the hangcheck timer to keep it from bothering us */
-> -       timer_delete(&gpu->hangcheck_timer);
-> -
-> -       kthread_queue_work(gpu->worker, &gpu->recover_work);
-> +       msm_trigger_recovery(gpu);
->  }
->
->  static void a8xx_sw_fuse_violation_irq(struct msm_gpu *gpu)
-> @@ -1204,11 +1201,8 @@ static void a8xx_sw_fuse_violation_irq(struct msm_=
-gpu *gpu)
->          * to legacy blending.
->          */
->         if (status & (A7XX_CX_MISC_SW_FUSE_VALUE_RAYTRACING |
-> -                     A7XX_CX_MISC_SW_FUSE_VALUE_LPAC)) {
-> -               timer_delete(&gpu->hangcheck_timer);
-> -
-> -               kthread_queue_work(gpu->worker, &gpu->recover_work);
-> -       }
-> +                     A7XX_CX_MISC_SW_FUSE_VALUE_LPAC))
-> +               msm_trigger_recovery(gpu);
->  }
->
->  irqreturn_t a8xx_irq(struct msm_gpu *gpu)
-> diff --git a/drivers/gpu/drm/msm/adreno/adreno_gpu.c b/drivers/gpu/drm/ms=
-m/adreno/adreno_gpu.c
-> index dadfe4c69438..9218fc567144 100644
-> --- a/drivers/gpu/drm/msm/adreno/adreno_gpu.c
-> +++ b/drivers/gpu/drm/msm/adreno/adreno_gpu.c
-> @@ -335,7 +335,8 @@ int adreno_fault_handler(struct msm_gpu *gpu, unsigne=
-d long iova, int flags,
->                 struct msm_gpu_fault_info fault_info =3D {};
->
->                 /* Turn off the hangcheck timer to keep it from bothering=
- us */
-> -               timer_delete(&gpu->hangcheck_timer);
-> +               for (int i =3D 0; i < gpu->nr_rings; i++)
-> +                       timer_delete(&gpu->rb[i]->hangcheck_timer);
->
->                 /* Let any concurrent GMU transactions know that the MMU =
-may be
->                  * blocked for a while and they should wait on us.
-> diff --git a/drivers/gpu/drm/msm/msm_gpu.c b/drivers/gpu/drm/msm/msm_gpu.=
-c
-> index 8ed395cc69f5..5232305de58a 100644
-> --- a/drivers/gpu/drm/msm/msm_gpu.c
-> +++ b/drivers/gpu/drm/msm/msm_gpu.c
-> @@ -467,7 +467,9 @@ static void recover_worker(struct kthread_work *work)
->         struct drm_device *dev =3D gpu->dev;
->         struct msm_drm_private *priv =3D dev->dev_private;
->         struct msm_gem_submit *submit;
-> -       struct msm_ringbuffer *cur_ring =3D gpu->funcs->active_ring(gpu);
-> +       struct msm_ringbuffer *cur_ring =3D gpu->hung_ring ?
-> +               gpu->hung_ring : gpu->funcs->active_ring(gpu);
-> +       gpu->hung_ring =3D NULL;
->         char *comm =3D NULL, *cmd =3D NULL;
->         unsigned int noreclaim_flag;
->         struct task_struct *task;
-> @@ -629,11 +631,11 @@ void msm_gpu_fault_crashstate_capture(struct msm_gp=
-u *gpu, struct msm_gpu_fault_
->         mutex_unlock(&gpu->lock);
->  }
->
-> -static void hangcheck_timer_reset(struct msm_gpu *gpu)
-> +static void hangcheck_ring_timer_reset(struct msm_gpu *gpu, struct msm_r=
-ingbuffer *ring)
->  {
->         struct msm_drm_private *priv =3D gpu->dev->dev_private;
-> -       mod_timer(&gpu->hangcheck_timer,
-> -                       round_jiffies_up(jiffies + msecs_to_jiffies(priv-=
->hangcheck_period)));
-> +       mod_timer(&ring->hangcheck_timer,
-> +                         round_jiffies_up(jiffies + msecs_to_jiffies(pri=
-v->hangcheck_period)));
->  }
->
->  static bool made_progress(struct msm_gpu *gpu, struct msm_ringbuffer *ri=
-ng)
-> @@ -651,11 +653,31 @@ static bool made_progress(struct msm_gpu *gpu, stru=
-ct msm_ringbuffer *ring)
->         return true;
->  }
->
-> -static void hangcheck_handler(struct timer_list *t)
-> +static bool check_ring_timeout(struct msm_ringbuffer *ring, unsigned lon=
-g timeout)
-> +{
-> +       struct msm_gpu *gpu =3D ring->gpu;
-> +       u64 start, end;
-> +
-> +       if (!gpu->funcs->get_ctx_timestamp)
-> +               return !made_progress(gpu, ring);
-> +
-> +       start =3D ring->memptrs->last_job_start_ctx;
-> +
-> +       if (gpu->funcs->get_ctx_timestamp(ring, &end))
-> +               end =3D ring->memptrs->last_active_ctxcycles;
-> +
-> +       if (end >=3D start)
-> +               return (end - start) > timeout;
-> +       else
-> +               return false;
-> +}
-> +
-> +static void hangcheck_worker(struct kthread_work *work)
->  {
-> -       struct msm_gpu *gpu =3D timer_container_of(gpu, t, hangcheck_time=
-r);
-> +       struct msm_ringbuffer *ring =3D container_of(work, struct msm_rin=
-gbuffer, hangcheck_work);
-> +       struct msm_gpu *gpu =3D ring->gpu;
-> +       struct msm_drm_private *priv =3D gpu->dev->dev_private;
->         struct drm_device *dev =3D gpu->dev;
-> -       struct msm_ringbuffer *ring =3D gpu->funcs->active_ring(gpu);
->         uint32_t fence =3D ring->memptrs->fence;
->
->         if (fence !=3D ring->hangcheck_fence) {
-> @@ -663,7 +685,7 @@ static void hangcheck_handler(struct timer_list *t)
->                 ring->hangcheck_fence =3D fence;
->                 ring->hangcheck_progress_retries =3D 0;
->         } else if (fence_before(fence, ring->fctx->last_fence) &&
-> -                       !made_progress(gpu, ring)) {
-> +                       check_ring_timeout(ring, priv->hangcheck_period *=
- 19200)) {
->                 /* no progress and not done.. hung! */
->                 ring->hangcheck_fence =3D fence;
->                 ring->hangcheck_progress_retries =3D 0;
-> @@ -674,17 +696,26 @@ static void hangcheck_handler(struct timer_list *t)
->                 DRM_DEV_ERROR(dev->dev, "%s:     submitted fence: %u\n",
->                                 gpu->name, ring->fctx->last_fence);
->
-> +               gpu->hung_ring =3D ring;
->                 kthread_queue_work(gpu->worker, &gpu->recover_work);
->         }
->
->         /* if still more pending work, reset the hangcheck timer: */
->         if (fence_after(ring->fctx->last_fence, ring->hangcheck_fence))
-> -               hangcheck_timer_reset(gpu);
-> +               hangcheck_ring_timer_reset(gpu, ring);
->
->         /* workaround for missing irq: */
->         msm_gpu_retire(gpu);
->  }
->
-> +static void hangcheck_handler(struct timer_list *t)
-> +{
-> +       struct msm_ringbuffer *ring =3D timer_container_of(ring, t, hangc=
-heck_timer);
-> +       struct msm_gpu *gpu =3D ring->gpu;
-> +
-> +       kthread_queue_work(gpu->worker, &ring->hangcheck_work);
-> +}
-> +
->  /*
->   * Cmdstream submission/retirement:
->   */
-> @@ -826,7 +857,7 @@ void msm_gpu_submit(struct msm_gpu *gpu, struct msm_g=
-em_submit *submit)
->         submit->ring->cur_ctx_seqno =3D submit->queue->ctx->seqno;
->
->         pm_runtime_put(&gpu->pdev->dev);
-> -       hangcheck_timer_reset(gpu);
-> +       hangcheck_ring_timer_reset(gpu, submit->ring);
->  }
->
->  /*
-> @@ -923,8 +954,6 @@ int msm_gpu_init(struct drm_device *drm, struct platf=
-orm_device *pdev,
->         if (funcs->progress)
->                 priv->hangcheck_period /=3D 2;
->
-> -       timer_setup(&gpu->hangcheck_timer, hangcheck_handler, 0);
-> -
->         /* Map registers: */
->         gpu->mmio =3D msm_ioremap(pdev, config->ioname);
->         if (IS_ERR(gpu->mmio)) {
-> @@ -1006,6 +1035,9 @@ int msm_gpu_init(struct drm_device *drm, struct pla=
-tform_device *pdev,
->                         goto fail;
->                 }
->
-> +               timer_setup(&gpu->rb[i]->hangcheck_timer, hangcheck_handl=
-er, 0);
-> +               kthread_init_work(&gpu->rb[i]->hangcheck_work, hangcheck_=
-worker);
-> +
->                 memptrs +=3D sizeof(struct msm_rbmemptrs);
->                 memptrs_iova +=3D sizeof(struct msm_rbmemptrs);
->         }
-> diff --git a/drivers/gpu/drm/msm/msm_gpu.h b/drivers/gpu/drm/msm/msm_gpu.=
-h
-> index e7912d2180a5..ae83e5059eea 100644
-> --- a/drivers/gpu/drm/msm/msm_gpu.h
-> +++ b/drivers/gpu/drm/msm/msm_gpu.h
-> @@ -101,6 +101,7 @@ struct msm_gpu_funcs {
->
->         /* Flush perfcntrs before reading (optional): */
->         void (*perfcntr_flush)(struct msm_gpu *gpu);
-> +       int (*get_ctx_timestamp)(struct msm_ringbuffer *ring, uint64_t *v=
-alue);
->  };
->
->  /* Additional state for iommu faults: */
-> @@ -249,6 +250,8 @@ struct msm_gpu {
->         /* work for handling GPU recovery: */
->         struct kthread_work recover_work;
->
-> +       struct msm_ringbuffer *hung_ring;
-> +
->         /** retire_event: notified when submits are retired: */
->         wait_queue_head_t retire_event;
->
-> @@ -816,6 +819,14 @@ static inline void msm_gpu_crashstate_put(struct msm=
-_gpu *gpu)
->         mutex_unlock(&gpu->lock);
->  }
->
-> +static inline void msm_trigger_recovery(struct msm_gpu *gpu)
-> +{
-> +       for (int i =3D 0; i < gpu->nr_rings; i++)
-> +               timer_delete(&gpu->rb[i]->hangcheck_timer);
-> +
-> +       kthread_queue_work(gpu->worker, &gpu->recover_work);
-> +}
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261205-sc8280xp-icc-d3cold-ba773c83e28a
 
-It would be nice to split out introduction of helpers like this into a
-separate patch to reduce the noise in the main patch
+Best regards,
+--  
+Xilin Wu <sophon@radxa.com>
 
-BR,
--R
-
-> +
->  void msm_gpu_fault_crashstate_capture(struct msm_gpu *gpu, struct msm_gp=
-u_fault_info *fault_info);
->
->  /*
-> diff --git a/drivers/gpu/drm/msm/msm_ringbuffer.h b/drivers/gpu/drm/msm/m=
-sm_ringbuffer.h
-> index 0bfb6b0f42fa..6209c2fd3e67 100644
-> --- a/drivers/gpu/drm/msm/msm_ringbuffer.h
-> +++ b/drivers/gpu/drm/msm/msm_ringbuffer.h
-> @@ -39,6 +39,9 @@ struct msm_rbmemptrs {
->         volatile u32 context_idr;
->
->         volatile u32 perfcntr_fence;
-> +
-> +       volatile u64 last_job_start_ctx;
-> +       volatile u64 last_active_ctxcycles;
->  };
->
->  struct msm_cp_state {
-> @@ -77,6 +80,13 @@ struct msm_ringbuffer {
->         uint64_t memptrs_iova;
->         struct msm_fence_context *fctx;
->
-> +       /* Hang and Inactivity Detection:
-> +        */
-> +       struct timer_list hangcheck_timer;
-> +
-> +       /* work for handling GPU hangcheck: */
-> +       struct kthread_work hangcheck_work;
-> +
->         /**
->          * hangcheck_progress_retries:
->          *
->
-> ---
-> base-commit: 446a86f7c96426b3f9f7d23d239c95cf9dd95ffe
-> change-id: 20250911-preemption_aware_hangcheck-8b9b3708efcc
->
-> Best regards,
-> --
-> Anna Maniscalco <anna.maniscalco2000@gmail.com>
->
