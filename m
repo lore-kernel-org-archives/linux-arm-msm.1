@@ -1,59 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796507692;
-	b=1rOMMJl05rIOculUqZl0R40JLWIFhav32CHGb0kKsI5tlnI4FUjhIGnyqzNtLSSjvbfC
-	 YaFf7OcPk0+w1VaH//a9pAIGsRRzoJz3Ewa5b9ia3Zx+nruWyZwv7PRFsHaDPII6tKcI3
-	 CDGOyRDhP4yfpXNFBPExEtWxIhCwIj2rS9L9qxCyH/NSlmPOEvJvLSjsZ3qlUkukRUnC4
-	 V9zh8jY8UOvIF+c1MtGONIslLBU4hj3q9o/rBexHTNX1F2omgUKNPmVVwy3lw3zzBUOIG
-	 YrwcGVrlAKoHhG81vBGpBtJmy/9x7CQ1CrorUUriwuXDXbAsrmW1Y95a9suAh1+8qKA==
+	t=1796508032;
+	b=5Cp5x54HrN0p2zeJX+Pbuidtyff8/s/5cJlrAbtliBxhN+VE+odhMj26fTceKR5bt8gd
+	 KIIq8aT9Oh/zIf/Nbe1FhbJ2Dkjx9YKrsemW5IgqWz+eZfF7jHTbZ6TRzmO1nYhzlv2uT
+	 ms7D/mnCuqdW54hsXFf2sQ4fJzcDoYteo0h19sCMNgd/4D2840iMS90yot9QBs6Kb10n2
+	 ttNmFQMwdxJIZK8jgEff4cbzHNHfgblcIAzQ/R7BKcqKvCuHbATKeDLtxOqOUmnjMvPEa
+	 YbL8YIDAJW4doHLqMO708tAwhTBZ7TIBz7YoE4dk5lSCGOujnreSDTljGQZWJxux5cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796507692;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=SMwxIJ4qcml5aZMsuA7ffL7Eb5o2IN4AQzek4247jr8=;
-	b=DfEdk8ckRXlCKieXm+p3tr0fLQZQn7A0cB81yVs2I5tvczG6Ymig0ltp2RD+s2c7f8Xl
-	 MNyujZB+WThXrewNsMuAsZecaSIfaca7ftE64bUB3C3qub4IR+1Yuoc2q9snzivdwkp1d
-	 ykM0PVqwuIhErCPWNA87Y5TpcSgy5EywdytvMht4itMLTZ9+PyZxhM/x0yScjuRrJOFsa
-	 LuAMquDsKuK8ybfPohp90GZT8ZNDhPCI07uU96XBOpbJSTnaGIcPiIVjByjCWyoQEK6bz
-	 1ofUN15ypiVOx4Q4pkC37DOJrV3LlFM63aR8gSCQQdm8sITA6vjurFsiA5nqsqsKfHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796508032;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=2lektZOEBPD2bs2dkycxBANEzJYm3LfpGhB0sV67wcQ=;
+	b=bNFRktFHqlT/P3lyiknQiXsY1xhua1umgKqR/QHHYkF2v0NRkLP+dBVBFiKv2B3nIXUR
+	 3wpBLg8q9H9PnJjxR5kNfaj4RLlK2XXPxiJd+dlmzkfXTN9b3vbe+wCwCN5xxevfC9HzH
+	 S5AxnIpotWcDtoFEn6C3lTaQWK/4DoaOG8UhrXHaegIDk0Epriu5ebcQ32zZsR4e7c8ZH
+	 BZw16+Tw5EunzcJe2C3gxR1Jl6kGUi13nZ54fJ7tJHah98LKVI+k/WGveAEaAK2+j25b0
+	 RXA8MDaPNk9byIaEnlR6C/4p5dMEKsXpjFAXg2w/lHQJXj1dzUL5AIEj/pvzghmt/3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+qvWwnO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r1Gn4PVk;
+	arc=none smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFB0C606A31F;
-	Sat,  5 Dec 2026 21:54:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 376E8606A31F
+	for <linux-arm-msm@vger.kernel.org>; Sat,  5 Dec 2026 22:00:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 376E8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+qvWwnO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2270E1F00A07;
-	Sat,  5 Dec 2026 21:54:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796507691;
-	bh=SMwxIJ4qcml5aZMsuA7ffL7Eb5o2IN4AQzek4247jr8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=f+qvWwnOo2IpnrKp+qM6Y4m6unPCW4WMm3dfMQbmYe7t8HUMtRMO7x8InwlIIvk6R
-	 tE+PnvOvgzvLQShZEtVsb6xoP7k1MaNNpg33g7iflClVxwy4caoJWS8q6VV53iG6fQ
-	 A6IAqP84VcJbv79nBHnz5ogta2qMUJc6JSJOwsxlpRqFFbzHFejm+qLz+f6DiThZPA
-	 rQvim7sIg0rCvKcITV2XY4eZqGFP74ISMLZWGQWUVha94gS+KpAfGrhAaEYCEDl1LS
-	 ZlD6kUWkqAlbshefWrRrpWfUvLBQOHQckMWbMp6hkRrZJH/dvImL5sWtgU1SEDz+us
-	 JxgMqgQi8U3Gw==
-Subject: Re: [PATCH net v2] net: qrtr: smd: hold packets that arrive before
- probe has finished
-From: netdev-bot+sashiko@kernel.org
-To: gabin278@gmail.com
-Cc: mani@kernel.org, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, andersson@kernel.org,
- netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org
-Date: Sat, 05 Dec 2026 21:54:50 +0000
-Message-ID: <179650769062.3148.8280707500727880191@kernel.org>
-In-Reply-To: <20261204210624.535124-1-gabin278@gmail.com>
-References: <20261204210624.535124-1-gabin278@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r1Gn4PVk
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b887ca9f5cso3040938a12.0
+        for <linux-arm-msm@vger.kernel.org>; Sat, 05 Dec 2026 14:00:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796508030; x=1797112830; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=2lektZOEBPD2bs2dkycxBANEzJYm3LfpGhB0sV67wcQ=;
+        b=r1Gn4PVkCHmx0zLa70E7P8fGj6LsRPkYORqTEPR2J8bDO/bZH0y55sKWG98pNRuhPw
+         quZUOhrYyq7Ir/izEwrpOrOt5DptbywRZ6H3xeMl1YX10b4bc3m124GObiGNiFAwezim
+         IzS7K5DhbuwXI782fWRmOUvWzGkRulBPKWzatoLPykLEnf7xAhbfpxJWLJi84gjPC5SD
+         DEwcetFOh8/qlQjMCa2MzaVpjiC3QDoX5IJGbU+oCK9knRjYZ1Lt3mC9UQGlc57GZDng
+         w+52q06CjLQ8WeG81MQ67rlo5s5RQHOykcA5Lwg+O14F7BvnQ8Pps+mRKDrLYoswm5Jj
+         pwQA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796508030; x=1797112830;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=2lektZOEBPD2bs2dkycxBANEzJYm3LfpGhB0sV67wcQ=;
+        b=TnfW/FVrtyn7lDn4khQyQir+blvQxHr9keKMZ1meWHAsJsI5dIdTSE6NVsnBdaToWe
+         Bz1vFQjAEAt/3R7/rDmpRkXhRC3lZ9X/TOm9QW4FxR73JTzCMDS4faao+W7DRXNK6Hhm
+         jdYCExPxCHkcnlRK1zh6rtcO2eOB/4HUID+jOAoeLlnHM335k5AU2Hh9fKLzHC+2JAxF
+         /wEIqJ9OmyGlvSXFcIblzCbZxAXtUyySZiXp8Jb8C6ajMC8sSvxwJMZJYa7YiB4mS30H
+         fiuUztRU3WHV+pHC0qE/KyXDBuV95U7ZURdfC5wziYJtvwEieaADD1QEpePjZVgfigxF
+         elKQ==
+X-Gm-Message-State: AB4q+uEsJSCW4uw3HSzr7TlPodKM5SVFPovcQ0A8kviK8phvu97i/x2C
+	ULuVWBU6QhzQ4L8UVoqAEtOqPFtQuuLPUDzCy3SsC1wKlizGJcd34f/8hZ/t/ciR
+X-Gm-Gg: AZFdTZe7MdRSOTGwfyBGYxldBlBDXfzkAPTHBku01HjjWTpCVnni+Mge2AuE0sBKXxW
+	8I44iloIdVCoRMisrYEPF0SYMGsCNi+/Kjmn4aCURAGZbQqIPh/efL7tZnV3uOaimutPBQRxxqC
+	jwKdR0qpo7PCuDW63hAlepoo4naETV3hURVpQfJhsOad6eU0IZvezRe9bcK8A6Z8bzqYqCUcKME
+	xY1drtAjq1U3zeCxgi0ODNUTNuBlsX6VWYTahVlnLeLfl1Ut2mLpYu5PCNgQeBY/3OpU7h5uP7w
+	9EdhAsRfEkzHJy4y4IoszR+OVARNaWSf53gB8Ae7tYp8KLWlkBv2lahaLSZ1hSVWLiWmj7Lh9aF
+	5oA7KGZEGkqPGi/8W+gCItO8EcY3XEr5GueZnVNpCAWM3aH/vbd+xn/fVh84c6zS4LZmSBzwmOB
+	KsSqrrK/9Nf4t5VZQYwDeH+4jz57hUXfp8UpdZOxZvL4eVqQhTN3E1yQSpzqILztpo3oihDg+71
+	p/o29iYux1H+YnhU/nmK9m5A/CagXQp3s3faEfnLttIQm9BVCExonON6BTpPv02x7VdcIUZUT0F
+	YlDMOSrhItfOF8Kv4eyyhKtvAen8xC1YG4m8F1D4neE=
+X-Received: by 2002:a05:6402:2411:b0:6b5:9731:90fa with SMTP id 4fb4d7f45d1cf-6bcc04e400amr3434322a12.6.1796508030457;
+        Sat, 05 Dec 2026 14:00:30 -0800 (PST)
+Received: from crispy-cucumber.local ([79.133.247.80])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbfa4343sm2173842a12.6.2026.12.05.14.00.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 14:00:30 -0800 (PST)
+From: Erikas Bitovtas <erikas99876@gmail.com>
+Date: Sun, 06 Dec 2026 00:00:23 +0200
+Subject: [PATCH] arm64: dts: qcom: sm7125-samsung: enable remoteprocs
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -63,211 +89,142 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261206-sm7125-samsung-remoteprocs-v1-1-0388e5483ecd@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBBG4auUWRtIgk3Rq4iLGH/rCEnKTFuE0
+ rsbdfX4Nm8jhTCUzt1GgpWVa2lwh47SM5YRhu/N5K0PztveaB6cb4lZlzIaQa4zJqlJjYt2OIX
+ UW4QjtcEkePD7N79c/9bl9kKav0fa9w+YGsA0fgAAAA==
+X-Change-ID: 20261205-sm7125-samsung-remoteprocs-1a0796c50e64
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org, 
+ Erikas Bitovtas <erikas99876@gmail.com>
+X-Mailer: b4 0.15.2
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Enable ADSP, IPA, MPSS remoteproc nodes for Samsung Galaxy A52 and
+A72, and list firmwares needed for them.
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
+Signed-off-by: Erikas Bitovtas <erikas99876@gmail.com>
+---
+List firmware files needed for ADSP, MPSS, IPA firmwares, as well as
+reserved memory in the common tree, and enable remoteprocs and Venus
+video decoder in Samsung Galaxy A52 and A72.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+These devices also include a compute DSP, however, it is not yet
+supported in SC7180 (and therefore SM7125) upstream. Once support is
+added, CDSP can be enabled.
 
-- [Medium] On SMD, this patch adds a way to lose a packet permanently,
-  and that packet can be the remote's HELLO.
-- [Low] The posted/dropped counts that qcom_smd_qrtr_post_held() reports
-  are wrong.
+Hexagonrpcd functionality requires "qcom,non-secure-domain" property
+defined for ADSP fastrpc channel, it is currently missing in SC7180.
+Other than that, all remoteprocs launch successfully.
+---
+ arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts   | 22 ++++++++++++++++++++++
+ arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts   | 22 ++++++++++++++++++++++
+ .../arm64/boot/dts/qcom/sm7125-samsung-common.dtsi |  8 ++++++++
+ 3 files changed, 52 insertions(+)
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but there is a
-  NULL dereference or use-after-free in the unbind window.
+diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts b/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
+index ecba5be8164e..bf25cc15c050 100644
+--- a/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
++++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
+@@ -15,6 +15,28 @@ / {
+ 	qcom,board-id = <0x22 0x6>;
+ };
+ 
++&ipa {
++	firmware-name = "qcom/sm7125/Samsung/a52q/ipa_fws.mbn";
++
++	status = "okay";
++};
++
++&remoteproc_adsp {
++	firmware-name = "qcom/sm7125/Samsung/a52q/adsp.mbn";
++
++	status = "okay";
++};
++
++&remoteproc_mpss {
++	firmware-name = "qcom/sm7125/Samsung/a52q/modem.mbn";
++
++	status = "okay";
++};
++
+ &rmtfs_mem {
+ 	reg = <0x0 0xf4f00000 0x0 0x202000>;
+ };
++
++&venus {
++	firmware-name = "qcom/sm7125/Samsung/a52q/venus.mbn";
++};
+diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts b/arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts
+index f18d03de1585..050a9b608e91 100644
+--- a/arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts
++++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts
+@@ -15,6 +15,28 @@ / {
+ 	qcom,board-id = <0x22 0x5>;
+ };
+ 
++&ipa {
++	firmware-name = "qcom/sm7125/Samsung/a72q/ipa_fws.mbn";
++
++	status = "okay";
++};
++
++&remoteproc_adsp {
++	firmware-name = "qcom/sm7125/Samsung/a72q/adsp.mbn";
++
++	status = "okay";
++};
++
++&remoteproc_mpss {
++	firmware-name = "qcom/sm7125/Samsung/a72q/modem.mbn";
++
++	status = "okay";
++};
++
+ &rmtfs_mem {
+ 	reg = <0x0 0xf3700000 0x0 0x202000>;
+ };
++
++&venus {
++	firmware-name = "qcom/sm7125/Samsung/a72q/venus.mbn";
++};
+diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi b/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
+index 59ef4921f31e..d432a49d44ea 100644
+--- a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
+@@ -379,6 +379,10 @@ &dispcc {
+ 	status = "disabled";
+ };
+ 
++&ipa {
++	memory-region = <&ipa_fw_mem>;
++};
++
+ &pm6150l_gpios {
+ 	key_vol_up_default: key-vol-up-default-state {
+ 		pins = "gpio8";
+@@ -421,6 +425,10 @@ &qfprom {
+ 	vcc-supply = <&vreg_l11a_1p8>;
+ };
+ 
++&remoteproc_adsp {
++	memory-region = <&adsp_mem>;
++};
++
+ &sdhc_2 {
+ 	vmmc-supply = <&vreg_l9c_2p95>;
+ 	vqmmc-supply = <&vreg_l6c_3p0>;
 
---
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261205-sm7125-samsung-remoteprocs-1a0796c50e64
 
-net: qrtr: smd: hold packets that arrive before probe has finished
+Best regards,
+--  
+Erikas Bitovtas <erikas99876@gmail.com>
 
-Packets can arrive on the IPCRTR channel before qcom_smd_qrtr_probe() has
-set the driver data. This patch keeps those packets in a skb queue managed
-by devres, with a cap of 32. Once the endpoint is registered, probe posts
-the held packets and then publishes the driver data, both under one global
-spinlock.
-
-> diff --git a/net/qrtr/smd.c b/net/qrtr/smd.c
-> index 8b30b8275a2d9..f7b1fa340b790 100644
-> --- a/net/qrtr/smd.c
-> +++ b/net/qrtr/smd.c
-
-[ ... ]
-
-> @@ -36,6 +56,100 @@ static int qcom_smd_qrtr_callback(struct rpmsg_device *rpdev,
->  	return rc;
->  }
->  
-> +static int qcom_smd_qrtr_hold(struct rpmsg_device *rpdev, void *data, int len)
-> +{
-
-[ ... ]
-
-> +	skb = alloc_skb(len, GFP_ATOMIC);
-> +	if (!skb) {
-> +		rc = -ENOMEM;
-> +		goto out;
-> +	}
-> +	skb_put_data(skb, data, len);
-> +	__skb_queue_tail(held, skb);
-> +
-> +out:
-> +	spin_unlock_irqrestore(&qrtr_smd_held_lock, flags);
-> +
-> +	return rc;
-> +}
-> +
-> +/* Post the packets held during probe, then publish @qdev so the callback
-> + * posts directly. Both happen under the lock, so held packets are posted
-> + * before any packet that arrives later.
-> + */
-> +static void qcom_smd_qrtr_post_held(struct rpmsg_device *rpdev,
-> +				    struct qrtr_smd_dev *qdev,
-> +				    unsigned int *posted, unsigned int *dropped)
-> +{
-
-[ ... ]
-
-> +	held = devres_find(&rpdev->dev, qcom_smd_qrtr_held_release, NULL, NULL);
-> +	if (held) {
-> +		while ((skb = __skb_dequeue(held))) {
-> +			rc = qcom_smd_qrtr_post(qdev, skb->data, skb->len);
-> +			if (rc) {
-> +				kfree_skb(skb);
-> +				(*dropped)++;
-
-[Severity: Medium]
-On SMD, can this lose a held packet for good? That packet could be the
-remote's HELLO.
-
-Before this patch, a packet that arrived before probe finished got
--EAGAIN. qcom_smd_channel_recv_single() in drivers/rpmsg/qcom_smd.c then
-left it in the FIFO:
-
-	ret = ept->cb(ept->rpdev, ptr, len, ept->priv, RPMSG_ADDR_ANY);
-	if (ret < 0)
-		return ret;
-
-	/* Only forward the tail if the client consumed the data */
-	qcom_smd_channel_advance(channel, len);
-
-SMD would read the packet again later. The same happened when
-qrtr_endpoint_post() itself failed with -ENOMEM.
-
-Now qcom_smd_qrtr_hold() copies the packet and returns 0, so SMD moves
-the tail past it.
-
-In this loop, qrtr_endpoint_post() allocates with
-__netdev_alloc_skb(NULL, len, GFP_ATOMIC | __GFP_NOWARN) while
-qrtr_smd_held_lock is held with IRQs off. If that allocation fails, it
-returns -ENOMEM, the skb is freed here, and nothing retries it.
-
-The commit message says a held packet that can't be passed on "is dropped
-with a warning". Before this patch, though, the SMD transport could not
-lose a packet this way, and the commit message itself says that losing the
-HELLO crashes the modem.
-
-Could the SMD retry behaviour be kept for this case?
-
-> +			} else {
-> +				consume_skb(skb);
-> +				(*posted)++;
-
-[Severity: Low]
-Are these posted/dropped counts accurate? qcom_smd_qrtr_post() turns
-every -EINVAL from qrtr_endpoint_post() into 0:
-
-	rc = qrtr_endpoint_post(&qdev->ep, data, len);
-	if (rc == -EINVAL) {
-		dev_err(qdev->dev, "invalid ipcrouter packet\n");
-		/* return 0 to let smd drop the packet */
-		rc = 0;
-	}
-
-qrtr_endpoint_post() returns -EINVAL from its err: path after freeing the
-skb. It takes that path for a malformed header, when no socket is bound to
-the destination port, and when sock_queue_rcv_skb() fails:
-
-	ipc = qrtr_port_lookup(cb->dst_port);
-	if (!ipc)
-		goto err;
-	...
-err:
-	kfree_skb(skb);
-	return -EINVAL;
-
-This loop counts those discarded packets as posted. The new dev_warn() in
-qcom_smd_qrtr_probe() therefore counts only -ENOMEM drops, and the dev_dbg()
-summary can report a lost HELLO as posted.
-
-The "return 0 to let smd drop the packet" comment also no longer fits this
-caller, because nothing is returned to SMD for held packets.
-
-> +			}
-> +		}
-> +	}
-> +
-> +	dev_set_drvdata(&rpdev->dev, qdev);
-> +
-> +	spin_unlock_irqrestore(&qrtr_smd_held_lock, flags);
-> +}
-> +
-> +/* from smd to qrtr */
-> +static int qcom_smd_qrtr_callback(struct rpmsg_device *rpdev,
-> +				  void *data, int len, void *priv, u32 addr)
-> +{
-> +	struct qrtr_smd_dev *qdev = dev_get_drvdata(&rpdev->dev);
-> +
-> +	if (!qdev)
-> +		return qcom_smd_qrtr_hold(rpdev, data, len);
-> +
-> +	return qcom_smd_qrtr_post(qdev, data, len);
-> +}
-
-[Severity: High]
-This is a pre-existing issue, not one introduced by this patch. Can this
-callback run against a released qrtr node during unbind?
-
-rpmsg_dev_remove() calls the driver's remove() before it destroys the
-endpoint:
-
-	if (rpdrv->remove)
-		rpdrv->remove(rpdev);
-
-	if (rpdev->ept)
-		rpmsg_destroy_ept(rpdev->ept);
-
-qcom_smd_qrtr_remove() unregisters the endpoint before it clears the
-driver data:
-
-	qrtr_endpoint_unregister(&qdev->ep);
-
-	dev_set_drvdata(&rpdev->dev, NULL);
-
-qrtr_endpoint_unregister() ends with qrtr_node_release(node), which can
-free the node, and then sets ep->node = NULL. A packet that arrives in
-this window still sees a non-NULL qdev here and goes through:
-
-qcom_smd_qrtr_callback()
-  qcom_smd_qrtr_post()
-    qrtr_endpoint_post()
-      qrtr_node_assign(ep->node, ...)
-        radix_tree_insert(&qrtr_nodes, nid, node);
-
-With a NULL node, this oopses on node->nid. With a freed node, a dangling
-pointer ends up in the global qrtr_nodes radix tree.
-
-The notes below the commit message mention this ordering problem and
-promise a separate fix. Could that fix use the new qrtr_smd_held_lock to
-order clearing the driver data against the callback, before
-qrtr_endpoint_unregister() is called?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204210624.535124-1-gabin278%40gmail.com
