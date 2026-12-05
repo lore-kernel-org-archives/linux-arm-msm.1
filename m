@@ -1,101 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796431789;
-	b=5L/QH8YSQbO7ZwgVGIzwwSj2fJ+keN/6rHw6qSP6d+TTxVd5jlanaZtvkC9eTKDqOT7s
-	 /mtr/ttSjDw4WDvlLvetzLW42NvO7hjjPiQUkEMt31RUWWzlQKHK2WAy6jdT6ebJCv5zi
-	 rqYaTNbsACukMf9qyTGBJsTCNsmj7uucV04fAtzGXEnLgrLTswYYDA7+nM12mAXOMYlMj
-	 fy+ZLB+euT8MM4PbzvIPXJiC3B8uMMFxrmrtGYlB50KXtQv9NE+naVis7YK6bsBCXvwe2
-	 Ppz8rHkwY8n/2ccZKfpwYpGAxiuJf60U+Kv5g/xkjp432L0Z4WF8IRmTObvkG+Ks/FQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796431789;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=SC+a+SN/QJldEgGlB3s9L4kzvlpxflZsPFJdRnuDZDk=;
-	b=2vj/vouhqCHeGoVSp4ree724cMlCvfQG44HUxRQ6nQKp2tHbzfo3q05qjv3nFeC2RBlI
-	 2qVSFddhu4qcXRVJUfnmL/j5B4IrzeNyMp8l2FN+AsKqIxgz4hhde6mswkYlamdxD++dF
-	 Uy16eMRV52dinjUlsylWfX/vT0AhzdWSYTuBEuEotM2gNYWqGRBXMoBxSy9s2o/WKsRB7
-	 SB/VTppL1IXEY7Xe9XN5/Kk+zGdb18qWRCPwCygC9TlvoaRTw7yrBM/r3rMagC7TmLrsm
-	 ys1M6w+0lXZT9K80pw1UODLrg3t/zNedpDJcZs+QWlV7ZV5o7NojNS2RAOXwgIzVTMw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bL1lh9lp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.189
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796433475;
+	b=4W/x8eok87XnPGdo+/Qp0SNkHY084IbX5GyAEZGuDQ/ax2jsALh7uRTJ9ntxWh7yqkNH
+	 hK24emgGNTtZwW+DWymUJmzTV1xepWolwRFENuEEflIqZ65QxnEnZuYDxMTbhz6n3+esA
+	 2cdv2tKhpz6EKAafd89TTbg6PlK7z4q0E0AEJYRf91ya6/Tu3UaWxyjOqVGZ+X5zJMiaR
+	 1JJfv/5mzLI8NA+YC5vbwce79ff0FJyVOUPvMMHAKLwPOw0er2J/WQAZOyt806P2iMmPw
+	 Ificzv6BSMk16AujD+a8v6LoMG+ckjk6mNiSIOtzZAaJHhX9Irg84Y6UCGMPfRdAxOA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796433475;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=oBf3/ZJS2bIWQLo91xr/5zBLMlmh4Oo56KGeUrc7wcI=;
+	b=HhKnBTMxL/oQSdL+tagzp/NAsxuIijxHY5Mm7ryd+j30vlz2nD5Y29y56ALwnmoMXVMe
+	 NyQPbd3/BO0Oo7iHc53hDyD4n7Z31isHnk6h4Z0V9J8ZSaDgFEaBYdSwptm0RuQClS3ZS
+	 HyxWu7o3SCeblQedVH66Qyb5jestwlGfdlQqX/lPK6NTqUwwl9uY8HJ3aqK2a07GYbU35
+	 0ipi8bQg1k79ORf/k8LfF5acQEoQ2Kdxpamx5DUdELKPFT+OL/QMcC81oCshi9f0zYJ4P
+	 vj/o130OB+MY89PyPcWwuaDiu8got16nkZxHwAmmfSomMTduh/hOsLaZIXf3wmCNqeA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=packett.cool;
+	spf=pass smtp.mailfrom=packett.cool;
+	dkim=pass header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=Xqkp76Ik;
+	arc=none smtp.remote-ip=95.215.58.189
+Received: from mta1.migadu.com (out-189.mta1.migadu.com [95.215.58.189])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98E11606A322
-	for <linux-arm-msm@vger.kernel.org>; Sat,  5 Dec 2026 00:49:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98E11606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6B32606A32C
+	for <linux-arm-msm@vger.kernel.org>; Sat,  5 Dec 2026 01:17:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6B32606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=packett.cool
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=packett.cool
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bL1lh9lp
-Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-5430f70c827so18132581cf.2
-        for <linux-arm-msm@vger.kernel.org>; Fri, 04 Dec 2026 16:49:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796431788; cv=none;
-        d=google.com; s=arc-20260327;
-        b=EF83D9Q1BC9yCwN0QHkfCt1rL7KYeDuWLl2v4Nxbat8nscfgFclc/BxcLlde9qGqln
-         UPvjL+kZxUNnvJUXxaikvNXrzVQuqfbZtOZyyMwnt12Hsr++HjnTmknz592A30qLsW+M
-         RZEW+P78KNERNOueRcvfO6CladM3M79pDfVPJSL1ZO5BWC9IOvc/rt72ws1eZB9HndAO
-         bu6UNSQpcKuzkMU2WrvZA8ldxZGDrZu7aoZPXrSbYJqs5gwRSSLOplLk8nIbRzY6nJvo
-         IAQN+R6r/wI7abxbMIaK0MXikqEnam0kci+s9p/lmzEH+A3dRyAlPX5FPFaEsyKKeJhr
-         Wuzg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=SC+a+SN/QJldEgGlB3s9L4kzvlpxflZsPFJdRnuDZDk=;
-        fh=6r/OahAxfqQyx3ge3j21EQh7YBRw8L0YzQt2ly8N5wQ=;
-        b=RK8l37x+dbdkHPitOkLxyZjj8xVRI4Y/L6mLUGSxDLOBAxuUiNI/UOgghqFWFozdLb
-         LvngW5n63isN1iKd6NEaqZVNVB9BrqkWJBHnhRriv6cO1M8GEo3rwrBVQLtWamSJq6br
-         UIvqITFC/btTXYYv/iKNBKQAWPoLaN9/E7mUEzSLMaSJFcdUfWe14BdhLK8E+rIdBL8B
-         cN8uCFKAKSOgIABFk4aSjPNNU+7QvLL1n+xVW2vy6Q6wARLf081pSLzv5b1X5tK4LS85
-         J1KUx6GGaJWOROsP72+OCUj8YoREc32oDYagzrO1iY02HqjrA3ixtQMebJgeBUo17IaV
-         25hw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796431788; x=1797036588; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SC+a+SN/QJldEgGlB3s9L4kzvlpxflZsPFJdRnuDZDk=;
-        b=bL1lh9lpc3sDvBe0PZLc2m1oNm7Cz+22SoQrOuHApTGFNNWCYSY4Elxn1wPDgKLvIX
-         BYIsvHtd4ItuQS8Qn8z4SZ8lQOZaOp6zOeGcxuSZPjjLS9I//kzyE6gCVOSOD6KTBeCS
-         Yt4CIw/hrC6FmxsUJq9s1CORqQ6DHvLz8EbtL6uNZ+sjGGy89N5xarXbRPu42I5TxKvW
-         xCawez6ltmnvE51UFKP1f+2zsYGKhMAsHnTib7NTmplwBTmaGea7Bvp25JooYJzqT5NM
-         FJBGCMHsKAd3u19mEfDQGOaoFZ3PRYZXqAniBFrz78gp2PCPOOyWk1PDznU8ZtJ9HGRc
-         Nt9g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796431788; x=1797036588;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SC+a+SN/QJldEgGlB3s9L4kzvlpxflZsPFJdRnuDZDk=;
-        b=1CL5bBV4exgfrXP4/hGytbgMC1z9elvCvJ+ZZEkYnY3qEpYVgoDWXJOfs+r2SfHk1j
-         asc9NdUyK1Uz7r3HKvdIQ43LAFUkyV/GYJ95dymVYH/WbPc0iTP5vbNFPBtreBegyO6D
-         S3WB2IiQXJF+gry7/Iw+rLD3LNoAaUnWKEA2Hs11JgUWjHlC5rTd8KcYUHX45DlNFWSF
-         kZMe4O7TyojKyHIOOKj5RMMMU979cOZnpk1IXSBUd5w0B9ZW2tVPsT5PuTjKDw/9+2wA
-         15V8S6UVJMcbIIF+k1qX06gfPOQYKBcjod1ZiFJHxiGt3RBL6Yl/MdJ6d1uInsHchQmp
-         sjcw==
-X-Forwarded-Encrypted: i=1; AL+hErGz4RhNArGj7VsSK3Kcmiggf0JmTK2DjF81HmvLynj28esP1+FKANB6ehR8EXT2tR06JPFRJB06ITZFtN/5@vger.kernel.org
-X-Gm-Message-State: APuU4Z/66L1FwL+H77W6v0afEReWWhQx+kuZeYbAUI853c1hwHDgys00
-	/Wpo6MFU9tbXBFp6BnMrhq5+Ih735HwvnIsN45ugdWI3Gq4Pw2Hv6As0fcLUcY9kn+Gog1LjRpw
-	riPrMNhyD2zEJCBJnFMJ8CGunff+3uvo=
-X-Gm-Gg: AZFdTZfoZ13iQxdBYiJfeMYVSQcC2mFZFxPTmVumkniLXo39TN/Q3XmfLX+7rhH98dL
-	zFw6wq9ZrkmbJTKJX/joRH/u4wAkmPGBbTMgDsS64kgEDzshyYBDWH3xliqmoqpM57u4GbgqplV
-	ZwycSqgxgh+wSWgLpoNdb329aMlRX/60G7n4bYXb91jmwlTvuQbQkA6uIQR28iHD7Tuf09uosTi
-	0EWGnMSWq34RDvmaNgwcIN8q7qtXyJFOJnuPO1V9KjIWBIHrCkFg7CivfmVc3xvmX91QUydwIx9
-	JkL9pll6fqt5TXx4fGOweCQf7i6xOzZYiHrjBDb93KkQivVHjLLgz1yTFtuPavZ8+XN3XzN6i3o
-	sbMPYHGVpJ2vFPCeDnwYUSVx67dGcbpmKIYn5eA4vzaKgZ+0oiMruDhtL74MoNbpgM2aQ62Xs4R
-	m7VViy
-X-Received: by 2002:a05:622a:1a89:b0:55c:ec48:1999 with SMTP id
- d75a77b69052e-55e38d72068mr69258111cf.58.1796431788424; Fri, 04 Dec 2026
- 16:49:48 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=Xqkp76Ik
+X-Envelope-To: linux-arm-msm@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=CFqrh0kF9ju5xN+8pVQM2Bp2h9GZDpbZRqX/Cjrq0LI=;
+ c=simple/simple; d=packett.cool;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796433471; v=1; x=1797038271;
+ b=Xqkp76Ik52qtb/yQSUYvoURLBuvDvFQBd0oVzQNxqLV+eRy0MG4SYZT8Pa0n2EeHqaHLdz9Y
+ g0VnGqAX0shekI76KcKHi/F2wa2p5rWsvIR+YgPuNaqd6aMyjS4n+ccr+woH+huFcgqrUXVFX4D
+ AjIs44s5ilfg5LE3G38m0nzO4W4rhUfqnabacR/Yv+Tc9o8RvXGQL131pokyawfLh0zdy2HPv2S
+ G2WGBslBb3tm6Lu6oO+hxc3yqBIeDWlgehLfzf83UyfD3xUIFYfQjSvYgSGU5sK0ImpX14mIXW7
+ tlL/gkrqv3rvGFDEs6Nu9pKOtduqdmpBG3GDQCgxiKuZw==
+X-Envelope-To: linux-arm-msm@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e16d714feb9e5a35;
+	Sat, 05 Dec 2026 01:17:51 +0000
+X-Mizu-Trace-ID: e16d714feb9e5a35
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <f9c9cd33-ba1b-4e77-98d1-1b0ee6cf644f@packett.cool>
+Date: Fri, 4 Dec 2026 22:17:43 -0300
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -105,69 +60,76 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204235141.1264368-1-kelvmod@gmail.com> <p0Y8QxcKC-gxVlneR1jKaKMPDog5OPuZQ2r653WspVHIiwH01XYPNyReG_nC-4u7BLxCC85vUf41d-5UMYdBdg==@protonmail.internalid>
- <20261204235141.1264368-2-kelvmod@gmail.com> <2f0f7621-3f38-4836-82a1-1340f59224ec@kernel.org>
-In-Reply-To: <2f0f7621-3f38-4836-82a1-1340f59224ec@kernel.org>
-From: Kel Modderman <kelvmod@gmail.com>
-Date: Sat, 5 Dec 2026 10:49:11 +1000
-X-Gm-Features: Aa3M54qI-DN8ht7fdNvMwpK28t9RPYGNRUQ4YsvGPLnRb4-k61_I8mlfDzW3Ugw
-Message-ID: <CAFcu4Sbys77t8KmKxTiCcF7ziJ7jHFADAV-uvESJRSnOg5OADA@mail.gmail.com>
-Subject: Re: [PATCH 1/2] media: iris: Skip the IOVA reservation when the range
- is already reserved
-To: "Bryan O'Donoghue" <bod@kernel.org>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
-	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, Abhinav Kumar <abhinav.kumar@linux.dev>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Vishnu Reddy <busanna.reddy@oss.qualcomm.com>, 
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, linux-media@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC DNM PATCH 00/15] Qualcomm USB4 host router
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
+Cc: Birk Skyum <birk.skyum@pm.me>, Mika Westerberg <westeri@kernel.org>,
+ linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org
+References: <20261124-topic-next-20261116-fsm-mvp-v1-0-a9b45c69cd38@oss.qualcomm.com>
+ <20261201062155.1264654-1-felipe.infante.de.castro@gmail.com>
+ <39a8f015-48b0-4841-aea0-94945b8934da@oss.qualcomm.com>
+Content-Language: en-US
+From: Val Packett <val@packett.cool>
+In-Reply-To: <39a8f015-48b0-4841-aea0-94945b8934da@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Cheers Bryan,
 
-Thank you. I understand your position; and mine is that the upstream
-device tree, when configured outside of the manufacturers firmware,
-leaves me without a working display for now. I'll try to nudge radxa
-on the device tree issue and hope for the best.
+On 12/1/26 12:35 PM, Konrad Dybcio wrote:
+> On 12/1/26 7:21 AM, Felipe Infante de Castro wrote:
+>> On Tue, Nov 24, 2026 at 09:01:29PM +0100, Konrad Dybcio wrote:
+>>> Said state machine is an attempt to tame the delicate clock setup,
+>>> which if we don't get perfectly right results in the machine hard-
+>>> crashing. More on that in the big comment at the top of the driver.
+>> Hi Konrad,
+>>
+>> One data point on that from Hamoa, in case it is useful when the driver
+>> gets there.
+>>
+>> On a Surface Laptop 7 15" (x1e80100-microsoft-romulus15) the SoC resets
+>> about 50 ms after the host router's USB3 adapter is enabled (2 of 2
+>> runs, either port) unless the router's USB pipe clock has a vote:
+>> GCC_USB4_0_PHY_USB_PIPE_CLK (0x9f0a4) and GCC_USB4_1_PHY_USB_PIPE_CLK
+>> (0x2b0a4). With dwc3-qcom bound and awake their CLK_OFF bit is already
+>> clear while the enable bit is still 0, so the status alone looks fine.
+>> Voting for the clock before the USB3 path is enabled removes the reset
+>> on both ports.
+> Some clocks have hardware controls + the status reporting on pipe-
+> derived clocks is sometimes hit and miss
+>
+>> This is on an out-of-tree stack (Jim Martin's Glymur driver extended to
+>> X1E80100), not on your series, so take it as a hardware observation
+>> only. USB3 and PCIe tunnels both run on that stack on this laptop.
+>>
+>> [..]
+>>> It requires
+>>> loadable firmware which will be posted to linux-firmware soon.
+>> Will that include the Hamoa router firmware, or Glymur only for now?
+> Both are now merged in linux-firmware.
+Yay!
+>> I can test on this laptop (two USB4 ports, PS8830 retimers) whenever a
+>> version of the series covers Hamoa, and report back.
+> I have the exact same laptop at hand, but I'll gladly accept your
+> testing when that's ready!
 
-Thanks, Kel
+FWIW, I've been testing the unholy combination of this series + my own 
+hamoa dts definitions + temporary PCIe RC driver from the early 
+unofficial slop attempts + my modifications to this series to manage 
+that thing's lifecycle:
 
-On Sat, 5 Dec 2026 at 10:10, Bryan O'Donoghue <bod@kernel.org> wrote:
->
-> On 04/12/2026 23:51, Kel Modderman wrote:
-> > "iommu-addresses" reserved-memory node, as the firmware device tree of
-> > the Radxa Dragon Q6A does.
->
-> Not in upstream.
->
-> grep iommu-addresses * -r
->
-> arch/arm64/boot/dts/exynos/exynos7870-on7xelte.dts:                     i=
-ommu-addresses =3D
-> <&decon 0x67000000 (1080 * 1920 * 4)>;
-> arch/arm64/boot/dts/exynos/exynos7870-a2corelte.dts:                    i=
-ommu-addresses =3D
-> <&decon 0x67000000 (540 * 960 * 4)>;
-> arch/arm64/boot/dts/exynos/exynos7870-j6lte.dts:                        i=
-ommu-addresses =3D
-> <&decon 0x67000000 (720 * 1480 * 4)>;
-> drivers/iommu/of_iommu.c:               maps =3D of_get_property(it.node,
-> "iommu-addresses", &size);
->
-> #( 12/05/26@12:08 )( deckard@sagittarius-a
-> ):~/Development/qualcomm/qlt-kernel@linux-7.4-rc1-ife-v2=E2=9C=97=E2=9C=
-=97=E2=9C=97
->     git show HEAD~9
-> commit fd568e1139cc43b39fad1108463d1f7681d82ce2 (media-committers/next,
-> media-committers/HEAD, bod-media-committers/next, bod-media-committers/HE=
-AD)
-> Author: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
-> Date:   Thu Dec 3 21:51:50 2026 +0530
->
->      media: qcom: camss: Add Glymur-specific resources
->
-> Fix your downstream DTS
->
-> ---
-> bod
+https://github.com/valpackett/linux-qclaptops/commits/uwu-next/
+
+AMDGPU works great, even hot unplug of it :) I do see a bit of AER 
+correctables but they don't seem to impact performance much at all.
+
+Did NOT need to mess with USB3 clocks or anything. I think that's just 
+because of the actual *USB4* part of the slopinated attempts was 
+absolutely horrendous, confusing Glymur/Hamoa differences with cold/hot 
+boot ones, etc. (I needed to unslop the PCIe part a lil bit too, heh.) 
+This RFC series seems to handle everything very well.
+
+
+Thanks,
+~val
+
