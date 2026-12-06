@@ -1,78 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.72.192.73
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796581806;
-	b=H/hYimWisyt9PVzCaMTvj3YgsrPZSAmmMZfhxB+Rib2WJtZ/t2XD6hEGUaJCG21yN9Mk
-	 5k30ZHjsuwzBaabH1AqaeAEAVW6tufrOo5k13qzszXZmtueJ2fIwBi+Yb8tN6pSLyEYQq
-	 1ilTm1oKs8Wu9JRBMGu3dzmcMSzhISZE1iLlFEElm+rIU3+D7akWozMXR8gHyjQaz33UV
-	 M+Qw8DEEZeJYhOO5SZQI9y9vOMEANdpaZ/GU1kOSsTdWOFThS2KM3JM1uYyc6FCf/Q4Nt
-	 FEqO/KnUHU8/Ny6TYhxcz9VoVh0ltSgNdp3UwcUkKyBI+Imty6dC41zKFJQR4veH7xA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796581806;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=PszhTKx1R9SLKc0NtEbvvTaItj12MPb81/aixszQA4U=;
-	b=gdL/x3cbFseUrNDjTll9/xDR53hEkOlEO3mIz/DKCVe0IHJnGk55Om4WAPNvOLH7ZMVm
-	 1az0ecnh0/Fbvy7pL/8xdXV1a//biK+LCVAgOThYodXNkkcoJLJFzpEthUb18LqlzAei6
-	 ZmRgF4NT9SyREMZOhVHi4cjbjdCuSi+zZc3Oeno/JMyWGGg+UWZVhIyvIXcUGiYifagn6
-	 ExoDuZvfsJitpn2pZZV1Y325B3ztqmpvRYD7z9/6TznFRhjBK4A6ICMJaD0n30NPpbqK1
-	 jMC501NAa9WEJwPF78fneM7RHSkwhd/F5PlaG1vu4wvp88jo6AsqrNOrqIezGsMfTHg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oldschoolsolutions.biz;
-	spf=pass smtp.mailfrom=oldschoolsolutions.biz;
-	dkim=pass header.d=oldschoolsolutions.biz header.i=jens.glathe@oldschoolsolutions.biz header.a=rsa-sha256 header.s=s1-ionos header.b="Xki/kFJl";
-	arc=none smtp.remote-ip=217.72.192.73
-Received: from mout.kundenserver.de (mout.kundenserver.de [217.72.192.73])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796582975;
+	b=dan43nOpecfCRoGQjazv5mjk60WVuXU89mwQfq+qvuavfcf0UIX+0AoB5F1n/FlyeSQ3
+	 Ah4AzlKdIc5gh+xH5XDfh8dl4HhhDdx2LqNWggWOSEjEIdTeuBpRPYeOckpSfY3nC+Pgu
+	 MEqJg9G+yfazDIj/8ySA/U/mRlgkzDs9cPKHhdCdyx1ZxpCe27glre7rou6Ult2Ol/2W4
+	 TXs6tza0i56H3sCZvY9vmA5oQoqFx0EEqjJqXsJflv1bR2GKqFL41Rouq8ESLCYYyqYlg
+	 FWnSW7h9cfJCSuxqiVtxLMUiQkaVeENuu7agbq1m8v0j7wXBj7ugnkfkyhj+IVjpERw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796582975;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=3UMB6Vq8Q+Rcsmx9zs3egXuFhjNQbOal24l96AQOvAY=;
+	b=JSAXRHwLEPPiE/sqLr8m1AKTI7cP+Rs76kqgG0Im1LevZWmvHzXHTvagDJ8c3oAwGH2J
+	 yDRjEQJSpmeADHbgOLZ8HB6C8vuElrWjcDSRzywUUGrYIjbRiNulyUTjCCpugN15zOpCe
+	 2abC0GFw7qLomrN2SMjOCbqLmKoNoy0nASZQiXXpi26rm2BHFPCdLHx6Xiq+4J0kd+frN
+	 MaHjNlOM2mixQ0ktMCkR2WWnFmjBzQyvgtx5jCyIci2y3f5CnY4HDj1VWFQrEgGSERiLz
+	 2M8MVEEmj1aH1wHM2JtChL2IhJUkXw9Rti7JEAoKUtPy4LV9/x3xu+7LJSQQPvIlC/A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EMq7EmDD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFD44606A33A
-	for <linux-arm-msm@vger.kernel.org>; Sun,  6 Dec 2026 18:30:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFD44606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oldschoolsolutions.biz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oldschoolsolutions.biz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 206CD606A31F
+	for <linux-arm-msm@vger.kernel.org>; Sun,  6 Dec 2026 18:49:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=oldschoolsolutions.biz header.i=jens.glathe@oldschoolsolutions.biz header.a=rsa-sha256 header.s=s1-ionos header.b=Xki/kFJl
-DKIM2-Signature:  i=1; m=1; t=1796581797;
- mf=PGplbnMuZ2xhdGhlQG9sZHNjaG9vbHNvbHV0aW9ucy5iaXo+;
- rt=PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==;
- d=oldschoolsolutions.biz;
- s=s1-ionos:rsa-sha256:WKJXT9XyoJKwCu/qobqcAq72kWhC
-   fpHn0Lrx4pagvCBvzjZOJXcAz6Ar1HUbUUIUZZPao4TGvb35XsztbJnZyt0CNMND0y2bWofoyYP
-   Kg397J3xyEkIVuy+SKO8rkk44wVOmwOyNn2c+hQxu3DhPQMx4Cd6PaaWlJN7RgbNHpmfaxrSTnm
-   Kujb3ZEVN6GP2Dsbn9DPLYM0KLLk/lGTIbqILvIN4FRnjb7IUlaY8bUgLhwcjSdReC4olLEHYcS
-   CETcxa4KQYdq2VVCVAAbOn6Gses0tBsFCS9+z/QbyNetVeO5p0TexC3/MxgYOPSjE/yKs6lNaRV
-   srCzOw1WrbSAjw==;
-Message-Instance:  m=1;
- h=sha256:
-   2frw2SwrxtOwKxBGEs8poMxbLXyTONnT6bRJX8wPrMk=:
-   PszhTKx1R9SLKc0NtEbvvTaItj12MPb81/aixszQA4U=,
-  sha512:
-   wGURmIPXoiE+AFYU56RH3cAT8ks5UC6KRa5mhCkEpV68AiBgRaMC5FxxjPVYCkXTcS39q7IEUaHCqgGl/hkm5g==:
-   wX0nUHXszp1DnAQWi43h4DtwzsnurVw0cNvtLqmmGLcBVVu2kr5FEGxp+7kKJCeDby0Xs41muw8DdjiCzd/hKA==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=oldschoolsolutions.biz; s=s1-ionos; t=1796581797; x=1797186597;
-	i=jens.glathe@oldschoolsolutions.biz;
-	bh=PszhTKx1R9SLKc0NtEbvvTaItj12MPb81/aixszQA4U=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=Xki/kFJlikMKy7Ns2k/At92IhrrvIqPtUpoJkFbvCu0PEp+1wCZ1uSF33bddSLMT
-	 UOAbqjYOJVXZnUlo+IBhF4Ta8+HMBPaVmxIU7KZZDrGeKs2kTx3mcTG7PCx4VcoEC
-	 DiH+kuv0Zrdv/hmFeAXJKiVeFxUtct2I3pvhqmoJQ2SQ+vtYoYMq3EyWIRb7+8Vpj
-	 WgEZ8sYKQomDeEep8oT8rgMoIqoKl1zyq5BJABpOQYqHiXBncRvOKYrtdZRXLiAfu
-	 KjBn8MZw+O/EE/l9xDz/e8uB1XamUcF7LKkkuExn7Jvplhq7kslwPO0i0pxPJbhkU
-	 FjWDkorLw1yNwGSQNQ==
-X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
-Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue107
- [212.227.15.183]) with ESMTPSA (Nemesis) id 1MKc0o-1xt2Kn0s60-00Xls0; Sun, 06
- Dec 2026 19:29:57 +0100
-Message-ID: <5c60c932-059a-422f-998d-641793424743@oldschoolsolutions.biz>
-Date: Sun, 6 Dec 2026 19:29:55 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EMq7EmDD
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796582974;
+	b=Rdytl/d8b/s6+tiPtotKNqjv06mOgI+7UxGnB36CtMPPdhITZ6a3/0cT1YeOxBYKo+9Z
+	 DQidXc/Wp3hI69JIfK7pQRxwNxUekap9HohIBk33oJFkkM1/hnLHPvHU0l4g4ATWhaF86
+	 EYR4w0HpIJMizRKOOEPzHW58S69vRO183fDrTqNTHakUbGsu9lhGtf52B939703/lkrx6
+	 n+zhBarFlnNMQ3Lg6q6Dtc17wh0rk2G1tau+x4WsLXcVuWThdSeWNk+H4ycsUZieODDd0
+	 N+paXPDCFisD1aCuiGo8KyJCm/i4cejZ8YkybgnZBJ8NBMevaMRRCHZfU2OAKn/t3VQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796582974;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=3UMB6Vq8Q+Rcsmx9zs3egXuFhjNQbOal24l96AQOvAY=;
+	b=EPydzqIjjh1zALfEVUKrdMGi0kgTFX49J+0lx5lme3PC5t3BrxLwkS4j3lcyI6Re8WlW
+	 RpGhFsED24vyIetKI26um/vg0EyNcJZfulAHgJA0ZAkosCGnbM8NvbVg9p1ikDuFvbDW1
+	 fLDJ3mLov/W8gCe5l65sACp+v/V/xlbsEJKxSiTiQzgKUEwtC20LlQ+rm/3s90hqC0b5z
+	 SIHqIOh/HW0r/FWlIxRjAgiISvq2g9kr0PEIwdvKz45p/zMXpOXyRjfoPMGgtcMlOzrMZ
+	 IV16LyVg1Gg+qRhosO1n2c6WMjZNjQKNJkANMX1Z+LI+VfSOqYrEIhq+2+d7wNOCWKw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3365A1F0092B;
+	Sun,  6 Dec 2026 18:49:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796582974;
+	bh=3UMB6Vq8Q+Rcsmx9zs3egXuFhjNQbOal24l96AQOvAY=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=EMq7EmDDfRitYvyAf6IMgGul56E07+QmKUC2SoFPZOv2Fa7Exn9ge0FDA37wNJrzx
+	 ClASDMQEZ9nQ0+9wPEIfwQQ9+bk4eJAIhoui6O+qzWsvuIYTD0/v+FXjVj6CUEaAmH
+	 UYLe7udADBKustOkqS0EbKg46SNQrlxC8FB2thm26APoSRt+HkyZaSro2F+eEfJSB6
+	 vmQnuEUhNKrPcLrsoO7ugpKUtEKD/sSsbw7ra9CHU0KHrulTYJu0UpkSpZsZyyzWR/
+	 OZDigWSAF8OHj4gA8+5FySXu3vDHlK0Cj1iUQJRj+w1EmuldqRTYLK21rl/Ajh4m9l
+	 Cg1qwqGP4jheg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A1F8B50860;
+	Sun,  6 Dec 2026 18:49:33 +0000 (UTC)
+From: Lorenzo Golluscio via B4 Relay <devnull+gollusciolorenzo.gmail.com@kernel.org>
+Date: Sun, 06 Dec 2026 19:49:14 +0100
+Subject: [PATCH] drm/msm/a6xx: Fix unused upper rail bits in GMU
+ dep_arc_votes
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -82,86 +83,81 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] interconnect: qcom: sc8280xp: Keep CN1 and PCI0 alive in
- the wake set
-To: Xilin Wu <sophon@radxa.com>, Georgi Djakov <djakov@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
- Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
- Manivannan Sadhasivam <mani@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, dragon@radxa.com
-References: <20261205-sc8280xp-icc-d3cold-v1-1-931b141891f5@radxa.com>
-Content-Language: en-US
-From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
-In-Reply-To: <20261205-sc8280xp-icc-d3cold-v1-1-931b141891f5@radxa.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:bJm3Ktm29Ck/px6nAf2HEVqcrJdjp9y2fe1Ohcfsnvobvarek3M
- W6BoxynuhW2Pjdv2ZugmepUtjiToFlx8hukO5V35eNFM25orIQMj22mnyxW5y3gEEDk7e94
- kC5yvZAN7G1cZD/er9FDHFf6HylZHGaSw8HrbzC4W4FOa1QmKemVWW0A0J8qlbE9mjiP3hz
- mL+HWLZ7B/19cFTBvRAyA==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:F9Zd0eILQwQ=;5+V0VmIL82QeIEx7uj9tGfexQR1
- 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
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261206-a6xx-gmu-dep-arc-votes-v1-1-6613b5f90478@gmail.com>
+X-B4-Tracking: v=1; b=H4sIACmuFWsC/yXMQQ6CMBBG4auQWTtJqaYLr2JcDO0PjolAOkCaE
+ O5uxeW3eG8nQ1YY3ZudMjY1ncaK9tJQfMk4gDVVk3c+tN4FllAKD5+VE2aWHHmbFhjLzV0TQhK
+ 4jmo8Z/RazvHj+bet3Rtx+d3oOL4FP6KtegAAAA==
+X-Change-ID: 20261206-a6xx-gmu-dep-arc-votes-a403de6dae0b
+To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
+ Konrad Dybcio <konradybcio@kernel.org>, 
+ Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ freedreno@lists.freedesktop.org, 
+ Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796582973; l=1717;
+ i=gollusciolorenzo@gmail.com; s=default; h=from:subject:message-id;
+ bh=9ijhvkaaMJRYWPZFMMdZehB9Ts6GxFobezzbB9W0Yto=;
+ b=ZgCE4LBc8xizg+3c02XMUWn6vkicJXB3h16gmKPNDrLIX/hIYai2gq0Cn8YgFtbCACojnrDiI
+ ZSmYc1aYM6/C7KgV8EK/IlOFDSHjusxYmGB39BgxnbC8ylexJGEn9Hr
+X-Developer-Key: i=gollusciolorenzo@gmail.com; a=ed25519;
+ pk=vjvEHm9EM/iCs/65F4jmg3XrFaZZvYGvZQRkjy5izFE=
+X-Endpoint-Received: by B4 Relay for gollusciolorenzo@gmail.com/default
+ with auth_id=1767
+X-Original-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+Reply-To: gollusciolorenzo@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi,
+From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
 
-On 05.12.26 16:39, Xilin Wu wrote:
-> Mark both BCMs keepalive. They then get a minimal vote in the active and
-> wake sets but none in the sleep set, so the NoCs are clocked again when
-> the firmware runs on wakeup, without keeping the SoC out of CX collapse.
->
-> Fixes: f29dabda7917 ("interconnect: qcom: Add SC8280XP interconnect prov=
-ider")
-> Fixes: 2cc0e7454c78 ("PCI: qcom: Add D3cold support")
-> Signed-off-by: Xilin Wu <sophon@radxa.com>
+In a6xx_gmu_rpmh_dep_votes_init(), unused upper rail fields above the MX
+index are populated with (0x3fff << 14), which sets bits [27:14] and leaves
+bits [31:28] zero (0x0fffc000 instead of 0xffffc000). The top 6-bit rail
+slot in bits [31:26] therefore encodes 0x03 instead of the unused sentinel
+0x3f.
 
-I tested this patch in my X13s sleep experiments and it has proven=20
-essential. Thank you for posting it.
+Use GENMASK(31, 14) so all unused dependency rail slots above the MX index
+encode 0x3f. Targets with a BX rail continue to overwrite bits [25:20] via
+FIELD_MODIFY(GMU_BX_MASK, ...).
 
-Tested-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+Fixes: 06cfbca0e1c6 ("drm/msm/a6xx: Share dependency vote table with GMU")
+Signed-off-by: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+---
+Verified on Qualcomm SM8750 (OnePlus Pad 3, Adreno 830v1 / GMU v5.1.25)
+against stock SM8750 KGSL vote encoding; HFI perf-table ACK err=0.
 
-with best regards
+Tooling note: patch formatting, upstream linux-next verification, and
+changelog drafting were assisted by Antigravity (Gemini 4 Neon).
+---
+ drivers/gpu/drm/msm/adreno/a6xx_gmu.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Jens
+diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
+index b595da86f..d49cf9fd7 100644
+--- a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
++++ b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
+@@ -1868,7 +1868,7 @@ static int a6xx_gmu_rpmh_dep_votes_init(struct device *dev, u32 *votes,
+ 			return index;
+ 
+ 		/* Construct the vote */
+-		votes[i] = (0x3fff << 14) | (index << 8) | (0xff);
++		votes[i] = GENMASK(31, 14) | (index << 8) | 0xff;
+ 
+ 		if (!gbx)
+ 			continue;
+
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261206-a6xx-gmu-dep-arc-votes-a403de6dae0b
+
+Best regards,
+--  
+Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+
 
