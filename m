@@ -1,132 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.72.192.73
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796579574;
-	b=D4Nj9YyPYZAQl38OZItxh1iAl8v8N1LUE6MoqvLQx+OL92NVlrsZRj6UnQ2j/Jl4U8b9
-	 aSEMuU3BMvEiK/EgmkATYit2HnwXtpiRvgMmdUkiKyuZj+2JSpJmxKDje+ki+tgN2ihAM
-	 mb3bcycBGQcHstsXjRAIo3K3dii4PQan5tWARfIjpsk/Jzqj30lu3NA5msDjrKewsNgGe
-	 Y0sREVvrenSFo6JeOuEPMFaTAjhvbhtPC2zqZSjbhkMgrAPKZ7sk4ja9X45rbmx7X96N4
-	 RSlCuHLEichQHqeAKG+UG9YL3y1IP1NrY7K3L4QqbJ+tynvdcmn/H5226Z4PPHHtbWQ==
+	t=1796581806;
+	b=H/hYimWisyt9PVzCaMTvj3YgsrPZSAmmMZfhxB+Rib2WJtZ/t2XD6hEGUaJCG21yN9Mk
+	 5k30ZHjsuwzBaabH1AqaeAEAVW6tufrOo5k13qzszXZmtueJ2fIwBi+Yb8tN6pSLyEYQq
+	 1ilTm1oKs8Wu9JRBMGu3dzmcMSzhISZE1iLlFEElm+rIU3+D7akWozMXR8gHyjQaz33UV
+	 M+Qw8DEEZeJYhOO5SZQI9y9vOMEANdpaZ/GU1kOSsTdWOFThS2KM3JM1uYyc6FCf/Q4Nt
+	 FEqO/KnUHU8/Ny6TYhxcz9VoVh0ltSgNdp3UwcUkKyBI+Imty6dC41zKFJQR4veH7xA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796579574;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=L4yCxeNs4lYeTURo7G3TkjmRoE6TrWOWh8muLGMfhe0=;
-	b=RX1cw3YxqMca3Ph2a6AydSDMb1RHoe9QCORnvsUdnplAhJpCsrtuie4GnOmIl+fzuN/3
-	 dSYvRxcxK8buuBrsUJV2XqU2eV9a6ITIjd2/9twPabElsFKvEXI4oEQY+yT6yVyZNc0Jv
-	 SYF8w3I903qrZ+Q6UavzY2Yk0oSLWHqklhuh01/j/kGxitnzqQGwj49HYvFmk9b3Xi5jl
-	 DQ2+FnUHg8lbm9Lvc2P6ovRlXGDSZ5HfVbVScnI4UgzFwotHAi0COTQJPqrfmj9Rypvbo
-	 waSW1VgIXT6ngvi9k4xN30WfTAy8cazOTFvIWuNSQUhPqKNczR9PZ3g+uk/WWSgOnuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796581806;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=PszhTKx1R9SLKc0NtEbvvTaItj12MPb81/aixszQA4U=;
+	b=gdL/x3cbFseUrNDjTll9/xDR53hEkOlEO3mIz/DKCVe0IHJnGk55Om4WAPNvOLH7ZMVm
+	 1az0ecnh0/Fbvy7pL/8xdXV1a//biK+LCVAgOThYodXNkkcoJLJFzpEthUb18LqlzAei6
+	 ZmRgF4NT9SyREMZOhVHi4cjbjdCuSi+zZc3Oeno/JMyWGGg+UWZVhIyvIXcUGiYifagn6
+	 ExoDuZvfsJitpn2pZZV1Y325B3ztqmpvRYD7z9/6TznFRhjBK4A6ICMJaD0n30NPpbqK1
+	 jMC501NAa9WEJwPF78fneM7RHSkwhd/F5PlaG1vu4wvp88jo6AsqrNOrqIezGsMfTHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9hd5fW0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oldschoolsolutions.biz;
+	spf=pass smtp.mailfrom=oldschoolsolutions.biz;
+	dkim=pass header.d=oldschoolsolutions.biz header.i=jens.glathe@oldschoolsolutions.biz header.a=rsa-sha256 header.s=s1-ionos header.b="Xki/kFJl";
+	arc=none smtp.remote-ip=217.72.192.73
+Received: from mout.kundenserver.de (mout.kundenserver.de [217.72.192.73])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED0B1606A31F;
-	Sun,  6 Dec 2026 17:52:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFD44606A33A
+	for <linux-arm-msm@vger.kernel.org>; Sun,  6 Dec 2026 18:30:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFD44606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oldschoolsolutions.biz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oldschoolsolutions.biz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9hd5fW0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7F2F1F0093B;
-	Sun,  6 Dec 2026 17:52:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796579573;
-	bh=L4yCxeNs4lYeTURo7G3TkjmRoE6TrWOWh8muLGMfhe0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y9hd5fW0B//1VLuwDDBU7Q7B5dTaNW1+vlczwnoYVIDfxQjZeStJYPkhtormeHDfo
-	 2RdbDAwQAFnbIdyAkP0XLYHQCIjJbNyjCHcU4yxPwD9a56PfGcfFA8WiFFKbKZ8OYV
-	 rIXh4Ia6Ss0WbHRrYjPISglTuVP1xAHsH5SnCTBrgKJ85FYryfYemH76uu9D/8aFOM
-	 EPHFKnB84asGNLQVujXbeuACBIGhtOYVvMh8ELlZRXCxw6LRLRB3g7S2O+McOpMLit
-	 Kl4DNP3Qx45ELzKxPzvc6QocrUAgxYc73dMssSfwlybWpljNg4zUS4bZp0ScsIIUzi
-	 cFitDdbObGoEw==
-From: Danilo Krummrich <dakr@kernel.org>
-To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: Danilo Krummrich <dakr@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Alex Williamson <alex@shazbot.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Gary Guo <gary@garyguo.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Michael Kelley <mhklinux@outlook.com>,
-	linux-doc@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-spi@vger.kernel.org,
-	Bjorn Andersson <andersson@kernel.org>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
-	linux-remoteproc@vger.kernel.org,
-	Eric Farman <farman@linux.ibm.com>,
-	Matthew Rosato <mjrosato@linux.ibm.com>,
-	Halil Pasic <pasic@linux.ibm.com>,
-	Vineeth Vijayan <vneethv@linux.ibm.com>,
-	Peter Oberparleiter <oberpar@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Tony Krowiak <akrowiak@linux.ibm.com>,
-	Jason Herne <jjherne@linux.ibm.com>,
-	Harald Freudenberger <freude@linux.ibm.com>,
-	Holger Dengler <dengler@linux.ibm.com>,
-	linux-s390@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Ioana Ciornei <ioana.ciornei@nxp.com>,
-	Longfang Liu <liulongfang@huawei.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Yishai Hadas <yishaih@nvidia.com>,
-	Shameer Kolothum <skolothumtho@nvidia.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Julian Ruess <julianr@linux.ibm.com>,
-	Ankit Agrawal <ankita@nvidia.com>,
-	Brett Creeley <brett.creeley@amd.com>,
-	Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
-	=?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
-	Eric Auger <eric.auger@redhat.com>,
-	Mostafa Saleh <smostafa@google.com>,
-	Pranjal Shrivastava <praan@google.com>,
-	Simon Song <xinmengs@nvidia.com>,
-	qat-linux@intel.com,
-	virtualization@lists.linux.dev,
-	intel-xe@lists.freedesktop.org,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	"Michael S . Tsirkin" <mst@redhat.com>,
-	linux-hyperv@vger.kernel.org,
-	Abel Vesa <abelvesa@kernel.org>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	linux-clk@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>
-Subject: Re: [PATCH v3 00/11] driver core: Disable driver overriding by default
-Date: Sun,  6 Dec 2026 18:52:33 +0100
-Message-ID: <20261206175233.600437-1-dakr@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
-References: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
-X-Patch-Reply: applied
+	dkim=pass (2048-bit key, unprotected) header.d=oldschoolsolutions.biz header.i=jens.glathe@oldschoolsolutions.biz header.a=rsa-sha256 header.s=s1-ionos header.b=Xki/kFJl
+DKIM2-Signature:  i=1; m=1; t=1796581797;
+ mf=PGplbnMuZ2xhdGhlQG9sZHNjaG9vbHNvbHV0aW9ucy5iaXo+;
+ rt=PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==;
+ d=oldschoolsolutions.biz;
+ s=s1-ionos:rsa-sha256:WKJXT9XyoJKwCu/qobqcAq72kWhC
+   fpHn0Lrx4pagvCBvzjZOJXcAz6Ar1HUbUUIUZZPao4TGvb35XsztbJnZyt0CNMND0y2bWofoyYP
+   Kg397J3xyEkIVuy+SKO8rkk44wVOmwOyNn2c+hQxu3DhPQMx4Cd6PaaWlJN7RgbNHpmfaxrSTnm
+   Kujb3ZEVN6GP2Dsbn9DPLYM0KLLk/lGTIbqILvIN4FRnjb7IUlaY8bUgLhwcjSdReC4olLEHYcS
+   CETcxa4KQYdq2VVCVAAbOn6Gses0tBsFCS9+z/QbyNetVeO5p0TexC3/MxgYOPSjE/yKs6lNaRV
+   srCzOw1WrbSAjw==;
+Message-Instance:  m=1;
+ h=sha256:
+   2frw2SwrxtOwKxBGEs8poMxbLXyTONnT6bRJX8wPrMk=:
+   PszhTKx1R9SLKc0NtEbvvTaItj12MPb81/aixszQA4U=,
+  sha512:
+   wGURmIPXoiE+AFYU56RH3cAT8ks5UC6KRa5mhCkEpV68AiBgRaMC5FxxjPVYCkXTcS39q7IEUaHCqgGl/hkm5g==:
+   wX0nUHXszp1DnAQWi43h4DtwzsnurVw0cNvtLqmmGLcBVVu2kr5FEGxp+7kKJCeDby0Xs41muw8DdjiCzd/hKA==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=oldschoolsolutions.biz; s=s1-ionos; t=1796581797; x=1797186597;
+	i=jens.glathe@oldschoolsolutions.biz;
+	bh=PszhTKx1R9SLKc0NtEbvvTaItj12MPb81/aixszQA4U=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=Xki/kFJlikMKy7Ns2k/At92IhrrvIqPtUpoJkFbvCu0PEp+1wCZ1uSF33bddSLMT
+	 UOAbqjYOJVXZnUlo+IBhF4Ta8+HMBPaVmxIU7KZZDrGeKs2kTx3mcTG7PCx4VcoEC
+	 DiH+kuv0Zrdv/hmFeAXJKiVeFxUtct2I3pvhqmoJQ2SQ+vtYoYMq3EyWIRb7+8Vpj
+	 WgEZ8sYKQomDeEep8oT8rgMoIqoKl1zyq5BJABpOQYqHiXBncRvOKYrtdZRXLiAfu
+	 KjBn8MZw+O/EE/l9xDz/e8uB1XamUcF7LKkkuExn7Jvplhq7kslwPO0i0pxPJbhkU
+	 FjWDkorLw1yNwGSQNQ==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue107
+ [212.227.15.183]) with ESMTPSA (Nemesis) id 1MKc0o-1xt2Kn0s60-00Xls0; Sun, 06
+ Dec 2026 19:29:57 +0100
+Message-ID: <5c60c932-059a-422f-998d-641793424743@oldschoolsolutions.biz>
+Date: Sun, 6 Dec 2026 19:29:55 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -136,45 +82,86 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] interconnect: qcom: sc8280xp: Keep CN1 and PCI0 alive in
+ the wake set
+To: Xilin Wu <sophon@radxa.com>, Georgi Djakov <djakov@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+ Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
+ Manivannan Sadhasivam <mani@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, dragon@radxa.com
+References: <20261205-sc8280xp-icc-d3cold-v1-1-931b141891f5@radxa.com>
+Content-Language: en-US
+From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+In-Reply-To: <20261205-sc8280xp-icc-d3cold-v1-1-931b141891f5@radxa.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:bJm3Ktm29Ck/px6nAf2HEVqcrJdjp9y2fe1Ohcfsnvobvarek3M
+ W6BoxynuhW2Pjdv2ZugmepUtjiToFlx8hukO5V35eNFM25orIQMj22mnyxW5y3gEEDk7e94
+ kC5yvZAN7G1cZD/er9FDHFf6HylZHGaSw8HrbzC4W4FOa1QmKemVWW0A0J8qlbE9mjiP3hz
+ mL+HWLZ7B/19cFTBvRAyA==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:F9Zd0eILQwQ=;5+V0VmIL82QeIEx7uj9tGfexQR1
+ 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
 
-On Fri,  4 Dec 2026 11:47:18 +0100, Uwe Kleine-König wrote:
-> [PATCH v3 00/11] driver core: Disable driver overriding by default
+Hi,
 
-Applied, thanks!
+On 05.12.26 16:39, Xilin Wu wrote:
+> Mark both BCMs keepalive. They then get a minimal vote in the active and
+> wake sets but none in the sleep set, so the NoCs are clocked again when
+> the firmware runs on wakeup, without keeping the SoC out of CX collapse.
+>
+> Fixes: f29dabda7917 ("interconnect: qcom: Add SC8280XP interconnect prov=
+ider")
+> Fixes: 2cc0e7454c78 ("PCI: qcom: Add D3cold support")
+> Signed-off-by: Xilin Wu <sophon@radxa.com>
 
-  Branch: driver-core-testing
-  Tree:   git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
+I tested this patch in my X13s sleep experiments and it has proven=20
+essential. Thank you for posting it.
 
-[1/11] driver core: Disable driver overriding by default
-      commit: 9472d33e3998
+Tested-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
 
-      [ Fix minor checkpatch.pl warning. - Danilo ]
+with best regards
 
-[2/11] spi: spidev: Allow untainted use of driver_override
-      commit: 86906ece7c8c
-[3/11] remoteproc: Allow untainted use of driver_override
-      commit: 0593bda788bb
-[4/11] s390/vfio: Allow untainted use of driver_override
-      commit: 590d09489cb3
-[5/11] s390/cio: Allow untainted use of driver_override
-      commit: d3793d6151b5
-[6/11] PCI: Allow untainted driver_override for PCI stub drivers
-      commit: 843169b87ed0
-[7/11] vfio: Allow untainted use of driver_override
-      commit: 17e95515140c
-[8/11] uio: Allow untainted use of driver_override
-      commit: f171b3002c24
-[9/11] clk: imx: scu: Allow untainted use of driver_override
-      commit: 253a46337e85
-[10/11] slimbus: qcom-ngd-ctrl: Allow untainted use of driver_override
-      commit: bb17fcdd19af
-[11/11] ASoC: samsung: i2s: Allow untainted use of driver_override
-      commit: e573003a3710
+Jens
 
-The patches will appear in the next linux-next integration (typically within 24
-hours on weekdays).
-
-The patches are in the driver-core-testing branch and will be promoted to
-driver-core-next after validation.
