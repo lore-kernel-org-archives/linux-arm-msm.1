@@ -1,106 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796525337;
-	b=k68adLICuUbcBnsk9UUBl/TYqxcIdeMN/A11a8egEyalvMhHJthUPOwnVUSA04a027XW
-	 Iy78v+u8uC9GLz2r5TIzLmhJulMmHlVGq7x4q02rNj04N9ojBqse17n5DUsLKCGfyrrxQ
-	 xe4Sc2GWPtIdJTKYEETmWnDcjaeeHNo4jDdfnoYSKwkPIjpLqS5DjA/pcZ+xcJHGN/UJH
-	 1TFzV4tRcUfHqwJE5Z01TjTVTd6RDpX3nKPknXsUiqSKHG4SdZdIOyy1W/slZsC5/PuHn
-	 bVvLJOUqczbIXCBKLj5RPuew9Bmk55B/PgWn9W/RuV4GYltjmIkRnUErfqXkE9tCJow==
+	t=1796526999;
+	b=E1E9mSVZ9D+ocNhTHCihjdvFOKwHBFshHAtId0uQ6J16EfLDyTchBER6wHK9jINUu8D9
+	 mIGwkFG8olc76t/LctS+m/y23dzPHkuRCFK2fzNdN+U76cLFbcfLBpyQrt8MTNPufbt/6
+	 4Fv4wXGV83eNZoB7p3+F6YB/Mvp7hOihzaqpel4IV+eHJnS0Ok6eRiBaekkz4gcILnWFn
+	 kGdZLDVce0P4pKdPlzKC1Oq31sAvYoyvkEvEA30m6rTWxYdTMhCRkKzFB5IPDsdytVTZd
+	 nSEFyfnhsiKDQ9LL5KTXLN93MOAB15eOshJ+Zocmk9Rt/UFIXzWFrFsUNEEKB6WorJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796525337;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796526999;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=AzRKsZicAVzVKHgry07Mr2HY0JzKVTiA3sjG4CENq10=;
-	b=RWDdXSANvixwUS460v/sCGvdXBB49v7Tdu2RgOc7f6N2xbXnil2+sIGP+Wg0B56ZCk9R
-	 CSXgFQgoM5UhT0ZFxMFqyguLSCinxiqRxRBNLrb4RRkDM4sJBtIFTE8j90lCETxhnYVOz
-	 lBR0IoVzYs+Is1CAQo5/jadCPUTV9MjsBRa9I8gg2k3KxsdTOa7sbAxJGCuVkeZDTuvsk
-	 /TCHRO2vBpaO4fOZYdtSHNsPvJy8GIcJ8VdN/AMqnapk8qUFfT/yt8nFp/D4QpySJWVDc
-	 +7KIvvSaHtgiJ9xpVboPuff+4fuvJsLMqfPFR5XuVHeEb2hXWdZSN7VJ7NE+HfDE7Rw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2Z49ct6mG3zzLrKIrSKl3DSWB2cbtY7iOt7siLiUhuc=;
+	b=RwjKrNFdgalFiZuIPxcViGWaVpeHxMz4Kl+cNddmnjfYPcExwaOQqR2BIeuGtGnY2d4C
+	 l4OeyNPOXFE5khuieLyxa4NjoGqNoqbZuTnFdl0UfMHXkqPwAu31k0ndtpQ3GfieCoG44
+	 Q0zPnz++U8+F/v9OXroMe7GelulDdwPmlRskQIIPnFrjnF1pxNiFGwnHQU7sgUZE6eZNk
+	 Isur61ATltnp7fTDJPqhrLXCIv5BXT5Xg6y3VSbcibzNdDtnDhznJCLaXgYWgXoR5a4V/
+	 J77xqHmA7YNXrgwEq4sKAfZdOM66HukOyK1OJCzQapJOBax0nfagFtpSrGC9qiS1jUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K6qKGA2D;
-	arc=none smtp.remote-ip=209.85.215.178
-Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fKf1Af8n;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21F62606A31F
-	for <linux-arm-msm@vger.kernel.org>; Sun,  6 Dec 2026 02:48:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21F62606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7316F606A321
+	for <linux-arm-msm@vger.kernel.org>; Sun,  6 Dec 2026 03:16:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7316F606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K6qKGA2D
-Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ccca948203aso1200534a12.3
-        for <linux-arm-msm@vger.kernel.org>; Sat, 05 Dec 2026 18:48:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fKf1Af8n
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b557590835so431718a91.2
+        for <linux-arm-msm@vger.kernel.org>; Sat, 05 Dec 2026 19:16:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796525336; x=1797130136; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AzRKsZicAVzVKHgry07Mr2HY0JzKVTiA3sjG4CENq10=;
-        b=K6qKGA2DMfQWbg7dLr0oSyTURVHh3ELhfNYueKGOmA7GD3B/7FSocFFISap380amcO
-         DIXfb834MTG5RdTkSmynjnGnX6Uyf9/WaCjXQ6MWckkSctWuxqFm8J/QUmoBR3BakvpC
-         bUDSQYvz+9TGAFj4qIIfwGuHl2vE4IW8X+C//gGTZGQZ0lykuJV93PdQx2S3UVIuPqe4
-         Juuhcfy0eCz+26rJjYpJpIMMwKbp8ZbDDxFYf6AeeVHIg2Smn6AsfOhNrJY/ggnoPRcF
-         SEBceHvlE+4LWA/PqsHP8JT3lIAzZPmcs8DtbS4iKJoEfbwCEAKrmqj1doq5LnsjWdLT
-         0BCA==
+        d=gmail.com; s=20260707; t=1796526998; x=1797131798; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2Z49ct6mG3zzLrKIrSKl3DSWB2cbtY7iOt7siLiUhuc=;
+        b=fKf1Af8nJIzyuu5YQz5PqghCd9Wq1VGUNPJ2iZdWq5wuS1JlP318YLY6vwmIdQVlHq
+         1WAeKCxlLYxhMAHxTm0LVC57AEIcPRheC+uoxDvG+Rzev2u2xeaZM9/FdfLHaqLG+gU7
+         kvJBh4NeoJKzPu+A+YKx9amiWviUH2iUxSlLz6SG8BN32M+cDMjBBdmugXHFupiqlbm5
+         NQMCeN8cKfSKrWLQcY3XWQTES2KqHwb2Wnz/ycsk6Np3jrhXf4ZE7g9Pu/itgdgVhoVP
+         ZGd7xHzziiyDOJYjIua4T8hbO6mEgBurAcGNHwetMvk53hIOXofF+vxhosqJFTkIkvQq
+         OpkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796525336; x=1797130136;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AzRKsZicAVzVKHgry07Mr2HY0JzKVTiA3sjG4CENq10=;
-        b=gEVMCMFjD91/8N10tBcOrecY5SBeG1cFZLx4LX2CeatHUtAFTTx+6am498uVUlnWSU
-         iHmlNkzYEQvHmrE7Uy01mHQDERMX9MANgugGO92g882gaTS7/Bs2nko/tXYpGk+uLVX+
-         T+eOb+P6UkvIXuGYyiQICLfxqV0IT2QFC1FqZpNi2XdURzZmYHye6B/PR5z1Nf1PXb03
-         7IdRFy1Mh3uA8HsS6217kOHxz4jPdYNiXweD2EWXGYNMIbNxlgZa+S4SZMRgkqx5Hs2H
-         4p+oj27ynEK3yi/nRMyFsEsH3oZhkr9eQOia3b2eR3v6VHbof5RaHGvA8VucrV7XoiRz
-         44XA==
-X-Forwarded-Encrypted: i=1; AL+hErE2S2tQACXz1He15NoaoeTh5t4a9i1a+Y0vu22Xh9RmdfPyASjxbZUoteUE4LvR6FsFRbKyWX1yE4973XzB@vger.kernel.org
-X-Gm-Message-State: APuU4Z+nbVye1mTkfmHfZ5qHvxTeWyASQ2IEjUAGN62omcVAMp1Nxfwg
-	6ILUjcsh1kLKLVBLRxKx9dMUN82ZWpn/4iSsnDlHQeKQlfloA9zYM0qD
-X-Gm-Gg: AZFdTZeJO/LlILTTiKZJgumJ7dZkmL32aEo3QGzsEFku74RCr2a8X3unfmX0KPpjO/l
-	TjOVzCvbInzPWJ6DUrTam0N6Z47Yf2Hs9doDIPPcyLUM73MrCJhwUX3CF73NBRBKptvto4EBmIs
-	s/BWwsCBXz3EPolp8VCdyRP9M/H78e1KJ4FH6GyhNue5JX86xACb63hYHNV9exZ/ZEYEDa43oo5
-	bnSoRJib2lGfNfKAAcfDms9JU5h/GW0hEiLcw11o6kkyeF5VXH05MyMQirvuhTCcUypDYUbIG0e
-	M1qftfze4u+4wkvwlH5Cj5EIK7bysPR5hXAk2t0d2RkSKfv5h+WdZx+3xH7kdOnCxzQ58w1u2AL
-	xGxjskIQmdRi4rfAB5U5TCcm1/58RlINlACUflEvvE0YKf4RxqNuAO++bmMWk65tzhFNYILn3pl
-	7jTJDs86aWsUdmIn1stZNoJLfhiPZkZQpSdHD+4ZlcJefIOFgH1OD/yXftZMfPS94w0LdxyOU+G
-	j5/UDVsBt7MmCfdg/dZe2PORE3dy9dx1K/7+xIHJ0kGUBd3uo6NQauKx/ey/mYXoIvofF0MZSeE
-	VDfzUURXKxVkW1lCrPo82vV32GjtL0+GwWGjxgOB0iiG/K9lcI7alJ5PHSLpoPHH0A+TTKagzX6
-	Vhw==
-X-Received: by 2002:a05:6a21:7018:b0:3de:b95:d50f with SMTP id adf61e73a8af0-41561939178mr6171889637.24.1796525336522;
-        Sat, 05 Dec 2026 18:48:56 -0800 (PST)
-Received: from LDYT9Q2G2M ([2a09:bac5:cad4:154b::21f:db])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce14ac081c7sm37523a12.29.2026.12.05.18.48.49
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 05 Dec 2026 18:48:55 -0800 (PST)
-From: Zhiqi Zhang <zhiqizhangg@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	rafael@kernel.org,
-	Mark Brown <broonie@kernel.org>,
-	Srinivas Kandagatla <srini@kernel.org>
-Cc: Danilo Krummrich <dakr@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	dri-devel@lists.freedesktop.org,
-	driver-core@lists.linux.dev,
-	linux-sound@vger.kernel.org,
+        d=1e100.net; s=20260707; t=1796526998; x=1797131798;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2Z49ct6mG3zzLrKIrSKl3DSWB2cbtY7iOt7siLiUhuc=;
+        b=iTPpfozqXmwlq4MDfSib684E+OUPwNYzm284/03fRVYPiREXTPt3LyiRzCuSn22ukA
+         f4ZxUFDuiKVTxDWmEEpwBZUYTnaAhXum1VIb9KZlrWRdJD0ItFlZBb9pr2Ok87sLdv7l
+         NZCyodKii/ZMWUpq/ASQ1enHKDJ98x66Sm/V/0BJlLUa/lmeC1qLM5tUriJqlCFoA0Q5
+         v3OWNsFKcXy0E9YAd7EQTC9Uu/7SArZR8rc2R9WE34INDWdbCO0AfHIQ/mOnd4Iyh2i7
+         6EkkUcmmMOFpOQqLwLYa+N2wbpfMH+SBFId+gLWPflJjnYvIy7wplCzj+SfHwIU8JPh2
+         S1Mw==
+X-Forwarded-Encrypted: i=1; AL+hErG3Wg1LE1ixaaaCi9KxcDbbwXqsmvmCmqEBaqXuMvr+7nuLiDZ9VkbWBEOFoIUVPa8xtliB+OSdfhBnn4oV@vger.kernel.org
+X-Gm-Message-State: AB4q+uF6ktR9lsCJOx/ruUdY4ARGpGFkZu2scv4WZHZ4WUaVI/gI7v+g
+	1p9SJCMWirPzzsa+Pqg7f18o+PAGhZgZ4ktnzt7EPbBZtzDVoCGF+HVQp3qP6lDcW0g=
+X-Gm-Gg: AZFdTZduvHKS+vNljxy5LmfhqAy5kR3Z9C3MzipF5WvW/AjBDrUVWl7Xm5AFd9YI7UT
+	XSwfdn7gmnC4kav3N6K7wpV0KJNC/FMN4uJK3ZN/I0HDxIc5GCeQRioRUJ8DH5HWJx4Qh+49Na0
+	pFcZwLvcjWliWAubhAdof3cjViZ0iC7UxUGUnp6k+w67W+qZX5AJ43h1r+XiFsJrZTSb8BJ2UVV
+	uomn+0xEJ/+73lGaWYSSJRRWHrLOxpMh2wv7zlWVuICygXe1YTVd1ltJ1B1X4AGgv0RzmuOm9tA
+	k4psfwgaqhIs6bOJfjVzMVSQL0oPX7S0Vlh/AYVClKSkZTEUbVvsyy4kiE9pMskFr0TQNHHhTlu
+	7lXOFAvv3Vzfb7PGECFtBx4E/CuIiQeXm1BCFg3T0dhTyEGMNSscmDT6m/HZCy0hxfEOYgvt1d8
+	t9r+p4Ag8y/vevUIxaTlPncBFy9KqNIgZJTKnpxzlXKRktxdmAP7qwoDpGA6AJRXy7EuNyLpwTN
+	CiC8ARUUSR0Mx8VGdzXTR/eiCnSgsJ71tQkkUO70Ysy9C6Z64S3LelU1yGebCG4xUB0HoEf62WC
+	Qk9jZ8xvV9nOruzr/qaAAuo1mA==
+X-Received: by 2002:a17:90b:1cc5:b0:3b0:9e2c:9b55 with SMTP id 98e67ed59e1d1-3b60e055076mr7160397a91.2.1796526997771;
+        Sat, 05 Dec 2026 19:16:37 -0800 (PST)
+Received: from WirsDesktop ([159.226.94.124])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de122ea4d8sm3983913b3a.14.2026.12.05.19.16.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 19:16:36 -0800 (PST)
+From: Li Sheng <wirsbf@gmail.com>
+To: jeff.hugo@oss.qualcomm.com,
+	carl.vanderlip@oss.qualcomm.com,
+	ogabbay@kernel.org
+Cc: dri-devel@lists.freedesktop.org,
 	linux-arm-msm@vger.kernel.org,
-	Zhiqi Zhang <zhiqizhangg@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v3 2/2] ASoC: codecs: wcd938x: deselect mux on probe failures
-Date: Sun,  6 Dec 2026 10:48:33 +0800
-Message-ID: <20261206024833.37825-3-zhiqizhangg@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261206024833.37825-1-zhiqizhangg@gmail.com>
-References: <20261206024833.37825-1-zhiqizhangg@gmail.com>
+	linux-kernel@vger.kernel.org,
+	Li Sheng <wirsbf@gmail.com>
+Subject: [PATCH drm-misc-fixes] accel/qaic: Use dma_buf_{map,unmap}_attachment_unlocked()
+Date: Sun,  6 Dec 2026 11:16:32 +0800
+Message-ID: <20261206031632.531961-1-wirsbf@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -112,92 +100,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-wcd938x_populate_dt_data() selects the optional us/euro mux and records
-mux_setup_done. If a later probe step fails, wcd938x_probe() returns
-without deselecting the mux.
+qaic_prepare_import_bo() and qaic_unprepare_import_bo() call
+dma_buf_map_attachment() and dma_buf_unmap_attachment() without holding
+the dma_buf reservation lock. Since commit 47e982d5195d ("dma-buf: Move
+dma_buf_map_attachment() to dynamic locking specification"), both helpers
+assert dma_resv_assert_held(attach->dmabuf->resv). Calling them unlocked
+triggers lockdep warnings and risks racing with dynamic dma-buf exporters
+during buffer migration or teardown.
 
-Route probe failures through a common mux cleanup helper once the private
-data is available. Use the same helper for jack reconfiguration and driver
-remove so mux_setup_done stays consistent in all deselect paths.
+All callers (qaic_attach_slice_bo_ioctl(), qaic_detach_slice_bo_ioctl(),
+and release_dbc()) execute in sleepable context without holding spinlocks
+or the dma_buf reservation lock. Switch both call sites to
+dma_buf_map_attachment_unlocked() and dma_buf_unmap_attachment_unlocked().
 
-Fixes: eec611d26f84 ("ASoC: codecs: wcd938x: add mux control support for hp audio mux")
+Compile-tested only (no QAIC hardware available).
+
+Fixes: ff13be830333 ("accel/qaic: Add datapath")
 Cc: stable@vger.kernel.org
-Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
+Signed-off-by: Li Sheng <wirsbf@gmail.com>
 ---
- sound/soc/codecs/wcd938x.c | 24 +++++++++++++++++-------
- 1 file changed, 17 insertions(+), 7 deletions(-)
+Note: commit 77e0b2d2f4f3 in drm-misc-next renamed these helpers to
+dma_buf_{map,unmap}_sgt_unlocked(); please adjust accordingly when
+merging drm-misc-fixes into drm-misc-next.
 
-diff --git a/sound/soc/codecs/wcd938x.c b/sound/soc/codecs/wcd938x.c
-index 1c4833584b..0ceec20d26 100644
---- a/sound/soc/codecs/wcd938x.c
-+++ b/sound/soc/codecs/wcd938x.c
-@@ -3167,6 +3167,14 @@ static const struct snd_soc_component_driver soc_codec_dev_wcd938x = {
- 	.endianness = 1,
- };
- 
-+static void wcd938x_mux_deselect(struct wcd938x_priv *wcd938x)
-+{
-+	if (wcd938x->us_euro_mux && wcd938x->mux_setup_done) {
-+		mux_control_deselect(wcd938x->us_euro_mux);
-+		wcd938x->mux_setup_done = false;
-+	}
-+}
-+
- static bool wcd938x_swap_gnd_mic(struct snd_soc_component *component)
- {
- 	struct wcd938x_priv *wcd938x = snd_soc_component_get_drvdata(component);
-@@ -3174,8 +3182,7 @@ static bool wcd938x_swap_gnd_mic(struct snd_soc_component *component)
+ drivers/accel/qaic/qaic_data.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/accel/qaic/qaic_data.c b/drivers/accel/qaic/qaic_data.c
+index be3ceb8c5..988b8464e 100644
+--- a/drivers/accel/qaic/qaic_data.c
++++ b/drivers/accel/qaic/qaic_data.c
+@@ -895,7 +895,7 @@ static int qaic_prepare_import_bo(struct qaic_bo *bo, struct qaic_attach_slice_h
+ 	struct sg_table *sgt;
  	int ret;
  
- 	if (wcd938x->us_euro_mux) {
--		if (wcd938x->mux_setup_done)
--			mux_control_deselect(wcd938x->us_euro_mux);
-+		wcd938x_mux_deselect(wcd938x);
+-	sgt = dma_buf_map_attachment(obj->import_attach, hdr->dir);
++	sgt = dma_buf_map_attachment_unlocked(obj->import_attach, hdr->dir);
+ 	if (IS_ERR(sgt)) {
+ 		ret = PTR_ERR(sgt);
+ 		return ret;
+@@ -936,7 +936,7 @@ static int qaic_prepare_bo(struct qaic_device *qdev, struct qaic_bo *bo,
  
- 		ret = mux_control_try_select(wcd938x->us_euro_mux, !wcd938x->mux_state);
- 		if (ret) {
-@@ -3487,17 +3494,17 @@ static int wcd938x_probe(struct platform_device *pdev)
- 
- 	ret = wcd938x_populate_dt_data(wcd938x, dev);
- 	if (ret)
--		return ret;
-+		goto err_mux_deselect;
- 
- 	ret = wcd938x_add_slave_components(wcd938x, dev, &match);
- 	if (ret)
--		return ret;
-+		goto err_mux_deselect;
- 
- 	wcd938x_reset(wcd938x);
- 
- 	ret = component_master_add_with_match(dev, &wcd938x_comp_ops, match);
- 	if (ret)
--		return ret;
-+		goto err_mux_deselect;
- 
- 	pm_runtime_set_autosuspend_delay(dev, 1000);
- 	pm_runtime_use_autosuspend(dev);
-@@ -3507,6 +3514,10 @@ static int wcd938x_probe(struct platform_device *pdev)
- 	pm_runtime_idle(dev);
- 
- 	return 0;
-+
-+err_mux_deselect:
-+	wcd938x_mux_deselect(wcd938x);
-+	return ret;
+ static void qaic_unprepare_import_bo(struct qaic_bo *bo)
+ {
+-	dma_buf_unmap_attachment(bo->base.import_attach, bo->sgt, bo->dir);
++	dma_buf_unmap_attachment_unlocked(bo->base.import_attach, bo->sgt, bo->dir);
+ 	bo->sgt = NULL;
  }
  
- static void wcd938x_remove(struct platform_device *pdev)
-@@ -3520,8 +3531,7 @@ static void wcd938x_remove(struct platform_device *pdev)
- 	pm_runtime_set_suspended(dev);
- 	pm_runtime_dont_use_autosuspend(dev);
- 
--	if (wcd938x->us_euro_mux && wcd938x->mux_setup_done)
--		mux_control_deselect(wcd938x->us_euro_mux);
-+	wcd938x_mux_deselect(wcd938x);
- }
- 
- #if defined(CONFIG_OF)
 -- 
-2.54.0 (Apple Git-157)
+2.56.1
 
