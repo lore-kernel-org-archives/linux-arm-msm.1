@@ -1,104 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796559552;
-	b=OS1nP+GF+a8GfWD5Pg0P2TQG4hYixjhNKQdoFppS2NzsOFWc2E/MGy78mLfDAbNAZq7q
-	 C109jJe9meMTbW4Alvlsvnau/Jy9+fVDrucBz4ddR3/484Ynm8H1wvyUQbcmKGqp/Lb+p
-	 LiqMfUbsHBeqEX+NYkR0JWGzRGt7OUY/rCnY/+Vsp6ahi4UuEnh47ORTuI+eB4lDlbsTQ
-	 wSQlZmIF9oZ1UHLRQD2atkvjwyGyoUfzG9B91yTznT5ngHatcmSc8icBc+3WLwTHHuxGd
-	 6CQEbJ8p6wDCFP3qX6486f4fwbhGayGjUmgqZOATADffKyUwQFKRf81zTkizrTT+K1g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796559552;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=YTrM0mLsFBQMknQjlj8leHHNhNW+gCS8sp3AE3hSZMU=;
-	b=qvoLLgLYvlhrpp8ur1PSRs85O5amwSXnj3Iue72RfthKVdNK944N2pvo+ijXAtSTpo71
-	 1BsgjwBsA67nL186i8+68Oe9CHpu2Foy69xGgJBhihpeoarmh6MCCU+jt4FFmyilYajgg
-	 jMVYd4EwH9Eh+YWaiSG0Q0pYd8xLhFn/Jk22+6LrIHV0YBC/9tIPdxFStCNW5TyUux085
-	 aH9lsvLrnDljwJiuk0EMERXlglmBn/L5/9sBpxjuBvm2xy1MuIdtqociXzrAYB5YpC19j
-	 0FnkEceGsQfgDX/PvdrHT/B+AwtI4Kx+zRa7v7R3MDbK/+DEeCCb7yCuGTBIy9x4OVg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QBEQSskc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
-Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796559842;
+	b=CsjP2WbxtxjyNhJhN7N1VGgsJYK+XycDpoGI6h0zV8gr0mdeGivr34/tMGy2MN8cCNFO
+	 dWgCrJtqWS6uS4kiyuz3t/HHKRYKku/+bkvkM+jBehfGXviRDA9qlichhNXDfFbUQK9Jn
+	 YdXYyL70eoLJQ5UQv5oOP68XPmcKHzhO7DXB3ptzysj5HGIQ2T1QIjr1RydJu4ALVz73Y
+	 AArxnCHXhd4c1mHyscrPMQlSFbampcSKVzYQHodknNmFhiscX66JemWIflFyEiGUPejdE
+	 I2xo/Of5WoVF8AyX/S/yLCzh5FXiFNT7xvxP2ZeHwOInu7HHes9UNJfKT4QlJElbesg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796559842;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=JnYPGZ8BjdqaK3g1qvQIsg4CbML9RcFhXF2QkKTcG3o=;
+	b=5Z/725nVCHS8tw1ZR1wIUNjLaZYtfbq/lAjxZ912mbWRNelrFKtWgUCHDof+fyZ2a9j+
+	 JRNvhHuVTdLowqAq5s3CHxYBgt8ktmalx7xEpCeSnuqS6Kztk+9kn7ra1l/fzOCCSx4Or
+	 rWsFJnKfeLWqAVj58NAuPH5SkGOU2OFglYhWCmDHRKwgwIpRl6QXkY1IGawJvWgdS2GM8
+	 FMiJ2qQphYOgySlEYujrN8hZAqbidet1hfBmicb2Qi1NPD39epx0btcB3ULUafjd3/wID
+	 jcEiCEsU6calc9ZH5s4YFILhofVLuszBopzw5Ga3jVH87zjM2klTHIyXcZTo6Tre5/Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=AW1rJMM6;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE20D606A321
-	for <linux-arm-msm@vger.kernel.org>; Sun,  6 Dec 2026 12:19:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE20D606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F171D606A31F
+	for <linux-arm-msm@vger.kernel.org>; Sun,  6 Dec 2026 12:24:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F171D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QBEQSskc
-Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-677d35fd1d2so2363371d50.1
-        for <linux-arm-msm@vger.kernel.org>; Sun, 06 Dec 2026 04:19:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796559551; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Bt/H+Xuq6TvyrXs1KkXbQdsSIRI0gfddVMW0jHd0vbHE61ZyXWniIPKS3dRNv766p3
-         oe9T1wWW4aPkJCM+b1I67yvlpZ/WGm/PzKoIXvyArMQFK8bChj5/2NKa7I4laEipodGj
-         XkvumecNfIdMgM3XWW9aQ1SYrfA8zOscVLvd2c87H4aiP9xqkCuSrOXQGE5AnBdSA4bw
-         uGwUGCLQWLhaQ5FL5csvtprSCYnzaTl4x/Sy9rl9tCkjdpB+CyQnzgPVtkkhL/JEMqSw
-         J1mlt+c0APoE2Tb6iQ6Dv77GiEaDEYIgqgm5fUE3jhLrwcULJfOUfQKVrEFsTzXOhZek
-         8XVw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
-         :from:dkim-signature;
-        bh=YTrM0mLsFBQMknQjlj8leHHNhNW+gCS8sp3AE3hSZMU=;
-        fh=+j1pbUdknb4AyG/MW2dLaXOjGtGySGrHv83Mcq/6FJg=;
-        b=A6EgauHYv8TafVt/0D3HlL0XzF4DybjmNvstfq2SAXQaCmZm5L1JehoxFZC7sArSeL
-         FhBnOtQCGDmZ2qcoca9I/3WYz4bsGTvGmf+BzSg+qUeh5oalVL4IPcfyUSjLLVfwTD8h
-         n1xFtQrcJHkrR//abXFpYfLOVswrGkmfbgfd/rbNtzHt6EbZl+eDaGGWl6l5lC9BFgmK
-         xW4oKuGxQ17LGuA2hujQzz5mUVnK82r/HyaZdG5zWpdZk0W2MgGQzxgn1PKWFDTtOJNb
-         JKzCkiunR8lQo/CsxBgiYLSLJwb/QlFqk2A5FGJ4vd4+fLvpfX/yDbQlZFxLmn/k1zFf
-         uwJQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796559551; x=1797164351; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YTrM0mLsFBQMknQjlj8leHHNhNW+gCS8sp3AE3hSZMU=;
-        b=QBEQSskc+PuNk5wHs+pYj9TfdLCFqd3GBig7PNg7y4LwKWJmnZxN6xRVHKzAhNP/2T
-         5j+ByITxbxViznW5rJMLzWtrE5A15udivnXOxX26fLoZc/BTY6U23FKJcMM/uOHWsDcX
-         RdLlYdqXAus1PaM3bQh6z+9TV7A4DqnBL4qZRzKMbd4HeAoE5SCUJ+luTcRfNo61z9k1
-         j1JxC0ixAzUimCoZsTkYdEkEzVsBpLmX2gUm6cvH+rdkrFRyb8iC+AobV5r7p1gam6/f
-         Jlwo/hrFPfXvVhpKh+s/ZKzEFRVJgDwFYgjAIRF6zA08jcAp48ozUsob7eYXh2BaGpFF
-         hqBA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796559551; x=1797164351;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YTrM0mLsFBQMknQjlj8leHHNhNW+gCS8sp3AE3hSZMU=;
-        b=14YfEZ8/qsXJHZCOGAF10r0YnQXn5n3zqllB1/5U6wjNEcwUpeTYs0DBpyBuaYTDPv
-         wrx+iZTC+3Fxj3r1y4YfTGUxTNc6+V1z8/wTSyjs73YTqt2Jx5imWWsEKiTU4BJ5mxMO
-         UOnlM8sAhyVG6GWJIyPz8wHrymB62cJr7Us6Vhs+gYLBKxuCmzIoi+k2A70dU+7c3g3m
-         HRxvyNPCp6c35AXuJ3PYmFp0wZ03R+ZeCzMzeGXmqVn0ocwCGlZE2L/6RPyMYHoPrbCf
-         t2dUqoHhG56Ib4izxnynUfDedSpTgOcx1hLSpsXJJMkYjDkRReMLbZdEnDILdY+tKXe+
-         0U+Q==
-X-Forwarded-Encrypted: i=1; AL+hErFmnuyGPb7XbCDYTWnutlflepY4njBd3yPgIqQGXmEmmsjYRsLKrxX6nbHAh6jFuHjbn+NraE2Jyv8woJNw@vger.kernel.org
-X-Gm-Message-State: AB4q+uHFoWfoO9MXeH0QGmp32lrenuTVy6ZDDIT1yFy9xcBONiq+v6aZ
-	QV44zGp40Nj5drPJ3/ZofApSj8T/tXyM8DkOiqbE4fqPFi9y52rGrmNO9nmn+n8fBdUEi7STv/E
-	lbjv6T0ultFXcJnlbirWLpb3tR5BqtrA=
-X-Gm-Gg: AZFdTZd3sXxaKB94B1aKIApbAS9pQbgS60l35318UnIMWdjszVWT24Jl27AaDpI1reS
-	YRvRYcwpfnKJn084CCDIZNEptuxdXeMUOL6GArrgHKC+J7dCiqfzBgGF/HpH2BZJbhntCWJTvfF
-	FDPut6WVOMB9Jav8vVP2o35vl9huYXHJ0YHTfGKemcPjlUCsg5BYERWI4n+vX4McrSqhGvUnW0x
-	q0wATL/RpbkXSRWg4M6LPT757bBnmm8i1EJahIEg8sGiSz5Ph78QDjnDb7FSj2aWnIcRRlwWYWR
-	SPJ1SF/pv4+t8sd2d1eXt+4cE12Z0lmxsMDVtKwhEMssRkQybqDrJKNOQ+xkT1EHU0+DDs/xUf8
-	CLCesMpc1lvCPMOg5MPiLyy96IrG1YJFrSTZQ
-X-Received: by 2002:a05:690e:484e:b0:67b:fc8a:51b4 with SMTP id
- 956f58d0204a3-67f7245fba1mr1829793d50.81.1796559551103; Sun, 06 Dec 2026
- 04:19:11 -0800 (PST)
-Received: from 16659893159 named unknown by gmailapi.google.com with HTTPREST;
- Sun, 6 Dec 2026 04:19:10 -0800
-From: Steve Meek <stevemeek82@gmail.com>
-In-Reply-To: <20261205232510.MxJpT%mhudan21@gmail.com>
-References: <20261013-rm500q-db-burst-v1-1-bb850d54e2c4@gmail.com> <20261205232510.MxJpT%mhudan21@gmail.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=AW1rJMM6
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 5E1E71A19A7;
+	Sun,  6 Dec 2026 12:24:00 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 26191604C0;
+	Sun,  6 Dec 2026 12:24:00 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 041A511EA00AE;
+	Sun, 06 Dec 2026 13:23:51 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796559839; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=JnYPGZ8BjdqaK3g1qvQIsg4CbML9RcFhXF2QkKTcG3o=;
+	b=AW1rJMM6SVL43jEv6YgnIXLKsnlfW5hx6Vqk4vtB5owcYsCOYeZDI4dcJ5nrhfusfD6GBq
+	rYiwipSeyd6ZUE+zG0Q/j8biY1kocS7e2ch0gMGWLYe9isvOShx1QYQA7IlfNebmLs2U8D
+	Lu1ZZn3oXuiJF4kjL9ymbgXOR6gVYDfOPsgv7eMqz3rtVSJMzQUTBrv1gzAMDrZEct3d0v
+	IvP5xId42y5hMct9X48+l3Dg5qezRB6w13v5L1WFWDWDKTXnAPWhBO5VdHFJD0q5ja7buX
+	tFCfOcetcvLXCgKX6us5TTpozvZA8+klO2+W3y841IluyAQyw/E4/zkEw2yVVg==
+Message-ID: <40dbae2a-5ca1-4f04-b48f-a74aeaf11ab1@bootlin.com>
+Date: Sun, 6 Dec 2026 13:23:50 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -108,47 +62,81 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 6 Dec 2026 04:19:10 -0800
-X-Gm-Features: Aa3M54oQ4g7rLfd56bPunlkiwXQ9nb6OgNkOYLy5Pk-qwJhrcErcz3_PqzMqq5I
-Message-ID: <CAPzME4Y5KbFzJa4283VUTUHfykc1EgcUSVU4zA2G-WKfERxu3Q@mail.gmail.com>
-Subject: Re: [PATCH] bus: mhi: host: pci_generic: Disable doorbell burst mode
- for Quectel RM500Q-AE
-To: Muhammad Huda Nugroho <mhudan21@gmail.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>, manivannan.sadhasivam@oss.qualcomm.com, 
-	jeff.hugo@oss.qualcomm.com, mhi@lists.linux.dev, 
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: stmmac: keep RXC running for atomic filter
+ updates
+To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Cc: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Russell King <linux@armlinux.org.uk>,
+ "Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>,
+ Jacob Keller <jacob.e.keller@intel.com>, netdev@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+References: <20261205-stmmac-keep-rxc-running-v1-1-35f8cb71cb98@oss.qualcomm.com>
+ <ab898725-46fb-4793-82b5-8a9aba269910@bootlin.com>
+ <axVP7a_l0kHA3ASk@lore-desk>
+Content-Language: en-US
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+In-Reply-To: <axVP7a_l0kHA3ASk@lore-desk>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Muhammad,
+Hi,
 
-If you're up for running it, the test that proved it on the D50 was
-ringing the doorbell by hand at the stall, without resetting anything.
-If the downlink comes straight back, the device missed or ignored a
-doorbell. If it doesn't, the device has stopped on its own side, which
-would fit what your debugfs showed.
+On 12/6/26 13:07, Lorenzo Bianconi wrote:
+>> Hi,
+>>
+>> On 12/5/26 18:31, Lorenzo Bianconi wrote:
+>>> stmmac_phylink_setup() allows the PHY to stop the RX clock in LPI
+>>> whenever the platform does not need RXC in LPI and no VLAN features are
+>>> advertised. The VLAN feature check was only a proxy for "the driver may
+>>> program RXC-dependent registers from atomic context":
+>>> stmmac_set_rx_mode() and the VLAN filter callbacks run with bottom
+>>> halves disabled and cannot use phylink_rx_clk_stop_block().
+>>>
+>>> That proxy is fragile because it changes with the advertised offload
+>>> set, and it does not cover CONFIG_VLAN_8021Q=n. A filter update while the
+>>> link is in LPI with RXC stopped can be lost, leaving the hardware filter
+>>> out of sync with the software address lists.
+>>>
+>>> Since the driver cannot know whether a filter update will happen while
+>>> RXC is stopped, keep RXC running and never let the PHY stop it during
+>>> LPI. A platform that has verified its filter programming does not need
+>>> RXC can restore the power saving in a follow-up with an explicit opt-in.
+>>>
+>>> STMMAC_FLAG_RX_CLK_RUNS_IN_LPI is now redundant, so remove it and its
+>>> qcs404 setting; keeping RXC running everywhere supersedes it.
+>>
+>> That would introduce some power consumption impacts though no ?
+> 
+> Yes, you are right. I guess this is a trade-off between correctness and
+> simplicity of the fix.
+> If we disable CONFIG_VLAN_8021Q (CONFIG_VLAN_8021Q=n) there are multiple spots
+> (not just ndo_set_rx_mode_async()) where we can access sensible DMA/MAC regs
+> while the RXC clock is gated.
+> I drafted a possible fix in [0] but as you can see it is much more complex :)
+> 
+> Regards,
+> Lorenzo
+> 
+> [0] https://github.com/LorenzoBianconi/net-next/commit/87da83ada7e971e78908ccbd5bbe104b00654124
 
-What I did, on a 128-entry ring build so it actually stalls:
+Quickly looking at it, it's complex but not as bad as I expected, this can be
+a nice series on its own :)
 
-1. Read CHDBOFF from BAR0 + 0x18. On the RM500Q-AE it was 0x300, so
-   channel 101's doorbell is CHDBOFF + 8 * 101 = 0x628.
-2. At the stall, take the channel 101 context wp from
-   /sys/kernel/debug/mhi/<dev>/channels (the bus address, not the local
-   pointer).
-3. Write 0 to the high word (doorbell + 4) first, then the wp to the
-   doorbell. I used a small mmio tool on resource0 of the modem's PCI
-   device.
+It's important we get this right, the RXC thing have been a never ending source
+of problems with dwmac, and we have the plumbing in phylink to deal with that,
+I'd be very happy with this being behind us !
 
-On the D50 the downlink came back immediately every time.
+but hey we know how it goes now, 3 patches in a small series, a few sashiko replies
+and suddently we have a 20-patches backlog...
 
-If that doesn't bring yours back, it might be worth doing the same for
-the downlink event ring: ERDBOFF from BAR0 + 0x20, the ring's doorbell
-at ERDBOFF + 8 * ring number, written with the event ring wp from the
-events file. If that's what brings it back, the device had run out of
-room to post completions rather than missing a channel doorbell.
+Do you feel like sending your more complete change ?
 
-And the 128-entry ring with burst mode off would still be good to run.
-If that never stalls either, it points to modem_qcom_v1 wanting the
-same change.
+Maxime
 
-Thanks,
-Steve
