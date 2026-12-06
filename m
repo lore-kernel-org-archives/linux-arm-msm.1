@@ -1,110 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796565134;
-	b=IwODfwrNXyAGH5sALXUCrJKA6MKmar7/ux9rDWA8LBJWaQlh451S7Qbj9gpE3qdOHVwh
-	 2/lV0Nh7AEZP+CYIiYFi2Qzx+5rb6KcUBAuyQws8hggvPwZeyuqNafJ9cIFAJVAl2Y1hZ
-	 hfBGvQq+xjs6j3FqgJpza6xlClAp28e9G+f44klbPQcIuI2GgkaJJSMGaIkEKwXS7rHTL
-	 S66wqcK/k8eKf/jsyqX7Vy54bIKg7MoPeFRKV6ea1Kr5OcJ2eMlUvXl8uZdkBRDgIk8/X
-	 OX2gswv1i+rXwCtvO2RdbHxK42m70vYLHUkI2BXcU2RBbAI8m/tgC+XMGt4NtfzEkqA==
+	t=1796565895;
+	b=cDBqnqLRvY4VyoUyEG5oIVHfK6mPTqrzlFlQb++L9Ak08CkOF76v1ECoKTed3xmM6PFC
+	 VYEfGm9dAy5YMck+bfvFMVW7W8c4XJlEA21TlRgJYQHHqOXquNc1sZ27+h3CKg960DJ9a
+	 r4Tt5Yfg/ldmJ7j9R8syxsqAT49wy0298zWTH3E7EUENTClPwcggBlT7ICdYVSQhzChBS
+	 2jEeI/iFOKx67hslmmaq/deqwD327v4t81MiUCxCPgp6GMvdwmrNdQZAn+qQSY1bgNWVh
+	 hFjitsb5DALC/yJJlMmou8mn+UoUM5gxcEDuzKbjYMv8Q9qpxe7EsdYLhZquLFkpr/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796565134;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=5D6SHiixSRkUTGTYp+OVZPiqyP5C/J1QJJ43NXm8MLM=;
-	b=G1R653If8L7Y0CqrSOmackcqN2ipQWV4+3k5k9T3gEQCIwLi+nCnEiHQQryKrftwbHUH
-	 UbgCxqUrM9AMax9VsQj1zOUDi5PrEbvpDzuXKMtC+C8fFwUfQS7BlpeT3yZ291DrRP7nR
-	 93YQfynmhmsCoFFJBXJGy49UH1ZI9ER9M6anOQHHXGjdKc7+A7zg2SdpZfpVYUGWk3aEV
-	 oZbKlVUIn3XRUwapfk5fmnzaLVdmgFqZzmarKOrtgkmy71gZVR4SjnV11cgkH9+1OPkzl
-	 OL4dnnQydkQ3CAP+JCf4twj3EukuyXkT+uoYilVgCpSgRDH2CWntJ/Mh5PEK5BLK4xQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796565895;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=3RBKslcJmAT5L2AQXq06SyyU3rFN4zZcOIaf8EIZ7iM=;
+	b=5LKhMY2A5jcXFuFnhbUV1g5t+jl286hKOpRypKIRklmcaeVm0ovBYootd9FTVv+qW2Iy
+	 arwqOc7RCGQ0ax0IXIuSe36ClA1TWBANKxEhXNw8CYPosSdg66q/XlfwqqVrwvvmdKRaa
+	 cW0e7IV3tVWDN3B41VjZLnaWhNnNobImRjKkG/wqOrPIjYvgfoPfTE69+ZyR0OmahRmRC
+	 RRp9ca8xe8JMQC7WEqlm55t0SyCQCaoBaICizosYSLWVslfZZBCd3051oqGtZ83w60rno
+	 hXgL/q2n8Q2vsKk6r4J5aVxJrkDaNcrmf5G9o5o/UL5Fhie8yD77xRlP4oyPuA7X+aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Bju68uDJ;
-	arc=none smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BDE2606A321
-	for <linux-arm-msm@vger.kernel.org>; Sun,  6 Dec 2026 13:52:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BDE2606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=VbXotthN;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 710C8606A321;
+	Sun,  6 Dec 2026 14:04:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 710C8606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Bju68uDJ
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c505b2e1cb9so350491666b.2
-        for <linux-arm-msm@vger.kernel.org>; Sun, 06 Dec 2026 05:52:14 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=VbXotthN
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796565133; x=1797169933; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5D6SHiixSRkUTGTYp+OVZPiqyP5C/J1QJJ43NXm8MLM=;
-        b=Bju68uDJlkrLCQ5X6sc2oN/aEKZxBPaBliiJijuqn2svjGfm/yQpBdi2Bo0/9UV1EG
-         SMA+IRMqiK+aMH94ZEx2Wz/k/ymY0kUSJAERT19x9pNu1BfvCzeqF16wsUs8fs/icq0p
-         muaUVgql9+FJBeXHsunvp5JsHKx1qhadXsU7ROSaCeu6hW+78ITl1jGfCRqr9h/B4u5q
-         3B20mPL3R3jRvuQPrw/AxhdoJn8z0S7NOYNklVgaE6CUfsSNJh1ULm5GKzQkaA9ofnRG
-         r91A7YJsQlRzZrncE3fVbNdhMObIq9DDxpwHJDFp5EIh4ja9vEC1FEkyjUzD3YcDj6D7
-         aWxw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796565133; x=1797169933;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5D6SHiixSRkUTGTYp+OVZPiqyP5C/J1QJJ43NXm8MLM=;
-        b=bLJ6cI9XaKuadToIcx3dAplWsURCfjaGBeZ2xontEXTyhTLvxaul6s2n6whUss6Ws3
-         /1xnpvvF785gl/AcHRu/vK12jEx8jQ7gFaiIKWG6iINcxWv8yDChgI9Royk26bkUq6MJ
-         x9oWn3hKqdXHAtDwOEZD9wC2cs/0OoM4xfMDqH7iCgkLUlsHcO3+9sZ5bv3UT5NKjTlt
-         O+gxHkmkzUnK+frlUG1RlL+K8N8GewWzVIWinZQHK3aGmIS4AEml3xgmmGQWdK3TRQXc
-         NRVz1sbE8qL5LZsbPuDkIVNCrpWPtslG+qetUAmmikEx4viqM6wytB6HDwr/1QKl9TmY
-         OtTQ==
-X-Forwarded-Encrypted: i=1; AL+hErF3OXnT8ddxRvaruqrwVsNFIYLnl9yqCKEAhH7fHDA0RRFb1rGtmr9YBM1XTchSDCp0brUUslwR0memxVw6@vger.kernel.org
-X-Gm-Message-State: APuU4Z8DCRR5a7dXfsPRPMdgFekBGGXb61l25gFtEPvZeT3YcrZ9u8eQ
-	6TtR2Gw7JlyeebtwhDxrEvbSzCY5HZsp2M6sK5oJNLHxe9Cmal+xn9ItVKfM1+sjNQ==
-X-Gm-Gg: AZFdTZfeknHkXkkQQzWo/rVzceR8W+ac5Yz9VOHaW6DcQTd+AJEalD7THDsF0NcXmS+
-	cDneXzljX86IQq/tLBszO7i2rzOdwpCsQjxwDbvwZvwVo2xuPRcY+fI3o1M2ZauEZjIu0n2iTnx
-	96qDZdErM7LAiyBFYE/hCl/LYsH8c1sDtNVmppaCYNZkzgTYWgD9K5sncLCoSy/6d1f5rQTygY4
-	2Rb14Y4lTGklk3BJKqnQkUJqmo2R4GwMEDdivpRTcOBs7Go5lAx3WsfbwQeYg75Yo3EPDItNZ13
-	bpx2kRhIKbwDXr/9rBFZbIOaQgQKyonFJfUebOupDoH57Wq3/NWrm3HSird3zaMqOgXdBCNcKE8
-	+RACBJwSIYhb2Jwiri+ep5uK3Vyb0ZhQqh7vdRLjykjXPA9PesB6qKYkEhQ2r2zODHe1nvopMZ0
-	uLo9TMsrtA8Fi/C90iSLwj5edGrcF/8V2L/vSki6VAmFrRdTBCgUV1wEGHVCoCqhQVQsUKss+sy
-	sfGllOTWKCLm1Jqbaiit+iy5a81LR83KuserMY7Ylr6Bnv782kWVdjBJ2nKQsHJLsjS6eNdBPZ4
-	e9yVc1C1JHl5cc7o6He57Hopc1wY2tEYZslAuEWXFLS8VdO0/GdJp2HESa86i6E7wnbGa2oleFz
-	S/NQ5V1Mj1i0/IPJXdpqf3DkAckLqt6HXhNHKwWaMXtzXeWBneMamuh7QnMSvIIbaxLdwOV+431
-	5sjUHuHIEGthExDJYd2HwvgI0sEFYEwn+vrqMQnUAHSEbp5JPCepUV/opbhsYQQpOr57hFSBipY
-	0m1NNBEe5rE+p6Uii5XzKEzfknX8RJQ8bZL3ryZDL+K6KQ5oXsMH3i0eoPdlB2wR+wwMf8pwrbI
-	zoDWT3QdcFsf4odLhtxAfMF0LCNh3Ckz5PCC/w9CplemT/9KeRHG3S3+XfF0xQ4P
-X-Received: by 2002:a17:907:3ea0:b0:c50:aa10:d888 with SMTP id a640c23a62f3a-c52624bf93fmr405566266b.40.1796565132916;
-        Sun, 06 Dec 2026 05:52:12 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net (p54aff98b.dip0.t-ipconnect.de. [84.175.249.139])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3b825csm338142166b.43.2026.12.06.05.52.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 05:52:12 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: lee@kernel.org
-Cc: amitk@kernel.org,
-	thara.gopinath@gmail.com,
-	rafael@kernel.org,
-	daniel.lezcano@kernel.org,
-	rui.zhang@intel.com,
-	lukasz.luba@arm.com,
-	priyansh.jain@oss.qualcomm.com,
-	lina.iyer@linaro.org,
-	edubezval@gmail.com,
-	quic_rjendra@quicinc.com,
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=3RBKslcJmAT5L2AQXq06SyyU3rFN4zZcOI
+	af8EIZ7iM=; b=VbXotthNK3kwKikVGW4+nCl4YfMyH8iSsgrddLw8xIgCgTF6zY
+	8JmXsfHGtOJEhoK6ZxnGsHhGeOWLEUXfKlfK3LKTp98y++csCRoBwyzKf9y6Z8m7
+	3zfdY9Vlww5DWFg60mVp+WQWbugV3SfE3vi+001VUXiCl7Z5S4APuB38A=
+Received: from xuqianhui.ustc.edu.cn (unknown [114.214.183.134])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgCnJTp5axVrj9MzAQ--.813S3;
+	Sun, 06 Dec 2026 22:04:42 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: andersson@kernel.org,
+	konradybcio@kernel.org
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 09/10] thermal/drivers/qcom/tsens: Drop __init from ops init callbacks
-Date: Sun,  6 Dec 2026 14:52:10 +0100
-Message-ID: <20261206135210.3803328-1-julius@bairaktaris.de>
+	abelvesa@kernel.org
+Subject: [PATCH 1/1] arm64: dts: qcom: sm8750-lenovo-elden: describe camera PMIC inputs
+Date: Sun,  6 Dec 2026 22:04:41 +0800
+Message-ID: <20261206140441.3420706-2-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261203195529.3063246-10-lee@kernel.org>
-References: <20261203195529.3063246-1-lee@kernel.org> <20261203195529.3063246-10-lee@kernel.org>
+In-Reply-To: <20261206140441.3420706-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261206140441.3420706-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -114,17 +66,76 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgCnJTp5axVrj9MzAQ--.813S3
+X-Coremail-Antispam: 1UD129KBjvJXoW7ZF4kXry5KFWfXr15ZrWkWFg_yoW8tF1fpF
+	W3CrsxKrWvk3Wxta1Ygw18Xwn3uan7Ga97AryDCryYyw43Zw1kGr1ak3Z5WF1Ut395G34F
+	yr9xAry5CFn5ZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBSb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUGwA2048vs2IY020Ec7CjxVAFwI0_JFI_Gr1l8cAvFVAK0II2c7xJM28CjxkF
+	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWDJVCq3wA2z4x0Y4vE2Ix0cI8IcV
+	CY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv
+	6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c
+	02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE
+	4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82
+	IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC2
+	0s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMI
+	IF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF
+	0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87
+	Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUgbdbDUUUU
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARENB2sUnqMX9AAjsY
 
-On Wed, Dec 03, 2026, Lee Jones wrote:
-> Drop __init from ops init callbacks
+Commit ca0eb21c2777 ("arm64: dts: qcom: sm8750-lenovo-elden: add Lenovo
+Legion Y700 Gen4") added the WL2868C camera PMIC with only its VSYS input
+described.  The binding keeps vin12/vin34/vin5/vin7-supply optional, but
+only because a board need not describe an input whose outputs it does not
+use; this board uses LDO1, LDO2, LDO3, LDO4, LDO5 and LDO7, so VIN12,
+VIN34, VIN5 and VIN7 are now declared.  They all point at the always-on
+system rail that vsys-supply already used, since the SPMI PMICs that
+generate it are not described yet.  The comment on that regulator now says
+which pins it feeds.  VIN6 is left out together with LDO6, which is not
+wired out on this board.
 
-On an IPQ8074 board (Xiaomi AX3600), unbinding qcom-tsens and binding it
-again through sysfs oopses at init_common+0x0 on 7.3.7. With this patch
-backported to 7.3 (the eight callbacks that exist there; 04/10 and 05/10
-are not needed on that tree), five unbind and bind cycles complete and
-all thermal zones read sane temperatures after each bind, with nothing
-in dmesg.
+Reported against v9 2/2: "missing vin*-supply properties on pmic@2f for
+active LDOs".
 
-Tested-by: Julius Bairaktaris <julius@bairaktaris.de> # IPQ8074, backported to 7.3
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+index 73f4452..5fb094d 100644
+--- a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
++++ b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+@@ -46,9 +46,12 @@
+ 	};
+ 
+ 	/*
+-	 * VSYS of the camera PMIC is the always-on system rail of the tablet.
+-	 * The SPMI PMICs that generate it are not described yet, so it is
+-	 * modelled as a fixed regulator without a voltage constraint.
++	 * Always-on input rail of the camera PMIC: VSYS (control logic and
++	 * I2C) and the four LDO inputs.  The SPMI PMICs that generate it are
++	 * not described yet, so it is modelled as one fixed regulator without
++	 * a voltage constraint, standing in for those rails; the board's
++	 * actual input wiring is not documented in the sources this file
++	 * derives from.
+ 	 */
+ 	wl2868c_vsys: regulator-vsys {
+ 		compatible = "regulator-fixed";
+@@ -74,6 +77,10 @@
+ 		reset-gpios = <&tlmm 126 GPIO_ACTIVE_LOW>;
+ 		pinctrl-names = "default";
+ 		pinctrl-0 = <&camera_pmic_default>;
++		vin12-supply = <&wl2868c_vsys>;
++		vin34-supply = <&wl2868c_vsys>;
++		vin5-supply = <&wl2868c_vsys>;
++		vin7-supply = <&wl2868c_vsys>;
+ 		vsys-supply = <&wl2868c_vsys>;
+ 
+ 		regulators {
+-- 
+2.53.0
+
