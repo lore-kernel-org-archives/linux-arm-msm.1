@@ -1,62 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796585849;
-	b=5ZC2JCLzxPs4KmMQSZtgcSmTTKGp5PAnrUv1yFh9BvXDG4xrDz2vCZYcoDtk/NNdYq2g
-	 YSJH91Bqugoggvt9FU6atNgixqQS09TSsEpBzfwVBCU2N6ZcFwhkZ4OhgsCKkppHgfugA
-	 7VH+3TVCthmx47fKosX3xVqLoNUVf7GbmnS/prJ20rDOxy2YnZ3/xtISSs4dyQyjxvVaV
-	 gSN0cbbzpWzt+j6+CO3C4ZLjEUaAYpuEZhE9T9ttfFt6lyvV3IL0xIcD+RpsW0OSs7gMq
-	 TAKxgDbM4f/PeqObZ+PpoxRMzTnG0hKnYyBODqyOA4LDF32GOWesWryRh0eQS+mp+PA==
+	t=1796585851;
+	b=kAblzv2ciEStIHxeXWtH+JgutWbeFSskvJUWSOTjA5I2/nDDYNJCDX2kV6Dg+zILih6m
+	 uDsz6J7edSY1bYNyftIWFuntL9hAn/TssjANih76uOrMEjBDweHfbzvzyBywZRqACgqta
+	 1yFpb5Ecjm45hhovMfNnugfVmjuz5m2Qde1dox2oVqpZArcaM7ngy5SYhVXiYYGYEWKKT
+	 RY7e0C0l678vy79cwEVWuxxnA5qW7A0mwlHavR/CPJFmDfMhE6vmrlxLlGhtdhtEcxXtX
+	 y5jDyTIyzn4DnF8kdyZdiAxplfUzQJmAp8lzhatjz9LhFTy1o9TjBGcvrZw8lhhWxlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796585849;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796585851;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=gp61CSb1saqh0pTj2pMTnOQX1qhgrWC5vSEt78nx6Tk=;
-	b=kgA2uacGwxZjByUzogyLUc/1cYbZi7dLtmdSs4pc23Qfjezbq6toJ8ta601E8CSoPx9W
-	 xoy1NsqoPFwvRyhFxjsFC0wOpNqb/QOZyy6rYnYXpP+WjZQdqaTpYrwzUK59T1EfM7dGc
-	 GAUljnwQlHn+QAFwpyIeIHmlUOusCDnVuNk/dwhRRIPo+XlwesP6bT89xO3nh2QXeUF4i
-	 QIg2xOidmwvoUnILdCN3/u8pKA2OezpCe91MmXWeb9uO3uPqD9OP5Y3rRSJQftt7Meokh
-	 0V5SAdG3NUbhCEzE+giU1MFrsRrUM6abwjGPXnWxMS8BnCHSjGr6J80N0Cbb8SE6AaQ==
+	bh=HdVPqKpzSDeB85HbNOa0ZF8Z06cdQi016F5FFri9/7g=;
+	b=xU45sUAtGtps9dWNhhLqPPtCgIaZtoBVMVryWVYQ3REpTsTLmu9cmBVzM9T1Q40ssx+o
+	 FM4It7jqEGzoesmlQjkaVA+Jj492GvJLMtrT4lSJ4GX4ALX1wbKCaC+I8Oo9DN2cpbDZT
+	 OuHgJ9/DVaSS5Zo+rz6PU9RilN+fRh+S150QeYZ5zuNeCO+vgBn0ReNIFMEtQuv+M7+MV
+	 PK9avxfRk+eFdY78U2tOPirz0odnKA50Aa7diQD9X1odj6cmyiM9CRWcX5Lxn0zI6xU4q
+	 mEFh0tpf14BQPWebagz6j6nG61oxXsh9U/s8YdTvKBpV5ro78eRFbB5va0NW6l5+/zA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLqHRjCv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=acceHjiT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCFD4606A321;
-	Sun,  6 Dec 2026 19:37:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 793CF606A335
+	for <linux-arm-msm@vger.kernel.org>; Sun,  6 Dec 2026 19:37:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLqHRjCv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E52231F0092B;
-	Sun,  6 Dec 2026 19:37:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=acceHjiT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAD1F1F0093B;
+	Sun,  6 Dec 2026 19:37:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796585849;
-	bh=gp61CSb1saqh0pTj2pMTnOQX1qhgrWC5vSEt78nx6Tk=;
+	s=k20260515; t=1796585851;
+	bh=HdVPqKpzSDeB85HbNOa0ZF8Z06cdQi016F5FFri9/7g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aLqHRjCvqS+HLRxzLuqXkXllH6PPuAzB5wmzozChFUcxTTKHYHICpQd0W0TyeJscU
-	 HNanZTw3r6m2ZwU8X3I4OwFnTr7PBdhdORdzdTBFDazOAQP8xuCT2mlnqYfYf+rkSj
-	 zJ8PjuoSS5yQJmtZPb5jhrOWcYsJdNQ5qpqJA1sIkn1kFK6sTgJZyZasz8xGPYEMHI
-	 7gY2CqAsfqFgICjRkyarmC9y5MwZNrXLiX3y/60K/Tn5BPtEIgC4fBeouqHT8QY0yO
-	 d5zFMnvt1xt5LlAvfyyWorJ3Fbjg/LIgwUvdIN+NaZ61AMhxFDR3yRxnlaufh8bTi3
-	 9alE8U7A2UIVg==
+	b=acceHjiTdvd8rUypdPJCDMzwik1phEkq9WrbeIUh9Cv+lqw0CB1SlxTKoq167an83
+	 O8d8QTXT4RiUpUSO8guTf4KEENPz9i5PXG+T50Llf+PwxCoClSJ2hMJ8lmXMVuvQH+
+	 M1BnhD12KvRuWQirMJ6L/1ghiGJwNqUkPdUqHvN35NAg1pv6j4SE1I5ck8Cb08Iiw7
+	 CCKzsfMMNh9KWlMzLYZsr2eEWipeqAY4o0T9LVyCotvplA8MEkoSDxG7xtxGB0T0Vw
+	 rQ9GuwANhO/DQEgmIkR1qtgc3OODVZVrjXxoJb6y1RR+yNWbloU8D8oLKB2dfn5DHq
+	 aeFLqg/hqkY0g==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Fabricio Akio <fabricioakio@gmail.com>
-Cc: Rob Herring <robh@kernel.org>,
-	Craig Tatlor <ctatlor97@gmail.com>,
-	Taniya Das <taniya.das@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org
-Subject: Re: [PATCH] clk: qcom: gcc-sdm660: Use floor ops for the QUP SPI clocks
-Date: Sun,  6 Dec 2026 13:37:21 -0600
-Message-ID: <179658584168.2764422.9541726986794804818.b4-ty@b4>
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH] firmware: qcom: scm: Register CPU context save buffer on IPQ SoCs
+Date: Sun,  6 Dec 2026 13:37:23 -0600
+Message-ID: <179658584173.2764422.5924855861944595441.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261203-sdm660-qup-spi-floor-v1-1-4836670e274c@gmail.com>
-References: <20261203-sdm660-qup-spi-floor-v1-1-4836670e274c@gmail.com>
+In-Reply-To: <20261202-ipq_cpu_context_save-v1-1-49482c33c791@oss.qualcomm.com>
+References: <20261202-ipq_cpu_context_save-v1-1-49482c33c791@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -70,21 +64,23 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Thu, 03 Dec 2026 22:29:17 -0300, Fabricio Akio wrote:
-> The QUP SPI driver sets each transfer's speed as the rate of its core
-> clock, and the SPI core takes that speed as a maximum. These clocks
-> round a request up to the next rate in their table instead, so a device
-> whose spi-max-frequency is 26 MHz is clocked at 50 MHz, the rate after
-> 25 MHz.
+On Wed, 02 Dec 2026 16:09:58 +0530, Kathiravan Thirumoorthy wrote:
+> On IPQ SoCs, TZ can save the CPU register context into a buffer provided
+> by Linux when the system crashes, such as due to a kernel panic or
+> watchdog bite. TZ writes the buffer address to a fixed IMEM location,
+> which is collected as part of the RAM dump. Offline parsing scripts can
+> then retrieve the CPU context for post-mortem analysis.
 > 
-> Use floor ops for them, as is done for the SDCC clocks.
+> Allocate the buffer and hand it over to TZ. The buffer size is SoC
+> specific, so carry it in per-SoC match data. IPQ5332 and IPQ5424 use the
+> same size as IPQ9574 and hence reuse its data.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] clk: qcom: gcc-sdm660: Use floor ops for the QUP SPI clocks
-      commit: 4c2e4f42d53e425b90f07dc4c78e7b89aa2e0081
+[1/1] firmware: qcom: scm: Register CPU context save buffer on IPQ SoCs
+      commit: afc094efbdee5093a34df57e88a16e1cab57bfe9
 
 Best regards,
 -- 
