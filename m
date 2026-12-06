@@ -1,129 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796555711;
-	b=XfJOMU6ybDvmalCn8eaEJEezD+HxN72EwGRBjmaqb2OQQuriP1s2Bnmo/Of0jbvexKjq
-	 ec77STgfFfCd8tit4TFVR5l+ojkdnZTaXjQUQ6k++WwoS1j3Xfmlt1/6ktSmPUDbf6y6b
-	 c3YyCurE3MTCW30IeimaZVhLTUtxD/eVyRkJ741z7jMbioR1Q2R8Gd17jwGNYXiuQ5wRz
-	 kBxM/vapQtDGFizsa/xT+xqFlcuoEbD8LHx8X4Tm4Me7+ynf1DWbJEYtN4JBBK78u0s2l
-	 MLED7fGEOd9mhoTALG76rAFNU6+vRywCTyPkqS7Mjzp7Ry5/gdreR+m33gXpKvmX52w==
+	t=1796556008;
+	b=z4as5pTc8yBPs1sGQQivix+gPpxXOTAhSmB3a86NbB1CnB8Q1ZmZrVibU+OKkjSSp0AT
+	 BL+XaqV9/uZkEcaR6kCTavc5mWMpBkVK6hZFt0d4thKXO5oCODG9rRSuQv4rzTyF9NrC+
+	 KRpoBiRQvP5gvWjUvZhP0qsBJb5/PdQ6Yuct1jHHRN1SnM3bOLDrBPVLkIDIKnZzweUBf
+	 Q9alS7kf4uHPGqTP3YnRIWVnEQ+44mM1kXmzQMuFETkfIjA/p+YvCkfGq4ImwDMUyLu22
+	 nCThhSWWzc6WgoFqZ/Iio22uvGiITu0dFAxOVjFPhL7bfhDckYdkAICBzV1yFY956Dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796555711;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796556008;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
 	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=tDgXQckK5CdA8xB34mlbaC++mEsKoiCxfMozDde7Wa0=;
-	b=i6aSV3IR3Vh/zisSmmqWMiZDpKuELyh9CuDW277FnkfXEP5HulZa9C2x9TJWPAfI+KY5
-	 im6sMVBY/HdtfWzA8SPPKYRSA4t+Y4r1t7oJJJOFYcbDmd5zYRSM/4dPwZiEXm7a0N0lW
-	 1VMZX0aginzwFb+o1FgTGYeeiZL73nd4B7l+1TST0FAJsZ0YOkwvZq6N5I2pc05jJkbMO
-	 LzL8K3o7qo7F4rDfH+qi1A9Ma+BrLfXfqZvvt1M4qShffk5uTEUnEypyX+AUG9yC9eFbs
-	 IovIrKQ14k9x9uBCHB/+zfhIFGROUw6GpgaiQaQ6fuzdFn2GS4YNTjV2B83RcUQBYVw==
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=j3ni14EphtIH8RqD6SKvNxnIUkVv4I2TrJYMBryAUGA=;
+	b=w7JGpYZyHu8m97+qJfrvE/5i+tUB6irab2CP+8QOlwtK6IRBH3FD9ICLSTW9ER8Fnl/5
+	 jDiJI1Qyob1b2Dpycb8+8EID5jHi/gTZz++DFPk6TX54zZhm9XFC8UDwe1WxZutcU0TeE
+	 R4MUZGSJs9eScVcfGJuRBbErKMMHSk4IWRM6MOQa3qLV7TYX0P3AR9+eA/HsejqYRhuBX
+	 oBN72Z7/CzIXsEXSdXPlu7oK/Cb2DZrXzS48z6P1PtCq3RBZYEXH2OsYGdSJOjeitdiz8
+	 OSSVD2qvGUYzNd30KEucS7Z/pv0ozi/LezoRA0vtIQs8KkNLeppnOX4I01GjzQbxumg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Bi0xgMv3;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ie4qhaV5;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IREGWpP3;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fAKhRzxh;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C612606A321
-	for <linux-arm-msm@vger.kernel.org>; Sun,  6 Dec 2026 11:15:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C612606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E459606A322
+	for <linux-arm-msm@vger.kernel.org>; Sun,  6 Dec 2026 11:20:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E459606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Bi0xgMv3;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ie4qhaV5
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B6ALAH41063136
-	for <linux-arm-msm@vger.kernel.org>; Sun, 6 Dec 2026 11:15:09 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IREGWpP3;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fAKhRzxh
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B6AL4Iw2657932
+	for <linux-arm-msm@vger.kernel.org>; Sun, 6 Dec 2026 11:20:06 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=tDgXQckK5CdA8xB34mlbaC++
-	mEsKoiCxfMozDde7Wa0=; b=Bi0xgMv3C1qXY69R06yPdG+92oqrW64Z5ACOH3Nc
-	f3Nq7bZ3UUgvzP4KYt/6/Qia30PnzYuU8Tk59RDY4+mAJfeKUlvz8nM613biNaOT
-	tUPcDsR8Ipjgjf1w6GLhZqbf7mmYRimFOn9zwY+ncbzMM63Ry9YIoXyRgcZ3OZox
-	VBxBRMaqP3ZYTYVETRKQPQ1PYSJy7t3Mw3s55r4o0CZOZ9rNdG5bKkfvhByxvYW1
-	id+kN1vjwRwJi77RNpRmj3mc+4wtmDxipT8t4Yt9j+EJsreqN6j+wyqVjbZA8wDF
-	X+BzGZ9RBiX+YMvBsJFIOQkNCnkovh490HhwtQzgzJb0UQ==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbmwuend-1
+	:references:subject:to; s=qcppdkim1; bh=j3ni14EphtIH8RqD6SKvNxnI
+	UkVv4I2TrJYMBryAUGA=; b=IREGWpP30FAAa9g6TqUWbvm+IT7tKHVY22ZN23UA
+	KukuC6YDCHdur2Zv/TpGW0jf1lDCBC67g8lx2JDZWrJ9X8Z+UCY3FwUu0l+zGqFW
+	uqE3cqjTKFZylscyDl8aiVyUpmIkmkvqAUUSddEwkSRfTlV5q2VwswZzySBDzrZK
+	NMd/3E6UASFIrqTx1+aJhbLZrIkzulxXsCjuiZwMCZ5N1tMYlV6aXQM45Mb92c3O
+	QAkvKgpz09Fc8O9gafNtq5q6QYCywpg/NIVVq+CNi5Z25HS8ERJqXXl0zF7q70Su
+	brOvZvKZJ5u8K714TnUIeDx9JwEaWIg1xe1sUFUNi94gcQ==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbshkbvn-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Sun, 06 Dec 2026 11:15:09 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-94a75bc3ba8so385341785a.0
-        for <linux-arm-msm@vger.kernel.org>; Sun, 06 Dec 2026 03:15:09 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Sun, 06 Dec 2026 11:20:06 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94a75bc3bf3so368341485a.0
+        for <linux-arm-msm@vger.kernel.org>; Sun, 06 Dec 2026 03:20:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796555709; x=1797160509; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796556005; x=1797160805; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=tDgXQckK5CdA8xB34mlbaC++mEsKoiCxfMozDde7Wa0=;
-        b=Ie4qhaV5UWbgQHPWiCV/Oo6QzVUuvU7nCat0ssZyPzEv7AoIGtNMZEZzNG55FpLxeD
-         ha3bv8BGhV25LLNou4qq/DPR01mCbMXuYdpJ9m57jyb2ANcgAIKy0VCK/aLSekJAgc5k
-         zMYjXDVX3AWY3MlbcbfVLWNBpdIo0QcoS6Y1M+kguzOx9PE7kMsO8ZDS0ui6BjlHAlS5
-         KiFtiebr7DL+5x4fGdfRsjKeHaJ41vW/447Q4aczSCam5XF3oj+JIn0NYMUHEnrJnigg
-         sx0tP4za9JVxZI7kJgu50u1texpW5VMy+54l9qQXUeccXjxwk+f1Y3TNh0mde6hCwulm
-         A99Q==
+        bh=j3ni14EphtIH8RqD6SKvNxnIUkVv4I2TrJYMBryAUGA=;
+        b=fAKhRzxhHckcO5m7IUxRBsRJ8qmERxOziwfbfAQxncIOUaQ6e+Vg/rMXjgUcZcCJAX
+         rqqejMbKokFbO2g9q+bBRrN08++0mOEuxLBc1R3BZCX5DR50sLHJYNenucB/ZxX0Uw6P
+         wRCrDGtd/KI6Vu8i8L4JpWKmKmd5R9b3YtjztVW1CviSr33l6/RzkqaY09k0QfAAs2dk
+         iMDyEXS99rtxPW3qD56vWt4fnId0hZgFg3pgciaY+BSUd+LlUpBxmTlhY5C4j2+uzYln
+         stW2qTJuBX4uiuC8/RUzcjMELkJpRcg2ufTPRXWqhceI+j8IS+IiPmkqSqQGo61LSs3b
+         J1Gw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796555709; x=1797160509;
+        d=1e100.net; s=20260707; t=1796556005; x=1797160805;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tDgXQckK5CdA8xB34mlbaC++mEsKoiCxfMozDde7Wa0=;
-        b=FcWeZ3fza0SYdfQFjVZaG5oEHj6kuiLp4PO1WJMxL9U9hU9vm2WASGw2Zby5vLP33T
-         5er0rCMSEd+UZX5Gz0UrzzLDCqhArHVEloQb/N3cO9jLVR9BXmVBa5vNpsJFWVM3khHB
-         b02LyIPo7FVFIcHmgufA+yExb7bx7gEWrfcy8Gw63f8CSI/qmqZW0fAvFBwPZziyuIYx
-         Ld3yN07igB4lrTKB6Rfo7fdfTu//tdzB/hLH0M7fJieA72ylzKfVb8ID+r/jD2PJAtmz
-         giTgN614FeJiWHBAtyRSjUI3m4ZVvraL9RhG+eK75zRj1lrXphdRYvn0DpXWmuQx1BZo
-         fVCQ==
-X-Forwarded-Encrypted: i=1; AL+hErGqVB1+F2+FZivMoK/42PIUQsem9t6MevBzOMDolUK3fW3iW5nc+o++q2lfIlMzKjlO6bHKiXSUiBiYDp0q@vger.kernel.org
-X-Gm-Message-State: APuU4Z+v7DOsKRA6DmrmLgkvfaJ7xwiRIdAIjhxkbMMwlPlQ9A2U0NMG
-	6Wu4QzuHjPwnyIPdEaI1X6Cr++UFC9zrq8yLyXG3aSijeVXxLMcEj+GA8l+/IP0pyngkF9oJC7k
-	e7OF4wiMrFMTltMFiFrLrq6rb9PbPsWidsy1Ja7vLtAZEr5evzJpD317o74V8kWdJF/av
-X-Gm-Gg: AZFdTZcBF9G7hMo0wQcDMyI6bWLAt5H1Hz898UKGdFiN8KgkwB3FDf4sI1hnY1FhfXt
-	AnTIocGEGPob214LAyE6pA5C9HmdRJtwG0pd1nrmoDZMT862vOZN2OC4xB/knEbUpPAXP2ISay8
-	UdgRpt4G74AIsAdFLHgtt+/zTo+tTmwEgVzifACWEaHyeZ1eWrRnyTNCQSp7DkIiKp4qCyvDmV+
-	/7UQl4qYQeaIgJu915g5CD/ckKrpnKa1IYRtjFmqvxjDsRP+ZTcCmjEAXBi2E/Mwwbso1dgJmeq
-	BYHpiPR0ECIrB/fJnc/Wa5jywhLVi9D8Hco3aASi+m9LlyMWYwU+do0jR3uIP8VJ+8Sgi5EE68o
-	9DQM96UzXmg6OAmlol70htYi86MS5lBR02JTQN5r/olzEwMK8XLh2Kt/Nt+AeuQLltJcdnUw17b
-	tcB38hnb8gJqEO61TrXtFKNVItNIxdenb9ngANgj/MnDYojrLGZYS7PcRj7anq
-X-Received: by 2002:a05:620a:4405:b0:949:7759:7fa7 with SMTP id af79cd13be357-94a82ddad0emr1152334885a.59.1796555708695;
-        Sun, 06 Dec 2026 03:15:08 -0800 (PST)
-X-Received: by 2002:a05:620a:4405:b0:949:7759:7fa7 with SMTP id af79cd13be357-94a82ddad0emr1152332185a.59.1796555708285;
-        Sun, 06 Dec 2026 03:15:08 -0800 (PST)
+        bh=j3ni14EphtIH8RqD6SKvNxnIUkVv4I2TrJYMBryAUGA=;
+        b=R0KyJpRZVia/Tc4OfsXbXeguSXXXoNdtbeob6kkucZe7L/PTYbOJQyrzey6P5ZFBfq
+         aoBauCbKZAVP1YUfLO+DhTPvoTjlTfm5oGaHumIQIuBO4b5AxzvvSQ7ba8DnZJhR6AxK
+         X2WwCn9LCLl/J9q+T2x+sBH+y15Kl5zwAeCP/GObZEhJiT9oRwTKY8jZ35vY6Sl/M9cm
+         //uLxqw7hQNVF56zCnJM9EC6YpYLFRo1SygxMOY5b+W6naYSj0bScVFH+zh5KjgPwEYO
+         1UNpmhllGi6N6GmUQT7osc+13csGO45Q4hZuMroDHDpnobtxUKcA0MlPKuz1fISGywEY
+         uqVA==
+X-Forwarded-Encrypted: i=1; AL+hErHTdVRS3i1jed1J+xt47g6aTJv+BprBrxdEWN3A1yLH3w6VxhNdKWG6PPRh/WY8+GwuBc9xCaJ4ZmxrHFpo@vger.kernel.org
+X-Gm-Message-State: APuU4Z9nhj6vqkZaDilOdf8gpULdJ0//vVMNmhcHUYmCDFrNuBdoIz5e
+	S/xiSQd6FYT00byVbZUSjHr/7Qq7r6n/Bkouo+al8h+qfWOjx6IWxqktQv5TGtDD9qWuVBncEiT
+	3sCcdqQmi0boSc8S9N3RoSxbE4dL3mqKCwUBibthue3UK0HOH/Bd1tHKYuoFkNkFjCJ4z
+X-Gm-Gg: AZFdTZeDgm223KaOjjLCLqz4yI8rryPEBPn3QvFzS/DjSx9rq1u1WeyiehsUVVMjzBg
+	XxZh9WT8CUa//4EfxpZXih2c5GD1HjlztsECWuYByrCeCcZAtjKaxXFmL4hwuXewn+dV2Oab0NW
+	ZXgozYtXIBPLP9baAhdDTptCL1lBvKU2HW8evG9GYxRH/R+/Le7aGprefHkz6g4m3tF1aRAIDAU
+	gwovI7qEhKypX1GjDR8aksz9PTB5fZ2fadfmta3v9+eFtmgVqne7V+aF7EAVJm3Wmtd8Yl9i9rh
+	x6K7A0V6wZUhVQFF7/eyHx2jHK9/OJhHrG44wNhSSaeg6iTQZh48rzjBVja9Rttd3wMvI3iBRqb
+	R2PtXdDa+3TYnKhoyvYylLwf53qHgXZmvmHINASKrXXaZd6LvnCPtQj9gF7vnCDJqLTDwtuT3B+
+	pGrv0xUn3CgVp0+4nb0evvpJSJyU76H86N1T4pQut4llzmeesuwbGpYM4/XoK6
+X-Received: by 2002:a05:620a:46aa:b0:93c:7f48:8f46 with SMTP id af79cd13be357-94a82692fd3mr1107525685a.4.1796556005462;
+        Sun, 06 Dec 2026 03:20:05 -0800 (PST)
+X-Received: by 2002:a05:620a:46aa:b0:93c:7f48:8f46 with SMTP id af79cd13be357-94a82692fd3mr1107521785a.4.1796556004949;
+        Sun, 06 Dec 2026 03:20:04 -0800 (PST)
 Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0037ffb49sm26664891fa.40.2026.12.06.03.15.04
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0037de54bsm26455361fa.31.2026.12.06.03.20.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 03:15:06 -0800 (PST)
-Date: Sun, 6 Dec 2026 13:15:03 +0200
+        Sun, 06 Dec 2026 03:20:02 -0800 (PST)
+Date: Sun, 6 Dec 2026 13:20:00 +0200
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Ishu Brar <patches@brar.si>
+To: "Beat M. Liechti" <beat@softbase.tech>
 Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
         Dmitry Baryshkov <lumag@kernel.org>,
         Abhinav Kumar <abhinav.kumar@linux.dev>,
         Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
         Marijn Suijten <marijn.suijten@somainline.org>,
         David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Krishna Manikandan <quic_mkrishn@quicinc.com>,
-        Kuogee Hsieh <quic_khsieh@quicinc.com>, linux-arm-msm@vger.kernel.org,
-        dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 5/6] drm/msm/dpu: Add SM7250 support
-Message-ID: <qjrzuqxusohakyeadebrwhwnx5ioucfrjollebutwpeqzbdgwu@fckmrcog4gfk>
-References: <20261113-dpu-sm7250-v3-0-30bdec59d204@brar.si>
- <20261113-dpu-sm7250-v3-5-30bdec59d204@brar.si>
+        Federico Amedeo Izzo <federico@izzo.pro>,
+        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+        stable@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] drm/msm/dpu: don't reassign resources on color
+ management changes
+Message-ID: <tpfngokuaxjf7ivmjjlempirti3huclhhhscennuz4j3nqz6ji@3ovpkvfujlu2>
+References: <20261101095754.33840-1-beat@softbase.tech>
+ <20261101122943.8155-1-beat@softbase.tech>
+ <20261101122943.8155-2-beat@softbase.tech>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -135,49 +132,167 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261113-dpu-sm7250-v3-5-30bdec59d204@brar.si>
-X-Proofpoint-GUID: GI6xf_o6xOAXPLvF_a5bx8442D1n4IHn
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA2MDAzNSBTYWx0ZWRfXzBANu4IFfF8U
- M2GMHQawPF6KYZDqfUshwIWgPWMFx+zVsRKCP/WW5XHiV4oziFGPPy6ghbYgqUBWC+3leuX7Yzn
- Mv+px/QydrpQLSSb3lHst+RkTWcN570=
-X-Authority-Analysis: v=2.4 cv=ToJzFzXh c=1 sm=1 tr=0 ts=6b1543bd cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
+In-Reply-To: <20261101122943.8155-2-beat@softbase.tech>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA2MDAzNSBTYWx0ZWRfX0cdBbKfr/PuV
+ 3V2vUdT8btxUMfhBRuZXMOx3tfL1OCjll4sHIqizuaoEgyL5+zT58xEzXrtb+egu+lPNOsfIy3X
+ 3FR9aDJFPCJ8OX5503TIBecOAQB2F2Y=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA2MDAzNSBTYWx0ZWRfX3kAgI4lm1VAT
+ XlTOHSAQy+9BDqK1B+kNi96zeSA7lRqf+O2/wFkbOf+kSZ45SifHhbLb1eRjUsifpG9r3KY34KE
+ bUXJSv48Z5cLnMhOW0g11OvYM18/O3hmv5GCeYt4Dn/2U8WFVW9w/4yyEX8QNBrgEqfdLaZFI+d
+ 1InKnGlLdg3GmHMYh2TcaGonlHMJqECC6KifoZmf57aqVg1BHaJWW4FGVe0l5ht2ypMJVSwVbnE
+ VCAn9iRIukqtbzCN/zhkR4sfjbQn11lrB5PV+vukKtgH3BE5RjBjHJXJSRdRmyFBypapR11Vir+
+ TnkWrm0RbE8f0go6KTQAQaBda29Qlxe59mKCNQkZJczLeaVuffoe/xIm5U3qBXw3/XMGkC94I9t
+ akk58gRJzW1cSPJvCnVc+ChPy2E0P3N9hQL8jAAUlYdmVLJWWO4K8aGsmScNCTjtRVLkUPdmtlb
+ 5YjO1H6zmrUuGbHKBqQ==
+X-Authority-Analysis: v=2.4 cv=ONiyTiaB c=1 sm=1 tr=0 ts=6b1544e6 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
- a=Jal6vLO4qNuLzgKlUnIA:9 a=CjuIK1q_8ugA:10 a=NFOGd7dJGGMPyQGDc5-O:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA2MDAzNSBTYWx0ZWRfX9OsPauL1MlUn
- D4pl23RAN/wKf1GrWZ+jSpB302ILQ+R03gvAtPiJezPLV8MxCogtHakpYkSPet0wjF+M6wWtzjy
- nuas5vC5V5Gq6s2XVN0RbbZ1B2kLAfXuKDAkxYv/YkdvTkNwgo7UbPWyadUXImsia+7BiYK2z9n
- 2PZkWmxuRYtHM4bsvPFZvVVrSVq+vrKv6PefmpDGq3ANCn1FsCRrjKOuXGM23N/m3S5vHcoYRT0
- vPNkAMQazvh6UQuYpasLKz/gC6B83tLlhddKNkDFA1+DE7LIaMXIz71xtL2xS0PsQSRcyLsNOEu
- mjzTHa89+9IFASOP4QFYwvL1/EvrAo0LBsVpZSOjH3R1d4ISUuiWZTJv19Ab4/CWQAqvEKyOJmi
- GP5RiVzoLMPknEMgcY9NrZ39f119QvdnvlHnIT6e2A6IXsQr79Xg2E1Y3Uf15oHpsKUnBWBaIc1
- 0qY7Rnq6/Zx9N9k1pTQ==
-X-Proofpoint-ORIG-GUID: GI6xf_o6xOAXPLvF_a5bx8442D1n4IHn
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=VwQbUJbxAAAA:8
+ a=e5mUnYsNAAAA:8 a=jVVUZ_fNmEkmwnTE8U4A:9 a=CjuIK1q_8ugA:10
+ a=bTQJ7kPSJx9SKPbeHEYW:22 a=Vxmtnl_E_bksehYqCbjh:22
+X-Proofpoint-ORIG-GUID: 0dLiQgA4CmOF7u7sEG0shGNFxyhuERM-
+X-Proofpoint-GUID: 0dLiQgA4CmOF7u7sEG0shGNFxyhuERM-
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-06_03,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 spamscore=0 suspectscore=0 impostorscore=0
- priorityscore=1501 adultscore=0 lowpriorityscore=0 malwarescore=0 bulkscore=0
+ priorityscore=1501 spamscore=0 suspectscore=0 lowpriorityscore=0 phishscore=0
+ impostorscore=0 adultscore=0 clxscore=1015 bulkscore=0 malwarescore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612060035
 
-On Fri, Nov 13, 2026 at 11:26:38AM +0530, Ishu Brar wrote:
-> Add definitions for the display hardware (DPU 6.1) used on the Qualcomm
-> SM7250 platform. The values come from the downstream lito devicetree.
+On Sun, Nov 01, 2026 at 01:26:57PM +0100, Beat M. Liechti wrote:
+> Since commit 39a750ff5fc9 ("drm/msm/dpu: Add DSPP GC driver to provide
+> GAMMA_LUT DRM property"), dpu_crtc_atomic_check() releases and reserves
+> the hardware blocks of a CRTC whenever color_mgmt_changed is set, not
+> only on a modeset. A commit that merely replaces the GAMMA_LUT or CTM
+> blob of an active CRTC can therefore move that CRTC to a different
+> CTL/LM pair without disabling and re-enabling the pipeline, and the
+> hardware keeps scanning out through blocks the driver no longer
+> considers in use.
 > 
-> Signed-off-by: Ishu Brar <patches@brar.si>
+> This is easy to hit with GNOME/mutter on a laptop driving an external
+> display: closing the lid disables the eDP CRTC, and in the same atomic
+> commit mutter sets new color blobs on the still active HDMI CRTC. With
+> drm.debug enabled, dpu_rm_reserve() moves the HDMI CRTC from CTL_1 to
+> the just released CTL_0 while its encoder is neither disabled nor
+> re-enabled. A few seconds later the display SMMU reports context faults
+> at the refresh rate and the external screen fills with garbage. Opening
+> the lid again leads to a stream of "vblank timeout" and "frame done
+> timeout" errors and the machine has to be power cycled.
+> 
+> Color management affects the topology in only one way: DSPP blocks are
+> requested when either CTM or GAMMA_LUT is set. Handle that case in
+> dpu_crtc_check_mode_changed() by requiring a full modeset when the
+> presence of CTM/GAMMA_LUT changes, and stop reallocating resources on a
+> bare color_mgmt_changed. Don't set allow_modeset here: if userspace
+> did not allow a modeset, the atomic core rejects the commit instead of
+> the CRTC being silently moved to other blocks.
+> 
+> Fixes: 39a750ff5fc9 ("drm/msm/dpu: Add DSPP GC driver to provide GAMMA_LUT DRM property")
+> Cc: stable@vger.kernel.org
+> Assisted-by: LLM
+> Signed-off-by: Beat M. Liechti <beat@softbase.tech>
 > ---
->  .../gpu/drm/msm/disp/dpu1/catalog/dpu_6_1_sm7250.h | 309 +++++++++++++++++++++
->  drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c     |   1 +
->  drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.h     |   1 +
->  drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c            |   1 +
->  4 files changed, 312 insertions(+)
 > 
+> Notes:
+>     Changes in v2:
 
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Please don't send new iterations as a response to the previous one.
 
+>     - Don't set allow_modeset on behalf of userspace; only set mode_changed
+>       and let drm_atomic_check_only() reject commits that did not allow a
+>       modeset (Dmitry)
+>     - New patch 2/2 removes the CTM-only allow_modeset hack from
+>       msm_atomic_check(), which is redundant with this check (Sashiko review)
+>     - Link to v1: https://lore.kernel.org/r/20261101095754.33840-1-beat@softbase.tech
+>     
+>     Testing: ThinkPad T14s Gen 6 (X1E78100), GNOME 50 / mutter on Wayland,
+>     LG 4K60 monitor on the HDMI port (DP to HDMI bridge), logind set to not
+>     suspend on lid close while on external power. Without this patch every
+>     lid close reproduces the corruption and hang described above. With it,
+>     closing and opening the lid produces no SMMU faults, vblank timeouts or
+>     frame done timeouts, and both displays keep working.
+>     
+>     v2 was retested on the same kernel with both patches applied: lid
+>     close/open, Night Light toggled repeatedly with the lid open and closed,
+>     and a color profile change. No SMMU faults or timeouts, no visual
+>     problems, and with drm.debug=0x16 no commit was rejected for requiring
+>     a modeset, so mutter is not affected by the stricter check.
+>     
+>     On msm-next the patch has only been compile tested (W=1, no new
+>     warnings), not run.
+>     
+>     The RFC "drm/msm/dpu: Force modeset if new CTLs have been reserved"
+>     (https://lists.freedesktop.org/archives/freedreno/2025-March/036824.html)
+>     addresses reassignment without a modeset in general. This patch only
+>     removes the color management trigger.
+>     
+>     The root cause analysis of the drm.debug trace, the fix and the
+>     changelog were developed with an AI coding assistant (Claude by
+>     Anthropic). I reviewed the change and tested it on the hardware above.
+> 
+>  drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c | 25 +++++++++++++++++++++---
+>  1 file changed, 22 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+> index 42d0a529b..cfcc3556a 100644
+> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+> @@ -1516,6 +1516,19 @@ int dpu_crtc_check_mode_changed(struct drm_crtc_state *old_crtc_state,
+>  	    (!clone_mode_requested && clone_mode_enabled))
+>  		new_crtc_state->mode_changed = true;
+>  
+> +	/*
+> +	 * DSPP blocks are reserved only when CTM or GAMMA_LUT is set (see
+> +	 * dpu_crtc_get_topology()), so enabling or disabling color management
+> +	 * changes the hardware topology. Changing resources on an active CRTC
+> +	 * requires a full modeset; otherwise the CTL/LM blocks get swapped
+> +	 * underneath a running pipeline. If userspace did not allow a modeset,
+> +	 * drm_atomic_check_only() rejects the commit.
+> +	 */
+
+Drop over-verbose comments. Ask your LLM to remove comments if they are
+better suitable for the commit message.
+
+> +	if (new_crtc_state->enable &&
+> +	    (!!(old_crtc_state->ctm || old_crtc_state->gamma_lut) !=
+> +	     !!(new_crtc_state->ctm || new_crtc_state->gamma_lut)))
+
+Disabling CTM / gamma should not require a modeset (it's fine to
+continue using DSPP-enabled LM even if it's not necessary). Only enabling any of
+them requires a DSPP.
+
+> +		new_crtc_state->mode_changed = true;
+> +
+>  	return 0;
+>  }
+>  
+> @@ -1534,9 +1547,15 @@ static int dpu_crtc_atomic_check(struct drm_crtc *crtc,
+>  
+>  	bool needs_dirtyfb = dpu_crtc_needs_dirtyfb(crtc_state);
+>  
+> -	/* don't reallocate resources if only ACTIVE has beeen changed */
+> -	if (crtc_state->mode_changed || crtc_state->connectors_changed ||
+> -	    crtc_state->color_mgmt_changed) {
+> +	/*
+> +	 * Don't reallocate resources if only ACTIVE or color management
+> +	 * values have changed. A change in DSPP requirements is turned into a
+> +	 * modeset by dpu_crtc_check_mode_changed(). Reallocating on a plain
+> +	 * color_mgmt_changed would move an active CRTC to different CTL/LM
+> +	 * blocks without a modeset, leaving the hardware scanning out through
+> +	 * stale CTL/LM state (SMMU faults, corrupted output, vblank timeouts).
+> +	 */
+
+The same.
+
+> +	if (crtc_state->mode_changed || crtc_state->connectors_changed) {
+>  		rc = dpu_crtc_assign_resources(crtc, crtc_state);
+>  		if (rc < 0)
+>  			return rc;
+> -- 
+> 2.53.0
+> 
 
 -- 
 With best wishes
