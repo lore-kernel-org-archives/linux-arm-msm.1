@@ -1,78 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.49
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796590245;
-	b=17BlQz+RWpRqvrAwPNFOdFJDJfRG/CRYwo88YcumW+K78F22hYncSbtsTQxAbl/MtJOG
-	 KTwmbgj05yxf5/7ovi2M0xFUk4WusrTGZdP9H40sNL6w+76vl6T3nhLLA663Y532Q9kBD
-	 okfWjDvJZddcXXPJ9Qv17iFHM6zPK9v5mZlzqo+8YQaH3P6FD7AL9bo9n8ihBl7dwxFv5
-	 SJ8clgcmJP0Vq/QXmj3gp7DKQsoYJkg7McT3hCHGLTcUvRCc9OKHR2IzcZWPs4QXI+2l5
-	 SvakCyq9Fr51kv5w/C9GBHRANTBOHQLsv//neMcAXWKU0fDCVD0SbVqkmkMv1IPPBPg==
+	t=1796590585;
+	b=mK+5G90jBd0MQH6RB5kpMCkQmsJ3EcBqlKDlbpLfZJJdT49x3XL+jMXonUZTDpl5nynZ
+	 3HEujMF3jcrxYUAOrq+4p65ZfgZFiJw5tONtP/D87KAPMYibt6hUK2qd980lWnjRhZgaB
+	 lKsQCv7OFTificaOWVlWJmykaWpds3aDFgH6Y0TJQSzoENowUqPipnskgfsrAmAPeEUbt
+	 2XcfeRfe4ERPmLsoe86MNzCOcmTgvtGc0a2pIHDASnLFsPwOqP07VbthUjad3b9ShfrhV
+	 Dk2roxFUA6bVMkfOA8QYOdmQztbXmIkAuTOK0GLRFFPeIlRmb1T7XUL4TpQRUT61Inw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796590245;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8vZUGnfOWSikQhdOnFVk0t1S5M8utvdTb6pKGIiWkbg=;
-	b=ZCHxra3oj4mY/tx2085Tm6IYX/Rc7usMaTJ5yQQl4t43RM0wqqwy4AynyAtIMNy5rI88
-	 S9HJ9tVsbk67wYTc6YjNKT11k2BkZgmqzLvk8JfJAnQO3lWAZE4TZO11Qx8bsZp0GxXm0
-	 YgpmnSk19oA7KK+4bA3Tva153b9zMunbE4w9jbyCnIsx64cmlD9S3gBH+Zpqcb3KEYWSh
-	 aEzKcEbDYBiW1/fC/m+AWzlMcddD5bIX/dQfyIMLu9ByPp/n2nK68Vwd445XLJfUz+XsR
-	 R/lL/RUcmfGneLsxgbNQ7SYoQuLTaMYP7t++8XP9VKhSHs86ry3cD0aCfGFkJbruF/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796590585;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=M8g7c/HlTmyE5TOA3eaZNNd4x5UXBDezhsU0Mia7+c0=;
+	b=RUJur75oDYo6gvRUKnviXJA5C2FttQaOGtB/9D1KIHqaNRfM1c+pKen0UWLbDsZ5XK2j
+	 Ls47YKHoET//Q2UB6gGtybAc8ssTYosDHnzY1UVPYMGIOWKx+xR8DuRuqVshy2tgtn7Al
+	 /EIyz6xWLxeOT6i+376TdEU4y64KjG3xWLPA5EkiCwb5bzCOBou9CK49FaIaACTTmlFhI
+	 AIwVG8zUiGnb9yk3pSJc/JtmGdsVPsfz5tsG5aTj9ZFuUq6w4cXU/O/BrFmf/OHK8CHXi
+	 mBe8P9w9NJ0Jl5MxEVUJcr0fK9K1amBPqjKab5nn0yN0yQDlD5Ejwjj2GiZqysIOiYg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHZ0MAX4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 932A9606A31F;
-	Sun,  6 Dec 2026 20:50:45 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHZ0MAX4
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796590245;
-	b=jsQOCLdIYtoFrmcSwLzjHgv2unU2Cea2LoWF/DYsP7aDucJguxODUMZrSh/oZhA+BWOF
-	 aJEK+bESm8AKagOQXshzK5JJnhE2mx0GKE6XyDnkFKmFutvmDlTO42yeopjDFWNTymSN4
-	 vXcI5rg4qM/Ic+TprgatBGVQumZI2/2mJ3tWVmA7zNoPICdkqDgZapy+suEJhjeAuLun2
-	 /qC82MNzY3z1+Dm+XuI7k8XkShM3UjaOY9KVUTjRhjbDKMcYHLG54MWoQPgiEKOP4BHzL
-	 RBDJNDxu0+JOxY6g7pKYuXayzgrwLKjBu+a4VmLmfyn2LnAq6ndBcrKmdRdNE4UIbeA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796590245;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8vZUGnfOWSikQhdOnFVk0t1S5M8utvdTb6pKGIiWkbg=;
-	b=zI0RI77yGQDxrjHGe+dQrU9cHXKToDOF/PsmZ8NX2tTIxMShHqnXXR91DRiYlgNnBF2v
-	 +R2btd6miqVcAtREP/YcNXwYlHImDR7Wf1wMFzbUtDtiXv3xs5ogcMe9o+caAxyUcfhAn
-	 dYqtwQu7s6e+3otLwdENffRYLP5HtvTk+H5+g78+egqjsPIAGSmCnLt6Xky546lMtC24P
-	 Y55OjygRzmmk2zn/TD3ek1bjs78mLfASzNEUEPSp+c/ua5eTO2WgAn29ei4rFTLSmxq4F
-	 ppfEIZSdGjZai41gIIv9TlmRFtRgQG1CbGB68j2ml7IMbJb4WQptd4LW8YW0vs8ApmQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pUBZvGFI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.49
+Received: from mail-lf1-f49.google.com (mail-lf1-f49.google.com [209.85.167.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DE87F1F0093B;
-	Sun,  6 Dec 2026 20:50:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796590245;
-	bh=8vZUGnfOWSikQhdOnFVk0t1S5M8utvdTb6pKGIiWkbg=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=CHZ0MAX4Y5fU6QL1TVr8wEzgG/po13ooyYjN8He1PxB1nxWGDRXcpOaIGenU01I1i
-	 fSiwmCRi13kLqz3nZlH08MVH9vTDiEQBhO1J+NWllXbOX20iqpGIJwes9MHGDvL+cU
-	 FYr21rHLKvUEPxcarM1GmHWx6fCIEvheDnz61QPuCBM9dNVzdQVdfvNuwgY3fUTIU2
-	 G9teRuB/tGYoym/Pcrkv+RwKF3x41OFuBEuGWTEGCwZK5oU1pGl73mf6pXDaMHjB17
-	 so9b89Ky/XumfEQ3qkkwBNyb+/glIJpgj+/v1LSvAwzt7VWVjUH2nv7KFzKQcbWdlV
-	 gLknlbzrMb+wA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3AA175094D;
-	Sun,  6 Dec 2026 20:50:44 +0000 (UTC)
-From: Jens Glathe via B4 Relay <devnull+jens.glathe.oldschoolsolutions.biz@kernel.org>
-Date: Sun, 06 Dec 2026 21:50:42 +0100
-Subject: [PATCH] clk: qcom: gcc-sc8280xp: Allow PCIe GDSCs to power off
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F85E606A330
+	for <linux-arm-msm@vger.kernel.org>; Sun,  6 Dec 2026 20:56:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F85E606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pUBZvGFI
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c39dfe8f97so184537e87.0
+        for <linux-arm-msm@vger.kernel.org>; Sun, 06 Dec 2026 12:56:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796590583; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AZ8pHmyIYgttJKTLjwJbNFMI8rdFYA55rfdyP/n4dKkFMkFSp2tMMrRhsFJ9UVYxgq
+         Mxt7e51m7nBf2uFWcOVibLibAH8Cyuwdy8feqYqBzDQF0wkB0bE4WhMXj8+9vFb0s6JK
+         VWlD0nEISYkf4g2b2i1NDhNivsQioMwsgZGAduVqRqdeDBjcqrcL39OsRVBc5UXgfipz
+         uMCxCIDHu1ORnY0OetI0fuYXiKPcrt1hUndROB0ubvl8QnAsepTR8XtATjknmyYIgMDk
+         YLXCepEDHBO2YxRjlXHno8T6JYToGX165tumuqSuo9BxiCv7qTQapYJSeZH9aSywBzK4
+         SC4Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=M8g7c/HlTmyE5TOA3eaZNNd4x5UXBDezhsU0Mia7+c0=;
+        fh=Tin9Y4Zlr6Ys/Rt6r81vujlfs8IrHimclRsDrzZd9L4=;
+        b=SkXK72nI3cw3ymOiifKJuqY6MYARuwvdu0eUbyqtmMJ/oAQGxpHN51IIU9/M1BtG+l
+         fnWROleF99/S6Ig8K+O8MKm6mLXp8RCZO5ZJHZS5241JQBUMt4I+6a/nw4iKCNwEhJEx
+         pZmIBMnelzL7OdIlQOtQgexu3mIXQOzmXRAple6KcJ4+3gyU2m91L+ZmXc1wyoDu317T
+         C94SXF8TckBXttphbEbDnvbPUPFEujaz6CXPPM+RWwa5Az/7QwHpRYZWWKPH+vYUaqhC
+         6u45osk2e/NojeyTT5ufQ9uKlOfA6L3aMN5jCXpLd6YvNSQjoago8N7nLzWCSbH5kMZJ
+         Q8Dw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796590583; x=1797195383; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=M8g7c/HlTmyE5TOA3eaZNNd4x5UXBDezhsU0Mia7+c0=;
+        b=pUBZvGFIYlWF4hRljbwnTDYpn8c4m56+jsdBRfWeV6gxjaampeM9hvWHSpDkm1hWGd
+         8vVh3LIp+lfnpyjRkbekALThtxo4jp2mxFoBd5AmXgWSM/bkccjVd7p7IGdxcnsLzsPD
+         EYzUAxJLRwgKFj0l+ZUQQDlplWbPT0dRoV4bya/jX0hUfoVqNL35SDZOr6kG+84Z02cJ
+         /fWjtFIzSvvrGybMohpZrepBN+g8NfErGZosWFBJK/EyxxrfHcLFz7AW71lvRWv4OIMJ
+         n8mnvBZ1spuC29imi2Sd63KEJu6lkO/4RQiPpElau1GRB8/HpIGMGlWiMkJbgt8Uebu+
+         LlHQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796590583; x=1797195383;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=M8g7c/HlTmyE5TOA3eaZNNd4x5UXBDezhsU0Mia7+c0=;
+        b=W3E63SN61+/af+dKB3AYzM6ovGPIgBFu5dHwtKYMxwwCPhroCsKszHmKenr6fsAWpu
+         QHVrHBLjc05kqHoPN0zdwICjBUx1kSnLrFql5uXkAnMlrC9MPnR32iB99BssBip2C1Va
+         nUDMWiMKEVm8v+v+aOcqt4LbtN9FyIn100fTBhaXJekr6KzqDXE4j/dyhIP4jeIO/2Vq
+         PNESTaeFcMOME16avQbU3sqfyzxKHfLRmyLWDZEUci5pFcfpl8D3yQ3KyURipBnV6S4s
+         pANFF9zwKk2l81oAHSGCOhPFiTjvXHecPh83+HTHuvRlel0L5x1jnigPUubmHrghouw1
+         PDnQ==
+X-Forwarded-Encrypted: i=1; AL+hErEivapv2RP5u+ytYCS6N3UbQt4Eelj9ZzcjlyuCS9248/UMkBbkqU6nTano5xfjrCw50tZd7HtPltoP2iCr@vger.kernel.org
+X-Gm-Message-State: AB4q+uGOXXN0d0iUaQnl1HjcdbdSY9TKHsDVrdv4ifhOOu1w5drr0/eH
+	IUZUZXdm64vnJ08xNuNXZdadfXsk16plBBi+yyGnD9AiK46G+HNy5TIiNapfB5ZEchZGevNWGIQ
+	T+VlTF3AJvdkoQzGEj5827g8b5kynaRA=
+X-Gm-Gg: AZFdTZf+qa9t+ksB9OY60Ai5i3h8WDPsNwy2TMkfTR25jK71KcPatxQlOe57hvx/fX6
+	dIV2FXUfmzt5Swx7xloqTwqmH+R0wBYpz91eMSaY9TURqnbiovYTgHEKRLuyRBLOp8iB/HXtuVo
+	ah9z+bX98raOnL3dFLJKzgBcUAvB7/MHdvE2MGoKiCVxGO+uCpPk3T1TGIfV9kBolO9J1ewTUzE
+	NlKNTwcpzlKThkTC8S4eGH50ZEJqin5r5PqJhlXGn4nVExTTOMtbj+iyZpE63XnUGeSP5CpbDQ1
+	XtlYCtRq3xlMzFo1ajxnZnlCDS+gQPihGkFJHTRlBT6KFCpTHu6iwRServpKI/KC07c5U2zDv6J
+	q13rbiZuBi9l5hW7Y0JdC9sjX5llBHX+akpAIK37VEYcw2Yv1xIq2Pn2depuCISo08OIQ2Wy16U
+	owv/qA4Dxp1QEtcMgzug==
+X-Received: by 2002:a05:6512:4022:b0:5c3:3a8b:9de with SMTP id
+ 2adb3069b0e04-5c3861e8b25mr2105386e87.42.1796590583279; Sun, 06 Dec 2026
+ 12:56:23 -0800 (PST)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -82,114 +104,32 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-sc8280xp_gdsc_allow_poff-v1-1-4ffa9a8a9e7d@oldschoolsolutions.biz>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/02OUWrDMBBEr2L2uwJrhdeyr1KCkXZXqcCJXCtNA
- yF3r6ih9PMNzMx7QtU9a4W5e8Ku91xzuTawbx3wR7ie1WRpDNgjWezJVPbo+8e2nKXyEta1fC9
- bSckQOUmRBufIQatvu6b8+J1+Px286+dXe7gdIcRQ1XC5XPJt7nCKGtEy2iBhxH6kCSMKTYkHL
- yx2kBBJJ/hv1mqH1/DnZTKzEcdlFRPDODr2TtGH+W7h9Hr9AHokPB/xAAAA
-X-Change-ID: 20261206-sc8280xp_gdsc_allow_poff-663dfb653363
-To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
- Xilin Wu <sophon@radxa.com>, Johan Hovold <johan@kernel.org>, 
- Jens Glathe <jens.glathe@oldschoolsolutions.biz>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796590243; l=2449;
- i=jens.glathe@oldschoolsolutions.biz; s=20240919;
- h=from:subject:message-id;
- bh=pdPDbBRRnM1nwiB76bmkvSt4+GxJwg4OHKusD5jcUJw=;
- b=3V0IDID0R9UZ5iojQ2kw2Y8B7qHdeQeHJ1gPEArZbTs+s5zhXEJDw/2TLeeuQGWio43gw91wV
- O8hcNhz4vu0AlO/UWKyKYO6PiLR3KIpSzqwdqu1dQbb8tYm2VMKC0nD
-X-Developer-Key: i=jens.glathe@oldschoolsolutions.biz; a=ed25519;
- pk=JcRJqJc/y8LsxOlPakALD3juGfOKmFBWtO+GfELMJVg=
-X-Endpoint-Received: by B4 Relay for
- jens.glathe@oldschoolsolutions.biz/20240919 with auth_id=216
-X-Original-From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
-Reply-To: jens.glathe@oldschoolsolutions.biz
-Content-Transfer-Encoding: 7bit
+References: <20261122-sc8180x-slpi-v1-0-345903fafc96@gmail.com>
+In-Reply-To: <20261122-sc8180x-slpi-v1-0-345903fafc96@gmail.com>
+From: Robert IJtsma <robertijtsma@gmail.com>
+Date: Sun, 6 Dec 2026 21:56:11 +0100
+X-Gm-Features: Aa3M54pFpu62r1nnPfy1mj7QEe8FNp9IZaLhMmLDvOnoP8wq7XKTjd3FJ5ci-0E
+Message-ID: <CAPcTEm-JOLK2HFg=+TJU6P4Av-GtJx-0c8cEgwbivOG0XOGVCw@mail.gmail.com>
+Subject: Re: [PATCH 0/2] remoteproc: qcom: add SC8180X SLPI support
+To: val@packett.cool
+Cc: Bjorn Andersson <andersson@kernel.org>, Mathieu Poirier <mathieu.poirier@linaro.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org, 
+	devicetree@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+Hi,
 
-The SC8280XP PCIe GDSCs were programmed as PWRSTS_RET_ON so they would
-stay powered when the controller had no system-suspend support.
-gdsc_disable() is a no-op for that state, so the domains remain on
-across s2idle even after qcom_pcie_suspend_noirq() has torn the host
-down.
+Please drop this series. Val Packett had already posted the same SLPI
+remoteproc and FastRPC support for SC8180X, and that version also has a
+Tested-by on the SQ1:
 
-The Qualcomm PCIe driver now shuts the host down in suspend_noirq and
-reinitializes it on resume, as on X1E80100, whose PCIe GDSCs already
-use PWRSTS_OFF_ON.  Switch the five SC8280XP PCIe GDSCs to
-PWRSTS_OFF_ON so they can power off once the host has entered D3cold.
+https://lore.kernel.org/r/20261104080200.135431-1-val@packett.cool
 
-Tested on the Lenovo ThinkPad X13s: the PCIe GDSCs powered off during
-s2idle (pm_genpd usage incremented, resume was clean).
+I missed it before sending, sorry for the noise. For what it's worth,
+the node layout in Val's v2 matches what my Surface Pro X SQ2 LTE runs,
+where SLPI boots with qcslpi8180.mbn.
 
-Assisted-by: Grok Bot
-Signed-off-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
----
- drivers/clk/qcom/gcc-sc8280xp.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/clk/qcom/gcc-sc8280xp.c b/drivers/clk/qcom/gcc-sc8280xp.c
-index 2191e27626efb..b109f5b90627b 100644
---- a/drivers/clk/qcom/gcc-sc8280xp.c
-+++ b/drivers/clk/qcom/gcc-sc8280xp.c
-@@ -6781,7 +6781,7 @@ static struct gdsc pcie_2a_gdsc = {
- 	.pd = {
- 		.name = "pcie_2a_gdsc",
- 	},
--	.pwrsts = PWRSTS_RET_ON,
-+	.pwrsts = PWRSTS_OFF_ON,
- 	.flags = VOTABLE | RETAIN_FF_ENABLE,
- };
- 
-@@ -6792,7 +6792,7 @@ static struct gdsc pcie_2b_gdsc = {
- 	.pd = {
- 		.name = "pcie_2b_gdsc",
- 	},
--	.pwrsts = PWRSTS_RET_ON,
-+	.pwrsts = PWRSTS_OFF_ON,
- 	.flags = VOTABLE | RETAIN_FF_ENABLE,
- };
- 
-@@ -6803,7 +6803,7 @@ static struct gdsc pcie_3a_gdsc = {
- 	.pd = {
- 		.name = "pcie_3a_gdsc",
- 	},
--	.pwrsts = PWRSTS_RET_ON,
-+	.pwrsts = PWRSTS_OFF_ON,
- 	.flags = VOTABLE | RETAIN_FF_ENABLE,
- };
- 
-@@ -6814,7 +6814,7 @@ static struct gdsc pcie_3b_gdsc = {
- 	.pd = {
- 		.name = "pcie_3b_gdsc",
- 	},
--	.pwrsts = PWRSTS_RET_ON,
-+	.pwrsts = PWRSTS_OFF_ON,
- 	.flags = VOTABLE | RETAIN_FF_ENABLE,
- };
- 
-@@ -6825,7 +6825,7 @@ static struct gdsc pcie_4_gdsc = {
- 	.pd = {
- 		.name = "pcie_4_gdsc",
- 	},
--	.pwrsts = PWRSTS_RET_ON,
-+	.pwrsts = PWRSTS_OFF_ON,
- 	.flags = VOTABLE | RETAIN_FF_ENABLE,
- };
- 
-
----
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
-change-id: 20261206-sc8280xp_gdsc_allow_poff-663dfb653363
-prerequisite-change-id: 20261205-sc8280xp-icc-d3cold-ba773c83e28a:v1
-prerequisite-patch-id: 0319c172dd128f75f12364aa1ad6b2f978313651
-
-Best regards,
--- 
-Jens Glathe <jens.glathe@oldschoolsolutions.biz>
-
-
+Thanks,
+Robert
