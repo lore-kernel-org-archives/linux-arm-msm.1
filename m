@@ -1,110 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796592527;
-	b=VIkOsNExcae6bJmhWcwm/NWTpAAROMwAuwknu1leeWjc1eapOu4ZO3BYxT8RVRpOoxkK
-	 +QSkZyeA9eHA236TXVlAW1Ofy5fAzCBuw5h5YlXpv0dRpyWh99yz+S+Tbvgx0CWziUdIs
-	 mYV5hnTJw09tnGyYy2rm6qY6gCsi1zsWAeU7CDWA6tYNasJDxjGN8Cpg2e4lrzMD8Wyy1
-	 fi1mALNd4MQ9Stcj2V9Cfydgq5QvnNlEdcv6S96DjhMBkMjXI2zLR+jGy/vHY9lrscNvS
-	 5JqJ6uOaybTIb3BkrQo+akNeMqi14cBKjORcE7n0Z+54/k0FABlQaKDL8DyeN6051wg==
+	t=1796598311;
+	b=oEkhUyWgvffU5s1zKgGtFKd2TCZRWRCEmHOGZquLTWl/orMxt1BeJQmgwcU+BYoarf/T
+	 ubhDMeZAKJMp0Td15fFcm08P6D9avOAG5YaxCrtSl5/7aCsvzyEAqLbo/5PJ+exOyTmzl
+	 rMqAzXstF9ne/oUFa56Sy1SXgrcwjO69UPxBZhJ6tRqyPcpp5DM5RX4bsp4no4zN7YL3X
+	 st48BxHr78XozhyluXPhYNoCP/4ZEwXNy3fQxzmQzhq8seJ6KlGLc94nYI4aO3Fs3OUKN
+	 NkwB8VkQTQ7FZQiWJ1aKdjiyfemYY4H+6mSfYrVuam7b94u1/OHkOfqQAG5xh9Tq3GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796592527;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=TuDdl7vRhUpksRbRjxAJUckY+oLlP78NqR0r6U2XEBo=;
-	b=D490hisryfREtLiirgiiTeJ0f+GL/pbD5VjcYJFOtkY9VNhXxANXKAx0E9sHwQYs+//Q
-	 Jt3JFk5GEMxZ9lJwTr3HmCvNfv0CA4QSyPFdKhXf2qgiC1C7kN7kn6RWTPWxo+GEktEIv
-	 od6nY0RY6tVvy3TkznaqQ5LF62I01XqLUNa+QbQAO0mdDKZ2Ho0dhet7tXtgFyS2/3/D7
-	 nf4VO6mpnTVwirsFuAOiSHNoLokfU00zpLyFiMzOsMblJeMe0artklBtdIW9KSXAGxZUd
-	 CiC0c0rzYmRX7LqVHQt60vt7QlkvahyFc8dhmG5d5X245Z1/OvuvIewIdddHDEZ930w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598311;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=HGGmze+5p7e9RUU9u30yu447S04nxLV3XhVMQQUcqy4=;
+	b=myhQA6c9mk4yQA9Unb9abjeJPkOXZu3sZPBd3w8vMShPP1Y9m/f0AQS/+g4bDBiCW6t9
+	 rZ9M/dpNDJueqSuOUhnk3WJRC9ma9gvbjoEoh1wPzn3yA52wH6e5c8wobEBg6dqk6k+PF
+	 7DivOq6RihsGXVv5Ndh7PDGz52zbcB8cfDQ+Ii+WoXrCqNABb70q6R/qcYwAPOxUyq+OH
+	 0Bs1AC1OLQ44NZpvGO7Uh8lPci17lccYfRhX2WDOAhB/lPjaqjKGYbjBc8RJ7jD9zl3Eb
+	 fQxoRwcFgl9UG7ftMwi9WBWI/QKj+lTd7fc/e3VPFhCQHZXEG/M7JQOmQarXet2aeyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="ogVMXa7/";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=auE1UTo6;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=elCsSDfU;
+	arc=none smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF8B3606A322
-	for <linux-arm-msm@vger.kernel.org>; Sun,  6 Dec 2026 21:28:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF8B3606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C466E60A262C
+	for <linux-arm-msm@vger.kernel.org>; Sun,  6 Dec 2026 23:05:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C466E60A262C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ogVMXa7/;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=auE1UTo6
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B6KcIku1009228
-	for <linux-arm-msm@vger.kernel.org>; Sun, 6 Dec 2026 21:28:46 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	TuDdl7vRhUpksRbRjxAJUckY+oLlP78NqR0r6U2XEBo=; b=ogVMXa7/nGleLXNp
-	mfiQcl4ywfzBleTxHJ/TY54LGj/vffqd3bKy2MnFEQmQhFQg7Y8Nmlxa3z2wgDfF
-	IhhtenhqUCFlFd2gdoRRwOUKGX/qM7w2ZufxNOheLHxOEZvAvW+f95MjZNFiLdK9
-	GPFy8x9h+xN2CJO0E/12CqVoihT8dhYAvOHxhCjKO32KRSCFendA8J9bihg6hhkb
-	raCXpO1U40WkktjgFyvjczwBzMNx37bOyhJjIgvRhjxnQFhZOv2+Jgsi9wP8RogO
-	m0aEt0XtGg2dVkeedOrh2NZTXHkHbqgVZOpDVPGk1B5D6CVUc0ZL6FEcj2lIg+vl
-	wf27IA==
-Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com [209.85.217.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbjs4hs0-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Sun, 06 Dec 2026 21:28:45 +0000 (GMT)
-Received: by mail-vs1-f70.google.com with SMTP id ada2fe7eead31-7d2cba05824so2100975137.1
-        for <linux-arm-msm@vger.kernel.org>; Sun, 06 Dec 2026 13:28:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=elCsSDfU
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c530a7692bcso188190266b.2
+        for <linux-arm-msm@vger.kernel.org>; Sun, 06 Dec 2026 15:05:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796592524; x=1797197324; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TuDdl7vRhUpksRbRjxAJUckY+oLlP78NqR0r6U2XEBo=;
-        b=auE1UTo6Zre4nVSNDn3Xq58VhwLxzPIoRqepfD68w8EzZo2a9Q2BhrEaExd0UFiCKf
-         QOV0ZihjaibdY7hljJ8ibXU25eRo3I4FnzbURjbfCINyYBsGzw1y1QTo2nAAJrbH1BEN
-         BmlB8D0k/pOSvAtS39pDEh58W2V+aRa5yvCYhMDXjvrl5ZfYYerc5xtr94Nc/BsyUrjl
-         xrV6aDqpWL7MP715C71nn47MT7Kh5Ge4ZE1lYGYoektROMWWLwFTxAqYaXG5qILfiP1v
-         9j54arXNjRG3Xbac3ii48ytoJjP2GPgYVbMlQ3YvC4GzPUNOnJ9NGe72O23g3Vic+GC+
-         Z56Q==
+        d=bairaktaris.de; s=google; t=1796598309; x=1797203109; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HGGmze+5p7e9RUU9u30yu447S04nxLV3XhVMQQUcqy4=;
+        b=elCsSDfUJhY6dzEx3dr4+bHAfklId4Gc/IUeh7wb/vkRqWF99CNichhkVsxmc9LVaK
+         KqdaDSqfSN4HK9rZL6Ctw8nadeRzEylk9lOyzCKKICpWAicBVIeMaHQWp7RqhmXFA8Hq
+         cdBP3+SA5EUJ8dCM1ldJPDMXISksiIyguStOqWBtbId1uqVIGINANrwKioGJVAYH5nYS
+         tyBY1sRTZP0fGIiPmpEQjFkFNwQzug6aWfE0BvLIi7f5K0waLVHBjhv4VYXq4M/AJ9R9
+         FAq1w2FD3JrEkJO7es5uqT0sXxnl5JGJW+82Gtz7vl3D6H3ZTA0M2MmOORI1dJWAPdt+
+         4b5w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796592524; x=1797197324;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796598309; x=1797203109;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TuDdl7vRhUpksRbRjxAJUckY+oLlP78NqR0r6U2XEBo=;
-        b=H0XXdLIxdVVwu34yiV9Rx/G1lzf3HroNR6zrggYsvOc4qfzDdHPfDoVEUmL406YWzn
-         po2L8zqzi9hbfULbo+OcB3X0cgxhkPVCgS7ueYLNATClnix/JG13Laa7Mw/37A9w4FNU
-         DWxX2ZR4JTj9ONramULuydWBjO0gkvVvyJuS6bpg7j0G4O74jBGQDylo/JihCKMwTmqq
-         0lQifSx5/4erwLy6WCZw4NzQVwJX2evMhe7GXxwwMLcghMWNTv+GAVpYnT5kBpl/d9Yk
-         dPduXJtC46mrVAeVDAziQl7hWoY15Sj2kmrMjU+502K7PToy3VAGiMLdHnD2K3kmRH2i
-         olrQ==
-X-Forwarded-Encrypted: i=1; AL+hErFfPAwFmOsYNcgpskR4MRI3ESjHyYIOMI7PSpSTB6m5+rqh4XFHitA6pFQMLIr9z8zbNMcBgiVEq344vLcD@vger.kernel.org
-X-Gm-Message-State: AB4q+uEE/Q3kii4bi/TUEr0xbLH7e998NLEClNF0UjtUxk9jY6oLi4Xg
-	XQZNmCSms0hzfQiZ68FkgSxAHQo/kerClaCc+AlEvEtJt3iAtMCfJwM8x9RoTzT4Kg0qFqTT8r3
-	BTHPdtpgSxZp6KwC8o7vTDDpoh/q+wmLQMM5r1gcSW/NSNPvr5XZl1pNGQH+BJKqzQpwr
-X-Gm-Gg: AZFdTZe+Q6xkslncd26DzLeHzTVFK9/oMNEhVLuj5fEeISZGBqM+vRMu24xKkGzm43I
-	qEPEuLA+1YneZlKItsdReBpIxQ+EbXoBcKVIDVLWT3k/sq5mbej9bi8KR5V7gJHlZ0ra+JPokYk
-	zT4wjhOGernLo3um3vWaW1Tj1atsJFm2w4Xx8fPtEQambzGB6vqpLELZ+RJaQTnt3HPjHvbDW2U
-	ZjvF7AYGNne4XkcXSPO9SPVI76vw++1gE2CNnLhaiMfAHk1kjXCa2vlI6CvwNby/iy87FODGQM/
-	dcm4bdRpzx/r4j4qBUw3fkuPmQ/At1cnorOy0oUDlrwFygvaFNKjy/fEL4Fjq0p9ApVQWpy4VUH
-	+70fNPIpGEgn+YbZTdNeGfhL6m04L0O6cp+7Z3Y4DB6YAzzhTi/dVxNW74UJTXcLf5arETqIXB0
-	pv
-X-Received: by 2002:a05:6102:5241:b0:7d0:6cf3:d8f0 with SMTP id ada2fe7eead31-7daec7a7a89mr7349955137.18.1796592523693;
-        Sun, 06 Dec 2026 13:28:43 -0800 (PST)
-X-Received: by 2002:a05:6102:5241:b0:7d0:6cf3:d8f0 with SMTP id ada2fe7eead31-7daec7a7a89mr7349942137.18.1796592523174;
-        Sun, 06 Dec 2026 13:28:43 -0800 (PST)
-Received: from [192.168.68.120] ([5.133.47.210])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4d174fe6fbcsm20087032f8f.58.2026.12.06.13.28.41
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 13:28:42 -0800 (PST)
-Message-ID: <86cbca62-4465-45a8-b99b-f443abca45dc@oss.qualcomm.com>
-Date: Sun, 6 Dec 2026 21:28:40 +0000
+        bh=HGGmze+5p7e9RUU9u30yu447S04nxLV3XhVMQQUcqy4=;
+        b=bjpsTBKtVmcOQJnZ2yf8fWzIpbBoQi0BlotVhdW07/WXnLXhuzZ2OQHhJwHA/fvu6j
+         gbUUX7Kakyrp41hqvmz5AaNKUJ7s/966vzo5Wzql13jkMi02bBwUOS6f0PezTjk4Jefw
+         HD16hDS8iGdlPI5LBeB47/X12nBYoe2wmcelk5WuGSTrmj255TIOZkD8WTHKblRUaO+7
+         T05x6ufxgpVgLJZuyw5/vZLtETeujVfDItzedcO7hmGpr7MVMi9zIAAFnR44Znx5qiBE
+         GXzMq/flR/cIrzYiyKrh3VoZ52U4qOq6ebN/Ah3A6GP+yCqbwU8qZVvow4NMxJVi+BSb
+         OApg==
+X-Forwarded-Encrypted: i=1; AL+hErG2r0eNF3X302BtlVYCKVJB9APt1n4446Z+bZ6J9uDGx6LGOERRevxMJA4+W5Wjbfw/13iYIGxG7jbuSTtN@vger.kernel.org
+X-Gm-Message-State: APuU4Z8qwxyLKn9tuwAxfvIFjf90+kucoIMPFTUiFtYUu46dd6rYZsU5
+	ziRkAlWMVZ1TIKOhNyg6mytiPZ/Vs3QZlzbrVpbD2ke7ZJ5yLD9bzrsC7NUKEc8Lgw==
+X-Gm-Gg: AZFdTZcUsA11iuj3lJwaBF5rpj7Aoirt/NkSw3OjDaEgGL+oq4fEzFoUX76g53ZJly3
+	m+F679vX5cLIB+XKCkNhs2vjM403C4azC2GvtiXEdGkZCaZ4bDQPHwFZsL9qXOeMgKuSaKyevV6
+	qCbj0pYIO6uwISTtC+exiE8NiZUw3j3cNIX7xtc4YghMysf48c7rQJSNIr/MEX6WrQnC2nvd4df
+	ZiJAqg9VO5IKTIjf1M02ygwwo0ZaHfgDCSUn+CcKLQSU+2BlnP7x4P947BE1G+3mAHrgkmChJlY
+	E1QDXtqCWCf9uYfLdKgN+zYFju3v98NoDt+wc5mxctmn9tPLnQ90XhcYt3ln38qKtGCzp8PQXSd
+	Sda0Ha5jiT8pNG5hTQn1p/7PNJmQpv6615Ml1BnMTwQvb2/g/Krot3AbtjtMTCeX/xg4tSSoTuk
+	HcMdi4RZftTk+wwJ6MMMRE53Rcxc2LBc5O7G+KfJg+TkCHNZ+wcaaJFiVHEz8tSZKZ8b689F5si
+	P6PvySCJWQxb63FqNg+VXL2pclmnuk3OrCyWQymC3aqN0Q/lvKoil1YHdWibxGG/rgD5EWq2K0g
+	ku5eW5TWmb8sX0rXoqfTzFuWbGHiskArE8QkFUetb4MMxH2j0TagMgQ8vYTERqbdHVlxQNMtmV+
+	ciHWD/ZOV5Ppb7XNlLmifGzY6dJPrOi5iEo1zDApkGvUrupwKICc35lrs05bzyGdYysj34wQV/q
+	NCiPJ2W3RuwJxoO+fNQyJ8gu1W8XpK0ASgzpK0mNott6NAGc9mzyMaTNtd8tN6snQX3VjihzD8M
+	C3qKtRmsntyLdHwd+9BESdfhbXjM9hMABZlS9HAOEaebMSIiXDoRtK7yccCnj6boMA6pYnfK9Sa
+	IpIm28Q98hpynB5TrUqNNo0PTknKg+R9Ik3ZIg+M22wyfCvi2x7ON80Y2NdlwwAD
+X-Received: by 2002:a17:906:c3d2:b0:c52:6fa0:5f1d with SMTP id a640c23a62f3a-c526fa060d1mr338346866b.35.1796598309272;
+        Sun, 06 Dec 2026 15:05:09 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (p54aff5b2.dip0.t-ipconnect.de. [84.175.245.178])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525d80542esm364709566b.25.2026.12.06.15.05.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 15:05:08 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Amit Kucheria <amitk@kernel.org>
+Cc: Thara Gopinath <thara.gopinath@gmail.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Stephen Boyd <swboyd@chromium.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	linux-pm@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] thermal/drivers/qcom/tsens: Do not arm a threshold outside the trip range
+Date: Mon,  7 Dec 2026 00:05:08 +0100
+Message-ID: <20261206230508.629715-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -114,115 +106,95 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ASoC: qcom: audioreach: Fix payload_size in
- audioreach_shmem_set_media_format()
-To: gollusciolorenzo@gmail.com, Srinivas Kandagatla <srini@kernel.org>,
-        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
-        Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org
-References: <20261206-audioreach-shmem-payload-size-v1-1-9a61f46e9bb2@gmail.com>
-From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <20261206-audioreach-shmem-payload-size-v1-1-9a61f46e9bb2@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA2MDA2MCBTYWx0ZWRfX0tsf9at8I4uB
- 6498l69UdqRSC5aL8R1Gg9vj7YZX64kkevaqvRciTb0KLIpahiqy9OIHGQZIpctqiRyVm3KY1Kl
- s+xY9kq8rfYmHf/+rhQO4Ar62NuerBwa4sndSk+lXooK+fDOVxlzyADg1AcTPCfV6SEq8CbjLeo
- 0iNElmB7CiNBvMmnXGz30hZYXT/9klok6/cHosBf7S3CqhOM8Ackzfghj13alxDJE2tzOsRDCkE
- w9pYrfQwAfWQ4YFFOazue2z9yyJNjDKi6XB3Y5J7+r1YwBYpeVpenVq2sHafAsHadCuBYHPeu8F
- Os5CiAgARYAZ+YbO2AZ5IRj4+LtkvRxHJrcCkw2jbbGVyML1386yJ6evSjJ7Jq61gcEH3nY8V9v
- +TpE5t30oSbnlZzPlUAwnAwDZa0y3VQtq/BAVyMvEaXcMxcGfjg8UpSj4O847WhWAJOKoTMSsfZ
- XdgOjkNp6xqvfWL7FDQ==
-X-Authority-Analysis: v=2.4 cv=OqzaWC/t c=1 sm=1 tr=0 ts=6b15d38d cx=c_pps
- a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=pGLkceISAAAA:8 a=cKvQlzixOVNTAqNa8CkA:9 a=QEXdDO2ut3YA:10
- a=crWF4MFLhNY0qMRaF8an:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA2MDA2MCBTYWx0ZWRfXz5crucOATQbq
- +YlbvL5H/5L1fDf75pzGX36NaqpLMRscCUXxCprRgpb9Au+bGawKvm4H9/T/ti3L+JzwJ+oJS5J
- jKg0jT3XQyw2yW4MteGyPmfGTC48dUM=
-X-Proofpoint-ORIG-GUID: GS4aCuSS_yyIPZMQGdJ0osAVmw8ic1j8
-X-Proofpoint-GUID: GS4aCuSS_yyIPZMQGdJ0osAVmw8ic1j8
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-06_06,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 impostorscore=0 suspectscore=0 lowpriorityscore=0
- spamscore=0 clxscore=1015 bulkscore=0 phishscore=0 malwarescore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612060060
+Content-Transfer-Encoding: 8bit
 
-On 12/6/26 6:52 PM, Lorenzo Golluscio via B4 Relay wrote:
-> From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-> 
-> In audioreach_shmem_set_media_format(), payload_size includes
-> APM_MODULE_PARAM_DATA_SIZE and 8-byte alignment padding from
-> APM_SHMEM_FMT_CFG_PSIZE(num_channels). While param_data->param_size
-> subtracts APM_MODULE_PARAM_DATA_SIZE, header->payload_size sets
-> payload_size - sizeof(*header), leaving APM_MODULE_PARAM_DATA_SIZE and
-> alignment padding in the inner media format length so it exceeds
-> param_data->param_size.
-> 
-> Compute header->payload_size with struct_size(cfg, channel_mapping,
-> num_channels) so it matches the exact PCM media format payload size.
-> 
-> Fixes: 25ab80db6b13 ("ASoC: qdsp6: audioreach: add module configuration command helpers")
+tsens_set_trips() clamps both bounds of the window to trip_min_temp and
+trip_max_temp and always enables the upper and lower interrupts. With
+no trip below the temperature the thermal core passes -INT_MAX, which
+becomes trip_min_temp: 0 C on IPQ8074 and IPQ5332, -40 C on the IPs
+with ADC-coded thresholds (v0, v0.1 and v1). Once the temperature is
+below that value, the lower interrupt is asserted. The threaded handler
+calls thermal_zone_device_update(), the core computes the same window,
+thermal_zone_set_trips() returns early because nothing changed, and the
+level interrupt fires again. The same happens on the upper side, from
+trip_max_temp up to a trip above it.
 
-can you please help me understand the failure usecase here, how exactly
-this is triggering any failures.
+On an IPQ8074 with the lower threshold of one sensor written above its
+temperature, the uplow interrupt fired 42555 times in 5 seconds, and
+the handler neither moved the threshold nor masked the interrupt.
 
-> Signed-off-by: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-> ---
-> Verified on Qualcomm SM8750 (OnePlus Pad 3) against C.28 ADSP AudioReach
-> PCM playback.
-> 
-> Tooling note: patch formatting, upstream linux-next verification, and
-> changelog drafting were assisted by Antigravity (Gemini 4 Neon).
-> ---
->  sound/soc/qcom/qdsp6/audioreach.c | 8 ++++----
->  1 file changed, 4 insertions(+), 4 deletions(-)
-> 
-> diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-> index 5b5289bf6..d439e2ba3 100644
-> --- a/sound/soc/qcom/qdsp6/audioreach.c
-> +++ b/sound/soc/qcom/qdsp6/audioreach.c
-> @@ -1278,12 +1278,12 @@ static int audioreach_shmem_set_media_format(struct q6apm_graph *graph,
->  
->  	header = p;
->  	if (mcfg->fmt == SND_AUDIOCODEC_PCM) {
-> -		header->data_format = DATA_FORMAT_FIXED_POINT;
-> -		header->fmt_id =  MEDIA_FMT_ID_PCM;
-> -		header->payload_size = payload_size - sizeof(*header);
+Arm a bound only when it lies inside trip_min_temp..trip_max_temp, and
+disable the interrupt of that side otherwise. -INT_MAX and INT_MAX ask
+for no event. A trip outside the range is no longer signalled by an
+interrupt and is seen only when the zone is polled; until now it was
+reached only through the interrupt storm.
 
-How about
-header->payload_size = payload_size - APM_MODULE_PARAM_DATA_SIZE -
-sizeof(*header);
+Fixes: 634e11d5b450 ("drivers: thermal: tsens: Add interrupt support")
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
+The lower threshold write and the interrupt count above were done with
+devmem on an IPQ8074 running a kernel without this patch. With this patch,
+a userspace build of tsens_set_trips() and tsens_set_interrupt() taken
+from this file, run against a model of one v2 sensor and of the core's
+early return in thermal_zone_set_trips(), leaves the interrupt deasserted
+at -5, -45 and 206 C where the unpatched code never stops.
 
-?
---srini
-> -
->  		p = p + sizeof(*header);
->  		cfg = p;
-> +
-> +		header->data_format = DATA_FORMAT_FIXED_POINT;
-> +		header->fmt_id = MEDIA_FMT_ID_PCM;
-> +		header->payload_size = struct_size(cfg, channel_mapping, num_channels);
->  		cfg->sample_rate = mcfg->sample_rate;
->  		cfg->bit_width = mcfg->bit_width;
->  		cfg->alignment = PCM_LSB_ALIGNED;
-> 
-> ---
-> base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
-> change-id: 20261206-audioreach-shmem-payload-size-ed18481679af
-> 
-> Best regards,
-> --  
-> Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-> 
-> 
-> 
+I used Claude (Anthropic) to help write these patches.
+
+ drivers/thermal/qcom/tsens.c | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/thermal/qcom/tsens.c b/drivers/thermal/qcom/tsens.c
+index 3e5a501a4910e..61d4d8f8f1fa2 100644
+--- a/drivers/thermal/qcom/tsens.c
++++ b/drivers/thermal/qcom/tsens.c
+@@ -755,6 +755,7 @@ static int tsens_set_trips(struct thermal_zone_device *tz, int low, int high)
+ 	struct tsens_irq_data d;
+ 	unsigned long flags;
+ 	int high_val, low_val, cl_high, cl_low;
++	bool high_en, low_en;
+ 	u32 hw_id = s->hw_id;
+ 
+ 	if (tsens_version(priv) < VER_0_1) {
+@@ -770,6 +771,17 @@ static int tsens_set_trips(struct thermal_zone_device *tz, int low, int high)
+ 	cl_high = clamp_val(high, priv->feat->trip_min_temp, priv->feat->trip_max_temp);
+ 	cl_low  = clamp_val(low, priv->feat->trip_min_temp, priv->feat->trip_max_temp);
+ 
++	/*
++	 * A bound outside trip_min_temp..trip_max_temp, such as -INT_MAX or
++	 * INT_MAX when there is no trip on that side, is not armed. A clamped
++	 * threshold would fire at a temperature the thermal core does not see
++	 * as a crossing: the window stays the same, set_trips() is not called
++	 * again, and the level interrupt stays asserted for as long as the
++	 * temperature is beyond the clamped value.
++	 */
++	high_en = cl_high == high;
++	low_en  = cl_low == low;
++
+ 	high_val = tsens_mC_to_hw(s, cl_high);
+ 	low_val  = tsens_mC_to_hw(s, cl_low);
+ 
+@@ -780,13 +792,14 @@ static int tsens_set_trips(struct thermal_zone_device *tz, int low, int high)
+ 	/* Write the new thresholds and clear the status */
+ 	regmap_field_write(priv->rf[LOW_THRESH_0 + hw_id], low_val);
+ 	regmap_field_write(priv->rf[UP_THRESH_0 + hw_id], high_val);
+-	tsens_set_interrupt(priv, hw_id, LOWER, true);
+-	tsens_set_interrupt(priv, hw_id, UPPER, true);
++	tsens_set_interrupt(priv, hw_id, LOWER, low_en);
++	tsens_set_interrupt(priv, hw_id, UPPER, high_en);
+ 
+ 	spin_unlock_irqrestore(&priv->ul_lock, flags);
+ 
+-	dev_dbg(dev, "[%u] %s: (%d:%d)->(%d:%d)\n",
+-		hw_id, __func__, d.low_thresh, d.up_thresh, cl_low, cl_high);
++	dev_dbg(dev, "[%u] %s: (%d:%d)->(%d%s:%d%s)\n",
++		hw_id, __func__, d.low_thresh, d.up_thresh,
++		cl_low, low_en ? "" : " off", cl_high, high_en ? "" : " off");
+ 
+ 	return 0;
+ }
+
+base-commit: f79e51c70ef3209103fbe0200a1a012eaad763d9
+-- 
+2.53.0
 
