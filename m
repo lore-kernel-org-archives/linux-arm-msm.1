@@ -1,99 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796516576;
-	b=F0ecXXnK2V2tUSynjsCqfUFmZljAvSN4FNRJRcWCkE3ymq6DnT4C4dMJ9wDrU07VJicd
-	 2lHPR3f3rEVL2OGIswkH6QklwAgForeLv0bKNUne0JPOlZszVDN455MR1f5hZ3wC3dklZ
-	 +nNB0bAmtLcmtcK7wN+enambsCnP3UrAQq7nUERlNV807tAIDNxxolr3rP7FXyDnccDng
-	 ImZgti5vFWnBvkUfced/28WGW0YF5Ur15xYU8heN+FxWjYc+RJwUYeMHaMv7PKRNcgD5H
-	 zvi8AS4PzWGax4TsNk4u84u/EHcSXCcH+PE11c+joTtPagJnGXXBK8KKQjTL5mkJwLA==
+	t=1796519610;
+	b=PieA7/qircIiuLw3lOxotHJmvztHZRuYSVfcDmx35+riKkjbxTkTlsi3M92qxfJN6iBW
+	 V8rWHu6pYST6ci5XtK0TzebjcyU0twQUKeDBDxbgfhxfBujbGUt4kAExWxDHn1lJpCxbt
+	 65VxiqBkkdUIV8of0O4WzxJvgk1tDtbv9dMT+xJP53oQ67FIGVjbWf2j9GxoQ5ajgXDWh
+	 QqJQps9bywKF4WzkYT2D/lMkDcElcFbzJ+YhpLeaROjm7xzK1UjNs4/Lfep7ioPrlKnEX
+	 0g3n3yt5zzq0LAbjnf4VA2pslGOu1kYLXN1hP8sqNioKsOn8LIASps58p86D5mNTFDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796516576;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=aiQo0y2e4deyCNF1g8Ls7zxAf/tLLiH38Xn+ER2Zb44=;
-	b=2c+BsxcQmtnRrwAwZMY3vqXLKrt3emtfAuQXqaMZCo2nxllICX0gOoElSMRMB7QyczB+
-	 ctFU3qtgLSv8HChkmTKd7N0Gs92ZKPfsLHi+5MzwRZ9JDCXe6QzCUzZzf3lOjHBCBMrkd
-	 B/7hBiBeZOB445P/F5uWVwxVHIiplVXRz2GpbTdt5B0EUj/6to9ZREkgh1cSUnHQewR3K
-	 cOz2EG+UYL5B47jJuN5KotnVML5+iEJxSqCPMKzxsynVh4zyRZMS2kTZpwfX118aZjbiQ
-	 e4+EOHAgtztTScSfxe4eYFGG9QSDPdIzR7Z4m9QBryyUm+Dr4exbTUn01XOzr7oaCCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796519610;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:
+	 Message-ID:From:To:Cc:Subject:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=NUarZYo9g4rNwKu7d0glbt8+qtMarf32EzxdqGyRvsc=;
+	b=OWplGuSA6E51Ri4FSsISc+jTfJtyLN+Tiw0MOeggFcnfLKGQG//fOZtVkCgOoeOgm3em
+	 edBzVU2A/nRlz5wEb7HLm9TMH3BD6gxUqnM3FTKIeqSopvlw2LX1YMlsmqyEqXsKrnBsY
+	 UP1SolxAXDj9iNsWprsw7kdSN54SLlaUNbXnqp6cGXN+/9KFgd6UhLas76EhXwY7EMtbV
+	 bn6DDNp4ZW7ee2k2OTseLzDgz0P6QWYUXKcDCz0Yyp/MdkR1wSKO6A/ZSucheLGCB1rPp
+	 5pXgd1q+loZ8UdrcZRaO3zpx2S3qIFkQm6mXC6EZguvMvEHqmnWAQZRLniZqV2PVliQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tVhTr5lK;
-	arc=none smtp.remote-ip=209.85.167.50
-Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=B1LEYk1T;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="Zf4Dio/y";
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EB03606A31F
-	for <linux-arm-msm@vger.kernel.org>; Sun,  6 Dec 2026 00:22:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EB03606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75570606A321
+	for <linux-arm-msm@vger.kernel.org>; Sun,  6 Dec 2026 01:13:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75570606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tVhTr5lK
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c14a204305so1392968e87.3
-        for <linux-arm-msm@vger.kernel.org>; Sat, 05 Dec 2026 16:22:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=B1LEYk1T;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Zf4Dio/y
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B5NaIXX3117366
+	for <linux-arm-msm@vger.kernel.org>; Sun, 6 Dec 2026 01:13:29 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	NUarZYo9g4rNwKu7d0glbt8+qtMarf32EzxdqGyRvsc=; b=B1LEYk1TXlCdYfMS
+	BoqRgM7n7zc9o6EJs/UWL2ha062WBB8pxoC9MONt5N1BmVuE3AnHfP5bc+67BpZo
+	8TeGjO2knSN2fXL67csRRUNPRNMZ96c8Nnq3XGCWsKI94SbVqAcfypGWvcpUQNIy
+	PZcn+UwTklrIisSTjKP/Th5XKWRqusw7IX7dTasfm2UvhImR2Skc4joqUpqBMw6a
+	2ErwWAEvAaRnfyhna6mbP/eizkmICW0tYzKwJO5/0WIdMZoMIbl8sSu4U9aVyBnR
+	h4579WlAm13IPNJjE3D0eMSb/0dQ4sCypxQ/rt1rCwZt3gakIb5sbDA0+i62SuH2
+	t24E0g==
+Received: from mail-yx1-f71.google.com (mail-yx1-f71.google.com [74.125.224.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbk52gwq-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Sun, 06 Dec 2026 01:13:28 +0000 (GMT)
+Received: by mail-yx1-f71.google.com with SMTP id 956f58d0204a3-6755fef4f96so3571965d50.0
+        for <linux-arm-msm@vger.kernel.org>; Sat, 05 Dec 2026 17:13:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796516574; x=1797121374; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aiQo0y2e4deyCNF1g8Ls7zxAf/tLLiH38Xn+ER2Zb44=;
-        b=tVhTr5lKrBn/TLxpaeXvlx6rvnvxCfzM/u9JTdXDEmwiS0jvYcb7jMQC6G4mCEwgkj
-         nNoX3qcGl64iRaBSyN6cHjLS9Ur0x3tkx0Gu/4SEe41/81ncKIFr23Bcj9Y0y50fli72
-         5OT6g8RWIXtYu7fWYFUt0H6lYMFwUH30mLgiCM1klR+zo7yjUzZEACMa6HZ+ibITQAW4
-         LLSsGIKyMCpWLyLtjziA4cMl4v+RvqNnm/vXLish92TB7QyMQBPfhwfQT2k/fJsODAM9
-         devrDFoK7SXcyuV+qrKg4qZD9kmFI4C383kphS76ST24aYPey2onDTbuxU7/+HHrecMC
-         hMng==
+        d=oss.qualcomm.com; s=google; t=1796519608; x=1797124408; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=NUarZYo9g4rNwKu7d0glbt8+qtMarf32EzxdqGyRvsc=;
+        b=Zf4Dio/yRkiwdam6t4CEmdNHSqGEWJ2jeXif1BKAG/UAbYWZfN6E+MMsCjrYCfsFpp
+         51HgRm/BzekK2t11cZkiTdtH3JuFIDy+H7+34fYBVlu3/ij0Dr90DFwbHYA7V9A9GZ84
+         1BWzh+F7s4aNJE4BkqM7dBt+yzhkfWDF4JyWCpt8RDezMqAdHp7xe4v5/k0ehwp8m0QJ
+         UFlgruaWMOrqRxSK7dSEa5Z7c7uD/85Rffv/mDK0k0k3mw8CVURXOanuen/an+lNmncT
+         GeJD2OO2+ojntQ7jcFZpoas7lRuTZe/RkKwJxynHohdlrtqiQhBB6Zsh+f67ZyEhVEuO
+         sWiQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796516574; x=1797121374;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aiQo0y2e4deyCNF1g8Ls7zxAf/tLLiH38Xn+ER2Zb44=;
-        b=Yvu9D6lLR84nZsabZMiEnlhQMz3It3ozd0atZv3pody2BZSPqkW7vY40MSqmVU8rpY
-         WObUEuRonFQn85rWbGF4eJdbNIxhqyOwkm247wc18aDzwDCbScje44IpW5bmKTN8k2MC
-         Yybt/GcMoc3/+GgZBRm6UmKharWUOyjwOZPowS8yefUuasqJX2CfgwkgDYajwv6VXp7P
-         jwmDSkm3+JVqZFntvd600A31hazM+ODiBoIyZWJ7GdsohCfEECdq+yVTdxECrNBJWL3N
-         vkdDPEHbbCpzXu1wSaYZqSkm7+0Lx1wDE7/IuqSW6ozP1GpF5wbAlQutrwQcd4LpPu6X
-         aQGw==
-X-Forwarded-Encrypted: i=1; AL+hErHJNxjJYHK1eYOi63Mve8A9/ZE9VSob4KQh1iUjvsptDSsCJiG8iMLoLY+2py87R+QXfpk7Pvr5WW7xPJYX@vger.kernel.org
-X-Gm-Message-State: AB4q+uHpQfKuuLhaAomdO8ZY/U8SMmhiW2MByxzpCsK45brwjcxXnNua
-	/Sy5xvUc58c3dSZrDX1DMCuPooNYpI+UwEHYQP3ji0KhNVrW423zaYEr
-X-Gm-Gg: AZFdTZcTTJFwqXictBJk9vzngV7zxK5UKHLovwHSupMv/lUSBHCarg5UE6YaBt8oJYh
-	Bby+pJlN9rKeShIm29X2GMx62zK460iK0t5wdU8ACB7moq/JypUscX7fDvokFLSn1V9Fq9jRfc/
-	7EyzXNlK0Ons9IZ4ZKz+tdkQ8HrCFDTOuXjEQUJPPJnqH89+Z2r70ksN+rYaFsmjY1+0yvZnzBj
-	qOpOPQZrVKwRCjvECV2oDd2HeTPAsroQeMAiE+PC3dE173gTlGXl+L/gPP+Rzstw6ucAFMXl37i
-	KRumBh9JGDIYzFhK0vjk4Wy5aj7PXY2XXr/Bn+IyT5IRRZa//bINzOniRdohXbv2Z1ZkrK92exV
-	lNQNJU00TdH6kiPY97jIcNxH3H9FX4j8d9lcIcWTllSZtst1GSb2b8XM848AwT0yUAJwmfmvIVa
-	KRCie4hlcOSnxwI95pSNB7SBqDVCuZm2UWb153QfOXJ2V9WEj8exNmBpEK3W/G4UY5IdSv5/up0
-	04+6qYWgejhtxgbupo5i56m54wNJr4YVXRJmqzPmejL8R9buZG5TWI33I0XZT/jDhpRnEQevjq4
-	jSTdoyd/cLkk5twAKN+gfb/zJaTJI5u+FgPGu/ilvQvRbAgb9y6zVfuiVHz0G3jtUnZS4xlAr3Z
-	lAIHxwkiMbrB7Lz7gUtZATwAeQFespXMDSxTLhVVcdYM1/J8Vjc+oA77+br/U3VC35YQCIiwjki
-	o2NAZCsK3VFuSCbWBIGEzXVboJBxKxQpDttTeAr6yz1J8tCOyBMbc4
-X-Received: by 2002:a05:6512:2382:b0:5bf:a6e9:4cf with SMTP id 2adb3069b0e04-5c3861acddamr1225253e87.41.1796516574076;
-        Sat, 05 Dec 2026 16:22:54 -0800 (PST)
-Received: from kompukter-Systems ([193.25.177.41])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b004d14a61sm20884091fa.8.2026.12.05.16.22.52
+        d=1e100.net; s=20260707; t=1796519608; x=1797124408;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NUarZYo9g4rNwKu7d0glbt8+qtMarf32EzxdqGyRvsc=;
+        b=s1M63KLUk2Y4o/Br0u3oYvP1tW+FTXUre8xWBFYCoViu2/37yZjdDf9fiwxNzAAeO7
+         aK73FyjiM8jXZWXCyUowYHmzWPP5Dm5P5+1iAB4KXqXiFUkZGOu5jkk8ta5sO0in2fQ2
+         JtpZhtrICleko8HvvvW3bHsrosXdCBdjNEAIFgAiO4BxBnzTyMZWPKnFO2YcdCgqFmE/
+         IrPM+UNcIZeBBU3JYEonDkNG2TFYlDNSl3P+JI8vpzLWgA6ltv9llF/veb3ZYGbkXa5t
+         YiP0hjr2h8OyiEEhNLW/eaNBsO66NsfWObUv6lGT4JTETrKrKLjbZkbv9OFpLjynkseu
+         cwhw==
+X-Forwarded-Encrypted: i=1; AL+hErESX7gTknnMzWa3AqS75RCKLFdDugym6pEBk3qzZoW6ydbiV88T31ysAI46NJAS9K63Yyoyae1zCz5fgFlC@vger.kernel.org
+X-Gm-Message-State: AB4q+uFGr5PXyej8iy2I9VkBfwG6LkD/GPppYAoZiA/X8sgDbRGrDp9Z
+	mdOGsX7N1j9IorGalNYPD4vNUTVSOxeaHXB0fUmFdP53pijCOM9TFp/4Ja7/4oBn6M6sqWXzLtt
+	kpGTKlruN/VVLbjfxOQXbe7BNA4U0/HSehn0iZNmUP64f75UlZqeBbPg0/0PLRbgQm326
+X-Gm-Gg: AZFdTZfQQpuFEJl8ppE+zNz6bHMh6YM2HwvBXnvCW4tqXZrkf6OPZrFXhMBGvf9c7En
+	D4Aq+8shDL0m0Zu63o7SB5avWECOlohTvVlt5wgsj9KOarcqbF6gN8rhp2R5CZiiUStxC9ExK3A
+	egmFHQ65amxZXBRX0Z8TdqE6maq0Tl8maz3AAxraXbAlhRYa0fdKLRAN721aOp7nVHs5TjUmQ4l
+	QZrUu1Y1D40OaLNJ6JIEebiSHJQa0rraY44+tI1AoqDf/4OuKknK2KUPkaOXghAEsGrdcXA5KF8
+	xXYkCqRS2c1Pj3P6RjtdmAkr/hrgLJZcI17SzbKvrASK0HsjOrJGr9gBCQ7+n60O8k6aJCaB+nP
+	i880OpPzN8GdgZCdWLA+lR9EoMhATxdCIBFCmZl1sFxBG67gs0bcOlBvLy9FXqAxuf+vvDzgDOm
+	VuBjTol85JAg==
+X-Received: by 2002:a05:690e:a44:b0:67c:6d5c:1a1 with SMTP id 956f58d0204a3-67f6ec641a0mr2354666d50.22.1796519607771;
+        Sat, 05 Dec 2026 17:13:27 -0800 (PST)
+X-Received: by 2002:a05:690e:a44:b0:67c:6d5c:1a1 with SMTP id 956f58d0204a3-67f6ec641a0mr2354639d50.22.1796519606846;
+        Sat, 05 Dec 2026 17:13:26 -0800 (PST)
+Received: from localhost ([120.244.9.50])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd0779asm2672253d50.13.2026.12.05.17.13.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 16:22:53 -0800 (PST)
-From: Andrey Derkach <gabin278@gmail.com>
-To: Manivannan Sadhasivam <mani@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org
-Subject: [PATCH net v3] net: qrtr: smd: hold packets that arrive before probe has finished
-Date: Sun,  6 Dec 2026 02:22:48 +0200
-Message-ID: <20261206002248.1636316-1-gabin278@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        Sat, 05 Dec 2026 17:13:26 -0800 (PST)
+Date: Sat, 05 Dec 2026 20:13:22 -0500
+Message-ID: <03d3e9a6b433be6efdc0ed8841c03574.guodong.xu@oss.qualcomm.com>
+From: Guodong Xu <guodong.xu@oss.qualcomm.com>
+To: Ian Rogers <irogers@google.com>
+Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
+        Dmitry Baryshkov <lumag@kernel.org>, David Airlie <airlied@gmail.com>,
+        Simona Vetter <simona@ffwll.ch>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+        llvm@lists.linux.dev, Elkin Cruz <elkin@google.com>
+Subject: Re: [PATCH v2] drm/msm/dp: Return MODE_ERROR in dp_display and drop
+ dead eDP check
+In-Reply-To: <20261201174206.1431879-1-irogers@google.com>
+References: <20261201174206.1431879-1-irogers@google.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -103,324 +131,56 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA2MDAwNCBTYWx0ZWRfXxpGYX+oyLEgx
+ HSRpqlQzbTAXONYH1QO2Fqrt82NBNQ7BJ/48G3ARxrykDbX+Nr/3iCHVfkebdJcI+HUzHCsaMmV
+ xYTqpgB90PMERZo7jQF82Ac2kGfwXzw=
+X-Authority-Analysis: v=2.4 cv=S51MU4sP c=1 sm=1 tr=0 ts=6b14b6b8 cx=c_pps
+ a=ngMg22mHWrP7m7pwYf9JkA==:117 a=38Z97H8LnFdPCfNg/9Oelg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=1XWaLZrsAAAA:8 a=EUspDBNiAAAA:8 a=LJKu8t2rbkKdDDFMqM8A:9 a=QEXdDO2ut3YA:10
+ a=yHXA93iunegOHmWoMUFd:22
+X-Proofpoint-GUID: Z_AHDX8XBsKi1Kz-JxB8uzTOXrcFGwEz
+X-Proofpoint-ORIG-GUID: Z_AHDX8XBsKi1Kz-JxB8uzTOXrcFGwEz
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA2MDAwNCBTYWx0ZWRfX1KePrXbDR5b+
+ NJ7wR1eCI6vzQN98IluVOKZGND64R6yPAgc9RZDNxo8P6Zf6Ma2/FS84aHkpqcdg4BhLbOUHdwL
+ pKSlL0IIKN82Ta49sdsxaH/oEozTVwRXd3it29oQ522+UsYHoGhZanhWKHsYUxAsVXpfz7oGWZn
+ op8GsjiH4pzLKbVk2ugbJyzX0WaxRdO0FZnfQaBKEsf511QySd7Sqcwcp1KDyCxSKlQ88JIu8J/
+ 6QU83r2sSbbL8QAiN6X786in6/iT0g0u9w4PfVedmFMVhTleVh+45QyFeouSk38Qkf8PjEKR+Li
+ pmws0qlPLPPX9sjm5CEmE/3aHoLSKLfOUsOXETPLtPkT3aDK49WXnuEBmPwUuTHY96gtVoGuPBd
+ f3Mf61IGVswWC5GYuJX4wUlgKdlHwMBNtcz5DuphP5XGj/Si0pw71QIrrbEkQx1Tav19FGk/92P
+ /4/kmuRUVdIngt7nCiQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-05_07,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 spamscore=0 phishscore=0 priorityscore=1501 suspectscore=0
+ impostorscore=0 lowpriorityscore=0 clxscore=1015 bulkscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612060004
 
-The rpmsg core opens the channel before it calls qcom_smd_qrtr_probe(),
-and probe sets the driver data only after qrtr_endpoint_register(). A
-packet that arrives in between finds no driver data, and the callback
-returns -EAGAIN. SMD delivers such a packet again later, but GLINK
-ignores the return value, so the packet is lost. GLINK can also drop
-such a packet even earlier; that is fixed in a separate GLINK patch.
+Hi Ian,
 
-The first packet the modem sends is its QRTR HELLO. If it is lost, our
-name service never tells the modem about TFTP or the service locator.
-The modem then never loads its WLAN firmware and crashes 40 seconds
-later ("fatal error without message"). On two sdm636 phones (Lenovo S5
-Pro, Xiaomi Redmi Note 5 Pro), where udev loads qrtr-smd when the modem
-opens the channel, the HELLO is lost on some boots, here or in GLINK.
-With a 50 ms delay added to probe it is lost here on every boot. When
-qrtr-smd is built in or already loaded, probe runs in the GLINK worker,
-which answers the modem's request for a receive buffer only after probe,
-so nothing can arrive early.
+On Tue, 1 Dec 2026 09:42:06 -0800, Ian Rogers wrote:
+> msm_dp_display_mode_valid() and msm_edp_bridge_mode_valid() return
+> enum drm_mode_status, yet both returned -EINVAL (-22) on an invalid
+> parameter check for !dp || !mode_pclk_khz || !dp->connector.
+>
+> Today neither check can trigger because drm_mode_validate_basic()
+> rejects mode->clock == 0 before bridge .mode_valid() runs, and dp and
+> dp->connector are initialized before mode validation. Keep the guard in
+> the shared msm_dp_display_mode_valid() helper but return MODE_ERROR
+> instead of -EINVAL, and drop the unreachable check from the static
+> msm_edp_bridge_mode_valid() callback.
+>
+> Found with Clang's -Wassign-enum on an x86_64 allyesconfig build; Gemini
+> helped analyze the callers and prepare the patch and commit message.
+> Compile-tested on dp_display.o and dp_drm.o with LLVM=1 W=1 (-Werror)
+> and -Wassign-enum; not runtime-tested because Qualcomm Snapdragon
+> DP/eDP hardware is not available.
+>
+> Signed-off-by: Ian Rogers <irogers@google.com>
 
-Keep the packets that arrive during probe in a device resource and pass
-them on once the endpoint is registered. The driver data is set only
-when no held packet is left, so a packet that arrives in the meantime
-is held behind the others, and all of them go out before any packet
-that arrives later. If probe fails or the driver is unbound, the driver
-core frees whatever is still held.
+Reviewed-by: Guodong Xu <guodong.xu@oss.qualcomm.com>
 
-On SMD such a packet is now held too, instead of being left in the FIFO
-for SMD to deliver again. At most 32 packets are held: the remote sends
-only a few before it gets our HELLO, and no test held more than 3. Once
-32 are held, the callback returns -EAGAIN as before, so SMD leaves the
-packet in its FIFO and reads it again after probe, and GLINK drops it.
-Probe passes the held packets on one at a time, with interrupts enabled.
-If one can't be passed on for lack of memory, probe sleeps for a moment
-and tries again, as SMD would have done, and drops it with a warning
-only after 10 tries. A packet that qrtr refuses is not tried again, but
-it is counted as dropped too.
-
-Fixes: 5052de8deff5 ("soc: qcom: smd: Transition client drivers from smd to rpmsg")
-Signed-off-by: Andrey Derkach <gabin278@gmail.com>
----
-Changes in v3 (both found by the netdev review bot in v2):
-- pass held packets on with interrupts enabled; retry -ENOMEM, 10 tries
-- count every failure as dropped; print the last error in the warning
-
-Changes in v2 (both found by the netdev review bot in v1):
-- cap the held queue at 32 packets; when full, return -EAGAIN as before
-- check the result of passing on a held packet; warn if one is dropped
-
-v2: https://lore.kernel.org/r/20261204210624.535124-1-gabin278@gmail.com/
-v1: https://lore.kernel.org/r/20261203170532.3598521-1-gabin278@gmail.com/
-
-GLINK can lose the same packet one step earlier, before the endpoint
-callback is set. That is fixed in "rpmsg: glink: set up the endpoint
-before sending the open-ack":
-https://lore.kernel.org/r/20261203170512.3597156-1-gabin278@gmail.com/
-The two patches don't depend on each other.
-
-Tests, with qrtr-smd loaded by udev when the modem opens IPCRTR:
-- Redmi Note 5 Pro (sdm636), with the GLINK patch. This patch on the
-  net tree's net/qrtr, built for a 7.3-based kernel (devm_kzalloc_obj()
-  changed back to devm_kzalloc() for that): 0 of 18 boots bad
-  (normal boots, a 50 ms delay in probe, udevd held off its CPU during
-  probe, a failed first probe, the ADSP on); v2: 0 of 17; v1: 0 of 29.
-  Test builds for the new paths: a faked -ENOMEM on the first try was
-  tried again and the packet went through; with -ENOMEM on every try
-  the warning came after 10 tries (0.16 s) and the HELLO was lost; a
-  faked -EINVAL was not tried again and was counted as dropped.
-  Without the patch, 6 of 6 boots where the HELLO arrived before probe
-  had finished were bad. v1 on the 7.3 tree: 0 of 23 bad.
-- Lenovo S5 Pro (sdm636), 7.3, an earlier version of this patch, no
-  GLINK patch: 5 of 18 normal boots bad before, 0 of 3 with it; with
-  the delay 2 of 2 bad before, 0 of 2 with it.
-
-Not tested: a full mainline kernel; only the net tree's net/qrtr on a
-7.3-based kernel.
-
-Who is affected: the modem crash needs the modem to open the first
-IPCRTR channel. With the ADSP booting by itself, the ADSP opened
-IPCRTR 1.5 s before the modem on all 13 boots. qrtr-smd was then
-loaded for the ADSP's channel, the modem's channel was probed later in
-the GLINK worker, and the modem was fine on all of them, also with the
-delay (2 of 2 bad without the ADSP). The ADSP sends its HELLO about
-42 ms after it opens IPCRTR; on normal boots probe had finished by
-then. With the delay, the ADSP's HELLO was lost on 3 of 3 boots: it
-sent no second one, our name service never told it about our
-services, and its DIAG service never showed up. Nothing else visibly
-broke in 5 minutes (audio and sensor drivers were not loaded). With
-this patch the ADSP's HELLO was held and passed on (2 of 2 with v1,
-v2 and v3 each). On the plain sdm660 7.3 kernel (neither patch) with
-the ADSP on, the modem was fine on 10 of 10 boots; without the ADSP
-and with the delay, 2 of 2 were bad.
-
-qcom_smd_qrtr_remove() has a separate ordering problem (it unregisters
-the endpoint before it clears the driver data); I'll send that fix on
-its own.
-
- net/qrtr/smd.c | 173 ++++++++++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 164 insertions(+), 9 deletions(-)
-
-diff --git a/net/qrtr/smd.c b/net/qrtr/smd.c
-index 8b30b8275..6645dc0dc 100644
---- a/net/qrtr/smd.c
-+++ b/net/qrtr/smd.c
-@@ -4,6 +4,7 @@
-  * Copyright (c) 2013, The Linux Foundation. All rights reserved.
-  */
- 
-+#include <linux/delay.h>
- #include <linux/module.h>
- #include <linux/skbuff.h>
- #include <linux/rpmsg.h>
-@@ -16,15 +17,45 @@ struct qrtr_smd_dev {
- 	struct device *dev;
- };
- 
--/* from smd to qrtr */
--static int qcom_smd_qrtr_callback(struct rpmsg_device *rpdev,
--				  void *data, int len, void *priv, u32 addr)
-+/* The rpmsg core opens the channel before it calls our probe, so the remote
-+ * may send packets before the QRTR endpoint is registered. SMD retries a
-+ * packet whose callback fails, but GLINK drops it, and losing the remote's
-+ * HELLO this way leaves the link without any service announcements. Packets
-+ * that arrive while the driver data is not set are therefore held in a
-+ * device resource. Probe posts them once the endpoint is registered, and
-+ * sets the driver data only when none is left; if probe fails or the driver
-+ * is unbound, the driver core frees them.
-+ *
-+ * One lock for all devices is enough: the callback takes it only while the
-+ * driver data is not set, and before probe there is no per-device place to
-+ * keep a lock.
-+ */
-+static DEFINE_SPINLOCK(qrtr_smd_held_lock);
-+
-+/* Before it gets our HELLO the remote sends only a few packets: its HELLO
-+ * and some NEW_SERVER messages. Once this many packets are held, the
-+ * callback returns -EAGAIN, as it did before packets were held: SMD keeps
-+ * the packet in its FIFO and stops reading, GLINK drops it.
-+ */
-+#define QRTR_SMD_MAX_HELD	32
-+
-+/* qrtr_endpoint_post() allocates with GFP_ATOMIC. When that failed before
-+ * packets were held, SMD kept the packet in its FIFO and tried it again
-+ * later. So probe tries a held packet again too, after a short sleep that
-+ * gives reclaim a chance: at most nine sleeps per packet (0.1 to 0.2 s,
-+ * depending on HZ), and only while atomic allocations keep failing.
-+ */
-+#define QRTR_SMD_POST_TRIES	10
-+#define QRTR_SMD_POST_RETRY_MS	10
-+
-+static void qcom_smd_qrtr_held_release(struct device *dev, void *res)
- {
--	struct qrtr_smd_dev *qdev = dev_get_drvdata(&rpdev->dev);
--	int rc;
-+	__skb_queue_purge(res);
-+}
- 
--	if (!qdev)
--		return -EAGAIN;
-+static int qcom_smd_qrtr_post(struct qrtr_smd_dev *qdev, void *data, int len)
-+{
-+	int rc;
- 
- 	rc = qrtr_endpoint_post(&qdev->ep, data, len);
- 	if (rc == -EINVAL) {
-@@ -36,6 +67,122 @@ static int qcom_smd_qrtr_callback(struct rpmsg_device *rpdev,
- 	return rc;
- }
- 
-+static int qcom_smd_qrtr_hold(struct rpmsg_device *rpdev, void *data, int len)
-+{
-+	struct qrtr_smd_dev *qdev;
-+	struct sk_buff_head *held;
-+	struct sk_buff *skb;
-+	unsigned long flags;
-+	int rc = 0;
-+
-+	spin_lock_irqsave(&qrtr_smd_held_lock, flags);
-+
-+	/* probe may have finished in the meantime */
-+	qdev = dev_get_drvdata(&rpdev->dev);
-+	if (qdev) {
-+		rc = qcom_smd_qrtr_post(qdev, data, len);
-+		goto out;
-+	}
-+
-+	held = devres_find(&rpdev->dev, qcom_smd_qrtr_held_release, NULL, NULL);
-+	if (!held) {
-+		held = devres_alloc(qcom_smd_qrtr_held_release, sizeof(*held),
-+				    GFP_ATOMIC);
-+		if (!held) {
-+			rc = -ENOMEM;
-+			goto out;
-+		}
-+		__skb_queue_head_init(held);
-+		devres_add(&rpdev->dev, held);
-+	}
-+
-+	if (skb_queue_len(held) >= QRTR_SMD_MAX_HELD) {
-+		rc = -EAGAIN;
-+		goto out;
-+	}
-+
-+	skb = alloc_skb(len, GFP_ATOMIC);
-+	if (!skb) {
-+		rc = -ENOMEM;
-+		goto out;
-+	}
-+	skb_put_data(skb, data, len);
-+	__skb_queue_tail(held, skb);
-+
-+out:
-+	spin_unlock_irqrestore(&qrtr_smd_held_lock, flags);
-+
-+	return rc;
-+}
-+
-+/* Take the next held packet. If none is left, set the driver data under the
-+ * same lock, so that from now on the callback posts directly. Until then,
-+ * packets that arrive are held behind the ones being posted.
-+ */
-+static struct sk_buff *qcom_smd_qrtr_next_held(struct rpmsg_device *rpdev,
-+					       struct qrtr_smd_dev *qdev)
-+{
-+	struct sk_buff_head *held;
-+	struct sk_buff *skb = NULL;
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&qrtr_smd_held_lock, flags);
-+
-+	held = devres_find(&rpdev->dev, qcom_smd_qrtr_held_release, NULL, NULL);
-+	if (held)
-+		skb = __skb_dequeue(held);
-+	if (!skb)
-+		dev_set_drvdata(&rpdev->dev, qdev);
-+
-+	spin_unlock_irqrestore(&qrtr_smd_held_lock, flags);
-+
-+	return skb;
-+}
-+
-+/* Post the packets held during probe, one at a time, with interrupts
-+ * enabled, then publish @qdev (see qcom_smd_qrtr_next_held()). Runs in
-+ * probe, so it may sleep between tries. A packet that qrtr refuses, or that
-+ * still can't be allocated after the last try, is dropped.
-+ */
-+static void qcom_smd_qrtr_post_held(struct rpmsg_device *rpdev,
-+				    struct qrtr_smd_dev *qdev,
-+				    unsigned int *posted, unsigned int *dropped,
-+				    int *last_err)
-+{
-+	struct sk_buff *skb;
-+	int tries, rc;
-+
-+	while ((skb = qcom_smd_qrtr_next_held(rpdev, qdev))) {
-+		for (tries = 1; ; tries++) {
-+			rc = qrtr_endpoint_post(&qdev->ep, skb->data, skb->len);
-+			if (rc != -ENOMEM || tries == QRTR_SMD_POST_TRIES)
-+				break;
-+			msleep(QRTR_SMD_POST_RETRY_MS);
-+		}
-+
-+		if (rc) {
-+			*last_err = rc;
-+			kfree_skb(skb);
-+			(*dropped)++;
-+		} else {
-+			consume_skb(skb);
-+			(*posted)++;
-+		}
-+	}
-+}
-+
-+/* from smd to qrtr */
-+static int qcom_smd_qrtr_callback(struct rpmsg_device *rpdev,
-+				  void *data, int len, void *priv, u32 addr)
-+{
-+	struct qrtr_smd_dev *qdev = dev_get_drvdata(&rpdev->dev);
-+
-+	if (!qdev)
-+		return qcom_smd_qrtr_hold(rpdev, data, len);
-+
-+	return qcom_smd_qrtr_post(qdev, data, len);
-+}
-+
- /* from qrtr to smd */
- static int qcom_smd_qrtr_send(struct qrtr_endpoint *ep, struct sk_buff *skb)
- {
-@@ -58,7 +205,9 @@ static int qcom_smd_qrtr_send(struct qrtr_endpoint *ep, struct sk_buff *skb)
- 
- static int qcom_smd_qrtr_probe(struct rpmsg_device *rpdev)
- {
-+	unsigned int posted = 0, dropped = 0;
- 	struct qrtr_smd_dev *qdev;
-+	int last_err = 0;
- 	int rc;
- 
- 	qdev = devm_kzalloc_obj(&rpdev->dev, *qdev);
-@@ -73,9 +222,15 @@ static int qcom_smd_qrtr_probe(struct rpmsg_device *rpdev)
- 	if (rc)
- 		return rc;
- 
--	dev_set_drvdata(&rpdev->dev, qdev);
-+	qcom_smd_qrtr_post_held(rpdev, qdev, &posted, &dropped, &last_err);
-+	if (dropped)
-+		dev_warn(&rpdev->dev,
-+			 "dropped %u of %u packets held during probe, last error %d\n",
-+			 dropped, posted + dropped, last_err);
- 
--	dev_dbg(&rpdev->dev, "Qualcomm SMD QRTR driver probed\n");
-+	dev_dbg(&rpdev->dev,
-+		"Qualcomm SMD QRTR driver probed, held packets: %u posted, %u dropped\n",
-+		posted, dropped);
- 
- 	return 0;
- }
-
-base-commit: 90ae4042bd9f35a9098d14b1a12a43df9b326e2b
--- 
-2.53.0
-
+Guodong
