@@ -1,58 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796562355;
-	b=FNpV6qU4U6K+eNbPYSgaX9qFdzuSXPL/h/rvTok24Bx0f0O4Y5qZvZjd3gH1TtTGB5dU
-	 NGPEcrSRRx1Er/i306THyicsAt1qR94bGJu50QpYZSREkzlZrsovBeyqngxx5ILtaxCvc
-	 Tar4Ekn0U/vpwz8YIK1ZnUR5n2HKwK2YPZogOmKcERzMOShEgkFU2irP3ew+nRsDFpkze
-	 ZbpyIbShSRz0cc1B8hGZ04Wr/TpwquWh/Xy/NRPeRNDLe2H9Cvoout/sgI0q1/Q4Vea/c
-	 yl5Nc/ewId4KyUfKibKQaSSL9RPI6Zfc3WlW/FSGpdPBlE/kna65abcVt8mNphQ0Mrg==
+	t=1796562516;
+	b=xM1B7ThDgfPOGyfvoQnmYE4WaGQJfF4u+PkorZUMjOn2MINfQWsqCCxgkduZiJnU+1Br
+	 j9SjdMAPvEBAA8ttOSEp5Qp7MY9lIb8AF+rcuM8R3PRyXm24aJAUrkaCL1JFXbD/JoLxY
+	 yi3MlF8qV37a7NljZcwOZe8AyZi/X5SzgNVjEfHOgaPs9RBB5cx8/KsUX9JUUIlODmuz7
+	 0utUzgCYJVMJM5YIdipbE/YTmI0ZIyF6B/pil908YjA9i4zu+zQB4jmqnM0yXI+W+NkVV
+	 jAjjRvVbnl3uEoeFsOTeRecy/5/wLqI5dJmhNnCn/FW8MeeSsGTd1N42Zu7lYStV62Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796562355;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=Mx+x3nKXXNygDqeSynnMo3OF0K170QL+xApVDsrj1Xc=;
-	b=KiCwpMzFEDqTztWC/GJh9KAo9fRGDdNI5dbSsUJjqCrahgxc37ZylXjud+ra9YFmgfos
-	 1vXsWKrLTkDKkX3lx6ca9uX6IabmypO0C6kcqgP4/HXWhqPc0SwXLX8FKTHVxaJ8FQiFZ
-	 TIIOQLYZGp90jz4xbEZVyR4QYSWbM8odn6hKXuYyYh2uyl3uAE4iHijgCKjdNElejHXyN
-	 baPlipeGiVBtfbchPrlAEvXzJuyaHg/Q6ZOqSH6NKmWTCQCU7KY9utoDndvwwUCmXe/Yh
-	 IzUuF+/sA/IgjZ2cTcoXADe46WTQdXtDjflZyksqjqfMQLDBr3lELDUNgtPa4DuI7TA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796562516;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=+p3idjRz9ACTZRUnz67dkvb1ZeL0DrmGGw8KhomAGJs=;
+	b=dWOHtkz2nEUrkoWswoBPFnQY4cNApxNjyhODZx+uljjcLtCu7UG2m0flISTEKxYi+om7
+	 ldrxNQ8o1QIpQAuPQjjKaGWub5U0yXF54rijJdnylcbZIkzGrnHrV1p71GLO22MqTeK6Q
+	 Ez+lClev4f13dU+dY2YQTzoS7nPhxRnwHEjaCps8IE3cZhB99rn/4rPKBSeksoTwcYfZK
+	 P4KTqXPz9wSfeIXvAsr7Wb97qKU8Om724Wt+3xqrS3WI+F8qAO7d3HcS/o/lF5LSVaKgV
+	 dR+tPhLPOdNOWS+qxjucIgrTodTmdt8AB6pXKe2lWxPuO1teU9WSdKEowtYUBsWZ+KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UiRR2DgC;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PY6vf9LB;
+	arc=none smtp.remote-ip=74.125.229.9
+Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAF14606A31F
-	for <linux-arm-msm@vger.kernel.org>; Sun,  6 Dec 2026 13:05:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAF14606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A73B606A33B
+	for <linux-arm-msm@vger.kernel.org>; Sun,  6 Dec 2026 13:08:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A73B606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UiRR2DgC
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 47C2E1A19A4;
-	Sun,  6 Dec 2026 13:05:52 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 19F8F604C0;
-	Sun,  6 Dec 2026 13:05:52 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4123511EA1777;
-	Sun, 06 Dec 2026 14:05:28 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796562351; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=Mx+x3nKXXNygDqeSynnMo3OF0K170QL+xApVDsrj1Xc=;
-	b=UiRR2DgCqN10dbnOllSlAOx9sm6yVbtYzNHtFXvn1Qdz2hh4j1QTrB4rPm1V9YcKBg9a/H
-	IoY2vQmYe5Qi1X8MrkbXY40+CsAHwHv+EczZ/HqBp10zyTOpdp5CcXHvv9nVnNWTLDThAS
-	hAGtfI8zhzB7Ef1WQs5nU1gk3a9GRKgYanF8eJx8qOR0c8pElCpMAdHdtUBDV6VYpRa319
-	4mUQkYEw9Df0hc9FEJJSt4x1bHplDLrMeGZh5TEtVKMK6OobmSyPeWj+ej8VNSR7hIBFgS
-	crTVJ2lZ9u1Ksin98SOVK0nZx+U9jK32AvFqVfez2LvAN1GOtAnmrI3RamjINA==
-Message-ID: <dc35e7c1-6408-45e3-8355-229d515c9e27@bootlin.com>
-Date: Sun, 6 Dec 2026 14:05:27 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PY6vf9LB
+Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-38753d0732aso986552eec.1
+        for <linux-arm-msm@vger.kernel.org>; Sun, 06 Dec 2026 05:08:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796562515; x=1797167315; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+p3idjRz9ACTZRUnz67dkvb1ZeL0DrmGGw8KhomAGJs=;
+        b=PY6vf9LBGVOeOMph7iB6Csy8MmEBe0O2rze7TREGAjnITa4+6TNPLPXqTwAbc0H+Zu
+         8gjCZH6VpdD61O42aFlJwBphEDD+7KCyL8/NhcAUkayTDJwr+UcDOx1McQZFzlKhzv7U
+         fG1oM81MKta9yHUEbPIG8ylxi9m8fkjcv/emy4qhOURPqWiX1Yh0fX3jYYsyS0pNzQJV
+         fJc9hH1Pqax4RbNGcKDOy/2vUY4YLZm1f7pJsGSvwEzwJRJa4a71PuGc4F4hUbXGz70v
+         HRv2zxmlfvWJCkhvfUr5hS+X2nt8OmALjfQ1ggDJCBJ1iDW43kUFujlj3eJdTu2wvYju
+         kjBA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796562515; x=1797167315;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+p3idjRz9ACTZRUnz67dkvb1ZeL0DrmGGw8KhomAGJs=;
+        b=0EayBH65Zim/SrnhGBd//7ViR3utpTsecl/6cY73Zi7UM9egBkUAgdJlO4z6eZ7J6N
+         DgWlcUUrgmTVnyYeQtzSGfNdYYrkxIuUyztJiFSiZ34jRKctPe8sL9ta/xm7S7pqNrn3
+         M6gWa7uKUqg5AUtzKdEU5KvDBobpPBhg8q1rxbwKdmFIlSwzemEFH0KHfen4zAqzsAYe
+         876/d3JPLwWzzKZLC1KzePKew89j1UFZBcz+M4UzJS1xsVwaaAkbl8ZSYT80j40TBY4t
+         +PdQALAiQeTX81RQLRyE87DH1nlwh+febk0az+BZ6AevCvFR5LeJvnEsswAF7LG53WXF
+         wrGw==
+X-Forwarded-Encrypted: i=1; AL+hErFXt4wX95xSzyNSOv32OzJz2Qw9nahQGGnZ5jhbC5TxDiOKHFYpoTfnHeyHlAQhVrqc1mg7t0kD+E/WY+bG@vger.kernel.org
+X-Gm-Message-State: AB4q+uF9nBIBRoPgMRKpSrqsUSu+t6k3PbIvDZ7eEzdVmRZdKH+knrDJ
+	ANB4rsTEHAtA1sn/5Y3rpQo9hMiL6OtgOLYrVQGQpRj/1qzrAcoysiY=
+X-Gm-Gg: AZFdTZf+S+qpdRaWRqt8w0d36O3inL3eUwa1vkLTcWz1IXT8A6NrWyvkgAkpLwYS1mZ
+	KrTPYsP7kEEp7Wbb4xGyNFszOvATjhDDY9och33I1wmctFD0Av4viH0hhk8OWXkXsOLaElr49Et
+	4qaljKn41Nr3Ny70/E+DxSKCLnSIXahWmyTEBHJfN5h20iVAEhdvjcwYdewloj6TKYC9Fnb89qo
+	AuplRaapplX9/vVYXmlJYQ7LR1/qP6zsevwtVo80yPQ9WII29PudKv9dO0jnM8S1pFQZE+wMD1o
+	+hVADaAkSI1VobBEJ2SFXa6SaM05t8nngeQoCy36w2JxV7bz2mhgIkidfrW3Pm6/ssFApJiQlXa
+	8PSjrf+Lp5H9rQtQF0wtOQHp2x4QdREpM4ao+xhyEAtzCK2VyuBUJirAOy0tFS5WXFYMMMwNftz
+	jxp4n97tm1kwIHdmziva+voo48aTnbN5Y1zTiNQk/8yoQifyGe50UMn8iwv2OJYdsEWfaLaytrD
+	8qaSh5HC5DIy5QO8EU35Wk2jA/+9YYEBiNL5a3o4yWxHscNeiJZKyLTjTybUKYz4dEg/wxSKIvM
+	dVl21sCECKquut6tq60prjlwFYZ9M+5lnn14yvG7Qn+G
+X-Received: by 2002:a05:7300:d0b0:b0:387:5482:9e1d with SMTP id 5a478bee46e88-3875482a737mr6922907eec.36.1796562515289;
+        Sun, 06 Dec 2026 05:08:35 -0800 (PST)
+Received: from localhost ([2a09:bac5:3fae:7eb::ca:21a])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c6a6sm31429378eec.5.2026.12.06.05.08.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 05:08:34 -0800 (PST)
+From: Murali Krishna <muralikrishna2444b@gmail.com>
+To: Manivannan Sadhasivam <mani@kernel.org>
+Cc: Murali Krishna <muralikrishna2444b@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Hui Peng <benquike@gmail.com>,
+	linux-arm-msm@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net] net: qrtr: ns: reject BYE from local sockets
+Date: Sun,  6 Dec 2026 18:37:49 +0530
+Message-ID: <20261206130812.245186-1-muralikrishna2444b@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261204034736.44740-1-muralikrishna2444b@gmail.com>
+References: <20261204034736.44740-1-muralikrishna2444b@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -62,77 +105,12 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: stmmac: keep RXC running for atomic filter
- updates
-To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Cc: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Russell King <linux@armlinux.org.uk>,
- "Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>,
- Jacob Keller <jacob.e.keller@intel.com>, netdev@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-References: <20261205-stmmac-keep-rxc-running-v1-1-35f8cb71cb98@oss.qualcomm.com>
- <ab898725-46fb-4793-82b5-8a9aba269910@bootlin.com>
- <axVP7a_l0kHA3ASk@lore-desk>
- <40dbae2a-5ca1-4f04-b48f-a74aeaf11ab1@bootlin.com>
- <axVV6GHVE0IyufXP@lore-desk>
-Content-Language: en-US
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <axVV6GHVE0IyufXP@lore-desk>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-
->>>> That would introduce some power consumption impacts though no ?
->>>
->>> Yes, you are right. I guess this is a trade-off between correctness and
->>> simplicity of the fix.
->>> If we disable CONFIG_VLAN_8021Q (CONFIG_VLAN_8021Q=n) there are multiple spots
->>> (not just ndo_set_rx_mode_async()) where we can access sensible DMA/MAC regs
->>> while the RXC clock is gated.
->>> I drafted a possible fix in [0] but as you can see it is much more complex :)
->>>
->>> Regards,
->>> Lorenzo
->>>
->>> [0] https://github.com/LorenzoBianconi/net-next/commit/87da83ada7e971e78908ccbd5bbe104b00654124
->>
->> Quickly looking at it, it's complex but not as bad as I expected, this can be
->> a nice series on its own :)
->>
->> It's important we get this right, the RXC thing have been a never ending source
->> of problems with dwmac, and we have the plumbing in phylink to deal with that,
->> I'd be very happy with this being behind us !
->>
->> but hey we know how it goes now, 3 patches in a small series, a few sashiko replies
->> and suddently we have a 20-patches backlog...
->>
->> Do you feel like sending your more complete change ?
-> 
-> sure, I am fine with that. I will test it a bit more and then I will post it.
-> I guess we should target net, agree?
-
-I'm not quite sure anymore, net is overloaded and we're late in the cycle... nobody
-seems to have complained about encountering actual problems with that so far, and as
-there's quite some cleanup/rework involved it's likely to be a headache to backport.
-
-But OTOH without the LLM flood I'd have sent that to net...
-
-I'd say in doubt, go with net-next ?
-
-Maxime
-
-> 
-> Regards,
-> Lorenzo
-> 
->>
->> Maxime
->>
-
+Both points in the netdev Sashiko review are right; I can send fixes as
+separate patches. A peer that claims the local node id now leaves its
+entries listed when it goes away (before, its BYE wiped every local
+server); that needs checks in both qrtr_node_assign() and
+ctrl_cmd_new_server(). The remote BYE and DEL_SERVER spoofing predates
+this patch; one way to close it is a send-side rule in af_qrtr. Mani,
+does any userspace still need to send to a remote control port?
