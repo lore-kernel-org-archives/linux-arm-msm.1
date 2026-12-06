@@ -1,101 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598311;
-	b=oEkhUyWgvffU5s1zKgGtFKd2TCZRWRCEmHOGZquLTWl/orMxt1BeJQmgwcU+BYoarf/T
-	 ubhDMeZAKJMp0Td15fFcm08P6D9avOAG5YaxCrtSl5/7aCsvzyEAqLbo/5PJ+exOyTmzl
-	 rMqAzXstF9ne/oUFa56Sy1SXgrcwjO69UPxBZhJ6tRqyPcpp5DM5RX4bsp4no4zN7YL3X
-	 st48BxHr78XozhyluXPhYNoCP/4ZEwXNy3fQxzmQzhq8seJ6KlGLc94nYI4aO3Fs3OUKN
-	 NkwB8VkQTQ7FZQiWJ1aKdjiyfemYY4H+6mSfYrVuam7b94u1/OHkOfqQAG5xh9Tq3GA==
+	t=1796598314;
+	b=n/n0vRojou/U1WVSfScZ4Z0eNaMsf6HCv6zSeSQuk1zj9pH9e1Tqf1xvzQSDjOvN65EJ
+	 nKttxlKVbAPu3+uNkAS0kiys72TcOeoCImqCbVNPNxcfwJtLrdvarAaMQrvTmIn+/uAVJ
+	 7JMdMKBJqrWQqFFd1MSS2qG+GoEQGxRRqSjWVhbq3dcHrEZzOXPEU9yoi1h41HzCNgdDr
+	 XGbo9ExZmeO2ykeTKftww9kfP+7ELxQBJZt8IcbbM6dX6+nTVo9CV6W8lBzFDtJJ3Urc5
+	 lFXqUgoZT9T/ngCVtSKJTzCGP1k2VOC3gBc4S1OHsrl18xz3wfnZVpGQyCrULBc9w0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598311;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598314;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=HGGmze+5p7e9RUU9u30yu447S04nxLV3XhVMQQUcqy4=;
-	b=myhQA6c9mk4yQA9Unb9abjeJPkOXZu3sZPBd3w8vMShPP1Y9m/f0AQS/+g4bDBiCW6t9
-	 rZ9M/dpNDJueqSuOUhnk3WJRC9ma9gvbjoEoh1wPzn3yA52wH6e5c8wobEBg6dqk6k+PF
-	 7DivOq6RihsGXVv5Ndh7PDGz52zbcB8cfDQ+Ii+WoXrCqNABb70q6R/qcYwAPOxUyq+OH
-	 0Bs1AC1OLQ44NZpvGO7Uh8lPci17lccYfRhX2WDOAhB/lPjaqjKGYbjBc8RJ7jD9zl3Eb
-	 fQxoRwcFgl9UG7ftMwi9WBWI/QKj+lTd7fc/e3VPFhCQHZXEG/M7JQOmQarXet2aeyQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Nwvbt2pwP5znGR2sETRD7dwTID+/d6ChtZ7624wUO8I=;
+	b=NMKCK8I8DbGQbeBV65pfME7F07NDmvIdYfwVappXnizyQN9/IuLnWVNjkghOFq+5Ez7p
+	 g3CSiyuhFKaVWHnFvgcCrMRi1G6jDsHKdFbOTK290BZoPOD4vYfPMszQgAIYU3AmJNEfn
+	 I/OTJo7G4johG3JAiA5krgIQpXHjtdaI/e1TpJCm/Fz6Lt6KyXQ6iBAxFKqNc5iXmMnlI
+	 BiZONxxfS7RYelsI1lIEEYbX3ZvjgoxG1i64O4doSEGExRTlu+Z+9oYTeWJSEsFl8JTgV
+	 NwOD3fZTIixGVK5nXl0aZQ8/oBeYXn0q3YQyplo1ubJUYs0OL9j9dYl25XMc9i1ek4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=elCsSDfU;
-	arc=none smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=L84fVfZB;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C466E60A262C
-	for <linux-arm-msm@vger.kernel.org>; Sun,  6 Dec 2026 23:05:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C466E60A262C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFDC760A6F5F
+	for <linux-arm-msm@vger.kernel.org>; Sun,  6 Dec 2026 23:05:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFDC760A6F5F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=elCsSDfU
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c530a7692bcso188190266b.2
-        for <linux-arm-msm@vger.kernel.org>; Sun, 06 Dec 2026 15:05:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=L84fVfZB
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c505b2e1cb9so382906066b.2
+        for <linux-arm-msm@vger.kernel.org>; Sun, 06 Dec 2026 15:05:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796598309; x=1797203109; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1796598312; x=1797203112; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HGGmze+5p7e9RUU9u30yu447S04nxLV3XhVMQQUcqy4=;
-        b=elCsSDfUJhY6dzEx3dr4+bHAfklId4Gc/IUeh7wb/vkRqWF99CNichhkVsxmc9LVaK
-         KqdaDSqfSN4HK9rZL6Ctw8nadeRzEylk9lOyzCKKICpWAicBVIeMaHQWp7RqhmXFA8Hq
-         cdBP3+SA5EUJ8dCM1ldJPDMXISksiIyguStOqWBtbId1uqVIGINANrwKioGJVAYH5nYS
-         tyBY1sRTZP0fGIiPmpEQjFkFNwQzug6aWfE0BvLIi7f5K0waLVHBjhv4VYXq4M/AJ9R9
-         FAq1w2FD3JrEkJO7es5uqT0sXxnl5JGJW+82Gtz7vl3D6H3ZTA0M2MmOORI1dJWAPdt+
-         4b5w==
+        bh=Nwvbt2pwP5znGR2sETRD7dwTID+/d6ChtZ7624wUO8I=;
+        b=L84fVfZBEtlddPV4k/4ee/UOLMMWXb00aoxc530RHkN/BCviYaKnFixC28cCB41GR7
+         fo2d9kF5G/fndTnohUs4LGa+OqZSLIXrHGK6POqLD2BNxVl/6fGCxgiNu+mz3HKQ4yB6
+         Z4rcSu5CeRit72fGQ3yXSBNQPgWzHsF+DnedHkpxzCZlJ2x3+F0xyafMDZtiBgdeaRM6
+         BFvwEvVYtxl7IfsqH0FOCb1UadN4Cml0+CIZjuKENunB9qFH3PGLhWFBHV+gLmKvgEie
+         BApOCMzh/UvrOXyAkB8ZYgYWoEU6QWgVs1dGW7ucIw18QMJGe09CmQENcYZ5PgaG29f+
+         0a2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796598309; x=1797203109;
+        d=1e100.net; s=20260707; t=1796598312; x=1797203112;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HGGmze+5p7e9RUU9u30yu447S04nxLV3XhVMQQUcqy4=;
-        b=bjpsTBKtVmcOQJnZ2yf8fWzIpbBoQi0BlotVhdW07/WXnLXhuzZ2OQHhJwHA/fvu6j
-         gbUUX7Kakyrp41hqvmz5AaNKUJ7s/966vzo5Wzql13jkMi02bBwUOS6f0PezTjk4Jefw
-         HD16hDS8iGdlPI5LBeB47/X12nBYoe2wmcelk5WuGSTrmj255TIOZkD8WTHKblRUaO+7
-         T05x6ufxgpVgLJZuyw5/vZLtETeujVfDItzedcO7hmGpr7MVMi9zIAAFnR44Znx5qiBE
-         GXzMq/flR/cIrzYiyKrh3VoZ52U4qOq6ebN/Ah3A6GP+yCqbwU8qZVvow4NMxJVi+BSb
-         OApg==
-X-Forwarded-Encrypted: i=1; AL+hErG2r0eNF3X302BtlVYCKVJB9APt1n4446Z+bZ6J9uDGx6LGOERRevxMJA4+W5Wjbfw/13iYIGxG7jbuSTtN@vger.kernel.org
-X-Gm-Message-State: APuU4Z8qwxyLKn9tuwAxfvIFjf90+kucoIMPFTUiFtYUu46dd6rYZsU5
-	ziRkAlWMVZ1TIKOhNyg6mytiPZ/Vs3QZlzbrVpbD2ke7ZJ5yLD9bzrsC7NUKEc8Lgw==
-X-Gm-Gg: AZFdTZcUsA11iuj3lJwaBF5rpj7Aoirt/NkSw3OjDaEgGL+oq4fEzFoUX76g53ZJly3
-	m+F679vX5cLIB+XKCkNhs2vjM403C4azC2GvtiXEdGkZCaZ4bDQPHwFZsL9qXOeMgKuSaKyevV6
-	qCbj0pYIO6uwISTtC+exiE8NiZUw3j3cNIX7xtc4YghMysf48c7rQJSNIr/MEX6WrQnC2nvd4df
-	ZiJAqg9VO5IKTIjf1M02ygwwo0ZaHfgDCSUn+CcKLQSU+2BlnP7x4P947BE1G+3mAHrgkmChJlY
-	E1QDXtqCWCf9uYfLdKgN+zYFju3v98NoDt+wc5mxctmn9tPLnQ90XhcYt3ln38qKtGCzp8PQXSd
-	Sda0Ha5jiT8pNG5hTQn1p/7PNJmQpv6615Ml1BnMTwQvb2/g/Krot3AbtjtMTCeX/xg4tSSoTuk
-	HcMdi4RZftTk+wwJ6MMMRE53Rcxc2LBc5O7G+KfJg+TkCHNZ+wcaaJFiVHEz8tSZKZ8b689F5si
-	P6PvySCJWQxb63FqNg+VXL2pclmnuk3OrCyWQymC3aqN0Q/lvKoil1YHdWibxGG/rgD5EWq2K0g
-	ku5eW5TWmb8sX0rXoqfTzFuWbGHiskArE8QkFUetb4MMxH2j0TagMgQ8vYTERqbdHVlxQNMtmV+
-	ciHWD/ZOV5Ppb7XNlLmifGzY6dJPrOi5iEo1zDApkGvUrupwKICc35lrs05bzyGdYysj34wQV/q
-	NCiPJ2W3RuwJxoO+fNQyJ8gu1W8XpK0ASgzpK0mNott6NAGc9mzyMaTNtd8tN6snQX3VjihzD8M
-	C3qKtRmsntyLdHwd+9BESdfhbXjM9hMABZlS9HAOEaebMSIiXDoRtK7yccCnj6boMA6pYnfK9Sa
-	IpIm28Q98hpynB5TrUqNNo0PTknKg+R9Ik3ZIg+M22wyfCvi2x7ON80Y2NdlwwAD
-X-Received: by 2002:a17:906:c3d2:b0:c52:6fa0:5f1d with SMTP id a640c23a62f3a-c526fa060d1mr338346866b.35.1796598309272;
-        Sun, 06 Dec 2026 15:05:09 -0800 (PST)
+        bh=Nwvbt2pwP5znGR2sETRD7dwTID+/d6ChtZ7624wUO8I=;
+        b=AtRQFytpPQsrENIWQ9bnPWDr7kiH6N3BUJdhpLeIQi4MuHuHgIO92dIEIUjXVrchoT
+         tGkrnaLRZkfoSla9+vCNhIPWpcdbH0MrmOt8KfyIjWvzFqTR0kgLInEMQQUpNNiNxcUV
+         WITC82AmY1RXKZV9RlPe9TIpiFtbOspYARjC4yHAdzD7Yi5VhJSk4p1oP2jSuN4gIReK
+         CHw3hC9CbqeIKrQnYhL8hIYmzvHBzwwAtgPLm2DoHwYAtX7OuZmPILc/QnqSZ7TQfFX+
+         NqHBogGrLSVXWRX2b0dVPnB5Fo5PXEucTY/A/y0eES56xsYJ+MtCW9kOy89TG0tl4gcJ
+         apXw==
+X-Gm-Message-State: AB4q+uEi2HYd+IFSpZDZkyDV3nCRp6Jchqo8DiIdB0rPHptiEjoa5D5B
+	E/3GBGpWNAHfRnhhc4C5quvi192dO2liRkio0HjscvYU/08BL0F8KOB76xPpBVFhJA==
+X-Gm-Gg: AZFdTZfkNTdD452L4VnuQk3ef97qGTr+EcObzfE7+AZcnqAoYp5HJVX9TBg/o7nDljP
+	ENocKgeTomyFar6jhYrdUZp2igNZfL0CHtbIvM3uUrtzpxj52+4+R+0RVr/PLYn5h0S89qJkEBy
+	x+0D/7kn0NoMVSFIwGFYSdOOgfagGdxmSU1SrpYHnkDUGg+Ipped84eY3MXnsSSOio7dqSehkb0
+	d5Curpwa+0yEGLQ6MtLsZlds83hm5TePhd7SMqq+/JMzht6Ht8y34I8V4g81fC0wSBR+LEgn/yE
+	G8O+kXQy0d8dW77U3Y++wSpDul4hw63B+r1Dai6qqWA0Ko4euc63P8RIk+osvPS3+K0ErU1a6n8
+	0YhAQi+8JcF/INWgCRB29ccNheh/gfITKfHZacZRNHb4b+uy8DABEDlMiUmrGC7jMuC/a4T9SSF
+	+YMZ9GtmaI8/gCrD/wACWI0EMWddEQdxiNs/MfH+Df6PDbzZhpWXPeEeoW+akmxjosSaeH4J4FI
+	+ahuHSGde4M74JoxY6JJqS11d4SZ012+vs38Z+7RXxpCAd/g+ThMkPHlSHNszwEmI4FN7iQweoE
+	pJetKE7tUivcPSnJON6rYk3p7Hi71LNlWRanb5Vp7OUn53iMXq7GT6Wv7/U+9fq56f2tiAJ/V/n
+	9gfWe4q6Z1AL+5rjk0WhTpQDwyaGmcV9RgZl7tL4j8lEswhFMcwzZiZ3MlQMFMmbP5aHgdSu5qd
+	tMQxSABoOw9Mz8JgXPhKQMsllwMjRX+p9GOrOzL9VamibN1XNG8O6UO+jgKnHolEODyqHv+Rbx+
+	91NH/ISqqc5EFJ4QdwnLcGOeW0bESRw9Jm0ApPJsorIkoJUlzrXa8CC/mIbJqfe9BKeu79ZmHjq
+	8fwk+4CrKPkNxnT1rwfBJhWCOmAzC2XTC64wlWVgCoae
+X-Received: by 2002:a05:6402:c746:b0:6bc:2470:e2f3 with SMTP id 4fb4d7f45d1cf-6bcc1c0cdebmr4766154a12.31.1796598312364;
+        Sun, 06 Dec 2026 15:05:12 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (p54aff5b2.dip0.t-ipconnect.de. [84.175.245.178])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525d80542esm364709566b.25.2026.12.06.15.05.08
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3eb9ebsm368108866b.47.2026.12.06.15.05.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 15:05:08 -0800 (PST)
+        Sun, 06 Dec 2026 15:05:11 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Amit Kucheria <amitk@kernel.org>
-Cc: Thara Gopinath <thara.gopinath@gmail.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Stephen Boyd <swboyd@chromium.org>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	linux-pm@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
+To: Jassi Brar <jassisinghbrar@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] thermal/drivers/qcom/tsens: Do not arm a threshold outside the trip range
-Date: Mon,  7 Dec 2026 00:05:08 +0100
-Message-ID: <20261206230508.629715-1-julius@bairaktaris.de>
+Subject: [PATCH] mailbox: qcom-apcs-ipc: do not unbind the APCS device
+Date: Mon,  7 Dec 2026 00:05:10 +0100
+Message-ID: <20261206230510.629957-1-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
@@ -108,93 +98,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-tsens_set_trips() clamps both bounds of the window to trip_min_temp and
-trip_max_temp and always enables the upper and lower interrupts. With
-no trip below the temperature the thermal core passes -INT_MAX, which
-becomes trip_min_temp: 0 C on IPQ8074 and IPQ5332, -40 C on the IPs
-with ADC-coded thresholds (v0, v0.1 and v1). Once the temperature is
-below that value, the lower interrupt is asserted. The threaded handler
-calls thermal_zone_device_update(), the core computes the same window,
-thermal_zone_set_trips() returns early because nothing changed, and the
-level interrupt fires again. The same happens on the upper side, from
-trip_max_temp up to a trip above it.
+The APCS IPC device carries the doorbell the RPM, GLINK, SMD and SMP2P
+edges ring to signal the remote processors, and on several SoCs it
+registers the CPU clock controller as its child. Unbinding it through
+sysfs cannot be undone safely: a mailbox client that is not unbound
+first (no device link to it, as with fw_devlink=permissive) keeps a
+pointer into mbox_chans of the devm-allocated driver data and passes it
+to mbox_send_message() after it has been freed. Removing the module,
+possible while no client holds a channel, unregisters the clock
+controller the CPUs run from.
 
-On an IPQ8074 with the lower threshold of one sensor written above its
-temperature, the uplow interrupt fired 42555 times in 5 seconds, and
-the handler neither moved the threshold nor masked the interrupt.
+Do as qcom-ipcc does: suppress the bind attributes and drop the module
+exit. remove() stays, as the device is still unbound when a supplier
+it has a device link to (its PLL) is unbound, and the clock controller
+has to go before the regmap it uses.
 
-Arm a bound only when it lies inside trip_min_temp..trip_max_temp, and
-disable the interrupt of that side otherwise. -INT_MAX and INT_MAX ask
-for no event. A trip outside the range is no longer signalled by an
-interrupt and is seen only when the zone is polled; until now it was
-reached only through the interrupt storm.
-
-Fixes: 634e11d5b450 ("drivers: thermal: tsens: Add interrupt support")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
-The lower threshold write and the interrupt count above were done with
-devmem on an IPQ8074 running a kernel without this patch. With this patch,
-a userspace build of tsens_set_trips() and tsens_set_interrupt() taken
-from this file, run against a model of one v2 sensor and of the core's
-early return in thermal_zone_set_trips(), leaves the interrupt deasserted
-at -5, -45 and 206 C where the unpatched code never stops.
+Found while reading the unbind paths of a CPR power domain driver that
+takes its APM regmap from this device. Built with W=1 for arm64 with
+QCOM_APCS_IPC=y and =m; the module has no cleanup_module.
 
 I used Claude (Anthropic) to help write these patches.
 
- drivers/thermal/qcom/tsens.c | 21 +++++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+ drivers/mailbox/qcom-apcs-ipc-mailbox.c | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/drivers/thermal/qcom/tsens.c b/drivers/thermal/qcom/tsens.c
-index 3e5a501a4910e..61d4d8f8f1fa2 100644
---- a/drivers/thermal/qcom/tsens.c
-+++ b/drivers/thermal/qcom/tsens.c
-@@ -755,6 +755,7 @@ static int tsens_set_trips(struct thermal_zone_device *tz, int low, int high)
- 	struct tsens_irq_data d;
- 	unsigned long flags;
- 	int high_val, low_val, cl_high, cl_low;
-+	bool high_en, low_en;
- 	u32 hw_id = s->hw_id;
+diff --git a/drivers/mailbox/qcom-apcs-ipc-mailbox.c b/drivers/mailbox/qcom-apcs-ipc-mailbox.c
+index 1a42b4712ba5c..b7d5f224b8262 100644
+--- a/drivers/mailbox/qcom-apcs-ipc-mailbox.c
++++ b/drivers/mailbox/qcom-apcs-ipc-mailbox.c
+@@ -179,6 +179,7 @@ static struct platform_driver qcom_apcs_ipc_driver = {
+ 	.driver = {
+ 		.name = "qcom_apcs_ipc",
+ 		.of_match_table = qcom_apcs_ipc_of_match,
++		.suppress_bind_attrs = true,
+ 	},
+ };
  
- 	if (tsens_version(priv) < VER_0_1) {
-@@ -770,6 +771,17 @@ static int tsens_set_trips(struct thermal_zone_device *tz, int low, int high)
- 	cl_high = clamp_val(high, priv->feat->trip_min_temp, priv->feat->trip_max_temp);
- 	cl_low  = clamp_val(low, priv->feat->trip_min_temp, priv->feat->trip_max_temp);
- 
-+	/*
-+	 * A bound outside trip_min_temp..trip_max_temp, such as -INT_MAX or
-+	 * INT_MAX when there is no trip on that side, is not armed. A clamped
-+	 * threshold would fire at a temperature the thermal core does not see
-+	 * as a crossing: the window stays the same, set_trips() is not called
-+	 * again, and the level interrupt stays asserted for as long as the
-+	 * temperature is beyond the clamped value.
-+	 */
-+	high_en = cl_high == high;
-+	low_en  = cl_low == low;
-+
- 	high_val = tsens_mC_to_hw(s, cl_high);
- 	low_val  = tsens_mC_to_hw(s, cl_low);
- 
-@@ -780,13 +792,14 @@ static int tsens_set_trips(struct thermal_zone_device *tz, int low, int high)
- 	/* Write the new thresholds and clear the status */
- 	regmap_field_write(priv->rf[LOW_THRESH_0 + hw_id], low_val);
- 	regmap_field_write(priv->rf[UP_THRESH_0 + hw_id], high_val);
--	tsens_set_interrupt(priv, hw_id, LOWER, true);
--	tsens_set_interrupt(priv, hw_id, UPPER, true);
-+	tsens_set_interrupt(priv, hw_id, LOWER, low_en);
-+	tsens_set_interrupt(priv, hw_id, UPPER, high_en);
- 
- 	spin_unlock_irqrestore(&priv->ul_lock, flags);
- 
--	dev_dbg(dev, "[%u] %s: (%d:%d)->(%d:%d)\n",
--		hw_id, __func__, d.low_thresh, d.up_thresh, cl_low, cl_high);
-+	dev_dbg(dev, "[%u] %s: (%d:%d)->(%d%s:%d%s)\n",
-+		hw_id, __func__, d.low_thresh, d.up_thresh,
-+		cl_low, low_en ? "" : " off", cl_high, high_en ? "" : " off");
- 
- 	return 0;
+@@ -188,11 +189,5 @@ static int __init qcom_apcs_ipc_init(void)
  }
+ postcore_initcall(qcom_apcs_ipc_init);
+ 
+-static void __exit qcom_apcs_ipc_exit(void)
+-{
+-	platform_driver_unregister(&qcom_apcs_ipc_driver);
+-}
+-module_exit(qcom_apcs_ipc_exit);
+-
+ MODULE_LICENSE("GPL v2");
+ MODULE_DESCRIPTION("Qualcomm APCS IPC driver");
 
-base-commit: f79e51c70ef3209103fbe0200a1a012eaad763d9
+base-commit: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
 -- 
 2.53.0
-
