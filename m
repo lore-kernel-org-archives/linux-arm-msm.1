@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796558215;
-	b=Be4D4hWn0OE39wCVXbRdLt9dswtTQqtKMPwIS1vwVGLQj8FQLbhDTf4gyQIooqBuOa4p
-	 G60PBAltDHB5IABJ71Ls1r/1PDcmIwD687BFinI9f2wjtAQ5U/LW6Ylm1vuTGWGpbQBmB
-	 jq9pRMdvuIba65MwLTm4SIYyyF1KBE4eMTzcdCr1ChSNNqI69ejgEhiwwZfGSHgJrjNq9
-	 4cjlD15RlEjms3E1FZbrWSBFps668zcD0XZ5HqwA5BHO1Pb1y1Z+SvDlkr4qXduHelJ/r
-	 Ue6mziYCKpS+Np75I33NJmbnnzIMgHcZM1O4QICYzhuREhD8vXdUvCVnITisvx8nDHg==
+	b=mKz+xOPfgmCG0ufL8d1M62/MbHwAsE9VC4GjxdF1uN5sSF0ylZXhMKugps3p5IlMTIEc
+	 GguEVgoH7RMChVu/HngXb9HL7LuYvZSQJrLYCYS4PlUMSjGy2TLZg5ov7e+hEP0uNb0CQ
+	 EqQsn0CR29GP0MCd8siHLUdFktDqe8HfDQzdbLPK0YsyXG8yvsn9H4uXEU+gO5hN10olh
+	 4Hrjn6v6chr/RYNjqM+nWXYkb2LBDVnFD/SfJuHV7pU/Or/HwytkYVdFIExQEs83ZWcnc
+	 P18LNE4o70AOf3Yf3LADXDB/xTo4e+ZEmqZc0P2FF141MYoYpY2/VJu+V68EFsVuMpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796558215;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
@@ -13,99 +13,98 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=N52RZzqa6vHjnyhf8y/NdyYp+6pCdyM2CCQ2OP8ikEE=;
-	b=Prsd4GSw8OxwxUUnERjCVxNNUjwLVPMV5rSgAMpwl+j8EYrY71FdRdvFAk3SWNly/AFc
-	 6f0eAqjGOOAdSLsZjczT8Xvp8SxcXErM9NOnFFLn15Lvk5N2H1XDb1gex+eE9RiYwR6tx
-	 qY5iRdbLC77YUElM8LP3kkNyA7HYkUHfQ1nTHif7nzDQVijBrb5YyCVP/Ktqrf9l19TFU
-	 OBE35ssqVzaYwjY9Rz5/wGFwDh6maSo+lBxhNeUY5xLNIS3xcBqTuTyUOiZCdRyHJy2Uc
-	 IZwBJVTmsaT+3qSiamQStsxiNL8YqYCvrchnkSGQqnqHR7lJqLaVvmAhNTxgtFdExGw==
+	bh=OtLcwVcvAPEiYQByWC6nSKt/JtbiBQLA9Ds58DoP63Q=;
+	b=cm1km4I5KFPN6DkNIFJ3+Zwzs0YKDgY5m0TOLkKeXpZ8x/wCxUzhAFzchMtAUpsPYOJd
+	 g2eX+t9I6mNW7wBg7huq7Xf0EiXnCAipxhx8JAMwsKlkkpuZIi8Uu+8eWJEd6/hl4Qc77
+	 pWAE6NUy63/35krh7Dm7C0Ru8C73LHTyriLf+yyFrqht9z+HW4ZyQrqC2yybVBLzwFSaO
+	 sftVzAk63A45GTcYb436VHU2YNKjYy45iZr5fdmNDMHPKtnQB1yQJRHInyzyika5p98gi
+	 xgIyZpZ1xFOYFdbfuftovXMVNE6TOn8ytcB3VHVKr8Kme8IcS2w2wK30NfOa653gFlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Qqn8cPA2;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ll4sDhJ8;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="iUcdeaO/";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XtiCjQ8D;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 671FE606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70ED8606A33E
 	for <linux-arm-msm@vger.kernel.org>; Sun,  6 Dec 2026 11:56:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 671FE606A338
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70ED8606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Qqn8cPA2;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ll4sDhJ8
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B6AKvVC1175586
-	for <linux-arm-msm@vger.kernel.org>; Sun, 6 Dec 2026 11:56:48 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iUcdeaO/;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XtiCjQ8D
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B6AMXKd686949
+	for <linux-arm-msm@vger.kernel.org>; Sun, 6 Dec 2026 11:56:54 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	N52RZzqa6vHjnyhf8y/NdyYp+6pCdyM2CCQ2OP8ikEE=; b=Qqn8cPA2msdza+y8
-	QLbrC19HpWapwo3XLXgoxmYfl2M0Hz7Sa12TpTsHGu2SFR6nmP9AC7geQBbJa6pM
-	xKUdaMdXildHtb9McgOqAZ9V7Sm0TTLn0dwRd8xGC1v6HyeB+4vYjFStFEcOSGLJ
-	ktmxQAxarRp+n2D2MKnnJ/udmBK5vMMQRqrFBBoemxh96D2xgn9dlAz1dpblESF0
-	Ju6cl73O3S/Q5w3kMiDxjbnX5fv1in793hHzwO729EwO4v/ED5ZMEFG0gnatnMuj
-	NvDPRRnQkvdvScHj+ifm9rqPFxuY3HZiazMVwRmJGxFsbACvGjeZx/M4D98i7g5F
-	013BBQ==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbjh3fm0-1
+	OtLcwVcvAPEiYQByWC6nSKt/JtbiBQLA9Ds58DoP63Q=; b=iUcdeaO//eeGSnsU
+	bBBTx+TMHlrpqlXzmP0BtBMEeyhfowMOd5gVMRP4fEnR3eueonUFjLLYjwF5Jzwg
+	PCSd/6RhmRhMs6SQn+nkF9XMIZUuIbg2dByb8QUdNXUcy4b2Lv54lwMCAYlVl6XN
+	rzir3df6nuqrHMju7JABrF2de+KcIht/5EoUoT7JJtcv/iS6PooU1b/jf5G96b5w
+	BsDY831fN7iv5+YrSTtq7uclPevDavi8tat9NiRkUm173J99IVM55T6/Q6WCTD3O
+	ReTDqh954FIkRPig8lxuk3ReTzDLnOw9WbX/jeiVBaGlj1cS6LttT/o5l4O1xWc4
+	6GpRhw==
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbn4un6h-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Sun, 06 Dec 2026 11:56:48 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-341eff9e381so5265107eec.1
-        for <linux-arm-msm@vger.kernel.org>; Sun, 06 Dec 2026 03:56:48 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Sun, 06 Dec 2026 11:56:53 +0000 (GMT)
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso3735507eec.1
+        for <linux-arm-msm@vger.kernel.org>; Sun, 06 Dec 2026 03:56:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796558207; x=1797163007; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796558213; x=1797163013; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=N52RZzqa6vHjnyhf8y/NdyYp+6pCdyM2CCQ2OP8ikEE=;
-        b=Ll4sDhJ80i0+hF6o0T4NcSUCrA6LfvPOpFcdlgyAio6poJF7C0PvSLnb/dLp11wqS/
-         h9+DX3nMCnEChfHdJaAKI3BzCWQSFYU3UPQ/m9fVvHK7nr1L/PBOh5So4wR7AEKTy0kR
-         zKGiNVWgt+B1QO0nbETGdT+gv3jRwztXuzb29Hg+D4935wH++nGt0lCDW4JSmABhol2e
-         UKq4JTpMZjlD7O1fDo7phn0kPAAR/UvzNPgTiGVsJxX3gM6QX7r9Qe5JlnpSS8CgCwjC
-         dwo2KcS8yrGUI3XrXvIWT7O5Gj/BNoglJd7qgqipX4PmFE4tpgtFsQmp3n1FngKPTIyP
-         Iivw==
+        bh=OtLcwVcvAPEiYQByWC6nSKt/JtbiBQLA9Ds58DoP63Q=;
+        b=XtiCjQ8DuV6My5gKKE9fcpSLzxNkBmkMT8Bch1uyfnI0gK48iRJ/B+byWjrft1lKgW
+         GY4OeoFN0eKbN8wov1xuVHQegd8EkvjmIQUH7eLR0GcdPuQoRVW3bKQB6GWWY/YOFR/J
+         4NAU8cgykNpSApuI7PdpbGw5DeyNiB8/6uRl3drFgMfQI/n6ZatUTt3fK9ndmbrVighb
+         ewufWzCuly2OHH5uofXnCNJjGCyqFudy0UYY9uNN0lsOcwYwDT+5Peo5VDievuHMjUx+
+         2n9unKOfbFFPpwyMf1cY5mLVMHLP7w1qaE8sXTV6/uOoIQwo5WTqs7tI3EtKdiAIWB9o
+         VHNg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796558207; x=1797163007;
+        d=1e100.net; s=20260707; t=1796558213; x=1797163013;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=N52RZzqa6vHjnyhf8y/NdyYp+6pCdyM2CCQ2OP8ikEE=;
-        b=UAS8utbHa+fGVZ9OPK/4BTroHEtrqyFrsQ8xhXKw0wNn+pjcTfzByC5UJCUXLXpQde
-         zfwCYH4U6VcSOtGPxOvH0mlIFVzplDBMgry1UJQJuiMA2tnpecy+G2rBmjny8u4pFT6K
-         lYccmzPdx8Fr/eU5it9di+3gyfUkou3hUdmfPP6AWP3PbIYUirbo7df5M7q5WjUNV/9X
-         VSd7P2uDv/YpyMoTXI+LnJEqsC7Jq8JlX9GccLp6o7mxXwARk0wqh5q2jPAWej5NYTMQ
-         zrWNteLlfGj9D36mkXXswVT1gXKcrRtb1idY5as5xLi3x+8ktB6bww5o2ZNyWVgIz/9d
-         vEDg==
-X-Gm-Message-State: AB4q+uGsw+LANclPzvviD4HCbgNo11NMkCgk5Ew5LSv/Kop0qA8idjQM
-	znF3SIyGTjDDLqU11UbH7KCdwW8051jVq8aca7S6guWJmIN5vzlBzdpUMkYk0QTI/6nGrxvhafq
-	IV2+ZOU2I7HovTCX/5Z7NT3MsVud3oQYuixQaxN4UQnoCUpU5GqQxtK3EQQOQJGvThloG
-X-Gm-Gg: AZFdTZdxxdQHXksDDhjq483478wPceFLdwI73ZWq29CUYM2WVET2kqmk2lpXBE2nnZn
-	/HEJkthDVFmODwl4VNQaIst+Lpgioe39uEKli0vcU+/LQvxnsn2N1kXggvsdMeLFCz8JYfwp+S/
-	8erVz3S9/7yNw/P18XmCGFF8WWr/imiO6AHM+y6raPu8zeHEegka0t799QEUh8NI/QnEQCdJO94
-	IPuBfIvQ4HMF7nnDyj+walyMoGwM84XFxIy/yp1mC18QwHWyNcCMoqy06mHc5ubie+BAtVQ+s0w
-	S8yy7nXuPLmXtJ3k48nts5We/c+kBJI3aPtbFOLQ9AdbFBwYQn95sFzNm1Qlma4hcoWy0k9CBhf
-	azPdw7nFvPKQgaCfM1Q05xBZ+oEGmDAZ7e/EkkAqJOMyXZ6RDo3E0OM+FgTdb8OkIIla96zzolt
-	VWxEaMaxKS
-X-Received: by 2002:a05:7300:14c2:b0:386:b12f:c693 with SMTP id 5a478bee46e88-3875221805dmr8738375eec.39.1796558207317;
-        Sun, 06 Dec 2026 03:56:47 -0800 (PST)
-X-Received: by 2002:a05:7300:14c2:b0:386:b12f:c693 with SMTP id 5a478bee46e88-3875221805dmr8738359eec.39.1796558206748;
-        Sun, 06 Dec 2026 03:56:46 -0800 (PST)
+        bh=OtLcwVcvAPEiYQByWC6nSKt/JtbiBQLA9Ds58DoP63Q=;
+        b=wmNVY4GAlM92BCDu9UHmR4H0DMC/nfOcBQBgCCcjuRG6XKqs/ynAEzi27tDS1mCvrn
+         LXmyHzRAHhomlPydTAOts0SBdkzV6dWYEzIfT3wSx24aBtBOR9e5StUTPFeHi9LF+sBC
+         u7yygPnhHjyjU7oNR05v03/FVIbzRXtbdC5rExijitowmb/VhSSXbZhA4YalyFp3AbiO
+         8mYvUubbTvBOa4MPYCV1rQ5i5y7NSDJR4GAyrt2bMqKGcz5eQ/Ha7HlFM0me3xXIOOks
+         Yjdh22O0ecEFMbXZUhLCbqTI1n8thxlCee+ihwBMKA/GF7CusyxOhYKTpkjGWI0gOYHn
+         S7PA==
+X-Gm-Message-State: AB4q+uEts4krI461MS2Vm+JDuiFeqgAeSW+dBJQkN1c8FOzO/Cy0nrll
+	UPkZ3VEYKKNLtEmC9R7+V2LfiJnVzxM70yuNt4E0ecrSV6I04PVxi1I7DMOZBaWz9ZYh73zn4Zf
+	7y2fAJiQjhtwSpTW5+DDtOZS/8x18PGvRYHKFKYf9qRgw+MB5/lI2fU5apUmK/xfEHF1n
+X-Gm-Gg: AZFdTZdzpjy0UXVNwD7aeJlomDhyfn3SlayT/g3qyLD4Bc/TEbwoPAEI199z7vRAmyX
+	QBJo6Ua0igvISC/1vI4/OglWGWQifb8MSaZmv0T3alg6Mu37rruHEpgc9L3jTTmU3bY64m5Qjbw
+	n04qpQP8IL5SX+jKVNm32qzIc+iQ1BUAFGiWoIz6MmyIAj+rwpI/75OLbM0GvXS3eb+LhsHIZrW
+	/Ob1cJ74FIEUKbVmeTsGsl+8qC0U1g8Suzo0Xkiy8fnGMxHYID4H6iaZ1EL9iEzfHi7jlVm3xhs
+	qqrlMwlAcV2DOfJoBsWvplhhn5rOccbR2ffdF2FxmCIp4mlIqFwYGuj0CJHA4VfIzHBCda8NV09
+	H5Wqd9tdapU0gX2sL4GKLxZRT1Tk8+7i5gcfMmfXqV9QJR1mx9Q258K6CLTvhKZg0gbfn5qhBkM
+	1zBssdtrDa
+X-Received: by 2002:a05:7300:ce03:b0:386:9ba8:2864 with SMTP id 5a478bee46e88-38751e57decmr7175727eec.0.1796558212314;
+        Sun, 06 Dec 2026 03:56:52 -0800 (PST)
+X-Received: by 2002:a05:7300:ce03:b0:386:9ba8:2864 with SMTP id 5a478bee46e88-38751e57decmr7175709eec.0.1796558211629;
+        Sun, 06 Dec 2026 03:56:51 -0800 (PST)
 Received: from hu-manafm-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224312fsm30568621eec.26.2026.12.06.03.56.42
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224312fsm30568621eec.26.2026.12.06.03.56.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 03:56:46 -0800 (PST)
+        Sun, 06 Dec 2026 03:56:51 -0800 (PST)
 From: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
-Date: Sun, 06 Dec 2026 17:26:29 +0530
-Subject: [PATCH v4 1/3] dt-bindings: soc: qcom: Describe Qualcomm SPEL
- hardware
+Date: Sun, 06 Dec 2026 17:26:30 +0530
+Subject: [PATCH v4 2/3] powercap: qcom: Add SPEL powercap driver
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -117,7 +116,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-qcom_spel_driver_upstream-v4-1-168697736e95@oss.qualcomm.com>
+Message-Id: <20261206-qcom_spel_driver_upstream-v4-2-168697736e95@oss.qualcomm.com>
 References: <20261206-qcom_spel_driver_upstream-v4-0-168697736e95@oss.qualcomm.com>
 In-Reply-To: <20261206-qcom_spel_driver_upstream-v4-0-168697736e95@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>,
@@ -131,151 +130,1087 @@ Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
         linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
         Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796558197; l=3987;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796558197; l=31013;
  i=manaf.pallikunhi@oss.qualcomm.com; s=20260206; h=from:subject:message-id;
- bh=HVI9EbzEsBB6ESWH6uGZXUndO/V7OEJfigFoHvUg/lM=;
- b=WpZvgjgi6C2dMpTAo/U53VOr5EXmoclj/oqmAjTEs78rIhNDgfp4Qy4w6rUBC0JN+p8NsM9b9
- FYKVdiNRuRSDRROpKqTaByvj6zwf6S5rkmPq/jUWXLhLwV1bOI9HT8d
+ bh=AsVGhVLtxmaQ2Xggd5x4ef07DHraOO+wJ8Zzt+ywrXE=;
+ b=rks5iBPm/v3fTReGwAxBPelLN4rbczvQWSkHvoDCU4Z0cHLb3oqz+FuKhp+E37obdDe2X7yHB
+ Mi2HFvuMQUTCwWamz0/a4N9yyj6kj3DjyYVHWxVfCobgeyFka3QaU/s
 X-Developer-Key: i=manaf.pallikunhi@oss.qualcomm.com; a=ed25519;
  pk=oZ3x9jh+FDyPwxHmCbyzEMQHMzKqrH6hUbbL7dEBe2g=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA2MDAzOCBTYWx0ZWRfX32VyqggKHFnt
- t92+0Dl4B5gIZJm6tcCrBWu4EuoWT6iwz5CpU8Iqw2fRroveqWgmR1kmy9Xb88RyIG6DeVwKlM7
- vA6+uwfJWzFQMfKF02B+eIH22vm/Ey5W4PxOMBeI16WZ5CPHP729MbSGR9jj8FmpQtULjh7/vUy
- hxmPmjF1B55iBB741Vu9zmEXndjIEMY+iN5weGReZXgy1LWgxDHEVi47p6rg6y0XV3aWHo9AtqT
- Pql2gdH3lzpsyWCzgbdxPFsoIX+Z3pjpuj1H0XNyPxt4EssqaMuICwn8R342IEC6jYhv4Ol6iBo
- 9GBZlFeEyWi39QGA3yMAxb1eLRVDx59hhHd19uXO/mF+KMpmc+aDaQdBNg8/R34v/R5ADfFW9bx
- DDOlnLbL9AgsD8zQ3WU7TIwhkgheB+GIMS6xk9XpnDysmmI0fNWasSpg5I4N23yBpja14xrCZ96
- 5eDH+6k9TOuLqQx/cTA==
-X-Authority-Analysis: v=2.4 cv=NYpzRGD4 c=1 sm=1 tr=0 ts=6b154d80 cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-ORIG-GUID: 3T9LQFPy5zogYbPGDnWjulV1iubbw_A1
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA2MDAzOCBTYWx0ZWRfX/Gl0uEnlzLE8
+ xLh+juQLMmbYxlPON/9tPB14gNOLpyuaHnnkm1O/BY0PM/p3DiIG0GiT++8yVxYto1WLtRlgPBn
+ R9g9wCnYpbTZlDlBAqwDbc8e8VDKBZY=
+X-Authority-Analysis: v=2.4 cv=QvLLTlyd c=1 sm=1 tr=0 ts=6b154d85 cx=c_pps
+ a=Uww141gWH0fZj/3QKPojxA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=gEfo2CItAAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=1jCPeVIQljjuBcNLk_MA:9
- a=QEXdDO2ut3YA:10 a=scEy_gLbYbu1JhEsrz4S:22 a=sptkURWiP4Gy88Gu7hUp:22
-X-Proofpoint-ORIG-GUID: JhNEbKdSMm9QogYnA1OmzXV8SILS_Nn8
-X-Proofpoint-GUID: JhNEbKdSMm9QogYnA1OmzXV8SILS_Nn8
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA2MDAzOCBTYWx0ZWRfX03IopY2FUctR
- sYl6JXjBKcYrDck2qbqtmrF0kA89th4eFh9wmayTw2S8iVHM2vN+al3y7uAGl1ScAl78gyJP7q2
- qoDGFD+C/Q03MPLjkLjf/cHf7BsonMY=
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=REjdzygcew_VtxdQAUkA:9 a=QEXdDO2ut3YA:10
+ a=O8hF6Hzn-FEA:10 a=PxkB5W3o20Ba91AHUih5:22
+X-Proofpoint-GUID: 3T9LQFPy5zogYbPGDnWjulV1iubbw_A1
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA2MDAzOCBTYWx0ZWRfX3szmnzCPBILJ
+ UTHnsM70go6d6Ml8ig8jzuTvkassoWb84aNhYPYo5iI5/aDRMa4/xEPABERUnB3cokTi6gvecPL
+ CdOmjgswkhmqivrPDy+n3sv6CX209vJwwtr3aXAMBtGKs0CED3/xkfblL1ynAh+tPCLrnjwwrx9
+ IIU/uw/TTtqXjdciyPCHEq67jxA7nklSxu2Vs1p2iBI6IgphCLUcXITD5cLQFCyZggl0asCmAg8
+ yTpIuZ1tMwyxUE9Zqo6itOmnOITxbUunLM/TOY2n1D83eQkcp382jyWKBCxekrduC3Ewp3zkIf6
+ r1iKC8IrdqP6CaVy5nbU51+i6oKCUyUOUuI/E2MXla0CHOglXY+xaRIAwjzklTkQoIqXYBeCGwb
+ cQgA9VDzAOP027DL80Gg2SGaRpu48CTW8FmJP+2ktpack8eYFKWHhBTPfz0qrYQlJYa9qFAaOld
+ uCLl9y20e4+2vXhQsCw==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-06_03,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 suspectscore=0 clxscore=1015 lowpriorityscore=0
- adultscore=0 priorityscore=1501 phishscore=0 malwarescore=0 impostorscore=0
+ malwarescore=0 bulkscore=0 lowpriorityscore=0 clxscore=1015 suspectscore=0
+ phishscore=0 spamscore=0 impostorscore=0 priorityscore=1501 adultscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612060038
 
-The Qualcomm SPEL (SoC Power and Electrical Limits) is a hardware block
-that provides power monitoring and limiting capabilities for various
-power domains in Qualcomm SoCs.
+The Qualcomm SoC Power and Electrical Limits (SPEL) provides hardware
+based power monitoring and limiting capabilities for various power
+domains including System, SoC, CPU clusters, GPU, and various other
+subsystems.
 
-SPEL enforces power consumption limits to prevent thermal overload,
-maintain system stability, and comply with platform power budgets.
-It provides:
-- Hardware-enforced power capping with configurable power limits
-- Time window controls for power averaging
-- Energy counter monitoring for each power domain
-- Automatic throttling when power limits are exceeded
-
-The hardware supports multiple power domains including system (SYS), SoC,
-CPU clusters, GPU, memory, and peripheral subsystems. Each domain can have
-independent power limits and monitoring.
-
-Add a DeviceTree binding to describe the SPEL block on Qualcomm's SoC.
+The driver integrates with the Linux powercap framework, exposing SPEL
+capabilities through powercap sysfs interfaces.
 
 Signed-off-by: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
 ---
- .../bindings/soc/qcom/qcom,glymur-spel.yaml        | 63 ++++++++++++++++++++++
- MAINTAINERS                                        |  6 +++
- 2 files changed, 69 insertions(+)
+ MAINTAINERS                    |   7 +
+ drivers/powercap/Kconfig       |   3 +
+ drivers/powercap/Makefile      |   1 +
+ drivers/powercap/qcom/Kconfig  |  13 +
+ drivers/powercap/qcom/Makefile |   2 +
+ drivers/powercap/qcom/spel.c   | 949 +++++++++++++++++++++++++++++++++++++++++
+ 6 files changed, 975 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/soc/qcom/qcom,glymur-spel.yaml b/Documentation/devicetree/bindings/soc/qcom/qcom,glymur-spel.yaml
-new file mode 100644
-index 000000000000..ebc77b47b01e
---- /dev/null
-+++ b/Documentation/devicetree/bindings/soc/qcom/qcom,glymur-spel.yaml
-@@ -0,0 +1,63 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/soc/qcom/qcom,glymur-spel.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Qualcomm Glymur SoC Power and Electrical Limits (SPEL)
-+
-+maintainers:
-+  - Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
-+
-+description: |
-+  The Qualcomm SPEL (SoC Power and Electrical Limits) is a hardware block that
-+  provides power monitoring and limiting capabilities for various power domains
-+  in Qualcomm SoCs.
-+
-+  SPEL enforces power consumption limits to prevent thermal overload, maintain
-+  system stability, and comply with platform power budgets. It provides
-+    - Hardware-enforced power capping with configurable power limits
-+    - Time window controls for power averaging
-+    - Energy counter monitoring for each power domain
-+    - Automatic throttling when power limits are exceeded
-+
-+  The hardware supports multiple power domains including system (SYS), SoC,
-+  CPU clusters, GPU, memory, and peripheral subsystems. Each domain can have
-+  independent power limits and monitoring.
-+
-+properties:
-+  compatible:
-+    const: qcom,glymur-spel
-+
-+  reg:
-+    maxItems: 3
-+
-+  reg-names:
-+    items:
-+      - const: config
-+      - const: constraints
-+      - const: nodes
-+
-+required:
-+  - compatible
-+  - reg
-+  - reg-names
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    soc {
-+        #address-cells = <2>;
-+        #size-cells = <2>;
-+
-+        power-limits@ef3b000 {
-+            compatible = "qcom,glymur-spel";
-+            reg = <0x0 0x0ef3b000 0x0 0x1000>,
-+                  <0x0 0x0ef3d000 0x0 0x1000>,
-+                  <0x0 0x0ef3e000 0x0 0x1000>;
-+            reg-names = "config",
-+                        "constraints",
-+                        "nodes";
-+        };
-+    };
 diff --git a/MAINTAINERS b/MAINTAINERS
-index bb36b126e531..d256df53948d 100644
+index d256df53948d..c4b700f0fb07 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -23534,6 +23534,12 @@ F:	Documentation/networking/device_drivers/cellular/qualcomm/rmnet.rst
- F:	drivers/net/ethernet/qualcomm/rmnet/
- F:	include/linux/if_rmnet.h
+@@ -23525,6 +23525,12 @@ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/brgl/linux.git
+ F:	Documentation/devicetree/bindings/pinctrl/qcom,*.yaml
+ F:	drivers/pinctrl/qcom/
  
-+QUALCOMM SPEL POWERCAP DRIVER
-+M:	Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
++QUALCOMM POWERCAP DRIVERS
++M:	Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
 +L:	linux-arm-msm@vger.kernel.org
 +S:	Maintained
-+F:	Documentation/devicetree/bindings/soc/qcom/qcom,glymur-spel.yaml
++F:	drivers/powercap/qcom/
 +
+ QUALCOMM RMNET DRIVER
+ M:	Subash Abhinov Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>
+ M:	Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>
+@@ -23539,6 +23545,7 @@ M:	Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
+ L:	linux-arm-msm@vger.kernel.org
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/soc/qcom/qcom,glymur-spel.yaml
++F:	drivers/powercap/qcom/spel.c
+ 
  QUALCOMM SPMI CONTROLLER (PMIC ARBITER) DRIVER
  M:	Abel Vesa <abelvesa@kernel.org>
- M:	David Collins <david.collins@oss.qualcomm.com>
+diff --git a/drivers/powercap/Kconfig b/drivers/powercap/Kconfig
+index 03c4c796d993..94b86b64146c 100644
+--- a/drivers/powercap/Kconfig
++++ b/drivers/powercap/Kconfig
+@@ -93,4 +93,7 @@ config DTPM_DEVFREQ
+ 	help
+ 	  This enables support for device power limitation based on
+ 	  energy model.
++
++source "drivers/powercap/qcom/Kconfig"
++
+ endif
+diff --git a/drivers/powercap/Makefile b/drivers/powercap/Makefile
+index 5ab0dce565b9..48460c568427 100644
+--- a/drivers/powercap/Makefile
++++ b/drivers/powercap/Makefile
+@@ -8,3 +8,4 @@ obj-$(CONFIG_INTEL_RAPL) += intel_rapl_msr.o
+ obj-$(CONFIG_INTEL_RAPL_TPMI) += intel_rapl_tpmi.o
+ obj-$(CONFIG_IDLE_INJECT) += idle_inject.o
+ obj-$(CONFIG_ARM_SCMI_POWERCAP) += arm_scmi_powercap.o
++obj-$(CONFIG_QCOM_SPEL) += qcom/
+diff --git a/drivers/powercap/qcom/Kconfig b/drivers/powercap/qcom/Kconfig
+new file mode 100644
+index 000000000000..a870ac606b4d
+--- /dev/null
++++ b/drivers/powercap/qcom/Kconfig
+@@ -0,0 +1,13 @@
++# SPDX-License-Identifier: GPL-2.0-only
++
++config QCOM_SPEL
++	tristate "Qualcomm SPEL Powercap driver"
++	depends on ARCH_QCOM || COMPILE_TEST
++	help
++	  This enables support for the Qualcomm SoC Power and Electrical
++	  Limits (SPEL) hardware, which allows power limits to be
++	  enforced and monitored on Qualcomm SoCs.
++
++	  SPEL provides energy monitoring and power capping for multiple
++	  domains including system, SoC, CPU clusters, GPU, and various
++	  other subsystems.
+diff --git a/drivers/powercap/qcom/Makefile b/drivers/powercap/qcom/Makefile
+new file mode 100644
+index 000000000000..496dcf6ae051
+--- /dev/null
++++ b/drivers/powercap/qcom/Makefile
+@@ -0,0 +1,2 @@
++# SPDX-License-Identifier: GPL-2.0-only
++obj-$(CONFIG_QCOM_SPEL) += spel.o
+diff --git a/drivers/powercap/qcom/spel.c b/drivers/powercap/qcom/spel.c
+new file mode 100644
+index 000000000000..56cf98bc5466
+--- /dev/null
++++ b/drivers/powercap/qcom/spel.c
+@@ -0,0 +1,949 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Qualcomm SPEL (SoC Power and Electrical Limits) Driver
++ *
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#include <linux/bitfield.h>
++#include <linux/device.h>
++#include <linux/device-id/of.h>
++#include <linux/io.h>
++#include <linux/kernel.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/overflow.h>
++#include <linux/platform_device.h>
++#include <linux/pm.h>
++#include <linux/powercap.h>
++#include <linux/slab.h>
++#include <linux/types.h>
++#include <linux/units.h>
++
++/* SPEL register bitmasks */
++#define ENERGY_STATUS_MASK		GENMASK(31, 0)
++
++#define POWER_LIMIT_MASK		GENMASK(14, 0)
++#define POWER_LIMIT_ENABLE		BIT(31)
++
++#define TIME_WINDOW_MASK_L		GENMASK(14, 0)
++#define TIME_WINDOW_MASK_H		GENMASK(22, 16)
++#define TIME_WINDOW_MAX			((FIELD_MAX(TIME_WINDOW_MASK_H) << 15) | \
++					 FIELD_MAX(TIME_WINDOW_MASK_L))
++
++#define ENERGY_UNIT_MASK		GENMASK(19, 16)
++#define TIME_UNIT_MASK			GENMASK(11, 8)
++#define POWER_UNIT_MASK			GENMASK(2, 0)
++
++#define LIMITS_CAPABILITY_OFFSET	0x20
++#define ENERGY_RPT_UNIT_OFFSET		0x04
++
++/* Domain types */
++enum spel_domain_type {
++	SPEL_DOMAIN_SYS,
++	SPEL_DOMAIN_SOC,
++	SPEL_DOMAIN_CL0,
++	SPEL_DOMAIN_CL1,
++	SPEL_DOMAIN_CL2,
++	SPEL_DOMAIN_IGPU,
++	SPEL_DOMAIN_DGPU,
++	SPEL_DOMAIN_NSP,
++	SPEL_DOMAIN_MMCX,
++	SPEL_DOMAIN_INFRA,
++	SPEL_DOMAIN_DRAM,
++	SPEL_DOMAIN_MDM,
++	SPEL_DOMAIN_WLAN,
++	SPEL_DOMAIN_MAX,
++};
++
++/* Power limit IDs */
++enum spel_power_limit_id {
++	POWER_LIMIT1,
++	POWER_LIMIT2,
++	POWER_LIMIT3,
++	POWER_LIMIT4,
++	POWER_LIMITS_MAX,
++};
++
++/* Unit types for conversion */
++enum unit_type {
++	POWER_UNIT,
++	ENERGY_UNIT,
++	TIME_UNIT,
++};
++
++/* Power limit operation types */
++enum pl_ops_type {
++	PL_LIMIT,
++	PL_TIME_WINDOW,
++};
++
++/**
++ * struct spel_domain_data - Domain-specific data for hierarchy nodes
++ * @reg_offset:		Register offset for energy counter
++ * @id:			Domain type ID
++ */
++struct spel_domain_data {
++	u32 reg_offset;
++	enum spel_domain_type id;
++};
++
++/**
++ * struct spel_constraint_info - Power limit constraint information
++ * @limit_offset:	Register offset for power limit value
++ * @time_window_offset:	Register offset for time window
++ * @supported_mask:	Bit mask in capability register
++ * @domain_id:		Domain this constraint applies to
++ * @pl_id:		Power limit ID (PL1, PL2, etc.)
++ */
++struct spel_constraint_info {
++	u32 limit_offset;
++	u32 time_window_offset;
++	u32 supported_mask;
++	enum spel_domain_type domain_id;
++	int pl_id;
++};
++
++/**
++ * struct spel_domain - SPEL power domain
++ * @power_zone:		Powercap zone
++ * @sp:			Pointer to parent spel_system
++ * @lock:		Mutex protecting register access
++ * @status_reg:		Energy counter register
++ * @id:			Domain type ID
++ * @limits:		Bitmask of power limit IDs supported by this domain
++ * @cached_power_limit: Per-PL limit and enable fields, snapshotted by
++ *			spel_domain_pm_freeze() across a hibernation cycle
++ *			and replayed by spel_domain_pm_restore().
++ * @cached_time_window: Per-PL time window fields, snapshotted and replayed
++ *			the same way as @cached_power_limit.
++ * @cumulative_energy_uj: Energy consumed up to the start of the hardware
++ *			counter's current epoch, i.e. before the live
++ *			readl(status_reg) value is added on top. Updated by
++ *			spel_domain_pm_restore() so that the counter reported
++ *			to userspace keeps increasing across a hibernation
++ *			cycle instead of dropping back to 0.
++ * @energy_snapshot_uj: Pre-freeze energy reading staged by
++ *			spel_domain_pm_freeze(); folded into
++ *			@cumulative_energy_uj only by spel_domain_pm_restore(),
++ *			so an aborted hibernation (thaw instead of restore)
++ *			never double-counts it.
++ * @last_raw:		Last raw @status_reg value observed by
++ *			spel_get_energy_counter(), used to detect when the
++ *			32-bit hardware counter has wrapped since the
++ *			previous read. Reset to 0 by spel_domain_pm_restore()
++ *			since the register itself restarts from 0 on power-on.
++ */
++struct spel_domain {
++	struct powercap_zone power_zone;
++	struct spel_system *sp;
++	struct mutex lock; /* Protects register read/write operations */
++	void __iomem *status_reg;
++	enum spel_domain_type id;
++	int limits;
++	u32 cached_power_limit[POWER_LIMITS_MAX];
++	u32 cached_time_window[POWER_LIMITS_MAX];
++	u64 cumulative_energy_uj;
++	u64 energy_snapshot_uj;
++	u32 last_raw;
++};
++
++/**
++ * struct spel_system - SPEL system
++ * @control_type:	Embedded powercap control type
++ * @hierarchy:		Powercap hierarchy
++ * @node_base:		Base address for node registers
++ * @constraint_base:	Base address for constraint registers
++ * @config_base:	Base address for config registers
++ * @dev:		Device pointer for logging
++ * @pl_capabilities:	Power limit capability bits, read once at init
++ * @power_unit_shift:	Power unit exponent (base unit: one watt)
++ * @energy_unit_shift:	Energy unit exponent (base unit: one joule)
++ * @time_unit_shift:	Time unit exponent (base unit: one millisecond)
++ */
++struct spel_system {
++	struct powercap_control_type control_type;
++	struct powercap_hierarchy *hierarchy;
++	void __iomem *node_base;
++	void __iomem *constraint_base;
++	void __iomem *config_base;
++	struct device *dev;
++	u32 pl_capabilities;
++	unsigned int power_unit_shift;
++	unsigned int energy_unit_shift;
++	unsigned int time_unit_shift;
++};
++
++#define power_zone_to_spel_domain(_zone) \
++	container_of(_zone, struct spel_domain, power_zone)
++
++#define spel_domain_to_system(sd) ((sd)->sp)
++
++#define control_type_to_spel_system(_pct) \
++	container_of((_pct), struct spel_system, control_type)
++
++/* Power limit names */
++static const char * const pl_names[] = {
++	[POWER_LIMIT1] = "pl1",
++	[POWER_LIMIT2] = "pl2",
++	[POWER_LIMIT3] = "pl3",
++	[POWER_LIMIT4] = "pl4",
++};
++
++/* Constraint configuration */
++static const struct spel_constraint_info constraints[] = {
++	/* SYS domain constraints */
++	{ 0x10, 0x70, BIT(0), SPEL_DOMAIN_SYS, POWER_LIMIT1 },
++	{ 0x14, 0x74, BIT(1), SPEL_DOMAIN_SYS, POWER_LIMIT2 },
++	{ 0x18, 0x78, BIT(2), SPEL_DOMAIN_SYS, POWER_LIMIT3 },
++	{ 0x1c, 0x7c, BIT(3), SPEL_DOMAIN_SYS, POWER_LIMIT4 },
++	/* SoC domain constraints */
++	{ 0x00, 0x60, BIT(4), SPEL_DOMAIN_SOC, POWER_LIMIT1 },
++	{ 0x04, 0x64, BIT(5), SPEL_DOMAIN_SOC, POWER_LIMIT2 },
++	{ 0x08, 0x68, BIT(6), SPEL_DOMAIN_SOC, POWER_LIMIT3 },
++	{ 0x0c, 0x6c, BIT(7), SPEL_DOMAIN_SOC, POWER_LIMIT4 },
++};
++
++/* Glymur SPEL hierarchy node definitions */
++static struct powercap_node glymur_spel_hierarchy_nodes[] = {
++	[0] = {
++		.name = "sys",
++		.parent = NULL,
++		.data = &(struct spel_domain_data) { .reg_offset = 0x40, .id = SPEL_DOMAIN_SYS },
++	},
++	[1] = {
++		.name = "soc",
++		.parent = &glymur_spel_hierarchy_nodes[0],
++		.data = &(struct spel_domain_data) { .reg_offset = 0x00, .id = SPEL_DOMAIN_SOC },
++	},
++	[2] = {
++		.name = "cl0",
++		.parent = &glymur_spel_hierarchy_nodes[1],
++		.data = &(struct spel_domain_data) { .reg_offset = 0x5c, .id = SPEL_DOMAIN_CL0 },
++	},
++	[3] = {
++		.name = "cl1",
++		.parent = &glymur_spel_hierarchy_nodes[1],
++		.data = &(struct spel_domain_data) { .reg_offset = 0x60, .id = SPEL_DOMAIN_CL1 },
++	},
++	[4] = {
++		.name = "cl2",
++		.parent = &glymur_spel_hierarchy_nodes[1],
++		.data = &(struct spel_domain_data) { .reg_offset = 0x64, .id = SPEL_DOMAIN_CL2 },
++	},
++	[5] = {
++		.name = "igpu",
++		.parent = &glymur_spel_hierarchy_nodes[1],
++		.data = &(struct spel_domain_data) { .reg_offset = 0x08, .id = SPEL_DOMAIN_IGPU },
++	},
++	[6] = {
++		.name = "nsp",
++		.parent = &glymur_spel_hierarchy_nodes[1],
++		.data = &(struct spel_domain_data) { .reg_offset = 0x0c, .id = SPEL_DOMAIN_NSP },
++	},
++	[7] = {
++		.name = "infra",
++		.parent = &glymur_spel_hierarchy_nodes[1],
++		.data = &(struct spel_domain_data) { .reg_offset = 0x18, .id = SPEL_DOMAIN_INFRA },
++	},
++	[8] = {
++		.name = "mmcx",
++		.parent = &glymur_spel_hierarchy_nodes[7],
++		.data = &(struct spel_domain_data) { .reg_offset = 0x10, .id = SPEL_DOMAIN_MMCX },
++	},
++	[9] = {
++		.name = "dram",
++		.parent = &glymur_spel_hierarchy_nodes[7],
++		.data = &(struct spel_domain_data) { .reg_offset = 0x1c, .id = SPEL_DOMAIN_DRAM },
++	},
++	[10] = {
++		.name = "wlan",
++		.parent = &glymur_spel_hierarchy_nodes[0],
++		.data = &(struct spel_domain_data) { .reg_offset = 0x4c, .id = SPEL_DOMAIN_WLAN },
++	},
++	[11] = {
++		.name = "mdm",
++		.parent = &glymur_spel_hierarchy_nodes[0],
++		.data = &(struct spel_domain_data) { .reg_offset = 0x48, .id = SPEL_DOMAIN_MDM },
++	},
++	[12] = {
++		.name = "dgpu",
++		.parent = &glymur_spel_hierarchy_nodes[0],
++		.data = &(struct spel_domain_data) { .reg_offset = 0x44, .id = SPEL_DOMAIN_DGPU },
++	},
++};
++
++static struct powercap_hierarchy glymur_spel_hierarchy_template = {
++	.nodes = glymur_spel_hierarchy_nodes,
++	.nr_nodes = ARRAY_SIZE(glymur_spel_hierarchy_nodes),
++};
++
++static bool is_pl_valid(struct spel_domain *sd, int pl)
++{
++	return !!(sd->limits & BIT(pl));
++}
++
++static int get_pl_ops_offset(struct spel_domain *sd, int pl, enum pl_ops_type pl_op)
++{
++	for (int i = 0; i < ARRAY_SIZE(constraints); i++) {
++		const struct spel_constraint_info *ci = &constraints[i];
++
++		if (ci->domain_id == sd->id && ci->pl_id == pl) {
++			switch (pl_op) {
++			case PL_LIMIT:
++				return ci->limit_offset;
++			case PL_TIME_WINDOW:
++				return ci->time_window_offset;
++			default:
++				return -EOPNOTSUPP;
++			}
++		}
++	}
++
++	return -EOPNOTSUPP;
++}
++
++static u64 spel_unit_xlate(struct spel_domain *sd, enum unit_type type,
++			   u64 value, int to_raw)
++{
++	struct spel_system *sp = spel_domain_to_system(sd);
++	u32 shift, scale;
++
++	switch (type) {
++	case POWER_UNIT:
++		shift = sp->power_unit_shift;
++		scale = MEGA;
++		break;
++	case ENERGY_UNIT:
++		shift = sp->energy_unit_shift;
++		scale = MEGA;
++		break;
++	case TIME_UNIT:
++		shift = sp->time_unit_shift;
++		scale = MILLI;
++		break;
++	default:
++		return value;
++	}
++
++	if (to_raw) {
++		u64 numerator;
++
++		/*
++		 * value is an unclamped u64 from sysfs. Reject inputs that would
++		 * overflow the multiply, or the (numerator + scale / 2) rounding
++		 * add inside DIV_ROUND_CLOSEST_ULL(), instead of silently wrapping.
++		 */
++		if (check_mul_overflow(value, BIT_ULL(shift), &numerator) ||
++		    numerator > U64_MAX - scale / 2)
++			return U64_MAX;
++
++		return DIV_ROUND_CLOSEST_ULL(numerator, scale);
++	}
++
++	/* Hardware values are at most 32 bits, so the product fits in u64. */
++	return (value * scale) >> shift;
++}
++
++static int spel_read_pl_data(struct spel_domain *sd, int pl,
++			     enum pl_ops_type pl_op, bool xlate, u64 *data)
++{
++	struct spel_system *sp = spel_domain_to_system(sd);
++	void __iomem *reg_addr;
++	u64 value;
++	int offset;
++
++	if (!is_pl_valid(sd, pl))
++		return -EINVAL;
++
++	offset = get_pl_ops_offset(sd, pl, pl_op);
++	if (offset < 0)
++		return offset;
++
++	guard(mutex)(&sd->lock);
++
++	reg_addr = sp->constraint_base + offset;
++	value = readl(reg_addr);
++
++	switch (pl_op) {
++	case PL_LIMIT:
++		value = FIELD_GET(POWER_LIMIT_MASK, value);
++		if (xlate)
++			*data = spel_unit_xlate(sd, POWER_UNIT, value, 0);
++		else
++			*data = value;
++		break;
++	case PL_TIME_WINDOW:
++		/* Decode time window: bits [22:16] are upper 7 bits, [14:0] are lower 15 bits */
++		value = (FIELD_GET(TIME_WINDOW_MASK_H, value) << 15) |
++			FIELD_GET(TIME_WINDOW_MASK_L, value);
++		if (xlate)
++			*data = spel_unit_xlate(sd, TIME_UNIT, value, 0);
++		else
++			*data = value;
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	return 0;
++}
++
++static int spel_write_pl_data(struct spel_domain *sd, int pl,
++			      enum pl_ops_type pl_op, unsigned long long value)
++{
++	struct spel_system *sp = spel_domain_to_system(sd);
++	void __iomem *reg_addr;
++	u64 reg_val, new_val;
++	int offset;
++
++	if (!is_pl_valid(sd, pl))
++		return -EINVAL;
++
++	offset = get_pl_ops_offset(sd, pl, pl_op);
++	if (offset < 0)
++		return offset;
++
++	guard(mutex)(&sd->lock);
++
++	reg_addr = sp->constraint_base + offset;
++	reg_val = readl(reg_addr);
++
++	switch (pl_op) {
++	case PL_LIMIT:
++		new_val = spel_unit_xlate(sd, POWER_UNIT, value, 1);
++		if (new_val > FIELD_MAX(POWER_LIMIT_MASK))
++			return -EINVAL;
++
++		FIELD_MODIFY(POWER_LIMIT_MASK, &reg_val, new_val);
++
++		/*
++		 * Enable/Disable PL based on the value:
++		 * - If value is 0, disable the PL (clear enable bit)
++		 * - If value is non-zero, enable the PL (set enable bit)
++		 */
++		FIELD_MODIFY(POWER_LIMIT_ENABLE, &reg_val, !!new_val);
++
++		writel(reg_val, reg_addr);
++		return 0;
++
++	case PL_TIME_WINDOW:
++		/*
++		 * Encode time window: upper 7 bits to [22:16], lower 15 bits to [14:0]
++		 */
++		new_val = spel_unit_xlate(sd, TIME_UNIT, value, 1);
++		if (new_val > TIME_WINDOW_MAX)
++			return -EINVAL;
++
++		/* Read-modify-write to preserve other bits */
++		FIELD_MODIFY(TIME_WINDOW_MASK_H, &reg_val, new_val >> 15);
++		FIELD_MODIFY(TIME_WINDOW_MASK_L, &reg_val, new_val & FIELD_MAX(TIME_WINDOW_MASK_L));
++		writel(reg_val, reg_addr);
++
++		/*
++		 * Time window register update doesn't trigger firmware interrupt.
++		 * Write to the PL register with current value to trigger the interrupt.
++		 */
++		offset = get_pl_ops_offset(sd, pl, PL_LIMIT);
++		if (offset >= 0) {
++			reg_addr = sp->constraint_base + offset;
++			reg_val = readl(reg_addr);
++			writel(reg_val, reg_addr);
++		}
++		return 0;
++
++	default:
++		return -EINVAL;
++	}
++}
++
++/*
++ * Must be called with sd->lock held. Folds a full hardware range into
++ * @cumulative_energy_uj if the counter has wrapped since @last_raw was last
++ * updated, then refreshes @last_raw to the current register value.
++ */
++static void spel_domain_sync_energy(struct spel_domain *sd)
++{
++	u32 value = readl(sd->status_reg);
++
++	/* The 32-bit counter wrapped since the last read; fold a full range in. */
++	if (value < sd->last_raw)
++		sd->cumulative_energy_uj +=
++			spel_unit_xlate(sd, ENERGY_UNIT, ENERGY_STATUS_MASK + 1ULL, 0);
++
++	sd->last_raw = value;
++}
++
++static int spel_get_energy_counter(struct powercap_zone *power_zone, u64 *energy_raw)
++{
++	struct spel_domain *sd = power_zone_to_spel_domain(power_zone);
++
++	guard(mutex)(&sd->lock);
++
++	spel_domain_sync_energy(sd);
++
++	*energy_raw = sd->cumulative_energy_uj +
++		      spel_unit_xlate(sd, ENERGY_UNIT, sd->last_raw, 0);
++
++	return 0;
++}
++
++static int spel_get_max_energy_counter(struct powercap_zone *pcd_dev, u64 *energy)
++{
++	/*
++	 * energy_raw is a software accumulator that never wraps at the
++	 * hardware's 32-bit range; report the true u64 range instead of the
++	 * hardware wrap boundary.
++	 */
++	*energy = U64_MAX;
++
++	return 0;
++}
++
++static int spel_release_zone(struct powercap_zone *power_zone)
++{
++	struct spel_domain *sd = power_zone_to_spel_domain(power_zone);
++
++	/* Destroy mutex and free domain */
++	mutex_destroy(&sd->lock);
++	kfree(sd);
++
++	return 0;
++}
++
++static void spel_domain_pm_freeze(struct spel_domain *sd)
++{
++	struct spel_system *sp = spel_domain_to_system(sd);
++
++	guard(mutex)(&sd->lock);
++
++	for (int i = 0; i < ARRAY_SIZE(constraints); i++) {
++		const struct spel_constraint_info *ci = &constraints[i];
++
++		if (ci->domain_id != sd->id || !is_pl_valid(sd, ci->pl_id))
++			continue;
++
++		sd->cached_power_limit[ci->pl_id] =
++			readl(sp->constraint_base + ci->limit_offset) &
++			(POWER_LIMIT_MASK | POWER_LIMIT_ENABLE);
++		sd->cached_time_window[ci->pl_id] =
++			readl(sp->constraint_base + ci->time_window_offset) &
++			(TIME_WINDOW_MASK_H | TIME_WINDOW_MASK_L);
++	}
++
++	spel_domain_sync_energy(sd);
++	sd->energy_snapshot_uj = spel_unit_xlate(sd, ENERGY_UNIT, sd->last_raw, 0);
++}
++
++static void spel_domain_pm_restore(struct spel_domain *sd)
++{
++	struct spel_system *sp = spel_domain_to_system(sd);
++
++	guard(mutex)(&sd->lock);
++
++	for (int i = 0; i < ARRAY_SIZE(constraints); i++) {
++		const struct spel_constraint_info *ci = &constraints[i];
++		void __iomem *reg;
++		u32 value;
++
++		if (ci->domain_id != sd->id || !is_pl_valid(sd, ci->pl_id))
++			continue;
++
++		reg = sp->constraint_base + ci->time_window_offset;
++		value = readl(reg) & ~(TIME_WINDOW_MASK_H | TIME_WINDOW_MASK_L);
++		writel(value | sd->cached_time_window[ci->pl_id], reg);
++
++		/* Write the limit last to notify firmware of both updates. */
++		reg = sp->constraint_base + ci->limit_offset;
++		value = readl(reg) & ~(POWER_LIMIT_MASK | POWER_LIMIT_ENABLE);
++		writel(value | sd->cached_power_limit[ci->pl_id], reg);
++	}
++
++	sd->cumulative_energy_uj += sd->energy_snapshot_uj;
++	sd->last_raw = 0;
++}
++
++static int spel_find_nr_power_limit(struct spel_domain *sd)
++{
++	int nr_pl = 0;
++
++	for (int i = 0; i < ARRAY_SIZE(pl_names); i++) {
++		if (is_pl_valid(sd, i))
++			nr_pl++;
++	}
++
++	return nr_pl;
++}
++
++static const struct powercap_zone_ops zone_ops = {
++	.get_energy_uj = spel_get_energy_counter,
++	.get_max_energy_range_uj = spel_get_max_energy_counter,
++	.release = spel_release_zone,
++};
++
++static int spel_constraint_to_pl(struct spel_domain *sd, int cid)
++{
++	int id = 0;
++
++	for (int i = 0; i < ARRAY_SIZE(pl_names); i++) {
++		if (is_pl_valid(sd, i) && id++ == cid)
++			return i;
++	}
++
++	return -EINVAL;
++}
++
++static int spel_set_power_limit(struct powercap_zone *power_zone, int cid,
++				u64 power_limit)
++{
++	struct spel_domain *sd = power_zone_to_spel_domain(power_zone);
++	int id;
++
++	id = spel_constraint_to_pl(sd, cid);
++	if (id < 0)
++		return id;
++
++	return spel_write_pl_data(sd, id, PL_LIMIT, power_limit);
++}
++
++static int spel_get_power_limit(struct powercap_zone *power_zone, int cid,
++				u64 *data)
++{
++	struct spel_domain *sd = power_zone_to_spel_domain(power_zone);
++	u64 val;
++	int ret, id;
++
++	id = spel_constraint_to_pl(sd, cid);
++	if (id < 0)
++		return id;
++
++	ret = spel_read_pl_data(sd, id, PL_LIMIT, true, &val);
++	if (!ret)
++		*data = val;
++
++	return ret;
++}
++
++static int spel_set_time_window(struct powercap_zone *power_zone, int cid,
++				u64 window)
++{
++	struct spel_domain *sd = power_zone_to_spel_domain(power_zone);
++	int id;
++
++	id = spel_constraint_to_pl(sd, cid);
++	if (id < 0)
++		return id;
++
++	return spel_write_pl_data(sd, id, PL_TIME_WINDOW, window);
++}
++
++static int spel_get_time_window(struct powercap_zone *power_zone, int cid,
++				u64 *data)
++{
++	struct spel_domain *sd = power_zone_to_spel_domain(power_zone);
++	u64 val;
++	int ret, id;
++
++	id = spel_constraint_to_pl(sd, cid);
++	if (id < 0)
++		return id;
++
++	ret = spel_read_pl_data(sd, id, PL_TIME_WINDOW, true, &val);
++	if (!ret)
++		*data = val;
++
++	return ret;
++}
++
++static const char *spel_get_constraint_name(struct powercap_zone *power_zone,
++					    int cid)
++{
++	struct spel_domain *sd = power_zone_to_spel_domain(power_zone);
++	int id;
++
++	id = spel_constraint_to_pl(sd, cid);
++	if (id >= 0 && id < ARRAY_SIZE(pl_names))
++		return pl_names[id];
++
++	return NULL;
++}
++
++static const struct powercap_zone_constraint_ops constraint_ops = {
++	.set_power_limit_uw = spel_set_power_limit,
++	.get_power_limit_uw = spel_get_power_limit,
++	.set_time_window_us = spel_set_time_window,
++	.get_time_window_us = spel_get_time_window,
++	.get_name = spel_get_constraint_name,
++};
++
++static int spel_update_unit(struct spel_system *sp)
++{
++	u32 value;
++
++	/* Read power_unit and time_unit from offset 0x0 */
++	value = readl(sp->config_base);
++
++	/* Keep exponents to avoid truncating fractional units. */
++	sp->power_unit_shift = FIELD_GET(POWER_UNIT_MASK, value);
++	sp->time_unit_shift = FIELD_GET(TIME_UNIT_MASK, value);
++
++	/* Read energy_unit from ENERGY_RPT_UNIT_OFFSET */
++	value = readl(sp->config_base + ENERGY_RPT_UNIT_OFFSET);
++
++	sp->energy_unit_shift = FIELD_GET(ENERGY_UNIT_MASK, value);
++
++	dev_dbg(sp->dev, "Unit shifts: energy=%u, time=%u, power=%u\n",
++		sp->energy_unit_shift, sp->time_unit_shift, sp->power_unit_shift);
++
++	return 0;
++}
++
++static int spel_get_domain_limits(struct spel_system *sp, enum spel_domain_type domain_id)
++{
++	/* Enable minimum one constraint, detect the rest from hardware capabilities. */
++	int limits = BIT(POWER_LIMIT1);
++
++	for (int i = 0; i < ARRAY_SIZE(constraints); i++) {
++		const struct spel_constraint_info *ci = &constraints[i];
++
++		if (ci->domain_id == domain_id && sp->pl_capabilities & ci->supported_mask)
++			limits |= BIT(ci->pl_id);
++	}
++
++	return limits;
++}
++
++static int spel_control_type_release(struct powercap_control_type *pct)
++{
++	struct spel_system *sp = control_type_to_spel_system(pct);
++
++	/* Free system structure */
++	kfree(sp);
++
++	return 0;
++}
++
++static const struct powercap_control_type_ops spel_control_type_ops = {
++	.release = spel_control_type_release,
++};
++
++static int spel_init_system(struct spel_system *sp, struct device *dev)
++{
++	int ret;
++
++	/* Read unit configuration (common for all domains) */
++	ret = spel_update_unit(sp);
++	if (ret)
++		return ret;
++
++	/* Cache power limit capability bits; per-domain limits are derived in spel_create_zone() */
++	sp->pl_capabilities = readl(sp->config_base + LIMITS_CAPABILITY_OFFSET);
++
++	return 0;
++}
++
++static struct powercap_zone *spel_create_zone(struct powercap_control_type *pct,
++					      const char *name, void *data,
++					      struct powercap_zone *parent)
++{
++	struct spel_system *sp = control_type_to_spel_system(pct);
++	struct spel_domain_data *dd = data;
++	struct spel_domain *sd;
++	struct powercap_zone *pcz;
++	int nr_pl;
++
++	/* Allocate domain */
++	sd = kzalloc_obj(*sd, GFP_KERNEL);
++	if (!sd)
++		return ERR_PTR(-ENOMEM);
++
++	/* Initialize domain */
++	sd->sp = sp;
++	sd->id = dd->id;
++	sd->status_reg = sp->node_base + dd->reg_offset;
++	sd->limits = spel_get_domain_limits(sp, dd->id);
++	mutex_init(&sd->lock);
++
++	/* Get power limits for this domain */
++	nr_pl = spel_find_nr_power_limit(sd);
++
++	/* Register powercap zone */
++	pcz = powercap_register_zone(&sd->power_zone, pct, name, parent,
++				     &zone_ops, nr_pl, &constraint_ops);
++	if (IS_ERR(pcz)) {
++		dev_err_probe(sp->dev, PTR_ERR(pcz),
++			      "Failed to register power zone %s\n", name);
++		mutex_destroy(&sd->lock);
++		kfree(sd);
++		return pcz;
++	}
++
++	return pcz;
++}
++
++static void spel_destroy_zone(struct powercap_control_type *pct,
++			      struct powercap_zone *zone, void *data)
++{
++	powercap_unregister_zone(pct, zone);
++}
++
++static int spel_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct powercap_control_type *ct;
++	struct spel_system *sp;
++	int ret;
++
++	/* Allocate system structure */
++	sp = kzalloc_obj(*sp, GFP_KERNEL);
++	if (!sp)
++		return -ENOMEM;
++
++	sp->dev = dev;
++
++	/* Map config registers (units, capabilities) */
++	sp->config_base = devm_platform_ioremap_resource_byname(pdev, "config");
++	if (IS_ERR(sp->config_base)) {
++		ret = dev_err_probe(dev, PTR_ERR(sp->config_base),
++				    "Failed to map config registers\n");
++		goto err_free_sp;
++	}
++
++	/* Map constraint registers (power limits) */
++	sp->constraint_base = devm_platform_ioremap_resource_byname(pdev, "constraints");
++	if (IS_ERR(sp->constraint_base)) {
++		ret = dev_err_probe(dev, PTR_ERR(sp->constraint_base),
++				    "Failed to map constraint registers\n");
++		goto err_free_sp;
++	}
++
++	/* Map spel domain registers (energy counters) */
++	sp->node_base = devm_platform_ioremap_resource_byname(pdev, "nodes");
++	if (IS_ERR(sp->node_base)) {
++		ret = dev_err_probe(dev, PTR_ERR(sp->node_base),
++				    "Failed to map node registers\n");
++		goto err_free_sp;
++	}
++
++	ct = powercap_register_control_type(&sp->control_type, "qcom-spel",
++					    &spel_control_type_ops);
++	if (IS_ERR(ct))
++		return dev_err_probe(dev, PTR_ERR(ct),
++				    "Failed to register control type\n");
++
++	/* Initialize system and domains */
++	ret = spel_init_system(sp, dev);
++	if (ret) {
++		ret = dev_err_probe(dev, ret, "Failed to initialize system\n");
++		goto err_unregister_control;
++	}
++
++	/* Duplicate the hierarchy template */
++	sp->hierarchy = powercap_hierarchy_dup(&glymur_spel_hierarchy_template);
++	if (IS_ERR(sp->hierarchy)) {
++		ret = dev_err_probe(dev, PTR_ERR(sp->hierarchy),
++				    "Failed to duplicate hierarchy\n");
++		goto err_unregister_control;
++	}
++
++	/* Create the powercap hierarchy */
++	ret = powercap_hierarchy_create(ct, sp->hierarchy, spel_create_zone,
++					spel_destroy_zone);
++	if (ret) {
++		ret = dev_err_probe(dev, ret, "Failed to create powercap hierarchy\n");
++		goto err_free_hierarchy;
++	}
++
++	platform_set_drvdata(pdev, sp);
++
++	return 0;
++
++err_free_hierarchy:
++	powercap_hierarchy_free(sp->hierarchy);
++err_unregister_control:
++	/*
++	 * Unregister control type - this triggers the release callback
++	 * which will free the spel_system structure.
++	 * Return directly to avoid double free.
++	 */
++	powercap_unregister_control_type(ct);
++	return ret;
++err_free_sp:
++	kfree(sp);
++	return ret;
++}
++
++static void spel_remove(struct platform_device *pdev)
++{
++	struct spel_system *sp = platform_get_drvdata(pdev);
++
++	/* Destroy the hierarchy (unregisters all zones) */
++	powercap_hierarchy_destroy(&sp->control_type, sp->hierarchy, spel_destroy_zone);
++
++	/* Free the hierarchy */
++	powercap_hierarchy_free(sp->hierarchy);
++
++	/*
++	 * Unregister control type - this will trigger the release callback
++	 * which will cleanup domains and free the spel_system structure
++	 */
++	powercap_unregister_control_type(&sp->control_type);
++}
++
++static void spel_system_pm_freeze(struct spel_system *sp)
++{
++	for (size_t i = 0; i < sp->hierarchy->nr_nodes; i++) {
++		struct powercap_zone *zone = sp->hierarchy->nodes[i].zone;
++
++		if (zone)
++			spel_domain_pm_freeze(power_zone_to_spel_domain(zone));
++	}
++}
++
++static void spel_system_pm_restore(struct spel_system *sp)
++{
++	for (size_t i = 0; i < sp->hierarchy->nr_nodes; i++) {
++		struct powercap_zone *zone = sp->hierarchy->nodes[i].zone;
++
++		if (zone)
++			spel_domain_pm_restore(power_zone_to_spel_domain(zone));
++	}
++}
++
++static int spel_pm_freeze(struct device *dev)
++{
++	spel_system_pm_freeze(dev_get_drvdata(dev));
++	return 0;
++}
++
++static int spel_pm_restore(struct device *dev)
++{
++	spel_system_pm_restore(dev_get_drvdata(dev));
++	return 0;
++}
++
++static const struct dev_pm_ops spel_pm_ops = {
++	.freeze = spel_pm_freeze,
++	.restore = spel_pm_restore,
++};
++
++static const struct of_device_id spel_of_match[] = {
++	{ .compatible = "qcom,glymur-spel" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, spel_of_match);
++
++static struct platform_driver spel_driver = {
++	.probe = spel_probe,
++	.remove = spel_remove,
++	.driver = {
++		.name = "qcom_spel",
++		.of_match_table = spel_of_match,
++		.pm = pm_sleep_ptr(&spel_pm_ops),
++	},
++};
++
++module_platform_driver(spel_driver);
++
++MODULE_DESCRIPTION("Qualcomm SPEL Powercap Driver");
++MODULE_LICENSE("GPL");
 
 -- 
 2.43.0
