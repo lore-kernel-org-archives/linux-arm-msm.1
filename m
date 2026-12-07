@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679815;
-	b=R0oXEEmazOuf7UefRxofOvdAkCRVvMkfuwT4f6f4qv+v7LUegxm4KPg3jYGZ0KtDjJxz
-	 jYYRK4TzD5IvnHis1PrUjrh97ruJixliNLxzP/PmGIq0w2p76imUpueMAvB04wpkiaNc9
-	 isJbn8gFvm1p6FPGzgY/xI5lEhcc161IWRGQN3FIocpEtKbaPofykbNY8nzLGoEffTJvy
-	 xzoVKMkSn1+M2hG7tKi6PRPwFUtC4h4oaRWSkrZZm6E5GYQ3nq8YJOAS9xtHYfWgN6vMy
-	 e5FYiRwmU3ARdhgE62U+9RvLvjVQdfudg7MLwsr7jchVYGhhTMWAtYEYoMTJeZxHNQA==
+	t=1796683609;
+	b=cq5P1+l0TNAm+DsPWr8CTB23vSrBdzxxPojkP/5H0KTwU2N5qnrwwTdwwuEbrAlC6P+V
+	 yl4I2Qw2DnfR68RRawvrcZOn6ShUPhsKgOLhvC7HVn6/QRBVTOPXhOFwmkuL+H8TVn9GV
+	 rRzfmGF7sMXOFpmnT1GEk/q1KPChuAZnooHXgyfkOKnT+qIAMLsP0myX8pIyEMaERcBX5
+	 ppkySBW1PFMSdysVElGjXYlzszvUA48jgvQ9DLnu/9DylZcV3Vo0r61/1KxNeuxnE0SDw
+	 /dah2uYEOmKxlefESbFkzmE53bumqVnUTKiLLk4UCv35Q4JVmYQ2CVUh4Eq6vSxlm9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679815;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796683609;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wr1srrdo/pELH3zq75x7Xeyb58pGpHhvDZYIoWDuKsY=;
-	b=US5/elFO7fvVoiZKV9uoCsEnvNQwijXUY1SbKZOvU+piTIDHNaMabpynMXQaAHsRMviB
-	 FuQcxPE14PQX4BK6O2ohikeZ3GuTHd7HF0wLfOlcYjWY1om9Bn0zQ3OEQ8gxU/tz8Y08l
-	 cKP7XnUnpPKNvdVTel5/efC2gsUtl6kNjaCpqe4wZ1iauCXByRR58gD4FHYBL1IBhTkOi
-	 pxD/6dArLXMdBy5w6cgj1DAWSy7KYZuCRe+JP9WrFjYVqUf783hzlBlQyg9dLh2j5PsP2
-	 8a7Dvz9RTS1yVKwNkEbgCfmcu6yUi29EqXHJfCk4mPVcC+OzmQ8+CSWv4/NrkhRhsuw==
+	bh=OhBAXqMsALZlONMJL3usWUI7g8ARsDhH1UKNwALm4hM=;
+	b=RLLzQspnzmZ/9WGAtMYH7puqishoI53iENzBFBuIxVHybT/oSAw0+7OvY6bojR4Y6Pjp
+	 gr1QyqmEXMGZoj14Hb31ukyUq+m0PF4vzRckZJKZDVKYWVt2IN0bK81UrGP6xyt7teGSR
+	 Q/2/90+NbDNNd9gMJWynsdFgz63xMZSwdWouvFr/zzhBafSISK1Xnk7t0PresmFZUCi+a
+	 y/yrS3oIrUebO6KUODaOm26M1tXMIDpyELejF0ynZ70X1AGQ0tA4CvDLfi4x9irjeqzM6
+	 bCKuX55RsvA9E+25gu51B96TjGzpmFPTyS5BSRQ0EFf2UmrIRc8AfhbpimmTAHa58ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oexnfYRn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e9pLmVMZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 840EA606A31D;
-	Mon,  7 Dec 2026 21:43:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FF05606A31D;
+	Mon,  7 Dec 2026 22:46:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oexnfYRn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EF1D1F00936;
-	Mon,  7 Dec 2026 21:43:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e9pLmVMZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B8361F0093B;
+	Mon,  7 Dec 2026 22:46:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679815;
-	bh=wr1srrdo/pELH3zq75x7Xeyb58pGpHhvDZYIoWDuKsY=;
+	s=k20260515; t=1796683609;
+	bh=OhBAXqMsALZlONMJL3usWUI7g8ARsDhH1UKNwALm4hM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oexnfYRnZSAfkNZAc0F51UzWkGryZUcS0E5UWp9GFd9WLykabOrXCdd7AvxNoI+NZ
-	 ucjNu7KTt23ACwqTHqvqIXWM6t/+ddlxzOwFyN5G9LlD0ptUfSBEYCFJ7+jIIJoDhl
-	 D9cvKfvcoTqHSdd0VFKXI7qPuGZGynBqzB7fO4JSZ2/30L46ejJdO6+VBFzUD6t+vS
-	 vVowAgi3g1V1dXBc71mA2NReIBEX4v3QS4SIyl4IbJwtfLbuAn/D3PsLMXMKhcqmS6
-	 8BTY+gUE4dd0MWWgl6cBYgEhBUqZVXHgA5iTDw1ZuEDp1wJLJOLydVhmo3q8vF+wLA
-	 bCj2RwDChourw==
-Date: Mon, 7 Dec 2026 14:43:30 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] drm/msm: Use designated initializers for the map_ops
- tables
-Message-ID: <20261207214330.GA1004164@ax162>
-References: <20261130141501.1793800-1-sashal@kernel.org>
+	b=e9pLmVMZHL2/MX1vg8wuDjWyGS3zi85tW8qhPHWFzQjzVR8cp1dq51F+nNPXsPVRk
+	 RtA/fadwOU/hdCIX3aClrrUB+FvtQgnxTIvhtvkOhmhzBMZQ/9ARGHIujze3JwXMTy
+	 6JG1Ax38iNrdmiahseDScPt4kb1SqPQ86jVQ4E9KOOgllf5MjK3BFmuFmIk9jFaThA
+	 4/1FnJ25Fk43fQL8gLg6hZY5mJSs12Lb2Va3NQ3kWtHu/vVOFXhPpTeEH6lHcatyQ8
+	 LYBpnHRhbTij4DgtJVTJwkto0PbSW+WeYPUrWxej9MC9lJg75/N7PjBnjoKC/gD81w
+	 No/dHe61TsUhw==
+Date: Mon, 7 Dec 2026 16:46:46 -0600
+From: Bjorn Andersson <andersson@kernel.org>
+To: Robert Marko <robimarko@gmail.com>
+Cc: konradybcio@kernel.org, abelvesa@kernel.org, robh@kernel.org, 
+	krzk+dt@kernel.org, conor+dt@kernel.org, agross@kernel.org, 
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, Ziyang Huang <hzyitc@outlook.com>
+Subject: Re: [PATCH 2/3] soc: qcom: smp2p: kick WCSS after restart when
+ requested
+Message-ID: <axc2glhEoYMZeJUf@zenbook>
+References: <20261126105722.188103-1-robimarko@gmail.com>
+ <20261126105722.188103-2-robimarko@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -65,72 +61,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130141501.1793800-1-sashal@kernel.org>
+In-Reply-To: <20261126105722.188103-2-robimarko@gmail.com>
 
-On Mon, Nov 30, 2026 at 09:15:00AM -0500, Sasha Levin wrote:
-> struct map_ops has only function pointers, so CONFIG_RANDSTRUCT
-> randomizes its layout and it can't be initialized positionally. Builds
-> with RANDSTRUCT fail on both tables:
+On Thu, Nov 26, 2026 at 11:56:51AM +0100, Robert Marko wrote:
+> From: Ziyang Huang <hzyitc@outlook.com>
 > 
->   drivers/gpu/drm/msm/msm_iommu.c:228:2: error: a randomized struct can only be initialized with a designated initializer
->   drivers/gpu/drm/msm/msm_iommu.c:762:2: error: a randomized struct can only be initialized with a designated initializer
+> IPQ8074 and IPQ6018 WCSS need another outbound kick after a remoteproc
+> restart. On IPQ8074, ath11k starts WCSS, stops it for coldboot
+> calibration, and then starts it again. The first start succeeds, but
+> the second times out waiting for the SMP2P ready indication.
 > 
-> allmodconfig selects RANDSTRUCT_FULL when the compiler supports it and
-> no Rust toolchain is available, so KernelCI's allmodconfig builds
-> fail too.
+> The first start gets an outbound kick from qcom_smp2p_probe(). The
+> SMP2P driver remains bound across the restart, so this kick is not
+> repeated. WCSS waits for another kick before raising its inbound
+> slave-kernel ready bit.
 > 
-> Use designated initializers.
+> When the SSR ACK feature is negotiated, qcom_smp2p_check_ssr()
+> resets last_value to zero before inbound entries are processed. If
+> slave-kernel is also zero, qcom_smp2p_notify_in() sees no change and
+> skips it. Kick the peer before the unchanged-value check when an
+> inbound entry is zero.
 > 
-> Fixes: aa20cf2a2960 ("drm/msm: Extract out map/unmap helpers")
-> Fixes: 1600c10eeda0 ("drm/msm: Convert iommu map/unmap to helpers")
-> Reported-by: kernel test robot <lkp@intel.com>
-> Closes: https://lore.kernel.org/oe-kbuild-all/20261130033851.XvzzLGV5-lkp@intel.com/
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
-
-Reviewed-by: Nathan Chancellor <nathan@kernel.org>
-
-This is still broken in -next, it would be great if this could be picked
-up soon.
-
+> Limit this behavior to WCSS links with qcom,wcss-restart-kick. Other
+> SMP2P links do not need a kick for a zero inbound value.
+> 
+> Signed-off-by: Ziyang Huang <hzyitc@outlook.com>
+> Co-developed-by: Robert Marko <robimarko@gmail.com>
+> Signed-off-by: Robert Marko <robimarko@gmail.com>
 > ---
-> Built drivers/gpu/drm/msm/msm_iommu.o with clang 21, x86_64 allmodconfig and
-> CONFIG_RANDSTRUCT_FULL=y on top of msm-next: fails before, builds after.
+>  drivers/soc/qcom/smp2p.c | 8 ++++++++
+>  1 file changed, 8 insertions(+)
 > 
->  drivers/gpu/drm/msm/msm_iommu.c | 8 ++++++--
->  1 file changed, 6 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/msm/msm_iommu.c b/drivers/gpu/drm/msm/msm_iommu.c
-> index cc0856d4817d7..55655f25a1c75 100644
-> --- a/drivers/gpu/drm/msm/msm_iommu.c
-> +++ b/drivers/gpu/drm/msm/msm_iommu.c
-> @@ -225,7 +225,9 @@ __flush_pgtable(void *arg)
->  }
+> diff --git a/drivers/soc/qcom/smp2p.c b/drivers/soc/qcom/smp2p.c
+> index cf06a49149be..bf11b7d450a4 100644
+> --- a/drivers/soc/qcom/smp2p.c
+> +++ b/drivers/soc/qcom/smp2p.c
+> @@ -128,6 +128,7 @@ struct smp2p_entry {
+>   * @ssr_ack_enabled: SMP2P_FEATURE_SSR_ACK feature is supported and was enabled
+>   * @ssr_ack: current cached state of the local ack bit
+>   * @negotiation_done: whether negotiating finished
+> + * @wcss_restart_kick: kick WCSS when an inbound entry returns to zero
+>   * @local_pid:	processor id of the inbound edge
+>   * @remote_pid:	processor id of the outbound edge
+>   * @ipc_regmap:	regmap for the outbound ipc
+> @@ -151,6 +152,7 @@ struct qcom_smp2p {
+>  	bool ssr_ack_enabled;
+>  	bool ssr_ack;
+>  	bool negotiation_done;
+> +	bool wcss_restart_kick;
 >  
->  static const struct map_ops pgtable_ops = {
-> -	__unmap_pgtable, __map_pgtable, __flush_pgtable
-> +	.unmap = __unmap_pgtable,
-> +	.map = __map_pgtable,
-> +	.flush = __flush_pgtable,
->  };
+>  	unsigned local_pid;
+>  	unsigned remote_pid;
+> @@ -341,6 +343,10 @@ static void qcom_smp2p_notify_in(struct qcom_smp2p *smp2p)
 >  
->  static int msm_iommu_pagetable_unmap(struct msm_mmu *mmu, u64 iova, size_t size)
-> @@ -759,7 +761,9 @@ __flush_iommu(void *arg)
->  }
+>  		trace_smp2p_notify_in(entry, status, val);
 >  
->  static const struct map_ops iommu_ops = {
-> -	__unmap_iommu, __map_iommu, __flush_iommu
-> +	.unmap = __unmap_iommu,
-> +	.map = __map_iommu,
-> +	.flush = __flush_iommu,
->  };
->  
->  static int msm_iommu_map(struct msm_mmu *mmu, uint64_t iova,
-> 
-> base-commit: dca2f1b25860f8caa0406f858e76a3a21671a012
-> -- 
-> 2.53.0
-> 
+> +		/* Some WCSS firmware needs a kick after restarting. */
+> +		if (smp2p->wcss_restart_kick && val == 0)
+> +			qcom_smp2p_kick(smp2p);
 
--- 
-Cheers,
-Nathan
+Won't this kick the remote every time we find an entry with all 0s? Not
+only after a restart?
+
+
+I did merge another patch a few days back improving the restart flow,
+please take a look to see if this is still needed.
+
+> +
+>  		/* No changes of this entry? */
+>  		if (!status)
+>  			continue;
+> @@ -681,6 +687,8 @@ static int qcom_smp2p_probe(struct platform_device *pdev)
+>  		return -ENOMEM;
+>  
+>  	smp2p->dev = &pdev->dev;
+> +	smp2p->wcss_restart_kick =
+> +		of_property_read_bool(pdev->dev.of_node, "qcom,wcss-restart-kick");
+
+I'd like to understand if this really is a IPQ-specific thing, or it
+just manifest itself on IPQ. I'd prefer to avoid the added
+condition/complexity if we can...
+
+Regards,
+Bjorn
+
+>  	INIT_LIST_HEAD(&smp2p->inbound);
+>  	INIT_LIST_HEAD(&smp2p->outbound);
+>  
+> -- 
+> 2.56.1
+> 
