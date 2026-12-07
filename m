@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.31.198.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796627408;
-	b=twUplIzQUxEXGQkhtjb3j/Xcc1F8JC40uQaB7jsjhUy7/Jng7Z8TvniCdgYPQg+gO+bV
-	 2fAuK5i6TnlzFjK3RVJZRNTcAMguDDHBetAteRPwSb5dLySQHleqv4/SepAuDaedVaHWH
-	 R0m9RC1di1BIuhq2q2TyptV7KDgiu8pU0dBEww9U6YCEPKWr+5nU9VgDxjxbDCpGiIbKa
-	 2FlEuG6tEpPoWAjzEWx8evveLoM77oIAGcE2hBgxK8CdizH5S6mO00qBE+XDxxr2DFDxx
-	 siknKb1NV8cuRCbb8c0MJJsLstVUw21ntdxudHU1tdgHinWlEe7ieyxrvYwnmrG7bKQ==
+	b=30g339bvURz7iZBKc+94b/z5b0y4Jev8R0MQ4CD61XrijOUJiEub7Mf8XVax2ffHSCSV
+	 7XbcsE7lut8BDbzyp651MZvu2GFTzFQQdpBAat1O9KymlYoGTp7eJkjjsRf/bEZXeZLeO
+	 gj4MdYl/lAEf2YxfaConW0rAhrRTQ1KxMbwevqcpaFwtSO/AdZO9ahVtBEimvecq7QT2K
+	 YUNhSkHS23+XK9Stg6Enm2uAp7voY1SfPtPsPNYulMl85INndn0lVfpMvFXvO7iTQ3dQ0
+	 rkoWQUpk1KwhHtPlu7StezWTDyk9NmwTXpzWX0Cqnp9TcBDmslyJ5mg+Pi8lIerZyxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796627408;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=Wj6TczB72f2FtbTTL24PKYkkp7BqFQoJw2ficw3Mb4A=;
-	b=liobuxkRQ0XIuJxVbhwu6xDI3hCJqgKvNjd3Bu6m2nfPIE+/MtQMLZPLeSYxyfrbBKjY
-	 3curVGziYnTy36CXqYrbhzSvbkC8HGmzORxWye9bzAGMjk/wuzSQtkWokAWlcWtOJBgr6
-	 YpWEJ3ou04AWzRa9IXPG1vLLlybmBq7Nu0AWF4rzd4KLwHwv1udQuPjTvDlK/J8tz2F0X
-	 CQPnmsfwQr/qP03tPvakiBbjuFZXY9rlY8j4JhF3ANcokjRpnQApcErRGNfrBPF/7Ag3z
-	 CG+p2lbM2Wz1ka9diZTyQAyX/IL1kT5wVi4R5YQoKyZjlgu9yRdgspeq9dZXn2LGAlg==
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=kMf95ldCLbZrI4GfyUaii9qBMjLxoiYP8qJ7XkAjjS0=;
+	b=uzPuQsynRAWVAhskwz+YTp00cGykmxi+sBZQirtaSRWdWpcOSzOKTHB0UwERDt1H+G4m
+	 6/s6sas4RGEwMg3FRAN07ug/o+0UYuRD/VtQ7LjPVKAT3FreRVhbf6an8bYn4R81JQJjJ
+	 x6nJWvOV4KncVU5kHxpbRKyr5QhUU+7tTNhslLt+WSdr80rSDfsQws09Vs0AtOARwOaZs
+	 2FK7kVdqitfb1ftTJHxQSz6xMoYO8xau8U68HLXNrkGR/Gyla8xk1swVlIhd50XeALae+
+	 iNK1Np50KbEfW2ia5/iEwX/xRRqOYb86ny2qREg2xaF0ESe1/FOIN+3o0f6ve+x9XeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=minlexx.ru;
 	spf=none smtp.mailfrom=minlexx.ru;
-	dkim=pass header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=vj2621cx;
+	dkim=pass header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=AZBJuAuv;
 	arc=none smtp.remote-ip=31.31.198.150
 Received: from sm24.hosting.reg.ru (sm24.hosting.reg.ru [31.31.198.150])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 522C8606A31F;
-	Mon,  7 Dec 2026 07:10:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 522C8606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CFD9606A31D;
+	Mon,  7 Dec 2026 07:10:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CFD9606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=minlexx.ru
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=minlexx.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=vj2621cx
+	dkim=pass (1024-bit key) header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=AZBJuAuv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=minlexx.ru;
-	s=dkim; h=Cc:To:In-Reply-To:References:Message-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Subject:Date:From:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
-	List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=Wj6TczB72f2FtbTTL24PKYkkp7BqFQoJw2ficw3Mb4A=; b=vj2621cx/7Wdz6A5V2TjQPPQ1B
-	61/yy62Ltl8dhsEQr6Yt6inqiFcxu8CWIcvmRmfUkNfzBJzwseNfecYJWmuMeI7KbBHGyzP/IlBo2
-	36g77Ee+XU3gaRvUBcqImPKiOaYqzzVpLlrnIplNhnVjUOCv+elEzv0nfjMUt7jourmM=;
+	s=dkim; h=Cc:To:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	Message-Id:Date:Subject:From:Sender:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=kMf95ldCLbZrI4GfyUaii9qBMjLxoiYP8qJ7XkAjjS0=; b=AZBJuAuvhs5+aO7VKoftYagIzS
+	uifglg4Mpgt/KVp7dzYICTqiqx2Sc8VqzWQFWmz0NMNEZqSg1EoKn6jvtotvwXJ+sw4v9w+f0q3Rd
+	FStpyTs7rSkjD1Cwqmf1+nLdAgJpQLuYj0hRFUArfS7oCSgq68Gv74FVavWwOUqLaYzc=;
 Received: 
 	by sm24.hosting.reg.ru with esmtpsa (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(envelope-from <alexeymin@minlexx.ru>)
-	id 1xaSrE-0000000GkMm-2OeE;
-	Mon, 07 Dec 2026 10:09:57 +0300
+	id 1xaSrE-0000000GkMm-0L6S;
+	Mon, 07 Dec 2026 10:09:56 +0300
 From: Alexey Minnekhanov <alexeymin@minlexx.ru>
-Date: Mon, 07 Dec 2026 10:08:23 +0300
-Subject: [PATCH 1/3] arm64: dts: qcom: sdm630-sony-nile: Set pin properties
- for volume down
+Subject: [PATCH 0/3] arm64: dts: qcom: sdm630-sony-nile: A few fixes
+Date: Mon, 07 Dec 2026 10:08:22 +0300
+Message-Id: <20261207-sdm630-sony-nile-some-fixes-v1-0-14a00d0dba79@minlexx.ru>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -62,9 +62,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-sdm630-sony-nile-some-fixes-v1-1-14a00d0dba79@minlexx.ru>
-References: <20261207-sdm630-sony-nile-some-fixes-v1-0-14a00d0dba79@minlexx.ru>
-In-Reply-To: <20261207-sdm630-sony-nile-some-fixes-v1-0-14a00d0dba79@minlexx.ru>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMUQrCMBCE4auUfXYhidKiVxEf0nRst9hUsipK6
+ d1d7dt8DPwLKYpA6VQtVPASlTkb/K6iNMTcg6UzU3Ch9sE1rN1U7x3rnD+c5QZbE/gqbygn3x5
+ xiL6JEWSFe8H/sMD5slmf7Yj0+CVpXb8JK7g4fwAAAA==
+X-Change-ID: 20261207-sdm630-sony-nile-some-fixes-c1b9e4a17aae
 To: Bjorn Andersson <andersson@kernel.org>, 
  Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -73,55 +74,29 @@ Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
  phone-devel@vger.kernel.org, Alexey Minnekhanov <alexeymin@minlexx.ru>
 X-Mailer: b4 0.16.0
 
-Add missing pinctrl description for volume down key (which is on PM660L
-gpio number 7). The missing description did not cause problems for linux
-in practice, but lack of proper pin configuration was visible e.g. in
-U-Boot.
+3 independent but distinct device tree fixes for the Sony Xperia Nile
+family (sdm630-sony-nile and related boards):
+
+1. Set pin properties for the volume down key, which was missing a
+   pinctrl description.
+2. Fix the touchscreen interrupt flags. The 0x2008 value looks like
+   a downstream copy-paste.
+3. Add the missing SD card detect GPIO.
 
 Signed-off-by: Alexey Minnekhanov <alexeymin@minlexx.ru>
 ---
- arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+Alexey Minnekhanov (3):
+      arm64: dts: qcom: sdm630-sony-nile: Set pin properties for volume down
+      arm64: dts: qcom: sdm630-sony-nile: Fix touchscreen interrupt flags
+      arm64: dts: qcom: sdm630-sony-nile: Add missing SD card detect GPIO
 
-diff --git a/arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi b/arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi
-index 40522e237eac..c54f6ceb350f 100644
---- a/arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi
-@@ -11,6 +11,7 @@
- #include <dt-bindings/input/input.h>
- #include <dt-bindings/input/gpio-keys.h>
- #include <dt-bindings/leds/common.h>
-+#include <dt-bindings/pinctrl/qcom,pmic-gpio.h>
- 
- / {
- 	/* required for bootloader to select correct board */
-@@ -90,7 +91,7 @@ cam_vana_rear_vreg: cam-vana-rear-regulator {
- 
- 	gpio-keys {
- 		compatible = "gpio-keys";
--		pinctrl-0 = <&gpio_keys_default>;
-+		pinctrl-0 = <&gpio_keys_default &vol_down_default>;
- 		pinctrl-names = "default";
- 
- 		key-camera-focus {
-@@ -214,6 +215,16 @@ &blsp2_uart1 {
- 	/* HCI Bluetooth */
- };
- 
-+&pm660l_gpios {
-+	vol_down_default: vol-down-default-state {
-+		pins = "gpio7";
-+		function = PMIC_GPIO_FUNC_NORMAL;
-+		bias-pull-up;
-+		input-enable;
-+		qcom,drive-strength = <PMIC_GPIO_STRENGTH_NO>;
-+	};
-+};
-+
- &pm660l_lpg {
- 	qcom,power-source = <1>;
- 
+ arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261207-sdm630-sony-nile-some-fixes-c1b9e4a17aae
 
--- 
-2.56.1
+Best regards,
+--  
+Alexey Minnekhanov <alexeymin@minlexx.ru>
 
