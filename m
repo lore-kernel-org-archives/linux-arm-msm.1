@@ -1,47 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796685988;
-	b=u6CoR3O9pEIpLPPfZ1T1bTPOOK+WeTZKmh4hTscygBAjhdjce9YDDxXMFCmZKYxeGQHQ
-	 0e11cWieGkqsIYKDKWTyZ7zvX4SAqF4sfiRmFjcGu+nqK+CHhM36wZ63dbotbSLD6bfXY
-	 DfB6qSfMoMr7Hj4GQNsaLDZCy75SPpTFCigrIWSFgPXFVUKhsdvocJpOqtDmIYwYK1D4N
-	 nBoxqk3Ppfwn7lUcHJ7VySFvbm3CoV7YgaoWbL9tIaMB58ZZod3BsYvdrjtMtfAu4FEdM
-	 S9bB8a8cah3vCRpz/qxBFyhyj/0uyv/MJf6f6n3CnfRWJ35zR0dlq+veYFKcQjvXJMQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685988;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ndugw9T/+kFxy0hOtkbMCbdCeiG2n4mEwd6HGkDC53s=;
-	b=SIz/RDXWDGi6WwlfG3IsLVNNc3rpc2ULKo+xa+Uejq5fMRNJFY94Qx6HR+ct7ILasmcj
-	 GO1DmTLtl7TItMpHWlo2KmUMDO+BKLeVXrPlFitNwo2ax6lL15sr1fxVQamDOOtUIZH0Z
-	 vb2ld+Gnb2BoZVDEThJ0PAkHJZpAlV/B6li1k1IOrKKeTsqcfNYVyy2WK7FFjM9zRfIM3
-	 1Lf24t8LBXxiyXRLqYw9FJJK6T22vjYO924uOjR4+WqJYM8Hqp/qRappPC67cPjcdGBVf
-	 l0F2Ry36leytTAmbQCjoivZyYpIgBG4JLFSj9lB0xLPkFJxDnUGiGjm692Qnp6wiLRg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RaGmW4Qn;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796686496;
+	b=LJohAGCV2ZBVj0YIOw7SpA3/h57tcVNjHWWbw/yzQbI7NGEBL4ZtqYQQHUH/Nlb66GJu
+	 l5v4wH3F3tanIgDy0A51noeXpa35ezvLbImNcJsJOllPPUtv7Yomk3vP9tJBQA3c53Qd/
+	 yoG1PbzMig7Mq3dib+zqhBCYo7FLfAz6yjOFf4GC7AdC2rz5dc5gRLK7FreqJlcEMTk2o
+	 29tT4FBXnvN7ppylGYLiVQkHPqwxKPclOOJFSX/BXptqLDfIJ+8QafVQ7onGaQ4PgnETc
+	 KQ21uVa90SYPwjwZJJMJ+31lcdI7DEDg74HnCJ8DcdffJOdBgdkJqzTGYx64NvYMD9A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796686496;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=OS6kP0lmVl11d5NhIj2x77PvdD4BccWHVvttLlq90mM=;
+	b=M30N/r1olmhFfgIyxRRSP6Zgdl/BX+Zu6wy/F93eNzoKnltWg7lPP3wnyYnSU3d29hSL
+	 su9LfkMRAhBc+LxA+S0VSwKJc7jxFC66/O3XMrZJnNDPhVn6cKPkzvIX1mlpbzQIAkmmU
+	 7Yi4lT9Tyb3/sP21tV1bzoxjFwjkMYAyeM7nuV5pbBIjof6zM8QNlXVuOY8A52r/XdBgh
+	 ynPD1tsm0DHerNAvpWAmuVZ4Xuc/hTNZh0+N8uTcxdhsPqPl9tLyi8KW/HqlahIr1UOMa
+	 5CUmpZOqMHqrUL8TWDuyOavMx6nd7zag57FhmvydvyJ5Ce9DMAhb6u81r85falyFksw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ai2U2PTY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02322606A31D;
-	Mon,  7 Dec 2026 23:26:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEDDC606A31D;
+	Mon,  7 Dec 2026 23:34:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RaGmW4Qn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 497F21F0093B;
-	Mon,  7 Dec 2026 23:26:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ai2U2PTY
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796686496;
+	b=jY88gObOt/9lXaqgPXlljf1RX09EbbSwJH1Cfg38WhnSGyvEGGK1j01/KqTZrq3MnzPN
+	 iyfb6qNl0I9GvkK0g3NFJTHT+a5xjqRBq6TcSEBL3ah0WoucqctLpv8i+P+UymBvUhZly
+	 kXnG3oNQ8ppBBQY/n6BRA4g5MwlKjoCxY47GX6elNYUI2XWe94Ea7zpB+5B5uU6R9koZE
+	 IqT/UbtxMplNHTq2gNBMceLdw7TI1oh6LtUjy+Wm38rG0tBHvEsr/Cm8tB1oH0PPpbIz0
+	 pdHunSdcRZzUyuhm/mlRWq51hhdzTifB4NLprp4tSodQ3b5966f5P4JUqOce9hLlBCQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796686496;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=OS6kP0lmVl11d5NhIj2x77PvdD4BccWHVvttLlq90mM=;
+	b=QArjIJwKYT6STEpTCgmDqgPaMcwbeQyGUyNCHhwVi9DgKzWZDRr2F7qVWy6GQmDLDaOW
+	 Q5Qk3w6urETmy379027THvxzmRdIZ6TbuZm0znz/leNnmx2A64U4md2AXG0r2hasvG5X6
+	 ucjVLQ1XtcgAEEHx7yi2LE2dqm8BGnhj+g2/O6Cxxx3EcXKPwEgJj/eD82U6wcMSIvCz/
+	 jequHkJ8UQ7SYf+Fxve2VN4EEqqtYD1I3JA8/i6LFY1Lf3tInlLjBzPKRQvcNiO2iRaOY
+	 0aEh+5+BKKD+/aSUk2V+yXhhYe+s7vwH05O/JVqidKUjbcTK+Gg9Gq52X7jbFjhlNAQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id DE4991F0093B;
+	Mon,  7 Dec 2026 23:34:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796685987;
-	bh=ndugw9T/+kFxy0hOtkbMCbdCeiG2n4mEwd6HGkDC53s=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=RaGmW4QnBUG/9vuTRLlNWkKaaGEwsPN57mJfAYzAObwr9+HmwivpscS69e+uMakfH
-	 kH9kU2Nz1RxIvJ0W+fr5QLAUoNs2k09gA8LeGDupBIxesVEA6/VY52AZ0gwW52/Fux
-	 Mj0GAb93KP+J+wRs3bXEPdMJAnwHDhRQmATM198xb+bCV8FJDoj0vQ3zuea3n4GJWt
-	 ixBSVAQZWBwSnKQ/lPI5n8I9POCMjKBC5GbRSPPwAKZqKUaYj0KrfY0Fq2nhKZPYB3
-	 0DCZUoRNv3dgZ1u8AeIjPAdUaFnVg+NY+voCxpPaPrnpyM/+CQIwvvmqzfunvxAem3
-	 onJbxxejfSACQ==
-Message-ID: <153c37e0-3793-4080-a39d-1bf7f7d2360d@kernel.org>
-Date: Mon, 7 Dec 2026 23:26:22 +0000
+	s=k20260515; t=1796686496;
+	bh=OS6kP0lmVl11d5NhIj2x77PvdD4BccWHVvttLlq90mM=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Ai2U2PTYAYR/M9W7p4tnDO2pc9jR+dWwiM4bXGJRJTjNln8evWi69R5OE5bF0Ke40
+	 jjNdmta1JTI/U5VF1QGhGwx5dhVzAsbcRNI3bgcDrwsLgJKjDJB2Ph9njlp3C80ODJ
+	 ecFILLXh9plyvLke0cLBtk/v+f+9XF31pdWbjk1APVRdhHY5bAE1h59ZY0AfhXATAu
+	 ytA8vX7AO0kDhdDWVjnoiJnFvl3R6RUccNKnZw0B2pQFePcwSSZoUawvG1fbmT71aw
+	 YuivokMRKMmafflrMSHpLsOmymVt/xgTM/xlZvySRrqi1omNImTLWBGk06l7Z0fBub
+	 LkzzVQJ9mWLOg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 423F250FAF;
+	Mon,  7 Dec 2026 23:34:55 +0000 (UTC)
+From: Demeter Barna via B4 Relay <devnull+me.fromdisposition.org@kernel.org>
+Subject: [PATCH v2 0/4] arm64: dts: qcom: Add Razer Edge
+Date: Mon, 07 Dec 2026 23:34:27 +0000
+Message-Id: <20261207-razer-edge-v2-0-f45990f9d4f9@fromdisposition.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -51,281 +83,94 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/3] dt-bindings: media: qcom,sm8150-iris: document SM8150
- and SC8180X Iris VPU
-To: robertijtsma@gmail.com, Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: Dmitry Baryshkov <lumag@kernel.org>, linux-media@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261207-qcom-iris-sc8180x-v1-0-cea59ec42c95@gmail.com>
- <H5Aw3PDfGdDJJyZe_iUkxsynBwtLIovXTQrGexk7jlzxstZXtCgEOEfMRotr7jf1Vs9MUDHfKjC3IrTeR0HOYg==@protonmail.internalid>
- <20261207-qcom-iris-sc8180x-v1-1-cea59ec42c95@gmail.com>
-From: Bryan O'Donoghue <bod@kernel.org>
-Content-Language: en-GB
-Autocrypt: addr=bod@kernel.org; keydata=
- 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
-In-Reply-To: <20261207-qcom-iris-sc8180x-v1-1-cea59ec42c95@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22Oyw6CMBBFf8XM2pq28lBX/odh0ZYBxkRKZpCoh
+ H+34Nblydw5984gyIQCl90MjBMJxT6B3e8gdK5vUVGdGKy2hTFHrdh9kBXW6WK9ybOTyXzhPKS
+ HgbGh1ya7VT+Wp79jGFfDmuhIxsjvrW0ya+6veDJKqzKEsy0znZfOXxuOj5pkiEJjWniI3EK1L
+ MsXhxUPc8AAAAA=
+X-Change-ID: 20261130-razer-edge-2b154814b6ab
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Demeter Barna <me@fromdisposition.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796686499; l=2793;
+ i=me@fromdisposition.org; s=20261012; h=from:subject:message-id;
+ bh=f54J8rncWN1BxfyJujnbPjKPPq8Hqro8qBq5J24a+H4=;
+ b=5OL5KMOJIJG0JbEAcJSGy3bRw4MGCp1SwdC6osubV99+ihOCtvC52Xql0yf3IUCb38NW3qmbw
+ YwutEIlLLwqDp+Iz+uk3FPjtHef2HJSA9G9ISDIhtdaAs4QFtln9g6+
+X-Developer-Key: i=me@fromdisposition.org; a=ed25519;
+ pk=S0QFlGq1BQEaAtPPdAH8YKEOXMeRuSkTgctXuvtU+1Y=
+X-Endpoint-Received: by B4 Relay for me@fromdisposition.org/20261012 with
+ auth_id=1163
+X-Original-From: Demeter Barna <me@fromdisposition.org>
+Reply-To: me@fromdisposition.org
 
-On 07/12/2026 18:58, Robert Ijtsma via B4 Relay wrote:
-> From: Robert Ijtsma <robertijtsma@gmail.com>
-> 
-> Document the Qualcomm Iris 1 (VPU 1.0) video encode and decode
-> accelerator found on the SM8150 and SC8180X SoCs.
-> 
-> Compared to VPU 2.0 (SM8250), Iris 1 uses an ARM9 controller subsystem
-> with dedicated controller AXI (GCC_VIDEO_AXIC_CLK) and Iris AHB
-> (VIDEO_CC_IRIS_AHB_CLK) clocks alongside the MVS0 video codec slice
-> (GCC_VIDEO_AXI0_CLK and VIDEO_CC_MVS0_CORE_CLK), and is not hardware
-> cache-coherent.
+The Razer Edge is a handheld game console on the Snapdragon G3x Gen 1
+(SM8350) with a 1080x2400 Visionox VTDR6130 AMOLED panel and a WCN6855
+for Wi-Fi and Bluetooth. It comes as a Wi-Fi model and a 5G model; the
+5G model adds a Quectel RM510Q-GL on PCIe1.
 
-8250 doesn't declare dma-coherent so not a compared to.
+This series adds the vendor prefix, the board compatibles and the
+devicetrees for both models.
 
-> Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
-> ---
->   .../bindings/media/qcom,sm8150-iris.yaml           | 179 +++++++++++++++++++++
->   1 file changed, 179 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/media/qcom,sm8150-iris.yaml b/Documentation/devicetree/bindings/media/qcom,sm8150-iris.yaml
-> new file mode 100644
-> index 000000000000..74461407971a
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/media/qcom,sm8150-iris.yaml
-> @@ -0,0 +1,179 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/media/qcom,sm8150-iris.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Qualcomm SM8150 and SC8180X Iris video encoder and decoder
-> +
-> +maintainers:
-> +  - Vikash Garodia <vikash.garodia@oss.qualcomm.com>
-> +  - Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>
+Tested on the 5G model with next-20261207 plus [1] and [2]: display,
+GPU, UFS, Wi-Fi, Bluetooth, USB-C in device mode with role switching,
+battery, the ADSP, CDSP and SLPI, thermal, the keys and the microSD
+slot. Sound, the fan, the touchscreen and the haptics will follow in
+separate series.
 
-Bit weird you should have ownership of a yaml file you upstream. By all 
-means add others but, IMO you own your upstream contrib.
+The device boots through U-Boot, so there is no qcom,msm-id or
+qcom,board-id.
 
-> +
-> +description:
-> +  The Iris 1 (VPU 1.0) video processing unit on Qualcomm SM8150 and SC8180X
-> +  SoCs is a video encode and decode accelerator.
+The series has no build or apply dependencies. Two patches still under
+review are needed at run time for the full feature set:
+- display: "iommu/arm-smmu-qcom: Add SM8350 MDSS compatible" [1]
+- Wi-Fi: "wifi: ath11k: enable support for WCN6851" (2/7) [2]
 
-> +properties:
-> +  compatible:
-> +    oneOf:
-> +      - items:
-> +          - enum:
-> +              - qcom,sc8180x-iris
-> +          - const: qcom,sm8150-iris
-> +      - const: qcom,sm8150-iris
-> +
-> +  clocks:
-> +    maxItems: 5
-> +
-> +  clock-names:
-> +    items:
-> +      - const: iface
-> +      - const: iface1
-> +      - const: bus
-> +      - const: core
-> +      - const: vcodec0_core
-> +
-> +  interconnects:
-> +    maxItems: 2
-> +
-> +  interconnect-names:
-> +    items:
-> +      - const: cpu-cfg
-> +      - const: video-mem
-> +
-> +  iommus:
-> +    maxItems: 2
-> +
-> +  operating-points-v2: true
-> +  opp-table:
-> +    type: object
-> +
-> +  power-domains:
-> +    maxItems: 4
-> +
-> +  power-domain-names:
-> +    items:
-> +      - const: venus
-> +      - const: vcodec0
-> +      - const: mx
-> +      - const: mmcx
-> +
-> +  resets:
-> +    maxItems: 3
-> +
-> +  reset-names:
-> +    items:
-> +      - const: bus0
-> +      - const: bus1
-> +      - const: core
-> +
-> +required:
-> +  - compatible
-> +  - interconnects
-> +  - interconnect-names
-> +  - iommus
-> +  - power-domain-names
-> +  - resets
-> +  - reset-names
-> +
-> +allOf:
-> +  - $ref: qcom,venus-common.yaml#
-> +
-> +unevaluatedProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/clock/qcom,gcc-sc8180x.h>
-> +    #include <dt-bindings/clock/qcom,videocc-sm8150.h>
-> +    #include <dt-bindings/interconnect/qcom,icc.h>
-> +    #include <dt-bindings/interconnect/qcom,sc8180x.h>
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +    #include <dt-bindings/power/qcom,rpmhpd.h>
-> +
-> +    video-codec@aa00000 {
-> +        compatible = "qcom,sc8180x-iris", "qcom,sm8150-iris";
-> +        reg = <0x0aa00000 0x100000>;
-> +        interrupts = <GIC_SPI 174 IRQ_TYPE_LEVEL_HIGH>;
-> +
-> +        clocks = <&gcc GCC_VIDEO_AXI0_CLK>,
-> +                 <&gcc GCC_VIDEO_AXIC_CLK>,
-> +                 <&videocc VIDEO_CC_IRIS_AHB_CLK>,
-> +                 <&videocc VIDEO_CC_MVSC_CORE_CLK>,
-> +                 <&videocc VIDEO_CC_MVS0_CORE_CLK>;
-> +        clock-names = "iface",
-> +                      "iface1",
-> +                      "bus",
-> +                      "core",
-> +                      "vcodec0_core";
-> +
-> +        iommus = <&apps_smmu 0x2300 0x0>,
-> +                 <&apps_smmu 0x2340 0x0>;
-> +
-> +        interconnects = <&gem_noc MASTER_AMPSS_M0 QCOM_ICC_TAG_ACTIVE_ONLY
-> +                         &config_noc SLAVE_VENUS_CFG QCOM_ICC_TAG_ACTIVE_ONLY>,
-> +                        <&mmss_noc MASTER_VIDEO_P0 QCOM_ICC_TAG_ALWAYS
-> +                         &mc_virt SLAVE_EBI_CH0 QCOM_ICC_TAG_ALWAYS>;
-> +        interconnect-names = "cpu-cfg",
-> +                             "video-mem";
-> +
-> +        memory-region = <&video_mem>;
-> +
-> +        operating-points-v2 = <&iris_opp_table>;
-> +
-> +        power-domains = <&videocc VENUS_GDSC>,
-> +                        <&videocc VCODEC0_GDSC>,
-> +                        <&rpmhpd SC8180X_MX>,
-> +                        <&rpmhpd SC8180X_MMCX>;
-> +        power-domain-names = "venus",
-> +                             "vcodec0",
-> +                             "mx",
-> +                             "mmcx";
-> +
-> +        resets = <&gcc GCC_VIDEO_AXI0_CLK_BCR>,
-> +                 <&gcc GCC_VIDEO_AXIC_CLK_BCR>,
-> +                 <&videocc VIDEO_CC_MVSC_CORE_CLK_BCR>;
-> +        reset-names = "bus0",
-> +                      "bus1",
-> +                      "core";
-> +
-> +        iris_opp_table: opp-table {
-> +            compatible = "operating-points-v2";
-> +
-> +            opp-200000000 {
-> +                opp-hz = /bits/ 64 <200000000>;
-> +                required-opps = <&rpmhpd_opp_svs>,
-> +                                <&rpmhpd_opp_low_svs>;
-> +            };
-> +
-> +            opp-240000000 {
-> +                opp-hz = /bits/ 64 <240000000>;
-> +                required-opps = <&rpmhpd_opp_svs>,
-> +                                <&rpmhpd_opp_low_svs>;
-> +            };
-> +
-> +            opp-338000000 {
-> +                opp-hz = /bits/ 64 <338000000>;
-> +                required-opps = <&rpmhpd_opp_svs>,
-> +                                <&rpmhpd_opp_svs>;
-> +            };
-> +
-> +            opp-365000000 {
-> +                opp-hz = /bits/ 64 <365000000>;
-> +                required-opps = <&rpmhpd_opp_svs_l1>,
-> +                                <&rpmhpd_opp_svs_l1>;
-> +            };
-> +
-> +            opp-444000000 {
-> +                opp-hz = /bits/ 64 <444000000>;
-> +                required-opps = <&rpmhpd_opp_svs_l1>,
-> +                                <&rpmhpd_opp_nom>;
-> +            };
-> +
-> +            opp-533000000 {
-> +                opp-hz = /bits/ 64 <533000000>;
-> +                required-opps = <&rpmhpd_opp_nom>,
-> +                                <&rpmhpd_opp_turbo>;
-> +            };
-> +        };
-> +    };
-> 
-> --
-> 2.56.1
+Razer's downstream kernel has one devicetree for both models, but the
+boards differ: the 5G model adds the modem on PCIe1. The common part is
+a dtsi that both models include.
+
+[1] https://lore.kernel.org/all/20261127-arm-smmu-qcom-sm8350-mdss-v2-1-dad015f87aa2@fromdisposition.org/
+[2] https://lore.kernel.org/all/20260608-sm8350-wifi-v2-0-efb68f1ff04c@oss.qualcomm.com/
+
+Signed-off-by: Demeter Barna <me@fromdisposition.org>
+---
+Changes in v2:
+- 3/4: Extend &thermal_zones and &reserved_memory by label instead of
+  redefining the nodes
+- 3/4: Drop the RTC offset cell in PMK8350 SDAM 2
+- 3/4: Fix the comment on the reserved GPIOs 56-59
+- 3/4: Use memory-region for the simple-framebuffer
+- 3/4: Sort the TLMM states by pin
+- 3/4: Move usb-role-switch to &usb_1 after the SM8350 USB flattening
+- 4/4: Set the model to "Razer Edge Wi-Fi"
+- Rebase on next-20261207
+- Link to v1: https://patch.msgid.link/20261130-razer-edge-v1-0-7cc9274057ab@fromdisposition.org
+
+---
+Demeter Barna (4):
+      dt-bindings: vendor-prefixes: Add Razer
+      dt-bindings: arm: qcom: Document Razer Edge
+      arm64: dts: qcom: Add Razer Edge 5G
+      arm64: dts: qcom: Add Razer Edge Wi-Fi
+
+ Documentation/devicetree/bindings/arm/qcom.yaml    |   2 +
+ .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
+ arch/arm64/boot/dts/qcom/Makefile                  |   2 +
+ .../arm64/boot/dts/qcom/sm8350-razer-nicole-5g.dts |  57 ++
+ .../boot/dts/qcom/sm8350-razer-nicole-wifi.dts     |  13 +
+ arch/arm64/boot/dts/qcom/sm8350-razer-nicole.dtsi  | 911 +++++++++++++++++++++
+ 6 files changed, 987 insertions(+)
+---
+base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
+change-id: 20261130-razer-edge-2b154814b6ab
+
+Best regards,
+--  
+Demeter Barna <me@fromdisposition.org>
+
 
