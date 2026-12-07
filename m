@@ -1,105 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796649486;
-	b=AW5/8+LQcXEA1ERRuR9gj+JajkTgIscJBCmTNh0nziwLAZ7/JBlMK5yiq8jiNrMa7esz
-	 hD9h7US3nrOAVx/c1xOXlq8mqTQMklpVlyFJNhwnEc2a27xyn/FzI84f2JEfkOjUA33lQ
-	 4hbMW7+9mH6dHJvSZDFdBh0dsGTvcIUgF4mUUz08YVvQ1N8uMU/Th4+q4XQW6t0eJJadn
-	 zleJwXDYWQtFliGbP5a9Xt1H59P4wehlwc1MIIKlBWnzFeSj8l12jreieG14nvv/kvfHL
-	 7aBB5fHWBG5dcqfRePsUru/PK+KUf+gvo0hxFzQvH9D7rdH+BKT9Inud6H/A7mwAHtw==
+	t=1796649512;
+	b=I6VWMwCgYTicVPbxfO49dW4d6T/4GMBvfxI5NLlarYrOwDtfnxGwSv6lcnlCaJ2sD3Dm
+	 CizKTONhuVKXQr16Ssa927m62G3bvd0wnaGKQ8s78hcFVz65pUppxktTeclyBaM6e/Hc5
+	 4cbLZkxxlEHgLr5/DdNqtkJCOe78jTxBjXmy9wa02YCoQf/2LiMbGMfn/JGH/X0Nz7bTV
+	 eYVxhH//KO92EiVcSu0hujWqqEoxMt91+vLBiy0hTAnYXrp0P/s6Kb/cq06HtS6+MgoDH
+	 ZDD4utI+n0zOpJUoP0WUTZb24gEaYhxDA+tY+Wt1Z0cOX/mXARMj0r9bMeSocY1Ahow==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649486;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Content-Type;
-	bh=63O9HacM86UQQczmxPo5UIRkRdnfmoM/95Rszap+IKI=;
-	b=L+G1O1M4RW22ErhGrIZFnB8FCGlkYTx/tdsH6TC2l3lZu1sjdTgx+yFj1GHWkxopUnxZ
-	 Gu6yrEwuFmNNWb6l56HeAHa5a3BjmRjzRxdcAP5ifwPDmsHMtW63uC+okQJQ44Ob8IY4m
-	 EfE2ur0RA7DNyor8rbQhPkQ3N3tWxP1cBN4MfhDMIbff+BKlbwdc/Yva98SJsWv2MSOS9
-	 vh6V73W32J9Ka7OraM/BSireocvaxtklCf4xR0ev8mtolLR5ympcosiVsobRIQ3lQaOF+
-	 iUXum/Q5f3stikyiFUZ3hVGGc0E0fh36KPYf8ywTPCcMnSUuCcv9rHyuWF+nolFNSsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649512;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mi+M5MuDsSj3mpOTSUJlHRYjr7De0tTih+ee22obJqE=;
+	b=KRMlUEo3Szi1fv5WNdOjxFldDVVz0xq4GhdiYR9Jdxb7YtLx3xD0A5S/vwk4NT3z7a1t
+	 g/4dUfer/tK1eYjLoxyw/yqZR9o2FtaqXTqnKGoxx9yV9EjSLBCW5/+ILsXlSeCsBczhD
+	 xb3TGjgww6Yebff4aeoGi28wUHq6h2EEn8Xa+ooF+I5QL5gkTPuH/SpGi207hGZYfY2hX
+	 PNiyQuyLeZRYooWP5sD/UZxHur8SQYneWarmg6eeGXK1fwEx1Ajn1wjRS7VzzmKiB8cag
+	 VFkcZQK8LYIjOBTiB5o8DkMB6ce/dQvwNaGJz55UyCmLnu2P1XP9psIIF79ndmHN1Vw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zfX0kQL0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
-Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SyvD21GW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFDD3606A31F;
+	Mon,  7 Dec 2026 13:18:32 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SyvD21GW
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796649512;
+	b=EbW3nh7YZMN539eOV1HFC5tXSB0xxIOOFivAoag+4NDKcb8ZAijObvH4TrZEHA7neOHN
+	 6xMAprT4IALixj3XmhagAsOTY/eyBJPFtzygLFSv1Ir7RT4HiCFghKXN6s6sifLQEORr9
+	 kS2K7cZGOJ9Q+kLdaG75AJRm4QDbnkNXQsvnZF0+KaZYbZzTmb+VbWSsi+vrTSJmbaG3g
+	 PNebAhaPLV8Hn2AtQg8ARYtuHagyE7Rq6ODCDRepA1eeoYc2OtVkYJ2qtkJe5SwIkjKr5
+	 iiPR1rqqDaAaq/1C2zVPAfjwLF8FSZRk8DxAqEqerQr1JRJcp7BcI9tFE3N3zr1TOZA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796649512;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mi+M5MuDsSj3mpOTSUJlHRYjr7De0tTih+ee22obJqE=;
+	b=kvbCwY3IB6LpezyMJzKjSlcMOzPtcdjyj4Tqyn062AJuT1m1KETRP0UWFrJxMBr+fHLy
+	 6vv79nxz0etE35AoIJdybJ/khdJuuRlA9zoV362pPdOUZtsAvxQIG880yH3RBLEW+7PmI
+	 futHr+O4v10JfdGxnYiKRbfXIRTuKL/QiJ7HxdK27bGWHAHfSOQMW0SHpz0M/veGMT3u3
+	 XGiSyLDUWgv5dV4sBd1DXtlEL12NUdF9yawyiBK+4sCQPz4Lh5T5lp4nn6BgRSn1wsjWv
+	 S5HBQ49SzzSYUDcvPp9AAHxJTwfu+2dIS6N4QpL7mDl0ZoiaZjUd/6eGjyrF7e2n4TQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46BB7606A335
-	for <linux-arm-msm@vger.kernel.org>; Mon,  7 Dec 2026 13:18:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46BB7606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zfX0kQL0
-Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3b01deb6c53so10898641fa.0
-        for <linux-arm-msm@vger.kernel.org>; Mon, 07 Dec 2026 05:18:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796649484; cv=none;
-        d=google.com; s=arc-20260327;
-        b=htzbuhc0BVP/ZZ8lNCtub6KWlQdtXhW8o/ZxyKY423vDnqPNW/eMyWH28q9+/Jb4OI
-         vfhi1M79WnczaNCKm7IpSdLXcQzYTLTDrAK0CY6coeisym8n0zXHeBQNIXI8oiu8jk+B
-         Dh/6U6dd6PDfp+82KulCPViOY+aNi9zn6Ewoesmfdz5I8mR2CjvwpXcaKtWz3nhayNwt
-         RgmfcE0ZQfh86t9WUaIvW0RjEyH4Qs/PewLg9teHQAF6cVMRyGnlB01+yIDiZnY1kR1G
-         XIhZH4emVT2dDhd0IDa0W6MmJZ8kxhP3mUCWMVPEEmlDH7f0SawyfgdvBEcmAg13B5mE
-         ZG9g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:references:in-reply-to
-         :dkim-signature;
-        bh=63O9HacM86UQQczmxPo5UIRkRdnfmoM/95Rszap+IKI=;
-        fh=rIUx3eRNmDLjDG4Q7gYuStcJNYdSkFQgNh7gR4ZtpIM=;
-        b=IP3Xc4ed/8PyJsjVQTW/7jUPTodeU9pY061fjv5bO4GfXzFbVef54PLnVl5mxs5sd1
-         3biHB/SImEe2cq2Vhx7fr7/HufP7sLc7jFYO2mtaT7fUwLVRc6a7VHKCrlTZqSQawt6a
-         T+n+I+LcTaTXYVZERo0v2zaT99m3mcr0OpH015tyb0lDnCZS0y8+W/qXlO8yOIeHQkB8
-         LYvmjnRLkWJIODcPilX8I0VTuy56KBv/7cokbNX6WsH9ZPqj7UqUJuD1sxK+R+N5fkCb
-         7h9kaSvfYlsVNSf52sncAD+qMyzy4AFJx/+7ktiZi9bXYMHatkNYgYawcmX9koSPvjcP
-         C56w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796649484; x=1797254284; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=63O9HacM86UQQczmxPo5UIRkRdnfmoM/95Rszap+IKI=;
-        b=zfX0kQL0RaSRe+7368WF3cZ+mgWdDg5drusTbuk92gCpqfIbaosZk/avmzaEblRwRn
-         RFHv1bnj5qSzOP9PMaDwRoRpteohUek9B65JX6jFaIIQ7i+ri0WK9DNRhM70ERGo0Y9F
-         lXqVuAgGoFyOgu50OVPLO6iKoZs2WblR2VnZyrSlync27kPFRRMLEVgRS8+WHmrxGHwT
-         estRfvKJ/WkPwHlKGOkzezd1JvK/RA1wv1To7E2sSzsZhVtgkV10yqaDaWWaC5a2cfPk
-         95kA4w0P3x/ZUkez8V4BnO0l7wKDEdDIa8ymacAYfFZiHlCdzItM9pAzwzfOXi4/oXx/
-         SFcA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796649484; x=1797254284;
-        h=content-type:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=63O9HacM86UQQczmxPo5UIRkRdnfmoM/95Rszap+IKI=;
-        b=o04RcILMlDODdGSSJAOkQ1Uys1QQ3K+pmT6MXxIxCpUvYIcPTaraBsPrfARFoFuZmI
-         9WVB7TTB9nimpVWJHRXa7ORPrlWmxGPjwVP1MyqV+7QDf3yX7HIqObdpKocRPjaOwOvw
-         KSJ5C1XFS8N1SUnrNrNGPg+/JCNdgQqoeRX0RPTn7nARVuNgJNYMph0051X9a7WkcxeM
-         L6qlxURRnpYb6jGhReDesBgpBwaEslhBDtgPwACLSCxnLulNVLD7hOxfAXZTkdMYcCH1
-         z7PSAl2P7n1JYbJLwjp5D2jeGbbl86K9l5UdMI4pX11ynbpNggCILJaYG/Kpv7OoYe/O
-         HxGQ==
-X-Forwarded-Encrypted: i=1; AL+hErGpTaSvlVn4XxveMDM8920Ve7PyIV1tJFOaOWJ/2jMX8eTzCXBRKG41v7rKylOPFVxD3IxEz/QdYplTRefP@vger.kernel.org
-X-Gm-Message-State: AB4q+uFHwmdqxvcbwidnvLuqDk2+7agLNdWnC+YO0GmdD4swKGxO24wW
-	ptrMmrvRap3U1l+6hn1j8B5Gin/rqGI41BEVMfV0DCQzWxHABHJMnTl9dK/TBil4jJWVUiYxBN/
-	7VWu2FatWGbXX7dBuKPReG9X7ZX7Piyk=
-X-Gm-Gg: AZFdTZfUHINK9SKTk8ocKV4nT15NRg1K6/eJwUef55sKExs9bN0c2AbXumOQXHF30Mh
-	kUp1mejkHQcyt7ZcMODvUsdz8fh2YZY6M9kyqKg+E9LLOHVoDx8C/kHr4rlJJw63nQ0KAeQMzgO
-	BHGRIh2FAxeEe3jDRFYyAbSB8FXEoOGA25WUUqL2eiYQ2Cgw/SVOmGGYyWttn03bFDwMCG84ZLv
-	INHhKQFp6Fc11GtuExD71bV3gXTBfFbp+gxBailCz75CiabWIDB59yfcm/q3LrztIEvAd7RBlFh
-	lh1f+OAdp/TmsZ+/CFdU4bRlFxd5yZJhcS8XbSujMUKYg58rrQj6SJAm8NpajiTQ05mlSfDaCfB
-	SuhzHJOuk4qVZ2mIOKD2bAVsZfdUwTvXRprVlngpoDywZPTynk+7+HgbrsveSKcGnpquVwfOD+G
-	J4oJf3uKb9mMoaQRXd
-X-Received: by 2002:a05:651c:1441:b0:3a9:8775:5f11 with SMTP id
- 38308e7fff4ca-3aff0e2a017mr29282931fa.4.1796649484282; Mon, 07 Dec 2026
- 05:18:04 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Mon, 7 Dec 2026 05:18:03 -0800
-In-Reply-To: <5c732d8e-04a1-4127-9e34-1ed2a48e4ac7@oss.qualcomm.com>
-References: <20261207-sc8180x-audio-dts-v1-0-cfdf058c6e54@gmail.com>
- <20261207-sc8180x-audio-dts-v1-1-cfdf058c6e54@gmail.com> <5c732d8e-04a1-4127-9e34-1ed2a48e4ac7@oss.qualcomm.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 0B7251F0093B;
+	Mon,  7 Dec 2026 13:18:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796649512;
+	bh=mi+M5MuDsSj3mpOTSUJlHRYjr7De0tTih+ee22obJqE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=SyvD21GWGWiY8yDCzxC5ORymfLctzXmlWFSL3faMl3kKNovkvhB3Zfak38qQOKFgE
+	 ULeIpybEz07Ca/cwueNyMVLf/tKVV8ksCN7pwip/2Sh1L9BW2wAKOmPp9s9AAMPq4F
+	 j7KYRWNvnwsWReGb5spKpe3hwxdKU7/97Hn2KlWLXW1EzXVfqgsk0jnqQzAvAFK0sT
+	 mEc94Eyq9qC5+IrS6k/h65HwbfMp0ONn38NUBk8jklLXi0324e04NWoE1AODkOtb0x
+	 1UIl4ZyiMNJfh3+PypRJ84rgxY2Hg1uatXlb5G87SEIGI6VKX6poCjMFvGQsHFh3qV
+	 U3O2XDkbo6aQQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8E10A50D30;
+	Mon,  7 Dec 2026 13:18:31 +0000 (UTC)
+From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
+Date: Mon, 07 Dec 2026 14:18:30 +0100
+Subject: [PATCH v2 1/2] dt-bindings: i2c: qcom-cci: document
+ qcom,sc8180x-cci
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -109,41 +83,72 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Robert IJtsma <robertijtsma@gmail.com>
-Date: Mon, 7 Dec 2026 05:18:03 -0800
-X-Gm-Features: Aa3M54ryIVDqKa31dEs7ZpWsH4i6c8Nb1ZfjYmaAb-Zv0BY0d8kYR_Omr_R4DgQ
-Message-ID: <CAPcTEm9FVT18VaLSdej4xzTEbMziJBG=RUzD194otb2D8wDYtA@mail.gmail.com>
-Subject: Re: [PATCH 1/2] arm64: dts: qcom: sc8180x: add SLIMbus controller and
- BAM DMA nodes
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, robertijtsma@gmail.com, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-sound@vger.kernel.org, 
-	Srinivas Kandagatla <srini@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-sc8180x-cci-v2-1-8f9cb9e33cba@gmail.com>
+References: <20261207-sc8180x-cci-v2-0-8f9cb9e33cba@gmail.com>
+In-Reply-To: <20261207-sc8180x-cci-v2-0-8f9cb9e33cba@gmail.com>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>, 
+ Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
+ linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Robert Ijtsma <robertijtsma@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796649510; l=1386;
+ i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
+ bh=l3Hlfzzreha7d0Mcvg9ajShI4aSX6Nj80Qkq48iAAuk=;
+ b=5x/utVVneuMf2s9JQqtFI+IcUNcOf7H6HlFwzwHqRNprrMB8/g6FB5p91VI3K9/pQRIP0BR+W
+ qec6RA1JJyGAmSV8kJF25yj9zjHeQffptyU9lQt2MltnwcCnSQ/TqII
+X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
+ pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
+X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
+ auth_id=1604
+X-Original-From: Robert Ijtsma <robertijtsma@gmail.com>
+Reply-To: robertijtsma@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 12:45:50PM +0100, Konrad Dybcio wrote:
-> > +			qcom,controlled-remotely;
-> > +			num-channels = <31>;
->
-> Please read back base+0x1008 at runtime (BAM_NUM_PIPES)
->
-> If it reads back as nonzero, we can drop this property I think
+From: Robert Ijtsma <robertijtsma@gmail.com>
 
-Good catch on the channel count: checking bam_tgt_config / bam_sec_config
-for 0x17184000 in SC8180X's qcadsp8180.mbn shows pipe masks 0x0003ffe7
-(ADSP EE0) and 0x007c0018 (APSS EE1), i.e. 0x007fffff = 23 pipes (0..22,
-reg window 0x2a000, 4 EEs), matching sdm845.dtsi rather than 31.
+Document the Qualcomm SC8180X Camera Control Interface (CCI) v2
+compatible with qcom,msm8996-cci as fallback.
 
-We still need num-channels (and qcom,num-ees) in DT though: without
-bam_clk, bam_dma_probe() rejects a missing num-channels with -EINVAL
-before bam_init(), and slimbam can probe before remoteproc_adsp boots and
-clocks LPASS (plus qcom,bam-dma.yaml requires both with
-qcom,controlled-remotely).
+Like SM6150 and SM8550, camcc-sc8180x wires the internal RCG parents of
+the CPAS AHB and CCI branch clocks in the clock controller driver, so
+the node consumes the three leaf clocks (camnoc_axi, cpas_ahb, and cci).
 
-I'll update num-channels = <23>, reg size 0x2a000, qcom,num-ees = <4>, and
-the 0x8 SMMU SID mask on both nodes in v2.
+Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
+---
+ Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Best regards,
-Robert
+diff --git a/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml b/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml
+index 1e8def25ec0e..f43623895dfa 100644
+--- a/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml
++++ b/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml
+@@ -33,6 +33,7 @@ properties:
+               - qcom,qcs8300-cci
+               - qcom,sa8775p-cci
+               - qcom,sc7280-cci
++              - qcom,sc8180x-cci
+               - qcom,sc8280xp-cci
+               - qcom,sdm670-cci
+               - qcom,sdm845-cci
+@@ -257,6 +258,7 @@ allOf:
+           contains:
+             enum:
+               - qcom,sa8775p-cci
++              - qcom,sc8180x-cci
+               - qcom,sm6150-cci
+               - qcom,sm8550-cci
+               - qcom,sm8650-cci
+
+-- 
+2.56.1
+
+
