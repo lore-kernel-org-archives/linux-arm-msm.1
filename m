@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657541;
-	b=gZHZ8sEHfIVD8WQgcwh8JKErv+L0nM1T+rS/lNGMPdwb2IReifTm+XOqloMWUMo81S5o
-	 2Y316T2QIsJlU3kP20i7U4n5H02WGFjJCF/2lZvPW0gtOSVCbDj0nMptL0Z6WdH6UaB4B
-	 xpz7P8yXuI79uuyFtW7HAkALnxqjrPt6Razj7vtuF5CzCYp6FDcFvDgQ2fla0rC+SGuJO
-	 B1hydJ/gT+/B3LM1js6WPGp/9KGIKkZHH3kBrS+9iNjNvq5jJU0fCXwP715OiblBQYY3u
-	 VKnp59mpnEgzy3WkIc23YaqV2ddnM9jmzzcoSf1PvzZctgAi9zyBMFDsGdCaXYGD8eA==
+	t=1796657537;
+	b=J6730cclTZXK+mT2p27UOV75WZG5ykDlFykw30a4u16+LB1qLPeU+KNpSINN29he4H3H
+	 bUBknxwPb/MLCK/AMxQVFvNn/SZ8MM6bPipytQ2u4YJPLG/NDS/yAZkcCbjLtbGRgQq+g
+	 cCOnjUMpnqf8R3VWMt1AcfjfIL5l2L/6i2lBEmVhlInAM+0pCQVrK1UiPUnqTemM5Nknl
+	 EFnqxuPw5nKUxbK+lt3xZQTAx/+p+naMZ2iFjnW8grhUAt4y23YoPRdHlcCont2VJCbwb
+	 zmgpgFwx367n9SxOhZA9C5K6Rz5Yn+LwJY3KP1GgNZVI3HdZ8M9ReJZNmqTB2tlwulw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657541;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657537;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
@@ -17,98 +17,98 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=aE+Sve2V2Fpw0rWnIgTOReXM0IJGVGsFxCINv7IMce0=;
-	b=KhJPGUrdx1LLjwZNDds24obmUx11DFdcKp1zFu22nstkccH3P1tqFMkf7aUCfSYxhgtG
-	 RzGn347IXfah0k0ffmobEQp7zTVHOP7x5MAMq9bzPf6BdCmF3Of/5VkIXoNpCkbd2N5T2
-	 xl/wbq1TMkZM73i0lpa9JAQl/yiNtYyAf7FzFeowH+WEWcS9nQbzUgZihNdqhih5uO15u
-	 kOD9x6UsY6j6VCGFAv6jom++iRYKom0OgKMTf8vXCBpsMwnTnnzkmpxUmA7byr0JpHG0C
-	 ekR/a14anMtVFEYei2XSHf1zOPdRtAdnFIO+cjgZzOVNQW7UVH9dc8lEsVg3YjXczvQ==
+	bh=eCSpMyhBa46eCABGZYgR90SmzO2ToVaC8tsIKtGHLzc=;
+	b=RPaKpUXkOHjuVNvA3HsjUhjvPikvkCICnjJDz3b4ogcJp++Br6ffeWGCGkejzoeU3bau
+	 aq3Bd0zovwlUkrZ2iGw6F9kcfO7/xbvz87WUKTvyHrPPthI7Wi7hpyd9YoRJN436sGxmm
+	 0zoVQUmawanVa0xYsqoKeOvBQdm+3465maUYkCY+RA1N8cBgcVD3Kgx0uheuWRh/4tmFq
+	 NB6Ck+3HOv1WB2reIrgabY9YYVY2G8p6KKna6gHBDK+Fs0yZ2VOuotTJLh9mGzFL3vCWD
+	 4sopmGcGup41KjgjyeuPvM1CRMHlNjYoCe82m9Gt4abK/KYjtfsFZmVclJDFsWU14sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fc6vkwls;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AkIyGyeB;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=K1La0NCD;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WTQYgvoZ;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1F86606A6B0
-	for <linux-arm-msm@vger.kernel.org>; Mon,  7 Dec 2026 15:32:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1F86606A6B0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A2A6606A6AB
+	for <linux-arm-msm@vger.kernel.org>; Mon,  7 Dec 2026 15:32:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A2A6606A6AB
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fc6vkwls;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AkIyGyeB
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=K1La0NCD;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WTQYgvoZ
 Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7FVH9J4028993
-	for <linux-arm-msm@vger.kernel.org>; Mon, 7 Dec 2026 15:32:13 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7FV8xN4028835
+	for <linux-arm-msm@vger.kernel.org>; Mon, 7 Dec 2026 15:32:16 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	aE+Sve2V2Fpw0rWnIgTOReXM0IJGVGsFxCINv7IMce0=; b=fc6vkwlshSf8Lrpg
-	sh7p0f5CgkRoehV2k4/QrRvvsma8v9mpTYfYyooIl9N08bySrH0xyW2Ezy81YdUr
-	UZvCjwJa84/xzg8hVjDx18TqmjY1cvVK5kf2vDWL0kK3QJVlZkcfvMk93zptnGeZ
-	2ysFhtOfCDGrUwsZQfQUgb+E65dj94VI5iPsWYd9VM9xk5bB4j5GGIVLcqxMtimO
-	Nttq54pLw5a97VT7NBmIe91GVLTSLKmvK6ByFsU+2R+3tRnX/tBpxrzatTMT7zV7
-	b/4PjP9P0YRv1MbnWZgTTIRh+obsHadtNfG8KT0YVgPI9IC3/6pc3icMtGVhx59a
-	zdhDLg==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdw0e8p2a-1
+	eCSpMyhBa46eCABGZYgR90SmzO2ToVaC8tsIKtGHLzc=; b=K1La0NCDkDGHV7BI
+	ZNvzbu9Cl5eR8Dq2aXszU8wq0l+W2EStjDioQ2gEC62f7WH9a4xBARZh21mvCd+u
+	I09lLE2Mkt6W2uJ6d+txn4sgcP4yyA+dEZlyopf9ZzostzPj5IY8izrQs4OIucbi
+	2xy9KAANJhlvcQGeAx5rTmMqY12OiI5kIQ6pZFtSOvCqit/GcjoxmhEbOkiellpA
+	P5kn9WKuVMptdw6wMftE5Z+Al/9ahrlMVpl1Ip+T6IdlTpwAlvAwuRE/avUuqPtr
+	1bw2nrni2flofPpcHcRzW29r84/iuSjif4lM31Yqtcl1PPNWgofta2uWn5pe3Djt
+	Fq9UFw==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdw0e8p2p-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 07 Dec 2026 15:32:13 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93909014c85so632232885a.0
-        for <linux-arm-msm@vger.kernel.org>; Mon, 07 Dec 2026 07:32:12 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 07 Dec 2026 15:32:16 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94a7d3639e1so562622085a.2
+        for <linux-arm-msm@vger.kernel.org>; Mon, 07 Dec 2026 07:32:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796657532; x=1797262332; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796657535; x=1797262335; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=aE+Sve2V2Fpw0rWnIgTOReXM0IJGVGsFxCINv7IMce0=;
-        b=AkIyGyeBpdkxMxLjSHEJFlHA7jSp+tofChmiZdFIwV8NBz56bCpb+G1uE9DKHETN2J
-         6F5sMX8XnX5Psi7y804R5EuIhYqik7PINThtr75SVcq7S6nXCrmI8qrwgFtExJn/dRq4
-         MW4z0jvUcYwLLUYX3Hjlgzb9qEwCJdituvaf+iIpMdNfi2NQu4if2zTpd/YvABm1e/kW
-         DPZIJP6HxsZQ3UXtM4471/cUZIlVipzGh/qLq9lEPWbJOdWJmroI6XG/YHB4LMZ7v3KU
-         HRCPwNAGOr8ATFCxgbWFn/njRCztfuGZfNHRCY0o6KSAglK0n2Y3ym1ny7t1Bz0CX5SF
-         OVXg==
+        bh=eCSpMyhBa46eCABGZYgR90SmzO2ToVaC8tsIKtGHLzc=;
+        b=WTQYgvoZXDLHTI8n+HoSs63b7vIMvr6t7eIySUKSh4tY7DYpRjDFkE9PpP2hbTcUli
+         4wJBkgIH/5X1HGWG684F5hEUApMRIJXkfe+Cuufd1+k/u+0A1PLNuaOZsx0luBPhNzc5
+         SOG9Md6LzUwskUVuowao6Z/RN5JahbyT7vvdJ/A2NOFxqDrmvBpBcsrSze0C+rkRM/dv
+         DsBbEwDqomWMAaJBsq7JarIMGucezRJxG2+5T62PE6WgqVBtFX9HleZnsQ7mFwHlzYL9
+         zQpCD10i3rC7/rS9uXYB10/zpijs/0UcdWF4kPqygYMuL8ePyQdsu6fHNYcuImtmkwan
+         W8JQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796657532; x=1797262332;
+        d=1e100.net; s=20260707; t=1796657535; x=1797262335;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=aE+Sve2V2Fpw0rWnIgTOReXM0IJGVGsFxCINv7IMce0=;
-        b=NFrtLtCTZPjMeP8e3pkDFAQG8Na/I30X6WlHNBUnSG3G1oluWO5V+VZTDLr8S/5c0j
-         /CX/15JhcQtZixW6FUcg/Fn3TdItzt+CkdJzlS1A+LUd4oZ9KqijCSqj1DAc4Uau1BqX
-         7jCf+0iMMyAEZMKlfDjbxD7rVmtzkFL8Uo9D8CqqlASb6SThMKiFvPnm/B0EWR2CiQWq
-         TwS5MGhChBnKv8AwPPbHswvQq+Nzf+ihOzaZw/QUVlBkL8+N9SN1yTuTqDYzbmfJCWJB
-         jiLOQbGahiO5s5haukLaWk7a9Zvq/z3f4BQAVl6el9vHc+bANmVXpOoDT3yotzwTtTGI
-         AUbQ==
-X-Forwarded-Encrypted: i=1; AL+hErF+DC1rV8K//NC2BrL1LS4qk2wBHMvnTDwqg4y9D8shskdSTfZkxhqvX7Zluq6y/NV/UiAF5AbtsT2+WP/4@vger.kernel.org
-X-Gm-Message-State: APuU4Z92vFkZD/SWIb6FGDn5+SHq4ZOkU7TmkjzBOB2cbUs6uqD7LFaD
-	lXUWonabOIA5Jv35PxpTjxupE4xElmwyGBzDGWru/0+L50Pwlwf3Qu6uHJGrVmYfYb5JmbfMuWX
-	RDyFJBd1nrjaxbId1MZ2yGZRP7+95n0F9t2zcIbHWlOykJ5p/7EshUM4AmkNP+LXJS5SH+G1XL/
-	kgoRg=
-X-Gm-Gg: AZFdTZeEggdanTkNTW+So+DLSBEagFZFlAkyY+JEGcFa+PvV/1qeB5RDkCXnMcq1ijV
-	mlem+qWUHvc8++DRuI6KSzk8iqt5Roza3InZm3PhKOwZ0pFKyYBHt51ERUxv60L9MEz970lwW1I
-	xvrXd7I6v4hhLLDtRt7daqRfWkiYTjdQXW6iyufIP/hMIn8NM/Fvdy752O7eMVQ6r1uQb5p35Xz
-	R067PjukRGoOBHLMNZjSJj2Po14V2tj7tv5RvzKcVjUebAd/+wR9KhuNp/YoZP+3iuquXVF1IlR
-	bFNzRKmkEWs6hpYugUZAZhH57l4/t2jLW3fFo+5f4ZEQWF+txqVnTg2vtKeKjGAojj1PdyGEPAx
-	ssVcR2fXI7FQMHpZlR1DuqwM+XE4FwwHFqU7Efo7xPVzN7HW0nQ5eqvFpLU3sDBUp+85TX4h9Ay
-	l9aGAy0X4QjKbZSkFkCzcOCpPY87PYG+ZvTSEIQuwSQYZ/L1/WIxvL6yKhxpDX1+LsbCkzl62vo
-	bx8aeTcjD3PcGXO3zTyQHd45O9N
-X-Received: by 2002:a05:620a:4413:b0:949:6fd4:354f with SMTP id af79cd13be357-94a827d7799mr1625424685a.18.1796657531958;
-        Mon, 07 Dec 2026 07:32:11 -0800 (PST)
-X-Received: by 2002:a05:620a:4413:b0:949:6fd4:354f with SMTP id af79cd13be357-94a827d7799mr1625414685a.18.1796657531267;
-        Mon, 07 Dec 2026 07:32:11 -0800 (PST)
+        bh=eCSpMyhBa46eCABGZYgR90SmzO2ToVaC8tsIKtGHLzc=;
+        b=giALQLRwjLS4/exPd6WlXwV/me0Ac2ijBAprp3jhMI1VA07RV1NSeYBkjIEUyWyTGE
+         8qI6/2tq14xV8zPAtnZR7qVWt5zQOwHxtSNvs63r0ws3XzPZu+/kOAV7hTy19vShsMfc
+         9RE0MMccnUBx2FC9/QekRadm22WgcHGlq+kRVpvHxPY2YBa5ra/zR5S3HHZlON2fd7Bo
+         bVdpcui+zjzsHtqceths2PVIv/cQ8h64HmHDAGYfswvie5c4PVf4Oi7GFxpUhdWDivJH
+         2rsfTa4LWcdbDkKtwm2m4JI0O7uCKboTKjYHSMTtUAGKf8KamzCdrk3Rhi8ZQFwsvxjZ
+         dslQ==
+X-Forwarded-Encrypted: i=1; AL+hErGqAKbLPUMUV2+v6JyBRvivCNj5QZRikA4hVxnkgDAC7TXOb9HrPIUQF2p4/pdFus3BCIgE6SC/lnGcB6SV@vger.kernel.org
+X-Gm-Message-State: APuU4Z9YmoZ5vQBq8Sq04aY3GnGdIcXSfvLIsntahOz41mk66bCH7MjJ
+	yHTkqJzAWYswF8elbtXdFca3kKr3deB36NpwKD+rwUEXk7y4XZ9yKUds56nTzJjsaOIQLHeM41A
+	dX28g2LQQiDq4cJD/SSE/xU1BESpLA5TJ4bsl4/Zt1GaZOWSAbcLynA3HcC6+lkxav6s90/ZLqQ
+	sTdvs=
+X-Gm-Gg: AZFdTZeMyTRhNBoNsCGaTlH/LC9IB1ILcNfXIB2GtKFQ0cEJGrrkIrmRb12xx9UB+DD
+	xjUUPL9sUT0+gxrw5RHIg+rYEAhzYQjV9QyB6cpxsq36pJznlfTWsSmrGhSWQl5BjtxmiyWUAkd
+	ng8TYSyiqqrCci/DMKB/QvqH42rn8vMRdsA2fyy1L32irpVn8gpwm3mT94Jjb19XRmoWlpd8iMF
+	HDb7W4vCDBVNEFhI086xy1Vx8GNzWE8LQXn2RO74ozXVBsbSPxgIFGGZGXTKiDuT4sl0Vxu8WcZ
+	nhmNpRTi8PUe41FDqYkqbHKqP7O1MOybRHlB0wTgVDGlQtD7REIb9abOtfGIMOghHFHR3AmLKfC
+	TXHPB/MIWIKSFEb5TxOVOD0uNLDs1U8Mc2fo6wm79pv+BA7/t4+rRy2GvH/JxU17/YeNKeK7vc1
+	UyWUMJ2xehWq380UQ+srpSs5CG/yYsMsgRmUZDm3vHYxJhuQIVkRxDt6FpIpMqJsbG9ssuCXsUO
+	z+7jmHa6Uf8Q4PURh7fuzreQ3RJ
+X-Received: by 2002:a05:620a:6487:b0:949:6e15:e1d4 with SMTP id af79cd13be357-94a82dfd355mr1517378885a.56.1796657534955;
+        Mon, 07 Dec 2026 07:32:14 -0800 (PST)
+X-Received: by 2002:a05:620a:6487:b0:949:6e15:e1d4 with SMTP id af79cd13be357-94a82dfd355mr1517371185a.56.1796657534329;
+        Mon, 07 Dec 2026 07:32:14 -0800 (PST)
 Received: from QCOM-eG0v1AUPpu.na.qualcomm.com ([2a01:e0a:830:450:44f0:75fc:4e29:8379])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00890f4sm407962345e9.8.2026.12.07.07.32.10
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00890f4sm407962345e9.8.2026.12.07.07.32.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:32:10 -0800 (PST)
+        Mon, 07 Dec 2026 07:32:13 -0800 (PST)
 From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Mon, 07 Dec 2026 16:32:06 +0100
-Subject: [PATCH v7 4/7] i2c: qcom-cci: Add burst write support
+Date: Mon, 07 Dec 2026 16:32:08 +0100
+Subject: [PATCH v7 6/7] i2c: qcom-cci: Add burst read support
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -120,7 +120,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-cci-imp-v7-4-7a2f2752758f@oss.qualcomm.com>
+Message-Id: <20261207-cci-imp-v7-6-7a2f2752758f@oss.qualcomm.com>
 References: <20261207-cci-imp-v7-0-7a2f2752758f@oss.qualcomm.com>
 In-Reply-To: <20261207-cci-imp-v7-0-7a2f2752758f@oss.qualcomm.com>
 To: Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
@@ -129,24 +129,25 @@ Cc: linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org,
         linux-kernel@vger.kernel.org,
         Loic Poulain <loic.poulain@oss.qualcomm.com>
 X-Mailer: b4 0.14.2
-X-Proofpoint-ORIG-GUID: 1KqUTiJxLYH4x5jKKymrrKuclO8m_FRZ
-X-Authority-Analysis: v=2.4 cv=GOSdgeNK c=1 sm=1 tr=0 ts=6b16d17d cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Proofpoint-ORIG-GUID: Mas35DKvnEmRpWrBcUawEi_YUf6y7SKt
+X-Authority-Analysis: v=2.4 cv=GOSdgeNK c=1 sm=1 tr=0 ts=6b16d180 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
  a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8
- a=Yp3SuMTfTe4RQKdpiVsA:9 a=QEXdDO2ut3YA:10 a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA1MSBTYWx0ZWRfX2LPMk8ue/YEy
- Tbz/rK7R3qTSTv672zXhVZqMbLJC8m1zY+ww8iV27odFUe+nKyMRi2oGN0e3b/supADIXSfvpJ4
- x8rfX+QtyIBSOUAQ8RsF+uWDQUl/kkR7J/BaELGDHXChGw2uDX8YQzLATZkzbmqhV0NaY1BVrZK
- jDQPD7XSmnegY4NfLeqQO9j1xT38tqhfmYrLsDN12ktKrOgW50bxsDGwXMuxEQq5tqXjiqWtTk7
- N61R/FxI+UHVV9S4Qfzo5RmcTsIxH+OAFnsOQp/MYeWAxjEK+Xc3zmPx1C8iIY9hJL3gwkah0uP
- 2sl9hRfBSuSoqQgLscTX76jHrKNfghYidZ+moNGwMC+6RO5NP9FpxC4hQHaaVxxZxwiGCiHkag3
- 91i4x/wNbeVizDJ3h0j6tNyf4dnw7Sm36hEi5L052yx2Rmk8H2LwMfR3ooftz93L6FXYJ2VECfP
- uCTliEsZAFnlob2kT5A==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA1MSBTYWx0ZWRfXwS8vv8SW9sUa
- OxbqZuNI8OnOJtV/3OyTnpX8B+skSDXH5n08c5Fd/uNDSHknZUYBbT3GAm6tUbbVhU0XBs4lDyl
- 6vxvPkoCFUAnWxkhnHnggpE8rAHah7g=
-X-Proofpoint-GUID: 1KqUTiJxLYH4x5jKKymrrKuclO8m_FRZ
+ a=BbujMCGILuZ3-q819xwA:9 a=2EmZvc4mTCMxENTJ:21 a=QEXdDO2ut3YA:10
+ a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA1MSBTYWx0ZWRfX3KQgG0i6QjAC
+ CXy0ETlCk5cKFc4WS1QunFcTiYhpKNKbUj7kPuKRoLSyM9hd6eSMQwxNfJqn7nrquMr7Jv05sYm
+ zckkaP2P44Xez/C1xVobBJmjBAOastnef3VBW/He+pjCGqEVUDdQTlmucSk/8YK2WoRl8lh0lnx
+ XxT8ytDH89QNNYpgaC6BOdDnTi7zsdmHEOXqe8xV3LCub5lPP8PqmFVxTYylI6yuKV84+ww1FVT
+ Du4gmXhfRC2JXP8tNMLkyq8MvAHTcL0X0soVRHU3fbJpbMA/3KFA2XZhUc+IBdhrm2H8DMGbN8d
+ AQkSY4or/9Sb613uMTtg1PF71edfKDtu1oFukiYqJosZQZbSMGmI5XZ3eqp+Z2CoExdKhKDgSwb
+ /mzclIugh1sweeLWrJG5Zv6N5qnhPxGzpNljGF7NrLfNozn3CG4iLr2qj8xet//XlVRwqv1Wjdj
+ JFJWhoGwSv0tPVxXUQA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA1MSBTYWx0ZWRfXzcNnbBvHcueb
+ jvdqh4nq7hhYqPNFkdReD8M8eB8l/6Fg0j0SWiD4lGIjzCuGNztZCdvI11wqFLZA7AC7PKOD6zd
+ mll+xU3hySDc/OVOC4LGYt7XSA2BYGg=
+X-Proofpoint-GUID: Mas35DKvnEmRpWrBcUawEi_YUf6y7SKt
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_03,2026-12-07_01,2025-10-01_01
@@ -157,155 +158,462 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612070051
 
-A single CCI_I2C_WRITE command can only carry up to 11 bytes,
-so every i2c write was capped at that size via i2c max_write
-quirk.
+CCI_I2C_READ transfers are currently limited by max_read_len to the
+amount of data that fits in the read FIFO, as the driver only drains
+the FIFO once after receiving RD_DONE. On current hardware this limits
+reads to at most 254 bytes.
 
-CCI v1.2 introduces burst mode support, where consecutive
-write commands (marked as burst) run back-to-back as a single
-transfer.
+CCI v1.7 and later support reads larger than the FIFO depth by
+generating RD_THRESHOLD interrupts as the FIFO fills, allowing software
+to drain data while the transfer is still in progress. When the FIFO
+becomes full, the hardware can also apply backpressure by stretching
+SCL and reports this condition through RD_PAUSE_IRQ.
 
-Use this in cci_i2c_write() to allow longer writes across the
-whole queue instead of a single command's payload, and raise
-max_write_len accordingly for every CCI revision that supports
-burst mode.
+Program CCI_I2C_Mm_RD_THRESHOLD to half the FIFO depth on hardware that
+supports RD_THRESHOLD and update the read path to drain the FIFO on
+each threshold interrupt until the final RD_DONE event is received.
 
-unlock/lock commands are required to ensure the commands for
-a given transfer are executed atomically.
+Older hardware revisions do not support RD_THRESHOLD, keep their read
+size limited to the FIFO depth and continue relying solely on RD_DONE
+for completion.
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Also emit a warning when RD_PAUSE_IRQ is observed, as FIFO backpressure
+is unexpected under normal conditions and may indicate that software is
+not draining the FIFO quickly enough.
+
 Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 ---
- drivers/i2c/busses/i2c-qcom-cci.c | 43 +++++++++++++++++++++++++++++++--------
- 1 file changed, 34 insertions(+), 9 deletions(-)
+ drivers/i2c/busses/i2c-qcom-cci.c | 257 ++++++++++++++++++++++++++++++++++----
+ 1 file changed, 230 insertions(+), 27 deletions(-)
 
 diff --git a/drivers/i2c/busses/i2c-qcom-cci.c b/drivers/i2c/busses/i2c-qcom-cci.c
-index 97827257697cbcfd7ddee94def4ad88bdbfd6acf..e7c8a3969319a6df95450074172d33c2ed9358a7 100644
+index ea5899073e3a276ea00ccad15b38ddc0b511a1b1..2139eec319dc9e223eb2989f5930ee496767e1c1 100644
 --- a/drivers/i2c/busses/i2c-qcom-cci.c
 +++ b/drivers/i2c/busses/i2c-qcom-cci.c
-@@ -83,18 +83,30 @@
+@@ -13,6 +13,7 @@
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
+ #include <linux/pm_opp.h>
++#include <linux/spinlock.h>
+ 
+ #define CCI_HW_VERSION				0x0
+ #define CCI_HW_VERSION_MAJOR_MASK		GENMASK(31, 28)
+@@ -37,6 +38,7 @@
+ 
+ #define CCI_I2C_Mm_READ_DATA(m)			(0x118 + 0x100 * (m))
+ #define CCI_I2C_Mm_READ_BUF_LEVEL(m)		(0x11c + 0x100 * (m))
++#define CCI_I2C_Mm_RD_THRESHOLD(m)		(0x120 + 0x100 * (m))
+ #define CCI_I2C_Mm_Qn_EXEC_WORD_CNT(m, n)	(0x300 + 0x200 * (m) + 0x100 * (n))
+ #define CCI_I2C_Mm_Qn_CUR_WORD_CNT(m, n)	(0x304 + 0x200 * (m) + 0x100 * (n))
+ #define CCI_I2C_Mm_Qn_CUR_CMD(m, n)		(0x308 + 0x200 * (m) + 0x100 * (n))
+@@ -59,6 +61,7 @@
+ #define CCI_IRQ_CLEAR_0				0xc08
+ #define CCI_IRQ_STATUS_0			0xc0c
+ #define CCI_IRQ_STATUS_0_I2C_M0_RD_DONE		BIT(0)
++#define CCI_IRQ_STATUS_0_I2C_M0_RD_UNDERFLOW	BIT(1)
+ #define CCI_IRQ_STATUS_0_I2C_M0_Q0_REPORT	BIT(4)
+ #define CCI_IRQ_STATUS_0_I2C_M0_Q0_UNDERFLOW	BIT(5)
+ #define CCI_IRQ_STATUS_0_I2C_M0_Q0_OVERFLOW	BIT(6)
+@@ -66,6 +69,7 @@
+ #define CCI_IRQ_STATUS_0_I2C_M0_Q1_UNDERFLOW	BIT(9)
+ #define CCI_IRQ_STATUS_0_I2C_M0_Q1_OVERFLOW	BIT(10)
+ #define CCI_IRQ_STATUS_0_I2C_M1_RD_DONE		BIT(12)
++#define CCI_IRQ_STATUS_0_I2C_M1_RD_UNDERFLOW	BIT(13)
+ #define CCI_IRQ_STATUS_0_I2C_M1_Q0_REPORT	BIT(16)
+ #define CCI_IRQ_STATUS_0_I2C_M1_Q0_UNDERFLOW	BIT(17)
+ #define CCI_IRQ_STATUS_0_I2C_M1_Q0_OVERFLOW	BIT(18)
+@@ -82,12 +86,27 @@
+ #define CCI_IRQ_STATUS_0_I2C_M0_ERROR		0x18000ee6
  #define CCI_IRQ_STATUS_0_I2C_M1_ERROR		0x60ee6000
  
- #define CCI_TIMEOUT	(msecs_to_jiffies(100))
-+#define CCI_XFER_TIMEOUT (msecs_to_jiffies(500)) /* Sized for the worst case */
++#define CCI_IRQ_MASK_1				0xc10
++#define CCI_IRQ_MASK_1_I2C_M0_RD_THRESHOLD	BIT(16)
++#define CCI_IRQ_MASK_1_I2C_M0_RD_PAUSE		BIT(17)
++#define CCI_IRQ_MASK_1_I2C_M1_RD_THRESHOLD	BIT(20)
++#define CCI_IRQ_MASK_1_I2C_M1_RD_PAUSE		BIT(21)
++#define CCI_IRQ_CLEAR_1				0xc14
++#define CCI_IRQ_STATUS_1			0xc18
++#define CCI_IRQ_STATUS_1_I2C_M0_RD_THRESHOLD	BIT(16)
++#define CCI_IRQ_STATUS_1_I2C_M0_RD_PAUSE	BIT(17)
++#define CCI_IRQ_STATUS_1_I2C_M1_RD_THRESHOLD	BIT(20)
++#define CCI_IRQ_STATUS_1_I2C_M1_RD_PAUSE	BIT(21)
 +
+ #define CCI_TIMEOUT	(msecs_to_jiffies(100))
+ #define CCI_XFER_TIMEOUT (msecs_to_jiffies(500)) /* Sized for the worst case */
+ 
  #define NUM_MASTERS	2
  #define NUM_QUEUES	2
  
- #define CCI_I2C_SET_PARAM	1
-+#define CCI_I2C_LOCK		6
-+#define CCI_I2C_UNLOCK		7
- #define CCI_I2C_REPORT		8
- #define CCI_I2C_WRITE		9
- #define CCI_I2C_READ		10
- 
-+#define CCI_I2C_REPORT_IRQ_EN	BIT(8)
++/* Masters whose waiter the interrupt handler has to wake up */
++#define CCI_WAKEUP_MASTER(m)	BIT(m)
 +
- #define CCI_I2C_WRITE_WC	3
-+#define CCI_I2C_WRITE_MAX_LEN	(CCI_I2C_WRITE_WC * sizeof(u32) - 1)
- #define CCI_I2C_WRITE_NWORDS(len) DIV_ROUND_UP((len) + 1, sizeof(u32))
-+#define CCI_I2C_WRITE_BURST	0xf
-+#define CCI_I2C_BURST_OVERHEAD	4 /* LOCK + SET_PARAM + UNLOCK + REPORT */
+ #define CCI_I2C_SET_PARAM	1
+ #define CCI_I2C_LOCK		6
+ #define CCI_I2C_UNLOCK		7
+@@ -111,6 +130,9 @@
+ /* The first and last bytes are reserved - not payload */
+ #define CCI_I2C_READ_MAX_LEN(fsize) ((fsize) - 2)
  
--#define CCI_I2C_REPORT_IRQ_EN	BIT(8)
-+/* Largest write that can be bursted through a queue of @qsize words */
-+#define CCI_I2C_BURST_MAX_LEN(qsize)					\
-+	(((qsize) - CCI_I2C_BURST_OVERHEAD) / CCI_I2C_WRITE_WC *	\
-+	 CCI_I2C_WRITE_MAX_LEN)
- 
++/* Unlimited read via threshold-irq support */
++#define CCI_I2C_READ_BURST_NOLIMIT 0
++
  enum {
  	I2C_MODE_STANDARD,
-@@ -436,7 +448,7 @@ static int cci_run_queue(struct cci *cci, u8 master, u8 queue)
- 	writel(val, cci->base + CCI_QUEUE_START);
+ 	I2C_MODE_FAST,
+@@ -148,6 +170,8 @@ struct cci_master {
+ 	u16 master;
+ 	u8 mode;
+ 	int status;
++	bool rd_done;
++	u32 rd_fifo_size;
+ 	struct completion irq_complete;
+ 	struct cci *cci;
+ };
+@@ -171,22 +195,81 @@ struct cci {
+ 	int nclocks;
+ 	struct clk *cci_clk;
+ 	struct cci_master master[NUM_MASTERS];
++	/*
++	 * Protects the IRQ clearing sequence, the IRQ mask read-modify-write
++	 * and the master state shared with the interrupt handler.
++	 */
++	spinlock_t irq_lock;
+ };
  
- 	if (!wait_for_completion_timeout(&cci->master[master].irq_complete,
--					 CCI_TIMEOUT)) {
-+					 CCI_XFER_TIMEOUT)) {
- 		dev_err(cci->dev, "master %d queue %d timeout\n",
- 			master, queue);
- 		cci_reset(cci);
-@@ -516,11 +528,11 @@ static int cci_i2c_read(struct cci *cci, u16 master,
++static bool cci_has_threshold_irq(const struct cci *cci)
++{
++	return cci->data->quirks.max_read_len == CCI_I2C_READ_BURST_NOLIMIT;
++}
++
++static void cci_set_rd_threshold_irq(struct cci *cci, u16 master, bool enable)
++{
++	u32 bits, val;
++
++	if (!cci_has_threshold_irq(cci))
++		return;
++
++	bits = master ? CCI_IRQ_MASK_1_I2C_M1_RD_THRESHOLD :
++			CCI_IRQ_MASK_1_I2C_M0_RD_THRESHOLD;
++
++	guard(spinlock_irqsave)(&cci->irq_lock);
++
++	/*
++	 * Drop any previous threshold event left over. The global clear
++	 * command applies to both clear registers, so zero CCI_IRQ_CLEAR_0
++	 * to make sure no CCI_IRQ_STATUS_0 event is dropped along the way.
++	 */
++	writel(0, cci->base + CCI_IRQ_CLEAR_0);
++	writel(bits, cci->base + CCI_IRQ_CLEAR_1);
++	writel(0x1, cci->base + CCI_IRQ_GLOBAL_CLEAR_CMD);
++
++	val = readl(cci->base + CCI_IRQ_MASK_1);
++	if (enable)
++		val |= bits;
++	else
++		val &= ~bits;
++
++	writel(val, cci->base + CCI_IRQ_MASK_1);
++}
++
+ static irqreturn_t cci_isr(int irq, void *dev)
+ {
+ 	struct cci *cci = dev;
+-	u32 val, reset = 0;
++	u32 wakeup = 0;
++	u32 val, val1 = 0, mask1 = 0, reset = 0;
+ 	int ret = IRQ_NONE;
++	unsigned int i;
++
++	guard(spinlock_irqsave)(&cci->irq_lock);
+ 
+ 	val = readl(cci->base + CCI_IRQ_STATUS_0);
+ 	writel(val, cci->base + CCI_IRQ_CLEAR_0);
++
++	if (cci_has_threshold_irq(cci)) {
++		val1 = readl(cci->base + CCI_IRQ_STATUS_1);
++		mask1 = readl(cci->base + CCI_IRQ_MASK_1);
++		writel(val1, cci->base + CCI_IRQ_CLEAR_1);
++
++		/* Ignore masked bits */
++		val1 &= mask1;
++
++		/* Mask the threshold IRQs until the read handler drains the FIFO */
++		mask1 &= ~(val1 & (CCI_IRQ_MASK_1_I2C_M0_RD_THRESHOLD |
++				   CCI_IRQ_MASK_1_I2C_M1_RD_THRESHOLD));
++		writel(mask1, cci->base + CCI_IRQ_MASK_1);
++	}
++
+ 	writel(0x1, cci->base + CCI_IRQ_GLOBAL_CLEAR_CMD);
+ 
+ 	if (val & CCI_IRQ_STATUS_0_RST_DONE_ACK) {
+-		complete(&cci->master[0].irq_complete);
++		wakeup |= CCI_WAKEUP_MASTER(0);
+ 		if (cci->master[1].master)
+-			complete(&cci->master[1].irq_complete);
++			wakeup |= CCI_WAKEUP_MASTER(1);
+ 		ret = IRQ_HANDLED;
+ 	}
+ 
+@@ -194,7 +277,8 @@ static irqreturn_t cci_isr(int irq, void *dev)
+ 			val & CCI_IRQ_STATUS_0_I2C_M0_Q0_REPORT ||
+ 			val & CCI_IRQ_STATUS_0_I2C_M0_Q1_REPORT) {
+ 		cci->master[0].status = 0;
+-		complete(&cci->master[0].irq_complete);
++		cci->master[0].rd_done = val & CCI_IRQ_STATUS_0_I2C_M0_RD_DONE;
++		wakeup |= CCI_WAKEUP_MASTER(0);
+ 		ret = IRQ_HANDLED;
+ 	}
+ 
+@@ -202,7 +286,28 @@ static irqreturn_t cci_isr(int irq, void *dev)
+ 			val & CCI_IRQ_STATUS_0_I2C_M1_Q0_REPORT ||
+ 			val & CCI_IRQ_STATUS_0_I2C_M1_Q1_REPORT) {
+ 		cci->master[1].status = 0;
+-		complete(&cci->master[1].irq_complete);
++		cci->master[1].rd_done = val & CCI_IRQ_STATUS_0_I2C_M1_RD_DONE;
++		wakeup |= CCI_WAKEUP_MASTER(1);
++		ret = IRQ_HANDLED;
++	}
++
++	if (val1 & CCI_IRQ_STATUS_1_I2C_M0_RD_THRESHOLD) {
++		wakeup |= CCI_WAKEUP_MASTER(0);
++		ret = IRQ_HANDLED;
++	}
++
++	if (val1 & CCI_IRQ_STATUS_1_I2C_M1_RD_THRESHOLD) {
++		wakeup |= CCI_WAKEUP_MASTER(1);
++		ret = IRQ_HANDLED;
++	}
++
++	if (val1 & CCI_IRQ_STATUS_1_I2C_M0_RD_PAUSE) {
++		dev_warn_ratelimited(cci->dev, "master 0 read paused (fifo full)\n");
++		ret = IRQ_HANDLED;
++	}
++
++	if (val1 & CCI_IRQ_STATUS_1_I2C_M1_RD_PAUSE) {
++		dev_warn_ratelimited(cci->dev, "master 1 read paused (fifo full)\n");
+ 		ret = IRQ_HANDLED;
+ 	}
+ 
+@@ -234,6 +339,8 @@ static irqreturn_t cci_isr(int irq, void *dev)
+ 			dev_warn_ratelimited(cci->dev, "master 0 queue 1 overflow\n");
+ 		if (val & CCI_IRQ_STATUS_0_I2C_M0_Q1_UNDERFLOW)
+ 			dev_warn_ratelimited(cci->dev, "master 0 queue 1 underflow\n");
++		if (val & CCI_IRQ_STATUS_0_I2C_M0_RD_UNDERFLOW)
++			dev_warn_ratelimited(cci->dev, "master 0 FIFO read underflow\n");
+ 
+ 		writel(CCI_HALT_REQ_I2C_M0_Q0Q1, cci->base + CCI_HALT_REQ);
+ 		ret = IRQ_HANDLED;
+@@ -254,11 +361,18 @@ static irqreturn_t cci_isr(int irq, void *dev)
+ 			dev_warn_ratelimited(cci->dev, "master 1 queue 1 overflow\n");
+ 		if (val & CCI_IRQ_STATUS_0_I2C_M1_Q1_UNDERFLOW)
+ 			dev_warn_ratelimited(cci->dev, "master 1 queue 1 underflow\n");
++		if (val & CCI_IRQ_STATUS_0_I2C_M1_RD_UNDERFLOW)
++			dev_warn_ratelimited(cci->dev, "master 1 FIFO read underflow\n");
+ 
+ 		writel(CCI_HALT_REQ_I2C_M1_Q0Q1, cci->base + CCI_HALT_REQ);
+ 		ret = IRQ_HANDLED;
+ 	}
+ 
++	/* Signal the waiters last, once master states have been fully updated */
++	for (i = 0; i < NUM_MASTERS; i++)
++		if (wakeup & CCI_WAKEUP_MASTER(i))
++			complete(&cci->master[i].irq_complete);
++
+ 	return ret;
+ }
+ 
+@@ -388,6 +502,17 @@ static int cci_init(struct cci *cci)
+ 
+ 	writel(val, cci->base + CCI_IRQ_MASK_0);
+ 
++	val = 0;
++
++	if (cci_has_threshold_irq(cci))
++		val |= CCI_IRQ_MASK_1_I2C_M0_RD_PAUSE | CCI_IRQ_MASK_1_I2C_M1_RD_PAUSE;
++
++	if (val) {
++		/* Serialize against the read-modify-write users of the mask */
++		scoped_guard(spinlock_irqsave, &cci->irq_lock)
++			writel(val, cci->base + CCI_IRQ_MASK_1);
++	}
++
+ 	for (i = 0; i < cci->num_masters; i++) {
+ 		int mode = cci->master[i].mode;
+ 		const struct hw_params *hw;
+@@ -416,6 +541,21 @@ static int cci_init(struct cci *cci)
+ 
+ 		val = CCI_I2C_MISC_CTL_SCL_STRETCH_EN | hw->trdhld << 4 | hw->tsp;
+ 		writel(val, cci->base + CCI_I2C_Mm_MISC_CTL(i));
++
++		if (cci_has_threshold_irq(cci)) {
++			/* Hardware supporting the RD_THRESHOLD interrupt provides a minimum FIFO
++			 * depth of 64 words, with the threshold reset to the full FIFO size by
++			 * default.
++			 */
++			if (!cci->master[i].rd_fifo_size) {
++				val = readl(cci->base + CCI_I2C_Mm_RD_THRESHOLD(i));
++				cci->master[i].rd_fifo_size = max_t(u32, val, 64);
++			}
++
++			/* Configure the threshold to half the FIFO depth */
++			writel(cci->master[i].rd_fifo_size / 2,
++			       cci->base + CCI_I2C_Mm_RD_THRESHOLD(i));
++		}
+ 	}
+ 
  	return 0;
+@@ -478,12 +618,24 @@ static int cci_validate_queue(struct cci *cci, u8 master, u8 queue)
+ 	return cci_run_queue(cci, master, queue);
  }
  
--static void cci_i2c_load_write(u8 *buf, u16 len, void __iomem *loadq)
-+static void cci_i2c_load_write(void __iomem *loadq, u8 *buf, u16 len, bool burst)
- {
- 	u32 cmd[CCI_I2C_WRITE_WC] = { };
- 
--	cmd[0] = CCI_I2C_WRITE | len << 4;
-+	cmd[0] = CCI_I2C_WRITE | (burst ? CCI_I2C_WRITE_BURST : len) << 4;
- 	memcpy((u8 *)cmd + 1, buf, len);
- 	iowrite32_rep(loadq, cmd, CCI_I2C_WRITE_NWORDS(len));
- }
-@@ -529,6 +541,7 @@ static int cci_i2c_write(struct cci *cci, u16 master,
- 			 u16 addr, u8 *buf, u16 len)
- {
- 	void __iomem *loadq = cci->base + CCI_I2C_Mm_Qn_LOAD_DATA(master, QUEUE_0);
-+	bool burst = len > CCI_I2C_WRITE_MAX_LEN;
- 	int ret;
- 	u32 val;
- 
-@@ -546,10 +559,22 @@ static int cci_i2c_write(struct cci *cci, u16 master,
- 	if (ret < 0)
- 		return ret;
- 
-+	if (burst)
-+		writel(CCI_I2C_LOCK, loadq);
++static void cci_clear_status(struct cci *cci, u16 master)
++{
++	guard(spinlock_irqsave)(&cci->irq_lock);
 +
- 	val = CCI_I2C_SET_PARAM | (addr & 0x7f) << 4;
- 	writel(val, loadq);
++	cci->master[master].status = 0;
++	cci->master[master].rd_done = false;
++}
++
+ static int cci_i2c_read(struct cci *cci, u16 master,
+ 			u16 addr, u8 *buf, u16 len)
+ {
+-	u32 val, words_read, words_exp;
++	u32 val, words_read, words_left;
+ 	u8 queue = QUEUE_1;
+ 	int i, index = 0, ret;
++	bool done;
++
++	/* The payload is prefixed by the slave ID echo byte */
++	words_left = len / 4 + 1;
  
--	cci_i2c_load_write(buf, len, loadq);
+ 	/*
+ 	 * Call validate queue to make sure queue is empty before starting.
+@@ -499,30 +651,79 @@ static int cci_i2c_read(struct cci *cci, u16 master,
+ 	val = CCI_I2C_READ | len << 4;
+ 	writel(val, cci->base + CCI_I2C_Mm_Qn_LOAD_DATA(master, queue));
+ 
+-	ret = cci_run_queue(cci, master, queue);
+-	if (ret < 0)
+-		return ret;
++	val = readl(cci->base + CCI_I2C_Mm_Qn_CUR_WORD_CNT(master, queue));
++	writel(val, cci->base + CCI_I2C_Mm_Qn_EXEC_WORD_CNT(master, queue));
+ 
+-	words_read = readl(cci->base + CCI_I2C_Mm_READ_BUF_LEVEL(master));
+-	words_exp = len / 4 + 1;
+-	if (words_read != words_exp) {
+-		dev_err(cci->dev, "words read = %d, words expected = %d\n",
+-			words_read, words_exp);
+-		return -EIO;
+-	}
++	/* Clear the state left by the queue validation before arming the read */
++	cci_clear_status(cci, master);
++	reinit_completion(&cci->master[master].irq_complete);
+ 
+-	/* The first byte of the read is the slave ID echo, not payload */
+-	val = readl_relaxed(cci->base + CCI_I2C_Mm_READ_DATA(master));
+-	for (i = 1; i < 4 && index < len; i++)
+-		buf[index++] = (val >> (i * 8)) & 0xff;
++	cci_set_rd_threshold_irq(cci, master, true);
+ 
+-	while (--words_read) {
+-		val = readl_relaxed(cci->base + CCI_I2C_Mm_READ_DATA(master));
+-		for (i = 0; i < 4 && index < len; i++)
+-			buf[index++] = (val >> (i * 8)) & 0xff;
++	val = BIT(master * 2 + queue);
++	writel(val, cci->base + CCI_QUEUE_START);
++
++	/*
++	 * Hardware supporting RD_THRESHOLD can handle reads larger than the FIFO size.
++	 * The FIFO is drained each time an RD_THRESHOLD interrupt is received, until
++	 * the final RD_DONE interrupt completes the transfer.
++	 * On hardware lacking RD_THRESHOLD support, reads are limited to the FIFO
++	 * size and only one completion (RD_DONE interrupt) is expected.
++	 */
 +	do {
-+		u16 to_write = min_t(u16, len, CCI_I2C_WRITE_MAX_LEN);
++		/*
++		 * Only wait when the FIFO has nothing to pick up. Once the
++		 * expected payload has been drained, wait for RD_DONE anyway,
++		 * so the transfer is never left in flight on return.
++		 */
++		if ((!words_left ||
++		     !readl(cci->base + CCI_I2C_Mm_READ_BUF_LEVEL(master))) &&
++		    !wait_for_completion_timeout(&cci->master[master].irq_complete,
++						 CCI_XFER_TIMEOUT)) {
++			dev_err(cci->dev, "master %d queue %d read timeout\n",
++				master, queue);
++			cci_reset(cci);
++			ret = -ETIMEDOUT;
++			goto out;
++		}
 +
-+		len -= to_write;
-+		cci_i2c_load_write(loadq, buf, to_write, len > 0);
-+		buf += to_write;
-+	} while (len);
++		scoped_guard(spinlock_irqsave, &cci->irq_lock) {
++			ret = cci->master[master].status;
++			done = cci->master[master].rd_done;
++		}
 +
-+	if (burst)
-+		writel(CCI_I2C_UNLOCK, loadq);
++		if (ret)
++			goto out;
++
++		/* Ensure read-done is retrieved before we read the FIFO.*/
++		rmb();
++
++		words_read = readl(cci->base + CCI_I2C_Mm_READ_BUF_LEVEL(master));
++		words_read = min(words_read, words_left);
++		words_left -= words_read;
++
++		while (words_read--) {
++			val = readl_relaxed(cci->base + CCI_I2C_Mm_READ_DATA(master));
++			/* The first byte of the read is the slave ID echo, not payload */
++			for (i = (index == 0) ? 1 : 0; i < 4 && index < len; i++)
++				buf[index++] = (val >> (i * 8)) & 0xff;
++		}
++
++		if (!done && words_left)
++			cci_set_rd_threshold_irq(cci, master, true);
++	} while (!done);
++
++	ret = 0;
++	if (index != len) {
++		dev_err(cci->dev, "bytes read = %d, bytes expected = %d\n",
++			index, len);
++		ret = -EIO;
+ 	}
  
- 	val = CCI_I2C_REPORT | CCI_I2C_REPORT_IRQ_EN;
- 	writel(val, loadq);
-@@ -719,7 +744,7 @@ static const struct cci_data cci_hw_catalog[] = {
- 		.max_mode = I2C_MODE_FAST_PLUS,
- 		.queue_size = { 64, 16 },
- 		.quirks = {
--			.max_write_len = 11,
-+			.max_write_len = CCI_I2C_BURST_MAX_LEN(64),
- 			.max_read_len = 12,
- 		},
- 	},
-@@ -728,7 +753,7 @@ static const struct cci_data cci_hw_catalog[] = {
- 		.max_mode = I2C_MODE_FAST_PLUS,
+-	return 0;
++out:
++	cci_set_rd_threshold_irq(cci, master, false);
++
++	return ret;
+ }
+ 
+ static void cci_i2c_load_write(void __iomem *loadq, u8 *buf, u16 len, bool burst)
+@@ -760,7 +961,7 @@ static const struct cci_data cci_hw_catalog[] = {
  		.queue_size = { 128, 32 },
  		.quirks = {
--			.max_write_len = 11,
-+			.max_write_len = CCI_I2C_BURST_MAX_LEN(128),
- 			.max_read_len = 12,
+ 			.max_write_len = CCI_I2C_BURST_MAX_LEN(128),
+-			.max_read_len = CCI_I2C_READ_MAX_LEN(256),
++			.max_read_len = CCI_I2C_READ_BURST_NOLIMIT,
  		},
  	},
-@@ -737,7 +762,7 @@ static const struct cci_data cci_hw_catalog[] = {
- 		.max_mode = I2C_MODE_FAST_PLUS,
- 		.queue_size = { 128, 32 },
- 		.quirks = {
--			.max_write_len = 11,
-+			.max_write_len = CCI_I2C_BURST_MAX_LEN(128),
- 			.max_read_len = 12,
- 		},
- 	},
-@@ -746,7 +771,7 @@ static const struct cci_data cci_hw_catalog[] = {
- 		.max_mode = I2C_MODE_FAST_PLUS,
+ 	{
+@@ -769,7 +970,7 @@ static const struct cci_data cci_hw_catalog[] = {
  		.queue_size = { 1024, 32 },
  		.quirks = {
--			.max_write_len = 11,
-+			.max_write_len = CCI_I2C_BURST_MAX_LEN(1024),
- 			.max_read_len = 12,
+ 			.max_write_len = CCI_I2C_BURST_MAX_LEN(1024),
+-			.max_read_len = CCI_I2C_READ_MAX_LEN(256),
++			.max_read_len = CCI_I2C_READ_BURST_NOLIMIT,
  		},
  	},
+ };
+@@ -815,6 +1016,8 @@ static int cci_probe(struct platform_device *pdev)
+ 	cci->dev = dev;
+ 	platform_set_drvdata(pdev, cci);
+ 
++	spin_lock_init(&cci->irq_lock);
++
+ 	for_each_available_child_of_node_scoped(dev->of_node, child) {
+ 		struct cci_master *master;
+ 		u32 idx;
 
 -- 
 2.34.1
