@@ -1,75 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636331;
-	b=JEu5WBcoKYPJBxehQqoscNxgfnpddbWMBcGTLLSSr/5aB+mJqY3rJW72av83DzBFKgWR
-	 dZJT/tjAUWyNjNrWenU6EjE/9mcw6143zOLbC6+CK2p+iQeyQJrPyyQqDAAIJlik9L59E
-	 MBLCKPKWxIf3Brfkt1ZPQTjaRZFmmL4iooBBxWklDzmX8KQ+psZBqb7tbXVXjeREMho6j
-	 rXgRgTOfMXpNYZ1vaOBEw210h0bncta84yF5qO+pPg/zlxpFkcy8x+4JLNFlPv9OQhLLk
-	 3zWOmfOoMmtcQDE7ktBRjprRzmGsWxBZavpgWUdIn8wV0UiC5s+iYzGeT2f7hNhsECA==
+	t=1796636409;
+	b=TkQXZ8imnOP45eWKfae/J/3skk4s5njUmHmUUaIT6X9/0qH0StoPro4V0vLiwhxOYyfu
+	 hPO6glMWwBLgaJYi+lE6AbQ90aAwruRSVPZ/3alF/UQRdS1/iYk5xmzhFpWGkYREDQ1dW
+	 Yv5Bmd/+bzLoB79lQ2YGe2y4ERhOvynliEy7hBQ3TodV4vFjBmzfHficjIPA8eeBPCXZr
+	 G8TotIfrIrKbqXu03AWXWgq45ulY5dmfmrEKNXaN7r9Ye2xLJInPKFl9JXo9sWhvZuhZP
+	 Hsc7gL9yJI1gF8/dxlkXxGx3eGtZPNGc5/lq92C2w2InRRpRe0n3EPYOnKeJyOyALZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636331;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
-	 X-QCInternal:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=ZJrt/l6KcYOoH9DUHgbILdJh+sZrnHI/5EKDNNd6V5s=;
-	b=mIwTBxNfW0HCblShZXd8fP8A+l7tFnwMBrBGu23J0u39bwKZ29cpvgwgw5mIoTyV6GkP
-	 j1sBHjwxd9jObu75SAArgWZEY4olNtWPv+V5VmTxd4TxEwXAswgWe7pcbuAD5rRFiq4lr
-	 t5SvPgM40To+OuPZHYZaA2LKT6RhYvoJ4NFFfr1blHyALoRF79jIdNX2H4UdbKKAXBPzG
-	 HmbPWQaQtr9I/CC1NFkVJPqxqQyzw25z+R5Lr7NiKfClBBvVxuxm1xwuktNyWGy/chNHo
-	 R05LewTgXPFR6PdaUm41m7bszzFgt9PRtsZ3wjgzEoN5Zdna4JHhWNEf+rq5isfObZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636409;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=kWpZYv2smG1HOBHVU6lGyzmPCPAsAoLiCUWVCTD280U=;
+	b=jv6+L9IGikcGSNDT1rSWmQ/qekOLEtknebHXgmQP97X+xv8UyEvGVQfyCzlaI49CZYGo
+	 YMoVQP7JT+5hoDEhhrTeA48FsnVZPgdRgJRgCMWszEa4i6WQWcl8X7vEuV2x2PToSArrG
+	 e6bIHywzsSrcx38u5gNzOepVCCE+NJKwTT34Ozz+nMOoAQSs6+MWqtXVe11JotS/nQZhG
+	 z157pH+fI8Dbh4qsalgc1N7jGrLyZ3oYgPi+QOkYxO6/6+70mJhf9ETZAFjLTk4JsnK7u
+	 PS8wFS2LX2JDf8uSICl4zs2XnVW7zs0Uyur3au6/BMuGYq6EeD9YJe/BvK/Ee3WHkPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Q+pSnKSS;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G1vrk00r;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B33E7606A31D;
-	Mon,  7 Dec 2026 09:38:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B33E7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6C0F606A31D;
+	Mon,  7 Dec 2026 09:40:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Q+pSnKSS
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76k0h1904282;
-	Mon, 7 Dec 2026 09:38:47 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=ZJrt/l6KcYOoH9DUHgbILdJh+sZrnHI/5EK
-	DNNd6V5s=; b=Q+pSnKSSz4E6bfhO9d1GoUOqSCHwl/nP/Ln4lKZyYimRs+x7wZP
-	4uQWUeP99lqQCF3FL+J2rNecv4L/r20+biy1Ap3o2jvLT3WiKno+UfqaYvXhl2ro
-	Fbjf/ga2usHpbGg0/lIBXvBS7TO1WhYuCh9N6gI/61ZhwXKrHK/2s1lVt39gFlOy
-	djqDY8S0A7RTBVqosVlcF2JEFECr2uwzz8lxRt67ZZf1LCPLThkt7utgbeoOWOvR
-	sGCl5zLxH9tzEoovUsEstaVHArSiFzVA5c8vNPb8B5LrUUXVCgSrMlx9C9Mwzr9T
-	YSmJaWtuT6YgYV9ID2lfc4Orv47qAVjqhUA==
-Received: from apblrppmta02.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbnvxubq-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 09:38:47 +0000 (GMT)
-Received: from pps.filterd (apblrppmta02.qualcomm.com [127.0.0.1])
-	by APBLRPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B79Xo1Z670931;
-	Mon, 7 Dec 2026 09:33:50 GMT
-Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-pussin-hyd.qualcomm.com [10.147.247.182])
-	by APBLRPPMTA02.qualcomm.com (PPS) with ESMTPS id 6B79Xnbj670925
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 09:33:50 +0000 (GMT)
-Received: by hu-devc-hyd-u22-c.qualcomm.com (Postfix, from userid 4706513)
-	id D73DF655; Mon,  7 Dec 2026 15:03:49 +0530 (+0530)
-From: Pushpendra Singh <pushpendra.singh@oss.qualcomm.com>
-To: krzk@kernel.org
-Cc: andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Pushpendra Singh <pushpendra.singh@oss.qualcomm.com>
-Subject: [PATCH v6] devfreq: qcom: bwmon: Reduce zone1 threshold count to 3
-Date: Mon,  7 Dec 2026 15:03:48 +0530
-Message-Id: <20261207093348.2764152-1-pushpendra.singh@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G1vrk00r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A93F1F0093B;
+	Mon,  7 Dec 2026 09:40:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796636408;
+	bh=kWpZYv2smG1HOBHVU6lGyzmPCPAsAoLiCUWVCTD280U=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=G1vrk00riwQwmCEjeE592Fb6lDt768X1JvYUjfk0FkrN283SHVugXrINE3yL6+ST/
+	 DYlE3icz1xBIJgGbdBsdqjAOFm6U/dAvvORiwWoQiOhLSROoiTA/nrSFSectOIeY3S
+	 63dhIdvhs+Pm9mPsP9KyqkvpLtcdzjsc8ThpAiWQpApMhDOLALY2kR9kYSEFxWy+vC
+	 1lb4P4CSnVO8fueg/1Qa7SWrnWL1WtpqRkTKjGUniJpWb6rkdKr/Km6LnIJIZjxbxf
+	 jetX3/G2yfqGP0NMe9NN5n8STlVMy4p0ltL9PEeBvZgwnCsCNVMon1bpcNtOwL5v67
+	 mzu8aTLqkTmFg==
+Message-ID: <4998cbee-3977-4bca-a958-7d644b6dd31d@kernel.org>
+Date: Mon, 7 Dec 2026 10:40:03 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -79,117 +51,89 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Proofpoint-GUID: 6O3XkntUVqS2uZr4qDtvBk-mvisJyGXG
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyOCBTYWx0ZWRfXwaTJ/HTUzjOD
- oz+42uCT1RFHAXGLd4js4RfamH0N/7f1baryth4A80Q/rxiti1MpEZU26MM+Py1uI69Xmw4Rbo/
- Hoy8zIFXKqfcGVn3Uig4em8zu6oqOy534huDOuiUF3poP4OmE8TD5x6KZsCXIjwbQbhFIk+GLMh
- Cs8F6Jccor4mp+b/1VfUf3Ts89B4H1rC4zl8P/eaW8omPh+DkwGKe/vNDdJTN4MksBGqGCV0Lsu
- j47upPAwFsJajHi3H9azWbp4i7S/LUgkV9t1+f0fS2B/JjigTZTB/FfV+7ZUjC5v4kC6E0RKXX/
- GY5jXovFBuFhg6jTlz+3cmZEQtotFxNtEPCr/whte6EwiBAWB6Sf8iWkUNVQAq6eKQ7KBbFaGKE
- MM9y7b1ckkJizsvaZp4azPiwQyN7vWomqNjOzgJgGTnC4/klG897kw/Ji1I8HLLn691uOifvexT
- /ITzotWqQQs9Xnfxzmg==
-X-Authority-Analysis: v=2.4 cv=N5e8hG9B c=1 sm=1 tr=0 ts=6b167ea7 cx=c_pps
- a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=COk6AnOGAAAA:8
- a=4sdLLlmQ8mJc9YImkEQA:9 a=TjNXssC_j7lpFel5tvFf:22
-X-Proofpoint-ORIG-GUID: 6O3XkntUVqS2uZr4qDtvBk-mvisJyGXG
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyOCBTYWx0ZWRfX77u5jgVx3uoH
- XsY5Dc8McLRLDlelt2l+e/FdUEzRppkxfd7BwXymakV/wFNOzxeOvOuh3/YstGBQltAMUICdsmU
- eEaUtKCWiWQLHg5VNy+A30XLduE/v9I=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
- priorityscore=1501 spamscore=0 malwarescore=0 bulkscore=0 clxscore=1015
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070028
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6] devfreq: qcom: bwmon: Reduce zone1 threshold count to
+ 3
+To: Pushpendra Singh <pushpendra.singh@oss.qualcomm.com>
+Cc: andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261207093348.2764152-1-pushpendra.singh@oss.qualcomm.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261207093348.2764152-1-pushpendra.singh@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Reduce zone1_thres_count from 16 to 3 to allow BWMON to lower the bus
-vote after three sampling windows instead of waiting for 16. With the
-current sampling interval, 16 windows correspond to roughly 64 ms,
-which delays downscaling and keeps the bus at a higher vote longer than
-necessary for workloads with rapidly changing bandwidth requirements.
+On 07/12/2026 10:33, Pushpendra Singh wrote:
+> Reduce zone1_thres_count from 16 to 3 to allow BWMON to lower the bus
+> vote after three sampling windows instead of waiting for 16. With the
+> current sampling interval, 16 windows correspond to roughly 64 ms,
+> which delays downscaling and keeps the bus at a higher vote longer than
+> necessary for workloads with rapidly changing bandwidth requirements.
+> 
+> Power and performance were evaluated on SC8480XP (Glymur) using a
+> v7.3-rc5 based kernel, comparing zone1_thres_count values of 16 and 3.
+> with the following results::
+> 
+> Usecase                         zone1_cnt=16    zone1_cnt=3       Delta
+> YouTube streaming (power)       4126.49 mW      3991.30 mW      -3.28%
+> Google Meet audio (power)       3058.79 mW      2929.73 mW      -4.22%
+> Speedometer 3.1(perf)           25.8            26.5            +2.7%
+> Geekbench 6.5 ST(perf)          3907            3905            -0.1%
+> Geekbench 6.5 MT(perf)          18636           18680           +0.2%
+> 
+> The reduced threshold therefore allows BWMON to react sooner to falling
+> bandwidth demand, providing measurable power savings in the tested
+> workloads without a meaningful performance regression.
+> 
+> Signed-off-by: Pushpendra Singh <pushpendra.singh@oss.qualcomm.com>
+> ---
+> 
 
-Power and performance were evaluated on SC8480XP (Glymur) using a
-v7.3-rc5 based kernel, comparing zone1_thres_count values of 16 and 3.
-with the following results::
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Usecase                         zone1_cnt=16    zone1_cnt=3       Delta
-YouTube streaming (power)       4126.49 mW      3991.30 mW      -3.28%
-Google Meet audio (power)       3058.79 mW      2929.73 mW      -4.22%
-Speedometer 3.1(perf)           25.8            26.5            +2.7%
-Geekbench 6.5 ST(perf)          3907            3905            -0.1%
-Geekbench 6.5 MT(perf)          18636           18680           +0.2%
-
-The reduced threshold therefore allows BWMON to react sooner to falling
-bandwidth demand, providing measurable power savings in the tested
-workloads without a meaningful performance regression.
-
-Signed-off-by: Pushpendra Singh <pushpendra.singh@oss.qualcomm.com>
----
-
-Changes in v6:
-- Added the missing changelog separator
-- Link to v5:
-  https://lore.kernel.org/lkml/99c3b96a-e7f5-43a7-a682-49c16459a957@kernel.org/
-
-Changes in v5:
-- Update the commit message to specify the target used for validation.
-- Link to v4:
-  https://lore.kernel.org/all/4edb20e7-d0fe-4963-a20a-e5acbaf13f63@oss.qualcomm.com/
-
-Changes in v4:
-- Rework the commit message to clarify why reducing zone1_thres_count
-  improves BWMON downscaling responsiveness.
-- Clarify the empirical selection of 3 compared with lower and higher
-  threshold values.
-- Add power and performance measurements comparing zone1_thres_count=16
-  and zone1_thres_count=3.
-- Link to V3 :
-  https://lore.kernel.org/lkml/14d9e262-c3e6-41b4-a408-3d12185b0d48@oss.qualcomm.com/
-
-Chages in v3:
-- Update commit message
-- Link to v2:
-  https://lore.kernel.org/lkml/d72182bc-f8d4-4314-b2f1-c9242618eb67@quicinc.com/
-
-Changes in v2:
-- Update commit message
-- Link to v1:
-  https://lore.kernel.org/lkml/463eb7c8-00fc-4441-91d1-6e48f6b052c8@quicinc.com
----
- drivers/soc/qcom/icc-bwmon.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/soc/qcom/icc-bwmon.c b/drivers/soc/qcom/icc-bwmon.c
-index 1ee9f5ce35cd..4cf1bf30d6d2 100644
---- a/drivers/soc/qcom/icc-bwmon.c
-+++ b/drivers/soc/qcom/icc-bwmon.c
-@@ -830,7 +830,7 @@ static const struct icc_bwmon_data msm8998_bwmon_data = {
- static const struct icc_bwmon_data sdm845_cpu_bwmon_data = {
- 	.sample_ms = 4,
- 	.count_unit_kb = 64,
--	.zone1_thres_count = 16,
-+	.zone1_thres_count = 3,
- 	.zone3_thres_count = 1,
- 	.quirks = BWMON_HAS_GLOBAL_IRQ,
- 	.regmap_fields = sdm845_cpu_bwmon_reg_fields,
-@@ -849,7 +849,7 @@ static const struct icc_bwmon_data sdm845_llcc_bwmon_data = {
- static const struct icc_bwmon_data sc7280_llcc_bwmon_data = {
- 	.sample_ms = 4,
- 	.count_unit_kb = 64,
--	.zone1_thres_count = 16,
-+	.zone1_thres_count = 3,
- 	.zone3_thres_count = 1,
- 	.quirks = BWMON_NEEDS_FORCE_CLEAR,
- 	.regmap_fields = sdm845_llcc_bwmon_reg_fields,
--- 
-2.34.1
-
+Best regards,
+Krzysztof
