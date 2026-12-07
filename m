@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796649512;
-	b=F8hSFsA9h9Nry3Q/xRvj1uVcnIXuqkv1k5F46PeJY82PS1R7dEN1Eusdd/uurwiWM55x
-	 YSNekoYPm7/4H1TlQuncFobINjWWe6c6RGKTi4dYX25eUrfaT0NeRPiwCAPdfzw1LO37s
-	 Z+NGLE3NbqLHDBZlAdK0hVKfom/xzEnbwEhvfg3TIJMcCoWkVzroNQoSW1cwFaBvW4Rc/
-	 iP74w7on0+nI1z4bdDxyf+gS0ePNqsnfeV7ggkanMuVVkEbmivhVnhiDQWVv1T+zLZufg
-	 bIuez8k78VuCc6OvhSniFxyziP71hGapiclNk0p603/ODF1b4DTTflqUvIUzM6XItmA==
+	t=1796649532;
+	b=vZ4fbVX6JcmcjssGgdviSI66JNDrRmZ3j0j+lKvORdHKDpY5uobrxWf/oRSraG/LqEFX
+	 DHHiWZmSQCLaHuFeD+uZHhoTmpsdAOl5lgYHvN+/IRkpbP/0rj0acZ8oiTz7ZnBnsfJdg
+	 H8YTpiV0dcai5ldeA+GqDlDQ8WSmKURAYiQN6eok0L25/Ftkyy79IrHcHAfMJ+jk+IFcS
+	 KRLub7gDs6POXFkKWotor29YENGJa54n4YqIWMBqtiwesze4OZFCVHXF1yHlrVTky21tD
+	 zhJbn2iEzLcdLsZgvcN8iFVIHMALZuSbYVjBfbF1uZGkLgINLmqCF4TuT+MticuPM/Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649512;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=9OziKzl67HGDX1Jv4vWoEQAhDmzg+/Ami4KDqmVtkTQ=;
-	b=wj63dc3GTe1OCnGBHoZkCN/Ny9o7ZqaQP+cxLnbTc1K7GjBivEkCi3DMoHHDK9VolrKe
-	 o5pbAF20fLt54OIgVCwZsMa2iX2M9SEiqLkl1Y8jJnNgim2Tm3vJhluKzEnctyFuTH0zL
-	 MkXZSh8HCFjXfzv1a4V5HsE7xtzFcddpitPVn3MvmeD6J/6i2oaERWbZrbcF0LwhEm9LS
-	 jqx5adOJYAagqGWBOP+IvPIkU05gi9qx4MkFvBdyGupoE7SRHcF061SjNOsiKRJRwWl8A
-	 qrrWvOQk1WutfrsX5ryDH3bR/ItFlmKVN1BO/ckfGnrW0k4xZUDWnL5xFc1w0kQgpnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649532;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Ua/N8RgxdTsbvk1TUSDzlhmZeaJ1jbpDiG9YxnHcOAI=;
+	b=rrUgin5RBC0qgij/xN6lQRpLdUi5Ge1aqSrskXn/7MfeWmhe6qWYWx9d5YqXCcfFYAdJ
+	 rrqPiBSPzTSjoh5zv6zxEw6aIIGUbd51hGsdm1hx+dIlvC9YqVmIvzsgG39Fnf93SVArh
+	 p6OLenH3aB5lJ0ncHMJLvA1oSUAu3TlKeRNO5vBQcltG8P/p26CCaWN5uIiF7GjE5YZLi
+	 K60VeEygvLmhuRPpkUgxDAiciUBXDxjySD/nTFU14sc4yQgEokIK0Bo6yrJ6JapbYIV+S
+	 /Mo1sjjqVJdm1kiJnYoiVZkXY2aE7qO1vg4z5I8VNGM52pNQ9vMiaMj60Kt+BSyLWVw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m+usJ2tG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VR+HoNCv;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7E2F606A322;
-	Mon,  7 Dec 2026 13:18:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88A49606A322;
+	Mon,  7 Dec 2026 13:18:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m+usJ2tG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VR+HoNCv
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796649512;
-	b=RgwzGdT82TOONXBiMPZOWUh3axICsDPSaFn2QqTAe74U6xm1qOJYplE2+kD3a0x820Vi
-	 pXqdNyg8eckjE8nxsfamabI7056tx6dBYF5nj+1dpphPaqriNybSfDnwZjFLDmxmmXDoY
-	 9Ni43r0kbyttYvrCJSLwL8GJnaSKtmtlRFOeYgk3EH0ojOo+QX8k5MedYIAnI9kMo2xp1
-	 IjfaojpoXvBu9hGuxzXniK3SAFzsukaZ2pQLIOFCdj1CHGXrkTCXyWUO4xfFqCURvnQ0F
-	 66MO8xYqnZchGefuYi+nK/N+RNKVc7KnHWW7PNGlIdYg1+jf2H/Th5QvOvtQSNq5+ag==
+	t=1796649532;
+	b=snPkNQ8TnWRICvc0agAi4fi7Tp7vOTl7fwcavGT9MGgcxir9zbRKgiVkUbxBoDsZzE9t
+	 AeKhd2gf5dB/WmOb+8H0c4pD4RaTQzA6RJzVcBITj6BhbN+neQJo/k/S5zgIRLPuOw9Xs
+	 OBjb6QJSjFbSGrCBCY4SnKip3QdOXwzPe1WWqDJ3T4vc6t24NeoYKPwb5JbDLuXrZSI1T
+	 QONEaTvOsyO/uhjEZbeU6fcAKMMSC77mOxt7FdebKugoaD9FDv4Ng/dhRCUlZk2BuJ1i1
+	 A+g7Zpz6Zg4tSz4jBKbjpxEM6LU1++yDTYKdKfA+anueiTBXIos1xqbupGqNJk8XGkw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796649512;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=9OziKzl67HGDX1Jv4vWoEQAhDmzg+/Ami4KDqmVtkTQ=;
-	b=2Zbv7oYh2aN0F9WufQVBFjlKfBdmNCiOwLK2Ku9gHvwIbeM59BkeRMSHq9WV61Bpi0fB
-	 RAaZ/5JjQ8Ap+P43XAOBSjvFYtQkRb+7cXhJFYd+tx7bLp68Nj/IHywdsCP05diZZ5k1G
-	 v3W+RplH7vPEAXN0oqADbD0HaKZ7eVnGWeaD+QOUwmPSE8ybFTJZgefaq3Ba5BrvqyxcK
-	 JDbGuexU73Rct0FOBNlHRKwWacpWbcHLZ2HJR6Xel1QCv1MzJRk+ZezmVZtK9HqCA5O3C
-	 eG0++PNZiXLM+HR7P3HyesLkfwZ+1vh1zoKwMc09lU3ZX0C5DiAdOIUfj86W29UVqYg==
+	c=relaxed/relaxed; t=1796649532;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Ua/N8RgxdTsbvk1TUSDzlhmZeaJ1jbpDiG9YxnHcOAI=;
+	b=vx2zx3iQY10BRmIkcqxSskv3H4CWmF2noyxGPMfNflXd7Hqyudw7nBGSr41m1gy+Ji6E
+	 2Jv4/ess/84DY2fgl+RiFxWK9bwa7Acwbo1BPGxZRqK7hYlBJlLmDjTUvOQG7cAaHkEgm
+	 M+vb2GFxMIRTyDZdHK8H7vsD24WnkNkBKC0CyEYP3JYTXJYIR890+rRGYZCqq52Gyht3r
+	 Rua3Nzgvg+fn/4pI+H0yhQLvMJ8IUC/95vT5/NHDNLW7mgGxc2ZUbT/CzkLWyIrr2IJsf
+	 4c2AwwyJez2gI1FAaZM45gaThbnEG9tl5GX2OvWFkvJR25U6YQ28/EqDbFIzfIauGHg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D28A01F00936;
-	Mon,  7 Dec 2026 13:18:31 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id BBB161F0093B;
+	Mon,  7 Dec 2026 13:18:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796649512;
-	bh=9OziKzl67HGDX1Jv4vWoEQAhDmzg+/Ami4KDqmVtkTQ=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=m+usJ2tGioLhFthHDHDUqScoiH3TA7lwbxuxlyh920eMF0NOfPodNWgfd7cO9eleL
-	 bgfR1aik1vsIUNocYUg1vZWQ9wqsFCzhxa85IA1oz5UVyh+oV/4IFFAZTBZJX5dDOU
-	 busWNVtDDP/268Y7J/HjOW+6MFVhjIqNq5aUUpikhAZliF/JK0kFQ1bdCoIG0/e6Jc
-	 iomF/Mf9kMb+3III+jd8Tcly38CpgxXAw93UtowZRq70ntZ4f+rex4TTn7xepXZRui
-	 gFLlpfLPJslpQZo5c5YfQkVo7RSuEHCs3bpvAMczZJhDMq34/22Qeyp1AY2ZWLlI1Z
-	 /U588HQlYtbMg==
+	s=k20260515; t=1796649532;
+	bh=Ua/N8RgxdTsbvk1TUSDzlhmZeaJ1jbpDiG9YxnHcOAI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=VR+HoNCv37VfyndF6Q9QLxWU18e0fn+JilFcer+7Xqr5exfi05FHqo/XpWXNXhTKD
+	 Is5TsrPcWsKbBDWCojNQxNTNCCUQOkpLbb7md6NQgmIBAxoogJZysmqcjV1Px9of5I
+	 PjV/nCaNmLekv+uAVrSpVJpCTot7XLiaOMP+bXAJDLr9bX04CV2bZKWd4rFiuTQa4o
+	 1LMeT0MVc316205g5Q2s6BXInGiQPm8h88bY/Y8LFzw2qTptSTXXmytf0FETRKEZFe
+	 tKeFrcLcu9w/RUbxj+SdFTqNZHLORrFK6tt8aACXnuGHuR5GfARxBi19IPc5U0rxDo
+	 ifteYTcI4NBOg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 61EBE50D1F;
-	Mon,  7 Dec 2026 13:18:31 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 4D56E50D39;
+	Mon,  7 Dec 2026 13:18:51 +0000 (UTC)
 From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
-Subject: [PATCH v2 0/2] arm64: dts: qcom: sc8180x: add Camera Control
- Interface (CCI) support
-Date: Mon, 07 Dec 2026 14:18:29 +0100
-Message-Id: <20261207-sc8180x-cci-v2-0-8f9cb9e33cba@gmail.com>
+Date: Mon, 07 Dec 2026 14:18:49 +0100
+Subject: [PATCH v2 1/2] arm64: dts: qcom: sc8180x: add SLIMbus controller
+ and BAM DMA nodes
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -85,74 +84,88 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQ6CMBBFr0JmbU1boYAr72FYlHGEMQKmxQZDu
- Lstbl2+5P33V/DkmDycsxUcBfY8jRH0IQPs7diR4Ftk0FIbpWUpPFaqkotAZGFqtJRLc7J5BXH
- xcnTnZa9dmx/7d/sgnFMiGT37eXKf/S6o5P0vByWkILRtoaWti7q8dIPl5xGnAZpt276s4qAru
- AAAAA==
-X-Change-ID: 20261207-sc8180x-cci-69cae4063a48
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
+Message-Id: <20261207-sc8180x-audio-dts-v2-1-76fa3de4de5c@gmail.com>
+References: <20261207-sc8180x-audio-dts-v2-0-76fa3de4de5c@gmail.com>
+In-Reply-To: <20261207-sc8180x-audio-dts-v2-0-76fa3de4de5c@gmail.com>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>, 
- Wolfram Sang <wsa+renesas@sang-engineering.com>, 
- Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
- linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Robert Ijtsma <robertijtsma@gmail.com>
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-sound@vger.kernel.org, Robert Ijtsma <robertijtsma@gmail.com>, 
+ Srinivas Kandagatla <srini@kernel.org>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796649510; l=1512;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796649530; l=2012;
  i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
- bh=b7X+zzW24CCAgg5edvX/sd0kCJx4v14hnuxayUT9pPQ=;
- b=cnt2l/nja3Orq2QmRVHQpPMXviqbKTaTEvleH8IsEHqHkK4l7nYWyXZ+qXIzCSRB+9iCxTzjt
- njMEBBWYDgTANzyUCWPtW/ExNI7VifzsZ+Z5Eza3xof+ikfP0oXwWBw
+ bh=XV1aWroweFCp2xillGmzfYxIqPBzSP3s1f7VcjWQ8Jk=;
+ b=fG2jmzfoXJRQITMMJtqecC1heH/hIGvXpopX9L09J0S+Y/7CNor1ChhLHjy9YmuF1qjGDixzF
+ EU7HT+GgPy1ACMY1mI8zMeoqkGBFYmvIIt3JtudLdau0jHBxyZSlNis
 X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
  pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
 X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
  auth_id=1604
 X-Original-From: Robert Ijtsma <robertijtsma@gmail.com>
 Reply-To: robertijtsma@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Document the qcom,sc8180x-cci compatible under the CCI v2 Devicetree
-schema and add the two disabled CCI I2C controllers (cci0 at 0x0ac4a000
-and cci1 at 0x0ac4b000) along with their TLMM pin states to
-sc8180x.dtsi.
+From: Robert Ijtsma <robertijtsma@gmail.com>
 
-camcc-sc8180x is already present in mainline sc8180x.dtsi and wires the
-internal RCG parent clocks in the clock controller driver, so the CCI
-nodes consume the three leaf branch clocks (camnoc_axi, cpas_ahb, and
-cci).
+Add the LPASS SLIMbus NGD v2.1.0 controller (slim at 0x171c0000) and its
+companion remotely controlled BAM DMA controller (slimbam at 0x17184000)
+to sc8180x.dtsi, disabled by default for board-level opt-in.
 
-Verified on a Microsoft Surface Pro X SQ2 (SC8180X), where CCI0 bus 0
-and bus 1 connect the rear OV13858, front IR OV7251, and front RGB
-OV5693 camera sensors.
+The 23 BAM channels (0x2a000 MMIO window) and 4 execution environments
+match the SC8180X ADSP bam_sec_config pipe allocation (0x0003ffe7 for
+ADSP EE0 and 0x007c0018 for APSS EE1) and are required in DT because the
+LPASS BAM clock is managed remotely by the ADSP.
+
+On SC8180X boards such as the Microsoft Surface Pro X, SLIMbus connects
+the WCD934x audio codec (and downstream SoundWire WSA881x speaker
+amplifiers) to the ADSP.
 
 Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
 ---
-Changes in v2:
-- Collect Vladimir Zapolskiy's Reviewed-by on patch 1/2.
-- Use bias-disable instead of bias-pull-up on default CCI pin states
-  (Loic Poulain).
-- Clarify in patch 2/2 commit message that CCI2 and CCI3 are omitted
-  pending hardware verification.
-- Link to v1: https://patch.msgid.link/20261207-sc8180x-cci-v1-0-ecab520a9597@gmail.com
+ arch/arm64/boot/dts/qcom/sc8180x.dtsi | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
----
-Robert Ijtsma (2):
-      dt-bindings: i2c: qcom-cci: document qcom,sc8180x-cci
-      arm64: dts: qcom: sc8180x: add CCI nodes
+diff --git a/arch/arm64/boot/dts/qcom/sc8180x.dtsi b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
+index a85e3211958d..64ae10254477 100644
+--- a/arch/arm64/boot/dts/qcom/sc8180x.dtsi
++++ b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
+@@ -3730,6 +3730,31 @@ apps_smmu: iommu@15000000 {
+ 			dma-coherent;
+ 		};
+ 
++		slimbam: dma-controller@17184000 {
++			compatible = "qcom,bam-v1.7.4", "qcom,bam-v1.7.0";
++			reg = <0x0 0x17184000 0x0 0x2a000>;
++			interrupts = <GIC_SPI 164 IRQ_TYPE_LEVEL_HIGH>;
++			#dma-cells = <1>;
++			qcom,controlled-remotely;
++			num-channels = <23>;
++			qcom,ee = <1>;
++			qcom,num-ees = <4>;
++			iommus = <&apps_smmu 0x1b46 0x8>;
++			status = "disabled";
++		};
++
++		slim: slim-ngd@171c0000 {
++			compatible = "qcom,slim-ngd-v2.1.0";
++			reg = <0x0 0x171c0000 0x0 0x2c000>;
++			interrupts = <GIC_SPI 163 IRQ_TYPE_LEVEL_HIGH>;
++			dmas = <&slimbam 3>, <&slimbam 4>;
++			dma-names = "rx", "tx";
++			iommus = <&apps_smmu 0x1b46 0x8>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++			status = "disabled";
++		};
++
+ 		remoteproc_adsp: remoteproc@17300000 {
+ 			compatible = "qcom,sc8180x-adsp-pas";
+ 			reg = <0x0 0x17300000 0x0 0x4040>;
 
- .../devicetree/bindings/i2c/qcom,i2c-cci.yaml      |   2 +
- arch/arm64/boot/dts/qcom/sc8180x.dtsi              | 140 +++++++++++++++++++++
- 2 files changed, 142 insertions(+)
----
-base-commit: 4843f6873f7c4835e62f2c73ba0fd538e57a2f22
-change-id: 20261207-sc8180x-cci-69cae4063a48
-
-Best regards,
---  
-Robert Ijtsma <robertijtsma@gmail.com>
+-- 
+2.56.1
 
 
