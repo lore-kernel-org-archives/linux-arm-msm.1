@@ -1,100 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648914;
-	b=NcHqxK/FwWeuXmkyXmsYCwUO3q76sgdAGi7zLeoQZ1witAg7l59ZcAQBOeQHBHolbNSm
-	 4IsHq7+vjggr4o8k/ArsrwpbkDsgCligLakZtKCrLOIMpHnqu1mpwsHNTT4CP4NeICil6
-	 8qJ+38q12OWRiEqLiG01dI4jQI0Wuv4K8Us21AmSTLYuNIMacbPSRVtSQdmbBXhhLVLad
-	 gBbm36/RjvQ+h+jYmvPqtm1Sy1mL4tavMbhYA69whL/PJKGvVqqPg+Chxg8qyu/+6brBY
-	 fsQ8Re5Ar1Et4kjzNm2bLdaFG1WJzVCpAMJ6wqQUcxxDz/711bLjkHQqbVAbu7WGHZQ==
+	t=1796648973;
+	b=4oi6drH/CjLcOjUSRmWxwHY4KsQjEdjiDmlnyQZe3kVfEYjpwSchMeCwLTI+/0bIlXqq
+	 bF+p3aUX0CFKpyX7oiTGtA5q1heOYgU53ztfPycb7Z/nS4jkrEumAc64fCDMtnNOgnnR+
+	 AmeEPaVjCbcvRbA1D+VzFVinHSi0MYWWtI549Eu+nCYQcm6zzstbVa61B9e89NZhDdxrP
+	 0K+2YXwNf53gwgL6xvWB8rv+EeqjGzoxllNuppUM9ZJ8BUxGcgPUtqQ06d8NvFEKVsxRq
+	 awl7wEHnhtdpPwwrP4dTAp4P0NTmjMGJVWu3w+9XMSEuT+YyocNBq2dxDTlbp4L94pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648914;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=b0IuIk3IKXGeOfJvs/J86BBDs+bAqJwXS+NTNsLAXao=;
-	b=SYZQVgIZaCVSCaO/ORAuwsBIEQHywSkVnDesY16zlpBb/pVinLfaAl9SRD6jJjnbRs7A
-	 6hlXg3B9jMRLCq4GqEuIITzsHo9KwKxc4GS504vp1gC0HggTqiVSfEBWq1bidQ0dSF5sv
-	 NFCij9Q3u2HNplhhyRfUEPC03s7a+zld64ucnRAmKtrTnS6o5+pVZFi3w40UiBuBmL9HK
-	 ecqjjJipvRsW0cHtP2lbIVsAJ00wt3HBG2twusiAMJdr+sfmNALuZwTYmlU9el4ZL1BF2
-	 ZgMrJuGItpzNHKFEFJjwnA3iJDAPG8yaqh7PwjijO7j/sCrnQQ9QncZ0hc9NhnvvaZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648973;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
+	 DKIM2-Signature:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=kM/wcXsOrD7AKDXm5j081q+zOOEn3qRH19ByVU+LZac=;
+	b=pZC2j10rrYtj4fRkWp7oKUp5wB9khMxiM22y57yU3pkneCujVaPohvpNDPyejDd05vn1
+	 jaU359HI9fVLigoJ7ffhPopSdrSNcUy3FBIChTaw4sn+jmgEM9HTK5gsqjHfRYemxTcw/
+	 xvbfNO5piLQIXuuddLW14LjbdoaVQXEV5TKwa1q/nPiGmgo9APSeLsEKXTrR1PHGEE2l6
+	 AMDRPKr2YR2SUs9UkNow9Y2Fk6ps4URzUYYQJnNK1VQP2RV/pTWXoMJGRX27JnZeltKv4
+	 Ikqvv2Imr9438e4Lq4Tq4CiBxW+TJXBhA5MlSG2naOvPWMdjIt6D30dugNfSR/xpk4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dkOszqII;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=mainlining.org;
+	spf=pass smtp.mailfrom=mainlining.org;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=YV4Pfung;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b="vQU/wuBh";
+	arc=none smtp.remote-ip=5.75.144.95
+Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC41C606A31F;
-	Mon,  7 Dec 2026 13:08:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC41C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80CB1606A31D;
+	Mon,  7 Dec 2026 13:09:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80CB1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dkOszqII
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796648913; x=1828184913;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=b0IuIk3IKXGeOfJvs/J86BBDs+bAqJwXS+NTNsLAXao=;
-  b=dkOszqIIk5kZcy5htlYr3AAiSs0Mh+EOYxVGzBIP0wyLxsFNb6aSX7Lw
-   bFGUv48gjz0EkkaEEd8LcFfM5fSVFPMmD+Qs8o9BS0Sfiksrl2oqLqWbA
-   ALKFipCikPouy+PwHAc7ztX/wyuu0dkoU2FROgTtKafHP3Z8EwbjyRN+d
-   hnhPHmLAIFxhdISHUNir88ws1NoYU7ZfmFJL5crrCORdBk/uxp4t9fuv6
-   /SyA3cv9j2pR1w3oh93QJ6QLCZnynBYMIdwF7jMf+qzjM9U69m7OUEDXF
-   GqaKqaJecDwMXT+rhdv9gtX/VbIkdgKMjUE0dsGgALF8INrL41rWipukb
-   g==;
-X-CSE-ConnectionGUID: /L9WUVzNRM6aU5GRwILQ7Q==
-X-CSE-MsgGUID: jgsZ8i/gSzGck6PX5WyB0Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5540429"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5540429"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 05:08:32 -0800
-X-CSE-ConnectionGUID: YcChCduXSiCfhK/U0VtwSA==
-X-CSE-MsgGUID: Kt8pdeLjT668Fly6+hH/5A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="15165310"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa009.jf.intel.com with ESMTP; 07 Dec 2026 05:08:26 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xaYS6-00000001peb-21XS;
-	Mon, 07 Dec 2026 13:08:22 +0000
-Date: Mon, 7 Dec 2026 21:08:19 +0800
-From: kernel test robot <lkp@intel.com>
-To: Brian Masney <bmasney@redhat.com>, Ulf Hansson <ulfh@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Georgi Djakov <djakov@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>,
-	Artur =?utf-8?B?xZp3aWdvxYQ=?= <a.swigon@samsung.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH v4 4/9] driver: core: add dev_shared_sync_state()
-Message-ID: <20261207210629.SSNzPyIB-lkp@intel.com>
-References: <20261206-clk-sync-state-v4-4-5990a685ecc6@redhat.com>
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=YV4Pfung;
+	dkim=pass (2048-bit key, unprotected) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=vQU/wuBh
+DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
+	h=From:To:Subject:Date:Message-ID; t=1796648958; bh=kM/wcXsOrD7AKDXm5j081q+
+	zOOEn3qRH19ByVU+LZac=; b=YV4PfungT0x7zoq+ywKqRZ+OTnFWsicPHK7jiPf/tI2NcJn5/R
+	YF4Toi16wEb5ZkauSXrPk93YmiVT25fW28Bw==;
+DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
+	h=From:To:Subject:Date:Message-ID; t=1796648958; bh=kM/wcXsOrD7AKDXm5j081q+
+	zOOEn3qRH19ByVU+LZac=; b=vQU/wuBhuEihijOaUSTtvi7RHrZeHtqCVXnqfJwxclZNezCuB1
+	dcRQ4TpUrPVPoZys9bxftptVyVU7/D5tZP8Wh7QV5YdPrXGn4X3KeW8vwEUTCIHsWI+zQ2WiztD
+	qvPI6jcat8ILaUqHJQfzATmjrZMi4xQsO+UONUTUsohcldaV8R4NEGnXMRt67+E7YpETfkdHGxj
+	wZ7LwY6n1lHDyHk6RKLS2Ty11z1wiuixS9+cbrKVw4B9aKUs/492BqUGYQf3tv/53Cp70kDp5sI
+	pjF8LApcyZxWvd4UEpIfFQb3VwiaKPXRVEtazF3RNrKcATemhl6U7R9kBonlz75br8A==;
+Message-Instance: m=1; h=sha256:o4FBZ734qZQV7rIGa8BOmp04bN7aAqjUU/X109Lh
+	oyM=:sG7W9kUnmo/IpdFNwN/1LZTuYSuFNGN+qmrtwfFwMHc=;
+DKIM2-Signature: i=1; m=1; t=1796648958; d=mainlining.org; mf=PHNldG90YXVA
+	bWFpbmxpbmluZy5vcmc+; rt=PGRhdmVtQGRhdmVtbG9mdC5uZXQ+,PHNpcmVlc2hrb2RhbGkx
+	QGdtYWlsLmNvbT4=,PHZsYWRpbWlyLmx5cGFrQGdtYWlsLmNvbT4=,PGFiZWx2ZXNhQGtlcm5l
+	bC5vcmc+,PGFncm9zc0BrZXJuZWwub3JnPg==,PGFuZGVyc3NvbkBrZXJuZWwub3JnPg==,PGNv
+	bm9yK2R0QGtlcm5lbC5vcmc+,PGVkdW1hemV0QGtlcm5lbC5vcmc+,PGVsZGVyQGtlcm5lbC5v
+	cmc+,PEZyYW5rLkxpQGtlcm5lbC5vcmc+,PGtvbnJhZHliY2lvQGtlcm5lbC5vcmc+,PGtyemsr
+	ZHRAa2VybmVsLm9yZz4=,PGt1YmFAa2VybmVsLm9yZz4=,PHJvYmhAa2VybmVsLm9yZz4=,PHZr
+	b3VsQGtlcm5lbC5vcmc+,PGFuZHJldytuZXRkZXZAbHVubi5jaD4=,PGtvbnJhZC5keWJjaW9A
+	b3NzLnF1YWxjb21tLmNvbT4=,PHBhYmVuaUByZWRoYXQuY29tPg==,PGRldmljZXRyZWVAdmdl
+	ci5rZXJuZWwub3JnPg==,PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LWFybS1t
+	c21Admdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+,PG5l
+	dGRldkB2Z2VyLmtlcm5lbC5vcmc+; s=v2-ed25519-20261206:ed25519-sha256:4dfBikJ9
+	5Q0kFziPKgbEK3ZtoU6GABhmovXE3HvIjqODyCU8isvp45xP9n4fKNYOghwHxTwwml2gFMe9
+	c2a6Cg==|v2-mldsa44-20261206:mldsa44:4UGZUqkllCIkBVvPZdNI8yLuQgegVCSx3z5O
+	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
+	AAAAAAAAAAAAAAAAAA0ZIzc=|v2-rsa-20261206:rsa-sha256:PhVTlCbmd5MK44N0EYOV
+	+ztB8+3R/ncNJKfXp9kMRqshB/2kqVlIyAI3WukNZc8/D8cZDZzHoYO2speyvrsDtlo5QTU0
+	Qqfrir9fU5DkgPrNvE2ybaumwY/kmwqJlcN7riUWDwJI5RrPK+vc5XiOzFCJaG/c9OvUV4cs
+	duqZt/jugGkVIncIi/b76jn7HsUZlcmjwZQ2GT4Gc+a1Rv+nACRoOf0fkmVyqwIhMXIgXD9B
+	gHZVgXqXn0Wn/LVitqNDW1BKiicfNm8EGMsCQPOOFvNBgYnEmpmY9xNiCgZD/yzH/jpRIILD
+	0hY6o8E5S7Xu79Q7Aqng3mkoWZGOA4KC4g==;
+Message-ID: <b2255c18-7e73-42b9-bf09-50d13d05c2fa@mainlining.org>
+Date: Mon, 7 Dec 2026 16:09:17 +0300
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -104,66 +124,71 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206-clk-sync-state-v4-4-5990a685ecc6@redhat.com>
-
-Hi Brian,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Brian-Masney/clk-implement-sync_state-support/20261206-204934
-base:   6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-patch link:    https://lore.kernel.org/r/20261206-clk-sync-state-v4-4-5990a685ecc6%40redhat.com
-patch subject: [PATCH v4 4/9] driver: core: add dev_shared_sync_state()
-config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261207/20261207210629.SSNzPyIB-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207210629.SSNzPyIB-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261207210629.SSNzPyIB-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
-   ld: vmlinux.o: in function `dev_shared_sync_state':
->> drivers/base/core.c:3279:(.text+0xb157e7): undefined reference to `genpd_sync_state'
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 02/16] net: ipa: refactor GSI code
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Andy Gross <agross@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org,
+ devicetree@vger.kernel.org, Vladimir Lypak <vladimir.lypak@gmail.com>,
+ Sireesh Kodali <sireeshkodali1@gmail.com>
+References: <20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org>
+ <20261207-qcom-ipa2-support-v1-2-b8c03d7f69d2@mainlining.org>
+ <5af63cd1-031f-415f-bec7-af9866718111@oss.qualcomm.com>
+Content-Language: ru-RU, en-US
+From: Nickolay Goppen <setotau@mainlining.org>
+In-Reply-To: <5af63cd1-031f-415f-bec7-af9866718111@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
 
-vim +3279 drivers/base/core.c
-
-  3256	
-  3257	/**
-  3258	 * dev_shared_sync_state - shared sync_state callback for multi-resource devices
-  3259	 * @dev: device whose consumers have all probed
-  3260	 *
-  3261	 * A single device node can be a provider for several kinds of resources at
-  3262	 * once (clocks, interconnects, power domains, ...), but the driver core only
-  3263	 * allows a single sync_state callback per device.  Rather than have each
-  3264	 * framework install its own (mutually exclusive) callback, the clk, icc and
-  3265	 * genpd subsystems all install this one shared callback via
-  3266	 * dev_set_drv_sync_state().  Because they install the same function pointer,
-  3267	 * there is no collision, and every relevant framework gets a chance to run its
-  3268	 * sync_state handling once all consumers of @dev have probed.
-  3269	 */
-  3270	void dev_shared_sync_state(struct device *dev)
-  3271	{
-  3272	#if IS_ENABLED(CONFIG_COMMON_CLK)
-  3273		clk_sync_state(dev);
-  3274	#endif
-  3275	#if IS_ENABLED(CONFIG_INTERCONNECT)
-  3276		icc_sync_state(dev);
-  3277	#endif
-  3278	#if IS_ENABLED(CONFIG_PM_GENERIC_DOMAINS)
-> 3279		genpd_sync_state(dev);
-  3280	#endif
-  3281	}
-  3282	EXPORT_SYMBOL_GPL(dev_shared_sync_state);
-  3283	
+07.12.2026 16:08, Konrad Dybcio пишет:
+> On 12/7/26 1:46 PM, Nickolay Goppen wrote:
+>> Co-developed-by: Vladimir Lypak <vladimir.lypak@gmail.com>
+>> Signed-off-by: Vladimir Lypak <vladimir.lypak@gmail.com>
+>> Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
+>> Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
+>> Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
+>> ---
+>>   drivers/net/ipa/Makefile                           |   2 +-
+>>   drivers/net/ipa/gsi.c                              | 319 +++++++++++----------
+>>   drivers/net/ipa/gsi_reg.c                          |  12 +-
+>>   drivers/net/ipa/gsi_reg.h                          |   8 +-
+>>   drivers/net/ipa/ipa.h                              |   6 +-
+>>   drivers/net/ipa/ipa_cmd.c                          |  78 ++---
+>>   drivers/net/ipa/ipa_cmd.h                          |  20 +-
+>>   drivers/net/ipa/{gsi.h => ipa_dma.h}               | 183 ++++++++----
+>>   .../net/ipa/{gsi_private.h => ipa_dma_private.h}   |  61 ++--
+>>   drivers/net/ipa/ipa_endpoint.c                     |  74 ++---
+>>   drivers/net/ipa/ipa_endpoint.h                     |   6 +-
+>>   drivers/net/ipa/ipa_gsi.c                          |  18 +-
+>>   drivers/net/ipa/ipa_gsi.h                          |  12 +-
+>>   drivers/net/ipa/ipa_main.c                         |  16 +-
+>>   drivers/net/ipa/ipa_mem.c                          |  14 +-
+>>   drivers/net/ipa/ipa_power.c                        |   4 +-
+>>   drivers/net/ipa/ipa_table.c                        |  28 +-
+>>   drivers/net/ipa/{gsi_trans.c => ipa_trans.c}       | 185 ++++++------
+>>   drivers/net/ipa/{gsi_trans.h => ipa_trans.h}       |  89 +++---
+>>   19 files changed, 632 insertions(+), 503 deletions(-)
+> A 1000+ lines of diff with no commit message doesn't spark
+> confidence. Please describe follow the obligatory:
+>
+> https://docs.kernel.org/process/submitting-patches.html#describe-your-changeslore
+>
+> and if possible, split up this commit into smaller, more
+> digestible chunks
+Oh, my bad, forgor to add a description
+>
+> Konrad
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Best regards,
+Nickolay
+
