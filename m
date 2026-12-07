@@ -1,64 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796676834;
-	b=HXm0ZSosv3EsPG1jn7TsaTsDATltfqiwjycrHlR1pyTRZdApBS+l29Mil/G6sdc9oU9S
-	 C6kl0R9z89yJg1eD67qZGDTBnB5msnc/wGsHZHFsf9MYUusDYqkgoNvSp8cQUSzGVxnZt
-	 cq8ayCtqFnUgMkE8B26B7uK3eyy//uHFzGxCBDVyppiIqFufNBt6AOCjqF5Nl2OeUuIXb
-	 0oUIHjqRpk4qNtDTKlG+75qh28e6rAttCd36JatLenJcZp3PShTSfEaBhMJ9cadYXfp5i
-	 hnxBlTrJAkVQlbyP+WJMBIqUZjllykWsk2teC97ccaDO3p62IoJPgifonVO/eBA1y5Q==
+	t=1796679059;
+	b=SBs6Q6ws18+7y6wfmBGSZLKxdfxF0n/nNkZPItCAs5K5PCj/x4oT2WT1PoGcs+75x1eM
+	 D6qrIaCIw1wWMljAuXBcPohA7KCwIvUAlYXX06j6chPVTuOdSUx31E9UTnhVY3OMROZI7
+	 oAw9xOjGvT+ftna0T3vNbZ4OSkvs47zx8CW2Bog9xCV+se7bk7Z2/pqtvV8CoZQy/wBaX
+	 uJ5IGrL9DQ0FSyBSCTgWkMtSQ8tU1+jvuzT17E2DNjWognB1PULwPTu5oz143DvAsVHP0
+	 AYr+ANgm9Ww/caEbY/xGqPpLzkcf0Ed3XVEIYgOKR1OaUMViplIo5SQ/yh5Z3d6Qqjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796676834;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=hXq0vxCeIN9pL1S0v6CADzbWioBeM1NWRdO4T6/hyuo=;
-	b=jN+424BSICHyi43+iN+r9oPUwVG4gdFKVWTml0g5TWDkqeLAVVpzIXcnVz+OOAhcKSYN
-	 cYpNvLRFObUTuZwhUionCRrGkpptT7rL55vzCQaNvo47ipfyBRpY+snERY9AuxC/4JgB1
-	 jmhd/ScP77p4W0UEzdBahbeVqodo8K9uBQTbCCL8kqTKBflOXNEBbaI3piVNLh9UzhoOw
-	 5dgJY6uXlhEB6/zm7PRz/973RkUHwZ3eZYfUeUHvrlsYg9/L+sVw3Njv+S0yt2weUX5KG
-	 n5ePNZVzonEq0mnRL6XB3HCv69UqGnLFeIgsKgDiEvxFaa8+bhTRSYCBd3mhnUTAhZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679059;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=rG9aHiVa/0YZnKARndnwBl9mLckPjRe3Y0IUh7CgphI=;
+	b=yJoZUe6BL2ipfQmW+KI3dragUUligEAXOpa8mkK42G+5aVLsCYMlf4/NcnZOmtyCRbaw
+	 wiQigwDKpyilG4PGd8Mr9lJBT0btdMTwcuT3qTG1eDtNVt4ZUAt/LhGSCYVj9dk7HDQJS
+	 SYVpjiGY1LcmzMfvdJtDPKot5aEOC5knQ4Sl3nVWHTnPGcvVnu1QXx4/aTF7IcwFvl2xe
+	 q2T17pjJHlW2Dw97dsr+ByhfTJ2g9IwMtYPYNfgg7bSbJh2XdUlOhLsedXA0Sp5+UdkHQ
+	 54MY/G1k/kEs2tK9epcN+9uqE32uJYJFqu0Hx0+jkLOtzD5CE298F0Jd8MQdY4IF7jA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OlbLcMOM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxnIcYLU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8FF1606A31C;
-	Mon,  7 Dec 2026 20:53:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4058C606A31C;
+	Mon,  7 Dec 2026 21:30:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OlbLcMOM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C3D31F0093B;
-	Mon,  7 Dec 2026 20:53:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxnIcYLU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA4DA1F00936;
+	Mon,  7 Dec 2026 21:30:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796676834;
-	bh=hXq0vxCeIN9pL1S0v6CADzbWioBeM1NWRdO4T6/hyuo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OlbLcMOMDfIYoW6lx7hUFGewI1wTSusLXfHVW0XbtjCsUrCxnJWNfJ1vUOy0hFSZW
-	 l41T+cy3/OTX6jRC3otZyAOdn2x1TrFsGldwchP8rjQEWydkoDJgFi20HHlBDwK+qS
-	 xDGIFI1yuRzuClIeIefmulN2OeL7UmREaEnYBlbdhCoaaAIBLVPX+o54ZSWGxGKJfb
-	 WiqnesrEI5k6tWHexnDvlzqvdiKaJXecjIawnOWDEO44fNg1Ca2Pqy+Qf9zAlHCC13
-	 vgiWqjWFQWycVBO8IyUmpJB08VPUB7kylDI3gOtPnao0OgP3fBv7/0nJEXBFmYCQAA
-	 vAB1NUQ9QMJ3w==
-From: Sasha Levin <sashal@kernel.org>
-To: Mark Brown <broonie@kernel.org>
-Cc: Maxime Ripard <mripard@kernel.org>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Rob Clark <robdclark@gmail.com>,
-	Sean Paul <seanpaul@chromium.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>
-Subject: Re: linux-next: build failure after merge of the drm-msm tree
-Date: Mon,  7 Dec 2026 15:53:51 -0500
-Message-ID: <20261207205351.925398-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <axbbCNgsoaf8zFof@sirena.org.uk>
-References: <axbbCNgsoaf8zFof@sirena.org.uk>
+	s=k20260515; t=1796679059;
+	bh=rG9aHiVa/0YZnKARndnwBl9mLckPjRe3Y0IUh7CgphI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bxnIcYLUphQJwP/GIIkVc5mxCvDr1eC4DyHcKlrA2dj4Z5QEe+ZkCtMEkFEfDeAnx
+	 gD4fTD0vE1ziHYWSyNYpbXJu8ex6ZuoBcrgewKOpnthXXOkp4PyfMAAqMnVYIP+vEM
+	 Z/anqSgakoMgK01p80zyYWu+9hGU2T9DvAphz3r/RKOhOfY5jPjJZ6ArcQ2bf9A8Pi
+	 yktBmlVFA5BIOdAHT6iFKYymRWnxfoq8a8WgDJaliM70xAqlrLsE394IHSWpjweQ4B
+	 uvGOzj4Kutr30+hj7iAlYQPVlz4Mm3NAjtmlrQEhbtDpAVhjh4KZM2AweAMP7NFELx
+	 Uekx/BA9hevmA==
+Date: Mon, 7 Dec 2026 15:30:56 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Demeter Barna <me@fromdisposition.org>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bjorn Andersson <andersson@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org
+Subject: Re: [PATCH 2/4] dt-bindings: arm: qcom: Document Razer Edge
+Message-ID: <179667905645.3387098.4875823832294884964.robh@kernel.org>
+References: <20261130-razer-edge-v1-0-7cc9274057ab@fromdisposition.org>
+ <20261130-razer-edge-v1-2-7cc9274057ab@fromdisposition.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -68,47 +61,21 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-razer-edge-v1-2-7cc9274057ab@fromdisposition.org>
 
-On Mon, Dec 07, 2026 at 04:12:56PM +0000, Mark Brown wrote:
->  	ret = drm_mode_config_create_initial_state(ddev);
->  	if (ret)
-> -		goto err_msm_uninit;
-> +		goto err_destroy_event_threads;
 
-This leaves the irq installed. We're past msm_irq_install() here, and
-since cb59a53567c8 ("drm/msm: unwind msm_drm_kms_init() on failure")
-msm_drm_init() no longer calls msm_drm_kms_uninit() when this fails.
+On Mon, 30 Nov 2026 05:59:43 +0000, Demeter Barna wrote:
+> The Razer Edge (codename nicole) is a gaming handheld based on the
+> Snapdragon G3x Gen 1, an SM8350 derivative. It is sold as a 5G and a
+> Wi-Fi model.
+> 
+> Signed-off-by: Demeter Barna <me@fromdisposition.org>
+> ---
+>  Documentation/devicetree/bindings/arm/qcom.yaml | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
 
-I think it needs this on top (compile tested only), and the same when
-drm-msm gets merged into drm:
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
-Signed-off-by: Sasha Levin <sashal@kernel.org>
-
-diff --git a/drivers/gpu/drm/msm/msm_kms.c b/drivers/gpu/drm/msm/msm_kms.c
-index 9fa770db7a480..d2e6b97e423df 100644
---- a/drivers/gpu/drm/msm/msm_kms.c
-+++ b/drivers/gpu/drm/msm/msm_kms.c
-@@ -329,12 +329,16 @@ int msm_drm_kms_init(struct device *dev, const struct drm_driver *drv)
- 
- 	ret = drm_mode_config_create_initial_state(ddev);
- 	if (ret)
--		goto err_destroy_event_threads;
-+		goto err_uninstall_irq;
- 
- 	msm_mmu_set_fault_handler(to_msm_vm(kms->vm)->mmu, kms, msm_kms_fault_handler);
- 
- 	return 0;
- 
-+err_uninstall_irq:
-+	pm_runtime_get_sync(dev);
-+	msm_irq_uninstall(ddev);
-+	pm_runtime_put_sync(dev);
- err_destroy_event_threads:
- 	msm_drm_kms_destroy_event_threads(kms);
- 	msm_disp_snapshot_destroy(ddev);
-
--- 
-Thanks,
-Sasha
