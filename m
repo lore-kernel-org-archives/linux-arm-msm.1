@@ -1,76 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796624014;
-	b=Vz2A6+vlCfK2CYxpIVm9iAJO41+IFICMQrvyjbKVJK3bAaWMI/wzH5qAipst9+Ip/w4C
-	 K9k0gEcph/BQI1uz/AYPfxidTKZpVEIVwQqd/NDhc2eoseCkv49TbuBFb/9IVfFc0otI3
-	 r5xVj73zpPwaVjaqmlgDtqiWKM9r6AU5D6qRkuk31lBO4KNmKp2eNYKCA3QAgSFOwdqvK
-	 nVYf8iHHA8sxW/M3OhwQaZOeVpA6lpsBXkXeZoFg2obbL6/ZBvOAElQg6ucdf8aMyYroT
-	 1mn1QJg4thiHB+opH4BS3BKrVD2cCpOL9Oe66Mma/VDWK2S6P9hDCfb/LlkMubEMZDA==
+	t=1796624221;
+	b=wRxseKcKLmdA6IcqngpT8qxlUFevlW5a1S/xrr0GIv8SPD0bWOu8WO3y1sdJgwB3OkIZ
+	 mOHeHllrGzTbK74RIkDj7pSYSljE9Hi93dyR0/rUlWZFVcaYvQ8gNMKMmOhCDWt85wsZn
+	 1B4CaYuGokiu72cvVTo7qsvOTKPKitOS8+yoyelPdIwrX8w1hbbgtDRszjwzLBDjhIofz
+	 obWYnXYUqib6MmsQBY2h1XZ2XlEbW8uZ536VrhzNxDzkXHF/N3Y0TmZjA7KGnRePposxt
+	 DLDVCjiMF+GM5WMcJ8Fc9XiBGUbWfv6xtalok9G51OQRqlONi4Ts4ZAXGtD098Z3YkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796624014;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
-	 X-QCInternal:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=t0UMvEd1HM7Wi4xpNGB1C/3gXclmxu+5YfeMSN2PU5o=;
-	b=qDp+sLx0APp+h+ylfVU+GbS6BszQzDgO9miSuMWhtvcdiUXYN39/Zs20RCmNODG8to2l
-	 bzwxp3GqBw9YY2bCSlmwmhknEbHkh45g0dyVbm82coxpIn2TAPh14UA3wBvYHyH+8NW4E
-	 8Lz3bAizOjiE50JBGmHpm6v6uL0UKWqJmgZWceDi/NU1mxvwC3ABOtYZu4bl0YSCCaHI9
-	 hlCDjIXvssjjXsN61tqB5dR+HqWvo73xfPKLtjLaa9038cWcn803FgdE3h+5T/xKhj+KL
-	 0kZo4g+A+80Slt1rxbQORcUD0teA65CILJuKWRrqC5jr7z3Tp6mSWXER4+/8ep04FaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796624221;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=g/ROct2J2LcDwGpQNH9Le0YoXlaQl4lOEStILTPZoOU=;
+	b=FL0ha4fRbcdk/dHFsurwdqid6rWvlb75TxX8CeffnsYHkvxXJ7ioIM4ZrV/2rYTIpQLW
+	 r2oCt4VjRUYeJ2sgHARKpk/S1rUo2coG9TAWhqn52BVIIjomViX8FZBVX6DP/2gg2JnUO
+	 uPXUFeDN2yo/Aus61qqhqW4ceG/+250aOByjbRobH/IZYVDiwa+BUXHeUMDCauhelt/Gd
+	 PadgXzkpSVp1DQoEszQwZlFfUEa8Zm8LXBDoxtwMDcpz0nbm3NyqJqLHmx6zEgwZvgwXu
+	 x1LK658z6DccqWFviKDWySKD4uYBkQzqRJMdBaZzFTm3iXFcF6agqXMgN+i4+HhtIoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eVZOuM9z;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S+HhbS15;
+	arc=none smtp.remote-ip=74.125.229.131
+Received: from mail-dl2-f3.google.com (mail-dl2-f3.google.com [74.125.229.131])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9477A606A31F;
-	Mon,  7 Dec 2026 06:13:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9477A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C03D606A31D
+	for <linux-arm-msm@vger.kernel.org>; Mon,  7 Dec 2026 06:17:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C03D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eVZOuM9z
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B746UH33297356;
-	Mon, 7 Dec 2026 06:13:30 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=t0UMvEd1HM7Wi4xpNGB1C/3gXclmxu+5Yfe
-	MSN2PU5o=; b=eVZOuM9zivfYYvzm/2NEH03j4Bh99NA0At8anbz1kALbYI3nB1k
-	OT9m0hPzdMBeqAl0WDL6YSxvqmTWKUHpl6xg8BeYYwBk15VMLdmQZr81pnmJOqhO
-	JCpG9NxxnrtSGr3Ra06WbqGPmlPxHoqlPbRo/DAIUTwIq+A1XkHeWTn2y8bV16eO
-	Wt3yUrOBqwvrMLc25nsAZ5jidS0aTvanWNN0gAfVVFgXrrgisUkJ0YiAJnvSuR/E
-	KlLOoztI0U9ZB9YyoHdWZp2u5lG+AasY+qcPH3e919tiH6gH50yuVMZdInG2PZy1
-	Pxvr/JiU0mY9tJ46zt7MhFRsFuSnwq1fmbA==
-Received: from apblrppmta01.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbmwwwbv-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 06:13:30 +0000 (GMT)
-Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
-	by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76Ahkc3018766;
-	Mon, 7 Dec 2026 06:10:43 GMT
-Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-pussin-hyd.qualcomm.com [10.147.247.182])
-	by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6B76Agpm3018757
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 06:10:42 +0000 (GMT)
-Received: by hu-devc-hyd-u22-c.qualcomm.com (Postfix, from userid 4706513)
-	id B5F10655; Mon,  7 Dec 2026 11:40:42 +0530 (+0530)
-From: Pushpendra Singh <pushpendra.singh@oss.qualcomm.com>
-To: krzk@kernel.org
-Cc: andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Pushpendra Singh <pushpendra.singh@oss.qualcomm.com>
-Subject: [PATCH v5] devfreq: qcom: bwmon: Reduce zone1 threshold count to 3
-Date: Mon,  7 Dec 2026 11:40:41 +0530
-Message-Id: <20261207061041.2195621-1-pushpendra.singh@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S+HhbS15
+Received: by mail-dl2-f3.google.com with SMTP id a92af1059eb24-1521c45a248so2392509c88.0
+        for <linux-arm-msm@vger.kernel.org>; Sun, 06 Dec 2026 22:17:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796624220; x=1797229020; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=g/ROct2J2LcDwGpQNH9Le0YoXlaQl4lOEStILTPZoOU=;
+        b=S+HhbS15/EVxlAJ+5av9K7kBFf2jgOBYOYu/5Fmr7GU+wBQ0LShi3BYPIpEA0D9GQZ
+         gkMolTOuCF2dRZuSNvlRyWqZKLPWWwu3ttIuB+4AL1ey5K3o3aOtusAwUHUMK9OOrKgB
+         aI2YR+ElOvxLTzUQHB5QK6pDjxURPM5O+RPt5Gr2YeeXzRJ4CmtQbJb0+jXAJczGqlvU
+         tW3JSa/XnK2yASoJcj03huLsp2MQ1J09o8+CzbUbEfakdY4hqOg4mMH4QiT++V6+tzg/
+         C7/jgGYCpGs25EHgcmsoIHK7vRAlrNPgh6MEYY+/Ryy0+47LBmvxXN5dZC3VZZnS4NJx
+         Bqlw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796624220; x=1797229020;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=g/ROct2J2LcDwGpQNH9Le0YoXlaQl4lOEStILTPZoOU=;
+        b=MgCRqLEbX1eUSSBuXHy7yul6j2VAXJuvyS9mATKNcW/Y52t5Vde53HR+XAOE+lGNwB
+         kBmzVjsbUyHiJcU/5lDkJu/lV9hgy3caxWYNhmPHfkm0px9DQMU0YtAH4djSVRUHDfij
+         biDIx0OVydRR5VXqfpyOJ2JHBGygjeluyH/HS5owx2giGt4+LVkiIOi0mQkb4o2ZKaUK
+         Tgi8j9r7IIC9gw4grb+uDM/f3lCb6D5TP3Y+w//b729ZvN1cT73q9xFmaum0WOTVFiUv
+         lzRWUrxJTIeqIyMjgPYX5Vdb2dQXCQ75a+0/Kq3vfeB+KFPuzUz2uW5nCZ8l85p9dkiz
+         5CTg==
+X-Forwarded-Encrypted: i=1; AL+hErF9NWps/OcxwXv6IamBEVU2+ISg8Z2kzYkF8ThDVtF03FW4964G0oP2vhwNChLhNyB00ObO/y149QBUcrVE@vger.kernel.org
+X-Gm-Message-State: APuU4Z+/G7uOlKZMaYZOu3cJqwT8G3wiTSKGB6yML06fy3TUKHw03Kb/
+	FwowrHQPi4LsmF8pRUBxSozNY8HAxM274YBvHuO4K6dJUs9cDgSnwvY=
+X-Gm-Gg: AZFdTZfGWxhJTsD0vCH363/O1+AAngo9+26VYIQkqVvUzSYMv4qoT7HidYvexC6ep1x
+	l34/74hhFIaoSdDcdv8kSw71l3kufebc7f1/wTkAgoYHROR1tuaRl4MzBpfaV6euXkP+TYLhSz4
+	wfwytRckN967nKwXCsTJK/ZbMXLNEA8OAI1hUbS2DSGERepuS4bkfQZlSulRSJZchAKbyZvKdwq
+	Ox7C24qnW4A/0KwfD9UM8+UHQOBIwDQLn2JYGOQ3DzOCP/EBMgUWEFX/2gsWbtEdptJEUadg/Um
+	t5bU/8ozOX3eyKrWF5h0qO89XyhPcfEFKoCewWdsJ+vzD2GptpxJ0efaTHW6KBI51VnnselAAXv
+	xIRC84vniQ1csJcGf2DOV48ZC5/0AqhTiuGB5N7U4vmVZXDSKtrI14nfpvWdDVD9RN+zUuW5ss5
+	l04MPmSS8OTPoM9i7py1cvCHce3B2p7wV9bimHR58sjrZXK8SuMNtxvXMduwG/MrNLuAsZiHnn9
+	0djAWuVh59w+cEw1bh0xFEl3qCbYcbNt7pKxNeypOJQx6ySJEy1Wz2Iqyv7uKH7okS0mmfuGFZB
+	50LmvElwAFZpneEkrNCxDQ==
+X-Received: by 2002:a05:701b:458e:10b0:1b5:c1c7:6a41 with SMTP id a92af1059eb24-1b5d70fa997mr9578272c88.23.1796624220437;
+        Sun, 06 Dec 2026 22:17:00 -0800 (PST)
+Received: from localhost ([2a09:bac5:3fa8:7eb::ca:1f0])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6323d8esm36673479c88.0.2026.12.06.22.16.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 22:17:00 -0800 (PST)
+From: Murali Krishna <muralikrishna2444b@gmail.com>
+To: Andrey Derkach <gabin278@gmail.com>
+Cc: Murali Krishna <muralikrishna2444b@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH net v3] net: qrtr: smd: hold packets that arrive before probe has finished
+Date: Mon,  7 Dec 2026 11:46:08 +0530
+Message-ID: <20261207061625.364368-1-muralikrishna2444b@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261206002248.1636316-1-gabin278@gmail.com>
+References: <20261206002248.1636316-1-gabin278@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -81,109 +107,24 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Proofpoint-GUID: 7g_Lk5ywwgHlwvFrL0Vi_kgO7bP5HkRw
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAxNCBTYWx0ZWRfX+SYfIJkfbAvC
- ea+Lv3XCcl8tTr2PYuvvJ5uXPfTIfrB1AOgMw09LDzpC4cUUvRXL6D0fHEzuMydueoRck6KhcJp
- R5iB2QZydfOgDIDUokVLIqljpbHpK3c=
-X-Authority-Analysis: v=2.4 cv=ToJzFzXh c=1 sm=1 tr=0 ts=6b164e8a cx=c_pps
- a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=_glEPmIy2e8OvE2BGh3C:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=COk6AnOGAAAA:8
- a=4sdLLlmQ8mJc9YImkEQA:9 a=TjNXssC_j7lpFel5tvFf:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAxNCBTYWx0ZWRfX1srNpDZT1M0d
- 1ENDvkZOHZSqebCCQwnWlCpwYJfswr8QqtHljh4eUnCcmRd0e37e1PZFEIR8SSMCxSHrpno3aar
- 2AO/O2XYj0ns0LnpxA3xR6hMBIKrT5DUzIaugNt37ba8IKQ+jp1BtgG9KmhxocYRlRZHhfxasza
- rbNLLwnDGj6eoR7VZ70sLL+LkLMBnvZEYU0TTDUfGfM/sdUQKRn1MGksekW+8X9PDqIg8ljjoLv
- ZE6BKl+O8bdQT7ZHCZA8GqE4q7B9hzvaVFFF/ZdQ/fsNlabefaXcIrD4n8Liw4XiTSR8/Du+lTp
- bf/0bDIGgdTu744rKHHqBB8p5PND3aXrmIPBK1uplFTU4BdJVkj+GR9+RACm8WqhVijiF1/xq3Z
- mZ/H4ixNfvkK/n6tIbBWXwMg1JfSMThusEg9Fad5XJVHMxC1RS1pQymFQ6vOpmbl5qOMwrvM9gx
- xsbzOR7D6yFq4zzl92Q==
-X-Proofpoint-ORIG-GUID: 7g_Lk5ywwgHlwvFrL0Vi_kgO7bP5HkRw
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 spamscore=0 suspectscore=0 impostorscore=0
- priorityscore=1501 adultscore=0 lowpriorityscore=0 malwarescore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070014
 
-Reduce zone1_thres_count from 16 to 3 to allow BWMON to lower the bus
-vote after three sampling windows instead of waiting for 16. With the
-current sampling interval, 16 windows correspond to roughly 64 ms,
-which delays downscaling and keeps the bus at a higher vote longer than
-necessary for workloads with rapidly changing bandwidth requirements.
+Hi Andrey,
 
-Power and performance were evaluated on SC8480XP (Glymur) using a
-v7.3-rc5 based kernel, comparing zone1_thres_count values of 16 and 3.
-with the following results::
+Your patch closes the race at probe; there is a matching one at remove,
+which this patch leaves as it is. rpmsg_dev_remove() calls our remove
+before rpmsg_destroy_ept(), so the callback can still run while
+qcom_smd_qrtr_remove() calls qrtr_endpoint_unregister(), which drops
+the node before the driver data is cleared. A packet in between reaches
+qrtr_endpoint_post() with a freed or NULL ep->node.
 
-Usecase                         zone1_cnt=16    zone1_cnt=3       Delta
-YouTube streaming (power)       4126.49 mW      3991.30 mW      -3.28%
-Google Meet audio (power)       3058.79 mW      2929.73 mW      -4.22%
-Speedometer 3.1(perf)           25.8            26.5            +2.7%
-Geekbench 6.5 ST(perf)          3907            3905            -0.1%
-Geekbench 6.5 MT(perf)          18636           18680           +0.2%
+I could reproduce it without hardware: a QEMU vhost-user backend plays
+the remote on an IPCRTR rpmsg channel while the guest unbinds and
+rebinds qcom_smd_qrtr. KASAN reports a use-after-free or a NULL
+dereference in qrtr_endpoint_post() within seconds. Reading the driver
+data and posting under a lock in the callback, and clearing the driver
+data under it in remove before unregistering, fixed it here: 120 s and
+about 15000 unbind cycles with no report.
 
-The reduced threshold therefore allows BWMON to react sooner to falling
-bandwidth demand, providing measurable power savings in the tested
-workloads without a meaningful performance regression.
-
-Signed-off-by: Pushpendra Singh <pushpendra.singh@oss.qualcomm.com>
-
-Changes in v5:
-- Update the commit message to specify the target used for validation.
-- Link to v4:
-  https://lore.kernel.org/all/4edb20e7-d0fe-4963-a20a-e5acbaf13f63@oss.qualcomm.com/
-
-Changes in v4:
-- Rework the commit message to clarify why reducing zone1_thres_count
-  improves BWMON downscaling responsiveness.
-- Clarify the empirical selection of 3 compared with lower and higher
-  threshold values.
-- Add power and performance measurements comparing zone1_thres_count=16
-  and zone1_thres_count=3.
-- Link to V3 :
-  https://lore.kernel.org/lkml/14d9e262-c3e6-41b4-a408-3d12185b0d48@oss.qualcomm.com/
-
-Chages in v3:
-- Update commit message
-- Link to v2:
-  https://lore.kernel.org/lkml/d72182bc-f8d4-4314-b2f1-c9242618eb67@quicinc.com/
-
-Changes in v2:
-- Update commit message
-- Link to v1:
-  https://lore.kernel.org/lkml/463eb7c8-00fc-4441-91d1-6e48f6b052c8@quicinc.com
----
- drivers/soc/qcom/icc-bwmon.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/soc/qcom/icc-bwmon.c b/drivers/soc/qcom/icc-bwmon.c
-index 1ee9f5ce35cd..4cf1bf30d6d2 100644
---- a/drivers/soc/qcom/icc-bwmon.c
-+++ b/drivers/soc/qcom/icc-bwmon.c
-@@ -830,7 +830,7 @@ static const struct icc_bwmon_data msm8998_bwmon_data = {
- static const struct icc_bwmon_data sdm845_cpu_bwmon_data = {
- 	.sample_ms = 4,
- 	.count_unit_kb = 64,
--	.zone1_thres_count = 16,
-+	.zone1_thres_count = 3,
- 	.zone3_thres_count = 1,
- 	.quirks = BWMON_HAS_GLOBAL_IRQ,
- 	.regmap_fields = sdm845_cpu_bwmon_reg_fields,
-@@ -849,7 +849,7 @@ static const struct icc_bwmon_data sdm845_llcc_bwmon_data = {
- static const struct icc_bwmon_data sc7280_llcc_bwmon_data = {
- 	.sample_ms = 4,
- 	.count_unit_kb = 64,
--	.zone1_thres_count = 16,
-+	.zone1_thres_count = 3,
- 	.zone3_thres_count = 1,
- 	.quirks = BWMON_NEEDS_FORCE_CLEAR,
- 	.regmap_fields = sdm845_llcc_bwmon_reg_fields,
--- 
-2.34.1
-
+Since that touches the same callback, would you like to fold it into
+your series, or should I send it separately once yours is applied? I'm
+happy either way.
