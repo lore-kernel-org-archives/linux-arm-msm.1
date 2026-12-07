@@ -1,109 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796608257;
-	b=vgbSVgLIzaSbiKxsXdGv8Gpkwe5PwH0g6acWYsYxFEQw5O6oUHPFGRFovfnAixc/FkcH
-	 5DcbX4Uk5FTBQMbFfbb2tI6C7NouOUxrjNbZsStHvd7y0+ACn+bu5uqTYHWwj2ixsjIDw
-	 icOvQ72njQbPEjt721diUyy4OogLa6T5MFbKpvU3DovDoMab+v2GSF8OeS1rJKno/dD3P
-	 KFOwyH8mYI+iFoAGD1sypPmA8yZU+OIVOGr/o9IRfKmUMOiCauGAmIOAlz0W9G+ljRJTw
-	 t845fVT0ibFL7DONXUKKU9p2WR+Ew7MUPCE954B+4hmGFer5wjClHynseb6MLACWhNA==
+	t=1796608259;
+	b=Zskh9jMWe6L4JqcbiFi9IFdDR6aqzMjXwaqwSLM8eELo2KkuVan/cEBCV39PpTQmXVqW
+	 fTmp8v8C0Co1jNA029AeDayyiZ4oEqdW5raySQbVG98njZs5QlSgid7bLBHQmWJrv4pn1
+	 JXhS7MLla+Ij/HTcekuGkIFJHrStvST4/i0aVP61K1dM8NHxg9vTwOGW/emK5qfA506q9
+	 VoYiF2Qu1l590Gh45sFU/7WpOp0DOti3onLfsxcSbw0/I/OfMyDQPslZTiwV19lSnGLXV
+	 95z6qjB0vbdtfsPymSGmqIVIJEmZMFSQyQxSwvT3NGj4LtxCBxWL3nxLD3LR2VPqsAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796608257;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796608259;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 X-Received:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=HNyr6X2haR5CJaoXb8/PdCYxYwCxqx6EG/HzkV0ZAf8=;
-	b=x5GOxmJ/jC1++gDZC7Q19DLECsinDmP404YVx3vhwxby5V9ZpJffbSrKSRpylfWW408C
-	 U1ZB7UIQsaGf+P162of7V3zQ8W90wXwMc5zRYe4nwc+4WPHkMavcX2s3pYUeDKVqNemaW
-	 J4avCYAx98kS9XUk1dSIkwxuVRRJfe7ovCntIpsoWG8roC8TesL49Zn4x0w76f3u50XMw
-	 GWu1TDwxs+VukqoejisnwiKkod5+Bp5U/84EEPol8zfnzlkttHsPm/ENWZj+ehLEsPqS4
-	 xZsbmRqWyH6Q80+IsW0T7CEkAZyRQ5z336u5ir/RcET/2ibIBD77YWEiYZlK5RAm0pQ==
+	bh=IqJ/I3SBmT+TlF1a1ITrU4MQI0I86wIjm69bETpMeHQ=;
+	b=Vi0WkedXh42xPcHW04gBZk3JtwIKUzKbx2/waW+7o2nl9HHVSKVI9O4Z4iQ5UotRloAw
+	 AMPcuPeDLk8mDaONDs8HkJEcfebVMMejUD9OYmETuqc0RIuCGROLd0cFGHOZmtPQGzWza
+	 sdrFK7dtctI1cElXCXxfeaw5qzti6J3L6WfthM3rQ9eoYg3bDwqw1yDaWYmlgMVR6x8JX
+	 irp+h44DBwxm0lO8g3fv+gbtttdGPPyCuDM2WCTD12oEyzw2LauUWit7cTMawdGYAFYGN
+	 dxjF6EntvbJdSEhyOGknPZ+XNIXU24nPsbxCbqL0hsxQ02SGkUsaECakZDUQBL1/NAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dYJiL8aX;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rebWe2c+;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iOUT9UT1;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=mcMk32Cw;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F917606A33E
-	for <linux-arm-msm@vger.kernel.org>; Mon,  7 Dec 2026 01:50:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F917606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A249D606A330
+	for <linux-arm-msm@vger.kernel.org>; Mon,  7 Dec 2026 01:50:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A249D606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dYJiL8aX;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rebWe2c+
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iOUT9UT1;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=mcMk32Cw
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796608256;
+	s=mimecast20190719; t=1796608257;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=HNyr6X2haR5CJaoXb8/PdCYxYwCxqx6EG/HzkV0ZAf8=;
-	b=dYJiL8aXj+qoSO8uLivZBh9F6SbvpyajW9exenLUSwXd1EM+eZQ+SKwKt+2CXRiclyNsM2
-	OBG4P9ICha0CEl7wkNrNiael5Gy+9euuWgtQpxIwFcpRwGxBD6KxmCc2ofPbhb2gdRozV6
-	YONRSqfXaFmZuI8sjJtcDnGqDal0LrY=
+	bh=IqJ/I3SBmT+TlF1a1ITrU4MQI0I86wIjm69bETpMeHQ=;
+	b=iOUT9UT1+zouUjmNIvX7BFtFJW2IJJcWhjzvCjG6twsJKixhgq1DFz6zSFGCsOkzogN4SP
+	jd630dCSIxBY4pz/8tzUVvOB1UEAqTI55F39y5sSNyJX24IxKtOVFiGgG9XjY9XolHjxoh
+	q6MtcnVOy2kYXSeELpaW9wiNkAhvBPk=
 Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
  [209.85.222.200]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-641-1XacDZReOD2cTvB077gYaQ-1; Mon, 7 Dec 2026 01:50:52 +0000
-X-MC-Unique: 1XacDZReOD2cTvB077gYaQ-1
-X-Mimecast-MFC-AGG-ID: 1XacDZReOD2cTvB077gYaQ_1796608252
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94975041698so888723285a.0
-        for <linux-arm-msm@vger.kernel.org>; Sun, 06 Dec 2026 17:50:52 -0800 (PST)
+ us-mta-30-GxZ1qvbtNvWzoWfVDGDICA-1; Mon, 7 Dec 2026 01:50:56 +0000
+X-MC-Unique: GxZ1qvbtNvWzoWfVDGDICA-1
+X-Mimecast-MFC-AGG-ID: GxZ1qvbtNvWzoWfVDGDICA_1796608256
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-944138ed63fso397638585a.3
+        for <linux-arm-msm@vger.kernel.org>; Sun, 06 Dec 2026 17:50:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796608252; x=1797213052; darn=vger.kernel.org;
+        d=redhat.com; s=google; t=1796608256; x=1797213056; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HNyr6X2haR5CJaoXb8/PdCYxYwCxqx6EG/HzkV0ZAf8=;
-        b=rebWe2c+uxLbSAtlAiuZk8cx76P7HBk2VdtFLEGkGE9q8arLgNJ3CdjlCrp2kxSOor
-         DtMrRXCN0/Uk7xrRmgMqpmNk7pp7aek7S9ij6zxnvPET3k5tM8Ze4ylqHRiw2Xe2UkJj
-         m28v9zp6pRwCF5/RxUKnc123VReU3oiG0gfPOphnSF0bmI8cLkIGJv/HVwaDkD58wo/+
-         hbMc9U+iWRgx/5D2W1u5oMXTpoV/RM1WKTCp2W7qTU5+5qBJHJ0G2iNZQPlaRF+Ol399
-         7mWrcUz1feF2SVF/1tOvJuf/nxAESUSn/DPGNRbt3imm/sfGkWRXweLC8gfLyGU/qRx3
-         AVsQ==
+        bh=IqJ/I3SBmT+TlF1a1ITrU4MQI0I86wIjm69bETpMeHQ=;
+        b=mcMk32CwvG6MNzIMBB/r5Vr31iBjrm9AIqLQKYofps5DPjPG4OhwVmZFbjHbWWmE6p
+         AZw0xjVNofGs/vw9cYSywKxi9PrHKSsW08X3atBlCvegSjbVsgGdryR3uZQRioUlCJwm
+         ko9KoRu5OAz1vmet9iT00zbc9FZTUT1cWvQ7gI0N8XlOVzo8pMh30Qt3QDJwXFiyN6CA
+         B7gq1+dHwmfztE79ILhlOUWBDsUObQYWIrGQgYxmsVwG+ztdKMyK+V83JD3GgPrBfUxx
+         XdcFpt5tIvn1OnqUsUSlSPat4f3Zyzvnh/XCDhg1G7NsdylKzgiOxfQB3F1uOu8YefYK
+         W+/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796608252; x=1797213052;
+        d=1e100.net; s=20260707; t=1796608256; x=1797213056;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HNyr6X2haR5CJaoXb8/PdCYxYwCxqx6EG/HzkV0ZAf8=;
-        b=aVZUL/Fhpi1S5TFJxlscvGJPcZbnP3lDU3KXbO24EYvZRJ6vwI3iArsnhITHZLSxgj
-         NCYOdkp7vp04UuCr9kXTJs4OHTwbcmy2o4dBnRGQXl9tNjPFW1Cww+brzQirkNBVV4KB
-         4qTkk2L+rtrWlcHAV2bzKTNSZcDBRkahUTxhQCnkhmCp9EiTOSXvMeusj0N5a78HqGqS
-         NFylHLuhXHSbUbcUun0DSnW4NIlwYialJM3kugob4jHa5Oa5H+/PUdqnq1hfmyk7l2dv
-         Ns3ixiIspLxZGSG7J0JZcE3WsogRgJFt/nhCmxY0GEf3oHd8DhAYxxvX3bYYmeak3UI9
-         yG+w==
-X-Forwarded-Encrypted: i=1; AL+hErGNwrhj107EJMLromnqGC3OhlLoMK97P9W9LoRfy/TkijWZRmz9JcxKMqUSRmtPp/UyHj0yv6sLdBnrj3nj@vger.kernel.org
-X-Gm-Message-State: APuU4Z+l27IEUlNET81pZZDu6vMkQVYQPZFCPo9OVke9QmQ9EHRpSZqb
-	Y3XLtVRY6SJB3Mz9bK/zwYZO3xa5dey3r3p5tu2WZxS3VpXySjB/sWFPmCQ8GBjGjiEzSV0YyPI
-	pGc3/+Xgfp83EizP9EyaDD/WgbNcbRaYtx++QCXQ+AOaWNwArIhApHa2CP+A9MzVYHSc=
-X-Gm-Gg: AZFdTZcb3VHX5CzRsKj65ll/f/zifPnRHxXZDpoyHl7JQ2QaDLd/KOX0ud5ilpIKCke
-	1BBeML9uoxvhPEHLze27FzmZeDGk9sNA+AnAnUewqI2IIYwsnM8BntZ+kuAmiFSC6ByzJEqDA9K
-	8eepGbKIl+Lyd+/29k2Fyjwe3Ylr0Xa+7dlpq7AmKDLWNR+zUOBlYgTQ6dZEBOvGEoPT1S4IrEw
-	Zr256lbXVCcmzxlkTRbIjxfcHs5Sg/Qu8UiyWF/b01o+0Cm3iqxLEd0zai6mwXEq+S9KbKnvyAN
-	Ud/GHhHrauUEyEM3tguvNNtgoniE31zYCUCtFZW4znxUVlt55nN7VUmcv//oyBNtJjZcFnPqVM6
-	hbmUPZlSdMOBBcUu1T3GIMy88AuZSdDCvzO+CrFtHUvvGjTThwR6go1tcmlsmvWhaXHT5mZCLHy
-	MF9ZjSHhnYtPxwcJn4xZzwr9r8FVRUoBLWcQ1jZPeeDwYIVNodyIx35oaH
-X-Received: by 2002:a05:620a:4515:b0:93c:290e:9e9c with SMTP id af79cd13be357-94a722b43cbmr1801600185a.16.1796608252077;
-        Sun, 06 Dec 2026 17:50:52 -0800 (PST)
-X-Received: by 2002:a05:620a:4515:b0:93c:290e:9e9c with SMTP id af79cd13be357-94a722b43cbmr1801597685a.16.1796608251634;
-        Sun, 06 Dec 2026 17:50:51 -0800 (PST)
+        bh=IqJ/I3SBmT+TlF1a1ITrU4MQI0I86wIjm69bETpMeHQ=;
+        b=Pftp+7iz04mMRRLvl3Sm1canx5JcmRXwJt2nbe3Akhgs7nCgf5lNgCC8SNqWTBpmoz
+         lL4XRG7KXWthuSXzTJEZ5WGZ79a+fgDW+bqsKvrHi8J723xsLU/o5F/ZyKrIpVQyay0I
+         FOQcng//d3oI5r19asJQ+/QTc37iiVmxkpCBe/MnS7eZjtJ+Yd3p6iEh79w7j28MrTe6
+         oSGTsTm+s645stLohTrdalJRuQXRa/zMpr9IBK1hyxNw99SXqQVnZZ5GIKzRArjzz2ZR
+         aCK7ptG9qlBhDkVjuLUEqDut5Tw2Vykm2GV4IGFEPW56GU+ALjhXVMmN8eBss4XfBBx2
+         gV+g==
+X-Forwarded-Encrypted: i=1; AL+hErEBLvfIBEDhwr0ZKBJDzy/IDH2w2sgnqKu5Zg7+Myg8rRmHPMARgsxEvfvRtneolhb0F9q/vxoqVPdAcHjk@vger.kernel.org
+X-Gm-Message-State: APuU4Z9xswoiZf7eIN12DBRgjrXSHDHD76rwz5oaV7Yn+QSwZIjDD8YI
+	/nN91KxAm9CAyC2UPx3s8G4QMR2h74JOONpLM8RJyLUFDW1IDldAM+FyHNPxz7cSPYxJxmKj1co
+	rnQz89vHvi+vyKsMOST89mt/L3jQMLFaKI1c9pTWzA/3g9/b08mnC++owz9gRD4YkiN4=
+X-Gm-Gg: AZFdTZffWxQKyL+vwOU66OQKyTlqzYatqlNB19lqdeegAHI5f54NOmeK1eWJ5S3APpk
+	t9eqy/Nf1HFWXhoEYM550zAWmSCNSGItE7dqwhMPGWzVSs4Lk8PaNrQ2CXebdJCbEJoUJ8l9DwD
+	3qYzsMbvFWKf/i9DcCB5pFjuTwQV7a/70jfG9m/gbz4xOpDBxrOTzZHZIwGo0BSy52PpSM/AiJc
+	Xc4GFkTBilPjuEXsDCo5L5x5eqIexmcymQheFHGrFOQhFpQ5kuO5Q3nIgen68NOhNIs8oibHU5Z
+	vrbsP3+A3CKDtSS1CMKvgs4Dnp5bsHcU85PPOjXTmPYI4BuEcdD6VpNvcXFPCIJn+uM/jzQPiHk
+	A7nnKbg2nEDTOWtcVYvfKT2v65LeLhZFAkX8YjO3crj6vn5xvZJPI3OnDVDJeqSTG9jsEg73Chd
+	YckjR4/3Q0hvVx+KbUyjci/3LpQzDTGkl0DL9BS6iwjw4K5IsgxCf5EgrR
+X-Received: by 2002:a05:620a:272a:b0:94a:b4d:b085 with SMTP id af79cd13be357-94a82676d15mr1277872885a.11.1796608255650;
+        Sun, 06 Dec 2026 17:50:55 -0800 (PST)
+X-Received: by 2002:a05:620a:272a:b0:94a:b4d:b085 with SMTP id af79cd13be357-94a82676d15mr1277871285a.11.1796608255060;
+        Sun, 06 Dec 2026 17:50:55 -0800 (PST)
 Received: from bmasney-x1.rmtuswv.csb (c-73-183-53-213.hsd1.pa.comcast.net. [73.183.53.213])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f389ccasm805771485a.2.2026.12.06.17.50.48
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f389ccasm805771485a.2.2026.12.06.17.50.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 17:50:51 -0800 (PST)
+        Sun, 06 Dec 2026 17:50:54 -0800 (PST)
 From: Brian Masney <bmasney@redhat.com>
-Date: Sun, 06 Dec 2026 20:49:40 -0500
-Subject: [PATCH v4 7/9] pmdomain: core: use dev_shared_sync_state instead
- of genpd_sync_state
+Date: Sun, 06 Dec 2026 20:49:41 -0500
+Subject: [PATCH v4 8/9] interconnect: configure all providers to use
+ dev_shared_sync_state()
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -115,7 +115,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-clk-sync-state-v4-7-5990a685ecc6@redhat.com>
+Message-Id: <20261206-clk-sync-state-v4-8-5990a685ecc6@redhat.com>
 References: <20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com>
 In-Reply-To: <20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com>
 To: Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
@@ -143,22 +143,19 @@ Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  linux-samsung-soc@vger.kernel.org, Brian Masney <bmasney@redhat.com>
 X-Mailer: b4 0.17-dev-7ca47
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1510; i=bmasney@redhat.com;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1245; i=bmasney@redhat.com;
  s=20250903; h=from:subject:message-id;
- bh=uzMHl5MZyKtxr8gPOgJr2tVyJj0W4Jbqx/CGS2v45oA=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLFBK7/ufFkmQZzsfiibaWbGtV3WG6u/37k9ayZq24cP
- 8qV+fZ6eEcpC4MYF4OsmCLLklyjgojUVbb37miywMxhZQIZwsDFKQATKfZgZHjXsvTvBwFTTXtj
- vVmzbd5GeS18cPGT86efVYr9S1iv8QYwMsya5XZ9NfPbhP+fHRoYZ7HVTzynnHhGPe9dBec9P/a
- lkVwA
+ bh=S31xnCOz9xauZ3M+xN4gwMnEe3rDF7yPNUYA47ZAChU=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLFBG6E7lqzJax8+9aJG39x65UcOSYntnTlwalnbyx8n
+ 6CbzMsg1VHKwiDGxSArpsiyJNeoICJ1le29O5osMHNYmUCGMHBxCsBE5i1lZJjZsudh67SN1RzL
+ E2SPHY40/LqOv9qKcZr4/+j0FfrhD3oZGRb0OzL0XEmb6ba9V7nRyGH+fOd9G1a9kA8w1nadxdz
+ PxAYA
 X-Developer-Key: i=bmasney@redhat.com; a=openpgp;
  fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
-Set in the core pmdomain framework a sync_state callback of
-dev_shared_sync_state() instead of genpd_sync_state() for all pmdomain
-drivers once all consumers of that device have probed.
-
-dev_shared_sync_state() is used instead of genpd_sync_state() since a
-single device node can be a provider for several kinds of resources at
+Set in the core interconnect framework a sync_state callback of
+dev_shared_sync_state(), which is used instead of icc_sync_state() since
+a single device node can be a provider for several kinds of resources at
 once (clocks, interconnects, power domains, ...), but the driver core only
 allows a single sync_state callback per device. Rather than have each
 framework install its own (mutually exclusive) callback, the clk, icc and
@@ -166,31 +163,24 @@ genpd subsystems all use this one shared callback.
 
 Signed-off-by: Brian Masney <bmasney@redhat.com>
 ---
- drivers/pmdomain/core.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/interconnect/core.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/pmdomain/core.c b/drivers/pmdomain/core.c
-index fb40827895df..737ee89f849b 100644
---- a/drivers/pmdomain/core.c
-+++ b/drivers/pmdomain/core.c
-@@ -2816,7 +2816,7 @@ int of_genpd_add_provider_simple(struct device_node *np,
- 		genpd->sync_state = GENPD_SYNC_STATE_SIMPLE;
- 		device_set_node(&genpd->dev, fwnode);
- 	} else {
--		dev_set_drv_sync_state(dev, genpd_sync_state);
-+		dev_set_drv_sync_state(dev, dev_shared_sync_state);
- 	}
+diff --git a/drivers/interconnect/core.c b/drivers/interconnect/core.c
+index 88b9f5552587..ac719026edc9 100644
+--- a/drivers/interconnect/core.c
++++ b/drivers/interconnect/core.c
+@@ -1203,6 +1203,10 @@ int icc_provider_register(struct icc_provider *provider)
+ 	list_add_tail(&provider->provider_list, &icc_providers);
+ 	mutex_unlock(&icc_lock);
  
- 	put_device(dev);
-@@ -2890,7 +2890,7 @@ int of_genpd_add_provider_onecell(struct device_node *np,
- 	if (!dev)
- 		sync_state = true;
- 	else
--		dev_set_drv_sync_state(dev, genpd_sync_state);
-+		dev_set_drv_sync_state(dev, dev_shared_sync_state);
++	if (dev_set_drv_sync_state(provider->dev, dev_shared_sync_state))
++		dev_dbg(provider->dev,
++			"already has a sync_state callback; it must call icc_sync_state()\n");
++
+ 	dev_dbg(provider->dev, "interconnect provider registered\n");
  
- 	put_device(dev);
- 
+ 	return 0;
 
 -- 
 2.56.1
