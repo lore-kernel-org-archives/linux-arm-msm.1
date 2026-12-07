@@ -1,79 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796650795;
-	b=KQSWKkwYTf2lkFD3m3ljXOauJdE2xq+3EIVlELcwY8mNA/76lxY7foFUe/aq2ftWGWNK
-	 VRLSADZHtXcPg+EV1vQRUIZfXfMlalbly8A24gFp95jso5L0TmbDZq70Z4nl3MvMCV/+W
-	 9lJpdb+TP7Eoy20JtTqDeaYcVAjRKA/b70wGV1ClGzs6fCEQfR9joHHcl3+05NprZQ0j9
-	 gmV2cqjavWvPcChIVHAILnK1/6FZflacXIr/H2nOhbG54T29OcVrYC+X2f073M3PrpQzt
-	 H4Ki5VmUL2luHeBf12z8JAC0iT+azfQzbBEV4AUCx8eoCQpdL9flqvj9wEDtuIzi3EA==
+	t=1796650822;
+	b=Zkk+Sda4bbd7R7RloaIKVedji5oVyugog3Oyb4+K4R1Q/fFrQ0nPxR9Gm1jMQdE9uuXb
+	 0SsRAMDIy80aLkhav3mo334lI8IaBgVjfwwD7P73OXBp6qs0zTtfu5NCU2DBySo0my1e8
+	 tCeS9pItmfSha4AGVmbVH2sYlNXam+e0z7M5VZEbw4mg+vocco6/23u7ihsUPHfW2TDCo
+	 H/7GYwA1cBlWhx2qiccV2SK6YuJVS4ptX6cEe3l5aImKxnql2Id7u7kRbHG7qNcoIJWDx
+	 OstdtzmubzxWOsN+CMLAqhbSqIohRspNeDySU+hlDRXkXbP6tiSXA9d4y2pC8PnJKuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650795;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796650822;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=evGSDGi9ZiEMBJrrdusQqFFLnszxt8e89HotL/cJB60=;
-	b=V+0UftrDva4UOHGYM9snw/fmkICknJ2qxxpFdKM0oHpRTFRTU954f4v1wkMbpxgX9op2
-	 E3UHynBViAfSoF9S9JW30UXt5ATmGrgQ+Oq1s97BXBX+PAi32ve8QEcuedUqDN/I3Va+M
-	 GxYmDOqzdFBmALh8W4hBlcYlWPsoodbTJEdxVLIrwqNei03DLgkj/7fPRhHAa5s8bYlGl
-	 bT1FAWuH+w2jPzDTYIpluw5wzGdckGESlC0XIx3vLEFAejxFjeS99e60sk0mfzTwNKRhR
-	 95OVdoq+LcrQ+yLz6EJ6fr+ByEmkyaOtNL3dLj4h6Vnx9cxq9yARA+Lc1pf0pi1MkyA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=8xQiAaIXWc5qbViBt2lnV4u4gXRwus5TRPtsz/UqnMs=;
+	b=md0ItN8i/iR3HAWm3TekBqLRwx28HV6I7HJwqg5t/p9lIAj5jZBQd3szxOtcb1r5gF+u
+	 W7k16p9dae9O82XOgGvVC7/iHRDRjzh0rSaKKQiv9hQQ/e2MOVy40G8WGf8rYhc7onIuG
+	 yOhuXvEq7M4wfPFCVygESc1u3GWhMAANaikoh2f0/QTgxftqGV9wnbGQiHieJMA19aaMP
+	 XJkpWl/68KefvESeRuCr1HBTl+OMxEJzK5HCtSvVW4j217x8xhXe7PENLhHKiRej5RrBE
+	 wVh3x7Cowo1tDp4QfyTeF4XCKpAKHFOp7AOet0oZ5m6y6PgPvPxheP0LzEQz02FRIWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vn0vME5c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fBAqHfgY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF9B606A68D;
-	Mon,  7 Dec 2026 13:39:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48276606A33A;
+	Mon,  7 Dec 2026 13:40:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vn0vME5c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF0AA1F00A13;
-	Mon,  7 Dec 2026 13:39:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fBAqHfgY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0492C1F00936;
+	Mon,  7 Dec 2026 13:40:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796650795;
-	bh=evGSDGi9ZiEMBJrrdusQqFFLnszxt8e89HotL/cJB60=;
-	h=From:To:Cc:Subject:Date;
-	b=Vn0vME5cRXK+JsuBc0u5xYTxPqEgzxPtqp7KwXUfsvnlBZX8T2q+MgQfYzFSfS0B/
-	 FP93YtTMTpK5RwvMKuKkjPFwi7IlS7GH2a8J6fDfJ1grTPWvxlIdQXK9gn2UxuFCS8
-	 /s3D8xK6iAdZBMKd2DK0roV6vH7tZiKhRbTLY+HeK+0mEfk2QmOELZaUJqUjheR7vU
-	 sKpaeb1iWtEaHh7GLo3rNhUtW+i0y5nNJtbS/V09wrTin6THXguHW1z5ieSufdUStD
-	 U8vem1ku3LzYW9crUziTHdIZhy9TwyKZhk99q7/w2eLBYUg6DlECxzpzrao+8Kn/qV
-	 /Y4uTEeJ8YvZg==
+	s=k20260515; t=1796650821;
+	bh=8xQiAaIXWc5qbViBt2lnV4u4gXRwus5TRPtsz/UqnMs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=fBAqHfgYA+7MlbeQgRCr+aofFJwxVG4gVlB9TOa07WaNFMNfmZxKXtzvwFwRwRfvo
+	 fM5r455y1jUtBcENpEEOVBqzzuUxxFhzTTeo4P7zUuyQ9JZONJSpdtMsxcTBhnAKyD
+	 XnPnI13WHWlO5w5hvHmMIPfi4GSsvK4j2sAVvypECAY3XS4cX7bRfEHsQSXW6ZdkJW
+	 XYF5b5F+5eW8Bc7E3nb21tO2baX47k/o+xv1O6cfs6uQZiKSE9piIvCGXugLOVncz+
+	 axwH+9UZkvR+kACtBd7MuZQeDStOJNgHHcpFuZJeg2+cyr/rysexObHX8PYXnqbFVM
+	 sk856MbyT8IGA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Jacky Huang <ychuang3@nuvoton.com>,
-	Shan-Chun Hung <schung@nuvoton.com>,
-	linux-arm-kernel@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org,
-	Abhishek Sahu <absahu@codeaurora.org>,
-	Andy Gross <agross@codeaurora.org>,
-	Archit Taneja <architt@codeaurora.org>,
-	Artem Bityutskiy <artem.bityutskiy@linux.intel.com>,
-	Bastian Hecht <hechtb@googlemail.com>,
-	Boris Brezillon <bbrezillon@kernel.org>,
-	Brian Norris <computersforpeace@gmail.com>,
-	David Woodhouse <David.Woodhouse@intel.com>,
-	Gabor Juhos <j4g8y7@gmail.com>,
-	Guennadi Liakhovetski <g.liakhovetski@gmx.de>,
-	Harvey Hunt <harveyhuntnexus@gmail.com>,
-	Hui-Ping Chen <hpchen0nvt@gmail.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	linux-mips@vger.kernel.org,
-	linux-mtd@lists.infradead.org,
 	Manivannan Sadhasivam <mani@kernel.org>,
-	Md Sadre Alam <quic_mdalam@quicinc.com>,
 	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Paul Cercueil <paul@crapouillou.net>,
 	Richard Weinberger <richard@nod.at>,
-	Stephen Boyd <sboyd@codeaurora.org>,
 	Vignesh Raghavendra <vigneshr@ti.com>,
-	Vipin Kumar <vipin.kumar@st.com>,
-	Viresh Kumar <vireshk@kernel.org>
-Subject: [PATCH 00/10] mtd: nand: Fix 10 critical and high bugs across NAND drivers
-Date: Mon,  7 Dec 2026 13:38:53 +0000
-Message-ID: <20261207133948.3527519-1-lee@kernel.org>
+	Gabor Juhos <j4g8y7@gmail.com>,
+	Archit Taneja <architt@codeaurora.org>,
+	Md Sadre Alam <quic_mdalam@quicinc.com>,
+	linux-mtd@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 04/10] mtd: rawnand: qcom: Pass raw_cw to nandc_set_read_loc() on raw reads
+Date: Mon,  7 Dec 2026 13:38:57 +0000
+Message-ID: <20261207133948.3527519-5-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+In-Reply-To: <20261207133948.3527519-1-lee@kernel.org>
+References: <20261207133948.3527519-1-lee@kernel.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,72 +67,52 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These issues were reported by Sashiko.
+On QPIC v2 controllers, qcom_nandc_read_cw_raw() overrides raw_cw to
+ecc->steps - 1 and passes raw_cw to update_rw_regs() and
+config_nand_cw_read() so the BAM DMA engine reads from
+NAND_READ_LOCATION_LAST_CW_0..3.  However, nandc_set_read_loc() is still
+called with cw, populating read_location0..3 instead of
+read_location_last0..3 for non-last codewords and leaving stale last-CW
+location registers programmed for BAM DMA.
 
-This series addresses ten critical and high issues across Ingenic,
-Qualcomm, QPIC, Renesas FLCTL, FSMC, and Nuvoton MA35D1 NAND drivers,
-grouped by driver.  The fixes cover ECC register offsets, return codes,
-and buffer bounds, raw read and bad-block error handling, command
-descriptor validation, DMA completion and unmap paths, and per-chip
-subpage buffer allocation.
+Pass raw_cw to all four nandc_set_read_loc() calls in
+qcom_nandc_read_cw_raw().
 
-Cc: Abhishek Sahu <absahu@codeaurora.org>
-Cc: Andy Gross <agross@codeaurora.org>
-Cc: Archit Taneja <architt@codeaurora.org>
-Cc: Artem Bityutskiy <artem.bityutskiy@linux.intel.com>
-Cc: Bastian Hecht <hechtb@googlemail.com>
-Cc: Boris Brezillon <bbrezillon@kernel.org>
-Cc: Brian Norris <computersforpeace@gmail.com>
-Cc: David Woodhouse <David.Woodhouse@intel.com>
-Cc: Gabor Juhos <j4g8y7@gmail.com>
-Cc: Guennadi Liakhovetski <g.liakhovetski@gmx.de>
-Cc: Harvey Hunt <harveyhuntnexus@gmail.com>
-Cc: Hui-Ping Chen <hpchen0nvt@gmail.com>
-Cc: Jacky Huang <ychuang3@nuvoton.com>
-Cc: Kees Cook <kees+treewide@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-arm-msm@vger.kernel.org
-Cc: linux-mips@vger.kernel.org
-Cc: linux-mtd@lists.infradead.org
-Cc: Manivannan Sadhasivam <mani@kernel.org>
-Cc: Md Sadre Alam <quic_mdalam@quicinc.com>
-Cc: Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Paul Cercueil <paul@crapouillou.net>
-Cc: Richard Weinberger <richard@nod.at>
-Cc: Shan-Chun Hung <schung@nuvoton.com>
-Cc: Stephen Boyd <sboyd@codeaurora.org>
-Cc: Vignesh Raghavendra <vigneshr@ti.com>
-Cc: Vipin Kumar <vipin.kumar@st.com>
-Cc: Viresh Kumar <vireshk@kernel.org>
+Fixes: f60f5741002b ("mtd: rawnand: qcom: Update code word value for raw read")
+Closes: https://sashiko.dev/#/bug/linux-1421b1a7-4ab3-4baa-b487-1c580db141ae
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/mtd/nand/raw/qcom_nandc.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Lee Jones (10):
-  mtd: rawnand: ingenic: Fix BCH_BHERRn register offset in
-    jz4725b_correct()
-  mtd: rawnand: ingenic: Return corrected bitflip count in
-    jz4725b_correct()
-  mtd: rawnand: ingenic: Bound byte offset in jz_nand_correct_data()
-  mtd: rawnand: qcom: Pass raw_cw to nandc_set_read_loc() on raw reads
-  mtd: rawnand: qcom: Propagate read errors in qcom_nandc_block_bad()
-  mtd: nand: qpic_common: Clear and validate last_cmd_desc before
-    submission
-  mtd: rawnand: sh_flctl: Reinitialise dma_complete before DMA
-    submission
-  mtd: rawnand: sh_flctl: Fix DMA unmap on mapping and prep errors
-  mtd: rawnand: fsmc: Reinitialise completion and sync DMA on timeout
-  mtd: rawnand: nuvoton: Store subpage buffer per NAND chip
-
- drivers/mtd/nand/qpic_common.c                |  6 ++++++
- drivers/mtd/nand/raw/fsmc_nand.c              |  4 +++-
- drivers/mtd/nand/raw/ingenic/jz4725b_bch.c    |  4 +++-
- drivers/mtd/nand/raw/ingenic/jz4740_ecc.c     | 15 ++++++++++-----
- .../nand/raw/nuvoton-ma35d1-nand-controller.c | 14 ++++++++------
- drivers/mtd/nand/raw/qcom_nandc.c             | 19 ++++++++++---------
- drivers/mtd/nand/raw/sh_flctl.c               | 17 ++++++++++++-----
- 7 files changed, 52 insertions(+), 27 deletions(-)
-
+diff --git a/drivers/mtd/nand/raw/qcom_nandc.c b/drivers/mtd/nand/raw/qcom_nandc.c
+index abca02f54d74..e3e5fcec8166 100644
+--- a/drivers/mtd/nand/raw/qcom_nandc.c
++++ b/drivers/mtd/nand/raw/qcom_nandc.c
+@@ -373,16 +373,16 @@ qcom_nandc_read_cw_raw(struct mtd_info *mtd, struct nand_chip *chip,
+ 	}
+ 
+ 	if (nandc->props->supports_bam) {
+-		nandc_set_read_loc(chip, cw, 0, read_loc, data_size1, 0);
++		nandc_set_read_loc(chip, raw_cw, 0, read_loc, data_size1, 0);
+ 		read_loc += data_size1;
+ 
+-		nandc_set_read_loc(chip, cw, 1, read_loc, oob_size1, 0);
++		nandc_set_read_loc(chip, raw_cw, 1, read_loc, oob_size1, 0);
+ 		read_loc += oob_size1;
+ 
+-		nandc_set_read_loc(chip, cw, 2, read_loc, data_size2, 0);
++		nandc_set_read_loc(chip, raw_cw, 2, read_loc, data_size2, 0);
+ 		read_loc += data_size2;
+ 
+-		nandc_set_read_loc(chip, cw, 3, read_loc, oob_size2, 1);
++		nandc_set_read_loc(chip, raw_cw, 3, read_loc, oob_size2, 1);
+ 	}
+ 
+ 	config_nand_cw_read(chip, false, raw_cw);
 -- 
 2.56.1.915.g69d5ec7298-goog
 
