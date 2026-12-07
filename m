@@ -1,62 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.31.198.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796627383;
-	b=F771gmwCo5b3uthrmDJrnCY10ji6viz2yTlHiGb4HGD06f7GSzjrQc8U9heAZzfFRhw9
-	 38ALckLZaVTB/cu8ICjLI/6YCs1NNDVu+oKnZM9pQI+zyA21pAzItmaZ6piwkGTAhXVdE
-	 Y2Y1K0jKJaq5H2ZJtA690Cpb9UqESx0y6Mrj2iA7PqSuJjfWkHonabcEGq5ub4t5yRkG2
-	 PN6OfgB+qZhQzk3B0c4D9E09EnhSyYOlKDHH6Xgai2wagIr8AReWnXmst0juxZOG24sYb
-	 zFq4xlhWOTYT5VetHs3UxkgG3ODRF2ReKPsHYOD/AS9K8Oqk25er3V9GPo5E4zbRpZw==
+	t=1796627408;
+	b=twUplIzQUxEXGQkhtjb3j/Xcc1F8JC40uQaB7jsjhUy7/Jng7Z8TvniCdgYPQg+gO+bV
+	 2fAuK5i6TnlzFjK3RVJZRNTcAMguDDHBetAteRPwSb5dLySQHleqv4/SepAuDaedVaHWH
+	 R0m9RC1di1BIuhq2q2TyptV7KDgiu8pU0dBEww9U6YCEPKWr+5nU9VgDxjxbDCpGiIbKa
+	 2FlEuG6tEpPoWAjzEWx8evveLoM77oIAGcE2hBgxK8CdizH5S6mO00qBE+XDxxr2DFDxx
+	 siknKb1NV8cuRCbb8c0MJJsLstVUw21ntdxudHU1tdgHinWlEe7ieyxrvYwnmrG7bKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796627383;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=US2D9RoSA5AIoHRDiKga+VqgLoBWNjEurOSZjAHmPNg=;
-	b=J6FeL0gn85vu1K08LoeLhlgJKVIw4/d+FaHsqvrEQffsswMMMXjPt763IE65UiK3/6Eb
-	 jywgHI0YnyuTqSGDKlZAEwKrJmdcRtjkMTkvqGvDjsRIfsuQ2gSV94Lktl/xY6udcWaQB
-	 7iqEH0n5ZFBL+EL/YTiTgvUu3b3ni0DViXywVL17M+bapRgjHv57U9QhyiLlpANI7FTT+
-	 NamEQam5U9PIQt8FDtOFBr9MS3aj+fgqaROKPq5ksbyv0rft/sYLcvmbPeMAvrTPTNUex
-	 zq/RhFb9TiHqH/lgepmLsLC/Zto4nWozLVgO9EYUfTnHD4ES/mWo/MlSIaRi8LQTLiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796627408;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=Wj6TczB72f2FtbTTL24PKYkkp7BqFQoJw2ficw3Mb4A=;
+	b=liobuxkRQ0XIuJxVbhwu6xDI3hCJqgKvNjd3Bu6m2nfPIE+/MtQMLZPLeSYxyfrbBKjY
+	 3curVGziYnTy36CXqYrbhzSvbkC8HGmzORxWye9bzAGMjk/wuzSQtkWokAWlcWtOJBgr6
+	 YpWEJ3ou04AWzRa9IXPG1vLLlybmBq7Nu0AWF4rzd4KLwHwv1udQuPjTvDlK/J8tz2F0X
+	 CQPnmsfwQr/qP03tPvakiBbjuFZXY9rlY8j4JhF3ANcokjRpnQApcErRGNfrBPF/7Ag3z
+	 CG+p2lbM2Wz1ka9diZTyQAyX/IL1kT5wVi4R5YQoKyZjlgu9yRdgspeq9dZXn2LGAlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pTigNUTi;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dmarc=none header.from=minlexx.ru;
+	spf=none smtp.mailfrom=minlexx.ru;
+	dkim=pass header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=vj2621cx;
+	arc=none smtp.remote-ip=31.31.198.150
+Received: from sm24.hosting.reg.ru (sm24.hosting.reg.ru [31.31.198.150])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ECBC606A31D;
-	Mon,  7 Dec 2026 07:09:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ECBC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 522C8606A31F;
+	Mon,  7 Dec 2026 07:10:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 522C8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=minlexx.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=minlexx.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pTigNUTi
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=US
-	2D9RoSA5AIoHRDiKga+VqgLoBWNjEurOSZjAHmPNg=; b=pTigNUTijM9auoTs6a
-	SHvcCxdkBLQO291ggY8uwWIsMso+i74Z9mrn5nT6mMQP3WaoeLFeUD50xx245FI8
-	2imQIjf3h26Uty+l3pJXQIClSvP3qWbIOSY8AXfPEtURxv7Vlhg8fcNbVAnNg880
-	tfgbPPNOh8NXJRh2lobX1ijYs=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3P7eCWxZrIT_UNw--.44896S2;
-	Mon, 07 Dec 2026 15:08:52 +0800 (CST)
-From: Wanhui Fu <fuwh1120@163.com>
-To: tiwai@suse.com,
-	kees+treewide@kernel.org,
-	ajay.nandam@oss.qualcomm.com,
-	srini@kernel.org,
-	lgirdwood@gmail.com,
-	broonie@kernel.org,
-	perex@perex.cz
-Cc: linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	Wanhui Fu <fuwh1120@163.com>
-Subject: [PATCH] ASoC: qdsp6: q6apm-dai: Close graph and free prtd on compr open error
-Date: Mon,  7 Dec 2026 15:08:49 +0800
-Message-Id: <20261207070849.4113663-1-fuwh1120@163.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (1024-bit key, unprotected) header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=vj2621cx
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=minlexx.ru;
+	s=dkim; h=Cc:To:In-Reply-To:References:Message-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Subject:Date:From:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=Wj6TczB72f2FtbTTL24PKYkkp7BqFQoJw2ficw3Mb4A=; b=vj2621cx/7Wdz6A5V2TjQPPQ1B
+	61/yy62Ltl8dhsEQr6Yt6inqiFcxu8CWIcvmRmfUkNfzBJzwseNfecYJWmuMeI7KbBHGyzP/IlBo2
+	36g77Ee+XU3gaRvUBcqImPKiOaYqzzVpLlrnIplNhnVjUOCv+elEzv0nfjMUt7jourmM=;
+Received: 
+	by sm24.hosting.reg.ru with esmtpsa (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(envelope-from <alexeymin@minlexx.ru>)
+	id 1xaSrE-0000000GkMm-2OeE;
+	Mon, 07 Dec 2026 10:09:57 +0300
+From: Alexey Minnekhanov <alexeymin@minlexx.ru>
+Date: Mon, 07 Dec 2026 10:08:23 +0300
+Subject: [PATCH 1/3] arm64: dts: qcom: sdm630-sony-nile: Set pin properties
+ for volume down
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -66,77 +60,68 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3P7eCWxZrIT_UNw--.44896S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ZF13XFWxury3CrW3tw1xuFg_yoW8trW5pa
-	yrKFZ8Jry0vFyfC39Iyrn5Wr43Jr4rAFWkGw1jk34Iy3W3Xrnavry2qry09F43KFyrJr4k
-	XwsFq34Yk3WfK3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UYksgUUUUU=
-X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7gRY92sWW4Ro1QAA3a
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-sdm630-sony-nile-some-fixes-v1-1-14a00d0dba79@minlexx.ru>
+References: <20261207-sdm630-sony-nile-some-fixes-v1-0-14a00d0dba79@minlexx.ru>
+In-Reply-To: <20261207-sdm630-sony-nile-some-fixes-v1-0-14a00d0dba79@minlexx.ru>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ phone-devel@vger.kernel.org, Alexey Minnekhanov <alexeymin@minlexx.ru>
+X-Mailer: b4 0.16.0
 
-In q6apm_dai_compr_open(), if snd_dma_alloc_pages() or
-q6apm_dai_scm_assign() fails, the opened graph and prtd are leaked
-because ASoC does not invoke the free callback for a failed open.
+Add missing pinctrl description for volume down key (which is on PM660L
+gpio number 7). The missing description did not cause problems for linux
+in practice, but lack of proper pin configuration was visible e.g. in
+U-Boot.
 
-Fix this by properly unwinding the DMA buffer, graph, and prtd on
-error paths.
-
-Found by self-developed static analysis tool and compile-test passed.
-
-Fixes: 88b60bf047fd ("ASoC: q6dsp: q6apm-dai: Add open/free compress DAI callbacks")
-Signed-off-by: Wanhui Fu <fuwh1120@163.com>
+Signed-off-by: Alexey Minnekhanov <alexeymin@minlexx.ru>
 ---
- sound/soc/qcom/qdsp6/q6apm-dai.c | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/sound/soc/qcom/qdsp6/q6apm-dai.c b/sound/soc/qcom/qdsp6/q6apm-dai.c
-index 3dcbaa64f2c0..5102432294ad 100644
---- a/sound/soc/qcom/qdsp6/q6apm-dai.c
-+++ b/sound/soc/qcom/qdsp6/q6apm-dai.c
-@@ -823,8 +823,7 @@ static int q6apm_dai_compr_open(struct snd_soc_component *component,
- 					SNDRV_PCM_STREAM_PLAYBACK);
- 	if (IS_ERR(prtd->graph)) {
- 		ret = PTR_ERR(prtd->graph);
--		kfree(prtd);
--		return ret;
-+		goto free_prtd;
- 	}
+diff --git a/arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi b/arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi
+index 40522e237eac..c54f6ceb350f 100644
+--- a/arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi
++++ b/arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi
+@@ -11,6 +11,7 @@
+ #include <dt-bindings/input/input.h>
+ #include <dt-bindings/input/gpio-keys.h>
+ #include <dt-bindings/leds/common.h>
++#include <dt-bindings/pinctrl/qcom,pmic-gpio.h>
  
- 	runtime->private_data = prtd;
-@@ -832,7 +831,7 @@ static int q6apm_dai_compr_open(struct snd_soc_component *component,
- 	size = COMPR_PLAYBACK_MAX_FRAGMENT_SIZE * COMPR_PLAYBACK_MAX_NUM_FRAGMENTS;
- 	ret = snd_dma_alloc_pages(SNDRV_DMA_TYPE_DEV, dev, size, &prtd->dma_buffer);
- 	if (ret)
--		return ret;
-+		goto close_graph;
+ / {
+ 	/* required for bootloader to select correct board */
+@@ -90,7 +91,7 @@ cam_vana_rear_vreg: cam-vana-rear-regulator {
  
- 	if (pdata->use_scm_assign && !pdata->has_reserved_mem) {
- 		ret = q6apm_dai_scm_assign(pdata, prtd->dma_buffer.addr,
-@@ -840,8 +839,7 @@ static int q6apm_dai_compr_open(struct snd_soc_component *component,
- 		if (ret) {
- 			dev_err(dev, "SCM assign compr buffer failed: %d\n",
- 				ret);
--			snd_dma_free_pages(&prtd->dma_buffer);
--			return ret;
-+			goto free_dma_pages;
- 		}
- 	}
+ 	gpio-keys {
+ 		compatible = "gpio-keys";
+-		pinctrl-0 = <&gpio_keys_default>;
++		pinctrl-0 = <&gpio_keys_default &vol_down_default>;
+ 		pinctrl-names = "default";
  
-@@ -855,6 +853,14 @@ static int q6apm_dai_compr_open(struct snd_soc_component *component,
+ 		key-camera-focus {
+@@ -214,6 +215,16 @@ &blsp2_uart1 {
+ 	/* HCI Bluetooth */
+ };
  
- 	q6apm_enable_compress_module(dev, prtd->graph, true);
- 	return 0;
++&pm660l_gpios {
++	vol_down_default: vol-down-default-state {
++		pins = "gpio7";
++		function = PMIC_GPIO_FUNC_NORMAL;
++		bias-pull-up;
++		input-enable;
++		qcom,drive-strength = <PMIC_GPIO_STRENGTH_NO>;
++	};
++};
 +
-+free_dma_pages:
-+	snd_dma_free_pages(&prtd->dma_buffer);
-+close_graph:
-+	q6apm_graph_close(prtd->graph);
-+free_prtd:
-+	kfree(prtd);
-+	return ret;
- }
+ &pm660l_lpg {
+ 	qcom,power-source = <1>;
  
- static int q6apm_dai_compr_free(struct snd_soc_component *component,
+
 -- 
-2.25.1
+2.56.1
 
