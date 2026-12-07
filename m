@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796661947;
-	b=pQ4D/Ip+nrymR8P5fHEgV5w8bSSdUfru1MTLrvFcraZOU52HfBUkQJxRrh7y7YwvEAss
-	 pbZ+q5MrNxIRlzP0IErGCrQXy5HeHbfYl+UOKeCyqZS/MZcCM0G1+Lqwie3Rjm02sWLUm
-	 ZhFieKJr7tefG+nG/lnjLFsZEflALASIC+8FCC2BspPz44jiWfxuaPUpXDm0/GrbYoMu2
-	 8IzycZQmmAuOwRpOnImGaCCEMmoE19ck0lCcvo5bdoUf5zuoukSQYDam6MECi8loYgJuj
-	 Ow0xkQJa9hWe+IRs330W1s1xjP7Nt+YNwcEB0vN0zuuOr+4bjPqhqwLY+DvNfasBiYA==
+	t=1796662285;
+	b=TZGDpWkA4i9jrkmCUupQSN2BWiNzFofmti0QifRQhoQ/6vwP7nNl7EXPafbWYZL0b1BX
+	 wuBnseV+m9Jg3N6MwLWw+sFu53AB4btpO2/IdKZ+pruHod9eBfqJ3eFBnPxIgle8okA2W
+	 qBFrB/63xRPDHLDKdS7uEd5u10RpvWpDuS2khXM7t/9KmMpKMthVTQbBdQ7f3e+X7JZQ1
+	 k+0KC+7yrjH5LjZtKt53L2JKpC07fTKS6TMD+Q2pQ9U4UTVgMnab8OhM+cq858WXRynh7
+	 JiejDRUZVP4pNnRTg2Irig1Om2TDdV2iVc5YmSN7MHfcbb+bnSUBmZlpd3KxdXYASiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796661947;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Rwc5MT3wezNX1zi5/tKva8RAuj5HlnepibzsZfyhiis=;
-	b=k2JgZilpU5dpYvp1JNaBLxvRfXbZm57BGuJtpxH9v+4JO+ZlY6HJRwfhE/unJwNaMdSH
-	 3EnjIW1gTmRvkt+H7jNTgrwjRBpd2J/0tsaCjcdpg+lBerbbq8JHRaRR3NyJOsQWYgDf+
-	 +Jsmq1dNDVmltbohu297zhFiyxtt5r9709598FkjyyORai3fhGtPcMsj05QjIzvvE2vVD
-	 aPvO7fdg92yjs8SIBIVzSvI+wdfVZm3HINPQ/SKCmpZOQpSv8aCcPz2v2ICxfnFnJoUVE
-	 9X+rD7tBiILrZoLCfr6+Ja6Os34kKcgZtLjSl2SQ36fPUcJjaixAESMnslk8NKB5GSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662285;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=dzTKDLhMbMpesDZnOE8mV6Ui+ZJqWKEQf8e3xRyYvBk=;
+	b=sEgJekUO5HVBdGIiHB42oJjxSTxd9YaNiy71rq8hwOGF3o58rwOkt+d6KE+eOqlFO5uR
+	 Q7+usi9/8lp3+2ZVmA0mCDuQmluzIoUONMt36ByvLNyiwB9bXrMH9aallvFNrBniiaNGy
+	 HzdFOmh9E45LKkeVlj5xVSFCq+EraFOrvi0NOzSdfPxDoxMgh5XcCNp1NZ4b/qPrOQTxl
+	 QedZok4/RDQn1XF3Mg+Obx48aYhjhLPmuGTqPemmurgH9XTqoIG+elu0dAMoZi4z0XFoJ
+	 eJBbfLw/Y3/3vrXgYzLq4v4+YZsYN+CaQfbpeDDTenHJ+ut+IdAXHhKER3yX4ThkJFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7HiKXvU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Yrp6U6E/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54F39606A31D;
-	Mon,  7 Dec 2026 16:45:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49817606A31D;
+	Mon,  7 Dec 2026 16:51:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7HiKXvU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 916121F00A07;
-	Mon,  7 Dec 2026 16:45:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yrp6U6E/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7A1F1F00936;
+	Mon,  7 Dec 2026 16:51:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796661946;
-	bh=Rwc5MT3wezNX1zi5/tKva8RAuj5HlnepibzsZfyhiis=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=O7HiKXvUzhdQ3aU7x32mw2v5/Aaxga+dg5cGjrt89W3iEjdq5eBsOQCFQLs6aQimE
-	 NQzPsh8E9Wrzp7NsX42C2Zf1LRVRkomcqzxMC3sqElZwoG1VKslyURtGQ4XQ/43Kwy
-	 1LyHSAeev4Ach6vn41VKRJWSVSUtYIczFLiSFKgIEHNRjWO8el6sfgw6vUdbsqLmUm
-	 Cq4QxWUVmEkXkX/J3U6ycwrb0WX7GUccZtkJ58s2IPHDHIfvxUrFVtg3N6F6SaPLo4
-	 mHxnA/6r7jhbx0kutnLbd4lVzgnBSFW/2qnGODQ6IaNKd+BpxIkSZqludBRLh1NMOo
-	 nXnWG+8lAzpKA==
-Date: Mon, 7 Dec 2026 10:45:44 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Abdur Rofik <rofikcoga@gmail.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	phone-devel@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	dri-devel@lists.freedesktop.org,
-	Bjorn Andersson <andersson@kernel.org>
-Subject: Re: [PATCH v6 4/6] dt-bindings: input: touchscreen: add LG SW42902
-Message-ID: <179666194432.980222.16157092104194349871.robh@kernel.org>
-References: <20261125032802.8460-1-rofikcoga@gmail.com>
- <20261125032802.8460-5-rofikcoga@gmail.com>
+	s=k20260515; t=1796662285;
+	bh=dzTKDLhMbMpesDZnOE8mV6Ui+ZJqWKEQf8e3xRyYvBk=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=Yrp6U6E/+r3iGyCgPc+DJok/6PxfVbrWOCqwz04A2Z3IkUmHm7BEAu8eR6j5uIBrP
+	 nFa0LR4nZZ4JSwpqEKDfoLvZ0dlk4JC8euPk9wVzAVKbCZEmsAHp9UFBYUlDXkbIsC
+	 bVk81WqxJrT6zb/R89iAJOqzg000/m3M2n7a/Mar7wAdvgxo0q0CTJz72IkfeI8OeP
+	 bvGsY9SwiY//ruEZqVjYpPOcoyymH7l550A2UEG+ZU5vy/qafNnluYwicq1c0tA+6G
+	 tbqxkwqq7E6LkrfzVLacOnPPbKzzRw9sxANOSkr3IrVsNVpDZoqZRX/U9SsyAuK2AH
+	 yOQhY0N+pYCwQ==
+From: Mark Brown <broonie@kernel.org>
+To: Srinivas Kandagatla <srini@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, 
+ Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org
+In-Reply-To: <20261206-audioreach-shmem-payload-size-v1-1-9a61f46e9bb2@gmail.com>
+References: <20261206-audioreach-shmem-payload-size-v1-1-9a61f46e9bb2@gmail.com>
+Subject: Re: [PATCH] ASoC: qcom: audioreach: Fix payload_size in
+ audioreach_shmem_set_media_format()
+Message-Id: <179665521978.222727.288000597620839454.b4-ty@b4>
+Date: Mon, 07 Dec 2026 14:53:39 +0000
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -65,22 +61,46 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125032802.8460-5-rofikcoga@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1181; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=zLy5DI5K3ckm3jRboxj3kqfz9YNhY43EA/IvLat/GMY=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFnnC2bqvaPeEdz5nCBjsmmT9115v4P/fGLLvveVFr6
+ 67Jn85P6ChlYRDjYpAVU2SJy+J+WV/yeg3fwYVtMHNYmUCGMHBxCsBE0sMZfjImVbSe2i64+MGB
+ vbFuW0VXP3UL4nw8863q5pRrSoFCskKMDK1tMvcmdR65x73EqHvCtO9rV6ukvvgU+vtsD0+OjL2
+ jJSsA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
+On Sun, 06 Dec 2026 19:52:50 +0100, Lorenzo Golluscio wrote:
+> ASoC: qcom: audioreach: Fix payload_size in audioreach_shmem_set_media_format()
 
-On Wed, 25 Nov 2026 04:28:00 +0100, Abdur Rofik wrote:
-> Document the LG SW42902 I2C touchscreen controller, including
-> its interrupt, reset GPIO, power supplies, and panel touch properties.
-> 
-> Signed-off-by: Abdur Rofik <rofikcoga@gmail.com>
-> ---
->  .../input/touchscreen/lg,sw42902.yaml         | 72 +++++++++++++++++++
->  MAINTAINERS                                   |  6 ++
->  2 files changed, 78 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/input/touchscreen/lg,sw42902.yaml
-> 
+Applied to
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.4
+
+Thanks!
+
+[1/1] ASoC: qcom: audioreach: Fix payload_size in audioreach_shmem_set_media_format()
+      https://git.kernel.org/broonie/sound/c/394e1d6c5ede
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
