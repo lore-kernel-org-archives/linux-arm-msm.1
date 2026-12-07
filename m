@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796616286;
-	b=bTv4g/Po7Zob53MV6XVnLDsIRnTB25qGKaGvGPuOUH5lqu0hSaoxmkMlU9i4t0dtmWT9
-	 M99A8eFyuEuxgFS74A0CTzMNGzrEn7cnr6Lrtf6Dqgm2Jr41vYM7QXGO1NPejzDPVc4jb
-	 uD2KuvuVcjL4ECp1AfZvEvnhAxrYkZ7Vl7fUiMe4j5OfuEioj3JptpzqF+1LKjQkO2LS1
-	 9LZrmdw0Qj5okZK7PuPeZYLvWj+MHNAjN3jnThx5Rzt/A8YqeMsY800LB/bdhXsQLW9OX
-	 1ox5yGK55GEtVhLhrhznqTxWDzR5uNKEAzLG8cOXKVTwCTvbnkyU9ssitdI6dCkZcwA==
+	t=1796616846;
+	b=ZSJ9X/hpR4Za9ow7oy08dl55wedVCGCjaXXI18dnjuOwC8efhM3D2B7orOSBdead/ZCu
+	 jpWJKpwskNuf/hbezBBGDIjyaPlGH7VlXXlYu+WwNO0EGiKBKtNIsUmtV2ZOMBWyRHNvz
+	 +kQTO5SiL5mZBjZUlmXw8bG0vVkNujuRoMOCXDT5ctdY5X8Ogt0TCwjEvoF+9mtcYKmX7
+	 ZSRXpUcFITHd1VSSeD48141M9XSH7aatJMHzBjkpM9Zk6NXnwDVVk4d+1Nq77S4EZMe0l
+	 ldXmokXDjiRwbXq37kTa3gN6UyTULp5A6K/IwHMm0xiR8cYQlU4kpY7ZQvmzYbZqK/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796616286;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796616846;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hNpwp+IKrj/29bkTS3JJlrvhp81zfD0Ffi94lrgQqCE=;
-	b=hCUK2WcGBuoyjuXtYgkecTCFa1ZVf0X/YSJgFD4ee+5i3YzedyfKitayUHnsX3sE5cHQ
-	 +W7khTaE0Rx5nvoQBDUxStUr4eBQ0vR7cqgY9ZNqZ70t1612kgvOBRIfk7fVJhUqKQatd
-	 4AVL2m5sFLx0MjgWjjjq9ZBIIcZlQdzKlWLSG4jN6b3hkYn9v8aOYh6tYmyYGWMui05l/
-	 G2ipaq8kNOhjyDdLxRjhbbe/MN5I7+gLR/8pRTv80b8bNXbBxX6LMEHbD20fvUZ1AOGlM
-	 5Y4ZWa2fmXV8qbZ9njK+EXsP8g1YWctk3kOI8mPeAJXHvSvbUOK9pIYufRnM9CMIHNA==
+	bh=saoBIN9bP0S7onw3IaWMtIn+sOu/JrdE8EVuUQpah+M=;
+	b=YXn35qECBKs37OFZlDtCvIB9zESW66bmsBMft8jgAGimBk5ycJIogs24PAk6gXhWssnn
+	 O6iNjGzEJijCe5nOytIWKYwvXaWckQ2I7TE6hTRtlX/xLazEgihs1L382DmbYyY5TQOzn
+	 j8polGWu3fjoj+f6JRDAJc0f4NWmISOrCCbaRsEGr4uonNpf3D2RcXZZBPaX1LvD6k2Wy
+	 zo5p/1sumxsFd2R5rAud+A6MHmzEI0OiCpcMyFDv0JD3Q/ZapYCueRqi0esXKGzOIzqWw
+	 Wkb70piq+DqfY2MZ7gKegdRYQ+o+evnboiy2hPQHnys7LuxK9SDf4eKlxxcWAFW8jgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJSVD8uw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CbG7VcHv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C223606A31D;
-	Mon,  7 Dec 2026 04:04:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4314F606A31D;
+	Mon,  7 Dec 2026 04:14:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJSVD8uw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFBA51F0093B;
-	Mon,  7 Dec 2026 04:04:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CbG7VcHv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 671301F00936;
+	Mon,  7 Dec 2026 04:14:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796616285;
-	bh=hNpwp+IKrj/29bkTS3JJlrvhp81zfD0Ffi94lrgQqCE=;
+	s=k20260515; t=1796616846;
+	bh=saoBIN9bP0S7onw3IaWMtIn+sOu/JrdE8EVuUQpah+M=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GJSVD8uwx7rlHSA1KzuWTiQsZmmtZmd6Sq/4Tlp4oyhHo9Pd0JIPaP1wdlMsZnNQY
-	 3X3SQNt2V1mYl6OcV/sODiLEvc4TkdT14MTAJCsxr3ZxJKvGLtYWAZBlE5SF9sY5uP
-	 qGkFuNrRROOVKc/xsE4RCaOCkqHkuwCa8NOuzk6GGiXPyta+f9jVWoclSSpU2/j/hk
-	 l5YKpiDYFH4tpJM31PVnTlrDFBJ8WGpVTxzjgpHgPm9bYmNla+ljwHW7spaWkjSak0
-	 /+A35rPax1wlhmOa5KNWI86iIvqeXXJhvtf30vO6dXKoOKznpRkCMpzhjaNp9WPK+i
-	 nHOlSvrPV3r+w==
-Date: Mon, 7 Dec 2026 05:04:41 +0100
+	b=CbG7VcHvPY55+zaUdLiT0893sQXe0zW6y67cBkG9hxhHLRZRuBUqqBLZG/LuB6RVT
+	 ELGZiEaJB3Q1/eumitP3VIqXw2h045EsIq5lZZu34oPhAUb9taSfOEEDcnfJfS1Cdp
+	 xzlJankJqKZyvpCJMA8Zht70NqJv68ZTibPsLRSfqbY49H1F8W809e0hbkrd1VjeHp
+	 EwLUaZbB091HcaFIZqApt9jWwg1XKA3acsEN7wOOfIP4E7eg50Z+0MrSc/h/6faY0r
+	 /vfDbOuoeMd1CtZvfjpuRarrawhzY1s7Gfsn05UHAd68b5a2AuhpdcvtRyCiWn8IJY
+	 QspjpgLgejhUw==
+Date: Mon, 7 Dec 2026 05:14:02 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
-Cc: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
+To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
 	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Guru Das Srinagesh <linux@gurudas.dev>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Mark Brown <broonie@kernel.org>, linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Dhruvin Rajpura <drajpura@qti.qualcomm.com>, 
-	Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>, Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>, 
-	Oleg Keri <okerixx@gmail.com>, Burke Cates <burke.cates@gmail.com>, 
-	Christian Cortner <ccortner@gmail.com>
-Subject: Re: [PATCH v6 3/8] dt-bindings: mfd: pm8008: Add mode constants for
- PM8010 regulators
-Message-ID: <20261207-galago-of-strongest-luck-bbfc95@quoll>
-References: <20261204-pm8010_i2c_support-v6-0-55c4146e1bd4@oss.qualcomm.com>
- <20261204-pm8010_i2c_support-v6-3-55c4146e1bd4@oss.qualcomm.com>
+	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	devicetree@vger.kernel.org, alsa-devel@alsa-project.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+Subject: Re: [PATCH v5 05/24] ASoC: dt-bindings: qcom,wsa8840: allow one
+ sound DAI cell
+Message-ID: <20261207-humongous-devout-caracara-aca7bd@quoll>
+References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
+ <20261204113101.1141644-6-srinivas.kandagatla@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -67,60 +68,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261204-pm8010_i2c_support-v6-3-55c4146e1bd4@oss.qualcomm.com>
+In-Reply-To: <20261204113101.1141644-6-srinivas.kandagatla@oss.qualcomm.com>
 
-On Fri, Dec 04, 2026 at 11:20:04AM +0530, Jishnu Prakash wrote:
-> diff --git a/Documentation/devicetree/bindings/mfd/qcom,pm8008.yaml b/Documentation/devicetree/bindings/mfd/qcom,pm8008.yaml
-> index 2701aa755f31..64d4e26d16fa 100644
-> --- a/Documentation/devicetree/bindings/mfd/qcom,pm8008.yaml
-> +++ b/Documentation/devicetree/bindings/mfd/qcom,pm8008.yaml
-> @@ -82,11 +82,42 @@ properties:
->      type: object
->      additionalProperties: false
->      patternProperties:
-> -      "^ldo[1-7]$":
-> +      "^ldo[1-2]$":
->          type: object
->          $ref: /schemas/regulator/regulator.yaml#
-> +
-> +        properties:
-> +          regulator-allowed-modes:
-> +            items:
-> +              enum: [ 0, 1 ]
-> +          regulator-initial-mode:
-> +            enum: [ 0, 1 ]
+On Fri, Dec 04, 2026 at 11:30:41AM +0000, Srinivas Kandagatla wrote:
+> From: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+> 
+> The codec now has a VI sense capture DAI next to the playback DAI, so
+> boards which wire up speaker protection need to address them separately.
+> Allow '#sound-dai-cells' to be 1 for those, keeping 0 valid for the
+> boards which only use playback.
+> 
+> Signed-off-by: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+> Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+> ---
+>  Documentation/devicetree/bindings/sound/qcom,wsa8840.yaml | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
 
-Here you explain the meaning of values and provide path to the bindings
-header file.
-
-> +        unevaluatedProperties: false
-> +
-> +      "^ldo[3-7]$":
-> +        type: object
-> +        $ref: /schemas/regulator/regulator.yaml#
-> +
-> +        properties:
-> +          regulator-allowed-modes: false
-> +          regulator-initial-mode: false
->          unevaluatedProperties: false
->  
-> +allOf:
-
-Please place it after "required:" block.
-
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: qcom,pm8008
-> +    then:
-> +      properties:
-> +        regulators:
-> +          patternProperties:
-> +            "^ldo[1-2]$":
-> +              properties:
-> +                regulator-allowed-modes: false
-> +                regulator-initial-mode: false
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
