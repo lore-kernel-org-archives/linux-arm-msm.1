@@ -1,79 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796660546;
-	b=rs1l5DRubMr8gNc8g6r7etFzDX0mYlOaM53mHgSLuuosPMk5oqtOScSdoUriAB3WRCsm
-	 /eruBVJZM7NZxmNEx+JJZ9uBd2dX8Xk1Q4EHgdKNjy5zvMX0TDVykyRHttXJVthJqdgck
-	 vDNUeoeiiOmB86mldZq7w4+5s74QgZUplURSL6pDwfzEvtuwX81sPefqXwzruIbUZdY1t
-	 4frRovQ5OYP/o86dwiZcxHQB4zeyvoWy+irMQwPcKv0yc8k0NXdrY/xL0uVTXqHYFIQ4r
-	 CBX28xRMv3lSn3jTaqY+6tweUUrwmvL5LgzQFSSw6PzK2zFozONdJSnO6PRzxnE6IkQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660546;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=e4QLIYBfQeDCNjAjsZ7GVKU7UaEISByrzF4G7gRBnFI=;
-	b=r1SmLrt0VHnHl9Qu/XUF1Xg6rQoahK83eeyrjTq1+HKzzRQCaJiKhyFHEy7Rt82cRClD
-	 yCDQIYRh+9oGuDSc+tGmSodohu3w94nBwpp9ND6y8Jzf3zrG86RAbNTcYHdcstD5Xk4w7
-	 ak1fda0Rx9c7AI31oNJ3+FAY2znhpnFDmWVnK0ba5Ww7iSkWLGrD2Nt8Zsrx/P8rf0ADN
-	 65JFceO1JD7OUrZNrYW4YvFgqoG5gWnqFTs/JudfFj8z6VbJTwm00033b2mgYxqF4O2ep
-	 UZxe5OxEeeytZuHM1H4ibP5e/uaCVyx5t87xkvCqy+PvS4ML1y0o1nzxuWe1IYx9iVw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P31INz4o;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01AC1606A31F;
-	Mon,  7 Dec 2026 16:22:26 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P31INz4o
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796660545;
-	b=0qrg14hY8uAfLtGKl/IxL9WKqtpTIOljvkeKsV4Fmc3fLG4SZHVoxlUSrlVupV23ZgyZ
-	 2zWQf3D7m86lhbtkU5cfqqdVeRgscRkJoZuJaEt/8ODlcWmdOvqnabxLLoDo9teA1+Aed
-	 CmiYrwiAesog8X13eY34L3WAfxLzpgYV3HDEhAuwQaEtjRpvPBxfzdDxmoISRa1/Ee65m
-	 2yRwy4lVV2MNx6XCZZvdsFKT309tuYebtohAuofqzwwVhpNqsF34lvT0mYLM3GLGweY1N
-	 CMWXnbjq3oK/GQFbxWyuOKG6Hs8djQ8dVyWsekajCikr/V7HS6mTru9FXX/tjofAHUw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796660545;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=e4QLIYBfQeDCNjAjsZ7GVKU7UaEISByrzF4G7gRBnFI=;
-	b=gQ5wKo1s5qcFE6Oi1JNspT/oKJeSn5kslfzNVcnEoN6BvLwYmrQDBS4fZxpXQrMdWXct
-	 dX8aA6PPU6vonFonJ7Vm2Npb2eJVJDLPr/ciXYZnyxz3ECbtopMH+V8kfh8Uih7h4ZqVY
-	 UzPy92nuUBl/zu1elir8BSNoQNMJFsdiKF0AJrDn6KO57jag8JaCnacvH7zNS4nabVwVa
-	 f+yfjIXLZ7daPkmzCneeQFJ1FNoYOYG1dghn0ofcW75pNTJ1W5hsjcXgeySZ06HLBaHsk
-	 PKRR0D3xD81vpLclpr+SqylcATeWjkNCgLTzgNQ2B77PNX1QZkNIMrYhW1n0a/8287w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796660660;
+	b=MGxT3nJxSDRQW9IKBQOHKSwggevVQhOeTZcn71cGKxD+3KjxEcoQXDnlKWrRdYX5niIe
+	 cgGpT0wRK1ATtxI4W2CJp0+U0KoJf0Ayi50SID6BKBirlB9h88H6Zuq1qn4pe+CPGNABp
+	 KHTQdwpEleKcBNzH8sakOobfSLERS51A/mMZ/bICqFNYDw5o71YkQPFAi+hCJ4r6su5n1
+	 xAUEQ0p2PQcG6cnfZijRsPtcayzSaaGO87EwxtqRTR8w0BkP9JHr5R0ApI0NpcDOssz0P
+	 M8CxiO00k5FILUIdk1HhB2ZIeweIE11hGBq8GZxxKnzO8Pux0AIhXdOh47n025JAS0w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660660;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=YIyikMJtWIbv1uDdm6sem+VTJEXyoRxxPUznRKBJBBU=;
+	b=yz35josfeOrZnp2biaTPARMKHjFE2s/cKFeca8h1//uAlQfw42qZR/6Bd6VZR+rjArrR
+	 UKmPFNDrOqPGy0Zgad4tm+c4V31bae4EGxUyyEBcSiO0GCoNpX6oKZaq1dM9gRvLOxkbK
+	 j356BvZnOyu1VsiIticyA8Y4iEuMaWUguYuS7Ty80mofLE9RmZ+XD9d1fzrgKE2sd3moh
+	 VXu/YSL5aZoOxV3TH7O5NGpPu5tvTIOmkXUmHl5ShJjbx3LtzDLFPGFiZpJAoklsHXwPo
+	 LQSfds33GlpmN08STHXklzwTkjhuDhQXpdxFfborBryOFTPIzEnwccV5u+bga3xGlKw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KlB46VU3;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 598D81F00936;
-	Mon,  7 Dec 2026 16:22:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796660545;
-	bh=e4QLIYBfQeDCNjAjsZ7GVKU7UaEISByrzF4G7gRBnFI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=P31INz4oeK5opTvNWgQJOezI3Ff9Vmnzjwbeg/Ex/R4TLNz0eRCSmatC40crt81NI
-	 zK1bJ+iKLAzr6QR+ZCyz2kbUtx93WhlmfR4QBMisKxUPdhmGDRuXcrum3OqA6OaX13
-	 //bb6QpSwEP4TJXTWfRwYmko66NuZPVkv5av3AaZnIKo+n2P8+l2HrSEf//SKBtPh6
-	 vwRk5wPQ24UUZ86fxHwvWlT+69RJ17DTxU0ae6gOi9mrHHTS+jYPlfGpNZ7YmZgKNj
-	 iqI7f79BbyNwEDM56DOLhgUV9a0Q+n7dnLtURDPAB7cwJzmJ9Ju0oeHSU5HurFxORh
-	 Dmr3Hciyjo+Iw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AA2BD50DF5;
-	Mon,  7 Dec 2026 16:22:24 +0000 (UTC)
-From: Lorenzo Golluscio via B4 Relay <devnull+gollusciolorenzo.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 17:22:09 +0100
-Subject: [PATCH v2] ASoC: qcom: audioreach: Use the exact PCM media-format
- payload size
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F7D9606A321
+	for <linux-arm-msm@vger.kernel.org>; Mon,  7 Dec 2026 16:24:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F7D9606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KlB46VU3
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5235be7be9so516998766b.2
+        for <linux-arm-msm@vger.kernel.org>; Mon, 07 Dec 2026 08:24:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796660659; x=1797265459; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=YIyikMJtWIbv1uDdm6sem+VTJEXyoRxxPUznRKBJBBU=;
+        b=KlB46VU3itZ4Hr+aj2inlT0I40mOgZczPMm4c0noFj5Tfmmb7XzEjL3GTajxb76CRn
+         SPtd1NsMMhXM/mTi4x6weyl0i0SIDjivbTxNcb4gmDJNRqh0Y84WBGSEaI+sPnBbyk1L
+         soui+8axlKna4RwWB4EcITS5lQnDsD85n4COIOEhZC/KHHXcXKYginxHKR0jhM51P4nb
+         zyg2+db1cHuvVVf2SaT0ri/hBNVIXCFJNcWdiWYtjcidl8qZsN61molBECNAkRv3G2/U
+         /cLC7Xu7Vz/gHCa7pkzN0YepFX0X3SSFDIhYtgIGva8UkacGV2k+HTA5sMO8g2hHXyJu
+         uGbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796660659; x=1797265459;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=YIyikMJtWIbv1uDdm6sem+VTJEXyoRxxPUznRKBJBBU=;
+        b=EQHwh+DYWJCFrU409b41H8H2ST35VSWOpKh+JD8kExYwpmx7Pqh9HmfTOk9viuIFeI
+         X5iCpar1OvWm5+jAkbjS/z0FQbjkITIGI/rPVKWz8BBoJ0hVyzXcAHpX7f3d01qqFZ+n
+         8bxntNuuEl1omUz+LE+KIBwyGQ2XfkX6dn62Zhzrxyht2/C64TdHBd7JVhTIeJOdME8A
+         6J75/Bx/NZxRLpX2JZu+WxzkTI/7Xa46KOUFh+xu3BxuYBQuTWCodRS3q1VrDebihvyW
+         naflFLkeAYfN1GsONeCw+gaRDOgDLOmkwGarhHKtWd6cPXegSVQpMjxJ6LgIFRQOkx0k
+         luhw==
+X-Gm-Message-State: APuU4Z+Lo9mvTkdXZzzi9NAQ5lP/BrIsR34RTdYTSMcskWXPejAT/uRr
+	/AnhfnnkfoXQ4tz8LjhM3jZs5kvFRWs76wUYsZ+05N4NQ914+xdnOTYt
+X-Gm-Gg: AZFdTZc4sAL3i9IkAy1kQK6bKeaPykigKvNR792VI/MUFkAesdYN0MBQGAEeIlQQdl+
+	UTRmci/89kTgOlYe9wFzJ0WN7oB/P82QPVgeaoGI0LMu863V4QW0dwMPUgUZG1mauIRk08KNE6X
+	GF3WhlayLYCfWRLZYcJ+6JG7oaeDP1UCJ60JJXoTS7T+sCzSgwqy1QMWoKN02gSCSYJA+W6Tzff
+	ZC/8PkeCIdmHRwsKGyqY0MsTxf2mKdRg51EPDqw6Q92VyGjkJHxE/UVJQY3zU6ZSbCg6NQVB53S
+	q9xvK1l8ZAcT48mymexOIJcwAw/cHA8jvryRYJFrrd7+kX2S9iRqeOkSkhkcx8+5Nx9kMQrEEc8
+	X6FpfHhhPw+kXEy+PLZYEmwEU1hOEHmFpQkCmQWuhUlkjMpuXcg2M3vJQelo2ADX17dxkofCKaC
+	BCbj6ABbC9slv48JAiceAXrP9w/todXMM3lQO1UD0hsUozeENt6WfPTLO/B0APS+fMYE8IPqkzz
+	SdcwZ//WXV6d4kqAivHM255qgjHdycSVfR4UHkhYn6IlUMxHbdtSkRNzq+gUif/4rzNAHuBED10
+	KAxNuBZHt1aZUDVFBZKnXDmXR9S7
+X-Received: by 2002:a17:907:3c8d:b0:c55:73fa:c750 with SMTP id a640c23a62f3a-c5573fac7f2mr15327066b.8.1796660658539;
+        Mon, 07 Dec 2026 08:24:18 -0800 (PST)
+Received: from crispy-cucumber.local ([79.133.247.80])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3ffe1bsm433255866b.50.2026.12.07.08.24.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 08:24:18 -0800 (PST)
+From: Erikas Bitovtas <erikas99876@gmail.com>
+Date: Mon, 07 Dec 2026 18:24:17 +0200
+Subject: [PATCH v2] arm64: dts: qcom: sm7125-samsung: enable remoteprocs
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -84,85 +90,159 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-audioreach-shmem-payload-size-v2-1-41cf1f5f6fd8@gmail.com>
-X-B4-Tracking: v=1; b=H4sIADDdFmsC/42OvQ7CMAwGXwVlxohEKFAm3gN1cFKXGJGmituKH
- /XdaWBhZPNZp9P3UkKZSdRx9VKZJhZO3QJmvVI+YHch4GZhZbbGarO1gGPDKRP6ABIiRejxcUv
- YgPCTgBp92B203VfYqqXRZ2r5/umf6y/L6K7khxIthkMhcBk7H8rrJz/2MixXhKIUNbAMKT8+W
- yddkv/OmjRoqNDqdmepcs6cLhH5tvEpqnqe5zdwngmaBwEAAA==
-X-Change-ID: 20261206-audioreach-shmem-payload-size-ed18481679af
-To: Srinivas Kandagatla <srini@kernel.org>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- Lorenzo Golluscio <gollusciolorenzo@gmail.com>, 
- Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796660544; l=2021;
- i=gollusciolorenzo@gmail.com; s=default; h=from:subject:message-id;
- bh=ndGIZGJ3dGrrfPnDdajR59e1Q2MYgQBd6/jG6SVKrlo=;
- b=P84R+gjH13HuNDngVTlHw7z7ONCB/cOE8+qN/YlRTUYdOo3uUf6UAV2F4HmI3GeDXuXqMZl8+
- uhmaz3Kyv64BGFxLsC3yFUj93a005HgtM5Cl/d16ElKaFZSpR+D0Ukt
-X-Developer-Key: i=gollusciolorenzo@gmail.com; a=ed25519;
- pk=vjvEHm9EM/iCs/65F4jmg3XrFaZZvYGvZQRkjy5izFE=
-X-Endpoint-Received: by B4 Relay for gollusciolorenzo@gmail.com/default
- with auth_id=1767
-X-Original-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-Reply-To: gollusciolorenzo@gmail.com
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-sm7125-samsung-remoteprocs-v2-1-ee67548c1880@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NwQ6CMBAFf4Xs2Zq2QEFP/ofhUMsKNbYlXSAaw
+ r9bMF49vUzyMrMAYbRIcM4WiDhbssEnkIcMTK99h8y2iUFyqYTkJSNXCZlGO5p8xyK6MOIQgyE
+ mNK9OypQcVQFJMES829cuvzZfpun2QDNuxu3RWxpDfO/1WWy/X0j9C82CCcbzusayqHM07aVz2
+ j6PJjho1nX9AEF6sBjWAAAA
+X-Change-ID: 20261205-sm7125-samsung-remoteprocs-1a0796c50e64
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org, 
+ Erikas Bitovtas <erikas99876@gmail.com>
+X-Mailer: b4 0.15.2
 
-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+Enable ADSP, IPA, MPSS remoteproc and Venus video codec nodes for
+Samsung Galaxy A52 and A72, and list firmwares needed for them.
 
-The shared-memory PCM media-format header derives its payload size
-from the aligned outer parameter. This includes the parameter header
-and alignment padding in the reported PCM payload length.
-
-Use struct_size() to count the PCM structure and channel map.
-
-Reviewed-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Signed-off-by: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+Signed-off-by: Erikas Bitovtas <erikas99876@gmail.com>
 ---
-Verified on Qualcomm SM8750 (OnePlus Pad 3) against C.28 ADSP AudioReach
-PCM playback.
+List firmware files needed for ADSP, MPSS, IPA firmwares, as well as
+reserved memory in the common tree, and enable remoteprocs and Venus
+video decoder in Samsung Galaxy A52 and A72.
 
-Tooling note: patch formatting, upstream linux-next verification, and
-changelog drafting were assisted by Antigravity (Gemini 4 Neon).
+These devices also include a compute DSP, however, it is not yet
+supported in SC7180 (and therefore SM7125) upstream. Once support is
+added, CDSP can be enabled.
+
+Hexagonrpcd functionality requires "qcom,non-secure-domain" property
+defined for ADSP fastrpc channel, it is currently missing in SC7180.
+Other than that, all remoteprocs launch successfully.
 ---
 Changes in v2:
-- Drop the Fixes tag and add the Reviewed-by tag.
-- Clarify how the PCM media-format payload length is calculated.
-- Link to v1: https://patch.msgid.link/20261206-audioreach-shmem-payload-size-v1-1-9a61f46e9bb2@gmail.com
----
- sound/soc/qcom/qdsp6/audioreach.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+- Mentioned enabling Venus in the commit message (sashiko)
+- Added "qcom,gsi-loader" to IPA node (sashiko)
+- Converted the vendor name in firmware paths to lowercase
+- Link to v1: https://patch.msgid.link/20261206-sm7125-samsung-remoteprocs-v1-1-0388e5483ecd@gmail.com
 
-diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index 5b5289bf6..d439e2ba3 100644
---- a/sound/soc/qcom/qdsp6/audioreach.c
-+++ b/sound/soc/qcom/qdsp6/audioreach.c
-@@ -1278,12 +1278,12 @@ static int audioreach_shmem_set_media_format(struct q6apm_graph *graph,
+To: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+---
+ arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts   | 22 ++++++++++++++++++++++
+ arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts   | 22 ++++++++++++++++++++++
+ .../arm64/boot/dts/qcom/sm7125-samsung-common.dtsi | 10 ++++++++++
+ 3 files changed, 54 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts b/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
+index ecba5be8164e..48c3065a6b1e 100644
+--- a/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
++++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
+@@ -15,6 +15,28 @@ / {
+ 	qcom,board-id = <0x22 0x6>;
+ };
  
- 	header = p;
- 	if (mcfg->fmt == SND_AUDIOCODEC_PCM) {
--		header->data_format = DATA_FORMAT_FIXED_POINT;
--		header->fmt_id =  MEDIA_FMT_ID_PCM;
--		header->payload_size = payload_size - sizeof(*header);
--
- 		p = p + sizeof(*header);
- 		cfg = p;
++&ipa {
++	firmware-name = "qcom/sm7125/samsung/a52q/ipa_fws.mbn";
 +
-+		header->data_format = DATA_FORMAT_FIXED_POINT;
-+		header->fmt_id = MEDIA_FMT_ID_PCM;
-+		header->payload_size = struct_size(cfg, channel_mapping, num_channels);
- 		cfg->sample_rate = mcfg->sample_rate;
- 		cfg->bit_width = mcfg->bit_width;
- 		cfg->alignment = PCM_LSB_ALIGNED;
++	status = "okay";
++};
++
++&remoteproc_adsp {
++	firmware-name = "qcom/sm7125/samsung/a52q/adsp.mbn";
++
++	status = "okay";
++};
++
++&remoteproc_mpss {
++	firmware-name = "qcom/sm7125/samsung/a52q/modem.mbn";
++
++	status = "okay";
++};
++
+ &rmtfs_mem {
+ 	reg = <0x0 0xf4f00000 0x0 0x202000>;
+ };
++
++&venus {
++	firmware-name = "qcom/sm7125/samsung/a52q/venus.mbn";
++};
+diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts b/arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts
+index f18d03de1585..3e23f8005aab 100644
+--- a/arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts
++++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts
+@@ -15,6 +15,28 @@ / {
+ 	qcom,board-id = <0x22 0x5>;
+ };
+ 
++&ipa {
++	firmware-name = "qcom/sm7125/samsung/a72q/ipa_fws.mbn";
++
++	status = "okay";
++};
++
++&remoteproc_adsp {
++	firmware-name = "qcom/sm7125/samsung/a72q/adsp.mbn";
++
++	status = "okay";
++};
++
++&remoteproc_mpss {
++	firmware-name = "qcom/sm7125/samsung/a72q/modem.mbn";
++
++	status = "okay";
++};
++
+ &rmtfs_mem {
+ 	reg = <0x0 0xf3700000 0x0 0x202000>;
+ };
++
++&venus {
++	firmware-name = "qcom/sm7125/samsung/a72q/venus.mbn";
++};
+diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi b/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
+index 59ef4921f31e..7daaf9903695 100644
+--- a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
+@@ -379,6 +379,12 @@ &dispcc {
+ 	status = "disabled";
+ };
+ 
++&ipa {
++	memory-region = <&ipa_fw_mem>;
++
++	qcom,gsi-loader = "self";
++};
++
+ &pm6150l_gpios {
+ 	key_vol_up_default: key-vol-up-default-state {
+ 		pins = "gpio8";
+@@ -421,6 +427,10 @@ &qfprom {
+ 	vcc-supply = <&vreg_l11a_1p8>;
+ };
+ 
++&remoteproc_adsp {
++	memory-region = <&adsp_mem>;
++};
++
+ &sdhc_2 {
+ 	vmmc-supply = <&vreg_l9c_2p95>;
+ 	vqmmc-supply = <&vreg_l6c_3p0>;
 
 ---
 base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
-change-id: 20261206-audioreach-shmem-payload-size-ed18481679af
+change-id: 20261205-sm7125-samsung-remoteprocs-1a0796c50e64
 
 Best regards,
 --  
-Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-
+Erikas Bitovtas <erikas99876@gmail.com>
 
