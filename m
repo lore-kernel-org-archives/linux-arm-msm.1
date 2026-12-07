@@ -1,61 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796685556;
-	b=LU9C/Y5dWBFiLlosyBHtdHcoe+af9/sB80H4LPYexPGrg/Xq5Nbw63dk6nx8LzkCXAhr
-	 RerlKXDrHGrbWlyPqUPM3g1BP/mMNomMdjtvjRKu/y1hx4ZWJJX4TuzxwKRxRtNhbunLB
-	 HphMeZZRtVh2jF1km+DopJFD8JM2MDUFpl365DmAR9Xh07dVPsOh52KA4EfpY8HHAZcLp
-	 sHQlHcc3lukk8FV3FlTaVBNuyK8Zm9cJHgDGT/HbF6/ippi/gJVxhPAWLjY87s86QRUva
-	 iW0nBay8YsgitTHpIGjtTJVRxhrXK/ll7tCDLu8yj7quVeXpG6xl0w8hQ2Fhy+13TNQ==
+	t=1796685552;
+	b=OT6l+eGxMXEzKo78aeJJzTMnJKhtD1Th3E6eKzFqwOvViLJrxuKcRntbY0lYMgv0DZ2O
+	 mNuzu9YR0JHaBPtCtAah4UG6OkG0rZgGIdWDAXVF4ENh+whHa15AYTMH5W+72OM9eF2kP
+	 CuxL28G4szQQm1D9zPAKJVElxcRXV/D1FsfoMcCIOp9NmqMn+ojHqfXgQhkwt985DN4pl
+	 i4ayvlJPUpaRmPUuP6ZFvoHEUdLopJNfh331CYxcJkli2nDK5FnNopXupA67gErGXtaVY
+	 hHxeGexatGz7lQU5T1IGn6Sjr5BBHrI9DaS7s+ez8U8NPD6r9BZanHuomVehDS630Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685556;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796685552;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=NDNLrBbTACMjjRz+kwJ4cDo3LuyRZwhHzW1lD1mqzlk=;
-	b=gugGT2hW/kbxpg+T9iE5u+8tL/6F/n5sq+mv+eaxisht6qUxmh3TjwCNz1QnCukcumDm
-	 0ca3V0ZfpILuIzGeRonuQfHvlQlq8/v7+FlecjqFKYme9K1LS9ixnrpcrFymG6fvXelGl
-	 /ZNPQyflM+IxmNu3ZXYeoVbwGsdjA+nAhq02wx/chwnCjbSZ2M2Z+QRjdsJvnN/fY3q58
-	 LOXTpOqMmJs96DxwEhhc+ghbey/oN6GIFvA6yKhgIpXuTa9gd9p7vK/U15/SECsJudq3o
-	 nqUJv3vPkhXULl64OYacG+GIEpS/h6kUEwCpK63n2kmDbvjtJpDd0slvtyQnpkhLV/Q==
+	bh=PDCHO1tQwRdZYNr1qh2QkOZWuJx91NRsBnt6fFdxE4Y=;
+	b=fUfVAKOgNsBQCunZyjh01ouIC57M4/2JD3fd1JxRVj3L/H73p6VhOaDfh5YuAR7yBrWY
+	 LmBdxMaLG+8AT0sbMgkUAVSsDCnnduJx1CpqKFpTTxBUv3qAooIYiXs1l3gFkVHcQY851
+	 uJkRrvW7Z9DtudLAi48mHNgEloYB9AAacN4W0o2nMYM07n4NLX8qSF+hVlf+FpoQ6LAb3
+	 pvmbmPHfaQ2Y4co7PZb5YrNdPmDdMVqPscxJvboWYKb366H2PokodTO2XLyip531hdDV+
+	 xhnRvFGAUhENgkZ3lq2hcKuhYTp6F4ycLBOZ+k6XBcSNfz9ISAhjnvBNgEZZZ/Uj+ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZPqCCbW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPSD0mhm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7099E60A261A;
-	Mon,  7 Dec 2026 23:19:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1456A606A6AB;
+	Mon,  7 Dec 2026 23:19:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZPqCCbW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DBCD1F00A21;
-	Mon,  7 Dec 2026 23:19:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPSD0mhm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 771871F00A25;
+	Mon,  7 Dec 2026 23:19:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796685556;
-	bh=NDNLrBbTACMjjRz+kwJ4cDo3LuyRZwhHzW1lD1mqzlk=;
+	s=k20260515; t=1796685551;
+	bh=PDCHO1tQwRdZYNr1qh2QkOZWuJx91NRsBnt6fFdxE4Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hZPqCCbW+36UI1zUMWt4kAaYfoxf8DNH9AAo18pr136i5n3VWBmtLGqROWvA4Gu0D
-	 T7UZ6L3k3y/Od+HPdHXVwseb0EgCDsR77AS0g3OXJMjHxrHw7pNKrYDUeVDTWqGvaL
-	 8jTPVC1ioVJBvSeiy1/UJAULOsGXbM+/wdCOElT7o0c7eV89tAecQWkvHDoB280cvi
-	 MkSnzOJkbdHnfOwCS+U0+tfzgZgaX0e3q9s08LXFqirE5RcElGqgPdKQ4EU668PtPD
-	 iTgnGzofWeWwNOfQDtmW9vnTlFPCTFlyZhkNRgxWGRKNNE5RijS8hqb8durfZ8GAHa
-	 6fMwSLnqrBOFQ==
+	b=FPSD0mhmthwpYvxJqq2ITqKDlRY2rFVRoSzmeOkbFhaJdPNNKs1K07Bifeyj6wuo3
+	 XQG2UXZBTp61SWAfUmGtaZbIIFvAygVnVVd89DxrmaWhRSS6hS3IunbXuaBKhO1A7K
+	 VbV//r5Brd/buhhYkh74k6WAhk1l3FluVUIHbqZksc8Z3YF2kF0g9iYhUkSBC6TYEN
+	 otiVi8A50dMSO72i4MREk0zouASYJlg4SPCPomgNwu7kb2cWbVp2OrmGyjtNgZbExE
+	 mDzktsIl7lwmvii0JCbIT4KJgiAMq/5XYBes2DQ6TVR8qjiTbgnN2aAEEVdXwf/4OT
+	 WBvFZ/rm8Wsuw==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
+To: Srinivas Kandagatla <srini@kernel.org>,
+	Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+Cc: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>
-Subject: Re: [PATCH 0/2] Describe the PCIe M.2 connectors on the Lenovo ThinkPad T14s
-Date: Mon,  7 Dec 2026 17:18:49 -0600
-Message-ID: <179668553320.339392.9995920281718126507.b4-ty@b4>
+	linux-kernel@vger.kernel.org
+Subject: Re: (subset) [PATCH 0/3] ASoC: qcom: sc8280xp: decouple Arduino Monza config from qcom,qcs8275-sndcard
+Date: Mon,  7 Dec 2026 17:18:45 -0600
+Message-ID: <179668553341.339392.4362669196990737277.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207-pci-m2-glymur-dts-v1-0-adf125da736d@oss.qualcomm.com>
-References: <20261207-pci-m2-glymur-dts-v1-0-adf125da736d@oss.qualcomm.com>
+In-Reply-To: <20261130012014.181326-1-gianfranco.mariotti94@gmail.com>
+References: <20261130012014.181326-1-gianfranco.mariotti94@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -69,25 +78,20 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 07 Dec 2026 20:08:20 +0530, Manivannan Sadhasivam wrote:
-> This series describes the two PCIe M.2 connectors present on the Lenovo
-> ThinkPad T14s (X1E78100).
-> 
-> The first patch adds the M.2 Mechanical Key M connector used to connect the
-> NVMe SSD over PCIe 6a. The second patch adds the soldered down M.2 1620 LGA
-> connector used for the WCN WiFi/BT module over PCIe 4. Even though the 1620
-> LGA form factor is not defined in the M.2 spec, it closely resembles the Key E
-> connector by supporting both WiFi and BT interfaces, so it falls back to the
-> Key E compatible.
+On Mon, 30 Nov 2026 02:20:11 +0100, Gianfranco Mariotti wrote:
+> Commit 4ba2678ad03e ("ASoC: qcom: sc8280xp: add monaco/monza controls for
+> qcs8275") attached Arduino VENTUNO Q (Monza) MAX98090 widgets, pin
+> switches, DAI format, and 256*fs codec sysclk setup directly to
+> qcs8275_priv_data, which backs the generic "qcom,qcs8275-sndcard"
+> compatible already shared by Monaco EVK, Monaco AC EVK, and other QCS8275
+> carrier boards.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/2] arm64: dts: qcom: x1e78100-lenovo-thinkpad-t14s: Describe the PCIe M.2 Key M connector
-      commit: f2332dd0cb60d7cfb9bdb9f0e8dc5ac3bf2f54cf
-[2/2] arm64: dts: qcom: x1e78100-lenovo-thinkpad-t14s: Describe PCIe M.2 1620 LGA connector
-      commit: 01cf0bc93cffcaa7c39f01220f25ee1c389c3ccb
+[3/3] arm64: dts: qcom: monaco-arduino-monza: use arduino,monza-sndcard compatible
+      commit: 82916ec855fa34b4eb7731f743f1e5c80f9d7f1c
 
 Best regards,
 -- 
