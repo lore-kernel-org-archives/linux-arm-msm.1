@@ -1,71 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796685546;
-	b=LPTFpezTVAWDHTqnbEQ8J99ds1XbVraRU6KWMbJBRpBe471/01Qxjo+tqvAyv3sd2lwB
-	 t1ze9K5bShW2/zV34LNCjmqignCs5irnuwukhVWwaq74LbitmE9/LmQgoi4GbqmKyZLtO
-	 5sTRjRVDBpu73Q6aGmHrucez+UVSwldrtvxIH2vdC9d/Bij3rE7pds7DlmgS4aPIjNlJr
-	 pycmiQfZiS92qWU9ryIoGH8tvJOBVusR5MNplEDsQlK+XVzSyLFK9bjLhuEK4x5Ag5sjZ
-	 uNRRjWljLsJ+HcwdUwtGAwZ7ePlvyZlH4d5bvnrA65WSadGTNLKor86fW8xWubdOspQ==
+	t=1796685552;
+	b=4A1LPDONhTd/3yJ3k8yE0SVtb+aklfVp7RYmrap4ETYez+zhIulYe1eaMoiZUdKdiXfd
+	 0BXK8PeeKT+zZgtKqc1NRLa105AZFQXauVo0Bt/tw60WYCyVDoZxmGjXMT1mvHqevjlCt
+	 DcwiDQjNkMvxjBilos1XdG9r+s4ZoRWd8RvkRW/xl2syCvOoeK4AOAZJvNqhJOD8X7ZeS
+	 QVv2UFf1KSgK8Wov5AGYFgJt5LRgvuBs4ZzT6Rv0g7sORc2AlZ0r8v3ShPQO54NldBPZF
+	 j7VOjR5zmog6+exEDWmVjnRnflYeaqElNMvIh7fF2liK/IYTIFBmovA+CqnKO4x6QnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796685552;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=UePeS4IexUoz2JaDhsgkQmLyN8MwCHHRkZkv7BJXink=;
-	b=jR45gHxmmzu1Q89Z/ozGSjpcfuo4KhvrOv2oPlAYfVQqxmP1Exwb0l6Vf2IW+L2uEX0c
-	 v3pX06zR3ixEn7vBXdMIIAAPbVX7cN1yyfHD4HCvzr7dbtdwEMfQHidUKHeQ6aNRWgtoM
-	 ID4yQgw5ttya1gZiS1jeH04GuBq4+83gZf/vViHAcITwmU0qMItRdM4BDdtAMZ+ccyy7Z
-	 DkzIIUu4SrJDe7c9AHlS/Q7yNLYrIAnk1Ri1fvnRoxF9Nw5AjHrxRcaE4Ti+8KRePCiXk
-	 xJRgxb1n+4naxuixKwnk5IZdLZcSigDCCTec5/DY/N1cYaMmjilz0wAcDmfmIsIgPiA==
+	bh=bE+fVP9flBgRf/EnqtJ5+QD1753qeOC+3FyZwlzNtVc=;
+	b=kksuNsPJ3twHralOMJBL2UIXFKaWP5U2CmN1Hl37WCHtl/wrkfm1cEYhnm8oBNdMfeAd
+	 5k+3/4O+ci0GHX1gjXPz0PA0nglV+jFSedBTzIi5HVWS/Lay8DRUDjMHQDX64WIY9KpDC
+	 xy0kPzApSZ/aXXLTp8F97U0IVyneD2qSSYo/RKUhWk062PCaygRIPxllT84eNUOddwG68
+	 zhBfpEghu0AKlMTdr87C0BaQDHF4ri9nzA9PZW44GHjyJDDZr4eJhp/YdXma3EPPQ9jff
+	 7qSWtZ15m76RXqR9y/eG7pR9jvTuBdoCFF4ohJBYPHaXqt2vt3XKnI8Nf/NijteTOig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CnqkOv63;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XlW8R+n4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBA81606A333;
-	Mon,  7 Dec 2026 23:19:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5B84606A6B9;
+	Mon,  7 Dec 2026 23:19:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CnqkOv63
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84F4B1F00A06;
-	Mon,  7 Dec 2026 23:19:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XlW8R+n4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E79CC1F00A04;
+	Mon,  7 Dec 2026 23:19:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796685545;
-	bh=UePeS4IexUoz2JaDhsgkQmLyN8MwCHHRkZkv7BJXink=;
+	s=k20260515; t=1796685552;
+	bh=bE+fVP9flBgRf/EnqtJ5+QD1753qeOC+3FyZwlzNtVc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CnqkOv63hkOuDYwRkf6MXI3eteOtKDcDQeQ8dJu4gFktMwjKWsn5BOdUob/ScSp+3
-	 Op5RiP/tRwr9OjRRw51jpS0TzBh0c1NM4sbOgCciORYsfW9bNOIrGct1Xhm9hhk2Cp
-	 Tq6Ai0fB3vwsYbjRrIiug/Dx4saWowAkg4bkDpKLY7YELsXpkN3jz7Ls5PazZ/nX8o
-	 xKJOGKlcwUR5Vjq90SJPBXOdKyQErlzJ/0rwybdb+9wqI8HvdgxeFPeeeUAEE6fwsd
-	 Og0sePTmkb8KrD8U/m1QGdZL34CQAOcghTaOFYeLGdZu+ClNcWRM6p9x67HVKr2ErG
-	 nXa7F8jRqKiyA==
+	b=XlW8R+n4gkLUA9U9uOWBDHh6tX6mNG8TogC3elxIWoI1wIGR6loceWZgOAzVxcGs1
+	 jOLSllxBtpF0eAnzeVA7WfJyMKBc2NPpTNH6blOkL/LNn541JIq2PRUex9V33fR31u
+	 Pp2YZFa6uck9dro2aOF34G52jWMxVJ1T53zbNqC97HKauQp5Fkqb5V0jMlnFRuqCB8
+	 8xVrYV/Ub8RC4podFCTlZ8ZQY6TPDJ51qLox3kqiEaSMw9gSZHw7eIeNbdwq/j6c2N
+	 qsm7Bi2n3dzT2Z23YaamV5IuHGQkmDnXQu+4ezpLoR+Iv+R+5CWIlwny4Lc/FBlhsi
+	 EWEw/wJYrNWSQ==
 From: Bjorn Andersson <andersson@kernel.org>
-To: konradybcio@kernel.org,
-	Joonhoe Kim <26rote@gmail.com>
-Cc: suzuki.poulose@arm.com,
-	mike.leach@arm.com,
-	james.clark@linaro.org,
-	leo.yan@arm.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	jinlong.mao@oss.qualcomm.com,
-	tao.zhang@oss.qualcomm.com,
-	jie.gan@oss.qualcomm.com,
-	jingyi.wang@oss.qualcomm.com,
-	abelvesa@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	coresight@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] arm64: dts: qcom: kaanapali: Mark the DCC TPDM as failed
-Date: Mon,  7 Dec 2026 17:18:41 -0600
-Message-ID: <179668553333.339392.17225658739919980028.b4-ty@b4>
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jason Pettit <jason.pettit@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: glymur-hp-omnibook-ultra-kg0xxx: Use glymur-cob.dtsi
+Date: Mon,  7 Dec 2026 17:18:46 -0600
+Message-ID: <179668553329.339392.18354571619326486177.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204202341.1456-1-26rote@gmail.com>
-References: <20261204202341.1456-1-26rote@gmail.com>
+In-Reply-To: <20261205-hp-omnibook-cob-v1-1-c0322be03d0c@oss.qualcomm.com>
+References: <20261205-hp-omnibook-cob-v1-1-c0322be03d0c@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -79,23 +68,21 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Sat, 05 Dec 2026 05:23:41 +0900, Joonhoe Kim wrote:
-> On the Lenovo Y700 Gen 5 (TB323FU) with recent firmware, reading the
-> CoreSight ID registers of the DCC TPDM at 0x10003000 hangs the bus. The
-> AMBA bus reads them to match a driver, so the boot stops there and the
-> watchdog resets the board. Older firmware on the same device allows the
-> read and returns 0x001f0e04.
-> 
-> Set status = "fail", as shikra.dtsi does for its DCC TPDM, so no AMBA
-> device is created for it. Boards whose firmware allows the access can
-> set it to "okay".
+On Sat, 05 Dec 2026 10:59:47 -0800, Jason Pettit wrote:
+> The OmniBook Ultra 14-kg0xxx uses the compute-on-board PMIC and
+> regulator layout described by glymur-cob.dtsi. Include it instead of
+> glymur.dtsi and the individual PMIC dtsi files, and drop the board's
+> own copies of the regulators and of the PHY, eUSB2 repeater and TCSR
+> supplies it provides. This also replaces the board-local
+> vreg_<ldo>_eN_<voltage> labels with the vreg_<ldo><pmic><bus> names
+> used by glymur-cob.dtsi and the other Glymur boards.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: kaanapali: Mark the DCC TPDM as failed
-      commit: 6e58db6893b4625ed360e79c9d05c69a40a5561f
+[1/1] arm64: dts: qcom: glymur-hp-omnibook-ultra-kg0xxx: Use glymur-cob.dtsi
+      commit: 7a473a023bcbc2e581d266d4a9ab93c9f0e24383
 
 Best regards,
 -- 
