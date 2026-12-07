@@ -1,55 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796683609;
-	b=cq5P1+l0TNAm+DsPWr8CTB23vSrBdzxxPojkP/5H0KTwU2N5qnrwwTdwwuEbrAlC6P+V
-	 yl4I2Qw2DnfR68RRawvrcZOn6ShUPhsKgOLhvC7HVn6/QRBVTOPXhOFwmkuL+H8TVn9GV
-	 rRzfmGF7sMXOFpmnT1GEk/q1KPChuAZnooHXgyfkOKnT+qIAMLsP0myX8pIyEMaERcBX5
-	 ppkySBW1PFMSdysVElGjXYlzszvUA48jgvQ9DLnu/9DylZcV3Vo0r61/1KxNeuxnE0SDw
-	 /dah2uYEOmKxlefESbFkzmE53bumqVnUTKiLLk4UCv35Q4JVmYQ2CVUh4Eq6vSxlm9Q==
+	t=1796685547;
+	b=LYWE2fBGcV8Y9tk+OvMMkPjJyc8d8KqRJt03xcVOQKDPhNsWlICkB/M+HeAwT7xvfW+8
+	 6qXQ8vo5oKsd1X3kRbCRwlXNJ7mGxXZ6SM/8tEjmJrC25oITf/q4yc6ASxZ4xFizenPeQ
+	 qZ/0UoZkDPudNS+WwC1P2BVvR0ID/6OjMYo5USpNef5Vnp6nea/RMppjp/Ohvr44xqjen
+	 BEyMWXkofDvizguADW87g4kOM2+DhjxgFmrQfh0/pxZs1z8G2vMQzf63HtkvWEZiFpDoX
+	 HhhUdpIZKOQ3xv7ExZ0BarLz1BHRIi2+fjq47mtxeLa7gKijNYsZosGoni0APQwymMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796683609;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=OhBAXqMsALZlONMJL3usWUI7g8ARsDhH1UKNwALm4hM=;
-	b=RLLzQspnzmZ/9WGAtMYH7puqishoI53iENzBFBuIxVHybT/oSAw0+7OvY6bojR4Y6Pjp
-	 gr1QyqmEXMGZoj14Hb31ukyUq+m0PF4vzRckZJKZDVKYWVt2IN0bK81UrGP6xyt7teGSR
-	 Q/2/90+NbDNNd9gMJWynsdFgz63xMZSwdWouvFr/zzhBafSISK1Xnk7t0PresmFZUCi+a
-	 y/yrS3oIrUebO6KUODaOm26M1tXMIDpyELejF0ynZ70X1AGQ0tA4CvDLfi4x9irjeqzM6
-	 bCKuX55RsvA9E+25gu51B96TjGzpmFPTyS5BSRQ0EFf2UmrIRc8AfhbpimmTAHa58ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796685547;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=En0CJNtaEqwqAQDbMKvQnFHk6nIPS8mviHWs/vk8x7I=;
+	b=xBm4ueCvnAj1C35vvIMoKQ+K/xSFlKN4FQYpI7K297sQqv79xhEdPuK4GW/TXtmQ72nD
+	 /VEzwatgQgfhoUcFv7bQ4rrOQldshjwFEmYUMKXND7mgw8mXhs1n8XF6++wcx7dJvvNq3
+	 9fcPLGTFSXOY9woGvUXsJnuTDYhcQTvP55hUS6nnrYL/W7trV/1EWQ2kExaZUY2geDsdu
+	 xrqrq/gpu+lqnsVMLMudI9bWGLSb+ryeCB2u4aZSXmXU/i5vKF/0ERJW4V3PttOSIEfMc
+	 Dal9XptOF03ref6cP4871rx0qF0N7HyydG/lRPWL47d2lWzUwyxSVMHCaKOs5980FXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e9pLmVMZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzUspfl+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FF05606A31D;
-	Mon,  7 Dec 2026 22:46:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33668606A682;
+	Mon,  7 Dec 2026 23:19:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e9pLmVMZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B8361F0093B;
-	Mon,  7 Dec 2026 22:46:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzUspfl+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0ABCF1F00A07;
+	Mon,  7 Dec 2026 23:19:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796683609;
-	bh=OhBAXqMsALZlONMJL3usWUI7g8ARsDhH1UKNwALm4hM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=e9pLmVMZHL2/MX1vg8wuDjWyGS3zi85tW8qhPHWFzQjzVR8cp1dq51F+nNPXsPVRk
-	 RtA/fadwOU/hdCIX3aClrrUB+FvtQgnxTIvhtvkOhmhzBMZQ/9ARGHIujze3JwXMTy
-	 6JG1Ax38iNrdmiahseDScPt4kb1SqPQ86jVQ4E9KOOgllf5MjK3BFmuFmIk9jFaThA
-	 4/1FnJ25Fk43fQL8gLg6hZY5mJSs12Lb2Va3NQ3kWtHu/vVOFXhPpTeEH6lHcatyQ8
-	 LYBpnHRhbTij4DgtJVTJwkto0PbSW+WeYPUrWxej9MC9lJg75/N7PjBnjoKC/gD81w
-	 No/dHe61TsUhw==
-Date: Mon, 7 Dec 2026 16:46:46 -0600
+	s=k20260515; t=1796685546;
+	bh=En0CJNtaEqwqAQDbMKvQnFHk6nIPS8mviHWs/vk8x7I=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=NzUspfl+SXPe75eZ8Z1EFvhINEh7F6b5oNwJ7A9VOWdj82NLq6q7XAA9ET7R8ARQA
+	 xz4Z93PweJ4HAcINiT1PtBOXJoNTGXnwLDbX1fuzKv3q/XaEVaBeTlmbR4iA4ezA/Y
+	 Gkt8SOFtrGDwpZof5c+wpGojm2C01gbAcrIpIhYzZbTVLEkvW8rLCoLoIEpb0SXlB1
+	 Bjmu29ZxKyCk0SX5MRQ1l/hjkAmay68giU6UbUP4hqRaSJMt2mQNt0Iq6NY3G0jeib
+	 gqoR/LEVgBSGZm1z0Ig8Y0EyIyv/m54UiPgSL3oBTSNNWGeiGg5Bwu++O1K90iLOuv
+	 IhPhxh2Pxffdg==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Robert Marko <robimarko@gmail.com>
-Cc: konradybcio@kernel.org, abelvesa@kernel.org, robh@kernel.org, 
-	krzk+dt@kernel.org, conor+dt@kernel.org, agross@kernel.org, 
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, Ziyang Huang <hzyitc@outlook.com>
-Subject: Re: [PATCH 2/3] soc: qcom: smp2p: kick WCSS after restart when
- requested
-Message-ID: <axc2glhEoYMZeJUf@zenbook>
-References: <20261126105722.188103-1-robimarko@gmail.com>
- <20261126105722.188103-2-robimarko@gmail.com>
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+	Christopher Obbard <chris.obbard@oss.qualcomm.com>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: mahua-lenovo-thinkpad-t14s-gen7: Drop serial stdout-path
+Date: Mon,  7 Dec 2026 17:18:42 -0600
+Message-ID: <179668553327.339392.12175182839131131112.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261205-wip-obbardc-qcom-t14s-gen7-drop-stdout-path-v1-1-02b7dc78df30@oss.qualcomm.com>
+References: <20261205-wip-obbardc-qcom-t14s-gen7-drop-stdout-path-v1-1-02b7dc78df30@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -59,95 +67,29 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126105722.188103-2-robimarko@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On Thu, Nov 26, 2026 at 11:56:51AM +0100, Robert Marko wrote:
-> From: Ziyang Huang <hzyitc@outlook.com>
+
+On Sat, 05 Dec 2026 18:51:41 +0000, Christopher Obbard wrote:
+> The ThinkPad T14s Gen 7 sets /chosen/stdout-path to serial0. With no
+> console= on the kernel command line the kernel uses the DT stdout-path
+> as the preferred console so /dev/console becomes ttyMSM0 rather than the
+> framebuffer console.
 > 
-> IPQ8074 and IPQ6018 WCSS need another outbound kick after a remoteproc
-> restart. On IPQ8074, ath11k starts WCSS, stops it for coldboot
-> calibration, and then starts it again. The first start succeeds, but
-> the second times out waiting for the SMP2P ready indication.
+> Userspace that keys off /dev/console then ends up on a UART the user
+> cannot see. The Debian installer, for example, detects a serial console
+> and starts the text frontend on ttyMSM0 instead of the graphical
+> installer. The panel stays at the fbcon banner and the machine looks
+> as if it has hung.
 > 
-> The first start gets an outbound kick from qcom_smp2p_probe(). The
-> SMP2P driver remains bound across the restart, so this kick is not
-> repeated. WCSS waits for another kick before raising its inbound
-> slave-kernel ready bit.
-> 
-> When the SSR ACK feature is negotiated, qcom_smp2p_check_ssr()
-> resets last_value to zero before inbound entries are processed. If
-> slave-kernel is also zero, qcom_smp2p_notify_in() sees no change and
-> skips it. Kick the peer before the unchanged-value check when an
-> inbound entry is zero.
-> 
-> Limit this behavior to WCSS links with qcom,wcss-restart-kick. Other
-> SMP2P links do not need a kick for a zero inbound value.
-> 
-> Signed-off-by: Ziyang Huang <hzyitc@outlook.com>
-> Co-developed-by: Robert Marko <robimarko@gmail.com>
-> Signed-off-by: Robert Marko <robimarko@gmail.com>
-> ---
->  drivers/soc/qcom/smp2p.c | 8 ++++++++
->  1 file changed, 8 insertions(+)
-> 
-> diff --git a/drivers/soc/qcom/smp2p.c b/drivers/soc/qcom/smp2p.c
-> index cf06a49149be..bf11b7d450a4 100644
-> --- a/drivers/soc/qcom/smp2p.c
-> +++ b/drivers/soc/qcom/smp2p.c
-> @@ -128,6 +128,7 @@ struct smp2p_entry {
->   * @ssr_ack_enabled: SMP2P_FEATURE_SSR_ACK feature is supported and was enabled
->   * @ssr_ack: current cached state of the local ack bit
->   * @negotiation_done: whether negotiating finished
-> + * @wcss_restart_kick: kick WCSS when an inbound entry returns to zero
->   * @local_pid:	processor id of the inbound edge
->   * @remote_pid:	processor id of the outbound edge
->   * @ipc_regmap:	regmap for the outbound ipc
-> @@ -151,6 +152,7 @@ struct qcom_smp2p {
->  	bool ssr_ack_enabled;
->  	bool ssr_ack;
->  	bool negotiation_done;
-> +	bool wcss_restart_kick;
->  
->  	unsigned local_pid;
->  	unsigned remote_pid;
-> @@ -341,6 +343,10 @@ static void qcom_smp2p_notify_in(struct qcom_smp2p *smp2p)
->  
->  		trace_smp2p_notify_in(entry, status, val);
->  
-> +		/* Some WCSS firmware needs a kick after restarting. */
-> +		if (smp2p->wcss_restart_kick && val == 0)
-> +			qcom_smp2p_kick(smp2p);
+> [...]
 
-Won't this kick the remote every time we find an entry with all 0s? Not
-only after a restart?
+Applied, thanks!
 
+[1/1] arm64: dts: qcom: mahua-lenovo-thinkpad-t14s-gen7: Drop serial stdout-path
+      commit: 0453a175b1d60364fde1f9b95b7f0dd020254dc0
 
-I did merge another patch a few days back improving the restart flow,
-please take a look to see if this is still needed.
-
-> +
->  		/* No changes of this entry? */
->  		if (!status)
->  			continue;
-> @@ -681,6 +687,8 @@ static int qcom_smp2p_probe(struct platform_device *pdev)
->  		return -ENOMEM;
->  
->  	smp2p->dev = &pdev->dev;
-> +	smp2p->wcss_restart_kick =
-> +		of_property_read_bool(pdev->dev.of_node, "qcom,wcss-restart-kick");
-
-I'd like to understand if this really is a IPQ-specific thing, or it
-just manifest itself on IPQ. I'd prefer to avoid the added
-condition/complexity if we can...
-
-Regards,
-Bjorn
-
->  	INIT_LIST_HEAD(&smp2p->inbound);
->  	INIT_LIST_HEAD(&smp2p->outbound);
->  
-> -- 
-> 2.56.1
-> 
+Best regards,
+-- 
+Bjorn Andersson <andersson@kernel.org>
