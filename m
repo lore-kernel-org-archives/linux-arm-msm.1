@@ -1,51 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.245.251.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644977;
-	b=UUOFiSbndmg+8RsbnCKo6oHrWJCz5VEWGBeKVYQriOgnNqpiBA6OqtfgePHrkU8x4ps6
-	 z8nn0zHg364UMQomkuzR1sE03E40F2Jw67Gm+M2vtOZ6/QyCqniElUJa+sowXTBdimGwt
-	 RpvFwTlRzZH4RY1yq70NMAJRibeMaWAeL85MgyoAs7Ni2eFU3/pLuVU9FYN4oehGaVTEh
-	 RfvYcWRCdmgV2e+3aWyzn3xBX1RgZFdZFAt9sq+GuC7ZPoNIbhytAILT7m2s9jX/ItPjB
-	 M2fdlrPbbXrRGYBP70CmaYiWEO5cn10lUwcHlGwMfK1Xr0OwLPwuj3kYWwD73JEafwg==
+	t=1796645255;
+	b=Nf5Nlz8a+YVYif9Vxsmi5zHWTQmN9FqrAkA3EivXGk9RGyMChv5H7YMYYgzBKjAWOxjI
+	 fQuxpOgM/yQvAFxW9HMGMnblKeVMm5exO+RWAXfx33JLeO03OqCRod1ivSM5+ChY/AMfw
+	 6YEGYOkCHM5AlvMqLmIctmVkmOpND1fE5MjOqRVx1QFgehT+6MTeTZxhFbQolK41b6UHl
+	 8SolpKXB9i4NEA/ZY62frsQMDQy3cFICe0DwdvhdlfGqb+ujIBs0kakMTRt2/bwL3PBD9
+	 Qe2gpeoCJoIUPfxy7EONS/PBoBU6oVwyB00E9T16GmxU6HnNz794ZS7qn2JRxn5aOWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644977;
-	h=DMARC-Filter:From:DKIM-Signature:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key;
-	bh=QR6rZmkI238+/Mn4so4HBxDSk/I1e4/vuZ1rBLKRFE8=;
-	b=yZoXOelHLL2nQj9+73UpTeUZzSCk7esfKvnGEbeALvWRH+R+y6dU8uUDWKF4vqTS+vpJ
-	 Ew58g6QlcTy9ZwlYvrVaKW9dX6S4NTREpT45NR8MoCMIQ5SX1B9XsV4nRcxEWjG+XDS4w
-	 IY7It7IbEVdd/wPJRcLZJ7rv5AjeAn0zB0gYvtHyPd7TxR4hVwkAWwUlWxL3ZTAajO40e
-	 zTT1knUHBLngqnqtZpElm244zlxq2K2jFevGR8hxHPr1kP8j4nwlMXGaZOKeeQHxLkfdb
-	 gYsMmzpJpjNoVtFZZKAjwAg7TTEM/MHTcHWeg/5fHn6Pl9NlQEsHFcss0YQmsXp1dOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796645255;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=bFe6daseyG7Il94TBcnyz4i14Wv2e7T1HsCYifefU+w=;
+	b=ozXZXtD7w9WmVX8NlFdYnYOEZGjaD0h2/XzE3pCIKCfI/YRI/8Vbyn0oBwBZc0hcTobC
+	 33j6woF/MjEUFfP6yCU3TqwoHyt+fSplNWAIHA/UjLQFE7S9m6CynEpKrojury3VeUI/z
+	 NoTIAFyd2KnvQXW/gTQDTivtZDo+ey+Jadu3LwFDT1tFpTtivXYM1EIuv54FCY5Hn/pv7
+	 RlUZVmGCEoRqiX5oxB1xADHzSv+Vc90UHLlDFrvmE2futq4A/CfvjoCCMIX1FAvBzrech
+	 LvPKj7k+3XKl23vNxZvWZriQJC1taq+TgTuG3+69ZBTYhQ1IS9iE8J2R1gjJbdoxSVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fhannenheim.net;
-	spf=pass smtp.mailfrom=fhannenheim.net;
-	dkim=pass header.d=fhannenheim.net header.i=@fhannenheim.net header.a=rsa-sha256 header.s=mail header.b=knYCNVeJ;
-	arc=none smtp.remote-ip=188.245.251.181
-Received: from mail.fhannenheim.net (mail.fhannenheim.net [188.245.251.181])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRRvtJ6h;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 792FB606A333;
-	Mon,  7 Dec 2026 12:02:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 792FB606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fhannenheim.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fhannenheim.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32B76606A31F;
+	Mon,  7 Dec 2026 12:07:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=fhannenheim.net header.i=@fhannenheim.net header.a=rsa-sha256 header.s=mail header.b=knYCNVeJ
-From: Frieder Hannenheim <git@fhannenheim.net>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fhannenheim.net;
-	s=mail; t=1796644968;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=QR6rZmkI238+/Mn4so4HBxDSk/I1e4/vuZ1rBLKRFE8=;
-	b=knYCNVeJiY6fdF8wjVWPktofSLzP2ac5uJNhIgWYy+Oz6GuTkX4KMJc7g/lLOY6SZ5vV9U
-	qfrArdKUlnCmxkkxN36BSRRJzFPN28npPT5A8311NNL1Q2tId0Gvn48BaWaGPnJviwoQqH
-	1KnKuzMIm6HZ+3hE8Oca82KPCXuPZog=
-Date: Mon, 07 Dec 2026 13:02:20 +0100
-Subject: [PATCH RESEND v6 1/3] dt-bindings: arm: qcom: Document OnePlus 8T
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRRvtJ6h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 951931F0093B;
+	Mon,  7 Dec 2026 12:07:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796645255;
+	bh=bFe6daseyG7Il94TBcnyz4i14Wv2e7T1HsCYifefU+w=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TRRvtJ6hVwmfHCMFpEND9ohn0t1ObALrkEG5W4P75fShaUk7iQ+r0q5wiQ0bj0BF5
+	 UWQSX1goCaChvwBNewGCJjAJzygFHubQ6sQKvAEiIi3qMZ7PgMLkPX3bPgSgNV7vmp
+	 N3pXBUDVJnv6eclUkGOmkNlTeG7RafoP4XzB3FcZUCI7lEBlSPCM8c5wdTVnzTPPGO
+	 +xFwOYXQtWMwNWlLga/xX1+8RaINYr9SfBkHj1C95XnKEg37C1rGg8r6wvVKiGebPE
+	 xNS9imvH3bqPjpYdCuIKTRf6wRwmOs/UUdynw1B2I1wzDc7ssBKOYXnL1qmCEQXa9e
+	 4w6TYp7T4zN6w==
+Date: Mon, 7 Dec 2026 17:37:27 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: HyeongJun An <sammiee5311@gmail.com>
+Cc: Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
+	Slark Xiao <slark_xiao@163.com>, mhi@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
+	linux-pci@vger.kernel.org
+Subject: Re: bus: mhi: host: pci_generic: DW5930e does not come back from
+ D3cold on a Latitude 9420
+Message-ID: <axafv71RtE4Yt4Aq@debian>
+References: <20261106141605.2918662-1-sammiee5311@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -55,52 +59,93 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-kebab_dts-v6-1-94aecc0b5bc5@fhannenheim.net>
-References: <20261207-kebab_dts-v6-0-94aecc0b5bc5@fhannenheim.net>
-In-Reply-To: <20261207-kebab_dts-v6-0-94aecc0b5bc5@fhannenheim.net>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Robert Oscilowski <drgitx@gmail.com>, 
- Casey Connonly <casey.connolly@linaro.org>, 
- =?utf-8?q?Jean-Fran=C3=A7ois_Bobier?= <jf.bobier@gmail.com>, 
- phone-devel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Frieder Hannenheim <git@fhannenheim.net>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=744; i=git@fhannenheim.net;
- h=from:subject:message-id; bh=cq+UGiQSC65eUjxtUXxODoPGopNDw7pmlzS9VZR48PY=;
- b=owGbwMvMwCWWw1h8YvtkuWDG02pJDNliC0JZX1Zsz1rhrSq1UqbW7PaD1jkVp5ru/YzJuGOTU
- f3p8bR5HaUsDGJcDLJiiizO0yV/2FcK6+iH/1OEmcPKBDKEgYtTACYiy8TI8GCSf0t09cLtwsKz
- gm/Mltr3K3qJCqNl9/mFFx8E/1g4qZ3hn9mBGR6Wukvimhu3n70kFK3AXB9QJH+zZPJeJm2fReo
- nGQA=
-X-Developer-Key: i=git@fhannenheim.net; a=openpgp;
- fpr=439719F83F79132C2F57FE216C0173C8B7931E53
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261106141605.2918662-1-sammiee5311@gmail.com>
 
-Add compatible for OnePlus 8T
+Hi,
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Signed-off-by: Frieder Hannenheim <git@fhannenheim.net>
----
- Documentation/devicetree/bindings/arm/qcom.yaml | 1 +
- 1 file changed, 1 insertion(+)
+On Fri, Nov 06, 2026 at 11:16:05PM +0900, HyeongJun An wrote:
+> Hello Mani,
+> 
+> On a Dell Latitude 9420, the Foxconn DW5930e (105b:e0b0, firmware
+> T99W175.F0.1.0.0.9.DF.015) fails every runtime resume from D3cold. I
+> would like to ask which way you want it fixed before I send anything.
+> 
+> The modem sits under root port 00:1c.4. The modem's _PR0 and _PR3 and
+> the root port's _PR0 all use the same ACPI power resource
+> (\_SB.PC00.RP05.PXP_). When the modem runtime suspends, it goes to
+> D3cold. On 7.4-rc1 the first resume after boot gives this, and the
+> modem is gone until reboot:
+> 
+> [   24.704019] mhi-pci-generic 0000:a5:00.0: Unable to change power state from D3cold to D0, device inaccessible
+> [   24.706039] mhi-pci-generic 0000:a5:00.0: Unable to change power state from D3cold to D0, device inaccessible
+> [   24.706667] mhi mhi0: Resuming from non M3 state (SYS ERROR)
+> [   24.707418] mhi-pci-generic 0000:a5:00.0: failed to resume device: -22
+> [   24.707731] mhi-pci-generic 0000:a5:00.0: device recovery started
+> [   24.728030] mhi-pci-generic 0000:a5:00.0: Unable to change power state from D3cold to D0, device inaccessible
 
-diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
-index 50cc18a6ec5e..c21ef16e9ac8 100644
---- a/Documentation/devicetree/bindings/arm/qcom.yaml
-+++ b/Documentation/devicetree/bindings/arm/qcom.yaml
-@@ -1067,6 +1067,7 @@ properties:
- 
-       - items:
-           - enum:
-+              - oneplus,kebab
-               - qcom,qrb5165-rb5
-               - qcom,sm8250-hdk
-               - qcom,sm8250-mtp
+'Unable to change power state from D3cold to D0, device inaccessible' log gives
+you the indication that the device is dead. So MHI can't do much here and
+even the recovery won't bring back the device if the power to the device was
+truly lost.
+
+> [   24.730020] mhi-pci-generic 0000:a5:00.0: reset
+> [   26.742093] pcieport 0000:00:1c.4: unlocked secondary bus reset via: pci_reset_bus_function+0x1a9/0x1d0
+> [   26.885444] mhi mhi0: Requested to power ON
+> [   26.885794] mhi mhi0: Power on setup success
+> [   47.157078] mhi-pci-generic 0000:a5:00.0: failed to power up MHI controller
+> 
+> On 7.3-rc7, Ubuntu's 7.0 and a mainline 6.15.11, the reset brings it
+> back to mission mode instead. The mhi_pci_status_cb() then calls
+> pm_runtime_allow(), the modem runtime suspends to D3cold again, and the
+> same failure repeats every 58 seconds (7.3-rc7) or 79 seconds (7.0,
+> 6.15.11). After 3 to 20 rounds the reset fails with "Failed to reset
+> MHI due to syserr state" and the modem is gone. On 7.0, and in the
+> first rounds on 6.15.11, the resume fails with "Did not enter M0
+> state, MHI state: M3, PM state: M3->M0" and -5 instead of -22. These
+> kernels also log DMAR write faults from a5:00.0 in every round. 7.4-rc1
+> logged none.
+> 
+> Setting d3cold_allowed=0 on the modem from boot stops all of this.
+> There are no errors, runtime suspend to D3hot works, and s2idle works.
+> But then 00:1c.4 stays in D0, and the PCH never reaches S0ix (SLP_S0
+> residency 0, SPB not power gated). So disabling D3cold looks like the
+> wrong fix on this machine.
+> 
+
+MHI driver handles the D3Cold to D0 transition well if the device is back during
+resume. But it looks like the device is not fully back again.
+
+> Is this modem expected to resume from D3cold with M3 -> M0 at all?
+
+Yes, most of the platforms do retain power during suspend (especially during
+runtime suspend).
+
+> If
+> not, should the driver treat a resume from D3cold as a cold start
+> instead of going through the recovery?
+
+The sequence is, the driver attempts M3->M0 transition (most common flow) and if
+it fails then it assumes that the power was lost and it tries recovery.
+
+> Or does this look like a
+> platform problem with how PXP_ is turned back on, in which case I will
+> take it to the PCI and ACPI side.
+> 
+
+I guess the issue is in the PCI/ACPI layer. I asked LLM to do a visual bisect
+and it spotted below commits which could be the culprit:
+
+2f4ddf2bd1ba ACPI: scan: Stop calling acpi_bus_init_power() early
+5636eebb7bb1 ACPI: PM: Drop parent state update from acpi_device_get_power()
+
+Try reverting them separately and see if it helps. If not, then I'd suggest
+running git bisect to find the real culprit. In any case, please keep me in loop
+as I'm curious to know what breaks the power sequencing during suspend.
+
+- Mani
 
 -- 
-2.56.1
-
+மணிவண்ணன் சதாசிவம்
