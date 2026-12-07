@@ -1,107 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796651185;
-	b=ZVczM8BEmwe20vZhFXh1KhaSiQszUjMl9EeEYl/SE+am69y1B73aYcji4tAJM3dX11Xi
-	 NIpDvdokfDsz9VnuLia/lM8qwk2Ag9kfTVbT8DyyHOYaRVBrDGKIFekYjC1qW9SfJMGyt
-	 FHdr4bm2JQzlqBpt9hQXoBkX1NyzS17o7ANHMNf1eba8iueVG6tUhZgxnUMwJTvJ14UKD
-	 2utwrtLZAsQXGRqjarWmEE32HCNdxChAPMMWkro2W7Tyc8ljzC/5VI8e1WqyOeCVc50q8
-	 /YM+UKGKTLs6gbqiDC7HDxkUF8Wbkz5WVpncosvkMCrW7NUMWKD5fZDvLeq3t3O7XsQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651185;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=wqGtcjrp8TnVSoaqTD9nTr9+2J0KnurZAcIijPS0ptA=;
-	b=FANEtg7KEsA9s6+X7gGZnMqrRkPbavdb88F2vlipcPdsDvGiYFipQnDCIE4XO9Cf62So
-	 AEHGSHputo5vBQ5EvCNq+avT5g+V9YHIo6vXSRLoUq+FNtvPmPQXrk7xy7pGItppQYGPk
-	 3FOXr9XFFVoAiEXf+Zsakzfi9fnwuli58Q40/sUINdkZmqspdrOAo9wGo0ZhqjdfSl0Ag
-	 cBwsQtVkTeT4ReDyIJ52/g2t3v+mr3Jny4nUjuPKGdabe+FqM8Yzcam+KdP352v867PsU
-	 QqMr6M7mgAMRHWZtsUDXZDTq6JDuiIsw+6T/v5DdNWr/I8QTl6MPTqiD1sci3GKUlvA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NCxuv0SN;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796651446;
+	b=LoBpb9O+O7DUyTyzbStyrX3VH/8VQBTIOD/kdoVmlNJ9fF9zBV6+EpOq+iRMm1kQSwYX
+	 Ykl1W6YuDFDk9qBCswZcZllqnPWn4xaHAOrH+hq+OUcloxzTimk+2RVNfxhwx+oV0gR8R
+	 SMrlH+SoOydK8VqGnu3duifF+s8G/SOusiyhbdAcc0+4bkavAdfgxzldGSnABP26Xgmuu
+	 YHXOyoMHGyInDw9eyViIRq51d0xsNs0XmeWLGSInLO5IspGdmKVNGmPy4eZ9962pDX8oS
+	 0ufYO6pMoDtBaEhQqGKe5Bn6wCXuwh5S8quQJesT79SDqr/L+MboLRMN4frJt1e+l1w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651446;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=YQrONiMB15wo1d8Gid3EzSnUogx6apwLJ6k/4ytDkYM=;
+	b=j6vTse5I1zyG0uGTaii6kxMD00GM5pAYvbHUGU7RW9cVvarnIz4dCHnASUlr5re8YFr2
+	 8gNvIUzMH3eI2OQ0EftpulTsNDTeCCfqAnMDkyU3VFr8Qr+pVdLfGfeaLgm9RAiU+1mEl
+	 R6+veAKHWt77OKqyw5UyeClc3cVKQHqNzbNgJvyVzXY7rA2GH/t6V+v14cDyRulpVXpn/
+	 zbPr9T5XL55a3KS2pQMPvqW8xZ4zOU6lb7wA/ifFEI0qngnknxvbpVHuu6ocQq/+Swt95
+	 IZmPg6x8Z/AeOU9fUCxqPAKmYl8vzaWqrSilO3IdiOsAVl1tsUUwOKSslHZsjf8MH0Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6wo8tl7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C9B0606A31D;
+	Mon,  7 Dec 2026 13:50:46 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6wo8tl7
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796651446;
+	b=xF0hgEPXSnKBOKjjUwvQzGg5H45sv6VqYuWBvYR7wPgiHbx8EY+T7jR6tMWQwIDr5a0E
+	 JJ2dmiHbXEmIMesF7haFyEmtYYDYlAhGXfeDDAy98s0rPw4FZFlW1hiqifIrTD4xJesxz
+	 nCPA3VoEyz+0vAKzfzie8gBEN5dw8XbDZbHs/QQexJ5688IXFCAhqA2O0j3vwnspoAWEW
+	 mK1POZG6Qv3VkmiXdbdS1NxR9ZhKndjZxeoNX5XZ5vMMRRnibwt12L/8spUDNckCAn0ts
+	 KbErh/UgI4U2mtutny7NdVV+o2ZuNGknbMyMZllt1BxbulscWNRFKNl2XhfhtJg098A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796651446;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=YQrONiMB15wo1d8Gid3EzSnUogx6apwLJ6k/4ytDkYM=;
+	b=GckCxY9mLdXCbeet0N1X0MrOyP4ER8I3EXEfDbJah77PzpOM1QNUz5+itv5Me8PyQg+y
+	 UzSCFVmipQ8e6sSsX7IB5JSE80J18Ja0G51q05vRfRHy/Er9aIpEZ/ZCxUMqHgrcGdxmv
+	 mb5tjR96pcHggAFuWUfujMdyxDyEy4ctBQnzBhsn2lJethuBnrbJoG0q4HoPjYjnG7oRv
+	 ig01MbF/8vD2tph3hdBbXMg2AUK8XSvglZMaSatvfQJuxy5qnjeZ0wzeaVBGPpv1KGVn9
+	 n25i0Iveq88naO6n+g/466q/ta1UrLCOhIaJnrCfgsVLIK0IpzuQ8HPhA/fjLQ2rOtQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F265B606A322
-	for <linux-arm-msm@vger.kernel.org>; Mon,  7 Dec 2026 13:46:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F265B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NCxuv0SN
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce1304755b3so1324545a12.2
-        for <linux-arm-msm@vger.kernel.org>; Mon, 07 Dec 2026 05:46:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796651184; x=1797255984; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wqGtcjrp8TnVSoaqTD9nTr9+2J0KnurZAcIijPS0ptA=;
-        b=NCxuv0SNicErorypMShqxSpcWPdvbJd5A5yyifET7Rn3w5dzXxFZw9MM6QO+a16kgx
-         Tgg0MXBIcS4MyqzC+N9Vm7Q1piMrzHuxB250bpGsgsublbs7A1hcvK1UsqSZM5/MwhcS
-         eoAGSSwzIs4icY6z0dmTdps2aGB7VXFCkY6U8usmB0l1uT+EhCSt1aS5bwNbS04XgmOp
-         epCB3NCdgU8JbzvOv1PHOouTTBhop7G224H8XGC4FJAAIxZYao80zJWe7HtBpPeZLVUx
-         9UC2aWlYOUmvUfgDJeXz3F+0ZiQ8X/ZS9LsMTIBgsnV9AqFe6muR7TeCkw0cKAY+I1UP
-         LfVA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796651184; x=1797255984;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=wqGtcjrp8TnVSoaqTD9nTr9+2J0KnurZAcIijPS0ptA=;
-        b=XOz1r11pRuJK35Z5SzLaTVSQqLkkmbGCXJXYZm7IOB0AfF5Bf0LovXSvJUWrbpr9J1
-         4PH5Qs2D0oEPwpVI8v7wt7aHt6ctsM5Cnyzo1DZsCqrtWyzXh1sSPZD5ijpVa8iPK7j6
-         ia6cU5e2/eQywMDby0XnIJ7lxe7cQaPxaHwB8mWqAEDlUlIVNLLlGVjx30DIX5rugbSc
-         06yAOERbJQr62FiwvuJQbhMnYMbIT/3DVHYApKAm/PQRmmcgTPbg2eH/c/qoGoR57sZU
-         cp4PiC126ueayqfqMC7XAPUZrqe4uiVnVomT6zdzgWuAm8pJjec25vaeVBm32o8VuuoR
-         EGqg==
-X-Forwarded-Encrypted: i=1; AL+hErGH7suIiGIveq+s91grk9LHOcPcmmm6cbJstBViBUbtz/5Z1ZAny2ruiWDd0Rta3o5WkTJgIYi8Dtri4vjq@vger.kernel.org
-X-Gm-Message-State: APuU4Z/cgkc7vUbBeGrkY1qeakC5aDGSUljvMibUoN7t6mSFDnwhHRMu
-	PeBC4ae8kDysz8tS81STKW+RtlIxB5Rvde62a/qsIis76nGV88TnKgjl
-X-Gm-Gg: AZFdTZfkmC5AagRGc5g2gTXV3pecdD573iIsA/nWwwAcji5NIpPduDWKkyvyUsZ9F0p
-	AA5pYZABJkill2zQ9B1p/j3JLV7b3+KXtyXWpzkkvC03ma4Y+3BRy1XHAtT8BgOyTXdnjGOcdXZ
-	CASrlLWWCKTCu7y2zedwIRFvH8xn0vSK1mrRT32yW3kDD20MsiEVOdODpMA0POu/lj2vTeaF9Xd
-	jmEmCFYNK38TZcEq/oJ6rYAnZXoGBqy0QNv6QRBGNVUATkYDcI3oLHh2LSW7Ti5bklGqgBeTttE
-	XYEHZ4TAfHAlrwdC9Vx1GNPAHitnRKXi0cfJfIdmPwP0NMJi1qRcXWC6A4arY/qK1btP6TU+EU9
-	0HmOJqVkZMjtSgQi3LUSMpuAP+fAthLYkQXbqbaDRmge93gUY303jvIoDmwOnbh6guctGYNQ7s1
-	GYdLbGHe/O/fAli3aRSpWzxYHDnLMFoYv9a/0iNc6QLB0MKBrmWupQMZq5rlzCzcmmzhgMnnxLG
-	8KNeDdlF9kCr3J9KPVjy4mpr+Vo3OeA9A5DCaTxhEEw3tzvzsFwzamnP1kLpbafuYxFeuIdm515
-	0HAtP/Gc//L22hvM7koEDVUgitCGWTlQWswUCHJ7cgefYj7xEzuW
-X-Received: by 2002:a05:6a21:9189:b0:3e2:1823:2b46 with SMTP id adf61e73a8af0-4155ef152e2mr11642998637.6.1796651184134;
-        Mon, 07 Dec 2026 05:46:24 -0800 (PST)
-Received: from localhost.localdomain ([2406:da1e:b54:9800:fc97:524d:6edf:6a7c])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce12355c744sm5242451a12.8.2026.12.07.05.46.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 05:46:23 -0800 (PST)
-Date: Mon, 7 Dec 2026 21:46:10 +0800
-From: Jianhua Lu <lujianhua000@gmail.com>
-To: me@dawidwrobel.com
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v4 2/3] dt-bindings: arm: qcom: add the Xiaomi Mi Pad 5
- Pro 5G
-Message-ID: <axa4omOh4AzbW2LP@localhost.localdomain>
-References: <20261206-sm8250-xiaomi-enuma-v4-0-1128494edd0e@dawidwrobel.com>
- <20261206-sm8250-xiaomi-enuma-v4-2-1128494edd0e@dawidwrobel.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id A3AF61F00936;
+	Mon,  7 Dec 2026 13:50:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796651445;
+	bh=YQrONiMB15wo1d8Gid3EzSnUogx6apwLJ6k/4ytDkYM=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=K6wo8tl7BsOcFVfUVPRQCjaZvNlG/Ezc06wBXt3DsllRyHYYzikqFFhre3jx1gk1w
+	 ltzSmKxSHmhBJCIcAP8ZSVwEHof7/vQLzWSKLMsI1el6auX03wr2euX5aQCOM1kvjK
+	 VzvwCTKFJc5TylWurUrJdwbRYyE2K5MgGgX07VvNKcz+ANVdwkKINJX0LUqIqx5Fba
+	 srkfbgs6dc/6YirqZyNjMKPqTOXgvuXiezD2RGbwnUBe2MBqh6tXAfGF/KdaX8u1B/
+	 AexAbTvfR1FFy4ME1YnEwG7Wr/dgUKAQOVNxTrRRO9I5M11jgvsOuIhXBn9qQhToVv
+	 4s3nzwo0aSmhQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0940B50D46;
+	Mon,  7 Dec 2026 13:50:44 +0000 (UTC)
+From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
+Date: Mon, 07 Dec 2026 14:50:43 +0100
+Subject: [PATCH] regulator: qcom-rpmh: support XOB-configured LDO and SMPS
+ rails via cmd-db
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -111,49 +83,158 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261206-sm8250-xiaomi-enuma-v4-2-1128494edd0e@dawidwrobel.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-qcom-rpmh-regulator-xob-v1-1-be75eba9b1ba@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrB2IAybYq5QuYjrVKdXoREUQ7
+ 960Lt/i/wMSq3CCW3GA8iZJ4phRlQWE3o8dozyzgQzZiozDOcQBdRp6VO7Wj1+i4h5btLW3rnH
+ ka0OQ60n5Jfv/fH9cTmv75rD8dnCeX1iX3B97AAAA
+X-Change-ID: 20261207-qcom-rpmh-regulator-xob-65a67972a502
+To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Robert Ijtsma <robertijtsma@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796651443; l=5340;
+ i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
+ bh=o611fJUOE8CP8rxQM/VOyFez+8OeM3p+nat+TVLRofw=;
+ b=AXJ8Z3SIDtGiA9ainHCcCOyYG0jlYeF1Sh0aCChji16FgjQh/Kt02dF4/c7Ul4rWrHSaIMRkg
+ NHHftiVpaAQADVUFgI107na4oVaHmkG/yeLjSa2t+wwuKxTO5d7xDwv
+X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
+ pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
+X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
+ auth_id=1604
+X-Original-From: Robert Ijtsma <robertijtsma@gmail.com>
+Reply-To: robertijtsma@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 06, 2026 at 09:24:14PM +0100, Dawid Wr??bel via B4 Relay wrote:
-> From: Dawid Wróbel <me@dawidwrobel.com>
-> 
-> The Mi Pad 5 Pro 5G (enuma) is the modem-equipped variant of the Mi Pad
-> 5 Pro (elish) and shares its board design, so it falls back to the elish
-> compatible.
-> 
-> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> Signed-off-by: Dawid Wróbel <me@dawidwrobel.com>
-> ---
->  Documentation/devicetree/bindings/arm/qcom.yaml | 5 +++++
->  1 file changed, 5 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
-> index 23d12e07e20f..872c5b49816f 100644
-> --- a/Documentation/devicetree/bindings/arm/qcom.yaml
-> +++ b/Documentation/devicetree/bindings/arm/qcom.yaml
-> @@ -1200,6 +1200,11 @@ properties:
->        items:
->          - enum:
->              - xiaomi,elish-boe
->              - xiaomi,elish-csot
+From: Robert Ijtsma <robertijtsma@gmail.com>
 
-I would like you add xiaomi,enuma here instead of creating a new item entry.
+As documented in qcom,rpmh-regulator.yaml, the RPMh Oscillator Buffer
+(XOB) accelerator can manage the enable state of fixed-voltage and
+fixed-mode LDO and SMPS rails in addition to clock buffers and
+low-voltage switches. Because a multi-PMIC platform has more physical
+PMIC rails than hardware VRM slots, board AOP Command DB firmware
+assigns fixed-voltage rails to XOB slots on a per-board basis and
+identifies the accelerator type in the Command DB VRM v1.0+ auxiliary
+data word (1 for VRM, 2 for XOB).
 
->            - const: xiaomi,elish
->            - const: qcom,sm8250
->  
-> +      - items:
-> +          - const: xiaomi,enuma
-> +          - const: xiaomi,elish
-> +          - const: qcom,sm8250
-> +
->        - items:
->            - enum:
->                - microsoft,surface-duo2
-> 
-> -- 
-> 2.56.1
-> 
-> 
+Currently, qcom-rpmh-regulator hardcodes VRM hw_data for all LDO, SMPS,
+and BOB entries in its static per-PMIC tables and never inspects Command
+DB auxiliary data. Registering an XOB-backed LDO or SMPS rail (such as
+smpc8, ldoc1, ldoc8, ldoe7, ldoe14, or ldoe15 on SC8180X Microsoft
+Surface Pro X, where ldoe14 supplies the 1.8V WSA8815 speaker
+amplifiers) issues RPMh TCS requests to non-existent VRM_VOLTAGE (+0x0)
+and VRM_MODE (+0x8) offsets, hanging AMC TCS slots.
+
+Read the Command DB auxiliary data in rpmh_regulator_init_vreg() and
+switch vreg->hw_data to XOB operations when firmware marks the resource
+as XOB (type 2). Also check vreg->hw_data rather than rpmh_data->hw_data
+when populating voltage ranges and fixed_uV so XOB-overridden rails with
+equal min/max microvolt constraints expose their fixed voltage cleanly.
+
+Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
+---
+ drivers/regulator/qcom-rpmh-regulator.c | 41 +++++++++++++++++++++++++++++----
+ 1 file changed, 36 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/regulator/qcom-rpmh-regulator.c b/drivers/regulator/qcom-rpmh-regulator.c
+index 08e39499be86..474b88dabd13 100644
+--- a/drivers/regulator/qcom-rpmh-regulator.c
++++ b/drivers/regulator/qcom-rpmh-regulator.c
+@@ -4,6 +4,7 @@
+ 
+ #define pr_fmt(fmt) "%s: " fmt, __func__
+ 
++#include <linux/bitfield.h>
+ #include <linux/bits.h>
+ #include <linux/err.h>
+ #include <linux/kernel.h>
+@@ -70,6 +71,10 @@ static const struct resource_name_formats vreg_rsc_name_lookup[NUM_REGULATOR_TYP
+ #define RPMH_REGULATOR_REG_VRM_MODE		0x8
+ #define RPMH_REGULATOR_MODE_MASK		GENMASK(2, 0)
+ 
++#define RPMH_REGULATOR_AUX_TYPE_MASK		GENMASK(3, 0)
++#define RPMH_REGULATOR_AUX_TYPE_VRM		1
++#define RPMH_REGULATOR_AUX_TYPE_XOB		2
++
+ #define PMIC4_LDO_MODE_RETENTION		4
+ #define PMIC4_LDO_MODE_LPM			5
+ #define PMIC4_LDO_MODE_HPM			7
+@@ -481,6 +486,11 @@ static const struct regulator_ops rpmh_regulator_xob_ops = {
+ 	.is_enabled		= rpmh_regulator_is_enabled,
+ };
+ 
++static const struct rpmh_vreg_hw_data rpmh_vreg_xob_hw_data = {
++	.regulator_type = XOB,
++	.ops = &rpmh_regulator_xob_ops,
++};
++
+ /**
+  * rpmh_regulator_init_vreg() - initialize all attributes of an rpmh-regulator
+  * @vreg:		Pointer to the individual rpmh-regulator resource
+@@ -504,6 +514,8 @@ static int rpmh_regulator_init_vreg(struct rpmh_vreg *vreg, struct device *dev,
+ 	const struct rpmh_vreg_init_data *rpmh_data;
+ 	struct regulator_init_data *init_data;
+ 	struct regulator_dev *rdev;
++	const __le32 *aux_data;
++	size_t aux_len = 0;
+ 	int ret;
+ 
+ 	vreg->dev = dev;
+@@ -539,14 +551,33 @@ static int rpmh_regulator_init_vreg(struct rpmh_vreg *vreg, struct device *dev,
+ 	vreg->rdesc.supply_name = rpmh_data->supply_name;
+ 	vreg->hw_data = rpmh_data->hw_data;
+ 
++	/*
++	 * In Command DB VRM v1.0+, auxiliary data indicates whether a PMIC
++	 * rail is assigned a full VRM slot (1) or an enable-only XOB slot (2)
++	 * on this board. Switch to XOB ops when firmware assigns an XOB slot
++	 * to avoid unacknowledged TCS accesses to VRM_VOLTAGE or VRM_MODE.
++	 */
++	aux_data = cmd_db_read_aux_data(rpmh_resource_name, &aux_len);
++	if (!IS_ERR(aux_data) && aux_len >= sizeof(*aux_data)) {
++		u32 aux_type = FIELD_GET(RPMH_REGULATOR_AUX_TYPE_MASK,
++					 le32_to_cpup(aux_data));
++
++		if (aux_type == RPMH_REGULATOR_AUX_TYPE_XOB &&
++		    vreg->hw_data->regulator_type != XOB) {
++			dev_dbg(dev, "%pOFn: using XOB for %s per cmd-db\n",
++				node, rpmh_resource_name);
++			vreg->hw_data = &rpmh_vreg_xob_hw_data;
++		}
++	}
++
+ 	vreg->enabled = -EINVAL;
+ 	vreg->voltage_selector = -ENOTRECOVERABLE;
+ 	vreg->mode = REGULATOR_MODE_INVALID;
+ 
+-	if (rpmh_data->hw_data->n_voltages) {
+-		vreg->rdesc.linear_ranges = rpmh_data->hw_data->voltage_ranges;
+-		vreg->rdesc.n_linear_ranges = rpmh_data->hw_data->n_linear_ranges;
+-		vreg->rdesc.n_voltages = rpmh_data->hw_data->n_voltages;
++	if (vreg->hw_data->n_voltages) {
++		vreg->rdesc.linear_ranges = vreg->hw_data->voltage_ranges;
++		vreg->rdesc.n_linear_ranges = vreg->hw_data->n_linear_ranges;
++		vreg->rdesc.n_voltages = vreg->hw_data->n_voltages;
+ 	}
+ 
+ 	vreg->always_wait_for_ack = of_property_read_bool(node,
+@@ -561,7 +592,7 @@ static int rpmh_regulator_init_vreg(struct rpmh_vreg *vreg, struct device *dev,
+ 	if (!init_data)
+ 		return -ENOMEM;
+ 
+-	if (rpmh_data->hw_data->regulator_type == XOB &&
++	if (vreg->hw_data->regulator_type == XOB &&
+ 	    init_data->constraints.min_uV &&
+ 	    init_data->constraints.min_uV == init_data->constraints.max_uV) {
+ 		vreg->rdesc.fixed_uV = init_data->constraints.min_uV;
+
+---
+base-commit: 4843f6873f7c4835e62f2c73ba0fd538e57a2f22
+change-id: 20261207-qcom-rpmh-regulator-xob-65a67972a502
+
+Best regards,
+--  
+Robert Ijtsma <robertijtsma@gmail.com>
+
+
