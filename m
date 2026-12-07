@@ -1,57 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679071;
-	b=VqgG3wyzZB6CJg8zooAwxZYrnaX8vTa71xscIGtNVS4lp2Qo8XnGAKGe3RfBYnLbVYME
-	 DnbOXFj9mLweTzavjaBMAG5cbbHOpE8v10L0F8MqXwFFn3PtHpj1sIeOKnC+EqRGkhzvY
-	 vLUQE3pO4fi2z076ns9Wd4p6gFa5qe2309iKdnfvC8RJg8/p3jNlhC5FUmSXJtTr8/fiF
-	 JnV1tcZrxKQxrjKzB1EGNxUnM4kxGG0C8qe6eR7WZR/pQbwSc/7+B4SM7fuv2K3IhIJ0n
-	 bLVexTt+CZzbtjz1IAdyUWqOwP3O7ENF9HvxT0jADCssV3GXIEMafhaxq9nQsI1Mr5w==
+	t=1796679231;
+	b=yrinLii+MvU4QRCbVNi3uyDEkdeVxHD2WQWeAijvY1s5ALxHsjTho55GTsmSt8W49RwB
+	 BHNiIsJ6Db8qd6gAIbzl76Oup2M3uEAswLsEWXDWhx9IErRSDq5O+L+WKxAulc3SY1h2e
+	 zbvmZPtg/cyy4cyjD8CTIoXDPzcjQFBrVLIGDa6H4MPSKx49IXHoHQ/1ysPdDSiAA6v6O
+	 JSql2HMh9e9zLjZQ13FtJ9rCYYyUNVnNM3vaCMlEIHxiD5W7hRtAE8yGDNqNrQA9MX2Nm
+	 1et4UffBQkhTuMCN35a9oDykTVgXG9RQ5adhkiyeE1yBiJhq7hzzMDWB+SIhcAdDpsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679071;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=OB2EOy9EOYbIgCpH9TE0eRVvg/2imXqQZpzOs9udzW0=;
-	b=AZbnbhwUX1SxjxEunl2UAGgY/Xm4ugLGZKsOC11Fob0qqydTjpI5jmfMXcFAvCQDHk2z
-	 rbPj60aAFrcBwGfvCu+6TnegxnGXhbFfxB2gjY5BjaBBOfBi49fzkKJRzkEJ9LU8H1off
-	 Ulbw+iNfx+TSn4DKsrk7LKHGN79ItREk7wlYmQSdgmDNYpr2tUPGNBtDiR5wudHatElbY
-	 k5aoadn99OtcmpDlju2J0304rAeECMjq43hSfhKegGZteTCxKKe8tn+/erDiUslKVvwTl
-	 b+C0RToa+KVayA6baI26OZawZ2LZbbY+p4uNSAi8rdQ6i3YdlqxCfBQlrwhi/0mYM6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679231;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=D6M8wZMlf1ACDa6FGmpFlWCKuQ5JE1U3Dr+xspBTaYs=;
+	b=gsHNhPebfbiYXKnJVsyTF4y4AEQ8tNGvGRvAil1egeHP5ibKT3mFcrjrvR4hrG4P3KdZ
+	 eNYOfeuCfUzkrcF6LhT+qsvATjzsqRtLqVaeNOw6V6FhEP/4pI4rj7fV4Ud18p8Xd47B0
+	 5t9uFutWWiw3tH+BRxxRg28dMV/9qEw+rxPsPKLnnSVGfr74qxEoNXr3Khvab6Bg7K1Y1
+	 KFZrdvOfYE+vBGJ6Ohl/Ol3L0aycYGocCQZDsl6UTlecbb8BHcc0K3gvH0nzmG+rOh5q8
+	 mv6oxd+IvK4ZJRwZMyGKQvf40lCfE18wDOrs0oEB61l/0WRPMb/3yCBGqR9k3876zVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aWtFRfGO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=WvC+qV6Q;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C397606A333;
-	Mon,  7 Dec 2026 21:31:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEC9F606A31D
+	for <linux-arm-msm@vger.kernel.org>; Mon,  7 Dec 2026 21:33:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEC9F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aWtFRfGO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A55B1F00A04;
-	Mon,  7 Dec 2026 21:31:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679071;
-	bh=OB2EOy9EOYbIgCpH9TE0eRVvg/2imXqQZpzOs9udzW0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aWtFRfGOr1/q3lE/Jb7QGvBPin7t5e7FQrYOt1D9y8gqllFBc7R5DLTEhaCkVQPzE
-	 PlnuXdq3lIubbjyoLDvCh3lM4rcVLxnpfz9xJxA1kJhemZgB4tHw8lNVa1BGqT88gh
-	 E+AhLnc7oo4nluUYsLYEn1kTzVQ8Cmt8OPIKarSTbpu+5k+QSpkNeYK/1yTD+vjQwH
-	 aMDDvTzNmeY2YMoIklJ/9rOmjokL/qQlSSLDYixYorUCP8kTlU5NNx3PoTEzdlhv9h
-	 4wpaQdtSn/VEAjIUXvh70JdCoc+JncvaS8iybN8PcNfjh/+QsjwYh+C9buyw/uEOzm
-	 xSPpgusUL1+wQ==
-Date: Mon, 7 Dec 2026 15:31:09 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Demeter Barna <me@fromdisposition.org>
-Cc: Bjorn Andersson <andersson@kernel.org>, devicetree@vger.kernel.org,
-	Conor Dooley <conor+dt@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/4] dt-bindings: vendor-prefixes: Add Razer
-Message-ID: <179667906892.3387588.12972633742391953246.robh@kernel.org>
-References: <20261130-razer-edge-v1-0-7cc9274057ab@fromdisposition.org>
- <20261130-razer-edge-v1-1-7cc9274057ab@fromdisposition.org>
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=WvC+qV6Q
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-386bd881d39so6931845eec.1
+        for <linux-arm-msm@vger.kernel.org>; Mon, 07 Dec 2026 13:33:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1796679230; x=1797284030; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=D6M8wZMlf1ACDa6FGmpFlWCKuQ5JE1U3Dr+xspBTaYs=;
+        b=WvC+qV6QbfsH8ZCCz7L9otyLronAFz4hcvRRr8FF+xV9HKaN9OLhimtEyL7s6DpLsM
+         Iinomh0iUiwGCFJIVmHnTlQIPDA1YJkfyD6+8TXjghJnPsaIb53DXyupBbVytUeq1LOA
+         GK/grG0SovpJ9zUI2HjIJLKzCU/E8M/ZXbHIDnmXSV8GXmV+NcAFk5bgeWIrCT23ZRdV
+         XpggT5VIplg1YjDbuVFq8V0htbOub2HYpaGOuj29Hbb6gerNV5wWZCahC0kEab8ZqUfw
+         0z3xT4CGXlRrZxjk0VVBQKqD4c6FuRsCAbpG+dn4m3aq/NkTixLxnuQBmytnFHAReQgv
+         +e9g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796679230; x=1797284030;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=D6M8wZMlf1ACDa6FGmpFlWCKuQ5JE1U3Dr+xspBTaYs=;
+        b=aSKMwblvXXBuq7LDDoMFJhw+MwpJt0Br1ODA+RqGkJ+JwiVlCKW3jcB+A1072tiMA5
+         RGHZDriIbr8sgowe4p5E2ahPWz8Yh73V4E67LpCvGB6DZ9N4t94bG+E1HhS05iayphJj
+         mfvpeGWl3Jr2gFmlZ0nQYKKQJZfkZGpYYQoFDyk27fqrN/n0QkbXuyKAH83McYfqm8VA
+         4MVh6rdK57mUJ5C6mUNL9YKiCJbq5w0mcRA6HQ/8HDFH9g4ozMpTVgCRlbRL3kyKfwOR
+         TpANBL7QGe2ZiQgmad3jGAXQPMIPC5qMZdn3Rpnl6JL7k50caCkozwQXNZDGSiIvYenS
+         MKtA==
+X-Gm-Message-State: AB4q+uFtfodEgA4SvpLpcHQB9OhkWx7fL4ePyoInvyyQoNiP8ojAvGRQ
+	YieTXcLGqipBrSaflXqahaUShsTlgn001Ms2QljDm+eFZBSxEex9PampAjlHiXqqXoc=
+X-Gm-Gg: AZFdTZe5Hor6+1EiYG+UAHblyvDtaQExsQOfKiPuBT4S/NQujOwcNJAKm35O3XfqT72
+	znV2Go7nqiiVuV5S5BlzYPVR+TY3OBGTdmUIoSnRA0CcYRXxtI439kk+yWidn/Txkc8ClrKp+C5
+	bHUypG1Z5481hNP85K7I6V08lIpDY9LLxt4Z3ADAd+TB6y4wRDkoxiZQPngR/XbvoobLwTUU2hu
+	szgn5ZB+bRsDsk31LR5O1zJWMuNYS/rD1tm9WHHOx2+gyPxERTU2gB2rg9vg07S+PgSfRFmgcYU
+	OwgP5pR7NxN/CTIQ7e+4nN+dUOE1ZK39XFZpydZwoY/9GTcWhcGzyMzq/Jrn/1APF29H06JWb/6
+	4YBLL9lDX90gWLgxagCcPomU9WVxuUNpAJtrTSU9cPjMGG+5ES13Z2F8WXry313BNTBN75EZi18
+	pilJ0KLuG8eRPD8J9At1IdJG/04+v9YZmVIGasaDRpFaJau9UD8iOeFHIvUfTtcKCivrV3hXD0n
+	nQPxh2Dnv4pFzXd6vSuFQT73nRec+6ftVAhHDFVfQ/1Zg7MR5WN1twzy8tSN+48t1zmvKPKIOHc
+	gPPhup9jCdHdnjXGII916BSz7Ei+bmSxjD/567KLjpFiiVacBby2RjRhiHZPIGskkPW9Z+5IgTE
+	PunL7eN7KsxufXj14FO/9o8MnZYoXM31epCPznGpGnhhsESra
+X-Received: by 2002:a05:693c:69d4:b0:387:48df:e851 with SMTP id 5a478bee46e88-3875218b950mr10912685eec.36.1796679229870;
+        Mon, 07 Dec 2026 13:33:49 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5626sm40572809eec.17.2026.12.07.13.33.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 13:33:49 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+Date: Mon, 07 Dec 2026 14:33:49 -0700
+Subject: [PATCH] net: qrtr: tun: honor IOCB_NOWAIT on read
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,19 +90,66 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130-razer-edge-v1-1-7cc9274057ab@fromdisposition.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-nowait-qrtr-v1-1-47f9704c33a2@kernel.dk>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ5AMBBA4avIrDWpRhRXEQtqMBbFtH4ScXfF8
+ lu8d4FDJnRQRhcw7uRotgFJHIEZGzugoC4YlFRZoqQWdj4a8mJlz0LnbS6NlmmBCKFYGHs6v1t
+ V/3ZbO6Hx7wLu+wFgOuANbwAAAA==
+X-Change-ID: 20261207-nowait-qrtr-78b80c7049ee
+To: Manivannan Sadhasivam <mani@kernel.org>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>
+Cc: linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org, 
+ Jens Axboe <axboe@kernel.dk>
+X-Mailer: b4 0.15.2
 
+Treat IOCB_NOWAIT like O_NONBLOCK when waiting for a packet, and set
+FMODE_NOWAIT on the tun file so io_uring can attempt reads inline.
 
-On Mon, 30 Nov 2026 05:59:42 +0000, Demeter Barna wrote:
-> Razer Inc. makes gaming hardware, including the Razer Edge handheld.
-> 
-> Signed-off-by: Demeter Barna <me@fromdisposition.org>
-> ---
->  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
->  1 file changed, 2 insertions(+)
-> 
+Cc: Manivannan Sadhasivam <mani@kernel.org>
+Cc: "David S. Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>
+Cc: Jakub Kicinski <kuba@kernel.org>
+Cc: Paolo Abeni <pabeni@redhat.com>
+Cc: Simon Horman <horms@kernel.org>
+Cc: Willem de Bruijn <willemb@google.com>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: netdev@vger.kernel.org
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+---
+ net/qrtr/tun.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+diff --git a/net/qrtr/tun.c b/net/qrtr/tun.c
+index 9726db31fc7e..b4e3b1f824bd 100644
+--- a/net/qrtr/tun.c
++++ b/net/qrtr/tun.c
+@@ -43,6 +43,7 @@ static int qrtr_tun_open(struct inode *inode, struct file *filp)
+ 	tun->ep.xmit = qrtr_tun_send;
+ 
+ 	filp->private_data = tun;
++	filp->f_mode |= FMODE_NOWAIT;
+ 
+ 	ret = qrtr_endpoint_register(&tun->ep, QRTR_EP_NID_AUTO);
+ 	if (ret)
+@@ -64,7 +65,8 @@ static ssize_t qrtr_tun_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ 	int count;
+ 
+ 	while (!(skb = skb_dequeue(&tun->queue))) {
+-		if (filp->f_flags & O_NONBLOCK)
++		if (filp->f_flags & O_NONBLOCK ||
++		    iocb->ki_flags & IOCB_NOWAIT)
+ 			return -EAGAIN;
+ 
+ 		/* Wait until we get data or the endpoint goes away */
+
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261207-nowait-qrtr-78b80c7049ee
+
+Best regards,
+--  
+Jens Axboe
 
