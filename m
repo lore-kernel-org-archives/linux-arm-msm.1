@@ -1,112 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796642632;
-	b=PEoZOYBuTvUaaaxBQmx30DX4vRklNTd7NhxM5dDtB0k36r8veXjtNNTJZvtWAdxBAk4d
-	 JcmR6zJSneg5WLGQDvdg31eKLQ5x9x3xra9mtQBekkwm7Y/dzijqrfZ/z7Iui5kRtEXHa
-	 clh7O9WW2pzS7Icwqxtjat1HvWpqtZVsrPf2M6/b+KVnTXO8hLHuoawsVUfpSS04TPoDs
-	 W8HOopw0hZYD46UmS+XU6Uy7ZA/UZkywCAu9dKS1aG+rYpEXiBKWVHKW7+17y/HENDHCX
-	 TzBVYPBKtBp+c8nFH9vWSQ/zB97kHV2D8jDQCurtdjlneUCdLLk4YiTEM6qN5z9AgkA==
+	t=1796642877;
+	b=E1+ElDA/uarC1d3eClKbIUkoYidQC8eOZPiaVtUehuaYjWxtCIo5e1p1uTEIcwHB2/RQ
+	 qFmELIFfefSS0oSIfGR2fG0sTCDABuiR4PldQKsx+vzwA879bsyGS9qYxmJfA1Pqlg9ky
+	 TxiP4/BMBXpDvOLqnebbJYKSzuw6XFFQgF0M+rJ/FbWDdI4nJKGQFSLnEyhvDZ+d+GX8I
+	 TvUsDKqWTRr60t2y8KZZ5zoTPlTP7229BJwXQw31yyNf9/fbnlP6dWva9ZtBTlctPvIxZ
+	 SQ0jELNFPQOxG4Kwap3ZrjLky/+qyZzg93BW2n2kjamyOBhF4sFW2sOkYKpf9IjWC6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796642632;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=O8/vQtfHFK627nGiO10lwlAFFkdMVKFWQ9TCroTCCjI=;
-	b=ln3xOqu72feQAWFo4JHnjGiVytMW7rw49d6KMJy4mbrV6IqlDi1JDIs6L302aM+2krKp
-	 pdUYQ4zK9ETWbKyMBJFPVY4nLiqOCGBU+ReSUqgXizASSgV2Jq1AUcSzqAJXOsna8pZ3H
-	 1W9PzUvmCgRdKZkhDgIjOgGrG/TD9ktzURI+AlUvMUD+dXx4rMhRIA8vGa9yBYFDCb/+E
-	 bKMtLY+BICOrmp2MYZoyXjYz84cdTEk9e5quOi4DmTLntnWeisE1OBDSU20MQ71F8+Wys
-	 QHlWRS1f35StaPp9nqdbZqeWjBEZ+/Rk9ULn/Fdzj6MUkhr/D04id3wPp4QPM4d3cWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796642877;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
+	 DKIM2-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=JKW7X38yKElLyRBDipVP7Fyo3BNFQeivew34QHZz7Qo=;
+	b=hhUta3m/hDFPi2OwP+Pkrya4Na3po11ncOUtyvbosze2eQjjdD3a+j9NqDNJWXH6KTK3
+	 sBV5BRPeDVX8/POEOW/Tnudi+MNxiPDG+8C9vHcwp76pRkPSuG/WQ9LRpMBgpu1AxTS0W
+	 AlE+KVSv5pz9gB2NLoA5avAM7e/F/nw24Yp/Yz41aDa7Ea5+ynXkxqdDSZbrA/0EcTXo3
+	 XBxwK1leD+Xad9eZX90z7Gdqm9Pn1TdzDK0M97Pe8i6d0JsDQ3pVzn4N6IBReucfldqTb
+	 Y1G2gT0+pSsN+9X3KlpN905Qu68jYA45rztywZXRoQ/BzY9o0wlCUWhfcbQAF1xqUvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LdnpZlP8;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="BJWs/bi1";
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=mainlining.org;
+	spf=pass smtp.mailfrom=mainlining.org;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=Zn46BuOo;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=fnbknoKT;
+	arc=none smtp.remote-ip=5.75.144.95
+Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 426FD606A31D
-	for <linux-arm-msm@vger.kernel.org>; Mon,  7 Dec 2026 11:23:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 426FD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DFF9606A321;
+	Mon,  7 Dec 2026 11:27:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DFF9606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LdnpZlP8;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BJWs/bi1
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AsJdc2889375
-	for <linux-arm-msm@vger.kernel.org>; Mon, 7 Dec 2026 11:23:51 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	O8/vQtfHFK627nGiO10lwlAFFkdMVKFWQ9TCroTCCjI=; b=LdnpZlP8Km/5kHtl
-	wRjxlV6oAgs5Tq4O+vdKMMjwRUr/GFR98JI4XBG/QulBrOJdW1fe7mm4J5YHgo3K
-	/F0673yD+lCLuVvy0t7SkQhOs59IHll68oaohNMt/R9AT9GsFhSdsID4DQIIMOIx
-	3H21ymD8aAIpzC/HH546CHcAV/r1PqjYmOY6SrdMv9cgn2jXwWiMtpAPCezN6dKd
-	liFNYuXn+nfWKyih3hf7n/Dz8mk1v8zyMqh2gM0xHB6zf4U4uUkWPju779/Y52AL
-	Sh0az2Mcz4tKU83ijWG/H5+e28j0rPENwC2AfbRaIdQsr78VGyRIHIMUSyKSNfLG
-	3muYEQ==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jduf4035j-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 07 Dec 2026 11:23:51 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f1e7e3d078so22131325ad.1
-        for <linux-arm-msm@vger.kernel.org>; Mon, 07 Dec 2026 03:23:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796642631; x=1797247431; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=O8/vQtfHFK627nGiO10lwlAFFkdMVKFWQ9TCroTCCjI=;
-        b=BJWs/bi1cqJsCsDY1726OFJycILdSL5YEMRrfQ5ZBHLKGzucQH0GuRUM4Db67Rw1rU
-         oIc0OEVUfUa5BYkKub+ON3/xKr9gDjhGXIXXbuURx0kwftIqezx92AgumXy91m+I47mr
-         NbaDG1glElzcgBvuXhyo1WKVquHDL5jgzmP/X0Uon1GiwoYvx7JFQs77PWRHVcWX6TbH
-         WImSc3p+6+fe7QXKWkXgzKgALkjEeGr7pYGZqNL9oAXybrkT0z6YgcekVf0uVWztJEu1
-         TcDLclnO+j4DE1I7AZCf6jxF1qzSzy4X9Wc5IftkUDoA2z2/a95tGiD61PaJqdufqIPQ
-         /nbg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796642631; x=1797247431;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=O8/vQtfHFK627nGiO10lwlAFFkdMVKFWQ9TCroTCCjI=;
-        b=JabS07eIGm7LV+O9/aUYW/cn+qN0uHn4oayUIvUfV1NyQrH+SwLcyYw63RIYvOBWZW
-         Jtsllem0i7KXGs9mszln8p5N5YrbDcjfs3s4uVSb/Gj0xsTwAoG0K0gVxA7UmSRYxQCf
-         KZryjbVU8NHGKSkd7pabwx9ZBlJI9duVulNJGeEqCY3+YCBYOGzVE7kJX1KIfYFWsSFJ
-         I4ctL0wDN9NE6FNiWil0b7ypwxBx6bG0fjYv3YNeaefHJKWL4OvdaiTtGOxr0WQe1Bei
-         Y0TKbBThiO1VMV24EtHT10TekIHkd+QOsp4YpL70uqSMOdVduoWuA17n3eZ+Vf47t5b5
-         7gaQ==
-X-Forwarded-Encrypted: i=1; AL+hErEHTpxweRT0aBDxUoXqNdAbB3a/NwlXA/vu1EIkxAsGrPZXk179NJ2WaHnbxY7ctrH/fldDIJTmqAP1F3kW@vger.kernel.org
-X-Gm-Message-State: AB4q+uGAe1+FNbsAMkoj7TdOOHfnIOhxzyycN0hBuuppbzwT6DZKdkoz
-	Uq7tUFKH1KLe5EhlXd+IRiDO/xwyxpzNbc3Au4SC15nqCBukLXaSJ6FBS3a0SOETGarj1wCOXjO
-	pgqXOYadOBIObm0pacTqizWpkgp10J9WZ0BbqUyPWZrYvlbB1KVspkBSDtks8ilX0mnuY
-X-Gm-Gg: AZFdTZfpF4EaaF7vbfon6+JIfLiR4TY3eFT6v7g3zzAL/Qx1RxW6Fsqh+OtpnvG/jJd
-	csLalASAgAzIbv9TbP2iKbXcHCoNFrFFlkJW2jd4YgktD4fAGStCZETa8xjQkHPcrWs2uEyYYL3
-	uBDACtn094xbG7QlEWdnGBsAFuuUFPzsCtXZWck7xEtmb6KBIbq0Oh5oUxgwNlwwYntDDc8V0ta
-	WOl0khYsRTaJGwfGrFRLNd+1MslnJPZlepRJajSuY9nwsHbJJzf7gbZgF5+zDZPiam5zoaQgoef
-	doJZTLWTCiIEsJVpysHUYZdXIew9Bxlw1w1yK0GAZcGdb3ukmv5fu+OfH8vex/YYsnyYDW+tezz
-	zEbSGWqDM1YdH1cLZNZsxl3lXwIaiYm5KpFxLWJV/bDAPF1eWlPkv7mFtf2W8dP6fFiNVC+Hd4z
-	F7MmMulMLfyg==
-X-Received: by 2002:a17:903:8cc:b0:2f0:e841:2e62 with SMTP id d9443c01a7336-2f1ba219ce2mr107714055ad.56.1796642630733;
-        Mon, 07 Dec 2026 03:23:50 -0800 (PST)
-X-Received: by 2002:a17:903:8cc:b0:2f0:e841:2e62 with SMTP id d9443c01a7336-2f1ba219ce2mr107713865ad.56.1796642630262;
-        Mon, 07 Dec 2026 03:23:50 -0800 (PST)
-Received: from [10.218.21.154] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78fa381sm48351645ad.14.2026.12.07.03.23.45
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 03:23:49 -0800 (PST)
-Message-ID: <388c086f-4d92-4300-95ef-a2db4b65f284@oss.qualcomm.com>
-Date: Mon, 7 Dec 2026 16:53:43 +0530
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=Zn46BuOo;
+	dkim=pass (2048-bit key, unprotected) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=fnbknoKT
+DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
+	h=To:Message-Id:Date:Subject:From; t=1796642874; bh=JKW7X38yKElLyRBDipVP7Fy
+	o3BNFQeivew34QHZz7Qo=; b=Zn46BuOoUE55CzzUaI5Y3uqUQp5Gv8LWbaKzRXt3QyDcWIX+Rv
+	flIkLUxAMFLvjzvocBQ80oDi8giQUVm8UhCQ==;
+DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
+	h=To:Message-Id:Date:Subject:From; t=1796642874; bh=JKW7X38yKElLyRBDipVP7Fy
+	o3BNFQeivew34QHZz7Qo=; b=fnbknoKTdSa1r7HXBkLtbKmgzXxzsym4SXZoL1Ii439LaChNna
+	3U7bE4Z5f2lhYwTws1HN5QSwebihvxGsLISPX0qeCb1f4/xQ0MjT9L0O4QF9l8sGv/qz23yhuLH
+	x8mfHqTs8/16Irigv9LiYbkyQ56u1tIM6e7VKHRJ/1MlNtLSuSaARd+BSklIfC8SOanQAmOFl1C
+	IRXEMqjjvzLLh11oCG52DLUQlr9kTX5JYKojDVFat2KBUxpX9M0drUwRfucL+XNrDjVe73sX+gP
+	F0jswSqFVxJxFG9DBSgzwKW9RwqgLnc/WY6pP1c0fN0cDjNULFOMENPt0xm7nXPvNuw==;
+Message-Instance: m=1; h=sha256:B5/AtFng3Citjv3zbqS3ufqk0tQEJ1bL67nvmzuA
+	b/A=:VKVEema8JbxUICYEzni8Z5XgxPtbXemQq9L2zdd9C9Y=;
+DKIM2-Signature: i=1; m=1; t=1796642874; d=mainlining.org; mf=PHNldG90YXVA
+	bWFpbmxpbmluZy5vcmc+; rt=PG1pcXVlbC5yYXluYWxAYm9vdGxpbi5jb20+,PHNpcmVlc2hr
+	b2RhbGkxQGdtYWlsLmNvbT4=,PHJkdW5sYXBAaW5mcmFkZWFkLm9yZz4=,PEZyYW5rLkxpQGtl
+	cm5lbC5vcmc+,PHZrb3VsQGtlcm5lbC5vcmc+,PHNraGFuQGxpbnV4Zm91bmRhdGlvbi5vcmc+,
+	PGxpbnV4LW10ZEBsaXN0cy5pbmZyYWRlYWQub3JnPg==,PGNvcmJldEBsd24ubmV0Pg==,PHNl
+	dG90YXVAbWFpbmxpbmluZy5vcmc+,PHJpY2hhcmRAbm9kLmF0Pg==,PHZpZ25lc2hyQHRpLmNv
+	bT4=,PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LWFybS1tc21Admdlci5rZXJu
+	ZWwub3JnPg==,PGxpbnV4LWRvY0B2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LWtlcm5lbEB2Z2Vy
+	Lmtlcm5lbC5vcmc+; s=v2-ed25519-20261206:ed25519-sha256:eYnmwk3VQ8SwfetEGO0g
+	VAeXwd+tTvUNZsDrhcEk16gLo+TXJWYB0rzOVZAfVSGjGPk/0mua8EwYdExACNC3DQ==|
+	v2-mldsa44-20261206:mldsa44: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
+	AAAAAAAAAA8gMkI=|v2-rsa-20261206:rsa-sha256:kdmmP6UbKRib3SczmEE3oAMtgMMp
+	5RBKqaHQVt0GsLpDt6noov9Xt3shop8iRdEpNjTQsoxBoU4AQTvEdU0jA0EEivKH5z6/mwOt
+	elnu7URycn2xLRRJyG8ri5GMOHh82l8P7s41KziTKpE+zKTfjUBMJjTtJqZCKcguM9qwNEm0
+	35XJPyIGDmue5DJ1lbab6ZNkVoTmEBSgci24Mt/HnnrVhRoDbH/VZE2cSYw3JPpMz9VD14k3
+	kW/YeOBA3/IN/ZqElXZbxgFwdELZuIahKrSUhbnSxFoCDu+IyL8MiPJIFvR8nH3zMNMOsRZN
+	fJxpMsxb9JUb8uMa4S99yXYwSg==;
+From: Nickolay Goppen <setotau@mainlining.org>
+Subject: [PATCH v2 0/2] dmaengine: Add support for immediate commands
+Date: Mon, 07 Dec 2026 14:27:49 +0300
+Message-Id: <20261207-qcom-bam-dma-immediate-v2-0-a34c1063100f@mainlining.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -116,105 +123,104 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 5/9] ASoC: qcom: lpass-va-macro: Add SoundWire
- microphone support
-To: Mark Brown <broonie@kernel.org>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
-        Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
-        Takashi Iwai <tiwai@suse.com>, Krzysztof Kozlowski <krzk@kernel.org>,
-        linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-References: <20261201-add_shikra_support-v8-0-5e56d0ad3810@oss.qualcomm.com>
- <20261201-add_shikra_support-v8-5-5e56d0ad3810@oss.qualcomm.com>
- <179640753686.164407.6765071033595737899.b4-review@b4>
-Content-Language: en-US
-From: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
-In-Reply-To: <179640753686.164407.6765071033595737899.b4-review@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: wjz_To55EbOf_0yx4UA__nyfr_eJtw5A
-X-Proofpoint-GUID: wjz_To55EbOf_0yx4UA__nyfr_eJtw5A
-X-Authority-Analysis: v=2.4 cv=dJszC+Zb c=1 sm=1 tr=0 ts=6b169747 cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=DXxPkaFuUzSoxxUtQIkA:9 a=QEXdDO2ut3YA:10 a=uG9DUKGECoFWVXl0Dc02:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAzNSBTYWx0ZWRfX4Up4+IoomN4a
- RlxZOvD19hcaWCmVLTBSFyeTkrE1hbd9ZPieQvvRz8Ok98PL92WulMpN1aBBX8zpKnlC8NSQwGf
- D4/pvWMDFHfoATVYogTJjQB1KX4x7uM=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAzNSBTYWx0ZWRfXxYufsggs/8Ej
- HCc9GO5wU1JsuJcMX/MmWKCgD+xGNWNXeFujzmDam6ZjheBvgRhqk81Ie83BfDY5bhjlfeXEVdi
- knfdEK32o5nXtHkelZk86vNX+n57lpIV2WtIKoDlUcnZn4/kUu+zlbRfsgEUqA+l407q6hwVeDp
- CLF04WpBzPXMQiJd92niwQS3/EkV7M1EJgeTHfovCDSM2Zc+zwuOX97a2XD3hZ27QlBDXNxo9FL
- JBa45nwXfaafPPkSSXx4TOUHzh85hncBVuq/cLA7mmxHLQ4OBxSkgdwxRRPe9Bs40ui7S5dLXUs
- wRSkoPRvlBI6zEf6mKLcZhp05SfPWn8/DVWs143eO1jHX1bT5SeQPRU0ddeY93Itfj3zeF5Oubr
- /NYs8RdJjRUc2vb9lpVO6WT3QgQr+P+G6m3Z+fLBwLge2kEss5rb8fIw8Hj4+rrDkwLiGLuXDPq
- Bj+dJM/NMrXVQlkmGNQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 impostorscore=0 adultscore=0 suspectscore=0 spamscore=0
- clxscore=1015 bulkscore=0 lowpriorityscore=0 priorityscore=1501
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070035
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0Jm7RhaxEZX3sOwKO0AY2yrLRIN6
+ d0FPIDLl7z//gyJIlOCczFDpIkTB7+A3BVgBu17QrYLgyzlUQhR49MEh612aJ1Gdo4s65GwVkp
+ UlVHKSIJl/IjU8XsLX5sfp1d7IzOutdUYOI0hfrbnSaze35NJYIknXdruYHTVkrg4zf7Onn2/D
+ 7GHJuf8BbkBS1rTAAAA
+X-Change-ID: 20261115-qcom-bam-dma-immediate-577133c77c2e
+To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>
+Cc: Nickolay Goppen <setotau@mainlining.org>, dmaengine@vger.kernel.org, 
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, linux-mtd@lists.infradead.org, 
+ Sireesh Kodali <sireeshkodali1@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796642873; l=3444;
+ i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
+ bh=VKVEema8JbxUICYEzni8Z5XgxPtbXemQq9L2zdd9C9Y=;
+ b=6l+vnWsRZZ1prmQbRJpkSzLGhudv7fg3THydPg+js7XgglxU5LOv1bLLeXY19JXMJYyLVbHN0
+ j3hXL55Y3JPAlOS0sLunSfPKStOaKX/yYxAiUgj9iwUtbseK0RdNbUv
+X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
+ pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
 
+The IPA v2.x block, found on some older Qualcomm SoCs, uses BAM DMA to
+send and receive packets from the AP. It also uses BAM to receive
+commands from the AP (and possibly the modem). These commands are
+encoded as "Immediate Commands".
 
+Immediate (IMM) (only for BAM-NDP): Allows the software to create
+descriptors of type immediate, which does not generate any data
+transmissions or registers configuration, it is simply supplied to the
+peripheral, the peripheral then parses its fields (which are
+irrelevant to the BAM). Only the flags of this descriptor are relevant
+to the BAM, address and size are irrelevant, and BAM simply passes
+them as is to the peripheral. This can be used for the software to
+operate peripheral-specific operations within regular data operations.
+Immediate descriptors are published on the sidebands as 1 byte size
+descriptor, once BAM_NDP fetches an immediate descriptor, it publishes
+all recently fetched descriptors including the immediate descriptor
+with immediate indication, to inform the peripheral that the last
+published descriptor was immediate descriptor.
 
-On 12/4/2026 11:35 PM, Mark Brown wrote:
->> The VA decimators can currently capture audio only from DMIC inputs.
->> Add support for routing audio from SoundWire microphone (SMIC) inputs
->> as well.
-> 
->> +static int va_macro_put_dec_mux(struct snd_kcontrol *kcontrol,
->> +				struct snd_ctl_elem_value *ucontrol)
->> +{
->> +	struct snd_soc_dapm_widget *widget = snd_soc_dapm_kcontrol_to_widget(kcontrol);
->> +	struct snd_soc_component *component =
->> +		snd_soc_dapm_to_component(widget->dapm);
->> +	struct soc_enum *e = (struct soc_enum *)kcontrol->private_value;
->> +	unsigned int val;
->> +	u16 mic_sel_reg;
->> +
->> +	val = ucontrol->value.enumerated.item[0];
-> 
-> ...
-> 
->> +	/*
->> +	 * This mux selects the input domain of the decimator, so ADC_DMIC_SEL
->> +	 * has to follow it. When both sub muxes have an input selected the
->> +	 * decimator stays powered across the switch, so va_macro_enable_dec()
->> +	 * does not run and would leave ADC_DMIC_SEL on the previous domain.
->> +	 */
->> +	snd_soc_component_update_bits(component, mic_sel_reg,
->> +				      CDC_VA_TX_PATH_ADC_DMIC_SEL_MASK,
->> +				      val ? CDC_VA_TX_PATH_ADC_DMIC_SEL_ADC :
->> +					    CDC_VA_TX_PATH_ADC_DMIC_SEL_DMIC);
-> 
-> The value ends up being constrained by this ternery but we should really
-> validate the enum passed in from userspace.  Should we also have some
-> sync with DAPM here - I think these get read during power up?
+Adding support for immediate commands is trivial. Per review feedback
+the control-word flags are not added to the generic dmaengine API:
+they are driver-private flags in <linux/dma/qcom_bam_dma.h>, the same
+approach mxs-dma uses. Patch 1 prepares this by also moving the
+existing, similarly qcom-specific DMA_PREP_CMD flag out of the generic
+API.
 
+Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
+---
+Changes in v2:
+- Reworked per review feedback: the control-word flags are no longer
+  part of the generic enum dma_ctrl_flags. BAM_DMA_PREP_CMD and
+  BAM_DMA_PREP_IMM_CMD are now driver-private flags in
+  <linux/dma/qcom_bam_dma.h>, following the mxs-dma.h approach.
+- Patch 1 migrates the only DMA_PREP_CMD user (qpic NAND) to the
+  private flag and drops DMA_PREP_CMD from the core API and its
+  documentation.
+- Dropped the client API and provider.rst patches; immediate command
+  support now lives entirely in the bam_dma driver and its private
+  header.
+- Link to v1: https://patch.msgid.link/20261115-qcom-bam-dma-immediate-v1-0-9a0df4ca3be1@mainlining.org
 
-Agreed on both, will fix in v9.
+To: Vinod Koul <vkoul@kernel.org>
+To: Frank Li <Frank.Li@kernel.org>
+To: Jonathan Corbet <corbet@lwn.net>
+To: Shuah Khan <skhan@linuxfoundation.org>
+To: Randy Dunlap <rdunlap@infradead.org>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Richard Weinberger <richard@nod.at>
+To: Vignesh Raghavendra <vigneshr@ti.com>
+Cc: dmaengine@vger.kernel.org
+Cc: linux-doc@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-mtd@lists.infradead.org
 
-will add the "if (val >= e->items) return -EINVAL;" check that
-tx_macro_put_dec_enum() does, and yes, these are read during power up 
-va_macro_enable_dec() resolves ADC_DMIC_SEL at PRE_PMU from 
-is_amic_enabled().
+---
+Nickolay Goppen (1):
+      dmaengine: bam_dma: Move control-word flags out of the generic API
 
-So in v9 the put callback calls snd_soc_dapm_put_enum_double() first and 
-only programs ADC_DMIC_SELonce it succeeds, using the same 
-is_amic_enabled() read instead of the raw ucontrol value.
+Sireesh Kodali (1):
+      dmaengine: bam_dma: Add support for immediate commands
 
-Thanks,
-Rafi
+ Documentation/driver-api/dmaengine/provider.rst | 10 ----------
+ drivers/dma/qcom/bam_dma.c                      |  6 +++++-
+ drivers/mtd/nand/qpic_common.c                  |  5 +++--
+ include/linux/dma/qcom_bam_dma.h                | 13 +++++++++++++
+ include/linux/dmaengine.h                       |  4 ----
+ 5 files changed, 21 insertions(+), 17 deletions(-)
+---
+base-commit: 84abb955b1015477aa11a96e2f3ac1b938b77f48
+change-id: 20261115-qcom-bam-dma-immediate-577133c77c2e
 
-> 
+Best regards,
+--  
+Nickolay Goppen <setotau@mainlining.org>
 
