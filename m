@@ -1,100 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796676446;
-	b=KiFh+X/7AQYTCLMVF4HnnkgRghopLT9veR1CLBo9xKXi7WXEe7xHjZzHRNef/nXJa7ui
-	 SO0WJacwIddoVx37YXTzYSJB8IHn4wGmAYTVpnppIGyBi+vcrBqUiwXZD2BIM/eqP0dpN
-	 1ugjnt7x+GIKzTvi7d5Ed4hwR79m3Kcs1UyXdys8SFlwDeI+dJj/FLydh04dkWVo23a7M
-	 xhYlLMmIAszM+nQetoA0l6Plip4jQJzaBFazEZZtlqB0O7rP8eNsjY0qz3e+Mplz28tdr
-	 Jf1CqPFLYraszrj3k5v/C9sYiavFjpK7JCM+AdpYjvxA5TeZ+Ebc1zvUAZM4P9IWF9Q==
+	t=1796676479;
+	b=2BlseyunZxs0ftBBZDJhU40iRCTDfSJK3sqjKqVeY2Thv4b4QIsovdJwJaBe5XWvQO7Z
+	 r4vDsZP4R6IYqME6WQmmhDKCJIqKRo2XMWUZs8KOgkPgTjmK455zA0GAxZt2jjd2mWuSA
+	 qYJ3FLh6jokAimjIbmlOpA7HgiXzHr09TlyUJA06XrRAVg1bkGm6uAXgAbKDWZi6h5IkB
+	 AuFZ8n9cHFl3ZZCpgEVFJoQ+JIgoMSxyUlJPD3uSY1vCYMt/YT4auc/3YWSjRHPWyYppr
+	 470uRtlF85X9dtCjWbiPk3eGW1b7sznrHp2s7nMynB94RaFR9EffDo78F5rcoV5n2Fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796676446;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=GGWLoWS2NhdA0CJzYqvjODYICix1nHnxYoC/du0HXrY=;
-	b=jcI8D6Lp0Xk0oZTyRxsfPXdEAhqEzAcFLiIJ+f/mFDqZ8e6SWQBEhBy8dWAvE05gOnWn
-	 pn7gDuAIrWvpMtFF33sngMnnIF/jFwnN6gGCgNRcJnopuvY6/iW60ubNa3uW6Bo8brpfb
-	 zrfrS0mvchB9R/ck0Ghvnd2OUh9MLMKymSF9YdLgDoEZEsq2jflHH86vJtaqHxDuXF3C1
-	 8fd2/staE1AGJgj8P8Rqe4S94UhMZt4BAhd6neenTerDSYubsFG7GJzZWe7ev/ILrzXby
-	 2L1Ai05oMosOm01kygp3UJba200DD5t0BfqDFjzGf2ny2fsFqiMvgxenHhp3ISxCuBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796676479;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=jg77eeyX6x431M+iQOfMFXyxWA4C/dOMeRG3JCkz9yg=;
+	b=WXPatd8AkCI8j4s3D9ucR45CMxaN+5DCe+h363vy3kBvb331e7gXWM0u1rLV8JN6qDoo
+	 lcW6PNXIRnLGw15xPAPs4T75zGx4moKkAWPL3lOrtmYzLoA0amRTMdI3AiYLWGEItpOGk
+	 GLOqNMF4iqUcdrPmw2WK/CP+2j2rXPBlmd1/6MKzMjA4vO7mu6MJbx4BJ5IMiuSUnAFIR
+	 lTJ1klOeLtjc0tpuM26FsinHqUNZN31mRgQnGz51qXoZAG4Flo4LU6sG05Eik9RceGfQi
+	 9rXdEPHjc86tHSoG5o0oEDAY45pYsNL5y9vUK1MKKew31TckR0nDvPmIITy9SyqvjiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="tJ6/8SPU";
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EiZe+1dn;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OjXfNFgQ;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECBDF606A31D
-	for <linux-arm-msm@vger.kernel.org>; Mon,  7 Dec 2026 20:47:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECBDF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3E34606A32D
+	for <linux-arm-msm@vger.kernel.org>; Mon,  7 Dec 2026 20:47:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3E34606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tJ6/8SPU
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so4214642c88.1
-        for <linux-arm-msm@vger.kernel.org>; Mon, 07 Dec 2026 12:47:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EiZe+1dn;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OjXfNFgQ
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JVemi1289869
+	for <linux-arm-msm@vger.kernel.org>; Mon, 7 Dec 2026 20:47:58 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=jg77eeyX6x431M+iQOfMFXyx
+	WA4C/dOMeRG3JCkz9yg=; b=EiZe+1dnYRDr5dq1U2y7+YhR5VhgTYKfj3NrDtIO
+	wvJj004xx+F/w5VfOeAXZH3Mur4281RdboKiF+ubjIpE6oW6osHegMb6A321uDM2
+	jd2Xk80P+AG2HBcuczoxsrG13zIEhnxJG0I8DYqYOhQCbdZ/IjvvYsAY8g2i/01O
+	T9uXJFY5hmKuklYcEY6ctoGG16L5NeyGecI7+rcFZh7VNMuOqQrqOTYFbwpAmNJf
+	JivAlFof7tthb2rZqKvnrHINI5zjFT6ZA4umfFtb1vxtxRxoTUBYV4XvQ+EETuq9
+	W3BDrN77ESR9IMIYftdsPxD0F47VVh58HNKPG1W1dWrL/w==
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdst8jww1-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 07 Dec 2026 20:47:58 +0000 (GMT)
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-383ec96a7deso190591eec.1
+        for <linux-arm-msm@vger.kernel.org>; Mon, 07 Dec 2026 12:47:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796676445; x=1797281245; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GGWLoWS2NhdA0CJzYqvjODYICix1nHnxYoC/du0HXrY=;
-        b=tJ6/8SPUOwyXVLATb1GiQo4OZPOcfUwhQmbINA4pQGnV8EgHYMrgIizxYGMVi3q1NC
-         YOHw1veCn9qaSVM9Z/+hK39Kv6Tl+3CW9JfwyfgLgmrS9OBvW9cfjzSwU/fLVIl/rR8o
-         /aCNdnHzo5pmTYQ1fJfsz9/hMmSySRHEGX2yCvoTAaHu32r+K0omJTqMZP7ZbBzehJ2v
-         9ikjbC3Up0/Mf+tix45i/xPSOcftIpAs26qETMdqzuU+kRBZ1URPpVQ03BRKetxzcq69
-         Ss9PBwGu22YNW4sTzN40et2TuVhiMfKC0pvLrZeR18PJw7Wqn8z6T7//JYmeNm+VzK4B
-         2uPA==
+        d=oss.qualcomm.com; s=google; t=1796676477; x=1797281277; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jg77eeyX6x431M+iQOfMFXyxWA4C/dOMeRG3JCkz9yg=;
+        b=OjXfNFgQTSqgv1Sm8SjAgKt3IBx4LQ8s7eD/SoLDxZQnDRsrvkwMc16GZZh8w/6VM2
+         vYWdhXWc/CCTkp0dkoP2NJ0mCPMtXIw+F7ICHZSnzQtCIgL5YbTk2q6VlQMUDYFm8wAg
+         fKN7QQPZheTOBG4BH5XZfdrbKbkorg7zJbuaC0CVymkwJlaG1gRK4ICqKZEDT5VrrSYz
+         zVTmZEuKzRfu1B0RtMbXQ9YH03XkjsMOnNtKNgQtvW8YojRpd+QJ4zKKtdKW+zt+OyB/
+         Y8SYWKEm8jBEz692/8Q+SzII5D4U4k8Yw5+YT9ZnesvT8sbRpr91WcmCJTp+zz1dF+JP
+         6a6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796676445; x=1797281245;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GGWLoWS2NhdA0CJzYqvjODYICix1nHnxYoC/du0HXrY=;
-        b=LnECHvKmianhyodWxS1QEqp8BO4STNgnHsET/xBFpV72zQmt4C95Wi2lDE7Tyaqi2l
-         PP3dth2kN9l7ozLWI4txVq4x3ZJNgreMX/JwPQ7/WUnmSTAUkn2ODHa29xosiOtyGXpc
-         MJfwv17u74gnJ/MYzZe9US5997sVeiJCouNJwLAVaAgjgvkmrEblJta+y1+8fRwWb6Z7
-         8rvsx1EoDWmsPtkto+j6ErDOcnwSNYDUoZCG6GzNXgFj9B+DoIPUNcQ3vsXUk9MdIsDx
-         cThyWpEUlh6JxdugxflT6N7vgcsxB0rbgBmhvVVtCMJnZVPcHiCQ0cBbkThLzSP0WkZi
-         qXCA==
-X-Forwarded-Encrypted: i=1; AL+hErFjWEauBiqyeAM3XfHIH4WfTCI3Q02LnTYuFh7Nf1xhjhwy59Uq7KmfEe7p1+TpSrymaZu2F4tGIgWiYtiO@vger.kernel.org
-X-Gm-Message-State: APuU4Z88wTHZlXESu5ZRQIsQFRv7ZymfIkhAI1TD1FnpBZ2VWIdJ8dTz
-	nhLgJxBBYNNjafqHUOkaq8W3JO/M55Gf85kUiroBytzgYzMr72u+qAhZ
-X-Gm-Gg: AZFdTZcytzE5bbvKemET6v0BSKS4W9AGrpNEcfZ0PslxUL3gRP+losvdW0LAyf98k4A
-	bjM64bRjxMKEGBuGrtnKJ1oa9iC6nZUHAi6WypaF31VlrDeJmdAqxC39l7J4TnNxuf1D4K5xyox
-	OZ4TPpc1gPkN0NPHiM4YZaZVgAj/ws6dqQvXNdNemxNi37dMZht3SIwH3gaLGOS7R1KV+Oe9use
-	9wPMpejD3Fd8/HfvjiZaDMUJwpBjOn++Ffwjj4hP93eRbr1ZCaU8yA35yY/maju4dYJ15yiaiOB
-	7V5/iMhFky7GKIJyDGKyAIFYAbZHI943cE9IDd06mCCO3aEdBHGY8a8hskN+qOPgpeyqiqyj0u5
-	hdb/ZOMDCFUqjmP9CbaeATw3z+eCzVBhZ/AaSvQn5hBnXSMNgufNUYlVRgoNZZCMSCm8fpesYW/
-	wUD8Uk/e0gNOpY05KAVW4nkTVXkL+6YYQlM86mi748cjmCFDAYK8DhrcPiFEi95zS7mukecz6Vt
-	+Iy1I/lKmAnR9/1bOagjUpXmsOL3nAOzmZxsNV9pCACb66hcglFo3OKnWcDlX2IQw7W9/LXRZZN
-	BjXQoHBn5uMJOv8ZU6Mt9rq+S+yITLjSK19hV1DoUAFJoN3Zt2MhM/6k4iVmf7Bkjl/3mnWiZsG
-	2kmirLozk/7yVgzsijMUOqkVvJNLSpI1NDDuqJs2ATx6zk80Bja2tROXeqe4NmRCQDX3Vz9F8Ft
-	0mryf9yZDa4hBi1pY=
-X-Received: by 2002:a05:701b:2507:b0:1b2:43ac:d3a3 with SMTP id a92af1059eb24-1b5d70f7034mr9986638c88.24.1796676444829;
-        Mon, 07 Dec 2026 12:47:24 -0800 (PST)
-Received: from flyingfox.tail3d542a.ts.net ([152.58.60.43])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d63d04e7sm38330932c88.1.2026.12.07.12.47.19
+        d=1e100.net; s=20260707; t=1796676477; x=1797281277;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jg77eeyX6x431M+iQOfMFXyxWA4C/dOMeRG3JCkz9yg=;
+        b=pS8KJ8JpsriWZ9W9FE2j62JPhI8DLtEukV6POK+0E668KAevrisHNtnzoiy3LK+oh5
+         jfIUdCbZEbQ9/c4WuhalpQfS3v0m5XyrN0a5DJ9CLTi/ah5Zn0EqtwTqJ5MwE/vetIAu
+         WBUP1y0R57JJNdY90Fx3+3j6QDMuAXsZU3jrEAMJEbtO4ikzXkTJuh+f5Vtt9bUuvnt4
+         Sb5WnE3FNrxHxey0Y7WzG321Pv+RCWbUzTBU8z9M8p1ZnSLvAPZbCqCnzODJFqHBxEcc
+         eZNW5PnIzJ3tYtXQeYMHqSu5B7hhzYKXLlr2SvWpug9+Mo3u4oE1IvEAB9Jttksu5hWl
+         6KMw==
+X-Forwarded-Encrypted: i=1; AL+hErF84fRZ/BCHdMG5ujIbpiPcr9h+MgldKnGsbdtJ8xVnOKpBv4GFRtIl27vX6fCH9xGJJmH4n8vSd8AyzBp7@vger.kernel.org
+X-Gm-Message-State: AB4q+uFS5UK724wDAvBJUz03PeJnbSxi7098oi4jg5vnS2EVF1RH8NgL
+	cVbNf7aQzquzOn8svG3FiXlOecqDDNi4dNlhUnruPV9NF8dnWJzMvS7mVhQs8w+VzNdnPBt+1Oy
+	2vWnCBUSnjAuZiF3996t7BdJDO/e79CtT3s5TQtp4X8Y6uQ+dRf0LzLhPa3W2r7orCMNtDtkmG/
+	no
+X-Gm-Gg: AZFdTZd7UR+y/HT7dRDYVy4NoHyAmRZTiSQpxGorONJgxsroAxY5HdX8qRDSacZ68Ro
+	R18Hp591BinhYKjsRAoiLFHRHpXqdVOrWkkQhAIEvzmcjkDApdCpnpe5IMTxksjard3jznjB6JN
+	H7TO85Jqe5EAngRfUozcxw2dn4XhhalxZ9f8C7obPg3PI+INdYTA5O5a/UC/Ka5hAsAZzP0LBNb
+	UggnTUoWAboMd/UmNRc9cpxu5T99wDf5VkB7nSGbf6pU4STordU1rSsQWDEoC5KbscU3yUGzXRS
+	vFdAD6wo6cA84uW4d0J6nOYIO457flp86FM6Q7u1O/b3yyWxyK3ynMSe8uKM9Qp99DmFvVvCcAD
+	4lpork94+g/f8OTf1GIRPkDBwJaDe4SrnSfqB4scpAF0jWHoFbgB925Zv/B2THN72a6LwAYoBpA
+	R82TQsc0lcXw==
+X-Received: by 2002:a05:693c:8801:20b0:389:9468:48c9 with SMTP id 5a478bee46e88-38994684a16mr5003949eec.0.1796676477316;
+        Mon, 07 Dec 2026 12:47:57 -0800 (PST)
+X-Received: by 2002:a05:693c:8801:20b0:389:9468:48c9 with SMTP id 5a478bee46e88-38994684a16mr5003910eec.0.1796676476723;
+        Mon, 07 Dec 2026 12:47:56 -0800 (PST)
+Received: from 20e739389ce0 (Global_NAT1.qualcomm.com. [129.46.96.20])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521c17a3sm48722579eec.11.2026.12.07.12.47.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 12:47:24 -0800 (PST)
-From: Vivek Kumar <vk092kumar@gmail.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Vivek Kumar <vk092kumar@gmail.com>
-Subject: [PATCH v5] drm/msm/dp: allow eDP sinks without DP_SINK_COUNT
-Date: Tue,  8 Dec 2026 02:17:10 +0530
-Message-ID: <20261207204710.1137745-1-vk092kumar@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Mon, 07 Dec 2026 12:47:56 -0800 (PST)
+Date: Mon, 7 Dec 2026 20:47:53 +0000
+From: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
+To: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+Cc: vkoul@kernel.org, neil.armstrong@linaro.org, mani@kernel.org,
+        konrad.dybcio@oss.qualcomm.com, dmitry.baryshkov@oss.qualcomm.com,
+        abelvesa@kernel.org, yongxing.mou@oss.qualcomm.com,
+        linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+        linux-kernel@vger.kernel.org, sibi.sankar@oss.qualcomm.com,
+        rajendra.nayak@oss.qualcomm.com
+Subject: Re: [PATCH] phy: qcom: edp: Fix missing lane drive level programming
+ on Glymur
+Message-ID: <axcbeXW08DzlBto0@20e739389ce0>
+References: <20261109090449.410840-1-gopikrishna.garmidi@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -104,201 +125,127 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261109090449.410840-1-gopikrishna.garmidi@oss.qualcomm.com>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA3MiBTYWx0ZWRfX2enmkMdYDfUJ
+ aQmpBb4pTEsokslo9X2uQqzCHTxbuVPDs0tJgJL1Xzmd/uAcJl7gGrc8I7WnmUtWJ0OZTEp7PQt
+ EjgNog1W/8AfogskZnnU7kyvJM3WI4s=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA3MiBTYWx0ZWRfX+8HK2hEut4Pb
+ wWOgzboYfjfMyF97lx/iEzYgz273qvkm2Al/Lht5R1yAUxqqMwP9yARMtT+0g+GE2EGshJCVRz3
+ ASC9C8732JwTDfBvrr3VRyqHiCOyuS9FhqpnCwoSDCSmX2WnG/yfXOVmprSQ+pNe09f1zYsY+Uj
+ qXpGUgv3W4kHkhNSug7fJZU1NNxwtbErKb243+pTpLs/lctvtBUEAW/K2WGFt9+Ecg1gWLjF9JM
+ AEiCr0yPiVy2DyUCXikcpbq1uSDlJGBDhAYsQtPBTclURQVNsi8BnnaRlQxaO2Njx5JOzUVrH3S
+ RkI5EaBVmMP8WhGCk3WqoMyIrmmFx5yz4ojo9oYcfCppdRS32zWYrHAfZPzsTIPOJ5m4v3AuEBN
+ YsMiYcCTf37oiABIjjkfIBZpvDd2LrIx5SntwvzoZpuIn4UeFMc4Zjjq8o3YByppRXhynPuI4oR
+ VJ0+Va2ZiKkNShV9C/g==
+X-Proofpoint-GUID: T3vyv69J9vSjS84sOPJUuT5xFANdQU8s
+X-Authority-Analysis: v=2.4 cv=Mt/HeGae c=1 sm=1 tr=0 ts=6b171b7e cx=c_pps
+ a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=UXZdZcmk9QWyImDsjNAA:9 a=CjuIK1q_8ugA:10
+ a=6Ab_bkdmUrQuMsNx7PHu:22
+X-Proofpoint-ORIG-GUID: T3vyv69J9vSjS84sOPJUuT5xFANdQU8s
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 malwarescore=0 impostorscore=0 adultscore=0 suspectscore=0
+ bulkscore=0 lowpriorityscore=0 clxscore=1015 priorityscore=1501 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070072
 
-Some eDP sinks, especially fixed-format eDP-to-HDMI bridge chips with
-no downstream AUX-capable panel behind them, do not report a non-zero
-DP_SINK_COUNT even though they participate normally in DPCD capability
-exchange and link training.
+On Mon, Nov 09, 2026 at 01:04:49AM -0800, Gopikrishna Garmidi wrote:
+> Besides the per-TX TX_DRV_LVL, the Glymur eDP PHY has LN0_DRV_LVL and
+> LN1_DRV_LVL registers in its PCS block. The driver never programs them,
+> so they stay at their reset value of 0.
+> 
+> This goes unnoticed at HBR and below, but at HBR2 link training
+> completes and the sink then reports a high symbol error count on three
+> of the four lanes, leaving the panel blank.
+> 
+> Initialize both registers as documented in the programming guide and
+> update them together with TX_DRV_LVL whenever the voltage swing changes.
+> 
+> Tested on the Microsoft Surface Laptop 8th Edition 13.8" with 4-lane
+> HBR2.
+> 
 
-Treating sink_count == 0 as a permanent disconnect is valid for external
-DisplayPort, but it breaks eDP probe/enable paths in
-msm_dp_display_prepare_link().
+I treated this as review feedback on the eDP PHY series and incorporated
+the changes there - no need to queue fixes on yet-to-be-merged patches.
 
-Use drm_dp_read_sink_count_cap() in msm_dp_link_parse_sink_status_field()
-and set link->sink_count to 1 when the capability is not available.
+> Fixes: add66a6673bc ("phy: qcom: edp: Add Glymur platform support")
+> Assisted-by: LLM
+> Signed-off-by: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+> ---
+> This depends on the Glymur eDP PHY programming sequence series:
+> https://lore.kernel.org/linux-arm-msm/20260622-glymur-edp-phy-v1-0-814b45089ac9@oss.qualcomm.com/
+> ---
+>  drivers/phy/qualcomm/phy-qcom-edp.c | 11 +++++++++++
+>  1 file changed, 11 insertions(+)
+> 
+> diff --git a/drivers/phy/qualcomm/phy-qcom-edp.c b/drivers/phy/qualcomm/phy-qcom-edp.c
+> index c5d1fa0ae6cb..ca17fd3b3c57 100644
+> --- a/drivers/phy/qualcomm/phy-qcom-edp.c
+> +++ b/drivers/phy/qualcomm/phy-qcom-edp.c
+> @@ -48,6 +48,8 @@
+>  #define DP_PHY_LFPS_CYC                         0x00d8
+>  #define DP_PHY_AUXLESS_SETUP_CYC                0x00dc
+>  #define DP_PHY_AUXLESS_SILENCE_CYC              0x00e0
+> +#define DP_PHY_LN0_DRV_LVL                      0x00e4
+> +#define DP_PHY_LN1_DRV_LVL                      0x00e8
+>  #define DP_PHY_LDO_CFG                          0x00f0
+>  
+>  #define DP_PHY_STATUS                           0x00e0
+> @@ -112,6 +114,7 @@ struct phy_ver_ops {
+>  
+>  struct qcom_edp_phy_cfg {
+>  	bool is_edp;
+> +	bool has_ln_drv_lvl;
+>  	const u8 *aux_cfg;
+>  	const u8 *vco_div_cfg;
+>  	const struct qcom_edp_swing_pre_emph_cfg *dp_swing_pre_emph_cfg;
+> @@ -464,6 +467,11 @@ static int qcom_edp_set_voltages(struct qcom_edp *edp, const struct phy_configur
+>  	writel(swing, edp->tx1 + TXn_TX_DRV_LVL);
+>  	writel(emph, edp->tx1 + TXn_TX_EMP_POST1_LVL);
+>  
+> +	if (edp->cfg->has_ln_drv_lvl) {
+> +		writel(swing, edp->edp + DP_PHY_LN0_DRV_LVL);
+> +		writel(swing, edp->edp + DP_PHY_LN1_DRV_LVL);
+> +	}
 
-dp_panel.c has the same DP_SINK_COUNT read and is gated with
-drm_dp_read_sink_count_cap().
+I find no evidence that we should still program TXn_TX_DRV_LVL, so I
+made this if/else.
 
-Signed-off-by: Vivek Kumar <vk092kumar@gmail.com>
----
- drivers/gpu/drm/msm/dp/dp_display.c | 18 +++++++++++++++--
- drivers/gpu/drm/msm/dp/dp_link.c    | 30 +++++++++++++++++++++--------
- drivers/gpu/drm/msm/dp/dp_link.h    |  5 ++++-
- drivers/gpu/drm/msm/dp/dp_panel.c   | 13 ++++++++++++-
- drivers/gpu/drm/msm/dp/dp_panel.h   |  1 +
- 5 files changed, 55 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
-index 4dcbd9b99d06..4468dcd125f3 100644
---- a/drivers/gpu/drm/msm/dp/dp_display.c
-+++ b/drivers/gpu/drm/msm/dp/dp_display.c
-@@ -290,7 +290,8 @@ static int msm_dp_display_process_hpd_high(struct msm_dp_display_private *dp)
- 			return -ETIMEDOUT;
- 	}
- 
--	msm_dp_link_process_request(dp->link);
-+	msm_dp_link_process_request(dp->link, connector, dp->panel->dpcd,
-+				    &dp->panel->desc);
- 
- 	if (!dp->msm_dp_display.is_edp)
- 		drm_dp_set_subconnector_property(connector,
-@@ -497,6 +498,8 @@ static int msm_dp_hpd_unplug_handle(struct msm_dp_display_private *dp)
- 
- static int msm_dp_irq_hpd_handle(struct msm_dp_display_private *dp)
- {
-+	struct drm_dp_desc desc;
-+	u8 dpcd[DP_RECEIVER_CAP_SIZE];
- 	u32 sink_request;
- 	int rc = 0;
- 
-@@ -505,8 +508,19 @@ static int msm_dp_irq_hpd_handle(struct msm_dp_display_private *dp)
- 			dp->msm_dp_display.connector_type,
- 			dp->link->sink_count);
- 
-+	rc = drm_dp_read_dpcd_caps(dp->aux, dpcd);
-+	if (rc) {
-+		drm_dbg_dp(dp->drm_dev, "failed to read DPCD caps: %d\n", rc);
-+		return rc;
-+	}
-+
-+	rc = drm_dp_read_desc(dp->aux, &desc, drm_dp_is_branch(dpcd));
-+	if (rc)
-+		memset(&desc, 0, sizeof(desc));
-+
- 	/* check for any test request issued by sink */
--	rc = msm_dp_link_process_request(dp->link);
-+	rc = msm_dp_link_process_request(dp->link, dp->msm_dp_display.connector,
-+					 dpcd, &desc);
- 	if (!rc) {
- 		sink_request = dp->link->sink_request;
- 		drm_dbg_dp(dp->drm_dev, "sink_request=%d\n", sink_request);
-diff --git a/drivers/gpu/drm/msm/dp/dp_link.c b/drivers/gpu/drm/msm/dp/dp_link.c
-index 34a91e194a12..1b609a8f705d 100644
---- a/drivers/gpu/drm/msm/dp/dp_link.c
-+++ b/drivers/gpu/drm/msm/dp/dp_link.c
-@@ -715,17 +715,25 @@ static int msm_dp_link_parse_request(struct msm_dp_link_private *link)
- 	return ret;
- }
- 
--static int msm_dp_link_parse_sink_status_field(struct msm_dp_link_private *link)
-+static int msm_dp_link_parse_sink_status_field(struct msm_dp_link_private *link,
-+					       struct drm_connector *connector,
-+					       const u8 *dpcd,
-+					       const struct drm_dp_desc *desc)
- {
- 	int ret;
- 
- 	link->prev_sink_count = link->msm_dp_link.sink_count;
--	ret = drm_dp_read_sink_count(link->aux);
--	if (ret < 0) {
--		DRM_ERROR("DP parse sink count failed\n");
--		return ret;
-+
-+	if (drm_dp_read_sink_count_cap(connector, dpcd, desc)) {
-+		ret = drm_dp_read_sink_count(link->aux);
-+		if (ret < 0) {
-+			DRM_ERROR("DP parse sink count failed\n");
-+			return ret;
-+		}
-+		link->msm_dp_link.sink_count = ret;
-+	} else {
-+		link->msm_dp_link.sink_count = 1;
- 	}
--	link->msm_dp_link.sink_count = ret;
- 
- 	ret = drm_dp_dpcd_read_link_status(link->aux,
- 					   link->link_status);
-@@ -1025,12 +1033,18 @@ static void msm_dp_link_reset_data(struct msm_dp_link_private *link)
- /**
-  * msm_dp_link_process_request() - handle HPD IRQ transition to HIGH
-  * @msm_dp_link: pointer to link module data
-+ * @connector: connector the sink is attached to
-+ * @dpcd: receiver capability DPCD of the sink
-+ * @desc: DP descriptor of the sink
-  *
-  * This function will handle the HPD IRQ state transitions from LOW to HIGH
-  * (including cases when there are back to back HPD IRQ HIGH) indicating
-  * the start of a new link training request or sink status update.
-  */
--int msm_dp_link_process_request(struct msm_dp_link *msm_dp_link)
-+int msm_dp_link_process_request(struct msm_dp_link *msm_dp_link,
-+				struct drm_connector *connector,
-+				const u8 *dpcd,
-+				const struct drm_dp_desc *desc)
- {
- 	int ret = 0;
- 	struct msm_dp_link_private *link;
-@@ -1044,7 +1058,7 @@ int msm_dp_link_process_request(struct msm_dp_link *msm_dp_link)
- 
- 	msm_dp_link_reset_data(link);
- 
--	ret = msm_dp_link_parse_sink_status_field(link);
-+	ret = msm_dp_link_parse_sink_status_field(link, connector, dpcd, desc);
- 	if (ret)
- 		return ret;
- 
-diff --git a/drivers/gpu/drm/msm/dp/dp_link.h b/drivers/gpu/drm/msm/dp/dp_link.h
-index 76125e9c07e9..8ca79577f821 100644
---- a/drivers/gpu/drm/msm/dp/dp_link.h
-+++ b/drivers/gpu/drm/msm/dp/dp_link.h
-@@ -113,7 +113,10 @@ static inline u32 msm_dp_link_bit_depth_to_bpp(u32 tbd)
- 
- void msm_dp_link_reset_phy_params_vx_px(struct msm_dp_link *msm_dp_link);
- u32 msm_dp_link_get_test_bits_depth(struct msm_dp_link *msm_dp_link, u32 bpp);
--int msm_dp_link_process_request(struct msm_dp_link *msm_dp_link);
-+int msm_dp_link_process_request(struct msm_dp_link *msm_dp_link,
-+				struct drm_connector *connector,
-+				const u8 *dpcd,
-+				const struct drm_dp_desc *desc);
- int msm_dp_link_get_colorimetry_config(struct msm_dp_link *msm_dp_link);
- int msm_dp_link_adjust_levels(struct msm_dp_link *msm_dp_link, u8 *link_status);
- bool msm_dp_link_send_test_response(struct msm_dp_link *msm_dp_link);
-diff --git a/drivers/gpu/drm/msm/dp/dp_panel.c b/drivers/gpu/drm/msm/dp/dp_panel.c
-index e76dad0f6663..72c861091dfa 100644
---- a/drivers/gpu/drm/msm/dp/dp_panel.c
-+++ b/drivers/gpu/drm/msm/dp/dp_panel.c
-@@ -252,6 +252,11 @@ int msm_dp_panel_read_link_caps(struct msm_dp_panel *msm_dp_panel,
- 		return rc;
- 	}
- 
-+	rc = drm_dp_read_desc(panel->aux, &msm_dp_panel->desc,
-+			      drm_dp_is_branch(msm_dp_panel->dpcd));
-+	if (rc)
-+		memset(&msm_dp_panel->desc, 0, sizeof(msm_dp_panel->desc));
-+
- 	bw_code = drm_dp_link_rate_to_bw_code(msm_dp_panel->link_info.rate);
- 	if (!is_link_rate_valid(bw_code) ||
- 			!is_lane_count_valid(msm_dp_panel->link_info.num_lanes) ||
-@@ -261,8 +266,14 @@ int msm_dp_panel_read_link_caps(struct msm_dp_panel *msm_dp_panel,
- 		return -EINVAL;
- 	}
- 
--	if (drm_dp_is_branch(msm_dp_panel->dpcd)) {
-+	if (drm_dp_read_sink_count_cap(connector, msm_dp_panel->dpcd,
-+				       &msm_dp_panel->desc)) {
- 		count = drm_dp_read_sink_count(panel->aux);
-+		if (count < 0) {
-+			DRM_ERROR("failed to read sink count: %d\n", count);
-+			return count;
-+		}
-+
- 		if (!count) {
- 			panel->link->sink_count = 0;
- 			return -ENOTCONN;
-diff --git a/drivers/gpu/drm/msm/dp/dp_panel.h b/drivers/gpu/drm/msm/dp/dp_panel.h
-index 4519ac374220..e52847474f16 100644
---- a/drivers/gpu/drm/msm/dp/dp_panel.h
-+++ b/drivers/gpu/drm/msm/dp/dp_panel.h
-@@ -31,6 +31,7 @@ struct msm_dp_panel {
- 	/* dpcd raw data */
- 	u8 dpcd[DP_RECEIVER_CAP_SIZE];
- 	u8 downstream_ports[DP_MAX_DOWNSTREAM_PORTS];
-+	struct drm_dp_desc desc;
- 
- 	struct msm_dp_link_info link_info;
- 	struct drm_connector *connector;
--- 
-2.56.1
+You can find v2 here:
+https://lore.kernel.org/linux-arm-msm/20261207-glymur-edp-phy-v2-0-8248f71f56d2@oss.qualcomm.com/
 
+Thanks,
+Bjorn
+
+> +
+>  	return 0;
+>  }
+>  
+> @@ -620,6 +628,8 @@ static int qcom_edp_configure_pcs_v8(const struct qcom_edp *edp)
+>  
+>  	writel(edp->is_edp ? 0x03 : 0x00, edp->edp + DP_PHY_LDO_CFG);
+>  	writel(0x0f, edp->edp + DP_PHY_CFG_1);
+> +	writel(0x12, edp->edp + DP_PHY_LN0_DRV_LVL);
+> +	writel(0x12, edp->edp + DP_PHY_LN1_DRV_LVL);
+>  	writel(0x00, edp->edp + DP_PHY_AUXLESS_CFG1);
+>  	writel(auxless_setup_cyc, edp->edp + DP_PHY_AUXLESS_SETUP_CYC);
+>  	writel(auxless_silence_cyc, edp->edp + DP_PHY_AUXLESS_SILENCE_CYC);
+> @@ -1377,6 +1387,7 @@ static const struct phy_ver_ops qcom_edp_phy_ops_v8 = {
+>  };
+>  
+>  static struct qcom_edp_phy_cfg glymur_phy_cfg = {
+> +	.has_ln_drv_lvl = true,
+>  	.aux_cfg = edp_phy_aux_cfg_v8,
+>  	.vco_div_cfg = edp_phy_vco_div_cfg_v8,
+>  	.dp_swing_pre_emph_cfg = &dp_phy_swing_pre_emph_cfg_v8,
+> -- 
+> 2.34.1
+> 
