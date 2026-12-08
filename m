@@ -1,110 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.59
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796710763;
-	b=BnnEXPJf4m4n6HD1/J2SIeqyKS2krNFpLTF44kr+WDH2AQt62JMVLZkUu43HRjjx4y4n
-	 hHI9YVZqUbamzIaMBMrxrOUmW8bE/yy80d4mhX68FPEyTFXmNsXbBVio+UwlVuCkURla3
-	 skqRlswZfCXyV2TLxvF2V2RcQ2M6prUTjVb3gfm91uD0oxqTCw3bHcqWlGNnGtelAemX2
-	 0CgHmlLkV5X6kw1dh5QSEXMzcNXJTNtCLFUiqa0Ig+aiMm+qNZBxRByvZM9mVaDTcyK8w
-	 EwZbZDMq8QRwDMYTtvv3iK/c+7OpRZHfOdDJKGKjBv0t8dZDjSC8U0s+Z9m7hCPyKPQ==
+	t=1796710897;
+	b=em3veK8R49TTlhwNOERXaw4/ECmZNReUWDhXI0070QWh/RBMzuRWRMe5EvPvvBglWnKv
+	 AUtSSPk3bjqBndrOGH99Sc307MaOAxDBhAx41PsKYSFVBGPS6/rAbIocP25W8CTFzGQIK
+	 ok2wKITamWdT0KVKOW9EKdFGcgMHNH79o42JtBH5F2tJDZAprmIxoi9dmgkmQGDNoxAsQ
+	 LTbY2/imb8zi2sbb4WU96IGq2HElUF00EB4DYcWDlkBF3P0edBwTw4XleIDHX00rBQUsc
+	 NWjoSAKwK2ZLsChn537VmsPXoCxNJCQK9OnpD8wBISrDcTcbk+TldePHjcwaWbKJ3hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796710763;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=yoqquPKgowVcyl+03nAX++izanVlr45E+HLLmaqni6w=;
-	b=TyLRQXnSBPjx92VF2DHi7XMu+ZIja86OTHUHzqJ5Q2VuvPHaym8VHdpuGsQnrABNNhEn
-	 P5E5+kr4Gi/T7jmq/XM2M+KLiSEl130NcMjF8Pt8Ju+EhTN3LygRdH+fACNlrglKUZywG
-	 2CABBqvIzkGhmKBeNbMBwDLhITRHjX6lIA2NZeY6RV64mpRr3g7ilfIjAYObMT1btoNAM
-	 ZdBhhfaL44olHLS6dGsdOLymlcZEdJPbrX4tKTKluk3x4WBgBfH2Ysl9+2lPXVH26a0pf
-	 qlKPkLSdz6X9f4iGJ+varuHSoUEi+XpEu4dFOMI4M0Q66o1sjfrriWrhTUmmdJCLdtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796710897;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
+	 From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
+	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=+fjtynFmvHxcK8oOeQLM8IRlqx+QR66ALFDys1yezKo=;
+	b=UMLm0tWoEr3V+Hczdp4tb6/3BLFqx438bJUe5se9C++0cTWpXM+GdUCcf0pVXhrcJZXa
+	 BVzClni9cdgGSQ8YY637dQUpzDagl88B0UpLl4sBr3p8N6pOiGbiFJ09CgDOj9gjXZtUl
+	 7RHnyeygr8bTbXjTCh7zyY10WNoYXA+6dvxgLibMV8Q++LZAGu92NdnfC1vCc/QfvuSTQ
+	 a2IORLisLxNkv0yHDI9WG2DrAuBcFZegciPthOGreHzbdc/nG25EEC9cBXREybrolvDOz
+	 ucJU2ktKU8Y12x6cJkfWY/bQlIE5ZiW4rbp7MACSSlhsJsusszNGJwTm57XV/OOk1Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=W7GxbrCA;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=R1NLCwTd;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=seaslug.moe;
+	spf=pass smtp.mailfrom=rsend.seaslug.moe;
+	dkim=pass header.d=seaslug.moe header.i=@seaslug.moe header.a=rsa-sha256 header.s=resend header.b=MW7URZ+N;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=NOrjAu+1;
+	arc=none smtp.remote-ip=23.251.234.59
+Received: from e234-59.smtp-out.ap-northeast-1.amazonses.com (e234-59.smtp-out.ap-northeast-1.amazonses.com [23.251.234.59])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6AE5606A31D
-	for <linux-arm-msm@vger.kernel.org>; Tue,  8 Dec 2026 06:19:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6AE5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11AFD606A32F;
+	Tue,  8 Dec 2026 06:21:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11AFD606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seaslug.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.seaslug.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=W7GxbrCA;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=R1NLCwTd
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7NDQcw864277
-	for <linux-arm-msm@vger.kernel.org>; Tue, 8 Dec 2026 06:19:22 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	yoqquPKgowVcyl+03nAX++izanVlr45E+HLLmaqni6w=; b=W7GxbrCAajqPuhtu
-	r03SWR4z1xKrQqtXKdUHjUfA/TS/tH3q6tOX7v1kVpFCYj72DEo9/0y6hsLg47RE
-	KzfI1wx70ccVq7dpb4cLhUUXloghJco4lpsRv52kpFu7lIEp8J0qDAE2kcCsDlTt
-	/sTy9Zf7GDyfy1+vEXcTWrbQ8x04BSgRpaNnkGuBqyK/BPPDuL4QWAp7Mala/iA3
-	nhb61xjgx5tQHpBWaMKAarOy+FSLf+UQVXHGi4mwdvbsGK+X9F/D172tyjWphmYd
-	yFrN6NLmsSKCuRNX4ByhnP7uvtx5c0t7FACLI0iuIxJPEMsBwxC6bd8mDep0JjPW
-	sd9X4w==
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdw0ec0h7-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Tue, 08 Dec 2026 06:19:21 +0000 (GMT)
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f05c68629cso40100035ad.1
-        for <linux-arm-msm@vger.kernel.org>; Mon, 07 Dec 2026 22:19:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796710761; x=1797315561; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yoqquPKgowVcyl+03nAX++izanVlr45E+HLLmaqni6w=;
-        b=R1NLCwTdF7/1y2F43oFbOWOaJqXI0+7mM1mVSUsM1Q0/buPCL1iZq273/dey+Bn/B5
-         QEOwcEcnwbpAuX91H+SmPLCH65nv0n9Wzgx6ixiHCyZJ66YGwc6nYXKD/IrEy5UA344p
-         3Zi462EuaHnjpeb3aaXgd2ukgu0fRK1cVWFVuuTmg42Q6MzRTTdSzxnwLEqBn2FpM+p9
-         KoTpWXpFs0rfQP+S9TtOiqDzBRusIvozT5IqaFOiWOb+90nWTI0Ch8/ouGIkOYlUVl7I
-         0TDBG61kidq8V9b3qqWphggsHymlMdsfdAH9wimTg6M8Kw4HHJ0SEyQwPTSY88j2Svdt
-         J+aQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796710761; x=1797315561;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yoqquPKgowVcyl+03nAX++izanVlr45E+HLLmaqni6w=;
-        b=jrRsqmWuCSQlkgDxRXOWP6NRXLkUlZC/kBn84LHoGT+w34nv/zwwtpHx8tP6oXDTpF
-         2uuByXdq6RPdQE+nk3u2dft230w+K/oVm9HTUTDFLndWEJiWvgsPtkkx5CnYaNn9UBnM
-         e9Z9XzjWHudLkpSukbXt1NTyEUtPi38fMez/saQ2WFwcOLx0p5ZuefbD99Ve/U9U1LSH
-         QI0swz2yuErDLNha2BNyGsuzmVvC6XQZpiUlRNiyjW9zSv2fbAeSik8SpkHNFmMBCq3a
-         ZTmueuy6gXWnoabqppS9a7eIdjwSijwCQW090ICQRSlCCxse7fn5yZbSdiSrTzp53+CE
-         LlsA==
-X-Gm-Message-State: AB4q+uGp3Cf8WjbHrjzH3GevapXxUx2+99A5Jn9C16DJeJeeMIPhYTRD
-	SmIpd/7LCzlAM51IY7J0pgdAQwdkyBVx3x6XsHWV8Lkcvzod0oa2KsI88SfuIjy4iPt+XeskaYz
-	Z80tu2uf7hQBhbCmhRZHSiT3J7WQofNm4nJFf8eBvrC63991FkOG6BQMfSYSLGme26bh8
-X-Gm-Gg: AZFdTZcgmjb7ONgueOpsnIs6gx60bD70R48uQT0xuHS0ESbI57v1jQg6v7HIxTICn8Q
-	7eZbQk3wBxXISpPpVgxv23i+9oKSZsOrygMWKghjQAWbn4T20M+CLRUN5SbPW+ZuXB5dIDuIV8T
-	E1WM+ocEEa82JLARUQC2Fb/C4Solp8QLOBnE0HgjUCzgmMmG1dwK7rLrO5rGwykwTrZQbRnzjn6
-	YevrIYJrA9dPbKsMOH90PGZlI3p4qhhBqdEWhOWSlW504YeF8MXJ32pDBk2YJucn/lBsLdSapa6
-	Ackf6kUe1JwiLhh9b5Bb1OsdIeN1DMkTua93ZDUhOh43JH0Ln8j/VcB9YNRyjvFZC9+g0HrZJ2u
-	JJ0+fNKHefIimlZJdTA0akRXRf/sjZoq0VJSM0E2u4q7Cp7edNLdCmfIbhf8TuWTQrqEtpjVm7s
-	ku
-X-Received: by 2002:a17:902:e802:b0:2e2:c8a1:ab63 with SMTP id d9443c01a7336-2f1ba1434ebmr135385515ad.17.1796710760626;
-        Mon, 07 Dec 2026 22:19:20 -0800 (PST)
-X-Received: by 2002:a17:902:e802:b0:2e2:c8a1:ab63 with SMTP id d9443c01a7336-2f1ba1434ebmr135385145ad.17.1796710760080;
-        Mon, 07 Dec 2026 22:19:20 -0800 (PST)
-Received: from [10.204.78.119] ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b798ec40sm62557405ad.72.2026.12.07.22.19.14
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 22:19:19 -0800 (PST)
-Message-ID: <a3fe504a-3bbe-4986-9ef4-ef3dfe13d72c@oss.qualcomm.com>
-Date: Tue, 8 Dec 2026 11:49:13 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=seaslug.moe header.i=@seaslug.moe header.a=rsa-sha256 header.s=resend header.b=MW7URZ+N;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=NOrjAu+1
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=seaslug.moe; t=1796710895;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=fcLjs+tczssLIOkHzbkWN/MKFKD5cqxlIOezzu+Nfrs=;
+	b=MW7URZ+NNXPJiyyK/h9amrMVp0mtvsBOdaG68XugeL6MqLwpi85VX/2PmBBY2ZIS
+	4mxTb7tjAyF4aKdabdf3Z0IxuE7gaO/ARcp5a5xMaSWQvSYBbWIBFHUItgqbnIig81D
+	hGo+t2G1wcttIZlcVpWFi3veJQEeKdAno9BtyGLM=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796710895;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=fcLjs+tczssLIOkHzbkWN/MKFKD5cqxlIOezzu+Nfrs=;
+	b=NOrjAu+18NUGnwRuaKSju08jj/JwtJEdVR/xbMuWuffEykBWpovznbSBgVPKRB+K
+	pDM2P1DxT/gkmI22RXX33SjhPzAIhv4AWrYoQEalKB3UpeCP7R4tkw2UO8RmvpOkSs+
+	PHn0QNuM3/0395cZMuE/NzPPELoMzEHZRnCwMZ6k=
+In-Reply-To:
+ <010601a253b3b57c-f55727b2-0937-438c-be4f-fe6ee602b16b-000000@ap-northeast-1.amazonses.com>
+References:
+ <010601a253b3b57c-f55727b2-0937-438c-be4f-fe6ee602b16b-000000@ap-northeast-1.amazonses.com>
+From: Jiekai He <i@seaslug.moe>
+To: robin.clark@oss.qualcomm.com, lumag@kernel.org
+Cc: abhinav.kumar@linux.dev, jesszhan0024@gmail.com, sean@poorly.run, 
+	marijn.suijten@somainline.org, airlied@gmail.com, simona@ffwll.ch, 
+	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v3] drm/msm/dpu: start only the master INTF timing engine
+ for C-PHY dual-DSI
+Message-ID: <010601a254508f78-fd031936-b165-4b2a-ad35-7163b036d753-000000@ap-northeast-1.amazonses.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 8 Dec 2026 06:21:35 +0000
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -114,199 +73,321 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 00/11] phy: qualcomm: qmp-combo: update DP PHY PLL
- programming on Glymur
-To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
- <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
-        Abel Vesa
- <abelvesa@kernel.org>,
-        Bjorn Andersson <quic_bjorande@quicinc.com>,
-        Johan Hovold <johan+linaro@kernel.org>,
-        Dmitry Baryshkov <lumag@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
-        linux-kernel@vger.kernel.org,
-        Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>,
-        Mahadevan P <mahadevan.p@oss.qualcomm.com>,
-        Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>,
-        Jeff Roach <jeff.roach0@gmail.com>, Luke Macken <luke@phorex.org>
-References: <20261028-glymur-phy-v3-v6-0-1f1d2e565a66@oss.qualcomm.com>
-Content-Language: en-GB
-From: Nabige Aala <nabige.aala@oss.qualcomm.com>
-In-Reply-To: <20261028-glymur-phy-v3-v6-0-1f1d2e565a66@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: jXAWg8i2DUPQNkK2KbdfvAmUgrBvXBS0
-X-Authority-Analysis: v=2.4 cv=GOSdgeNK c=1 sm=1 tr=0 ts=6b17a169 cx=c_pps
- a=JL+w9abYAAE89/QcEU+0QA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=bC-a23v3AAAA:8 a=-GvMLN3zA1N-L3DCle8A:9
- a=QEXdDO2ut3YA:10 a=324X-CrmTo6CU4MGRt3R:22 a=zY0JdQc1-4EAyPf5TuXT:22
- a=FO4_E8m0qiDe52t0p3_H:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAyMyBTYWx0ZWRfX0c6eWBwGRpfO
- NNaZ3eQDNaa94xX2hzZLUSiQsD/4cSSVBjkwx/YdeBaw+M8lKFXpOFFy6gGRSh2PqmCbdhj9Znm
- tRInsfnA2b7xvYtKY7nrbElTarV5Y2i2qu3roqj4GpM1h4uM5qUY1t+D2N1/LGm0juLnnlaOFVo
- +xbUQAMHjKq3kV3HqegfyBOv9AENBwzIyASHgmIykIDgiLxOafX2eG5QHc7vK1pyaFD4SPW9cqi
- VT3OgNt3VpNuRv+yEYxWRyDBgdVIIcdGOW6TOoE3wq9N3jgKG8pQ08F4T6MxL4vQUDv9yaiIq0Q
- 54XhlMJwnrIDz7ee8ci+cUMo7YgTY66h+Ombr02/8RHxJMdz41DINNNBacC1zmWXc0mcGEBmyWX
- mR3BDsKncYb0/6W8eLklFjrnArDVHIUFjMpJ27dHIe++uxN6pfRKTNzRDOhWQrayS1XuEV5AShh
- 9GVITaXGoAQBGCw69OA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAyMyBTYWx0ZWRfX9Ij9jxj8n/1h
- z58g+krfiyNHc/4YrA+kWO56RZzE6JTKVaoNJynrI9nBAjApy0hFhqAU8jpgDzAoj9YXeHKTb/O
- vV2NhtYH1Ckj71Uzj2ait299Bbyywfw=
-X-Proofpoint-GUID: jXAWg8i2DUPQNkK2KbdfvAmUgrBvXBS0
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 impostorscore=0 spamscore=0 clxscore=1015
- lowpriorityscore=0 bulkscore=0 suspectscore=0 adultscore=0 phishscore=0
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612080023
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.ap-northeast-1.ZNuWYJTX3AC0+KBOptCLUmfpt7SHI3IHQOkB5LcUBhBP6cY5WSpWElQ2N5/Rm+HvriE3mnDhS+CVg02tsA3KAKkClMNixvejJkY0vVdjLtRJQuD2EBZHHHT1rD84raItQTVO4CxeNwLsHKoTx4hYfcdB/UVTn0LeTis7osgztBXJRrMsmYLNe50eLAKwP82x:1.ap-northeast-1.tL27A1JIpKR2Y51a8BkHZBekDcSR82jwOhKrSwgRw2U=:AmazonSES
+X-SES-Outgoing: 2026.12.08-23.251.234.59
+
+The DPU starts one INTF timing engine per physical encoder in
+dpu_encoder_kickoff(). For a bonded dual-DSI display that gives the
+slave INTF a start of its own, although the two INTFs are driven as a
+single split display: dpu_encoder_helper_split_config() already programs
+the split-display registers, and the commit is confirmed through the
+master's vblank only, since dpu_encoder_phys_vid_wait_for_commit_done()
+returns early for the slave. The downstream implementation enables the
+timing engine on the master only.
+
+On C-PHY this difference matters. There =
+is no forwarded clock lane: each
+receiver recovers its clock from its own =
+data stream, so the two links
+share no receiver-side timebase and the phase=
+ between them is set by
+when each stream starts. Starting both engines =
+independently leaves that
+phase to chance on every start. On the panel used=
+ here the symptom is
+one half vertically blurred while still live and the =
+other stuck on a
+stale frame, consistent with a phase error between the two=
+ links.
+
+Enable the timing engine on the master only, and only for a C-PHY =
+bonded
+dual-DSI display in video mode, the configuration where the problem =
+was
+observed and the only one that could be tested here: no D-PHY dual-DSI
+hardware was available. D-PHY dual-DSI and the single-link case keep
+starting both engines as before.
+
+Tested on a Lenovo TB-9707F (SM8250) with=
+ a Novatek NT36523 C-PHY bonded
+dual-DSI panel in video mode: both halves =
+render correctly, the CRTC
+reports two 800x2560 mixers and a rising frame =
+count, dmesg shows no DPU
+errors, and the trace shows a single INTF =
+timing-engine enable per
+cycle, on the master. The slave half keeps =
+rendering although its timing
+engine is never enabled. The intermittent =
+corruption that motivated this
+change did not reproduce during the test =
+window.
+
+Link: https://github.com/LineageOS/android_kernel_samsung_sm8250/b=
+lob/lineage-24.0/techpack/display/msm/sde/sde_encoder_phys_vid.=
+c#L1179-L1190
+Signed-off-by: Jiekai He <i@seaslug.moe>
+---
+Changes in v3:
+- Drop what was unnecessary: the INTF_REG_SPLIT_LINK write, the
+  split_link_en carrier and the command-mode clearing. That register
+  belongs to the DSI split-link topology (one controller driving two
+  sublinks, remapped INTF_MUX), not to a two-INTF bonded display, and a
+  build without the write renders correctly on the same panel.
+- Keep the change scoped to C-PHY bonded dual-DSI instead of applying it
+  to every bonded dual-DSI encoder, because no D-PHY dual-DSI hardware is
+  available to test. This is a limit of what was verified, not a claim
+  that D-PHY does not need it.
+- Read the C-PHY mode through a dpu_encoder =
+accessor. struct
+  dpu_encoder_virt is private to dpu_encoder.c, so =
+dereferencing it from
+  dpu_encoder_phys_vid.c does not build.
+- Report what was measured on this revision instead of what was measured
+  with an earlier one.
+---
+ drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c   |=
+ 11 +++++++++++
+ drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h   |  4 ++++
+ .../drm/msm/disp/dpu1/dpu_encoder_phys_vid.c  | 19 ++++++++++++++++++-
+ drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c       |  1 +
+ drivers/gpu/drm/msm/dsi/dsi.c                 |  5 +++++
+ drivers/gpu/drm/msm/dsi/dsi.h                 |  1 +
+ drivers/gpu/drm/msm/dsi/dsi_host.c            |  7 +++++++
+ drivers/gpu/drm/msm/msm_drv.h                 |  5 +++++
+ 8 files changed, 52 insertions(+), 1 deletion(-)
+
+diff --git =
+a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c b/drivers/gpu/drm/msm/disp/dp=
+u1/dpu_encoder.c
+index 1f20695f8..9d78afd00 100644
+--- =
+a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
++++ b/drivers/gpu/drm/msm/dis=
+p/dpu1/dpu_encoder.c
+@@ -291,6 +291,17 @@ bool dpu_encoder_is_widebus_enabl=
+ed(const struct drm_encoder *drm_enc)
+ 	return false;
+ }
+=20
++/**
++ * dpu_encoder_is_cphy - return true if the encoder drives a C-PHY DSI =
+link
++ * @drm_enc:    Pointer to previously created drm encoder structure
++ */
++bool dpu_encoder_is_cphy(const struct drm_encoder *drm_enc)
++{
++	const struct dpu_encoder_virt *dpu_enc =3D to_dpu_encoder_virt(drm_enc);
++
++	return dpu_enc->disp_info.is_cphy;
++}
++
+ /**
+  * =
+dpu_encoder_is_dsc_enabled - indicate whether dsc is enabled
+  *				for the encoder.
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_enco=
+der.h b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h
+index 4942097e7..e172dba7c 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_e=
+ncoder.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h
+@@ -28,6 +28,7 @@
+  * @h_tile_instance:    Controller instance used per =
+tile. Number of elements is
+  *                      based on =
+num_of_h_tiles
+  * @is_cmd_mode		Boolean to indicate if the CMD mode is =
+requested
++ * @is_cphy:		Whether the DSI link is C-PHY (one timing-engine =
+start)
+  * @vsync_source:	Source of the TE signal for DSI CMD devices
+  */
+ struct msm_display_info {
+@@ -35,6 +36,7 @@ struct msm_display_info {
+ 	uint32_t num_of_h_tiles;
+ 	uint32_t h_tile_instance[MAX_H_TILES_PER_DISPL=
+AY];
+ 	bool is_cmd_mode;
++	bool is_cphy;
+ 	enum dpu_vsync_source =
+vsync_source;
+ };
+=20
+@@ -72,6 +74,8 @@ int dpu_encoder_get_vsync_count(str=
+uct drm_encoder *drm_enc);
+=20
+ bool dpu_encoder_is_widebus_enabled(const =
+struct drm_encoder *drm_enc);
+=20
++bool dpu_encoder_is_cphy(const struct =
+drm_encoder *drm_enc);
++
+ bool dpu_encoder_is_dsc_enabled(const struct =
+drm_encoder *drm_enc);
+=20
+ int dpu_encoder_get_crc_values_cnt(const struct=
+ drm_encoder *drm_enc);
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_enco=
+der_phys_vid.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c
+index ba810f26e..e60ccde85 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_e=
+ncoder_phys_vid.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.=
+c
+@@ -254,6 +254,21 @@ static void programmable_fetch_config(struct =
+dpu_encoder_phys *phys_enc,
+ 	spin_unlock_irqrestore(phys_enc->enc_spinlock=
+, lock_flags);
+ }
+=20
++/*
++ * On C-PHY the two links share a frequency but =
+not a phase: each receiver
++ * recovers its clock from its own stream, so =
+the phase between the two
++ * links is set by when each stream starts. Only=
+ the master may start its
++ * INTF timing engine then; the slave keeps the =
+split-display programming
++ * and derives its timing from the master.
++ */
++static bool dpu_encoder_phys_vid_single_start(
++		struct dpu_encoder_phys =
+*phys_enc)
++{
++	return phys_enc->split_role !=3D ENC_ROLE_SOLO &&
++	       dpu_encoder_is_cphy(phys_enc->parent) &&
++	       =
+phys_enc->intf_mode =3D=3D INTF_MODE_VIDEO;
++}
++
+ static void =
+dpu_encoder_phys_vid_setup_timing_engine(
+ 		struct dpu_encoder_phys =
+*phys_enc)
+ {
+@@ -662,7 +677,9 @@ static void dpu_encoder_phys_vid_handle_p=
+ost_kickoff(
+ 		trace_dpu_enc_phys_vid_post_kickoff(DRMID(phys_enc->parent)=
+,
+ 				    phys_enc->hw_intf->idx - INTF_0);
+ 		spin_lock_irqsave(phys_enc-=
+>enc_spinlock, lock_flags);
+-		phys_enc->hw_intf->ops.=
+enable_timing(phys_enc->hw_intf, 1);
++		if (!dpu_encoder_phys_vid_single_st=
+art(phys_enc) ||
++		    dpu_encoder_phys_vid_is_master(phys_enc))
++			phys_enc->hw_intf->ops.enable_timing(phys_enc->hw_intf, 1);
+ 		spin_unlock_irqrestore(phys_enc->enc_spinlock, lock_flags);
+ 		phys_enc->enable_state =3D DPU_ENC_ENABLED;
+ 	}
+diff --git =
+a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c b/drivers/gpu/drm/msm/disp/dpu1/d=
+pu_kms.c
+index da3556eb6..f47c0a748 100644
+--- a/drivers/gpu/drm/msm/disp/d=
+pu1/dpu_kms.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
+@@ -614,6 +614,7 @@ static int _dpu_kms_initialize_dsi(struct drm_device =
+*dev,
+ 			info.h_tile_instance[info.num_of_h_tiles++] =3D other;
+=20
+ 		info.is_cmd_mode =3D msm_dsi_is_cmd_mode(priv->kms->dsi[i]);
++		info.is_cphy =3D msm_dsi_is_cphy(priv->kms->dsi[i]);
+=20
+ 		rc =3D dpu_kms_dsi_set_te_source(&info, priv->kms->dsi[i]);
+ 		if (rc) {
+diff --git a/drivers/gpu/drm/msm/dsi/dsi.c b/drivers/gpu/drm/msm/dsi/dsi.c
+index 3c9f01ed6..4b82f13bb 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi.c
++++ b/drivers/gpu/drm/msm/dsi/dsi.c
+@@ -12,6 +12,11 @@ bool =
+msm_dsi_is_cmd_mode(struct msm_dsi *msm_dsi)
+ 	return !(host_flags & =
+MIPI_DSI_MODE_VIDEO);
+ }
+=20
++bool msm_dsi_is_cphy(struct msm_dsi *msm_dsi)
++{
++	return msm_dsi_host_is_cphy(msm_dsi->host);
++}
++
+ struct drm_dsc_config *msm_dsi_get_dsc_config(struct msm_dsi *msm_dsi)
+ {
+ 	return msm_dsi_host_get_dsc_config(msm_dsi->host);
+diff --git a/drivers/gpu/drm/msm/dsi/dsi.h b/drivers/gpu/drm/msm/dsi/dsi.h
+index 93c028a12..ce993faf1 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi.h
++++ b/drivers/gpu/drm/msm/dsi/dsi.h
+@@ -123,6 +123,7 @@ void =
+msm_dsi_host_snapshot(struct msm_disp_state *disp_state, struct mipi_dsi_ho
+ void msm_dsi_host_test_pattern_en(struct mipi_dsi_host *host);
+ struct drm_dsc_config *msm_dsi_host_get_dsc_config(struct mipi_dsi_host =
+*host);
+ bool msm_dsi_host_is_wide_bus_enabled(struct mipi_dsi_host *host);
++bool msm_dsi_host_is_cphy(struct mipi_dsi_host *host);
+=20
+ /* dsi phy */
+ struct msm_dsi_phy;
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c =
+b/drivers/gpu/drm/msm/dsi/dsi_host.c
+index b292dfd26..c4f2937a8 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_host.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_=
+host.c
+@@ -808,6 +808,13 @@ static bool msm_dsi_host_version_geq(struct =
+msm_dsi_host *msm_host,
+ 	       msm_host->cfg_hnd->minor >=3D minor);
+ }
+=20
++bool msm_dsi_host_is_cphy(struct mipi_dsi_host *host)
++{
++	struct msm_dsi_host *msm_host =3D to_msm_dsi_host(host);
++
++	return msm_host->cphy_mode;
++}
++
+ bool msm_dsi_host_is_wide_bus_enabled(s=
+truct mipi_dsi_host *host)
+ {
+ 	struct msm_dsi_host *msm_host =3D =
+to_msm_dsi_host(host);
+diff --git a/drivers/gpu/drm/msm/msm_drv.h =
+b/drivers/gpu/drm/msm/msm_drv.h
+index eb4bbae85..257b73402 100644
+--- a/drivers/gpu/drm/msm/msm_drv.h
++++ b/drivers/gpu/drm/msm/msm_drv.h
+@@ -300,6 +300,7 @@ void msm_dsi_snapshot(struct msm_disp_state *disp_state=
+, struct msm_dsi *msm_dsi
+ bool msm_dsi_is_cmd_mode(struct msm_dsi =
+*msm_dsi);
+ bool msm_dsi_is_bonded_dsi(struct msm_dsi *msm_dsi);
+ bool msm_dsi_is_master_dsi(struct msm_dsi *msm_dsi);
++bool msm_dsi_is_cphy(struct msm_dsi *msm_dsi);
+ bool =
+msm_dsi_wide_bus_enabled(struct msm_dsi *msm_dsi);
+ struct drm_dsc_config =
+*msm_dsi_get_dsc_config(struct msm_dsi *msm_dsi);
+ const char =
+*msm_dsi_get_te_source(struct msm_dsi *msm_dsi);
+@@ -331,6 +332,10 @@ =
+static inline bool msm_dsi_is_master_dsi(struct msm_dsi *msm_dsi)
+ {
+ 	return false;
+ }
++static inline bool msm_dsi_is_cphy(struct msm_dsi =
+*msm_dsi)
++{
++	return false;
++}
+ static inline bool =
+msm_dsi_wide_bus_enabled(struct msm_dsi *msm_dsi)
+ {
+ 	return false;
+--=20
+2.47.3
 
 
-On 10/28/2026 4:07 PM, Nabige Aala wrote:
-> The existing DP PHY PLL and AUX configuration for the Glymur platform
-> does not fully follow the Hardware Programming Guide requirements for
-> DP over Type-C, which results in DP link bring-up failures.
->
-> [   38.158644] [drm:msm_dp_ctrl_link_train_1_2 [msm]] *ERROR* link
-> training #2 on phy 1 failed. ret=-110
-> [   38.160656] [drm:msm_dp_ctrl_setup_main_link [msm]] *ERROR* link
-> training of LTTPR(s) failed. ret=-110
-> [   38.167330] [drm:msm_dp_aux_isr [msm]] *ERROR* Unexpected DP AUX IRQ
-> 0x01000000 when not busy
->
-> Update the DP PHY programming sequence and PLL-related register
-> settings to align with the latest HPG recommendations. With this
-> change, DP link training completes successfully on Glymur-based
-> platforms.
->
-> Fixes: d10736db98d2 ("phy: qualcomm: qmp-combo: Add DP offsets and
-> settings for Glymur platforms")
-> Signed-off-by: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>
-> Signed-off-by: Mahadevan P <mahadevan.p@oss.qualcomm.com>
-> Signed-off-by: Nabige Aala <nabige.aala@oss.qualcomm.com>
->
-> Changes in v5:
-> - split two patches into more logical chunks.(Mani)
-> - Add proper Fixes and improve the commit message with rational for
->    the change.(Mani)
-> - Fix the 2-lane DP that was broken in v4.(Oleg)
-> - Link to v4:
->    https://lore.kernel.org/all/20260908-glymur-phy-v3-v4-0-ff22e5150538@oss.qualcomm.com/
->
-> Changes in v2:
-> - Use the DP-specific v8 COM status register definitions
->    (DP_QSERDES_V8_COM_C_READY_STATUS and DP_QSERDES_V8_COM_CMN_STATUS)
->    instead of adding new N3 USB/DP variants.(Konrad)
-> - Drop the qmp_v8_combo_configure_dp_mode() implementation and
->    reuse the common qmp_combo_configure_dp_mode() helper, restoring
->    orientation-specific DP_PHY_MODE programming (0x4c/0x5c) and addressing
->    review comments regarding DP_PHY_MODE handling.
-> - Include phy-qcom-qmp-dp-qserdes-com-v8.h for the DP COM register
->    definitions.
-> - Update patch author to Ritesh Kumar.(Konrad)
-> - Link to v1:
->    https://lore.kernel.org/all/20260419-glymur_dp-v1-1-ad1067a8e8ae@oss.qualcomm.com/
->
-> Changes in v3:
-> - Split the monolithic patch into a logical 4-patch series (Dmitry):
->    - Patch 1: Add DP COM v8 header and fix register layout
->    - Patch 2: Update DP PHY common init tables
->    - Patch 3: Update link rate specific DP PHY tables
->    - Patch 4: Rework DP PHY runtime configuration
-> - Improved commit messages with detailed explanations for each change
-> - Better separation of concerns: header additions, table updates, and
->    runtime logic changes are now in separate patches for easier review
-> - Link to v2:
->    https://lore.kernel.org/all/20260721-glymur-phy-conf-v1-1-7c8909552c5e@oss.qualcomm.com/
->
-> Changes in v4:
-> - Split patch 4 ("Rework DP PHY runtime configuration") into 4 separate
->    patches to address review feedback (Mani)
-> - Add named constants QSERDES_DP_PHY_CFG1_V456 (0x0f) and
->    QSERDES_DP_PHY_CFG1_V8 (0x2f) for the DP_PHY_CFG_1 magic values;
->    use them via a new dp_phy_cfg1 field in qmp_phy_cfg (Mani)
-> - Set QSERDES_DP_PHY_CFG_1 to 0x2f on Glymur instead of 0x0f (Konrad)
-> - Update qmp_combo_configure_dp_mode() to ignore TypeC reverse state
->    on Glymur via a new dp_mode_ignore_reverse flag in qmp_phy_cfg (Konrad)
-> - Fix ignored return value of cfg->configure_dp_phy() in
->    qmp_combo_dp_power_on() (Konrad)
-> - Make AUXLESS_SETUP_CYC, AUXLESS_SILENCE_CYC and LFPS_PERIOD writes
->    in qmp_v8_configure_dp_clocks() rate-dependent (Konrad)
-> - Remove duplicated LFPS_PERIOD write in qmp_v8_configure_dp_clocks()
->    (Konrad)
-> - Make LN0/LN1_DRV_LVL writes swing/pre-emphasis level dependent via
->    new qmp_dp_v8_ln_drv_lvl_hbr_rbr and qmp_dp_v8_ln_drv_lvl_hbr3_hbr2
->    tables
-> - Make 2-lane drvr0_en/drvr1_en values in qmp_v8_configure_dp_phy()
->    depend on the reverse state (Konrad)
-> - Patches 1-3 are unchanged from v3
-> - Link to v3:
->    https://patch.msgid.link/20260828-glymur-phy-v3-v3-0-8e73ce7c4636@oss.qualcomm.com
->
-> Changes in v5:
-> - split two patches into more logical chunks.(Mani)
-> - Add proper Fixes and improve the commit message with rational for
->    the change.(Mani)
-> - Fix the 2-lane DP that was broken in v4.(Oleg)
-> - Link to v4:
->    https://lore.kernel.org/all/20260908-glymur-phy-v3-v4-0-ff22e5150538@oss.qualcomm.com/
->
-> Changes in v6:
-> - Drop inline unncessary comments (konrad)
-> - Fix QSERDES_V8_LALB_CLKBUF_ENABLE value for dp_tx lane from 0x87 to
->    0x8f in qmp_v8_configure_dp_phy(). (Konrad)
-> - Simplify qmp_v8_configure_dp_phy() poll sequence: drop the redundant
->    intermediate error check and the second readl_poll_timeout() on
->    QPHY_COM_CMN_STATUS; return the single poll result directly. (konrad)
-> - Replace mutex_lock/unlock pair in qmp_combo_dp_power_on() with
->    guard(mutex) and drop the goto out_unlock label; use early return on
->    configure_dp_phy() failure instead. (Konrad)
-> - Link to v5: https://lore.kernel.org/all/20261001-glymur-phy-v3-v5-0-3848c2615d5a@oss.qualcomm.com/
->
-> ---
-> Nabige Aala (1):
->        phy: qualcomm: qmp-combo: Fix error propagation in qmp_combo_dp_power_on()
->
-> Ritesh Kumar (10):
->        phy: qualcomm: qmp-combo: Add DP COM v8 header and fix register layout
->        phy: qualcomm: qmp-combo: Update DP PHY common init tables
->        phy: qualcomm: qmp-combo: Update link rate specific DP PHY tables
->        phy: qualcomm: qmp-combo: Ignore Type-C orientation for Glymur DP mode
->        phy: qualcomm: qmp-combo: Add hardware-specific dp_aux_cfg2 and dp_phy_cfg1 fields
->        phy: qualcomm: qmp-combo: Add v8 PCS-level drive level tables for Glymur
->        phy: qualcomm: qmp-combo: Extract common DP PHY init sequence
->        phy: qualcomm: qmp-combo: Remove VCO_DIV programming from qmp_v8_configure_dp_clocks()
->        phy: qualcomm: qmp-combo: Add per-link-rate auxless/LFPS and drive level for Glymur
->        phy: qualcomm: qmp-combo: Fix Glymur v8 DP PHY init and configure sequences
->
->   drivers/phy/qualcomm/phy-qcom-qmp-combo.c | 352 ++++++++++++++++++++----------
->   1 file changed, 241 insertions(+), 111 deletions(-)
-> ---
-> base-commit: 20a33c6b6cbe7e4805dfb6cd68816937443aa148
-> change-id: 20260824-glymur-phy-v3-b67c4702dfb2
-
-Hi,
-This is gentle follow up of this series.
-I wanted to check whether there has been a chance to review the series 
-or if there are any concerns that I should address. Any feedback would 
-be greatly appreciated.
-
-Thank you for your time and consideration.
-
-Regards,
-
-Nabige Aala
-
-> Best regards,
-> --
-> Nabige Aala <nabige.aala@oss.qualcomm.com>
