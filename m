@@ -1,62 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.43.8.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731064;
-	b=ZH19qxr/7UyVcAZwmE2Gvd8ljbJpzDAdCIr9gsD4RKxYFQQT2yubZV+kEUkpufdmh7Mf
-	 7+sqKiQMUTmHVMRlQAgyXW+ZyI82IbzglifjM61i2Xxi6Yu2y6ZhEIGRwjP4pkBXr+KjM
-	 GUiglzZGnHUeZN/qTLgFqz+7YK0YyJJM6aeHUgyiU3P8AY0JyjEGO9h8IFElml3Qyxa4Z
-	 ccI0xZE9sDVJiHulnVIta6WYkqkbZCDCg4bwkO2J/EbPcbPmD4HDo/Sh6ENUQlXY9ZFnv
-	 cV2P9NEJ9Xc+KnySaowpAEScjJJ2b+k5Qi59QNPx8D2IptfNY0aTqsavFnMvSYo6IGg==
+	t=1796731256;
+	b=Z2Tqb7LREqvA4/WsARQ9k9zD8JpjuGrySEZwFdrogVPHJ6FUhw6dTqTTLaue3G4zxSE/
+	 eT2l5LKE/0IGNpMmIoQIWQdtFsCbXacGT6UsnUegc+1/B9iKfoSwvkK3VI0gggeL8sX7I
+	 gg44ggmqZG0Akg4xpjugEDeyHH4GgBHiuWlINd/Gmps2M651skytd0s8DCO4am+r052n2
+	 WoyEPYn2KHvpntMZTIPhsaoso6w/9yRxhCpfonj+SQXD0/UaRFtO625axufQee/EwCgY3
+	 iqFa7V0xmPLVGhY91PKNXXfT+zW2q1iEW/tNpqamz+4ZG5ZPdVyCA//WyP4QphUK7pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731064;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=tpIW2fsIQrJYrdmf1/ykZeI3OV0Qq69h00XIylVh2VY=;
-	b=g/8O75/o6SXagBA5dnAHrMCf2WboF4a3+FdKc1AOkET5Odx9R0mY99BaN1SW9WFY7shN
-	 fks+svJqQXNtv5U/NAMjIjp9pYsXQy9oAsG22ZfcuJYXGz7g/B2NKcgxBNBhGc/xoWL6Z
-	 cu3Epov/6nUenSDy8uBRHKwi3wkrnIedDJm6hGON+lgCKpjW2QxkiMEXtjSjQqdYXoEv/
-	 U1vpMUOnNUjaf+8g4I/EDSFsWTheMwMSCm5b04Xw6X/zx8dMl9qXqst52R7S1yDgX8P36
-	 vDuxLIv3ZOIjcZN/EoiaxS35xfnYgsd8pO6rSnqR5PlFhGYBot1bRTwSUdIk9JAoGgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731256;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=UX0m6g2qxUqtv/OBMT530gQrYoA8pSPIXL8Ei+UniLw=;
+	b=gpwsQYN6buZQ9E6Q6FfrxBn7DHd+0ZEw9yk37I0FfLNbBBNukNeIKOy1M536iCV7GpkR
+	 hC/4gXrWpPlZ1d/PDjKPL8x/JJ1aQPIFj3swD7kaPWiQbCa1FmrCazH0/sU5/xac3tFZr
+	 QY2YGCBHy3ZTtj0VsTVC5gXVwofaSL4dcbvzS+Xf+MFRE9qNfHlWYtDZeIG73IzGgSEK1
+	 C2Y7YL78lmZN2HH9LrQM4Ij99jrcXQ1n6UqlJEgy8U5ShDl2qIChfSaJlAMc5RYrWoT/T
+	 FNVES9OixtCZ20iwwTXHO+jgeGCobChWO6WZQtOFEI+PqGgQ/s2EZsZEitQ05s9lT5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjtDtFSM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=altlinux.org;
+	spf=pass smtp.mailfrom=basealt.ru;
+	arc=none smtp.remote-ip=193.43.8.18
+Received: from air.basealt.ru (air.basealt.ru [193.43.8.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E874606A31D;
-	Tue,  8 Dec 2026 11:57:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjtDtFSM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C16B1F00936;
-	Tue,  8 Dec 2026 11:57:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796731063;
-	bh=tpIW2fsIQrJYrdmf1/ykZeI3OV0Qq69h00XIylVh2VY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DjtDtFSMBnqOJi1gy7tz2a7Ok0pD5aKe7+yiLlB3VmmqAJD7qqDtuh9UjLYzjjF49
-	 hgPKi/v3SgMlGnS5SggvtfH8gK+09j5W7w87EEOipVX0/fg3egU4sr0mDIcvM+KwZ4
-	 HuVSukWoodY3o7vi0veniqcyL/Jr5W4s+0izau2mu9VdZuYEKrGdND0QY9SG4kkZib
-	 5OlHXS083lerz2S5vqeHTLU8thjmGbsWQpZisxWI2IJ/E3h3ptUV/MI236gvnc8Ngj
-	 kB+jGRiYqNG6oaspJ3v9tsnL3ZUOsBvKJ86N/iQAoqykkPsbYrEKpdU3blYHzHV8St
-	 Ru85s3AxBRL4w==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Ohad Ben-Cohen <ohad@bencohen.org>,
-	Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
-	Venkata Lakshmi Narayana Gubba <gubbaven@codeaurora.org>,
-	linux-arm-msm@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 8/8] Bluetooth: hci_qca: Cancel memdump work items in qca_close()
-Date: Tue,  8 Dec 2026 11:55:59 +0000
-Message-ID: <20261208115641.3436920-9-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261208115641.3436920-1-lee@kernel.org>
-References: <20261208115641.3436920-1-lee@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A39BE606A31D
+	for <linux-arm-msm@vger.kernel.org>; Tue,  8 Dec 2026 12:00:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A39BE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=altlinux.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=basealt.ru
+Received: from localhost (broadband-46-242-4-129.ip.moscow.rt.ru [46.242.4.129])
+	(Authenticated sender: gremlin)
+	by air.basealt.ru (Postfix) with ESMTPSA id E89E223381;
+	Tue,  8 Dec 2026 15:00:45 +0300 (MSK)
+Date: Tue, 8 Dec 2026 15:00:45 +0300
+From: "Alexey V. Vissarionov" <gremlin@altlinux.org>
+To: Jeff Hugo <jeff.hugo@oss.qualcomm.com>
+Cc: Carl Vanderlip <carl.vanderlip@oss.qualcomm.com>,
+	Oded Gabbay <ogabbay@kernel.org>, Lizhi Hou <lizhi.hou@amd.com>,
+	Youssef Samir <youssef.abdulrahman@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+	lvc-project@linuxtesting.org
+Subject: [PATCH] accel/qaic: check user_msg before dereferencing
+Message-ID: <20261208120045.GA5393@altlinux.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -66,43 +53,41 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=koi8-r
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
 
-qca->ctrl_memdump_timeout is a delayed_work queued on qca->workqueue
-whose pending timer (MEMDUMP_TIMEOUT) is not cancelled by
-destroy_workqueue(qca->workqueue).  If the timer fires after qca_close()
-destroys the workqueue and frees qca, it attempts to queue work onto a
-freed workqueue and triggers a use-after-free.
+user_msg is dereferenced at least in decode_status() later
 
-Cancel ctrl_memdump_evt first (so qca_controller_memdump() cannot re-arm
-the timeout) and then cancel_delayed_work_sync(&qca->ctrl_memdump_timeout)
-before destroying qca->workqueue and freeing qca.
-
-Fixes: 7c2c3e63e1e9 ("Bluetooth: hci_qca: Bug fixes while collecting controller memory dump")
-Closes: https://sashiko.dev/#/bug/linux-b888e444-3309-4faa-8310-4c2228c7ee3b
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
+Fixes: ab243f74ab40 ("accel/qaic: Address potential out-of-bounds read in resp_worker()")
+Signed-off-by: Alexey V. Vissarionov <gremlin@altlinux.org>
 ---
+ drivers/accel/qaic/qaic_control.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-v1 => v2:
- - Rebase onto next-20261207 (no functional change)
-
- drivers/bluetooth/hci_qca.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
-index 08a3498e712c..492db07b967b 100644
---- a/drivers/bluetooth/hci_qca.c
-+++ b/drivers/bluetooth/hci_qca.c
-@@ -735,6 +735,8 @@ static int qca_close(struct hci_uart *hu)
- 	 */
- 	timer_shutdown_sync(&qca->tx_idle_timer);
- 	timer_shutdown_sync(&qca->wake_retrans_timer);
-+	cancel_work_sync(&qca->ctrl_memdump_evt);
-+	cancel_delayed_work_sync(&qca->ctrl_memdump_timeout);
- 	destroy_workqueue(qca->workqueue);
- 	qca->hu = NULL;
+diff --git a/drivers/accel/qaic/qaic_control.c b/drivers/accel/qaic/qaic_control.c
+index 2ccc55486aac0794..b40c047ec165d1f3 100644
+--- a/drivers/accel/qaic/qaic_control.c
++++ b/drivers/accel/qaic/qaic_control.c
+@@ -977,10 +977,11 @@ static int decode_message(struct qaic_device *qdev, struct manage_msg *user_msg,
+ 	    msg_hdr_len > QAIC_MANAGE_MAX_MSG_LENGTH)
+ 		return -EINVAL;
  
--- 
-2.56.1.987.g2ec0ab4260-goog
+-	if (user_msg) {
+-		user_msg->len = 0;
+-		user_msg->count = msg_hdr_count;
+-	}
++	if (!user_msg)
++		return -EINVAL;
++
++	user_msg->len = 0;
++	user_msg->count = msg_hdr_count;
+ 
+ 	for (i = 0; i < msg_hdr_count; ++i) {
+ 		u32 hdr_len;
 
+
+-- 
+Alexey V. Vissarionov
+gremlin נעי altlinux פ‏כ org; +vii-cmiii-ccxxix-lxxix-xlii
+GPG: 0D92F19E1C0DC36E27F61A29CD17E2B43D879005 @ hkp://keys.gnupg.net
