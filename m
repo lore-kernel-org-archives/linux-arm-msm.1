@@ -1,112 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796758207;
-	b=dEM6EQeJu1BrmRfLL3LViqRO8OBQCvmgcUbAh5/SV7pE7wK1oT2xRE/VvhJvSdKFmJ1I
-	 hJ4VrZHpa0PUNz2FfBe3iLbgTdU3uh9EqVHt4tVV7ZF+5ynUSojNtLwgVNrjR3kywAhBF
-	 3Ii3uuwqkaRIyhF/zTi2nyQ1BVlKv+IUiKJ+8qWafjD4A1aHZPPusSLj/HSUzz6sueyiQ
-	 aqNwchBRFQNtYHg+tasIcVaxPu0DmbuduI/6Gdde2OMdf36Q45xHAE+1xJE4um2cbGd9r
-	 HkDJHc5FCkPPv4QO5+/mYcK/beo9SgrthmvWknAzH/tMZdsS5u/CCaz84JlQCL6Xdjg==
+	t=1796758209;
+	b=toZfmdHxWjDloUj1EjUvgJus/ip4lzK4IFBUOnolQBtedOkyenbjeb+qLphPQRi/2oqf
+	 MSBFpAscQS/InxFF3eAf7K4JT0XmCu7ZRSxT3r/PspptQimEZnglo67NSIuGW6INMu0x3
+	 NEIzdDp1pPRL9ngHm4lP78JHPqopatv0zAyb82+Ip/EKRPRB0zIWvRNVJFWHBeW1YSfme
+	 QzawSjc2i1y634MsnSiPXQSg9nVdyxWvg/EruHsvFifMHFGeM/b/AVsTYbCa00v0CpI6Z
+	 TBBarN/b8T+uiGJX3eaZTQdQeTpMGujJ+VBH3Epms7zahrSHdjLUWiMlSyNYIXkL1+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758207;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796758209;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=sVEoVCtB8zTPixnqalJhNIroO98Y58wNtw/u2jwtlCc=;
-	b=RTdTiw0BAMWoHQl12S5QYetAxXK/wk9gsaQ82oPxZTOOe7TPvCHJsx2x0oSZk+iOv47J
-	 p0S5FKKasnZYUl2hqUJgH5iZ8zTqppxi7BsFJQce0cQIqxpwgp9iZkcYkjgqPpp60iTCj
-	 7tsXp8Y/6SKS9mWbOQBATYdeGN3VwuZVcVbUr1EReyT34904innCKCmhWkGtjRtgXKeHx
-	 a5H32mOfUDGfFesNX0Ez+fn19UUop95Do6rtWQPlPzaV6X6Ze0nBumvnwunYrDuwgzEDJ
-	 CIR8PZKIWYtgi4ajy8fCDAsG+Cw1ivz9ldSAMBtgj9Yh8ztJ+ZWQS2juTnwf2YM/Khg==
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=I/OJpCCbEdDKRUqtWibckbXRqMlm8k2EYSbWukegLno=;
+	b=QUZun1X5Dywcwq5LS97NRjaCCpd+rSKjRs3Aw6fSZpVEsDf75XOMTKcKf/KwWgZ0unLe
+	 EZTK3SBJSrlh5tZOo+9HcEjGz5dseB5xqF185KARZjo4zeYchRqbKpA0eGQ3Q2PXrVayf
+	 Uyv+HJ2atqoJ26Vd3tHB23eYY8yQ6HicSAeNvIJV2fIWDWoEXp6FQxifQ0h/7hwOYxzu4
+	 8n69BtbVZ1qAPzS+NlykJE9QPMR/IMUvjPxMxoYvh/cPF47OZ5bZ87Z/QcP0Gosi5HbCs
+	 dMUEYGlx3SIPgczh43AuDfxCEhsTxuNH2sSRvqintibMlsb/wF1CLFMlzjKTNecR2iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jLePyTvq;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iSSp74zq;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Fv+AYvZi;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kidvnL+e;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B404606A6A8
-	for <linux-arm-msm@vger.kernel.org>; Tue,  8 Dec 2026 19:30:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B404606A6A8
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F347606A6AE
+	for <linux-arm-msm@vger.kernel.org>; Tue,  8 Dec 2026 19:30:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F347606A6AE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jLePyTvq;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iSSp74zq
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8Is1QE1579387
-	for <linux-arm-msm@vger.kernel.org>; Tue, 8 Dec 2026 19:30:05 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Fv+AYvZi;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kidvnL+e
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8IqNG63210531
+	for <linux-arm-msm@vger.kernel.org>; Tue, 8 Dec 2026 19:30:08 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	sVEoVCtB8zTPixnqalJhNIroO98Y58wNtw/u2jwtlCc=; b=jLePyTvqBVQahETX
-	14/YIyPnkmPNSPTSZYP2mu7aZIi+GsBAIt+8MiiYB9K3H9n/bPV8s0DTBJtgKchj
-	Mv9MEWyczbQ58W/AgPr8fuR7fkN56rHtrFGMITGsqaVwjVtPv+rEC0RUNxqaOgPk
-	Utw1hTQzrGDbDUOj7eCcPmdjYnHxUgzlHEYg8qfmMRG2eOi2KncBwKUJeg2ujJuf
-	53/pv4LoPkWsyYoIQ3qG/7Bg9uAxCtWC1Hy3t38zmiNhB+94R+CJKXnBoS1LSgLV
-	V6NOVLwVYDJEqUc5bzfjtaZFWrQ5/PTTbXqnueTxeZpVCiFTOjIORrGxuAYQVxzb
-	bgcmBA==
-Received: from mail-vs1-f72.google.com (mail-vs1-f72.google.com [209.85.217.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jee892q8w-1
+	I/OJpCCbEdDKRUqtWibckbXRqMlm8k2EYSbWukegLno=; b=Fv+AYvZi1304M1P9
+	qtsZrGTzwZELqRUgF3ZOG4sry0cB1VKWGJbtyccs3nEP7mRs4yW2+X61QjA1tALI
+	WblwN89H0SYyVg2hSuehFOcjFX/bwgldlupkjXcu9JVDOHHMc9KIGfXOee/49Rxr
+	m+yPnNRvH/1rGTQWxb5laT/EV+HjDb0WX1GWUubeCPspwImHFUUdF4oeVLqhGwHD
+	Xlt9snEe7LOuSFSqRSQ+kmQYuWAu5QB+JAUGHC2o8krgl61uTiDo6XbycheeqI/1
+	Z2Lq7eKjwlVmATGII5kxW+PZLKolQGQ8A0A4CInj84+yYOqTPAh4Xx3lRt+5MMaM
+	KJWPwA==
+Received: from mail-ua1-f72.google.com (mail-ua1-f72.google.com [209.85.222.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jee3etpp7-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Tue, 08 Dec 2026 19:30:05 +0000 (GMT)
-Received: by mail-vs1-f72.google.com with SMTP id ada2fe7eead31-7db11133c3aso87532137.3
-        for <linux-arm-msm@vger.kernel.org>; Tue, 08 Dec 2026 11:30:05 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Tue, 08 Dec 2026 19:30:07 +0000 (GMT)
+Received: by mail-ua1-f72.google.com with SMTP id a1e0cc1a2514c-99063f4065eso17842241.3
+        for <linux-arm-msm@vger.kernel.org>; Tue, 08 Dec 2026 11:30:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796758205; x=1797363005; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796758207; x=1797363007; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sVEoVCtB8zTPixnqalJhNIroO98Y58wNtw/u2jwtlCc=;
-        b=iSSp74zqAN3G1XoDJsMLDcHYsqDgcvQEFDHU802bOLIc+wrxQVzEy2BCgdGAJjdJgi
-         Rl4Tn4McJnOp7JQNRAR7mFcfcnXOgDpeUYX9JI2JwmDxnKY3SmIHBPK/pv3V5ja2ib+w
-         chaxLhTigyxuVAyjPEahag7SJlioGPAKHZqwxwAxTyvKGTeB/bqEvMtKlaVi7vfqklQN
-         RsPIIkhmc1bzU08Yyv9IBH1GvjhThP4QVqmyRA2xUN3IUybrvjCiGqJNpKsKnkQgMsqp
-         BBiWFnJexP6GPz2pp6xcZvCn3eJWu4aPV2IBu+GjOufqU29RZ1tpokfSRxL3J49cFJ7x
-         3FpQ==
+        bh=I/OJpCCbEdDKRUqtWibckbXRqMlm8k2EYSbWukegLno=;
+        b=kidvnL+eqxXf8GbZi+h+HBwr5c8qBJ/yrHqhYPF7rFz/DmYaPiWhEjw8jDq/cdcVNa
+         EprnggFm4T0uOjVgL4ZvShfO+Tjcwzdo40NwN2jSdpITi92PMX711KB6wSZCeI0pRNFp
+         7qFW1YKkKK59Ss0R+JNfqNZGFid+B/VvOImig0EkozoYrTpQ3NTWfV+q7SixTZ+v+dOX
+         pFMufYJOB3NPqbV5nf9rUxWuRxIzspp1PIoH/n1Bbi3wDUdZIJy94p5oBLoF6+gBNedj
+         9bb5dTk8FmkxeaeEdj0cRfFa94YUzL+QcesrxLo8GyNCSKqwkUuO5ua07q20J5lKLOoM
+         9skA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796758205; x=1797363005;
+        d=1e100.net; s=20260707; t=1796758207; x=1797363007;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=sVEoVCtB8zTPixnqalJhNIroO98Y58wNtw/u2jwtlCc=;
-        b=a9VYqvOfKokg0tonIC4FwTnL3508JdEEY2w+/dVeAOnBOHiWoNEgLjbXC7OlJ6yPQU
-         LbVYE97ev0hrGEHjqiXv3SDesVCNPOJzl+M1xdCmDpaVc+JiBtuIMnZm52Q0HK4LexHe
-         lLQPPzKb9bO8d6b2on+9UJMYOYVhrkLZF/f/RpugbFG6KliCuVIe5UgAHj+OwVQhx502
-         7TKl4ruoR7r4XCDo9d8WhS0mcV8pk+OzvjcVZySyVQv/cOKo3YVMiQ50fGee9dmrTgQV
-         80iCz5bakB9yVW69z9+VBD+9Uw94Bh+5gkfjq0U540TIhiukxyE2Vkyayly2Z23z29FJ
-         mbPA==
-X-Forwarded-Encrypted: i=1; AL+hErFyUTL6I5OyjwIPSp0yEM1gdtqWnnHWq/v+FU1fac4VROVfaH2obXcTJ9eUuCcLJyJt77BsFJ4cHD9gbgF2@vger.kernel.org
-X-Gm-Message-State: AB4q+uG2QHdIuQIu7w6hZegAI+41fyvlAITLZT9yw9QnMdHKTbpxUOjH
-	5lnDFXMzgkK9tOoKt2l52mqzwJD+yYDp+wv3MFrbhkG+mityOkRxihZ8AvoBBpH0sv3hgOJOfev
-	UdqXFL9CSBAKwpmQKdM12d9aho3hBn3UJeoUSTMAhxz73mfyH/eYg67EdtN2+7/P1/CrZ
-X-Gm-Gg: AZFdTZeAK0IF0m92ufkerxdsOQ7e7SmQTbsXoqGyYlhlyAqSYpbh22f3yswzY4GmAld
-	rh6BeSQrbuMnG+vx4kGZH5zS5y+Pgcs5WWJ8x1Puk8HBymEXtkzq7FyI0ZJ3F3DlParee7hbOfF
-	wZEyhi5dOAHSQwBFvahpeN8Ru2pXORc21Bpel+pxqraE1Tc6nqgo0ReSwlJ7quLQjrjmCLMANP+
-	RA8tm5Lw92KOMuB+Be3YLc82fjPJqm55+z9bWp8V9N+Xp+5iwpQqh+tDsj4EwztC+04pvbZoWuc
-	iIpPAY91Tg0bT5IYxIcLcAEMkLi+EL8EzW4Dt933BFzXWCi/0vqEVOIxjXa6muyVtTo83CDsVOj
-	f32aMeitP+Hg4DMhtDSlQY0MduTXMOi9VB7Fbyaoebs0dd37LTiExI3sw
-X-Received: by 2002:a05:6102:418c:b0:7d0:b125:79b2 with SMTP id ada2fe7eead31-7db48ae1788mr217010137.1.1796758204305;
-        Tue, 08 Dec 2026 11:30:04 -0800 (PST)
-X-Received: by 2002:a05:6102:418c:b0:7d0:b125:79b2 with SMTP id ada2fe7eead31-7db48ae1788mr216967137.1.1796758203526;
-        Tue, 08 Dec 2026 11:30:03 -0800 (PST)
+        bh=I/OJpCCbEdDKRUqtWibckbXRqMlm8k2EYSbWukegLno=;
+        b=KAQ/MCTQNwztweZeRnHrP+XKb7/1XcnV1Qbfk9UbpG9G2yuej4/xaWXLjtSXMxaD0F
+         2Nqt+LvfdcVwQSUAvENyw5y2w+JF968rRO7gVqtZMBNg5qCQSanPWBRzMsE3sIIo5AIA
+         NK6QEIDQpsKLDKWIcU4I1/YSqQQGD+gGZW0s+hJMiNunQ87LRL9u7OQ8R2cJP8/+n8r+
+         js3I91OoSQDivhlCvwD1c3jdMQNvp00GXeb4eZ/N6MBU/KaWflR2/f6YRvcWkY1FvoMT
+         neHE+OfRFlUiJQ4XVZ69IOH91PlJRMTTqsrU1iancz0mIX+VR+irinY0ebKgzxJl0qdq
+         55zA==
+X-Forwarded-Encrypted: i=1; AL+hErEKsLsTYJ+YvNNY1seeccTe/Xrc8JGOCFMqLJGZyLhYt6rP+jql1ouPvv2PKOjStrr8vMiQdFdodqopfbRG@vger.kernel.org
+X-Gm-Message-State: AB4q+uE5F8s4jWLm01QcWt0zPYJa0rgUKovbaPgQIVaOAkTu25dwt8xd
+	6rxSw+Ez7GgImKfIMwMGUCaN/hznkLORup0veREdUOA9jEJSRStAWcC3ZkqC3NCapEG4QlPgAdp
+	Z2fTHX31SyY+eF6cICyjiTjQ7DKM3ZwsOFyUuH6fHtsyp3fvSE8NCrOKfbcSWmemIqaFS
+X-Gm-Gg: AZFdTZcHt5oe7SRBwbbR8KCK1okU0CNARd8hSjeb+H8qALSgCEJ5rjACZqbmEx8uoyw
+	TL/bhv3GcoL5Bn7XUFDQbNtd6Nvaf5/qkDl2Pab5bPmoHR3yNjjk9Oky3VMo42AOnuj9iAlkmQ1
+	pGrudUjYvLYE/osO0M72Ai7N5WRC++ch2F5qH/on0O6Fo722I3u2P0nwX+mhkcK3n0tGPe9ANlh
+	R3+sDG33DyjlAbC+4X8PR6hpaFpFoeedIbI45hYYZ67Zt5IeJ7filhzVkShgAIpiPnSXJKxV1a/
+	pwxcLqqE1NoshKhszcqaopmVJPsMunrZ4yVhm1OuE4YWmq7KwHF/5ohy35OP+IjOxrod4MrcBEZ
+	mPj0IGUKX+q9syYKxB3lz2dcdOqQuuoCiULymWKI0dAFU9szBRI2JBs+d
+X-Received: by 2002:a05:6102:5486:b0:7d2:7c63:5a0a with SMTP id ada2fe7eead31-7db49013b4amr152423137.23.1796758207054;
+        Tue, 08 Dec 2026 11:30:07 -0800 (PST)
+X-Received: by 2002:a05:6102:5486:b0:7d2:7c63:5a0a with SMTP id ada2fe7eead31-7db49013b4amr152345137.23.1796758206339;
+        Tue, 08 Dec 2026 11:30:06 -0800 (PST)
 Received: from [127.0.1.1] ([82.77.161.26])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298ad849sm974050f8f.49.2026.12.08.11.30.01
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298ad849sm974050f8f.49.2026.12.08.11.30.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 11:30:02 -0800 (PST)
+        Tue, 08 Dec 2026 11:30:05 -0800 (PST)
 From: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Date: Tue, 08 Dec 2026 21:29:48 +0200
-Subject: [PATCH v3 2/4] platform: arm64: lenovo-thinkpad-t14s: Add Gen 7 EC
- support
+Date: Tue, 08 Dec 2026 21:29:49 +0200
+Subject: [PATCH v3 3/4] arm64: dts: qcom: mahua-lenovo-thinkpad-t14s-gen7:
+ Sort the TLMM states by pin number
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -118,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-t14s-gen7-ec-v3-2-1cd317a26c74@oss.qualcomm.com>
+Message-Id: <20261208-t14s-gen7-ec-v3-3-1cd317a26c74@oss.qualcomm.com>
 References: <20261208-t14s-gen7-ec-v3-0-1cd317a26c74@oss.qualcomm.com>
 In-Reply-To: <20261208-t14s-gen7-ec-v3-0-1cd317a26c74@oss.qualcomm.com>
 To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>,
@@ -132,442 +132,225 @@ To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>,
 Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
         platform-driver-x86@vger.kernel.org, linux-arm-msm@vger.kernel.org,
         Hans de Goede <johannes.goede@oss.qualcomm.com>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
         Abel Vesa <abel.vesa@oss.qualcomm.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=13449;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3992;
  i=abel.vesa@oss.qualcomm.com; h=from:subject:message-id;
- bh=rAQYPVf4gJTI/sKTQ2IA7WTK6/ttW2rM6Xc7F7MXGp0=;
- b=owEBbQKS/ZANAwAKARtfRMkAlRVWAcsmYgBrGFqy78ESnG6e/mnPaxjjhfVPxntWHfBK17GJ8
- 3G/CEruvhCJAjMEAAEKAB0WIQRO8+4RTnqPKsqn0bgbX0TJAJUVVgUCaxhasgAKCRAbX0TJAJUV
- VmBDD/9/O0zbZyKGi77pZAtOHT2Ll5VfxkmYLBEJqFEgicuaLbS3EEy5dlVdBzMfpJP1bcdPKVc
- pem27Xd+k4VQYk6fbcdYDdIlFjjkw8t03RyZLjwXxcBORelSXckzQgTiakA+4E+jmRB/tszw4g7
- UmFFLV9FygkZJSAGmXMhMdTntkVcTix4BP2yJNrTtWX8HOa5GIL8P0thLODXtYJnFeOJy9XotIy
- GC92UggYik4nmO/EUhnpqLGvAw6S0Fyw+u6uwl6RtaZPT/gEXjekO/zDkPJp5odbbNgUF+spzda
- v/4fddCwK9e/b+4Xtzhr+Izrb1soDsNLO1FuZRvpqZx//dULBhGtoPEMYsH0ZjOzCRH5k9N/+TG
- S2C+9I/1oXC3F0d1Xu2iFXbYdep7xTu2hxTZ8oCa5HWZhKAHjQCrJErIQ9itCGSTuPqwLUttYhH
- 2uclw+tp+yJJfS9tgBrcKO8/Vam0MrrgKRtfZktc8Sgk8wJp7GrUwcqlGIICy6sKQXyMXX1RzBy
- VSjd82pOozifu1DJiTX5lAsGcsCRUeEBRFM/GoedOT9MDWlMVxsfSFNIjqO1jjQplFpfDFFg53J
- FItAiqj32lnmJfdj76XBzNck+DUzI5GGFMkVon3dtxc9fH1esOPzNDhPahqlMMotHJKRIRPiOae
- LqIkRn5+moWm6rg==
+ bh=s64uEwsPTfuN78GuhDAkzS+RoNqFFLjbmM91GsC7C2s=;
+ b=owEBbQKS/ZANAwAKARtfRMkAlRVWAcsmYgBrGFqzw3juZh5SJjuFbhxciPKBP9AzJ/5JKHehY
+ 98haCFlyu+JAjMEAAEKAB0WIQRO8+4RTnqPKsqn0bgbX0TJAJUVVgUCaxhaswAKCRAbX0TJAJUV
+ VuD3D/4hsmhA8Px1gK7u9Um2MD30cCCvni58G+Zugo6TsIu1vQ9Aj3NCIbwdsMB07Tb+CFqNZcL
+ 0hjqTdwKgMsVoE7U1A/uf7JhKYtaMsVfl3muXBQ+zqL92qHzC6bCcTjQm87SDPNz1gQ7SLnBOo3
+ GZdY1rzWFIErWgdRDhgSH/2oq5u1Goycs5rqNyi0GZIWitXS/bt1Rc7u25oZ8evHhYvVq/S/6hg
+ ZCUzN3Awd/SpP4ciGY9/c/2YkGa5yBDKvuNDZVx3LJ2Dk1wjsHBaFJWKmyZtxW4XPMEgRgJKvJd
+ cVWgpRmJ76W5clo5uA0cNwptr6lfHNGNf8CbrxfkzKLNTG49nNrlywKogjXve4i36zAYcpmZarU
+ L/RoBFZ5wdGl6JBUNNVqzZDQvzu/jRG3mnswBhCdDb78CgXDR0dhtVTgdQYW0U2MO+i3GYQPl59
+ Xplj9HI5BqZyrBOKkq/w+yUBgSrc/4ks1vNMqZbm3mfwX1GBIeint/Gg2uKp2vAROV/9CwkM3zQ
+ vuVwwJAZ33DcrIvrLSRCMJ+kzkjM2/nj4nnP6xOd/aBjLJnf2CeKd4NySKP2AR30go0NL6APvNN
+ HUku5LvZMHhRJBuh2uThoOYhi8SKTHi+Z47OoNAxBg6ThhkKhWNKOB1MsgyNHm/4al/9y9Q50y5
+ dKayyMBpuAVRpIA==
 X-Developer-Key: i=abel.vesa@oss.qualcomm.com; a=openpgp;
  fpr=6AFF162D57F4223A8770EF5AF7BF214136F41FAE
-X-Proofpoint-GUID: S2D-GUcTtmX0IxbRgTk0RuNt87SWWBgn
-X-Proofpoint-ORIG-GUID: S2D-GUcTtmX0IxbRgTk0RuNt87SWWBgn
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA3MCBTYWx0ZWRfX/9BBut+P9Eck
- KbI7ot8YDqhXJbDnQ+8UJTYMj8L75nti5nUjKnzXMbtRBr+XY0pYBUNVIXBaIQsdsmgX9nyWtfX
- Xdw/+E77K/pCpHNDi7N0xhpnpPhxpovcpCkTd4ofXiX7L2z7azcRyIKBWkh4y81gFcYKnXmOBo1
- yE6kO5e7GMCoR9ZRdan3lbRu5/NLKv5pmjcn1aUotj3/FCL7G3SixhaZ+/qDbO6IgjOY1Uj3PqL
- YI8yB/n3EXJMBe/IuHT6a2pqAm9hR9yW1oO832VZUG9fXmXXhxP6suk/ky7aVaqBoMNUFVRLxZH
- D12vHwgrN0voLVbYa4fWA2e357Tw4c8NB+alhS+MEvnmy8qja//rTtKsC/xAESU4c7Fff45z0jq
- EnYfzh8VBql8LlC8Cmzu7XUQiX7CWkalEGgTD5PjDHu92MI146vAiCjW+n2Luvnoy0+nkziYWLM
- PWyd4zz8pnFETUiowpA==
-X-Authority-Analysis: v=2.4 cv=KIvPn1Fo c=1 sm=1 tr=0 ts=6b185abd cx=c_pps
- a=DUEm7b3gzWu7BqY5nP7+9g==:117 a=SpMlU7X97J/MInrigadoqw==:17
+X-Proofpoint-GUID: rc-EjsFC6RXBISwbK8bSVgtrH7U0RJyt
+X-Authority-Analysis: v=2.4 cv=QaTzLcbv c=1 sm=1 tr=0 ts=6b185ac0 cx=c_pps
+ a=ULNsgckmlI/WJG3HAyAuOQ==:117 a=SpMlU7X97J/MInrigadoqw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=EUspDBNiAAAA:8 a=5lBLOO2joJPd8x9K1PgA:9 a=QEXdDO2ut3YA:10
- a=-aSRE8QhW-JAV6biHavz:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA3MCBTYWx0ZWRfX3t8lLIHIkVl2
- SO2GfXmUXh11rX78/LVVbE132rtGvqv8z+wpVK75G6WRKoblkZIeQXCfBi2B/td/qOibqY0W1m3
- 6ktdBrrSuGja7ZTcgGcChtx7X0e6hlA=
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=EUspDBNiAAAA:8 a=3GbjgAZf74ck63gajBsA:9 a=QEXdDO2ut3YA:10
+ a=1WsBpfsz9X-RYQiigVTh:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA3MCBTYWx0ZWRfX6HUVhL6I5Bw0
+ p1jaMBvvRyNM7PJ41bStG+gCyw4hS4+HSNPWJ/kaPdV/2EL+xaUqXQNg70l0rrTWEIlMACo5Osy
+ YJ+rzgxctx1AHezugkiS/KwgKYvTuCk=
+X-Proofpoint-ORIG-GUID: rc-EjsFC6RXBISwbK8bSVgtrH7U0RJyt
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA3MCBTYWx0ZWRfXyJ90qFcy4oVz
+ SAcuNHrbX+9GF1Bb4Fb9TPDzjhaFyGGYTkW9nnrFy/qy8SSgqeSpWno6KbL+FuHtyq8+ZSorlUX
+ v5VMHrFGxfSUte9i++h2BEy6tFnN/0BloNRjiOGXkhrODi1HlZiFkaWwx2rik1hwJYNTdfdbut2
+ qPVD5cxjsEYV5htOO6tvFD5gR+ci4FoFJt3NMFktjKqC33CnV3LXIg8ZrPj54pDwnQqNfe+okxS
+ Z4fm6F+WiutNh/SR5u9CrWJbtqSBQKCdq/HuUJu9pW9XP1VjeMWpfEyIETflSexhAV3tDxozbSF
+ 8vv0wsKqgy+POZYQJfguhsfyF9IApAqVKphwX1e2Whm3gsyjzvkxG5bsfzeZsNw5MbbK/oRFkR2
+ Ee0SpAqg6o8mp7R+UOmU68ba5s89894YkZG7n7wdBqN0NxGBkT2j9q7WxoFuyWh6oc/TxIkV6iJ
+ JKKviaf/GY73ffE3D1g==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-08_03,2026-12-08_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 adultscore=0 bulkscore=0 suspectscore=0 spamscore=0
- lowpriorityscore=0 malwarescore=0 phishscore=0 clxscore=1015
- priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612080070
+ lowpriorityscore=0 spamscore=0 phishscore=0 bulkscore=0 suspectscore=0
+ priorityscore=1501 adultscore=0 clxscore=1015 impostorscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080070
 
-The embedded controller of the ThinkPad T14s Gen 7 uses the same
-register layout and event codes as the Gen 6 one, but a different set
-of I2C commands. Going by the ACPI EC accessors in the Gen 7 firmware:
+The TLMM pin states of the T14s Gen 7 are ordered by node name, while
+Qualcomm board files order them by the GPIO they configure. Sort them
+by pin number so that new states have an obvious place to go.
 
-  - register read:  write {0x80, reg}, then write {0x80} + read 1 byte
-  - register write: write {0x81, reg, val}
-  - event read:     write {0x84, 0x00}, then write {0x84} + read 1 byte
+No functional change.
 
-With the Gen 6 commands the EC never reports any event and the LED
-and keyboard backlight accesses have no effect.
-
-Describe the bus accessors and event read per variant and add one for
-the Gen 7. The multi-message Gen 7 reads are done with the I2C bus
-locked, as the Gen 6 ones already are.
-
-Besides the protocol, the Gen 7 differs in a few other places:
-
-  - there is no second keyboard backlight register and, when cycled
-    with Fn+Space, the keyboard backlight also reports level 3;
-  - the mic mute LED is a generic LED (id 0x0e) instead of a bit in the
-    audio register;
-  - Fn+F12 reports its own event code (0x19);
-  - suspend is signalled through bit 5 of register 0xcf instead of the
-    Gen 6 modern standby register, and the firmware makes the power and
-    lid logo LEDs glow while suspended;
-  - a few hotkeys which already come in through the I2C-HID keyboard
-    (volume, mute and some Fn+Fxx combinations) also raise an EC event,
-    and the firmware reports some status events nobody acts upon.
-
-Handle those differences and treat the Gen 7 only events as known ones,
-ignoring the duplicate hotkey events.
-
-Co-developed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Signed-off-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Tested-by: Hans de Goede <johannes.goede@oss.qualcomm.com> # T14s gen 6 and T14s gen 7
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Signed-off-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
 ---
- drivers/platform/arm64/lenovo-thinkpad-t14s.c | 197 ++++++++++++++++++++++++--
- 1 file changed, 186 insertions(+), 11 deletions(-)
+ .../qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts   | 106 ++++++++++-----------
+ 1 file changed, 53 insertions(+), 53 deletions(-)
 
-diff --git a/drivers/platform/arm64/lenovo-thinkpad-t14s.c b/drivers/platform/arm64/lenovo-thinkpad-t14s.c
-index a291daba0577..8dca04a4e2c6 100644
---- a/drivers/platform/arm64/lenovo-thinkpad-t14s.c
-+++ b/drivers/platform/arm64/lenovo-thinkpad-t14s.c
-@@ -17,7 +17,9 @@
- #include <linux/interrupt.h>
- #include <linux/leds.h>
- #include <linux/lockdep.h>
-+#include <linux/minmax.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/regmap.h>
- #include <linux/slab.h>
- #include <linux/pm.h>
-@@ -26,8 +28,20 @@
- #define T14S_EC_CMD_ECWR	0x03
- #define T14S_EC_CMD_EVT		0xf0
+diff --git a/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts b/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts
+index b03b74ffcef9..c4b4eddf5e4e 100644
+--- a/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts
++++ b/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts
+@@ -866,6 +866,12 @@ &tlmm {
+ 			       <44 4>,  /* TPM */
+ 			       <139 1>; /* TZ trigger */
  
-+/*
-+ * The Gen 7 (Snapdragon X2) EC uses a different command set over I2C, as
-+ * described by the ACPI EC accessors in its firmware (RDEC, WREC, QEVT).
-+ */
-+#define T14S_GEN7_EC_CMD_RD	0x80
-+#define T14S_GEN7_EC_CMD_WR	0x81
-+#define T14S_GEN7_EC_CMD_EVT	0x84
-+#define T14S_GEN7_EC_LED_MIC_MUTE	0x0e
-+
- #define T14S_EC_REG_LED				0x0c
- #define T14S_EC_REG_KBD_BL1			0x0d
-+#define T14S_EC_REG_MODERN_STANDBY_GEN7		0xcf
-+/* Gen 7 DSDT sets this bit on Windows modern standby entry */
-+#define T14S_EC_MODERN_STANDBY_GEN7_ESLS	BIT(5)
- #define T14S_EC_REG_MODERN_STANDBY		0xe0
- #define T14S_EC_MODERN_STANDBY_ENTRY		BIT(1)
- #define T14S_EC_MODERN_STANDBY_EXIT		BIT(0)
-@@ -41,6 +55,7 @@
- #define T14S_EC_EVT_NONE			0x00
- #define T14S_EC_EVT_KEY_FN_4			0x13
- #define T14S_EC_EVT_KEY_FN_F7			0x16
-+#define T14S_EC_EVT_KEY_FN_F12_GEN7		0x19
- #define T14S_EC_EVT_KEY_FN_SPACE		0x1f
- #define T14S_EC_EVT_KEY_TP_DOUBLE_TAP		0x20
- #define T14S_EC_EVT_AC_CONNECTED		0x26
-@@ -67,6 +82,18 @@
- #define T14S_EC_EVT_KEY_FN_F11			0x7a
- #define T14S_EC_EVT_KEY_FN_G			0x7e
- 
-+/* Gen 7 only */
-+#define T14S_GEN7_EC_EVT_HKEY_1010		0x14
-+#define T14S_GEN7_EC_EVT_HKEY_1011		0x15
-+#define T14S_GEN7_EC_EVT_HKEY_1017		0x1c
-+#define T14S_GEN7_EC_EVT_STATUS_35		0x35
-+#define T14S_GEN7_EC_EVT_DYTC			0x3c
-+#define T14S_GEN7_EC_EVT_STATUS_40		0x40
-+#define T14S_GEN7_EC_EVT_STATUS_4B		0x4b
-+#define T14S_GEN7_EC_EVT_STATUS_4E		0x4e
-+#define T14S_GEN7_EC_EVT_HKEY_1016		0x76
-+#define T14S_GEN7_EC_EVT_HKEY_1015		0x7b
-+
- /* Hardware LED blink rate is 1 Hz (500ms off, 500ms on) */
- #define T14S_EC_BLINK_RATE_ON_OFF_MS		500
- 
-@@ -83,6 +110,7 @@
- enum t14s_ec_led_status_t {
- 	T14S_EC_LED_OFF =	0x00,
- 	T14S_EC_LED_ON =	0x80,
-+	T14S_EC_LED_GLOW =	0xa0, /* Gen 7 only, only works for power and lid LEDs */
- 	T14S_EC_LED_BLINK =	0xc0,
- };
- 
-@@ -93,9 +121,18 @@ struct t14s_ec_led_classdev {
- 	struct t14s_ec *ec;
- };
- 
-+struct t14s_ec;
-+
-+struct t14s_ec_variant {
-+	const struct regmap_bus *regmap_bus;
-+	int (*read_evt)(struct t14s_ec *ec, u8 *val);
-+};
-+
- struct t14s_ec {
- 	struct regmap *regmap;
- 	struct device *dev;
-+	const struct t14s_ec_variant *variant;
-+	enum led_brightness mic_mute_cache;
- 	struct t14s_ec_led_classdev led_pwr_btn;
- 	struct t14s_ec_led_classdev led_chrg_orange;
- 	struct t14s_ec_led_classdev led_chrg_white;
-@@ -206,6 +243,85 @@ static int t14s_ec_read_evt(struct t14s_ec *ec, u8 *val)
- 	return ret;
- }
- 
-+static int t14s_gen7_ec_cmd_read(struct t14s_ec *ec, u8 cmd, u8 arg, u8 *val)
-+{
-+	struct i2c_client *client = to_i2c_client(ec->dev);
-+	u8 req[2] = { cmd, arg };
-+	struct i2c_msg msgs[2] = {
-+		{ .addr = client->addr, .flags = 0, .len = 2, .buf = &req[0] },
-+		{ .addr = client->addr, .flags = I2C_M_RD, .len = 1, .buf = val },
++	tpad_default: tpad-default-state {
++		pins = "gpio3";
++		function = "gpio";
++		bias-disable;
 +	};
-+	int ret;
 +
-+	i2c_lock_bus(client->adapter, I2C_LOCK_SEGMENT);
-+
-+	/* Send cmd + arg */
-+	ret = __i2c_transfer(client->adapter, msgs, 1);
-+	if (ret < 0)
-+		goto out;
-+
-+	/* Resend the cmd byte + read the value */
-+	msgs[0].len = 1;
-+	ret = __i2c_transfer(client->adapter, msgs, 2);
-+	if (ret < 0)
-+		goto out;
-+
-+	ret = ret == 2 ? 0 : -EIO;
-+out:
-+	i2c_unlock_bus(client->adapter, I2C_LOCK_SEGMENT);
-+	return ret;
-+}
-+
-+static int t14s_gen7_ec_write(void *context, unsigned int reg,
-+			      unsigned int val)
-+{
-+	struct t14s_ec *ec = context;
-+	struct i2c_client *client = to_i2c_client(ec->dev);
-+	u8 buf[3] = { T14S_GEN7_EC_CMD_WR, reg, val };
-+	int ret;
-+
-+	ret = i2c_master_send(client, buf, sizeof(buf));
-+	if (ret < 0)
-+		return ret;
-+
-+	return 0;
-+}
-+
-+static int t14s_gen7_ec_read(void *context, unsigned int reg,
-+			     unsigned int *val)
-+{
-+	struct t14s_ec *ec = context;
-+	u8 result;
-+	int ret;
-+
-+	ret = t14s_gen7_ec_cmd_read(ec, T14S_GEN7_EC_CMD_RD, reg, &result);
-+	if (ret)
-+		return ret;
-+
-+	*val = result;
-+	return 0;
-+}
-+
-+static const struct regmap_bus t14s_gen7_ec_regmap_bus = {
-+	.reg_write = t14s_gen7_ec_write,
-+	.reg_read = t14s_gen7_ec_read,
-+};
-+
-+static int t14s_gen7_ec_read_evt(struct t14s_ec *ec, u8 *val)
-+{
-+	return t14s_gen7_ec_cmd_read(ec, T14S_GEN7_EC_CMD_EVT, 0x00, val);
-+}
-+
-+static const struct t14s_ec_variant t14s_ec_variant = {
-+	.regmap_bus = &t14s_ec_regmap_bus,
-+	.read_evt = t14s_ec_read_evt,
-+};
-+
-+static const struct t14s_ec_variant t14s_gen7_ec_variant = {
-+	.regmap_bus = &t14s_gen7_ec_regmap_bus,
-+	.read_evt = t14s_gen7_ec_read_evt,
-+};
-+
- static void t14s_ec_write_sequence(struct t14s_ec *ec, u8 reg, u8 val, u8 cnt)
- {
- 	int i;
-@@ -318,6 +434,9 @@ static int t14s_kbd_bl_set(struct led_classdev *led_cdev,
- 	if (ret < 0)
- 		return ret;
+ 	edp_bl_en: edp-bl-en-state {
+ 		pins = "gpio18";
+ 		function = "gpio";
+@@ -880,6 +886,12 @@ edp_bl_reg_en: edp-bl-reg-en-state {
+ 		bias-disable;
+ 	};
  
-+	if (ec->variant == &t14s_gen7_ec_variant)
-+		return 0;
++	kybd_default: kybd-default-state {
++		pins = "gpio67";
++		function = "gpio";
++		bias-disable;
++	};
 +
- 	val = FIELD_PREP(T14S_EC_KBD_BL2_MASK, brightness);
- 	ret = regmap_update_bits(ec->regmap, T14S_EC_REG_KBD_BL2,
- 				 T14S_EC_KBD_BL2_MASK, val);
-@@ -338,7 +457,11 @@ static enum led_brightness t14s_kbd_bl_get(struct led_classdev *led_cdev)
- 	if (ret < 0)
- 		return ret;
+ 	edp_reg_en: edp-reg-en-state {
+ 		pins = "gpio70";
+ 		function = "gpio";
+@@ -887,24 +899,32 @@ edp_reg_en: edp-reg-en-state {
+ 		bias-disable;
+ 	};
  
--	return FIELD_GET(T14S_EC_KBD_BL1_MASK, val);
-+	/*
-+	 * When cycled with Fn+Space, the Gen 7 EC also uses 3 for the high
-+	 * level, which looks the same as 2.
-+	 */
-+	return min(FIELD_GET(T14S_EC_KBD_BL1_MASK, val), 2);
- }
- 
- static void t14s_kbd_bl_update(struct t14s_ec *ec)
-@@ -383,7 +506,10 @@ static enum led_brightness t14s_mic_mute_led_get(struct led_classdev *led_cdev)
- 	struct t14s_ec *ec = container_of(led_cdev, struct t14s_ec,
- 					  led_mic_mute);
- 
--	return t14s_audio_led_get(ec, T14S_EC_MIC_MUTE_LED);
-+	if (ec->variant == &t14s_ec_variant)
-+		return t14s_audio_led_get(ec, T14S_EC_MIC_MUTE_LED);
++	hall_int_n_default: hall-int-n-state {
++		pins = "gpio92";
++		function = "gpio";
++		bias-disable;
++	};
 +
-+	return ec->mic_mute_cache;
- }
- 
- static int t14s_mic_mute_led_set(struct led_classdev *led_cdev,
-@@ -391,8 +517,19 @@ static int t14s_mic_mute_led_set(struct led_classdev *led_cdev,
- {
- 	struct t14s_ec *ec = container_of(led_cdev, struct t14s_ec,
- 					  led_mic_mute);
-+	int ret;
- 
--	return t14s_audio_led_set(ec, T14S_EC_MIC_MUTE_LED, brightness);
-+	if (ec->variant == &t14s_ec_variant)
-+		return t14s_audio_led_set(ec, T14S_EC_MIC_MUTE_LED, brightness);
++	wcn_sw_en: wcn-sw-en-state {
++		pins = "gpio94";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-disable;
++	};
 +
-+	ret = regmap_write(ec->regmap, T14S_EC_REG_LED,
-+			   T14S_GEN7_EC_LED_MIC_MUTE |
-+			   (brightness ? T14S_EC_LED_ON : T14S_EC_LED_OFF));
-+	if (ret < 0)
-+		return ret;
++	wcn_wlan_bt_en: wcn-wlan-bt-en-state {
++		pins = "gpio116", "gpio117";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-disable;
++	};
 +
-+	ec->mic_mute_cache = brightness ? LED_ON : LED_OFF;
-+	return 0;
- }
+ 	edp0_hpd_default: edp0-hpd-default-state {
+ 		pins = "gpio119";
+ 		function = "edp0_hot";
+ 		bias-disable;
+ 	};
  
- static enum led_brightness t14s_spk_mute_led_get(struct led_classdev *led_cdev)
-@@ -444,6 +581,7 @@ static const struct key_entry t14s_keymap[] = {
- 	T14S_EC_KEY_ENTRY(FN_F10, KEY_SELECTIVE_SCREENSHOT),
- 	T14S_EC_KEY_ENTRY(FN_F11, KEY_LINK_PHONE),
- 	T14S_EC_KEY_ENTRY(FN_F12, KEY_BOOKMARKS),
-+	T14S_EC_KEY_ENTRY(FN_F12_GEN7, KEY_BOOKMARKS),
- 	T14S_EC_KEY_ENTRY(FN_SPACE, KEY_KBDILLUMTOGGLE),
- 	T14S_EC_KEY_ENTRY(FN_ESC, KEY_FN_ESC),
- 	T14S_EC_KEY_ENTRY(FN_TAB, KEY_ZOOM),
-@@ -478,7 +616,7 @@ static irqreturn_t t14s_ec_irq_handler(int irq, void *data)
- 	int ret;
- 	u8 val;
+-	hall_int_n_default: hall-int-n-state {
+-		pins = "gpio92";
+-		function = "gpio";
+-		bias-disable;
+-	};
+-
+-	kybd_default: kybd-default-state {
+-		pins = "gpio67";
+-		function = "gpio";
+-		bias-disable;
+-	};
+-
+ 	hdmi_hpd_default: hdmi-hpd-default-state {
+ 		pins = "gpio126";
+ 		function = "usb2_dp";
+@@ -934,29 +954,6 @@ wake-n-pins {
+ 		};
+ 	};
  
--	ret = t14s_ec_read_evt(ec, &val);
-+	ret = ec->variant->read_evt(ec, &val);
- 	if (ret < 0) {
- 		dev_err(ec->dev, "Failed to read event\n");
- 		return IRQ_HANDLED;
-@@ -501,6 +639,7 @@ static irqreturn_t t14s_ec_irq_handler(int irq, void *data)
- 	case T14S_EC_EVT_KEY_FN_4:
- 	case T14S_EC_EVT_KEY_FN_F8:
- 	case T14S_EC_EVT_KEY_FN_F12:
-+	case T14S_EC_EVT_KEY_FN_F12_GEN7:
- 	case T14S_EC_EVT_KEY_FN_TAB:
- 	case T14S_EC_EVT_KEY_FN_F10:
- 	case T14S_EC_EVT_KEY_FN_N:
-@@ -553,6 +692,23 @@ static irqreturn_t t14s_ec_irq_handler(int irq, void *data)
- 	case T14S_EC_EVT_KEY_FN_D:
- 		dev_dbg(ec->dev, "FN + D - toggle privacy guard mode\n");
- 		break;
-+	case T14S_GEN7_EC_EVT_DYTC:
-+	/*
-+	 * Keys which send an EC event which the DSDT maps to a HKEY, which
-+	 * also send a key-press over I2C-HID, so ignore the EC event.
-+	 */
-+	case T14S_GEN7_EC_EVT_HKEY_1010:
-+	case T14S_GEN7_EC_EVT_HKEY_1011:
-+	case T14S_GEN7_EC_EVT_HKEY_1015:
-+	case T14S_GEN7_EC_EVT_HKEY_1016:
-+	case T14S_GEN7_EC_EVT_HKEY_1017:
-+	/* Status events the Gen 7 firmware does not act upon either */
-+	case T14S_GEN7_EC_EVT_STATUS_35:
-+	case T14S_GEN7_EC_EVT_STATUS_40:
-+	case T14S_GEN7_EC_EVT_STATUS_4B:
-+	case T14S_GEN7_EC_EVT_STATUS_4E:
-+		dev_dbg(ec->dev, "EC event 0x%02x\n", val);
-+		break;
- 	default:
- 		dev_info(ec->dev, "Unknown EC event: 0x%02x\n", val);
- 		break;
-@@ -572,9 +728,13 @@ static int t14s_ec_probe(struct i2c_client *client)
- 		return -ENOMEM;
+-	pcie5_default: pcie5-default-state {
+-		clkreq-n-pins {
+-			pins = "gpio153";
+-			function = "pcie5_clk_req_n";
+-			drive-strength = <2>;
+-			bias-pull-up;
+-		};
+-
+-		perst-n-pins {
+-			pins = "gpio152";
+-			function = "gpio";
+-			drive-strength = <2>;
+-			bias-disable;
+-		};
+-
+-		wake-n-pins {
+-			pins = "gpio154";
+-			function = "gpio";
+-			drive-strength = <2>;
+-			bias-pull-up;
+-		};
+-	};
+-
+ 	pcie6_default: pcie6-default-state {
+ 		clkreq-n-pins {
+ 			pins = "gpio150";
+@@ -980,10 +977,27 @@ wake-n-pins {
+ 		};
+ 	};
  
- 	ec->dev = dev;
-+	ec->variant = i2c_get_match_data(client);
-+	if (!ec->variant)
-+		ec->variant = &t14s_ec_variant;
+-	tpad_default: tpad-default-state {
+-		pins = "gpio3";
+-		function = "gpio";
+-		bias-disable;
++	pcie5_default: pcie5-default-state {
++		clkreq-n-pins {
++			pins = "gpio153";
++			function = "pcie5_clk_req_n";
++			drive-strength = <2>;
++			bias-pull-up;
++		};
 +
- 	i2c_set_clientdata(client, ec);
++		perst-n-pins {
++			pins = "gpio152";
++			function = "gpio";
++			drive-strength = <2>;
++			bias-disable;
++		};
++
++		wake-n-pins {
++			pins = "gpio154";
++			function = "gpio";
++			drive-strength = <2>;
++			bias-pull-up;
++		};
+ 	};
  
--	ec->regmap = devm_regmap_init(dev, &t14s_ec_regmap_bus,
-+	ec->regmap = devm_regmap_init(dev, ec->variant->regmap_bus,
- 				      ec, &t14s_ec_regmap_config);
- 	if (IS_ERR(ec->regmap))
- 		return dev_err_probe(dev, PTR_ERR(ec->regmap),
-@@ -624,8 +784,15 @@ static int t14s_ec_suspend(struct device *dev)
+ 	wcd_default: wcd-reset-n-active-state {
+@@ -994,20 +1008,6 @@ wcd_default: wcd-reset-n-active-state {
+ 		output-low;
+ 	};
  
- 	led_classdev_suspend(&ec->kbd_backlight);
- 
--	t14s_ec_write_sequence(ec, T14S_EC_REG_MODERN_STANDBY,
--			       T14S_EC_MODERN_STANDBY_ENTRY, 3);
-+	if (ec->variant == &t14s_ec_variant) {
-+		t14s_ec_write_sequence(ec, T14S_EC_REG_MODERN_STANDBY,
-+				       T14S_EC_MODERN_STANDBY_ENTRY, 3);
-+	} else {
-+		regmap_assign_bits(ec->regmap, T14S_EC_REG_MODERN_STANDBY_GEN7,
-+				   T14S_EC_MODERN_STANDBY_GEN7_ESLS, 1);
-+		t14s_led_set_status(ec, &ec->led_pwr_btn, T14S_EC_LED_GLOW);
-+		t14s_led_set_status(ec, &ec->led_lid_logo_dot, T14S_EC_LED_GLOW);
-+	}
- 
- 	return 0;
- }
-@@ -634,8 +801,15 @@ static int t14s_ec_resume(struct device *dev)
- {
- 	struct t14s_ec *ec = dev_get_drvdata(dev);
- 
--	t14s_ec_write_sequence(ec, T14S_EC_REG_MODERN_STANDBY,
--			       T14S_EC_MODERN_STANDBY_EXIT, 3);
-+	if (ec->variant == &t14s_ec_variant) {
-+		t14s_ec_write_sequence(ec, T14S_EC_REG_MODERN_STANDBY,
-+				       T14S_EC_MODERN_STANDBY_EXIT, 3);
-+	} else {
-+		regmap_assign_bits(ec->regmap, T14S_EC_REG_MODERN_STANDBY_GEN7,
-+				   T14S_EC_MODERN_STANDBY_GEN7_ESLS, 0);
-+		t14s_led_set_status(ec, &ec->led_pwr_btn, T14S_EC_LED_ON);
-+		t14s_led_set_status(ec, &ec->led_lid_logo_dot, T14S_EC_LED_ON);
-+	}
- 
- 	led_classdev_resume(&ec->kbd_backlight);
- 
-@@ -645,13 +819,14 @@ static int t14s_ec_resume(struct device *dev)
- }
- 
- static const struct of_device_id t14s_ec_of_match[] = {
--	{ .compatible = "lenovo,thinkpad-t14s-ec" },
-+	{ .compatible = "lenovo,thinkpad-t14s-ec", .data = &t14s_ec_variant },
-+	{ .compatible = "lenovo,thinkpad-t14s-gen7-ec", .data = &t14s_gen7_ec_variant },
- 	{}
- };
- MODULE_DEVICE_TABLE(of, t14s_ec_of_match);
- 
- static const struct i2c_device_id t14s_ec_i2c_id_table[] = {
--	{ .name = "thinkpad-t14s-ec" },
-+	{ .name = "thinkpad-t14s-ec", .driver_data = (kernel_ulong_t)&t14s_ec_variant },
- 	{ }
- };
- MODULE_DEVICE_TABLE(i2c, t14s_ec_i2c_id_table);
+-	wcn_wlan_bt_en: wcn-wlan-bt-en-state {
+-		pins = "gpio116", "gpio117";
+-		function = "gpio";
+-		drive-strength = <2>;
+-		bias-disable;
+-	};
+-
+-	wcn_sw_en: wcn-sw-en-state {
+-		pins = "gpio94";
+-		function = "gpio";
+-		drive-strength = <2>;
+-		bias-disable;
+-	};
+-
+ 	wwan_reg_en: wwan-reg-en-state {
+ 		pins = "gpio246";
+ 		function = "gpio";
 
 -- 
 2.54.0
