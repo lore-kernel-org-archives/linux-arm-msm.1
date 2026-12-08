@@ -1,61 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796753300;
-	b=Dyazu7+Zbb69ffVcfEiCQhz+GizbsoIbjEgnOj0ONxZhjq6PBFM9Ap5i/fqF71+p2qi4
-	 qH4ErBgfveWZjsPovuOL7ABHylfdHhhDekL6ryOcv7nW3VAYaQL2w9Bayvl6OaVMTTNXt
-	 xgI7/VPFWdPo+1QZCs4zq9UiOWiscmlnGAJy7JXzyfp8kLcsRxCcJrSOO5Mw6muu0rDJA
-	 RL7pBnzNRfrUnmwzCkrypdWQZSC2mbUUBuZKcjMzmzrEsutawsT7npQUNlFHjpRF3Gm+h
-	 u9dyfnqCRwTrq1WeJjAQh3EWB8OHpz8W/F0GQKtqmMWfFLlkWrpecyxtmbJE9tLEWUg==
+	t=1796754316;
+	b=wrSqlmQCh1xBajqEAymDwlCCKKNWIvyDXJEBLnB4fsLrPBmywLWRdvno475/TNLWQTet
+	 bRngDxtFn6r+ho8XzXJ3DzBRyQ17Zww7En56a6yAxYl5nccnkb2446g+l7JGu+O+I+TVh
+	 xS5z5Mzni5tDs4Otqn2lhhFUClVni5jn3QVv2pX+uhMjbBEdkTG+pRkrDqZ+qcIk1DYN0
+	 wR0pdOq7ogBcwHMw0auGD1EACaTsvHRG0KxcWRsTxlDYsHoFSzYEWMow0N5vNFfV8iEq2
+	 tw3Y9+m6GRkPomZVg+fVFqNDVUgedK3eanVas5U9KLO+RK8Co2WwIB7QOJ7eLeIorBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796753300;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=CBQw+mv3zi6VnlMWRX5GK+FjCszTfTao8nijtKfY0Ms=;
-	b=PgCv1ajJecoSqA/gJpPL7cOzr3DH/3rONv4YvioxZsEODD8kqSN6M5iFQJKrvhkecuaw
-	 6SQ678ziwldBvfjse1vfBP5Q5M3pKTt8VZZhI6KFtbyaQMxkSnXdss9zdG2I2qvHwxp9s
-	 8iEBKblyorrQZaSsnluB0rez9fIISOMecr4HDfxIM0RN0cSS2EdYpbwtaW7lV2IZeNQ1R
-	 3cwkDTtWxdxNRIWmONIpUiAgLOQAZNph12E4RtBX9j6yC3Rasz96gyUqrJmh7J3SDmsTn
-	 sB6dTgKQcRbHKfgmNiHgu8+UpT5zIs0q9Gbj/mJtgIAiiak9WBYBObQH4WJkQISVbLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796754316;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=S0iYqrY7cJcEEmp0HxKkI78n8Xbz/REmb8z1E63q7jI=;
+	b=J2Jaf2N6eVqCK5HzZxnJ+Bp73/OphzzrUr4Gik7W5NXrh5XJkPe6C+O+/HSEfcVmwVtD
+	 JOODHWYCP6i1G1VM7q3mhVg4ic2eZLGy8LkwyWRyczJuwIvaLH6M0F+QvLVACGo/He9P7
+	 F5Fe9yv2Kmn9BWhpOS/vuDl0+ZNxN2tVu3wj6WBaDLk7z4xwU+I1ioy1XGIJfWdV13t6L
+	 6j3sy6HzBPKvhMjEfKElidYUn56hEf/LIOgw8rR7ZPXL5tGakAS/bif7nQpR444YQ/j67
+	 +pqJr6VqlpNPgrgvjIa1iKV5HabpPTxT9xpNd4qcepOSY3fcELwENmmSd2hy9kWvIlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K8o8P6tM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=i+kcRR6B;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E6D8606A31D;
-	Tue,  8 Dec 2026 18:08:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F5EA606A697
+	for <linux-arm-msm@vger.kernel.org>; Tue,  8 Dec 2026 18:25:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F5EA606A697
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K8o8P6tM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D5051F0092B;
-	Tue,  8 Dec 2026 18:08:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796753300;
-	bh=CBQw+mv3zi6VnlMWRX5GK+FjCszTfTao8nijtKfY0Ms=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=K8o8P6tMdsGMdcldof5x8rKi6K1tbwGhaLCkw1ZSsfoiGfMNzb5RJqOx+xsHxz9Ub
-	 4wp0zwnrXxK3rc78WBbYUv1lZOoB6ddRB0TQpyNa5LO3faK7CC+EYelBTgmtORf9sH
-	 23HjRzosoAMAeDvp3/cWxzIJ4UN280f6zvuf81J/dpz77NuuYhYnYtxiYt7P+V6Dm3
-	 zgGiv6kfGZYyeIHJSDu/Pvn3DVN3gx6GAs9vgN1jFY626ExjmzjbXXXRWhP92F6xfc
-	 xaiR7vu9SjE3+OKYV0C7V6lrFMYF9tiu5RLY6EUL/p4NiA7lBiR0pZlScDzLAp0fgF
-	 +AaK02V3gXn3w==
-Date: Tue, 8 Dec 2026 18:08:16 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
-Cc: Lee Jones <lee@kernel.org>, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andriy.shevchenko@intel.com>, David Lechner
- <dlechner@baylibre.com>, linux-arm-msm@vger.kernel.org,
- linux-iio@vger.kernel.org
-Subject: Re: [PATCH v3 2/3] iio: adc: qcom-spmi-adc5-gen3: Reject empty reg
- property in probe
-Message-ID: <20261208180816.42e98b08@jic23-hlaptop>
-In-Reply-To: <2f8d8810-5bbd-4f88-8619-340877a10f41@oss.qualcomm.com>
-References: <cover.1796242847.git.lee@kernel.org>
-	<d9bad47b19f3a0401f3a9c460b385321b711686a.1796242847.git.lee@kernel.org>
-	<2f8d8810-5bbd-4f88-8619-340877a10f41@oss.qualcomm.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=i+kcRR6B
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id A2B371A19D0;
+	Tue,  8 Dec 2026 18:25:12 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 70F9660259;
+	Tue,  8 Dec 2026 18:25:12 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id DF19111ED0085;
+	Tue, 08 Dec 2026 19:24:55 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796754306; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=S0iYqrY7cJcEEmp0HxKkI78n8Xbz/REmb8z1E63q7jI=;
+	b=i+kcRR6BKvQkjdj4rCEP6VJOiis/onKs2U+l4/4tOWwkOklIRR2uvNpVThQImV58zv+Z8n
+	vLrZtoxqdg39vQNY9t/M8bfBe5ERb27YI2jcHuN6JpZoOBGInHI99qf2psjzgcc4X/Date
+	URMsAh82cf3urAElrHxUJCptLptEJbV5qA1m0u7H1cHQdUzaPLDtRib1nZnQcHgU2mCjWA
+	5PbNlHdSWzpVvZY50JxXVpp882hoJDYoXL7Stl+o7Tb4FqOPl9HtMkoP5bADB8T6UhDerT
+	f3yUan+4B2ow91nJ0+UPex2FY8MyVzvhTpnTTHp7LlE9L9j4Br2nS17tq3QkSQ==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Lee Jones <lee@kernel.org>
+Cc: Jacky Huang <ychuang3@nuvoton.com>,  Shan-Chun Hung
+ <schung@nuvoton.com>,  linux-arm-kernel@lists.infradead.org,
+  linux-kernel@vger.kernel.org,  Abhishek Sahu <absahu@codeaurora.org>,
+  Andy Gross <agross@codeaurora.org>,  Archit Taneja
+ <architt@codeaurora.org>,  Artem Bityutskiy
+ <artem.bityutskiy@linux.intel.com>,  Bastian Hecht
+ <hechtb@googlemail.com>,  Boris Brezillon <bbrezillon@kernel.org>,  Brian
+ Norris <computersforpeace@gmail.com>,  David Woodhouse
+ <David.Woodhouse@intel.com>,  Gabor Juhos <j4g8y7@gmail.com>,  Guennadi
+ Liakhovetski <g.liakhovetski@gmx.de>,  Harvey Hunt
+ <harveyhuntnexus@gmail.com>,  Hui-Ping Chen <hpchen0nvt@gmail.com>,  Kees
+ Cook <kees+treewide@kernel.org>,  linux-arm-msm@vger.kernel.org,
+  linux-mips@vger.kernel.org,  linux-mtd@lists.infradead.org,  Manivannan
+ Sadhasivam <mani@kernel.org>,  Md Sadre Alam <quic_mdalam@quicinc.com>,
+  Paul Cercueil <paul@crapouillou.net>,  Richard Weinberger
+ <richard@nod.at>,  Stephen Boyd <sboyd@codeaurora.org>,  Vignesh
+ Raghavendra <vigneshr@ti.com>,  Vipin Kumar <vipin.kumar@st.com>,  Viresh
+ Kumar <vireshk@kernel.org>
+Subject: Re: [PATCH 00/10] mtd: nand: Fix 10 critical and high bugs across
+ NAND drivers
+In-Reply-To: <20261208140620.GW12361@kernel.org> (Lee Jones's message of "Tue,
+	8 Dec 2026 14:06:20 +0000")
+References: <20261207133948.3527519-1-lee@kernel.org>
+	<87se086p5y.fsf@bootlin.com> <20261208140620.GW12361@kernel.org>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Tue, 08 Dec 2026 19:24:54 +0100
+Message-ID: <87bj6v7hqh.fsf@bootlin.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -65,34 +89,36 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Tue, 8 Dec 2026 14:26:58 +0530
-Jishnu Prakash <jishnu.prakash@oss.qualcomm.com> wrote:
+On 08/12/2026 at 14:06:20 GMT, Lee Jones <lee@kernel.org> wrote:
 
-> On 12/3/2026 1:51 AM, Lee Jones wrote:
-> > If a firmware node supplies an empty reg property,
-> > device_property_count_u32() returns 0, which passes the negative error
-> > check in adc5_gen3_probe() and leaves num_sdams set to 0.  Subsequent
-> > zero-length allocations return ZERO_SIZE_PTR, which is then dereferenced
-> > when requesting the VADC SDAM interrupt, and num_sdams * 8 - 1 wraps in
-> > unsigned comparisons when counting TM channels.
-> > 
-> > Return -ENOENT when device_property_count_u32() reports zero elements.
-> >   
-> 
-> Reviewed-by: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
-Applied 1 and 2 to the togreg branch of iio.git given we are late in the cycle.
-That should mean these go upstream in the coming merge window.
+> On Tue, 08 Dec 2026, Miquel Raynal wrote:
+>
+>> Hi Lee,
+>>=20
+>> On 07/12/2026 at 13:38:53 GMT, Lee Jones <lee@kernel.org> wrote:
+>>=20
+>> > These issues were reported by Sashiko.
+>> >
+>> > This series addresses ten critical and high issues across Ingenic,
+>> > Qualcomm, QPIC, Renesas FLCTL, FSMC, and Nuvoton MA35D1 NAND drivers,
+>> > grouped by driver.  The fixes cover ECC register offsets, return codes,
+>> > and buffer bounds, raw read and bad-block error handling, command
+>> > descriptor validation, DMA completion and unmap paths, and per-chip
+>> > subpage buffer allocation.
+>>=20
+>> Thanks for addressing those. I believe patches 2, 4, 5, 7, 8 are fine
+>> (at least), there is a bit of rework required on the others so I'll let
+>> you set up a v2 for that.
+>
+> Would you like me to submit the whole set again, or just the reworked one=
+s?
 
-> 
-> > Fixes: baff45179e90 ("iio: adc: Add support for QCOM PMIC5 Gen3 ADC")
-> > Closes: https://sashiko.dev/#/bug/linux-d8ad5868-82f5-4c97-bc67-84ceebb10a1a
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Lee Jones <lee@kernel.org>
-> > ---
-> > 
-> >    
-> 
+I haven't picked up any of those patches yet, so please resend the whole
+series.
 
+Thanks,
+Miqu=C3=A8l
