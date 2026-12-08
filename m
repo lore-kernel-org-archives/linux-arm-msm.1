@@ -1,69 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.59
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796710897;
-	b=em3veK8R49TTlhwNOERXaw4/ECmZNReUWDhXI0070QWh/RBMzuRWRMe5EvPvvBglWnKv
-	 AUtSSPk3bjqBndrOGH99Sc307MaOAxDBhAx41PsKYSFVBGPS6/rAbIocP25W8CTFzGQIK
-	 ok2wKITamWdT0KVKOW9EKdFGcgMHNH79o42JtBH5F2tJDZAprmIxoi9dmgkmQGDNoxAsQ
-	 LTbY2/imb8zi2sbb4WU96IGq2HElUF00EB4DYcWDlkBF3P0edBwTw4XleIDHX00rBQUsc
-	 NWjoSAKwK2ZLsChn537VmsPXoCxNJCQK9OnpD8wBISrDcTcbk+TldePHjcwaWbKJ3hg==
+	t=1796711406;
+	b=kF0B4TeggDQUu09VogXoK8oWr2X6KU7NoORppg1IrbWCzukGiwTUBmRQE/XmEgXt2p/I
+	 Gmjsu6T/5POrkFEsICNL3bWkegbzcEJkudPjFErKVBZTXwywhBy0fgXmTj/ZH9x1uBZcy
+	 bNAA8IoUTURabTyX7YmlzuLLGdbG/RK1EVplPx3ocDATR8F0q/L8RmLJz7j9iFA5vBnDs
+	 ymNIOQhknqgMDt8q4or/IPtqn+5XPHsTyz8Hwvn/ta/EffRz2WGo7DS+5NFoo0db/DuTN
+	 S1lFXKJfpmSgh1d68MHnA8dMADiH9gGSUSb25USCuMqNINP45+3tNMapj5aPj8Q7nRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796710897;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
-	 From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
-	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
-	bh=+fjtynFmvHxcK8oOeQLM8IRlqx+QR66ALFDys1yezKo=;
-	b=UMLm0tWoEr3V+Hczdp4tb6/3BLFqx438bJUe5se9C++0cTWpXM+GdUCcf0pVXhrcJZXa
-	 BVzClni9cdgGSQ8YY637dQUpzDagl88B0UpLl4sBr3p8N6pOiGbiFJ09CgDOj9gjXZtUl
-	 7RHnyeygr8bTbXjTCh7zyY10WNoYXA+6dvxgLibMV8Q++LZAGu92NdnfC1vCc/QfvuSTQ
-	 a2IORLisLxNkv0yHDI9WG2DrAuBcFZegciPthOGreHzbdc/nG25EEC9cBXREybrolvDOz
-	 ucJU2ktKU8Y12x6cJkfWY/bQlIE5ZiW4rbp7MACSSlhsJsusszNGJwTm57XV/OOk1Mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796711406;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=82gLJfieZLf8QZsb6+igkQLm5DzbEdENo5DWAWhDEOg=;
+	b=dVO/w4GeK0ceYfHxaYkNRpRCP3ygrJXFYvGNo1sGtn2pC/2YudFbkR+azvRHcGw7NxPM
+	 xIRDDPwRNtAewcVu8APROAzrgfYZ+3nWe3Tx3DwtI8rX99ner0/0trvv67a0iKLU/r4OT
+	 EeaOsIn26EA9fFqpNY1k8fzPgBnnt7B/3tijrwaRWSTTHEeQsyj4/CerWVH36XvLQ1+t3
+	 +UdzPBxKxzeSRzIqFSnW4Y9fiO5WT9p5peRshWe2gyz0nm3itU3mAcYjLNtWH7qL/h1qm
+	 yxuujo31AHlcftx1/uF8B3cvIIi3J09xdgWdDbQGeqHnH0FI1hdGSIcDVxglnliWWDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=seaslug.moe;
-	spf=pass smtp.mailfrom=rsend.seaslug.moe;
-	dkim=pass header.d=seaslug.moe header.i=@seaslug.moe header.a=rsa-sha256 header.s=resend header.b=MW7URZ+N;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=NOrjAu+1;
-	arc=none smtp.remote-ip=23.251.234.59
-Received: from e234-59.smtp-out.ap-northeast-1.amazonses.com (e234-59.smtp-out.ap-northeast-1.amazonses.com [23.251.234.59])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F8F3JR5P;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11AFD606A32F;
-	Tue,  8 Dec 2026 06:21:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11AFD606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seaslug.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.seaslug.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A52D606A339
+	for <linux-arm-msm@vger.kernel.org>; Tue,  8 Dec 2026 06:30:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A52D606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=seaslug.moe header.i=@seaslug.moe header.a=rsa-sha256 header.s=resend header.b=MW7URZ+N;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=NOrjAu+1
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=seaslug.moe; t=1796710895;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=fcLjs+tczssLIOkHzbkWN/MKFKD5cqxlIOezzu+Nfrs=;
-	b=MW7URZ+NNXPJiyyK/h9amrMVp0mtvsBOdaG68XugeL6MqLwpi85VX/2PmBBY2ZIS
-	4mxTb7tjAyF4aKdabdf3Z0IxuE7gaO/ARcp5a5xMaSWQvSYBbWIBFHUItgqbnIig81D
-	hGo+t2G1wcttIZlcVpWFi3veJQEeKdAno9BtyGLM=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796710895;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=fcLjs+tczssLIOkHzbkWN/MKFKD5cqxlIOezzu+Nfrs=;
-	b=NOrjAu+18NUGnwRuaKSju08jj/JwtJEdVR/xbMuWuffEykBWpovznbSBgVPKRB+K
-	pDM2P1DxT/gkmI22RXX33SjhPzAIhv4AWrYoQEalKB3UpeCP7R4tkw2UO8RmvpOkSs+
-	PHn0QNuM3/0395cZMuE/NzPPELoMzEHZRnCwMZ6k=
-In-Reply-To:
- <010601a253b3b57c-f55727b2-0937-438c-be4f-fe6ee602b16b-000000@ap-northeast-1.amazonses.com>
-References:
- <010601a253b3b57c-f55727b2-0937-438c-be4f-fe6ee602b16b-000000@ap-northeast-1.amazonses.com>
-From: Jiekai He <i@seaslug.moe>
-To: robin.clark@oss.qualcomm.com, lumag@kernel.org
-Cc: abhinav.kumar@linux.dev, jesszhan0024@gmail.com, sean@poorly.run, 
-	marijn.suijten@somainline.org, airlied@gmail.com, simona@ffwll.ch, 
-	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v3] drm/msm/dpu: start only the master INTF timing engine
- for C-PHY dual-DSI
-Message-ID: <010601a254508f78-fd031936-b165-4b2a-ad35-7163b036d753-000000@ap-northeast-1.amazonses.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 8 Dec 2026 06:21:35 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F8F3JR5P
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-33fb4680717so5124586eec.1
+        for <linux-arm-msm@vger.kernel.org>; Mon, 07 Dec 2026 22:30:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796711404; x=1797316204; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=82gLJfieZLf8QZsb6+igkQLm5DzbEdENo5DWAWhDEOg=;
+        b=F8F3JR5PlVxdcGLTUeeDmUrAfkXOXyx6f9PUx4XNz0OqA1XjMEt3xTYXDpbCjccHPV
+         XOqFt2bS5FuF0Um2FX+DPPFzj9DG20qPN210Mql92nN6JQB6G+nibTE6L3oiQZrd5+UL
+         wlxRcD5Cs7RSFmvEvlYthz10XptbJsCESVAzJpo4XYyF55WDon9OQ1iO9bYRRYBBf0A5
+         s8G45+SIocnoVUba6ZFaaGRVMfuvPFEOrsYEwnaQFTfFgX/sk+ZfNnyPuEp29icCIkPk
+         d3f4yo2bh6MXDa+aSEmkvwkQ7z5Ziyu5j69E06rSJmOFLnDcS83kGPfUEhgAG7lkWtTc
+         qgYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796711404; x=1797316204;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=82gLJfieZLf8QZsb6+igkQLm5DzbEdENo5DWAWhDEOg=;
+        b=KTX9z0c33eB3MeoRutL9B2N6R3/V0vLtYfJjuyk/is27pXrvxPb5uJsqKi4fe88+bV
+         9vXthd/y6MMRDMeU5qiCKdhjT7lbVmeNz4pTejoyJj9oQCU4QQH8MzX6LNZSV3vuNjmZ
+         A8RKn+0gc0BehuMORjss9YKejVxZBDwiZerrZvl/uxFGSTOqjeX0V0pw0Nz4BdGnZpKk
+         ldedRnE2xdTINHAaSeQ2MdtTK/dIQ9JdyXG/WBb1Mpxyj67cCSFm1cHpi4Soy8VyAmUL
+         SswY1vcCfSlrDJzQtrFP1UN4WpqX95iEYi2u+eQCm3PGCDITbhHRdIGZfEzIx4F04XTV
+         GXwA==
+X-Forwarded-Encrypted: i=1; AL+hErFijPtujDqDasIW0GrqusyRJMEdhWI96In9Gs9xkR5smwmfdgE+82YRNv6jljnqJfz4hoB+x0zjcH1iGp3x@vger.kernel.org
+X-Gm-Message-State: AB4q+uGFswlHF44JP6eCy4OXGVuuMk1EfQHjJWg9ds1w5ACfvygThil8
+	SpRwSEbBt6OKs7xZDW+vpi9BysPyPqRcXQKqFfzc+CjTc0htTXPvV1HyaZJ+vxtO1vk=
+X-Gm-Gg: AZFdTZcayqjXcedp1io3fxZY/AmmRxUElOeYyhjkBrU4Mm/GdX4FcRUSp4IL94/oGuf
+	HGaqc/BD8O+hCYRlml24iMonpgLaRPhUs3RQj1ZHyybxkT6APcJtbudsG/+Sd5S/KPUAh6pzujE
+	p7lPPg5wCi8oBdVsivx3gdsooZVi4rvH6Z8IX2aMd6fCjLkO2y83SeHKtPLY2ZlVpPL7KZjWi1i
+	LhkiyJh4OFgjCg0MM9XGutm3Cis9cGfnXVB2ZjPohYpQTjMDcVCmYChoJO4nXI010ZQrQRSancJ
+	12wQiJcaLSqxlEyFOexBoMWcw2KzMWygcyE07+8GuLV5n1nbPiq/0sRr10fniccZmC6VH5fIomm
+	Il/taQlGoNviOYwHyTJS5weLhf8XrWkKqjJGs8dqXMPGrR7r5Kl8RV/m9niiLCDlromkVgQFZYX
+	77+08+tOuhV13ICGmGSuUfJ6ZBstT32tKSBbYhuYjstDt5PGllO36Boc9JsxLiCUXBhw2Jx75kB
+	TxmoGn55qPtyrugV6u0G3WCStVlABOoEyBQz5/McbZET8z5Mf7j+oGEByOTiuLml8ygBSMkXQAA
+	e47ALyNhjyMzTVVPEaUEbqjoj/GEbqc+Yy/yqdSBak6uWOdkpT19V3Cn/tPyx+B04tLdf46cyKf
+	RmxTneSnA4RsMAeMHEFM555YVxFZH3dKh2GD9NdVFLsQAAVZ8i/ivEOEtf7imW9oIzUZbhW/H
+X-Received: by 2002:a05:7301:4307:b0:386:e4ce:7524 with SMTP id 5a478bee46e88-38752199bd4mr12066009eec.36.1796711404117;
+        Mon, 07 Dec 2026 22:30:04 -0800 (PST)
+Received: from flyingfox.tail3d542a.ts.net ([2402:a00:163:2ce9:6c87:7904:21fa:8675])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd32sm46859347eec.9.2026.12.07.22.29.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 22:30:03 -0800 (PST)
+From: Vivek Kumar <vk092kumar@gmail.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Vivek Kumar <vk092kumar@gmail.com>
+Subject: [PATCH v6] drm/msm/dp: allow eDP sinks without DP_SINK_COUNT
+Date: Tue,  8 Dec 2026 11:59:28 +0530
+Message-ID: <20261208062928.1311991-1-vk092kumar@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -73,321 +103,206 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Feedback-ID: :1.ap-northeast-1.ZNuWYJTX3AC0+KBOptCLUmfpt7SHI3IHQOkB5LcUBhBP6cY5WSpWElQ2N5/Rm+HvriE3mnDhS+CVg02tsA3KAKkClMNixvejJkY0vVdjLtRJQuD2EBZHHHT1rD84raItQTVO4CxeNwLsHKoTx4hYfcdB/UVTn0LeTis7osgztBXJRrMsmYLNe50eLAKwP82x:1.ap-northeast-1.tL27A1JIpKR2Y51a8BkHZBekDcSR82jwOhKrSwgRw2U=:AmazonSES
-X-SES-Outgoing: 2026.12.08-23.251.234.59
+Content-Transfer-Encoding: 8bit
 
-The DPU starts one INTF timing engine per physical encoder in
-dpu_encoder_kickoff(). For a bonded dual-DSI display that gives the
-slave INTF a start of its own, although the two INTFs are driven as a
-single split display: dpu_encoder_helper_split_config() already programs
-the split-display registers, and the commit is confirmed through the
-master's vblank only, since dpu_encoder_phys_vid_wait_for_commit_done()
-returns early for the slave. The downstream implementation enables the
-timing engine on the master only.
+Some eDP sinks, especially fixed-format eDP-to-HDMI bridge chips with
+no downstream AUX-capable panel behind them, do not report a non-zero
+DP_SINK_COUNT even though they participate normally in DPCD capability
+exchange and link training.
 
-On C-PHY this difference matters. There =
-is no forwarded clock lane: each
-receiver recovers its clock from its own =
-data stream, so the two links
-share no receiver-side timebase and the phase=
- between them is set by
-when each stream starts. Starting both engines =
-independently leaves that
-phase to chance on every start. On the panel used=
- here the symptom is
-one half vertically blurred while still live and the =
-other stuck on a
-stale frame, consistent with a phase error between the two=
- links.
+Treating sink_count == 0 as a permanent disconnect is valid for external
+DisplayPort, but it breaks eDP probe/enable paths in
+msm_dp_display_prepare_link().
 
-Enable the timing engine on the master only, and only for a C-PHY =
-bonded
-dual-DSI display in video mode, the configuration where the problem =
-was
-observed and the only one that could be tested here: no D-PHY dual-DSI
-hardware was available. D-PHY dual-DSI and the single-link case keep
-starting both engines as before.
+Use drm_dp_read_sink_count_cap() in msm_dp_link_parse_sink_status_field()
+and set link->sink_count to 1 when the capability is not available.
 
-Tested on a Lenovo TB-9707F (SM8250) with=
- a Novatek NT36523 C-PHY bonded
-dual-DSI panel in video mode: both halves =
-render correctly, the CRTC
-reports two 800x2560 mixers and a rising frame =
-count, dmesg shows no DPU
-errors, and the trace shows a single INTF =
-timing-engine enable per
-cycle, on the master. The slave half keeps =
-rendering although its timing
-engine is never enabled. The intermittent =
-corruption that motivated this
-change did not reproduce during the test =
-window.
+dp_panel.c has the same DP_SINK_COUNT read and is gated with
+drm_dp_read_sink_count_cap().
 
-Link: https://github.com/LineageOS/android_kernel_samsung_sm8250/b=
-lob/lineage-24.0/techpack/display/msm/sde/sde_encoder_phys_vid.=
-c#L1179-L1190
-Signed-off-by: Jiekai He <i@seaslug.moe>
+Fixes: 5043357e75ba ("drm/msm/dp: rework HPD handling")
+Signed-off-by: Vivek Kumar <vk092kumar@gmail.com>
 ---
-Changes in v3:
-- Drop what was unnecessary: the INTF_REG_SPLIT_LINK write, the
-  split_link_en carrier and the command-mode clearing. That register
-  belongs to the DSI split-link topology (one controller driving two
-  sublinks, remapped INTF_MUX), not to a two-INTF bonded display, and a
-  build without the write renders correctly on the same panel.
-- Keep the change scoped to C-PHY bonded dual-DSI instead of applying it
-  to every bonded dual-DSI encoder, because no D-PHY dual-DSI hardware is
-  available to test. This is a limit of what was verified, not a claim
-  that D-PHY does not need it.
-- Read the C-PHY mode through a dpu_encoder =
-accessor. struct
-  dpu_encoder_virt is private to dpu_encoder.c, so =
-dereferencing it from
-  dpu_encoder_phys_vid.c does not build.
-- Report what was measured on this revision instead of what was measured
-  with an earlier one.
----
- drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c   |=
- 11 +++++++++++
- drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h   |  4 ++++
- .../drm/msm/disp/dpu1/dpu_encoder_phys_vid.c  | 19 ++++++++++++++++++-
- drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c       |  1 +
- drivers/gpu/drm/msm/dsi/dsi.c                 |  5 +++++
- drivers/gpu/drm/msm/dsi/dsi.h                 |  1 +
- drivers/gpu/drm/msm/dsi/dsi_host.c            |  7 +++++++
- drivers/gpu/drm/msm/msm_drv.h                 |  5 +++++
- 8 files changed, 52 insertions(+), 1 deletion(-)
+Changes in v6:
+- Add Fixes: tag for the sink_count regression(5043357e75ba) as
+  suggested by Shashiko-bot
 
-diff --git =
-a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c b/drivers/gpu/drm/msm/disp/dp=
-u1/dpu_encoder.c
-index 1f20695f8..9d78afd00 100644
---- =
-a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
-+++ b/drivers/gpu/drm/msm/dis=
-p/dpu1/dpu_encoder.c
-@@ -291,6 +291,17 @@ bool dpu_encoder_is_widebus_enabl=
-ed(const struct drm_encoder *drm_enc)
- 	return false;
- }
-=20
-+/**
-+ * dpu_encoder_is_cphy - return true if the encoder drives a C-PHY DSI =
-link
-+ * @drm_enc:    Pointer to previously created drm encoder structure
-+ */
-+bool dpu_encoder_is_cphy(const struct drm_encoder *drm_enc)
-+{
-+	const struct dpu_encoder_virt *dpu_enc =3D to_dpu_encoder_virt(drm_enc);
-+
-+	return dpu_enc->disp_info.is_cphy;
-+}
-+
- /**
-  * =
-dpu_encoder_is_dsc_enabled - indicate whether dsc is enabled
-  *				for the encoder.
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_enco=
-der.h b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h
-index 4942097e7..e172dba7c 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_e=
-ncoder.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h
-@@ -28,6 +28,7 @@
-  * @h_tile_instance:    Controller instance used per =
-tile. Number of elements is
-  *                      based on =
-num_of_h_tiles
-  * @is_cmd_mode		Boolean to indicate if the CMD mode is =
-requested
-+ * @is_cphy:		Whether the DSI link is C-PHY (one timing-engine =
-start)
-  * @vsync_source:	Source of the TE signal for DSI CMD devices
-  */
- struct msm_display_info {
-@@ -35,6 +36,7 @@ struct msm_display_info {
- 	uint32_t num_of_h_tiles;
- 	uint32_t h_tile_instance[MAX_H_TILES_PER_DISPL=
-AY];
- 	bool is_cmd_mode;
-+	bool is_cphy;
- 	enum dpu_vsync_source =
-vsync_source;
- };
-=20
-@@ -72,6 +74,8 @@ int dpu_encoder_get_vsync_count(str=
-uct drm_encoder *drm_enc);
-=20
- bool dpu_encoder_is_widebus_enabled(const =
-struct drm_encoder *drm_enc);
-=20
-+bool dpu_encoder_is_cphy(const struct =
-drm_encoder *drm_enc);
-+
- bool dpu_encoder_is_dsc_enabled(const struct =
-drm_encoder *drm_enc);
-=20
- int dpu_encoder_get_crc_values_cnt(const struct=
- drm_encoder *drm_enc);
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_enco=
-der_phys_vid.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c
-index ba810f26e..e60ccde85 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_e=
-ncoder_phys_vid.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.=
-c
-@@ -254,6 +254,21 @@ static void programmable_fetch_config(struct =
-dpu_encoder_phys *phys_enc,
- 	spin_unlock_irqrestore(phys_enc->enc_spinlock=
-, lock_flags);
- }
-=20
-+/*
-+ * On C-PHY the two links share a frequency but =
-not a phase: each receiver
-+ * recovers its clock from its own stream, so =
-the phase between the two
-+ * links is set by when each stream starts. Only=
- the master may start its
-+ * INTF timing engine then; the slave keeps the =
-split-display programming
-+ * and derives its timing from the master.
-+ */
-+static bool dpu_encoder_phys_vid_single_start(
-+		struct dpu_encoder_phys =
-*phys_enc)
-+{
-+	return phys_enc->split_role !=3D ENC_ROLE_SOLO &&
-+	       dpu_encoder_is_cphy(phys_enc->parent) &&
-+	       =
-phys_enc->intf_mode =3D=3D INTF_MODE_VIDEO;
-+}
-+
- static void =
-dpu_encoder_phys_vid_setup_timing_engine(
- 		struct dpu_encoder_phys =
-*phys_enc)
- {
-@@ -662,7 +677,9 @@ static void dpu_encoder_phys_vid_handle_p=
-ost_kickoff(
- 		trace_dpu_enc_phys_vid_post_kickoff(DRMID(phys_enc->parent)=
-,
- 				    phys_enc->hw_intf->idx - INTF_0);
- 		spin_lock_irqsave(phys_enc-=
->enc_spinlock, lock_flags);
--		phys_enc->hw_intf->ops.=
-enable_timing(phys_enc->hw_intf, 1);
-+		if (!dpu_encoder_phys_vid_single_st=
-art(phys_enc) ||
-+		    dpu_encoder_phys_vid_is_master(phys_enc))
-+			phys_enc->hw_intf->ops.enable_timing(phys_enc->hw_intf, 1);
- 		spin_unlock_irqrestore(phys_enc->enc_spinlock, lock_flags);
- 		phys_enc->enable_state =3D DPU_ENC_ENABLED;
+ drivers/gpu/drm/msm/dp/dp_display.c | 18 +++++++++++++++--
+ drivers/gpu/drm/msm/dp/dp_link.c    | 30 +++++++++++++++++++++--------
+ drivers/gpu/drm/msm/dp/dp_link.h    |  5 ++++-
+ drivers/gpu/drm/msm/dp/dp_panel.c   | 13 ++++++++++++-
+ drivers/gpu/drm/msm/dp/dp_panel.h   |  1 +
+ 5 files changed, 55 insertions(+), 12 deletions(-)
+
+diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
+index 4dcbd9b99d06..4468dcd125f3 100644
+--- a/drivers/gpu/drm/msm/dp/dp_display.c
++++ b/drivers/gpu/drm/msm/dp/dp_display.c
+@@ -290,7 +290,8 @@ static int msm_dp_display_process_hpd_high(struct msm_dp_display_private *dp)
+ 			return -ETIMEDOUT;
  	}
-diff --git =
-a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c b/drivers/gpu/drm/msm/disp/dpu1/d=
-pu_kms.c
-index da3556eb6..f47c0a748 100644
---- a/drivers/gpu/drm/msm/disp/d=
-pu1/dpu_kms.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
-@@ -614,6 +614,7 @@ static int _dpu_kms_initialize_dsi(struct drm_device =
-*dev,
- 			info.h_tile_instance[info.num_of_h_tiles++] =3D other;
-=20
- 		info.is_cmd_mode =3D msm_dsi_is_cmd_mode(priv->kms->dsi[i]);
-+		info.is_cphy =3D msm_dsi_is_cphy(priv->kms->dsi[i]);
-=20
- 		rc =3D dpu_kms_dsi_set_te_source(&info, priv->kms->dsi[i]);
- 		if (rc) {
-diff --git a/drivers/gpu/drm/msm/dsi/dsi.c b/drivers/gpu/drm/msm/dsi/dsi.c
-index 3c9f01ed6..4b82f13bb 100644
---- a/drivers/gpu/drm/msm/dsi/dsi.c
-+++ b/drivers/gpu/drm/msm/dsi/dsi.c
-@@ -12,6 +12,11 @@ bool =
-msm_dsi_is_cmd_mode(struct msm_dsi *msm_dsi)
- 	return !(host_flags & =
-MIPI_DSI_MODE_VIDEO);
- }
-=20
-+bool msm_dsi_is_cphy(struct msm_dsi *msm_dsi)
-+{
-+	return msm_dsi_host_is_cphy(msm_dsi->host);
-+}
+ 
+-	msm_dp_link_process_request(dp->link);
++	msm_dp_link_process_request(dp->link, connector, dp->panel->dpcd,
++				    &dp->panel->desc);
+ 
+ 	if (!dp->msm_dp_display.is_edp)
+ 		drm_dp_set_subconnector_property(connector,
+@@ -497,6 +498,8 @@ static int msm_dp_hpd_unplug_handle(struct msm_dp_display_private *dp)
+ 
+ static int msm_dp_irq_hpd_handle(struct msm_dp_display_private *dp)
+ {
++	struct drm_dp_desc desc;
++	u8 dpcd[DP_RECEIVER_CAP_SIZE];
+ 	u32 sink_request;
+ 	int rc = 0;
+ 
+@@ -505,8 +508,19 @@ static int msm_dp_irq_hpd_handle(struct msm_dp_display_private *dp)
+ 			dp->msm_dp_display.connector_type,
+ 			dp->link->sink_count);
+ 
++	rc = drm_dp_read_dpcd_caps(dp->aux, dpcd);
++	if (rc) {
++		drm_dbg_dp(dp->drm_dev, "failed to read DPCD caps: %d\n", rc);
++		return rc;
++	}
 +
- struct drm_dsc_config *msm_dsi_get_dsc_config(struct msm_dsi *msm_dsi)
- {
- 	return msm_dsi_host_get_dsc_config(msm_dsi->host);
-diff --git a/drivers/gpu/drm/msm/dsi/dsi.h b/drivers/gpu/drm/msm/dsi/dsi.h
-index 93c028a12..ce993faf1 100644
---- a/drivers/gpu/drm/msm/dsi/dsi.h
-+++ b/drivers/gpu/drm/msm/dsi/dsi.h
-@@ -123,6 +123,7 @@ void =
-msm_dsi_host_snapshot(struct msm_disp_state *disp_state, struct mipi_dsi_ho
- void msm_dsi_host_test_pattern_en(struct mipi_dsi_host *host);
- struct drm_dsc_config *msm_dsi_host_get_dsc_config(struct mipi_dsi_host =
-*host);
- bool msm_dsi_host_is_wide_bus_enabled(struct mipi_dsi_host *host);
-+bool msm_dsi_host_is_cphy(struct mipi_dsi_host *host);
-=20
- /* dsi phy */
- struct msm_dsi_phy;
-diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c =
-b/drivers/gpu/drm/msm/dsi/dsi_host.c
-index b292dfd26..c4f2937a8 100644
---- a/drivers/gpu/drm/msm/dsi/dsi_host.c
-+++ b/drivers/gpu/drm/msm/dsi/dsi_=
-host.c
-@@ -808,6 +808,13 @@ static bool msm_dsi_host_version_geq(struct =
-msm_dsi_host *msm_host,
- 	       msm_host->cfg_hnd->minor >=3D minor);
- }
-=20
-+bool msm_dsi_host_is_cphy(struct mipi_dsi_host *host)
-+{
-+	struct msm_dsi_host *msm_host =3D to_msm_dsi_host(host);
++	rc = drm_dp_read_desc(dp->aux, &desc, drm_dp_is_branch(dpcd));
++	if (rc)
++		memset(&desc, 0, sizeof(desc));
 +
-+	return msm_host->cphy_mode;
-+}
-+
- bool msm_dsi_host_is_wide_bus_enabled(s=
-truct mipi_dsi_host *host)
- {
- 	struct msm_dsi_host *msm_host =3D =
-to_msm_dsi_host(host);
-diff --git a/drivers/gpu/drm/msm/msm_drv.h =
-b/drivers/gpu/drm/msm/msm_drv.h
-index eb4bbae85..257b73402 100644
---- a/drivers/gpu/drm/msm/msm_drv.h
-+++ b/drivers/gpu/drm/msm/msm_drv.h
-@@ -300,6 +300,7 @@ void msm_dsi_snapshot(struct msm_disp_state *disp_state=
-, struct msm_dsi *msm_dsi
- bool msm_dsi_is_cmd_mode(struct msm_dsi =
-*msm_dsi);
- bool msm_dsi_is_bonded_dsi(struct msm_dsi *msm_dsi);
- bool msm_dsi_is_master_dsi(struct msm_dsi *msm_dsi);
-+bool msm_dsi_is_cphy(struct msm_dsi *msm_dsi);
- bool =
-msm_dsi_wide_bus_enabled(struct msm_dsi *msm_dsi);
- struct drm_dsc_config =
-*msm_dsi_get_dsc_config(struct msm_dsi *msm_dsi);
- const char =
-*msm_dsi_get_te_source(struct msm_dsi *msm_dsi);
-@@ -331,6 +332,10 @@ =
-static inline bool msm_dsi_is_master_dsi(struct msm_dsi *msm_dsi)
- {
- 	return false;
+ 	/* check for any test request issued by sink */
+-	rc = msm_dp_link_process_request(dp->link);
++	rc = msm_dp_link_process_request(dp->link, dp->msm_dp_display.connector,
++					 dpcd, &desc);
+ 	if (!rc) {
+ 		sink_request = dp->link->sink_request;
+ 		drm_dbg_dp(dp->drm_dev, "sink_request=%d\n", sink_request);
+diff --git a/drivers/gpu/drm/msm/dp/dp_link.c b/drivers/gpu/drm/msm/dp/dp_link.c
+index 34a91e194a12..1b609a8f705d 100644
+--- a/drivers/gpu/drm/msm/dp/dp_link.c
++++ b/drivers/gpu/drm/msm/dp/dp_link.c
+@@ -715,17 +715,25 @@ static int msm_dp_link_parse_request(struct msm_dp_link_private *link)
+ 	return ret;
  }
-+static inline bool msm_dsi_is_cphy(struct msm_dsi =
-*msm_dsi)
-+{
-+	return false;
-+}
- static inline bool =
-msm_dsi_wide_bus_enabled(struct msm_dsi *msm_dsi)
+ 
+-static int msm_dp_link_parse_sink_status_field(struct msm_dp_link_private *link)
++static int msm_dp_link_parse_sink_status_field(struct msm_dp_link_private *link,
++					       struct drm_connector *connector,
++					       const u8 *dpcd,
++					       const struct drm_dp_desc *desc)
  {
- 	return false;
---=20
-2.47.3
-
+ 	int ret;
+ 
+ 	link->prev_sink_count = link->msm_dp_link.sink_count;
+-	ret = drm_dp_read_sink_count(link->aux);
+-	if (ret < 0) {
+-		DRM_ERROR("DP parse sink count failed\n");
+-		return ret;
++
++	if (drm_dp_read_sink_count_cap(connector, dpcd, desc)) {
++		ret = drm_dp_read_sink_count(link->aux);
++		if (ret < 0) {
++			DRM_ERROR("DP parse sink count failed\n");
++			return ret;
++		}
++		link->msm_dp_link.sink_count = ret;
++	} else {
++		link->msm_dp_link.sink_count = 1;
+ 	}
+-	link->msm_dp_link.sink_count = ret;
+ 
+ 	ret = drm_dp_dpcd_read_link_status(link->aux,
+ 					   link->link_status);
+@@ -1025,12 +1033,18 @@ static void msm_dp_link_reset_data(struct msm_dp_link_private *link)
+ /**
+  * msm_dp_link_process_request() - handle HPD IRQ transition to HIGH
+  * @msm_dp_link: pointer to link module data
++ * @connector: connector the sink is attached to
++ * @dpcd: receiver capability DPCD of the sink
++ * @desc: DP descriptor of the sink
+  *
+  * This function will handle the HPD IRQ state transitions from LOW to HIGH
+  * (including cases when there are back to back HPD IRQ HIGH) indicating
+  * the start of a new link training request or sink status update.
+  */
+-int msm_dp_link_process_request(struct msm_dp_link *msm_dp_link)
++int msm_dp_link_process_request(struct msm_dp_link *msm_dp_link,
++				struct drm_connector *connector,
++				const u8 *dpcd,
++				const struct drm_dp_desc *desc)
+ {
+ 	int ret = 0;
+ 	struct msm_dp_link_private *link;
+@@ -1044,7 +1058,7 @@ int msm_dp_link_process_request(struct msm_dp_link *msm_dp_link)
+ 
+ 	msm_dp_link_reset_data(link);
+ 
+-	ret = msm_dp_link_parse_sink_status_field(link);
++	ret = msm_dp_link_parse_sink_status_field(link, connector, dpcd, desc);
+ 	if (ret)
+ 		return ret;
+ 
+diff --git a/drivers/gpu/drm/msm/dp/dp_link.h b/drivers/gpu/drm/msm/dp/dp_link.h
+index 76125e9c07e9..8ca79577f821 100644
+--- a/drivers/gpu/drm/msm/dp/dp_link.h
++++ b/drivers/gpu/drm/msm/dp/dp_link.h
+@@ -113,7 +113,10 @@ static inline u32 msm_dp_link_bit_depth_to_bpp(u32 tbd)
+ 
+ void msm_dp_link_reset_phy_params_vx_px(struct msm_dp_link *msm_dp_link);
+ u32 msm_dp_link_get_test_bits_depth(struct msm_dp_link *msm_dp_link, u32 bpp);
+-int msm_dp_link_process_request(struct msm_dp_link *msm_dp_link);
++int msm_dp_link_process_request(struct msm_dp_link *msm_dp_link,
++				struct drm_connector *connector,
++				const u8 *dpcd,
++				const struct drm_dp_desc *desc);
+ int msm_dp_link_get_colorimetry_config(struct msm_dp_link *msm_dp_link);
+ int msm_dp_link_adjust_levels(struct msm_dp_link *msm_dp_link, u8 *link_status);
+ bool msm_dp_link_send_test_response(struct msm_dp_link *msm_dp_link);
+diff --git a/drivers/gpu/drm/msm/dp/dp_panel.c b/drivers/gpu/drm/msm/dp/dp_panel.c
+index e76dad0f6663..72c861091dfa 100644
+--- a/drivers/gpu/drm/msm/dp/dp_panel.c
++++ b/drivers/gpu/drm/msm/dp/dp_panel.c
+@@ -252,6 +252,11 @@ int msm_dp_panel_read_link_caps(struct msm_dp_panel *msm_dp_panel,
+ 		return rc;
+ 	}
+ 
++	rc = drm_dp_read_desc(panel->aux, &msm_dp_panel->desc,
++			      drm_dp_is_branch(msm_dp_panel->dpcd));
++	if (rc)
++		memset(&msm_dp_panel->desc, 0, sizeof(msm_dp_panel->desc));
++
+ 	bw_code = drm_dp_link_rate_to_bw_code(msm_dp_panel->link_info.rate);
+ 	if (!is_link_rate_valid(bw_code) ||
+ 			!is_lane_count_valid(msm_dp_panel->link_info.num_lanes) ||
+@@ -261,8 +266,14 @@ int msm_dp_panel_read_link_caps(struct msm_dp_panel *msm_dp_panel,
+ 		return -EINVAL;
+ 	}
+ 
+-	if (drm_dp_is_branch(msm_dp_panel->dpcd)) {
++	if (drm_dp_read_sink_count_cap(connector, msm_dp_panel->dpcd,
++				       &msm_dp_panel->desc)) {
+ 		count = drm_dp_read_sink_count(panel->aux);
++		if (count < 0) {
++			DRM_ERROR("failed to read sink count: %d\n", count);
++			return count;
++		}
++
+ 		if (!count) {
+ 			panel->link->sink_count = 0;
+ 			return -ENOTCONN;
+diff --git a/drivers/gpu/drm/msm/dp/dp_panel.h b/drivers/gpu/drm/msm/dp/dp_panel.h
+index 4519ac374220..e52847474f16 100644
+--- a/drivers/gpu/drm/msm/dp/dp_panel.h
++++ b/drivers/gpu/drm/msm/dp/dp_panel.h
+@@ -31,6 +31,7 @@ struct msm_dp_panel {
+ 	/* dpcd raw data */
+ 	u8 dpcd[DP_RECEIVER_CAP_SIZE];
+ 	u8 downstream_ports[DP_MAX_DOWNSTREAM_PORTS];
++	struct drm_dp_desc desc;
+ 
+ 	struct msm_dp_link_info link_info;
+ 	struct drm_connector *connector;
+-- 
+2.56.1
 
