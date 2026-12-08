@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.27
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.117
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796765745;
-	b=AW0f6eXcH3qtrRo43Imqcx8rSlpPuE5JXeEAHYyt1Mqa61Ll4iyo7JsIDkGM6zPwfCMJ
-	 dE6yoODYI38VBAsKA5lJsQn66rzgmBMyJN+J8ancTsoAlsscWJmaUwsK+nRdXeGkRZJLV
-	 yCQ807t30CqY4LIVKThHwhtSedsFfc/AlzWiLQIoyakdWS6Ym+umgcfhid087kJFLQuME
-	 VBoy046dZNDHHoD9dZrOXitRA1JelPhADRRXaas8x56L3QwEYPl7F8spuva5ZbZroo2kz
-	 1lPsbO/NjT8gLOp1Cb3JppYQ2uZU05q9J1+IE/BAdSfKSGj2xEw3llAmxhW/9SGmrVA==
+	t=1796765748;
+	b=4yRyfcPCXhnvA//kL0HOJUoYcFAtTOzH+yOazWjaXbJKkXf9WF5EJU0ponSkqi0JoN9K
+	 pCXhziNOwyguGywY6TAs7IgW0GHJLtiU9lBb132SW/aw6FGOHtBLqPuaxKVvx1+yEvBwg
+	 0aDMu26h34Ysls//W+kXfZwAih3/YYL9Dq0anV1XFZATl5dukOaejGyRkiN+qVvB62vfA
+	 F/xWavHa5lwvyW3H0LiOm/uHLoXtY2AQtq6qLNPdp4OUMyFnS7bs8TVHDczoZqPhQDq9V
+	 PzOglE4BAupMyGGVFOZrRqMwysrZlwIP2f70LOihqHCjIKioQWPPEKh/K5stR36SFFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765745;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765748;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=3ZynScYBMQcAOMmKx1IfunyLtC14wpvcSGvsodipZoo=;
-	b=L/6lPWSCsJoHqOzNAsiQPew7zX5mynN6vORI5JH3ygPBkWYTuO9Xu4tZOycU7rtsRzgt
-	 qvg9o+uqrdPZ9TiIdKqFUYHBYLeUk3YOlkb+xd6uNSYLYVj1TDX3tyVSpC/BMu5CWteA5
-	 Tup/zVbsnkBceliIzOUGA9uquDQNgzS0LXW28s01dMs5awT+iyAGj8Tr6rTKp7cMeUmxa
-	 ZeEiFTmJ8zOlXxSXEc298L6XF2hp0n+XZ4qxzeSzXcxjDpxpSD9petrZ8QAIMltP779Jz
-	 5qVH8EQQ3mFN5D/gsxAiWx2ID0fyrS3cqCEhrDLlxOIems24XlRLj/st45xKcoDiGyQ==
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=jJspxwmv6AjNf8OYJyjpucSu8ZCjWig0hqKGu4/798M=;
+	b=HdoKrAranm5pwNsY7dqkTv+lPkvXhtqtCIRr/ibT7SUNXeyy1n4t60Mwe7jsLtYy9Z6k
+	 QWJZjrvfeH24kXVuKjcj+2zy4o9bMiBMyGcm4qyut4kXW+byZyDYCrnYTELH4clZmsyuC
+	 OZz2xhDyEy6IPWAgfzchHtu4xVfr4ERvSwmQjAG0jeiKi/4nSjnOjxc2zqW3cNsIbkZ3A
+	 ONu2mLg483gRnp/HWq7zsaXqkseORMSVGHFINGC8P49GQTVSMn5XlwJQYRVdXnQOjR8Hj
+	 QZUElFRbOU8U0haagsUAR6VwHn9Ekg1FzcH+g1KPMMvCH7BbKnxoIukBKKz6bOqHSrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ironrobin.net;
 	spf=pass smtp.mailfrom=ironrobin.net;
-	dkim=pass header.d=ironrobin.net header.i=@ironrobin.net header.a=rsa-sha256 header.s=protonmail3 header.b="E6RLIIQ/";
-	arc=none smtp.remote-ip=79.135.106.27
-Received: from mail-10627.protonmail.ch (mail-10627.protonmail.ch [79.135.106.27])
+	dkim=pass header.d=ironrobin.net header.i=@ironrobin.net header.a=rsa-sha256 header.s=protonmail3 header.b=BnYRfjTc;
+	arc=none smtp.remote-ip=79.135.106.117
+Received: from mail-106117.protonmail.ch (mail-106117.protonmail.ch [79.135.106.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1B27606A338
-	for <linux-arm-msm@vger.kernel.org>; Tue,  8 Dec 2026 21:35:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1B27606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7615606A33F
+	for <linux-arm-msm@vger.kernel.org>; Tue,  8 Dec 2026 21:35:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7615606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ironrobin.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ironrobin.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ironrobin.net header.i=@ironrobin.net header.a=rsa-sha256 header.s=protonmail3 header.b=E6RLIIQ/
+	dkim=pass (2048-bit key, unprotected) header.d=ironrobin.net header.i=@ironrobin.net header.a=rsa-sha256 header.s=protonmail3 header.b=BnYRfjTc
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ironrobin.net;
-	s=protonmail3; t=1796765742; x=1797024942;
-	bh=3ZynScYBMQcAOMmKx1IfunyLtC14wpvcSGvsodipZoo=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=E6RLIIQ/uvKBfE9GmU/inONUaQhFL0B/QXyNPKrm9fdAuaAhd3mfojAXmsYD43slJ
-	 BF2jK0SqUvFkj5XxkgJvkKdYk1/2LjYs3wFDvwWRslq0sGOKJhol5vDb+SgBbtEmij
-	 D6pYyxZvugS7cpBA0Y+ozxt7dZTcZU0ssuIJYGQn7zCNVAZ8M2viyuCp6inn+hqf+e
-	 oKlVm5xt7Fy9405xKFYC0S19wNNmO21nZFT6tUJE+pPhdSvSH+2oiNYacdTBQDLVLE
-	 yEGDNKIif1YuYcMmaMc9h4VROfgb29qZeiTiPZt1gYrrdzz3WbvMi86DrTKXaIqeZV
-	 K8Bzlm/POfZRQ==
-Date: Tue, 08 Dec 2026 21:35:36 +0000
+	s=protonmail3; t=1796765745; x=1797024945;
+	bh=jJspxwmv6AjNf8OYJyjpucSu8ZCjWig0hqKGu4/798M=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=BnYRfjTcekDW3ZtRwXXWg/9eAPmkumnl2QQw9+c5/kqlLgHjNmpJK0r1Uaor0u+Tx
+	 AHkXqbKljJHYel63JND6UI0qCmi6eRqxoS+sCEzzUHrF3SpFNReZWdnTv+ciN0r4SC
+	 HUR028KUi44af5Eybx0QjV+601xl1UJ5nwMa1i8efR1Pm7XQ/xIM8HMZmX9SwoGgsV
+	 o89m7NELugIzydndbX3gV7SdA5UboTvnaIvNWAfsGeuKMg9pYq6hqZASHJw7jNe88k
+	 akLqBXiEAQFp9DP0ahl9bkcpbvyejX48vOCNYeb7KI0+roqIYRncVlW8Nty5YN5a8m
+	 YD/LXckNjZxsw==
+Date: Tue, 08 Dec 2026 21:35:42 +0000
 To: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
 From: Alex Robinson <alex@ironrobin.net>
 Cc: Steev Klimaszewski <threeway@gmail.com>, Jens Glathe <jens.glathe@oldschoolsolutions.biz>, Manivannan Sadhasivam <mani@kernel.org>, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 0/1] PCI: Avoid bridge D3 on Qualcomm SC8280XP
-Message-ID: <20261208213516.3216-1-alex@ironrobin.net>
+Subject: [PATCH] PCI: Avoid bridge D3 on Qualcomm SC8280XP
+Message-ID: <20261208213516.3216-2-alex@ironrobin.net>
+In-Reply-To: <20261208213516.3216-1-alex@ironrobin.net>
+References: <20261208213516.3216-1-alex@ironrobin.net>
 Feedback-ID: 54785507:user:proton
-X-Pm-Message-ID: d862e62a97cc957274d0f9ef9cc9f0945b0c8fbb
+X-Pm-Message-ID: bf00bc8fcd47638d1e6cd2a35b335ddbf6d4897a
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -64,24 +67,36 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-Hi all,
+Since commit d4c79b63d82d ("PCI: Allow D3 for native hotplug-capable
+Root Ports on non-x86 platforms"), suspend entry crashes on Qualcomm
+SC8280XP systems when a Root Port enters D3.
 
-This patch works around a suspend-entry regression on Qualcomm SC8280XP
-systems following commit d4c79b63d82d ("PCI: Allow D3 for native
-hotplug-capable Root Ports on non-x86 platforms"). As described in the
-patch, the system crashes when a Root Port enters D3 during suspend entry.
+Keep PCI bridges in D0 on SC8280XP until the controller-specific issue
+is understood and fixed.
 
-The change makes pci_bridge_d3_possible() return false on machines with
-the "qcom,sc8280xp" compatible, keeping PCI bridges in D0 on those systems.
-This is a platform-wide workaround rather than a controller-level fix;
-the underlying issue still needs to be understood and addressed.
-
-Thanks,
-Alex
-
-Alex Robinson (1):
-  PCI: Avoid bridge D3 on Qualcomm SC8280XP
-
+Fixes: d4c79b63d82d ("PCI: Allow D3 for native hotplug-capable Root Ports o=
+n non-x86 platforms")
+Signed-off-by: Alex Robinson <alex@ironrobin.net>
+---
  drivers/pci/pci.c | 4 ++++
  1 file changed, 4 insertions(+)
+
+diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+index 7c6f2aba81443dc4670b214d19c783d0e01aa38b..c540641cf706bb06655fb25965b=
+6887e6bc881e5 100644
+--- a/drivers/pci/pci.c
++++ b/drivers/pci/pci.c
+@@ -3085,6 +3085,10 @@ bool pci_bridge_d3_possible(struct pci_dev *bridge)
+ =09=09if (IS_ENABLED(CONFIG_X86) && bridge->is_pciehp)
+ =09=09=09return false;
+=20
++=09=09/* SC8280XP Root Ports crash the system when entering D3. */
++=09=09if (of_machine_is_compatible("qcom,sc8280xp"))
++=09=09=09return false;
++
+ =09=09if (dmi_check_system(bridge_d3_blacklist))
+ =09=09=09return false;
+=20
+--=20
+2.55.0
 
