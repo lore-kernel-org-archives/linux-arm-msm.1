@@ -1,92 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.59
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796690272;
-	b=XKWeX+vZrIaawajDyYGrAfQenLXhrOscBKevDgffZhkVr03nER0P89aK7A8zZmS1ifz1
-	 /QR7HoOw/Uh+7fy8vPc6RTOY8VtoMPh5ujtAgPAdnppxgQXuTYQ3fj6U+e/zQFsC2fc4v
-	 3clSQ05zpp+6cgB57GKhQZw0SpwuolGj76vZkzEwqetC6i5eTBVuG+1KL+vmMSqR0NkSB
-	 Y2pN5dLWYPj6DQtCSAGtQbkz1s+26lLBvdydwM3TbmKTHe7zbmorHoizFiGw3itFOoJxx
-	 pU10bFaVSECEX9ofi7Fmrk04IqQFA0Ou9UZYHDhI2P197R5le8abxD2tjU+8qzOBIvA==
+	t=1796691335;
+	b=t/6ZDe+lKr+O/mFWQ2A6cP20z9gXHhlBeOc6pJ0cInRcnEear7WHlD5kjWE7IxldnTzF
+	 N+MGim3JACdsYvOrXHl54N2IoaoLJn5gKrqiLDk0N3hhGQPmk9+y1EpBYxUIjtbnfh9Po
+	 BlEUpfOPEEiFtRHgNC0f+0hNsNTJlH36QBREJjA5fXNe3cJZkZvMqoOiS63Jy9oDUiwcn
+	 o/oXO+Ns+1pkSExvKxByflamYduUt1U40NEOJcv+Gc6oKO1S5da6AI+PlvZsW0cDOHC65
+	 Q69+KCu50jDXTmmlVR4BCfBLnCRg2jQEyQXEBqXH5XIFBg100/uVsccUd04ip6kapng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796690272;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/Sfazze4bewQeHa9PHjjLEkpdzx1UGDVZ+BYQqfm9Rw=;
-	b=Zpiy9hOlsJIXzRyeFPppntpdphGO3XDAzdsWRlMsF4XAeeH+8s+RSAn4l27QORSNcPm2
-	 UCpTyJ1wznnpEFBG3RCvnHbzCZN3vitpf/qqOIbAC+HCTf66wrs663myzlqMc+/UxU4lJ
-	 7EhIemTdjwiG6o+evyBV6Suk1muPdypofZlY5a1pa7Mu3N7XJhWrhHKPbkjamHnKwFDsR
-	 zYKhUlFV4QbrsJU7OophOq/bM7AjKFrl6Z3c4C71TKuIcBXaOfZmyqoq9q4qdnz6rSBLg
-	 HNeZK696NrC2xsNHCVJ91ZE8/5LbylJxs76iahR+VmSWL0TQlKs6J2LYzwRfJfkZMpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796691335;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:From:To:Cc:
+	 Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:
+	 Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=ul1wxty2rAQdWN9dSxp74i4IQ/DM+bqUEiVpZDaZiKE=;
+	b=BSWHZGGMUVvGFRlWyvlqGhzEEGURTgjxuW3DCXqXl80FAJJcrJa7kcZXfcESCIOP9v2q
+	 4CUeeMGz+gpiwGteYeAbn/I8v/IQvyCr1hgvW4a/P8VVnBinqsilEZZk9wk1zrOGI6fPn
+	 ADI8K2U2U8wQJ7f+VpEZlukH50lLEewAdtT12W+v2JlABwwFlW23pX/xQ2PrXBFRCVyQ2
+	 KvKBWHIwoJK3SPgf1prOecwAflGjGYHM3QLYvLTKtUpvYYiBwVV7sm4OcwNAQnEQiFhjr
+	 Lj6KrFuKSmOkek23TnLoEITS/rNgb1XwpfrPAdYWmJwrcyO+B6gQSbXBDeNVMMNla5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QSBddSYU;
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	dmarc=pass header.from=seaslug.moe;
+	spf=pass smtp.mailfrom=rsend.seaslug.moe;
+	dkim=pass header.d=seaslug.moe header.i=@seaslug.moe header.a=rsa-sha256 header.s=resend header.b=yHeewjqX;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=N1haZJ2w;
+	arc=none smtp.remote-ip=23.251.234.59
+Received: from e234-59.smtp-out.ap-northeast-1.amazonses.com (e234-59.smtp-out.ap-northeast-1.amazonses.com [23.251.234.59])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36154606A330
-	for <linux-arm-msm@vger.kernel.org>; Tue,  8 Dec 2026 00:37:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36154606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31B11606A31D;
+	Tue,  8 Dec 2026 00:55:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31B11606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seaslug.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.seaslug.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QSBddSYU
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b421e8d111so2413456a91.3
-        for <linux-arm-msm@vger.kernel.org>; Mon, 07 Dec 2026 16:37:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796690271; x=1797295071; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/Sfazze4bewQeHa9PHjjLEkpdzx1UGDVZ+BYQqfm9Rw=;
-        b=QSBddSYU//oQNKWbXVoiI498fc7j9l9u9Mx2y0BjiW8MhQvTeOT2lOo9mzx9raGuyd
-         Av0LTzBHXxlelLxBmW3u7cGiFgLKtSJe6r+P9aodA6jxMXsc8fYuU79DAaAVeapu6e5A
-         M1WU1nrgV1lHA1H3svhR917olpdEXvqwoJXIYAKgnvUXBGe86hYHayGCtMM5MjZ4q12O
-         aqmr2kHmLvhA7FgOnyLrKNu10zLku/8lP43wTHY9s7dD0r+tn/6uC5DDqs58HVlvYi5z
-         RoznvrlShsJQGNOtuCTwbXiEor7fkDy6F4DPTL+NQPAUCbv+2IyFY298y3ueiLAxtafI
-         OATA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796690271; x=1797295071;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/Sfazze4bewQeHa9PHjjLEkpdzx1UGDVZ+BYQqfm9Rw=;
-        b=H12AfhaMdSFRReZaobpTOYS3RnJxsQUP2l7syO2zY8ZtgclFu3XXQjD/cDvGf/4/uU
-         4gZc6dwhGmu9mPGqtBSIzrxiq9Xyz1nsO5UY+G9rZoUF/7y59mQVKuq1ouWO2vYlNH1g
-         m4p9SL/XMBknBcJb/9lidYQQJxglX6HktBFYvkITSuustUk3Y/MH+g1Eu8V7/4QKFe0L
-         SXHxuT5ou9wX9St+V6OpIj0q9szeuj4EpaWXrHIepLieWwat1uPf5rSihMuRmCVFh0JV
-         x7D+jffsHEHJg1he6SiXezUmFjPV8hdHz5+GPHKpkYfATXZPFdefM6zN1XuOcr69iidn
-         x2Ag==
-X-Forwarded-Encrypted: i=1; AL+hErEHJl9CbsbXt/D+l+C5Zyui+BvRJC/x6MqFDWPlOmLTJgIQADxiqyfptz/7WLIle5II921Az95zhZlBa1dn@vger.kernel.org
-X-Gm-Message-State: AB4q+uG2MnszUb7KWR+AasSIe1UXfKGvuHCtf+O5s8bfD1yFnkejCPvs
-	vou28Yhkq9dUI4KRHw0u/QI8KUKdP9mNVFa9pl0z/W82UHX+dr9j77dr
-X-Gm-Gg: AZFdTZd/O0Si5dT5Cm7x1bTLUUkyarO/EyaefRsSkSuJEbp8gtFCSwtk8Zzoxk44w+K
-	U3isVMujn30pa4KW8h1hmf0Nk6CkQFgTZrK8sVq635ZfnFW1WxrjtVay/e2OJM6LovRHHcAwnHo
-	DUc/wp97vv5Z7naSCgi2pIatwSjI3z28NMepJD3VlSWY2m9EGszIdVwWjI2yeqX9GBHKxbfNP6O
-	jk62pNZDpJYaqxuzjc4AbMxTzTLlvObL4HDCTZA2grRkKuu8jdm8Gyf4Mhp2PvzudQ+CWtLq3S5
-	XluxW08XLokVXEqDhsJCSnoY1r8rzw4aE5oQNRRn0ukCKzKznDdgx9ELNELI9qTmaUllxVtzjIA
-	/CyWbX4p2gYwsfAg+6nstgsLQw0DtLI50cvRZp1bqBJ8kruyTaArmEJDYoyZL8QbyXFm3ceCYVa
-	IxVc57itQFcipAijabh9qAMwEQft0aFpIsDHlEn2t+T9luoFoXAOPwNvXZR0XD9gtOvarJgNxmC
-	fxxYJJrwQgbaOx7roTe6j06AiWUxW9weOU1vQUApZbiXomKcAaR5H9wQtH6w/roSEpC8aUD4L82
-	MwaMRABYlukOYJMZcSiNOO0cVvboXl9BSzQElR62dRfTAsa+2zfujV35UnE2t1S8X4LeRQ==
-X-Received: by 2002:a17:90b:2f0d:b0:3ac:3588:b548 with SMTP id 98e67ed59e1d1-3b5e0653882mr10867229a91.13.1796690271521;
-        Mon, 07 Dec 2026 16:37:51 -0800 (PST)
-Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e402ca3679sm66583b3a.30.2026.12.07.16.37.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 16:37:51 -0800 (PST)
-From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-To: Mark Brown <broonie@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>
-Cc: Hans de Goede <hansg@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] regulator: qcom_spmi: Initialise OCP work before requesting its IRQ
-Date: Tue,  8 Dec 2026 08:37:12 +0800
-Message-ID: <20261208003712.568282-1-ericyunlinchiang@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key, unprotected) header.d=seaslug.moe header.i=@seaslug.moe header.a=rsa-sha256 header.s=resend header.b=yHeewjqX;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=N1haZJ2w
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=seaslug.moe; t=1796691333;
+	h=In-Reply-To:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=sltCbZI5nsZ2Pyjz/IE2ODSNJZz7u4dnq+xTJ6J5rcc=;
+	b=yHeewjqXihH0BO3tgxjtDvBRpwCQqdzRN8vXU/C6WSuw5TWcoMwKkfl5SHnO2zYn
+	FbqQ1acuze3DmMUq8+Y/7ivFAwq3NisBkYQRadqbqkNpXyYggdJ791/AdUcdL8QCNmz
+	qKr2DTg/xGHe173O0wa4bee518/gso9Jeo0nx6CU=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796691333;
+	h=In-Reply-To:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=sltCbZI5nsZ2Pyjz/IE2ODSNJZz7u4dnq+xTJ6J5rcc=;
+	b=N1haZJ2wrJM1ABqw44ljGUucAOuhjzBwyuXKJgb+8XvhMLbV55rCymZ47Xx6PQ+M
+	ceshjl85Xz/1/QSKpOgyx6+xYfzGqMU03HXIRfDQqbS5i+R4ZaxuQ5oFq9BkJJt60OX
+	ku3/AWe0M8gOKfSKxwF5UhgSBjSQafJeQAPBRcts=
+In-Reply-To:
+ <010601a1f3c9070d-685cf2ed-5db6-49ab-80d9-cb97bc0ca7a3-000000@ap-northeast-1.amazonses.com>
+From: Jiekai He <i@seaslug.moe>
+To: robin.clark@oss.qualcomm.com, lumag@kernel.org
+Cc: neil.armstrong@linaro.org, abhinav.kumar@linux.dev, 
+	jesszhan0024@gmail.com, sean@poorly.run, 
+	marijn.suijten@somainline.org, airlied@gmail.com, simona@ffwll.ch, 
+	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/msm/dsi: phy 7nm: derive the lane config from
+ data-lanes
+Message-ID: <010601a2532611b4-0cff4d13-d346-4ae5-951c-80d5b98ae680-000000@ap-northeast-1.amazonses.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 8 Dec 2026 00:55:33 +0000
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -96,65 +72,199 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.ap-northeast-1.ZNuWYJTX3AC0+KBOptCLUmfpt7SHI3IHQOkB5LcUBhBP6cY5WSpWElQ2N5/Rm+HvriE3mnDhS+CVg02tsA3KAKkClMNixvejJkY0vVdjLtRJQuD2EBZHHHT1rD84raItQTVO4CxeNwLsHKoTx4hYfcdB/UVTn0LeTis7osgztBXJRrMsmYLNe50eLAKwP82x:1.ap-northeast-1.tL27A1JIpKR2Y51a8BkHZBekDcSR82jwOhKrSwgRw2U=:AmazonSES
+X-SES-Outgoing: 2026.12.08-23.251.234.59
 
-The OCP interrupt handler queues ocp_work, but the IRQ is requested
-before the work is initialised. An interrupt in between queues an
-uninitialised work. On detach it is the other way round: devres
-releases in reverse order, so the work is cancelled while the IRQ is
-still live, and a late interrupt can queue the work again to run after
-vreg has been freed.
+LANE_CFG0/LANE_CFG1 hold the logical->physical lane map: one nibble per
+logical lane, each nibble holding BIT(physical lane), and a lane that is
+not routed reads 0. The downstream dsi_phy_hw_v4_0_lane_swap_config()
+packs the same per-logical-lane map into these registers the same way.
 
-Initialise the work before requesting the IRQ.
+The 0x21/0x84 constants the driver writes today are the four-lane identity
+map. That only happens to match a link whose data-lanes are exactly
+<0 1 2 3> or <0 1 2>; a three-lane C-PHY link (Novatek NT36523 here,
+data-lanes =3D <0 1 2>) needs LANE_CFG1 =3D 0x04 so lane 3 is left disabled=
+,
+and a sub-four-lane link wired onto physical lanes 2/3 needs those lanes
+enabled instead of 0/1. Deriving the value from the actual data-lanes map
+covers both, while four-lane links keep 0x21/0x84.
 
-Fixes: e92a4047419c ("regulator: Add QCOM SPMI regulator driver")
-Signed-off-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+Lane ordering (swap) is programmed separately by the DSI controller
+(REG_DSI_LANE_SWAP_CTRL); this register only mirrors which physical lanes
+each logical lane uses, as downstream does. If DT has no data-lanes the
+four-lane identity map is used.
+
+The value is derived from the link's =
+data-lanes rather than from a per-SoC
+table or a separate lane-map binding:=
+ data-lanes is already parsed by
+dsi_host_parse_lane_data() and already =
+drives dlane_swap, so the PHY lane
+config and the controller lane order =
+share a single DT source. A dedicated
+PHY-node lane map would only be =
+needed if a board's PHY routing cannot be
+expressed by data-lanes, or must =
+be expressed independently of the
+controller lane order. The =
+controller-side lane order is dlane_swap; this
+change does not touch it or =
+dsi_phy_hw_v4_0_lane_settings().
+
+Link: https://lists.freedesktop.=
+org/archives/dri-devel/2026-November/616987.html
+Link: https://github.=
+com/LineageOS/android_kernel_samsung_sm8250/blob/lineage-24.=
+0/techpack/display/msm/dsi/dsi_phy_hw_v4_0.c#L146-L154
+
+Signed-off-by: Jiekai He <i@seaslug.moe>
 ---
-Found while proposing a devm-helpers change; Hans de Goede pointed out
-that setting up the source before the work is a driver bug and asked
-for the drivers to be fixed [1].
+ drivers/gpu/drm/msm/dsi/dsi.h=
+             |  2 ++
+ drivers/gpu/drm/msm/dsi/dsi_host.c        | 21 =
++++++++++++++++++++++
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy.c     |  3 +++
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy.h     |  2 ++
+ =
+drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c |  6 +++---
+ 5 files changed, 31 insertions(+), 3 deletions(-)
 
-Tested: built with allmodconfig W=1 for x86_64 and ARM, no new
-warnings. Not tested on hardware; I do not have a board with this PMIC.
-
-[1] https://lore.kernel.org/r/7c433036-fb74-4428-974d-fe8ae3e7de8e@kernel.org
-
-This change was prepared with the help of an AI coding assistant
-(Claude); I reviewed it and stand behind it.
-
- drivers/regulator/qcom_spmi-regulator.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/regulator/qcom_spmi-regulator.c b/drivers/regulator/qcom_spmi-regulator.c
-index 5624a93f0..1bc40f3f2 100644
---- a/drivers/regulator/qcom_spmi-regulator.c
-+++ b/drivers/regulator/qcom_spmi-regulator.c
-@@ -2006,6 +2006,11 @@ static int spmi_regulator_of_parse(struct device_node *node,
- 		vreg->ocp_irq = 0;
- 
- 	if (vreg->ocp_irq) {
-+		ret = devm_delayed_work_autocancel(dev, &vreg->ocp_work,
-+						   spmi_regulator_vs_ocp_work);
-+		if (ret)
-+			return ret;
-+
- 		ret = devm_request_irq(dev, vreg->ocp_irq,
- 			spmi_regulator_vs_ocp_isr, IRQF_TRIGGER_RISING, "ocp",
- 			vreg);
-@@ -2014,11 +2019,6 @@ static int spmi_regulator_of_parse(struct device_node *node,
- 				vreg->ocp_irq, ret);
- 			return ret;
- 		}
--
--		ret = devm_delayed_work_autocancel(dev, &vreg->ocp_work,
--						   spmi_regulator_vs_ocp_work);
--		if (ret)
--			return ret;
+diff --git a/drivers/gpu/drm/msm/dsi/dsi.h b/drivers/gpu/drm/msm/dsi/dsi.h
+index 93c028a12..9a01662df 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi.h
++++ b/drivers/gpu/drm/msm/dsi/dsi.h
+@@ -136,6 +136,8 @@ struct =
+msm_dsi_phy_shared_timings {
+ struct msm_dsi_phy_clk_request {
+ 	unsigned long bitclk_rate;
+ 	unsigned long escclk_rate;
++	u32 lane_cfg0;
++	u32 lane_cfg1;
+ };
+=20
+ void msm_dsi_phy_driver_register(void);
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/d=
+si_host.c
+index b292dfd26..e4ac1e341 100644
+--- a/drivers/gpu/drm/msm/dsi/d=
+si_host.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
+@@ -177,6 +177,7 @@ =
+struct msm_dsi_host {
+ 	/* lane data parsed via DT */
+ 	int dlane_swap;
+ 	int num_data_lanes;
++	u32 data_lane_map[4];
+=20
+ 	/* from phy DT */
+ 	bool cphy_mode;
+@@ -1824,6 +1825,10 @@ static int =
+dsi_host_parse_lane_data(struct msm_dsi_host *msm_host,
+ 			"failed to find data lane mapping, using default\n");
+ 		/* Set the number of date lanes to 4 by default. */
+ 		msm_host->num_data_lanes =3D 4;
++		msm_host->data_lane_map[0] =3D 0;
++		msm_host->data_lane_map[1] =3D 1;
++		msm_host->data_lane_map[2] =3D 2;
++		msm_host->data_lane_map[3] =3D 3;
+ 		return 0;
  	}
- 
- 	return 0;
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
--- 
-2.53.0
+=20
+@@ -1842,6 +1847,9 @@ static int dsi_host_parse_lane_data(struct =
+msm_dsi_host *msm_host,
+ 		return ret;
+ 	}
+=20
++	for (i =3D 0; i < =
+num_lanes; i++)
++		msm_host->data_lane_map[i] =3D lane_map[i];
++
+ 	/*
+ 	 * compare DT specified physical-logical lane mappings with the ones
+ 	 * supported by hardware
+@@ -2403,6 +2411,19 @@ void =
+msm_dsi_host_get_phy_clk_req(struct mipi_dsi_host *host,
+ 	const struct msm_dsi_cfg_handler *cfg_hnd =3D msm_host->cfg_hnd;
+ 	int ret;
+=20
++	/*
++	 * LANE_CFG0/1: one nibble per logical lane, nibble =
+=3D BIT(physical
++	 * lane) from data-lanes; a lane that is not routed =
+reads 0.
++	 */
++	clk_req->lane_cfg0 =3D BIT(msm_host->data_lane_map[0]);
++	clk_req->lane_cfg1 =3D 0;
++	if (msm_host->num_data_lanes > 1)
++		clk_req->lane_cfg0 |=3D BIT(msm_host->data_lane_map[1]) << 4;
++	if (msm_host->num_data_lanes > 2)
++		clk_req->lane_cfg1 |=3D =
+BIT(msm_host->data_lane_map[2]);
++	if (msm_host->num_data_lanes > 3)
++		clk_req->lane_cfg1 |=3D BIT(msm_host->data_lane_map[3]) << 4;
++
+ 	ret =3D cfg_hnd->ops->calc_clk_rate(msm_host, is_bonded_dsi);
+ 	if (ret) {
+ 		pr_err("%s: unable to calc clk rate, %d\n", __func__, ret);
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c b/drivers/gpu/drm/msm/ds=
+i/phy/dsi_phy.c
+index 1fb3899b8..71bc12fb9 100644
+--- =
+a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
++++ b/drivers/gpu/drm/msm/dsi/phy/d=
+si_phy.c
+@@ -744,6 +744,9 @@ int msm_dsi_phy_enable(struct msm_dsi_phy *phy=
+,
+ 	if (!phy || !phy->cfg->ops.enable)
+ 		return -EINVAL;
+=20
++	phy->lane_cfg0 =3D clk_req->lane_cfg0;
++	phy->lane_cfg1 =3D =
+clk_req->lane_cfg1;
++
+ 	dev =3D &phy->pdev->dev;
+=20
+ 	ret =3D pm_runtime_resume_and_get(dev);
+diff --git =
+a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h b/drivers/gpu/drm/msm/dsi/phy/dsi_p=
+hy.h
+index f5d3e806f..cc6d02f9a 100644
+--- a/drivers/gpu/drm/msm/dsi/phy/ds=
+i_phy.h
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
+@@ -116,6 +116,8 @@ struct msm_dsi_phy {
+ 	enum msm_dsi_phy_usecase =
+usecase;
+ 	bool regulator_ldo_mode;
+ 	bool cphy_mode;
++	u32 lane_cfg0;
++	u32 lane_cfg1;
+=20
+ 	struct clk_hw *vco_hw;
+ 	bool pll_on;
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c =
+b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
+index 5d805a797..18043d326 =
+100644
+--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
+@@ -1110,9 +1110,9 @@ =
+static int dsi_7nm_phy_enable(struct msm_dsi_phy *phy,
+ 	    (readl(base + REG_DSI_7nm_PHY_CMN_REVISION_ID0) & (0xf0)) =3D=3D =
+0x20)
+ 		writel(0x04, base + REG_DSI_7nm_PHY_CMN_CTRL_4);
+=20
+-	/* Configure PHY lane swap (TODO: we need to calculate this) */
+-	writel(0x21, base + REG_DSI_7nm_PHY_CMN_LANE_CFG0);
+-	writel(0x84, base + REG_DSI_7nm_PHY_CMN_LANE_CFG1);
++	/* lane map computed from data-lanes by the DSI host */
++	writel(phy->lane_cfg0, base + REG_DSI_7nm_PHY_CMN_LANE_CFG0);
++	writel(phy->lane_cfg1, base + REG_DSI_7nm_PHY_CMN_LANE_CFG1);
+=20
+ 	if (phy->cphy_mode)
+ 		writel(BIT(6), base + REG_DSI_7nm_PHY_CMN_GLBL_CTR=
+L);
+--=20
+2.47.3
 
