@@ -1,56 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796736566;
-	b=JpvsWuy/bK5e9TIyAjWhS6WWnICt1La5CJV7xhSE6nLKTQEqCvp5/J+gebZ4Uag/6amU
-	 FZolVYcQX1yaw+yAOfKW0jCnO8DSvccWUrGDqMQHyCOjayiQCSoLrvaSecMvLGpjw4y1J
-	 7sAOziTzBgfgy7gXyIQaqzPd52jWUF5KnX86bShiUJ8ZRQP8MrjbJPmGr0d8ZUykDcvih
-	 5stN9WxO7//7gkEbmt4CIoUNskj1t6cx0moJPqi1IxL1piYkLfawn9xRf9ufA53Z2px47
-	 bmWPK7ZQ8FjWfEKuEDd/WckMFohujLGkTI4DGjFWGj9PUaqkkPQdRVncY9Zv1UO5dLQ==
+	t=1796737215;
+	b=0OUPULdWF3tIEa+n6S3firADgI0E2sOj/Kbo+DYtyf4p1o/VDX4pARY+5+9q9PVPMRn3
+	 t1Ks0aEFGJuQbflP+3VMWZN64XyOkBbPt+/z6nmQNOVHhb4aLsBYGLTLI5ZFN3sZX7E/M
+	 tVUwkKGmTWgSItNbrqZ0z59e4XRI/uz5RuXOaScAnSnmz9txQUDi/Ijxe2aiKCvbpjpN9
+	 jh6oIYk5HaH2/hdbiyRyB6fbmVaQhGaUMfnW19xUeuoxcAq8Yg78n6Bg+CsAvM89d33ot
+	 lAFqLW24PjyEBmagCLTQAfMpgnKxQy5Rqh0L/shQbUf2VW1mcU1ivCYZvU8T8KkT8mA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796736566;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=z6yPOzyWIcKZRrFFECzJpCOTrWuZeueahgkQHQo3pWg=;
-	b=FDnpKFvO1vwawtgB1FnlGdOaEcIQPNmQXdwLeX2hbo7QosGFRGu1xp4fsFombwc2xb5Q
-	 x9/jcL1VaFs8pCsObZGtyrNUAvaCh12dVnUsEEVxFKsxi6D7ylTbamVnYCl0x9Gj1hsoj
-	 cBZgnENbGrMO06hqqNgShU+TtUkS41GEb5w8UkdlSGqdCkxgr2ziNku1c+p/YxiHqcnSF
-	 sVivH5LwgTwGir1sPu4ZwgvfaT2YvTdveeHz/clrQUN1q5S0e4vJqmaIDvesrfV13iHeu
-	 +fXarzHr1GYnH1FHeaGVZhf1y19VRWW3XiBLbXzdw/J06/HBtyOFk+hZxAUr0W4gcMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796737215;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=6fEwwo/kaiw/bnkBP9LiFe9cqIJfMRnIMBijdoHfdZk=;
+	b=ezgwTTm3X3n1eegs3Z83zEReLdnZis/9Yf9tDgZWbwRbYuN6RcfmWRqeVDH5G2Ic+pTl
+	 t/QE95bqrHM1GL58xWc7y5d+xOgeQHrcN9ngDyaRPrGnqitdDhHwmF3JZOGszh2CQ+JYe
+	 t4X+nCNgFtuMwfyv/437yAjWaP3RgSdmshY6WJSqSokw5bU8+fMknSYmKIM0JEfMUDit7
+	 fQ08nrlW/8o++3/GDMKVKOahR0YV+RJq0XNjc9ZvNFw/40MpwMGR6F7Y/4cikHWL5ZqqK
+	 Oqo1EKXeHlBj7+4vBdjsfux5XN9TL0XYC1eDRIRVU6G+2IgIw9onfl5PVTQ8T8D7XMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail2.sysu.edu.cn;
-	spf=pass smtp.mailfrom=mail2.sysu.edu.cn;
-	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=4d4Akcp+;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HgmN7TNM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70464606A333;
-	Tue,  8 Dec 2026 13:29:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70464606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail2.sysu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail2.sysu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E1F0606A339;
+	Tue,  8 Dec 2026 13:40:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=4d4Akcp+
-Received: from localhost.localdomain (unknown [120.234.36.158])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 702b42dba;
-	Tue, 8 Dec 2026 21:29:20 +0800 (GMT+08:00)
-From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Johan Hovold <johan@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HgmN7TNM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 604021F0092B;
+	Tue,  8 Dec 2026 13:40:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796737215;
+	bh=6fEwwo/kaiw/bnkBP9LiFe9cqIJfMRnIMBijdoHfdZk=;
+	h=From:To:Cc:Subject:Date;
+	b=HgmN7TNMxki6BuwHKTaLV3qr0eV0cH3Z7XlA9zIZZ7A82M7ZCvBnLFOsrRLsKWwJ3
+	 sXMj6/2Wdz/+3fhIy4N03S1xq8dFqwsxkR6D2EcmdihOIyf4AegM9k1jhrNncsaugN
+	 +55Bh8bFH+5RGXf0JhjDFpXTc09M5dAxFB9gIIAIgh8oRJMPPCp6tqjtVa0fwSvGUz
+	 Y+bByCS9p9qzgwTxJUCR52FGDI2n2uvU0slh5+4wv7+4QudJ6a0IBKrkLLqMqU/Nbu
+	 2ms+/NSD6EZLrIijcBHQA2RPEkjNAut9vZq297ouS8vEma0nhHYUx3Bp08uqamt3IG
+	 kOzSid4lwpBSw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	"Bryan O'Donoghue" <bryan.odonoghue@linaro.org>,
+	=?UTF-8?q?Matti=20Lehtim=C3=A4ki?= <matti.lehtimaki@gmail.com>,
+	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Amit Kucheria <amitk@kernel.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Aubrey Li <aubrey.li@linux.intel.com>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Eduardo Valentin <edubezval@gmail.com>,
+	Fabio Estevam <festevam@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	imx@lists.linux.dev,
+	Jez Ng <jez@sfcompute.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	Len Brown <len.brown@intel.com>,
+	Lina Iyer <lina.iyer@linaro.org>,
+	linux-arm-kernel@lists.infradead.org,
 	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Juntao Hu <hujt25@mail2.sysu.edu.cn>
-Subject: [PATCH v2 3/4] misc: fastrpc: exclude mapped buffers from inline overlap calculation
-Date: Tue,  8 Dec 2026 21:29:06 +0800
-Message-ID: <20261208132907.25686-4-hujt25@mail2.sysu.edu.cn>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261208132907.25686-1-hujt25@mail2.sysu.edu.cn>
-References: <20261208132907.25686-1-hujt25@mail2.sysu.edu.cn>
+	linux-pm@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	Luca Weiss <luca@lucaweiss.eu>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Muzaffer Kadir <muzafferkadir@mainlining.org>,
+	Peng Fan <peng.fan@nxp.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Priyansh Jain <priyansh.jain@oss.qualcomm.com>,
+	Rajendra Nayak <quic_rjendra@quicinc.com>,
+	Ricardo Neri <ricardo.neri-calderon@linux.intel.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Shawn Guo <shawn.guo@linaro.org>,
+	Stephan Gerhold <stephan.gerhold@kernkonzept.com>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
+	Zhang Rui <rui.zhang@intel.com>
+Subject: [PATCH v2 0/7] thermal: Fix 7 remaining critical and high bugs across thermal drivers
+Date: Tue,  8 Dec 2026 13:39:01 +0000
+Message-ID: <20261208134006.225299-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,135 +92,79 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa255d82dd303a1kunmcb9b9216116b
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHkxKVhhJSUIaS0sZTU8YSFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSUtVSUhPVUhNVUpOQ1lXWRYaDxIVHRRZQVlLVUtVS1VLWQ
-	Y+
-DKIM-Signature: a=rsa-sha256;
-	b=4d4Akcp+3hGIVhZxb9ExZxLvjJI7hL2HabeHWLMBmdx1V/2xrLK2KA+1C0PXPdn2xPSi4z/P2KHwdYLxxAPkZCdRtwQ/dnKO5qFtHe3CSzzF8cQZZSvprS+JEE24dUQJRjB6PnAPT0lagmOdRJk+q5aZNyScIBcTzS7XgCdSKHs=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
-	bh=z6yPOzyWIcKZRrFFECzJpCOTrWuZeueahgkQHQo3pWg=;
-	h=date:mime-version:subject:message-id:from;
 
-fastrpc_get_buff_overlaps() merges user address ranges across all
-invoke arguments without distinguishing dma-buf-backed ("mapped",
-fd != 0 && fd != -1) arguments from inline arguments. However,
-fastrpc_get_payload_size() only reserves payload space for inline
-arguments because mapped arguments are not copied into the invoke
-payload buffer.
+These issues were reported by Sashiko.
 
-When an inline argument overlaps a mapped argument's user virtual
-address range, the mapped argument inflates olaps[oix].offset without
-contributing any bytes to the payload buffer. fastrpc_get_args() then
-computes rpra[i].buf.pv = args - olaps[oix].offset before
-ctx->buf->virt and performs an out-of-bounds kernel write via
-copy_from_user() (or out-of-bounds read in fastrpc_put_args()).
+v1 => v2:
+ - Rebase onto thermal/linux-next
+ - Drop 3 patches already applied (intel_hfi alloc_pages_exact byte size, int3400, tmon)
+ - Rework intel_hfi to keep info->hfi_instance linked for DPTI recovery and publish hdr with release/acquire semantics
+ - Track thermal zone mode in imx91_thermal and return -EAGAIN when disabled
+ - Collect Reviewed-by and Tested-by tags
 
-Skip mapped and zero-length arguments when computing inline overlap
-offsets in fastrpc_get_buff_overlaps(), while retaining all raix
-entries for iteration. Also verify inline copy spans remain within the
-allocated invoke payload buffer in fastrpc_get_args() and
-fastrpc_put_args().
+Cc: "Bryan O'Donoghue" <bryan.odonoghue@linaro.org>
+Cc: "Matti Lehtimäki" <matti.lehtimaki@gmail.com>
+Cc: "Niklas Söderlund" <niklas.soderlund@ragnatech.se>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Amit Kucheria <amitk@kernel.org>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Aubrey Li <aubrey.li@linux.intel.com>
+Cc: Daniel Lezcano <daniel.lezcano@kernel.org>
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Eduardo Valentin <edubezval@gmail.com>
+Cc: Fabio Estevam <festevam@gmail.com>
+Cc: Frank Li <Frank.Li@nxp.com>
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: imx@lists.linux.dev
+Cc: Jez Ng <jez@sfcompute.com>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
+Cc: Len Brown <len.brown@intel.com>
+Cc: Lina Iyer <lina.iyer@linaro.org>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-pm@vger.kernel.org
+Cc: linux-renesas-soc@vger.kernel.org
+Cc: Luca Weiss <luca@lucaweiss.eu>
+Cc: Lukasz Luba <lukasz.luba@arm.com>
+Cc: Magnus Damm <magnus.damm@gmail.com>
+Cc: Muzaffer Kadir <muzafferkadir@mainlining.org>
+Cc: Peng Fan <peng.fan@nxp.com>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>
+Cc: Priyansh Jain <priyansh.jain@oss.qualcomm.com>
+Cc: Rajendra Nayak <quic_rjendra@quicinc.com>
+Cc: Ricardo Neri <ricardo.neri-calderon@linux.intel.com>
+Cc: Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Shawn Guo <shawn.guo@linaro.org>
+Cc: Stephan Gerhold <stephan.gerhold@kernkonzept.com>
+Cc: Thara Gopinath <thara.gopinath@gmail.com>
+Cc: Zhang Rui <rui.zhang@intel.com>
 
-Fixes: 25e8dfb83cda ("misc: fastrpc: take into account of overlapping buffers")
-Cc: stable@vger.kernel.org
-Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
----
-Changes in v2:
-- Update Fixes tag to 25e8dfb83cda ("misc: fastrpc: take into account of
-  overlapping buffers").
-- Compare rpra[i].buf.pv as u64 in fastrpc_put_args() for 32-bit safety.
+Lee Jones (7):
+  thermal: intel: hfi: Guard against uninitialised hfi_instance on
+    allocation failure
+  thermal/drivers/qcom/tsens-v1: Validate sensor count before legacy
+    calibration
+  thermal/drivers/qcom/tsens: Bound sensor initialisation by num_sensors
+  thermal/drivers/qcom/tsens: Drop __init from ops init callbacks
+  thermal/drivers/rcar: Free IRQs before cancelling delayed work on
+    remove
+  thermal/drivers/imx91: Use pm_runtime_resume_and_get() in
+    imx91_tmu_change_mode()
+  thermal/drivers/imx91: Return -EAGAIN when disabled and hold runtime
+    PM in imx91_tmu_get_temp()
 
- drivers/misc/fastrpc.c | 41 +++++++++++++++++++++++++++++++++++++----
- 1 file changed, 37 insertions(+), 4 deletions(-)
+ drivers/thermal/imx91_thermal.c        | 16 +++++-
+ drivers/thermal/intel/intel_hfi.c      | 22 +++++---
+ drivers/thermal/qcom/tsens-v0_1.c      | 73 ++++++++++----------------
+ drivers/thermal/qcom/tsens-v1.c        | 60 ++++++++-------------
+ drivers/thermal/qcom/tsens-v2.c        |  2 +-
+ drivers/thermal/qcom/tsens.c           |  2 +-
+ drivers/thermal/renesas/rcar_thermal.c | 18 ++++++-
+ 7 files changed, 99 insertions(+), 94 deletions(-)
 
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index 61adce8..20e005e 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -665,17 +665,27 @@ static int fastrpc_get_buff_overlaps(struct fastrpc_invoke_ctx *ctx)
- 	int i;
- 
- 	for (i = 0; i < ctx->nbufs; ++i) {
-+		ctx->olaps[i].raix = i;
-+		if ((ctx->args[i].fd != 0 && ctx->args[i].fd != -1) ||
-+		    !ctx->args[i].length)
-+			continue;
-+
- 		ctx->olaps[i].start = ctx->args[i].ptr;
- 		if (check_add_overflow(ctx->olaps[i].start,
- 				       ctx->args[i].length,
- 				       &ctx->olaps[i].end))
- 			return -EINVAL;
--		ctx->olaps[i].raix = i;
- 	}
- 
- 	sort(ctx->olaps, ctx->nbufs, sizeof(*ctx->olaps), olaps_cmp, NULL);
- 
- 	for (i = 0; i < ctx->nbufs; ++i) {
-+		int raix = ctx->olaps[i].raix;
-+
-+		if ((ctx->args[raix].fd != 0 && ctx->args[raix].fd != -1) ||
-+		    !ctx->args[raix].length)
-+			continue;
-+
- 		/* Falling inside previous range */
- 		if (ctx->olaps[i].start < max_end) {
- 			ctx->olaps[i].mstart = max_end;
-@@ -1198,7 +1208,18 @@ static int fastrpc_get_args(u32 kernel, struct fastrpc_invoke_ctx *ctx)
- 				goto bail;
- 			}
- 
-+			if (ctx->olaps[oix].offset >
-+			    args - ((uintptr_t)ctx->buf->virt + metalen)) {
-+				err = -EINVAL;
-+				goto bail;
-+			}
-+
- 			rpra[i].buf.pv = args - ctx->olaps[oix].offset;
-+			if (len > (uintptr_t)ctx->buf->virt + pkt_size -
-+				  (uintptr_t)rpra[i].buf.pv) {
-+				err = -EINVAL;
-+				goto bail;
-+			}
- 			pages[i].addr = ctx->buf->dma_addr -
- 					ctx->olaps[oix].offset +
- 					(pkt_size - rlen);
-@@ -1260,17 +1281,29 @@ static int fastrpc_put_args(struct fastrpc_invoke_ctx *ctx,
- 
- 	for (i = inbufs; i < ctx->nbufs; ++i) {
- 		if (!ctx->maps[i]) {
--			void *src = (void *)(uintptr_t)rpra[i].buf.pv;
-+			u64 src = rpra[i].buf.pv;
- 			void *dst = (void *)(uintptr_t)ctx->args[i].ptr;
- 			u64 len = rpra[i].buf.len;
-+			u64 buf_start = (uintptr_t)ctx->buf->virt;
-+			u64 buf_end = buf_start + ctx->buf->size;
-+
-+			if (!len)
-+				continue;
-+
-+			if (src < buf_start || src > buf_end ||
-+			    len > buf_end - src) {
-+				ret = -EINVAL;
-+				goto cleanup_fdlist;
-+			}
- 
- 			if (!kernel) {
--				if (copy_to_user((void __user *)dst, src, len)) {
-+				if (copy_to_user((void __user *)dst,
-+						 (void *)(uintptr_t)src, len)) {
- 					ret = -EFAULT;
- 					goto cleanup_fdlist;
- 				}
- 			} else {
--				memcpy(dst, src, len);
-+				memcpy(dst, (void *)(uintptr_t)src, len);
- 			}
- 		}
- 	}
 -- 
-2.34.1
+2.56.1.987.g2ec0ab4260-goog
 
