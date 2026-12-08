@@ -1,62 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796751817;
-	b=Rf7hGsUZe+ewceXTRwNG9hNzbU8J1N81TkkVlrQOsGx0piY6WYypjefIUiJ80zIeMVjG
-	 Lcna2d//1E4JOlEEQHB7TGxLolKNJv2bcXGgX7drf6EzHx+tCgBxvyn35Rfq2Lb5TkQh9
-	 L0Dw5gDNbF6c3N2qASWfQiVhQqZ0mzJPTE+Gun0d9HxxRAdnjc+eDyTDEYHB7Gx7BAK1U
-	 4QA5VpGvb6wXWWipdlPNu1UlPo+ezIrelUmSIjKE9Pb6E4xj4Tgp7fJxkHCkSCG26AHM8
-	 SK8qGyAVvqBwmjFiPOYLngksFAUcwoNSxWFLlx1pEsDQunfhlgtyg3ooBzX1H4isF2Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796751817;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=z6rgSWhJXkwgxEtVcXB7Hl3HDHGASg10rvd6j5Ikd9E=;
-	b=IjlLTRyjQ4UlePt6roeIDEv5qDG73oB5uvTf8ScKiDTeddwAGnOa9SvCNBfoeVJKd2rR
-	 F5pRfA+hWDjTNArJgOA6jWfWtXDMLQjn8dgO1DACiVcG8P8nEbq/pZn8zKmiANCt7JqP7
-	 UgdY+tHsiKqLUEOWtJ8yHxw+GpZypwnCWLDLBjDFUu6aolZXZxZNgvKM5/TOPVgeJM5KI
-	 BMG2dKSOVhTh6dt2a+XL0fA+uyhxMaFqYrlUV0vL7BmgKNQxB9KL/z2bjPtcyhPQSkmNg
-	 mcHIyYlAp3RsL1haL/YytMjqN3QJBWNNfItypo+hSvfqqXBl2REO/BsuYaYLPOLvqDw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ZspE7JDt;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 35D33606A31D;
-	Tue,  8 Dec 2026 17:43:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35D33606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796753062;
+	b=KE75eLwgERMG5GMLr0J/VPw4Q3ckdgVOgHWbPk8/Yj5+n7X6c3iBAAhctuYSHGmkk8dl
+	 bU8wo4xcIuRuRjlRNbOKl2GePefQu2nASRAbf3a4H5KeORFeA+yVu0LgM3ahxQOF/++KZ
+	 RoUvcbElXMBDGD3rNhHGhxxIlZJf8vsjrD7fWruK2SBtvkKiERNqhCNcgUBKetFJIc84W
+	 Tk7MY5wXtdblz1H2oUeMGoJaYOMQqnLj7ibteWjfR2kfu179Zid9a57VNZxPy4vKlqAV1
+	 xtVcR8WUid/p9R0NWbi+eXwXgo5PbVQ19RyCXQ3ghWjDirpC/VF0ikr4pQD5dKPUMGQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796753062;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=m+igMXVGViUqImN1ltq3E557idQEyu1iyUiHgD+d49g=;
+	b=daG/oRq9oV59Y6yqdCjQbOZ/8yQRM+dF0ofqdbgSQsM7QKZSNmvSfNQ3isVLA5v55FmW
+	 bSduhjG2BEvOcR1k1jkym23h5JsU+6MeZepZgUarWz61H2hezzDVlLUq7HjiNVuP3xtMR
+	 /5l+GRgZNkIojL8hoVdim54UspvssDFS9AUH7QF2wPTVwYdnKJOjI3bMsEPDYnncseoE5
+	 q5MnHzL0IwyOe7jxCFUnUNPSFMl1Tkiu2SRg5cavx/iLe45oIwnaLb4lb39oQl2NZZQ72
+	 RYN0DZfpxFqnvqVRBUyTMOpPNQ/rY4rj7n4d9+gqp40/q89016QpgeHwMadlCE/9vWQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1T4WZSr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53E13606A31D
+	for <linux-arm-msm@vger.kernel.org>; Tue,  8 Dec 2026 18:04:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ZspE7JDt
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A8CCD1476;
-	Tue,  8 Dec 2026 09:43:33 -0800 (PST)
-Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7DC4B3F86F;
-	Tue,  8 Dec 2026 09:43:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796751816; bh=EjG+Tq1efBEl1S6FlSFhueDXrsVOeLc5tRBhDqctIWI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=ZspE7JDtnj4svXJFGENv8hcq2tufk+kEkL8RXSqHG9s/dFawYFQ8pltMqTRQYK8Zk
-	 hErB804bAvqxi+OBBPRHgL5TsFhpuEjbzqgdANmsUh1CrKTeHN+9X8cuKHnNUKRDv3
-	 iW533vQxKntHaMeUFAjMgmq7wMevuvVnBXL4v/HU=
-Date: Tue, 8 Dec 2026 17:43:31 +0000
-From: Cristian Marussi <cristian.marussi@arm.com>
-To: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
-Cc: Sudeep Holla <sudeep.holla@kernel.org>,
-	Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
-	Cristian Marussi <cristian.marussi@arm.com>,
-	Pragnesh Papaniya <pragnesh.papaniya@oss.qualcomm.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>, arm-scmi@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
-	okerixx@gmail.com
-Subject: Re: [BUG] x1e80100: SCMI perf fast-channel level requests closer
- than ~500 us are lost; CPUs stay at the lowest OPP
-Message-ID: <axhBw5Dn3V5I5dj3@pluto>
-References: <20261208040333.303678-1-felipe.infante.de.castro@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1T4WZSr
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796753062;
+	b=ix6s2xjW5fiegWXgWy+9Z02AMfPvmX+GRrtdx7ruehGtzs3/DABd/MbjQh2vzyYPTnSJ
+	 a4vCEYm5E9Sys020MwHb7ttxIsOvgovqWPoRkKxFVQ5vUbab1Chq8m0LGxmYb8TcBH4Bo
+	 SKxBmo3oKVrGASW952A6Aq2E+usZENNRubr+GceHL2yVWQUpB3xTi/HDJPIgeUMw6j3sI
+	 g7cDjqL1r44HIf1ucR6ta7R0txGA7tYUTTNxyshkixpN9LFHJTZmQfLjjkgsE6Rk8QpcM
+	 2qA6MVJKHj+WlwXJTYxI91a1d5JS1mKy5pPWXosfDZ3dzTS6vMnfbQCufyLfgJQZlCQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796753062;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=m+igMXVGViUqImN1ltq3E557idQEyu1iyUiHgD+d49g=;
+	b=skIXBWBueKkTrgD006sjxvS7VB3VsYt6GcHas0Bp0ISIGu63M7KhB77t0IaoygxpSrgD
+	 rK4O+h9xNiFQBTXbFbw+TezEXdb026lddTbeDd6XHNv6qIaMzYOUhpibEBXlz5nvOdCTt
+	 2+M0QZC3llC2tVJZVibmCjf0mBHoshMFJSOrwdxvMogExG4nRgGyz0auq+zupScC8skbB
+	 O045Cg/+JCARuz5PnUX6c3i1V3Zw2KPJ1FN+czWQW2X8/CNDLthBa876D3Sq+WP+9jdoq
+	 93jNR2ufUMgN4cMOzOxgFgQbY+CDs3h/2Meo7+WBS6innSMeyvCiuwi+bIX54AuH4Hg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 93F9F1F00936;
+	Tue,  8 Dec 2026 18:04:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796753062;
+	bh=m+igMXVGViUqImN1ltq3E557idQEyu1iyUiHgD+d49g=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=g1T4WZSrSQi92ZrbYNzEyJQiTr1pmQC+ylMzBs0chvqQNCtqJjCZo6hAKG0uIX/qJ
+	 pdZQinGPYy8KoC5V2f8B7fW8rd9B5jdtcKY7Zl+pM5WImh0h5baEanvnDVnAxnt0Um
+	 j9MkXxdaRhg5k5WyxDfC0pnXiIfEQDyiTEiYa9zwsQ6bGegD8TUxDqWEcVbvDBSGt+
+	 O4G0QbzHQ7FVIy59wAx1wncpMFi/fmcNhBeqFRK8mNGEy0sImYYpeMLlVh3dG6EROb
+	 o0vBdtrXQxsDCCQkuV5An+1Z47o/0WyqVx76gWfAsq8aOTBL+kL1wSs2ovP/C1yH7+
+	 aAVzd8P+/9TVA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 11DB55145B;
+	Tue,  8 Dec 2026 18:04:21 +0000 (UTC)
+From: Zhongyuan Zhang via B4 Relay <devnull+zhongyuan026.gmail.com@kernel.org>
+Date: Tue, 08 Dec 2026 19:04:19 +0100
+Subject: [PATCH] drm/msm/dp: read the sink again when its EDID was dropped
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -66,119 +82,104 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208040333.303678-1-felipe.infante.de.castro@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-upstream-dp-edid-reread-v1-1-6d5ffb426191@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMzQrCMBAE4Fcpe3axjX/BVxEPm2S1ERrDbiqF0
+ nc30eM3zMwKyhJZ4dqtIPyJGt+pYth14EdKT8YYqsH05jyY3uKctQjThCEjhxhQuDKgvRz8icL
+ ROuegrrPwIy6/59v9b53di31pd63hSBmdUPJjixIvZT+RFhbYti97eRsfmQAAAA==
+X-Change-ID: 20261208-upstream-dp-edid-reread-873c5ad48bbb
+To: Rob Clark <robin.clark@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ freedreno@lists.freedesktop.org, Zhongyuan Zhang <zhongyuan026@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796753060; l=2714;
+ i=zhongyuan026@gmail.com; s=20261204; h=from:subject:message-id;
+ bh=AXPef2qnZgSXcXiAPu5p0KTknZIgIDBRahbhnu6Is5o=;
+ b=fwHuOX0CyFz50902oUfGSor0q5sIP5bqVEGGyU5kdOybsn88p91FzyWPf21ro2yCK7hxx2iW5
+ PTVukxe1koMDKHt2lg/HL9mId9dVqnOXSZSw0Q+JbGJ9L5MWk3Cz3pQ
+X-Developer-Key: i=zhongyuan026@gmail.com; a=ed25519;
+ pk=LXUzJruFhHk72kGUipnMzWjZmowP81WocjfgTfEt5CU=
+X-Endpoint-Received: by B4 Relay for zhongyuan026@gmail.com/20261204 with
+ auth_id=1741
+X-Original-From: Zhongyuan Zhang <zhongyuan026@gmail.com>
+Reply-To: zhongyuan026@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 11:03:33PM -0500, Felipe Infante de Castro wrote:
-> Hi,
-> 
+From: Zhongyuan Zhang <zhongyuan026@gmail.com>
 
-Hi,
+Since commit c354a5ff0cef ("drm/msm/dp: don't take extra references on
+multiple plug events"), msm_dp_hpd_plug_handle() ignores "connected"
+events while the sink is plugged. The probe helper, however, drops the
+EDID of a connector that it sees disconnected without an unplug event
+reaching the driver, for example when the connector is forced off
+through sysfs. When the connector is enabled again, the next probe
+reports it connected, the plug event is ignored, msm_dp_bridge_get_modes()
+finds no EDID and the probe helper falls back to the no-EDID modes with
+640x480 preferred.
 
-> On a Microsoft Surface Laptop 7 15" (X1E-80-100), a CPU cluster sometimes
-> stays at its lowest OPP (710400 kHz) although the last PERF_LEVEL_SET the
-> kernel wrote to the fast channel asked for the highest one. Since the
-> governor's request does not change, nothing is written again, and the
-> cluster stays slow until the next change of request. It looks like the
-> firmware drops a level request that arrives shortly after the previous one.
-> 
-> Setup
-> 
->   Kernel: 7.3.6 distribution kernel (Omarchy 7.3.6-43), not mainline. It
->   carries the "cpufreq: scmi: boost" series from Qualcomm among other X1E
->   patches. I can retest on mainline or linux-next if that helps.
-> 
->   arm-scmi: SCMI Protocol v2.0 'Qualcomm:' Firmware version 0x20000
->   Quirks enabled: perf_level_get_fc_force, clock_rates_triplet_out_of_spec
-> 
->   scmi-cpufreq with fast switching, schedutil. The firmware reports no rate
->   limit for the domains or the fast channels, so transition_delay_us is 0
->   and schedutil/rate_limit_us ends up at 45 (cpuinfo_transition_latency is
->   30000 ns).
-> 
-> How I measured it
-> 
->   A user-space probe pinned to CPU 4 sleeps 5-100 ms, then spins for 3 ms
->   counting loop iterations, and reads scaling_cur_freq before and after and
->   cpuinfo_cur_freq after. A sample is "at the lowest step" when
->   scaling_cur_freq was the same before and after, yet the loop ran at the
->   speed of 550-850 MHz.
-> 
->   Alongside, a trace of scmi:scmi_fc_call, power:cpu_frequency and
->   power:cpu_idle (CPUs 4-7), trace clock mono, 123 s, uclamp.min 1024 on the
->   probe so the request is the top OPP. Perf domain 1 is CPUs 4-7; it got
->   36562 PERF_LEVEL_SET calls in that time.
-> 
-> Result of the trace
-> 
->   2045 samples with a steady scaling_cur_freq; 180 at the lowest step.
-> 
->   In all 180, the last PERF_LEVEL_SET for domain 1 before the spin was
->   level 15 (4012800 kHz). In 178 of them the request before that was
->   level 0 (710400 kHz). The fast-channel readback after the spin
->   (PERF_LEVEL_GET) was level 0 in 175 of the 180.
-> 
->   In the 1031 samples that ran at full speed, the readback was level 15 in
->   1029.
-> 
->   Rate of samples at the lowest step by the time between the last two
->   PERF_LEVEL_SET calls before the spin (last one = level 15):
-> 
->       0 -  100 us:   42 of  92  (46%)
->     100 -  200 us:   69 of 382  (18%)
->     200 -  500 us:   62 of 309  (20%)
->     500 - 1000 us:    5 of 286  ( 2%)
->    1000 - 2000 us:    1 of 340
->        > 2000 us:     1 of 634
-> 
->   One example (times relative to the start of the spin):
-> 
->      -2496 us  PERF_LEVEL_SET domain 1 level 0   (from CPU 5, idle)
->       -946 us  PERF_LEVEL_SET domain 1 level 15  (from CPU 6, idle)
->       -586 us  PERF_LEVEL_SET domain 1 level 0   (from CPU 1, idle)
->       -451 us  PERF_LEVEL_SET domain 1 level 15  (from CPU 4, idle)
->          0     spin starts; runs 3 ms at about 700 MHz
->      +3008 us  spin ends; PERF_LEVEL_GET reads level 0
-> 
-> Raising the governor's rate limit removes it
-> 
->   Same probe without tracing, Performance profile, 2 x 60 s per setting:
-> 
->     schedutil/rate_limit_us    samples at the lowest step
->         45 (default)             35 of 1502  (2.3%)
->        100                       36 of 1546  (2.3%)
->        200                       17 of 1445  (1.2%)
->        500                        1 of 1542  (0.1%)
->       1000                        0 of 1322
->       2000                        0 of 961
-> 
->   It is independent of boost (same rate with cpufreq/boost at 0) and it also
->   happens with lower caps on the request. Disabling the cpu-sleep-0 idle
->   state reduces it to about a third; I do not know why.
-> 
->   For a steady single-threaded load the effect can last the whole run: a
->   pinned one-second "openssl speed" run now and then comes out at 18% of
->   its normal result.
-> 
-> Question
-> 
->   Is there a minimum interval the X1E firmware needs between fast-channel
->   level writes? If so, should it be reported through the fast channel's
->   rate limit, or does this want a quirk that sets one (500 us or more, from
->   the numbers above) for this firmware?
+On an external DisplayPort monitor (USB-C DP altmode):
 
-Nice analysis ! I have no clue if the FW has such a limitation on the
-FCs minimum update interval (but it is plausible) and my guess is that
-yes you will need most probably a Quirk at least up until this FW version
+  echo off > /sys/class/drm/card1-DP-1/status
+  echo detect > /sys/class/drm/card1-DP-1/status
 
- arm-scmi: SCMI Protocol v2.0 'Qualcomm:' Firmware version 0x20000
+leaves the monitor with 5 modes instead of its 47, and the compositor
+drives it at 640x480.
 
-...but given that AFAICR the above reported FW version 0x20000, derived from
-BASE.impl_version, has NEVER been properly updated in the past even when the
-FW had been updated and bugs fixed, and give that is all what is needed for
-Quirks to be matched against a FW, I suppose such a Quirk will be probably
-be forever even if/when FW guys will fix this and start reporting rate_limit_us.
+Read the sink again from the plug handler when it is still plugged but
+the connector has no EDID, without taking another runtime PM reference:
+the one from the first plug event is still held.
 
-Thanks,
-Cristian
+Tested on the Xiaomi 13 Ultra (SM8550) with next-20261207 and out-of-tree
+board support, with a 3440x1440 monitor on USB-C: the sequence above
+now restores all 47 modes and the monitor comes back at 3440x1440.
+
+Fixes: c354a5ff0cef ("drm/msm/dp: don't take extra references on multiple plug events")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Zhongyuan Zhang <zhongyuan026@gmail.com>
+---
+Note for reviewers: an alternative would be for the DP bridge to provide the
+EDID through .edid_read, so that the probe helper reads it on every probe.
+This patch is the minimal fix on top of the plug event change.
+---
+ drivers/gpu/drm/msm/dp/dp_display.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
+index 3493cffb989a..62ed46042ed4 100644
+--- a/drivers/gpu/drm/msm/dp/dp_display.c
++++ b/drivers/gpu/drm/msm/dp/dp_display.c
+@@ -418,8 +418,16 @@ static int msm_dp_hpd_plug_handle(struct msm_dp_display_private *dp)
+ 
+ 	guard(mutex)(&dp->plugged_lock);
+ 
+-	if (dp->plugged)
+-		return 0;
++	if (dp->plugged) {
++		/* EDID dropped by the probe helper, e.g. forced off: read it again */
++		if (dp->msm_dp_display.connector->edid_blob_ptr)
++			return 0;
++
++		msm_dp_aux_enable_xfers(dp->aux, true);
++		msm_dp_display_host_phy_init(dp);
++
++		return msm_dp_display_process_hpd_high(dp);
++	}
+ 
+ 	ret = pm_runtime_resume_and_get(&pdev->dev);
+ 	if (ret) {
+
+---
+base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
+change-id: 20261208-upstream-dp-edid-reread-873c5ad48bbb
+
+Best regards,
+--  
+Zhongyuan Zhang <zhongyuan026@gmail.com>
+
+
