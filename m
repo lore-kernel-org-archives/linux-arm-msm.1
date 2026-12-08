@@ -1,64 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796694099;
-	b=iAkDaEpcLJCa6cSjFF6T3EkQi65c0+/+vl5o7LalXT9RNf6QbEUsRQU6W6/Ce/ukr8kK
-	 7S+A+FiY4VzQ/nXAPe7zmjK8fUQP2M6DlGXhcJ7r0bfd6sr7qHTIXJRVRohsE18HH8jmu
-	 mk2B/vCC1FgAswNbNsaZ8lYeJGdmEZ09vNJLHLjAvlXqXm5VszW06H8IZfBqIh9gdfA1H
-	 A2BuU/iC32wFrDeMSKpQ+CU+raZ//ckx23ITGa3sl1jGcxeU2POwTsy7FheMZN0t2ch5G
-	 6dqPF83EYIDpszxP3WeaSAzysQdlNvFoD/yPiK5wohT7uqhGkullYN5tsuAmQeZl/ig==
+	t=1796695717;
+	b=wALoqFDfX2jrER/7CFGgIPwag0cTVwEoRWyLkApacKXtCuPZ5E2xj09QlYQIUEORYBUp
+	 hR5yMMFoeVyHfl95KMeqXB3KxAx7OiKA4bbJ+ZdDBOf5XYHP/ovX3mhJgijgLGcsGFsKA
+	 rya52j4D8+kHY6s7Gbayd1j4IOpT8pPcDgjO/kx7HNu6qNSwenS8MR30NO8Tu7fkr2/aB
+	 tFSVYqOlVHU/vGOsW/QY5x+DHIU6IFmR/VTh1hP+N2Ho9E7PCSH9RiVywTokxCMAGF3gN
+	 +cuOU27z1TKPH8vLQtfVL0U1LH/lN2FlfKzdDv5RGaIkfm3ZRQwpS4kSj5KnR2oAPiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796694099;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:
-	 Feedback-ID:X-SES-Outgoing;
-	bh=64h4X7r9BKhpdpl8ToSmr6/IwB3JE49wctXaQJoApt0=;
-	b=J79FD4tObHeYos8aN7FAZFD8/Q7JpSP1T0SNXFPrpogKUg2YyfJc5aTVeSqKT0pdPmVg
-	 lqMqsK08Xm9vd16UjxxXaPwbJUNxCqAfzjoeARMPSXGdObULOBXok78k/jWA2Ey7agjKe
-	 E8QaFAifW9UK3uWdKfvCa3deShb1nP8ep97xcjU3DnWMDEyUMZolson7U+07IOfUITTis
-	 3TbJj3KamP1c7l/LwlsXbDu+cuJNB0swBX+8QQWbWDA4FB4iZuXAkvIogmfooHdr0gUeL
-	 RGmkyXgXbadCPn8m7YRo+6NtH41ZNl0XG4dX2toBqniAp1ZMr+i+sw9ho78q7iRDBlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796695717;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
+	 From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
+	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=ZZA1m9JWdlf9IPKCnI5P6ympm6PoE6JGKUFdJLVEDhA=;
+	b=I4V0slVD2EiFi5/MrcWPYkzo5xE48ncsd5BqyCjlO/cXgMfEC3jJbQofEjuFEM4rOlN+
+	 lqC5na0pMqjNUSL73kXFDB8QnHoY83PCyAoXx/z6qa3omExpv/hvysGSbfhbdSPG6A4jX
+	 qF9BaJ6Qjcps/fiHbh8DDMp1jehuML3+KKNifIoOxOKDibj8Djf9UQFDIyJtSVBD6oS4F
+	 YrMU2JGOYtlveQ2VGTXzqkwkjMl2bM9nh8YQB5N0gDT4nc8Dv1BJYEQ4khKCDh0n+WvkC
+	 SnI70xRuk/IehtcxM9UL+7EnRXpEqyZhW7mT7eHR0xlbMEEej6msiDvZHBnKch0ej1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=seaslug.moe;
 	spf=pass smtp.mailfrom=rsend.seaslug.moe;
-	dkim=pass header.d=seaslug.moe header.i=@seaslug.moe header.a=rsa-sha256 header.s=resend header.b=AELxanFm;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b="rtep9/nP";
-	arc=none smtp.remote-ip=23.251.234.56
-Received: from e234-56.smtp-out.ap-northeast-1.amazonses.com (e234-56.smtp-out.ap-northeast-1.amazonses.com [23.251.234.56])
+	dkim=pass header.d=seaslug.moe header.i=@seaslug.moe header.a=rsa-sha256 header.s=resend header.b=bPUmfKsi;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=ORSD3MmN;
+	arc=none smtp.remote-ip=23.251.234.53
+Received: from e234-53.smtp-out.ap-northeast-1.amazonses.com (e234-53.smtp-out.ap-northeast-1.amazonses.com [23.251.234.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB654606A32F;
-	Tue,  8 Dec 2026 01:41:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB654606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7163E606A330;
+	Tue,  8 Dec 2026 02:08:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7163E606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seaslug.moe
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.seaslug.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=seaslug.moe header.i=@seaslug.moe header.a=rsa-sha256 header.s=resend header.b=AELxanFm;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=rtep9/nP
+	dkim=pass (1024-bit key, unprotected) header.d=seaslug.moe header.i=@seaslug.moe header.a=rsa-sha256 header.s=resend header.b=bPUmfKsi;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=ORSD3MmN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=seaslug.moe; t=1796694097;
-	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=cUMI8Zkeah0ljVnz3FmQQSPZCHjzfwazMWDOH9x4cqk=;
-	b=AELxanFmgoZbSJSzrpf7zLpNX2YnGwd/B5x/ip7gnSN55tnGNo/WGcnhsdfzoy1r
-	msB5syuNzX7PPa4F/uTFOlfbh0b2epyzKhUXuSnsKy2aVCmzJKlGm7DMTup0ic8EuHf
-	m5DDhDAAlrBTNgYL9902dKMLrfHc0Ds03WcA7JSQ=
+	d=seaslug.moe; t=1796695715;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=LENC/xb23TSxznyUBpv7k+XOGAwafPCvGT271uiGH6U=;
+	b=bPUmfKsiL9xWcFWf0RjKwpVNxr1frncy+E18H8uXBI8TzEDXLNxOG4qXa82qlTu2
+	8CygnMGKRI8yhqk/xnw78gFaeE/s4ASOTimH1opspHS+9aEwkxdPCYVIcRGk9hA8BNj
+	hv9XPzMPmMiT9zo47STjsRuinZ8YJn7M3w0YRnhA=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796694097;
-	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=cUMI8Zkeah0ljVnz3FmQQSPZCHjzfwazMWDOH9x4cqk=;
-	b=rtep9/nPPkjfW0IGoo+eNOeCt72bhhXCXa4ESMiZlXxiUENkA2exZInkWimpULIE
-	x8/Gi7cVfnaTehY9TnTf8Zu/TOAj9L4w7LQNO65LfKrjY9+ljHF7VLGVnB0vBJaTdYX
-	D8GmKLf76Ta/RGjcTljnSuclXexKg8Qqh8Gle48k=
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796695715;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=LENC/xb23TSxznyUBpv7k+XOGAwafPCvGT271uiGH6U=;
+	b=ORSD3MmNSsZm7XvdqTNOLUIG0ini+vw/YLCyXKm587otGu23ATZDIgJ2op183HI7
+	K5AIjd2H2ud9TZR5TQ3hV9zNuaQEfqsw7KokL7w2sHl5QbcSvbgtVhI5Kw7BCHKik2U
+	Xt6LuJ77OKC0kr6x+Yt+tV25+5BSMKx0wkA1FeZA=
+In-Reply-To:
+ <010601a2532611b4-0cff4d13-d346-4ae5-951c-80d5b98ae680-000000@ap-northeast-1.amazonses.com>
+References:
+ <010601a2532611b4-0cff4d13-d346-4ae5-951c-80d5b98ae680-000000@ap-northeast-1.amazonses.com>
 From: Jiekai He <i@seaslug.moe>
 To: robin.clark@oss.qualcomm.com, lumag@kernel.org
-Cc: abhinav.kumar@linux.dev, jesszhan0024@gmail.com, sean@poorly.run, 
+Cc: neil.armstrong@linaro.org, abhinav.kumar@linux.dev, 
+	jesszhan0024@gmail.com, sean@poorly.run, 
 	marijn.suijten@somainline.org, airlied@gmail.com, simona@ffwll.ch, 
 	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
 	freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/msm/dpu: share one INTF start event for C-PHY dual-DSI
-Message-ID: <010601a253503d82-779f5f0a-ad5d-4ce4-a12d-73995854c72b-000000@ap-northeast-1.amazonses.com>
+Subject: [PATCH v2] drm/msm/dsi: phy 7nm: derive the lane config from
+ data-lanes
+Message-ID: <010601a25368ec07-187dc562-10ef-44ec-a7bf-006b407a4154-000000@ap-northeast-1.amazonses.com>
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 8 Dec 2026 01:41:37 +0000
+Date: Tue, 8 Dec 2026 02:08:34 +0000
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -70,455 +76,204 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Feedback-ID: :1.ap-northeast-1.ZNuWYJTX3AC0+KBOptCLUmfpt7SHI3IHQOkB5LcUBhBP6cY5WSpWElQ2N5/Rm+HvriE3mnDhS+CVg02tsA3KAKkClMNixvejJkY0vVdjLtRJQuD2EBZHHHT1rD84raItQTVO4CxeNwLsHKoTx4hYfcdB/UVTn0LeTis7osgztBXJRrMsmYLNe50eLAKwP82x:1.ap-northeast-1.tL27A1JIpKR2Y51a8BkHZBekDcSR82jwOhKrSwgRw2U=:AmazonSES
-X-SES-Outgoing: 2026.12.08-23.251.234.56
+X-SES-Outgoing: 2026.12.08-23.251.234.53
 
-The mainline dual-DSI path is built on a D-PHY assumption: the two links
-share one clock source and are therefore phase-locked. That holds when
-each link has a forwarded clock lane. C-PHY has none, each receiver
-recovers its clock from its own data stream, so a shared PLL fixes the
-frequency but not the phase. On C-PHY the phase between the two links is
-set solely by when each stream starts.
+LANE_CFG0/LANE_CFG1 hold the logical->physical lane map: one nibble per
+logical lane, each nibble holding BIT(physical lane), and a lane that is
+not routed reads 0. The downstream dsi_phy_hw_v4_0_lane_swap_config()
+packs the same per-logical-lane map into these registers the same way.
 
-The DPU starts the two INTF timing =
-engines independently: each physical
-encoder calls enable_timing() from its=
- own post-kickoff, in its own vblank
-IRQ. Nothing ties the slave's start to=
- the master's, so on C-PHY every
-stream start is an independent phase draw.=
- The resulting misalignment is
-constant within a session and re-drawn on =
-each start, which is consistent
-with the observed behaviour: the two halves=
- carry mismatched content, one
-vertically blurred while still live, the =
-other stuck on a stale frame.
+The 0x21/0x84 constants the driver writes today are the four-lane identity
+map. That only happens to match a link whose data-lanes are exactly
+<0 1 2 3> or <0 1 2>; a three-lane C-PHY link (Novatek NT36523 here,
+data-lanes =3D <0 1 2>) needs LANE_CFG1 =3D 0x04 so lane 3 is left disabled=
+,
+and a sub-four-lane link wired onto physical lanes 2/3 needs those lanes
+enabled instead of 0/1. Deriving the value from the actual data-lanes map
+covers both, while four-lane links keep 0x21/0x84.
 
-Collapse the two start events into one: for =
-a C-PHY bonded dual-DSI
-display in video mode, program the INTF split link
-(INTF_REG_SPLIT_LINK =3D 0x3) so the slave INTF derives its timing from the
-master, and start only the master's timing engine. Both INTFs then hold
-INTF_REG_SPLIT_LINK =3D 0x3 while only the master timing engine is enabled.
-Enabling split_link_en also excludes merge_3d/dsc_merge, which are the
-other way to combine two streams and do not apply to two separate panel
-chips.
+Lane ordering (swap) is programmed separately by the DSI controller
+(REG_DSI_LANE_SWAP_CTRL); this register only mirrors which physical lanes
+each logical lane uses, as downstream does. If DT has no data-lanes the
+four-lane identity map is used.
 
-The change is gated on the link really being C-PHY =
-(msm_dsi_is_cphy(),
-reading phy->cphy_mode), on video mode, and on DPU 5.0+=
- where
-INTF_REG_SPLIT_LINK exists, so D-PHY dual-DSI and older platforms =
-keep
-starting both engines exactly as before. Command mode clears
-INTF_REG_SPLIT_LINK; the command-mode INTF_CONFIG2 path is wired from DPU
-5.0 as well, so the clear also runs on 5.x/6.x and a stale value left by
-splash or a previous video session cannot leak into command mode.
+The value is derived from the link's =
+data-lanes rather than from a per-SoC
+table or a separate lane-map binding:=
+ data-lanes is already parsed by
+dsi_host_parse_lane_data() and already =
+drives dlane_swap, so the PHY lane
+config and the controller lane order =
+share a single DT source. A dedicated
+PHY-node lane map would only be =
+needed if a board's PHY routing cannot be
+expressed by data-lanes, or must =
+be expressed independently of the
+controller lane order. The =
+controller-side lane order is dlane_swap; this
+change does not touch it or =
+dsi_phy_hw_v4_0_lane_settings().
 
-INTF_REG_SPLIT_LINK was introduced by Kuogee Hsieh's 2023 DSC timing-
-engine series ("[PATCH v1 12/14] drm/msm/disp/dpu1: revise timing engine
-programming to work for DSC") but is not set anywhere in mainline, so
-on C-PHY dual-DSI the two links keep starting independently. This enables
-it for that case.
+The DSI host only forwards the parsed map=
+ in the per-enable clock request;
+the 7nm PHY packs it into LANE_CFG0/1, so=
+ the register encoding stays in
+the PHY driver and the shared host code =
+stays generation-agnostic.
 
-Verified on a Lenovo TB-9707F (SM8250) with a Novatek =
-NT36523 C-PHY
-bonded dual-DSI panel. The INTF timing-engine enable trace =
-shows a single
-enable event (intf=3D1, the master) and the register dump =
-confirms the slave
-INTF's own timing-engine enable stays clear (0x0 =3D 0) =
-across the enable
-cycles, while both INTFs report INTF_REG_SPLIT_LINK =3D =
-0x3. Leaving the
-slave's own timing engine disabled does not disturb its =
-output: the panel
-shows correct content in both halves. This is the =
-expected result only if
-the slave INTF derives its timing from the master =
-through the split link
-(with the slave engine off and no derivation the =
-second half would be
-blank), so it confirms the split-link path works and =
-that removing the
-slave's independent start is non-destructive.
+The 10nm PHY packs LANE_CFG0/1 the same way and=
+ still writes the identity
+constants; it is left unchanged here because =
+this change is verified on
+the 7nm PHY only.
 
-The intermittent visual corruption itself was not reproduced during this
-verification window; what is verified here is the single start event and
-the register state.
+Link: https://lists.=
+freedesktop.org/archives/dri-devel/2026-November/616987.html
+Link: https://github.com/LineageOS/android_kernel_samsung_sm8250/blob/linea=
+ge-24.0/techpack/display/msm/dsi/dsi_phy_hw_v4_0.c#L146-L154
 
-Link: https://lists.freedesktop.=
-org/archives/dri-devel/2023-January/388812.html
-Signed-off-by: Jiekai He =
-<i@seaslug.moe>
+Signed-off-by: Jiekai He <i@seaslug.moe>
 ---
- drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c   | 33 =
-++++++++++++-----
- drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h   |  2 ++
- .../drm/msm/disp/dpu1/dpu_encoder_phys_vid.c  |  4 ++-
- drivers/gpu/drm/msm/disp/dpu1/dpu_hw_intf.c   | 35 ++++++++++++++++---
- drivers/gpu/drm/msm/disp/dpu1/dpu_hw_intf.h   |  4 +++
- drivers/gpu/drm/msm/disp/dpu1/dpu_hw_top.h    |  2 ++
- drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c       |  1 +
- drivers/gpu/drm/msm/dsi/dsi.c                 |  6 ++++
- drivers/gpu/drm/msm/msm_drv.h                 |  5 +++
- 9 files changed, 77 insertions(+), 15 deletions(-)
+Changes in v2:
+- Forward the raw data-lanes map to the PHY in the enable-time clock
+  request and pack LANE_CFG0/1 in the 7nm PHY driver, instead of encoding
+  the register value in the shared dsi_host.c.
+- Drop the =
+lane_cfg0/lane_cfg1 fields from struct msm_dsi_phy; the PHY
+  reads the map from the clock request, as it does for bitclk_rate.
 
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c =
-b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
-index 1f20695f8..a48882ff5 =
-100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
-@@ -571,7 +571,7 @@ void =
-dpu_encoder_helper_split_config(
- 		enum dpu_intf interface)
- {
- 	struct dpu_encoder_virt *dpu_enc;
--	struct split_pipe_cfg cfg =3D { 0 };
-+	struct split_pipe_cfg *cfg;
- 	struct dpu_hw_mdp *hw_mdptop;
- 	struct msm_display_info *disp_info;
-=20
-@@ -584,9 +584,24 @@ void =
-dpu_encoder_helper_split_config(
- 	hw_mdptop =3D phys_enc->hw_mdptop;
- 	disp_info =3D &dpu_enc->disp_info;
-=20
-+	cfg =3D &phys_enc->hw_intf->cfg;
-+	memset(cfg, 0, sizeof(*cfg));
-+
- 	if (disp_info->intf_type !=3D INTF_DSI)
- 		return;
-=20
-+	/*
-+	 * dual-DSI: the two horizontal tiles form one =
-hardware split link.
-+	 * This is a C-PHY fix: the receiver recovers its =
-own clock from the
-+	 * data, so the two links need a single start event. =
-D-PHY links are
-+	 * already phase-locked by the forwarded clock and keep =
-starting
-+	 * independently. Only C-PHY, and only the 7nm PHY 0x080 (DPU 5.=
-0+).
-+	 */
-+	if (disp_info->num_of_h_tiles =3D=3D 2 && disp_info->is_cphy =
-&&
-+	    phys_enc->intf_mode =3D=3D INTF_MODE_VIDEO &&
-+	    phys_enc->hw_intf->mdss_ver->core_major_ver >=3D 5)
-+		cfg->split_link_en =3D true;
-+
- 	/**
- 	 * disable split modes since =
-encoder will be operating in as the only
- 	 * encoder, either for the =
-entire use case in the case of, for example,
-@@ -595,23 +610,23 @@ void =
-dpu_encoder_helper_split_config(
- 	 */
- 	if (phys_enc->split_role =3D=3D =
-ENC_ROLE_SOLO) {
- 		if (hw_mdptop->ops.setup_split_pipe)
--			hw_mdptop->ops.setup_split_pipe(hw_mdptop, &cfg);
-+			hw_mdptop->ops.setup_split_pipe(hw_mdptop, cfg);
- 		return;
- 	}
-=20
--	cfg.en =3D true;
--	cfg.mode =3D phys_enc->intf_mode;
--	cfg.intf =3D interface;
-+	cfg->en =3D true;
-+	cfg->mode =3D =
-phys_enc->intf_mode;
-+	cfg->intf =3D interface;
-=20
--	if (cfg.en && phys_enc->ops.needs_single_flush &&
-+	if (cfg->en && phys_enc->ops.needs_single_flush &&
- 			phys_enc->ops.needs_single_flush(phys_enc))
--		cfg.split_flush_en =3D =
-true;
-+		cfg->split_flush_en =3D true;
-=20
- 	if (phys_enc->split_role =
-=3D=3D ENC_ROLE_MASTER) {
--		DPU_DEBUG_ENC(dpu_enc, "enable %d\n", cfg.en);
-+		DPU_DEBUG_ENC(dpu_enc, "enable %d\n", cfg->en);
-=20
- 		if (hw_mdptop->ops.setup_split_pipe)
--			hw_mdptop->ops.=
-setup_split_pipe(hw_mdptop, &cfg);
-+			hw_mdptop->ops.=
-setup_split_pipe(hw_mdptop, cfg);
- 	}
- }
-=20
-diff --git =
-a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h b/drivers/gpu/drm/msm/disp/dp=
-u1/dpu_encoder.h
-index 4942097e7..aafca9e30 100644
---- =
-a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h
-+++ b/drivers/gpu/drm/msm/dis=
-p/dpu1/dpu_encoder.h
-@@ -28,6 +28,7 @@
-  * @h_tile_instance:    Controller =
-instance used per tile. Number of elements is
-  *                      =
-based on num_of_h_tiles
-  * @is_cmd_mode		Boolean to indicate if the CMD =
-mode is requested
-+ * @is_cphy:		Whether the DSI link is C-PHY (needs the =
-split-link fixup)
-  * @vsync_source:	Source of the TE signal for DSI CMD =
-devices
-  */
- struct msm_display_info {
-@@ -35,6 +36,7 @@ struct =
-msm_display_info {
- 	uint32_t num_of_h_tiles;
- 	uint32_t =
-h_tile_instance[MAX_H_TILES_PER_DISPLAY];
- 	bool is_cmd_mode;
-+	bool is_cphy;
- 	enum dpu_vsync_source vsync_source;
+The pre-existing REG_DSI_7nm_PHY_CMN_CTRL_0 locking issue raised by the
+same review is not touched by this patch.
+---
+ drivers/gpu/drm/msm/dsi/dsi.=
+h             |  3 +++
+ drivers/gpu/drm/msm/dsi/dsi_host.c        | 12 =
+++++++++++++
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c | 20 =
+++++++++++++++++----
+ 3 files changed, 31 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/gpu/drm/msm/dsi/dsi.h b/drivers/gpu/drm/msm/dsi/dsi.h
+index 93c028a12..9f170290c 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi.h
++++ b/drivers/gpu/drm/msm/dsi/dsi.h
+@@ -136,6 +136,9 @@ struct =
+msm_dsi_phy_shared_timings {
+ struct msm_dsi_phy_clk_request {
+ 	unsigned long bitclk_rate;
+ 	unsigned long escclk_rate;
++	/* data-lanes from DT, PHYs with a lane crossbar encode them */
++	u32 data_lanes[4];
++	u32 num_data_lanes;
  };
 =20
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c =
-b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c
-index ba810f26e..972ac834e 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_e=
-ncoder_phys_vid.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.=
-c
-@@ -662,7 +662,9 @@ static void dpu_encoder_phys_vid_handle_post_kickoff(
- 		trace_dpu_enc_phys_vid_post_kickoff(DRMID(phys_enc->parent),
- 				    phys_enc->hw_intf->idx - INTF_0);
- 		spin_lock_irqsave(phys_enc->e=
-nc_spinlock, lock_flags);
--		phys_enc->hw_intf->ops.=
-enable_timing(phys_enc->hw_intf, 1);
-+		if (!phys_enc->hw_intf->cfg.=
-split_link_en ||
-+		    dpu_encoder_phys_vid_is_master(phys_enc))
-+			phys_enc->hw_intf->ops.enable_timing(phys_enc->hw_intf, 1);
- 		spin_unlock_irqrestore(phys_enc->enc_spinlock, lock_flags);
- 		phys_enc->enable_state =3D DPU_ENC_ENABLED;
- 	}
-diff --git =
-a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_intf.c b/drivers/gpu/drm/msm/disp/dp=
-u1/dpu_hw_intf.c
-index ac82b69ae..0bf0067bd 100644
---- =
-a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_intf.c
-+++ b/drivers/gpu/drm/msm/dis=
-p/dpu1/dpu_hw_intf.c
-@@ -42,6 +42,7 @@
- #define INTF_DISPLAY_DATA_HCTL     =
-     0x064
- #define INTF_ACTIVE_DATA_HCTL           0x068
+ void =
+msm_dsi_phy_driver_register(void);
+diff --git a/drivers/gpu/drm/msm/dsi/dsi=
+_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
+index b292dfd26..7a814d7e6 =
+100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_host.c
++++ =
+b/drivers/gpu/drm/msm/dsi/dsi_host.c
+@@ -177,6 +177,7 @@ struct =
+msm_dsi_host {
+ 	/* lane data parsed via DT */
+ 	int dlane_swap;
+ 	int num_data_lanes;
++	u32 data_lane_map[4];
 =20
-+#define INTF_REG_SPLIT_LINK		0x080
- #define INTF_DSI_CMD_MODE_TRIGGER_EN  =
-  0x084
- #define INTF_PANEL_FORMAT               0x090
-=20
-@@ -240,6 +241,17 @@ static void dpu_hw_intf_setup_timing_engine(struct =
-dpu_hw_intf *intf,
- 				(BPC8 << 4) |
- 				(0x21 << 8));
-=20
-+	/*
-+	 * INTF-level split link: let the hardware derive the slave INTF's
-+	 * timing from the master, so the two links have a single start
-+	 * event instead of two independent timing-engine enables.
-+	 */
-+	/* clear it too, so a stale value from splash/kexec cannot leak */
-+	if (intf->mdss_ver->core_major_ver >=3D 5 &&
-+	    intf->cap->type =3D=3D=
- INTF_DSI)
-+		DPU_REG_WRITE(c, INTF_REG_SPLIT_LINK,
-+			      intf->cfg.split_link_en ? 0x3 : 0);
-+
- 	DPU_REG_WRITE(c, =
-INTF_HSYNC_CTL, hsync_ctl);
- 	DPU_REG_WRITE(c, INTF_VSYNC_PERIOD_F0, =
-vsync_period * hsync_period);
- 	DPU_REG_WRITE(c, INTF_VSYNC_PULSE_WIDTH_F0,
-@@ -590,8 +602,20 @@ static void dpu_hw_intf_disable_autorefresh(struct =
-dpu_hw_intf *intf,
- static void dpu_hw_intf_program_intf_cmd_cfg(struct =
-dpu_hw_intf *intf,
- 					     struct dpu_hw_intf_cmd_mode_cfg =
-*cmd_mode_cfg)
- {
--	u32 intf_cfg2 =3D DPU_REG_READ(&intf->hw, =
-INTF_CONFIG2);
-+	u32 intf_cfg2;
-+
-+	/*
-+	 * Command mode never uses the =
-split link; clear any stale value. The
-+	 * command-mode path is wired from=
- DPU 5.0 so this also runs on 5.x/6.x,
-+	 * while INTF_CONFIG2 itself is =
-still only programmed on 7.0+.
-+	 */
-+	if (intf->cap->type =3D=3D INTF_DSI)
-+		DPU_REG_WRITE(&intf->hw, INTF_REG_SPLIT_LINK, 0);
-+
-+	if (intf->mdss_ver->core_major_ver < 7)
-+		return;
-=20
-+	intf_cfg2 =3D DPU_REG_READ(&intf->hw, INTF_CONFIG2);
- 	if (cmd_mode_cfg->data_compress)
- 		intf_cfg2 |=3D =
-INTF_CFG2_DCE_DATA_COMPRESS;
-=20
-@@ -661,11 +685,12 @@ struct dpu_hw_intf =
-*dpu_hw_intf_init(struct drm_device *dev,
- 		c->ops.disable_autorefresh =3D=
- dpu_hw_intf_disable_autorefresh;
+ 	/* from phy DT */
+ 	bool cphy_mode;
+@@ -1824,6 +1825,10 @@ static int =
+dsi_host_parse_lane_data(struct msm_dsi_host *msm_host,
+ 			"failed to find data lane mapping, using default\n");
+ 		/* Set the number of date lanes to 4 by default. */
+ 		msm_host->num_data_lanes =3D 4;
++		msm_host->data_lane_map[0] =3D 0;
++		msm_host->data_lane_map[1] =3D 1;
++		msm_host->data_lane_map[2] =3D 2;
++		msm_host->data_lane_map[3] =3D 3;
+ 		return 0;
  	}
 =20
--	/* Technically, INTF_CONFIG2 is=
- present for DPU 5.0+, but
--	 * we can configure it for DPU 7.0+ since the =
-wide bus and DSC flags
--	 * would not be set for DPU < 7.0 anyways
+@@ -1842,6 +1847,9 @@ static int dsi_host_parse_lane_data(struct =
+msm_dsi_host *msm_host,
+ 		return ret;
+ 	}
+=20
++	for (i =3D 0; i < =
+num_lanes; i++)
++		msm_host->data_lane_map[i] =3D lane_map[i];
++
+ 	/*
+ 	 * compare DT specified physical-logical lane mappings with the ones
+ 	 * supported by hardware
+@@ -2403,6 +2411,10 @@ void =
+msm_dsi_host_get_phy_clk_req(struct mipi_dsi_host *host,
+ 	const struct msm_dsi_cfg_handler *cfg_hnd =3D msm_host->cfg_hnd;
+ 	int ret;
+=20
++	memcpy(clk_req->data_lanes, msm_host->data_lane_map,
++	       sizeof(clk_req->data_lanes));
++	clk_req->num_data_lanes =3D =
+msm_host->num_data_lanes;
++
+ 	ret =3D cfg_hnd->ops->calc_clk_rate(msm_host,=
+ is_bonded_dsi);
+ 	if (ret) {
+ 		pr_err("%s: unable to calc clk rate, %d\n"=
+, __func__, ret);
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c =
+b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
+index 5d805a797..ec9785d71 =
+100644
+--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
+@@ -969,7 +969,7 @@ static =
+int dsi_7nm_phy_enable(struct msm_dsi_phy *phy,
+ 	void __iomem *base =3D =
+phy->base;
+ 	bool less_than_1500_mhz;
+ 	unsigned long flags;
+-	u32 vreg_ctrl_0, vreg_ctrl_1, lane_ctrl0;
++	u32 vreg_ctrl_0, vreg_ctrl_1,=
+ lane_ctrl0, lane_cfg0, lane_cfg1;
+ 	u32 glbl_pemph_ctrl_0;
+ 	u32 glbl_str_swi_cal_sel_ctrl, glbl_hstx_str_ctrl_0;
+ 	u32 glbl_rescode_top_ctrl, glbl_rescode_bot_ctrl;
+@@ -1110,9 +1110,21 @@ static int dsi_7nm_phy_enable(struct msm_dsi_phy =
+*phy,
+ 	    (readl(base + REG_DSI_7nm_PHY_CMN_REVISION_ID0) & (0xf0)) =
+=3D=3D 0x20)
+ 		writel(0x04, base + REG_DSI_7nm_PHY_CMN_CTRL_4);
+=20
+-	/* Configure PHY lane swap (TODO: we need to calculate this) */
+-	writel(0x21, base + REG_DSI_7nm_PHY_CMN_LANE_CFG0);
+-	writel(0x84, base + REG_DSI_7nm_PHY_CMN_LANE_CFG1);
 +	/*
-+	 * INTF_CONFIG2 is present from DPU 5.0 on. Wire the command-mode path
-+	 * from 5.0 so it can also clear INTF_REG_SPLIT_LINK; the wide-bus and
-+	 * DSC bits stay clear for DPU < 7.0 as before.
- 	 */
--	if (mdss_rev->core_major_ver >=3D 7)
-+	if (mdss_rev->core_major_ver >=3D =
-5)
- 		c->ops.program_intf_cmd_cfg =3D dpu_hw_intf_program_intf_cmd_cfg;
-=20
- 	return c;
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_intf.h =
-b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_intf.h
-index badd26305..8a78b8de6 =
-100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_intf.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_intf.h
-@@ -10,6 +10,7 @@
- #include "dpu_hw_catalog.h"
- #include "dpu_hw_mdss.h"
- #include "dpu_hw_util.h"
-+#include "dpu_hw_top.h"
-=20
- struct dpu_hw_intf;
- struct dpu_vsync_source_cfg;
-@@ -123,6 +124,9 @@ struct dpu_hw_intf {
-=20
- 	const struct dpu_mdss_version *mdss_ver;
-=20
-+	/* split-link config, =
-populated by dpu_encoder_helper_split_config() */
-+	struct split_pipe_cfg =
-cfg;
++	 * LANE_CFG0/1: one nibble per logical lane, nibble =3D BIT(physical
++	 * lane) from data-lanes; a lane that is not routed reads 0.
++	 */
++	lane_cfg0 =3D BIT(clk_req->data_lanes[0]);
++	lane_cfg1 =3D 0;
++	if (clk_req->num_data_lanes > 1)
++		lane_cfg0 |=3D =
+BIT(clk_req->data_lanes[1]) << 4;
++	if (clk_req->num_data_lanes > 2)
++		lane_cfg1 |=3D BIT(clk_req->data_lanes[2]);
++	if =
+(clk_req->num_data_lanes > 3)
++		lane_cfg1 |=3D BIT(clk_req->data_lanes[3])=
+ << 4;
 +
- 	/* ops */
- 	struct dpu_hw_intf_ops ops;
- };
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_top.h =
-b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_top.h
-index 80279d87c..3a68d8aaa =
-100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_top.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_top.h
-@@ -34,12 +34,14 @@ struct=
- traffic_shaper_cfg {
-  * @intf      : Interface id for main control path
-  * @split_flush_en: Allows both the paths to be flushed when master path =
-is
-  *              flushed
-+ * @split_link_en: Derive the slave INTF's =
-timing from the master INTF
-  */
- struct split_pipe_cfg {
- 	bool en;
- 	enum dpu_intf_mode mode;
- 	enum dpu_intf intf;
- 	bool split_flush_en;
-+	bool split_link_en;
- };
++	writel(lane_cfg0, base + REG_DSI_7nm_PHY_CMN_LANE_CFG0);
++	writel(lane_cfg1, base + REG_DSI_7nm_PHY_CMN_LANE_CFG1);
 =20
- /**
-diff --git a/drivers/gpu/drm/msm/disp/dp=
-u1/dpu_kms.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
-index da3556eb6..f47c0a748 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_k=
-ms.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
-@@ -614,6 +614,7 @@ =
-static int _dpu_kms_initialize_dsi(struct drm_device *dev,
- 			info.h_tile_instance[info.num_of_h_tiles++] =3D other;
-=20
- 		info.is_cmd_mode =3D msm_dsi_is_cmd_mode(priv->kms->dsi[i]);
-+		info.is_cphy =3D msm_dsi_is_cphy(priv->kms->dsi[i]);
-=20
- 		rc =3D dpu_kms_dsi_set_te_source(&info, priv->kms->dsi[i]);
- 		if (rc) {
-diff --git a/drivers/gpu/drm/msm/dsi/dsi.c b/drivers/gpu/drm/msm/dsi/dsi.c
-index 3c9f01ed6..7edf5c23a 100644
---- a/drivers/gpu/drm/msm/dsi/dsi.c
-+++ b/drivers/gpu/drm/msm/dsi/dsi.c
-@@ -4,6 +4,7 @@
-  */
-=20
- #include "dsi.h"
-+#include "phy/dsi_phy.h"
-=20
- bool =
-msm_dsi_is_cmd_mode(struct msm_dsi *msm_dsi)
- {
-@@ -12,6 +13,11 @@ bool =
-msm_dsi_is_cmd_mode(struct msm_dsi *msm_dsi)
- 	return !(host_flags & =
-MIPI_DSI_MODE_VIDEO);
- }
-=20
-+bool msm_dsi_is_cphy(struct msm_dsi *msm_dsi)
-+{
-+	return msm_dsi->phy && msm_dsi->phy->cphy_mode;
-+}
-+
- struct drm_dsc_config *msm_dsi_get_dsc_config(struct msm_dsi *msm_dsi)
- {
- 	return msm_dsi_host_get_dsc_config(msm_dsi->host);
-diff --git a/drivers/gpu/drm/msm/msm_drv.h b/drivers/gpu/drm/msm/msm_drv.h
-index eb4bbae85..257b73402 100644
---- a/drivers/gpu/drm/msm/msm_drv.h
-+++ b/drivers/gpu/drm/msm/msm_drv.h
-@@ -300,6 +300,7 @@ void =
-msm_dsi_snapshot(struct msm_disp_state *disp_state, struct msm_dsi *msm_dsi
- bool msm_dsi_is_cmd_mode(struct msm_dsi *msm_dsi);
- bool msm_dsi_is_bonded_dsi(struct msm_dsi *msm_dsi);
- bool msm_dsi_is_master_dsi(struct msm_dsi *msm_dsi);
-+bool msm_dsi_is_cphy(struct msm_dsi *msm_dsi);
- bool =
-msm_dsi_wide_bus_enabled(struct msm_dsi *msm_dsi);
- struct drm_dsc_config =
-*msm_dsi_get_dsc_config(struct msm_dsi *msm_dsi);
- const char =
-*msm_dsi_get_te_source(struct msm_dsi *msm_dsi);
-@@ -331,6 +332,10 @@ =
-static inline bool msm_dsi_is_master_dsi(struct msm_dsi *msm_dsi)
- {
- 	return false;
- }
-+static inline bool msm_dsi_is_cphy(struct msm_dsi =
-*msm_dsi)
-+{
-+	return false;
-+}
- static inline bool =
-msm_dsi_wide_bus_enabled(struct msm_dsi *msm_dsi)
- {
- 	return false;
+ 	if (phy->cphy_mode)
+ 		writel(BIT(6), base + REG_DSI_7nm_PHY_CMN_GLBL_CTR=
+L);
 --=20
 2.47.3
+
 
