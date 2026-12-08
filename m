@@ -1,49 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.43.8.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731256;
-	b=Z2Tqb7LREqvA4/WsARQ9k9zD8JpjuGrySEZwFdrogVPHJ6FUhw6dTqTTLaue3G4zxSE/
-	 eT2l5LKE/0IGNpMmIoQIWQdtFsCbXacGT6UsnUegc+1/B9iKfoSwvkK3VI0gggeL8sX7I
-	 gg44ggmqZG0Akg4xpjugEDeyHH4GgBHiuWlINd/Gmps2M651skytd0s8DCO4am+r052n2
-	 WoyEPYn2KHvpntMZTIPhsaoso6w/9yRxhCpfonj+SQXD0/UaRFtO625axufQee/EwCgY3
-	 iqFa7V0xmPLVGhY91PKNXXfT+zW2q1iEW/tNpqamz+4ZG5ZPdVyCA//WyP4QphUK7pw==
+	t=1796732995;
+	b=FEx5IU/M+AcQusUxU2/OoGr7j2dLuShxQIG3gX116W3YkEYgM8FGQnGGUof1IBgjvU1B
+	 M/KteBkN5YfiK5MCvKioNSvUfyaqT2Enn+X4xUZa7AvhKBfNG/Rr3Gw5JaWNxiThaWsjZ
+	 Bi6+ZeDnQ0RsU957iGej+HTnYQCKEoiP+0CXY0DB7sWFiLe1SWGXadLDgKYZCP1vkZe6h
+	 6blLN7ITBE8Ijj7ZmPyMY/RhUNQ7+dB2xLFKBDyVH0AyLzHQGj4BXChsDqh9p7O7Rkd3N
+	 Q5V2qqtloVZ3JI6G0VoybAjSQ+SUXlcHOmkJEMlMjOlApBwwa1x37aFjE8UBgd4Ufkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731256;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding;
-	bh=UX0m6g2qxUqtv/OBMT530gQrYoA8pSPIXL8Ei+UniLw=;
-	b=gpwsQYN6buZQ9E6Q6FfrxBn7DHd+0ZEw9yk37I0FfLNbBBNukNeIKOy1M536iCV7GpkR
-	 hC/4gXrWpPlZ1d/PDjKPL8x/JJ1aQPIFj3swD7kaPWiQbCa1FmrCazH0/sU5/xac3tFZr
-	 QY2YGCBHy3ZTtj0VsTVC5gXVwofaSL4dcbvzS+Xf+MFRE9qNfHlWYtDZeIG73IzGgSEK1
-	 C2Y7YL78lmZN2HH9LrQM4Ij99jrcXQ1n6UqlJEgy8U5ShDl2qIChfSaJlAMc5RYrWoT/T
-	 FNVES9OixtCZ20iwwTXHO+jgeGCobChWO6WZQtOFEI+PqGgQ/s2EZsZEitQ05s9lT5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732995;
+	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
+	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=7/rbo6eGBeS9pLLtARyZPhuAYsqWZ8Tz5q7FjDVi4Hc=;
+	b=EDniYsqz8eGU4Gyx5roXYmQ4uPblcvKKtEjGuYPtAp0CvO6taJs4BtB0gKLO26jc1S2r
+	 c+6QFn8ZeBrLkbC4uPGnWrcSH1O81ceHfWDro37VzKs+LpNqOlgH5rx96TSc3hlxGLllN
+	 mEccNmCX/TduCrHVy4t2obYdxd4kaeX26pchxPikd4Y+ZajQMiySJ1C5Jb8zVGQZuKXi5
+	 B0iTRDzTPZTNV37yUpRJ0LuQpIRhilulRMSBfr1iHyVw/penZtRuVUrqNYnlPrVcvIzGA
+	 iSMr8+Mt4DZ+6vEYc4VajSdL6ZrYYnhmXUPr2CLFWhEB4tSBhTlpNDoq27OeGQVcOcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=altlinux.org;
-	spf=pass smtp.mailfrom=basealt.ru;
-	arc=none smtp.remote-ip=193.43.8.18
-Received: from air.basealt.ru (air.basealt.ru [193.43.8.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=EbmgWiSB;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A39BE606A31D
-	for <linux-arm-msm@vger.kernel.org>; Tue,  8 Dec 2026 12:00:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A39BE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=altlinux.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=basealt.ru
-Received: from localhost (broadband-46-242-4-129.ip.moscow.rt.ru [46.242.4.129])
-	(Authenticated sender: gremlin)
-	by air.basealt.ru (Postfix) with ESMTPSA id E89E223381;
-	Tue,  8 Dec 2026 15:00:45 +0300 (MSK)
-Date: Tue, 8 Dec 2026 15:00:45 +0300
-From: "Alexey V. Vissarionov" <gremlin@altlinux.org>
-To: Jeff Hugo <jeff.hugo@oss.qualcomm.com>
-Cc: Carl Vanderlip <carl.vanderlip@oss.qualcomm.com>,
-	Oded Gabbay <ogabbay@kernel.org>, Lizhi Hou <lizhi.hou@amd.com>,
-	Youssef Samir <youssef.abdulrahman@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-	lvc-project@linuxtesting.org
-Subject: [PATCH] accel/qaic: check user_msg before dereferencing
-Message-ID: <20261208120045.GA5393@altlinux.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FC09606A31D;
+	Tue,  8 Dec 2026 12:29:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FC09606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=EbmgWiSB
+Received: from smtpclient.apple (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 702a0b81a;
+	Tue, 8 Dec 2026 20:29:50 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -52,42 +48,141 @@ List-Subscribe: <mailto:linux-arm-msm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=koi8-r
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH] media: venus: vdec: set drvdata before
+ video_register_device()
+Message-Id: <DA098E51-D50F-460F-ADDE-C29278385775@stu.pku.edu.cn>
+Date: Tue, 8 Dec 2026 20:29:39 +0800
+Cc: Bryan O'Donoghue <bod@kernel.org>,
+ linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ linux-media@vger.kernel.org
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa255a1b28303a1kunm75e8e7f7164d1a
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGUweVk5KSh1OH0wZGR0dQlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
+DKIM-Signature: a=rsa-sha256;
+	b=EbmgWiSBTuXp86b9x/HgzOgiPYzmRhaZJxLfFNtkjf0zCGCp7eDmNUAC4JqWF6+eQhjTCRS35NacW7sav4mVJPEGyWE7UoNZPN/FAywwZR+RBmIUi0c2HtrD9da3ccCAVcvYc4l+FtRB17sS54QAE1mSPcJEbGH4BNuqalCJM2s=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
+	bh=7/rbo6eGBeS9pLLtARyZPhuAYsqWZ8Tz5q7FjDVi4Hc=;
+	h=date:mime-version:subject:message-id:from;
 
-user_msg is dereferenced at least in decode_status() later
+vdec_probe() registers the video device before it stores anything the
+open path needs: video_register_device() is at
+drivers/media/platform/qcom/venus/vdec.c:1812, while the core->vdev_dec
+/ core->dev_dec stores (:1816-1817) and video_set_drvdata() (:1819) come
+after it (master 292ac9b693fa).
 
-Fixes: ab243f74ab40 ("accel/qaic: Address potential out-of-bounds read in resp_worker()")
-Signed-off-by: Alexey V. Vissarionov <gremlin@altlinux.org>
+Once video_register_device() has returned, the new /dev/videoN node can
+be opened and vdec_open() runs with video_drvdata(file) still NULL
+(:1682).  It stores that NULL in inst->core (:1697), and the first
+dereference is in vdec_inst_init() (:1715): frame_width_min() reads
+core->codecs_count of the NULL pointer via get_cap()
+(drivers/media/platform/qcom/venus/hfi_parser.h:22) and
+venus_caps_by_codec() (drivers/media/platform/qcom/venus/core.h:582).
+
+Trace from a v7.3 KASAN test kernel with an unmodified venus_dec module
+built from the same source.  The open() came from a second CPU while the
+probe thread was held for 3 s right after __video_register_device() by a
+kretprobe test module:
+
+ BUG: KASAN: user-memory-access in vdec_open+0x2e2/0x960 [venus_dec]
+ Read of size 4 at addr 0000000000007820 by task cat/88
+ CPU: 1 UID: 0 PID: 88 Comm: cat Tainted: G        W  O        7.3.0 #1 =
+PREEMPT(lazy)
+ Call Trace:
+  <TASK>
+  vdec_open+0x2e2/0x960 [venus_dec]
+  v4l2_open+0x11a/0x250
+  chrdev_open+0x159/0x370
+  do_dentry_open+0x253/0x850
+  vfs_open+0x5a/0x1b0
+  path_openat+0x96d/0xe40
+  do_file_open+0x17c/0x2a0
+  do_sys_openat2+0xbe/0x160
+  __x64_sys_openat+0xd0/0x140
+  </TASK>
+ BUG: unable to handle page fault for address: 0000000000007820
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+
+0x7820 is the offset of codecs_count in struct venus_core on this build;
+it lies below the user address limit, which is why KASAN labels the read
+a user-memory access.  The page fault and the Oops shown right after are
+what a kernel without KASAN prints for the same read; the opening task
+is killed either way.
+
+Move all three stores above video_register_device(): video_set_drvdata()
+so that an open() always finds the venus_core, and the core->vdev_dec /
+core->dev_dec stores because the same window reaches them as well =E2=80=94=
+
+vdec_open() passes core->vdev_dec to v4l2_fh_init() (:1739), whose read
+of vdev->ctrl_handler (drivers/media/v4l2-core/v4l2-fh.c:25) still
+faults if only the drvdata store is moved.  If the registration fails,
+the error path at drivers/media/platform/qcom/venus/vdec.c:1826 resets
+the two core fields before video_device_release(), so that a failed
+probe leaves no dangling pointers behind.
+
+Fixes: 7472c1c69138 ("[media] media: venus: vdec: add video decoder =
+files")
+Cc: stable@vger.kernel.org
 ---
- drivers/accel/qaic/qaic_control.c | 9 +++++----
+ drivers/media/platform/qcom/venus/vdec.c | 9 +++++----
  1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/accel/qaic/qaic_control.c b/drivers/accel/qaic/qaic_control.c
-index 2ccc55486aac0794..b40c047ec165d1f3 100644
---- a/drivers/accel/qaic/qaic_control.c
-+++ b/drivers/accel/qaic/qaic_control.c
-@@ -977,10 +977,11 @@ static int decode_message(struct qaic_device *qdev, struct manage_msg *user_msg,
- 	    msg_hdr_len > QAIC_MANAGE_MAX_MSG_LENGTH)
- 		return -EINVAL;
- 
--	if (user_msg) {
--		user_msg->len = 0;
--		user_msg->count = msg_hdr_count;
--	}
-+	if (!user_msg)
-+		return -EINVAL;
-+
-+	user_msg->len = 0;
-+	user_msg->count = msg_hdr_count;
- 
- 	for (i = 0; i < msg_hdr_count; ++i) {
- 		u32 hdr_len;
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+venus_core and venus_dec modules built out of tree from an unmodified
+v7.3 source: an open() of /dev/video0 from a second CPU while the probe
+thread was held for 3 s right after __video_register_device() by a
+kretprobe test module produced the report above in 3/3 runs.  With this
+patch applied the same test gave no KASAN report or Oops in 1/1 run, the
+open() in the window returned and the probe resumed normally after the
+hold.  A minimal variant that moved only video_set_drvdata() was also
+tested and still crashed in v4l2_fh_init() in the same window.  The
+module builds with this patch and checkpatch --strict is clean.  The
+probe order is the same on master 292ac9b693fa, where the patch applies.
 
+A reproducer is available privately on request.
 
--- 
-Alexey V. Vissarionov
-gremlin נעי altlinux פ‏כ org; +vii-cmiii-ccxxix-lxxix-xlii
-GPG: 0D92F19E1C0DC36E27F61A29CD17E2B43D879005 @ hkp://keys.gnupg.net
+diff --git a/drivers/media/platform/qcom/venus/vdec.c =
+b/drivers/media/platform/qcom/venus/vdec.c
+index 6a43ea191da1..75c4bd62cab7 100644
+--- a/drivers/media/platform/qcom/venus/vdec.c
++++ b/drivers/media/platform/qcom/venus/vdec.c
+@@ -1808,15 +1808,14 @@ static int vdec_probe(struct platform_device =
+*pdev)
+ 	vdev->vfl_dir =3D VFL_DIR_M2M;
+ 	vdev->v4l2_dev =3D &core->v4l2_dev;
+ 	vdev->device_caps =3D V4L2_CAP_VIDEO_M2M_MPLANE | =
+V4L2_CAP_STREAMING;
++	video_set_drvdata(vdev, core);
++	core->vdev_dec =3D vdev;
++	core->dev_dec =3D dev;
+=20
+ 	ret =3D video_register_device(vdev, VFL_TYPE_VIDEO, -1);
+ 	if (ret)
+ 		goto err_vdev_release;
+=20
+-	core->vdev_dec =3D vdev;
+-	core->dev_dec =3D dev;
+-
+-	video_set_drvdata(vdev, core);
+ 	pm_runtime_set_autosuspend_delay(dev, 2000);
+ 	pm_runtime_use_autosuspend(dev);
+ 	pm_runtime_enable(dev);
+@@ -1824,6 +1823,8 @@ static int vdec_probe(struct platform_device =
+*pdev)
+ 	return 0;
+=20
+ err_vdev_release:
++	core->vdev_dec =3D NULL;
++	core->dev_dec =3D NULL;
+ 	video_device_release(vdev);
+ 	return ret;
+ }
+
