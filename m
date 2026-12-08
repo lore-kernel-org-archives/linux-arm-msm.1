@@ -1,45 +1,144 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796733038;
-	b=D7Uuoh9+Gfc8/k9y2WRMH+wlUVBzVK/HaSGOKrXvatS9XOMA4dP70KIU/WNbeBE+P/zb
-	 hTKv0OqSoqIz8IlTUDpibxTlw/ydwYmLUBbb9bs5aHSE67vWsEZNOyVAUn48fbDqss+Sy
-	 RZgvRLc4+iD3lMuq4hbcuFN6f865zBuXcSYRJQla7QDfAnSUK2TKB+3jQNFpgMY5AeLoB
-	 dQYpyrayydja/c4zI8EeFMah5F19j8SFtwB9NNQJq56/OSrj6eT3Nya0bcERnjXYqSPVM
-	 LfHna3rtiAOzZ88PhABnRP0ZQfC6ad1feZA+ROLz57Zux6I8bFSwlXGOVGVUK7ltsbA==
+	t=1796733256;
+	b=29ad3DedoXIFFT8cNbYvupXKQfIlNR6RvQ2UrXApJS5pYg9HLlA9hUHBlvqFwtU74y5h
+	 53LALL9p8k7IXbgEAerK7ozBwdS4VnhtTluo25iHIlgkNcNsbQqhmZkzxNX7e/HSa1QC0
+	 KmBXA9JZY9b7szGEcUnGeBVf3yQEgLLWoxklInRGQqwe11SXMBXyeuKc60QVjMQGcKBKC
+	 B0HvaReX4xpa5tMQFAnRFaAYCxDalJ7r/PZSt1LQlnGnpveRD7VmLfDtmMkmjSWBUvVON
+	 X4Yzr4UX5v3dtCZoj4QvtstGgW+gq6zLgghJll3/E9Gi8/9+Vx4ZU5/cLpsR4gb02QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796733038;
-	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
-	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
-	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=uknn3l4bziB47nFCluovS1ioSF4r1YgU45i3kKlwxUY=;
-	b=y85McAafwcaev0uZCzjld0yL2ySNzmjbUnO5z8cDzcYXStKDF/JYOiLxK8aYid2JPhm2
-	 ESpTbGl7VcaKl4zvWAXhfHvSA34gkdYJRzKn3pJa2Wf9zjn3Lri+1Tg3wq1oLw+kB2OnT
-	 9GN8nizd16f8T4aXNduUVWQUEz/HDRplnJdD3ARfstCFTlF6g7qgS2FbDaZ8SjBZRsRuA
-	 c+ZFZEiyr5TZS0W1ZR+GQPczLDrNkPwyHhNVY7pj5zDUlA3EOTXs96xe9yqKH/hEpnz2w
-	 oTxKGTFP640pg2JeqdirA4BzybSyrs84ymakgH1L3LH/s+yW27R3JY98i4VB8Tr1LAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796733256;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:In-Reply-To:References:Date:Message-ID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=M89cKpCfx7fJeTK1ZJeF7Kou54q/agSh1dh2SFenpnE=;
+	b=bmT5Ek48qedJLrgbj1XtG4FIzY+ZANkqNj1CEDWANNS19tOc+FwCPSuBwNCcIsvxbLb3
+	 7lF2PmIJhNxfVk5/uxNg/w2MsDwbvYioMncctRMRCXvxrhrkoqrH5hfkPojjfFnJ3WcVY
+	 O83Xtxx+u9XGxxZsy2MHlHn/6DRBo/ku7cHhFGetsXU4KBlh4Vf5PhgU29bJf5jRCRi8Z
+	 pPkX+fh3gaFp5zY3r/XPe32tzfmAk87hq7EUk+GXfk0vo8pnIOxyIG6g9E4czVnFxq93m
+	 WZ4CEdQOm7AXJTA/C/4sFIdKtIbJucSKYpeTpqF1n9LKi341rjVEj62MVsGjjnuSVkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=JqDSktXn;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NZXHToMF;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h3ZQBBXD;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D9B1606A31D;
-	Tue,  8 Dec 2026 12:30:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D9B1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2A2A606A32F
+	for <linux-arm-msm@vger.kernel.org>; Tue,  8 Dec 2026 12:34:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2A2A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=JqDSktXn
-Received: from smtpclient.apple (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 702a10cd6;
-	Tue, 8 Dec 2026 20:30:33 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NZXHToMF;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h3ZQBBXD
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8CQOmb1667710
+	for <linux-arm-msm@vger.kernel.org>; Tue, 8 Dec 2026 12:34:09 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:date:from:in-reply-to:message-id:references:subject:to; s=
+	qcppdkim1; bh=M89cKpCfx7fJeTK1ZJeF7Kou54q/agSh1dh2SFenpnE=; b=NZ
+	XHToMFpb2SixlnLdhvQIsXeQ/tjJj9VklcOpKnI6yyXWxgzSCPKzWIVXxWXHxR/O
+	SYLtpYEpXPDVlEEYsaWTuCS3upYx0NGZ/UPaeEsjHv8u9X0R2BHWhyioQu29JppV
+	uxydGzoM8GyQebaRyikQ5jMcqu35/hv0FTd7f0YDmbk4qmGL50BNqSxe6+Mh/WNz
+	eOOMT8cx05g9AJ8oqvLu5dM38bw9gF15caaW13W1/Q3QR2WDaKYvdLZNzLOZjM6x
+	B3yUX6KVTY7mJJReYeDiTKltXa8oEpMkEr8ptHQ+1Bik2qAJSzCnvH36zV/kQ3Za
+	KIurrRvmy+S5gv+bc7zA==
+Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je58fjw0v-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Tue, 08 Dec 2026 12:34:09 +0000 (GMT)
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-139b62317d0so14572301c88.0
+        for <linux-arm-msm@vger.kernel.org>; Tue, 08 Dec 2026 04:34:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796733249; x=1797338049; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:subject:cc:to:from:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=M89cKpCfx7fJeTK1ZJeF7Kou54q/agSh1dh2SFenpnE=;
+        b=h3ZQBBXDXYaFClallmNj4GyMQpse41Ngoz5np3dOa1SBkgYO0zUMCtvTZdAlWsdTf7
+         ceQ2h92hD2nF31SCGrD75q/E3DswR3HYtR5lqJ1x08l+vdC7CL513cCyMzdNd3mUfvqf
+         GPfjnteb4opCrWDXshEYuIRgDIk13r+KD/yuai3PzHu7tJWsCr7+Y58I6t8BD5hCFIuv
+         ttrfaNKQxRHwBe5hynaDynE/NyGD3j7P+IZs2pnd1SY591W+YIY9A/ZodZJMGBXByoz3
+         pwp4LcAX8LVenNafobFjpOnyqHii21FSzkFhc3pWAJoY3LgplCcYCY5NFBv6rITXgCzT
+         6ngw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796733249; x=1797338049;
+        h=message-id:date:references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=M89cKpCfx7fJeTK1ZJeF7Kou54q/agSh1dh2SFenpnE=;
+        b=MfgOjWmYWyq07NZ01IuGy9Ta3b9FbPaVIySKF3CAUejYvaCwRUsyMklu/2UBJEhFlN
+         w4xKwqu+W5DFFlSOrRg+8czLRdFluVlX9iotaHJ++Pdh1Pyz6891q+1+m1Cmu92x2Hy0
+         pmb5kzqjSk3FkJdFYvEV+owETGQ4U8cI6m7x/YyvA7N29nxDA148X6U2gIn6EzOHvED/
+         1B2D+cI+hXSPwYR3TDazXdQ9pppedYfb6jJJ698LUw/Qikuz8Z9s7H6DJbwcKBuMeL+N
+         O2seh9mbHyTpY6JhYnCFrjbLz7PhJLMAqVefOuQd96awPOKBkJ+V2oqYWYTFgEhMmDR8
+         xj8A==
+X-Forwarded-Encrypted: i=1; AL+hErH9/DwjPt3guXk39piSJ5Bs3hYm6/0IwwnSK+SHVma5ndFLiE8h1l142xotHT/aeHetVW3jXPEXLahMvVgT@vger.kernel.org
+X-Gm-Message-State: APuU4Z9N0BK8VBpm35nnzuA7EPUgznWTlndOJZnX24K7pIb8dHE5V25R
+	HrwaamXf24z4izlWLYPSu3r43F08F9jyaLAxwp9pOzKUX22bIO6fMuMmmAZ2fYFWIpGXwGM18iT
+	qCU0cDx/tsystCkQM9vL1HIwEKQwGsi6kF1ApU5E4cVJbs46kySjcjRJhqIYoKmAvVTzO
+X-Gm-Gg: AZFdTZfDGLA+0/q/qqZR1J2mdrkLm8RIQgCTrQphicE1PQWVUWPHangN3PTJHoL7aYF
+	q2j1j8E2vYy2hscw7x8792R6LTUX9UJgiRN1c7CtJSHjk/vSkpKkVVQv4fl8whnw8P+R32LpBaS
+	IMXLCDUYnfjBNjefvHY8WuWIqNsQxwXIukoPYCTBO5JM7Oe1g58+3VT8+htIFScV9XkUpy8HmOv
+	V56HOELDo50qXF9NXj1YOk82RASKRZ/AlVR71RLeaqcSM5W0KeUUZFWAcXseX2iss3YSv5wAZB7
+	VjBDLjzTy7ZBTSP96P9/UWs3UJAN2ffwE/8EugN+K4LCXg2omlS/1o/XASlF1QkpPct9ZUpRW03
+	ALGHw9ML4l4Z0FWYkb76CCKWMSObI2rW29SQEF0a6rnmcFLABBwJQsOHoLFEFT2H8Npknb04PFh
+	ZzKdnTBF4i0A1xyg==
+X-Received: by 2002:a05:701a:845e:10b0:154:e9d2:d741 with SMTP id a92af1059eb24-1b5d70ccb32mr15377575c88.8.1796733248527;
+        Tue, 08 Dec 2026 04:34:08 -0800 (PST)
+X-Received: by 2002:a05:701a:845e:10b0:154:e9d2:d741 with SMTP id a92af1059eb24-1b5d70ccb32mr15377544c88.8.1796733247892;
+        Tue, 08 Dec 2026 04:34:07 -0800 (PST)
+Received: from hu-hsreedha-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d646217esm39737844c88.11.2026.12.08.04.34.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 04:34:07 -0800 (PST)
+From: Hariharan Sreedhar <hariharan.sreedhar@oss.qualcomm.com>
+To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Cc: Manivannan Sadhasivam <mani@kernel.org>,
+        Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
+        Loic Poulain <loic.poulain@oss.qualcomm.com>, mhi@lists.linux.dev,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>,
+        Len Brown <len.brown@intel.com>, stable@vger.kernel.org
+Subject: Re: [PATCH 0/2] bus: mhi: host: Do not abort system suspend when the
+ MHI device is busy
+In-Reply-To: <20261202-mhi-suspend-fix-v1-0-451bdce5733c@oss.qualcomm.com>
+References: <20261202-mhi-suspend-fix-v1-0-451bdce5733c@oss.qualcomm.com>
+Date: Tue, 08 Dec 2026 18:03:32 +0530
+Message-ID: <179673321262.3664265.778272182013958146@oss.qualcomm.com>
+X-Proofpoint-GUID: tjTewF9SNrUzfc8BEq4kCOjHsemyDQWP
+X-Authority-Analysis: v=2.4 cv=bKyDs/+Z c=1 sm=1 tr=0 ts=6b17f941 cx=c_pps
+ a=bS7HVuBVfinNPG3f6cIo3Q==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=RVTm2-ItYQUtVzha:21 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=EUspDBNiAAAA:8 a=clapZQLdMtV72h6GJrYA:9 a=vBUdepa8ALXHeOFLBtFW:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA0MiBTYWx0ZWRfX/UIfVbX6urZG
+ JYBqDAG+YL6TCHRkicnC4t5+EYH3c5CMlT0PNmJrjgb1JhELnE5WCcCSGqrubyEmRrjxHfL1/c5
+ RNrjZ8OBoiNmCF1plf1t9CGXmTQajbk=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA0MiBTYWx0ZWRfXxC3JRSlqMmS0
+ 0XJ5Ij+9DZA+f6IKWgvKIuuJFQei/pqy8Rgkjt6UFA23CWtnLAHBPuShA9t6hzdXFvzlspsDgNb
+ 7LECX0ibOfHnu30sKB1MI4sAONVmd3eDiH9TcdGfCmBPEQgGFSPJ4f73n8ta3AxXq9zw4FCSxgU
+ N4v/aDeUEmiHIcRLQGiXBnzL7EAvMsc9DPrKW74HPZVBMllDa0dL1cr+JxzgMTRjuRUSRhkMl00
+ sqUiZgh9Qlv5UXo8hJ42xZxEzDYlgHkO9zoN2+8TjcgCVZJ/SEFCwTlpXfUQjQElQoAG7g8pn7i
+ 6M0TWoAO7LkdTKCvUmjQYhG7bfPXL4TJET7RmFcX9VXJ8/wlTw5IqCkd6KPInT4BYCG3UwLneAM
+ UNCYd3KoT76Mk0g7znsCRPkGxTpM/5Sx49GWHWvL5hNwH07Ry6A6OTFsgtGJT+cVYeg9pu+SKT/
+ 2PTDZCeYsIkcSfBQxhQ==
+X-Proofpoint-ORIG-GUID: tjTewF9SNrUzfc8BEq4kCOjHsemyDQWP
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_01,2026-12-08_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 bulkscore=0 phishscore=0 priorityscore=1501 adultscore=0
+ malwarescore=0 clxscore=1015 suspectscore=0 spamscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080042
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -48,129 +147,9 @@ List-Subscribe: <mailto:linux-arm-msm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH] media: venus: set venc drvdata before video_register_device()
-Message-Id: <6D3CB609-5A14-486B-A482-CF7B58CBF46D@stu.pku.edu.cn>
-Date: Tue, 8 Dec 2026 20:30:23 +0800
-Cc: linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
- Bryan O'Donoghue <bod@kernel.org>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- linux-media@vger.kernel.org,
- linux-arm-msm@vger.kernel.org
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa255a25b8103a1kunm75e8e7f7164dca
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGk1PVhlMTUxJGBlDQ08fSVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
-DKIM-Signature: a=rsa-sha256;
-	b=JqDSktXnYPoW876pB9rLQ0nks7wICxa0W53FGuK3g5lF41uEJTUmemCKhzb/KWSHpxY8ukjjI8WctgtXX5MFL2Z18KciEjRiSqbSIUi8u5WUv5UAzt5W9TVki3BiRuAbQ3khFxUZFJC/0LzR9TkDV2JGG4IP+3/fJoZssJSWtVw=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
-	bh=uknn3l4bziB47nFCluovS1ioSF4r1YgU45i3kKlwxUY=;
-	h=date:mime-version:subject:message-id:from;
 
-venc_probe() registers the encoder video device before it stores the
-driver data and before it fills in the core pointers that the open path
-reads: video_register_device() is at
-drivers/media/platform/qcom/venus/venc.c:1588, core->vdev_enc is set at
-:1592, core->dev_enc at :1593 and video_set_drvdata() at :1595 (master
-292ac9b693fa).
+Hi,
 
-Once video_register_device() has returned, the encoder node can be
-opened and venc_open() runs with video_drvdata(file) still NULL.  It
-stores that NULL in inst->core (:1479) and calls venc_ctrl_init()
-(:1490), which dereferences it at
-drivers/media/platform/qcom/venus/venc_ctrls.c:685: IS_V4()/IS_V6() read
-core->res without a NULL check.  Further down the same path
-hfi_session_create() (drivers/media/platform/qcom/venus/venc.c:1512)
-locks core->lock and v4l2_fh_init(&inst->fh, core->vdev_enc) (:1516)
-reads the not yet set core->vdev_enc, so they fault on the same NULL
-core as well.
+I tested this series on the Glymur CRD device.
 
-Trace from a v7.3 KASAN test kernel with an unmodified venus_enc module.
-The open() came from a second CPU while the probe thread was held for
-1.5 s right after __video_register_device() by a kretprobe test module:
-
- BUG: KASAN: null-ptr-deref in venc_ctrl_init+0xa08/0xbe0 [venus_enc]
- Read of size 8 at addr 0000000000000190 by task sh/88
- CPU: 1 UID: 0 PID: 88 Comm: sh Tainted: G        W  O        7.3.0 #1 =
-PREEMPT(lazy)
- Call Trace:
-  <TASK>
-  venc_ctrl_init+0xa08/0xbe0 [venus_enc]
-  venc_open+0x1ca/0x420 [venus_enc]
-  v4l2_open+0x11a/0x250
-  chrdev_open+0x159/0x370
-  do_dentry_open+0x253/0x850
-  vfs_open+0x5a/0x1b0
-  path_openat+0x96d/0xe40
-  do_file_open+0x17c/0x2a0
-  do_sys_openat2+0xbe/0x160
-  __x64_sys_openat+0xd0/0x140
-  </TASK>
- BUG: kernel NULL pointer dereference, address: 0000000000000190
- Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-
-The faulting read is the read of core->res in IS_V4()/IS_V6() through
-the NULL core.  On a kernel without KASAN the same read faults in
-venc_ctrl_init() and the opening task is killed by the Oops.
-
-Move core->vdev_enc, core->dev_enc and video_set_drvdata() in front of
-video_register_device(), so that an open() always finds the driver data
-and the core pointers in place.  venc_open() reads both the driver data
-and core->vdev_enc, so the whole block has to be ready together.  The
-register failure path (err_vdev_release) only releases the video_device
-and needs no other change.
-
-Fixes: aaaa93eda64b ("[media] media: venus: venc: add video encoder =
-files")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/media/platform/qcom/venus/venc.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, built
-with CONFIG_QCOM_SOC=3Dy, CONFIG_HWSPINLOCK=3Dy and CONFIG_QCOM_SMEM=3Dm =
-to
-enable CONFIG_VIDEO_QCOM_VENUS=3Dm, with the venus modules built from an
-unmodified v7.3 source: an open() of the encoder node from a second CPU
-while the probe thread was held for 1.5 s right after
-__video_register_device() by a kretprobe test module produced the report
-above in 3/3 runs.  With this patch applied the same test gave no KASAN
-report or Oops in 1/1 run and the open() returned normally inside the
-window.  The probe order is the same on master 292ac9b693fa, where the
-patch applies, and checkpatch --strict is clean.
-
-A reproducer is available privately on request.
-
-diff --git a/drivers/media/platform/qcom/venus/venc.c =
-b/drivers/media/platform/qcom/venus/venc.c
-index 79acf7c1ec9a..f71c0256c602 100644
---- a/drivers/media/platform/qcom/venus/venc.c
-+++ b/drivers/media/platform/qcom/venus/venc.c
-@@ -1585,14 +1585,14 @@ static int venc_probe(struct platform_device =
-*pdev)
- 	vdev->v4l2_dev =3D &core->v4l2_dev;
- 	vdev->device_caps =3D V4L2_CAP_VIDEO_M2M_MPLANE | =
-V4L2_CAP_STREAMING;
-=20
-+	core->vdev_enc =3D vdev;
-+	core->dev_enc =3D dev;
-+	video_set_drvdata(vdev, core);
-+
- 	ret =3D video_register_device(vdev, VFL_TYPE_VIDEO, -1);
- 	if (ret)
- 		goto err_vdev_release;
-=20
--	core->vdev_enc =3D vdev;
--	core->dev_enc =3D dev;
--
--	video_set_drvdata(vdev, core);
- 	pm_runtime_set_autosuspend_delay(dev, 2000);
- 	pm_runtime_use_autosuspend(dev);
- 	pm_runtime_enable(dev);
-
+Tested-by: Hariharan Sreedhar <hariharan.sreedhar@oss.qualcomm.com> # Glymur CRD
