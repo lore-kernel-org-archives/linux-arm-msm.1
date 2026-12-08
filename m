@@ -1,96 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796706660;
-	b=5Vujh8gZYl+qz4tSWw7Ec1YIvYUq5MAxz7j056vvbiKxYzM0P3eP7GDoccNk/k3mU9eL
-	 +YtpnmsQa0j6uojD/1K7CWJsohnuFwLQ9SI8BgV8nYjirOy2sMKaDHrh3tcUAoz3vt/8g
-	 RDmQo+doYdIBOtI7V/zllCk2imM1mX9pjDr6FmNrfCijjntb/5fAjKSuqiNSEUV6mHMnv
-	 Pq/zKm9fA3qmlyB9zN5lM5iTt5DtnsYTb1fHnsCk9JTxmP+lto1UhE+5eLGdWLF6y7dBp
-	 njIHFR44361bWST5cqR9UkAzWLhi+k0fRP23vjgGKia+/0p2X/44bL2xdf0vKyzyx1w==
+	t=1796706919;
+	b=lIWOfjo+OTorlwz/lKXdbxexRa8gnRii4XKr7BSKG9yHq1O+63b8892BsGxvzZ0H8YLu
+	 9XaMjrwW4HqkrEqC4grsaoukXYBEzUlP1PuuPLNu5kNLJl7R9pM1urLl7U1RA4mMWarWs
+	 oMV2SofERbGC35kfXz9L5PpryGhpFyxPxBDbyBQeHSPd1KGqcaF1ShKvp5bJTpXNi4zoR
+	 GnBbVsGIM+I55FMbJJOmeoNKVD56woFxAwyY9NhtSNzHzd6Og6XD42vPo08KaO4I1pPFy
+	 owSOttiKSBZcr4ioWXmdnn9cNApdqFRsKvxYimZGE7eSw/XehAnV9iG51u/aUye6TSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796706660;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=STnALbWCAdys8HSdHbZsiaPOiQNAqmwgLRev5ZcTOD4=;
-	b=Fyjif71nC6/lXSG0avx528FVH0/0MailYeVj6+1FS/u/S6V/rP6PpQF7n1ZxvRgFVn/c
-	 RrKWFFv4ZE6lwHr0cQzV6JvCibPjpP5V8dWSfExchC0WTt7ZMZgrv2z32sWOWr8qlbtw2
-	 ZZB0fhHWfRKCavR4/7IrtQFG0HWBmQF4xOY7714n+avqIsy5RJsdXya1jLfX7sHg1cBhK
-	 oE1lINsBoZGQIj8Sh7rK1UnrzGIpv8CFezzAn71XnBTIZ7qpg911adiGJy0Fjk6WC2Hfv
-	 ct8Hcz94vnZQGXMvkl5JJUDhvorGHkFbiZTGGpFRqGfLVmOgDBidf+Qvm7Jy2gjBrzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796706919;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=gqhgCD7gxuBHqCo9YXVOLj5g6KKFLiBFW2ljVWO8ptE=;
+	b=nhtEFMRPOEJxjevRZClsutRQIhx1h9eO2ioKuDy4fpfGTMJD5f57VgRxkgGBG5YQSH+y
+	 Wpl9cj/x6hIPjQ/+JCSBYUn6MZvTuvmhufQuQW4lQoNOzoIBytMp+8So5f+/26zCwAZBJ
+	 qKlYmZlqHaGLFvki7Xhg1AX8mRp18BI4fyeammhzUhhi+vp2V2xFPnQR5VmRUh2CuGO6P
+	 z3RD0R9LW9jKw5/XzGL74HxYrA5tXEpACItq6C7wxWyYMRV0hDqSIA1uisHITRlaRx3KF
+	 NxA0E1WzceAJRw/miy0BZlACBAue4sRs4fHdH1xfh9vmmQdBhr9wM0yBKS6tmjrjYgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rIOzZ0nL;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pO8d7jSR;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gnfOGBDn;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C7FF606A32D
-	for <linux-arm-msm@vger.kernel.org>; Tue,  8 Dec 2026 05:10:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C7FF606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21B95606A31D
+	for <linux-arm-msm@vger.kernel.org>; Tue,  8 Dec 2026 05:15:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21B95606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rIOzZ0nL
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f0426a65e0so24071555ad.3
-        for <linux-arm-msm@vger.kernel.org>; Mon, 07 Dec 2026 21:10:59 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pO8d7jSR;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gnfOGBDn
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7NDJem1775830
+	for <linux-arm-msm@vger.kernel.org>; Tue, 8 Dec 2026 05:15:18 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	gqhgCD7gxuBHqCo9YXVOLj5g6KKFLiBFW2ljVWO8ptE=; b=pO8d7jSRHAqaQ6ij
+	uKtavI+IEC1CbsOD3ccvqDFUaWgOPt8JKm9nt6J5ivxrWp//KlrNVGZj2UST5mvp
+	HVQfNM+tPIkMXJz+cHL7h77ctNL+An8dphoDvO2iAV1Dn1VvpCdA2jVgtzXTRl5j
+	wwqWweIGASjIv40vjh+/k5TdeKjlPxefMiD9snTDbcw9y9bYtPo5rZRPfOZZCWAV
+	aXFCr1CXXHJYQJpY0OZyA5Zj3lSSerYjYaTjjgZm9dM+zGuiY6PDld0rikFsbtCJ
+	vVI6rHKiZvrQcaMkWLBwmkGZfKLL9Q3Aep7yb5vxs1L0nPXgPc69eA/gtbwdMQUW
+	MXoy+g==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je4hm9hq1-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Tue, 08 Dec 2026 05:15:18 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b60de2726bso4490666a91.3
+        for <linux-arm-msm@vger.kernel.org>; Mon, 07 Dec 2026 21:15:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796706659; x=1797311459; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=STnALbWCAdys8HSdHbZsiaPOiQNAqmwgLRev5ZcTOD4=;
-        b=rIOzZ0nLDE4G2l3Xn1uLTLVY7CShXqD9XVlfD7TrFXWDAaUZHrEnmjcvCBILjA79bF
-         3Nu36eNJOQ9OEQ6C/u9wgYOigIwGBcJj/3Oo5wL4lg2qa/k8Az8HY4feADzryjeE0nv3
-         WVPJ5bLnfPQCDn8ldhgxwoIg9ymK+n3HIqbgk/ID619q/D630U2+l7pGpMhj0IuPNqiP
-         CZmJbpyOM9f70oFOLNmEnIkAEESQEJeWYEK0brSCHTpkMD1nxuA7aG4VNdJkhQmAsm4C
-         fI7QURW6GDoc2YMN2sPHALxlN9L02wfqiOJip/q+B2U3I0V9iqtWg5XUyBq6q/cmHkVV
-         UgDg==
+        d=oss.qualcomm.com; s=google; t=1796706918; x=1797311718; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gqhgCD7gxuBHqCo9YXVOLj5g6KKFLiBFW2ljVWO8ptE=;
+        b=gnfOGBDnu6VGIJZN+qPMsCA+OTfkd245gYxv7+p2QXxQdvhph8av7OxHtn/VBOoRVc
+         H1XgBGn7ydyBMz0RTBp3ql3TsAUiVSC75yJCPS01BIyVtWUGaaqhHRduLLkxG1/qqQTm
+         xiZvd1L6JZfn18Cyq5qVsnB0HkRvEn5JgpYa/A79aSV+DcXlpCTAtLhIkrbzAvpXv//B
+         5E+L/t+W7nX8S5am0kyMRyKFjFnasJ38/x1EzBWVqb4GmRQBjFw4jMHizvtsSem1KxfO
+         +kQG3wAUaDAbkBH0WdzDpprWNmkRgmEMKOzJTiIh0fCMd2aAYy5hRJmX8b0CGWUG8MCf
+         +hZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796706659; x=1797311459;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796706918; x=1797311718;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=STnALbWCAdys8HSdHbZsiaPOiQNAqmwgLRev5ZcTOD4=;
-        b=sw89TAYDqa3W4wqOmzxx5gUuiMhuwyu3dVHhH5UnpC0ir8UurXTk6UuMsuhAM3lhZV
-         Qln8S0Mk+IM+58mXEmbmMW4J/93X9dFxgKUr23T+yuvM4jrrpOwxmfz7hnpxRhd0kqT4
-         DPj7OxhjT+zABDP8UVGjzKAe/ktpBTk0yXPFW2JS1+TBrbhAA9GduwThV1iQL0lsGx+v
-         ts84rVYz491fZi0OHFokt+zTsYyri1Q4vH0ake184WcWxHdG+yJIO95TlxPZL2Ay40BA
-         JaprPY11aVHfc26DuFJqQt/39mwUhZuWpKTxlHE83K0BpMvAtJgZmPI0ZYBTmU732nQ3
-         mNzQ==
-X-Forwarded-Encrypted: i=1; AL+hErGe4ChG0e8h0AHnUfgvmudOkpkXdNo90jKKyhHgVKu914Gzq0lwQlm7oNIQFHsyeUQHreXI/hLw2es7Zkl3@vger.kernel.org
-X-Gm-Message-State: AB4q+uHPs0VxWQ4JX0+plKpmMvNkQ36oZN5Kd9fZlap/oIwMGrXeCqOi
-	iipooI9ieEae237epUyYiFl+uKTtyWSF2+n3WMh5wmDSotVdo2HV33VVlroM
-X-Gm-Gg: AZFdTZcWXjTeP+gHieWeWps1zqsXANQcN1u3pJl87UOqBwm7YNiVduxbUeSDQD3p2A2
-	pzlYZPXtN63B/OSHSp+Ka+gzYXHxZgkytquV4e1hUVO+FWrdNGz/9bGov/fB9CMSGzBhP7Ddlt6
-	WH1wGPmovBb0aAPEP2gRuvU2hOqNXK8okdL1moTh2PxXCPqO2BkhHpqXbwDQ2rAhaVMnzPuZFPG
-	VNPVIZvb9JpoArRwtw5gBqTIUeTfwR1OixUkO7KkQTLBddOe8rZWjgcP6Xm+AJItFyD0DpkcmJ8
-	0Vp98Pp+6u2tFvbvnkkPo+4yMsAI8e4iqH8m5JmfuIITgJLxATMbw1yTDAFzEUAYhocrnXu2chw
-	ES5GlPiZYZybNweB+JciP3XhbeUtI++QnnP/TDm4Q6cS2jF6rKtU02P6zkDsmCrun97ZEAaspIP
-	eToA+lxzd+BqeZ7WyFl6o37AnrHgibV7GEfBysWoyzot4iPbCH1Imo5tjuQ8jkM81jtpmndBrG0
-	TXnx+ZOHVQdk9ySt9YXGyDZpm6hYvK7XkJdcXJ5bJEUvJvyLvwUDhWikzOsKTiFH0jORayNAUSd
-	X367h7o8RznvJ7Z4ZatX0Jg8puw6SkLuMVBIDdJsikr8qeCKAeM9VQQEyt0duHHrB6rn
-X-Received: by 2002:a17:902:c94f:b0:2ef:e5a3:e5b9 with SMTP id d9443c01a7336-2f1b9beee5fmr117670255ad.0.1796706659439;
-        Mon, 07 Dec 2026 21:10:59 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:b5bd:c7a6:ab1c:a204])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791c626sm58129705ad.35.2026.12.07.21.10.55
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 07 Dec 2026 21:10:58 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Srinivas Kandagatla <srini@kernel.org>
-Cc: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	Xuanzhe Yu <xuanzheyu6@gmail.com>,
-	Yige Jiang <yigejiang86@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] misc: fastrpc: fix map leak when copying the MEM_MAP result fails
-Date: Tue,  8 Dec 2026 13:10:52 +0800
-Message-ID: <20261208051052.18332-1-yigejiang86@gmail.com>
-X-Mailer: git-send-email 2.50.1
+        bh=gqhgCD7gxuBHqCo9YXVOLj5g6KKFLiBFW2ljVWO8ptE=;
+        b=RcGJZJBjU/5YtaKi/TMcP/qo9ZtUOi/OUBJMzr8hmavN2QzitGb+Zs7Yv9YPpn1mPQ
+         hqkvdSShWc0vhU83kHrte20ZH4CAodkYtLoEMPYyZ0BD6XbagoEOLaiOSGc+fPw0aTto
+         aHOiC2R3Ns7ZJWyTQpkgJ6gFWlQlwZChLWAqhzNjf9IhJZI0mu1tKkHSBCr2T9ylpUul
+         HUx6aexwW19TUXwctu3iS1lSs9I7hkc3MQvlnDFbejhGZ1V8/Ef5rs9pFK1GpdZ138GV
+         DrW3XV7FAszrzalHfn7Rgnd01nEAOcDrFt2hw9ntCCr1Cxx8fP2BhPTH7QJvb75BS/L0
+         XE7g==
+X-Gm-Message-State: AB4q+uF7F9DsUGzP/UtyxPnfN3ODxr1Cn9V40leLpKWKuE6vsLnLtl04
+	keBQuS86avypZCvT8xK2zjc05YRYmi9I8ELAl3NZ+2zUewnKmHUoY9l0JVUr2z+Zti+oax0poTg
+	Z17UVROrRk+HyM7QN1RHu9moZSGuGWo+oQD+TlL+F/Y4hmqlt8jDKBf8Ou0VGiVzZqm4F
+X-Gm-Gg: AZFdTZf/sTeecoQCwy362B56rCQ592YxgW1ZdRSb8y+p7LAgGMRa9Hpv2Dlp1xjsYpd
+	h057pGzB5nEHqt506jCINVYAdva0+I+GPAY7phpF6/l99lJlyDR/qxKgdFl9pa2vUx2Kh4wcJF6
+	TbFkXNG4D5j3ASraElOJ1NbmPph9CJ90UX5FPUC3UuZOJzBN2brgFUfrjfSPDLZXhTyBGfmwSpU
+	9rehUNGCI5TpUNCxbpiS0OjzEBAC7/Q5b/lIaQ1SuzRjduHAyGEcNwZvIYptmo+ARe8WiGW2CWv
+	3uUPLKzuU/4DAqema2RGUwtRKLczjkcUkre5oizcPHpaqhZr49g9ErCO3zOX+sJczdD8J+bD91i
+	jtp8KWHvsrJvUbtnmF3iQjMz0ih8C8y4PQToQWNloJZb5VI4ceZ6AxoPqxTTAOftJDfrhsmYLjn
+	ln/G1hLQ==
+X-Received: by 2002:a17:90b:4990:b0:3b0:b03b:699f with SMTP id 98e67ed59e1d1-3b5e053af5cmr12061683a91.1.1796706917634;
+        Mon, 07 Dec 2026 21:15:17 -0800 (PST)
+X-Received: by 2002:a17:90b:4990:b0:3b0:b03b:699f with SMTP id 98e67ed59e1d1-3b5e053af5cmr12061665a91.1.1796706917168;
+        Mon, 07 Dec 2026 21:15:17 -0800 (PST)
+Received: from [172.20.12.82] ([12.228.221.134])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bdc7e66sm2163655a91.11.2026.12.07.21.15.11
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 21:15:16 -0800 (PST)
+Message-ID: <442a3e1f-b651-469c-b6b0-a57fc71249cf@oss.qualcomm.com>
+Date: Mon, 7 Dec 2026 21:15:08 -0800
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -100,53 +114,70 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 0/2] Add initial Maili SoC support
+To: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, Yijie Yang <yijie.yang@oss.qualcomm.com>
+References: <20260819054203.61385-1-prasad.kumpatla@oss.qualcomm.com>
+Content-Language: en-US
+From: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
+In-Reply-To: <20260819054203.61385-1-prasad.kumpatla@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=GdSCDgXL c=1 sm=1 tr=0 ts=6b179266 cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=5lcXmBE+XRzl3x2Tzj9zCA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=N1ZEImUcKIJEgNbPYRYA:9 a=QEXdDO2ut3YA:10 a=uKXjsCUrEbL0IQVhDsJ9:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAyMCBTYWx0ZWRfX2cP6nhwiZmv7
+ RKeod7Ra8r24XGIeWlUPCrYvIlEj1LwoxkK6Bzjq1cm15f70oQWuDpOBLq+RsPFDHqNj5isHjtb
+ vKOpv/4M3yzURJKhjMQeJtjexobgG9g=
+X-Proofpoint-GUID: uiwRXjjDzqoa0ipHpf-c7Rk5hNX7sDNE
+X-Proofpoint-ORIG-GUID: uiwRXjjDzqoa0ipHpf-c7Rk5hNX7sDNE
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAyMCBTYWx0ZWRfX3r9zldJIpayd
+ uxZRpPo2fjRhSdRe/vnJbf8Qih9u/MIh0nbf/R+E2y1IQf8JgZ2gFIfi2/CTGjYRKs31kUZwtDC
+ gd1RtSm1bQzSvt29B3w+D4SU5JSde5wbXARZjBxRScsxJv5zf0zTuWFsjfHxhiuTkqjuxjzyrks
+ yHHRnUea0T955tVUVQxm8EDaelTMljig9SZdQoLMDUS8Jf6kEegOhDMpRZCGOSY8KumXanY0iab
+ pFA9dvXcfRerEOU6rr56Lv87tSx4oqAqdxAo0tUDSulXofqaPyK791ttUtJbjCqZezXfjl/ips5
+ lNlCvcgqYUuxQw6MqcLCSAmCaiwVaJjy/Rl8ztX6PN+NwSTrg/VODVY2SxY8sEF+2f5V6H8n9Of
+ CuJvqxWfiwfAJlHwkg+oU599rtZ/SXazzrY/rt+KnrZF/k1FQD2kNeouxSnx2jcmo8UOZfzKlC1
+ aklgg34pHSC0KNtMi+Q==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 adultscore=0 priorityscore=1501 lowpriorityscore=0 clxscore=1015
+ suspectscore=0 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080020
 
-When copy_to_user() fails at the end of fastrpc_req_mem_map(), the
-mapping just created on the DSP is meant to be undone with
-fastrpc_req_mem_unmap_impl(). req_unmap is zero-initialised and only its
-vaddr and length are filled in, but fastrpc_req_mem_unmap_impl() looks
-the map up by fd and remote address, so it searches for fd 0, logs "map
-not in list" and returns. The DSP mapping is left in place, and the
-fastrpc_map, with its dma-buf reference, stays on the list until the
-device file is closed.
 
-Set req_unmap.fd to the fd of the mapping being undone.
+On 8/19/2026 11:12 AM, Prasad Kumpatla wrote:
+> This series introduces the Maili SoC compatible string in the DT
+> bindings and adds the corresponding pd-mapper support required for the
+> platform.
+>
+> Prasad Kumpatla (1):
+>    soc: qcom: pd-mapper: Add support for Maili SoC
+>
+> Yijie Yang (1):
+>    dt-bindings: arm: qcom: Add Maili SoC compatible
 
-This was found by an LLM-assisted static analysis tool under
-development. It was not reproduced, as no hardware with a FastRPC DSP
-was available; the change was only compile-tested.
 
-Fixes: 5c1b97c7d7b7 ("misc: fastrpc: add support for FASTRPC_IOCTL_MEM_MAP/UNMAP")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
----
+Hi,
 
-Notes:
-    How this was made: the bug was found by an LLM-assisted static analysis
-    tool under development; the patch and changelog were drafted with an AI
-    coding assistant, and I have reviewed them.
-    
-    Testing: compile-tested on arm64 against v7.4-rc6 (292ac9b693fa) with
-    W=1, no new warnings. Not run on hardware.
+The dependent Maili DT bindings have now been merged, and this series applies cleanly on top of linux-next.
+Could you please consider picking up this series, or let me know if a resend is needed?
 
- drivers/misc/fastrpc.c | 1 +
- 1 file changed, 1 insertion(+)
+Thanks,
+Prasad
 
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index cdc2627bdaf2..7922025ef85b 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -2260,6 +2260,7 @@ static int fastrpc_req_mem_map(struct fastrpc_user *fl, char __user *argp)
- 
- 	if (copy_to_user((void __user *)argp, &req, sizeof(req))) {
- 		/* unmap the memory and release the buffer */
-+		req_unmap.fd = req.fd;
- 		req_unmap.vaddr = (uintptr_t) rsp_msg.vaddr;
- 		req_unmap.length = map->len;
- 		fastrpc_req_mem_unmap_impl(fl, &req_unmap);
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
--- 
-2.50.1 (Apple Git-155)
-
+>
+>   Documentation/devicetree/bindings/arm/qcom.yaml | 3 +++
+>   drivers/soc/qcom/qcom_pd_mapper.c               | 1 +
+>   2 files changed, 4 insertions(+)
+>
