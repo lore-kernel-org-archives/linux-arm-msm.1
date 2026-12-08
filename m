@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796755484;
-	b=ZMMVFBXs4qwwWJeQHinrykgy6nZK1cKIygggneLEVvt9r7JkyJfwMCboCx5BQMYzE5Uu
-	 iCzIQeB3pkY5GHUlz2frNkQ6X93pOT0Z5y3lx1mjS6u9aj1T0KiYrCY+d1mthfxYzgS2H
-	 SLwSsqEVsHt1IAMIbLGGxaEdmRsQqpF4BP3FaJM/ZXOK1wbVsTSURbnQIVcX7XQpBNRDg
-	 TFarOCqZw227rhlJimOg9bGN3WspLgWOuXurNLGokSEiQiaIJL2SUkR5cKLlk8Xm4qUY+
-	 7GFzNQG7NCXdaDqtVjithe3STwCOp/ubYdp7xonThP7xsOi4ENTCZX3P3AyrIlKv1RA==
+	t=1796755485;
+	b=A1opAh+30g7Uff4Uxs5YK4xQB1SFBIvYrGnPNNmcHM89UceFoRVe0a8LAeeVE46HyAMe
+	 vgojEDikv0F44E37Wgp13Ah4PM5CCEf1UZ60BTt1uCQ7Stq2VRjIGN6gEOHfAif6+dOkj
+	 EohI56jb8V3TVFyW/Lhj60GZ7JE8xDmmFuNCeVhqPaVCmAHgZyDV/jL1/L3FDtPaewJ1C
+	 NjPqqNwfUXyG9oJDIXserBM2+g+zCB+mqn4d8j4bbRsTrTA0t4uQFXpaBs/lJjMg4cjSM
+	 ME/2t8kfFkUFz/7l2/iXO9BmcXi8joB2BIYoCrbDIwQSl+kol5R/5Nq2GP1V6NNK9pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796755484;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796755485;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=S/VQqIqOndH9X924lnvOT+SlRKcC0c8YhhKa+5G9xO8=;
-	b=AQoHsbnaNawJwNwh1fBnXMvZPfKoHkEdtjqklSOVYh86+qAd+kJUD+ZNLNpopjPjhzUT
-	 OZuPQ3Yr3za5iGds8ndM1qWInBAaqXGoVBZwcxZN7KVVa1h26TaZ/6IUXAgVpSaejatAf
-	 IohIqOJRUYOrSC1TstEmjRkidqA99xFpvNg5oq+kvnq5qPc5T/n6hDU4F3+3AeGyRe/uf
-	 1B54p7rWfu1sLdi7shzlZCBzPnS1DzvCAog+cFOMvC9vXCUowkD4GjkJFXo5DMagti40e
-	 kR+7LmJsHbvP1PBrAvZbYeiObhGfZTen4/mX/xMj5dQwFierdGq6EOaQZWY8yJKCkiw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=77y4TrRWporKU3jKOyawFyuIUEBqoTUqso5+1PUd0nI=;
+	b=W/icObZtmJOyY2NnFYg9M3b9X1bMTeXOSgjTbIjmWI6yF8asOvx+EzZmZrcq+TogD+U1
+	 8QZNw7VHDGw/19IhWDWUVR5iX2Ki90nktDZuuTbPnBGpI5LjQOzCL5YeOrpWGt30leB4S
+	 f0ubcn8Xp/dPpXhRrrDtirGAw+ns9uRAvLqYDSo+UdGoueSE0jceCsDqrwAiNNnaVqz26
+	 76K5vQIk71jfvDpkrEdV1QCSBJ0wDAgqbeKsmcejyyfsG/hkdljzRMXmoOaQVDv36GVBh
+	 iCZa1MUUBxE8iO6qKNc5oa9IbexzIqp/ITJORAjDPGU+2zdbVlcWZCIz3pT+ZSk/t8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VMqbBeXP;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lAxDrg0O;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3925F606A32D
-	for <linux-arm-msm@vger.kernel.org>; Tue,  8 Dec 2026 18:44:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3925F606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 764BD606A682
+	for <linux-arm-msm@vger.kernel.org>; Tue,  8 Dec 2026 18:44:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 764BD606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VMqbBeXP
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-491971ac844so116870f8f.2
-        for <linux-arm-msm@vger.kernel.org>; Tue, 08 Dec 2026 10:44:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lAxDrg0O
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso190536f8f.0
+        for <linux-arm-msm@vger.kernel.org>; Tue, 08 Dec 2026 10:44:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796755481; x=1797360281; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=S/VQqIqOndH9X924lnvOT+SlRKcC0c8YhhKa+5G9xO8=;
-        b=VMqbBeXPLixj/6Op09dvY4mWroTI7Yg+EkOGF5E8m4uxHMGwlR6WGNNPNIDoLZPbUL
-         GVdjExacOcvC64h9sOGWuZvL7wA8ejdeY2hDd320RTm5/BlCgpbrSmeKpPRQ8qEq5DOX
-         Ngnr+IAuO0qVoqyj5zu7IlrLrgKor9kBcw6VZ61q9dY+iW3Mma86gPdtHHdQIyobwZiV
-         ozU3mU9z5TSfqnhbmy6qDfLs2Fl5rAbdEBJ908pEI8dJ+uBeo+KI10jPfCIMY+JegZv6
-         CGQwq9WH5qul/76jknUSe6AzW8lVK6GHNr1AwJqbrV9N/aCnOR0S7/5AreGuwu0QmeGu
-         Vd8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796755481; x=1797360281;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796755484; x=1797360284; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=S/VQqIqOndH9X924lnvOT+SlRKcC0c8YhhKa+5G9xO8=;
-        b=z/x1EcgaL89MuNqKz/5gZfe/0wYRHnTlM/ewOZiIui5Z876fa4l1mom7VRaTnCZ3Os
-         iq3WHmpiAOBAdhXp9cOnphQLkXyaZRpscxKaqpM6ZY7xYUJKN4QDxXTJfpXaaHAGtbBn
-         Ezit/B1Kz8B7JKqimcvp4Edq3Mr2F0OZ5ZfPrcPK5Kw/f+nAbxBjOWPPJy4++uMe4kdc
-         9jV4vZMhKsjT61okNox2QvfkTDu90MEsGnHZnzAHbKWdeep92Rr2SiOd49ahyTdNnpJv
-         c+5iNbDoT1UvCzXFewDcHyv7Rw0xVEoXXXKqNWs6Ay0lcdJ1m4Q3AmLl2HoOy0YUM5GW
-         jPPQ==
-X-Forwarded-Encrypted: i=1; AL+hErFGhYTwsrkgiw8CV9rMU3mF7ljfIQKU8xYhwDkVdpcyI9Ws2oP6XdebrOsMQioXQcD+h/Vr50DwyDY0VD9F@vger.kernel.org
-X-Gm-Message-State: AB4q+uGiMeENcS9tvr7zbwn9wYvBLuaMpG9mSJqXzS8b5PnwOacbTFfy
-	L7WoDdYTh5GTTbUVezzEJbYxiXjva3EicAj8zSWsox0zfE7z9qFH5l13
-X-Gm-Gg: AZFdTZekZpLr1MdKLjgw3YBqSZaORqg8oG3MhBUmy3QkxG2zAw5SSJ6I8yGH3hvMYtE
-	MCU37tOBOfbKnr76j+i8YqEQnIXPtCqFkmeKeHukOS/p4HY0FxkKSiieX3/9H64j5h1wqjY9o5j
-	g6BhS9BlbCbWNbfuX4vy4J395+cnyCkqqRSu9I7hJ5BKB69zOA816xTk82nEBucQWAiYmwzJC86
-	1z5ixCgJEpjnXazHvgXqcyHys8Nm2AsoZt2qxXDo57Z6xEZq8RIMxqTBBVh4MZ9IQpLhOYFVbdw
-	etx2M8vo9c6Mvle2ImvRm3LYwzZ2lPrx0tgdpHwgmUOZ0KbadIFxzKgtYeEdGd1wgduTCleTdCT
-	p5I0ObvvQ9bO4Hzb3YO2XEJuxrTF/hQNNa7VZ33IsWKh3wWPPmzsh3sIlOvhs3vFD4HmU874/3X
-	AXEGskNrBnvTsFKIo2QEKQmjE+4v50PMzXeU4GXDSe6dgTqaP6/rCChvux3tt49NpiQzNRukmhd
-	0NK7TSV803ZByUXaFwKoz+qRrTDa0weMZCvGIIEuJw93qq9sGeNuGJ9V/plD+4IsqKnNyTPCzzc
-	W7xboZQZsbgEyj9sOZv6Xh5Jt0Kg+1mCOecqHPGj3O2MEWun/+MHmbQT5u58xzlFkhCjToxCW2t
-	dsNo00hy9bRVq/OEgCXhpECiHgET2wYeBIC8imCa8adElNPY95rK1SqrLu1wo2BlS
-X-Received: by 2002:a5d:4147:0:b0:487:1ac0:32af with SMTP id ffacd0b85a97d-4e04a7350d1mr414957f8f.51.1796755481549;
-        Tue, 08 Dec 2026 10:44:41 -0800 (PST)
+        bh=77y4TrRWporKU3jKOyawFyuIUEBqoTUqso5+1PUd0nI=;
+        b=lAxDrg0OfDN7tYEH3pBW1wwmsmWsJQAtkb6EAdWNKpAZJ0oIHeDfddsx8h4zPVALva
+         KE+BEx+f15A9IeOuH6IgdFJwxIjBqbi2WKvsjZzgd2sEES8NDbqvTYUd9YRDyztHSG1i
+         BxKvNegUsfnelcwjW1z/u06aO/2HQv9lNrwAAMHEMGGvsE+hRdUg5yQJ6gz3dievPuFn
+         MwHecmsZqz0X6shIJqGhvLczlCMk2RSIhKV8eO7Nkf7bCTGVpPZjh9xhTc75ebe/FKj5
+         SoEZz3+FSlVX+9chy0dfey80I5lOQGLDRfN9NyHiP1yvjlR8nuKlVM0+lli1a2+sacih
+         O2FA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796755484; x=1797360284;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=77y4TrRWporKU3jKOyawFyuIUEBqoTUqso5+1PUd0nI=;
+        b=WVmIC3u/SA4DKI1+6zqltzHcpKGmZVSvQJdHGP74EVV0ixAyzkrpHA1ztuvs/QMbhy
+         Mn0SJSJv7OHd8ns+GY+XqWnqaoRGU0xJDjlt51DcDi3kELaEKWQJ8aUwp37rYRL2aXej
+         i0uUcQc6W7RRNxy9r52DTO2GxsAm/IzeUFWjGFavaIpXcxHHuXQINdNAuEXHqxJZbW5j
+         a7rdNwEVG2y257mnclY4YLdZ/M8cXNvTMFbJ1sD9W6DyIq3+VGvPQGEdM9i66ouyLMTh
+         nv0wMOYGmAAz2XXTCfQVt3RcOWd5jYuwJjc9XTaD0R4bAFnlAu8vPrGT3+yZYL0QPUnU
+         oWYQ==
+X-Forwarded-Encrypted: i=1; AL+hErHdN8Mjcj0D1oAOAp4YAoiSG+Mg1OL+qSx4PgP4OHnOkwjGlWDebdBIrCTTKLsHfUAY97I0HPv9k4cWorEt@vger.kernel.org
+X-Gm-Message-State: AB4q+uH5YzaPFX9ZVzvpbHWx65YbvPSHBsIQz/pMKL8TPLgqfoU6SHfh
+	2cPTfJaq7xCOkgjggCZmsLPbhJRWeFuwkhzTTyxTMPEMEh69DqVQULM/qzZlbLN8
+X-Gm-Gg: AZFdTZewhESltQyU3h7bAblr8CeL+iUOHJDyPfPq/n0iiowX6S2V6G4gxbiJKhHquh2
+	MoEVDhcAj68JX7XhP+XgwYkD30WGMDbfTg7OZ/pQtXEDX/b+L9ZMg6lA4ohz+F+nrGFINE0FSSa
+	lZizljelgLTtCgptRw/3jcbecMLSD+SCg+kEltgffNrZ0rayOPzPD+QQjcGiwiymYa3MY1gmwxs
+	KaKvXPiFErvfUg+iLBRI8Wa6Z7I/2RKPzJf/2Ehtqi3P1NC+lQaq8eH0RYi5uih83RlF6dXJTVi
+	aiesi0ea4xXYuNvFSH82E6WV1dGQi3xy6u55tHGHGhnFW9OcF0cUfbtikMZw+Gy5aIvOBr1KlyJ
+	qE7OPgPIhKHT/hYTWDj9ytQliscOQqWMLP43zBl6okqnrdiWFnoozKMIAbGnlFJRUSdgk9mGVT1
+	sBqW1wuVH0OX9oRjXM1lRfSv1H/OPQlWTZI1jKRwBSih1h0raOiO4f59Zvxp2ql+Z/vjMRExsHT
+	ptnDdtb/dtgXOVSgpVrRTMbAfmtYLwrd73cqPJZY3t+m1qGbGRU4cZpiM26oYILu8qSnGrc2unj
+	bisLmRiiSZ+DCnfMbhxs5o3JuGai637DX/1SNeR/Y+PRV7/H9cjWr0plbFVTNnw6UGFIrSXvw+J
+	vPdKWtcz+c89nMnq2vu9jw851KXhhRbQBBHKtOVv5Dlmi
+X-Received: by 2002:a05:6000:2b8f:b0:4a7:1fca:e52e with SMTP id ffacd0b85a97d-4e04aa15735mr299691f8f.50.1796755483695;
+        Tue, 08 Dec 2026 10:44:43 -0800 (PST)
 Received: from hermes-agent.lan (233.red-83-61-65.dynamicip.rima-tde.net. [83.61.65.233])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0291f1608sm735348f8f.40.2026.12.08.10.44.40
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0291f1608sm735348f8f.40.2026.12.08.10.44.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 10:44:41 -0800 (PST)
+        Tue, 08 Dec 2026 10:44:43 -0800 (PST)
 From: =?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>,
 	Dmitry Baryshkov <lumag@kernel.org>
@@ -92,10 +93,12 @@ Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
 	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
-Subject: [PATCH 0/2] drm/msm: YUV plane colour encoding and self refresh entry delay
-Date: Tue,  8 Dec 2026 18:44:36 +0000
-Message-ID: <20261208184438.3580083-1-ramonjesusmiranda@gmail.com>
+Subject: [PATCH 1/2] drm/msm/dpu: add COLOR_ENCODING and COLOR_RANGE plane properties
+Date: Tue,  8 Dec 2026 18:44:37 +0000
+Message-ID: <20261208184438.3580083-2-ramonjesusmiranda@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261208184438.3580083-1-ramonjesusmiranda@gmail.com>
+References: <20261208184438.3580083-1-ramonjesusmiranda@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -109,36 +112,249 @@ Content-Transfer-Encoding: 8bit
 
 From: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
 
-Two independent changes found while enabling video playback and
-variable refresh on the eDP panel of a Surface Pro 11 (X1E80100).
+Planes that can scan out YUV always convert it with the BT.601 limited
+range matrix, whatever the content is, and expose no property to say
+otherwise. HD video is BT.709, so its colours are slightly off when a
+compositor puts a video buffer straight on a plane, and compositors that
+check for COLOR_ENCODING before doing so (to avoid exactly that) never
+use the plane for video.
 
-Patch 1 adds the standard COLOR_ENCODING and COLOR_RANGE properties to
-the DPU planes that support YUV formats. Compositors that check for them
-before scanning out video now put BT.709 video directly on a plane with
-the right matrix. The defaults keep the current BT.601 limited range
-behaviour.
+Add the standard COLOR_ENCODING (BT.601, BT.709) and COLOR_RANGE (limited,
+full) properties to every plane whose format list has a YUV format, and
+pick the CSC matrix from them. The defaults are BT.601 and limited range,
+so nothing changes for userspace that does not set them.
 
-Patch 2 lengthens the self refresh entry delay on the PSR path from
-about 90 ms to about half a second, so that a video player that misses a
-frame no longer makes the panel bounce in and out of PSR.
+The new coefficients are the usual YCbCr to RGB matrices rounded to the
+S4.9 precision of the hardware, computed the same way that reproduces
+the existing BT.601 limited range table.
 
-Both were tested only on X1E80100 with an eDP panel and build without
-warnings with W=1 on msm-next (arm64 cross build); they were not booted
-on that tree, only on a 7.3.8 based kernel.
+Tested only on X1E80100 (Surface Pro 11, eDP panel).
 
-These patches were written with the help of an AI coding assistant
-(Claude) working on the device; I reviewed the changes and the results.
+This change was written with the help of an AI coding assistant
+(Claude); the submitter reviewed and tested it.
 
-Ramon Jesus Miranda (2):
-  drm/msm/dpu: add COLOR_ENCODING and COLOR_RANGE plane properties
-  drm/msm: keep the self refresh entry delay at around half a second
-
+Signed-off-by: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
+---
  drivers/gpu/drm/msm/disp/dpu1/dpu_hw_util.c | 90 +++++++++++++++++++++
  drivers/gpu/drm/msm/disp/dpu1/dpu_hw_util.h |  6 ++
  drivers/gpu/drm/msm/disp/dpu1/dpu_plane.c   | 50 +++++++++---
- drivers/gpu/drm/msm/msm_atomic.c            | 40 +++++++++
- 4 files changed, 177 insertions(+), 9 deletions(-)
+ 3 files changed, 137 insertions(+), 9 deletions(-)
 
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_util.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_util.c
+index c7a5f4a0d054..c02084ff5cfb 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_util.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_util.c
+@@ -608,6 +608,96 @@ const struct dpu_csc_cfg dpu_csc10_YUV2RGB_601L = {
+ 	{ 0x00, 0x3ff, 0x00, 0x3ff, 0x00, 0x3ff,},
+ };
+ 
++const struct dpu_csc_cfg dpu_csc_YUV2RGB_601FR = {
++	{
++		/* S15.16 format */
++		0x00010000, 0x00000000, 0x00016700,
++		0x00010000, 0xFFFFA800, 0xFFFF4900,
++		0x00010000, 0x0001C580, 0x00000000,
++	},
++	/* signed bias */
++	{ 0x0, 0xff80, 0xff80,},
++	{ 0x0, 0x0, 0x0,},
++	/* unsigned clamp */
++	{ 0x00, 0xff, 0x00, 0xff, 0x00, 0xff,},
++	{ 0x00, 0xff, 0x00, 0xff, 0x00, 0xff,},
++};
++
++const struct dpu_csc_cfg dpu_csc_YUV2RGB_709L = {
++	{
++		/* S15.16 format */
++		0x00012A00, 0x00000000, 0x0001CB00,
++		0x00012A00, 0xFFFFC980, 0xFFFF7780,
++		0x00012A00, 0x00021D00, 0x00000000,
++	},
++	/* signed bias */
++	{ 0xfff0, 0xff80, 0xff80,},
++	{ 0x0, 0x0, 0x0,},
++	/* unsigned clamp */
++	{ 0x10, 0xeb, 0x10, 0xf0, 0x10, 0xf0,},
++	{ 0x00, 0xff, 0x00, 0xff, 0x00, 0xff,},
++};
++
++const struct dpu_csc_cfg dpu_csc_YUV2RGB_709FR = {
++	{
++		/* S15.16 format */
++		0x00010000, 0x00000000, 0x00019300,
++		0x00010000, 0xFFFFD000, 0xFFFF8800,
++		0x00010000, 0x0001DB00, 0x00000000,
++	},
++	/* signed bias */
++	{ 0x0, 0xff80, 0xff80,},
++	{ 0x0, 0x0, 0x0,},
++	/* unsigned clamp */
++	{ 0x00, 0xff, 0x00, 0xff, 0x00, 0xff,},
++	{ 0x00, 0xff, 0x00, 0xff, 0x00, 0xff,},
++};
++
++const struct dpu_csc_cfg dpu_csc10_YUV2RGB_601FR = {
++	{
++		/* S15.16 format */
++		0x00010000, 0x00000000, 0x00016700,
++		0x00010000, 0xFFFFA800, 0xFFFF4900,
++		0x00010000, 0x0001C580, 0x00000000,
++	},
++	/* signed bias */
++	{ 0x0, 0xfe00, 0xfe00,},
++	{ 0x0, 0x0, 0x0,},
++	/* unsigned clamp */
++	{ 0x00, 0x3ff, 0x00, 0x3ff, 0x00, 0x3ff,},
++	{ 0x00, 0x3ff, 0x00, 0x3ff, 0x00, 0x3ff,},
++};
++
++const struct dpu_csc_cfg dpu_csc10_YUV2RGB_709L = {
++	{
++		/* S15.16 format */
++		0x00012A00, 0x00000000, 0x0001CB00,
++		0x00012A00, 0xFFFFC980, 0xFFFF7780,
++		0x00012A00, 0x00021D00, 0x00000000,
++	},
++	/* signed bias */
++	{ 0xffc0, 0xfe00, 0xfe00,},
++	{ 0x0, 0x0, 0x0,},
++	/* unsigned clamp */
++	{ 0x40, 0x3ac, 0x40, 0x3c0, 0x40, 0x3c0,},
++	{ 0x00, 0x3ff, 0x00, 0x3ff, 0x00, 0x3ff,},
++};
++
++const struct dpu_csc_cfg dpu_csc10_YUV2RGB_709FR = {
++	{
++		/* S15.16 format */
++		0x00010000, 0x00000000, 0x00019300,
++		0x00010000, 0xFFFFD000, 0xFFFF8800,
++		0x00010000, 0x0001DB00, 0x00000000,
++	},
++	/* signed bias */
++	{ 0x0, 0xfe00, 0xfe00,},
++	{ 0x0, 0x0, 0x0,},
++	/* unsigned clamp */
++	{ 0x00, 0x3ff, 0x00, 0x3ff, 0x00, 0x3ff,},
++	{ 0x00, 0x3ff, 0x00, 0x3ff, 0x00, 0x3ff,},
++};
++
+ const struct dpu_csc_cfg dpu_csc10_rgb2yuv_601l = {
+ 	{
+ 		TO_S15D16(0x0083), TO_S15D16(0x0102), TO_S15D16(0x0032),
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_util.h b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_util.h
+index 628befc65ce3..042163f9e59f 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_util.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_util.h
+@@ -29,7 +29,13 @@
+ 	((uint32_t)((MS_TICKS_IN_SEC * XO_CLK_RATE)/(MDP_TICK_COUNT * fps)))
+ 
+ extern const struct dpu_csc_cfg dpu_csc_YUV2RGB_601L;
++extern const struct dpu_csc_cfg dpu_csc_YUV2RGB_601FR;
++extern const struct dpu_csc_cfg dpu_csc_YUV2RGB_709L;
++extern const struct dpu_csc_cfg dpu_csc_YUV2RGB_709FR;
+ extern const struct dpu_csc_cfg dpu_csc10_YUV2RGB_601L;
++extern const struct dpu_csc_cfg dpu_csc10_YUV2RGB_601FR;
++extern const struct dpu_csc_cfg dpu_csc10_YUV2RGB_709L;
++extern const struct dpu_csc_cfg dpu_csc10_YUV2RGB_709FR;
+ extern const struct dpu_csc_cfg dpu_csc10_rgb2yuv_601l;
+ 
+ /*
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_plane.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_plane.c
+index bd510be1ddce..6ba87d6dc92e 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_plane.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_plane.c
+@@ -13,7 +13,9 @@
+ #include <drm/drm_atomic.h>
+ #include <drm/drm_atomic_uapi.h>
+ #include <drm/drm_blend.h>
++#include <drm/drm_color_mgmt.h>
+ #include <drm/drm_damage_helper.h>
++#include <drm/drm_fourcc.h>
+ #include <drm/drm_framebuffer.h>
+ #include <drm/drm_gem_atomic_helper.h>
+ 
+@@ -511,19 +513,30 @@ static void _dpu_plane_setup_pixel_ext(struct dpu_hw_scaler3_cfg *scale_cfg,
+ }
+ 
+ static const struct dpu_csc_cfg *_dpu_plane_get_csc(struct dpu_sw_pipe *pipe,
+-						    const struct msm_format *fmt)
++						    const struct msm_format *fmt,
++						    const struct drm_plane_state *state)
+ {
+-	const struct dpu_csc_cfg *csc_ptr;
++	bool csc10, full;
+ 
+ 	if (!MSM_FORMAT_IS_YUV(fmt))
+ 		return NULL;
+ 
+-	if (BIT(DPU_SSPP_CSC_10BIT) & pipe->sspp->cap->features)
+-		csc_ptr = &dpu_csc10_YUV2RGB_601L;
+-	else
+-		csc_ptr = &dpu_csc_YUV2RGB_601L;
++	csc10 = test_bit(DPU_SSPP_CSC_10BIT, &pipe->sspp->cap->features);
++	full = state->color_range == DRM_COLOR_YCBCR_FULL_RANGE;
+ 
+-	return csc_ptr;
++	/* COLOR_ENCODING and COLOR_RANGE default to BT.601 limited range */
++	if (state->color_encoding == DRM_COLOR_YCBCR_BT709) {
++		if (full)
++			return csc10 ? &dpu_csc10_YUV2RGB_709FR :
++				       &dpu_csc_YUV2RGB_709FR;
++
++		return csc10 ? &dpu_csc10_YUV2RGB_709L : &dpu_csc_YUV2RGB_709L;
++	}
++
++	if (full)
++		return csc10 ? &dpu_csc10_YUV2RGB_601FR : &dpu_csc_YUV2RGB_601FR;
++
++	return csc10 ? &dpu_csc10_YUV2RGB_601L : &dpu_csc_YUV2RGB_601L;
+ }
+ 
+ static void _dpu_plane_setup_scaler(struct dpu_sw_pipe *pipe,
+@@ -1400,7 +1413,7 @@ static void dpu_plane_flush_csc(struct dpu_plane *pdpu, struct dpu_sw_pipe *pipe
+ 	if (!pipe->sspp || !pipe->sspp->ops.setup_csc)
+ 		return;
+ 
+-	csc_ptr = _dpu_plane_get_csc(pipe, format);
++	csc_ptr = _dpu_plane_get_csc(pipe, format, pdpu->base.state);
+ 	if (!csc_ptr)
+ 		return;
+ 
+@@ -1837,7 +1850,7 @@ static struct drm_plane *dpu_plane_init_common(struct drm_device *dev,
+ 	struct msm_drm_private *priv = dev->dev_private;
+ 	struct dpu_kms *kms = to_dpu_kms(priv->kms);
+ 	uint32_t supported_rotations;
+-	int ret;
++	int ret, i;
+ 
+ 	pdpu = drmm_universal_plane_alloc(dev, struct dpu_plane, base,
+ 				0xff, &dpu_plane_funcs,
+@@ -1872,6 +1885,25 @@ static struct drm_plane *dpu_plane_init_common(struct drm_device *dev,
+ 
+ 	drm_plane_enable_fb_damage_clips(plane);
+ 
++	for (i = 0; i < num_formats; i++) {
++		const struct drm_format_info *info = drm_format_info(format_list[i]);
++
++		if (!info || !info->is_yuv)
++			continue;
++
++		/* the default is what the driver has always programmed */
++		ret = drm_plane_create_color_properties(plane,
++							BIT(DRM_COLOR_YCBCR_BT601) |
++							BIT(DRM_COLOR_YCBCR_BT709),
++							BIT(DRM_COLOR_YCBCR_LIMITED_RANGE) |
++							BIT(DRM_COLOR_YCBCR_FULL_RANGE),
++							DRM_COLOR_YCBCR_BT601,
++							DRM_COLOR_YCBCR_LIMITED_RANGE);
++		if (ret)
++			DPU_ERROR("failed to install color properties, rc = %d\n", ret);
++		break;
++	}
++
+ 	DPU_DEBUG("%s created for pipe:%u id:%u\n", plane->name,
+ 					pipe, plane->base.id);
+ 	return plane;
 -- 
 2.43.0
 
