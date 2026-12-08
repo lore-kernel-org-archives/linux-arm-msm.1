@@ -1,74 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731008;
-	b=FMcvwvJ1HLsxIaYzDx+U8rwZKgBAFJmKr3/ardz57K2SdgrvrRKHhaflGwxbw6Z9xRMH
-	 q9UeKIoZjp51huo3OaE1fZ+IEX10OP43kkDElKLIST7V3+PBaf30rbzVaCh8LjuzHtLcN
-	 CWucrFcXTIPAj7Qpw1dxzaMVZcqdWYzhpypGntK2vVeoSNTGbI4/TjHO5DqbWoIUDPB+w
-	 vm3gaIRGQt9T9/dFDaDsI96yV9cR/qogkPtokcUQBQqD+5W38L8v0cCPehafeq0KQYdhD
-	 qR7vfuqyrA+XRB8SgGanqJQnJjReN5k0x7yNG1zegu2NUIO8k5Hnut9ij2VLXYGnqpg==
+	t=1796731064;
+	b=ZH19qxr/7UyVcAZwmE2Gvd8ljbJpzDAdCIr9gsD4RKxYFQQT2yubZV+kEUkpufdmh7Mf
+	 7+sqKiQMUTmHVMRlQAgyXW+ZyI82IbzglifjM61i2Xxi6Yu2y6ZhEIGRwjP4pkBXr+KjM
+	 GUiglzZGnHUeZN/qTLgFqz+7YK0YyJJM6aeHUgyiU3P8AY0JyjEGO9h8IFElml3Qyxa4Z
+	 ccI0xZE9sDVJiHulnVIta6WYkqkbZCDCg4bwkO2J/EbPcbPmD4HDo/Sh6ENUQlXY9ZFnv
+	 cV2P9NEJ9Xc+KnySaowpAEScjJJ2b+k5Qi59QNPx8D2IptfNY0aTqsavFnMvSYo6IGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731008;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731064;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=F01vv9uiGEc52Cl3p6m+Qr/UzI+uAIbQkcenRsCBk+Q=;
-	b=TzIXwbXqlaOc4sdcKtpv9vsFTyphnOmhgo8Mo7LJFJAoxCDN15vJtFR0/6olWYyw+dsw
-	 3khL52MicrwhZIjOq0Tjxkj9TYsAay9gXFgWNtHWLe9NyZDyhqIhg4rMh2Nf1+VDBr/1V
-	 eHpRCgJ6takmPuwdnjKsuculv93zHNPSTupiQhD4lHmMTKYX+MDpFZfJqq/mCwzFiVqmx
-	 FJBt4wwbqM43oTuvO9NFxN3MaqaUuUPFmk67kzzWQKWJUekaacbm0ALEV3wB6gmqHpLpU
-	 jDopn6gq+WDPiJe8XCb+TePAtBlh/MisTvcqucmcsFI/E40KwQMjX8bQyrNrDgtsiug==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=tpIW2fsIQrJYrdmf1/ykZeI3OV0Qq69h00XIylVh2VY=;
+	b=g/8O75/o6SXagBA5dnAHrMCf2WboF4a3+FdKc1AOkET5Odx9R0mY99BaN1SW9WFY7shN
+	 fks+svJqQXNtv5U/NAMjIjp9pYsXQy9oAsG22ZfcuJYXGz7g/B2NKcgxBNBhGc/xoWL6Z
+	 cu3Epov/6nUenSDy8uBRHKwi3wkrnIedDJm6hGON+lgCKpjW2QxkiMEXtjSjQqdYXoEv/
+	 U1vpMUOnNUjaf+8g4I/EDSFsWTheMwMSCm5b04Xw6X/zx8dMl9qXqst52R7S1yDgX8P36
+	 vDuxLIv3ZOIjcZN/EoiaxS35xfnYgsd8pO6rSnqR5PlFhGYBot1bRTwSUdIk9JAoGgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQPYCxmj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjtDtFSM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E58AD606A335;
-	Tue,  8 Dec 2026 11:56:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E874606A31D;
+	Tue,  8 Dec 2026 11:57:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQPYCxmj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B78521F00A04;
-	Tue,  8 Dec 2026 11:56:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjtDtFSM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C16B1F00936;
+	Tue,  8 Dec 2026 11:57:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796731007;
-	bh=F01vv9uiGEc52Cl3p6m+Qr/UzI+uAIbQkcenRsCBk+Q=;
-	h=From:To:Cc:Subject:Date;
-	b=RQPYCxmjtt71rRVf6zFECn5IodUTCo6UNlCU5z/Z+WBztbJOzhbIW7Sxs2I00/AvP
-	 QwoVg39gGtI65/3SuHc0Kx4GgCnWkExoHjujXhWxD/LZChgCZZ6tVZeo/hZkyibBHN
-	 +fcTl7E3B3B0n9nDmT1bXc6JYib3Nz+kQB85jqS6zcURjcXmTL3D97+Z5UypfE1vsm
-	 PMphs8VCpcpeIEHLp/VTsTHSij/YL2hpjPOSWoK3YjYIyUiwpqpDvcU7s3GqWdcxYf
-	 o4bdc3K3OUF0b8Q9UnXiHV6DDQFcbYAn39/Ukb9ufJbEGE1AubCTXYLcQQUHghdOLC
-	 CXNWJf8IHKjug==
+	s=k20260515; t=1796731063;
+	bh=tpIW2fsIQrJYrdmf1/ykZeI3OV0Qq69h00XIylVh2VY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=DjtDtFSMBnqOJi1gy7tz2a7Ok0pD5aKe7+yiLlB3VmmqAJD7qqDtuh9UjLYzjjF49
+	 hgPKi/v3SgMlGnS5SggvtfH8gK+09j5W7w87EEOipVX0/fg3egU4sr0mDIcvM+KwZ4
+	 HuVSukWoodY3o7vi0veniqcyL/Jr5W4s+0izau2mu9VdZuYEKrGdND0QY9SG4kkZib
+	 5OlHXS083lerz2S5vqeHTLU8thjmGbsWQpZisxWI2IJ/E3h3ptUV/MI236gvnc8Ngj
+	 kB+jGRiYqNG6oaspJ3v9tsnL3ZUOsBvKJ86N/iQAoqykkPsbYrEKpdU3blYHzHV8St
+	 Ru85s3AxBRL4w==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Cc: "Pawel Zalewski (The Capable Hub)" <pzalewski@thegoodpenguin.co.uk>,
-	Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
-	Alexander Aring <alex.aring@gmail.com>,
-	Arnaud Bonnet <abo@medichon.fr>,
 	Bartosz Golaszewski <brgl@kernel.org>,
-	Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>,
-	Chris Lu <chris.lu@mediatek.com>,
-	Glenn Ruben Bakke <glennrubenbakke@nordicsemi.no>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	Ho-Jeong An <tedd.an@intel.com>,
-	Jukka Rissanen <jukka.rissanen@linux.intel.com>,
-	Kiran K <kiran.k@intel.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
 	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
 	Ohad Ben-Cohen <ohad@bencohen.org>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Venkata Lakshmi Narayana Gubba <gubbaven@codeaurora.org>
-Subject: [PATCH v2 0/8] Bluetooth: Fix 8 critical and high bugs across 6lowpan and HCI drivers
-Date: Tue,  8 Dec 2026 11:55:51 +0000
-Message-ID: <20261208115641.3436920-1-lee@kernel.org>
+	Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
+	Venkata Lakshmi Narayana Gubba <gubbaven@codeaurora.org>,
+	linux-arm-msm@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 8/8] Bluetooth: hci_qca: Cancel memdump work items in qca_close()
+Date: Tue,  8 Dec 2026 11:55:59 +0000
+Message-ID: <20261208115641.3436920-9-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261208115641.3436920-1-lee@kernel.org>
+References: <20261208115641.3436920-1-lee@kernel.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -78,60 +66,43 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These issues were reported by Sashiko.
+qca->ctrl_memdump_timeout is a delayed_work queued on qca->workqueue
+whose pending timer (MEMDUMP_TIMEOUT) is not cancelled by
+destroy_workqueue(qca->workqueue).  If the timer fires after qca_close()
+destroys the workqueue and frees qca, it attempts to queue work onto a
+freed workqueue and triggers a use-after-free.
+
+Cancel ctrl_memdump_evt first (so qca_controller_memdump() cannot re-arm
+the timeout) and then cancel_delayed_work_sync(&qca->ctrl_memdump_timeout)
+before destroying qca->workqueue and freeing qca.
+
+Fixes: 7c2c3e63e1e9 ("Bluetooth: hci_qca: Bug fixes while collecting controller memory dump")
+Closes: https://sashiko.dev/#/bug/linux-b888e444-3309-4faa-8310-4c2228c7ee3b
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
 v1 => v2:
- - Rebase onto latest next-20261207 (including bluetooth-next)
- - Drop v1 patches 3 and 4 (superseded by commits ebdf7346596b and b8897792d795)
- - Update disconnect_devices() to set entry->closing and cancel notify_peers work
- - Collect Reviewed-by tag from Hans de Goede
+ - Rebase onto next-20261207 (no functional change)
 
-Cc: "Pawel Zalewski (The Capable Hub)" <pzalewski@thegoodpenguin.co.uk>
-Cc: Abhishek Pandit-Subedi <abhishekpandit@chromium.org>
-Cc: Alexander Aring <alex.aring@gmail.com>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Arnaud Bonnet <abo@medichon.fr>
-Cc: Bartosz Golaszewski <brgl@kernel.org>
-Cc: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
-Cc: Chris Lu <chris.lu@mediatek.com>
-Cc: Glenn Ruben Bakke <glennrubenbakke@nordicsemi.no>
-Cc: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Cc: Ho-Jeong An <tedd.an@intel.com>
-Cc: Jukka Rissanen <jukka.rissanen@linux.intel.com>
-Cc: Kiran K <kiran.k@intel.com>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-arm-msm@vger.kernel.org
-Cc: linux-bluetooth@vger.kernel.org
-Cc: linux-mediatek@lists.infradead.org
-Cc: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: Marcel Holtmann <marcel@holtmann.org>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>
-Cc: Ohad Ben-Cohen <ohad@bencohen.org>
-Cc: Sean Wang <sean.wang@mediatek.com>
-Cc: Venkata Lakshmi Narayana Gubba <gubbaven@codeaurora.org>
+ drivers/bluetooth/hci_qca.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Lee Jones (8):
-  Bluetooth: 6lowpan: Ensure dispatch byte is linear in recv_pkt()
-  Bluetooth: 6lowpan: Validate IPv6 header length in setup_header()
-  Bluetooth: 6lowpan: Unlink devices without allocation in
-    disconnect_devices()
-  Bluetooth: btintel_pcie: Validate cr_tia in TX and RX MSI-X handlers
-  Bluetooth: btintel_pcie: Guard against NULL hdev in GP0 handler
-  Bluetooth: btmtkuart: Cache event code before hci_recv_frame()
-  Bluetooth: hci_bcm: Avoid dereferencing freed device in
-    bcm_device_exists()
-  Bluetooth: hci_qca: Cancel memdump work items in qca_close()
-
- drivers/bluetooth/btintel_pcie.c | 39 +++++++++++++++--------
- drivers/bluetooth/btmtkuart.c    |  3 +-
- drivers/bluetooth/hci_bcm.c      | 22 +++++++------
- drivers/bluetooth/hci_qca.c      |  2 ++
- net/bluetooth/6lowpan.c          | 54 +++++++++++++++-----------------
- 5 files changed, 68 insertions(+), 52 deletions(-)
-
+diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
+index 08a3498e712c..492db07b967b 100644
+--- a/drivers/bluetooth/hci_qca.c
++++ b/drivers/bluetooth/hci_qca.c
+@@ -735,6 +735,8 @@ static int qca_close(struct hci_uart *hu)
+ 	 */
+ 	timer_shutdown_sync(&qca->tx_idle_timer);
+ 	timer_shutdown_sync(&qca->wake_retrans_timer);
++	cancel_work_sync(&qca->ctrl_memdump_evt);
++	cancel_delayed_work_sync(&qca->ctrl_memdump_timeout);
+ 	destroy_workqueue(qca->workqueue);
+ 	qca->hu = NULL;
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
