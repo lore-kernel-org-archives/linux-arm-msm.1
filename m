@@ -1,64 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.31.198.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744488;
-	b=tGWVwcLJcBbSK9UYPfRvOm8PV18O7vRoH5ogSxdzv07CH6e99fLCyCnSnkS19iMo8IVj
-	 UyECRO78moegMWOUTpRjbU4OrHXgceDsh2BymUbHTUEsAOaUyoMRV/FLmU/CvULrEIRNr
-	 Vf1Tk5Z8Si5sqIjyyWGL0OuGA9m7tEb8rqCGYsyBDwseVBN8ohg8IxYjG1s1bB8ovScPO
-	 e/SK1KA5eiw0UutiKOGlUryh5tNus7Y+jg38ZAluaMucloHYH8/z/FQAloASLVGeC66oP
-	 vl4m2Bjez7tRWeVlWwiRPDfKBI9dDcttjfXInWdHW6K0bPooZ7slrgebAs5US49bxcQ==
+	t=1796744688;
+	b=5rTq+uB+BT0DkfUYe/7m4vkHf9uHDmdGHfz878LmL8+9kur85iH9Uov4KOU0c6UoFLM2
+	 F90PWKsPmqZ4QrJaNErqrCzPBsOjhdzc5EHr8m82OO0BvsrVJhQTs+mVn9uQQwyU9zY05
+	 g/1bB/D7VuiNXo6e/WSU//BkLBBj1GzI0+OgZF9BnuOvnbo6WuLAu7+HP/YbZPt8dv4F4
+	 LhOGwm7PFTShJdWBShs1MlSxp2gC2jDQIBpbLf+djJZck5Y+6mCZSlh65HxQDdUHP74W7
+	 CFHaMvkl+khm/u8B+wsgcx8JJzn1i32N4O2mkWtAYB97NECqRcmlFaz4Mz6FsijVE1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744488;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=nDUbDwN5y2UbSeZj48MyAkOvOtPmmlOVau7fE0vpULY=;
-	b=v4Dr3T9JZHyt0e/efwk5zAokkUnpZ90wlxd7yJkPIs/nFMucQvPUGzjelZccTtFlAik/
-	 UPBhYi4hMJMLVgQ1CA6t4hvTBCgi3LrFi2YngBgT9GrIQG+SHyJman/rBh2WIkPEInn4k
-	 Xn4qDl5QAs6OKjrKerYmn4kEKvP6dk/QqcStpZiKNy3HoW9B2PxOPYFaXvZmeMkVLd+JG
-	 6Zg3PAXBDzqEfhZgMLwiYIT2ZnmCc40zcffizLt1SIX9PLB7ggGEb54y2XHV8AGkM4wQJ
-	 3TEXBbmy2eYaYThpDQ4xI2P8LgARwBEeliUIXEJXwNnXboDK8h1wcgJksMZLbum6vTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744688;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=VdMHXxBogqed0wyB1z0UN/saW7OawX07avNNXa4INLY=;
+	b=DjOle/frKOq2VUu6aPNExGIeJ8H8hd5b5hdyVWXiZbRgDOIyfoIeq0JiAhfUZNqbRqpN
+	 mAoxCGF5HAMqN6SegDynpPc5RWeRhPq1PpCalqsgN8hCk5MMe7rKynvwTM36R7r+8ZC8T
+	 fZN6neFaNIYlOPbw8aVVL8BLgJOHvKbdFN2kg68RDIEjDTImBlUFc0xgcDerLKWycrleG
+	 3zMzsVpqu8d6dUHb9OsK8LiGH1tylB6Ga7wCxmwoAzLuTj0LvKo3lvNUK13/y73Wfl60D
+	 CMjrWUGmPiji37bywm2DxklDhvHq9MlyMoqOIhQ+tYoswAkfL0QbC1Ka8Ozahf1Jhnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kocDPjzk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=minlexx.ru;
+	spf=none smtp.mailfrom=minlexx.ru;
+	dkim=pass header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=qprrzv14;
+	arc=none smtp.remote-ip=31.31.198.150
+Received: from sm24.hosting.reg.ru (sm24.hosting.reg.ru [31.31.198.150])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA35F606A32F;
-	Tue,  8 Dec 2026 15:41:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37307606A333;
+	Tue,  8 Dec 2026 15:44:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37307606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=minlexx.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=minlexx.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kocDPjzk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EB7A1F0092B;
-	Tue,  8 Dec 2026 15:41:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796744488;
-	bh=nDUbDwN5y2UbSeZj48MyAkOvOtPmmlOVau7fE0vpULY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kocDPjzk9ix3OYUkbyoX8LJtvwWc+Tbr2xrJVq4OczT4VOQXCAvZzW3651T3Z66Cf
-	 M8QxNbxKup/TQrzn42/Od0VrlDrRa6xlYa7hxvzAUpHe0OneYHnTHYPUvRIPkhF6F5
-	 bfrXlvhBKzNKQryIE4vio0LF3Z/kmOVYUUUPo+qjFO+3Xp06zOqdbzfoWxHyYkontq
-	 OBeqIn6fTA8g69bVRrRohSbJifSrmaRQM/kIsJ3dkGlFHtcBG3zys7VXPtWUOG1c3J
-	 yRMSvUSWaDVCO1wBxJCiAZVcICukDYoqeoUv0KkuGwBqAEiNedl4NZZ04AH4+Z/iK/
-	 GUlnYFvN0Ghlw==
-Date: Tue, 8 Dec 2026 09:41:26 -0600
-From: Rob Herring <robh@kernel.org>
-To: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Bryan O'Donoghue <bod@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, linux-media@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] dt-bindings: media: qcom,mahua-iris: Add Mahua
- video codec
-Message-ID: <20261208154126.GA373793-robh@kernel.org>
-References: <20261130-mahua_iris_enable-v3-0-311fdb15a11e@oss.qualcomm.com>
- <20261130-mahua_iris_enable-v3-1-311fdb15a11e@oss.qualcomm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=qprrzv14
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=minlexx.ru;
+	s=dkim; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:
+	Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=VdMHXxBogqed0wyB1z0UN/saW7OawX07avNNXa4INLY=; b=qprrzv14ku30tlsMTvq0Wqf4e3
+	QwrZO8ykx4VCA0Ve+RcGuh6iCVGRRawEjg/NqBu86xYogUl80Jwk7sajsJ/dgBsFtr64RVSZvc/nv
+	4KgC2IB1FUAZQjIoygY6NL6THzAmtST7Akr8HTr11biyan15eCxn6ZyPtK7bghR/02ek=;
+Received: 
+	by sm24.hosting.reg.ru with esmtpsa (TLS1.3) tls TLS_AES_128_GCM_SHA256
+	(envelope-from <alexeymin@minlexx.ru>)
+	id 1xaxMo-0000000Es5Q-0ZWs;
+	Tue, 08 Dec 2026 18:44:34 +0300
+Message-ID: <c614b508-07e5-44dd-8cbb-67cd21aa53a8@minlexx.ru>
+Date: Tue, 8 Dec 2026 18:44:33 +0300
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -68,76 +58,50 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130-mahua_iris_enable-v3-1-311fdb15a11e@oss.qualcomm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/3] arm64: dts: qcom: sdm630-sony-nile: Fix touchscreen
+ interrupt flags
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ phone-devel@vger.kernel.org
+References: <20261207-sdm630-sony-nile-some-fixes-v1-0-14a00d0dba79@minlexx.ru>
+ <20261207-sdm630-sony-nile-some-fixes-v1-2-14a00d0dba79@minlexx.ru>
+ <4100c849-7533-4885-a9e1-12360e132dab@oss.qualcomm.com>
+Content-Language: en-US
+From: Alexey Minnekhanov <alexeymin@minlexx.ru>
+In-Reply-To: <4100c849-7533-4885-a9e1-12360e132dab@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30, 2026 at 04:00:16PM -0800, Deepa Guthyappa Madivalara wrote:
-> Add a devicetree binding for the Iris3.9 video encoder and decoder block
-> found on the Qualcomm Mahua SoC. This is a single core derivative,
-> leveraging most of Glymur data with the clks, resets present only
-> for vcodec0 core.
+On 07.12.2026 15:18, Konrad Dybcio wrote:
+> On 12/7/26 8:08 AM, Alexey Minnekhanov wrote:
+>> Interrupt flags 0x2008 looks like some downstream copy-paste, because
+>> generic GPIOLIB code, used by Qualcomm pin controller drivers, ignores
+>> flags outside of IRQ_TYPE_SENSE_MASK.  Probably the intention was to
+>> pass just 0x8, so IRQ_TYPE_LEVEL_LOW.
+>>
+>> Signed-off-by: Alexey Minnekhanov <alexeymin@minlexx.ru>
+>> ---
 > 
-> Signed-off-by: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
-> ---
->  .../devicetree/bindings/media/qcom,mahua-iris.yaml | 200 +++++++++++++++++++++
->  1 file changed, 200 insertions(+)
+> Hm, other DTs generally set EDGE_FALLING
 > 
-> diff --git a/Documentation/devicetree/bindings/media/qcom,mahua-iris.yaml b/Documentation/devicetree/bindings/media/qcom,mahua-iris.yaml
-> new file mode 100644
-> index 0000000000000000000000000000000000000000..5a96fd4ea08422daf3eb0fa832a75a4994e86ffa
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/media/qcom,mahua-iris.yaml
-> @@ -0,0 +1,200 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/media/qcom,mahua-iris.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Qualcomm Mahua SoC Iris video encoder and decoder
-> +
-> +maintainers:
-> +  - Vikash Garodia <vikash.garodia@oss.qualcomm.com>
-> +
-> +description:
-> +  The Iris video processing unit on Qualcomm Mahua SoC is a video encode and
-> +  decode accelerator.
-> +
-> +properties:
-> +  compatible:
-> +    const: qcom,mahua-iris
-> +
-> +  clocks:
-> +    maxItems: 6
-> +
-> +  clock-names:
-> +    items:
-> +      - const: core_iface
-> +      - const: core
-> +      - const: vcodec0_core
-> +      - const: vcodec0_iface
-> +      - const: core_freerun
-> +      - const: vcodec0_core_freerun
-> +
-> +  dma-coherent: true
-> +
-> +  interconnects:
-> +    maxItems: 2
-> +
-> +  interconnect-names:
-> +    items:
-> +      - const: cpu-cfg
-> +      - const: video-mem
-> +
-> +  non-pixel:
+> Konrad
 
-Nodes go last in property ordering.
+Hmm, I was getting inspiration from 05d84f973d84d ("arm64: dts: qcom:
+sm8450-sony-xperia: correct touchscreen interrupt flags") [1] which used
+IRQ_TYPE_LEVEL_LOW, and it made sense, because its value is 8, so you
+can see how 0x2008 becomes 0x8. If you trust downstream, that is..
 
-> +    type: object
+Never the less, I've tested IRQ_TYPE_EDGE_FALLING and it works as well.
+Which of the two do you prefer?
 
-blank line
+[1] 
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=05d84f973d84d23e0a249ae5b3f6d7572fdc5e1e
 
-> +    properties:
-> +      iommus:
-> +        maxItems: 3
+--
+Regards,
+Alexey Minnekhanov
