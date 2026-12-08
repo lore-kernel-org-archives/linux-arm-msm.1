@@ -1,68 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747595;
-	b=o70RNGmdlyyds5x6WhlO2Igab89l9gxRsnrb2u/Mjvn+YrSNuwROScRTSKIwztIHdguy
-	 HXKqr9AKpA6dgfKKZMa87Fq70IczMwLs1QIS3FGg5p7TSqzq2yAcvXDwGjlrKvClo58Ye
-	 rCr19FW5fmRysKHcMrxITEnhiGxqGQsU82ULsN+uajyrMszWz8lqqP6gHn1M7mdqWrkDu
-	 nr3ntxqXwdOIvf/IlTxyPG9X44RxyOpREUCWTgPquAzt9xwt7EHJX5E6u3r34ephNEeKP
-	 dkfl5sJdiY/EZqT1Scc2NlHo5+IAv/Ek/QzNZ5tfTGU+SQwp2ghpRHTJRoBiD7uuaVA==
+	t=1796747910;
+	b=ejt3tjXpmvU46c/hLZ+mOtmXs1vTUW0lUfwyGWJkoEEi5N4KVImmEwwm07yqFmO4Ja5x
+	 j1HbwiS0QV3NXCjsyJuSHxQYsYPCrgAQB+psk4HI0U9j1uACOXW+AL8AygQLqKhK5UX58
+	 2BWRwdHO2dWRiVY/QmzOO9wQUKqy5Ze5Ym4KZ5puDmLDk+6f6Dn7t6S44rLcAhreurG2p
+	 fPwJs1xtXWDVUK7oRQiOAP144peiQc4N9NB369tnNkRSdSTLgN8xjTspS/0BBWQKF7Gtu
+	 /0Fj0igbNVHwlrZpU62dzxN06HA7e0vQSm1K5Ee3KGiMb1C5/o0xJOgtRsFvnD8YP9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747595;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=RUMA/p5q4uUND/0Ajus8M/xrtDGxYR+Yrt2JSJyhhM4=;
-	b=RIgiEjpI2rM0cJ4Py22mx3jPvWdRN9gDqNb6bXSRQaDZhZcgM2MVunho+Gw5GpZsksvv
-	 9lC+NCJ+My4uJmJWzG0mq5OAGex5txGjKDaIh1wustyvV/FF3DRCs57Y5mv5N2oGn95Ut
-	 dYKNMHrb9qJEeZqYSviT/Cvc3Fnb2JJkxwMmq0dQUqbg1GgvdhfFeEfULOPVYuBE5lRO/
-	 +mU1v1mzOVPGCzgjKpnxcnVGD7nkuCoI4ItPKUcQuc7jI6VLzibeb3XzsrirqDV4Qc0W9
-	 b/pmOOk1B4EHsZvD1o/uC/4zsPhfX/g7t7UNOtPJArzqd7T5HO2TVxpZ2zT5reU8jJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747910;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=R+ncu0oLgzOE3Oa1PfVokYP140sWiTkaX6y6b8BEFHc=;
+	b=FMBLpxrvoTg7HidF195WroZIq16chpoaVu0+b9exuRl1+BJXtTsWcrceCxLMlliavOyo
+	 wiJTDsILY7NPeDa4KexqcirOyVb1K6jlu+/GJ/LefqDDp8re9aeJTcwbtErYHd0KKhrgj
+	 eABZY9X6ExCmfPOcVAfw+U0rU3BJB8YKVHmBv8SQLPez/CNaZTD23PvjwojuNSxAvITMs
+	 LJztD4Hpfnn3p0SdGY2KeBQbzYbkXo43Y2X59R/kqZ7mXhH3Bb7yTys+/oqcS4NYrKhlD
+	 Zd3N4dxpruFW8dZ7D46Ys+wfdh5xOcCJo6/fPgPpl1Ij0h7uJF3OOs86dpJL7xmF79Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDk0P2ts;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=leS+Kh5m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B524A606A31D;
-	Tue,  8 Dec 2026 16:33:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6261F606A33B;
+	Tue,  8 Dec 2026 16:38:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDk0P2ts
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD6101F00936;
-	Tue,  8 Dec 2026 16:33:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=leS+Kh5m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01F241F00A11;
+	Tue,  8 Dec 2026 16:38:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796747595;
-	bh=RUMA/p5q4uUND/0Ajus8M/xrtDGxYR+Yrt2JSJyhhM4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UDk0P2tsWITQEVEpw2E3qvVIwR6XKC0ywfb+zC1gXtJ1MRcuNqt8nZJJBPKSwE5Yo
-	 3b60cnDqAuyASRO4Xdw49sfLL/y8HJ4CA8eSS25OhXlXFzPEHOEmk4bRRkbi1qmhzP
-	 j1XI9ovUKbao84tOl0eFJa/dusEI3xOFda7D6Oh44gDIwP5XACTno31XEhk1ci1Adn
-	 Zx+YDmYmTeeWpM3cT7SS1TU0oHwkKp3lfzATct9PnwQxAyogjCDgByRzOHnSZ0A97e
-	 AHbBjs07DGP+fTu0qewYIJWD/3FTMnRYS3vSHqPGjYX91gon5z/1WLMAgmRERHgCh4
-	 IDdi8h/AKvwLA==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>,
-	Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Akash Asthana <akashast@codeaurora.org>,
-	Roja Rani Yarubandi <rojay@codeaurora.org>,
-	linux-i2c@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linaro-mm-sig@lists.linaro.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 2/9] i2c: qcom-geni: Clear dma_buf pointer after releasing DMA buffer
-Date: Tue,  8 Dec 2026 16:31:45 +0000
-Message-ID: <20261208163248.1658285-3-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261208163248.1658285-1-lee@kernel.org>
-References: <20261208163248.1658285-1-lee@kernel.org>
+	s=k20260515; t=1796747910;
+	bh=R+ncu0oLgzOE3Oa1PfVokYP140sWiTkaX6y6b8BEFHc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=leS+Kh5mHobG1iU1hpFzgYJmQ/0F/3D2ulh5q/JzFx58pxr6KzHsyAs+Tq3MqNqFx
+	 4s0oiJsGjOp2z+fp6Yj0T3gfrmZyphGKeBo5fhqqEUtbF2lr0k2+VFU4vAFUABxUb/
+	 VYlxaSTW4Zj1qPSpW8V9kZoxtO9t3PyIq3jgGhT35NdH5ya45/Wx0j6V4rl7zuRpiT
+	 B2a6v1J2rzowZzsWmTtkDn8RnnsUfLRpiUbzXZIU+TB6q4gDRtQpt54QJrq0N4u0go
+	 s1yT5dMlpz0VF0rFrjdjrEGLsstg/p/D9+1SGmjIG7txo6DZrwLBwzMRtoLOu0y83A
+	 M7zXvtOFaH0eQ==
+Date: Tue, 8 Dec 2026 10:38:28 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Luca Weiss <luca.weiss@fairphone.com>
+Cc: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+	linux-media@vger.kernel.org, Bryan O'Donoghue <bod@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>, phone-devel@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+	Conor Dooley <conor+dt@kernel.org>,
+	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	~postmarketos/upstreaming@lists.sr.ht,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Konrad Dybcio <konradybcio@kernel.org>
+Subject: Re: [PATCH v2 1/2] dt-bindings: media: qcom,sm8650-camss: Fix
+ swapped clocks in example
+Message-ID: <179674790807.920286.10955713875391015912.robh@kernel.org>
+References: <20261201-sm8650-camss-clocks-v2-0-aa78a823751b@fairphone.com>
+ <20261201-sm8650-camss-clocks-v2-1-aa78a823751b@fairphone.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -72,49 +68,22 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201-sm8650-camss-clocks-v2-1-aa78a823751b@fairphone.com>
 
-geni_i2c_rx_msg_cleanup() and geni_i2c_tx_msg_cleanup() release
-gi2c->dma_buf without setting it back to NULL.  If a subsequent
-transfer fails geni_se_{rx,tx}_dma_prep() and falls back to FIFO mode,
-gi2c->dma_buf retains the stale pointer from the previous transfer,
-causing the cleanup helper to unprepare and free the buffer a second
-time.
 
-Set gi2c->dma_buf to NULL after releasing it in both cleanup functions.
+On Tue, 01 Dec 2026 17:01:18 +0100, Luca Weiss wrote:
+> While CSI PHY 0 uses CSIPHY0_CLK for "csiphy0" and CSI0PHYTIMER_CLK for
+> "csiphy0_timer", the CSI PHYs 1-5 have those swapped around.
+> 
+> Fix this situation by swapping the clocks around to match.
+> 
+> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
+> ---
+>  Documentation/devicetree/bindings/media/qcom,sm8650-camss.yaml | 10 +++++-----
+>  1 file changed, 5 insertions(+), 5 deletions(-)
+> 
 
-Fixes: 357ee8841d0b ("i2c: qcom-geni: Store DMA mapping data in geni_i2c_dev struct")
-Closes: https://sashiko.dev/#/bug/linux-d60db3da-ca85-40ac-8a6c-62b1d80be7ac
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
-
-v1 => v2:
- - Rebase onto next-20261207 (no functional change)
-
- drivers/i2c/busses/i2c-qcom-geni.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/i2c/busses/i2c-qcom-geni.c b/drivers/i2c/busses/i2c-qcom-geni.c
-index 926bc484ead2..6779719bbefa 100644
---- a/drivers/i2c/busses/i2c-qcom-geni.c
-+++ b/drivers/i2c/busses/i2c-qcom-geni.c
-@@ -505,6 +505,7 @@ static void geni_i2c_rx_msg_cleanup(struct geni_i2c_dev *gi2c,
- 			geni_i2c_rx_fsm_rst(gi2c);
- 		geni_se_rx_dma_unprep(&gi2c->se, gi2c->dma_addr, gi2c->xfer_len);
- 		i2c_put_dma_safe_msg_buf(gi2c->dma_buf, cur, !gi2c->err);
-+		gi2c->dma_buf = NULL;
- 	}
- }
- 
-@@ -517,6 +518,7 @@ static void geni_i2c_tx_msg_cleanup(struct geni_i2c_dev *gi2c,
- 			geni_i2c_tx_fsm_rst(gi2c);
- 		geni_se_tx_dma_unprep(&gi2c->se, gi2c->dma_addr, gi2c->xfer_len);
- 		i2c_put_dma_safe_msg_buf(gi2c->dma_buf, cur, !gi2c->err);
-+		gi2c->dma_buf = NULL;
- 	}
- }
- 
--- 
-2.56.1.987.g2ec0ab4260-goog
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
