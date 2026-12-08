@@ -1,79 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796743911;
-	b=0UpeWYym4Pr/X4FvSQdea+qF15q/fuVW6QINZD9GHHuQuaDdZu/KqIMPbOU/6tR8AZC+
-	 6hunY8CudGOdzl+vdoRxXpKtRm6tbCgV7nZzpDYagJMZ+yQRXltMDQ91j8MsBOqdakmph
-	 ts+Zl5kO2BH9cBjucI5i8vnRubmd3fBHRcvuwW7VbmZo/vCaAeTPRW9U5ncANXnyZbbxL
-	 xKBg2SaEc9cjWzJHxA341PF/p4/+v7vpzPumf2OoIYUvWyD+8UuyFQ2btgP7LMPzon/zV
-	 grSzl1oP3uneC8StG0cFv5wVy/bY9PEvm7WVmAt8ww7wSqIAw9EcNIx1Ef4xExb1qjg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743911;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fpCRdzNFKLDHSHu/v1VZ+3QMJMcrceDXteCVvWQx+BI=;
-	b=geP58YrCvLUQZVNgazIZ6FlYdCsA3VlZiShNY4+Sbw2vHqCDcIrljWRRqar1WZAoJ+1h
-	 Jyo4B6J7pYriD8jQlibjau+WhHRlKhLRUEGh/ddgAo2Gy0hfOI2gRop6jzjhaXX5MRHzn
-	 UUmnRhFO+H2PReHp8JFutprurRHQWJAYGL3OxkYxRD15rAnewy0+836XaQH7rULGnB21+
-	 UdQBobJz0bQr5s8CZIRj+V6tapRT6Wp1WpmPoQJV3SnVhXEteD0HmW6uSKIgzY+cYT+qz
-	 iqfwogcM9sAitF9fjcmnhP2oyL5MfHdHTKTuCA2DDquTuoMndESAJ5a6Bh3XJe9DU4g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OX2nBxk1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796743974;
+	b=0L8o+RIJjVv/zC5bwp1biGbKboF9IBgUiTICYs7sBP9Xk+ieykYJ2Ocdu+4QJmIpAYSq
+	 Pv4H4V22T+8ZwPQER6gjYzb5iwC44NqGF+1fG5iu0jo3aQ1hxHuo5MHAtLNo5ZQK81N+Z
+	 5+dupyzZN5aXrg/POWI+puKd3H3COzXTzDK4EAke0EWuzAvyd/eTEdVJoMQTDXke32k0V
+	 wUa63O+ovmIrkmKBsVIF23Fybs1S1Gc+QFl9M2F0Suh1LNxchFp0OsuxylHt4FLoVb59D
+	 pJrkY6vUMUb6GfAXs8j2pnLW/hHld5IvPaqMDrLi86Doc8T8GkNJkipHfbNtY6u4uZQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743974;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=s8TRyu1Un3D/LPnsILuHrRON+rq0m4lYEb+xU5xnDI4=;
+	b=QB4N3YoKwZvvRT8eVX57GMdtEMGMBnrMwjp6+/xaHqOchNXPZzEC6b4krO58JhrGleSF
+	 e8cF6kgnYywe8ZYZbEe8H9m1I/mETPSDdGazTJgW16E1iIasBo7LN/FNAf6o3VM3q9x7+
+	 8Vfxi1RJvNCpz/IJreEatwzVnsZFYCo+eh0ni+StIBhoW8VgeHuX8hDVr1Il7+eLF+y5c
+	 qqQeh+MHf4JIbQ8qViBLgiQnQzXSrmfHOcO1hAuykHkEsoputCxZuLoekls8Fhyt7B6cG
+	 qiKRhq6VhLf1VFN6E0fVoONxm13EkBdq1gpri8kPAGPVS0Cfpw7MpIoUzsiff8cNMcQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kvpd+oIy;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5E23606A32D;
-	Tue,  8 Dec 2026 15:31:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60A9D606A31D;
+	Tue,  8 Dec 2026 15:32:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OX2nBxk1
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796743911;
-	b=o8b7yEh730rW+RWrX9NA3P6vpJMqUVt5m2NhEokj1mPvzLiFb/UjUukxCVvpqWeJQ38Y
-	 jhU4+Tc9OK7E7cNWmeG3gcFcd1K5/Y3XJV6u1WOQa54ioIxcfBxqF0R8bOo9aYVozGZK0
-	 SmpOG1UGcldH/rfPp2Y0MgK66H6MJcNUS3/R8N/ElXV3MHh/ds4/9Qsj898DFzm3UwQ1K
-	 lFhi0NDyiQ03/eHxVpvpm4AQm8L4ZMvubILAEkCf7R5Z+yuhNN/qQ5PNQfZk1Jir3U/hL
-	 +uZ06nX2Lozi/J7/Om0Mqjn72wgjPop37uVqKUO7SgRkHDSprVuhdtFUKPhRw6T1ScQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796743911;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fpCRdzNFKLDHSHu/v1VZ+3QMJMcrceDXteCVvWQx+BI=;
-	b=llqjgv+zQ/jxCdp/2sB1q4Cjjc/tU32y6AMg/WftnXBv9Iqti9WgnX2RCBabpz9MbSFH
-	 y+Y09sptKYKQiIX3wNz0q1tqmOsd4BpYrlvdibPcNs1hrwM19uXBkujAVD7bfeZFUbBRV
-	 8jR4LUChob5YSvsqjY0yZcS2/G4FvMB+oPbP/frwNjnfTGSmRsdo3NalzI9dxHYlACM3H
-	 V+XfMwvY3jpH1n3G8coMCUt2lk4IeqQf9ZrjjVRQ98mduwauUcuOv0BA/N8o3/9qJqWfZ
-	 Kub83ywJm5lc4Tiwg6KFJnPtGnpcdkp0/cq+vazN9z5fSHLGc/EbHw2vBmeQ1my8McA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0B24B1F00936;
-	Tue,  8 Dec 2026 15:31:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kvpd+oIy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BD081F0092B;
+	Tue,  8 Dec 2026 15:32:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796743911;
-	bh=fpCRdzNFKLDHSHu/v1VZ+3QMJMcrceDXteCVvWQx+BI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=OX2nBxk1Ej+h8oyHjvByPn/5dlLYQtOx01ovrWdq8zXAA2pPLBVlLxgbap9TFVQjt
-	 DOt6iKphSyV7I5k7dR5Gj4fezfga7qJkA2WYuQbwTwYftX5fwVLRrcND+uYKKWK2SY
-	 Zx+8pFKkPdgC2XtvymE98tWcsuyEAkAlgQFZNYDglvb107ftjuGBFsR9Q00g8bc+F4
-	 WWzkgAeY+fWZ/yfzD+g1Z6O9ZnY9RPpFWlx4FO+f7LD5fTmLJsEZfJiToyTLJHm72I
-	 CXCrFhOz8bG4p9OOF7oWxHsLH8wh3y6m4ijOGr8qdvBODu8qYK1Mk3DRX7vQsq2zWn
-	 1VtnkrsNmIOAQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 900D1513A0;
-	Tue,  8 Dec 2026 15:31:50 +0000 (UTC)
-From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
-Date: Tue, 08 Dec 2026 16:31:50 +0100
-Subject: [PATCH] drm/msm: propagate deferred probe from GPU regulator
- lookups
+	s=k20260515; t=1796743974;
+	bh=s8TRyu1Un3D/LPnsILuHrRON+rq0m4lYEb+xU5xnDI4=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=kvpd+oIy4JemhfY+YzkrmkOjh9foaVur8D6kXK9v+t+7ztv10SRIk3B7myTEMjIwB
+	 giDgDkLYW/LW0VeUO40EnUENVJ9Jit6eFmV7NmWTZ7Qv0nHOpKiVjUCCwBxpHsc72A
+	 DWw5jiyUt1SROBJw2uD10V9YgX3d+kJLjaNbxvBv1QP6Kx4ccd5w3iUU9cLk/XTCtx
+	 g8mup+YEOxIDKh93utKRkhtTpO8QxAp/0qb3n21awSj5S3xT3Zx0V9hDu1+jTp5v2s
+	 UIgQan2cyqJqbXCRby1C/jlfhT6jBJnLw/0yRE1UVd+FDWiQeR+D1QnOyuz8mAkWCH
+	 1bBd5sGcDADzw==
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -84,97 +50,45 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-msm-gpu-defer-v1-1-682b8e922b1a@proton.me>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIwML3dziXN30glLdlNS01CJdSyMzCwvTtBRjEwNzJaCegqLUtMwKsHn
- RsRB+cWlSVmpyCcgQpdpaACnEun9xAAAA
-X-Change-ID: 20261208-msm-gpu-defer-926885fd3407
-To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
- Konrad Dybcio <konradybcio@kernel.org>, 
- Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- Devon Openheim <devopenm@proton.me>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796743909; l=2147;
- i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
- bh=7jdX34RCb6r+V1dyjN+1NmQa0UmrG0XNL/mmCvyknac=;
- b=oNWnaEqs6Ek2ODN4Nycu+bASR0bVj/2N5aet3rieR8gBmNEiGqS46tlM9VR3gkzhp19g7IDuj
- k8K9Y2WCRi2CmeKxXLaYW73pcLUeTThSsIJzKsYCV8tQrnfjvN6XdBQ
-X-Developer-Key: i=devopenm@proton.me; a=ed25519;
- pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
-X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
- auth_id=1792
-X-Original-From: Devon Openheim <devopenm@proton.me>
-Reply-To: devopenm@proton.me
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 2/2] ASoC: codecs: msm8916-wcd-digital: Use
+ devm_clk_get_enabled()
+From: Mark Brown <broonie@kernel.org>
+To: phucduc.bui@gmail.com
+Cc: Mark Brown <broonie@kernel.org>, Srinivas Kandagatla <srini@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Kees Cook <kees+treewide@kernel.org>, 
+ Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, 
+ linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org
+In-Reply-To: <20261208111514.59108-3-phucduc.bui@gmail.com>
+References: <20261208111514.59108-1-phucduc.bui@gmail.com>
+ <20261208111514.59108-3-phucduc.bui@gmail.com>
+Date: Tue, 08 Dec 2026 15:32:47 +0000
+Message-Id: <179674396735.6344.15699340291425522161.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=616; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=ukOh+WD/6GVbeum5QeYJ1S5UYEsungnwuO0tO5ZlIeg=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIllBU2dPEu8ud/ELzT3u/WlMC5MTkq1fzf1h1aySZzS
+ lX3SXNyRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACYinMzIcD02r7D3oyNb/xfP
+ Iud1MxTDpqgbHPTLPL9lI7fQwnVneBn+e1XYiWT9/Bxi7lwXeqR6vsQOrZj2Vzvefk6zz7e9ZPO
+ VFQA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-From: Devon Openheim <devopenm@proton.me>
+> The clocks are only enabled once during probe and remain
+> enabled until the device is removed. Use devm_clk_get_enabled()
+> to simplify clock management and remove the remove callback.
 
-msm_gpu_init() treats every regulator lookup failure as "supply not
-described" and clears the pointer. This also hides -EPROBE_DEFER, so a
-GPU whose regulator provider has not probed yet never retries and runs
-without its supplies.
+>  
+> -	priv->ahbclk = devm_clk_get(dev, "ahbix-clk");
+> -	if (IS_ERR(priv->ahbclk)) {
+> -		dev_err(dev, "failed to get ahbix clk\n");
+> -		return PTR_ERR(priv->ahbclk);
+> -	}
+> +	priv->ahbclk = devm_clk_get_enabled(dev, "ahbix-clk");
 
-Look the regulators up with devm_regulator_get_optional(), which returns
--ENODEV when the supply is genuinely absent, and only clear the pointer
-for that case; propagate any other error. Both supplies are optional in
-the binding. This also avoids the dummy regulator that
-devm_regulator_get() installs for a missing supply.
+Given that the clocks are only dealt with during probe we don't need to
+store anything in the private data once we've converted to devm.
 
-On motorola-montana (MSM8937, Adreno 505) neither vdd nor vddcx is
-described in the GPU node: the GPU now probes without dummy regulator
-warnings, and devfreq still scales between 192 MHz and 450 MHz.
-
-Signed-off-by: Devon Openheim <devopenm@proton.me>
----
- drivers/gpu/drm/msm/msm_gpu.c | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/gpu/drm/msm/msm_gpu.c b/drivers/gpu/drm/msm/msm_gpu.c
-index 831911904..a8b80c6e7 100644
---- a/drivers/gpu/drm/msm/msm_gpu.c
-+++ b/drivers/gpu/drm/msm/msm_gpu.c
-@@ -956,15 +956,23 @@ int msm_gpu_init(struct drm_device *drm, struct platform_device *pdev,
- 		gpu->ebi1_clk = NULL;
- 
- 	/* Acquire regulators: */
--	gpu->gpu_reg = devm_regulator_get(&pdev->dev, "vdd");
-+	gpu->gpu_reg = devm_regulator_get_optional(&pdev->dev, "vdd");
- 	DBG("gpu_reg: %p", gpu->gpu_reg);
--	if (IS_ERR(gpu->gpu_reg))
-+	if (IS_ERR(gpu->gpu_reg)) {
-+		ret = PTR_ERR(gpu->gpu_reg);
- 		gpu->gpu_reg = NULL;
-+		if (ret != -ENODEV)
-+			goto fail;
-+	}
- 
--	gpu->gpu_cx = devm_regulator_get(&pdev->dev, "vddcx");
-+	gpu->gpu_cx = devm_regulator_get_optional(&pdev->dev, "vddcx");
- 	DBG("gpu_cx: %p", gpu->gpu_cx);
--	if (IS_ERR(gpu->gpu_cx))
-+	if (IS_ERR(gpu->gpu_cx)) {
-+		ret = PTR_ERR(gpu->gpu_cx);
- 		gpu->gpu_cx = NULL;
-+		if (ret != -ENODEV)
-+			goto fail;
-+	}
- 
- 	platform_set_drvdata(pdev, &gpu->adreno_smmu);
- 
-
----
-base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
-change-id: 20261208-msm-gpu-defer-926885fd3407
-
-Best regards,
---  
-Devon Openheim <devopenm@proton.me>
-
-
+-- 
+Mark Brown <broonie@kernel.org>
