@@ -1,49 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749211;
-	b=Gju2t327FuExmugjekO+roPAJ38m2dFXiBaaatwa1EsZQvL3HJcVDRY6Tx3PzjcyM9Kk
-	 2Eb1RiAp7oeqEfLMPKjQM/Tir6LElX8dcV1qlZKvUhOXfBCB3iyhCCgRB7LrAp3sYiRND
-	 5m+2IDk9TXd82h+SJwyiPS72Lbi+PHh2mEmh7m5wF9rThz8ncD5matXt7ZJQY2hbH/HzU
-	 /MbeMZmqYYMrBPqwtw0NrBsw9lR1jTE4uk3YXhhvFD79uvMA0PjS7ccxYw2s3m5MVyBbF
-	 Lk5PcRPWlqpATw5YyUw4Aujx2fOUonxDIhbX0p35GlricrjR9630PIAaXhNY03bnTXA==
+	t=1796749456;
+	b=TooSfW2nscjQuz3wQh5BbEhHuN9gFnuVuWjZN3qUyMrAqvVxAKVUHxuUOAXZI+N/X3pk
+	 tWtsAsECh6OuMTNkpfjsI9GF40Jf/Q9echr7XoqCgTzZq9s0N9DVXRbUZZERR0svb7rmY
+	 lh3VgFPPdoG/s1qRwZtEXEMIB05sCwraUaH07u3TW4nUgMGzyqFNHyPN6ikjSWXYsaeV5
+	 pDWqRyTAvE1k0fBLsDc2ZkiKdvqVleflKGVV1QC78LUdWrzTalhSZmXEwPCXeAxjHYBLc
+	 3DWUMvF/QeQmW3l5E5WG9Hx1mfj/LvkkVtrkK77Re2NdMWDNRV2f8yDauK2FvfJC9AQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749211;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=MPixeY1SEMqgi5FE8yxKCKAxE2tyW0yoBPgRxgkGMiM=;
-	b=f/n5VnmYBxY60PhjyziRlr1wl+GxzsXhgD5JLgKayLLlEHZBdVQPnqoqF0OwCHtujxe4
-	 Z+LVAw0iNb6SrvFfZC0flRNmJhRRcV24nWD5jkaNrzCskAzYL5Txh65GPPjHsKzaRWIOo
-	 yLTl4YzdXdXb7YicWodY52fXZcVrmgiU0zsvdPNEKJ4e8J5v4niNAJkcWH+KFaWYq57ja
-	 XnbYjCK7uW27eT7nCY/VWh7LovJppxYrw9qlX2MxzLQSukd24ivyjHrpgtLAKbPk8SGv+
-	 6O1y8YxJSwPqcBwksLxfzDmIsD02r8/4Y/oqkXu/SEjDh3o9yrTjB2pVlQwlPTk4lIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749456;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=gYQA/eRCzX1XG8hJGy9fpOVHqADqGYUWbwmU6Im4Uv8=;
+	b=SJaqv10iKDsvxtDIqEbGIBp3pc9bjrlMPx1swPq50GlULm4VVv2mENB29BODGlZ8LXnw
+	 GW7+dm13zALsZFm0cEVQJjHrVu5ynN2oKJfVed1SxCkuLOOK2+WOhvGYGr3jcv3Fnq2ep
+	 SpMcJHe0YVBBqhoSHf9GyN+WWHzP9JlbkVCpLQGN53gapIMQMvNp6K5d1LysnBjrHQq5y
+	 utQEh9GG3vwHALO54B7JWY3h89POfwRetQ9THaIqaQ1JAId6pccOizkxNMFBlYmTgjE3U
+	 UWQg8DxoAB9rjzylJ6omSO7OdSF5a3mdQJTqgoE4JMwYSua1ec2eT4pGPYjcn9dIieg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iAMUtBn1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mail2.sysu.edu.cn;
+	spf=pass smtp.mailfrom=mail2.sysu.edu.cn;
+	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=a+zNiApF;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8EA1606A32F;
-	Tue,  8 Dec 2026 17:00:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D68E5606A336;
+	Tue,  8 Dec 2026 17:04:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D68E5606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail2.sysu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail2.sysu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iAMUtBn1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A13501F00A07;
-	Tue,  8 Dec 2026 17:00:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796749211;
-	bh=MPixeY1SEMqgi5FE8yxKCKAxE2tyW0yoBPgRxgkGMiM=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=iAMUtBn1Msmapwmc4rUtjnMbkVqzB2rd9myIVtzZv8hG9mVWLSpbqtUAPI3IG2GV3
-	 1f9LDD6G6umvByJMMhUDOpiiklkLILL7FJjOT7J8dS8JLhljl/scrnxySiA7dizE0p
-	 VXv3n/HwhtnqucKvwgfD+U1LeZQA5bNVnzCvyCB8dXXJBUK7Uxbt/i9c4gX3WuSi+S
-	 yRnU5gNa910GlIpdmjuCATVHaOm7DWgSr+HsWh0DxqZdqqPfMogztebzyKW479qo/H
-	 xmFMadJaVjXxeH2Dqx73d1U+WWAYiRO62f7fsHD8EjRGyssVFpdl1R7qD7miYNEJj4
-	 ZsUzZFrFdxSSw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96AAE3808236;
-	Tue,  8 Dec 2026 17:00:11 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=a+zNiApF
+Received: from localhost.localdomain (unknown [121.15.210.154])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 702efd4fb;
+	Wed, 9 Dec 2026 01:04:11 +0800 (GMT+08:00)
+From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
+To: Srinivas Kandagatla <srini@kernel.org>,
+	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Johan Hovold <johan@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Juntao Hu <hujt25@mail2.sysu.edu.cn>
+Subject: [PATCH 4/4] misc: fastrpc: do not treat DSP return values as interrupted invokes
+Date: Wed,  9 Dec 2026 01:04:08 +0800
+Message-ID: <20261208170408.51847-5-hujt25@mail2.sysu.edu.cn>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261208170408.51847-1-hujt25@mail2.sysu.edu.cn>
+References: <20261208170408.51847-1-hujt25@mail2.sysu.edu.cn>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -54,64 +61,88 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v2 0/8] Bluetooth: Fix 8 critical and high bugs across
- 6lowpan
- and HCI drivers
-From: patchwork-bot+bluetooth@kernel.org
-Message-Id: 
- <179674921015.1324336.17741084905133939596.git-patchwork-notify@kernel.org>
-Date: Tue, 08 Dec 2026 17:00:10 +0000
-References: <20261208115641.3436920-1-lee@kernel.org>
-In-Reply-To: <20261208115641.3436920-1-lee@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, pzalewski@thegoodpenguin.co.uk,
- abhishekpandit@chromium.org, alex.aring@gmail.com, abo@medichon.fr,
- brgl@kernel.org, chandrashekar.devegowda@intel.com, chris.lu@mediatek.com,
- glennrubenbakke@nordicsemi.no, johannes.goede@oss.qualcomm.com,
- tedd.an@intel.com, jukka.rissanen@linux.intel.com, kiran.k@intel.com,
- linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org,
- luiz.dentz@gmail.com, marcel@holtmann.org, ohad@bencohen.org,
- sean.wang@mediatek.com, gubbaven@codeaurora.org
+X-HM-Tid: 0aa2569ce1ac03a1kunm39e22d45a22a
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDT0tKVkkdHkxDGkwYTExKSVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSUpVSk5VSUpLVUpOT1lXWRYaDxIVHRRZQVlLVUtVS1VLWQ
+	Y+
+DKIM-Signature: a=rsa-sha256;
+	b=a+zNiApFLlYspTKPVaF26tz3OGpocfZ/aJoq7h60qNsobTN2SDrXJ7J76WCaP+nBoIPkk6aINoAy2am2O3OShu3mRd584vgVgh1P7uym0TAPS9Cy30+fZkEsZ8MdaMReOQcNrdjaREfr4xu1lnKLDTuEhlC4/qzy5DpfE8JmLCY=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
+	bh=gYQA/eRCzX1XG8hJGy9fpOVHqADqGYUWbwmU6Im4Uv8=;
+	h=date:mime-version:subject:message-id:from;
 
-Hello:
+In fastrpc_internal_invoke(), the bail path checks
+"err != -ERESTARTSYS && err != -ETIMEDOUT" to decide whether to remove ctx
+from fl->pending and release the caller's reference, and checks
+"err == -ERESTARTSYS" to move fl->mmaps onto
+cctx->invoke_interrupted_mmaps.
 
-This series was applied to bluetooth/bluetooth-next.git (master)
-by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
+However, err is also assigned the untrusted DSP response status
+ctx->retval (and the return value of fastrpc_invoke_send()). If the DSP
+completes a request normally with rsp->retval set to -ETIMEDOUT or
+-ERESTARTSYS, the bail path mistakes the completed RPC for an interrupted
+or timed-out wait: ctx is left on fl->pending and its cctx->ctx_idr slot
+is never released while the file descriptor remains open (exhausting all
+255 IDR slots and causing channel-wide -ENOSPC failures), and -ERESTARTSYS
+additionally drains fl->mmaps into cctx->invoke_interrupted_mmaps.
+Likewise, a failed rpmsg_send() returning -ETIMEDOUT or -ERESTARTSYS would
+leak ctx even though no RPC was sent.
 
-On Tue,  8 Dec 2026 11:55:51 +0000 you wrote:
-> These issues were reported by Sashiko.
-> 
-> v1 => v2:
->  - Rebase onto latest next-20261207 (including bluetooth-next)
->  - Drop v1 patches 3 and 4 (superseded by commits ebdf7346596b and b8897792d795)
->  - Update disconnect_devices() to set entry->closing and cancel notify_peers work
->  - Collect Reviewed-by tag from Hans de Goede
-> 
-> [...]
+Track wait interruption/timeout explicitly with a local boolean set only
+when fastrpc_wait_for_completion() returns an error, and gate both the
+skipped cleanup and the invoke_interrupted_mmaps transfer on that flag.
 
-Here is the summary with links:
-  - [v2,1/8] Bluetooth: 6lowpan: Ensure dispatch byte is linear in recv_pkt()
-    https://git.kernel.org/bluetooth/bluetooth-next/c/8f4202b321b0
-  - [v2,2/8] Bluetooth: 6lowpan: Validate IPv6 header length in setup_header()
-    https://git.kernel.org/bluetooth/bluetooth-next/c/6e4c660e797f
-  - [v2,3/8] Bluetooth: 6lowpan: Unlink devices without allocation in disconnect_devices()
-    (no matching commit)
-  - [v2,4/8] Bluetooth: btintel_pcie: Validate cr_tia in TX and RX MSI-X handlers
-    https://git.kernel.org/bluetooth/bluetooth-next/c/f74e13288321
-  - [v2,5/8] Bluetooth: btintel_pcie: Guard against NULL hdev in GP0 handler
-    https://git.kernel.org/bluetooth/bluetooth-next/c/82cff482ab11
-  - [v2,6/8] Bluetooth: btmtkuart: Cache event code before hci_recv_frame()
-    https://git.kernel.org/bluetooth/bluetooth-next/c/418b134d3f6f
-  - [v2,7/8] Bluetooth: hci_bcm: Avoid dereferencing freed device in bcm_device_exists()
-    https://git.kernel.org/bluetooth/bluetooth-next/c/b0e9b26838bf
-  - [v2,8/8] Bluetooth: hci_qca: Cancel memdump work items in qca_close()
-    https://git.kernel.org/bluetooth/bluetooth-next/c/560aa6a0ab9d
+Fixes: 387f625585d1 ("misc: fastrpc: handle interrupted contexts")
+Cc: stable@vger.kernel.org
+Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
+---
+ drivers/misc/fastrpc.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-You are awesome, thank you!
+diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
+index 92f511b..75565fa 100644
+--- a/drivers/misc/fastrpc.c
++++ b/drivers/misc/fastrpc.c
+@@ -1420,7 +1420,7 @@ static int fastrpc_internal_invoke(struct fastrpc_user *fl,  u32 kernel,
+ {
+ 	struct fastrpc_invoke_ctx *ctx = NULL;
+ 	struct fastrpc_buf *buf, *b;
+-
++	bool interrupted = false;
+ 	int err = 0;
+ 
+ 	if (!fl->sctx)
+@@ -1457,8 +1457,10 @@ static int fastrpc_internal_invoke(struct fastrpc_user *fl,  u32 kernel,
+ 		ctx->is_polled = true;
+ 
+ 	err = fastrpc_wait_for_completion(ctx, kernel);
+-	if (err)
++	if (err) {
++		interrupted = true;
+ 		goto bail;
++	}
+ 
+ 	/* make sure that all memory writes by DSP are seen by CPU */
+ 	dma_rmb();
+@@ -1473,7 +1475,7 @@ static int fastrpc_internal_invoke(struct fastrpc_user *fl,  u32 kernel,
+ 		goto bail;
+ 
+ bail:
+-	if (err != -ERESTARTSYS && err != -ETIMEDOUT) {
++	if (!interrupted) {
+ 		/* We are done with this compute context */
+ 		spin_lock(&fl->lock);
+ 		list_del(&ctx->node);
+@@ -1481,7 +1483,7 @@ bail:
+ 		fastrpc_context_put(ctx);
+ 	}
+ 
+-	if (err == -ERESTARTSYS) {
++	if (interrupted && err == -ERESTARTSYS) {
+ 		spin_lock(&fl->lock);
+ 		list_for_each_entry_safe(buf, b, &fl->mmaps, node) {
+ 			list_del(&buf->node);
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+2.34.1
 
