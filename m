@@ -1,45 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743972;
-	b=l0Ubu2FqD3i6BuO1gC8f2lOtnkVUPqkYrLfgUpDlX7kxaK8m9YOZ0yGubvl2x6IlEnre
-	 2/sExzSlKJfj/A6fkA3R467j+sR+pxlZdrSPCHExELAyrZvuGUuF6Eirjy40ddABHbnI/
-	 8TReL/TXjI5UivcSZGRheH2fcEn46rvPbS53eVENcJpvEvy/SQ80llaE7G7oM/WHKiOAD
-	 41UJu/6UCeIcqdaUVdxto/Qbi3AwLuMytc3w3HuDdSVL4bq/i5F9qcwtr2j2cGIFG8Nmq
-	 8WjMSAsV8W+BThkYlDfjgR53ymKIk9SZaVlfg4JykiKi3Cdx+zZhS9vm+Seb6kRHD7A==
+	t=1796744488;
+	b=tGWVwcLJcBbSK9UYPfRvOm8PV18O7vRoH5ogSxdzv07CH6e99fLCyCnSnkS19iMo8IVj
+	 UyECRO78moegMWOUTpRjbU4OrHXgceDsh2BymUbHTUEsAOaUyoMRV/FLmU/CvULrEIRNr
+	 Vf1Tk5Z8Si5sqIjyyWGL0OuGA9m7tEb8rqCGYsyBDwseVBN8ohg8IxYjG1s1bB8ovScPO
+	 e/SK1KA5eiw0UutiKOGlUryh5tNus7Y+jg38ZAluaMucloHYH8/z/FQAloASLVGeC66oP
+	 vl4m2Bjez7tRWeVlWwiRPDfKBI9dDcttjfXInWdHW6K0bPooZ7slrgebAs5US49bxcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743972;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=vlNzRfXVO86TJa8TuUGFOVeHTIgXnEeicbh6+AzrjY0=;
-	b=v66Yxe7ItB9l/x/vKYrcjfEIfqwxyTUjSYABwyM1RWr/oEBtoFz53fY2CoQEYlzxMAiD
-	 /xRdIqO2LgonlkH7FYeDqQNKeYLy2RbkCS+yZwZqEboS/godnJgPLzPmKG0w2ueZZ/Edb
-	 RoqMOBsKUck2jxy/0O8tes41XZy/uN5gTZy6vorkru5wORwEFtx6wu16HrxNaylQJxekt
-	 uqpgI1CEzAezcIGTkyM/ne9aR8UUMWOJPTGEIQ4oRKuHa4R1X8oyH33O3sCM/E21QU67/
-	 C0LxAzUaX0TAykWKazGZDApQIViuiuFVwE5naJbZitwdgnp6EEhClxCVpBT8Fxket0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744488;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=nDUbDwN5y2UbSeZj48MyAkOvOtPmmlOVau7fE0vpULY=;
+	b=v4Dr3T9JZHyt0e/efwk5zAokkUnpZ90wlxd7yJkPIs/nFMucQvPUGzjelZccTtFlAik/
+	 UPBhYi4hMJMLVgQ1CA6t4hvTBCgi3LrFi2YngBgT9GrIQG+SHyJman/rBh2WIkPEInn4k
+	 Xn4qDl5QAs6OKjrKerYmn4kEKvP6dk/QqcStpZiKNy3HoW9B2PxOPYFaXvZmeMkVLd+JG
+	 6Zg3PAXBDzqEfhZgMLwiYIT2ZnmCc40zcffizLt1SIX9PLB7ggGEb54y2XHV8AGkM4wQJ
+	 3TEXBbmy2eYaYThpDQ4xI2P8LgARwBEeliUIXEJXwNnXboDK8h1wcgJksMZLbum6vTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n9gawVCJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kocDPjzk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16913606A333;
-	Tue,  8 Dec 2026 15:32:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA35F606A32F;
+	Tue,  8 Dec 2026 15:41:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n9gawVCJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDED51F00A13;
-	Tue,  8 Dec 2026 15:32:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kocDPjzk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EB7A1F0092B;
+	Tue,  8 Dec 2026 15:41:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796743971;
-	bh=vlNzRfXVO86TJa8TuUGFOVeHTIgXnEeicbh6+AzrjY0=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=n9gawVCJApQDevIoTxLTTb/+R9quzXSd143eEBLlvgGi7YiUuBCBJvDADul6l1XmT
-	 Oy2r+rgxjK6uOahZXFZd2IGtHK88zoqVFS8MSR/nCRzl/P2RBnNiMZPbHRoL1TXWzH
-	 ilctJD5ldQ2kKKjb+zDLymwd1W6nGHtx3vOFFSczso3aQom7HDR0vthpBGAL2o08gE
-	 5vaJrVe65mM1Yi8EkAp4d5ibxk01awkQ3KuXlY2mCQZKGVIfrqywuQRI7ALKiQMaDc
-	 B2pP0uaOqVr4YzzGvBKbpViHuIQkxdMeX0NW9lURAxXt66CBM9E3wmeGGTgxS7EpBq
-	 c35CQH0ONLYfg==
+	s=k20260515; t=1796744488;
+	bh=nDUbDwN5y2UbSeZj48MyAkOvOtPmmlOVau7fE0vpULY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kocDPjzk9ix3OYUkbyoX8LJtvwWc+Tbr2xrJVq4OczT4VOQXCAvZzW3651T3Z66Cf
+	 M8QxNbxKup/TQrzn42/Od0VrlDrRa6xlYa7hxvzAUpHe0OneYHnTHYPUvRIPkhF6F5
+	 bfrXlvhBKzNKQryIE4vio0LF3Z/kmOVYUUUPo+qjFO+3Xp06zOqdbzfoWxHyYkontq
+	 OBeqIn6fTA8g69bVRrRohSbJifSrmaRQM/kIsJ3dkGlFHtcBG3zys7VXPtWUOG1c3J
+	 yRMSvUSWaDVCO1wBxJCiAZVcICukDYoqeoUv0KkuGwBqAEiNedl4NZZ04AH4+Z/iK/
+	 GUlnYFvN0Ghlw==
+Date: Tue, 8 Dec 2026 09:41:26 -0600
+From: Rob Herring <robh@kernel.org>
+To: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
+Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Bryan O'Donoghue <bod@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, linux-media@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/3] dt-bindings: media: qcom,mahua-iris: Add Mahua
+ video codec
+Message-ID: <20261208154126.GA373793-robh@kernel.org>
+References: <20261130-mahua_iris_enable-v3-0-311fdb15a11e@oss.qualcomm.com>
+ <20261130-mahua_iris_enable-v3-1-311fdb15a11e@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -49,42 +68,76 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 1/2] ASoC: codecs: inno_rk3036: Use
- devm_clk_get_enabled()
-From: Mark Brown <broonie@kernel.org>
-To: phucduc.bui@gmail.com
-Cc: Mark Brown <broonie@kernel.org>, Srinivas Kandagatla <srini@kernel.org>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Kees Cook <kees+treewide@kernel.org>, 
- Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, 
- linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261208111514.59108-2-phucduc.bui@gmail.com>
-References: <20261208111514.59108-1-phucduc.bui@gmail.com>
- <20261208111514.59108-2-phucduc.bui@gmail.com>
-Date: Tue, 08 Dec 2026 15:32:47 +0000
-Message-Id: <179674396734.6344.16525904046712316523.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=466; i=broonie@kernel.org;
- h=from:subject:message-id; bh=7ylQ7LksD4lmKhNrJGkkR9swLRQTG+axMshW3nYZRWI=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIllBUuv3wm6qjTzZyYdF0263q5Fpslj2BOtp74j6PnG
- 7PVQ+U6SlkYxLgYZMUUWeKyuF/Wl7xew3dwYRvMHFYmkCEMXJwCMJGVeYwM13xu655h4Xrtdeqx
- 2d/k4+qdmqcLdW/c4vpfc63l/NTfSxn+xxxNdnjxYv3sg0wnnNVf+B2vSX1hkvBV4Zm994RbyyZ
- O5wcA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-mahua_iris_enable-v3-1-311fdb15a11e@oss.qualcomm.com>
 
-> The clock is only enabled once during probe and remains
-> enabled until the device is removed. Use devm_clk_get_enabled()
-> to simplify clock management and remove the remove callback.
+On Mon, Nov 30, 2026 at 04:00:16PM -0800, Deepa Guthyappa Madivalara wrote:
+> Add a devicetree binding for the Iris3.9 video encoder and decoder block
+> found on the Qualcomm Mahua SoC. This is a single core derivative,
+> leveraging most of Glymur data with the clks, resets present only
+> for vcodec0 core.
+> 
+> Signed-off-by: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
+> ---
+>  .../devicetree/bindings/media/qcom,mahua-iris.yaml | 200 +++++++++++++++++++++
+>  1 file changed, 200 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/media/qcom,mahua-iris.yaml b/Documentation/devicetree/bindings/media/qcom,mahua-iris.yaml
+> new file mode 100644
+> index 0000000000000000000000000000000000000000..5a96fd4ea08422daf3eb0fa832a75a4994e86ffa
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/media/qcom,mahua-iris.yaml
+> @@ -0,0 +1,200 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/media/qcom,mahua-iris.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Qualcomm Mahua SoC Iris video encoder and decoder
+> +
+> +maintainers:
+> +  - Vikash Garodia <vikash.garodia@oss.qualcomm.com>
+> +
+> +description:
+> +  The Iris video processing unit on Qualcomm Mahua SoC is a video encode and
+> +  decode accelerator.
+> +
+> +properties:
+> +  compatible:
+> +    const: qcom,mahua-iris
+> +
+> +  clocks:
+> +    maxItems: 6
+> +
+> +  clock-names:
+> +    items:
+> +      - const: core_iface
+> +      - const: core
+> +      - const: vcodec0_core
+> +      - const: vcodec0_iface
+> +      - const: core_freerun
+> +      - const: vcodec0_core_freerun
+> +
+> +  dma-coherent: true
+> +
+> +  interconnects:
+> +    maxItems: 2
+> +
+> +  interconnect-names:
+> +    items:
+> +      - const: cpu-cfg
+> +      - const: video-mem
+> +
+> +  non-pixel:
 
-> +	priv->pclk = devm_clk_get_enabled(&pdev->dev, "acodec_pclk");
+Nodes go last in property ordering.
 
->  	dev_set_drvdata(&pdev->dev, priv);
+> +    type: object
 
-We don't need to store the clock any more, and that's the only thing in
-the driver data so we could get rid of that too.
+blank line
 
--- 
-Mark Brown <broonie@kernel.org>
+> +    properties:
+> +      iommus:
+> +        maxItems: 3
