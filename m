@@ -1,86 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741325;
-	b=obwzR3IjmPKLYxf1ju6Op82V7kYU6yPBslyoaipyqzZViqYPdc9S/ImTEDPx8vaTePzH
-	 +Obf0kS8OWGZQjDI1mjsFooPwRSp8JVZwWDM36AIN7OdqmbPO/Zoa83gbIw1xAVKVaHf+
-	 Z78KttE51x3vPTRBNMzfJN6nDJHUIl04BpQeG/gLXBDNLBrt9zOqnI4ySE7Z9EGl7ahur
-	 tVXQjNHrn8I4fQmLxUg5fkQqdQh507ZmxBT9+h4cWXC2lBZVOOANbx5T2pUB9lyUkq1KZ
-	 EQuWnWNYnmJEruI641vRfptzn04xlv7n7/x0ww/pkvNBt2t2unkVPmZ83DU4Z6Mij7w==
+	t=1796741874;
+	b=w7dMaTD2q3JdpJNz9rshSMXZszeueo2xKrKzvAymSqQ3h+b53naojl9iq44zoQOzYMRt
+	 wzCiM9dgvUMTw/m5FyoAc8/Mb87dzYED71NwVR0i3K7bCAkIwH3cJqu3NKEUNkUmmXfwB
+	 bUJM0eH3Eazamr7r7rj8BqF1Fi/eQdCuKdv2OsOPZ5N9rTBrEEakLTYRG4hDEW4lhJGQS
+	 KudcaTnueOmMFRywAzGY7B/1AZQ2YO+gt4Z3Np6EYgQX3OrASvABysDecTrRbJ3xsmQa4
+	 njhclAyZQ9yhG/thWbAd6by/zph0yi/mT+GnWd3ub/VGLGwrA+fYwK5fWGflYI8AsoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741325;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=QRqs1mFpIdVFbk4RpA7Xvf02wNaVQXynOElt9yoBD58=;
-	b=vyVY+/qhmbO3Qvm1YLw+SghYDt0BH1PfxKgIxLVWgmnfqWFMUAfHr5WqXLAYMBi6FOpx
-	 RUjk3s7y4QgS85Q12fc72faF/RCxVxQHLQyZShECEYOyED3Tn2sY6Bj9m12dLGTlRnfID
-	 zZESsiOlbJxmODSDFMBqHdd8DHDZ6dQAOP41an6pS8gPq0i8/yZIjQfLw8Z4ttKI8djNZ
-	 0rx+1Yu5B3sbFDINqyUnZfeJ1MHOhQSJHK43ewD4SdfNV17NJmRJL905tJNfVb6WhsQHr
-	 rVro30jBaSLRwV7X9sPx48VevUjl4YiPwfgcBZJo7RzG6Cs/HcIMpDN9NuCnY4jgzYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741874;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=XP2kqV2jjun3Wj/21HO31eqWPJaJAz5R7Qvdw4dCTC8=;
+	b=dSDUIMKbszqp+aWJZAW/0u8gceIWnDDKgHUtf4jjtgB0XBV6C26Zyl+z25gvApQmORLv
+	 oXu9t3kiHG3FH4y43DmFgzR6H8acHX5Oounrl393UMrOWR4KvZ9Voo6pLCnMeawdoN9/O
+	 cGOI0Bh1ohvGiD+ZCgEnXDtnqkxDn9Miyq4HCvNCQ1V5YmpAxFyKjahJdfrV3hfoidFnS
+	 1hW5fe7bzdJo+ckoh7yGcvaIoJO8uOCRN96Os9z/LPAf+dBa3XiDgkORCcnMfOgXhyRBc
+	 53gzGKktwfrJ1omxBsCTXTDqv7YLL7RgoUtTRI7YNNxJVwiiRyezl9FXbmzE8CgzP1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=zgerajJe;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V8fGSFj9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD58D606A32F
-	for <linux-arm-msm@vger.kernel.org>; Tue,  8 Dec 2026 14:48:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD58D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14A2B60A2610;
+	Tue,  8 Dec 2026 14:57:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=zgerajJe
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so8380205e9.1
-        for <linux-arm-msm@vger.kernel.org>; Tue, 08 Dec 2026 06:48:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796741323; x=1797346123; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QRqs1mFpIdVFbk4RpA7Xvf02wNaVQXynOElt9yoBD58=;
-        b=zgerajJePRokM7utXZwrqtPcnPrpzc+KMSBnPqXJ/hwa8zL+rcN+jZAAPYH4BBdBm2
-         KpbNbZ75sHhR9iFOOTWqVn+GX8fr62NHR2LdqrKfaN0rmQf3kLDWZqNWG+eRVgneWnIQ
-         tvTYMXoqYsWLDxCAt1b2cin/BFeDz+aPEuYjmqoUv252n0Dkh8fjWuaBBCmROGjwMbNx
-         RxyhUz738ViS7RpAbR9UZn3D3NYWuc2xW5bT2YSd49feiJ8nKeJ0LqqtPKvfvO2bT+04
-         EDC93Sg7/NPsyb/PB4pe3CjmlUw/3MojSMW/+ZRXDX6ZrxicAVtXg92okCpFmnzUvVVB
-         JHoA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796741323; x=1797346123;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QRqs1mFpIdVFbk4RpA7Xvf02wNaVQXynOElt9yoBD58=;
-        b=I9r6i0Zd60i3TPB07dsn/AQtC+9fAWYdOrLFTCdlaNxB9nY1KIwC06Oa8bf4kdM6Hv
-         cabY9BpFR7hILp2V7YV+XXyICHbtD5S9gQHGuwZNmZJ4Udlio6KpcmEIzRD9DqSwE0GZ
-         aE0BSnJffrx5bGmhDc9XQHNiwjVg3H/4034kp7pS0KbTroV3IiwhZxjhGNGnTS08h31N
-         u+5lQuubb/7X/y8RxXN8pNZcApwGhXkqYhgdFDwmO1DFn5vu8s16zsJOIEi33lwXuTT8
-         yQItA7nBM5hODxy1R4SBgbNS6nnERxt5d9VbfKwXYH2aFFse5e8tr0fB/jwxyBN9Bp79
-         wKlQ==
-X-Forwarded-Encrypted: i=1; AL+hErGL/NzB1crbXfkZlTq0Xw7PzNo/PkNVKC8lCei0nLCyq1v9ii4k0XsrQ8fphu+WN1q/5Wgy/TuG4fkMHjWH@vger.kernel.org
-X-Gm-Message-State: APuU4Z+VLbJfU8Uq/ZH9PgKLAmFwLuALR3EDD/PrqshYjGnWyjoqZC+U
-	IJv4kE6MToutYKV3t9r8ZsE1KZpjn3TJaz8MXX+gUqcRVf6ecelhvwy6NMinPX/YApE=
-X-Gm-Gg: AZFdTZe6M9lOE+XoBagRw0TBpnFcEjgs6Atz8jMtOOGVZSysGzafygGyGaDWV9Pivr6
-	qnJ2pJ3EcYRG9mx3CZwnFOOOEMWZqUDX6uIK5jj5Eo1P21oiPd7hp+CQhz0IFTL4ZoMHqIdVlzF
-	+GWBx7+oupp0uUSJW3CwJ4I+bdKVoabYsoPOF+cXKKFn9UkeNKcNrvUpvkIBvJ8GfwDMRuYIAGg
-	GdsBN5i6+FmwJvG7297w/p4BsAIT9wFwFxWAjsQerEMfy6IjYJn/+kVoymq1RDYT0ozNFafMYPB
-	i0CfjuerP/C9NlppQ4deq6op+aPQqSBkF7fybxiKuXzDRjPGEMdJfznLSBn6zdJ38sz8aDaYVYM
-	/JokcDu+yrDXtTz0qWIbDsNj6+xlB9psA3JzadE9ajCsnmqbE3nXu/D5eiWRA7JfhMr20xADs6M
-	i3cF0aUhfj1jGX4gOIPvJgEFrd3CUXzmty7Wopi4QBUKdEC+CSpWS6/AnqyGA5me7DyUh6LiUfj
-	vpavqz3qwh9t7R8V68tDMyeE4XIGrREKgKjezPf5xjdkgYAR40wGaBjSc2GDytA0zrEQX+HRyAa
-	DhE/5b/W4ouWUT/7K0wDNadaF2dnvF3kf5rUew==
-X-Received: by 2002:a05:600c:8b86:b0:4bb:b7a7:8377 with SMTP id 5b1f17b1804b1-4bbeb8df0dcmr254802345e9.32.1796741323020;
-        Tue, 08 Dec 2026 06:48:43 -0800 (PST)
-Received: from [192.168.0.167] ([51.37.60.69])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06bf67acsm85406685e9.13.2026.12.08.06.48.42
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 06:48:42 -0800 (PST)
-Message-ID: <6165e9cb-413e-426d-8bf0-f784a6423807@linaro.org>
-Date: Tue, 8 Dec 2026 14:48:41 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V8fGSFj9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BEC71F00A04;
+	Tue,  8 Dec 2026 14:57:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796741873;
+	bh=XP2kqV2jjun3Wj/21HO31eqWPJaJAz5R7Qvdw4dCTC8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=V8fGSFj9k8C5aMUW5ag3/YttcgF4WP4KKE2VG/knDFgn3EdnQOaw6ueHJc2fMmC95
+	 1YSeK9BTl6EvZYMSUJCjVtO7SaGeroSceSCtlQ5n14750YXLBWKBLjgicEd9gZNXHf
+	 +FIWpVHBN/AZj37RZvgifaxu1YksU8Ce7gsUjGLwMXfLHnsk1z5dVQUFbzrjXRdWBR
+	 X+Mia1y2N1RruJI8yG03thcRaXwAAwrutE57k4gzsMHVKqQHLeMmyH4ukbTsdf16F9
+	 zypEcCfXSAnz9U1mELNmy3ATaPdzbt+stQTg7EXqWT+55MbOExNknuNUNk23+r14Lp
+	 0tGtKYIGoOAJg==
+Message-ID: <375d7068-7ef8-42d2-8c6f-2893ecce143f@kernel.org>
+Date: Tue, 8 Dec 2026 16:57:44 +0200
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -91,140 +52,92 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] media: venus: vdec: set drvdata before
- video_register_device()
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <YraVAWAyfTibuxduCNHcDez5cUyaW1cYFcRq5LYn3dT1CsO22Xy9w56hWha09J_z-jiyqlrqs9thxSUC2d2Rcg==@protonmail.internalid>
- <DA098E51-D50F-460F-ADDE-C29278385775@stu.pku.edu.cn>
- <919d351e-400b-49c3-8bc9-c429840ebec9@kernel.org>
- <rVdGrrhRcuWwbsok_iafHu3QCY9QBgy0MZExeF3HGfc8uLGYHAlm8hlSJKIp1k0z1fAVS_z43IBBzuOZnz0hVA==@protonmail.internalid>
- <F6C9AFEB-4A21-425E-A809-B85FA636EE22@stu.pku.edu.cn>
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Content-Language: en-GB
-In-Reply-To: <F6C9AFEB-4A21-425E-A809-B85FA636EE22@stu.pku.edu.cn>
+Subject: Re: [PATCH v2 00/10] drm/panel: novatek-nt36672e: Add SM8450 HDK
+ display card
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij <linusw@kernel.org>
+Cc: Jessica Zhang <jesszhan0024@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Ritesh Kumar <quic_riteshk@quicinc.com>, dri-devel@lists.freedesktop.org,
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, devicetree@vger.kernel.org,
+ Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org
+References: <20261126134508.320700-1-vz@kernel.org>
+ <d3ac41f2-ff6d-4c37-9af7-72429a70182a@linaro.org>
+From: Vladimir Zapolskiy <vz@kernel.org>
+In-Reply-To: <d3ac41f2-ff6d-4c37-9af7-72429a70182a@linaro.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-On 08/12/2026 14:44, Yuanfu Xie wrote:
-> vdec_probe() registers the video device before it stores anything the
-> open path needs: video_register_device() is at
-> drivers/media/platform/qcom/venus/vdec.c:1812, while the core->vdev_dec
-> / core->dev_dec stores (:1816-1817) and video_set_drvdata() (:1819) come
-> after it (master 292ac9b693fa).
+On 12/8/26 09:34, Neil Armstrong wrote:
+> On 11/26/26 14:44, Vladimir Zapolskiy wrote:
+>> The series extends the NT36672E binding and driver to support the panel
+>> module, and adds a device tree overlay for the SM8450 HDK display card.
+>>
+>> The display card for the Qualcomm SM8450 HDK board carries an LCD panel
+>> module based on the Novatek NT36672E display driver IC. Unlike the panel
+>> module, which is supported by the NT36672E panel driver on the QCM6490
+>> IDP board, the display card panel is connected over 3 MIPI C-PHY lanes,
+>> has a resolution of 1080x2400, and it runs at 144Hz with Display Stream
+>> Compression, therefore a new panel configuration sequence is needed.
+>>
+>> The initialization sequence, the display timings and the DSC parameters
+>> of the display card panel are taken from the Qualcomm display device
+>> tree source for the panel:
+>>
+>>     https://git.codelinaro.org/clo/la/platform/vendor/opensource/display-devicetree
+>>     tag DISPLAY.LA.6.0.r12-02500-WAIPIO.QSSI17.0
+>>     display/dsi-panel-nt36672e-fhd-plus-144hz-video-cphy.dtsi
+>>
+>> The integrated touchscreen controller of the display card is not
+>> described, since there is no binding or driver support for it yet.
+>>
+>> Changes from v1 to v2:
+>> - updated the dt example instead of adding reset-gpios documentation,
+>>     and the GPIO polarity is now corrected by added gpiolib-of quirk,
+>> - moved allOf to the end of the binding (Krzysztof),
+>> - reworded the C-PHY link description in the overlay commit (Konrad),
+>> - rebased on next-20261125, and collected the gained tags.
+>>
+>> Link to v1:
+>> - https://lore.kernel.org/all/20261028095151.1682096-1-vz@kernel.org/
+>>
+>> Vladimir Zapolskiy (10):
+>>     dt-bindings: display: panel: novatek,nt36672e: Describe the reset GPIO as active low
+>>     dt-bindings: display: panel: novatek,nt36672e: Add bias enable GPIO
+>>     drm/panel: novatek-nt36672e: Fix the reset GPIO polarity
+>>     drm/panel: novatek-nt36672e: Make the AVDD and AVEE supplies optional
+>>     drm/panel: novatek-nt36672e: Support the bias enable GPIO
+>>     drm/panel: novatek-nt36672e: Verify the number of D-PHY data lanes
+>>     drm/panel: novatek-nt36672e: Add support of the C-PHY panel module
+>>     arm64: dts: qcom: sm8450-hdk: Add display card overlay
+>>     arm64: dts: qcom: qcm6490-idp: Fix the panel reset GPIO polarity
+>>     arm64: dts: qcom: qcm6490-idp: Describe the panel bias enable GPIO
+>>
+>>    .../display/panel/novatek,nt36672e.yaml       |  40 +-
+>>    arch/arm64/boot/dts/qcom/Makefile             |   4 +
+>>    arch/arm64/boot/dts/qcom/qcm6490-idp.dts      |  19 +-
+>>    .../dts/qcom/sm8450-hdk-display-card.dtso     | 144 +++++
+>>    drivers/gpio/gpiolib-of.c                     |   9 +
+>>    drivers/gpu/drm/panel/Kconfig                 |   8 +-
+>>    .../gpu/drm/panel/panel-novatek-nt36672e.c    | 604 +++++++++++++++++-
+>>    7 files changed, 772 insertions(+), 56 deletions(-)
+>>    create mode 100644 arch/arm64/boot/dts/qcom/sm8450-hdk-display-card.dtso
+>>
 > 
-> Once video_register_device() has returned, the new /dev/videoN node can
-> be opened and vdec_open() runs with video_drvdata(file) still NULL
-> (:1682).  It stores that NULL in inst->core (:1697), and the first
-> dereference is in vdec_inst_init() (:1715): frame_width_min() reads
-> core->codecs_count of the NULL pointer via get_cap()
-> (drivers/media/platform/qcom/venus/hfi_parser.h:22) and
-> venus_caps_by_codec() (drivers/media/platform/qcom/venus/core.h:582).
-> 
-> Trace from a v7.3 KASAN test kernel with an unmodified venus_dec module
-> built from the same source.  The open() came from a second CPU while the
-> probe thread was held for 3 s right after __video_register_device() by a
-> kretprobe test module:
-> 
->   BUG: KASAN: user-memory-access in vdec_open+0x2e2/0x960 [venus_dec]
->   Read of size 4 at addr 0000000000007820 by task cat/88
->   CPU: 1 UID: 0 PID: 88 Comm: cat Tainted: G        W  O        7.3.0 #1 PREEMPT(lazy)
->   Call Trace:
->    <TASK>
->    vdec_open+0x2e2/0x960 [venus_dec]
->    v4l2_open+0x11a/0x250
->    chrdev_open+0x159/0x370
->    do_dentry_open+0x253/0x850
->    vfs_open+0x5a/0x1b0
->    path_openat+0x96d/0xe40
->    do_file_open+0x17c/0x2a0
->    do_sys_openat2+0xbe/0x160
->    __x64_sys_openat+0xd0/0x140
->    </TASK>
->   BUG: unable to handle page fault for address: 0000000000007820
->   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-> 
-> 0x7820 is the offset of codecs_count in struct venus_core on this build;
-> it lies below the user address limit, which is why KASAN labels the read
-> a user-memory access.  The page fault and the Oops shown right after are
-> what a kernel without KASAN prints for the same read; the opening task
-> is killed either way.
-> 
-> Move all three stores above video_register_device(): video_set_drvdata()
-> so that an open() always finds the venus_core, and the core->vdev_dec /
-> core->dev_dec stores because the same window reaches them as well —
-> vdec_open() passes core->vdev_dec to v4l2_fh_init() (:1739), whose read
-> of vdev->ctrl_handler (drivers/media/v4l2-core/v4l2-fh.c:25) still
-> faults if only the drvdata store is moved.  If the registration fails,
-> the error path at drivers/media/platform/qcom/venus/vdec.c:1826 resets
-> the two core fields before video_device_release(), so that a failed
-> probe leaves no dangling pointers behind.
-> 
-> Fixes: 7472c1c69138 ("[media] media: venus: vdec: add video decoder files")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
->   drivers/media/platform/qcom/venus/vdec.c | 9 +++++----
->   1 file changed, 5 insertions(+), 4 deletions(-)
-> 
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-> venus_core and venus_dec modules built out of tree from an unmodified
-> v7.3 source: an open() of /dev/video0 from a second CPU while the probe
-> thread was held for 3 s right after __video_register_device() by a
-> kretprobe test module produced the report above in 3/3 runs.  With this
-> patch applied the same test gave no KASAN report or Oops in 1/1 run, the
-> open() in the window returned and the probe resumed normally after the
-> hold.  A minimal variant that moved only video_set_drvdata() was also
-> tested and still crashed in v4l2_fh_init() in the same window.  The
-> module builds with this patch and checkpatch --strict is clean.  The
-> probe order is the same on master 292ac9b693fa, where the patch applies.
-> 
-> A reproducer is available privately on request.
-> ---
-> Changes in v2:
-> - Add the Signed-off-by line that was missing in v1.  No functional
->    change.
-> 
-> Link: https://lore.kernel.org/r/DA098E51-D50F-460F-ADDE-C29278385775@stu.pku.edu.cn
-> 
-> diff --git a/drivers/media/platform/qcom/venus/vdec.c b/drivers/media/platform/qcom/venus/vdec.c
-> index 6a43ea191da1..75c4bd62cab7 100644
-> --- a/drivers/media/platform/qcom/venus/vdec.c
-> +++ b/drivers/media/platform/qcom/venus/vdec.c
-> @@ -1808,15 +1808,14 @@ static int vdec_probe(struct platform_device *pdev)
->   	vdev->vfl_dir = VFL_DIR_M2M;
->   	vdev->v4l2_dev = &core->v4l2_dev;
->   	vdev->device_caps = V4L2_CAP_VIDEO_M2M_MPLANE | V4L2_CAP_STREAMING;
-> +	video_set_drvdata(vdev, core);
-> +	core->vdev_dec = vdev;
-> +	core->dev_dec = dev;
-> 
->   	ret = video_register_device(vdev, VFL_TYPE_VIDEO, -1);
->   	if (ret)
->   		goto err_vdev_release;
-> 
-> -	core->vdev_dec = vdev;
-> -	core->dev_dec = dev;
-> -
-> -	video_set_drvdata(vdev, core);
->   	pm_runtime_set_autosuspend_delay(dev, 2000);
->   	pm_runtime_use_autosuspend(dev);
->   	pm_runtime_enable(dev);
-> @@ -1824,6 +1823,8 @@ static int vdec_probe(struct platform_device *pdev)
->   	return 0;
-> 
->   err_vdev_release:
-> +	core->vdev_dec = NULL;
-> +	core->dev_dec = NULL;
->   	video_device_release(vdev);
->   	return ret;
->   }
+> I can pick patches 2,4,5,6,7 and leave patches 1&3 for the gpio tree and
+> the reste for Bjorn.
 
-The set NULL is redundant/waste of cycles/memory bandwidth.
+It might be a route to move forward, but if 3/10 is removed, then I believe
+the rebase is unavoidable, because there will be more or less trivial merge
+conflicts, and dts changes shall not be applied as is.
 
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Perphaps I have to ask Bartosz and Linus again and be more explicit to get
+their ack to the reset GPIO polarity fix.
 
+-- 
+Best wishes,
+Vladimir
