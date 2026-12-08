@@ -1,79 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796751736;
-	b=xGJ0RgYK/cqeQIXPnZIQeeOOJ5Zj23GIS92Iz5tXh0Whld7Qmf8iEeOnHEePTVMOKNHU
-	 AqIogJAu9CszJDivbtJHxDOOGsdhEqb2F6D1sLCY3IsQ4FMX9ZEf4T6BZXwPvsShDmnig
-	 +xb6n7UoE3MNkH8wrTSKKS/pGtthQuXhKYqO5cdbUNPZtMdIeA891bxK4aBkH65pWyhEi
-	 88wdmmLlKCWpemFVVgWH9TsSvKx0JtmOUTTUcXAwtyPOH/go8kgoGhJmLl9XbHitlZX0e
-	 BZmn81GWj4iPelrdKln+7RRgPYz904o0qoqvQCCTmsHxyF4zL6l/CSfWfL1e5MQu78Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796751736;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+DJe9FWedjsYQMKIsiJx/XRKim3li3SnEgVm/5R3BYI=;
-	b=pn0cGXRj26xeTQvAfD9ZsBrPzfQM0iPmmesvUPrhdShvRPwIhVFQQGxEdzraw5pT+MlK
-	 BhfeOuRUrAN2Z/kK8+RBSKzDa+qF4MjrQr27QLjtVobx+ZMY8jJMHT51aOsZI3psgO7LN
-	 fnHrtmGGMB148uL7wSBWjQlcN7apKHfRQSSPLhRyG1oCA4Ww14s0iinmMfig9XpVS4ttP
-	 Mr2zkoN0VBi3lEN2s3TPCQuTkGRWW7Io0uvvsQM8EivHisZcdVPopkvZrSgdieNI0x/E5
-	 GzoD+FUyUjqzr8b+pbkEL9D4iml0B3evYVIFuSJHQjGENojTkyPHQdoQe1iwzYOhN2A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fTbN9QjV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2402606A31D;
-	Tue,  8 Dec 2026 17:42:16 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796751817;
+	b=Rf7hGsUZe+ewceXTRwNG9hNzbU8J1N81TkkVlrQOsGx0piY6WYypjefIUiJ80zIeMVjG
+	 Lcna2d//1E4JOlEEQHB7TGxLolKNJv2bcXGgX7drf6EzHx+tCgBxvyn35Rfq2Lb5TkQh9
+	 L0Dw5gDNbF6c3N2qASWfQiVhQqZ0mzJPTE+Gun0d9HxxRAdnjc+eDyTDEYHB7Gx7BAK1U
+	 4QA5VpGvb6wXWWipdlPNu1UlPo+ezIrelUmSIjKE9Pb6E4xj4Tgp7fJxkHCkSCG26AHM8
+	 SK8qGyAVvqBwmjFiPOYLngksFAUcwoNSxWFLlx1pEsDQunfhlgtyg3ooBzX1H4isF2Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796751817;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=z6rgSWhJXkwgxEtVcXB7Hl3HDHGASg10rvd6j5Ikd9E=;
+	b=IjlLTRyjQ4UlePt6roeIDEv5qDG73oB5uvTf8ScKiDTeddwAGnOa9SvCNBfoeVJKd2rR
+	 F5pRfA+hWDjTNArJgOA6jWfWtXDMLQjn8dgO1DACiVcG8P8nEbq/pZn8zKmiANCt7JqP7
+	 UgdY+tHsiKqLUEOWtJ8yHxw+GpZypwnCWLDLBjDFUu6aolZXZxZNgvKM5/TOPVgeJM5KI
+	 BMG2dKSOVhTh6dt2a+XL0fA+uyhxMaFqYrlUV0vL7BmgKNQxB9KL/z2bjPtcyhPQSkmNg
+	 mcHIyYlAp3RsL1haL/YytMjqN3QJBWNNfItypo+hSvfqqXBl2REO/BsuYaYLPOLvqDw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ZspE7JDt;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 35D33606A31D;
+	Tue,  8 Dec 2026 17:43:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35D33606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fTbN9QjV
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796751736;
-	b=pglp3y4canpRoQOpjK+n9bPpBkg+CwwAJVU+7uAOJ4jtWzh1pjPRQHh+bVRRwibJjxzX
-	 FnfncCifr6/6xyRpCJudN1aUWs0fN/ggU9UOErGVQ0375zP8YQddgLhkYjIUUHk7Vbpbn
-	 UNTDtilzZEUJSOnbBiFX4QnpIkVGlrYh3HVHcUzL6jHavg+rFDBIfiBFj1c7V16BqSC28
-	 lb6CKi/Li8fyFn+XI4ZCA+QsOPwlmIOa3TdVipttkGcoZ+1Z0ixzkLzcg+C8kuFWnZjuL
-	 8CHVeOMelIVh9KgrGgwXLLsNugCVoq3Y5TvVarzM+8utouXz3dwrD+cJWt3Zz0p9qdQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796751736;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+DJe9FWedjsYQMKIsiJx/XRKim3li3SnEgVm/5R3BYI=;
-	b=ndxtfDTNf9KSVmZf4dA6m6VwJnX2rJBwFCYzaMGjJS+B6hdnJL+DIg/56+CeOVCcuJ1D
-	 HtNT1qZMJJkHgpKWIwtzifoJY+R94Rrcq0FquJrOXiLy4YuFlInddF70ir1Nnl8S9l6bO
-	 eZE6FLkJAcYBgTqt8wiVQNQocur3QWgbMXWON3KroKtWe8tbQO/UkGSq+AofGCBO/xC6L
-	 z9VPTYzskd+DY6gt5wfHEc6KMLGH7M05ilQPrCQahLP6e0cntaqGnzAO5zDaDHYZ9t+UJ
-	 mkanTPV/SDIaUX2NrT048qCNOrmwWsqqNvPJDsb6eQWtzLmwhyo0fATUIcmf9O4F6ew==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B7B861F0092B;
-	Tue,  8 Dec 2026 17:42:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796751736;
-	bh=+DJe9FWedjsYQMKIsiJx/XRKim3li3SnEgVm/5R3BYI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=fTbN9QjV0K+BzQGFnR71lNqhVXAvDgmMUlzF269CT1sjCGNMCGf0bJnGRAKp1fx09
-	 ShWFmWqhjicIKNP33OLdyA409s01g8Fxjen5F6Zsag3otAriDlA3gA3ZanAsATpU1x
-	 8MzAyMxZbpzyibzVIlEQQLcp2dIFnKITJ/KFEcghhyeytM4Dp3jjt/HvaN1wIVBQqv
-	 DuXL8ci9c/DsrSU9ENuFCLNQaVqLMGmBc5fRgQGs857RcNsfyZXnA2bQnS+I3zQFpf
-	 bWVFiMqyka+itU4A+NUG9RwJcNLBpIy+ZrKaHSb3rCFppwjvdKY7h5GQBT3g2PNpi5
-	 jeE22eszd6PEQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3B4F551456;
-	Tue,  8 Dec 2026 17:42:15 +0000 (UTC)
-From: Zhongyuan Zhang via B4 Relay <devnull+zhongyuan026.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 18:41:53 +0100
-Subject: [PATCH] clk: qcom: gcc-sm8550: Do not turn off USB GDSCs during
- gdsc_disable()
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ZspE7JDt
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A8CCD1476;
+	Tue,  8 Dec 2026 09:43:33 -0800 (PST)
+Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7DC4B3F86F;
+	Tue,  8 Dec 2026 09:43:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796751816; bh=EjG+Tq1efBEl1S6FlSFhueDXrsVOeLc5tRBhDqctIWI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=ZspE7JDtnj4svXJFGENv8hcq2tufk+kEkL8RXSqHG9s/dFawYFQ8pltMqTRQYK8Zk
+	 hErB804bAvqxi+OBBPRHgL5TsFhpuEjbzqgdANmsUh1CrKTeHN+9X8cuKHnNUKRDv3
+	 iW533vQxKntHaMeUFAjMgmq7wMevuvVnBXL4v/HU=
+Date: Tue, 8 Dec 2026 17:43:31 +0000
+From: Cristian Marussi <cristian.marussi@arm.com>
+To: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
+Cc: Sudeep Holla <sudeep.holla@kernel.org>,
+	Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
+	Cristian Marussi <cristian.marussi@arm.com>,
+	Pragnesh Papaniya <pragnesh.papaniya@oss.qualcomm.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Viresh Kumar <viresh.kumar@linaro.org>, arm-scmi@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
+	okerixx@gmail.com
+Subject: Re: [BUG] x1e80100: SCMI perf fast-channel level requests closer
+ than ~500 us are lost; CPUs stay at the lowest OPP
+Message-ID: <axhBw5Dn3V5I5dj3@pluto>
+References: <20261208040333.303678-1-felipe.infante.de.castro@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,108 +66,119 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-upstream-sm8550-usb-gdsc-v1-1-2c458c26e366@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQ7CIBBFr9LM2okUxaBXMS4GOraYgA0DpknTu
- 0t1+X7+eysI58ACt26FzJ8g4Z0a9IcO/ERpZAxDY9BKX3qtLNZZSmaKKNEao7CKw3EQj44Nnfm
- kydkrNH3O/AzLL31//Fmqe7Eve29/OBJGlyn5aZ8SL+UYSQpn2LYvscz2WZoAAAA=
-X-Change-ID: 20261208-upstream-sm8550-usb-gdsc-be5a4e32ab89
-To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Konrad Dybcio <konradybcio@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>, 
- Zhongyuan Zhang <zhongyuan026@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796751734; l=3121;
- i=zhongyuan026@gmail.com; s=20261204; h=from:subject:message-id;
- bh=a6ERyL2HTIjaCBP/k71/UDYIJJUF4dsjcBKxpihXdbk=;
- b=wrWZ0kcltdaDoMKZn74nMwmj4w9OQI/z4GiMLbfEBk05AiRe0tSUlM+2XPARXm1kFmIAKnmTI
- UAmfmGOSCRNCk6kMSP9MShCaXjoBFdDI8bhMeS2zQxm0/kmRjczzmVO
-X-Developer-Key: i=zhongyuan026@gmail.com; a=ed25519;
- pk=LXUzJruFhHk72kGUipnMzWjZmowP81WocjfgTfEt5CU=
-X-Endpoint-Received: by B4 Relay for zhongyuan026@gmail.com/20261204 with
- auth_id=1741
-X-Original-From: Zhongyuan Zhang <zhongyuan026@gmail.com>
-Reply-To: zhongyuan026@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208040333.303678-1-felipe.infante.de.castro@gmail.com>
 
-From: Zhongyuan Zhang <zhongyuan026@gmail.com>
+On Mon, Dec 07, 2026 at 11:03:33PM -0500, Felipe Infante de Castro wrote:
+> Hi,
+> 
 
-With PWRSTS_OFF_ON, the USB controller and USB3 PHY power domains are
-switched off during system suspend when USB wakeup is not enabled. The
-controller comes back with its flops retained (RETAIN_FF_ENABLE) but its
-memories cleared: on resume in host mode it issues a DMA write to an
-unmapped address (arm-smmu context fault on the USB controller's stream
-ID), xHCI reports a Host System Error, and every device behind the root
-port is lost until the cable is plugged in again.
+Hi,
 
-Keep both domains in retention, as commit 8b75c2973997 ("clk: qcom:
-gcc-sm8650: Do not turn off USB GDSCs during gdsc_disable()") did for
-SM8650 and as SC8280XP and X1E80100 already do.
+> On a Microsoft Surface Laptop 7 15" (X1E-80-100), a CPU cluster sometimes
+> stays at its lowest OPP (710400 kHz) although the last PERF_LEVEL_SET the
+> kernel wrote to the fast channel asked for the highest one. Since the
+> governor's request does not change, nothing is written again, and the
+> cluster stays slow until the next change of request. It looks like the
+> firmware drops a level request that arrives shortly after the previous one.
+> 
+> Setup
+> 
+>   Kernel: 7.3.6 distribution kernel (Omarchy 7.3.6-43), not mainline. It
+>   carries the "cpufreq: scmi: boost" series from Qualcomm among other X1E
+>   patches. I can retest on mainline or linux-next if that helps.
+> 
+>   arm-scmi: SCMI Protocol v2.0 'Qualcomm:' Firmware version 0x20000
+>   Quirks enabled: perf_level_get_fc_force, clock_rates_triplet_out_of_spec
+> 
+>   scmi-cpufreq with fast switching, schedutil. The firmware reports no rate
+>   limit for the domains or the fast channels, so transition_delay_us is 0
+>   and schedutil/rate_limit_us ends up at 45 (cpuinfo_transition_latency is
+>   30000 ns).
+> 
+> How I measured it
+> 
+>   A user-space probe pinned to CPU 4 sleeps 5-100 ms, then spins for 3 ms
+>   counting loop iterations, and reads scaling_cur_freq before and after and
+>   cpuinfo_cur_freq after. A sample is "at the lowest step" when
+>   scaling_cur_freq was the same before and after, yet the loop ran at the
+>   speed of 550-850 MHz.
+> 
+>   Alongside, a trace of scmi:scmi_fc_call, power:cpu_frequency and
+>   power:cpu_idle (CPUs 4-7), trace clock mono, 123 s, uclamp.min 1024 on the
+>   probe so the request is the top OPP. Perf domain 1 is CPUs 4-7; it got
+>   36562 PERF_LEVEL_SET calls in that time.
+> 
+> Result of the trace
+> 
+>   2045 samples with a steady scaling_cur_freq; 180 at the lowest step.
+> 
+>   In all 180, the last PERF_LEVEL_SET for domain 1 before the spin was
+>   level 15 (4012800 kHz). In 178 of them the request before that was
+>   level 0 (710400 kHz). The fast-channel readback after the spin
+>   (PERF_LEVEL_GET) was level 0 in 175 of the 180.
+> 
+>   In the 1031 samples that ran at full speed, the readback was level 15 in
+>   1029.
+> 
+>   Rate of samples at the lowest step by the time between the last two
+>   PERF_LEVEL_SET calls before the spin (last one = level 15):
+> 
+>       0 -  100 us:   42 of  92  (46%)
+>     100 -  200 us:   69 of 382  (18%)
+>     200 -  500 us:   62 of 309  (20%)
+>     500 - 1000 us:    5 of 286  ( 2%)
+>    1000 - 2000 us:    1 of 340
+>        > 2000 us:     1 of 634
+> 
+>   One example (times relative to the start of the spin):
+> 
+>      -2496 us  PERF_LEVEL_SET domain 1 level 0   (from CPU 5, idle)
+>       -946 us  PERF_LEVEL_SET domain 1 level 15  (from CPU 6, idle)
+>       -586 us  PERF_LEVEL_SET domain 1 level 0   (from CPU 1, idle)
+>       -451 us  PERF_LEVEL_SET domain 1 level 15  (from CPU 4, idle)
+>          0     spin starts; runs 3 ms at about 700 MHz
+>      +3008 us  spin ends; PERF_LEVEL_GET reads level 0
+> 
+> Raising the governor's rate limit removes it
+> 
+>   Same probe without tracing, Performance profile, 2 x 60 s per setting:
+> 
+>     schedutil/rate_limit_us    samples at the lowest step
+>         45 (default)             35 of 1502  (2.3%)
+>        100                       36 of 1546  (2.3%)
+>        200                       17 of 1445  (1.2%)
+>        500                        1 of 1542  (0.1%)
+>       1000                        0 of 1322
+>       2000                        0 of 961
+> 
+>   It is independent of boost (same rate with cpufreq/boost at 0) and it also
+>   happens with lower caps on the request. Disabling the cpu-sleep-0 idle
+>   state reduces it to about a third; I do not know why.
+> 
+>   For a steady single-threaded load the effect can last the whole run: a
+>   pinned one-second "openssl speed" run now and then comes out at 18% of
+>   its normal result.
+> 
+> Question
+> 
+>   Is there a minimum interval the X1E firmware needs between fast-channel
+>   level writes? If so, should it be reported through the fast channel's
+>   rate limit, or does this want a quirk that sets one (500 us or more, from
+>   the numbers above) for this firmware?
 
-Tested on the Xiaomi 13 Ultra (SM8550; v7.4-rc5 with out-of-tree board
-support, gcc-sm8550.c is unchanged in linux-next) with a USB hub behind
-a USB-C DisplayPort monitor: without this change the hub and its devices
-are gone after a 15 s s2idle suspend; with it they stay enumerated.
+Nice analysis ! I have no clue if the FW has such a limitation on the
+FCs minimum update interval (but it is plausible) and my guess is that
+yes you will need most probably a Quirk at least up until this FW version
 
-Fixes: 955f2ea3b9e9 ("clk: qcom: Add GCC driver for SM8550")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Zhongyuan Zhang <zhongyuan026@gmail.com>
----
-Same change as the SM8650 one referenced in the commit message. Neil
-suggested switching SM8550 as well in the SM8450 thread:
-https://lore.kernel.org/r/c3c3826b-ed90-42b1-998c-7b482b0cb051@linaro.org
+ arm-scmi: SCMI Protocol v2.0 'Qualcomm:' Firmware version 0x20000
 
-Bjorn asked in that thread for a documented reason why retention is
-needed:
-https://lore.kernel.org/r/ufhknluapvb24r7p6sykxmj34gtjp6s4mejitj7d67uf6hobdq@4braukg5loxr
-What I see on SM8550 is the host mode case discussed there: USB wakeup
-is not enabled, so the domain collapses at system suspend while devices
-are attached. On resume the controller DMA-writes to an unmapped address
-(SMMU context fault on its stream ID), xHCI reports a Host System Error
-and every device is lost. With retention they stay enumerated. I have
-not measured the power cost of retention against off. Limiting retention
-to host mode from dwc3-qcom, as suggested there, would also cover this
-case; until then this matches SM8650, SC8280XP and X1E80100.
+...but given that AFAICR the above reported FW version 0x20000, derived from
+BASE.impl_version, has NEVER been properly updated in the past even when the
+FW had been updated and bugs fixed, and give that is all what is needed for
+Quirks to be matched against a FW, I suppose such a Quirk will be probably
+be forever even if/when FW guys will fix this and start reporting rate_limit_us.
 
-Only tested on SM8550 (Xiaomi 13 Ultra); SM8450 also still uses
-PWRSTS_OFF_ON for these domains but I have no hardware to test it.
----
- drivers/clk/qcom/gcc-sm8550.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/clk/qcom/gcc-sm8550.c b/drivers/clk/qcom/gcc-sm8550.c
-index 80a44ff7d211..ec903f1d13a9 100644
---- a/drivers/clk/qcom/gcc-sm8550.c
-+++ b/drivers/clk/qcom/gcc-sm8550.c
-@@ -3063,7 +3063,7 @@ static struct gdsc usb30_prim_gdsc = {
- 	.pd = {
- 		.name = "usb30_prim_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
- 
-@@ -3072,7 +3072,7 @@ static struct gdsc usb3_phy_gdsc = {
- 	.pd = {
- 		.name = "usb3_phy_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
- 
-
----
-base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
-change-id: 20261208-upstream-sm8550-usb-gdsc-be5a4e32ab89
-
-Best regards,
---  
-Zhongyuan Zhang <zhongyuan026@gmail.com>
-
-
+Thanks,
+Cristian
