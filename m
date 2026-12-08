@@ -1,49 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747991;
-	b=ae2TKe8oN1jt1a14ne3ohqwwXU/G25sfW6ttgxSQmNubIFTbHCMzeuGGyH1Q5iEjqfsW
-	 lCPHrlrdQERMfWRUMxHeDgYsV0983bkX0qskueKRh5iYrS+FWDoW2E/So2Q+T4s3aJZMr
-	 f78379dqIbFl9fFX9qz2zuWtP0wzErImS2fCm6/vxb12gO4PWnbdaNkPDC1UN/c6iuW6J
-	 WqxH5FRtIokcX3cPj4QznsI+g3WtX44hbWqKiazD0N1WUGTwhpzXq5A/hOstBZjn9zgax
-	 2C6ZP1OCISBCehGUbj4l9hGg20/BqKteVEs7iPXua7HwhqocBqtPARH1K1vNHdhN5mw==
+	t=1796748185;
+	b=rqjJcqlW56v0WUlj1Te4cSrdoAi2QvJulGMRUuh7tapzQLVKeWYt3tDSYSA8dPS/OcIb
+	 QJV3QlcIgx86gA7kuVJ6UlAFJvi6wLyyrCLaS8Y4lmj84QIo5S1BiIHy5RGDzRT1LMsEf
+	 Du22rB/Ud9jugwLbzfhaTOrAoNAyj3RFToVHh1ZwwEa8Lz1dYEdEHQN8rmYqgCgdJBPzx
+	 4LT4MbQ5MeN6nsdCUHlYQcEjcF2ING3GgSri6DAo99sG+1OFwyd1FMfmPPiWMKJY+Szr3
+	 DIAALPKoo7duoNN03bptxaNbaoP0HXr3wmvt+03KZVrITzcIAlN8EXUFh9RTHd5P47g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747991;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=4LuMHWDlpGROa3OqyjMWC8+L2JD/Ecbi233lNplj9jM=;
-	b=kElE70vjiYdkYoA4myjE4hfq1CBnDDFu6enWXQYTdNJ7hc164mx/BEl/2ZoO128n3cCm
-	 AkpXW1JduGNSvuzIWEVBXu27HII60eFtLQtpYJ7CLfGs/Y0GoOSf1TXqlSWGB6YgGuVL8
-	 MXUjuqvuKDHq3Ivjb5USiYMdCVR27mImtHzaVFxqgHm7wkxDMbJAeqiIsMtm2XSwTVyVh
-	 YNsjztUZtyWdesDurtpnhUViYNpMleCww+OoLw802dHNp3zDupmpzGv9Bu6YT4uJX2w5Q
-	 lFH0Db9q7eRkyFIM8EXRVEuvZcgFjXNcyiLZWQv/1LP/16gPYF3O+B48f4RYj8pQWSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796748185;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=PIPFnv8yLmUdZ5KvXvSDroRiJymy9GNtQFJrAOmRfdM=;
+	b=0G7EKsZDEvErtwOxz/Zszl46LWm5WR2Jz3J40AYl4kCrRZ4epACnLR71XpGlMATQxLV1
+	 zKt7keCkCzGLvIxq2nvRuYC/G0pLKsXX2rfx+M2OnwT7xnZpHNirM9QLZJglzsG5LM/wl
+	 l4ROMS4ImJDObYMQth//NlHOlBGQVHcPNYifMbVLSo51wyaepjXZdJUUpxC7kGKyaWkJ1
+	 BAuR07EvjxR1saP+XVjd8OYW67LnjpAzDjU8U7fZmyO4nC2ir2UVzz1kDNk8D5dyRM+1/
+	 i0fJxmWNG0HQ9CFxIQLkYLswG6GqS6o5AudonocZ1lPjEqDxrFgMICqFqEntGTJnieQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="OZXx/DCP";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7E2B4606A33F;
-	Tue,  8 Dec 2026 16:39:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E2B4606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xb+o0Uzd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 407E2606A33A;
+	Tue,  8 Dec 2026 16:43:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=OZXx/DCP
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 354C61476;
-	Tue,  8 Dec 2026 08:39:47 -0800 (PST)
-Received: from [10.2.212.8] (e134344.arm.com [10.2.212.8])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 2D7F13F86F;
-	Tue,  8 Dec 2026 08:39:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796747989; bh=nHqnw+KsFQN2CKd5YesIaZL6I1Fci5j104Xii/23XpM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=OZXx/DCPjgHxxzH5gjEIVOIn7GdeDtuNMxjZ5isrv0MD3C57acnh5T3Rwx6cHHcDa
-	 4eZrTLKiizxGR34Hvdxl+Qy708t/2fqBTTUizKK6HBZL84NhhGmqZoGNXUnm9nc3ja
-	 n8oL4cz8lsa4FW60qbFhvL9G4FScR56QqZWkjsEs=
-Message-ID: <e010b8d5-1893-424b-acfc-a0de7375a57b@arm.com>
-Date: Tue, 8 Dec 2026 16:39:43 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xb+o0Uzd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A049B1F00A12;
+	Tue,  8 Dec 2026 16:43:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796748184;
+	bh=PIPFnv8yLmUdZ5KvXvSDroRiJymy9GNtQFJrAOmRfdM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Xb+o0Uzd0IW1TobZhEF+T6pHAq5L21kRq5KvOI+8HCwev2Zbgesy9e/EDaGdzS4hw
+	 8PIXdWU5Z6wbe77ZQvdxvTYYH8oJdN6mMb3dprzp0HSDGQAos5MO4XGnwlMU4dgf01
+	 OGhv8+adlHABgsueFFyYF3zbhwY41KlYr1R8wJhCxPfjTQC+FQdOlKYIw9DQvNVHBC
+	 LzOMJ3KRBqzDAg+0QIKqo+OsuM3TZnF1vZ1CU9Nl/x05wAr1Zr/gs0sHy0x42e8jcI
+	 TGGueANk2Vsd7C+jkoMJOmGqZ/WW7GbruYHwGBz8QD9W4Ti9Rrpree+qFdUEk3DYgs
+	 f8sa/y3hSAUKA==
+Date: Tue, 8 Dec 2026 10:43:02 -0600
+From: Rob Herring <robh@kernel.org>
+To: Christophe Kerello <christophe.kerello@foss.st.com>
+Cc: Ulf Hansson <ulfh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Russell King <linux@armlinux.org.uk>, linux-mmc@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH 1/6] dt-bindings: mmc: arm,pl18x: Relax the reg size when
+ the periphid is set
+Message-ID: <20261208164302.GA923456-robh@kernel.org>
+References: <20261201-stm32mp21-sdmmc-remap-v1-0-950e0f9abb43@foss.st.com>
+ <20261201-stm32mp21-sdmmc-remap-v1-1-950e0f9abb43@foss.st.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -53,73 +65,52 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 2/7] arm_mpam: Fix MSC MMIO window size off-by-one with
- resource_size()
-To: Yin Li <yin.li@oss.qualcomm.com>, James Morse <james.morse@arm.com>,
- Rob Herring <robh@kernel.org>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
- Reinette Chatre <reinette.chatre@intel.com>, Fenghua Yu
- <fenghuay@nvidia.com>, Jonathan Cameron <jic23@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Gavin Shan <gshan@redhat.com>
-Cc: Andre Przywara <andre.przywara@arm.com>, Drew Fustini
- <fustini@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
- <ilpo.jarvinen@linux.intel.com>, Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
- trilok.soni@oss.qualcomm.com, aiqun.yu@oss.qualcomm.com,
- ganapatrao.kulkarni@oss.qualcomm.com,
- Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>,
- Huang Yiwei <huang.yiwei@oss.qualcomm.com>,
- linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
- devicetree@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>,
- stable@vger.kernel.org, kernel test robot <lkp@intel.com>,
- Jinjie Ruan <ruanjinjie@huawei.com>
-References: <20261109-mpam-resctrl-dt-knp-support-v5-0-150335a79381@oss.qualcomm.com>
- <20261109-mpam-resctrl-dt-knp-support-v5-2-150335a79381@oss.qualcomm.com>
-Content-Language: en-US
-From: Ben Horgan <ben.horgan@arm.com>
-In-Reply-To: <20261109-mpam-resctrl-dt-knp-support-v5-2-150335a79381@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201-stm32mp21-sdmmc-remap-v1-1-950e0f9abb43@foss.st.com>
 
-Hi Yin,
-
-On 09/11/2026 10:05, Yin Li wrote:
-> struct resource uses an inclusive end address, so the window size is
-> end - start + 1. do_mpam_msc_drv_probe() computed it as end - start,
-> which is one byte too small.
+On Tue, Dec 01, 2026 at 05:18:40PM +0100, Christophe Kerello wrote:
+> The 4KB size of the MMIO memory window is only required for the PrimeCell
+> ID registers to be read, so that the device can be discovered. When the
+> arm,primecell-periphid property is set, these registers are not read, and
+> the window can be smaller, as on STM32MP2 SoCs whose SDMMC window is 0x400
+> bytes long.
 > 
-> mapped_hwpage_sz is used by the register access bounds checks, which
-> have the form "offset + width > mapped_hwpage_sz". With the size one
-> byte too small, an access to the last register in the window is
-> incorrectly flagged as out of bounds: for a 0x1000 window, a 4-byte
-> access at offset 0xFFC (bytes 0xFFC..0xFFF, legal) computes
-> 0xFFC + 4 = 0x1000 > 0xFFF and falsely warns.
+> Signed-off-by: Christophe Kerello <christophe.kerello@foss.st.com>
+> ---
+>  Documentation/devicetree/bindings/mmc/arm,pl18x.yaml | 9 +++++----
+>  1 file changed, 5 insertions(+), 4 deletions(-)
 > 
-> Use resource_size() so the size is correct. The ">" bounds checks are
-> correct as-is once the size is accurate and are left unchanged.
+> diff --git a/Documentation/devicetree/bindings/mmc/arm,pl18x.yaml b/Documentation/devicetree/bindings/mmc/arm,pl18x.yaml
+> index 8d62be4355a0..8f2db8f0d3e4 100644
+> --- a/Documentation/devicetree/bindings/mmc/arm,pl18x.yaml
+> +++ b/Documentation/devicetree/bindings/mmc/arm,pl18x.yaml
+> @@ -89,10 +89,11 @@ properties:
+>      maxItems: 1
+>  
+>    reg:
+> -    description: the MMIO memory window must be exactly 4KB (0x1000) and the
+> -      layout should provide the PrimeCell ID registers so that the device can
+> -      be discovered. On ST Micro variants, a second register window may be
+> -      defined if a delay block is present and used for tuning.
+> +    description: the MMIO memory window. Unless arm,primecell-periphid is
+
+s/the/The/
+
+And move the start to the next line.
+
+But really, this applies to *every* primecell peripheral so why are we 
+potentially duplicating this description everywhere?
+
+
+> +      set, it must be exactly 4KB (0x1000) and provide the PrimeCell ID
+> +      registers so that the device can be discovered. On ST Micro variants, a
+> +      second register window may be defined if a delay block is present and
+> +      used for tuning.
+>  
+>    interrupts:
+>      description: The first interrupt is the command interrupt and corresponds
 > 
-> Fixes: f04046f2577a ("arm_mpam: Add probe/remove for mpam msc driver and kbuild boiler plate")
-> Cc: stable@vger.kernel.org
-> Reported-by: kernel test robot <lkp@intel.com>
-> Closes: https://lore.kernel.org/oe-kbuild-all/202609030809.ObirDhR3-lkp@intel.com/
-> Signed-off-by: Yin Li <yin.li@oss.qualcomm.com>
-> Reviewed-by: Andre Przywara <andre.przywara@arm.com>
-> Reviewed-by: Ben Horgan <ben.horgan@arm.com>
-> Reviewed-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-> Reviewed-by: Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>
-
-
-I've passed this patch on to the arm64 maintainers and asked them to pick it up. [1]
-
-[1] https://lore.kernel.org/linux-arm-kernel/20261208163130.1840164-1-ben.horgan@arm.com/
-
-Thanks,
-
-Ben
-
+> -- 
+> 2.43.0
+> 
