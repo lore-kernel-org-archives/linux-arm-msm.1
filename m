@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796758607;
-	b=uQSiSlFsjMn7xPeaQixp62uX+EnegqqRfSiIqmKJ8gL9mk2Gf1jbK8TBjgDjqOopMjss
-	 uVU8rbJHoF5c8HGeIT/F8C1U/Fp+ZXchN5lj4YRzawiDXIR5/puLKLxqtVzuhRmd/WHLh
-	 iSvXeStXdVIxCEBrM+01j12HE3BUSXevYx6RP8QYq+9CKL7FkRJ5VRQROws01ohHKC3DS
-	 tlJlzZIY4UUm0H8NOgsCeJyGgQjnPaeYNI0OP9rZlPr21zEbyDg8sRBYmLGk4m/Td5/vq
-	 Et0WbZMVHWpvGrOZ4Kkw7wlwv2Pu3jsNKi82Z+yGnKT/bYJLLysy8DS8YFVCCichy+Q==
+	t=1796758832;
+	b=D9OnVjZZoBhyL37Nhu3jPh1HDgZPZhItAYiUQ2gwwYaYo5JbcvSr52SCjvG7aEcZoRWn
+	 cFSE5Xfkp+ZWxpWGN3VwJnb6Bx/bAL5RaO120aZewVGv1AcER7xym9dyGowzpFadLvuMF
+	 f+NyZqTTOWz3Lrv6BD+holuuKhj0DC2H6pKPmfAZhcNE2MNwq9X0/m5B0jWyqDWz99Aut
+	 9gEv+tcq9pAWY0GPFDmmVv8Py3MdEsTuqnRgrv3OT38B5Qtyr5hSKmy/VivhthTWbXBMM
+	 48o2e2MqiY3sdK5aoBsP/kwnKfrzFclqB+eDT3dPQpm17TmoAZ4GiUoe4tqFyiq5eQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758607;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=5uXeWPuWZfVAaPuaPPktwaJg99y6h4Tzr5NMeAIBwPc=;
-	b=0Z8vCm6YFMB7ePdyR+cSN9tszHQjUFg0kjVBasglDrOcSzjFwcoMBTHrvKMozUFBCso0
-	 1RrNoLGMP7spZigpwv0WG64/7Alf3x37ydS0GeQF5KJi4wJYXvjRHjq2YKKy0Yx8Ao0HJ
-	 ot5SQ+t8tR119kbcfV1CusPbxqZV7PMPIvWFwp8ZrfWtHkz1Sg9zY2xQe9SWf8XTiDjiY
-	 bhsQOHSR2CJNKMuhaGfinTaF0Q8oznX4qihhWGcLMH6/pm601LSs6yrotumNL9DXOjJo5
-	 h7VL1i8bjPqgIzsrKeVERx/JRY2EOIzd7SRedWcErvpRP2p9NDlUKf7r1R8wXYQVAmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796758832;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=mdKyuHHbdM+4xC0PV5dw+6+jzVlmQjVuie7dcCtFd/s=;
+	b=r7NpQUg+ldmaFfgonRdubJdohRMwTAcoVVzLlYVNOPGDAfmlkqhxYT8QieNXnOOvVi/R
+	 4bmqPSDbA40hF4qur42moTH6I2Iox93BGnTQgrJwg/+qJGmjm8TyUUUH+Rfz+AHc6HeJ7
+	 acONGXKrjvWvStKTduILR1ZcvTqkT5l/oi9oZo0NA35PD4recZ+pPILhUQ0oCnxxSNDVE
+	 hWukXwmMrjPmFvLsnozSUpQZXm+3wDd/wrLv5jR9jPg24bhQh5ReYW/FCCiEpSY0lo6OJ
+	 osD5qB3oIeDDPdF2x3L7RseuM8QsdcmhQUg1IO3OR4I04roAjYQfOwPD0oS+sLNbPfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMHtEByt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dSeYZK/Z";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB245606A32D;
-	Tue,  8 Dec 2026 19:36:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A37AB606A31D;
+	Tue,  8 Dec 2026 19:40:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMHtEByt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A9A81F00A04;
-	Tue,  8 Dec 2026 19:36:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dSeYZK/Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E00F1F0092B;
+	Tue,  8 Dec 2026 19:40:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796758606;
-	bh=5uXeWPuWZfVAaPuaPPktwaJg99y6h4Tzr5NMeAIBwPc=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=jMHtEByt4z7Cnj6GGUNVMi7dgAt8eZRvVvMOyzSzzO8W758ztdv+Hp6BtDo0rrgVS
-	 8VJrm/CiNIitkuE9voFth+qwixMro/Ws9ian5CGvuClptrqfsg10RndGLJmdRKqYAD
-	 AGttvAOVwZDngvy8bNtzKskf2DVsDWgJGzg0BAIHvtfswqRfZ2Y92UvDOGFnD/166Z
-	 phn6aiVeGa0ddUZZS73Wvvvu0l28UBeEH4Qv1l5wbVf4MRz7ipqcPR7Z4X2nlSyYy4
-	 OPG4ZFnpYO3xwb4FYBg+88aiHB1tcGrmsZ65N+mxhuronG0trMlU6+bRa5uZQ4jpQg
-	 8jF13zAbsR1fg==
-From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, 
- Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-Cc: Hans de Goede <hansg@kernel.org>, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261208003712.568282-1-ericyunlinchiang@gmail.com>
-References: <20261208003712.568282-1-ericyunlinchiang@gmail.com>
-Subject: Re: [PATCH] regulator: qcom_spmi: Initialise OCP work before
- requesting its IRQ
-Message-Id: <179674781945.6344.3176993474088630854.b4-ty@b4>
-Date: Tue, 08 Dec 2026 16:36:59 +0000
+	s=k20260515; t=1796758832;
+	bh=mdKyuHHbdM+4xC0PV5dw+6+jzVlmQjVuie7dcCtFd/s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dSeYZK/ZvKMvHVTUh/aANw6jm3nB1IOIO6gIWd7WiuRHvh5I6xqM2sis5K2FWmQ21
+	 jgqaltjJTXN6mfZNpvNYhsgy4RNNgPrVNqXoN6IkbFEvtB8JUjV5FrQhEhmUCGPNMJ
+	 +3QVVvrztEkd+viYgu5GcqpV4clLJGMrbgAaJnZX2vgPmXOq/GIoMBzIkT/9wPf2x+
+	 I0uyPc8HlO8MUfVdtdT3Tu0AG9ebMG7TtJThU+2aLtSwXqzIMZOYywqutMdT4pFzMb
+	 mGXyiQIz2HCRpv1KL7rGk/d0wxHHD1gDqLMUGe1zqCD7MohY+yGEh2GW84cGQTv+yG
+	 JeWm/ynPI1sNA==
+Date: Tue, 8 Dec 2026 13:40:30 -0600
+From: Rob Herring <robh@kernel.org>
+To: Maxim Storetvedt <mstoretv@cern.ch>
+Cc: andersson@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	lkml@antheas.dev, marcus@nazgul.ch, marijn.suijten@somainline.org,
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, abel.vesa@oss.qualcomm.com,
+	johan@kernel.org, konradybcio@kernel.org, kirill@korins.ky
+Subject: Re: [PATCH v9 3/3] arm64: dts: qcom: Add hamoa Samsung Galaxy Book4
+ Edge devicetrees
+Message-ID: <20261208194030.GA2206218-robh@kernel.org>
+References: <20261122184337.6551-1-mstoretv@cern.ch>
+ <20261122184337.6551-4-mstoretv@cern.ch>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,46 +61,39 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1167; i=broonie@kernel.org;
- h=from:subject:message-id; bh=vUn+ODdm+nIFgPjs6QJs9g2fQ5OGMsJXgLIYRIDqf2c=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlYry1DOYXshSeuqGh8bv35/8rXCrG1QdvdRyO3nhJ/
- m1pz43ajlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEzE7RLDPx35TvUlp6RF5lZ3
- WYV+ifJY+fqqwb2gV05TIjo3SgjprWFkuH/+wVTu2Jgsz4WCu2Iv/+VTux74VuxgCoPeTOPdac0
- GbAA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261122184337.6551-4-mstoretv@cern.ch>
 
-On Tue, 08 Dec 2026 08:37:12 +0800, Eric Yun Lin Chiang wrote:
-> regulator: qcom_spmi: Initialise OCP work before requesting its IRQ
+On Sun, Nov 22, 2026 at 07:43:20PM +0100, Maxim Storetvedt wrote:
+> Adds devicetrees for the 14-inch and 16-inch hamoa SKUs of the
+> Samsung Galaxy Book4 Edge.
+> 
+> These use a common dtsi derived from nodes that were able to work on
+> Linux from the initial Galaxy Book4 Edge DTS by Marcus [1], combined
+> with the patch series for the Honor Magicbook Art 14, which shares
+> device similarities [2], together with a few more adjustments on top
+> of that again to get additional features working. Special thanks to
+> Jesse Ahn for helping expand on what would eventually become this
+> dtsi.
+> 
+> [1] https://lore.kernel.org/all/p3mhtj2rp6y2ezuwpd2gu7dwx5cbckfu4s4pazcudi4j2wogtr@4yecb2bkeyms/
+> [2] https://lore.kernel.org/all/20260629154812.9066-1-mail@etehtsea.me/
+> 
+> Co-developed-by: Marcus Glocker <marcus@nazgul.ch>
+> Signed-off-by: Marcus Glocker <marcus@nazgul.ch>
+> Co-developed-by: Kirill A. Korinsky <kirill@korins.ky>
+> Signed-off-by: Kirill A. Korinsky <kirill@korins.ky>
+> Signed-off-by: Maxim Storetvedt <mstoretv@cern.ch>
+> ---
 
-Applied to
+> +&panel {
+> +	compatible = "samsung,atna40cu07", "samsung,atna33xc20";
+> +};
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-7.5
+> +&panel {
+> +	compatible = "samsung,atna60cl07", "samsung,atna33xc20";
 
-Thanks!
+Not documented. Now warnings in linux-next. Drop or fix.
 
-[1/1] regulator: qcom_spmi: Initialise OCP work before requesting its IRQ
-      https://git.kernel.org/broonie/regulator/c/d0e01f8aa6f7
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+Rob
