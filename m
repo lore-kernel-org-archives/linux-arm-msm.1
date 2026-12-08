@@ -1,89 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796740219;
-	b=fzWs+ExvgeJvmnfO0p05TZEQQQ+pBAD3WLpyj2jc6Y3hxBdaM/yALCiOhXjJnAJWTwcs
-	 c58w5kEdBCtN2t9CzMrCemkhg+S0/UHo0AHRb8wipBYdOcEwUVPEm/TmDD8G6qnqCRcgY
-	 O+gatFiWimyM/qdZ16MiwmanV7RGSz07hpUueNCpMuH851KfnHGk6Qn4Y/xBT9VLOeOVz
-	 bIspo2g1CW094OArAaCC6KmN1PRd5E3f2oF+VXNhhOp8uK3JynJU7JE/EORLX5kz/akH4
-	 Hj8DZ4iW7NuFlWVefUpALDhZGa/O6gLQA2cO82lIZ76sNg2P01rfILCe4O3m4kY79pA==
+	b=rVPg3VSA6RGqpgQDTrEcKa2IWmbJXPZVB29HmUrkfiYZ4jZEAP3poXXU+nEUYUkEOF3r
+	 wmkMvMcZDHibK+Btp66AeJf4jBY7hCYyBpOMoNIldVkoRHlX/4wb7L6DHjXT8Jd1G5Bl0
+	 OEiFHsZ/vROQAGEMqD2RiOyvWm8JpwRuZ1XSsDkxjWAfd0kddvKcOaQYQP0J1LXvUYPs1
+	 EpOo2wEUw+t1lFQ+rgWqxfOxx3eIcDBdN7aK4v/+y2td5uw7ETFAGkgJYkBqBVD4yuJ81
+	 0zU1rOKyXUW30VhKgO2CsXzcrUmNhd4FaJ7KuzAt+iThB1E0nf9dEEPeHtSQ+p51zGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796740219;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:From:To:Cc:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=/6zKHnzSNwjUgru5DPqkHmqvEpI9nPf6bhyrsm8denk=;
-	b=xLIXJcdLVGONj4QZ/HAxfhuXaBHthA4C2OBJAR89jzbkFbKyHqJe87orupwEnWgziDHW
-	 vXfv9P3PuVwRtnIuUwyR+w4F+uAImb00AgUXPTmfqsgJHWq0MzrSR8qkUawHwnoTHzIXz
-	 wIGzEtQWPrKkBhUXLVEtzIsiUiphtiXFqeFHyqojDclZUTVjgofhFSJYVQ04U4CPEq29M
-	 ngMFXe7LlCUtlv3U2Xj3kWnyI/r/aB9lbZ9HTPbYFmr8ewt4oUTWZCRxKz8lEumM5/ZO1
-	 R0FucFYXS/FzX3pDBjL4dB4ehF4XwM7rUg2vEQFeFAAUCczgNDmhuWiRKfyA83dQKHA==
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=vLeI72XQ8sYXVFmVcOLm+Cgi/xqhDLtCRzNYVPnjTXk=;
+	b=0fXabMWskCjk9mId32+zXdv0MAwCN1Kd1Yi9BjHDXyUWsFGO7yit1XxgkTB3h3QfFWmR
+	 n9ozGtP63ASDu+oEvJlAkhf/wN5rBWBtmyS648/y4eYarFzCCrHn2kneHhXYl6e4tXqSm
+	 hCPrtCDHveVn0hXtyqOilzr19JZVZa9DrOEyOJmqJu979ImxkRh81V/S/s6Hx9ZXPtmU3
+	 Fx2qM9Z1iB2pbNI6fwiXAm3lS7Cq2yj13ob1jBgNcyI2gYbHXTMqCKHRGHVMFV+2Em4X2
+	 BmES2QqJOFYDMB8XW2QTzQEdhcPLnavVj803qlZ5eykCMZG0bJt/1OpmiOllQR9BpDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y6zubu2D;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Psge682e;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86F22606A33A
-	for <linux-arm-msm@vger.kernel.org>; Tue,  8 Dec 2026 14:30:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86F22606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 015A4606A32F;
+	Tue,  8 Dec 2026 14:30:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y6zubu2D
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8dc85e3adb1so2029159b3a.0
-        for <linux-arm-msm@vger.kernel.org>; Tue, 08 Dec 2026 06:30:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796740219; x=1797345019; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:subject:cc:to
-         :from:date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/6zKHnzSNwjUgru5DPqkHmqvEpI9nPf6bhyrsm8denk=;
-        b=y6zubu2DzDsE+Ly4EGFvJe0s6McQUzGxsq/PulB8Hg+RHvNZLF4q4XoqOF7/pe5DzU
-         CiQC6mEKrWhQAHUW8RHR3l0lM/NQ6Zfdlx0GqUPSg1XLF5uxoDT4Ijp6G6IlSR/2vw9/
-         IQ8MGmL3755s7uQNx7NO1dXZx48wsHfJUknKSWIGCeokMuNGB1f244IKrFNUkDdEJQYc
-         T/0+MxGqURz+lvamaojMoFe7ZRYuxPX0LXOED47cy+vW9MnS54HoqbdRtTW5lhj3SmtX
-         a/mmhRaY6NNcKRF7oOziRcekF1cTavF+zPghr4OU4T5MyNXRRNGfPr+yq/T6tKxe5vqq
-         Kjjg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796740219; x=1797345019;
-        h=content-transfer-encoding:content-type:mime-version:subject:cc:to
-         :from:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/6zKHnzSNwjUgru5DPqkHmqvEpI9nPf6bhyrsm8denk=;
-        b=csqugAlF4Zr22qBJ7y1JgwoLNwYnK33zaPs84aQISG1xYFzHr+XhssEX76gxNo+nIu
-         ERz/ySY+qG0sWzAIrc+4nYUKP8jBH/fNLPmyJIsxFd5vglz51/MGF5JullSv8JsQJi0h
-         egQlf0InMzSkgxI1VBZZuPRBvph8yRrIfSjgiedij9pRNtS8XImiIcgv0+14QGqEexFz
-         ABNndaj/Y3BHMMhZs3K+aAdjtTyT3DONyeVbeqPa9mixJLO4A+jQpLyMdvIAwSsu0C9T
-         xK2O9O2EjJiRI9Ku02G1MRxygIDA+HrIXG024A6hHDO7G3q54C+p1EMCGcC8Ybz848N6
-         Gnvw==
-X-Forwarded-Encrypted: i=1; AL+hErEWD7btyRRotZQpAcJEbbxMRM4agE6jkrwjysj8lF056RxyRfkfxrBYBv/P94G9gE28jVAlMiG4FtlDOgAk@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Gs/YORmYL1E4V5PK6+H+xJ3Fgtm+n5kjXCbTz7R1bwstmMRLC
-	/hdc43L8VA2sWkb427iFzn2Uzwz/0irjZbLhHlNl3pg+Kk14bBkKtysO
-X-Gm-Gg: AZFdTZfwBTE3yrDhUDrtMXIge6OQ08bJ9NQDXpAyEmHKTy7fiSI2gbcDhHMpditD1zg
-	YAPChu+5kTspYDqQlP0drFxMs/WWyp6h8kGdhuqvtvUMyE4pJgjcA8Kb/Mm1muGNSlJcpETXure
-	L9eQOpR8f5O6ZmvucR7fLbgz7RHDytPy3JvXNoVNxq3rj4mrWjC8wrzgAlU+3dl+rcNJpGk6g/h
-	W+0Or+XG2yIfb91lb3exYo9qifhGUpQaruTMOiy87pZTeiG04nBrU3qfTJyabIVmD3v3pgv+Qq7
-	ZUnwm3QqwoCufa77Vs3xqQ+hDnx+UB++AkpjtM6ex59noXZw/TWNkYohXQBqK+ZmUq+DNkxbmxT
-	eMGU+Hn5Pyc81TPgiC/6LqF4nng1tDy31CqdylSXTDwuIPLH8IMF98fki3WmqfnxK2xygrdtnor
-	ZnCSrfkChiN6iHxgf7h2YNBjH737Dk23doNBHYM7n69az4MSVAW7w1ghpIcAkhiBsWSBmW/1uuo
-	GEPgdJWrfvQVaBHkhNNbO0+aQEoCHykvkKGVsag+TBSy2Y7duxL8h8anSrpkT1D4fJIDEGSuL4f
-	YXpYpnKnspsSbw==
-X-Received: by 2002:a05:6a00:a256:b0:8b5:b676:4a90 with SMTP id d2e1a72fcca58-8de2a98ee7emr11856903b3a.2.1796740218688;
-        Tue, 08 Dec 2026 06:30:18 -0800 (PST)
-Received: from [127.0.0.1] ([81.88.147.213])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de12eb05d3sm8068242b3a.38.2026.12.08.06.30.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 06:30:18 -0800 (PST)
-Message-ID: <6b18147a.0b417f4e.2cb6bc.e17f@mx.google.com>
-Date: Tue, 08 Dec 2026 06:30:18 -0800 (PST)
-From: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>, Srinivas Kandagatla <srini@kernel.org>, Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH] arm64: dts: qcom: sm8250: make the ADSP remote heap no-map
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Psge682e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D6071F0092B;
+	Tue,  8 Dec 2026 14:30:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796740218;
+	bh=vLeI72XQ8sYXVFmVcOLm+Cgi/xqhDLtCRzNYVPnjTXk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Psge682eEhnetzuA49j8yHtYA1Tuvde7hpf0go/sGUiIv0EwgK3TfDUeAUHEB689o
+	 tnVzACXAE4IWG1dybcpwYd3i3RmlgnTM5mT2YHJIyz+46tw+AqMi00K36IaybO/ErM
+	 DMGTDacwA7tiEh+jmAtm2Eupmj1UmtqTG3LEIFWxnPOxifjpGafYCt5e4M5gKOpJ69
+	 lmdVsEpWK0cFWjo0JpuK/KIK8mEK4DgCrPY+LL7IKKuBMRe4Pv+FOflaLumYxF9ZCE
+	 OR6yE+GT8Bg3zVkmAnw/a6oELDvihunMhApK+L4L8kt2E+dl/D+hfyStWW19azfi1g
+	 RbnE9goR/glLw==
+Date: Tue, 8 Dec 2026 08:30:16 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Jie Gan <jie.gan@oss.qualcomm.com>
+Cc: Konrad Dybcio <konradybcio@kernel.org>, coresight@lists.linaro.org,
+	devicetree@vger.kernel.org, James Clark <james.clark@linaro.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Conor Dooley <conor+dt@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+	Tingwei Zhang <tingwei.zhang@oss.qualcomm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Leo Yan <leo.yan@arm.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-msm@vger.kernel.org,
+	Bjorn Andersson <andersson@kernel.org>,
+	Mike Leach <mike.leach@arm.com>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 7/8] dt-bindings: arm: qcom: add QECP owned CoreSight
+ TMC
+Message-ID: <179674021625.45141.12642530091376464588.robh@kernel.org>
+References: <20261130-introduce-qcom-qecp-feature-v2-0-dff9ae87327b@oss.qualcomm.com>
+ <20261130-introduce-qcom-qecp-feature-v2-7-dff9ae87327b@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -93,58 +70,32 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-introduce-qcom-qecp-feature-v2-7-dff9ae87327b@oss.qualcomm.com>
 
-The ADSP FastRPC remote heap is described as a reusable shared-dma-pool,
-but fastrpc_rpmsg_probe() hands the whole region to the DSP VMs
-(qcom,vmids = LPASS, ADSP_HEAP) with qcom_scm_assign_mem() right at
-probe, without allocating it from the pool first. The CMA pages stay
-available to the page allocator for movable allocations after the
-hypervisor has already revoked HLOS access to them.
 
-Once memory pressure makes the allocator dip into the pool, the first
-CPU access to such a page (e.g. folio_zero_user() on an anonymous
-fault) stalls the core for good: it stops taking interrupts, including
-pseudo-NMI, and the other cores pile up behind it (RCU stalls, "SMP:
-failed to stop secondary CPUs"). Nothing reaches pstore.
+On Mon, 30 Nov 2026 15:11:35 +0800, Jie Gan wrote:
+> On the Qualcomm Hawi and Maili SoCs, a CoreSight TMC is owned by the
+> Qualcomm Embedded Co-Processor (QECP). Its registers are only accessible
+> from the QECP, which configures, enables and disables the TMC on request
+> of the operating system. For a TMC configured as an ETR, the trace
+> buffer is provided by the operating system.
+> 
+> Add a binding for this TMC. The register region is described as for any
+> other TMC, even though it is only accessible from the QECP, whose
+> firmware identifies the TMC by its base address. The firmware service
+> used to control the TMC is fixed for each SoC, so it is implied by the
+> SoC specific compatible rather than described in the devicetree.
+> 
+> The Maili TMC is compatible with the Hawi one and uses the Hawi
+> compatible as fallback.
+> 
+> Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
+> ---
+>  .../bindings/arm/qcom,coresight-qecp-tmc.yaml      | 83 ++++++++++++++++++++++
+>  1 file changed, 83 insertions(+)
+> 
 
-On a Xiaomi Pad 6 (sm8250) this reproduced in 1-3 minutes with a few
-browser windows open. Bisecting by disabling DT nodes: all DSPs off ->
-stable; ADSP only -> hangs; ADSP with its fastrpc node disabled ->
-stable. With this change the same load ran for 2+ hours, including a
-stress-ng vm/mmap/madvise/fault/futex run at load ~55 with CmaFree
-down to ~2 MiB, without a single hang.
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-Make the region no-map so it is carved out of the linear map and never
-reaches the page allocator.
-
-Fixes: 531ce288b6dd ("arm64: dts: qcom: sm8250: Add memory-region for audio PD")
-Cc: stable@vger.kernel.org
-Signed-off-by: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
----
-The same pattern (reusable remote heap + qcom,vmids) is also present in
-agatti.dtsi, glymur.dtsi, kodiak.dtsi, sm8750.dtsi and talos.dtsi, while
-hamoa, lemans and monaco use a fixed no-map region. I could only test
-sm8250. Should fastrpc instead allocate the pool before assigning it, or
-refuse a reusable region? Happy to respin either way.
-
- arch/arm64/boot/dts/qcom/sm8250.dtsi | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/arch/arm64/boot/dts/qcom/sm8250.dtsi b/arch/arm64/boot/dts/qcom/sm8250.dtsi
---- a/arch/arm64/boot/dts/qcom/sm8250.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm8250.dtsi
-@@ -867,9 +867,8 @@ cdsp_secure_heap: memory@8bf00000 {
- 		};
-
- 		adsp_rpc_remote_heap_mem: adsp-rpc-remote-heap {
--			compatible = "shared-dma-pool";
- 			alloc-ranges = <0x0 0x80000000 0x0 0x80000000>;
--			reusable;
-+			no-map;
- 			alignment = <0x0 0x400000>;
- 			size = <0x0 0x800000>;
- 		};
---
-2.47.0
