@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741874;
-	b=w7dMaTD2q3JdpJNz9rshSMXZszeueo2xKrKzvAymSqQ3h+b53naojl9iq44zoQOzYMRt
-	 wzCiM9dgvUMTw/m5FyoAc8/Mb87dzYED71NwVR0i3K7bCAkIwH3cJqu3NKEUNkUmmXfwB
-	 bUJM0eH3Eazamr7r7rj8BqF1Fi/eQdCuKdv2OsOPZ5N9rTBrEEakLTYRG4hDEW4lhJGQS
-	 KudcaTnueOmMFRywAzGY7B/1AZQ2YO+gt4Z3Np6EYgQX3OrASvABysDecTrRbJ3xsmQa4
-	 njhclAyZQ9yhG/thWbAd6by/zph0yi/mT+GnWd3ub/VGLGwrA+fYwK5fWGflYI8AsoA==
+	t=1796742081;
+	b=1/Wh8xM1CO5BKiEDPjbjQV9KvYP45CE18TlbfOJw5BAvc5UrigyECyo7fg0R72a0OsGN
+	 qo2H4AipfH+buLNr9wxEfTe9uDrxT/kZ0+Gq5Q66i9Q/6/ERk9MrBZNa1foUDuKNX9RZd
+	 YgUdcZblKwTYfN4n9y8C2nCSLrNjEZJbK+Kp85AV+dOyWYb70wvcp7RN0So+zlY2cX/4P
+	 UxesouCWX0qbsM1dzG1uUGf+nHuSU5vPwJ/vHTmLFDivVXt0dZ3sPDxV5gc56vGdbfySV
+	 SVuRfmXmnQysUK7EVH7LrZX9Gg7kM2WhO5vz/bIlhQYLjaawrTGvLt5UfDYeFtqcjAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741874;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796742081;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Subject:From:To:Cc:References:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=XP2kqV2jjun3Wj/21HO31eqWPJaJAz5R7Qvdw4dCTC8=;
-	b=dSDUIMKbszqp+aWJZAW/0u8gceIWnDDKgHUtf4jjtgB0XBV6C26Zyl+z25gvApQmORLv
-	 oXu9t3kiHG3FH4y43DmFgzR6H8acHX5Oounrl393UMrOWR4KvZ9Voo6pLCnMeawdoN9/O
-	 cGOI0Bh1ohvGiD+ZCgEnXDtnqkxDn9Miyq4HCvNCQ1V5YmpAxFyKjahJdfrV3hfoidFnS
-	 1hW5fe7bzdJo+ckoh7yGcvaIoJO8uOCRN96Os9z/LPAf+dBa3XiDgkORCcnMfOgXhyRBc
-	 53gzGKktwfrJ1omxBsCTXTDqv7YLL7RgoUtTRI7YNNxJVwiiRyezl9FXbmzE8CgzP1w==
+	bh=EVlX6Hizu3W1YD/ETDcc1HM6qK5Xk3RMHNyjuOWIcak=;
+	b=ezNct0kdaDluAN8WdLrYqpBcsbAAMdL/bnMEjKq0/ulty640LorC3dTlgMrd0sNDKvAt
+	 1TRxzEWR58LHXV56H9JzDU/O6S3rSkMGlEMGj0jcOs2AfBPCCVlgoTRtZhAtDPLnJ3dKO
+	 GsA11IVEKcd3oKSdQM5vgu/GZ6HeHyyNmMHC9/Igsj8/UMeRAgBgX7IslQa7M1ZBLAHRq
+	 MDkvORhsC6zCldmq02bDnS/pd2CDxW8eojo/FawqiIg/VbUbXScBcfuE+NZ+k5U/Hw2za
+	 LW0lrJ6rKJvxu81K9aHX8X+IfeShW24x+AXIKGMYIeYJ421ex6MmWGSATBYtJSikQTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V8fGSFj9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="goX/bHOO";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14A2B60A2610;
-	Tue,  8 Dec 2026 14:57:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC7A8606A31D;
+	Tue,  8 Dec 2026 15:01:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V8fGSFj9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BEC71F00A04;
-	Tue,  8 Dec 2026 14:57:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=goX/bHOO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAF2A1F0092B;
+	Tue,  8 Dec 2026 15:01:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741873;
-	bh=XP2kqV2jjun3Wj/21HO31eqWPJaJAz5R7Qvdw4dCTC8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=V8fGSFj9k8C5aMUW5ag3/YttcgF4WP4KKE2VG/knDFgn3EdnQOaw6ueHJc2fMmC95
-	 1YSeK9BTl6EvZYMSUJCjVtO7SaGeroSceSCtlQ5n14750YXLBWKBLjgicEd9gZNXHf
-	 +FIWpVHBN/AZj37RZvgifaxu1YksU8Ce7gsUjGLwMXfLHnsk1z5dVQUFbzrjXRdWBR
-	 X+Mia1y2N1RruJI8yG03thcRaXwAAwrutE57k4gzsMHVKqQHLeMmyH4ukbTsdf16F9
-	 zypEcCfXSAnz9U1mELNmy3ATaPdzbt+stQTg7EXqWT+55MbOExNknuNUNk23+r14Lp
-	 0tGtKYIGoOAJg==
-Message-ID: <375d7068-7ef8-42d2-8c6f-2893ecce143f@kernel.org>
-Date: Tue, 8 Dec 2026 16:57:44 +0200
+	s=k20260515; t=1796742081;
+	bh=EVlX6Hizu3W1YD/ETDcc1HM6qK5Xk3RMHNyjuOWIcak=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=goX/bHOO05dzO8TLeNd7a8zfFmc6mJQC8yLQQVyEy56nudJOgBXuZmcRf/fErMWP1
+	 vxrkYxHi2GcgsV9/xv21CKJnpqGHO/pNQRMiliQnbHygQhOXnI3/durZC2XscNGqiK
+	 T4eYX3Nzp4rpOdbQ5ZcxJCZJAveApRsi7VGTsYlX4G/V4cRyFeApvTf8kQHLY1JU89
+	 drOHAeFGkfQjYNqMVs7jBJDZ3g/jATAMKeLqRz1rUVfVz3e6CTtpFA6+v3HScVdcUn
+	 R9Q2iG03honHYTahSc2IM5beGTdeyp0+YwZEbU+6/wyad/yRXuFNtx8CmhgASHc596
+	 bgkSlpKYkACJQ==
+Message-ID: <ff9ab1b4-395b-4bc4-823d-5e0d98076fd5@kernel.org>
+Date: Tue, 8 Dec 2026 17:01:16 +0200
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -52,91 +52,112 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 00/10] drm/panel: novatek-nt36672e: Add SM8450 HDK
- display card
-To: Neil Armstrong <neil.armstrong@linaro.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij <linusw@kernel.org>
-Cc: Jessica Zhang <jesszhan0024@gmail.com>,
+Subject: Re: [PATCH v2 03/10] drm/panel: novatek-nt36672e: Fix the reset GPIO
+ polarity
+From: Vladimir Zapolskiy <vz@kernel.org>
+To: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Ritesh Kumar <quic_riteshk@quicinc.com>, dri-devel@lists.freedesktop.org,
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+ Ritesh Kumar <quic_riteshk@quicinc.com>,
+ Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
+ Conor Dooley <conor+dt@kernel.org>, Rob Herring <robh@kernel.org>,
  Krzysztof Kozlowski <krzk+dt@kernel.org>, devicetree@vger.kernel.org,
- Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org
+ Abel Vesa <abelvesa@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org,
+ linux-gpio@vger.kernel.org
 References: <20261126134508.320700-1-vz@kernel.org>
- <d3ac41f2-ff6d-4c37-9af7-72429a70182a@linaro.org>
-From: Vladimir Zapolskiy <vz@kernel.org>
-In-Reply-To: <d3ac41f2-ff6d-4c37-9af7-72429a70182a@linaro.org>
+ <20261126134508.320700-4-vz@kernel.org>
+In-Reply-To: <20261126134508.320700-4-vz@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/8/26 09:34, Neil Armstrong wrote:
-> On 11/26/26 14:44, Vladimir Zapolskiy wrote:
->> The series extends the NT36672E binding and driver to support the panel
->> module, and adds a device tree overlay for the SM8450 HDK display card.
->>
->> The display card for the Qualcomm SM8450 HDK board carries an LCD panel
->> module based on the Novatek NT36672E display driver IC. Unlike the panel
->> module, which is supported by the NT36672E panel driver on the QCM6490
->> IDP board, the display card panel is connected over 3 MIPI C-PHY lanes,
->> has a resolution of 1080x2400, and it runs at 144Hz with Display Stream
->> Compression, therefore a new panel configuration sequence is needed.
->>
->> The initialization sequence, the display timings and the DSC parameters
->> of the display card panel are taken from the Qualcomm display device
->> tree source for the panel:
->>
->>     https://git.codelinaro.org/clo/la/platform/vendor/opensource/display-devicetree
->>     tag DISPLAY.LA.6.0.r12-02500-WAIPIO.QSSI17.0
->>     display/dsi-panel-nt36672e-fhd-plus-144hz-video-cphy.dtsi
->>
->> The integrated touchscreen controller of the display card is not
->> described, since there is no binding or driver support for it yet.
->>
->> Changes from v1 to v2:
->> - updated the dt example instead of adding reset-gpios documentation,
->>     and the GPIO polarity is now corrected by added gpiolib-of quirk,
->> - moved allOf to the end of the binding (Krzysztof),
->> - reworded the C-PHY link description in the overlay commit (Konrad),
->> - rebased on next-20261125, and collected the gained tags.
->>
->> Link to v1:
->> - https://lore.kernel.org/all/20261028095151.1682096-1-vz@kernel.org/
->>
->> Vladimir Zapolskiy (10):
->>     dt-bindings: display: panel: novatek,nt36672e: Describe the reset GPIO as active low
->>     dt-bindings: display: panel: novatek,nt36672e: Add bias enable GPIO
->>     drm/panel: novatek-nt36672e: Fix the reset GPIO polarity
->>     drm/panel: novatek-nt36672e: Make the AVDD and AVEE supplies optional
->>     drm/panel: novatek-nt36672e: Support the bias enable GPIO
->>     drm/panel: novatek-nt36672e: Verify the number of D-PHY data lanes
->>     drm/panel: novatek-nt36672e: Add support of the C-PHY panel module
->>     arm64: dts: qcom: sm8450-hdk: Add display card overlay
->>     arm64: dts: qcom: qcm6490-idp: Fix the panel reset GPIO polarity
->>     arm64: dts: qcom: qcm6490-idp: Describe the panel bias enable GPIO
->>
->>    .../display/panel/novatek,nt36672e.yaml       |  40 +-
->>    arch/arm64/boot/dts/qcom/Makefile             |   4 +
->>    arch/arm64/boot/dts/qcom/qcm6490-idp.dts      |  19 +-
->>    .../dts/qcom/sm8450-hdk-display-card.dtso     | 144 +++++
->>    drivers/gpio/gpiolib-of.c                     |   9 +
->>    drivers/gpu/drm/panel/Kconfig                 |   8 +-
->>    .../gpu/drm/panel/panel-novatek-nt36672e.c    | 604 +++++++++++++++++-
->>    7 files changed, 772 insertions(+), 56 deletions(-)
->>    create mode 100644 arch/arm64/boot/dts/qcom/sm8450-hdk-display-card.dtso
->>
+Linus, Bartosz,
+
+On 11/26/26 15:45, Vladimir Zapolskiy wrote:
+> The RESET_N pin of NT36672E panels is an active low signal, however
+> the driver drives the reset GPIO with inverted logical values, thus
+> the reset GPIO has to be described as active high in device trees,
+> which contradicts the panel hardware as well as the panel-common.yaml
+> convention.
 > 
-> I can pick patches 2,4,5,6,7 and leave patches 1&3 for the gpio tree and
-> the reste for Bjorn.
+> Fix the driver to assert the reset GPIO to put the panel into reset,
+> and to deassert it to release the panel from reset along with adding
+> a gpiolib-of quirk, which enforces the active low polarity of the
+> NT36672E panel reset GPIO. With the quirk the reset signal levels
+> remain unchanged for dtbs, which describe the reset GPIO as active
+> high, and device trees, which describe it as active low, start to work.
+> 
+> To: Linus Walleij <linusw@kernel.org>
+> To: Bartosz Golaszewski <brgl@kernel.org>
+> Cc: linux-gpio@vger.kernel.org
+> Signed-off-by: Vladimir Zapolskiy <vz@kernel.org>
+> ---
+>   drivers/gpio/gpiolib-of.c                      | 9 +++++++++
+>   drivers/gpu/drm/panel/panel-novatek-nt36672e.c | 8 ++++----
+>   2 files changed, 13 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/gpio/gpiolib-of.c b/drivers/gpio/gpiolib-of.c
+> index 8bc4562608e1..2e14173196e9 100644
+> --- a/drivers/gpio/gpiolib-of.c
+> +++ b/drivers/gpio/gpiolib-of.c
+> @@ -248,6 +248,15 @@ static void of_gpio_try_fixup_polarity(const struct device_node *np,
+>   		 * compatible.
+>   		 */
+>   		{ "sdw10217201000",	"powerdown-gpios", false },
+> +#endif
+> +#if IS_ENABLED(CONFIG_DRM_PANEL_NOVATEK_NT36672E)
+> +		/*
+> +		 * The RESET_N pin of Novatek NT36672E panels is an active low
+> +		 * signal, however the panel driver and the device trees used
+> +		 * the inverted polarity and described the reset GPIO as
+> +		 * active high.
+> +		 */
+> +		{ "novatek,nt36672e",	"reset-gpios",	false },
+>   #endif
+>   	};
+>   	unsigned int i;
+> diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36672e.c b/drivers/gpu/drm/panel/panel-novatek-nt36672e.c
+> index 85902338f10d..364e0855280f 100644
+> --- a/drivers/gpu/drm/panel/panel-novatek-nt36672e.c
+> +++ b/drivers/gpu/drm/panel/panel-novatek-nt36672e.c
+> @@ -372,12 +372,12 @@ static int nt36672e_power_on(struct nt36672e_panel *ctx)
+>   	 * Reset sequence of nt36672e panel requires the panel to be out of reset
+>   	 * for 10ms, followed by being held in reset for 10ms and then out again.
+>   	 */
+> -	gpiod_set_value(ctx->reset_gpio, 1);
+> -	usleep_range(10000, 20000);
+>   	gpiod_set_value(ctx->reset_gpio, 0);
+>   	usleep_range(10000, 20000);
+>   	gpiod_set_value(ctx->reset_gpio, 1);
+>   	usleep_range(10000, 20000);
+> +	gpiod_set_value(ctx->reset_gpio, 0);
+> +	usleep_range(10000, 20000);
+>   
+>   	return 0;
+>   }
+> @@ -387,7 +387,7 @@ static int nt36672e_power_off(struct nt36672e_panel *ctx)
+>   	struct mipi_dsi_device *dsi = ctx->dsi;
+>   	int ret = 0;
+>   
+> -	gpiod_set_value(ctx->reset_gpio, 0);
+> +	gpiod_set_value(ctx->reset_gpio, 1);
+>   
+>   	ret = regulator_bulk_disable(ARRAY_SIZE(ctx->supplies), ctx->supplies);
+>   	if (ret)
+> @@ -544,7 +544,7 @@ static int nt36672e_panel_probe(struct mipi_dsi_device *dsi)
+>   	if (ret < 0)
+>   		return ret;
+>   
+> -	ctx->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
+> +	ctx->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
+>   	if (IS_ERR(ctx->reset_gpio))
+>   		return dev_err_probe(dev, PTR_ERR(ctx->reset_gpio), "Failed to get reset-gpios\n");
+>   
 
-It might be a route to move forward, but if 3/10 is removed, then I believe
-the rebase is unavoidable, because there will be more or less trivial merge
-conflicts, and dts changes shall not be applied as is.
-
-Perphaps I have to ask Bartosz and Linus again and be more explicit to get
-their ack to the reset GPIO polarity fix.
+I kindly ask you to review/ack this change, which corrects the polarity
+of panel's reset GPIO.
 
 -- 
 Best wishes,
