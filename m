@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796755405;
-	b=btVUKMR1xiMP1ycFkF4dNFoixuO9hiBm44g1O+W/GWNaNusFw2vY5bRHy+PzWiUk7rxX
-	 9CIVf2iuawdkkGJ5aMqGrqfoGpTl2aAOJcAfDhvI+BaPy9xi1r6ru9gJK/crM9odbeLL2
-	 MoQM8IXdRHqVyY8wlq4MuVqurNXaiDDd8D80NtXxLvNJKKlRRd2WuCjwjatKojCxx56lV
-	 nfn5wBjodMfdNzQwh7D8IO6jis7WjOEbHLuXz6xfDhgxL8g/05I02ydiuhsq6ltZwkumO
-	 xrA/zCgK4JGsm/j/SLO5KtXc8wmphsfF7Fidl2tolzfJh0fjr5KdSvWj4LH/ntusdDA==
+	t=1796755408;
+	b=FAzk2c+7NjW8weU0jiLTZOGUVDyROr7EkiP3WFh1hczLKaa5bVcWyf+KBzsAvaEZYZ3u
+	 eZTN6Wa4Fwaq3n0YPbEklQMjBS8Ghgou8tQpZBz+skirSRvsDYNavSVEdlm84q1Ixxws1
+	 ZWBfOkjLdq8i+2IODtlkFpNKpeDvGDIYlQk2SfXecz9yI9uUoH4u66ZcukLHOb2QJ0WFI
+	 wIBpphv0ujnYq6nf1VQKxTIfMpnlp0Az/92GrL2eDUeIPx7LSY/byvvIiAWGpRWYzrnxE
+	 7dKfL/37kuUGun4xB6D0tSagXXzuKDEjXtIqDy7lNQ/QyKEru5iqfz9bm6r6xQY2+ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796755405;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796755408;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=t3jMDma6HE70rL7TZtH00Ye09uJ/VnyljwpebKI3Dv0=;
-	b=Oaba4amvdiCMdXhh496Q7gZVEqwwMvI+Os1h7MTgw/B/0eZQFZ1NrOgMQXzzU5QkwZYi
-	 ZuB86drW2r0pu39PpXTEZsAedMPZsPMgwL2PiV2t7DfY2cO8xh7sJ248osGVd6IMQMJNW
-	 VsnWJx5QpfhieUhuNz/7w0Drh27KdcrJhvYw6fQhG0OgB0WXg3Wl+s2M4p7gubisVpPdy
-	 wEkgNU4/XlL1sR/OTFEIuf0RoGvjB197ipybY6Gs52STY8pJXfUkJB2KrN0KVcxa7+xB4
-	 ky2HpF1np+ObK0wgccRdAA//0+V4olAxMo1SKAc7CUdmGP9Ga1NoLHucTu7ADZ2jQag==
+	bh=pSo0c2qbG8JS7Yon53gmgfvmk7azsavSl672srHsIr0=;
+	b=koMpqJgfQSqhlqgKB+CoYQiOsYpd4NK2ju9mCgrErOOYikybtm2VQOlMmQbYL1+7NQ9S
+	 dl/01/Y/kXUOklVTZwsNrRctMOlirRhbD15FDlexb1gym+xrEX6ucCl0s1GaqPViyR/db
+	 pBEmSgQdfzM+4o7AnFHYKE7qBuE4gsH9B73WpEQ5BPKddRBx33kvozMt5gZFYNODx30XK
+	 hp3xgv/S2aU07MsEeApgzmDVab2PbUzmVo8xr7k4m79B7b7nx+neT25dm3fNpocpewRDP
+	 dcQ9fK24EmQZrd+6/q+u3wPUk7xTx1r8clT74Vt1YBW96waKrvRQIDmZTzX9CR3ciog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vfUo7VTS;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SVG+a8qb;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13310606A6AE
-	for <linux-arm-msm@vger.kernel.org>; Tue,  8 Dec 2026 18:43:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13310606A6AE
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E68660A2621
+	for <linux-arm-msm@vger.kernel.org>; Tue,  8 Dec 2026 18:43:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E68660A2621
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vfUo7VTS
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a32576da88so101247f8f.3
-        for <linux-arm-msm@vger.kernel.org>; Tue, 08 Dec 2026 10:43:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SVG+a8qb
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso435615e9.0
+        for <linux-arm-msm@vger.kernel.org>; Tue, 08 Dec 2026 10:43:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796755403; x=1797360203; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796755406; x=1797360206; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=t3jMDma6HE70rL7TZtH00Ye09uJ/VnyljwpebKI3Dv0=;
-        b=vfUo7VTSeWLihGC2aKZCC0mbUUnyVU9ucn9cqXdYaexldiVFh4Mugzx8scs6oHz2bW
-         lpBvukQINBE5T02n7pr4WZmxE1sUCC3csxRwIZe61k84OQSWWznMo8ati8PFPSB3Fp/q
-         0SHWdr95oteUORoLzorameYZ2DgJPm1nngBwRJhbTV4Nsu3ZyCvZEZDMZduY6MDv3hMf
-         zY9PnoJ39TJ424nWc+DlV8orR1J6UJ3hZy6okahKm+IMK5jKBCFc/8OmV0mKIYe3dKRZ
-         qClzgg7Eey/Neh/yQCoch5AL9DcU+z4sLUhwPhA2W795O4qeF4F/Hi7hT6bkKCR1rE7U
-         BOjQ==
+        bh=pSo0c2qbG8JS7Yon53gmgfvmk7azsavSl672srHsIr0=;
+        b=SVG+a8qbaWXxQVGw0uHy8Uvud/6y3goKkarPFxWshIyHXONO3bNmjO+msnrlWNEPpf
+         vxtQfczSYT6Pxv77cqWPF9C8s0JBEF0Kr2u2MUkhiI+mWXfD1LLtC1F9P1vQ7jUXu+wq
+         d3ubGkCEOO1B5maAS+FHQtTTQW4WT+P60hKfKKdZoadgJiBb8RYGkRdGw22du3TA6Rrz
+         D/gSDB/CmAJp0cTHluEHvWv6dYm/wi24MvVwhD41cy2jefN+jHtZfLxIX0DCEF7Pc4dz
+         yc+m9u8x8JG7WjC383L8Y3eUX+Wkyvtqx1OyGNj9muSeqpzwXAPLdxqSpwrkjT9EbMM8
+         PLZQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796755403; x=1797360203;
+        d=1e100.net; s=20260707; t=1796755406; x=1797360206;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=t3jMDma6HE70rL7TZtH00Ye09uJ/VnyljwpebKI3Dv0=;
-        b=07uYuPhwnSv9sNfpJpw8zKX/zcpA6jxPLy7QnZ71B//+HF7hp+kT3nUUsgmMLf/w9I
-         Jz4Yon6iNBAypIbmi9pr26VskZbJLmJ5wGOjVBoiR9PxnMFYYnHJ9POHSMLcyqd310VR
-         Yejmx3iVUdgFOlnJF1LfPFzeKAtGeqYjehlTY6E/6AbH1clgDGJpwpUx0kNY34xx/09D
-         j0w1Fg0AQlgjAIiLroxo8PewI/2PGqOV0N4yaVF3dcyagtMliATcvo9GhMpdRPiZIKZg
-         bYhOQHcHVgL2Nd+3gfuyvf7+QnjAlJrY0TNTfcvvgIc0nwuVHs+xdgTiaceWkPNQSUtZ
-         VgBg==
-X-Forwarded-Encrypted: i=1; AL+hErF2CLvb7E4l1UquiF7RN9zN6BMVC6jbVA3BbH3CznvULa8MoePpdaMimY4dHcQfmbGiSo1zbOMmk20fb5ct@vger.kernel.org
-X-Gm-Message-State: AB4q+uF8ZbKvIDMSpZPjiF4UiZ9fe8aNEDrSoSApR3GQSWXyCOxXMUEi
-	Y7HtjHxsD3CHD2P4a1cOhoG6W90D4I3cxafim2Cw4XfrAoUH8Mfp1PJm
-X-Gm-Gg: AZFdTZecZ87EUBqUmKFLsDsAETPYPFkOKoH71ryWJ1iCZLZ+wJs55MWZTzSKKwvtTR3
-	YRTsT8yc5v/ELkMiX6y6SomNoDmTevq5iDqV+OwhTLMU3HNiodENwklk7OtGwxf/+JXBpEEBkiT
-	JfRKMvuEOMsycCce+ka2m4KfogGmWlHYff1BMo8rmQg5XHIaYik6R2NHsTRRUpzhe0nTPY8uvTq
-	VlaA8wHjXUjz320sh+H8EH8zbSjuQruK77KfyPA6DjZcRM0ntRDvyTq/ZoczZDbiI2KsTeXXP2t
-	mIHJUSNUECmVTDoZNFW6jTY4ZjjpaLBb37VWzxZwuLXmyu0RGpLZbBP94FNkYLUHUoe7AiKRUjc
-	sK6GWEWwLnyyRViB0ocTm/k/4ijnTFubZtLmwEKwTB5p5b6s7SoTv3maraDDmb2pW3rn8I2oiSW
-	ZtOza2iWlvoZ1p6J95z1JdgpXHG/fECcJuCLNJZDlBeqaFUHuBaN+qe/dQUrfqK1iTJCe1JAgvj
-	XbhNpVGL6MDCB6K6oSkCcqfhAHuqhiLfgKGDG56PV0fbOIjCcR3ENq0lMB/ix0RU5iokXKQHi0c
-	yPUP33maHb+D8dufuUZcO54lIzlVfWgWgn3cErtlJjm1noRmKJe+anhE19qmrd27vfKKrFm6xeJ
-	W6FgGtz7mS6EbFqL6DYgVBnq/+gad+cBPhOud/GsRFwE=
-X-Received: by 2002:a05:6000:29c8:b0:49c:192f:cf20 with SMTP id ffacd0b85a97d-4e03fc98d29mr473129f8f.6.1796755403539;
-        Tue, 08 Dec 2026 10:43:23 -0800 (PST)
+        bh=pSo0c2qbG8JS7Yon53gmgfvmk7azsavSl672srHsIr0=;
+        b=TlAtlJUIsAAjkAjiaq/+iZdU6+spMNCrtiZpRh7uqgemslJuCyrGwO2RgzdmXE2wjg
+         gZgldvFIrD9qjlva7iGm//PohaPvyBKiXKrpfe4qNTtytTotOINthT6j+SXwRzxkncxF
+         Cuyz474wWyt4Wi8K5fw2FjWLxazNiqkbLqtpU+uNYnesDtDzAVhdrqWGQRonuxTLSh6c
+         aneKHI0siJk/s2pTF1hGnJp0oP5UVYk2278LFOzTdrMuqk4O54H1FTFJNgXUMnga+npz
+         62wiv54H0WpndwstIZgSoA/u8wnVv+LI/zXjT4Fv4HwTE0PxDiJiBeU7q+lWn9ZRSXp1
+         k7hA==
+X-Forwarded-Encrypted: i=1; AL+hErES96GOF2LsovXVXx0CIArJkPegZWCrgE9Fsf9g1G+kb+59zpf8RfnT+5CUcyCN9aJkbtIC0SHffn46dEg/@vger.kernel.org
+X-Gm-Message-State: APuU4Z8B4Vc5SU9nDFAJ6skLSPCcdbmRKYTgAQESzzKIxWxvrFo5NyhL
+	wrq1YyAhfoh7L2RE9drPI5OSHSEdBn+0WTCPjyx7YnlkM4zK1f+qs8kJ
+X-Gm-Gg: AZFdTZcmfohgu8Awtv6WCAzLc2KK5o5RBxG3JUcWAX/K7i5VGJ2LAW7PbGpR1nBAaTT
+	OjeGL/Jjk6a6PJ7KovpmsNraeaGw/Fw8bG0OKpTCsUZSW2VTYSbrgn0jtm6dtKTKHJlDzJKBuE9
+	6onZ5B2BDaKS3lHgYximSK+pyI320Jutf+VgPlWT4zYwBNVK7NfnvjCjZ2tVumi0n7avVnG9F1h
+	ii0MMMR0aPp69R0ciNct+oqROPDCuUa/qc/XABnRo+8/kx3W10MbfefDcH68KjUbzAi8L1QEc0o
+	O915OHmCI+R4Bn1DSMWjpPZwl7H6Z/yLWitpviOp0vthngZd0wTlRuNgm7svTbau5sVkR+tJoCu
+	0PblHW5113q7pMNl9l6vDrtGgzPa09onas3x/nk521g1WOShzwCkSk0bwHiztEv4gYc/GxnkC7c
+	TcvObSh6tMaEVsQTBKL3HOF/c3L+y+KWAFL+n+dw2OlR/wFkDT7igBQ1uyRUmekkALTJqvJ658S
+	+9dymRIR9KuG1tc9M4QCWdwdj+B5T0e5hGFKSdGnYXaRBKjTM0xD8S2jQXqNjzh6/0Ud900Lxfr
+	XxewcJOY7A8eRyKZOt5cpRDIdCimd/xUB5n8KJ26VYMZ1pLWU9vBP8fPvF9ixOWZX7MHfWdhP+d
+	lF+SQ2NJAZmMzkg8mSQE/MGvBkKWKNK/I5GbTdOc4Hlk=
+X-Received: by 2002:a05:600c:674d:b0:4bc:4a5:e2de with SMTP id 5b1f17b1804b1-4bc0ecc4345mr4945185e9.1.1796755406058;
+        Tue, 08 Dec 2026 10:43:26 -0800 (PST)
 Received: from hermes-agent.lan (233.red-83-61-65.dynamicip.rima-tde.net. [83.61.65.233])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02885b26bsm669269f8f.28.2026.12.08.10.43.22
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02885b26bsm669269f8f.28.2026.12.08.10.43.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 10:43:23 -0800 (PST)
+        Tue, 08 Dec 2026 10:43:25 -0800 (PST)
 From: =?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
 To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
 	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>
@@ -93,9 +93,9 @@ Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
 	linux-kernel@vger.kernel.org,
 	Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 6/7] media: iris: abort a pending source change or drain when OUTPUT is restarted
-Date: Tue,  8 Dec 2026 18:42:52 +0000
-Message-ID: <20261208184253.3579777-7-ramonjesusmiranda@gmail.com>
+Subject: [PATCH 7/7] media: iris: do not lose a CAPTURE buffer that carries a stale LAST flag
+Date: Tue,  8 Dec 2026 18:42:53 +0000
+Message-ID: <20261208184253.3579777-8-ramonjesusmiranda@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261208184253.3579777-1-ramonjesusmiranda@gmail.com>
 References: <20261208184253.3579777-1-ramonjesusmiranda@gmail.com>
@@ -112,109 +112,108 @@ Content-Transfer-Encoding: 8bit
 
 From: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
 
-Restarting the OUTPUT queue starts a seek. The decoder interface says it
-aborts a source change sequence and finishes or aborts a drain, and that
-decoding then resumes without V4L2_DEC_CMD_START.
+iris_hfi_gen2_handle_output_buffer() returns early when the firmware
+marks a buffer with HFI_BUF_FW_FLAG_LAST or HFI_BUF_FW_FLAG_PSC_LAST and
+the instance is not in the matching drain or source change state. That
+happens when the sequence was aborted by restarting OUTPUT, or when a
+second flag arrives. The buffer is then never marked as dequeued, and
+userspace never gets it back.
 
-iris keeps DRC/DRC_LAST or DRAIN/DRAIN_LAST across STREAMOFF/STREAMON of
-OUTPUT, and iris_process_streamon_input() pauses the input port again
-because of them. The CAPTURE queue also keeps last_buffer_dequeued, so
-VIDIOC_DQBUF keeps returning -EPIPE. A client that follows the
-specification waits forever. With DRC still set, the source change that
-the firmware reports for the new position is rejected by
-iris_inst_sub_state_change_drc() and no event is queued for it. Seen
-with FFmpeg's v4l2m2m decoder in mpv and Firefox: H.264 stopped after a
-few consecutive seeks (9 of 40), HEVC as well.
+Drop the flag that does not match the state and return the buffer
+normally. A buffer left empty this way is flagged with
+V4L2_BUF_FLAG_ERROR, like other empty buffers. Keep the flag when the
+same LAST was already announced by a session info packet.
 
-On STREAMON(OUTPUT), clear a pending DRC or DRAIN sequence. If the
-firmware paused the CAPTURE port at the LAST buffer, resume it the same
-way V4L2_DEC_CMD_START does. Clear last_buffer_dequeued on the CAPTURE
-queue and the mem2mem stopped state; without the latter, a later drain
-never queues V4L2_EVENT_EOS again, because iris only queues it when
-v4l2_m2m_has_stopped() is false and nothing clears it.
+The session info packets HFI_INFO_HFI_FLAG_DRAIN_LAST and
+HFI_INFO_HFI_FLAG_PSC_LAST have the same problem: a stale one makes
+iris_hfi_gen2_handle_session_info() return -EINVAL, and the instance is
+moved to IRIS_INST_ERROR. Log it and ignore it instead.
 
 The problem was found, and this change written, with the help of an AI
 coding assistant (Claude); the submitter reviewed and tested it.
 
-Fixes: c1f8b2cc72ec ("media: iris: handle streamoff/on from client in dynamic resolution change")
+Fixes: 84e17adae3e3 ("media: iris: add support for dynamic resolution change")
 Fixes: d09100763bed ("media: iris: add support for drain sequence")
-Cc: stable@vger.kernel.org # 6.18
+Cc: stable@vger.kernel.org # 6.17
 Signed-off-by: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
 ---
- .../media/platform/qcom/iris/iris_common.c    | 53 +++++++++++++++++++
- 1 file changed, 53 insertions(+)
+ .../qcom/iris/iris_hfi_gen2_response.c        | 39 ++++++++++++-------
+ 1 file changed, 26 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/media/platform/qcom/iris/iris_common.c b/drivers/media/platform/qcom/iris/iris_common.c
-index 62842c3ac220..c6b6aa20a3e4 100644
---- a/drivers/media/platform/qcom/iris/iris_common.c
-+++ b/drivers/media/platform/qcom/iris/iris_common.c
-@@ -46,6 +46,53 @@ void iris_set_ts_metadata(struct iris_inst *inst, struct vb2_v4l2_buffer *vbuf)
- 	inst->tss[inst->metadata_idx].ts_ns = vb->timestamp;
- }
- 
-+/*
-+ * Restarting the OUTPUT queue starts a seek: it aborts a source change or a
-+ * drain sequence that is still pending, and decoding resumes without
-+ * V4L2_DEC_CMD_START (dev-decoder.rst, Drain and Dynamic Resolution Change).
-+ * Resume the CAPTURE port if the firmware paused it at the LAST buffer, and
-+ * let the CAPTURE queue be dequeued again.
-+ */
-+static int iris_abort_drc_and_drain(struct iris_inst *inst)
-+{
-+	const struct iris_hfi_session_ops *hfi_ops = inst->hfi_session_ops;
-+	struct vb2_queue *dst_vq = v4l2_m2m_get_dst_vq(inst->m2m_ctx);
-+	enum iris_inst_sub_state clear_sub_state = 0;
-+	int ret = 0;
-+
-+	if (inst->sub_state & IRIS_INST_SUB_DRC)
-+		clear_sub_state |= IRIS_INST_SUB_DRC | IRIS_INST_SUB_DRC_LAST;
-+	if (inst->sub_state & IRIS_INST_SUB_DRAIN)
-+		clear_sub_state |= IRIS_INST_SUB_DRAIN | IRIS_INST_SUB_DRAIN_LAST;
-+
-+	if (!clear_sub_state)
-+		return 0;
-+
-+	/*
-+	 * The firmware pauses the CAPTURE port at the LAST buffer of the
-+	 * sequence. Resume it only in that case and only while CAPTURE is
-+	 * streaming: a stopped CAPTURE port is restarted by STREAMON(CAPTURE).
-+	 */
-+	if (inst->sub_state & IRIS_INST_SUB_OUTPUT_PAUSE &&
-+	    inst->sub_state & (IRIS_INST_SUB_DRC_LAST | IRIS_INST_SUB_DRAIN_LAST) &&
-+	    vb2_is_streaming(dst_vq)) {
-+		if (inst->sub_state & IRIS_INST_SUB_DRC_LAST)
-+			ret = hfi_ops->session_resume_drc(inst,
-+							  V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
-+		else if (hfi_ops->session_resume_drain)
-+			ret = hfi_ops->session_resume_drain(inst,
-+							    V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
-+		if (ret)
-+			return ret;
-+		clear_sub_state |= IRIS_INST_SUB_OUTPUT_PAUSE;
-+	}
-+
-+	vb2_clear_last_buffer_dequeued(dst_vq);
-+	v4l2_m2m_clear_state(inst->m2m_ctx);
-+
-+	return iris_inst_change_sub_state(inst, clear_sub_state, 0);
-+}
-+
- int iris_process_streamon_input(struct iris_inst *inst)
+diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c b/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c
+index 0c4ee6361e40..d37e942b5dcc 100644
+--- a/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c
++++ b/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c
+@@ -215,11 +215,15 @@ static int iris_hfi_gen2_handle_session_info(struct iris_inst *inst,
+ 		break;
+ 	case HFI_INFO_HFI_FLAG_DRAIN_LAST:
+ 		info = "drain last flag";
+-		ret = iris_inst_sub_state_change_drain_last(inst);
++		/* stale after an aborted drain: not an error of the session */
++		if (iris_inst_sub_state_change_drain_last(inst))
++			info = "stale drain last flag (dropped)";
+ 		break;
+ 	case HFI_INFO_HFI_FLAG_PSC_LAST:
+ 		info = "drc last flag";
+-		ret = iris_inst_sub_state_change_drc_last(inst);
++		/* stale after an aborted source change: not an error */
++		if (iris_inst_sub_state_change_drc_last(inst))
++			info = "stale drc last flag (dropped)";
+ 		break;
+ 	default:
+ 		info = "unknown";
+@@ -350,20 +354,29 @@ static int iris_hfi_gen2_handle_output_buffer(struct iris_inst *inst,
  {
- 	const struct iris_hfi_session_ops *hfi_ops = inst->hfi_session_ops;
-@@ -64,6 +111,12 @@ int iris_process_streamon_input(struct iris_inst *inst)
- 			return ret;
+ 	struct v4l2_m2m_ctx *m2m_ctx = inst->m2m_ctx;
+ 	struct v4l2_m2m_buffer *m2m_buffer, *n;
++	u32 hfi_flags = hfi_buffer->flags;
+ 	struct iris_buffer *buf;
+ 	bool found = false;
+-	int ret;
+ 
+-	if (hfi_buffer->flags & HFI_BUF_FW_FLAG_LAST) {
+-		ret = iris_inst_sub_state_change_drain_last(inst);
+-		if (ret)
+-			return ret;
++	/*
++	 * A LAST flag that no longer matches the state (the drain or source
++	 * change was aborted by restarting OUTPUT) is dropped, but the buffer
++	 * is still returned: bailing out here would leave it queued forever.
++	 * A flag for a LAST already announced by a session info packet is
++	 * kept.
++	 */
++	if (hfi_flags & HFI_BUF_FW_FLAG_LAST &&
++	    !(inst->sub_state & IRIS_INST_SUB_DRAIN_LAST) &&
++	    iris_inst_sub_state_change_drain_last(inst)) {
++		dev_dbg(inst->core->dev, "stale drain last flag dropped\n");
++		hfi_flags &= ~HFI_BUF_FW_FLAG_LAST;
  	}
  
-+	if (inst->domain == DECODER) {
-+		ret = iris_abort_drc_and_drain(inst);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	if (inst->domain == DECODER &&
- 	    (inst->sub_state & IRIS_INST_SUB_DRC ||
- 	     inst->sub_state & IRIS_INST_SUB_DRAIN ||
+-	if (hfi_buffer->flags & HFI_BUF_FW_FLAG_PSC_LAST) {
+-		ret = iris_inst_sub_state_change_drc_last(inst);
+-		if (ret)
+-			return ret;
++	if (hfi_flags & HFI_BUF_FW_FLAG_PSC_LAST &&
++	    !(inst->sub_state & IRIS_INST_SUB_DRC_LAST) &&
++	    iris_inst_sub_state_change_drc_last(inst)) {
++		dev_dbg(inst->core->dev, "stale drc last flag dropped\n");
++		hfi_flags &= ~HFI_BUF_FW_FLAG_PSC_LAST;
+ 	}
+ 
+ 	v4l2_m2m_for_each_dst_buf_safe(m2m_ctx, m2m_buffer, n) {
+@@ -388,10 +401,10 @@ static int iris_hfi_gen2_handle_output_buffer(struct iris_inst *inst,
+ 	buf->attr &= ~BUF_ATTR_QUEUED;
+ 	buf->attr |= BUF_ATTR_DEQUEUED;
+ 
+-	buf->flags = iris_hfi_gen2_get_driver_buffer_flags(inst, hfi_buffer->flags);
++	buf->flags = iris_hfi_gen2_get_driver_buffer_flags(inst, hfi_flags);
+ 
+ 	if (!buf->data_size && inst->state == IRIS_INST_STREAMING &&
+-	    !(hfi_buffer->flags & HFI_BUF_FW_FLAG_LAST)) {
++	    !(hfi_flags & HFI_BUF_FW_FLAG_LAST)) {
+ 		buf->flags |= V4L2_BUF_FLAG_ERROR;
+ 	}
+ 
 -- 
 2.43.0
 
