@@ -1,79 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796755326;
-	b=vlK5Wj80N4UfjB4OyFv9siComKxFMy8smP+mqOLE73d0r1v9GCLAXTrsK/G4KDounymU
-	 uukQ+1/4XjIfx+wYRjION44FPTrx8xuJOAX72b3SwwEYRxbIc+I98RI98Mk++vwrgyr7C
-	 qM55CgIz447uhBRXIfjl0LwFnqgvkiqQd3iTpWbHDnzGw39APiTezQ2T8F5DhvZkMtyvb
-	 B2qhs9PjDJF9sInCzdAJ6cZDiIFKQNN2mx9TL5AC4ft+Ntb7dwdusdYA4PVPd+e+HzSBK
-	 Sbr/AimPlXlIQEAxZnSUom9y/ER7IFHAHYtpXCePCvRL92sIc+r6NiDyX6ONL2q6gug==
+	t=1796755391;
+	b=q7y+WrXZxbWSrvD42maDFoBwVdo6wHGWFS9iLaKq/HmsGXZQ05Ga0gZVWmV4ozm84CM/
+	 GNYRTE2UkXDZTBlXpjkNFe2dWVAnX37V1JS328w08g17GouIBIvQyM4+VjWw2s4I+iYJi
+	 aIfmkKigfLy3aIm7a2Rwc8OgwzWtNwAwKyxKbuKtaD9uTPQ50noQ5zqypaa27VeZyhNz6
+	 gkLWg6JZBYEthzSWDxYcxGbQxlI9XNEospdkyWDEj3YVTvnh3+FhxxhdQDWxxcbZ0vX7A
+	 DmSSMSTLS/qfyGY+YiO7yPra9DjliVkHeAu/EblyO6nBfB23X1ZjbUZWn6C4Fc0WeOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796755326;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
-	 X-QCInternal:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=J54cTvTuZN7vB5ckL6NcQyy2im/IkOAr0L6hLQXDFcg=;
-	b=ij6C7oPucB7fgmu9C9/ZIRYl3qh9w8mUmB4gmTga8LiLduEgw6TBnlk9KJQRjS/39P2O
-	 l+UYmG4wfAmqZCVa+JAJlw9T0hJ1FZIet6a6xHI7HbrO4GnWIarCfnQ8QrOQ8WXV+xcH2
-	 jrAFe9IdgohoNlK2NmJGXMpbGrjeFh73G5xwZq+V1PGXRjRIkNEeKytGb7Qo6qlkkaY+Q
-	 s9Cr7TitgjzFtQloEGbVN8OjMctznjYKtEwZOMX3RRgBtBJOfS99qnUg0v3+H1xSm+6tO
-	 ptMaQceA3TOkAl0qCHvRr5DMh0lcIVGmglSXQp5QBXfBWwtorDYAnhlcJE22cXUzeXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796755391;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ed+z0gJbBAAEr+uJI2F4gOggOfk0t8C1Q/1rxUTBUTA=;
+	b=u0MG5RhKI6V8ST1xzxyhR+OJXIue1G9/tlNTTe7+GKiGgVUs0kPXj2ZK1b0abejRvZ2c
+	 yQHYP6a/u2iJMux6oY7mb3ymMp+gOFGTleqBDBfmgwcwsa1FKK73KcYI9xVVTu2fz2MP6
+	 rzSPalBDkFQv7g38NBTYJCZ1JTzoU7ZnG0MM/cBkFca6h952kTrvBQIubEuXqToXqJrBG
+	 qJff0f2c0uM8RasHeFEPtKsvJSPmCVhlXtZbJT1T13HwDvjkXPqu6XGg9Ay1W3aIjA5oJ
+	 xtjSJ2x4oT4o4QHSv8juNhDpnH/mNzeyJYh23ipk/5whFkv+76m+jTtwkVFSrAH9Kyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oJDpHOHh;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TMbdbOGR;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4428D606A32F;
-	Tue,  8 Dec 2026 18:42:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4428D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B31D606A334
+	for <linux-arm-msm@vger.kernel.org>; Tue,  8 Dec 2026 18:43:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B31D606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oJDpHOHh
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8I7t6b035914;
-	Tue, 8 Dec 2026 18:42:03 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=J54cTvTuZN7vB5ckL6NcQyy2im/IkOAr0L6
-	hLQXDFcg=; b=oJDpHOHhecZRmGHxCd7taYFmUX/EONQjdBmNUazCyww6YXZP3EX
-	LghdaPWDy+0kCXzSDEHq4739LtlHA0ul7jC7tfmVZI7BjwMk5Y/xQGqIpyVGaASl
-	eM7SqubE68TZ2/JnDbiHxllZ7Ks64CSwueiLsfUvZhs6rOO7kqQ7JDVXpvTi7cAL
-	KBYZvP23RqOTR/7YExzFvN3es+4BBlbRKLEqgQwR+TWeT2lC72qbDN+pbzUEDAf3
-	9KFRvecsI3jEeNqjoF3K12t+zf/ZGUrnYVC3nGzBBrLOaZq2Oa6/B0LkMrVioWt1
-	LkBS7Z3/JJug0Qi+9KcXX2QwBy2xvCnbLDQ==
-Received: from apblrppmta01.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jee3nahk6-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 18:42:02 +0000 (GMT)
-Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
-	by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8IfxRU1559543;
-	Tue, 8 Dec 2026 18:41:59 GMT
-Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-pkumpatl-hyd.qualcomm.com [10.147.245.204])
-	by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6B8IfxV91559517
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 18:41:59 +0000 (GMT)
-Received: by hu-devc-hyd-u22-c.qualcomm.com (Postfix, from userid 3914174)
-	id 93740645; Wed,  9 Dec 2026 00:11:58 +0530 (+0530)
-From: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org,
-        Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
-Subject: [PATCH v2 0/2] Add support for Qualcomm Maili pd-mapper
-Date: Wed,  9 Dec 2026 00:11:53 +0530
-Message-Id: <20261208184155.3615314-1-prasad.kumpatla@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TMbdbOGR
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-491846221ffso149572f8f.3
+        for <linux-arm-msm@vger.kernel.org>; Tue, 08 Dec 2026 10:43:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796755390; x=1797360190; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ed+z0gJbBAAEr+uJI2F4gOggOfk0t8C1Q/1rxUTBUTA=;
+        b=TMbdbOGRkYyI/RCkNun1xzinwxBuQow+nhxS932xrvzl6vbJ5wTa6Klb4rX3PvcITt
+         V0NS9nMu1Kb6pblnkyeq6GxoZzRpTSQh0JOB42/y+WR9tXlZ/TSLefJ0i0HixQTCSIhc
+         cRLqVf8N058MwKuxZ5JjoobX8HcFv58q7j5jXj2CmEd72jUt37QB5AJxqI+J9Zzp07x0
+         v1T4y+mXImRKi7Cp4zrju4tCXSZiMTVspHzg9+DrrkgxFlP+OM9BU2p7+eTa9OSzhncQ
+         niAAqj4a0yPZrtAE+dkHk9UbwJTb1jRJtjyQ9TvwIB2MqYoDV1GG4EvSK4jTpUudxjrS
+         kVSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796755390; x=1797360190;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ed+z0gJbBAAEr+uJI2F4gOggOfk0t8C1Q/1rxUTBUTA=;
+        b=PHGgmbkcL3XywRnylNiC1gr1skSXyRnYuKm9mJw0H4zSX4rbw/gccCA+okdQeaCvac
+         uai0UpCi0p6PNwv+HGWasVeEICvKVkQKcvSU1DOkQhvbz3dsNaFbCM+qm33vG66jDErR
+         rdNhVjF2KUYIx466JKXqmy+LUP2O1lMyMcAXW/KzHORjsrIyzhtcS+J9NqtQnuYEcRZq
+         s3qRZi6z58YJC7WICipRn4Ps08Jt+HlyUoNTn9oR5qq1f9QbLsFxOY5tbuGgWnMAvrgp
+         VbVjNVOp9ZbBnBNEAeZjE1e3uVdl0MhSNQWr/f1MROj5PtMAQnpg3FeuiHJF+7cHSWyu
+         RIdQ==
+X-Forwarded-Encrypted: i=1; AL+hErFPQEII8tJCYGXzDIG+cWFgJmQgQYzxJVa7ZLnMUS/LeUd3xgbb/JcZuEERN621ggBRazX3ugjxbP2Mig5/@vger.kernel.org
+X-Gm-Message-State: AB4q+uHgraXq5kjnUpFNB/W9vDurPDH6dxsHlfzFtEs2/UOGjLMQhSd+
+	f5H4tMSUukWnJ1P4+jxHzaHj9t0SUGaOX/BuQiMZcTU+dGIrANdo3Zln
+X-Gm-Gg: AZFdTZc8iUkxnPl5EkrPEUB9V7O0cBrK2gnvV7ZqkZFe43G0ehgfN9CIlU6G1xgSuef
+	xMvjkwoluSoTPhSODDiaIdL2+iz+coYJPW35LiS4uXeo9QPIGS6jDp+or8LTovr+8Un48mOImQU
+	YtToHxfEouPTyc3fyDsVq6yb8MY53q1cv+mcpuSsov4wKi1mdINLQj0BTnaeuThD4MwgNzgL6sW
+	ht2HhiiJa5n0WX75Zah82eMQrLW5KmdZe0VDVRnNndro5i+qDSSmtJPeu2wFXq/Xew3WEhMnDJi
+	DC5FLGgdsAIGMB+g6S629XRVwRMdt0rm94Tne5teseddh18oFPAyW6HCZR1F5pBck1TqTvKdxG9
+	WIetyKDrxJPT/qdZ8UXxQDnOT3INvUsDlknUMWrjJNeQ7964H+qatfGrNowKZvvrwX9SAj474Nw
+	PrymFeiK8hFpOEUPNEAHveP3ROA7wrFqDlWUmLY+f+JotbNvIVTNhSMGBScbsUeWCUjzYtRVsn/
+	MMkt3CXzoTkmr2l/N9mBwCiEC4I+dB5JLnrOGnMQZpafwKt+4JKyYhBoSIyEspbfkdOLb0Uinu0
+	/9garYBLb+aK8uUEHoyjEsQz26xmdIaEXVHU1vVRUcW/xPhLiruCKvCrvrI1qVx/GB4huCjdvDm
+	MReM3SruHIGBlmRdEH4onWFXTbfY9KIWdXNaUcxarr7wN
+X-Received: by 2002:adf:e014:0:10b0:4a5:b0ea:3f5c with SMTP id ffacd0b85a97d-4e0427bda51mr426840f8f.2.1796755389583;
+        Tue, 08 Dec 2026 10:43:09 -0800 (PST)
+Received: from hermes-agent.lan (233.red-83-61-65.dynamicip.rima-tde.net. [83.61.65.233])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02885b26bsm669269f8f.28.2026.12.08.10.43.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 10:43:09 -0800 (PST)
+From: =?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
+To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Bryan O'Donoghue <bod@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil@kernel.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	linux-media@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/7] media: iris: return pre-queued buffers as QUEUED when the instance is in error
+Date: Tue,  8 Dec 2026 18:42:47 +0000
+Message-ID: <20261208184253.3579777-2-ramonjesusmiranda@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261208184253.3579777-1-ramonjesusmiranda@gmail.com>
+References: <20261208184253.3579777-1-ramonjesusmiranda@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -84,56 +109,53 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Proofpoint-ORIG-GUID: 2F0y-ljBVrrSI6LXBhdbASYI9fNnKDef
-X-Authority-Analysis: v=2.4 cv=WZ+Z+EhX c=1 sm=1 tr=0 ts=6b184f7b cx=c_pps
- a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=_glEPmIy2e8OvE2BGh3C:22 a=FkMSpElKE-53GGZBvvEA:9 a=zZCYzV9kfG8A:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA2NyBTYWx0ZWRfX3vBF2lfLMxqN
- rGgsnjnOzlO0Vt2HsecdoPx0prmjEL4khG6MDi76GnOBOUyoXvOWiCYVB/0qGJiX3UA4Rq5TEJn
- w5m9pNsNMvYAa/r4sxmbCfYHPySnqf8=
-X-Proofpoint-GUID: 2F0y-ljBVrrSI6LXBhdbASYI9fNnKDef
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA2NyBTYWx0ZWRfX0T4qfTSWW8Zj
- HS4Fh4n1wIl8RrshAUQHJpA4Xu6ub0uxsGVIpdp/RNnUqt7JWTDhOf7uC1DBNxlkbNiVRDMjSwQ
- /a9kGGsvTKFDJ5c3Vr6wjehKs+rLEF+nSvfSEAl7GgxJWq/1tcWEg9+jFAJwQ6LaDBk9fjKwpu6
- w32tLrhEi1RpSvtN9yedfQXl/AjOtaR6Buswo82NbJhh3LdRoDfqWG6a2QlBUltf9sJ56A0UmJL
- 4MIsuMCDpTnbBG1s93YdMJcp/m3FJCEWbYEyGJZzlzuoljj1ljCx7H/gmaY3dwsEG/tJ3nh8JKp
- iAn3yUy4/glKNK+Q5+CVMUcwybyumH3IsUn4ryOmODsExqUJ9p+Aop5YV/S5o73/hWpXU6uO/cQ
- Nllu0QC2m1dXOfMN/3e/9Uq1muc9wzmNVhJ/cq9C9XVSLxotqQt4AY8va5Mcy9AQ1dR7scWee+X
- gIZ1OnBwQqKooQj2z2A==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_03,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 impostorscore=0 spamscore=0 priorityscore=1501 bulkscore=0
- lowpriorityscore=0 clxscore=1015 adultscore=0 malwarescore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080067
 
-This series introduces the Maili SoC compatible string in the DT
-bindings and adds the corresponding pd-mapper support required for the
-platform.
+From: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
 
-Changes in v2:
-	- Update the series title and pd-mapper patch subject as suggested
-	  by Jingyi.
-	- Verify that the series applies cleanly on linux-next.
+iris_vb2_buf_queue() completes the buffer with VB2_BUF_STATE_ERROR when the
+instance is in the error state. For buffers queued before STREAMON that
+happens from vb2_start_streaming(), where a buffer may only be given back
+in the QUEUED state: the buffer lands on the done list while it stays on
+the queued list, start_streaming() then fails with -EBUSY and vb2 warns:
 
-The prerequisite DT binding change (e36a49b011bf) has been merged.
+  WARNING: drivers/media/common/videobuf2/videobuf2-core.c:1821 at vb2_start_streaming
 
-Prasad Kumpatla (1):
-  soc: qcom: pd-mapper: Add support for Qualcomm Maili pd-mapper
+The next STREAMON repeats it with the same buffer and list debugging
+reports 'list_add double add' for its done_entry. A client that keeps
+retrying STREAMON on a session in error produced 43807 such warnings in
+two minutes on a Surface Pro 11 (X1E80100).
 
-Yijie Yang (1):
-  dt-bindings: arm: qcom: Add Maili SoC compatible
+Give the buffer back as QUEUED when streaming has not been started.
 
- Documentation/devicetree/bindings/arm/qcom.yaml | 3 +++
- drivers/soc/qcom/qcom_pd_mapper.c               | 1 +
- 2 files changed, 4 insertions(+)
+The problem was found, and this change written, with the help of an AI
+coding assistant (Claude); the submitter reviewed and tested it.
 
+Fixes: 17f2a485ca67 ("media: iris: implement vb2 ops for buf_queue and firmware response")
+Cc: stable@vger.kernel.org # 6.15
+Signed-off-by: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
+---
+ drivers/media/platform/qcom/iris/iris_vb2.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/media/platform/qcom/iris/iris_vb2.c b/drivers/media/platform/qcom/iris/iris_vb2.c
+index 8faf709c26c1..f3be4cd35ad9 100644
+--- a/drivers/media/platform/qcom/iris/iris_vb2.c
++++ b/drivers/media/platform/qcom/iris/iris_vb2.c
+@@ -343,7 +343,13 @@ void iris_vb2_buf_queue(struct vb2_buffer *vb2)
+ exit:
+ 	if (ret) {
+ 		iris_inst_change_state(inst, IRIS_INST_ERROR);
+-		v4l2_m2m_buf_done(vbuf, VB2_BUF_STATE_ERROR);
++		/*
++		 * Buffers queued before STREAMON are handed over from
++		 * vb2_start_streaming(): they have to go back in the QUEUED
++		 * state, or start_streaming() finds them on the done list.
++		 */
++		v4l2_m2m_buf_done(vbuf, vb2_start_streaming_called(vb2->vb2_queue) ?
++				  VB2_BUF_STATE_ERROR : VB2_BUF_STATE_QUEUED);
+ 	}
+ 	mutex_unlock(&inst->lock);
+ }
 -- 
-2.34.1
+2.43.0
 
