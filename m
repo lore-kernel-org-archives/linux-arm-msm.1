@@ -1,112 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796700655;
-	b=lSNP8AQLVuU8gMYF7QnnE8ahj5FuXOH9NWCXheFN0DSvWvjT6oGc+Q6AfXuUwjd+h6iG
-	 HOwvThHEtMZkKWxxJWIwFuAZFKu7FAOY8vpdsOQP2D44ot/w5gM8C2EYHo5yp9CS/x+Ba
-	 EOQlHmWtzI3eoMO1eRpG8AkNdk01TTNBhJmD1tyJmmBE79cyjDN3PaVYQhBkEszLTVyYu
-	 /4auEQYPPh3Sb4RPwHOuk3whWZsGnsITDGwHjru404WuOz6bIZFFbk2ABuQdt2ZAorsaq
-	 eKuPlyco4jQe6jFl/ahxzxZzkIlM6QeXMgRZvT6LRurg+u6lhNL6ztK+Fn0zX+kFsLQ==
+	t=1796700803;
+	b=1QOQ99MqNXmRnhS+rfb3U7LsShc60mRE6XnMJhGu3VwlioQF1SFXl44SJIzc6F1F1L38
+	 D1h8S4OiReucKb+8wc75bwHnfFiNsv/oaMw7AGAMSvlRLs3Kk8d0BKk0fcpJWLTGx7r35
+	 IuEw8ykr18nuI/tzZ4mYuhBhzx7ndnafeWGXOqwqZhmJ0o9FJfl+AZ2jU7Pz9jnjSPk8B
+	 wjyZpCtjRNJhh4BaOK3k1FHyieA7oYfYv9TJ/3sejm/0Z4mKAN92Ymu1ymw/+xU/jYfNW
+	 i6WaN28O+xptTdOtPbSiXPLlRiZ1nQs4UhwPcPgwCBjNOvpllfgkV7zs7ok9qpLsAlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796700655;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796700803;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
 	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=AXJ+d12lz/7eXaUHB/XzZ9mmpn930J1sc1tc9fLMzEE=;
-	b=cYBvR1oRhVXDknV39nXLPsA2dbLT5EOD8n/khjIbHXMW+WyLcy4y+bq7nREeVxAk+am4
-	 SVZqE90HWiPJgRg3QWfkRYEzlYS3sVp1g06dRb3sKRylELgKBMeTeEpoRABsglYUCH5LR
-	 8EgQBC9YtF0LfjsG1pv/YJNro8HYe2xosZgDiL97QSASnEf4YRnIdu00ZugrPRCt00AU+
-	 iMham3hMlrPodhYeMVArl96JcCXyqkfR1Jg/NQRwyrDqBwc0lnjpNlTPGKAQArKKVu1Cc
-	 O51qK+iNSczFkbTnddy+obCIEOD/KKDPafHGyi2KQuF9eVjQVdDEjyK5o/hNLxCF6IQ==
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=kkbHhW3RGt9wnQUQ0baC6UpZbhQtrdHxpUebHPERxM4=;
+	b=OOc87sow0E39ln7MyPuFamxBUmpTsQsCD8dducUdaGcu698ONqmsO/9DBBYUNE5ucoV/
+	 OnfNpYmTB17sVJwHoMXC7IuYjLPMfySCu8inF1Xx14i+7AI8SYG+B8nX2nVnc5cxpe1IQ
+	 UR421HEKmL7nUXBIMhRsf7Vi1uWfnidXzvdfKRjGs9PZ89N/itU9TycoK0pElesXFao7A
+	 xowieToQDae1X0mnGzpVBhtJZINaYIWPG4/Mdnlof/aO5JwTqzg+OLWso5+/WrmgwGRj0
+	 hKTndPqOQzAlDK0EOs5mJHWrdYdUaTtbUaIJDgvxT7D4a1vb4rdeVqWmeJxjrdSd+nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=j4NV4TQB;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=arKrL1VS;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PxRmmqgL;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=E8sgTqOu;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC892606A32D
-	for <linux-arm-msm@vger.kernel.org>; Tue,  8 Dec 2026 03:30:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC892606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63AA1606A32D
+	for <linux-arm-msm@vger.kernel.org>; Tue,  8 Dec 2026 03:33:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63AA1606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=j4NV4TQB;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=arKrL1VS
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7NDQ0f3117925
-	for <linux-arm-msm@vger.kernel.org>; Tue, 8 Dec 2026 03:30:53 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PxRmmqgL;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=E8sgTqOu
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7NDOfW1299629
+	for <linux-arm-msm@vger.kernel.org>; Tue, 8 Dec 2026 03:33:21 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	AXJ+d12lz/7eXaUHB/XzZ9mmpn930J1sc1tc9fLMzEE=; b=j4NV4TQBBzghSaPg
-	ZEOworVA3g7F8DNUtO03jtRVssjZ6D6oBVpHwq3a8xHvqyzINakytKO4vydpr/3X
-	zgFGGxSg7A3QQf+gCP7FODO54uUaP4JwRqmYCDz1rftI1hv0duyhN5jW/cmKz0Hx
-	5ChY8g3V29KzbsrbZaAlH4E0B4uPhq0/REMec41hGoScZfpclcMpoSEknAyT+Wsz
-	Vk9PTH22kfIfCsqcqJ11hPFxVaV8RPlQRCsxPDo4JM2CiGpbSgbMzHPQT42CEjrZ
-	lPOPzHoS62aJBhyhpJ5sszgsreStcc/ZqPK2ZWNSK48YuOJoI+z25udjdGvbxhWB
-	yigjiQ==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdw9vu8wx-1
+	kkbHhW3RGt9wnQUQ0baC6UpZbhQtrdHxpUebHPERxM4=; b=PxRmmqgLBr10sboy
+	wWGsHNv8TmIWDK+onO1/KUSDb1mXdCwB29VTpS9jJINsW5Xajb1dU6VBZNCdIJMK
+	0s0btUOr5XuWgD7ntxcjlINiqHWjsOTWVLgMXpjYJeqKyKcSUNKHJ6rkdOQuZC/V
+	f6SVbtNXnCco29CbNurib6vWCuA5EGNzxuI8vQFuOSBuR48egQmkGCYsBH6qpbIt
+	AhQMPp84wgUtXz/zvgh73xid7hs/Q4NzDhdTUNDdT9yB44C4nzizq2oDA9fap9mX
+	RRPwXudXqYUVoKsqdoebZk8ef+kCOfrGG9WKUasKvlWvEQe02UPMm392K0WeVjZ7
+	lHsF8Q==
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jduewbs2w-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Tue, 08 Dec 2026 03:30:53 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f03a137f6aso39107595ad.3
-        for <linux-arm-msm@vger.kernel.org>; Mon, 07 Dec 2026 19:30:53 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Tue, 08 Dec 2026 03:33:21 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-386a65fca25so6610394eec.0
+        for <linux-arm-msm@vger.kernel.org>; Mon, 07 Dec 2026 19:33:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796700652; x=1797305452; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796700801; x=1797305601; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=AXJ+d12lz/7eXaUHB/XzZ9mmpn930J1sc1tc9fLMzEE=;
-        b=arKrL1VS4jO7cc+F28Gu+pxbw2kGZbMZvTJm5X1xil6SFoDwQyf8T9kM0TsIu3c84f
-         FzkIOm3wwHTbcdJv+VMenUfPzBqKduQ6LpCjXIdBsjriW3KIBEkCF9Hk+apAViCPOUhw
-         vB31OJfRq31UDb77BM+W9L20V/bT2qlSNlgBQOJhDtpAq8pdRvMUQB7sh4xFzoEkZJnk
-         gC/XRd1hRb72A5qhjYZTI73/IqMzB9PTmmANN49HrgMZ0AQN1T45otsdWtKqxMQHMSHd
-         F5ZjzAwksMHg7DnKWGBb02bv50Bf/mOHA9F1aDXUWp5kes1Xn+AOweI5a6NMHGd8GdGQ
-         K0FQ==
+        bh=kkbHhW3RGt9wnQUQ0baC6UpZbhQtrdHxpUebHPERxM4=;
+        b=E8sgTqOuyEu6B2Jo+jSUFdAP5r1MzMJ8/NsKyDjUQt18EGRYPV2ik9557lm/xMnILA
+         lti2iL6oO/InLbUqDKYY/weQFelDF+Mrec5a34xuDseZ2lZB/EiRUomIkOTQZozHkHM4
+         Cpq9T+S9bAmO2/7I9o3xYKyPd1MoDDR+L5erL7IkwHn4UudCoTbYTzNv6PPjfOqelTwh
+         VWgu1dzJ4L1Gf4r0YkmhFqAGVq7Mx56PzOrm9sQxczZXyzbzilhg1Cg/CUgCgsfotxZo
+         vuFN20coLTpm+Q+tltYWivrZs7xoqUG3OnZQtEhAgwCcYkl725pbJ9DSwUvD/5ixYOj/
+         5J1Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796700652; x=1797305452;
+        d=1e100.net; s=20260707; t=1796700801; x=1797305601;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=AXJ+d12lz/7eXaUHB/XzZ9mmpn930J1sc1tc9fLMzEE=;
-        b=UBEQ9bnl283MWr0TI3jvAS+P+g2Xwyz/bHixbAJndYd2qUKluXP738jg29gUSP5x/Q
-         y6177XprzfY52tP/ACaHz3PfPIFJZY6CLDeWe0uWfOZC6+H6SchOpuorAaIKtU9AcmGv
-         zF8lDVR5xaRfCxcyNpMe5GsFY9kYvZ0PL4zHyhSp1ynFPQeHf0/xG08tiHx2dP/ZZ5ta
-         O37EyDf6oPA0QPkbDB2FO8HUrv5ysdOqjsMow/9H2nrCgA5DP9la0GGVp1YTudiTLgZw
-         QwgVin9WlWCawaX77Pyy0Rga16UKGxaU361cyLtl+o56xHvI13SEDNwvhxo59H2Y+uoS
-         318Q==
-X-Forwarded-Encrypted: i=1; AL+hErFdUfSs8ScsfvHOGnz10rqf+xm3oGwsiCkaXWIMJCZc4D2QwKx7IJJ/cKV1hc0ZqFSKdTZULn2ffvCk9Y/O@vger.kernel.org
-X-Gm-Message-State: AB4q+uGHUsMxPfl0h7K/D5aULbSiHzMPAp2MwwQ2B0ZiQFxtfw8ra8gk
-	7IAZ/RaPYDU/99OWlN2poUdZ68NQgccnQfdawxGA058tPYjhj5sDri81/S4oQWHx6aWbXHANI/e
-	POxsFBBYfxyTBZ843LeiW+WYdwOxpmo/2VBJ5c1+MISieXi681Y+RTk222q3wr+7JYKdK
-X-Gm-Gg: AZFdTZe9fQ/3oncwwRabK/7JGdEvluQsIsFySqV3mCs1EF3SOZaPzdbsH2zkcaNagm1
-	3cSWBtwzljqgpGKSjuFGLzdjrscqfXCmcvWHKxo4ZKmmGFvm7jTWtIyhJlGXBAdXfd2XS9tT7ZZ
-	N0KuTSUiktGVsxyKdqPHE1G1RAMVAvxvI6Zv/svQTlReKtMBdhG+PXNJjEA7X4i98CYtT1b8RJ0
-	apIvOeeJ32lBCsOwHhq7kH0RlQ6LASGFnW26h/vYROgnMQcDLbk9JC3iGx8WtGji6kHaac/6ZJB
-	fBohnSo4xexCjLKB8MNqDMaDCNCwkVo75+PrSIk/w+a4ZRLjuth4EawfRHhRuFhWFUVXSjmclgZ
-	qwgtmfUXzRNlGLDdZRxBvD8ammWl8MIFKt0KdSiKVy1Gxw4i3eYDtpEiSMKz6xiVL6TljdZkGSO
-	N0b3I0iBzySGnAZxxK9ADfalxPrW8=
-X-Received: by 2002:a17:903:2301:b0:2e9:5ed2:c3a3 with SMTP id d9443c01a7336-2f1ba1953b9mr120708965ad.37.1796700651755;
-        Mon, 07 Dec 2026 19:30:51 -0800 (PST)
-X-Received: by 2002:a17:903:2301:b0:2e9:5ed2:c3a3 with SMTP id d9443c01a7336-2f1ba1953b9mr120708655ad.37.1796700650971;
-        Mon, 07 Dec 2026 19:30:50 -0800 (PST)
+        bh=kkbHhW3RGt9wnQUQ0baC6UpZbhQtrdHxpUebHPERxM4=;
+        b=WXYCyB6sM5p99IrmwmU8QGqb9VubQW4mW+vKKjI7nMm5Yi6LNlimRrSC2vwqVLTvXo
+         +F6A2IDl+1vyLs/YDaTfrLWmnV1+0++1UINx4hhhHuGDHoP84eZGay+7DE14IQvgPTzr
+         MAiz2jTLYdh13FYy9AC34Xk8v7xDW55qx7NXzU8dpFnmMh/Lsx/WzmzkZIe9xy2Db6iv
+         dGtZVl3JX3pEaLtj0FZzUEj/IfGg+r5oWqFZC27vqHBrQH9IzHsRpkpfqIBIj97TVzrx
+         G9VQ8qkFvlZzFmoyrJZZ14B4Y6MurDEqMrmqYk52db/9AdTTw8KxVsq+ZkH8VwyhIss6
+         UwTw==
+X-Forwarded-Encrypted: i=1; AL+hErG5+O4G4/lAvqhWkTuh6AqojRDGnWUP+Ld/dpEhFcQh2fKN2AzmWugyYUJFE7bvpOGSRx8qUlj3l0m/Lrxi@vger.kernel.org
+X-Gm-Message-State: APuU4Z8rkc5PFwxjUMCxnb9OF88skgEFBtxzVDZm78iFqgiAdK+XjSv9
+	VKEFkpVbXO5lh7AmJ8eWa8Vn6L7gHPskE0wQ59fOwePge2DNLkUBtiHc16jGunEF3FoBoNCwLsD
+	sZ5lncQSwDCnkVcfWZqoiBYA9Uv+6b+0Gr336nR3J3sbEDLaELurJatAeK80t7z/tmuzw
+X-Gm-Gg: AZFdTZdbYVz/XBtM1LRJ/Q15ILdrUVccgoH6oRwwci54GK6BjYtNEcAW9o2z0F2I9dz
+	peYKU3LEbXnE/wSqc/OtwLQJJWYgJ2wtM/oyzFFBJENh6tH63BYW3vpBSTAZO3X7VpPeGiux+4O
+	qSCGoKin0XfWEeZT3ZmXmk1hPOd6m2C6g1wAXiC6UQ8b9PgoNu+imgGjTadp+wr06jS7T3S5luo
+	7HSaVYXqGFHEpACK2Q5qJmuImU2ebs9VDQP0QaRVqtjLkgI2t9+4AKuGdp6bKzMccSnqeNfJolW
+	Id23gZxDKT3zFeG7FKL+8MK/IsBqd/RhcfBgXfOgFRXo7zZl7rb5Kfjvu9EkISAnrzaegIH/bPs
+	rp8r4BH9mWw6o1SN9hwnB8atFlm5spHx4G7DLltECb/Uh4RmkIJ5MxiF6Az0jYOyoZGHaHHIKcV
+	t79NoCFEQqpJu0eTe1Oo4t1AgjP6w=
+X-Received: by 2002:a05:701b:220b:b0:1b5:3490:d715 with SMTP id a92af1059eb24-1b5d711415amr11451085c88.34.1796700800586;
+        Mon, 07 Dec 2026 19:33:20 -0800 (PST)
+X-Received: by 2002:a05:701b:220b:b0:1b5:3490:d715 with SMTP id a92af1059eb24-1b5d711415amr11451046c88.34.1796700799713;
+        Mon, 07 Dec 2026 19:33:19 -0800 (PST)
 Received: from [10.62.37.63] (i-global254.qualcomm.com. [199.106.103.254])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7941c5dsm58888045ad.54.2026.12.07.19.30.49
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644109esm44313012c88.8.2026.12.07.19.33.19
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 19:30:50 -0800 (PST)
-Message-ID: <484b9219-da7c-4808-a543-1457dc84b4ad@oss.qualcomm.com>
-Date: Mon, 7 Dec 2026 19:30:49 -0800
+        Mon, 07 Dec 2026 19:33:19 -0800 (PST)
+Message-ID: <234eba73-cfa2-43b6-8003-126794170f2d@oss.qualcomm.com>
+Date: Mon, 7 Dec 2026 19:33:18 -0800
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -117,1071 +117,189 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 3/3] media: qcom: camss: Add support for Hawi
-To: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>,
-        Bryan O'Donoghue <bod@kernel.org>,
-        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-        Loic Poulain <loic.poulain@oss.qualcomm.com>,
+Subject: Re: [PATCH v4 00/14] media: qcom: camss: Report the hardware SOF
+ timestamp
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
         Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>,
-        Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Cc: Suresh Vankadara <svankada@qti.qualcomm.com>,
-        Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
-        linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261203-hawi-camss-v6-0-6a30cc09a064@oss.qualcomm.com>
- <20261203-hawi-camss-v6-3-6a30cc09a064@oss.qualcomm.com>
+        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org,
+        Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
+References: <20261203-camss-hw-ts-v4-0-c271022b4b0d@oss.qualcomm.com>
 Content-Language: en-US
 From: Vijay Kumar Tumati <vijay.tumati@oss.qualcomm.com>
-In-Reply-To: <20261203-hawi-camss-v6-3-6a30cc09a064@oss.qualcomm.com>
+In-Reply-To: <20261203-camss-hw-ts-v4-0-c271022b4b0d@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=bd7+w+PB c=1 sm=1 tr=0 ts=6b1779ed cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAxMyBTYWx0ZWRfX23oAFJq+1Dtx
+ xMKGn4Qy0jNHD3pOmuSDbWqmgb70ChQ0yVWTom9Yq32rxTw5gTdwx7YcYS/eC/yX8v/+CbZOl2w
+ bksC0dMpZkw1bSOiszyzm5Ry6lJmUc6PEUAF5UUndCjF8+G9CE7R8fXc+6hOR6Sk6Rrxi3EBGpU
+ +S0scWo67zLsKna9mA/On5XFyzxfE8BFrz/q/HVAxCb+eajtHsz7vjxZ7xKyuCtDZpucRkcj38q
+ xSbwUIxHT1pgBS+StvsyvmfoskAckY28SY+Y9Nm+iG8FXRKhJVH48fEbQQOk8ROiJTLcE5GAfgn
+ aKVkon/IjXwBwVtK9uFoUxHlIg1NV/F9JYfrGxhqkYqa+Z/8rPWeJAJCz+BvUuZfS32ktta4eYd
+ Vh5dCVvWzsEEWtoG867FTAf+Oe1In3K5zYGr+OEp+OQNCKIqBuwwo0fMdIClJNMMlFRD+vpMsE3
+ +EiK49RZvS4gTeiwKxA==
+X-Proofpoint-ORIG-GUID: 23G6odCVmxQ9UKcqxhdGuU3aNeGj4xFg
+X-Proofpoint-GUID: 23G6odCVmxQ9UKcqxhdGuU3aNeGj4xFg
+X-Authority-Analysis: v=2.4 cv=EYhd0/mC c=1 sm=1 tr=0 ts=6b177a81 cx=c_pps
+ a=cFYjgdjTJScbgFmBucgdfQ==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=aqu8q1xnhxNs_aeDOjwA:9
- a=II9370T-Td45Wm49:21 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=O8hF6Hzn-FEA:10
- a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAxMyBTYWx0ZWRfX2iXDNOW4kFbw
- ++f83ikqpGI5O8ItuKa6MX8UUGMZuwMl7l0nfd8BuHQw0x1A2by51rk3LZTyItCQgksYpqojK+S
- EvjbfyiRkiQASKKd3/9UHVhNdC/QwjrRn2hxN2ETlc71mqaaK9dkgSKwN7xgjq14Z8QAA1AxBAJ
- 2s8/JwIhBrBmLOYNdX0e44il9927SqJjaOKnj36asUR9FWimI5Ev/8XGitrMbxWzd/CLj3YzvJc
- YB99kog7r68K/ecQMsCd2WJeJGodQwa0oO4MZC75MkdQDtrb3qOoscacqFmeVtl1a0MON4LhrMq
- qMO0M/XYKFxJslviwSeA8PafZmyOfkIkHTfAgU/OtRlIMtxhbIHWpiZ4jCXWGeDUJEalZ5Oh6ZK
- ffUTjb4f8Q2Y3GH+mkqdNsgMatvDm3MSEKZRNuvso9c6aAdJ/4Cpeat133tO7IWrPLcY8vl7+0Q
- 4AeuWNDuhCVSX5Ghrsg==
-X-Proofpoint-GUID: vRq2XS8PP61B89EEEZP1aekDr47KHKco
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAxMyBTYWx0ZWRfX3UGJbDTK86NL
- UsghAM25HXPBDGEFUky7NUFz2KvHK2XWX9v4vqoPk8gg9H9RYup6KLrowbMfMFI0ZXdCEQmmx7N
- LIWO16BbWLof7egGiu+imLdb2NpaGCY=
-X-Proofpoint-ORIG-GUID: vRq2XS8PP61B89EEEZP1aekDr47KHKco
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=YeIf8Zlg1ALQn1HJLJgA:9 a=QEXdDO2ut3YA:10
+ a=scEy_gLbYbu1JhEsrz4S:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAxMyBTYWx0ZWRfX4FRd+0FLdiKD
+ 1zR0022zMiQlvOv3v3k9MtKX8qL4WsDBT+7T82enjkPYFvhtAkY/UXuAuRZLmo1l0lmQB06eYSy
+ 1C/8aKDB2LPzrdRGtNCjOs47L9rzkZo=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 adultscore=0 phishscore=0 lowpriorityscore=0
- impostorscore=0 bulkscore=0 spamscore=0 clxscore=1011 malwarescore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612080013
+ spamscore=0 suspectscore=0 priorityscore=1501 adultscore=0 impostorscore=0
+ bulkscore=0 phishscore=0 malwarescore=0 clxscore=1011 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080013
 
 
 
-On 12/3/2026 12:17 AM, Nihal Kumar Gupta wrote:
-> From: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
+On 12/3/2026 8:53 AM, Loic Poulain wrote:
+> The CAMSS CSID latches the ARM architected counter on every start of
+> frame. This series uses that time to stamp the captured buffers.
 > 
-> Add CAMSS support for the Hawi SoC. The CSIPHY resource table is reused
-> from Kaanapali and the TPG table from X1E80100.
+> V4L2 defines vb2_buf.timestamp as the time the first data byte was
+> captured, but CAMSS stamps buffers from the write master done interrupt,
+> once the frame has finished being written out to memory, which is about
+> a frame period late. The hardware value is free of interrupt latency and
+> is directly comparable with CLOCK_MONOTONIC, so it can be correlated
+> with other timestamped data such as IMU samples.
 > 
-> Hawi calls its front-end blocks TFEs (Thin Front Ends), but the VFE 1190
-> driver keeps the VFE naming for consistency. The common CPAS clocks are
-> managed as PM clocks of the CAMSS resources rather than per-VFE clocks.
+> Patch 1 adds a helper to convert a CSID source pad to its port index.
+> Patch 2 adds a CSID operation for reading the counter latched at SOF,
+> converts it to CLOCK_MONOTONIC once in the CSID core and keeps it for
+> the frame being captured. Patches 3 to 7 implement that operation on
+> csid-340, csid-gen2 and csid-gen3. Patch 8 uses it to stamp the buffers
+> and patch 9 reports the new source to userspace.
+Is it required to handle CSID gen4 that has been recently added in 
+camss, in this patch series?
 > 
-> CSID 1190 splits RUP and AUP updates into separate registers committed
-> through a SET register, so the driver provides separate reg_update and
-> addr_update operations, and VFE 1190 wires up addr_update. The SOF and
-> EOF INFO bits are also defined.
+> Patches 10 to 14 then stamp the buffer the write master is filling
+> rather than the one that completes. Reading the latched time at buffer
+> done is late enough to be wrong, with two frames in flight the done
+> interrupt can land after the next start of frame.
 > 
-> Signed-off-by: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
-> Co-developed-by: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
-> Signed-off-by: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+> Patches 4 and 5 are picked from the timestamp support Bryan shared
+> earlier, with patch 5 adapted to the operation added in patch 2 rather
+> than doing its own conversion.
+> 
+> Tested on QCM2290 (Arduino UNO Q) with an IMX219 sensor. Over ~1030
+> consecutive frames at 60 fps, the jitter of the timestamp the CSID
+> computes, measured as the residual against a least-squares fit of the
+> frame cadence, against the interrupt time it replaces:
+> 
+>                          hardware SOF    interrupt time
+>        median                   43 ns            356 ns
+>        p95                     113 ns           1135 ns
+>        p99                     139 ns           4901 ns
+>        max                     181 ns          10680 ns
+>        rms                      60 ns           1123 ns
+>        cycle-to-cycle           72 ns           2658 ns
+> 
+> That is 19x tighter in rms and 59x in the worst case, and what is left
+> is essentially the 52 ns period of the 19.2 MHz counter the value comes
+> from.
+> 
+> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 > ---
->   drivers/media/platform/qcom/camss/Makefile         |   2 +
->   .../media/platform/qcom/camss/camss-csid-1190.c    | 417 +++++++++++++++++++++
->   drivers/media/platform/qcom/camss/camss-csid.h     |   1 +
->   drivers/media/platform/qcom/camss/camss-vfe-1190.c | 217 +++++++++++
->   drivers/media/platform/qcom/camss/camss-vfe.c      |   1 +
->   drivers/media/platform/qcom/camss/camss-vfe.h      |   1 +
->   drivers/media/platform/qcom/camss/camss.c          | 233 ++++++++++++
+> Changes in v4:
+> - New patch 1: add a helper converting a CSID source pad to its port
+>    index and use it instead of the open coded subtraction (Gjorgji)
+> - Patch 2: group the SOF sequence number and the SOF timestamp into a
+>    struct csid_sof and hand a consumer both at once through a single
+>    csid_get_sof(), replacing csid_get_sof_seq() (Gjorgji)
+> - Patch 2: document what csid_timestamp_to_monotonic() returns when the
+>    architected counter isn't driving timekeeping, and note that the
+>    counter width and rate are kept in the CSID core because every
+>    revision implementing the latch shares them (Gjorgji)
+> - New patches 10 to 14: describe the buffer the write master is filling
+>    at SOF time instead of the one that completes. The write master done
+>    interrupt can land after the next SOF, in which case the buffer gets
+>    that later timestamp, and with two frames in flight two buffers can
+>    end up carrying the same timestamp and sequence number. The CSID now
+>    hands the frame start to a consumer as it happens, and the VFE reads
+>    the address the write master is writing to tell which buffer that
+>    frame belongs to.
+> - Collected Reviewed-by tags on patches 3 to 5
+> - Link to v3: https://lore.kernel.org/r/20261127-camss-hw-ts-v3-0-e4b6ad98ce9c@oss.qualcomm.com
+> 
+> Changes in v3:
+> - Dropped the v4l2-event patch and with it the event timestamp. The
+>    series now only changes the buffer timestamp, and the SOF time is kept
+>    for the frame being captured rather than put in the frame sync event.
+>    Reporting it through V4L2_EVENT_FRAME_SYNC needs the core change and a
+>    decision on the raw-value field asked for in v2, so it comes
+>    separately.
+> - New patches 5 and 6: implement the SOF timestamp on csid-gen3. Titan
+>    690 moved the timestamp controls from RDI_CFG0 to RDI_CFG1, so patch 5
+>    picks the register per SoC before patch 6 reports the value.
+> - Patch 1: fall back to the interrupt time when the CSID has no usable
+>    clock snapshot, and keep the first SOF of a stream on that fallback -
+>    the register update arming the latch is only committed at the frame
+>    boundary that same SOF signals, so no counter value is captured there.
+>    As a result the stored timestamp is never 0 and needs no fallback of
+>    its own.
+> - Add measured jitter numbers to this cover letter.
+> - Link to v2: https://lore.kernel.org/r/20261125-camss-hw-ts-v2-0-24c955e43d75@oss.qualcomm.com
+> 
+> Changes in v2:
+> - Patch 2: read the latched counter through a new csid_hw_ops operation
+>    and do the conversion once in the CSID core, instead of passing the
+>    time into csid_sof_event() and open coding the register read in every
+>    CSI decoder (Bryan).
+> - New patch 7: report the timestamp source as V4L2_BUF_FLAG_TSTAMP_SRC_SOE
+>    on the SoCs that can track SOF, rather than leaving the queue
+>    advertising V4L2_BUF_FLAG_TSTAMP_SRC_EOF.
+> - Link to v1: https://lore.kernel.org/r/20261123-camss-hw-ts-v1-0-7b62dda6d7a9@oss.qualcomm.com
+> 
+> ---
+> Bryan O'Donoghue (2):
+>        media: camss: Define timestamp registers for csid-gen2
+>        media: camss: csid-gen2: Report the hardware SOF timestamp
+> 
+> Gjorgji Rosikopulos (1):
+>        media: qcom: camss: Add csid pad to port helper
+> 
+> Loic Poulain (11):
+>        media: qcom: camss: csid: Add an operation to read the SOF timestamp
+>        media: qcom: camss: csid-340: Report the hardware SOF timestamp
+>        media: qcom: camss: csid-gen3: Fix the RDI timestamp controls on Titan 690
+>        media: qcom: camss: csid-gen3: Report the hardware SOF timestamp
+>        media: qcom: camss: Timestamp buffers at start of frame
+>        media: qcom: camss: Tell userspace we're using start-of-frame timestamps
+>        media: qcom: camss: csid: Let a consumer hook into the frame start
+>        media: qcom: camss: Stamp the buffer the write master is filling
+>        media: qcom: camss: vfe-gen3: Report the address of the current frame
+>        media: qcom: camss: vfe-680: Report the address of the current frame
+>        media: qcom: camss: vfe-340: Report the address of the current frame
+> 
+>   drivers/media/platform/qcom/camss/camss-csid-340.c |  37 +++++-
+>   .../media/platform/qcom/camss/camss-csid-gen2.c    |  31 +++++
+>   .../media/platform/qcom/camss/camss-csid-gen3.c    |  44 ++++++-
+>   drivers/media/platform/qcom/camss/camss-csid.c     | 145 ++++++++++++++++++++-
+>   drivers/media/platform/qcom/camss/camss-csid.h     |  44 ++++++-
+>   drivers/media/platform/qcom/camss/camss-vfe-17x.c  |  11 +-
+>   drivers/media/platform/qcom/camss/camss-vfe-340.c  |  12 ++
+>   drivers/media/platform/qcom/camss/camss-vfe-680.c  |  15 ++-
+>   drivers/media/platform/qcom/camss/camss-vfe-gen3.c |  36 ++++-
+>   drivers/media/platform/qcom/camss/camss-vfe.c      |  73 ++++++++++-
+>   drivers/media/platform/qcom/camss/camss-vfe.h      |   4 +-
+>   drivers/media/platform/qcom/camss/camss-video.c    |   2 +
+>   drivers/media/platform/qcom/camss/camss.c          |   6 +
 >   drivers/media/platform/qcom/camss/camss.h          |   1 +
->   8 files changed, 873 insertions(+)
+>   14 files changed, 424 insertions(+), 37 deletions(-)
+> ---
+> base-commit: 9bac1a31a7d2c1b9022913e52adffaff63c0784e
+> change-id: 20261123-camss-hw-ts-e0297adb69d9
 > 
-> diff --git a/drivers/media/platform/qcom/camss/Makefile b/drivers/media/platform/qcom/camss/Makefile
-> index 42a14e8fe1b7f28ba5ffcbe59769093b08db4d6b..e48df14933fa0e2b1910de5e68bec0b5c57dd1b2 100644
-> --- a/drivers/media/platform/qcom/camss/Makefile
-> +++ b/drivers/media/platform/qcom/camss/Makefile
-> @@ -9,6 +9,7 @@ qcom-camss-objs += \
->   		camss-csid-340.o \
->   		camss-csid-680.o \
->   		camss-csid-1080.o \
-> +		camss-csid-1190.o \
->   		camss-csid-gen2.o \
->   		camss-csid-gen3.o \
->   		camss-csiphy.o \
-> @@ -27,6 +28,7 @@ qcom-camss-objs += \
->   		camss-vfe-480.o \
->   		camss-vfe-680.o \
->   		camss-vfe-1080.o \
-> +		camss-vfe-1190.o \
->   		camss-vfe-gen1.o \
->   		camss-vfe-gen3.o \
->   		camss-vfe-vbif.o \
-> diff --git a/drivers/media/platform/qcom/camss/camss-csid-1190.c b/drivers/media/platform/qcom/camss/camss-csid-1190.c
-> new file mode 100644
-> index 0000000000000000000000000000000000000000..e3eb17b8ec5d335154041caf43ce68b4432295fa
-> --- /dev/null
-> +++ b/drivers/media/platform/qcom/camss/camss-csid-1190.c
-> @@ -0,0 +1,417 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * camss-csid-1190.c
-> + *
-> + * Qualcomm MSM Camera Subsystem - CSID (CSI Decoder) Module
-> + *
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + */
-> +#include <linux/completion.h>
-> +#include <linux/delay.h>
-> +#include <linux/interrupt.h>
-> +#include <linux/io.h>
-> +#include <linux/kernel.h>
-> +#include <linux/of.h>
-> +
-> +#include "camss.h"
-> +#include "camss-csid.h"
-> +#include "camss-csid-gen3.h"
-> +
-> +/* Reset and Command Registers */
-> +#define CSID_RST_CFG				0x108
-> +#define		RST_MODE				BIT(0)
-> +#define		RST_LOCATION				BIT(4)
-> +
-> +/* Reset and Command Registers */
-> +#define CSID_RST_CMD				0x10C
-> +#define		SELECT_HW_RST				BIT(0)
-> +#define		SELECT_IRQ_RST				BIT(2)
-> +#define CSID_IRQ_CMD				0x110
-> +#define		IRQ_CMD_CLEAR				BIT(0)
-> +
-> +/* Register Update Commands, RUP/AUP */
-> +#define CSID_RUP_CMD				0x114
-> +#define CSID_AUP_CMD				0x118
-> +#define		CSID_RUP_AUP_RDI(rdi)			(BIT(8) << (rdi))
-> +#define CSID_RUP_AUP_CMD			0x11C
-> +#define		RUP_SET					BIT(0)
-> +#define		MUP					BIT(4)
-> +
-> +/* Top level interrupt registers */
-> +#define CSID_TOP_IRQ_STATUS			0x180
-> +#define CSID_TOP_IRQ_MASK			0x184
-> +#define CSID_TOP_IRQ_CLEAR			0x188
-> +#define		INFO_RST_DONE				BIT(0)
-> +#define		CSI2_RX_IRQ_STATUS			BIT(2)
-> +#define		BUF_DONE_IRQ_STATUS			BIT(3)
-> +#define		TOP_IRQ_STATUS_RDI_OFFSET		16
-> +
-> +/* Buffer done interrupt registers */
-> +#define CSID_BUF_DONE_IRQ_STATUS		0x1A0
-> +#define		BUF_DONE_IRQ_STATUS_RDI_OFFSET		16
-> +#define CSID_BUF_DONE_IRQ_MASK			0x1A4
-> +#define CSID_BUF_DONE_IRQ_CLEAR			0x1A8
-> +#define CSID_BUF_DONE_IRQ_SET			0x1AC
-> +
-> +/* CSI2 RX interrupt registers */
-> +#define CSID_CSI2_RX_IRQ_STATUS			0x1B0
-> +#define CSID_CSI2_RX_IRQ_MASK			0x1B4
-> +#define CSID_CSI2_RX_IRQ_CLEAR			0x1B8
-> +#define CSID_CSI2_RX_IRQ_SET			0x1BC
-> +
-> +/* CSI2 RX Configuration */
-> +#define CSID_CSI2_RX_CFG0			0x880
-> +#define		CSI2_RX_CFG0_NUM_ACTIVE_LANES		0
-> +#define		CSI2_RX_CFG0_DL0_INPUT_SEL		4
-> +#define		CSI2_RX_CFG0_PHY_NUM_SEL		20
-> +#define		CSI2_RX_CFG0_TPG_MUX_EN			BIT(27)
-> +#define		CSI2_RX_CFG0_TPG_MUX_SEL		GENMASK(29, 28)
-> +#define		CSI2_RX_CFG0_PHY_SEL_BASE_IDX		1
-> +#define CSID_CSI2_RX_CFG1			0x884
-> +#define		CSI2_RX_CFG1_ECC_CORRECTION_EN		BIT(0)
-> +#define		CSI2_RX_CFG1_VC_MODE			BIT(2)
-> +
-> +#define MSM_CSID_MAX_SRC_STREAMS_1190		(csid_is_lite(csid) ? 4 : 5)
-> +
-> +/* RDI Configuration */
-> +#define CSID_RDI_CFG0(rdi)	(csid_is_lite(csid) ?\
-> +					(0x3080 + 0x200 * (rdi)) :\
-> +					(0x5480 + 0x200 * (rdi)))
-> +#define		RDI_CFG0_RETIME_BS			BIT(5)
-> +#define		RDI_CFG0_TIMESTAMP_EN			BIT(6)
-> +#define		RDI_CFG0_TIMESTAMP_STB_SEL		BIT(8)
-> +#define		RDI_CFG0_DECODE_FORMAT			12
-> +#define		RDI_CFG0_DT				16
-> +#define		RDI_CFG0_VC				22
-> +#define		RDI_CFG0_EN				BIT(31)
-> +
-> +/* RDI Control and Configuration */
-> +#define CSID_RDI_CTRL(rdi)	(csid_is_lite(csid) ?\
-> +					(0x3088 + 0x200 * (rdi)) :\
-> +					(0x5488 + 0x200 * (rdi)))
-> +#define		RDI_CTRL_START_CMD			BIT(0)
-> +
-> +#define CSID_RDI_CFG1(rdi)	(csid_is_lite(csid) ?\
-> +					(0x3094 + 0x200 * (rdi)) :\
-> +					(0x5494 + 0x200 * (rdi)))
-> +#define		RDI_CFG1_DROP_H_EN			BIT(5)
-> +#define		RDI_CFG1_DROP_V_EN			BIT(6)
-> +#define		RDI_CFG1_CROP_H_EN			BIT(7)
-> +#define		RDI_CFG1_CROP_V_EN			BIT(8)
-> +#define		RDI_CFG1_PACKING_FORMAT_MIPI		BIT(15)
-> +
-> +/* RDI Pixel Store Configuration */
-> +#define CSID_RDI_PIX_STORE_CFG0(rdi)	(0x5498 + 0x200 * (rdi))
-> +#define		RDI_PIX_STORE_CFG0_EN			BIT(0)
-> +#define		RDI_PIX_STORE_CFG0_MIN_HBI		1
-> +
-> +/* RDI IRQ Status in wrapper */
-> +#define CSID_CSI2_RDIN_IRQ_STATUS(rdi)	(0x224 + (0x10 * (rdi)))
-> +#define CSID_CSI2_RDIN_IRQ_MASK(rdi)	(0x228 + (0x10 * (rdi)))
-> +#define CSID_CSI2_RDIN_IRQ_CLEAR(rdi)	(0x22C + (0x10 * (rdi)))
-> +#define		INFO_RUP_DONE				BIT(23)
-> +#define		INFO_INPUT_SOF				BIT(12)
-> +#define		INFO_INPUT_EOF				BIT(9)
-> +#define		INFO_CAMIF_SOF				BIT(4)
-> +#define		INFO_CAMIF_EOF				BIT(3)
-> +
-> +static void __csid_aup_rup_trigger(struct csid_device *csid)
-> +{
-> +	/* trigger SET in combined register */
-> +	writel(RUP_SET, csid->base + CSID_RUP_AUP_CMD);
-> +}
-> +
-> +static void __csid_addr_update(struct csid_device *csid, int port_id)
-> +{
-> +	csid->addr_update |= CSID_RUP_AUP_RDI(port_id);
-> +	writel(csid->addr_update, csid->base + CSID_AUP_CMD);
-> +
-> +	__csid_aup_rup_trigger(csid);
-> +}
-> +
-> +static void __csid_addr_update_clear(struct csid_device *csid, int port_id)
-> +{
-> +	/* Hardware clears the registers upon consuming the settings */
-> +	csid->addr_update &= ~CSID_RUP_AUP_RDI(port_id);
-> +}
-> +
-> +static void __csid_reg_update(struct csid_device *csid, int port_id)
-> +{
-> +	csid->reg_update |= CSID_RUP_AUP_RDI(port_id);
-> +	writel(csid->reg_update, csid->base + CSID_RUP_CMD);
-> +
-> +	__csid_aup_rup_trigger(csid);
-> +}
-> +
-> +static void __csid_reg_update_clear(struct csid_device *csid, int port_id)
-> +{
-> +	/* Hardware clears the registers upon consuming the settings */
-> +	csid->reg_update &= ~CSID_RUP_AUP_RDI(port_id);
-> +}
-> +
-> +static void __csid_configure_rx(struct csid_device *csid,
-> +				struct csid_phy_config *phy)
-> +{
-> +	struct camss *camss = csid->camss;
-> +	u8 lane_cnt = phy->lane_cnt;
-> +	int val;
-> +
-> +	if (!lane_cnt)
-> +		lane_cnt = 4;
-> +
-> +	val = (lane_cnt - 1) << CSI2_RX_CFG0_NUM_ACTIVE_LANES;
-> +	val |= phy->lane_assign << CSI2_RX_CFG0_DL0_INPUT_SEL;
-> +
-> +	if (camss->tpg && csid->tpg_linked &&
-> +	    camss->tpg[phy->csiphy_id].testgen.mode != TPG_PAYLOAD_MODE_DISABLED) {
-> +		val |= FIELD_PREP(CSI2_RX_CFG0_TPG_MUX_SEL, phy->csiphy_id + 1);
-> +		val |= CSI2_RX_CFG0_TPG_MUX_EN;
-> +	} else {
-> +		val |= (phy->csiphy_id + CSI2_RX_CFG0_PHY_SEL_BASE_IDX)
-> +			<< CSI2_RX_CFG0_PHY_NUM_SEL;
-> +	}
-> +
-> +	writel(val, csid->base + CSID_CSI2_RX_CFG0);
-> +
-> +	val = CSI2_RX_CFG1_ECC_CORRECTION_EN;
-> +	writel(val, csid->base + CSID_CSI2_RX_CFG1);
-> +}
-> +
-> +static void __csid_configure_rx_vc(struct csid_device *csid, int vc)
-> +{
-> +	int val;
-> +
-> +	if (vc > 3) {
-> +		val = readl(csid->base + CSID_CSI2_RX_CFG1);
-> +		val |= CSI2_RX_CFG1_VC_MODE;
-> +		writel(val, csid->base + CSID_CSI2_RX_CFG1);
-> +	}
-> +}
-> +
-> +static void __csid_ctrl_rdi(struct csid_device *csid, int enable, u8 rdi)
-> +{
-> +	int val = 0;
-> +
-> +	if (enable)
-> +		val = RDI_CTRL_START_CMD;
-> +
-> +	writel(val, csid->base + CSID_RDI_CTRL(rdi));
-> +}
-> +
-> +static void __csid_configure_rdi_pix_store(struct csid_device *csid, u8 rdi)
-> +{
-> +	u32 val;
-> +
-> +	/*
-> +	 * Configure pixel store to allow absorption of hblanking or idle time.
-> +	 * This helps with horizontal crop and prevents line buffer conflicts.
-> +	 * Reset state is 0x8 which has MIN_HBI=4, we keep the default MIN_HBI
-> +	 * and just enable the pixel store functionality.
-> +	 */
-> +	val = (4 << RDI_PIX_STORE_CFG0_MIN_HBI) | RDI_PIX_STORE_CFG0_EN;
-> +	writel(val, csid->base + CSID_RDI_PIX_STORE_CFG0(rdi));
-> +}
-> +
-> +static void __csid_configure_rdi_stream(struct csid_device *csid, u8 enable, u8 port, u8 vc)
-> +{
-> +	u32 val;
-> +	u8 lane_cnt = csid->phy.lane_cnt;
-> +
-> +	/* Source pads matching RDI channels on hardware.
-> +	 * E.g. Pad 1 -> RDI0, Pad 2 -> RDI1, etc.
-> +	 */
-> +	struct v4l2_mbus_framefmt *input_format = &csid->fmt[MSM_CSID_PAD_FIRST_SRC + port];
-> +	const struct csid_format_info *format = csid_get_fmt_entry(csid->res->formats->formats,
-> +								   csid->res->formats->nformats,
-> +								   input_format->code);
-> +
-> +	if (!lane_cnt)
-> +		lane_cnt = 4;
-> +
-> +	val = RDI_CFG0_TIMESTAMP_EN;
-> +	val |= RDI_CFG0_TIMESTAMP_STB_SEL;
-> +	val |= RDI_CFG0_RETIME_BS;
-> +
-> +	/* note: for non-RDI path, this should be format->decode_format */
-> +	val |= DECODE_FORMAT_PAYLOAD_ONLY << RDI_CFG0_DECODE_FORMAT;
-> +	val |= vc << RDI_CFG0_VC;
-> +	val |= format->data_type << RDI_CFG0_DT;
-> +	writel(val, csid->base + CSID_RDI_CFG0(port));
-> +
-> +	val = RDI_CFG1_PACKING_FORMAT_MIPI;
-> +	writel(val, csid->base + CSID_RDI_CFG1(port));
-> +
-> +	/* Configure pixel store using dedicated register in 1190 */
-> +	if (!csid_is_lite(csid))
-> +		__csid_configure_rdi_pix_store(csid, port);
-> +
-> +	val = 0;
-> +	writel(val, csid->base + CSID_RDI_CTRL(port));
-> +
-> +	val = readl(csid->base + CSID_RDI_CFG0(port));
-> +
-> +	if (enable)
-> +		val |= RDI_CFG0_EN;
-> +
-> +	writel(val, csid->base + CSID_RDI_CFG0(port));
-> +}
-> +
-> +static void csid_configure_stream(struct csid_device *csid, u8 enable)
-> +{
-> +	u8 i, k;
-> +
-> +	__csid_configure_rx(csid, &csid->phy);
-> +
-> +	for (i = 0; i < MSM_CSID_MAX_SRC_STREAMS_1190; i++) {
-> +		if (csid->phy.en_vc & BIT(i)) {
-> +			__csid_configure_rdi_stream(csid, enable, i, 0);
-> +			__csid_configure_rx_vc(csid, 0);
-> +
-> +			for (k = 0; k < CAMSS_INIT_BUF_COUNT; k++)
-> +				__csid_addr_update(csid, i);
-> +
-> +			__csid_reg_update(csid, i);
-> +
-> +			__csid_ctrl_rdi(csid, enable, i);
-> +		}
-> +	}
-> +}
-> +
-> +static int csid_configure_testgen_pattern(struct csid_device *csid, s32 val)
-> +{
-> +	return 0;
-> +}
-> +
-> +static void csid_subdev_reg_update(struct csid_device *csid, int port_id,
-> +				   bool clear)
-> +{
-> +	if (clear)
-> +		__csid_reg_update_clear(csid, port_id);
-> +	else
-> +		__csid_reg_update(csid, port_id);
-> +}
-> +
-> +static void csid_subdev_addr_update(struct csid_device *csid, int port_id,
-> +				    bool clear)
-> +{
-> +	if (clear)
-> +		__csid_addr_update_clear(csid, port_id);
-> +	else
-> +		__csid_addr_update(csid, port_id);
-> +}
-> +
-> +/**
-> + * csid_isr - CSID module interrupt service routine
-> + * @irq: Interrupt line
-> + * @dev: CSID device
-> + *
-> + * Return IRQ_HANDLED on success
-> + */
-> +static irqreturn_t csid_isr(int irq, void *dev)
-> +{
-> +	struct csid_device *csid = dev;
-> +	u32 val, buf_done_val;
-> +	u8 reset_done;
-> +	int i;
-> +
-> +	val = readl(csid->base + CSID_TOP_IRQ_STATUS);
-> +	writel(val, csid->base + CSID_TOP_IRQ_CLEAR);
-> +
-> +	reset_done = val & INFO_RST_DONE;
-> +
-> +	buf_done_val = readl(csid->base + CSID_BUF_DONE_IRQ_STATUS);
-> +	writel(buf_done_val, csid->base + CSID_BUF_DONE_IRQ_CLEAR);
-> +
-> +	for (i = 0; i < MSM_CSID_MAX_SRC_STREAMS_1190; i++) {
-> +		if (csid->phy.en_vc & BIT(i)) {
-> +			val = readl(csid->base + CSID_CSI2_RDIN_IRQ_STATUS(i));
-> +			writel(val, csid->base + CSID_CSI2_RDIN_IRQ_CLEAR(i));
-> +
-> +			if (val & INFO_RUP_DONE) {
-> +				__csid_addr_update_clear(csid, i);
-> +				__csid_reg_update_clear(csid, i);
-> +			}
-> +
-> +			if (buf_done_val & BIT(BUF_DONE_IRQ_STATUS_RDI_OFFSET + i))
-> +				camss_buf_done(csid->camss, csid_index(csid), i);
-> +		}
-> +	}
-> +
-> +	val = IRQ_CMD_CLEAR;
-> +	writel(val, csid->base + CSID_IRQ_CMD);
-> +
-> +	if (reset_done)
-> +		complete(&csid->reset_complete);
-> +
-> +	return IRQ_HANDLED;
-> +}
-> +
-> +/**
-> + * csid_reset - Trigger reset on CSID module and wait to complete
-> + * @csid: CSID device
-> + *
-> + * Return 0 on success or a negative error code otherwise
-> + */
-> +static int csid_reset(struct csid_device *csid)
-> +{
-> +	unsigned long time;
-> +	u32 val;
-> +	int i;
-> +
-> +	reinit_completion(&csid->reset_complete);
-> +
-> +	val = INFO_RST_DONE | BUF_DONE_IRQ_STATUS;
-> +	writel(val, csid->base + CSID_TOP_IRQ_CLEAR);
-> +	writel(val, csid->base + CSID_TOP_IRQ_MASK);
-> +
-> +	val = 0;
-> +	for (i = 0; i < MSM_CSID_MAX_SRC_STREAMS_1190; i++) {
-> +		if (csid->phy.en_vc & BIT(i)) {
-> +			/*
-> +			 * Only need to clear buf done IRQ status here,
-> +			 * RUP done IRQ status will be cleared once isr
-> +			 * strobe generated by CSID_RST_CMD
-> +			 */
-> +			val |= BIT(BUF_DONE_IRQ_STATUS_RDI_OFFSET + i);
-> +		}
-> +	}
-> +	writel(val, csid->base + CSID_BUF_DONE_IRQ_CLEAR);
-> +	writel(val, csid->base + CSID_BUF_DONE_IRQ_MASK);
-> +
-> +	/* Clear all IRQ status with CLEAR bits set */
-> +	val = IRQ_CMD_CLEAR;
-> +	writel(val, csid->base + CSID_IRQ_CMD);
-> +
-> +	val = RST_LOCATION | RST_MODE;
-> +	writel(val, csid->base + CSID_RST_CFG);
-> +
-> +	val = SELECT_HW_RST | SELECT_IRQ_RST;
-> +	writel(val, csid->base + CSID_RST_CMD);
-> +
-> +	time = wait_for_completion_timeout(&csid->reset_complete,
-> +					   msecs_to_jiffies(CSID_RESET_TIMEOUT_MS));
-> +
-> +	if (!time) {
-> +		dev_err(csid->camss->dev, "CSID reset timeout\n");
-> +		return -EIO;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static void csid_subdev_init(struct csid_device *csid)
-> +{
-> +	csid->testgen.nmodes = CSID_PAYLOAD_MODE_DISABLED;
-> +}
-> +
-> +const struct csid_hw_ops csid_ops_1190 = {
-> +	.configure_stream = csid_configure_stream,
-> +	.configure_testgen_pattern = csid_configure_testgen_pattern,
-> +	.hw_version = csid_hw_version,
-> +	.isr = csid_isr,
-> +	.reset = csid_reset,
-> +	.src_pad_code = csid_src_pad_code,
-> +	.subdev_init = csid_subdev_init,
-> +	.reg_update = csid_subdev_reg_update,
-> +	.addr_update = csid_subdev_addr_update,
-> +};
-> diff --git a/drivers/media/platform/qcom/camss/camss-csid.h b/drivers/media/platform/qcom/camss/camss-csid.h
-> index a0a4ec41e9264c285a4a510b4e903a7316da1f63..cf77d21ebf039ab65cf8814c40d2c8297728dc57 100644
-> --- a/drivers/media/platform/qcom/camss/camss-csid.h
-> +++ b/drivers/media/platform/qcom/camss/camss-csid.h
-> @@ -230,6 +230,7 @@ extern const struct csid_hw_ops csid_ops_4_7;
->   extern const struct csid_hw_ops csid_ops_340;
->   extern const struct csid_hw_ops csid_ops_680;
->   extern const struct csid_hw_ops csid_ops_1080;
-> +extern const struct csid_hw_ops csid_ops_1190;
->   extern const struct csid_hw_ops csid_ops_gen2;
->   extern const struct csid_hw_ops csid_ops_gen3;
->   
-> diff --git a/drivers/media/platform/qcom/camss/camss-vfe-1190.c b/drivers/media/platform/qcom/camss/camss-vfe-1190.c
-> new file mode 100644
-> index 0000000000000000000000000000000000000000..246519c2294b8d5021ebdd95e056f00d20897a0f
-> --- /dev/null
-> +++ b/drivers/media/platform/qcom/camss/camss-vfe-1190.c
-> @@ -0,0 +1,217 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * camss-vfe-1190.c
-> + *
-> + * Qualcomm MSM Camera Subsystem - VFE (Video Front End) Module 1190
-> + *
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + */
-> +#include <linux/interrupt.h>
-> +#include <linux/io.h>
-> +#include <linux/iopoll.h>
-> +
-> +#include "camss.h"
-> +#include "camss-vfe.h"
-> +
-> +/* VFE-1190 Bus Register Base Addresses */
-> +#define BUS_REG_BASE				(0x800)
-> +#define BUS_REG_OFFSET(n)			(0x1000 + (n) * 0x200)
-> +
-> +#define VFE_BUS_WM_CGC_OVERRIDE			(BUS_REG_BASE + 0x4)
-> +#define		WM_CGC_OVERRIDE_ALL			(0x7FFFFFF)
-> +
-> +#define VFE_BUS_WM_TEST_BUS_CTRL		(BUS_REG_BASE + 0x144)
-> +
-> +#define VFE_BUS_WM_CFG(n)			(BUS_REG_BASE + BUS_REG_OFFSET(n))
-> +#define		WM_CFG_EN				BIT(0)
-> +#define		WM_VIR_FRM_EN				BIT(1)
-> +#define		WM_CFG_MODE				BIT(16)
-> +#define VFE_BUS_WM_IMAGE_ADDR(n)		(BUS_REG_BASE + BUS_REG_OFFSET(n) + 0x4)
-> +#define VFE_BUS_WM_FRAME_INCR(n)		(BUS_REG_BASE + BUS_REG_OFFSET(n) + 0x8)
-> +#define VFE_BUS_WM_IMAGE_CFG_0(n)		(BUS_REG_BASE + BUS_REG_OFFSET(n) + 0xC)
-> +#define		WM_IMAGE_CFG_0_DEFAULT_WIDTH		(0xFFFF)
-> +#define VFE_BUS_WM_IMAGE_CFG_2(n)		(BUS_REG_BASE + BUS_REG_OFFSET(n) + 0x14)
-> +#define		WM_IMAGE_CFG_2_DEFAULT_STRIDE		(0xFFFF)
-> +#define VFE_BUS_WM_PACKER_CFG(n)		(BUS_REG_BASE + BUS_REG_OFFSET(n) + 0x18)
-> +
-> +#define VFE_BUS_WM_IRQ_SUBSAMPLE_PERIOD(n)	(BUS_REG_BASE + BUS_REG_OFFSET(n) + 0x30)
-> +#define VFE_BUS_WM_IRQ_SUBSAMPLE_PATTERN(n)	(BUS_REG_BASE + BUS_REG_OFFSET(n) + 0x34)
-> +
-> +/* VFE lite has no such registers */
-> +#define VFE_BUS_WM_FRAMEDROP_PERIOD(n)		(BUS_REG_BASE + BUS_REG_OFFSET(n) + 0x38)
-> +#define VFE_BUS_WM_FRAMEDROP_PATTERN(n)		(BUS_REG_BASE + BUS_REG_OFFSET(n) + 0x3C)
-> +
-> +#define VFE_BUS_WM_MMU_PREFETCH_CFG(n)		(BUS_REG_BASE + BUS_REG_OFFSET(n) + 0x64)
-> +#define VFE_BUS_WM_MMU_PREFETCH_MAX_OFFSET(n)	(BUS_REG_BASE + BUS_REG_OFFSET(n) + 0x68)
-> +
-> +/*
-> + * VFE 1190 write master client IDs
-> + *
-> + * VIDEO_FULL_Y			0
-> + * VIDEO_FULL_UV		1
-> + * VIDEO_DC4_Y			2
-> + * VIDEO_DC4_C			3
-> + * VIDEO_DC16_Y			4
-> + * VIDEO_DC16_C			5
-> + * FD_Y				6
-> + * FD_C				7
-> + * RAW_OUT			8
-> + * STATS_AEC_BG			9
-> + * STATS_AEC_BHIST		10
-> + * STATS_TINTLESS_BG		11
-> + * STATS_AWB_BG			12
-> + * STATS_AWB_BFW		13
-> + * STATS_AF_BHIST		14
-> + * STATS_ALSC_BG		15
-> + * STATS_FLICKER_BAYERRS	16
-> + * STATS_TMC_BHIST		17
-> + * PDAF_0			18
-> + * PDAF_1			19
-> + * PDAF_2			20
-> + * PDAF_3			21
-> + * PDAF_4			22
-> + * RDI0				23
-> + * RDI1				24
-> + * RDI2				25
-> + * RDI3				26
-> + * RDI4				27
-> + * C2PA Y			28
-> + * C2PA C			29
-> + *
-> + * VFE Lite 1190 write master client IDs
-> + *
-> + * RDI0			0
-> + * RDI1			1
-> + * RDI2			2
-> + * RDI3			3
-> + * GAMMA		4
-> + * STATES_BG		5
-> + */
-> +#define RDI_WM(n) ((vfe_is_lite(vfe) ? 0x0 : 0x17) + (n))
-> +
-> +static void vfe_wm_start(struct vfe_device *vfe, u8 wm, struct vfe_line *line)
-> +{
-> +	struct v4l2_pix_format_mplane *pix =
-> +		&line->video_out.active_fmt.fmt.pix_mp;
-> +
-> +	wm = RDI_WM(wm);
-> +
-> +	/* no clock gating at bus input */
-> +	writel(WM_CGC_OVERRIDE_ALL, vfe->base + VFE_BUS_WM_CGC_OVERRIDE);
-> +
-> +	writel(0x0, vfe->base + VFE_BUS_WM_TEST_BUS_CTRL);
-> +
-> +	writel(ALIGN(pix->plane_fmt[0].bytesperline, 16) * pix->height >> 8,
-> +	       vfe->base + VFE_BUS_WM_FRAME_INCR(wm));
-> +	writel((WM_IMAGE_CFG_0_DEFAULT_WIDTH & 0xFFFF),
-> +	       vfe->base + VFE_BUS_WM_IMAGE_CFG_0(wm));
-> +	writel(WM_IMAGE_CFG_2_DEFAULT_STRIDE,
-> +	       vfe->base + VFE_BUS_WM_IMAGE_CFG_2(wm));
-> +	writel(0, vfe->base + VFE_BUS_WM_PACKER_CFG(wm));
-> +
-> +	/* no dropped frames, one irq per frame */
-> +	if (!vfe_is_lite(vfe)) {
-> +		writel(0, vfe->base + VFE_BUS_WM_FRAMEDROP_PERIOD(wm));
-> +		writel(1, vfe->base + VFE_BUS_WM_FRAMEDROP_PATTERN(wm));
-> +	}
-> +
-> +	writel(0, vfe->base + VFE_BUS_WM_IRQ_SUBSAMPLE_PERIOD(wm));
-> +	writel(1, vfe->base + VFE_BUS_WM_IRQ_SUBSAMPLE_PATTERN(wm));
-> +
-> +	writel(1, vfe->base + VFE_BUS_WM_MMU_PREFETCH_CFG(wm));
-> +	writel(0xFFFFFFFF, vfe->base + VFE_BUS_WM_MMU_PREFETCH_MAX_OFFSET(wm));
-> +
-> +	writel(WM_CFG_EN | WM_CFG_MODE, vfe->base + VFE_BUS_WM_CFG(wm));
-> +}
-> +
-> +static void vfe_wm_stop(struct vfe_device *vfe, u8 wm)
-> +{
-> +	wm = RDI_WM(wm);
-> +	writel(0, vfe->base + VFE_BUS_WM_CFG(wm));
-> +}
-> +
-> +static void vfe_wm_update(struct vfe_device *vfe, u8 wm, u32 addr,
-> +			  struct vfe_line *line)
-> +{
-> +	wm = RDI_WM(wm);
-> +	writel(addr >> 8, vfe->base + VFE_BUS_WM_IMAGE_ADDR(wm));
-> +
-> +	dev_dbg(vfe->camss->dev, "wm:%d, image buf addr:0x%x\n", wm, addr);
-> +}
-> +
-> +static void vfe_reg_update(struct vfe_device *vfe, enum vfe_line_id line_id)
-> +{
-> +	int port_id = line_id;
-> +
-> +	camss_reg_update(vfe->camss, vfe->id, port_id, false);
-> +}
-> +
-> +static inline void vfe_reg_update_clear(struct vfe_device *vfe,
-> +					enum vfe_line_id line_id)
-> +{
-> +	int port_id = line_id;
-> +
-> +	camss_reg_update(vfe->camss, vfe->id, port_id, true);
-> +}
-> +
-> +static void vfe_addr_update(struct vfe_device *vfe, enum vfe_line_id line_id)
-> +{
-> +	int port_id = line_id;
-> +
-> +	camss_addr_update(vfe->camss, vfe->id, port_id, false);
-> +}
-> +
-> +static inline void vfe_addr_update_clear(struct vfe_device *vfe,
-> +					 enum vfe_line_id line_id)
-> +{
-> +	int port_id = line_id;
-> +
-> +	camss_addr_update(vfe->camss, vfe->id, port_id, true);
-> +}
-> +
-> +static const struct camss_video_ops vfe_video_ops_1190 = {
-> +	.queue_buffer = vfe_queue_buffer_v2,
-> +	.flush_buffers = vfe_flush_buffers,
-> +};
-> +
-> +static void vfe_subdev_init(struct device *dev, struct vfe_device *vfe)
-> +{
-> +	vfe->video_ops = vfe_video_ops_1190;
-> +}
-> +
-> +static void vfe_global_reset(struct vfe_device *vfe)
-> +{
-> +	vfe_isr_reset_ack(vfe);
-> +}
-> +
-> +static irqreturn_t vfe_isr(int irq, void *dev)
-> +{
-> +	/* nop */
-> +	return IRQ_HANDLED;
-> +}
-> +
-> +static int vfe_halt(struct vfe_device *vfe)
-> +{
-> +	/* rely on vfe_disable_output() to stop the VFE */
-> +	return 0;
-> +}
-> +
-> +const struct vfe_hw_ops vfe_ops_1190 = {
-> +	.addr_update = vfe_addr_update,
-> +	.addr_update_clear = vfe_addr_update_clear,
-> +	.global_reset = vfe_global_reset,
-> +	.hw_version = vfe_hw_version,
-> +	.isr = vfe_isr,
-> +	.pm_domain_off = vfe_pm_domain_off,
-> +	.pm_domain_on = vfe_pm_domain_on,
-> +	.reg_update = vfe_reg_update,
-> +	.reg_update_clear = vfe_reg_update_clear,
-> +	.subdev_init = vfe_subdev_init,
-> +	.vfe_disable = vfe_disable,
-> +	.vfe_enable = vfe_enable_v2,
-> +	.vfe_halt = vfe_halt,
-> +	.vfe_wm_start = vfe_wm_start,
-> +	.vfe_wm_stop = vfe_wm_stop,
-> +	.vfe_buf_done = vfe_buf_done,
-> +	.vfe_wm_update = vfe_wm_update,
-> +};
-> diff --git a/drivers/media/platform/qcom/camss/camss-vfe.c b/drivers/media/platform/qcom/camss/camss-vfe.c
-> index 3225174c063eb1b351d00d6f369c0c5c80a0b587..4bb6f4515071a2c87a169631db8d9df63cad99ba 100644
-> --- a/drivers/media/platform/qcom/camss/camss-vfe.c
-> +++ b/drivers/media/platform/qcom/camss/camss-vfe.c
-> @@ -2048,6 +2048,7 @@ static int vfe_bpl_align_rdi(struct vfe_device *vfe)
->   	case CAMSS_8550:
->   	case CAMSS_8650:
->   	case CAMSS_8775P:
-> +	case CAMSS_HAWI:
->   	case CAMSS_KAANAPALI:
->   	case CAMSS_X1E80100:
->   	case CAMSS_X1P42100:
-> diff --git a/drivers/media/platform/qcom/camss/camss-vfe.h b/drivers/media/platform/qcom/camss/camss-vfe.h
-> index c37526caf9a6fc052c3f4ab4215e635167f6da95..d102bf4fa4d67607faef81aa49a91a777283f732 100644
-> --- a/drivers/media/platform/qcom/camss/camss-vfe.h
-> +++ b/drivers/media/platform/qcom/camss/camss-vfe.h
-> @@ -253,6 +253,7 @@ extern const struct vfe_hw_ops vfe_ops_340;
->   extern const struct vfe_hw_ops vfe_ops_480;
->   extern const struct vfe_hw_ops vfe_ops_680;
->   extern const struct vfe_hw_ops vfe_ops_1080;
-> +extern const struct vfe_hw_ops vfe_ops_1190;
->   extern const struct vfe_hw_ops vfe_ops_gen3;
->   
->   int vfe_get(struct vfe_device *vfe);
-> diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
-> index 3a5b7c665d3a913e06489e985348b38af97c2f39..e63d9aacdd2113673a0fcf3fec0af34bbe4b4e65 100644
-> --- a/drivers/media/platform/qcom/camss/camss.c
-> +++ b/drivers/media/platform/qcom/camss/camss.c
-> @@ -4529,6 +4529,223 @@ static const struct resources_icc icc_res_sa8775p[] = {
->   	},
->   };
->   
-> +static const struct camss_subdev_resources vfe_res_hawi[] = {
-> +	/* VFE0 - TFE Full */
-> +	{
-> +		.clock = { "vfe0_fast_ahb", "vfe0", "cpas_vfe0",
-> +			   "camnoc_rt_axi", "camnoc_nrt_axi", "qdss_debug_xo",
-> +			   "cpas_mnoc_hf", "cpas_mnoc_sf" },
-> +		.clock_rate = { { 0 },
-> +				{ 238200000, 397000000, 440000000, 480000000,
-> +				  630000000, 750000000, 833000000 },
-> +				{ 0 },
-> +				{ 171428571, 240000000, 300000000, 400000000,
-> +				  480000000, 600000000 },
-> +				{ 0 },
-> +				{ 0 },
-> +				{ 0 },
-> +				{ 0 } },
-> +		.reg = { "vfe0" },
-> +		.interrupt = { "vfe0" },
-> +		.vfe = {
-> +			.line_num = 3,
-> +			.has_pd = true,
-> +			.pd_name = "ife0",
-> +			.hw_ops = &vfe_ops_1190,
-> +			.formats_rdi = &vfe_formats_rdi_845,
-> +			.formats_pix = &vfe_formats_pix_845
-> +		}
-> +	},
-> +	/* VFE1 - TFE Full */
-> +	{
-> +		.clock = { "vfe1_fast_ahb", "vfe1", "cpas_vfe1",
-> +			   "camnoc_rt_axi", "camnoc_nrt_axi", "qdss_debug_xo",
-> +			   "cpas_mnoc_hf", "cpas_mnoc_sf" },
-> +		.clock_rate = { { 0 },
-> +				{ 238200000, 397000000, 440000000, 480000000,
-> +				  630000000, 750000000, 833000000 },
-> +				{ 0 },
-> +				{ 171428571, 240000000, 300000000, 400000000,
-> +				  480000000, 600000000 },
-> +				{ 0 },
-> +				{ 0 },
-> +				{ 0 },
-> +				{ 0 } },
-> +		.reg = { "vfe1" },
-> +		.interrupt = { "vfe1" },
-> +		.vfe = {
-> +			.line_num = 3,
-> +			.has_pd = true,
-> +			.pd_name = "ife1",
-> +			.hw_ops = &vfe_ops_1190,
-> +			.formats_rdi = &vfe_formats_rdi_845,
-> +			.formats_pix = &vfe_formats_pix_845
-> +		}
-> +	},
-> +	/* VFE2 - TFE Full */
-> +	{
-> +		.clock = { "vfe2_fast_ahb", "vfe2", "cpas_vfe2",
-> +			   "camnoc_rt_axi", "camnoc_nrt_axi", "qdss_debug_xo",
-> +			   "cpas_mnoc_hf", "cpas_mnoc_sf" },
-> +		.clock_rate = { { 0 },
-> +				{ 238200000, 397000000, 440000000, 480000000,
-> +				  630000000, 750000000, 833000000 },
-> +				{ 0 },
-> +				{ 171428571, 240000000, 300000000, 400000000,
-> +				  480000000, 600000000 },
-> +				{ 0 },
-> +				{ 0 },
-> +				{ 0 },
-> +				{ 0 } },
-> +		.reg = { "vfe2" },
-> +		.interrupt = { "vfe2" },
-> +		.vfe = {
-> +			.line_num = 3,
-> +			.has_pd = true,
-> +			.pd_name = "ife2",
-> +			.hw_ops = &vfe_ops_1190,
-> +			.formats_rdi = &vfe_formats_rdi_845,
-> +			.formats_pix = &vfe_formats_pix_845
-> +		}
-> +	},
-> +	/* VFE3 - IFE Lite */
-> +	{
-> +		.clock = { "vfe_lite_ahb", "vfe_lite", "cpas_vfe_lite",
-> +			   "camnoc_rt_axi", "camnoc_nrt_axi", "qdss_debug_xo",
-> +			   "cpas_mnoc_hf", "cpas_mnoc_sf" },
-> +		.clock_rate = { { 0 },
-> +				{ 200000000, 400000000, 480000000 },
-> +				{ 0 },
-> +				{ 171428571, 240000000, 300000000, 400000000,
-> +				  480000000, 600000000 },
-> +				{ 0 },
-> +				{ 0 },
-> +				{ 0 },
-> +				{ 0 } },
-> +		.reg = { "vfe_lite0" },
-> +		.interrupt = { "vfe_lite0" },
-> +		.vfe = {
-> +			.line_num = 3,
-> +			.is_lite = true,
-> +			.hw_ops = &vfe_ops_1190,
-> +			.formats_rdi = &vfe_formats_rdi_845,
-> +			.formats_pix = &vfe_formats_pix_845
-> +		}
-> +	},
-> +	/* VFE4 - IFE Lite */
-> +	{
-> +		.clock = { "vfe_lite_ahb", "vfe_lite", "cpas_vfe_lite",
-> +			   "camnoc_rt_axi", "camnoc_nrt_axi", "qdss_debug_xo",
-> +			   "cpas_mnoc_hf", "cpas_mnoc_sf" },
-> +		.clock_rate = { { 0 },
-> +				{ 200000000, 400000000, 480000000 },
-> +				{ 0 },
-> +				{ 171428571, 240000000, 300000000, 400000000,
-> +				  480000000, 600000000 },
-> +				{ 0 },
-> +				{ 0 },
-> +				{ 0 },
-> +				{ 0 } },
-> +		.reg = { "vfe_lite1" },
-> +		.interrupt = { "vfe_lite1" },
-> +		.vfe = {
-> +			.line_num = 3,
-> +			.is_lite = true,
-> +			.hw_ops = &vfe_ops_1190,
-> +			.formats_rdi = &vfe_formats_rdi_845,
-> +			.formats_pix = &vfe_formats_pix_845
-> +		}
-> +	},
-> +};
-> +
-> +static const struct camss_subdev_resources csid_res_hawi[] = {
-> +	/* CSID0 */
-> +	{
-> +		.clock = { "csid", "csiphy_rx" },
-> +		.clock_rate = { { 200000000, 300000000, 480000000 },
-> +				{ 200000000, 300000000, 480000000 } },
-Just realized in a different context, we don't seem to be really scaling 
-this clock in camss-csid.c. It only does for specific clock names 
-("csi0"–"csi3").
-Also, once we fix that, we may need to handle the shared nature of the 
-CSID clock using the changes similar to what have been done in
-https://lore.kernel.org/all/20261028132403.3505037-5-atanas.filipov@oss.qualcomm.com/
-This is a pre-existing issue on other chipsets with the "csid" clock 
-name, not introduced here. Not blocking, but worth a follow-up fix.
-> +		.reg = { "csid0" },
-> +		.interrupt = { "csid0" },
-> +		.csid = {
-> +			.id = 0,
-> +			.parent_dev_ops = &vfe_parent_dev_ops,
-> +			.hw_ops = &csid_ops_1190,
-> +			.formats = &csid_formats_gen2
-> +		}
-> +	},
-> +	/* CSID1 */
-> +	{
-> +		.clock = { "csid", "csiphy_rx" },
-> +		.clock_rate = { { 200000000, 300000000, 480000000 },
-> +				{ 200000000, 300000000, 480000000 } },
-> +		.reg = { "csid1" },
-> +		.interrupt = { "csid1" },
-> +		.csid = {
-> +			.id = 1,
-> +			.parent_dev_ops = &vfe_parent_dev_ops,
-> +			.hw_ops = &csid_ops_1190,
-> +			.formats = &csid_formats_gen2
-> +		}
-> +	},
-> +	/* CSID2 */
-> +	{
-> +		.clock = { "csid", "csiphy_rx" },
-> +		.clock_rate = { { 200000000, 300000000, 480000000 },
-> +				{ 200000000, 300000000, 480000000 } },
-> +		.reg = { "csid2" },
-> +		.interrupt = { "csid2" },
-> +		.csid = {
-> +			.id = 2,
-> +			.parent_dev_ops = &vfe_parent_dev_ops,
-> +			.hw_ops = &csid_ops_1190,
-> +			.formats = &csid_formats_gen2
-> +		}
-> +	},
-> +	/* CSID_LITE0 */
-> +	{
-> +		.clock = { "vfe_lite_csid", "vfe_lite_cphy_rx" },
-> +		.clock_rate = { { 200000000, 300000000, 480000000 },
-> +				{ 200000000, 300000000, 480000000 } },
-> +		.reg = { "csid_lite0" },
-> +		.interrupt = { "csid_lite0" },
-> +		.csid = {
-> +			.id = 3,
-> +			.is_lite = true,
-> +			.parent_dev_ops = &vfe_parent_dev_ops,
-> +			.hw_ops = &csid_ops_1190,
-> +			.formats = &csid_formats_gen2
-> +		}
-> +	},
-> +	/* CSID_LITE1 */
-> +	{
-> +		.clock = { "vfe_lite_csid", "vfe_lite_cphy_rx" },
-> +		.clock_rate = { { 200000000, 300000000, 480000000 },
-> +				{ 200000000, 300000000, 480000000 } },
-> +		.reg = { "csid_lite1" },
-> +		.interrupt = { "csid_lite1" },
-> +		.csid = {
-> +			.id = 4,
-> +			.is_lite = true,
-> +			.parent_dev_ops = &vfe_parent_dev_ops,
-> +			.hw_ops = &csid_ops_1190,
-> +			.formats = &csid_formats_gen2
-> +		}
-> +	}
-> +};
-> +
-> +static const struct resources_icc icc_res_hawi[] = {
-> +	{
-> +		.name = "ahb",
-> +		.icc_bw_tbl.avg = 38400,
-> +		.icc_bw_tbl.peak = 76800,
-> +	},
-> +	{
-> +		.name = "hf_mnoc",
-> +		.icc_bw_tbl.avg = 2097152,
-> +		.icc_bw_tbl.peak = 2097152,
-> +	},
-> +};
-> +
->   static const struct camss_subdev_resources csiphy_res_x1e80100[] = {
->   	/* CSIPHY0 */
->   	{
-> @@ -6403,6 +6620,21 @@ static const struct camss_resources sm8650_resources = {
->   	.vfe_num = ARRAY_SIZE(vfe_res_sm8650),
->   };
->   
-> +static const struct camss_resources hawi_resources = {
-> +	.version = CAMSS_HAWI,
-> +	.pd_name = "top",
-> +	.pm_clks = { "cpas_fast_ahb", "cpas_ahb", "gcc_axi_hf" },
-> +	.tpg_res = tpg_res_8775p,
-> +	.csid_res = csid_res_hawi,
-> +	.vfe_res = vfe_res_hawi,
-> +	.icc_res = icc_res_hawi,
-> +	.icc_path_num = ARRAY_SIZE(icc_res_hawi),
-> +	.csiphy_num = 6,
-> +	.tpg_num = ARRAY_SIZE(tpg_res_8775p),
-> +	.csid_num = ARRAY_SIZE(csid_res_hawi),
-> +	.vfe_num = ARRAY_SIZE(vfe_res_hawi),
-> +};
-> +
->   static const struct camss_resources x1e80100_resources = {
->   	.version = CAMSS_X1E80100,
->   	.pd_name = "top",
-> @@ -6436,6 +6668,7 @@ static const struct camss_resources x1p42100_resources = {
->   };
->   
->   static const struct of_device_id camss_dt_match[] = {
-> +	{ .compatible = "qcom,hawi-camss", .data = &hawi_resources },
->   	{ .compatible = "qcom,kaanapali-camss", .data = &kaanapali_resources },
->   	{ .compatible = "qcom,msm8916-camss", .data = &msm8916_resources },
->   	{ .compatible = "qcom,msm8939-camss", .data = &msm8939_resources },
-> diff --git a/drivers/media/platform/qcom/camss/camss.h b/drivers/media/platform/qcom/camss/camss.h
-> index 734023839abe9ec6a89b1a5c2a0bd5e545846c0e..97373d6103d0a50fc435df2f53190bd8b4b8d31a 100644
-> --- a/drivers/media/platform/qcom/camss/camss.h
-> +++ b/drivers/media/platform/qcom/camss/camss.h
-> @@ -97,6 +97,7 @@ enum camss_version {
->   	CAMSS_8550,
->   	CAMSS_8650,
->   	CAMSS_8775P,
-> +	CAMSS_HAWI,
->   	CAMSS_KAANAPALI,
->   	CAMSS_X1E80100,
->   	CAMSS_X1P42100,
-> 
-
+> Best regards,
 Thanks,
 Vijay.
