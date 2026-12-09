@@ -1,65 +1,43 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796786646;
-	b=YWIRE6VXFCtwz2BveKOFGpU6Z/r5hNGk30elD3EKcizvJz3/j+w+h23VRrbY5g1vsQcK
-	 WnFNv5Z8ebdOlZK1TSW8gGow/hx+u/ZXwGjmo38TvSO6PWhMzDN1+QmsuCGP9xjc2i8SW
-	 0mIaIOtVbpIKQlMF4FrGHaOkTxSrHRn0i4YabJkl38EOH43ntUH+5Nl8B17EqlqrF3r7j
-	 ZVCJRhhI41+ma7Qf5Qo2jEud3NBb7hM/o3LUngeWoA2YRZy3KwrRGbLVhjLd8UlZhCyUJ
-	 TkDH+aiAywJvCbuXjiqWvSdeEU8D2DMGPn8ELBWOXB6xhRCD57GasaOliq3GynyZhNA==
+	t=1796787332;
+	b=YCQYmq3MZ3AOQcFojEnoqr/XVOFH8uUPW4KbFP+gJF6mtKa8euIjTXpVmFoyPFXBqTor
+	 VdiBZ8KdgHDaK9WeblN1rMOn8Az7reUKPB10jvQ2HU4hcih5sT9n5ZgLaQVVNKQ1l+ols
+	 SuI0v2dipa53W9B5oYcpgbnPja2nCFRZtkFW/xp9vmf2fgdF5ZCuOL7ffeUoE2nvBYqQY
+	 2jxXkCVNePWe9L1S4aGxJqQ11oseCKEyBuByTSyrwhrWEqskFRZ7LAVuxMfRgISGjePmQ
+	 nH2nOYb7niLKnrXGehM2oszJsQlfVUUGOpoKodpIfy1okUlCi/uxTsrp8GUU4vBxo0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796786646;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Z+3Mv9oEwvZWt/2Aq+G+IABAExtzPuPbip7Ns+q9ZPw=;
-	b=FooRUjBvthyRKLmJFGC1PI3gz3efX0fw0PEFGdhng2EWCeuD9dEsCxLDSeWrjBo08nYS
-	 E+BIps+y4xA8rj3Q/T+s6EY8V31uNZHl20lIt3NUzR8Zh4hudrE4zmMVppcQkWbZiPKCH
-	 vK0l9nIpEbQY6zbqu1uZrEacD4ppE5VsKdkGH4KUAv6gSFcY+bBVtzXTjmDOXnEW9Og+f
-	 Hb2FQgjsWxxWDhlcq2UFFGwZ0ixe1llJhCmoO57jbPSZqPstFu/V4ZE9ZW/MHDYjPrRzb
-	 3lBg3wI3BUwkyR88Xuy5dknspbd3z2l2wCimHqpd1cNEPVCQmhuFM7sPw7pT6Vi1VMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796787332;
+	h=DMARC-Filter:Received:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=rvZqZEDQCKeG/pg12z7sIeK7ohsgOvhISkUekw/ywR4=;
+	b=djv6iC3SnixFPcUh7expDobzMRm3RFrhIreU/OkXp771dSPLeMGesYl+Ws6xjSi242Ap
+	 DfbFPSfn43wNxDweKnVAf91y0QXUlyJ3RHtnysPKCAt6MifWyt/6CyD2T27X3ZMe+LMCK
+	 Oq6FQPzGLyeNdGcfLLA92wZ4AN8Cf4z5uDsh/s8gF5gmuQZ/lmtzXKdvYZcl2ll/vPdeZ
+	 3JDW5usXQlfhUuaMYq/a+2O4NXfSoZhocsZbThT6RFgpDe2zb8q+ejybY9QvqJ1G3DYFv
+	 V1BpV3c7t0zyCLnjiuW8epb8SRvJtmOdh8GuFR2sCBKDEXGYN3G+oeI2EKeZQwf1aUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b="SqC/XM89";
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 28B3B606A31D;
-	Wed,  9 Dec 2026 03:24:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28B3B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=TLwyfoRs;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 746B5606A320;
+	Wed,  9 Dec 2026 03:35:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 746B5606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=SqC/XM89
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=Z+3Mv9oEwvZWt/2Aq+G+I
-	ABAExtzPuPbip7Ns+q9ZPw=; b=SqC/XM89C9OgJsSdvR4zkMUKrqIckPxbRJ4Ss
-	pLTyt0eFJmlAcEeOXLqW+WMegTBTOLj8g3Gjfa73wdB7PLGG3BPUNDIIeSzk6fVd
-	GlLYDAPgTEh39PK1m/+v1cWcCxprkBwckzHFwEDgWjEH2Dv/wJ3XO863xwXzW+Wm
-	yTKlSY=
-Received: from [127.0.1.1] (unknown [114.214.183.134])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgBXzTHGyRhrO4xBAQ--.149S2;
-	Wed, 09 Dec 2026 11:23:50 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: Marcel Holtmann <marcel@holtmann.org>,
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
- linux-bluetooth@vger.kernel.org, Bartosz Golaszewski <brgl@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] Bluetooth: hci_qca: add WCN7861
-Date: Wed, 09 Dec 2026 11:23:50 +0800
-Message-ID: <179678663006.2882865.11928220831810406634@mail.ustc.edu.cn>
-In-Reply-To:
- <CAFEp6-20w7jL2tsL26Z9712vHJoWeCMZMB44PZBbJ2Zu_=pTyQ@mail.gmail.com>
-References: <20261205015945.1695359-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261205015945.1695359-3-xiaqinghuan@mail.ustc.edu.cn>
- <CAFEp6-20w7jL2tsL26Z9712vHJoWeCMZMB44PZBbJ2Zu_=pTyQ@mail.gmail.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=TLwyfoRs
+Received: from smtpclient.apple (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 703db0ac5;
+	Wed, 9 Dec 2026 11:35:26 +0800 (GMT+08:00)
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -68,39 +46,151 @@ List-Subscribe: <mailto:linux-arm-msm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-CM-TRANSID:3pYKCgBXzTHGyRhrO4xBAQ--.149S2
-X-Coremail-Antispam: 1UD129KBjvdXoW7Jr4DXF15KF1UGFW3JFW8Zwb_yoW3Awb_ua
-	n8uwnxCw4UGF43Ja17Kr1Sgr47KayrWryUXrWrZr42yrWFgw1qgFWvkFy3Jr48JrW8Zasr
-	W3s8tF10k3429jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUbsxYjsxI4VWxJwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
-	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
-	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0
-	cI8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
-	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMc
-	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY
-	1x0262kKe7AKxVWUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8Jw
-	C20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAF
-	wI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjx
-	v20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2
-	jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0x
-	ZFpf9x07j1rWrUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREPB2sXQaNxMAAys1
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH v3] media: venus: vdec: set drvdata before
+ video_register_device()
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <6165e9cb-413e-426d-8bf0-f784a6423807@linaro.org>
+Date: Wed, 9 Dec 2026 11:35:14 +0800
+Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ linux-media@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <0AD3852C-EABE-4097-9AB9-9ECF7492D89F@stu.pku.edu.cn>
+References: <YraVAWAyfTibuxduCNHcDez5cUyaW1cYFcRq5LYn3dT1CsO22Xy9w56hWha09J_z-jiyqlrqs9thxSUC2d2Rcg==@protonmail.internalid>
+ <DA098E51-D50F-460F-ADDE-C29278385775@stu.pku.edu.cn>
+ <919d351e-400b-49c3-8bc9-c429840ebec9@kernel.org>
+ <rVdGrrhRcuWwbsok_iafHu3QCY9QBgy0MZExeF3HGfc8uLGYHAlm8hlSJKIp1k0z1fAVS_z43IBBzuOZnz0hVA==@protonmail.internalid>
+ <F6C9AFEB-4A21-425E-A809-B85FA636EE22@stu.pku.edu.cn>
+ <6165e9cb-413e-426d-8bf0-f784a6423807@linaro.org>
+To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa258decd2503a1kunm759f164e285e5
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGEhKVhhMQhpKSR0ZHkNMGVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
+	VKS0tVSkJLQlkG
+DKIM-Signature: a=rsa-sha256;
+	b=TLwyfoRs/UkvxO7Hjo98eSe+la/f5uKJnEmHXJms0rRjHLh9HuAJwhax1OY4G9ZvYU0GSFYAQveFUMMG19LDh4QTkIK6wkvlUQmrM9+B1g0s7HeaW85NbT4zbAO4qKv6YFG0M19x2PzSIGk7jsGNl+oRw4JywjlPeZgeqYxVQxs=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=rvZqZEDQCKeG/pg12z7sIeK7ohsgOvhISkUekw/ywR4=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi Loic,
+vdec_probe() registers the video device before it stores anything the
+open path needs: video_register_device() is at
+drivers/media/platform/qcom/venus/vdec.c:1812, while the core->vdev_dec
+/ core->dev_dec stores (:1816-1817) and video_set_drvdata() (:1819) come
+after it (master 292ac9b693fa).
 
-You are right -- v5 does exactly that:
-- the driver patch is gone, and the binding lists WCN7861 as a pair with
-  WCN7850 as fallback: compatible = "qcom,wcn7861-bt", "qcom,wcn7850-bt".
-  The driver reaches WCN7850 through the fallback, and the image names
-  come from firmware-name.
-- WCN7861 stays first only because it names the part: firmware images and
-  PMU rails are board-specific, so the name keeps a future board from
-  loading WCN7850 blobs. Against unmodified upstream schemas the bare
-  string matches no schema; with the pair our board DTS validates cleanly.
-- Do you agree with dropping the WCN7861 entry from the driver in v5, or
-  would you rather keep a single entry? Both are fine on our side.
+Once video_register_device() has returned, the new /dev/videoN node can
+be opened and vdec_open() runs with video_drvdata(file) still NULL
+(:1682).  It stores that NULL in inst->core (:1697), and the first
+dereference is in vdec_inst_init() (:1715): frame_width_min() reads
+core->codecs_count of the NULL pointer via get_cap()
+(drivers/media/platform/qcom/venus/hfi_parser.h:22) and
+venus_caps_by_codec() (drivers/media/platform/qcom/venus/core.h:582).
 
-Drafted with an LLM assistant; I verified every claim, decisions mine.
+Trace from a v7.3 KASAN test kernel with an unmodified venus_dec module
+built from the same source.  The open() came from a second CPU while the
+probe thread was held for 3 s right after __video_register_device() by a
+kretprobe test module:
+
+ BUG: KASAN: user-memory-access in vdec_open+0x2e2/0x960 [venus_dec]
+ Read of size 4 at addr 0000000000007820 by task cat/88
+ CPU: 1 UID: 0 PID: 88 Comm: cat Tainted: G        W  O        7.3.0 #1 =
+PREEMPT(lazy)
+ Call Trace:
+  <TASK>
+  vdec_open+0x2e2/0x960 [venus_dec]
+  v4l2_open+0x11a/0x250
+  chrdev_open+0x159/0x370
+  do_dentry_open+0x253/0x850
+  vfs_open+0x5a/0x1b0
+  path_openat+0x96d/0xe40
+  do_file_open+0x17c/0x2a0
+  do_sys_openat2+0xbe/0x160
+  __x64_sys_openat+0xd0/0x140
+  </TASK>
+ BUG: unable to handle page fault for address: 0000000000007820
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+
+0x7820 is the offset of codecs_count in struct venus_core on this build;
+it lies below the user address limit, which is why KASAN labels the read
+a user-memory access.  The page fault and the Oops shown right after are
+what a kernel without KASAN prints for the same read; the opening task
+is killed either way.
+
+Move all three stores above video_register_device(): video_set_drvdata()
+so that an open() always finds the venus_core, and the core->vdev_dec /
+core->dev_dec stores because the same window reaches them as well =E2=80=94=
+
+vdec_open() passes core->vdev_dec to v4l2_fh_init() (:1739), whose read
+of vdev->ctrl_handler (drivers/media/v4l2-core/v4l2-fh.c:25) still
+faults if only the drvdata store is moved.
+
+Fixes: 7472c1c69138 ("[media] media: venus: vdec: add video decoder =
+files")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+---
+ drivers/media/platform/qcom/venus/vdec.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+venus_core and venus_dec modules built out of tree from an unmodified
+v7.3 source: an open() of /dev/video0 from a second CPU while the probe
+thread was held for 3 s right after __video_register_device() by a
+kretprobe test module produced the report above in 3/3 runs.  With this
+patch applied the same test gave no KASAN report or Oops in 1/1 run, the
+open() in the window returned and the probe resumed normally after the
+hold.  A minimal variant that moved only video_set_drvdata() was also
+tested and still crashed in v4l2_fh_init() in the same window.  The
+module builds with this patch and checkpatch --strict is clean.  The
+probe order is the same on master 292ac9b693fa, where the patch applies.
+
+A reproducer is available privately on request.
+
+Changes in v2:
+- Add the Signed-off-by line that was missing in v1.  No functional
+  change.
+
+Changes in v3:
+- Drop the reset of core->vdev_dec / core->dev_dec in the error path of
+  vdec_probe(), as noted by Bryan O'Donoghue.  No functional change.
+
+Link: =
+https://lore.kernel.org/r/F6C9AFEB-4A21-425E-A809-B85FA636EE22@stu.pku.edu=
+.cn
+
+diff --git a/drivers/media/platform/qcom/venus/vdec.c =
+b/drivers/media/platform/qcom/venus/vdec.c
+index 6a43ea191da1..0b51b633b5ab 100644
+--- a/drivers/media/platform/qcom/venus/vdec.c
++++ b/drivers/media/platform/qcom/venus/vdec.c
+@@ -1808,15 +1808,14 @@ static int vdec_probe(struct platform_device =
+*pdev)
+ 	vdev->vfl_dir =3D VFL_DIR_M2M;
+ 	vdev->v4l2_dev =3D &core->v4l2_dev;
+ 	vdev->device_caps =3D V4L2_CAP_VIDEO_M2M_MPLANE | =
+V4L2_CAP_STREAMING;
++	video_set_drvdata(vdev, core);
++	core->vdev_dec =3D vdev;
++	core->dev_dec =3D dev;
+=20
+ 	ret =3D video_register_device(vdev, VFL_TYPE_VIDEO, -1);
+ 	if (ret)
+ 		goto err_vdev_release;
+=20
+-	core->vdev_dec =3D vdev;
+-	core->dev_dec =3D dev;
+-
+-	video_set_drvdata(vdev, core);
+ 	pm_runtime_set_autosuspend_delay(dev, 2000);
+ 	pm_runtime_use_autosuspend(dev);
+ 	pm_runtime_enable(dev);
 
