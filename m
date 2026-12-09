@@ -1,118 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.228.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796838202;
-	b=skYddXUu2JtiUF+8CE6ej68QS9kIEVGGNgdN2LzTyQKH+ADOazrH0tFu4VIfV+VpAwB7
-	 JPbHB6EKR3px2NWcc00hPu/PoAakVoymOM1jrQo4OYfWxKWVPOy9cBW63iof4W7L+SuTy
-	 Omo4V94y4QTgJ9bY6m36RaR+iSUjsMux7p/zhrTPdp+1nkKLNn9HyIqmSHoDbgMBXrW32
-	 59UgCtsqR7Ns6pebm8VMAdv5Y5BkAgIcrj7xcyPXPpUlxSNgCD2AWUFqabRleUPTdCyOf
-	 ulu6Lbi0kuUZCgrFpPILf1SrGjJmBfIDxRACEq6LW4Nk7STmkrdEeBY4fF5v9oJZviw==
+	t=1796838883;
+	b=eu80uSZPHvBLQ9d0ceNEmVOHKl6MzXJw2SXbEYtC7aqdT5DSeEqEoROjFAiZwo37NNJm
+	 gtcaT4DELcpHqY/0csLocQyYgRH7gA8gsomFk2zG+Ah2eGhshZmvmSK45T/1a+1RZKUBX
+	 wTF3CJhOOMv+z2bYRBpObdlZY7IdB4Ea5BAPqPNRl+zD+r4bqJFwK+edamtaQWXiHclKq
+	 ptbBPxqFRs/CZ7kksK0TLhfVOVko0WtSIQ/Ygzh8ea3B7fJNN007AeZx/REWr9OZzYRgg
+	 cGKx/2tWM2M1UXySgCN3LCN41aoaqXGdIE5AvoMSTwAp2JUV1DdANhfqjeHj6LY7/Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796838202;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=CYe8qds3q5PlhXw9z0nHylWCLUvA66Ac4AMHO+Z6sG4=;
-	b=QjBJ7G91u4SYeJgpYsn8J9FtaojoppKCW4L7ceq21knQIen7Kg8/Z+bawqIVUe7hvt20
-	 lzneWCq39tI5m93AnWYmNLqweRdvv1LD/hcKf5YPzLkqoLQdyAphrRjW2Ld8YbJ5xudGL
-	 HuSeOWdJ+2i0yevKp5+laLdKTSo7lOUBTCaiB+9RZAcxJ0lE0KUF9FBadM6ww0gVHyub9
-	 1DfF1uX7Mp50F0oFwSR5/ucajxe2vJULYAOgDsYTc9iRO0g+PUVUy8UCGeb+CrqnoNPuu
-	 gth98bxM2mv5UXupHuGFSTD/sUecMPp4PLYXX7hyCUq7PeEP/fZI2d++0OFKUVu4XMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796838883;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=GwFCB300W2ShpQxeDpfmjKKDNjN0WJr2FDQtaDJbLrY=;
+	b=NsSU7SqZPEJV5GIkdMl592Adv7nHVmrFrtb6mxwbJvjSSsNXZ2SX8S3PpJ3g/+C625+8
+	 /j/yV1omyCzb7OOPsPT5l7A3o105m6FD4O93cXVNcPhQwakWfvYy566dvb9Tyaa3GkTTK
+	 HM3xsNcPuqiXvUbIFQAp932LD0wvktnEZkrhpmurkOBA4Dv/Aln0J31hyfQJijy1RNUlb
+	 CC1P7Pk+gfCAa4TnREu4oA4Xw2thTzNo8XcLe6AmbzlMSoiUDwR1pUj7XTxHjsPbdx6JW
+	 CG/e51c4zFe80K1YEutR2csrijvCm5Yxou7CIUbyGpYN3peUjmThflnfMwkjs13JClg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=S8PLb44Z;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DegTSXrg;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qhff95cs;
+	arc=none smtp.remote-ip=74.125.228.131
+Received: from mail-ej2-f3.google.com (mail-ej2-f3.google.com [74.125.228.131])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1150606A31D
-	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 17:43:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1150606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6F42606A32A
+	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 17:54:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6F42606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=S8PLb44Z;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DegTSXrg
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9FstNn725258
-	for <linux-arm-msm@vger.kernel.org>; Wed, 9 Dec 2026 17:43:20 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=CYe8qds3q5PlhXw9z0nHylWC
-	LUvA66Ac4AMHO+Z6sG4=; b=S8PLb44Z3nqSuIRdx8Z6YF9DkA2yxRCwKXN16x0X
-	/12wFYPIrMPKyAlgdcvNfa/zUYa/XpqVR2T0w1TR04fAMnN09PUY2TRPGsuZuW3Y
-	uiTu761o3aYOeK+7a5CsirSl9mGcqGjeuLfGEPocN9r4LWQ/5QUN8Uw7TZw8t7Wb
-	22H2FO1ikcgU4zwvalKyk/vRgBBlFQQ9vXNtPZA5ZZkMaN4g7t31PBmxL26pWInx
-	x3wqKdEXhrkgv0b4I5+ylMmXynjsB7ym9MVfUEDn9lL0qq1i/XwoKw9COVv6uSpJ
-	RBEzi+duqOFdwufH2txRA6/j2BmF3894EWsNDn1FSkdYBA==
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf5919pyc-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 17:43:20 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f053f9631cso17616985ad.1
-        for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 09:43:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qhff95cs
+Received: by mail-ej2-f3.google.com with SMTP id a640c23a62f3a-c5270391b33so38944266b.0
+        for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 09:54:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796838200; x=1797443000; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=CYe8qds3q5PlhXw9z0nHylWCLUvA66Ac4AMHO+Z6sG4=;
-        b=DegTSXrghM2kSsxF55VturoGSaYtXRx27RKXZXMUrceA3HeX/iSAhhk+9KEnzj6V2M
-         IbaoUKvMgxnUAefoY0XIfjJn7lYWXBYZxwiwIQQWAJzgOsQVTLMFF2zn/SouSw623LLd
-         IGeRzDfmGkM/+Oah+8H6FYXGuXw4ezrRh8XcopnwvK6O0fXaqkCeGHOz7vPcxBwW4WC3
-         0jPZAMyVyj7K5nG7Z6DBo0K5nd9+y8+JNvStVjbJzVnfhvO39OfU60rhMLNVFSwbDsN9
-         w9oMexilJX9n+Wuo5velzYsrdta2HAdI9vpIs1lPZz4iFLZOCKYH+JfHfThnmCHsUuNe
-         sbpA==
+        d=gmail.com; s=20260707; t=1796838881; x=1797443681; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GwFCB300W2ShpQxeDpfmjKKDNjN0WJr2FDQtaDJbLrY=;
+        b=Qhff95csyGBhutF8Pe0QbSC6LgdRvBJRp5M6kROg9bpD1n/DS3wTfsbbgZ6h0wilRP
+         xDH7THUb/RmWo4Q9TAmVoSo9SdmDvXNuVRA7NCTtVZceURAT2TblkFzomQWtoZe/7heL
+         fWmqzNkD0dZJm6/WQyBMEHeOUOfEzWGsSno/oobQPeMin5DBht2I+z8n0aRWIjnSnG8S
+         gMwlvym+FVr7AWbVXIpK54eJqCOc0E/TzCUrhlQvypyLGFVYkxBX9mhNB0G/0g+MftHA
+         1tvWX466d7A1H8RxJGgSLTzeek4lu3Np61PbAizr/9Z93AHUDr/8ZTpXFI6USXCHwRZp
+         BzYw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796838200; x=1797443000;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CYe8qds3q5PlhXw9z0nHylWCLUvA66Ac4AMHO+Z6sG4=;
-        b=NLPJZOYSxLtOIoFGy97YYIHEvZSCN4HRkq1DPIoJOuPxtHO46n6SVal8KRZvjibbn2
-         TSUoxZtmHLZGO+W1TYqpu9dcK1S+TJAdTuf1UEWHObwSIOwO/LSokccOEGhSJ6yMu5WV
-         NFk0LmVxaSJodBLrTcB6g9j46EcJzKhxM0ojB27KPPlAnPg3VvjAfoNuEFblbFs88VOI
-         RorEwRDnxQ6VZnophxWSmU6omYUr+UlBGTndl7vWT5bLutTxvA/74stNeIk94PB1t8ZY
-         cl0EXtxsBKlDAAqqI/qCThA1Yk58bjGmYZ3OL3L1MPwXYNr2cFRGMEXH6xp71RnlgQW6
-         gUZA==
-X-Forwarded-Encrypted: i=1; AL+hErGsffaSMYqqY5aOVh1wP95sZQTrir7plunJLKUbG/f8Ug8cIbntBuks0fIPGZ2faf+cBMm0Z96SUefismBo@vger.kernel.org
-X-Gm-Message-State: AB4q+uHtL67xioKlYrdGXaldUM4vmvpC89mAwhhHSXw4eDtg9yGaGBgA
-	4wm7jsn4jDbCwiQDhqHJzkfaUXRMQ+5nPqQF9ohfDzHvsnuMaKW7tdRA8tpVhKh3du9+zRfI0IP
-	O9KXSTs6mhFGHiBO6x4LYdYVhz43SaN28S2KmhMBDsSXlYebc4dL9IZ/ywj0TC28C7nn7pVq9wK
-	/f
-X-Gm-Gg: AZFdTZeYB0wkhfo8p9oTPzEVXWwlw4lws21QYo8UQQlTRy9SqpKLFV3e6MgQPKhFbrE
-	+hvXUXl1hqVWHrSXCVukGohbOus2i6iEFTGviJdihcU4kJt06QWTg++d+jqdLHo9WYtqtze2R9x
-	3p07AAT5Zq3s37heum9ts8CKtyiC2Xm1AKNyBoVOGwKParq2V9EUuGYEEFOYxxhqXuw4BtWZzKR
-	yk+E549DzP/93oTKPZs0bZHPwl6dKmS+fo8FBkp6K9PhQIWS/SoKBOCaXXHK64jlwJgg2N+APyZ
-	D6xZpe8CC+1UK2w5sTFYIEKpL+AdGOrghVp4aT7RwCtB2T1TWjuW7RQp+NYO3MEJEB03SwJY4f5
-	lytt9zVlAEgj7yIBw+CnBso3nHz16+eF6Unho+qYtv7JOESKSZTphz27f8UzxVSZqX9vPF+ayIw
-	==
-X-Received: by 2002:a17:903:988:b0:2e9:3dd0:c8d with SMTP id d9443c01a7336-2f42c3f99bemr39020995ad.14.1796838199900;
-        Wed, 09 Dec 2026 09:43:19 -0800 (PST)
-X-Received: by 2002:a17:903:988:b0:2e9:3dd0:c8d with SMTP id d9443c01a7336-2f42c3f99bemr39020755ad.14.1796838199325;
-        Wed, 09 Dec 2026 09:43:19 -0800 (PST)
-Received: from hu-mojha-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3b5a38sm20976355ad.19.2026.12.09.09.43.16
+        d=1e100.net; s=20260707; t=1796838881; x=1797443681;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GwFCB300W2ShpQxeDpfmjKKDNjN0WJr2FDQtaDJbLrY=;
+        b=dfr/q5lw/u+4HhJIWkeRpswQ9nCnC1jeKY+Fjz3FSCthP8n/KimofeWZ0IAqlrQmHm
+         9lDEqNPBn3MUbRwB4Z9AeZrnWI+bQb+sDvg7iM+BiIZgMIWZGD9jtQtmSOdomo6ztF4l
+         4OvKRx1BML80wAmLrp+TB8ReKouQthPNjXbu21EmcmPLrVA/6rUcft8f6W0VFRHcYmMb
+         qSw8RXThRgLbOLlhNlkuHhNN98bHGUT3NVkcf/zgwpBTwAxIbRdWACIN3WUTg/ly6NHF
+         4FBno87ka04uS9/M/vd9c8tsqQ+FxBSlsRDyFQgUNyqLE1jIqLH38t8pJgeDVCYvbspB
+         qbDg==
+X-Forwarded-Encrypted: i=1; AL+hErHEqf7jaHM4+Mb/dfG9LJ+aCNP+uzNvoCoyhEAGbbtGmJbzl52j3qr7Ouf7zgb5VMjpxzXeH+/Zh2hsBouv@vger.kernel.org
+X-Gm-Message-State: AB4q+uEPDjX7uL09vDcePvBw7lT/7TXKYweC8ui9Kw/uJCCrezQxRppF
+	zJ46NMaTny3j/RjzdOuRtODPX8j7cVcVnvsuwX8Sb9Wcnc9ehYaIYKXg
+X-Gm-Gg: AZFdTZfBGM13d/Gu4VF5i5hdUPD8aPVHWJay7n+tk7di0HU+uR6jsAt3LDKrqS0yPkL
+	z+Se2c8waljK0LjFb54+Q+YLSuDZpGWYYT4wf+zLGTGwLuqkFkkQ2RswbRnYp0ssXZ1eyU8jqVe
+	yCvsH0qPT6EUS4Ykh84/rtMc354Yq02RAahYH34zRxr+XIQDG1p2EJ0aZp6TsKsAK2tuGePeDod
+	b38pITPZ/lhn2Crdk7xhE3HzORtXhzQtOhP3+OjIYc4iHJ6uemg+3Y3qDhGAcPlNHYS9sN2kmey
+	hGfVk/KItHnWWnKUbLW/21FOMKZySgDSwTFAeTrNZJDPsdoxhHF02vC0kMfX5VPfaPSOudFUZxC
+	h/3BlVUtYLi3ypc/N6u6pXjlWUpn8xkd6g3bcHvGX+0qXWi94ger5IEzH0srpuIMDclKFZ89ito
+	bm5hdedzfwSd0enuwx1yjr0FjKq0u+qgHHUUx0UaqTaro1XIBNntbQHeb6c7IL/HGvXvtfTpmpm
+	Nsm2DgKyAjJ4bpBsSY+RPc2+usgYlC5p82GGM5pUxMjkwZ/xCUVc7xAqfzNfFjaj4DJrwCA0mf/
+	AsP0MlLCwMxcaxRn9IV4R4DUPYBcsjAzphalrcvHaAhNb8zkcYtVFZptPpqOjckrmFokRZ0PDjz
+	JImhR8ZPnbd62wCEhEvCuhyjdjmc=
+X-Received: by 2002:a17:907:84e:b0:c55:9f2c:c351 with SMTP id a640c23a62f3a-c559f2cc628mr161081166b.34.1796838880991;
+        Wed, 09 Dec 2026 09:54:40 -0800 (PST)
+Received: from zhongyuan-p1.home (2a02-a46e-9226-0-9e29-88a5-c0df-31d6.fixed6.kpn.net. [2a02:a46e:9226:0:9e29:88a5:c0df:31d6])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597983fedsm100658466b.8.2026.12.09.09.54.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 09:43:18 -0800 (PST)
-Date: Wed, 9 Dec 2026 23:13:13 +0530
-From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-To: Anurag Pateriya <anurag.pateriya@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-        Mathieu Poirier <mathieu.poirier@linaro.org>,
-        linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org
-Subject: Re: [PATCH] remoteproc: qcom: Fix coredump segment addresses for
- relocatable firmware
-Message-ID: <20261209174313.77roepickpijc2xf@hu-mojha-hyd.qualcomm.com>
-References: <20261209-adsp_ss_dumps_parse-v1-1-b8025d44d9e7@oss.qualcomm.com>
+        Wed, 09 Dec 2026 09:54:40 -0800 (PST)
+From: Zhongyuan Zhang <zhongyuan026@gmail.com>
+To: Dmitry Baryshkov <lumag@kernel.org>,
+	Rob Clark <robin.clark@oss.qualcomm.com>
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH] drm/msm/dp: read the sink again when its EDID was dropped
+Date: Wed,  9 Dec 2026 18:54:29 +0100
+Message-ID: <20261209175429.291221-1-zhongyuan026@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <sashiko-outbox-257246@kernel.org>
+References: <sashiko-outbox-257246@kernel.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -122,138 +109,43 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209-adsp_ss_dumps_parse-v1-1-b8025d44d9e7@oss.qualcomm.com>
-X-Proofpoint-GUID: 1AbafeQXF0tc60Zl4HdufyVl5LJf8Qol
-X-Proofpoint-ORIG-GUID: 1AbafeQXF0tc60Zl4HdufyVl5LJf8Qol
-X-Authority-Analysis: v=2.4 cv=B4MsQ+tM c=1 sm=1 tr=0 ts=6b199338 cx=c_pps
- a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=OtMRxrn58vhcvaz6PuQA:9 a=CjuIK1q_8ugA:10
- a=GvdueXVYPmCkWapjIL-Q:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA2NiBTYWx0ZWRfX7W888cv3KYJm
- oOP5LpKSKmOfeM+nfFP02EVqeASY5lEy6blmE61Z1FKZYEuUSysRygqAyA//kQ1If1jSY0nFg07
- hXR8oSJnE0GcTS4aThuD3Go55py8eDY=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA2NiBTYWx0ZWRfXzgm2mANbgHH3
- PfwLwE2Ro9dMFhwZrskBl2KCtlbq4br/8iz40tALLl3JWdm30Q+Osb/YGv6ieTxPiYy8UddK14k
- Hg+wCOrWjJu99C+A8+M4vmbNDRQJNqYGBM23bqbw996B0cmJxB4LxVO90PZ4mFeScXZGiUWL6dB
- YU0lf26EzDszx7zKWbXFO7brM3DfjV+4aVCG8+/Uq/NyqEzhEoJMuHUfeQimK4WS+90dpC/fl+w
- nCEdQL8H4KJomPHWrvMhefBMcvPjOvU7KowuwImeaz4+2gKiyLAZDD/Tf7y3UUyosjYe6qc78T8
- AI6gGE6jM9VcRUtm7hV6XL/QFe3gQ2ejpCMAyau4rrCv28BEaDq/xQodtMbNaObkB5aGKNPbAuf
- 0mnToC6GKM+CFH2EBS4c2jsmBc7yo5/ucUgkz6wHM3yeYgUx0fVURqHerV5albR8irDGs69oFMI
- 6lBfMG5SXS0SGbNOyMA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 suspectscore=0 phishscore=0 adultscore=0 impostorscore=0
- spamscore=0 lowpriorityscore=0 malwarescore=0 clxscore=1015
- priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090066
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 06:11:16PM +0530, Anurag Pateriya wrote:
-> For relocatable Qualcomm remoteproc firmware, the ELF program headers
-> carry link-time p_paddr values that only have meaning relative to each
-> other; the loader places the image at the carveout base (mem_phys) and
-> each segment at mem_phys + (p_paddr - min_p_paddr).
-> 
-> qcom_register_dump_segments() currently registers the raw p_paddr as
-> the coredump segment device address. The coredump core writes
-> segment->da into the p_paddr and p_vaddr fields of the generated ELF,
-> so when the carveout base differs from the link address, the dump
-> carries stale link-time addresses instead of the runtime physical ones.
-> Tools that map the dump onto physical memory then see every segment
-> shifted by a constant offset.
-> 
-> Pass the carveout base to qcom_register_dump_segments() and register
-> segments at their runtime physical address, da = mem_phys + (p_paddr -
-> min_p_paddr), when any loadable segment has QCOM_MDT_RELOCATABLE set,
-> mirroring __qcom_mdt_load(). Otherwise keep da = p_paddr. Since
-> segments are now registered relative to mem_phys, change the da_to_va()
-> callbacks to subtract mem_phys rather than mem_reloc so that segment
-> contents are still read from the right place. da_to_va() therefore now
-> takes runtime physical addresses; the resource table is parsed straight
-> from the firmware image and does not go through it.
-> 
-> For non-relocatable images mem_phys equals the ELF base, so there is no
-> functional change.
-> 
-> The wcnss and wcss drivers used qcom_register_dump_segments() directly
-> as .parse_fw, so add small wrappers to supply mem_phys. Apply the same
-> fix to the open-coded equivalent in qcom_q6v5_mss.c, using mpss_phys.
+On Tue, Dec 08, 2026 at 06:18:57PM +0000, sashiko-bot@kernel.org wrote:
+> - [High] drm/msm/dp: unlocked edid_blob_ptr access in
+>   msm_dp_hpd_plug_handle()
+> - [High] drm/msm/dp: re-running msm_dp_display_process_hpd_high()
+>   disrupts active links
+> - [Medium] drm/msm/dp: forced-on connectors bypass
+>   msm_dp_hpd_plug_handle() and lose EDID
+> - [Low] drm/msm/dp: duplicated HPD-high setup in
+>   msm_dp_hpd_plug_handle()
 
+These are right; please don't apply this version. Re-running the plug
+path was the wrong place for the fix.
 
-Too much verbose..
+Shawn has since posted a fix for another case of the same commit [1]:
+.detect() sets dp->plugged first, so the sink is never read at all. His
+fix runs msm_dp_display_process_hpd_high() on every plug event again,
+which would also cover the forced-off case here, but the bot raised the
+same two points against it.
 
-Can you please reword this commit message as and fixes tag as
-well
+Before I send v2, which direction would you prefer?
 
-""
-    For relocatable Qualcomm firmware images, the loader places the image at
-    a runtime physical address that may differ from the ELF-linked base.
-    Coredump segments are registered using ELF-linked addresses, which the
-    coredump framework writes verbatim into the output ELF's p_paddr and
-    p_vaddr fields.
+1. If Shawn's approach is the way forward, I'll drop this patch.
 
-    Debuggers rely on these fields to correlate segment data with symbols for
-    stack unwinding and variable inspection. With a relocated image the
-    coredump carries stale link-time addresses, making post-mortem analysis
-    produce wrong symbol lookups or fail entirely.
+2. Keep reading the EDID at plug time, keep a copy, and give it back to
+   the connector in .get_modes() when the probe helper has cleared it.
+   That runs under mode_config.mutex, needs no AUX traffic, and also
+   covers "on" and "on-digital". nouveau handles the same case this
+   way. I have it tested on SM8550: after forcing the connector off and
+   then setting detect, on or on-digital, the full mode list comes back
+   instead of 640x480 only.
 
-    Register each coredump segment at its actual runtime physical address.
-    Update da_to_va() in all affected drivers to match the new segment base.
-    Apply the same correction to the MSS driver, which open-codes the same
-    pattern independently.
+3. Provide the EDID through .edid_read (DRM_BRIDGE_OP_EDID), so that it
+   is read on every probe.
 
-    Fixes: dcb57ed43d9e ("remoteproc: qcom: Register segments for core dump")
+[1] https://lore.kernel.org/all/20261209131935.604069-1-shengchao.guo@oss.qualcomm.com/
 
-""
->
-
-
-
-> Signed-off-by: Anurag Pateriya <anurag.pateriya@oss.qualcomm.com>
-> ---
->  drivers/remoteproc/qcom_common.c    | 44 +++++++++++++++++++++++++++++++++----
->  drivers/remoteproc/qcom_common.h    |  3 ++-
->  drivers/remoteproc/qcom_q6v5_adsp.c |  4 ++--
->  drivers/remoteproc/qcom_q6v5_mss.c  | 23 +++++++++++++++++--
->  drivers/remoteproc/qcom_q6v5_pas.c  |  4 ++--
->  drivers/remoteproc/qcom_q6v5_wcss.c | 12 ++++++++--
->  drivers/remoteproc/qcom_wcnss.c     | 12 ++++++++--
->  7 files changed, 87 insertions(+), 15 deletions(-)
-> 
-> diff --git a/drivers/remoteproc/qcom_common.c b/drivers/remoteproc/qcom_common.c
-> index 5294e327f158..eb387b9a808e 100644
-> --- a/drivers/remoteproc/qcom_common.c
-> +++ b/drivers/remoteproc/qcom_common.c
-> @@ -287,17 +287,32 @@ EXPORT_SYMBOL_GPL(qcom_remove_glink_subdev);
->   * qcom_register_dump_segments() - register segments for coredump
->   * @rproc:	remoteproc handle
->   * @fw:		firmware header
-> + * @mem_phys:	physical base address of the firmware memory region
->   *
-> - * Register all segments of the ELF in the remoteproc coredump segment list
-> + * Register all loadable ELF segments in the remoteproc coredump list.
-> + *
-> + * For relocatable images the ELF p_paddr values are link-time placeholders
-> + * that only carry meaning relative to each other; the firmware is placed at
-> + * mem_phys and each segment's actual physical address is computed as
-> + * mem_phys + (p_paddr - min_p_paddr).  Using the linked addresses directly
-> + * would produce a coredump ELF whose p_paddr/p_vaddr fields do not match the
-> + * runtime layout, causing debuggers to map symbols at wrong addresses.
-> + *
-> + * For non-relocatable images mem_phys equals the ELF base, so p_paddr is
-> + * already the runtime address and no adjustment is needed.
-
-This is not required. Code is self-explanatory.
-
-with the above nit and commit change rewording change..
-
-Reviewed-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-
--- 
--Mukesh Ojha
+Thanks,
+Zhongyuan
