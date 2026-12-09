@@ -1,70 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796820442;
-	b=M7yW7qPDMUXOeIlsKyJcWNzwdgDHWHfrLxooXEAIAdEhceY4WEC5Ir2ArBymC1nB4PlR
-	 MEYeOFoMCoh/dMvgV77hYupAI9jooIzbretC7vSFcs8MgRXWuLUEBPgUzcWe0LHs66dqr
-	 w6unUOxg8DpQskXbIyZIZaQjzNtgzIYk7HAvWDDDfDgSBzY66An9U0XCJytKDLxrevdI4
-	 8HyzIdKveDLZMQDIIPz1sHKtwHQWUM7xATaUPEtAnQ3KjeWAh9Ja8zBBeuidq7LDJ8Sos
-	 06k+UXn6UtYnJ/3jWv9AY3JKaT4YhjU/RqrSEjlDeQIGjHyE+B9RUKZjIy0133sFKiw==
+	t=1796821160;
+	b=SxoJgdydwhR/Fj7yE8Jl2EkfI4E2qpsvMDnr+CTC4qsgY2OMtJYAO6RSFwDgYfqfiNd6
+	 dDo82r8olhwlVX62R6aGO0cKfQU7L7HSdlzVQ8LvR3kKxG5w52PLt3CwFze5eNAGEBMoY
+	 99V0Q6CCtnufAhGStFWGWr/4+skSruZS5PE76KeTPGGCHZweZJHP4mD/ys3EUiTO13NJs
+	 udXRi0JCZcSkxncP14fkjPhQUS84YtYwPgchl1+87zMfSH177QfqCZfK59xALcIZcclTS
+	 q9h67lTOJq+Jq+J93mBDH7sbelyTY2GEDRu84RwNWrnyuvvRcYSfNfzmCCaVWtNNZtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796820442;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=CzegLbUsquqVtpOAinxNanyANEg0qEw7szKZZfc7AyM=;
-	b=wNZWx0mKkE5sVP0FLuVgv20REHxmJKteAbgbZNWChF6AVBgQkblD3KEMScqgIbSr1P6o
-	 yKkbbeZr+dSpimqrwLNGfjDzhmmb/DanV19XB+JCgu+7zVCV/rxQ9c7amXben8XVMQSLd
-	 X4l+P7+JmuhBzx5UaEBKEDb2exnPRPrBiZrpdTEEArTQOytlBfRRGtgY6984Lo1j87zDN
-	 9DAAyMdn1B85SKbAtts/kQUx3X/SBabvZ8vimwCxOf2n3l0QGaT5ITsYvz7NBCMlAdVus
-	 LWCD8XzPfQ0twetTHWf64D2jKxmcNwVBQ7kkwzS7XtJJR4tjEikTz//H7sJoFQJdYtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821160;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=Hd4yRWgLRwEPrSoSeFWrDRRfyOGavUrSOy8Jt3jOkJQ=;
+	b=nVzZ1+JZZanbAOB9PDFqlkb5IvnSNOISqxcN3z8w7LZlvaSvt7WHYzY3uVSj7WRTZY9I
+	 D9cQV/hDOaaNbW2PjwIH/Iaz4fv9+crdg1ynuatmOw5cC5MpnSs87LUE0WxUu8RNt9PO6
+	 rHq+z3i/mK2lHRVGQFgu85E8boHIg6UwyiLada6ol0Sav3ybyl+8iO2OJHMZ7NvZklhBb
+	 rx2YXKgRIn2oM5wgsffkA7ucTK8WXZ/RyBOGWIU0wwWhHKVujuG7Pm181oehObEqvUEb1
+	 Wx1eNZsqpg+1ZuwmywPrsyf038ZbgDC2m/a4/uf0CExv2Xmb+zDoS56Rl8WYaswcrcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m5DxWUVb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--smostafa.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pLwKNZGi;
+	arc=none smtp.remote-ip=209.85.128.71
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com [209.85.128.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0804D606A32F;
-	Wed,  9 Dec 2026 12:47:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CBE8606A334
+	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 12:59:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CBE8606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--smostafa.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m5DxWUVb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 851051F00A04;
-	Wed,  9 Dec 2026 12:47:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796820441;
-	bh=CzegLbUsquqVtpOAinxNanyANEg0qEw7szKZZfc7AyM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m5DxWUVb2uL5WPQ+JUted0Ww21v/fhi2hQjlf+Rck7SA4F3srfCsnAUXIaId2Nutb
-	 v+NZLvHIi9C/gGkxNC+Tali0H0Cz8RGnRsLSXTDqWr889EZAzRWY27HUPxIqOTvceH
-	 mCgtbtoj16qY6IoXN63K8M2cgmYJkuf9a8MPpQ8GozFGEYpgAzyLE2LWD6XUg55KBa
-	 HtiL8Cmf9wdw00Xr3t27Hm6nUMyApyi2DJP7aWtirINLoiRWAiOF2hXa2GTisxAv9v
-	 XsasQfJR8LMnZamCTaMrZjM0hAM4dvBm0sv6hBTigWct1k8zLCO/U00eo019t4c6RA
-	 3cwALNaNUKoRw==
-From: netdev-bot+sinfo@kernel.org
-To: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-Cc: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
- Maxime Chevallier <maxime.chevallier@bootlin.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Suraj Jaiswal <quic_jsuraj@quicinc.com>,
- Serge Semin <fancer.lancer@gmail.com>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
- Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev,
- Jianrong Wu <jianrong.wu@oss.qualcomm.com>
-Subject: Re: [PATCH net v2 0/2] net: stmmac: Fix regressions from dedicated
- safety IRQ support
-Date: Wed, 09 Dec 2026 12:47:20 +0000
-Message-ID: <179682044002.3307.1803714194895910268@kernel.org>
-In-Reply-To: <20261209-safety_fix-v2-0-4412819ed6ef@oss.qualcomm.com>
-References: <20261209-safety_fix-v2-0-4412819ed6ef@oss.qualcomm.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pLwKNZGi
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bb680f0ac4so6083825e9.0
+        for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 04:59:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796821158; x=1797425958; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Hd4yRWgLRwEPrSoSeFWrDRRfyOGavUrSOy8Jt3jOkJQ=;
+        b=pLwKNZGiUS+vpjAnBJPtC1FuSr/sSuV7HIo83YOyhItW6HRzF8yY2G9+6aPZQ67ISQ
+         DNie02UOk8ukp8WXdzqa0f0K9CYRhOtiQParwWFfR5g+t9tnzQNT6jziFBNJtMTzMx6l
+         tqFR2e/z32T5l/VX+abcf7Yi2mzodQHHVZVchhjvvpnLVWILn3Fy7g+VSeoY9Av+Y20o
+         ZHFrq7t6dcMfjLaqe+KGRVxJQaa7qe86uGlt48ESxFu4f9Q7Be/wI18CstXS1ZoiHVqn
+         z75UkgthbXLw+UslC4CQaOjodxxDjhh54xMzD7aCEZ62yY9E7aErTs6z15nevh/WTEv8
+         azvQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796821158; x=1797425958;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Hd4yRWgLRwEPrSoSeFWrDRRfyOGavUrSOy8Jt3jOkJQ=;
+        b=qRmjnjNXafvL2DMug3bMLC/Oy6HfTveXJRPHiJk5q3KIIKPnfAcgo946dUCJ9W4qcr
+         8m8fCKD2i/Zp2nuHrnQe9rI02+Vwl6aOkR89u0JjLq639UzujdsIxwAnWVVUzP5IHpQt
+         fUYHUqyIUDxV9gtpq0uD+eH8DC3raxW5kc8ONweMce4jK50YDSGyt++kgIov7IciJ45X
+         rNf/7hJFSqN1wFKLqbfQyl48fjt3dRHnmoDT86RErJw5AvFHUnsgwOHR9Is4EfYQ/s+k
+         TmAr2pJFvJeoph1m1kAnw8rHoz00Id6AcP4PxJRt4MsfcmmDwh4krT81I9bBcfMmF5Fo
+         SBQQ==
+X-Gm-Message-State: APuU4Z8kFFMjq1tgSqj2bLE4khYpMsgOhO6Kn/bfyMSow2hdUZD4gZTi
+	jzFpNK1DWX/wEfcIg/HzeWj6uqchvx8eiThFXAcS0lu1zmQXYo/LBpQU2B6d0U+/ARImSQmgfWu
+	rWejT3fd5lSSf5A==
+X-Received: from wmql22.prod.google.com ([2002:a05:600c:4f16:b0:4b2:3c81:ca])
+ (user=smostafa job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:600c:871a:b0:4bb:6a5a:7824 with SMTP id 5b1f17b1804b1-4bc0ed5b4edmr45424105e9.30.1796821157491;
+ Wed, 09 Dec 2026 04:59:17 -0800 (PST)
+Date: Wed,  9 Dec 2026 12:58:37 +0000
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -73,27 +74,46 @@ List-Subscribe: <mailto:linux-arm-msm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261209125839.203681-1-smostafa@google.com>
+Subject: [PATCH RESEND v3 0/2] dmaengine: qcom: bam_dma: Fixes for unbind
+From: Mostafa Saleh <smostafa@google.com>
+To: linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org
+Cc: linux-arm-msm@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org, 
+	bartosz.golaszewski@oss.qualcomm.com, Mostafa Saleh <smostafa@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Hi!
+On Lenovo Mini-x Gen 10 (X1P42100 based) I am using VFIO-platform [1]
+to assign the QCE/BAM to VMs.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+During unbind:
+echo 1dc4000.dma-controller > /sys/bus/platform/drivers/bam-dma-engine/unbind
+echo 1dfa000.crypto > /sys/bus/platform/drivers/qcrypto/unbind
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+I see a system reset quite often, looking more into this,
+that seems to be related to runtime PM, with those fixes I don't
+see that anymore.
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
+[1] https://lore.kernel.org/all/20261024161902.2093581-1-smostafa@google.com/
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Changes in v3:
+v2: https://lore.kernel.org/all/20261023101536.3965344-1-smostafa@google.com/
+- Rebase on 7.4-rc1
+- Collect Bartosz Rb
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+Changes in v2:
+v1: https://lore.kernel.org/all/20261020180804.140766-1-smostafa@google.com/
+- Collect Frank Rb
+- Drop call to pm_runtime_dont_use_autosuspend()
+
+Mostafa Saleh (2):
+  dmaengine: qcom: bam_dma: Take a PM ref at remove()
+  dmaengine: qcom: bam_dma: Do not touch remote BAM in remove()
+
+ drivers/dma/qcom/bam_dma.c | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+2.56.1.987.g2ec0ab4260-goog
+
