@@ -1,58 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849953;
-	b=C1BjdZfjm+CaOQ8lamzivKc8/wEA4w2eFt0eYqwp8UXKzM8BoY/QyaIT2JoaoHK8IE6j
-	 uV8FQqLBA93INSuc6BZ7629HNx5LHjuDu6EDlsTOhhvijcVlGbOV4060XlmqdOfaZSk0z
-	 8AUjcvpkuqwMRsgzm02RWshIxOU8OI7eA4HAxMFJlWWHgJZjynkNyHZAg6E0CAI+v5/bk
-	 ERaEdBAuYpIguz6LVcfKMcYTnMSMet54+niKmrT2YmDvGofY0Ib3A+wvNIzgg6B0w0L81
-	 sCQGUHlVymjvb949e6+bEW9wcgLQCWASCVR5FLEZueOVfD44nxpB36sLmHYzwy3UeOw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849953;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=FbUxL4zPOXJcgF2y/YvSdlctdRIk/RWU6cC7axC2GLk=;
-	b=hLGcpRiwOtyvYL0DyfttIxVbA5mXrAdFd/K+ra12OdK5/4KT1mZUk1pAScbp3DhKdTxL
-	 SsFqx72UpfUcvt4ol/26rpQ33wpGvvhJC1gqcNP2Sfm/8Ud+nhKhZFXaMRPcG+S/sATy0
-	 TXtagFyhnjCcyty8RSqlnk7VEOWu6GZO97xR4jd1B8UfzkpiPqu6ZunarGUtKupnTP06B
-	 ExGyjgcbVALi411107nRaEvpLtHJ2R02gFNGGsIbapYOk1cf/XZDCnIzirDeuM6y4wmza
-	 ml3CK0GX4LvimSM2lJDlZzH303ZDdk8sweIgOBOLmAlfyut3PMxXYFNDkojT42bHyjA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SjnGsH2Y;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796852472;
+	b=ODeCyG5FCW6JxtSx/MGBOYk+O1pL+wTnI9xtQj92lv6V6O9ScWbOZaSjVSoq1E2uiSc3
+	 RuglmhxjWDQeRqG9m9WJtO25CZEKY6//FGBvGpu6hlve9ZLPEQjrYlO5GQEN5DR9HsgYl
+	 OED2jZe6SAZDUsDliwLGbeL07RZxt152OGdj+DihYpCsc1QzPLCWAbzVH1/yvlLGLMsD6
+	 avSKmHPz1heQziQk420d18O11k6UPSJ38t9LuSp+fnkg76Nj7BK/ED+RustztAl+P67wZ
+	 4udF1FISkoZTynKuGeV7Eg+FGzz4i0CZoODeRu2HPyR80Ik/pB7G5iaLVf6HSO0zQVA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796852472;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=zi5Wx9BnTxnOTmGZWmmpZjVhc/Xj/O4ids6xxwXD5Lo=;
+	b=f4GL9owrbyQ1EkjWoR796nKTDCZPBDKogNJhmUtz1bOeZjysqkT3jPhjsrVrt+fsTrPc
+	 6VBaJolb24ACyu9G3Tf3cxDwNY4tbu91rs9uhRP7kbW3b7eo915Pl9EXLyECSMCcnPSd+
+	 H9iZhDEDHqquZg1WLPEfANkNIy/6pKaaDtm1CNA1flBsXA1u4YLnRwl0BPvplDPWLtuJO
+	 xzce9nNDW/M7mrSDRu1Q+BgPgHkwARoedCafOopRib3rKD8uigRwtxC+8ApPzjeTXsAmd
+	 ncbh+/OBpx3LGeF+0fXvQLrj8JeWOitf7A0ewnzgGkI8xrenf6gwO6N7+oJBCIz60Tw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNurPjMQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22407606A32A;
-	Wed,  9 Dec 2026 20:59:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD82606A31D;
+	Wed,  9 Dec 2026 21:41:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SjnGsH2Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 659591F00A06;
-	Wed,  9 Dec 2026 20:59:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNurPjMQ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796852472;
+	b=WTD6bfhbE8E0Z7Iw1U3K6JHj9/RRU3vqMMNWDzCoNp0CM6Ln8JxtnjzO3rKQE8P8qosg
+	 Bf/gDOLy5QuTl3LFbaEiYdsZ4kjVlArirFtYoA7HZYe0Vjt5Yt/iym7qgcBOO1vR1Urot
+	 sFFwCjsf2A2DaGfzg/EWUcWPhkge9PgUD2fo661sjGBBOBu6VUxd+/wkQWf0XcHfVbc+E
+	 0gTRUSLwVbExTnscnbtLAovRx0A13ZT7af80QWZT1Vb+kJjrU+ro807QFN5h/h5KLgY6P
+	 ov4ryEI8o82OMwDMgyEqvsyPajL9PBh1MqsbsdHUcGkW7wimrAyOBtVik8W6lNvE8rg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796852472;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=zi5Wx9BnTxnOTmGZWmmpZjVhc/Xj/O4ids6xxwXD5Lo=;
+	b=FiEEm/uIwNd1BKZptc8jT6N6H9vNw9Gwu9lIstlUUftoXnKCWknQ6JJnpXXztkCFJMUY
+	 SuOPYnA/z1pyuM/pRVaz+Uz+HDbsk/QBimKVHU30KyhRg12n0dKs+i3fsvAd62zX5A8Ef
+	 lCFwWYukkOjViXCuS2bzJwozohPCjW2zU/vaWiEzEp64QyY/GFQrG1e0FsReDEkVfEwCi
+	 lqKbee3Ii3eGwjaDPwfg5P/Fo3nXy3KxoeKSu9MeiOr8QTcqfoptgOsXMPY9QlqsJZhPU
+	 sokUVTmfjrS0PgbzTX6kk5zsKk2mIwtflL/vP0vPHpRtoYc7h4ia5P3H+FCD5crCNmg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E5A3F1F0092B;
+	Wed,  9 Dec 2026 21:41:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796849953;
-	bh=FbUxL4zPOXJcgF2y/YvSdlctdRIk/RWU6cC7axC2GLk=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=SjnGsH2YOc9ZbvlNnSHoetaIgmWHOnCjjfJgW9ahcngyKKTrOwHu3ahnDxEE5dJKt
-	 Z+9AwGg7sLYutRsgJfXWPuIxu8YcR7c2BRPC7zdCM0BItkuvnss1ddWm+d6/m7/P/o
-	 bKDL8jlew2lrw5CrnRM35IVibej836XV2jTftuxCWMCn12Kow6dtx/4ES0L1VffA+E
-	 tfMEAZh9yKt2LO1gbKo0W19ji1qMj/DfVZLFVnkpV4xTs6x1buhUubBk2yxoq6ZPVw
-	 /H0MEj1LPoiGh03rxalOj+xsEZIe1GkKm7KLhrwrDS9RQENcvPACYK/kAUMzk4cEkI
-	 LNyo22+7KgPKQ==
-From: Mark Brown <broonie@kernel.org>
-To: Srinivas Kandagatla <srini@kernel.org>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Devon Openheim <devopenm@proton.me>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- Stephan Gerhold <stephan@gerhold.net>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261209-apq8016-sbc-clk-count-fix-v3-1-5bd10ef1b827@proton.me>
-References: <20261209-apq8016-sbc-clk-count-fix-v3-1-5bd10ef1b827@proton.me>
-Subject: Re: [PATCH v3] ASoC: qcom: apq8016_sbc: fix mi2s_clk_count leak on
- startup failure
-Message-Id: <179683719621.65207.9225522552699048847.b4-ty@b4>
-Date: Wed, 09 Dec 2026 17:26:36 +0000
+	s=k20260515; t=1796852472;
+	bh=zi5Wx9BnTxnOTmGZWmmpZjVhc/Xj/O4ids6xxwXD5Lo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=KNurPjMQNO0I2f+XrtSBqmQjHzxl+BV/8FjWWNpTXkF9HGe9RHEuPHXXeUj/sLPJ1
+	 F+1WKDO4/ZH232rDt3gZf5vxoYZXtUYQT58V6KV0Tlt95kviWYZpRK2zylw3CiQ1dh
+	 6hGGcFVuO7jiJxQJZrQDQZLJfvo8fjHKHHaoRFQgPUdFyMSMY/nEabpULZ0Fgx74l9
+	 TchFyOUah+zyriy5DMihm6vZWrgEEn8JFjOgS5iMZwwtlg1KWM5Mm9Iq2MA+5UApFv
+	 PjRqwHq5fAG0LziSfMvZWGqmRo34Np+gpaAS1R0oGdcU6Gefu0CGkkL/vhDQUY2x4a
+	 Mi3t3WlJ1sN4g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 41BDB51BFB;
+	Wed,  9 Dec 2026 21:41:11 +0000 (UTC)
+From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
+Date: Wed, 09 Dec 2026 22:40:53 +0100
+Subject: [PATCH] arm64: dts: qcom: sdm845: DP output must have
+ sound-dai-cells property
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -63,45 +84,83 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261209-sdm845-sound-dai-cells-v1-1-10b05e531979@ixit.cz>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ6CQAxA4auQrm0yUwR/rmJYjNOqNTiYKRATw
+ t0ddPkt3lvAJKsYnKsFssxqOqQCv6sgPkK6CyoXAzlqPbkTGr+O+wZtmBIjB8UofW/Y1uzFUZR
+ AByjxO8tNP7/xpfvbputT4rjdYF2/Ncy9x3oAAAA=
+X-Change-ID: 20261209-sdm845-sound-dai-cells-63d1e02cea27
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ phone-devel@vger.kernel.org, stable@vger.kernel.org, 
+ David Heidelberg <david@ixit.cz>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1317; i=david@ixit.cz;
+ h=from:subject:message-id;
+ bh=W/DMymWmErmJ2FFImVbZjX1Q5Whh4Wf9doT6Msw3Mrw=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrGcr24pw7eHtK/RarfIRRUUF/94YPrcwoMwkn0
+ N9vNbEX5TuJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaxnK9gAKCRBgAj/E00kg
+ cldSD/9xmfJhhBMmgtTN8mv7TDOX7dSALF6xtpJqPYAIZJCYlnnRoaHF3OulFzlSxP4virsjdt1
+ dCDvSKF0ahdqTqHgvmx8eRaQX6lLgnHQ2WoEBZ0Mgy6wApT/GXFEmAI5I7RBjDTnl2dZToXfNv9
+ iCD1JYhDB9hj5A3NYy+nCdnRqAyOub+3wPONxeBa9jMgAcMSd2uoMXGFQwKmUgx2/oPf9f01+7m
+ M0nsGIjX3g52IL7GfFhw6c5OIJ2px64ODCInpL9IqgLdPLAgtVuHwtVUypOOjWufAV3KHp1B7iN
+ 3/2VGO7e0Wau8hMFqMx8ofjYn4/+1UiLOB5QVldAezmw7eguGqtKs5jmpNIdKQas3n3RSrHNB0C
+ Io1m4gpjTH2lCecAEGdzSmSJk0Nq0N5MTzwfuVawVTxHyUeGOXWOxOeVozAeNRWdqIRbfnqxQIJ
+ 1517Bic2Uyrwol6sazQzlmIh41R2yo2QGFJj4s18g0g4e3wZTqFsI4cxxH0tl7Rs7wOQxg7ZSJm
+ 0ml7rg3z908sd/R/DrBCpDZyAFCeXvrYm4u9w8glLc8tqKFVb8Xa6TDhoD54se1+Bl8JIOqs2eF
+ tOw5B+h0rmxl3SCJABiXYn3rt4haXCVEPlP3TvEuulCwz7+loXzipU6AP0r/yCAhVHvwUjY1q0l
+ 3ljtPDfD9l9isjg==
+X-Developer-Key: i=david@ixit.cz; a=openpgp;
+ fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
+X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
+X-Original-From: David Heidelberg <david@ixit.cz>
+Reply-To: david@ixit.cz
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1154; i=broonie@kernel.org;
- h=from:subject:message-id; bh=owMQsicTPxDoqs/PqZPtZue7Pm1Bv+KPEd1EIldUoNg=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlD8reF2ur+mx6LcaAuebnOsnZV2LLJ7IoHvxQ8u/cs
- qJ4w7PbO0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCR0qsM/8uevtArrvqb73Nk
- 2gRp+5tyZrtbfzac6Uue1FRw8nhv7W+G/5knn5qtmPDX7idrkvHvNbfMum9MZa6+V/xO7L47z37
- jMGYA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Wed, 09 Dec 2026 13:04:37 +0100, Devon Openheim wrote:
-> ASoC: qcom: apq8016_sbc: fix mi2s_clk_count leak on startup failure
+From: David Heidelberg <david@ixit.cz>
 
-Applied to
+As documentation says, every DP output (excluding eDP) has audio output,
+thus must have #sound-dai-cells property
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+Cc: stable@vger.kernel.org
+Fixes: eaac4e55a6f4 ("arm64: dts: qcom: sdm845: add displayport node")
+Signed-off-by: David Heidelberg <david@ixit.cz>
+---
+ arch/arm64/boot/dts/qcom/sdm845.dtsi | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Thanks!
+diff --git a/arch/arm64/boot/dts/qcom/sdm845.dtsi b/arch/arm64/boot/dts/qcom/sdm845.dtsi
+index 97897dd1ecf8b..c69fe753fabe2 100644
+--- a/arch/arm64/boot/dts/qcom/sdm845.dtsi
++++ b/arch/arm64/boot/dts/qcom/sdm845.dtsi
+@@ -4744,16 +4744,18 @@ mdss_dp: displayport-controller@ae90000 {
+ 							 <&usb_1_qmpphy QMP_USB43DP_DP_VCO_DIV_CLK>,
+ 							 <&usb_1_qmpphy QMP_USB43DP_DP_VCO_DIV_CLK>;
+ 				phys = <&usb_1_qmpphy QMP_USB43DP_DP_PHY>;
+ 				phy-names = "dp";
+ 
+ 				operating-points-v2 = <&dp_opp_table>;
+ 				power-domains = <&rpmhpd SDM845_CX>;
+ 
++				#sound-dai-cells = <0>;
++
+ 				ports {
+ 					#address-cells = <1>;
+ 					#size-cells = <0>;
+ 					port@0 {
+ 						reg = <0>;
+ 						mdss_dp_in: endpoint {
+ 							remote-endpoint = <&dpu_intf0_out>;
+ 						};
 
-[1/1] ASoC: qcom: apq8016_sbc: fix mi2s_clk_count leak on startup failure
-      https://git.kernel.org/broonie/sound/c/547ca2b714a5
+---
+base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
+change-id: 20261209-sdm845-sound-dai-cells-63d1e02cea27
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+Best regards,
+--  
+David Heidelberg <david@ixit.cz>
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
 
