@@ -1,59 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796802201;
-	b=t/vDz2EftQmT6irWfP0cCz3F3HWGxw/Ee3eNnEf7JsXR/ZCHfa08P68x2bQflnqKRWU4
-	 iJMIzDSH/qyEMxQPYcMUN+qfKgwOHfHtqg1zlLezv14tUXiHlItyPteimfcu+tzDfXacv
-	 kKkjTir3TreRP9ch0EMlwF4/HRvq9zxZ06Ch6sfOnaVqm8Nu2XcOx0pIM8PO/rUvvqCJw
-	 9Nw4CuZvLUxYhQ1TK3Vh81bFVCxVIfQaXHQitRlHNQuPLn+qRI/GGWuS95DzDvT8mXaCH
-	 5IObRJFWx2cR1Pnz9mn4Oetg5u1TuKmgxRq3/FAeNxx+rKbNHMeJl7DPMRUJljIhtjg==
+	t=1796802309;
+	b=uiqQFn3eTirzi/DIb5MU+jop3xLSeq5LPRT4SSFTpSNGcqUv8WXY5VlFj4TQ9263rwII
+	 M/ImTUdgFPoSDdNUg6xXaaXxv0PXwfLWPhCBVYc+hIAlw6jDXkuzzKmQh2OdyONTg8JO4
+	 hrCCugoJ1b18Q+fGwSLYG8j9sImAiMR1rNjDXJmT0r3ttYKFULZ1J9eSK+cjHBimoGYfV
+	 jagwS6FiYP49EtRKRyqRwEsG7vxEIz1slaNZgzjB67EVD2Js4RM4lxq5MuhsRCGzpT6e8
+	 QYJUex4cIpSl576Jb4b6LlxVvXm5PqKepZekq8cFRk8Vp6xWX7RF5nES/cz+sBgCfwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796802201;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=o2zCUlz+DTum4/IUDeppU5dcn7nHlNMucAkxU86wy+o=;
-	b=W2xNkM/qCBkv4FS+si9dwrlBlzttzPaHY4PvlsrsIbjJcfRtyIFWC9O3Kb5V+knAi7WX
-	 8gUxfKz1pe9t9Uk3ysS8XMyCs4oKf/JoXNb70YqR10hUZEkvEvMU0QfmGPIVbnBjl2paU
-	 zY7iCzcicsPiOoCOA33dhgNeREhiTeUSOqB+obCnH2D6LCM5h2zLuACoXOQCSt6RcTXQC
-	 C0hWXcpmzn9gp0C+laTDd/LXDM5Qpdu5dvXWlv3w/jK3QX4ZRusuqOHqefuVTzj5d1brk
-	 VJuhk/XsXNjsHVRn+NWf0+EiQvtHtESpec4W8+sRBt40w6rAgT6e2/cZmrLuN7IEN6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796802309;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:To:Cc:References:Subject:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=rCZDTHdmppDuCEtNgvJlZA9fkt9TSvu4ZNJZZgmMUdc=;
+	b=42XeFTmABE+pHcs1/ceeOGim8W6WVGh4mv92EYTqmnQcr12+kYVzNpiaYKLty949N5E6
+	 05n9Litux9UlrvFVq7pr9IZaUK9hdIcFMDDr1mAlEXpBuyqYUFDQzuGOH2KqCFOS67iZI
+	 y69xNQBmmvNFmpbvUFgFHY3sGKSslkt4+Hj9EmBOyy5cQUJeXHREB3VhJ80Co5dZQJK/Q
+	 H1gSRhyXeYw0i2AQH6PRT2pqgDJQw5og4CuzeQujWEblETitfGqYhqCxnMj2F7qH9UI6/
+	 u/58+Kq01Bf/MBRQEUtplM+MrXZLc77TeIdMaxReo0hMPJJaMZkNIlwmKwDzXkt6dQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CXg39d5j;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uhcLBjGQ;
+	arc=none smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B318606A31D;
-	Wed,  9 Dec 2026 07:43:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67B5D606A33E
+	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 07:45:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67B5D606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CXg39d5j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 189081F00936;
-	Wed,  9 Dec 2026 07:43:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796802200;
-	bh=o2zCUlz+DTum4/IUDeppU5dcn7nHlNMucAkxU86wy+o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CXg39d5jkFGVS9wdHMbrWQP1b031slUTzYGu30Fe5zZIZUj8r4V9kwZszxvXKwyFg
-	 YlVcyNdyOJyVQ6sL5/mpt/0B8YQwwZIs6H7hNy7uft4bLigS3GNXkU+uGGDbOf2Ofd
-	 g/zuDewZnOeYrCOvMCje9nU2QNTKdm0fGKj7r8aS7863p//zdTrZeGCXQprsCS0X/g
-	 2DFVFLKjZQ/wcIwvgxfpJxJkMJ8jVYKZyV2uEnGOCGGFu4hye0IgO5WU6KwHa5NuQ/
-	 UVLJY+sDVkA2+q5+BGGM8jDkrCp4ZYdzBJtlx6xW31J7ACq1GUw4RP+yIoQ4oFyHoo
-	 eIXyjQIdjkozw==
-Date: Wed, 9 Dec 2026 08:43:17 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: David Heidelberg <david@ixit.cz>
-Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
-	Stephen Boyd <sboyd@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
-	Richard Acayan <mailingradian@gmail.com>, Alexey Minnekhanov <alexeymin@minlexx.ru>, 
-	linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, mfd@lists.linux.dev, phone-devel@vger.kernel.org
-Subject: Re: [PATCH 01/10] dt-bindings: power: supply: Add Qualcomm Gen3 fuel
- gauge
-Message-ID: <20261209-relaxed-resourceful-numbat-5fe5da@quoll>
-References: <20261209-qcom-ported-fuel-gauge-v1-0-44e9c345ec53@ixit.cz>
- <20261209-qcom-ported-fuel-gauge-v1-1-44e9c345ec53@ixit.cz>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uhcLBjGQ
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c526cd606f0so74961866b.3
+        for <linux-arm-msm@vger.kernel.org>; Tue, 08 Dec 2026 23:45:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796802308; x=1797407108; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:subject:references:cc:to:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rCZDTHdmppDuCEtNgvJlZA9fkt9TSvu4ZNJZZgmMUdc=;
+        b=uhcLBjGQOQOhECJ70LQnNA7FDX99X/Edqxvo7f0h2j9UuSfpWMqTgtuN+jvN8Z4kT6
+         xLkocl17l7tp2ft5s44+NyF6mcAl2SDwWO/Xl6EnQRo2g5daIbOF//dE3Zo/S95JOlsR
+         EyQMWfCSViS8aP6coSWLNSFDhOm3UdKu9eI08untRvyXt693SOj8G+KDfixeu2P2CthQ
+         x1s4BqVFRSeeEg+kXZLyKJi3IioBgVe8ygkWBlaSiPptJdQvn1gPTRdoVFV0k0ZHtVYk
+         afwV4+y8swiO41fBL7408b4IKlBYSdINwSh1AsEwncQgxY2Rq7nDXiQCcp+GZXTk8vy/
+         KqWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796802308; x=1797407108;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:subject:references:cc:to:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rCZDTHdmppDuCEtNgvJlZA9fkt9TSvu4ZNJZZgmMUdc=;
+        b=D4zASLlfEIs4aMO0de+e+eQZwNSV8Tz+Lyk86nt255jdAAxZiAmruK86g5KoiBxybJ
+         yiM4stshCIWOadAeEyCz1+OLWPKx4KSyVx+/NPyuyW4FfHurQCk3YWEKyTGg0+nghrEB
+         iMVoiH7OkmjSPe2FGTkqeWnRKUtYMj/NFGZ7XvA0r2N3VHJgxZGmshctPiXJ734vXubD
+         I5w0UNtoLLgMNPfMgh+pi6sr16CxxC5K+2W9d8itvsEd1jSqHJtckCdabUfiSYYKKam4
+         7QuXFLFuRLqe4B9fGPobZ8vC3brQiFrxHxSCGhmgvkVbaldwQ/Lql2F9w96KdlPmPYVm
+         9vXg==
+X-Forwarded-Encrypted: i=1; AL+hErHzyQbXzdEoW/f64PwbJ/0zJGOQ4l7YUspnQai5klVYbAgIrACaOs4HREkcYx/FrQkuQ7hFVUEACfsSfUjT@vger.kernel.org
+X-Gm-Message-State: APuU4Z/b5JlB1lYjZkAu6TV3mZ0RjoGRG6Lx81ZgfqmyBezc2KA8fgD1
+	V10CyxWk+7dYxWrM+2GEw5J1/76bPeS5aB4LFDVGgIKRcbhmWy9LZJoY
+X-Gm-Gg: AZFdTZdJ/FZljrXRfoffMaAcvJYJa7onBRU+HYKTR4MuPi1hQh8q7D04G2yrbsYG8w2
+	KaTq0iVSRZkDg8hAy6CDQ7RBB25cXuPm+ob7WVCYz8fXK4rpj1KsTAHnwNWgzXuSdnA8ZpDVAQn
+	bVDVuofOCynMfTcXyWuxgPqoFxlkwtKS35gSgMttMKJ7/6jMBDh1liv+yvgt/XONTHBp0y3OJOy
+	cZ2XJtSQ5Z2/ieKzkJebYFTEfBdXQuRe28BXD3sE6Y22+yf9I6GHb58u4UvnVrV79bVYJhhWGwb
+	IkDSHogB0yWOpwqxWM3ZdC6iowdLsQQ/vHIkHsEksjWbvtBHx2HF8QPAzf2gYyRTU3J0NTyiCIg
+	w3G/auGg5P8Gi0DKQ0CFOD1/hz9PcCIaRXGyeZ2BAmkDMF/N2Orvmro6R+2Xm1Qi5pfLvtRt4HE
+	yr5naAyK84rVGZekZYshTIAPdYoHl6bvDAwtgpG6Q7LGGKjDrtT9GtiOwALzC7BWBv9TV3xXHY5
+	2YtLbxa3d9dXXA+c9kZzRl8HGswweORUvRlgkt46T08QFxbmYKBx7TS/punBG49zxkmvqjIw6cy
+	KpXN/lIjP4aCgKBCLDYOsz3yZuslY1xiIhIRT/Pt28/SP6F3Mp0IS3bs8j6Dq6WLQYsejjbE
+X-Received: by 2002:a17:907:3118:b0:c34:1ed:54d9 with SMTP id a640c23a62f3a-c55960f5070mr103425166b.4.1796802307614;
+        Tue, 08 Dec 2026 23:45:07 -0800 (PST)
+Received: from [192.168.1.152] ([95.27.158.110])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597bc7bfcsm56517866b.14.2026.12.08.23.45.06
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 23:45:07 -0800 (PST)
+Message-ID: <9450dd2a-f4ac-40fe-a0f4-87d4da19cc36@gmail.com>
+Date: Wed, 9 Dec 2026 10:44:58 +0300
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -63,298 +92,24 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261209-qcom-ported-fuel-gauge-v1-1-44e9c345ec53@ixit.cz>
+User-Agent: Mozilla Thunderbird
+To: devnull+fabricioakio.gmail.com@kernel.org
+Cc: abelvesa@kernel.org, alexeymin@minlexx.ru, andersson@kernel.org,
+ conor+dt@kernel.org, devicetree@vger.kernel.org, fabricioakio@gmail.com,
+ konradybcio@kernel.org, krzk+dt@kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-remoteproc@vger.kernel.org,
+ lumag@kernel.org, martin.botka1@gmail.com, mathieu.poirier@linaro.org,
+ robh@kernel.org
+References: <20261125-sdm660-adsp-proxy-rail-v1-1-b91784c69623@gmail.com>
+Subject: Re: [PATCH 1/2] remoteproc: qcom: pas: Vote the SDM660 ADSP's power
+ domain while it boots
+Content-Language: ru-RU, en-US
+From: Nickolay Goppen <goppennick2004@gmail.com>
+In-Reply-To: <20261125-sdm660-adsp-proxy-rail-v1-1-b91784c69623@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 09, 2026 at 02:15:50AM +0100, David Heidelberg wrote:
-> Add device-tree binding schema for the Qualcomm 3rd generation fuel gauge
-> hardware found in PMI8998 and PM660 SPMI PMICs.
+I've already added this in my series
 
-This was already sent a year ago, so please keep versioning correct and
-implement feedback already received.
+https://lore.kernel.org/linux-arm-msm/20261114-qcom-sdm660-rproc-pmdomain-v1-0-980f956e5154@mainlining.org/T/#m854e5af51a0bfede1a27aae53b9fcdbd1d982682
 
-https://lore.kernel.org/all/20251124-pmi8998_fuel_gauge-v1-1-dd3791f61478@ixit.cz/
-
-> 
-> Describe all three core SPMI peripherals (BATT_SOC, BATT_INFO, MEM_IF),
-> the three direct-mapped SRAM DMA partitions on PMI8998 (DMA0-DMA2), all
-> 16 hardware interrupts, the RRADC IIO channels (batt-id, plus die-temp on
-> PM660 for TSMC oscillator calibration), and optional board-specific
-> thermistor coefficient and current-sensing source properties.
-> 
-> Signed-off-by: David Heidelberg <david@ixit.cz>
-> ---
->  .../bindings/power/supply/qcom,pmi8998-fg.yaml     | 219 +++++++++++++++++++++
->  MAINTAINERS                                        |   7 +
->  2 files changed, 226 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/power/supply/qcom,pmi8998-fg.yaml b/Documentation/devicetree/bindings/power/supply/qcom,pmi8998-fg.yaml
-> new file mode 100644
-> index 0000000000000..1e2f4562dd3e2
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/power/supply/qcom,pmi8998-fg.yaml
-> @@ -0,0 +1,219 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/power/supply/qcom,pmi8998-fg.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Qualcomm Gen3 SPMI PMIC Fuel Gauge
-> +
-> +maintainers:
-> +  - David Heidelberg <david@ixit.cz>
-> +
-> +description:
-> +  Qualcomm 3rd generation fuel gauge hardware found in PMI8998 and PM660
-> +  SPMI PMICs. It consists of battery state-of-charge (BATT_SOC), battery
-> +  information (BATT_INFO), and SRAM memory interface (MEM_IF) peripherals,
-> +  plus direct-mapped SRAM DMA partitions (DMA0-DMA2) on PMI8998.
-> +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - qcom,pmi8998-fg
-> +      - qcom,pm660-fg
-> +
-> +  reg:
-> +    minItems: 3
-> +    maxItems: 6
-> +
-> +  reg-names:
-> +    minItems: 3
-> +    maxItems: 6
-
-List names here with minItems.
-
-> +
-> +  interrupts:
-> +    items:
-> +      - description: State-of-charge algorithm cycle update
-> +      - description: First state-of-charge estimate ready
-> +      - description: Battery state-of-charge delta
-> +      - description: Monotonic state-of-charge delta
-> +      - description: Monotonic state-of-charge low threshold
-> +      - description: Monotonic state-of-charge empty threshold
-> +      - description: Monotonic state-of-charge high threshold
-> +      - description: Monotonic state-of-charge full threshold
-> +      - description: Predicted battery voltage delta
-> +      - description: Battery voltage low threshold
-> +      - description: Battery ESR delta
-> +      - description: Battery missing detection
-> +      - description: Battery temperature delta
-> +      - description: Interleaved memory access ready
-> +      - description: Memory interface exception
-> +      - description: Direct memory access grant
-> +
-> +  interrupt-names:
-> +    items:
-> +      - const: soc-update
-> +      - const: soc-ready
-> +      - const: bsoc-delta
-> +      - const: msoc-delta
-> +      - const: msoc-low
-> +      - const: msoc-empty
-> +      - const: msoc-high
-> +      - const: msoc-full
-> +      - const: vbatt-pred-delta
-> +      - const: vbatt-low
-> +      - const: esr-delta
-> +      - const: batt-missing
-> +      - const: batt-temp-delta
-> +      - const: ima-rdy
-> +      - const: mem-xcp
-> +      - const: dma-grant
-> +
-> +  io-channels:
-> +    minItems: 1
-> +    maxItems: 2
-> +
-> +  io-channel-names:
-> +    minItems: 1
-> +    maxItems: 2
-> +
-> +  qcom,battery-thermal-coefficients:
-> +    $ref: /schemas/types.yaml#/definitions/uint8-array
-> +    minItems: 3
-> +    maxItems: 3
-> +    description:
-> +      Three hardware coefficients (C1, C2, C3) characterizing the battery
-> +      pack NTC thermistor curve, programmed into BATT_INFO_THERM_C1..C3.
-> +      When omitted, the bootloader-configured values are preserved.
-> +
-> +  qcom,ibatt-sensing-source:
-> +    $ref: /schemas/types.yaml#/definitions/string
-> +    enum:
-> +      - batfet
-> +      - external-rsense
-> +      - batfet-smb
-> +    description:
-> +      Battery current sensing path configured in BATT_INFO_IBATT_SENSING_CFG:
-> +      "batfet" for single-charger BATFET sensing, "external-rsense" for an
-> +      external sense resistor, or "batfet-smb" for parallel SMB charger
-> +      sensing. When omitted, the bootloader-configured setting is preserved.
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - reg-names
-> +  - interrupts
-> +  - interrupt-names
-> +  - io-channels
-> +  - io-channel-names
-> +  - monitored-battery
-> +
-> +allOf:
-> +  - $ref: /schemas/power/supply/power-supply.yaml#
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: qcom,pmi8998-fg
-> +    then:
-> +      properties:
-> +        reg:
-> +          items:
-> +            - description: FG_BATT_SOC peripheral base
-> +            - description: FG_BATT_INFO peripheral base
-> +            - description: FG_MEM_IF peripheral base
-> +            - description: FG_DMA0 SRAM system partition base
-> +            - description: FG_DMA1 SRAM battery profile partition base
-> +            - description: FG_DMA2 SRAM scratchpad partition base
-> +        reg-names:
-
-minItems
-
-> +          items:
-> +            - const: batt-soc
-> +            - const: batt-info
-> +            - const: mem-if
-> +            - const: dma0
-> +            - const: dma1
-> +            - const: dma2
-> +        io-channels:
-> +          items:
-> +            - description: RRADC battery ID resistance channel
-> +        io-channel-names:
-> +          items:
-> +            - const: batt-id
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: qcom,pm660-fg
-> +    then:
-> +      properties:
-> +        reg:
-> +          items:
-> +            - description: FG_BATT_SOC peripheral base
-> +            - description: FG_BATT_INFO peripheral base
-> +            - description: FG_MEM_IF peripheral base
-> +        reg-names:
-
-maxItems
-
-> +          items:
-> +            - const: batt-soc
-> +            - const: batt-info
-> +            - const: mem-if
-> +        io-channels:
-> +          items:
-> +            - description: RRADC battery ID resistance channel
-> +            - description: RRADC PMIC die temperature channel for oscillator calibration
-> +        io-channel-names:
-> +          items:
-> +            - const: batt-id
-> +            - const: die-temp
-> +
-> +unevaluatedProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/irq.h>
-> +
-> +    battery: battery {
-> +        compatible = "simple-battery";
-> +        charge-full-design-microamp-hours = <4000000>;
-> +        voltage-min-design-microvolt = <3400000>;
-> +        voltage-max-design-microvolt = <4400000>;
-> +    };
-
-Drop node
-
-> +
-> +    pmic {
-> +        #address-cells = <1>;
-> +        #size-cells = <0>;
-> +
-> +        fuel-gauge@4000 {
-> +            compatible = "qcom,pmi8998-fg";
-> +            reg = <0x4000>, <0x4100>, <0x4400>, <0x4800>, <0x4900>, <0x4a00>;
-> +            reg-names = "batt-soc", "batt-info", "mem-if", "dma0", "dma1", "dma2";
-> +
-> +            interrupts = <0x2 0x40 0x0 IRQ_TYPE_EDGE_BOTH>,
-> +                         <0x2 0x40 0x1 IRQ_TYPE_EDGE_BOTH>,
-> +                         <0x2 0x40 0x2 IRQ_TYPE_EDGE_RISING>,
-> +                         <0x2 0x40 0x3 IRQ_TYPE_EDGE_RISING>,
-> +                         <0x2 0x40 0x4 IRQ_TYPE_EDGE_BOTH>,
-> +                         <0x2 0x40 0x5 IRQ_TYPE_EDGE_RISING>,
-> +                         <0x2 0x40 0x6 IRQ_TYPE_EDGE_BOTH>,
-> +                         <0x2 0x40 0x7 IRQ_TYPE_EDGE_BOTH>,
-> +                         <0x2 0x41 0x0 IRQ_TYPE_EDGE_BOTH>,
-> +                         <0x2 0x41 0x1 IRQ_TYPE_EDGE_BOTH>,
-> +                         <0x2 0x41 0x2 IRQ_TYPE_EDGE_BOTH>,
-> +                         <0x2 0x41 0x3 IRQ_TYPE_EDGE_BOTH>,
-> +                         <0x2 0x41 0x6 IRQ_TYPE_EDGE_BOTH>,
-> +                         <0x2 0x44 0x0 IRQ_TYPE_EDGE_BOTH>,
-> +                         <0x2 0x44 0x1 IRQ_TYPE_EDGE_BOTH>,
-> +                         <0x2 0x44 0x2 IRQ_TYPE_EDGE_RISING>;
-> +            interrupt-names = "soc-update", "soc-ready", "bsoc-delta", "msoc-delta",
-> +                              "msoc-low", "msoc-empty", "msoc-high", "msoc-full",
-> +                              "vbatt-pred-delta", "vbatt-low", "esr-delta",
-> +                              "batt-missing", "batt-temp-delta",
-> +                              "ima-rdy", "mem-xcp", "dma-grant";
-> +
-> +            io-channels = <&pmi8998_rradc 0>;
-> +            io-channel-names = "batt-id";
-> +
-> +            monitored-battery = <&battery>;
-> +            power-supplies = <&pmi8998_charger>;
-> +
-> +            qcom,battery-thermal-coefficients = [9d 50 ff];
-> +            qcom,ibatt-sensing-source = "batfet";
-> +        };
-> +    };
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 4ce4a9725d01b..62ab4db33cbe7 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -23385,16 +23385,23 @@ M:	Srinivas Kandagatla <srini@kernel.org>
->  R:	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
->  L:	linux-arm-msm@vger.kernel.org
->  L:	dri-devel@lists.freedesktop.org
->  S:	Maintained
->  F:	Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml
->  F:	drivers/misc/fastrpc.c
->  F:	include/uapi/misc/fastrpc.h
->  
-> +QUALCOMM GEN3 FUEL GAUGE DRIVER
-> +M:	David Heidelberg <david@ixit.cz>
-> +L:	linux-arm-msm@vger.kernel.org
-> +L:	linux-pm@vger.kernel.org
-> +S:	Maintained
-> +F:	Documentation/devicetree/bindings/power/supply/qcom,pmi8998-fg.yaml
-> +
->  QUALCOMM HAMOA EMBEDDED CONTROLLER DRIVER
->  M:	Anvesh Jain P <anvesh.p@oss.qualcomm.com>
->  M:	Sibi Sankar <sibi.sankar@oss.qualcomm.com>
->  L:	linux-arm-msm@vger.kernel.org
->  S:	Maintained
->  F:	Documentation/devicetree/bindings/embedded-controller/qcom,hamoa-crd-ec.yaml
->  F:	drivers/platform/arm64/qcom-hamoa-ec.c
->  
-> 
-> -- 
-> 2.55.0
-> 
