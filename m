@@ -1,117 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796843901;
-	b=g6Uu00CmJB9Y406RwQ2/vTJlr/aBIdu58x7S+UgtMqflhLxn+Lj9lAzDXdSXbNLuRxG2
-	 zr9Z1ctsZTu2stSmyDb5K3tf/TlZaAKcA9iG1P+LtbRUdCOwxblJN1MZ1T7fikJccnXPg
-	 0RZ+Q3iVlXbC9RGgRA43uYFOynmNonwQkKP86CowVM6oM2NjedtU8bdAmWPvE7Ky3qCvB
-	 z2Ic5Dg0yzU9blxCibGN/VLDCOpyPQ5TG3pwZfRdUurDEfcxrI5lE60rA4Ou5f0QjkYDZ
-	 qyKQZaIX517MAwwLXhJIyIKXNaorUbZSXnH79cWwlJwKQ6pCGJekXP9k+lqfk1rU7nw==
+	t=1796844076;
+	b=Pce2dBFYmQy9EX7kdDa1fvxhyD3ChR1cMXBgIA47WuG+5W+EMQ4voUH0nzoPUmr5SMEA
+	 R4lPMQuO9DaxUsmPaF70S84y0hxEZZqP68hSspSI48ss0tdCmJ4kUL6MiojSKPSr0ejc4
+	 T/R9TDwLjbHpNsOotCGGc9nDnCQwD7K0S9n3sCy4GlSLI9uJVbmWBqAN5aC8rKThi1V7P
+	 M82Q+qC1MWJ2xWCUTX4Bje/inMIsrUo/yepHtIRvb7ownnHEpprKmnn8eftwBqQkrKUvd
+	 023D6s3vIa8Br72ojGnqTX6PWNpOm3bC/Np4988scJBWmQIwjcIh6ydmrfNCV/+l3mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843901;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=M/S0fi7C43WEDydiFhv2lAniYJJJQCChnn0EratSuAI=;
-	b=T/YLJxslDnaVm+swI8vEOVrcZIFPAMglnRuqCfKn4oWUOvTss6QDujkHPYj5/VFvmmna
-	 QgSqmjBfZ6smgRFetMZZH4Nzwi5iLnj7iW7JyY8FKA+t+t2/J1fT35GIJg9RmA7OVuDqX
-	 XFe+e3OlRFLOd+8I8XYjySQYJ6HWuBYHYh/zWiTocgLnOut8yPFTmQX2nAAYeNClTCt1u
-	 d5KeHX5KtFopbhQIsV0gMMG9OzxlVWk5bNaRbA98CcD40Tind0wcVZD+XbrkJ7V1c+Pjc
-	 VApkV/EsFDQMVEQo3ffOy687VmjEQ2eJiRZJGtfxshdkI+xKFwR6W+Vdy6JaVPZZUcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796844076;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zI9g17loengOn3z+P+ZTrgeodajEyHUCLbSJC4jcITo=;
+	b=WbIC7E7t4ABxHev1l3T68GpVNNBANUL51UJ4RTOwnoCP49QdWs/va7a0aXuYCLhMYpQU
+	 /PmpPnh1kPnWeJszwzFiUfQzgcuh1S37p8TPBWF/ksTVcrkoHIXfzBwrBBELRBteR/Dx4
+	 M5sV5+33Wu6nxZOvbeceBS04VBLXz8KWKXM+CKjcJRqg6ZuSPh+0QX6OGDKQrL62AU44T
+	 hKn81LrGw1M9DmdV/WXueltDenmvI1lcwFSt15F6co1u3yi1OlSvROY762SQM6jxC31Wy
+	 ebAYMTHCbBztT5lYtH1fu3dw3vCsqRovL+q2Xt0J0/3kgDkmwEyN3uZ6SYOVUGG2OjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BqMfeus8;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=d9DNrgQA;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wXwJbyT7;
+	arc=none smtp.remote-ip=74.125.224.42
+Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB6D1606A686
-	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 19:18:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB6D1606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D74A9606A323
+	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 19:21:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D74A9606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BqMfeus8;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=d9DNrgQA
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9FnfR8715147
-	for <linux-arm-msm@vger.kernel.org>; Wed, 9 Dec 2026 19:18:20 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=M/S0fi7C43WEDydiFhv2lAniYJJJQCChnn0
-	EratSuAI=; b=BqMfeus8LXj5kJQ4VX6qmjETiAO79cKfdQlEaijVoj0yxFZsvKH
-	8pDcdAkBT4MspKi0/NQj/+nSOs5Y8RUNbpAI3cIWWohidoaNgKCVlfPsjsU6rZZM
-	4j0BpeN+FNA/JQ8I7ahwyot657TRikkChsd3bMsktHh4fGhctiT91l97FFjpXxiG
-	oGOyByZgu8d4+jZN9sY+8wxCuwF8HxoNCr/mXf7DgFMW70bsotxF2GdglYy4yNEa
-	Gq0Vi0GKXTz7JwcV7XmXZA0X2Ts+sfAuJHBT6DgjeIW+OUfsX2rHRYHKcohllTux
-	Ry+HAIzrgAwvcYlFVN/gI0TdQZzRytSk9PQ==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf591a83x-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 19:18:19 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b4ca90ed93so873968a91.3
-        for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 11:18:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wXwJbyT7
+Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-67da564d9f2so1665204d50.1
+        for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 11:21:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796843899; x=1797448699; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796844075; x=1797448875; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=M/S0fi7C43WEDydiFhv2lAniYJJJQCChnn0EratSuAI=;
-        b=d9DNrgQAQjznHASClBEfMnpcF97FDsYdRG5xqoykER33bTGf1C9ANgNoBk4eENnwpc
-         GqypXN8CfxoCrJZCm8lqC3SoMIf/AMkPZkJpMnQqCof4f++T9ON6xic4U2ztzMxbC9co
-         JrK8lL9rNn2DcDlvDXzw0SExZ3jGB7/ubz5NCIApgmo216e6FMWwmoD1ZVgUFi+qPQto
-         nas/QV/mqBvRaO8/SYOh9BExdbPtesrIPIWnMxkJCyB0stjoknrEbzLv7fQVAA2apO2/
-         Q15v8aYAgVJrLXiiIgz4epeUqHby6Zm9DJSaqLA9+ZA/gnWtrrLYeDBQZMjNTKfR/Sfi
-         APLA==
+        bh=zI9g17loengOn3z+P+ZTrgeodajEyHUCLbSJC4jcITo=;
+        b=wXwJbyT7t8Dq49rQiEYqobnsfb5k011096rA/0B0wxTNWHgJRBkT9ZPWcaG01EtJLJ
+         GrpOOtTlNUdxNznCBjqtDT673ETcjDOIra996LkIZPhj/NXXvJxxuieHhcgkrReMdVRI
+         PDyVqXUiz1PGMSJZM6YRmgX/SWSE3Zdwwmubm5UkqsO8JMNVUSSUGrDuQlHObMvfAx4+
+         qb6w8C/drAbutFjoYq5L1mHQH9YGLU7bTWhRAhn3OeFVpChKGH1Cj1l2NhScNL14oHVw
+         1xU1pUn0zykbrPkWoXc8+zR16mC/uFY2uMWS0TyE9Wcz+BXuTa37LCmR91EjwpVvy29/
+         iobg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796843899; x=1797448699;
+        d=1e100.net; s=20260707; t=1796844075; x=1797448875;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=M/S0fi7C43WEDydiFhv2lAniYJJJQCChnn0EratSuAI=;
-        b=mPSE5yamJSI6Z0Sqz0K5HmdnG/gK1fSXbTGyKEBInUHJ/2T67EAODSU3w1uiSr61az
-         S0ASjR/cIaN0WjJyqjU8drkZ75cE8q7lkfpLAjmaAxqkBtv5zWstP+bRjuHskt7vjUCA
-         EYCVXFMz+e9iOgUUOMd1PMx7xTX+4duiYjs9v4CPF5zhueS6QWfIqJaJsL/QjS1CBAIS
-         i7iE9DP9An7p2yQuNv9wGAC0aw3ZF3L3ApV0LqW+2iUVdn0yVQzNJqfc5SaQZXNP+5/h
-         OjgmRiXmnfPNOm4xQ1QvWGprsSSXxzkotLYIKv/X+ZgYMzq8DjNnWKw5ddPicMij47OK
-         eZyw==
-X-Gm-Message-State: AB4q+uEhP1RSxWVma6IiKKxtFAKY/5nbSymCHnD7vPi5GfWecKZVLQAk
-	C5j+Maq5Xo1FwBNg9Em/RyDNsTisylYIdKFGWQh4JOoerub3KIzpPX6LiLM58UWxxYVGzNrVpb/
-	okMdjv5BDM9MowYSjo89hMhhW/kBhZYMSV3xbBiojntHiQPNMkhNaXXxa0T3K6cVRlMoJ
-X-Gm-Gg: AZFdTZeD3GDHVmH+RexzGNpDSAwXcDOH5IUPBLNZyLTa6T2pq9KF6RDntFZQVnEwNe8
-	RK9bS8oj/OGXaRjC7moNPEqK13LfsQDvi5qTYoiIMa9PKa1/GAh5So4IKnb2fJyZKbNApqMejQG
-	ErCsiaeQcnWO7c33i8SsibVwDCaAwIAn9uaFOdYajaFE+ckKSTF5ERMXUhepTt5V1V4mL1ruDA7
-	hr75lYs0v8GNvGkVURXPpv3EChDTuzRa0NqZ9BsHRwq6Yvs0OHxZBk4/G9Gf+BFrdTgBPqitj7q
-	N1R3/Ppl8nW7yXVS8CTJAgZf9vN6cmIEMTPPmxOZBTmzNCF7Njdngg4D0lx43cx7ut/AhGVCRnd
-	bTdYpUA7UwYG9J4jtvBRXhzo65nNZEOaSKUVebgyDif+m1G7cnOX5yPbmQ1ig5DhW/kt4k+zm/Y
-	SFQitXAKd7t0li0971SVNdkYVsdfSwACS4Dv5BKBcVZTXhfY9c7A8x6u0=
-X-Received: by 2002:a17:90b:2789:b0:3ac:bfa7:b079 with SMTP id 98e67ed59e1d1-3b86f39c68dmr3605160a91.7.1796843899110;
-        Wed, 09 Dec 2026 11:18:19 -0800 (PST)
-X-Received: by 2002:a17:90b:2789:b0:3ac:bfa7:b079 with SMTP id 98e67ed59e1d1-3b86f39c68dmr3605133a91.7.1796843898506;
-        Wed, 09 Dec 2026 11:18:18 -0800 (PST)
-Received: from hu-ymg-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d214ed9sm524387a91.5.2026.12.09.11.18.14
+        bh=zI9g17loengOn3z+P+ZTrgeodajEyHUCLbSJC4jcITo=;
+        b=s7aEJNvNUCRhuLfxwT7t4arNrNC94nz6GFeXM62pKxRI9cY4OR818TZAgLJ1F+9USB
+         TFVliYTNUWkD0fMRTL09Do+BryX9K0es3RJZFynbnXfG05agTYhrTja4oSrXMe2CI5br
+         5xzJc0riMyaCExoeec6Nx+AELTco17QJATzjdXfNnrAFQ9cseX9lpf1iLi+AIqaGMcat
+         TeAqUMxvTE6rexHvEQ/hVociWDo4P2kU3tFIYKkZUzyhrEVGUqxkyIvYW8AiEVaPXWZI
+         0ZAj5U3EFvDPbv4oKCc4nEsgSFRxpoSSUL/LHor+5lBHToVcte3f5/S0lNFy2LZD1nPz
+         UmAw==
+X-Forwarded-Encrypted: i=1; AL+hErHvYHgsLIg5+yBfiuJL6YI40A1Lhlbli/I6Ninqd0/OCL4hTagLyLNpPGXe8GQD2KUOmJhM2wuiZZFdyBZB@vger.kernel.org
+X-Gm-Message-State: APuU4Z8RtiTBnDzAnQrviDahNHUT6KakoWkeHm5ajg8CD6HX4/DxxNEN
+	rPmW9RURkH4M0ljfGp9rwHEMx51zAdlk9AE8EBPBq65PZp1+27JHhjVX
+X-Gm-Gg: AZFdTZd6/Wk9xrxKg+xcSkOcgk8PDikYR+MewyKyy8G7XmWPgJnN281ElFoxmCaIUCl
+	X840w/FeGWusWyaYjCVxZL6z0oprzL33OLAOsYR8fZPJnr6ipyScZS+6/4kJUH4DNtVss5IphAT
+	t2wgJ8kpLo3GydeUWAVncByITogt+Yo0IMlecA8TUtkexYBR58Aof9jUjzfE9o1nYI1m+hwhQrR
+	OZNoEVVGJRgrwHprQHIzFVm5Z8SRFouk5d9PEKFsgtk4RLtWqQYOPe1htkOqtcsZhlkk0x75G4d
+	n7bgpSTJEtHfSbF1Y1PlpgJ9hKCVkxRMn6c84ZCqk0ZWknReqoPN5uquWLPtM544bhyZmTP2Twe
+	E/sgR4bGkgJbaWwWdzGpikij2rLwF8+7LREG0sGzHMAoAed5vrBF26NDLSt29Prp3UewEQE7ued
+	gb9V8z7BxJq43psAbbCypEAIDCSJE+cbbFXN0/clo0TFaDkS/i/aWyhUpIBHTgpz3T9w3s+saHc
+	4kl6cgaqvuL93c3mRfVyd4vYAgwZx8sEwDK/+tKZVg+njf4TVBqKs2ZzTIerFF8LMen0QzPmdJs
+	Vq99uf4AgjNSXiGvocQhMJrFB7wP40n8DjGSk0Nrh9OHwciaYjvSMqq6ekW7ANI/Oxn9rrbo23F
+	lI5YlD3tyhxLlnUYanQpjVtpk6sgjN3B8Y4P9A62gW58AmK3tK9aJFBNcYh8=
+X-Received: by 2002:a05:690e:1488:b0:67d:e75f:123e with SMTP id 956f58d0204a3-6802db2be03mr2064768d50.62.1796844074840;
+        Wed, 09 Dec 2026 11:21:14 -0800 (PST)
+Received: from zeppelin-x.sky.internal (dhcp-9-244-177-183.gobrightspeed.net. [9.244.177.183])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802cac6d12sm1714419d50.4.2026.12.09.11.21.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 11:18:18 -0800 (PST)
-From: Yadu M G <yadu.mg@oss.qualcomm.com>
-To: Manivannan Sadhasivam <mani@kernel.org>,
-        Alim Akhtar <alim.akhtar@samsung.com>,
-        Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>,
-        Stanley Jhu <stanleyjhu@google.com>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Kumar Dwivedi <ram.dwivedi@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-scsi@vger.kernel.org,
-        devicetree@vger.kernel.org, Bartosz Golaszewski <brgl@kernel.org>
-Subject: [PATCH v3] scsi: ufs: dt-bindings: Add compatible for Seca SA8787P UFS Host Controller
-Date: Thu, 10 Dec 2026 00:48:12 +0530
-Message-ID: <d661a40b986e72a675a5315a7adec299833dca49.1796843892.git.yadu.mg@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
+        Wed, 09 Dec 2026 11:21:14 -0800 (PST)
+From: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
+To: Sudeep Holla <sudeep.holla@kernel.org>,
+	Cristian Marussi <cristian.marussi@arm.com>
+Cc: Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
+	Pragnesh Papaniya <pragnesh.papaniya@oss.qualcomm.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	arm-scmi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org
+Subject: [PATCH RFC] firmware: arm_scmi: quirk: Rate limit PERF_LEVEL_SET fast channel writes on X1E80100
+Date: Wed,  9 Dec 2026 14:21:11 -0500
+Message-ID: <20261209192111.17791-1-felipe.infante.de.castro@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -122,98 +103,141 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: UjZ9ZL7BujyHVQ4Rw8td7oRVq8iW3PbH
-X-Proofpoint-ORIG-GUID: UjZ9ZL7BujyHVQ4Rw8td7oRVq8iW3PbH
-X-Authority-Analysis: v=2.4 cv=B4MsQ+tM c=1 sm=1 tr=0 ts=6b19a97b cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=KiTKUbYwaCXuUAD60eIA:9 a=iS9zxrgQBfv6-_F4QbHw:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA3MiBTYWx0ZWRfX6TWgsyPFQVwe
- LlIhcrVzKjHuP2pk8ldtmGpTpAIkEpRNc4wgvdn4ft7puW4XsP5UTHv0Hmb0KTBRYniJ0nspAwK
- JejDBZkmXaJJMx/b1yGyH24wP1BARks=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA3MiBTYWx0ZWRfX/Z6g1ZZMfxP6
- gyXaTH4ZsV3vA6v2V/p2Yv0AZXXYcCiDz/WKoFIVvOtsehQn757xU6a0NQrPY++oD/YaqD9tdHD
- 3JdFWivQmFTN5qjyNVDkvj1d1l3y4cG2akO1ugYCpisE3qPObrPCTmNtHPXf9hbQcp3NzkEnH63
- pBCVRhLjDF4n5iyoMgztQF47X1UF+q8vq8wkHIC8j7apYCHgLwDufZ9bJc1PXtkx6qhi+X5g9BW
- AgeBsI3Kx8+ZJj7SgUGpF69OReI0A0k+bpZa+gh1Wa9ZGOozjJqxytYFPaB2VDq+RLZSNLvtG1k
- dnYQW/t93wHH4iIFOCtQrGDiOXmTPN/OGumaPVIMmlg32F2Kxbmv0GVvws2eAfQnGH7gMnq0ZRC
- Mb2FY9NBiZBuhVef7Yb95B6lUYOxEJ0vXjhw2EGrOjvxy3XSORyYBg+JgSWRBkL+HfLAO/L9QgZ
- uPTirNOEWIRRB4wOzMA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 suspectscore=0 phishscore=0 adultscore=0 impostorscore=0
- spamscore=0 lowpriorityscore=0 malwarescore=0 clxscore=1015
- priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090072
 
-Document the UFS host controller on the Qualcomm Seca SoC when its
-resources are managed by firmware. As on SA8255P, the platform firmware
-implements an SCMI server that manages UFS resources such as the PHY,
-clocks, regulators and resets via the SCMI power protocol. As a result,
-the OS-visible DT only describes the controller's MMIO, interrupt, IOMMU
-and power-domain interfaces, making SA8255P the appropriate fallback
-compatible.
+On X1E80100 the firmware drops a PERF_LEVEL_SET written to the fast
+channel shortly after the previous one for the same domain. The domain
+then stays at the level of the earlier request, and since the governor's
+request has not changed nothing is written again until it does. A cluster
+asked for its highest OPP can stay at the lowest one (710400 kHz) for the
+whole of a steady load.
 
-Like the other firmware-managed controllers on Seca, use the SA8787P
-part number for this compatible, as done for Nord with SA8797P.
+The firmware reports no rate limit for the performance domains or their
+fast channels, so scmi-cpufreq sets no transition delay and schedutil
+runs with a rate limit of 45us.
 
-Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
+Measured on a Microsoft Surface Laptop 7 15" with a pinned probe and a
+trace of scmi_fc_call: of the samples whose last two level requests were
+less than 500us apart, about one in five ran at the lowest OPP although
+the last request was for the highest; at 500 to 1000us it was 2%, and
+above that 2 in 974. With schedutil's rate limit raised by hand, 35 of
+1502 samples were affected at 45us, 1 of 1542 at 500us and 0 of 1322 at
+1000us.
+
+Give the PERF_LEVEL_SET fast channel a rate limit of 1000us when the
+firmware reports none, so that scmi-cpufreq passes it on as the
+transition delay. A firmware that starts to report a limit keeps its own
+value.
+
+The measurements were taken, and the patch and this message written,
+with an AI coding assistant (Claude Fable 5.2).
+
+Link: https://lore.kernel.org/r/20261208040333.303678-1-felipe.infante.de.castro@gmail.com
+Signed-off-by: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
 ---
-Seca is a Qualcomm automotive SoC. The Seca SoC and board device
-trees using this compatible are posted at:
-https://lore.kernel.org/r/20261202-seca-base-dts-v2-0-43d1951f68e7@oss.qualcomm.com
 
-That series still uses the old qcom,secaau-ufshc names; its v3,
-which uses this compatible as documented here, follows from Bartosz.
+Notes:
+    RFC because the value and the scope are guesses from one machine:
+    
+     - 1000us is the smallest value I tried that lost no request (500us
+       still lost 1 in 1542). Qualcomm may know the real minimum interval.
+     - The match is limited to "qcom,x1e80100" because that is the only
+       platform I could measure. X1P42100 and others may need it too.
+    
+    Tested on a Microsoft Surface Laptop 7 15" (X1E80100) with this change on
+    a 7.3.6 distribution kernel: the quirk is reported as enabled at boot,
+    schedutil's rate_limit_us reads 1000 on all three policies with nothing
+    set from userspace, and still does after CPUs 8-11 are taken offline and
+    online. A pinned probe in two 60 second passes found 0 of 2029 samples
+    running at the lowest OPP while a frequency above 1.5 GHz was reported;
+    the same probe found 35 of 1502 on the unpatched kernel.
+    
+    On next-20261209 it is compile-tested only (arm64 defconfig, W=1, with
+    and without CONFIG_ARM_SCMI_QUIRKS); I have not booted linux-next on this
+    laptop.
 
-Changes in v3:
-- Use qcom,sa8787p-ufshc instead of qcom,secaau-ufshc: firmware-managed
-  controllers use the SA8787P part number, as Nord does with SA8797P
-  (Krzysztof, Bartosz)
-- Reword the commit message and subject
+ drivers/firmware/arm/scmi/perf.c   | 19 +++++++++++++++++++
+ drivers/firmware/arm/scmi/quirks.c |  3 +++
+ drivers/firmware/arm/scmi/quirks.h |  1 +
+ 3 files changed, 23 insertions(+)
 
-Changes in v2:
-- Fold the new compatible into an enum with the SA8797P entry
-  (Krzysztof, Sashiko)
-- Explain the qcom,secaau- prefix in the commit message (Sashiko)
-- Rename to "SecaAU UFS Host Controller"; the Linux-managed
-  qcom,seca-ufshc is documented separately by Bartosz:
-  https://lore.kernel.org/r/20261127-seca-scsi-ufs-v1-1-4af7bb40c4aa@oss.qualcomm.com
-
-v2: https://lore.kernel.org/r/2e02682435560e91d7e47ef5851054854e823249.1796217713.git.yadu.mg@oss.qualcomm.com
-v1: https://lore.kernel.org/r/61136dcb5cde2c0cfe1b8f3a488e9edcf36043cf.1795517687.git.yadu.mg@oss.qualcomm.com
-
-This series was prepared with help from an AI coding assistant
-(Claude). It assisted with review on the device tree, bindings and
-driver (formatting and alignment fixes), rewording commit messages,
-and running the validation steps (checkpatch, dt_binding_check,
-dtbs_check and W=1 builds). All changes were reviewed and tested on the
-Seca Ride board.
----
- Documentation/devicetree/bindings/ufs/qcom,sa8255p-ufshc.yaml | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/Documentation/devicetree/bindings/ufs/qcom,sa8255p-ufshc.yaml b/Documentation/devicetree/bindings/ufs/qcom,sa8255p-ufshc.yaml
-index 66d73e9025d6..d87b2b1f1540 100644
---- a/Documentation/devicetree/bindings/ufs/qcom,sa8255p-ufshc.yaml
-+++ b/Documentation/devicetree/bindings/ufs/qcom,sa8255p-ufshc.yaml
-@@ -14,7 +14,9 @@ properties:
-     oneOf:
-       - const: qcom,sa8255p-ufshc
-       - items:
--          - const: qcom,sa8797p-ufshc
-+          - enum:
-+              - qcom,sa8787p-ufshc
-+              - qcom,sa8797p-ufshc
-           - const: qcom,sa8255p-ufshc
+diff --git a/drivers/firmware/arm/scmi/perf.c b/drivers/firmware/arm/scmi/perf.c
+index 5d8b87573..150bc0865 100644
+--- a/drivers/firmware/arm/scmi/perf.c
++++ b/drivers/firmware/arm/scmi/perf.c
+@@ -23,6 +23,7 @@
  
-   reg:
+ #include "protocols.h"
+ #include "notify.h"
++#include "quirks.h"
+ 
+ /* Updated only after ALL the mandatory features for that version are merged */
+ #define SCMI_PROTOCOL_SUPPORTED_VERSION		0x40000
+@@ -825,6 +826,21 @@ static int scmi_perf_level_limits_notify(const struct scmi_protocol_handle *ph,
+ 	return ret;
+ }
+ 
++/*
++ * The firmware drops a PERF_LEVEL_SET written to the fast channel shortly
++ * after the previous one, and reports no rate limit for the channel. Requests
++ * less than 500us apart were lost in about one case in five, none at 1000us.
++ */
++#define QUIRK_PERF_LEVEL_SET_FC_RATE_LIMIT_US	1000
++
++#define QUIRK_PERF_LEVEL_SET_FC_RATE_LIMIT				\
++	({								\
++		if (fc[PERF_FC_LEVEL].set_addr &&			\
++		    !fc[PERF_FC_LEVEL].rate_limit)			\
++			fc[PERF_FC_LEVEL].rate_limit =			\
++				QUIRK_PERF_LEVEL_SET_FC_RATE_LIMIT_US;	\
++	})
++
+ static void scmi_perf_domain_init_fc(const struct scmi_protocol_handle *ph,
+ 				     struct perf_dom_info *dom)
+ {
+@@ -851,6 +867,9 @@ static void scmi_perf_domain_init_fc(const struct scmi_protocol_handle *ph,
+ 					   &fc[PERF_FC_LEVEL].set_db,
+ 					   &fc[PERF_FC_LEVEL].rate_limit);
+ 
++	SCMI_QUIRK(perf_level_set_fc_rate_limit,
++		   QUIRK_PERF_LEVEL_SET_FC_RATE_LIMIT);
++
+ 	if (dom->set_limits)
+ 		ph->hops->fastchannel_init(ph, PERF_DESCRIBE_FASTCHANNEL,
+ 					   PERF_LIMITS_SET, 8, dom->id,
+diff --git a/drivers/firmware/arm/scmi/quirks.c b/drivers/firmware/arm/scmi/quirks.c
+index f07de6b9b..567c09460 100644
+--- a/drivers/firmware/arm/scmi/quirks.c
++++ b/drivers/firmware/arm/scmi/quirks.c
+@@ -173,6 +173,8 @@ struct scmi_quirk {
+ DEFINE_SCMI_QUIRK(clock_rates_triplet_out_of_spec, NULL, NULL, NULL);
+ DEFINE_SCMI_QUIRK(perf_level_get_fc_force, "Qualcomm", NULL, "0x20000-");
+ DEFINE_SCMI_QUIRK(clock_attributes_latency_missing, "AMLOGIC", NULL, "0x0");
++DEFINE_SCMI_QUIRK(perf_level_set_fc_rate_limit, "Qualcomm", NULL, "0x20000-",
++		  "qcom,x1e80100");
+ 
+ /*
+  * Quirks Pointers Array
+@@ -184,6 +186,7 @@ static struct scmi_quirk *scmi_quirks_table[] = {
+ 	__DECLARE_SCMI_QUIRK_ENTRY(clock_rates_triplet_out_of_spec),
+ 	__DECLARE_SCMI_QUIRK_ENTRY(perf_level_get_fc_force),
+ 	__DECLARE_SCMI_QUIRK_ENTRY(clock_attributes_latency_missing),
++	__DECLARE_SCMI_QUIRK_ENTRY(perf_level_set_fc_rate_limit),
+ 	NULL
+ };
+ 
+diff --git a/drivers/firmware/arm/scmi/quirks.h b/drivers/firmware/arm/scmi/quirks.h
+index 11b57ffb2..ba6e36fe6 100644
+--- a/drivers/firmware/arm/scmi/quirks.h
++++ b/drivers/firmware/arm/scmi/quirks.h
+@@ -49,5 +49,6 @@ static inline void scmi_quirks_enable(struct device *dev, const char *vend,
+ DECLARE_SCMI_QUIRK(clock_rates_triplet_out_of_spec);
+ DECLARE_SCMI_QUIRK(perf_level_get_fc_force);
+ DECLARE_SCMI_QUIRK(clock_attributes_latency_missing);
++DECLARE_SCMI_QUIRK(perf_level_set_fc_rate_limit);
+ 
+ #endif /* _SCMI_QUIRKS_H */
 
-base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
 -- 
-2.43.0
+2.56.1
 
