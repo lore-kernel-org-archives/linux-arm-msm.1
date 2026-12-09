@@ -1,87 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796854075;
-	b=0pz8i9LJkMdwr8S6W7Udloz+WMNUmd7bSvW87pP3ZnazEAljPoAXg47WQYGT+ppVJPhr
-	 ubVHzaL1dmGg6Mjg5jXFekqLziNPFtjCGDf8Yd3SBXlSpohM5QppYfiTuyAeiOCTEfbXo
-	 g2QIoUBnGM/Qqiz9OGvvTUZZAw2E+Fb9a/+/o0Gy0NnlnflZeRs9SrAbAnDLyGiDB/TVL
-	 60yAu9JzMT+IXyAjKOI44xVzIGTDFSCjWNyLw/cnp4kMccU3EsCnRVpgFj8j+e7o3nHJa
-	 oRucAiuYV/ubuICfJP4OVcn/bbZo+kJFfi1Q/P+XuTE7AZsnGmpbDpcPb5B9Gz3527w==
+	t=1796855018;
+	b=zl9wdBlvUq37nzxaJNUWAvIU4eBu9Er5Z379LBYUoljMGPR/DaYKR92lou0yppKDcFkw
+	 4KRVHGfI0eedf1N/eQWMguFr9tEtu7i+Eg1wPfxb9YKNJmvshNI8f23vz1YrN1K9ylrxJ
+	 sJ+OYfIZFacjxt45iLXhkxk1oINIkO65JGHfKuV0Ivg82OV5yDZsIBAKkRz3JltYWuUFa
+	 NvUodGsp87NXr72Htbfq7NBHSKbS45bCiPIs0pfwefupmKlyAsFQmHgpz+rBqYYBp2fEc
+	 MDdQizYpcuNk/KTALQz52zoPR9TU8nGdYFZe2kyyNdB+Y+Py/VXyWngk0iNQq6mSLFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796854075;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796855018;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=wPynsdymzCB2zkTjTwGShJ/E1SsjcvhKXhrs/6eFDBQ=;
-	b=DlJ9eOptvMiY1J8rPGNXrYqtiTMUnB32DN7A+Z+k696WFeQ3yq5TZCIs2aHUMSoAcGsp
-	 MZFG65Z4sl2UG2uvZGQoUlMfPVEczZw/CJt8waSWIbbgveNFOwsNU0EGrRbbCAhdZzEx5
-	 +kc8OUcoQp0SHUZSYFi9NDVg2RceNbiwBUjJS3ghB4kHPMYqbQFSVlhbY7thIvmfOOYzH
-	 GLS7NZ/iM82tJ5Tsfx7gd/ujlbr1mdnvkkN525PGhYeC7ODxZ51a6Z1Br4O6vX3CMXliL
-	 0wNB0f/t+s49Tj13fxrlRqDFh/dKPGRvWbbeNE4oBKftVTp6XdzYye+BJ5eRfQ9DSWA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ZoaNIffZ2nAcgslwchlR0E2LvcRmGFIXNccZ3/IUV5c=;
+	b=hQicIReVluRJkysJHKoMshWaA75FZVW/zuFhEqmV9K89a7cse1gDmwLcWXrfNUHyOg38
+	 0QuuK1wpZuD4ofgfOFTWDYRWKNoYT/cZEvYqJdo1x5PPltptoXo/tnFDyM4dlaPdBm85a
+	 wI58DFmHX9A4RBtG8RFgY8QAjKYMkrwfxrWLNpM1u0vyuMD3hRgruDU+1MNAPhn8Iaop2
+	 IXXVsz86Z/2D+vP/ggyGSYpueZ2UJji9xqLCm0D/6NZ1m5hIc4xm0d8avQd5dVZBFrtl5
+	 7Pyr8Kbr/hTUb3VAKVMk0cz62q3kruUtXHSiS1RDEk+7aQJYmTcowhCZ0+TBjK8WIQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mez3NPkP;
-	arc=none smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=wNV+ChAt;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 878EB606A329
-	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 22:07:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 878EB606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01EF9606A336
+	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 22:23:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01EF9606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mez3NPkP
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c559cc3d4a9so168944066b.3
-        for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 14:07:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=wNV+ChAt
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso10308945e9.2
+        for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 14:23:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796854074; x=1797458874; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wPynsdymzCB2zkTjTwGShJ/E1SsjcvhKXhrs/6eFDBQ=;
-        b=Mez3NPkPXHx55391F+nXW5CMf5nDW0CQiSYmvKhxPQdWcgslTACbcpCOgOqiBr1R3h
-         FFF4pdoST+/xD63PmjwSwYb2ZeV65SwScDGqUKmsS9oj5tAnYk9uQ487AjCjKWwQdo/D
-         Ld8i3Gg7aHTcYL2Lk2vSU86u2vBQqhNFGnL16QLE+rENyS5+e+eG/xiNBd8RhegkE/S/
-         0URebHNRF62wVXWaKHCxppOz2to0xteKXvkRHL0WjXUBakpDzJ9JF2GAryhTBvUc3EKr
-         ldbZ4zE5rBoBki3sT6fVaNjmPaCjm1gSvUhtevFR7gUakpcHdLLuLWoGCIztIeUEecmY
-         QnBQ==
+        d=linaro.org; s=google; t=1796855015; x=1797459815; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZoaNIffZ2nAcgslwchlR0E2LvcRmGFIXNccZ3/IUV5c=;
+        b=wNV+ChAt/NZGvbyAoQZJiGPll0lZrljUp0k76Bh1KgE/mLzbyIwSfJWnzPlkuhgpzl
+         ZTVZisPXFPbeB+TBGWvZFm0DaogyYeYFigTExDjfcc0Oiz4q0ESimxySM06r8TQFr8HS
+         iGnJLDzIj/OujAv8Sm4t3a2N+kdpabRV41MVF34xfQlmEyseSFvvhefHmbVtY1FOL49+
+         Oz0yZqOqw70YCoe5IOkp7740A/gQibiJ1A8LX8A8rIITZ33eKrSjHAxkr7ROISSnzdlv
+         MnvIeNH8I5B4A9d0WDmovNpU2H0pXXylSD52WLgymeD71W7mPny7jV2k0m37IrPk5NYF
+         8jIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796854074; x=1797458874;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wPynsdymzCB2zkTjTwGShJ/E1SsjcvhKXhrs/6eFDBQ=;
-        b=SxjFCBTL+M06D4TNh+TWTZdB7fVcT4sZUni+uQ41wqDsp9E1r5RxlkSml61isAyaLN
-         SCyG5H4TmDnK6lKrPEaoaOli+6RlYhWe4/LmrazcHnWIlQWIdw+sR49MIaktSV6auGRW
-         edzwh5zt5/fS7lmOooA5dr7ZbxE2qEJv6jaUSPusHWrLwN4BINmnQsp9/EzqEa20x/Hv
-         uIQZWtGwrAOoSBXAseX4GiYlOJ/k4ldGbCtiLQKGNlrrHsEl5iPg8ert1+pvGiK8Gf1O
-         Ldb+1yBmCAMiwJ7PHhbNpEgCFg/inrmOtmH8U0i4ZLIq7WloAbGMwG0AwVVRPak3zYwg
-         XX4A==
-X-Gm-Message-State: AB4q+uEPnnGQQYmVqWA6Hpq/iRdzq1phoMlzQJaKaqOWmciPtCTKC1Eg
-	SqzlnWO9CjV/fj+t8vua6319ohOGHK/RGx4N5kdX4wFO4PqHJyuzbnZt
-X-Gm-Gg: AZFdTZeo97m2G054b8s/MPGAAKwKGlGYRotmMIUqXg/anS1/R3Jj6OxxklI4Uk/sMBf
-	AjQexOVzkZ9mNcnXxIv3oAegTLgYOMPBzOQogo6QFesuFUoYYsA4OR/cHCUCAPsNSfOdfKJ4o29
-	87VlL2PyMY2GwIZ/IK0+LE7U6EKxuKoL791q8dUtWxdGgWYYfE7RME7jhRdNlg8BQ4fH5HLFm/F
-	v3mBeARri2J89gqAezNNNmARKQ1h7/mNVU8DOhltUDKChGQm/1yrLroyyZJWPq3mLDqIJkqW0pU
-	vkS2smmJwtTWcfa142/bQXD1S4oYIA9C6YEj/vetBzGwsxkJ/n6t9Xs30fJnc673oPk3i0degmh
-	djjzvjBIpEsYUfDv/gE53do1egbWueN9fFd1kEP4SJLxsB9w9ucK8NqWCh9C0o5sSx0xXvo0c6m
-	+NSHB0C8hSMFBqLq04ADUXsyt2ojMa9RY2FwtvF3fbjyHtXz/mYDQAO1wY50swpk/jEgQRe5puE
-	albXuzeYz2/7TnyvVsxM2QaPUcbPzh0LBvz71JyxMvIaOyetBdubDFUtb7id6chSis1eQigVor8
-	IqijvjeHge0sMIi4sHcjrVdwNRadSIOTxu5wmHSFXo7crzcF417eJ+mCjjWpbBVH
-X-Received: by 2002:a17:906:ae03:b0:c51:24ea:2bd with SMTP id a640c23a62f3a-c55961dfeaamr235395166b.39.1796854074129;
-        Wed, 09 Dec 2026 14:07:54 -0800 (PST)
-Received: from crispy-cucumber.local ([79.133.247.80])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597bc7c13sm116321966b.20.2026.12.09.14.07.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 14:07:53 -0800 (PST)
-From: Erikas Bitovtas <erikas99876@gmail.com>
-Date: Thu, 10 Dec 2026 00:07:42 +0200
-Subject: [PATCH v3 7/7] arm64: dts: qcom: sm7125-samsung: enable
- remoteprocs
+        d=1e100.net; s=20260707; t=1796855015; x=1797459815;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZoaNIffZ2nAcgslwchlR0E2LvcRmGFIXNccZ3/IUV5c=;
+        b=p957qoPqi2qWCoZ3kxXPlBNt8KH7lIScH+IGtNX6ubjDGV3Ke1r6UQa35ltj8ErMW9
+         ZEzJWLQf8fwm0us4U49hY9JiRW4i7cVkHMPkQk9Q5rMyQrN4Psi5PdPM62HXzspwihPY
+         LW3Fxxtcm+Bh/JKArNTtttqjBBQbebBOYm4uGvM8q/Sno0OMsOR69LV+iZeQ6jaNmLRj
+         VyTUIJNKV+PPmfXVJe8qHlVPVNT185GzSF1blWlKgs02l9X3V7rH0YYKXjs1MFU/4bPq
+         7lMVqQiU2MCEDXY9R/Cwtf4n1zTZT36x79xJeZtVVmxWUk8xtjbP3pUbi6doOjRX9ZCv
+         bo1Q==
+X-Forwarded-Encrypted: i=1; AL+hErE0UtrKWjQ+cbeKmAIV2TdMvKK5yiXpD220HZc/G+ZzRyxA/HmU0F4Xc6YM9E+UoyAx67BNKfSi2oZdI9wx@vger.kernel.org
+X-Gm-Message-State: APuU4Z9pqVjvG9q2d4NDeWd39V0+INEmdebN3S+bMCl+i3H2MiK0oMDQ
+	zV4ADeHR9wwm/BVUbhYjX7np/oulgxBS7XJvW9B0+tEG6doK7up2hhwi1tfgu39JL8s=
+X-Gm-Gg: AZFdTZcA1PS4IKhX2EaDPHU441wXui5ieuqROutMAV78zzXOODTVNeo++zs4XFf2Pv6
+	U6/6FvuqDNxVEaIhYZg8pmcRq3ny8kL8MGwXst2eSh6qnNUAjNevOkYeGA6HP0PtyQxWp8b05r5
+	tLoUJw84MwAKb6ng1g6BWYMlB34nsaaiJzeAjsyQ/deqgJjQzgHsb7KC6YZ8/Mhp4D1Zz/BiHVA
+	fZsLsN3AsxE5l6f5vREupluJHsQHkMA43V5R6Ejnk17Yn9MFr46dyjDirAAXFgogemMFP3PjoIc
+	wM6sLrHIYGYwNNE/IRfheDoooJQBSeHKQlsjoZmg/dw/1ywXqXDqobOg+W12i549x6q3JYUjhqY
+	+KTM3dc20shBbCSwk1BmLP/2q9HvIJoFaeGyew/jTPIIli214cBRJaKeO0v8XKW+tPmv5q8lDoo
+	LBkTjkfIQIo5e6X5/KaDAOdT2rVQmz67A0/thR6eupPlmE3khwTloB+zwEdsU/OsQlb6JH6Cx1p
+	wftMLRCGcE0upqPpm7jWeI65CbBYRi3CJuZa00D9u5sVB3sPbs8u4W3/V25TpD7G7XUTpo7VpTw
+	UU+lbak1VsY4Q/Fd6N+/3ZPMcVwUVy9wGxwCigXGOw==
+X-Received: by 2002:a05:600c:1e22:b0:4bb:e7b4:31e5 with SMTP id 5b1f17b1804b1-4bc0ed3bbfdmr73783975e9.9.1796855014806;
+        Wed, 09 Dec 2026 14:23:34 -0800 (PST)
+Received: from [192.168.0.167] ([109.77.105.118])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1aadaca9sm5716735e9.2.2026.12.09.14.23.33
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 14:23:34 -0800 (PST)
+Message-ID: <cd7d1ec2-79bb-4f1b-bfa7-3490b4f3756d@linaro.org>
+Date: Wed, 9 Dec 2026 22:23:32 +0000
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -91,147 +90,42 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/5] media: iris: give the gen1 encoder the visible frame
+ size
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Hans Verkuil <hverkuil+cisco@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261206-b4-iris-gen1-10bit-v1-0-a01a8b901ce1@oss.qualcomm.com>
+ <-_DfkPJ5NFejYj3Qot4m1VZI8zhsas87Z9dTRc6kkHojOZZZ9cQBsVNeviTnZ5D31cBaxN-zWmGDnS9lx6vDzA==@protonmail.internalid>
+ <20261206-b4-iris-gen1-10bit-v1-1-a01a8b901ce1@oss.qualcomm.com>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Content-Language: en-GB
+In-Reply-To: <20261206-b4-iris-gen1-10bit-v1-1-a01a8b901ce1@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-sm7125-samsung-remoteprocs-v3-7-1362e367ffa3@gmail.com>
-References: <20261210-sm7125-samsung-remoteprocs-v3-0-1362e367ffa3@gmail.com>
-In-Reply-To: <20261210-sm7125-samsung-remoteprocs-v3-0-1362e367ffa3@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, cros-qcom-dts-watchers@chromium.org, 
- Mathieu Poirier <mathieu.poirier@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org, 
- Erikas Bitovtas <erikas99876@gmail.com>, linux-remoteproc@vger.kernel.org
-X-Mailer: b4 0.15.2
 
-Enable ADSP, CDSP, IPA, MPSS remoteproc and Venus video codec nodes
-for Samsung Galaxy A52 and A72, and list firmwares needed for them.
-
-Signed-off-by: Erikas Bitovtas <erikas99876@gmail.com>
----
- arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts   | 28 ++++++++++++++++++++++
- arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts   | 28 ++++++++++++++++++++++
- .../arm64/boot/dts/qcom/sm7125-samsung-common.dtsi |  5 ++++
- arch/arm64/boot/dts/qcom/sm7125-xiaomi-common.dtsi |  1 +
- 4 files changed, 62 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts b/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
-index ecba5be8164e..5348c328b70c 100644
---- a/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
-+++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
-@@ -15,6 +15,34 @@ / {
- 	qcom,board-id = <0x22 0x6>;
- };
- 
-+&ipa {
-+	firmware-name = "qcom/sm7125/samsung/a52q/ipa_fws.mbn";
-+
-+	status = "okay";
-+};
-+
-+&remoteproc_adsp {
-+	firmware-name = "qcom/sm7125/samsung/a52q/adsp.mbn";
-+
-+	status = "okay";
-+};
-+
-+&remoteproc_cdsp {
-+	firmware-name = "qcom/sm7125/samsung/a52q/cdsp.mbn";
-+
-+	status = "okay";
-+};
-+
-+&remoteproc_mpss {
-+	firmware-name = "qcom/sm7125/samsung/a52q/modem.mbn";
-+
-+	status = "okay";
-+};
-+
- &rmtfs_mem {
- 	reg = <0x0 0xf4f00000 0x0 0x202000>;
- };
-+
-+&venus {
-+	firmware-name = "qcom/sm7125/samsung/a52q/venus.mbn";
-+};
-diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts b/arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts
-index f18d03de1585..65aad0f4de4c 100644
---- a/arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts
-+++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts
-@@ -15,6 +15,34 @@ / {
- 	qcom,board-id = <0x22 0x5>;
- };
- 
-+&ipa {
-+	firmware-name = "qcom/sm7125/samsung/a72q/ipa_fws.mbn";
-+
-+	status = "okay";
-+};
-+
-+&remoteproc_adsp {
-+	firmware-name = "qcom/sm7125/samsung/a72q/adsp.mbn";
-+
-+	status = "okay";
-+};
-+
-+&remoteproc_cdsp {
-+	firmware-name = "qcom/sm7125/samsung/a72q/cdsp.mbn";
-+
-+	status = "okay";
-+};
-+
-+&remoteproc_mpss {
-+	firmware-name = "qcom/sm7125/samsung/a72q/modem.mbn";
-+
-+	status = "okay";
-+};
-+
- &rmtfs_mem {
- 	reg = <0x0 0xf3700000 0x0 0x202000>;
- };
-+
-+&venus {
-+	firmware-name = "qcom/sm7125/samsung/a72q/venus.mbn";
-+};
-diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi b/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
-index 8ad5d3947f59..4b7c31db0c4c 100644
---- a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
-@@ -13,6 +13,7 @@
- #include "pm6150.dtsi"
- #include "pm6150l.dtsi"
- 
-+/delete-node/ &cdsp_mem;
- /delete-node/ &rmtfs_mem;
- /delete-node/ &ipa_fw_mem;
- /delete-node/ &tz_mem;
-@@ -585,6 +586,10 @@ &qfprom {
- 	vcc-supply = <&vreg_l11a_1p8>;
- };
- 
-+&remoteproc_adsp {
-+	memory-region = <&adsp_mem>;
-+};
-+
- &sdhc_2 {
- 	vmmc-supply = <&vreg_l9c_2p95>;
- 	vqmmc-supply = <&vreg_l6c_3p0>;
-diff --git a/arch/arm64/boot/dts/qcom/sm7125-xiaomi-common.dtsi b/arch/arm64/boot/dts/qcom/sm7125-xiaomi-common.dtsi
-index b9cff60efe6f..8703dcd0021a 100644
---- a/arch/arm64/boot/dts/qcom/sm7125-xiaomi-common.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm7125-xiaomi-common.dtsi
-@@ -13,6 +13,7 @@
- #include "pm6150.dtsi"
- #include "pm6150l.dtsi"
- 
-+/delete-node/ &cdsp_mem;
- /delete-node/ &ipa_fw_mem;
- /delete-node/ &rmtfs_mem;
- 
-
--- 
-2.56.1
-
+On 05/12/2026 23:09, Dmitry Baryshkov wrote:
+> On HFI gen1 the encoder input and output resolutions are set to the
+> aligned format sizes, so a 1280x720 stream comes out as 1280x736 even
+> after userspace crops it to 720 lines with S_SELECTION: the firmware
+> encodes the whole aligned buffer, padding included. Formats whose
+> aligned height differs from the output alignment break completely: the
+> firmware does not scale up, and with a 720-line QC10C input against a
+> 736-line output it returns empty bitstream buffers.
+> 
+> Pass the cropped frame size, limited to the raw size, as the input
+> resolution, and the same size as the output resolution unless scaling
+> was requested, as the venus driver does for the same firmware
+> interface. The padded layout is already described to the firmware by
+> the plane stride and scanlines.
+> 
+> Fixes: 92e007ca5ab6 ("media: iris: Add V4L2 streaming support for encoder video device")
+> Signed-off-by: Dmitry Baryshkov<dmitry.baryshkov@oss.qualcomm.com>
+> ---
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
