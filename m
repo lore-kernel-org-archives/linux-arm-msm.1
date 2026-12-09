@@ -1,122 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796787415;
-	b=ZThTfSrwPMoBiKwY9MWnQ06TG8nxRb15v0MoqZA1eZ/+1lBOa4vHr45EOFoO/zMBoNfc
-	 lMdOgJJLbaV0CSOA7H3za9++NH1zrIgsjsZDWU6EWW7w/Od5ehw7TfgYnwphWv8npjrl8
-	 OMeQtlpDu3X70OabS3yZgEuKEU288Cb92ciL448Ki7vS+k71jZp5DKp5RLjr1onSEFkyb
-	 EbKcW10bpP/SjmgW7oZ2iUgtondLUu55Oox8Gw1zpDMrfHQV2253jn1/8ZKjgQQ2PnyeQ
-	 MZBD7oZSykD5pOb+ggN14AEMjGBdD8MVP8AFzrrM0TaiQPxrstkmjbCOh6pzYxlKPXw==
+	t=1796788041;
+	b=dkxEOdP8gkgNxRue6Ld0HC1Xk2QBdFAKwwMsmXd9ho1kYdHOjQirFsm4BeLuFARqUCRG
+	 i8hQvBlXjMuR/5ysww83LaPfUAb5H3iNaepAkU9abTZ92FD2IrIUDz1jENbeNAdNGJLHU
+	 qTFDJxIL5ZA3lV7b8y8F2aVfuwrDbkTKO90uVbyonKaZttBCV/JVMPZIcuxyN9ZG2CZ+B
+	 cQCf+r61fxgUjuJ5KH6H+7me/NNghQXYf76D75AC1ytGNMtkJ9LgSZcko+hyQrcAZWnFN
+	 L4lnLO9DNDZ344g5i5XVTna7zmsFEEHHPolJGkJLXEpBojzfpPGz0Od5CV0px6Y4r6Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796787415;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=wWmNk+OtT2QJtcEuKtIGSidUMk9sYU8GZeN84LczoyQ=;
-	b=oOzDUpYZK9z/4QCOw3xKthFORC1OPo93OgRznTt5oVDBx0NOIo3vgxup1sPSZSHPqCqo
-	 xyc9v5x1fhnAI/QOMe5JZnk5F0Sk3Y3yB6WHyq310kjUezc+1qtUWJmpr50poTl+3icZi
-	 RHkBu0wR1+6SQ9mendK3j/gO84y8jjo1RAC5+z6yV5tNwIS87a8OeW2U+unKaO62ZsBDz
-	 92hR/Sl2jrCMU/Jip5F90JY86T7c1VUE8UjiG+THZv/MuDR9H+H4zyriVnFr6/hG1smXk
-	 XdBoIF1zoieUJvdomvm1kq3e7j1fLqcXLw/FXF2wgSzqb31IRiGo8x+BpN6HwHv42Zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796788041;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8x5NfZn5PUtzrsBLPqult+//jr0G5FE8eiy7FqLdM7E=;
+	b=N/EP1og/PRx/wQJNYmfgiULDfLFoob8HhsP4x2AXd/JPHRn/9KsMzF8B2zpX1KKMWsVC
+	 SNIZKCslWIbZ1hMcv/CCSTU4XfeB+edV1/BkwR61juJnJYzHMbEFBi0uhh4YmajqIy30V
+	 TPqqDL8tgdgWeeBIN29xUniwVEQehmQhnd7gAsWgvVkhI9JvJKxoGANuuaZmv4xuZpyPJ
+	 ILPN8e23hZrIoq0oaWM4NJ7LAQJV4vV1bWvBabjVHI3M7V7z7SObHqSWTE8Lkf8P8imT5
+	 IQMXSZSqrnQ0+vV2OyZTzhu+mQ+ALY+Ik5l+8fzcFo0uoQzRItTjemZ46U0cnDBpdMg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GvoPFuVR;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RN+q0lWD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHArdEjL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA2F6606A31D;
+	Wed,  9 Dec 2026 03:47:21 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHArdEjL
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796788041;
+	b=PucAIGs9+DCQ3kq4tvvL1huKFXGx3hHyrzvBxRoOYdBJ7WglVo3tthlR2HvmROIgJvdM
+	 JERjWtIE9qknviLL3fNYD9ULNFL3ZP4tQ2fkhR+W7neZ/4MvaJ20VT3xu8lnHWb4phtox
+	 r2pl7bv73BgM29MF+Uc8EEWGllGmAiHdsHY2AHU/E57Yk7MTnY9RODJGFDd+O4oAGdWHE
+	 Yi+wNQVxnyvPdKNiksxhf1v5UcDCdCeZSgXA8AtIPHqXyi/EjBbb4tHB2RWkf8cii6aRD
+	 4gufl8s4udPSgquFe9yzj1QE+7NMsSnxLtoFQ8SukSHoknd1aCP94+z/bDbN6C40T8A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796788041;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8x5NfZn5PUtzrsBLPqult+//jr0G5FE8eiy7FqLdM7E=;
+	b=EeoqFYC6ebteoFQd356TkRX6T7L+zM0aL8nxx+mXgspPIlpHxPU1dSi3F58Uwg/p6k/x
+	 qreQ0L20ArkheXJ9aEKVaoTB4HA/PXecQ/7o4xF/K55ozSr7mP7dVVeAYZEWxhwVAIg/S
+	 t16fh4DGjso3qP8quJoUOLOyZLBNAJfgdwvEw/5p9725QHsiZ6Kpdrh0b7epgeo9o4FkV
+	 6Gr7p7diBUtjl593eolXBinlEPv2vFT4uIBFYeMA5J1r6pNcHHsQhWipyTI25eCLkWqm2
+	 BTa/J7RfQSD64MUGV5e4Z7ZDNSSDGRVylFG1RdzFFy6Dj5MSuq40pMiekijnF7ODaSg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F9FF606A31D
-	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 03:36:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F9FF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GvoPFuVR;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RN+q0lWD
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8KkDiE1909548
-	for <linux-arm-msm@vger.kernel.org>; Wed, 9 Dec 2026 03:36:53 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:reply-to:subject:to; s=qcppdkim1; bh=wWmNk+OtT2QJt
-	cEuKtIGSidUMk9sYU8GZeN84LczoyQ=; b=GvoPFuVR8yyNOx+Cqsb7b3hNGOsCS
-	N3ldVJxqBWIHZygqb+6d5fFcsLiW8Tp1npfIMGFoSWPk7NmWYGZUz95Hb6v7FogQ
-	PD3xKgH+5u3nMXHvOMn5RuRu+v36ClcSiMNfO5EgbJiRFHtNkPRP9rB17qLc0w/j
-	/+Yo731Khg3YjusJ7gbF+GaomYbstuSiWM9FaQLXUD78s2xwRabn80A6wRmbDQVH
-	Cku9LlBri85b5bzyKGU1lCDgKt172RLBucuIlVOmWnM/Lq3WZMBeghhlBvVVpgpq
-	oni0bp7R7xnhYfkBgeKXcT8kw7KKTK+Zaqy20WEl1kRzH1TqejJnQqh7g==
-Received: from mail-oa1-f71.google.com (mail-oa1-f71.google.com [209.85.160.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jerf21ev6-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 03:36:53 +0000 (GMT)
-Received: by mail-oa1-f71.google.com with SMTP id 586e51a60fabf-451d80641efso480497fac.2
-        for <linux-arm-msm@vger.kernel.org>; Tue, 08 Dec 2026 19:36:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796787412; cv=none;
-        d=google.com; s=arc-20260327;
-        b=MxWrA5GtBH67rtf92mgT5Ulim3QOmC15S/nWtd9Uy9xFA4QsvQPW33eFDbw+LgtzUL
-         F7+sw+IyUTH8s7Z/N251FgOLP+ZmBXcObV7iCEShOYtbYlJkB7b37ccTFtdLS1O3soDc
-         sS16iVp7fAaVJaGIAksm68MglYaPeZSiZNjOhOAcwTHO0u3KT22P+ae7N2N3s+PtmRr7
-         lq0pCTuvGPJ2xaikJQZnLUu/Zp3pTxgjUCYaSmusw5i20ptwAHpDkkLQTSrM+Hj5muCj
-         OOGDdYay8PfNA+gutwOxBcIXKsWLw5bg0pSi3XgK1ovKvz5Dt7g5lZn+vyD9bNlN5HaP
-         JMvw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :reply-to:mime-version:dkim-signature;
-        bh=wWmNk+OtT2QJtcEuKtIGSidUMk9sYU8GZeN84LczoyQ=;
-        fh=sfHJwwQqon0cpW5U9wQUSwI48iHePCrynrp8RCvkK3c=;
-        b=si66uWf5VKZ7pHmM9xQs3rNh4cS+ONMqAt2aK1Pui8ASj5wIqoWRymZV2ylKTG+NhW
-         WOd1KQ9GGCm7J7ao423sbXBH2+9Zx/Tu//HTKByc8K+j8ObAvBRbWTEPd4Aw3NsMnUCb
-         B5pHM6ZG0SPTiuVg/rORCv5lvt/ejEfhExClJvjMNkjWc5DoXoHcLLClKaDFXhqw1l+s
-         E9whh1Erb1tTwYjMEtC8G+TCB0R5IBJ39mXg6URKTbFYX6mfqY9A4yfmh27Y4StfOX91
-         FG1K3/fZtdW4S11K6TxAROkbGoI+p3++MI5IVbXSh1BZQ+j2jD91YFcFYtq4lhy7sryY
-         BrgQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796787412; x=1797392212; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=wWmNk+OtT2QJtcEuKtIGSidUMk9sYU8GZeN84LczoyQ=;
-        b=RN+q0lWDq9qwpEQSvlJybv5uiw6rP+Bb+QXhhWGQCsaJe9R9sMHscXl4wGFpmNZf6C
-         OIuiGDzkisqSLBj7OV4FmhIOZu4aUVsJI/ZiWMUCrIoGYCUkNFrLHqmof5quCmubKxBF
-         h8cgFTe2+XVfPwugbwRNfoOy3mcJPAXiQtVv8h/00LfGo3nE4NCzIvNK21vA36Q9qrEP
-         hA135Krb6KajNP22NzIlaA1yotBwM52VTjvq2hZ7gdq3Tm0OLLqIY9EB3yzRDikEb8pv
-         DXEPKF/kOM0ssdSLu8R0Jyair8LO23IwCZJNurOwpp7u+aupnDcm7xL4t8VBMfanKkPD
-         F/iw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796787412; x=1797392212;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=wWmNk+OtT2QJtcEuKtIGSidUMk9sYU8GZeN84LczoyQ=;
-        b=s1Olqc+174YnHd4S9VxULHE7S6NQfb7ZO2tg7JVZEofCvNthWxQQe3HOVmFnprfjJX
-         +QnPMg6fbkfDfARnPJPrUkzYB2HaRyTojX9oCBFPyaSd5V5V95c7yyk1Gp6r4RQ/6CO5
-         MgtzDNa11EyhPXH0K/nBz8fKoJAiWUcBL29YbpA5b0yW/jO2Esd+go7B274aNcCD93AL
-         KMFw1bWrn7YYdZmvaOKV20UWeaAH77kZE3uZOSqVVsHnHw7s0l3sDtI9y0mbNfao0+E2
-         ccYTa6odtouUm+STYgd8ogI6gPHIqSGaKkSFDeyfOMyFsG8mRrNSTWN8CACq8I8QMZ2N
-         2/hA==
-X-Forwarded-Encrypted: i=1; AL+hErHBAW3rT9xgM9nIdLKxJasKz47mPv+3kR2IfKz7EBuXuKiFG6d8oKSZ6EmZYXWGVSgN7FIIxh7RJj3/VVNt@vger.kernel.org
-X-Gm-Message-State: AB4q+uFZT1dEZh4kKwNuJW31VTa0Ce4IWWIJkB9DBfKW+1KItHTFAzSB
-	Jl3aNFkK0qfzsPVdHIB58NxR5rQ60DiUsm+8FAJOf3lx0qYqWe1XBz7U2y3JOvltSfhCFwNVABM
-	B1dPrdvPtVzQpOEXLMibWM+lbmEcfQ07ElBK8LwquXXoJ4n4St+aX6DfEru6HNSueD1yCKvYOpD
-	REpyRw8L6TvnjmkdH7rdzfiD3QK9DqvBZ+65yQaR5trgc=
-X-Gm-Gg: AZFdTZegE/3o46DiaJT/V8FEztqfX+t7e8qOAWOMTQuI1oK4pMb4k4AbG1JYsOVj+JO
-	Zh7LIw7XPhloQTkRe2k3zvGNvrFEnFPzwRc1isG3VhXnsM5ts+dWujPsNn8uyq/njx8gUnNpFGr
-	FD0yeJsyq4chHm6Z9I9M1fU+dULxZUdSlnL7Pkfm/8JnJaHAPPTArayKRb1550e0M7XNvKesuEZ
-	Nr1HJ/uCCUcAxErjmHVWg==
-X-Received: by 2002:a05:6870:21c7:b0:475:a153:2dce with SMTP id 586e51a60fabf-4f512316d71mr770093fac.36.1796787412247;
-        Tue, 08 Dec 2026 19:36:52 -0800 (PST)
-X-Received: by 2002:a05:6870:21c7:b0:475:a153:2dce with SMTP id
- 586e51a60fabf-4f512316d71mr770077fac.36.1796787411708; Tue, 08 Dec 2026
- 19:36:51 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6595E1F00936;
+	Wed,  9 Dec 2026 03:47:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796788041;
+	bh=8x5NfZn5PUtzrsBLPqult+//jr0G5FE8eiy7FqLdM7E=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=AHArdEjL5BqCSO5G55hEAxGgyCiudkQ4r2IJeTSuiyNzrZkK+eJKmJShWSxW2r6BE
+	 q4SRO8JQ5wZ6vXGehn5T3Dh+RpGETbTV0y4jsW38QIngTyKQJPj7dhs3RZamUgdoLG
+	 OksPhT0H6xYs8gn7e5BOFVkAJlJTtZdNPvCkzz9Vw72sR4ZSyiju9rHVSkmEOwpsHS
+	 fb1TK/NHFcYWiAOsWaqjZQV3KHxPcK75sWzf2W1pXUkHb95jQUVRyg4HjIt+ZOcccy
+	 zRgeCWIzArX8nQhu5L5F91VtekkUb6mLfqBWi2nNRCVerVmXgqK5yRz5lff/ssR1Za
+	 7K2kmktQJMXkw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DF4F6516E5;
+	Wed,  9 Dec 2026 03:47:19 +0000 (UTC)
+From: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>
+Date: Tue, 08 Dec 2026 22:47:17 -0500
+Subject: [PATCH net-next] dt-bindings: net: Move nvmem-cells into the
+ bindings that use them
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -126,455 +83,540 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Reply-To: rob.clark@oss.qualcomm.com
-From: Rob Clark <rob.clark@oss.qualcomm.com>
-Date: Tue, 8 Dec 2026 19:36:39 -0800
-X-Gm-Features: Aa3M54r2a0KFWXBHLumXWj6sjgP_kLSANQi3nJ0d9pV7GWVkCC-DBuq9K0hPw-U
-Message-ID: <CACSVV00d6_s2AJV3DEySSA2h5U0brp8mFmrM_41rfYdU2J-vug@mail.gmail.com>
-Subject: [pull] drm/msm: drm-msm-next-2026-12-08 for v7.5
-To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
-        freedreno@lists.freedesktop.org,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Akhil P Oommen <akhilpo@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-GUID: dVat_1B5cN8e5NOTIHyy7hqHPFrM_vaL
-X-Authority-Analysis: v=2.4 cv=CdOdd7rl c=1 sm=1 tr=0 ts=6b18ccd5 cx=c_pps
- a=CWtnpBpaoqyeOyNyJ5EW7Q==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=DJpcGTmdVt4CTyJn9g5Z:22 a=e5mUnYsNAAAA:8 a=Oo6w7P7a3iZg4MKH_RgA:9
- a=QEXdDO2ut3YA:10 a=vh23qwtRXIYOdz9xvnmn:22 a=Vxmtnl_E_bksehYqCbjh:22
-X-Proofpoint-ORIG-GUID: dVat_1B5cN8e5NOTIHyy7hqHPFrM_vaL
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAxMSBTYWx0ZWRfX4ro7KJFLIUm0
- 2balZmCBbHq1/AvTMO17/MXgNvik1DraOj4DWLzFNaNG1bBIsCbzAyBG+43AI1seXJ4JgECRTK4
- s6yeDD4Lyr4rF+BTD1C8Y32iIk+gZpDPmk1krXgLCGMKNJ/UU3Hj52l+rMrLjkBtCiMbcWiml5S
- gIrADjMxPOmjBfvGgOWpgsNDFgpCBsn0yw/88a6agV7AiutRhsd6VA7JV/qBvFaYsfAarfIfCDW
- 9S5KBfhrWet4lfKughvS45SZUv0f/g83+6hdFP2Ty6XZcd/TI5RS/nrfbPBpmSQfu+lmt6nBlud
- LAM44GYwUH+anqecT9OPIHZ6ajmnxA8UJwG1jtWGGOxVBajcd9PAdM7SgqQREA73gVlo9AX+p/X
- o27dcyl83XUl/Lf+wxh/JWTPOM7Akw+Hy+FaEoLD85XGunpD3/1B+2yMEbOTdalpvT25rwULMjB
- fcIR9ijyAAnxW7t679g==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAxMSBTYWx0ZWRfX2nHfT8E13Oqr
- i15jVak8n8+WLcYVPTEQ8ZarDSnWu17Qq3cpojtRRan7KOnSDm16cCpj2Uu1u7CAhN30bdzxmIf
- S7MDRB/hlY/k9pSSJ49KqUJwVPkVUmI=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 bulkscore=0 adultscore=0 spamscore=0 priorityscore=1501
- clxscore=1015 malwarescore=0 phishscore=0 suspectscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090011
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
+X-B4-Tracking: v=1; b=H4sIAETPGGsC/yWM0Q6CMBAEf4Xcs5dAo2j9FeOD1C2cgUJ6lZAQ/
+ t0Kj5PdmZUUUaB0L1aKmEVlDBmqU0Gue4UWLO/MZEpTV6a8MVKHGJA4zAMGduh75YuzZ99Ye/W
+ 1oaxOEV6WPfug/Ywl0fNY9Nt84NK/Stv2A6O7OsKCAAAA
+X-Change-ID: 20261208-ethernet-nvmem-cells-5c94fb997f62
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, 
+ =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>, 
+ Vladimir Oltean <olteanv@gmail.com>, 
+ Claudiu Manoil <claudiu.manoil@nxp.com>, Wei Fang <wei.fang@nxp.com>, 
+ Clark Wang <xiaoning.wang@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, 
+ Heiko Stuebner <heiko@sntech.de>, Yixun Lan <dlan@kernel.org>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Parthiban Veerasooran <parthiban.veerasooran@microchip.com>, 
+ Inochi Amaoto <inochiama@gmail.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ Frank Li <frank.li@nxp.com>, Shenwei Wang <shenwei.wang@nxp.com>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, 
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
+ Maxime Ripard <mripard@kernel.org>, Florian Fainelli <f.fainelli@gmail.com>, 
+ Nicolas Ferre <nicolas.ferre@microchip.com>, 
+ Claudiu Beznea <claudiu.beznea@microchip.com>, 
+ Paul Cercueil <paul@crapouillou.net>, 
+ Gerhard Engleder <gerhard@engleder-embedded.com>, 
+ Po-Yu Chuang <ratbert@faraday-tech.com>, Shawn Guo <shawnguo@kernel.org>, 
+ NXP Linux Team <linux-imx@nxp.com>, 
+ Marcin Wojtas <marcin.s.wojtas@gmail.com>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
+ Oleksij Rempel <o.rempel@pengutronix.de>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, David Wu <david.wu@rock-chips.com>, 
+ Vivian Wang <wangruikang@iscas.ac.cn>, 
+ Christophe Roullier <christophe.roullier@foss.st.com>, 
+ Stefan Wahren <wahrenst@gmx.net>, Alexey Charkov <alchark@flipper.net>, 
+ Michal Gorlas <michal.gorlas@9elements.com>, 
+ Marcello Sylvester Bauer <marcello.bauer@9elements.com>, 
+ netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, linux-amlogic@lists.infradead.org, 
+ imx@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
+ linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org, 
+ spacemit@lists.linux.dev, linux-mediatek@lists.infradead.org, 
+ Joseph Telaak <joseph@telaak.dev>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796788039; l=16775;
+ i=joseph@telaak.dev; s=20261104; h=from:subject:message-id;
+ bh=OUVVWWByQOzm4TqjGIwxa8Kq0N+9ZoSR8NaM+panabs=;
+ b=kz0h+J+0D/c54OEQZWgpx92tK8aKXTv0D4VWfI7QJ/IcWfFsfzCglltxYfNrWwqgxY81DBsRV
+ X5+etRBYhRZA+VWiGrOOLf9wxZ4khNC03w67x9e8USW5Q5npQRcTCNS
+X-Developer-Key: i=joseph@telaak.dev; a=ed25519;
+ pk=oQI+UfddlZ0wK2ac4WKOGNjUl1ZEN8j9ZVFSqEDoNP0=
+X-Endpoint-Received: by B4 Relay for joseph@telaak.dev/20261104 with
+ auth_id=1404
+X-Original-From: Joseph Telaak <joseph@telaak.dev>
+Reply-To: joseph@telaak.dev
+Content-Transfer-Encoding: 7bit
 
-Hi Dave, Simona,
+From: Joseph Telaak <joseph@telaak.dev>
 
-Pull request for v7.5, as described below.
+ethernet-controller.yaml defines nvmem-cells and nvmem-cell-names for a
+single mac-address cell, and every Ethernet binding includes it. A
+device with a cell of its own, such as the factory calibration of the
+RGMII delay lines on the Siflower SF19A2890 GMAC, cannot add it: the
+common schema rejects any other name, and loosening it would let every
+binding that does not narrow the properties accept any cell.
 
-The following changes since commit cdc466fd769b9f29887f5921d2db5b7205120973=
-:
+Define the properties in each binding that uses them, and drop them
+from the common schema. Those are the 16 bindings with nodes that take
+their MAC address from nvmem, in net-next or queued in linux-next,
+ethernet-switch-port.yaml for the switch ports that do, and four
+bindings that listed the properties as "true", leaving the constraint
+to the common schema. Each allows the single mac-address cell, as
+before. The users were found by running dtbs_check on both trees, on
+arm, arm64, mips and riscv, the only architectures whose device trees
+use nvmem cells, without the properties in the common schema.
 
-  drm/msm/a8xx: Add missing preempt_record_size (2026-11-25 05:31:48 -0800)
+A binding that does not list the properties no longer allows them, so a
+board can take its MAC address from nvmem only where its controller's
+binding does.
 
-are available in the Git repository at:
+Suggested-by: Rob Herring <robh@kernel.org>
+Link: https://lore.kernel.org/r/20261208160129.GA411475-robh@kernel.org
+Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+---
+Rob suggested this on the Siflower SF19A2890 GMAC series [1], whose
+binding needs a second nvmem cell for the factory calibration of its
+RGMII delay lines. That series will be based on this patch.
 
-  https://gitlab.freedesktop.org/drm/msm.git tags/drm-msm-next-2026-12-08
+With this patch, dtbs_check with CONFIG_OF_ALL_DTBS on arm, arm64, mips
+and riscv, and dt_binding_check, report nothing new on net-next or on
+next-20261208. One warning goes away: the dm9000 node of ingenic/ci20,
+whose name fails ethernet-controller.yaml, no longer also reports its
+nvmem cells as unevaluated.
 
-for you to fetch changes up to b1aa8624ea18f29fee8ce2f343071d7f7563c54f:
+Two of the bindings have users only in linux-next so far:
+microchip,lan8650 (imx93-charge-control-y, from the i.MX tree) and
+spacemit,k3-dwmac (the K3 CoM260 boards, from the SpacemiT tree).
 
-  MAINTAINERS: Tweak Adreno GPU file paths (2026-12-08 11:47:48 -0800)
+Two series in review also use these properties. Alexey Charkov's [2]
+adds a "unique-id" name to the common definition; with this patch, the
+bindings of the controllers that use it would list that name instead.
+Michal Gorlas's HPE GXP UMAC binding [3] uses a mac-address cell in its
+example, so it would list the properties itself. Whichever lands second
+needs the change, and I can rebase on either.
 
-----------------------------------------------------------------
-Changes for v7.5
+[1] https://lore.kernel.org/r/20261201-sf19a2890-gmac-v2-1-8d2c513db496@telaak.dev
+[2] https://lore.kernel.org/r/20261125-rk3576-otp-cpuid-mac-v5-0-b3125c9a5fc8@flipper.net
+[3] https://lore.kernel.org/r/20261205-umac-v1-3-0796aa6e51c7@9elements.com
+---
+ .../devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml        | 6 ++++++
+ Documentation/devicetree/bindings/net/amlogic,meson-dwmac.yaml    | 6 ++++++
+ Documentation/devicetree/bindings/net/brcm,amac.yaml              | 6 ++++++
+ Documentation/devicetree/bindings/net/brcm,bcm4908-enet.yaml      | 6 ++++++
+ Documentation/devicetree/bindings/net/cdns,macb.yaml              | 6 ++++++
+ Documentation/devicetree/bindings/net/davicom,dm9000.yaml         | 6 ++++++
+ Documentation/devicetree/bindings/net/engleder,tsnep.yaml         | 6 ++++--
+ Documentation/devicetree/bindings/net/ethernet-controller.yaml    | 8 --------
+ Documentation/devicetree/bindings/net/ethernet-switch-port.yaml   | 6 ++++++
+ Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml      | 6 ++++++
+ Documentation/devicetree/bindings/net/fsl,enetc.yaml              | 6 ++++++
+ Documentation/devicetree/bindings/net/fsl,fec.yaml                | 6 ++++--
+ .../devicetree/bindings/net/marvell,armada-370-neta.yaml          | 6 ++++++
+ Documentation/devicetree/bindings/net/mediatek,net.yaml           | 6 ++++++
+ Documentation/devicetree/bindings/net/microchip,lan8650.yaml      | 6 ++++++
+ Documentation/devicetree/bindings/net/microchip,lan95xx.yaml      | 6 ++++--
+ Documentation/devicetree/bindings/net/nxp,dwmac-imx.yaml          | 6 ++++--
+ Documentation/devicetree/bindings/net/qcom,ethqos.yaml            | 6 ++++++
+ Documentation/devicetree/bindings/net/rockchip-dwmac.yaml         | 6 ++++++
+ Documentation/devicetree/bindings/net/spacemit,k1-emac.yaml       | 6 ++++++
+ Documentation/devicetree/bindings/net/spacemit,k3-dwmac.yaml      | 6 ++++++
+ Documentation/devicetree/bindings/net/stm32-dwmac.yaml            | 6 ++++++
+ 22 files changed, 118 insertions(+), 16 deletions(-)
 
-Core:
-- Validate UBWC framebuffers against their layout and move the UBWC plane-
-  size calculation out of DPU
-- Separate the compressed P010 and P030 (TP10) formats
-- Rework the KMS init/teardown paths to unwind a partial failure cleanly
-  (msm, DPU, MDP4, MDP5)
-- Order the display snapshot around its worker and fail init when the worke=
-r
-  can't be created
-- fbdev: restore the framebuffer VMA reference and unpin the BO on destroy
+diff --git a/Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml b/Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml
+index 2cae0133b3cd..8698a4135ff6 100644
+--- a/Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml
++++ b/Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml
+@@ -78,6 +78,12 @@ properties:
+       Phandle to the device containing the EMAC or GMAC clock
+       register
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ required:
+   - compatible
+   - reg
+diff --git a/Documentation/devicetree/bindings/net/amlogic,meson-dwmac.yaml b/Documentation/devicetree/bindings/net/amlogic,meson-dwmac.yaml
+index e769c9bb70d8..c398c06156ab 100644
+--- a/Documentation/devicetree/bindings/net/amlogic,meson-dwmac.yaml
++++ b/Documentation/devicetree/bindings/net/amlogic,meson-dwmac.yaml
+@@ -160,6 +160,12 @@ properties:
+   power-domains:
+     maxItems: 1
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ required:
+   - compatible
+   - reg
+diff --git a/Documentation/devicetree/bindings/net/brcm,amac.yaml b/Documentation/devicetree/bindings/net/brcm,amac.yaml
+index be1bf07985e4..8e01e22de433 100644
+--- a/Documentation/devicetree/bindings/net/brcm,amac.yaml
++++ b/Documentation/devicetree/bindings/net/brcm,amac.yaml
+@@ -75,6 +75,12 @@ properties:
+ 
+   dma-coherent: true
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ unevaluatedProperties: false
+ 
+ examples:
+diff --git a/Documentation/devicetree/bindings/net/brcm,bcm4908-enet.yaml b/Documentation/devicetree/bindings/net/brcm,bcm4908-enet.yaml
+index a93d2f165899..7d7d74ad0fa7 100644
+--- a/Documentation/devicetree/bindings/net/brcm,bcm4908-enet.yaml
++++ b/Documentation/devicetree/bindings/net/brcm,bcm4908-enet.yaml
+@@ -33,6 +33,12 @@ properties:
+       - const: rx
+       - const: tx
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ required:
+   - reg
+   - interrupts
+diff --git a/Documentation/devicetree/bindings/net/cdns,macb.yaml b/Documentation/devicetree/bindings/net/cdns,macb.yaml
+index 2c8c080a3d88..75f80d8e2869 100644
+--- a/Documentation/devicetree/bindings/net/cdns,macb.yaml
++++ b/Documentation/devicetree/bindings/net/cdns,macb.yaml
+@@ -104,6 +104,12 @@ properties:
+ 
+   local-mac-address: true
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+   phy-mode: true
+ 
+   phy-handle: true
+diff --git a/Documentation/devicetree/bindings/net/davicom,dm9000.yaml b/Documentation/devicetree/bindings/net/davicom,dm9000.yaml
+index 66a7c6eec767..1700b8017ca8 100644
+--- a/Documentation/devicetree/bindings/net/davicom,dm9000.yaml
++++ b/Documentation/devicetree/bindings/net/davicom,dm9000.yaml
+@@ -34,6 +34,12 @@ properties:
+ 
+   vcc-supply: true
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ required:
+   - compatible
+   - reg
+diff --git a/Documentation/devicetree/bindings/net/engleder,tsnep.yaml b/Documentation/devicetree/bindings/net/engleder,tsnep.yaml
+index 34fd24ff6a71..9ae1fa44e85d 100644
+--- a/Documentation/devicetree/bindings/net/engleder,tsnep.yaml
++++ b/Documentation/devicetree/bindings/net/engleder,tsnep.yaml
+@@ -45,9 +45,11 @@ properties:
+ 
+   mac-address: true
+ 
+-  nvmem-cells: true
++  nvmem-cells:
++    maxItems: 1
+ 
+-  nvmem-cell-names: true
++  nvmem-cell-names:
++    const: mac-address
+ 
+   phy-connection-type:
+     enum:
+diff --git a/Documentation/devicetree/bindings/net/ethernet-controller.yaml b/Documentation/devicetree/bindings/net/ethernet-controller.yaml
+index 30b2a335116e..d07e18c5f321 100644
+--- a/Documentation/devicetree/bindings/net/ethernet-controller.yaml
++++ b/Documentation/devicetree/bindings/net/ethernet-controller.yaml
+@@ -21,14 +21,6 @@ properties:
+     description:
+       Specifies maximum speed in Mbit/s supported by the device.
+ 
+-  nvmem-cells:
+-    maxItems: 1
+-    description:
+-      Reference to an nvmem node for the MAC address
+-
+-  nvmem-cell-names:
+-    const: mac-address
+-
+   phy-connection-type:
+     description:
+       Specifies interface type between the Ethernet device and a physical
+diff --git a/Documentation/devicetree/bindings/net/ethernet-switch-port.yaml b/Documentation/devicetree/bindings/net/ethernet-switch-port.yaml
+index d5cf7e40e3c3..c551610e149c 100644
+--- a/Documentation/devicetree/bindings/net/ethernet-switch-port.yaml
++++ b/Documentation/devicetree/bindings/net/ethernet-switch-port.yaml
+@@ -21,6 +21,12 @@ properties:
+   reg:
+     description: Port number
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ additionalProperties: true
+ 
+ ...
+diff --git a/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml b/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml
+index d14410018bcf..af1c9f0e0b9e 100644
+--- a/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml
++++ b/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml
+@@ -66,6 +66,12 @@ properties:
+     type: boolean
+     deprecated: true
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+   mdio:
+     $ref: /schemas/net/mdio.yaml#
+ 
+diff --git a/Documentation/devicetree/bindings/net/fsl,enetc.yaml b/Documentation/devicetree/bindings/net/fsl,enetc.yaml
+index aac20ab72ace..536dd6e3b49e 100644
+--- a/Documentation/devicetree/bindings/net/fsl,enetc.yaml
++++ b/Documentation/devicetree/bindings/net/fsl,enetc.yaml
+@@ -40,6 +40,12 @@ properties:
+     items:
+       - const: ref
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+   mdio:
+     $ref: mdio.yaml
+     unevaluatedProperties: false
+diff --git a/Documentation/devicetree/bindings/net/fsl,fec.yaml b/Documentation/devicetree/bindings/net/fsl,fec.yaml
+index 24e863fdbdab..fe5033e19c37 100644
+--- a/Documentation/devicetree/bindings/net/fsl,fec.yaml
++++ b/Documentation/devicetree/bindings/net/fsl,fec.yaml
+@@ -131,9 +131,11 @@ properties:
+ 
+   mac-address: true
+ 
+-  nvmem-cells: true
++  nvmem-cells:
++    maxItems: 1
+ 
+-  nvmem-cell-names: true
++  nvmem-cell-names:
++    const: mac-address
+ 
+   tx-internal-delay-ps:
+     enum: [0, 2000]
+diff --git a/Documentation/devicetree/bindings/net/marvell,armada-370-neta.yaml b/Documentation/devicetree/bindings/net/marvell,armada-370-neta.yaml
+index 8814977da024..70875f5ff6e4 100644
+--- a/Documentation/devicetree/bindings/net/marvell,armada-370-neta.yaml
++++ b/Documentation/devicetree/bindings/net/marvell,armada-370-neta.yaml
+@@ -56,6 +56,12 @@ properties:
+     description: Pool ID for packets smaller than the long threshold.
+     $ref: /schemas/types.yaml#/definitions/uint32
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ required:
+   - compatible
+   - reg
+diff --git a/Documentation/devicetree/bindings/net/mediatek,net.yaml b/Documentation/devicetree/bindings/net/mediatek,net.yaml
+index 6bbd83c6aaf7..05c51c8efb21 100644
+--- a/Documentation/devicetree/bindings/net/mediatek,net.yaml
++++ b/Documentation/devicetree/bindings/net/mediatek,net.yaml
+@@ -463,6 +463,12 @@ patternProperties:
+       reg:
+         maxItems: 1
+ 
++      nvmem-cells:
++        maxItems: 1
++
++      nvmem-cell-names:
++        const: mac-address
++
+     required:
+       - reg
+       - compatible
+diff --git a/Documentation/devicetree/bindings/net/microchip,lan8650.yaml b/Documentation/devicetree/bindings/net/microchip,lan8650.yaml
+index 1b543ce30763..c7e73ac46691 100644
+--- a/Documentation/devicetree/bindings/net/microchip,lan8650.yaml
++++ b/Documentation/devicetree/bindings/net/microchip,lan8650.yaml
+@@ -40,6 +40,12 @@ properties:
+       Event.
+     maxItems: 1
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+   reset-gpios:
+     description:
+       GPIO connected to the active-low RESET_N pin of the MAC-PHY.
+diff --git a/Documentation/devicetree/bindings/net/microchip,lan95xx.yaml b/Documentation/devicetree/bindings/net/microchip,lan95xx.yaml
+index 2bf6be9807a7..7a29c66d0006 100644
+--- a/Documentation/devicetree/bindings/net/microchip,lan95xx.yaml
++++ b/Documentation/devicetree/bindings/net/microchip,lan95xx.yaml
+@@ -46,8 +46,10 @@ properties:
+ 
+   local-mac-address: true
+   mac-address: true
+-  nvmem-cells: true
+-  nvmem-cell-names: true
++  nvmem-cells:
++    maxItems: 1
++  nvmem-cell-names:
++    const: mac-address
+ 
+ required:
+   - compatible
+diff --git a/Documentation/devicetree/bindings/net/nxp,dwmac-imx.yaml b/Documentation/devicetree/bindings/net/nxp,dwmac-imx.yaml
+index b240c76e7dd5..2fa1c7e9b7ac 100644
+--- a/Documentation/devicetree/bindings/net/nxp,dwmac-imx.yaml
++++ b/Documentation/devicetree/bindings/net/nxp,dwmac-imx.yaml
+@@ -74,9 +74,11 @@ properties:
+       Should be phandle/offset pair. The phandle to the syscon node which
+       encompases the GPR register, and the offset of the GPR register.
+ 
+-  nvmem-cells: true
++  nvmem-cells:
++    maxItems: 1
+ 
+-  nvmem-cell-names: true
++  nvmem-cell-names:
++    const: mac-address
+ 
+   snps,rmii_refclk_ext:
+     $ref: /schemas/types.yaml#/definitions/flag
+diff --git a/Documentation/devicetree/bindings/net/qcom,ethqos.yaml b/Documentation/devicetree/bindings/net/qcom,ethqos.yaml
+index ef520f810577..948d158ae902 100644
+--- a/Documentation/devicetree/bindings/net/qcom,ethqos.yaml
++++ b/Documentation/devicetree/bindings/net/qcom,ethqos.yaml
+@@ -89,6 +89,12 @@ properties:
+   power-domains:
+     maxItems: 1
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ required:
+   - compatible
+   - clocks
+diff --git a/Documentation/devicetree/bindings/net/rockchip-dwmac.yaml b/Documentation/devicetree/bindings/net/rockchip-dwmac.yaml
+index d7b7bb008235..7ebc1f158c89 100644
+--- a/Documentation/devicetree/bindings/net/rockchip-dwmac.yaml
++++ b/Documentation/devicetree/bindings/net/rockchip-dwmac.yaml
+@@ -136,6 +136,12 @@ properties:
+   power-domains:
+     maxItems: 1
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ required:
+   - compatible
+   - clocks
+diff --git a/Documentation/devicetree/bindings/net/spacemit,k1-emac.yaml b/Documentation/devicetree/bindings/net/spacemit,k1-emac.yaml
+index 500a3e1daa23..fb96a6f7a6d6 100644
+--- a/Documentation/devicetree/bindings/net/spacemit,k1-emac.yaml
++++ b/Documentation/devicetree/bindings/net/spacemit,k1-emac.yaml
+@@ -41,6 +41,12 @@ properties:
+     description:
+       A phandle to syscon with byte offset to control registers for this MAC
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ required:
+   - compatible
+   - reg
+diff --git a/Documentation/devicetree/bindings/net/spacemit,k3-dwmac.yaml b/Documentation/devicetree/bindings/net/spacemit,k3-dwmac.yaml
+index 9e0fb995327a..38f9dd3d7ade 100644
+--- a/Documentation/devicetree/bindings/net/spacemit,k3-dwmac.yaml
++++ b/Documentation/devicetree/bindings/net/spacemit,k3-dwmac.yaml
+@@ -59,6 +59,12 @@ properties:
+   power-domains:
+     maxItems: 1
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+   spacemit,apmu:
+     $ref: /schemas/types.yaml#/definitions/phandle-array
+     items:
+diff --git a/Documentation/devicetree/bindings/net/stm32-dwmac.yaml b/Documentation/devicetree/bindings/net/stm32-dwmac.yaml
+index 29b878079ff0..6b57ee5c545c 100644
+--- a/Documentation/devicetree/bindings/net/stm32-dwmac.yaml
++++ b/Documentation/devicetree/bindings/net/stm32-dwmac.yaml
+@@ -124,6 +124,12 @@ properties:
+   power-domains:
+     maxItems: 1
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ required:
+   - compatible
+   - clocks
 
-DT-Bindings:
-- Add SM7250 (MDSS, DPU, DP, DSI) and the MSM8952 DSI compatible
-- Add the INT2 GDSC to the Kaanapali DPU and the missing sm6115 AHB clock
-- Drop the bouncing sa8775p maintainer entry]
-- Document a829, a753
+---
+base-commit: 32f501970f1d0449b2f30e037de77afc8adc0689
+change-id: 20261208-ethernet-nvmem-cells-5c94fb997f62
 
-GPU:
-- Add a753 support
-- Add a829 support
-- Attach a driver to the GMU to solve sync_state() pending warnings
-- Convert GEM locking to scope based cleanup.h
-- Rework IFPC-disable to decouple from sysprof, use scope based
-  cleanup.h, and fix spots missing IPFC-disables
-- Deal with partial GEM mmaps in fault handler
-- gen8 devcoredump/snapshot support
-- Most of the re-work to fix DMABUF_DEBUG.. the last part cannot
-  land until some iommu fixes are merged
-- Keep objects of queued VM_BIND unmaps busy
-- Wait for pending VM_BIND jobs when VM is closed
-- Preemption aware hangcheck
+Best regards,
+--  
+Joseph Telaak <joseph@telaak.dev>
 
-DPU:
-- Add SM7250 support
-- Attach the CORE and INT2 power domains on Kaanapali
-- Link Glymur layer mixers 4-7 to DSPPs 4-7
-- Use a single DSC encoder when slice_count is 1
-- Keep SSPP priority order for split planes on DPU < 5.0
-- Reject undersized gamma LUT blobs
-- Restore dp_phy_intf_sel on sc8180x runtime resume
-- Count the pending frame before kicking it off, and don't flush a legacy
-  CTL after its interface has stopped
-- Add the SSPP rec0/rec1 blocks to the snapshot
 
-MDP5:
-- Forget the hardware blocks of a previous bind
-
-DP:
-- Add MST support in the controller: channel-slot allocation, ACT and
-    VCPF packets, mainlink MST enable, FIFO constant fill, plus the
-    link_ready / active_stream_mask rework it builds on
-- Validate modes against the trained link rather than the sink's claim
-- Fix the eDP rate-set selection and stop the rate-set fallback at the
-    lowest table entry
-- Stop logging an expected link-training fallback as an error and don't
-    gate it on the HPD block
-- Drop extra references taken on repeated plug events
-- Skip the link teardown after a failed enable (fixes an external-abort
-  reset regression)
-- Read eDP sink caps from .atomic_pre_enable()
-
-DSI:
-- Fix the TX buffer pin leak, the double put of the PHY on probe deferral
-  and the stale DMA buffer pointer
-- Program PLL_SYSTEM_MUXES on the first PHY enable
-- Stop the AHB clock staying enabled across suspend
-
-HDMI:
-- Don't put runtime PM in detect_reg() when resume fails
-
-----------------------------------------------------------------
-Abhinav Kumar (8):
-      drm/msm/dp: add support to send ACT packets for MST
-      drm/msm/dp: add support to enable MST in mainlink control
-      drm/msm/dp: no need to update tu calculation for mst
-      drm/msm/dp: always program MST_FIFO_CONSTANT_FILL for MST use cases
-      drm/msm/dp: add support for sending VCPF packets in DP controller
-      drm/msm/dp: add support for MST channel slot allocation
-      drm/msm/dp: replace power_on with active_stream_mask
-      drm/msm/dp: factor out _helper variants of bridge ops accepting a pan=
-el
-
-Akhil P Oommen (6):
-      drm/msm/adreno: Fix invalid drvdata typecast in adreno_remove()
-      drm/msm/adreno/a6xx: Mark cxpd device_link as stateless
-      drm/msm: Keep DRM private data separate from GPU drvdata
-      drm/msm/adreno: Simplify adreno_probe()
-      drm/msm: Always use component model for standalone GPU
-      drm/msm: Attach a driver to the GMU
-
-Alexandru Andrie=C8=99 (1):
-      drm/msm/dpu: use single DSC encoder when slice_count is 1
-
-Anna Maniscalco (2):
-      drm/msm: Add an helper to trigger recovery
-      drm/msm: preemption aware hangcheck
-
-Anton Protopopov (1):
-      drm/msm/snapshot: Do not keep an error pointer as the atomic state
-
-Arina Kharlamova (1):
-      drm/msm/hdmi: Do not put runtime PM in detect_reg() when resume fails
-
-Arpit Saini (1):
-      drm/msm/dsi: fix AHB clock staying enabled across suspend
-
-Burke Cates (1):
-      drm/msm/dp: skip the link teardown after a failed enable
-
-Dmitry Baryshkov (20):
-      drm/msm/dpu: don't flush a legacy CTL after its interface has stopped
-      drm/msm/dp: don't take extra references on multiple plug events
-      drm/msm: fail the snapshot init when its worker cannot be created
-      drm/msm/mdp5: forget the hardware blocks of a previous bind
-      drm/msm: unwind msm_drm_kms_init() on failure
-      drm/msm: order the display snapshot sources around its worker
-      drm/msm: clean up after a failed msm_kms_init()
-      drm/msm: let the kms drivers clean up a failed kms_init()
-      drm/msm/mdp5: unwind a failed mdp5_kms_init()
-      drm/msm/mdp4: unwind a failed mdp4_kms_init()
-      drm/msm/dpu: don't tear down a failed hw_init twice
-      drm/msm: tear down only a successfully initialised KMS
-      drm/msm/dpu: clean up the self-refresh helpers on teardown
-      drm/msm/dpu: unwind a failed dpu_kms_hw_init() step by step
-      drm/msm/mdp4: disable the vdd regulator on teardown
-      drm/msm: drop the runtime PM flags from the KMS teardown
-      drm/msm/dpu: fix the comment on the RGB UBWC plane count
-      drm/msm: separate compressed P010 and P030 (TP10)
-      drm/msm: move the UBWC plane size calculation out of DPU
-      drm/msm: check UBWC framebuffers against their layout
-
-Fabricio Akio (3):
-      drm/msm: Report no GPU time for a submit killed by hangcheck
-      drm/msm/a5xx: Record per-submission GPU time and cycles
-      drm/msm/a5xx: Write CP_RB_WPTR under the ring's preempt_lock
-
-Haitao Xu (2):
-      drm/msm: Remove dead gpu_ops parameter from msm_drm_init/uninit
-      drm/msm: Consolidate msm_gpu_probe into msm_drv_probe
-
-Ian Rogers (1):
-      drm/msm/dp: Return MODE_ERROR in dp_display and drop dead eDP check
-
-Ishu Brar (7):
-      drm/msm/a6xx: Protect the 0x1c800-0x1e7ff GMU range on A620 and A650
-      dt-bindings: display/msm: dsi-controller-main: Add SM7250
-      dt-bindings: display/msm: dpu: Document SM7250
-      dt-bindings: display/msm: dp-controller: Add SM7250
-      dt-bindings: display/msm: Add SM7250 MDSS
-      drm/msm/dpu: Add SM7250 support
-      drm/msm: mdss: Add SM7250 support
-
-Jean-Francois Bobier (3):
-      drm/msm/dp: don't gate link-training fallback on the
-controller's HPD block
-      drm/msm/dp: don't log an expected link-training fallback as errors
-      drm/msm/dp: validate modes against the trained link, not the sink's c=
-laim
-
-Jesse Casco (3):
-      drm/msm/dp: carry the eDP rate-set selection into the link parameters
-      drm/msm/dp: stop the rate-set fallback at the lowest table entry
-      drm/msm/dpu: link Glymur layer mixers 4-7 to DSPPs 4-7
-
-Jiwoo Kim (2):
-      drm/msm: Wait for VM_BIND jobs in msm_gem_vm_close()
-      drm/msm: Put the VM_BIND queue last when freeing a VM_BIND job
-
-Joonhoe Kim (1):
-      drm/msm/dpu: add the SSPP rec0/rec1 blocks to the snapshot
-
-Joonkyo Jung (1):
-      drm/msm/submit: make fence_id u32 and split idr error handling
-
-Julius Bairaktaris (1):
-      drm/msm: Keep objects of queued VM_BIND unmaps busy
-
-Konrad Dybcio (2):
-      drm/msm/a6xx: Polish up the IFPC counter enable
-      drm/msm/adreno: Register GPU debugfs only on the primary minor
-
-Krzysztof Kozlowski (1):
-      dt-bindings: display/msm: qcom, sa8775p-mdss: Remove bouncing Mahadev=
-an
-
-Lo=C3=AFc Minier (1):
-      drm/msm/dp: read eDP sink caps from .atomic_pre_enable()
-
-Mahadevan P (1):
-      drm/msm/dpu: keep SSPP priority order for split planes on DPU < 5.0
-
-Michael Burch (1):
-      drm/msm/dpu: count the pending frame before kicking it off
-
-Michael McAllister (2):
-      dt-bindings: display: msm: sm6115-mdss: Add missing AHB clock
-      drm/msm/dsi: clear the DMA buffer pointer after freeing it
-
-Muzaffer Kadir (1):
-      dt-bindings: display: msm: dsi-controller-main: Add MSM8952 compatibl=
-e
-
-Rob Clark (32):
-      drm/msm/gem: Add some cleanup.h
-      drm/msm: Hold runpm ref in set_sysprof()
-      drm/msm: Resume perfcntrs after hw_init
-      drm/msm: Rework IFPC disable
-      drm/msm: Add cleanup help for disabling IFPC
-      drm/msm/debugfs: Use cleanup.h for gpu state dump
-      drm/msm: Inhibit IFPC for state snapshot
-      drm/msm/gem: Deal with partial mmap's in fault path
-      drm/msm: Import adreno_snapshot.h
-      drm/msm/a8xx: Export aperture helpers
-      drm/msm/a8xx: Add a8xx_aperture_acquire_raw()
-      drm/msm/a8xx: Export slice helper
-      drm/msm/a8xx: Add missing a850 ifpc reglist entries
-      drm/msm/a8xx: Allow nonctx reglist to include GMU regs
-      drm/msm/a8xx: Stop getting GMEM_PROTECT from nonctx list
-      drm/msm/adreno: Fix PROTECT span length
-      drm/msm/adreno: add temporary __maybe_unused
-      drm/msm/a8xx: Import generated headers
-      drm/msm/a8xx: devcoredump state capture support
-      drm/msm/a8xx: Add all CP_PROTECT_PIPE to pwrup reglist
-      drm/msm/a8xx: Use CP_PROTECT_PIPE regs
-      drm/msm/a8xx: Switch to generated protect regs
-      drm/msm/adreno: Remove temporary __maybe_unused
-      drm/msm/a8xx: More nonctx list updates
-      drm/msm/adreno: Improve AHB error messages
-      drm/msm/a8xx: Fixup hw_err_irq messages
-      drm/msm: Cleanup if pages_to_sg() fails
-      drm/msm/gem: dma_map/unmap_sgtable()
-      drm/msm: Extract out map/unmap helpers
-      drm/msm: Convert iommu map/unmap to helpers
-      drm/msm: Treat !mapped as an error
-      MAINTAINERS: Tweak Adreno GPU file paths
-
-Robert Ijtsma (1):
-      drm/msm/dpu: sc8180x: restore dp_phy_intf_sel on runtime resume
-
-Sasha Levin (2):
-      drm/msm: Use designated initializers for the map_ops tables
-      drm/msm: Fix the build without CONFIG_IOMMU_API
-
-Shivam Rawat (2):
-      drm/msm/a6xx: Add Adreno 753 support
-      dt-bindings: display/msm: Document Adreno 753 GPU/GMU
-
-Shixiong Ou (1):
-      drm/msm: Report primary minor index as gpu_mem_total gpu_id
-
-Tyler Baker (1):
-      drm/msm/a6xx: fall back to MX when gmxc.lvl has no levels
-
-Venkat Yadlapati (2):
-      dt-bindings: display/msm/gmu: Document Adreno 829 GMU
-      drm/msm/adreno: Add Adreno 829 support
-
-Vladimir Zapolskiy (3):
-      drm/msm/dsi: Fix TX buffer pin leak on command transfers
-      drm/msm: fbdev: Unpin the framebuffer buffer object on destroy
-      drm/msm: fbdev: Add the missing VMA reference of the framebuffer
-
-Xu Qianhui (2):
-      drm/msm/dpu: reject undersized gamma LUT blobs
-      drm/msm/dsi/phy: program PLL_SYSTEM_MUXES on the first PHY enable
-
-Yongxing Mou (4):
-      drm/msm/dp: skip sink requests while the mainlink clocks are off
-      drm/msm/dp: add link_ready to manage link-level operations
-      dt-bindings: display: msm: Add INT2 GDSC to Kaanapali DPU
-      drm/msm/dpu: Attach CORE and INT2 power domains on Kaanapali
-
-Zhendong Liu (1):
-      drm/msm/dsi: Fix double put of the PHY device on probe deferral
-
- .../bindings/display/msm/dp-controller.yaml        |    1 +
- .../bindings/display/msm/dpu-common.yaml           |    9 +-
- .../bindings/display/msm/dsi-controller-main.yaml  |    4 +
- .../devicetree/bindings/display/msm/gmu.yaml       |   37 +-
- .../devicetree/bindings/display/msm/gpu.yaml       |    1 +
- .../bindings/display/msm/qcom,kaanapali-mdss.yaml  |    4 +-
- .../bindings/display/msm/qcom,msm8998-dpu.yaml     |    3 +
- .../bindings/display/msm/qcom,qcm2290-dpu.yaml     |    3 +
- .../bindings/display/msm/qcom,sa8775p-mdss.yaml    |    3 +-
- .../bindings/display/msm/qcom,sc7180-dpu.yaml      |    3 +
- .../bindings/display/msm/qcom,sc7280-dpu.yaml      |    3 +
- .../bindings/display/msm/qcom,sc8180x-dpu.yaml     |    3 +
- .../bindings/display/msm/qcom,sdm845-dpu.yaml      |    3 +
- .../bindings/display/msm/qcom,sm6115-dpu.yaml      |    3 +
- .../bindings/display/msm/qcom,sm6115-mdss.yaml     |    5 +-
- .../bindings/display/msm/qcom,sm6150-dpu.yaml      |    3 +
- .../bindings/display/msm/qcom,sm7150-dpu.yaml      |    3 +
- .../bindings/display/msm/qcom,sm7250-mdss.yaml     |  361 +++
- .../bindings/display/msm/qcom,sm8150-dpu.yaml      |    4 +
- .../bindings/display/msm/qcom,sm8650-dpu.yaml      |   23 +
- MAINTAINERS                                        |    9 +-
- drivers/gpu/drm/msm/Makefile                       |    6 +-
- drivers/gpu/drm/msm/adreno/a5xx_gpu.c              |   37 +-
- drivers/gpu/drm/msm/adreno/a5xx_preempt.c          |    3 +-
- drivers/gpu/drm/msm/adreno/a6xx_catalog.c          |    1 +
- drivers/gpu/drm/msm/adreno/a6xx_gmu.c              |  164 +-
- drivers/gpu/drm/msm/adreno/a6xx_gpu.c              |  116 +-
- drivers/gpu/drm/msm/adreno/a6xx_gpu.h              |   20 +-
- drivers/gpu/drm/msm/adreno/a6xx_preempt.c          |   32 +-
- drivers/gpu/drm/msm/adreno/a7xx_catalog.c          |   35 +
- drivers/gpu/drm/msm/adreno/a8xx_catalog.c          |  509 ++---
- drivers/gpu/drm/msm/adreno/a8xx_gpu.c              |  148 +-
- drivers/gpu/drm/msm/adreno/a8xx_gpu_state.c        | 1409 ++++++++++++
- drivers/gpu/drm/msm/adreno/adreno_device.c         |   49 +-
- drivers/gpu/drm/msm/adreno/adreno_gen8_snapshot.h  |  576 +++++
- drivers/gpu/drm/msm/adreno/adreno_gpu.c            |    4 +-
- drivers/gpu/drm/msm/adreno/adreno_gpu.h            |   14 +
- drivers/gpu/drm/msm/adreno/adreno_snapshot.h       |  531 +++++
- drivers/gpu/drm/msm/adreno/catalog/adreno_glymur.h | 2307 ++++++++++++++++=
-+++
- drivers/gpu/drm/msm/adreno/catalog/adreno_hawi.h   | 2387 ++++++++++++++++=
-++++
- .../gpu/drm/msm/adreno/catalog/adreno_kaanapali.h  | 2317 ++++++++++++++++=
-+++
- drivers/gpu/drm/msm/adreno/catalog/adreno_maili.h  | 1882 +++++++++++++++
- drivers/gpu/drm/msm/adreno/catalog/adreno_milos.h  | 1977 ++++++++++++++++
- drivers/gpu/drm/msm/adreno/catalog/adreno_pakala.h | 2161 ++++++++++++++++=
-++
- .../drm/msm/disp/dpu1/catalog/dpu_12_2_glymur.h    |    4 +
- .../gpu/drm/msm/disp/dpu1/catalog/dpu_6_1_sm7250.h |  309 +++
- drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c           |   38 +-
- drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c        |   12 +-
- drivers/gpu/drm/msm/disp/dpu1/dpu_formats.c        |   84 +-
- drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c     |    2 +
- drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.h     |    1 +
- drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c            |  142 +-
- drivers/gpu/drm/msm/disp/dpu1/dpu_kms.h            |    1 -
- drivers/gpu/drm/msm/disp/dpu1/dpu_plane.c          |    8 +-
- drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c           |   71 +-
- drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.h           |    2 -
- drivers/gpu/drm/msm/disp/mdp5/mdp5_kms.c           |   61 +-
- drivers/gpu/drm/msm/disp/mdp5/mdp5_kms.h           |    2 -
- drivers/gpu/drm/msm/disp/mdp_format.c              |  113 +-
- drivers/gpu/drm/msm/disp/msm_disp_snapshot.c       |   14 +-
- drivers/gpu/drm/msm/disp/msm_disp_snapshot_util.c  |    6 +-
- drivers/gpu/drm/msm/dp/dp_audio.c                  |    2 +-
- drivers/gpu/drm/msm/dp/dp_aux.c                    |    9 +-
- drivers/gpu/drm/msm/dp/dp_ctrl.c                   |  365 ++-
- drivers/gpu/drm/msm/dp/dp_ctrl.h                   |    8 +-
- drivers/gpu/drm/msm/dp/dp_display.c                |  279 ++-
- drivers/gpu/drm/msm/dp/dp_display.h                |   18 +-
- drivers/gpu/drm/msm/dp/dp_drm.c                    |   29 +-
- drivers/gpu/drm/msm/dp/dp_panel.c                  |   12 +
- drivers/gpu/drm/msm/dp/dp_panel.h                  |    8 +
- drivers/gpu/drm/msm/dp/dp_reg.h                    |   17 +
- drivers/gpu/drm/msm/dsi/dsi.c                      |   11 +-
- drivers/gpu/drm/msm/dsi/dsi_host.c                 |   15 +-
- drivers/gpu/drm/msm/dsi/phy/dsi_phy.c              |  132 +-
- drivers/gpu/drm/msm/dsi/phy/dsi_phy.h              |    4 +
- drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c          |    1 +
- drivers/gpu/drm/msm/hdmi/hdmi.c                    |    4 +-
- drivers/gpu/drm/msm/hdmi/hdmi_hpd.c                |   11 +-
- drivers/gpu/drm/msm/msm_atomic.c                   |    1 +
- drivers/gpu/drm/msm/msm_debugfs.c                  |   32 +-
- drivers/gpu/drm/msm/msm_drv.c                      |  185 +-
- drivers/gpu/drm/msm/msm_drv.h                      |   12 +-
- drivers/gpu/drm/msm/msm_fb.c                       |   39 +-
- drivers/gpu/drm/msm/msm_fbdev.c                    |    8 +-
- drivers/gpu/drm/msm/msm_gem.c                      |  146 +-
- drivers/gpu/drm/msm/msm_gem.h                      |    5 +-
- drivers/gpu/drm/msm/msm_gem_submit.c               |   24 +-
- drivers/gpu/drm/msm/msm_gem_vma.c                  |   46 +-
- drivers/gpu/drm/msm/msm_gpu.c                      |   82 +-
- drivers/gpu/drm/msm/msm_gpu.h                      |   46 +-
- drivers/gpu/drm/msm/msm_gpu_devfreq.c              |    5 +
- drivers/gpu/drm/msm/msm_iommu.c                    |  226 +-
- drivers/gpu/drm/msm/msm_kms.c                      |   76 +-
- drivers/gpu/drm/msm/msm_kms.h                      |   19 +-
- drivers/gpu/drm/msm/msm_mdss.c                     |    1 +
- drivers/gpu/drm/msm/msm_perfcntr.c                 |   17 +-
- drivers/gpu/drm/msm/msm_ringbuffer.h               |   10 +
- drivers/gpu/drm/msm/msm_submitqueue.c              |   20 +-
- drivers/gpu/drm/msm/registers/adreno/a6xx.xml      |   31 +-
- drivers/gpu/drm/msm/registers/adreno/a6xx_gmu.xml  |    1 +
- 100 files changed, 18796 insertions(+), 1204 deletions(-)
- create mode 100644
-Documentation/devicetree/bindings/display/msm/qcom,sm7250-mdss.yaml
- create mode 100644 drivers/gpu/drm/msm/adreno/a8xx_gpu_state.c
- create mode 100644 drivers/gpu/drm/msm/adreno/adreno_gen8_snapshot.h
- create mode 100644 drivers/gpu/drm/msm/adreno/adreno_snapshot.h
- create mode 100644 drivers/gpu/drm/msm/adreno/catalog/adreno_glymur.h
- create mode 100644 drivers/gpu/drm/msm/adreno/catalog/adreno_hawi.h
- create mode 100644 drivers/gpu/drm/msm/adreno/catalog/adreno_kaanapali.h
- create mode 100644 drivers/gpu/drm/msm/adreno/catalog/adreno_maili.h
- create mode 100644 drivers/gpu/drm/msm/adreno/catalog/adreno_milos.h
- create mode 100644 drivers/gpu/drm/msm/adreno/catalog/adreno_pakala.h
- create mode 100644 drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_1_sm7250.h
