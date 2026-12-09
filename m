@@ -1,111 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796834923;
-	b=aHrMAPM24rKsXXaM5GReQ30v+i8MbAGeiNGdaaiNS3uhk2QJBAagjEFqyj9edN2C3no8
-	 eKv3bamy7wwAt1dMO3IhN3SMX/okP1QNLOaauhI4FOWj4fV/WElv36tqqV817mOp0uUca
-	 Q3ceGuog8BJijgMf3zqinlNOTaXTCboHR5BkCa0mooa9owyH0rnMX/QNAFTtjxGy1H+Il
-	 HTJFP23E4k61dkBbp8U4yamG1Ea9gXO2aLiXtQoT5zT+iHXEWwvLZIF998ogb7ylztfaD
-	 RJJ97KfmgJJllcY5mtixAg5/YYKIkllKlpbExvW/izz6uEAGGLkDgNtjGi5G7qXO0mQ==
+	t=1796835715;
+	b=4PgcKI3jdDwb4OjpIEg0CfOak23OdGljH57uYVC/1qgDs6abuGuELBku1sCZIPg1AXsm
+	 somJFS8x6pQ4SYpNkNLuu8VlNpWMosC7MOHh/jN4yaLlInYEThFy/xLpK1VZgFWl6yUzq
+	 pDEzE1C2xHUqLU0WTu1gUzbkhxjL2cDOwsqQ3wYA9p62xJRPKbJ6CEVXkMtYembLCknWW
+	 mOYHdD1KB+lYhdYOeO3xqyHTKeskMAA3+Kp+PFlC/U7AnYKLdGjzigR/NLqc6qR4PR9Wv
+	 gWxKBxGHVczS0uRxDQXKAeq8PzEC2isZEmzQlv/2IgBj36XTOZEk8qM6BZZ2W8xpVNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834923;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=tbOPp5X9ef+fLWlkLjxIHR7b0HUpqy28rzUq/a8SfsM=;
-	b=HqPF1Uvkio3p4AEhVdnQPvxpPonqYiY9H9E/pH0MXiw3g2L/MK3kWmt/RHf1yiuaTAnm
-	 K5WjRApi9b+ltkgiVaydxSQhfQvv68cTQE5Xzs95tLU4C7U4HuqVFSWOpykkpfcj9iCOX
-	 gVeLrPuqHM0Id+ouj6X0MzDolLUOGApgyOgpni7VeHt5eEOt+SH5pOj1SJ+xSUFzW5lm6
-	 C6d/mwYNkiSzLYj6okYDS5PpoQsLuMCZQ7dwmHy8KeyrdDyurpn2H7nqQMmkKrAlwRzSR
-	 /zX1nYz3RIb5cxJOor1mAZqz1Z9aM0x3CEpJZBRS5nsVZ+W3kCyeZA9bEo7/YxosuSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796835715;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=FrbckLE6HMxo+HodwZTMjgX+4EPYnWdvEvMICYjoIIM=;
+	b=o5QGWLQs/eI+nCzED4n4egq1mxPC0mtECfeUhG87JbShToStcpBUOSAvP69pbZCSMM45
+	 MAlSFWCfgMnBQYA3OtRvOghhGePvI/IkaiSQBIcvmD97sGZqJB6obD6ZAMw2nqLUSFb6V
+	 gJWhsMSjo9pYBz/3lKZCnqHUDxFrNNTaDpV5iBRc5DRHra3MDbYRObGSzd0nrAZl8aD6r
+	 ROoRlXN+gjsig4CG3KSzzPSRqK0Us9d80vKWRvs086Tsk2nnoswOzKt8DY/CWfxj3e8ib
+	 avTUqJ5zF1odvXN16aBXnNrejMiW/oys2Nx2q6GNn9z52KPnH/VrA57bXGDecdWjcPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YInbSc5E;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=apL3swCY;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ah1yhm3Z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E9CC606A31D
-	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 16:48:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E9CC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83BAE606A32D;
+	Wed,  9 Dec 2026 17:01:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YInbSc5E;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=apL3swCY
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9Fg01G3018315
-	for <linux-arm-msm@vger.kernel.org>; Wed, 9 Dec 2026 16:48:41 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	tbOPp5X9ef+fLWlkLjxIHR7b0HUpqy28rzUq/a8SfsM=; b=YInbSc5EFtGy0L6B
-	2eR1iYZqCISASaOcd8kHzCMCs1fDU3bYfrrCqgxEH1qzvOjlfKm85IfF9eAFDZ2+
-	C3tQgxr+wa6iPMjp+dN8qQ+ETzcntHr29cfrfQ10i8AdQ0ufKMw1ik3jnqbW0IJe
-	t1la+PrfvdjxJbEGK2aAPf0lb3KV9Y2mAtWDfPBSAIb/NmktKUMJYomKTOWlPGel
-	BW6dcghk9PbE1XUbicWH8o8aU+vXJ7D/GsfxpCRYx0BDdsTZS45OCvxVTjwK5d4+
-	JTSiSCRsaQKCsTe5zXKIEiDdXQIKKGWQv23zOXy2FnuOfJFurI7oAjgNQV2p8W2Y
-	SypgIw==
-Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com [209.85.221.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf2amjc0f-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 16:48:41 +0000 (GMT)
-Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5f02539bed9so69806e0c.2
-        for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 08:48:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796834920; x=1797439720; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tbOPp5X9ef+fLWlkLjxIHR7b0HUpqy28rzUq/a8SfsM=;
-        b=apL3swCY/TJAmuDCMn0aOMFWPhpRvecpGG+2bf2L9hi7xJAG3UxG6K0C5MDV4BLUnF
-         C1IzCcbbsXOBVNxNDdqtbAlfVRrecGFhlf8a+PkDZnFE9MNFvhuovjOXh4GfcF+eGG3R
-         lcYR3NsMmK1ZbQV4K8LlywGBdf0Bf6VFfhY5QIh+zMo4J05DP6SsH1FVna6WYkaO4uDi
-         3z44rTXx3kD6x1t70EZ7GRDlGXZ0Ytz2DBZ15IexDxru8frygOSyQ/iXSOkiJAKDDJUU
-         foDDe0PhZpSSfb3o4FpWBeeRp1wrjPYFz0lwXuaRDrQ8fHE7yNIlN+mc1N6oXBKoTgVW
-         y/gA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796834920; x=1797439720;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tbOPp5X9ef+fLWlkLjxIHR7b0HUpqy28rzUq/a8SfsM=;
-        b=Bi9NKx6O+RHIAudF1Luplqy4d5OgabVBm1SriC40If0l4t6zdOA1ukpMpPFbFTRVA8
-         KLOvOW5XO60q7UsY2lYlWlOAsxgN1gp8Pi/FKi8anOEhi//uc9H7vO3XLBwJIRXqRXWn
-         9KszvkkyCtQkVb0rkYy7dQCa59quUg6CntFfRltOTfM7Eo4OG3umnhhwg6qict7tJE9G
-         ndexe0eY9xbuj6519w6fAsXbtb5X6gOyrfh6FfVgZ1tTHZILckj5iRoL8ki9w0SkPCqv
-         J7Vu2+RKwtKJV2W/IU4FW4rbKCcZxzxh94DgX3O9gRaoeSwsm4Tgpf8NGH5flEF9LA98
-         9ScQ==
-X-Forwarded-Encrypted: i=1; AL+hErGgbfBEuc2DNR+V+gfkYgx86BvdFd6sU3BFUcQekv6MOOduimM6hAP+wpE/948TrnP3xlid+2Guh45yaQ3/@vger.kernel.org
-X-Gm-Message-State: AB4q+uHgywG/zU87C42m1XWxOzShgh+Cpzp0WQAN/MmNmp0D1aeWwyGC
-	Db0uMtQU3d8ZP3emQlHtGAY2ZmCpMFdGqcdqUaa4RApTF/+9maLJI4Hfo2COx4Aj6szRpDhMAtd
-	uq8LF6xEOPGfgaX4bPT3DE4cVTCHT0f3V1IyilswoGw3uhobkHVH75LzZlvq7TLqeH4As
-X-Gm-Gg: AZFdTZepNR+9WTF9xoaUid/r38HmBKzlJ3YatfS/F9TxRbRg7ss12JyFSIecTfLV6Mm
-	K+4iElkntdd9jWV38SQ6OELpE/BdKFxdBNVvFg/9lJDeZL6phlsxkfju8d/2pp+pl9wnQ3sBinD
-	CD4gc1TPJsoDRvuSqOPuIMeJ/Lk/HKALnnulROqAK8SHCKEzkzlVDi52/6TwJFEzQMCkrlwlvlx
-	fgGz5VnkwQ6K5Nh9Q+XByzZrCQM9yVu9GVDPbwBVM7LuBjERYphyhAfYmumgJAhZk2JTHEG/j+8
-	fTob2HYEkgYT01bn6FmxZzEWO70zYGGhvPgQtgqJbmm2DcWc301R/PbXXxL4wJr9RrwQZHlq383
-	STSorTu0Cx8JZ1+zRqMLub7o4HeBFqmmtQLzgqFBXeP6eXgJXwb2ROHECwaJQTyQqLZP4fg==
-X-Received: by 2002:a05:6122:2bd9:b0:5f0:394c:1d59 with SMTP id 71dfb90a1353d-5f0566bf7fcmr1027005e0c.5.1796834920233;
-        Wed, 09 Dec 2026 08:48:40 -0800 (PST)
-X-Received: by 2002:a05:6122:2bd9:b0:5f0:394c:1d59 with SMTP id 71dfb90a1353d-5f0566bf7fcmr1026953e0c.5.1796834919729;
-        Wed, 09 Dec 2026 08:48:39 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c7d484sm95266366b.68.2026.12.09.08.48.38
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 08:48:38 -0800 (PST)
-Message-ID: <2d353c3a-b656-49e0-b3ac-85c1ed7a515a@oss.qualcomm.com>
-Date: Wed, 9 Dec 2026 17:48:37 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ah1yhm3Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D72F31F0092B;
+	Wed,  9 Dec 2026 17:01:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796835715;
+	bh=FrbckLE6HMxo+HodwZTMjgX+4EPYnWdvEvMICYjoIIM=;
+	h=From:Subject:Date:To:Cc;
+	b=ah1yhm3ZCZFdhr1C4ZCAScRFM3zV9KzYwbI3MAfd9B7I8tePoJ8rqSgCmqlOMAgkB
+	 XBMUGxee1DFU124NKRP0b+w8zfDNiRMu4deN6yeucK5r+bxJ3fQkzwinu4OJMx0RTl
+	 vZtNyE2HpUjU4M7ZaW8md7DAZY4IwaRJPnyuXFcBZNPLa6dyBQrpZoUg8CJ94GcQaS
+	 kQNgJZPtabJX81mOPT+Gowck7KqWxI8eBFsCIEWoaHy0YZWaAdqUD/eoyfuh0mpMke
+	 ArBlzhzPc5GB+xspM68EU6/PYgkUVJBW0jWK1uRGQgW9RbOjALTNK7o9X1H5xPw1x+
+	 YakMUKF255A/A==
+From: Konrad Dybcio <konradybcio@kernel.org>
+Subject: [PATCH v2 0/3] drm_panel_follower support for RMI4
+Date: Wed, 09 Dec 2026 18:01:45 +0100
+Message-Id: <20261209-topic-rmi4_panel_follower-v2-0-726a9bfd2041@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -115,103 +53,80 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC 1/2] firmware: qcom: Introduce qcom_secure_log
- interface to display QTEE logs
-To: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
-References: <20261202-qcom_secure_log_rfc-v1-0-9eaf98f14605@oss.qualcomm.com>
- <20261202-qcom_secure_log_rfc-v1-1-9eaf98f14605@oss.qualcomm.com>
- <f961a479-0ea9-4224-b76f-32e3b5950457@oss.qualcomm.com>
- <b6e70073-4124-4da8-b85d-a08e136916ff@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <b6e70073-4124-4da8-b85d-a08e136916ff@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: oMcK8zGeUg1XPqhitOcUrjTXJ3rn7gg3
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA2MiBTYWx0ZWRfX2jreCUi1ZZSY
- mwrA6366xmxzy6oRTRlU+47Mh7HYrZFoPSNF/lw8aZE4m+e+yWOmTTJsFjsZXofXKJFw8KRhIBt
- 7VSa8Xk0iGJhxmp/3GbABQkcTobXbJ29oOQYyUN/blPGFEOvZT2Q9N6qBlNqaoswsXh0gAdhaLx
- UVlq1zldP0v00nvitgOAeWIiCkbwUDDiQNHwNXwf8HCOYN5RD4R9iYMpjmsqLYXsKMj9a//Hjtn
- xNV4+ltsi/n176y/FlJSJVVSVTkd69NdVWF1jsE1ohDPTsihe1b2tWtgeeTG3ZqAnCFb96dwEuy
- 3w95a/Dg2h+xNvvCbMK8kPvRvvaZMFo1pSl+eXgH//JwPigP1dvXMw8G4t+KW+k2m10t518xipt
- 7Ku3eaMtf6Bmr56Dybsupn/SK4eOAnpvhdk9oHAn5M0hEqi9HrVDWTvP3oR87K8fMKfLrHp7sgu
- mophwi2towfgkXLoQrw==
-X-Authority-Analysis: v=2.4 cv=QYTzLcbv c=1 sm=1 tr=0 ts=6b198669 cx=c_pps
- a=1Os3MKEOqt8YzSjcPV0cFA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=chLUPwXvEwdJdC5XRxIA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=hhpmQAJR8DioWGSBphRh:22
-X-Proofpoint-GUID: oMcK8zGeUg1XPqhitOcUrjTXJ3rn7gg3
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA2MiBTYWx0ZWRfX/YPNqkpEQmn5
- tpuaDeUBhV3tmqlKWs3JI3buyTrN3NaNToc2yMRhA4StLLsemy7hhLq1Eds65fs9EG9RsyDErY1
- o6as53iLOTGDfHDNixMdyX/cFHwQVzQ=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 phishscore=0 impostorscore=0 spamscore=0 clxscore=1015
- priorityscore=1501 bulkscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090062
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42N0Q6CIBiFX8VxHQ6oseyq92jOAf7k31AI1GrOd
+ w/tBbo527edc76FJIgIiVyKhUSYMaEfMohDQUynhjtQbDMTwYRkFed09AENjT2emqAGcI31zvk
+ XRCrV+Wg1Y6xSkuR9iGDxvX/f6h+nST/AjNvh1ugwjT5+dvnMt94/nplTRg3XwlhuWi3F1adUP
+ ifljO/7Mgep13X9AkOWOWPbAAAA
+X-Change-ID: 20260911-topic-rmi4_panel_follower-6a83fb0009a6
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, 
+ Matthias Schiffer <matthias.schiffer@ew.tq-group.com>, 
+ Vincent Huang <vincent.huang@tw.synaptics.com>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ Shujath Mohd <shujath@outlook.in>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796835709; l=1955;
+ i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
+ bh=Hl/tr57G+3mq0sb+V6GtiMXTqQlu+mS47ZUOeGz3h9E=;
+ b=nCx6LMzTvC4vHDSVLDLzkWbrAAEglmqtEZiQQiz8vMEQi91i0HbyEVKxQOOjg9cKzHPvYrmjF
+ kB04O9SiUdABXGrQVFGFWpo//g8TgbUeYNmI+OiLhCEdD+iS9YlFvcp
+X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
+ pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
 
-On 12/2/26 1:14 PM, Kuldeep Singh wrote:
-> On 02-12-2026 14:40, Konrad Dybcio wrote:
->> On 12/1/26 11:33 PM, Kuldeep Singh wrote:
->>> Define an interface to basically map TZ diag ocimem physical address as
->>> per soc family and ioremap further to map region for userspace access.
->>> The ocimem address is roughly same over targets(few possible values
->>> only) and hence, maintaining machine compatible list and size for target
->>> family.
->>>
->>> Signed-off-by: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
->>> ---
->>
->> [...]
->>
->>> +static const struct qcom_secure_log_config qcom_secure_log_configs[] = {
->>> +	{
->>> +		.compatibles = qcom_secure_log_c125720,
->>> +		.imem_phys = 0x0c125720,
->>
->> We already define IMEM in the dt - just grab a reference to a subnode
->> of it (or better, bind the driver to it)
-> 
-> Ahh, I see base imem addr is mentioned and need to add subnode for
-> tz-diag base ptr for all targets. I can understand what's needed here.
-> Let me update. Thanks!!
-> 
-> Btw, can you please take a look at overall design mentioned in cover letter?
-> I'll incorporate this piece.
+RMI4 is often implemented on in-cell panels which require tight power
+seqeuncing. The kernel way to approach that is the panel_follower API.
 
-I read through the cover letter, and my understanding is that there are
-a number of ways where we acquire a ringbuffer that TZ wrote into:
+This series adds that in the RMI4 driver and wires it up on a
+Snapdragon 845-based Sony Xperia XZ2, also resolving the DT warnings
+stemming from the current hack.
 
- ┌────────────────────────────── header ──────────────────────────────┐
- │ ...                    +28: ring_off = R    +32: ring_len = L      │
- ├────────────────────────────────────────────────────────────────────┤
- │ R-8  │  R-4  │ producer position                                   │
- │ wrap │offset │                                                     │
- ├────────────────────────────────────────────────────────────────────┤
- │ R ───────────────── ring data, L bytes ─────────────────────────▶  │
- └────────────────────────────────────────────────────────────────────┘
+Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+---
+Changes in v2:
+- Prevent a concurrent userspace access to an unpowered device
+  (Sashiko)
+- Pick up tags
+- Drop Assisted-by (deprecated)
+- Rebase atop next-20261208 (nop)
+- Link to v1: https://patch.msgid.link/20260911-topic-rmi4_panel_follower-v1-0-c1b2cf1cdb62@oss.qualcomm.com
 
-meaning we only have to parse 2 trivial structs and should have
-plaintext at the given address.. I don't see a need for a userspace
-tool here, it only adds unnecessary friction.
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: "Jason A. Donenfeld" <Jason@zx2c4.com>
+To: Matthias Schiffer <matthias.schiffer@ew.tq-group.com>
+To: Vincent Huang <vincent.huang@tw.synaptics.com>
+To: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>
+Cc: linux-input@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-arm-msm@vger.kernel.org
 
-Linux already supports a number of such log buffers (and unfortunately
-Qualcomm is great at inventing new ones every week!), see e.g.
+---
+Konrad Dybcio (3):
+      dt-bindings: input: syna,rmi4: Allow 'panel' property
+      Input: synaptics-rmi4: Support drm_panel_follower
+      arm64: dts: qcom: sdm845-tama: Declare touchscreen as a panel follower
 
-drivers/soc/qcom/
-	pmic_pdcharger_ulog.c (closest conceptually)
-	rpm_master_stats.c
-	qcom_stats.c
+ .../devicetree/bindings/input/syna,rmi4.yaml       |   4 +
+ .../boot/dts/qcom/sdm845-sony-xperia-tama.dtsi     |   8 +-
+ drivers/input/rmi4/Kconfig                         |   1 +
+ drivers/input/rmi4/rmi_i2c.c                       | 170 ++++++++++++++++++---
+ 4 files changed, 153 insertions(+), 30 deletions(-)
+---
+base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
+change-id: 20260911-topic-rmi4_panel_follower-6a83fb0009a6
 
-Konrad
+Best regards,
+--  
+Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+
