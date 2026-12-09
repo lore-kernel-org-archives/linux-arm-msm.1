@@ -1,114 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796825931;
-	b=InX/4krxRKZKYL754k3ShSQrVsCmWWEn9uD26lFTenU3kgH98MpwxCV9qa1YZispezjb
-	 iaht+vpmTDHg1KeMuC0Uego7GZF3D5U/9HX6NQeQYNSgVutLrQoD2ZTXzu1ydqnfc3FL+
-	 AtydWrtbTMXYLtqMCd3e0KXzjJt6t9bvaXS41QXIfkKZnuQI1P0DXeOwc/i+YI3Hb8ybw
-	 BREuyP68YfJvy9gDeaYycq2bXh0uavCqeBri/nMAS4/GRqqsLcEn8Rrz6J+HFbDOE0JhI
-	 x1TGel01vqadrZA7t0rm3xEG6Rkxk7t0p/WuPGmxO7fzUZVQ0B3upDj/duavPyCfjAw==
+	t=1796826123;
+	b=kqMw1IS5DXOpqvyMHTlEHT7JCe8xBigEyhy+SjX7OXGJ3CqRNwJaAVXjHzeYav6R45+y
+	 aOp83EE1VvNWS0C5GyIxH3evCNH9cQgfENTfiaVhZxqOvTi2oSLOEKziQ6iJXXycBfMVi
+	 ZxL9EPm6+zgl0ikcssOKu+SRFe5OJQKhiJszuuRcqyOB0qd9x/Bj6Itlj3SHKkme864mm
+	 YIqt6KEbtcZQxOvHJHpn1zahih4yKfXqZTGfFKETDfmwiPp8zkRYUPQOaqoM0KhaqV1tm
+	 gSDWfFEF8fK+GVhvUPU+lUjkC/IejcxaFgDyTxUbnGFkkW9PFcLe6ylA33/Zn+BZ2xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825931;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=XhWhwH2jBcQimJnRxDvl3RzK34u/orGfV8BhznRz1fE=;
-	b=KeFGL4QDePIDzblsuYuHzpl46N/IGL8ZLMuqB9r/PL7EiZddwL3/ltovw/8rIXZBAWI8
-	 BOv0k/GfR55PgUFHQLY3rDS5o2Tjbf282CeaVwcACs1RUV2Cb0pKdZ3fUNMtZ/nBMDXRM
-	 ouzXH34CpFZUNoch8eQx7HrhNTQa4VHIDI4/HvAZsTvLMcINdDQjfZ7E3uIMyEOCQOulQ
-	 ZIjPrql5w0tKJil39ZBIfPwEQZs0BzX6c0RCrOrvmhmW27z76UUxbbVFQoqC1VyB3YFZl
-	 id700JG24wfD+M+ZKG1diR33gHwARsHwEHtsgISbf2kpQdii+1Zzh/PPIckIbMNt5bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826123;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=z5c4i2v3s9lhhltc1sdd+ZIihWwt0ERJm8ZvXghk/7w=;
+	b=rt95ZZZVnf9mutdpL4JT6lbtzNO+yPiu33xy2N0pkljrHZZ5eT9UXycHmAXUF6kLV6Vg
+	 91ZajN8yt4wTf2lREnJN0B2fBK1F3bzGKAAzfT17MXH8we/WpI79MS+YIzdMEtqCRvPxp
+	 /wTjzs9A3AyimAL+tXcN987Fij51YxbwfAjJ4pUZQ9kH6H6oW9kHTaabgfARkYPPcmm6u
+	 pmaX42oD5a84lwlQ+wPxOYAFJPb9pjludq5OMw3kVun50wQLXRAAO6HTs5neRQiy1AFMe
+	 4P1aqx/B8JTVn1+ola/Xry0NbqcEliDRavQSlvtm/LRgL3nspegeV4UMgkMD6sn06bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b="18TCW/L3";
-	arc=none smtp.remote-ip=209.85.161.48
-Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=d7vsvVhB;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LiDRKrmm;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97097606A691
-	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 14:18:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97097606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73419606A32D
+	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 14:22:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73419606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=18TCW/L3
-Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-703be215729so395610eaf.1
-        for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 06:18:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=d7vsvVhB;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LiDRKrmm
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASRcs3665738
+	for <linux-arm-msm@vger.kernel.org>; Wed, 9 Dec 2026 14:22:01 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=z5c4i2v3s9lhhltc1sdd+ZIihWwt0ERJm8Z
+	vXghk/7w=; b=d7vsvVhBGFCAJikcMFUbXc+N6ypRfcxxFtZ/s53kdC1Gc6rqmCG
+	2I6CkNa45eEXtVITSh1OV4eWuMjDJu0tKrAK9AjvP4vEsFVX07JNsKVL+62ZxauB
+	Mh+thGC1xLZiTZ6ROhwG1qmOC2dPZFBZWqTErg0U65m7hgrRY5AB8nd3p9N4G02E
+	7NCf803VdCSc0LvLFZXiGxcKiit6XE1xf2VYGu9bq2qSouSKhaEkYkh7bzn7jZ34
+	XgA1Y6t5zoiEUX33wDT0C33eGM++JQxYkxrbKMqJR5SH5Q+UfCaPj0UPNUg+XsfU
+	wSn5RSfyv8sWcOUV7eVLFLf5u2nD1ICAV8w==
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jev9ab0kt-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 14:22:01 +0000 (GMT)
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cd5fd34fee0so678822a12.3
+        for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 06:22:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1796825929; x=1797430729; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XhWhwH2jBcQimJnRxDvl3RzK34u/orGfV8BhznRz1fE=;
-        b=18TCW/L3ViUnJkqXz611Pn/oYitbXB1SkAd6WL2Q0p9vDDdjQw9mU9tzW6XBghIZ83
-         1nvfo95qyT/iWA0QcnOviy+kpBBqHFsJtpRNwj0/F//H+ASZgjbadDfoFTr0ScMeNdnd
-         q0tkmHLR0yxoGQZdJDz5k2x18zt8YzJ+0XhDbtPcHjXGgWJysLtmORJLRT3rMaT9VAYj
-         1jOQ2ZhiGQmWYhm8vVfZwd5aE9nCtzigKNvtD4JIAbd+jDXpB2lR66tenfqI5m1S17pr
-         jaBwai04iBUthgYGM09D70IbtYbGJPMEMgNfJd7lXytSyLsXAlr3xXGM+ndzqHMnzsEI
-         C1qg==
+        d=oss.qualcomm.com; s=google; t=1796826120; x=1797430920; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=z5c4i2v3s9lhhltc1sdd+ZIihWwt0ERJm8ZvXghk/7w=;
+        b=LiDRKrmmK5lPy8eqf+s23eAR9YhxkOQlWplqoaHc7rKrvPgaqoWtlO3B4K7Y/3OYEd
+         MO0G3V80esZSNhy0rTQwY8q0Q6zJloYtsIWReLPSiutDStwtuAXGq6C5hEwSWJsk3D1d
+         XNM8XeOmGU+hUl7mCyET7e1wxJ1fK4Vaq//tCcgCD9KZVxWW7NiP8B2ik4g4iZJgnlSg
+         XsF/VSVJcH5CX3JDAFWjkGBTc4kRhT2hJSWLtmEy3DDYj09Rw9reifhXM+El7+x8uoF5
+         Mn0lS65tJPR/88cJseMzenOqkus+6IF/MVK9q+jP7mdvuqpos+WyWjvszlRfyD0VszVp
+         y19w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796825929; x=1797430729;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XhWhwH2jBcQimJnRxDvl3RzK34u/orGfV8BhznRz1fE=;
-        b=NXLVAeCjobjWX6LgjcS6C4lot84j+1UIsWf4i8RiJV7MKyEym04xP2B7UHZIgzWdip
-         xo89zgx8rHTrU/Ff6opl1Jgfnjs3cRCFxMlLpGEiWFIU7joeteI+igTlWWqoQmscjwjj
-         dbM16YayyLiSWVJlnboR2t21HbV7q9yeWhrcdL19R/VixGVYC6/ut40TsdXfiCNWpuDr
-         QlZjdW4jLCdyXc5YDMGq17OsKB4xXAV/VfrdTSnp0aGO04NrVL9ZUs/V6WPlwbCRRlDb
-         nMN4i/rX11Ls3soAaZVguMlGGQ8sJUj9Qyl5FpUTypJe5aKREhFAdn9UawA2O5e/W8Ze
-         TcWQ==
-X-Forwarded-Encrypted: i=1; AL+hErEhljPI0F6TglZoz7AT1F2DtMVbmQNpGN3Clu52WDuN/S+43Zr5Cw/Z5HV54tx66Ic2iKohrTci2RYZyRkE@vger.kernel.org
-X-Gm-Message-State: APuU4Z+qzgRDfN1VkusFv727OZFe52xSgqht78kJghUzJBcB7pAsk0ER
-	4isLSwqf+ZWl0IAWmodJNLx/OsjUlMNGGEsM2Ghnqh9u7EMQYPbvIqlQAPLxOZ7SfFOXoMY57we
-	YnLPrFLs=
-X-Gm-Gg: AZFdTZelJSQNi5OGCSqmUPnpLs+iECgtfZ5ZLY4kHMA+jVJ3w9Ir5cEl8EOryeMsUsc
-	slgrip+Sz4SZLFs0Lv6CRVwLKLUwqCqdfWUkng8uk9zOihpSRzNldFkN6uWgPAalKMpqf5qmKXM
-	+FK9nlMeTzWXZ0Tic2uWyfexAoTa4K0sfmGCsHjFnUujazKL2+7jN0ZqFn7IaWPAscUcGEyKOQh
-	vtUv08yjTAXL5kKVAWWcfsiqoGjO6f1pGH3NEYcnYh8TJLD77zKDOCgSSh68SmFnZwSwhfqayQT
-	wDnw0ORKGEBZVxzpw41dtzfb/iVxLdrY90xT59A0SvzRHAd/9/CkzDauw/syq3g5k0pneNwUlvA
-	9J3DCBDiYFJJBxQyy/Yj5Fz8IPor3KXYYi9t/4qpHMoPBAHSHX3RdXgBG3diwwIhwuZoLrVi1Jf
-	a7msRnmncn6mQqrLsNGWiLqp/b5jA1oMHGJSgWGGN9Q+87w+Y/2bMeWSxLF5Mh3lq18FViNjgV+
-	dAuRlJUL8uR4M6upZEmPAgLPSLrC/pny+AEbrN11DSr8nQvAufYEdya7K19geJn02IsFl07hAPj
-	DHKT5bp7jEkO/GJLCB2bYpukzr5MjxobdaPz
-X-Received: by 2002:a05:6820:1343:b0:70d:77b7:686b with SMTP id 006d021491bc7-71c299e59d2mr1982544eaf.40.1796825929585;
-        Wed, 09 Dec 2026 06:18:49 -0800 (PST)
-Received: from zippy.localdomain ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4c1038851sm2039032fac.12.2026.12.09.06.18.48
+        d=1e100.net; s=20260707; t=1796826120; x=1797430920;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=z5c4i2v3s9lhhltc1sdd+ZIihWwt0ERJm8ZvXghk/7w=;
+        b=jYDQhx95p4m3gAgjEewQOQsdO0AZJ7l9XloEKUu9pCaDyu9SiiyFaI1lrpCCY1oj5h
+         iMPAS26I2xXK6ufC+vVkmbIN3ukMl/QY+lSb+gV0uFXWyvm2MGtF+nrWQvKp/wItEU/g
+         lHJQIGS3aoGjfOK6nqI5Sj6twQhdT8k05sIQ3ZOu7gMTPgJ76T/6zs8EEPNUKzZtWR/p
+         4paoWoiN0pRkA1dCbQrjAxmUf9jMqB/8/NPEIhfDThG1GJySCVEmVMJ363ta7eVN110b
+         nLWaL6JrK27J7ooWLEEr2NjiOTofRuYvALQhHR4XzXr2RCYvFheMcUbk9TjMpvQ4+ra/
+         CwOw==
+X-Forwarded-Encrypted: i=1; AL+hErHfuAa8SWlQHo0WDieA4pDW1pL/eUIL586S6ydcjfSn0D2fBYpXNQJAK74bRAG87cushunlMV1XlnZV7Ws4@vger.kernel.org
+X-Gm-Message-State: AB4q+uHuFhHneHTgAxDayjqxwiALibP+tQVJjngSCJHuwM5TLHjoiDnT
+	i8PgB68HL1kXvke2n174nLFYkNnMGOpJSZAEttgqgTBF4e5aoZ+6uaZZplnFymK9OYhzF0D3jc3
+	LUP29wTJB+j/+sNUpcbuYfzAPVVCfHxPrRHWjRZus5nQdPYT1+O6ebOWPciaKbNsDKoBQ
+X-Gm-Gg: AZFdTZevD4EJJ1GRHZUYQQkoqB/FwkddwgcjAjZpVlEx5r0sPs/IkxknwvjWRuldir7
+	NXLUfYhR4nnH4Jsv5zm+/TnDYv+BLblC9Zai0TY7rUhpc4dBJWc4l8jqkWC2GGt/DjZaP3DSCPH
+	bNFYRiiDgPaiwKFQOu8jGNlMZHaCNAHWedNdkGRXQcwRaa6EH6jU/RONBUjg7KQkYGj4gyoxrH6
+	GJd0WddUh9bdu+r+WvnRJffmt11eEY7RZoOdshbs8d+in5Z0ygb/4Tm1paIpA68ffWHz1D2IlJK
+	2h51iaswh0qFbaUZAmFVZyIJBa/L9emLdrCwkCpmqkoeRNnUsw9d6eQXyEyvs6BSoyRse/QBYA5
+	LlhgMhzWknA0/MmS5URY0VOGPaf+GHbiPOKhsAPgkSSh1351B6KEcThb9H0nueociPyjN+xpXz7
+	ZDqxT6fQ==
+X-Received: by 2002:a17:902:e54c:b0:2f1:2d37:6e93 with SMTP id d9443c01a7336-2f42c587082mr33978035ad.45.1796826119787;
+        Wed, 09 Dec 2026 06:21:59 -0800 (PST)
+X-Received: by 2002:a17:902:e54c:b0:2f1:2d37:6e93 with SMTP id d9443c01a7336-2f42c587082mr33977535ad.45.1796826119136;
+        Wed, 09 Dec 2026 06:21:59 -0800 (PST)
+Received: from hu-faisalh-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3b587dsm17421915ad.26.2026.12.09.06.21.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:18:49 -0800 (PST)
-From: Alex Elder <elder@riscstar.com>
-To: sboyd@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	p.zabel@pengutronix.de,
-	andersson@kernel.org,
-	konradybcio@kernel.org,
-	abelvesa@kernel.org,
-	arnd@arndb.de,
-	gregkh@linuxfoundation.org
-Cc: daniel@riscstar.com,
-	mohd.anwar@oss.qualcomm.com,
-	lorenzo.bianconi@oss.qualcomm.com,
-	fabrice.gasnier@foss.st.com,
-	alexandre.torgue@foss.st.com,
-	marex@nabladev.com,
-	changhuang.liang@starfivetech.com,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v7 4/4] arm64: dts: qcom: qcs6490-rb3gen2: add TC9564 clock node
-Date: Wed,  9 Dec 2026 08:18:37 -0600
-Message-ID: <20261209141839.1235590-5-elder@riscstar.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261209141839.1235590-1-elder@riscstar.com>
-References: <20261209141839.1235590-1-elder@riscstar.com>
+        Wed, 09 Dec 2026 06:21:58 -0800 (PST)
+From: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
+To: Thinh.Nguyen@synopsys.com, gregkh@linuxfoundation.org
+Cc: linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+        krishna.kurapati@oss.qualcomm.com, peter.chen@oss.qualcomm.com,
+        krzysztof.kozlowski@oss.qualcomm.com, robh@kernel.org,
+        conor+dt@kernel.org, krzk+dt@kernel.org, p.zabel@pengutronix.de,
+        wesley.cheng@oss.qualcomm.com
+Subject: [PATCH v6 0/7] usb: dwc3: qcom: Add firmware-managed resource support for SA8255P
+Date: Wed,  9 Dec 2026 19:51:45 +0530
+Message-Id: <20261209142152.3389756-1-faisal.hassan@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -119,52 +122,277 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Authority-Analysis: v=2.4 cv=aLVlOr9m c=1 sm=1 tr=0 ts=6b196409 cx=c_pps
+ a=rz3CxIlbcmazkYymdCej/Q==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=pGLkceISAAAA:8 a=KySitE5FWxHOadyUSu4A:9
+ a=bFCP_H2QrGi7Okbo017w:22
+X-Proofpoint-ORIG-GUID: r3GHoC4CpSSAWgElFzunSJk7ytUSPLPo
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1NCBTYWx0ZWRfX6Q1X3yOAoKUn
+ z013FWQtlvjFwMrXUHVDSxxVGEoS56JtWeeJDL6dBh2tSHSuDxWmrkBM+D3dFM1wbA+qT5NqXYQ
+ LZVATM7updnQWs0PPudzRZkQK4x71jH6/q3sJN8ppIRLLGpHmxoTkQmnvTSuFpBKEZ56xjbgljB
+ rCIOWAmzfJIstqLeG7S/bosUFfKMTp5blbMjV57T6mjIEuPN7jjS5VmVJwYwPVziLHCylEeYmhy
+ PGXvRiHUZA06OSpJO28sCksxUlJYmrhMQFutf/e6Qj9YvgKvI6ExFZXWMfY+Z7HhJ8/7XPzRe03
+ wjCjCjLEqgqeD2npWpCzKH9bGT7q8tJnbwmK+IB0Gh47Y2CR8+LBwPBdMrvkoIVqyC17pOmwCDs
+ qrlAYBIPGMT6SOCM6EJCknVhr3YCSjsQEKqzR8/30fYH7fZt7DjvHN7iQmEjlU1oas7gY+VFEiF
+ Dxtv8CG9zKzcs40zpQQ==
+X-Proofpoint-GUID: r3GHoC4CpSSAWgElFzunSJk7ytUSPLPo
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1NCBTYWx0ZWRfX3isBAzB8Xy/k
+ MYw0EGVEDlnqzpp2qhuH02uO1CNd99pmwioWT5LB62nQad3Vv3ApOWjmoUXUGVq44aHpIjmvlZ5
+ 9UAJN3xsV2oz8MYEYtW6ceYmynG4TpM=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 priorityscore=1501 clxscore=1015 impostorscore=0 phishscore=0
+ bulkscore=0 spamscore=0 lowpriorityscore=0 adultscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090054
 
-Add a node for the clock and reset controller found within the
-Toshiba TC9564 SoC.  Also add a node representing the fixed
-rate 25 MHz crystal that supplies the chip.
+On Qualcomm automotive SoCs such as SA8255P, the USB controller runs in
+a Linux VM while the platform resources that the controller depends on
+(clocks, interconnects, resets, regulators and the GDSC) are owned and
+sequenced by firmware running in a separate VM:
 
-Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Co-developed-by: Daniel Thompson <daniel@riscstar.com>
-Signed-off-by: Daniel Thompson <daniel@riscstar.com>
-Signed-off-by: Alex Elder <elder@riscstar.com>
----
- arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+    +----------------+          SCMI          +------------------+
+    |    Linux VM    |  <------------------>  |    Firmware VM   |
+    |                |                        |                  |
+    | dwc3-qcom.c    |                        | clocks           |
+    |  "power" PD    |----------------------->| interconnects    |
+    |  "bus"   PD    |----------------------->| resets           |
+    |                |                        | regulators/GDSC  |
+    +----------------+                        +------------------+
 
-diff --git a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts b/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
-index 6cdaf5d235461..dc62fc487645d 100644
---- a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
-+++ b/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
-@@ -49,6 +49,13 @@ mcp2518fd_osc: can-clk {
- 			clock-frequency = <40000000>;
- 			#clock-cells = <0>;
- 		};
-+
-+		tc9564_xo_board: clock-25000000 {
-+			compatible = "fixed-clock";
-+			#clock-cells = <0>;
-+			clock-frequency = <25000000>;
-+			clock-output-names = "tc9564_xo_board";
-+		};
- 	};
- 
- 	dp-connector {
-@@ -979,6 +986,14 @@ pci-ep-bus@4 {
- 					#size-cells = <1>;
- 					/* Map 0x0-0x1fffff to BAR 4 */
- 					ranges = <0x0  0x4 0x0 0x0  0x200000>;
-+
-+					clock-controller@1004 {
-+						compatible = "toshiba,tc9564-clock";
-+						reg = <0x1004 0x10>;
-+						clocks = <&tc9564_xo_board>;
-+						#clock-cells = <1>;
-+						#reset-cells = <1>;
-+					};
- 				};
- 			};
- 
+Linux has no direct access to these resources; it can only vote for
+two abstracted power domains exposed over the SCMI power-domain
+protocol:
+
+  - "power": gates the power supply (GDSC) to the USB controller
+  - "bus":   gates the clocks and interconnects used for data transfer
+
+Register accesses through the controller require "power" to be voted
+on; "bus" additionally requires "power". The vote policy implemented
+in this series is:
+
+  - Enable order: power, then bus
+  - Disable order: bus, then power
+  - Runtime suspend/resume vote only "bus" -- "power" stays on so that
+    accesses that can legitimately happen while runtime suspended
+    keep working.
+  - System suspend/resume vote both domains.
+
+The two domains are attached with PD_FLAG_NO_DEV_LINK because runtime
+suspend and system suspend require different supplier states for the
+same consumer, which a plain device-link cannot express; the driver
+manages the runtime PM references for each attached domain explicitly
+instead.
+
+SA8255P also needs platform-specific handling on top of this. Automotive
+platform requirements call for powering down the controller's GDSC and
+entering VDDmin on the APPS side during system suspend, so the
+controller loses all of its state, including the Qscratch programming,
+regardless of whether wakeup is enabled. Runtime suspend does not remove
+power. System resume therefore has to:
+
+  - reset the controller and have dwc3 core reinitialize it
+    (needs_full_reinit),
+  - reset the xHC, which dwc3 now requests from xhci-plat whenever it
+    powers the core off for system suspend, and
+  - restore the VBUS override when the controller is not in host mode.
+
+This series applies on top of usb-testing. It relies on "usb: dwc3: tell
+xHCI that it lost its state when the core is powered off" and "usb: dwc3:
+qcom: Add support to skip phy management by USB core", both of which are
+already applied there.
+
+The PIPE_UTMI_CLK_SEL restore that earlier versions carried is dropped
+in favour of "usb: dwc3: qcom: Restore UTMI PIPE clock on resume" [2]
+from Filippo Falezza, which is still under review. That restore has to
+run after the controller reset added in patch 3, as the reset returns
+Qscratch to its defaults.
+
+Patch overview:
+
+  Patch 1: Track whether the wakeup interrupts are armed so enable and
+           disable stay balanced across runtime and system PM, and
+           stay disarmed if resume fails.
+  Patch 2: New devicetree binding, qcom,sa8255p-dwc3.yaml, requiring
+           "power"/"bus" power-domains and the USB PHYs for
+           firmware-managed platforms.
+  Patch 3: Recover the controller after power loss in system suspend:
+           reset it on system resume, set needs_full_reinit so dwc3
+           core powers the core off and reinitializes it, and skip
+           direct_complete so the resume callback always runs. Replaces
+           broken_suspend with power_lost_in_suspend.
+  Patch 4: Restore the VBUS override after system resume.
+  Patch 5: Assert the controller reset on remove and probe failure.
+  Patch 6: Firmware-managed "power"/"bus" domain voting for SA8255P,
+           wired into probe/remove/suspend/resume, with the probe
+           error paths and the system-suspend-after-runtime-suspend
+           case keeping the votes balanced.
+  Patch 7: Enable the VBUS override at probe when the default role is
+           peripheral.
+
+Testing:
+
+  Tested on SA8255P Ride with usb_0 (a600000) in peripheral mode and
+  usb_1 (a800000) in host mode, using a linux-next based tree that
+  carries the SA8255P board support, with the patches of this series
+  and their dependencies applied. System suspend was run with
+  pm_test=platform, so the SoC did not lose power; the firmware-managed
+  domains were cycled through SCMI as usual.
+  - Wakeup enabled on usb_1 (host), power_lost_in_suspend = true as
+    posted: 5 suspend/resume cycles; "HC state lost" was reported on
+    every resume (5 of 5, none intact), with no xHC errors, SMMU faults
+    or device disconnects, and the wakeup interrupt fired.
+
+  Not tested: recovery after a real power loss (VDDmin), a real wakeup
+  event from system suspend, and the failed-resume path of patch 1.
+
+Changes in v6:
+  - Rebased on usb-testing. v5 patches 1 and 2 are already applied
+    there, as are Krishna's skip-phy patch and Joonhoe Kim's "usb: dwc3:
+    tell xHCI that it lost its state when the core is powered off", so
+    none of them are part of this series any more.
+  - Dropped "usb: host: xhci-plat: Support XHCI_RESET_ON_RESUME via
+    device property" and "usb: dwc3: Support resetting the xHCI host on
+    system resume". dwc3 now tells xhci-plat that power was lost
+    whenever it powers the core off for system suspend, which is what
+    needs_full_reinit causes here, so xhci_resume() resets the
+    controller without the static quirk. The quirk also blocked runtime
+    suspend while a device was attached, which is not needed as runtime
+    suspend keeps power on this platform. [Peter]
+  - Patch 3: no longer sets xhci_reset_on_resume; commit message
+    updated accordingly.
+  - Added Reviewed-by from Peter to patches 1, 4, 5, 6 and 7, and from
+    Krishna to patches 1, 4 and 7. Patch 3 changed and carries no tags.
+  - Link to v5: https://lore.kernel.org/all/20261123104727.1539149-1-faisal.hassan@oss.qualcomm.com/
+
+Changes in v5:
+  - Patch 1: moved to the start of the series; carries Acked-by from
+    Thinh and Reviewed-by from Krishna.
+  - Patch 2: new; disarm the wakeup interrupts in system suspend when
+    the device is not wakeup capable. [Peter]
+  - Patch 3: now follows patches 1 and 2. [Peter]
+  - Patch 4: no change; added Reviewed-by from Krzysztof.
+  - Patch 5: no change; added Reviewed-by from Peter.
+  - Patches 6-8: the v4 broken-suspend patch is split into the dwc3
+    xHCI-reset plumbing, the power-loss recovery (broken_suspend is
+    renamed power_lost_in_suspend, and the PIPE_UTMI_CLK_SEL restore is
+    dropped, see above) and the VBUS override restore. [Peter]
+  - Patch 9: new. The controller reset on remove and probe failure was
+    part of the firmware-managed patch and now applies to all
+    platforms. [Peter]
+  - Patch 10: attach the domains with devm_pm_domain_attach_list(), hide
+    the firmware-managed handling behind the resource enable/disable
+    helpers, return early from dwc3_qcom_interconnect_init(), and index
+    the domains with an enum. [Peter]
+  - Patch 11: program the VBUS override once, after the initial role
+    has been determined, instead of from the role-specific branches.
+    [Peter]
+  - Link to v4: https://lore.kernel.org/all/cover.1793212717.git.faisal.hassan@oss.qualcomm.com/
+
+Changes in v4:
+  - Patch 3: addressed Krzysztof's review of the binding. [Krzysztof]
+    - Fixed the interrupts to exactly six, with the names listed in the
+      schema, instead of a variable count.
+    - Fixed phys to two entries, named usb2-phy and usb3-phy, and made
+      phys and phy-names required.
+    - Dropped the redundant minItems from power-domains and the
+      explicit "clocks/interconnects: false" properties.
+    - Kept "bus" as the second power domain name. Unlike the "perf"
+      domains used by other sa8255 bindings, which are SCMI performance
+      protocol domains with OPP levels, it is a plain SCMI power domain
+      that is only switched on and off. Noted this in the description.
+  - Updated the patch 3 commit message to match the binding. Rebased on
+    the latest usb-next; no other changes.
+  - Link to v3: https://lore.kernel.org/all/20261010053246.2991984-1-faisal.hassan@oss.qualcomm.com/
+
+Changes in v3:
+  - Dropped the software node used to pass xhci-reset-on-resume from
+    dwc3-qcom to the dwc3 core, together with its probe/remove
+    handling. The flag is now a field in struct dwc3_properties
+    (xhci_reset_on_resume), set through the glue driver's probe data
+    and forwarded to xhci-plat by dwc3 host.c. This avoids the software
+    node lifetime problems that led to the revert of the earlier
+    approach. The old patch 5 is merged into the broken-suspend patch.
+    [Thinh]
+  - Renamed the flag to xhci_reset_on_resume and placed it with the
+    other quirk bits in struct dwc3. [Thinh]
+  - Depend on Krishna's skip-phy patch [1]; the property array in dwc3
+    host.c now has 9 slots (8 properties plus the terminator) to cover
+    all quirks that can be set together.
+  - Patch 1: changed approach. Instead of re-enabling the wakeup
+    interrupts when resume fails, track whether they are armed
+    (wakeup_irqs_armed) so enable/disable are idempotent, and always
+    disarm them on resume, not only for host mode with wakeup enabled.
+    On a failed resume they stay disarmed, since a level-triggered
+    wakeup line could otherwise keep firing.
+  - Patch 2: dropped the wakeup value derived from the PM message in
+    the resume path, as patch 1 now disarms the interrupts
+    unconditionally.
+  - Patch 3: interrupts were minItems 1/maxItems 6 and are now
+    minItems 5 with the names listed in the schema; added dma-coherent;
+    dropped the free-form descriptions of power-domains,
+    power-domain-names and resets.
+  - Patch 5: also set needs_full_reinit so dwc3 core re-initializes the
+    controller on system resume even in host mode with wakeup enabled;
+    restore Qscratch (PIPE_UTMI_CLK_SEL, VBUS_VALID) on every system
+    resume rather than depending on wakeup, only forcing VBUS_VALID
+    outside host mode, and never on runtime resume; skip
+    dwc3_pm_prepare() so the resume callback always runs.
+  - Patch 6: dwc3_qcom_domains_put() no longer returns an error: the
+    runtime PM usage count is dropped even when put_sync() fails, so
+    failures are only warned about and cannot unbalance the next vote.
+    System suspend of a runtime-suspended device now also drops the
+    "power" vote that runtime suspend keeps, so system resume stays
+    balanced. Probe error paths now assert the reset again. The
+    remove path is simplified accordingly.
+  - Patch 7: new.
+  - Link to v2: https://lore.kernel.org/all/20260903153827.3463313-1-faisal.hassan@oss.qualcomm.com/
+
+Changes in v2:
+  - Reworked the resource model from OPP-based performance-state
+    voting to plain power-domain ON/OFF voting via "power" and "bus"
+    domains, addressing Bjorn's objection that OPP levels conflate
+    performance-state selection with power-state signaling. [Bjorn]
+  - Documented the PD_FLAG_NO_DEV_LINK rationale (asymmetric runtime
+    suspend vs system suspend supplier state) in the firmware-managed
+    patch.
+  - Validate the number of attached domains against what was
+    requested instead of assuming attach always returns exactly two.
+  - Fixed an unwind bug where a "bus" domain enable failure during
+    probe would return without dropping the "power" domain vote.
+  - Added the new qcom,sa8255p-dwc3.yaml binding.
+  - Terminated the broken-suspend software node's property array and
+    fixed a bug where the software-property walk in dwc3 core did not
+    continue past the first match.
+  - Fixed dwc3_qcom_resume()'s broken-suspend reset to only fire on
+    system resume, not runtime resume.
+  - Link to v1: https://lore.kernel.org/r/20251127-controller_scmi_upstream-v1-0-38bcca513c28@oss.qualcomm.com
+
+[1] https://lore.kernel.org/all/20260914-xhci-skip-phy-init-v1-1-9c46b31a5a39@oss.qualcomm.com/
+[2] https://lore.kernel.org/all/20261027-dwc3-utmi-resume-v1-1-ca9f0aa65783@gmail.com/
+
+Faisal Hassan (7):
+  usb: dwc3: qcom: Keep wakeup IRQ enable/disable balanced on failed
+    resume
+  dt-bindings: usb: Add qcom,sa8255p-dwc3 for firmware-managed resources
+  usb: dwc3: qcom: Recover controller state after power loss in system
+    suspend
+  usb: dwc3: qcom: Restore VBUS override after system resume
+  usb: dwc3: qcom: Assert controller reset on remove and probe failure
+  usb: dwc3: qcom: Support firmware-managed resource states for power
+    management
+  usb: dwc3: qcom: Enable VBUS override at probe for default peripheral
+    role
+
+ .../bindings/usb/qcom,sa8255p-dwc3.yaml       | 114 +++++++
+ drivers/usb/dwc3/dwc3-qcom.c                  | 319 ++++++++++++++++--
+ 2 files changed, 411 insertions(+), 22 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/usb/qcom,sa8255p-dwc3.yaml
+
 -- 
-2.53.0
+2.34.1
 
