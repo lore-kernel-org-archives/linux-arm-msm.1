@@ -1,107 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796853549;
-	b=AfJchnzMgXTDfUErILy9MJp/zqhL66r5HxIC2HjXi1lV6MoNFLpWE7NVArEXorDt9QEJ
-	 aDmvbUsqsZjLQXpuOeA+vy1DSZC92DHy1TvPuWoskZRcNqet7d0oJC7DkgeTiWtiWAD+4
-	 yb44sLerDj6v0vtc4HRW1tSkGnROHMgO+PyhVEVO/SElkZVdyFmUip6DFAhjvZxlXFLYZ
-	 RNdPseAhyOP8M/MwDVfEZmgfWW+O3A1bbXSVz0pA3XTCe5dJc8q/kqZQIyuhO0NVBYxY8
-	 dSy58r2I4/kRSEe8vYRqFBriJOz8kRZyVP06IJHN2e9Y1mgHlzCnbP+4LNRZQWpQ8Ig==
+	t=1796853555;
+	b=d6VjJw/KgFE5C2f5GAx/6GlnIZgYO52fVcTmwyoZTD4Ldwx1AWaYcCyEm2ppRo84WtPO
+	 RomU7MFj/FVFBQ9331EW+Cyhldj/7D5BKnXzJZ++2VHwJtuabGwv6j2ftBqhSl4dvJ7vv
+	 UVzXbLp243KkJ+mK+F0UgIA9NZrvMLrfSrfTdjHaSQ61H5uC2XnBjhZu9ZYih72ejb9ZE
+	 qehRIa9ROMRqKjwibDEWJ3CpjtlXsV1iHKxGLyEAOizquaQlnYdWnuOUyL05TJJU6W+wQ
+	 m8f3fIVnxnABxGPv///jmheolJc2OrkYAIbrrw5RwdzvdAZPPlmidsQZVSVOHTkMxYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796853549;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796853555;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CbTZhORTDbVaKUHhMxjyiF0F7pOtBkAeZoHD6r8xkQE=;
-	b=g+G5xr9QTLMg9eMXZcI3MUprBRYv7hRr7VPx9jdjOJCIZItatlFoFOEF4PrEBW9fdoGz
-	 ZlvMdl/UE4o7B6HCmgjlrlOqsN5mG0kMGB9ATodQhcVxkIocm86U4Kz7X3lQN2H2kLRHN
-	 WICxH78dcxnIhIzjP7pIflIBHNqrvcdHUiSiDd/X11mvsuSdcAZoMJndcsQrTujKAmNeW
-	 LMi/vxOtMY6V6F3MY8yiQZvWJc+REXi7t/A+d6zhmLFQzR3Fm9cJQBOuinqeVNLUkY8tO
-	 smsKWzICoRFOmt00ibfTLkZQorthxyVM2txP+E6anFkIT44vz58nzYZFQRjlBS2jQEg==
+	bh=x1LN5m3bAaFJi4Hf8DDK0BZw1g39l/2G/OFsxa7sk18=;
+	b=pdNi7UBR+7u04beSt5mmKolKzH54wWsgqn3nioH+ecSXBdUlO43rplixw08tU1iHiUF1
+	 8wKDmt8PfMhP4paj34Uy8M4kTnbuJHLhZ/4viwOr5YMWDc9Yor6f1+b4LcEhRE+7yiTXj
+	 Ci6E2s9UO9/h8o0vozapKo92KdsLCo/3q+5vNbqE2o0avSWIdPjHmlfx4Inr+rkTPpGN+
+	 XUuayF9pryPWaY6c9ovZgjwzztlzmATkep5oJRz1zb5CMvqfnpG/2vcqSrY1c4onzAh6j
+	 pIip2IrMyt2yLSxeJDGjk9JEw6O6rvFEC7Ez8ogH9FFsFXZmwKsD2JQTAfpErJ+HWvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EoKF4HnH;
-	arc=none smtp.remote-ip=209.85.208.175
-Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BRUat+cF;
+	arc=none smtp.remote-ip=209.85.208.170
+Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E929606A323
-	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 21:59:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E929606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D65F1606A31D
+	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 21:59:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D65F1606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EoKF4HnH
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3ae85add4dcso13552541fa.1
-        for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 13:59:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BRUat+cF
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3b040694fe2so263711fa.0
+        for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 13:59:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796853548; x=1797458348; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796853553; x=1797458353; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CbTZhORTDbVaKUHhMxjyiF0F7pOtBkAeZoHD6r8xkQE=;
-        b=EoKF4HnHm44uVqUE8Ov6MocBksjaY3MS9TAn3K1YBmu3vpvNLUP18ab+ru8j2lAiG2
-         gFdP6aLUyz0J05LSfkfH/u2cq62wR0fkTrvGbzzMlVX0BH52WegGXTNx07pJN2k/77eO
-         jjOlchF0Pwv+TcxLFCXM0hZeZtqzHHCQgGxekNbGPT3iV6qVMyUS5l82ve55mmkVQd/O
-         0UnHrRVGpPRZJW0Ck98G/gqdZ4nrePUo6CzVTIen+j/Y/g8hoyZ7e5SLIvyrdd1iXCi/
-         C5NL3ExtcIQjt8MsSOVUN1PjERxW9zltdklLuxcXmNY/o+ezZ28eR2C/tPlCmb6OxEci
-         XMsg==
+        bh=x1LN5m3bAaFJi4Hf8DDK0BZw1g39l/2G/OFsxa7sk18=;
+        b=BRUat+cFmIim8glL4gvfbPF2befLHhsR+vOfU3xJwEhV1wlEj7r5qKbYMsb/ukLvRl
+         YpMnv7g7nnXa1LMhNEHTl29ELdCESp1+82D9ACk2WObLZEuh8oQ3ObeR+lWrMa5rF2eq
+         ta34PZVsekeaUUHVRb2o4fJLEBHa4XT4V8HDowDPSSKTq033ZLVAPy0mlLPM5htUSR/q
+         yBbQGtMZirOOKJQqQArHOGK0Y3sFjToEzJpYPwcLvO40A/87okNhlodqm6klb6BZcsPi
+         EkVf4LbIXxCmB7S2NK1ZgFBlKkR36oV/q4VKnF2ZJkpYLQhdVvxFh/IBQkLsGCHgi7oN
+         a6tw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796853548; x=1797458348;
+        d=1e100.net; s=20260707; t=1796853553; x=1797458353;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CbTZhORTDbVaKUHhMxjyiF0F7pOtBkAeZoHD6r8xkQE=;
-        b=QI3rjsBtfMjV0+HfvAU3pR6ge9DTnTn8DNml49tkXYyxOhPCxaTWMNgPV8ec0RV6NW
-         Lg+fkqa3eEdroDaA8XdON/IbSpbmLVWPXwVK24OnY/q2N23pwld9LYvCrQw638lrPlZ2
-         7anRZ821efANXVB1Y9jHoZX/gXUbDYAI4K0ARXscnIA2jY0TdJ/k4uFenr6yMQJUzQ9Y
-         Eu/QluBJBzGNBiL+uaEzdI1ztN0YCtzfeZNSSN3emdenTJueoYqaihDKlFdjxBPYqvNO
-         BTtH9laAYfhC+91xV+oqR2inqwvKFeZCfxAuNC/nKARG5kA6uca89LHc1Im7fQ0iYdyb
-         zJ3Q==
-X-Forwarded-Encrypted: i=1; AL+hErGq8q5m/hSuzqtOQa/lBQbKQ+GPWhhKDGJG0CFH5z9rPuRJosRKK/IHI/wwr9hNeJyUxqgjXLHBXVZcaOpX@vger.kernel.org
-X-Gm-Message-State: AB4q+uFxqFne4Xv88Su0gXKQTMmfEvkHFq+PNNHrZ/5Emuk8xeCNfFJO
-	gvz2GjS6wAdJAiLKDhd0wMxERgQ8Ah477zXN2taJ74pMEu5A2sr+ff1gMLXyl4Go
-X-Gm-Gg: AZFdTZerg0oT7ujMHRPij2p80WwInWKMeg4skv1HPGxG+kg6onHvrSE30tcLqHa7kY/
-	BOl6z72a/jOnnPYOue7I+0un2SGV1DD9opKNsjRKDEihRrfy+TXzPdHoaK0XLzAX4zkSQBGkRRk
-	ovJ3LPwF7LQ/2xjLh90kyPsllTB7pwQN2qA954IwnCEK+oZCmxsdbI3c30OxzWorG22k//9wIl9
-	Z+CfJU9iv5dz6al6TfOpRnWU08zzOoEKIVDjyzW01MOiXBI3agH6sf276NgCXkICcbsFJISR2+N
-	mmmouuiwqrbDz8z1nLKgemZI/YgWWyL65XQrfkJDLc0ZTjrSpPzwWCEQDC/xTisFgE5nb7oJJnf
-	RXaBd0r1vERJ/CcXa/SgtQv4gRNABnZ5oedmMyPysrYD+DjnTsdOAYo/b7EyD2/wJ2ukFOXoMYf
-	oOki+1urqpV+E40J/RmRG+ZguD80+gyjBJacIKYPT/0tuJQ67ZvqOFgVsom6v6o8oMwsLVZ4Trn
-	nozQfB0/aRvsiZkpyZ41gDE+OzA7ASxjPGPYExL2mxrg8hogW6lneOyNSyW6MOx8wkC36YnM1ek
-	0itEMSW7cDwwymE0hDswZUfyjhJVFfELIn9LODGPE+5vYL+QLUqGYaYfvoMLZeMGNzTYdMu/xM5
-	T3URkicC1Fb1j03cqFoUhs/UXIunvKc2OuXafGm4MdSpe0C9lbfc4LLGQKG3p6rYZolxnI9jgZC
-	fjr9Y0E6RGEQNZBSJ/ocXhRvmBhHvrtx4Y
-X-Received: by 2002:a05:651c:1b08:b0:3ac:dc93:c82f with SMTP id 38308e7fff4ca-3b0446cd6f5mr10006131fa.11.1796853547428;
-        Wed, 09 Dec 2026 13:59:07 -0800 (PST)
+        bh=x1LN5m3bAaFJi4Hf8DDK0BZw1g39l/2G/OFsxa7sk18=;
+        b=s58r2HThyxUpGvUYISHZ3RtXyYpvPfRH5648W/Hyd5QRchBrnXA4PEryuohmENGKju
+         XFd+E8DLsqGWY0KDCtMHyWwt3Y5jcJyNkp79aZbN0D8Mn96RK7VqKh5FagB2SSxooRqW
+         PYY4tAjJgsRsCqUvXibeH31Q83UAh2cU9+WrwL9bR6vXuSXeWVLKDCnlWpQRj2GXBkk2
+         mFeQ+E7zPrHDZs1MFwfaRP5rz7ohT19q0tdDDuHrryi75BAjMhJqvyxMEXSQEoUH/Cpt
+         9rqx/plmkSNSa4g6eq6XeBMruBGRJ+itA6/N9s4FMzUO5IHnnv8TNGhaF1bWmX5HT8w6
+         8+rA==
+X-Forwarded-Encrypted: i=1; AL+hErHzrFblwVvpbJHhYVNgYDe+/AONyUSIoC/JP3M3Qm0Nz57dp5J1kWrDS2mjIhoanKuKy1tvEzm/TWw9yzfK@vger.kernel.org
+X-Gm-Message-State: AB4q+uHwVv3mKYRxLcL7RITZv+rfB+TkoJHPIMF/Ke1lEKvuViO65HP7
+	vy9IHq5PeErV84NG9FEX/BMKNI9+nH2U6SlvM54jx3cK2Xf25XHrLQdo
+X-Gm-Gg: AZFdTZe7yo4AojKJs2q4Mctq2ibxzjjqcA0aNyinxgZ4faDZ2zmJiSiZyWObtVhgkzN
+	I/D4Ovx3LfG3pbP68V0yx/q4zM5UDCfZbTZ8oAoBUG0JL8evt7g4hq96hGXQ1c56j1wVigzdd7r
+	0DtpDT2QYdty5Veaf0SqcXbb+TFy8sAgUMuTbIM5QcSIWApwt6PjNK/NL+HiB/VHws787MvVwRz
+	o1u7gGSTYbVLw8MO67s9J0ae7MW7ox7UfAQDolFrk0/E/TBr/NW+/RvFO2s7FUzBHzf0IvOFH4X
+	jM3ke2IOzqHNuTa1FzDV+hDouiAhBTRkvryanVCECziAxEYNsdE61UqLLgJHfupKR9K/RZoLlOL
+	2tuWiO9FP9CKZgWFFTa5Q9xfhFOm9a5dHUCpb2xtp0hxm5m/af8mMYyJxXjwclsG+tuiTOYvXoU
+	4gup9IkjLare2vvdyDu2bp2WXb+rMKxecZYBN3mlZ3boiK06iwDzQjiomw216LzBfENOW3xZYxE
+	NFmq08wZYQa76wc6OMY1kSv3Do3vBJRFJkNZ+afh2f6uocuNU81/LHafNb0tFdmqevyB3/ofMzU
+	UvC/eMdefPo3ED+G46pJv3oKQk3pn8t9Pj6tulgQAQItDdPPTvaAjasNNync3m5iNypczkgomvn
+	vX1AK6czkScFGjGDq5X7KUI/Opg1iNkCeKQl5Kkap9eDn6mvZeU0OVfWGyX5NvPEHVOrGCC7HbU
+	SFLXG32/HoG4PwIVNXiyX2SYmsbL+HGYkw+ukrZ0WNyHV9sW44uwlK
+X-Received: by 2002:a05:6512:1245:b0:5c3:3b1a:1c9 with SMTP id 2adb3069b0e04-5c3b4bfbecdmr1108650e87.50.1796853552711;
+        Wed, 09 Dec 2026 13:59:12 -0800 (PST)
 Received: from kompukter-Systems ([193.25.177.41])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b04589a6f7sm6787721fa.38.2026.12.09.13.59.06
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b4468ecdsm806815e87.10.2026.12.09.13.59.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 13:59:07 -0800 (PST)
+        Wed, 09 Dec 2026 13:59:11 -0800 (PST)
 From: Andrey Derkach <gabin278@gmail.com>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 Cc: Srinivas Kandagatla <srini@kernel.org>,
 	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
 	Arnd Bergmann <arnd@arndb.de>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	Vamsi Krishna Gattupalli <quic_vgattupa@quicinc.com>,
-	Gray David <3059305632@qq.com>,
+	Anandu Krishnan E <anandu.e@oss.qualcomm.com>,
 	linux-arm-msm@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	linaro-mm-sig@lists.linaro.org
-Subject: Re: [PATCH] misc: fastrpc: fix use-after-free of fastrpc_user in dma_buf release
-Date: Wed,  9 Dec 2026 23:58:55 +0200
-Message-ID: <20261209215855.4142856-1-gabin278@gmail.com>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] misc: fastrpc: Keep compute-cb devices across channel removal
+Date: Wed,  9 Dec 2026 23:59:07 +0200
+Message-ID: <20261209215907.4143158-1-gabin278@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261027-fastrpc-fix-v1-1-4610a10a2901@oss.qualcomm.com>
-References: <20261027-fastrpc-fix-v1-1-4610a10a2901@oss.qualcomm.com>
+In-Reply-To: <20261209200535.4083406-1-gabin278@gmail.com>
+References: <20261201084430.398721-1-shengchao.guo@oss.qualcomm.com> <20261209200535.4083406-1-gabin278@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -113,62 +107,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Tue, Oct 27, 2026 at 02:42:13PM +0100, Loic Poulain wrote:
-> However, any dma_buf exported via fastrpc_dmabuf_alloc() stores a raw
-> buf->fl pointer without holding a reference on fl. If the dma_buf
-> outlives the device fd (e.g. passed to another process, or simply
-> released later via delayed_fput), the dma_buf .release callback fires
-> after fl is already freed.
+On Wed, Dec 09, 2026 at 10:05:35PM +0200, Andrey Derkach wrote:
+> I couldn't test your patch, as that tree doesn't
+> have the fastrpc_cb_devices_create() rework it is based on.
 
-I hit this on an SDM712 phone (Xiaomi Mi 9 SE), on 7.3.7 with Srini's
-"misc: fastrpc: fixes for v7.4" and Shawn's "misc: fastrpc: Keep
-compute-cb devices across channel removal" backported. Stopping the
-ADSP while a FastCV client waits in an invoke with exported dma-bufs:
+I have now. I backported it to 7.3.7 together with the rework it needs
+("misc: fastrpc: iterate CB nodes manually instead of
+of_platform_populate" and "misc: fastrpc: move ADSP duplicate session
+creation to the driver"), on top of the v7.4 fixes. Two hunks needed
+porting by hand: that tree has no fastrpc_remote_heap_release() yet,
+and its probe creates the compute-cb devices before it registers the
+device nodes.
 
-  Unable to handle kernel NULL pointer dereference at virtual address 0000000000000000
-  Internal error: Oops: 0000000096000004 [#1]  SMP
-  CPU: 2 UID: 0 PID: 6785 Comm: kworker/2:7 Tainted: G           O        7.3.7-sdm670-gb65b5a2fdccf #9 PREEMPT
-  Hardware name: Xiaomi Mi 9 SE (DT)
-  Workqueue: events delayed_fput
-  pc : fastrpc_release+0x30/0x6c [fastrpc]
-  lr : dma_buf_release+0x40/0x9c
-  Call trace:
-   fastrpc_release+0x30/0x6c [fastrpc] (P)
-   dma_buf_release+0x40/0x9c
-   dentry_kill+0x118/0x278
-   finish_dput+0x14/0xa8
-   dput+0x38/0x3c
-   __fput+0x18c/0x2dc
-   delayed_fput+0x44/0x58
-   process_scheduled_works+0x1a0/0x308
-   worker_thread+0x29c/0x3c8
-   kthread+0x10c/0x12c
-   ret_from_fork+0x10/0x20
+With it, the oops from my report is gone: the compute-cb devices
+survive the ADSP stop and are reused when the channel comes back. The
+same test then ran into a separate bug, an exported dma-buf released
+after its fastrpc_user and channel were freed, which I've reported in
+Loic's thread [1]. With a local fix for that one as well, two ADSP
+restarts with invokes in flight pass, FastCV zero-copy works after
+them, and the user-PD leak stays fixed (memory flat over four CDSP
+runs).
 
-The faulting load is buf->fl->cctx->soc_data in the inlined
-fastrpc_buf_free(): by then both the fastrpc_user and the removed
-channel are gone. In this test the stock 7.3.7 driver leaks the
-in-flight context and the user with it, which hides the bug; it shows
-up once the v7.4 fixes free them.
+Tested-by: Andrey Derkach <gabin278@gmail.com> # Xiaomi Mi 9 SE (SDM712), backport to 7.3.7
 
-Your patch fixes the oops, but the reference cycle that sashiko-bot
-pointed out is real. hexagonrpcd loads the PD shell into a buffer from
-FASTRPC_IOCTL_ALLOC_DMA_BUFF and passes it as init.filefd, so
-fastrpc_init_create_process() keeps that dma-buf on fl->maps until the
-user is freed, and with the patch the dma-buf keeps the user. Every
-user PD leaks again, about 30 MB each here (MemAvailable -36, -68, -98
-and -128 MB after four CDSP runs; flat without your patch). Gray
-David's "misc: fastrpc: hold fastrpc_user reference for exported
-dma_buf" takes the same reference, so it should leak the same way.
-
-The direction sashiko-bot suggested works here. buf->fl is only used to
-reach the channel (fastrpc_buf_free(), fastrpc_dma_buf_attach() and
-fastrpc_mmap()), and with a fastrpc_buf that holds a channel reference
-from allocation to free instead, two ADSP restarts with invokes in
-flight pass without an oops and the leak test stays flat (0, +3, +1
-and +2 MB).
-
-Could you do a v2 along those lines? I'll test it.
+[1] https://lore.kernel.org/all/20261027-fastrpc-fix-v1-1-4610a10a2901@oss.qualcomm.com/
 
 Thanks,
 Andrey
