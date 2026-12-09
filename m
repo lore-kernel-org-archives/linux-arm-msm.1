@@ -1,56 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796800506;
-	b=EGARmmrdAX9P6FJTEx2/p38OLfxFmnmuByzHTOR6BGEwwD11yHSybxlgMMJZH4ynutaH
-	 27xjCZOzyy69l+sNmk2W6dI58SjG95ZXbBbt+bTRcy+wPMI4DWOQFl4S3UfpiA9tpO4fO
-	 kL0aZPN2aSgou7+UxLvwMoBzL57fieEn3g58cJUEOqe+A/FGHQSSBZDpbIIua0W0XymtN
-	 rdWG7eUmbhJomre3iYtYo1IC+oa5XK0Uf9B5cSJ8i66f65k2dfmxeSA+2K8+1dk56iCBA
-	 akPZGjk07cmKydDcnYoRkqg2fxu9Zrk7qCecqrSdiWxxoHI1fdc7T4VdL2y/D6EdWew==
+	t=1796801790;
+	b=e6lUOpXz86lmUQZmfYwVYGQhOWfoSLMW53m08+Juf5BGYUWWCQZtdC6/TDmkEcmV1vBB
+	 nCIBV1KLFyAnoPJcxoxJCQu9MMlV4ODTc+rVFtN1va3CDkmWIJd7iuA9Dj6al/7A1rEoi
+	 hTilyun67rnkvRmeEPFxZbRD8DL72o3Svsg1GMSmIjOoQfdO8sO00r8K4wxwUebGD+kGN
+	 kLOSCH3G8b5lLEN/yBiRlt5eqWT5mn8yviRDc81rWCkscyrHdUZG9FhfA3P62zDFP6w8/
+	 lRuCXTTYZJ0sWfmlAz5puSkkCacZjn56VL7MsC5nnBrSsJexh6WrhUJEtPsv2mJWJaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796800506;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796801790;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8qT3Cf1QCz6E4XyJ/6ruRuMk6kpQ96EWz/eBhCZ/BlU=;
-	b=lBNLkYEgcXdlVffhpxdfoDPRyq85JTjQnSv9pAHVWKfqrWjSJgecXcmzYZ9VTiHndiR/
-	 4IfEH/I5pkOj+Y5XP7iy0BYS1BRV4+72GiiYHnOo8XB3UCtJc2kF/bNe/6xQM6IOMJG5a
-	 /x9P/bHLauYPveCBR9Bi6E4sWRyODlTcQmjQeursqyRCFy18Tja3JMbi1Ndc2IY9No+1m
-	 cEReFJ37VYQp8FbGZBMgXFq1xZsei0LFFldAPH0JmtMPbmNUJvxhG0gTVXMjMr3uvqPNm
-	 WcE0NdTQ7J/otFhYhH1jDaCAPro/M70jcFc16ITliY51HiVQimD7YKRSVGh2nzz9Aww==
+	bh=pdLuRWQDuei+C46S9BUmE41p2Qqo4/p2C/+/wDRoxMo=;
+	b=plRn87uST+ZAt2kTIfhLr1G1KCKfMZkzG/+6jIwEJiKjULo3GUiS0oJhQhWDlfA3Psnl
+	 25vhxX50cHckKmgw0TsAjP4c58mpEoqk7BY527J+4mOx1YKoEZED3g8UskxrLokuTPdCD
+	 0x/hjJNaPqQta2LnQy3UHEBIWEFWS4jEs0tdoACXaSTX0tDFSBeARxj6gH19EZQXSUfnZ
+	 vR+8FP1ZcpRRJU0qf+7UkbCVtDPpXAGOZeUefrbPo88T6CBDu53BV3I3y3c6arGEDmt6u
+	 ZvMvtaoAKhUbs0Kfa0gD7MUykQKqH1AHlVKEC0YW7methoCvb257tDup1zZ7Iz3rIIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ed4yYAcD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ww/lZscl";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B274606A32F;
-	Wed,  9 Dec 2026 07:15:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33FAC606A335;
+	Wed,  9 Dec 2026 07:36:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ed4yYAcD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11F0A1F00936;
-	Wed,  9 Dec 2026 07:15:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ww/lZscl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09E1A1F0092B;
+	Wed,  9 Dec 2026 07:36:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796800505;
-	bh=8qT3Cf1QCz6E4XyJ/6ruRuMk6kpQ96EWz/eBhCZ/BlU=;
+	s=k20260515; t=1796801789;
+	bh=pdLuRWQDuei+C46S9BUmE41p2Qqo4/p2C/+/wDRoxMo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ed4yYAcDfaWAT/EC052rfXnRD/gX4YK7eBtm2r6Z2W+Q0EoHVIXckIxqRQukkarzC
-	 tnNp0HnDjwpeeaIojDItpuwLAvF81FTY3X3Jebk37Mt0FbQZat0Ok19Pxv7PUyibbo
-	 UirCt5TNWqVYoSbbX/F46mn3UBdt0HVsWduH5dIzKL7IAxb3dDIFDpg/s75vNcK8WH
-	 m2zcHby512WjoQWXqxJrwM+9dSXryKQo7/8+wDc4jjxP1i7Vxl+tWodfG+vy8XMkkl
-	 vegIhFOGusMHqcaEqEyK9QZGHHFG0O8+IU5sBP8VhF3sLSidfHwEG5Pc08cWt7ccFU
-	 lywfzFcwuo1kg==
-Date: Wed, 9 Dec 2026 08:15:02 +0100
+	b=Ww/lZscln6nqBK48ZUJXW5Ke+66TBn8wbDAMzIIoVZv9kFf2ZgMkKx4v3r5KeI5P+
+	 E/qTgOL4VF7fSQvRnlmDk8kfTVNv5H9fnbFgZC5HtlWBpIRZPAi61B6/QjDDGvG7y9
+	 Ar4IVaSzhwtgh7Ok/Dn2U8ESmHGwH8oiSG1bF+nfCOCO8swdBvoldjNVI4HuUL8yqD
+	 obsVJ8a7ln0OvSiybp86oLP33zwHCYDv8D/8JQkkqhcoz8/KYSMWLKZYqdBXjkBA9J
+	 HMhGbX3ttmllQLWIns4xfupimhT+mY9mPfjGYcg2emE60nE4ee1NjVbIdcNphM3/1v
+	 Wdn5kcEErUs8w==
+Date: Wed, 9 Dec 2026 08:36:26 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Val Packett <val@packett.cool>
-Cc: Georgi Djakov <djakov@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org, 
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 1/3] dt-bindings: interconnect: qcom,msm8998-bwmon:
- Document SM8150/SC8180X BWMON compatibles
-Message-ID: <20261209-nice-silver-starling-15a6d6@quoll>
-References: <20261207183918.284220-1-val@packett.cool>
- <20261207183918.284220-2-val@packett.cool>
+To: Nickolay Goppen <setotau@mainlining.org>
+Cc: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Vinod Koul <vkoul@kernel.org>, 
+	Frank Li <Frank.Li@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Andy Gross <agross@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org, 
+	devicetree@vger.kernel.org, Sireesh Kodali <sireeshkodali1@gmail.com>
+Subject: Re: [PATCH 15/16] dt-bindings: net: qcom,ipa: add support for
+ MSM8953 and MSM8996 IPA
+Message-ID: <20261209-delicate-discerning-grouse-12d11c@quoll>
+References: <20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org>
+ <20261207-qcom-ipa2-support-v1-15-b8c03d7f69d2@mainlining.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -62,18 +67,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261207183918.284220-2-val@packett.cool>
+In-Reply-To: <20261207-qcom-ipa2-support-v1-15-b8c03d7f69d2@mainlining.org>
 
-On Mon, Dec 07, 2026 at 03:39:12PM -0300, Val Packett wrote:
-> Document the SM8150/SC8180X CPU BWMON, compatible with the SDM845 one
-> (v4), and the LLCC BWMON, compatible with the SC7280 one (v5).
-> 
-> Signed-off-by: Val Packett <val@packett.cool>
+On Mon, Dec 07, 2026 at 03:46:45PM +0300, Nickolay Goppen wrote:
+> Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
+> Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
+> Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
 > ---
->  .../devicetree/bindings/interconnect/qcom,msm8998-bwmon.yaml  | 4 ++++
->  1 file changed, 4 insertions(+)
+>  .../devicetree/bindings/net/qcom,ipa.yaml          | 41 +++++++++++++++++++---
+>  1 file changed, 37 insertions(+), 4 deletions(-)
+> 
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Nothing here has any commit msg and nothing looks actually tested/built.
 
 Best regards,
 Krzysztof
