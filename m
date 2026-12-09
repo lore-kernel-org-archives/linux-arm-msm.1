@@ -1,61 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796843612;
-	b=oPq1GRXICrfXl4AF9e5gunGB1zfHu+PduA+fpKjE+cKEnw1y7KI8axeuLPaNpgXhHVoT
-	 sM51MyN1/EpUomFKYEox7mafgbpMZ5mMiM7retE2mN6H9orZiAEguxYmahDLS2mL5uxOA
-	 orbPdTN73oFjnaku4f87kqvSXq6wsrQy6yVPF6X7ePhZ4Hf1FPogTV0DThefNTPBR9dqm
-	 7xG0XURnCNRYCj1Wdpxe0GXd5X+w8e5HFx1C5lDvT5bwm3ZRpCZDiry2w5WZsdyeGeaQD
-	 Qf12B+PXedcwKucytxN5YdUadtuml7C2QcaOvZTpjM1YmRT3z0V5XFEXATEbr69uUog==
+	b=agsPbolg+fw7V3DsTrrzUF7Wsm/TMi3bkoNm184ewRchCAhI+5EwiqCsfcEuzwZnzc/m
+	 lAb+mnKyVgDjFLwFntsY1xSuw9jnA0cZ51BlT6evzNKTPah/9lG7Ia9yatcMr2qfEohkJ
+	 9E84W/5+Hj9t1g4HkWRkxHP3t31ABarfxdvzRL2kaWlI6LtJbVqN+oi6Obnv69nnaMaww
+	 Pt68XHfePX60kW6XV+5T80QA7vYku90EXN28Y4MNgXsKez+P0rBO0GacYN940meO7LgYy
+	 YsSbEajG+N6QkchI9B7t7z6kuX48UZPFZB+IzSxS4Tt2kVPLq4Y7L8D8KCuBMjIZqyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796843612;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=TxYSdJJfHFMlTl+AIZrACPnoSsl0v9qAFR+akW0h6ns=;
-	b=yJe0yxdWE1v0QegiRQ9KZ3poVn48KjmV9MHOqE69IY+ZBvd6N1FQ++AIUEr5FvXm4jqt
-	 9EHP+jLaW2D2vYAh/mxomRdw5FqRBW7dR97qrT0GU2fXBACHg3xhCxYYpcFvCk6V4FME3
-	 I9ZvNJafBwKLuhA+Vi99HJ+K/d/oBmGNUnSVJjIiEQiY0dZJ8JrZ7txfH3xaFbnijuC7m
-	 VNMI483l+pCtVPdOMdf2BILzzQt1flXJmfg/vh1wSe+9YPCnd118IHicsKyddsYOqzv3h
-	 ix+b23PVlSLD/8wF7a5NbAgcGg2ONq3IlT/eaU/88TMfu0xG6i4xcFAfDMMCdi6xv3Q==
+	bh=gJyrxnKISuIh/VnsEPsogTSBPbgHBYqahkuMSpi7FAY=;
+	b=L+lFXE5P+YX/bTvwOY4oTvuFxonLCPtdpJDMkmGe2xMSiCPyuxLXFIoWkZMb5fULyYo9
+	 SFXlE++UjeJ6BsRuPwu5OGGqeuF68vCRD8kAJ4fWIrWZDPkl2d5RJV5+El9XG+1xc88RJ
+	 zObZP8WRWIjmpyJRA2iC0sfRA+HBYh49j2KwUDCvldW/CkX7wg7VpqsVsOVjKgxGhvxLp
+	 Y+4QzjtA5tyIJ65E0/IJeP14HZ2RKpmzfW57XWPqP+E7hWgY6smpIN4QOJZhUjY35d22G
+	 9WrqcmgYDp/RsqC/ERT1/aBYBMnSuW6fdr9r2mgCug4m9eDna3NHIEz3436yOf4i8Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lyaWE7L5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k9bxciCy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11E18606A330;
-	Wed,  9 Dec 2026 19:13:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3DD6606A330
+	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 19:13:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lyaWE7L5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 372E81F00A15;
-	Wed,  9 Dec 2026 19:13:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k9bxciCy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24E231F00A1A;
+	Wed,  9 Dec 2026 19:13:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796843611;
-	bh=TxYSdJJfHFMlTl+AIZrACPnoSsl0v9qAFR+akW0h6ns=;
+	s=k20260515; t=1796843612;
+	bh=gJyrxnKISuIh/VnsEPsogTSBPbgHBYqahkuMSpi7FAY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lyaWE7L5c5B4ueqj8hLCm8yaG8cDKkOPSpycFYn81y0ak6Emq2HSe9+UrbUPh9OVy
-	 OHDceR+Y/Mu1qH4oQiUSQKhtmar280bb0TElJiLQBMH64+Ozdt9yeQIQH6K8RQYZvC
-	 GRPDrtUyDPrq5veM1B12KlmnzfRVis99BlYS6RU6FeD1IQqHuaoTIJ3LyJyr+BXzv8
-	 Ebc8E7RkN2gjC92amfjK8ESFLgkHmWNsA8ZdxfJp4bQMXVsjvrutM53SRB+6luL4Tq
-	 27TwB08Grgwmm8TnltJIo4f5LSaWR9aCZ6KKeTMqvMD1AuCnARusHVgIXqVaM5y+06
-	 ODemCMZCeVRQw==
+	b=k9bxciCysYTpFYt++KKG0jbe1oQmIVB6viz436L8sj+6faG694tTqbZW5FMIKn4UC
+	 weazLi4xACqKjOo4sCkUejBPAKzb1NEcuMvmfnesbI9PUu2ncVeBTjvuylfkr16Rc7
+	 30c52jzpiabPv+3sw3pYBwsJSgcovg9iQjbqV5eQvZyifrRTp/JpYmm91PyNlPQquz
+	 9Q7tP5V4Q/GzlUhUOgKNwpsnb1DhOh+Fqg0EDRWikdBCRaJYz2rQetQSZuRO1jwTS1
+	 covu6bPQFdnAbHPP4kpBGssxrE9y/85WHdrigc9w1cgnLPcjWmIjUkhEbPZZdrrOrM
+	 xEy5AX7+BZP4A==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	Jesse Casco <jesse.casco@gmail.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: [PATCH v2] arm64: dts: qcom: glymur-asus-zenbook-a16: Describe the IR LED
-Date: Wed,  9 Dec 2026 13:13:17 -0600
-Message-ID: <179684360132.665079.11045972623251806984.b4-ty@b4>
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	linux-arm-msm@vger.kernel.org
+Subject: Re: (subset) [PATCH v3 0/1] soc: qcom: pd-mapper: Add support for Qualcomm Maili
+Date: Wed,  9 Dec 2026 13:13:18 -0600
+Message-ID: <179684360150.665079.7309966180758046372.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209-topic-asus_irled-v2-1-da9142cfa542@oss.qualcomm.com>
-References: <20261209-topic-asus_irled-v2-1-da9142cfa542@oss.qualcomm.com>
+In-Reply-To: <20261208201750.4009234-1-prasad.kumpatla@oss.qualcomm.com>
+References: <20261208201750.4009234-1-prasad.kumpatla@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -69,20 +64,23 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 09 Dec 2026 15:56:43 +0100, Konrad Dybcio wrote:
-> The Zenbook A16 features an IR LED, intended for use with the nearby
-> HM1092 IR sensor. Describe it to let Linux drive it.
+On Wed, 09 Dec 2026 01:47:49 +0530, Prasad Kumpatla wrote:
+> This series adds Qualcomm Maili SoC support to the pd-mapper.
 > 
-> [Konrad: rewrite the commit message, drop unrelated hunks, rebase,
->  lower the torch current out of abundance of caution]
+> The Maili SoC and MTP board compatibles are already documented
+> by commit e36a49b011bf ("dt-bindings: arm: qcom: Document Maili
+> SoC and its reference board").
 > 
+> Changes in v3:
+>    - Drop the DT binding patch as the Maili SoC and MTP board
+>      compatibles are already documented upstream.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: glymur-asus-zenbook-a16: Describe the IR LED
-      commit: 6005fcc00ee130ce730bd2b5935cb58231b0afef
+[1/1] soc: qcom: pd-mapper: Add support for Qualcomm Maili pd-mapper
+      commit: 584226828529dcf48627161c0f89d170fbb33c37
 
 Best regards,
 -- 
