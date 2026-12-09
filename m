@@ -1,111 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810423;
-	b=J3r3dEuf/A3Nn3/OjwHPoBBUCDsE4GpIBpinuz+PaNZiACbqo6kZ/M3ctDx0g9kbwq5T
-	 2eIZ5v4jZCroGC0xcTVyvuxvoX1SWLcnhy4yv7rdDSzuQfbgIBqb2opyMZd36yyhX333o
-	 5ZGeKfUI8vXH7b2TgAxNlKz9l9gIdJZupN/KCUZ/iDnwkxnsyVQnCbt/aVeOdqkDb8g/y
-	 sL0TBrd+8DSAt4xe3Wjgqw+XAvxJsKp2GscmrcTwU83H3xVqdiZc4Mabk8YRp8+WZVWkn
-	 xiBdv/Obhz+C3YRVOxpz39WO+yM7NDAsqo+TuOcd+oOgS9G2DpnhJDOp6Am7OxQjSJw==
+	t=1796810567;
+	b=3qf2BSHXKL/Bp6Qhl7LJecQvklUf7JibN5UePsWH/2W9g0EzoMDQEoA6T7GuI+RGvgGL
+	 Fu/dCaoGlb/s1VoUS+bI4WwZg3he4K/LpjjsImKMPe66e3cMOVW8tcWqjeEeISNItX7Er
+	 39HwPx8sxPFuUkVUYbNsv+IyWYzlqiF94Eq/2LAEpeTBl+iGfqb7QvFuUjWI9h9XOO+is
+	 W+I2oqE5Kn7ifcHBdyQUkg+N+vtWHE3l3u2QlaAQQNmFtNeBEooV1d3wWPmnNAitGJIvI
+	 Ya5DJM7b2yU8tLjh6S1d/NfDdXoyoMOZ1n7+SYrmjC0K9y7uBLV+lUeQef143BiurzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810423;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Po0dHKMiCXch/axK2nzP4icS5TqJd6ydB37ln6h+6Rc=;
-	b=ZFGhjs2GmoDFVBtdAmOawzkzjtoO422XqNDd9cSApZ30MhX4hL13LqWF+XdKv//kvRPP
-	 5+4FesqVlVWdWwzk3pLlRrr7s9a6QMqQGF/LBIZSLFzI/yW8w+jABuiVbiB+JidGsoCGL
-	 DBZtTrEEJpM5B5+dprT/cbIGy8uBUc474OLIPTXeqLDNRQI4a9QCEWuNznbEKytScHJjo
-	 Dih0fu8E5GoQpQThJOWevYi3Z4IrMWPQKmFtXdx3N16h3gCx1hVWEoN+dW22qxUNDGm8j
-	 +Ef/RLtDTeK6KNSZrGrJj8mf+Y2qSPDzFOBG/v50fClA8+32NINFfJwjDJKlfwRuCOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810567;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:From:Date:Subject:To:Cc:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=gN+k0iukB8SgYAp417IoVAnzCrVbM8HCnG8oW+SBOOE=;
+	b=ZtiFxESpdqDRgJm0ptWwfImyx8ui9K83AkVbR6n9OolFyvcKfwF+XHwAI/uwvgU6exrQ
+	 Z0Nvv2Ac0TjZ+vx83/OfHXYH+vQzbqTf3PdRDXsI64MLs0QtkC3d9rnGz0T7DIx27vPW2
+	 yd/3VW9yERlpdRWpgeiN4X7hXwZys6gptxy0iuDPvVPR+L2qXfKdVz1ObLmKFwOWEk/Pu
+	 fM3B6UCr7toZYeOb7M6k5JsBedYBmK8Om2WBwcHTiXiBMh16UgYiZ0MFM1X77HZYhJQBE
+	 1jeGtjRwKsK2YAGk9w/FFU2xzkh9Jr09sWiSYav/m1yCEeMEPkqEyywdD1qnh8X+a2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mrnFtlId;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aqsAJ9vI;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ldFax3UW;
+	arc=none smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 287C7606A339
-	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 10:00:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 287C7606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B874606A32F
+	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 10:02:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B874606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mrnFtlId;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aqsAJ9vI
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97aaUN709110
-	for <linux-arm-msm@vger.kernel.org>; Wed, 9 Dec 2026 10:00:22 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Po0dHKMiCXch/axK2nzP4icS5TqJd6ydB37ln6h+6Rc=; b=mrnFtlIdm7piCIKt
-	JldaheQNXHWpoY5EEeoW52CgxM+EGhNJzJpoKvSlq7Jb9wMOuNJ5YVjQ4sG1Likt
-	BAXRLvPJbJXxTmm0CGgwCZkJg8Ocoeax3wCTW3DWiMcN8Ky5kvtbnZj9yJPJeAcD
-	kH9UlIZTdEz/YQmSaYZj6nBxN743cw+tN1V0oaLSHkiWryICB0wT8vXfz2/oDbEC
-	CvyqfZn9lhPQTi8HMRZnhkUnsZ4V8Pf3bcCShJhv03/JqcuLU5xJQuhtUw2xaCcc
-	LVMu1fgpX4ef2R4+axcvpIG8kEeQCIFGS05DqWaLK823sm0nDDKY9BEQ+mCFKHmv
-	4MYVmQ==
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jerh92s0k-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 10:00:21 +0000 (GMT)
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55c4997063aso1742481cf.2
-        for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 02:00:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ldFax3UW
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c525b413cceso104254266b.1
+        for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 02:02:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796810421; x=1797415221; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796810565; x=1797415365; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:cc:to:subject
+         :date:from:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Po0dHKMiCXch/axK2nzP4icS5TqJd6ydB37ln6h+6Rc=;
-        b=aqsAJ9vISBVERXgQpHTKpw7nLbhJpwLk4+iHM7PYY0ioj7AucsmoVZIiDpvjsM60RZ
-         kYqS6Lv3m+fB26JTBgq1/DcfxmQ1l5crVhO/ROKEob5gubiMT+aAjx/45qv+Gcs2h5e2
-         j7ieNX3P94eYnjKI5N6rruawYnHt6+sQ5UAwowFaaXmunNmqwstbjU24caofjTXEWQqe
-         Fz6agiehrmPLCDozkyEBWcvbUVv6SX9mvAibNkVZ7ehjk6GMwswH2XW3Ffvwnl2iR9jd
-         X/gw/Sa/oLB1UAIkKQB+PqLhSNfVFNsHrFtAsOAsYrWgHBvQ+vf80a4Q0/3l+1DCMzfY
-         Hc7A==
+        bh=gN+k0iukB8SgYAp417IoVAnzCrVbM8HCnG8oW+SBOOE=;
+        b=ldFax3UWlo46UwKGaEWzNeWED6fn+92SB1XOO+rj/ywDr17edWqfylzlck2oD28KgT
+         AD9QHDiOIvbnofnWbzb/3wtIlhoV/lGBPQrMzsO4b2lfYr7MOAm2erSz4QQ++B12/xTO
+         N5W/uAdrWobtPVjmphbc5R6yBzJTns8gJ/CIrlglsNyx4p81ZDTyBWGT2C8HPUrNhRrd
+         doZplmsuQH4aSAXl5l0ydvxr6LYAbxVzn+YQ5dZ2H/x457j2gIVacrMRrTDU0Kce7gGR
+         YSJzro52ZAyEiod4BVW70kzIVY1TVCjjQ2r+abn09KBjHCcriXZeOM0+Dt4E79WKPJkx
+         VbnA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796810421; x=1797415221;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Po0dHKMiCXch/axK2nzP4icS5TqJd6ydB37ln6h+6Rc=;
-        b=NnP6ybH7gzomni3ojum4HQGO/iCBpXvpp2dpCvOS/O6acKtVmtgqu9t/f1rhbG6++e
-         +C8etftBgvt+/WyP9ebn1bLT6nS2AH+JhfK+a0DtYyPvWIVsMpOOUdU3yBn/yM7wbbfA
-         UEyJpIa8tMT4pXaKVI9zI9om4MCYtXHwCic3KBBfWVXp5WjybnxS8RSPO+v7rRt1EqaL
-         tgkFSsC1zYddFiw2/adp1lqu6C1sYJHm8KweC33u4ef1ZPExtMQHTQCHzMm79ksvObh4
-         8CBGcSfJNJ+Ppz1VbohdGicF1NGYmzaWiR4970VxEZHS3+SsE5+dItnMuvBHGe808x79
-         N+1Q==
-X-Forwarded-Encrypted: i=1; AL+hErEVmFm/2uQRBTsfHYEZUcHu5+EfBeRFnh0m1IR3Usq+3fU0dpVwunlGQNA90qhqFBMMdQ4HWLXrtkbLWAM0@vger.kernel.org
-X-Gm-Message-State: APuU4Z+2v9cwmJmB3D2pUFCSSSADlpOyDswsxhLFjpCUT2XXmkrRzC8q
-	B1Uvlf9DfFg9Xo6ntv71+nd3wT7JlmVDzb2KscltpyZAjfZ/2ufu4ynPOHcxoeIiqsxhp9kSpxP
-	rJz4TLXystBMm6tZkXl11wGMbBwAsBEXx0s7WF35v1TAQlkXj/jKrBolUyoD4xJQbtMxz
-X-Gm-Gg: AZFdTZespaApAXZ3AxLg8zDGKOWWbpUXYb8+Sm7AeT9f3yDdLyy7S18PwA3dIqIjyGv
-	/y7mgXCW2XErTdYV5Tiu6kP7HhjZX/F28TRUg76z8AGaBVw6Jnv6cd6TKH1tbZY/7eF56tpPjR1
-	u1UoOudn0oUnwUuIj87BGNTTuRDYd8H9gtqSSLC7yD0K+ZrIqtsz4rjCmBWrFWGb1XEdxLLWSaX
-	M3WKDau6K79HC8wnFUW3acx/YkYC0lPYYxtZC3jHH/LXWu5MSMrlMtkYcN1fscdDNV5BOdofkO6
-	rosFcNgrvnR3NPG2gL4T/6K0NiHb0miL3GejkeHneih0dD5dccyq3MK+hziV0ge3mOnPB/Kuzgv
-	N5n7lpSSkvQyCe+N9nu0mrYJ7KWKAiqBd99tJ0k1nFxJ/xOPtcXPdaxeKDITboqWWBumduQ==
-X-Received: by 2002:a05:622a:a8c8:20b0:54d:abe1:b2bb with SMTP id d75a77b69052e-55e852c52e0mr7770521cf.4.1796810421160;
-        Wed, 09 Dec 2026 02:00:21 -0800 (PST)
-X-Received: by 2002:a05:622a:a8c8:20b0:54d:abe1:b2bb with SMTP id d75a77b69052e-55e852c52e0mr7769681cf.4.1796810420494;
-        Wed, 09 Dec 2026 02:00:20 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c51eb9sm63569266b.62.2026.12.09.02.00.18
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 02:00:19 -0800 (PST)
-Message-ID: <0e5ef301-7c29-410f-a95d-aeb6c03f6ea4@oss.qualcomm.com>
-Date: Wed, 9 Dec 2026 11:00:17 +0100
+        d=1e100.net; s=20260707; t=1796810565; x=1797415365;
+        h=content-transfer-encoding:content-type:mime-version:cc:to:subject
+         :date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=gN+k0iukB8SgYAp417IoVAnzCrVbM8HCnG8oW+SBOOE=;
+        b=IqXM19BQhCaB419EYN3ZN5X8UHlurP6Gmvbm5Ygvo4JqNuQ/t2l8T/kjhMUJngl/Fw
+         T3d0cOZkH/vJKJkQiZwU2m4HSIKowV1GeVI8tHCVPtevxELzM5//Qj6DeiDETvTf43Pe
+         nL2Io0t2PIySrE06IMm7UlkJ3xK9gD7S1U697jhYcgcsAUIJWkP4WHOYo6H+S4Yhncwi
+         R+Zd1nj2l0xPHYgsvFfukQeP8wCRPx2iLjJUnD9Jk8pwwnNpwX+TYjKkg70+5zSUjPmE
+         A4C+YZ6XIl6/ZioTmK0dk9JmARj3Gw7y1pS3MtZZn3pcXJMk/kn3zSqAEZo3EaTrHdaG
+         +J5A==
+X-Forwarded-Encrypted: i=1; AL+hErG4XfUFb5WNMso9eLmgycNObD7AzdQPp163MEGXuW9iuLQoL6QwW8lzlEehfDKBJ72P+mq+2sXKhkzGPH9p@vger.kernel.org
+X-Gm-Message-State: APuU4Z/rto1dEvLtBjgTvVakf3df/Slnus7eDmlD3SWFuu837RNqCVBA
+	EJ4XtEhKJTUIknSIpO5XN4XM9pWcqt2vcxliABVnZzMXC9yWQp75+Qt4
+X-Gm-Gg: AZFdTZeRc/KiKuJBKC1l7PyUdE5sbAEg9jErVovlZ6TRfR45FYp4ZNFlrUaU+2N9EK6
+	oYLdbYtRckhurhGEerAR672AaS6aV7mWB2on+WhXT7CIZGNPQ5MhqTPCLr88BFrJnBFHnK7cmY9
+	+WUyYEDk1fjPwEHYBm1A4moXX04FbjKsA6kEQQJX3H5kqlOaTTqzguC4jMLd5ejSsq4lXWGG8yp
+	VZoxFKeOre9GKAjtG2T0U4YyQhvF/x152Wm3N8d2dAIcRq6zgJ+aQ4+LQf5DOsequf/ooNkqn1G
+	q+ncA8kVaBKQnqBXS6torjO7j40ae1jbNuJSrgxj+ZmIJXkTS2A3mcwQcmpEy4q1WqVsLtRJtaz
+	7GMhmpAhaCq6Ilio6WvkZ0n9Vf2VPtGdYH5dDThaOImwR1nnI3biR4QGogaAOY0xn3ZMRHsFpA6
+	MfVzOkhHkmxzimTahEEnfLISIPtQAAhdBmpmkau1OW3RYD/UHpN/FYxvSqnuSrcMrvXOfJctbnt
+	VGC00wypeT5ojNu8FqWrd7ct5gyJJ9leLBDuqocB7ClsEGBXXl6u0qBq6yPtsqNYDCPofqIPjen
+	BI56i0mXWKedxe88epZveqbOE3Or1g6PyVitgFcS28wTSYwnZQ++Irti1zI=
+X-Received: by 2002:a17:907:eb06:b0:c55:8f9e:ad18 with SMTP id a640c23a62f3a-c55965bbc23mr114259066b.30.1796810564373;
+        Wed, 09 Dec 2026 02:02:44 -0800 (PST)
+Received: from [127.0.0.1] ([188.0.140.52])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597d79774sm63972866b.31.2026.12.09.02.02.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 02:02:43 -0800 (PST)
+Message-ID: <6b192743.b3d8fc89.1ab502.b187@mx.google.com>
+From: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
+Date: Wed, 9 Dec 2026 15:02:14 +0500
+Subject: [PATCH v2] misc: fastrpc: claim a reusable remote heap before
+ assigning it to the DSP
+To: Srinivas Kandagatla <srini@kernel.org>
+Cc: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, Jianping Li <jianping.li@oss.qualcomm.com>, Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>, Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -115,59 +94,236 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: dts: qcom: glymur-crd: Use pcie-m2-e-connector for
- Wi-Fi/BT
-To: Zijun Hu <zijun.hu@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-        Zijun Hu <zijun_hu@icloud.com>, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261208-gly_cnss_dt-v1-1-c14a52af0a81@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261208-gly_cnss_dt-v1-1-c14a52af0a81@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=U5sHnuru c=1 sm=1 tr=0 ts=6b1926b6 cx=c_pps
- a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=wQ3EpnGsijWOTtBlUYIA:9 a=QEXdDO2ut3YA:10 a=kacYvNCVWA4VmyqE58fU:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzNiBTYWx0ZWRfX9zeBHUaoznhu
- 5motgtb7B1EZ/y5Mt5ia1qoEj7zpel5Sp7ziGL9jGOB0+yRA2qLylLLu2mdJgmRfjnrO80jYSz5
- EbCwqYNHqgzdvQwvh9Su0ibiCN+f0M0M4mBNbsXADRRyU/HIB0V2LfvxGeiWZI+lDB0RwfZvDYF
- wn8QPJFOG5fySkCJsNlDGbisEEMtPkkKlyDxKmRq/KlyZraU+B3LD59jynxkKoAjMv4R/4P4S1U
- Ene9v/VWaX6TPrxhyYK5RmQJLLk9HBdfaebH9gYcG7aVtOR1+t0RfYCJZoR2usEryBzCklFMEMi
- jbriSvOMe6ufZwsJ6si+wJ9GqjHZc0RjGi2+EVa3T6hHMWLujtYX7I4J8RlJEe915/amcnjd5fn
- foTTeLqD/zbCGWlZY8I0KCRWJZSSBnqoeLGXNZ9K8No5dCWFRw7CIPI9s2tQORClbGVXoNrnilH
- XSadYGAx9CqNh80cOaw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzNiBTYWx0ZWRfXx5lWb6PnY3zP
- A2nJIVtdp5hXtO9ASc/snwn4jCdgv2inhmpO6P0XlWPFlT7HkRngKOlqHw+PVEfKk0HfYBBJQdn
- QxGSoz67S5UC+IiaodPJUIzQasUm/Rg=
-X-Proofpoint-ORIG-GUID: cEqLPS9kd6p-JRJc0vJoXtrisJBvGX95
-X-Proofpoint-GUID: cEqLPS9kd6p-JRJc0vJoXtrisJBvGX95
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 suspectscore=0 bulkscore=0 malwarescore=0
- priorityscore=1501 impostorscore=0 adultscore=0 spamscore=0
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090036
+Content-Transfer-Encoding: 8bit
 
-On 12/8/26 11:01 AM, Zijun Hu wrote:
-> Glymur CRD attaches Wi-Fi/BT via an M.2 Key E slot. Change the DT from
-> the fixed "qcom,wcn7850-pmu" to "pcie-m2-e-connector" to match the board
-> topology.
-> 
-> Assisted-by: Claude:claude-sonnet-5-5
+Since commit 9e47ad9c562e ("misc: fastrpc: Allocate entire reserved
+memory for Audio PD in probe"), rpmsg probe hands the whole Audio PD
+memory-region to the DSP VMs with qcom_scm_assign_mem() using the
+region's physical range directly. The binding describes that region as
+a remote heap CMA pool, and sm8250, kodiak, sm8750, glymur, agatti and
+talos all declare it reusable, with only LPASS and ADSP_HEAP in
+qcom,vmids. Pages of a reusable pool stay with the page allocator until
+someone allocates them, so after the assignment Linux keeps handing
+them out for movable allocations although HLOS has lost access to them.
 
-This tag is deprecated, checkpatch should have pointed that out
+The first CPU access to such a page stalls the core for good: no
+interrupts, not even pseudo-NMI, nothing logged, then RCU stalls and
+"SMP: failed to stop secondary CPUs". On a Xiaomi Pad 6 (sm8250) this
+reproduced within 1-3 minutes with a few browser windows open.
 
-Konrad
+For a reusable region, allocate the whole pool from the device first
+(the region is already attached to the rpmsg device as its DMA pool),
+without a kernel mapping, and assign that allocation. Release it only
+once it is back with HLOS: on remove, on a later probe error, or right
+away if the assignment fails. If the hypervisor refuses to give the
+pages back, keep them allocated. no-map regions keep the current
+behaviour, except that a probe error now also returns them to HLOS.
+The DMA mask has to be set before the allocation, so move it up.
+
+The SDSP pool on sdm845 is not affected: its qcom,vmids include HLOS.
+
+Tested on Xiaomi Pad 6 (sm8250) with the stock sm8250.dtsi: about four
+hours of desktop use plus a one hour stress-ng --vm run at 85% of RAM
+that drained the CMA area, with no hangs.
+
+Fixes: 9e47ad9c562e ("misc: fastrpc: Allocate entire reserved memory for Audio PD in probe")
+Cc: stable@vger.kernel.org
+Signed-off-by: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
+---
+Changes in v2:
+- Fix the driver instead of marking the sm8250 region no-map, which
+  broke the DT ABI and kernels without 9e47ad9c562e (Sashiko review).
+- Correct the Fixes: tag.
+- Covers every SoC with a reusable remote heap, not only sm8250.
+
+v1: https://lore.kernel.org/all/6b18147a.0b417f4e.2cb6bc.e17f@mx.google.com/
+
+ drivers/misc/fastrpc.c | 112 +++++++++++++++++++++++++++++++----------
+ 1 file changed, 86 insertions(+), 26 deletions(-)
+
+diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
+index cdc2627..4b112c1 100644
+--- a/drivers/misc/fastrpc.c
++++ b/drivers/misc/fastrpc.c
+@@ -317,6 +317,8 @@ struct fastrpc_channel_ctx {
+ 	/* Audio PD reserved remote heap region */
+ 	phys_addr_t remote_heap_addr;
+ 	u64 remote_heap_size;
++	/* DMA cookie of a remote heap claimed from a reusable (CMA) pool */
++	void *remote_heap_cookie;
+ 	u32 dsp_attributes[FASTRPC_MAX_DSP_ATTRIBUTES];
+ 	struct fastrpc_device *secure_fdevice;
+ 	struct fastrpc_device *fdevice;
+@@ -2530,16 +2532,88 @@ static int fastrpc_init_reserved_mem(struct fastrpc_channel_ctx *cctx,
+ 	 * userspace.
+ 	 */
+ 	if (domain_id == ADSP_DOMAIN_ID) {
+-		cctx->remote_heap_addr = res.start;
++		struct device_node *np;
++		bool reusable;
++
++		np = of_parse_phandle(rdev->of_node, "memory-region", 0);
++		reusable = of_property_read_bool(np, "reusable");
++		of_node_put(np);
++
+ 		cctx->remote_heap_size = resource_size(&res);
++		cctx->remote_heap_addr = res.start;
++
++		/*
++		 * A reusable region is a CMA pool: its pages stay with the page
++		 * allocator until they are allocated. Claim the whole pool before
++		 * handing it to the DSP, or HLOS keeps getting pages it can no
++		 * longer access once the hypervisor has reassigned them.
++		 */
++		if (reusable) {
++			dma_addr_t dma;
++
++			cctx->remote_heap_cookie =
++				dma_alloc_attrs(rdev, cctx->remote_heap_size,
++						&dma, GFP_KERNEL,
++						DMA_ATTR_NO_KERNEL_MAPPING);
++			if (!cctx->remote_heap_cookie)
++				return -ENOMEM;
++			cctx->remote_heap_addr = dma;
++		}
++
++		res.start = cctx->remote_heap_addr;
+ 	}
+ 
+ 	if (!cctx->vmcount)
+ 		return 0;
+ 
+ 	src_perms = BIT(QCOM_SCM_VMID_HLOS);
+-	return qcom_scm_assign_mem(res.start, resource_size(&res), &src_perms,
++	err = qcom_scm_assign_mem(res.start, resource_size(&res), &src_perms,
+ 				  cctx->vmperms, cctx->vmcount);
++	if (err && cctx->remote_heap_cookie) {
++		/* Still owned by HLOS, safe to give back */
++		dma_free_attrs(rdev, cctx->remote_heap_size,
++			       cctx->remote_heap_cookie, cctx->remote_heap_addr,
++			       DMA_ATTR_NO_KERNEL_MAPPING);
++		cctx->remote_heap_cookie = NULL;
++	}
++
++	return err;
++}
++
++/*
++ * Give the Audio PD remote heap back to HLOS and release it. If the
++ * hypervisor refuses, the pages still belong to the DSP VMs: leak them
++ * rather than return pages HLOS cannot access to the allocator.
++ */
++static void fastrpc_free_remote_heap(struct fastrpc_channel_ctx *cctx,
++				     struct device *dev)
++{
++	if (cctx->remote_heap_size && cctx->vmcount) {
++		u64 src_perms = 0;
++		int err, i;
++		struct qcom_scm_vmperm dst_perms;
++
++		for (i = 0; i < cctx->vmcount; i++)
++			src_perms |= BIT(cctx->vmperms[i].vmid);
++
++		dst_perms.vmid = QCOM_SCM_VMID_HLOS;
++		dst_perms.perm = QCOM_SCM_PERM_RWX;
++
++		err = qcom_scm_assign_mem(cctx->remote_heap_addr,
++					  cctx->remote_heap_size, &src_perms,
++					  &dst_perms, 1);
++		if (err) {
++			dev_err(dev,
++				"Failed to assign memory back to HLOS: addr %pa size %#llx err %d\n",
++				&cctx->remote_heap_addr, cctx->remote_heap_size, err);
++			return;
++		}
++	}
++
++	if (cctx->remote_heap_cookie)
++		dma_free_attrs(dev, cctx->remote_heap_size,
++			       cctx->remote_heap_cookie, cctx->remote_heap_addr,
++			       DMA_ATTR_NO_KERNEL_MAPPING);
+ }
+ 
+ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
+@@ -2589,6 +2663,9 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
+ 		}
+ 	}
+ 
++	rdev->dma_mask = &data->dma_mask;
++	dma_set_mask_and_coherent(rdev, DMA_BIT_MASK(32));
++
+ 	err = fastrpc_init_reserved_mem(data, rdev, domain_id);
+ 	if (err)
+ 		goto err_free_data;
+@@ -2607,7 +2684,7 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
+ 		data->unsigned_support = false;
+ 		err = fastrpc_device_register(rdev, data, secure_dsp, domain);
+ 		if (err)
+-			goto err_free_data;
++			goto err_free_heap;
+ 		break;
+ 	case CDSP_DOMAIN_ID:
+ 	case GDSP_DOMAIN_ID:
+@@ -2615,7 +2692,7 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
+ 		/* Create both device nodes so that we can allow both Signed and Unsigned PD */
+ 		err = fastrpc_device_register(rdev, data, true, domain);
+ 		if (err)
+-			goto err_free_data;
++			goto err_free_heap;
+ 
+ 		err = fastrpc_device_register(rdev, data, false, domain);
+ 		if (err)
+@@ -2623,14 +2700,12 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
+ 		break;
+ 	default:
+ 		err = -EINVAL;
+-		goto err_free_data;
++		goto err_free_heap;
+ 	}
+ 
+ 	kref_init(&data->refcount);
+ 	atomic_set(&data->ctx_seq, 0);
+ 
+-	rdev->dma_mask = &data->dma_mask;
+-	dma_set_mask_and_coherent(rdev, DMA_BIT_MASK(32));
+ 	INIT_LIST_HEAD(&data->users);
+ 	INIT_LIST_HEAD(&data->invoke_interrupted_mmaps);
+ 	spin_lock_init(&data->lock);
+@@ -2651,6 +2726,9 @@ err_deregister_fdev:
+ 	if (data->secure_fdevice)
+ 		misc_deregister(&data->secure_fdevice->miscdev);
+ 
++err_free_heap:
++	fastrpc_free_remote_heap(data, rdev);
++
+ err_free_data:
+ 	kfree(data);
+ 	return err;
+@@ -2691,25 +2769,7 @@ static void fastrpc_rpmsg_remove(struct rpmsg_device *rpdev)
+ 	list_for_each_entry_safe(buf, b, &cctx->invoke_interrupted_mmaps, node)
+ 		list_del(&buf->node);
+ 
+-	if (cctx->remote_heap_size && cctx->vmcount) {
+-		u64 src_perms = 0;
+-		int err, i;
+-		struct qcom_scm_vmperm dst_perms;
+-
+-		for (i = 0; i < cctx->vmcount; i++)
+-			src_perms |= BIT(cctx->vmperms[i].vmid);
+-
+-		dst_perms.vmid = QCOM_SCM_VMID_HLOS;
+-		dst_perms.perm = QCOM_SCM_PERM_RWX;
+-
+-		err = qcom_scm_assign_mem(cctx->remote_heap_addr,
+-					  cctx->remote_heap_size, &src_perms,
+-					  &dst_perms, 1);
+-		if (err)
+-			dev_err(&rpdev->dev,
+-				"Failed to assign memory back to HLOS: addr %pa size %#llx err %d\n",
+-				&cctx->remote_heap_addr, cctx->remote_heap_size, err);
+-	}
++	fastrpc_free_remote_heap(cctx, &rpdev->dev);
+ 
+ 	of_platform_depopulate(&rpdev->dev);
+ 
