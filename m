@@ -1,41 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796799746;
-	b=s1PUTjj9UcIE5oP2/K/hCmFnJRZOJkjXEZ2eNpEubT64JLvxEFBLd4yq5E6klm+Wjv1U
-	 E2damRMF7jR9ZyreKy4smgpc02bQf2Fl9RvloJ/lSymj3OCT1f52jo95uHPJXrWDPoLES
-	 BemadnbiP2lLgvynT75j3i4XyvO09nc8JtoQfIE48IYIvqlTOs0LEk00ObQI95uos7+l8
-	 mN0pa/fEADXOwROD2y3TDzstpJ+Ku931hQAfC4VRo2JicxNsrX7OVWY1v6i+b9cL3Kr6x
-	 IgxwzFpRJtdm41DVOrh/iBG8LMP9ac/CodP5xX6aEYwUj0OnwaBH9kJ+Rt/ZUWVbPNg==
+	t=1796799828;
+	b=KrNyGSuEI8dzXOrPlbRF8IBqS/Xdaakvwpcut6vnesyeo209cKEPZzSe7p8Oz9W9a1yt
+	 E/V0GSTZgv+YfpIP4k1AumV57rr8pN+/PvG9aUAWzXHhOKSQ5ktSbbl6dd8mObujTLv8u
+	 c2sicZSt85ikVBJT/m6p9Iyo6lGe9I2DufZQkl4x74l5s4LE8wyy9fxdqvhM/2+hsXcSX
+	 o6gHyrn8vlLIgOi1qGgvtRUR7k+bX29KL3sAoRKXnPADSDG18ttkVioKomdqd0dpW9v/z
+	 Q5nguk8b+m9sbZjNCrgxBoqrDiz8wVoCF7jAXJXPuvVDCNndhP2cf2ooZMFkBng4lDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796799746;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=nTHO0KbOGzethN8TYF9cKxlJMyXafk5kJ6JBKYLkUj8=;
-	b=g7ejBcobG4KYZiQwRWHqauyyZnAuyiIv5Po561qUHB7eH09GBaUNxdIQb+SJfLkDA5NL
-	 XeeyFvh0isN8viCUI8lT4D3oLCCPZndwRji9jzPM9HEFscmpdHVmEj8nKtgjOXGUQDqfs
-	 tdmvqLQOvzcHb4k4w8mCVeeUJpQn7l/W29Gw/4inCed+hZ0pxoFLrCA+GNOWvDuNS5HyN
-	 e/qFo2h6T4U+AwvEPSgZteVBBIgcPBVkHgyFTUmbLzzfaLyHunv3PLOUSjjXJRzxXUYds
-	 n/eOX++jF0Hwo9M8+nF7Wnsu16fbtBMFM0F1dUFTalOtEco9j2VyRdRVreNqwn3RoCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796799828;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=kOTmJGgde/fSq6/YRkfO89FmO8+yAUOMM2UAxWMTPMM=;
+	b=3gX8RTpI9ZkesreXanuBu7dUm6NgerymK1l6j9o9uYAnUUYt/T06IDp55hssaLpZCh6s
+	 2M/B1QL5F85thXGjr3b0j8RR5SYJHJEw9UCsr+UpxJJzBOe3Gi4xW1rdAoLk6mPmG1b6c
+	 vDYP1ydLrbZdycVJMK4ZtsXms0Ziccaf8qo4ROkmxQmeCKYjlxEUHLDhWFkIoE407bkIi
+	 CroR6+pTommkP9KeSrLRFj1uWWGwx77BHTd9LDToOeg5bDoUYB+Lo0guOfj0W9zZm9tH4
+	 bF4IIEkPYctb70PzhxutmudnQVh5/tVdvUsq3IiK4mHzxg/1A7lRD1XvHLRgR0znWRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iscas.ac.cn;
-	spf=pass smtp.mailfrom=iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.81
-Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KUI5X0Rp;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JFVWTCP5;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FB67606A31D;
-	Wed,  9 Dec 2026 07:02:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FB67606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
-Received: from [192.168.0.103] (unknown [123.116.51.226])
-	by APP-03 (Coremail) with SMTP id rQCowACnt5i2_BhrZd+tAg--.19238S2;
-	Wed, 09 Dec 2026 15:01:11 +0800 (CST)
-Message-ID: <b1f1fdbe-515a-444f-8278-e9153dcdf987@iscas.ac.cn>
-Date: Wed, 9 Dec 2026 15:01:10 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0746606A335
+	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 07:03:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0746606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KUI5X0Rp;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JFVWTCP5
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B91xNKt1092349
+	for <linux-arm-msm@vger.kernel.org>; Wed, 9 Dec 2026 07:03:47 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	kOTmJGgde/fSq6/YRkfO89FmO8+yAUOMM2UAxWMTPMM=; b=KUI5X0RpnL1579TX
+	PQ5+Fwogxzk7nS4DkAkGeXnkfaBN4DE1pBpHtsBVeyAGAHmkgZ8C9WiH+6ucPrLA
+	QRK4d9e3kJb5lBvgqRWsJx30c6psc+iqOsgT8Md05MlFdYckyPmMzWLQmWa5/Mj7
+	y2QAyw40axdS+PgIP4/D+a7eBkCSk6kIZWLAjcKYjFqMr23NqLSUp1dXaFuUhV7N
+	r2aotNzlhiuNjt7HfHcTJWnAVHOC4MMMzeTKBoBDSiH0jx7V5FZ/CO5Ydj/WJeLp
+	jotya/9Z/Xndfp2fjBugDhX8byijQPBztbkrpHFagXEcggRtCxJ2rDyqBNH902A2
+	T1WMPg==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jewtcgxvw-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 07:03:46 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b3fd219d07so628617a91.3
+        for <linux-arm-msm@vger.kernel.org>; Tue, 08 Dec 2026 23:03:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796799826; x=1797404626; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kOTmJGgde/fSq6/YRkfO89FmO8+yAUOMM2UAxWMTPMM=;
+        b=JFVWTCP5wuvAWdLFYreMtzBH3EhBUOtqIoxEzwVoerg6KiOTfoUsqYIsgdJArwXhIh
+         03pmoMpgR+byUaO6cMDio8/R8GL8zutGWGeOip1zeZ5/VcrXuinHOgRULFMz/q4fLb5e
+         F2I8GHO6cTZkR41p7JxRyJq2RUwBvnKGw4NIT6zq9pe1xB1jzx3efm/9njw9fzBq9vD/
+         m4DJq6JSi/7evXnDNWvTyF6hh4JKzXmoUgSQ88cZ1cULe0VHZLvdVzZ7V8W6HptqvnPJ
+         WMpCDg7gK+rfOmzO8QmBnV+BT9V/Sq8vSqhMB3cQypoS6O05xjEgx/BwYJYSpGODjOLD
+         xF5Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796799826; x=1797404626;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kOTmJGgde/fSq6/YRkfO89FmO8+yAUOMM2UAxWMTPMM=;
+        b=OygBjLXneFKWVrTedaMhdKhanhJl8CR4wLzfN6sLhtUxhx0UAkNIR3+kT4pE0LeAXZ
+         RiZYwO7aCvu+JFpddQxqju4tfJbMsX/iXciJKKiVuuz10hddMeSxU891+BiwxrDt6Jpl
+         4grV7nmlFJMorwkJ6BMtAIpz9IjDLv9rahUlLG6YXFwIv4bZFBk0nzEZe+2PIG+OycA7
+         Wfnhv+7EB1qD2mZtsSC0lWzHMA27ZVCQlebfHseLBtJ6Ef+oPc2WooRsFnW46glJd+bR
+         xoXh990KfM8CMtz0B77X911RQYmPQC7Wawb5kgS45VK5oHE+LEAIirZETvZ+4Am0KQvo
+         dJjQ==
+X-Gm-Message-State: AB4q+uHxkd+1VRW9MuzwhVChTGzuL0p73cwyYaVuBhP6LZTFNQuQLCk1
+	INWCQ93JO+qpb/v6VpyNqprYpQvcBgDWLDqr+K7mtEIym/gsj5o1RjFB70uymYfgX8EMhKHgpq9
+	dePPoduxnlPaIEKxc/g6+kFxHUzJ+VQeIaOEqSpBzTWGi8j6wrziuanzQynlXQkaCI1GL
+X-Gm-Gg: AZFdTZeSkfv6YJBhZHrF+P1hxBCylvZP4mDymjGLyLlWAE51pBvkMiaM7Apj3r8zWMD
+	SFw4gQJsLW06GEGi+Uvyu0u/ZvpMBPPm6Dx5EupNukJfEhIEuprJARzKLYtrGOPc6YIZB/uTpgf
+	oCO7N2gJPaeXJ4Qrjg3P0irJU4wklovAUWac9AKpYjMin1sor0F6bPQWuvVRtULH8j62Qtom8DM
+	HnH3MwuWgxXfDkqPLY7dAPAjYZ/Of9qrtj6406MwYPgUWYtjrGWJAE/MNVAfRs/HNHPlqQ1BLim
+	VXq0QRXlSUkw2c4a7pqYyK4/QjV5e9Lc8SbcT/PYdHLayTpXkQ9Q5NiX0fUicFqtEp6wI8wy7dg
+	O74uA5kIa+k0R1JYYEHljda+Bhr5GaEICV9to4xmlg6gGq+FCCgXO1EvOoslEc2E5vzLXOjxcgA
+	==
+X-Received: by 2002:a17:90b:4c52:b0:3b4:c9f8:abce with SMTP id 98e67ed59e1d1-3b86f3d13a2mr2267201a91.35.1796799825624;
+        Tue, 08 Dec 2026 23:03:45 -0800 (PST)
+X-Received: by 2002:a17:90b:4c52:b0:3b4:c9f8:abce with SMTP id 98e67ed59e1d1-3b86f3d13a2mr2267170a91.35.1796799825148;
+        Tue, 08 Dec 2026 23:03:45 -0800 (PST)
+Received: from [10.204.78.80] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b884b0c9fesm808416a91.4.2026.12.08.23.03.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 23:03:44 -0800 (PST)
+Message-ID: <1a0b5d95-3d48-43b7-a0be-2f7522ea839f@oss.qualcomm.com>
+Date: Wed, 9 Dec 2026 12:33:38 +0530
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -46,158 +115,65 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next] dt-bindings: net: Move nvmem-cells into the
- bindings that use them
-To: joseph@telaak.dev, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Kevin Hilman <khilman@baylibre.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=
- <rafal@milecki.pl>, Vladimir Oltean <olteanv@gmail.com>,
- Claudiu Manoil <claudiu.manoil@nxp.com>, Wei Fang <wei.fang@nxp.com>,
- Clark Wang <xiaoning.wang@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
- Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
- Heiko Stuebner <heiko@sntech.de>, Yixun Lan <dlan@kernel.org>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Parthiban Veerasooran <parthiban.veerasooran@microchip.com>,
- Inochi Amaoto <inochiama@gmail.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, Frank Li <frank.li@nxp.com>,
- Shenwei Wang <shenwei.wang@nxp.com>,
- Pengutronix Kernel Team <kernel@pengutronix.de>,
- Fabio Estevam <festevam@gmail.com>,
- Troy Mitchell <troy.mitchell@linux.spacemit.com>,
- Maxime Ripard <mripard@kernel.org>, Florian Fainelli <f.fainelli@gmail.com>,
- Nicolas Ferre <nicolas.ferre@microchip.com>,
- Claudiu Beznea <claudiu.beznea@microchip.com>,
- Paul Cercueil <paul@crapouillou.net>,
- Gerhard Engleder <gerhard@engleder-embedded.com>,
- Po-Yu Chuang <ratbert@faraday-tech.com>, Shawn Guo <shawnguo@kernel.org>,
- NXP Linux Team <linux-imx@nxp.com>, Marcin Wojtas
- <marcin.s.wojtas@gmail.com>, Lorenzo Bianconi <lorenzo@kernel.org>,
- Felix Fietkau <nbd@nbd.name>, Oleksij Rempel <o.rempel@pengutronix.de>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, David Wu <david.wu@rock-chips.com>,
- Christophe Roullier <christophe.roullier@foss.st.com>,
- Stefan Wahren <wahrenst@gmx.net>, Alexey Charkov <alchark@flipper.net>,
- Michal Gorlas <michal.gorlas@9elements.com>,
- Marcello Sylvester Bauer <marcello.bauer@9elements.com>,
- netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-sunxi@lists.linux.dev, linux-amlogic@lists.infradead.org,
- imx@lists.linux.dev, linux-arm-msm@vger.kernel.org,
- linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org,
- spacemit@lists.linux.dev, linux-mediatek@lists.infradead.org
-References: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
+Subject: Re: [PATCH] drm/msm/dp: Skip IRQ_HPD handling when PHY is off
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        robin.clark@oss.qualcomm.com, lumag@kernel.org,
+        abhinav.kumar@linux.dev, jesszhan0024@gmail.com, sean@poorly.run,
+        marijn.suijten@somainline.org, airlied@gmail.com, simona@ffwll.ch
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+        linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        quic_riteshk@quicinc.com, quic_vproddut@quicinc.com,
+        quic_mkuntuma@quicinc.com, mahadevan.p@oss.qualcomm.com,
+        saurabh.anand@oss.qualcomm.com, yongxing.mou@oss.qualcomm.com
+References: <20261127072055.2144407-1-naidu.nama@oss.qualcomm.com>
+ <b041e147-e27a-4080-9585-df99ae2b64cb@oss.qualcomm.com>
 Content-Language: en-US
-From: Vivian Wang <wangruikang@iscas.ac.cn>
-In-Reply-To: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
-Content-Type: text/plain; charset=UTF-8
+From: Naidu Nama <naidu.nama@oss.qualcomm.com>
+In-Reply-To: <b041e147-e27a-4080-9585-df99ae2b64cb@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:rQCowACnt5i2_BhrZd+tAg--.19238S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxJF47ur1kZrykXr13GrW8Xrb_yoW7Jr1fpF
-	WfCF1ftr1ktr1xW39aqw48CrnxXrnYya1UKFn2v347KFs8GFySqr4a9rn8XF1UCw48Wayj
-	qF4j9F1rKFyDA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvEb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4
-	vEx4A2jsIEc7CjxVAFwI0_Cr1j6rxdM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVAC
-	Y4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJV
-	W8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkI
-	wI1lc7CjxVAaw2AFwI0_ZF0_GFyUMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r
-	1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CE
-	b7AF67AKxVWrXVW8Jr1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42
-	IY6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI
-	42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWI
-	evJa73UjIFyTuYvjxUyPr4UUUUU
-X-CM-SenderInfo: pzdqw2pxlnt03j6l2u1dvotugofq/
+X-Proofpoint-ORIG-GUID: VbLEqVHs7n78AeNDSQFNiQu4ohaN6XE5
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAyNCBTYWx0ZWRfX2w8nY6IwAD/F
+ TE6XKa27zyd6z0ik2N3jA8IrZBnXVxvnAvW/CwKG0xRdkBoRldm+7NIM77z7wSrsSABs0SxWaGe
+ 5YUNlJWNZUl4Jnmau8c20YWyd54OL1A=
+X-Proofpoint-GUID: VbLEqVHs7n78AeNDSQFNiQu4ohaN6XE5
+X-Authority-Analysis: v=2.4 cv=XLal2ghE c=1 sm=1 tr=0 ts=6b18fd52 cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=c92rfblmAAAA:8 a=EUspDBNiAAAA:8 a=ZOSiu7E6OmFIafZOK2AA:9 a=QEXdDO2ut3YA:10
+ a=zZCYzV9kfG8A:10 a=uKXjsCUrEbL0IQVhDsJ9:22 a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAyNCBTYWx0ZWRfX11AFtXXC6oEj
+ KMx0+FVeRQMp6sOe0/+6stT/xKH3WMfmq7Cx4SLQAvWsbYIC6rivwQOXhIre0TqkAsuFa/bGtDg
+ nQVfjIZCkEzCAMlEVsc8ogO/DTBYeyIOPaMTnFO7p3EeZzFEgDYB5B0WkSWc7shWpqQUYE0up8H
+ 84cRgvS+TBSPZsgBgLgf9MQBPxzHT0ZTXgq77ha/yzqDL2JaGvB9gCwGXxPuwTcYBatd2p0m8kX
+ VzNaGQZNtdHOvLTY4lL2YfAfI/eXSY+QLiM1TyMWzetETVKo9839vNJ6GkMGKVBpmsF4CHcZlpv
+ 1LuQ9IbD6URtcYAIRtX5rIRjZ8Ie6dv/SUoP16XzZYN71cFhuAXxN+O8FHzmjjpJTHSDQh96qcJ
+ 9ygJsRxe5+yOK/SwUuBqAyEkvi8HzTnaD1XYRbMAeP6H1iOwtcPs2v8Kz4TYWayQQNpPTVin/CE
+ Fq9xJRdYno8PQotAgvQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 adultscore=0 clxscore=1015 impostorscore=0 suspectscore=0
+ malwarescore=0 phishscore=0 spamscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090024
 
-On 12/9/26 11:47, Joseph Telaak via B4 Relay wrote:
-> From: Joseph Telaak <joseph@telaak.dev>
->
-> ethernet-controller.yaml defines nvmem-cells and nvmem-cell-names for a
-> single mac-address cell, and every Ethernet binding includes it. A
-> device with a cell of its own, such as the factory calibration of the
-> RGMII delay lines on the Siflower SF19A2890 GMAC, cannot add it: the
-> common schema rejects any other name, and loosening it would let every
-> binding that does not narrow the properties accept any cell.
->
-> Define the properties in each binding that uses them, and drop them
-> from the common schema. Those are the 16 bindings with nodes that take
-> their MAC address from nvmem, in net-next or queued in linux-next,
-> ethernet-switch-port.yaml for the switch ports that do, and four
-> bindings that listed the properties as "true", leaving the constraint
-> to the common schema. Each allows the single mac-address cell, as
-> before. The users were found by running dtbs_check on both trees, on
-> arm, arm64, mips and riscv, the only architectures whose device trees
-> use nvmem cells, without the properties in the common schema.
->
-> A binding that does not list the properties no longer allows them, so a
-> board can take its MAC address from nvmem only where its controller's
-> binding does.
->
-> Suggested-by: Rob Herring <robh@kernel.org>
-> Link: https://lore.kernel.org/r/20261208160129.GA411475-robh@kernel.org
-> Signed-off-by: Joseph Telaak <joseph@telaak.dev>
-> ---
-> Rob suggested this on the Siflower SF19A2890 GMAC series [1], whose
-> binding needs a second nvmem cell for the factory calibration of its
-> RGMII delay lines. That series will be based on this patch.
->
-> With this patch, dtbs_check with CONFIG_OF_ALL_DTBS on arm, arm64, mips
-> and riscv, and dt_binding_check, report nothing new on net-next or on
-> next-20261208. One warning goes away: the dm9000 node of ingenic/ci20,
-> whose name fails ethernet-controller.yaml, no longer also reports its
-> nvmem cells as unevaluated.
->
-> Two of the bindings have users only in linux-next so far:
-> microchip,lan8650 (imx93-charge-control-y, from the i.MX tree) and
-> spacemit,k3-dwmac (the K3 CoM260 boards, from the SpacemiT tree).
->
-> Two series in review also use these properties. Alexey Charkov's [2]
-> adds a "unique-id" name to the common definition; with this patch, the
-> bindings of the controllers that use it would list that name instead.
-> Michal Gorlas's HPE GXP UMAC binding [3] uses a mac-address cell in its
-> example, so it would list the properties itself. Whichever lands second
-> needs the change, and I can rebase on either.
->
-> [1] https://lore.kernel.org/r/20261201-sf19a2890-gmac-v2-1-8d2c513db496@telaak.dev
-> [2] https://lore.kernel.org/r/20261125-rk3576-otp-cpuid-mac-v5-0-b3125c9a5fc8@flipper.net
-> [3] https://lore.kernel.org/r/20261205-umac-v1-3-0796aa6e51c7@9elements.com
-> ---
->  .../devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml        | 6 ++++++
->  Documentation/devicetree/bindings/net/amlogic,meson-dwmac.yaml    | 6 ++++++
->  Documentation/devicetree/bindings/net/brcm,amac.yaml              | 6 ++++++
->  Documentation/devicetree/bindings/net/brcm,bcm4908-enet.yaml      | 6 ++++++
->  Documentation/devicetree/bindings/net/cdns,macb.yaml              | 6 ++++++
->  Documentation/devicetree/bindings/net/davicom,dm9000.yaml         | 6 ++++++
->  Documentation/devicetree/bindings/net/engleder,tsnep.yaml         | 6 ++++--
->  Documentation/devicetree/bindings/net/ethernet-controller.yaml    | 8 --------
->  Documentation/devicetree/bindings/net/ethernet-switch-port.yaml   | 6 ++++++
->  Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml      | 6 ++++++
->  Documentation/devicetree/bindings/net/fsl,enetc.yaml              | 6 ++++++
->  Documentation/devicetree/bindings/net/fsl,fec.yaml                | 6 ++++--
->  .../devicetree/bindings/net/marvell,armada-370-neta.yaml          | 6 ++++++
->  Documentation/devicetree/bindings/net/mediatek,net.yaml           | 6 ++++++
->  Documentation/devicetree/bindings/net/microchip,lan8650.yaml      | 6 ++++++
->  Documentation/devicetree/bindings/net/microchip,lan95xx.yaml      | 6 ++++--
->  Documentation/devicetree/bindings/net/nxp,dwmac-imx.yaml          | 6 ++++--
->  Documentation/devicetree/bindings/net/qcom,ethqos.yaml            | 6 ++++++
->  Documentation/devicetree/bindings/net/rockchip-dwmac.yaml         | 6 ++++++
->  Documentation/devicetree/bindings/net/spacemit,k1-emac.yaml       | 6 ++++++
->  Documentation/devicetree/bindings/net/spacemit,k3-dwmac.yaml      | 6 ++++++
->  Documentation/devicetree/bindings/net/stm32-dwmac.yaml            | 6 ++++++
->  22 files changed, 118 insertions(+), 16 deletions(-)
 
-Acked-by: Vivian Wang <wangruikang@iscas.ac.cn> # spacemit,k1-emac
+On 07-12-2026 18:26, Konrad Dybcio wrote:
+> On 11/27/26 8:20 AM, naidu nama wrote:
+>> When DP is plugged, IRQ_HPD is delivered when PHY is in uninitialized
+>> state, In this case avoid runtime-resuming the controller and
+>> attempting AUX access for an already-plugged, while the
+>> PHY is uninitialized state.
+> I'm having trouble parsing this. I think I understand what you
+> mean, but I think the message can use some more clarity.
+>
+> Also, sashiko has a number of concerns
+>
+> https://sashiko.dev/#/patchset/20261127072055.2144407-1-naidu.nama@oss.qualcomm.com
 
+I will address the commit message and sashiko concern in next version.
+
+> Konrad
