@@ -1,72 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796773568;
-	b=S7tPT0wH8c2wpN33V3AsjVirTMr2AVn3IRlRyHh4Uv3QbTL3m66QP3VljzO0WE4wkFuv
-	 PbQ5yi/OhbKjgrlZUt81e1Bx8QH0A2+DnY60BORfgtLYXfslyg7pFlUKGcI52xelFPFB2
-	 EjaesONA5lYhFUrUc5DyZbgUTQYCwFcDA6Y32ImujiOXfKh57Eu6eewxrKTw/pWh61q4Y
-	 te1ppq3pM0sU5Eer+qqgnp0tvGq81AlDY1kLTifMLzcG9aanePDG/xFGd3ZGKioC4A67s
-	 8xx6qv9Xgdg86vzRGBEqClJLv58/xDDjcSlxsH6v7nZJsJKqO2jALy+TwRsDk9vkuXA==
+	t=1796778336;
+	b=n+tzibTNOm/+QJ43Co0dzqKcbBK31WF/rLKK6ZSa6ZpKIKswqkIUpBb6sMZ0cnezNEc6
+	 7b6iq5PjNW/PQoMmQ1BqjPH6LCX0vp3m+BEN0mcaQuuGFqPuVj28rMPB7Iah90NonnqRc
+	 Mp/LkfSSc2iYTaWQMU6an9h/X7NkviotROvFv6YYXkYE1w1p/vGwB5b6xslxhzFnm3dVb
+	 30M1oY9Ko7HqGnfr5aIBLzaqw82BrAkmpCfQtcocTEPq5JWxq1bfP0CISEkl6F/M8rCl7
+	 dv03AfB4wa7NnGtjyp8JMfa27QesMoMdLc1LmmI6uNnjfl/+5g4f+r59TUGWqayZ2QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796773568;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=8HKtzK/3/42H9viku4AehPgDKSqIpShAw9Th74dcE1I=;
-	b=kTJk7stNa70etkXRKUgcFGgFflnqfHh+fN2k/xDVsbYfouO7A+v7oku4fv/WnnjOpZj2
-	 1Vu7P71wBIQTV+WXBrzn0hPBbAKYAvCvtzBm5Ty61ZTH/PaQzr8pjuLzNqmRjObQcP80y
-	 EmcbccGKXNkTQfyMJ2QbwaCH09UVu71L2uCYgBfaxydujb1ZiXXnZUEvA0iUjnggmz3Mu
-	 RMC68dsk0qMazLLaZO6QWMEKKK8pt4pcwkAXoh026GJew3wqsOoLS9xLANnAOL83YsOsj
-	 cI/OE2lkmzn6A+OUKiySNggEmwuQMIG0iNJbsZUie7mIrc6OgB6k2crx7swc93NGE8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796778336;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=qPYt4QAYY7/ve/8mUeIQRQ7eP/ZpN3LEStTOzxSJVtw=;
+	b=w0FKOpSYRJwBfqFhMdT20jsk1BDPMTfMekTEBMTXxVkqo9Ag6k6zH3uUopMa5YpZWWPt
+	 Vne/slkFnMSqe4sHw2tZS4AQsuN+1D6h9RFtohJqGhG532VtpXqXM/os+Zmb/4Knlv3sT
+	 I54oAuVGf1a7NApNAPdVb1CnHGqEHqpbLyFmaHX3Sz5T2kMpxNY5CRIaLS4QebsZIlaJp
+	 GdjwTzkrU0stvE0KbDR6X8pW7yfnX06B/7YxIMF+6hw0xDt24NFpOIkSLhBTwkvuExioa
+	 +Av47eiDkhdYR6+3RNBbrUHEDj3NvC9K6+EiJ/4pKawVrC4UY8GlQE/oauIGJZI+2bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=emwOKaHh;
-	arc=none smtp.remote-ip=74.125.82.69
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=e5Qe1VrN;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Lapcjs5f;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C20B606A330
-	for <linux-arm-msm@vger.kernel.org>; Tue,  8 Dec 2026 23:46:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C20B606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1858A606A32D
+	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 01:05:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1858A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=emwOKaHh
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b5fdc87a66so630661c88.1
-        for <linux-arm-msm@vger.kernel.org>; Tue, 08 Dec 2026 15:46:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=e5Qe1VrN;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Lapcjs5f
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B90Eagn2291762
+	for <linux-arm-msm@vger.kernel.org>; Wed, 9 Dec 2026 01:05:34 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=qPYt4QAYY7/ve/8mUeIQRQ
+	7eP/ZpN3LEStTOzxSJVtw=; b=e5Qe1VrNIMXmpUgvLnm2+Dr0bx8dffogG6sPH6
+	ZnXeDuUihEnqDWMGFldvmta684tcUWoINab4ztg4RMtcZvuE1/ITAve3x1VrbL7G
+	WmAp1pNs94kGMCmZdKQXuLYoaqG5M49UilC6lU/W2U7U95OZax/tO6C+0biqWIWv
+	tubqNA/tmqMuBZkT6d8RRq/8LKoR2E3VWyrPsvydl4ixXEJ0F02S/Pp3fvnBoHi2
+	CQdhnLkgJWIUy4cQlSceH39P3ypxU2EVf6NfawVVluU8cEd5uwoSUR5stV84nM0a
+	DBdLS3fAco6z1JnatjOkoTZ6Oo59pwGuwhdItcfHplg8GjWA==
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jev9a84cn-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 01:05:33 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-313c7315becso76327eec.2
+        for <linux-arm-msm@vger.kernel.org>; Tue, 08 Dec 2026 17:05:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796773567; x=1797378367; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8HKtzK/3/42H9viku4AehPgDKSqIpShAw9Th74dcE1I=;
-        b=emwOKaHhOW16MhN77o2WAshIq5JHsUXqO6uJVi+sAm0LPP0OKp1m7hbIBnAUGs+myn
-         ndTDHoHoRmO4NoIXtUwtSWma/kpAM0s2hggWStKkR9DXiPO5iGS4fRY/zSMYUXBg9BmR
-         bNBXb1b1ymDlB7YnH0Z5BvW12ZFxkH6xdIelhI2c/H1aqV0+MeG4wgFiBrWalEQxPjmC
-         xTLMyoALewXcQBdTDS5SesyA2KsGEtVWvpkiqxfRXdbS3sUCrSIIGneR6AXBUKvK3iNg
-         gciO7rqyl6MBgXf0uKE4iQU9k0p0+RBAHJKc4zWj+dhLoqTVtkBRxl+y1Wy7jaiV3kTM
-         iqrg==
+        d=oss.qualcomm.com; s=google; t=1796778333; x=1797383133; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=qPYt4QAYY7/ve/8mUeIQRQ7eP/ZpN3LEStTOzxSJVtw=;
+        b=Lapcjs5fyjuWR1ZS8lbwQXKRfyH9M9bOZRk1Uq92zApqeUm2N6JJAeK3VibTSk1/4R
+         0vYeVtByse1m0TM2/OK4MfyPbQ8TsD0Z3NdhmHE9y2YmKo/Vm6uT/Og2uGf/fbNqvV8u
+         XftVHeNXtOrDImiD/bIOHlzteKSZC2tv2R4SBYNEuSDPm5aoflahSQ2qypb5h0ZxhBOF
+         CIGlyw8WNoUlhCT5yxdDrChbheHdo+C5aMOtrQWOml47Nx4ez3TzK1JWZwLqFCpJMdaZ
+         6coxdutEhaRhtjslJg0NB7581HDaClUQfhXngv4UJYk0XjvP6+dscoOKQadyp+hzz/uj
+         9FoA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796773567; x=1797378367;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8HKtzK/3/42H9viku4AehPgDKSqIpShAw9Th74dcE1I=;
-        b=vQWCBsAYrw4usbJi/v7NnvMZYi3au9Vz83DRFahQqAUg97YbedE627UheUyltzrABj
-         9j7WjcGPLWDB6DI59s44Z8YOhOIEvWBm6M72NiF8pLMdy4DrWix7dbmqhgKM5QSQCp/3
-         3Vjeo7ZJlAmpv60E1W2JweIgrgZVAIJajOJNvnAufJlbvA/mzIe3B3aAaPONZVH1GQoS
-         UaEpNWiFLSZects8X/wnXVIN/HGw8Hhk1mkIRTxObyWs8Su3GD0XKR6MLWCcpLYbgzvp
-         f94godXtCNov7DTvgG1/yWXC7Vy3CHYMdmuXBG1pE20yEfM3npkAT+zNFX4wzCL71jqy
-         BGHA==
-X-Forwarded-Encrypted: i=1; AL+hErEylRQvILvDN57b6NW7w53VuOsi4KY+gNSdw31dI0WYeh35/W1v07G0P23VAc0WPGvhxdetc7FSukz7Yj3p@vger.kernel.org
-X-Gm-Message-State: APuU4Z8EmJjSSlhjD8SH3v8uC3DL/VD4nweTfSC7X5uguzuQTwBxKBAA
-	R47Aw25I5EAJwGwYb+Gr6b2UTq7oO2Rv1scRIQ+bHUlMKSsRg0TNn64Rn3B6NVG1Ck57qkU8FRG
-	EOw==
-X-Received: from dlgo1-n1.prod.google.com ([2002:a05:7022:b1c1:10b0:1b5:9ce:e6d5])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:b056:20b0:1b5:709f:d510
- with SMTP id a92af1059eb24-1b5fe85be6bmr682108c88.22.1796773567336; Tue, 08
- Dec 2026 15:46:07 -0800 (PST)
-Date: Tue,  8 Dec 2026 23:46:04 +0000
+        d=1e100.net; s=20260707; t=1796778333; x=1797383133;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=qPYt4QAYY7/ve/8mUeIQRQ7eP/ZpN3LEStTOzxSJVtw=;
+        b=EPXpQ64OEMFnyPLe4f1WGhq2pw+2IMxECoQKqv10VnJHqP4XENEkWRktnYM3lON7He
+         I3rcaDQt2/WoCyxrTbYi7Tz+Q8Y6an96gTAEauSPWw2t+xYLpaq5hS43ZHvqXIe8WR3H
+         WPBE6VSBTligW0eBb5W4Eu8PzABOEtQklf9+7VpU6Jyrv0vSP6LpTVobpcDXDj/SN3RT
+         GhH7AiwLVGKwhBHIjK44wo3oOM9d15Ryd8IHqxfTOFD/ZvsHxQ6Ebt7WjjVT88qqfK7i
+         G4FvV+df4bssZf1rLImhjKGK6r49cvDrOw7wkZR/JJNOI4MCuybwQzamGlum7kwaTWwS
+         l6zQ==
+X-Forwarded-Encrypted: i=1; AL+hErHlLXHMgQWLwBSVvg9Zx7fVgGMGSX+Iro/j91Dfd/4aAn6nJl5l5HlR/No2S9JT0Hcz1sEdzuMixJ1dpteR@vger.kernel.org
+X-Gm-Message-State: AB4q+uFf2Fc/axpzVlyDnyxemH4B/4XeFOtRRZqpq8iGV+22VoKmo/ix
+	HMIKDPVXCIIXGMM8Zme5X+GMYcl1cnGwY99ZQx48IMRKSQF59t9xrk7RQVGcghf64Evzc4F0QGZ
+	j7uy4mk2oChArq5tMiMH9W5IHTzPjpn5HLB1Y9nyzXjYICC4IWdrw3lxj1qqb7k6ARvZMVhNCZi
+	EY
+X-Gm-Gg: AZFdTZfQ9PEudytgWKhcjlRCG0pSpxRb8TDmX6Nr+WXQh3r2KnjHpP5gfm0Dm+N7zdQ
+	fJ2aOws2ygSlom9YXoWpBA0nhk+GmBdogT2YzFbkPkLK2DhWoAzVcy7UIwOEKM4lIjhrNbmjdER
+	NNg4ekg34ZXF4MG7yGwdAH0tP/pJydBEjCJcs7dE6DusDXaD/tUk/7S9UqAJ9a+XOA7Ryij/OJs
+	XiNmFtOdE7KNYF3wKN7/VI7AbNWKBA8Fa9Emr16oy0GF6HCMM4zIm2vBC7xYmZ22K0UG47p8zB8
+	UtYaGcPDav5CIv8svzE0KFdGhEAQR4pHKZaLQ8nb3rT/5XftmD/LCi2FIf1El8qcJq59HEB2s02
+	wpJZkF2omBbGqgdG6Mcp4fawpQ3xCsPHtEsu7HtAK5H93IQ60OoEIusDuWVeVBF1sKz9JCgYCPr
+	b8yrSru3gDa/36osTnmMFsd3t0XtQ5lDgYyA==
+X-Received: by 2002:a05:693c:4150:20b0:35f:ea17:d171 with SMTP id 5a478bee46e88-389bc537854mr1792492eec.2.1796778332654;
+        Tue, 08 Dec 2026 17:05:32 -0800 (PST)
+X-Received: by 2002:a05:693c:4150:20b0:35f:ea17:d171 with SMTP id 5a478bee46e88-389bc537854mr1792412eec.2.1796778331867;
+        Tue, 08 Dec 2026 17:05:31 -0800 (PST)
+Received: from gu-dmadival-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef97905sm1812657eec.16.2026.12.08.17.05.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 17:05:31 -0800 (PST)
+From: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
+Subject: [PATCH v4 0/3] media: iris: Add support for mahua platform
+Date: Tue, 08 Dec 2026 17:05:25 -0800
+Message-Id: <20261208-mahua_iris_enable-v4-0-5ad2ebd6d2a8@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -75,77 +115,251 @@ List-Subscribe: <mailto:linux-arm-msm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208234604.1914264-1-elkin@google.com>
-Subject: [PATCH] soc: qcom: llcc-qcom: reset global drv_data on IRQ lookup failure
-From: Elkin Cruz <elkin@google.com>
-To: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org, 
-	llvm@lists.linux.dev, irogers@google.com, linux-kernel@vger.kernel.org, 
-	Elkin Cruz <elkin@google.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAFWpGGsC/33P32rDIBQG8FcJXs/iUfOXMfYeY5SjHhshaVZtw
+ krpu8+kN4V1uxG+I/78zpUlioES64ori7SEFKZjDvqlYLbH44F4cDkzKWQFAIqP2M+4DzGkPR3
+ RDMQbUvkSNQqtWX73FcmH7838+LznSKc50+f7kI2UEm50V7yusmih5ofhMs6RLwBccBK2MbYFX
+ Wv5PqW0O8042Gkcd/l4W78xmIivk3DuCuFaJ5zx0jtnvS+bsnWVVNQKi7WyWpRa1hUBWwv1IZ2
+ neNl2XmBr9M96y1rH1CBqAmss4q86G7rIB0g+heQKAUJloEJv/4LUA6TEM0hlSAF4Z6BEAHoC3
+ W63H6EBIvfcAQAA
+X-Change-ID: 20261113-mahua_iris_enable-8e3026a4a044
+To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Bryan O'Donoghue <bod@kernel.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796778330; l=7954;
+ i=deepa.madivalara@oss.qualcomm.com; s=20250814; h=from:subject:message-id;
+ bh=ZXZDOW0TVnrz5/rrwZjLrp0f9h5SgeOh/hfQGfz/ULc=;
+ b=zOQaK0DFcPNa0VAuV8qjFLVhgLpOrMnRhk6mOuj3TUjPFBLKAmYWgo4iv1+qrnoRcurUOF1vD
+ QQNfsrplKlXCGYXmg3qcVWyaaChc6QHMXx6DbuXl1pD+isBlVlriDaT
+X-Developer-Key: i=deepa.madivalara@oss.qualcomm.com; a=ed25519;
+ pk=MOEXgyokievn+bgpHdS6Ixh/KQYyS90z2mqIbQ822FQ=
+X-Authority-Analysis: v=2.4 cv=aLVlOr9m c=1 sm=1 tr=0 ts=6b18a95d cx=c_pps
+ a=cFYjgdjTJScbgFmBucgdfQ==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=NlngLaH3A2d4KlUMbl8A:9 a=QEXdDO2ut3YA:10
+ a=scEy_gLbYbu1JhEsrz4S:22
+X-Proofpoint-ORIG-GUID: aD767XhItHNepRjTODSLgsVX__5uFK9N
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAwMyBTYWx0ZWRfX43XMyxG9ioE/
+ H6fa5jkVbmjzsgknVJqKk9Xzw9fGN4pqaBOBAWQ/pPaGU44tnwAE/XQdrodyi3rtV7sDpGzpwBe
+ iwP+uvUbMLBa7962xfJUHcRimX8tOWMpkN9yZ2tF2h6zqhDrFFl0Rm9RjEflWVGeeSi7/DCeFw9
+ n6knAX0a61E6Gej/8XPNd/q8VgxRXjWhsWgpSkGJX342o7fYdHjmZw5N8uZJa83tmS6Gfe6NfVE
+ /kI0pzsKzW80SdthX6MgsOPK2uk0/zqULGrPaWLFJ9UpWUxzxw1l2gXpA+TlXLqjFoV5E8jRiiz
+ rLW0dacs2q3F7edns8nAmCxzJEG3+iSL/Dii3HCxdk19xf1GwJKRalFR21s3YzDL1y8CGpocKnN
+ HUEyj3uzzAb5IJLc7LecCGKALuI3G0mvISmonDew+7mZXcuXTrRJVd4/1KdNhiO2kcu3KeewO0F
+ tsDfF5W28GHcay4Dg0Q==
+X-Proofpoint-GUID: aD767XhItHNepRjTODSLgsVX__5uFK9N
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAwMyBTYWx0ZWRfX9YYrxgLGC7Ev
+ xyuEMGpkfGgsQsZuTQPaZXwzpDtDwUDnkp+xD/F4L8t5mDlFfUS2l/o2E8ja78cp7mgVbqYbB0y
+ YZP5eBS5xWu3YzIxI11/ZCxJtdjYSmA=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 priorityscore=1501 clxscore=1015 impostorscore=0 phishscore=0
+ bulkscore=0 spamscore=0 lowpriorityscore=0 adultscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090003
 
-In qcom_llcc_probe(), if platform_get_irq_optional() fails with an error
-other than -ENXIO (for example -EPROBE_DEFER), probe returns directly
-instead of jumping to the err label. Because devres frees the allocated
-llcc_drv_data on probe failure, the global drv_data pointer is left
-dangling at freed memory: subsequent llcc_slice_getd() calls hit a
-use-after-free, and deferred probe retries fail immediately with -EBUSY
-at the if (!IS_ERR(drv_data)) guard.
+Mahua is a derivative of glymur video accelerator with single core.
+This series introduces qcom,mahua-iris video driver support.
 
-Additionally, resetting drv_data unconditionally to ERR_PTR(-ENODEV) at
-the err label turns a deferred probe into a permanent -ENODEV error for
-concurrent consumers calling llcc_slice_getd() before probe retries.
+This series depends on the Glymur Iris enablement series:
+https://lore.kernel.org/linux-media/20260917-glymur-v11-0-e0c8bc914742@oss.qualcomm.com/
 
-Jump to err on platform_get_irq_optional() failure and restore drv_data
-to ERR_PTR(-EPROBE_DEFER) when ret == -EPROBE_DEFER.
+In particular, the qcom,glymur-iris compatible and the corresponding
+Iris driver is introduced by the prerequisite Glymur series. Therefore,
+this Mahua series must be applied on top of the Glymur series.
 
-Fixes: c708b7141c6a ("soc: qcom: llcc-qcom: Handle errors from optional IRQ lookup")
-Fixes: 72d1cd033154 ("qcom: soc: llcc-slice: Clear the global drv_data pointer on error")
-Cc: stable@vger.kernel.org
-Signed-off-by: Elkin Cruz <elkin@google.com>
+This series adds support for Mahua by:
+ - adding the qcom,mahua-iris devicetree binding
+ - adding Mahua Iris platform data for the single-core configuration
+ - adding the Mahua devicetree changes required for vcodec0
+   clocks, resets, power domains and operating points
+
+The series was tested with the prerequisite Glymur series
+(and all glymur series' dependencies rebased) applied locally.
+
+Compliance test for iris_driver device /dev/video16:
+
+Driver Info:
+        Driver name      : iris_driver
+        Card type        : Iris Decoder
+        Bus info         : plat:aa00000.video-codec:dec
+        Driver version   : 7.3.0
+        Capabilities     : 0x84204000
+                Video Memory-to-Memory Multiplanar
+                Streaming
+                Extended Pix Format
+                Device Capabilities
+        Device Caps      : 0x04204000
+                Video Memory-to-Memory Multiplanar
+                Streaming
+                Extended Pix Format
+        Detected Stateful Decoder
+
+Required ioctls:
+        test VIDIOC_QUERYCAP: OK
+        test invalid ioctls: OK
+
+Allow for multiple opens:
+        test second /dev/video16 open: OK
+        test VIDIOC_QUERYCAP: OK
+        test VIDIOC_G/S_PRIORITY: OK
+        test for unlimited opens: OK
+
+Debug ioctls:
+        test VIDIOC_DBG_G/S_REGISTER: OK (Not Supported)
+        test VIDIOC_LOG_STATUS: OK (Not Supported)
+
+Input ioctls:
+        test VIDIOC_G/S_TUNER/ENUM_FREQ_BANDS: OK (Not Supported)
+        test VIDIOC_G/S_FREQUENCY: OK (Not Supported)
+        test VIDIOC_S_HW_FREQ_SEEK: OK (Not Supported)
+        test VIDIOC_ENUMAUDIO: OK (Not Supported)
+        test VIDIOC_G/S/ENUMINPUT: OK (Not Supported)
+        test VIDIOC_G/S_AUDIO: OK (Not Supported)
+        Inputs: 0 Audio Inputs: 0 Tuners: 0
+
+Output ioctls:
+        test VIDIOC_G/S_MODULATOR: OK (Not Supported)
+        test VIDIOC_G/S_FREQUENCY: OK (Not Supported)
+        test VIDIOC_ENUMAUDOUT: OK (Not Supported)
+        test VIDIOC_G/S/ENUMOUTPUT: OK (Not Supported)
+        Outputs: 0 Audio Outputs: 0 Modulators: 0
+
+Input/Output configuration ioctls:
+        test VIDIOC_ENUM/G/S/QUERY_STD: OK (Not Supported)
+        test VIDIOC_ENUM/G/S/QUERY_DV_TIMINGS: OK (Not Supported)
+        test VIDIOC_DV_TIMINGS_CAP: OK (Not Supported)
+        test VIDIOC_G/S_EDID: OK (Not Supported)
+
+Control ioctls:
+        test VIDIOC_QUERY_EXT_CTRL/QUERYMENU: OK
+        test VIDIOC_QUERYCTRL: OK
+        test VIDIOC_G/S_CTRL: OK
+        test VIDIOC_G/S/TRY_EXT_CTRLS: OK
+        test VIDIOC_(UN)SUBSCRIBE_EVENT/DQEVENT: OK
+        test VIDIOC_G/S_JPEGCOMP: OK (Not Supported)
+        Standard Controls: 12 Private Controls: 0
+
+Format ioctls:
+        test VIDIOC_ENUM_FMT/FRAMESIZES/FRAMEINTERVALS: OK
+        test VIDIOC_G/S_PARM: OK (Not Supported)
+        test VIDIOC_G_FBUF: OK (Not Supported)
+        test VIDIOC_G_FMT: OK
+        test VIDIOC_TRY_FMT: OK
+        test VIDIOC_S_FMT: OK
+        test VIDIOC_G_SLICED_VBI_CAP: OK (Not Supported)
+        test Cropping: OK
+        test Composing: OK
+        test Scaling: OK (Not Supported)
+
+Codec ioctls:
+        test VIDIOC_(TRY_)ENCODER_CMD: OK (Not Supported)
+        test VIDIOC_G_ENC_INDEX: OK (Not Supported)
+        test VIDIOC_(TRY_)DECODER_CMD: OK
+
+Buffer ioctls:
+        test VIDIOC_REQBUFS/CREATE_BUFS/QUERYBUF: OK
+        test CREATE_BUFS maximum buffers: OK
+        test VIDIOC_REMOVE_BUFS: OK
+        test VIDIOC_EXPBUF: OK
+        test Requests: OK (Not Supported)
+        test blocking wait: OK
+
+Test input 0:
+
+Streaming ioctls:
+        test read/write: OK (Not Supported)
+        Video Capture Multiplanar: Captured 465 buffers
+        test MMAP (select, REQBUFS): OK
+        Video Capture Multiplanar: Captured 465 buffers
+        test MMAP (epoll, REQBUFS): OK
+the input file is smaller than 7077888 bytes
+        Video Capture Multiplanar: Captured 465 buffers
+        test MMAP (select, CREATE_BUFS): OK
+the input file is smaller than 7077888 bytes
+        Video Capture Multiplanar: Captured 465 buffers
+        test MMAP (epoll, CREATE_BUFS): OK
+        test USERPTR (select): OK (Not Supported)
+                warn: ../utils/v4l2-compliance/v4l2-test-buffers.cpp(2223): Cannot test DMABUF, specify --expbuf-device
+        test DMABUF (select): OK (Not Supported)
+
+Total for iris_driver device /dev/video16: 55, Succeeded: 55, Failed: 0, Warnings: 1
+
+Fluster test report:
+
+77/135 while testing JVT-AVC_V1 with GStreamer-H.264-V4L2-Gst1.0.JVT-AVC_V1
+141/147 tests passed while testing JCT-VC-HEVC_V1 with GStreamer-H.265-V4L2-Gst1.0
+234/305 testcases passed while testing VP9-TEST-VECTORS with GStreamer-VP9-V4L2-Gst1.0
+200/242 tests passed while tesing AV1-TEST-VECTORS -d GStreamer-AV1-V4L2-Gst1.0
+
+Signed-off-by: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
 ---
+Changes in v4:
+- Move child node definition(non-pixel) to the end of properties (Rob Herring)
+- Link to v3: https://lore.kernel.org/r/20261130-mahua_iris_enable-v3-0-311fdb15a11e@oss.qualcomm.com
 
-I am trying out new Clang static analysis checks for kernel bug
-classes, and they flagged this code as possibly buggy. The findings
-were triaged/fixed and commit descriptions were drafted with help of AI,
-then checked against linux-next (not runtime-tested on hardware).
+Changes in v3:
+- Update mahua.dtsi to keep style same as glymur (Konrad)
+- Delete node opp-table before overriding (Konrad)
+- Link to v2: https://lore.kernel.org/r/20261123-mahua_iris_enable-v2-0-b1a16b16afca@oss.qualcomm.com
 
-Thanks,
-Elkin
+Changes in v2:
+- Use iommu-ranges instead of memory-region (Vishnu)
+- Fix dt-bindings (Krzysztof)
+- Fix order of patches and iris entry order in mahua.dtsi (Krzysztof)
+- Update to maintain alphabetical order (Vishnu & Krzysztof)
+- Update cover letter (Krzysztof)
+- Rebase onto latest linux-next
+- Link to v1: https://lore.kernel.org/r/20261113-mahua_iris_enable-v1-0-b7107e1cbcaa@oss.qualcomm.com
 
- drivers/soc/qcom/llcc-qcom.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+---
+Deepa Guthyappa Madivalara (3):
+      dt-bindings: media: qcom,mahua-iris: Add Mahua video codec
+      media: iris: add mahua platform data and enable qcom,mahua-iris
+      arm64: dts: qcom: mahua: add iris video codec node
 
-diff --git a/drivers/soc/qcom/llcc-qcom.c b/drivers/soc/qcom/llcc-qcom.c
-index d0d83a317adf..74ff016e9cd0 100644
---- a/drivers/soc/qcom/llcc-qcom.c
-+++ b/drivers/soc/qcom/llcc-qcom.c
-@@ -5877,9 +5877,11 @@ static int qcom_llcc_probe(struct platform_device *pdev)
- 	}
- 
- 	drv_data->ecc_irq = platform_get_irq_optional(pdev, 0);
--	if (drv_data->ecc_irq < 0 && drv_data->ecc_irq != -ENXIO)
--		return dev_err_probe(&pdev->dev, drv_data->ecc_irq,
--				     "failed to get IRQ resource\n");
-+	if (drv_data->ecc_irq < 0 && drv_data->ecc_irq != -ENXIO) {
-+		ret = dev_err_probe(&pdev->dev, drv_data->ecc_irq,
-+				    "failed to get IRQ resource\n");
-+		goto err;
-+	}
- 
- 	drv_data->edac_reg_offset = cfg->edac_reg_offset;
- 	drv_data->ecc_irq_configured = cfg->irq_configured;
-@@ -5909,7 +5911,7 @@ static int qcom_llcc_probe(struct platform_device *pdev)
- 
- 	return 0;
- err:
--	drv_data = ERR_PTR(-ENODEV);
-+	drv_data = ERR_PTR(ret == -EPROBE_DEFER ? -EPROBE_DEFER : -ENODEV);
- 	return ret;
- }
- 
+ .../devicetree/bindings/media/qcom,mahua-iris.yaml | 201 +++++++++++++++++++++
+ arch/arm64/boot/dts/qcom/mahua.dtsi                |  77 ++++++++
+ drivers/media/platform/qcom/iris/Makefile          |   1 +
+ .../platform/qcom/iris/iris_platform_common.h      |   1 +
+ .../media/platform/qcom/iris/iris_platform_mahua.c |  44 +++++
+ .../media/platform/qcom/iris/iris_platform_mahua.h |  14 ++
+ .../media/platform/qcom/iris/iris_platform_vpu3x.c |  33 ++++
+ drivers/media/platform/qcom/iris/iris_probe.c      |   4 +
+ drivers/media/platform/qcom/iris/iris_vpu3x.c      |  10 +
+ 9 files changed, 385 insertions(+)
+---
+base-commit: 0d9d0dbf2fddcff5859d623e90ca73c4054276e1
+change-id: 20261113-mahua_iris_enable-8e3026a4a044
+prerequisite-message-id: <20260917-glymur-v11-0-e0c8bc914742@oss.qualcomm.com>
+prerequisite-patch-id: c790c17f7113da72001a1b83fa0dc0fb82e22760
+prerequisite-patch-id: 5a2f89fdc7312d46f01aeb1507c3d179203c1357
+prerequisite-patch-id: 1e1b6daab984b81b7ad83108fb532ea25345638d
+prerequisite-patch-id: dc22e163717edf23b847a79af253c6b85bec58dc
+prerequisite-patch-id: 2cc01cddaccf18ead1c1e2506f0182193afc1dcf
+prerequisite-patch-id: a1e82173cdbb9c315bb6cce35108a7a4057cb235
+prerequisite-patch-id: 4ed1c23d97cb438c917ab31f4193c58e3deeecda
+prerequisite-patch-id: facfccd32a2f70f2bae3357106a3fe493b4c8c32
+prerequisite-patch-id: 59bcb5096aef6258f4732dc8f8789c3e846e16c0
+
+Best regards,
 -- 
-2.56.1.987.g2ec0ab4260-goog
+Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
 
