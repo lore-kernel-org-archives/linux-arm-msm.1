@@ -1,105 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.228.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796838883;
-	b=eu80uSZPHvBLQ9d0ceNEmVOHKl6MzXJw2SXbEYtC7aqdT5DSeEqEoROjFAiZwo37NNJm
-	 gtcaT4DELcpHqY/0csLocQyYgRH7gA8gsomFk2zG+Ah2eGhshZmvmSK45T/1a+1RZKUBX
-	 wTF3CJhOOMv+z2bYRBpObdlZY7IdB4Ea5BAPqPNRl+zD+r4bqJFwK+edamtaQWXiHclKq
-	 ptbBPxqFRs/CZ7kksK0TLhfVOVko0WtSIQ/Ygzh8ea3B7fJNN007AeZx/REWr9OZzYRgg
-	 cGKx/2tWM2M1UXySgCN3LCN41aoaqXGdIE5AvoMSTwAp2JUV1DdANhfqjeHj6LY7/Wg==
+	t=1796838989;
+	b=ZWYS6wm+9ibfzms6brz5jq6PU3w/0tWPzifj1LlgjOGsshnhQF1N5tr7fDMTs4iNeJxj
+	 e2EtHCCRZ0O7Js9Bs10FnPjKhcf3dTa+wPgLWzIsyF/gNAjwD4uqtZj+eejm19iFqwJfL
+	 CFStclnqTqzlMgNsEigujwvtb7rIvvwcyFxQ65tmDaTzcnWfrZIXpnUqikUpunSngFuNO
+	 ebLxUKx348TMhiEbYZa8At8x4qmxYFo8ypiRjNr3+3uxmFlE9pLgVjd8x02FumPC55a5p
+	 q5xumRxu/de1e/jAXz0JTdvIiYva328ZAs5hQwI2oDaTKvQqvwJuQzAx1m6CcKPPswg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796838883;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=GwFCB300W2ShpQxeDpfmjKKDNjN0WJr2FDQtaDJbLrY=;
-	b=NsSU7SqZPEJV5GIkdMl592Adv7nHVmrFrtb6mxwbJvjSSsNXZ2SX8S3PpJ3g/+C625+8
-	 /j/yV1omyCzb7OOPsPT5l7A3o105m6FD4O93cXVNcPhQwakWfvYy566dvb9Tyaa3GkTTK
-	 HM3xsNcPuqiXvUbIFQAp932LD0wvktnEZkrhpmurkOBA4Dv/Aln0J31hyfQJijy1RNUlb
-	 CC1P7Pk+gfCAa4TnREu4oA4Xw2thTzNo8XcLe6AmbzlMSoiUDwR1pUj7XTxHjsPbdx6JW
-	 CG/e51c4zFe80K1YEutR2csrijvCm5Yxou7CIUbyGpYN3peUjmThflnfMwkjs13JClg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796838989;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=AqVhV7CG9VdnvAsWdul2EYmIEkOwmo2B75rVsRgBiQ0=;
+	b=jnM5ifJzPC6vIaIPEbBajf5e7euTPLyMoTwkG57KlOYFSEeuK6V+3SP5Spp8E1Wb+UkS
+	 DTBvN+NuXGA6OQ2UdaGbigN3pZcsVYyUKVEZUtD5vp2Sl3ooE9DNirbOZDhSME0xUb5zX
+	 fi05wqGL/YGiKOHq8H9MFqTZpdDw+LEclSCwTGloTilk9xg1kw+abeqKyQAQa2EjkcVWe
+	 6zwPUbvfbOUTIIOgpZ3LFF8DTirwZ3Oix/tK7JA2UflSQ2FT0aJmU3ykREGh41Y+bjpoF
+	 O5Fpg5bNlCxevP6kAkCI9jLUpOgjPnuQO/NKLZN4Tzu87zUJdQ7Uk+R67APVIf14NXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qhff95cs;
-	arc=none smtp.remote-ip=74.125.228.131
-Received: from mail-ej2-f3.google.com (mail-ej2-f3.google.com [74.125.228.131])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCGlmJf3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6F42606A32A
-	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 17:54:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6F42606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62309606A31D;
+	Wed,  9 Dec 2026 17:56:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qhff95cs
-Received: by mail-ej2-f3.google.com with SMTP id a640c23a62f3a-c5270391b33so38944266b.0
-        for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 09:54:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796838881; x=1797443681; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GwFCB300W2ShpQxeDpfmjKKDNjN0WJr2FDQtaDJbLrY=;
-        b=Qhff95csyGBhutF8Pe0QbSC6LgdRvBJRp5M6kROg9bpD1n/DS3wTfsbbgZ6h0wilRP
-         xDH7THUb/RmWo4Q9TAmVoSo9SdmDvXNuVRA7NCTtVZceURAT2TblkFzomQWtoZe/7heL
-         fWmqzNkD0dZJm6/WQyBMEHeOUOfEzWGsSno/oobQPeMin5DBht2I+z8n0aRWIjnSnG8S
-         gMwlvym+FVr7AWbVXIpK54eJqCOc0E/TzCUrhlQvypyLGFVYkxBX9mhNB0G/0g+MftHA
-         1tvWX466d7A1H8RxJGgSLTzeek4lu3Np61PbAizr/9Z93AHUDr/8ZTpXFI6USXCHwRZp
-         BzYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796838881; x=1797443681;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GwFCB300W2ShpQxeDpfmjKKDNjN0WJr2FDQtaDJbLrY=;
-        b=dfr/q5lw/u+4HhJIWkeRpswQ9nCnC1jeKY+Fjz3FSCthP8n/KimofeWZ0IAqlrQmHm
-         9lDEqNPBn3MUbRwB4Z9AeZrnWI+bQb+sDvg7iM+BiIZgMIWZGD9jtQtmSOdomo6ztF4l
-         4OvKRx1BML80wAmLrp+TB8ReKouQthPNjXbu21EmcmPLrVA/6rUcft8f6W0VFRHcYmMb
-         qSw8RXThRgLbOLlhNlkuHhNN98bHGUT3NVkcf/zgwpBTwAxIbRdWACIN3WUTg/ly6NHF
-         4FBno87ka04uS9/M/vd9c8tsqQ+FxBSlsRDyFQgUNyqLE1jIqLH38t8pJgeDVCYvbspB
-         qbDg==
-X-Forwarded-Encrypted: i=1; AL+hErHEqf7jaHM4+Mb/dfG9LJ+aCNP+uzNvoCoyhEAGbbtGmJbzl52j3qr7Ouf7zgb5VMjpxzXeH+/Zh2hsBouv@vger.kernel.org
-X-Gm-Message-State: AB4q+uEPDjX7uL09vDcePvBw7lT/7TXKYweC8ui9Kw/uJCCrezQxRppF
-	zJ46NMaTny3j/RjzdOuRtODPX8j7cVcVnvsuwX8Sb9Wcnc9ehYaIYKXg
-X-Gm-Gg: AZFdTZfBGM13d/Gu4VF5i5hdUPD8aPVHWJay7n+tk7di0HU+uR6jsAt3LDKrqS0yPkL
-	z+Se2c8waljK0LjFb54+Q+YLSuDZpGWYYT4wf+zLGTGwLuqkFkkQ2RswbRnYp0ssXZ1eyU8jqVe
-	yCvsH0qPT6EUS4Ykh84/rtMc354Yq02RAahYH34zRxr+XIQDG1p2EJ0aZp6TsKsAK2tuGePeDod
-	b38pITPZ/lhn2Crdk7xhE3HzORtXhzQtOhP3+OjIYc4iHJ6uemg+3Y3qDhGAcPlNHYS9sN2kmey
-	hGfVk/KItHnWWnKUbLW/21FOMKZySgDSwTFAeTrNZJDPsdoxhHF02vC0kMfX5VPfaPSOudFUZxC
-	h/3BlVUtYLi3ypc/N6u6pXjlWUpn8xkd6g3bcHvGX+0qXWi94ger5IEzH0srpuIMDclKFZ89ito
-	bm5hdedzfwSd0enuwx1yjr0FjKq0u+qgHHUUx0UaqTaro1XIBNntbQHeb6c7IL/HGvXvtfTpmpm
-	Nsm2DgKyAjJ4bpBsSY+RPc2+usgYlC5p82GGM5pUxMjkwZ/xCUVc7xAqfzNfFjaj4DJrwCA0mf/
-	AsP0MlLCwMxcaxRn9IV4R4DUPYBcsjAzphalrcvHaAhNb8zkcYtVFZptPpqOjckrmFokRZ0PDjz
-	JImhR8ZPnbd62wCEhEvCuhyjdjmc=
-X-Received: by 2002:a17:907:84e:b0:c55:9f2c:c351 with SMTP id a640c23a62f3a-c559f2cc628mr161081166b.34.1796838880991;
-        Wed, 09 Dec 2026 09:54:40 -0800 (PST)
-Received: from zhongyuan-p1.home (2a02-a46e-9226-0-9e29-88a5-c0df-31d6.fixed6.kpn.net. [2a02:a46e:9226:0:9e29:88a5:c0df:31d6])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597983fedsm100658466b.8.2026.12.09.09.54.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 09:54:40 -0800 (PST)
-From: Zhongyuan Zhang <zhongyuan026@gmail.com>
-To: Dmitry Baryshkov <lumag@kernel.org>,
-	Rob Clark <robin.clark@oss.qualcomm.com>
-Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH] drm/msm/dp: read the sink again when its EDID was dropped
-Date: Wed,  9 Dec 2026 18:54:29 +0100
-Message-ID: <20261209175429.291221-1-zhongyuan026@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-257246@kernel.org>
-References: <sashiko-outbox-257246@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCGlmJf3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3689C1F0092B;
+	Wed,  9 Dec 2026 17:56:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796838989;
+	bh=AqVhV7CG9VdnvAsWdul2EYmIEkOwmo2B75rVsRgBiQ0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kCGlmJf3aZKXhCPM8fh1t6eQ9EJmSyP4q6FxojawoNsWDaGMqB8At/DNNx9sZeBT9
+	 3omKrsZmgfnjTgiFP9IgJAnQKkH5ivbImw6I/hDDHk9n2OVlP+5oWpa44g84fHQEYX
+	 tJSy4JdwQ+HepRGfsWxGDvPx7gfqCr0EHx584QFliVs4SA4ev84Ixgyhy7fk+BdRzH
+	 HsOaUQop34k8jI+M9WMhhy7niJNp3Gs+Ie2NcQ56cbjwwS/KXMTM7rVLB1BelNA4WI
+	 Lsa5r4Q7JMi1vT25KOwyS/YkTs2voeJzMSexD69O5Wpd2bUndInCP4l3A5JUQ7gTdw
+	 Y8HWkkZUqRWUA==
+Date: Wed, 9 Dec 2026 17:56:24 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Christophe Kerello <christophe.kerello@foss.st.com>
+Cc: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Russell King <linux@armlinux.org.uk>, linux-mmc@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH v2 2/6] dt-bindings: mmc: mmci: Add STM32MP21 compatible
+Message-ID: <20261209-parrot-crazy-9e1875f81295@spud>
+References: <20261209-stm32mp21-sdmmc-remap-v2-0-590a8679074c@foss.st.com>
+ <20261209-stm32mp21-sdmmc-remap-v2-2-590a8679074c@foss.st.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -109,43 +65,144 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="XjB/wXu2L7ElSVz4"
+Content-Disposition: inline
+In-Reply-To: <20261209-stm32mp21-sdmmc-remap-v2-2-590a8679074c@foss.st.com>
 
-On Tue, Dec 08, 2026 at 06:18:57PM +0000, sashiko-bot@kernel.org wrote:
-> - [High] drm/msm/dp: unlocked edid_blob_ptr access in
->   msm_dp_hpd_plug_handle()
-> - [High] drm/msm/dp: re-running msm_dp_display_process_hpd_high()
->   disrupts active links
-> - [Medium] drm/msm/dp: forced-on connectors bypass
->   msm_dp_hpd_plug_handle() and lose EDID
-> - [Low] drm/msm/dp: duplicated HPD-high setup in
->   msm_dp_hpd_plug_handle()
+--XjB/wXu2L7ElSVz4
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-These are right; please don't apply this version. Re-running the plug
-path was the wrong place for the fix.
+On Wed, Dec 09, 2026 at 05:36:28PM +0100, Christophe Kerello wrote:
+> The SDMMC block found on STM32MP21 is the same as the STM32MP25 one, but
+> its SYSCFG area additionally embeds an address remapping register (ARCR).
+>=20
+> On STM32MP21, the DDR starts at 0x80000000 while the SDMMC only issues
+> 32-bit addresses. With ARCR enabled, the SDMMC addresses are relative to
+> the beginning of the DDR, so that the whole 4 GB of the DDR can be
+> reached. That offset is described by the dma-ranges of the STM32MP21 SoC
+> bus.
+>=20
+> Add a dedicated st,stm32mp21-sdmmc2 compatible to identify the presence
+> of ARCR, falling back on st,stm32mp25-sdmmc2 as the rest of the IP is
+> the same.
+>=20
+> ARCR is part of the second "reg" range, along with the delay block
+> registers, at offset 0xc. As ARCR is always present on STM32MP21, that
+> range is required there, whether or not the remapping is used, and must
+> be at least 0x10 bytes long to cover ARCR.
+>=20
+> Also describe the two "reg" entries.
+>=20
+> Require arm,primecell-periphid for STM32MP1 and STM32MP2 variants,
+> which need an explicit peripheral ID for AMBA discovery. STM32MP21
+> inherits this requirement through its STM32MP25 fallback compatible.
+>=20
+> Signed-off-by: Christophe Kerello <christophe.kerello@foss.st.com>
+> ---
+>  .../devicetree/bindings/mmc/arm,pl18x.yaml         | 37 ++++++++++++++++=
+++++--
+>  1 file changed, 34 insertions(+), 3 deletions(-)
+>=20
+> diff --git a/Documentation/devicetree/bindings/mmc/arm,pl18x.yaml b/Docum=
+entation/devicetree/bindings/mmc/arm,pl18x.yaml
+> index f3188b9feee3..fe4686cf8f5a 100644
+> --- a/Documentation/devicetree/bindings/mmc/arm,pl18x.yaml
+> +++ b/Documentation/devicetree/bindings/mmc/arm,pl18x.yaml
+> @@ -19,6 +19,25 @@ description:
+>  allOf:
+>    - $ref: /schemas/arm/primecell.yaml#
+>    - $ref: mmc-controller.yaml#
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            enum:
+> +              - st,stm32-sdmmc2
+> +              - st,stm32mp25-sdmmc2
+> +    then:
+> +      required:
+> +        - arm,primecell-periphid
 
-Shawn has since posted a fix for another case of the same commit [1]:
-.detect() sets dp->plugged first, so the sink is never read at all. His
-fix runs msm_dp_display_process_hpd_high() on every plug event again,
-which would also cover the forced-off case here, but the bot raised the
-same two points against it.
+This should be a standalone patch, since it would be valid without the
+addition of stm32mp21.
 
-Before I send v2, which direction would you prefer?
 
-1. If Shawn's approach is the way forward, I'll drop this patch.
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: st,stm32mp21-sdmmc2
+> +    then:
+> +      properties:
+> +        reg:
+> +          minItems: 2
 
-2. Keep reading the EDID at plug time, keep a copy, and give it back to
-   the connector in .get_modes() when the probe helper has cleared it.
-   That runs under mode_config.mutex, needs no AUX traffic, and also
-   covers "on" and "on-digital". nouveau handles the same case this
-   way. I have it tested on SM8550: after forcing the connector off and
-   then setting detect, on or on-digital, the full mode list comes back
-   instead of 640x480 only.
+else:
+=2E...
+  maxItems: 1
 
-3. Provide the EDID through .edid_read (DRM_BRIDGE_OP_EDID), so that it
-   is read on every probe.
 
-[1] https://lore.kernel.org/all/20261209131935.604069-1-shengchao.guo@oss.qualcomm.com/
+Cheers,
+Conor.
+pw-bot: changes-requested
 
-Thanks,
-Zhongyuan
+> =20
+>  # We need a select here so we don't match all nodes with 'arm,primecell'
+>  select:
+> @@ -60,6 +79,12 @@ properties:
+>                - st,stm32mp25-sdmmc2
+>            - const: arm,pl18x
+>            - const: arm,primecell
+> +      - description: Entries for STMicroelectronics STM32MP21 variant of=
+ PL18x.
+> +        items:
+> +          - const: st,stm32mp21-sdmmc2
+> +          - const: st,stm32mp25-sdmmc2
+> +          - const: arm,pl18x
+> +          - const: arm,primecell
+> =20
+>    clocks:
+>      description: One or two clocks, the "apb_pclk" and the "MCLK"
+> @@ -89,9 +114,15 @@ properties:
+>      maxItems: 1
+> =20
+>    reg:
+> -    description:
+> -      The MMCI controller registers. On ST Micro variants, a second regi=
+ster
+> -      window may be defined if a delay block is present and used for tun=
+ing.
+> +    items:
+> +      - description:
+> +          The MMCI controller registers.
+> +      - description:
+> +          Delay block registers, or SYSCFG area dedicated to the instance
+> +          embedding them and, on STM32MP21, the address remapping regist=
+er.
+> +          On STM32MP21, it must be at least 0x10 bytes long to cover the
+> +          address remapping register. ST Micro variants only.
+> +    minItems: 1
+> =20
+>    interrupts:
+>      description: The first interrupt is the command interrupt and corres=
+ponds
+>=20
+> --=20
+> 2.43.0
+>=20
+
+--XjB/wXu2L7ElSVz4
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxmWSAAKCRB4tDGHoIJi
+0tnSAQD91/k6FBTZPZdhG8WXkf+rNuu7bNp9BoOjYWoH3TcQ8QD+IerZq0XWcfU5
+mri70FsADNGNJWJUmk3tbXFOd5ishA8=
+=LgML
+-----END PGP SIGNATURE-----
+
+--XjB/wXu2L7ElSVz4--
