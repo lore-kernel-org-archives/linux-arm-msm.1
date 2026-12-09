@@ -1,97 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796844076;
-	b=Pce2dBFYmQy9EX7kdDa1fvxhyD3ChR1cMXBgIA47WuG+5W+EMQ4voUH0nzoPUmr5SMEA
-	 R4lPMQuO9DaxUsmPaF70S84y0hxEZZqP68hSspSI48ss0tdCmJ4kUL6MiojSKPSr0ejc4
-	 T/R9TDwLjbHpNsOotCGGc9nDnCQwD7K0S9n3sCy4GlSLI9uJVbmWBqAN5aC8rKThi1V7P
-	 M82Q+qC1MWJ2xWCUTX4Bje/inMIsrUo/yepHtIRvb7ownnHEpprKmnn8eftwBqQkrKUvd
-	 023D6s3vIa8Br72ojGnqTX6PWNpOm3bC/Np4988scJBWmQIwjcIh6ydmrfNCV/+l3mw==
+	t=1796844312;
+	b=iz+BD9WFvW4pVmiSsP154JK1UGlua6haGl1keyLR+mM7JK7vqObMrg1jZAzOCKcanTdH
+	 aPnZElKgoC8xrc4wDwEj8aCjbnZNbeRzUkVMn2XO2Ua0dp/wDddmWcihDCNzN1I8+bQ4X
+	 0RacJMeKOO92EGIodO80R7OO9DNhS1yOYDfXex3hHCr5ETezLQPnz9BnTALvGoug41xtG
+	 b4ff6LwVH7UnXbU8fq+z83xEQY++4XRedDHlSaRsQ44NGzYClqXdxzOWc7z7pMFNC1B9H
+	 vosDz94zpl6t8dF/LSEXYxq2W4K6+SMBDDOhe1/MTSZOrGw0zu38Abz0jGaVKXhIejQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844076;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=zI9g17loengOn3z+P+ZTrgeodajEyHUCLbSJC4jcITo=;
-	b=WbIC7E7t4ABxHev1l3T68GpVNNBANUL51UJ4RTOwnoCP49QdWs/va7a0aXuYCLhMYpQU
-	 /PmpPnh1kPnWeJszwzFiUfQzgcuh1S37p8TPBWF/ksTVcrkoHIXfzBwrBBELRBteR/Dx4
-	 M5sV5+33Wu6nxZOvbeceBS04VBLXz8KWKXM+CKjcJRqg6ZuSPh+0QX6OGDKQrL62AU44T
-	 hKn81LrGw1M9DmdV/WXueltDenmvI1lcwFSt15F6co1u3yi1OlSvROY762SQM6jxC31Wy
-	 ebAYMTHCbBztT5lYtH1fu3dw3vCsqRovL+q2Xt0J0/3kgDkmwEyN3uZ6SYOVUGG2OjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796844312;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=FMTMtdgg9boP7EJ3u4v4vOV0Q8qPIv0721y35nbdR78=;
+	b=P9PkXIJwKcX/WpMtM/MAvHcVY2NzarfynrSHCfeFslmfvxBUVs+MmicFG+6jpZWDjwSa
+	 IqE1pA/ENuOcEp/csUi3Wc6OH+Q1dGyzZRXywRWb4GC9XJ14TkmyKEY/PH826TfW2dzug
+	 72LIPGxyYEwlR8p/HDpb0u9UqSl7428aNBqrOOjH1SNWL7CjH+W8mqXmP7PvVRtwpW/TZ
+	 z7kjgkLicodfLOVBmxC3vv+lNBPRccWn5HI+j3ok2MEP348nlQ58CXr/v+79JC+dN4Kon
+	 CTERrjKcNbhNLEDiXrNRPbqFckcavZbUiOJuWkiJ0aN4oTWc2SFYOLA85V9S91a3EaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wXwJbyT7;
-	arc=none smtp.remote-ip=74.125.224.42
-Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ff0JHgYs;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="hf/qBk3s";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D74A9606A323
-	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 19:21:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D74A9606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD55A606A31D
+	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 19:25:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD55A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wXwJbyT7
-Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-67da564d9f2so1665204d50.1
-        for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 11:21:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ff0JHgYs;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hf/qBk3s
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9I8PQ3513623
+	for <linux-arm-msm@vger.kernel.org>; Wed, 9 Dec 2026 19:25:10 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=FMTMtdgg9boP7EJ3u4v4vOV0Q8qPIv0721y
+	35nbdR78=; b=Ff0JHgYsB1ptGU0n0IGPTttIt2R64k8hpsPHLOBsSoJkAmWV+qs
+	iEfbse1jwri2Lpq8Pqg7I38/OaEPTEiex07IJGXqTnIh9WHvOFDY/TXIJlHLWm8a
+	g9QAD5iEtz0xBFqCA3fxLUitDeEwXG/b288G+m2IFBVnpfmKQMYv61GQpphhhd1F
+	BqWMBbHQXSMFYXoUM0YZXFCqlb6omZpeTGBn+WqGIn6VcCD1Zlk3IAIaHbmySdC1
+	NPX3xE/P6cb2T0o4Ekjx6aL9hhA/QRs7EzXO5bWBfeiWjOujvrUb8swRj8l+WjnX
+	AKpkM+YVodfcTMS/0CMJRRU9+aQtOCqkiag==
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfc0k0a9v-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 19:25:10 +0000 (GMT)
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8e2baaf7599so1589021b3a.2
+        for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 11:25:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796844075; x=1797448875; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796844309; x=1797449109; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zI9g17loengOn3z+P+ZTrgeodajEyHUCLbSJC4jcITo=;
-        b=wXwJbyT7t8Dq49rQiEYqobnsfb5k011096rA/0B0wxTNWHgJRBkT9ZPWcaG01EtJLJ
-         GrpOOtTlNUdxNznCBjqtDT673ETcjDOIra996LkIZPhj/NXXvJxxuieHhcgkrReMdVRI
-         PDyVqXUiz1PGMSJZM6YRmgX/SWSE3Zdwwmubm5UkqsO8JMNVUSSUGrDuQlHObMvfAx4+
-         qb6w8C/drAbutFjoYq5L1mHQH9YGLU7bTWhRAhn3OeFVpChKGH1Cj1l2NhScNL14oHVw
-         1xU1pUn0zykbrPkWoXc8+zR16mC/uFY2uMWS0TyE9Wcz+BXuTa37LCmR91EjwpVvy29/
-         iobg==
+        bh=FMTMtdgg9boP7EJ3u4v4vOV0Q8qPIv0721y35nbdR78=;
+        b=hf/qBk3sSwOiL2/Nre7iAuthXtA5H0VuEhyfE5UcnfCJki/g/CfaJLfSMLoDCvBXjy
+         YsEc4r3r4ADcKZDhe2/FLOCT5EMUPpc4CaLxLbmI7CC9A5LmK1MRWAUrtZoTkaeekpZi
+         orBZBAMMjMHqI12Lzz5CXfTUM4hwDEy5Ujfg+peACtu22obB6/RQ37p9lt8VDA2V9ZXw
+         cnGqxoz5rK1weKwFSoAeYo3H4T9Icid/9NvISu/u4ie5PBR9dfgV4Av8vJ2bfhwemLtQ
+         zG+sHusmsiIlZzBw18MIz0zAikBg7AZ/gCFPJrA9xkzUsWp+zmZxcddb9TQZ3bWxT1EF
+         oSOQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796844075; x=1797448875;
+        d=1e100.net; s=20260707; t=1796844309; x=1797449109;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zI9g17loengOn3z+P+ZTrgeodajEyHUCLbSJC4jcITo=;
-        b=s7aEJNvNUCRhuLfxwT7t4arNrNC94nz6GFeXM62pKxRI9cY4OR818TZAgLJ1F+9USB
-         TFVliYTNUWkD0fMRTL09Do+BryX9K0es3RJZFynbnXfG05agTYhrTja4oSrXMe2CI5br
-         5xzJc0riMyaCExoeec6Nx+AELTco17QJATzjdXfNnrAFQ9cseX9lpf1iLi+AIqaGMcat
-         TeAqUMxvTE6rexHvEQ/hVociWDo4P2kU3tFIYKkZUzyhrEVGUqxkyIvYW8AiEVaPXWZI
-         0ZAj5U3EFvDPbv4oKCc4nEsgSFRxpoSSUL/LHor+5lBHToVcte3f5/S0lNFy2LZD1nPz
-         UmAw==
-X-Forwarded-Encrypted: i=1; AL+hErHvYHgsLIg5+yBfiuJL6YI40A1Lhlbli/I6Ninqd0/OCL4hTagLyLNpPGXe8GQD2KUOmJhM2wuiZZFdyBZB@vger.kernel.org
-X-Gm-Message-State: APuU4Z8RtiTBnDzAnQrviDahNHUT6KakoWkeHm5ajg8CD6HX4/DxxNEN
-	rPmW9RURkH4M0ljfGp9rwHEMx51zAdlk9AE8EBPBq65PZp1+27JHhjVX
-X-Gm-Gg: AZFdTZd6/Wk9xrxKg+xcSkOcgk8PDikYR+MewyKyy8G7XmWPgJnN281ElFoxmCaIUCl
-	X840w/FeGWusWyaYjCVxZL6z0oprzL33OLAOsYR8fZPJnr6ipyScZS+6/4kJUH4DNtVss5IphAT
-	t2wgJ8kpLo3GydeUWAVncByITogt+Yo0IMlecA8TUtkexYBR58Aof9jUjzfE9o1nYI1m+hwhQrR
-	OZNoEVVGJRgrwHprQHIzFVm5Z8SRFouk5d9PEKFsgtk4RLtWqQYOPe1htkOqtcsZhlkk0x75G4d
-	n7bgpSTJEtHfSbF1Y1PlpgJ9hKCVkxRMn6c84ZCqk0ZWknReqoPN5uquWLPtM544bhyZmTP2Twe
-	E/sgR4bGkgJbaWwWdzGpikij2rLwF8+7LREG0sGzHMAoAed5vrBF26NDLSt29Prp3UewEQE7ued
-	gb9V8z7BxJq43psAbbCypEAIDCSJE+cbbFXN0/clo0TFaDkS/i/aWyhUpIBHTgpz3T9w3s+saHc
-	4kl6cgaqvuL93c3mRfVyd4vYAgwZx8sEwDK/+tKZVg+njf4TVBqKs2ZzTIerFF8LMen0QzPmdJs
-	Vq99uf4AgjNSXiGvocQhMJrFB7wP40n8DjGSk0Nrh9OHwciaYjvSMqq6ekW7ANI/Oxn9rrbo23F
-	lI5YlD3tyhxLlnUYanQpjVtpk6sgjN3B8Y4P9A62gW58AmK3tK9aJFBNcYh8=
-X-Received: by 2002:a05:690e:1488:b0:67d:e75f:123e with SMTP id 956f58d0204a3-6802db2be03mr2064768d50.62.1796844074840;
-        Wed, 09 Dec 2026 11:21:14 -0800 (PST)
-Received: from zeppelin-x.sky.internal (dhcp-9-244-177-183.gobrightspeed.net. [9.244.177.183])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802cac6d12sm1714419d50.4.2026.12.09.11.21.13
+        bh=FMTMtdgg9boP7EJ3u4v4vOV0Q8qPIv0721y35nbdR78=;
+        b=ce7NuRdcc7W3uiRo3MJq5UyjyASWkAIhzaiMwCsi+wOc2Kw+d5BJWYVHSONg7OCUCx
+         WR+hB48nMBjA4ywWMWO7AlL2gTNUALKro2mmwYXmh2yolnKVu6nauUnMWUdfSGEERQEn
+         66k4ijZ01nQyts0FWlGj0X8AvwJVnyGVnuVH59IXZRV01cuh1L+bZ8fbGysjSEMTNqL+
+         GincF1doe0hwrl5Z2dmFj4HhVfN6Dr+xmGAKlXLbsG/6NdqiK9LXcle9d8/p4zMUh8CK
+         4CU7wruSemqpBrsGXej9vApq7FUmcpCeYV3vgPhWrrYylLi3GB7p7Le5Le5AOKrs2RXt
+         itww==
+X-Forwarded-Encrypted: i=1; AL+hErFgmkXWhLuy+hCpNXW0iNnZs+5P6WSqhWLgilSD2fEqGOV2h/yt2XkRjkxzJ6uQiMrQbsOJw7BK/lwWsgwl@vger.kernel.org
+X-Gm-Message-State: AB4q+uGxjhBZGiEzJ6GtAFh6CthDAZK1fSOk+6CiAB/40ZZ+fVdpmYiA
+	wSAAkptPx32p6ijxSIqDOcuQkcUPqxLPVDmuM86cSeapEAU2U8nCkcdszml53IgyQwcVNW/JDGq
+	rKor3C7cdOXa4xmMJHzeRn2E/sELmaHVOZGhXDw6N9xfcxRbLrUnkDODPzvCqNeuaLKfa
+X-Gm-Gg: AZFdTZfmq+ALjZ0mh2GMXseKDq1xScnlBxJwhu2kucTJZMvuVfyp4r6YBC9yt/fAgKi
+	eoedWTDZzaJvW4C2N550gML0kGpQDL1ZP3afRnGJAWvow2fyIOK3zK7CcTkxPdVyf903Pg48T10
+	uAd8OfuznuuI5yq1FRWfz5qbjNrPLv70qfFek2yjE/bkDO7/IwPc3/aWP7nTKdb3kzHagLoyIEs
+	hGNMD3v9wZ0MoEIW1je+3F6ZA7hYDi4ijWjWZ/sBRCxcoOAqfB+OCb9cYeXfE3aXefk6/bxOXUd
+	wEtmiX+ZlyzfGtR4QtVix+iq4TErnqagt2NLwFt/eLjeMxCKHYUcSLag8E3VP2UFUUg0QoWL+ie
+	mINpde7km/lk/jRoPR/OrGkQhDnzgy9RxznS5onkLdYhEycXShyGqfSpzcSUCGVHV+uzwEQUIvy
+	xT
+X-Received: by 2002:a17:90b:6cf:b0:3b7:e56e:49b3 with SMTP id 98e67ed59e1d1-3b86f504d87mr3925208a91.25.1796844309446;
+        Wed, 09 Dec 2026 11:25:09 -0800 (PST)
+X-Received: by 2002:a17:90b:6cf:b0:3b7:e56e:49b3 with SMTP id 98e67ed59e1d1-3b86f504d87mr3925165a91.25.1796844308823;
+        Wed, 09 Dec 2026 11:25:08 -0800 (PST)
+Received: from hu-mojha-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d40b83esm483569a91.11.2026.12.09.11.24.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 11:21:14 -0800 (PST)
-From: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
-To: Sudeep Holla <sudeep.holla@kernel.org>,
-	Cristian Marussi <cristian.marussi@arm.com>
-Cc: Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
-	Pragnesh Papaniya <pragnesh.papaniya@oss.qualcomm.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	arm-scmi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org
-Subject: [PATCH RFC] firmware: arm_scmi: quirk: Rate limit PERF_LEVEL_SET fast channel writes on X1E80100
-Date: Wed,  9 Dec 2026 14:21:11 -0500
-Message-ID: <20261209192111.17791-1-felipe.infante.de.castro@gmail.com>
+        Wed, 09 Dec 2026 11:25:08 -0800 (PST)
+From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+To: Sumit Garg <sumit.garg@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Dmitry Baryshkov <lumag@kernel.org>, David Airlie <airlied@gmail.com>,
+        Simona Vetter <simona@ffwll.ch>,
+        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        "Bryan O'Donoghue" <bod@kernel.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Jeff Johnson <jjohnson@kernel.org>,
+        Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: Abel Vesa <abelvesa@kernel.org>, Sean Paul <sean@poorly.run>,
+        Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        freedreno@lists.freedesktop.org, linux-media@vger.kernel.org,
+        netdev@vger.kernel.org, linux-wireless@vger.kernel.org,
+        ath12k@lists.infradead.org, linux-remoteproc@vger.kernel.org,
+        Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Subject: [PATCH v4 0/9] Migrate PAS clients to qcom_mdt_pas_load() and qcom_pas_prepare_and_auth_reset()
+Date: Thu, 10 Dec 2026 00:54:42 +0530
+Message-ID: <20261209192451.2978605-1-mukesh.ojha@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
@@ -103,141 +140,95 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: qP8jxEKmnyVz63V2_zgs7yU2wQ6Hlt3U
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA3MyBTYWx0ZWRfX6Oz3JUZhEFhl
+ 6eQmyiXDATI2hK9/jeVZ+OQNYGLuS89BAzk+1ggGFJc+2yIuNyM8gEfccyYxKsMx8u/FaNvpLH9
+ ZGArjWUjcfQXooUGmqmrQLus2sgTCjM=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA3MyBTYWx0ZWRfX8PhZVYniDWqa
+ 9HYf2u7WjGduT5C3JXw6WT5pNaQz3S7Cqs4EgVaIdoHSIzHfvDBHHoarkp8UF/1kvDyi5cj5AXx
+ hHoKUyhqRPF/Mdz2+MjHb7LHE1MVJaoMwN7BowOxfAFsWOFzvio/5rZxnJrIK4dbfUQ10JHVGpN
+ ACONEvC6XMiXZo81edul8RZEnxRd7mQkjYhlB7BAINXutcY3TR3CxmeA1Xe2s/mDCxemf60g+Ou
+ AQ/c0n6X40+bgRxkfk5m+Uj4pQZDvEKIOzv4pz0k7J7InygSMOOjV/YS61vuVUinET9/oinuLDl
+ lgcSZ6eQFLvhhl4drr8M5a3847Kt7JRHf4FBXcx9HuVzp3qy6Xv6Er61KEQP/wguo20WdMfwNCd
+ f/utolhmGahIm8hJ4p6T9MkOBibCU7KTU0A20QdYuSc2pZ0GmvX9Jpxp+sZOI5KL4pn0lvJVPfi
+ I8KqmTAJtvv5PTPnmKw==
+X-Proofpoint-ORIG-GUID: qP8jxEKmnyVz63V2_zgs7yU2wQ6Hlt3U
+X-Authority-Analysis: v=2.4 cv=LaOpeTfi c=1 sm=1 tr=0 ts=6b19ab16 cx=c_pps
+ a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=HLFs0uR_R7ZgEvxmAyIA:9 a=OpyuDcXvxspvyRM73sMx:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 phishscore=0 clxscore=1015 malwarescore=0 bulkscore=0
+ suspectscore=0 adultscore=0 spamscore=0 priorityscore=1501 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090073
 
-On X1E80100 the firmware drops a PERF_LEVEL_SET written to the fast
-channel shortly after the previous one for the same domain. The domain
-then stays at the level of the earlier request, and since the governor's
-request has not changed nothing is written again until it does. A cluster
-asked for its highest OPP can stay at the lowest one (710400 kHz) for the
-whole of a steady load.
+In preparation to remove qcom_mdt_load() and qcom_pas_auth_and_reset()
+public function, migrate every user to the new PAS context-aware API
+qcom_mdt_pas_load() and qcom_pas_prepare_and_auth_reset().
 
-The firmware reports no rate limit for the performance domains or their
-fast channels, so scmi-cpufreq sets no transition delay and schedutil
-runs with a rate limit of 45us.
+This series migrates every remaining caller of the deprecated APIs
+(qcom_wcnss, adreno zap shader, iris, venus, IPA, ath12k) and then
+removes qcom_mdt_load() and qcom_pas_auth_and_reset() entirely.
 
-Measured on a Microsoft Surface Laptop 7 15" with a pinned probe and a
-trace of scmi_fc_call: of the samples whose last two level requests were
-less than 500us apart, about one in five ran at the lowest OPP although
-the last request was for the highest; at 500 to 1000us it was 2%, and
-above that 2 in 974. With schedutil's rate limit raised by hand, 35 of
-1502 samples were affected at 45us, 1 of 1542 at 500us and 0 of 1322 at
-1000us.
+Requesting the Ack from subsystem owners to get this series merge
+through Bjorn's tree.
 
-Give the PERF_LEVEL_SET fast channel a rate limit of 1000us when the
-firmware reports none, so that scmi-cpufreq passes it on as the
-transition delay. A firmware that starts to report a limit keeps its own
-value.
+Changes in v4:
+ - Addressed Sasiko comments and added new R-b tags.
+ -  Link to v3: https://lore.kernel.org/lkml/20261116162148.2864501-1-mukesh.ojha@oss.qualcomm.com/
 
-The measurements were taken, and the patch and this message written,
-with an AI coding assistant (Claude Fable 5.2).
+Changes in v3:
+ - Added Acked by tag.
+ - Fixed build warning.
+ - Link to v2: https://lore.kernel.org/lkml/20261113185009.157893-1-mukesh.ojha@oss.qualcomm.com/
 
-Link: https://lore.kernel.org/r/20261208040333.303678-1-felipe.infante.de.castro@gmail.com
-Signed-off-by: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
----
+Changes in v2:
+ - Addressed Sasiko comments.
+ - Addressed Alex comment and added 1/9 as new patch in this
+   series and use the  API to other patches.
+ - Commit description change.
+ - Link to v1: https://lore.kernel.org/lkml/20260925155737.4161358-1-mukesh.ojha@oss.qualcomm.com/
 
-Notes:
-    RFC because the value and the scope are guesses from one machine:
-    
-     - 1000us is the smallest value I tried that lost no request (500us
-       still lost 1 in 1542). Qualcomm may know the real minimum interval.
-     - The match is limited to "qcom,x1e80100" because that is the only
-       platform I could measure. X1P42100 and others may need it too.
-    
-    Tested on a Microsoft Surface Laptop 7 15" (X1E80100) with this change on
-    a 7.3.6 distribution kernel: the quirk is reported as enabled at boot,
-    schedutil's rate_limit_us reads 1000 on all three policies with nothing
-    set from userspace, and still does after CPUs 8-11 are taken offline and
-    online. A pinned probe in two 60 second passes found 0 of 2029 samples
-    running at the lowest OPP while a frequency above 1.5 GHz was reported;
-    the same probe found 35 of 1502 on the unpatched kernel.
-    
-    On next-20261209 it is compile-tested only (arm64 defconfig, W=1, with
-    and without CONFIG_ARM_SCMI_QUIRKS); I have not booted linux-next on this
-    laptop.
+Mukesh Ojha (9):
+  firmware: qcom: pas: add qcom_pas_context_init() for pre-allocated
+    context
+  remoteproc: qcom_wcnss: migrate to qcom_mdt_pas_load() and
+    qcom_pas_prepare_and_auth_reset()
+  drm/msm/adreno: migrate zap shader loading to qcom_mdt_pas_load() and
+    qcom_pas_prepare_and_auth_reset()
+  media: iris: migrate firmware loading to qcom_mdt_pas_load() and
+    qcom_pas_prepare_and_auth_reset()
+  media: venus: migrate firmware loading to qcom_mdt_pas_load() and
+    qcom_pas_prepare_and_auth_reset()
+  net: ipa: migrate firmware loading to qcom_mdt_pas_load() and
+    qcom_pas_prepare_and_auth_reset()
+  wifi: ath12k: migrate firmware loading to qcom_mdt_pas_load() and
+    qcom_pas_prepare_and_auth_reset()
+  soc: qcom: mdt_loader: remove qcom_mdt_load()
+  firmware: qcom: pas: remove qcom_pas_auth_and_reset()
 
- drivers/firmware/arm/scmi/perf.c   | 19 +++++++++++++++++++
- drivers/firmware/arm/scmi/quirks.c |  3 +++
- drivers/firmware/arm/scmi/quirks.h |  1 +
- 3 files changed, 23 insertions(+)
+ drivers/firmware/qcom/qcom_pas.c              | 42 +++++++------
+ drivers/firmware/qcom/qcom_pas.h              |  3 -
+ drivers/firmware/qcom/qcom_pas_tee.c          |  6 --
+ drivers/firmware/qcom/qcom_scm.c              |  7 +--
+ drivers/gpu/drm/msm/adreno/adreno_gpu.c       | 22 ++-----
+ drivers/media/platform/qcom/iris/iris_core.h  |  3 +
+ .../media/platform/qcom/iris/iris_firmware.c  |  9 +--
+ drivers/media/platform/qcom/venus/core.h      |  2 +
+ drivers/media/platform/qcom/venus/firmware.c  | 29 ++++-----
+ drivers/net/ipa/ipa_main.c                    | 23 +++----
+ drivers/net/wireless/ath/ath12k/ahb.c         | 23 ++++---
+ drivers/remoteproc/qcom_wcnss.c               | 12 ++--
+ drivers/soc/qcom/mdt_loader.c                 | 63 +++++++------------
+ include/linux/firmware/qcom/qcom_pas.h        |  3 +-
+ include/linux/soc/qcom/mdt_loader.h           | 12 ----
+ 15 files changed, 109 insertions(+), 150 deletions(-)
 
-diff --git a/drivers/firmware/arm/scmi/perf.c b/drivers/firmware/arm/scmi/perf.c
-index 5d8b87573..150bc0865 100644
---- a/drivers/firmware/arm/scmi/perf.c
-+++ b/drivers/firmware/arm/scmi/perf.c
-@@ -23,6 +23,7 @@
- 
- #include "protocols.h"
- #include "notify.h"
-+#include "quirks.h"
- 
- /* Updated only after ALL the mandatory features for that version are merged */
- #define SCMI_PROTOCOL_SUPPORTED_VERSION		0x40000
-@@ -825,6 +826,21 @@ static int scmi_perf_level_limits_notify(const struct scmi_protocol_handle *ph,
- 	return ret;
- }
- 
-+/*
-+ * The firmware drops a PERF_LEVEL_SET written to the fast channel shortly
-+ * after the previous one, and reports no rate limit for the channel. Requests
-+ * less than 500us apart were lost in about one case in five, none at 1000us.
-+ */
-+#define QUIRK_PERF_LEVEL_SET_FC_RATE_LIMIT_US	1000
-+
-+#define QUIRK_PERF_LEVEL_SET_FC_RATE_LIMIT				\
-+	({								\
-+		if (fc[PERF_FC_LEVEL].set_addr &&			\
-+		    !fc[PERF_FC_LEVEL].rate_limit)			\
-+			fc[PERF_FC_LEVEL].rate_limit =			\
-+				QUIRK_PERF_LEVEL_SET_FC_RATE_LIMIT_US;	\
-+	})
-+
- static void scmi_perf_domain_init_fc(const struct scmi_protocol_handle *ph,
- 				     struct perf_dom_info *dom)
- {
-@@ -851,6 +867,9 @@ static void scmi_perf_domain_init_fc(const struct scmi_protocol_handle *ph,
- 					   &fc[PERF_FC_LEVEL].set_db,
- 					   &fc[PERF_FC_LEVEL].rate_limit);
- 
-+	SCMI_QUIRK(perf_level_set_fc_rate_limit,
-+		   QUIRK_PERF_LEVEL_SET_FC_RATE_LIMIT);
-+
- 	if (dom->set_limits)
- 		ph->hops->fastchannel_init(ph, PERF_DESCRIBE_FASTCHANNEL,
- 					   PERF_LIMITS_SET, 8, dom->id,
-diff --git a/drivers/firmware/arm/scmi/quirks.c b/drivers/firmware/arm/scmi/quirks.c
-index f07de6b9b..567c09460 100644
---- a/drivers/firmware/arm/scmi/quirks.c
-+++ b/drivers/firmware/arm/scmi/quirks.c
-@@ -173,6 +173,8 @@ struct scmi_quirk {
- DEFINE_SCMI_QUIRK(clock_rates_triplet_out_of_spec, NULL, NULL, NULL);
- DEFINE_SCMI_QUIRK(perf_level_get_fc_force, "Qualcomm", NULL, "0x20000-");
- DEFINE_SCMI_QUIRK(clock_attributes_latency_missing, "AMLOGIC", NULL, "0x0");
-+DEFINE_SCMI_QUIRK(perf_level_set_fc_rate_limit, "Qualcomm", NULL, "0x20000-",
-+		  "qcom,x1e80100");
- 
- /*
-  * Quirks Pointers Array
-@@ -184,6 +186,7 @@ static struct scmi_quirk *scmi_quirks_table[] = {
- 	__DECLARE_SCMI_QUIRK_ENTRY(clock_rates_triplet_out_of_spec),
- 	__DECLARE_SCMI_QUIRK_ENTRY(perf_level_get_fc_force),
- 	__DECLARE_SCMI_QUIRK_ENTRY(clock_attributes_latency_missing),
-+	__DECLARE_SCMI_QUIRK_ENTRY(perf_level_set_fc_rate_limit),
- 	NULL
- };
- 
-diff --git a/drivers/firmware/arm/scmi/quirks.h b/drivers/firmware/arm/scmi/quirks.h
-index 11b57ffb2..ba6e36fe6 100644
---- a/drivers/firmware/arm/scmi/quirks.h
-+++ b/drivers/firmware/arm/scmi/quirks.h
-@@ -49,5 +49,6 @@ static inline void scmi_quirks_enable(struct device *dev, const char *vend,
- DECLARE_SCMI_QUIRK(clock_rates_triplet_out_of_spec);
- DECLARE_SCMI_QUIRK(perf_level_get_fc_force);
- DECLARE_SCMI_QUIRK(clock_attributes_latency_missing);
-+DECLARE_SCMI_QUIRK(perf_level_set_fc_rate_limit);
- 
- #endif /* _SCMI_QUIRKS_H */
-
-base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
 -- 
 2.56.1
 
