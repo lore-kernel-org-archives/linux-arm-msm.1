@@ -1,85 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796859570;
-	b=iKumzeMOK60bZhC7tD0OkBxAkJR71CvatOZpADMQhO4jViTQoF8QfsDJBqmBAtcdogBc
-	 6y6B8VdgXteVj6aJ5Hk/YI4LBTcIHTbI1Df0NrsAgrg71jRR5aTHEe+rx55qX9drFmG7j
-	 0dJkwsHwmvEyT7h8Wk/PY8gFHhGMLTPVy1Akz+JYURrmfDX8j68G1wAzG+rxDqTpFiwVX
-	 1Ktv7UvD/3av/ScOk8Y1SWHyFkqvBtPUGIVczP2P7seNk8Hgltv/betEdB2tiLAWlTwzv
-	 dI20bNP+T/h75qdnfzUhgmfhUTve58cbCreGAtlzroGaxXMCZ4TVWVFnI48A4w44BMA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796859570;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=JTopFPRE1SjKT5P+fZPLv9JGFdEnsVZq9GtRvNfkKzc=;
-	b=TRf+/z5dLudveudAP/0BqZhJN5BcCyb7HO9ae/S61RO2gnC5TiUS1Wa6s3FRBMUf6emZ
-	 roX/I/qRp8jdc+sT5mzPMPu5hhwoBztzP4Cp3fd6/HUFchdQnE1zNK1QeM3jgYipX10WV
-	 ghzfFAWp2lxQUy37J27kwe4Y+RlYgy3qRbv31DfCCeNyK0zAPcgUxE65Uf6328CSzEv0r
-	 z08lGSuMah26WfrvOm58QR5mjRbMVhxyAREpdXFIGmywlPg7fppBX88CXxrUoZJHfqbz7
-	 TAWE4z8ScVk2+/mJHzqf72KuW6cWzwLQ4q84V7kyXW9BG0vkggxaQHATQm9iVApayWg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sR1ghxxl;
-	arc=none smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796859836;
+	b=ks4hzuJw1DuxwmfxJ6Dk8sHjQcg3tbpm8jm1g4sQ/tNXilBor70zGpLpTG9Bmja7iY+x
+	 xRJfmTr8eBbQF7XOORRVYBEJ9W9K19zVmSTNk/3c2tCnb6xLpOCW2RuXUwMA3nRDNLmUn
+	 KLl7rkedGyJjIa4eRrrbDf4A5ItMhrhGzBeIAZBc1p73ZLVXoNp2/dvYX68UFg7HQYbEK
+	 IRfsHd9UtOMMQSQfjc90d5xc0IjDgtZ/r5iiB9YBSDG6TglRJWqHmGueqlCetHTieoXyT
+	 qHkZPLQ9nMjDXK9RPLZe5XCDQfZfUM243LKAEYML4Q1DZu1iegC2S6pfXE397bDGeiA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796859836;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=XHlL4EENKt8nSb48sUwYU8EXPBNKUGoB9vcNmfhRPqs=;
+	b=w5ByucXmHknSz729M5ECpBqm/yF0zaRCcJyOhWZg+dB74gJ2Rf1447vjmPMVIu+eVQ+k
+	 /g40Y6HTsqD7tEwHj04EEI3rLo9w6/sjOM0cIGTpGCJSrpJBrzvAlLxm/AfkLMsYrBYyz
+	 wMSNuACMycWlxByjWPONbusYL2VRxbYOcLN0rM1xlwYqteTK68wjNgKAKfEjAtNfzr1ww
+	 et77FB2gdcA/UXKcueT0+4K5ueo2uscT/+wPCAzVpJl1uOCuUfL4YxNBHS6yl1ez8VlAC
+	 hMbNe6xHveL9v4HtPPd8lYkyYHJEkzhckb04q+zMtYdNFjh8JKovUC+CequSBF8/3OA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aMxtP6o+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 836DA606A31A;
+	Wed,  9 Dec 2026 23:43:56 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aMxtP6o+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796859836;
+	b=qgzSwoESS1DAQ/QIxoAhy4XI8HGlyqwpR+bQa2V2xcilc7v3AR+TBQJmcEhto9GqeOav
+	 3Euao5LvleCMu5YOIQCswx7pSvcAr+NOxGg8CbFyllEbHjvHzMYkORchEQa6QbdUyXSDE
+	 BJ1BhiS000UUAhW8hlEiLvQhjUGjzyh+8Nth9oDYDZqYr1MUNs/mo5/4UincZKZwnLIhD
+	 RJteTiBoaGPEoVXoLTMPaByzA21AX55m94PF32LGw0z9AXAWW1K/esXvtLKjN6nRhv30Z
+	 rFMdMIfxZczM7Lxbn+A9RYtVLH/p8Cn3fa7Zb88BxwKBUQFTJWindcDLaO5ZXq8yBZQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796859836;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=XHlL4EENKt8nSb48sUwYU8EXPBNKUGoB9vcNmfhRPqs=;
+	b=eFHMLPxwthS5STP52xAwIRVMoApQJGmwd0UJOA5peZO4E5R0js4ZKciRWbuIG5tqzNdV
+	 I6+LsCt5z8E54rPi6rv7CHYqxI8c1AsSJeDYBD3gVJ0lyBhKxoJ5xqo8+zxFL3qbFzImp
+	 5wJ2g/FVL4VgZU8XL8Xmz4DD46h1eEOUIIMUNoJrP74m6cTOiCo9hxc0qw5ab+gRDSQpW
+	 T5B4KuTvt+H+J6bcgVnqrsftTK5zLs4fIEGNlUF127ATZe4GsRKyDUajREEKevV+pLwWz
+	 gSbApQptbz7vzss7U8JS3ozuTyEE8+lMXz2j2AI5VFpANKXhq1BgTTsctI088d7e2XA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 044FC606A323
-	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 23:39:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 044FC606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sR1ghxxl
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-5593a1c6c2cso1170551cf.1
-        for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 15:39:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796859569; x=1797464369; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=JTopFPRE1SjKT5P+fZPLv9JGFdEnsVZq9GtRvNfkKzc=;
-        b=sR1ghxxlHCheR0/r7dHvBW9qTkrBxfFgSjcIyyQ46F4SK+cjVjikyf9/rSLE8Ut957
-         43RDc/T51bgFHeHfCN08M6evxHzB0VHEdIbKh1QSxqXRqYU+u1miTvZfzMBS01xGlGue
-         /8+XRrrL+bSxuAlMGVf3Bay0Hq1/ZqbzkZIdhHECPJuFAKM76/7M33DErFw+/rZldA4f
-         gtksupg1s3wlMU1syLKmKIKpqxiYmT7GTriaDJZ7AOqlQzgEzgTBQBakdSVQv2eU/aKL
-         +F1Fm9yF+alu+8moFTwrG0QXJEy5+yoIp0yp+JSMLwBevDPk9YtYFUc9dbGI/4UZBNBz
-         +Law==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796859569; x=1797464369;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=JTopFPRE1SjKT5P+fZPLv9JGFdEnsVZq9GtRvNfkKzc=;
-        b=kEa7aNF7Q3mekZ5/jPKZUzOeWWXHAGBrs7GrbR3Z+H4fh1lcyUASXwRyIb5IjEKVfj
-         4amvLMyNueZuzfrWhona2nz+afrvoE2x2kwss8DpaaarLfeqmNSGeezN2ZxdSwd+33UY
-         T6EZBmnGqf8KWtNarGLjz4GBH+CGOxTSTZykPwu5IfFzeSruoETDaxjnc+3DPskIi6Wj
-         ux/yMcwLNAvtMnXUNaz97EvFQd30GrcwPtxbJeHQcd6tfqrY+LdYlGKTnj7Dac08kp3k
-         vZmRdIMdgUbi31iV9I9kc9lsgCgJrg3SLjS8rKHQmsHSJzKzOs7fDZ4K8YMNX5xETaY2
-         uxRg==
-X-Gm-Message-State: AB4q+uE3mJYQI+mnp+WhauDJw1D3wte7iRHB3fnWlBUAYnxn6QWPJ1EY
-	rr9ups0ZEVK1XuH2NfC/OQYvh5CZoz/9qbu1PCSYak3pr1vwIkW2kFZK
-X-Gm-Gg: AZFdTZdEs0g1HYhmx9ISQuwS41G2bBkyJ+iqvmE9n1olkbsi8tWZahqLEo6UGONAsNb
-	Cq4P2mmN+XR+PSkFSN9XGbgW0DgO3GyCmwOn+KllxT3XEFX8cWResxJnRwe8yyA1twbMOBqMh3D
-	SWdmph9ALkd+64cdLJ3o1mQXM7vJzCrSDS9I6VS5kYzrm22NM4BSjkchS3OHHMCdLQnZltZlLx/
-	g2sw/ictfIsm/DsMMmHnKb8N7B78zbbbKNrN97BniGg/XUWfQLtL1FNYO09OF8QlwnNvsuPK+3q
-	84z3NwwMSE8/yk0QyL2z9yWaZPEeGmm58H3Gh2e0WKZerOEp5VeaE40x648/Oj0s6ZwFQnBFPlK
-	L1l1EaZD5UqktypfLwqt434O+6a+Ca6YKE9VTsC4gmBfpU6QrGsLnqe9ndvvRmosGT6KoV5t3EY
-	5faKy13C1+pqAardDR6nb56U3Tz3d+Ilri+BVw34qa6DmT+xd9x7C5zwRY3SAVuzOV2DEsq3G+b
-	FmhXBHv4mvoX6as1+8X8Z2NJw01yqgr4GRmnb62ZMX80k6cAFyvjEz7XoWxZy4E2LKk5RrySN3C
-	uMW9ljfF9nP5rPl6VF4r907meMZ9K2L52wWXnTpwUeFHyd4bHvnpxPY8vOVihLolWw==
-X-Received: by 2002:a05:6214:1d2e:b0:921:ded4:98ed with SMTP id 6a1803df08f44-923c34321a7mr91151446d6.0.1796859568818;
-        Wed, 09 Dec 2026 15:39:28 -0800 (PST)
-Received: from [192.168.50.231] ([142.255.23.46])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c315c381sm29094246d6.25.2026.12.09.15.39.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 15:39:28 -0800 (PST)
-From: Connor Abbott <cwabbott0@gmail.com>
-Date: Wed, 09 Dec 2026 18:39:26 -0500
-Subject: [PATCH] drm/msm/a6xx: Create preemption counter record
+	by smtp.kernel.org (Postfix) with ESMTPS id 44B5D1F00A04;
+	Wed,  9 Dec 2026 23:43:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796859836;
+	bh=XHlL4EENKt8nSb48sUwYU8EXPBNKUGoB9vcNmfhRPqs=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=aMxtP6o+WC8YOfL0EdlZSvIEKY1WNJgmER2kwbSRcuWJh/Uj/JkTxoj/ZuEibbb69
+	 iUDeyLD98m1iluyCHsVveK5K42xMK9UXd1E4OsCDPC2rgz2/QiKlEYXBlN58KGt9ZG
+	 rFyr79tPlh8l2ott23mdS/tWCNZ03H9eMlR9OTELXNyhvuZ/+QN6+CfwsxLmYMulyl
+	 fmXN4BHz7huCXuC7g5+f58EejR8TfxRbvLTrPkXPcFpWcVNeGW4umpjsQQA4taYAi2
+	 nNuaJZ1qJgpVdSxs0P/fd32r7PVmWolAYuM4nP3Yhff+sT9NCcVP3yDLqB04tpcJys
+	 5qYOCO4JMk//Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9DCBC51C74;
+	Wed,  9 Dec 2026 23:43:54 +0000 (UTC)
+From: Aaron Kling via B4 Relay <devnull+webgeek1234.gmail.com@kernel.org>
+Date: Wed, 09 Dec 2026 17:43:38 -0600
+Subject: [PATCH v2] arm64: dts: qcom: sm8750: add cpu OPP table with DDR
+ and LLCC bandwidths
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -90,144 +84,333 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-drm-msm-preempt-counter-v1-1-105307c82aea@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2MywqAIBAAfyX23IIJPexXooPWWnvQYq0Ion9PO
- g7DzAOJhClBXzwgdHHiLWaoygKm1caFkOfMoJVuKq0MzhIwpIC7EIX9wGk740GCnVHW+bp1xjv
- Idfae7/88jO/7AdCxVzBpAAAA
-X-Change-ID: 20261209-drm-msm-preempt-counter-890abf57b9fb
-To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
- Konrad Dybcio <konradybcio@kernel.org>, 
- Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Sharat Masetty <smasetty@codeaurora.org>, 
- Antonino Maniscalco <antomani103@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- Connor Abbott <cwabbott0@gmail.com>
+Message-Id: <20261209-sm8750-ddr-bw-scaling-v2-1-809197124146@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNSwrDIBRFtxLeuK+owUQ76j5KBsaoeZAfWtKW4
+ N5rs4EOz4F77gHJRXIJbtUB0e2UaF0KiEsFdjRLcEhDYRBMNKxhEtOsWslwGCL2L0zWTLQE1LY
+ WvaobZnoFZbtF5+l9dh9d4ZHSc42f82bnP/uvuHPk6GvtNVdWS9Pew2xoutp1hi7n/AWNUqxlu
+ gAAAA==
+X-Change-ID: 20260605-sm8750-ddr-bw-scaling-9c32b8360ab8
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Aaron Kling <webgeek1234@gmail.com>
 X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796859834; l=9307;
+ i=webgeek1234@gmail.com; s=20250217; h=from:subject:message-id;
+ bh=F8dNDXXflQzY1x6zpck/nKxklJDeucNrJo0UNPV+3ZY=;
+ b=shzdb/1F7i2eU19BDWZp36bDArmeJzffjZ/HRxr7gLL9oi4KVHY1fQdVwMRfjGsX5KafE3lzU
+ W7ZyH1gFoGzANsa1z/gD7trrh9NKonkX8w7QmvFs052UZd0kyV/9pbH
+X-Developer-Key: i=webgeek1234@gmail.com; a=ed25519;
+ pk=TQwd6q26txw7bkK7B8qtI/kcAohZc7bHHGSD7domdrU=
+X-Endpoint-Received: by B4 Relay for webgeek1234@gmail.com/20250217 with
+ auth_id=342
+X-Original-From: Aaron Kling <webgeek1234@gmail.com>
+Reply-To: webgeek1234@gmail.com
+Content-Transfer-Encoding: 7bit
 
-When we initially brought up preemption, we thought we could skip this
-because we disabled save/restore of performance counters. However it
-turns out that the counter record is also used to save/restore
-RBBM_PIPESTAT_* counters, and these do need to be saved/restored. Create
-the extra preemption record and set its address in CP_SET_PSEUDO_REG.
-This fixes save/restore of RBBM_PIPESTAT_* on preemption.
+From: Aaron Kling <webgeek1234@gmail.com>
 
-Fixes: e7ae83da4a28 ("drm/msm/a6xx: Implement preemption for a7xx targets")
-Signed-off-by: Connor Abbott <cwabbott0@gmail.com>
+Add the OPP tables for each CPU cluster (cpu0-1-2-3-4-5 & cpu6-7) to
+permit scaling the Last Level Cache Controller (LLCC) and DDR frequency
+by aggregating bandwidth requests of all CPU core with reference to the
+current OPP they are configured in by the hardware.
+
+The effect is proper caches & DDR frequency scaling when CPU cores
+change frequency.
+
+The OPP tables were built using the downstream memlat ddr & llcc tables
+for each cluster types with the actual cpufreq LUT tables from running a
+CQ8725S device.
+
+Also add the interconnect entry for each cpu, with 2 different paths:
+- CPU to Last Level Cache Controller (LLCC)
+- Last Level Cache Controller (LLCC) to DDR
+
+Signed-off-by: Aaron Kling <webgeek1234@gmail.com>
 ---
- drivers/gpu/drm/msm/adreno/a6xx_gpu.c     |  7 ++++---
- drivers/gpu/drm/msm/adreno/a6xx_gpu.h     |  3 +++
- drivers/gpu/drm/msm/adreno/a6xx_preempt.c | 11 +++++++++--
- drivers/gpu/drm/msm/adreno/a8xx_preempt.c |  6 ++++++
- 4 files changed, 22 insertions(+), 5 deletions(-)
+Changes in v2:
+- Rebase on current linux-next
+- Link to v1: https://lore.kernel.org/r/20260605-sm8750-ddr-bw-scaling-v1-1-f39f918c95a7@gmail.com
+---
+ arch/arm64/boot/dts/qcom/sm8750.dtsi | 200 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 200 insertions(+)
 
-diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gpu.c b/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
-index 4f047e260621..04e3626d5749 100644
---- a/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
-+++ b/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
-@@ -466,9 +466,10 @@ void a6xx_emit_set_pseudo_reg(struct msm_ringbuffer *ring,
- 	OUT_RING(ring, 0);
+diff --git a/arch/arm64/boot/dts/qcom/sm8750.dtsi b/arch/arm64/boot/dts/qcom/sm8750.dtsi
+index ee2f4659be2f4..4da52b055594c 100644
+--- a/arch/arm64/boot/dts/qcom/sm8750.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm8750.dtsi
+@@ -45,6 +45,11 @@ cpu0: cpu@0 {
+ 			next-level-cache = <&l2_0>;
+ 			power-domains = <&cpu_pd0>, <&scmi_dvfs 0>;
+ 			power-domain-names = "psci", "perf";
++			operating-points-v2 = <&cpu0_opp_table>;
++			interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++					 &gem_noc SLAVE_LLCC QCOM_ICC_TAG_ACTIVE_ONLY>,
++					<&mc_virt MASTER_LLCC QCOM_ICC_TAG_ACTIVE_ONLY
++					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ACTIVE_ONLY>;
+ 			#cooling-cells = <2>;
  
- 	OUT_RING(ring, COUNTER);
--	/* seems OK to set to 0 to disable it */
--	OUT_RING(ring, 0);
--	OUT_RING(ring, 0);
-+	OUT_RING(ring, lower_32_bits(
-+		a6xx_gpu->preempt_counter_iova[ring->id]));
-+	OUT_RING(ring, upper_32_bits(
-+		a6xx_gpu->preempt_counter_iova[ring->id]));
+ 			l2_0: l2-cache {
+@@ -62,6 +67,11 @@ cpu1: cpu@100 {
+ 			next-level-cache = <&l2_0>;
+ 			power-domains = <&cpu_pd1>, <&scmi_dvfs 0>;
+ 			power-domain-names = "psci", "perf";
++			operating-points-v2 = <&cpu0_opp_table>;
++			interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++					 &gem_noc SLAVE_LLCC QCOM_ICC_TAG_ACTIVE_ONLY>,
++					<&mc_virt MASTER_LLCC QCOM_ICC_TAG_ACTIVE_ONLY
++					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ACTIVE_ONLY>;
+ 			#cooling-cells = <2>;
+ 		};
  
- 	/* Emit postamble to clear perfcounters */
- 	preempt_postamble = a6xx_gpu->preempt_postamble_iova;
-diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gpu.h b/drivers/gpu/drm/msm/adreno/a6xx_gpu.h
-index 2ab8e29ca781..e5948e261b90 100644
---- a/drivers/gpu/drm/msm/adreno/a6xx_gpu.h
-+++ b/drivers/gpu/drm/msm/adreno/a6xx_gpu.h
-@@ -89,6 +89,7 @@ struct a6xx_gpu {
- 	struct drm_gem_object *preempt_bo[MSM_GPU_MAX_RINGS];
- 	void *preempt[MSM_GPU_MAX_RINGS];
- 	uint64_t preempt_iova[MSM_GPU_MAX_RINGS];
-+	uint64_t preempt_counter_iova[MSM_GPU_MAX_RINGS];
- 	struct drm_gem_object *preempt_smmu_bo[MSM_GPU_MAX_RINGS];
- 	void *preempt_smmu[MSM_GPU_MAX_RINGS];
- 	uint64_t preempt_smmu_iova[MSM_GPU_MAX_RINGS];
-@@ -215,6 +216,8 @@ struct a6xx_preempt_record {
+@@ -73,6 +83,11 @@ cpu2: cpu@200 {
+ 			next-level-cache = <&l2_0>;
+ 			power-domains = <&cpu_pd2>, <&scmi_dvfs 0>;
+ 			power-domain-names = "psci", "perf";
++			operating-points-v2 = <&cpu0_opp_table>;
++			interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++					 &gem_noc SLAVE_LLCC QCOM_ICC_TAG_ACTIVE_ONLY>,
++					<&mc_virt MASTER_LLCC QCOM_ICC_TAG_ACTIVE_ONLY
++					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ACTIVE_ONLY>;
+ 			#cooling-cells = <2>;
+ 		};
  
- #define PREEMPT_SMMU_INFO_SIZE 4096
+@@ -84,6 +99,11 @@ cpu3: cpu@300 {
+ 			next-level-cache = <&l2_0>;
+ 			power-domains = <&cpu_pd3>, <&scmi_dvfs 0>;
+ 			power-domain-names = "psci", "perf";
++			operating-points-v2 = <&cpu0_opp_table>;
++			interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++					 &gem_noc SLAVE_LLCC QCOM_ICC_TAG_ACTIVE_ONLY>,
++					<&mc_virt MASTER_LLCC QCOM_ICC_TAG_ACTIVE_ONLY
++					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ACTIVE_ONLY>;
+ 			#cooling-cells = <2>;
+ 		};
  
-+#define PREEMPT_COUNTER_SIZE 4096
+@@ -95,6 +115,11 @@ cpu4: cpu@400 {
+ 			next-level-cache = <&l2_0>;
+ 			power-domains = <&cpu_pd4>, <&scmi_dvfs 0>;
+ 			power-domain-names = "psci", "perf";
++			operating-points-v2 = <&cpu0_opp_table>;
++			interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++					 &gem_noc SLAVE_LLCC QCOM_ICC_TAG_ACTIVE_ONLY>,
++					<&mc_virt MASTER_LLCC QCOM_ICC_TAG_ACTIVE_ONLY
++					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ACTIVE_ONLY>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -106,6 +131,11 @@ cpu5: cpu@500 {
+ 			next-level-cache = <&l2_0>;
+ 			power-domains = <&cpu_pd5>, <&scmi_dvfs 0>;
+ 			power-domain-names = "psci", "perf";
++			operating-points-v2 = <&cpu0_opp_table>;
++			interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++					 &gem_noc SLAVE_LLCC QCOM_ICC_TAG_ACTIVE_ONLY>,
++					<&mc_virt MASTER_LLCC QCOM_ICC_TAG_ACTIVE_ONLY
++					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ACTIVE_ONLY>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -117,6 +147,11 @@ cpu6: cpu@10000 {
+ 			next-level-cache = <&l2_1>;
+ 			power-domains = <&cpu_pd6>, <&scmi_dvfs 1>;
+ 			power-domain-names = "psci", "perf";
++			operating-points-v2 = <&cpu6_opp_table>;
++			interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++					 &gem_noc SLAVE_LLCC QCOM_ICC_TAG_ACTIVE_ONLY>,
++					<&mc_virt MASTER_LLCC QCOM_ICC_TAG_ACTIVE_ONLY
++					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ACTIVE_ONLY>;
+ 			#cooling-cells = <2>;
+ 
+ 			l2_1: l2-cache {
+@@ -134,6 +169,11 @@ cpu7: cpu@10100 {
+ 			next-level-cache = <&l2_1>;
+ 			power-domains = <&cpu_pd7>, <&scmi_dvfs 1>;
+ 			power-domain-names = "psci", "perf";
++			operating-points-v2 = <&cpu6_opp_table>;
++			interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++					 &gem_noc SLAVE_LLCC QCOM_ICC_TAG_ACTIVE_ONLY>,
++					<&mc_virt MASTER_LLCC QCOM_ICC_TAG_ACTIVE_ONLY
++					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ACTIVE_ONLY>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -257,6 +297,166 @@ memory@a0000000 {
+ 		reg = <0x0 0xa0000000 0x0 0x0>;
+ 	};
+ 
++	cpu0_opp_table: opp-table-cpu0 {
++		compatible = "operating-points-v2";
++		opp-shared;
 +
- #define PREEMPT_RECORD_SIZE(adreno_gpu) \
- 	((adreno_gpu->info->preempt_record_size) == 0 ? \
- 	 4192 * SZ_1K : (adreno_gpu->info->preempt_record_size))
-diff --git a/drivers/gpu/drm/msm/adreno/a6xx_preempt.c b/drivers/gpu/drm/msm/adreno/a6xx_preempt.c
-index df8d4f3e8d4c..e1b528a0e1ac 100644
---- a/drivers/gpu/drm/msm/adreno/a6xx_preempt.c
-+++ b/drivers/gpu/drm/msm/adreno/a6xx_preempt.c
-@@ -265,6 +265,12 @@ void a6xx_preempt_trigger(struct msm_gpu *gpu)
- 	/* Set the keepalive bit to keep the GPU ON until preemption is complete */
- 	a6xx_preempt_keepalive_vote(gpu, true);
- 
-+	/*
-+	 * We do not need to write CP_CONTEXT_SWITCH_COUNTER_SAVE_RESTORE_ADDR
-+	 * here because the CP firmware stores the address of the counter
-+	 * record in the main preemption record and looks it up from there.
-+	 */
++		opp-384000000 {
++			opp-hz = /bits/ 64 <384000000>;
++			opp-peak-kBps = <(547000 * 16) (350000 * 4)>;
++		};
 +
- 	a6xx_fenced_write(a6xx_gpu,
- 		REG_A6XX_CP_CONTEXT_SWITCH_SMMU_INFO, a6xx_gpu->preempt_smmu_iova[ring->id],
- 		BIT(1), true);
-@@ -306,18 +312,19 @@ static int preempt_init_ring(struct a6xx_gpu *a6xx_gpu,
- 	int asid;
- 
- 	ptr = msm_gem_kernel_new(gpu->dev,
--		PREEMPT_RECORD_SIZE(adreno_gpu),
-+		PREEMPT_RECORD_SIZE(adreno_gpu) + PREEMPT_COUNTER_SIZE,
- 		MSM_BO_WC | MSM_BO_MAP_PRIV, gpu->vm, &bo, &iova);
- 
- 	if (IS_ERR(ptr))
- 		return PTR_ERR(ptr);
- 
--	memset(ptr, 0, PREEMPT_RECORD_SIZE(adreno_gpu));
-+	memset(ptr, 0, PREEMPT_RECORD_SIZE(adreno_gpu) + PREEMPT_COUNTER_SIZE);
- 
- 	msm_gem_object_set_name(bo, "preempt_record ring%d", ring->id);
- 
- 	a6xx_gpu->preempt_bo[ring->id] = bo;
- 	a6xx_gpu->preempt_iova[ring->id] = iova;
-+	a6xx_gpu->preempt_counter_iova[ring->id] = iova + PREEMPT_RECORD_SIZE(adreno_gpu);
- 	a6xx_gpu->preempt[ring->id] = ptr;
- 
- 	ptr = msm_gem_kernel_new(gpu->dev,
-diff --git a/drivers/gpu/drm/msm/adreno/a8xx_preempt.c b/drivers/gpu/drm/msm/adreno/a8xx_preempt.c
-index 0e0503ed54a1..84a673765454 100644
---- a/drivers/gpu/drm/msm/adreno/a8xx_preempt.c
-+++ b/drivers/gpu/drm/msm/adreno/a8xx_preempt.c
-@@ -233,6 +233,12 @@ void a8xx_preempt_trigger(struct msm_gpu *gpu)
- 	/* Set the keepalive bit to keep the GPU ON until preemption is complete */
- 	a8xx_preempt_keepalive_vote(gpu, true);
- 
-+	/*
-+	 * We do not need to write CP_CONTEXT_SWITCH_COUNTER_SAVE_RESTORE_ADDR
-+	 * here because the CP firmware stores the address of the counter
-+	 * record in the main preemption record and looks it up from there.
-+	 */
++		opp-556800000 {
++			opp-hz = /bits/ 64 <556800000>;
++			opp-peak-kBps = <(547000 * 16) (350000 * 4)>;
++		};
 +
- 	a6xx_fenced_write(a6xx_gpu,
- 		REG_A8XX_CP_CONTEXT_SWITCH_SMMU_INFO, a6xx_gpu->preempt_smmu_iova[ring->id],
- 		BIT(1), true);
++		opp-748800000 {
++			opp-hz = /bits/ 64 <748800000>;
++			opp-peak-kBps = <(547000 * 16) (350000 * 4)>;
++		};
++
++		opp-960000000 {
++			opp-hz = /bits/ 64 <960000000>;
++			opp-peak-kBps = <(1353000 * 16) (350000 * 4)>;
++		};
++
++		opp-1152000000 {
++			opp-hz = /bits/ 64 <1152000000>;
++			opp-peak-kBps = <(1353000 * 16) (350000 * 4)>;
++		};
++
++		opp-1363200000 {
++			opp-hz = /bits/ 64 <1363200000>;
++			opp-peak-kBps = <(1555000 * 16) (350000 * 4)>;
++		};
++
++		opp-1555200000 {
++			opp-hz = /bits/ 64 <1555200000>;
++			opp-peak-kBps = <(1555000 * 16) (350000 * 4)>;
++		};
++
++		opp-1785600000 {
++			opp-hz = /bits/ 64 <1785600000>;
++			opp-peak-kBps = <(2092000 * 16) (533000 * 4)>;
++		};
++
++		opp-1996800000 {
++			opp-hz = /bits/ 64 <1996800000>;
++			opp-peak-kBps = <(2092000 * 16) (533000 * 4)>;
++		};
++
++		opp-2227200000 {
++			opp-hz = /bits/ 64 <2227200000>;
++			opp-peak-kBps = <(2092000 * 16) (533000 * 4)>;
++		};
++
++		opp-2400000000 {
++			opp-hz = /bits/ 64 <2400000000>;
++			opp-peak-kBps = <(2092000 * 16) (533000 * 4)>;
++		};
++
++		opp-2745600000 {
++			opp-hz = /bits/ 64 <2745600000>;
++			opp-peak-kBps = <(3187000 * 16) (806000 * 4)>;
++		};
++
++		opp-2918400000 {
++			opp-hz = /bits/ 64 <2918400000>;
++			opp-peak-kBps = <(3187000 * 16) (806000 * 4)>;
++		};
++
++		opp-3072000000 {
++			opp-hz = /bits/ 64 <3072000000>;
++			opp-peak-kBps = <(3686000 * 16) (933000 * 4)>;
++		};
++
++		opp-3321600000 {
++			opp-hz = /bits/ 64 <3321600000>;
++			opp-peak-kBps = <(3686000 * 16) (933000 * 4)>;
++		};
++
++		opp-3532800000 {
++			opp-hz = /bits/ 64 <3532800000>;
++			opp-peak-kBps = <(3686000 * 16) (933000 * 4)>;
++		};
++	};
++
++	cpu6_opp_table: opp-table-cpu6 {
++		compatible = "operating-points-v2";
++		opp-shared;
++
++		opp-1017600000 {
++			opp-hz = /bits/ 64 <1017600000>;
++			opp-peak-kBps = <(1353000 * 16) (350000 * 4)>;
++		};
++
++		opp-1209600000 {
++			opp-hz = /bits/ 64 <1209600000>;
++			opp-peak-kBps = <(1353000 * 16) (350000 * 4)>;
++		};
++
++		opp-1401600000 {
++			opp-hz = /bits/ 64 <1401600000>;
++			opp-peak-kBps = <(1353000 * 16) (350000 * 4)>;
++		};
++
++		opp-1689600000 {
++			opp-hz = /bits/ 64 <1689600000>;
++			opp-peak-kBps = <(2092000 * 16) (533000 * 4)>;
++		};
++
++		opp-1958400000 {
++			opp-hz = /bits/ 64 <1958400000>;
++			opp-peak-kBps = <(2092000 * 16) (533000 * 4)>;
++		};
++
++		opp-2246400000 {
++			opp-hz = /bits/ 64 <2246400000>;
++			opp-peak-kBps = <(3187000 * 16) (806000 * 4)>;
++		};
++
++		opp-2438400000 {
++			opp-hz = /bits/ 64 <2438400000>;
++			opp-peak-kBps = <(3187000 * 16) (806000 * 4)>;
++		};
++
++		opp-2649600000 {
++			opp-hz = /bits/ 64 <2649600000>;
++			opp-peak-kBps = <(3187000 * 16) (806000 * 4)>;
++		};
++
++		opp-2841600000 {
++			opp-hz = /bits/ 64 <2841600000>;
++			opp-peak-kBps = <(3686000 * 16) (933000 * 4)>;
++		};
++
++		opp-3072000000 {
++			opp-hz = /bits/ 64 <3072000000>;
++			opp-peak-kBps = <(3686000 * 16) (933000 * 4)>;
++		};
++
++		opp-3283200000 {
++			opp-hz = /bits/ 64 <3283200000>;
++			opp-peak-kBps = <(3686000 * 16) (933000 * 4)>;
++		};
++
++		opp-3513600000 {
++			opp-hz = /bits/ 64 <3513600000>;
++			opp-peak-kBps = <(4224000 * 16) (1066000 * 4)>;
++		};
++
++		opp-3801600000 {
++			opp-hz = /bits/ 64 <3801600000>;
++			opp-peak-kBps = <(4224000 * 16) (1066000 * 4)>;
++		};
++
++		opp-4089600000 {
++			opp-hz = /bits/ 64 <4089600000>;
++			opp-peak-kBps = <(4224000 * 16) (1066000 * 4)>;
++		};
++	};
++
+ 	pmu {
+ 		compatible = "arm,armv8-pmuv3";
+ 		interrupts = <GIC_PPI 7 IRQ_TYPE_LEVEL_LOW>;
 
 ---
-base-commit: 0cb45615a9892463d37b19853e44cdac5ae4fd20
-change-id: 20261209-drm-msm-preempt-counter-890abf57b9fb
+base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
+change-id: 20260605-sm8750-ddr-bw-scaling-9c32b8360ab8
 
 Best regards,
 -- 
-Connor Abbott <cwabbott0@gmail.com>
+Aaron Kling <webgeek1234@gmail.com>
+
 
