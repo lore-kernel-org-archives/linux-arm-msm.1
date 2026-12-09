@@ -1,79 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796840154;
-	b=C6QgOKeXLi0NKzIcGgLqsfpFNtCsIiyEBFek0rlMrzIulfjpJpRWfHS8DhN0OaeiG3Qr
-	 Hbf/ntusBVJhfIgzm/wUo6y+8HqCYBssQKyWhmzGSI+lN3+cw9/2UomCLrsGb9Cbycv1S
-	 oHfI529DQXMvBJ7NO+9LzVKtW8w7O76Fa6YRgu5GxGtclUliAwt2k4nxpUIN+sOSKSiDa
-	 Wlc7LJn+TAOqVPuv686KoongtZT0B5Etf7pdYA3AXbVCHBdCZ08ITErhmelAwQw698f/I
-	 lDOLoOZmzZ00Ashccu4YjNWUz7ASufwBNR6UHfSiWrecCvXyomWRyz3O9lwUf0tak8Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796840154;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BsVs47/HoOwqcTDbeuu9IFYwCoeNpIZ4f6cx4glf6Co=;
-	b=Y8Sc4wfgcgnJuznh2kILYK8XOsFxRHmdohTJr3qmIiso8Z6Yxz4EsW7u+ARcjSFXaMJC
-	 N1kY/pge6i8S8ACSHa389KfrJYAuOsciVeMGqaZbk6+ZXlsUK1mlxBm92DL4mM0IRHaSW
-	 CEXlwlY5SvajBZ3qlrZyGfCc+QNnu/WCUbwPfnxb7s33dBh+KolzKCG3bqZ14O/ah9fpz
-	 R+dpkr3yIYK+H+3PsqGbiJCe0RJ94u4+EKUkl0fUzrRTza6h3NmE/QKDF27ckkJfLgXvI
-	 oOPNMOiPKrPTuWTi0k+v4N8CFr/PrsPFiSspCILTvOQm+3QkW+nif8Y7kvMBqtMSOcg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a/VnHbDY";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59FE2606A323;
-	Wed,  9 Dec 2026 18:15:54 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/VnHbDY
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796840154;
-	b=XxLa+2VqAwqK8CTqeMOEZ8s9DirjWk0CDA98W7QUg9YB8dy7ucm11hGxjw6/ecyaXUQ9
-	 ehpzLp6PLjxkq+2pcAlJqOpZ8vhynIchczvzsoQIbukDBqhigsrM4HDTAagXldABMCnMK
-	 jQ7ZVbEbhnygHxSdOoXTevkFNZ0wGfPHMl0aSsT3uj5wZp/+qTTaUC2lQPZe+sFmPCRdT
-	 gLo5//ofjn0rQwJysI3l0LbCRan45Z24MmlUJDXfyQJ7vzVib70gehTk1+3pB2QCGKDrQ
-	 eyNw4vVcsPFukW8Wk4PHlR95efy7qVE5vhXNV5HLUHTbvws9EEDwol8HwGymZX4l1uQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796840154;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BsVs47/HoOwqcTDbeuu9IFYwCoeNpIZ4f6cx4glf6Co=;
-	b=fh/8jDSagFe6jH3YdaPCpLPUbDl1QWm0XhYwIJiIxVWN3QxtVUMkcIXLOi45XlpITOwo
-	 bBfrm6sQaGAl2OdSqngBDsu3u05HrEc8OL1ENT+4lqQCBqwoj1X2TrrmuVf3p3B8TUHH0
-	 akUt1eWd702KrsH98sgvPHq2t0HTuUdQs1E6gCO3Nx/Li1DdHRB+AzjQL2uG9/NHYDmXG
-	 KQ1S3CAiXe4G4M3zSuD0vhHp4gi0XOxl6gNJNEsDu2tj4E2M6B2MzMJg2sC04lkE6UlNU
-	 zvUlIC1SuaQ5YB7cwNkmJPqA3DEHG0j5A9bQiRfwj3nFqzrdcjmhcftNnTfvKx0QkZw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796840403;
+	b=iSev+xKppDuDLzPncTiIF/1DnsdfgYgaxolHM1cwCZKNRpN9EeVM0TFAeX0KXt8orcH+
+	 IukDYHvhft8zqPEJULjXNO8JmiYmNifpPZ4UGv27UoHhNgAvdsE8EUAPWyoYLRIn2YC6W
+	 w/WxbUGwZFkjh2CVwKI9F7yftvV/LC61i6hRkbpc0/r4OlxIU4C0eKSVsEHlzQ8dnHSKb
+	 e/g3xYp5fBB/22QSOYO6ePtlghGLqE5uORj9QzHZjc61/DoIqjcR1bCGoGeESZdRtAP9H
+	 2KPZUh/gGGoWuril+D/mhQ8j47adRJoiLiaNc3U3U8TJ5tnSXC0i2YTq2Ex6+hS0SvQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796840403;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=LZ5syMua4LrLl4r5CkrnVSIAAGlSM9ArSgp575AC2pI=;
+	b=bYppB2p2dhFs4C4m4d3W0B3Fa3fqwLy4WDSOk6tYJCBuDhTkmd9x1TOOZ5ON63ebueci
+	 noQN8Wd8KUdOYZ/6SqK7UTHhoGKgyJhDosCMH/clJP3XmLZCzyjoECg4VBZVfRskn6qVI
+	 jTrjoDKmrO+jPZ5UtUohcO9uOR2aXUtkl6X9ZDHnd+n/sHqpnlzb6DU+yrTQg4WvSCMqL
+	 LavSxo9tFkP61+Q+9J8Lsrlm5Du9KEPyMfof6TTyhB526qi5Z2PQhgpzY4W3LcrzTkPwo
+	 y05OccT/kVEMmhA9sVLbrffkOJT8af5qkzvKJ0GrBXxo3NLwUDeDIhsA9Ez5uEUUMrA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="NVX88G/k";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hVjIE+N+;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AB9E21F00A04;
-	Wed,  9 Dec 2026 18:15:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796840154;
-	bh=BsVs47/HoOwqcTDbeuu9IFYwCoeNpIZ4f6cx4glf6Co=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=a/VnHbDY4R7frajMfGyCf966Eyuz8R4JbUomqQn6Gz0dI3moY1syAyYBoC/PMfuyE
-	 wDk4zyWPyFkI4FSiKCFoGxUuvhrAHCR/L5TZeGaDKAkCIWPglFfe5OCCLFYYHAx6Sk
-	 23saVu1m4snMhIh2nmfJqyHdZ63hnZQ9QxKsIv4j9OAJyt6bkmC4B533SFQb0CiONV
-	 xw1jU1yb/dS8dENqwyllhrf1Cvbfth7Pm9bUcPp2ewi9/+Rq7xuQDsq+Ic03w5rNTH
-	 nSuW4qUiWRDGVnZ8Uxfu3S9pHfC0NoPLqcCtitIoU1OlchmPJVyF9tInl/NIQtFPAp
-	 ufc/4x5LJuuEQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3AF7451ADE;
-	Wed,  9 Dec 2026 18:15:53 +0000 (UTC)
-From: Zhongyuan Zhang via B4 Relay <devnull+zhongyuan026.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 19:15:47 +0100
-Subject: [PATCH 2/5] arm64: dts: qcom: sm8550-xiaomi-ishtar: Enable the
- PM8550VS PMICs
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE665606A329
+	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 18:20:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE665606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NVX88G/k;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hVjIE+N+
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9I8ExF513247
+	for <linux-arm-msm@vger.kernel.org>; Wed, 9 Dec 2026 18:20:01 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=LZ5syMua4LrLl4r5CkrnVSIA
+	AGlSM9ArSgp575AC2pI=; b=NVX88G/kh27iObGTaqkbJttObn/84aPc1sQ2tpkP
+	X0tRROhUl6PqAJpJ7lt7Y/ibSyK9H+6w9yWoALVgEvgJrmg+X7u7GrzsIFEGABUy
+	suS420rLcJ9pZFYdETHVkjkThZdp+jfGTkyq2TGGcj3CzCHifow1kMu8F2YIY0H3
+	yGIXS2u5MNxiNRggNS92veN8rBqG7jnWw0F6ZweCTjf+EfuvFHr8VJ8EmAdMa5zH
+	nE705Lkd0fbGxwI721YPUJq6BgV/lx9X2pkk3V99mQiOPDDKPfK46v7qL4fPTgI8
+	wCfljUvGiNl0k0hmQk3iO/wV3nMHXhhIUP2IYlBrpzwY+g==
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfc0k01tx-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 18:20:01 +0000 (GMT)
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-384c78aa0dbso1397999eec.0
+        for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 10:20:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796840400; x=1797445200; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LZ5syMua4LrLl4r5CkrnVSIAAGlSM9ArSgp575AC2pI=;
+        b=hVjIE+N+ne2lkOITIPzJFu9ojLQ9ZdLZHVfjfl+W56vkHeLkttjaFaS6kwBiCrECjt
+         N8rHzyxA7fsuYycHo2K7iWS+yVLZ+XPX77phDceDnHsxIP7uJ+diZOuiq5W9hyukwgIp
+         LnfR8UApihN3PFT8GZAL7MTVG7/fCcFthrNFOlHAO4rHg9kZORe2RP7rOQRI/U8Ypno0
+         fk05Qu0cFo73N7frBwUgLJfiScTeGZCt70ByHJkF71eO8Lk0itX9Mom4FmGiat1uPMrA
+         a7ZboKzLtgYiLdU8IVcbmQF+yGUSecqypoJ2Xg+1rRfOxrUJ8tAHmnZxod4S0QuR0mrI
+         YCnw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796840400; x=1797445200;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LZ5syMua4LrLl4r5CkrnVSIAAGlSM9ArSgp575AC2pI=;
+        b=G4B3B3YOD8lEyJHgAI6/WagZQ98dPKJ9Vu2lnmew21zsvK4G/76ZoPMM53E1e2FNQb
+         Bk9ntCwTXb80fUp0RX6SlZ9cwfYKwUvX842H6tC2fgtYMvPxm9zl0o0wQ7IQxbhvHGs6
+         qv2hp7IHdAH4QvKpGl17xu7C1l7LROMWMeUEWpqSiLTo2u+7cavLQHGFB8sXEOhsZjYg
+         oFx2V42OxWmFJHSavH9fyY+gjsCti6ZzANpLctmJpnEDMRaCrPPOc5fDFQgzyTEUHlRq
+         ZeHaAb8ihTwGHLGSGjHJTX9ol44zxQbdFDsX0S+Rju2DH+03oTysSXcQ4gT6wfrSxKlL
+         ef5w==
+X-Forwarded-Encrypted: i=1; AL+hErGs4b3BPCkzi5PEXGcU0rbhFLOh0J1m/IZ7K2qJ8KmsADGfiPZn/oR1Ef/TuLzpq0E7/DWyn8t63IDKuVC1@vger.kernel.org
+X-Gm-Message-State: AB4q+uHY4ycTezWjRP23H6ijrIca+VsWnS+gTOYFaUuymOKkGOAk67VT
+	geqcyD7xGmF5swJVLylSKZQPPBooerkMLEPM32rhj0NUq4oVlMbY1GkA8eLSFmZZdV3yxYRQNeC
+	nWd5Zbbnbk8f6FgNu6TDVWIzOTfQRaFZnsKFjtkF8URtt3kYwd0H5qgrDY/a0/EkcfHI3
+X-Gm-Gg: AZFdTZefumDlLXaua2tRlhcdGidP6ptkoVwEoXajzMy+xsIdSU7dm0h8y7Vu+3RDjto
+	qD8UJKfZFT2xefLW+WajsYXTciltCq/hwW+iAJVDnyN1nHLqkX9sAVv9YeBMKT2/3mu+czvaQkR
+	xT+nd1nGbyVBlYB3gb0tvAdlcZ6iSy+L6JauJKg05tYXLbDsQyPY8hPGR1drxRDTTo4/FNoxNLL
+	5fMkjLcaGrKl/cmAsWuhrkrGti2sUgVn4mLF98mUJsVgc5jL4V9kwkN4FgNEqSrkV8RBFSrDPF4
+	J3d4AJYKCC8hVs/vvHzFjIRkYWidPy7/2Mp45MDtau4IvRTZcC9R/x80RcHeKISBwCC7ufzcEHg
+	Mr0Zgn/9sif+Pc0IznVBNfGHgnLzNnm183ntaYy4IQnM/QKRWebc/4zmdvFyTcO+xbNIrq4Yme4
+	0=
+X-Received: by 2002:a05:693c:88d1:20b0:383:1bfc:f1c0 with SMTP id 5a478bee46e88-389bc5c9809mr2876319eec.32.1796840400263;
+        Wed, 09 Dec 2026 10:20:00 -0800 (PST)
+X-Received: by 2002:a05:693c:88d1:20b0:383:1bfc:f1c0 with SMTP id 5a478bee46e88-389bc5c9809mr2876285eec.32.1796840399469;
+        Wed, 09 Dec 2026 10:19:59 -0800 (PST)
+Received: from hu-mojha-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc8e83sm9282348eec.26.2026.12.09.10.19.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 10:19:59 -0800 (PST)
+Date: Wed, 9 Dec 2026 23:49:52 +0530
+From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+To: Anvesh Jain P <anvesh.p@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+        Mathieu Poirier <mathieu.poirier@linaro.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 2/4] remoteproc: qcom: pas: Support secondary images
+Message-ID: <20261209181952.stoozpxahkltf7j3@hu-mojha-hyd.qualcomm.com>
+References: <20261126-oob-support-glymur-v4-0-ad4ec5dd4b0a@oss.qualcomm.com>
+ <20261126-oob-support-glymur-v4-2-ad4ec5dd4b0a@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,77 +126,517 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-upstream-ishtar-dts-fixes-v1-2-361388b8e19c@gmail.com>
-References: <20261209-upstream-ishtar-dts-fixes-v1-0-361388b8e19c@gmail.com>
-In-Reply-To: <20261209-upstream-ishtar-dts-fixes-v1-0-361388b8e19c@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, 
- Zhongyuan Zhang <zhongyuan026@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796840151; l=1316;
- i=zhongyuan026@gmail.com; s=20261204; h=from:subject:message-id;
- bh=2FFty74EO2v6u7f/aG+9BIk+3ia//ZiWg+hOsq/E/vg=;
- b=RMtoA+V0zTn/e8U4ytq+MsKTb4yqnN+LHFvhLzpox3MKGfbXC4AGsYEHYADm3anik+S0k6sdL
- LJ5wCDVD1vWByohIC05mk6/ICwTzA6Q40Ulq8jpImyY/CinQP8JdlZs
-X-Developer-Key: i=zhongyuan026@gmail.com; a=ed25519;
- pk=LXUzJruFhHk72kGUipnMzWjZmowP81WocjfgTfEt5CU=
-X-Endpoint-Received: by B4 Relay for zhongyuan026@gmail.com/20261204 with
- auth_id=1741
-X-Original-From: Zhongyuan Zhang <zhongyuan026@gmail.com>
-Reply-To: zhongyuan026@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126-oob-support-glymur-v4-2-ad4ec5dd4b0a@oss.qualcomm.com>
+X-Proofpoint-GUID: HyoIKdBYa6pzKyL2fBXaoqjDbgCST6dC
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA2OCBTYWx0ZWRfX5a3+SSEBMx6m
+ VIVK6RYNK9Yf9YYwJhByF4If3wiFCU7q3wbifjmmKKnbRntLdtOMKfMdFqTPpVDpPpo2rsyMVuN
+ MRdvM90wZr3tdRBQichMAJQExynxHgY=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA2OCBTYWx0ZWRfX7pnaYZwOd+8p
+ Vx8SCLFbh9LTOMA2hcRqJ5tjAy1zXR46uM7mpfGCQhwBLBzhfUOvLXMkJLXvC9QasZS6qjbMj4h
+ M3uPw+8HGXdT61d5dr7sHGUJ18AWORsqZwf86UNNyz1Od2HD2Pn80fFFOxWE4vVyfCx9kHcRUxL
+ CyCI1AYZ2zirE0hOdEO6ErXbeNyJlGCwiG7Lvt3tbuvoZqsx8CwO/0MZ74qLbbtkU6mgL8IIX82
+ 5fwbafDAsvKvKQwxVd2oUyZMQUP3pE75SF6P2QIARsoVTS+buVBDacyzTzHRHlqK8Mxflauoq6d
+ xswNRjwvjVK+XOfOuURoSMZgN7ocNRqDL2G5ecnoqgzYD7aT7h2mHKUAM6nF2/QCuML9iY1XbdQ
+ QE2mb91x1Y9+UYnRJi28TODxMNVSUDbBl9Kb8bkGWhWg4iycMRdUMuH6TG1tABk9sxvB32YEjif
+ YzgwKJ2uQYVnEUyVN/A==
+X-Proofpoint-ORIG-GUID: HyoIKdBYa6pzKyL2fBXaoqjDbgCST6dC
+X-Authority-Analysis: v=2.4 cv=LaOpeTfi c=1 sm=1 tr=0 ts=6b199bd1 cx=c_pps
+ a=Uww141gWH0fZj/3QKPojxA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=FLgzbQXEGi_VD7aaRxoA:9 a=CjuIK1q_8ugA:10
+ a=PxkB5W3o20Ba91AHUih5:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 phishscore=0 clxscore=1015 malwarescore=0 bulkscore=0
+ suspectscore=0 adultscore=0 spamscore=0 priorityscore=1501 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090068
 
-From: Zhongyuan Zhang <zhongyuan026@gmail.com>
+On Thu, Nov 26, 2026 at 12:43:55PM +0530, Anvesh Jain P wrote:
+> The Out-of-Band Management Subsystem (OOBMSS) is managed by a common
+> remote processor and consists of two Zephyr subsystems:
+> 
+> +----------------------------------------------------------+
+> |                         OOBMSS                           |
+> |                                                          |
+> |  +------------------------+  +------------------------+  |
+> |  | OOB-TEE                |  | OOB-Non-Secure         |  |
+> |  | Primary processor      |  | Auxiliary processor    |  |
+> |  | Primary image and DTB  |  | Secondary image and DTB|  |
+> |  +------------------------+  +------------------------+  |
+> +----------------------------------------------------------+
+> 
+> The primary processor is the Out-of-Band Trusted Execution Environment
+> (OOB-TEE) processor. The OOB-Non-Secure processor is an auxiliary processor
+> that depends on the primary processor and cannot function independently.
+> 
+> The PAS remoteproc driver currently supports one primary image and its
+> optional DTB. OOBMSS additionally requires the secondary image and DTB
+> to be loaded, authenticated, mapped, shut down, and released through
+> their own PAS identifiers and carveouts.
+> 
+> Add generic PAS support for loading, authenticating, and mapping a
+> secondary image and its DTB, then shutting down and releasing both while
+> keeping the existing primary-image lifecycle unchanged.
+> 
+> Reviewed-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+> Signed-off-by: Anvesh Jain P <anvesh.p@oss.qualcomm.com>
+> ---
+>  drivers/remoteproc/qcom_q6v5_pas.c | 264 +++++++++++++++++++++++++++++++++----
+>  1 file changed, 235 insertions(+), 29 deletions(-)
+> 
+> diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom_q6v5_pas.c
+> index e7dfad27e526..1e51371e445f 100644
+> --- a/drivers/remoteproc/qcom_q6v5_pas.c
+> +++ b/drivers/remoteproc/qcom_q6v5_pas.c
+> @@ -56,8 +56,12 @@ struct qcom_pas_data {
+>  	int crash_reason_smem;
+>  	const char *firmware_name;
+>  	const char *dtb_firmware_name;
+> +	const char *secondary_firmware_name;
+> +	const char *secondary_dtb_firmware_name;
+>  	int pas_id;
+>  	int dtb_pas_id;
+> +	int secondary_pas_id;
+> +	int secondary_dtb_pas_id;
+>  	int lite_pas_id;
+>  	int lite_dtb_pas_id;
+>  	unsigned int minidump_id;
+> @@ -104,8 +108,12 @@ struct qcom_pas {
+>  	int proxy_pd_count;
+>  
+>  	const char *dtb_firmware_name;
+> +	const char *secondary_firmware_name;
+> +	const char *secondary_dtb_firmware_name;
+>  	int pas_id;
+>  	int dtb_pas_id;
+> +	int secondary_pas_id;
+> +	int secondary_dtb_pas_id;
+>  	int lite_pas_id;
+>  	int lite_dtb_pas_id;
+>  	unsigned int minidump_id;
+> @@ -116,17 +124,25 @@ struct qcom_pas {
+>  
+>  	const struct firmware *firmware;
+>  	const struct firmware *dtb_firmware;
+> +	const struct firmware *secondary_firmware;
+> +	const struct firmware *secondary_dtb_firmware;
+>  
+>  	phys_addr_t mem_phys;
+>  	phys_addr_t dtb_mem_phys;
+> +	phys_addr_t secondary_mem_phys;
+> +	phys_addr_t secondary_dtb_mem_phys;
+>  	phys_addr_t mem_reloc;
+>  	phys_addr_t dtb_mem_reloc;
+> +	phys_addr_t secondary_mem_reloc;
+> +	phys_addr_t secondary_dtb_mem_reloc;
+>  	phys_addr_t region_assign_phys[MAX_ASSIGN_COUNT];
+>  
+>  	void __iomem *mem_region;
+>  
+>  	size_t mem_size;
+>  	size_t dtb_mem_size;
+> +	size_t secondary_mem_size;
+> +	size_t secondary_dtb_mem_size;
+>  	size_t region_assign_size[MAX_ASSIGN_COUNT];
+>  
+>  	int region_assign_idx;
+> @@ -144,6 +160,8 @@ struct qcom_pas {
+>  
+>  	struct qcom_pas_context *pas_ctx;
+>  	struct qcom_pas_context *dtb_pas_ctx;
+> +	struct qcom_pas_context *secondary_pas_ctx;
+> +	struct qcom_pas_context *secondary_dtb_pas_ctx;
+>  
+>  	struct qmi_tmd_client *tmd_inst;
+>  };
+> @@ -226,19 +244,37 @@ static void qcom_pas_pds_disable(struct qcom_pas *pas, struct device **pds,
+>  	}
+>  }
+>  
+> -static int qcom_pas_shutdown_poll_decrypt(struct qcom_pas *pas)
+> +static int qcom_pas_shutdown_poll_decrypt(int pas_id)
+>  {
+>  	unsigned int retry_num = 50;
+>  	int ret;
+>  
+>  	do {
+>  		msleep(QCOM_PAS_DECRYPT_SHUTDOWN_DELAY_MS);
+> -		ret = qcom_pas_shutdown(pas->pas_id);
+> +		ret = qcom_pas_shutdown(pas_id);
+>  	} while (ret == -EINVAL && --retry_num);
+>  
+>  	return ret;
+>  }
+>  
+> +static void qcom_pas_release_firmware(struct qcom_pas *pas)
+> +{
+> +	if (pas->dtb_firmware) {
+> +		release_firmware(pas->dtb_firmware);
+> +		pas->dtb_firmware = NULL;
+> +	}
+> +
+> +	if (pas->secondary_firmware) {
+> +		release_firmware(pas->secondary_firmware);
+> +		pas->secondary_firmware = NULL;
+> +	}
+> +
+> +	if (pas->secondary_dtb_firmware) {
+> +		release_firmware(pas->secondary_dtb_firmware);
+> +		pas->secondary_dtb_firmware = NULL;
+> +	}
+> +}
+> +
+>  static int qcom_pas_unprepare(struct rproc *rproc)
+>  {
+>  	struct qcom_pas *pas = rproc->priv;
+> @@ -252,6 +288,10 @@ static int qcom_pas_unprepare(struct rproc *rproc)
+>  	qcom_pas_metadata_release(pas->pas_ctx);
+>  	if (pas->dtb_pas_id)
+>  		qcom_pas_metadata_release(pas->dtb_pas_ctx);
+> +	if (pas->secondary_pas_id)
+> +		qcom_pas_metadata_release(pas->secondary_pas_ctx);
+> +	if (pas->secondary_dtb_pas_id)
+> +		qcom_pas_metadata_release(pas->secondary_dtb_pas_ctx);
+>  
+>  	return 0;
+>  }
+> @@ -269,19 +309,29 @@ static int qcom_pas_load(struct rproc *rproc, const struct firmware *fw)
+>  	if (pas->lite_dtb_pas_id)
+>  		qcom_pas_shutdown(pas->lite_dtb_pas_id);
+>  
+> -	if (pas->dtb_pas_id) {
+> -		ret = request_firmware(&pas->dtb_firmware, pas->dtb_firmware_name, pas->dev);
+> +	if (pas->secondary_dtb_pas_id) {
+> +		ret = request_firmware(&pas->secondary_dtb_firmware,
+> +				       pas->secondary_dtb_firmware_name, pas->dev);
+> +		if (ret) {
+> +			qcom_pas_release_firmware(pas);
+> +			return ret;
+> +		}
+> +	}
+> +
+> +	if (pas->secondary_pas_id) {
+> +		ret = request_firmware(&pas->secondary_firmware,
+> +				       pas->secondary_firmware_name, pas->dev);
+>  		if (ret) {
+> -			dev_err(pas->dev, "request_firmware failed for %s: %d\n",
+> -				pas->dtb_firmware_name, ret);
+> +			qcom_pas_release_firmware(pas);
+>  			return ret;
+>  		}
+> +	}
+>  
+> -		ret = qcom_mdt_pas_load(pas->dtb_pas_ctx, pas->dtb_firmware,
+> -					pas->dtb_firmware_name, &pas->dtb_mem_reloc);
+> +	if (pas->dtb_pas_id) {
+> +		ret = request_firmware(&pas->dtb_firmware, pas->dtb_firmware_name,
+> +				       pas->dev);
+>  		if (ret) {
+> -			qcom_pas_metadata_release(pas->dtb_pas_ctx);
+> -			release_firmware(pas->dtb_firmware);
+> +			qcom_pas_release_firmware(pas);
+>  			return ret;
+>  		}
+>  	}
+> @@ -338,10 +388,51 @@ static int qcom_pas_start(struct rproc *rproc)
+>  			goto disable_cx_supply;
+>  	}
+>  
+> +	if (pas->secondary_dtb_pas_id) {
+> +		ret = qcom_mdt_pas_load(pas->secondary_dtb_pas_ctx,
+> +					pas->secondary_dtb_firmware,
+> +					pas->secondary_dtb_firmware_name,
+> +					&pas->secondary_dtb_mem_reloc);
+> +		if (ret)
+> +			goto release_secondary_dtb_metadata;
+> +
+> +		ret = qcom_pas_map_carveout(rproc, pas->secondary_dtb_mem_phys,
+> +					    pas->secondary_dtb_mem_size);
+> +		if (ret)
+> +			goto release_secondary_dtb_metadata;
+> +
+> +		ret = qcom_pas_prepare_and_auth_reset(pas->secondary_dtb_pas_ctx);
+> +		if (ret)
+> +			goto unmap_secondary_dtb_carveout;
+> +	}
+> +
+> +	if (pas->secondary_pas_id) {
+> +		ret = qcom_mdt_pas_load(pas->secondary_pas_ctx,
+> +					pas->secondary_firmware,
+> +					pas->secondary_firmware_name,
+> +					&pas->secondary_mem_reloc);
+> +		if (ret)
+> +			goto release_secondary_metadata;
+> +
+> +		ret = qcom_pas_map_carveout(rproc, pas->secondary_mem_phys,
+> +					    pas->secondary_mem_size);
+> +		if (ret)
+> +			goto release_secondary_metadata;
+> +
+> +		ret = qcom_pas_prepare_and_auth_reset(pas->secondary_pas_ctx);
+> +		if (ret)
+> +			goto unmap_secondary_carveout;
+> +	}
+> +
+>  	if (pas->dtb_pas_id) {
+> +		ret = qcom_mdt_pas_load(pas->dtb_pas_ctx, pas->dtb_firmware,
+> +					pas->dtb_firmware_name, &pas->dtb_mem_reloc);
+> +		if (ret)
+> +			goto release_dtb_metadata;
+> +
+>  		ret = qcom_pas_map_carveout(rproc, pas->dtb_mem_phys, pas->dtb_mem_size);
+>  		if (ret)
+> -			goto disable_px_supply;
+> +			goto release_dtb_metadata;
+>  
+>  		ret = qcom_pas_prepare_and_auth_reset(pas->dtb_pas_ctx);
+>  		if (ret) {
+> @@ -379,6 +470,11 @@ static int qcom_pas_start(struct rproc *rproc)
+>  	qcom_pas_metadata_release(pas->pas_ctx);
+>  	if (pas->dtb_pas_id)
+>  		qcom_pas_metadata_release(pas->dtb_pas_ctx);
+> +	if (pas->secondary_pas_id)
+> +		qcom_pas_metadata_release(pas->secondary_pas_ctx);
+> +	if (pas->secondary_dtb_pas_id)
+> +		qcom_pas_metadata_release(pas->secondary_dtb_pas_ctx);
+> +	qcom_pas_release_firmware(pas);
+>  
+>  	/* firmware is used to pass reference from qcom_pas_start(), drop it now */
+>  	pas->firmware = NULL;
+> @@ -390,12 +486,32 @@ static int qcom_pas_start(struct rproc *rproc)
+>  release_pas_metadata:
+>  	qcom_pas_metadata_release(pas->pas_ctx);
+>  	if (pas->dtb_pas_id)
+> -		qcom_pas_metadata_release(pas->dtb_pas_ctx);
+> -
+> +		qcom_pas_shutdown(pas->dtb_pas_id);
+>  unmap_dtb_carveout:
+>  	if (pas->dtb_pas_id)
+> -		qcom_pas_unmap_carveout(rproc, pas->dtb_mem_phys, pas->dtb_mem_size);
+> -disable_px_supply:
+> +		qcom_pas_unmap_carveout(rproc, pas->dtb_mem_phys,
+> +					pas->dtb_mem_size);
+> +release_dtb_metadata:
+> +	if (pas->dtb_pas_id)
+> +		qcom_pas_metadata_release(pas->dtb_pas_ctx);
+> +	if (pas->secondary_pas_id)
+> +		qcom_pas_shutdown(pas->secondary_pas_id);
+> +unmap_secondary_carveout:
+> +	if (pas->secondary_pas_id)
+> +		qcom_pas_unmap_carveout(rproc, pas->secondary_mem_phys,
+> +					pas->secondary_mem_size);
+> +release_secondary_metadata:
+> +	if (pas->secondary_pas_id)
+> +		qcom_pas_metadata_release(pas->secondary_pas_ctx);
+> +	if (pas->secondary_dtb_pas_id)
+> +		qcom_pas_shutdown(pas->secondary_dtb_pas_id);
+> +unmap_secondary_dtb_carveout:
+> +	if (pas->secondary_dtb_pas_id)
+> +		qcom_pas_unmap_carveout(rproc, pas->secondary_dtb_mem_phys,
+> +					pas->secondary_dtb_mem_size);
+> +release_secondary_dtb_metadata:
+> +	if (pas->secondary_dtb_pas_id)
+> +		qcom_pas_metadata_release(pas->secondary_dtb_pas_ctx);
+>  	if (pas->px_supply)
+>  		regulator_disable(pas->px_supply);
+>  disable_cx_supply:
+> @@ -409,6 +525,7 @@ static int qcom_pas_start(struct rproc *rproc)
+>  	qcom_pas_pds_disable(pas, pas->proxy_pds, pas->proxy_pd_count);
+>  disable_irqs:
+>  	qcom_q6v5_unprepare(&pas->q6v5);
+> +	qcom_pas_release_firmware(pas);
+>  
+>  	/* firmware is used to pass reference from qcom_pas_start(), drop it now */
+>  	pas->firmware = NULL;
+> @@ -440,9 +557,30 @@ static int qcom_pas_stop(struct rproc *rproc)
+>  	if (ret == -ETIMEDOUT)
+>  		dev_err(pas->dev, "timed out on wait\n");
+>  
+> +	if (pas->secondary_pas_id) {
+> +		ret = qcom_pas_shutdown(pas->secondary_pas_id);
+> +		if (ret && pas->decrypt_shutdown)
+> +			ret = qcom_pas_shutdown_poll_decrypt(pas->secondary_pas_id);
+> +		if (ret)
+> +			dev_err(pas->dev, "failed to shutdown secondary: %d\n", ret);
+> +
+> +		qcom_pas_unmap_carveout(rproc, pas->secondary_mem_phys,
+> +					pas->secondary_mem_size);
+> +	}
+> +
+> +	if (pas->secondary_dtb_pas_id) {
+> +		ret = qcom_pas_shutdown(pas->secondary_dtb_pas_id);
 
-The board has the four PM8550VS PMICs (C, D, E and G) whose RPMh
-regulators it already describes, but their SPMI nodes stay disabled as
-in pm8550vs.dtsi, so their temperature alarms and the thermal zones
-that use them are not registered. Enable them, as the QRD does.
+The return value is overridden here. Check how it is done in `pas_id` and
+`dtb_pas_id`.
 
-With this the temp-alarm devices on SPMI PMICs 2, 3, 4 and 6 probe and
-the pm8550vs-{c,d,e,g}-thermal zones report their temperature.
+It was also reported in Sasiko.
 
-Fixes: d8c28a57051b ("arm64: dts: qcom: Add Xiaomi 13 Ultra")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Zhongyuan Zhang <zhongyuan026@gmail.com>
----
- arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+The other Sasiko error partly solved with [1].  Base your changes on
+it and mention that your change depends on it and do the change
+for secondary dtb firmware accordingly.
 
-diff --git a/arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts b/arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts
-index 52aca77b494a..700fec8ae629 100644
---- a/arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts
-@@ -679,6 +679,22 @@ &pm8550b_eusb2_repeater {
- 	vdd3-supply = <&vreg_l5b_3p1>;
- };
- 
-+&pm8550vs_c {
-+	status = "okay";
-+};
-+
-+&pm8550vs_d {
-+	status = "okay";
-+};
-+
-+&pm8550vs_e {
-+	status = "okay";
-+};
-+
-+&pm8550vs_g {
-+	status = "okay";
-+};
-+
- &pmk8550_gpios {
- 	pmk8550_sleep_clk: sleep-clk-state {
- 		pins = "gpio3";
+[1]
+https://lore.kernel.org/lkml/20261022-b4-qcom_pas_dtb_fw_release-v1-1-d92d84a05544@oss.qualcomm.com/
+
+
+> +		if (ret)
+> +			dev_err(pas->dev,
+> +				"failed to shutdown secondary dtb: %d\n", ret);
+> +
+> +		qcom_pas_unmap_carveout(rproc, pas->secondary_dtb_mem_phys,
+> +					pas->secondary_dtb_mem_size);
+> +	}
+> +
+>  	ret = qcom_pas_shutdown(pas->pas_id);
+>  	if (ret && pas->decrypt_shutdown)
+> -		ret = qcom_pas_shutdown_poll_decrypt(pas);
+> +		ret = qcom_pas_shutdown_poll_decrypt(pas->pas_id);
+>  
+>  	if (ret)
+>  		dev_err(pas->dev, "failed to shutdown: %d\n", ret);
+> @@ -752,23 +890,59 @@ static int qcom_pas_alloc_memory_region(struct qcom_pas *pas)
+>  	if (IS_ERR(pas->pas_ctx))
+>  		return PTR_ERR(pas->pas_ctx);
+>  
+> -	if (!pas->dtb_pas_id)
+> -		return 0;
+> +	if (pas->dtb_pas_id) {
+> +		ret = of_reserved_mem_region_to_resource(pas->dev->of_node, 1, &res);
+> +		if (ret) {
+> +			dev_err(pas->dev, "unable to resolve dtb memory-region\n");
+> +			return ret;
+> +		}
+>  
+> -	ret = of_reserved_mem_region_to_resource(pas->dev->of_node, 1, &res);
+> -	if (ret) {
+> -		dev_err(pas->dev, "unable to resolve dtb memory-region\n");
+> -		return ret;
+> +		pas->dtb_mem_phys = res.start;
+> +		pas->dtb_mem_reloc = res.start;
+> +		pas->dtb_mem_size = resource_size(&res);
+> +
+> +		pas->dtb_pas_ctx =
+> +			devm_qcom_pas_context_alloc(pas->dev, pas->dtb_pas_id,
+> +						    pas->dtb_mem_phys,
+> +						    pas->dtb_mem_size);
+> +		if (IS_ERR(pas->dtb_pas_ctx))
+> +			return PTR_ERR(pas->dtb_pas_ctx);
+>  	}
+>  
+> -	pas->dtb_mem_phys = pas->dtb_mem_reloc = res.start;
+> -	pas->dtb_mem_size = resource_size(&res);
+> +	if (pas->secondary_pas_id) {
+> +		ret = of_reserved_mem_region_to_resource(pas->dev->of_node, 2, &res);
+> +		if (ret)
+> +			return ret;
+> +
+> +		pas->secondary_mem_phys = res.start;
+> +		pas->secondary_mem_reloc = res.start;
+> +		pas->secondary_mem_size = resource_size(&res);
+> +
+> +		pas->secondary_pas_ctx =
+> +			devm_qcom_pas_context_alloc(pas->dev, pas->secondary_pas_id,
+> +						    pas->secondary_mem_phys,
+> +						    pas->secondary_mem_size);
+> +		if (IS_ERR(pas->secondary_pas_ctx))
+> +			return PTR_ERR(pas->secondary_pas_ctx);
+> +	}
+>  
+> -	pas->dtb_pas_ctx = devm_qcom_pas_context_alloc(pas->dev, pas->dtb_pas_id,
+> -						       pas->dtb_mem_phys,
+> -						       pas->dtb_mem_size);
+> -	if (IS_ERR(pas->dtb_pas_ctx))
+> -		return PTR_ERR(pas->dtb_pas_ctx);
+> +	if (pas->secondary_dtb_pas_id) {
+> +		ret = of_reserved_mem_region_to_resource(pas->dev->of_node, 3, &res);
+> +		if (ret)
+> +			return ret;
+> +
+> +		pas->secondary_dtb_mem_phys = res.start;
+> +		pas->secondary_dtb_mem_reloc = res.start;
+> +		pas->secondary_dtb_mem_size = resource_size(&res);
+> +
+> +		pas->secondary_dtb_pas_ctx =
+> +			devm_qcom_pas_context_alloc(pas->dev,
+> +						    pas->secondary_dtb_pas_id,
+> +						    pas->secondary_dtb_mem_phys,
+> +						    pas->secondary_dtb_mem_size);
+> +		if (IS_ERR(pas->secondary_dtb_pas_ctx))
+> +			return PTR_ERR(pas->secondary_dtb_pas_ctx);
+> +	}
+>  
+>  	return 0;
+>  }
+> @@ -910,6 +1084,8 @@ static int qcom_pas_probe(struct platform_device *pdev)
+>  	struct rproc *rproc;
+>  	struct device_node *node;
+>  	const char *fw_name, *dtb_fw_name = NULL;
+> +	const char *secondary_fw_name = NULL;
+> +	const char *secondary_dtb_fw_name = NULL;
+>  	const struct rproc_ops *ops = &qcom_pas_ops;
+>  	int ret;
+>  
+> @@ -934,6 +1110,24 @@ static int qcom_pas_probe(struct platform_device *pdev)
+>  			return ret;
+>  	}
+>  
+> +	if (desc->secondary_firmware_name) {
+> +		secondary_fw_name = desc->secondary_firmware_name;
+> +		ret = of_property_read_string_index(pdev->dev.of_node,
+> +						    "firmware-name", 2,
+> +						    &secondary_fw_name);
+> +		if (ret < 0 && ret != -EINVAL)
+> +			return ret;
+> +	}
+> +
+> +	if (desc->secondary_dtb_firmware_name) {
+> +		secondary_dtb_fw_name = desc->secondary_dtb_firmware_name;
+> +		ret = of_property_read_string_index(pdev->dev.of_node,
+> +						    "firmware-name", 3,
+> +						    &secondary_dtb_fw_name);
+> +		if (ret < 0 && ret != -EINVAL)
+> +			return ret;
+> +	}
+> +
+>  	if (desc->minidump_id)
+>  		ops = &qcom_pas_minidump_ops;
+>  
+> @@ -967,6 +1161,14 @@ static int qcom_pas_probe(struct platform_device *pdev)
+>  		pas->dtb_firmware_name = dtb_fw_name;
+>  		pas->dtb_pas_id = desc->dtb_pas_id;
+>  	}
+> +	if (secondary_fw_name) {
+> +		pas->secondary_firmware_name = secondary_fw_name;
+> +		pas->secondary_pas_id = desc->secondary_pas_id;
+> +	}
+> +	if (secondary_dtb_fw_name) {
+> +		pas->secondary_dtb_firmware_name = secondary_dtb_fw_name;
+> +		pas->secondary_dtb_pas_id = desc->secondary_dtb_pas_id;
+> +	}
+>  	platform_set_drvdata(pdev, pas);
+>  
+>  	ret = device_init_wakeup(pas->dev, true);
+> @@ -1022,6 +1224,10 @@ static int qcom_pas_probe(struct platform_device *pdev)
+>  	pas->pas_ctx->use_tzmem = desc->needs_tzmem || rproc->has_iommu;
+>  	if (pas->dtb_pas_id)
+>  		pas->dtb_pas_ctx->use_tzmem = desc->needs_tzmem || rproc->has_iommu;
+> +	if (pas->secondary_pas_id)
+> +		pas->secondary_pas_ctx->use_tzmem = desc->needs_tzmem || rproc->has_iommu;
+> +	if (pas->secondary_dtb_pas_id)
+> +		pas->secondary_dtb_pas_ctx->use_tzmem = desc->needs_tzmem || rproc->has_iommu;
+>  
+>  	if (desc->early_boot)
+>  		pas->rproc->state = RPROC_DETACHED;
+> 
+> -- 
+> 2.34.1
+> 
 
 -- 
-2.56.1
-
-
+-Mukesh Ojha
