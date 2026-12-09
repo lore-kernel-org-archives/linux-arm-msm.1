@@ -1,109 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796797949;
-	b=kzvenOvoJxT76TK0fiUM0l2IN1K5hBKuW4Hn+oECAEYpV7lb3SF9DOtrZI9dIGM3OcHZ
-	 1upmsnBEmBA2PZUvaUBnDOVeZ9bdqE1wqmPWAG7WSGgNRNllyDwYmNYWnz8CEpFiAWxTE
-	 mJJG76yx8OV8PShErcMqK4ddsTZPd+VtOVpuHNqSqThC/Y7LfCoW9fIUIzDPbSnEpuzKd
-	 tRDRqZc8eMKq5H2X6G7QLRB+SI7VYSUWHwwbWtSuWubGcyVmXA8CgxvNvMiaOMKs4jTHm
-	 zmZWm7XNR3LWqtDNhyUv+l61HdH20wfENL772CJJ73CfKIHQ3Hea3e7pFJnhNFykiRQ==
+	t=1796798763;
+	b=dGxu4TJx4rRV11icd1oHU/kXY3oJ0H+cZhLtYZzRFpDPDa4No4HeNE7iVnOp/XMSAdI+
+	 FxE9wgvGMfRjBg5z0X2om9lRVq4wAqBwQ3WFmnNSBNrsJFQVUk2KRvywBqNJxoaMeAFs9
+	 nwC2VFUpwbwm5rArZkp/Zvkd4XtAGDvbNFjrzW8Mn+c/9/A6I3hpFP/dljx3gcC3ATDST
+	 phaxwtCOfNpqYT2YzHGDfoUK9SRNyGGnVgzJxzZJ+3YsMghG5GsHA2YkQEfdEBz9qfe/h
+	 JixH3p6Crnm9/QAm3OAZ47O3fUPhDHFdqdV8XDr5AZuBWfFjehFcg8sqPnD6rc4izXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796797949;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796798763;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=4TsGuIiDjPSHIvWEtZ+65pM+Xpj0/Cy6l7xQlGBYtjE=;
-	b=2/7Horh6VBi9ZYHlYFrrd9PxUUksKzesaVWp2g6wwX5Hrhsu/GTgr9xMxzfgpDNy3+ac
-	 gwBDM1tJVjFrEVG4e5zO5hoC+NFp8K83MjYswlzhtu9dl3lKzBTUBTnxj1YT/jnxG3JNA
-	 vpR0Ubs7hfX05kKB4T7hKEeyYNdMsZd+NgA8r/e71u6wLIPGWnuT2GhwYwPqDQ8/8yE8A
-	 SgHW0gfswrRxCSMd29/TlGBXZtS6JpRoPfy8T5p+oI3w28xXOZ7y103YQwRO0pfW7tAPB
-	 kfZZn3RL61FOMnBISGbuQVPqgoin7lc//CVRrq4syKXzI8nncC+TJy68X1Hkh0a9+OA==
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=G+LeLOj30xt9vmpepBmoD5Sbe/gOFvjPMrExxhy3F9M=;
+	b=x6hEFuK5WPBuWA5j11OYrnH2dY3coF06oaPMlZuqlh6Ej9yw+zfdtbMXD6fquJVqEoGb
+	 /qaP4gLjUoY7y8PlmAeyBUbvrLwAfkPMPZzUoPGsEDyLEA3LiG2QvlH3bipShhcW+aA+7
+	 LvnosQAlvIOOUIYKJHYEl5XyUte4aq9ESiFTJccVfq/THBgRsJ5lysJhPbo8ZVZ5aUj2s
+	 ip0uy1YCAWRbayvi325rgyQB4hVmJyxxbs6tJnafljl9khiW009pT96QTev8rzDsdnXEh
+	 caY7qqbxS5dT9nD/S0muwhP2t0+AYpjbe6NLn2L8fjudv4Bg3xy8i894LPFOdIHVTXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GfWjaYly;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eQv+qdyt;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Wc1ZJ2E4;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GZaix6ER;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E28D0606A32D
-	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 06:32:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E28D0606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D01D2606A32D
+	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 06:46:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D01D2606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GfWjaYly;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eQv+qdyt
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B91xoT73945355
-	for <linux-arm-msm@vger.kernel.org>; Wed, 9 Dec 2026 06:32:28 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Wc1ZJ2E4;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GZaix6ER
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B94WbmW3868121
+	for <linux-arm-msm@vger.kernel.org>; Wed, 9 Dec 2026 06:46:02 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=4TsGuIiDjPSHIvWEtZ+65p
-	M+Xpj0/Cy6l7xQlGBYtjE=; b=GfWjaYlypzpdRI9I716YO+FWYS0a0ndHKKipJC
-	Grur/Ndn1pazwldKDLgUKRVIQw/koNjiAtdqX/xNC0vKH2928dyCV5BPrH8q8FQj
-	adEq5b4eoR6oZu9FOUE6UDee+nPIwgeBnUAhctfl8lWOw2QTVVwaSYOiEo8/BN73
-	NDqiqsnfvzIJicBw85K5oLL16zE3rEy88cCJlV1mxbIONNzt8VVLuoCYK+2NJEaX
-	mm39+G8gsd832hhzYSzfPsRe99sLgbXS7macYhQLMPERH5m8CDVyqK5Wez8+SC3B
-	ADF26r0NSGp44XGBRS6KJ+HR2+diEUNJ7taKPk2raUqdpVyA==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jewtmruhj-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	G+LeLOj30xt9vmpepBmoD5Sbe/gOFvjPMrExxhy3F9M=; b=Wc1ZJ2E4IQsNT4yw
+	bf55IBP9ugCIbeZP7UAsa2vsmdnrXZkUtu3UB6i8dCa7SbrW6IRae9K8wvOVVxlH
+	iNOKSrTog3ak/z44AT42QNuw6cR+/ay6MXcR0K/YzEwXZ35BQkC7rgcdfdx6ae7g
+	O5T8GCtHoMj/DKJg4GSZiqfrSVajJQykRU3tFZgnh0DLpwqb5N7VBP7CEb77Ar7/
+	BXyw73lNgfkW9B1jPOdJyCF8ILoo7cxSQ+V/mumMMyzyygHYMEGCw9A8BPQ7h2iq
+	aHT2NnzLYzLr4T4v0Mc3RVZax3JqkwCN/BvoY7RpcxXcJXvoh82K8wJKXGcfuVb+
+	enl45w==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jeqh1a8v1-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 06:32:27 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b40b011aa4so863994a91.0
-        for <linux-arm-msm@vger.kernel.org>; Tue, 08 Dec 2026 22:32:27 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 06:46:01 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f1a5506329so10957735ad.0
+        for <linux-arm-msm@vger.kernel.org>; Tue, 08 Dec 2026 22:46:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796797947; x=1797402747; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=4TsGuIiDjPSHIvWEtZ+65pM+Xpj0/Cy6l7xQlGBYtjE=;
-        b=eQv+qdytgRZex/RL4y5L+AyH6bQ9qcmjVXyac+8GTE2NGAwbaZn54k2cG3pWWmFdpp
-         RzhENzfrVDqfjSyN3pTJ4uNDKK2xQEqkBNwEJLIURS0NamVL19AJTAfzUlWUgJQK9y5N
-         5XvLY9zgud6GUd+5qhkyrdTfm9ItsooaBX/zGUFxNEonAasouuHnE1vfoscv5OWG29Ki
-         tFyzMHsTzior/7ScmXi7j+ocAfpaQkkZMGSYkeFqveaB5qxcIhcY37wGogNTHqSaVj72
-         OmCMDopj+4aPJdWZ26kMNwNmw2OsMnYYmVSUI0wo9wOqvgJl4VWoHjaFipm8XDCpRnk8
-         L4Og==
+        d=oss.qualcomm.com; s=google; t=1796798760; x=1797403560; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=G+LeLOj30xt9vmpepBmoD5Sbe/gOFvjPMrExxhy3F9M=;
+        b=GZaix6ERokI3gIP9a27/1cYmNRsls2uxFi0GxxkHeginTIJmKVdUdbZuDvPtjUwhhf
+         scasJKy0Q6Ea854fdXDccLJRVpxF9SFme7oe119z+UUQJag+8DjlnKpVpzVVzhXWISND
+         POZ3a0dsELCA0osQY2XiERbbQRsSC8Yju+tl7v2leZ4R6vbXWukKjF5Jr1I/pMP6ZcK9
+         qQA09zZIh3IumiazC53lXb4g73P/AQIu7/w0n+Q1noPbU+YHLwVJV1vsjlCPkWQyPr1m
+         ncxKX2snsRlXlHbXxKcdu85JcdaqmPqZT02lDEqYJV4cpilT5jYVIbScdghUMFA0sF3m
+         aS/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796797947; x=1797402747;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=4TsGuIiDjPSHIvWEtZ+65pM+Xpj0/Cy6l7xQlGBYtjE=;
-        b=kyDObYFAiLJFSe6mGB4Z8fnmolzaLtaBQMh8UWdE9OQZMzeC/Gp7fHnf32x4yUhsbh
-         xU3bSc+MG/gBILVYVIDxO42UhorS8Xu0b/DrOhUlW4e/Spac4WAInKvVbiEwKwzVQZ+o
-         ExGw+VUpGgWbr8drvyXUoSofSfclXCIdDG7h9uL+x3QME41bbdnfYw01UnFI9mRencj/
-         QSR2BkUSoTr1RBvTwDvNgjR6V1K6bLHMDJYfeEVTY9+ZSq4kWANOld/fulZ9RqETLTRl
-         FQqwyukIepCnTY6QnURff8eJz5BcVyKb0OQDx/yYvPPQvaiycvxy1aPinUxAMLxWos36
-         5sUg==
-X-Gm-Message-State: AB4q+uHZcRxRbX7wC6dEmsDNzvsk8o4ueH8a2MREe7wpihKEDmZIiqr+
-	6t7lBJ1EYeQbb/IISqxUFG1xk3S3Lr0hshLKpyEZjyQc4fWSRuJLT82jqxyumkNx2fm5RcXqFWa
-	q9wvNiwA8iMsW+idI5spexSfZ1rKPTKvTwJuK4ujSj8o/Q9Fl8cui5UyoBT4PPfU7F64P
-X-Gm-Gg: AZFdTZftqeY80ibn6xSggpbmMhMt+f37yF9V61JIcZXFArmTgrU8eGvSIDsf7vhPH17
-	T/r5qSxn+f1QEOcxloz4UjO0gxceR4NQ3VwNihydiKntNnv+ay9SNXhKHiyIUvhezQnaTMp+qz5
-	Ctv6PkynX+RzEHYMWLSVtIzBnY7gSzJFIEUZ22EoMh1pb1OxOyrnnpttVAHz4kbOls+LGMYHFpf
-	ChJZY/XpKq+gaXG+EcC3IyoKD7vd/fCX8NjNTrdLm7IPkGkvvEqxbS8LBaqu9WZjXdWM8AMfMbC
-	hjY7HotwugZJFvMZN8wAXFXSvnhbPyCdZ9Mu6D9Yw3KUivZkq2kXvEB14ZCUOrELrnLuVIFwrP4
-	ism8LukyArKO5Bh5n6Tcck156a+W43RYxzW2BPIgPDhgRhILK+aHnE5rSYT5pxajJhfP5S9HIVV
-	TlqUGCgFuo
-X-Received: by 2002:a17:90b:4acb:b0:3b5:9d6a:ff85 with SMTP id 98e67ed59e1d1-3b86f5037f8mr2045088a91.60.1796797947105;
-        Tue, 08 Dec 2026 22:32:27 -0800 (PST)
-X-Received: by 2002:a17:90b:4acb:b0:3b5:9d6a:ff85 with SMTP id 98e67ed59e1d1-3b86f5037f8mr2045053a91.60.1796797946551;
-        Tue, 08 Dec 2026 22:32:26 -0800 (PST)
-Received: from hu-vishsant-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b884cbb83dsm627431a91.13.2026.12.08.22.32.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 22:32:26 -0800 (PST)
-From: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
-Date: Wed, 09 Dec 2026 12:02:17 +0530
-Subject: [PATCH] rpmsg: glink: Hold back requested intents until the
- endpoint can receive
+        d=1e100.net; s=20260707; t=1796798760; x=1797403560;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=G+LeLOj30xt9vmpepBmoD5Sbe/gOFvjPMrExxhy3F9M=;
+        b=2cv5MWhR4RCnZryflplXNhNcubjb9t8eVnBn2jtT9FkOQY4wBtWwrMKhgewvmqoE9v
+         EwPLvm5a7mIIXz5CDUSOn8+bthyP4y9Bb0bau0WmaafOruBBe7uLtjiflHEIkibbFbWu
+         wIYu+szpXptlzU/vFrKUZ1APzTWRqFEcB921w/rhBIcwsV5ARiYQPfBkXTRP2zx+HVNa
+         TN3ia77nZc6sMKL/ajfIu8I9ZVHO3Ib5aTJ7WF3b2b1Fz1XzpA60CBmbX5DPuEXVZ1W4
+         g65XawHybideh+SwoyzHc28Kdq+7MwausFhInu2pODcdbcxo3KIX68mHg6TGxbnLr2Xi
+         5SBA==
+X-Gm-Message-State: AB4q+uFaYUPJWsmL+mpuiEvo1N5/1Y/2p02zkB/+MG3b5PYqUpDRo8Q7
+	BQ+q/58rNMjbfQJCEpT5aoUsvrl4JoF15z0YsOdOCf+jud3jx8BuYL5Lh4ps4lK0LOxiUGETYqO
+	FGkeU8moA/WGELKUUS9c8gqNaFFvUdIJiuPx//i8ZuPg79MHsD2lkStpzlB7M2XYAHrqs
+X-Gm-Gg: AZFdTZeIv2jA/L3PJ/LfR3NeFNHrCJN4qHFvoYqt364LmkYAGPY0ogZKKYEH6DObKUE
+	oaVKIwu+AOi7ph/6YA1IGhBXPfMM6XIXOEUaKQoIcM4sCJGAqRyfHcVNBTzaj18Fj/CU/jYlsZM
+	iA2hQbWw9vSMKyF2skrjj9lhd+Cp3FG7J6mkJUMjYuP+vuRa6CBD/d6xIrL8PpwxZovvnllpXtU
+	44aICsIWRGeCn+jNnluuLGrZhHEAcPtgDWHP0bwXCUt+2nuGILGIhe0WSARWWJMz6nnUDV0S+uB
+	1h6t+wSs3yMSJzUmla8e4TNxz+SDobJ+f6lY7YPhCwWRFYYtV+dGkqPXzGvR430/3EnqyAvkxsY
+	TPiGS1lS88zIA1NXNTJPYaFjWbtParTXdi+jeTngVt99Ssz9Q6MG2ktOAQ+/PDUO9O28tt6d62e
+	k=
+X-Received: by 2002:a17:90b:58c8:b0:3b7:e55b:c580 with SMTP id 98e67ed59e1d1-3b86f39c556mr1474152a91.34.1796798760461;
+        Tue, 08 Dec 2026 22:46:00 -0800 (PST)
+X-Received: by 2002:a17:90b:58c8:b0:3b7:e55b:c580 with SMTP id 98e67ed59e1d1-3b86f39c556mr1474137a91.34.1796798759837;
+        Tue, 08 Dec 2026 22:45:59 -0800 (PST)
+Received: from [10.206.111.19] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b88289198fsm749164a91.2.2026.12.08.22.45.56
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 22:45:59 -0800 (PST)
+Message-ID: <34c67dc0-597a-46ff-a323-f5e3c4399916@oss.qualcomm.com>
+Date: Wed, 9 Dec 2026 12:15:54 +0530
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -113,273 +114,193 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] arm64: dts: qcom: kaanapali-mtp: Add S5KJN5 camera
+ enablement to base dts
+To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org
+References: <20261209-knp-camss-v1-1-7b7eef66e77f@oss.qualcomm.com>
+Content-Language: en-US
+From: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+In-Reply-To: <20261209-knp-camss-v1-1-7b7eef66e77f@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-rpmsg-glink-hold-back-intents-v1-1-f0afa8ef3ebb@oss.qualcomm.com>
-X-B4-Tracking: v=1; b=H4sIAPD1GGsC/x3MQQqEMAwAwK9IzhvQoBb3K8seqsYa1CiNiCD+3
- eJxLnOBcRQ2+GYXRD7EZNWE4pNBN3oNjNInA+VUF5Q7jNtiAcMsOuG4zj22vptQdGfdDV3jiH1
- FRKWDdGyRBznf//e/7wfWN7efbwAAAA==
-X-Change-ID: 20261207-rpmsg-glink-hold-back-intents-7972ea522247
-To: Bjorn Andersson <andersson@kernel.org>,
-        Mathieu Poirier <mathieu.poirier@linaro.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org,
-        chris.lew@oss.qualcomm.com, stable@vger.kernel.org,
-        Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>,
-        Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796797943; l=8482;
- i=vishnu.santhosh@oss.qualcomm.com; s=20251203; h=from:subject:message-id;
- bh=m/29T2dJe9mMDJ0u4clXFIKdF5n00aVJ7/kIDF5ZqTw=;
- b=2aYTqHS2VW8rwguYkqw2yeKe/npEtvMRKDaDjgHZHb6/a3l60D9b5UUXmzM2qwWLTAZpPlSr0
- lRUAxWeRlYJDOaqJgZC52lBNiNHlqB7UxjgTc6WAuyW++CA2fJ4C7br
-X-Developer-Key: i=vishnu.santhosh@oss.qualcomm.com; a=ed25519;
- pk=G8/AJPecB1feGI7wxArGWGN0PPGQS0GUaD4THQCbdis=
-X-Authority-Analysis: v=2.4 cv=EvZHPicA c=1 sm=1 tr=0 ts=6b18f5fb cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Proofpoint-ORIG-GUID: 4e3l7omrYRX4DboId1FT2dPw9LcKRa43
+X-Authority-Analysis: v=2.4 cv=Wc2Z+EhX c=1 sm=1 tr=0 ts=6b18f929 cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=d-bJtCwFpMt7fVYlhKMA:9 a=QEXdDO2ut3YA:10
- a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-ORIG-GUID: D7oaOGobwA5doQKK5KgPz-T3tOp-hbdg
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAyMiBTYWx0ZWRfX0jweM5vOaJQp
- M1LIkhF626DoKn/aljCNOuRw1y1GDPboj9WazsUF+EBHU5eRVP0zbEnkC8bK6MX/t36D9yBr4+d
- 0LEtHKPfnnclQG7FfP2c6+3v+U0LUeM=
-X-Proofpoint-GUID: D7oaOGobwA5doQKK5KgPz-T3tOp-hbdg
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAyMiBTYWx0ZWRfXyquTQbkb38Jx
- /45wKAF05RNDxyHBY91pHYPsb60DbPE44WcdTRXJU/jTVENpBgLIha2OAqhYnKhipplN3QJHrTs
- nEc5dOeMFDiK/jGH7ird6uOY2yTStM7tGa4AOaqR+YU9Km4QzwFb1K3fwRXjtcFnTLNocedMjR4
- yhKD0tJmrTJ4FDEZVdfP9DBTv/1vXzszbQhCleBt2PxG9gawqwYp95iAZo90IWg7HMoTUZ+CWDC
- hZvS0QkWAbOuJ4q89/cFTo//jrlreuH71bqM8YZ0RF0tblE2fpAD4lORpjopLnaXhnYZyJzASln
- 7rQH5KQQxd2+/YclAjvGyZmH8HcL9guGCAh01FCoQuRe9yH33NDKg+ExiHggJmmMmsCIRWdTnhg
- v2Vc944dNkAi0bIhkc/T1qPSiEXUJWyRWufz7DU7xdesWJNE9bG58Bpni9XCKuYa4xEbdpXX4nN
- JIXU6pbM91fnMPOwHyQ==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=EUspDBNiAAAA:8 a=yBsYeF5-h0WwiaJot6EA:9 a=QEXdDO2ut3YA:10
+ a=GvdueXVYPmCkWapjIL-Q:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAyMyBTYWx0ZWRfXzrXCBntJyqEu
+ JGUZFWLB4E53clHNfhZSTRDXKVIY4bfxWggOTlO7X2tSIHArY064OmxQY2FApqj/6jm+LFgUnf7
+ 8Wb5YuECLTIbk0ZzCvC+vi5Z5iAET/u5srwwbU84S/qhCflWXasHjKbTR+f98+g7Y7o3lrvX7Ii
+ Gj5OCZi+P1sR4q3L1S+0gnAi/hRuUGsX42lF9V9J20G6aXCYduC+xc+q+7BEWeThdh0+n8xxk0/
+ QJMqjtfQgs0sq3zUAVexydDpO3o+JUghy7S1wUKw6sz6fs8m97w/5UtD4tUXyDkDw+u5cQnSEv9
+ UY3ny6WnQKAR+rnl3IYsXeWYhSsXcVGUCuA1FXI+JRzHDMKPOc6rovTnoV9zWXdMb3qS6/edyUC
+ gGYJLrVqEJF1YFUG7H+otUyWbuBP33lnlUmjCNkzo0+6LXaKRIF0XduntmY0ufhXmqWVHAVScgk
+ sqbtJ5a8+MhSTxay3PQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAyMyBTYWx0ZWRfX3b60JfrtFY4e
+ cfSdHfA2jUuGHICku5X2ScohxiehDYii0SCZAOxDg+Z59ez3q6L/PfVnbXCaY9yU25mM/tICM5S
+ lqaVTOfgtzrXKky0jmLSI1UD4gUf9ho=
+X-Proofpoint-GUID: 4e3l7omrYRX4DboId1FT2dPw9LcKRa43
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 suspectscore=0 bulkscore=0 priorityscore=1501 clxscore=1015
- lowpriorityscore=0 adultscore=0 malwarescore=0 phishscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090022
+ priorityscore=1501 suspectscore=0 bulkscore=0 impostorscore=0
+ lowpriorityscore=0 phishscore=0 adultscore=0 spamscore=0 clxscore=1015
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612090023
 
-On X1E80100 the USB Type-C ports are sometimes missing after a warm
-reboot. GLINK drops the QRTR HELLO packet from the ADSP before the
-IPCRTR receive callback is set, so the QRTR handshake never completes
-and no ADSP services are registered. Without them, pmic_glink never
-learns that the ADSP charger firmware (msm/adsp/charger_pd) is up, and
-never initializes the Type-C ports.
 
-When the remote opens a channel first, qcom_glink_create_ept() sets the
-receive callback only after the channel is fully open. Before that, the
-remote can ask for an intent (a receive buffer), get one at once, and
-send data. qcom_glink_rx_data() then drops the data but still tells the
-remote it was received, so it is never resent.
 
-Trace of a failing boot. The packet is marked received 36 us after it
-arrives, and qcom_smd_qrtr_probe() runs 0.3 ms later:
+On 09-12-2026 11:22, Wenmeng Liu wrote:
+> Add the S5KJN5 image sensor enablement nodes directly to
+> kaanapali-mtp.dts. The sensor is controlled over the QUP I2C bus
+> (i2c9, QUPv3 SE9) as wired by default on the Kaanapali MTP board,
+> and connected to CSIPHY2 in four lane mode.
+> 
+> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+> ---
 
-  15.141864: qcom_glink_cmd_tx_data: rx remote: lpass
-      channel: IPCRTR[4/2] iid: 1 chunk_size: 52 left_size: 0 cont: 0
-  15.141900: qcom_glink_cmd_rx_done: tx remote: lpass
-      channel: IPCRTR[4/2] iid: 1 reuse: 0
+I agree. We should have enabled default QuP I2C in the first place instead of overlay.
 
-To fix this, keep granting intent requests, but send the intents to
-the remote only once the endpoint can receive. For the endpoint that
-the rpmsg core creates for a driver, that is after the driver's probe()
-returns. For any other endpoint, it is as soon as its callback is set.
-Hold the intents back again when the endpoint is destroyed.
+> The existing kaanapali-mtp-camera-s5kjn5 overlay is kept for the CCI
+> configuration. It now disables i2c9, so the sensor is controlled only
+> over CCI when the overlay is applied.
+> ---
+>  .../boot/dts/qcom/kaanapali-mtp-camera-s5kjn5.dtso |  4 ++
+>  arch/arm64/boot/dts/qcom/kaanapali-mtp.dts         | 70 ++++++++++++++++++++++
+>  2 files changed, 74 insertions(+)
+> 
+> diff --git a/arch/arm64/boot/dts/qcom/kaanapali-mtp-camera-s5kjn5.dtso b/arch/arm64/boot/dts/qcom/kaanapali-mtp-camera-s5kjn5.dtso
+> index d0e39855e0e62ac9a7863bef122d5a595504aed4..6daad8df5b5f3800eaaccc61f9e8319092a8d6a2 100644
+> --- a/arch/arm64/boot/dts/qcom/kaanapali-mtp-camera-s5kjn5.dtso
+> +++ b/arch/arm64/boot/dts/qcom/kaanapali-mtp-camera-s5kjn5.dtso
+> @@ -79,3 +79,7 @@ csiphy2_out_ep: endpoint {
+>  		remote-endpoint = <&camss_csiphy2_inep>;
+>  	};
+>  };
+> +
+> +&i2c9 {
+> +	status = "disabled";
+> +};
+> diff --git a/arch/arm64/boot/dts/qcom/kaanapali-mtp.dts b/arch/arm64/boot/dts/qcom/kaanapali-mtp.dts
+> index c70cd39bcb75dbb7a9aa652ee4abdebec2c1991f..b57ef0fce31d51f0a5cac8d0d2e8ac85b23545ef 100644
+> --- a/arch/arm64/boot/dts/qcom/kaanapali-mtp.dts
+> +++ b/arch/arm64/boot/dts/qcom/kaanapali-mtp.dts
+> @@ -5,9 +5,12 @@
+>  
+>  /dts-v1/;
+>  
+> +#include <dt-bindings/clock/qcom,kaanapali-cambistmclkcc.h>
+> +#include <dt-bindings/clock/qcom,kaanapali-camcc.h>
+>  #include <dt-bindings/gpio/gpio.h>
+>  #include <dt-bindings/input/linux-event-codes.h>
+>  #include <dt-bindings/leds/common.h>
+> +#include <dt-bindings/media/video-interfaces.h>
+>  #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
+>  #include "kaanapali.dtsi"
+>  
+> @@ -908,6 +911,39 @@ vreg_l7n_3p3: ldo7 {
+>  	};
+>  };
+>  
+> +&camss {
+> +	status = "okay";
+> +};
+> +
+> +&camss_csiphy2_in_port {
+> +	camss_csiphy2_inep: endpoint {
+> +		data-lanes = <1 2 3 4>;
+> +		remote-endpoint = <&csiphy2_out_ep>;
+> +	};
+> +};
+> +
+> +&csiphy2 {
+> +	vdda-0p9-supply = <&vreg_l3d_0p8>;
+> +	vdda-1p2-supply = <&vreg_l1d_1p2>;
+> +
+> +	status = "okay";
+> +};
+> +
+> +&csiphy2_in_port {
+> +	csiphy2_in_ep: endpoint {
+> +		bus-type = <MEDIA_BUS_TYPE_CSI2_DPHY>;
+> +		clock-lanes = <0>;
 
-Add a mutex, ready_lock, so that a new intent request cannot race with
-sending the held intents.
+Here 'clock-lanes' should be dropped?
 
-Fixes: 27b9c5b66b23 ("rpmsg: glink: Request for intents when unavailable")
-Cc: stable@vger.kernel.org
-Co-developed-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
-Signed-off-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
-Signed-off-by: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
----
- drivers/rpmsg/qcom_glink_native.c | 80 ++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 79 insertions(+), 1 deletion(-)
+> +		data-lanes = <1 2 3 4>;
+> +		remote-endpoint = <&s5kjn5_out_ep>;
+> +	};
+> +};
+> +
+> +&csiphy2_out_port {
+> +	csiphy2_out_ep: endpoint {
+> +		remote-endpoint = <&camss_csiphy2_inep>;
+> +	};
+> +};
+> +
+>  &gpu {
+>  	status = "okay";
+>  };
+> @@ -916,6 +952,40 @@ &gpu_zap_shader {
+>  	firmware-name = "qcom/kaanapali/gen80200_zap.mbn";
+>  };
+>  
+> +&i2c9 {
+> +	clock-frequency = <100000>;
+> +	power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
+> +
+> +	status = "okay";
+> +
+> +	camera@10 {
+> +		compatible = "samsung,s5kjn5";
+> +		reg = <0x10>;
+> +
+> +		reset-gpios = <&tlmm 3 GPIO_ACTIVE_LOW>;
+> +		pinctrl-names = "default";
+> +		pinctrl-0 = <&cam_mclk2_default &cam_reset2_default>;
+> +
+> +		clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK2_CLK>;
+> +		assigned-clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK2_CLK>;
+> +		assigned-clock-rates = <19200000>;
+> +
+> +		vddio-supply = <&vreg_l4n_1p8>;
+> +		vddd-supply = <&vreg_l1m_1p0>;
+> +		vdda-supply = <&vreg_l4m_2p2>;
+> +		vddio1p2-supply = <&vreg_l2n_1p2>;
+> +		afvdd-supply = <&vreg_l7m_2p8>;
+> +
+> +		port {
+> +			s5kjn5_out_ep: endpoint {
+> +				data-lanes = <1 2 3 4>;
+> +				link-frequencies = /bits/ 64 <1248000000>;
+> +				remote-endpoint = <&csiphy2_in_ep>;
+> +			};
+> +		};
+> +	};
+> +};
+> +
+>  &lpass_vamacro {
+>  	pinctrl-0 = <&dmic01_default>, <&dmic23_default>;
+>  	pinctrl-names = "default";
+> 
+> ---
+> base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
+> change-id: 20261209-knp-camss-4d6ef8271828
+> 
+> Best regards,
 
-diff --git a/drivers/rpmsg/qcom_glink_native.c b/drivers/rpmsg/qcom_glink_native.c
-index f848ab46161d170ac82d906782ff473d3e63f490..2c9faf4cd0f039789696076077aeaf328bc1e2f1 100644
---- a/drivers/rpmsg/qcom_glink_native.c
-+++ b/drivers/rpmsg/qcom_glink_native.c
-@@ -69,6 +69,7 @@ struct glink_defer_cmd {
-  * @size: size of the original intent (do not modify)
-  * @reuse: To mark if the intent can be reused after first use
-  * @in_use: To mark if intent is already in use for the channel
-+ * @advertised: To mark if intent has been advertised to the remote
-  * @offset: next write offset (initially 0)
-  * @node:	list node
-  */
-@@ -78,6 +79,7 @@ struct glink_core_rx_intent {
- 	size_t size;
- 	bool reuse;
- 	bool in_use;
-+	bool advertised;
- 	u32 offset;
- 
- 	struct list_head node;
-@@ -159,6 +161,8 @@ enum {
-  * @intent_req_result: Result of intent request
-  * @intent_received: flag indicating that an intent has been received
-  * @intent_req_wq: wait queue for intent_req signalling
-+ * @ready_lock:	serialises @channel_ready and advertising held back intents
-+ * @channel_ready: the endpoint can receive, so intents may be advertised
-  */
- struct glink_channel {
- 	struct rpmsg_endpoint ept;
-@@ -191,6 +195,9 @@ struct glink_channel {
- 	int intent_req_result;
- 	bool intent_received;
- 	wait_queue_head_t intent_req_wq;
-+
-+	struct mutex ready_lock;
-+	bool channel_ready;
- };
- 
- #define to_glink_channel(_ept) container_of(_ept, struct glink_channel, ept)
-@@ -235,6 +242,7 @@ static struct glink_channel *qcom_glink_alloc_channel(struct qcom_glink *glink,
- 	spin_lock_init(&channel->recv_lock);
- 	spin_lock_init(&channel->intent_lock);
- 	mutex_init(&channel->intent_req_lock);
-+	mutex_init(&channel->ready_lock);
- 
- 	channel->glink = glink;
- 	channel->name = kstrdup(name, GFP_KERNEL);
-@@ -728,6 +736,21 @@ static int qcom_glink_advertise_intent(struct qcom_glink *glink,
- 		__le32 liid;
- 	} __packed;
- 	struct command cmd;
-+	unsigned long flags;
-+
-+	/*
-+	 * Mark the intent before sending it: once the remote has it, the remote
-+	 * can use it and it can be freed. With wait set, qcom_glink_tx() only
-+	 * fails after abort_tx is set, when the transport is going away and the
-+	 * intent will never be used.
-+	 */
-+	spin_lock_irqsave(&channel->intent_lock, flags);
-+	if (intent->advertised) {
-+		spin_unlock_irqrestore(&channel->intent_lock, flags);
-+		return 0;
-+	}
-+	intent->advertised = true;
-+	spin_unlock_irqrestore(&channel->intent_lock, flags);
- 
- 	cmd.id = cpu_to_le16(GLINK_CMD_INTENT);
- 	cmd.lcid = cpu_to_le16(channel->lcid);
-@@ -827,6 +850,29 @@ static void qcom_glink_handle_rx_done(struct qcom_glink *glink,
- 	}
- }
- 
-+/* The endpoint can receive, so advertise the intents held back so far */
-+static void qcom_glink_channel_ready(struct qcom_glink *glink,
-+				     struct glink_channel *channel)
-+{
-+	struct glink_core_rx_intent *intent;
-+	unsigned long flags;
-+	int iid;
-+
-+	mutex_lock(&channel->ready_lock);
-+	channel->channel_ready = true;
-+
-+	spin_lock_irqsave(&channel->intent_lock, flags);
-+	idr_for_each_entry(&channel->liids, intent, iid) {
-+		if (!intent->reuse && !intent->advertised) {
-+			spin_unlock_irqrestore(&channel->intent_lock, flags);
-+			qcom_glink_advertise_intent(glink, channel, intent);
-+			spin_lock_irqsave(&channel->intent_lock, flags);
-+		}
-+	}
-+	spin_unlock_irqrestore(&channel->intent_lock, flags);
-+	mutex_unlock(&channel->ready_lock);
-+}
-+
- /**
-  * qcom_glink_handle_intent_req() - Receive a request for rx_intent
-  *					    from remote side
-@@ -857,9 +903,18 @@ static void qcom_glink_handle_intent_req(struct qcom_glink *glink,
- 		return;
- 	}
- 
-+	/*
-+	 * Data sent before the endpoint can receive would be acked and
-+	 * dropped, so until then grant the request but hold the intent back.
-+	 * ready_lock keeps qcom_glink_channel_ready() from advertising the new
-+	 * intent, which the remote could then consume and free, while it is
-+	 * still used here.
-+	 */
-+	mutex_lock(&channel->ready_lock);
- 	intent = qcom_glink_alloc_intent(glink, channel, size, false);
--	if (intent)
-+	if (intent && channel->channel_ready)
- 		qcom_glink_advertise_intent(glink, channel, intent);
-+	mutex_unlock(&channel->ready_lock);
- 
- 	qcom_glink_send_intent_req_ack(glink, channel, !!intent);
- }
-@@ -1323,6 +1378,7 @@ static struct rpmsg_endpoint *qcom_glink_create_ept(struct rpmsg_device *rpdev,
- 									chinfo)
- {
- 	struct glink_channel *parent = to_glink_channel(rpdev->ept);
-+	const struct rpmsg_driver *rpdrv = NULL;
- 	struct glink_channel *channel;
- 	struct qcom_glink *glink = parent->glink;
- 	struct rpmsg_endpoint *ept;
-@@ -1354,6 +1410,16 @@ static struct rpmsg_endpoint *qcom_glink_create_ept(struct rpmsg_device *rpdev,
- 	ept->priv = priv;
- 	ept->ops = &glink_endpoint_ops;
- 
-+	/*
-+	 * rpmsg_dev_probe() calls announce_create() after the driver's probe(),
-+	 * but only for the endpoint it creates for a driver with a callback.
-+	 * Any other endpoint can receive now.
-+	 */
-+	if (rpdev->dev.driver)
-+		rpdrv = to_rpmsg_driver(rpdev->dev.driver);
-+	if (parent != channel || !rpdrv || !rpdrv->callback)
-+		qcom_glink_channel_ready(glink, channel);
-+
- 	return ept;
- }
- 
-@@ -1373,6 +1439,9 @@ static int qcom_glink_announce_create(struct rpmsg_device *rpdev)
- 	if (glink->intentless || !completion_done(&channel->open_ack))
- 		return 0;
- 
-+	/* The driver's probe() has returned, so its callback can take data */
-+	qcom_glink_channel_ready(glink, channel);
-+
- 	prop = of_find_property(np, "qcom,intents", NULL);
- 	if (prop) {
- 		val = prop->value;
-@@ -1414,9 +1483,18 @@ static void qcom_glink_destroy_ept(struct rpmsg_endpoint *ept)
- 	struct qcom_glink *glink = channel->glink;
- 	unsigned long flags;
- 
-+	/*
-+	 * Hold intents back again, in case the channel is opened again. Do it
-+	 * before clearing the callback, so that no new intent is offered to an
-+	 * endpoint that can no longer receive.
-+	 */
-+	mutex_lock(&channel->ready_lock);
-+	channel->channel_ready = false;
-+
- 	spin_lock_irqsave(&channel->recv_lock, flags);
- 	channel->ept.cb = NULL;
- 	spin_unlock_irqrestore(&channel->recv_lock, flags);
-+	mutex_unlock(&channel->ready_lock);
- 
- 	qcom_glink_send_close_req(glink, channel);
- }
-
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261207-rpmsg-glink-hold-back-intents-7972ea522247
-
-Best regards,
 -- 
-Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
+Regards,
+Nihal Kumar Gupta
 
