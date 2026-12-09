@@ -1,55 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796935862;
-	b=BFO6Dxdab6Qlx6FpmBCZ21shJUNqrtjUtr3eHPgp6icbBChihTmJGmFXQjNusgIjqkYV
-	 fwrbl+0eOb5IVC3a3pjI8fR+o/X8SGHx05Fq8nu+QCykMglAKuO3YAcvUkHy5O1fe0Xsi
-	 hJVg/5NwwPVHIRUzgnn3id7cesUz5/PqhzPsMNErQ+vOMkbfrdS3/vl/iwodbL/a1S6Pv
-	 E/vRT3JNbeYA1yK4Q+H05nIGo+CvS01FRPFetP7SXSwfGIhYEn+vLfyUC43m3iccaA4C2
-	 Py4g6f9KUXgzDFKwPap0JfRffD6iDysK2uBZViu6TCHOU8xyjvDsZDvGDtpIssq6SiA==
+	t=1796936744;
+	b=NV5aPy5DpnqYe87ejl4fFR3TtOTpK0MAHwthYb2Ptsd510maSs6pT5pddWXgGlEZ6fkO
+	 by/RbTv3ByB3sUVCUt6l8HOYp7z5oJt+qArQc+BUGNvmV1OdjjtClvC5QIWmciO0cMjSq
+	 I1Gi1oMgrIczka8LPJn0Zz0LsYQRZCUQ0iyIxgTWeH8ztQrAL5zFfTAqOe68oLL1p91Wx
+	 DBc0WkEMxjQEpHYS14+PehcxRv95XNxEQPujqKX9H0D+a+iR8lnwMyPlSjSFTA/Fc2XfN
+	 3Cxh0KFwvx6LFTtWfDsPR6duFaRXpxmFxfFWd9VQNpzE7lUActBR92WXZpt1TAjomiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796935862;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=z8y40MwRr2dTNFBDcUcwrkGfjrnz0TmbEcxUGlW3AY8=;
-	b=tCmywscNpiSFFa7KaXZQO/6bG9XEeuNKjmxJ9OW1QAdQB9aKcClU1OqCadsYYsUbr4dI
-	 ipYS9Qo96x8/+nxxQ8YshQEzuJ6FOGpgNDndD4Zmz6GOVDfAERImCzZwU21cUnNOqAUOb
-	 ebPJbhEe0DxGPjLVSyxJO9r6vsP63bEpDqFedEi4nd9QLYJERUZqq+NuAiJ0t7a47kgJZ
-	 i4xwS0Q0M3rcTc1GTjiS/ssK67XwMmKk2QqZ1CafE+U5iYyluHC96O4noixPtE0MUuviS
-	 yKTAAyt5g+5DZx1mOScnAVyPgThhETJeVSJ5sTC+n7F0ESW9rWfZoaqr0t4LOBPJqEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796936744;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=wQyjuEqsxfQrI72g1ovpsT+p4q4eX5ozrF1Nw0Tk/Sg=;
+	b=dyH/waNRSV4L6gZyGyL8IFU8IIJs3h8DK/DCCFANxV3BWLvU4+Av7MYTFkDjUmGvLff2
+	 yE6HkYbIpQyo//1wKTJhJ4Jln3MGDYVqHwWvkGuPBFSIURoIZzZlV+5xyotX3Mu7LjPA6
+	 UWMiR+EGV/ngGfFHAgRrLYdLtyrFCkY+rCJObGCkYu0ozb1WZq9PkWag0em7COOw2EQiP
+	 NX/SlVICYHAHqM1Q89YlDrrhjRmfNkXrwKhRXLII7fhoahGVvjEbVUzsdO4qZ3KwkxaiV
+	 amsCk5HvD+9+E4sQgwjmhAjZo3z4bneGipOToXBP+G8z5abGGEKubnu4tGcHAwDLcXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICFlE0iF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ctTUqJs0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D539606A32D
-	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 20:51:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44018606AE06;
+	Thu, 10 Dec 2026 21:05:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICFlE0iF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13EA71F00A1C
-	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 20:51:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ctTUqJs0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1F3E1F00A1A;
+	Thu, 10 Dec 2026 21:05:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796935862;
-	bh=z8y40MwRr2dTNFBDcUcwrkGfjrnz0TmbEcxUGlW3AY8=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ICFlE0iFsJJM+ZjCdDFv4CRc69kK8ww/cZr/VznBEMwGdCLqM+5hy/1gS38UYnlwc
-	 HTWN5Su7fqueqdUuHQXZNG0ME/aoaZwNGoisop019HvbISvWtZvX74/8H7uI4PlLwu
-	 g616Yx8TTlFVtEide+lS3SELVK2Dd5E5TYPJnmuvbE/DDlbWTqpTFNrx5aqpko1OTB
-	 bl7FI/LNwzg2t9ySE4lFKDYEMgqHYf9o9Wn7Q3JQvh8ZBjZ84ONqaSnPaK3lNT/4ko
-	 gQE6X4b49/bRA/3nyLwH2gMe1RWGmDJf1RIdeE84PxnfrDKw+clJ9soHMm3fQ6bBRH
-	 WYpX3WT+QKzYw==
-Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3ae7d1ce1bfso2539021fa.1
-        for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 12:51:02 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErF23B54OLD50Gl8xljiU9p64UB8xJwp0x7NZC2oJX4j1jO8QKfWrpqmlS03f/qNT8hEv0uaE6ZuRwD4cu+E@vger.kernel.org
-X-Gm-Message-State: AB4q+uEUSdJa0IiOg0Xvma6X5G9//z4xQzrgpz2wYgtqSgr/X/cEdwU/
-	LQpVQanCAJ8WsTFcKU8biarBhWoQMVbXKH6l0vIRMfLrB/Sihailch6PoXSigofETt/D5n6XgHa
-	cWCktJ7V6ZRd8SjRZSVVhPacr2Ny5JBE=
-X-Received: by 2002:a05:6512:a87:b0:5c3:239d:57aa with SMTP id
- 2adb3069b0e04-5c50552ad44mr98800e87.37.1796935860785; Thu, 10 Dec 2026
- 12:51:00 -0800 (PST)
+	s=k20260515; t=1796936743;
+	bh=wQyjuEqsxfQrI72g1ovpsT+p4q4eX5ozrF1Nw0Tk/Sg=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=ctTUqJs0PK6lTiPZXNRyCmmHyiZfiqlG4Qb9T/S8A1k4hZ+Dv1vaZwNqASNRbGFYo
+	 JIbYJaqx72PHGAwbRPfU3BfTTaHPrJoWKTBvd6aDUTppdvhDD6fPDoUBsODwefLo95
+	 qUTzlozs0QK8lUpo7T6Rs6kBG4ye0RSa4gZ8JtppbvEEPPku1wcgSVI1j5uuY4K+Zs
+	 88yyYkk4Div39NXqs7lnfBtsM/DEPNGS2bC70Kr9PxjzNlPRaMR/pyUe4CWQchKft4
+	 FbCKNZN3cN2wykqZ45HTjt++/MXoCmIPS5Eq600ueuq8SimV8NKqfm59VPTyWXuuva
+	 ZDvy3uhz55F8A==
+From: Mark Brown <broonie@kernel.org>
+To: Srinivas Kandagatla <srini@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
+ Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>, 
+ Ravi Hothi <ravi.hothi@oss.qualcomm.com>, 
+ Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>, 
+ Sarath Ganapathiraju <sarath.ganapathiraju@oss.qualcomm.com>
+In-Reply-To: <20261207-add_shikra_support-v9-0-0de030b0b6d0@oss.qualcomm.com>
+References: <20261207-add_shikra_support-v9-0-0de030b0b6d0@oss.qualcomm.com>
+Subject: Re: [PATCH v9 0/9] ASoC: qcom: Add shikra and Hawi LPASS macro
+ support
+Message-Id: <179686018094.65207.18330060267911457258.b4-ty@b4>
+Date: Wed, 09 Dec 2026 23:49:40 +0000
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -59,37 +70,75 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-stm32mp21-sdmmc-remap-v3-0-025f882cf760@foss.st.com> <20261210-stm32mp21-sdmmc-remap-v3-5-025f882cf760@foss.st.com>
-In-Reply-To: <20261210-stm32mp21-sdmmc-remap-v3-5-025f882cf760@foss.st.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 21:50:48 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmjhoDcADPMU=PtHxo-UMYAVJa79ZJfEtUdHfWCw3sAvg@mail.gmail.com>
-X-Gm-Features: Aa3M54r1t9myrqfymdeaOCyxUXHNeHlOqRU69w_uPHBKAg3hCp2ASfnl8qiZMvU
-Message-ID: <CAD++jLmjhoDcADPMU=PtHxo-UMYAVJa79ZJfEtUdHfWCw3sAvg@mail.gmail.com>
-Subject: Re: [PATCH v3 5/7] mmc: mmci: allow variant init to return an error
-To: Christophe Kerello <christophe.kerello@foss.st.com>
-Cc: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Russell King <linux@armlinux.org.uk>, linux-mmc@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-stm32@st-md-mailman.stormreply.com, 
-	linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2657; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=OcxN+ncmcC7i+3SsgecArpbxkgJFD+vjkS5zZyS8Bvw=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKlRZQeC2Zt4LKdmTmZMzvHSGa3laMN/1p/FjbVkP072
+ pV3b7rUUcrCIMbFICumyBKXxf2yvuT1Gr6DC9tg5rAygQxh4OIUgIlM+c7IsDBPM1zM9VW9iYdn
+ qb6ugvE6v+WMV9eZ/BbbsWEzR5v/S0aGO4+v7XYTrtgV3bfebIbnlr7GBSnzzpt3RK7cLfBqUvM
+ sPgA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Thu, Dec 10, 2026 at 5:44=E2=80=AFPM Christophe Kerello
-<christophe.kerello@foss.st.com> wrote:
+On Mon, 07 Dec 2026 23:31:38 +0530, Mohammad Rafi Shaik wrote:
+> ASoC: qcom: Add shikra and Hawi LPASS macro support
+> 
+> This series adds audio support for two Qualcomm SoC platforms — Shikra
+> and Hawi — by extending the LPASS codec macro drivers for version 4.0,
+> and by adding SoundWire microphone capture support to the VA macro.
+> 
+> Shikra (LPASS codec v4.0)
+> --------------------------
+> The first part of the series targets the Shikra platform, which
+> integrates LPASS codec version 4.0. This is not backwards-compatible
+> with previously described compatibles, so new DT bindings and
+> standalone compatibles are introduced for the RX and VA macros.
+> 
+> [...]
 
-> The variant init callback can't report any error, so a variant has no way
-> to abort the probe when a resource it can't work without is missing.
->
-> Make it return an error code, and abort the probe when it fails. All the
-> variant init functions return 0 for now, so no functional change.
->
-> Signed-off-by: Christophe Kerello <christophe.kerello@foss.st.com>
+Applied to
 
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-Yours,
-Linus Walleij
+Thanks!
+
+[1/9] ASoC: dt-bindings: qcom: Add Shikra RX and VA macro codecs
+      https://git.kernel.org/broonie/sound/c/b458e973947f
+[2/9] ASoC: qcom: lpass-macro-common: Add missing v2.9 version string
+      https://git.kernel.org/broonie/sound/c/bd0b9c6a53a0
+[3/9] ASoC: qcom: lpass-rx-macro: Add shikra compatible
+      https://git.kernel.org/broonie/sound/c/19e774f07485
+[4/9] ASoC: qcom: lpass-va-macro: Add shikra compatible
+      https://git.kernel.org/broonie/sound/c/864a85b74ba4
+[5/9] ASoC: qcom: lpass-va-macro: Add SoundWire microphone support
+      https://git.kernel.org/broonie/sound/c/7ae4e8bbf366
+[6/9] ASoC: dt-bindings: qcom: Add Hawi LPASS macro codecs
+      https://git.kernel.org/broonie/sound/c/0492f141ea07
+[7/9] ASoC: dt-bindings: qcom: Add Maili LPASS macro codecs
+      https://git.kernel.org/broonie/sound/c/d9fb04259876
+[8/9] ASoC: qcom: lpass-tx-macro: Add support for Hawi
+      https://git.kernel.org/broonie/sound/c/8569a217a23c
+[9/9] ASoC: qcom: lpass: Add support for Hawi
+      https://git.kernel.org/broonie/sound/c/44a253183f87
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
