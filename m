@@ -1,101 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796846774;
-	b=syhk4Q3Yn81Dr88S/Clwy12aRfsLL5V8AMU/l7xUWDzJ5moVTEsAC+hzj3qtxvqajbOU
-	 1Yn971o4Ato6Ycut1VjtjkgVO/y2Zor/cR4CA5Muli+XjIPIAUttzSL2ePcyRjttiSTUc
-	 WumJShh7dbCccb/5WVWsGbQIX8KzoIVBWbGKCh/n94kao9Ucxzb91VMaZ2mC49pVBJ3JR
-	 jlPwkzRuV/pvt5pbvenuG9eO5dzDaH0boD4QdP1HraT86SvyeLZub472Wzzyqj1UBXR5n
-	 PZwAVhxht8fAnGcwFvYnZ2tqq7wEybHvob92W7fFw4VtJFN0IUs/wl8iPt6nEsA5xrA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796846774;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=L/jHpyCsQLXGRCxrF3S24OcfwBQ8lDD6cgCesdX6xEY=;
-	b=xRVmvpMDhAhg/FEpivJYTKG74ao/hEuotj3M87YdxRymTT1yeie1TL/bBw12HQWJaN9I
-	 NVznA8j0ZaJvMcnh4Pxuxv77c+lpPCSDdcXB6CZXFKu/727+qNnUALvCumzJOwImgF4fO
-	 1CIDitjM9yqrR5lCfFNuXRkZ7ZY2Gzfgd5be9mMTIDYrq8K0jfJtA8NNwco63D13cQytD
-	 g2nwNyr8wNSW4rlIqzm/2ynDkwVc3SgoGnQnSgCM8X9n5nQFdgA3nXE7CNnbHnhOt+pTc
-	 BhuezyNXpWfiTajUJX2uA3yaUGdSkEG798/6aZibWnfoWkrcMl3HLQDN010eiojyYyw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tRfeYUI9;
-	arc=none smtp.remote-ip=209.85.208.171
-Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.71
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796847756;
+	b=NT0VdquMVh2tVWnJ00/SnSuJaGuPOY41oOSoIaF57V79ql8C9FbMrMkN6mS/pt1PmElX
+	 cl1bMxRX3Ibg1VcQk4oqWuoXQiMhqT/5NI6D4tWNLNja7L5h/pTBV+TjOaQ9PQ+4X1VLr
+	 o5vE+SxwB8ESVBO6KDx0cTwwJNNpN3XPjLON1aM2pLrbqEdpey/+x2QrvsozWzycKX0+h
+	 mq+OFaQgq6NAs2IbSDeAEyFf5JHV8tBwuUBJ6ZeDudjSaemPv1k/gw59ok7UoODsB9Nkl
+	 iWoPMR/3sZnmgufIkL/GFdBcDdOQZfQsxr9wtraaGmlqSIkqwg/cE9+8B/CyGuitvjA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796847756;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=zLY9CaR7aQBT9kugpirUyAiTbzyo8aO+myf3vIVr/BA=;
+	b=wy0qfPLpWIiwz1hnwR1TMUopJsTdZ2CeypA0TBlhkVDbKAoPv/iLCdZdAlIwVC5dTxVB
+	 EXww4CD2/HFT2qkrPs0hkuMsofk3MbGjzd3UFjHOUHgW9iuLMJfsrnNOlNuExFJsf16wQ
+	 fDRel0AQ4YDob1ILFmSbNEiH916JOkd4uoJNsi+/jWiMZf1mmHmOY5mZj9acNWomMAOST
+	 NdBJh2nwroxSbzA1aegeyD2utHvxQANldVvCU7wYG4u7w8b5E3NJyngc94CprH3SxAfkp
+	 dGLjRxmfthJIqaU0dmI+Ip+JXfyBpPWC+1kBpD/eYZCC50m6I1hCcEV91oXKMzwjjzQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=VpxS3CDL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.71
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011071.outbound.protection.outlook.com [52.101.70.71])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB4AB606A31A
-	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 20:06:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB4AB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E94B7606A327;
+	Wed,  9 Dec 2026 20:22:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E94B7606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tRfeYUI9
-Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3b035644debso13927321fa.3
-        for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 12:06:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796846772; x=1797451572; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=L/jHpyCsQLXGRCxrF3S24OcfwBQ8lDD6cgCesdX6xEY=;
-        b=tRfeYUI9+Vo+kMqbMYLPxGGYLGvWqrs2frwL/zK5jsrdOtH2n4kAcvVvAJd07KPK/M
-         p5ltTuzGbxWjzIS798LnllvXbUaoBVexE4YxIcd9Ibx6jQIn1RtuvH9oX7tuY1ixHdPW
-         qMOmewTAnyrFZH818QmAaNNgkSoPcq+hFXgDWwyUG5DSGw9cK8N1w7iC/waGV5T1yFVO
-         sH5+VvDyoNyVn1sV8suf2ypO6NjWSWdGw5i/1bsqKVxAdefiDvzvJVbe7gzu2LwCMdpA
-         cYDN0HavQGLrCnqqaPgvRNHRuV9XhELte1yaW8ZgWx7AAdI8D37owGNTc5Wo13d8UZW3
-         cOrA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796846772; x=1797451572;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=L/jHpyCsQLXGRCxrF3S24OcfwBQ8lDD6cgCesdX6xEY=;
-        b=JjfQN8Fh/9QjT2c38/MaOd1bylKvRUTOrj8/UKFGae3MwuGBZ/vCKps0zRNmGRnIcK
-         pOtrbucIissvy/5XV+ARRXBSnkjbXkf73F5YNoDpVvbtCgVZD9XQIzLHywoxgmgdvry+
-         48k49jSlkFSg1vO+znsJ3OBadP3ALYRrA14svQC5MzzmN86VWWO11HLQZEusUPX7sGHw
-         rKapCVwhcu2OPNxg0Yc/2i8CMiekZAmo+aWiEYxpTAiDtnJKIXxztHZ0nufHpUmJCsxx
-         uIbyIF6T8GoTmaNvyM57yggXl3DNw5XgShDiJRypHc23rPkhCpXkxLiYsJv9aHRMX16Y
-         bQhQ==
-X-Forwarded-Encrypted: i=1; AL+hErExmL9ybxbVKd1gX7kXitjjG2T/O6vw4Oj2eW3ndcKKvDbUtY3eHUGGGr6ZZa2dUabQO7uU/gcJp+hH3HG4@vger.kernel.org
-X-Gm-Message-State: AB4q+uHzAVJLqNe55FwkhEvA0SQQGsc5G55B8A6TvTHK+NmXbwb8BgUQ
-	wxe39G4VSRwzOyfkn0sD2shjYwJCcFZPX6wF2ZQSllkJr7OXDXbX7Eax
-X-Gm-Gg: AZFdTZfGEq4PvE4ejAKznF1P+JerX5q/7XDzV8x3LgCXZjzT93zFyqiomtv2rqTf14U
-	vLM4jox72aCHUyNKwnoiFKHCa87t+kVGm++jlSB9Vn1OK3Nk1QKPlxYcL5SOulkX5lgNe4qZTb5
-	Ej5S5NALwHkpB5ZykMyS1l7npxWI/ya32DVawOTicxjbdNc9GTR5/bjC0ymitBHnA9cl/ORzgH5
-	MkK86a6+2I19zXECSVZ3tS9obHc2T/UpEcr5QnwPCiML2PA/xpJ20OpE7ibAWW59Y7hw3Gh1wt1
-	1Dvlqu0N2b2kPIFWZ+c4qFCpdnyO3z8+nO3V3PIYJCkM2q8C+1kdXCcNriGVz//sWj4gN/J5mHO
-	dyHnCo9w5W95oy+cGLLArZ6DOe6p0HzWJFczOkf3QHdizkcjCiS00KGFFSAYFv+/CJS5p9Bl/uN
-	CY6du66vDhBEpJk6D1HFh7QA5xDcPa9YgRjoIj8RYQ+Voqr6K/ueCt7wCod6Ygrqg3HjCwFbnjU
-	y5BvDWqYBRYoqon+beVyTF+JdiOzPPIJC4j6xoO2DNTaK8CXSlpoK2sbyeuOthvRvhdEKZdWK6q
-	H+16kaeqWCJdk7G/w1lNFr1L3fE4A170Gbgiff7EaB9GgaTZ4XAacuCnnKcKrdnO/1gx97L+d40
-	eLncdBxI6wGPmqPNGXTP+3i2Z8CwsYI2Ens9YxFSCkMWkb8ARcclCpBya0j7cpNOUSXbtTtwTcv
-	NmRhaMD4/2Rhzt8c+liD0ClvuH24/bgRE=
-X-Received: by 2002:a2e:b88a:0:b0:3ac:e4cd:d824 with SMTP id 38308e7fff4ca-3b044a76773mr8805681fa.25.1796846771662;
-        Wed, 09 Dec 2026 12:06:11 -0800 (PST)
-Received: from kompukter-Systems ([193.25.177.41])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b045851822sm6073271fa.19.2026.12.09.12.06.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 12:06:11 -0800 (PST)
-From: Andrey Derkach <gabin278@gmail.com>
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
-	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Anandu Krishnan E <anandu.e@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] misc: fastrpc: Keep compute-cb devices across channel removal
-Date: Wed,  9 Dec 2026 22:05:35 +0200
-Message-ID: <20261209200535.4083406-1-gabin278@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201084430.398721-1-shengchao.guo@oss.qualcomm.com>
-References: <20261201084430.398721-1-shengchao.guo@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=VpxS3CDL
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jfPXycywU+FcfxPSt06tC8tCXqNg3tifJIc0qVmwh5ajuRzApLCLByDadrn9ql9z8CaUl+12hrNthYoLb9BibVfRCBSv/psBuYrai+gydHFleJoSUOQkBvZaw8ts6ZCASvW2IcVIke823n8oIH81kQEyVntvn3rYPHEE6I+csuSDjAbXXctr4ELNO/wCLqmbkFHuTiQG9bbP6PQ1m78Fdyfn31K1Vefd+T5MccwfNFmy0ItT47cwJPajMuVofw93Q7fJRAnuqZGD+7ZfB48pX9ZhDo49IMKZqNRhvl3CJj/rlYhdBFACFlqrN4GeqibQClXjWtz+vpOtEFbtiYg2Gg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=zLY9CaR7aQBT9kugpirUyAiTbzyo8aO+myf3vIVr/BA=;
+ b=hQHDDVwiQIGEurPc0H1Kv4TbHWjNyT7EtspJ344PMgwm4iSRpSi9MjMvqjnVt9WVBqnIXwpdEgQLQpy98pl1+hTG7TML4uIvUpRVIJUWuKwdPLQJz3021JvH0y+rJdr4kroPeXdHI3AziZRF2OtD/k4coCnVSR/cYDNMZ9sQGieO3SgSHDTsXcjt3wYm+OX12nB4l8g/OB++nH6S8GKY+PXbalVdBOO+bA4BxiX0jiscwOYpnqmWsWyL/f9s6VHyHZaZkhtMPlU204amN945wTHiDyRbuu1IJS4YlaBRsftS5VnoZMfc0FyZlhIJWplrDT8alW3maL+g3WPdcHt59A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=zLY9CaR7aQBT9kugpirUyAiTbzyo8aO+myf3vIVr/BA=;
+ b=VpxS3CDLgQXcVXFWnc5dWO+m3t2K6LR7X270nf6xqYXZh4JhC3lZMFQg1Lcl++/WNE+NsWqYfsjFzLSkOfJDZmR9CNSgt1udo3AKKA6hq6rX6G3GZAHYDJu8Kfst6rssK4Jsrnb1ZWbZhAlZNdqniJ5uXInYMHp5uVqxYSBOH9dMPcoiithFbzN9V3jC6SJvsOlguqn/r8oKvIRf7hv5Jxg+h6mQyX8yWo00fm42gR9JbPra8LetW1TtnzVQ0vpsNvZt+CzCxfrPHAX5ey/cLYJCEP3hLjZVG6WmElHXyW0Zxk9PNPCzaj45L1qz+03SwLOWf3yJ/XelttQ2kX12mw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by AMVPR04MB12673.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 9 Dec
+ 2026 20:22:33 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
+ 20:22:33 +0000
+Date: Wed, 9 Dec 2026 14:22:22 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Allen Pais <allen.lkml@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Arnd Bergmann <arnd@arndb.de>, dmaengine@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Frank Li <Frank.Li@kernel.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Miaoqian Lin <linmq006@gmail.com>,
+	Aniket Randive <aniket.randive@oss.qualcomm.com>,
+	Icenowy Zheng <zhengxingda@iscas.ac.cn>,
+	Vsevolod Nevorotov <sevanevorotov29@gmail.com>,
+	linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH v5 29/30] dmaengine: qcom-gpi: defer callbacks via vchan
+Message-ID: <axm4fniRiiZhXuTn@SMW015318>
+References: <cover.1796741955.git.allen.lkml@gmail.com>
+ <f3b6a62918a0ceebf29ac0fb33ed2356134407c4.1796741956.git.allen.lkml@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <f3b6a62918a0ceebf29ac0fb33ed2356134407c4.1796741956.git.allen.lkml@gmail.com>
+X-ClientProxiedBy: PH8PR22CA0020.namprd22.prod.outlook.com
+ (2603:10b6:510:2d1::27) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -105,63 +102,148 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AMVPR04MB12673:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 9505be0e-30e9-425f-b9f7-961ea6843643
+request-id: f4608330-cdae-426a-cbef-08df563227e0
+X-MS-Office365-Filtering-Correlation-Id: f4608330-cdae-426a-cbef-08df563227e0
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|366016|23010399003|1800799024|7416014|376014|5023799004|11063799006|56012099006|4143699003|6133799003|22082099003|18002099003|10067099003|261022075727099003|261022105027099003|261028144727099003|261026140227099003|261026121527099003|261021121427099003|261102123227099003|261009223027099003|261021123027099003;
+X-Microsoft-Antispam-Message-Info:
+	IlNtc6zJYQEp1st3GvKjH5yUBUAyxpUxSiO08MvHV16IkSycr/TZYc4yfULOVlqlVK5GUydYuNjW6NoBnSOf5YoCuvPnqL9tge8XMhX3KyPi7vETSwKq7NpC3Umc+IyfzDz45xkFvEyicfUsC8Cp1jKIRVQxNgZbiNW6rAkD3hfY8zUGJKItaNo10UER/CeLHtWSK1iCTpwF0L5B0Juf/PhEIH8t1Zsurv8gRSQckkg9ZaClDbYUAHrzMTcvJL7+q8EdYp5z0cAr/UYexdj0Rbkyb3ZnYuHDcMi/hczw/6YikwsnGwGf1RAHU3ngHPguK20k09967vG6d2VxtQLaOANCbM8dM7lUgvP5bdT9mrZF5C7QCFNpSEPp4lXURtNA/NMki8yXfvRDWkDZR2PYumJCP7IYkBzS9dmwzoU6ndLx7C7iito78gFDWH8kIrPTBvp7+cxu9d9yJ2337eAH9jTEED3eEHRH7Ns56+GQPMLqBYVad1r5g5Kl2eaTP9qS5cx7egWTqDiSs540Q96LUaaPbLWZcz/KApS70a6h2UJNCbg5orDzJnxX6R02r8E0pyNVJGv01l8FyAgMvUaUMTBv3s3i6UG7GjNMqAmQX+bcRLUHWNeW0Xam5vTWV6dGf71ylBTl5gBFgfsmK+jVmAA51VYJKZSvKjJiz0xYSNQ=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(1800799024)(7416014)(376014)(5023799004)(11063799006)(56012099006)(4143699003)(6133799003)(22082099003)(18002099003)(10067099003)(261022075727099003)(261022105027099003)(261028144727099003)(261026140227099003)(261026121527099003)(261021121427099003)(261102123227099003)(261009223027099003)(261021123027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?EATTvmNmnlkfBdG02NK23rX774oAZ0aH17iOp1FyzCrYfqTHmrAdqfgKogZB?=
+ =?us-ascii?Q?x75pVtEFrvE58UQkYICgGpfgWG/rs5hGiGnuUomT0YTiTcOLnuCZ5SxdG/aW?=
+ =?us-ascii?Q?TJegiLm8CZHbvHd8DB/MfuTXbSIBcE2Ns7lEYo0gdh3waw6WN9aDlrRdTQqn?=
+ =?us-ascii?Q?KKN67QHJdtpDNI6EnS8VrwGUc/UyYAWO187+ezFAP6K78gfknghrcAA/sCUh?=
+ =?us-ascii?Q?VUsKD32LO+PA6qaheruakdoVu2O+/44znPtis9XHlk/kAULD9Z3Y0Y4y5M2i?=
+ =?us-ascii?Q?ACHKZhria7nQYmYkE+0iQtP4geUBsfUtoP1Yj/o5UwBL47sLY7G9KnJDIToq?=
+ =?us-ascii?Q?IKl24cX9M3G/hnPu7lp9beuKylwyLL/yUzcFJW0PmsvVKrdcjLWd10oWGARp?=
+ =?us-ascii?Q?CAvkcliymeGFCzCINZ2ylEpugDBYTSidiQm8/2UKrO2V3madiS3VWWFLR5/w?=
+ =?us-ascii?Q?KDDxmnr6o8bazTvReZlUnnE/u5sCse1hOlT2opFosxy4XcXtuw39eUFp/YO0?=
+ =?us-ascii?Q?uxPhhYPVjOOtyocGjPR2kTbz40CPZNeLgdbGihNnZUWsbgiyAC5X0/A01aWJ?=
+ =?us-ascii?Q?4mBgo4NgyHCtgrDAef90a86DLianaVoVD3z5Kp2JccfCKwUJi7VLmaQb9bdo?=
+ =?us-ascii?Q?MbMnQa5Eox+KDt/MP+tqZQVplSncrKtfy2PFxkZbQiqGYE7onnZhNuTdq/LJ?=
+ =?us-ascii?Q?XRyleQ7CKEwJMA1hVQjGc5ibcBXw5Q5HzwNcew0/JtH14oCajZk6sN4CUwzH?=
+ =?us-ascii?Q?kWMSRc/mIbealI56uNFsHqwKBN0yxDQgzQWzL8IW8V/m0E6WiFH4W9G5559/?=
+ =?us-ascii?Q?aYW9xfiVzwXXSoEirCNhWvmFuzev6+lR6ILtw4wrJWGUqaLtSydRlqmr2ot4?=
+ =?us-ascii?Q?+JO91lMTr2+NbQGBF3M62F5jKsa42k8HAfawmwXyDjtbYEobhC+zb3yAhTS1?=
+ =?us-ascii?Q?J9zMxCJo6NaPC6Jdm2+a3RrWX/L39L8v8SZAvDKoeXXxs44riXUgZsDBelYX?=
+ =?us-ascii?Q?ElvEvSFUSyMYWukw6pd783f1Ni7+11vfTHaXU/lLf6H8nb7qheGh10thEIUi?=
+ =?us-ascii?Q?yR19OEQfgnriSG76tynQikyP3oVXeaewU8JZETFzGQaumOmK2eJa3nkrZvmh?=
+ =?us-ascii?Q?chQ7GyJz6dXmqLwEwfV/98wXTwHkQmZvXYhWR9AKfvMz9QAi5sjkl3jW3iHn?=
+ =?us-ascii?Q?JUQQAIRLiL5rG5Jaq3UA2rK7h3c0pGhgHI+oC5+uM2F+0rTPF292Dan4ieac?=
+ =?us-ascii?Q?PT2RaVcgrE/1CzVWTPH/w29UwIE+XbfajPqohR+2OB38gIsLa6VPcooyJUZK?=
+ =?us-ascii?Q?HO8YHufapSJaDaXSg7A1cBd0ajMu3PnC4uEEDhysC82yMYSOCa3qbUK4N3PM?=
+ =?us-ascii?Q?x9BjAD2nXzqTRCHnuCuyJ+PoccUJo5ce0feLNflF4JoUGBUpmQrr6ZYXMt22?=
+ =?us-ascii?Q?WbGy5b2BzpsoDQBQZy2xtxEORIAa0FwbDToRs7FK7JQ1VIMYm+MBIW0oKVnA?=
+ =?us-ascii?Q?qSF2dN2oXRytJSs9SSobqIDliZga3IN8Ypx8cHKMx/Q0R7YHNEYOdp+zhu0N?=
+ =?us-ascii?Q?+QQDxhfIgijZXv/3FXs1epV5QzLVf8BEDGSnCAn4lxoHpKJ1xJnz3FLoV3RB?=
+ =?us-ascii?Q?hK1ibmsVJxUIHwWZNcB/8PstEV8VsWi2s1nuMtIYFPoVnw7akiTtKkJjRSdU?=
+ =?us-ascii?Q?nPenKNIF0qPjGd+briA80iZGQhnu2ZCkkc3mhF16Fy7c7uyktkhn16h96c2+?=
+ =?us-ascii?Q?4D4em9i9YKwESmiIJ2ZYNI7tShg2ph+v0PWLT+La33kmFbN/1Yr8?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f4608330-cdae-426a-cbef-08df563227e0
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 20:22:32.9803
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: h+khS4Vf+9yeNm5bC9RgQdD+/OHw9OVUfiVbdtdEo7uQWjGp5A+vEZ3iNVmerg+XeVlaEOvvIdwap507R462BDRfMt5v9HAqhk++tbcZiFnVOlhMAKAMbTidr5J5N87I
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMVPR04MB12673
 
-On Tue, Dec 01, 2026 at 04:44:30PM +0800, Shawn Guo wrote:
-> The memory of an exported dma-buf, of an invoke context and of the init,
-> map and mmap buffers of a fastrpc_user is allocated against a compute-cb
-> device. Userspace may release it only after the channel has been removed,
-> e.g. when a fastrpc daemon closes its dma-bufs in response to the remote
-> processor crashing, but fastrpc_rpmsg_remove() destroys the compute-cb
-> devices right away.
+On Tue, Dec 08, 2026 at 07:19:46AM -0800, Allen Pais wrote:
+> Complete descriptors through virt-dma instead of invoking callbacks
+> directly from event processing. This preserves the transfer result for
+> the shared vchan BH, which invokes the callback and frees the
+> descriptor.
+>
+> Because callbacks are now deferred, synchronize the vchan before the
+> channel ring is freed in gpi_free_chan_resources(), so a late callback
+> cannot observe a torn-down ring, and provide a device_synchronize()
+> callback so dmaengine_terminate_sync() waits for pending callbacks.
+>
+> Signed-off-by: Allen Pais <allen.lkml@gmail.com>
+> ---
 
-I hit the same on an SDM712 phone (Xiaomi Mi 9 SE), without an exported
-dma-buf. With "misc: fastrpc: drop the DSP-response reference on channel
-removal" (5cb8f2410bee in linux-next, Cc stable), an invoke that is in
-flight when the channel goes away no longer leaks its context, so the
-context and then its fastrpc_user are freed after the compute-cb devices
-are gone. Stopping the ADSP while a FastCV client waits in an invoke
-with dma-buf (system heap) arguments:
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-  cma: 151 pages are still in use, not freeing CMA region!
-  cma: 1024 pages are still in use, not freeing CMA region!
-  Unable to handle kernel paging request at virtual address fffeffff7fffffc0
-  Internal error: Oops: 0000000096000144 [#1]  SMP
-  CPU: 1 UID: 0 PID: 8249 Comm: fastcv-test Tainted: G           O        7.3.7-sdm670-gb65b5a2fdccf #9 PREEMPT
-  Hardware name: Xiaomi Mi 9 SE (DT)
-  pc : dcache_inval_poc_nosync+0x28/0x54
-  lr : arch_sync_dma_for_cpu+0x2c/0x38
-  Call trace:
-   dcache_inval_poc_nosync+0x28/0x54 (P)
-   dma_direct_unmap_sg+0x100/0x228
-   dma_unmap_sg_attrs+0x28/0x58
-   fastrpc_unmap_dma_buf+0x2c/0x38 [fastrpc]
-   dma_buf_unmap_attachment_unlocked+0x5c/0xb0
-   fastrpc_map_put+0xa8/0x190 [fastrpc]
-   fastrpc_user_put+0xd8/0x224 [fastrpc]
-   fastrpc_device_release+0x134/0x174 [fastrpc]
-   __fput+0xf8/0x2dc
-   ____fput+0x14/0x20
-   task_work_run+0xa8/0xc8
-   do_exit+0x1f4/0x7d8
-   do_group_exit+0x70/0x98
-   get_signal+0x524/0x558
-   arch_do_signal_or_restart+0xa4/0x13e4
-   exit_to_user_mode_loop+0x78/0x14c
-   el0_svc+0x78/0x94
-   el0t_64_sync_handler+0x68/0xdc
-   el0t_64_sync+0x198/0x19c
-
-The same test without that patch doesn't oops: the context keeps its
-reference, and the user and its maps leak instead.
-
-This was on 7.3.7 with the five fixes from "misc: fastrpc: fixes for
-v7.4" (all but 6/6) and "misc: fastrpc: make put_work scheduling
-lock-free" backported. I couldn't test your patch, as that tree doesn't
-have the fastrpc_cb_devices_create() rework it is based on.
-
-As the channel removal patch is going to stable, it looks like this one
-has to go there with it.
-
-Thanks,
-Andrey
+>  drivers/dma/qcom/gpi.c | 27 +++++++++++++++++++++++----
+>  1 file changed, 23 insertions(+), 4 deletions(-)
+>
+> diff --git a/drivers/dma/qcom/gpi.c b/drivers/dma/qcom/gpi.c
+> index 665d8a0bbaf89..196c1971e5634 100644
+> --- a/drivers/dma/qcom/gpi.c
+> +++ b/drivers/dma/qcom/gpi.c
+> @@ -981,8 +981,12 @@ static void gpi_process_imed_data_event(struct gchan *gchan,
+>  		result.result = DMA_TRANS_NOERROR;
+>  	result.residue = gpi_desc->len - imed_event->length;
+>
+> -	dma_cookie_complete(&vd->tx);
+> -	dmaengine_desc_get_callback_invoke(&vd->tx, &result);
+> +	spin_lock_irqsave(&gchan->vc.lock, flags);
+> +	list_del(&vd->node);
+> +	vd->tx_result = result;
+> +	vchan_cookie_complete(vd);
+> +	spin_unlock_irqrestore(&gchan->vc.lock, flags);
+> +	return;
+>
+>  gpi_free_desc:
+>  	spin_lock_irqsave(&gchan->vc.lock, flags);
+> @@ -1067,8 +1071,12 @@ static void gpi_process_xfer_compl_event(struct gchan *gchan,
+>  	result.residue = gpi_desc->len - compl_event->length;
+>  	dev_dbg(gpii->gpi_dev->dev, "Residue %d\n", result.residue);
+>
+> -	dma_cookie_complete(&vd->tx);
+> -	dmaengine_desc_get_callback_invoke(&vd->tx, &result);
+> +	spin_lock_irqsave(&gchan->vc.lock, flags);
+> +	list_del(&vd->node);
+> +	vd->tx_result = result;
+> +	vchan_cookie_complete(vd);
+> +	spin_unlock_irqrestore(&gchan->vc.lock, flags);
+> +	return;
+>
+>  gpi_free_desc:
+>  	spin_lock_irqsave(&gchan->vc.lock, flags);
+> @@ -1992,6 +2000,13 @@ static int gpi_ch_init(struct gchan *gchan)
+>  }
+>
+>  /* release all channel resources */
+> +static void gpi_synchronize(struct dma_chan *chan)
+> +{
+> +	struct gchan *gchan = to_gchan(chan);
+> +
+> +	vchan_synchronize(&gchan->vc);
+> +}
+> +
+>  static void gpi_free_chan_resources(struct dma_chan *chan)
+>  {
+>  	struct gchan *gchan = to_gchan(chan);
+> @@ -2019,6 +2034,9 @@ static void gpi_free_chan_resources(struct dma_chan *chan)
+>  		gpi_reset_chan(gchan, GPI_CH_CMD_DE_ALLOC);
+>  	}
+>
+> +	/* drain deferred completions before the ring goes away */
+> +	vchan_synchronize(&gchan->vc);
+> +
+>  	/* free all allocated memory */
+>  	gpi_free_ring(&gchan->ch_ring, gpii);
+>  	vchan_free_chan_resources(&gchan->vc);
+> @@ -2288,6 +2306,7 @@ static int gpi_probe(struct platform_device *pdev)
+>  	gpi_dev->dma_device.device_prep_slave_sg = gpi_prep_slave_sg;
+>  	gpi_dev->dma_device.device_config = gpi_peripheral_config;
+>  	gpi_dev->dma_device.device_terminate_all = gpi_terminate_all;
+> +	gpi_dev->dma_device.device_synchronize = gpi_synchronize;
+>  	gpi_dev->dma_device.dev = gpi_dev->dev;
+>  	gpi_dev->dma_device.device_pause = gpi_pause;
+>  	gpi_dev->dma_device.device_resume = gpi_resume;
+> --
+> 2.43.0
+>
