@@ -1,46 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=18.194.254.142
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796830435;
-	b=Iy/URHBxujOQ/PLPaSX3Oj0PsfhTTp6qrlIr5NFdQ7nZYi0+R6/FP+wnRBvInsdczRAw
-	 jU2XanZtDbSc7RTq24Yd3F+j8WIvyHQ9jKWcGw4iqQQLtFgee8DsJtBYHoplzCA8o+Jg/
-	 jrAr22+YPA9QVwZrWJOkAOazLtih0hpoAPSkpVU2bsc7uMIBxTw03lemZom5cDBMPAZJK
-	 3/7QU1wL/A4VApJiDLdzVLEXp04WYvfxKc5w8+pCuxmsThnb2MkABK3aPmh8wAHqbU6Xm
-	 1t8qxhdr+6Ur62COqT09JpbH47mh52RlfbCoLIBSG4yeSP24P6lbFeKIVDbqgngQt0w==
+	t=1796830883;
+	b=nMe7GfTIvOal2NgLy0IQIP6ZfeiYRraHZsY76ht9IqXSTkSARWZWU5xEDb8nh4tPjQK/
+	 sdRaRL+6z1Re7Zep63bl7Jv+V6xgg2qedZHDVfdbDU78zknILiQi/SrGtRzyeacgVKwzy
+	 omF1c2uWybo3WX1yzbiliMZvlcdM+TtSMAp1/9G/PxXFD07ygQApjmPKmtMh9pLY1MO/e
+	 5YMvMQHlA73oE4dq7FYO/BKFw7wwLvLrOhrIuuqHT3Stg//dgpAkkmsTLeqlLdK7OhJFj
+	 QQ5L0H/46amk5KyEZaugNAYEsn/fPb2ZCi+80TYHj7qyUL/VWQGf4MoO2nIhE+YunaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830435;
-	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:Message-ID:Date:MIME-Version:User-Agent:
-	 Reply-To:Subject:To:Cc:References:From:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=K/8A8qWCxDYffMoz7cJoXuPfjX8QfpRikbV2LLQ5ONc=;
-	b=TXj5EwLaNIGugajBohjOni9GWRPMGpOZgpuVtL/flKX78Bq1b0quwuRciYOAr6j6WDJg
-	 DFUUl03bEFL2LzlR4IrXMeem3BLrgo8SDg51hi6GbfUH9wKTuN6G8mjKbKjnz805n4mKm
-	 V1fQSKmJEtGF9zLV5yHLEVmk2tEe2RFu1m5cAOSQc3bnk79Z32ENfGm0yimjwPnjs9e2j
-	 mLTIB6iiy/b1x9uJAQ+tsw0k11POacayOKhdHayMq93x+CR6KJzKzmINSzla2ytL9Rz7i
-	 emql9CwW+dzBZRJY2v+rGWAtgbgt8DK7rdI9KIqkG53gjJMsUTj8mwXeoxtSNcoLYMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830883;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=r7kJaTw4ddGOEuK1Q0hDYgNuhOY5BhnrQ3fcQWlQ6c8=;
+	b=EOkeQ8OJv9YwSsHW2KF0jzIvgWjA3a2YhS/Bjn9+KAt/RC2UhzbuperG2fmQw3p25nt/
+	 YwXm5CBdjJEjuI+zBaKvI5kPJbF10PtwG6i2i/LAk9CHXA7mGpqDJJn7t4/PdYde60SiS
+	 fqEy/JNd/ahV17XVQ9EZ3nlsgTnpQxYyJJQBVjLeJM6B9yrEn8+T+JrrJbM4z04AM1i7W
+	 pY+s0Iqbm93Q7fZrqjxAHCsIXgwZllzg2hufLZbqR8C0sxnB6tu78HY7VtFgo2WhNp2XP
+	 fo2i9OV+PdOt+oGflHwM04D5LC0p+k4NovzDHqUjeqinQq6nR5Idm32gmS8Bm6V7UBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=radxa.com;
-	spf=pass smtp.mailfrom=radxa.com;
-	arc=none smtp.remote-ip=18.194.254.142
-Received: from smtpbgeu2.qq.com (smtpbgeu2.qq.com [18.194.254.142])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oldschoolsolutions.biz;
+	spf=pass smtp.mailfrom=oldschoolsolutions.biz;
+	dkim=pass header.d=oldschoolsolutions.biz header.i=jens.glathe@oldschoolsolutions.biz header.a=rsa-sha256 header.s=s1-ionos header.b=wfIAxq1X;
+	arc=none smtp.remote-ip=212.227.126.133
+Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCF36606A31D;
-	Wed,  9 Dec 2026 15:33:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCF36606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
-X-QQ-mid: esmtpsz11t1796830377t985eaa04
-X-QQ-Originating-IP: vTgRm3g9CkRe/oHbgtabJl2bfVJ13voK+W45LKU4BGc=
-Received: from [127.0.0.1] ( [180.159.160.209])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Wed, 09 Dec 2026 23:32:55 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 2623183950336598580
-Message-ID: <4CC29CA25B115432+4dffed77-f546-45e1-b801-ec44dd1ceb27@radxa.com>
-Date: Wed, 9 Dec 2026 23:32:54 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8233606A31D
+	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 15:41:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8233606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oldschoolsolutions.biz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oldschoolsolutions.biz
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=oldschoolsolutions.biz header.i=jens.glathe@oldschoolsolutions.biz header.a=rsa-sha256 header.s=s1-ionos header.b=wfIAxq1X
+DKIM2-Signature:  i=1; m=1; t=1796830880;
+ mf=PGplbnMuZ2xhdGhlQG9sZHNjaG9vbHNvbHV0aW9ucy5iaXo+;
+ rt=PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==;
+ d=oldschoolsolutions.biz;
+ s=s1-ionos:rsa-sha256:QYxzlinGsqsiudB8UYmsudst4pyZ
+   fEbrc7wo4VaHy1eSMFO4WcCa5znE4N7skHIHIMbpHP29YxCnn3Hg1iHhfZaCqRpCGpSQy/9K+wo
+   RMxrL6qdFPmmj5CN0SNxp2/qIIR1H6DevKa+hXMyNZGfug7QpfEOp/xzTl8+lng5s2Ft33dtx8b
+   FqxpM0I+S8kDHNuxhhQDt0YMYOO0Brei8QWqHFiwdu1JicBWFd7PqXnqoySTbrItaT6rWh7q0be
+   V6qxA0tQgm5Ey7EDRXHknRehPoH0EWx1PIQrbn+c6xEBsbLZ39t7YqslOeaNgLsEwNm90G69j5O
+   bVEOqx3h/MF71Q==;
+Message-Instance:  m=1;
+ h=sha256:
+   HVMntFgWUgigM5GYiSErLAd/OW/zcFVaS1fX9DYOj7M=:
+   r7kJaTw4ddGOEuK1Q0hDYgNuhOY5BhnrQ3fcQWlQ6c8=,
+  sha512:
+   1YNg7HGqEGovkKRNUQ7eRFoWj1x/5p/oHq+fWGC7+eCfeXLPzzI1grw5VOTp9Ss0rIzAP2VTiUGAjTMXx7W4ZA==:
+   rv9F6AC9eJYnfKUnPpC+EA6aIX3+bk1w6KYyhVwQE1qQBK12rGKkQkBLTBpYjgPoTUpsYOw7/q/A5ZiN9dub1w==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=oldschoolsolutions.biz; s=s1-ionos; t=1796830870; x=1797435670;
+	i=jens.glathe@oldschoolsolutions.biz;
+	bh=r7kJaTw4ddGOEuK1Q0hDYgNuhOY5BhnrQ3fcQWlQ6c8=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=wfIAxq1Xp7L+Sl1KtDK/vlwmwSPO1+VzysxR6yejV+8hFuXY3SwjBa0Rfa7qm288
+	 Or4gVMJbmbonNX0sLjHKgV6sTeTv02HJcqNPOc+R8WZs2d4MlOQ+QwDMXH4c5gAE0
+	 q5iRbz5EGGKjjWGGd9leVgyUcTuMnSRc0ezYmAC3puPfea2Ly4oMcUeCkdgQfp9/m
+	 nT5w5iJjEMeDu3fjNyyb/2jYl2SYLZnHgBbQI1TFHcWY2ea/zsUFk9gzJ5+XxUdDe
+	 2MDuIc5w0GgpPralFsDIaQ+SLsXSrPFO6sVWfPRjRB1yeESozpnIYGrbKLduKeqsy
+	 YqAsaktdEczpq7vM5Q==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue009
+ [212.227.15.167]) with ESMTPSA (Nemesis) id 1MdNTs-1yAeXd3bGa-00iXYz; Wed, 09
+ Dec 2026 16:41:09 +0100
+Message-ID: <2b5f95dc-2a58-416e-9e8f-492f36699cd6@oldschoolsolutions.biz>
+Date: Wed, 9 Dec 2026 16:41:08 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -51,56 +83,92 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Reply-To: sophon@radxa.com
 Subject: Re: [PATCH] PCI: Avoid bridge D3 on Qualcomm SC8280XP
-To: Alex Robinson <alex@ironrobin.net>, Bjorn Helgaas <bhelgaas@google.com>,
- linux-pci@vger.kernel.org
+To: sophon@radxa.com, Alex Robinson <alex@ironrobin.net>,
+ Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
 Cc: Steev Klimaszewski <threeway@gmail.com>,
- Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
  Manivannan Sadhasivam <mani@kernel.org>, linux-arm-msm@vger.kernel.org,
  linux-kernel@vger.kernel.org
 References: <20261208213516.3216-1-alex@ironrobin.net>
  <20261208213516.3216-2-alex@ironrobin.net>
-From: Xilin Wu <sophon@radxa.com>
-Organization: Radxa Computer (Shenzhen) Co., Ltd
-In-Reply-To: <20261208213516.3216-2-alex@ironrobin.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: M83iEva+1QDBgii+3u/hYvGbheXKBdhvS9RkqrJJf2Qkq+hSSkQ1GxCz
-	fTD+L4Jvgej/oxrAb0SPLfZuc29bvd70gdBPW6tK2+pffY5IiglRMLEyheog3mbHVqbeSSk
-	VmU/dPuAutqvd2oY1ukLWc6Z9tASQQx9R/p1BcytOnnjMbTufBGiclsR/Pd83dPQyrt23xH
-	erhU/YXGHYJ0wya3TFvESF2Y4NRqXUMKxm2gzoUC4JK1Vr2iYA1G09BTaXTVSpZyqtFTIZB
-	u7B+39cfpMtSzO2gZehoU+x2LDvx51LUnk6dguQXj7sHM+3vh13d1V8vLlJmQ8J+WAzuBsB
-	Ir07OmaRYZ1XfhJ3dzKPge7BfYca7wFG2npMfykG2nMBg6IvNFt7iVofsaqeMDkpbV0OAsl
-	iv/6jfOWUptv2MNPd/daR9MVfJDXVO/TMMbN/Rc7S0TmSCfsx1F48Ic0HmtVfI8cMN7H/6G
-	PkxuoXnbeXhST2YE5mWS9Bhq4N284f530pLgN3MMv7ZPBytEHJRCEywJyWgFm9X3kcSyS5p
-	WP3yx0onax7Yl2pfcUN+scJGwp2Wub2SmpP74SIjBlkbPQmJ537+sAPZFaIAFHye67vqs6r
-	kFe/4nG7PYtXEMrGYbr7h96QYc5dsZwBSZTs0isV3PjPHjlbW9JKttDqzQwLsZfEjU0SeTf
-	uwmCn62PJKBB6cl3RV+6iFRgiE0kTj0Bx+Cpc7r6eJ5llxH74Huh1zrhvkhFBDgi0x4hByk
-	xtjnO3np1hSDI0lbK1VcC3rQ+vJjognQLbrxoeflhARQ+XB4XDitSFvZ/xjvLakNDhPETgn
-	soR2zmYEzHHNbXvUEzvrKjOOmLgFOgmeys7EgasHjwTFiHa0YAN8JtVEjsJMCSLDqbr5GZV
-	k/2e/AhQXHu52yuWABSg/kEqvCmVr4iqId9VHmMbJC5VGmbqTX4n71h3Z7h9cKDrxyIMTey
-	TF0/2pTCTl2QvD7vctXeolUzcImyf1e4FNveTrp+YWQyeN6GrA/MpDcUKUN/3+2c7uTOFsl
-	sTU90RsFtKH01PWvLt6ZDIC1aUc6w=
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
-X-QQ-RECHKSPAM: 0
+ <4CC29CA25B115432+4dffed77-f546-45e1-b801-ec44dd1ceb27@radxa.com>
+Content-Language: en-US
+From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+In-Reply-To: <4CC29CA25B115432+4dffed77-f546-45e1-b801-ec44dd1ceb27@radxa.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:PXlPn5PPZH0prRi2VUg4aPDp/kl0EDb5GuRVQJG+yGJUgnDkmDS
+ OjQEu9LHZH2WED5R23gllvOJAn3ZBOdyTb1ZPgoi2IW4Ls+nJ+Em0oMVZ6xq6e1Ly3YtuBN
+ sbC2VT3TRJvzkpz3KFEUvpqJANnvGrieWQ+k7vaaDPEfNG7vk4O/Zo00sB1xFgrhsvGzu+t
+ dTba+5VT7Iqt6IKDomolA==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:+hlKW8Is658=;68GVv8n8Hog2grthPBrYLjpQ8j0
+ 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
+ vOtM8Uro+g==
 
-On 12/9/2026 5:35 AM, Alex Robinson wrote:
-> Since commit d4c79b63d82d ("PCI: Allow D3 for native hotplug-capable
-> Root Ports on non-x86 platforms"), suspend entry crashes on Qualcomm
-> SC8280XP systems when a Root Port enters D3.
-> 
-> Keep PCI bridges in D0 on SC8280XP until the controller-specific issue
-> is understood and fixed.
-> 
-> Fixes: d4c79b63d82d ("PCI: Allow D3 for native hotplug-capable Root Ports on non-x86 platforms")
+Hi!
 
-Hi. Could you check if this patch fix the issue for you?
+On 12/9/26 16:32, Xilin Wu wrote:
+> On 12/9/2026 5:35 AM, Alex Robinson wrote:
+>> Since commit d4c79b63d82d ("PCI: Allow D3 for native hotplug-capable
+>> Root Ports on non-x86 platforms"), suspend entry crashes on Qualcomm
+>> SC8280XP systems when a Root Port enters D3.
+>>
+>> Keep PCI bridges in D0 on SC8280XP until the controller-specific issue
+>> is understood and fixed.
+>>
+>> Fixes: d4c79b63d82d ("PCI: Allow D3 for native hotplug-capable Root Por=
+ts on non-x86 platforms")
+>
+> Hi. Could you check if this patch fix the issue for you?
+>
+> https://lore.kernel.org/all/20261205-sc8280xp-icc-d3cold-v1-1-931b141891=
+f5@radxa.com/
+>
+I did, and its not enough. Sending the root ports into D3 crashes the SoC =
+on X13s at least.=C2=A0
 
-https://lore.kernel.org/all/20261205-sc8280xp-icc-d3cold-v1-1-931b141891f5@radxa.com/
+with best regards
 
--- 
-Best regards,
-Xilin Wu <sophon@radxa.com>
+Jens
+
