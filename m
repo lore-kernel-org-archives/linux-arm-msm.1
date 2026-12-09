@@ -1,103 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841319;
-	b=R+lpgpbXq8eeWPThBjOjlq28n3j6bIHJe4MCKMh3+w2SNLpa3F05QFwPLYpUN6WqF6ne
-	 EmnoyjDqLWaNb87wZCcV39x5kjyLeL284GiJy9tEhMJy2yvH81nFpf9TXcEb4OvKstwrq
-	 ArdNe//LEuRJEQ1co1RYpL7cD5DrUnK0vcV2C9UZxfnUtVzllZby7VJlC2uA7rwrC2s/9
-	 JRkKtcFkYKzHDR4nZMYACB1SjF8Kzv0oJWfeQnJYI0B74VxvRTSvggoYIJ+9e+CsMulOM
-	 gPxOV/6IspF8Crm8lM9kn69rIm2qVPoPgNvYjopfRKt9j33ojIvYvBVDDLxWnqMo76A==
+	t=1796841329;
+	b=Q0TKHs5qZhtIq3PHkAly5AEgZPD9HdUD9Wdm5/9/7ceTk+3tPodXT1ZakanhuT27QP+z
+	 6tfmkehJhXncEKYqZXm1sev1kyGHbZMrI7r3lY1fR3MuoCifl1oQJCamEzvI2PxRJUawU
+	 c7dkKXvBUK57Esdo+RQEXSqWhzQ4VWuEEWA86+SZc7DsUI/y1+6Nqisk7ypYwxqK1yPF0
+	 Q6zCg2XOSBRlilBvkmceZIZ9MBfaaOL6BGX47STJEJuNGrSqEn/sOW49LIfAMoVML/p/v
+	 j1EYVO1CUmsoVHYtLPVtmQ0O5cabEpbwYq+MpEQiuaznd/tBkL1sFMWIoLh6OhiDHxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841319;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841329;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Ef+Iu1+pQbm+glTO3lK3IdKxBOSote+pKoWtsEg3bjo=;
-	b=IQFsfIwsd0l3Tgvj93MZgASJJM0gua9dPBHENy/o4E+QYc7qZuRJpA9iIJQ9gNRc84B6
-	 u7279MpalnJnxtBoRgeHbrXr40+nB/z6PAuJAwevmz7myMz5LiUMghYijROLENVWbs5/F
-	 ceiH2FB+wEJ8zLf6c/5GvfwEjJt6wBaL2R5z2sR+AW7px4YvVfAAXXMvJFdd+tud+y30R
-	 k8gboXNqG3lDtDbnzZl6bTRYh8iNoOgAtCJM4J7IAMix3hR4YdMxvWtWjT0NTH8a9qs4M
-	 dR9doX6Ftf0YYuY5OVsNAi1pMdEzmTXfq0ZiLfNzVrQCZXAYthXq9vS17Qz/5iDaX0g==
+	bh=7CeneKf8FUPi6Q9s1OuoMLjb2A5D8fiDWSIqlZKjwWY=;
+	b=R0oyzPHS/8/wSMU/28guYQI+eVOm5Pl4kzJM3FPWSYSdWyjPYRWJbJ6XILWxWoEO+fnM
+	 TvwWDiEZoKmcESvrVlUyCylQC/FcmCJQX/egOFGM5gOKcuDKVftIMXb8wqDt7Bsu9OFfQ
+	 stP5+YLNK/EO77lybUcHREqjQtjMa45SOcnMyzJ3U+LBMR7QcPyQZcNliVbajTEQCGBb+
+	 LHqXyA/SYT8zNSmCSR/5DILsSbr1e+1N/1+UfQ1RbkURjnZupITDhWjNkGMQEQ9xszwZQ
+	 ERRTCpLsgxo2IFlKLWjGCFZ6GEMI0u6hnX+opTPPBsGzQosVxtWIMTmGsx8yD06n3bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Pe3/WSjE";
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XWzGWTWK;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8998F606A323
-	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 18:35:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8998F606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF2D0606A335
+	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 18:35:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF2D0606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pe3/WSjE
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-48e47347279so742801f8f.1
-        for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 10:35:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XWzGWTWK
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4b467581b98so8497275e9.0
+        for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 10:35:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796841318; x=1797446118; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796841327; x=1797446127; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Ef+Iu1+pQbm+glTO3lK3IdKxBOSote+pKoWtsEg3bjo=;
-        b=Pe3/WSjEB4SQMCeV/RfcDIyMVd2DpGvvV1nBiAtlKI5WDxtCFlI63Xtl/Pgt9adKop
-         eg0bpj7/1xwEQ6hhPRd+7TkB0AzTu5487/Kq8nKcuZiKeDqP4jgtvR1m6fVDRciokbPi
-         VvQQ8VPp2pixdV7S7T0orOH4Pc7GnzKfhstOk3uRF/GL73Z2FhBFJ+xMdF/qg8TWQGn1
-         401Mfu404mOR1gme4HQMVFxqxTYzJ/FdDXzMFP2RKX/etCi/108zrIcPmMbcM0qj+ws8
-         4ndxWjd+QQwGb3A6cKSGzmZnvnUrc6wF+0hT9L2ZPJsufDgh+krY7/nSbOfHN3wqbr+5
-         sI2w==
+        bh=7CeneKf8FUPi6Q9s1OuoMLjb2A5D8fiDWSIqlZKjwWY=;
+        b=XWzGWTWK3J85W4afOT2Wc+KeH81ZUx1HT7kFWHpw/XhWW3Ff4pWqCZDEHHsnG1FuBV
+         niXiSbq6YX9D1v7/hvC+6S/Ov88FsCaTv/1JYN6b9X+hRZwN5Ts12B4LhLClvwovTV88
+         urViH2jl2vT2tDFMQfUT7jv2Z7f7xvz23GVRAkAb++0x8zm6cuCuyVlhuRk3nd3eIPZy
+         ctrNrnbQNDn52rx0xp9xexphBhc6+plT8iZnbXF/FaSv1VeQzMWBcby+UTnZGNUt6Yuy
+         XLKnuwGMijExo3ETY/OMySnXJrVXpgatSIyvQw7Itig7HeNwFz1tJMoO/1b9h2Tber7s
+         WYiQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796841318; x=1797446118;
+        d=1e100.net; s=20260707; t=1796841327; x=1797446127;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Ef+Iu1+pQbm+glTO3lK3IdKxBOSote+pKoWtsEg3bjo=;
-        b=1pXGodIzEdjIzoScIHZBDadkFps2QDAJl3tP5oHokktO8voxVK3JoGih3VWs0E07JU
-         1MdIoCr320w8c4g1U+siEJUz4MWBij7Eo+N1b735j1bDCZv4/K4OBQGCIFQu5oNcSb7N
-         3pY+3IQLv/vcBJOc9qKSaRmE9PK190J8CmS24ZwWFVA/pdeboqDJ94o30Wfq6RgN0TwN
-         FXz6E7zCLWQ2ygnXhhBZvc+370etPevZnC1esTsQzeAwrP0zGxtSKSBwnIgDIf4z2GfQ
-         f9jDBHlN0xaOdqM2NOcwF8hJQsQuxMfwIX+cjJHqWespKt7aOG2jrdGcWpO3iOdbm3J6
-         FqIg==
-X-Forwarded-Encrypted: i=1; AL+hErHGUQ9LjtvhnVVX16Q4Kayw2V7LB9xXuZXvGkXx4Dvku+QYQAsy1zBPlqZfYvYLiwc4wrXInZWCT7hs7lr9@vger.kernel.org
-X-Gm-Message-State: AB4q+uEiOoQIeONgB5GfGwXuldViiIQmmcO/3M8FoYU5htii/U3EMJTw
-	QXfBnf9FiWlTiQxwGvigtSQ8D4pyCyAiXDYSYGzEd2xheWvN9HbgySpk
-X-Gm-Gg: AZFdTZeY+bdE71wcZG/fqw/BfFYllJn6P17KK7PL2BlVqj2fk/BHGwQjpyHxwx/HJf3
-	SqLf8qbYu9f607fmjL9F+hmXnL0oHF6p0pRzXQgGRyTek6NNYPlaUBLsrEqmH5V5dM/Mh4Vq0GS
-	NPH/ChUwCrDiHzsL3Jrds2rm0TRC7KIwG+1npyRC4L8hEOtPbfsAqoV/0hH3osHAhP84VbHZrhr
-	r3xSHCXqIX/xrVYOeNnQhhcmhLUxjPtRCYpHJczi2qHZmvKlYYJAQIzid/Zq5bE3iZ4hhd5246r
-	XJndkoKdFNefvoyvPvj0anrRDFbXx9Rt11VxS+EBAXYeNRbJeEZTJZz9XgBsolmOxUIVTP1pct7
-	DpzJNhzszClonpsERcQDNv8dSWvrW6M3qtJLgOJTuupcEFBzCSnTlnwXr2c+fZtvOEqNNgGFRS7
-	6qsIenCNzwBHLLQcRwpgJgu3h5DM8DNIIiuLEQnBcbTOxi08qvVi7Lld5T9GSd+LftxawSgk3q7
-	y9bshvzZb15SSMMPuBFdH6nDoeUVMu2nVm8wzePoJqm3sIDyF++Bzd3H8ml8n+7X/IuEaR82p8R
-	W8eFQpNkgbWUVqjbhGyPGbs1nYqahiN1tVBYwumLX2cEqzuACW6e60fGt6KWeglRccEeHzaDDd3
-	ofvxwfwtfUe79owaSFrDqTQg8QUhQnQaWgPQqir+vPB9zvxbS+GRTIRZ2psiS4Xtirg==
-X-Received: by 2002:a05:6000:2b8e:b0:48e:5e20:1371 with SMTP id ffacd0b85a97d-4e03fc98b7amr4983275f8f.4.1796841317681;
-        Wed, 09 Dec 2026 10:35:17 -0800 (PST)
+        bh=7CeneKf8FUPi6Q9s1OuoMLjb2A5D8fiDWSIqlZKjwWY=;
+        b=LIQAWng1RQ9xbyMFrnSAHVq+MMKMaycL/Gr0iAsDvHm6iC1gnQrCEy73DwxjXF5eKD
+         kEiyapCvJguX31vuIAOtrOau1jNJpyZSeGbyvAl2esdZhTO3zBvcq8DecCJj8IoHBYG1
+         aezUEbmESBwGPdjfzb0RcuBVnDVbHSppyjMiDtZnctlRAigOz9fCjFKM2wUtpEeLxkKZ
+         hfgocdMhUPO9ZaqzXg2U4J4iJYlKIyOUNrqn1UHnwkNl8P7VJQua62JuDVd4WY9I9Ml6
+         hX9Q8u9O4UZqDD5mp9hXc0YqkRmGlZg1he8xit0YmgP/ctqxI6g/ZMfzTXyLPxwi1NJ3
+         ClaA==
+X-Forwarded-Encrypted: i=1; AL+hErFUMmzP2YMzYC5IKuNq6wp1VPMIuHbfFndcQfy4i+DLgfFH7tOhFe6HnQic4HDx9EJkKI/PWBkiyBWdmUal@vger.kernel.org
+X-Gm-Message-State: APuU4Z/X7QcUYO28XQIbgkwKv/Ukef24GcqNr1I7LL4VfJUZB0JtJmHs
+	P5nk54bQfPVwEVfGR3BQVJ+HTaS/S0KjssWy8dufo3IYARrNiJYtXttp
+X-Gm-Gg: AZFdTZcvRW4KsBKzY2A16MKjRvcrIECpN8VbHFx1kJHAITW+WDYgx8AlU9+Paq5qb13
+	+esNNrE2FoEQG8KdongkZ/eKf+Rf5qVeDWlt+P3n0SguOAy1Sg9J+L0PhrNbJ6trimXFn1Q/xiS
+	1yz80XDvXOcLAJoBGOJKm1B8YRvwmLgFOdA8eaX4PlUrDCULHne5nC2IIZuib2/uhGpGijGbsvP
+	7H0N+lK2jlkkak2DQZHOET4b5siMAi7B9lmm8QW5L7ItEKv8l0BCsBv9zOx2e365fRQ2ivEjv2A
+	eHj0CGtxhsbNsnDuJMIl+GseD8MglsGiyP6og0Mm8xg+S+o/n7ZNO8yAObGfH5tmc9YEDWIzDNs
+	WCGQm7ZCruzfvyLAasWprPMdGzCruFEr7UBQLnvIyNWuOcppUZ6FoT8AiK3qJRLSm7cDLnl0Olr
+	7CsEAbr+lX1p/CxVLP41aAPAkhFA2gYZl2+N57XgEXHrGH7hi9j6xYgx/ac5htjNGNcmSCs/tGC
+	nTrnqnjogj4Mx5CKnz3BTQsZIMGyXZqdbKfTtuE6bTd28H+PMxnFx9JGo+zwT6oaS1zdnigv/6W
+	ykvUFsoI/1X5CMjnhJ9JBxtbEVgqhQZhdPzTfzHovXGCcoQcZuwPR4lt8MdjMjynqiz87YJ7OXx
+	6qNCNxvvF8az/oyyztJBVwypu4GjvqkQtS+x8+fEF3OPb3qiAabtYLnu6TZGY8K5WNg==
+X-Received: by 2002:a05:600c:3553:b0:4bb:6a5a:783d with SMTP id 5b1f17b1804b1-4bc0ed1e180mr75119975e9.18.1796841327194;
+        Wed, 09 Dec 2026 10:35:27 -0800 (PST)
 Received: from rumirand-microsoft-surfacepro.lan (233.red-83-61-65.dynamicip.rima-tde.net. [83.61.65.233])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca73ffsm7780727f8f.7.2026.12.09.10.35.16
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc19fe9e3esm6356525e9.11.2026.12.09.10.35.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 10:35:17 -0800 (PST)
+        Wed, 09 Dec 2026 10:35:26 -0800 (PST)
 From: =?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>
-Cc: Sean Paul <sean@poorly.run>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
+To: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	Kalle Valo <kvalo@kernel.org>,
+	Elliot Berman <quic_eberman@quicinc.com>,
 	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	=?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
-Subject: [PATCH] drm/msm/adreno: Initialise the GPU when MSM_PARAM_TIMESTAMP resumes it
-Date: Wed,  9 Dec 2026 19:35:09 +0100
-Message-ID: <20261209183511.320372-1-ramonjesusmiranda@gmail.com>
+Subject: [PATCH] firmware: qcom_scm: Keep VMIDs >= 32 in the qcom_scm_assign_mem() bitmaps
+Date: Wed,  9 Dec 2026 19:35:20 +0100
+Message-ID: <20261209183521.320587-1-ramonjesusmiranda@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
@@ -111,79 +104,83 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mesa asks for MSM_PARAM_TIMESTAMP when it creates a screen, before its
-first submit. adreno_get_param() resumes the GPU for that, reads the GMU
-always-on counter and lets it autosuspend again, so the GMU is booted but
-hw_init never runs. If the first submit comes more than the 66 ms
-autosuspend delay later, the GPU is suspended from that half-booted state.
+Commit 968a26a07f75 ("firmware: qcom_scm: Use fixed width src vm
+bitmap") made the source VM bitmap a u64 so that VMIDs up to 63 can be
+used, but qcom_scm_assign_mem() still builds the new owner set in an
+int:
 
-On a7xx with IFPC that suspend can never be graceful:
+	int next_vm;
+	...
+	next_vm |= BIT(newvm->vmid);
+	...
+	*srcvm = next_vm;
 
-- a6xx_gmu_shutdown() waits for the IFPC idle level, but with the GPU
-  never started the GMU stays in ACTIVE with GX on, so the wait always
-  runs for its full second;
-- sending PREPARE_SLUMBER in that state is rejected by the firmware
-  (error 1002);
+Any destination VMID >= 32 is dropped from the value returned through
+*srcvm. On arm64 BIT() is an unsigned long, so the bit is set in the
+expression and lost when it is stored in the int. A caller that later
+hands the memory back starts from a source set without that VMID, and
+TrustZone rejects the reverse assignment or the region stays with the
+remote VM. VMIDs above 31 are defined and used (for instance
+QCOM_SCM_VMID_ADSP_HEAP 0x25, QCOM_SCM_VMID_NAV 0x2b).
 
-and every such power-down ends in a6xx_gmu_force_off(). On an Adreno X1-85
-(X1E80100, Microsoft Surface Pro 11, GMU firmware 4.3.17) this happened
-on almost every new GL client. About one forced power-off in 1900 was
-followed by a GMU cold boot that never answered its first
-GX_BW_PERF_VOTE ("HAL_clk_ValidateRegTimeout" in the GMU debug queue),
-hanging the GPU; the recovery path, which also forces the GMU off,
-re-hung the same way.
+The source loop has the same problem on 32-bit builds, where
+BIT(b) for b >= 32 is undefined.
 
-Run hw_init right after the resume, as a submit would, so that the GMU is
-never left booted without the GPU started. The downstream kgsl driver
-does the same: it always boots the GPU together with the GMU. The cost is
-one hw_init (~0.2 ms here) when the query finds the GPU suspended.
+Use a u64 for the new owner set and BIT_ULL() for both bitmaps.
 
-Tested on the Surface Pro 11 with a loop that starts a new offscreen GL
-client every fourth iteration and lets the GPU runtime suspend between
-iterations, counting a6xx_gmu_resume() and a6xx_gmu_force_off() with the
-function profiler:
+Seen on a Microsoft Surface Pro 11 (X1E80100) running Linux at EL2:
+assigning a memory region to VMID 0x39 succeeded in TrustZone but
+returned *srcvm == 0, so the region could not be assigned back.
 
-- without this patch, 4 of 8 suspends after a new client were forced;
-- with it, 0 of 8; and over one hour (5768 clients, 11541 GMU boots)
-  there was 1 forced power-off, in the first minute, and no GMU errors.
+The bug was found and the fix written with an AI coding assistant
+(Claude); the change has been running on that machine since
+2026-11-27.
 
-The problem was found and the fix written with an AI coding assistant
-(Claude), working on the reporter's machine.
-
+Fixes: 968a26a07f75 ("firmware: qcom_scm: Use fixed width src vm bitmap")
 Signed-off-by: Ramón Jesús Miranda <ramonjesusmiranda@gmail.com>
 ---
 Testing:
-- Built and in daily use on a 7.3.7 kernel on the Surface Pro 11 since
-  2026-12-03; the tested build carried the same change behind a module
-  parameter, enabled.
-- The MSM_PARAM_TIMESTAMP path of adreno_get_param() is identical in
-  current mainline (007722b8211f) and the patch applies to it as is;
-  not built against mainline.
-- Related, no overlap: Yuanjie Yang's "drm/msm: fix unbind/rebind of
-  the msm_dpu" (2026-11-30) also touches GMU cold boot, in a6xx_gmu.c.
+- Built drivers/firmware/qcom/qcom_scm.o with W=1 (arm64, gcc 16.1),
+  no warnings, on a 7.3.7 tree whose qcom_scm_assign_mem() is
+  identical to current mainline; the patch applies to mainline as is.
+- Running on the Surface Pro 11 (EL2) since 2026-11-27 with the
+  camera ICP firmware assigned to VMID 0x39.
+- No standalone reproducer outside that driver.
 
- drivers/gpu/drm/msm/adreno/adreno_gpu.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/firmware/qcom/qcom_scm.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/adreno/adreno_gpu.c b/drivers/gpu/drm/msm/adreno/adreno_gpu.c
-index 54f3374..44c354c 100644
---- a/drivers/gpu/drm/msm/adreno/adreno_gpu.c
-+++ b/drivers/gpu/drm/msm/adreno/adreno_gpu.c
-@@ -400,6 +400,14 @@ int adreno_get_param(struct msm_gpu *gpu, struct msm_context *ctx,
- 	case MSM_PARAM_TIMESTAMP:
- 		if (adreno_gpu->funcs->get_timestamp) {
- 			pm_runtime_get_sync(&gpu->pdev->dev);
-+			/*
-+			 * Don't leave the GPU resumed without hw_init: if it
-+			 * autosuspends before the first submit, the GMU can't
-+			 * reach the IFPC idle level and is forced off.
-+			 */
-+			mutex_lock(&gpu->lock);
-+			msm_gpu_hw_init(gpu);
-+			mutex_unlock(&gpu->lock);
- 			*value = adreno_gpu->funcs->get_timestamp(gpu);
- 			pm_runtime_put_autosuspend(&gpu->pdev->dev);
+diff --git a/drivers/firmware/qcom/qcom_scm.c b/drivers/firmware/qcom/qcom_scm.c
+index b1a821d..62d138c 100644
+--- a/drivers/firmware/qcom/qcom_scm.c
++++ b/drivers/firmware/qcom/qcom_scm.c
+@@ -1281,7 +1281,7 @@ int qcom_scm_assign_mem(phys_addr_t mem_addr, size_t mem_sz,
+ 	size_t dest_sz;
+ 	size_t src_sz;
+ 	size_t ptr_sz;
+-	int next_vm;
++	u64 next_vm;
+ 	__le32 *src;
+ 	int ret, i, b;
+ 	u64 srcvm_bits = *srcvm;
+@@ -1303,7 +1303,7 @@ int qcom_scm_assign_mem(phys_addr_t mem_addr, size_t mem_sz,
+ 	src = ptr;
+ 	i = 0;
+ 	for (b = 0; b < BITS_PER_TYPE(u64); b++) {
+-		if (srcvm_bits & BIT(b))
++		if (srcvm_bits & BIT_ULL(b))
+ 			src[i++] = cpu_to_le32(b);
+ 	}
  
+@@ -1322,7 +1322,7 @@ int qcom_scm_assign_mem(phys_addr_t mem_addr, size_t mem_sz,
+ 		destvm->perm = cpu_to_le32(newvm->perm);
+ 		destvm->ctx = 0;
+ 		destvm->ctx_size = 0;
+-		next_vm |= BIT(newvm->vmid);
++		next_vm |= BIT_ULL(newvm->vmid);
+ 	}
+ 
+ 	ret = __qcom_scm_assign_mem(__scm->dev, mem_to_map_phys, mem_to_map_sz,
 -- 
 2.43.0
 
