@@ -1,109 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796811658;
-	b=vjVCwbIPiYjn2zBo9yRqAnsSEkqOeC1jrIYipN+NDjodwnTRhj7ynvsqzDR/ptbuz3dF
-	 5g8/yJuVNkff3poEt4DZgdEdQViQfddrYs0QnV1Gh0ig+06Nb88Y34XuZjQH0Tcuvr8kC
-	 KFcmmwIZvuy6Rp+HWR/JUk3w4BFs7qzGe9cEeucBEP9B7YSPCjL+LtkMvYC2z7KfEx3ks
-	 za6pU+ovN5vJZyETBF+2hDqUB9fp2jAqM0y042LItzY+CEnHJQIyVeJgYFqvviy/ry2t7
-	 6/ItJVNS/K+f5RBw0IG3aaALWQ84D1HgrMzkIrq8YlS4gOeWLwa3n2EZyUcyRfZQiSg==
+	t=1796811763;
+	b=bXqGwV/aSnB8prHZEx7Wt1E2nbrAIUZYB/zqDhY66HS9s7Y25slsg4SXoLWqZP/fjyqY
+	 f7xkjw5JMtoGu3HisttyihXRqFtGiSherEylj/BhysSaK0TWh0HNtNKA6g1epDG0aEn8z
+	 vQfQLzB/8rCOLnSQcaTLG7cpDnpnuzi/QK4WJEf10tGXJ57Y8iQCEJ3oV5fHfMmVMa60U
+	 ekxPuqhjW6seQJWV+LGk2bboNwr73jXEr8B7JxWZlRHlSms/9hc7LgA8xliBanxM7x83g
+	 r0nwjUOgyRzutXtQESJvJmOJXJ9BfgihEngn7t0GtYXgX39hAigW5HHN3THohecgEpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796811658;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=7olu65qBLkQLXkL1tSV8OcVx8k31zgu6+H60auAsOTA=;
-	b=Vsgpjf4lP9SGRNfp7AdkX3C306CVZK0Pn1sdaSOk6duts8N5EAyxWWGvzia19dq5Gnyq
-	 JsfqiMBOTigcAZD0JVKkGy/vsZ8x5TtVXf/I9XeoQxp8LtkCd1vb4jmRuchPfrjFIipCs
-	 e3GFnviurhzx1mFvBy444vK9eUnNaMEBLytfYRf1dhpphqOifvkpm7yMFoOF2Lv0DvsRz
-	 ktqKlxRULSYiV/cdiCWg79raIshf2UVRe2JNv+ALrYdeN/lq0cBwjP/V2ErYjDuWZKTMp
-	 w8Ry9VmpX1lK2ID2uDqXeu6KHQvNTIloAo6uciiKJKNiKrI9rTFfrLmKWwqNjl3BJUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796811763;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=jT+aK2u19V6zP/iM6mnUTstid+DCeOduBOB+EA2sLbk=;
+	b=vHP7P5PzLi8tIINlKfeZJfPE6bnVu28d40akt5swXHFeQ2tbnoms3S11nlNLj8C7dMD/
+	 OLBP5uk12YlTo1Wk/qK6y2GRe3CjZi4yuGH4WApAi7NaUTn5J5wPBdYUmPDse6+w7vYTC
+	 peMXzuTn1Y7Kj/Ri5VRiDZQJyeEjaGgt/zD9nBGa3dGOhhZDWC70WMMM0gxa709p8m4Xp
+	 FUnZ18i5Ps/3NkMe5Wxuhk6TkoJyPDHvthjsPVirIdmrGM46/MGD9aHZx+iwL1NP0BPd1
+	 myDMrCadLVBaSg/frhRtpV61IJ1nvEm1pQOagcxtYPq1NpI8ikonQzOGWyeu+s4IrRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=D3PFeK8e;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IB8Ja+9G;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gohDmPgu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAC22606A32F
-	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 10:20:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAC22606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C0689606A31D;
+	Wed,  9 Dec 2026 10:22:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=D3PFeK8e;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IB8Ja+9G
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97aTbA1111182
-	for <linux-arm-msm@vger.kernel.org>; Wed, 9 Dec 2026 10:20:56 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	7olu65qBLkQLXkL1tSV8OcVx8k31zgu6+H60auAsOTA=; b=D3PFeK8eLHm0d8T4
-	6OpQ2cZ/zigaM/OOboyrXvMD4q/IMRFi61rmRoYL8s1/7/FmYQZyhXux+rly1gJe
-	YKvwsAQa+kl5myhqu/Bzu3UOx8pofkPRDYB9iJL1L2vaw4BqCyRR9ojJGiGiPg7J
-	cIHBMZNvXLwZi+YVmUBMGoKwyUyLrtpHWY4Y5DwrLDLQOK5UHmuN4bqnR4umTsZt
-	ihFPg0VRy4OwSCS7Q7H4uy0zRv3bLQgERM4wIlw2nObcgftoeA8jBQtT/pxukl/N
-	EXYoSrUXbn1/m3cCxglMx4YuwAFgxVOpqOL46MokBaBqeRuGlO64+qYIYA0GTIf5
-	Nux+cA==
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jeqh1b2qb-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 10:20:56 +0000 (GMT)
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-536540909e5so1791911cf.2
-        for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 02:20:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796811656; x=1797416456; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7olu65qBLkQLXkL1tSV8OcVx8k31zgu6+H60auAsOTA=;
-        b=IB8Ja+9GZvA1J/50xouqTin1/djaP6/vgdQzxYBDvRUhY9ogBaeItuZoq86N+yLaKk
-         95+KbqSUG8RCtN2MnhaLPSRU/JpS88E5B6Nssv0spya29oYRDUH3HquNt6/45giBjVHe
-         Zle/HXyjbiP+cNY5IJlBZ3sCtJ9gnNOXP9MFsZhl5KmbUNgkRnppv6yanMDB1oa2ovkr
-         3NY+5C9casbx/6KSlRb7osYbCXbzbahuSSK2jWnwWAB5a9pb+Ex2eO7vlgAhE2Zu7KXd
-         6feItoh/6NufhejGxb5K0U9kTFN7wdClCD4TTFh/Rnt0RfBm5y5ubMjdI3+bIkfqpymU
-         Ro9Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796811656; x=1797416456;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7olu65qBLkQLXkL1tSV8OcVx8k31zgu6+H60auAsOTA=;
-        b=eYe7KF97LHqaBoctjp1V/djW+WboLkhb6hZOEwhNfL7y4TarzVHyju4DEThuo9YQ4O
-         ClRf5x7+fM/R2i8sOGn63C2RSH3appjRxNVzIScl8dTLzldeZLQwpRmGc5koClHQv/lm
-         obzhjOp1R6oYiHjjGj66/uJrIkBg0U3yBg2yLtP+rNfXbTirMlBqbI6ooWlrKmPvmF5+
-         0xD7LkgrsCYQLZ48M5UXR7AQJt8Xm8+r/uhF7YnKxjrrYHF83PrWvseuqvrb8eX9pscC
-         eSRCidqeflOQ8E0HV24pC34RP4sSTgn94bVdiok95ifZoPQ1eF+6cZYm0dAaBk3u66fr
-         utAQ==
-X-Gm-Message-State: APuU4Z+oYxBn20odQhXgk+Wt4P/qyLvtVfXtIkHEdWz05TTrtBwxUDB0
-	4dJWb/YM4yQO3uC4yQWQltMjLHT9sVF9VU+VIrmbuhC5edWysrVB/iZz2oxYd5T7TfvvJhua1Xk
-	yRIxtzGuRklYFXQg4ynpoLQoPMdhvYA6s7qu6KRXTvgtvLIEPOmoAq1951IMHPInKs+1t
-X-Gm-Gg: AZFdTZedukZdRRxGL8iR1IvtE0PyoCi9MEFSHbSUTTs2H1ObyZhF7DEDJIMTAA66jwW
-	7a3IiIGeSy4uwetDmPejw+hOB8kuCpc/C8dx9IUAz1okjGo/Q7u5qwH7xiIW6RlO4H5BfuhOuRG
-	0xNDK6o95IJi1oNW0u/Fj9e0WfW6hyJR2toVzU/4F4XTYGg3p6wPvDaM97B5dQhK/MNKzWTCXZl
-	nBn1h/nnfolFWfFE1XMvdxhLnBuXWl6jbxuteLcfi0DrLrl8mTJetYfCmOSzNRmazHLN3zOKgjH
-	yTBHUWzR/mXIejf2X5PUgyJFym9E05RzdF5sN3LKh9N+CFpFBDha+v7fRWvUwSKOIGIhF90tUk3
-	K2mVFLaJTl4uPSxuRoYm3ynQEg/TOPKNqJT8WXWNYoMJ/gKfP13HdMz/x9VHPqvc+HNpPYw==
-X-Received: by 2002:a05:622a:e3da:10b0:54f:7ca7:1292 with SMTP id d75a77b69052e-55e850a4296mr8708661cf.5.1796811655979;
-        Wed, 09 Dec 2026 02:20:55 -0800 (PST)
-X-Received: by 2002:a05:622a:e3da:10b0:54f:7ca7:1292 with SMTP id d75a77b69052e-55e850a4296mr8708471cf.5.1796811655636;
-        Wed, 09 Dec 2026 02:20:55 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c559798321bsm67901166b.2.2026.12.09.02.20.53
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 02:20:54 -0800 (PST)
-Message-ID: <d05c2aa8-4a3a-4b3a-a50b-ecb6c807fedf@oss.qualcomm.com>
-Date: Wed, 9 Dec 2026 11:20:52 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gohDmPgu
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5B6541F0092B;
+	Wed,  9 Dec 2026 10:22:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796811763;
+	bh=jT+aK2u19V6zP/iM6mnUTstid+DCeOduBOB+EA2sLbk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gohDmPguMkA0aXgWJkWItxul95YG/5SdpuBQHkwROFsPvgiANEcwgcaUQlj+0B3C0
+	 /USQ3LeY8nT6C0e/Nkss7/lhsxwXoIiC6p6Nm4r5TxPX1JrUAgRpXtUYsgWhwOJsMZ
+	 jxtVfjD08e1xwNuiS8xVuWqzoBbW2AwRC7CKRRQb9W4IvcmmLtc3pnF7VwqJoAc1nW
+	 MdALB0nkNVmkcMgTES4GKWFi+j0RX5hKhG/qKtwWYlrwUuc5IPyOBp/XltqcrRINOq
+	 NzjVcdXI4Vm06tKYeS+qr3iTiNqjLKtXVas0HDV9UhgbQlx29MMJA3FPLYYS+ooBVd
+	 gl7edB0vRWNzA==
+Date: Wed, 9 Dec 2026 11:22:39 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Allen Pais <allen.lkml@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+	Arnd Bergmann <arnd@arndb.de>, dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Xianwei Zhao <xianwei.zhao@amlogic.com>, Frank Li <Frank.Li@kernel.org>, 
+	Ludovic Desroches <ludovic.desroches@microchip.com>, Florian Fainelli <florian.fainelli@broadcom.com>, 
+	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Lars-Peter Clausen <lars@metafoo.de>, 
+	Paul Cercueil <paul@crapouillou.net>, Eugeniy Paltsev <Eugeniy.Paltsev@synopsys.com>, 
+	Manivannan Sadhasivam <mani@kernel.org>, Zhou Wang <wangzhou1@hisilicon.com>, 
+	Longfang Liu <liulongfang@huawei.com>, Andy Shevchenko <andy@kernel.org>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Keguang Zhang <keguang.zhang@gmail.com>, 
+	Sean Wang <sean.wang@mediatek.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Andreas =?utf-8?Q?F=C3=A4rber?= <afaerber@suse.de>, 
+	Daniel Mack <daniel@zonque.org>, Haojian Zhuang <haojian.zhuang@gmail.com>, 
+	Robert Jarzmik <robert.jarzmik@free.fr>, Paul Walmsley <pjw@kernel.org>, 
+	Samuel Holland <samuel.holland@sifive.com>, Orson Zhai <orsonzhai@gmail.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Chunyan Zhang <zhang.lyra@gmail.com>, 
+	Patrice Chotard <patrice.chotard@foss.st.com>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Laxman Dewangan <ldewangan@nvidia.com>, 
+	Jon Hunter <jonathanh@nvidia.com>, Thierry Reding <thierry.reding@kernel.org>, 
+	Vignesh Raghavendra <vigneshr@ti.com>, Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+	Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>, Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>, 
+	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>, Guangshuo Li <lgs201920130244@gmail.com>, 
+	Bjorn Andersson <andersson@kernel.org>, linux-amlogic@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rpi-kernel@lists.infradead.org, linux-mips@vger.kernel.org, 
+	imx@lists.linux.dev, linux-mediatek@lists.infradead.org, 
+	linux-actions@lists.infradead.org, linux-arm-msm@vger.kernel.org, linux-riscv@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev, linux-tegra@vger.kernel.org
+Subject: Re: [PATCH v5 01/30] dmaengine: add tasklet-backed channel BH helpers
+Message-ID: <54ffd7x2xcamgi4n2iufwtvjsk76la5ll4u5k5e5lympoenvse@h7mj56m34nai>
+References: <cover.1796741955.git.allen.lkml@gmail.com>
+ <89d317d0b1fbdcdc7e7b8683f607e59759f09ecb.1796741955.git.allen.lkml@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -113,74 +83,30 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v11 2/5] usb: misc: qcom_eud: add per-path role switch
- support
-To: Elson Serrao <elson.serrao@oss.qualcomm.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Rob Herring <robh@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Peter Chen <peter.chen@kernel.org>,
-        Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
-References: <20261207044129.1730979-1-elson.serrao@oss.qualcomm.com>
- <20261207044129.1730979-3-elson.serrao@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261207044129.1730979-3-elson.serrao@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: tV6V5Qql1iNUPYX18u_wTanDevuURT26
-X-Authority-Analysis: v=2.4 cv=Wc2Z+EhX c=1 sm=1 tr=0 ts=6b192b88 cx=c_pps
- a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=MMmcJe5R2ypCNwiyceQA:9 a=QEXdDO2ut3YA:10
- a=kacYvNCVWA4VmyqE58fU:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzOCBTYWx0ZWRfX2oZXkkZK7+9i
- 2vwX6ylDCYhaX8CUf14f2KIgBSNnKHoaWV8rgdOURmB2r+ZhAwMn0wj3w6U2NO1HeTWADCoL8m9
- TTGZKtoxTIKvGUJiNDJBRr4FsNO+7oF01+/Ds7KDtR5ESUWoTd6CPoBaXPH1ck526/x1kxqDsdB
- IGlRwQBHvl3ZiLMjrSn79V8eAu+OWJkHwBV8fnyP9idNSbIsc87nVf6RWjcxxHnyXmioizpm1VX
- z/NmkRKdLBa4eR8NGr7AGJAdkeR+fYy+M05Dxap4PGMx0+hgHcBWvGxXJgN2jqmd3HBt3a84N5n
- wLg1FkxXJTWdJRY8hHDKh3QTd5RlBQwyIM6PhPAvamWDi5GHb6q9GwNvXzOwDmvfog79cq8Ve4P
- jyOsc4lXBC9AXxzUTTom8MomJurpraPggnkbhUCr8MWsFncd4hVtYhazGha4Ft9FTsO8ShaZoLO
- KRGivDLyg1rInxBs9zA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzOCBTYWx0ZWRfX6LUtSKwNBTuK
- kZwG5/lyZn5qGW440QxAIXZnN0RvOOpLb4O2OxIBWHOsX/i9QmtNUWvy3kk4jNNn98a0QTunRV/
- tknS5XTiRJAf8j46xIwYtTQaP0ndZA4=
-X-Proofpoint-GUID: tV6V5Qql1iNUPYX18u_wTanDevuURT26
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 suspectscore=0 bulkscore=0 impostorscore=0
- lowpriorityscore=0 phishscore=0 adultscore=0 spamscore=0 clxscore=1015
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090038
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <89d317d0b1fbdcdc7e7b8683f607e59759f09ecb.1796741955.git.allen.lkml@gmail.com>
 
-On 12/7/26 5:41 AM, Elson Serrao wrote:
-> The EUD hardware can support multiple High-Speed USB paths, each connected
-> to different USB controllers. The current implementation uses a single
-> chip-level role switch, which cannot properly handle multi-path
-> configurations where each path needs independent role management. Since
-> EUD is physically present between the USB connector and the controller,
-> it should also relay the role change requests from the connector.
+On Tue, Dec 08, 2026 at 07:19:18AM -0800, Allen Pais wrote:
+> DMAengine drivers commonly use a per-channel tasklet to invoke client
+> callbacks. Add helpers that initialize, schedule, and kill a channel
+> bottom half, with an initial tasklet-backed implementation that preserves
+> the existing execution context.
 > 
-> Restructure the driver to support per-path role switches and remove the
-> chip-level role switch. Additionally, as EUD need not modify the USB
-> role upon enabling, remove the unnecessary role switch call from
-> enable_eud().
+> Convert virt-dma to the new API and remove its private tasklet. Update all
+> drivers that directly kill or override that tasklet in the same change so
+> no stale users remain. While touching the completion handler, avoid forming
+> a result pointer from a NULL cyclic descriptor.
 > 
-> Reviewed-by: Peter Chen <peter.chen@kernel.org>
-> Tested-by: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
-> Signed-off-by: Elson Serrao <elson.serrao@oss.qualcomm.com>
+> This establishes a backend-independent API before changing how channel
+> bottom halves are dispatched.
+> 
+> Signed-off-by: Allen Pais <allen.lkml@gmail.com>
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
 > ---
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+...
 
-Konrad
+>  drivers/dma/qcom/bam_dma.c                    |  4 +-
+
+Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com> # bam_dma
