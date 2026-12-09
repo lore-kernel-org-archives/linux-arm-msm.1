@@ -1,60 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796843196;
-	b=zf1qt0YawT5riWdZEgl1S68XP7eLS/GLOJNQyAWgbOuyztftmM5Y7mjElvkNj9DhtLmQ
-	 wHpGlLB/mZqFUFLIa/L0h3o/LDhC63CdQBV2ufi1G2y9+5jNA+zrlCz94JpI/fuPdaW3S
-	 Yu5nnP30NDSULKmNI7Cp8H287chQ07mSpShPd0OU+xfn7w2ylwgeDbMwSqQ+bFNKDdP9M
-	 hJuzGcgAzLpI++EuvN2gSj6np8flVlkxz+Oz90ipvAzbWmDx80jT3ydfQa2s8VZ65vHA1
-	 zw9Wvg+DSzT+LTXme9ggbRieB1O+7zvxJTEs4AsUID/LUB8VMjI006VD8+Qyw9hVWXg==
+	t=1796843452;
+	b=ZYRB0I6q0JD1ToM4r7BBYB3qSWSNhQ+iFH5NEU2hiDEZgsWU/w2qhpyMwTSjNI7sBkY1
+	 yZyiSVDWBMRZIB0Nub4I2WpTBJkr2jOYWipfjGqoCXyZ8kLMliICTq8Wo6I/F9GOPDjPn
+	 Q0zSmiDg60x7J+YDk4/20UEpi2GntLQRvYH427WpdnPO9L4wnMI/uvbbrMD/pUHp1qG3w
+	 A5/wNqJwKwpEbtJg9QNOyCPE/+R+icHI4bpz3XEdCJ86w+Rgd7wBUI+KD18VKfMVko3rX
+	 FBogGbd8sN2LF/h2jAITnhe4+Kh7C/9SWx7ZfpBG46FjpIiTSO0n2nl6ENgNep+0QbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843196;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=qKg4/gzm6r3m8uYcOJiiFP8q175ITFN2v9BSOJi861I=;
-	b=T4y5JGOh/9xV74isc1Ruse3gtz+En4sdhfffQmDUsdPNC+bc8HKWa75lWaXvVnfbKEqz
-	 ZG1uEGBNC+Bh+ghrJRMwqT7LM/VsnzgcXaBLy2EVOy7MWGICwQh3EN+SH9o86fVMldq42
-	 e0je+3NGBmz0SrPebZvtYqiroZJUCG2PANFUjxUZVyb10AV8sQKNlPqTjeuZoXEdPSwM+
-	 oPU9pof3V3vaMdizGa7k1HoYkfkQJH/LlIQjf4RrymXKPaAU3yZQS2IZw8D/A3DK467Uv
-	 Qi6ZmsD5xo2ne/c7vrDUfBM4W+vTA6mUAzgNKoSiSdNk13jz8CZ5TC89qQzZ5WYDQNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843452;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=6fipit0Q3hr2poJdPYWG2pK0zDWSkIB56Mq0Jk0g8W8=;
+	b=4PjZe0HiZD6Hff/LeZFk3xSjrPX3m9VAObylq9+/MWGqQWckPggMMVEQgMiIyg+cGc8F
+	 /71QL7u+Qp4cF5hMzyeOIep55ERkiRjAII1SuoAw61SdaJxtCv2puwDcaD3UkpL7cWb/w
+	 K3q7nTIa8Q/im2PAnNJuqfyrWm8T5COOFePGcqByx114vbZJc8P/a0Zef8WDdHLu3X5c/
+	 i0nTTkv/uBiP1MnSpvyGiXyUdpd699H2tLDIPDgq0drPOGrXIv9XIe6JISqyyIDlMUlHc
+	 p2eOLj0IasSCeRjyzxaxYDndd39RIHRVUWqp1nzVw+dYNv/CuZW6wNi+HcqHUByG2Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=l5waDpmz;
-	arc=none smtp.remote-ip=185.70.43.166
-Received: from mail-43166.protonmail.ch (mail-43166.protonmail.ch [185.70.43.166])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVgfYmvN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F1D4606A32D
-	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 19:06:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F1D4606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CD50606A31D;
+	Wed,  9 Dec 2026 19:10:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=l5waDpmz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796843186; x=1797102386;
-	bh=qKg4/gzm6r3m8uYcOJiiFP8q175ITFN2v9BSOJi861I=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=l5waDpmz9CiD9V8Ke+SUsBAPQGiJ01v62Jg3hfTEfakiOU99EFAZB5Ml0JM/c9faV
-	 nkn35HOwm3cMmYERN8xdJRn5Z56wtwBYGUDCfM9mCxm0GnURRWgTqwyBHdqWnR+xAK
-	 i8Z0gLwBGn0Q++sWp4FpOK+Zk3BgJjx9XRLteUsSJC1cOFpfF7d6I3HQFlpFOm/1Nv
-	 ofr5A3Ssiv/2ey4TJs2MtHT9C9s8b3Eianeb9gWtGbKP1zblNHK4BgTofa3Yr/VwuL
-	 KL+SEKvVrghBQERyY7O09mhtGqkn5GTYXPuJKauQrE36wFn6FSq0qDwtCEYjhG7lK3
-	 sv8OFxvDMd6jQ==
-Date: Wed, 09 Dec 2026 19:06:21 +0000
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-From: Djebli Zakaria <devopenm@proton.me>
-Cc: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] soc: qcom: smsm: propagate -EPROBE_DEFER from smsm_parse_mbox()
-Message-ID: <_haG1p-aJnFt60rAsIITTtMkvqIrwFrU1kQx7C56JjttUiBSiYP_Aw-8KF-vCJzIeAvwO1WxPzl359dB6xXCU4tMe5_fNxkyFPmcc1aOQcA=@proton.me>
-In-Reply-To: <b6150061-3333-4e65-832a-053cce744576@oss.qualcomm.com>
-References: <20261208-b4-smsm-probe-defer-v1-1-617956f59a78@proton.me> <b6150061-3333-4e65-832a-053cce744576@oss.qualcomm.com>
-Feedback-ID: 195534043:user:proton
-X-Pm-Message-ID: ac5d3eb32ded77341005784852d2021d0d3f18c0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVgfYmvN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A64621F0092B;
+	Wed,  9 Dec 2026 19:10:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796843452;
+	bh=6fipit0Q3hr2poJdPYWG2pK0zDWSkIB56Mq0Jk0g8W8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kVgfYmvN/wPHdG0VlGTRcioUGTkhniOhtjrYkciM14d61mGtvDjjkTFaoLIexTe7h
+	 TQpROYnzHcVTNJbqrH1rLAmVVi4pL6ATALlcWhxfBy6BWm/Br82JXSWqAjtF9adGyx
+	 j02JAkO4bk9VgW7g9A+F4EQVO9pMkLiL16yWL4Q3oDenqUE760wihd6gEUMir9EO75
+	 Pvy5NA0Y+to8irF7gOuBZ0cryFRZhMqLonNSXPFXViLhsKKWT50IP+yRpjUpO0o8rw
+	 l+bx4mMWPmwdPgRc0C7Dlmgrlga6J6VbRYgMskEGAETBRLHt8CLhiuCPQQzCB/qLiL
+	 n1fwC4HAnDwrQ==
+Date: Wed, 9 Dec 2026 13:10:47 -0600
+From: Bjorn Andersson <andersson@kernel.org>
+To: Alex Elder <elder@riscstar.com>
+Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, 
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, p.zabel@pengutronix.de, 
+	konradybcio@kernel.org, abelvesa@kernel.org, arnd@arndb.de, gregkh@linuxfoundation.org, 
+	daniel@riscstar.com, mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com, 
+	fabrice.gasnier@foss.st.com, alexandre.torgue@foss.st.com, marex@nabladev.com, 
+	changhuang.liang@starfivetech.com, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v7 3/4] clk: toshiba: introduce a TC9564 clock driver
+Message-ID: <axmnPHSb35fUwQDH@zenbook>
+References: <20261209141839.1235590-1-elder@riscstar.com>
+ <20261209141839.1235590-4-elder@riscstar.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -64,24 +62,44 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209141839.1235590-4-elder@riscstar.com>
 
-> https://lore.kernel.org/linux-arm-msm/20261203-smsm-null-mbox-v2-0-b4b6e2=
-24b127@atlr-engineering.com/
+On Wed, Dec 09, 2026 at 08:18:36AM -0600, Alex Elder wrote:
+[..]
+> +static void reset_adev_id_free(void *data)
+> +{
+> +	unsigned int id = (unsigned int)data;
 
+drivers/clk/clk-tc9564.c:233:27: error: cast from pointer to integer of different size [-Werror=pointer-to-int-cast]
 
-Thanks for the pointer. Alexandre's v2 series only updates smsm_parse_mbox(=
-) to use mbox_request_channel_optional() (returning -ENOENT for NULL entrie=
-s while still returning PTR_ERR() for real errors). It does not touch qcom_=
-smsm_probe() ?
+> +
+> +	ida_free(&reset_ids, id);
+> +}
+> +
+> +/* Create the TC9564 reset auxiliary device; called by probe */
+> +static int tc9564_reset_auxdev_create(struct device *dev, void __iomem *regs)
+> +{
+> +	struct tc9564_aux_data *aux_data;
+> +	struct auxiliary_device *adev;
+> +	int ret;
+> +	int id;
+> +
+> +	aux_data = devm_kzalloc_obj(dev, *aux_data);
+> +	if (!aux_data)
+> +		return -ENOMEM;
+> +	aux_data->regs = regs;
+> +
+> +	id = ida_alloc(&reset_ids, GFP_KERNEL);
+> +	if (id < 0)
+> +		return dev_err_probe(dev, id, "failed to get reset id\n");
+> +
+> +	ret = devm_add_action_or_reset(dev, reset_adev_id_free, (void *)id);
 
-When mboxes is sparse (e.g. <0>, <&apcs1 13>, ...), fw_devlink still skips =
-creating the supplier link, so smsm_parse_mbox() can return -EPROBE_DEFER f=
-or the non-empty entries even with mbox_request_channel_optional(). qcom_sm=
-sm_probe() then falls through to smsm_parse_ipc(), which returns 0 when no =
-qcom,ipc-%d property is present and silently drops the deferral.
+drivers/clk/clk-tc9564.c:255:65: error: cast to pointer from integer of different size [-Werror=int-to-pointer-cast]
 
-The two changes touch different functions and apply cleanly together; I am =
-happy to rebase on top of Alexandre's v2 once it lands if you prefer.
+You're looking for "unsigned long" in both cases.
 
+Regards,
+Bjorn
