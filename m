@@ -1,78 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796831686;
-	b=TtoCRG+QHToxcJBPTXNVVia+8WeJfWCaFPqCp6btutPnw8YZhj+/D1zPBW+QMBw47XMi
-	 34epZO9BY4hHhyyldD8DrOsHkS33TPeFeVdcCVHPJJdevC4Ge9Nlzt3nFpkxRLmRrcmcv
-	 P6eQR054SMVB6xiaTqxpMfd1e//JY4O3TbC0llOXbVOXRvpDEMTDpfVPiCBHyYZI5D6Yr
-	 oyKcJJ5K12cLknXwj+JrYWr6QWYloRyAEbpa4HcB7eq3DtJuVYrefJVHsWIqW3ZijiHMa
-	 aD0ifWYgUycHMnKOMjSdgr0IYW3bx368VrNb9E0PQdH37mRXLjaWWesY0LeM2rnfgFw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796831686;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BOi8OrpmpN2hgbpwJmVMmLcgj17scv4ua/vk9TYhfu4=;
-	b=ZtE92HkNj0fxX/KhfIgAYBvtsI3rVH3HAAEbssyacC6t4Gptb6ndRHwohbqqARYBhMLq
-	 P3ffIlcB60DZHSKyNAyqOtJquofN6ToxJrlwv5UrbMFXOQP6ECzec+HVKxonaNgWL8uUk
-	 3jaFCs4kWBfWHBDAaThieX22+94XEELpBJ8eBKXOX0znTwY3Xd7JRxsx9tHMKAFb2mrHi
-	 u01bXf6elL3CTFgNwZqxoadPBtYFtzt/V/Cc2a+L1BkS0mYGZKxolsYqGAQxObo4bbwPo
-	 3VehnilJgou2/DblpmtK6/trSU3/URtXil75/x324xTFRpAcAikDOeM4Qn6M7l+PQ6g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XTt+wNL3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A4C1606A336;
-	Wed,  9 Dec 2026 15:54:46 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XTt+wNL3
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796831686;
-	b=lZrzB3m/K6tR61JCfbPzYazrgutFPDcDJ5lnIR7d+wW8c4dD34d8Xuluk7/2DqkF2I/N
-	 2LuYtiiFAVbmYpOD28UieS/mA+Wqr2HyWqlNqJ/8bvJbl3viuntMCK/D8y80OoXvnuT86
-	 DbDZ0D/xUBmECNguNVaOGUzuylE9ZE/ES0yhCTcLF0Yram/RkRTdSYmjUiam8zIUb61O/
-	 9vKiEiyOI3KrQwbA5P+EMD+G0pi42o0Mrh+K5KKhW1FNIIxqTeLYXeFUWjb0c1SziMT7x
-	 RoRkegHyU8l1tMEIaJyxBdN24rwXkMbXQFHFNhJWg31RrGj0DNuvYmGfkXfAs2ucRCA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796831686;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BOi8OrpmpN2hgbpwJmVMmLcgj17scv4ua/vk9TYhfu4=;
-	b=QD3lgNJcpkJr7hjYuzmZv8wmfK5ttsjIUN0Zz5n+AZfdnZSVEoqecmlEd7GLmpXAWHcy
-	 axdGHRWeI+GsNowjKSG0cCNy/Uof1215ivn804bUlW2nsePFEo4TMTz3UrcwYgnF2ItOM
-	 YaSXGBh4U5LSsPIsVkus7K3rTV1ldOFQ31MMfKnO8ios91kuSgJHXwJ0NthvVj9j47AG3
-	 T7cdHwnHMqjpnGnmDNw9DO4THXtbD5IaiG0e8s7sm73bnB4nJK6VOrjY+AlwnTCN3JCoM
-	 DcsYBNFcUzH6+X4KL0egRVxMYSxt1xpx64iq6U2a9YBWi0j6PDg3T4uyHQLPt1LsqCQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796832845;
+	b=m5TtFIeksF9krHEhaWNy6Sb/kIUoWVU5lfejXTr30gkkpv0Ui1gyjBNVtmQPxaQ0AOEe
+	 un6ydDJ4oabWkLHY7wCYj27a5gz9FzuEnW5ZaebIiKr9Qy4r7bTgs+R2oiWYzvwrE+gAf
+	 yT/a0hZGTxzxL9Mi8IIHSmL9jFgwoRWyPyxeIpxohLITiSCTPsDVQO/lYJYjXnDswFjcd
+	 S1DSnWChmdktXyfqQ+r16NNZCl1JSfsWukZHJpMKEFyL4vn/JqNjdV5ulQCw8rLXCR0IR
+	 SmQwpaJZubbJbtxgN7h0ivqgE6WQRIoAJNO66PrmKhE1Kb9zg5nGrlglrMQrzT8Uswg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796832845;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=8i+ACNdCQ5CWmPiQZzw0+lsHhWUF/w/jt8P42bYFKCo=;
+	b=0yB+BqQtebDamWG5LYqH5cS8WT+9QcgsISdthJzIOXAtydWheVaOeYx10biEAwmhW2ou
+	 Nn7CooNCYtHLNKXRZBa+spZJ4sH4G7gEASOWry/CZaaToxnaijFg2RbrWTEVlvCQWaiW2
+	 tvBqzkbToS6iWXiGiJ5skgsf46PuqPLbKgXA5UCkkw4CasjF+vpi4mmSo4ZnLXTNsbBQV
+	 tneiZdOc0RAh3iEnqcgy/hivUqS4jPTWTXYlG8jaB34kI14vmRnamKsm6qmDapCQiKry3
+	 6zOuSe7bWvSr4Nah6N+Wf8/Ipmy1+idIy3oCMkkkDI36kc0Z15R2RQbi+Oxju57yc4A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VgUBZoXL;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Kudmdy5p;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D7BFF1F00A07;
-	Wed,  9 Dec 2026 15:54:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796831686;
-	bh=BOi8OrpmpN2hgbpwJmVMmLcgj17scv4ua/vk9TYhfu4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=XTt+wNL3yVy31QaEG8fZGsNrsrplRKYNuXohsxMihD1d3GeTaVh7Iv+gGpYhZoH20
-	 a+hDrj2PZVxwEHYnH4eRXwYGljjGXVtjz4nX/1A8r1kghdqoDDkD3pCdDKmPgt/Fc5
-	 AEfucjd2We1VKt9EaoyhXRam9sc4ziX3IrGWTsNUGZh6L97u11EQ4KAdEftI8QwMdx
-	 TZWI1BiJB9eOa/7G2sQtnyPYSjZwsKgbBBwhX/iMqOjaSFST8Z8nRSTQOF+LAbIMel
-	 zlu/z20EBHfdxbPDwLxsjD8Iv8HnujkCpt/9FuolyOLeRidkXCvlevpg/OsiLSc/6E
-	 0vAPqo7N+xv3g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6C4A551A1F;
-	Wed,  9 Dec 2026 15:54:44 +0000 (UTC)
-From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
-Date: Wed, 09 Dec 2026 16:54:41 +0100
-Subject: [PATCH 2/2] drm/panel: Add Renesas R63350 MIPI-DSI panel driver
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F408606A31D
+	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 16:14:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F408606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VgUBZoXL;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Kudmdy5p
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9FsRvj2234391
+	for <linux-arm-msm@vger.kernel.org>; Wed, 9 Dec 2026 16:14:03 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	8i+ACNdCQ5CWmPiQZzw0+lsHhWUF/w/jt8P42bYFKCo=; b=VgUBZoXLI7TRr+QD
+	GSb1ubS6Kxg7ljsDSy97/TnNH4A9XOyzW7Ug+rr83XQLdVgqBXMTHg3vvkXZqKPF
+	6WUOgCS5eLP1LoKxNF0DUiqmDLYNJRyskjQfSyNZKDe5Vekfz5ya3JV/Eh1YvjKr
+	4xDuujSpZOI+fzmUDIpb2LfgfE2jmKETz8Lh1JnwjfLuxyL+FHA+dyVgdbmsKGTh
+	6V1SrvVkuvYDjXrKT5QPJGDTsyJyi8nTmtYZmUpmdn4Q7BgOy07t4Fp2wSjHQO+8
+	GFAMZL4RvdKi3EuYGJhaGmXfD9IWjNEJgAETNK8DXcjs1tooTbShr6wsZVEDLisI
+	S+4VDw==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jewtckbtf-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 16:14:03 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94993a54a73so23480085a.1
+        for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 08:14:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796832843; x=1797437643; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8i+ACNdCQ5CWmPiQZzw0+lsHhWUF/w/jt8P42bYFKCo=;
+        b=Kudmdy5ptFMUx6DmKhBn4VeoVaLNX9iaogrslpIHV5w7j4859bQ7U66F/Y3QCmUy4v
+         Goll9u9hCImVi5tDMgLJu6ZhAgC98riQBF4AKyO5P/u/fMReZxnSeHqi+GWbF3TOthUE
+         2yqRqpK0PKk0pp0SJ1HEa65nIXCwelDFazYEJPy/F954WjRFH9zx5JIhuN7AqBNVQ1SH
+         f0TWdObcFKR9SVOjaCLkvLyQzv4sAWxezGA6UK2UFzY9GwYDvlN1OJaaeVPQ4Yms52MX
+         7SSgwPGVUmJd9WEWztM4bNdOu2ge+KB1qS81hnKl6ovmS7gcVkb3lRrc1DamQgmg4hNT
+         pi+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796832843; x=1797437643;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8i+ACNdCQ5CWmPiQZzw0+lsHhWUF/w/jt8P42bYFKCo=;
+        b=2tf1p8AATE3kELuRzx61LXZxPu6vCMd47ttz8lAep2GB/aqFdepiTpwqiD84rRgCjQ
+         +eUwoWFiLbcq/kV9MEEdr9Ahe8upRut4nKZl/WPsRYNf72wl7qPuJWT2XdIioHngdJKZ
+         yY+vRZ/iB6PsdoQsUCHQdWXVIFq252gCPtqPV4M4ae6hr/zF5OkTRvUIwAQe0AFqMhCU
+         Qaizqy7qBCKIBE9IrHPaeJksoX7xQoXUd+C53VtmHDGNDbYXu13DJmFCfgSTQAWKpsEU
+         JtDBjWJBPfImfEPerIogb3CwAYAlT7X0DXee+wrW2sQ6j2B04q4G5VEe8oGHiS2scrQs
+         nlOg==
+X-Forwarded-Encrypted: i=1; AL+hErG1Wt7d3rlXyNEKEKp79rUwonHnCfFXSHMud+7YiM2EfJsqGdDRp/qp1jL6apEVhfNSfV8HCxGmVvdQtEm5@vger.kernel.org
+X-Gm-Message-State: APuU4Z9YhVObO2qKZ5k8+okAJ2jdFdi7oAaAL5ndhQbKcgorwU0KgOJh
+	2QSxTNd6W1+D5FHPSecslST8IkeVQGhS8uBdAURL/FAjgQSul41bTjk17Wh3z6xBb71S/9kShAo
+	gJOKKpPVusLnNTJFdeWDep7a77h62fQy7E7GwVhzd4g2P522RWCEOYwUMC2oUMPQSgidB
+X-Gm-Gg: AZFdTZdvg9YLgUR/3z8huOAaKRXIVnkMDhi06m8d3ha65Fflcu5vEP0b9W5LHuJnTnZ
+	QDwMfOzI3YmIxKFDGKWxVPSxXM8wcbEoKgrk6h8V9JzGQ6JCqkkPk1qoFcLCvWvoX8Ls2Cq1Yck
+	thiSNCSX8LZ1dlqqcB21Pj0zAP5Rjn1nKQAKevPK1wDGQ8hnw8RFFwOcsVY7NHOw4Xh7SsTVemd
+	qmnq76g1yywx4lwm8l1WGsUvQ8EIeGUGH9aYiFlhV5AzK6SAsH2h2hlE9sTZSw5TCekAWG52Ks4
+	mcgYUqcPGR6aI++JqONq88kcnVpAoU/begaCEgaXCjmGG29/xajWRC8yi3Wmv/c5mY/0g+2KnPc
+	OcYQVq7tVWatP+SnZS7yt5y7cISUqZP667/xabSULPatVk2L76d//MbIJ99qiqk6934vVoQ==
+X-Received: by 2002:a05:620a:a7c9:10b0:949:6e6a:e85c with SMTP id af79cd13be357-94ac9473482mr274103485a.4.1796832842584;
+        Wed, 09 Dec 2026 08:14:02 -0800 (PST)
+X-Received: by 2002:a05:620a:a7c9:10b0:949:6e6a:e85c with SMTP id af79cd13be357-94ac9473482mr274097285a.4.1796832841875;
+        Wed, 09 Dec 2026 08:14:01 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be65e252c1sm893665a12.2.2026.12.09.08.13.59
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 08:14:00 -0800 (PST)
+Message-ID: <b5def3bd-4028-4758-bce1-f619ff8fe922@oss.qualcomm.com>
+Date: Wed, 9 Dec 2026 17:13:58 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -82,364 +115,71 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-renesas-r63350-panel-v1-2-7b15fc57c50d@proton.me>
-References: <20261209-renesas-r63350-panel-v1-0-7b15fc57c50d@proton.me>
-In-Reply-To: <20261209-renesas-r63350-panel-v1-0-7b15fc57c50d@proton.me>
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Devon Openheim <devopenm@proton.me>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796831680; l=10696;
- i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
- bh=9RcUo43gzROv6f3ZtQAjFhrikS3Dx3DrVBnRmJEyhqA=;
- b=8dwhAUO5ShgM8Ay7pqsj9hp/eoGMIpJ0i1KVivF4hkiC6VXXpYZpJ60+vgbx5L57qlRgClJlH
- 5njKTiAhg7nCHXZ80PjZ0aemR2/NdRh6hwQ+o4dIrLd1t8SUsaIM2+t
-X-Developer-Key: i=devopenm@proton.me; a=ed25519;
- pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
-X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
- auth_id=1792
-X-Original-From: Devon Openheim <devopenm@proton.me>
-Reply-To: devopenm@proton.me
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/4] remoteproc: qcom: Fix bounds check in adsp_da_to_va()
+To: Atul Akella <atul.akella@gmail.com>, andersson@kernel.org,
+        mathieu.poirier@linaro.org, sibi.sankar@oss.qualcomm.com,
+        quic_srichara@quicinc.com
+Cc: linux-remoteproc@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261106184312.100-1-atul.akella@gmail.com>
+ <20261106184312.100-2-atul.akella@gmail.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261106184312.100-2-atul.akella@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: gJOVVsXiyUtPHmOUR_yO8Sh7aNzqTp47
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA2MCBTYWx0ZWRfXyYgg2aMWnobz
+ WQVLMTHnLXMWgKNmpnCnQjfSjwIudHzOvBC2XmsY+3es96Wv97TuwllJQd6H0RjtTtzkI/o/P3s
+ DvQklzpqvAoBrty/N9VHL6yJeqQRqEQ=
+X-Proofpoint-GUID: gJOVVsXiyUtPHmOUR_yO8Sh7aNzqTp47
+X-Authority-Analysis: v=2.4 cv=XLal2ghE c=1 sm=1 tr=0 ts=6b197e4b cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=pGLkceISAAAA:8 a=E4ycadI1TCjYcBWHacUA:9
+ a=QEXdDO2ut3YA:10 a=IoWCM6iH3mJn3m4BftBB:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA2MCBTYWx0ZWRfX0zeGW00bthAH
+ etUrFIQ3jkQ29xbXgOEkGqajZLXnQX2oU5jkzwT9GmOZ+jSBb0yuwHciYSuNVvkp5ho29caDOzD
+ PuqDMXErVO6VW18HjKWxT8QrWI35qMWaMt0ZIvxVBPs5KUMb2ioGxgq0nnGFEH1bYQqUCvl0PSr
+ X/qk+SrFY4TOgrtP6ASIsntPO8PONF37eJDzrLD61b9Xv+M0gUoAETuU6JhXhpsygEtngXZRuUk
+ hAvhFR5/Ly372PrRloG+c/eDiHFRoFFqs9s1P27+ScsdyqC5k2nrN8nqTYMgitkjQLRd5QBPbsC
+ Pz2J/OdM1TTfVsjLjF4zMloPexeULih1sSKjVt0Pnep0z6XzmblDpYj1UTygS5ELwUuDtHp2y2B
+ iNCMkdCXvIOhMAeIB44D27NUEJZ7Ew0WfPiHKeheHsJe/pSnvmGh3ILTI9o8ppIZcF4VPSetVma
+ 7IMOxWO77wp91GlMs+Q==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 adultscore=0 clxscore=1015 impostorscore=0 suspectscore=0
+ malwarescore=0 phishscore=0 spamscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090060
 
-From: Devon Openheim <devopenm@proton.me>
+On 11/6/26 7:43 PM, Atul Akella wrote:
+> offset is calculated as da - adsp->mem_reloc and stored in a
+> 32 bit signed int, while da and adsp->mem_reloc are both u64.
+> For a sufficiently small da, the 64bit difference is truncated
+> into the 32 bit int, bypassing the offset < 0 underflow check
+> with a small positive value. Additionally, offset + len >
+> adsp->mem_size can itself overflow when offset and len are both
+> large, providing a second bypass.
+> 
+> da and len come from firmware's ELF program headers via
+> rproc_da_to_va(), and the result is used by the ELF loader
+> to write firmware segments, so a malformed firmware image can
+> cause writes outside the carveout.
+> 
+> Rewrite the bounds check entirely in u64 arithmetic. Reject
+> underflow before computing offset (da < adsp->mem_reloc).
+> Replace the addition based overflow check with a
+> subtraction based one (len > adsp->mem_size - offset) so no
+> intermediate sum can wrap.
+> 
+> Fixes: dc160e449122 ("remoteproc: qcom: Introduce Non-PAS ADSP PIL driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Atul Akella <atul.akella@gmail.com>
+> ---
 
-Add a driver for Renesas R63350-based MIPI-DSI panels, starting
-with the 1080x1920 Tianma panel found in the Motorola Moto G5S
-(motorola,montana-r63350-tianma).
-
-The initialization sequence is based on vendor device tree data
-for this panel. The panel uses four DSI lanes in video burst mode
-with a 1.8V I/O supply (vddio) and positive/negative analog
-supplies (vsp/vsn).
-
-Signed-off-by: Devon Openheim <devopenm@proton.me>
----
- MAINTAINERS                                  |   1 +
- drivers/gpu/drm/panel/Kconfig                |  13 ++
- drivers/gpu/drm/panel/Makefile               |   1 +
- drivers/gpu/drm/panel/panel-renesas-r63350.c | 255 +++++++++++++++++++++++++++
- 4 files changed, 270 insertions(+)
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 2c38ad8dc..fb16e80e7 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -8660,6 +8660,7 @@ DRM DRIVER FOR RENESAS R63350 PANELS
- M:	Devon Openheim <devopenm@proton.me>
- S:	Maintained
- F:	Documentation/devicetree/bindings/display/panel/renesas,r63350.yaml
-+F:	drivers/gpu/drm/panel/panel-renesas-r63350.c
- 
- DRM DRIVER FOR SAMSUNG DB7430 PANELS
- M:	Linus Walleij <linusw@kernel.org>
-diff --git a/drivers/gpu/drm/panel/Kconfig b/drivers/gpu/drm/panel/Kconfig
-index 7a520b4d6..78aa9919d 100644
---- a/drivers/gpu/drm/panel/Kconfig
-+++ b/drivers/gpu/drm/panel/Kconfig
-@@ -903,6 +903,19 @@ config DRM_PANEL_RENESAS_R61307
- 	  This panel controller can be found in LG Optimus Vu P895 smartphone
- 	  in combination with LCD panel.
- 
-+config DRM_PANEL_RENESAS_R63350
-+	tristate "Renesas R63350 DSI video mode panel"
-+	depends on OF
-+	depends on DRM_MIPI_DSI
-+	depends on BACKLIGHT_CLASS_DEVICE
-+	help
-+	  Say Y here if you want to enable support for Renesas R63350-based
-+	  MIPI-DSI panels, such as the Tianma panel found in the Motorola
-+	  Moto G5S (Montana).
-+	  The panel has a 1080x1920 resolution and uses 24 bit RGB per
-+	  pixel. It uses four DSI lanes in video burst mode with a 1.8V
-+	  I/O supply and positive/negative analog supplies.
-+
- config DRM_PANEL_RENESAS_R63419
- 	tristate "Renesas R63419 dual-DSI video mode panels"
- 	depends on OF && GPIOLIB
-diff --git a/drivers/gpu/drm/panel/Makefile b/drivers/gpu/drm/panel/Makefile
-index da5175909..8679dfa3a 100644
---- a/drivers/gpu/drm/panel/Makefile
-+++ b/drivers/gpu/drm/panel/Makefile
-@@ -87,6 +87,7 @@ obj-$(CONFIG_DRM_PANEL_RAYDIUM_RM692E5) += panel-raydium-rm692e5.o
- obj-$(CONFIG_DRM_PANEL_RAYDIUM_RM69220) += panel-raydium-rm69220.o
- obj-$(CONFIG_DRM_PANEL_RAYDIUM_RM69380) += panel-raydium-rm69380.o
- obj-$(CONFIG_DRM_PANEL_RENESAS_R61307) += panel-renesas-r61307.o
-+obj-$(CONFIG_DRM_PANEL_RENESAS_R63350) += panel-renesas-r63350.o
- obj-$(CONFIG_DRM_PANEL_RENESAS_R63419) += panel-renesas-r63419.o
- obj-$(CONFIG_DRM_PANEL_RENESAS_R69328) += panel-renesas-r69328.o
- obj-$(CONFIG_DRM_PANEL_RONBO_RB070D30) += panel-ronbo-rb070d30.o
-diff --git a/drivers/gpu/drm/panel/panel-renesas-r63350.c b/drivers/gpu/drm/panel/panel-renesas-r63350.c
-new file mode 100644
-index 000000000..9e7295730
---- /dev/null
-+++ b/drivers/gpu/drm/panel/panel-renesas-r63350.c
-@@ -0,0 +1,255 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * DRM driver for Renesas R63350 based MIPI-DSI panels
-+ *
-+ * Copyright (c) 2026 Devon Openheim <devopenm@proton.me>
-+ *
-+ * Based on vendor device tree data.
-+ */
-+
-+#include <linux/delay.h>
-+#include <linux/device-id/of.h>
-+#include <linux/gpio/consumer.h>
-+#include <linux/module.h>
-+#include <linux/property.h>
-+#include <linux/regulator/consumer.h>
-+
-+#include <video/mipi_display.h>
-+
-+#include <drm/drm_mipi_dsi.h>
-+#include <drm/drm_modes.h>
-+#include <drm/drm_panel.h>
-+#include <drm/drm_probe_helper.h>
-+
-+struct r63350_panel_desc {
-+	const struct drm_display_mode *mode;
-+	unsigned int lanes;
-+	enum mipi_dsi_pixel_format format;
-+	unsigned long mode_flags;
-+	void (*init_sequence)(struct mipi_dsi_multi_context *dsi_ctx);
-+};
-+
-+struct r63350_panel {
-+	struct drm_panel panel;
-+	struct mipi_dsi_device *dsi;
-+	const struct r63350_panel_desc *desc;
-+	struct regulator_bulk_data *supplies;
-+	struct gpio_desc *reset_gpio;
-+};
-+
-+static const struct regulator_bulk_data r63350_supplies[] = {
-+	{ .supply = "vddio" },
-+	{ .supply = "vsp" },
-+	{ .supply = "vsn" },
-+};
-+
-+static inline struct r63350_panel *to_r63350_panel(struct drm_panel *panel)
-+{
-+	return container_of_const(panel, struct r63350_panel, panel);
-+}
-+
-+static void r63350_reset(struct r63350_panel *ctx)
-+{
-+	gpiod_set_value_cansleep(ctx->reset_gpio, 0);
-+	usleep_range(2000, 3000);
-+	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
-+	usleep_range(2000, 3000);
-+	gpiod_set_value_cansleep(ctx->reset_gpio, 0);
-+	usleep_range(2000, 3000);
-+	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
-+	usleep_range(2000, 3000);
-+	gpiod_set_value_cansleep(ctx->reset_gpio, 0);
-+	msleep(20);
-+}
-+
-+static void motorola_montana_tianma_init_sequence(struct mipi_dsi_multi_context *dsi_ctx)
-+{
-+	mipi_dsi_generic_write_seq_multi(dsi_ctx, 0xb0, 0x00);
-+	mipi_dsi_generic_write_seq_multi(dsi_ctx, 0xd6, 0x01);
-+	mipi_dsi_generic_write_seq_multi(dsi_ctx, 0xc2,
-+					 0x31, 0xf7, 0x80, 0x0a, 0x06, 0x00,
-+					 0x00, 0x08);
-+	mipi_dsi_generic_write_seq_multi(dsi_ctx, 0xd3,
-+					 0x1b, 0x33, 0xbb, 0xbb);
-+	mipi_dsi_generic_write_seq_multi(dsi_ctx, 0xce,
-+					 0x24, 0x40, 0x49, 0x53, 0x59, 0x5e,
-+					 0x63, 0x68, 0x6e, 0x74, 0x7e, 0x8a,
-+					 0x98, 0xa8, 0xbb, 0xd0, 0xff, 0x04,
-+					 0x00, 0x02, 0x02);
-+	mipi_dsi_generic_write_seq_multi(dsi_ctx, 0xb0, 0x03);
-+	mipi_dsi_dcs_set_display_on_multi(dsi_ctx);
-+	mipi_dsi_msleep(dsi_ctx, 20);
-+	mipi_dsi_dcs_set_display_brightness_multi(dsi_ctx, 0x00cc);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, MIPI_DCS_WRITE_CONTROL_DISPLAY,
-+				     0x2c);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, MIPI_DCS_WRITE_POWER_SAVE, 0x01);
-+	mipi_dsi_dcs_exit_sleep_mode_multi(dsi_ctx);
-+	mipi_dsi_msleep(dsi_ctx, 80);
-+}
-+
-+static int r63350_on(struct r63350_panel *ctx)
-+{
-+	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
-+
-+	ctx->desc->init_sequence(&dsi_ctx);
-+
-+	return dsi_ctx.accum_err;
-+}
-+
-+static int r63350_off(struct r63350_panel *ctx)
-+{
-+	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
-+
-+	mipi_dsi_dcs_set_display_off_multi(&dsi_ctx);
-+	mipi_dsi_msleep(&dsi_ctx, 20);
-+	mipi_dsi_dcs_enter_sleep_mode_multi(&dsi_ctx);
-+	mipi_dsi_msleep(&dsi_ctx, 80);
-+
-+	return dsi_ctx.accum_err;
-+}
-+
-+static int r63350_prepare(struct drm_panel *panel)
-+{
-+	struct r63350_panel *ctx = to_r63350_panel(panel);
-+	struct device *dev = &ctx->dsi->dev;
-+	int ret;
-+
-+	ret = regulator_bulk_enable(ARRAY_SIZE(r63350_supplies), ctx->supplies);
-+	if (ret < 0) {
-+		dev_err(dev, "Failed to enable regulators: %d\n", ret);
-+		return ret;
-+	}
-+
-+	r63350_reset(ctx);
-+
-+	ret = r63350_on(ctx);
-+	if (ret < 0) {
-+		dev_err(dev, "Failed to initialize panel: %d\n", ret);
-+		gpiod_set_value_cansleep(ctx->reset_gpio, 1);
-+		regulator_bulk_disable(ARRAY_SIZE(r63350_supplies), ctx->supplies);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static int r63350_unprepare(struct drm_panel *panel)
-+{
-+	struct r63350_panel *ctx = to_r63350_panel(panel);
-+	struct device *dev = &ctx->dsi->dev;
-+	int ret;
-+
-+	ret = r63350_off(ctx);
-+	if (ret < 0)
-+		dev_err(dev, "Failed to un-initialize panel: %d\n", ret);
-+
-+	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
-+	regulator_bulk_disable(ARRAY_SIZE(r63350_supplies), ctx->supplies);
-+
-+	return 0;
-+}
-+
-+static const struct drm_display_mode motorola_montana_tianma_mode = {
-+	.clock = (1080 + 120 + 20 + 120) * (1920 + 14 + 2 + 8) * 60 / 1000,
-+	.hdisplay = 1080,
-+	.hsync_start = 1080 + 120,
-+	.hsync_end = 1080 + 120 + 20,
-+	.htotal = 1080 + 120 + 20 + 120,
-+	.vdisplay = 1920,
-+	.vsync_start = 1920 + 14,
-+	.vsync_end = 1920 + 14 + 2,
-+	.vtotal = 1920 + 14 + 2 + 8,
-+	.width_mm = 65,
-+	.height_mm = 115,
-+	.type = DRM_MODE_TYPE_DRIVER,
-+};
-+
-+static int r63350_get_modes(struct drm_panel *panel,
-+			    struct drm_connector *connector)
-+{
-+	struct r63350_panel *ctx = to_r63350_panel(panel);
-+
-+	return drm_connector_helper_get_modes_fixed(connector, ctx->desc->mode);
-+}
-+
-+static const struct drm_panel_funcs r63350_panel_funcs = {
-+	.prepare = r63350_prepare,
-+	.unprepare = r63350_unprepare,
-+	.get_modes = r63350_get_modes,
-+};
-+
-+static int r63350_probe(struct mipi_dsi_device *dsi)
-+{
-+	struct device *dev = &dsi->dev;
-+	struct r63350_panel *ctx;
-+	int ret;
-+
-+	ctx = devm_drm_panel_alloc(dev, struct r63350_panel, panel,
-+				   &r63350_panel_funcs,
-+				   DRM_MODE_CONNECTOR_DSI);
-+	if (IS_ERR(ctx))
-+		return PTR_ERR(ctx);
-+
-+	ctx->desc = device_get_match_data(dev);
-+	if (!ctx->desc)
-+		return -ENODEV;
-+
-+	ret = devm_regulator_bulk_get_const(dev, ARRAY_SIZE(r63350_supplies),
-+					    r63350_supplies, &ctx->supplies);
-+	if (ret < 0)
-+		return dev_err_probe(dev, ret, "Failed to get regulators\n");
-+
-+	ctx->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
-+	if (IS_ERR(ctx->reset_gpio))
-+		return dev_err_probe(dev, PTR_ERR(ctx->reset_gpio),
-+				     "Failed to get reset-gpios\n");
-+
-+	ctx->dsi = dsi;
-+
-+	dsi->lanes = ctx->desc->lanes;
-+	dsi->format = ctx->desc->format;
-+	dsi->mode_flags = ctx->desc->mode_flags;
-+
-+	ctx->panel.prepare_prev_first = true;
-+
-+	ret = drm_panel_of_backlight(&ctx->panel);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to get backlight\n");
-+
-+	ret = devm_drm_panel_add(dev, &ctx->panel);
-+	if (ret < 0)
-+		return dev_err_probe(dev, ret, "Failed to add panel\n");
-+
-+	return devm_mipi_dsi_attach(dev, dsi);
-+}
-+
-+static const struct r63350_panel_desc motorola_montana_tianma_desc = {
-+	.mode = &motorola_montana_tianma_mode,
-+	.lanes = 4,
-+	.format = MIPI_DSI_FMT_RGB888,
-+	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST |
-+		      MIPI_DSI_CLOCK_NON_CONTINUOUS | MIPI_DSI_MODE_LPM,
-+	.init_sequence = motorola_montana_tianma_init_sequence,
-+};
-+
-+static const struct of_device_id r63350_of_match[] = {
-+	{
-+		.compatible = "motorola,montana-r63350-tianma",
-+		.data = &motorola_montana_tianma_desc,
-+	},
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, r63350_of_match);
-+
-+static struct mipi_dsi_driver r63350_driver = {
-+	.probe = r63350_probe,
-+	.driver = {
-+		.name = "panel-renesas-r63350",
-+		.of_match_table = r63350_of_match,
-+	},
-+};
-+module_mipi_dsi_driver(r63350_driver);
-+
-+MODULE_AUTHOR("Devon Openheim <devopenm@proton.me>");
-+MODULE_DESCRIPTION("Renesas R63350 MIPI-DSI panel driver");
-+MODULE_LICENSE("GPL");
-
--- 
-2.56.1
-
-
+https://lore.kernel.org/linux-arm-msm/20260921-b4-q6v5_address_truncation_fixes_upstream-v1-2-f19b4b947bba@oss.qualcomm.com/
