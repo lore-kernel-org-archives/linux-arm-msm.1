@@ -1,61 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796817123;
-	b=kTV6sq+vho3n93T5li2gDkUHixkAhd/QlEce2m3aRd/zO94G1o79vB61WgjE3t76VO3d
-	 M0SFLCMQrpG+eqsG58KvdBGOMzZg/qFENY4org4aX4mjKiX0Cjjzah3OGaWYvWc0fDQsI
-	 B9YEAjwGiGGOXAIloNp7+GcKuZ/I6ACyXMeGmnpmUm1toOeHjwpfAh5S55FQOjfvZXxSc
-	 ZjtZfWsACMAcXD0e2yirdjAf4Gz+cMaSoDlraibOMhTHft3YBu6yIRLxNLsMb1VKDqIH8
-	 WIyJQ7su0tUyzIGxn30YtCM+wnigsLGeksDsHD7hWT59oUAl3sQXy9bwQyVNE6t/Vpg==
+	t=1796817382;
+	b=tr4mujnceBYbe0mwysHIjXNO6tZlNwOfPpXgi+LLwd9uMKCDP9kZ9RkogNd4+OKOI9lf
+	 HVOSD4bwzA8kYCzschgCFl+Uk6FhrbR/N8/ZKP0sgmhOzqM3CSnXqrXF3jvW/lQqnhsLH
+	 C75TuA9eZU+yNual0gVhqXZftyqufBa3pK1a/5ksdHkCMpkVtRLUtCgnxo3MCO0hG15p2
+	 XDvvGaRIh8yvgeNgpQ+BcvVXPBb13MXV+u5PZeUboF63LMp4JaRkTWZnaiCtVezShAbTh
+	 81kpDzRIHAFBdpVjGRRvdWcfEAFXYJKSPDBZmfid7xr+pjtyEOJB8uG+OREwncw4eYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817123;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=cnrtAuGNR2CBdl46PVOUG6EZ0axN6a+7/weNPEzFc0o=;
-	b=5NMDdSng1y1sYGnQTR8Sv6oOB5LLHGmc23XeZ//7/ZKMGPEyZgxrz/qZYpFoZSlIEYGT
-	 V6sIkX/rzdtBkcOni8SLQE1w4Dn5Q0RCCyi3b4fzHly6K2T+XQbNcce8TnYsdfP+lkeDC
-	 gYa5F+lwrtV5yppwqsQ1/ydon8IfKKfcEuH/4jsaFkSCSuw4yJVVDirRJsoj62pXFHZfk
-	 a7XmmmkviSMtXr4OFaJA0X4ICAir8PtygzPDgRUa4m8uEGSw2bMYzyso/ZgTrPE014MaQ
-	 9+AMxNI8AgzdE1zyxTjRZL+QE7Sfku6Bna56Ks9/V1G3RA4ZFxJJa2610SHTv+bh6mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817382;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=TYt3BVBetUWUPzt2DMLpK9iPZG7i9AzAT5swZbRAS+I=;
+	b=d610UybHeva2VBTpW0ntkcLe7b2j7DCt13B+CqPFjkgLla/XWSDL70tCCL9EcLYYcgZM
+	 ZhOcW2L+Cqdp/KhbWqD0N34YjzR1T0zP6H5TxW8O+HSA86XrXs5y4HNXt9bmZffgASn0N
+	 az7l8t7iaZTgh/czaQZc8Z5IaIRy4hqTBZ0y+16/F8VlvlDnHq3GYLyPcJolQpkRgLVfG
+	 E4vhdteO42EpMCWTDLrfApIBNJXGcTd7JfBiMX6IHu8wQN/9q5XhYO+h2BvT9N555L2H4
+	 F6tS7pBdTG69l3qy6zI6zLrt88JS2Tk30h1wjCsVS1PEbuonouBIUxItAsCOkwnIOWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L2/tJW2a";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64007606A31D;
-	Wed,  9 Dec 2026 11:52:03 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=slzP31q6;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1A955606A31D;
+	Wed,  9 Dec 2026 11:56:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A955606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L2/tJW2a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D7511F00936;
-	Wed,  9 Dec 2026 11:52:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796817123;
-	bh=cnrtAuGNR2CBdl46PVOUG6EZ0axN6a+7/weNPEzFc0o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=L2/tJW2a7Gwdk+JGouNeiSy3YuqCvXKVG+C+L7uJBsKoNYXSzx4Qbp396vA1wLIOV
-	 qGJvulFJMOUAxX5ZR+K7VsQEoeJghhxVZiPqQZQtnKlaw3oUhxHBBQgztbgD7JPt0a
-	 9X7QCJRtOfuYQ37eUb4kKOsP1DpPVjzXrWphidiEe5QhnoZAs4xrKYCz/tjZQWfzLx
-	 YhCkDrs69VhiHPrkYmelN4Bcq9vLPX/IpZ4CkuI2U90r02dkmAUyUDDO7yWdeotQwg
-	 831OU1mc+R7NAjD6Sr7FDLmSI/D8Ucqkt+3kIziGiveGIAzLSpU+SFKFtRJDYg3lZr
-	 GiI5+N8bL5ckQ==
-Date: Wed, 9 Dec 2026 11:51:58 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Bui Duc Phuc <phucduc.bui@gmail.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-	linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH 2/2] ASoC: codecs: msm8916-wcd-digital: Use
- devm_clk_get_enabled()
-Message-ID: <6dd23314-8b50-447e-a8aa-1b3aac7bd841@sirena.org.uk>
-References: <20261208111514.59108-1-phucduc.bui@gmail.com>
- <20261208111514.59108-3-phucduc.bui@gmail.com>
- <179674396735.6344.15699340291425522161.b4-review@b4>
- <CAABR9nGF6sz62W0AEOXq4Fuc589OUtZeSarB=J8RXNBNqzak-Q@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=slzP31q6
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5CBCF1476;
+	Wed,  9 Dec 2026 03:56:17 -0800 (PST)
+Received: from [10.57.34.15] (unknown [10.57.34.15])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id BF3653F632;
+	Wed,  9 Dec 2026 03:56:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796817380; bh=cpasRKFeWs0mm9FJNLB352y7nxKbBXT3FLB+HlUxqcI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=slzP31q6rNRGh7T3GrRJOuzgCfUJIo/JxTZj9+Najzh+9k5NZwS77KsGBnuj6gbjM
+	 w/uMCymli7xuXCoYfA0vAJrdlQCuH4ohDbKe/vnBcv2q/tSV7fLf0wHsLkuQtMDjw7
+	 Ts9P/Rmy4Xz3GB/GJtSmYFPfqfJ6gvweRufmIyD4=
+Message-ID: <083fd329-a9f4-4ec5-8528-d0f1566e782e@arm.com>
+Date: Wed, 9 Dec 2026 11:56:15 +0000
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -65,38 +53,41 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="4eFtUdTsyYF7L1uO"
-Content-Disposition: inline
-In-Reply-To: <CAABR9nGF6sz62W0AEOXq4Fuc589OUtZeSarB=J8RXNBNqzak-Q@mail.gmail.com>
-X-Cookie: glibido:
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/2] Add coresight nodes for the QCOM Eliza SoC
+Content-Language: en-GB
+To: Jie Gan <jie.gan@oss.qualcomm.com>, Mike Leach <mike.leach@arm.com>,
+ James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Tingwei Zhang <tingwei.zhang@oss.qualcomm.com>,
+ Yuanfang Zhang <yuanfang.zhang@oss.qualcomm.com>,
+ Mao Jinlong <jinlong.mao@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ Abel Vesa <abel.vesa@oss.qualcomm.com>
+References: <20261209-add-coresight-nodes-for-eliza-v3-0-27c6c426b49f@oss.qualcomm.com>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <20261209-add-coresight-nodes-for-eliza-v3-0-27c6c426b49f@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
+On 09/12/2026 01:44, Jie Gan wrote:
+> Add DT nodes to enable
+> ETE/TPDM/TPDA/CTI/Funnel/STM/Replicator/ETF/ETR/dummy_source/dummy_sink/CTCU
+> devices on QCOM Eliza Soc.
+> 
+> dt-binding dependency for fixing the probe issue of the TraceNoC device.
+> https://lore.kernel.org/all/20261118-fix-tracenoc-probe-v1-0-0298dc5f05ac@oss.qualcomm.com/
+> 
+> Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
 
---4eFtUdTsyYF7L1uO
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+For the series:
 
-On Wed, Dec 09, 2026 at 12:34:13PM +0700, Bui Duc Phuc wrote:
+Acked-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 
->   A) Keep the current approach: struct msm8916_wcd_digital_priv stays,
->      but only holds mclk, with ahbclk becoming a local variable in
->      probe.
+Please feel free to pull it through the Qcom SOC tree
 
-That sounds good.
-
---4eFtUdTsyYF7L1uO
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsZQN4ACgkQJNaLcl1U
-h9DRKgf/Vx5Ptn5q5XW0Fj93qQeVDf8yA+rpZwKiLo46mguhbjiYMj1RvGn6OUzs
-iZ1sUgCLtsAb2+sY9ChsnwKl88YuxRwx9bSLYl7ZVF4La36SfFFAM+Q9nb5xuCxi
-kFEj0YcKRZWgQ/AcVQ/Xu1OAM7tm24IqgEQyb3/nJYL6we6UJcjdZUQgznf7+yQV
-chZ06tzOg/sErY1ZuR5npozyXMp4IwaZKs7uJd4TgkyRD23lf7ycErX7JiLyX8/6
-O2sUpqXRBrPmNJrTTNGH2jR+8ODyQprF2KCpQifMgL36kq69S2l7ldXtUQsZW4qD
-GsKFso8yMLgFLTGBScx7HxzSpHuacw==
-=K5HP
------END PGP SIGNATURE-----
-
---4eFtUdTsyYF7L1uO--
+Suzuki
