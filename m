@@ -1,115 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796785010;
-	b=1QKH3OIoKORCpWEm67ckeUx3GXt1WWYNgRxd1RQOsM498Hwky9TCZr4o34E7gXUTJWO2
-	 DwfGPQz3tKJzEZXE4q3jqEkJMxOEogBYT56rz4uJ02sy33wdL26rfhJ023jidQ5hkbtht
-	 4SzIKFK26lJ9RArC5U0h2SRMekZk3/T6KfSGnI33YC81T6JH9DtNvj+jW3l+Fpus19CPG
-	 yQplihKWaUbARq4L/pNirfZGojzOnknEWXmvRs0IvEqSH8bh796V92Uxw/wevschNfjPC
-	 APOI+ukYWgkboKdS2mxQKeax54aaUYFhcJfNtpFwh+neYisVgnkY2JtDCBJV5J/ZQ0w==
+	t=1796785281;
+	b=w5BrakBxhMLZmiHCMiim6o+4XRfjDZZO0pO4aTjKNbAaSRJhr5uYHolAHYL8VxQzhg08
+	 KFSQZhF7iuleubuKVlRV0kGk0df/2/mp3iKx+YGp1/kLccyiDVhtLctIVXfSjUWvz7pNp
+	 XEZuh3jOEGo7Zp0bFqpv/J+gs4UrDnTlVxGvco/D5PW6jcZeT6Hu81WL+UNpgWjhQnybh
+	 PHVwkMMs3gdyemMIg+Mqaoz9eudeJSklKaJXA7b1a5FtgFf1Mn31VJiR9mOGRoRb7jtlu
+	 F1KrWDSpKACIhvTucACYnnB0iKUieG6z0SP2X7SRby9MNK6ObskLncmdg8FgZAWDbEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796785010;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=QJ90IMcYtyl7LxhXtg4ongdhdzSsaAHWt0vhQAND6UM=;
-	b=SSYM3D0oMVwk3DgURpG5Vq56zl65aXntN+wY4lo2sohvrmNC64xZI5EimexJupVn1Cc7
-	 103qfTCl/xsBBX396Ms7brq3BCyuNlgUJPDhliuFj6FYpq5VrKeBW0m6xfZYS9r3q+Vg+
-	 os3ZjinrVCkLtrD0oeZ7D/TvTRn/T6DQl8v9gXZmNgXASJCckQq+0cDxJy9KqKk6qxHql
-	 0L02rj6IigTinJLoU4VeoU/CRbGGVGUSJ5L1ansl51ZhsrwyymRSc8sPhrJAyLNE6gSkN
-	 T5VEy+wkUwj6WytNI5qFnJT6YCT4Z0PU6EuwByWQxZ+ZXHDj85D5nQDff/uYu6OfB8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796785281;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Ropai2ChRARL9zqp+QzgLQrAxoNEMZFTEtaEdAA0Q7Y=;
+	b=GtnvEWn5sSjC5pTSq9fEb0r1Sg3Focv7TT7OGFzh1KArcBxHxSQamo+3z0LO68FxRw6o
+	 voohGxpyRvfgCg8YWns1S8GsDWNqGqrccW5nAyOWQIo9ReDUXKjfvZqUP9WDhcYOGed0m
+	 6Fz9WW0Q998Q4TckvkfeUJ2RJbPF1P0XeOx/sMG+yFew/7jwui4wE3CrgunD00wa5OHNt
+	 KjP/ZO04iirAoIVNRiznomjcn9m1pL1HH7nQdMfFIryiI+odow4rRH37nFFy1tmY9WMWM
+	 v4xSxNJOtp3wJhbWH0fKjaGENM8R3v1i8B9Q3Qy5HQ32ULMai6PFWaQBQmT7zWPwNzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YKpz+QIY;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Yg2lSJDT;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ql6uMuQs;
+	arc=none smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 841FF606A31D
-	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 02:56:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 841FF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7EBE606A33C
+	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 03:01:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7EBE606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YKpz+QIY;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Yg2lSJDT
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8Kjm8e025313
-	for <linux-arm-msm@vger.kernel.org>; Wed, 9 Dec 2026 02:56:49 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=QJ90IMcYtyl7LxhXtg4ongdhdzSsaAHWt0v
-	hQAND6UM=; b=YKpz+QIYQNUJssL8u9OAib85XJjKdZtUTL+KEWwd2mTuIIXUhKB
-	2BWIbWRDp6IgH1w8OVF9H6hMT4GyqChB83cp+vhbMxu7IPzn7rHa5pC/tlE899zC
-	PAaRFMl4xSalv2tdLr+c7GiimEZjNHI/pFLyIbbD5xL4ibf+b7UuOsfS48owzjOy
-	iNma3EV+hVMu+NG7JbtpPk8x/maGMLUPJOjvpqvE3JE+iD0FZG9iurcw6/bWxHsN
-	J399nqEYG6IJh8WklWOFQ3sNMXk35VZdpApNQAyLTUjHyDoXfUh9tULriGw6g2He
-	nLHDCsmKYBMcq58l+fqKZ3pNRsRxckE1SsA==
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jerer9bvt-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 02:56:49 +0000 (GMT)
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b5d6036854so1146522c88.1
-        for <linux-arm-msm@vger.kernel.org>; Tue, 08 Dec 2026 18:56:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ql6uMuQs
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce14634f546so167349a12.2
+        for <linux-arm-msm@vger.kernel.org>; Tue, 08 Dec 2026 19:01:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796785009; x=1797389809; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796785280; x=1797390080; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QJ90IMcYtyl7LxhXtg4ongdhdzSsaAHWt0vhQAND6UM=;
-        b=Yg2lSJDTvpZTG3/G+/gBUQuFdv+lf1aDsUZTKqHu0F8jNDiEU7XnetGCnpDY7ZAhXO
-         majU5CbdUn4+89GWuqFqQJ77Yse4Miw+rR6sXOozucLvddcpsiTEyhQCtYMR1TbykQ9N
-         LfVnuUFxmqmm4H87+hbM2MUqo27Std7qXBUoPOSwtPJwDuG/D2ua9/SIUDC+7ljMOj1A
-         2PmxWFHSRL82o4/rDuMgCSDenhVNSqdXXHLcjn8yKXXqccUwlw2gWxjK2buL7jTzbOJR
-         Hcz+N7W490fm/9RJQQr0c2VfpGMJYtNuq9Ku2sYx9/Zh9o0dr/bNx3/aQANeb0xcafwI
-         ViHA==
+        bh=Ropai2ChRARL9zqp+QzgLQrAxoNEMZFTEtaEdAA0Q7Y=;
+        b=Ql6uMuQsh6+TlYeBLEiD0V28rpEc4oDEwABMxdODCZ4djeqmbof//HzosiS/W59Q/u
+         BV42xBSHz8WeuoaXZsWvauvYazR6AHPAmx3CcXybTrs2J3nHjKrOSkZrMZnzeFNurMia
+         erc1ivw0z0T2EDTcDrSR6SeuvpzO5zN12g8DHx5HpHfLI03Pc5yi3XpPaU6fcnunOFCt
+         Q37d5vs7q89ENzvh3uOKErtYWTHRd9Yte3kt0MJXeaA7YKrN/Yf2qawByvdIhIq+ibok
+         3sTXiYj1nEqUm80JoDRwCuIf4jH7HBfPJwQI2S7OtpitnoEeH/hULizj2OEKPoV4Ze+h
+         pH3Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796785009; x=1797389809;
+        d=1e100.net; s=20260707; t=1796785280; x=1797390080;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QJ90IMcYtyl7LxhXtg4ongdhdzSsaAHWt0vhQAND6UM=;
-        b=Xkcnp4BKNSW4LobZjUX8JIqAxyUkiF7of4P/mzwi94BMgf6vpCjwS3oYera3/MNteK
-         OogI688CdCPSc6G9yt6Cj1dooRF36YJSjyW5CmF7Rz/7H2cVp4gZS3T9bvyOniAqaJfZ
-         LjqkdaIZPaDco3vkl5CdbjPbXgLXKYzNwhJA0Og2RqNmYF+x2Ogfwl3Cw9OMRZ9oBN47
-         pz4nYeuoBNlldhOZ8OvmUKag784q2Cn/LMQ+SxB5UgJmnwpCKEUGWU0bsMPajw1cP0IK
-         QzTaN3w0cNxvum3jwqDKrg/m3jzxK7CVra/J33SFbSxwmNKtdukAhHkx7inXsggS9ct8
-         o2iA==
-X-Forwarded-Encrypted: i=1; AL+hErGLFDpn9qY+w1tk2m/Htew3q0Y2t9nMVyEISCREQ31pvTgFfTWyP28eGmU3hh6FscS8dH4c8JXbV/jwSvEY@vger.kernel.org
-X-Gm-Message-State: APuU4Z/ddlTwwtJbRh59htplfpw9KlGwm/3Up7S+0Hk5PDWw3aZZWdak
-	G6Eayr2+6zNKOdJIJLhuLrLlRNS39R7PZzPjYKZ0efxR7VccrT7IQw8wj3gmSvjz4SbsAt6gzgp
-	rlt9CucnHX4kcBv9DurL4PnN72SCuzD3qj8UbtGOqmHH52yPMrIxJ4rI7G56gSsnGT1bG
-X-Gm-Gg: AZFdTZeBWuTAIJKa7K3+yCbJPJw9j5Gg9RDA0djVcyNa9lXaRBqGG3lIuIDJTJNzjzs
-	GG4faEQVrvvspCafAv8/xr9osRh/Xm/uSzHyBLoODEs7lA52GCae+344CTSIJX7zfb0MjeoWaYw
-	0VJ4I11BsqHUNVLRS1lDbW2BlTrQgfiwPItvHA2xyKJI0z5FuT3rtaQl4KSAlZVAKntoSpZiHPN
-	8prcEWEkeN5dveem0Suhrdh2NH5rYNIZlZmBdQ2Cbtqh3iMfcTfApmGm3h84b9jTEmh7rVgnert
-	WSYb9/vjHfRK+jnJDovrVfZLY87zSpDID1JQ2+8paMzhUPBWlRACfrE7XDa/Z9aB0sPQrwH1vs2
-	aJg/uVz4ZypreJvJrsfN5MPsFzswkY3ZK5D0cUTsuMu7TDYpFRcXaFGCoho3yuJeJHQfrSEcskh
-	lgMyfHP0h2olazIzx9dM4X5uwvBbrNdrju
-X-Received: by 2002:a05:701a:c9cd:10b0:1b5:c3a5:3f5 with SMTP id a92af1059eb24-1b5fe809d5emr948572c88.10.1796785008861;
-        Tue, 08 Dec 2026 18:56:48 -0800 (PST)
-X-Received: by 2002:a05:701a:c9cd:10b0:1b5:c3a5:3f5 with SMTP id a92af1059eb24-1b5fe809d5emr948555c88.10.1796785008345;
-        Tue, 08 Dec 2026 18:56:48 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe66a2d8sm3383311c88.7.2026.12.08.18.56.45
+        bh=Ropai2ChRARL9zqp+QzgLQrAxoNEMZFTEtaEdAA0Q7Y=;
+        b=JjJX57A3nqv5dtUdt2DBmqZIqHCVrxBem9XxRbbDJgrm238NiQ7ZIEGVIWmBM9SkfU
+         ydHj+7Mdzk0Swqae8n7M4Js3uwaisuqEFlm2PdluzWvSjIgJJHc8s6q2ljV5HKKbQ/tT
+         OeDk9RgYVOjus9xjHFuAoWsyZhHBpeyNg444ww/piROOywPcb53+zKxUZJpEVxvA8W8e
+         B9sWzEByUCtFAG7DILG0ketKwl/C/Ju0cqBYFy9J8+6yJ2MvyaFHKC7R0W4FL5QxADTW
+         CrFG3nNqh4WA9lawODGamTFKoatQUThbQ9rdtvXE3LFE3jBQlnn29lZHAF0IuPyepT6+
+         tuPg==
+X-Gm-Message-State: AB4q+uEnbfq56UxRSuqPjQ77dAk4lOpRVwnPuSGpcl/0YMkRurSI0H/K
+	KYI8ZSQmU+SCIuSi8qBFK1I5WlqhS97vU+c4L9IT8KCQvuqMiSQVQndK
+X-Gm-Gg: AZFdTZdYIQwNmp6rgpcslqMyu8EuEJuxeop/D8plsFmqAOmeFsr8MtxCCIWvfTNASw0
+	M5idZtBEElA/DIsP32dDTPg+xKYBMgEPxwIpAcp2LTICGpZ9/vqwAhaTvp6KZM4SM9r1/GW9ft7
+	SqX9xU4y4q/8jVNwIP73rsHOyVmnDCb1A7Cgk7ILGKZK8i4JsElFKyFbvTu9bHVbnXODtgE7KzQ
+	HZsVEN6n4pdCMqnPVj5z6ZtbGfMRyQiuG7L6mBpQYG3i/XlFfpYvVtAz+hAwNDh4YTqSkap2SkB
+	UdYKnHjfCXX9NA/ibAcLGD8xBYnd85mnuRWR/ndSRuEQbykpBrqoEhwJ5SyW53kWE3Uh9paZXjt
+	blRp7t8Cd3iL/TyNl5YO35q77HPoXKpWtHtWl+7EmAwuigh5mxfjimad3nO+hhMOtlqcchHl2Zg
+	ywbknFLmGp5Dds+W1991AktDQo66gA8e9y9GdFIg94KBkGM7eUene9CnyVj5mjhixigwp/2vm/5
+	qEVCwD12kEGx8yirdTL+wpNeTqs7XAT52+Nn+Ax19PaM4BxAmmtHv9BQXPMq+/+mWLXt/0lHBA+
+	tTkkcA/xx+J06tassPdQrieKFaAGJUFtAN34fUts
+X-Received: by 2002:a17:90b:3912:b0:3b0:ac2c:1619 with SMTP id 98e67ed59e1d1-3b86f3e5460mr1581865a91.39.1796785279927;
+        Tue, 08 Dec 2026 19:01:19 -0800 (PST)
+Received: from shan-YTG-XXX.. ([209.33.160.121])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b873440280sm545265a91.3.2026.12.08.19.01.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 18:56:48 -0800 (PST)
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Bjorn Andersson <andersson@kernel.org>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-        Dmitry Baryshkov <lumag@kernel.org>, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Subject: [PATCH] arm64: defconfig: Enable PCM1681 and ADAU1977-I2C drivers
-Date: Wed,  9 Dec 2026 10:56:42 +0800
-Message-ID: <20261209025642.233148-1-shengchao.guo@oss.qualcomm.com>
+        Tue, 08 Dec 2026 19:01:19 -0800 (PST)
+From: ShanShanZhang <shanshanzhang711@gmail.com>
+To: lee@kernel.org
+Cc: linux-arm-msm@vger.kernel.org,
+	mfd@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	bigeasy@linutronix.de,
+	clrkwllms@kernel.org,
+	rostedt@goodmis.org,
+	quic_adharmap@quicinc.com,
+	sameo@linux.intel.com,
+	shanshanzhang711@gmail.com,
+	baijiaju1990@gmail.com
+Subject: [PATCH v3] mfd: qcom-pm8xxx: Use raw spinlock for SSBI regmap
+Date: Wed,  9 Dec 2026 11:01:06 +0800
+Message-ID: <20261209030106.222878-1-shanshanzhang711@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
@@ -121,65 +102,207 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAwOCBTYWx0ZWRfX/yO6IMSMYH6r
- baSXhZ5uMvyV1f1yQvr4tqGxjJDiAjJNJW8fYEvWQoVPuBiPIfnw88dqwk0n4Geh35jaCE1ozj8
- UqRc2z2sie1Ciirr6O2UIIo0BXia25GrxRwv1R2S4ZYmvUbgAqVvMFIoQFMZj/SbIqrWGxDGf7B
- cNaaXlgZB9WZOwyx089lFbE16yjkZ7Nh1LHJIjkoBW0UVkuiWs9v/SXs1L47tqTdVGl29CRX1nK
- AjqlSNRz7Zjrcfjvf9KBaWbxe7TzboXTZFSqKmwUlyiJVW0/lL0iMKLqZBVaZ2GMlihh1Sr5por
- 9vvAZATTdH0wycwe/SRXKXZwYgk9eBZzgCDeq99ILamHyX0ll8Atpu9RSRpAn/8uuJJLzQacjfr
- jj5zyPACkGD8hTKG4FfThee3/HxjZEQEqwyfV36aCjWI5HUJy/jSpg8ux1BpG8e0VyBq9Q1krHR
- 0HEMsvQ2zOfirFG9ekQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAwOCBTYWx0ZWRfX2hJB+fJ/fEp0
- diLpOQH3Qf4i4KmrZyf5pVbljSJFG8dOfyXoIQpx42jxXujbHdzyoPNUFARgCx+7ARWH/xKU/2d
- iD7OTsZDfulJAJ9nCsvVJBlVVMjC6IM=
-X-Proofpoint-ORIG-GUID: KmFmOexnp3QzB9Pywr40QxPMIXy704-i
-X-Authority-Analysis: v=2.4 cv=Nt1E4MdJ c=1 sm=1 tr=0 ts=6b18c371 cx=c_pps
- a=kVLUcbK0zfr7ocalXnG1qA==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8
- a=Y4Inp1xfyx_JXr0qu3kA:9 a=vr4QvYf-bLy2KjpDp97w:22
-X-Proofpoint-GUID: KmFmOexnp3QzB9Pywr40QxPMIXy704-i
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 priorityscore=1501 malwarescore=0 phishscore=0 adultscore=0
- spamscore=0 clxscore=1015 bulkscore=0 suspectscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090008
 
-From: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
+The PM8xxx PMIC interrupt controller is a regmap whose .reg_read and
+.reg_write callbacks go through the Qualcomm SSBI bus.  The regmap is
+created with .fast_io = true and without .use_raw_spinlock, so it is
+protected by a spinlock_t; the SSBI bus serialises ssbi_read() and
+ssbi_write() with another spinlock_t; and pm8xxx_config_irq() takes a
+third spinlock_t, chip->pm_irq_lock.
 
-Qualcomm Nord RIDE and RRD boards use the PCM1681 audio codec for
-playback and the ADAU1977 codec for Capture. Enable both drivers
-as modules in arm64_defconfig.
+On PREEMPT_RT all three spinlock_t instances are rtmutex-backed
+sleeping locks, but they are taken from atomic context:
 
-Signed-off-by: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
-Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+- handle_level_irq() calls the irq_chip ->irq_mask_ack callback with
+  the raw desc->lock held, and from hardirq context.  This leads to
+  pm8xxx_irq_mask_ack() -> pm8xxx_config_irq() -> pm_irq_lock, the
+  regmap lock and ssbi->lock.
+- request_irq() -> __setup_irq() -> __irq_set_trigger() invokes
+  ->irq_set_type while holding the raw desc->lock with interrupts
+  disabled.  This leads to pm8xxx_irq_set_type() ->
+  pm8xxx_config_irq() and the same three locks.  __setup_irq() itself
+  is not modified; it is the caller that makes ->irq_set_type atomic.
+- ->irq_unmask is called with desc->lock held as well.
+
+Taking a sleeping lock there triggers "BUG: Invalid wait context" /
+"sleeping function called from invalid context" on PREEMPT_RT.
+
+Convert pm_irq_lock and ssbi->lock to raw_spinlock_t and switch the
+regmap to use_raw_spinlock, so the whole chain uses non-sleeping locks.
+Register the PMIC IRQ handler with IRQF_NO_THREAD so that it runs in
+hardirq context on PREEMPT_RT as well: it only reads the PMIC status
+registers and calls generic_handle_domain_irq(), so it must not sleep
+and must not be force-threaded.
+
+pm8xxx_read_block_irq() uses raw_spin_lock_irqsave() to keep the
+locking discipline of pm_irq_lock uniform.  The lock is shared with
+pm8xxx_config_irq() and pm8xxx_irq_get_irqchip_state(), which are also
+called from process context; taking it with interrupts disabled
+prevents the hardirq flow handler from preempting a lock holder on the
+same CPU.
+
+The critical sections only perform MMIO accesses and bounded udelay()
+polling.  The documented worst case is 20us, and the poll loop times
+out after 100us, which is valid with interrupts disabled under a raw
+spinlock.
+
+Fixes: c013f0a56c56 ("mfd: Add pm8xxx irq support")
+Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+
 ---
- arch/arm64/configs/defconfig | 2 ++
- 1 file changed, 2 insertions(+)
+Changes in v3:
+- Reword the udelay() polling description: the poll loop times out
+  after 100us and the documented worst case is 20us (Sebastian).
+- Add Reviewed-by from Sebastian Andrzej Siewior.
 
-diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
-index 815d609dcab7..2b815cdf0b63 100644
---- a/arch/arm64/configs/defconfig
-+++ b/arch/arm64/configs/defconfig
-@@ -1102,6 +1102,7 @@ CONFIG_SND_USB_AUDIO=m
- CONFIG_SND_USB_AUDIO_QMI=m
- CONFIG_SND_SOC=m
- CONFIG_SND_SOC_USB=m
-+CONFIG_SND_SOC_ADAU1977_I2C=m
- CONFIG_SND_SOC_APPLE_MCA=m
- CONFIG_SND_BCM2835_SOC_I2S=m
- CONFIG_SND_SOC_FSL_ASRC=m
-@@ -1122,6 +1123,7 @@ CONFIG_SND_SOC_MT8195=m
- CONFIG_SND_SOC_MT8195_MT6359=m
- CONFIG_SND_SOC_MT8365=m
- CONFIG_SND_SOC_MT8365_MT6357=m
-+CONFIG_SND_SOC_PCM1681=m
- CONFIG_SND_MESON_AXG_SOUND_CARD=m
- CONFIG_SND_MESON_GX_SOUND_CARD=m
- CONFIG_SND_SOC_QCOM=m
+Link: https://lore.kernel.org/all/20261208090233.214120-1-shanshanzhang711@gmail.com/
+---
+ drivers/mfd/qcom-pm8xxx.c | 21 ++++++++++++---------
+ drivers/mfd/ssbi.c        | 12 ++++++------
+ 2 files changed, 18 insertions(+), 15 deletions(-)
+
+diff --git a/drivers/mfd/qcom-pm8xxx.c b/drivers/mfd/qcom-pm8xxx.c
+index 0c3634f46cf3..2be2e65cbd43 100644
+--- a/drivers/mfd/qcom-pm8xxx.c
++++ b/drivers/mfd/qcom-pm8xxx.c
+@@ -70,7 +70,7 @@ struct pm_irq_data {
+ 
+ struct pm_irq_chip {
+ 	struct regmap		*regmap;
+-	spinlock_t		pm_irq_lock;
++	raw_spinlock_t		pm_irq_lock;
+ 	struct irq_domain	*irqdomain;
+ 	unsigned int		num_blocks;
+ 	unsigned int		num_masters;
+@@ -83,8 +83,9 @@ static int pm8xxx_read_block_irq(struct pm_irq_chip *chip, unsigned int bp,
+ 				 unsigned int *ip)
+ {
+ 	int	rc;
++	unsigned long flags;
+ 
+-	spin_lock(&chip->pm_irq_lock);
++	raw_spin_lock_irqsave(&chip->pm_irq_lock, flags);
+ 	rc = regmap_write(chip->regmap, SSBI_REG_ADDR_IRQ_BLK_SEL, bp);
+ 	if (rc) {
+ 		pr_err("Failed Selecting Block %d rc=%d\n", bp, rc);
+@@ -95,7 +96,7 @@ static int pm8xxx_read_block_irq(struct pm_irq_chip *chip, unsigned int bp,
+ 	if (rc)
+ 		pr_err("Failed Reading Status rc=%d\n", rc);
+ bail:
+-	spin_unlock(&chip->pm_irq_lock);
++	raw_spin_unlock_irqrestore(&chip->pm_irq_lock, flags);
+ 	return rc;
+ }
+ 
+@@ -105,7 +106,7 @@ pm8xxx_config_irq(struct pm_irq_chip *chip, unsigned int bp, unsigned int cp)
+ 	int	rc;
+ 	unsigned long flags;
+ 
+-	spin_lock_irqsave(&chip->pm_irq_lock, flags);
++	raw_spin_lock_irqsave(&chip->pm_irq_lock, flags);
+ 	rc = regmap_write(chip->regmap, SSBI_REG_ADDR_IRQ_BLK_SEL, bp);
+ 	if (rc) {
+ 		pr_err("Failed Selecting Block %d rc=%d\n", bp, rc);
+@@ -117,7 +118,7 @@ pm8xxx_config_irq(struct pm_irq_chip *chip, unsigned int bp, unsigned int cp)
+ 	if (rc)
+ 		pr_err("Failed Configuring IRQ rc=%d\n", rc);
+ bail:
+-	spin_unlock_irqrestore(&chip->pm_irq_lock, flags);
++	raw_spin_unlock_irqrestore(&chip->pm_irq_lock, flags);
+ 	return rc;
+ }
+ 
+@@ -333,7 +334,7 @@ static int pm8xxx_irq_get_irqchip_state(struct irq_data *d,
+ 	block = pmirq / 8;
+ 	irq_bit = pmirq % 8;
+ 
+-	spin_lock_irqsave(&chip->pm_irq_lock, flags);
++	raw_spin_lock_irqsave(&chip->pm_irq_lock, flags);
+ 	rc = regmap_write(chip->regmap, SSBI_REG_ADDR_IRQ_BLK_SEL, block);
+ 	if (rc) {
+ 		pr_err("Failed Selecting Block %d rc=%d\n", block, rc);
+@@ -348,7 +349,7 @@ static int pm8xxx_irq_get_irqchip_state(struct irq_data *d,
+ 
+ 	*state = !!(bits & BIT(irq_bit));
+ bail:
+-	spin_unlock_irqrestore(&chip->pm_irq_lock, flags);
++	raw_spin_unlock_irqrestore(&chip->pm_irq_lock, flags);
+ 
+ 	return rc;
+ }
+@@ -482,6 +483,7 @@ static const struct regmap_config ssbi_regmap_config = {
+ 	.val_bits = 8,
+ 	.max_register = 0x3ff,
+ 	.fast_io = true,
++	.use_raw_spinlock = true,
+ 	.reg_read = ssbi_reg_read,
+ 	.reg_write = ssbi_reg_write
+ };
+@@ -555,14 +557,15 @@ static int pm8xxx_probe(struct platform_device *pdev)
+ 	chip->num_blocks = DIV_ROUND_UP(data->num_irqs, 8);
+ 	chip->num_masters = DIV_ROUND_UP(chip->num_blocks, 8);
+ 	chip->pm_irq_data = data;
+-	spin_lock_init(&chip->pm_irq_lock);
++	raw_spin_lock_init(&chip->pm_irq_lock);
+ 
+ 	chip->irqdomain = irq_domain_create_linear(dev_fwnode(&pdev->dev), data->num_irqs,
+ 						   &pm8xxx_irq_domain_ops, chip);
+ 	if (!chip->irqdomain)
+ 		return -ENODEV;
+ 
+-	rc = devm_request_irq(&pdev->dev, irq, data->irq_handler, 0, dev_name(&pdev->dev), chip);
++	rc = devm_request_irq(&pdev->dev, irq, data->irq_handler, IRQF_NO_THREAD,
++			      dev_name(&pdev->dev), chip);
+ 	if (rc)
+ 		return rc;
+ 
+diff --git a/drivers/mfd/ssbi.c b/drivers/mfd/ssbi.c
+index 551a18fcaa85..313251b2693e 100644
+--- a/drivers/mfd/ssbi.c
++++ b/drivers/mfd/ssbi.c
+@@ -65,7 +65,7 @@ enum ssbi_controller_type {
+ 
+ struct ssbi {
+ 	void __iomem		*base;
+-	spinlock_t		lock;
++	raw_spinlock_t		lock;
+ 	enum ssbi_controller_type controller_type;
+ 	int (*read)(struct ssbi *, u16 addr, u8 *buf, int len);
+ 	int (*write)(struct ssbi *, u16 addr, const u8 *buf, int len);
+@@ -236,9 +236,9 @@ int ssbi_read(struct device *dev, u16 addr, u8 *buf, int len)
+ 	unsigned long flags;
+ 	int ret;
+ 
+-	spin_lock_irqsave(&ssbi->lock, flags);
++	raw_spin_lock_irqsave(&ssbi->lock, flags);
+ 	ret = ssbi->read(ssbi, addr, buf, len);
+-	spin_unlock_irqrestore(&ssbi->lock, flags);
++	raw_spin_unlock_irqrestore(&ssbi->lock, flags);
+ 
+ 	return ret;
+ }
+@@ -250,9 +250,9 @@ int ssbi_write(struct device *dev, u16 addr, const u8 *buf, int len)
+ 	unsigned long flags;
+ 	int ret;
+ 
+-	spin_lock_irqsave(&ssbi->lock, flags);
++	raw_spin_lock_irqsave(&ssbi->lock, flags);
+ 	ret = ssbi->write(ssbi, addr, buf, len);
+-	spin_unlock_irqrestore(&ssbi->lock, flags);
++	raw_spin_unlock_irqrestore(&ssbi->lock, flags);
+ 
+ 	return ret;
+ }
+@@ -299,7 +299,7 @@ static int ssbi_probe(struct platform_device *pdev)
+ 		ssbi->write = ssbi_write_bytes;
+ 	}
+ 
+-	spin_lock_init(&ssbi->lock);
++	raw_spin_lock_init(&ssbi->lock);
+ 
+ 	return devm_of_platform_populate(&pdev->dev);
+ }
 -- 
 2.43.0
 
