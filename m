@@ -1,102 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796823732;
-	b=VjDHX+FuBtyAlMTptuwOrZczzpm8KM6svxRmb3JF8mOSgYvP9DATU2CKQWTVuR7AHehQ
-	 4drna+/6AvCBzUxmquD4OBCBRqgFWYXhmcH8gNTDIn1YCBuphv5i9VMo/RkhbeU+9IrCA
-	 X3fTnloJYwzA6O8//QWU+vETjckl6qLTNaUnsQ4OsbPw2EPD6Xyu4MngSTUEcaF0NGfCc
-	 3drRDLqiDCeQfIaK1q52HYqko1wew4lqDwNEzS9niu4HI5ASev/Y2SEtN7YIQe3CFFNNh
-	 Gkh7MnHp5REmI0Quq4GBMMbj7k0U7TQBL24qsl6KctFPt/HbpLYn94rgNYICr5o1JTg==
+	t=1796824449;
+	b=LoVlq3DHXOK0aHA4Zo9qLpTM3c9HV/HxzQxf/vqaIJzAlxYRgJVJAF0YboT6AQxAxL/1
+	 6yf5rgRwhPO6W1L0dPwFgu+BVi4vWj6P/S4kzWrSapd3l1SR3sFvIRPFxzYx+tEAOixHG
+	 34F0YhNbLUURUkRGF5ngecjw7lPsCYMbpz1Xid8BmsrN6aUMKwDcX5i/vZkqIvHCfLmmm
+	 DaeTYLqDdc7J077WxJ0eMrQcabhWbjkHDZ+/I77EmpgpKhRnRmHiykHe+eOznnR73HGMP
+	 Fk4K8jimsBV5v+t2kTQ6OBF2zQqLQKexdy1qa+BJvaJUEPdrz8CDU5SwQTCHZxzErlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796823732;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=IdevPab6c7t5Ib0HVbDhEdMyciwny/sGqw4gut5x9qU=;
-	b=SeIg6zReH2V4j2TuIij1pbCcOtBmK6pKDSv7k15lkuoeeUnzy44f3EUQ2oAyjWGodGHJ
-	 SOfZ+9NWmrGsoyAGcJxNTUdl44UsLwDTe1IGTrLo/o8kKO35sm3YOdhyPfuA36MBzzod9
-	 bVESjrOboupkIUCJ6Kpo0yhR/aVytqQEt9xzwzfzbrFP3/3OKZ5GSgmcU46VlnlEdfzeZ
-	 Tyj4s1WzQhSzBTXPGH7BeqYDd54B2R568S2uOMdu9e0bgUUz0D6MXP0RyzjyGZUjknOvm
-	 Y1pSttMxSKGUbej6TYOTE98i6URCVn/tl3G415fz7a7kcAZDqNKpuVeZdILJmTsOGvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796824449;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=uCzFj5URgLVnz2lTFd1PWg5UMSElRXzp0GxffLHNbPc=;
+	b=1golLliTmxpUGyhjOn6DqDEyK1oCj95MOn6i3BPYhN9zQhVPEUNEOygrvFjeUutu0l4y
+	 RrmdaYgnXa0DFGaBK2zcvwkYVGDM4/GoymCXv8MOxh/BEGdaXOLE2NhYOdDJk0pbY7rQb
+	 w03w1U+BneyLjAMor0ujqBHlrTHLI0RXAlWP+SVFb8RrRaNVucio3tugdYAQnq9O9DSOw
+	 4cLsMxMW61eQ+L2pn6MVUnfWW0qhFIfSSjMl2sgtqR1OiiLMZS2HwmH1TsfWpvynJ8d2A
+	 oPg9J3OuV9UrPezaPURG5LeqJZI0Zip125CSXYLdm/bA+1+CcDb26970bkwLESFT+8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KWa8E56w;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IW8306i0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4B28606A33A
-	for <linux-arm-msm@vger.kernel.org>; Wed,  9 Dec 2026 13:42:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4B28606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59C8E606A31D;
+	Wed,  9 Dec 2026 13:54:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KWa8E56w
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so807539c88.0
-        for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 05:42:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796823731; x=1797428531; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IdevPab6c7t5Ib0HVbDhEdMyciwny/sGqw4gut5x9qU=;
-        b=KWa8E56wrttzrj7inIBvIHczXs7cNNJ+dHayYcstCxohBCbUbKgieXI9Q4Kv/ir4kP
-         y4ctdXB59IrWy/2Pep/JFcXgNSHdxJfqlDHkG57+iUghH+7QwZKBBts4MzilrQ9LI8uZ
-         iQaESbZmxZTFXSZHkV41tkQGA95t84LXVby/+wo2G3SpGVuUgFwHzw1oZtPM89qR7kID
-         KIgd8u4EAHOeCBcpQ5MzEd9xjCfa1umEDNAc2bgXmrvgxoVdH3NGeEcs4l6GIEHB3mWW
-         W7kY9Yx2+uamh+kaGGNk15jcqpkvkFsNngqTA0REDLvIKSG7ZHIU68SBAQZfvElq++J1
-         nENA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796823731; x=1797428531;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IdevPab6c7t5Ib0HVbDhEdMyciwny/sGqw4gut5x9qU=;
-        b=l7xo5mesHd3f1ClsZRhMrnvsilTaCWHWtF5QVAkIQLN0DgOybRLzZMW8I5SM+QNm7D
-         D9rtbNoTWWuTlDDd/zipOHrlkWCgF1q8LI//s6Lg8XfH8iHvSkOGMjnWd+f7coY89hrq
-         frkRUteYLw/VISs0/JNI/DGIVtuCUufvKQyNp13XnnlaAlXy0a+HcNGLyMTbZA4Gxjwt
-         BJBb014s5DkTepIAOe2P4L3+fOvFKmyY1YB7IC8xnQcG73tXeHvvpCQgw3Ee7w1qktyJ
-         p+s8O5HA9wqjEGl17w1+KPB5PoWSxM9HtMQBoT6VSG1d4Z0BBmaruNQhX0T2MW+pLADD
-         Ks8Q==
-X-Forwarded-Encrypted: i=1; AL+hErEc+eA1acSKaZ/1Xf1kGXhrqUN26Ssxce56wsl2Moz+6mAk/VkbdxGNJBvURmyPxbrhT7cjafotUEZWELYa@vger.kernel.org
-X-Gm-Message-State: APuU4Z+5gQijzsATiqTiukTwVvHRxaOXRvX4ZfSqD14rTENmF8sT62fh
-	OJj+hi0dQn2tLE/lqLqrNMCRHmNHibNOZnvSji/s1tF5zR9sfvEiSLsy
-X-Gm-Gg: AZFdTZfwEmd7FXkA9lo3ZGjY+s0pvhni6NjDNe3zxPIFy5ZBwS2uzTNPO8tja7rPEpJ
-	YC0H3LtWjvhIe36pvqdyBewJNjL1DiARmpxQBSJxB68n3rbHQLdhd45J49Xsr9eWFHwahAM2mzs
-	pBwX1RFlrB7y3NxiPkxK9eoVk/bS9wBK0/TT0GxH4rpC/aggsmkdVFuWWRQnnyxPfeJPBNdBcw1
-	edAE22AvTx/rLy4/T7PCCY0iNh/lPfJe+/DZGngsbqCRMpwj7SwYaMuBFJHkX4gL0CyjpSJUE+l
-	39VfTbWIk3B9yX3sgY++hlFOLd7QdRGBySyQX6L/RZ1DR3nKXxHmQSW48b4n+ctdO/SCg9ixvpH
-	L3ntaVdHt6/fLbsCBo2cnJE7Cm/gVRB/ipkp5Q5moiUZ6ALUDHvzlVvY/r9XsHzkxAUDtc2jpYq
-	9yrVC0/EbWezIM9k0RkMY5dGXC10B8EeZuMGwKIM+5/PHzKvksJasfzz6wCbkGx9uVofE6KOpuw
-	V5ZDWxToHePY3KE4McDCKqZZtxw/zrpbd0xyMvmPTJPUE7ObZY8hFWv5NBkqrixEyVD+Y8rJ0E4
-	Ca/3MPLTbxoCt5J9Wc1l1RmVsRI+7vCU7fyLVyqPuX8mXkUTgwadHCGye64wvGST/BeTM9S4MXx
-	64190z2dRj0Mv2aaIMmxRuDqNwOA+zq6CTP6YAmP74YEZeyHaBRN88yRpTZi8KNJcanvCCZW+oN
-	KP
-X-Received: by 2002:a05:701b:2052:10b0:1b5:a8b5:34f with SMTP id a92af1059eb24-1b5fe88d25dmr2350100c88.15.1796823730754;
-        Wed, 09 Dec 2026 05:42:10 -0800 (PST)
-Received: from localhost.localdomain ([2001:ee0:8204:a678:ac50:3303:1047:e03c])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe5a16ccsm9305775c88.2.2026.12.09.05.42.06
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 09 Dec 2026 05:42:10 -0800 (PST)
-From: phucduc.bui@gmail.com
-To: Mark Brown <broonie@kernel.org>,
-	Srinivas Kandagatla <srini@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-	linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH v2 2/2] ASoC: codecs: msm8916-wcd-digital: Use devm_clk_get_enabled()
-Date: Wed,  9 Dec 2026 20:41:43 +0700
-Message-Id: <20261209134143.1296-3-phucduc.bui@gmail.com>
-X-Mailer: git-send-email 2.37.1 (Apple Git-137.1)
-In-Reply-To: <20261209134143.1296-1-phucduc.bui@gmail.com>
-References: <20261209134143.1296-1-phucduc.bui@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IW8306i0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18B351F00A10;
+	Wed,  9 Dec 2026 13:54:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796824449;
+	bh=uCzFj5URgLVnz2lTFd1PWg5UMSElRXzp0GxffLHNbPc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=IW8306i070sxQ1hP+fbDftEqLXuZbG/7keyRbGKNEuprOhrRsad4Ustbdp3MmlTOp
+	 08P3lldB1XWr8FF+8sQiWMzHofrtBt0rPJ6Zufa+1WbbYk7p/YA65DhzRGRGxd0DkP
+	 sifbADPhDkZP0deUUdcV8ceVS0Dqj0mBxY8K7l0M5Tevm87LTtV3S9dAfySoLY8ML3
+	 oj2KL/T/mTd4xEWnB0EWayh5Y6XJR2rjEhv0T1gQPxt8SomdnDXa5Fzd5Dkr/YkfoC
+	 wot2tLbsQtbiz0PnjPl35o++sCR6VPSQCLCzLxDReRNraoJq5T2cwhs4ndT92T3kNL
+	 8PQTZqVuxbIpw==
+Message-ID: <30e849fc-ddc2-42b6-9566-59d31cf2ce30@kernel.org>
+Date: Wed, 9 Dec 2026 14:54:00 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -106,149 +51,107 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/2] dt-bindings: PCI: qcom,pcie-sa8255p: Document Nord
+ firmware-managed PCIe
+To: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
+Cc: Manivannan Sadhasivam <mani@kernel.org>,
+ Bjorn Helgaas <bhelgaas@google.com>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, linux-pci@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ Rama Krishna <rama.krishna@oss.qualcomm.com>,
+ Nitesh Gupta <nitesh.gupta@oss.qualcomm.com>,
+ Ayiluri Naga Rashmi <ayiluri.rashmi@oss.qualcomm.com>,
+ Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
+ Shazad Hussain <shazad.hussain@oss.qualcomm.com>
+References: <20261208-nord-pcie-fw-dt-v3-0-b77d42b85550@oss.qualcomm.com>
+ <20261208-nord-pcie-fw-dt-v3-1-b77d42b85550@oss.qualcomm.com>
+ <20261209-didactic-eager-coot-ae6f5f@quoll>
+ <CAMyL0qMRJX1-QOakf_4rO_=jo90hwZd0gOkgKuQLtEoPwacOvg@mail.gmail.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <CAMyL0qMRJX1-QOakf_4rO_=jo90hwZd0gOkgKuQLtEoPwacOvg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: bui duc phuc <phucduc.bui@gmail.com>
+On 09/12/2026 12:09, Mrinmay Sarkar wrote:
+> On Wed, Dec 9, 2026 at 1:58 PM Krzysztof Kozlowski <krzk@kernel.org> wrote:
+>>> diff --git a/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml b/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
+>>> index 1f2d098b8638..349099e300da 100644
+>>> --- a/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
+>>> +++ b/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
+>>> @@ -16,7 +16,12 @@ description:
+>>>
+>>>  properties:
+>>>    compatible:
+>>> -    const: qcom,pcie-sa8255p
+>>> +    oneOf:
+>>> +      - const: qcom,pcie-sa8255p
+>>> +      - items:
+>>> +          - enum:
+>>> +              - qcom,nord-pcie-fw
+>>> +          - const: qcom,pcie-sa8255p
+>>
+>> So how is PCIe called on Nord withut firmware managed?
+>>
+>> Best regards,
+>> Krzysztof
+> 
+> Thanks Krzysztof for the review.
+> 
+> Nord has separate non firmware-managed and firmware-managed PCIe
+> implementations. The non firmware-managed controller is identified
+> by qcom,nord-pcie, whereas the firmware-managed controller is
+> identified by qcom,nord-pcie-fw.
 
-Use devm_clk_get_enabled() to enable the clocks during probe
-and automatically disable them when the device is removed.
+Hm, are you sure you did not invent a new naming now?
 
-Since ahbclk is only used during probe, keep it as a local
-variable instead of storing it in the private data. This also
-allows removing the remove callback.
-
-Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
----
-
-Changes since v1: 
- - Remove unused fields from the private data structure and 
-   use local variables where appropriate.
-
- sound/soc/codecs/msm8916-wcd-digital.c | 76 +++++---------------------
- 1 file changed, 15 insertions(+), 61 deletions(-)
-
-diff --git a/sound/soc/codecs/msm8916-wcd-digital.c b/sound/soc/codecs/msm8916-wcd-digital.c
-index cffb7315ac2c..eba5b672770d 100644
---- a/sound/soc/codecs/msm8916-wcd-digital.c
-+++ b/sound/soc/codecs/msm8916-wcd-digital.c
-@@ -225,7 +225,7 @@ struct wcd_iir_filter_ctl {
- };
- 
- struct msm8916_wcd_digital_priv {
--	struct clk *ahbclk, *mclk;
-+	struct clk *mclk;
- };
- 
- static const unsigned long rx_gain_reg[] = {
-@@ -819,26 +819,6 @@ static const struct snd_soc_dapm_widget msm8916_wcd_digital_dapm_widgets[] = {
- 
- };
- 
--static int msm8916_wcd_digital_get_clks(struct platform_device *pdev,
--					struct msm8916_wcd_digital_priv	*priv)
--{
--	struct device *dev = &pdev->dev;
--
--	priv->ahbclk = devm_clk_get(dev, "ahbix-clk");
--	if (IS_ERR(priv->ahbclk)) {
--		dev_err(dev, "failed to get ahbix clk\n");
--		return PTR_ERR(priv->ahbclk);
--	}
--
--	priv->mclk = devm_clk_get(dev, "mclk");
--	if (IS_ERR(priv->mclk)) {
--		dev_err(dev, "failed to get mclk\n");
--		return PTR_ERR(priv->mclk);
--	}
--
--	return 0;
--}
--
- static int msm8916_wcd_digital_component_probe(struct snd_soc_component *component)
- {
- 	struct msm8916_wcd_digital_priv *priv = dev_get_drvdata(component->dev);
-@@ -1169,7 +1149,7 @@ static int msm8916_wcd_digital_probe(struct platform_device *pdev)
- 	struct device *dev = &pdev->dev;
- 	void __iomem *base;
- 	struct regmap *digital_map;
--	int ret;
-+	struct clk *ahbclk;
- 
- 	priv = devm_kzalloc_obj(dev, *priv);
- 	if (!priv)
-@@ -1179,51 +1159,26 @@ static int msm8916_wcd_digital_probe(struct platform_device *pdev)
- 	if (IS_ERR(base))
- 		return PTR_ERR(base);
- 
--	digital_map =
--	    devm_regmap_init_mmio(&pdev->dev, base,
--				  &msm8916_codec_regmap_config);
-+	digital_map = devm_regmap_init_mmio(&pdev->dev, base,
-+					    &msm8916_codec_regmap_config);
- 	if (IS_ERR(digital_map))
- 		return PTR_ERR(digital_map);
- 
--	ret = msm8916_wcd_digital_get_clks(pdev, priv);
--	if (ret < 0)
--		return ret;
-+	ahbclk = devm_clk_get_enabled(dev, "ahbix-clk");
-+	if (IS_ERR(ahbclk))
-+		return dev_err_probe(dev, PTR_ERR(ahbclk),
-+				     "failed to get/enable ahbix clk\n");
- 
--	ret = clk_prepare_enable(priv->ahbclk);
--	if (ret < 0) {
--		dev_err(dev, "failed to enable ahbclk %d\n", ret);
--		return ret;
--	}
--
--	ret = clk_prepare_enable(priv->mclk);
--	if (ret < 0) {
--		dev_err(dev, "failed to enable mclk %d\n", ret);
--		goto err_clk;
--	}
-+	priv->mclk = devm_clk_get_enabled(dev, "mclk");
-+	if (IS_ERR(priv->mclk))
-+		return dev_err_probe(dev, PTR_ERR(priv->mclk),
-+				     "failed to get/enable mclk\n");
- 
- 	dev_set_drvdata(dev, priv);
- 
--	ret = devm_snd_soc_register_component(dev, &msm8916_wcd_digital,
--				      msm8916_wcd_digital_dai,
--				      ARRAY_SIZE(msm8916_wcd_digital_dai));
--	if (ret)
--		goto err_mclk;
--
--	return 0;
--
--err_mclk:
--	clk_disable_unprepare(priv->mclk);
--err_clk:
--	clk_disable_unprepare(priv->ahbclk);
--	return ret;
--}
--
--static void msm8916_wcd_digital_remove(struct platform_device *pdev)
--{
--	struct msm8916_wcd_digital_priv *priv = dev_get_drvdata(&pdev->dev);
--
--	clk_disable_unprepare(priv->mclk);
--	clk_disable_unprepare(priv->ahbclk);
-+	return devm_snd_soc_register_component(dev, &msm8916_wcd_digital,
-+					       msm8916_wcd_digital_dai,
-+					       ARRAY_SIZE(msm8916_wcd_digital_dai));
- }
- 
- static const struct of_device_id msm8916_wcd_digital_match_table[] = {
-@@ -1239,7 +1194,6 @@ static struct platform_driver msm8916_wcd_digital_driver = {
- 		   .of_match_table = msm8916_wcd_digital_match_table,
- 	},
- 	.probe = msm8916_wcd_digital_probe,
--	.remove = msm8916_wcd_digital_remove,
- };
- 
- module_platform_driver(msm8916_wcd_digital_driver);
--- 
-2.43.0
-
+Best regards,
+Krzysztof
