@@ -1,112 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796867435;
-	b=t45hpoIYdU0IupUNkWtpnn7HRoELmXjcB7L1F35HEnUOX7F1nLLI/V3ijdtMeqI78XP1
-	 YMKwLRovr3O67Z2WPycwYQWnn/F8OG2fqjwwGCuWJjqVuYhG+QgS4HRgfO9LS5V+fJNhe
-	 kCbOsQCHS9IYTlGKzwtJFKsIMhqWIbGAZdH5kCxxiKJsn5ioi1DNegeq5QdMkqqsBtfUx
-	 a2PC7GbT8Ox50uPtI3TWv4kqqpYBmq9ZdwOaHN4HWcaMCA7OSG7Pq9Fzkefm6pIO3Ou6R
-	 FA8OZiqBFCvqrWhnjQeCdaUi4n5oE2yhisU6rFvK7zID0+W3ymkryg/Tuc324XQfVFw==
+	t=1796868263;
+	b=mEvCtvsaoVaPEpd53A78G4C3hVjainomi4a7+eRwLA20jThI55+qlfpJl7zxGc8+M9fw
+	 tKpgiawTTWqRIOf18QHpZM2a40CsHlZNymqsRgKIMchmqra26uhHpWFlGxFNbnb1D88sp
+	 CDQpW7HUbE6430Xe9MnrgJL72Fx2svPjlU4swqp8qpWzyKliR7d4KAPhQgDCA2PhB8uoj
+	 9H6+x2PhHtFWkY0ji4W1FhbNATq9L1Nu82T4Ki7W5ifjvWdc+0QaqUWKsTaPBsHKpHA15
+	 4bzHHkfyqSCAoROU16YGp3jB8KNLoiDRbXH4utbus6ePeErxMOm/ji417hG+eqgLSiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796867435;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=sOUOybCgv2LxwEtHafxPLKoWFIaCpZLIgbSgQ1Zida4=;
-	b=XWpKPffcalskhrcjmLnQDuIGuRV6t7bIFLL3pa0s4huXOBtAupcnJUXEvrOeL2PYL9nv
-	 GWMjgAs7aflGBkpf7dTbHB919KI2eBKxWsZoeukHDNA6g4vYb3PmcXwbm017estc80ggs
-	 kQi8iKa5dAI9ZSKL9fq4SXFF6R8ouZqySlzccMN8ZST3VMk3+Y5xmy2k4sx3g4boR27kp
-	 mDQl4NqxevVtaupCjCWqSLFhWgsuNJ0CUIt+nt7Napzn9aA11HuNWMiRvXy6+pyLfE2GV
-	 nb228ru/OFnugGAY1ZWA1yCLKYlJ1Q5o1B0bvAuQuNsB68Qlc7mXj9SPyAn1nua5bBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796868263;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=CB1NBqF2KAYQLD9Sao+b7u77uRI24LO4wRGD7t+wtG8=;
+	b=TMSIinQ5mjRVODtm9B9FSXP2dX5Qb0dg13+2Bm9HPcHVODELFCdYReTJhvXtWQ6k4wsg
+	 bwQws5XlBYYWFKZCOVrmemIvrWgO3CR7+zBE43g7dTsYqg1j9/7QdwL7Gx/IBiXfV4yRj
+	 qXhEXotz05lnWGtSqlbawwTBxV0XdweDjNPZSlXAokuo6Pi5vesR+V7qNWtnlA96Z9wVj
+	 H+X0l4+sx2VfE7JJYW8AN+8l7mTM0pJumVWsm2p0c/YE8m50ah9kPffFOFUB5iVEBSFr6
+	 yqsxfl1l1upMtJx8j44o5X50e3ddt79UiGMCfDn0j89dwjcTfFnOX/tlqa06rhClHsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Bvlq8iqp;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fXbjw+5d;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FYUXpmkf;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7EF4606A336
-	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 01:50:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7EF4606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69D7E606A31D;
+	Thu, 10 Dec 2026 02:04:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69D7E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Bvlq8iqp;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fXbjw+5d
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA02Itk3135497
-	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 01:50:33 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	sOUOybCgv2LxwEtHafxPLKoWFIaCpZLIgbSgQ1Zida4=; b=Bvlq8iqp4y/Krwgv
-	IDMT+6w1z4RqrWLi5HgIseLUFJv3W72Y7a4MaOgnAQYsEJnXCyylUXp8Tis4qqXg
-	7u0HBJxPMxtn5GkAh06UaQG2ny/D+mlcq2U9npyhEsOxG16YsRmFRKgQuyNC/IaC
-	qcg2xRDyLwWKeI1kzmUytDiidCRL1t/cm706cr2GRE1SPqq4ZcL1KNdDYfyjptCr
-	0Fm081TCMTjW6EYYlmUG+bKZhjFAWq6b5eBftHOEZpqEt4WY6l3u/PhgLcDaMoHt
-	vKo07uD+rY3AV7FKfVQRN0ZlxHj+mPaBQ2xY5zT+MRuIOcVJ/+mJl6yowky14GOb
-	V67hUg==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfb521vsh-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 01:50:33 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38745a7c44cso155443eec.1
-        for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 17:50:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796867432; x=1797472232; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sOUOybCgv2LxwEtHafxPLKoWFIaCpZLIgbSgQ1Zida4=;
-        b=fXbjw+5d2B/yybWb4GkRM7IvbewwHjQssH1pYJH7olkdSHDTfuEfPMSyToqp25CiHL
-         cQ6N4kQM0W1Am4NYpRnWR+f5b4KW2hF70KEtSg0IuF863leGsICg/X52DObdXS3ppKXp
-         kNRptTEiZdtComsdF/M8suQkSp8ZbGEqD+k0WEqNWVUwSbGQscn6IdTbY154sEiSo2L7
-         950YIkD9HRGd+Qvbq+/C98/I2Feg84+K0Dh5j30S+ELZL+zK8ILVptnoP1Zwdf+IhsyS
-         I7Wt+ZEgm1zy5qEptrtbpxbV7+KTaqyc268DNHrNA7nVAfZqJf+AZuRFSu1Z98Bg+lpX
-         nQUQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796867432; x=1797472232;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sOUOybCgv2LxwEtHafxPLKoWFIaCpZLIgbSgQ1Zida4=;
-        b=tmZAJDuFaINmlFIeJekYCQFm5BVCTSkaT4tNoEAMIi2RcWmGm3lcQucYJHfz0Iv06o
-         L/CRMRD16UkQsyUlxEudTvM1iTEH27YeuIYQ/5KbEcEHLjtu5HCk2+wozdh8kMaCz+8O
-         3TJKBbUVAqcxrs0cc8t7rW9uAngUP0xSGiBfKjoHOlFGxxtWt/A+OrY9FtfXlrxm/OQu
-         I+E4wV2AXDbVZh/KN/FAfwiXOeWZ7y0/2rZ1bFGwXj42K15rQa89Y5Zkcouu+hSuoQFy
-         NY9JQK/u7xLnhy9f0S8Xm7wxdMAJjLn1e5YZnkh9fh1kwKX4eZVmnsKyIuMLgqV9b0FF
-         mjEg==
-X-Forwarded-Encrypted: i=1; AL+hErG2neqrzyabhMnziT30ichtkpo9AC6OGlJLvHH7nd12dqTNVFiVAveeeJMN1L1M5Jp9YYcCTsyl+qJp4tn1@vger.kernel.org
-X-Gm-Message-State: AB4q+uEndoXvh+z/quLYnyzXBvTK2lyuyF7/kU1L+cEskRfQCvaiMnFp
-	7flIPVbHxvRmtgfc63+QHL33NMbJuc4tIQEKJ/i2u06m+H4kCHl87YYZjZkfVbxGgBgEOL7dvo5
-	+IyuUC4FXsZNnS/WCuJbOjTM5nDwu3eS8qTAmZTCnrrvXhlZJe7SoTdqP1ecxZlf3NFdd
-X-Gm-Gg: AZFdTZfDd3dSRuRICS8kdKSSXhHQUixHb+1q0b4mWC0n0YDtyrMGpMUzyQXqdFTojtK
-	HYnHal6R9tMHBk1PeyI3NeF5S3dz79vuCf7VenKsSR6KNNNv8yJZHQDvD6JxTqATgEfEqWwE+8N
-	mW1JZnh33b3Di/N/mOTgOtSGDBuLpa0j4Mr8+nlUkWILMFzCWZGt7qGN/HtDtCmZtP/wZg/IDxN
-	bCenI0mfYuPlz5UXTcCoH3tgqr9MeijCdvK9iWheVJw33PBx/Pjfdp3v/7jsUQu+xlw5Rr13ly7
-	8JR+OiKRabGkBLJC9PNRlz7IzJk5EytEr9gprBPx1pnXy1riw2OKAKWOjuR0H/Pnjz9ho8XCkFs
-	Qxo9MzUCjPOFtF75saIwn1s2WKNVAcQCNappowqY8vcVoOXg98B7mt0+xwNbZIC1k4RTt9ifilc
-	X3vq069aied+v0FQtHbd/2NEFwiSsVXRREVw==
-X-Received: by 2002:a05:7300:f897:b0:386:a698:6755 with SMTP id 5a478bee46e88-389c33c166fmr4562829eec.0.1796867431959;
-        Wed, 09 Dec 2026 17:50:31 -0800 (PST)
-X-Received: by 2002:a05:7300:f897:b0:386:a698:6755 with SMTP id 5a478bee46e88-389c33c166fmr4562796eec.0.1796867431308;
-        Wed, 09 Dec 2026 17:50:31 -0800 (PST)
-Received: from [10.110.97.41] (i-global254.qualcomm.com. [199.106.103.254])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becab538sm13398060eec.1.2026.12.09.17.50.29
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 17:50:31 -0800 (PST)
-Message-ID: <2225b49c-6c4b-468e-9872-8b0becb846a0@oss.qualcomm.com>
-Date: Wed, 9 Dec 2026 17:50:28 -0800
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FYUXpmkf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=CB
+	1NBqF2KAYQLD9Sao+b7u77uRI24LO4wRGD7t+wtG8=; b=FYUXpmkfgZ7xy7cSwU
+	MsPE1SVgnGVI5soHE6Q8PcYVOeO3BgmPcomeCIRm8hMNWeU+Jad7tto4g+1l5A6I
+	sZb8yBk40pJiJmtM4ZLcoBJLb9PlWbGJUGDpV3s/HxOt9SCrDHdzhet2EAqnR5qC
+	aFtgYZLyud4kgPg/z2M3pvaCE=
+Received: from GHT-5854251031.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3H+53CBprjvK+Og--.49129S4;
+	Thu, 10 Dec 2026 10:03:41 +0800 (CST)
+From: Wanquan Zhong <zwq2226404116@163.com>
+To: mhi@lists.linux.dev,
+	linux-arm-msm@vger.kernel.org,
+	netdev@vger.kernel.org
+Cc: Wanquan Zhong <zwq2226404116@163.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Sergey Ryazanov <ryazanov.s.a@gmail.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH v9 2/2] net: wwan: mhi_wwan_ctrl: add ADB channel support
+Date: Thu, 10 Dec 2026 10:03:34 +0800
+Message-ID: <e314218dd6adc78440267847ca3e65e440b8157e.1796868087.git.zwq2226404116@163.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1796868087.git.zwq2226404116@163.com>
+References: <cover.1796868087.git.zwq2226404116@163.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -116,196 +72,36 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/3] media: iris: Add support for mahua platform
-To: Marco Ribeiro <marrbr@gmail.com>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Bryan O'Donoghue <bod@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, linux-media@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org
-References: <20261130-mahua_iris_enable-v3-0-311fdb15a11e@oss.qualcomm.com>
- <20261204000237.20645-1-marrbr@gmail.com>
- <275ec71e-7449-4e56-b1c1-a6b8e86ebccc@oss.qualcomm.com>
- <CABv75mLP1n9jQEQS0XUNXLcmEXyvrV48oP1egdP5aV+SYDEupQ@mail.gmail.com>
-Content-Language: en-US
-From: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
-In-Reply-To: <CABv75mLP1n9jQEQS0XUNXLcmEXyvrV48oP1egdP5aV+SYDEupQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: 0eUOV5ejhM2Rlr6c5jFW6XSdp7CgKqtJ
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAwNiBTYWx0ZWRfX87ZgN3PVnjp2
- NcxuQYrXQ63ez0bmz/WWB6IUkZA1YJkB9KXf3uoUL3Vu6r6gcnr/vVsztbO33kELQGAXt3IrMmL
- TJkgDHWu16MuX1MuUw05kbmuoXZ+l8t99rCUOGMcg/McmZdgwy+zaz4kyE7u74Ni2p+pYwBFvXk
- zePpPy9d5focPkncmdN7PYtRIyKSb2DXD1WL/9WVU4xjH8xu+QdAIcrtJnWL+kDvOpUBjiiFQAW
- ROkI7lvvjzn8OAXZ/U74o4FLfUXQj3ob++oE4XMdgdWYIjIEEpvPZtG9g8nxrRDEKpInBDWQ4H1
- sZ14TMACwNdttqoZVFcN/EoRcu/+ety54nELFo4v4Kgjlq10PzBrYJVMg3LspqHNeZN+CK72ADl
- 5m4TLPdOfwDRoBn0ezZFAk1YVxIexC1ShZTd8auybnBmVv9kJVvc6Qiby5awFqdW9Z5aotNctDw
- H2zHO9m4nPyOtjCZM1g==
-X-Proofpoint-ORIG-GUID: 0eUOV5ejhM2Rlr6c5jFW6XSdp7CgKqtJ
-X-Authority-Analysis: v=2.4 cv=GZSCDgXL c=1 sm=1 tr=0 ts=6b1a0569 cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=EUspDBNiAAAA:8 a=-nvQ4abf0tThYgf5Fs4A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAwNiBTYWx0ZWRfXzXKo+1adyMIJ
- pFsoN9gS8NNcnNEI3+t2YH+HDNqeuEnVrDYwrkYeSNYmlYqF36a0roQIDom2bmHPmse96IVvN4y
- 5TZ2iYmE8aDA13PDh7SJqz8ZPzwwURY=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 malwarescore=0 spamscore=0
- clxscore=1015 priorityscore=1501 impostorscore=0 lowpriorityscore=0
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612100006
+X-CM-TRANSID:_____wD3H+53CBprjvK+Og--.49129S4
+X-Coremail-Antispam: 1Uf129KBjvdXoW7JFWkXF4fur1xKr4kCw45KFg_yoWfCFbEg3
+	4kXF9rJrW3Ja40kr42gF43uryftw10qF4kXFn3trZavry7XFy7W3WkZr4Dtr90yrnruF9r
+	WrnrWa4Fyw1fJjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sR_2Nt7UUUUU==
+X-CM-SenderInfo: h2ztjjaswuikqrrwqiywtou0bp/xtbC0R2C2WsaCH16KgAA3D
 
+Bind the MHI "ADB" channel to WWAN_PORT_ADB so userspace can access the
+ADB port through the wwan subsystem.
 
-On 12/9/2026 8:45 AM, Marco Ribeiro wrote:
-> On 12/7/2026 4:10 PM, Deepa Guthyappa Madivalara wrote:
-> > Which version of Glymur patch was used here?
-> > Any reason to choose an older version?
->
-> v12 of the Glymur series (20261125-glymur-v12), with v7 of the context
-> bank series and v3 of the unbind fixes, as backported into the
-> distribution kernel I run (Omarchy, linux-omarchy 7.3.6). So the base
-> is newer than v9.
->
-> Today I repeated the test with no local driver changes: that kernel
-> now carries your v3 patch 2/3 as posted (the v4 2/3 code is the same).
-> Only the device tree changed, to enable the qcom,mahua-iris node (your
-> 3/3 node, plus a video-firmware child with SID 0x19e2 for EL2). With
-> Microsoft's production firmware the result is unchanged:
->
->   qcom-iris aa00000.video-codec: firmware version: 
-> 14:video-firmware.3.6-aeb98f00ce9fd019d4902f480bfe2f73a56f7c4d PROD
->   qcom-iris aa00000.video-codec: session error received 0x4000003: 
-> fatal error
->
-> for H.264, HEVC and VP9 alike.
->
-> > I have used the vpu36_p4_s7.mbn available upstream.
->
-> I think that is the difference. vpu36_p4_s7.mbn (vfw-3.6:rel0049) is
-> a different build from the production image the laptop vendors ship
-> (video-firmware.3.6-aeb98f00), and a retail laptop only accepts the
-> production-signed one, so I can't load vpu36_p4_s7.mbn here (-22 from
-> PAS init).
->
-> Two questions that would settle it:
-> 1. What does WRAPPER_EFUSE_MONITOR (0xb0008) read on your board? On
->    this laptop it reads 0x88000800, and the aeb98f00 firmware logged
->    "Configured core ... is not supported, Monitor=88000800" in my
->    first mail.
+Signed-off-by: Wanquan Zhong <zwq2226404116@163.com>
+---
+Unchanged from v7 2/2 (Reviewed-by: Loic Poulain).
 
-Its reading 0x08000000 on mine.
+ drivers/net/wwan/mhi_wwan_ctrl.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-> 2. Could you try the aeb98f00 image on a Mahua part? If it rejects the
->    core there too, Mahua laptops will need an updated signed image
->    from the OEMs, and it would help to know whether one is planned.
->
-Where can I find this fw image (video-firmware.3.6-aeb98f00) ?
+diff --git a/drivers/net/wwan/mhi_wwan_ctrl.c b/drivers/net/wwan/mhi_wwan_ctrl.c
+index a31d8540fbb8..50a3a940357b 100644
+--- a/drivers/net/wwan/mhi_wwan_ctrl.c
++++ b/drivers/net/wwan/mhi_wwan_ctrl.c
+@@ -263,6 +263,7 @@ static const struct mhi_device_id mhi_wwan_ctrl_match_table[] = {
+ 	{ .chan = "DIAG", .driver_data = WWAN_PORT_QCDM },
+ 	{ .chan = "FIREHOSE", .driver_data = WWAN_PORT_FIREHOSE },
+ 	{ .chan = "NMEA", .driver_data = WWAN_PORT_NMEA },
++	{ .chan = "ADB", .driver_data = WWAN_PORT_ADB },
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(mhi, mhi_wwan_ctrl_match_table);
+-- 
+2.53.0
 
-> I can test anything on this machine.
->
-> Thanks,
-> Marco
->
-> (Investigated with help from Claude; the
-> measurements and log lines are from my machine.)
->
-> Em seg., 7 de dez. de 2026 às 21:10, Deepa Guthyappa Madivalara 
-> <deepa.madivalara@oss.qualcomm.com> escreveu:
->
->
->     On 12/3/2026 4:02 PM, Marco Ribeiro wrote:
->     > Hi Deepa,
->     >
->     > I tried this series on a retail Mahua laptop, a Microsoft
->     Surface Laptop
->     > 8 13.8" (Linux at EL2). The single-core power-up works, but decoding
->     > fails with the production firmware the OEMs ship, so I wanted to
->     report
->     > it before the series lands.
->     >
->     > Setup: patches 2/3 and 3/3 backported onto 7.3.6 with the Glymur
->     Iris
->     > series. The node is qcom,mahua-iris with your clocks, resets, power
->     > domains and OPPs, plus a video-firmware child (SID 0x19e2) for EL2.
->
->     Which version of Glymur patch was used here?
->     Any reason to choose an older version?
->
->     > Firmware: Microsoft's signed qcvss8480.mbn from the Surface Laptop 8
->     > driver pack:
->     >
->     QC_IMAGE_VERSION_STRING=video-firmware.3.6-aeb98f00ce9fd019d4902f480bfe2f73a56f7c4d
->     > The ASUS Zenbook A14/A16, HP OmniBook Ultra 14 and Surface Pro
->     12 packs
->     > carry the same build. It is the only production-signed build I could
->     > find.
->     >
->     > Result: the firmware boots and lists formats, but every decode
->     session
->     > (H.264, HEVC, VP9) fails at stream-on:
->     >
->     >    qcom-iris aa00000.video-codec: session error received
->     0x4000003: fatal error
->     >
->     > In an earlier run with the same firmware, a host forced to one core
->     > (vcodec0 only, HFI_PROP_CORE_ID = 1, as this series does), and
->     > HFI_PROP_DEBUG_LOG_LEVEL set, the firmware logged:
->     >
->     >    vDec_SetProperty_c2(2421): Configured core 1 is not
->     supported, Monitor=88000800.
->     >    vDec_Start(2951): Configured core 0 is not supported,
->     Monitor=88000800.
->     >
->     > WRAPPER_EFUSE_MONITOR (0xb0008) reads 0x88000800 on this part, and
->     > WRAPPER_CORE_POWER_STATUS (0xb0080) reads 0x2 with only mvs0
->     powered.
->     > With HFI_PROP_CORE_ID = 2 the firmware accepts one ETB/FTB and then
->     > stops responding. Microsoft's Windows driver ships a separate Mahua
->     > description (qcdxkmbase8480_ma.bin) with HwCoreId = 1 only. My
->     > unverified reading is that the Codec2 path compares (monitor >>
->     27) & 3
->     > against the core mask with the two bits swapped. The DirectX
->     path Windows
->     > uses doesn't run that check, which would explain why Windows decodes
->     > fine.
->     >
->     > The vpu36_p4_s7.mbn in linux-firmware (vfw-3.6:rel0049) is
->     test-signed,
->     > so this laptop refuses it (-22 from PAS init) and I can't
->     compare it.
->     >
->     > Questions:
->     > 1. Which firmware build and EFUSE_MONITOR value did you test with?
->
->     I have used the vpu36_p4_s7.mbn available upstream. As EFUSE_MONITOR,
->     is read only, I have not modified anything from driver side for this.
->
->     > 2. Is the core check fixed in a newer production build, and is
->     one going
->     >     to OEMs?
->
->     Patch 2 of the series already includes the fix for choosing the
->     right core.
->     The session error is resolved with it.
->     I have verified the build on Mahua platform with a yocto build.
->     I had Glymur V9 as my base for first post and above for latest ones.
->
->     > I can test a firmware build or driver changes on this machine.
->
->     Can you move to v9 or later for glymur patchset?
->
->     > Thanks,
->     > Marco
->     > (Investigated with help from Claude, an AI coding assistant; the
->     > measurements and log lines are from my machine.)
->
