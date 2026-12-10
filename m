@@ -1,89 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912498;
-	b=vi5O65fJA63F9dDI8powB6XRY3Xjq1K308vQdlVDuECrmUwo4D9IxMulj2xoq1eJvkMi
-	 S8RgM9Rgx9Z7pDfq26LhaueNxmTkC8tqyTpdNIluUAq8mRwOLP2C7SFYgIZ7Auba4Yui8
-	 n3s/9Yg+qpz9DQ7yXzHiSoFz+lm8UKV9BwHcpaEIBqeF4bg65TPBGhIZIzOan84h5wePC
-	 pseYo+ZHnGywQJcfY1i9mSpru5JrDhd4Fd1lmGOFW5+8mcHpNLPsqWd4Os0cVPY9c279f
-	 Ifb6zjZ5Aaq2LX7cSi2gDEaubExJIf/jWIbm5lpJEy5n8LkPXBI45Ge34HtV4/aFIBA==
+	t=1796912495;
+	b=Fn5YIzGqGgQCmyCgLsE6S25jtHZNzhV9gb7YKrRzcFJ5DWMquaEK+H9CyJC5nloJ0F0i
+	 laBRZxMRvKa+na9cgfOuPN+Rl1FWC6v23irFdzc5OPYL8eSGggF/uRsRd7XeYZaMQ1Lyg
+	 MusB2VXmTJK4mkoVTYPsocVpY7ZV7ZMtzq4x4BZQA8ePRKAuIsYDXhJMfKtKedcllKXpg
+	 RDoYkiTkYX5QAgdCzn4r0rOh+tJgs7GocSscVXXRoQtS3HFL8OQXae4ldU6L4NB1Nq8P6
+	 JMzeqKM/IrR7ftJ+wof78v5ZdIbIb4htkewC3uF5uQLbh5AUhaMUjIC6HNTHAYmbjNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912498;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=C+FB9qQkQiUEgrB6mLd+Jt7nEklo5eLW/2uiK/Xel+Q=;
-	b=nEI6GV+cFKqSduFOXw1MLaLGf+7sYfntRBXlcpqoJFyrtNuaq3FJ/PKUvmZs8lDIhd3R
-	 XeJN1BfBLApX3aG6hZ5FTX+LCrB/tpdQBj3PlAoAO+Tpml9cYJjBunyBW1EOkdXFwI2PD
-	 COrxwRflAn7wtEUoih81M3YUiNjssIPyD5jlAw+Z0vsdDDFPBP82ANV+P9G39t2btq16Y
-	 cNHSYkTyZfCjRbRLBm0JoXLqiKM15FAJMBje4RMfi+wEMubYjyL2gALu76P0LoiJAkC1g
-	 at9N18BZKa85snmBVgzriAlVEb96QXSz9FkoRQ33d48hSrddKQQUjPgxSFM0/tRXg7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912495;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=jGcS4blkE2E1I1xiX49hQDI/EJr8GGo+Mr4VzK0YT/4=;
+	b=330lqYSru6pN2uvYXg1xZRfYQz4WNjXYbVcXy1bP47H/6OzEjB6uYAA/G3QyXJ9TxTGA
+	 5yLFBNFTGKhyriyzmhZtDOmTZuhdyWjVAmtMHlvA19BLNkzAfFYyMxL1RTOrcg+RiHah/
+	 IEsN+tatChyLu/SBjj7pFz/D1XoMqoawAxyf3zFFjUgfiqZNgLlgnT9c+TnItw9ZcNwva
+	 XV90FXUU68J4BqZQyq+ADJa1m3R3/EOQevdg8CjNafdFGMefQ5zJ6ORCKbolRkDgJSORu
+	 1a1BDEDhyVYguIzTWKHMt59a50jwMpgSlgH7dbeBkLPo3zcknszWdcCsH4w5y6amzzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C+QjHNyo;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h38ufoDH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E3CD606A33F
-	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 14:21:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E3CD606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7F26606A693;
+	Thu, 10 Dec 2026 14:21:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C+QjHNyo
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so6779265e9.2
-        for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 06:21:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796912497; x=1797517297; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=C+FB9qQkQiUEgrB6mLd+Jt7nEklo5eLW/2uiK/Xel+Q=;
-        b=C+QjHNyoXam4LYs0FO2Zz+LZircCytaTaE2eqRtWcWWDe6UGePyWLmrjiZIutbP4/Q
-         95gaxWcDIAFJa+o62GGMlHPlhUYtKZfpvPUghUvBsR0RC81s2lP2M0DBIDdK6hzsYf94
-         QEt9ffc5qhkV6A2rsuZO4mu8KXf3+lqMEhGHeaj0u1nnFzlNfLqJP2VrE0OZZ2L9Xs+z
-         3hRDnEVgrazomrMzF9EN8SzrVtRxlZDWb7Y5oAJeaEOiUj3FOwJmF4z6S6kXxlGuys5R
-         hj1z6afLZFJG7wulFd46CjhuCQEdxWcAN2TZ3TP4y6jf1SOsVC9Yf6fInokeSfQL3aa3
-         zEHA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796912497; x=1797517297;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=C+FB9qQkQiUEgrB6mLd+Jt7nEklo5eLW/2uiK/Xel+Q=;
-        b=GlrSo2NYyF9aJLdh2OJib/+oL39+WfOf6Ds6bklE+eBFRfelcjFKv0+LD+U00HYT1g
-         zSGaILezA07t5VR1boGVDj2+DwV8izJVcW8kVnHFrSwQuGVsIC7ygP6EcPUtvWIzFR5/
-         lrkitfZgjASEomg+uU8PDkHmTaxrWE3fdoWRrO1crMOno1hlggnKFy4KBRSQi8gTmPlD
-         J9xcJp1emQoKtPf+pSlHVCabXVm7ur4bu/cdbR+2WF0I5C25BXRfk8DXxIV98gR8s0s2
-         Pikt/ER60/3QPUbKL+Pp2B5raKUFeki+p3iRvsHwaappoZumTMMrJRHLuHT8KLLGEC2e
-         P98Q==
-X-Gm-Message-State: APuU4Z8NyftdljJkV0IsckdDyM7uqxYiuR/ul4e7x7hsWGnyb6uZUy03
-	J+Vt54lAbyM/x7f2azc+5ezLDTG1GNGRJf2Pr5WeOwT+PFSC56BH5kcm
-X-Gm-Gg: AZFdTZeUdixj3L/U/vv7ElUdA68Hs1fRhd+lGYxP0Uel1tZcYiDf81tCUcTQGf2POEP
-	Pdbp5xY9UVhY6g0h60I6c3kQXho/2OMuuz6eU+LV8FlltTbi3yZSABU0FtG8hQTflI9mW/rO5Im
-	LgHs8HPVo3dmL/VyhjQKW56Vja7/WEWOx8eLmub/y5Ve1PMocDK+cuHH6JrE3/QUQUSFHD5UoRl
-	RH1Aq+0RZ3kZVPbvH6TQ38shXaW6OPeBq6VJldHP9z6Mi6WQT4eU3i405TVfN6U33Fy/HuP/WS0
-	JD6O0wZHgFWfPtlBRUmTPYD83CSZo8kuCro3bRtOCMhTbxSERQhvUHPeqsQnK1vEI75oTrldAsd
-	fzxF+2zmP65QH3unpCB4vxd6RACZH1nfXM4OrktjgPI51OJF8U27408aU1F8sxpw2Mbfk/tJa+5
-	D6Y1zEnjtiUG6Izy/hb6eLuSDQyZrdXkSXDRalcCKqEC+wM3/2JU/Hd50lkTA3IoeNJ82zlCdyE
-	hqJ/YFV69HvhQ+IgpBG10AH2sjQTlULZG+LkTUxTFEO198Q/C7ypmHUld8Saj9di38I0Fcbt3jl
-	6Aq6/kkI7VoBp/K9qMLTvUBYN+9RTD+07U8nm1vpMwlZpZazoJoGsekAQKDdlZO9Bl5D8zUn53N
-	Z2yy1d7Q1KW2sRxWSUFfftQ==
-X-Received: by 2002:a05:600c:8107:b0:4bb:aa4f:c022 with SMTP id 5b1f17b1804b1-4bc0eccb770mr115312895e9.2.1796912496658;
-        Thu, 10 Dec 2026 06:21:36 -0800 (PST)
-Received: from [192.168.10.105] ([212.58.121.92])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4a9c31sm59389535e9.5.2026.12.10.06.21.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 06:21:36 -0800 (PST)
-From: Stanislav Aleksandrov <lightofmysoul@gmail.com>
-Date: Thu, 10 Dec 2026 14:20:46 +0000
-Subject: [PATCH v5 06/10] dt-bindings: crypto: qcom,inline-crypto-engine:
- Add Halliday
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h38ufoDH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 251301F00AC8;
+	Thu, 10 Dec 2026 14:21:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796912494;
+	bh=jGcS4blkE2E1I1xiX49hQDI/EJr8GGo+Mr4VzK0YT/4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=h38ufoDH0pQgcPnOa2i5Y3Bd4+gdFpgn+Ou3ekSmjIGI5Og2dCqLt8o2IUJeK8/K7
+	 M48h9WVPhd7VsRwHQSJjNGDm4/2Zl1K8PfWEQPslKo/wKxe+HTLAto9s1wDtWk3Dii
+	 DgPjsgrlFAjnKcmeOhZi3arfxu2r1qPh5IkvmQkfcCxR31D61hMeyv6WHAnNPEv/1W
+	 P4NBQXJjAiZPE3xLg2oK2Y3J0dT6qbwd3jw6a7TuCV6jLIkfl5sVT5o11IfXAYopQb
+	 qE6Kz2cbQEMdfObm5dNBU09ohkQd0QoGxR34yn4uf2mnC5VSrHt8qR0XlS2OOhMyqw
+	 Wx+CTXjrdSKMA==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Kumar Gutta <vnkgutta@codeaurora.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Raghavendra Rao Ananta <rananta@codeaurora.org>,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: [PATCH v2 5/9] mailbox: qcom-ipcc: Remove IRQ domain via devm to avoid ISR use-after-free
+Date: Thu, 10 Dec 2026 14:20:27 +0000
+Message-ID: <20261210142101.2525555-6-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210142101.2525555-1-lee@kernel.org>
+References: <20261210142101.2525555-1-lee@kernel.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -93,59 +65,92 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-halliday-dts-v5-6-43cdd5b695dd@gmail.com>
-References: <20261210-halliday-dts-v5-0-43cdd5b695dd@gmail.com>
-In-Reply-To: <20261210-halliday-dts-v5-0-43cdd5b695dd@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
- Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>, 
- Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Wesley Cheng <wesley.cheng@oss.qualcomm.com>, Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Herbert Xu <herbert@gondor.apana.org.au>, 
- "David S. Miller" <davem@davemloft.net>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- iommu@lists.linux.dev, linux-usb@vger.kernel.org, 
- linux-phy@lists.infradead.org, linux-crypto@vger.kernel.org, 
- Stanislav Aleksandrov <lightofmysoul@gmail.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912470; l=1025;
- i=lightofmysoul@gmail.com; s=20261108; h=from:subject:message-id;
- bh=Gx6+oorRYQxdJ88+wpQwCGVo7rFRDE93IJC+jVTJI3c=;
- b=vHyrGsk8Xs5lXX4jMu9nh5UixIweBLHnMc7a5tiyvLVlsp/HQWXzPE+Xg5c0XnR2vmx9cttVU
- EQnauaOZ+8kB8pyGeG1XUdUJooBllDvU0xQYYE6QdPLUS2OdrrkToME
-X-Developer-Key: i=lightofmysoul@gmail.com; a=ed25519;
- pk=jeRUlfmkhE53CJPoeIIXgu7rTE0ybDRH0HQrEwbydzg=
+Content-Transfer-Encoding: 8bit
 
-Document the Inline Crypto Engine on the Qualcomm Halliday SoC.
+qcom_ipcc_probe() registers qcom_ipcc_irq_fn() using devm_request_irq(),
+but qcom_ipcc_remove() manually removes ipcc->irq_domain before devres
+frees the interrupt.  If an interrupt fires during unbind,
+qcom_ipcc_irq_fn() dereferences the freed IRQ domain.
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Signed-off-by: Stanislav Aleksandrov <lightofmysoul@gmail.com>
+Register irq_domain_remove() via devm_add_action_or_reset() immediately
+after irq_domain_create_tree() and drop qcom_ipcc_remove() so devres
+tears down the IRQ, mailbox controller, and IRQ domain in strict reverse
+order.
+
+Fixes: fa74a0257f45 ("mailbox: Add support for Qualcomm IPCC")
+Closes: https://sashiko.dev/#/bug/linux-f9f9c7a3-ce00-42b7-9a78-843c2f3712eb
+Cc: stable@vger.kernel.org
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- Documentation/devicetree/bindings/crypto/qcom,inline-crypto-engine.yaml | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/devicetree/bindings/crypto/qcom,inline-crypto-engine.yaml b/Documentation/devicetree/bindings/crypto/qcom,inline-crypto-engine.yaml
-index 51068bfc7af6..233edc9afcd5 100644
---- a/Documentation/devicetree/bindings/crypto/qcom,inline-crypto-engine.yaml
-+++ b/Documentation/devicetree/bindings/crypto/qcom,inline-crypto-engine.yaml
-@@ -15,6 +15,7 @@ properties:
-       - enum:
-           - qcom,eliza-inline-crypto-engine
-           - qcom,glymur-inline-crypto-engine
-+          - qcom,halliday-inline-crypto-engine
-           - qcom,hawi-inline-crypto-engine
-           - qcom,ipq5210-inline-crypto-engine
-           - qcom,ipq5424-inline-crypto-engine
+v1 => v2:
+ - Collect Reviewed-by tag from Konrad Dybcio
+ drivers/mailbox/qcom-ipcc.c | 26 +++++++++++---------------
+ 1 file changed, 11 insertions(+), 15 deletions(-)
 
+diff --git a/drivers/mailbox/qcom-ipcc.c b/drivers/mailbox/qcom-ipcc.c
+index 19fea341bd12..7481f88527d2 100644
+--- a/drivers/mailbox/qcom-ipcc.c
++++ b/drivers/mailbox/qcom-ipcc.c
+@@ -287,6 +287,11 @@ static int qcom_ipcc_pm_resume(struct device *dev)
+ 	return 0;
+ }
+ 
++static void qcom_ipcc_irq_domain_remove(void *data)
++{
++	irq_domain_remove(data);
++}
++
+ static int qcom_ipcc_probe(struct platform_device *pdev)
+ {
+ 	struct qcom_ipcc *ipcc;
+@@ -324,31 +329,23 @@ static int qcom_ipcc_probe(struct platform_device *pdev)
+ 	if (!ipcc->irq_domain)
+ 		return -ENOMEM;
+ 
++	ret = devm_add_action_or_reset(&pdev->dev, qcom_ipcc_irq_domain_remove, ipcc->irq_domain);
++	if (ret)
++		return ret;
++
+ 	ret = qcom_ipcc_setup_mbox(ipcc, pdev->dev.of_node);
+ 	if (ret)
+-		goto err_mbox;
++		return ret;
+ 
+ 	ret = devm_request_irq(&pdev->dev, ipcc->irq, qcom_ipcc_irq_fn,
+ 			       IRQF_TRIGGER_HIGH | IRQF_NO_SUSPEND |
+ 			       IRQF_NO_THREAD, dev_name(&pdev->dev), ipcc);
+ 	if (ret < 0)
+-		goto err_mbox;
++		return ret;
+ 
+ 	platform_set_drvdata(pdev, ipcc);
+ 
+ 	return 0;
+-
+-err_mbox:
+-	irq_domain_remove(ipcc->irq_domain);
+-
+-	return ret;
+-}
+-
+-static void qcom_ipcc_remove(struct platform_device *pdev)
+-{
+-	struct qcom_ipcc *ipcc = platform_get_drvdata(pdev);
+-
+-	irq_domain_remove(ipcc->irq_domain);
+ }
+ 
+ static const struct of_device_id qcom_ipcc_of_match[] = {
+@@ -363,7 +360,6 @@ static const struct dev_pm_ops qcom_ipcc_dev_pm_ops = {
+ 
+ static struct platform_driver qcom_ipcc_driver = {
+ 	.probe = qcom_ipcc_probe,
+-	.remove = qcom_ipcc_remove,
+ 	.driver = {
+ 		.name = "qcom-ipcc",
+ 		.of_match_table = qcom_ipcc_of_match,
 -- 
-2.56.1
+2.56.1.987.g2ec0ab4260-goog
 
