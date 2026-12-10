@@ -1,118 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796899598;
-	b=x8AUrdvE19v/2qTnwRTu7rSIROZrGaeyQ/vE0KVLIe7KUwM2vG863eUpi8O7fWJfO+rQ
-	 kvi5a8r47Aa8pEzexT7XDEK/VobaZiHpx54iadFt/rKh943WHX0m83nIaXdG/Tp53WUqE
-	 2BxH3iarBMukMtVVbtjgLU8wVDIUTId/Yw5jsVYwNS2ZXIa/hxDvMDESQ89nYNOw83ZGd
-	 GWMZc9eNdOG2N7IzgC8SrPMdWJGDZ3qJvTb/JHqanABd/ydXp0JJtADeaDNfzmTZeVgot
-	 n40tuv+YHshFOl3b9QvGU0UN5Wk4kJIrZXMaptbQwNa7ZKYLydCzQrU9FHoL8aby1Pg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796899598;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=stapNFCpeFD9WxIuHG77kxWKDPGywwEV86OahPkSU4E=;
-	b=q7Hw2qiOn8xCGr2J3c1/a15VyvnMKsGNRQ8thpvAGwnV8a0tb/IKrtoZ7QukN8fti+1O
-	 yFJUNhjuB/w6CeWz0wNoyA/Oq9uHpnq4ey9ekPwZtdO8JbQEFpz2k68Dq/CPE55i9AkDS
-	 sxrELEW9ViKbC0S1OiCNkWGZfI3Sle+KqX1Um8kk+c28DyKSfbyY/SQ3P+bw294OHhgIV
-	 LJdAK3Ef7cZspQhL+FzKHeN7s5SKeJua6xxMIwLbzdjDZ+0GqC1ENijW+gPldg20Gj/5e
-	 KuWpjcL4CgXLIooWwC3U0mhLkwcoODtDHBQw9tpl4OFuwBK/FL1S2RE6EjR4tD8g3PQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fOG56FXn;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HHWHddFf;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796899807;
+	b=KVkBTSKs/UIv3GLLnIjLWXniMgNRiakNbQT3fDTW/oi1jSEdG4hqPHnoyO5E2R/LeLSk
+	 CpckO2/ep31yg2LHcyZfes9jBNIGa9bUjrzm8ND292yrLv/bRN3t7dh6EC0JOrzLvMhOp
+	 xIwtycdEEqwZMQQ0T/jmkp0C82PpYjsli29SCAStUPqGnkjSQaorg9a8wUb4PkHVgryOX
+	 93M3UmV1jAnNnNILO5O6zARFxdF8q5A+G4Sef5rtdVYgzDK9HEySv9VOtpRABO9BqEF0v
+	 olIsOFuKnHF6kp/jtqNiZFyMMka4d1k6CmrlGF4/UY6Mz06qY0rdGUScXQEMO7UvR3w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796899807;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=u8ExhsiY2askC4uo+UR52RqyX5r9VcC83fDifYa0MuA=;
+	b=sNJEOsmnhCnd781faKY71tUt8UCneJFvuyaYmKqMBufNUNSwhaHW3leoTs/XRMxk3fkL
+	 VpCrmP48vSbCkjzGE4T5m+8itcoGI3RGKCtUydfh+MTqBXpzAqUEX5WI8gliv52onKIxw
+	 AIUc9Y1uZZk9Uw+Cbkrff34lteEWSQKIpGrEVqFCz04ED824G/G4Jz3QZmdoGFHwQjAmT
+	 0IwryFpIgdd4C2Y3AXPYK5OdFakvZDN0rHmdVLxp0eEmqgNl9/KPm3KvM42kMMgmYiv1w
+	 2qNtNqLSDY1MY1ZlUup6xeyGYM0WpybXIiXm8EqlH+2V2gGy0BuHfiwv1+LZR8lH7tQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Z37U63FV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.18
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010018.outbound.protection.outlook.com [52.101.56.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64FF0606A323
-	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 10:46:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64FF0606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B9D606A31A;
+	Thu, 10 Dec 2026 10:50:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48B9D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fOG56FXn;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HHWHddFf
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA7SDN63900655
-	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 10:46:37 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=stapNFCpeFD9WxIuHG77kxWKDPGywwEV86O
-	ahPkSU4E=; b=fOG56FXnvJpjIoIIWbZIN6tSo/IDu7GzNgRjtwFLgl+PgdHAMSl
-	hEWhBc0Uw3E0mGBeeos0286Z6JDJVw0uhZMx1XYkEAggIFwvvFNGbr6Wz1gQJ7qD
-	ZnncA55ZcY+MkOeCOhN2ltVfadeSOTwpLox7J6pu3NOi9PgzdbRgfRtgrN87v42J
-	qO1qNa3ApwUKwrkQZa5SjttggR1w+G3GzLkdIvjSRqIGpKEJc3BATMiuZsI3TKHm
-	syXJ6V7femWARqz+yFGylRyHK2YJbKbCNs3CYfWBLkBJI0As7nWs+PmDLwu9+kW6
-	oPhm3ulEPx4ukamneFcGYE+E/EEhde57pgA==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfqqjgr4a-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 10:46:37 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f053f95aadso21988975ad.2
-        for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 02:46:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796899596; x=1797504396; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=stapNFCpeFD9WxIuHG77kxWKDPGywwEV86OahPkSU4E=;
-        b=HHWHddFfG1Dl8iUSYyx3+C73rnbP4ODKYN89NRCjJalaSDMaDPxjI9klEW4vmGR9+B
-         s049Og68wnho+K3iT28DtgEqffhjKc9tT/ItCYibsbQ6jULvqqF7C5gmxnkM0H6oXt4v
-         ZQYm1JP6W1lnpm+LOexxOhtdM93U7OgPSKeygVgZm20rY2LMN+RnoZPY7UwhoS7kz5Ff
-         CG/wI3s/fJEIuLrA+y34DN9gk3YxBio11mTIDnt2PGY6c6HW1msFFgnZVKLq9QtSVGOM
-         O8Je1A4nFe2MmXbn8Hovh23GHKSlmV4QBbjgeIUr0CZrzjCr5JX9m/Bj2OhP7O87n1GH
-         4s9A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796899596; x=1797504396;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=stapNFCpeFD9WxIuHG77kxWKDPGywwEV86OahPkSU4E=;
-        b=gTnUcxjRrJ+Wnj2NEFg10hK5/r2oTeomQrk5iDUIytaTT+nQE8N2Brj+2UqagRKWFE
-         MO8NIXYoKFUmcxrO2qZ2+EhOLhCENGV4VzVCmuYEd4DfRmVNWSJsgQMSFAhoKGZsvBfG
-         ZY7VWP3n6+hBL0ZXdrRr05yey/Og9+RyGHhRJLQ+nkm5mUqnRIeXloykOnaWyvX/IzmJ
-         HXIQ6Q88qtypNDLGicNQBKHVyTaNq7fXVCuORyljtG7kUCgxH4QPQ1pWEkYOFF23gVoV
-         2VMRbxSbW/D7K9WHceSSCnFjLHISr2G3tkiCwcPnj6gt+CX6kbnK4283qT3D8aD2kWBX
-         dL6Q==
-X-Forwarded-Encrypted: i=1; AL+hErFTmCfGFXU/RVJwUFVOv2w23KKwg5PL8tbW3RlpV7DHu6KTd/oV75cMTJehLXvB7QpL7ihvFa7PSmjTxtun@vger.kernel.org
-X-Gm-Message-State: AB4q+uF2+71vssRkHscNKAWhfdn8zHUNuPqU1+rS9V6qz98Mp8VVhRoK
-	BuwlDABudgmk/PPAUfN+HbBP9nkGd0XFjRt1GicriYW8PquWgIHUn/y8+Z354OFwj+5YJg7jl+I
-	YI4BGA/X6f8vN5EXW56rb5QBkPBpLz86If3rIuscHMHFmvo6lB1/sh+4baph/WjVOPHuLYsttyd
-	LW
-X-Gm-Gg: AZFdTZfle1CA4LHF2Hq8nrCiHBmaVm9XLb1qgRyDwSIoDmO4oFq/p5LHf7TN57cbBTV
-	j9iJuoIZ3YgB7xmC0+qqVdba8XHw0hRCdNqMlf9h1ufJrZf7j2xYx3jQc+AUDhb3+nwbSS7BUeu
-	OxaApnCABX40LSPYJEJaxH5y+A7SLV14a2TByv8qG9E7Pdt7Cc+Q96fgkAILFa8vgL7xXlvRU+d
-	+QMZDq84iYP45x0cftW7qNY5A1wHJ8MuEdtV/T0AmUZ/EmfOESDhB8d0SQelJELyH0MvaTQztPA
-	eujHzzanFUJN9OSYGW03cQu1Ua/tAV7LWRiDcIarEJthw7do2E9k6GQN3mVbNOZGWkErc2f0gTb
-	pvGHE0pvHnQfq68s64TEmL5CoGA5/VTU9GpwOXYaCJCZmbD2Ze2JAkjJd81oj4xkckkoHxstFUy
-	3JPKE=
-X-Received: by 2002:a17:903:2c8:b0:2ef:f432:3fab with SMTP id d9443c01a7336-2f42c438a90mr54856495ad.43.1796899595934;
-        Thu, 10 Dec 2026 02:46:35 -0800 (PST)
-X-Received: by 2002:a17:903:2c8:b0:2ef:f432:3fab with SMTP id d9443c01a7336-2f42c438a90mr54856275ad.43.1796899595380;
-        Thu, 10 Dec 2026 02:46:35 -0800 (PST)
-Received: from hu-taparana-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c7ba4sm37514435ad.41.2026.12.10.02.46.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 02:46:35 -0800 (PST)
-From: Tapas Rana <tapas.rana@oss.qualcomm.com>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        linux-phy@lists.infradead.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-Subject: [PATCH] phy: qcom: qmp-usb: fix X1E80100 PCS_AON mapping and SS-aware LFPS detect
-Date: Thu, 10 Dec 2026 16:16:30 +0530
-Message-ID: <20261210104630.3753196-1-tapas.rana@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Z37U63FV
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=wHovKjM+oqw789oG0EiX+AkfpVtjP6wHyCxTF/JXGAgjoa2p89970UQxXB7ZGjXVIJpcXpFXNcc/Dj8EsxhPv3UmaCjeVylBS7gSb+t3gqdl5hyg5++wmMx+vsHXpB6kC9S3gyEhvivz3WcX+fVxfXxdo/N8Gi5RFSe1iDLB0Z7+8oCeiGJwJmK215iMwqgKrfyTzb2QJSVMGkN1q/olEpSlj9J6ZitiRwviPfpH2dVqG4kPP3tK/TGyAPmDbCMqMsgtX3gnEhnK1RJ2pHvGkrihwz7sg32+FfFyHw+0NQ15GDlRypPA/p7PHLq/aq1StPTuxLCPBnLhKmb3ctBQlw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=u8ExhsiY2askC4uo+UR52RqyX5r9VcC83fDifYa0MuA=;
+ b=La3i3JklpGdW0wOfRA2p1MMHQwqMppcFBc0znfO+8Nt4OzPHh1iBPnB2XSk1aeR+3Ier4yg4bE1G0R2X9MKCKSHCNv1DYonRg8CXZ7+yIP3um3kP8CiZLzllw8IATbsEiJ/J+nJsSkX+6PkLzWAxuqQ+TvyXzCJVyRrDJhN8/f5Exb62e8+n6EZr1loZ6E+vkyZu5gAWu+zjqtDDW7vjSp2yv/57RgBuBPclmLrcJyi+dXB/IcDlOZTWGZbPsIJfBdL4fSO3ILtoswXXaV/t666XxNHKWztnlT4dJQDp+S9/kdDXObRo8oEx3cfJaVCNALCQgS2B5W+l+WY7HCu+Gw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=u8ExhsiY2askC4uo+UR52RqyX5r9VcC83fDifYa0MuA=;
+ b=Z37U63FVCoXIEgCpJ7aowbUraSyqYlzL1P0GzQJ+f5K45huLHjPmVFwNqoK7vTXIxCTkLzSJVwwNtlbyynG0ST8GsceKRpK6jHJnKlgqaylMRA70qla0nXrx+gQdp4kJC2tfJ1QdApkyXit70q1QkrfC25Z8NHyXtn7uqLNSaaE=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SJ0PR12MB5673.namprd12.prod.outlook.com (2603:10b6:a03:42b::13)
+ by IA1PR12MB8080.namprd12.prod.outlook.com (2603:10b6:208:3fd::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
+ 2026 10:50:04 +0000
+Received: from SJ0PR12MB5673.namprd12.prod.outlook.com
+ ([fe80::c3e5:48f8:beb6:ea68]) by SJ0PR12MB5673.namprd12.prod.outlook.com
+ ([fe80::c3e5:48f8:beb6:ea68%4]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
+ 10:50:04 +0000
+Message-ID: <a859d3dd-ec00-498c-846f-0b4fc885e6b4@amd.com>
+Date: Thu, 10 Dec 2026 11:49:59 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/gem: Add some cleanup
+To: Rob Clark <robin.clark@oss.qualcomm.com>, dri-devel@lists.freedesktop.org
+Cc: freedreno@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
+ Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, open list <linux-kernel@vger.kernel.org>
+References: <20261209222850.1572823-1-robin.clark@oss.qualcomm.com>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261209222850.1572823-1-robin.clark@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: BLAPR03CA0137.namprd03.prod.outlook.com
+ (2603:10b6:208:32e::22) To SJ0PR12MB5673.namprd12.prod.outlook.com
+ (2603:10b6:a03:42b::13)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -122,238 +99,116 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: Zah4TSI7MLbgWyo6qL3OBnFSWSNHwmJh
-X-Proofpoint-ORIG-GUID: Zah4TSI7MLbgWyo6qL3OBnFSWSNHwmJh
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0MiBTYWx0ZWRfX28ZZGMNIGo9n
- 6HjFs/+1vVifniPxyTWpA3Xci9SwlMJZvaJTU2w5SyinklnP6jUYfWjkWlz4xCCUteeJUd7nfFG
- XTgJNcvRTgdWHq0+0U1cThWjzPpMsAk=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0MiBTYWx0ZWRfXwEJzVTQ9zOQ7
- wZynaA3mUrKCh23AM7Wb2jNjM6iqYN1jm9S8rXmFKsWyWizG8xkCfiHm1UQBFsN73FIBDvITWAw
- MsVa/ryDtjvoyGBM3Oebzs66WKZ2dqx3nDKrRV+yHzAIJFV9ZTab400YG11qB54oq2wPzMQM5ti
- TpdY/XR81MjAG0uQyKKtEBwzpgjuMvGwC2UB6j4+yD7gQTmbGmXh7V7/T1j5pgHFndUruR0ZfnO
- r8RrCMzHbpqLAJp0iFIgG4hT9JgCLLETpUW5S85GLGZNwm3WQvesBdfMbZF52uuQlNOZXAVTXrI
- wKP7v9GO9H4qZdhwFHi1Ro6/NXYqgGZWLAniDGCVnAeeaVc/dM5mvbfTX4eP4Kl4VEyfG1MRYwU
- wqX+V7Lvf9jDARKhiolt6SXqtyAefxajLyLoxAMzvtE3Em+9SvjDsMtBVDCJtYhFNO3P4jOnIu0
- OZgsqZPN35fJAyGwIrw==
-X-Authority-Analysis: v=2.4 cv=aqsnmiZV c=1 sm=1 tr=0 ts=6b1a830d cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=RIkpi_SYsoIZQlR5YqcA:9 a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 adultscore=0 suspectscore=0 impostorscore=0 malwarescore=0
- priorityscore=1501 spamscore=0 lowpriorityscore=0 bulkscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100042
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ0PR12MB5673:EE_|IA1PR12MB8080:EE_
+X-MS-Office365-Filtering-Correlation-Id: 511479ba-c1a0-4a59-35d4-08df56ab58cb
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|7416014|376014|366016|23010399003|22082099003|18002099003|10067099003|261102123227099003|56012099006|261022115727099003|261026121527099003|261021121427099003|261021135927099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	K6YDr+MssPV/ePlkzmGi1dCPY+0JYTLqfrMAdpCX0NcofnyyvWJ5Oz3UQVkYzHA1fOqW3DgodfUFsiupq/AAeEggn00sUQmzWOzMFpAojRdExNPW5PK5wcF3tnFgoUelWfgfrfuJokISB0Zo1zkFO7o5zpv9T2XdOKw8696nFQElfQI/Lo5V8CpK5uPilkQ9I7wozpcVU8QAqK6c9oRmmdNiNFCs4Ph25ZQgYfP8AJyv4R7iv0baY+bjKoPJVKLG4IITQE/KLiYWdFv9gcIiqtSSNvEy8Jn3fRkCiDewIGdmTxtFXzRZZRPHnx287vzY0y21x42nWUsKXiF/2G6pW9gJ/eZH4VFmORAGxWy5KKLL1wSzISXnQ0/WcXsU6lwZnrhnU86BLYHGlFZ7+1k8NL2n6kLo3wC46wqDFHrZXNld9mKEMs3VpvATbGXivLO0tqmxJiOiaPgUFodTk1I2+pZvbdWmRRoiuGb4WRih7Yr4vJ7RF7ZIdaF7+UBgq8BVWQw+0dyWduOj24d/JnqZU4tMjZrMnidCqPhUMWx9omFIZS/UEil43bprdSZPMDGrTjQkFgPhbgNLciIuBR4E5QZPDjELhvQ5Sce3/cll7l1ra23TGVSwM1uqHJ0lGjZX9qs1VbxVag0V3z5daqDswOPGWcHR3mxHqo+3XR4K6Cc=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR12MB5673.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(366016)(23010399003)(22082099003)(18002099003)(10067099003)(261102123227099003)(56012099006)(261022115727099003)(261026121527099003)(261021121427099003)(261021135927099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?bFZxNVdyQUJJaWVZaDdkcG53SzltMS9pb1M1WFhSdnZnQ1U4RWpndkpvYm5I?=
+ =?utf-8?B?RzJDMkg3QWk5UjR2dkNpUXpvZHhKaTJhMlJPZC9pZmN1MTllSkFyWTZVbzZI?=
+ =?utf-8?B?TEhrRmFVUnd5cUZ0R3YwUHdrRThQcGZNNnhpRUZCQi9hbG9GTEZiV3ZTMkNU?=
+ =?utf-8?B?OE1IbWdBMC9OU2ZTYllVa01sNGdDWDdqbUxJRzVwcENwYU4xRk92UHlTc1ll?=
+ =?utf-8?B?WE1pSGtYYW1pRnlFZHJoQ3ZnQlpRMlZvTVE3VEZaMVBvNmh6NDM0SUFwT0M5?=
+ =?utf-8?B?NjZwR3pPNTNEWE9wUEQxSXdBd2RCd0k1bDhISGNIUWJCZGQvdVpOSFJObytm?=
+ =?utf-8?B?dDRXVTZmOEpyczZLT0Vzc0lsWVoySVNIWEptUnUweXlKK1dneDZTRFllV0J0?=
+ =?utf-8?B?ci9Hd3JSZGNCcFRxMEl5eEk3K2RkL3Y3dlJsbHcwTlVPNml0U09qVE5HK1JH?=
+ =?utf-8?B?dEFLVSs1cTIzeGdWZnZkU2dxWnk5TTBsWXFOMGxrbm1vaXM3RGtXUTEvWDVP?=
+ =?utf-8?B?VlFWRUphUU93WThPc2pXY25Sc0ZUcTNzTWNXQ3RiVE9TYlFFamFjTHJNMUNZ?=
+ =?utf-8?B?bnk1VUpORFFYYUxFU2w0Mkk4a3U0Mk00VzlPaE9pQnZrb3V4bjUvNnlsK3E4?=
+ =?utf-8?B?NDJGRkh4QlU4ZzlZNGpLdlpIdjFUTjJxajdmT3h1QmZ2cU1na0xxL3ZyQnpZ?=
+ =?utf-8?B?OWliZXlTRWhXU0lWM2VVcmdDSU9aQ3FOU252VC9ROEowVVJuOEFaMTNNcURL?=
+ =?utf-8?B?czZVblc1VWh4WXJicGVOTk9vT2REYXQvS0JRaHpZSWRBRGt2eUhNRGJoenlo?=
+ =?utf-8?B?d1hWdmpsbnZKclNNVERJMHdqL2d0NTVaUjZKV3oxVGVIMUd0THVuNjkvQzhL?=
+ =?utf-8?B?cGpZbndMSXZlSnk4SDNJaVlXQWR2cDJqTjQ2d1h5MFVEZTBmSHR3TWNmaU4v?=
+ =?utf-8?B?ck5CMmoxZERTcVowUk1PYUJDazNiVi8vWGpsbHJlbGFVemswS3k1elExQ29x?=
+ =?utf-8?B?Q0M3cUI4M0E2TXRvSDR2ZjJKVndDUXFUb3FKWnkrSWQyZFhRdmIxUjVZVmtl?=
+ =?utf-8?B?bkFRUE5CSTB2K3ZpWUNsb1FYbUNlVkZpR0pZS1ZhKzJLTmU2QjkrUDVJVWYz?=
+ =?utf-8?B?WWFEdU0rK2RqSkNrVnRJaGdRRVB6YTZRMUF1dGYyWEZZY01DK2N0b2pZOXlD?=
+ =?utf-8?B?TUZUNzdaVm5Oc3ZNRkwyTk9KRVBHdTdjSTExZHVzQ1VjTnlMYXNSWnhoNEpK?=
+ =?utf-8?B?ajY3WkYrbkNEWUVHZ1h1Q2dwOEFkZUhWUFF3TmZzcWVjQzNTYUI4MnU1UDR2?=
+ =?utf-8?B?UUFKT1Q3OGRuVEE1bWk5cTVEY2l1UW5hOG16S3hIci9udWtsb1QrWG53NEVn?=
+ =?utf-8?B?SjBJS3BiMjBmU2pFRmRNREVja2hJcmdaNGx6OXRJOEwvNjNYL3E0WGRTN2o4?=
+ =?utf-8?B?QWNhYW9xeUJnZnVEK3g2L2xid2pXMEhGQlY4RGk3YkRwaWIzNUZKcGVOa3ZT?=
+ =?utf-8?B?c0ErYXJBZUlGdlJtNmE3bGFhVlBsYWkzeXdob29jK1daQml4eGRDTDhuU2h2?=
+ =?utf-8?B?YVREZ29yclhTK3NDekxtMk5FcUFnT2JWbCs5dUVuV2ZvSGkxcWhNUTd2bnJE?=
+ =?utf-8?B?UGZZZVVYMXgyWHRyQk1uT093THNVMzIwOU9MRVZ3bHZ6M1BkNWFzdHFUSnUx?=
+ =?utf-8?B?MXdYV1Vvb2hBSjhXRTdqMnhYb1lyZXAwVHJKRG9tWmMwSno2a1U4cTk4Nks3?=
+ =?utf-8?B?K3NVSDRhWXVGWDBpS1dseDNpUlhEeExDS3BtUFVoY3VMOWhyelkvaGwyTnRp?=
+ =?utf-8?B?NnZsRG14dk1yZ0UwYWdzZ09Vem1xbmEreXdrTzRFQU4yRHdRQWNHOW9Ra3E1?=
+ =?utf-8?B?aXc3eDl1bC9ZNm9oWVRheE1SVHNjRkJKaXBTRmlYdEtqdUxYL1ppQnN6S3M0?=
+ =?utf-8?B?SG1yTC9qS29FTmdHUjVXVzRXQWhGenIxZDkzUnlTOGdIeDNqZnFmZ0trb3Zi?=
+ =?utf-8?B?TkdNZis5d0EvNHV6TWFtdjJMSHQ1TW11U2VFeGFNMlpzTldFQjF6Q1RkVy9T?=
+ =?utf-8?B?d0VBdUxsdzYwK0xBUFRBOHVENmdpV01YdnYvTTZPV2xrdEM1cStkbUZrWVov?=
+ =?utf-8?B?c0N1SHBFN0JvMlQ5WjJqZ1NYUGZTNjFLYjVubnlaanBmRkE5KzRNWU0yNUZK?=
+ =?utf-8?B?cnoxTU4yaGZSTlVFaFduaERsYzdCSkJJaEtsZlFXVGk3YURiZUdFdDBRMWZL?=
+ =?utf-8?B?bStkeUFDOXFhYWRhL3FEcS9JQ2lRSVZ4Ty9MWXo4SDd5NFJNdWVlV2ZHdXpo?=
+ =?utf-8?Q?RfgczyhVStLyToLifP?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 511479ba-c1a0-4a59-35d4-08df56ab58cb
+X-MS-Exchange-CrossTenant-AuthSource: SJ0PR12MB5673.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 10:50:04.0837
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: DPNTP7lcsCxqZlVkDtVTWslUEas63pbk2zYQ2ohFVlJ4y4Emb7vS6TdR+cLsSCe1
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB8080
 
-On x1e80100 the Type-A USB3 uniphy has a dedicated PCS_AON region at
-offset 0x1400 whose clamp-enable register drives the PHY I/O clamp in
-autonomous (wakeup) mode. The driver never described this region:
-qmp_v7_usb3phy_regs_layout mapped no PCS_AON clamp-enable register and
-qmp_usb_offsets_v7 had no pcs_aon member. The autonomous-mode clamp
-toggle therefore fell back to PCS_MISC, the wrong region for this PHY,
-so the I/O clamp was never driven correctly across suspend/resume.
+On 12/9/26 23:28, Rob Clark wrote:
+> This lets you do things like:
+> 
+> 	struct drm_gem_object *obj __free(gem_put) =
+> 		drm_gem_object_lookup(file, handle);
+> 
+> or:
+> 
+> 	guard(gem_ref)(obj);
+> 
+> And get automagic drm_gem_object_put()s, to simplify error unwinding,
+> and such.
+> 
+> Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
+> ---
+>  include/drm/drm_gem.h | 4 ++++
+>  1 file changed, 4 insertions(+)
+> 
+> diff --git a/include/drm/drm_gem.h b/include/drm/drm_gem.h
+> index ed329408acbe..93da7144d158 100644
+> --- a/include/drm/drm_gem.h
+> +++ b/include/drm/drm_gem.h
+> @@ -34,6 +34,7 @@
+>   * OTHER DEALINGS IN THE SOFTWARE.
+>   */
+>  
+> +#include <linux/cleanup.h>
+>  #include <linux/kref.h>
+>  #include <linux/dma-buf.h>
+>  #include <linux/dma-resv.h>
+> @@ -586,6 +587,9 @@ drm_gem_object_put(struct drm_gem_object *obj)
+>  		__drm_gem_object_put(obj);
+>  }
+>  
+> +DEFINE_FREE(gem_put, struct drm_gem_object *, if (_T) drm_gem_object_put(_T))
 
-Map the PCS_AON region and use it for the clamp: add
-QPHY_PCS_AON_CLAMP_ENABLE (new phy-qcom-qmp-pcs-aon-v7.h) and a
-pcs_aon member to struct qmp_usb_offsets and struct qmp_usb, set
-qmp_usb_offsets_v7.pcs_aon = 0x1400, map it in qmp_usb_parse_dt(), and
-prefer PCS_AON over PCS_MISC when present. The AON clamp bit is at
-offset 0x0, so selection gates on the pcs_aon pointer alone; the
-PCS_MISC fallback keeps its register-mapped guard, so other SoCs are
-unaffected.
+The if (_T) is unnecessary I think, drm_gem_object_put() is NULL save.
 
-qmp_usb_enable_autonomous_mode() additionally takes the live SS-link
-state via phy_set_mode_ext()'s submode argument (enum
-qcom_usb_ss_state) to select the wake interrupt mask, matching
-phy-qcom-qmp-combo.c. This relies on the submode plumbing in [1],
-which must be applied first.
+Apart from that a few uses in the DRM subsystem code base together with the next macros would be nice to have I think.
 
-[1]: https://lore.kernel.org/all/20261106082716.128968-1-tapas.rana@oss.qualcomm.com/
+Regards,
+Christian.
 
-prerequisite-change-id: 20261106-ss-link-state-submode-c9af82b028fb
-Signed-off-by: Tapas Rana <tapas.rana@oss.qualcomm.com>
----
- .../phy/qualcomm/phy-qcom-qmp-pcs-aon-v7.h    | 12 +++++
- drivers/phy/qualcomm/phy-qcom-qmp-usb.c       | 52 ++++++++++++++++---
- 2 files changed, 58 insertions(+), 6 deletions(-)
- create mode 100644 drivers/phy/qualcomm/phy-qcom-qmp-pcs-aon-v7.h
-
-diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-pcs-aon-v7.h b/drivers/phy/qualcomm/phy-qcom-qmp-pcs-aon-v7.h
-new file mode 100644
-index 000000000..842c1f5ce
---- /dev/null
-+++ b/drivers/phy/qualcomm/phy-qcom-qmp-pcs-aon-v7.h
-@@ -0,0 +1,12 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * Copyright (c) 2025, Qualcomm Innovation Center, Inc. All rights reserved.
-+ */
-+
-+#ifndef QCOM_PHY_QMP_PCS_AON_V7_H_
-+#define QCOM_PHY_QMP_PCS_AON_V7_H_
-+
-+/* Only for QMP V7 PHY - PCS_AON registers */
-+#define QPHY_V7_PCS_AON_CLAMP_ENABLE			0x00
-+
-+#endif
-diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-usb.c b/drivers/phy/qualcomm/phy-qcom-qmp-usb.c
-index d0fb0ab61..5db118be1 100644
---- a/drivers/phy/qualcomm/phy-qcom-qmp-usb.c
-+++ b/drivers/phy/qualcomm/phy-qcom-qmp-usb.c
-@@ -14,6 +14,7 @@
- #include <linux/of.h>
- #include <linux/of_address.h>
- #include <linux/phy/phy.h>
-+#include <linux/phy/phy-qcom-qmp-usb-ss.h>
- #include <linux/platform_device.h>
- #include <linux/regulator/consumer.h>
- #include <linux/reset.h>
-@@ -22,6 +23,7 @@
- #include "phy-qcom-qmp-common.h"
- 
- #include "phy-qcom-qmp.h"
-+#include "phy-qcom-qmp-pcs-aon-v7.h"
- #include "phy-qcom-qmp-pcs-misc-v3.h"
- #include "phy-qcom-qmp-pcs-misc-v4.h"
- #include "phy-qcom-qmp-pcs-usb-v4.h"
-@@ -42,6 +44,7 @@ enum qphy_reg_layout {
- 	QPHY_PCS_LFPS_RXTERM_IRQ_CLEAR,
- 	QPHY_PCS_POWER_DOWN_CONTROL,
- 	QPHY_PCS_MISC_CLAMP_ENABLE,
-+	QPHY_PCS_AON_CLAMP_ENABLE,
- 	/* Keep last to ensure regs_layout arrays are properly initialized */
- 	QPHY_LAYOUT_SIZE
- };
-@@ -108,6 +111,9 @@ static const unsigned int qmp_v7_usb3phy_regs_layout[QPHY_LAYOUT_SIZE] = {
- 	/* In PCS_USB */
- 	[QPHY_PCS_AUTONOMOUS_MODE_CTRL]	= QPHY_V7_PCS_USB3_AUTONOMOUS_MODE_CTRL,
- 	[QPHY_PCS_LFPS_RXTERM_IRQ_CLEAR] = QPHY_V7_PCS_USB3_LFPS_RXTERM_IRQ_CLEAR,
-+
-+	/* In PCS_AON, when present */
-+	[QPHY_PCS_AON_CLAMP_ENABLE]	= QPHY_V7_PCS_AON_CLAMP_ENABLE,
- };
- 
- static const struct qmp_phy_init_tbl glymur_usb3_uniphy_serdes_tbl[] = {
-@@ -1379,6 +1385,7 @@ struct qmp_usb_offsets {
- 	u16 pcs;
- 	u16 pcs_misc;
- 	u16 pcs_usb;
-+	u16 pcs_aon;
- 	u16 tx;
- 	u16 rx;
- };
-@@ -1422,6 +1429,7 @@ struct qmp_usb {
- 	void __iomem *pcs;
- 	void __iomem *pcs_misc;
- 	void __iomem *pcs_usb;
-+	void __iomem *pcs_aon;
- 	void __iomem *tx;
- 	void __iomem *rx;
- 
-@@ -1433,6 +1441,7 @@ struct qmp_usb {
- 	struct regulator_bulk_data *vregs;
- 
- 	enum phy_mode mode;
-+	enum qcom_usb_ss_state ss_state;
- 
- 	bool phy_initialized;
- 
-@@ -1536,6 +1545,7 @@ static const struct qmp_usb_offsets qmp_usb_offsets_v7 = {
- 	.serdes		= 0,
- 	.pcs		= 0x0200,
- 	.pcs_usb	= 0x1200,
-+	.pcs_aon	= 0x1400,
- 	.tx		= 0x0e00,
- 	.rx		= 0x1000,
- };
-@@ -2046,6 +2056,16 @@ static int qmp_usb_set_mode(struct phy *phy, enum phy_mode mode, int submode)
- 
- 	qmp->mode = mode;
- 
-+	switch (submode) {
-+	case QCOM_USB_SS_PRESENT:
-+	case QCOM_USB_SS_ABSENT:
-+		qmp->ss_state = submode;
-+		break;
-+	default:
-+		qmp->ss_state = QCOM_USB_SS_UNKNOWN;
-+		break;
-+	}
-+
- 	return 0;
- }
- 
-@@ -2061,13 +2081,23 @@ static void qmp_usb_enable_autonomous_mode(struct qmp_usb *qmp)
- 	const struct qmp_phy_cfg *cfg = qmp->cfg;
- 	void __iomem *pcs_usb = qmp->pcs_usb ?: qmp->pcs;
- 	void __iomem *pcs_misc = qmp->pcs_misc;
-+	void __iomem *pcs_aon = qmp->pcs_aon;
- 	u32 intr_mask;
- 
--	if (qmp->mode == PHY_MODE_USB_HOST_SS ||
--	    qmp->mode == PHY_MODE_USB_DEVICE_SS)
-+	/*
-+	 * Use LFPS detection only when a SuperSpeed device is known to be
-+	 * present. For absent or unknown state, use receiver detection.
-+	 */
-+	switch (qmp->ss_state) {
-+	case QCOM_USB_SS_PRESENT:
- 		intr_mask = ARCVR_DTCT_EN | ALFPS_DTCT_EN;
--	else
-+		break;
-+	case QCOM_USB_SS_ABSENT:
-+	case QCOM_USB_SS_UNKNOWN:
-+	default:
- 		intr_mask = ARCVR_DTCT_EN | ARCVR_DTCT_EVENT_SEL;
-+		break;
-+	}
- 
- 	/* Clear any pending interrupts status */
- 	qphy_setbits(pcs_usb, cfg->regs[QPHY_PCS_LFPS_RXTERM_IRQ_CLEAR], IRQ_CLEAR);
-@@ -2080,8 +2110,13 @@ static void qmp_usb_enable_autonomous_mode(struct qmp_usb *qmp)
- 	/* Enable required PHY autonomous mode interrupts */
- 	qphy_setbits(pcs_usb, cfg->regs[QPHY_PCS_AUTONOMOUS_MODE_CTRL], intr_mask);
- 
--	/* Enable i/o clamp_n for autonomous mode */
--	if (pcs_misc && cfg->regs[QPHY_PCS_MISC_CLAMP_ENABLE])
-+	/*
-+	 * Enable i/o clamp_n for autonomous mode.
-+	 * PHYs with a PCS_AON region use the AON clamp register.
-+	 */
-+	if (pcs_aon)
-+		qphy_clrbits(pcs_aon, cfg->regs[QPHY_PCS_AON_CLAMP_ENABLE], CLAMP_EN);
-+	else if (pcs_misc && cfg->regs[QPHY_PCS_MISC_CLAMP_ENABLE])
- 		qphy_clrbits(pcs_misc, cfg->regs[QPHY_PCS_MISC_CLAMP_ENABLE], CLAMP_EN);
- }
- 
-@@ -2090,9 +2125,12 @@ static void qmp_usb_disable_autonomous_mode(struct qmp_usb *qmp)
- 	const struct qmp_phy_cfg *cfg = qmp->cfg;
- 	void __iomem *pcs_usb = qmp->pcs_usb ?: qmp->pcs;
- 	void __iomem *pcs_misc = qmp->pcs_misc;
-+	void __iomem *pcs_aon = qmp->pcs_aon;
- 
- 	/* Disable i/o clamp_n on resume for normal mode */
--	if (pcs_misc && cfg->regs[QPHY_PCS_MISC_CLAMP_ENABLE])
-+	if (pcs_aon)
-+		qphy_setbits(pcs_aon, cfg->regs[QPHY_PCS_AON_CLAMP_ENABLE], CLAMP_EN);
-+	else if (pcs_misc && cfg->regs[QPHY_PCS_MISC_CLAMP_ENABLE])
- 		qphy_setbits(pcs_misc, cfg->regs[QPHY_PCS_MISC_CLAMP_ENABLE], CLAMP_EN);
- 
- 	qphy_clrbits(pcs_usb, cfg->regs[QPHY_PCS_AUTONOMOUS_MODE_CTRL],
-@@ -2380,6 +2418,8 @@ static int qmp_usb_parse_dt(struct qmp_usb *qmp)
- 		qmp->pcs_usb = base + offs->pcs_usb;
- 	if (offs->pcs_misc)
- 		qmp->pcs_misc = base + offs->pcs_misc;
-+	if (offs->pcs_aon)
-+		qmp->pcs_aon = base + offs->pcs_aon;
- 	qmp->tx = base + offs->tx;
- 	qmp->rx = base + offs->rx;
- 
--- 
-2.43.0
+> +DEFINE_LOCK_GUARD_1(gem_ref, struct drm_gem_object, drm_gem_object_get(_T->lock), drm_gem_object_put(_T->lock))
+> +
+>  int drm_gem_handle_create(struct drm_file *file_priv,
+>  			  struct drm_gem_object *obj,
+>  			  u32 *handlep);
 
