@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796884416;
-	b=0NuMpxh0cQwgQgXspMwCxdWvn2Lu0RrhLSyaXXcbG7D/gqk8Y8GCkbVC+ZjCXZ+jHBXL
-	 TgpecbEKITMZlF4kDBVzgDqq5nmWkmT6pbWtT41x2tEQ54BdT7qt1HF5wGZiR9rGZWlKh
-	 RVuZTGig3fOHEa5tsPG+bQJIOrIbxRYOsJYbrkCAQELO6QU2Vg5ScQz9nMRfB9J+AA0AW
-	 rZo2evG9TjEl4JxACUTBFZavd8sUZhhJ7Bu98xA/45RBr+BKD5h9kz34LKdCuEa5YOyg6
-	 hCmNssvD419NYGLD8sPCGlIFd8j8l1apulH1o/0lScwnJkGrGKmuY00IKrE6n8Unryg==
+	t=1796884663;
+	b=YU1IfE4uhSJysaKycwnNjp8S0w9+O1chFONoH5olupfAJR/bk9mTqBj/uBdXJoek7jcL
+	 KGYwq/P/rNCetlB/LgNye9syTkBm9ObGJXH1uNsWs/dvGJa+buIgTbwf8EjQ5PpiZ0vqF
+	 OLwqfs1zA1IWwGMBQdcElIa/sYSaqsdoODZw5nPROTxjqzNqOoiXSJCwy5X9sV3Lp8/Wv
+	 Lb7CCIcHuidz4ZLCQDCmVuIxNnY6GrrmJ4QrOPW4/vZZEhqkdInZbGtfPP1Hk1iA1U8hJ
+	 7TarqgWXtqC0riMCbjuCLdKrPbOhBb7Bml3tA5dkoORe7+DnP9rDlQ8LM8DTo+JZWEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796884416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796884663;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=p21VKV6z6NSo6wtVXzJZN4r/xmZnjkY+C+gYxkclJuA=;
-	b=evpPyLzThDBKGyeuTBEu8SDLmdk+Nzxa04EeDW+WVDlax+XDjUP5vRJd6I+VCilokM9Z
-	 b4jmVyOg5VUjn00HekzGfy8Ub0QcnuMDP91ko17w0PLs2GYx2aeNjrS2vGsLS23QFGpZH
-	 0/KteNkk4xkbXUyTw+18fT3XcN6pZhjgf7x1zclphjgkya+L5I2JEV+1KvnMFMeK7PWOH
-	 IznZqLlY8brHjnYea2KRM2FCFDwqPQASdKH9lGYyFUIMhG4Yf8XVneJwAhq8z5Cspnph0
-	 esPoYj/HcxA2eWHImORIeFK9sypp0YgqZOJuvVLO5ckxBSNpa7p/gxcJ5eE+5yjkUxw==
+	bh=3/wrc7I7qR9f6TR0jOg3L7o1HajXlLJTmFy7TRrj2yQ=;
+	b=eck8GkOUJeFTCrvVpL5RWerWAsDGryNobXTaUpEUsOUTObtRREA+Dj2s/prQEqIA4Hul
+	 w8amX0yGCTj51MHhUj2jXTD7Q7dDVjr26lIbjAFFDs0VvkE2YiONYR0gztG+QBwpV2QDr
+	 T24/hJI+u+01nN/0AeDxV5rUN79O3GS6HnAHMNR3jOeMAwPvQcIvWKwOSro/eW83ByyaE
+	 jtRaEK+DAdAXlnqKF8jyZqH1Zku98a4a6bvtJjfHC+hDI7sH5rRJTRfv7eCIZ/C8TX8Gv
+	 iDPORPf3DevyIuwvKn6rvpUq4vjgZDOvmI1L9pazg0wLlcytungWLXHKoiY1D7AL7mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbaRnGUt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GCSvx9RL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 241B9606A31D;
-	Thu, 10 Dec 2026 06:33:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC12A606A31A;
+	Thu, 10 Dec 2026 06:37:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbaRnGUt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E0F41F00A11;
-	Thu, 10 Dec 2026 06:33:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GCSvx9RL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BED811F0092B;
+	Thu, 10 Dec 2026 06:37:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796884415;
-	bh=p21VKV6z6NSo6wtVXzJZN4r/xmZnjkY+C+gYxkclJuA=;
+	s=k20260515; t=1796884663;
+	bh=3/wrc7I7qR9f6TR0jOg3L7o1HajXlLJTmFy7TRrj2yQ=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=MbaRnGUtKZlLADR3FAoPK0DeCYXre5ooYTRaNA/OG7suM2BNjoIFyJ8obDf01bPF9
-	 Qikh2b0je1gjDoWtVyLpwDq2SXg/ICbf+/SqZdeeu2beObTE6N/7AzCk+7rBzpyTy6
-	 RMmIcyQ+d7Dp+FwrFWv75Evh1zTgqJkCpy2+rW/wNO8Jkwf9C+M1LVcQ/VGalGu/R0
-	 Ow1+8+bt58dERqEK4x6Qn12drg70u9357aAixbArk2+2uvTIp24fH7bBx52FdqGcDP
-	 D5fAVRCjFFpB7B66VpbrD9mXRBn5+w62VYo+h8ds/9T+2FUbcUPOSUvfywIf/ywgzp
-	 e43xttgTi7IDQ==
-Message-ID: <caa2b47f-3425-4f34-85a8-b6ed436ddede@kernel.org>
-Date: Thu, 10 Dec 2026 07:33:28 +0100
+	b=GCSvx9RLfqjH/81+Z6jUN8urkdy/2+UFnbKcoN7lHL2+ezLYyEzSiCWixoFKKn2rg
+	 Xn9RFmVP+DHmlAm5Nw8qiyKMW+ym6NGeVAHK9GoMYfDb0OdEsApD3MtndKKZd4ZSTP
+	 XfCTXaBkF+nxQT9MZv4wxF88MI6hlAqul8OaA+KzKORbiHYgnYoSRh2b7vubzWtox5
+	 sJ6aFd9IIeVUvuzSGhwCr5i5MY6TDVr5tu1Z9g2VfFdbC5rs97WQ6h9GHBaCIbCw5v
+	 EARy7CD5TcAsTnzYdu1zvqkwGqjCOK2vvwK19PJreIc+I1K8t7GwiW/GeGa+M/zYZ/
+	 HtoqsbyCpoEUA==
+Message-ID: <e3f030f3-4ac1-404d-9469-28235d27ef34@kernel.org>
+Date: Thu, 10 Dec 2026 07:37:37 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -52,28 +52,17 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/2] dt-bindings: PCI: qcom,pcie-sa8255p: Document Nord
- firmware-managed PCIe
-To: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>,
- Bjorn Helgaas <bhelgaas@google.com>,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, linux-pci@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- Rama Krishna <rama.krishna@oss.qualcomm.com>,
- Nitesh Gupta <nitesh.gupta@oss.qualcomm.com>,
- Ayiluri Naga Rashmi <ayiluri.rashmi@oss.qualcomm.com>,
- Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
- Shazad Hussain <shazad.hussain@oss.qualcomm.com>
-References: <20261208-nord-pcie-fw-dt-v3-0-b77d42b85550@oss.qualcomm.com>
- <20261208-nord-pcie-fw-dt-v3-1-b77d42b85550@oss.qualcomm.com>
- <20261209-didactic-eager-coot-ae6f5f@quoll>
- <CAMyL0qMRJX1-QOakf_4rO_=jo90hwZd0gOkgKuQLtEoPwacOvg@mail.gmail.com>
- <30e849fc-ddc2-42b6-9566-59d31cf2ce30@kernel.org>
- <CAMyL0qN5B5wq1JRAjUj4xxUiUphM8Wsw+Z480J0n7Qf46VDdSw@mail.gmail.com>
+Subject: Re: [PATCH 4/4] arm64: dts: qcom: sm8250-elish: describe the board
+ keyboard MCU
+To: Jianfeng Liu <liujianfeng1994@gmail.com>, linux-input@vger.kernel.org,
+ linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ devicetree@vger.kernel.org
+Cc: lujianhua000@gmail.com, Abel Vesa <abelvesa@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>
+References: <20261210025628.3190701-1-liujianfeng1994@gmail.com>
+ <20261210025628.3190701-5-liujianfeng1994@gmail.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -119,54 +108,35 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <CAMyL0qN5B5wq1JRAjUj4xxUiUphM8Wsw+Z480J0n7Qf46VDdSw@mail.gmail.com>
+In-Reply-To: <20261210025628.3190701-5-liujianfeng1994@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-On 10/12/2026 06:41, Mrinmay Sarkar wrote:
-> On Wed, Dec 9, 2026 at 7:24 PM Krzysztof Kozlowski <krzk@kernel.org> wrote:
->>
->> On 09/12/2026 12:09, Mrinmay Sarkar wrote:
->>> On Wed, Dec 9, 2026 at 1:58 PM Krzysztof Kozlowski <krzk@kernel.org> wrote:
->>>>> diff --git a/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml b/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
->>>>> index 1f2d098b8638..349099e300da 100644
->>>>> --- a/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
->>>>> +++ b/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
->>>>> @@ -16,7 +16,12 @@ description:
->>>>>
->>>>>  properties:
->>>>>    compatible:
->>>>> -    const: qcom,pcie-sa8255p
->>>>> +    oneOf:
->>>>> +      - const: qcom,pcie-sa8255p
->>>>> +      - items:
->>>>> +          - enum:
->>>>> +              - qcom,nord-pcie-fw
->>>>> +          - const: qcom,pcie-sa8255p
->>>>
->>>> So how is PCIe called on Nord withut firmware managed?
->>>>
->>>> Best regards,
->>>> Krzysztof
->>>
->>> Thanks Krzysztof for the review.
->>>
->>> Nord has separate non firmware-managed and firmware-managed PCIe
->>> implementations. The non firmware-managed controller is identified
->>> by qcom,nord-pcie, whereas the firmware-managed controller is
->>> identified by qcom,nord-pcie-fw.
->>
->> Hm, are you sure you did not invent a new naming now?
->>
->> Best regards,
->> Krzysztof
+On 10/12/2026 03:56, Jianfeng Liu wrote:
+> Enable the second USB controller in USB 2.0 host mode for the onboard
+> keyboard MCU, and describe that MCU on port 1.
 > 
-> Thanks Krzysztof.
-> qcom,nord-pcie is the existing compatible for the non firmware-managed
-> PCIe controller.
-> This patch introduces qcom,nord-pcie-fw for the firmware-managed implementation.
+> GPIO127 (KB_3P3_EN) enables both the 3.3 V rail and the S4A 1.8 V
+> load switch. Describe the two fixed regulators that share this GPIO
+> and give them to the MCU as vddh and dvddh. Leave GPIO155
+> (AP_SOC_SLEEP_N) as a pulled-up GPIO. Describe GPIO83
+> (KB_AP_I2C_INT_N) as a rising-edge interrupt on the MCU node. Keep
+> the USB2 PHY supply properties on the PHY.
+> 
+> Cover state comes from the MCU's USB reports. GPIO83 is the
+> notification pin and is left for a consumer that needs it.
+> 
+> Signed-off-by: Jianfeng Liu <liujianfeng1994@gmail.com>
+> ---
+> 
+>  .../dts/qcom/sm8250-xiaomi-elish-common.dtsi  | 69 +++++++++++++++++++
+>  1 file changed, 69 insertions(+)
 
-You are not solving any comments by repeating what you already said.
+DTS cannot be combined in this patchset (USB) and must be split. Don't
+mix patches from independent subsystems when you send something
+explicitly targeting only one subsystem.
+See also: Documentation/devicetree/bindings/submitting-patches.rst
+
 
 Best regards,
 Krzysztof
