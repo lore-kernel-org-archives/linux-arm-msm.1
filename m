@@ -1,88 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.172.75.126
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926588;
-	b=fa7s0MA1cUc38nSeqmObM0fIH+N95FTEL6GxOxZN1IpggoV+ULXJyTITeWRZz39WWWZG
-	 isy1t5lzB4rivwv8/VQg2Ldx0Wgcy2ROV45647dRMWZH7q6fWYgDIAQJXu93QtVKdrixB
-	 7CdR9Ba/90muOML81rxH0oDO+h3N4PJerhsZfHND4U6P7kG28cnx8BnJ2qAfA/2BfwF0j
-	 xgmcwo8zRm3GjlChhYq+K7nkABmiAWIRtOBG7OlpdvQnUP0yXwIu7B83OfRPSATmtHGWm
-	 SVCqgz0HUIVanQvYTNpYM9jETQTb5dKUm9UaiIUQvR6hOwJtjXu/IoL0cqtK05kYAwA==
+	t=1796927526;
+	b=aRBYcoOcyVt0+o9LaFQvh2cBSfAmNzPVA2hFivi2YnAvS63Aga6VpMxSvkGzwzHWaO8a
+	 Mgroz2N4zdy0YV3ovpLMldUOybNDg+z6up3712FldkSoTVvqEHAQYpsAslMMvOtc75Ja2
+	 8rMagfsdj6D3Zmrnaa0cMRAb/orVHSTY9nww5olxrM2APALJKiJZPZRqG46M38tE0Xu7c
+	 fpuzP+ThCKPrPIRXo1HiJiSEujvhOSayLYA+EliYi8LPNo738MY8NxXEv9JRATN5oonc/
+	 y+xc8kvXXi6izyU+SsGkWhlWEKmpups9WjtNCJ2blxz1cPqgYAH6YBtpbhNVf+VM2Dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926588;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=at5ZTCPTo6Sbm6oKJLZYGXdYSCPwhdTp9yRkDn1vUBM=;
-	b=jqUJliCjJWNpEGdkVOz+Ar7z+LJ3Igz8Bcf1wue7+Q2gavQF1PlEtsoYG78D5qu/JxiR
-	 WdU4xlB2yWhskSaEvzjivxJuhvV17lBdkKnWHygWgQHq4zCpx03e4UydkKKH5kxzYnGl8
-	 ndH40DiKMQS5ZMnEu28Adw8+e2DpwnCV7jM6LPs/94Jb6nCIheXLTe0xG2BsAQdU5zBag
-	 r0aaAwf3+Vc2MyaoKOpWYmj+/J04DKMPD9uWVHrYJrHYj0B3Cuo2irA7YYyWEy3EdAaSN
-	 /bvH/3Zi0m+c6W2Ynoo4oMRksngyxpqpz42yLy7mPaEHzX5WJc1KIMoN5TesV+fBgiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796927526;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ciPS77XKPRL7tf/Zh4oFP8GaOZ9WfSBCnwx9T5EZXPo=;
+	b=Kpi2/3/JkfFzsqhLWjbAx4G3wH7+IzgaW4A5Q0eDN1mIJ7YmuzDTC1KV3WXUaGp6DbaN
+	 eSHOywLkK0Bt5wMJvpMPEihbXzrwGCJUWTraRI5a+8DeNs1LmRdQti86Agdz6py4GH4oS
+	 NO3m7rO447oN76MGr3vrvfoI3/7pkZTHKn2UQ0vPd8rVzgZtWeQpvaOJG6O67nbGta+ZV
+	 rBy7xaSnuUYZylLN3aoyfGle/a1C5JX8cb0/qFYrttQYSW3QFPDD/KDaeAYpBioAZR+rq
+	 V2JtibZYsYhuaGck0FEjIW8JNy+flrIou5ez5qieBNEIRZYM0JVzEN42AWrKEYEJYnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mantly.vip;
-	spf=pass smtp.mailfrom=mantly.vip;
-	dkim=pass header.d=mantly.vip header.i=@mantly.vip header.a=rsa-sha256 header.s=dkim header.b=SK85nncq;
-	arc=none smtp.remote-ip=144.172.75.126
-Received: from mail.wgnode.com (mail.wgnode.com [144.172.75.126])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K0WSUuT9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4D55606A327
-	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 18:16:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4D55606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mantly.vip
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mantly.vip
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E069606A31A;
+	Thu, 10 Dec 2026 18:32:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mantly.vip header.i=@mantly.vip header.a=rsa-sha256 header.s=dkim header.b=SK85nncq
-Received: from mx.wgnode.com (mx.wgnode.com [127.0.0.1])
-	by mail.wgnode.com (Postfix) with ESMTP id 4jlgrP0nTjz3NtH
-	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 18:16:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mantly.vip; h=
-	content-transfer-encoding:content-type:mime-version:references
-	:in-reply-to:x-mailer:message-id:date:subject:to:from; s=dkim;
-	 t=1796926580; x=1799518581; bh=at5ZTCPTo6Sbm6oKJLZYGXdYSCPwhdTp
-	9yRkDn1vUBM=; b=SK85nncqnrDKoqMYQnNgQ1wxrzkIo50RTEZAMVG35cl7g2/E
-	KQ31360hEhOJcf1f4z6yQx/yJHBDLz2Utk0u8H1aMl6xauP9WeMVWgT4ADekjO1n
-	+QdxMwVZ+g0aBmTVXQbXwdKiTjm2+RgV6HifLd3wjQAgfW7zajZnyZiDQH7TN3De
-	F6Ppy4spOoyyHiwbGTmFfiLht6Ys+lX2SaNNqTqRB/CG46LflOUmc87mEWI+8Za1
-	JKZbbYv39tYDWRwr7NaeRoDP9+jygXq+bobJlJrHvai6tRcPPG74S6crlWG04jlD
-	e/5Q2j41sam+uebuyM38JEVafAkpDqBkfIZr7Q==
-X-Virus-Scanned: Debian amavis at mail.wgnode.com
-Received: from mail.wgnode.com ([127.0.0.1])
- by mx.wgnode.com (mx.wgnode.com [127.0.0.1]) (amavis, port 10026) with ESMTP
- id uopTi1vJ84E9 for <linux-arm-msm@vger.kernel.org>;
- Thu, 10 Dec 2026 18:16:20 +0000 (UTC)
-Received: from william-x2-elite.localdomain (pool-151-202-48-158.nycmny.fios.verizon.net [151.202.48.158])
-	by mail.wgnode.com (Postfix) with ESMTPSA id 4jlgrL4Lvvz2JqV;
-	Thu, 10 Dec 2026 18:16:18 +0000 (UTC)
-From: William Mantly <william@mantly.vip>
-To: srinivas.kandagatla@oss.qualcomm.com
-Cc: abelvesa@kernel.org,
-	alsa-devel@alsa-project.org,
-	andersson@kernel.org,
-	broonie@kernel.org,
-	conor+dt@kernel.org,
-	corbet@lwn.net,
-	devicetree@vger.kernel.org,
-	konradybcio@kernel.org,
-	krzk+dt@kernel.org,
-	kuninori.morimoto.gx@renesas.com,
-	lgirdwood@gmail.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	perex@perex.cz,
-	pierre-louis.bossart@linux.dev,
-	rdunlap@infradead.org,
-	robh@kernel.org,
-	skhan@linuxfoundation.org,
-	tiwai@suse.com
-Subject: Re: [PATCH v5 00/24] ASoC: qcom: AudioReach Active speaker protection for WSA88xx
-Date: Thu, 10 Dec 2026 13:16:18 -0500
-Message-ID: <20261210181618.29458-1-william@mantly.vip>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K0WSUuT9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 117271F0092B;
+	Thu, 10 Dec 2026 18:32:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796927525;
+	bh=ciPS77XKPRL7tf/Zh4oFP8GaOZ9WfSBCnwx9T5EZXPo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=K0WSUuT9LzFcZBhcTHgXQmu5nfP8cmWniuwWPTEgB4UZc2iw+z3E9XVSPvYSl1sMo
+	 GkJ1CACCmusi138hTljn6rbYHE1zcqDD6e5WkfvdSkR7CS3uyMRotgzO/ozpzpBp+D
+	 1/I8OAltvKooW9Ftvmo8RPzlq0kg/Qd3GodBU5P0g5Pn4p+D56LMbu9wBbd5XURyTP
+	 GvIvG9aOCSczu8poM6auUqujOp1woS6CrSt8QOD/uhoKvtsvbUnf8+YFzc72w9WqZ2
+	 hPY7parP9o+grNyRnbbOaqzGdlEPLSREA/rAtGBNmf97U6RWtyhB/47Cnt8NUuzDPb
+	 kIPmQAspBxX0w==
+Date: Thu, 10 Dec 2026 18:32:01 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Christophe Kerello <christophe.kerello@foss.st.com>
+Cc: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Russell King <linux@armlinux.org.uk>, linux-mmc@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH v3 2/7] dt-bindings: mmc: arm,pl18x: Require the
+ peripheral ID on STM32MP
+Message-ID: <20261210-moody-unwieldy-da05e25cf1e6@spud>
+References: <20261210-stm32mp21-sdmmc-remap-v3-0-025f882cf760@foss.st.com>
+ <20261210-stm32mp21-sdmmc-remap-v3-2-025f882cf760@foss.st.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -92,27 +66,27 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="szmRypIze5DQRTCV"
+Content-Disposition: inline
+In-Reply-To: <20261210-stm32mp21-sdmmc-remap-v3-2-025f882cf760@foss.st.com>
 
-Hi Srinivas,
+--szmRypIze5DQRTCV
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-A data point from a retail Glymur machine: ASUS Zenbook A16 (UX3607OA),
-4x WSA8845 (woofer + tweeter per side), x1e80100 machine driver.
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
-Without SP, the speaker digital volume limit of 81 (-3 dB) in the machine
-driver is the loudness ceiling. Even with a host-side port of the Windows
-Dolby tuning, the output stays well short of Windows. Raising
-platform_max to 87 gets roughly to Windows level, but needs a software
-bass limiter to avoid low-frequency over-excursion. That's exactly what
-SP should handle properly.
+--szmRypIze5DQRTCV
+Content-Type: application/pgp-signature; name=signature.asc
 
-I'm happy to test the series on this machine, including calibration. Is
-the glymur branch of your linux / audioreach-topology / alsa-ucm-conf
-trees the right base, and does a 4-speaker Glymur retail board need
-anything beyond the CRD DT changes?
+-----BEGIN PGP SIGNATURE-----
 
-Notes and configs: https://github.com/wmantly/asus-zenbook-a16
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxrwIAAKCRB4tDGHoIJi
+0kqbAQCezluLmrAIQTt1QeY0zmf8JKjItGXNRDnRXZs94qOVYAD7BHjxmb5HPkeo
+D8uGzL7y6E9eI5udfEm3LJQ1stLZcwA=
+=o8dT
+-----END PGP SIGNATURE-----
 
-Thanks,
-William
+--szmRypIze5DQRTCV--
