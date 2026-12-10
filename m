@@ -1,53 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796860623;
-	b=zhGjDuwm59OEYv4c+49ZqaovSczOr1qwY1vBh/Rpdbnwsb1RnGd+bFuk4A7fm7QpMObH
-	 WVH+k1rvS6dnsdjE+4e7nVv2v7twJYz6mT056BrQJWw2hxzJ648AN0XWXJZOHjhOFdQ48
-	 KfDcB2y4fUJi/jPZeoGCC15nGG7XWf91U4O6hjkDZGpPmjmUPCn1jS5iEpeIa9Cv0xpch
-	 MxfmPFlc1uiko3glf2fINzuNBVkT/Vy6oRCsuEZwWaPAZSQYwXk96CSFNQ1tP/26cSgF6
-	 gHggY8pAkr25+dt5MdnmVCPKDV84K26iGO8JWJgcMq2sVHX54Vhg9GUu6ihGst6AirQ==
+	t=1796862222;
+	b=AtySwb668BJfWKDAMMo9SxDutmo/4ygJ6EoT9/qGWbSFUUviR0ABHIXLYEkWup6rAgu6
+	 CqGs/4bqf7RcyTBVzUfL+t0uJ0FhzHgEv2/aKbbAcGJotvSE3F28LFPNrDeGKxDpKy6CR
+	 1gT8DKulc4LthwQgT25DBytKFNPqpPn57NvmhimWLpPZCZoyibNR1RCahsABRD6TmFSUV
+	 jtq6yw2ajiK2b6+Rm1gfpeLn+AlE24dP87NFwqO34if3hBpk6uB5nlQFM9pNqpd5e5mK4
+	 h2kVX/i1k0fHlYz0uOaJU14tk4cmEppMHrl0xBsvUEvVfYiz9yR+k9hDTGDCOQ9Ociw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796860623;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ihq37u4jvNrtD6JONOF95x07KOedwrnlxm7oY6+WQcM=;
-	b=OiFkPaMlCTwPVgRMMH2r6wQ88wS4I23Qh5E/N2VSiW3iXqFoIExEarJrd/gT9e8ePTiQ
-	 8nwcc3ueySdEBN66enRBciU+FWAGgJp9tu+jUbEZ8v6D+xHiY+HnUQG3sfrSlQievVA91
-	 WTgQ9HOiqzDA9pVL2INWBYfp1M2D3nCVEeJTeGcD0dee68hmRXFJVRSYKV4go5VmG00C2
-	 2NOsor0It8Ror0ymzhcX2u3DrZvdnRk0D11S6lLqHReIZ9WWp/VO1NNUQHVFfhLPRSex+
-	 cEwbgk8OILCDGYoyrIx1geAlSnCUFFmr51a2tPzNRLghBMtyOLatPbNA3eiUF5B83vQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796862222;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=lPYRS5a2Yn2m4hmDuJPUpV84v/vKatHMv8u1KIm9X6I=;
+	b=f4l8UEUL46gCBbK1wMtsNLrpJCm8oeitibcxaURnn43YCUFj4cAv/XZyVd5+oM05QbU6
+	 FGSzjNWLc7lB6J6yBSKA8Y599Z543o7Hryq5u0VzHCMsv6G47srt31aNjeu2lnvCEizK8
+	 ga5bN+EAkAyX7BSoQw5hiVh4z129tuwfnnFHe6NnP1sVddnpIjFlwcdHK7oioBKlbXft4
+	 sQKrbcGfAJO/6gsKpyAdwnKk7WVa9oT/x4Z0xVOO7U9FvI24J3dLnxycgH0yitrRhkWil
+	 EvBiIEbChzFjkB3h+leDyLD7P9OKR56oQs+L6KhDh2PSrlTrJRI97/vEQyChCZY4d1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nmhjvC/s";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KmKw+FN2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B01606A31A;
-	Wed,  9 Dec 2026 23:57:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98A32606A31A;
+	Thu, 10 Dec 2026 00:23:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nmhjvC/s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B8CA1F0092B;
-	Wed,  9 Dec 2026 23:57:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KmKw+FN2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AEF91F00936;
+	Thu, 10 Dec 2026 00:23:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796860622;
-	bh=Ihq37u4jvNrtD6JONOF95x07KOedwrnlxm7oY6+WQcM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=nmhjvC/sv3Hcn/WN+UBf8xecY9y05CklFNAbt4dHmCjh9dk3qdO4EI7WpXAkXyknC
-	 3NDOLw7zU5XJckhh+C4MbscPFa6dILfHhXxiRlE6W8xXXx4KucdNOCd2O0LjvLirOM
-	 Br16a5pQTXpAlNuJpa75oVvIRKXK/Deif52ZAjGTn5USBiPTguSNZ11t9lSD4xXrnb
-	 6yPvNzwXuzWoIxxgen98akr+MfbwG1KaW94xNlodTKYfgQfjHwqkK8LZJdU2ofZVCe
-	 D3pHGzAqO7sisb5ihbVAJ42HUW6tGmFQiuYyQtOFfqx8rkTDz0YJFDprhhGZrhebQU
-	 MNy8H0voseymA==
-Date: Wed, 9 Dec 2026 17:57:01 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Shawn Lin <shawn.lin@rock-chips.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
-	Manivannan Sadhasivam <mani@kernel.org>, linux-pci@vger.kernel.org,
-	imx@lists.linux.dev, linuxppc-dev@lists.ozlabs.org,
-	linux-rockchip@lists.infradead.org, linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH] PCI: dwc: Check the pme_turn_off callback return value
-Message-ID: <20261209235701.GA1694774@bhelgaas>
+	s=k20260515; t=1796862222;
+	bh=lPYRS5a2Yn2m4hmDuJPUpV84v/vKatHMv8u1KIm9X6I=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=KmKw+FN2YSbFNDkhZbNxTqszHleVNjpRgfq/c8h0m+VkR6rhYOtBIAhcgWXS4UjJD
+	 1yal84eLA9kwMAUybMvbMugiMnCgwgqUCA18p0SF9jyoIJ7C216gVltvQli0n+VF0/
+	 0XP+50OrTsR82/8sHDJY1P/Vmln5zIQslWUd1XXHlSJwI6NtO+TMttpROWoaOSYwBJ
+	 0r1S288uuV9iaaca1m3PP3KWd/Fk2mYIUJ2z3EL2VJ9U8/KiggeMEW6S538r8Ufhw8
+	 1Vu6QsZjjGfn9UfTMiLLykJzmy1QOKKv6fF+PEF0UNGp2ERgcFn3q/7QwHZwrfu5Xn
+	 A+f3r1Ycs+Frg==
+Subject: Re: [PATCH net v3] net: qrtr: smd: hold packets that arrive before
+ probe has finished
+From: netdev-bot+sashiko@kernel.org
+To: gabin278@gmail.com
+Cc: mani@kernel.org, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, andersson@kernel.org,
+ netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org
+Date: Thu, 10 Dec 2026 00:23:41 +0000
+Message-ID: <179686222103.3148.17843392689302248869@kernel.org>
+In-Reply-To: <20261206002248.1636316-1-gabin278@gmail.com>
+References: <20261206002248.1636316-1-gabin278@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -57,287 +63,222 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261111041821.2259326-1-shawn.lin@rock-chips.com>
 
-On Wed, Nov 11, 2026 at 12:18:21PM +0800, Shawn Lin wrote:
-> dw_pcie_suspend_noirq() invokes the optional host ->pme_turn_off()
-> callback but ignores its result, so a platform that fails to send
-> PME_Turn_Off still has the link brought down as if the handshake had
-> completed.
-> 
-> Turn the callback into an int returning function and propagate its
-> error from dw_pcie_suspend_noirq(), matching how the generic
-> dw_pcie_pme_turn_off() path is already handled.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-This tells me what the C code does (propagates errors).  What is it
-telling me in practical terms?  How will a user notice this change?
+Critical: 0 · High: 0 (1) · Medium: 2 · Low: 0
 
-If the PME_Turn_Off handshake fails, we previously ignored the failure
-and brought down the link?  And something bad happened because of
-that?
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-And now we don't ignore it, so when the handshake fails we *don't*
-bring down the link?  And what does that mean to a user?  System still
-suspends but uses more power while suspended because the link remains
-up?
+- [Medium] qcom_smd_qrtr_post_held() (net/qrtr/smd.c:155-161) is new.
+- [Medium] The drain loop in qcom_smd_qrtr_post_held()
+  (net/qrtr/smd.c:155) is `while ((skb = qcom_smd_qrtr_next_held(rpdev,…
 
-> All existing implementations return 0 except:
->   - the Layerscape PF LUT variant, which now returns -ETIMEDOUT when
->     the PME_Turn_Off handshake does not complete instead of only
->     logging it;
->   - the Rockchip host, which now returns an error only when
->     PME_Turn_Off could not be sent at all.  Its PME_TO_Ack and
->     L23-ready wait timeouts remain non-fatal and just log, consistent
->     with the generic path, which does not abort the suspend when an
->     endpoint fails to respond: such timeouts are an endpoint behaviour
->     and must not make the whole system suspend fail.
-> 
-> Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
-> ---
-> 
->  drivers/pci/controller/dwc/pci-imx6.c         |  4 +++-
->  drivers/pci/controller/dwc/pci-layerscape.c   | 22 +++++++++++++------
->  .../pci/controller/dwc/pcie-designware-host.c |  4 +++-
->  drivers/pci/controller/dwc/pcie-designware.h  |  2 +-
->  drivers/pci/controller/dwc/pcie-dw-rockchip.c | 16 ++++++++------
->  drivers/pci/controller/dwc/pcie-eswin.c       |  4 +++-
->  drivers/pci/controller/dwc/pcie-qcom.c        |  4 +++-
->  drivers/pci/controller/dwc/pcie-ultrarisc.c   |  3 ++-
->  8 files changed, 39 insertions(+), 20 deletions(-)
-> 
-> diff --git a/drivers/pci/controller/dwc/pci-imx6.c b/drivers/pci/controller/dwc/pci-imx6.c
-> index 38a59795f98f..643b591c789f 100644
-> --- a/drivers/pci/controller/dwc/pci-imx6.c
-> +++ b/drivers/pci/controller/dwc/pci-imx6.c
-> @@ -1575,7 +1575,7 @@ static void imx_pcie_host_post_init(struct dw_pcie_rp *pp)
->   * register is reserved, so the generic DWC implementation of sending the
->   * PME_Turn_Off message using a dummy MMIO write cannot be used.
->   */
-> -static void imx_pcie_pme_turn_off(struct dw_pcie_rp *pp)
-> +static int imx_pcie_pme_turn_off(struct dw_pcie_rp *pp)
->  {
->  	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
->  	struct imx_pcie *imx_pcie = to_imx_pcie(pci);
-> @@ -1584,6 +1584,8 @@ static void imx_pcie_pme_turn_off(struct dw_pcie_rp *pp)
->  	regmap_clear_bits(imx_pcie->iomuxc_gpr, IOMUXC_GPR12, IMX6SX_GPR12_PCIE_PM_TURN_OFF);
->  
->  	usleep_range(PCIE_PME_TO_L2_TIMEOUT_US/10, PCIE_PME_TO_L2_TIMEOUT_US);
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  qcom_smd_qrtr_remove() (net/qrtr/smd.c:238-245) calls…
+
+--
+
+net: qrtr: smd: hold packets that arrive before probe has finished
+
+This patch keeps packets that arrive before qcom_smd_qrtr_probe() has set
+the driver data in a devres-managed skb queue. Probe drains that queue into
+qrtr_endpoint_post() once the endpoint is registered, and sets the driver
+data only when the queue is empty. The drain retries -ENOMEM with
+msleep().
+
+> diff --git a/net/qrtr/smd.c b/net/qrtr/smd.c
+> index 8b30b8275a2d9..6645dc0dc462f 100644
+> --- a/net/qrtr/smd.c
+> +++ b/net/qrtr/smd.c
+
+[ ... ]
+
+> @@ -36,6 +67,122 @@ static int qcom_smd_qrtr_callback(struct rpmsg_device *rpdev,
+
+[ ... ]
+
+> +static struct sk_buff *qcom_smd_qrtr_next_held(struct rpmsg_device *rpdev,
+> +					       struct qrtr_smd_dev *qdev)
+> +{
+> +	struct sk_buff_head *held;
+> +	struct sk_buff *skb = NULL;
+> +	unsigned long flags;
 > +
-> +	return 0;
->  }
->  
->  static const struct dw_pcie_host_ops imx_pcie_host_ops = {
-> diff --git a/drivers/pci/controller/dwc/pci-layerscape.c b/drivers/pci/controller/dwc/pci-layerscape.c
-> index 475aea3ef58a..8bd879226971 100644
-> --- a/drivers/pci/controller/dwc/pci-layerscape.c
-> +++ b/drivers/pci/controller/dwc/pci-layerscape.c
-> @@ -117,7 +117,7 @@ static void ls_pcie_pf_lut_writel(struct ls_pcie *pcie, u32 off, u32 val)
->  		iowrite32(val, pcie->pf_lut_base + off);
->  }
->  
-> -static void ls_pcie_send_turnoff_msg(struct dw_pcie_rp *pp)
-> +static int ls_pcie_send_turnoff_msg(struct dw_pcie_rp *pp)
->  {
->  	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
->  	struct ls_pcie *pcie = to_ls_pcie(pci);
-> @@ -132,8 +132,12 @@ static void ls_pcie_send_turnoff_msg(struct dw_pcie_rp *pp)
->  				 val, !(val & PF_MCR_PTOMR),
->  				 PCIE_PME_TO_L2_TIMEOUT_US/10,
->  				 PCIE_PME_TO_L2_TIMEOUT_US);
-> -	if (ret)
-> +	if (ret) {
->  		dev_err(pcie->pci->dev, "PME_Turn_off timeout\n");
-> +		return ret;
+> +	spin_lock_irqsave(&qrtr_smd_held_lock, flags);
+> +
+> +	held = devres_find(&rpdev->dev, qcom_smd_qrtr_held_release, NULL, NULL);
+> +	if (held)
+> +		skb = __skb_dequeue(held);
+> +	if (!skb)
+> +		dev_set_drvdata(&rpdev->dev, qdev);
+> +
+> +	spin_unlock_irqrestore(&qrtr_smd_held_lock, flags);
+> +
+> +	return skb;
+> +}
+
+[ ... ]
+
+> +static void qcom_smd_qrtr_post_held(struct rpmsg_device *rpdev,
+> +				    struct qrtr_smd_dev *qdev,
+> +				    unsigned int *posted, unsigned int *dropped,
+> +				    int *last_err)
+> +{
+> +	struct sk_buff *skb;
+> +	int tries, rc;
+> +
+> +	while ((skb = qcom_smd_qrtr_next_held(rpdev, qdev))) {
+> +		for (tries = 1; ; tries++) {
+> +			rc = qrtr_endpoint_post(&qdev->ep, skb->data, skb->len);
+
+[Severity: Medium]
+Could this call trigger a lockdep "inconsistent lock state" report?
+
+Before this patch, SMD and GLINK called qrtr_endpoint_post() only from
+their hardirq handlers (qcom_smd_edge_intr(), qcom_glink_smem_intr(),
+qcom_glink_rpm_intr()). Here it runs in probe, in process context with
+interrupts enabled.
+
+If a held packet is a QRTR_TYPE_RESUME_TX and a tx flow already exists for
+its key, qrtr_tx_resume() takes the flow lock without disabling interrupts:
+
+net/qrtr/af_qrtr.c:qrtr_tx_resume() {
+    ...
+	flow = xa_load(&node->qrtr_tx_flow, key);
+	if (flow) {
+		spin_lock(&flow->resume_tx.lock);
+		flow->pending = 0;
+		spin_unlock(&flow->resume_tx.lock);
+    ...
+}
+
+Every flow waitqueue is initialized by the single init_waitqueue_head()
+call in qrtr_tx_wait(), so all flows share one lockdep class. The rx
+callbacks of other SMD/GLINK nodes take that class in hardirq context.
+This path would now take it with hardirqs on.
+
+The flow can already exist at this point:
+
+- qrtr_endpoint_register() schedules qrtr_hello_work() right away.
+- After the held HELLO and NEW_SERVER packets are posted,
+  qrtr_node_assign() makes the node reachable.
+- A local DATA send can then create a flow in qrtr_tx_wait() and set
+  confirm_rx.
+
+A RESUME_TX from the remote that arrives while this loop is still
+draining, for example during the msleep() retries, would be held and then
+posted from here.
+
+I could not find a real deadlock on the same lock instance. The node's own
+rx callback only holds packets while drvdata is NULL, so it never reaches
+qrtr_tx_resume() during this window. Lockdep would still disable itself
+after the report.
+
+qrtr-tun already has the same class mismatch, because
+qrtr_tun_write_iter() posts from process context. This patch makes it
+reachable with SMD/GLINK alone.
+
+> +			if (rc != -ENOMEM || tries == QRTR_SMD_POST_TRIES)
+> +				break;
+> +			msleep(QRTR_SMD_POST_RETRY_MS);
+> +		}
+
+[Severity: Medium]
+Is there anything that bounds how long this while loop runs?
+
+qcom_smd_qrtr_next_held() sets drvdata only when __skb_dequeue() returns
+NULL. Until then, qcom_smd_qrtr_callback() sees NULL drvdata, and
+qcom_smd_qrtr_hold() appends each new packet to the queue this loop is
+draining. QRTR_SMD_MAX_HELD limits the length of the queue, but not the
+number of iterations here.
+
+qrtr_endpoint_register() schedules qrtr_hello_work() with no delay, so the
+remote gets our HELLO near the start of the drain and can start normal
+traffic. That makes this comment less reliable for the whole drain:
+
+    Before it gets our HELLO the remote sends only a few packets
+
+One iteration is usually short. With -ENOMEM retries, though, a single
+packet can take up to 9 x msleep(10). A remote sending about 11 packets per
+second would then be enough to keep the queue from ever being empty.
+
+Probe holds the device lock the whole time, so unbind and rebind are
+blocked as well. Before this patch, probe always returned right after it
+registered the endpoint and set drvdata.
+
+> +
+> +		if (rc) {
+> +			*last_err = rc;
+> +			kfree_skb(skb);
+> +			(*dropped)++;
+> +		} else {
+> +			consume_skb(skb);
+> +			(*posted)++;
+> +		}
 > +	}
+> +}
 > +
-> +	return 0;
->  }
->  
->  static int ls_pcie_exit_from_l2(struct dw_pcie_rp *pp)
-> @@ -179,7 +183,7 @@ static int ls_pcie_host_init(struct dw_pcie_rp *pp)
->  	return 0;
->  }
->  
-> -static void scfg_pcie_send_turnoff_msg(struct regmap *scfg, u32 reg, u32 mask)
-> +static int scfg_pcie_send_turnoff_msg(struct regmap *scfg, u32 reg, u32 mask)
->  {
->  	/* Send PME_Turn_Off message */
->  	regmap_write_bits(scfg, reg, mask, mask);
-> @@ -195,14 +199,17 @@ static void scfg_pcie_send_turnoff_msg(struct regmap *scfg, u32 reg, u32 mask)
->  	 * to complete the PME_Turn_Off handshake.
->  	 */
->  	regmap_write_bits(scfg, reg, mask, 0);
+> +/* from smd to qrtr */
+> +static int qcom_smd_qrtr_callback(struct rpmsg_device *rpdev,
+> +				  void *data, int len, void *priv, u32 addr)
+> +{
+> +	struct qrtr_smd_dev *qdev = dev_get_drvdata(&rpdev->dev);
 > +
-> +	return 0;
->  }
->  
-> -static void ls1021a_pcie_send_turnoff_msg(struct dw_pcie_rp *pp)
-> +static int ls1021a_pcie_send_turnoff_msg(struct dw_pcie_rp *pp)
->  {
->  	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
->  	struct ls_pcie *pcie = to_ls_pcie(pci);
->  
-> -	scfg_pcie_send_turnoff_msg(pcie->scfg, SCFG_PEXPMWRCR(pcie->index), PMXMTTURNOFF);
-> +	return scfg_pcie_send_turnoff_msg(pcie->scfg, SCFG_PEXPMWRCR(pcie->index),
-> +					  PMXMTTURNOFF);
->  }
->  
->  static int scfg_pcie_exit_from_l2(struct regmap *scfg, u32 reg, u32 mask)
-> @@ -222,12 +229,13 @@ static int ls1021a_pcie_exit_from_l2(struct dw_pcie_rp *pp)
->  	return scfg_pcie_exit_from_l2(pcie->scfg, SCFG_PEXSFTRSTCR, PEXSR(pcie->index));
->  }
->  
-> -static void ls1043a_pcie_send_turnoff_msg(struct dw_pcie_rp *pp)
-> +static int ls1043a_pcie_send_turnoff_msg(struct dw_pcie_rp *pp)
->  {
->  	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
->  	struct ls_pcie *pcie = to_ls_pcie(pci);
->  
-> -	scfg_pcie_send_turnoff_msg(pcie->scfg, SCFG_PEXPMECR, PEXPME(pcie->index));
-> +	return scfg_pcie_send_turnoff_msg(pcie->scfg, SCFG_PEXPMECR,
-> +					  PEXPME(pcie->index));
->  }
->  
->  static int ls1043a_pcie_exit_from_l2(struct dw_pcie_rp *pp)
-> diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
-> index f531c5b51b3c..eb11556aca72 100644
-> --- a/drivers/pci/controller/dwc/pcie-designware-host.c
-> +++ b/drivers/pci/controller/dwc/pcie-designware-host.c
-> @@ -1249,7 +1249,9 @@ int dw_pcie_suspend_noirq(struct dw_pcie *pci)
->  		return 0;
->  
->  	if (pci->pp.ops->pme_turn_off) {
-> -		pci->pp.ops->pme_turn_off(&pci->pp);
-> +		ret = pci->pp.ops->pme_turn_off(&pci->pp);
-> +		if (ret)
-> +			return ret;
->  	} else {
->  		ret = dw_pcie_pme_turn_off(pci);
->  		if (ret)
-> diff --git a/drivers/pci/controller/dwc/pcie-designware.h b/drivers/pci/controller/dwc/pcie-designware.h
-> index 0ece9c433229..9836ea9127bd 100644
-> --- a/drivers/pci/controller/dwc/pcie-designware.h
-> +++ b/drivers/pci/controller/dwc/pcie-designware.h
-> @@ -440,7 +440,7 @@ struct dw_pcie_host_ops {
->  	void (*deinit)(struct dw_pcie_rp *pp);
->  	void (*post_init)(struct dw_pcie_rp *pp);
->  	int (*msi_init)(struct dw_pcie_rp *pp);
-> -	void (*pme_turn_off)(struct dw_pcie_rp *pp);
-> +	int (*pme_turn_off)(struct dw_pcie_rp *pp);
->  };
->  
->  struct dw_pcie_rp {
-> diff --git a/drivers/pci/controller/dwc/pcie-dw-rockchip.c b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-> index 525a26ee1d07..ea7ef0be1214 100644
-> --- a/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-> +++ b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-> @@ -464,7 +464,7 @@ static void rockchip_pcie_host_post_init(struct dw_pcie_rp *pp)
->  	pp->bridge->broken_l1ss_resume = true;
->  }
->  
-> -static void rockchip_pcie_pme_turn_off(struct dw_pcie_rp *pp)
-> +static int rockchip_pcie_pme_turn_off(struct dw_pcie_rp *pp)
->  {
->  	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
->  	struct rockchip_pcie *rockchip = to_rockchip_pcie(pci);
-> @@ -478,18 +478,16 @@ static void rockchip_pcie_pme_turn_off(struct dw_pcie_rp *pp)
->  				 status, !(status & BIT(4)), PCIE_PME_TO_L2_TIMEOUT_US / 10,
->  				 PCIE_PME_TO_L2_TIMEOUT_US);
->  	if (ret) {
-> -		dev_warn(dev, "Failed to send PME_Turn_Off\n");
-> -		return;
-> +		dev_err(dev, "Failed to send PME_Turn_Off\n");
-> +		return ret;
->  	}
->  
->  	/* 2. Wait for PME_TO_Ack, bit 9 will be set once received */
->  	ret = readl_poll_timeout(rockchip->apb_base + PCIE_CLIENT_INTR_STATUS_MSG_RX,
->  				 status, status & BIT(9), PCIE_PME_TO_L2_TIMEOUT_US / 10,
->  				 PCIE_PME_TO_L2_TIMEOUT_US);
-> -	if (ret) {
-> +	if (ret)
->  		dev_warn(dev, "Failed to receive PME_TO_Ack\n");
-> -		return;
-> -	}
->  
->  	/* 3. Clear PME_TO_Ack and Wait for ready to enter L23 message */
->  	rockchip_pcie_writel_apb(rockchip, PME_TO_ACK, PCIE_CLIENT_INTR_STATUS_MSG_RX);
-> @@ -497,8 +495,12 @@ static void rockchip_pcie_pme_turn_off(struct dw_pcie_rp *pp)
->  				 status, status & PME_READY_ENTER_L23,
->  				 PCIE_PME_TO_L2_TIMEOUT_US / 10,
->  				 PCIE_PME_TO_L2_TIMEOUT_US);
-> -	if (ret)
-> +	if (ret) {
->  		dev_err(dev, "Failed to get ready to enter L23 message\n");
-> +		ret = 0;
-> +	}
+> +	if (!qdev)
+> +		return qcom_smd_qrtr_hold(rpdev, data, len);
 > +
-> +	return ret;
->  }
->  
->  static const struct dw_pcie_host_ops rockchip_pcie_host_ops = {
-> diff --git a/drivers/pci/controller/dwc/pcie-eswin.c b/drivers/pci/controller/dwc/pcie-eswin.c
-> index 5639666d5148..ed498601312f 100644
-> --- a/drivers/pci/controller/dwc/pcie-eswin.c
-> +++ b/drivers/pci/controller/dwc/pcie-eswin.c
-> @@ -269,7 +269,7 @@ static void eswin_pcie_host_deinit(struct dw_pcie_rp *pp)
->  	clk_bulk_disable_unprepare(pcie->num_clks, pcie->clks);
->  }
->  
-> -static void eswin_pcie_pme_turn_off(struct dw_pcie_rp *pp)
-> +static int eswin_pcie_pme_turn_off(struct dw_pcie_rp *pp)
->  {
->  	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
->  	struct eswin_pcie *pcie = to_eswin_pcie(pci);
-> @@ -281,6 +281,8 @@ static void eswin_pcie_pme_turn_off(struct dw_pcie_rp *pp)
->  	 * the skip_l23_ready has been set.
->  	 */
->  	pp->skip_l23_ready = pcie->data->skip_l23;
-> +
-> +	return 0;
->  }
->  
->  static const struct dw_pcie_host_ops eswin_pcie_host_ops = {
-> diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc/pcie-qcom.c
-> index eba1b2cb30f0..9548c6568c82 100644
-> --- a/drivers/pci/controller/dwc/pcie-qcom.c
-> +++ b/drivers/pci/controller/dwc/pcie-qcom.c
-> @@ -1594,11 +1594,13 @@ static void qcom_pcie_host_post_init(struct dw_pcie_rp *pp)
->  		pcie->cfg->ops->host_post_init(pcie);
->  }
->  
-> -static void qcom_pcie_host_pme_turn_off(struct dw_pcie_rp *pp)
-> +static int qcom_pcie_host_pme_turn_off(struct dw_pcie_rp *pp)
->  {
->  	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
->  
->  	writel(ELBI_SYS_CTRL_PME_TURNOFF_MSG, pci->elbi_base + ELBI_SYS_CTRL);
-> +
-> +	return 0;
->  }
->  
->  static const struct dw_pcie_host_ops qcom_pcie_dw_ops = {
-> diff --git a/drivers/pci/controller/dwc/pcie-ultrarisc.c b/drivers/pci/controller/dwc/pcie-ultrarisc.c
-> index ee844ff7ed55..493b6c68b42f 100644
-> --- a/drivers/pci/controller/dwc/pcie-ultrarisc.c
-> +++ b/drivers/pci/controller/dwc/pcie-ultrarisc.c
-> @@ -77,12 +77,13 @@ static int ultrarisc_pcie_host_init(struct dw_pcie_rp *pp)
->  	return 0;
->  }
->  
-> -static void ultrarisc_pcie_pme_turn_off(struct dw_pcie_rp *pp)
-> +static int ultrarisc_pcie_pme_turn_off(struct dw_pcie_rp *pp)
->  {
->  	/*
->  	 * DP1000 does not support sending PME_Turn_Off from the RC.
->  	 * Keep this callback empty to skip the generic MSG TLP path.
->  	 */
-> +	return 0;
->  }
->  
->  static const struct dw_pcie_host_ops ultrarisc_pcie_host_ops = {
-> -- 
-> 2.25.1
-> 
+> +	return qcom_smd_qrtr_post(qdev, data, len);
+> +}
+
+[Severity: High]
+This isn't a bug introduced by this patch, but the new hold/publish scheme
+serializes drvdata against this callback only on the probe side. Remove
+still does this:
+
+net/qrtr/smd.c:qcom_smd_qrtr_remove() {
+	struct qrtr_smd_dev *qdev = dev_get_drvdata(&rpdev->dev);
+
+	qrtr_endpoint_unregister(&qdev->ep);
+
+	dev_set_drvdata(&rpdev->dev, NULL);
+}
+
+rpmsg_dev_remove() destroys the endpoint only after remove() returns:
+
+drivers/rpmsg/rpmsg_core.c:rpmsg_dev_remove() {
+    ...
+	if (rpdrv->remove)
+		rpdrv->remove(rpdev);
+
+	if (rpdev->ept)
+		rpmsg_destroy_ept(rpdev->ept);
+}
+
+So the rx callback stays live for the whole of remove(). Suppose a packet
+arrives between qrtr_endpoint_unregister() and dev_set_drvdata(NULL). This
+callback then reads non-NULL drvdata without a lock and goes straight to
+qcom_smd_qrtr_post().
+
+qrtr_endpoint_unregister() ends with:
+
+	qrtr_node_release(node);
+	ep->node = NULL;
+
+Can qrtr_endpoint_post() then use a freed qrtr_node in hardirq context? It
+might also pass a NULL node to qrtr_node_assign(), which inserts NULL into
+qrtr_nodes and then dereferences node->nid.
+
+The cover notes mention this ordering problem in qcom_smd_qrtr_remove()
+and say a separate fix will follow.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261206002248.1636316-1-gabin278%40gmail.com
