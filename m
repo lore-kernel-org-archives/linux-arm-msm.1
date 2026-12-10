@@ -1,79 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796871189;
-	b=CzBHkmD/Ws2SaM+LFTsCQKrP/OR8siLdBqg3rl60ICSkEZJpeCescYCvjyxroWDkWmUo
-	 iu//FK+dEU5y1Hdr4+lSEtwd1MGyjJbI8inFW0R8djry6smQWivBdJP27hqtw3NQH7Q7+
-	 Z9nCHmKdK28SZ+TOpWFpNXC21NUBvsQ+/JrWxNYk8a9O58RPDb7L+WY+LpjCgCBWb4XnY
-	 WvyBa+YGZAqIqI0kHXtrrMHcMee3rbpNnmBoU+hkHN3jZ7iFlmj6rzzX4nQ/RBPkR+BH5
-	 v/S99tHOIYWssUGo1p0sKL6OGxrDQTEFcf3xQ9rZt4fDekBiPrgPojxFCd1lm4pVzWQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796871189;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HJaLfajozIZsvrZlW8dpKjmHki5kO+BOTAgES+brb6k=;
-	b=m0tlzyDcMkI2WHs6TIpePhIo3GM6JLKQlY27C+XkkFLfLzPC/ePOmQJEUd7dwJw244RU
-	 Z8q20+TLNvbpJH4cLag37mCaXS9PgF2BiYq9up0oK1Pc3Sid+vT1QhDUUPgfeGJJzxKRv
-	 qEVx5ocYM69rX4lheo+u0fC6y58fB4ddsQoGT+eKwlT4oFyGaAReLFPA1LohldphB9mcT
-	 oHdRBZdoYLBcxas37g3s56xrbTw9qWUovNjffHSsw6HvU+S0+BFS5mFpS0KXs1TZgH/H/
-	 bXkrJisBHTgJODkYdEIC5+yQT+jckVh5sRSnGG7PlQDrg0NWl2RplbjEk9q0uTrvR9Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOKTs52h;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50080606A329;
-	Thu, 10 Dec 2026 02:53:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOKTs52h
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796871188;
-	b=fMUaK2NeD4REwhHnv1gVTpR1efvzZvK+3euHEvWmwPcq+v3Vf7o9KuMuonImIAHlwam1
-	 bwZpLYBMZuZeaGEC9Oi7efJfs5Lc5f6a6cs84gIHR0CmtC9RaPidL9n+nW1CQmQOQA3u8
-	 6SDCRPsAyDGHSiAVsELVAK3NMFnQX5SYRSOitMPlZPIulPVmxcajPxw7O2ej7p7v6zT0q
-	 YK735eAL1foslEpbySfiRqvVUm3Q4+OvTI1XAI47bA1wtpdmHBWIMngyi16BDRvvwrMge
-	 mBovOvNeRSES4bjGNcnX28vN/IB9gdQIFgm8Rub6E4S45wViaBpJzfIrSZuCwk2Z6fg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796871188;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HJaLfajozIZsvrZlW8dpKjmHki5kO+BOTAgES+brb6k=;
-	b=EUbJFHjF5fLNVyrqYo6lCQKK7IYnaYxWisDHn1um2H1hucWFZnpm9DAE8NsfjcoEd7kc
-	 JEupIV1ezcK/ODVHxHmL/9t5CHAUoC8RJl36OHOWLXisJUgQKIQd3bed7ZfARtlBzoKdj
-	 Hu77U9kyg8RJZOddxxRensc+7duYbcZ6oGWXYU8itl+Bl3iVGJkpQ347+hSVJ8ibv5oKm
-	 kGe5gHm6kARmePI8hJ9Dx89QpRvyZ6ScEg1m0II//Qf9Yu5E/hugCcmitrt9/JBOlkQE6
-	 gWvPhqOuRwXi32ZbvJogf26vTaXgoW3faGElxoydWEfOj48B4j6jFAmaQ+dtDqWlk+A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796871410;
+	b=13377SUO/9teIFvT19xfuBykk0BC0P2NtpdKr6M83LK4L1UaeGalnN5as8tbVAGhgLtH
+	 u0wWYzVdE36mlwOP15hIbvzqb4HnjRK6BnCG5XLEa0YFH1h8f5kibYK7Hj4t8tY9Gfqlb
+	 6BlprQ0tR5FdqsgH9k+CTkx8enpT+pGa1YtqYkalLVsqOp5QJ+8nWQz1ugtL46MFsuDLx
+	 lCQGrLKajVCZzb+Ic7AhRPdUBn0P2Du5/r+rehH1rPzU1RRnWEwK3eKU42wSOMiSvs+gC
+	 J3yi0k4jJi/3tvGet6McsbOo9ZmGeVX8zfj9Va3luhQzsAWe6m9ZALoPYZlVmBTCtDg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796871410;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=SDb+k7B71FJUCw4kQRVDYfD863EF1n8sxNrr2PbcHp4=;
+	b=gAGusNvs/Nm/YeD/8+s0da8XyaLgabqPr+iXGVSpaNRcwzt/JJsvoa7StdM5E7wikg/V
+	 EB+c3Musg+M0j5yw/v0qKB9txkPxDb7hFob4b5Jn02SHOh8iR5zdFUo6AyPGxIr5tyXK7
+	 59DOliD7o4+vLKxwvCY0EfjmEGH7hzJvia+WEE1QLljiMqdKV9hfkX0MdZWBbU1A4x3/P
+	 btPOLEFrpAka8bb01MzwiFe24Cmb2goTfdkupV398LiCv52KpvydyyGd1c74ifoiEGBnO
+	 yJkojlJcj1PMKQGrdn2RxnX2aKIi7m6BRbuOZrnxxjuemyXuNgr4cKbR05boZ9ucPDg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QhWMEQNs;
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 669EC1F00936;
-	Thu, 10 Dec 2026 02:53:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796871188;
-	bh=HJaLfajozIZsvrZlW8dpKjmHki5kO+BOTAgES+brb6k=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=bOKTs52hcCd2tWM4o62JzZPlFB5m+wHENf8kOhvLyshvyGy1EXm9mg4L9u0zb/nkw
-	 gUDz4Wt1oaj6LFSoW6t0LLate8H/7aWdMGCozyAzjunt1u420IWinSmM1y0BV47VsF
-	 dMlrpgis0YF3cC4h9h4jzy2xgQx7npUMLVbIxVvMlCfoQP/XCJvlBo2YtHtMI0lvCI
-	 hNLzRTiDCN1X/Dg4A/B7g6wm0Bz37Gz1JmPyobnnmF9nce8u3nPsBvfDcN6IJePnU8
-	 inlhwOMCCVTMo7Ek2aZZuYf3juEq7YbsXSFTzQcT0nctJDMBdkh2iJSKh3OlBhhJIm
-	 6qpix91ZV5Lkg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E148151D34;
-	Thu, 10 Dec 2026 02:53:07 +0000 (UTC)
-From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
-Date: Thu, 10 Dec 2026 03:53:07 +0100
-Subject: [PATCH 1/2] dt-bindings: arm: qcom: Document Motorola Moto G5S
- (montana)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EB90606A329
+	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 02:56:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EB90606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QhWMEQNs
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e42d1a7eccso371262b3a.3
+        for <linux-arm-msm@vger.kernel.org>; Wed, 09 Dec 2026 18:56:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796871410; x=1797476210; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SDb+k7B71FJUCw4kQRVDYfD863EF1n8sxNrr2PbcHp4=;
+        b=QhWMEQNsdTCZPwNFW51peSM/vr0+JgE78JgTIfRMN7zy6yE3wCz/E1OWo0ZG2WWO95
+         2hicgnqoCVBm7gmikpaHez3oW4GpgFdzWDmz1jvXrnsuMg5jmuGkXF7UMk1DI9isnTKA
+         K08YnzTCchciMgH7aiezTdDXSn1WfcrrDR97kqEASKJjd+ZUe0izuFq/jCt94XF3mGtc
+         c1AIE/jSgOnIrnJ394H616+fQi55yNmM12YV3lmCmyT2ovaz+8AwEsY5FTFV203L0aNE
+         RHD9HwDt8oc96tbOOqTEVjkiin3sOdrCloEHyWwMjnlfTuK/vntW61whYCX8xc+I+o0L
+         hZsg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796871410; x=1797476210;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SDb+k7B71FJUCw4kQRVDYfD863EF1n8sxNrr2PbcHp4=;
+        b=lJNpjtZSAO3zfZm+u+04fMMcBeXCtyDl7uzSieTiuYuBVjaAGRo5hP2ZDtgHieFI1q
+         xoSrQFkh9xm2cLSOrEeYlTKOZjwbn2I8kVRm6yTaRUhHsL5fM/wNC4OZYYJXjLw2FEUC
+         IB+Y/VZpGOpDE6DvhItw1iTZzrFDKeM6zB7M87qTjb0cqREgkJiGLL4VztRL/t/CBN9+
+         cNROPKMX57M31lINHYmiw66g6XFKTnD37ySF5lDrC5JOey5yRTDK01aCgvK1MdT1vIP/
+         CSblRIf94VdM8syrB562y6J5mWRlgFP9MpogRn2XW8YsLVJx8KZUsZxyMQdyVneJrgbq
+         HNrQ==
+X-Forwarded-Encrypted: i=1; AL+hErH/yrJV7rmdW8CLwWfGjaC/BUY1dxuAejIb3ZpqbVmCKvgyTTU1Gl+BUudwn19/qWfCwTISNBvNOg9WBH7j@vger.kernel.org
+X-Gm-Message-State: AB4q+uHYDOmRRkyDLa2pi0dpz7MT4ySzErSOtA5vlX+1fm0dEemunRbz
+	PUvRjc8aCy8ST6aWOUszgof7QMM+ZpHFyjxKN9nep6P33cP40KlJZ7ZV
+X-Gm-Gg: AZFdTZcVVcdmgRoygKHQL738xvsYVsiKuKca8uTpi0ftIBQ7s8hY+GSFS4f7SvuJI+2
+	J30qjYKe4BSnPdD8gvcNmZpMzrzJwqu7/XJnucqrchna58XbEt4TX7ocHwsxq21L4fxURmAz7Ks
+	l8WIjGyvkoyi0SWj2JHU//lqMpgp0nAjXe/u6jjfkN8nVyJfMk7UgWsEc4ADTrsFXA5Ke0dXNPK
+	qZ87Qfs9m4btU5Y6EN1JiIGrDfXi4MPG35AkifSlcDoh84xeMoTKa2nTAqFw/YfMlIYNLErUo6d
+	1yY7LIhfsTIl1uuuHn85R0zEWhlHk7X2gsOShUSfjfqBZXwfJysJou9TJTV+a++47zpzhX5YMZa
+	ZX07ksZXiwY8CkJacgukfx7X58klrjOJKCfgBypNe6GiwyLZzJVNMwLEV1sm18TSkrcm3Uqzexs
+	Fs6mnl0EYn4KuyLpLFzXpyWqYxWzT82K7K4kbxLboMXQZ6iI30oWChYNmTiC2UaJTn0aI2zjgst
+	r/3AbwXsZcdBt30E/AjZVd4cUIIoRL5mVMJPmJgTBinaO6SBncVBIHN78prrxykvjFddTH83vDq
+	sFlOf5Pp94gwywDKDQvjH/FxcQEFsV0V
+X-Received: by 2002:a17:90b:3c05:b0:3b0:9e2c:9b55 with SMTP id 98e67ed59e1d1-3b87f9342f7mr5245261a91.2.1796871409791;
+        Wed, 09 Dec 2026 18:56:49 -0800 (PST)
+Received: from localhost.localdomain ([240e:36d:b0b:7850::a60])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89f5f2c04sm610627a91.0.2026.12.09.18.56.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 18:56:49 -0800 (PST)
+From: Jianfeng Liu <liujianfeng1994@gmail.com>
+To: linux-input@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org
+Cc: lujianhua000@gmail.com,
+	Jianfeng Liu <liujianfeng1994@gmail.com>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Alexey Charkov <alchark@flipper.net>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Fei Shao <fshao@chromium.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Kosina <jikos@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Matthias Kaehlcke <mka@chromium.org>,
+	Rob Herring <robh@kernel.org>,
+	Rudi Heitbaum <rudi@heitbaum.com>,
+	Svyatoslav Ryhel <clamor95@gmail.com>,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/4] HID: xiaomi-elish: support the detachable keyboard
+Date: Thu, 10 Dec 2026 10:56:08 +0800
+Message-ID: <20261210025628.3190701-1-liujianfeng1994@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,54 +115,63 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-b4-montana-dts-v1-1-8a6069e1070b@proton.me>
-References: <20261210-b4-montana-dts-v1-0-8a6069e1070b@proton.me>
-In-Reply-To: <20261210-b4-montana-dts-v1-0-8a6069e1070b@proton.me>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org, 
- devicetree@vger.kernel.org, Devon Openheim <devopenm@proton.me>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796871186; l=688;
- i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
- bh=yaYJ5OMhus9ccgUpwBlSzzDjKa445d+0XU07jogVWm8=;
- b=WvxgQqwnWqqZ4LCuG27IKuK6ClsyDtE2s6Bw3jNuGnFFdCzBr2y71hkoOq/R/AXMn/LKHoBQI
- 652D02LlPelB790GPSNAhvg5ahEVLrsbO+yJ0LV7AR3ds5ueKZg3mqq
-X-Developer-Key: i=devopenm@proton.me; a=ed25519;
- pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
-X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
- auth_id=1792
-X-Original-From: Devon Openheim <devopenm@proton.me>
-Reply-To: devopenm@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Devon Openheim <devopenm@proton.me>
+The Xiaomi Mi Pad 5 Pro keyboard cover connects through a pogo
+connector to a board-level USB MCU, 3206:3ffc. The MCU stays
+enumerated when the cover is removed, so a normal HID bind publishes
+a keyboard that is not there and the desktop hides its on-screen
+keyboard.
 
-Add the motorola,montana compatible for the Motorola Moto G5S,
-based on the MSM8937 SoC.
+Power the MCU with onboard_usb_dev, then let a HID driver own the
+four physical interfaces and publish native HID children only while
+the cover is connected. Mouse and multitouch collections stay in the
+descriptor. Detach waits for two valid replies a debounce interval
+apart. Autosuspend is refused: runtime resume has been observed to
+leave the MCU reporting a persistent TRX fault.
 
-Signed-off-by: Devon Openheim <devopenm@proton.me>
+The USB binding describes the MCU supplies, the default pin state
+and the optional notification interrupt. The board device tree
+enables the USB 2.0 host and describes the shared GPIO127 supplies,
+the GPIO155 pull-up and the GPIO83 interrupt.
+
+On a Xiaomi Mi Pad 5 Pro running a 7.3 kernel, input appears only
+while the cover is attached, the on-screen keyboard returns after
+removal, and holding Shift across removal does not leave the modifier
+stuck. System suspend of the MCU was not tested.
+
+OpenAI Codex helped draft the commit messages, the HID driver, the
+onboard USB device match, the MCU binding and the board DTS. The HID
+work used USB reports captured from the MCU. The binding example was
+checked with dt-schema.
+
+
+Jianfeng Liu (4):
+  dt-bindings: usb: describe the Xiaomi Elish keyboard MCU
+  usb: misc: onboard_usb_dev: Add Xiaomi Elish keyboard MCU support
+  HID: add support for the Xiaomi Elish detachable keyboard
+  arm64: dts: qcom: sm8250-elish: describe the board keyboard MCU
+
+ .../usb/xiaomi,elish-keyboard-mcu.yaml        |  69 +++
+ MAINTAINERS                                   |   8 +
+ .../dts/qcom/sm8250-xiaomi-elish-common.dtsi  |  69 +++
+ drivers/hid/Kconfig                           |  12 +
+ drivers/hid/Makefile                          |   1 +
+ drivers/hid/hid-ids.h                         |   3 +
+ drivers/hid/hid-quirks.c                      |   3 +
+ drivers/hid/hid-xiaomi-elish.c                | 564 ++++++++++++++++++
+ drivers/hid/hid-xiaomi-elish.h                | 104 ++++
+ drivers/usb/misc/onboard_usb_dev.c            |   2 +
+ drivers/usb/misc/onboard_usb_dev.h            |   6 +
+ 11 files changed, 841 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/usb/xiaomi,elish-keyboard-mcu.yaml
+ create mode 100644 drivers/hid/hid-xiaomi-elish.c
+ create mode 100644 drivers/hid/hid-xiaomi-elish.h
+
 ---
- Documentation/devicetree/bindings/arm/qcom.yaml | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
-index 121ca557c..d4d56e5a3 100644
---- a/Documentation/devicetree/bindings/arm/qcom.yaml
-+++ b/Documentation/devicetree/bindings/arm/qcom.yaml
-@@ -295,6 +295,7 @@ properties:
- 
-       - items:
-           - enum:
-+              - motorola,montana
-               - xiaomi,land
-           - const: qcom,msm8937
- 
+base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
+branch: elish-keyboard-20261207
 
 -- 
-2.56.1
-
+2.47.3
 
