@@ -1,56 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918862;
-	b=iJS/pw/E40LapHB3RO1WedslHZUp+1+GxZmPi/vADRR5arpCfwSAgGrfhMc8U+rYhQjN
-	 YauoVmJqfbNR+kkotv/U0Hunggs/islU3wwi+lGdbf/wLlpFKMsCxWnFNfej55/0oezMi
-	 QGViH5VCeugAgBftdBSasaoQ6KFe/EhqxctcZ9xLAe7MblYPhjfqZYhHmfnw8CvSQWkLE
-	 NQR2ZJeKJXP2nNf1+sa98ZG/6p2luawDd9wH1PTMrVBwjiDkC6ii5oBhuLTwluVcjRGUK
-	 NS1Ju8WWV7fBnZxPR8CLy+K6OudLTRylwHjFENvK3OAb9VM28omyUR4C1VSbC2Ztk4g==
+	t=1796919303;
+	b=KP7zlzj03+vFzCLtyoilB9t3pKniPtmoip5d+uNWjk0PS6Rykek2tdKawiQAyJp+Ao/+
+	 /nZm8/F8oxnybaMPDXMSAkBm9z7eayUIwheeGa7ERZHFhYT648qlHCyeChvdL8jiLD1Rr
+	 6rf+TDRNtMVEN7xaj6eJMjOI/kIWSQcHnXbCYV9X+m/e/E2Ea9FtR1HPHjcpmcvqBTMkG
+	 49yHHJV9W94LLwF9ihuzGJgiSrFuhlOzLCUojCgTG/1ZZuM2a0R4oM8MWrERBilR2VYma
+	 jvHH0TqoxmZFrmZDKjH5DlGRX7T1psvFAJigk1F8duIaN1A/kCP9rvkgHDxuxXnkcDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918862;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=9rc0ME9cDFqbL3sRww4Fk7YppNEN2igrjoA6Z1Vzlvk=;
-	b=seR9UoVscaBQ5beMpbif5rPlRtw7UJqqhepERSJQb3xbj1KwxX8dsFbhWGW/rARv6wRI
-	 3gExqD88ZmVVivrFNrf6hfQK8KHo5bixiOZNjAEqB62D+AKFlPucZZWLGLwIt2lHOWJsi
-	 Ozw7qp5u0Ls/abazZpIlJOqBfycOwmAurAhGUZ9YTiQsmdEAtFST+YgvFaqDAKSgCfLND
-	 501YrSq3l3EtBSrQiyQOBSIUV0bBpCX2loB/KqoA+31MXYMIqYn9eRAYLhAltzsT3TWh1
-	 rh6CBpvJdapXnj7o/EUD429z/a9h5cxH/NUgwHPRrSuH0kIIAg0rOb67bd3wu/DUuew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919303;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=aF1J48m/wBP8hLbdOLbax2U+NQO7KNF/DDKxwyjUZKE=;
+	b=UMVm/LKn2pHqQx7nFslsVYEnv4wD8GJo3QzWKN2BwKMjoe9JXnUL9fmNfyK8AOq9XwT9
+	 K5PZyv6DXg9B1blJlbw2wNJXekk8t3swZO2cKbSIJfVGWZ+XY9bwHMKEZaFdb/4J1UAlD
+	 sltfRZQ7kIiK5uUUdeuzENl2O6lPnF7/rGCgOYHv583OThPVgXoGkLIIkKK9/Zpeg8Imx
+	 N12viEGTry+Gq7LI8b4J070mkOMw9dA/1d4Hx/BEeIiD2h9dLlLUwVkVyUmOJWaMkXZyh
+	 gk8l/vJvVCoXq+8cZm/xNblWbi7+uCfs+IPzi8fnx/5fVFAa2RHioxKtzH5BNEDV4rA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=XgGunPTR;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=arduino.cc;
+	spf=pass smtp.mailfrom=arduino.cc;
+	dkim=pass header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=cBwFLxTX;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2F59606A325;
-	Thu, 10 Dec 2026 16:07:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2F59606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6B7D606A325
+	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 16:15:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6B7D606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arduino.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arduino.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=XgGunPTR
-Received: from [IPV6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9] (unknown [IPv6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 2A18B53403FF;
-	Thu, 10 Dec 2026 17:07:39 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1796918859;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=9rc0ME9cDFqbL3sRww4Fk7YppNEN2igrjoA6Z1Vzlvk=;
-	b=XgGunPTRzwDZbW0CbwbFkWSEwqmkqf7GpUNy+VB5bs2m1plsiEH/Z3DNMqISZONCWKCcp5
-	0+KtcfilzEI2ufvIUyiLlRslM6jqpxKrJOdSO24o/gpBocao2vvuf6GwMT9PG6JhLujhyO
-	DQZMKmMhPtyTmDynWZoMDxeH6rPGEhc=
-Message-ID: <f6207128-6cfe-464d-a2d5-5af42ad24e3f@ixit.cz>
-Date: Thu, 10 Dec 2026 17:07:38 +0100
+	dkim=pass (1024-bit key) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=cBwFLxTX
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc1c8e8e73so5395245e9.1
+        for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 08:15:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=arduino.cc; s=google; t=1796919301; x=1797524101; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aF1J48m/wBP8hLbdOLbax2U+NQO7KNF/DDKxwyjUZKE=;
+        b=cBwFLxTXE1CjyYLL4SkyNGF1koIASO2sb+GWQN8SSf2V1VYltqZ2YDu4XgB0fdJNik
+         bLmE4EtGgnaKQ3XElaVx7N3OJzXnkhMplSU6CSMv0jhXo462ljuLDlH4ybnzUtcICUMP
+         XuOmhLWIcJA2pCE3S/KRbgBtPwc5mVQKyq0bU=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796919301; x=1797524101;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aF1J48m/wBP8hLbdOLbax2U+NQO7KNF/DDKxwyjUZKE=;
+        b=hMlSDG1BfFFkga0i9s+fCDCQ/elwyYicq5yWTKpF+nkeRKliV/8p/fvkMTw4mrtt+T
+         Fl/JckGQ1vtzwfgFwJgvxet6ZyVd7/Vr/YC4Wo/jakFfisjAdQc/uNgJQZ5NrCj2Pjus
+         WjLknWIi7RF+kCF9yN4kqsIqdgtL6DSUuaNFFtweSuiAuUjaU1di3ettKsf7XoSYhYU/
+         VHCwLHtkjvW0ilcFI38y+TdOwpz+hFTClD9svQNagx8rzx3Mvv9rJJ6kojoxuVvHJ27s
+         SxYSrBa5/QCTRUgmGcFQX0THUmRwka89sRrwk2hyP2YtUkf5f4+O8M4WSHVX60pbd14K
+         xP1A==
+X-Forwarded-Encrypted: i=1; AL+hErHpz89NBcRgdAJWYr4b7eoZVLMr/x+yAcf5h5gjbcrhys50cw6UikfScwyxLbRXQ8HA4I+854CGQVBdAthO@vger.kernel.org
+X-Gm-Message-State: APuU4Z/lSJvcJd9q1WlW4q7lnbbEh7Sde+jJmJiaHNHFGCEBMNpC5Ug5
+	92S4n9FX+DFwDfCOWYYffivgasVmvyAZLQ62PVK7ehPRUUmbZKphs2IV5yUBRJeIcWwub+36/cR
+	lXCk4Osc=
+X-Gm-Gg: AZFdTZf21n3xJ967vxyi3EDonLWmr8lG+VGQdK+ljbarVTrFNOSW1k5UGvFCmaHwPft
+	O1Tzv4oil3putVyRAlqxrydmXDAHP9HOgvOnlX7NR5PdqIkL0Lke6jg0OVTAUOMB63fPZ/w1Lbg
+	N9ezcQ/uqtEiccxZnVPaz1778SN/9lJ2A8c7xrIlH8bA2RWGx1CdtHPGbmhpQnhmgM0YbY6RDMS
+	nIINu/IrH1tk0opzE3Wl4EZRqSNnOYPQFs/yRy1CZKcKeGt238vmyldAUwgWMEKjzHh6caBXXQl
+	i2HsVUZ2YJauzIoSukcUIirjKZ5+khc2dTXyy1m+3rlF60Lq2arHrkPu+9A2VA15/CjDZgkFPqA
+	pMXaahFM0eoJEUT4dO+V7lz1Qz0A+CWlmAQ0sxgshhPut+IVU5ValKL8CJrLYjF95g9sI/pjXOP
+	WvdjVSsfCaw1jxBs+jSN2AGBcRrr6picpH2w07SlJXKIRedKhjMeGkWzpCG5JO5gse9MIaS3xrb
+	yhUAstwywXV74pii9nAODGPC/rPGad/NnU+MLPIyV+b5ZwROx8M5Le1H8XMTuhsRX/qejo7vQqr
+	ibkDXrj/gHvO61meVyFjW29BQWsf2HWn2CJDiqUI+HAKmTyi1ATQZCzDNbYGLA==
+X-Received: by 2002:a05:600c:848c:b0:4bc:1347:f92d with SMTP id 5b1f17b1804b1-4bc1347fafemr91117085e9.8.1796919301129;
+        Thu, 10 Dec 2026 08:15:01 -0800 (PST)
+Received: from riccardo-work (public.toolboxoffice.it. [213.215.163.27])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1aadb107sm56246965e9.3.2026.12.10.08.14.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 08:15:00 -0800 (PST)
+From: Riccardo Mereu <r.mereu.kernel@arduino.cc>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Robert Foss <rfoss@kernel.org>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Xin Ji <xji@analogixsemi.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>
+Cc: Riccardo Mereu <r.mereu.kernel@arduino.cc>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Alexey Klimov <alexey.klimov@linaro.org>,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/3] arm64: qcom: Arduino UNO Q: DisplayPort audio playback
+Date: Thu, 10 Dec 2026 17:14:54 +0100
+Message-ID: <20261210161459.642000-1-r.mereu.kernel@arduino.cc>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,152 +119,69 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] dt-bindings: arm: qcom: Add Xiaomi Mi 8 family
- compatibles
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Kees Cook <kees@kernel.org>,
- Tony Luck <tony.luck@intel.com>, "Guilherme G. Piccoli"
- <gpiccoli@igalia.com>, linux-arm-msm@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- phone-devel@vger.kernel.org
-References: <20260915-dipper-v2-0-cbade54919ee@ixit.cz>
- <20260915-dipper-v2-1-cbade54919ee@ixit.cz>
- <20260917-heavenly-weasel-of-criticism-1add6b@quoll>
- <b324f0b8-0875-457f-936c-89b858d082fa@ixit.cz>
- <0fd3e0a5-33f7-4bc6-9146-dcaf035c3ef5@kernel.org>
- <222ff97d-2c06-4c84-8234-8495602abbcf@ixit.cz>
- <59ee0ea9-64ce-4cd5-8fc6-83557aaeaba2@oss.qualcomm.com>
- <e5349413-8d9e-4675-8932-d874937c1e53@ixit.cz>
- <cddfdf41-0590-48d6-b424-6e978b03e6da@oss.qualcomm.com>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <cddfdf41-0590-48d6-b424-6e978b03e6da@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-On 10/12/2026 16:37, Konrad Dybcio wrote:
-> On 12/9/26 10:53 PM, David Heidelberg wrote:
->> On 09/12/2026 15:13, Konrad Dybcio wrote:
->>> On 11/25/26 8:38 PM, David Heidelberg wrote:
->>>> On 18/09/2026 10:40, Krzysztof Kozlowski wrote:
->>>>> On 17/09/2026 12:25, David Heidelberg wrote:
->>>
->>> [...]
->>>
->>>> The change would be such as:
->>>>
->>>>          - description: Xiaomi Mi 8 family
->>>>            items:
->>>>              - enum:
->>>>                  - xiaomi,dipper
->>>>                  - xiaomi,equuleus
->>>>                  - xiaomi,ursa
->>>> -          - const: xiaomi,dipper-common
->>>> +          - const: xiaomi,mi8-family
->>>>              - const: qcom,sdm845
->>>>
->>>>
->>>> The files like (because the dipper doesn't imply shared base):
->>>>
->>>> -#include "sdm845-xiaomi-dipper-common.dtsi"
->>>> +#include "sdm845-xiaomi-mi8-common.dtsi"
->>>>
->>>> firmwares would be:
->>>>
->>>> -       firmware-name = "qcom/sdm845/Xiaomi/dipper/ipa_fws.mbn";
->>>> +       firmware-name = "qcom/sdm845/Xiaomi/mi8/ipa_fws.mbn";
->>>>
->>>> but for specific devices inside dipper/equuleus/ursa.
->>>>
->>>> Would be that reasonable from your POV?
->>>
->>> Why do you need to show this lineage in the compatible string in
->>> the first place?
->>
->> Heya,
->>
->> I would say for userspace, e.g. mostly the middle name (e.g. xiaomi,mi8-family) is here to relief userspace from listing 3 codenames for almost identical phones (maybe some fancy fine-tuning of haptics, firmwares interaction etc.)
-> 
-> But one of them has a 3D IR camera, and others don't
-> 
-> What if one of them has a different fancy-tune of haptics, firmware
-> interaction etc.?
+The Arduino UNO Q (QRB2210) drives DisplayPort over its USB-C port
+through an ANX7625 bridge. The bridge takes audio on an I2S input wired
+to the LPASS Secondary MI2S interface. This series adds DP audio
+playback on top of the sound card support for the board that is already
+in linux-next.
 
-Not saying impossible, it depends I guess. I'm fine with adding the middle 
-compatible only when explicitly needed for something.
+The ANX7625 has its I2S channel length fixed to 32 bits. The ASoC side
+of this (32-bit MI2S slots in the sm8250 machine driver, plus two
+fixes) was patches 1-3 of v1 and is now in linux-next. What is left:
 
-> 
-> I think it's a pointless exercise to be frank
-> 
->> The facts:
->> 1. all sdm845 using Android codenames (thus introduce one or two different doesn't make that much sense IMHO)
->> 2. I would prefer product market names (thou maybe for new generations of devices? but only when it will be enforced for the majority of devices)
-> 
-> I think codenames make more sense for the individual devices. As
-> stated above, I also think that the family codename is an
-> attractively-looking tech debt
-> 
-> i.e. I would just expect:
-> 
-> - enum:
->      - xiaomi,dipper
->      - xiaomi,equuleus
->      - xiaomi,ursa
-> - const: qcom,sdm845
+ - 1: the ANX7625 binding allows #sound-dai-cells.
+ - 2: the ANX7625 driver accepts a 32-bit sample width.
+ - 3: the board DT describes the DP audio path. An overlay that takes
+      the DSI output away from the ANX7625 (a DSI panel) must also
+      disable &dp_audio_link, otherwise the sound card waits for the
+      missing codec and does not register at all.
 
-I'm fine with that.
+Patch 3 needs patch 1 to pass dtbs_check, and patch 2 for the link to
+work at runtime. Patches 1-2 can go through drm-misc and patch 3
+through the qcom tree.
 
-So I would propose the main (shared) firmware folder would be Xiaomi/dipper in 
-that case as usual? I guess people would expect it's going to be.
+Tested on the Arduino UNO Q on next-20261127 (v1, same code):
 
-David>
-> Konrad
+ - The I2S bus captured with a logic analyser: S16_LE, S24_3LE and
+   S32_LE reach the bridge bit-exact, MSB aligned in the 32-bit slots,
+   with a 3.072 MHz bit clock. S32_LE keeps all 32 bits.
+ - S16_LE, S24_3LE and S32_LE at the same level on a DP monitor, left
+   and right correct, also through PipeWire, which now picks S32_LE.
+ - 20 stop/prepare cycles of an open stream, 44.1 kHz resampled by the
+   DSP, and DP and headphones playing at the same time.
+ - With the DP link disabled by an overlay, the card registers without
+   it and the analog paths still work.
+
+Changes in v2:
+- Dropped v1 patches 1-3, applied to the ASoC tree (for-7.5):
+  ead74c6ae651 ("ASoC: qcom: common: setup fe dais before be dais"),
+  48c6e14ddc33 ("ASoC: codecs: pm4125: add compander channels to the RX
+  channel table"), a31ce44872ab ("ASoC: qcom: sm8250: support 32-bit
+  MI2S slots").
+- Rebased on next-20261209; no code changes.
+- Added Konrad's Reviewed-by to the DT patch.
+- v1 went out with a confidentiality footer added by my mail server,
+  which made it unusable for some of you. Sorry about that; it is gone.
+- Link to v1: https://lore.kernel.org/r/20261201131212.161224-1-r.mereu.kernel@arduino.cc
+
+Riccardo Mereu (2):
+  dt-bindings: display: bridge: analogix,anx7625: add #sound-dai-cells
+  arm64: dts: qcom: qrb2210-arduino-imola: add DP audio playback
+
+Srinivas Kandagatla (1):
+  drm/bridge: anx7625: accept 32-bit I2S sample width
+
+ .../display/bridge/analogix,anx7625.yaml      |  4 ++
+ arch/arm64/boot/dts/qcom/Makefile             |  1 +
+ .../boot/dts/qcom/qrb2210-arduino-imola.dts   | 43 +++++++++++++++++++
+ drivers/gpu/drm/bridge/analogix/anx7625.c     |  1 +
+ 4 files changed, 49 insertions(+)
+
+
+base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
+prerequisite-patch-id: 0000000000000000000000000000000000000000
+-- 
+2.56.1
 
