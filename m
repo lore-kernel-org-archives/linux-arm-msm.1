@@ -1,47 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911741;
-	b=AA2+H1ZVwDe9cMb5YC6kRvc7OhS9E7iN+aze+ATrnvez0+0w9GGNw3r1mf6y4JialW2R
-	 L1NrwyWX+BfJ8tcAhEroww6mTPB3uANMTLEJ1uWPc39jcaVhR/ZZUrA0OTc2CxufMgCl6
-	 wBDLddSTbVwdrIaHPo5+oHlC1OQHrzQ/Shj3GCN7Y6haB+4mo7fNBigM7KCAf9vj6vPjv
-	 ac4oXcJ01fkIQsK9zD3HjsxR4gFfv1WbFNX9QT1PoGJUDOFfjiCzNi0aEJz6K28wcFQtK
-	 IKb4QSNe2zkmdGp7zp1RXeGxH+0hUtY22BxN/bLHWrgRRqoYODQkiWJqLekDmH8q7xg==
+	t=1796911952;
+	b=CS93inkAirn4LrGslXogdNczCvgZRGvNNg6ETMBw5oM5fsXtSK2SE6oK8Sw3f6gDTSPg
+	 EdnakyctmB0PKSV3pMbKT9pkQV//plXES3MbVc2UFsMf9pQH83XGqvpuiqieXiHnUSVxQ
+	 CqVAPlIcTiLQD8/RXGinRS8kmp5DmnWCQIhqnkhSopsCkrUAtNC4VDbCpXYx5S36I/H4e
+	 QgKrlRErYRvFbK7fd9+c/Ueubuc+h6NdRpEOWqRuLbPUI0F5D0Vy2VjqnrPNHHheWnvLC
+	 yGvRge9T4Z9mNQsoX1GQ30nZIB68ZfUpVhOuv9RuTLIueOXp5s/U6tCRXaa8vGwhKTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911741;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=BCdCNh6DACImuq7XesKKUQUp9/UpmwJM7OnJMlaV2l0=;
-	b=lm3lEiu/cNUU80lXhSOTla0Ge/5Q8FtbgKOQCMpyZBpjYH15C+WmGu7qOLWGmRYpWE/R
-	 UTFrjx16EVgzDcQF9h0paAN8B+dk1R2ZVnPTi6fld6NTTxOyzJMt8/BWSHRctZvgRswxV
-	 mvjT/1ecr2skG/0r3N+OiGHSO0Cqe5CKXv13oDEix7N3BtWXqlppvb4tNIlJzmF3RGH7j
-	 Pngb5wRzLygWxbEjR1s5JMFpqEw8m6GWUlCsx0ToTcT6b5iy+20FMh0K2Dwkenf5Xn16q
-	 +ldbFaYROESJjmVf8nMuO3TDTC9V++5cBGTCtlf0yw6qtrNIlJbSYKNO7xH1pg6c5jQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911952;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=giyKzZiU3StBkCSfL8a6Yu4gdjE/4Iyi7vQmiXJR5tA=;
+	b=k+qIv7LBvrmBgWgyPqSxJbbS5N9nCA/030L6m5fsDYrPKsA1sIq4+a6o4hsyRGD1m5FT
+	 pwJe37bp5xVdn9/DalJmCmZX7v2eHzXgZFKhfrUXR08B/cKAUdepHm9h8W8KU/RW72Ak6
+	 H3wg+6rIcb98A25yeANlNKqNEujYrHYHkzJcc5XLX95wm3XtpUeIBg+mGy0Ki89REJclM
+	 NYaUy7SLOWa2OxJ/8j2hhGlhfQGJafMyOWhEVMksNAYJkYTLeRl+ob2gtomu4Gdtla++2
+	 6qr/qlh/XTP0Bo0usqgG/s2aN28GrVkVKxukR8tjlKmQCQSDQxc3kL1dng4imRYN2ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MCTpPolJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=W99Z0msr;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19413606A327;
-	Thu, 10 Dec 2026 14:09:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08E09606A32D
+	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 14:12:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08E09606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MCTpPolJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C92811F00936;
-	Thu, 10 Dec 2026 14:08:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796911740;
-	bh=BCdCNh6DACImuq7XesKKUQUp9/UpmwJM7OnJMlaV2l0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=MCTpPolJQo6l4KaWc9zroI5hNi3zXCCG9pxN/ijCEjyV2nFPw63es/yiu36aT2Qql
-	 V5YSKQw8eBhv567pvbbvVaofXtBfu9LqauN+UpTyswrjCIizVxZ/95V2cEdM7B/AbV
-	 H40lUsoLr1TV8K4DUEwtbxBe5+43OoBTVLBU+Anq+nwi6R1zSg7mIaitkf6Xu0KmmM
-	 tfu3S3ZuWMDI7dQaEYkYiN6LxxJCeX4I+BtUXsHBKmLfgOJB8DsA50MwcXHck1IAjj
-	 m9ImxgKoD3lWZ0V46cy7742+qdEFMwqt6dvA4aU19qU6maRgC69E57yXklZEsIdeHc
-	 /g0Hhrv2by3BQ==
-Message-ID: <9769e77a-2d00-424c-a131-b1295dc31f37@kernel.org>
-Date: Thu, 10 Dec 2026 14:08:55 +0000
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=W99Z0msr
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so1783394c88.0
+        for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 06:12:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1796911950; x=1797516750; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=giyKzZiU3StBkCSfL8a6Yu4gdjE/4Iyi7vQmiXJR5tA=;
+        b=W99Z0msrYpOkDFeWGh9bxLWX5BvXV4oOvi/hUvxw1wvzj7fN79ZD/ivE0pVSVhyAC0
+         ESsSh6n5yH1yQ8iTi8BeIA9xKfa7fk8vQfZzIk6FaHykRX2X2EH4quHLyomIlVqLGKeY
+         5q4e1A8tTN2JMhFlzFR3vV58i9Zgt21vpti8d62gO2FFzsQCASIX7qM5ZYqqDX8xd+O8
+         jxrhWGQVlxilmnvXKSEahFrSNsLzvZffwpW5nP09aPRNfCyDr5lT5+IwnsrB3dW7x/y/
+         6vyO3JhitEEJ13gjWYMQVTkcNUzqc+Tc+ZTD3HR9gkJNi3XLiTFPGJ3YRCPgaAMZSj+B
+         NOlA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796911950; x=1797516750;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=giyKzZiU3StBkCSfL8a6Yu4gdjE/4Iyi7vQmiXJR5tA=;
+        b=RD+NKNlZJHCOJsdV26jpaqQPxxYkpLWS9/TRthW0gPN1U29pJRPGYnXrpf2kXMnxNC
+         yTokqgvMliPgTFU5KrtSJeNy0KPL1Ll6BuyWa9wfQc1kaD5WMPYI9tQ6Jq6Aewc/Vw0V
+         O0KY+Z7Ye7ePqczEbqKIjKbJweH528TT1b27r9hPCnKqX6SZaRsVgXdX08hhkqwcG/s3
+         Q6hjuNuKsuguOSaHpUhbEM3CBaAa+3ASK2Q6/P5kNvmINZ4Ir5Aebh9jJ7hFXHZVm7zk
+         w9CrAxbsv3x+DaJB+B7vWnNqQ23V14X7/epUtnzdMLJ3Fi3hp34de16Ntc+ec5BACDcX
+         iNMg==
+X-Forwarded-Encrypted: i=1; AL+hErEYjKKZ6pH9wcPW+Kqqspd2oG0Skm8GXXNForuymawFCXFf7bbRdsH4e77j4LpKbTUMad1ly6ZUdPomepFx@vger.kernel.org
+X-Gm-Message-State: APuU4Z9VHb+js2ROJSBvp4NLypReTB7S6uw1pYJNJgRyb4meemVbxqKJ
+	xZX2juqVb8okmqaUwIcapiDUutTiiU7bsFsjMaBwaQXW7k7q2OhtyPOPeSmJmcsspEYj6syXuyO
+	g7DO8s10=
+X-Gm-Gg: AZFdTZdNsZPmNy4HLA5zrl8LLUCDuZDac2ObNWb8s3LyRXBj38kqOKvI7WxWsP7Nvh3
+	BYQIrk4et4A8AtnH2aIkJagbnmj30oaTpH3+CVbMkaccpUQPu8BqyZoNG0ukaMGbN0iZnY/YylH
+	8t4v7C6/Th90o+Y1YdS0XaxJXPQg6MxwqH9ZnpEYOalLUS8zwbI5Aha0J/kXtJxXJa07t4NSdLx
+	llN+ucLXTsq4GORKpHRa6nYx+Grp69w3jBGPFRlbkrJjWJw0FB7DOp7sUuwnbA0s60ycFUzGt0W
+	aRxLr7JI2GvF1t0WG6DeSp83U1bdmK4MpDbICkLt06ToAcg/ed6JxMdpkSkfSuKFARzXzAxLPGB
+	5CLHpoahnUCMLgRf6pVG8THeLeF1pgEMQe6CD2CTosTYkF3OYSJPX7LOZdEHoGZCokC2mnzDwh9
+	zjL7J2JpMYwRi98f6s9VDpWyIp+5rADUuqv0vZB3L6vQ517D7kFXBMlP126Pom3fDpqKu77KLaK
+	67oaKvNdD67oAooAMp/+God2qLihzZq3H4emHGZZ82Xh6YfdDrDIpu4Q7SZVdHHMTk4wE1uWuLx
+	XcJyvPgwuFVlYDapx0DNL0Fc6N0QS3p7hP9/hBvhOecXEYsLsm96zBkmNNU1rM9F3VIGjr51y6C
+	+yoFiiqbQr5KVhRE3VCyNbbdjpOhTaqaQfUjx71ADJDzuc83k
+X-Received: by 2002:a05:7022:6191:b0:1b2:4da6:bccd with SMTP id a92af1059eb24-1b5fe8c61ccmr7564407c88.34.1796911949805;
+        Thu, 10 Dec 2026 06:12:29 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe66a2d8sm18626342c88.7.2026.12.10.06.12.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 06:12:29 -0800 (PST)
+Message-ID: <4e99b0c7-6725-4ab0-8785-a06ec939f16b@kernel.dk>
+Date: Thu, 10 Dec 2026 07:12:28 -0700
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -52,116 +95,55 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 04/10] media: qcom: cam-icc: add the Titan camera NoC
- driver
-To: Atanas Filipov <atanas.filipov@oss.qualcomm.com>,
- Georgi Djakov <djakov@kernel.org>, linux-pm@vger.kernel.org,
- linux-media@vger.kernel.org
-Cc: mchehab@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
- abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, loic.poulain@oss.qualcomm.com,
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Prashant Shrotriya <pshrotri@qti.qualcomm.com>,
- Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
- Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
-References: <20261204075339.4077387-1-atanas.filipov@oss.qualcomm.com>
- <20261204075339.4077387-5-atanas.filipov@oss.qualcomm.com>
- <bf1acd88-83bf-4c33-aa81-d38ac66285b8@kernel.org>
- <VhaApUrTce8IjChhMNRVhH2euM4RlULBcJDzeapZYpBbqGBMbQ9DNe38EDmmJZsiPXlPv18KtXaF9lCjxCFMtQ==@protonmail.internalid>
- <e91858b1-0282-4165-8f51-b9e9e60ba1a8@oss.qualcomm.com>
-From: Bryan O'Donoghue <bod@kernel.org>
-Content-Language: en-GB
-Autocrypt: addr=bod@kernel.org; keydata=
- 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
-In-Reply-To: <e91858b1-0282-4165-8f51-b9e9e60ba1a8@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH] net: qrtr: tun: honor IOCB_NOWAIT on read
+To: netdev-bot+sashiko@kernel.org
+Cc: mani@kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, willemb@google.com,
+ linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org
+References: <20261207-nowait-qrtr-v1-1-47f9704c33a2@kernel.dk>
+ <179690625141.3148.968764633799709319@kernel.org>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <179690625141.3148.968764633799709319@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 10/12/2026 13:33, Atanas Filipov wrote:
-> On 12/4/2026 2:25 PM, Georgi Djakov wrote:
->> Hi Atanas,
->>
->> On 12/4/26 9:53 AM, Atanas Filipov wrote:
->>> Add an interconnect provider for the Titan camera NoC. CAMSS blocks
->>> vote bandwidth on their camera NoC port to DDR and on the camera AHB
->>> path. The driver sets the camera NoC AXI and AHB clock rates from the
->>> aggregated votes, and the rail level through an OPP table.
->>>
->>> On every runtime resume the driver writes the static QoS settings and
->>> enables the camera NoC error interrupt.
->>>
->>> Signed-off-by: Atanas Filipov<atanas.filipov@oss.qualcomm.com>
->>> ---
->>>    drivers/media/platform/qcom/Kconfig           |   1 +
->>>    drivers/media/platform/qcom/Makefile          |   1 +
->>>    drivers/media/platform/qcom/cam-icc/Kconfig   |  14 +
->>>    drivers/media/platform/qcom/cam-icc/Makefile  |   4 +
->>>    .../platform/qcom/cam-icc/qcom-cam-icc-core.c | 670 ++++++++++++++++++
->>>    .../platform/qcom/cam-icc/qcom-cam-icc-core.h | 127 ++++
->>>    include/media/qcom-cam-icc.h                  |  26 +
->>>    7 files changed, 843 insertions(+)
->>>    create mode 100644 drivers/media/platform/qcom/cam-icc/Kconfig
->>>    create mode 100644 drivers/media/platform/qcom/cam-icc/Makefile
->>>    create mode 100644 drivers/media/platform/qcom/cam-icc/qcom-cam-icc-
->>> core.c
->>>    create mode 100644 drivers/media/platform/qcom/cam-icc/qcom-cam-icc-
->>> core.h
->>>    create mode 100644 include/media/qcom-cam-icc.h
->>>
->> This is an interconnect provider with bindings under bindings/
->> interconnect/, but
->> you put it in drivers/media/platform/qcom/, why? Maybe you should move
->> it to
->> drivers/interconnect/qcom/
->>
-> Agreed. v3 will move the driver to drivers/interconnect/qcom/, with one
-> data file per SoC.
+On 12/10/26 5:37 AM, netdev-bot+sashiko@kernel.org wrote:
+>> diff --git a/net/qrtr/tun.c b/net/qrtr/tun.c
+>> index 9726db31fc7ef..b4e3b1f824bd2 100644
+>> --- a/net/qrtr/tun.c
+>> +++ b/net/qrtr/tun.c
+>> @@ -43,6 +43,7 @@ static int qrtr_tun_open(struct inode *inode, struct file *filp)
+>>  	tun->ep.xmit = qrtr_tun_send;
+>>  
+>>  	filp->private_data = tun;
+>> +	filp->f_mode |= FMODE_NOWAIT;
+> 
+> [Severity: Medium]
+> 
+> FMODE_NOWAIT applies to the whole file, so it covers writes as well as
+> reads. Only the read path was changed to honour IOCB_NOWAIT. Can writes
+> now block while IOCB_NOWAIT is set?
+> 
+> qrtr_tun_write_iter() does not check IOCB_NOWAIT and always does a
+> GFP_KERNEL allocation:
+> 
+> net/qrtr/tun.c:qrtr_tun_write_iter() {
+>     ...
+> 	if (len > KMALLOC_MAX_SIZE)
+> 		return -ENOMEM;
+> 
+> 	kbuf = kzalloc(len, GFP_KERNEL);
+> 	if (!kbuf)
+> 		return -ENOMEM;
+>     ...
+> }
 
-BTW what's the test metric for this driver ? I'll be testing it so I'm 
-wondering what you're proposing a pass/fail criteria for it.
+No in-kernel path deals with the allocator side for nonblock/nowait.
+It is something on my radar to fix for later, but it's way beyond the
+scope of this simple fix and would require extensive surgery in many
+places to be fool proof on that side. So no it's fine as-is, with the
+patch supplied.
 
----
-bod
+-- 
+Jens Axboe
