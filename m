@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796924802;
-	b=Tz/P7F6wXx4bV+1s5dIZUu4QfyOfIXaGZjtNnz6WzDqxZvzv/1vGVlJKdulveoOJ+sO2
-	 YxOlmCzT+ZcrjdHR9pvPv+99G+UaEPi1Lpt/LckunI7RJnkpzVg6lp+CMSYFT4/AjRxTl
-	 lPgweF8lk9RDB8v1JxQWojapvsf7AXRkVyHpPSezt1ojybcXbQ6oHuE8rD+xncewIMIJT
-	 bo/5SXH/Wlimy1NVdMPDUUxynsz8sfOL8RdpDJSasI9+mnBNTKMylEUpKffvWvMKFj5ZG
-	 +QSCeheKcA+I0dVB41IRDlSCLs65blyaYjVPN6vZrmA0zikUFjmelMFaxCElkezro7w==
+	t=1796924811;
+	b=NnPKyqyXOPlmd+FV3ax+KgmSk/cRdnPDRuqStlJa/Su/KrBzDpFYA7nq7lU8dSsKKUeB
+	 h94M8QKCnjnhmDRPeK2wAPkaHYMv9oMjIG1XWCvTv038oVrDs3eM0ZaXyL9OP/esiT+ku
+	 H/lYlUkX5LjRH2+EpT0yQTXwO3eX2AUKAEo2sBOcJs7L48DP00z0SWScaWE978+NH3wNb
+	 WHCnkfFInakjjpzJrrvRX+tXgJOIyCWFAqf3BrofeARR0LrzRWNPvwM9vGKrtT+sWv+zA
+	 Ef42ZalfbHGCgCWY951BoVLwwJM3jSF6MziQCsWK5uwZCtE9JxYo4jbFiv1xaLW0pnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796924802;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796924811;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=XhECgiroD+sklHcfOZFngZXyyUkSXdqDrRNHNvZ4pQE=;
-	b=V9bgisljyYhf67EBo7IN8Yng7/WXKpiobNrEqjCfMCUWNYyCQ1vQofdboyxqJ3gPes39
-	 Tq72B+ZS6Qh4Yc8G8CwPjLw4jeHnv8DWubzK4iEeAw+LBouhW2hb0imAFGP3im8wYAVZ4
-	 45S2FJkwpP6PYV83a7bWmmJ7FXmYoB23ZO7XbwcFDmwmO3hJY5ARCC4yqJ/EDhOn7mijz
-	 e0gGqGthcjFkMZaV2om8/WQmbkvzvrl6JM/CIq7ckFz/ej3LZBOf45LobrMhHx6AXZ5/u
-	 H3SLaWY+GYXqMzfk5jh2+P++D0Yo5GymugEOSfI1PBRdceEJWnS4HIV0h0K0GjsZK5w==
+	bh=sC80EEqf4jlfHau6D5TZjY1RwQOjGOQ82t+vYkR+tj4=;
+	b=EhgQqqOksKyw+esp/2p3uKdEYpCE/TNVI2d2R0QcuXV+HrTUAOsmE0Ww/IErYEt5/Qbc
+	 mQT+z+ipYyirJhFc5NFtzsYLbrTzf3W1Lq7uKWe8S26QLpzrDT8ySou0Lo+2VkMXC5zoB
+	 IG5wfiYXIbZu8itBysSD9eo98WBWYUmG2RiD9/aPmEUe2D1AJgfZbk2f/KOwEggjh8C7Q
+	 zwIvu/0jQ+Zk/S1gCVaDPL6BxSWPjbm3IjJ//pvzt/8zfPkGBt/+E+tX7LqH1e3NGAvgQ
+	 cUCHtXrx9tpsVC1axOwAHu9vXcGwrG086QUWYzIoKLJ3OeZdxYxVfeJgctrPbkhPUTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MSVL6JQC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZzJLA1k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DD3F606A32E;
-	Thu, 10 Dec 2026 17:46:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1334606A33B;
+	Thu, 10 Dec 2026 17:46:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MSVL6JQC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 773AD1F0092B;
-	Thu, 10 Dec 2026 17:46:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZzJLA1k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 522BA1F00A04;
+	Thu, 10 Dec 2026 17:46:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796924802;
-	bh=XhECgiroD+sklHcfOZFngZXyyUkSXdqDrRNHNvZ4pQE=;
+	s=k20260515; t=1796924811;
+	bh=sC80EEqf4jlfHau6D5TZjY1RwQOjGOQ82t+vYkR+tj4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=MSVL6JQCZeNdT12NpDjMX9TouDMIlQ1fXdFlF+s3nftehKxV2w6ispkFCHbcGZ75I
-	 U3TbWSHv7kojxLHhxsG4qg8iEeWEJwqWwPMWg7+awmTCvZAXX1BLdoCjLAisF5M0b2
-	 ORwUXkXXOVaVkL3OqZPMKEzIdhQG4V0yL/mZj60h/i5ZejlfxnB9am5cghAkgU4day
-	 dezrfvPy2Fa8KTIWsxYbEC7kCJHjrPyudo8soP206TEuL+v1k+pi7tuQ6qnSEPBrCC
-	 LSbiZj9EIgBWlOTHb/60WT/gISF3/9v2tUNKf3Bz/Ee4Laan19jpPavxTTzQQ3tsK1
-	 kzln/AAAUoV6A==
+	b=JZzJLA1ki3UYS8wYU+XDqoujK6ZPUYnl9POW0Y1x3cPoa6+C9l3P1eFTmeioTJt3I
+	 TQICMe5pcmKTH0w+5113JqyQlohapAlMCxTEywhcEa6Zbwq19R2rvUhBhnndjq/yfj
+	 gNbBxYngpTQvNTNtssXIN2yEBCdz3i9mhgjgeLqsuZvNLEbs2ivQcfscU5RLyl+iaO
+	 j7RWOvDD/Yq8jolo/KUPLFRCkR+LKpLlRqEVAj7KUxvWNc+sSNBfCs+AJYF3NV7KLD
+	 KFM0LRu32AajxfdkZN7XcmefNoAW1gtsbOE3ckS17nl9mRAR6UGuK42qD2qmRD3EA9
+	 ezsaz0m2M3Hng==
 From: Konrad Dybcio <konradybcio@kernel.org>
-Date: Thu, 10 Dec 2026 18:45:18 +0100
-Subject: [PATCH v2 14/16] drm/msm/a6xx: Wire up IFPC on A615-family GPUs
+Date: Thu, 10 Dec 2026 18:45:20 +0100
+Subject: [PATCH RFT v2 16/16] drm/msm/a6xx: Wire up IFPC on A623
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-topic-a6xx_ifpc-v2-14-84b7f1c14eef@oss.qualcomm.com>
+Message-Id: <20261210-topic-a6xx_ifpc-v2-16-84b7f1c14eef@oss.qualcomm.com>
 References: <20261210-topic-a6xx_ifpc-v2-0-84b7f1c14eef@oss.qualcomm.com>
 In-Reply-To: <20261210-topic-a6xx_ifpc-v2-0-84b7f1c14eef@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -71,120 +71,50 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
  Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796924717; l=3784;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796924717; l=1408;
  i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
- bh=kVl3yMxGccy+0l/Gl5+4Fa1GlkiX1JtIUybW1x7Ilys=;
- b=qwQXC85iSO4MOiww97+VWgQqQvd+H2Crhb+lGx153eAmCtXkYDj17m9niyXsc14gX5SHFUY7V
- BKjhOtw3lV9AQ8C1nqHG85QytUQ5YzDShtUZp3YZ6avviBsMAdAps/M
+ bh=QxP1QL/XpdCNptD0GB4EpbfwoyXCRgbxeQwkN7BgSyo=;
+ b=RkYvng1j+u2gfTnkfv5MxeacpUKUNywYnr0dNAJkmd+gOlGQq+J6+LCR1x9uzTD6NEfN2ANuR
+ by9uZAlpL66BdVT3FDXhomlBraUk6WRLIH+EfmFKQi7MUMWSmqZZjUP
 X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
  pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
 
 From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-They reuse the existing tables, so just wire them up.
+A623 is a member of the A650 family (together with A620). Reuse the
+same IFPC tables to enable the feature on this SKU. KGSL doesn't do so,
+but that may change soon.
 
-Reviewed-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
+Keep this a separate commit in case we need to revert it.
+
 Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 ---
- drivers/gpu/drm/msm/adreno/a6xx_catalog.c | 24 ++++++++++++++++++++----
- 1 file changed, 20 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/msm/adreno/a6xx_catalog.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/msm/adreno/a6xx_catalog.c b/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
-index 2a09a8a8de2a..256eb5630804 100644
+index 3daef8483043..8f377f7911fa 100644
 --- a/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
 +++ b/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
-@@ -1015,7 +1015,8 @@ static const struct adreno_info a6xx_gpus[] = {
- 			[ADRENO_FW_GMU] = "a630_gmu.bin",
- 		},
- 		.gmem = SZ_512K,
--		.quirks = ADRENO_QUIRK_4GB_VA,
-+		.quirks = ADRENO_QUIRK_4GB_VA |
-+			  ADRENO_QUIRK_IFPC,
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
- 		.funcs = &a6xx_gpu_funcs,
- 		.zapfw = "a615_zap.mdt",
-@@ -1024,6 +1025,8 @@ static const struct adreno_info a6xx_gpus[] = {
- 			.protect = &a630_protect,
- 			.gmu_cgc_mode = 0x00000222,
- 			.prim_fifo_threshold = 0x0018000,
-+			.ifpc_reglist = &a630_ifpc_reglist,
-+			.pwrup_reglist = &a640_pwrup_reglist,
- 		},
- 		.speedbins = ADRENO_SPEEDBINS(
- 			/*
-@@ -1047,7 +1050,8 @@ static const struct adreno_info a6xx_gpus[] = {
+@@ -1216,7 +1216,8 @@ static const struct adreno_info a6xx_gpus[] = {
  		.gmem = SZ_512K,
  		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
  		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
--			  ADRENO_QUIRK_4GB_VA,
-+			  ADRENO_QUIRK_4GB_VA |
-+			  ADRENO_QUIRK_IFPC,
- 		.funcs = &a6xx_gpu_funcs,
- 		.zapfw = "a615_zap.mbn",
- 		.a6xx = &(const struct a6xx_info) {
-@@ -1055,6 +1059,8 @@ static const struct adreno_info a6xx_gpus[] = {
- 			.protect = &a630_protect,
- 			.gmu_cgc_mode = 0x00000222,
- 			.prim_fifo_threshold = 0x00180000,
-+			.ifpc_reglist = &a630_ifpc_reglist,
-+			.pwrup_reglist = &a640_pwrup_reglist,
- 		},
- 		.speedbins = ADRENO_SPEEDBINS(
- 			{ 0,   0 },
-@@ -1074,12 +1080,15 @@ static const struct adreno_info a6xx_gpus[] = {
- 		.gmem = SZ_512K,
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
- 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
--			  ADRENO_QUIRK_4GB_VA,
-+			  ADRENO_QUIRK_4GB_VA |
-+			  ADRENO_QUIRK_IFPC,
+-			ADRENO_QUIRK_HAS_HW_APRIV,
++			ADRENO_QUIRK_HAS_HW_APRIV |
++			ADRENO_QUIRK_IFPC,
  		.funcs = &a6xx_gpu_funcs,
  		.a6xx = &(const struct a6xx_info) {
- 			.protect = &a630_protect,
- 			.gmu_cgc_mode = 0x00000222,
- 			.prim_fifo_threshold = 0x00180000,
-+			.ifpc_reglist = &a630_ifpc_reglist,
-+			.pwrup_reglist = &a640_pwrup_reglist,
- 		},
- 		.speedbins = ADRENO_SPEEDBINS(
- 			{ 0,   0 },
-@@ -1105,6 +1114,8 @@ static const struct adreno_info a6xx_gpus[] = {
- 			.protect = &a630_protect,
- 			.gmu_cgc_mode = 0x00000222,
- 			.prim_fifo_threshold = 0x00018000,
-+			.ifpc_reglist = &a630_ifpc_reglist,
-+			.pwrup_reglist = &a640_pwrup_reglist,
- 		},
- 		.speedbins = ADRENO_SPEEDBINS(
- 			{ 0,   0 },
-@@ -1130,6 +1141,8 @@ static const struct adreno_info a6xx_gpus[] = {
- 			.protect = &a630_protect,
- 			.gmu_cgc_mode = 0x00000222,
- 			.prim_fifo_threshold = 0x00018000,
-+			.ifpc_reglist = &a630_ifpc_reglist,
-+			.pwrup_reglist = &a640_pwrup_reglist,
- 		},
- 		.speedbins = ADRENO_SPEEDBINS(
- 			{ 0,   0 },
-@@ -1146,7 +1159,8 @@ static const struct adreno_info a6xx_gpus[] = {
- 		},
- 		.gmem = SZ_512K,
- 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
--			  ADRENO_QUIRK_4GB_VA,
-+			  ADRENO_QUIRK_4GB_VA |
-+			  ADRENO_QUIRK_IFPC,
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
- 		.funcs = &a6xx_gpu_funcs,
- 		.zapfw = "a615_zap.mdt",
-@@ -1155,6 +1169,8 @@ static const struct adreno_info a6xx_gpus[] = {
- 			.protect = &a630_protect,
- 			.gmu_cgc_mode = 0x00000222,
- 			.prim_fifo_threshold = 0x00018000,
-+			.ifpc_reglist = &a630_ifpc_reglist,
-+			.pwrup_reglist = &a640_pwrup_reglist,
- 		},
- 		.speedbins = ADRENO_SPEEDBINS(
- 			{ 0,   0 },
+ 			.hwcg = a690_hwcg,
+@@ -1224,6 +1225,8 @@ static const struct adreno_info a6xx_gpus[] = {
+ 			.gbif_cx = a640_gbif,
+ 			.gmu_cgc_mode = 0x00020200,
+ 			.prim_fifo_threshold = 0x00010000,
++			.ifpc_reglist = &a650_ifpc_reglist,
++			.pwrup_reglist = &a650_pwrup_reglist,
+ 			.bcms = (const struct a6xx_bcm[]) {
+ 				{ .name = "SH0", .buswidth = 16 },
+ 				{ .name = "MC0", .buswidth = 4 },
 
 -- 
 2.56.1
