@@ -1,111 +1,110 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917040;
-	b=SwQQ4XEGviF0yaMXrMNtwQXuWuNzspe0pPINuOzEwYB+k1eZUGG7E2T9bdUfz92klu3m
-	 Dly/2zswElXhkQugD2E1jCDySHiDIEsMJx4eqffiuwhuxWD7m6uvNkX9tOeNrCemp5CxX
-	 3W5ITi5IjLnim7GqhmNUxF+r4H1+0sNZmsnuKpxGoo8i7Q0QJKE+7GVVW05a+m0d7JiUQ
-	 NSAMtw88swRR1O/fCrzpvI7bNc+/KzT2/grp+3FceO+ODB+yAZhku9fAJ5cWJ/eEYvxs1
-	 f/8k+AiB14g3dqzp53vdn/DWNz8cjtc6Ri9k3Dq9ZTSatEKWmFACY7Lw9Ed7qah6OGQ==
+	t=1796917045;
+	b=YpBsR5zAthWzDfOee6AEDLFBEMRAKKBMiAzJNBnYjc0om5H+EcF7xsXoPg+3CRcOUkKW
+	 kcYftdZ+wyqjQKKcrK328xFsdME69pYwIv1s/qdyHq8zxQzH+SQ82YSkYzJta2UdjGxap
+	 /M5t6EQWuEsOIdg8j6vbQG3J45m8Gi0Rfi5uEuU7fhLLXmN/54OffInwRrYVoeYmed6Hy
+	 2lPtJVWGeryPOxRsOcBsGt5xANsel01W2i3uacZXPGOrUjrM7JFI8CdlfIJZACavo6A5f
+	 JUUquBNYRHqRMSb5ygtN7Fqz567OdXpFCC8vCWTmyRoO4jNQhTbFCWsAIK6wc+p9akA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917040;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917045;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=FNbUXZYbMSxARCJGgNmsI5XXZ4F/UTQygSnmVABT2Lg=;
-	b=uHuHxgpRtQil/jMLzikQogjq6t0SH+XOpKWcWghsvOWkawOQYUPHCkYp2dmqjGT00mlM
-	 QH0cLgfP2FyxOsznyktnQv9eO368pr3ltUyLFhPN9Qc6Yng618XbverhbrHMh2/mImOUX
-	 VkT/pv4iw5fsuCF4/AKl1aC8tnetRCTH+TD9uoVakH98++7emyDYKq2ONOMedmqciwGgz
-	 c+wyXI6YSXtxfSGLkeqXQ4lRzaA9gnc8E2EkhDud02pPQ48z3RJNniML3SLphPJP8TSDt
-	 4D5RZ1ybQqjPtqLBqFz6/61e+SFg/5A6KLlDJjtSKxSzP2NM/Z+fHQuJU0gGj4o7JZw==
+	bh=Q9jfO4k0GQi+fhdzMsFy6zo+gYT9alADSq7EDai1xUE=;
+	b=P1yU3IpRKpdtGhwEt4+B8RU/7+lOpq32me4fzF0qAW9RJaxLFyhyaMqnqE3aUoL2T1Ou
+	 CSLUPhec1LSXpu8qDJwZIEsHGndP5NeTIKn95L2uGwUK90QoIO7akGFQzGFNW2P4b8z7R
+	 fzAizRy4cHTB3zIQKXGGpnwNSrPeE7PPMwkwwkDalYRcdYbG4gB42Bciy7nz56AHLvq+e
+	 bYQu4dTWf+TSPooDS2ta2s/kkK0mUzvb7zFvr+zRjFJ/tr2RRKkPewoO8I/nWlV9Xma54
+	 FTSzw1kHeaDXPGYSAQTz7Pu5gglKLYmmbsjPzSvEwMJFzc9zNeh6dMyBnjhOgoTzawQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Sk34Smig;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ahxMjpZE;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i97iZPTG;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=C4fKazps;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B628606A31A
-	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 15:37:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B628606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DC05606A325
+	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 15:37:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DC05606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Sk34Smig;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ahxMjpZE
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BACagwO097756
-	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 15:37:19 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i97iZPTG;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=C4fKazps
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAEWZxq3227372
+	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 15:37:23 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	FNbUXZYbMSxARCJGgNmsI5XXZ4F/UTQygSnmVABT2Lg=; b=Sk34Smig0/PmrpgH
-	8uEnZbwHDR90Jpa2g9YBoZtCa1VG1pd44UjzqeVp9L3sF0we1yEcIyXJeOWisEVs
-	NCmLp7rr5X0H1vadL4//NFEtIyghSNadFiYzjgzciXPFbTDUOEqm0Vjim6Z1yAgr
-	BgG3ZmyGCsXY0R2iUM/5bGh5ufJ9AdYW9wlXO0a8Cn4zOORNWdjVFNy+m7BeLv4c
-	oDSMipxxeV0MaPqrKTOd3QT2a4O7Qa7HDLV6wJW+U+SE0J9XQKzFkb5dPgsG03cu
-	mI+rXq1WFYRtq94oQ13uNgox5Yunxj39k6cu8L1yhBkFqrnFuVaFo0ilMGA4fs3U
-	UvlQGg==
-Received: from mail-vs1-f69.google.com (mail-vs1-f69.google.com [209.85.217.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfqnghxpj-1
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=Q9jfO4k0GQi+fhdzMsFy6z
+	o+gYT9alADSq7EDai1xUE=; b=i97iZPTGPytUn4E12snuYkJVpsHl8IAyBDxEmq
+	JiYPXSlkL7uj9JcCB/Fwp+uVYTEMWVzOd0tK02vxuOUnouW7uGUZ6Kho2xMD96Gk
+	O78iPDfLLpzou4klRY8tKFa9L+JjkCsVxoLlxxZbvEy0Ts2ierDxPjgfhb61zKbm
+	hpBHv1U0FR9JHJnauHiPkwZyV9RvpSB/l3Ur7N2BzSh582cz2Nvia92Mr6e/xuF6
+	YesBKhQw116zGwNjM96dF2PYG3AANVo884ugvSbPIk2UsggjakNR1L22AfkN101i
+	Qlyv3wOHREnABPG3oOVRcG8XA5ilDiUH0Dou72KM5+WIYRpg==
+Received: from mail-ua1-f69.google.com (mail-ua1-f69.google.com [209.85.222.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfwxg8a5u-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 15:37:19 +0000 (GMT)
-Received: by mail-vs1-f69.google.com with SMTP id ada2fe7eead31-7d2ca26a454so56207137.3
-        for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 07:37:19 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 15:37:23 +0000 (GMT)
+Received: by mail-ua1-f69.google.com with SMTP id a1e0cc1a2514c-9905fc56b60so788830241.1
+        for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 07:37:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796917038; x=1797521838; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FNbUXZYbMSxARCJGgNmsI5XXZ4F/UTQygSnmVABT2Lg=;
-        b=ahxMjpZEpGX+FDQW/pN2ncAdHhgs0kx0ROGdOGrX5TnraGZfp//16ma/L2dWL+LEER
-         ZviPwq8VrxmGREfL12NZBTbYTqPigeZXPqNs7SVG1MX5bopNTrPSsLtAtimtA1twsWHF
-         HUbX5J/bpOWNf8XjebYkWW3nki7l5X++pcWurQ8ts8mniB7xQcYKzWnkLiKhCD4V2KH9
-         2KYLKAsutddxPdN0UXPMQGx3ntY4zzY40OEj9M/+N8+O3bbp5XSZBQVyixlcXF/naqNH
-         1HbaWWCQOWQlXCKdLt3nWrU5UzuPWTEwcdQhBuk0XL3oxKtE5phYo6yjtioeHdGRtpQU
-         2+VQ==
+        d=oss.qualcomm.com; s=google; t=1796917043; x=1797521843; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Q9jfO4k0GQi+fhdzMsFy6zo+gYT9alADSq7EDai1xUE=;
+        b=C4fKazpszXUyeWpcgrdPDizfL/xSdgJzLh5wrigb0St9wOKEAN5DylZui1YjZ6lXNp
+         XsXYxMsqGqkHKMg7w57QGATH6kPkOz2u0AiLM0plL3CgXhJU0mrVhDsJRJMDJm3k/+Tv
+         dYlLI9RV6gl2eaz4/DorcRB34ST1svZnHhBPsoWEWiqe+gt7hCXgub6XQ97Exo7JTX74
+         PNYcX5rzhB35ZZAG1FiS4FbSRgAn5EYdpa+oQSCDXOMkUjJ8U6oFK37V6qsk67wm6dwT
+         MwAW1yDITpSj5lx8/o8KkDyvRBmYrcYrGBR/t+dP1DeKz9e7MrBSYx6pxRnUxTpfqWT5
+         gYEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796917038; x=1797521838;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FNbUXZYbMSxARCJGgNmsI5XXZ4F/UTQygSnmVABT2Lg=;
-        b=VyiuOHUcv8rUDRzRu19dOo4ihUnGrDlnrgifQyy6QauPhomSFxXRGJrm7sG3FQKKWC
-         BkHbVunhAIyFrwFr2TCdQ71jwHxi0AOFItVuXcGJlBQ8m6js0Zjc50XmqK4Cz+p/ah3g
-         XxqKvdU9Ofm1W7ISyA/p4If89/ii43dtaAjYjxdhX3aqhlr/NsxGWUkMcndSHo6HA4a2
-         SYl3DZbQXQJFEiGmqpmFygoVLUF8KcmduSqySOAUX7LoyV0A06n83uJb8ZvAhBdwehM5
-         GgCsd6dAzNj5Eqf4DNEqpp3MwfKwBuljva5ViDPQhETcJiH3AkbcITaQIOI7gCI7/LBi
-         5t/g==
-X-Forwarded-Encrypted: i=1; AL+hErFEBbXidEnFOO1u73gtyXzOFueqXQTc8GjprxbIQTBY1NOBFAlyUy19azsDA4GdVJT+B5RHqx4hcRh8Ix7O@vger.kernel.org
-X-Gm-Message-State: AB4q+uHkZS6W/0qauWoj3lrxbyjP+ZR5oDfl8QvaOVkarTcCux8XWYrv
-	90ubongNva0a1zikpb+jOY6XBGNKVOsBr3AjXvHg4Ii3rTBVHgJdcPoV1WlIs5v5L+V0o0YNPts
-	CbtIT3maPxXUDwMxLTrE2cKbBbUwz9/JKhQVUn+UFdrVzOnW+lFNov6Iug8/00FARSIoS
-X-Gm-Gg: AZFdTZe924YJzSICz2bdB7XGyd0z3VvlDP8kll5Jx1GxaDRzJLdm7/s8WpqCUdzLAb0
-	nvahE/J3yh6FReYfTFJcSZYii0/D53q+fleluYXocKV28ukylkY7QLkIndfrkgDv6Y8VqwM8ilE
-	GYBuHo1GHem4PbnFbnfc4CwqzMnYpYHvc7ZVTcRFzA/9jXRL54rfBhGKCr5Q2c4hFdTf1Wtx/XK
-	umY0mBzULbQPEIRqi+W4V4Un5WQR2d5lVNQvYlf0piBe2zQ10I5x5CuHZuyTPh2ZvF2PFIwaE9R
-	5O2K3r73LgbKUYTBORGufqxhGwn+iWZIuZehkTAy9qr2bGLSa2W1DsjJmRJ1nJLqBLk26EBlhzq
-	TSyjXNO4W0b5nqnjQMT9zl/fOwO7NTgbEwNa9/XVzWnxV52kjW0BtnEX1mMPOqhuh2M2nCD4=
-X-Received: by 2002:a05:6122:2bd9:b0:5f0:394c:1d59 with SMTP id 71dfb90a1353d-5f0566bf7fcmr3266943e0c.5.1796917038451;
-        Thu, 10 Dec 2026 07:37:18 -0800 (PST)
-X-Received: by 2002:a05:6122:2bd9:b0:5f0:394c:1d59 with SMTP id 71dfb90a1353d-5f0566bf7fcmr3266915e0c.5.1796917037951;
-        Thu, 10 Dec 2026 07:37:17 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c114f5sm203137366b.52.2026.12.10.07.37.14
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 07:37:17 -0800 (PST)
-Message-ID: <cddfdf41-0590-48d6-b424-6e978b03e6da@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 16:37:14 +0100
+        d=1e100.net; s=20260707; t=1796917043; x=1797521843;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=Q9jfO4k0GQi+fhdzMsFy6zo+gYT9alADSq7EDai1xUE=;
+        b=b7QA1ASL3sVP025rCboHwH8Hh1cM1/6GoKGwHg60v3HIwQQNJqIhlYZygNSxHd0jo4
+         a3+0Z1lOoclJm0sO9c/GwGXcyY5cxc1Db1rq7SyHSb0ne6KR9sBFYaW5/4eGUiOBff4k
+         uIBhYnsF+Gl/wHWpB84l62tYOQjurTWdrZiBUZH1Jqj1i+VcYOP4EwzDbQhNkRQY73R2
+         dmFCdk5O/NKsCJ7PWVMdHwbh40hbmvZVw0MsXCCU3ssmA+W1HWKxICcFNAW1YSlXyNET
+         EL/bl60eihUY4wZY4iGYK6UfIgTJ4932cTk5T3aZq4nRzUKQ7GU2WvSVFQHRjQbGJIe7
+         RBng==
+X-Forwarded-Encrypted: i=1; AL+hErHD78+R1QuVbwkacf11iZFEVvvA8ZYu6ppKqLGCG9R7xuPumVLIztttWvF7MJXn4pyCXqizlKRCNy8aTweW@vger.kernel.org
+X-Gm-Message-State: AB4q+uG2Fg6ZUah2zJ5MZFdnK6xWGh71co1ADxUPAffuOu4GUl+ifmjR
+	4QCUa4asyRgg9TA8TUgJYdlGJvU7gswzwbS7F49/mgW8RXUcAEThzoKyh8LooKj2tzutGKjBsPK
+	V4qCb9INcq/m7YA7JBvngkpmXCp7SRnuvgFsgp+M4q5skH1YAowu1JgTqj1iOYIj4rf3h
+X-Gm-Gg: AZFdTZeHOcdjp2NDM6xrb6Rwa2817cZQ2oFrOTupNxTw2hnBU7V/lyKvw/ufZdUN8xQ
+	d6A12kIORQ1LXEARdwRX3AEzvMD75t5Y9TOVC3YyhUUw6c0pQfpUF+PkIXKG2YsM7cBo1WsA3wQ
+	l7VhSvQ0Q5WOLwNMEsfldjRDRjl3qzgtlZbFsLS84UccYHWooIRqasHwv6PSOCTHiQqlytnb+eo
+	gF/m05OcIrsF8sZrtrpOq64yRXRK3V7ql1k7ZRucQ5kOM1g0u5+gF5T6FxRQr0iy059gqtisNJo
+	OL3TttO0rf4WN6fBEkuslWnR325Q4Qnl1tQxyxJiJYREPgA77LAjBnO9kveJgABbVHMdzzTstIA
+	ZVjW+3Ez8JQYzfQd4TH78hzuhJPiwVZrt7SMYWfBSgwUVlV6Tv14LA8b6
+X-Received: by 2002:a05:6102:3f45:b0:7db:2663:263f with SMTP id ada2fe7eead31-7db5b9c29a4mr1760841137.21.1796917042238;
+        Thu, 10 Dec 2026 07:37:22 -0800 (PST)
+X-Received: by 2002:a05:6102:3f45:b0:7db:2663:263f with SMTP id ada2fe7eead31-7db5b9c29a4mr1760805137.21.1796917041484;
+        Thu, 10 Dec 2026 07:37:21 -0800 (PST)
+Received: from [127.0.1.1] ([82.77.161.26])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029006a91sm13041289f8f.35.2026.12.10.07.37.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 07:37:20 -0800 (PST)
+From: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 17:37:03 +0200
+Subject: [PATCH v2] soc: qcom: rpmh: Fix use-after-free on timed out
+ blocking requests
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -115,124 +114,590 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] dt-bindings: arm: qcom: Add Xiaomi Mi 8 family
- compatibles
-To: David Heidelberg <david@ixit.cz>, Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>, Kees Cook <kees@kernel.org>,
-        Tony Luck <tony.luck@intel.com>,
-        "Guilherme G. Piccoli"
- <gpiccoli@igalia.com>,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org
-References: <20260915-dipper-v2-0-cbade54919ee@ixit.cz>
- <20260915-dipper-v2-1-cbade54919ee@ixit.cz>
- <20260917-heavenly-weasel-of-criticism-1add6b@quoll>
- <b324f0b8-0875-457f-936c-89b858d082fa@ixit.cz>
- <0fd3e0a5-33f7-4bc6-9146-dcaf035c3ef5@kernel.org>
- <222ff97d-2c06-4c84-8234-8495602abbcf@ixit.cz>
- <59ee0ea9-64ce-4cd5-8fc6-83557aaeaba2@oss.qualcomm.com>
- <e5349413-8d9e-4675-8932-d874937c1e53@ixit.cz>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <e5349413-8d9e-4675-8932-d874937c1e53@ixit.cz>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: 3KHUZ1wML25V-AP1Y6ivm1jsrXvvs7Me
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2MiBTYWx0ZWRfX2WkPjplVlqie
- 2t6JVvt6UHcLN5KblKaouc3+dfDKBNff0StGF+DsHYwXiBW6fktypxR2vBG9MPXZgMWyQorkep5
- 5A1mYKYQicJIBwEzH38seMG5ku1vk7GH9H20DZrfs+GMWfH2AehKSRJKgrtaFgv/ltAYnmAdLmx
- JpBok22HrdICAdyh4sTzOL2Kt7eIGRTY8h/iAGw8DRFFvXXWnuH5G7rzPRwUCNEl0id2os0RrEJ
- cvcDpOdvUizTIADNkD5uFPmeQ3lrW6hz4QQNadtRy5Veq4n+0caI2DpkXDz+2sCOTvkNy6rpLmI
- XNBG6BELqX3DRMXaPd0GyJrPBVNFjmGEIjoXfbocI/+q0U0jh0sR/FVYFJcaVhPQA53AoZHMPVm
- cSE+UzWQwlArjdTOxH4lY5O7W7gzC/JkgIjgOzxLHwMysNduaI7kOmUsWWl8Xi2hpXZPaM8VFOu
- g0qRv/mR3kjKvsKTnbw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2MiBTYWx0ZWRfX9RRUrpmPXJ0O
- xxFrNTNP7wdGX9L0MHuEDKF82OcsP/ocLnDfmt9PdKZFqsCLMsAFHv5setEafArBMF+fEJt87oh
- GxrGelnVKAjZ3GlJHqSnv+z+v1ZJcco=
-X-Proofpoint-GUID: 3KHUZ1wML25V-AP1Y6ivm1jsrXvvs7Me
-X-Authority-Analysis: v=2.4 cv=S4ZMU4sP c=1 sm=1 tr=0 ts=6b1ac72f cx=c_pps
- a=5HAIKLe1ejAbszaTRHs9Ug==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-rpmh-timeout-uaf-v2-1-1a016274f688@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WNyw6CMBREf4V0bUlvMQRd+R+GRWlvpcZS7Csaw
+ r9bYOlmkpPMnFlIQG8wkGu1EI/ZBOOmAvxUETmK6YHUqMKEM94Caxj1sx1pNBZdijQJTdVZdC1
+ ykGxQpMxmj9p8duW9Pzik4Ykybp6tMZoQnf/unxm23qEHxv/1GShQDRovquk0DN3NhVC/k3hJZ
+ 21dgvTruv4A1LWR7ckAAAA=
+X-Change-ID: 20261030-rpmh-timeout-uaf-d4a86e21c0bd
+To: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Matthias Kaehlcke <mka@chromium.org>
+Cc: Maulik Shah <maulik.shah@oss.qualcomm.com>,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
+        Mark Brown <broonie@kernel.org>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Sashiko <sashiko-bot@kernel.org>,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=16708;
+ i=abel.vesa@oss.qualcomm.com; h=from:subject:message-id;
+ bh=8efNK0jCu9ZZo59Sc/Yg+m78M/PZ3mKlida/NSzN9fQ=;
+ b=owEBbQKS/ZANAwAKARtfRMkAlRVWAcsmYgBrGscuC7KkXouFsHTVDZWVAA4zw4WzlN5TaWJbX
+ XeFATxC8RiJAjMEAAEKAB0WIQRO8+4RTnqPKsqn0bgbX0TJAJUVVgUCaxrHLgAKCRAbX0TJAJUV
+ VoisD/9iiISqBzxa1oocNcgoBQQcBbXkRzWyMuTRpMMQpgylkJMM9rnqxc2TuEh6PR1fSnTYIm8
+ pg+58U3fR1L0cYifdwRbyVKIw7sjuN+i/m3Y4tg0rTnn82P3v7c0Lq/GsQ9ZkIMfbM1DacvsDvl
+ UlF50z6jxsUGHaK7dP1ghp+U1f1Fc2MWDWzUU9EnuiMc0Sb0z1k9Fn/cqbENcUkU/5YncTGFWy6
+ rPLrXBdCOGXaKdswwLGsdXdkW5ooj+fhbkoIwu3Xn7Hlk/QM8yTarazTOK4y4xn5yW24dINW0k/
+ IDpvfcSJzm/P6VOWMRmM3Jrfn83U/S92WgIdnASoK394lmWe15qSYL7+IP33DJs2qhK04R5PT03
+ 5z5WAR8glTGYLVFbHegR4TsVrddAvIHUTKl+94WZqxkAvMk7bm6x8RR04NwyX7C8F7LHc9GavGx
+ 2Y5uLGfIyYbXZvsYUnoEBdPFShGSZN6GZf5w7p/Z8TUGSBjqxdKKfMXvnAxUOb8/w9SGPON+IKD
+ 4xtIxCy/B/tZH1UbhMfS7ubpqv6UPuX4cl8mBjthpudLoUqfnlvCVxmPOogKlcdvP1/6+aCmYbh
+ qP15saN9cYzBsEV6pw0HKswo0/eeWxmbkvCub4bbouzRBZ0KIgNIau9porlBm/x9Vj3pFMnEAbK
+ hdHILR2HXDPxvPA==
+X-Developer-Key: i=abel.vesa@oss.qualcomm.com; a=openpgp;
+ fpr=6AFF162D57F4223A8770EF5AF7BF214136F41FAE
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2MiBTYWx0ZWRfXxMFD28IlQ9fL
+ ai7xHctnjLRPaGtohFRiEYi67Cj7EZaVaIS4pfXA334A3upnT4M6df3IlEQPzeqanPuSEq0aRyX
+ oatLBZ5Ygl6FcwPkRVV8LBxwRiZu8rIUADove8zC6ZFZEU15PwQcapHdTys9BU/873gjKdmNKWe
+ 1L9gNUILaaJuNUm+7gF30+z7IJLXlGr2tLTA3i+b2/4em7nRyBe80mcpWx6Trj/UJE7dwRTwNwf
+ kvPCl7npL6H5/HVp15C44AVEHjRpubNGaoOBda7/eDM8wR47/eUPN87HfhWQgLoDaQDSpCGh7DT
+ LeHLyv3Pgub8nYL9pOeceuwY7+Z2f8x/OSR5htp8CF2CCAMLrs6p/4gS4uzTONQBATDKUST5YRQ
+ 4O6noqBBiCcCrAecAdfj+PcfH5FbQuhSRSIUXlM7rbkELa4u2rp5QT5sDYeizrRatTiuqlIAt5k
+ SCWRIOfU42ojEZj8oLQ==
+X-Authority-Analysis: v=2.4 cv=RaYFmFtv c=1 sm=1 tr=0 ts=6b1ac733 cx=c_pps
+ a=UbhLPJ621ZpgOD2l3yZY1w==:117 a=SpMlU7X97J/MInrigadoqw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=HjORF-uA023Pm5YzAOwA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=gYDTvv6II1OnSo0itH1n:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=c92rfblmAAAA:8 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=bC-a23v3AAAA:8
+ a=R-SK7dDFYkcXDaEtFjcA:9 a=QEXdDO2ut3YA:10 a=TOPH6uDL9cOC6tEoww4z:22
+ a=GvGzcOZaWPEFPQC_NcjD:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-ORIG-GUID: NOwC2N453JZzHBuKXaMlfpCCCRSlg5PW
+X-Proofpoint-GUID: NOwC2N453JZzHBuKXaMlfpCCCRSlg5PW
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2MiBTYWx0ZWRfX58OW2zhLH1O3
+ j+uwFMVVENUhA6XmFIt9/lkqfyG4yrz+8hQXe3kKPGM/6nAICDrpAm5i8oTwt8U54I0kdB9H6H8
+ XcLqG8VPjbmWQOYpjFfTZ1yp0Odye64=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 bulkscore=0 priorityscore=1501 suspectscore=0 malwarescore=0
- lowpriorityscore=0 impostorscore=0 spamscore=0 phishscore=0 adultscore=0
+ priorityscore=1501 suspectscore=0 phishscore=0 clxscore=1015 impostorscore=0
+ bulkscore=0 adultscore=0 lowpriorityscore=0 malwarescore=0 spamscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100062
 
-On 12/9/26 10:53 PM, David Heidelberg wrote:
-> On 09/12/2026 15:13, Konrad Dybcio wrote:
->> On 11/25/26 8:38 PM, David Heidelberg wrote:
->>> On 18/09/2026 10:40, Krzysztof Kozlowski wrote:
->>>> On 17/09/2026 12:25, David Heidelberg wrote:
->>
->> [...]
->>
->>> The change would be such as:
->>>
->>>         - description: Xiaomi Mi 8 family
->>>           items:
->>>             - enum:
->>>                 - xiaomi,dipper
->>>                 - xiaomi,equuleus
->>>                 - xiaomi,ursa
->>> -          - const: xiaomi,dipper-common
->>> +          - const: xiaomi,mi8-family
->>>             - const: qcom,sdm845
->>>
->>>
->>> The files like (because the dipper doesn't imply shared base):
->>>
->>> -#include "sdm845-xiaomi-dipper-common.dtsi"
->>> +#include "sdm845-xiaomi-mi8-common.dtsi"
->>>
->>> firmwares would be:
->>>
->>> -       firmware-name = "qcom/sdm845/Xiaomi/dipper/ipa_fws.mbn";
->>> +       firmware-name = "qcom/sdm845/Xiaomi/mi8/ipa_fws.mbn";
->>>
->>> but for specific devices inside dipper/equuleus/ursa.
->>>
->>> Would be that reasonable from your POV?
->>
->> Why do you need to show this lineage in the compatible string in
->> the first place?
-> 
-> Heya,
-> 
-> I would say for userspace, e.g. mostly the middle name (e.g. xiaomi,mi8-family) is here to relief userspace from listing 3 codenames for almost identical phones (maybe some fancy fine-tuning of haptics, firmwares interaction etc.)
+rpmh_write(), rpmh_read() and the ACTIVE_ONLY path of rpmh_write_batch()
+hand a request to the RSC controller and wait for it to complete with
+wait_for_completion_timeout(). If the wait times out, they return to the
+caller, while the request is still owned by the TCS it was written to.
+For rpmh_write() and rpmh_read(), both the request and the completion
+live on the stack, while rpmh_write_batch() frees them on its way out.
 
-But one of them has a 3D IR camera, and others don't
+If the hardware completes the request after the timeout, tcs_tx_done()
+fetches the stale request from the TCS, passes it to the tracepoint and
+to rpmh_tx_done(), which then signals a completion that no longer
+exists. For reads, the response data is also written into the stale
+request first. This corrupts the stack of whatever the timed out caller
+went on to do, or freed memory. rpmh_write_batch() even documents this
+with a "Better hope they never finish" comment.
 
-What if one of them has a different fancy-tune of haptics, firmware
-interaction etc.?
+Fix this by giving every request handed to the controller a reference
+count and by embedding the completion into the request. All such
+requests are now allocated dynamically. The controller owns one
+reference, dropped by rpmh_tx_done() once the hardware is done or by
+the sender if the request never made it to the controller. Blocking
+callers take a second reference for themselves and drop it once they
+are done waiting, regardless of the outcome. A timed out request thus
+stays alive for as long as the controller can still access it and is
+freed by rpmh_tx_done() if the hardware ever completes it.
 
-I think it's a pointless exercise to be frank
+The blocking requests are allocated with GFP_ATOMIC, like the ones of
+rpmh_write_async() and rpmh_write_batch() already are, so rpmh_write()
+and rpmh_read() can now fail with -ENOMEM.
 
-> The facts:
-> 1. all sdm845 using Android codenames (thus introduce one or two different doesn't make that much sense IMHO)
-> 2. I would prefer product market names (thou maybe for new generations of devices? but only when it will be enforced for the majority of devices)
+As a side effect, rpmh_write_async() no longer leaks the request when
+caching or sending it fails, and an ACTIVE_ONLY rpmh_write_batch() with
+an oversized command set now fails with -EINVAL instead of sending an
+empty message. As before, rpmh_read() does not warn on timeouts, since
+reads are known to time out on some platforms.
 
-I think codenames make more sense for the individual devices. As
-stated above, I also think that the family codename is an
-attractively-looking tech debt
+Fixes: c1038456b02b ("drivers: qcom: rpmh: add RPMH helper functions")
+Fixes: c8790cb6da58 ("drivers: qcom: rpmh: add support for batch RPMH request")
+Fixes: edbafe65eef2 ("soc: qcom: rpmh: Add support to read back resource settings")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-c022766a-a45e-484d-9293-4587d4a4438f
+Signed-off-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+---
+This overlaps with Maulik's "soc: qcom: rpmh-rsc: Skip read requests
+on unsupported platforms" [1] in rpmh_read(), and with his "soc: qcom:
+rpmh-rsc: Output debug information from RSC" [2] in the timeout paths
+of rpmh_read() and rpmh_write(). They are independent: [2] improves
+what gets printed when a request times out, this makes sure a late
+completion cannot corrupt memory. The conflicts are trivial, and I can
+rebase on top of either if preferred.
 
-i.e. I would just expect:
+Prepared with help from an LLM-based assistant.
 
-- enum:
-    - xiaomi,dipper
-    - xiaomi,equuleus
-    - xiaomi,ursa
-- const: qcom,sdm845
+[1] https://lore.kernel.org/all/20260911-rsc_read-v2-2-98675c248278@oss.qualcomm.com/
+[2] https://lore.kernel.org/all/20261130-rpmh-timeout-debug-v1-v6-3-72c91b569a26@oss.qualcomm.com/
+---
+Changes in v2:
+- Rebase on next-20261209, no other change. Keep WARN_ON() on timeouts
+  rather than switching to BUG_ON(), as discussed with Maulik.
+- Link to v1: https://patch.msgid.link/20261102-rpmh-timeout-uaf-v1-1-f1fe9d38f1b8@oss.qualcomm.com
+---
+ drivers/soc/qcom/rpmh-internal.h |  10 +-
+ drivers/soc/qcom/rpmh.c          | 288 ++++++++++++++++++++++++---------------
+ 2 files changed, 186 insertions(+), 112 deletions(-)
 
-Konrad
+diff --git a/drivers/soc/qcom/rpmh-internal.h b/drivers/soc/qcom/rpmh-internal.h
+index 39441a25af9b..9d49b304ba17 100644
+--- a/drivers/soc/qcom/rpmh-internal.h
++++ b/drivers/soc/qcom/rpmh-internal.h
+@@ -8,6 +8,8 @@
+ #define __RPM_INTERNAL_H__
+ 
+ #include <linux/bitmap.h>
++#include <linux/completion.h>
++#include <linux/refcount.h>
+ #include <linux/wait.h>
+ #include <soc/qcom/tcs.h>
+ 
+@@ -59,14 +61,16 @@ struct tcs_group {
+  * @cmd: the payload that will be part of the @msg
+  * @completion: triggered when request is done
+  * @dev: the device making the request
+- * @needs_free: check to free dynamically allocated request object
++ * @refcnt: references to a request handed to rpmh_rsc_send_data(); one is
++ *          owned by the controller and dropped by rpmh_tx_done(), another
++ *          one is owned by a blocking caller waiting on @completion
+  */
+ struct rpmh_request {
+ 	struct tcs_request msg;
+ 	struct tcs_cmd cmd[MAX_RPMH_PAYLOAD];
+-	struct completion *completion;
++	struct completion completion;
+ 	const struct device *dev;
+-	bool needs_free;
++	refcount_t refcnt;
+ };
+ 
+ /**
+diff --git a/drivers/soc/qcom/rpmh.c b/drivers/soc/qcom/rpmh.c
+index 360242a315e3..9c307e9594bc 100644
+--- a/drivers/soc/qcom/rpmh.c
++++ b/drivers/soc/qcom/rpmh.c
+@@ -24,7 +24,7 @@
+ 
+ #define RPMH_TIMEOUT_MS			msecs_to_jiffies(10000)
+ 
+-#define DEFINE_RPMH_MSG_ONSTACK(device, s, q, name)	\
++#define DEFINE_RPMH_MSG_ONSTACK(device, s, name)	\
+ 	struct rpmh_request name = {			\
+ 		.msg = {				\
+ 			.state = s,			\
+@@ -33,9 +33,7 @@
+ 			.wait_for_compl = true,		\
+ 		},					\
+ 		.cmd = { { 0 } },			\
+-		.completion = q,			\
+ 		.dev = device,				\
+-		.needs_free = false,				\
+ 	}
+ 
+ #define ctrlr_to_drv(ctrlr) container_of(ctrlr, struct rsc_drv, client)
+@@ -76,30 +74,28 @@ static struct rpmh_ctrlr *get_rpmh_ctrlr(const struct device *dev)
+ 	return &drv->client;
+ }
+ 
++static void rpmh_put_req(struct rpmh_request *rpm_msg)
++{
++	if (refcount_dec_and_test(&rpm_msg->refcnt))
++		kfree(rpm_msg);
++}
++
+ /**
+  * rpmh_tx_done() - Signal the completion of a RPMH transfer.
+  * @msg: The request that was previously sent.
+  *
+  * Called by the RSC driver when an active-only transfer is complete.
+- * Signals any blocking waiter and frees the message if it was dynamically
+- * allocated.
++ * Signals any blocking waiter and drops the reference owned by the
++ * controller.
+  */
+ void rpmh_tx_done(const struct tcs_request *msg)
+ {
+ 	struct rpmh_request *rpm_msg = container_of(msg, struct rpmh_request,
+ 						    msg);
+-	struct completion *compl = rpm_msg->completion;
+-	bool free = rpm_msg->needs_free;
+ 
+-	if (!compl)
+-		goto exit;
+-
+-	/* Signal the blocking thread we are done */
+-	complete(compl);
+-
+-exit:
+-	if (free)
+-		kfree(rpm_msg);
++	/* Signal the blocking thread we are done, if there is one */
++	complete(&rpm_msg->completion);
++	rpmh_put_req(rpm_msg);
+ }
+ 
+ static struct cache_req *__find_req(struct rpmh_ctrlr *ctrlr, u32 addr)
+@@ -175,6 +171,9 @@ static struct cache_req *cache_rpm_request(struct rpmh_ctrlr *ctrlr,
+  * SLEEP/WAKE_ONLY requests are not sent to the controller at
+  * this time. Use rpmh_flush() to send them to the controller.
+  *
++ * The controller's reference to @rpm_msg is consumed, either by
++ * rpmh_tx_done() or on error.
++ *
+  * Return: 0 on success, negative error code on failure.
+  */
+ static int __rpmh_write(const struct device *dev, enum rpmh_state state,
+@@ -191,13 +190,17 @@ static int __rpmh_write(const struct device *dev, enum rpmh_state state,
+ 	/* Cache the request in our store and link the payload */
+ 	for (i = 0; i < rpm_msg->msg.num_cmds; i++) {
+ 		req = cache_rpm_request(ctrlr, state, &rpm_msg->msg.cmds[i]);
+-		if (IS_ERR(req))
++		if (IS_ERR(req)) {
++			rpmh_put_req(rpm_msg);
+ 			return PTR_ERR(req);
++		}
+ 	}
+ 
+ send_data:
+ 	if (state == RPMH_ACTIVE_ONLY_STATE) {
+ 		ret = rpmh_rsc_send_data(ctrlr_to_drv(ctrlr), &rpm_msg->msg);
++		if (ret)
++			rpmh_put_req(rpm_msg);
+ 	} else {
+ 		/* Clean up our call by spoofing tx_done */
+ 		ret = 0;
+@@ -223,6 +226,83 @@ static int __fill_rpmh_msg(struct rpmh_request *req, enum rpmh_state state,
+ 	return 0;
+ }
+ 
++/*
++ * Allocate a request that can be handed to the controller. The request starts
++ * with a single reference, owned by the controller and dropped in
++ * rpmh_tx_done(). Blocking callers must take an additional reference for
++ * themselves, so that the request outlives a timed out wait in case the
++ * hardware completes it later.
++ */
++static struct rpmh_request *rpmh_alloc_req(const struct device *dev,
++					   enum rpmh_state state,
++					   const struct tcs_cmd *cmd, u32 n,
++					   bool is_read, bool wait_for_compl)
++{
++	struct rpmh_request *rpm_msg;
++	int ret;
++
++	rpm_msg = kzalloc_obj(*rpm_msg, GFP_ATOMIC);
++	if (!rpm_msg)
++		return ERR_PTR(-ENOMEM);
++
++	ret = __fill_rpmh_msg(rpm_msg, state, cmd, n, is_read);
++	if (ret) {
++		kfree(rpm_msg);
++		return ERR_PTR(ret);
++	}
++
++	rpm_msg->msg.wait_for_compl = wait_for_compl;
++	rpm_msg->dev = dev;
++	init_completion(&rpm_msg->completion);
++	refcount_set(&rpm_msg->refcnt, 1);
++
++	return rpm_msg;
++}
++
++/*
++ * Send a request and wait for it to complete. If @data is not NULL, the
++ * request is a read of the single command in @cmd and the response is
++ * returned in @data.
++ */
++static int __rpmh_write_wait(const struct device *dev, enum rpmh_state state,
++			     const struct tcs_cmd *cmd, u32 n, u32 *data)
++{
++	struct rpmh_request *rpm_msg;
++	int ret;
++
++	rpm_msg = rpmh_alloc_req(dev, state, cmd, n, !!data, true);
++	if (IS_ERR(rpm_msg))
++		return PTR_ERR(rpm_msg);
++
++	/* Our own reference, the controller owns the initial one */
++	refcount_inc(&rpm_msg->refcnt);
++
++	ret = __rpmh_write(dev, state, rpm_msg);
++	if (ret)
++		goto out;
++
++	if (!wait_for_completion_timeout(&rpm_msg->completion,
++					 RPMH_TIMEOUT_MS)) {
++		/*
++		 * The request is still owned by the controller and is freed
++		 * by rpmh_tx_done() if the hardware ever completes it. Reads
++		 * are known to time out on some platforms, so only warn about
++		 * writes.
++		 */
++		WARN_ON(!data);
++		ret = -ETIMEDOUT;
++		goto out;
++	}
++
++	if (data)
++		*data = rpm_msg->cmd[0].data;
++
++out:
++	rpmh_put_req(rpm_msg);
++
++	return ret;
++}
++
+ /**
+  * rpmh_read: Read a resource value
+  *
+@@ -238,22 +318,11 @@ static int __fill_rpmh_msg(struct rpmh_request *req, enum rpmh_state state,
+  */
+ int rpmh_read(const struct device *dev, struct tcs_cmd *cmd)
+ {
+-	DECLARE_COMPLETION_ONSTACK(compl);
+-	DEFINE_RPMH_MSG_ONSTACK(dev, RPMH_ACTIVE_ONLY_STATE, &compl, rpm_msg);
+-	int ret;
++	if (!cmd)
++		return -EINVAL;
+ 
+-	ret = __fill_rpmh_msg(&rpm_msg, RPMH_ACTIVE_ONLY_STATE, cmd, 1, true);
+-	if (ret)
+-		return ret;
+-
+-	ret = __rpmh_write(dev, RPMH_ACTIVE_ONLY_STATE, &rpm_msg);
+-	if (ret)
+-		return ret;
+-
+-	ret = wait_for_completion_timeout(&compl, RPMH_TIMEOUT_MS);
+-	cmd[0].data = rpm_msg.cmd[0].data;
+-
+-	return (ret > 0) ? 0 : -ETIMEDOUT;
++	return __rpmh_write_wait(dev, RPMH_ACTIVE_ONLY_STATE, cmd, 1,
++				 &cmd->data);
+ }
+ EXPORT_SYMBOL_GPL(rpmh_read);
+ 
+@@ -274,18 +343,10 @@ int rpmh_write_async(const struct device *dev, enum rpmh_state state,
+ 		     const struct tcs_cmd *cmd, u32 n)
+ {
+ 	struct rpmh_request *rpm_msg;
+-	int ret;
+ 
+-	rpm_msg = kzalloc_obj(*rpm_msg, GFP_ATOMIC);
+-	if (!rpm_msg)
+-		return -ENOMEM;
+-	rpm_msg->needs_free = true;
+-
+-	ret = __fill_rpmh_msg(rpm_msg, state, cmd, n, false);
+-	if (ret) {
+-		kfree(rpm_msg);
+-		return ret;
+-	}
++	rpm_msg = rpmh_alloc_req(dev, state, cmd, n, false, false);
++	if (IS_ERR(rpm_msg))
++		return PTR_ERR(rpm_msg);
+ 
+ 	return __rpmh_write(dev, state, rpm_msg);
+ }
+@@ -306,21 +367,7 @@ EXPORT_SYMBOL_GPL(rpmh_write_async);
+ int rpmh_write(const struct device *dev, enum rpmh_state state,
+ 	       const struct tcs_cmd *cmd, u32 n)
+ {
+-	DECLARE_COMPLETION_ONSTACK(compl);
+-	DEFINE_RPMH_MSG_ONSTACK(dev, state, &compl, rpm_msg);
+-	int ret;
+-
+-	ret = __fill_rpmh_msg(&rpm_msg, state, cmd, n, false);
+-	if (ret)
+-		return ret;
+-
+-	ret = __rpmh_write(dev, state, &rpm_msg);
+-	if (ret)
+-		return ret;
+-
+-	ret = wait_for_completion_timeout(&compl, RPMH_TIMEOUT_MS);
+-	WARN_ON(!ret);
+-	return (ret > 0) ? 0 : -ETIMEDOUT;
++	return __rpmh_write_wait(dev, state, cmd, n, NULL);
+ }
+ EXPORT_SYMBOL_GPL(rpmh_write);
+ 
+@@ -355,6 +402,70 @@ static int flush_batch(struct rpmh_ctrlr *ctrlr)
+ 	return ret;
+ }
+ 
++static int rpmh_write_batch_active(const struct device *dev,
++				   const struct tcs_cmd *cmd, u32 *n,
++				   int count)
++{
++	struct rsc_drv *drv = ctrlr_to_drv(get_rpmh_ctrlr(dev));
++	struct rpmh_request **rpm_msgs;
++	unsigned long time_left;
++	int ret = 0, nr_alloc, i, j;
++
++	rpm_msgs = kzalloc_objs(*rpm_msgs, count, GFP_ATOMIC);
++	if (!rpm_msgs)
++		return -ENOMEM;
++
++	for (nr_alloc = 0; nr_alloc < count; nr_alloc++) {
++		struct rpmh_request *rpm_msg;
++
++		rpm_msg = rpmh_alloc_req(dev, RPMH_ACTIVE_ONLY_STATE, cmd,
++					 n[nr_alloc], false, false);
++		if (IS_ERR(rpm_msg)) {
++			ret = PTR_ERR(rpm_msg);
++			break;
++		}
++
++		/* Our own reference, the controller owns the initial one */
++		refcount_inc(&rpm_msg->refcnt);
++		rpm_msgs[nr_alloc] = rpm_msg;
++		cmd += n[nr_alloc];
++	}
++
++	for (i = 0; !ret && i < count; i++) {
++		ret = rpmh_rsc_send_data(drv, &rpm_msgs[i]->msg);
++		if (ret) {
++			pr_err("Error(%d) sending RPMH message addr=%#x\n",
++			       ret, rpm_msgs[i]->msg.cmds[0].addr);
++			break;
++		}
++	}
++
++	/* The controller never got the requests that were not sent */
++	for (j = i; j < nr_alloc; j++)
++		rpmh_put_req(rpm_msgs[j]);
++
++	time_left = RPMH_TIMEOUT_MS;
++	while (i--) {
++		time_left = wait_for_completion_timeout(&rpm_msgs[i]->completion,
++							time_left);
++		if (WARN_ON(!time_left)) {
++			/*
++			 * The requests still in flight are owned by the
++			 * controller and are freed by rpmh_tx_done() if the
++			 * hardware ever completes them.
++			 */
++			ret = -ETIMEDOUT;
++			break;
++		}
++	}
++
++	while (nr_alloc--)
++		rpmh_put_req(rpm_msgs[nr_alloc]);
++	kfree(rpm_msgs);
++
++	return ret;
++}
++
+ /**
+  * rpmh_write_batch() - Write multiple sets of RPMH commands and wait for the
+  * batch to finish.
+@@ -378,13 +489,9 @@ int rpmh_write_batch(const struct device *dev, enum rpmh_state state,
+ 		     const struct tcs_cmd *cmd, u32 *n)
+ {
+ 	struct batch_cache_req *req;
+-	struct rpmh_request *rpm_msgs;
+-	struct completion *compls;
+ 	struct rpmh_ctrlr *ctrlr = get_rpmh_ctrlr(dev);
+-	unsigned long time_left;
+ 	int count = 0;
+-	int ret, i;
+-	void *ptr;
++	int i;
+ 
+ 	if (!cmd || !n)
+ 		return -EINVAL;
+@@ -394,60 +501,23 @@ int rpmh_write_batch(const struct device *dev, enum rpmh_state state,
+ 	if (!count)
+ 		return -EINVAL;
+ 
+-	ptr = kzalloc(sizeof(*req) +
+-		      count * (sizeof(req->rpm_msgs[0]) + sizeof(*compls)),
+-		      GFP_ATOMIC);
+-	if (!ptr)
+-		return -ENOMEM;
++	if (state == RPMH_ACTIVE_ONLY_STATE)
++		return rpmh_write_batch_active(dev, cmd, n, count);
+ 
+-	req = ptr;
+-	compls = ptr + sizeof(*req) + count * sizeof(*rpm_msgs);
++	req = kzalloc_flex(*req, rpm_msgs, count, GFP_ATOMIC);
++	if (!req)
++		return -ENOMEM;
+ 
+ 	req->count = count;
+-	rpm_msgs = req->rpm_msgs;
+ 
+ 	for (i = 0; i < count; i++) {
+-		__fill_rpmh_msg(rpm_msgs + i, state, cmd, n[i], false);
++		__fill_rpmh_msg(req->rpm_msgs + i, state, cmd, n[i], false);
+ 		cmd += n[i];
+ 	}
+ 
+-	if (state != RPMH_ACTIVE_ONLY_STATE) {
+-		cache_batch(ctrlr, req);
+-		return 0;
+-	}
++	cache_batch(ctrlr, req);
+ 
+-	for (i = 0; i < count; i++) {
+-		struct completion *compl = &compls[i];
+-
+-		init_completion(compl);
+-		rpm_msgs[i].completion = compl;
+-		ret = rpmh_rsc_send_data(ctrlr_to_drv(ctrlr), &rpm_msgs[i].msg);
+-		if (ret) {
+-			pr_err("Error(%d) sending RPMH message addr=%#x\n",
+-			       ret, rpm_msgs[i].msg.cmds[0].addr);
+-			break;
+-		}
+-	}
+-
+-	time_left = RPMH_TIMEOUT_MS;
+-	while (i--) {
+-		time_left = wait_for_completion_timeout(&compls[i], time_left);
+-		if (!time_left) {
+-			/*
+-			 * Better hope they never finish because they'll signal
+-			 * the completion that we're going to free once
+-			 * we've returned from this function.
+-			 */
+-			WARN_ON(1);
+-			ret = -ETIMEDOUT;
+-			goto exit;
+-		}
+-	}
+-
+-exit:
+-	kfree(ptr);
+-
+-	return ret;
++	return 0;
+ }
+ EXPORT_SYMBOL_GPL(rpmh_write_batch);
+ 
+@@ -461,7 +531,7 @@ static int is_req_valid(struct cache_req *req)
+ static int send_single(struct rpmh_ctrlr *ctrlr, enum rpmh_state state,
+ 		       u32 addr, u32 data)
+ {
+-	DEFINE_RPMH_MSG_ONSTACK(NULL, state, NULL, rpm_msg);
++	DEFINE_RPMH_MSG_ONSTACK(NULL, state, rpm_msg);
+ 
+ 	/* Wake sets are always complete and sleep sets are not */
+ 	rpm_msg.msg.wait_for_compl = (state == RPMH_WAKE_ONLY_STATE);
+
+---
+base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
+change-id: 20261030-rpmh-timeout-uaf-d4a86e21c0bd
+
+Best regards,
+-- 
+
+Abel
+
