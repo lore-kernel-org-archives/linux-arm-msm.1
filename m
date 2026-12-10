@@ -1,47 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903113;
-	b=00gR14LXZZT7HlvKDw937BuiEraq64e6ip/fRwYc+3gtLm26dCy03KT9dd3KlcX8iR5t
-	 GdP+h004oNaMOfv8OklYHLB4lhuYwpMaiq3fqOGWYCChF/Vp9PeUS7Asbvkdl8VlW8C77
-	 6I4HKnEIOiJWtnKRtOtwTdmoCVX2AjP0euL6WpgKq5QT9cwQ3Tfmza5fnY3xOu4bkt5wn
-	 1JcXqswDiGm1zw8eArmylLsmiIMYHG6JBOhLPdgQbRxCMc3uBsLXhdqS/wn8QmKRmOUNk
-	 lfYFMJFor8yWbafUsjNc8OIfNC5ABvOofLxlkueytyQ1XWRgjZEY6iYPQQqldFMTOsg==
+	t=1796903276;
+	b=njpuhpLhUAq7FGDMiVdBEdnXhNycfQL1AldFwQhMk23WLPqYYF23elIuR3+tJ7gy2nId
+	 BgmD5pyI4wGYCc+WaxSMPyVlNe2eawF3l8dPWwtp6d/ae/YIArc9Aj9ns1uFZIAIRYt3d
+	 I8/2YB9zyQajWj6363Ghg8am9mjkw9zbmSCqdNlegJfAC6F+aOQpM6BARquGVQX3Tn6dm
+	 8PRAc3OKizX97uCEWo+CLZQKlDypByG1KMp1c8ZIzmsmYtlHiTO9KPcIOXJmm1kscapuM
+	 NslMp1AwL7A4M9GY62e481EBUQaQLC7nLUBLjbVtqoKWxwTdV95qKUsstogOcULfOBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903113;
-	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Message-ID:Date:
-	 MIME-Version:User-Agent:Reply-To:Subject:To:Cc:References:From:
-	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=DZ5OKnZyO3bwnvdmyMWcpacfqDyQMb0VuwtEeCK/moo=;
-	b=Jx7AGsJ7lGtZ02oIr26HcNw0uMP3ijzlkJA4iWMwD6mNGDdU5w39JEewTCGbwVPNF+OV
-	 C7g4iJvhSuEJJ+OV8994eKbifpU5dLOhXjLWgYAeir+lqReKYto26QOCFbGOKuRbGBbMJ
-	 LKB8rpr0i5okuaI6VV/rAM/5cUGhmnrLbvLgbo2yVPOrcWBCAPHeEMJk43VBSoWFhvyob
-	 vCYGPBOux1v214+Kom+UNBPhlJnH1kiaNKlQJKT7eV/lS0NTvWD486jm5UJrXWSw4Zywg
-	 RUAWTkf8S3cdyYHcltBle7SADG+KnZ93FZ8YRb2JyfkescN3CTL1/a+S0o9DF5H0mkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903276;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=QNWGOU11lh77Ms+S2CT3v29KwqgzQ3JQXwQfLOHqBFU=;
+	b=Os/LP7BJKjb5QNc9EW17Wix+5XhLIplOOoEYhrfnkHzmcJ+SF43yvRP47TutuQJuECPf
+	 Fe8WxRkecnNg0/uLaHZCfkbqDWVLUutcfmlKuL0lXtlJ4QbnWn3j6Alq4jLrD/mi87vww
+	 UvxOVDZXtmLqZRqxBgxWWXhJ/wyZnfpUqRRBYQxzGMtl5Ic5mAvaY0aZgGAGnT9hS4hWG
+	 pXCERrsX+OHKSV331OaS9VcE9U3iJkp9plV4S7dx98O9mOZ7Kjm5GSzip49tyVP3ZGaJq
+	 svAQFDELHeXFt3CbdWRN/kamVSkNMXtVovNw+PaCZUsa1kRrR3xpqeZJGUzU0XtW68g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=radxa.com;
-	spf=pass smtp.mailfrom=radxa.com;
-	arc=none smtp.remote-ip=54.254.200.92
-Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IHcNU1hn;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZQK97xJa;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C0F3606A31A;
-	Thu, 10 Dec 2026 11:45:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C0F3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
-X-QQ-mid: esmtpsz10t1796903017t7d9287ce
-X-QQ-Originating-IP: UWBdos/nlNJSXvl2wSnkfkTTEDaWQrJ/m3x4/Z1hayQ=
-Received: from [127.0.0.1] ( [180.159.160.209])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Thu, 10 Dec 2026 19:43:33 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 13464666976083004731
-EX-QQ-RecipientCnt: 32
-Message-ID: <33BEAC2641A440DC+ecaacc1f-d13f-4fea-b6b5-2bbc79135190@radxa.com>
-Date: Thu, 10 Dec 2026 19:43:32 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D549606A323
+	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 11:47:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D549606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IHcNU1hn;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZQK97xJa
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA6sWH03135487
+	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 11:47:54 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	QNWGOU11lh77Ms+S2CT3v29KwqgzQ3JQXwQfLOHqBFU=; b=IHcNU1hnFcjWatGD
+	ckFyFTIXizoUrKwnd/zk/09IeQNZY1yjb5vqrhi88zQl/k50QkWsHQJhAVh+JVEl
+	ldWhTmyNVB3XKtip+VUSvH9lj4f1PX9lccGScfDBZSlNjnxXNo97Lw1ahjGa/s04
+	A5N1iGBZ9iuHIVX7X0y/OAjcMeSAe6HR3nS1jBpX3J1WY1RqYNaJ/AAWiPcMoQqt
+	K2/chi4Kk4Cp8ZmYMOLqB+iO3s4uupDQNN0fTi3Q3ne3wYlxLG1tecNX/Avby3/a
+	ULuZM6eQNGfcQ/qMzIWs88IxqZ5pJ+J2PNn9JDFMPcsfyalHAKfHUoRdeEnLqqGH
+	NGRmyw==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfb523ydk-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 11:47:54 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55dc507006bso4622771cf.1
+        for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 03:47:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796903274; x=1797508074; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QNWGOU11lh77Ms+S2CT3v29KwqgzQ3JQXwQfLOHqBFU=;
+        b=ZQK97xJazsNvJB3OtsY3Kc1+KCQeVKCIZgW+4p2gvurOH2UveZGxfz4vEAB4Futvde
+         3ZoSLGCtXhSMbny2mUtjqyrTp71jxpx/CV1ePT6SK5eZTp9UYNs2cGPQucnKqgqZGuM3
+         hh5fKdMxGfTP1cuSoyrkA6DgMRIX6c3AORAoVThN8vQJ/ZiH1itNKyh1rPEj5EPvWvAH
+         k/Wc6rCmvUFtdTxnT3ACRkijfjFWNFah9MzIhyBagslrziHT3gGpY6Qg65MOJ/RYjhI5
+         r6uS+8Qwrm+xVlp7hbNtU4DsYKn68KE3SphE2xQ1gtcH1bHyCVC/p8maXZz3OmJ+Kyeq
+         NClQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796903274; x=1797508074;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QNWGOU11lh77Ms+S2CT3v29KwqgzQ3JQXwQfLOHqBFU=;
+        b=BqQllaxL4csVxkktlKJZ+legj3anjyUKdSdoV6sL8ALZQCAV3aDD0ZecbQ7ewHHC+G
+         tRJ0dN9NqdNLy5cdUbWHXPk0Nt4/E2FWsXX4wM9h0AIxAs8ig8tx8+iRAV7NZaq8yKln
+         Pr4fNaF+GO5eMJ3UClBeUe+nTm3qldzmr3aGXyz+wvTupaXGt57qV9BYSbEH9kKbZ5hn
+         1yH5ZmPAaohD7myL0zgTQ81XYJE9NyXJbQjIoHcxV7m76M0/V8VYWVx3Av3xqaGlF73y
+         c0Xoe5mqqPSmUORss8T/nb/lZaV350Z57IscDWt3nwyo5ol+ryRbqdfQzyixm7THMhkR
+         nyyA==
+X-Forwarded-Encrypted: i=1; AL+hErH2xAmWTp12ilsuedDkhEBex1FcoAdz+7mqhmkuhoXmZhfz0Ov7dCs9YU9r7u55CmAq2/a4lSqwkFze9K9S@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0ioYwEoZzDqd3ElU5u+Je0kPWxG1R30etdwPm09/GjT8yXp6B
+	2EOgdsVW+Hm+uZAcuVsaS7JRO+DfRt1pP+Q2dOEPs3AwXHhlnjpovFHdC/NR2H2Aq6CcLB8DwZQ
+	VSK5XYjRj+NqTVgIgZt8HTe6qKc1/OlhhwBNlfF339xiWaZpfGoxmAPjSlM2b8fgoGU1A
+X-Gm-Gg: AZFdTZeF5vdzCtHns1DiqGbVa0ayzqMfgW2WKSHckuVMpxugbHOzXcl6C0Y4Fo+ISIY
+	R5oegoL+lHVau5vtZGpC49v2UgArMd3EwodlBvl0Z4yH8sz72fYjUhvbhEOWhYcPeMe7BXirIct
+	YjyQdkEaEMzTq5WKDvKsaStu5ugBMqJp+jDIBLnMbSGfA8Ef/HQgcCIf950DvKvIYeXQJnPj3uF
+	2qP+0LTAfXmGruqO9aIes7CnySAXdKE2WauP/FQqMiXWWLjPAfoQMndvaA33OaLuywy0A5mSgCf
+	vay2gUP1nem6HzwsRCQCwjZebElTll/6ECPW1fASVin0npVFFzTwfxiGKGGqhbHt43wcZw7/h6e
+	SdDCTvuE+TtQkSgqabTED4SBdAVgAeDCGCOIbsZJuv0yLMIF/fOC82RIV8MCVBKThNGyeAsg=
+X-Received: by 2002:a05:6214:48d:b0:921:f3fe:2536 with SMTP id 6a1803df08f44-923ca4c993emr89047436d6.5.1796903273835;
+        Thu, 10 Dec 2026 03:47:53 -0800 (PST)
+X-Received: by 2002:a05:6214:48d:b0:921:f3fe:2536 with SMTP id 6a1803df08f44-923ca4c993emr89047146d6.5.1796903273395;
+        Thu, 10 Dec 2026 03:47:53 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597bf7c19sm184243766b.34.2026.12.10.03.47.50
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 03:47:52 -0800 (PST)
+Message-ID: <edc4cb63-976d-4f2e-9473-26ad4d71e892@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 12:47:50 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -52,136 +116,61 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Reply-To: sophon@radxa.com
-Subject: Re: [PATCH v4 3/4] arm64: dts: qcom: sc8280xp: add Radxa Dragon Q8B
-To: Christopher Obbard <chris.obbard@oss.qualcomm.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
- Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Bartosz Golaszewski
- <brgl@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Abel Vesa <abelvesa@kernel.org>, linux-pci@vger.kernel.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-gpio@vger.kernel.org, Stephen Chen <stephen@radxa.com>,
- Junhao Xie <bigfoot@radxa.com>, dragon@radxa.com,
- Daniele Briguglio <hello@superkali.me>
-References: <20261029-q8b-dts-v4-0-e8e7438f5545@radxa.com>
- <20261029-q8b-dts-v4-3-e8e7438f5545@radxa.com>
- <179581156894.3905807.15541615145912093878.b4-review@b4>
-From: Xilin Wu <sophon@radxa.com>
-Organization: Radxa Computer (Shenzhen) Co., Ltd
-In-Reply-To: <179581156894.3905807.15541615145912093878.b4-review@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Subject: Re: [PATCH v2] arm64: dts: qcom: glymur-crd: Switch WiFi/BT to
+ pcie-m2-e-connector
+To: Zijun Hu <zijun.hu@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+        Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+        Zijun Hu <zijun_hu@icloud.com>, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261209-gly_cnss_dt-v2-1-50502d595cea@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261209-gly_cnss_dt-v2-1-50502d595cea@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: MGJGmSOirBlJzFzu0ArF+s1Nec6QfQJXNR6/sxFZQvj9q6hSKSGu/soB
-	QXiR7hQzVaVCbnApLbpFO4UD6nMbc+fsbuI9Qkp50Vh30Ue3tkdoYtCJ+EkXJ4jBLgjqMzg
-	nx8yvGiLvANkagXfseIsHsEYA79we4sUKTShPB/R+trwwC4oNW3RqX6wDXmSDx1+A18ySOI
-	UpjAXaBv/jMfyP3imb1EbNqeOBxw6SKtuR2qEUPj7uphsfxEfNCgMl88ev6YcQ04QWy+3TQ
-	SglgYiQOkD95rKHnEtCGjF3bsjoWHOYKsz1YXX9vsM7w/x6osKRNC42+AwF7rJoWWikZLWJ
-	tRi38FPLwAhU8IO2SwHrCwnK25CYb8yvNI6kuuXCBEWTWpBol8qZAyxTXqC5AIXWXEwfmlW
-	7ghZTCTQe82G8B6OvYSDsWu6/d+HDe5gC2Zr6mDuz0PTozIRIQx0QJN+qV6CXVzw1uWJwKv
-	xixFM1JOvTxxOQyWpwyr851SHPbRjGk0forN4E7ZRG3HKK5Wy2QN4+tuLVe16y+WMV3XMe4
-	R4A3D/ZqHRiZtHKfT7RJQUr6fTtqxQvkHGLrz42oN0LzTe0f021xDRWRKDftTLYM5f6nvuc
-	jDhzCUmcQKO/xrj3UC6OhYthZyhllWIpYxYXw/zXeXgF0tilQ4TnaVD10cR1TCoA8Tc9v4k
-	Q/FusEjw/IPUfEf7ESxH2DBhYeI6gGJzgPrn+PdbFxLAKBglaWGiC185o4CwTjWEcjXmKxA
-	yVXQ97ukMiDJvtgFjuuBhyVVoTuRXmpzKLlo4JLvnXJTljpH2e73P4JLTJPgwUy3keCLNaF
-	0X+brFnBTK3UsBVLz2cUddtKPjVWb34hGQk4D54j3rTzIIh6r2FIx9OZ5VFOAfZb1UIZXcR
-	7IWTU8iKPCl3Tm1MBtFB/IaRB/l0HqaPB+QXFBsv0hV7NKigvZeI075vjC5hza3PXxzjZ0I
-	hWIq6cheSMDGP6NviQxY2tuvkIs/KHRBgbHjbv1vDMCpZoExJ4HPmtqoQQsSZmmQ6+EX4NB
-	sT2dWJwXw/rx/CwRMpDLb1MEngy1A=
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-X-QQ-RECHKSPAM: 0
+X-Proofpoint-GUID: 2E9frrQUEWTKG_byCz7WAHeDdCh29lUa
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0NiBTYWx0ZWRfX60cdM2ICZX+f
+ 7nAqVEnnKUf/2oXqjvdB7vbvzazceneQ5Ujo8IOUBibeSurcWJ6R8IV7I9LeETCEemPFA69zljB
+ rUVgvE3mN/89NuiDEIBfxPSTFzQmc+ShKil9DI2LsT9vpMcZZ6y9Y32HC0+2hyMZzFDTQphY3gx
+ nsCv5J8d07I9wU+70dlcH7a6aiVvqlijbDQElMJ0AsApQ5nTbX8QtJ9p4nTgG41/RcBrdsKXMWo
+ gEtrHqntrONx8OJBdMwtEN9tnMS83mBO3epc6Utb/I5L8uETgaA5dPpJwfhfAb07gcIeenl84kv
+ l37zJcJ608zMKgKWvUD9q0GH7LCUFGnRjkwOJt+6ekeQq+sKCJEf2s26+s8xe+/mb8imyWgPomE
+ S9BfoOk7AGf0qC0sd7EsEiyamxYxdCz3PvyFyabR5YMtPFLEbUriBTLRe3yBGpcgri0Uylv/o3b
+ F4m9tVHr6NBfeyPIFhA==
+X-Proofpoint-ORIG-GUID: 2E9frrQUEWTKG_byCz7WAHeDdCh29lUa
+X-Authority-Analysis: v=2.4 cv=GZSCDgXL c=1 sm=1 tr=0 ts=6b1a916a cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=EUspDBNiAAAA:8 a=OGPjrO4cEc9nJecxL8YA:9 a=QEXdDO2ut3YA:10
+ a=uxP6HrT_eTzRwkO_Te1X:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0NiBTYWx0ZWRfX/mOs2hoOd6WJ
+ jl+Wum4lLK4bMdg5BALL4dDDixuZsYL+kPVuUoKZb3o3U2zRm2d41Xxp2vWBcGWjCRwwbVZkIB9
+ l09WcD3A6Y+1HnayN2tw2w9jSoVfIlc=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 adultscore=0 malwarescore=0 spamscore=0
+ clxscore=1015 priorityscore=1501 impostorscore=0 lowpriorityscore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612100046
 
-On 11/28/2026 4:32 AM, Christopher Obbard wrote:
->> Add initial device tree support for the Radxa Dragon Q8B,
->> a single-board computer based on the Qualcomm Snapdragon 8cx Gen 3
->> SC8280XP platform.
->>
->> Describe the following hardware:
->>
->> - UFS and microSD storage
->> - Two M.2 M-key PCIe connectors
->> - An M.2 E-key connector for Wi-Fi and Bluetooth
->> - The TC9563 (QPS615) PCIe switch and its downstream topology
->> - Two USB-C ports with DisplayPort alternate mode
->> - USB Type-A ports
->> - HDMI 2.1 output through the Chrontel CH7218A bridge
->> - WCD9385 headset audio
->> - GPU, video, ADSP and CDSP remote processors
->> - RTC, EEPROM, thermal sensors and the 40-pin expansion header
->>
->> Co-developed-by: Stephen Chen <stephen@radxa.com>
->> Signed-off-by: Stephen Chen <stephen@radxa.com>
->> Co-developed-by: Junhao Xie <bigfoot@radxa.com>
->> Signed-off-by: Junhao Xie <bigfoot@radxa.com>
->> Tested-by: Daniele Briguglio <hello@superkali.me>
->> Signed-off-by: Xilin Wu <sophon@radxa.com>
->>
->> diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
->> index 88230c4e00ea9..cab70c36e420b 100644
->> --- a/arch/arm64/boot/dts/qcom/Makefile
->> +++ b/arch/arm64/boot/dts/qcom/Makefile
->> @@ -335,6 +335,8 @@ sc8280xp-microsoft-arcata-el2-dtbs	:= sc8280xp-microsoft-arcata.dtb sc8280xp-el2
->>   dtb-$(CONFIG_ARCH_QCOM)	+= sc8280xp-microsoft-arcata.dtb sc8280xp-microsoft-arcata-el2.dtb
->>   sc8280xp-microsoft-blackrock-el2-dtbs	:= sc8280xp-microsoft-blackrock.dtb sc8280xp-el2.dtbo
->>   dtb-$(CONFIG_ARCH_QCOM)	+= sc8280xp-microsoft-blackrock.dtb sc8280xp-microsoft-blackrock-el2.dtb
->> +sc8280xp-radxa-dragon-q8b-el2-dtbs	:= sc8280xp-radxa-dragon-q8b.dtb sc8280xp-el2.dtbo
->> +dtb-$(CONFIG_ARCH_QCOM)	+= sc8280xp-radxa-dragon-q8b.dtb sc8280xp-radxa-dragon-q8b-el2.dtb
->>   dtb-$(CONFIG_ARCH_QCOM)	+= sda660-inforce-ifc6560.dtb
->>   dtb-$(CONFIG_ARCH_QCOM)	+= sdm450-lenovo-tbx605f.dtb
->>   dtb-$(CONFIG_ARCH_QCOM)	+= sdm450-motorola-ali.dtb
->> diff --git a/arch/arm64/boot/dts/qcom/sc8280xp-radxa-dragon-q8b.dts b/arch/arm64/boot/dts/qcom/sc8280xp-radxa-dragon-q8b.dts
->> new file mode 100644
->> index 0000000000000..e0fae337ab667
->> --- /dev/null
->> +++ b/arch/arm64/boot/dts/qcom/sc8280xp-radxa-dragon-q8b.dts
->> @@ -0,0 +1,2053 @@
->> +// SPDX-License-Identifier: BSD-3-Clause
->> +/*
->> + * Copyright (c) 2026 Radxa Computer (Shenzhen) Co., Ltd.
->> + */
->> +
->> +/dts-v1/;
->> +
->> +#include <dt-bindings/gpio/gpio.h>
->> +#include <dt-bindings/leds/common.h>
->> +#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
->> +
->> +#include "sc8280xp.dtsi"
->> +#include "sc8280xp-pmics.dtsi"
->> +
->> +/delete-node/ &pil_video_mem;
->> +/delete-node/ &pil_nsp1_mem;
->> +/delete-node/ &remoteproc_nsp1;
->> +
->> +/ {
->> +	model = "Radxa Dragon Q8B";
->> +	compatible = "radxa,dragon-q8b", "qcom,sc8280xp";
->> +	chassis-type = "embedded";
->> +
->> +	aliases {
->> +		serial0 = &uart17;
->> +		serial1 = &uart2;
->> +	};
+On 12/10/26 6:14 AM, Zijun Hu wrote:
+> Glymur CRD and all its derived variants attach WiFi/BT via an M.2 Key E
+> slot. Switch from the fixed "qcom,wcn7850-pmu" to the dedicated
+> "pcie-m2-e-connector" to support more types of WiFi/BT cards.
 > 
-> It would be good to include stdout-path so that userspace knows the
-> default serial console.
-> 
+> Signed-off-by: Zijun Hu <zijun.hu@oss.qualcomm.com>
+> ---
 
-I believe that would slow down the boot process even when the serial 
-console is not needed.
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
--- 
-Best regards,
-Xilin Wu <sophon@radxa.com>
+Konrad
