@@ -1,110 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897010;
-	b=fH7boE6SlkAGdUg/GADgGuP61Gi7fbGCNsfDVFZ/JpwiMIW7ytsrUU2+1GkFhmhjW9zj
-	 cS3LepXJtkZ/FAthDk4M3i0Vrr6T41Va2Uesh6VqbJ2PfT1wT0cWH7K7TVYqVxIc5jWJr
-	 FvxVp5oPjXcEtXx8Xhz99M+qXWPPE5j4tmEpLLg/V753pg0EOx1oDdi607YKc2Dnj/2WQ
-	 Vevl5My+lt3anP0BUCEy2G2pfo+qzUlOZ4sccaFAER+6SPg3I+PM4FQretSTZdlI9Sx9L
-	 NH3UIUeJiR0BhCsDPH/2jLyGNuXJf8jynw/A+HokYqiC3u9Nq2apOMrTko7LieMff2A==
+	t=1796897070;
+	b=tJBGCqICnWsmJvhO2DByu8s3AfbfdrBHWA2+BpZufJ2RKCanThB3Y6Dz/Jo6Yj/Ft8gk
+	 fpIrRZexwCP7CwNUwexXxypA9a02UrgYr6XMSbaNWR77+SVxSSH3SA44a7edY59pUx399
+	 gp/kAzZf91KNu5PR+TZdjGzS+P78mG0Gr8ARv1btjGKutYzyIqkw8g5D6Vp76uHyBQ0n7
+	 HSwLeKQNEohLXnAnFU8DpDO78OyD4kAGSiIxJ22uz1T+7bKmfzIL3oVS/L2/ZLqLnb/fn
+	 WLkaxaHwWdZzOQibM/Pg18F0JnRdy5J0289TVO5gbmlzRJxfASNG3VCYkuI5CnqBbqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897010;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897070;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=e/vFwidO22tIi65Goid7UaCoCHNsLlU+yA1BxxFAqXE=;
-	b=JwZM5qwUMdpmT//i83BuPcQopFuer1jz67kUrRPi6Q1vBHdF04MTFhxKWh4ifux/GET3
-	 qbEjbPKX9UT0xczVXdgnBVKNWT1Z86oxH640dXPgDx5lnbCCHM2Pf6+Zr+ERocaCS4m8C
-	 Y92Z2xfMbAp1hma+A9sJaPWTmnuUGn0lv/sh9pPdI7FTUuK/ETEmCiLuYjL5l6ytTlMJb
-	 14gYfvpJ+bgpW+JnbIZbdeK/9PsrQefmRy47tcLGWRgj5q4kwfcCO/+PkszWihstIBs+e
-	 R8CemRF62Fr3jkZ8rTXLOrAbD6U0mBO9FcGAoAmA4+Isjt1LgrXs2+Bil6moBPrI1wA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=EvvDBXx+lReKG/hAcEFXfT7mAnxe7KF5lbPauuzsprE=;
+	b=oeX0JBPbc5/n92RDigUzdDONLeJDDk8GWtQzGZ2kAQm2/Ie09F8eeuuKzdrByMTvIy69
+	 0IOG3ULT5EF2HwPMFUtL5mu+9he/QLDtOkMlBg3C5rxL48aQLBrKvkkcFVbnLcQa+qEQd
+	 y/pvM1SJXzw7XE6WoaNbeNPOpt9mqn20cFox9upLFEQjh2dzRtLa3g1xl4FTAoyoJYtk2
+	 aysdRoNcraaFmLjtZI0NLTq/thYcQLxsKIpP9PYQHBQw2m19fmHvPknXEOKmQaIksXqPU
+	 6cvPaEYI7swS2fPjNXs/d1hBpi3vxqz94NU9rM81XVPCQG9a6qYkb4WB0tCvVkgr8vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UCXMaxyL;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hL9t4w4C;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XvdfKDeE;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="XA/bq69A";
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A088B60A2637
-	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 10:03:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A088B60A2637
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87066606A6B4
+	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 10:04:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87066606A6B4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UCXMaxyL;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hL9t4w4C
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA8CCX8513623
-	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 10:03:05 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XvdfKDeE;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XA/bq69A
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA4RLMa2397350
+	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 10:04:27 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=e/vFwidO22tIi65Goid7Ua
-	CoCHNsLlU+yA1BxxFAqXE=; b=UCXMaxyL5k6vQD8gEGRIVHfntXyIAVxv8Q/79M
-	G3RmysnYeUqvDBJznEBDu74DkjBM8syJC5jzbPdeynsBVQBa6M9BrhOYt8Sq4vsd
-	zeMbreAnEjSG4B+54N7QdNOazzioJufK5QqPiy67nVzSBMyiKbtTNCfHHXUXu23o
-	EMQFq68PKY4+dvWodjrZvI4iq4hxXj9BcfpukPjYhav2XtenojRAbOVmcy+Ezaqs
-	QDj9yJAoaHfa99rNfAkcQ/sp9AC1sw9JQ8r9faN5MxCd+Rs+O4igSqoUPvn/YIRh
-	Oxfvsul9vQqsyJ3+kR7nQ4wQnmqKPaR9XIz3gWwR6eJ1Kq9Q==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfc0k37ua-1
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=EvvDBXx+lReKG/hAcEFXfT7m
+	Anxe7KF5lbPauuzsprE=; b=XvdfKDeELV4lecl96uyJLn1HwBZVsdiY+Pb4aagJ
+	Rzkj13Tx0KADCNRn0CjEjwTsMzHKZiOIuKfXdLaroa5277pCL22sgx/NG9/kgu+a
+	TOfQUBPwhdvPF78IyucnzFY47neH90iPzr+sdU2hFZWoV8u4tsaj2Qxn54m9UNr9
+	sEbQWic3GC4B2c9Il+1G5Hyye1lPQ+WbFufQ/ShZJGNjne7+CB2gdeSeD0dXC7lc
+	n/kTOk2mw1tbUUA54WxCpg2X84KI9vN0tDBs+ileVaEKZNmmczG7TXbS55DRTK3Q
+	i4Tz1jQdklG9CnU/WfcjYEBT2LtF8IeizNsd3AWvZCcvjw==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfn2n95tt-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 10:03:05 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-9495dd0f07eso341988785a.0
-        for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 02:03:05 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 10:04:27 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-387568f8f14so430429eec.1
+        for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 02:04:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796896985; x=1797501785; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=e/vFwidO22tIi65Goid7UaCoCHNsLlU+yA1BxxFAqXE=;
-        b=hL9t4w4CYl4Czo5k90KVUMvW1kIlDbk+BWEFgt9V06rLMkGVEi8Dp/29dLtaou1+Si
-         bFF0vzMQDa+HamGgNWBLoML9tdhHrfvRXy8HUk0ZI6N+FqHXkVPGX9hick/o3+JZLlNu
-         KZn+RrCkpJrHnQHv/Gm9xRic/r59JDvwevXNykhu+h3cXN+N+DD5NuU08RPoKmjoJJBi
-         ZxoJaMP54J48tC7ra3HbDaYsSJQIBZrhB4r8CsXa22vjsIoAuN0W78GyBGotzZeoTEmG
-         MA5u5Tk9IQgMcPkrSutPAcM6ZcE2DgQt+MHkSs6fakxma/8vjh0TQBl5UE8T/WixyqV+
-         V7Pw==
+        d=oss.qualcomm.com; s=google; t=1796897066; x=1797501866; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EvvDBXx+lReKG/hAcEFXfT7mAnxe7KF5lbPauuzsprE=;
+        b=XA/bq69ALti81Jpgvr8gXfF6/PZ9OpQnowkxh6aEVz6nJhThxIiKqjnDIzSglieBX2
+         izSrpocN95V7qyOWzd55U/nknMRMDTvSZTh9QY14aYxwV4CYtQIWNFaMvbSs7O+lYTOb
+         aCuPkyWrWkx+tE+OT92aEddRcTGmhyt0kGAvs69yyV0KIRIgde/vwkKuL3HomddIGP+/
+         N11afXOIPtEmlbq6Zq+z62VwiUJosJBqVGMB3RHE6HAQdloG6gOy/ENTn9GvXUT71x9p
+         NhLvX9Jethpm4CjlunTopouDMzkep4Qz4sCbulCVcoh0ITEWFVdwvCC7Ta8+Gs90LgsO
+         86BA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796896985; x=1797501785;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=e/vFwidO22tIi65Goid7UaCoCHNsLlU+yA1BxxFAqXE=;
-        b=N19IEsd7tkiHkz8Lm7tHIKIg39LsIzXynFF8B+n3cubwh3DWvvspVMAGIa2ikvYKFl
-         uS1TBPSqeYQMqNRbx+xQ475kmuYhh8dmqwKzH/l9EWsyyV8SQ6WqdHegX/NLVW4WEWuY
-         8Q4pnxCztD7LBxpUa74pRPC7AfCXVija5E8iwRWxj4oq+ys+o/WD/ECfk6qn2o96SPG5
-         0kYkj4I7o+HEXbSaaOrV21voJM3UuUWeIe0vjmDoRZHPDQ01bdkRKXt43KAmCSXx5rYz
-         4QTBsUPLI/2J/zmCOLY150BG8YQTOTk+ZMh4/E5W7m6ZKHTdF4pTzWcYYz4AaWMtLtoZ
-         9i/w==
-X-Forwarded-Encrypted: i=1; AL+hErF9xDy4GE1Z1AjyUOEN7Gd97IVtvR2nQAT4nAZKQc3cJSzVtVZhsGZl/AHjTMBR5aBWG8zU31rrhcYh/PdN@vger.kernel.org
-X-Gm-Message-State: APuU4Z8iB5bQybvd75wEC2Z9jri3e4nmvFYYhgSwf2hWU/hcNaZuyeJ1
-	gGmiCLc+udo7js/C/AJPchGbnfatCDj1P2Extddwxp3o2UAzgZmEVLWQy4ckUNRT/i75mK3xalA
-	5FZBooAXTVjlHiel+41CIr88r9VSg0/19+N0mprxI0ZLuB9nHrLEkZk0zfC44g87/GTSY
-X-Gm-Gg: AZFdTZdWgq2RPWlUe4dqUOvFHBOW2sLqClgw1i1c66/SkI72dQrApvTsKb7Etn69HCw
-	AEnA78pHOdggvNz1Fffqvxv3J+FhEy3TemjtCRtbhNQxiAGkPMshgShDre44zTzbLErY/MBfE3w
-	nuFAgzZoYvjFsbFYstN/EFp1GUZWsglQUi5XxCipoHfDSYKxZZIJ32oDEksZ7G1tpMsqy47mikf
-	Wr+zB0rSeTqf4w/29YaCGKprV6i8LviI8TFh5pZX36ME1yiE6PxVBY8yACEuoCIuVF7wp5IM2Wt
-	5y2ulz8fvXl4m7XO1LR64uiP9xlR2VA+Bh6e3MYK8/7jVPMmgOeKEM5mmkYJOTLiDExO3G+K32l
-	hqSE6SQNXDXTNEu8qXkLO5YvJTUqTPHRFb9yTgobS/AS2FWxcICDgYLoweyqZ72+9sOG3Zdr56B
-	NIBQuSfuORFUNJPUl6/2YN+M27lwEJ9IpxAKk=
-X-Received: by 2002:a05:622a:2305:b0:55d:3350:d260 with SMTP id d75a77b69052e-55e7da21431mr81581651cf.22.1796896984831;
-        Thu, 10 Dec 2026 02:03:04 -0800 (PST)
-X-Received: by 2002:a05:622a:2305:b0:55d:3350:d260 with SMTP id d75a77b69052e-55e7da21431mr81581081cf.22.1796896984287;
-        Thu, 10 Dec 2026 02:03:04 -0800 (PST)
-Received: from yongmou2.ap.qualcomm.com (Global_NAT1_IAD_FW.qualcomm.com. [129.46.232.65])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c41e7f2sm44396981cf.8.2026.12.10.02.02.59
+        d=1e100.net; s=20260707; t=1796897066; x=1797501866;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EvvDBXx+lReKG/hAcEFXfT7mAnxe7KF5lbPauuzsprE=;
+        b=UH/o/h9Cm40EVclmVRhYz8ZOd+rvZu4pkObwH1hkvgZnmIy3Sk2Y12w3tK+V1OQU+v
+         zHGM30sT5tK2HJAyH8t0jbz03StMN9kw0r1EYe2CHWd1IEFKIpPzzQiVgcGhW3JRoBJH
+         tORVFWArUi724mEOfrXcxw5HOHkJtd8GF1/Tffg/r/w0m/7qnD87yiXHYpuqayncsoB5
+         V7NUijMuBFgmqtTJ0MY/i03AadBmAjtqkPtW7alAwORGTPSbSe5nNxDINIPdFp6lAEhZ
+         yMJLLy5wQm2HmJ8Ij/bl350mACNx+yzTouPopvgMVVoQsvKkReQZ1HhtmWL2Q9nhpxyd
+         OTuA==
+X-Forwarded-Encrypted: i=1; AL+hErGttmDRcp2Q6OyM99Q3Wl6uVvNiJnIZ16AkBqbZRdKNBK02y69re8j3MLkT07R+ts1750V+nPKpbLm+z2SD@vger.kernel.org
+X-Gm-Message-State: AB4q+uERU1quHSytCCFD0rDZR1163fSLL3nVsFPm1ZHD54GYLxQVdiln
+	lvqalVRrLWNotxnogNuUz7YBRUd81EkURq1SpOWy3DvnbGYJi2Y6vyWw62oiv7xO4lETcO1WuoV
+	Mj5xzgjSbJMTidrzwrt2q9j4KKs/kaY/mtVKbU0OZY91D7kjGYDwhfdFwe9nRqd0LqxhL
+X-Gm-Gg: AZFdTZf6bvDBvmM/5YbKmbfgD9YgwhagSZ7AV66xUqMI7KAif7SUpu5K9V9SbbjBw4s
+	pZj2VX6kT+Puv+SbiVmfPOYmOQGnM9a4bEO53PB3vGXJJJZCju07TIuy7nUJbbDaVERO1t+ckZO
+	1W/sysmixvDE+OjP6RW3WgWwmmBl05lKrKxYvWWF6Izr65DD4kXhlg2PLMhKUuZFR+m2xbRobUB
+	rn3uibuD2HQnUcjo514cVLNKyWkd+151UrGk0duZTK4GNWTzkROXSS3gjVroL7YhLC+xXu2D+5u
+	koJOzYOAznpG/qvMmAo4LsMqfn8ZxAI+4/z+mHBiSzHff7x57sDDCAlTKNMLpZwfTLBp/jcO99+
+	8Aka43suB8zCD3l20QxjiSLLgfp0qGYf91G2Z/87SWKUxhGwskeGeuSBAI8hHmn8URC2bsrxUTL
+	YhnYNpqEzvTedQ9+xOKRMHSA==
+X-Received: by 2002:a05:7300:8cac:b0:386:1920:ea0c with SMTP id 5a478bee46e88-389bc408bfbmr6926362eec.37.1796897065719;
+        Thu, 10 Dec 2026 02:04:25 -0800 (PST)
+X-Received: by 2002:a05:7300:8cac:b0:386:1920:ea0c with SMTP id 5a478bee46e88-389bc408bfbmr6926321eec.37.1796897064985;
+        Thu, 10 Dec 2026 02:04:24 -0800 (PST)
+Received: from hu-petche-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef97905sm17321990eec.16.2026.12.10.02.04.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 02:03:04 -0800 (PST)
-From: Yongxing Mou <yongxing.mou@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 18:02:48 +0800
-Subject: [PATCH] drm/msm/dp: don't change the plugged state from .detect()
+        Thu, 10 Dec 2026 02:04:24 -0800 (PST)
+Date: Thu, 10 Dec 2026 02:04:22 -0800
+From: Peter Chen <peter.chen@oss.qualcomm.com>
+To: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
+Cc: Thinh.Nguyen@synopsys.com, gregkh@linuxfoundation.org,
+        linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+        krishna.kurapati@oss.qualcomm.com,
+        krzysztof.kozlowski@oss.qualcomm.com, robh@kernel.org,
+        conor+dt@kernel.org, krzk+dt@kernel.org, p.zabel@pengutronix.de,
+        wesley.cheng@oss.qualcomm.com
+Subject: Re: [PATCH v6 3/7] usb: dwc3: qcom: Recover controller state after
+ power loss in system suspend
+Message-ID: <axp5JrP4PP9lbJdy@hu-petche-lv.qualcomm.com>
+References: <20261209142152.3389756-1-faisal.hassan@oss.qualcomm.com>
+ <20261209142152.3389756-4-faisal.hassan@oss.qualcomm.com>
+ <axpqBM-sLJAyPzas@hu-petche-lv.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -114,154 +127,196 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-msm-dp-prebootfix-v1-1-e41513b19782@oss.qualcomm.com>
-X-B4-Tracking: v=1; b=H4sIAMd4GmsC/yWNwQ6DIBBEf8XsuSSwgtX+SuNhkbXlgFiwTRPjv
- 3dTj+9NZmaHyiVyhVuzQ+FPrDEvAubSwPSk5cEqBmFAjZ1Bo1WqSYVVrYV9ztscv2pmz4MbLHq
- NID2JRP837+PJhV9vmd5OCZ4qqymnFDe5coPu2VFrbGtDz1ab+aod6c5RcK2deuo8IsF4HD/8A
- pvtrwAAAA==
-X-Change-ID: 20261210-msm-dp-prebootfix-febe95942b02
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        freedreno@lists.freedesktop.org, stable@vger.kernel.org,
-        Yongxing Mou <yongxing.mou@oss.qualcomm.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796896979; l=3479;
- i=yongxing.mou@oss.qualcomm.com; s=20250910; h=from:subject:message-id;
- bh=b8pvD/ljxolG/ngevfxGKDWOLYbDg0AsQXK6CrAPHdc=;
- b=hsQaAYYH0VScXRhazuSaD26qN9jIQIgHwDt8u2uzqDfCZ/yJx0eClRUFxR20f2kvnmOeF40xB
- 0CsrpfcSbO1BWCsfBizSfVf5WJDb16e563X1JO1ECfbhoHiCVtVTlLa
-X-Developer-Key: i=yongxing.mou@oss.qualcomm.com; a=ed25519;
- pk=rAy5J1eP+V7OXqH5FJ7ngMCtUrnHhut30ZTldOj52UM=
-X-Proofpoint-GUID: coAaP-nIrPGlB6n8cR5PiBVWkb9OSKLA
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAzOSBTYWx0ZWRfX0Kwmy3fjrcKe
- E5CYEPvQnNslgK4Uwk+wukOoKk+RUVuvswRo4h8Yg8z+Nr7vUdbg5G2LdJzjz07wkgAxLcJrHKN
- nYTd94/M1nVnDWjX/xuPf8nD13PE+go=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAzOSBTYWx0ZWRfX2cKkamOnM1BR
- 2XnTDjeAcdOEI33ktDHRytcEo6qk+qUJ5yRLQ48IKVTaC5ovi44cWppaK1cRUsHF6RFO8vbah+A
- 8OamcIaKL3Eto3CLoGakEHybI/ES0lLoP2KyAHZooifumSLR/zEbfqWvfNNebb3iERlGClkBfn2
- J8PvxdnmEqQWyza37CyyIoS8Q6BK7OSGPSkFhsXaCm+xP1coWAFfGyweGB4oK2w3h+Bd0O4/3LS
- +jMIngnR8ww/hiF1UKmReOpigBIhfiTwqKgMEI/Bb7YH+JHRtD07pQPo4fiBK3xn5EYQ8tUNpBL
- yCgiy7SS68iMlvIvS5UdIValItfeen0HuuDbvDrKwkOerprE5g8LwGKYY7HAHgl/iccvy1QI2v7
- PklznPbqvWh+OqBfa9+DmKOWpIEOp+OBeY28q8uv/No9phlcci6iKmw510rpg6OXpymCYxouNDQ
- trbHAQOghuOqzEqFSPg==
-X-Proofpoint-ORIG-GUID: coAaP-nIrPGlB6n8cR5PiBVWkb9OSKLA
-X-Authority-Analysis: v=2.4 cv=LaOpeTfi c=1 sm=1 tr=0 ts=6b1a78d9 cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=C3Dk8TwHQYyIj7nOf9RCJw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=XtaMisPU_QFAQ5yu0Z8A:9 a=QEXdDO2ut3YA:10
- a=IoWCM6iH3mJn3m4BftBB:22
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axpqBM-sLJAyPzas@hu-petche-lv.qualcomm.com>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAzOSBTYWx0ZWRfX98qop3XIQEZT
+ ScJzoKOBvOZDwSmfAZK9gzMzj76KIBB89azYl5+a5wU2YpmDliVhUYYmUhvgTNW98ioaY757R1X
+ WEz5aixmPkdGjEn4W+QKncEtxkEz314ul4CzFhYJxXmGDSJT+I38gQlYHgmxQu1UPVhUbdokaQ2
+ iXnPrcZ0a3Puw54g/+2lXPki+BFkzg7oliEh3WrAb8M7M8i5jqu1nPmkpm00EP8EIZDI10aRZoZ
+ LsYVsSc65ai6aqbDifgoLFabx0bK3E8R0by8mag2Cr272QsQPf2OSdwVSiH6zcqmh1oHKaPCMmE
+ KGD01YOUOCWFAfrfrQseRHAge8T114VVaX5Kb3jDRZ8YiHE9nXP8qIjgaRxQGg6hVQdMph2Efo2
+ H8VZ/XfTgHnwK3+oYJ3xn6TqG0OhxdDmlE9zJ1ua2IbZyJCfj1faeIFLCrMWMzuIjItqTJ63W3v
+ vr0CVEy3nBoevqaSI4g==
+X-Proofpoint-ORIG-GUID: _3w-AkZZ9VJpHPRcsmA33bgxKo_eFjAg
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAzOSBTYWx0ZWRfX+4lXluol9OQE
+ 3xZpylNHGGLKN8x3bSch7urWZ4drO5LwKzN9kFtwhuO0yXM7B+TavhT1aX973wbiVe9aJeJTGqJ
+ rIo+eDlTTh/TGC2V0NDhHMR4+bXVHfo=
+X-Authority-Analysis: v=2.4 cv=dd4VTnXe c=1 sm=1 tr=0 ts=6b1a792b cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=EUspDBNiAAAA:8 a=G5eTq_TkBBLtOxkbJPwA:9 a=CjuIK1q_8ugA:10
+ a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-GUID: _3w-AkZZ9VJpHPRcsmA33bgxKo_eFjAg
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 phishscore=0 clxscore=1015 malwarescore=0 bulkscore=0
- suspectscore=0 adultscore=0 spamscore=0 priorityscore=1501 impostorscore=0
+ suspectscore=0 spamscore=0 phishscore=0 adultscore=0 lowpriorityscore=0
+ malwarescore=0 impostorscore=0 priorityscore=1501 clxscore=1015 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100039
 
-Since commit c354a5ff0cef ("drm/msm/dp: don't take extra references on
-multiple plug events"), msm_dp_hpd_plug_handle() returns early when
-dp->plugged is already set. msm_dp_bridge_detect() sets plugged when it
-finds a DPRX, and drm_bridge_connector_detect_ctx() calls .hpd_notify()
-right after .detect(). With a sink that is already connected at boot,
-the first .detect() from the fbdev client runs before the first plug
-event, so the plug handler then skips msm_dp_display_process_hpd_high():
-neither the link capabilities nor the EDID are read, and the connector
-has no modes until the sink is replugged.
+On 26-12-10 00:59:48, Peter Chen wrote:
+> On 26-12-09 19:51:48, Faisal Hassan wrote:
+> > On SA8255P, automotive platform requirements call for powering down the
+> > controller's GDSC and entering VDDmin on the APPS side during system
+> > suspend. The controller therefore loses all of its state across system
+> > suspend, regardless of whether wakeup is enabled. Runtime suspend does
+> > not remove power.
+> > 
+> > Add a per-compatible flag, power_lost_in_suspend, and use it to recover:
+> > 
+> >  - Assert and deassert the controller reset on system resume, so the
+> >    controller starts from a known state. Skip this on runtime resume
+> >    as the controller keeps its state there.
+> >  - Set needs_full_reinit, so dwc3 core powers the core off and
+> >    reinitializes it on resume. The xHCI host is then reset as well, as
+> >    dwc3 tells xhci-plat that power was lost.
+> >  - Return 0 from .prepare, so the PM core does not apply direct_complete
+> >    to a runtime-suspended device. The system resume callback must always
+> >    run to reset the controller.
+> > 
+> > This follows dwc3-imx, which also sets needs_full_reinit because the
+> > controller loses power across system suspend.
+> > 
+> > Co-developed-by: Sriram Dash <sriram.dash@oss.qualcomm.com>
+> > Signed-off-by: Sriram Dash <sriram.dash@oss.qualcomm.com>
+> > Signed-off-by: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
+> 
+> Reviewed-by: Peter Chen <peter.chen@oss.qualcomm.com>
+> 
 
-plugged belongs to the HPD plug and unplug handlers, which set it while
-holding a runtime PM reference and clear it when dropping that
-reference. Make .detect() a pure query: leave plugged alone and drop the
-runtime PM reference it takes on every exit. The plug handler, which
-runs right after it from .hpd_notify() or from the HPD event, takes its
-own reference.
+Oh, sorry, I have not checked sashiko's email again, I checked the email
+sends to or cc me, but sashiko's reply only sends to author and mail list.
 
-This also fixes two runtime PM reference leaks present since commit
-3ea2d1c3d154 ("drm/msm/dp: turn link_ready into plugged"): every
-.detect() while plugged took a reference that was never dropped, and a
-failed DPCD read while plugged cleared plugged, so the unplug handler
-returned early and leaked the plug handler's reference.
+Faisal, I think both issues sashiko reported are valid, would you please
+address them?
 
-Fixes: c354a5ff0cef ("drm/msm/dp: don't take extra references on multiple plug events")
-Fixes: 3ea2d1c3d154 ("drm/msm/dp: turn link_ready into plugged")
-Cc: stable@vger.kernel.org # v7.2+
----
-Signed-off-by: Yongxing Mou <yongxing.mou@oss.qualcomm.com>
----
- drivers/gpu/drm/msm/dp/dp_display.c | 20 +++++---------------
- 1 file changed, 5 insertions(+), 15 deletions(-)
+Peter
 
-diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
-index 3493cffb989a..19be4733fc5c 100644
---- a/drivers/gpu/drm/msm/dp/dp_display.c
-+++ b/drivers/gpu/drm/msm/dp/dp_display.c
-@@ -994,26 +994,22 @@ enum drm_connector_status msm_dp_bridge_detect(struct drm_bridge *bridge,
- 	DRM_DEBUG_DP("aux link status: %x\n", ret);
- 	if (!priv->plugged && !ret) {
- 		DRM_DEBUG_DP("aux not connected\n");
--		priv->plugged = false;
- 		goto end;
- 	}
- 
- 	ret = drm_dp_read_dpcd_caps(priv->aux, dpcd);
- 	if (ret) {
- 		DRM_DEBUG_DP("failed to read caps\n");
--		priv->plugged = false;
- 		goto end;
- 	}
- 
- 	ret = drm_dp_read_desc(priv->aux, &desc, drm_dp_is_branch(dpcd));
- 	if (ret) {
- 		DRM_DEBUG_DP("failed to read desc\n");
--		priv->plugged = false;
- 		goto end;
- 	}
- 
- 	status = connector_status_connected;
--	priv->plugged = true;
- 
- 	if (drm_dp_read_sink_count_cap(connector, dpcd, &desc)) {
- 		int sink_count = drm_dp_read_sink_count(priv->aux);
-@@ -1025,19 +1021,13 @@ enum drm_connector_status msm_dp_bridge_detect(struct drm_bridge *bridge,
- 	}
- 
- end:
--	/*
--	 * If we detected the DPRX, leave the controller on so that it doesn't
--	 * lose the state.
--	 */
--	if (!priv->plugged) {
--		if (phy_deinit) {
--			msm_dp_aux_enable_xfers(priv->aux, false);
--			msm_dp_display_host_phy_exit(priv);
--		}
--
--		pm_runtime_put_sync(&dp->pdev->dev);
-+	if (phy_deinit) {
-+		msm_dp_aux_enable_xfers(priv->aux, false);
-+		msm_dp_display_host_phy_exit(priv);
- 	}
- 
-+	pm_runtime_put_sync(&dp->pdev->dev);
-+
- 	return status;
- }
- 
+> Peter
+> > ---
+> >  drivers/usb/dwc3/dwc3-qcom.c | 46 ++++++++++++++++++++++++++++++++++++
+> >  1 file changed, 46 insertions(+)
+> > 
+> > diff --git a/drivers/usb/dwc3/dwc3-qcom.c b/drivers/usb/dwc3/dwc3-qcom.c
+> > index 9caf4608bf3c..bc2549923ec5 100644
+> > --- a/drivers/usb/dwc3/dwc3-qcom.c
+> > +++ b/drivers/usb/dwc3/dwc3-qcom.c
+> > @@ -70,6 +70,10 @@ struct dwc3_qcom_port {
+> >  	enum usb_device_speed	usb2_speed;
+> >  };
+> >  
+> > +struct dwc3_qcom_priv_data {
+> > +	bool power_lost_in_suspend;
+> > +};
+> > +
+> >  struct dwc3_qcom {
+> >  	struct device		*dev;
+> >  	void __iomem		*qscratch_base;
+> > @@ -89,6 +93,12 @@ struct dwc3_qcom {
+> >  
+> >  	enum usb_role		current_role;
+> >  	bool			has_eusb2_phy;
+> > +
+> > +	bool			power_lost_in_suspend;
+> > +};
+> > +
+> > +static const struct dwc3_qcom_priv_data sa8255p_dwc3_qcom_priv_data = {
+> > +	.power_lost_in_suspend	= true,
+> >  };
+> >  
+> >  #define to_dwc3_qcom(d) container_of((d), struct dwc3_qcom, dwc)
+> > @@ -437,6 +447,23 @@ static int dwc3_qcom_resume(struct dwc3_qcom *qcom, pm_message_t msg)
+> >  	if (!qcom->is_suspended)
+> >  		return 0;
+> >  
+> > +	if (qcom->power_lost_in_suspend && !PMSG_IS_AUTO(msg)) {
+> > +		/* Runtime suspend keeps power, so there is no state to recover */
+> > +		ret = reset_control_assert(qcom->resets);
+> > +		if (ret) {
+> > +			dev_err(qcom->dev, "failed to assert resets, err=%d\n", ret);
+> > +			return ret;
+> > +		}
+> > +
+> > +		usleep_range(10, 1000);
+> > +
+> > +		ret = reset_control_deassert(qcom->resets);
+> > +		if (ret) {
+> > +			dev_err(qcom->dev, "failed to deassert resets, err=%d\n", ret);
+> > +			return ret;
+> > +		}
+> > +	}
+> > +
+> >  	/*
+> >  	 * If a later step fails, the wakeup interrupts stay disarmed, as a
+> >  	 * level-triggered wakeup line could otherwise keep firing while the
+> > @@ -710,6 +737,7 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
+> >  	struct dwc3_qcom	*qcom;
+> >  	struct resource		res;
+> >  	struct resource		*r;
+> > +	const struct dwc3_qcom_priv_data *priv_data;
+> >  	int			ret;
+> >  	bool			ignore_pipe_clk;
+> >  	bool			wakeup_source;
+> > @@ -721,6 +749,10 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
+> >  
+> >  	qcom->dev = &pdev->dev;
+> >  
+> > +	priv_data = of_device_get_match_data(dev);
+> > +	if (priv_data)
+> > +		qcom->power_lost_in_suspend = priv_data->power_lost_in_suspend;
+> > +
+> >  	qcom->resets = devm_reset_control_array_get_optional_exclusive(dev);
+> >  	if (IS_ERR(qcom->resets)) {
+> >  		return dev_err_probe(&pdev->dev, PTR_ERR(qcom->resets),
+> > @@ -814,6 +846,8 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
+> >  	probe_data.ignore_clocks_and_resets = true;
+> >  	probe_data.properties = DWC3_DEFAULT_PROPERTIES;
+> >  	probe_data.properties.skip_phy_init = true;
+> > +	/* Controller loses power on system suspend, even with wakeup enabled */
+> > +	probe_data.properties.needs_full_reinit = qcom->power_lost_in_suspend;
+> >  	ret = dwc3_core_probe(&probe_data);
+> >  	if (ret)  {
+> >  		ret = dev_err_probe(dev, ret, "failed to register DWC3 Core\n");
+> > @@ -902,6 +936,14 @@ static void dwc3_qcom_complete(struct device *dev)
+> >  static int dwc3_qcom_prepare(struct device *dev)
+> >  {
+> >  	struct dwc3 *dwc = dev_get_drvdata(dev);
+> > +	struct dwc3_qcom *qcom = to_dwc3_qcom(dwc);
+> > +
+> > +	/*
+> > +	 * Resume must always run to reset the controller, so don't let the
+> > +	 * PM core skip it for a runtime-suspended device (direct_complete).
+> > +	 */
+> > +	if (qcom->power_lost_in_suspend)
+> > +		return 0;
+> >  
+> >  	return dwc3_pm_prepare(dwc);
+> >  }
+> > @@ -946,6 +988,10 @@ static const struct dev_pm_ops dwc3_qcom_dev_pm_ops = {
+> >  };
+> >  
+> >  static const struct of_device_id dwc3_qcom_of_match[] = {
+> > +	{
+> > +		.compatible	= "qcom,sa8255p-dwc3",
+> > +		.data		= &sa8255p_dwc3_qcom_priv_data,
+> > +	},
+> >  	{ .compatible = "qcom,snps-dwc3" },
+> >  	{ }
+> >  };
+> > -- 
+> > 2.34.1
+> > 
+> 
+> -- 
+> 
+> Thanks,
+> Peter Chen
 
----
-base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
-change-id: 20261210-msm-dp-prebootfix-febe95942b02
-
-Best regards,
 -- 
-Yongxing Mou <yongxing.mou@oss.qualcomm.com>
 
+Thanks,
+Peter Chen
