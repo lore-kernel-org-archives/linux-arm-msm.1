@@ -1,90 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911952;
-	b=CS93inkAirn4LrGslXogdNczCvgZRGvNNg6ETMBw5oM5fsXtSK2SE6oK8Sw3f6gDTSPg
-	 EdnakyctmB0PKSV3pMbKT9pkQV//plXES3MbVc2UFsMf9pQH83XGqvpuiqieXiHnUSVxQ
-	 CqVAPlIcTiLQD8/RXGinRS8kmp5DmnWCQIhqnkhSopsCkrUAtNC4VDbCpXYx5S36I/H4e
-	 QgKrlRErYRvFbK7fd9+c/Ueubuc+h6NdRpEOWqRuLbPUI0F5D0Vy2VjqnrPNHHheWnvLC
-	 yGvRge9T4Z9mNQsoX1GQ30nZIB68ZfUpVhOuv9RuTLIueOXp5s/U6tCRXaa8vGwhKTA==
+	t=1796912469;
+	b=uubzehN4feHvRQmLsEb8B67AxQzWSu2sdM/twWnQOka3sdgC6pNCcW9Mt69ZLpM7hK6y
+	 TMf9auDyR5zZ6BThIf0czu8+e5xDhgXNvmzo8fPWG5t+B2E0yIVQ7LFZK9IQIETMRq9la
+	 YGtZROJ06B/N81Pn39z0EobCU/nagbTNzAL9QTCNYJs+20HmsLbVJ8EvEqq1kHYmOaYZY
+	 K4BMBaadLNuEr28N/4AcGkQ0aBbO4vWYokpJwszRqgVR7TvvAzzu3k1R6j2CSVjhda9RJ
+	 JGVOn9ksQ1NDYnrXvxs7Lapnba9yhvHA+oTjxaBnZieZjvXKFBHEGnOcTLI2zkkz0iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911952;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=giyKzZiU3StBkCSfL8a6Yu4gdjE/4Iyi7vQmiXJR5tA=;
-	b=k+qIv7LBvrmBgWgyPqSxJbbS5N9nCA/030L6m5fsDYrPKsA1sIq4+a6o4hsyRGD1m5FT
-	 pwJe37bp5xVdn9/DalJmCmZX7v2eHzXgZFKhfrUXR08B/cKAUdepHm9h8W8KU/RW72Ak6
-	 H3wg+6rIcb98A25yeANlNKqNEujYrHYHkzJcc5XLX95wm3XtpUeIBg+mGy0Ki89REJclM
-	 NYaUy7SLOWa2OxJ/8j2hhGlhfQGJafMyOWhEVMksNAYJkYTLeRl+ob2gtomu4Gdtla++2
-	 6qr/qlh/XTP0Bo0usqgG/s2aN28GrVkVKxukR8tjlKmQCQSDQxc3kL1dng4imRYN2ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912469;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=JpeveMmo77Wx/HaRBc0U6saTUUzr1Fe9nhyuuZjOb+g=;
+	b=PG7BgGcNMHgfKTf9PCr777ULW3WJUj3M3X3WzmsIu7jtARV6E652x1bibwTaT0BiX7ei
+	 RdptarkyzqhXjFkEWN3cFYbyxIfR9fSTxHYtXCC/eVdLVePJUaBdYKej83GvNMAAbUnvG
+	 PW5UOCQkUphncT9uM6SDSj6bVDzyXn4Cq7EaUH9t5kRqAwqhJqOWh7947pzNG2kfecukE
+	 JqSgPeNX57sUk4B6fAoHSfVjrAevhp2d+uL2lLOKm97q7T8nrxybNXuyKgfBoTlvIC1BX
+	 4Q04wr6AT0KqtEtBFYPIjY6dZsAoWszGkRg4e6hvhix2Ts4Xbcvxs7ZB1NzyuVISHjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=W99Z0msr;
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jL6j/q/y";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08E09606A32D
-	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 14:12:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08E09606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DF19606A31A;
+	Thu, 10 Dec 2026 14:21:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=W99Z0msr
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so1783394c88.0
-        for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 06:12:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796911950; x=1797516750; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=giyKzZiU3StBkCSfL8a6Yu4gdjE/4Iyi7vQmiXJR5tA=;
-        b=W99Z0msrYpOkDFeWGh9bxLWX5BvXV4oOvi/hUvxw1wvzj7fN79ZD/ivE0pVSVhyAC0
-         ESsSh6n5yH1yQ8iTi8BeIA9xKfa7fk8vQfZzIk6FaHykRX2X2EH4quHLyomIlVqLGKeY
-         5q4e1A8tTN2JMhFlzFR3vV58i9Zgt21vpti8d62gO2FFzsQCASIX7qM5ZYqqDX8xd+O8
-         jxrhWGQVlxilmnvXKSEahFrSNsLzvZffwpW5nP09aPRNfCyDr5lT5+IwnsrB3dW7x/y/
-         6vyO3JhitEEJ13gjWYMQVTkcNUzqc+Tc+ZTD3HR9gkJNi3XLiTFPGJ3YRCPgaAMZSj+B
-         NOlA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796911950; x=1797516750;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=giyKzZiU3StBkCSfL8a6Yu4gdjE/4Iyi7vQmiXJR5tA=;
-        b=RD+NKNlZJHCOJsdV26jpaqQPxxYkpLWS9/TRthW0gPN1U29pJRPGYnXrpf2kXMnxNC
-         yTokqgvMliPgTFU5KrtSJeNy0KPL1Ll6BuyWa9wfQc1kaD5WMPYI9tQ6Jq6Aewc/Vw0V
-         O0KY+Z7Ye7ePqczEbqKIjKbJweH528TT1b27r9hPCnKqX6SZaRsVgXdX08hhkqwcG/s3
-         Q6hjuNuKsuguOSaHpUhbEM3CBaAa+3ASK2Q6/P5kNvmINZ4Ir5Aebh9jJ7hFXHZVm7zk
-         w9CrAxbsv3x+DaJB+B7vWnNqQ23V14X7/epUtnzdMLJ3Fi3hp34de16Ntc+ec5BACDcX
-         iNMg==
-X-Forwarded-Encrypted: i=1; AL+hErEYjKKZ6pH9wcPW+Kqqspd2oG0Skm8GXXNForuymawFCXFf7bbRdsH4e77j4LpKbTUMad1ly6ZUdPomepFx@vger.kernel.org
-X-Gm-Message-State: APuU4Z9VHb+js2ROJSBvp4NLypReTB7S6uw1pYJNJgRyb4meemVbxqKJ
-	xZX2juqVb8okmqaUwIcapiDUutTiiU7bsFsjMaBwaQXW7k7q2OhtyPOPeSmJmcsspEYj6syXuyO
-	g7DO8s10=
-X-Gm-Gg: AZFdTZdNsZPmNy4HLA5zrl8LLUCDuZDac2ObNWb8s3LyRXBj38kqOKvI7WxWsP7Nvh3
-	BYQIrk4et4A8AtnH2aIkJagbnmj30oaTpH3+CVbMkaccpUQPu8BqyZoNG0ukaMGbN0iZnY/YylH
-	8t4v7C6/Th90o+Y1YdS0XaxJXPQg6MxwqH9ZnpEYOalLUS8zwbI5Aha0J/kXtJxXJa07t4NSdLx
-	llN+ucLXTsq4GORKpHRa6nYx+Grp69w3jBGPFRlbkrJjWJw0FB7DOp7sUuwnbA0s60ycFUzGt0W
-	aRxLr7JI2GvF1t0WG6DeSp83U1bdmK4MpDbICkLt06ToAcg/ed6JxMdpkSkfSuKFARzXzAxLPGB
-	5CLHpoahnUCMLgRf6pVG8THeLeF1pgEMQe6CD2CTosTYkF3OYSJPX7LOZdEHoGZCokC2mnzDwh9
-	zjL7J2JpMYwRi98f6s9VDpWyIp+5rADUuqv0vZB3L6vQ517D7kFXBMlP126Pom3fDpqKu77KLaK
-	67oaKvNdD67oAooAMp/+God2qLihzZq3H4emHGZZ82Xh6YfdDrDIpu4Q7SZVdHHMTk4wE1uWuLx
-	XcJyvPgwuFVlYDapx0DNL0Fc6N0QS3p7hP9/hBvhOecXEYsLsm96zBkmNNU1rM9F3VIGjr51y6C
-	+yoFiiqbQr5KVhRE3VCyNbbdjpOhTaqaQfUjx71ADJDzuc83k
-X-Received: by 2002:a05:7022:6191:b0:1b2:4da6:bccd with SMTP id a92af1059eb24-1b5fe8c61ccmr7564407c88.34.1796911949805;
-        Thu, 10 Dec 2026 06:12:29 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe66a2d8sm18626342c88.7.2026.12.10.06.12.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 06:12:29 -0800 (PST)
-Message-ID: <4e99b0c7-6725-4ab0-8785-a06ec939f16b@kernel.dk>
-Date: Thu, 10 Dec 2026 07:12:28 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jL6j/q/y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1FC41F00A06;
+	Thu, 10 Dec 2026 14:21:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796912469;
+	bh=JpeveMmo77Wx/HaRBc0U6saTUUzr1Fe9nhyuuZjOb+g=;
+	h=From:To:Cc:Subject:Date;
+	b=jL6j/q/yItZiT0+xGUvjm8ZvasXg5YKEvO+anCrR71thngkz6VyEdxGliITEQACi9
+	 /mHm9+BuPu9rGk/rTTYdGgCFdRvIDn6epcvgvWTawhVAbH8opkQpt6BLXPtuy8WbXW
+	 g6mm/H4XpU1MXkSrRhekQjOIQNuCoekyiWStUNfxLZ6wheGwpN393LKFlbv9Lfh8jX
+	 Ija6tC+/fVJztSQ0P4pDL56+ZZ8CfNzIuiQDTQJGLkmpl7K2Wn3glBFVmudPNtoS2X
+	 neP8yKhcBTATy5amSZq0mroXs41WXmucKzrAuyZ0bXAFZHO+FSVKrHro08ejD9jYra
+	 lTFERJS7OgjLg==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	linux-riscv@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org,
+	Anup Patel <anup@brainfault.org>,
+	Beleswar Padhi <b-padhi@ti.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Huang Yiwei <quic_hyiwei@quicinc.com>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Kumar Gutta <vnkgutta@codeaurora.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-sunxi@lists.linux.dev,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Nishanth Menon <nm@ti.com>,
+	Pan Chuang <panchuang@vivo.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Raghavendra Rao Ananta <rananta@codeaurora.org>,
+	Rahul Pathak <rahul@summations.net>,
+	Rob Rice <rob.rice@broadcom.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Thierry Reding <treding@nvidia.com>
+Subject: [PATCH v2 0/9] mailbox: Fix Critical and High issues reported by Sashiko
+Date: Thu, 10 Dec 2026 14:20:22 +0000
+Message-ID: <20261210142101.2525555-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -94,56 +82,80 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] net: qrtr: tun: honor IOCB_NOWAIT on read
-To: netdev-bot+sashiko@kernel.org
-Cc: mani@kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, willemb@google.com,
- linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org
-References: <20261207-nowait-qrtr-v1-1-47f9704c33a2@kernel.dk>
- <179690625141.3148.968764633799709319@kernel.org>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <179690625141.3148.968764633799709319@kernel.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/10/26 5:37 AM, netdev-bot+sashiko@kernel.org wrote:
->> diff --git a/net/qrtr/tun.c b/net/qrtr/tun.c
->> index 9726db31fc7ef..b4e3b1f824bd2 100644
->> --- a/net/qrtr/tun.c
->> +++ b/net/qrtr/tun.c
->> @@ -43,6 +43,7 @@ static int qrtr_tun_open(struct inode *inode, struct file *filp)
->>  	tun->ep.xmit = qrtr_tun_send;
->>  
->>  	filp->private_data = tun;
->> +	filp->f_mode |= FMODE_NOWAIT;
-> 
-> [Severity: Medium]
-> 
-> FMODE_NOWAIT applies to the whole file, so it covers writes as well as
-> reads. Only the read path was changed to honour IOCB_NOWAIT. Can writes
-> now block while IOCB_NOWAIT is set?
-> 
-> qrtr_tun_write_iter() does not check IOCB_NOWAIT and always does a
-> GFP_KERNEL allocation:
-> 
-> net/qrtr/tun.c:qrtr_tun_write_iter() {
->     ...
-> 	if (len > KMALLOC_MAX_SIZE)
-> 		return -ENOMEM;
-> 
-> 	kbuf = kzalloc(len, GFP_KERNEL);
-> 	if (!kbuf)
-> 		return -ENOMEM;
->     ...
-> }
+These issues were reported by Sashiko.
 
-No in-kernel path deals with the allocator side for nonblock/nowait.
-It is something on my radar to fix for later, but it's way beyond the
-scope of this simple fix and would require extensive surgery in many
-places to be fool proof on that side. So no it's fine as-is, with the
-patch supplied.
+This series addresses nine Critical and High severity reports across
+the mailbox drivers, rebased onto mailbox/for-next.  The fixes cover
+Qualcomm IPCC phandle refcounting and IRQ domain teardown, TI Message
+Manager xlate unsigned bounds and send error reporting, RISC-V SBI MPXY
+shmem bounds validation, Broadcom PDC controller/DMA teardown ordering,
+Allwinner sun6i-msgbox IRQ/clock teardown and channel shutdown
+synchronisation, and ARM MHU doorbell probe initialisation order.
+
+v1 => v2:
+ - Drop v1 patch 03/10 (riscv-sbi-mpxy irqsave) which is already fixed
+   in Rahul Pathak's series, and adapt patch 3 cleanly with put_cpu()
+   balance on error
+ - Collect Reviewed-by tags from Konrad Dybcio (patches 1 and 5),
+   Chen-Yu Tsai (patch 6), and Sudeep Holla (patch 8)
+ - Flush the posted LOCAL_IRQ_EN_REG write via readl() before
+   synchronize_irq() in patch 7 (sun6i-msgbox) and drop v1 Reviewed-by
+   on that patch following the code change
+
+Cc: Albert Ou <aou@eecs.berkeley.edu>
+Cc: Alexandre Ghiti <alex@ghiti.fr>
+Cc: Anup Patel <anup@brainfault.org>
+Cc: Beleswar Padhi <b-padhi@ti.com>
+Cc: Bjorn Andersson <andersson@kernel.org>
+Cc: Chen-Yu Tsai <wens@kernel.org>
+Cc: Huang Yiwei <quic_hyiwei@quicinc.com>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>
+Cc: Jernej Skrabec <jernej.skrabec@gmail.com>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Kumar Gutta <vnkgutta@codeaurora.org>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-riscv@lists.infradead.org
+Cc: linux-sunxi@lists.linux.dev
+Cc: Manivannan Sadhasivam <mani@kernel.org>
+Cc: Nishanth Menon <nm@ti.com>
+Cc: Palmer Dabbelt <palmer@dabbelt.com>
+Cc: Pan Chuang <panchuang@vivo.com>
+Cc: Paul Walmsley <pjw@kernel.org>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>
+Cc: Raghavendra Rao Ananta <rananta@codeaurora.org>
+Cc: Rahul Pathak <rahul@summations.net>
+Cc: Rob Rice <rob.rice@broadcom.com>
+Cc: Samuel Holland <samuel@sholland.org>
+Cc: Sudeep Holla <sudeep.holla@kernel.org>
+Cc: Thierry Reding <treding@nvidia.com>
+
+Lee Jones (9):
+  mailbox: qcom-ipcc: Skip of_node_put() on phandle parse failure
+  mailbox: ti-msgmgr: Use unsigned IDs in ti_msgmgr_of_xlate()
+  mailbox: riscv-sbi-mpxy: Validate shmem bounds in message send helpers
+  mailbox: bcm-pdc: Unregister mailbox controller before destroying DMA
+    pools
+  mailbox: qcom-ipcc: Remove IRQ domain via devm to avoid ISR
+    use-after-free
+  mailbox: sun6i-msgbox: Free IRQ before disabling clock on teardown
+  mailbox: sun6i-msgbox: Synchronise IRQ during channel shutdown
+  mailbox: arm_mhu_db: Initialise channel registers before controller
+    registration
+  mailbox: ti-msgmgr: Return -EIO on queue error in
+    ti_msgmgr_send_data()
+
+ drivers/mailbox/arm_mhu_db.c          | 19 ++++++++++-----
+ drivers/mailbox/bcm-pdc-mailbox.c     |  4 +++-
+ drivers/mailbox/qcom-ipcc.c           | 33 +++++++++++++--------------
+ drivers/mailbox/riscv-sbi-mpxy-mbox.c | 10 ++++++--
+ drivers/mailbox/sun6i-msgbox.c        | 26 +++++++++++++++------
+ drivers/mailbox/ti-msgmgr.c           |  8 +++----
+ 6 files changed, 63 insertions(+), 37 deletions(-)
 
 -- 
-Jens Axboe
+2.56.1.987.g2ec0ab4260-goog
+
