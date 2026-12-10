@@ -1,50 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.16.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.59.177.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918754;
-	b=Ip+JhwUrdGfpT8r16nGp3WPo6o16POC5riipDc3VZCKUDgevrY4rUSVzHaatpYa7rRpU
-	 DbluNCyop/MbL2EuBBAc8vecL/RD7VeS3BLfG0HJ+ffvzsSG6SXJd5Hivj2+x/GSvMW5J
-	 Ygrye1Wp6HOg0H4d7APsL1nvv/s9MrnwvRe+7kT6Kq0TFILHV7jCSKDHFAWtyT8rlVoG1
-	 v3SeXDujac31pEX9UBQURMKnq9Q5eDyjhemheoDyF+vn+fH+0mb5OG2dVWoQG3Vj5sI+K
-	 yRN9YKRExQAqXUMgr+VrC2gvzPBcdC2/el1+X259cy3gozKcdMwsUQ7fctUHUqHnKDw==
+	t=1796918760;
+	b=wPuYaKNr+NdAUfU+6s/CXV3USLbR6k9E0W2/bYj7WUD62rv0vk9+/3Hl5eqLWTf9FIzJ
+	 mTks+ngnmZDAITGOEMF0vGyZYlGnyuA0QrOCKCdG9jk+JWBcl6/JEEvwqzo5Y8SMCL7BF
+	 t4p8P0WDQ/4sJ7Cqzlpa6JA/UqMqRwEhJaJYjvEEq96SXA9QK/7cjsqnSHUF2vVtJ4awl
+	 4krzG6XkKEQX6XDNM1q4tgWssqH60yC2q36b4Q6O6oFzHeL/2Bx+K0b/eEoToJULi/vqb
+	 M8w9TQgbdLjiwW5+KxpLMUpGEjqQid95heMIajV65JvBUdCA8V98BIP68yaELNHykcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918754;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918760;
 	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
 	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
 	 X-QQ-RECHKSPAM;
-	bh=5ZQ0Il6zTCr0L0277/hFmEkkC58ekDUxyuezrSZwxZo=;
-	b=cCi0SzktSY8cBIqfpcYTvA4MWy76ycvSZsSs1CaEShIc16KB0gpltcNFN3G2pQO3+RUX
-	 ZaL/MzvDH6sEF4rzp+p1qTEIIwR7hGFtRmcvyEUH2vcH407IoA3HoIaqZvrVEAJT12t2q
-	 Xs48iLZ24Vjm3V2pO5u+8z085o/cptjW87/WX39ts0I/2rtbuGU4LrozqqLSPXtRxk2G9
-	 svnsvEHc9KIfDFolWZD6wbKbDMGorN5I2O/jMKnUysskdOU/5a9myvlInoNv2TwF3JL2u
-	 RJ7x3dMU0H2mWCouQ8PXGU+Y69A6cvDahtxUXBd7Z2gnzbWQkGtl4Pa/o9P+hFPRjDA==
+	bh=qEmIqU1Wn0EX9VQWxgoCwWsQbCEb3kybBcTh9ypQy/4=;
+	b=FSqHUuMvIdpSeP8PzJ5NkaeQzElNTxphNbaDZLKwQhVLiWBlVCL7WS8vtDa9BnV6y9Y0
+	 mh+mf7pzVsXIvsN+7HRRzEBVWc4umSNvFZrYriJu86Zt8UDgUMPaG5RvQGYFy78M/2DIc
+	 tOoSfemts/uzGMpTU+lIsA8yBAL2TQi8LTUfY3QgjQu9GaPVAt2be4Ery2RzYeUg+ICcu
+	 VadqQpwVidmyuwHeMhbkk76DQZAr2/+mn5YHl4dnXLQlvy6YT+QcBiQuC1vjvNhPICW05
+	 lQ+KaZtRmiYL0TtcCBlNiTU5oUV6rG9YLP4SCRGeKIl7aoZQYc60kj/F1I5eymCADDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=radxa.com;
 	spf=pass smtp.mailfrom=radxa.com;
-	arc=none smtp.remote-ip=54.206.16.166
-Received: from smtpbgau1.qq.com (smtpbgau1.qq.com [54.206.16.166])
+	arc=none smtp.remote-ip=52.59.177.22
+Received: from smtpbgeu1.qq.com (smtpbgeu1.qq.com [52.59.177.22])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A668606A32E;
-	Thu, 10 Dec 2026 16:05:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A668606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E2C7606A685;
+	Thu, 10 Dec 2026 16:05:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E2C7606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
-X-QQ-mid: zesmtpip2t1796918721ta202c943
-X-QQ-Originating-IP: 3MNOcKWd0jonRxUh6YcBSTLZNMlM3QPAjgwIwQFgRc8=
+X-QQ-mid: zesmtpip2t1796918724td0192fab
+X-QQ-Originating-IP: 1VwQOCFgEpRkodh/mmYVVlXa5+rJ0TeEEYF+2tNym7w=
 Received: from [192.168.30.244] ( [localhost])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Fri, 11 Dec 2026 00:05:20 +0800 (CST)
+	id ; Fri, 11 Dec 2026 00:05:22 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 1694824192911397148
+X-BIZMAIL-ID: 576852689443966733
 EX-QQ-RecipientCnt: 13
 From: Xilin Wu <sophon@radxa.com>
-Date: Fri, 11 Dec 2026 00:05:08 +0800
-Subject: [PATCH v2 02/10] arm64: dts: qcom: qcs6490-radxa-dragon-q6a:
- Enable UFS controller
+Date: Fri, 11 Dec 2026 00:05:09 +0800
+Subject: [PATCH v2 03/10] arm64: dts: qcom: kodiak: Add sound DAI prefix
+ for DP
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -56,7 +56,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-dragon-q6a-feat-fixes-v2-2-213d08b9c7df@radxa.com>
+Message-Id: <20261211-dragon-q6a-feat-fixes-v2-3-213d08b9c7df@radxa.com>
 References: <20261211-dragon-q6a-feat-fixes-v2-0-213d08b9c7df@radxa.com>
 In-Reply-To: <20261211-dragon-q6a-feat-fixes-v2-0-213d08b9c7df@radxa.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -69,78 +69,59 @@ Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
  devicetree@vger.kernel.org, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
  dragon@radxa.com, Xilin Wu <sophon@radxa.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1365; i=sophon@radxa.com;
- h=from:subject:message-id; bh=f6KsOGVMyfGDMjsAVQ5N/x9HSWM14fPLuJ2zySjsp8A=;
- b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlSZ3euayr/OvmqDYPeVv0lD386/ZOPj3sS05Xpat6+w
- 1xDbU59RykLgxgXg6yYIotCPMNc9srca0/FSvVg5rAygQxh4OIUgInsX8/wP3ql0ZyG06zbX+Wm
- nBLmLHNPqJSbOcNYdnaFwYdsA5HXlowM3Q01JWn+lfPjc/Lq9WyUs7uVjty+6r3+TcmLwIv8YdO
- 5AQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=991; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=5OMKqCF75b14IO2b7H+WtmmG98fax4L/ZsXQ1x88dWs=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlSZ3cGc5XZv5zg+nC9kvnzG7nvwnVCi9fGR6lb+//RS
+ ey0zrDoKGVhEONikBVTZFGIZ5jLXpl77alYqR7MHFYmkCEMXJwCMJFb6xkZtvXqCezgKdS5nrXC
+ 8tX1KbrNW9/LW396MvHaqYUnr+1O0WBkmCvIFDF/zVnVKa4xnx2frXjtfclDpzQjuMrUyO6Yavp
+ EbgA=
 X-Developer-Key: i=sophon@radxa.com; a=openpgp;
  fpr=205F009D07796DD6E516752E32C31567AD9E324E
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: MPEorwW6cFo9J3wfy208RlHqJuMrg4yPg9wuehxkPTbBAMp37d3s+h32
-	+jb8EA9eZJQxP4/ABcTI5sHpHLSkMhmaHqXuQU9ymDmef7CCAibfYqGtkHcUN1kCfFGkmK0
-	MoFs7OljvIjjLbgcVHJK9B3MkLJt+kMX/hm05YPHkjDptwi1Rs+LbCzcnBihwUqPGDz66dr
-	I+q9ti0cTYrzPuol9C6UHlcvWww6CH3pVt8LxIbHTkBAgGCOAnHT554gi4k59do9H+k3mOn
-	ESlVuDoIcK90pHcL+7tpuZIzOSqw0ipchVptJtKY5AxBfiPzVutFlRxBh6zFnV5h80neJMT
-	A9apk/k6AhRdqTXqSw8Em2Pkus14hlmDJrLXQ4/jIz6NQbZVEQXJi3N+/sRXFT8NfGf8phS
-	9EzLtADwSBhbK4JAkC6FfdJQ28TIKUEc/YP66YMvWZfMiw448i0Ls5S67C5VSqLIquRc5JS
-	HszMN/oPLVTIVFVBdwCxykEoigIWCxdFY46Dv3Jut6b3h7FeaoZmLT8K0FOiaAg4jxRUt4s
-	3Ehx/ofWOCev42xP85hUiCI/cML14CWXgdueW0uQm+RdBTTkrtDdu6zdZjARHH6Ge2Th1/D
-	AWMos4DZ3vWv9oVvIt7KJk5JNRDf6yaAo1RKZXEgmt/DShgv6sCU2EUgzysED8nmbU1JRnP
-	+8lZnV8cwGOCM9jhUI7Vto15dk+iiLjQCTGCiciNRav+Rv1vHFYmU4ryZltm8c1ijTLv9qQ
-	cIg2HjiynNLHOMfJdwvMufbE08KpO58eood6OyDs26yg+WSAgbhtYg2TejVtX3yFuWO8EoU
-	O9+PtzPN8RUJL9hDtmXvvwaWBC51DmmwVHuBxTuwN/nOaUVKb/t/Af1by+TiBb79/b9ACdF
-	sc11vyvGa/c6G2jbNmDua1srRXo+cQvdE+O4YP5xmq1niRwkEW/Jl98IDgefzmbirbM+rwm
-	FqUNTaVECar9p8d/GXJWdW20F0DilbkiDXY1QUBJQzWrUQKp7wyo2DOTP+itrbTnaVDU0IF
-	KP9vP9KWEWRuW0a2uMNp8j1XJ4Le44lBkTdY0/AbHDgAyUJUd0HrHjfJnn6kk=
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+X-QQ-XMAILINFO: NkLA2q2LD2290vwaYd3hpjDNiDZeWhzJ6OLcfM/J4sySgykIsZXygD9n
+	M4OMN/gQmZ48CAJXJFwiD+mdQj9GMrw9TQgVmefuvxwqAShRfZNeiU0R2keqaX39WV7qWzH
+	+0o2MkfvhiUag2SgSS9Axq4XGkjH/pCXocrwVQV7IVsuljqcCLm3anPRR/T3/oGEys2kJQA
+	gAi6PyhmQFjw8Kfvj2MDkBu+8jQadPYRhIfJSnyFucEP1Xj6zhtDuUg08LeGAlNrFXtSaBx
+	VogMlSmEeBEREexpEbReAJTmWXKjHMDLAXa3ZOyTYYO6BpUyTJT+H7Dc0DWOB6/vJoktNuC
+	XhLHatTmOVKHDZRzq0XLMY68TAbX8IkFplQKn8hDIcOVdhgi4FQ9UnVe8OY6oB+62JBaLSk
+	0cBOmTtiyhqQXXf7vfcN7UQg7D7hItA8P2JZ4LcGq2hnjxKLmGC18vLu1sUGnLoF/DBEAhg
+	Snz6/FRzCkgqedRLOLvl71jkI5f2juVkMgSNs+9Z/YVDswI8AU8462xusr2Jb3tQQ+qSJ41
+	UbJ06S7bEKHGt5YlpEHcYMWmR5KDo5QLzrdPElWqi15g7tNEbHhjdxo84WZEpzaHfQxUTDe
+	B190RNY9vXNu2YWZUSOYC/juHkvTL8MgoOtqvVvX7JDpsotoodS86oxORSlWNoQXa6t38s5
+	Oxee4AvcqyIrASpGAPsg8D5Jx74/y0aLmSQ6H0bDwamj3jvA3k7SE2KbbLaQ95f8Zq3Q7YZ
+	j3SxYWRH2umgCj9hEIo9gPxoltVeaCA3cgpLKuFsDomJ1NhJuN3oE2vmQIFBFggsVq5g0ka
+	g6Sex3wo4DFKgFp3BLV5cfnKXCZ4ARChdp1zBb5UWsgYLdxJGOvNd7+6k5XMYDMatwWfrmN
+	qr6daRMgQBG9oZNJ78SEKyigclF68/mNdu4TAbp9FsfdWVlydYgQyHTy8Fw9he7xHqZSI7s
+	AUsjxomTGc1/iA4nKZCa16cDIw4O2lAr6E9OJC5Q6T8eVmMIste0eI0wvwlvRy2Ge3W257h
+	tJY57pth8osLggOqjQz2lcgYbqZU4=
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
 X-QQ-RECHKSPAM: 0
 
-Add and enable UFS related nodes for this board.
+Sound DAI devices exposing the same set of mixers, e.g. each DisplayPort
+controller, need a dedicated prefix for these mixers to avoid conflicts
+and to allow ALSA to properly configure a given instance.
 
-Note that UFS Gear-4 Rate-B is unstable due to board and UFS module design
-limitations. UFS on this board is stable when working at Gear-4 Rate-A.
+Add the "DisplayPort0" prefix to the DP controller, as done on SM8650 and
+X1E80100. No Kodiak board references the DP DAPM widgets in its audio
+routing, so the existing sound cards are not affected.
 
 Signed-off-by: Xilin Wu <sophon@radxa.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 ---
- .../boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts     | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ arch/arm64/boot/dts/qcom/kodiak.dtsi | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts b/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
-index 45c7b8c2db6a..6372b6a9538e 100644
---- a/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
-+++ b/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
-@@ -975,6 +975,28 @@ &uart5 {
- 	status = "okay";
- };
+diff --git a/arch/arm64/boot/dts/qcom/kodiak.dtsi b/arch/arm64/boot/dts/qcom/kodiak.dtsi
+index 10e9a5279ed6..b1d56f0b04bc 100644
+--- a/arch/arm64/boot/dts/qcom/kodiak.dtsi
++++ b/arch/arm64/boot/dts/qcom/kodiak.dtsi
+@@ -5738,6 +5738,7 @@ mdss_dp: displayport-controller@ae90000 {
+ 				power-domains = <&rpmhpd SC7280_CX>;
  
-+&ufs_mem_hc {
-+	reset-gpios = <&tlmm 175 GPIO_ACTIVE_LOW>;
-+	vcc-supply = <&vreg_l7b_2p96>;
-+	vcc-max-microamp = <800000>;
-+	vccq-supply = <&vreg_l9b_1p2>;
-+	vccq-max-microamp = <900000>;
-+	vccq2-supply = <&vreg_l9b_1p2>;
-+	vccq2-max-microamp = <1300000>;
-+
-+	/* Gear-4 Rate-B is unstable due to board and UFS module design limitations */
-+	limit-gear-rate = "rate-a";
-+
-+	status = "okay";
-+};
-+
-+&ufs_mem_phy {
-+	vdda-phy-supply = <&vreg_l10c_0p88>;
-+	vdda-pll-supply = <&vreg_l6b_1p2>;
-+
-+	status = "okay";
-+};
-+
- &usb_2 {
- 	dr_mode = "host";
+ 				#sound-dai-cells = <0>;
++				sound-name-prefix = "DisplayPort0";
+ 
+ 				status = "disabled";
  
 
 -- 
