@@ -1,109 +1,110 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897408;
-	b=mtA/zzWypIR/goOq1f3/U2IXYcjYDIrKOZQMRHbZStW1ViX9kai2+1o9bytPYl/5Fuu0
-	 rIcDzvjcCHKcUMRwFC235MtwhaK71u1KEl8DecPGlRnTOHsnM/6/Fx254+kYELd3YAGDd
-	 sMr9xkHeFqZOO8E2Y2uPou+0OKOA9f9AuGdlbzG4tLo0nXP8KCzy/xoR37IqL5fOIVGmA
-	 fq+IXxMKyw7/ZCDbpHAmNKyZzjABS1pSSuibZF3efuFVe4F5xE+zG0U091ptknkncZw/H
-	 PWWOGqPqCjXf5lAtyRmTEyfKm9AGWA8VXuSVK2R9xS0fEzz1Cmq0aUCSN4sSz/aG5Xg==
+	t=1796897749;
+	b=qKQQRhw+r+8omlcXtNclGizVvl09Hfhvn5Nx4S4JGOzdpiGOd3PAYf5Aqz1Lo3fE5eTf
+	 vudRuiclArTDfh1440kDwUCDKcv25On1nbt4eiXqhAYbiQ0Z9AObkvdhyPQzVuQ96t/Zp
+	 ZoeFeaGAWdmEHlsek8IaVlBrTXeWpTnXw5ZRa7zNA7Ns1TePBOEzvZWMVVUc/hn+sZhHo
+	 4cz19kVOIDGMGLELbXGYbIblTHhfgYx7tOzj+tpx8Dh2Zm6HdC028DMLgIcRevZk/l5Aq
+	 DCPBmTQI0ZF3bW+hqImMmKvFp5TFtOOkcIiCSHPv7YaxDZcxJaFbJekGoynSMhTaj4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897408;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897749;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=G3cLHT+6h8WvRYG6sA0G8f1rk3L0oaE4mVY2s0Vwmgg=;
-	b=hF8ClTN1Y1O6uzOIgyc5wtRDdbbYxBPR9Q0dmbGkgcSrU4IUktzr0GfEbdgPMyfqEL+9
-	 cEQ/I6YOJXI/HC05yEXkCQRZ8+gQFUpJI2dqsf8iTyFQiEo6cRIaNj4Kf45IIswwhND4B
-	 0NcCdEkz4sldPrEG27ZilgMZde3LApx6JWtOVQYR/wTa3jexA9GRjr1D849HTKNxKeEbG
-	 vEzvUKsb8MavU2/uvNU7ncDB1BlmwzE1/IRZ/1raWOWmvkKKY2xU77+sxe4gI80e24z0Q
-	 aEqNmrbjXGlZWTjL9jdMzrbxwKpWmx1gUiUjopTW8yrUQ3kro4rNWaxeSEOaw3zFUAA==
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=mJ4QfA2zUDMdf4M15FFQwPs4+6tx7rCErhamQJ64C9A=;
+	b=PAUTVHYcFKs7nYa+89IREtyJqbPfgo/H0eEj8qVOyFmVYxRwE1UIoa7edMSRnpHSe6tW
+	 Z2SHZC7ipsf0WvsxPsyepi+DbPehiUCy8hJ201ULkn3ifrTUfZyE3nPx+BzVb1codooLH
+	 aB2ABx/f53wnnHU+Pe1bvkasUhDsCkXODT/uVw/STBH7WIUEYVH0QSi8hJhM8y43t5OK1
+	 zCtLyk/MeTnv2+IaErbJZImZ43Qp6AGbRwe07c14aFyIVMOmmyhP4yMF9Tg4Nux8stkX8
+	 bPdOlKE4+yHJURY11DCalM9blrTOOstuPnYJJ+yC/nhhYBmMseXuXwbH6Gps+JK5PGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JSuLJNj0;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="a/0qdanN";
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jnSe9WI9;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ShsTrdLN;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35B94606A69E
-	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 10:10:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35B94606A69E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 186D6606A693
+	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 10:15:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 186D6606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JSuLJNj0;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=a/0qdanN
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA9fe3E3562447
-	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 10:10:07 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jnSe9WI9;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ShsTrdLN
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA7J0g53177835
+	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 10:15:47 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	G3cLHT+6h8WvRYG6sA0G8f1rk3L0oaE4mVY2s0Vwmgg=; b=JSuLJNj0rGwYCWJm
-	0gtqKSEifjeumFnzczM5lmFVrJ1H5v6h+B81JZqC2n0fhyUFWatb/IE/WvRwWzpn
-	MDHOplXB1LOTJIEMERTVJaz4uDb/DHlMReWrzzwuIBPV2URc/zb09UEEU2O0zBNz
-	q20NzV+NdQD9gqzAHLQzN+JlkdSVqSgISn3fgN916nqHNXLBYW31q2W1BLD29AyH
-	cB9n6S+kyq3Ijt5nlnXyHGZgnBRTkIbggQVolv1Qhcj0mJCGx39foYk1vwc5gnNa
-	WIT8Hj/5XV3iUqXYzSCqgsH2DRYLs5M7x7ZNYUIHMuHahmO7zSworfn2CmM5lWpq
-	UVze1A==
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfdbptv0q-1
+	mJ4QfA2zUDMdf4M15FFQwPs4+6tx7rCErhamQJ64C9A=; b=jnSe9WI9QpyAh4ut
+	6iZdPT67sc8a6to8Sv8H3aRjyixT6p0t5bPPmdWbIObmkT9cILhcvDQpIrdHYLg4
+	i+NTuoEpCiNIP19xqsnBhkI9RXJHl5r+quIC3CkOR8t77de5lLQoWKMCcai6SQau
+	ghC8gpWnSQVws5slnQsBGdQpV1B0rfaEqzFlSJZ0VtJD0syv8YZO8fwUaAqcBpNQ
+	Mvcj1frHAkniufWpCQxZ5+D0YRpDRIv59hHnw0VG/7f1xln7E9xh8D1bNPm2MA6Z
+	ZqkuTcXjhG7xV/sb90SJYUQuWbXW0wrjCrB6XvZ06waEzAmsuH7lQTkcmTd5i7Ei
+	UB/v9Q==
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfqk8gngx-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 10:10:07 +0000 (GMT)
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e2273d58baso1681984b3a.1
-        for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 02:10:06 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 10:15:47 +0000 (GMT)
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-ce0e35f71c4so1232345a12.0
+        for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 02:15:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796897406; x=1797502206; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=G3cLHT+6h8WvRYG6sA0G8f1rk3L0oaE4mVY2s0Vwmgg=;
-        b=a/0qdanNOZ9ZRh+0Ad2/GPbHYliarXId0zQt0c37tKcUT9uWKZi3/4SZUo/BlO6Rdg
-         07DbVDhAMp3N11Q/C6p/pCuemg6pg3sB3kbx//3C+IfWZIYjabWofOsxRFzO9ss9QywY
-         4xw9YRiIHd3Nlsg+4ymXYNqzXsbaKFb+2uwA5DVGA5i2fi648waWNxBknCk4EugJStsV
-         WqtczKmJyHUbdSIFjZ4kGja0/97ycdOdsi72Dco8Z5qGZ7jUmew/CffHUH9vJsYeLEfw
-         oTCMFWWIyp6H5Vp567xeExFS/xPbxrU9YDnjMUsettogAx8nMp3R07ji6yzsUrqLK8TR
-         9f/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796897406; x=1797502206;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1796897747; x=1797502547; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=G3cLHT+6h8WvRYG6sA0G8f1rk3L0oaE4mVY2s0Vwmgg=;
-        b=Ay454NQFDOUtQaJAgs1aOIDyDNNjTijy0BFVgJnNXdwrWdUv9DZxEBnra+AqSdl96K
-         u4A4sS3/z28k4TM97rb3huIdWQg/X/wpcg8aFsrM+AFzcNdRpBDXqEZqfcevxD7zmNYW
-         Vngh00PJj5tZWwpxhN1iFwQDhk3meqyMkamnTMEphBA7vAR48BM8yD4pR6wyIg/0ugps
-         aN2P/2Sp0R5/e5thzG8SBoJf70mWcjssXpsDHxaon1qSaop3QCarPTD2Do0Ue6l1ETM+
-         NPdhInHQuA3977rFTPXOzQnFGn+mcHF1KXYJ6MytezRl8W7easDiTGP0GEU5+Jt2zIh4
-         2CdQ==
-X-Gm-Message-State: AB4q+uHOSVDV8tXFiYMsX6Nco7XnByLcrywxDtoFNqm2OcBOtiii64o0
-	UsFL6CH3rwTkkHBeRYhcfwU81o9e68OdlU/Pljh2licOarLetvpU2RWky1fM1btECO+Rscc4SJF
-	3DCqo4OrRRdHZbk1+NwGq/qrZL60MI71iPxqfotmFc0UygULIVvdzOzYTIqtu9g8S/OBK
-X-Gm-Gg: AZFdTZfAwnUpJXaROsl5SaDA1S93aHrn0V8TCaDfkBvoH1AmvkyLsr/5GCER1zjGxGR
-	NxNi+YUrao9mNhX9vFY8W6HVKPkx6P2vy6vGEb6ZHzeWmAPjEpBsv13RsIRjG3MpfEG2rRq3rl+
-	vAp4Tp/GVBU1OKAOFgO8jsnhVQxAflo2x9jse6LVSMyxL1XZcaI9PDZfvDhKAqal6tttzpCmzL8
-	UieO7GtWYyGL8PZzdsRky9gKnqqOGS2YCx2Rj4usX607qooLLTGz3y4bDMZ9QE/KRjwE1eunZXZ
-	yrMfNGPNXYzleyQBRzcJoi5bdfHDDoFN+etZQ6lU8OO/DSpxH49w0d6SW389PG1gSHmHh5RsEbO
-	ZbUDY2ZFKfmVoFNsIzJoX5mkzaHnoH4DKrZbCcvUYKAWGmpfhf84ZneF6Yxg=
-X-Received: by 2002:a17:90b:2b4b:b0:3a4:ba6e:65c9 with SMTP id 98e67ed59e1d1-3b86f7321d9mr5059925a91.59.1796897405941;
-        Thu, 10 Dec 2026 02:10:05 -0800 (PST)
-X-Received: by 2002:a17:90b:2b4b:b0:3a4:ba6e:65c9 with SMTP id 98e67ed59e1d1-3b86f7321d9mr5059888a91.59.1796897405306;
-        Thu, 10 Dec 2026 02:10:05 -0800 (PST)
-Received: from [10.213.99.236] ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d398a1bsm3382830a91.8.2026.12.10.02.10.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 02:10:05 -0800 (PST)
-From: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 15:39:55 +0530
-Subject: [PATCH 2/2] misc: fastrpc: add multi-domain context manage ioctl
+        bh=mJ4QfA2zUDMdf4M15FFQwPs4+6tx7rCErhamQJ64C9A=;
+        b=ShsTrdLNhPMMsDGdpGTeTYPwGJn20W0QtDHqxX0jqw29rDztT0hZ/rHjrm2YlpDobj
+         gkToHE7UcSIKLSeSvb1IPmrZk1uVEk7ffVKYziqVXxb+1Rdj2aCaDvggEJJwdb5CohmJ
+         8Z6OhjUZ+vG1uzWi3EdAmI4bbNWUQ40wpjCoH1XGXYXYj/xGyVF2/LdLTDpGNmM+fSRl
+         y5ZcE5j8wAvmobULTWUtAPe/3o7Y810kJRCbDi5hNganN6TDtQSusPs4vPuHMyiErRRG
+         c8jRC8YLPKALfydXhPv1zJwmFwsCfNtPdjFNPAzVyeEgWOdiaVRBKjcppvhhvu5iagJl
+         YhAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796897747; x=1797502547;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mJ4QfA2zUDMdf4M15FFQwPs4+6tx7rCErhamQJ64C9A=;
+        b=TQWOVbi7hm74I5UtF0Tm/dk85PhKiqre9ya9GJ3Thgs+tO1r8+FdJiJNIKGUMWx1AA
+         eBSRPBRGoqh4FfErLb+osel6H2u5yPOobGN7qUpJNk9gZ++JSZF79jHvT6sY6FeiCzbt
+         jEJo8Oi0MUdY8HMMQqzfLUSJUEwGqgqTQzXviQqQ1EI+fU6KShp6RbRsXpI8MgWptNrG
+         XBZPH2l4/cq7hylfZa0tdZGDYKpR/gdHMdd3XK/rjYwigLqQOtZWA6YTWv4LPbjVeE+u
+         XHx+635U579F3zwCD/ghDgnxp8uK9yqLK5/qNVy6It9LB154M0IJ5hmkWZ+8j6hT2+Bv
+         +aSA==
+X-Gm-Message-State: APuU4Z+thvMGR80Vl+W++Pkg0X1gWarqEpHBDvELWo/R3wOKWX+qC4A4
+	WeLCQkXm4Ak5PrzNrMmSA2Hil+cwYeSq9UKQR6s3Lk8q6rN7dPdPWDoCWsTP0Crx/aMw3xiuZWI
+	2HGEDgGStGCvOe7k9U95T6DBRzPzUWZEcspPdN9vPyRJuG3OYsUhYN5SFMZ+sbuBK3lTw
+X-Gm-Gg: AZFdTZdKtIDQmsZLvj1IGsAkej3C53edLgkCEb6bzshYcdRjZ+hUiFdKPkllmsU3+qX
+	nxvp+awtsln/y3gsu/O5/V5xi0as8tBScIh/t93ecqV+11N7fJK0fxCeS8IGNmN0r0VVwNCb+m2
+	5JQIYUNB8/bMLtbUttORAQvKnhxoJktx1Ncl64EVHJKyjnr9hd+albfKMH3j6DEq3CTaMv97Nva
+	5yaiii6MVY1frVp1hxJFd91UCSVZGFsliIhuyhZGWXhoIlkM6n1bb3qLDkCVzMXnwab0hcaFnkT
+	RmsF5h+nzrpQ6aIiW8lqTYQXnpU+ddpamr9Z/K/36zamaQ0PyuN0U0cdydMDkXJPXck7q8BYabM
+	iYRwIILMCHcX6Kx3iLoRcicLL7WJqrcuW+h50eXd3ijId1lcCywJ9SMqYYfE4PW0zii0/HWt3Wl
+	86
+X-Received: by 2002:a05:6a21:7991:b0:41e:20c0:9dad with SMTP id adf61e73a8af0-41e20d0262dmr1034728637.47.1796897746620;
+        Thu, 10 Dec 2026 02:15:46 -0800 (PST)
+X-Received: by 2002:a05:6a21:7991:b0:41e:20c0:9dad with SMTP id adf61e73a8af0-41e20d0262dmr1034683637.47.1796897746051;
+        Thu, 10 Dec 2026 02:15:46 -0800 (PST)
+Received: from [10.206.111.19] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1746e7242sm3336857a12.9.2026.12.10.02.15.41
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 02:15:45 -0800 (PST)
+Message-ID: <3a71fa8b-93a3-48d1-87aa-8549ff441bdb@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 15:45:40 +0530
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -113,591 +114,88 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] arm64: dts: qcom: kaanapali-mtp: Add S5KJN5 camera
+ enablement to base dts
+To: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>,
+        Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
+        Suresh Vankadara <svankada@qti.qualcomm.com>,
+        Tony Jose <tjose@qti.qualcomm.com>,
+        Vijay Kumar Tumati <vijay.tumati@oss.qualcomm.com>
+References: <20261209-knp-camss-v1-1-7b7eef66e77f@oss.qualcomm.com>
+ <34c67dc0-597a-46ff-a323-f5e3c4399916@oss.qualcomm.com>
+ <5cdc8f7c-47b4-491e-ac4c-937619588e0d@oss.qualcomm.com>
+ <1ccb4a63-2f6b-4061-920f-5a487a1204a9@oss.qualcomm.com>
+Content-Language: en-US
+From: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+In-Reply-To: <1ccb4a63-2f6b-4061-920f-5a487a1204a9@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-b4-fastrpc-mdctx-v1-fixed-v1-2-6f6e56bac731@oss.qualcomm.com>
-References: <20261210-b4-fastrpc-mdctx-v1-fixed-v1-0-6f6e56bac731@oss.qualcomm.com>
-In-Reply-To: <20261210-b4-fastrpc-mdctx-v1-fixed-v1-0-6f6e56bac731@oss.qualcomm.com>
-To: Srinivas Kandagatla <srini@kernel.org>,
-        Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
-        Arnd Bergmann <arnd@arndb.de>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        quic_bkumar@quicinc.com, quic_chennak@quicinc.com,
-        Anandu Krishnan E <anandu.e@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0MCBTYWx0ZWRfX3E9eYcf1gcg9
- PAumP6zNQ4g+LhGmLU7cjID2x49+PH8wQnUUycpMmIdrroVZMqwg4xEtqt3l8HU0NUuozBgQPwv
- tFnHbcZWYXYij5e30NSH3KsKKW1AtQw=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0MCBTYWx0ZWRfX729rbiBHCwI6
- 1Q13fpFkaLZkccJvQtsvAS/v7/9buzYLNQlOVaVqQ+8Pjy1Ml/SqEbxIEl7lGIJyadyX6MFxtja
- 4AkdTuusUcvnYMXao2EX2DapdTUFHyToFUFSSsGvB6c02PeF13Jrbyqk790Zb23/KLQaUmhEV59
- KofsyKE/Mrl+r7YUlpPFI0QwH6O23y7kF6vuqWmhSJ37qp6QAaZ18SPB3wA8ZKDsHUbOewp6NWT
- 45yaILBC9SIkT+ppNg3diPuBbQ27OR4jvSoHfIDRXlRKh5PRjhHXA+KcwtuLF0NLrycLdC2Qmsl
- 3T6MVOm+fhEHhpFazfn9mWrejXN5sIsbDw6V+6cpu5aab2MRBqXk02lLWaf1So7ykNLsWb+4CC7
- XJCRr1litkPrDJAT5zEA2Osat2+cJKP6XtpPR19KwJDczegXvrL1Q/UqAeyQik4ew1Gu3xPhzwq
- axeXYhqmPL99vHK+AoA==
-X-Proofpoint-ORIG-GUID: crm1fj2__0bFUcaLKgHBc6NIKYkfJG8u
-X-Authority-Analysis: v=2.4 cv=ZYKIpcVA c=1 sm=1 tr=0 ts=6b1a7a7f cx=c_pps
- a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Authority-Analysis: v=2.4 cv=UO1Ijyfy c=1 sm=1 tr=0 ts=6b1a7bd3 cx=c_pps
+ a=Qgeoaf8Lrialg5Z894R3/Q==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=SGtYIB20NsgUKAtqBWEA:9 a=QEXdDO2ut3YA:10
- a=2VI0MkxyNR6bbpdq8BZq:22
-X-Proofpoint-GUID: crm1fj2__0bFUcaLKgHBc6NIKYkfJG8u
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=EUspDBNiAAAA:8 a=mZYBD9t_keiX5yo2uYgA:9 a=QEXdDO2ut3YA:10
+ a=x9snwWr2DeNwDh03kgHS:22
+X-Proofpoint-GUID: lA51s2Em8fgfEx_rfCucfzfz2UveqLVJ
+X-Proofpoint-ORIG-GUID: lA51s2Em8fgfEx_rfCucfzfz2UveqLVJ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0MCBTYWx0ZWRfX4xvcnsd7IRSz
+ 7gQh/s9CiUiJK+2qOU1N+Vj9M/BT3AizXLnC3WwNF96UV5gXqp7bTB/2Wlofe7ZRPDd4lrd0v4k
+ t+epZsnKfz3mUzyIZfkNixBvOoOhGHV2fGI9YIyLEGYKc4wSKMafvJbi1nOUZEXFOEYAEMHvO9s
+ Eegedj/LTiSd37CWEnl404J9joD+KoR2nnYeUNM7mlUGVVD4EKSsfMtTuEhsTd1QlhbKDgmOuJ7
+ u9IyYzMmuYeS9GpnnsiZLTEQu+FGjLUCA8dRj4/DGq+QCblYaYRNEKMFK6P4gXDypWmV6a5oIm5
+ dJv/HhCmKCkrFH0gIV61ma2Bz4aVjhBMd2lL7twAGXJhJjmaV/PqQe1St8pgk071S4NuhpxTMn9
+ 3nuwxeZxCXqY5iz3gThLP8uqW/sqKqN5nMhTKzUVoMALJnsABK7wI1lLGRWHvCE8rYML9zfKkw7
+ Ymi22gUcXjKGjONWlYA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0MCBTYWx0ZWRfX7Dgh7sK/bwpE
+ ghubWBwS1lnDyAxFHf4LwMMaMlUPBe8ndBSUXFAM/a27KxRM3NMkBNoZ5K5hbQ3XAfIRF59mUhA
+ ik6sQKiDhGi5HG+vs/YgGtJoHaNdmBw=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 adultscore=0 clxscore=1015 lowpriorityscore=0 phishscore=0
- impostorscore=0 bulkscore=0 suspectscore=0 spamscore=0 priorityscore=1501
+ clxscore=1015 priorityscore=1501 phishscore=0 impostorscore=0 adultscore=0
+ spamscore=0 lowpriorityscore=0 bulkscore=0 suspectscore=0 malwarescore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100040
 
-Qualcomm boards with multiple NSP cores have a multicast widget: fabric
-hardware that lets one DSP's write be replicated directly into the local
-memory of several peer NSPs without going back through the CPU. That
-lets an inference graph that has been split across NSPs exchange data
-between the pieces running on different cores without round-tripping
-through HLOS for every hop, which is what makes running the split
-pieces in parallel worthwhile in the first place.
 
-The widget's resources, such as its multicast id slots and the local
-memory they map to, are shared hardware, so before any NSP configures
-its side of the widget, every NSP's resource manager has to agree on
-who else is in the group and a single id shared by all of them (the
-multi-domain context id) that ties their individual setup/teardown
-calls together as one job. That means each DSP in the group has to be
-told who its peers are: the resource manager registers the whole group
-as one multi-core client, keyed on the context id, and needs the
-identity (instance id, physical id, client id) of every session in the
-group, not just its own, to do that. The instance id tells apart which
-hardware instance of a DSP type a session is running on and is the
-value the resource manager actually keys registration on; the physical
-id is only used by the DSP to tell a same-DSP group apart from a
-cross-DSP group, and is never itself handed to the resource manager.
 
-Add FASTRPC_IOCTL_MDCTX_MANAGE, a single ioctl whose "req" field selects
-FASTRPC_MDCTX_SETUP (create) or FASTRPC_MDCTX_REMOVE (destroy). On setup
-the caller passes the fastrpc device fds of the sessions to group;
-holding an open fd on a session is already this driver's existing
-access-control model for that session, so it doubles as the capability
-to add it to the group here. The kernel builds the peer-info list
-itself, looking up each session's instance id, physical id (see the
-previous commit) and client id from the fd rather than accepting them as
-ioctl arguments, so a caller can only ever describe sessions it
-genuinely holds open and cannot assert the identity of a session on
-someone else's behalf.
+On 09-12-2026 13:09, Hangxiang Ma wrote:
+> On 12/9/2026 3:08 PM, Nihal Kumar Gupta wrote:
+>>
+>>
+>> On 09-12-2026 12:15, Nihal Kumar Gupta wrote:
+>>> On 09-12-2026 11:22, Wenmeng Liu wrote:
+>>>> Add the S5KJN5 image sensor enablement nodes directly to
+>>>> kaanapali-mtp.dts. The sensor is controlled over the QUP I2C bus
+>>>> (i2c9, QUPv3 SE9) as wired by default on the Kaanapali MTP board,
+>>>> and connected to CSIPHY2 in four lane mode.
+>>>>
+>>>> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+>>>> ---
+>>> I agree. We should have enabled default QuP I2C in the first place instead of overlay.
+>>>
+>>
+>> If JN5 must be enabled in the base MTP DTS over QUP I2C, should the
+>> CCI overlay be removed instead? Why would users rework the board for
+>> CCI when the sensor already works over the default QUP I2C wiring?
+>> Hi Nihal,
+> 
+> I'd prefer to keep the CCI overlay as it is. The two setups don't conflict. The overlay doesn't affect JN5 over QUP I2C in the base DTS, and we still need it to validate the CCI bus. We also plan to add more CCI-specific features that QUP I2C can't support. Vijay is working on that now and he can clarify this for you.
+> 
+> Camera daughter cards also vary a lot. The overlay gives users another way to match their hardware, and that's part of what this series is meant to do.
 
-The context id is handed out from a single system-wide allocator, since
-the same id is registered with the resource manager on every DSP the
-group spans. The context object lives on the fd that created it and is
-torn down on an explicit remove or when that fd is closed, so a crashed
-or killed client can't leak its registration. Deregistration from each
-DSP is attempted on every member regardless of earlier failures, so a
-failure deregistering one member doesn't stop deregistration being
-attempted on the rest.
-
-Signed-off-by: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
----
- drivers/misc/fastrpc.c      | 381 +++++++++++++++++++++++++++++++++++++++++++-
- include/uapi/misc/fastrpc.h |  22 +++
- 2 files changed, 400 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index b5acc37c83..8a44882d35 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -7,6 +7,7 @@
- #include <linux/dma-buf.h>
- #include <linux/dma-mapping.h>
- #include <linux/dma-resv.h>
-+#include <linux/file.h>
- #include <linux/idr.h>
- #include <linux/list.h>
- #include <linux/miscdevice.h>
-@@ -128,6 +129,7 @@
- #define FASTRPC_RMID_INIT_CREATE_STATIC	8
- #define FASTRPC_RMID_INIT_MEM_MAP      10
- #define FASTRPC_RMID_INIT_MEM_UNMAP    11
-+#define FASTRPC_RMID_INIT_MDCTX_MANAGE 12
- 
- /* Protection Domain(PD) ids */
- #define ROOT_PD		(0)
-@@ -357,6 +359,8 @@ struct fastrpc_user {
- 	struct list_head pending;
- 	struct list_head interrupted;
- 	struct list_head mmaps;
-+	/* Multi-domain contexts created through this fd */
-+	struct list_head mdctxs;
- 
- 	struct fastrpc_channel_ctx *cctx;
- 	struct fastrpc_session_ctx *sctx;
-@@ -375,6 +379,38 @@ struct fastrpc_user {
- 	struct kref refcount;
- };
- 
-+/* Multi-domain context ids: allocated in [1, FASTRPC_MDCTX_ID_MAX) to match the DSP */
-+#define FASTRPC_MDCTX_ID_MAX		(1 << 10)
-+/*
-+ * Upper bound on members of one context: at most every domain contributing a
-+ * full session table. Used as a host-side sanity cap on the ioctl input.
-+ */
-+#define FASTRPC_MDCTX_MAX_MEMBERS	((GDSP_DOMAIN_ID + 1) * FASTRPC_MAX_SESSIONS)
-+/*
-+ * A multi-domain context: the kernel-allocated id and the per-session peer
-+ * info registered with each DSP. Lives on the owning fd's mdctxs list and
-+ * pins each member fd so it survives the client closing it.
-+ */
-+struct fastrpc_mdctx {
-+	struct list_head node;
-+	u64 ctx;
-+	u32 num_members;
-+	bool single_domain;	/* all members on one domain (vs one each) */
-+	struct fastrpc_user *owner;	/* fd that owns the context (not pinned) */
-+	struct file **files;	/* pinned member fds, or NULL for the owner */
-+	u32 *instance_ids;
-+	u32 *phys_ids;
-+	s32 *client_ids;
-+};
-+
-+static DEFINE_IDA(fastrpc_mdctx_ida);
-+
-+/* Scale factor the DSP firmware uses to combine a dsp_type and instance_id into one phys_id */
-+#define FASTRPC_UNIQUE_ID_CONST	1000
-+
-+static u32 fastrpc_get_dsp_type(const char *domain);
-+static int fastrpc_mdctx_destroy(struct fastrpc_mdctx *mdctx);
-+
- /* Extract SMMU PA from consolidated IOVA */
- static inline dma_addr_t fastrpc_ipa_to_dma_addr(struct fastrpc_channel_ctx *cctx, dma_addr_t iova)
- {
-@@ -1863,6 +1899,21 @@ static int fastrpc_device_release(struct inode *inode, struct file *file)
- 	}
- 	spin_unlock(&fl->lock);
- 
-+	/* Tear down any multi-domain contexts this fd still owns. */
-+	do {
-+		struct fastrpc_mdctx *mdctx;
-+
-+		spin_lock(&fl->lock);
-+		mdctx = list_first_entry_or_null(&fl->mdctxs,
-+						 struct fastrpc_mdctx, node);
-+		if (mdctx)
-+			list_del(&mdctx->node);
-+		spin_unlock(&fl->lock);
-+		if (!mdctx)
-+			break;
-+		fastrpc_mdctx_destroy(mdctx);
-+	} while (1);
-+
- 	fastrpc_session_free(cctx, fl->sctx);
- 	file->private_data = NULL;
- 	/* Release the reference taken in fastrpc_device_open */
-@@ -1896,6 +1947,7 @@ static int fastrpc_device_open(struct inode *inode, struct file *filp)
- 	INIT_LIST_HEAD(&fl->maps);
- 	INIT_LIST_HEAD(&fl->mmaps);
- 	INIT_LIST_HEAD(&fl->user);
-+	INIT_LIST_HEAD(&fl->mdctxs);
- 	fl->cctx = cctx;
- 	fl->is_secure_dev = fdevice->secure;
- 
-@@ -2405,6 +2457,8 @@ static int fastrpc_req_mem_map(struct fastrpc_user *fl, char __user *argp)
- 	return err;
- }
- 
-+static int fastrpc_mdctx_manage(struct fastrpc_user *fl, char __user *argp);
-+
- static long fastrpc_device_ioctl(struct file *file, unsigned int cmd,
- 				 unsigned long arg)
- {
-@@ -2449,6 +2503,9 @@ static long fastrpc_device_ioctl(struct file *file, unsigned int cmd,
- 	case FASTRPC_IOCTL_GET_DSP_INFO:
- 		err = fastrpc_get_dsp_info(fl, argp);
- 		break;
-+	case FASTRPC_IOCTL_MDCTX_MANAGE:
-+		err = fastrpc_mdctx_manage(fl, argp);
-+		break;
- 	default:
- 		err = -ENOTTY;
- 		break;
-@@ -2464,6 +2521,327 @@ static const struct file_operations fastrpc_fops = {
- 	.compat_ioctl = fastrpc_device_ioctl,
- };
- 
-+/*
-+ * Register or deregister a multi-domain context on one DSP. The context id and
-+ * the peer info (instance, physical and client ids of every session in the
-+ * context) are handed to the root PD, which registers them with the secure
-+ * resource manager. Sent on the member's own session @fl (the caller holds
-+ * its fd).
-+ */
-+static int fastrpc_mdctx_rpc(struct fastrpc_user *fl, u32 req, u64 ctx,
-+			     u32 id, u32 *instance_ids, u32 *phys_ids,
-+			     s32 *client_ids, u32 num)
-+{
-+	struct fastrpc_invoke_args args[5] = { 0 };
-+	struct {
-+		u32 req;
-+		u32 pad;
-+		u64 ctx;
-+		u32 id;
-+		u32 num_domains;
-+		u32 num_phy_ids;
-+		u32 num_tgids;
-+		u32 rsvd_len;
-+	} inargs = { 0 };
-+
-+	inargs.req = req;
-+	inargs.ctx = ctx;
-+	inargs.id = id;
-+	inargs.num_domains = num;
-+	inargs.num_phy_ids = num;
-+	inargs.num_tgids = num;
-+
-+	args[0].ptr = (u64)(uintptr_t)&inargs;
-+	args[0].length = sizeof(inargs);
-+	args[0].fd = -1;
-+	args[1].ptr = (u64)(uintptr_t)instance_ids;
-+	args[1].length = num * sizeof(*instance_ids);
-+	args[1].fd = -1;
-+	args[2].ptr = (u64)(uintptr_t)phys_ids;
-+	args[2].length = num * sizeof(*phys_ids);
-+	args[2].fd = -1;
-+	args[3].ptr = (u64)(uintptr_t)client_ids;
-+	args[3].length = num * sizeof(*client_ids);
-+	args[3].fd = -1;
-+	/* args[4]: reserved empty scalar the DSP mdctx ABI expects */
-+	args[4].fd = -1;
-+
-+	return fastrpc_internal_invoke(fl, true, FASTRPC_INIT_HANDLE,
-+			FASTRPC_SCALARS(FASTRPC_RMID_INIT_MDCTX_MANAGE, 5, 0),
-+			args);
-+}
-+
-+/*
-+ * Session a member drives its RPC on. Non-owner members are pinned via their
-+ * file; the owner is used directly (never pinned, else its own release -- which
-+ * is what tears the context down -- could never run).
-+ */
-+static struct fastrpc_user *fastrpc_mdctx_member_fl(struct fastrpc_mdctx *mdctx,
-+						    u32 i)
-+{
-+	return mdctx->files[i] ? mdctx->files[i]->private_data : mdctx->owner;
-+}
-+
-+static struct fastrpc_channel_ctx *fastrpc_mdctx_member_cctx(struct fastrpc_mdctx *mdctx,
-+							     u32 i)
-+{
-+	return fastrpc_mdctx_member_fl(mdctx, i)->cctx;
-+}
-+
-+static void fastrpc_mdctx_free(struct fastrpc_mdctx *mdctx)
-+{
-+	u32 i;
-+
-+	if (mdctx->files) {
-+		for (i = 0; i < mdctx->num_members; i++)
-+			if (mdctx->files[i])
-+				fput(mdctx->files[i]);
-+	}
-+	kfree(mdctx->files);
-+	kfree(mdctx->instance_ids);
-+	kfree(mdctx->phys_ids);
-+	kfree(mdctx->client_ids);
-+	kfree(mdctx);
-+}
-+
-+/*
-+ * Deregister from every DSP and free. Deregistration is best effort so a DSP
-+ * stuck in SSR cannot block teardown; the first error seen is returned.
-+ */
-+static int fastrpc_mdctx_destroy(struct fastrpc_mdctx *mdctx)
-+{
-+	int err = 0, ret;
-+	u32 i;
-+
-+	for (i = 0; i < mdctx->num_members; i++) {
-+		ret = fastrpc_mdctx_rpc(fastrpc_mdctx_member_fl(mdctx, i),
-+					FASTRPC_MDCTX_REMOVE, mdctx->ctx, i,
-+					mdctx->instance_ids, mdctx->phys_ids,
-+					mdctx->client_ids, mdctx->num_members);
-+		if (ret && !err)
-+			err = ret;
-+		if (mdctx->single_domain)
-+			break;
-+	}
-+
-+	ida_free(&fastrpc_mdctx_ida, (unsigned int)mdctx->ctx);
-+	fastrpc_mdctx_free(mdctx);
-+	return err;
-+}
-+
-+static int fastrpc_create_context(struct fastrpc_user *fl,
-+				  struct fastrpc_ioctl_mdctx_manage *manage)
-+{
-+	struct fastrpc_mdctx *mdctx;
-+	s32 *fds;
-+	u32 i, num;
-+	int err, id, registered = 0;
-+
-+	/*
-+	 * Each member is a distinct session; the most a context can group is
-+	 * every domain contributing a full session table. Bound the count by
-+	 * that to cap the array allocations below, without a magic maximum.
-+	 */
-+	if (!manage->num_client_fds || manage->num_client_fds > FASTRPC_MDCTX_MAX_MEMBERS)
-+		return -EINVAL;
-+	num = manage->num_client_fds;
-+
-+	fds = kmalloc_array(num, sizeof(*fds), GFP_KERNEL);
-+	if (!fds)
-+		return -ENOMEM;
-+	if (copy_from_user(fds, u64_to_user_ptr(manage->client_fds),
-+			   num * sizeof(*fds))) {
-+		kfree(fds);
-+		return -EFAULT;
-+	}
-+
-+	mdctx = kzalloc(sizeof(*mdctx), GFP_KERNEL);
-+	if (!mdctx) {
-+		kfree(fds);
-+		return -ENOMEM;
-+	}
-+	mdctx->num_members = num;
-+	mdctx->owner = fl;
-+	mdctx->files = kcalloc(num, sizeof(*mdctx->files), GFP_KERNEL);
-+	mdctx->instance_ids = kcalloc(num, sizeof(*mdctx->instance_ids), GFP_KERNEL);
-+	mdctx->phys_ids = kcalloc(num, sizeof(*mdctx->phys_ids), GFP_KERNEL);
-+	mdctx->client_ids = kcalloc(num, sizeof(*mdctx->client_ids), GFP_KERNEL);
-+	if (!mdctx->files || !mdctx->instance_ids || !mdctx->phys_ids ||
-+	    !mdctx->client_ids) {
-+		err = -ENOMEM;
-+		goto err_free;
-+	}
-+
-+	/*
-+	 * Resolve each session fd; fd ownership is the capability to group it.
-+	 * Keep a reference on each file for the context's lifetime: its session
-+	 * carries the registration RPC now and the deregistration at teardown.
-+	 */
-+	for (i = 0; i < num; i++) {
-+		struct file *file = fget(fds[i]);
-+		struct fastrpc_user *mfl;
-+
-+		if (!file) {
-+			err = -EBADF;
-+			goto err_free;
-+		}
-+		if (file->f_op != &fastrpc_fops) {
-+			fput(file);
-+			err = -EINVAL;
-+			goto err_free;
-+		}
-+		mfl = file->private_data;
-+		if (mfl->cctx->phys_id < FASTRPC_UNIQUE_ID_CONST) {
-+			/* Domain has no DSP type the resource manager knows */
-+			fput(file);
-+			err = -EINVAL;
-+			goto err_free;
-+		}
-+		mdctx->instance_ids[i] = mfl->cctx->instance_id;
-+		mdctx->phys_ids[i] = mfl->cctx->phys_id;
-+		mdctx->client_ids[i] = mfl->client_id;
-+		/*
-+		 * Pin every member except the owning fd. Pinning the owner would
-+		 * keep its refcount above zero, so its release -- which drains and
-+		 * tears this context down -- could never run, leaking the context.
-+		 * The owner stays live on its own while the context is operated on.
-+		 */
-+		if (mfl == fl)
-+			fput(file);
-+		else
-+			mdctx->files[i] = file;
-+	}
-+
-+	/*
-+	 * A context groups either several sessions on one domain or one session
-+	 * on each of several distinct domains, never a mix: the DSP resource
-+	 * manager tells the two apart by comparing the first two members, so
-+	 * reject anything else here rather than let it misregister.
-+	 */
-+	mdctx->single_domain = true;
-+	for (i = 1; i < num; i++)
-+		if (fastrpc_mdctx_member_cctx(mdctx, i) !=
-+		    fastrpc_mdctx_member_cctx(mdctx, 0))
-+			mdctx->single_domain = false;
-+	if (!mdctx->single_domain) {
-+		u32 j;
-+
-+		for (i = 0; i < num; i++)
-+			for (j = i + 1; j < num; j++)
-+				if (fastrpc_mdctx_member_cctx(mdctx, i) ==
-+				    fastrpc_mdctx_member_cctx(mdctx, j)) {
-+					err = -EINVAL;
-+					goto err_free;
-+				}
-+	}
-+
-+	id = ida_alloc_range(&fastrpc_mdctx_ida, 1, FASTRPC_MDCTX_ID_MAX - 1,
-+			     GFP_KERNEL);
-+	if (id < 0) {
-+		err = id;
-+		goto err_free;
-+	}
-+	mdctx->ctx = id;
-+
-+	/*
-+	 * Register once per DSP. For a single-domain context every member is on
-+	 * the same DSP, which would reject a second register for the same id, so
-+	 * one call carries the whole peer list.
-+	 */
-+	for (i = 0; i < num; i++) {
-+		err = fastrpc_mdctx_rpc(fastrpc_mdctx_member_fl(mdctx, i),
-+					FASTRPC_MDCTX_SETUP, mdctx->ctx, i,
-+					mdctx->instance_ids, mdctx->phys_ids,
-+					mdctx->client_ids, num);
-+		if (err)
-+			goto err_dereg;
-+		registered = i + 1;
-+		if (mdctx->single_domain)
-+			break;
-+	}
-+
-+	manage->ctx = mdctx->ctx;
-+
-+	spin_lock(&fl->lock);
-+	list_add_tail(&mdctx->node, &fl->mdctxs);
-+	spin_unlock(&fl->lock);
-+
-+	kfree(fds);
-+	return 0;
-+
-+err_dereg:
-+	for (i = 0; i < registered; i++)
-+		fastrpc_mdctx_rpc(fastrpc_mdctx_member_fl(mdctx, i),
-+				  FASTRPC_MDCTX_REMOVE, mdctx->ctx, i,
-+				  mdctx->instance_ids, mdctx->phys_ids,
-+				  mdctx->client_ids, num);
-+	ida_free(&fastrpc_mdctx_ida, (unsigned int)mdctx->ctx);
-+err_free:
-+	fastrpc_mdctx_free(mdctx);
-+	kfree(fds);
-+	return err;
-+}
-+
-+static int fastrpc_delete_context(struct fastrpc_user *fl, u64 ctx)
-+{
-+	struct fastrpc_mdctx *mdctx = NULL, *iter;
-+
-+	/*
-+	 * Only this fd's own contexts are searched, so a client cannot
-+	 * destroy another client's context.
-+	 */
-+	spin_lock(&fl->lock);
-+	list_for_each_entry(iter, &fl->mdctxs, node) {
-+		if (iter->ctx == ctx) {
-+			mdctx = iter;
-+			list_del(&mdctx->node);
-+			break;
-+		}
-+	}
-+	spin_unlock(&fl->lock);
-+
-+	if (!mdctx)
-+		return -EINVAL;
-+
-+	return fastrpc_mdctx_destroy(mdctx);
-+}
-+
-+static int fastrpc_mdctx_manage(struct fastrpc_user *fl, char __user *argp)
-+{
-+	struct fastrpc_ioctl_mdctx_manage manage;
-+	u32 i;
-+	int err;
-+
-+	if (copy_from_user(&manage, argp, sizeof(manage)))
-+		return -EFAULT;
-+	for (i = 0; i < ARRAY_SIZE(manage.reserved); i++)
-+		if (manage.reserved[i])
-+			return -EINVAL;
-+
-+	switch (manage.req) {
-+	case FASTRPC_MDCTX_SETUP:
-+		err = fastrpc_create_context(fl, &manage);
-+		if (!err && copy_to_user(argp, &manage, sizeof(manage))) {
-+			/*
-+			 * Userspace never received the context id and so can never
-+			 * remove it; tear it down here rather than leak it until
-+			 * this fd is closed.
-+			 */
-+			fastrpc_delete_context(fl, manage.ctx);
-+			err = -EFAULT;
-+		}
-+		break;
-+	case FASTRPC_MDCTX_REMOVE:
-+		err = fastrpc_delete_context(fl, manage.ctx);
-+		break;
-+	default:
-+		err = -EINVAL;
-+		break;
-+	}
-+
-+	return err;
-+}
-+
- static int fastrpc_cb_init(struct platform_device *pdev)
- {
- 	struct fastrpc_channel_ctx *cctx;
-@@ -2631,9 +3009,6 @@ enum fastrpc_dsp_type {
- 	FASTRPC_MAX_DSP_TYPE,
- };
- 
--/* Scale factor the DSP firmware uses to combine a dsp_type and instance_id into one phys_id */
--#define FASTRPC_UNIQUE_ID_CONST	1000
--
- static u32 fastrpc_get_dsp_type(const char *domain)
- {
- 	if (!strncmp(domain, "cdsp", 4))
-diff --git a/include/uapi/misc/fastrpc.h b/include/uapi/misc/fastrpc.h
-index ba1ea5ed42..f734ead213 100644
---- a/include/uapi/misc/fastrpc.h
-+++ b/include/uapi/misc/fastrpc.h
-@@ -18,6 +18,7 @@
- #define FASTRPC_IOCTL_MEM_UNMAP		_IOWR('R', 11, struct fastrpc_mem_unmap)
- #define FASTRPC_IOCTL_SET_OPTION	_IOWR('R', 12, struct fastrpc_ioctl_set_option)
- #define FASTRPC_IOCTL_GET_DSP_INFO	_IOWR('R', 13, struct fastrpc_ioctl_capability)
-+#define FASTRPC_IOCTL_MDCTX_MANAGE	_IOWR('R', 14, struct fastrpc_ioctl_mdctx_manage)
- 
- /**
-  * enum fastrpc_map_flags - control flags for mapping memory on DSP user process
-@@ -169,4 +170,25 @@ struct fastrpc_ioctl_capability {
- 	__u32 reserved[4];
- };
- 
-+/* "req" values for struct fastrpc_ioctl_mdctx_manage */
-+#define FASTRPC_MDCTX_SETUP	0	/* create a multi-domain context */
-+#define FASTRPC_MDCTX_REMOVE	1	/* destroy a multi-domain context */
-+
-+/*
-+ * Manage a multi-domain context, which groups remote sessions so they can be
-+ * driven together (for example multi-core inferencing). A context is either
-+ * several sessions on the same DSP or one session on each of several distinct
-+ * DSPs, never a mix. On FASTRPC_MDCTX_SETUP the caller passes, in @client_fds,
-+ * the fds returned by open() on the fastrpc device nodes of the sessions to
-+ * group, and the kernel returns a context id in @ctx. On FASTRPC_MDCTX_REMOVE
-+ * the caller passes that context id in @ctx.
-+ */
-+struct fastrpc_ioctl_mdctx_manage {
-+	__u32 req;		/* in: FASTRPC_MDCTX_SETUP or FASTRPC_MDCTX_REMOVE */
-+	__u32 num_client_fds;	/* in (setup): number of fds in @client_fds */
-+	__u64 client_fds;	/* in (setup): pointer to __s32[num_client_fds] */
-+	__u64 ctx;		/* setup: [out] created id; remove: [in] id to destroy */
-+	__u32 reserved[8];
-+};
-+
- #endif /* __QCOM_FASTRPC_H__ */
+Sure. Thanks for clarifying.
 
 -- 
-2.34.1
+Regards,
+Nihal Kumar Gupta
 
