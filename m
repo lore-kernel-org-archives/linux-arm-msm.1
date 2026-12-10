@@ -1,87 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917207;
-	b=bWWxcGmoPl0X1iHnelIQaS6sqNmekzreCy6oEqPk1hEKtj0vqBA2pph/iLBWR6/U3ddG
-	 Y601QxRdHLWPJ9Zzlxgf0Kqyrl5nheCMNfuU4G+mBRjqmKK7EneEoBW4DbJWIkqksTGTX
-	 /OFdYynLTiHMyeCOqgTZLC1Cg4s7uXGj4DIPZABu67btHqCba+H6hdmmzBPGxH+0zYcgF
-	 E6h3zVG6LMPZ8PcEyYTwSCRzydP9dhrrxbitpPD9yhwLH1uAnFfhkRnfgbrMIRyt8zeN9
-	 3EQ9cT7SNNaa4JP7+lLUjjl4XP3iQwALNLZJwSr8OLOMY/osQKU2od5o5LqKty0FriA==
+	t=1796917385;
+	b=ZvDWTuoQ81G5k5REM2ZE8NS8fyQbt7jk4GRalhnUh7kcc4otcNEmB/GtXNOGUc8wBMli
+	 qzmnbY/zTmyLHnbwm542dLJRud4OtlyDQfjsH3OKn+/6DmotqGZdZe1E+RujoGd97XfDk
+	 0zmJmBy6LU2Hik35qoUwJgLlH+V6YI8s/RCYE0R2xCJOeRMlPf1MZfWTAm7UW79hsg31O
+	 YCGK6Yyem1G5iAtBPouyrmKEOsTjBkxr1YoLj4iiZf51YoQjQVknlHMRS7lBci299XNv4
+	 CHQ7F7hG7WEvK2C/3fd9xYrQExxQ3541uo+K4t8SyxtIeXd2lIJky/lFy5PHmQKkNmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917207;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=5eLDF0VJ6V5B7HfKMzgQGqL1KgTT0ZTRS+SVGjtiDk4=;
-	b=H0vUlPerNWxXMnDK5EZJa7/UHTIWqWIDe9TUBn5/P3a/dU3/lLbAW4ilTK0M7lui6dqj
-	 7u4YfjIuo2JWYo9p1NNipnZJXzEdSPHp6FuHcS8gru5+G2dH/2N9QsJsGt8yYvh2RTDS0
-	 A65AMSrzhzpye738+bqdtvfIkTf+947grsekC82UXPj9KroCbY4u9elDmIxw5TYHJaYC6
-	 lIPtOY6JRuJlQNTqoulHDjdQC38EIPZee8p0XT0W4lQEEtM+HWjrR3fE0y8Lsl6Ja4C4Y
-	 FhPEFDdGwT85tmQ4NRP2wGWbOGkecogrBp3todZoNjdO0H/+Z/lKRNixHexgyAcKjvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917385;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=CoYE0tVxIB2LvroHfeUE7EoU//sD2DQ8l+tIk8xqJt8=;
+	b=48NiFeft4N1GqrFk11iekXXtsdnql8d4ZwzDhI3ppY+UR8TZ//AgeaXDzMiHQ3geR/2y
+	 bzou7LueGhpaj0vCZ5ypS5rSg0s4xaOMFkvstQT5/p2cmZ2L2KE3W9ultiKrvVQO8nve2
+	 EF4rhwid4w0bxtwU7QjTGyGl5A4L62lkdRQr86YpKpFv7hkxQv9F5c2PVZwDYFmLaB4yE
+	 h+adtaZFsB3v0VnJwzOCXqfVLwbDxKmtvgRrNhp2XG7Z75nVqci9oApRt78AqbtrPNexG
+	 U4R5uqU4vNR8FiMWu2SFXBeMKDjR62JzmXBPY15arcZrX0S6jaCQDSI8s+61Jy49VSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vmoKS2pB;
-	arc=none smtp.remote-ip=209.85.208.43
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=b190GS4Z;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B19B60A2634
-	for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 15:40:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B19B60A2634
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E4D7606A31A;
+	Thu, 10 Dec 2026 15:43:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E4D7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vmoKS2pB
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6ae305e3bd9so3683088a12.0
-        for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 07:40:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796917206; x=1797522006; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:sender:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5eLDF0VJ6V5B7HfKMzgQGqL1KgTT0ZTRS+SVGjtiDk4=;
-        b=vmoKS2pB78tETAF1sGwJH/FgzBKfXzq6Z9FYcFWh7HlASAdonKP2aLoujOj4Mw5HsO
-         L4BQoDeUaA6OHPs4TeZ1mgNvHSTjNBBoNBwqerTypcEdsbbdmF3eYa+fjb8jo5eIQ3X2
-         E/yeWG+diXmaFDB8AqFdjpdnh6WRYgnwUdhAJikaK7272QkDpNXiVCHBPmqm0boQgLYj
-         FvECVRvCZQdnFaqiby2D/0lr+vSACp+ioek/q4eEBygGERiEotdfpcqIgC1Nvvsk01RI
-         c2QIcHmrfEJQIG1CPvag6hRB3fzVwZWTQpxZAzocVuPErGpqm1GjB8HJ2JwROUJx5PeE
-         5luw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796917206; x=1797522006;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:sender:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5eLDF0VJ6V5B7HfKMzgQGqL1KgTT0ZTRS+SVGjtiDk4=;
-        b=unoP4WBQDdWIR1bYsSEBtEgPcamDmXUWURdqZpOVqH6Qa8o3DQeVE9zVQ+AJXR+J6u
-         KE/7W77B1+LntIZDtq0bHDvj/naXK1jkKE4rKl5rt053Mz4d13bUih0CKzj8bVNT8Aj5
-         Pa1fSxLMXZ5uh7HIxG39yYYH6UZFtq/nTVDKD5NYKu/PHyBlbnscIXPGSLaOils8NTxi
-         ZZTB/FT1G6e46OtsxSlpEOVfCSZUGI0UWALpUZs8CUAqad35VwmSVW36G3UvCQMzOZz/
-         2pI09Rbd7e1RXJda6XNi2/7PPd8sStz8W2WBSXRL1hXo71MZWm0IziQ9ZQAwyATx80Km
-         qwow==
-X-Gm-Message-State: AB4q+uGhJiuLALNsqMGje4Vlhf55FNByhWDapvDJuDI0VZSaB1Z/TGaU
-	IoDo1NXfRiRW0JWykOkfZkaSJf/Qeqv6QvMBoDLf03hyIFESLCOz8mGr
-X-Gm-Gg: AZFdTZc6+gICh6aN1cR4SEWgYfxsrlykdoEvRqJb2E3sCxhUZhPp473k6OxohpfTGj0
-	71NIfCYolDIX0qYdSzIpkqpQxeUo2JZPHuRGQa4DsPG8GIpsYePFFzqXYi1GBP/nYIZOSHv6azA
-	0XtsC2hH/ve7PnguDS0N0gUVJGU6ezTkVUlqeH675W3ulqffSu6eRP5+Lmwb9JMadBX5vmr2bTb
-	8AUii6I6lfIVsOPhAJM+m3jm+Mq8LqtjY7P2juow3UdDpVaDGvo15ztCrYM0towIJICOVxq2OkA
-	KCzV607EiEYA/YA66loyosEZmhgXQJKM+FOO+ilO19kO9oWNVwgOHrHySK2la2BMel8cwzIgRR1
-	vV1j1N4QwqUT/bS59Iow8CPX7ek/vj+Nx/2U++cnzk8T1tjiLIFzJimWPdahJJOq8gynP/0W9PY
-	Ht5M7Ttv1v/fHELzGHpRsD+syBU077kahId1Vh0Z5Vj8LTXK34cSYqggaX/acsyzmYUdyFPbvs7
-	vdfDRZjcV95Gmm63iHVOml5C0WqDFLgqlnpFH5p8bYvysiA0LDXe7n9Od6Z8FQnrXRrj2nnbN6e
-	bhlmaKDzhLjKO2d7JWrI0FSk9EvSRJg5wNZQVDJtl2vuvWkFpiKQYYPlhql6DQ==
-X-Received: by 2002:a05:6402:1c1c:b0:6bb:1354:220f with SMTP id 4fb4d7f45d1cf-6be65e577c8mr3347296a12.36.1796917205458;
-        Thu, 10 Dec 2026 07:40:05 -0800 (PST)
-Received: from [10.243.153.52] (m-37-0-165-148.cust.tele2.lt. [37.0.165.148])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be6665c58fsm1810193a12.22.2026.12.10.07.40.03
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 07:40:05 -0800 (PST)
-Sender: Erikas Bitovtas <erikas99876@gmail.com>
-Message-ID: <1c9643b4-b5fc-4bc9-acdd-709358162375@gmail.com>
-Date: Thu, 10 Dec 2026 17:40:02 +0200
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=b190GS4Z
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:From:Reply-To;
+	bh=CoYE0tVxIB2LvroHfeUE7EoU//sD2DQ8l+tIk8xqJt8=; t=1796917385; x=2112277385; 
+	b=b190GS4ZOS4zkCf2xOXgdtqGYqjK/BHcVBF58BrlgUvwYEMjPksGwGO0Uhk2BAyzwxV+6d/yF9U
+	zV7nhnPj61sU2PunNK/8utBvq51TRsBxI+vifbkjLJ+lbl6rnJ/UYF3HEDHhxzcqSe0l2XH+F7A5U
+	+hR8866z5etNV6gZb1+CJMqulKrPSyr615KaWq1hGZWH9ZQn5RcOot9iN5iHwIsbEJKLxvPgrmmJD
+	4HIN+f1eiTMvRhheVOa6KwoZMXj067eF3Btb6Mf/4L/Zv8gdBeq9d6ttsSJfqwxJloeFfccEqpkNj
+	nB1wME+ZXUTZgZRr8IPNXDGmwPj6eerzx+6w==;
+Received: from [81.79.79.1] (helo=[192.168.0.116])
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
+	(envelope-from <tvrtko.ursulin@igalia.com>)
+	id 1xbgIQ-00000004Tgw-13ar;
+	Thu, 10 Dec 2026 16:43:02 +0100
+Message-ID: <0420c48b-ae45-497e-96d0-7f51b004559e@igalia.com>
+Date: Thu, 10 Dec 2026 15:43:01 +0000
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -92,40 +60,79 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/7] arm64: dts: qcom: sc7180: Mark ADSP as non-secure
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Erikas Bitovtas <erikas99876@gmail.com>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, cros-qcom-dts-watchers@chromium.org,
- Mathieu Poirier <mathieu.poirier@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org,
- linux-remoteproc@vger.kernel.org
-References: <20261210-sm7125-samsung-remoteprocs-v3-0-1362e367ffa3@gmail.com>
- <20261210-sm7125-samsung-remoteprocs-v3-2-1362e367ffa3@gmail.com>
- <019bf528-4bca-4c75-908e-770d93f421d6@oss.qualcomm.com>
-From: Erikas Bitovtas <xerikasxx@gmail.com>
-Content-Language: en-US
-In-Reply-To: <019bf528-4bca-4c75-908e-770d93f421d6@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] drm/msm: Check drm_sched_entity_init() return value
+To: rob.clark@oss.qualcomm.com
+Cc: dri-devel@lists.freedesktop.org, kernel-dev@igalia.com,
+ Dmitry Baryshkov <lumag@kernel.org>, linux-arm-msm@vger.kernel.org,
+ freedreno@lists.freedesktop.org, stable@vger.kernel.org
+References: <20261203143807.7404-1-tvrtko.ursulin@igalia.com>
+ <c7791206-5bc0-469d-802f-377c4721be8b@igalia.com>
+ <CACSVV02YGRzEEnvz7Njp8gp8cAeCVHS+hLWUs9cnFXbK9TkvHw@mail.gmail.com>
+Content-Language: en-GB
+From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+In-Reply-To: <CACSVV02YGRzEEnvz7Njp8gp8cAeCVHS+hLWUs9cnFXbK9TkvHw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
 
-
-On 12/10/26 17:33, Konrad Dybcio wrote:
-> On 12/9/26 11:07 PM, Erikas Bitovtas wrote:
->> From: Vitalii Skorkin <nikroksm@mail.ru>
+On 09/12/2026 14:04, Rob Clark wrote:
+> On Wed, Dec 9, 2026 at 1:34 AM Tvrtko Ursulin <tvrtko.ursulin@igalia.com> wrote:
 >>
->> Mark SC7180 as non-secure so user can run arbitrary programs in
->> non-secure contexts on it.
+>>
+>> Gentle reminder if anyone on the msm side would be able to give this fix
+>> a smoke test and r-b.
+>>
+>> Thanks,
+>>
+>> Tvrtko
+>>
+>> On 03/12/2026 14:38, Tvrtko Ursulin wrote:
+>>> Check drm_sched_entity_init() return value since ever since commit
+>>> fd177135f0e6 ("drm/sched: Account entity GPU time")
+>>> drm_sched_entity_init() can fail with -ENOMEM regardless of the sanity of
+>>> the input parameters.
+>>>
+>>> Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+>>> Fixes: fd177135f0e6 ("drm/sched: Account entity GPU time")
+>>> Cc: Rob Clark <robin.clark@oss.qualcomm.com>
+>>> Cc: Dmitry Baryshkov <lumag@kernel.org>
+>>> Cc: linux-arm-msm@vger.kernel.org
+>>> Cc: freedreno@lists.freedesktop.org
+>>> Cc: <stable@vger.kernel.org> # v7.2+
 > 
-> Have you tested that to work?
-> 
-> Konrad
-I tested hexagonrpcd on Samsung Galaxy A72. Light and orientation report
-correctly. The proximity sensor is virtual and doesn't seem to be reported.
-I tried pointing the daemon to /dev/fastrpc-adsp-secure instead - didn't
-work.
+> Reviewed-by: Rob Clark <rob.clark@oss.qualcomm.com>
+
+Thanks a lot, pushed to drm-misc-fixes!
+
+Regards,
+
+Tvrtko
+
+>>> ---
+>>> Compile tested only.
+>>> ---
+>>>    drivers/gpu/drm/msm/msm_submitqueue.c | 9 +++++++--
+>>>    1 file changed, 7 insertions(+), 2 deletions(-)
+>>>
+>>> diff --git a/drivers/gpu/drm/msm/msm_submitqueue.c b/drivers/gpu/drm/msm/msm_submitqueue.c
+>>> index 8d550d281704..16852cf0c081 100644
+>>> --- a/drivers/gpu/drm/msm/msm_submitqueue.c
+>>> +++ b/drivers/gpu/drm/msm/msm_submitqueue.c
+>>> @@ -227,8 +227,13 @@ int msm_submitqueue_create(struct drm_device *drm, struct msm_context *ctx,
+>>>
+>>>                queue->entity = &queue->_vm_bind_entity[0];
+>>>
+>>> -             drm_sched_entity_init(queue->entity, DRM_SCHED_PRIORITY_KERNEL,
+>>> -                                   &sched, 1, NULL);
+>>> +             ret = drm_sched_entity_init(queue->entity,
+>>> +                                         DRM_SCHED_PRIORITY_KERNEL,
+>>> +                                         &sched, 1, NULL);
+>>> +             if (ret) {
+>>> +                     kfree(queue);
+>>> +                     return ret;
+>>> +             }
+>>>        } else {
+>>>                queue->ring_nr = ring_nr;
+>>>
+>>
+
