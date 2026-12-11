@@ -1,63 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008519;
-	b=QSdJNNtiYjHyw1nDicfrjDVIjjGdwqHZU4fKUikXi4pUNvew9bu2C4RThQb24M7bXzVB
-	 3t+CzelOATeZWvBD0Bp9lMQPp0dDQBLAIew609jmRcwDrtEcHO6UrMe6kXNwhiy3v8Tlx
-	 Dnl3Uhm2tBFUPVKXhkvUCd4orMHqawPosu/XoWJ/3A8EfHc4O0QLFcJcnSTiW+HebWBbJ
-	 yaqYZRyqyyRb5nQ2wYj+QbABszWHUT4UsB2fmiVgSNE6F6wFs35IxfO4IkNFrCsRPyAcH
-	 8wtsBivPpXbJpSPrxLGqLq2qsr9Fr5A1br1yqzpnXce9VrRdj3+uF/LAJJ+r2or7VYQ==
+	t=1797008573;
+	b=iI9G+jTpj+JGY0QkCr/mKtZIbXjYpvqfyHcvJPPDgfPwVMytV5yhtMri8IeRH9qGGIzg
+	 kjL4DGIwoqevYlzRXnpOpOAzNMfHGMSCchiwuQjjIhDrK56MJ//d/hvKpVKKjU6UbfoGq
+	 UZ9XH06KniOVLVegEgioJYFVUmtsOCxjd66D9nAmF9ENT44gkJDN1JFsgC3g7VHoMNIMp
+	 tGU8txHA/oi0e36kdYE1QXcj0fqxxtrX2Zp3QGCGVWUQC7yBTshZ5IWU5k35SE/gLii/L
+	 72PDjD5KZQEXWrzv7wcSwwFZU2TTWIIQvRAsO/K920v1m3HiBZJ4d2XULT+KvplKSng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008519;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008573;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ka0E6R3ZJX3WrdUjMR5H1DQshoV+YFDxBHuyLS/NpCc=;
-	b=zCVEwhFyh60A7dRjRBKx3JTFwVOI8w/dChSONC6PJNqyqLi6OPIb6rCHd4H3xqSgwjEh
-	 JjidFtYek06XfjUVecXOygHoMjlOLd6oMOLlNWb8/Ie69LT2gdnfVUcYL6kYwQsSAz82c
-	 irMrKPkpro9r2BE94W3GQV1kWKcPeBJWlNy9Bx46YDizlNa3mmWt0cid7v5YZtfMuvP/v
-	 ZVGIs50sizeYHWEbmYUaQiXKpMHULcypo4FYvwWp6DBI+Drr0QTT9Nj4TtzucA/D+q0mV
-	 GiwPwgKq1t6QfVbNw7iQdH+s2RWCtXnW0UL8hKjeYn902JaYeBGkJ6cIZ50OvOtvARw==
+	bh=fFt3aniMeSji3FGs07X8mdizMasGHcCFJQlW+KNAxIg=;
+	b=awotDh1+AyeSnjj+eXWP2JNgTQgGljrQSXLk94O5wYOcNDkYiTL2O55YnSXDZd6lfznX
+	 N3H1oQtzWhANi5RuYdTICxeo1GgWtLOKJVt/NRFNE4YTol0/BxRyDOCkV0L+ciqP2PxOA
+	 rraPzsBfCX6QTzi55Dl5fAxBFU4nCdSirmPfoe1iFEobB23MHdVWdUbnltfi2XpRQNwXN
+	 2mkue2U3LkPE0Er6b4+3mL9thYlwnlidOn0vwz3k1jMrCdZc2+SmQsDbwfvuchZOc39KX
+	 fbfHMWFVCsbkeEX/UkjIW7FVL1hfsxPfznO/EAn/xW1JQE1NNbUQ5n2KmZAqxNcaqdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hUYDH8j6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eNTlkWWE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF7F606A31A;
-	Fri, 11 Dec 2026 17:01:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E13A1606A31A;
+	Fri, 11 Dec 2026 17:02:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hUYDH8j6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E676D1F01562;
-	Fri, 11 Dec 2026 17:01:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eNTlkWWE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF9B71F01562;
+	Fri, 11 Dec 2026 17:02:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797008518;
-	bh=Ka0E6R3ZJX3WrdUjMR5H1DQshoV+YFDxBHuyLS/NpCc=;
+	s=k20260515; t=1797008572;
+	bh=fFt3aniMeSji3FGs07X8mdizMasGHcCFJQlW+KNAxIg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hUYDH8j66csbAa8xifETxM6nEd43ESjtDC51KH7INRgc1yYW2ruzDs3H7IR+qLBOH
-	 E0P1yOn8FvnarUlEFkzqZInb1TdLpjlEY9mUd290wBScefrlJMyMzXUbqSAGtCq1qs
-	 LHWbbrtpx4f6Q77Co85bUyvhfIjvvuDXiScfKbS67aFHB3/fbI882AgYanpqxSQRJz
-	 TGS2P5QuZtk5nBH79vzHu63m+tPekrJViz8i9ynTO/vch4XXwFLPX3QsQHioqnF4/H
-	 PjRaKRr3nDDZFAtcLsAxg/oL+4fjypC/lj0wfEPJ/VNfOKYDQWeIw92++5qwAQ1Yr5
-	 75usVRHErFqdw==
-Date: Fri, 11 Dec 2026 17:01:52 +0000
-From: Lee Jones <lee@kernel.org>
-To: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
-Cc: Amit Kucheria <amitk@kernel.org>,
-	Thara Gopinath <thara.gopinath@gmail.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	Rob Herring <robh@kernel.org>,
-	Eduardo Valentin <edubezval@gmail.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 05/10] thermal/drivers/qcom/tsens: Bound sensor
- initialisation by num_sensors
-Message-ID: <20261211170152.GJ49569@kernel.org>
-References: <20261203195529.3063246-1-lee@kernel.org>
- <20261203195529.3063246-6-lee@kernel.org>
- <axqA5yT2ik7M4qk-@mai.linaro.org>
+	b=eNTlkWWEYwmyEvcIEaFmN8N2ICAIZoXwPUIpoyaCNw92rX2cuzqv2RPz1D0k533/S
+	 axIgYkVveFj///78CaFO2t3fKvtBjgOxijh3DcCVaVqOrXLtJsa2h6C8SEdTVNpCC6
+	 HrMvVgW65ZGDSqrNkvlF2Z1Xs2+wKno0F95p6eWtkCtn/eZGtqngmljdzPr2DpvoCe
+	 weT8yenI9IZnyaYjeYgsb/eg8ol/pCx+fTM3pDGjFzRmqknfx5ikE6e3VZ9mxLvOgu
+	 2gw3JkrrJqati/0dHqR1xst2QnfEob75nZe/KNEOiu9VRkwWhHC1U5xjJvAMZDfdSP
+	 yu64JcBMLVfYQ==
+Date: Fri, 11 Dec 2026 11:02:48 -0600
+From: Bjorn Andersson <andersson@kernel.org>
+To: Tobias Heider <tobias.heider@canonical.com>
+Cc: Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/5] arm64: dts: qcom: Split HP EliteBook X G2q into a
+ common dtsi
+Message-ID: <axwsSXVMtXMSd2zy@zenbook>
+References: <20261130-hp-elitebook-split-v1-0-6b44d2dde1a8@canonical.com>
+ <20261130-hp-elitebook-split-v1-1-6b44d2dde1a8@canonical.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -69,54 +62,1519 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axqA5yT2ik7M4qk-@mai.linaro.org>
+In-Reply-To: <20261130-hp-elitebook-split-v1-1-6b44d2dde1a8@canonical.com>
 
-On Thu, 10 Dec 2026, Daniel Lezcano wrote:
-
-> On Thu, Dec 03, 2026 at 07:54:16PM +0000, Lee Jones wrote:
-> > tsens_probe() allocates priv->sensor[] with priv->num_sensors entries,
-> > which may be smaller than the SoC default when #qcom,sensors is set in
-> > Device Tree.  The per-SoC init helpers for 8226, 8909, 8939, 9607,
-> > 8952, and 8956 index priv->sensor[] with hardcoded constants up to the
-> > SoC maximum, writing past the end of the heap allocation when fewer
-> > sensors are configured.
-> > 
-> > Replace the hardcoded assignments with static lookup tables and bound
-> > each loop by priv->num_sensors.
-> > 
-> > Fixes: 6d7c70d1cd65 ("thermal: qcom: tsens: Allow number of sensors to come from DT")
-> > Closes: https://sashiko.dev/#/bug/linux-f4750172-f8d0-40d4-94de-1c800cb4cc51
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Lee Jones <lee@kernel.org>
-> > ---
-> >  drivers/thermal/qcom/tsens-v0_1.c | 67 ++++++++++++-------------------
-> >  drivers/thermal/qcom/tsens-v1.c   | 49 +++++++---------------
-> >  2 files changed, 41 insertions(+), 75 deletions(-)
-> > 
-> > diff --git a/drivers/thermal/qcom/tsens-v0_1.c b/drivers/thermal/qcom/tsens-v0_1.c
-> > index 32d2d3e33287..468da9e513e2 100644
-> > --- a/drivers/thermal/qcom/tsens-v0_1.c
-> > +++ b/drivers/thermal/qcom/tsens-v0_1.c
-> > @@ -209,69 +209,54 @@ static int calibrate_8974(struct tsens_priv *priv)
-> >  
-> >  static int __init init_8226(struct tsens_priv *priv)
-> >  {
-> > -	priv->sensor[0].slope = 2901;
-> > -	priv->sensor[1].slope = 2846;
-> > -	priv->sensor[2].slope = 3038;
-> > -	priv->sensor[3].slope = 2955;
-> > -	priv->sensor[4].slope = 2901;
-> > -	priv->sensor[5].slope = 2846;
-> > +	static const u32 slopes[] = { 2901, 2846, 3038, 2955, 2901, 2846 };
+On Mon, Nov 30, 2026 at 07:19:10PM +0100, Tobias Heider wrote:
+> The HP EliteBook X G2q 14 AI will also be available with the Kalambo
+> (X2P42100) SoC, which shares the same board design.  Move all
+> SoC-independent description into a new x2-hp-elitebook-x-g2q.dtsi,
+> leaving only the SoC include, model and compatible string in the board
+> file.  Label the panel node so the per-variant files can override it.
 > 
-> Why static ?
+> No functional change.
+> 
+> Signed-off-by: Tobias Heider <tobias.heider@canonical.com>
+> ---
+>  .../boot/dts/qcom/glymur-hp-elitebook-x-g2q.dts    | 732 +-------------------
+>  .../arm64/boot/dts/qcom/x2-hp-elitebook-x-g2q.dtsi | 737 +++++++++++++++++++++
 
-To keep the lookup tables in .rodata rather than placing them on the
-stack on each call.
+What would you say about us naming this glymur-hp-elitebook-x-g2q.dtsi,
+to avoid introducing the x2- prefix?
 
-That said, since all six init_*() helpers are marked __init, marking the
-tables __initconst as well (so they are discarded after init) would be
-better.  Happy to respin with __initconst, or drop static if you prefer.
+Regards,
+Bjorn
 
--- 
-Lee Jones
+>  2 files changed, 738 insertions(+), 731 deletions(-)
+> 
+> diff --git a/arch/arm64/boot/dts/qcom/glymur-hp-elitebook-x-g2q.dts b/arch/arm64/boot/dts/qcom/glymur-hp-elitebook-x-g2q.dts
+> index 1fe26850f490c..5a55b64e70948 100644
+> --- a/arch/arm64/boot/dts/qcom/glymur-hp-elitebook-x-g2q.dts
+> +++ b/arch/arm64/boot/dts/qcom/glymur-hp-elitebook-x-g2q.dts
+> @@ -5,739 +5,9 @@
+>  /dts-v1/;
+>  
+>  #include "glymur-cob.dtsi"
+> -
+> -#include <dt-bindings/gpio/gpio.h>
+> -#include <dt-bindings/input/gpio-keys.h>
+> -#include <dt-bindings/input/input.h>
+> -#include <dt-bindings/interrupt-controller/irq.h>
+> -#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
+> -#include <dt-bindings/sound/qcom,q6dsp-lpass-ports.h>
+> +#include "x2-hp-elitebook-x-g2q.dtsi"
+>  
+>  / {
+>  	model = "HP EliteBook X G2q 14 AI";
+>  	compatible = "hp,elitebook-x-g2q", "qcom,glymur";
+> -
+> -	aliases {
+> -		i2c0 = &i2c0;
+> -		i2c8 = &i2c8;
+> -
+> -		serial0 = &uart21;
+> -		serial1 = &uart14;
+> -	};
+> -
+> -	clocks {
+> -		xo_board: xo-board {
+> -			compatible = "fixed-clock";
+> -			clock-frequency = <38400000>;
+> -			#clock-cells = <0>;
+> -		};
+> -
+> -		sleep_clk: sleep-clk {
+> -			compatible = "fixed-clock";
+> -			clock-frequency = <32000>;
+> -			#clock-cells = <0>;
+> -		};
+> -	};
+> -
+> -	gpio-keys {
+> -		compatible = "gpio-keys";
+> -
+> -		pinctrl-0 = <&lid_default>;
+> -		pinctrl-names = "default";
+> -
+> -		switch-lid {
+> -			label = "lid";
+> -			gpios = <&tlmm 92 GPIO_ACTIVE_LOW>;
+> -			linux,input-type = <EV_SW>;
+> -			linux,code = <SW_LID>;
+> -			wakeup-source;
+> -			wakeup-event-action = <EV_ACT_DEASSERTED>;
+> -		};
+> -	};
+> -
+> -	pmic-glink {
+> -		compatible = "qcom,glymur-pmic-glink",
+> -			     "qcom,pmic-glink";
+> -		#address-cells = <1>;
+> -		#size-cells = <0>;
+> -
+> -		/* Left side port */
+> -		connector@0 {
+> -			compatible = "usb-c-connector";
+> -			reg = <0>;
+> -			power-role = "dual";
+> -			data-role = "dual";
+> -
+> -			ports {
+> -				#address-cells = <1>;
+> -				#size-cells = <0>;
+> -
+> -				port@0 {
+> -					reg = <0>;
+> -
+> -					pmic_glink_hs_in: endpoint {
+> -						remote-endpoint = <&usb_0_dwc3_hs>;
+> -					};
+> -				};
+> -
+> -				port@1 {
+> -					reg = <1>;
+> -
+> -					pmic_glink_ss_in: endpoint {
+> -						remote-endpoint = <&usb_0_qmpphy_out>;
+> -					};
+> -				};
+> -			};
+> -		};
+> -
+> -		/* Right side port */
+> -		connector@1 {
+> -			compatible = "usb-c-connector";
+> -			reg = <1>;
+> -			power-role = "dual";
+> -			data-role = "dual";
+> -
+> -			ports {
+> -				#address-cells = <1>;
+> -				#size-cells = <0>;
+> -
+> -				port@0 {
+> -					reg = <0>;
+> -
+> -					pmic_glink_hs_in1: endpoint {
+> -						remote-endpoint = <&usb_1_dwc3_hs>;
+> -					};
+> -				};
+> -
+> -				port@1 {
+> -					reg = <1>;
+> -
+> -					pmic_glink_ss_in1: endpoint {
+> -						remote-endpoint = <&usb_1_qmpphy_out>;
+> -					};
+> -				};
+> -			};
+> -		};
+> -	};
+> -
+> -	vreg_edp_3p3: regulator-edp-3p3 {
+> -		compatible = "regulator-fixed";
+> -
+> -		regulator-name = "VREG_EDP_3P3";
+> -		regulator-min-microvolt = <3300000>;
+> -		regulator-max-microvolt = <3300000>;
+> -
+> -		gpio = <&tlmm 70 GPIO_ACTIVE_HIGH>;
+> -		enable-active-high;
+> -
+> -		pinctrl-0 = <&edp_reg_en>;
+> -		pinctrl-names = "default";
+> -
+> -		regulator-boot-on;
+> -	};
+> -
+> -	vreg_nvme: regulator-nvme {
+> -		compatible = "regulator-fixed";
+> -
+> -		regulator-name = "VREG_NVME_3P3";
+> -		regulator-min-microvolt = <3300000>;
+> -		regulator-max-microvolt = <3300000>;
+> -
+> -		gpio = <&pmh0101_gpios 14 GPIO_ACTIVE_HIGH>;
+> -		enable-active-high;
+> -
+> -		pinctrl-0 = <&nvme_reg_en>;
+> -		pinctrl-names = "default";
+> -
+> -		regulator-boot-on;
+> -	};
+> -
+> -	vreg_wcn_0p95: regulator-wcn-0p95 {
+> -		compatible = "regulator-fixed";
+> -
+> -		regulator-name = "VREG_WCN_0P95";
+> -		regulator-min-microvolt = <950000>;
+> -		regulator-max-microvolt = <950000>;
+> -
+> -		vin-supply = <&vreg_wcn_3p3>;
+> -	};
+> -
+> -	vreg_wcn_3p3: regulator-wcn-3p3 {
+> -		compatible = "regulator-fixed";
+> -
+> -		regulator-name = "VREG_WCN_3P3";
+> -		regulator-min-microvolt = <3300000>;
+> -		regulator-max-microvolt = <3300000>;
+> -
+> -		gpio = <&tlmm 94 GPIO_ACTIVE_HIGH>;
+> -		enable-active-high;
+> -
+> -		pinctrl-0 = <&wcn_sw_en>;
+> -		pinctrl-names = "default";
+> -
+> -		regulator-boot-on;
+> -	};
+> -
+> -	sound {
+> -		compatible = "qcom,glymur-sndcard";
+> -		model = "GLYMUR-HP-EliteBook-X-G2q";
+> -
+> -		audio-routing = "WooferLeft IN", "WSA WSA_SPK1 OUT",
+> -				"TweeterLeft IN", "WSA WSA_SPK2 OUT",
+> -				"WooferRight IN", "WSA2 WSA_SPK1 OUT",
+> -				"TweeterRight IN", "WSA2 WSA_SPK2 OUT",
+> -				"VA DMIC0", "vdd-micb",
+> -				"VA DMIC1", "vdd-micb";
+> -
+> -		va-dai-link {
+> -			link-name = "VA Capture";
+> -
+> -			codec {
+> -				sound-dai = <&lpass_vamacro 0>;
+> -			};
+> -
+> -			cpu {
+> -				sound-dai = <&q6apmbedai VA_CODEC_DMA_TX_0>;
+> -			};
+> -
+> -			platform {
+> -				sound-dai = <&q6apm>;
+> -			};
+> -		};
+> -
+> -		wsa-dai-link {
+> -			link-name = "WSA Playback";
+> -
+> -			codec {
+> -				sound-dai = <&left_woofer>, <&left_tweeter>,
+> -					    <&swr0 0>, <&lpass_wsamacro 0>,
+> -					    <&right_woofer>, <&right_tweeter>,
+> -					    <&swr3 0>, <&lpass_wsa2macro 0>;
+> -			};
+> -
+> -			cpu {
+> -				sound-dai = <&q6apmbedai WSA_CODEC_DMA_RX_0>;
+> -			};
+> -
+> -			platform {
+> -				sound-dai = <&q6apm>;
+> -			};
+> -		};
+> -	};
+> -
+> -	wcn7850-pmu {
+> -		compatible = "qcom,wcn7850-pmu";
+> -
+> -		vdd-supply = <&vreg_wcn_0p95>;
+> -		vddio-supply = <&vreg_l15b0>;
+> -		vddaon-supply = <&vreg_l15b0>;
+> -		vdddig-supply = <&vreg_l15b0>;
+> -		vddrfa1p2-supply = <&vreg_l15b0>;
+> -		vddrfa1p8-supply = <&vreg_l15b0>;
+> -
+> -		wlan-enable-gpios = <&tlmm 117 GPIO_ACTIVE_HIGH>;
+> -		bt-enable-gpios = <&tlmm 116 GPIO_ACTIVE_HIGH>;
+> -
+> -		pinctrl-0 = <&wcn_wlan_bt_en>;
+> -		pinctrl-names = "default";
+> -
+> -		regulators {
+> -			vreg_pmu_rfa_cmn: ldo0 {
+> -				regulator-name = "vreg_pmu_rfa_cmn";
+> -			};
+> -
+> -			vreg_pmu_aon_0p59: ldo1 {
+> -				regulator-name = "vreg_pmu_aon_0p59";
+> -			};
+> -
+> -			vreg_pmu_wlcx_0p8: ldo2 {
+> -				regulator-name = "vreg_pmu_wlcx_0p8";
+> -			};
+> -
+> -			vreg_pmu_wlmx_0p85: ldo3 {
+> -				regulator-name = "vreg_pmu_wlmx_0p85";
+> -			};
+> -
+> -			vreg_pmu_btcmx_0p85: ldo4 {
+> -				regulator-name = "vreg_pmu_btcmx_0p85";
+> -			};
+> -
+> -			vreg_pmu_rfa_0p8: ldo5 {
+> -				regulator-name = "vreg_pmu_rfa_0p8";
+> -			};
+> -
+> -			vreg_pmu_rfa_1p2: ldo6 {
+> -				regulator-name = "vreg_pmu_rfa_1p2";
+> -			};
+> -
+> -			vreg_pmu_rfa_1p8: ldo7 {
+> -				regulator-name = "vreg_pmu_rfa_1p8";
+> -			};
+> -
+> -			vreg_pmu_pcie_0p9: ldo8 {
+> -				regulator-name = "vreg_pmu_pcie_0p9";
+> -			};
+> -
+> -			vreg_pmu_pcie_1p8: ldo9 {
+> -				regulator-name = "vreg_pmu_pcie_1p8";
+> -			};
+> -		};
+> -	};
+> -};
+> -
+> -&gmu {
+> -	status = "okay";
+> -};
+> -
+> -&gpu {
+> -	status = "okay";
+> -};
+> -
+> -&i2c0 {
+> -	clock-frequency = <400000>;
+> -
+> -	status = "okay";
+> -
+> -	touchpad@2c {
+> -		compatible = "hid-over-i2c";
+> -		reg = <0x2c>;
+> -
+> -		hid-descr-addr = <0x20>;
+> -		interrupts-extended = <&tlmm 3 IRQ_TYPE_LEVEL_LOW>;
+> -
+> -		pinctrl-0 = <&tpad_default>;
+> -		pinctrl-names = "default";
+> -
+> -		wakeup-source;
+> -	};
+> -
+> -	keyboard@3a {
+> -		compatible = "hid-over-i2c";
+> -		reg = <0x3a>;
+> -
+> -		hid-descr-addr = <0x1>;
+> -		interrupts-extended = <&tlmm 67 IRQ_TYPE_LEVEL_LOW>;
+> -
+> -		pinctrl-0 = <&kybd_default>;
+> -		pinctrl-names = "default";
+> -
+> -		wakeup-source;
+> -	};
+> -};
+> -
+> -&i2c8 {
+> -	clock-frequency = <400000>;
+> -
+> -	status = "okay";
+> -
+> -	touchscreen@10 {
+> -		compatible = "hid-over-i2c";
+> -		reg = <0x10>;
+> -
+> -		hid-descr-addr = <0x1>;
+> -		interrupts-extended = <&tlmm 51 IRQ_TYPE_LEVEL_LOW>;
+> -
+> -		post-power-on-delay-ms = <200>;
+> -
+> -		pinctrl-0 = <&ts0_default>;
+> -		pinctrl-names = "default";
+> -	};
+> -};
+> -
+> -&lpass_vamacro {
+> -	pinctrl-0 = <&dmic01_default>;
+> -	pinctrl-names = "default";
+> -
+> -	qcom,dmic-sample-rate = <4800000>;
+> -};
+> -
+> -&mdss {
+> -	status = "okay";
+> -};
+> -
+> -&mdss_dp0 {
+> -	status = "okay";
+> -};
+> -
+> -&mdss_dp0_out {
+> -	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
+> -};
+> -
+> -&mdss_dp1 {
+> -	status = "okay";
+> -};
+> -
+> -&mdss_dp1_out {
+> -	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
+> -};
+> -
+> -&mdss_dp3 {
+> -	/delete-property/ #sound-dai-cells;
+> -
+> -	status = "okay";
+> -
+> -	aux-bus {
+> -		panel {
+> -			compatible = "samsung,atna33xc20";
+> -			enable-gpios = <&tlmm 18 GPIO_ACTIVE_HIGH>;
+> -			power-supply = <&vreg_edp_3p3>;
+> -
+> -			pinctrl-0 = <&edp_bl_en>;
+> -			pinctrl-names = "default";
+> -
+> -			port {
+> -				edp_panel_in: endpoint {
+> -					remote-endpoint = <&mdss_dp3_out>;
+> -				};
+> -			};
+> -		};
+> -	};
+> -};
+> -
+> -&mdss_dp3_out {
+> -	data-lanes = <0 1 2 3>;
+> -	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
+> -
+> -	remote-endpoint = <&edp_panel_in>;
+> -};
+> -
+> -&mdss_dp3_phy {
+> -	status = "okay";
+> -};
+> -
+> -&pcie4 {
+> -	pinctrl-0 = <&pcie4_default>;
+> -	pinctrl-names = "default";
+> -
+> -	status = "okay";
+> -};
+> -
+> -&pcie4_phy {
+> -	status = "okay";
+> -};
+> -
+> -&pcie4_port0 {
+> -	reset-gpios = <&tlmm 146 GPIO_ACTIVE_LOW>;
+> -	wake-gpios = <&tlmm 148 GPIO_ACTIVE_LOW>;
+> -
+> -	wifi@0 {
+> -		compatible = "pci17cb,1107";
+> -		reg = <0x10000 0x0 0x0 0x0 0x0>;
+> -
+> -		vddaon-supply = <&vreg_pmu_aon_0p59>;
+> -		vddwlcx-supply = <&vreg_pmu_wlcx_0p8>;
+> -		vddwlmx-supply = <&vreg_pmu_wlmx_0p85>;
+> -		vddrfacmn-supply = <&vreg_pmu_rfa_cmn>;
+> -		vddrfa0p8-supply = <&vreg_pmu_rfa_0p8>;
+> -		vddrfa1p2-supply = <&vreg_pmu_rfa_1p2>;
+> -		vddrfa1p8-supply = <&vreg_pmu_rfa_1p8>;
+> -		vddpcie0p9-supply = <&vreg_pmu_pcie_0p9>;
+> -		vddpcie1p8-supply = <&vreg_pmu_pcie_1p8>;
+> -	};
+> -};
+> -
+> -&pcie5 {
+> -	vddpe-3v3-supply = <&vreg_nvme>;
+> -
+> -	pinctrl-0 = <&pcie5_default>;
+> -	pinctrl-names = "default";
+> -
+> -	status = "okay";
+> -};
+> -
+> -&pcie5_phy {
+> -	status = "okay";
+> -};
+> -
+> -&pcie5_port0 {
+> -	reset-gpios = <&tlmm 152 GPIO_ACTIVE_LOW>;
+> -	wake-gpios = <&tlmm 154 GPIO_ACTIVE_LOW>;
+> -
+> -	status = "okay";
+> -};
+> -
+> -&pmh0101_gpios {
+> -	nvme_reg_en: nvme-reg-en-state {
+> -		pins = "gpio14";
+> -		function = "normal";
+> -		bias-disable;
+> -	};
+> -};
+> -
+> -&pmk8850_rtc {
+> -	qcom,no-alarm;
+> -	qcom,uefi-rtc-info;
+> -};
+> -
+> -&remoteproc_adsp {
+> -	firmware-name = "qcom/glymur/hp/elitebook-x-g2q/qcadsp8480.mbn",
+> -			"qcom/glymur/hp/elitebook-x-g2q/adsp_dtbs.elf";
+> -
+> -	status = "okay";
+> -};
+> -
+> -&remoteproc_cdsp {
+> -	firmware-name = "qcom/glymur/hp/elitebook-x-g2q/qccdsp8480.mbn",
+> -			"qcom/glymur/hp/elitebook-x-g2q/cdsp_dtbs.elf";
+> -
+> -	status = "okay";
+> -};
+> -
+> -&remoteproc_soccp {
+> -	firmware-name = "qcom/glymur/hp/elitebook-x-g2q/soccp.mbn",
+> -			"qcom/glymur/hp/elitebook-x-g2q/soccp_dtb.mbn";
+> -};
+> -
+> -&swr0 {
+> -	status = "okay";
+> -
+> -	/* WSA8845, left woofer */
+> -	left_woofer: speaker@0,0 {
+> -		compatible = "sdw20217020400";
+> -		reg = <0 0>;
+> -		reset-gpios = <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
+> -		#sound-dai-cells = <0>;
+> -		sound-name-prefix = "WooferLeft";
+> -		vdd-1p8-supply = <&vreg_l15b0>;
+> -		vdd-io-supply = <&vreg_l18b0>;
+> -		qcom,port-mapping = <1 2 3 7 12 14>;
+> -	};
+> -
+> -	/* WSA8845, left tweeter */
+> -	left_tweeter: speaker@0,1 {
+> -		compatible = "sdw20217020400";
+> -		reg = <0 1>;
+> -		reset-gpios = <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
+> -		#sound-dai-cells = <0>;
+> -		sound-name-prefix = "TweeterLeft";
+> -		vdd-1p8-supply = <&vreg_l15b0>;
+> -		vdd-io-supply = <&vreg_l18b0>;
+> -		qcom,port-mapping = <4 5 6 7 13 15>;
+> -	};
+> -};
+> -
+> -&swr3 {
+> -	status = "okay";
+> -
+> -	/* WSA8845, right woofer */
+> -	right_woofer: speaker@0,0 {
+> -		compatible = "sdw20217020400";
+> -		reg = <0 0>;
+> -		reset-gpios = <&lpass_tlmm 13 GPIO_ACTIVE_LOW>;
+> -		#sound-dai-cells = <0>;
+> -		sound-name-prefix = "WooferRight";
+> -		vdd-1p8-supply = <&vreg_l15b0>;
+> -		vdd-io-supply = <&vreg_l18b0>;
+> -		qcom,port-mapping = <1 2 3 7 12 14>;
+> -	};
+> -
+> -	/* WSA8845, right tweeter */
+> -	right_tweeter: speaker@0,1 {
+> -		compatible = "sdw20217020400";
+> -		reg = <0 1>;
+> -		reset-gpios = <&lpass_tlmm 13 GPIO_ACTIVE_LOW>;
+> -		#sound-dai-cells = <0>;
+> -		sound-name-prefix = "TweeterRight";
+> -		vdd-1p8-supply = <&vreg_l15b0>;
+> -		vdd-io-supply = <&vreg_l18b0>;
+> -		qcom,port-mapping = <4 5 6 7 13 15>;
+> -	};
+> -};
+> -
+> -&tlmm {
+> -	gpio-reserved-ranges = <4 4>, /* EC TZ Secure I3C */
+> -			       <10 2>, /* OOB UART */
+> -			       <44 4>, /* Security SPI (TPM) */
+> -			       <65 1>; /* EC reset */
+> -
+> -	tpad_default: tpad-default-state {
+> -		pins = "gpio3";
+> -		function = "gpio";
+> -		bias-disable;
+> -	};
+> -
+> -	edp_bl_en: edp-bl-en-state {
+> -		pins = "gpio18";
+> -		function = "gpio";
+> -		drive-strength = <16>;
+> -		bias-disable;
+> -	};
+> -
+> -	ts0_default: ts0-default-state {
+> -		pins = "gpio51";
+> -		function = "gpio";
+> -		bias-disable;
+> -	};
+> -
+> -	kybd_default: kybd-default-state {
+> -		pins = "gpio67";
+> -		function = "gpio";
+> -		bias-disable;
+> -	};
+> -
+> -	edp_reg_en: edp-reg-en-state {
+> -		pins = "gpio70";
+> -		function = "gpio";
+> -		drive-strength = <16>;
+> -		bias-disable;
+> -	};
+> -
+> -	lid_default: lid-default-state {
+> -		pins = "gpio92";
+> -		function = "gpio";
+> -		bias-disable;
+> -	};
+> -
+> -	wcn_sw_en: wcn-sw-en-state {
+> -		pins = "gpio94";
+> -		function = "gpio";
+> -		drive-strength = <2>;
+> -		bias-disable;
+> -	};
+> -
+> -	wcn_wlan_bt_en: wcn-wlan-bt-en-state {
+> -		pins = "gpio116", "gpio117";
+> -		function = "gpio";
+> -		drive-strength = <2>;
+> -		bias-disable;
+> -	};
+> -
+> -	pcie4_default: pcie4-default-state {
+> -		clkreq-n-pins {
+> -			pins = "gpio147";
+> -			function = "pcie4_clk_req_n";
+> -			drive-strength = <2>;
+> -			bias-pull-up;
+> -		};
+> -
+> -		perst-n-pins {
+> -			pins = "gpio146";
+> -			function = "gpio";
+> -			drive-strength = <2>;
+> -			bias-disable;
+> -		};
+> -
+> -		wake-n-pins {
+> -			pins = "gpio148";
+> -			function = "gpio";
+> -			drive-strength = <2>;
+> -			bias-pull-up;
+> -		};
+> -	};
+> -
+> -	pcie5_default: pcie5-default-state {
+> -		clkreq-n-pins {
+> -			pins = "gpio153";
+> -			function = "pcie5_clk_req_n";
+> -			drive-strength = <2>;
+> -			bias-pull-up;
+> -		};
+> -
+> -		perst-n-pins {
+> -			pins = "gpio152";
+> -			function = "gpio";
+> -			drive-strength = <2>;
+> -			bias-disable;
+> -		};
+> -
+> -		wake-n-pins {
+> -			pins = "gpio154";
+> -			function = "gpio";
+> -			drive-strength = <2>;
+> -			bias-pull-up;
+> -		};
+> -	};
+> -};
+> -
+> -&uart14 {
+> -	status = "okay";
+> -
+> -	bluetooth {
+> -		compatible = "qcom,wcn7850-bt";
+> -		max-speed = <3200000>;
+> -
+> -		vddaon-supply = <&vreg_pmu_aon_0p59>;
+> -		vddwlcx-supply = <&vreg_pmu_wlcx_0p8>;
+> -		vddwlmx-supply = <&vreg_pmu_wlmx_0p85>;
+> -		vddrfacmn-supply = <&vreg_pmu_rfa_cmn>;
+> -		vddrfa0p8-supply = <&vreg_pmu_rfa_0p8>;
+> -		vddrfa1p2-supply = <&vreg_pmu_rfa_1p2>;
+> -		vddrfa1p8-supply = <&vreg_pmu_rfa_1p8>;
+> -	};
+> -};
+> -
+> -&usb_0 {
+> -	status = "okay";
+> -};
+> -
+> -&usb_0_dwc3_hs {
+> -	remote-endpoint = <&pmic_glink_hs_in>;
+> -};
+> -
+> -&usb_0_hsphy {
+> -	phys = <&smb2370_j_e2_eusb2_repeater>;
+> -
+> -	status = "okay";
+> -};
+> -
+> -&usb_0_qmpphy {
+> -	status = "okay";
+> -};
+> -
+> -&usb_0_qmpphy_out {
+> -	remote-endpoint = <&pmic_glink_ss_in>;
+> -};
+> -
+> -&usb_1 {
+> -	status = "okay";
+> -};
+> -
+> -&usb_1_dwc3_hs {
+> -	remote-endpoint = <&pmic_glink_hs_in1>;
+> -};
+> -
+> -&usb_1_hsphy {
+> -	phys = <&smb2370_k_e2_eusb2_repeater>;
+> -
+> -	status = "okay";
+> -};
+> -
+> -&usb_1_qmpphy {
+> -	status = "okay";
+> -};
+> -
+> -&usb_1_qmpphy_out {
+> -	remote-endpoint = <&pmic_glink_ss_in1>;
+> -};
+> -
+> -/* Internal USB2 host for the Elan fingerprint reader (usb 04f3:0ca8). */
+> -&usb_hs {
+> -	dr_mode = "host";
+> -
+> -	status = "okay";
+> -};
+> -
+> -&usb_hs_phy {
+> -	status = "okay";
+> -};
+> -
+> -/* Multiport host: port 0 = chassis USB-A, port 1 = internal USB HID. */
+> -&usb_mp {
+> -	status = "okay";
+> -};
+> -
+> -&usb_mp_hsphy0 {
+> -	status = "okay";
+> -};
+> -
+> -&usb_mp_hsphy1 {
+> -	status = "okay";
+> -};
+> -
+> -&usb_mp_qmpphy0 {
+> -	status = "okay";
+> -};
+> -
+> -&usb_mp_qmpphy1 {
+> -	status = "okay";
+>  };
+> diff --git a/arch/arm64/boot/dts/qcom/x2-hp-elitebook-x-g2q.dtsi b/arch/arm64/boot/dts/qcom/x2-hp-elitebook-x-g2q.dtsi
+> new file mode 100644
+> index 0000000000000..b3e02d718150e
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/qcom/x2-hp-elitebook-x-g2q.dtsi
+> @@ -0,0 +1,737 @@
+> +// SPDX-License-Identifier: BSD-3-Clause
+> +/*
+> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+> + */
+> +
+> +#include <dt-bindings/gpio/gpio.h>
+> +#include <dt-bindings/input/gpio-keys.h>
+> +#include <dt-bindings/input/input.h>
+> +#include <dt-bindings/interrupt-controller/irq.h>
+> +#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
+> +#include <dt-bindings/sound/qcom,q6dsp-lpass-ports.h>
+> +
+> +/ {
+> +	aliases {
+> +		i2c0 = &i2c0;
+> +		i2c8 = &i2c8;
+> +
+> +		serial0 = &uart21;
+> +		serial1 = &uart14;
+> +	};
+> +
+> +	clocks {
+> +		xo_board: xo-board {
+> +			compatible = "fixed-clock";
+> +			clock-frequency = <38400000>;
+> +			#clock-cells = <0>;
+> +		};
+> +
+> +		sleep_clk: sleep-clk {
+> +			compatible = "fixed-clock";
+> +			clock-frequency = <32000>;
+> +			#clock-cells = <0>;
+> +		};
+> +	};
+> +
+> +	gpio-keys {
+> +		compatible = "gpio-keys";
+> +
+> +		pinctrl-0 = <&lid_default>;
+> +		pinctrl-names = "default";
+> +
+> +		switch-lid {
+> +			label = "lid";
+> +			gpios = <&tlmm 92 GPIO_ACTIVE_LOW>;
+> +			linux,input-type = <EV_SW>;
+> +			linux,code = <SW_LID>;
+> +			wakeup-source;
+> +			wakeup-event-action = <EV_ACT_DEASSERTED>;
+> +		};
+> +	};
+> +
+> +	pmic-glink {
+> +		compatible = "qcom,glymur-pmic-glink",
+> +			     "qcom,pmic-glink";
+> +		#address-cells = <1>;
+> +		#size-cells = <0>;
+> +
+> +		/* Left side port */
+> +		connector@0 {
+> +			compatible = "usb-c-connector";
+> +			reg = <0>;
+> +			power-role = "dual";
+> +			data-role = "dual";
+> +
+> +			ports {
+> +				#address-cells = <1>;
+> +				#size-cells = <0>;
+> +
+> +				port@0 {
+> +					reg = <0>;
+> +
+> +					pmic_glink_hs_in: endpoint {
+> +						remote-endpoint = <&usb_0_dwc3_hs>;
+> +					};
+> +				};
+> +
+> +				port@1 {
+> +					reg = <1>;
+> +
+> +					pmic_glink_ss_in: endpoint {
+> +						remote-endpoint = <&usb_0_qmpphy_out>;
+> +					};
+> +				};
+> +			};
+> +		};
+> +
+> +		/* Right side port */
+> +		connector@1 {
+> +			compatible = "usb-c-connector";
+> +			reg = <1>;
+> +			power-role = "dual";
+> +			data-role = "dual";
+> +
+> +			ports {
+> +				#address-cells = <1>;
+> +				#size-cells = <0>;
+> +
+> +				port@0 {
+> +					reg = <0>;
+> +
+> +					pmic_glink_hs_in1: endpoint {
+> +						remote-endpoint = <&usb_1_dwc3_hs>;
+> +					};
+> +				};
+> +
+> +				port@1 {
+> +					reg = <1>;
+> +
+> +					pmic_glink_ss_in1: endpoint {
+> +						remote-endpoint = <&usb_1_qmpphy_out>;
+> +					};
+> +				};
+> +			};
+> +		};
+> +	};
+> +
+> +	vreg_edp_3p3: regulator-edp-3p3 {
+> +		compatible = "regulator-fixed";
+> +
+> +		regulator-name = "VREG_EDP_3P3";
+> +		regulator-min-microvolt = <3300000>;
+> +		regulator-max-microvolt = <3300000>;
+> +
+> +		gpio = <&tlmm 70 GPIO_ACTIVE_HIGH>;
+> +		enable-active-high;
+> +
+> +		pinctrl-0 = <&edp_reg_en>;
+> +		pinctrl-names = "default";
+> +
+> +		regulator-boot-on;
+> +	};
+> +
+> +	vreg_nvme: regulator-nvme {
+> +		compatible = "regulator-fixed";
+> +
+> +		regulator-name = "VREG_NVME_3P3";
+> +		regulator-min-microvolt = <3300000>;
+> +		regulator-max-microvolt = <3300000>;
+> +
+> +		gpio = <&pmh0101_gpios 14 GPIO_ACTIVE_HIGH>;
+> +		enable-active-high;
+> +
+> +		pinctrl-0 = <&nvme_reg_en>;
+> +		pinctrl-names = "default";
+> +
+> +		regulator-boot-on;
+> +	};
+> +
+> +	vreg_wcn_0p95: regulator-wcn-0p95 {
+> +		compatible = "regulator-fixed";
+> +
+> +		regulator-name = "VREG_WCN_0P95";
+> +		regulator-min-microvolt = <950000>;
+> +		regulator-max-microvolt = <950000>;
+> +
+> +		vin-supply = <&vreg_wcn_3p3>;
+> +	};
+> +
+> +	vreg_wcn_3p3: regulator-wcn-3p3 {
+> +		compatible = "regulator-fixed";
+> +
+> +		regulator-name = "VREG_WCN_3P3";
+> +		regulator-min-microvolt = <3300000>;
+> +		regulator-max-microvolt = <3300000>;
+> +
+> +		gpio = <&tlmm 94 GPIO_ACTIVE_HIGH>;
+> +		enable-active-high;
+> +
+> +		pinctrl-0 = <&wcn_sw_en>;
+> +		pinctrl-names = "default";
+> +
+> +		regulator-boot-on;
+> +	};
+> +
+> +	sound {
+> +		compatible = "qcom,glymur-sndcard";
+> +		model = "GLYMUR-HP-EliteBook-X-G2q";
+> +
+> +		audio-routing = "WooferLeft IN", "WSA WSA_SPK1 OUT",
+> +				"TweeterLeft IN", "WSA WSA_SPK2 OUT",
+> +				"WooferRight IN", "WSA2 WSA_SPK1 OUT",
+> +				"TweeterRight IN", "WSA2 WSA_SPK2 OUT",
+> +				"VA DMIC0", "vdd-micb",
+> +				"VA DMIC1", "vdd-micb";
+> +
+> +		va-dai-link {
+> +			link-name = "VA Capture";
+> +
+> +			codec {
+> +				sound-dai = <&lpass_vamacro 0>;
+> +			};
+> +
+> +			cpu {
+> +				sound-dai = <&q6apmbedai VA_CODEC_DMA_TX_0>;
+> +			};
+> +
+> +			platform {
+> +				sound-dai = <&q6apm>;
+> +			};
+> +		};
+> +
+> +		wsa-dai-link {
+> +			link-name = "WSA Playback";
+> +
+> +			codec {
+> +				sound-dai = <&left_woofer>, <&left_tweeter>,
+> +					    <&swr0 0>, <&lpass_wsamacro 0>,
+> +					    <&right_woofer>, <&right_tweeter>,
+> +					    <&swr3 0>, <&lpass_wsa2macro 0>;
+> +			};
+> +
+> +			cpu {
+> +				sound-dai = <&q6apmbedai WSA_CODEC_DMA_RX_0>;
+> +			};
+> +
+> +			platform {
+> +				sound-dai = <&q6apm>;
+> +			};
+> +		};
+> +	};
+> +
+> +	wcn7850-pmu {
+> +		compatible = "qcom,wcn7850-pmu";
+> +
+> +		vdd-supply = <&vreg_wcn_0p95>;
+> +		vddio-supply = <&vreg_l15b0>;
+> +		vddaon-supply = <&vreg_l15b0>;
+> +		vdddig-supply = <&vreg_l15b0>;
+> +		vddrfa1p2-supply = <&vreg_l15b0>;
+> +		vddrfa1p8-supply = <&vreg_l15b0>;
+> +
+> +		wlan-enable-gpios = <&tlmm 117 GPIO_ACTIVE_HIGH>;
+> +		bt-enable-gpios = <&tlmm 116 GPIO_ACTIVE_HIGH>;
+> +
+> +		pinctrl-0 = <&wcn_wlan_bt_en>;
+> +		pinctrl-names = "default";
+> +
+> +		regulators {
+> +			vreg_pmu_rfa_cmn: ldo0 {
+> +				regulator-name = "vreg_pmu_rfa_cmn";
+> +			};
+> +
+> +			vreg_pmu_aon_0p59: ldo1 {
+> +				regulator-name = "vreg_pmu_aon_0p59";
+> +			};
+> +
+> +			vreg_pmu_wlcx_0p8: ldo2 {
+> +				regulator-name = "vreg_pmu_wlcx_0p8";
+> +			};
+> +
+> +			vreg_pmu_wlmx_0p85: ldo3 {
+> +				regulator-name = "vreg_pmu_wlmx_0p85";
+> +			};
+> +
+> +			vreg_pmu_btcmx_0p85: ldo4 {
+> +				regulator-name = "vreg_pmu_btcmx_0p85";
+> +			};
+> +
+> +			vreg_pmu_rfa_0p8: ldo5 {
+> +				regulator-name = "vreg_pmu_rfa_0p8";
+> +			};
+> +
+> +			vreg_pmu_rfa_1p2: ldo6 {
+> +				regulator-name = "vreg_pmu_rfa_1p2";
+> +			};
+> +
+> +			vreg_pmu_rfa_1p8: ldo7 {
+> +				regulator-name = "vreg_pmu_rfa_1p8";
+> +			};
+> +
+> +			vreg_pmu_pcie_0p9: ldo8 {
+> +				regulator-name = "vreg_pmu_pcie_0p9";
+> +			};
+> +
+> +			vreg_pmu_pcie_1p8: ldo9 {
+> +				regulator-name = "vreg_pmu_pcie_1p8";
+> +			};
+> +		};
+> +	};
+> +};
+> +
+> +&gmu {
+> +	status = "okay";
+> +};
+> +
+> +&gpu {
+> +	status = "okay";
+> +};
+> +
+> +&i2c0 {
+> +	clock-frequency = <400000>;
+> +
+> +	status = "okay";
+> +
+> +	touchpad@2c {
+> +		compatible = "hid-over-i2c";
+> +		reg = <0x2c>;
+> +
+> +		hid-descr-addr = <0x20>;
+> +		interrupts-extended = <&tlmm 3 IRQ_TYPE_LEVEL_LOW>;
+> +
+> +		pinctrl-0 = <&tpad_default>;
+> +		pinctrl-names = "default";
+> +
+> +		wakeup-source;
+> +	};
+> +
+> +	keyboard@3a {
+> +		compatible = "hid-over-i2c";
+> +		reg = <0x3a>;
+> +
+> +		hid-descr-addr = <0x1>;
+> +		interrupts-extended = <&tlmm 67 IRQ_TYPE_LEVEL_LOW>;
+> +
+> +		pinctrl-0 = <&kybd_default>;
+> +		pinctrl-names = "default";
+> +
+> +		wakeup-source;
+> +	};
+> +};
+> +
+> +&i2c8 {
+> +	clock-frequency = <400000>;
+> +
+> +	status = "okay";
+> +
+> +	touchscreen@10 {
+> +		compatible = "hid-over-i2c";
+> +		reg = <0x10>;
+> +
+> +		hid-descr-addr = <0x1>;
+> +		interrupts-extended = <&tlmm 51 IRQ_TYPE_LEVEL_LOW>;
+> +
+> +		post-power-on-delay-ms = <200>;
+> +
+> +		pinctrl-0 = <&ts0_default>;
+> +		pinctrl-names = "default";
+> +	};
+> +};
+> +
+> +&lpass_vamacro {
+> +	pinctrl-0 = <&dmic01_default>;
+> +	pinctrl-names = "default";
+> +
+> +	qcom,dmic-sample-rate = <4800000>;
+> +};
+> +
+> +&mdss {
+> +	status = "okay";
+> +};
+> +
+> +&mdss_dp0 {
+> +	status = "okay";
+> +};
+> +
+> +&mdss_dp0_out {
+> +	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
+> +};
+> +
+> +&mdss_dp1 {
+> +	status = "okay";
+> +};
+> +
+> +&mdss_dp1_out {
+> +	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
+> +};
+> +
+> +&mdss_dp3 {
+> +	/delete-property/ #sound-dai-cells;
+> +
+> +	status = "okay";
+> +
+> +	aux-bus {
+> +		panel: panel {
+> +			compatible = "samsung,atna33xc20";
+> +			enable-gpios = <&tlmm 18 GPIO_ACTIVE_HIGH>;
+> +			power-supply = <&vreg_edp_3p3>;
+> +
+> +			pinctrl-0 = <&edp_bl_en>;
+> +			pinctrl-names = "default";
+> +
+> +			port {
+> +				edp_panel_in: endpoint {
+> +					remote-endpoint = <&mdss_dp3_out>;
+> +				};
+> +			};
+> +		};
+> +	};
+> +};
+> +
+> +&mdss_dp3_out {
+> +	data-lanes = <0 1 2 3>;
+> +	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
+> +
+> +	remote-endpoint = <&edp_panel_in>;
+> +};
+> +
+> +&mdss_dp3_phy {
+> +	status = "okay";
+> +};
+> +
+> +&pcie4 {
+> +	pinctrl-0 = <&pcie4_default>;
+> +	pinctrl-names = "default";
+> +
+> +	status = "okay";
+> +};
+> +
+> +&pcie4_phy {
+> +	status = "okay";
+> +};
+> +
+> +&pcie4_port0 {
+> +	reset-gpios = <&tlmm 146 GPIO_ACTIVE_LOW>;
+> +	wake-gpios = <&tlmm 148 GPIO_ACTIVE_LOW>;
+> +
+> +	wifi@0 {
+> +		compatible = "pci17cb,1107";
+> +		reg = <0x10000 0x0 0x0 0x0 0x0>;
+> +
+> +		vddaon-supply = <&vreg_pmu_aon_0p59>;
+> +		vddwlcx-supply = <&vreg_pmu_wlcx_0p8>;
+> +		vddwlmx-supply = <&vreg_pmu_wlmx_0p85>;
+> +		vddrfacmn-supply = <&vreg_pmu_rfa_cmn>;
+> +		vddrfa0p8-supply = <&vreg_pmu_rfa_0p8>;
+> +		vddrfa1p2-supply = <&vreg_pmu_rfa_1p2>;
+> +		vddrfa1p8-supply = <&vreg_pmu_rfa_1p8>;
+> +		vddpcie0p9-supply = <&vreg_pmu_pcie_0p9>;
+> +		vddpcie1p8-supply = <&vreg_pmu_pcie_1p8>;
+> +	};
+> +};
+> +
+> +&pcie5 {
+> +	vddpe-3v3-supply = <&vreg_nvme>;
+> +
+> +	pinctrl-0 = <&pcie5_default>;
+> +	pinctrl-names = "default";
+> +
+> +	status = "okay";
+> +};
+> +
+> +&pcie5_phy {
+> +	status = "okay";
+> +};
+> +
+> +&pcie5_port0 {
+> +	reset-gpios = <&tlmm 152 GPIO_ACTIVE_LOW>;
+> +	wake-gpios = <&tlmm 154 GPIO_ACTIVE_LOW>;
+> +
+> +	status = "okay";
+> +};
+> +
+> +&pmh0101_gpios {
+> +	nvme_reg_en: nvme-reg-en-state {
+> +		pins = "gpio14";
+> +		function = "normal";
+> +		bias-disable;
+> +	};
+> +};
+> +
+> +&pmk8850_rtc {
+> +	qcom,no-alarm;
+> +	qcom,uefi-rtc-info;
+> +};
+> +
+> +&remoteproc_adsp {
+> +	firmware-name = "qcom/glymur/hp/elitebook-x-g2q/qcadsp8480.mbn",
+> +			"qcom/glymur/hp/elitebook-x-g2q/adsp_dtbs.elf";
+> +
+> +	status = "okay";
+> +};
+> +
+> +&remoteproc_cdsp {
+> +	firmware-name = "qcom/glymur/hp/elitebook-x-g2q/qccdsp8480.mbn",
+> +			"qcom/glymur/hp/elitebook-x-g2q/cdsp_dtbs.elf";
+> +
+> +	status = "okay";
+> +};
+> +
+> +&remoteproc_soccp {
+> +	firmware-name = "qcom/glymur/hp/elitebook-x-g2q/soccp.mbn",
+> +			"qcom/glymur/hp/elitebook-x-g2q/soccp_dtb.mbn";
+> +};
+> +
+> +&swr0 {
+> +	status = "okay";
+> +
+> +	/* WSA8845, left woofer */
+> +	left_woofer: speaker@0,0 {
+> +		compatible = "sdw20217020400";
+> +		reg = <0 0>;
+> +		reset-gpios = <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
+> +		#sound-dai-cells = <0>;
+> +		sound-name-prefix = "WooferLeft";
+> +		vdd-1p8-supply = <&vreg_l15b0>;
+> +		vdd-io-supply = <&vreg_l18b0>;
+> +		qcom,port-mapping = <1 2 3 7 12 14>;
+> +	};
+> +
+> +	/* WSA8845, left tweeter */
+> +	left_tweeter: speaker@0,1 {
+> +		compatible = "sdw20217020400";
+> +		reg = <0 1>;
+> +		reset-gpios = <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
+> +		#sound-dai-cells = <0>;
+> +		sound-name-prefix = "TweeterLeft";
+> +		vdd-1p8-supply = <&vreg_l15b0>;
+> +		vdd-io-supply = <&vreg_l18b0>;
+> +		qcom,port-mapping = <4 5 6 7 13 15>;
+> +	};
+> +};
+> +
+> +&swr3 {
+> +	status = "okay";
+> +
+> +	/* WSA8845, right woofer */
+> +	right_woofer: speaker@0,0 {
+> +		compatible = "sdw20217020400";
+> +		reg = <0 0>;
+> +		reset-gpios = <&lpass_tlmm 13 GPIO_ACTIVE_LOW>;
+> +		#sound-dai-cells = <0>;
+> +		sound-name-prefix = "WooferRight";
+> +		vdd-1p8-supply = <&vreg_l15b0>;
+> +		vdd-io-supply = <&vreg_l18b0>;
+> +		qcom,port-mapping = <1 2 3 7 12 14>;
+> +	};
+> +
+> +	/* WSA8845, right tweeter */
+> +	right_tweeter: speaker@0,1 {
+> +		compatible = "sdw20217020400";
+> +		reg = <0 1>;
+> +		reset-gpios = <&lpass_tlmm 13 GPIO_ACTIVE_LOW>;
+> +		#sound-dai-cells = <0>;
+> +		sound-name-prefix = "TweeterRight";
+> +		vdd-1p8-supply = <&vreg_l15b0>;
+> +		vdd-io-supply = <&vreg_l18b0>;
+> +		qcom,port-mapping = <4 5 6 7 13 15>;
+> +	};
+> +};
+> +
+> +&tlmm {
+> +	gpio-reserved-ranges = <4 4>, /* EC TZ Secure I3C */
+> +			       <10 2>, /* OOB UART */
+> +			       <44 4>, /* Security SPI (TPM) */
+> +			       <65 1>; /* EC reset */
+> +
+> +	tpad_default: tpad-default-state {
+> +		pins = "gpio3";
+> +		function = "gpio";
+> +		bias-disable;
+> +	};
+> +
+> +	edp_bl_en: edp-bl-en-state {
+> +		pins = "gpio18";
+> +		function = "gpio";
+> +		drive-strength = <16>;
+> +		bias-disable;
+> +	};
+> +
+> +	ts0_default: ts0-default-state {
+> +		pins = "gpio51";
+> +		function = "gpio";
+> +		bias-disable;
+> +	};
+> +
+> +	kybd_default: kybd-default-state {
+> +		pins = "gpio67";
+> +		function = "gpio";
+> +		bias-disable;
+> +	};
+> +
+> +	edp_reg_en: edp-reg-en-state {
+> +		pins = "gpio70";
+> +		function = "gpio";
+> +		drive-strength = <16>;
+> +		bias-disable;
+> +	};
+> +
+> +	lid_default: lid-default-state {
+> +		pins = "gpio92";
+> +		function = "gpio";
+> +		bias-disable;
+> +	};
+> +
+> +	wcn_sw_en: wcn-sw-en-state {
+> +		pins = "gpio94";
+> +		function = "gpio";
+> +		drive-strength = <2>;
+> +		bias-disable;
+> +	};
+> +
+> +	wcn_wlan_bt_en: wcn-wlan-bt-en-state {
+> +		pins = "gpio116", "gpio117";
+> +		function = "gpio";
+> +		drive-strength = <2>;
+> +		bias-disable;
+> +	};
+> +
+> +	pcie4_default: pcie4-default-state {
+> +		clkreq-n-pins {
+> +			pins = "gpio147";
+> +			function = "pcie4_clk_req_n";
+> +			drive-strength = <2>;
+> +			bias-pull-up;
+> +		};
+> +
+> +		perst-n-pins {
+> +			pins = "gpio146";
+> +			function = "gpio";
+> +			drive-strength = <2>;
+> +			bias-disable;
+> +		};
+> +
+> +		wake-n-pins {
+> +			pins = "gpio148";
+> +			function = "gpio";
+> +			drive-strength = <2>;
+> +			bias-pull-up;
+> +		};
+> +	};
+> +
+> +	pcie5_default: pcie5-default-state {
+> +		clkreq-n-pins {
+> +			pins = "gpio153";
+> +			function = "pcie5_clk_req_n";
+> +			drive-strength = <2>;
+> +			bias-pull-up;
+> +		};
+> +
+> +		perst-n-pins {
+> +			pins = "gpio152";
+> +			function = "gpio";
+> +			drive-strength = <2>;
+> +			bias-disable;
+> +		};
+> +
+> +		wake-n-pins {
+> +			pins = "gpio154";
+> +			function = "gpio";
+> +			drive-strength = <2>;
+> +			bias-pull-up;
+> +		};
+> +	};
+> +};
+> +
+> +&uart14 {
+> +	status = "okay";
+> +
+> +	bluetooth {
+> +		compatible = "qcom,wcn7850-bt";
+> +		max-speed = <3200000>;
+> +
+> +		vddaon-supply = <&vreg_pmu_aon_0p59>;
+> +		vddwlcx-supply = <&vreg_pmu_wlcx_0p8>;
+> +		vddwlmx-supply = <&vreg_pmu_wlmx_0p85>;
+> +		vddrfacmn-supply = <&vreg_pmu_rfa_cmn>;
+> +		vddrfa0p8-supply = <&vreg_pmu_rfa_0p8>;
+> +		vddrfa1p2-supply = <&vreg_pmu_rfa_1p2>;
+> +		vddrfa1p8-supply = <&vreg_pmu_rfa_1p8>;
+> +	};
+> +};
+> +
+> +&usb_0 {
+> +	status = "okay";
+> +};
+> +
+> +&usb_0_dwc3_hs {
+> +	remote-endpoint = <&pmic_glink_hs_in>;
+> +};
+> +
+> +&usb_0_hsphy {
+> +	phys = <&smb2370_j_e2_eusb2_repeater>;
+> +
+> +	status = "okay";
+> +};
+> +
+> +&usb_0_qmpphy {
+> +	status = "okay";
+> +};
+> +
+> +&usb_0_qmpphy_out {
+> +	remote-endpoint = <&pmic_glink_ss_in>;
+> +};
+> +
+> +&usb_1 {
+> +	status = "okay";
+> +};
+> +
+> +&usb_1_dwc3_hs {
+> +	remote-endpoint = <&pmic_glink_hs_in1>;
+> +};
+> +
+> +&usb_1_hsphy {
+> +	phys = <&smb2370_k_e2_eusb2_repeater>;
+> +
+> +	status = "okay";
+> +};
+> +
+> +&usb_1_qmpphy {
+> +	status = "okay";
+> +};
+> +
+> +&usb_1_qmpphy_out {
+> +	remote-endpoint = <&pmic_glink_ss_in1>;
+> +};
+> +
+> +/* Internal USB2 host for the Elan fingerprint reader (usb 04f3:0ca8). */
+> +&usb_hs {
+> +	dr_mode = "host";
+> +
+> +	status = "okay";
+> +};
+> +
+> +&usb_hs_phy {
+> +	status = "okay";
+> +};
+> +
+> +/* Multiport host: port 0 = chassis USB-A, port 1 = internal USB HID. */
+> +&usb_mp {
+> +	status = "okay";
+> +};
+> +
+> +&usb_mp_hsphy0 {
+> +	status = "okay";
+> +};
+> +
+> +&usb_mp_hsphy1 {
+> +	status = "okay";
+> +};
+> +
+> +&usb_mp_qmpphy0 {
+> +	status = "okay";
+> +};
+> +
+> +&usb_mp_qmpphy1 {
+> +	status = "okay";
+> +};
+> 
+> -- 
+> 2.55.0
+> 
