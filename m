@@ -1,78 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796962984;
-	b=qujJtaz1CykA26Z/b20dSfnCfzG1o7joeWpvIJKJphCcZq3JF9QvkZ8ySxQoSnWxtlMD
-	 zOvnyh1tHMT4yGyTAQXP9Bxbl2DkAxjPfxWjVS7CGClx3KW2WiE1QjMpaxF54Aaqmz9Kv
-	 sDuYwXRutICShPDyf1piAqZpDJ9Zu6WGfb52KHGWSOrVXmD45UaPZ5jdj5W0sYOKx6tLs
-	 pkN6vA3j0ZU35NQn+v9qVxxu3r9z0QGQjzT/peKSLOaeVEwcNAV9fXnZTOW63cF0Rafry
-	 ujOTiCO/z3ySiNMDNd7jaEJfit11TztdB+TradpBBu/j36pGzK4pfoHbylENGjmNIZw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796962984;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cpvipBHd2vRVcrItsGkLCD07f72az35H2b5UY83TWmk=;
-	b=Z2sk1cNCxQ81zs6vFjIZxh6UvI3sP7Ts8e9ke5LY4uEu3W1uRnfrvdFUM28AkS8TgzUj
-	 aWl3S2yUaNeQ6qnVrV2fXZKk1oDcA0Q1yMssO2gn9ikcRu4aLrkkrpFYZ1azBehrPjPJc
-	 h5BdAqW6NIXMckNH5hn/838nz8KMJGNerrOHUu+q8b3QOe8H7/9XIZ75qHz4lsocSarMq
-	 U6FxYwa8dtvjet3YxxmZ4X9yCh/Rlc7VXw8fx9gjmCWmi2AtPoJQJXgYc9gkoKqZ4324X
-	 TKF2+K0id5uLXNEF14leJA8xMrMvDTduZqo5UEe3uw2aO7fViL+6NIbeUya2wDxpwXg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="N3sPi/6L";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D432606A31D;
-	Fri, 11 Dec 2026 04:23:04 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N3sPi/6L
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796962984;
-	b=iptR8Z4EMwVNwnO19BfuKFuXBjOsqjTGpIyfXp7QRxzsDzWSl831abfX6mH9jZx+m3G3
-	 HFS9U/s/g8sXvmkpzzo/rdFAb0Tk/f8QxzNLoFqFVvpQyWl3nxJDm1pij8TYIigjqjFa+
-	 CM6y9tBEAVrW3ddefd09FR5BEUu/OU3mCQbWOYc9Eh+m60/HGhhYN0W25i6ofgObzRsbE
-	 h7bSocrVjhCHn9ygSSa98MIAdD30XZGg+wGK9hkzTJNDj7Mevg/334sjvSqPHUTZgGuwc
-	 SRbeSjTW62gAHtg1wwz5y6BGpJGTbOXxZYALGnoWCBjh3tfv4pIyHSbrmy2cf3BCydA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796962984;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cpvipBHd2vRVcrItsGkLCD07f72az35H2b5UY83TWmk=;
-	b=mzLyeFHGK3nCltrHv42ngWZRFkGm1csXVl8nOmQ3jSRVACdwbeeQTTWQEbhHnaDDDLXK
-	 CkgnAIupwH+7aP2kBsQbuT9uqUmM47VNN+lsClcDrMhnM79bGF52yCqBiake01ZhHxMxq
-	 m1WeLMrMumKf20DwH9Mk2HwEpEZ4y5e4/qFNYfz6awy0T5MCkCHC1QnakeUC+r2QizzxZ
-	 IPN60K+GXU+u1mxWo90RyxrYysQweM1OamD40Tx8pkF/2Bl1M0CzcSCiXvT7JudA/ZMYN
-	 I5y7L3/EGGeYhuLaPT1aeVJAHTw+xCDO+6MEOWSEYuJMhemMR4C7nMmhzm7kLR41rbQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796964350;
+	b=kNNlGsSL9XorUxBXzxmNaAy58s16TAL8J4Fz88kFhTF4FXorhHsEFpXlnlG9oK8+bkcN
+	 WGpQfaH+ugQA98BO+biITsv+OQqxvXbAswD/9L6mr5PHCtUfGtkxSsl0xNqfcp7PRJ0wC
+	 rrC9RuOISdjp5yQPlX/F5bR8YdZ/tVwCrH12GzwHGTEgVOA8LLRhPQnXgtKBzjYr7Qgam
+	 JHjDq+iEjONuJDtPjr1wFqjzZaepaPRj7nxhm6UeRMRcPHDgTkuYcKoNXe2ZY4DJWp+PG
+	 m5q/IAr3UQdWHvE3UcqKxSzd5FYgHaGEkQepkjnyQvOj0iFpm95S4+FPVq1u/EDvTzw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796964350;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=0730EFmBb1TNNkmUuHooK3NiEe8swfj6oiAXyI6e5cw=;
+	b=1/vHDwqqCt7uIIYMJZfs7EohobDxEs6FEnHN3FsI8dUC5xjfFdAHixY7ztuWN8eKa3Nl
+	 ROxD9jalXJkUrqxiWLqlu0QH22PF1/Hnp6BAOiNJY9euVw3I36uJ6VpFf/e3A32ZFYO4T
+	 UlYkTfosbRkXULILE+bE6L2or6riEIcuImhgJ+WeG0nh9pQpMI/MJc0rrr01kDN6jc+ok
+	 YAswBqAv1c+ZH291zHUkgF1FeMZ92bmoSptQSHLS5bYFB/p7Li15902WAw6JTdrta0KFW
+	 Ap5O+FL52hnV1Bw+A4RaihbO/eZpr8C06fSw5H29BVRTaTj5GZfTqs0aT0aDWYqLrLg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dkVoOqSs;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=McdXOOG8;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4DD431F0092B;
-	Fri, 11 Dec 2026 04:23:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796962983;
-	bh=cpvipBHd2vRVcrItsGkLCD07f72az35H2b5UY83TWmk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=N3sPi/6LG6wIqEUdnFbo0WuZN/4lAE8/RR9r6evBQLOP9EyUVCxjsBLSVpA4yptNx
-	 d9GcFLKJhvbzcyzVlDPfcPvW/aJB+l2d54MKVK9gEUE4AjiYkVF8B0bdem0rQqakpo
-	 ia4UeQCl6Ndxp2J8kFDdUpTz9SRAxShk4NIprfAECbKky1B4mhQ0Fv4DzjRbsEjSsm
-	 DnKUKHNjn33NzvwTssEpOY4DXb3g053YtFEJEwI5gd8Y6EuMt5zA2fsHYp+0APvKa0
-	 txQnH5azVtI5wyHsMWwTVf7VuNOMXXgPSoZvAXls5GZYSSO0/sEnfSdAExbn/YzHNv
-	 Vxo79Hm7ib9Aw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A31B2524D0;
-	Fri, 11 Dec 2026 04:23:02 +0000 (UTC)
-From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
-Date: Fri, 11 Dec 2026 05:23:02 +0100
-Subject: [PATCH] arm64: dts: qcom: msm8937: add MPSS remoteproc node
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3545606A32E
+	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 04:45:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3545606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dkVoOqSs;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=McdXOOG8
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB2xN9L688176
+	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 04:45:49 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=0730EFmBb1TNNkmUuHooK3NiEe8swfj6oiA
+	XyI6e5cw=; b=dkVoOqSs2pnzSPqr/nS6Au4N6khBrivhBdgKFcc7f/j8q/k8cC/
+	FjZw9b1YHiRcjNP71wWoeNQjnsDKj40UzHbuH/ERK2HUQysK4oA1CVq4NC1AmNgJ
+	h6fxNMhcJoSMS7Xac8BgMYKgBw9U6jABkFxasQtY9HVVmzgQ/0EcpGzgySdYmfhq
+	6QeyKvg2+3BnAp6HTOR3Fjao4uBxFz7+qKvafwNqEc1fEtQFsC8nklUCxjHez2zA
+	xJ9klYNJ7IpQxOa4LB6NjqDILzh+PpAAwTlGIPGRZZiw7fTdimyrPoVnI+59tWvX
+	fPOtpGh9vKya9n8f268Sphe/gixy+ZaFGrg==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jft7s4c0k-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 04:45:48 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b85db0745eso246625a91.1
+        for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 20:45:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796964348; x=1797569148; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0730EFmBb1TNNkmUuHooK3NiEe8swfj6oiAXyI6e5cw=;
+        b=McdXOOG8YNFyuuCseb5Cn/PYuVhe2en+WdOXyMTW1auuGPxtJD09fGRv5oqCHn/hXK
+         9Wp5fnScsxOgHlhnQKjJssGTBw+IwZRT8w1VTOLXbWyjobBxjL2GkkFnQnU7nZIw2t7m
+         2oPY8Pg0dNFlqtXV9n+viQ4WTkFfqkZoclCpn8fscSf9n5g3klmmj8U0zjG+sFNdYEaC
+         XpjLv2hh60UW9NlVcdgCEj1epwVVN2VO8Cq0Yu1k5RPX8W2JxcElB2sTt5g94HgR/eCY
+         aUPI3j0aQI6/c6c8Mt0S1DsGmhuvfEY0DLfSbpdY4cNjydZyZ5RgzVjdPeXJzUDjgG0g
+         gO9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796964348; x=1797569148;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0730EFmBb1TNNkmUuHooK3NiEe8swfj6oiAXyI6e5cw=;
+        b=YRWVg/2YvdUJrBvr+7vP/bqiUC0WIuA+gDJABqAssgN6FHZVKtlEr2UUnrsOpnBjXJ
+         VclqQY9FZc+a8y2K9u13555Ooi3IrJ3E6doa47GOoY9EDI9bORB9xY5q3cG2/Roji7YC
+         1EKiOGcfyRh77x+jKpUu3ApDGSrgsbWrdCLUUFcqzDZZI8cCLxsOXFzFG1xd0xes1EX6
+         Pw8woSaygxYO1zsFPq6vJ3YszbPiI8+bvPSMaxXNK7IZ57BTaE0RriJfW6J0LIYWBmTB
+         vrcVWnXkJP05+DV88L6+r6UVJI9hdGQFDeMPXmLKwbFlnM9AA4EXFzzVUAsGfDI557Y8
+         mKuA==
+X-Forwarded-Encrypted: i=1; AL+hErEdOcCeQksMuUMvA+8hGrpe7vBTrScnEiQFIfNJEHBE4kLM5UUETA4IqGSQ5xFg/vlGSi+DvRd7Ozr9wvzw@vger.kernel.org
+X-Gm-Message-State: AB4q+uFehh7q1zY54cWbyZNzCQqay+Z7g4qqFvy6kpvyCVlzpANpEVGl
+	mw2ozhQlxdquAeJB1BnTTpBuvFMfpY0en/EKa8eFyl7a07I/NYd40xwxPsbyYfeJUgTBrTSpwbg
+	bzLQ3Ic647pSLuSZfo4fsvn6rOep8VP7OUfVwVK6cfN4bwyIUwgFYxDiLXW/i22mOV0ri
+X-Gm-Gg: AZFdTZeZ1ZSRCpn/gxrMFObeRMAvZUp/UAyhO6uDOCKxUytLdx6OpaXhUUw0W/sdk1o
+	zafbpyKnqX0AR0Ambh884AQzXKSHyE9k1KvMrffCDe6yG9epXNIE0nQTLRUHaHimFFwRif3VQSF
+	jJmeCci+8ezN8m2DpSZxrh59c/h+TyDxhla8xokFJWZUPpp+o7mJjKmuUy7POlwWgrF76KHvJzM
+	siouve6JOUKrsJm3rKBd1T4Bup4yaEBIy+6qHnSQGqIR5jBed6zzy2mjkVbQyTr96oKNeDyWl6+
+	jUJxtLSEduo1SpW+RRyKmxmgWQpyMaw9/wOyl3TzK+8S9xw7n29RjnbbPh1uIgqPexvrOYuG/rM
+	woWOUJNrjK2gNpD/yJy8MhdktDG1WN8p5lkmqNfDnR1vp7TGGvOfwzU6WP5xl3eDih334s6HUDV
+	lvH+E=
+X-Received: by 2002:a17:90b:1b05:b0:3b4:1d3e:3d5b with SMTP id 98e67ed59e1d1-3b8c2869b90mr336727a91.28.1796964348011;
+        Thu, 10 Dec 2026 20:45:48 -0800 (PST)
+X-Received: by 2002:a17:90b:1b05:b0:3b4:1d3e:3d5b with SMTP id 98e67ed59e1d1-3b8c2869b90mr336716a91.28.1796964347497;
+        Thu, 10 Dec 2026 20:45:47 -0800 (PST)
+Received: from hu-taparana-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e7f24576b2sm702369b3a.37.2026.12.10.20.45.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 20:45:47 -0800 (PST)
+From: Tapas Rana <tapas.rana@oss.qualcomm.com>
+To: vkoul@kernel.org, neil.armstrong@linaro.org, mani@kernel.org
+Cc: abelvesa@kernel.org, krishna.kurapati@oss.qualcomm.com,
+        andriy.shevchenko@intel.com, sboyd@kernel.org,
+        angelogioacchino.delregno@collabora.com, wesley.cheng@oss.qualcomm.com,
+        linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+        linux-kernel@vger.kernel.org, Tapas Rana <tapas.rana@oss.qualcomm.com>,
+        Siva Rebbagondla <svr@qti.qualcomm.com>
+Subject: [PATCH] phy: qcom: eusb2-repeater: Enable babble timer on SMB2370 Barrington V2
+Date: Fri, 11 Dec 2026 10:15:41 +0530
+Message-ID: <20261211044541.473776-1-tapas.rana@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -82,151 +121,239 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-msm8937-mpss-v1-1-bbacd589f4d2@proton.me>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ5AMBBA4avIrDXRivq5iljQDkZSpINIxN0Vy
- 2/x3gWMnpChii7weBDTMgfIOAIztvOAgmwwqERpqaQUjl1RprlwK7PQSiedTTNr8gJCsnrs6fx
- 2dfOb925Cs70PuO8Hb2/3bXAAAAA=
-X-Change-ID: 20261211-msm8937-mpss-6260bd35dc78
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Devon Openheim <devopenm@proton.me>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796962982; l=3532;
- i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
- bh=OwAsUc34mrksZfbZrgQdBWdkE718Szbm6OOmiQSrK4w=;
- b=0tvVuMcPJJqcSRmLNrYJNmUK9/UNfmuRC490R50iid58MFJ+ebux/ynzh3bRWhcCNb1xsaFjg
- +QezO5UTfVvDKEAeJ2mQ1ntKWNKFCSQcZGXIflEHVOyUsyMj55GkypC
-X-Developer-Key: i=devopenm@proton.me; a=ed25519;
- pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
-X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
- auth_id=1792
-X-Original-From: Devon Openheim <devopenm@proton.me>
-Reply-To: devopenm@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAxOCBTYWx0ZWRfX27o1HsgSoeI7
+ HZcw36u0JB4N+VOUJPl98obAz2wBsGqnYuxdhAV4pZwZ1BtwA+fawXqW9PEVki1lRU2YCYP2/Do
+ tAuiDYY4WxtlDE3cyRx7mhOkyTw4kf0Ijek/zZX25ztWEzBnb6/6xiDEs43Nlgl9CWilVEqLHdE
+ Rn3TarNKOXy3siq4aIZTsJd8nyKN+0iQP24obL4BndBzOsd0loJvJjq7CEOLNYOg2ii/SD7goXj
+ PvCuzUIfH5rz+Nux4NMSQpUhOIvEoALrvziJUKeMaiS+myWoAXEagjXnUAVltWBVM35910XKgtp
+ 5+Ryl09Od8l5nifD8Ys48oXu+SLwOB3zqFbOT9Fje9wG98CeS33C+IAfFwp8IXt216ZWyjWuw4y
+ lHvRNF2nW30Vq9DioOVQqEzh6Ik7e+Y0rpNkNlZ6vA1/HUVE9r5wkDQra62n9x3HizVJD4R/Ebz
+ Vlqir1PrOnTTFb7cdIA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAxOCBTYWx0ZWRfX3UzYZPXXIL0b
+ K+gOH8Tco4g3L+QLlPU6/CX5jmw79Edl0s18cuiCf6/IfSWcPHYGsROkU5i2fB+oSv5R+aeZgKU
+ SmMRSgOrZsKotzGkXHq4HjOrABxX/RE=
+X-Proofpoint-ORIG-GUID: 3preZM5RpetDOliMGlKQqI5rVOvngxQ1
+X-Authority-Analysis: v=2.4 cv=FuaQbGrq c=1 sm=1 tr=0 ts=6b1b7ffc cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8
+ a=IGQeFVadYnsg9O3em-YA:9 a=rl5im9kqc5Lf4LNbBjHf:22
+X-Proofpoint-GUID: 3preZM5RpetDOliMGlKQqI5rVOvngxQ1
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 bulkscore=0 adultscore=0 lowpriorityscore=0
+ priorityscore=1501 malwarescore=0 clxscore=1015 phishscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110018
 
-From: Devon Openheim <devopenm@proton.me>
+When an SMB2370 eUSB2 repeater runs in host mode, transient glitches on
+the USB 2.0 DP/DM lines - for example from ground bounce or supply
+disturbances when a charger is attached - can drive the bus into an
+invalid line state. Without any protection the repeater keeps forwarding
+this abnormal activity downstream, so an attached low-speed or
+full-speed device loses its connection and the port never recovers: the
+device is not re-enumerated and the link stays dead until the cable is
+re-plugged.
 
-Add the Modem Peripheral Subsystem (MPSS) remoteproc node along with its
-BAM-DMUX child, SMD edge, and mpss_mem reserved-memory region to
-msm8937.dtsi.
+The repeater provides a babble timer to contain this. When LS/FS babble
+detection is enabled, the repeater stops repeating LS/FS bus activity
+that persists beyond the configured timeout instead of propagating it
+indefinitely, which lets the stalled port recover and the device
+re-enumerate. Enable it with an 800us timeout so that genuine LS/FS
+traffic is unaffected while a stuck line state is still caught quickly.
 
-The node is left disabled by default since board files must provide the
-board-specific pll-supply and mss-supply regulators as well as any
-board-specific firmware paths or memory regions.
+The babble timer must only be enabled in host mode. On Barrington V2 the
+hardware does not force the timer off in HS mode, so if LS/FS babble
+detection is left enabled while the port acts as an HS peripheral the
+host starts the HS chirp handshake but the link instead drops into
+suspend and enumeration fails. This breaks peripheral-mode use such as
+USB download and flashing, so BABBLE_TMR_LSFS_EN must never be set in HS
+peripheral mode. Later Barrington revisions gate the timer off in HS
+mode in hardware and need no such programming.
 
-Signed-off-by: Devon Openheim <devopenm@proton.me>
+Read EUSB2_REVISION1 to detect Barrington V2, and only on V2 program the
+babble timer by USB role: enable it with an 800us timeout and LS/FS
+detection (0x0b) in host mode, and disable it (0x00) in any other mode.
+Leave the register untouched on other revisions and on other repeaters.
+
+Suggested-by: Siva Rebbagondla <svr@qti.qualcomm.com>
+Signed-off-by: Tapas Rana <tapas.rana@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/qcom/msm8937.dtsi | 78 +++++++++++++++++++++++++++++++++++
- 1 file changed, 78 insertions(+)
+ .../phy/qualcomm/phy-qcom-eusb2-repeater.c    | 76 +++++++++++++++++++
+ 1 file changed, 76 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/msm8937.dtsi b/arch/arm64/boot/dts/qcom/msm8937.dtsi
-index 7de6447de..acc538e22 100644
---- a/arch/arm64/boot/dts/qcom/msm8937.dtsi
-+++ b/arch/arm64/boot/dts/qcom/msm8937.dtsi
-@@ -212,6 +212,19 @@ reserved@86400000 {
- 			no-map;
- 		};
+diff --git a/drivers/phy/qualcomm/phy-qcom-eusb2-repeater.c b/drivers/phy/qualcomm/phy-qcom-eusb2-repeater.c
+index ae00854..e337ade 100644
+--- a/drivers/phy/qualcomm/phy-qcom-eusb2-repeater.c
++++ b/drivers/phy/qualcomm/phy-qcom-eusb2-repeater.c
+@@ -12,9 +12,13 @@
+ #include <linux/spmi.h>
  
-+		mpss_mem: mpss@86800000 {
-+			/*
-+			 * The memory region for the mpss firmware is generally
-+			 * relocatable and could be allocated dynamically.
-+			 * However, many firmware versions tend to fail when
-+			 * loaded to some special addresses, so it is hard to
-+			 * define reliable alloc-ranges.
-+			 */
-+			reg = <0x0 0x86800000 0x0 0>; /* size is device-specific */
-+			no-map;
-+			status = "disabled";
-+		};
-+
- 		rmtfs@92100000 {
- 			compatible = "qcom,rmtfs-mem";
- 			reg = <0x0 0x92100000 0x0 0x180000>;
-@@ -1436,6 +1449,71 @@ bam_dmux_dma: dma-controller@4044000 {
- 			status = "disabled";
- 		};
+ /* eUSB2 status registers */
++#define EUSB2_REVISION1			0x00
+ #define EUSB2_RPTR_STATUS		0x08
+ #define	RPTR_OK				BIT(7)
  
-+		mpss: remoteproc@4080000 {
-+			compatible = "qcom,msm8937-mss-pil";
-+			reg = <0x04080000 0x100>,
-+			      <0x04020000 0x040>;
-+			reg-names = "qdsp6", "rmb";
++/* Barrington (SMB2370) silicon revision that implements the babble timer */
++#define EUSB2_REV_BARRINGTON_V2		0x04
 +
-+			interrupts-extended = <&intc GIC_SPI 24 IRQ_TYPE_EDGE_RISING>,
-+					      <&modem_smp2p_in 0 IRQ_TYPE_EDGE_RISING>,
-+					      <&modem_smp2p_in 1 IRQ_TYPE_EDGE_RISING>,
-+					      <&modem_smp2p_in 2 IRQ_TYPE_EDGE_RISING>,
-+					      <&modem_smp2p_in 3 IRQ_TYPE_EDGE_RISING>;
-+			interrupt-names = "wdog", "fatal", "ready",
-+					  "handover", "stop-ack";
+ /* eUSB2 control registers */
+ #define EUSB2_EN_CTL1			0x46
+ #define EUSB2_RPTR_EN			BIT(7)
+@@ -25,6 +29,14 @@
+ #define EUSB2_FORCE_VAL_5		0xeD
+ #define V_CLK_19P2M_EN			BIT(6)
+ 
++#define EUSB2_BABBLE_TMR		0x43
++#define BABBLE_TMR_EN			BIT(0)
++#define BABBLE_TMR_SEL_800US		BIT(1)
++#define BABBLE_TMR_LSFS_EN		BIT(3)
++#define BABBLE_TMR_MASK			GENMASK(6, 0)
++#define BABBLE_TMR_HOST_VAL		(BABBLE_TMR_EN | BABBLE_TMR_SEL_800US | \
++					 BABBLE_TMR_LSFS_EN)
 +
-+			clocks = <&gcc GCC_MSS_CFG_AHB_CLK>,
-+				 <&gcc GCC_MSS_Q6_BIMC_AXI_CLK>,
-+				 <&gcc GCC_BOOT_ROM_AHB_CLK>,
-+				 <&rpmcc RPM_SMD_XO_CLK_SRC>;
-+			clock-names = "iface", "bus", "mem", "xo";
+ #define EUSB2_TUNE_USB2_CROSSOVER	0x50
+ #define EUSB2_TUNE_IUSB2		0x51
+ #define EUSB2_TUNE_RES_FSDIF		0x52
+@@ -59,6 +71,7 @@ struct eusb2_repeater_cfg {
+ 	int init_tbl_num;
+ 	const char * const *vreg_list;
+ 	int num_vregs;
++	bool babble_tmr;
+ };
+ 
+ struct eusb2_repeater {
+@@ -68,6 +81,7 @@ struct eusb2_repeater {
+ 	struct regulator_bulk_data *vregs;
+ 	const struct eusb2_repeater_cfg *cfg;
+ 	enum phy_mode mode;
++	bool has_babble_tmr;
+ };
+ 
+ static const char * const pm8550b_vreg_l[] = {
+@@ -120,6 +134,7 @@ static const struct eusb2_repeater_cfg smb2370_eusb2_cfg = {
+ 	.init_tbl_num	= ARRAY_SIZE(smb2370_init_tbl),
+ 	.vreg_list	= pm8550b_vreg_l,
+ 	.num_vregs	= ARRAY_SIZE(pm8550b_vreg_l),
++	.babble_tmr	= true,
+ };
+ 
+ static int eusb2_repeater_init_vregs(struct eusb2_repeater *rptr)
+@@ -138,6 +153,23 @@ static int eusb2_repeater_init_vregs(struct eusb2_repeater *rptr)
+ 	return devm_regulator_bulk_get(dev, num, rptr->vregs);
+ }
+ 
++/*
++ * LS/FS babble detection must only be enabled while acting as a host; it must
++ * not be set in HS peripheral mode. Program it per role on the instances that
++ * have the timer, and leave the register untouched everywhere else.
++ */
++static int eusb2_repeater_set_babble_tmr(struct eusb2_repeater *rptr,
++					 enum phy_mode mode)
++{
++	if (!rptr->has_babble_tmr)
++		return 0;
 +
-+			power-domains = <&rpmpd MSM8937_VDDCX>,
-+					<&rpmpd MSM8937_VDDMX>;
-+			power-domain-names = "cx", "mx";
++	return regmap_update_bits(rptr->regmap, EUSB2_BABBLE_TMR,
++				  BABBLE_TMR_MASK,
++				  mode == PHY_MODE_USB_HOST ?
++				  BABBLE_TMR_HOST_VAL : 0);
++}
 +
-+			resets = <&gcc GCC_MSS_BCR>;
-+			reset-names = "mss_restart";
+ static int eusb2_repeater_init(struct phy *phy)
+ {
+ 	struct eusb2_repeater *rptr = phy_get_drvdata(phy);
+@@ -182,6 +214,10 @@ static int eusb2_repeater_init(struct phy *phy)
+ 		}
+ 	}
+ 
++	ret = eusb2_repeater_set_babble_tmr(rptr, rptr->mode);
++	if (ret)
++		goto err_disable;
 +
-+			qcom,halt-regs = <&tcsr 0x18000 0x19000 0x1a000>;
+ 	/* Wait for status OK */
+ 	ret = regmap_read_poll_timeout(regmap, EUSB2_RPTR_STATUS, poll_val,
+ 				       poll_val & RPTR_OK, 10, 5);
+@@ -189,6 +225,12 @@ static int eusb2_repeater_init(struct phy *phy)
+ 		dev_err(rptr->dev, "initialization timed-out\n");
+ 
+ 	return ret;
 +
-+			qcom,smem-states = <&modem_smp2p_out 0>;
-+			qcom,smem-state-names = "stop";
++err_disable:
++	regmap_write(regmap, EUSB2_EN_CTL1, 0);
++	regulator_bulk_disable(rptr->cfg->num_vregs, rptr->vregs);
 +
-+			memory-region = <&mba_mem>, <&mpss_mem>;
++	return ret;
+ }
+ 
+ static int eusb2_repeater_set_mode(struct phy *phy,
+@@ -196,6 +238,7 @@ static int eusb2_repeater_set_mode(struct phy *phy,
+ {
+ 	struct eusb2_repeater *rptr = phy_get_drvdata(phy);
+ 	struct regmap *regmap = rptr->regmap;
++	int ret;
+ 
+ 	switch (mode) {
+ 	case PHY_MODE_USB_HOST:
+@@ -206,8 +249,20 @@ static int eusb2_repeater_set_mode(struct phy *phy,
+ 		 */
+ 		regmap_write(regmap, EUSB2_FORCE_EN_5, F_CLK_19P2M_EN);
+ 		regmap_write(regmap, EUSB2_FORCE_VAL_5, V_CLK_19P2M_EN);
 +
-+			status = "disabled";
++		ret = eusb2_repeater_set_babble_tmr(rptr, mode);
++		if (ret)
++			return ret;
+ 		break;
+ 	case PHY_MODE_USB_DEVICE:
++		/*
++		 * LS/FS babble detection must not be enabled in HS peripheral
++		 * mode; disable it before applying the device mode workaround.
++		 */
++		ret = eusb2_repeater_set_babble_tmr(rptr, mode);
++		if (ret)
++			return ret;
 +
-+			bam_dmux: bam-dmux {
-+				compatible = "qcom,bam-dmux";
+ 		/*
+ 		 * In device mode clear host mode related workaround as there
+ 		 * is no repeater reset available, and enable/disable of
+@@ -221,6 +276,8 @@ static int eusb2_repeater_set_mode(struct phy *phy,
+ 		return -EINVAL;
+ 	}
+ 
++	rptr->mode = mode;
 +
-+				interrupt-parent = <&hexagon_smsm>;
-+				interrupts = <1 IRQ_TYPE_EDGE_BOTH>,
-+					     <11 IRQ_TYPE_EDGE_BOTH>;
-+				interrupt-names = "pc", "pc-ack";
+ 	return 0;
+ }
+ 
+@@ -281,6 +338,25 @@ static int eusb2_repeater_probe(struct platform_device *pdev)
+ 	if (IS_ERR(rptr->regmap))
+ 		return PTR_ERR(rptr->regmap);
+ 
++	/*
++	 * The babble timer only exists on Barrington V2 silicon. Its revision
++	 * register is an always-on SPMI peripheral register, so detect the
++	 * silicon revision here, once per instance - a board may have several
++	 * SMB2370 repeaters of differing revisions.
++	 */
++	if (rptr->cfg->babble_tmr) {
++		unsigned int rev;
 +
-+				qcom,smem-states = <&apps_smsm 1>,
-+						   <&apps_smsm 11>;
-+				qcom,smem-state-names = "pc", "pc-ack";
++		ret = regmap_read(rptr->regmap, EUSB2_REVISION1, &rev);
++		if (ret)
++			return dev_err_probe(dev, ret,
++					     "failed to read eUSB2 revision\n");
 +
-+				dmas = <&bam_dmux_dma 4>, <&bam_dmux_dma 5>;
-+				dma-names = "tx", "rx";
++		rptr->has_babble_tmr = (rev == EUSB2_REV_BARRINGTON_V2);
++		dev_dbg(dev, "eUSB2 revision 0x%02x, babble timer %s\n",
++			rev, rptr->has_babble_tmr ? "present" : "absent");
++	}
 +
-+				status = "disabled";
-+			};
-+
-+			smd-edge {
-+				interrupts = <GIC_SPI 25 IRQ_TYPE_EDGE_RISING>;
-+
-+				mboxes = <&apcs1 12>;
-+				qcom,smd-edge = <0>;
-+				qcom,remote-pid = <1>;
-+
-+				label = "modem";
-+			};
-+		};
-+
- 		sdhc_1: mmc@7824900 {
- 			compatible = "qcom,sdhci-msm-v4";
- 			reg = <0x07824900 0x500>,
-
----
-base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
-change-id: 20261211-msm8937-mpss-6260bd35dc78
-
-Best regards,
---  
-Devon Openheim <devopenm@proton.me>
-
+ 	ret = eusb2_repeater_init_vregs(rptr);
+ 	if (ret < 0) {
+ 		dev_err(dev, "unable to get supplies\n");
+-- 
+2.43.0
 
