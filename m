@@ -1,55 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796988694;
-	b=wPr/93n6vZAFPGNXQCudJ2MSeARj9dbbc+wl7qa+0GyvYgi/0GMvAe6FphXOosG5hF9K
-	 uSVaPBfCqrOLMvrNdEAiW3wQWgFKsmqDXTnLQM0TXz4xUdvsh/YiG9a3mvi6D0BO0r+8P
-	 ivJHdp7v8F0Qz8SbSiL95VRCVsop4YGzvOt/qWtcg5JaMH1RuapUzHQAAnYPxPlx9Gv9s
-	 04bFHRrihHIdKfkYdPEdrCN9g1zR6Ru7Qb8MRyTXvsoXZ1gI9UlNiCWIzcI6y/4pGbfAY
-	 ImBvRE3TcpUorLCko9dP7lVN11g3ePkVTwZ7HsimXGDlESkYMEZ6xMHXsvHLweFKSyQ==
+	t=1796988767;
+	b=JxvwqbpTWBol8pkT40tUM0+ZaV+ST6QMeZb1rutf743Tuu9Rd1fpYePe400sGYgorcuD
+	 aaENeng7PB1oQSGQg0UE2I/ictVftvwILZH5+0KK7BXRZmFCotK4LL0yWQ44dooNJBLHl
+	 ZLXt9PuejOmpTLibXyFbzO4NXE9CgwNFAk3vOb4PeealhDIg08LpNu0po8oANADUYgae9
+	 k6XJ+X2jSgqSUOylCeuJmrn+N24HSKB5xdqX8iAmB/pm8/ssBJJNxb07vcuqCA96usV8G
+	 KvXjWRVRSxHt29R3iDW0BhenZ/X78k5GaGmVvmfNofsaLJp3YWi4cn3DXFE+D656UXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796988694;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=P+vFFvoP0FhOAy+fERCwokK2ikTC1ex0WE2hZH2x1l8=;
-	b=BvbOmNSYagYbxK1kw51L532MPaIVjlrOvCCV78f5TlxtWTfBEqlBAH4fAzzuTaznNxna
-	 NUaMRuUcGutXLkCqWG8TO/EKEfh9lKMyXpaZL2P0K6vLFLB+pZIZO5Kd+wMaedBPawH+A
-	 1Z3Lo0hisTUOlcmOOtr4j0T9bDS8hRaUDkuJHR/LrDkRpdXRKVRDKONDeOSf08BrWJuvQ
-	 OcNtarEUkmqKTLfZPnBewe6/na75V/YYo+S5kyaLw4oZxZ/q6D2hyxK2QluSeH1GhzQzZ
-	 isvd33qloMeLecMA2UrXfuO9NAqyyWI+VuRs90a/UdEFwNP6/ck3bJZnaThaEeaY06w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796988767;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=OXc/lI/quuekNTUjBO3TVKRS/yzkIneF2BlRIsUuKmI=;
+	b=OR6+sW+txD2E2bmFjmkg4IwsjhwOEU2lagOBUV4hmGQvRiuVSDyKYkZgJXV+nFqeadEd
+	 cugOWvkbdm+elH1LvZrM2NTYZHi4gZ6LCG6ISHoEOtdCtxgf81+VBgY3t+bKIjGHmvfIL
+	 BgN5L77oMSIosUnf9dGOc3gXm/xYdStp6vrpMIPHimh973Gf69IW+U92mPv1hTcOw+ZT0
+	 +4Cj+4uErqp8R8Z8Fl1hNMJu1O61UnxKn630sNyHhv5Oy/BD+km4DtDiHQ0QMlBqWmv8A
+	 fQ54WNJ6oArl3Z682db/+j4xIdYQE5pCa/rc57GRaXvcwL4Bo4TFTpucU4gvo7bRf/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Am3KfY+k;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E7FC606A31A;
-	Fri, 11 Dec 2026 11:31:34 +0000 (UTC)
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=dSQfA6yE;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1FB1C606A31D
+	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 11:32:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FB1C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Am3KfY+k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED6421F0092B;
-	Fri, 11 Dec 2026 11:31:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796988693;
-	bh=P+vFFvoP0FhOAy+fERCwokK2ikTC1ex0WE2hZH2x1l8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Am3KfY+kOJzBQhd5EoXKl9YKMFkODyfAN4icqZk4ULCVWJhxX2ujHpKlUNzP7kVfe
-	 nTeE65GB8CQavaMutbipbLGZaPeViM6jR2HgFqluRvnStBQfC91OVp7uWHWHQ1Ts1d
-	 Iwq7fZaEoQvtX5/6ZI8Ul8QY9B/Nh0AbZLT/9yiKEx/+lExWg3LtcQyQumYXWO8sMT
-	 oX2OXgsSPrD9cxPS6svnCfCQ/f02Y+XjnnnGrv5vCBsrMyLpdioiHHmhgAnAh/r23E
-	 KWK0yKTTWqXOQEAgK8tZXMGX3jg+WnXBy+6vLsZT9w6S7KF7OhiqKt81gZr+NxKABA
-	 0F7eXhwnEmQMA==
-Date: Fri, 11 Dec 2026 12:31:30 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Yadu M G <yadu.mg@oss.qualcomm.com>
-Cc: Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Praveen Talari <praveen.talari@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org, 
-	devicetree@vger.kernel.org, Bartosz Golaszewski <brgl@kernel.org>
-Subject: Re: [PATCH v3] dt-bindings: i2c: qcom,sa8255p-geni-i2c: Add
- compatible for Seca SA8787P
-Message-ID: <axvfAeTi8Whq5VsF@zenone.zhora.eu>
-References: <4d9ff3459f7a72730278bf299177dba558014a9d.1796843191.git.yadu.mg@oss.qualcomm.com>
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=dSQfA6yE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=OXc/lI/quuekNTUjBO3TV
+	KRS/yzkIneF2BlRIsUuKmI=; b=dSQfA6yEHvmI47TdaLD8Jnx8/eUM8YpZIlw3D
+	UO8skG92c/EVJgMXQXuQ3iqCPclOreVKLCYy+RRt8NclykMbLlJ3S4zbObdym23v
+	DN8z2zY8AhfLwOMAq3+/mw2eHE66P6kPXa8PO4oJ3Hr7SsnW1m18E/YkzA3ns6uN
+	pxPbgU=
+Received: from [127.0.1.1] (unknown [114.214.195.61])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgB38DRL3xtrzc5RAQ--.892S2;
+	Fri, 11 Dec 2026 19:32:27 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Abel Vesa <abel.vesa@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>
+Subject: Re: [PATCH v6 1/3] dt-bindings: display: msm: mdss-common: describe
+ additional block resets
+Date: Fri, 11 Dec 2026 19:32:27 +0800
+Message-ID: <179698874774.1667666.4741266810995192716@mail.ustc.edu.cn>
+In-Reply-To: <baa0c715-db59-4eb9-bc03-84cfd8a06a76@oss.qualcomm.com>
+ <3553aab1-13e3-4282-a3e4-74ab9541a3a1@oss.qualcomm.com>
+References: <20261202090933.3989092-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261202090933.3989092-2-xiaqinghuan@mail.ustc.edu.cn>
+ <baa0c715-db59-4eb9-bc03-84cfd8a06a76@oss.qualcomm.com>
+ <20261202090933.3989092-3-xiaqinghuan@mail.ustc.edu.cn>
+ <3553aab1-13e3-4282-a3e4-74ab9541a3a1@oss.qualcomm.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -59,20 +70,38 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <4d9ff3459f7a72730278bf299177dba558014a9d.1796843191.git.yadu.mg@oss.qualcomm.com>
+X-CM-TRANSID:3pYKCgB38DRL3xtrzc5RAQ--.892S2
+X-Coremail-Antispam: 1UD129KBjvdXoWruF4xCr1DCF4kWrWfuw4fGrg_yoWxuFb_XF
+	17Cr1rG3WSqanxZrn7Gr1fX3yIvFWqqa48Z3y8tF10y3yIvF15uas8uFZxZw1q9ayFkFyD
+	uFnagF93Aw1IvjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbxxYjsxI4VWxJwAYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
+	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0
+	cI8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z2
+	80aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAK
+	zVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx
+	8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkF7I0En4kS14v26r126r1DMxkIecxE
+	wVAFwVW8KwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F4
+	0E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1l
+	IxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxV
+	AFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j
+	6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjxU4E
+	dgDUUUU
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARESB2sbNiRC3QBRsp
 
-Hi Yadu,
+1/3: the INT2 sentence is wrong.  What that reset is, the commit message
+of the same patch already states: DISP_CC_MDSS_CORE_INT2_BCR, the second
+MDSS core domain in dispcc, described there by its own GDSC
+(mdss_int2_gdsc) and clock family (disp_cc_mdss_mdp1_clk,
+disp_cc_mdss_ahb1_clk).  v7 makes that item read "second MDSS core
+reset (DISP_CC_MDSS_CORE_INT2_BCR)"; if Dmitry knows the block under a
+different name I'll use his; the reset we assert does not change.
 
-On Thu, Dec 10, 2026 at 12:36:32AM +0530, Yadu M G wrote:
-> Document the QUP GENI I2C controller on the Qualcomm Seca SA8787P SoC,
-> where it is managed by firmware over SCMI and is compatible with the
-> SA8255P controller.
-> 
-> Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
+2/3: the call is on one line now, 84 columns with the tab counted as 8.
+Both land in v7.
 
-pushed to i2c/i2c.
+Assisted-by: AI language model for drafting; I edited the text and
+checked the register names, the decisions are mine.
 
-Thanks,
-Andi
+Qianhui
+
