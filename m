@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002221;
-	b=rJmqFQNL0pVjEQBRXUD/6yAlQ7CHata5MRbetD4U/46lljCoAgnOG5yCN4kyGNzdRu3q
-	 HhbyVkYpHY2hxTs08xhUB4TillFAlmgIJC4utBPNuA+bGl2dtny8rdz2CTDsUB+8BxBOr
-	 5fHnIeQiS/lIaUTvHHSdss4upCiFQ2UU/UHkX+Vqsz1ThGI5wTxrzKRR5ew89ycaFYr8Z
-	 pEXHIUHPwTYSurEluSn1Q0jTRopYvAzoDrp915L0M7iCNnbJfSQLodb1xEOZHXt1N9XKW
-	 +QhnKJjeTbi9m3mv7T1yKbCIbxtZOcQwmhG/L2BiRhxktZQJmMHaCyEUJOSb8A6A3DQ==
+	t=1797002366;
+	b=4uCn36QokT0EnNLHoxQQOfSj2w60ORmi6/kZli+0Enmbryz0ZV21pHAoNM1eD71p6XcW
+	 xMETo3AyMqAO2J5GITvzz3xxDIVO1mQqE5BuG2fPZ4vEOMRHu3YG1iUbZVq1F8QJAFMrs
+	 DpoOTL1LqWBIuEu7fJJ/PYkhpqd2k1seQQj44scSvxKOBdmFUJ4bVe3E5sooKlJvBjv1c
+	 y/ygZSWJ8V9G9lgvFVW/7NZpRA5Cib2d1tzOOaM6UNbHf/sFNLs/LqQJ1L7+6Fl7VpfXI
+	 rIEcigq5X6ViXsmzEB+L6zrcdwWUi6kjLFclGxsUIS7Ydf0q6MZjobH52IjLeJ2zjRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002221;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002366;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Zk8TgQkdqiN8hnVL1L/ffACU0oImFQtOS/20vzZnl/s=;
-	b=C/WEdMa9RQLvgpFC4Z8Mm1DEhNGFd2Azp4nxvoYIU9WhDWvSmDIGS2f8nIEcmY+iwMX5
-	 z41fMdB5S12ryS0/Zfmf66kgGX97AL5ijjU55FO5bG5Yn/palcSHRP5sRucyn71lyVKLS
-	 xVIekps9KacSnd9GCRMaEKF/0tOYSMMUOZsm6pOoJMu1XOM4IEvT0mW/Qu8A/oKiyiNWX
-	 uPgEW/BNapQQotMUmz2wR8LVfKhZgSZSFulrRLtN5/f/ciNXBOTESei2rv4ckyDnRSgFw
-	 MhhpBXDsOvyxvjdWrPRgJKRMjaYCA/E07yMQiTqFTzflpMEOcxg75hRRe1WyUT5lecQ==
+	bh=Qgs61bF5MHOS9XGExwcwXjK+aQ/dhjwAGScOvqsQK70=;
+	b=0w1LfeUl+Px5wCuUFBKntNSzrQk3XjVWoi3bwi4NHiKjStznDBqCpaFBvBhi3lEM6tJa
+	 Xp5WknsfCdsYoT+0jTeoBmSj5E4Pe0fbNPksNX5rt98QxrHZ4aDHOLxqKRUjKJjZv9gbi
+	 np4Hyw1/+9D7NuMUlePxG9n6L1A4wvKORRFFPxrWLbCH9D3q/3JQfR4sabwGHH2vtRnwM
+	 LghyzL+TfoybgREHtViAKp3jOFDMkvR0EUDwKVwHvm1zOPVrPsW+10YFXazO7lHeJf5vs
+	 aRg/6wuNuMsCnEm8atzXxu3fIpeKaKIsKzarkVjb7kxXlm5hKoVsxMo05F4sYX2V+NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MOlS4AZm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YAsxqbwW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 77873606A31A;
-	Fri, 11 Dec 2026 15:17:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 651F0606A31A;
+	Fri, 11 Dec 2026 15:19:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MOlS4AZm
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DD4981F01562;
-	Fri, 11 Dec 2026 15:16:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YAsxqbwW
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 34D2B1F01562;
+	Fri, 11 Dec 2026 15:19:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797002221;
-	bh=Zk8TgQkdqiN8hnVL1L/ffACU0oImFQtOS/20vzZnl/s=;
+	s=k20260515; t=1797002366;
+	bh=Qgs61bF5MHOS9XGExwcwXjK+aQ/dhjwAGScOvqsQK70=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MOlS4AZmNAqsyhks9Uph4qjO4F9XHdLTRdEQ0v2U02IeHHvhCqKYSdrxdHq7oSD3c
-	 k2eCoNzBME00NQqdCQ1MU0jwAKyADLEcxN0JqsCgRm+98RQvIvvP9wvgszeE9/IGdF
-	 jeLYIhaz7eCM9cFbKrfUO7btbylfBRygn7XNZcmRr1cn47pwqJX0uVYmLcUlIyBhxj
-	 qf6c5xBJyDIS8poyd+WT4r/0CF0qwQUQltHE8lkcmvM8eZnQ+htnxtQuHjEa9cCw0h
-	 1iaI23sRVW6ojkERH/w2QM5Xq6jFXbrQi+Gh01ZCSsPC2rr52MriCHjTqS7aAF5KMG
-	 OZgOMZ63/KopA==
-Date: Fri, 11 Dec 2026 16:16:57 +0100
+	b=YAsxqbwWNoWGacmGxXiG9zvQ2S2dcC110gSXs7CX9g3aGv5yvKGRX9Jo7bmR4k/26
+	 1RFfcuKgNcr9FAEXXM5xzkdWKmuiz2XDS+AQUIg9M+MsjCGUeb1srLx70Lb5s9WxnW
+	 W+7bdyqJG6K/sdAYN0H3XJsoxIEitvvfUtOWQ6zr41GGN6AqACbqexn0JK8hvzKYLO
+	 ZBGtrQ02FrikSCYzejJonmfMwNoDRotb22Lz7UOzCvP3EYD7mUG23Sbu9Vnyz8wFCd
+	 8zRVZMvO0gyI/pcZexYuKe10hG7fR9BxK0HZZNWPh97hJMGf/s8kInT0izErAuJx5q
+	 TUrYxuxyO2yvA==
+Date: Fri, 11 Dec 2026 16:19:22 +0100
 From: Bartosz Golaszewski <brgl@kernel.org>
 To: Yadu M G <yadu.mg@oss.qualcomm.com>
 Cc: Bjorn Andersson <andersson@kernel.org>, 
@@ -48,8 +48,9 @@ Cc: Bjorn Andersson <andersson@kernel.org>,
 	Robert Marko <robimarko@gmail.com>, Guru Das Srinagesh <linux@gurudas.dev>, 
 	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org
 Subject: Re: [PATCH] dt-bindings: firmware: Add Seca SCM compatible
-Message-ID: <abvsh5zal62capll2z2yy725byzvetgkhr5kxwrd6ys75ea3xw@mk5ikmaornww>
+Message-ID: <zp6nghvokuafihwiifdlsjyubnbx3nwnt63pmiuwu26a2huryn@rmjlaq4sx5jo>
 References: <80dec38b30da490c8c7a2d0e9c03c9acaae0b8ad.1795517637.git.yadu.mg@oss.qualcomm.com>
+ <abvsh5zal62capll2z2yy725byzvetgkhr5kxwrd6ys75ea3xw@mk5ikmaornww>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,13 +62,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <80dec38b30da490c8c7a2d0e9c03c9acaae0b8ad.1795517637.git.yadu.mg@oss.qualcomm.com>
+In-Reply-To: <abvsh5zal62capll2z2yy725byzvetgkhr5kxwrd6ys75ea3xw@mk5ikmaornww>
 
-On Tue, Nov 24, 2026 at 04:23:57PM +0530, Yadu M G wrote:
-> Add qcom,scm-seca compatible string for the secure channel manager
-> in Qualcomm Seca SoC.
+On Fri, Dec 11, 2026 at 04:17:01PM +0100, Bartosz Golaszewski wrote:
+> On Tue, Nov 24, 2026 at 04:23:57PM +0530, Yadu M G wrote:
+> > Add qcom,scm-seca compatible string for the secure channel manager
+> > in Qualcomm Seca SoC.
+> > 
+> > Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
+> > ---
 > 
-> Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
-> ---
+> Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Sorry, got confused by the versions, this is not the one I wanted to
+respond ti.
+
+-ETOOMANYEMAILS
+
+Bart
