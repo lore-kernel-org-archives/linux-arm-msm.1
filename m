@@ -1,109 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796986127;
-	b=excWKEfe7S+Ti3G5HsWVmQXVyaNfoYhSLNqHltmxS+8sufSGmFuiCEDwef6aoHAnQH9Q
-	 rLTok5/4a1bJwCzdf9T/8/FfNYYED16Wg87OUbo/3gfUxOWfUT6WFywXaohxu4XKdH4Xj
-	 Q3CkKjTAntCqsT1zOoYKkcNYmJ1kORO+JRfT3f7TF6TGzxiPEp1ETAfhX45rRftwgpdS/
-	 Z9/sCEqR+ZM/Q3Vz6xfCivqrjV3ZEp+sHyBosucqX1+pJv4yZZ0t0tiVWUIA26/h6ND/l
-	 liIdkqQnJGefUR5e70SAAsnJgB7Seboz+Qk+jPursE9bGMZc42PFOwi7ITFHbsdz+DQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986127;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=9NUQHp1pdeqKjyNyNQg1AV1hms8kFO/qd+8W2SvAYj4=;
-	b=myt0g1uS2WaslhF74YVffZVbx1gxTfd0pKNMfq/9GMf40Z18w9oqf1LQw6VuR0cmlbwl
-	 D8h9CDNDFqWi/wGMpoQC+4ybeqtHMFU+Whh8Fkkgr275O+xlF0V3F2NZ3AIPJxLS82rxm
-	 TSseCIuMzV8QDjRmS+TOpSRdxPsLPkjmvbnOxzUoGK2r7+R7se7MWxJFKgHLRFcxWJ/Qi
-	 8EQSwQ5MpSxvwL2JYbixSGyGQz5OvXw5gyh0p9YlYli/mW9MID33/bz+htC6XQ0Lkz8OM
-	 ZqOEC2HrgSauUxbk2I1lb6tZJwWShZQoYE39zd+t5aSldIYJJmG1YlGe+uExAzclqKw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hlGcUlzf;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VNnD2x6J;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796986342;
+	b=oflcntu8QsyYvTdkx5FioDofgdc1/3ShFj+gRm4/PBVO4QnHsoLKfPI45P+cZ+/dueTy
+	 J+B7zU6FmC7Q0ychHCN+ytZoUe8f8gts6OrJZmZdWFDPr58SAQIVhOOUqWhZInYsuZyNF
+	 3CGtbnolbshiHf0Rgk5kZKyXOjxx6+a0IFsWbnW4mMDc9R5Rh8cXf8gyvyq73VXuw4RAL
+	 Vwdln1dKaBYQk5M2OLh49v9ieL4h91XBrZc732Uqx2uhYMKxvC1EIX5zOLc4afoMCrF2w
+	 WzwQUjkBHGDEqyMVUx1dxGl4Z6rjilaQ81itVE6mLiuFqTBf+MLkM7aoU5z7lZmqpVA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796986342;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qTLKof5ukp5xWwF3gmw3mATtVI7fKl698AMlMbTOBCQ=;
+	b=AiaqNTha2RoDg56YydHhSg6FdGp2xZj1Bv4w+Az56Gb6yotWmB609wW4nC8K/Rf2rRR+
+	 Xv6pA+oJOWCSdH5bCQAR/q33yG19KnjfS3TtoQx2+n8HlltOgrvBZRrPdxrYxpfs60dqA
+	 JFr3g3YUm4o0IV81RT5YCM06XKLV196Om5LtqfUszOwlvf4Cj02Z7yzYyiUfM9fRw2WeN
+	 //5NOsD55drpe1fkSMe+g6YMLocNwFSKRMJGli0ok5Rak8/+70zBopppY/jyX//+YhwJ4
+	 wvNvzqCOYQhCbqYah73FsHcsDSa0WkW94XWn4GpAXI239daLATScgDLifdXpkPiV7Fw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dzW/gxD+";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D5D4606A31A;
+	Fri, 11 Dec 2026 10:52:22 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzW/gxD+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796986342;
+	b=cjMwFjoOIMtgIILI9/ukp/XWZ2B5AKOoYGpSyO8E/HCXDjs+1BIb0CYRscuOTGw2pvd/
+	 j7/t6xsE8X57xkYl2/S+8uQMaFgYjZH6W28L0/pwFJ6oa/mfitwA+9c/lKQRshJV6xx88
+	 tl9w2qAXjXq4i2HI0Yw8uP8EHHS2Enw0qW/ZzehaSQZ7c/wfgwhHSLvP0Kbow2vODOmgJ
+	 zjh+LTEw73UkrMMX02nAjqVWwgxa+qm8zS4W7AxFmPyO3bDXE+e0Bkrb7yC3gnOccSUjr
+	 5e/0BycVewEEGBW+zy/PruwuUOnqdiQwwvkr9KhW7CbWzgcG2BAUlvWjccUoGAL/iqg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796986342;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qTLKof5ukp5xWwF3gmw3mATtVI7fKl698AMlMbTOBCQ=;
+	b=D2Z+f8YbdN2kT2XWkzOqSEHq/RvnMVe6J/bBCOglx7YBvgHuBl5bv5GE1rdKXHSS+ure
+	 zXGnr2YnUG5awHlTCPb0lg7QRMGTM+juunUkLKVrZc3IdMvk7+NHq+YNcDRxI10XO5XSP
+	 BZD6mMzMKU5kHoWvc3WXnEMwuRKcQHgTSvwfG0ZJa5wTXDyxA0ES9pgGQaXgY3Z8Jx1RZ
+	 vgyZ0IXLX3ftXzZggzeBTVJCIigMZkqh8T811hA42oHLuw9VEfRhSvTFRDIDJnE671rDX
+	 AkcLwheU+QUfzal9SG7CeYX02XC23zTiR1pnx1MGe0ucmze7TGNejAa3vFHMqmdDJTQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A96DF606A329
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 10:48:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A96DF606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hlGcUlzf;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VNnD2x6J
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pV3n3513050
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 10:48:45 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	9NUQHp1pdeqKjyNyNQg1AV1hms8kFO/qd+8W2SvAYj4=; b=hlGcUlzf5lT0AZ9W
-	Cjmxrf91sUGzLpVFdyvBvO9ABHBpq/3Yc3OSD6573qfim/VFjIzqmh/+lqofTExt
-	sby7dt1p86jB1Ty/CIw8Zb62jFVaNHkVl6pRTmajNG4+esvAoch2jveWVCptBkvF
-	gIQrKr5e+EvchcH2WcwFZATq5LYAqMbllO6K/pNvn9sAyKHNAB/5q2aiiRvgrvZj
-	zp4+4bkM+IH6bVvZyseYhJ1JL4RkhpN1Kq3806iYOlgEliRJv2Qv43TJsx8Wc/38
-	bKAdFvhib5vmaK7DtnBBotD50cfwKupx/aPrc9f9M47SEoiLsAvsSCasEv45jzkE
-	LcleSg==
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg2hdaxbp-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 10:48:45 +0000 (GMT)
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-921db6a09fdso935786d6.1
-        for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 02:48:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796986125; x=1797590925; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9NUQHp1pdeqKjyNyNQg1AV1hms8kFO/qd+8W2SvAYj4=;
-        b=VNnD2x6JEOFOo+/syWfQyd6QVRBlcc/o8nviJ17TOBh7H4ltT9bkpZsEa9kjLo9HUB
-         YvJpiFbRfJbYIx5pG7IYfQd+edIYz/a5UbrCHUp0goNJkfx+r8E8aIbmecD06ogocxWv
-         MnY4VINa78/dbJKD+lgyXxCSPoSnGVQAcfYSzzzc4IF/yn5Lty0VhxH2L+pr6ipdzw/R
-         KeR+/bi1Ad0GdqZACLDAK05S2jh5V5SGwlaF+1NkMo/styfT2Ue0Cu8HhHnQ2wuKSDvz
-         TJJ/Hme0a6SEML2vHO6E6INxNIqzh5d3mdWszIbnAU97c+J6+7Tfa2g/i6PhpQBhFwf3
-         Y9+w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796986125; x=1797590925;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9NUQHp1pdeqKjyNyNQg1AV1hms8kFO/qd+8W2SvAYj4=;
-        b=JbHBA2bnbTBV7Ah56c26YmO0MfxK++V2lEM56BZQTzAbBYeLNT660SStOrtYK5PpeL
-         +24F9ZkjGly+l8T5wiQhNWYsiGjgx7yVylzUgyhTsHopZWrt9cnpnwA0GYrc0fgg1VAZ
-         vu21hkpY+xp4LKT9OpD0HUJ1cfCDsdZN/uSpZyTf+077JYpFZDlhB2ePGDzgrUw69cjj
-         wIDKzBhUdDVpbn3eNxZe/i9cCBYJQj7S7ld2Q6BQ50Xb84QNqtlzqgfw0ZJEZQds0L6p
-         97xBoMayo/Sx52H5Tx2grJGku6d/ih2/sH6AjIsdn/ibwSoUqNTiEz0GX3r92EEkzLxa
-         XkNQ==
-X-Gm-Message-State: AB4q+uHG9hz9mjs8A/ulvgoNKqmou5TsxzEIrGgFv5xkRb0fHDnUZCXU
-	v6Et2kQFgEAYZs/q467YamTVixTIbq3OSu8E+RrCMwSG5ZiQqN0whJOKbqiiHc7r76c8AvccTxT
-	eLEedlgRQK1UADx4bIO4eniUE60azCHQ3+45/U8lZp5xEYPL+5BYejQcyDEBfQz9Pj2b9
-X-Gm-Gg: AZFdTZfUGwd5p7SIgLL1hgepSBjqezqd+KZkNiJKOPPCaBVK52qjrXly2hrPFQM4p5t
-	BDOWcSpxjt8AMaVcIOQrYcGrSggUQ5xhukkn1Kp0Mhp4AAdHFPEj1ESuFZcoxrJx9/Ec53GvWyg
-	xOgOVP6G9RBvEKeKNpPvEpc/P47EC6YDcNjkEgQou5Tc54gIJLhxCzevSgNkDKDbzde3o2EtETV
-	+HnGTdszzbImr2cgINhrNwxYDNhVObbKEx6UgCd7vxUy6m0Z/zWan6GG6cSd9d4H4RdvkBPSyNq
-	BlRqvdweq+Z5SiVijyp10mziYzDFLD6IBbeXtwEqufeVhlvhqXvm8CILF2AuIOKTKhtcQs/vR+w
-	X+4NF25b35z5QOa40clBF9brVwNwMxVeHWwEM4ifmo20x6bQI18CxjyLviTqjYTU8X9PsX4M=
-X-Received: by 2002:a05:6214:c8f:b0:921:de0b:11b1 with SMTP id 6a1803df08f44-923e447ff5bmr42989606d6.0.1796986124644;
-        Fri, 11 Dec 2026 02:48:44 -0800 (PST)
-X-Received: by 2002:a05:6214:c8f:b0:921:de0b:11b1 with SMTP id 6a1803df08f44-923e447ff5bmr42989086d6.0.1796986123987;
-        Fri, 11 Dec 2026 02:48:43 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d094ff44sm69342666b.26.2026.12.11.02.48.42
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 02:48:43 -0800 (PST)
-Message-ID: <5cac92e2-0367-4fba-a0bc-befbf5cd5351@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 11:48:41 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 6E6471F0092B;
+	Fri, 11 Dec 2026 10:52:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796986342;
+	bh=qTLKof5ukp5xWwF3gmw3mATtVI7fKl698AMlMbTOBCQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=dzW/gxD+GueMypjzqVm5E3SDSda1htAYpx5Xb3OzbC9vCtDvrju5WnLgtT30R1een
+	 0r4w6wlP+2JIEwtoFWqv5ye9wWE3AfxEhwJINA0NYCE3K6RIzN/+uJhGNKCGrEB8/6
+	 FWPKxk2ddjP+lPd37QB9ZPWlIup3CByKkv4MkAhCHGK5ff8YvaEVT4+LWOuBRSb2xo
+	 fYHt6QHE0RrpBcPm35gfEzMKvx5M42XE6sTzvsKR30IBDhgPcI/Ut3Gq/qmbDgqmI1
+	 OKZ8i9J9+rZlBSLnuvz599hSmrvbV9teTo2rjZ8y5sZofwR2GgOikbeTx/jdfjSP2W
+	 N9qnFHNDVk/SA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C0B5352785;
+	Fri, 11 Dec 2026 10:52:20 +0000 (UTC)
+From: Phani Sahasra Akkinepally via B4 Relay <devnull+phani.akkinepally.oss.qualcomm.com@kernel.org>
+Date: Fri, 11 Dec 2026 16:22:15 +0530
+Subject: [PATCH] arm64: dts: qcom: add TSC2004 touchscreen support to DLC
+ panel
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -113,62 +83,137 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] Revert "arm64: dts: qcom: sdm845-lg-judyln: Add display
- panel"
-To: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org
-References: <20261209-missing-panel-bindings-v1-1-ee56225bb186@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261209-missing-panel-bindings-v1-1-ee56225bb186@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-rtp_touch_enablement-v1-1-4359f3e4dace@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAN7VG2sC/z2PXW7DIBCEr2LxXEuwGDC5ShRFy7KuqeqfAq4qR
+ bl7SVL1bUaab0ZzE4Vz4iJO3U1k/k4lbWsz6q0TNOP6zn2KzQuQYBVI3ee6X+t20HzlFcMnL7z
+ WXtthiNHwqCKKhu6Zp/TzrD1fXr4c4YOpPrr+Epm/jrZXXzGxY6W5rZ06NMzambZmkKQ0Q1Ngn
+ Q4e4kRkPRqtOQ7Pnn9qNACWg57AQGBnxxHRklNkvAfpnXXtgvT2QQUs3NO2LKm2r6hglHECJi8
+ u9/svZS8miBQBAAA=
+X-Change-ID: 20261203-rtp_touch_enablement-3644dd5e81da
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ Phani Sahasra Akkinepally <phani.akkinepally@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796986339; l=3349;
+ i=phani.akkinepally@oss.qualcomm.com; s=20261202;
+ h=from:subject:message-id;
+ bh=UkXcTPXqpqeGAiLI8tMmVeoYlTvAO0psRkMNFVU1TL0=;
+ b=rydmDjTvrEj49x2M/ycLoZsMJ6FvUjddsXB0oHuT7QNpwxPrn44HUjGsu+mJhXMV1TNeomGlH
+ zJ6gUrYG6mFDItc27XK7nBWaQNc0N9gvqXW2eDtF2ReE4UF4y6vwrFc
+X-Developer-Key: i=phani.akkinepally@oss.qualcomm.com; a=ed25519;
+ pk=ZNfsDUHyB35yu5HJTup3icAw/w6E35mX/pzvYLE/47I=
+X-Endpoint-Received: by B4 Relay for
+ phani.akkinepally@oss.qualcomm.com/20261202 with auth_id=1719
+X-Original-From: Phani Sahasra Akkinepally <phani.akkinepally@oss.qualcomm.com>
+Reply-To: phani.akkinepally@oss.qualcomm.com
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: Copd6ClWwNFYl0EWoW7JT7QfHc54iXpY
-X-Authority-Analysis: v=2.4 cv=RYUFmFtv c=1 sm=1 tr=0 ts=6b1bd50d cx=c_pps
- a=oc9J++0uMp73DTRD5QyR2A==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=9TGfQBrFM4mJAvriqLkA:9 a=QEXdDO2ut3YA:10
- a=iYH6xdkBrDN1Jqds4HTS:22
-X-Proofpoint-ORIG-GUID: Copd6ClWwNFYl0EWoW7JT7QfHc54iXpY
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0MiBTYWx0ZWRfX5NqsCrlq3Slx
- a1UqlNYdgpTkra88KoueQs95emOg3pprzg1SpCFsA6qksOtNXk0YXhFGskcMFT1pC+18lpWZKFh
- ihRbqPJf4+4yu/dsYNNipmBAMlD/mKMEHCvlpP+nP/pxlKJm2agC2BFiry2seNoUO7D6w9+WbXK
- rKTp9ep5VVFJatyouO5Hr+EhjVF2RVnn0SX99AhQeodnMnynuJF7PWfXXrcwILdRDEm6CBwl4R5
- Wjn6qHVg6xrrP6Xohs+T6gGSyslrwc9hyd6QO9tuqPy5ai6smfD2nsEpCPxtNhl8InWduo6FiAE
- NKVkjC2p+Zgp7HoRQKobzlEOESc+JKE3fH80/PJEGoX61aGLmccVlQHhg76ZqJ0W5ZoDYsPfOM4
- h3WGSblbPBernVnwhWueF9I7Db4jr5iqNMce80Kf5hkc1c18m/FuAdkCrxR17JehC/N8uOFoZqU
- dl6MASidGC7ndSdBLWg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0MiBTYWx0ZWRfX0j9J6mqq6zaq
- ihjjG9R/TUmXObqLHOQSWs7m3o8FHfYSpnpyK0FBTgrR2FGTweDsBb8K+Jx/iyptluMdSHIEIeP
- jckhGPwOGUMeLmFCiOvnlD51LGIU8fU=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 lowpriorityscore=0 malwarescore=0 bulkscore=0 clxscore=1015
- impostorscore=0 adultscore=0 suspectscore=0 priorityscore=1501 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110042
 
-On 12/9/26 7:38 PM, Bjorn Andersson wrote:
-> Commit 'c6c66aa3ef33 ("arm64: dts: qcom: sdm845-lg-judyln: Add display
-> panel")' enabled the display subsystem and declared a panel for the LG
-> G7 ThinQ. But DeviceTree binding and driver never made it in, so this
-> commit has been a source of validation warnings, while not providing any
-> display.
-> 
-> This reverts commit c6c66aa3ef33dc3076c6dac64003b29bd9515b58.
-> 
-> Signed-off-by: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
-> ---
+From: Phani Sahasra Akkinepally <phani.akkinepally@oss.qualcomm.com>
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Add the TI TSC2004 resistive touch controller support on the DLC
+panel overlay so touch comes up together with the display.
+It sits on i2c4 at 0x48, with its interrupt and reset on the
+TLMM and a fixed 3.3V regulator for its I/O supply.
 
-Konrad
+The touchscreen min/size limits and the Y inversion are taken from
+calibration of the DLC panel's resistive touch surface.
+
+Signed-off-by: Phani Sahasra Akkinepally <phani.akkinepally@oss.qualcomm.com>
+---
+Add the TI TSC2004 resistive touch controller to the DLC panel overlay,
+so the panel's touch surface is brought up together with its display.
+The controller is on i2c4 at 0x48, with its interrupt and reset on the
+TLMM and a dedicated fixed 3.3V regulator for its I/O supply.
+
+The touchscreen min/size limits and the Y inversion come from
+calibration of the DLC panel's resistive touch surface; they are parsed
+by the tsc200x driver at runtime via touchscreen_parse_properties().
+
+This overlay applies on top of the DLC0697 panel overlay, which is
+listed as a prerequisite below.
+
+Validated on sc7280.
+---
+ .../boot/dts/qcom/shikra-iqs-evk-dlc-panel.dtso    | 40 ++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/qcom/shikra-iqs-evk-dlc-panel.dtso b/arch/arm64/boot/dts/qcom/shikra-iqs-evk-dlc-panel.dtso
+index 2542abe59d34..c254af0f4e7e 100644
+--- a/arch/arm64/boot/dts/qcom/shikra-iqs-evk-dlc-panel.dtso
++++ b/arch/arm64/boot/dts/qcom/shikra-iqs-evk-dlc-panel.dtso
+@@ -7,6 +7,7 @@
+ /plugin/;
+ 
+ #include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/interrupt-controller/irq.h>
+ 
+ &{/} {
+ 	model = "Qualcomm Technologies, Inc. Shikra IQS EVK DLC Panel";
+@@ -16,6 +17,19 @@ backlight: backlight {
+ 		gpios = <&pm8150_gpios 1 GPIO_ACTIVE_HIGH>;
+ 		default-on;
+ 	};
++
++	touch_panel_extavdd: regulator-touch-panel-extavdd {
++		compatible = "regulator-fixed";
++		regulator-name = "touch_panel_extavdd";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		regulator-enable-ramp-delay = <233>;
++		gpio = <&tlmm 63 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
++		regulator-boot-on;
++		pinctrl-names = "default";
++		pinctrl-0 = <&touch_panel_extavdd_default>;
++	};
+ };
+ 
+ &hdmi_bridge {
+@@ -75,4 +89,30 @@ panel_te_pin: panel-te-pin-state {
+ 		drive-strength = <2>;
+ 		bias-pull-down;
+ 	};
++
++	touch_panel_extavdd_default: touch-panel-extavdd-default-state {
++		pins = "gpio63";
++		function = "gpio";
++		drive-strength = <8>;
++		bias-disable;
++		output-high;
++	};
++};
++
++&i2c4 {
++	status = "okay";
++
++	touch: touchscreen@48 {
++		compatible = "ti,tsc2004";
++		reg = <0x48>;
++		interrupts-extended = <&tlmm 85 IRQ_TYPE_EDGE_FALLING>;
++		reset-gpios = <&tlmm 76 GPIO_ACTIVE_LOW>;
++		vio-supply = <&touch_panel_extavdd>;
++		ti,esd-recovery-timeout-ms = <1000>;
++		touchscreen-min-x = <263>;
++		touchscreen-size-x = <3724>;
++		touchscreen-min-y = <124>;
++		touchscreen-size-y = <3917>;
++		touchscreen-inverted-y;
++	};
+ };
+
+---
+base-commit: 1a1280df2ec93881cd639ca7b0f60af8773b3aab
+change-id: 20261203-rtp_touch_enablement-3644dd5e81da
+prerequisite-patch-id: a5ee3752035ac00542032673b92dfcc69a533ed4
+prerequisite-patch-id: 85226eb3f252be7688aa6c71c599209767026096
+
+Best regards,
+--  
+Phani Sahasra Akkinepally <phani.akkinepally@oss.qualcomm.com>
+
+
