@@ -1,54 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.128
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796994732;
-	b=Nsn2jS3T9IPijygfGI9j614cbTzndGYIFX9OEYdrlBJZ1S9/+HcDNK08dzcIiMevo1x/
-	 etpXo72oDrmR9o1DFX05xMkPc02/2RKJyOT9pXgfIHD6yEm3iXrCHn4SD5sYHlz+g0yrV
-	 zRo+pK1EEm4VXT4KqmLiWembHyjy9ntb9KQP3TMHy3QgJiTIaTCfugDrlEpDvkz/PpS3S
-	 9j3Kzq+Xe4iF9GBCbi403IEqD1rHgXyAKeTa7Ucz7D/6qu0SMqwIWR6m3kQwmv2c50Hyr
-	 MrN0jPzAnynJhOPddNSVdHG/RpUIWMSHLmkpd87NVJpDVfFUIrxCwDZ4JyJV7H+k1Lg==
+	t=1796995237;
+	b=4Le3Xan8wtqh0yV+B51e1dQ08RQIllQmXlSuMkiJi+n+8MrqF/Z+T9+7WCGaRHH12Tri
+	 Hvs7vFMwaJ5F3HZ22tStlqqRvINpcS/w1PXJiTZJlOyKoSVZ3tVEJUgD3nnzXQrjHOc/C
+	 aM65pjLHDG178VzZcHQWCVrEzooKxDgQs2AHym+z4VBdOzGld0/l/d+TyMFJCvqUlOST6
+	 2FU9B71qGlAUJ08QvwMx6ECMEPPORvZ5Hk+OuRnyhoE1aD8lGnBIutNy6Owgt3IHbsvsk
+	 wb8nZ2LwQcM3qW6S9SE8EB+JaEBVVF0XpuARP33F4Hbemwf9uTRPFEaqmlqVAVoC6Vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994732;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=zwcfh2xI71ARF+lMsPUUIW5mM1FzN3wc2kmp+FvMiHk=;
-	b=j3JeVlpBl5+3FiRPsQ5/uVgJFGmZXtJn3SvZUPbnGHv+N9VT+O3zC3PzsCQTvlTY0Si4
-	 q2ZNOLrZmP+uNOhCnlSILfwiwq8hT7KyH1PuyCRRM8d1uOqApWjxq3eBvZhbByZ96SLjn
-	 yOi4xokxSb/Wj6cBhcQQ79xQQKK0cVOi7YmXSFQnbkZYelxGm7w5L9fGKABFc9cx2rlT0
-	 3maJLCQqUx62SbUpXuCkALm2YpTdqgjl/jdwNXM2cP2cXrSx1jBmz2ELbjm6AUoVhfI7M
-	 CtS21KLuxMt3M653pVl78SkrbeC1uDOFzSJq3XyLIeudcMYpbbUpI7zEIOcql4yII8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796995237;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:Message-ID:Date:MIME-Version:User-Agent:
+	 Reply-To:Subject:To:Cc:References:From:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=BKQtKhDLYEYprX5CIO4rr8t/cSMTunTLIaIDLJhK8tk=;
+	b=bCCt0ZoyujqUYgYLtYVWMrqZ7AJGSTHIDfAkT3Sz7zQPT1UnmZ8FiNCPvZJpTFn8yG0C
+	 bzN91Ly0vA99bvKJB1lUZzsohHKO12XomjJsdnJvBrZWYzPNSJ/GkmFt6swxQxQ6687F2
+	 zbuxv9aF1LdFYU09CBx5HZpsvxs3HB/mg3hPt8ejSEH55Lkj0tQ2eQtaARt6N7JajD3rm
+	 9owvFBPuiawJfdtazmec67Hyp+K2/Nmm9E4jmYRXloeH42NBAIX1Izsm24Hd65xS720SH
+	 OcowYHQtbTcfDKOsc0WqlZ7kG8Et+HYsb72TLp+u+dCimzH0BmHGAQ3Y8a6alqIfq2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZAbaZH9Y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=radxa.com;
+	spf=pass smtp.mailfrom=radxa.com;
+	arc=none smtp.remote-ip=54.254.200.128
+Received: from smtpbgsg2.qq.com (smtpbgsg2.qq.com [54.254.200.128])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F6F4606A686
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 13:12:12 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZAbaZH9Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BE161F00A15
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 13:12:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796994732;
-	bh=zwcfh2xI71ARF+lMsPUUIW5mM1FzN3wc2kmp+FvMiHk=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ZAbaZH9YxxZrsEtzbo43iCm15I7oCKzigbezdRu8mTiaZIhypCTc4Ol0iRS79AMfU
-	 Kk09RQyGOtQRStoi3LB6zcWnCYXG0vFzc9mHKsi/XxJyJI87XgryxHBZFfcKiLvbM8
-	 P3GrP8MQsIaBxzSb8vEuxypZTrtW4fIrVBchKFze58ps7XJTr2Bw/UVBYwJRTU0bdA
-	 ZVzOwQ17AncVrQzD63ozn4Yh+qF2EzSKUunfWaViCCW83655sGDLxxX/Rhh9LY+QVp
-	 kHIpd/+JFt4MMrXbCz2t+8FYY8nzrGqeNlpE7vn2bcX3h893BMAVbfKdoQv4S43N0e
-	 4DtFb0AoPg7Aw==
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c3974c774fso577037e87.3
-        for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 05:12:12 -0800 (PST)
-X-Gm-Message-State: AB4q+uEqYBRkrL02+Bg/+YC/9nzy70VotqK81QJjzae9gQgMOvEN4evd
-	PXA31b+SyREABZnPghkdMv94ZploApMePNq9VfPNlmrIqcq4A0Bvwyo6SyAPcADURqJnkMZuKjT
-	tTk2hlbU9SHMrvEixXVSD8AU7c2ovYAE=
-X-Received: by 2002:a05:6512:128e:b0:5c3:99ae:a5b5 with SMTP id
- 2adb3069b0e04-5c5054e5f91mr710456e87.17.1796994731017; Fri, 11 Dec 2026
- 05:12:11 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5A42606A31A;
+	Fri, 11 Dec 2026 13:20:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5A42606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
+X-QQ-mid: zesmtpgz1t1796995178t1f4f19d2
+X-QQ-Originating-IP: rVN7jcz7847MdRJoRV6qOrQ0KltKxP17sGFXpvMaHYU=
+Received: from [127.0.0.1] ( [180.159.160.209])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Fri, 11 Dec 2026 21:19:36 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 8593468524196282205
+Message-ID: <06AD715873C87458+d3f31f99-4a6e-44c3-81ef-9dda3e523b97@radxa.com>
+Date: Fri, 11 Dec 2026 21:19:35 +0800
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -58,31 +50,89 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211105714.51568-1-bartosz.golaszewski@oss.qualcomm.com>
-In-Reply-To: <20261211105714.51568-1-bartosz.golaszewski@oss.qualcomm.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Fri, 11 Dec 2026 14:11:59 +0100
-X-Gmail-Original-Message-ID: <CAD++jLnOacWdk516-Fa2bYOmsoXp+OjrL96ddNsftVfb=XN9NQ@mail.gmail.com>
-X-Gm-Features: Aa3M54o_f-5I4XDXh62vh_t2eQIjydhwHHpAJNKWnMrhof9bg4-p5PwZgkI1ZiE
-Message-ID: <CAD++jLnOacWdk516-Fa2bYOmsoXp+OjrL96ddNsftVfb=XN9NQ@mail.gmail.com>
-Subject: Re: [GIT PULL] Qualcomm pin control updates for v7.5-rc1
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, brgl@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Reply-To: sophon@radxa.com
+Subject: Re: [PATCH] PCI: Avoid bridge D3 on Qualcomm SC8280XP
+To: Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
+ Alex Robinson <alex@ironrobin.net>, Bjorn Helgaas <bhelgaas@google.com>,
+ linux-pci@vger.kernel.org
+Cc: Steev Klimaszewski <threeway@gmail.com>,
+ Manivannan Sadhasivam <mani@kernel.org>, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261208213516.3216-1-alex@ironrobin.net>
+ <20261208213516.3216-2-alex@ironrobin.net>
+ <4CC29CA25B115432+4dffed77-f546-45e1-b801-ec44dd1ceb27@radxa.com>
+ <2b5f95dc-2a58-416e-9e8f-492f36699cd6@oldschoolsolutions.biz>
+ <065E07ECC0CCDED5+d5de9df7-e6e3-43fa-9db4-aade09096e22@radxa.com>
+ <223af000-d87f-439a-8db6-4341a6e2b4a8@oldschoolsolutions.biz>
+From: Xilin Wu <sophon@radxa.com>
+Organization: Radxa Computer (Shenzhen) Co., Ltd
+In-Reply-To: <223af000-d87f-439a-8db6-4341a6e2b4a8@oldschoolsolutions.biz>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: OHihwGGO5mNaFzd9MeiJqQNOrxJ6ZzqWJCkeZ4x0sEgzBJyv5Jb/DGUt
+	DpcXC6recyk1foLMNyfPNKBwbwTh6JKV91xsEjK0vKHFRFUGwm3/PQysrRGBUXRxjJC80mi
+	Sjmfpv2KS+4bhyAkgMCmoTq23XoKI/NHyZj17yS0zLw0sx8QVAdlX4p0JxeNhr1OS7AyGnA
+	LrqRo0YwcUa6aMzrWFdKW65l1ah2trrBrCp/i/NoCPb/aJTZvPh+1Q7icueskoH696H815y
+	7nAjZvayFhd4MCyfm3AJG0LYNI0/uzOsK9GvRMdpKZw7oK5BNwZKjXZA4bei/nsfPX3cxOJ
+	mJ/fvTe6aqIGosV0mLHdesuK8/Mqcq5rU2+MER6ibURnlL0NBwR8IbiknFLnB0TvXyqU8PA
+	xVniGPB8v0QQ/9PLpBdXqOReFLPqzhhR9GiGatP9SsODFPewmN3M1zv2udv+6E2o0hZT7iq
+	n/aOAcidFsPdnzASaFdzIRthRub+aI62EzARFTUoRWssf1jXMNgdHnrj4tVWYMKmGjzx2MX
+	a17apm2inVxPlE5Fig8tD0wcSVg4B5KMTK9DxCmtMyYDisa8KmmAK7RrECtBv2ZCJJ2MBMe
+	cvkUvrsiGkn0yFq1S8D5aiJnlWnNXnrNT0O/8v6b9FXmxDG6Ydl5AJzaKw7z3YjgVDajKpu
+	EoUYCQ9ev2gmKZDGtIeBOIVFBG/FrW9Y3TZ2NISJyZlYvaTM87krNyXKaObaZu2/LUR+0DE
+	2EpwZ/ik8OYZBJ3xzsEIkefZ1697XlgC4k9Wm0vRyAdu9vYGEaE5jaOObcl1//S3TXdHSwn
+	LSRjUR5xpFCVH8Su5DfhHTmv5tYJcdSc6M25Ui/7Z0cmnbMqGiLmPe348h675otj6gQ1sCi
+	fMJHlRs/BoOkowsl4UGAdK6Hf030/T2MmCIdIY/NECysdQURL38FwoAjZiBW13czh2IO1N4
+	4iI/vDptZ/KXJlUQ90hJJ4jKi1lxOh1C1lhwpqdUkgEmeXvqjlCl7146qYstLUQ0xdFpGuY
+	+WLL5UXaB6xJZmm3Iu1P1qe1MakoGtFjqz5n9qXg==
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+X-QQ-RECHKSPAM: 0
 
-On Fri, Dec 11, 2026 at 11:57=E2=80=AFAM Bartosz Golaszewski
-<bartosz.golaszewski@oss.qualcomm.com> wrote:
+On 12/11/2026 7:49 PM, Jens Glathe wrote:
+> Hi Xilin,
+> 
+> On 12/9/26 16:45, Xilin Wu wrote:
+>> I took a quick look at your tree, and I think some patches are 
+>> incorrect. Could you try my tree here with minimal addtional patches 
+>> if possible?
+>>
+>> https://github.com/strongtz/linux-radxa-qcom/commits/sleep/cxsd-7.3.6/
+>>
+> 
+> thanks for looking into this. Since you're working from the
+> documentation, I'd prefer your approach over a platform quirk.
+> 
+> I tested it on the ThinkPad X13s (7.3.8 base), with Clover's
+> quirk reverted and these on top:
+> 
+>    PCI: host-common: Fix early bus-walk exit in d3cold_possible()
+>    PCI: qcom: Skip ASPM enablement walk on resume
+>    PCI: host-common: Ignore bridges when looking for wakeup devices
+>    PCI: qcom: Resume the controllers asynchronously
+>    interconnect: qcom: sc8280xp: Keep CN1 and PCI0 alive in the wake set
+> 
+> The Root Ports enter D3hot, all three hosts take the D3cold path
+> in suspend_noirq, and the links retrain on resume. I also ran a
+> 10 h s2idle test with the PCIe GDSCs allowed to power off
+> (PWRSTS_OFF_ON) and saw no crash, abort, or reset (resume in
+> ~2.5 s). So on the X13s, the bridge-D3 quirk isn't needed with
+> this stack.
+> 
+> Two notes: 1c00000 still logs "Timeout waiting for L2 entry" on the
+> way down (unrelated to the quirk), and the X13s still does not
+> enter AOSD/CXSD yet even with the PCIe GDSCs powering off and all
+> APPS sleep votes clean.
 
-> Here's my PR with updates for Qualcomm pin control drivers for the v7.5
-> cycle. While it's pretty big, there's nothing scary in here: three new TL=
-MM
-> drivers for new platforms and lots of smaller updates to existing drivers=
-.
+If you mean this patch [1], it breaks AOSD here by causing the board to 
+reset every time it tries to resume. The power usage during suspend is 
+exactly the same with or without that patch.
 
-Thanks Bartosz duly pulled in, lots of action in the Qualcomm drivers this
-cycle, and it's all lining up really nicely.
+[1] 
+https://lore.kernel.org/r/20261206-sc8280xp_gdsc_allow_poff-v1-1-4ffa9a8a9e7d@oldschoolsolutions.biz
 
-Yours,
-Linus Walleij
+-- 
+Best regards,
+Xilin Wu <sophon@radxa.com>
