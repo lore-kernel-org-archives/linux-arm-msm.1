@@ -1,111 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796987166;
-	b=wlVDdSJSNjp9OdM/SN25uY1HpCg01s+occgrVCCKJ+yx2snlSV0hXNpVU67CelB/UfJY
-	 Y4Jua/11ENC2zIl0fm2tKZZ9I32N1YIxeM8P/0wpjDS7txcrV1s8+eLNkOaZ5JgWnX1tG
-	 NsJTCkCxNjQdam7yK1WjmfQ3IQTT5JjRJ0wSHdNn2YB83rJs+i+t3StMZcRxX1Z1P80lg
-	 k20IlzYIPtFmYADCRMZGwzs/i1APznsdAj4U6A3Mw5IwgqVgtSGcbB1r9hNig/gHGVdYI
-	 yGAJG+mKyfoNjVA81D6Lwuhg6nirl1jvcMd6FPOzn7NX6SteU57deLRmaUQctf3QjEQ==
+	t=1796987296;
+	b=eQUjsY7dWjbRVsrGGI/Jb5Ts0YkAgWu6g7cQNCpqkaCyOz3aHK2/pxHvuzH11ep6Qpap
+	 ys79glYMw6Wh7/Hr8urIty3ef4Pcr4KliwmtOr/651nCCe8SDXGyT/5rF+LZEdN8ke8t6
+	 w6BJT28IDbqKZkD043rkCBF6VrGybHaqxPm4tisC9Tf8+rBR5KPdLBDPx6Cbq/G3g1Sv+
+	 YIgL71F/BCgCJXTpsac4quPN8yJ/wY6dGYgwg/0tJqcYlpMwvPTLkeYNlsN8Eohgf5Zub
+	 5KlHvk7pxhB2N+7kZS93Wo0vvKETdFa0m1PVkGbRCz8ryW6gSV8r0seBbqSlVqYgVJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796987166;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796987296;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
 	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
 	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=WS2gq5dxSh+Tk1I655G1h3na4sqHgujpEXqWe8/87rc=;
-	b=FbuDpXO/LnELG0jan7X8zzIpu0XByqkhxxWFrf4g7hjaZK+dcIO7VTPYV9eJXoXzPa0a
-	 wBFFhBW7fERVyLKKuxWaZbToEYVyuurN6v9YJ+07Z1nQ+PlOTJwIQ1OcIyysNwqlyiON4
-	 1kAbGYUCZFhRMgcGRq3K5sD5APn5nj9s617omTw+OuNcaD/txJDXQkJbjdeFmKBoxR+T2
-	 VSW5PJMeB3D4BPDLbfy57Ofkx3UMrNgs9KYjp4nFoA72T1v8gglwIrN8XXJyKhX55Rowq
-	 toHaMud1FP1YLSRecqOlJ/JqXTcPbyjnRKqHIRyVu0A9cNg0tfBdr5LdUMDCFpK7i+Q==
+	bh=bCWyK1UrR117+KYRvsoO7k8VvNLah/df+KxZvY07o30=;
+	b=2OMgvOY0h7TibGnp1+51OSam5HZk5H5VpdBs7eN0LZm5VM4hTCttX6L3ByQuErN63kzl
+	 w71d95kxnuFBtOc0mHGcnTUbfFXx9vDrzziPUgekqbUOLF5TwSx+7pHJN3zvRkQ5NVIRe
+	 wENOO95tvypR9aZVDUxVXclZFY+5SJvCmkAAUJgj5OXaOWhOiyu7ZpKlA4HnGJiO+Bpyw
+	 eeqpfZGPdPXszl2J77/3rDxgCuILcH9yo5c8yPBrsLnFEI3Y1pWSrkyjQPvvhYj0M5yC4
+	 gsKFv0MR8aaTXjxGnNCtDUAAp/NYm7hqCYfTVzTvRS/JD8Li2+d7zjTyRwaKQhHCKVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CZPVUaq4;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AaHva3RE;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=R1TBHSM+;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=btWWiK3B;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D486B606A327
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 11:06:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D486B606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D4C7606A325
+	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 11:08:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D4C7606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CZPVUaq4;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AaHva3RE
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pGdD1484056
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 11:06:04 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=R1TBHSM+;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=btWWiK3B
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pXj62019627
+	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 11:08:14 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	WS2gq5dxSh+Tk1I655G1h3na4sqHgujpEXqWe8/87rc=; b=CZPVUaq4Z8ll13yW
-	A9hSEx3NZ27194AokziP4viNM2ACZGPfBpXXnZ0peY8oRu1PhJmRjdXmWFALCy5s
-	w69TEJn2sS4OZkctpEkXLMXv8FN5jEenvaRviiP3iGqhoT7HOFVp07fPx0C8ykZc
-	wCw6Yszs+r8Zgkt79i624IfBA6fNHDnRjhyYK+PgHd6KORuUmYndhzS8SoCRX0uW
-	WnAWkb9KGgYJejt14HHBv3mp3DKjbLDH509E7T7NzggsB+vQWa9Ne6WTruZhboo9
-	Iw4M112Kdp8TzrGkDpNwPpTKxHMGkmtqhHZH4Ui/zstTZdc/RVqw3NB8WyFSNBHd
-	rpBRsA==
-Received: from mail-ua1-f71.google.com (mail-ua1-f71.google.com [209.85.222.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbukh0ec-1
+	bCWyK1UrR117+KYRvsoO7k8VvNLah/df+KxZvY07o30=; b=R1TBHSM+M0lW0AAT
+	W2XEc1GfT/CuCcbdsheODAjHAKss/Nl6ORA/z68llIKSzNxhZ2NExJSlLCpYbIto
+	nqxFH68NVMoL+0Lu7j2GugqR3m4acgXgFk97e+tFYzoWlYEG5KCFakOUmIR4zTsq
+	A/L1Tui1S3ZeCApDQtcL/i24KACC0ZKmlER4yf2DVwujtA7CzeQmH4+t6dbvcAE2
+	LOcWk4Lk1UrEUigajs22rat24HxFZPPiqUGFt8SfeUa3uGYmmIkb38CKXVB4ZhNz
+	awSkZH+aWE7tYMiup8/z/RdB2aYG6+7f4QM82mPSU6dnklNNynF7ejMT6dnN2ROq
+	+6mmyg==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg2h1u221-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 11:06:04 +0000 (GMT)
-Received: by mail-ua1-f71.google.com with SMTP id a1e0cc1a2514c-9a12d30cb65so11659241.3
-        for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 03:06:04 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 11:08:14 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b5c5797c3eso739798a91.1
+        for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 03:08:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796987164; x=1797591964; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796987293; x=1797592093; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=WS2gq5dxSh+Tk1I655G1h3na4sqHgujpEXqWe8/87rc=;
-        b=AaHva3REyfAG9NkxCdh2Zz70a0zzUufcEByJetTfzhgmFpKSL/j6wNYRmkKC93hCbM
-         1ZC2h7TZM3rChGSGxfwlBfYw7BGEXIPHM9AuOrAokx4rpRS/GeVe+T6Y/XArNi3hiDdJ
-         eVYqW1Yik4i2wYegqT/5M2BppZz3WQQqmXqB4HPlwwdSq8XMl60uCMHjLHSsvRDqMDTg
-         QrxRcQf+pSf5Lch0J70wN567PNYlOo3elUIZ9HCsDF3UBCBywoRBEtmcp12Fi3pZs+Wm
-         w4qwg73d0H4JD3tJ0bugcfViCIOBV+QeJJTU6FeTVCfbUI3KGXVHLypnoHXgeWhTOjR+
-         9kig==
+        bh=bCWyK1UrR117+KYRvsoO7k8VvNLah/df+KxZvY07o30=;
+        b=btWWiK3BuE+Nm/CcFHuc/irgMmBIXxQOuuzxnw7Xx0SV/CEz5FzI3MUDwrkw/M3Ebv
+         MN/JhLdBDr4Bnl2/5J9xiLznqSXxf5FUtMOSH/t1QA1fZG5mZQuqvJvs1+Ve1FLPeymU
+         WFJcGFVg6FwQgbWwmtpxuQkagFYxxWnLAH1y0Uim294zWbcXUNmFsnnqFKIlj/zLQj5I
+         PW1zqTNmZzaE+9G7uTY7NLrQ7fHJ26cUo2tK/vF4Ado8Sec7JYnsQr2JMx8PEGp+p75U
+         vQALzFj7aIUZDZcKlENAwErtirI1Kdu+fKmgtCT8VsKuLcee/jruqnOKjVT9ny1nTLu/
+         AIKQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796987164; x=1797591964;
+        d=1e100.net; s=20260707; t=1796987293; x=1797592093;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WS2gq5dxSh+Tk1I655G1h3na4sqHgujpEXqWe8/87rc=;
-        b=psTMUq5oab0sErrRRhohfwLXSGI6QCzOYRGilzAtkuJxoK3PYGT6sRR1DQl684WTXC
-         Qzxd08MEn6Zm1yyRu2QR5eJ5JAEKHF6Q8L7+px/11l+NHeacQ2ON3d6NNdH1xiDWqygd
-         bLaPO3lhJwoEDyR1Of0oMnHmpitfGtb2B3d2kZOzOClOxsHEZx9JcsFLrqYA3CJvcAf6
-         klkJucn3JZ9vncnybApA0P7vBK3M4F+xYWk4IYK9Et+yNz5tdBeKodyP7/L9qL25Jbn/
-         /cFIsPQiahY7TqQHzOU+/oU84sI4ft9iYcFSPiQ6O1PtHVweurjixantrb/xV+tjXYsg
-         om6Q==
-X-Forwarded-Encrypted: i=1; AL+hErEG42pstVgyT1QDQWwxkBN5kb97vRy2qLSTOyvmM5DjUFfBja87cp/2gJaWAsrIPXnJiyt/5nNAbLrdyaOl@vger.kernel.org
-X-Gm-Message-State: AB4q+uFTr3xruqyGaFX1VL1k8ezJP4HtABFCZ9FDpHCHqAaRGP38iIvm
-	u8wRVbroYQLGgD0tyo4Ks8+heu2Ap8HuynsmqWqLl7y3TTFfrjvPOekUXd1H9As4EGCIetB7B23
-	asjOSXLPlTLaix4i7lliKsLb92yMMyv7cdCs+BaUpHjdSnI+gDYtvar42QBU5L9yBL1vq
-X-Gm-Gg: AZFdTZeM8XRLTDxHG64Vr5cHCaitJLPWwAB3PUBYWbVFuNWhnCpWWxsmb/qmaU8X1YN
-	yLEIGmRWFukPce+XgE9LpVGHlIrNM4ygk686C+GtL3QJ6CAZ/vKwDj52NERspORNkZPZz6TNKy7
-	iMz+He7ijABInz3C3WJeq3jFajh9RXVSzeWgEDEOQlQbhnSfDXwDKcdM8gcHZTqkqMEf+t5Cy9s
-	uGtQdVXQ8ov0JtFoz8r5fY9MMH+P71tS531HTmFZrFCQZ5eQcak7RgCsHh9vDRpFNTQTP1T6Bye
-	E36xlMCrVDYhuyv9YrOOoXkDOWbzzkHUvhbgmttp5AX2ys/Zh4jbKbBkgKQs34F3glfRoJ74UlP
-	moGL3+X97f3Sc1mmndASHa+SEUsH79pFUHan+C0fyfDHlW3UW38GkXCuNMCmeLsE0pEDE7bE=
-X-Received: by 2002:a05:6123:5c5:20b0:5f0:394c:1d59 with SMTP id 71dfb90a1353d-5f0676cf77bmr1586367e0c.5.1796987163973;
-        Fri, 11 Dec 2026 03:06:03 -0800 (PST)
-X-Received: by 2002:a05:6123:5c5:20b0:5f0:394c:1d59 with SMTP id 71dfb90a1353d-5f0676cf77bmr1586310e0c.5.1796987163429;
-        Fri, 11 Dec 2026 03:06:03 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0bc65e6sm68878066b.72.2026.12.11.03.05.59
+        bh=bCWyK1UrR117+KYRvsoO7k8VvNLah/df+KxZvY07o30=;
+        b=bzdVEhQS8l1I/CaNcdYM0+C0Twld+wt0sGjL3MM9hFCpy0nTgnCG2Fb2pJr3JbBhhI
+         t5weiS4ETheWO977scnOyAPeLCED2wU/o+iWf103VCr3xKCt7DUjShTvly/aorl+rD9u
+         E0YesxkdRn92vg8EECHfjZg2dJUHijnlPndY3Rvtd6FegLcU9PkXYSNpyGpyaGDjLzxa
+         /ge0R6u9sfgVBKNUhDBiMqmmX9+aIvVZTk4LOQ6X/6GMOwRRynKFLvJstdd7c7lDAHZ0
+         GqLi6niR33BKABgdRfqb8QzRmYHu8Kr5pdwMcTGkPE2GGDFT3PHQjs5DOe5dKNMv5Rf0
+         ZbKA==
+X-Forwarded-Encrypted: i=1; AL+hErEqtA1AB/EhK1aADTks7b5m/uDIZJFtCPQnPvnrJTquxNI2JWwcpclON79TXpjWXHhEEKzjWIYxYp4L4fKU@vger.kernel.org
+X-Gm-Message-State: AB4q+uGIHeQHLEqZqD7CaGh9bzYo1LASWwULNHL4pmspfIy91vYXHjSR
+	gr0QKPuvOsEIW+snkgUVhEMY2qEzpCAt/et4e54CwhgN0lcfFX5YwTvK0tfnnxmjjOt5q/XXVUj
+	2QmbC6FeoBNB+BGWypyCQXNCMIYCoKdLLUFjyCYy5wsItkXjc3gomRzN7Ap/rtna8LUFnaXMjYr
+	99
+X-Gm-Gg: AZFdTZfn+jaeF5j8TFWau79D+2cEaqTNdUW9Vpcx8vkDIwsFRvqsND2v/N42ykCqkeq
+	Y/LlNbQix0nQjLh4ExrnJCizvq8t+GtybbvyN+PdUu++H4mruhQSp+BAkiNsskei4B1JdvCw1m9
+	QI343SZESPsKIRCQOr05iykzHQtFHZAgNx8JwxgavbvXKCXvefv201yG/Ox35d+ujWJikxJ/ssF
+	dviG1es57Zm60x4B9rUWBUwJyzv9wBMM7JqgVhqelYgwtBq8V3ov7wI6qsDYx8QH7fKsNIwr7hX
+	Xcb0AGfCap7c4LQVd0J57nq95m9AXF8lZypdL4INjIt+GWLz5RQNPROXXBGpVIxNl4kn0gJbUri
+	MC6eROhvsuFSoj38G+7GyUcUUMGHrINH1Mhh5NLCmTkAy6AAFdg427g96SFKDIYUUZ+NlqODIf7
+	qQGKj16KU=
+X-Received: by 2002:a17:90b:4e8f:b0:3b3:b704:119c with SMTP id 98e67ed59e1d1-3b8ba7fcdddmr1813092a91.37.1796987293463;
+        Fri, 11 Dec 2026 03:08:13 -0800 (PST)
+X-Received: by 2002:a17:90b:4e8f:b0:3b3:b704:119c with SMTP id 98e67ed59e1d1-3b8ba7fcdddmr1813064a91.37.1796987292939;
+        Fri, 11 Dec 2026 03:08:12 -0800 (PST)
+Received: from [10.218.31.237] ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf487facsm3207893a91.5.2026.12.11.03.08.07
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 03:06:02 -0800 (PST)
-Message-ID: <ba4ca3fd-c49c-4b9f-9851-861483ad06f2@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 12:05:58 +0100
+        Fri, 11 Dec 2026 03:08:12 -0800 (PST)
+Message-ID: <77c5008b-87a3-40a4-8b28-ca54fc500e96@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 16:38:06 +0530
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -116,97 +118,185 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 05/10] drm/msm/dpu: Add INTF_9 and INTF_10 interrupts
-To: Nabige Aala <nabige.aala@oss.qualcomm.com>, Vinod Koul
- <vkoul@kernel.org>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Dmitry Baryshkov
- <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Kuogee Hsieh <quic_khsieh@quicinc.com>,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>,
-        Mahadevan P <mahadevan.p@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org
-References: <20261211-nord-drv-dt-v5-0-e33a86730caa@oss.qualcomm.com>
- <20261211-nord-drv-dt-v5-5-e33a86730caa@oss.qualcomm.com>
+Subject: Re: [PATCH net-next 3/3] net: wwan: qcom_bam_dmux: enable QMAP if
+ supported by the modem
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+        Stephan Gerhold <stephan@gerhold.net>,
+        Sergey Ryazanov <ryazanov.s.a@gmail.com>,
+        Johannes Berg <johannes@sipsolutions.net>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller"
+ <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, linux-arm-msm@vger.kernel.org,
+        dmaengine@vger.kernel.org, netdev@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
+References: <20261203-qcom-bam-dmux-qmap-v1-0-abc2e80a03af@oss.qualcomm.com>
+ <20261203-qcom-bam-dmux-qmap-v1-3-abc2e80a03af@oss.qualcomm.com>
+ <CAFEp6-0y_p6uERq-RG0ivxijGyF3ROYs-R-PeRFh0Ry38ifLZA@mail.gmail.com>
+ <8acb1731-4ab5-4a4d-a275-ba0099eb917c@oss.qualcomm.com>
+ <CAFEp6-0foqcPHsqqrpfsh8ZFSZNY7Scb8q_R_qd2sGfJjj9ycw@mail.gmail.com>
 Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261211-nord-drv-dt-v5-5-e33a86730caa@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: 5TGt7Pwg2elHKsruU38P0s_IPVJKjpMx
-X-Proofpoint-ORIG-GUID: 5TGt7Pwg2elHKsruU38P0s_IPVJKjpMx
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0NCBTYWx0ZWRfX+3Kgxq6Qk4Ss
- g3usyqs9JnEUOpVQHzA4na+T9YrmwQ5F8UTKXseo5au/yszMRFYy/nyO0R5/VGo0HiSVX7UGvDy
- VwtYtlZvfhDa3oHVx096yr6ZmT+w0rU4wAqx1EVcva0J9lIMRwJEql7kp53BJepdIlYJfU/oRQd
- +oLgqfGg+CS0FlM0mqpq9JUUbSsK4UJQuXQxXdvx9AjYn5ZIh5k1Na4g5S98trF0Br5NQHmroHb
- 0OkeONt8jOoP7mtEmm3obWYCWFUJJjpjHxml20JFR6Al4arAxcgtAQtxlLx7o9qbNMu5BgEfUap
- gzoDmZbb4urrPYZvjRb1mKLncPQkkrUjWlflDnHBXAesnaq4hEz0MlF9iZYCrdzB5JsXy21pBwz
- vAEq8lo1w6reEIlZ9AeKpQYYf3n7ipCyyZWq8yr9N5B/aJD1VZDyF3l87275WQb8wBJwGdIcESq
- yNWF1ir6UoynaSAAaUA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0NCBTYWx0ZWRfX1vBJ7ibF9yH5
- jnls2uH/HjEJFdszDvi4yqFU4fCZf9FHjB+KR/pLCjwW77roJgWeXr/tqpqRhMK+0p53Vlx4ena
- 8Ms2QvROrIhbmGM7ijm8lT6xinHgZy0=
-X-Authority-Analysis: v=2.4 cv=BNgmP1QG c=1 sm=1 tr=0 ts=6b1bd91c cx=c_pps
- a=KB4UBwrhAZV1kjiGHFQexw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+From: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
+In-Reply-To: <CAFEp6-0foqcPHsqqrpfsh8ZFSZNY7Scb8q_R_qd2sGfJjj9ycw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0NCBTYWx0ZWRfX0UZoHPiBv5KX
+ 24Pf1lR+ymVHSp8eSGoGxAkfwkg5BZuD7QPn0u7Mt/Drd/QmN/r/ayzJVbI4Wu6y5upj/ijTnlA
+ I5jHbyugLxlfGHIVQVEYJ+kvem+SmiGTJKxnOWF5C8/XIr9dmOGhYEefQtx1bXT8CpOyp02q45s
+ QeFULu3R8WaGwqMlWC2dpUDs9w2/UGURDYoS24lj33mx/fMqryV1KUsznFVe3b8FpKPDxg0MQcK
+ B5RN4I35NUOXXxjXySUGG3+zKKDJYqxBe487lXZBVtuZAK53RrojzQeXirkIQBLJ+VBEFk9obrc
+ vcj9//widmi1AFLkhYGTC0KaGlSi+0iJw3fXGTi24hqY83dBm8QlgV1OouAdjU2IoK29yoCdQSU
+ R94zax4tLwY337GfjGFSvSndcJA+zZjPoMtdJ555UpS4UNXhYN2xiUgWxVqK6PcZleCeQ4H6Y53
+ RFWl44sM2mHUMixE0LA==
+X-Proofpoint-GUID: TapZKNOE_gl2eEuKHWlhhi5Lx-9hM9ux
+X-Proofpoint-ORIG-GUID: TapZKNOE_gl2eEuKHWlhhi5Lx-9hM9ux
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0NCBTYWx0ZWRfXz5+YhZmnPi/x
+ /2hEEdrqmBhB7+NS/5uS099pFTUdHiEYJwRg4XQ59a5qgszGaKyhmOf/ZckKQZCMGhy2yl8fubi
+ Fcf3hXDGsqP7/Agsx995gO3u7s/+RDA=
+X-Authority-Analysis: v=2.4 cv=MoLHeGae c=1 sm=1 tr=0 ts=6b1bd99e cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=EUspDBNiAAAA:8 a=ReDZFTIDzEE4zWO0opkA:9 a=QEXdDO2ut3YA:10
- a=o1xkdb1NAhiiM49bd1HK:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=e5mUnYsNAAAA:8 a=EUspDBNiAAAA:8 a=0GLngEZdF33bXnjAhpcA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=uKXjsCUrEbL0IQVhDsJ9:22 a=Vxmtnl_E_bksehYqCbjh:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 priorityscore=1501 adultscore=0 spamscore=0
- lowpriorityscore=0 malwarescore=0 clxscore=1015 bulkscore=0 impostorscore=0
+ phishscore=0 clxscore=1015 priorityscore=1501 impostorscore=0 bulkscore=0
+ lowpriorityscore=0 malwarescore=0 suspectscore=0 spamscore=0 adultscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110044
 
-On 12/11/26 11:53 AM, Nabige Aala wrote:
-> Add INTF_9 and INTF_10 support in the DPU interrupt tables for newer
-> MDSS revisions used by Nord.
-> 
-> This adds:
-> - INTF_9 and INTF_10 to enum dpu_intf
-> - matching MDP_INTF9_INTR and MDP_INTF10_INTR enum entries
-> - interrupt register mappings in dpu_intr_set_7xxx and dpu_intr_set_13xx
-> 
-> The dpu_hw_intr_reg enum keeps MDP_INTFn_INTR entries contiguous (0..10),
-> which matches how MDP_INTFn_INTR(intf) derives the index.
-> 
-> Signed-off-by: Mahadevan P <mahadevan.p@oss.qualcomm.com>
-> Signed-off-by: Nabige Aala <nabige.aala@oss.qualcomm.com>
-> ---
->  drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c | 20 ++++++++++++++++++++
->  drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.h |  2 ++
->  drivers/gpu/drm/msm/disp/dpu1/dpu_hw_mdss.h       |  2 ++
->  3 files changed, 24 insertions(+)
-> 
-> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
-> index 5b7cd5241f45..c9c297ca080c 100644
-> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
-> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
-> @@ -206,6 +206,16 @@ static const struct dpu_intr_reg dpu_intr_set_7xxx[] = {
 
-But DPU7.0/SM8350 only goes up to INTF5..
+On 11-12-2026 04:24 pm, Loic Poulain wrote:
+> On Fri, Dec 11, 2026 at 11:36 AM Vishnu Santhosh
+> <vishnu.santhosh@oss.qualcomm.com> wrote:
+>>
+>> On 04-12-2026 12:52 am, Loic Poulain wrote:
+>>> Hi Vishnu,
+>>>
+>>> On Thu, Dec 3, 2026 at 5:11 PM Vishnu Santhosh
+>>> <vishnu.santhosh@oss.qualcomm.com> wrote:
+>>>> Newer modem firmware can use QMAP to carry several data connections over
+>>>> one BAM-DMUX channel, with the rmnet driver handling QMAP on top of the
+>>>> BAM-DMUX network interfaces. The modem only enables QMAP on a channel if
+>>>> bit 1 is set in the signal byte of the OPEN command it receives. The
+>>>> driver always sends 0, so QMAP stays disabled.
+>>>>
+>>>> The modem sets the same bit in its own OPEN command if it supports QMAP.
+>>>> Remember the bit for each channel and set it in the OPEN command sent to
+>>>> the modem. The modem always opens a channel before its network interface
+>>>> is created, so the bit is known by the time ndo_open() sends the OPEN
+>>>> command. Firmware that does not set the bit is not affected.
+>>> How the user side knows it has to use QMAP/RMNET vs using the
+>>> interface as raw IP.
+>> Checked with our ModemManager team on how this is handled in userspace:
+>> ModemManager selects between QMAP and Raw-IP based on the multiplex
+>> property in MMSimpleConnectProperties [1] (for example,
+>> mmcli -m any --simple-connect="apn=<apn>,multiplex=required", or via the
+>> driver default in ModemManager).
+>>
+>> When multiplexing is enabled, ModemManager configures QMAP on the modem
+>> via QMI WDA / DPM and creates rmnet interfaces on top of wwanX;
+>> otherwise it uses wwanX directly as Raw-IP. Echoing the signal bit in
+>> the BAM-DMUX OPEN command is a prerequisite for the modem to use QMAP,
+>> but does not switch the channel away from Raw-IP on its own.
+> So, does this mean that a channel opened with BAM_DMUX_OPEN_QMAP can
+> send and receive both raw IP and QMAP payloads?
+> If so, please clarify this in the commit message and/or an inline comment.
+>
+> Regards,
+> Loic
 
-DPU8-12 go up to INTF8
+Yes, the channel can still carry either Raw-IP or QMAP payloads
+depending on the data format configured by userspace (e.g.
+ModemManager). I will clarify this in the commit message and inline
+comment in v2.
 
-Only MDSS13 gets INTF9/10
+Thanks,
+Vishnu
 
-Konrad
+>
+>
+>> [1] https://www.freedesktop.org/software/ModemManager/doc/latest/libmm-glib/MMSimpleConnectProperties.html
+>>
+>> Thanks,
+>> Vishnu
+>>
+>>>> Co-developed-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
+>>>> Signed-off-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
+>>>> Signed-off-by: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
+>>>> ---
+>>>>    drivers/net/wwan/qcom_bam_dmux.c | 12 +++++++++++-
+>>>>    1 file changed, 11 insertions(+), 1 deletion(-)
+>>>>
+>>>> diff --git a/drivers/net/wwan/qcom_bam_dmux.c b/drivers/net/wwan/qcom_bam_dmux.c
+>>>> index a7d05b1b8b1230d1d54e9a7abcbc16a16681797e..9e82a30b16a68d786cd7523a8d6a8bb52dd9fe89 100644
+>>>> --- a/drivers/net/wwan/qcom_bam_dmux.c
+>>>> +++ b/drivers/net/wwan/qcom_bam_dmux.c
+>>>> @@ -32,6 +32,9 @@
+>>>>    #define BAM_DMUX_HDR_MAGIC             0x33fc
+>>>>    #define BAM_DMUX_LEN_FROM_DMA          0xffff
+>>>>
+>>>> +/* Signal bits in OPEN commands */
+>>>> +#define BAM_DMUX_OPEN_QMAP             BIT(1)
+>>> It would be good to make the name reflect the field this bit belongs to.
+>>> Perhaps BAM_DMUX_OPEN_SIG_QMAP
+>> Agreed on including SIG in the name. As Stephan pointed out on this
+>> patch, bit 1 of the signal field is the dynamic MTU bit
+>> (DYNAMIC_MTU_MASK downstream), which the modem requires in OPEN before
+>> using QMAP and 0xffff-length packets. I will rename the macro to
+>> BAM_DMUX_SIG_DYNAMIC_MTU in v2, so the name stays valid if full dynamic
+>> MTU support is added in the future. Does that look fine to you?
+>>
+>> Thanks,
+>> Vishnu
+>>
+>>>> +
+>>>>    #define BAM_DMUX_AUTOSUSPEND_DELAY     1000
+>>>>    #define BAM_DMUX_REMOTE_TIMEOUT                msecs_to_jiffies(2000)
+>>>>
+>>>> @@ -90,6 +93,7 @@ struct bam_dmux {
+>>>>           struct work_struct tx_wakeup_work;
+>>>>
+>>>>           DECLARE_BITMAP(remote_channels, BAM_DMUX_NUM_CH);
+>>>> +       DECLARE_BITMAP(remote_qmap, BAM_DMUX_NUM_CH);
+>>>>           struct work_struct register_netdev_work;
+>>>>           struct net_device *netdevs[BAM_DMUX_NUM_CH];
+>>>>    };
+>>>> @@ -247,6 +251,8 @@ static int bam_dmux_send_cmd(struct bam_dmux_netdev *bndev, u8 cmd)
+>>>>           hdr->magic = BAM_DMUX_HDR_MAGIC;
+>>>>           hdr->cmd = cmd;
+>>>>           hdr->ch = bndev->ch;
+>>>> +       if (cmd == BAM_DMUX_CMD_OPEN && test_bit(bndev->ch, dmux->remote_qmap))
+>>>> +               hdr->signal = BAM_DMUX_OPEN_QMAP;
+>>>>
+>>>>           skb_dma = bam_dmux_tx_queue(dmux, skb);
+>>>>           if (!skb_dma) {
+>>>> @@ -548,13 +554,17 @@ static void bam_dmux_cmd_open(struct bam_dmux *dmux, struct bam_dmux_hdr *hdr)
+>>>>    {
+>>>>           struct net_device *netdev = dmux->netdevs[hdr->ch];
+>>>>
+>>>> -       dev_dbg(dmux->dev, "open channel: %u\n", hdr->ch);
+>>>> +       dev_dbg(dmux->dev, "open channel: %u (signal %#x)\n", hdr->ch,
+>>>> +               hdr->signal);
+>>>>
+>>>>           if (__test_and_set_bit(hdr->ch, dmux->remote_channels)) {
+>>>>                   dev_warn(dmux->dev, "Channel already open: %u\n", hdr->ch);
+>>>>                   return;
+>>>>           }
+>>>>
+>>>> +       /* Use QMAP on our side of the channel only if the remote supports it */
+>>>> +       assign_bit(hdr->ch, dmux->remote_qmap, hdr->signal & BAM_DMUX_OPEN_QMAP);
+>>>> +
+>>>>           if (netdev) {
+>>>>                   netif_device_attach(netdev);
+>>>>           } else {
+>>>>
+>>>> --
+>>>> 2.34.1
+>>>>
