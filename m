@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797005843;
-	b=geJlNQiJaDs0Ft8ZMSccIOXNDf8R200Piamrzak7G6h0mGJuwpXELjqXXqPUud21o40X
-	 BXCq7dlfUA0SKjnUtnsKluR4Yssi7nKgepMEOa7AF2jwwgsitS6rcwwBMkCyOlU5X41T4
-	 mxoypIhWqXDiXMQ8QN92PxZjntCTEfOR646CCYFRN7nW3Fa2iEnXm7d4kvYAIQrF0zYWL
-	 lyX7OT9zlEGgst2OqP6KxBVWfVNoH5BsjqJC1Uy1GPu9TyhyT9vkkOPRe8DFTvxr1dg3l
-	 OUua9YVMkBW4N0MuFDudqYSze639S68Ql0cQDlAHsc/HJS7cryGL3zyxDxXPrW4H2vQ==
+	t=1797005876;
+	b=D+5BWBLyM0rJRd381RNqKaDP1KqloqoKcEuFaPVnChhfFuvSD247WTlQudpORR+REo4T
+	 HsK+Ale+1+KJ07XFEAYwbiQQ/SIqoXqHkCOZy75gfJRnz+joQwTcTdt37LDfdKigEWMdP
+	 09SZwaIPaFOZcRl8C+sJbe50b5QWzD7WHBPAaNVZk0wlDZSg9iXUKF20wVVyd/CvQvFvb
+	 wdjKK+WLMto5vYiQp7yZJU8SxghUTmGwpIuI5JEuFORFcGQUeAIj5vp8j5XA+TEerDvJa
+	 9/Wx6vy4XaEl1XeudIrvJ2Tvrr81Dz5AT1TmyYrK0W7w7c9QK8RBv+ofvLfv+dMe9kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005843;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005876;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=b/v3Ro0aOFCqoYrXIisPZghH3NAw5hDSZaxGysCPYck=;
-	b=RAdSSlO+4MCdtua9064n+bwrJ6jrAA0SgTZl/g71ZtQEFtzOYkNm5A1onQ2n5ZMWrBBY
-	 x2+Ef5P5zvDIMYK38JAed2IDc9wu9cuhcT8oXucL+8C06O8gaAlmwCsXasMJf55eLAodN
-	 w0EmT99RZ2kKI9T/z7L7Rjbv4rbKf0wkttwZwAhA34fT6qJRrFL2GOK4F1MjfePcMZbak
-	 HgbuEuXieJg1ujbDye5KEsjRsjH/vJxvro4ssx6Ym5CbRVbCBID//PLyPFY5QmJSmt+GR
-	 uK2r3WKfb1g+z+0u/ie2W2daduVyfiUJc8EO68Ku3K/Nz709JnMsGQcFZIPWKQ5QQ/w==
+	bh=vjDAh0MDBzgrC5Mx/ubftTT2DfOpPeufE8+QHWDyV+A=;
+	b=dozROsa13qe8oSAUXsX7v7WIVhCgkZkhi3WrvdfmfVy928V+rIzvn5UpP2FhRtla8cZZ
+	 sr4qRNZ2o6x/FMOcUtk2J2ZcU+j6xf3WpMY+cAvQLq/4NvfKaW8WOwCINQQs+gVLC5Qx4
+	 BOsKQYdXVeQwh4ZCkTuUpvftSqmTAOU6UXFtiVJBjxtNJXWkxDWVAxGOTZfmi8tFg2duk
+	 +CT8mlwpn2d11FhjAGdSfeY60DFjPychOuNVFM5hZGP1l23TmTYk07MtWhsGcBQ8AeSFO
+	 EAN+NSeMOb8OXzIjAcT6JL2gxGEXa9jJ8vV3KxtzF5dIpZC4j2S7uJ3H3MCf4YWovIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rDhUC52y;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iLfHUJV0;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E904606A685
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 16:17:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E904606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7D6E606A31A
+	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 16:17:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7D6E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rDhUC52y
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-49d05d51553so8108515e9.2
-        for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 08:17:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iLfHUJV0
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-49d05d51553so8112285e9.2
+        for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 08:17:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797005842; x=1797610642; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797005874; x=1797610674; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=b/v3Ro0aOFCqoYrXIisPZghH3NAw5hDSZaxGysCPYck=;
-        b=rDhUC52y6ADuTVCcYz22vVA22wb6xPpwLw6X3zQhQ0N4CqqUVvg0zo7aD8zq9/m+oY
-         0JfYD3DBLTF76mrgtazqj4csdDgj58xK6jYphDJFaqhLH+giks4WhSydEA20kmh2AecG
-         DWME+3d0ySyo5zl67D3ScsXEflaP/znZplkMjwdTodyvYpueNvLULnHbEqbOLmT72xm3
-         YQ1ACIm3x7hG9fFgWoyRkuBoRBxxFUb/3KCWYFhJWl97ubYqiDe1G84eP/GiXwZLAIGf
-         kOWg4UnMzet4ISSVrLZw93P2+ohY+YIi7oRDIbfANAgoxXgIzIs6Dm+wFw3kbtlTIRIZ
-         fVpw==
+        bh=vjDAh0MDBzgrC5Mx/ubftTT2DfOpPeufE8+QHWDyV+A=;
+        b=iLfHUJV0hJ3MAEy2y7hCChjek29BoXgmwuloshEn8TcydvvETZeXflid12nFXLyZU3
+         uAc44/QLZ8WwbuK7+/+2IgFoe5z43mEkr48RXJNgr1JQcmv5m7q/Q6vQfsxOEBE74DNO
+         7CHEvfe6P+I4riLosCi14uiIMYzo+bMVYPEWqXRT0k9tkyXlXjd+toVL+7qbhHHYHJbW
+         H43DWEwAsVaU2uvjcW2ogDOl7u2kCXeK0Kei7h/hpkRw8EL2WkfZS9mxj2by4fPjVfnl
+         OTp37DZ0iUDkdGUFUmu3eAjNVH39moDXEIX6Cgin5vQsGppZgnOIdFnDP0usKwuhK0Hy
+         1fEg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797005842; x=1797610642;
+        d=1e100.net; s=20260707; t=1797005874; x=1797610674;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=b/v3Ro0aOFCqoYrXIisPZghH3NAw5hDSZaxGysCPYck=;
-        b=16EZt62bitIHs0QLIJv5vcKEK6lo7RVrJm8oHXDHZLgkWbFzsJqVhpGUKznCo9WHfO
-         NLkCN6m7AOuDAm57ELNvbfMw8V6lpC6FcPhk8uO8CNtdJn+1zc6C3/rV9mNm6b8tDLjv
-         CMq58FjgBSeZvID150EGAmYO/aQ9E2uLtgj4+jSYDgrzpT81Ge4HOdRVCsYRQ5iut1Jd
-         avlKjH3DjruLWer7ubeHQBs/o7KtwXLLsBEcBzRtb0dd1ANP4yMLSS+WG1OJUEJkzPWf
-         ScqKduvXfiE31wkCtFlUlOBTMoYWcq8Ezu0Lub9b+3qqBgqyW9k3WIm6au2GkIrVN1WW
-         DpjQ==
-X-Forwarded-Encrypted: i=1; AL+hErHWxh1x8BYFytfPixOJjuBr2ZeB21SUzdZPwKk8vTkJmlKOAD0FCNB61ZRmQC5jMzKVTlOVpP7hguUG2l67@vger.kernel.org
-X-Gm-Message-State: APuU4Z8HcpENUMo/fkj6Y6IhpTA4U+I2NK8FIOMKF5IHYXRilc703J5s
-	jiMdk5R+CDVVwbmNHh4niLhvWsIykYKaLFW70UzAfG8GiiRBAwuYmovl
-X-Gm-Gg: AZFdTZeVdYYh75BILjHM1p16yjTuqFr5GyiYVLj/LG8sIqPmCksSnfQ/fKsW7URhIVM
-	FqFKJo0fZQ3wUqMmdH/2r4ae2bvQSBxtr4FxSuZsk4qbBi6nrI6hGPdUExv7cH+Nt6J0S5yEoZn
-	HS7CQ6S8R6RGH+Zwe/8PFHH8DESKWSh6lcrSVHPy4cFKSEhVEJ/8DAOlDRYgo7tTLHAIFQEGPF+
-	zhOnfV/l/mcAlubBAb8YnXyfZ2tDQbh44/Wqf6w0a89igdH3m+/+aQH9OYM88dK9A9jKJxwsK2m
-	+dPVCJDZX2AwbR5RjQqXtC+zL0Rlh524PMPa+ZfJxn8weu91FHJ4BsqWyg+D3cDcAko5Ji3KcRL
-	fLFpRyqmFM+KjLgGHepOvL3SLeKRtxVXpC9VXo4J0kSRrSRrGFx9dytsA7prdXiwlFd7IQDptTn
-	kgWXCgzT0uT5YCTM+JaSz4AuBYBc8pK/GEt4GDsX+VALDSAfrgHWI8VfjnwLnET6nOV8fzzLSQv
-	hbT05kYF0mwMPl4L2EOgw1poMHyioGBeYDn1T/czk1/YpE1WuXRF/dsXFaUn1zEcNj9nB4BHumS
-	5s6AcjB/wx1meBNT9OIRj2rlgqxa5724hs8eE6NSRmN5UWVNAz5I4vUVPAVqJbxaR4eGWWl9iQ=
+        bh=vjDAh0MDBzgrC5Mx/ubftTT2DfOpPeufE8+QHWDyV+A=;
+        b=vNpYE6QKmRcLP1l4y9z49l3c5KLC/0xxuKMihItT1/z42foh0TpqlojqF11PAp5iMg
+         PkCeWJlm7/2c9xE/rPrqbJKB7nF70juTrBQm5kbii40MZhlPusYxWOM8d+/bomHllb8Q
+         QwqK9+SyO1CKqnIuInLqllr0YjYBfHBpWr3u8zBu0pHtvNBfpV2VfQ6yyQuQuOvnvQ61
+         hu7ehJlasaOu2fv3o56+jGMEUVfbgLimvxlIILY2raK+T59kdewF7jAVsdewtrGwIRm6
+         nKbyFuu9uOaxgFAzjfXe2xzwq53rxWsm1pWAq94qrX/dWgh1vYqdI1siGOf81ovlqwrQ
+         zNIA==
+X-Forwarded-Encrypted: i=1; AL+hErE4GakWUU8mpFW5y7CXpTJLGLlqmyC7OreuxffMBrQeLAcXD317t66Negz7ynMlflLvandM3G38VNP9MAxF@vger.kernel.org
+X-Gm-Message-State: APuU4Z/AQ16bZkMqe6fJr4BWDK33oKnptlgREgLQph+C3z3U0LTtEG/I
+	yyG1d4Byqb1EoGjZycqnm1Z0uzIjuqRsmgWlo/xDlACa2NKGNhFrrIuh
+X-Gm-Gg: AZFdTZeSX/yVPBu8ieS5NnKp2sAn30y/Q2hUx2P+f2zpaRQn07UyVigtPyBkPb5ZHVU
+	M1VaiAdHdnPMPf93RgUcWY4KtUDpI2XW5syf6ylZB2qhMXNVrJMBbBHDGIWYHr277fardBbpNKK
+	aHAYC6BU5pSBPAhODgACeCTua+YQsnvCpL6aCWS9anD/WP9Jta2meDBzrQfCAK6/h+n1u3syHUx
+	y2KrNwFnVz8/E2v6STC5gMgZ8g6b219ao98vs8m3G+1G994A+CAezCulG+JHEVJ9fXkELunlvTi
+	75bl3XIRsz4zkyeCzv7YDAPWr4Abm7TCujbwB+fIRu5AdbZ35tHI31tpxpE+DacnilKYeZd7e7l
+	Bjx9jBy3M5Ppf/eIpZjcn5wpkTX3DtL1rhCZP3q9+lnIHSJLC8OuacyiQsIz2xQBPQQdVeXf/nJ
+	VcjSnpcSFKT/INMeLXF4Qp/Mk/uYTObm4To8qDyqi4aXTolZqcd433tupC+tSLcV/MRStLd0Z4m
+	mBHv8bwlw8g60KaMui7oYVsQHRx+lCpQswlh1xTRK/TM2VR1ptGAJKRglesDQc0V+Tkrzpnhjqx
+	EplKt3Uap7gyjH/Py6903Mdb43AVN8HqPFwhMvx6ZDPsw02eLXPEzsIorIvAqgb8n1qiPsQxFw=
 	=
-X-Received: by 2002:a05:600c:4e51:b0:4bb:e63a:eb62 with SMTP id 5b1f17b1804b1-4bc27be15b2mr56793295e9.30.1797005841711;
-        Fri, 11 Dec 2026 08:17:21 -0800 (PST)
+X-Received: by 2002:a05:600c:8b78:b0:4bc:21ce:1668 with SMTP id 5b1f17b1804b1-4bc27bf11bfmr63045125e9.35.1797005874048;
+        Fri, 11 Dec 2026 08:17:54 -0800 (PST)
 Received: from andrewsalko.domain.foss.kharkov.ua ([188.190.249.216])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a79e417sm48067555e9.11.2026.12.11.08.17.20
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a774ab3sm60761565e9.4.2026.12.11.08.17.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:17:21 -0800 (PST)
+        Fri, 11 Dec 2026 08:17:53 -0800 (PST)
 From: Vladyslav Tymoshchuk <tvlad744@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>,
 	Konrad Dybcio <konradybcio@kernel.org>,
@@ -97,9 +97,9 @@ Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	linux-pm@vger.kernel.org,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 2/7] usb: typec: ucsi: Disable notifications after unregistering the connectors
-Date: Fri, 11 Dec 2026 18:16:03 +0200
-Message-ID: <20261211161608.1773-3-tvlad744@gmail.com>
+Subject: [PATCH v3 3/7] usb: typec: ucsi: glink: Handle a restart of the remote before the work runs
+Date: Fri, 11 Dec 2026 18:16:04 +0200
+Message-ID: <20261211161608.1773-4-tvlad744@gmail.com>
 X-Mailer: git-send-email 2.45.1.windows.1
 In-Reply-To: <20261211161608.1773-1-tvlad744@gmail.com>
 References: <20261211161608.1773-1-tvlad744@gmail.com>
@@ -114,48 +114,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ucsi_unregister() disables notifications while connector work or a
-partner task may be waiting for its command to complete. The command then
-times out, and canceling the work or unregistering the connector waits
-for it.
+When the remote service goes down and comes back up before
+register_work runs, the work sees the service running and UCSI already
+registered, and does nothing, leaving the restarted firmware
+uninitialized.
 
-Connector changes are ignored once ucsi->ntfy is cleared, so disable
-notifications after tearing down the connectors.
+Record that the service went down so register_work unregisters and
+registers UCSI anew. Re-read the service state and clear pd_restarted
+after ucsi_unregister(), and only mark UCSI registered if
+ucsi_register() succeeds.
 
+Fixes: 11bb2ffb6793 ("usb: typec: ucsi: Move unregister out of atomic section")
 Signed-off-by: Vladyslav Tymoshchuk <tvlad744@gmail.com>
 ---
- drivers/usb/typec/ucsi/ucsi.c | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ drivers/usb/typec/ucsi/ucsi_glink.c | 27 ++++++++++++++++++++++-----
+ 1 file changed, 22 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-index ea8a8972317d..e1f11f7482f1 100644
---- a/drivers/usb/typec/ucsi/ucsi.c
-+++ b/drivers/usb/typec/ucsi/ucsi.c
-@@ -2442,20 +2442,18 @@ void ucsi_unregister(struct ucsi *ucsi)
+diff --git a/drivers/usb/typec/ucsi/ucsi_glink.c b/drivers/usb/typec/ucsi/ucsi_glink.c
+index 2696e0b978f6..74b7babe5d73 100644
+--- a/drivers/usb/typec/ucsi/ucsi_glink.c
++++ b/drivers/usb/typec/ucsi/ucsi_glink.c
+@@ -77,6 +77,7 @@ struct pmic_glink_ucsi {
+ 	spinlock_t state_lock;
+ 	bool ucsi_registered;
+ 	bool pd_running;
++	bool pd_restarted;
  
- 	ucsi_debugfs_unregister(ucsi);
+ 	u8 read_buf[UCSI_BUF_V2_SIZE];
+ };
+@@ -313,19 +314,33 @@ static void pmic_glink_ucsi_notify(struct work_struct *work)
+ static void pmic_glink_ucsi_register(struct work_struct *work)
+ {
+ 	struct pmic_glink_ucsi *ucsi = container_of(work, struct pmic_glink_ucsi, register_work);
++	bool pd_running, pd_restarted;
+ 	unsigned long flags;
+-	bool pd_running;
++	int ret;
  
--	/* Disable notifications */
- 	scoped_guard(spinlock_irqsave, &ucsi->ntfy_lock)
- 		ucsi->ntfy = 0;
--	ucsi->ops->async_control(ucsi, cmd);
--
--	if (!ucsi->connector)
--		return;
+ 	spin_lock_irqsave(&ucsi->state_lock, flags);
+ 	pd_running = ucsi->pd_running;
++	pd_restarted = ucsi->pd_restarted;
++	ucsi->pd_restarted = false;
+ 	spin_unlock_irqrestore(&ucsi->state_lock, flags);
  
--	for (i = 0; i < ucsi->cap.num_connectors; i++) {
-+	for (i = 0; ucsi->connector && i < ucsi->cap.num_connectors; i++) {
- 		cancel_work_sync(&ucsi->connector[i].work);
- 		ucsi_unregister_port(&ucsi->connector[i]);
- 		lockdep_unregister_key(&ucsi->connector[i].lock_key);
- 	}
- 
-+	/* Disable notifications, no command waits for one any more */
-+	ucsi->ops->async_control(ucsi, cmd);
+-	if (!ucsi->ucsi_registered && pd_running) {
+-		ucsi_register(ucsi->ucsi);
+-		ucsi->ucsi_registered = true;
+-	} else if (ucsi->ucsi_registered && !pd_running) {
++	if (ucsi->ucsi_registered && (pd_restarted || !pd_running)) {
+ 		ucsi_unregister(ucsi->ucsi);
+ 		ucsi->ucsi_registered = false;
 +
- 	scoped_guard(spinlock_irqsave, &ucsi->ntfy_lock) {
- 		connector = ucsi->connector;
- 		ucsi->connector = NULL;
++		/* The service may have changed state in the meantime */
++		spin_lock_irqsave(&ucsi->state_lock, flags);
++		pd_running = ucsi->pd_running;
++		ucsi->pd_restarted = false;
++		spin_unlock_irqrestore(&ucsi->state_lock, flags);
++	}
++
++	if (!ucsi->ucsi_registered && pd_running) {
++		ret = ucsi_register(ucsi->ucsi);
++		if (ret)
++			dev_err(ucsi->dev, "failed to register UCSI: %d\n", ret);
++		else
++			ucsi->ucsi_registered = true;
+ 	}
+ }
+ 
+@@ -354,6 +369,8 @@ static void pmic_glink_ucsi_pdr_notify(void *priv, int state)
+ 
+ 	spin_lock_irqsave(&ucsi->state_lock, flags);
+ 	ucsi->pd_running = (state == SERVREG_SERVICE_STATE_UP);
++	if (!ucsi->pd_running)
++		ucsi->pd_restarted = true;
+ 	spin_unlock_irqrestore(&ucsi->state_lock, flags);
+ 	schedule_work(&ucsi->register_work);
+ }
 -- 
 2.43.0
 
