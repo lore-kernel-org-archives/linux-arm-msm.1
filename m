@@ -1,114 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.105
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796948633;
-	b=XKjC2PkCtqo7PLizsAmefnlktBQsUGyZsNqsNG1iNb1hrFEU8L6s/PMDThyfkTcSxuUR
-	 C0EIlFm29/j2czpdmRsSGb2THuRE4NZVxyhBEqRJGtXz3moVmHCKQi74ZqVUfoJvMA7iQ
-	 J9p9HBOBr6X0Swmz8LBoHcB5GLmtaHzzPVei6pAKFYXdPkHVOcmtn42pULRCaUOsVK2Uw
-	 m5ovkVDBTrEseCPwOXKv1bk+1P16qLhsl3CVCRcq4GMm8BiyRxdmIyRR1XyxsV17O4CXc
-	 vF4ftIM5bqfk659Qi2GiEkaC+4fMnRc/9kikMfvl3GWMaV6wx5gVgJ7fhOGhf/uJQhg==
+	t=1796948808;
+	b=HqI2lAJmRLhxdsWQlfnO8aUJgMpzeq0iXKZDpLomDv916a0MlKfaK9U1j1C4OLl+B0Dz
+	 +napgk9ZxvnDk/mgXqPkAC0PBon1s/PkHN7LzBkJG4BbmkoB8xMxJ5V8pN9BQuFsd0csf
+	 Wa5rLnHwhZv2ReVH8rT5PtVhkoIMLKn4vFi1y6YvYpPUffE+AX+iQ20xi/s672lLd8Jza
+	 heUu7wLZOP9N7yIn+davrWFOpQkjVSdqgn3rrWmQdNGuT4n5Zzhmd+ycG4auZgAZv8e0m
+	 Ae19pEdDGhm1EfBK/BuyqEnfXLwX2Scihd2W0SpdYpMg07dER7iqgR0aMVwZR2Z//6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796948633;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=70o3zHYf4fE3JGDxbJ9MBLw3mRsMrHJFDBkB9hIMBmU=;
-	b=YACnIISa424/XfZ4FovkLPJISdcXJwKgqLSvO7kgM950j6K2lFRVorBuCfubik3QVDWJ
-	 iiXpN1HCutaP5/v1lojxRYcCkWLYez+svFisGZEn9UKtLYP92PBeQmBRCckqk3gm5xBua
-	 72zJF9rd7ths84irVNjuGmFy1zT8i6T/qpLs9pPdiroJO6m5tolMZN7XDf+H701YOTXmZ
-	 ZI4gU770vuc2rz5OC581ZazkOGaw/sXDxA5HFwVOen7fGLW6PavxdWKBV/9WztUPQY/Hu
-	 5wcdCosnZA/aOiHOstcpOOiwFAIlTT0nleBMDnHp8rgd9zyOBMxnlyYQ6dyhCeEc9BA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796948808;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mwP/tdIkTZeCzw8a+fp+w92YpsCw0BB9YrmGZpiPe2k=;
+	b=kGgRs1nlX7N8l0bQU7Ey4/vxV2uGe945bde6aW/+Fxp7+6bpkhzzff2Z9Li4vHzeL+TM
+	 0zqm/I21u/I1x3DaFpV4rGnVqmwMhA+7ADBPJUCcOJ7XU4E62Y9F2Wm+JwNdZP7nnvVJ/
+	 TGFvaBR0ddSraS9xWvK9WQX9/SFBj7jUzhbxsB6Cr9yx+Tq1DUQ00dEqwJyEIxDnEB9Qx
+	 p2YwZTQIaneLYliLk502E5fyLlwEKj12CYWoP0pd/GzcotJUZFC/PtyGkIYySPDJzOmNA
+	 1nIyX7EG5+fBfCuNrYVCYgQqH5uRUyUcq98Z3hV9gRQhY+cvBn03KJ5bkjZHTexXO2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="tHN1uu/A";
-	arc=none smtp.remote-ip=209.85.208.176
-Received: from mail-lj1-f176.google.com (mail-lj1-f176.google.com [209.85.208.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=nxsw.ie;
+	spf=pass smtp.mailfrom=nxsw.ie;
+	dkim=pass header.d=nxsw.ie header.i=@nxsw.ie header.a=rsa-sha256 header.s=protonmail2 header.b=rUxHTPE8;
+	arc=none smtp.remote-ip=79.135.106.105
+Received: from mail-106105.protonmail.ch (mail-106105.protonmail.ch [79.135.106.105])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA5F0606A325
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 00:23:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA5F0606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE772606A32F;
+	Fri, 11 Dec 2026 00:26:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE772606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nxsw.ie
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxsw.ie
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tHN1uu/A
-Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3b008db1662so1646461fa.1
-        for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 16:23:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796948631; x=1797553431; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=70o3zHYf4fE3JGDxbJ9MBLw3mRsMrHJFDBkB9hIMBmU=;
-        b=tHN1uu/AVjVtySHvC6LrAVXjQO6/aPQ0zFpg3zjGVPK4tITkpR8jgwfj5GtRdfPRX0
-         ulMAVH1Uh2P0zEn25xWlYLC5urDFWmmxYTXIR/qPSo4LWTaYfdDQ6gp2tqMNp0tCK2mr
-         cPQw2Yj8UgcjJL8dxN6dcP9YS1ArHK2qSBMoB6tXRA5TyqB5y9MpPEk1Ox0Uu2fn5bz7
-         BD6SG7pjn9vuqct/bdpdUxc0iutUkB1H1KfwuhFdvwJVcE27khcFtV/g0fM2c2bGGKHJ
-         gSPbJ80a3x239NLvwg0U8yBIUjJlKZ0f+MOPLXxRmbChKO9ePeLhoWa9zupmwoSAatFt
-         L10A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796948631; x=1797553431;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=70o3zHYf4fE3JGDxbJ9MBLw3mRsMrHJFDBkB9hIMBmU=;
-        b=fx7mqQgPMZQPDZfc1dOthOeDJaZXqIeIi5FSVUtST8EqsKwWkpBdh0JZ88lmK5lKFz
-         Q7PyBnTBZ6nt/8J+eyTairxsmkGn6m8FjqfqmVWfdhf2IQXaQUxR2MLE78t0+QytFh0h
-         o6zd8BcF+lShgmVWX6M0ogArkdxrB/Cd0VJJVFrgCD6/HdBqU9v1o0OYYv3AwxZwwKaR
-         JwtPGvOth48/QxIoSLhyEmgY1wD1ZmdUfPa7QABf92K/zKvbRoESae8pL5cWuk3OzbcS
-         j6pG91JiSnIKWTQxMNiHXHdLazTD5AyAB8CUj92c2zOWcaP75xndebv5eeX1Hn8Y56Eu
-         K52w==
-X-Forwarded-Encrypted: i=1; AL+hErHcMpIW4dko8JT2ETmtUt8VdnUUCFv6bKiyB91v3WrYKQ+5pMsRUP7+XAicCjq+tDz6K2lJNd+NbdYdKPSf@vger.kernel.org
-X-Gm-Message-State: AB4q+uHfswC3YxZrFwGPln92W6PT7iBCOSpMKAcwpsEGAJH5lQjACsZk
-	Omc6JKrsG49cpX4X3ljUhjqBMwCMHgJBpb5S3d3sSFSDthOXgKT1CkIh
-X-Gm-Gg: AZFdTZdh1elRQV8xFdoMFkBDWRl4ogYciih34mddo+0TQmh/Mll2PD8BolgI2Auc453
-	88tnVd0dH/qhMDGyon+CMhsXVSaZLrhn4mqVuw+6tbZCJdtJ2mxPbH7DuDdYJ57Enk/9PnEwJpD
-	s82mPjzzljsHGywdkyI1uwSlHjP8UwimVwwQ1nVDCooaNz0aJy4ZU4xavXbSzMkMVXAH6onW+bM
-	KDSWfFpqeUbU3t7vQvZzAGvzog1aWVR0sZQuNci9Zj165DCnqxvO3p6HOOUSnavnsrtRh5EvkxP
-	/IhALhUXVQV/Wm1UTK/rNH4zC0xAYWDiOzb/1KloQxC/kOn5RDkh8VcJZGYy2iOHMHjPU5aHQ/2
-	jP5+SjQEMEcFn6JALvqqV25NQuchMxDy4N4szESwfCVUv4VcjRVziQ9tW27zNgYiQ9GL6fJQ0w9
-	DUKsTSzTzobJxx0oHHcl0nMlfpDYyQ/5nYpxx3RiBbEA76z9bBjAoBUSExGS1C3tcS023+y9fQr
-	8WNi+89Y9ktYqbUTdj2B3SLdVQpZBHyIwRF28x8AJ0JFs9fCTU6HnMrEw62p2VVUzgUpQAIg6FA
-	EnAEu7abcXrRn9Ts5W5Wqlm9+wSCNsOGyiO4TTz7ULB9tQPtrGN6NepHneeDflVfMEAGJbg27M2
-	B1rSZvLM5PtdBPdpj+yPNrF9J3ao36tnM21PF+UDAjN1Ke9sLO3e0uBayqmO5MPgiOA0gwNcPGm
-	pzVmAPNIc0z6XEv8tD8ulgekIWaL0uEyM=
-X-Received: by 2002:a05:651c:31ce:b0:3ab:40b1:c4a4 with SMTP id 38308e7fff4ca-3b3031bc872mr97971fa.14.1796948630534;
-        Thu, 10 Dec 2026 16:23:50 -0800 (PST)
-Received: from kompukter-Systems ([193.25.177.41])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b2930e2757sm1852271fa.34.2026.12.10.16.23.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 16:23:49 -0800 (PST)
-From: Andrey Derkach <gabin278@gmail.com>
-To: David Heidelberg <david@ixit.cz>
-Cc: Alexey Minnekhanov <alexeymin@minlexx.ru>,
-	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Lee Jones <lee@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	phone-devel@vger.kernel.org,
-	mfd@lists.linux.dev
-Subject: Re: [PATCH RFC 00/12] Qualcomm Type-C support for 1st generation
-Date: Fri, 11 Dec 2026 02:23:34 +0200
-Message-ID: <20261211002334.666238-1-gabin278@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20260926-typec-v1-0-31adc19f32c6@ixit.cz>
-References: <20260926-typec-v1-0-31adc19f32c6@ixit.cz>
+	dkim=pass (2048-bit key, unprotected) header.d=nxsw.ie header.i=@nxsw.ie header.a=rsa-sha256 header.s=protonmail2 header.b=rUxHTPE8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxsw.ie;
+	s=protonmail2; t=1796948804; x=1797208004;
+	bh=mwP/tdIkTZeCzw8a+fp+w92YpsCw0BB9YrmGZpiPe2k=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=rUxHTPE8lKdTrfEZgIiTdIkr2bbGhL90XC2GKdzaCes63WxdG49Xc56mLWZPe60Fa
+	 fZS06Dw74csseFjF38qrIsEuxrQojOsGBfoN0YACLqgxAFgoUMtrFiWNFvELZNGC9R
+	 4SrP7ncku9RwVfhSKFiK3Z29fSzeV6mYM465DzO/49KceLSXJwOQ20WKoqCUGoHxTX
+	 MuPjvG9WLAsgkD7e/VI5N39LaV4GkyLk390IWj+H1Xx5MtAN8I+KsX5qihTW8xbwTP
+	 mkkcjKDtdTAgGpynjC7V1GXldVcfYVM1cwvxjxEKinS7TS4Fa0tLCSt+sJ8kbIQY9I
+	 RYgQk37f16XNQ==
+Date: Fri, 11 Dec 2026 00:26:36 +0000
+To: Bryan O'Donoghue <bod@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, Gourav Kumar <gourav.kumar@oss.qualcomm.com>, Vikash Garodia <vikash.garodia@oss.qualcomm.com>, Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, Abhinav Kumar <abhinav.kumar@linux.dev>, Mauro Carvalho Chehab <mchehab@kernel.org>, Stefan Schmidt <stefan.schmidt@linaro.org>, Hans Verkuil <hverkuil@kernel.org>, Vedang Nagar <quic_vnagar@quicinc.com>, Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+From: Bryan O'Donoghue <bod@nxsw.ie>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 1/4] media: iris: Tear the core down when the firmware does not become ready
+Message-ID: <cbb2db67-457d-4c38-b200-b45c810d79f0@nxsw.ie>
+In-Reply-To: <496fadab-9751-4134-bfcc-d5ca1fcff655@linaro.org>
+References: <20261203-iris-core-open-error-fixes-v1-0-c932ddcee73a@oss.qualcomm.com> <20261203-iris-core-open-error-fixes-v1-1-c932ddcee73a@oss.qualcomm.com> <496fadab-9751-4134-bfcc-d5ca1fcff655@linaro.org>
+Feedback-ID: 54899767:user:proton
+X-Pm-Message-ID: ae9505a9cc386cfbd72cac29347b0d1dfe9f884e
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -118,52 +64,105 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, Sep 26, 2026 at 02:40:19PM +0200, David Heidelberg via B4 Relay wrote:
-> This series adds basic USB Type-C support for 1st gen devices, covering
-> configurations that do not require VBUS power (e.g. devices using
-> externally powered docks).
+On 11/12/2026 00:18, Bryan O'Donoghue wrote:
+> On 11/12/2026 00:13, Bryan O'Donoghue wrote:
+>> BTW it looks extremely dodgy to unlock the mutex resume and get lock the
+>> mutex and then deinit.
+>=20
+> Ah I mean this has to be wrong
+>=20
+> {
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 int ret;
+>=20
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ret =3D pm_runtime_resume_and=
+_get(core->dev);
+>=20
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 mutex_lock(&core->lock);
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (core->state !=3D IRIS_COR=
+E_DEINIT) {
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 iris_fw_unload(core);
+>=20
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 if (!ret)
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 iris_=
+vpu_power_off(core);
+>=20
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 iris_hfi_queues_deinit(core);
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 core->state =3D IRIS_CORE_DEINIT;
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 }
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 mutex_unlock(&core->lock);
+>=20
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (!ret)
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 pm_runtime_put_sync(core->dev);
+> }
+>=20
+> static int iris_wait_for_system_response(struct iris_core *core)
+> {
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 int ret;
+>=20
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (core->state =3D=3D IRIS_C=
+ORE_ERROR)
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 return -EIO;
+>=20
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ret =3D wait_for_completion_t=
+imeout(&core->core_init_done,
+>=20
+> msecs_to_jiffies(HW_RESPONSE_TIMEOUT_VALUE));
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (!ret) {
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 core->state =3D IRIS_CORE_ERROR;
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 return -ETIMEDOUT;
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 }
+>=20
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 return 0;
+> }
+>=20
+> struct iris_core {
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 enum iris_core_state=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 state;
+> <snip>
+>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 struct mutex=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0 lock; /* lock for core=20
+> related operations */
+> };
+>=20
+> So... is core->state, the literal state variable for the whole core=20
+> protected by this mutex or not ?
+>=20
+> This code looks pretty racy to me right now.
+>=20
+> ---
+> bod
 
-I tested patches 1-7 on the Xiaomi Mi 9 SE (SDM712, PM660), on 7.3.7,
-with a board DT of my own: sink only, data role device, sink PDOs of
-5 V and 9 V at 3 A, and the PD PHY supplied from L7B as on the stock
-firmware.
+There should be _one_ state transition function whose job it is in life=20
+is to own the state transition and it should _require_ holding the lock.
 
-- With a PD charger offering 5-20 V at 3 A and PPS, TCPM requested the
-  9 V 3 A PDO and reached SNK_READY within half a second, and the
-  Discover Identity AMS completed. Sink PDOs of 9 V 2 A and 9 V 1.2 A
-  gave contracts of 2 A and 1.2 A. Repeated plugging and unplugging
-  over several hours of charger tests caused no trouble.
-- On a PC port without PD, TCPM went through the soft and hard resets
-  to SNK_READY at 5 V, and the USB peripheral kept working.
-- On this board USBIN_ADAPTER_ALLOW_CFG already reads 5 V to 9 V
-  (qcom_smbx doesn't write it), so the 9 V PDO needed no charger change.
+I realising I'm ranting but nonetheless we have
 
-Tested-by: Andrey Derkach <gabin278@gmail.com> # Xiaomi Mi 9 SE (PM660), patches 1-7
+- mutex_unlock(&core->mutex);
+- wait_for_system_response()
+   modifies the state for the system, no locking
+- deinit();
+   Takes the lock again, modifies the state
 
-Two things I saw that may help with the qcom_smbx overlap discussed in
-this thread:
+?
 
-The qcom_smbx init sequence clears the power role command bits of
-TYPE_C_INTRPT_ENB_SOFTWARE_CTRL (0x1368), which the gen1 backend sets.
-The built-in charger normally probes long before the port, but in my
-setup it takes the port's power supply as its supplier (for the PD
-contract's current), so it probed right after the port registered. Its
-init then undid TCPM's CC open during the port reset: CC came back
-100 ms into PORT_RESET_WAIT_OFF. TCPM recovered when it started
-toggling, but it's one more reason to move that write to the Type-C
-driver, as you suggested.
+I realise its not specifically the bug you're fixing but it highlights=20
+some pretty broken locking here, your patch highlights it.
 
-TCPM's port reset at registration opens CC (TYPEC_DISABLE_CMD) for about
-a second, and the PM660 starts its BC1.2 detection (APSD) over on
-re-attach: TYPE_C_CFG reads 0xc8 here, so APSD_START_ON_CC and
-WAIT_FOR_APSD are set, though not by qcom_smbx. On a PC port a
-detection then takes about 1.4 s. qcom_smbx reruns APSD every 1.3 s
-while it isn't done, so when its status work runs in that window, as it
-did when the charger probed right after the port, the detection never
-finishes: usb_type returns -EAGAIN and the input current limit stays at
-500 mA. That one is for qcom_smbx rather than this series.
+---
+bod
 
-Thanks,
-Andrey
