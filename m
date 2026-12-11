@@ -1,54 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.238
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797019054;
-	b=iybAcO6wXCjpUjj+9n0CL3GPwlzfl11VmULtSRlW+BxTHqB6iYU4MEvNEfXxdgrml3dL
-	 1qJKKyb6HZVlwqi20Qbu8MISl9X+kQD0QAOdjcNedEpo4FGD1vpCPdxwVgnGP4z99Keoc
-	 3PpiuZf9Yjt4vJ2ntlP9rPmIlHDZdSoIJhAy1yPJ8z4b0wAhxGgwLPMIC48VewiuQ9YwG
-	 L7NNqvPldo6ZZ5u8nOD3YZaTCQDsePUi1hR9FGL8pruYnA+ydcCNcItj8ZU9n90nqDPYL
-	 IPKdFO7AT+zy2jmwYjb3bPtW7OEsEsEtVgrwQCuedE7878UciXodvKCJFBvh7FPz0FQ==
+	t=1797023080;
+	b=fNJWU7XVouHwb7mAHCBHl3k8nEGPCOI7LQYBvnGJr42EDOPY9iZROKntDydsHnV/lL5w
+	 kmZdz5E1ADh+NAp73dBXSnv41aRVq/DqdETQMn8k7HGwBE00ZgsXaEusI/5VUu/Yzfx4V
+	 v4jTXwu/Nl/VtsU4i5XDrdOs0RISVQVqZrIij/gJSMd4nkz9P2x3tpD7JEU4IsQjFbeHC
+	 Ha1wTbv6yDdyZbRA5NL57wkjYnu8E5/d8k536Ev8Z4wpz+gco2NGAbL/KB44m8Vu/LlCV
+	 Hz2F5lbSBjD/onqBK/T7smw90JPyhU6WexhGOkoP3EoAIT6kdhxRlfcldBoqPn+hxrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797019054;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=14MPJsu3YmBzDz6+BMuerAHuVzvM6qU1YsXu++XFFH8=;
-	b=TgbJKv3cXDM66JM4OL2gJ51fsA8wdZejX0ZaPRLdfo+TYyX0RLwLs6DxWgIS8TOuej92
-	 lnxaRrmy7wPnot2/vtihsRgPlpMCcyOpFwdCwVuF8ZbSTcPsg2nM4BWP6P0ydGym9x6Gz
-	 obPHeEfwJPYvwCFWg3zPVtdPsbMF36Gw+91HeQO19VxbKkh4NkdyFnU3AtQLIoOnz3a9i
-	 hs0vs92TfymfqMiAaMQpIm4XvsBD+i9oSGIJLln3I/cUw4KRouoOUHlr9EzuorXwzVkuZ
-	 fjvZZ3pC45onGTAPtL20xlwCQLvZnqt9IQK5sBMF9kzWHxTbb+tgM12Ryj645Nmispg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797023080;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=6HylqXMRq+7Cvy3CJMxMTptHeU97JMVI3wXh7+KloI0=;
+	b=oNkczA1p2AR2Ftm0l5M2uNzX4IIwu3Xzv8+J69yEDhtY0V3LkIDDR5sDqgSpvH38ijOn
+	 IBk9rLsrLJNHg3nQeNyG5owabJHnhv9+EYkAZXnzzDu+4BsB5DzYfzS0fiZETeufukNNF
+	 Yzc/7z5575+WOgSM5fkOAdgpdoxkBJXoDYGheoSETEy7nSu/8mf+eSNNITzfXVTdyRaEf
+	 G17s19JMbIeM/GirxMQsRPet7eGJQYoqF1nFoVf5ckOcEjZO3qsQgTFwg29fLvOy5omzb
+	 sjkI1iN6yPrH7tO0/qzpW9KN+6jENuyIQkdqdMDBysMsUnKaRf1btOg5LZdOlJclpvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ANtfDvhd;
-	arc=none smtp.remote-ip=91.218.175.238
-Received: from mta0.migadu.com (out-238.mta0.migadu.com [91.218.175.238])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SYFXVooX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 433AA606A327
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 19:57:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 433AA606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2912A606A31A;
+	Fri, 11 Dec 2026 21:04:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ANtfDvhd
-X-Envelope-To: linux-arm-msm@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=U+hUyMboVwOzCjbhs9Ip9WnASa3wjSBvrwGmzyloX08=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797019051; v=1; x=1797623851;
- b=ANtfDvhdWy93ZWV2/NcBHM5qerG+UL7aBWetmAyhButTXrSRtykBwKONkTHLCGIzf4WUN3j7
- abe9xgxqJheBaKjsiyrDP1UMzYQB88FwEM5CH0sPyJ97gdS8tATFXI+XWA3kiXSamjj5KPi9B++
- zvDjRGorj9ulyD0VEPWujJ9M=
-X-Envelope-To: linux-arm-msm@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b7cdf63bea5c54e8;
-	Fri, 11 Dec 2026 19:57:31 +0000
-X-Mizu-Trace-ID: b7cdf63bea5c54e8
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <e2541cbe-2cff-4729-bed2-24b8f7e88596@linux.dev>
-Date: Fri, 11 Dec 2026 20:56:43 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SYFXVooX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9D041F01563;
+	Fri, 11 Dec 2026 21:04:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797023080;
+	bh=6HylqXMRq+7Cvy3CJMxMTptHeU97JMVI3wXh7+KloI0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SYFXVooX8mXDrIeXg9lwKQv08zlzdrsKhZoc/PTJypcIfVTBsG18/5ctYPuDsxFM0
+	 3sZXhQuoFQ0ePHr30TDAN8dLpgRXB0KJmcUX9zK5g3Y3xOjnXnHCLT57Ctb2OtoNFt
+	 hi+VEIj2D9FGRI6DT67eXGHHRuGA9USwOxm4NSCLpwewodJanXXczEWwWx3WDozR7x
+	 hUBvR4lzXbD+fqFOXkxkuO6DODeudjdC2BHDMY4o7MDJjG4BnWTwdJniESbgSnNa0m
+	 7lndULOIyKZeCXZD7ZzpwSP2j2k10l7B3lTXo6LPXMl21mNVoog+Iq8R/zgTSxH6vO
+	 Ac66HHH4YQ35g==
+Date: Fri, 11 Dec 2026 15:04:36 -0600
+From: Bjorn Andersson <andersson@kernel.org>
+To: Pankaj Patil <pankaj.patil@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] arm64: defconfig: Enable BINFMT_MISC as built-in
+Message-ID: <axxk-VY-RBOPXclw@zenbook>
+References: <20261210-enable_binfmt_misc-v1-1-f4f81c7db2e9@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -58,72 +55,50 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] soundwire: Remove bus argument from
- sdw_extract_slave_id()
-To: Richard Fitzgerald <rf@opensource.cirrus.com>, vkoul@kernel.org,
- yung-chuan.liao@linux.intel.com, srini@kernel.org
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, patches@opensource.cirrus.com
-References: <20261211165259.3071677-1-rf@opensource.cirrus.com>
-Content-Language: en-US
-From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-In-Reply-To: <20261211165259.3071677-1-rf@opensource.cirrus.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210-enable_binfmt_misc-v1-1-f4f81c7db2e9@oss.qualcomm.com>
 
-On 12/11/26 17:52, Richard Fitzgerald wrote:
-> The struct sdw_bus * argument to sdw_extract_slave_id() isn't needed for
-> the ID conversion that this helper function performs.
-
-no objections.
-
-> The bus argument was only used to get a struct device * for two dev_dbg()
-> statements. This forced callers to have a valid struct sdw_bus object just
-> to convert an ID from u64 to struct sdw_slave_id.
+On Thu, Dec 10, 2026 at 12:51:10PM +0530, Pankaj Patil wrote:
+> Mark binfmt_misc as y to enable plugging in of wrapper-driven binary
+> formats in kernel for arm64, E.g - cross-architecture dockers
+> This config is marked as y in x86 defconfig as well
 > 
-> The debug print is now a utility function sdw_debug_log_slave_id() that
-> can be used anywhere and only requires a struct device *.
 
-but you removed the first log, see below?
+Are you actually running such use cases on the upstream kernel?
+Typically this kind of adventures happens on systems running e.g. distro
+kernels - and this isn't the only config necessary to run Docker (if
+that's what dockers refers to).
 
-> diff --git a/drivers/soundwire/bus.c b/drivers/soundwire/bus.c
-> index 15c66effbf4f..a5a2420ebe8b 100644
-> --- a/drivers/soundwire/bus.c
-> +++ b/drivers/soundwire/bus.c
-> @@ -794,22 +794,23 @@ static int sdw_assign_device_num(struct sdw_slave *slave)
->  	return 0;
->  }
->  
-> -void sdw_extract_slave_id(struct sdw_bus *bus,
-> -			  u64 addr, struct sdw_slave_id *id)
-> +void sdw_extract_slave_id(u64 addr, struct sdw_slave_id *id)
->  {
-> -	dev_dbg(bus->dev, "SDW Slave Addr: %llx\n", addr);
-> -
+Please help me understand that there's a benefit to have this in the
+upstream kernel defconfig.
 
-unless I am mistaken, this patch removes this specific log, doesn't it?
-I personally liked it, it was helpful to search if there was a matching
-_ADR in the DSDT tables. IIRC this was also the same ID used for machine
-driver tables.
+Regards,
+Bjorn
 
-The other log which breaks down the different fields is more
-human-friendly but it's less useful to track mismatches between board
-setup and actual hardware.
-
->  	id->sdw_version = SDW_VERSION(addr);
->  	id->unique_id = SDW_UNIQUE_ID(addr);
->  	id->mfg_id = SDW_MFG_ID(addr);
->  	id->part_id = SDW_PART_ID(addr);
->  	id->class_id = SDW_CLASS_ID(addr);
-> +}
-> +EXPORT_SYMBOL(sdw_extract_slave_id);
->  
-> -	dev_dbg(bus->dev,
-> +void sdw_debug_log_slave_id(struct device *dev, const struct sdw_slave_id *id)
-
-could we add the adr as a parameter and keep the existing log?
-
-> -	sdw_extract_slave_id(bus, addr, id);
-> +	sdw_extract_slave_id(addr, id);
-> +	sdw_debug_log_slave_id(bus->dev, id);
+> Signed-off-by: Pankaj Patil <pankaj.patil@oss.qualcomm.com>
+> ---
+>  arch/arm64/configs/defconfig | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
+> index 815d609dcab7..06beb3641bdb 100644
+> --- a/arch/arm64/configs/defconfig
+> +++ b/arch/arm64/configs/defconfig
+> @@ -16,6 +16,7 @@ CONFIG_IKCONFIG=y
+>  CONFIG_IKCONFIG_PROC=y
+>  CONFIG_NUMA_BALANCING=y
+>  CONFIG_MEMCG=y
+> +CONFIG_BINFMT_MISC=y
+>  CONFIG_BLK_CGROUP=y
+>  CONFIG_CGROUP_PIDS=y
+>  CONFIG_CGROUP_FREEZER=y
+> 
+> ---
+> base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
+> change-id: 20261210-enable_binfmt_misc-bda118ec1680
+> 
+> Best regards,
+> --  
+> Pankaj Patil <pankaj.patil@oss.qualcomm.com>
+> 
