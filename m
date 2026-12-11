@@ -1,45 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796959541;
-	b=ZQqdnEsu/Rx7BARpAolbklduLAL2kPtypaaFVZRRRcL/qcFUicaYuiKMQZ11dMSyOPz/
-	 44+/IBsx0A13udf8ggaSbj7S5GwG+PmjET9NpJY9AobS33LRrYbMnih9YCwjqigiDmS26
-	 z1E95+b6FKZNpZa8yOx2mfrwX+AsOqPrClxWCVoeFb41Vw3AvD9aIZA9tR1cYynt/9biZ
-	 v/GjpEHyGhXa/eEnesX7nrwgaHpUSk/90e/hg/kPR/vCQDs96CzLWx7u92Syh8l+yZIeZ
-	 lcq1kheZLbrF7t8dVVxBbQ3UdmYu0X/8UbvGFS0hXHmLaJ7wQyLxY41Nm/AphTUxg5g==
+	t=1796960361;
+	b=dFDC5VVN6PpPOKTQ4QXksxUgW1r5eTXBryRRhkCyY58Mq2Kan7YGBFTSLrEro7lpm1HH
+	 GtTDreME48JNRs+CukyTLQJt/ZfrfeFqIHrKzNQO65qZHvd2ewj27UNrUw0vtTlR7D/C9
+	 fNOa4MzvjoLLapBaE5AR87Wi0wfghfBL3RUF0qdpiChEQtTZ6+jTyMOdHCiiddKuPyhef
+	 8bwBRBy9+uNQ/Xa4tIax0ejxeLx5qC8tyP0tbyNiOv6+xGm3IgaE4HByXeqrhfhflmwSH
+	 u/AScBnzWKgcaIXj/nt3WnGARGwLBQ5sgqVsjZPXO4L/ynqN0L64dZqYcWcO3z6IwUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796959541;
-	h=Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=6TXNDncILeN6MUcwVUKp8sdBWvl21lFYgSbu64bSnEw=;
-	b=I09gO6WbnNLh7PpUWSzxPDfU/DCAyLIvVrtT0oLZvqJl/Od56GGypJZppTm28CeS3PZ1
-	 cCLncBAn5cTxEXH3cAswc02EQBiKYP1z3ExiMjBUsO7sHEuaWIrPK0jTG4UxCCbTnA03B
-	 W5YCgDmsOD4VEzD3j/6R8Q6cAV6d8YjcWz6/eL8KKZqDEMnyZHBLxWvn10rxOfpRRJMGw
-	 8j3r1tJBvjQaipyTUDsBvHkpk/CwCOyh09IGpdLUyn5DJC6NwQ0yK3lktqypO+vu8Ajv9
-	 KGmDBVvoAvi98031DRyyNdWoku8g0l2Y+xD5MbmNAqAaqT585SkIOLr37p+/q+SU5pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796960361;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=qTMUrPNd8wCpllof4l/rt5/rZgOlEpFqdsaxc/K3DVY=;
+	b=HKBCuxeOHAk1d4Gylyv/qqxPN1NQ6NwQbcJFN5iaASN0xu/f385poezC+mTCEte5+wqa
+	 btmDpHwXXUmqL3584fI3udGgCd4R/XqkNtQOqihLkrnxK2eOptysAzT5N2is58YCLXcqf
+	 VO08+t4hB2HpxsOeTzYmhXSvZXlkAYZgsuUgeW/8NFmp9nrcwIAu/BnlXMqhxn3Dm/9KW
+	 +koI7SjY4Zvkt+i+qiSBh+mkP7AndjjVTluTIlQ+BxjYNJCyf8KA3c/x9AE9inILzqxIi
+	 q0US4QipKohCJUQl0cr7NHPOGGS8kIrEy9GImN6sBn/fxMIpULr7bYKA+numHuSaJSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mpa0z3CW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27EBB606A31A;
-	Fri, 11 Dec 2026 03:25:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 762391F0093B;
-	Fri, 11 Dec 2026 03:25:40 +0000 (UTC)
-Date: Thu, 10 Dec 2026 21:25:39 -0600
-From: Clark Williams <clark.williams@gmail.com>
-To: Xilin Wu <sophon@radxa.com>
-Cc: Georgi Djakov <djakov@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
-	dragon@radxa.com
-Subject: Re: [PATCH] interconnect: qcom: sc8280xp: Keep CN1 and PCI0 alive in
- the wake set
-Message-ID: <axttMx_QMss3JfoW@demetrius>
-References: <20261205-sc8280xp-icc-d3cold-v1-1-931b141891f5@radxa.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9C72606A325
+	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 03:39:21 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mpa0z3CW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9A261F0093B;
+	Fri, 11 Dec 2026 03:39:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796960361;
+	bh=qTMUrPNd8wCpllof4l/rt5/rZgOlEpFqdsaxc/K3DVY=;
+	h=From:To:Cc:Subject:Date;
+	b=Mpa0z3CWOvQlKFL0FbfwErBVUXPboDi81ghiPSId0nN3Udi+nFq/cX1aAE4kc7cep
+	 j2VKlV9poZN2epXdQRs0z5d1NNz+UpOK/kvk1HNHG3fxu8BWn163EswDBMEgonMyIz
+	 mTTRp3qgsphIArjMfdP8iTS1vvgpNX3vC+KBvZ9KrVG7zjcqSMiyTx0T2VyNwqn/kF
+	 ep+oPYiMdwOc2STuLvQrf/tsiYkEepypO+RYM7zcS6Vet8Y1m492JnhIjvLQBojjxx
+	 Ml7guwM+Lx009St2KKx8Xi0i5SfSQffXfUC7YaUE5Ydwzb1tNzx8U30cwd0cTp4MDU
+	 wVnsaF9E4P3Lw==
+From: Bjorn Andersson <andersson@kernel.org>
+To: arm@kernel.org,
+	soc@kernel.org
+Cc: linux-arm-msm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: [GIT PULL] One more Arm64 DeviceTree fix for 7.4
+Date: Thu, 10 Dec 2026 21:39:17 -0600
+Message-ID: <20261211033918.825137-1-andersson@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -49,39 +58,31 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261205-sc8280xp-icc-d3cold-v1-1-931b141891f5@radxa.com>
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 05, 2026 at 11:39:58PM +0800, Xilin Wu wrote:
-> When the SoC leaves its deepest system low power state (CX collapse and
-> AOSS sleep), the secure firmware (icbuarb_target_d4_exit()) restores the
-> QoS and safety registers of the aggregate NoC, including those of the
-> PCIe master ports, e.g. the XM_PCIE3_0 QoS generator at 0x1712000. If
-> every PCIe controller is in D3cold, Linux holds no vote on the PCIe NoC
-> (PCI0) and its configuration path (CN1), so these writes hit an
-> unclocked NoC: a fatal NoC error, the secure watchdog expires and the
-> board is reset by PS_HOLD during s2idle.
-> 
-> Mark both BCMs keepalive. They then get a minimal vote in the active and
-> wake sets but none in the sleep set, so the NoCs are clocked again when
-> the firmware runs on wakeup, without keeping the SoC out of CX collapse.
-> 
-> Fixes: f29dabda7917 ("interconnect: qcom: Add SC8280XP interconnect provider")
-> Fixes: 2cc0e7454c78 ("PCI: qcom: Add D3cold support")
-> Signed-off-by: Xilin Wu <sophon@radxa.com>
-> ---
->  drivers/interconnect/qcom/sc8280xp.c | 2 ++
->  1 file changed, 2 insertions(+)
 
-Reproduced on latest Fedora 45 7.3 kernel on x13s. Applying this patch
-fixed the resume issue.
+The following changes since commit 67b58fac77db8d2653e53266f62964cba96397fb:
 
-Tested-by: Clark Williams <clrkwllms@kernel.org> # sc8280xp-lenovo-thinkpad-x13s
+  arm64: dts: qcom: ipq6018: Drop undocumented 'qcom,ipq6018-wcss-pil' (2026-11-07 18:49:24 -0600)
 
-Thanks for the patch,
+are available in the Git repository at:
 
-Clark Williams
--- 
-The United States Coast Guard
-Ruining Natural Selection since 1790
+  https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux.git tags/qcom-arm64-fixes-for-7.4-2
+
+for you to fetch changes up to c9ce314711bc587963f3a2d90400df95eb4e4cf0:
+
+  arm64: dts: qcom: lemans: fix iommus SID mask for ethernet nodes (2026-12-02 16:16:27 -0600)
+
+----------------------------------------------------------------
+One more Arm64 DeviceTree fix for 7.4
+
+Fix the incorrect SMMU stream ID for the two Ethernet nodes on Lemans
+which are rejected by the hypervisor and results in the platform failing
+to boot.
+
+----------------------------------------------------------------
+Bartosz Golaszewski (1):
+      arm64: dts: qcom: lemans: fix iommus SID mask for ethernet nodes
+
+ arch/arm64/boot/dts/qcom/lemans.dtsi | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
