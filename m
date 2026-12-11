@@ -1,125 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796986484;
-	b=kdmKEQvOfFrzsG7ZS9BmaN649uKCmXOxbNg1xQGFLp2rLH6g9bpJmEJ4+Zhr6Dx2sKp5
-	 8K3GwXXKkSQk3nU1DCeZ/dyE4MWeMo5OuF1uYOwLCvqhDf4NpdmqZLJpXReKUSOj3BQZb
-	 c7zIh/6m1f6w3uA3WeipvKat0nznoa0cAE39FeXvu0Jic6jKunnpzh0BTKG5HLkU4uxAU
-	 2ziaqqC3827iQ5dWvS/f6kt+7yI3i6Q8OQwhokg9hPHHAWUS9f8Xm6i6Xe2Tp3GzhRFt4
-	 3Z+oMcBYuIy8fP+/i+YIbrrFIDrCCStcg98eRh1MPdiZo0SN3t6XRq5viaK0psd4wLw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986484;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796986486;
+	b=ljRXnhQYHxPhOxZzSSwCQ9wi7KZBkBUveIoKBVMPGDsy1Pg+4IsBcAdOnWEO99cA66Vl
+	 ++wvITQM5VWmlqc5nHlDKgnkvv4h4kqu6LphrGObnv+yR7EtIyinstvVaa9H2KNyjFFRu
+	 nZfhJTMj/MZZmWnl8rPMzxX2LAnkx7hyz7vMfQH8WGSPjgFc1ttocJs5gxqwret2/AxiR
+	 UZrpWDcmYDtShLGUoFJaq7W8TPx4Ns06R1p/moUKupdgCsPYeS0me3I+2JAxkRVCy+d7G
+	 s2ie8mL1YO8zpg5zbDxzoZZ7ZSXC7hrL/y7hWa9+qxOxX4YwT9VRJJ1Pne3VJCwd/xw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796986486;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=DMHQM0U8roMqdsZSK4GL/um9KyESEbTm3LikTox1kMA=;
-	b=HuuDiZ0+d3lxuW6xyOLEujuUqKfIeT+JlGGPffGpUNTL9E6vcikxBO/e5/3ENr8tJeUV
-	 8WaUrH/OJwq1cO1Q9tEBeropkT/aEHWUfMBgVFGzwHj3DUwtnqX3E3WN6qREEUdyb6FSl
-	 q/J2lnkMY5a51z02EgmRwL85MNeZJ8dUYzEAHEeVTjuhLtSnQX/hooddvYvwGimpE9O+d
-	 Fyb7S8bZN3m7CDixEhx8zt+4V0HzT/Ujuf7uRT9XokIv+AYY8ogXfT1EjBWera/dsITAf
-	 2TTP94X1qMMz79J8lhBKCOUF3vVNxw3bO9N4uHt5uAuH1goky1duhcP/wVBbEMCeX6g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	bh=d73mvRtBMJaimIPKRQ/cDECZ2CfceootbFwmR/vrGDo=;
+	b=zbifj6FYJBdaVPXOImFuu8XXxZUicaoo10jv859ZBmtVZ9fucNUWNTrmSQNWjICaBuAe
+	 zJBI990YWEeCBMKpE9THbFyO6nwNpEClLT7lLTYxn4nrvQxfYslxinBLYPHzz1vDSqoNh
+	 RKG0CQ95jp9Hd/FZUaqccpmBmyXhyX3Tc9Hma6yeyIiTo0pu9kkJYm3DjJcAtRfRhJK+D
+	 d34wFdQo6SFs/331031/y6hblscIjp7EU8GY4ACnombZD9z+9PggdaN6eL0sE3HkuWX5a
+	 /UUz+uvWbi4uG+ydcKEwHmscFMjs74fBZsLC4NXpNnFVMsmY6ZXlYtvnEi81RC4KpWg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FFSma6mX;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=F9MtYwZ7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ljV7gIyF;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aMub8WYt;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EF89606A329
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 10:54:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EF89606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BB3C606A33C
+	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 10:54:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BB3C606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FFSma6mX;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=F9MtYwZ7
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pBRe2380266
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 10:54:42 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ljV7gIyF;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aMub8WYt
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pB0m074129
+	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 10:54:45 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	DMHQM0U8roMqdsZSK4GL/um9KyESEbTm3LikTox1kMA=; b=FFSma6mXTQPoB1Qq
-	JIfVdeU9WYKGd/S3SgY5x02ZRYF5Zvn+7N9ZJZXAvMrqyLMa7/KeKXo4nv26VecU
-	cCRyis2+gCE3GC70J419vtL/xdh0YVlPViZEwaD6908rcjJKDUm+B1c6csxfklDB
-	LTfWZo1Eg7AHKC5ojcZQmZFDtEQWY0nNrJlH6CZcs7uiBoWHr5L0RdXEPceFKvR+
-	Amj7/ji/yBb1wQuHrE4wcEMsfh9VRSjTjaYYcYLIshytJ6WXeCliXv3tMD/EuOlT
-	Rqc7KiirN86Ta5EuQeCG74YqdtnNQbB/fCtOScRoMR+WTzPyR5jdjldyIAa5jxS2
-	E9ZRgw==
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg6fba2fy-1
+	d73mvRtBMJaimIPKRQ/cDECZ2CfceootbFwmR/vrGDo=; b=ljV7gIyFh7go2JqT
+	fOYsXWt2bsoLKO+n4cYYbA1Y/s4Nr86MbILAWXO3l3njaPrQnKHmfbiAB71VQ8eM
+	dP2ul9Zn6KGVNKZN6NGLu4Bo1TRh+lko3EcOfZh1dNgs6Qmhwq5Dy0KM2jpm9Tpc
+	4DoTwKwXnU1sKmKakQ+kYpE2LX8cKWAuOnbZkwP2aPJX9hpQSESDRJN23uBeJLRz
+	hHC1vOU8iabDV9L2baddHtF5dI0G49g79oIKUvy6L+KGC+STu3k0UAofjMLH6DIa
+	Lya/qOxnzDEjvIi8xJbqY/S2JD5qQ+pjm9nzZyz7NdsNeZrdopRqt0SE+1aRhdPi
+	jXTHFA==
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbt91042-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 10:54:42 +0000 (GMT)
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-923d6121736so15600136d6.3
-        for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 02:54:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796986482; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kpvEaMUxUI/2gyTKaNp40bniZ+As3gzhALVF6nVyy9UnI0bb2RLbDWcSinRZI0Ksez
-         MxrwtMVHRel02UejdL1Xd6qxY9iaoBv3Vp7aJj+zVBja3dwLGXr0V4lS0angfmzz7tx7
-         HLC+hm2RH/hXIVFntkISdamvTr1BkgJ9bLFr1Ij6hjcrCKJOdScZ3zBRMjHn20K5HiEE
-         s0jQtT5uMz+THFWLOTKt4rSLHf2bz1At1rH4CbGgvTGFy/UhGmlf2/9dMfdJ+Y2H0LTh
-         nIhxT/aMdLMfsXkgyBwmFDwokv78o1OF6rYFr0RDPlH3LuR+uY9VoATC23OxfxC1ZZwJ
-         bPsA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=DMHQM0U8roMqdsZSK4GL/um9KyESEbTm3LikTox1kMA=;
-        fh=sA3NFbI6CJyuBv7xEhCgg13lVUs6ClM/0YZU3jJjs1M=;
-        b=BVova49gZRtPaQjRWaoEby9D+aCAOPegzUcDcflpszUd0UyM3TnK/ea8ew2GWWcxFW
-         OKL/68lRX2S3kqq1Pl62XU2sMKhpKXulz+TY9KHSnhnvnkG+8BCjwF+bFCvD/UTB3OKJ
-         cq7WLLq0lcLfYjETR+WhcCTPX2Su10OkM9V+JeSHJzOq42b+zOWl9RZmL3xezxBl/j37
-         bk+UlK/2NxM+TWpzSXHaSXDWdGFeWzTxJANxoE1j2Ep34uSggbgrCCnqGz2HNO6gsc6s
-         9ALuksXHaufHIsONNrPKdcX/iJmkmnpp5QCa2Wj9v0pqaK9FcnI1coV3aQJNTwbvZ0KH
-         YMSQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 10:54:44 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b57ee0749fso769521a91.1
+        for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 02:54:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796986482; x=1797591282; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=DMHQM0U8roMqdsZSK4GL/um9KyESEbTm3LikTox1kMA=;
-        b=F9MtYwZ7/nP8sWwD6PGZbKi9O8sUs2coiT7ZpFcgBIwhee7cvGhZieUU6l0xE1EkZh
-         UnbJXgP7YNNYWD4LQdb3ijX2uvhyBAFcan3/Vk4XXO6lCs00O55tWCh56/JkSw0tSAQh
-         gJeJkgp6knJiTe7tLEf8sh3P2CbR6jr0LuojIzQE4R3gDe0pw+D+2WdYX4Evcv0IMfiU
-         Tu3bA0qKWLxR1PXpsJzqE+761rHPXrecFr7z7FnbQCUcsqf1Qwyvep4dc832tkgRd99L
-         cKwlmG0PEZ5Jbr0RIVIFTxmG7A9aH7kQ9iZZgm9DhSBkoSaqnpw9xDxC6eBRrHZP0bl5
-         8WoA==
+        d=oss.qualcomm.com; s=google; t=1796986484; x=1797591284; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=d73mvRtBMJaimIPKRQ/cDECZ2CfceootbFwmR/vrGDo=;
+        b=aMub8WYtUH7Mgj/Pmhxu10iHyoYzFp7XsQqSHvQNvCUp4RYR5TcdH9lqrwnMJq6gri
+         2jHmL+I6UBwAp/50j06aXsJq+mlweYCmsQQpycbrFx+nF8aCNm2l9CVXpNo6Zm/oN62k
+         pQyDm1R9YZyHjk1v4fUQlH9V2xZMYZI2LetCjJasU1cD9PsP7OgaqyouotU2U13ohege
+         23E79cWp4AcFNbqJ8joH6qTY7g1AbX15l0UZ5zkuMbJqXH6E9OLtNu/JC33ZV6dpJcuI
+         xGgxARDU4RRVIDaIX2OThgn+oMVOhm9wT/+T64XjMu2HnHIhV4z91SrqdeifV4MciVYq
+         7jaQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796986482; x=1797591282;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796986484; x=1797591284;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=DMHQM0U8roMqdsZSK4GL/um9KyESEbTm3LikTox1kMA=;
-        b=iy1P/EBqffpReJsa7pxTCSea4blWJqYa3VTN/EGbuEoMFIzRexSEvgG7Egr3Z3hA64
-         Wylmdu0xxGntXaO2Vuv8S/dMM1QCSmh8P4Jr5ALNdtSEqGS2ULcCW1zoLfsAkt6hClPG
-         MOOuyV3B+kOaEbM9UmJohvZp9He2DPHJyWme6lcZ0v2PjD1TrmIFoL1+4HbXGSe6XDQY
-         F/MWkm0cPkJHOccfISQkO5usYwDVga0N1gHxLRYXUrCmr+PLnrf60x37wShj5pwQOHWi
-         QPt3LezWF0eqJagcAErYaylq34ST4CkOmCBUoUZezE+Ma/1N2gMAHjR9SQibZ+WwAo2H
-         MpGA==
-X-Forwarded-Encrypted: i=1; AL+hErGmYao4q7S52IjePpVMqqTVsr1Skh7Lq2KT6h6D6Fmjz6N5fz5pZftAiFuhkhtbVlVkpCkb6hyA/xc8juqg@vger.kernel.org
-X-Gm-Message-State: AB4q+uFZF7PGaszFTGdiwABiKkWISHvGjDQKQEnmIh6/rD900Nx3w4x5
-	WPOFNQrZHdQmAhC/rdPnnjuWegfrHsukwoAtlJIcIdQj/hSS1ETutRaw9Myi0/L0/yacuwV/g86
-	L9UIgtKdifHJVBP83yv36s9g9cjKHGPItHL2oCAxd0VPvGncoShkmbuU1dSfD0faTENmzw2v8nK
-	zZ0UmlYpfRy4/kSjdKTYcMVaIoPe/6PKeMqrSUMgfHffo=
-X-Gm-Gg: AZFdTZfw7AA7Gkc+BJULKSH2PSlCIADTzRo2B7lrqyKNXzvUXY8WLZmyuJmlowAbmi5
-	QI5NLc4bTauxi6CUea8NQJfvljI3EWygzrjnLRgY8s4z7wEPjrqzdM9LI4m6CTRjxZqyfT1+xpE
-	DAag6Uq8E/CowBoAf2FTqAJNwWtYb1FwYZYrwHkKl1aCq/2pC6HQda2Qa3+eIvBBkUO3gyI5F8N
-	E/yZF7O867Aqtnqpi9lmsPFpdF1K1NKlL1hbcxPwmY8TvUQH+HtNV213UjUuJH8KKZyOQmibJeF
-	7ATKkSW13w==
-X-Received: by 2002:a05:6214:5bca:b0:921:8138:409f with SMTP id 6a1803df08f44-923e573c1a2mr28187936d6.29.1796986481422;
-        Fri, 11 Dec 2026 02:54:41 -0800 (PST)
-X-Received: by 2002:a05:6214:5bca:b0:921:8138:409f with SMTP id
- 6a1803df08f44-923e573c1a2mr28187496d6.29.1796986480770; Fri, 11 Dec 2026
- 02:54:40 -0800 (PST)
+        bh=d73mvRtBMJaimIPKRQ/cDECZ2CfceootbFwmR/vrGDo=;
+        b=uxTcpWSDjO1OOWpbdEia+3EgmuNWMX7olcM/WCy7fUr9y7XgYRIM7JUrS/YUIjsFul
+         sYdZXXpE1Yjg1hdlRqHuzVPsrnmK5ftUjxmiyRKH0ysmcdejLPQqpQf5iPpFpW79wQo+
+         iMqzVR6Mx5dckX2bwjWEt+XuZo3Bj05QxVFVoIEiSpC0fVLdUpvSTVy4F5EyxaUVEZyh
+         OjiT7rT6r6tEO11FImqAOnxjxWpPIzw/Y7VRS2VO7mfaHo8uzo7ggJGHRonBVBgNY3M8
+         EvVQTIout5/Go3PWrUORmZ63ABZXzdM4xZAYcYjWBbLVL5Tk4w0ivbwY+uyqYk8niZBu
+         dNsA==
+X-Forwarded-Encrypted: i=1; AL+hErGcfT7wfRNWLbVcRS5pDu3+wIAAzncKhoAWsbTmG9ZsbMImDWl/FBsrz2LbJVgzdLhDJJ9vWe8Sal74AgBA@vger.kernel.org
+X-Gm-Message-State: AB4q+uHYqaamCfXPzWZuESsjYlKpmE3BzuhRRKyi3+xhpW24YcnWL4Os
+	lWsdIYUTminQEbidL1pIph+hahTNUwgp8XfPgDS15g18Fw3YU9AuBmfCn2tBLpp3Kwmcaq3jSWP
+	JWQTl7oBwI99OoXjvn5W4bGHs7TeJTIW51/bikpQ4vmeDcDD9ur36BNa6t1kqyO6WLXD7
+X-Gm-Gg: AZFdTZefn9cgNFpWfoJsfdKht0JTjpjd08Oe+vlTRMIb2VfDsvM2BXCvIrgR48x1dFd
+	1NXoPEmcBhgniT9KFibVZ6jxaajga1Ig2WH2LCjX+vVl1SbkLglhQdhEzPz+jpmOiBrxC/VbyqQ
+	n70MVEuiTsdlBR2/XJ47eqS7FBE3Dg7dJuEagSXkbC74z5T/xsQSsfU205Z4WzHSs3pO+04MnbW
+	SZGYg+m2UlI5l0UoVuPuE4me4tWGPZXL0Xz+l/yAS+U33AYkhBUHVdG8GKT9ZlWBx2T9w6dcQ5n
+	aLDS1o9SzRyohe7NOCH5C54o475aTczOFs5+HeKj6buxEDLNQvmzyB+Z1DFi1GquhbEwVoO6Pc6
+	QELEL9/q6MyxeybdU7RXLOlsXGdUEdePsBCons98BQNEFJw/UNI6B0e42hniru6tgYVV5prVyGi
+	A=
+X-Received: by 2002:a17:90b:2681:b0:3b4:402:b3fa with SMTP id 98e67ed59e1d1-3b8ba810f43mr1849040a91.18.1796986483928;
+        Fri, 11 Dec 2026 02:54:43 -0800 (PST)
+X-Received: by 2002:a17:90b:2681:b0:3b4:402:b3fa with SMTP id 98e67ed59e1d1-3b8ba810f43mr1849028a91.18.1796986483493;
+        Fri, 11 Dec 2026 02:54:43 -0800 (PST)
+Received: from hu-naala-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf4d8c3csm3079962a91.10.2026.12.11.02.54.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 02:54:43 -0800 (PST)
+From: Nabige Aala <nabige.aala@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 16:23:49 +0530
+Subject: [PATCH v5 05/10] drm/msm/dpu: Add INTF_9 and INTF_10 interrupts
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -129,198 +116,153 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203-qcom-bam-dmux-qmap-v1-0-abc2e80a03af@oss.qualcomm.com>
- <20261203-qcom-bam-dmux-qmap-v1-3-abc2e80a03af@oss.qualcomm.com>
- <CAFEp6-0y_p6uERq-RG0ivxijGyF3ROYs-R-PeRFh0Ry38ifLZA@mail.gmail.com> <8acb1731-4ab5-4a4d-a275-ba0099eb917c@oss.qualcomm.com>
-In-Reply-To: <8acb1731-4ab5-4a4d-a275-ba0099eb917c@oss.qualcomm.com>
-From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 11:54:28 +0100
-X-Gm-Features: Aa3M54qk00t5_oVTBiikIi_NbcesU6QbGiKOz643RPy7-CFIrcIea1s0dsoIPXI
-Message-ID: <CAFEp6-0foqcPHsqqrpfsh8ZFSZNY7Scb8q_R_qd2sGfJjj9ycw@mail.gmail.com>
-Subject: Re: [PATCH net-next 3/3] net: wwan: qcom_bam_dmux: enable QMAP if
- supported by the modem
-To: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-        Stephan Gerhold <stephan@gerhold.net>,
-        Sergey Ryazanov <ryazanov.s.a@gmail.com>,
-        Johannes Berg <johannes@sipsolutions.net>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, linux-arm-msm@vger.kernel.org,
-        dmaengine@vger.kernel.org, netdev@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0MyBTYWx0ZWRfX3F8Uet9PCv3Z
- DxskCTEvR+pqfGWe7S8hQa1DGu97OnhlB6nZxnd0Ov+UyhQADbFyS8U3wCXH1VkBZTMOJBgtsoT
- ToJFLPa05AVBujGSJUQ2HLs8DRQBR80=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0MyBTYWx0ZWRfX0r41pD9POWA8
- ou+NIZlm2cHAd2l3YWY0tSAaV2hhJGsg8GYU91tc6eaE+5eM3ReAPFiWRZ4rHzo9GgYB9UyiujE
- RSNFFH66ZcirQaU07fw+UgXerYhoTBKQSuq8yrZZ74bIQwSsT7IUYFhr+0HDAIDhHsmKSkHaC52
- L9Y3YfGiigdpJ1espGuboZFL7TzdOXY9AwQak2UBiupSLRLAlE5vJ9Gzue4HUsEDz+se+ua9wdp
- qUKvBS2SY8FVxYeVykM6u8m9PO8yIq2fTN9fF0p4gldSi99zVdsD7T8ac9TWWvFhDcH1oY4PwaD
- on2iChP6z1PowpXFm0pkOESFlZ5m/CnAhcBWW2/Z42aB1r+gBxRkViKrxJBeCtklEozqPuXjGaA
- kbZiPDx3ozmaZI7zq4+4bqqSIyxpnlmmEgbRTf7MOiCBnPlak58djC/zc6p+mWmRHliBS1afz3C
- v2JzHWuAete3amr868Q==
-X-Proofpoint-ORIG-GUID: x2S2MKvaY654CAMZBy01JqcVjlK9Qnwi
-X-Proofpoint-GUID: x2S2MKvaY654CAMZBy01JqcVjlK9Qnwi
-X-Authority-Analysis: v=2.4 cv=BvoIUoX5 c=1 sm=1 tr=0 ts=6b1bd672 cx=c_pps
- a=oc9J++0uMp73DTRD5QyR2A==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=YMgV9FUhrdKAYTUUvYB2:22 a=e5mUnYsNAAAA:8 a=EUspDBNiAAAA:8
- a=P8EOnnYCTJC1Y5i0SQcA:9 a=QEXdDO2ut3YA:10 a=iYH6xdkBrDN1Jqds4HTS:22
- a=Vxmtnl_E_bksehYqCbjh:22
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-nord-drv-dt-v5-5-e33a86730caa@oss.qualcomm.com>
+References: <20261211-nord-drv-dt-v5-0-e33a86730caa@oss.qualcomm.com>
+In-Reply-To: <20261211-nord-drv-dt-v5-0-e33a86730caa@oss.qualcomm.com>
+To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Dmitry Baryshkov <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Kuogee Hsieh <quic_khsieh@quicinc.com>,
+        Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Cc: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>,
+        Mahadevan P <mahadevan.p@oss.qualcomm.com>,
+        Nabige Aala <nabige.aala@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org
+X-Mailer: b4 0.16-dev-d5d98
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796986433; l=2859;
+ i=nabige.aala@oss.qualcomm.com; s=20260520; h=from:subject:message-id;
+ bh=gtsGUoS6D+p7iTLeYP8bYkfdrmRXnzW6DorfdZshJHQ=;
+ b=j3qpfY8NvCPMnu+C9c5hUrzZ7lcEKbWprRYaImHlsPePTdwp9veSsBlndFPq1EyT4sp/XfPon
+ sv92h5SFb7iBNDMixWAcxY+F0BHMOeAluIGMrUlmZ7WcrfgQmBuuhlC
+X-Developer-Key: i=nabige.aala@oss.qualcomm.com; a=ed25519;
+ pk=PYHJom8sPos1IGkrbCCsWiE7XTBQrQZd9jzAo051tgw=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0MyBTYWx0ZWRfXx8nMIumAI7Oj
+ vrECZ9QzUo7TtcddcfLomCbwYTwiNZdV0OypG4jUuq0ASMesG8RI/T78eBnkq+fbk3d9irMV6aV
+ orIOiAkUALXDsfxJc5XLARxyZcII1oo=
+X-Authority-Analysis: v=2.4 cv=VJBIDNPX c=1 sm=1 tr=0 ts=6b1bd674 cx=c_pps
+ a=RP+M6JBNLl+fLTcSJhASfg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=EUspDBNiAAAA:8 a=QKV3EQzOLTW8gb8NrR8A:9 a=QEXdDO2ut3YA:10
+ a=iS9zxrgQBfv6-_F4QbHw:22
+X-Proofpoint-GUID: 0xPyuD8cFFjevpleutHgl2kKK7O27bMZ
+X-Proofpoint-ORIG-GUID: 0xPyuD8cFFjevpleutHgl2kKK7O27bMZ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0MyBTYWx0ZWRfX5wVz/HSuKOda
+ wxf/HKCaVTH/6pPDdsYKxNneI8vRhcVLT+YQRFIIY/kP5ZCDCcl1t0tpfFdG0ekANDUNynsW8Dz
+ oYSz/wvZOQMjYlk1gGAoTQRuBPuwYhn1Gi5dkLbQApUayytJe/akn/KcIQj46e2ZiXHJp/6Ry1a
+ ttfkoTwMzlKbQeMPBI/ha88NHhZP+7VnODsw/0btNCgaBp//nfm9Ef8psHtc86dsbN00WeSKNZe
+ mQ33KH6gvZrm4Tv47A6ouS6kuLHG7lpb/fL1SoGpxKvu4xKPri3dvU0flcd4L70DMQ+kDE2kFuO
+ SsA5lL2XG6MS+paz+TnsHNc84g3Wx1uvVJeQ18zGL+UGVGNm9OZdq6Gv9aiho+nrKjcGaLtmlhJ
+ NEV2i7KMO10slnHrq6ZX+YbPltFQ7mmhtoE7d0IyTqRw6STd5lYXyao0nqkGDKEhtIup5hrNphO
+ fQB41rrNSlh6B2VisMg==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 phishscore=0 impostorscore=0 lowpriorityscore=0 adultscore=0
- malwarescore=0 suspectscore=0 clxscore=1015 priorityscore=1501 bulkscore=0
+ phishscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0 suspectscore=0
+ priorityscore=1501 clxscore=1015 adultscore=0 spamscore=0 malwarescore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110043
 
-On Fri, Dec 11, 2026 at 11:36=E2=80=AFAM Vishnu Santhosh
-<vishnu.santhosh@oss.qualcomm.com> wrote:
->
->
-> On 04-12-2026 12:52 am, Loic Poulain wrote:
-> > Hi Vishnu,
-> >
-> > On Thu, Dec 3, 2026 at 5:11=E2=80=AFPM Vishnu Santhosh
-> > <vishnu.santhosh@oss.qualcomm.com> wrote:
-> >> Newer modem firmware can use QMAP to carry several data connections ov=
-er
-> >> one BAM-DMUX channel, with the rmnet driver handling QMAP on top of th=
-e
-> >> BAM-DMUX network interfaces. The modem only enables QMAP on a channel =
-if
-> >> bit 1 is set in the signal byte of the OPEN command it receives. The
-> >> driver always sends 0, so QMAP stays disabled.
-> >>
-> >> The modem sets the same bit in its own OPEN command if it supports QMA=
-P.
-> >> Remember the bit for each channel and set it in the OPEN command sent =
-to
-> >> the modem. The modem always opens a channel before its network interfa=
-ce
-> >> is created, so the bit is known by the time ndo_open() sends the OPEN
-> >> command. Firmware that does not set the bit is not affected.
-> > How the user side knows it has to use QMAP/RMNET vs using the
-> > interface as raw IP.
->
-> Checked with our ModemManager team on how this is handled in userspace:
-> ModemManager selects between QMAP and Raw-IP based on the multiplex
-> property in MMSimpleConnectProperties [1] (for example,
-> mmcli -m any --simple-connect=3D"apn=3D<apn>,multiplex=3Drequired", or vi=
-a the
-> driver default in ModemManager).
->
-> When multiplexing is enabled, ModemManager configures QMAP on the modem
-> via QMI WDA / DPM and creates rmnet interfaces on top of wwanX;
-> otherwise it uses wwanX directly as Raw-IP. Echoing the signal bit in
-> the BAM-DMUX OPEN command is a prerequisite for the modem to use QMAP,
-> but does not switch the channel away from Raw-IP on its own.
+Add INTF_9 and INTF_10 support in the DPU interrupt tables for newer
+MDSS revisions used by Nord.
 
-So, does this mean that a channel opened with BAM_DMUX_OPEN_QMAP can
-send and receive both raw IP and QMAP payloads?
-If so, please clarify this in the commit message and/or an inline comment.
+This adds:
+- INTF_9 and INTF_10 to enum dpu_intf
+- matching MDP_INTF9_INTR and MDP_INTF10_INTR enum entries
+- interrupt register mappings in dpu_intr_set_7xxx and dpu_intr_set_13xx
 
-Regards,
-Loic
+The dpu_hw_intr_reg enum keeps MDP_INTFn_INTR entries contiguous (0..10),
+which matches how MDP_INTFn_INTR(intf) derives the index.
 
+Signed-off-by: Mahadevan P <mahadevan.p@oss.qualcomm.com>
+Signed-off-by: Nabige Aala <nabige.aala@oss.qualcomm.com>
+---
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c | 20 ++++++++++++++++++++
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.h |  2 ++
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_mdss.h       |  2 ++
+ 3 files changed, 24 insertions(+)
 
->
-> [1] https://www.freedesktop.org/software/ModemManager/doc/latest/libmm-gl=
-ib/MMSimpleConnectProperties.html
->
-> Thanks,
-> Vishnu
->
-> >
-> >> Co-developed-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
-> >> Signed-off-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
-> >> Signed-off-by: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
-> >> ---
-> >>   drivers/net/wwan/qcom_bam_dmux.c | 12 +++++++++++-
-> >>   1 file changed, 11 insertions(+), 1 deletion(-)
-> >>
-> >> diff --git a/drivers/net/wwan/qcom_bam_dmux.c b/drivers/net/wwan/qcom_=
-bam_dmux.c
-> >> index a7d05b1b8b1230d1d54e9a7abcbc16a16681797e..9e82a30b16a68d786cd752=
-3a8d6a8bb52dd9fe89 100644
-> >> --- a/drivers/net/wwan/qcom_bam_dmux.c
-> >> +++ b/drivers/net/wwan/qcom_bam_dmux.c
-> >> @@ -32,6 +32,9 @@
-> >>   #define BAM_DMUX_HDR_MAGIC             0x33fc
-> >>   #define BAM_DMUX_LEN_FROM_DMA          0xffff
-> >>
-> >> +/* Signal bits in OPEN commands */
-> >> +#define BAM_DMUX_OPEN_QMAP             BIT(1)
-> > It would be good to make the name reflect the field this bit belongs to=
-.
-> > Perhaps BAM_DMUX_OPEN_SIG_QMAP
->
-> Agreed on including SIG in the name. As Stephan pointed out on this
-> patch, bit 1 of the signal field is the dynamic MTU bit
-> (DYNAMIC_MTU_MASK downstream), which the modem requires in OPEN before
-> using QMAP and 0xffff-length packets. I will rename the macro to
-> BAM_DMUX_SIG_DYNAMIC_MTU in v2, so the name stays valid if full dynamic
-> MTU support is added in the future. Does that look fine to you?
->
-> Thanks,
-> Vishnu
->
-> >
-> >> +
-> >>   #define BAM_DMUX_AUTOSUSPEND_DELAY     1000
-> >>   #define BAM_DMUX_REMOTE_TIMEOUT                msecs_to_jiffies(2000=
-)
-> >>
-> >> @@ -90,6 +93,7 @@ struct bam_dmux {
-> >>          struct work_struct tx_wakeup_work;
-> >>
-> >>          DECLARE_BITMAP(remote_channels, BAM_DMUX_NUM_CH);
-> >> +       DECLARE_BITMAP(remote_qmap, BAM_DMUX_NUM_CH);
-> >>          struct work_struct register_netdev_work;
-> >>          struct net_device *netdevs[BAM_DMUX_NUM_CH];
-> >>   };
-> >> @@ -247,6 +251,8 @@ static int bam_dmux_send_cmd(struct bam_dmux_netde=
-v *bndev, u8 cmd)
-> >>          hdr->magic =3D BAM_DMUX_HDR_MAGIC;
-> >>          hdr->cmd =3D cmd;
-> >>          hdr->ch =3D bndev->ch;
-> >> +       if (cmd =3D=3D BAM_DMUX_CMD_OPEN && test_bit(bndev->ch, dmux->=
-remote_qmap))
-> >> +               hdr->signal =3D BAM_DMUX_OPEN_QMAP;
-> >>
-> >>          skb_dma =3D bam_dmux_tx_queue(dmux, skb);
-> >>          if (!skb_dma) {
-> >> @@ -548,13 +554,17 @@ static void bam_dmux_cmd_open(struct bam_dmux *d=
-mux, struct bam_dmux_hdr *hdr)
-> >>   {
-> >>          struct net_device *netdev =3D dmux->netdevs[hdr->ch];
-> >>
-> >> -       dev_dbg(dmux->dev, "open channel: %u\n", hdr->ch);
-> >> +       dev_dbg(dmux->dev, "open channel: %u (signal %#x)\n", hdr->ch,
-> >> +               hdr->signal);
-> >>
-> >>          if (__test_and_set_bit(hdr->ch, dmux->remote_channels)) {
-> >>                  dev_warn(dmux->dev, "Channel already open: %u\n", hdr=
-->ch);
-> >>                  return;
-> >>          }
-> >>
-> >> +       /* Use QMAP on our side of the channel only if the remote supp=
-orts it */
-> >> +       assign_bit(hdr->ch, dmux->remote_qmap, hdr->signal & BAM_DMUX_=
-OPEN_QMAP);
-> >> +
-> >>          if (netdev) {
-> >>                  netif_device_attach(netdev);
-> >>          } else {
-> >>
-> >> --
-> >> 2.34.1
-> >>
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
+index 5b7cd5241f45..c9c297ca080c 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
+@@ -206,6 +206,16 @@ static const struct dpu_intr_reg dpu_intr_set_7xxx[] = {
+ 		MDP_INTF_REV_7xxx_INTR_EN(8),
+ 		MDP_INTF_REV_7xxx_INTR_STATUS(8)
+ 	},
++	[MDP_INTF9_INTR] = {
++		MDP_INTF_REV_7xxx_INTR_CLEAR(9),
++		MDP_INTF_REV_7xxx_INTR_EN(9),
++		MDP_INTF_REV_7xxx_INTR_STATUS(9)
++	},
++	[MDP_INTF10_INTR] = {
++		MDP_INTF_REV_7xxx_INTR_CLEAR(10),
++		MDP_INTF_REV_7xxx_INTR_EN(10),
++		MDP_INTF_REV_7xxx_INTR_STATUS(10)
++	},
+ };
+ 
+ /*
+@@ -282,6 +292,16 @@ static const struct dpu_intr_reg dpu_intr_set_13xx[] = {
+ 		MDP_INTF_REV_13xx_INTR_EN(8),
+ 		MDP_INTF_REV_13xx_INTR_STATUS(8)
+ 	},
++	[MDP_INTF9_INTR] = {
++		MDP_INTF_REV_13xx_INTR_CLEAR(9),
++		MDP_INTF_REV_13xx_INTR_EN(9),
++		MDP_INTF_REV_13xx_INTR_STATUS(9)
++	},
++	[MDP_INTF10_INTR] = {
++		MDP_INTF_REV_13xx_INTR_CLEAR(10),
++		MDP_INTF_REV_13xx_INTR_EN(10),
++		MDP_INTF_REV_13xx_INTR_STATUS(10)
++	},
+ };
+ 
+ #define DPU_IRQ_MASK(irq_idx)	(BIT(DPU_IRQ_BIT(irq_idx)))
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.h b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.h
+index 142358a105c5..7b8a04f8d209 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.h
+@@ -27,6 +27,8 @@ enum dpu_hw_intr_reg {
+ 	MDP_INTF6_INTR,
+ 	MDP_INTF7_INTR,
+ 	MDP_INTF8_INTR,
++	MDP_INTF9_INTR,
++	MDP_INTF10_INTR,
+ 	MDP_INTF1_TEAR_INTR,
+ 	MDP_INTF2_TEAR_INTR,
+ 	MDP_AD4_0_INTR,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_mdss.h b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_mdss.h
+index 0e65bf5ddc4a..7eccb4d2c65e 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_mdss.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_mdss.h
+@@ -226,6 +226,8 @@ enum dpu_intf {
+ 	INTF_6,
+ 	INTF_7,
+ 	INTF_8,
++	INTF_9,
++	INTF_10,
+ 	INTF_MAX
+ };
+ 
+
+-- 
+2.34.1
+
