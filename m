@@ -1,121 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797027170;
-	b=Z1s1Pfe0YnHVfPyw/f3awjc3rUuEO0ifgb5+EqcN2KPWlhEHZ3jpg4msl2CF5Z5xZXb7
-	 e2L4AT2YpZOl94nU4FqVErjU5yvHafPVNOz2KVE8PljlBCxvT8fR34QOwBfBUsH/yMohY
-	 2h0MO9cgoY28DGZ0yFuRFXFDoqEcRA+SV/JPgLvwogpS0OlyJwhK4Tk5QH94WMrpwbYYJ
-	 QMKIraTBlQ67YTWwbkYyhvrKqbZsKd1K89nymzsULS4+MR7NTRvUIltecp/ajh6jlJsj6
-	 8GPBjnevLLW//NEhFMFG9aVTu7gUpdUaQiKRpSaYvwaTGQgpDNt05zA8AJkYoibAPsw==
+	t=1797030770;
+	b=tlDcR2FBSVuiMmh0VSrRd5qn3S60out7HjhYA1B36BxvjHNeRnKLxuu1m9ybLFhxosZS
+	 5YwdNtky1zy6eujwMi6WzNVngYtA+QkmJePnDbIOolhrkeQmyZoyHiji/sM8QGit33Mkp
+	 12qJ0829LzCiKOjCKfEuUCEFM1cHxx1qntFmN+FbdzcWG92/ao7+djVfPAhjRP91XZkO1
+	 71zlzoAhp6fCt0BNGNW1MvsDODlrhcaLUYYpG6ARLl8t/6QLvKMH+kOi4L3ZfuU084zr7
+	 BPVLiSOj9VfK2LGCp7g/LvHJooLl4qAmv0q6ocPOJjYR7IAaVgoG9QmziNJXlIceE3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797027170;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=b4VN+tc+cbaa2cdcBmhh35MpvRijWbwQdgV+I1S62mo=;
-	b=yhODJ298fX1bxl18v4QZhCdcuaag6uC8OJYT1VjZ92mv/dca/PVqTp/2CO/52IBAJ0Nd
-	 HreZ8aY6cvf9MeomW6bR6Hmr6lW1J+q93nxRobtOsxRCMIkcGJWEHN0gunaLE6OtfdiOj
-	 BE8MGJ21utk9jLyUUI1NrWSofjwlD2afF9nVdHygHh7EDc7st2wPC8cBPYOo5EBtW3eM+
-	 KaNj5df+8Md2KFjguU2hcevdwSR5AHlLSBaRDlq4BKNK7GQuYNPSYg7QETmGVE8AaOzz+
-	 3eS+Z5aYGRUISFsEE8GMYwY9B1zsJjDBsZ6SIjptPayC86Enw22PENSG3t+lX3qXNXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797030770;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=a0NgP9sdDhfOOpPyYY4JX1yxixW1bkyQOrpr2M8Hs2M=;
+	b=1vzyMhsW+aBbOOLruYsHR9nyPRz2YUKoAKoFTN4cgZOXTJORcWSJRNTha94lD9utRMgi
+	 m3pa8dXkKO12e5BYL8TlMbsAFrtzkQ5IZHQgf7tN1hkCRRvucsv28/7lJPir6j7bpKNao
+	 mEQr232Y3zIful+X6ydUUWCjGHuMCNCcXP2wCllpaSgcztotjJla6Z5RdSswX7nrDTJ2/
+	 h869CBLun+FjVy15dVkL9iJ6Vx8c9G6z7JM/Njho5zIpJqBjqsaHOecp3GF8GfEIlU9nj
+	 z9EbzpbMBt06E1rl2O09foNqin3m0jPG6KPJRj/eKBPdVKz3YmMqCPGsxqXl2X+BxRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="YyWI/Y2m";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CzXaTV9v;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b="MxOoiFs/";
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC42E606A31D
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 22:12:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC42E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9AC0606A31A;
+	Fri, 11 Dec 2026 23:12:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9AC0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YyWI/Y2m;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CzXaTV9v
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBKuhbT1764990
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 22:12:49 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	b4VN+tc+cbaa2cdcBmhh35MpvRijWbwQdgV+I1S62mo=; b=YyWI/Y2m1DUdUcEi
-	t1IbumSepi2tRu0sij9aZSdLaByOUMhpciBJpkknCyTXAzB0Yg/9mEz2F6ABR0v3
-	mBzbq/AVaI55b9UTXxIcY4imJLd0B7JL1omXDyN6ptjs9vUg6gz4R6tpWIuKml28
-	wWUDHX1lCGNi3UdUDWULEmWO5Bx9NzBKg3ncDrIYeK/pS9SPRP1zxLceEso+XSuE
-	HjxWXjGZNO1yOztzAht0pco5/lfDsxJPqAuPQEOOyeKcnCPe0zIaAAvi3BCQl/cA
-	QDPIxMyOEpAM4/VtJC8TRNCIMWHmAGl6X0dtIMXeey+i9bmdISW6oarrk/xoZmb9
-	bVlqog==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgrnfrahy-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 22:12:49 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-53639e47be2so26510711cf.3
-        for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 14:12:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797027168; x=1797631968; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=b4VN+tc+cbaa2cdcBmhh35MpvRijWbwQdgV+I1S62mo=;
-        b=CzXaTV9vtKHJ+leVzTFLgJzyumQFYGhSaEB/+dl5kd5rfXQoDf6Q70gvE6IjTlLkj9
-         Uart4lf7x4Akc4mxULxWlqRYpeM0zQfgevwR8O5GBzydlshBp2SrmgooM8uNfd21xQ+/
-         /mOXOiefoLBVkGSb8hNbGmHAuYUfQ3ImL0vKv3Bus5wACXlDMZhMsl5bV2u5SkrtrhWX
-         0D4ViM1GY8dRFncGTOCKnDuJFkYVHc6rGIvrdRMG2nC4jM/dtkV5P9tYRuC01ugv/PmA
-         v8WyZfTpRfytXGLhWza8PvB4+P+1FK8njrLKkF8xASpl8Nkd3lsKVCLQKvhBAjfXHn7Z
-         xc/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797027168; x=1797631968;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=b4VN+tc+cbaa2cdcBmhh35MpvRijWbwQdgV+I1S62mo=;
-        b=u483ntnWfaYzYIDLKI/U3YggPT2uzTT2K4NyWJrlSkQbZv3fwBZCfxhHUE9o/dXrXn
-         b6aDYJ35beV6W6ednzd/DSYpsbUCWk3UgqT6+4F0l0FiJr865MnbUJ0YhaMnzeHlIL1Z
-         YjB4VlXPtTk7sjbrdfO3ReK/fkNpXtZxqYQdkom273cgn3/2Y6+v7HEsu9oCyzxz9D31
-         8KZekrukGXfW+IiEB5LWFpi70Dal9+B3amKChw4B7nxBrT4jO+hT05CyWUEfFwu8lkiR
-         JF3znmjixGEvWeVN7eaoe8gMJ0tYEc3qJuOB++0bZJ/AopZAo7rXb5HiHnjXv87931Tn
-         /YRg==
-X-Forwarded-Encrypted: i=1; AL+hErGjEKpYZtsjIKO4wOvlRYmUODktXI4XqXZV8YIYiqi2bcUYFFRGGUMfJ9lq1QSP23ReEshM39npTwr7tlN6@vger.kernel.org
-X-Gm-Message-State: APuU4Z9jDDw53xhIWljfoUoXrkhwdSiBZ1z+cFpBwaFnlLKiog+HNYli
-	qXevGn36+DXEXmiZUXL0FoM5oOxtsKvr6DOoY/vzNG+u2zwoOZHGFY/6WvDRbQVY3C1KrFMfmDf
-	ixtp+0SKuT3pu4zTEkxKAoIuuEB2UhRS+cVbDE0JUP/uuD02QAwn9/9w1UMmEZWv7x/5s
-X-Gm-Gg: AZFdTZeFqUnFnBMTCrUMRJl19Lh4Z8he6EpszABig3tHN+eOhENtzW0yWZnf4ZHRjVj
-	elTfwgbU7lzj+8akJZtMUzYboPtv9faU3bDoCrpqdtt+0Gao6Z5ofzicOU/mAQ9LNcCj9cldhG2
-	fAT9Cv6VxIH/wTn8dH5K/9HUAmzXx0ITSHoXeDZq7nQlwp9YsTBZRoSzMtVPGNi6DcpBXkKLtT5
-	WQJ65HnwTgh6ZNkqaUZmzOzXVjaQf7JCf0bY1dMpL396p09Ltkw9W3u/pOOeVmJpOm8I0rewTad
-	Cyp4n6dX9SCH316zK26651kPI7WpUki1xHzxNG+PWCQ92fGeVhK7aEYpjBWJlD4TpDOrOtHpV85
-	BJgQhCxvur9qcmilxTc6dgbyZPAZGS22fLaDuafHnm+kFoJP7MkzQDRbMx93GETezIDie1w/9AY
-	oVJ561B8Beio2xK3HKZgljpqKeqzc6CjF6yCq+dWy1epx/W1oouB3QTmvdmQtFnFzcbugtcPw3e
-	IOduEM=
-X-Received: by 2002:a05:622a:589:b0:530:de54:ff67 with SMTP id d75a77b69052e-55e990de20cmr70587811cf.50.1797027168089;
-        Fri, 11 Dec 2026 14:12:48 -0800 (PST)
-X-Received: by 2002:a05:622a:589:b0:530:de54:ff67 with SMTP id d75a77b69052e-55e990de20cmr70587591cf.50.1797027167701;
-        Fri, 11 Dec 2026 14:12:47 -0800 (PST)
-Received: from tern (2a01cb0807de0d00b3e43f06996e032e.ipv6.abo.wanadoo.fr. [2a01:cb08:7de:d00:b3e4:3f06:996e:32e])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28ad69fesm53184755e9.2.2026.12.11.14.12.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 14:12:46 -0800 (PST)
-Date: Fri, 11 Dec 2026 23:12:45 +0100
-From: =?utf-8?B?TG/Dr2M=?= Minier <loic.minier@oss.qualcomm.com>
-To: Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>
-Cc: Mark Brown <broonie@kernel.org>, Srinivas Kandagatla <srini@kernel.org>,
-        Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
-        Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 3/5] ASoC: codecs: lpass-va-macro: manage clocks in
- runtime PM
-Message-ID: <axx1XWtgAsYoC38Q@tern>
-References: <20260928-xo-sd-runtimepm-v1-final-v1-0-e3ebade3aeb7@oss.qualcomm.com>
- <20260928-xo-sd-runtimepm-v1-final-v1-3-e3ebade3aeb7@oss.qualcomm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=MxOoiFs/
+Received: from [IPV6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9] (unknown [IPv6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 20A1053400D5;
+	Sat, 12 Dec 2026 00:12:41 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1797030761;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=a0NgP9sdDhfOOpPyYY4JX1yxixW1bkyQOrpr2M8Hs2M=;
+	b=MxOoiFs/QKf3YYqWeiPYYj2RttdiRxANjIC8MtfF+sByd2Bv2roI7CHRF55lVC5ehpOMY1
+	/lPZ4fi0tT54ptyDTsBq9c7FrXLA3KgXyEAvj8sWDCfJTEKVBKA390O43uYyW2FyP26xj9
+	LUtWMTz7yG96ICsPp85BddwLZq75qf4=
+Message-ID: <aec5ac31-fadd-49fa-bb51-7f29a71f7110@ixit.cz>
+Date: Sat, 12 Dec 2026 00:12:40 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -125,75 +60,116 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20260928-xo-sd-runtimepm-v1-final-v1-3-e3ebade3aeb7@oss.qualcomm.com>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA4OCBTYWx0ZWRfX2+D0eYxUHuEE
- Z3l3CboRtvd5wwNZwMtohdaKkTGhmKVYJFwlfNkMF+CIMadRjkqj/bFr0g3fG/6eTKsELqC3wd2
- svfPDfJH92j+WJ2UxE0JbPyZOd0tp2c=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA4OCBTYWx0ZWRfX5uxEbgdKP5wT
- zXY4MVAy+/hpfknsgH69Tefpu6mr++HFxPdYFMzTP6hMDslLJjRBShrpfbAeEUAVSw8Y57LND3z
- NkTiLYk9Nn/vHW3GQNLx7jdgf8IO9Fqs1pA6G3xP62nLOVpjMqSXRS7Ty8x0pFIJoJrtJXpvoTD
- oOyvSYNcid4jPVc4uTZAQsb/KeQQLIxaNsfKFtRI7T7oBWkhvFyi5xj8LT5uzgOLCOnP6cQ2+hY
- A/UffdqGRa5FhfE8ztYEOOZSWxwT4iQjiyVFnrSFuypEFF4HwRSazP/CVRMZWTka/+FWb4wVpxK
- +0F+oGyLRPiS3L1KUjgRxIVdOfA1dt+hJQWxI8KRYKKdFZC9MHyLsnp+xrIH5P5hC45e4+4pnEV
- 2lu9q2ILAz7+eAh7RMtDQT4ofhJHD8oOuUkTEwoxEIOsnQFuLhEnfUtrXi/wpY1H/HVqllpaOal
- Y51GfEwQQ+8dMAznNXg==
-X-Proofpoint-GUID: eOgfqI5543UrHQDyoFNiRkwD7vsP9TEc
-X-Proofpoint-ORIG-GUID: eOgfqI5543UrHQDyoFNiRkwD7vsP9TEc
-X-Authority-Analysis: v=2.4 cv=ZeiIpcVA c=1 sm=1 tr=0 ts=6b1c7561 cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=mGo0GQXuc9ojm4a-PlEA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=dawVfQjAaf238kedN5IG:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_05,2026-12-11_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 lowpriorityscore=0 priorityscore=1501 impostorscore=0
- phishscore=0 suspectscore=0 malwarescore=0 bulkscore=0 adultscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612110088
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/6] ASoC: qcom: common: setup fe dais before be dais
+To: Riccardo Mereu <r.mereu.kernel@arduino.cc>,
+ Srinivas Kandagatla <srini@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
+ Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
+ Takashi Iwai <tiwai@suse.com>, Arnaud Ferraris <aferraris@debian.org>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+ Riccardo Mereu <r.mereu@arduino.cc>,
+ phone-devel <phone-devel@vger.kernel.org>
+References: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
+ <20261201131212.161224-2-r.mereu.kernel@arduino.cc>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20261201131212.161224-2-r.mereu.kernel@arduino.cc>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Ajay,
+On 01/12/2026 14:12, Riccardo Mereu wrote:
+> From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+> 
+> qcom_snd_parse_of() registers DAI links in the devicetree order of
+> the sound{} child nodes. q6routing wires static routes such as
+> 
+>      "MM_DL1" -> "MultiMedia1" -> "HDMI Mixer"
+> 
+> which need the frontend (MultiMediaN) widgets to exist before the
+> backend widgets that reference them. This is a latent ordering
+> bug: any devicetree or overlay that lists a backend node before
+> its matching frontend trips it with
+> 
+>    q6routing ...routing: ASoC: Failed to add route MM_DL1(*) -> [MultiMedia1] -> HDMI Mixer
+>    q6routing ...routing: ASoC: Failed to add route MM_DL2(*) -> [MultiMedia2] -> HDMI Mixer
+>    ...
+> 
+> and today it is easily triggered just by reordering the sound{}
+> children, or by an overlay that appends a backend link.
+> 
+> Iterate the children twice, frontends (no codec child) first and
+> backends (codec child) after, so frontend PCM DAIs are always
+> registered before the backends. Per-node setup is moved into a
+> new qcom_snd_setup_dai_link() helper so both passes are identical;
+> cards where every child has a codec child (non-DPCM) hit only the
+> second pass and see no change.
+> 
+> Fixes: c25e295cd77b ("ASoC: qcom: Add support to parse common audio device nodes")
+> Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+> Signed-off-by: Riccardo Mereu <r.mereu@arduino.cc>
+> ---
+>   sound/soc/qcom/common.c | 182 ++++++++++++++++++++++++----------------
+>   1 file changed, 109 insertions(+), 73 deletions(-)
+> 
+Heya!
 
-On Mon, Sep 28, 2026 at 04:02:21PM +0530, Ajay Kumar Nandam wrote:
-> Replace PM clock framework usage with explicit clock prepare/enable and
-> disable/unprepare operations from runtime PM callbacks. This keeps the VA
-> macro clock prepare state tied to the runtime PM active state, so idle
-> suspend can release parent clock votes.
+While there isn't anything wrong with this series in general, it'll cause some 
+unpleasantness, due to fact some tools hardcoded ALSA PCM device numbers [1], 
+which is now changed.
 
-On the Glymur CRD, this patch also fixes a full SoC reset: on v7.4-rc4
-and v7.4-rc6, ADSP crash recovery with the LPASS audio stack loaded
-resets the board (PSHOLD) while audio is being torn down, even with no
-fastrpc client attached. Blocking the LPASS audio modules avoids it.
+[2] this approach can be solution to the upcoming problem.
 
-I bisected the qcom-next audio branch, where this series is carried, to
-this patch as the first good commit. Then on mainline, each boot doing
-ADSP crash recoveries (remoteproc debugfs "crash"):
+David
 
-  fastrpc daemons stopped, 3 recoveries per boot:
-    v7.4-rc4:                0/3 boots without a reset
-    v7.4-rc4 + this patch:   3/3
+[1] 
+https://salsa.debian.org/DebianOnMobile-team/qcom-phone-utils/-/merge_requests/28
+[2] 
+https://salsa.debian.org/DebianOnMobile-team/qcom-phone-utils/-/merge_requests/28
 
-  fastrpc daemons running, 10 recoveries per boot:
-    v7.4-rc6:                0/3
-    v7.4-rc6 + this patch:   3/5 (the remaining resets are a fastrpc
-                             issue, fixed separately)
-
-It applies cleanly to v7.4-rc4 on its own, without the rest of the
-series.
-
-As it's queued in Mark's for-7.5 branch (7b982a5e39b1), v7.4 will
-ship with the reset. Would you consider asking for it to be handled
-as a fix, or requesting a backport to 7.4.y once it reaches mainline?
-You'd know better than me whether it's safe without the rest of the
-series; in my testing it was.
-
-Tested-by: Loïc Minier <loic.minier@oss.qualcomm.com> # Glymur CRD
-
-Thanks,
-- Loïc
+[...]
