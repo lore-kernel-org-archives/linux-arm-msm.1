@@ -1,111 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000279;
-	b=FSWntUBhCa7ZTJFqfOlQUn6n9L+H+x2SibWDsSEdsatFqUlJK3lB3SQcwswoFEQimxFx
-	 Abs0OB9kjm+fe3xkewhvvTl1zuew2lMnACs3TatDpO2nPKXUEvh6bsFJtvJr+5CoXPJcV
-	 g11DEljytsQS4ZtYmq+o1cJfIgKjau13GFa9h1SqvQnGXyTMWtP1Pq+WsQCVObZiHlA65
-	 tScF4zQ11ys5SB0Vs26kvb7xoW0E5uA15LomygyocbWa0mszOzTdUG6DjX+Leefhcm/qZ
-	 pSE7IEUuZ9ZmBA3BAF19Q3SWItH5Kzl0riYaGqkeGM8zCWqXA8xx7vFY8TjDYrRPh0g==
+	t=1797000517;
+	b=gdV5InLtRrLe+JpNSRkVYWfZhwzHdwq9+fHYMALNRC5LuxXkMVlGcgPY2r9rsrVgbUZv
+	 g30/Y1MHG1Td/1DbfkpfsdsdfVRGYbvWOBY9K8EF802ZGqKdsdiqHt0UMuERrw6QxwI8i
+	 PjkKCZVn+VIvM+v+gH1K+4ZVZdg0jM8Wyd5zY07Ou3/j2AM2ugwEqBIeI/LQqjqDklXhG
+	 JU1Efde1sra4hqq0DASNp6MK2aA/og6LAytiDNazm06WF77k9jLQWcuwfZlwdYYKBg3LE
+	 4deAAi8WWUzh1hEq5oetvpbkbA12eHpuMQmRh5GJLNI3Tn0pwdQoswm6a2tv44UJr+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000279;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=ge0pmxBYTSgNAiOk4K3nbWlHkkiK+d5QKkedBiPaBt8=;
-	b=YpOI6zqYEWpwh4nWiKswXRmr4uQY5YBHWL9uaxcZ0t2U0qQl6rh8YMBFmqYKqt/i1fJt
-	 vtVmedyy24Za/LPAfV2yds8JHawCftrZKNV6wnIe5wbIpQqfkuRSd6NVevEfzNKBPqLKz
-	 1CE0Z9yLLWmwYKhD1hvp5a3757S9RScx1EL2VYXAbIfcf5vF+iIQA/bXn+EC3DERBCNkS
-	 DjerUW7Zp5qINFmj7F6mly4QoQHqxVVZE8SgSB8gY3jCFxCLBrpmcyKjThnq0LDy1fguD
-	 SIKf47JFHcoVLMC6hXjtX4RKgLosD0JlLgkOpnXjrlo0g5Axreu2G0hmtXnZaAbgG6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000517;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=mZ7YcipYChRyHXisWadmu3hZw8HgoNKSoqGLNztQ9NY=;
+	b=wpzwLxqQeqCf6tP3AGfwHRfuG7GWNnFuc5DwmyCEYql4QGXsry2MOK3aU3tqfstOTgS7
+	 tKTSEljWWwh6wie+La/ZNji347srfwZTISB4RDURttM+uRNC5VMK8VQPGODETG9JHXJid
+	 Re7PWAnaa3Nd2vIZ8C60ISbSNMKObsTHneh7/9MO6TJ8XRQOZe7tV18WyMI+PdRr8J62V
+	 2wprtWqTkGpyKFoHrUn2MRo6tWJmneuibtRioT9XyCfyWlrTnD78ZX2r/AOhedGIgE96S
+	 /TT/bIwnrfYP8dBxNg4KohfCCoQu6/1fYSGXsYWlY87S3lrW81hvwCPqSYwvFioHIVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LPfSBEzw;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UGjwVSzp;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Oz/seYni";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BBA4606A31D
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 14:44:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BBA4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28E88606A688;
+	Fri, 11 Dec 2026 14:48:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LPfSBEzw;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UGjwVSzp
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pVaJ3513057
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 14:44:38 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	ge0pmxBYTSgNAiOk4K3nbWlHkkiK+d5QKkedBiPaBt8=; b=LPfSBEzwypEAVY9a
-	N8M7J1g0FDaxEmn0YpUoItSxkjaVCSKcWyg6JZLDumqCr4+ShmUZ8+YKTgmMThzq
-	Ea2Vk2Egg+ShH470Ex37LeKtrjXvrr0l7OIZdYYnGDOLT0huVu3jhYD35+7bb6G9
-	H+eJ9cBqvK08UkRerwYMgJk8O4NCjqj3l9cadesmGdV+4/48WNubKOcEK7Awa97P
-	uTtzu6XJw0+Kks5NpPq2DtLJAnYGUFq8LWiTnhbtpskL343VCP9Coksyf7Bh02jb
-	itiZbSJrUFl4IC9dwOEUXb+kSYOey5hLSP3fzWLYU39iG1zgQooQz4rst7AQ+NwM
-	PZ4NMA==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg2hdbpk7-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 14:44:38 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-9495f7e03b9so2123085a.2
-        for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 06:44:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797000277; x=1797605077; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ge0pmxBYTSgNAiOk4K3nbWlHkkiK+d5QKkedBiPaBt8=;
-        b=UGjwVSzpH7x3nXbQvknuqm70F2vU8F7VlHNI2aAJqmriiRfjM1RR5neuVMucM9tVZe
-         0OxfW5SGSb2Eh1y4jtPqOnaW2rAI0v1SncoSi0EETMGLctRnsf4mTIMdDIBi26Y0hfCv
-         6GOH0L6Z8in76Vjirgidyr0E+NOE1WtABzyAq2roBX2tq+vg0DQWUjn2RnMgPR69JroG
-         XN6XN1jNZNl0n8E5Uc0rc1qKmRnh0bL4uEM0kQ8611s7WDtejgHSPXSGx5/p7TscAccv
-         /tF1SFanxtjO61ngB5V8XMfsiURDnqb+sfD00w/c/uksAKXcQhJs/jXPrvVwTrAQT1LL
-         PeRQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797000277; x=1797605077;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ge0pmxBYTSgNAiOk4K3nbWlHkkiK+d5QKkedBiPaBt8=;
-        b=ks+cgh0BY7ZLuGH7rlBuJkUsuJJkfmdsLLwguGaYFakZrBACB3TrBpUcB7utj3dsk4
-         Oil8E+4kz3pEOZjNAPqCovaQk5WkuWwBlEJ4lK9ZpUewz+2HNXHZH5sGv4aPP2tFTDDC
-         EAQAhCG7XUmSiCA7zCYDvGl5oCsD489zvRA7AsLT8Zc4tibPho6bi4lg/DmI/vxpJ4NK
-         HFhznHZSBht7SsYovusqbc/KR/U7U0DgbX1l3h32/6rZSYMLPHOq6Ss5Fe4TU6ESHG3L
-         cmUPdNoXRNE9YbM8lH6WessGy7nvbwCwun3hGl42y8tudTMeeXZY0jIgK2JDpwV0wDOR
-         lfEg==
-X-Forwarded-Encrypted: i=1; AL+hErFKB+Mh6KRsGph5juaqRIJc72YuhtSn0fxo5lja94N02mfJPgufEnQPs4Y+QvG0VESXbWQbfSRVvreRVi3j@vger.kernel.org
-X-Gm-Message-State: APuU4Z+88PlgNcRrDLky2bLoLmm6vA2enJ1ArY95ScNdvXTRfzqXuSzu
-	sj5Lv0oWDCPMivJV8aTn5juw6FgvqpzitNJKvfkTJysLjPpkF7dyJAtGDw3f2IBWDIKDRwtqC5R
-	aX8zZA7dtgzEpVX/JKw8/FR67Rru4HgK/dmeby+5XVNK3qxOvRir5KyH+pR6SZ6r4fqsN
-X-Gm-Gg: AZFdTZc/qmWiV73+C7+5CD+rKXQz2yjIx+jZpQ3lhjJ37iBhp4teuQmPx53RuKgIEyB
-	xT08N+mRXrEWCARbrtkD80ZLTbFuzPRVcy41KV2rh917Vg8bo//rsw+8r0WO1NYDXcZLGmWdgHQ
-	ZN1xHvhV/qBOFn+iujLYORIDN5oEZR84jCZk10a+oRMExMrep1OdYBpygesfKTsrg6AeOKeq5m2
-	Zpby/yOL661ZpRNRrsRAVxlEBaoFoC+s+Bo57QFWrfRtqvD6Rtptcqk3Cn9KjsIrcZQfIqryffI
-	7EIGjb++IDsX8vLxoW1eQx+rxIP8VNyEba+C9s/kboyQWhOvRhDDCAHPdbey2VIKFDeHv6BGkyL
-	I5Ph0IJbSV1j6tmdOGXEuehP1UbagtacDoYhrL81LLWSQei8VUWRU4Djf11LpCEdzeuQvXwY=
-X-Received: by 2002:a05:620a:a7d0:10b0:94a:cde9:b9a9 with SMTP id af79cd13be357-94aef35cb05mr185510485a.4.1797000277579;
-        Fri, 11 Dec 2026 06:44:37 -0800 (PST)
-X-Received: by 2002:a05:620a:a7d0:10b0:94a:cde9:b9a9 with SMTP id af79cd13be357-94aef35cb05mr185504985a.4.1797000277035;
-        Fri, 11 Dec 2026 06:44:37 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c504a14987sm586265e87.13.2026.12.11.06.44.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 06:44:36 -0800 (PST)
-Message-ID: <8146e28a-ca5d-4709-a938-c27cdefd7ae2@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 15:44:32 +0100
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Oz/seYni
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 012D91F01577;
+	Fri, 11 Dec 2026 14:48:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797000516;
+	bh=mZ7YcipYChRyHXisWadmu3hZw8HgoNKSoqGLNztQ9NY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Oz/seYni+Luou7xsxH6O0mvro16qg1UrFmo7/JkMxN3uuIavnNrmFOame7oMw3RYI
+	 wcgzUTewWyftBQTB3KrkuPuoCaAOYrNBYMU/dlb3PQ5LAS/i5q5NlOCNr8kj0IFxPU
+	 K9/YMnx28NOnVpSTgakH4NLpB4rgCdtjQjVSvFZw=
+Date: Fri, 11 Dec 2026 15:48:34 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Cc: Frank Li <Frank.Li@nxp.com>, Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Tejas Narendra Joglekar <Tejas.Joglekar@synopsys.com>,
+	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+	"linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>,
+	"linux-samsung-soc@vger.kernel.org" <linux-samsung-soc@vger.kernel.org>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>,
+	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Neal Gompa <neal@gompa.dev>, Xu Yang <xu.yang_2@nxp.com>,
+	"asahi@lists.linux.dev" <asahi@lists.linux.dev>,
+	"imx@lists.linux.dev" <imx@lists.linux.dev>,
+	Fabio Estevam <festevam@gmail.com>
+Subject: Re: [PATCH v2 3/3] usb: dwc3: Allow glue drivers to override all
+ dwc3_properties
+Message-ID: <2026121119-bloating-slacked-e19d@gregkh>
+References: <cover.1796406074.git.Thinh.Nguyen@synopsys.com>
+ <155384a42eae3bd8648d79a7435642190440984a.1796406074.git.Thinh.Nguyen@synopsys.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -115,72 +71,271 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 03/12] regulator: qcom_usb_vbus: Add support for
- pmi8998
-To: david@ixit.cz, Abel Vesa <abelvesa@kernel.org>,
-        Alexey Minnekhanov <alexeymin@minlexx.ru>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Casey Connolly <casey.connolly@linaro.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Liam Girdwood
- <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
-        Markus Rathgeb <maggu2810@mailbox.org>, Rob Herring <robh@kernel.org>,
-        Robin Snyders <robin@snyders.xyz>, Sebastian Reichel <sre@kernel.org>,
-        Wesley Cheng <quic_wcheng@quicinc.com>
-Cc: Richard Acayan <mailingradian@gmail.com>,
-        Sebastian Reichel <sebastian.reichel@collabora.com>,
-        devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
-        phone-devel@vger.kernel.org
-References: <20261121-pmi8998-vbus-v3-0-91ba2e61a877@ixit.cz>
- <20261121-pmi8998-vbus-v3-3-91ba2e61a877@ixit.cz>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261121-pmi8998-vbus-v3-3-91ba2e61a877@ixit.cz>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: VBbelyJq3UVBiZQIYuPbLWzDxibt611Z
-X-Authority-Analysis: v=2.4 cv=RYUFmFtv c=1 sm=1 tr=0 ts=6b1c0c56 cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=rMP0T62nS4Xgn1Rp0PcA:9 a=QEXdDO2ut3YA:10
- a=NFOGd7dJGGMPyQGDc5-O:22
-X-Proofpoint-ORIG-GUID: VBbelyJq3UVBiZQIYuPbLWzDxibt611Z
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA1OCBTYWx0ZWRfX0YE+EFiCH51n
- SY1NUZrwZ6nTvYUIAtLoM0WlZxyfw9DduWiqSg9tOHCslthxd0b+HSq6k76jNWDnuGKutsuV001
- wTKXgrGF1JQyeix7jYBb1bBqvkUJGAYdW3BaLqTimTWhaJV4K7XZKntyB8MbANqASTNUn7EcOt/
- Eok2kfVxh07FmoMFeetx8+rXMDodEgMeUiM+h0IAwTdOeNDHhIjmpRScUx9rnyzs9IkAP7S6lGz
- rKqA3kn5FCSQAK4ITdByLtro3lLpv+S4ce3t83quw2LfLGUFR7vEdAW/IRWpe5N9X4b2S6ICX5T
- FQNcCB9LjYRUMqiQHdBl5Jnndq3/NYxaqakIqD5o59xUdzSJu10cNP2+5cOWDNTq37y6B4matjC
- 1cBGszYfUd1Tol2k60T+3HAauwB6Rx1TRzT5yNilvWJ53mk8GhQX6w2iRcrkwdjqupsWp/M2uyi
- +7w7BGJfc1rIIGPZH+w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA1OCBTYWx0ZWRfX8esjCiYWi0Yb
- rJKU2WCW6Ur29dGdZ6WOQnN+1gk5FS3/X+kdBcEIVjZQy3ihM7pTCnn92smlfj+Q8glpm2HFDRF
- 5uGdA5pFNvQ+ygPuV0TChJ3GGpZ+zJ8=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 lowpriorityscore=0 malwarescore=0 bulkscore=0 clxscore=1015
- impostorscore=0 adultscore=0 suspectscore=0 priorityscore=1501 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110058
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <155384a42eae3bd8648d79a7435642190440984a.1796406074.git.Thinh.Nguyen@synopsys.com>
 
-On 11/21/26 11:37 PM, David Heidelberg via B4 Relay wrote:
-> From: David Heidelberg <david@ixit.cz>
+On Fri, Dec 04, 2026 at 05:53:10PM +0000, Thinh Nguyen wrote:
+> struct dwc3_properties holds all glue-overridable properties, but glue
+> drivers can only set needs_full_reinit and gsbuscfg0_reqinfo.
 > 
-> The PMI8998 uses different register layout, but due to the limited
-> functionality of the qcom_usb_vbus driver, the basic registers are the
-> same as the PM8150B, thus reuse these. Table of currents differentiate
-> in steps and maximum 2A current. For more advanced features it'll differ.
+> Replace the properties value in struct dwc3_probe_data with a
+> fixup_properties() hook. The core calls it after reading the DT
+> properties, so glue drivers can set properties that DT does not
+> provide, or override DT values, including clearing them, to correct
+> broken SoC settings. Convert imx, ls1028a and qcom to the hook.
 > 
-> Signed-off-by: David Heidelberg <david@ixit.cz>
+> Signed-off-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+> Tested-by: Xu Yang <xu.yang_2@nxp.com> # dwc3-imx.c
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+> Acked-by: Sven Peter <sven@kernel.org>
+> Tested-by: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
+> Reviewed-by: André Draszik <andre.draszik@linaro.org>
 > ---
+>  Changes in v2:
+>  - Convert dwc3-qcom skip_phy_init to the fixup_properties() hook
+>  - Collect tags
+> 
+>  drivers/usb/dwc3/core.c              | 21 +++++----------------
+>  drivers/usb/dwc3/dwc3-apple.c        |  1 -
+>  drivers/usb/dwc3/dwc3-generic-plat.c | 19 +++++++++++--------
+>  drivers/usb/dwc3/dwc3-google.c       |  1 -
+>  drivers/usb/dwc3/dwc3-imx.c          |  9 +++++++--
+>  drivers/usb/dwc3/dwc3-qcom.c         |  9 +++++++--
+>  drivers/usb/dwc3/glue.h              | 10 ++++------
+>  7 files changed, 34 insertions(+), 36 deletions(-)
+> 
+> diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
+> index 8901ca3a6d19..45f1d1737fd4 100644
+> --- a/drivers/usb/dwc3/core.c
+> +++ b/drivers/usb/dwc3/core.c
+> @@ -1715,27 +1715,14 @@ static void dwc3_core_exit_mode(struct dwc3 *dwc)
+>  	dwc3_set_prtcap(dwc, DWC3_GCTL_PRTCAP_DEVICE, true);
+>  }
+>  
+> -static void dwc3_get_software_properties(struct dwc3 *dwc,
+> -					 const struct dwc3_properties *properties)
+> +static void dwc3_get_software_properties(struct dwc3 *dwc)
+>  {
+>  	struct device *tmpdev;
+>  	u16 gsbuscfg0_reqinfo;
+>  	int ret;
+>  
+> -	if (properties->needs_full_reinit)
+> -		dwc->needs_full_reinit = true;
+> -
+> -	if (properties->skip_phy_init)
+> -		dwc->skip_phy_init = true;
+> -
+>  	dwc->gsbuscfg0_reqinfo = DWC3_GSBUSCFG0_REQINFO_UNSPECIFIED;
+>  
+> -	if (properties->gsbuscfg0_reqinfo !=
+> -	    DWC3_GSBUSCFG0_REQINFO_UNSPECIFIED) {
+> -		dwc->gsbuscfg0_reqinfo = properties->gsbuscfg0_reqinfo;
+> -		return;
+> -	}
+> -
+>  	/*
+>  	 * Iterate over all parent nodes for finding swnode properties
+>  	 * and non-DT (non-ABI) properties.
+> @@ -2344,7 +2331,10 @@ int dwc3_core_probe(const struct dwc3_probe_data *data)
+>  	dwc->regs_size	= resource_size(&dwc_res);
+>  
+>  	dwc3_get_properties(dwc);
+> -	dwc3_get_software_properties(dwc, &data->properties);
+> +	dwc3_get_software_properties(dwc);
+> +
+> +	if (data->fixup_properties)
+> +		data->fixup_properties(dwc, &dwc->properties);
+>  
+>  	if (dwc->sysdev_is_parent)
+>  		dwc->sysdev = dwc->dev->parent;
+> @@ -2505,7 +2495,6 @@ static int dwc3_probe(struct platform_device *pdev)
+>  
+>  	probe_data.dwc = dwc;
+>  	probe_data.res = res;
+> -	probe_data.properties = DWC3_DEFAULT_PROPERTIES;
+>  
+>  	return dwc3_core_probe(&probe_data);
+>  }
+> diff --git a/drivers/usb/dwc3/dwc3-apple.c b/drivers/usb/dwc3/dwc3-apple.c
+> index 035aeeb05dd8..cfb1f6be0583 100644
+> --- a/drivers/usb/dwc3/dwc3-apple.c
+> +++ b/drivers/usb/dwc3/dwc3-apple.c
+> @@ -181,7 +181,6 @@ static int dwc3_apple_core_probe(struct dwc3_apple *appledwc)
+>  	probe_data.res = appledwc->mmio_resource;
+>  	probe_data.ignore_clocks_and_resets = true;
+>  	probe_data.skip_core_init_mode = true;
+> -	probe_data.properties = DWC3_DEFAULT_PROPERTIES;
+>  
+>  	ret = dwc3_core_probe(&probe_data);
+>  	if (ret)
+> diff --git a/drivers/usb/dwc3/dwc3-generic-plat.c b/drivers/usb/dwc3/dwc3-generic-plat.c
+> index ad0906582505..9c7762be3899 100644
+> --- a/drivers/usb/dwc3/dwc3-generic-plat.c
+> +++ b/drivers/usb/dwc3/dwc3-generic-plat.c
+> @@ -33,7 +33,8 @@ struct dwc3_generic {
+>  
+>  struct dwc3_generic_config {
+>  	int (*init)(struct dwc3_generic *dwc3g);
+> -	struct dwc3_properties properties;
+> +	void (*fixup_properties)(struct dwc3 *dwc,
+> +				 struct dwc3_properties *props);
+>  };
+>  
+>  #define to_dwc3_generic(d) container_of((d), struct dwc3_generic, dwc)
+> @@ -137,12 +138,10 @@ static int dwc3_generic_probe(struct platform_device *pdev)
+>  	probe_data.ignore_clocks_and_resets = true;
+>  
+>  	plat_config = of_device_get_match_data(dev);
+> -	if (!plat_config) {
+> -		probe_data.properties = DWC3_DEFAULT_PROPERTIES;
+> +	if (!plat_config)
+>  		goto core_probe;
+> -	}
+>  
+> -	probe_data.properties = plat_config->properties;
+> +	probe_data.fixup_properties = plat_config->fixup_properties;
+>  	if (plat_config->init) {
+>  		ret = plat_config->init(dwc3g);
+>  		if (ret)
+> @@ -220,16 +219,20 @@ static const struct dev_pm_ops dwc3_generic_dev_pm_ops = {
+>  
+>  static const struct dwc3_generic_config spacemit_k1_dwc3 = {
+>  	.init = dwc3_spacemit_k1_init,
+> -	.properties = DWC3_DEFAULT_PROPERTIES,
+>  };
+>  
+> +static void dwc3_ls1028a_fixup_properties(struct dwc3 *dwc,
+> +					  struct dwc3_properties *props)
+> +{
+> +	props->gsbuscfg0_reqinfo = 0x2222;
+> +}
+> +
+>  static const struct dwc3_generic_config fsl_ls1028_dwc3 = {
+> -	.properties.gsbuscfg0_reqinfo = 0x2222,
+> +	.fixup_properties = dwc3_ls1028a_fixup_properties,
+>  };
+>  
+>  static const struct dwc3_generic_config eic7700_dwc3 =  {
+>  	.init = dwc3_eic7700_init,
+> -	.properties = DWC3_DEFAULT_PROPERTIES,
+>  };
+>  
+>  static const struct of_device_id dwc3_generic_of_match[] = {
+> diff --git a/drivers/usb/dwc3/dwc3-google.c b/drivers/usb/dwc3/dwc3-google.c
+> index 67eda7f0d528..213c03048aa0 100644
+> --- a/drivers/usb/dwc3/dwc3-google.c
+> +++ b/drivers/usb/dwc3/dwc3-google.c
+> @@ -440,7 +440,6 @@ static int dwc3_google_probe(struct platform_device *pdev)
+>  	probe_data.dwc = &google->dwc;
+>  	probe_data.res = res;
+>  	probe_data.ignore_clocks_and_resets = true;
+> -	probe_data.properties = DWC3_DEFAULT_PROPERTIES;
+>  	ret = dwc3_core_probe(&probe_data);
+>  	if (ret)  {
+>  		ret = dev_err_probe(dev, ret, "failed to register DWC3 Core\n");
+> diff --git a/drivers/usb/dwc3/dwc3-imx.c b/drivers/usb/dwc3/dwc3-imx.c
+> index 64da121a8f76..396d76311120 100644
+> --- a/drivers/usb/dwc3/dwc3-imx.c
+> +++ b/drivers/usb/dwc3/dwc3-imx.c
+> @@ -192,6 +192,12 @@ static const struct software_node dwc3_imx_swnode = {
+>  	.properties = dwc3_imx_properties,
+>  };
+>  
+> +static void dwc3_imx_fixup_properties(struct dwc3 *dwc,
+> +				      struct dwc3_properties *props)
+> +{
+> +	props->needs_full_reinit = true;
+> +}
+> +
+>  static int dwc3_imx_probe(struct platform_device *pdev)
+>  {
+>  	struct device		*dev = &pdev->dev;
+> @@ -265,8 +271,7 @@ static int dwc3_imx_probe(struct platform_device *pdev)
+>  
+>  	probe_data.res = res;
+>  	probe_data.dwc = dwc;
+> -	probe_data.properties = DWC3_DEFAULT_PROPERTIES;
+> -	probe_data.properties.needs_full_reinit = true;
+> +	probe_data.fixup_properties = dwc3_imx_fixup_properties;
+>  
+>  	ret = dwc3_core_probe(&probe_data);
+>  	if (ret) {
+> diff --git a/drivers/usb/dwc3/dwc3-qcom.c b/drivers/usb/dwc3/dwc3-qcom.c
+> index 850e377aaab6..d9f7bfcdc0cd 100644
+> --- a/drivers/usb/dwc3/dwc3-qcom.c
+> +++ b/drivers/usb/dwc3/dwc3-qcom.c
+> @@ -687,6 +687,12 @@ static struct dwc3_glue_ops dwc3_qcom_glue_ops = {
+>  	.pre_run_stop	= dwc3_qcom_run_stop_notifier,
+>  };
+>  
+> +static void dwc3_qcom_fixup_properties(struct dwc3 *dwc,
+> +				       struct dwc3_properties *props)
+> +{
+> +	props->skip_phy_init = true;
+> +}
+> +
+>  static int dwc3_qcom_probe(struct platform_device *pdev)
+>  {
+>  	struct dwc3_probe_data	probe_data = {};
+> @@ -796,8 +802,7 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
+>  	probe_data.dwc = &qcom->dwc;
+>  	probe_data.res = &res;
+>  	probe_data.ignore_clocks_and_resets = true;
+> -	probe_data.properties = DWC3_DEFAULT_PROPERTIES;
+> -	probe_data.properties.skip_phy_init = true;
+> +	probe_data.fixup_properties = dwc3_qcom_fixup_properties;
+>  	ret = dwc3_core_probe(&probe_data);
+>  	if (ret)  {
+>  		ret = dev_err_probe(dev, ret, "failed to register DWC3 Core\n");
+> diff --git a/drivers/usb/dwc3/glue.h b/drivers/usb/dwc3/glue.h
+> index b7ce196e84ea..e56fee68e4bc 100644
+> --- a/drivers/usb/dwc3/glue.h
+> +++ b/drivers/usb/dwc3/glue.h
+> @@ -9,10 +9,6 @@
+>  #include <linux/types.h>
+>  #include "core.h"
+>  
+> -#define DWC3_DEFAULT_PROPERTIES ((struct dwc3_properties){		\
+> -	.gsbuscfg0_reqinfo = DWC3_GSBUSCFG0_REQINFO_UNSPECIFIED,	\
+> -	})
+> -
+>  /**
+>   * dwc3_probe_data: Initialization parameters passed to dwc3_core_probe()
+>   * @dwc: Reference to dwc3 context structure
+> @@ -21,14 +17,16 @@
+>   *		be ignored by the DWC3 core, as they are managed by the glue
+>   * @skip_core_init_mode: Skip the final initialization of the target mode, as
+>   *		it must be managed by the glue
+> - * @properties: dwc3 software manage properties
+> + * @fixup_properties: optional hook to set or override properties after
+> + *		the core reads them from DT
+>   */
+>  struct dwc3_probe_data {
+>  	struct dwc3 *dwc;
+>  	struct resource *res;
+>  	bool ignore_clocks_and_resets;
+>  	bool skip_core_init_mode;
+> -	struct dwc3_properties properties;
+> +	void (*fixup_properties)(struct dwc3 *dwc,
+> +				 struct dwc3_properties *props);
+>  };
+>  
+>  /**
+> -- 
+> 2.53.0
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+This breaks the build:
 
-Konrad
+drivers/usb/dwc3/dwc3-rockchip.c: In function ‘dwc3_rockchip_probe’:
+drivers/usb/dwc3/dwc3-rockchip.c:143:20: error: ‘struct dwc3_probe_data’ has no member named ‘properties’; did you mean ‘fixup_properties’?
+  143 |         probe_data.properties = DWC3_DEFAULT_PROPERTIES;
+      |                    ^~~~~~~~~~
+      |                    fixup_properties
+drivers/usb/dwc3/dwc3-rockchip.c:143:33: error: ‘DWC3_DEFAULT_PROPERTIES’ undeclared (first use in this function)
+  143 |         probe_data.properties = DWC3_DEFAULT_PROPERTIES;
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~
+
+
