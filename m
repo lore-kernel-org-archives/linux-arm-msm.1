@@ -1,108 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006490;
-	b=fPLAx8yHZzH2u0n+iA4FqfnSHwTe01JiNEZvICzkVL+Mr66EAKE4IQvNcT6ICz2ynaDu
-	 3CAbyLgb+9Bf+0WXKwTI5MWewmKwqrbEol2b+AaWmFa7qikGhjAAEKvwHAJCIDNwakgho
-	 8n/uxkO47JH1ruk3kGusYD/JRUr0WZ9GRsv1dzaq4/3ZuGUGwYlNs724viANztyFtJwUw
-	 ryl9yoq/Efj93GSLSfxeTX/Ub/yV22PXhH4mx7xo6Ds3HnNHjb68yqZFkAL+NSVtBD+tv
-	 mxSPzystUTqd/HjeOwUXdThVk/h3pXiqnnJIS70lHDfMdmmV9rDihLzFhCbzEb5MvvA==
+	t=1797006611;
+	b=sPnJfpl5nmjATi185kzjNTKWdHqxeQjTqWomTX1A2RdMSGA0zvqAaB5xbqe/PtTd+uXG
+	 IB1biCch4jTL+OBfgRu7UzC1+uM5BKTTvQ9BNg/1/0x2IWIX3D6EPEe9KWBdyENzRJ1zF
+	 Sts63IlR4fsNl+g2LCKHVB7j28r9+eYFQWXuCaROWAlITnoX80bFgyY9dNHltkzCa1p8F
+	 N8tsazMgAv6ZHSHRiCLcyj3oEnRBKnDxUn12riUli7l6uTdfiC8i5OhdxIXoFLja2MAvg
+	 zkn8Q1yXF7XlGmZtoUl0TQLknU3pdYS2bP6om8xk1L6xUsFuvgSXCSE7NWasxz6NrCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006490;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=aEg38lY3QNgTiRK0tPDUrsCNwb82Pmsrhhsi8JiKze0=;
-	b=FoIkSJ4Mce1cDas00Ki4SziWtAFAWQL1pwVi4PQr+Um35WWiB+AH0o8UmCLMqIB1jugP
-	 eQBjESM2NRol5S/7WtzNE6ev4oqBXVJRuuMak9OM4WC/vmO83yvoyKu1thrQ4hE57a9pd
-	 X7YjbI5dMRAieZs3DJuGstZpdu0NJoQdAO0OXahNf57V8GhpgiKfAxlsFlEvZjF6TFQrW
-	 g7jkBX/Hm2JxAvwS8aRbdc7z2pt11YaO+0SEAWq5zaea08vVq0VCWhZD1bbsf4DUGLrJW
-	 7fWXn0gGXqxW8x39Nx/ht93J0oFIp5rq6udZuNRFK3ekRjgzTi3FCDQgmB7IXnrELzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006611;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=OPjUkwNwq+ZZAZ2/GOeDHgFV+/3qGfWZ3Sn8QjZJoPg=;
+	b=IBnDPVxoXMf8rTqmFV29tqq9M9lMglNoHoWg2q3LsHC6ALSw2Lw0yP5OCsoQggITUaUi
+	 pqZvCy9LL3AyKoNB8Z7KFZKine4plN60Qs2BI1/UHlZfqdFNPHOM+A049Qtha5pBvoJsI
+	 HzmZtYix+mHdeIB11yl9wJ5HJEzqhgDaGVDSoHTpwkGjky1NwWqqPUZWiP/O/t/vc0QDf
+	 1jrb7hFlu/CLRneDHfr6RaB8ijFRjjbvAu+E7YRH52zXpOO7cxVnVMlgxCE15BpkzNuZs
+	 FZ6GXDQ3l/40e6OmJDlQoEDCV3+1qeuIfUkyvRbomG7sNXs8UVfNHp9vjuJ5vS1TQXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uCvKFPxQ;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K0NN3/R7";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F39F2606A69C
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 16:28:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F39F2606A69C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14611606A687;
+	Fri, 11 Dec 2026 16:30:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uCvKFPxQ
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-385d8a00598so1585256eec.1
-        for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 08:28:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797006488; x=1797611288; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=aEg38lY3QNgTiRK0tPDUrsCNwb82Pmsrhhsi8JiKze0=;
-        b=uCvKFPxQGPt14ihLGen4gaxGfc6URVesG/MFJ2dVmFRgLkvGD5fsu/zfelbNaiwkad
-         hFeL/Or/weA86O2tHkM/rI8SoCFpWk8A4TGL6fMqh8cwPhreLgMqPFb7hIDqfLMqa9eb
-         fRxvwXhTQJ6+zVE418lZgD+cSSgWL1OLylns29Zk5ryvjZjRFUxp2xPOdY8El9V2ADhG
-         cbzb98ifvZlHid1jwjqhFB6G6XU6f3xzh5bctyO3fHXsSmcBxG3zwEW3wF/6T1Tx3+St
-         nzBCqEgb6sweqWfoCDSHC3RnI4o2V1vWKeuJpjwmGM8yozXQ3jBIZ7Hx8OmKqBQ5+t4g
-         3q6Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797006488; x=1797611288;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aEg38lY3QNgTiRK0tPDUrsCNwb82Pmsrhhsi8JiKze0=;
-        b=hp1HRTvR+3GAK0ZBYv1MLqHbqHRROxKVyYenWPtrzhBW9Qroc+Iwt871ChJN/sL5Jb
-         LiDIv7u8XbfWe7UwAZNBgrodd3fO/mqvRPpE7ZoL/hwAADcfj0mTZdcptH6bva30bR3e
-         Qw6ooos4nEJ5cJKmBuUaBmw4FLkBmo71rrrrGvYUir2SjgjXkG8BpRgw2/n7Xpy9vK0q
-         eARQdFxyDKdfmMo0tOzoqVK5lgKUdBSClSLgvaFY1AsxXBd+PnrAMJqSVm642ZAWyK8/
-         13ozvaTAfsCBD75DhPmWO6fcMhBxE0DaQ/LfoICwIDqL6QU3LGgUbPrCu9TLg/MPRXaG
-         zfwg==
-X-Forwarded-Encrypted: i=1; AL+hErEKQVOItuPNtyDpORsDhFThnYET2IRuExDUIIX45fsvVv9Q4SXRlmhcr/IW45tzpSJblG9jG9QMlpb+Q03c@vger.kernel.org
-X-Gm-Message-State: AB4q+uH3QhSEWUfnvDrKTuxSlrBgsZ/VZBa3od7aHH0wqPQW44cX4J8P
-	eMPrHeOXiVsyRoKMEkK0rex/06Bw33h4vXy1dm9KmFgKRGE+dwrJKhLP
-X-Gm-Gg: AZFdTZdBvbXmg484I8jl+D1ORGDpXwP2vO6rM8PSAu366aj3jqZnW+jEzkg7lTbVc4l
-	bbbvoZBCKfsJTvbPL7NKosRmTYu7VV3kK/p7wgFcmCAxaMFS4aTyszeox208AS9Ho368SDumsEi
-	Rz6JDeuaTSWQT8hvVO8TfT77fYHRb573/a3H4BAbunwaATzdiSpFCrSUFzV1q4F+7Z2pEIolJY3
-	xxYIq32gHcdzRCJGRdzFZJ2jdUwumNuMV8y8qzrbvSQ3IlGAhmB/heGMf2tD5uL/AU7BYk8Jd9S
-	ZuAiBAzhZLGNLeskROHJma/2swMtjhVSlCJLnYotWJrKWY8JvNsolT2l8HLnClWz09AdCzBJ75n
-	c5aeHTU7pvC2XEFcD27YWqyMqGRxS2OnGNOdyVS8sQLBLa70Gry4tSElkmBhkubM0Jnmx/7BxwZ
-	2UzVkvJpNQ8RLoJ2KqEmcPT0YMduINUZy7757X2fOUhtstnJOnui+8lfH9rkSv1iVmCsNP1gbPN
-	zxyS9D0imbFljJ2gocCfog+pTPqwNRGgWWkyq/Q2DX9jo6drC7FxBglOj/0sFKUkOWaPwJZx5G4
-	MdjgcTIgQkwVkC/Iy5ohbw4=
-X-Received: by 2002:a05:7301:9f04:b0:389:a992:beeb with SMTP id 5a478bee46e88-389e3610331mr2849441eec.14.1797006488001;
-        Fri, 11 Dec 2026 08:28:08 -0800 (PST)
-Received: from unix.. ([181.229.23.179])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e7460526sm11279220eec.2.2026.12.11.08.28.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:28:07 -0800 (PST)
-From: =?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?= <ivanrwcm25@gmail.com>
-To: Vladyslav Tymoshchuk <tvlad744@gmail.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Sebastian Reichel <sre@kernel.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>,
-	Joonhoe Kim <26rote@gmail.com>,
-	Zhendong Liu <yzddmr6@gmail.com>,
-	Jameson Thies <jthies@google.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/7] usb: typec: ucsi: Disable notifications after unregistering the connectors
-Date: Fri, 11 Dec 2026 13:27:58 -0300
-Message-ID: <20261211162758.2939006-2-ivanrwcm25@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211161608.1773-3-tvlad744@gmail.com>
-References: <20261211161608.1773-1-tvlad744@gmail.com> <20261211161608.1773-3-tvlad744@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K0NN3/R7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0DD01F01566;
+	Fri, 11 Dec 2026 16:30:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797006610;
+	bh=OPjUkwNwq+ZZAZ2/GOeDHgFV+/3qGfWZ3Sn8QjZJoPg=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=K0NN3/R7LyDECZq1Q7p5ZFl0oaiEK0H8N3fKWCRvkMLc7aTIsKFpF7bxvaLJIzx2Q
+	 +qsMpysnMwXef4kxZb6TWY8/Kmf7w1Bu4DjYcb0lNjtGGEjefLu7m96iwcfxjB3R20
+	 YphbhXBJjg0U/f9PtUirjiR0LzS49RNBO+D7yZW6ly4uEaWyL6bFwoP3O5EgXo+RUZ
+	 t+59fjUaNKyeY3tJjVyV2WQs1b9El+tJUMVWYeWKO46cEAADVnUqisGLTZ9EYcU8Ej
+	 aPWQHn0PfBqMfikYcmAlabYSwQ7bKOPH+kwkfbIhKozoLnubE3zmRIDs/BEqVxKLZg
+	 SGc1XdHI9PZhg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3B6A391B055;
+	Fri, 11 Dec 2026 16:30:10 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -112,11 +53,42 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] net: qrtr: ns: reject BYE from local sockets
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179700660965.784872.16291291409415663431.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 16:30:09 +0000
+References: <20261204034736.44740-1-muralikrishna2444b@gmail.com>
+In-Reply-To: <20261204034736.44740-1-muralikrishna2444b@gmail.com>
+To: Murali Krishna <muralikrishna2444b@gmail.com>
+Cc: mani@kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ benquike@gmail.com, linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org
 
-Disabling notifications after the connectors are torn down avoids
-the timeout: connector work can still be waiting for a completion
-that only the notify path signals.
+Hello:
 
-Reviewed-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
+This patch was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
+
+On Fri,  4 Dec 2026 09:17:27 +0530 you wrote:
+> ctrl_cmd_bye() acts on whichever node sent the BYE. Any local socket,
+> including an unprivileged one, can send to the name server's control
+> port, and a local sender's node is the local node. Such a BYE makes the
+> name server delete every server registered on the local node, announce
+> DEL_SERVER for each to the other nodes and to local lookups, and free
+> the local node's record. The services stay unlisted until they register
+> again.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net] net: qrtr: ns: reject BYE from local sockets
+    https://git.kernel.org/netdev/net-next/c/955ca0b401da
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
