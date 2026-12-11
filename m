@@ -1,49 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.207.22.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796975358;
-	b=VlW+U+VUQb+DsTFfGAkwNrZPGP6f+41W4bWPzYLSyVItwWnk556hlotW9ohj6kBfiDuq
-	 lrt9aM4Tcf9vclPehu4XfHQ5nhpT0OhQjNg6DQNd8nds4MeHt96gB9vTEM0GP/GQ/qE9B
-	 M6FkIEwNQ4MWnGhX91zCKNgL+5fZMWEiwz1nmAt04yVYJin6Ed5OMXCvjX9/9G10DvPj7
-	 HlRevqGapPd+Tdc3/hXOK48CkIpisDGV4E2OgGZt50h2+fOU/Mjaj5bZjmfb5b52LObtS
-	 NZq0Rnwrpbo2fCYdzU4oV/u7uYOL4XKCEynTFsngrA+4ryg2Jyg/pj6XHD4lLwDML3w==
+	t=1796976826;
+	b=ZLwsbihbdike6WayvOThnPS7BM55HPEer1rKqdll/9GgIq23D8h8jMFunbR9O06cSLf8
+	 HfJWcpDCtQYrboCe/5zCLaEyomTVDHh0FtxWd392ZyO7do0hq7RiTzSXPotFMV3J86F8X
+	 NBpby1XTM7wHr36dWMGxdq+LMVyUa8xsC6ZSBnX/VNyospP+VRVI5LV4/w/paR5gwdoVR
+	 2rjVs5yCV+tyEPKON7BXbQSQT8fi00myPmNUCB8RHTTJpxh9CXAooymCDYbcqv48/ZnB5
+	 yHFGw+DLa7OzgHd/RaUbQvFs+QdHFAGVXi04K5wFz5DZvSN9xrlPDIOTzKtj6fOZ56g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796975358;
-	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
-	 X-QQ-RECHKSPAM;
-	bh=fSYnLSVW2+DM+ahE8OvpKxoBdO88hHAcYVFKH94sWtA=;
-	b=dooZp/ny/pnPfOuRfFHbSjToRHYbdV+gg6KTG2dWDKMTie92vbkr7Kil3yQyktN1u2/s
-	 NVB/tsfxuZ94Nsi7gNfkAaYsN0AfiFAUBtpLOxuVACcpl2r+p3WtSuROYV8EWCLobBcos
-	 G3Y3lxhBurQG4sfPnoXbe76XhS2La3nPri0cteQO7tcgap3sMgFPG9ZHWShhTTKs+mRIR
-	 9nHBrQN/86/ZftckkpNPjbSiV8hddSO0ao74+pwSd74Ed42BY9w2spTBWKF1k3sp0U0/Z
-	 o34JPCOvH8mMKdBepkrsnPqMFnbmBOcMZo/n93gwNUvggsCmCrhk4Dt2FHG8Wff+nQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796976826;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:To:From:
+	 Subject:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=Gs5EegGjSfv/WIC9GqCwW0vjzNBVIDKr4XK5Egv9wyo=;
+	b=Y2AfIeG098tGSHJu0klzsH4D8ks9tlNcLvXYmCluL056RMZiRxnVx/CqdUDOY5kOn/Yv
+	 remDj2OjNU5xA5iclLT44h/ptT7W8VjKjTLwHWH8q8HWQEcBYsEbXqDrg1lAWpN6D7TXY
+	 AVWNYd0ooHJ5PL0qqmvCcIiG3O0Iy2Tk42EwGfHiYmC7iIE2nszfCdEdxLhAvqhqEogGP
+	 uAWDV8MJBqzU2FppoWACSx/5JYMXNhn14OcX9bFtogv/ZDhXa282aQcKpdYmaaCJCtLh+
+	 S80w/3WRI4BZq64ngm4ujJ+JanO07Ir7+1+cwWiwOhCw9CjUXcyyUsKWjz0h/1SrgVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=radxa.com;
-	spf=pass smtp.mailfrom=radxa.com;
-	arc=none smtp.remote-ip=54.207.22.56
-Received: from smtpbgbr2.qq.com (smtpbgbr2.qq.com [54.207.22.56])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=EKToVt3d;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4E65606A31D;
-	Fri, 11 Dec 2026 07:49:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4E65606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
-X-QQ-mid: zesmtpip3t1796975329tfa06a060
-X-QQ-Originating-IP: TWLNijE8Ayld4qqk502LM6kILrMb1AeXb3oTzO9889U=
-Received: from [192.168.30.32] ( [localhost])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Fri, 11 Dec 2026 15:48:46 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 2244820364198984395
-EX-QQ-RecipientCnt: 19
-From: Xilin Wu <sophon@radxa.com>
-Date: Fri, 11 Dec 2026 15:48:26 +0800
-Subject: [PATCH v3 4/5] media: iris: Preserve timestamps on error buffers
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40774606A32E
+	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 08:13:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40774606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=EKToVt3d
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 3DEE1C01306;
+	Fri, 11 Dec 2026 08:13:58 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 3A39760223;
+	Fri, 11 Dec 2026 08:13:43 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C3E7911ED0761;
+	Fri, 11 Dec 2026 09:13:33 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796976821; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=Gs5EegGjSfv/WIC9GqCwW0vjzNBVIDKr4XK5Egv9wyo=;
+	b=EKToVt3dHn61TvEMx+QewiYx4R2YeCWNcukjy5I17j+lnsCZhDSVwiALnCWNpkV4/4Slr6
+	Y8jrO650fnZDTerxccEiWHAm7QUMC3AJq81wsvKJcblq2uxIJWFflC07KfyO0WjFjADv5f
+	9cy5lfaf1peSmpe6hJwc27FAw/G18tac5PKahEbgyL/CVXLABrzF0XNeqSsTvbt/AP6Uu9
+	eS7++TsDsPl6lvh+3yVExDr4HEmFYmSX/kxzPX3aVl/g5pmlrNyTph7r4gcjGUDJmkny8k
+	03x4ZUZanEWaXdLZJTeFtL8k3twbPd3P7Nd/X2qs3iUueA8KghrAWKe7gNNNnQ==
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -52,85 +58,57 @@ List-Subscribe: <mailto:linux-arm-msm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-iris-va-fixes-v3-4-41b1b1b554d4@radxa.com>
-References: <20261211-iris-va-fixes-v3-0-41b1b1b554d4@radxa.com>
-In-Reply-To: <20261211-iris-va-fixes-v3-0-41b1b1b554d4@radxa.com>
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Hans Verkuil <hverkuil@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
- dragon@radxa.com, Chris Obbard <chris.obbard@oss.qualcomm.com>, 
- Deepak Sikri <sikrid@qti.qualcomm.com>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
- Loic Minier <loic.minier@oss.qualcomm.com>, 
- Jason Pettit <jason.pettit@oss.qualcomm.com>, Xilin Wu <sophon@radxa.com>, 
- sakimidare <ssmzhn@163.com>, Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1358; i=sophon@radxa.com;
- h=from:subject:message-id; bh=vdf/xCe7T0LZ/Pkuqe01b9OLBykn0hkJptSR34kuB6E=;
- b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNnSqy72bkz+8Xap+mHGvWq8Jn85Jt053uS6ri0ncWp1i
- OfLJwKaHaUsDGJcDLJiiiwK8Qxz2Stzrz0VK9WDmcPKBDKEgYtTACbyoojhfwmHi9qRixKX2gTU
- 4+9e95vTwfLF59s97dnfBayubGc5rcPI8NSY1ywjvet+pELy9OIHWw/rB8VySVucunv+oOyy6Vz
- pHAA=
-X-Developer-Key: i=sophon@radxa.com; a=openpgp;
- fpr=205F009D07796DD6E516752E32C31567AD9E324E
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: NWLpwLZrMWrIBzGvxVtMu8MO8t4cHCRISIg+LwV/FIMnGoOp9Kl24JJ+
-	p0GQuL7/cZp/50mO3W+EKX6INLiNwDEWtDNS0ptVOHVj6RpsgEvDVhoUH+rSukfuN/BXY0V
-	Is/zAhAZNaWUSYQEtUPC0eOft9Wcmblnf+odEmlWe4DIcv+EdqQAsy4Shh3bwaZo543BtXG
-	XSzOAm0XQrCvpTrOH3AciXQ0jRaKG/BSg4e959NY5HMQEGus7kNofAXGQYYvO/b4wJKpc4J
-	t9stsOLBtGHVKREWGxfrhwvDEHjPC1keHEn581zmzSSr7Q0xIvga6cBbE5awH/3EK1L8g4R
-	jQ1mEttOYnla3VecPDMeP3h4mg3Fy1x7H+3qTi7P38+jkJoAHlRnsikPuPH7s2xcxhhBOkc
-	Mab8UdwZSId7MaTrX82aX3ie2+qzOouzgm56mZtSbTYaK+ebdgKgbxHUgimacMvf1KHfmDz
-	gisAiFfX3LMJJb87RFlvI1GpQZGQ4EYsDFQT6GiL4v7nruwDu6ye9QsmfyAhBLTex2rp64P
-	MSaTL/5FHNufJFxpqguGDgvbmZpjhbQ7IWjS6jpTpAGMbv/mXV7hmTUEC0Vb+Mot5ABXOeo
-	S1NVCGxPHriG4SJgfm9IuvKL+4kQYyRn/e2TmsTW04yjRBXQYQLUlQutuAaA/t1NGjrvGK+
-	S3XYymzaaqfckpRJhUNwU387ZVGy8OraGjNXCigga5QnNhlCd7Ew/kjSThn14OsSrga8fBF
-	Qgrv/UaiohWPCxYyugq7bRjtwb3mdVBS7CbYh2aprqIi5e3KcfQTjzlvkYNwcwcLhHxvaIa
-	IPbnblHRJkpxUuX7vVCzvP2+W3+wdVe5YVDJVbei0/eA1s6myAeCSwDCzjdF8bFUf8GDPE9
-	7Sj+MWUozXi1keADfb/pViSdWw53Qsr425vZgxaTSBeiy828I2Skq/4Jw5iui6V5Pg5gm6F
-	26k0VYH3HFz7YLH+XqfXo5AJJvJS8Lfi7+yvKKkaHjkBTVJTaJZNQzZ6OvYXFQ9ZrEo5V25
-	4K/VU0ZEroxk+gKHlOoQwF/E8UJk4=
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-X-QQ-RECHKSPAM: 0
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 11 Dec 2026 09:13:32 +0100
+Message-Id: <DNHR471172NM.30CPAX9I2QXNU@bootlin.com>
+Cc: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>, "Srinivas
+ Kandagatla" <srini@kernel.org>, "Loic Poulain"
+ <loic.poulain@oss.qualcomm.com>, "Igor Opaniuk"
+ <igor.opaniuk@oss.qualcomm.com>, "Konrad Dybcio"
+ <konrad.dybcio@oss.qualcomm.com>, "Alexey Klimov"
+ <alexey.klimov@linaro.org>, <dri-devel@lists.freedesktop.org>,
+ <devicetree@vger.kernel.org>, <linux-arm-msm@vger.kernel.org>,
+ <linux-sound@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+To: "Riccardo Mereu" <r.mereu.kernel@arduino.cc>, "Neil Armstrong"
+ <neil.armstrong@linaro.org>, "Dmitry Baryshkov" <lumag@kernel.org>, "Luca
+ Ceresoli" <luca.ceresoli@bootlin.com>, "Robert Foss" <rfoss@kernel.org>,
+ "Laurent Pinchart" <Laurent.pinchart@ideasonboard.com>, "Jernej Skrabec"
+ <jernej.skrabec@gmail.com>, "Maarten Lankhorst"
+ <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
+ "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Rob Herring"
+ <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>, "Xin Ji" <xji@analogixsemi.com>, "Bjorn
+ Andersson" <andersson@kernel.org>, "Konrad Dybcio"
+ <konradybcio@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>
+From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
+Subject: Re: [PATCH v2 2/3] drm/bridge: anx7625: accept 32-bit I2S sample
+ width
+X-Mailer: aerc 0.22.0
+References: <20261210161459.642000-1-r.mereu.kernel@arduino.cc>
+ <20261210161459.642000-3-r.mereu.kernel@arduino.cc>
+In-Reply-To: <20261210161459.642000-3-r.mereu.kernel@arduino.cc>
+X-Last-TLS-Session-Version: TLSv1.3
 
-Clearing timestamps on error buffers prevents clients such as libva-v4l2
-from identifying the failed picture and can cause synchronization timeouts.
+On Thu Dec 10, 2026 at 5:14 PM CET, Riccardo Mereu wrote:
+> From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+>
+> Some I2S hosts, like the Qualcomm Q6 DSP on QRB2210, run the link with
+> 32-bit slots. The ANX7625 handles this: it takes up to 24 valid bits
+> from each slot. Right now hw_params turns down a 32-bit width with
+> -EINVAL, so these hosts get no audio at all.
+>
+> Treat a 32-bit width like 24 bits and program AUDIO_W_LEN_24_24MAX, the
+> widest word length the chip has.
+>
+> Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+> Signed-off-by: Riccardo Mereu <r.mereu@arduino.cc>
 
-Preserve the firmware-provided timestamp when returning an error buffer.
+Acked-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 
-Fixes: b791dcfcba3a ("media: iris: Add handling for corrupt and drop frames")
-Tested-by: sakimidare <ssmzhn@163.com>
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Reviewed-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-Signed-off-by: Xilin Wu <sophon@radxa.com>
-Reviewed-by: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
----
- drivers/media/platform/qcom/iris/iris_buffer.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/media/platform/qcom/iris/iris_buffer.c b/drivers/media/platform/qcom/iris/iris_buffer.c
-index eb8de60c1177..f790483d13d4 100644
---- a/drivers/media/platform/qcom/iris/iris_buffer.c
-+++ b/drivers/media/platform/qcom/iris/iris_buffer.c
-@@ -899,7 +899,8 @@ int iris_vb2_buffer_done(struct iris_inst *inst, struct iris_buffer *buf)
- 	if (buf->flags & V4L2_BUF_FLAG_ERROR) {
- 		state = VB2_BUF_STATE_ERROR;
- 		vb2_set_plane_payload(vb2, 0, 0);
--		vb2->timestamp = 0;
-+		/* Allow userspace to associate the error with the input frame. */
-+		vb2->timestamp = buf->timestamp;
- 		v4l2_m2m_buf_done(vbuf, state);
- 		return 0;
- 	}
-
--- 
-2.56.1
-
+--
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
