@@ -1,92 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796999898;
-	b=GN2q/f5t1mt2jRBSt/hNyygRYhyl6Ync8jjjl3ZRKez6VzYekaBIS9V2OkBan4ETbkww
-	 PmRCExJQIsOjeC0aZ0qXdna7vaunhMr6YqEMEeqQApvihKHMRjeTpB/+UFcgBSW+eId88
-	 SBNF0VwI4glcQXoBNn4YCCNd1NNcxWf/pvxNdNz7c9t3QRtsP0oj4GvpgzZ6Zpnt4xnVj
-	 +H/eo8lqNFfvY3GrlB6B998ncnBUdzgt5WrCXt9abCakufvMmpbonH58SumV4Mfbpc3N5
-	 AlmUZItbPH3x3ituCFvuIUXzsclkUaltmYoNuqiWP78LGiTreogiuDeTOimvs7NworQ==
+	t=1797000014;
+	b=LaFrp7E+pRBXgOKHE/VCJgW4qf61RCQ8h84eD1zP7GEYa1Ci5VBMZYFlisiIGjPX4QB6
+	 ErqV5UWQg2163mV5lNMDw/KHJnf4Bxl4dmjuTTy2GkmXt47yRQUlI1O6Cdf9ByrLn4A1L
+	 IDHZ4hUt4x6pP1bQAzsSo8Ad1Aypm1rcvYwxcuSvG6pZpERItEu6ceX0UEVGK/8wxBvhl
+	 Uxv8j+JuqGYuV6sEjNUHsWV7mzLz/iD775o7AXt1HgSzONlixRRREsahHneu9EkJQewWQ
+	 UUaK5rmrSDZmCG0EssNX7rnk4rQsz6U3TrwDabeBIFOi+Rc+y3Fu2IQm07jS2UqvQcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796999898;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=TeMKGj7gbpRWPpVQuE8/HcPzgPirj833EK8yM7zZXeY=;
-	b=IPE/SmNx2ry4LPe6cLu3mQM6Q+HfMFCEhTIy+/nU5FTpzAV1aANuQACDtjoDJmMUIDFC
-	 t4XsraXtLwZZr5P/594hock+1NIulmz/8mJsipV6mFf2g5GwjwOiC3ROcC3uLb2394i5L
-	 Uew5t3ydWsFU5lryD3Z81pdTxAhE8VlKAdEtR9cf8c2Wk5EyyoIfNmFsCBldaEEGJSGOA
-	 zca+ONCWE/sWLzOoR0kc2lTquSwIzbOs4a02FNVP6v9eoZ2+f8AcXgfuHwhr4bXrkQyF1
-	 i1Rvu7HoII/VM7pFU/g8TXiMJY3/fOFZXwqF+msDZ9L/TA0H2/MDA9tsfHDSs+OQadw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000014;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=O7W59fPRA9IVczBhXDVrEyNcpVnZdkQBqZXcPHp+bxo=;
+	b=CK8VzUeoR5AiPVENA1xS/j+A5a5KUOsHz3T7+vkIFVDLl++IXVvxSuWPQfzqxYVpHb7X
+	 +BW4F/Mdhyxzc9B6StmwFPLRDFApJqVaxxtBoi0Hl7ysq5h4n9E/xC5mYsaMN7ygpjUcM
+	 V62dKaPoN/Yg95m4P7f/MWZIgmflkSpF8bB2mVzFHVoZqlgFe9Ua5q4HmY3irG78aY/D8
+	 KI8V0Agc+8t4nDwV/MG4GSzv3+VjDgYYIHMufbQ4Yv5hVBfSMVrUPVX9ndPq+9QhyEW8F
+	 lbZCZCznVQcimay4vNtNssK8MreJ3zcEmlEfOp+ChHbSYBVOaG5smkYMsk9wWA9RibA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B+Jh1ZwU;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S7hhKpQ0;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58442606A31A
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 14:38:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58442606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8787E606A31A;
+	Fri, 11 Dec 2026 14:40:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8787E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B+Jh1ZwU
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b567ae3c66so482509a91.0
-        for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 06:38:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S7hhKpQ0
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796999898; x=1797604698; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:subject:cc:to:from:date:message-id:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TeMKGj7gbpRWPpVQuE8/HcPzgPirj833EK8yM7zZXeY=;
-        b=B+Jh1ZwUNIZBaM4QINAlAFYByID9a7CcdNEBUOSefLjtwS9ukIiNOHtbe2a3HDbejt
-         jp/uBcltOX2hVdwXeCQTX+YdgODiLCedVxrpaGTfgdkjoOSJvh7sJMfvavIzpnXTqRfl
-         3EtleZNtCkUj9WQpPjy0VF/HNkPG5uduaVviPAtQ2Ja8cpPvdUfZ++fQHOFKUsgaBhWd
-         tplrgXzDTQd6VjxsAk/EX1pHHYi1gkdtByUJvUDKfGRvxEdeBZN3e7WtVdfXQcy875J9
-         I0przdHAeHBe2WbzhmSw6zlL5isp8e5f6F1wPXzxjXqwTFHTKIPwPmNGDg+QdK0R4EH+
-         eyOA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796999898; x=1797604698;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:subject:cc:to:from:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TeMKGj7gbpRWPpVQuE8/HcPzgPirj833EK8yM7zZXeY=;
-        b=Ccioz3yp+5jCCRuVSouG/pRYk7kChQyPA0nGuYimK/fHZQyFSl3fq4kaNOcJTKGjpp
-         Wu/y3Vm8oDuC4R0iFItyro6L0nUpBrfblpvADVuPGqKL4P49XZYLno/2t2/UnetcGWj+
-         pMfb0+Hd2sy007vkrAplD9GEYFSAgGrQ64AtdmAIRc9FboitHtLjBRTtn/SAj+WyK87J
-         VblIEdkeBjJ7ylhws3S0XCLWYzTUmJlAayPIu+it5Jm5oHOk1gNtppLuIbjEb1+ykcxv
-         KK8i7retpGgBlFycat+OaTYhrhwHU4kF+sK7YJjnbncV1MelSyuGjEA7J+hd+14BX7lh
-         ssdQ==
-X-Forwarded-Encrypted: i=1; AL+hErE6jZCLL5/sCezkS46NM8A2QGjkp+tGOGe6tstQxPHIsR7nZJedbsBGakqzxsoqYorp5QOo7CYNrwIY3lGI@vger.kernel.org
-X-Gm-Message-State: AB4q+uFbsH8nOSngSc5rBrUxE9wKKNdBNvyNMEdOFqSBKP+WyVGt+snk
-	h/cAPz6XtkbZLBFq6YRNW/v5tMLpsl4m1UQqfHCniH3hxLEeXTAYnwW+
-X-Gm-Gg: AZFdTZc6WBoQAkP8QgNXMPCrbe6x4ItZmEKI5oH+/zCmiZJ1Vt/aHiStWLgghMOIR/2
-	bpKcik76JxGG0g1MSi9ANa1htzftn62uKfa0eGw/CGTQT0geCGS6ja/PpUkoCVZDAXETg8giw5+
-	rRZBvOCoLRHzp/UsESqNOqPl8T367sX7y48dMfpgz5C5gjWHfXIKIsyyw8plfgh+jRK0Nx/DuiN
-	4PDu37zBq2QGkZEXWHxi8mRp/P+NtCjX7YFvt9KDa5E+/tNFxND0yjAjPUdobt1MiWdXiZYMZPp
-	jCDFuEV5XJ5JGtCaimK2la1LSbGzAoE/OMNtThIVVXScagH6NN0VcnC4zXoyipvOWTzGum0nR4z
-	iLMB0Zzc5OQ56UccD0s8PnBQdkrXUUHifR+2l3cvjXuyQoKlBULwab5eJ3VIeC4wUuRVj0JTJj9
-	G8HfQgitQ16DpkohQ4oHi8j+3Cx+OKygRh27J7HRDj3V7KtDigxrJa7HG26wLAd6szYoOPBdYiR
-	4yycjv53Z3dPBzHaTAqJVh2bCqK0ESi+0yEXnHPckNT+SBiJ3IZKkGkQJ0bJwzmeGgBKQHqE2fZ
-	E7nS/7Qnp7BTbCsNIxC6Oj+X62fTxn2CQbI=
-X-Received: by 2002:a17:90b:588d:b0:3b7:e56e:49b4 with SMTP id 98e67ed59e1d1-3b8ba7e6719mr2283751a91.51.1796999897489;
-        Fri, 11 Dec 2026 06:38:17 -0800 (PST)
-Received: from [127.0.0.1] ([81.88.147.213])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc3cf6f5sm2045170a91.2.2026.12.11.06.38.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 06:38:17 -0800 (PST)
-Message-ID: <6b1c0ad9.05085ab2.56b0e.a841@mx.google.com>
-Date: Fri, 11 Dec 2026 06:38:17 -0800 (PST)
-From: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
-To: David Heidelberg <david@ixit.cz>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, Bryan O'Donoghue <bod@kernel.org>, Mauro Carvalho Chehab <mchehab@kernel.org>, Stanimir Varbanov <stanimir.varbanov@linaro.org>, linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] media: venus: vdec: fix drain and restart on SDM845
-In-Reply-To: <20260928-venus-vdec-eos-v1-0-6e9eb3ce9849@ixit.cz>
-References: <20260928-venus-vdec-eos-v1-0-6e9eb3ce9849@ixit.cz>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797000013; x=1828536013;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=O7W59fPRA9IVczBhXDVrEyNcpVnZdkQBqZXcPHp+bxo=;
+  b=S7hhKpQ0aQp8bAn75lU+LptIkjwmZWAVNBVxxhxUjuVKyUDH32FKdamD
+   +1bLAJFGkZfps5s4SEzII4BlZ5dSz1FnLpbYmnQfovD1VFxJJcCUZ0wHE
+   qu0mk+jgaAH1zCVO/XhauMzT0gR2jhWuRmz0A8o4UUUGUA0RT/6tQ5CWA
+   GiiIjbuqskavQWrYaHBYwd6CJKFhpijCcrL4xDqhoxaXVnZ7wsXtxrLuk
+   G3LjLx+CzBuylfr5k07dXyLhTOmLOk5S7OD8MkQZWrltWJjQ63GqWmL0h
+   vQX3FRrhygZ+C0bRORDJ+m5e4oSg4wd0VuOU3ZttKbGxCXAhjqQpyn4xd
+   g==;
+X-CSE-ConnectionGUID: P034UoqyR3ut9I3Zzw99Xg==
+X-CSE-MsgGUID: oP8tJzd+S9mHQ2R4CQrkNg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6139487"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="6139487"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 06:40:12 -0800
+X-CSE-ConnectionGUID: k14ELh3PRoKVWUWELmFt6Q==
+X-CSE-MsgGUID: 1nLDR1utSSW9VseMoAGmWA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="16435250"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 06:40:04 -0800
+Date: Fri, 11 Dec 2026 16:40:02 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Tapas Rana <tapas.rana@oss.qualcomm.com>
+Cc: vkoul@kernel.org, neil.armstrong@linaro.org, mani@kernel.org,
+	abelvesa@kernel.org, krishna.kurapati@oss.qualcomm.com,
+	sboyd@kernel.org, angelogioacchino.delregno@collabora.com,
+	wesley.cheng@oss.qualcomm.com, linux-arm-msm@vger.kernel.org,
+	linux-phy@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Siva Rebbagondla <svr@qti.qualcomm.com>
+Subject: Re: [PATCH] phy: qcom: eusb2-repeater: Enable babble timer on
+ SMB2370 Barrington V2
+Message-ID: <axwLQoSwsHkobBb3@ashevche-desk.local>
+References: <20261211044541.473776-1-tapas.rana@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -96,32 +83,82 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211044541.473776-1-tapas.rana@oss.qualcomm.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi David,
+On Fri, Dec 11, 2026 at 10:15:41AM +0530, Tapas Rana wrote:
+> When an SMB2370 eUSB2 repeater runs in host mode, transient glitches on
+> the USB 2.0 DP/DM lines - for example from ground bounce or supply
+> disturbances when a charger is attached - can drive the bus into an
+> invalid line state. Without any protection the repeater keeps forwarding
+> this abnormal activity downstream, so an attached low-speed or
+> full-speed device loses its connection and the port never recovers: the
+> device is not re-enumerated and the link stays dead until the cable is
+> re-plugged.
+> 
+> The repeater provides a babble timer to contain this. When LS/FS babble
+> detection is enabled, the repeater stops repeating LS/FS bus activity
+> that persists beyond the configured timeout instead of propagating it
+> indefinitely, which lets the stalled port recover and the device
+> re-enumerate. Enable it with an 800us timeout so that genuine LS/FS
+> traffic is unaffected while a stuck line state is still caught quickly.
+> 
+> The babble timer must only be enabled in host mode. On Barrington V2 the
+> hardware does not force the timer off in HS mode, so if LS/FS babble
+> detection is left enabled while the port acts as an HS peripheral the
+> host starts the HS chirp handshake but the link instead drops into
+> suspend and enumeration fails. This breaks peripheral-mode use such as
+> USB download and flashing, so BABBLE_TMR_LSFS_EN must never be set in HS
+> peripheral mode. Later Barrington revisions gate the timer off in HS
+> mode in hardware and need no such programming.
+> 
+> Read EUSB2_REVISION1 to detect Barrington V2, and only on V2 program the
+> babble timer by USB role: enable it with an 800us timeout and LS/FS
+> detection (0x0b) in host mode, and disable it (0x00) in any other mode.
+> Leave the register untouched on other revisions and on other repeaters.
 
-Bryan asked for sm8250, so here it is: Xiaomi Pad 6 (SM8250), Venus
-HFI 6xx, 7.3.8 based kernel, both patches applied to venus-core/dec/enc.
+You sent two separate patches against this driver AFAIU.
+Do they have any dependencies?
 
-1080p30 test clips, 600 frames each:
-- ffmpeg h264_v4l2m2m, hevc_v4l2m2m and vp9_v4l2m2m decode to the end,
-  and every frame matches ffmpeg's software decoder. The same is true
-  without the series, so the drain path does not regress here.
-- GStreamer v4l2{h264,h265,vp9}dec with a flushing seek in PAUSED
-  before playing (start at 8 s), then seeks to 14 s, 3 s and 11 s while
-  playing, then play to EOS. Without the series no frame comes out after
-  any of these, and EOS never arrives. With it, the first frame after
-  each seek arrives in 13-28 ms, and EOS arrives.
+...
 
-Real playback: a 720p H.264 HLS episode through playbin3 and
-v4l2h264dec, started at 13:00, seeks to 2:00 and 20:00, pause and
-resume. Without the series nothing decodes, and the decoder hung hard
-enough that the tablet needed a forced power-off. With it, all four
-steps work, with the first frame after 0.53-0.80 s.
+> +static int eusb2_repeater_set_babble_tmr(struct eusb2_repeater *rptr,
+> +					 enum phy_mode mode)
+> +{
+> +	if (!rptr->has_babble_tmr)
+> +		return 0;
+> +
+> +	return regmap_update_bits(rptr->regmap, EUSB2_BABBLE_TMR,
+> +				  BABBLE_TMR_MASK,
+> +				  mode == PHY_MODE_USB_HOST ?
+> +				  BABBLE_TMR_HOST_VAL : 0);
 
-There were no venus errors in dmesg. vp9_v4l2m2m logs "capture: driver
-decode error" about 30 times per clip, both with and without the
-series, and the frames are still bit-exact, so that is unrelated.
+We have regmap_assign_bits().
 
-Tested-by: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com> # Xiaomi Pad 6 (SM8250)
+> +}
+
+...
+
+> +err_disable:
+> +	regmap_write(regmap, EUSB2_EN_CTL1, 0);
+
+Respectively, regmap_clear_bits().
+
+> +	regulator_bulk_disable(rptr->cfg->num_vregs, rptr->vregs);
+> +
+
+...
+
+> +		dev_dbg(dev, "eUSB2 revision 0x%02x, babble timer %s\n",
+> +			rev, rptr->has_babble_tmr ? "present" : "absent");
+
+Don't you want to add the string choice to string_choices.h?
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
