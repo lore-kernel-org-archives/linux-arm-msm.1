@@ -1,54 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980814;
-	b=DO2lWtakBVdFqr+Dh1tdnmYkFaCQli0qh3D1MrfJNNS7eMVMZHW+aJNPQ3hJKEueL6DV
-	 3cssYLYfhGxM8s2mIN992E5mlnXGoXxec52niKHVzuvrq1FSP66ZV5FuGcd47sDnJWGM2
-	 /ZjiJCYwEmVpBYGBz4fC4QExfOONS9Eyln4fEMGlEgNAfnO/0vQHoGs2z3lGPacug1Ipg
-	 f1T0MCmubXQ3SeLsKwyPi5oS72wH84O8cA65vRDAzxYcSXi+jGSomOM5bwpeSzK8ooV8J
-	 RLl8E5KLfKme5ZGuQjPWS39JOmse1dJgbu8HWACQzQKUIsiRULdFS3IiyjM2U3r3yxg==
+	t=1796980859;
+	b=3W20mygjF+iWm+CnkjuuTkWSD4YCEKnu9gu4Jm1nNdGG/npuEcpWjTc3nakxGDaC3GZu
+	 Y65fMzEU8EWR1ZSgNOr842qvPKsPpJzEQCO8u8nNJ6biRLWmDupGwWQfun8Wuzd63icBf
+	 CLechkYIBca7c0ygm3vaRgki0Gxn4BDNY/rj1oxkdEO+EUw37ARmLRteoT3bAK3e4czdz
+	 eFHf4ACzN9qeJm8OXqNWsdCyB4igPBtBuks/5AufqLmneie3yV10kF3TpUlQAWYQlPIbf
+	 TH9V+P9JfKF9JhlWeAHRBXDGeuTrHAsyZa8yOP5PpApTulyGykBUEwosnUO3ebpD9fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980814;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=syHa35Kgh2sR50whEloGPdCdj7WdzLQMxfxHxE0mdGA=;
-	b=DNI5j1JYVvYGCyUItalCY7hEAWwrcZdncMlfrMiIvKVSY7aKifmY2FvpJEK9ewmGCiF7
-	 NkXv/KqIbzCs7U/BnNiSfUdGNa/rJ/9ql8sBhVUeMPKIbSdL/XmKtb/0k5cg/t5c9ezb7
-	 l+zVuTyE60aLD7yZNCge5jvRjyyAKY8oHj/qlTCEC1c8xmbyo4nv+N+GswHqlJc2ipDRL
-	 /+s9wmpUg7xoRU+cwl3INQbrz3P+MW/rtDse7BwlmAGpOtDXOoJfbdD/YokMN/zXTJ8H8
-	 Z9Tvln7Q+ht+nOdfOEHSQkyrnVo/qSaFS9nP2yx211aBUqAYPHKVtB2VqXUd9TDz/fw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980859;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=DrJLZo/uuoBo2DSOxJ/x3nofE9+SV9T8fpPs7t0kqPc=;
+	b=fZ6bq170hgRODEa96gg1rYHtSswBwhf8Rka2wp0P0zB6SNSVxpGQqGtMj6hyaT+EZH/h
+	 uafzyNo8aWNV2J39L/+P2OzYgzczKMYRlFqvDPyxVCTgQSIasiyk7Ui/EniiYUWvYAz9U
+	 IEpi2Xt1+5ymG688DPoJvvm1tdpRMEJDz5/yBboz9Fjmww8rrITAydEx+I2zDHxchYi3m
+	 E/WoMUQMFP6W7lwqRLY2yqpM/8EEILMvOs6AZdREUJfNQ3VGBw/gf/vhbE0CqqMl133n+
+	 MJwADKgHMbZTt66yVALfZKxJHgGr49Pb1t0Q0Wdm3lTPxKLUm1/7eT578Sb424KVeBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=Kmd2UJK7;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dEqHgWgj;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SZfd9YbO;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6625606A68B;
-	Fri, 11 Dec 2026 09:20:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6625606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70BFC606A31A
+	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 09:20:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70BFC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=Kmd2UJK7
-Received: from user.localdomain (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7096592b6;
-	Fri, 11 Dec 2026 17:20:10 +0800 (GMT+08:00)
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-To: amitk@kernel.org
-Cc: thara.gopinath@gmail.com,
-	rafael@kernel.org,
-	daniel.lezcano@kernel.org,
-	rui.zhang@intel.com,
-	lukasz.luba@arm.com,
-	linux-pm@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org
-Subject: [PATCH] thermal: qcom: lmh: Remove the IRQ domain on teardown
-Date: Fri, 11 Dec 2026 17:20:10 +0800
-Message-Id: <20261211092010.1139446-1-202300460064@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dEqHgWgj;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SZfd9YbO
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8qDoa3115250
+	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 09:20:57 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	DrJLZo/uuoBo2DSOxJ/x3nofE9+SV9T8fpPs7t0kqPc=; b=dEqHgWgjqTZGYtGo
+	3esomi+73Q+ZaAJmm0fKJsyumEhTxl66AJ5EimN05CtMttllozRU+/CkDNBnl/K+
+	YCjWG82csg4maMsrN2BAzs/jvLYohoIxmy0aiUl/p0oyPkm3hMcCQbegQ46E5DJZ
+	IYS3Y6+/9ows9VewqLHIb44QYeHBTtTJOPuDp2mBK3/RcNF+a77Y6XkE0W5IcWQL
+	PONrb3Fo1h+s1WG1lD8g6C8PPytMNzR8NNXejKAhJv4wb0hmgwPQXuj1RVIQzKXA
+	Lt6M4MnFyNXZr+my5zDWnlJUP5HMEYvJydBouOl0eZwu7JkXOHMra1FCTOLwVAoK
+	3g33NA==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg3htjbru-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 09:20:56 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-5476f5bd009so2707681cf.3
+        for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 01:20:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796980856; x=1797585656; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DrJLZo/uuoBo2DSOxJ/x3nofE9+SV9T8fpPs7t0kqPc=;
+        b=SZfd9YbOZNtlIo40oHb+Hy48Q4OFkfIFtenXLG+3En5CjLJz2T6tQGOa275bWsFP/A
+         V2FLF+fYYJwbmV3flLHKIOBiYzwEDRv+TvhpkoSIQFyvEiP/UrXguAE4MVQgSPI7Qr0h
+         a9CxxU5Ofo1wV46WxJhd/aaz6dE+iRUupuh+xiYEbYVx6JwcrB8YtmiGk/rLsy9eVgvr
+         8pUUodlHmcNll04xgIFUBSC+KCnaBClWlarZ0ID1HzOYMO5ul9EP8PFPY3e3txihWuqA
+         cIqODsIE+2hiBDY5ym90j+wNS+HsSaXNX0Wf2mlWzNM6eJGhJTIBZ7crxmezAjrQgk+M
+         noeQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796980856; x=1797585656;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DrJLZo/uuoBo2DSOxJ/x3nofE9+SV9T8fpPs7t0kqPc=;
+        b=b9rVUp8XXMa6u6VYgh74KypKM4nF88NCiLEsUIru/vM/lJM9mqBteVRGgEiKSO+zp9
+         uW0obd9FBxDf5KXoBPtTYEds1iVUXP45d1zA5f0JHXEuSNC3fWROknR74Kqp2qQ8KTgg
+         Fjqn4v1sX1Gj08quXtu5Br9mXKyZUQvRULoiEClx8Cs0QZTSeUc4+mNP557ovstcZeAt
+         6nsAi4Jh+OGyi8KKy4rie2iTDO8ZyNR5hEO5k7fzNjVJSeYPF2vjipJwD9yuHNLJNzIP
+         PLJI/C39lT+YCik3JF2/lx/IMTQey3v//d+WHK+X+IzXZdheub8+gUGvSZoWoJcbKTwQ
+         IWPw==
+X-Forwarded-Encrypted: i=1; AL+hErFltLqYy3a+GRh31XcgGXOm1dzSjHpNU+0VEV9G8lY93GPy8eZ7Ggzr9MTCLxMlFEvHQheg0ZggolE8J5wB@vger.kernel.org
+X-Gm-Message-State: APuU4Z8lSBOZdTAJiypd5yK+wSAtM/NdOntUTP+yLLvgYjrlGbwY0/hu
+	X5frUiJdmXPS6R3HU/nsxUVNy8pR4DMfrVomOiXJTGx4WX/GYkKGusfrQJ/6ZMR1CBrSEAnqHmK
+	D0e9Iv/ICYA4afgjZhTMi3MJEECcs53DHpVQEP7BGxW85tF8zKP4/mRvT8KtNeBn0MaRdQ5NnNl
+	kv
+X-Gm-Gg: AZFdTZfQs0UG2ZR4IboFUMC9mKmiPNhfO81pvzVl7HAmcctRH35sYRLImLSWvKKgmEZ
+	6oh1OmnHFw5/5My0B0YcrogbOUEjve4ZStoXNRZFvxlQjeQIDYVC+g97qDxPuTdZcfNtjlM4Mml
+	tpI8w56LFEETCBcPTd8N9hkAl6vyLSQTCAGBgLCeQN9WRtF3IUq79Hh0oZMW6f8nAsHJTz94OQ1
+	GhOYkMWAYkSuHGlh6FDAEqRGhpZRvna89/BYT9DRZOqSltS5eSqBtq9dTk865c/3vrqUa0cwh7y
+	5E5iOFo8pUEV9mHQNZzLZM3ThrMA2L6wKlj0DYO/REIZMPEayAlMWYwhOtG7L3fYY2ua8Rd+z88
+	Swzne4DciMpDfAnCnEK6r2zNjtu4CFiMhA2xRx/NDFLkcCOg/VNlo/EQfNjEzdTL7gtdiUh8=
+X-Received: by 2002:a05:622b:105:20b0:55c:2657:9cb8 with SMTP id d75a77b69052e-55e9fd250a5mr5481461cf.5.1796980856319;
+        Fri, 11 Dec 2026 01:20:56 -0800 (PST)
+X-Received: by 2002:a05:622b:105:20b0:55c:2657:9cb8 with SMTP id d75a77b69052e-55e9fd250a5mr5481281cf.5.1796980855837;
+        Fri, 11 Dec 2026 01:20:55 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c160a3c888sm504231a12.27.2026.12.11.01.20.51
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 01:20:54 -0800 (PST)
+Message-ID: <7b05db1b-6b40-46ac-b92e-267730c75479@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 10:20:51 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -58,69 +116,64 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2646723c203a2kunmd403ed54b61e0
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSUpOVh9CGhgeQ0tDTUlLQlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
-	NDTFVKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=Kmd2UJK78XGlhwy+9QSjw+DInxh1uif9+yi6Qgns4ZnU51Oe1q8i4InD7KwmAFCEaZlbkHc0k0H4eobFj7iKDMsgBH4eRCrnl3tyIfYW/K7xoJZioP3E3zeVxOLwOqkCnWLklIJnbMrBIe0BY/ZQG/8A04sKqcJE3tlRJVzUaEY=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=syHa35Kgh2sR50whEloGPdCdj7WdzLQMxfxHxE0mdGA=;
-	h=date:mime-version:subject:message-id:from;
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC 1/2] usb: dwc3: qcom: Refactor DDR ICC bandwidth
+ setting into helper
+To: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>,
+        Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Pratham Pratap <pratham.pratap@oss.qualcomm.com>,
+        Jack Pham <jack.pham@oss.qualcomm.com>,
+        Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
+        Peter Chen <peter.chen@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261130-dynamic-icc-voting-v1-0-1a05a5320adc@oss.qualcomm.com>
+ <20261130-dynamic-icc-voting-v1-1-1a05a5320adc@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261130-dynamic-icc-voting-v1-1-1a05a5320adc@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAzNyBTYWx0ZWRfX5TOa2LwWqDfS
+ XrrsB4h3Ap4yFgz6Da+NsUC1I4w5xWTSsw6FggODIt8ZxfkOe/3sBSCw9cfpl6fM/YEJLM4mm/b
+ gdfazxVVDM0o0zfGOrmmHWrhsEgJDdjzQA/dnFBLYvayl4XLL9fcUb4IkmKLPD3FqaFkYACURw9
+ zTdfHiLzZ21KLdAAxafwqlfF5dGNQ00ZAsL2ecNO5s8DYx8unl/0mtIsYj2FinRmgf9yQV2M3hE
+ TlhlAcAgaAYryNPywhxSwQFExQpSMIRiOE14inKBlCu983kojGrA49w54cJcQYikPKV08WTUJZG
+ Z4QRG2/h+mVawAl95iM035Ati1UIhwDYwEiHdhrd+7oK/nhvupIxfM2QGgyqamP47NBLjStZ2CY
+ rLnEr6kqjzDgj2XK/3thWDeZJRuttjZtK6bVgvq5I2VpGkImORHPIjmxgLO9fdOwiTnRPnoWvwh
+ usSe/76A+6d5Y/zmfLA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAzNyBTYWx0ZWRfXxIMcpqO674yA
+ gdZcPpQkfkLrGt/2kkiqTBHo4Vp8JeKNPQh+P+LRt6bEi7KJ6YdpkiHujuqTzY6qAFgNvhgGdKC
+ TwUsd1VIZj1+hrk37HAjcYccvKFNFrc=
+X-Proofpoint-ORIG-GUID: o4wjDUPLBjFLo0Wy6c8JPXoYVEWGcJJq
+X-Proofpoint-GUID: o4wjDUPLBjFLo0Wy6c8JPXoYVEWGcJJq
+X-Authority-Analysis: v=2.4 cv=F+HC5ahN c=1 sm=1 tr=0 ts=6b1bc079 cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=EUspDBNiAAAA:8 a=v_dgZNlPhVlCAG-SulsA:9 a=QEXdDO2ut3YA:10
+ a=dawVfQjAaf238kedN5IG:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 clxscore=1015 priorityscore=1501 spamscore=0 impostorscore=0
+ phishscore=0 adultscore=0 bulkscore=0 lowpriorityscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110037
 
-The LMh IRQ domain keeps a pointer to the device state after unbind.
-Register its cleanup before requesting the interrupt so the handler
-is released first.
+On 11/30/26 6:41 PM, Krishna Kurapati wrote:
+> Extract the icc_set_bw() calls for the DDR path from interconnect_init()
+> into a new helper function. This avoids code duplication and prepares a
+> reusable interface for future callers that need to update the DDR
+> interconnect vote at runtime based on the connected USB device speed.
+> 
+> No functional change intended.
+> 
+> Signed-off-by: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
+> ---
 
-We found this issue with a static analyzer we are developing to track
-memory objects that escape to kernel frameworks.
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Fixes: 53bca371cdf7 ("thermal/drivers/qcom: Add support for LMh driver")
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
----
- drivers/thermal/qcom/lmh.c | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/thermal/qcom/lmh.c b/drivers/thermal/qcom/lmh.c
-index 6bfe25021e05..f45966fa885f 100644
---- a/drivers/thermal/qcom/lmh.c
-+++ b/drivers/thermal/qcom/lmh.c
-@@ -94,6 +94,11 @@ static const struct irq_domain_ops lmh_irq_ops = {
- 	.xlate = irq_domain_xlate_onecell,
- };
- 
-+static void lmh_remove_irq_domain(void *data)
-+{
-+	irq_domain_remove(data);
-+}
-+
- static int lmh_probe(struct platform_device *pdev)
- {
- 	struct device *dev = &pdev->dev;
-@@ -217,17 +222,16 @@ static int lmh_probe(struct platform_device *pdev)
- 		return -EINVAL;
- 	}
- 
-+	ret = devm_add_action_or_reset(dev, lmh_remove_irq_domain, lmh_data->domain);
-+	if (ret)
-+		return ret;
-+
- 	/* Disable the irq and let cpufreq enable it when ready to handle the interrupt */
- 	irq_set_status_flags(lmh_data->irq, IRQ_NOAUTOEN);
- 	ret = devm_request_irq(dev, lmh_data->irq, lmh_handle_irq,
- 			       IRQF_NO_THREAD | IRQF_NO_SUSPEND,
- 			       "lmh-irq", lmh_data);
--	if (ret) {
--		irq_domain_remove(lmh_data->domain);
--		return ret;
--	}
--
--	return 0;
-+	return ret;
- }
- 
- static const struct of_device_id lmh_table[] = {
-
-base-commit: 07aa4b02beee4a457f4d96b3a26d1a51faa2538f
+Konrad
