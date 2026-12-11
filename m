@@ -1,86 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796978764;
-	b=WtN7zAKJ2Y5tEOL6TV4GIoid96clOC4E6bw4doJxt0TGqyN8OoYRRHsVTd0bcb8HqBcU
-	 oVkIgXAIhm+UUpTuxLuYFloKnk9A5c+hQQ5Mhfw4jD5R2OmNZgDLM5M+ssXgC72Z7TFSp
-	 57Fv3juNwy23iHR/s4o+xquLVOuhoP/kTQcvBzoxAUgKSyJyU2vpbD4DAZ5hxs6Dtjo3C
-	 KjVRXHMpN2t1PkJDsBMNbF/VHOSjrPHhDnCsJiwroPrWQBUg3S8Jxoz6nIRowBj/hSGPS
-	 1WdKOESF/dBpXfpwWeEDXa0rYTdv4k3bPXrYo5nfUYC15Ab267E38zWG8OjpWvjyn4A==
+	t=1796978944;
+	b=UGTE1qijZBbXQckq5viZiht7ARLahA5HkDXtyVnY7s7Z0MlcxlEYi0JT4WyAuqmmQKo0
+	 K16aD/hQol9pi81dH4aoq8kmXAPOrGg9RJ/Ve2uSFUGhHCl2Y2m+R1pr22lFjRYGxzHor
+	 ls/g+3pF18R8+//qSSsoAB6kfpZaqbm54M30RickVs9B/Hl6m55Tfnb6E5t+Usdy7QYN1
+	 nza4jA7hL1BPYx6uuX6PlxUWTFvtmeDelfkgevFtd8ens95OnwZOq1lL0sWSAVZ1OxBRW
+	 K8UnFbYx/8a7GnKsh0W2ELme+hNdhhthlNuKR18MEJFPLwNNURlvpdkgHIemBW7AwYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796978764;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=FPLTTFaqgGbimoTzMIaLIGzD82xK5g8e651mfTvZL1c=;
-	b=wNfQsjAmSQCDwPFYvdQWSF+Aa2Q/M4G15/JAl1O5loK/o/GmHL0OzrlHb9xYnSN1r5h7
-	 qhm4BR57FEr9GL1SO/BMY1QJKsmsnzHW18m4krRRWDqABU41pKpkebpvHJyQS3T7D1tug
-	 gW70Bo/whSd3/NmnOEM4iK3jYX4Lr+7cmS+qiiBd7eQ2uZHWwQjbhUSJk2q9dczEEYiY3
-	 Fl+x//3wXqxxcL8NEBYd1Ox+35fyjc+Gm7wEjVdMO/eyt/41oE+Wl3xo063YXOX1lXp+9
-	 FewQXDbI5PKf+of2yU1Gi32S0Bz9RlpMKz4aw205RiqRt8v/loy01HwaTvN+oiMEjlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796978944;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=Gj1bJd+b4siXFBWpSDg+iYYgPnqGIWZB61Hu7XfL7xk=;
+	b=J/rHOICecYORavrBK12Lj5GdTwOidsiyi1W99JcLmbF/KCC2V1JCEoKnF4oBNqLY2NLO
+	 YTcwUUxkkD3b+ltqFjiwYK8feYG0W2T3dWkCA7AbDaJfgqYG/fOCLBrbDYNMq3E+wbfBU
+	 7jgqzn06KNsUzHkGQ6F+292WIyZXhRV5aGDoewbVNSInexG0BHN+uKfsRD6P68r3k2flg
+	 3JcycK91xDCYiPMB5ynBz/VJfI1ibT4shnmyx3euGCGRKwqb9msJe51p0nhJ1Z+DuZXKl
+	 PXf1Ede7IOzmbo/tzC5J2ei+qbIO3o32FbQkODLZsGSI/WFqxnE2CRG42gL24LK8PCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ABr1prIe;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=bGeZJrf1;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15147606A686;
-	Fri, 11 Dec 2026 08:45:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15147606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9284C606A68C;
+	Fri, 11 Dec 2026 08:49:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9284C606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ABr1prIe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796978759; x=1828514759;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=FPLTTFaqgGbimoTzMIaLIGzD82xK5g8e651mfTvZL1c=;
-  b=ABr1prIeBd8MSuBp9GPxefCIeGKKsGFhZ5MTFSHUAQ1ePofM6H9iHaNj
-   v7n3t9jP7Dqe1HG2ZOuABn4WzB08olbJx9mhL9m8+8Dq6dQc3qr1PIyAz
-   jH/MieXvMbf32R41GVr4F7Z3x43iDTZhSy8DCBmTvC9Gjm64S2wTmmGW1
-   n5iLdau3vXoSzOzNFdKbEu8zMr/WZx5euYl1aGugzgn1BiWU9XjyDArNE
-   YCXkfLlzbqwAzRLc/pN8a8g5DYFGRmXN9cKBzcdkw/fo87ctda/EE8wUF
-   sGcPlSLqnQB7CAlg9jSh7j+AfRxESlwcG9br1y5rGcm5ufDWzSEjE1B0r
-   Q==;
-X-CSE-ConnectionGUID: SI3KBMWdRlKOR6pDPdlEOA==
-X-CSE-MsgGUID: cmz1eUk3Sb2zRPE2vE1cUA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5872560"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5872560"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 00:45:58 -0800
-X-CSE-ConnectionGUID: EIJn+kDpSYuLSqBtmv5R2w==
-X-CSE-MsgGUID: KHWSSIKGRzCUm9snpVqx0w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="16227752"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa006.fm.intel.com with ESMTP; 11 Dec 2026 00:45:53 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xbwGD-000000008pv-1iYC;
-	Fri, 11 Dec 2026 08:45:49 +0000
-Date: Fri, 11 Dec 2026 16:44:54 +0800
-From: kernel test robot <lkp@intel.com>
-To: Alex Elder <elder@riscstar.com>, sboyd@kernel.org,
-	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, p.zabel@pengutronix.de,
-	andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org,
-	arnd@arndb.de, gregkh@linuxfoundation.org
-Cc: oe-kbuild-all@lists.linux.dev, daniel@riscstar.com,
-	mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
-	fabrice.gasnier@foss.st.com, alexandre.torgue@foss.st.com,
-	marex@nabladev.com, changhuang.liang@starfivetech.com,
-	linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7 3/4] clk: toshiba: introduce a TC9564 clock driver
-Message-ID: <20261211163734.QvXumxWf-lkp@intel.com>
-References: <20261209141839.1235590-4-elder@riscstar.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=bGeZJrf1
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 61619C0133A;
+	Fri, 11 Dec 2026 08:49:16 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 490FE60495;
+	Fri, 11 Dec 2026 08:49:01 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5C83E11ED126D;
+	Fri, 11 Dec 2026 09:48:25 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796978937; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=Gj1bJd+b4siXFBWpSDg+iYYgPnqGIWZB61Hu7XfL7xk=;
+	b=bGeZJrf1r1xOlrpQxsfmcOX6nTX8f+ieih6pY+g2A5fqyUt8xJoN6uCEoy8CVLQe4kj8sQ
+	uj4zGVtBrPRgsl4MckDOWturVFdfelcNZaZ2nzu3DI3a3+8TF+UYvGjy5YVj3GXkn8KV9+
+	TrINXgSnMV3CK3Bo8g6vuEmMx7zklRgh2St/m7ysUdrAw8bZ4Uqv4sVZW1mdWLkbo8uOq8
+	vUSvG5ebEQpXTvmzmzhI2aR7gef9xwMKeIJmZFOkFKFGWFGKWGnqNmqYkBF2u7oTJWuWv0
+	GKdWsbysCiqbauFenK1rxBe4z64R7Coegw3o0Q0txhii9b6ybRXi9eNpK4OtIw==
+Message-ID: <3261c7ae-9fd0-47ad-98f7-0acfd77f17ff@bootlin.com>
+Date: Fri, 11 Dec 2026 09:48:23 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -90,86 +62,101 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209141839.1235590-4-elder@riscstar.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] net: stmmac: Stop the DMA on shutdown of platform
+ devices
+To: Alexey Charkov <alchark@flipper.net>, Heiko Stuebner <heiko@sntech.de>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Roger Chen <roger.chen@rock-chips.com>, Frank Li <Frank.Li@nxp.com>,
+ Sascha Hauer <s.hauer@pengutronix.de>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>, Keguang Zhang <keguang.zhang@gmail.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
+ Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+ Romain Gantois <romain.gantois@bootlin.com>,
+ Jan Petrous <jan.petrous@oss.nxp.com>, s32@nxp.com,
+ Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>,
+ Yixun Lan <dlan@kernel.org>, Troy Mitchell
+ <troy.mitchell@linux.spacemit.com>, Emil Renner Berthing <kernel@esmil.dk>,
+ Minda Chen <minda.chen@starfivetech.com>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>, Drew Fustini <fustini@kernel.org>,
+ Guo Ren <guoren@kernel.org>, Fu Wei <wefu@redhat.com>,
+ Jia Wang <wangjia@ultrarisc.com>,
+ Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Giuseppe Cavallaro <peppe.cavallaro@st.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ imx@lists.linux.dev, linux-mips@vger.kernel.org,
+ linux-amlogic@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, sophgo@lists.linux.dev,
+ linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
+ linux-sunxi@lists.linux.dev, linux-tegra@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org,
+ stable@vger.kernel.org
+References: <20261210-rk-dwmac-shutdown-v2-1-712cef3a9764@flipper.net>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261210-rk-dwmac-shutdown-v2-1-712cef3a9764@flipper.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Alex,
+Hi Alexey,
 
-kernel test robot noticed the following build warnings:
+On 12/10/26 09:42, Alexey Charkov wrote:
+> Close a running interface on shutdown, so that the DMA stops before
+> kexec hands its memory to the next kernel. Do it in a helper shared by
+> the platform glue drivers, as none of them but dwmac-sun8i has a
+> .shutdown callback and nothing else on the platform bus stops the
+> controller: received frames otherwise keep landing in buffers the old
+> kernel had posted, until the next kernel probes the device and resets
+> it. Leave the PCI glue drivers alone, as the PCI core clears bus
+> mastering ahead of kexec.
+> 
+> Don't rely on userspace taking the interface down first, as kexec-tools
+> does by default but not with --no-ifdown, nor an initramfs loader that
+> issues the kexec syscalls itself: on an RK3576 board with the link up
+> and LAN traffic flowing, the next kernel then fails to unpack its
+> initramfs ("ZSTD-compressed data is corrupt") or oopses later, with
+> frames sent after the handover found in its memory.
+> 
+> Leave an interface armed for Wake-on-LAN alone on power-off, as closing
+> it detaches the PHY and asserts its reset, while a running DMA is
+> harmless once the power is cut.
+> 
+> Hook the helper up in every platform glue driver, and call it from the
+> dwmac-sun8i shutdown callback ahead of the PHY power-down there, which
+> leaves the DMA running.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: 47dd7a540b8a ("net: add support for STMicroelectronics Ethernet controllers.")
+> Suggested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+> Signed-off-by: Alexey Charkov <alchark@flipper.net>
 
-[auto build test WARNING on 9506959bd8b31926e29de94eb4edadf4ff2b1653]
+That's better, thanks.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Alex-Elder/dt-bindings-toshiba-introduce-toshiba-tc9564-clock-yaml/20261209-081834
-base:   9506959bd8b31926e29de94eb4edadf4ff2b1653
-patch link:    https://lore.kernel.org/r/20261209141839.1235590-4-elder%40riscstar.com
-patch subject: [PATCH v7 3/4] clk: toshiba: introduce a TC9564 clock driver
-config: alpha-allyesconfig (https://download.01.org/0day-ci/archive/20261211/20261211163734.QvXumxWf-lkp@intel.com/config)
-compiler: alpha-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211163734.QvXumxWf-lkp@intel.com/reproduce)
+However I think we should split that :
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261211163734.QvXumxWf-lkp@intel.com/
+ - Send to -net the new helper + rockchip using it, as it's the one
+   you've tested on.
 
-All warnings (new ones prefixed by >>):
+ - All the other glue conversions should go to net-next in a separate
+   patch (once this one is merged in net, then net merged into net-next).
 
-   drivers/clk/clk-tc9564.c: In function 'reset_adev_id_free':
->> drivers/clk/clk-tc9564.c:233:27: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
-     233 |         unsigned int id = (unsigned int)data;
-         |                           ^
-   In file included from include/linux/device.h:31,
-                    from include/linux/auxiliary_bus.h:11,
-                    from drivers/clk/clk-tc9564.c:7:
-   drivers/clk/clk-tc9564.c: In function 'tc9564_reset_auxdev_create':
->> drivers/clk/clk-tc9564.c:255:65: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
-     255 |         ret = devm_add_action_or_reset(dev, reset_adev_id_free, (void *)id);
-         |                                                                 ^
-   include/linux/device/devres.h:283:49: note: in definition of macro 'devm_add_action_or_reset'
-     283 |         __devm_add_action_or_reset(dev, action, data, #action)
-         |                                                 ^~~~
+   We can't test on all these and having all of that in one
+   patch will make a potential revert break RK again.
 
+Maxime
 
-vim +233 drivers/clk/clk-tc9564.c
-
-   230	
-   231	static void reset_adev_id_free(void *data)
-   232	{
- > 233		unsigned int id = (unsigned int)data;
-   234	
-   235		ida_free(&reset_ids, id);
-   236	}
-   237	
-   238	/* Create the TC9564 reset auxiliary device; called by probe */
-   239	static int tc9564_reset_auxdev_create(struct device *dev, void __iomem *regs)
-   240	{
-   241		struct tc9564_aux_data *aux_data;
-   242		struct auxiliary_device *adev;
-   243		int ret;
-   244		int id;
-   245	
-   246		aux_data = devm_kzalloc_obj(dev, *aux_data);
-   247		if (!aux_data)
-   248			return -ENOMEM;
-   249		aux_data->regs = regs;
-   250	
-   251		id = ida_alloc(&reset_ids, GFP_KERNEL);
-   252		if (id < 0)
-   253			return dev_err_probe(dev, id, "failed to get reset id\n");
-   254	
- > 255		ret = devm_add_action_or_reset(dev, reset_adev_id_free, (void *)id);
-   256		if (ret)
-   257			return ret;
-   258	
-   259		adev = __devm_auxiliary_device_create(dev, TC9564_CLK_MODNAME,
-   260						      TC9564_RESET_DEV_NAME,
-   261						      aux_data, id);
-   262	
-   263		return adev ? 0 : -ENOMEM;
-   264	}
-   265	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
