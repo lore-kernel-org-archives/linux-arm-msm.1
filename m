@@ -1,133 +1,89 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796961337;
-	b=Pwx2PzmTriq05UgkgscMTR2TaiLtrcb+D3l9vxGLRtUyChgZC+OeK2J4MOWvv5I3gN96
-	 9wG/RbeGYQRCTUiotYtxq4EZ3Y+c7Zx4Dvrnrk1TVvvpP78hYXYr0E7RhcweWYYUUjuKm
-	 M1HA5TcNFXpApAcOICOOBwwjuOPw3J9BGvdFsMHr+qreRCmydLD4K1sndA9oWofa7nFfO
-	 AKn5M185uLsdWMio9bDJhxc1MxJzcNDtgwHj4NGS95ag7QfhaT/VHE2K/H9Z7y664M3DQ
-	 V9y+fiydmAtsaq0AeJgvvhvhQ5wi+x8JEgX5lBCAz1DdqVuY9RGOFn1xa19vJ+lrsOA==
+	t=1796961502;
+	b=CR4vwu5AJver6+q625Kff2A4S+gA51/5nODLLVzLkJp1ORHQvHO+0MO+fCaEikR3QTLS
+	 WSZTcELQK8Tm2XtreSVXT3OowsfjpIY9SdfTGc2iqFUsTUx6evJ5bd2bfE13wH64SoJwI
+	 mA7nnnTaH77dVz0QmzL7XfTMnspRoDXvBmkzQvmNhUyJjxZTPjXx85McHkLnOc2VpQG6e
+	 HuK3RErk5NQlearU5tECfF0GR5uuqXM4uzzNgb2hsGsTbGbBt4NA8/AElgQPB5d8umhi6
+	 vygrDDrZZ7zFWNedA+BY8rj0qPL/AumuvsVKQKbM+EWACJdpR1SSmZjgL2iaHLjYTqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796961337;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796961502;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=M2VrmLAVRBTJOUPyWYdF+vhq3RN9tsrFgbqGbjP7PDs=;
-	b=0r3/fX/dBvfAEUmTTIJ3CvvXyLY36PvRR6x4bz9OuAnQ61/Jw312gFbXoynvc+in0MAM
-	 zGpisXGj35SphxmBn5q/uQg0SAo7IUun82Arc1ohAAJxS/7VDUCYTc5m16yLquZH5GN+D
-	 0AaMA4z0DLFeEDbH11udgwaDUs+rLuFLl4iR7SoOZECe6G6y5kBboxeQGtCPNDz0tNrIT
-	 cHamZgLM0GmmsRAMYnJwRKCZ3ysYO2R1SK6QpoSSeLzpVeWSSyzxBTmo3TjHw0j3SIxvV
-	 LUUbKrh29wm4pi117VXzNCeqq8RgsANoE9ugLHgVSqHIvbgtSUiH+GyKMTpo17BKRvw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=vUU14B9TV3rIGByei5ThYMsyCCwGQbd6XNHYj/eB+YI=;
+	b=gCagwmw0cR69/Wh3aYyKig2GYxvXWpzXEKd7uoM75F8VbL/1eRjCDnQxN2v8EbAz2q2k
+	 4tirgQnfLtWkeQ7fzk09qBdqrQg0R1971Pp3i1STbYHHwkh2RlFbcNp2j+8SCOBSR4jqA
+	 Qistwt8tmaYVn7ezHxlY8fjAbVXTwaUq1wEZCBZRH4IPuPnVhjWXhKV2nclXRxno6XvfL
+	 egK/z5zVuOSAQLIQyYFltP81PPJSvGb9E0sdmn5gyQzm/i/ROrsci5I1dTeB+UNwZJFDH
+	 nAzcS4jCu4dHrNx9/X2LEdy1/pMXPmv6ej5HRr8Zpp0jKukML+uFDIcJfSntAEDibQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxnHfAHr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1ZhP1Gp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 192F4606A31D
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 03:55:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EA66606A31D;
+	Fri, 11 Dec 2026 03:58:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxnHfAHr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0A1A1F00A04;
-	Fri, 11 Dec 2026 03:55:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1ZhP1Gp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAC971F00A07;
+	Fri, 11 Dec 2026 03:58:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796961336;
-	bh=M2VrmLAVRBTJOUPyWYdF+vhq3RN9tsrFgbqGbjP7PDs=;
+	s=k20260515; t=1796961501;
+	bh=vUU14B9TV3rIGByei5ThYMsyCCwGQbd6XNHYj/eB+YI=;
 	h=From:To:Cc:Subject:Date;
-	b=bxnHfAHrIPOj6UJlBQQ+aCx7g+cbSk2sCQdeeWvD6WPRZGzJ7I5V3yBJI84epxniG
-	 vYYk0x18pcNv97P5oPF7A28uZw37RfGpLDaLs2i3PDhrSrwWkyMibDa7FzAd36mnSU
-	 sn4BTr6QUpV+ZBf0YRTq31guCVtviYPx43xZqYtABKMuwPJffUmdVeZz6XK2APx5n4
-	 RIxEMHEgI779peFZbPVmrolqAgVA80kp1GbNp/pQXWDCpAobG29ZLkNp+4Nl9P0dET
-	 3rECcXNFgqWhsmy9ZIuVsx3YcHxHnb1FPhOCr8k8gx5JTG9c1JiC9NZOxK+PVysMF+
-	 dlQdyokGeqffw==
+	b=n1ZhP1GpKhSDb5MvFW+SMCQ6zoBY441uMOoJO8v4w4P3frNJcYwztxk2e3lF4pjKT
+	 gyvUn5ttA2H3w39l3YCp3EG7e0oc4MFgQ2jKUBRWlrkrEWWE7JtPMzK8iQ6CEU66+n
+	 i4Cp3wpOIL2c6XxEQQLQiQgyDDjPbM3GHOL5lhYBszHdIIpGzmxfBSa5ukzhug+4pO
+	 X+hGSGRR27XerM29eg5aMmHaEtaoPq2SEzfFRqBJySRUpf0FW1TbK/7idw2i5Q8LmQ
+	 eEgEr2WDLXjDM65ckYkb/bzUwVn0uAygQcPdyActk0sDIlYV1hfoQDA8zMhMpWKbdO
+	 99/CgLFBKLMHQ==
 From: Bjorn Andersson <andersson@kernel.org>
-To: arm@kernel.org,
-	soc@kernel.org
+To: Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	linux-clk@vger.kernel.org
 Cc: linux-arm-msm@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	David Heidelberg <david@ixit.cz>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Taniya Das <taniya.das@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>,
-	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-	ShiTou Hong <redstone.dcity@gmail.com>,
-	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-	Jianping Li <jianping.li@oss.qualcomm.com>,
-	Richard Acayan <mailingradian@gmail.com>,
-	Aaron Kling <webgeek1234@gmail.com>,
-	Birk Skyum <birk.skyum@pm.me>,
-	Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>,
-	Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>,
-	Luca Weiss <luca.weiss@fairphone.com>,
-	=?UTF-8?q?Barnab=C3=A1s=20Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>,
-	Jie Gan <jie.gan@oss.qualcomm.com>,
-	Karthik S <karthik.s@oss.qualcomm.com>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	Paul Sajna <sajattack@postmarketos.org>,
-	Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>,
-	Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Daniel Carter <yass27106@gmail.com>,
-	Demeter Barna <me@fromdisposition.org>,
-	Erikas Bitovtas <xerikasxx@gmail.com>,
 	Fabricio Akio <fabricioakio@gmail.com>,
-	Gianluca Boiano <morf3089@gmail.com>,
-	Jason Pettit <jason.pettit@oss.qualcomm.com>,
-	Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
-	Joonhoe Kim <26rote@gmail.com>,
-	Michael McAllister <me@michaelmcallister.org>,
-	Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>,
-	Rob Herring <robh@kernel.org>,
-	Robert Ijtsma <robertijtsma@gmail.com>,
-	Val Packett <val@packett.cool>,
-	Vladimir Bely <vlwwwwww@gmail.com>,
-	Yijie Yang <yijie.yang@oss.qualcomm.com>,
-	Zhongyuan Zhang <zhongyuan026@gmail.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Ajit Singh <blfizzyy@gmail.com>,
-	Alexander Koskovich <akoskovich@pm.me>,
-	Andrew Gigena <mail@andrewgigena.dev>,
-	Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>,
-	Benjamin Kelenyi <benjamin@wendy.sh>,
-	Chen-Yu Tsai <wenst@chromium.org>,
-	Christoph Rudorff <chris@rudorff.com>,
-	Christopher Obbard <chris.obbard@oss.qualcomm.com>,
-	Dhruvin Rajpura <dhruvin.rajpura@oss.qualcomm.com>,
-	Dipa Ramesh Mantre <dipa.mantre@oss.qualcomm.com>,
-	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
-	Erikas Bitovtas <erikas99876@gmail.com>,
-	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	"Ingo A . Kubbilun" <ingo.kubbilun@gmail.com>,
-	Jasper Korten <jja2000@gmail.com>,
-	Jesse Casco <jesse.casco@gmail.com>,
-	Jianfeng Liu <liujianfeng1994@gmail.com>,
-	Juerg Haefliger <juerg.haefliger@canonical.com>,
-	Kaipeng Zeng <kaipeng94@gmail.com>,
-	Liviu Nicoara <lnicoara@thinkoid.org>,
-	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
-	Luo Jie <jie.luo@oss.qualcomm.com>,
-	Maxim Storetvedt <mstoretv@cern.ch>,
-	Nabige Aala <nabige.aala@oss.qualcomm.com>,
-	Navya Malempati <navya.malempati@oss.qualcomm.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Qiang Yu <qiang.yu@oss.qualcomm.com>,
+	Stanislav Aleksandrov <lightofmysoul@gmail.com>,
+	Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
+	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
 	Robert Marko <robimarko@gmail.com>,
-	Stanislav Zaikin <zstaseg@gmail.com>,
-	=?UTF-8?q?S=C3=A9rgio=20Ferreira?= <ferreira@se-rg.io>,
-	Tobias Heider <tobias.heider@canonical.com>,
-	Tyler Baker <tyler.baker@oss.qualcomm.com>,
-	Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>,
-	Vishal Balasubramanian <vishal.bala.nps@gmail.com>,
-	Vishnu Saini <vishnu.saini@oss.qualcomm.com>,
+	Sushmit Singh Rathore <sushmit718@gmail.com>,
+	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
 	Vladimir Zapolskiy <vz@kernel.org>,
-	Xilin Wu <sophon@radxa.com>,
-	Yepuri Siddu <yepuri.siddu@oss.qualcomm.com>,
-	Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
-	Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>,
-	Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>,
-	Ziyue Zhang <ziyue.zhang@oss.qualcomm.com>
-Subject: [GIT PULL] More Qualcomm Arm64 DeviceTree updates for v7.5
-Date: Thu, 10 Dec 2026 21:55:26 -0600
-Message-ID: <20261211035529.827339-1-andersson@kernel.org>
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Akash Kumar <akash.kumar@oss.qualcomm.com>,
+	Andrei-Alexandru Bleortu <me@andrei-z.com>,
+	Demeter Barna <me@fromdisposition.org>,
+	Ishu Brar <patches@brar.si>,
+	Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>,
+	Luo Jie <jie.luo@oss.qualcomm.com>,
+	Sarath Ganapathiraju <sarath.ganapathiraju@oss.qualcomm.com>,
+	Venkat Yadlapati <venkat.yadlapati@yahoo.com>,
+	Bin Kong <0x200kb@gmail.com>,
+	George Moussalem <george.moussalem@outlook.com>,
+	Imran Shaik <imran.shaik@oss.qualcomm.com>,
+	Joonhoe Kim <26rote@gmail.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Petr Vorel <pvorel@suse.cz>,
+	Qiang Yu <qiang.yu@oss.qualcomm.com>,
+	Roman Linev <admin@mswin.me>,
+	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+	Tobias Heider <tobias.heider@canonical.com>,
+	Vladyslav Tymoshchuk <tvlad744@gmail.com>,
+	Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
+	Zhongyuan Zhang <zhongyuan026@gmail.com>
+Subject: [GIT PULL] Qualcomm clock updates for v7.5
+Date: Thu, 10 Dec 2026 21:58:15 -0600
+Message-ID: <20261211035816.827889-1-andersson@kernel.org>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
@@ -138,561 +94,387 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The following changes since commit dde0308a2f8867806a444df1fdd7e685b1c56d5b:
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-  arm64: dts: qcom: glymur: Add ASUS Ascent QN10 (2026-11-16 19:14:16 -0600)
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
 are available in the Git repository at:
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux.git tags/qcom-arm64-for-7.5-2
+  https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux.git tags/qcom-clk-for-7.5
 
-for you to fetch changes up to 3992fe79694c1f69e85c1e23d2669824d0b2a9c5:
+for you to fetch changes up to 75fb3114613c6f05b3662deccd4b34746b958e67:
 
-  arm64: dts: qcom: sc8180x: add ADSP APR audio services (2026-12-09 12:57:45 -0600)
-
-----------------------------------------------------------------
-More Qualcomm Arm64 DeviceTree updates for v7.5
-
-Add device trees for the HP OmniBook Ultra 14-kg0xxx, Acer Swift Go Pro
-AI (SFA14-11), ASUS Vivobook 16 X1607QA, Lenovo IdeaPad Slim 5x 14Q8X9
-(LCD and OLED), Samsung Galaxy Book2 Go, Xiaomi 13 Ultra, Lenovo Legion
-Y700 Gen4, and Vicharak Axon Pro.
-
-Enable WCD9378 headset audio on the Glymur CRD, ASUS Zenbook A16, and
-Mahua ThinkPad T14s, and add DisplayPort audio on the Glymur CRD,
-Zenbook A16, Zenbook A14, HP OmniBook X14, and Surface Laptop 7. Describe
-HDMI on the Mahua ThinkPad T14s, enable DisplayPort on the Mahua CRD and
-Advantech SOM-DB5830, and fix USB-C DisplayPort routing on the Eliza MTP.
-Describe the X1 ThinkPad T14s M.2 connectors and fix touchscreen power;
-add Dell XPS 13 9345 thermal zones and a Medion SPRCHRGD 14 S1 backlight.
-
-Add Kaanapali camera resources and an S5KJN5 overlay for its MTP, along
-with UFS queue registers, display power domains, and trace resources.
-Describe the Milos Adreno 810 and its GMU, add SM8350 GPU memory bandwidth
-votes, and correct the SC8280XP GPU votes. Add a display card overlay for
-the SM8350 HDK and enable the Retroid Pocket Nova and RP6 panels.
-
-Expand Nord with audio, thermistor channels, and RPMh sleep statistics;
-extend DMA addressing to the full DDR map and fix SPI DMA wiring. Enable
-WCN7850 Wi-Fi and Bluetooth on the Maili MTP, Ethernet on the SA8255P Ride
-GearVM, and the PCIe x8 slot on the Glymur QCB. Extend the SM8250 HDK with
-PCIe, SD, HDMI and QCA6390 wireless, enable HDMI and DisplayPort audio on
-RB3 Gen 2, and add a Waveshare touchscreen overlay for Arduino Monza.
-Add Hamoa PCIe operating points and move PCIe and UART graph endpoints
-to the board trees. Use the shared Glymur power grid on the OmniBook.
-
-Enable audio on the SDM670 Google phones and SHIFT6mq, and describe the
-SC8180X audio services, SLIMbus and DMA resources. Add front cameras and
-flash LEDs to the Pixel 3 descriptions and the display panel to the Pixel
-3 XL. Wire up VBUS boost on SDM670 Google and several SDM845 phones, and
-correct the minimum battery voltage on Pixel 3 devices and SHIFT6mq to
-avoid premature low-battery shutdown. Describe the Fairphone 4 regulator
-supplies and add thermistors and a grip sensor to SM7125 Samsung devices.
-
-Add an Agatti EL2 overlay and enable modem and compute DSP cooling on
-Shikra. Fix RPM message RAM mappings for EL2, keep ADSP remote heaps
-out of the kernel's normal memory map, and correct FastRPC descriptions.
-Fix the Lemans Ethernet IOMMU stream masks, video clock inputs across
-several SoCs, and swapped SM8650 camera PHY clocks. Add SD controller
-resets and watchdog reset status on IPQ platforms, fix the IPQ9650 PCIe
-clock rate, and describe the IPQ8074 networking PLL.
-
-Document additional board compatibles, including the Galaxy Book4 Edge,
-Galaxy Tab S7 FE LTE, ASUS Vivobook S16 S3607QA, and HP EliteBook 6 G1q.
-Update the SM6115 display and CoreSight bindings, correct the SCM ADSP
-VMID definition, and remove obsolete and undocumented aliases.
+  clk: qcom: apss-ipq5424: fix 'ipa' typos (2026-12-09 13:11:01 -0600)
 
 ----------------------------------------------------------------
-Aaron Kling (4):
-      arm64: dts: qcom: qcs8550-retroidpocket-nova: Remove pwm backlight
-      arm64: dts: qcom: qcs8550-retroidpocket-nova: Enable panel
-      arm64: dts: qcom: qcs8550-retroidpocket-rp6: Remove pwm backlight
-      arm64: dts: qcom: qcs8550-retroidpocket-rp6: Enable panel
+Qualcomm clock updates for v7.5
 
-Abel Vesa (1):
-      arm64: dts: qcom: mahua-lenovo-thinkpad-t14s-gen7: Describe the HDMI port
+Add the first clock controller support for Halliday and Seca. Extend
+shared clock controller registration to let Halliday's Global Clock
+Controller expose regulator-backed PHY reference clocks alongside its
+other clocks. Keep the shared QREF supplies on while USB needs its
+reference clock, even when UFS runtime suspends.
 
-Ajit Singh (1):
-      arm64: dts: qcom: lemans: Add Vicharak Axon Pro
+- Add Halliday GCC and RPMh clock support and bindings. Add Seca's
+  North-East and North-West GCCs, TCSR clock controller and RPMh clocks
+  with their bindings.
+- Add the IPQ5210 networking subsystem clock controller and bindings
+  for clocks, resets and interconnect votes. Add the UNIPHY XPCS resets
+  to GCC.
+- Add Glymur's AV1 encoder clock controller and binding, and keep its
+  GCC AHB and XO clocks on for register access. Add reset-only LPASS
+  and LPASS Audio controller support for SoundWire, with bindings.
+- Add both Nord DisplayPort receiver clock controllers and bindings.
+  Support 28-bit alpha values for their Zonda PLLs and fix Zonda's
+  integer divider rounding.
+- Add the SM8350 camera clock controller and binding, and support
+  Lucid 5LPE PLLs. Add SM8350 LPASS audio CSR resets for SoundWire,
+  with a corresponding binding update.
+- Add SM7250 graphics clock controller support and extend the Kaanapali
+  GPU driver to support Molokai (SM8845), with bindings for both.
+- Expose the Hawi LPASS VA CSR heartbeat as a clock for audio stream
+  synchronization, document its binding, and restore the rate
+  generator state on resume. Make static Hawi GPU and video clock
+  controller data const.
+- Add Nord SE GCC clocks and resets for the I2C slave and TSC, and add
+  more SDCC4 rates to its NE GCC. Expose Shikra's programmable PWM
+  XO512 source and add QCS615 GP clock rates for backlight PWM.
+- Fill in USB4 resets and keep USB4 microcontroller memory powered on
+  Glymur and SC8280XP. Use glitch-free PHY mux ops for Glymur's USB4
+  clocks so they can run from XO when the PHY is offline.
+- Retain USB power domains across suspend on SA8775P, SDM660, Shikra,
+  SM8550 and SM8750, and PCIe power domains on Eliza and SC7280 (PCIe0).
+  Preserve the Kaanapali UFS MCQ configuration across suspend by keeping
+  the UFS AXI PHY clock's memory powered. Keep PCIe PIPE memory and
+  peripheral cores on to fix endpoint access to host memory on Glymur,
+  Kaanapali, Nord and QDU1000.
+- Preserve the firmware framebuffer at clock controller probe on
+  Glymur and in the SM8250 display driver. On SDM660, enable the DSI
+  PLL parents around pixel clock rate changes, fix the display AXI
+  parent count, and let the video core clock turn off.
+- Park camera clock sources on XO when disabled on SM8450 and for
+  PLL-fed sources on X1E80100. Retain camera flops and adjust clock
+  disable waits on SM8450. Correct Nord camera rate tables, remove the
+  unused SC8280XP camera MCLK parent, and fix the MSM8960 VFE offsets.
+- Fix SDM660 GPU rate scaling by forwarding GFX3D rate requests to the
+  parent, and round QUP SPI rates down to honor device speed limits.
+- Fix MSM8996 CPU rate increases by switching away from the ACD leg
+  while raising the PLL rate. Set the MSM8996 Pro droop code and fabric
+  PLL post-divider, add its CPU clock compatible, and keep the MSM8996
+  MMAGIC MAXI clock on for video memory access.
+- Keep the MSM8998 GPU BIMC source, SNOC DVM and MMSS QM clocks on to
+  prevent resets, and correct the GPU droop detector register.
+- Keep IPQ5018 UBI0 rate requests from reprogramming shared clocks and
+  correct its UNIPHY soft reset mask. Describe IPQ8074 CMN PLL inputs
+  in the GCC binding, use them in the driver, and fix the NSS NoC rate.
+  Clean up IPQ5424 APSS typos and an unused include.
+- Correct the QCS615 CPU subsystem AHB clock's GPLL0 AUX2 parent and
+  parent the SM8450 eUSB reference clock to the board XO.
+- Move SM6375 GCC to the common probe path, consolidate the remaining
+  SM7150 GCC binding text, and document SM7225 in the SM6350 binding.
+  Correct the video clock inputs for Glymur, Nord and SM8750.
+- Align Kconfig defaults for MDM9615, MSM8917, MSM8939, SAR2130P and
+  SDX65 with in-tree support. Restrict MSM8996 GCC and MMCC and
+  SAR2130P GCC and GPUCC to arm64 outside compile testing, and drop
+  the redundant IPQ5018 GCC architecture dependency.
 
-Alexander Koskovich (1):
-      arm64: dts: qcom: milos: Add Adreno 810 GPU and GMU nodes
+----------------------------------------------------------------
+Abel Vesa (2):
+      clk: qcom: gcc-sm6375: Use common clock controller probe data
+      clk: qcom: gcc-eliza: Use retention for PCIe power domains
 
-Andrew Gigena (1):
-      arm64: dts: qcom: sm8150: use standalone ICE for UFS
+Akash Kumar (2):
+      clk: qcom: gcc-sa8775p: Use retention for USB power domains
+      clk: qcom: gcc-shikra: Use retention for USB power domains
 
-Balaji Kalkonda (1):
-      arm64: dts: qcom: eliza-mtp: Add WCD9390 USB-SS mux for DP alt mode
+Andrei-Alexandru Bleortu (2):
+      clk: qcom: gcc-ipq5018: drop CLK_SET_RATE_PARENT from ubi0_axi_clk_src
+      clk: qcom: gcc-ipq5018: drop CLK_SET_RATE_PARENT from UBI0 NoC branches
 
-Barnabás Czémán (3):
-      arm64: dts: qcom: msm8917: change prng compatible
-      arm64: dts: qcom: msm8937: change prng compatible
-      arm64: dts: qcom: msm8953: change prng compatible
+Bartosz Golaszewski (6):
+      dt-bindings: clock: qcom: document the Seca Global Clock Controller
+      clk: qcom: add the Global Clock Controller driver for Seca
+      dt-bindings: clock: qcom: document the Seca TCSR Clock Controller
+      clk: qcom: add the TCSR Clock Controller for Seca
+      dt-bindings: clock: qcom,rpmhcc: document the RPMh clock controller on Seca
+      clk: qcom: rpmh: add RPMh clocks for Seca
 
-Bartosz Golaszewski (2):
-      arm64: dts: qcom: lemans: fix iommus SID mask for ethernet nodes
-      arm64: dts: qcom: lemans-sa8255p: add ethernet nodes
-
-Benjamin Kelenyi (1):
-      arm64: dts: qcom: agatti: Make the ADSP remote heap no-map
-
-Birk Skyum (4):
-      arm64: dts: qcom: x1-hp-omnibook-x14: Power the DMICs from MIC BIAS1
-      arm64: dts: qcom: x1-hp-omnibook-x14: Add the DisplayPort audio links
-      arm64: dts: qcom: x1-asus-zenbook-a14: Add the DisplayPort audio links
-      arm64: dts: qcom: x1e80100-romulus: Add the DisplayPort audio links
+Bin Kong (1):
+      clk: qcom: mmcc-msm8960: Fix vfe_src MD and NS register offsets
 
 Bjorn Andersson (2):
-      Merge branch 'arm64-fixes-for-7.4' into arm64-for-7.5
-      arm64: dts: qcom: sm8250-xiaomi-elish: Fix compatibles
-
-Chen-Yu Tsai (1):
-      arm64: dts: qcom: qcs6490-rb3gen2: Fix GL3590 USB hub port numbers
-
-Christoph Rudorff (1):
-      arm64: dts: qcom: msm8916-samsung-j5: Add proximity sensor
-
-Christopher Obbard (1):
-      arm64: dts: qcom: mahua-lenovo-thinkpad-t14s-gen7: Drop serial stdout-path
-
-Daniel Carter (2):
-      dt-bindings: arm: qcom: document Asus Vivobook 16 X1607QA
-      arm64: dts: qcom: add device tree for Asus Vivobook 16 X1607QA
-
-David Heidelberg (15):
-      arm64: dts: qcom: sdm845-google: Add dual front IMX355 cameras
-      arm64: dts: qcom: sdm845-google: Enable PMI8998 camera flash LEDs
-      arm64: dts: qcom: sdm845-shift-axolotl: Enable sound subsystem
-      arm64: dts: qcom: sdm845-samsung-starqltechn: Update panel compatible
-      arm64: dts: qcom: sdm845-google-crosshatch: Add display panel
-      arm64: dts: qcom: pmi8998: Add node for PMIC VBUS booster
-      arm64: dts: qcom: pm660: Add node for PMIC VBUS booster
-      arm64: dts: qcom: sdm845-google: Enable vbus support
-      arm64: dts: qcom: sdm845-oneplus: Enable vbus support
-      arm64: dts: qcom: sdm845-shift-axolotl: Enable vbus support
-      arm64: dts: qcom: sdm845-lg: Enable vbus support
-      arm64: dts: qcom: sdm845-xiaomi-beryllium: Enable vbus support
-      arm64: dts: qcom: sdm670-google: Enable vbus support
-      arm64: dts: qcom: sdm845-google: Fix battery minimum design voltage
-      arm64: dts: qcom: sdm845-shift-axolotl: Fix battery minimum design voltage
+      Merge branch '20261027-nords_dprx-v3-3-5d98b2c6c263@oss.qualcomm.com' into clk-for-7.5
+      Merge branch '20261104-glymur-av1ecc-v2-2-7c25a73fe811@oss.qualcomm.com' into clk-for-7.5
 
 Demeter Barna (2):
-      arm64: dts: qcom: sm8350: Flatten USB controller nodes
-      arm64: dts: qcom: sm8350: Vote the GPU memory bandwidth
+      dt-bindings: clock: qcom,sc8280xp-lpasscc: Add SM8350 LPASS audio CSR
+      clk: qcom: lpassaudiocc-sc7280: Add SM8350 audio CSR resets
 
-Dhruvin Rajpura (1):
-      arm64: dts: qcom: nord-ride-embedded: Add PMIC ADC thermistor channels
+Dmitry Baryshkov (9):
+      clk: qcom: gcc-msm8998: leave the GPU BIMC source and SNOC DVM clocks on
+      clk: qcom: gcc-msm8998: leave the MMSS QM clocks on
+      clk: qcom: gpucc-msm8998: set the droop detector bit in the right register
+      clk: qcom: clk-rcg2: forward the gfx3d rate request to the parent
+      clk: qcom: cpu-8996: move off the ACD leg while the PLL speeds up
+      clk: qcom: mmcc-msm8996: keep mmss_mmagic_maxi_clk always enabled
+      clk: qcom: cbf-msm8996: program the MSM8996 Pro post-divider
+      dt-bindings: clock: qcom,msm8996-apcc: add the MSM8996 Pro compatible
+      clk: qcom: cpu-8996: program the MSM8996 Pro droop code register
 
-Dipa Ramesh Mantre (1):
-      arm64: dts: qcom: shikra: Enable CDSP & Modem cooling
+Fabricio Akio (5):
+      clk: qcom: gcc-sdm660: Keep the USB GDSC in retention
+      clk: qcom: mmcc-sdm660: set num_parents on mdss_axi_clk
+      clk: qcom: mmcc-sdm660: enable the parents of the pixel clock sources
+      clk: qcom: mmcc-sdm660: Do not keep the video core clock always on
+      clk: qcom: gcc-sdm660: Use floor ops for the QUP SPI clocks
 
-Ekansh Gupta (1):
-      arm64: dts: qcom: glymur: Fix fastrpc compute-cb reg values for cdsp
+George Moussalem (1):
+      clk: qcom: gcc-ipq5018: assert SYS, RX and TX with the UNIPHY soft reset
 
-Erikas Bitovtas (3):
-      arm64: dts: qcom: sm7125-samsung: drop unused label
-      arm64: dts: qcom: sm7125-samsung: add grip sensor
-      arm64: dts: qcom: sm7125-samsung: add thermistors
+Imran Shaik (1):
+      clk: qcom: gcc-qcs615: Add additional frequencies for GP clocks
 
-Fabricio Akio (2):
-      arm64: dts: qcom: pm660: Add the charger state change interrupt
-      arm64: dts: qcom: pmi8998: Add the charger state change interrupt
+Ishu Brar (2):
+      dt-bindings: clock: qcom: Add SM7250 graphics clock controller
+      clk: qcom: Add SM7250 graphics clock controller driver
 
-Gianfranco Mariotti (1):
-      arm64: dts: qcom: monaco-arduino-monza: use arduino,monza-sndcard compatible
+Jagadeesh Kona (4):
+      dt-bindings: clock: qcom: Add AV1E clock controller on Glymur SoC
+      clk: qcom: negcc-nord: Add frequencies for ne_gcc_sdcc4_apps_clk_src
+      clk: qcom: gcc-glymur: Mark GCC AV1E AHB and XO clocks as critical
+      clk: qcom: av1ecc-glymur: Add AV1E clock controller driver
 
-Gianluca Boiano (2):
-      dt-bindings: firmware: qcom: scm: fix CP_ADSP_SHARED VMID value
-      arm64: dts: qcom: sdm630: fix ADSP FastRPC heap assignment
+Joonhoe Kim (1):
+      clk: qcom: gcc-kaanapali: Enable FORCE_MEM_CORE_ON for UFS AXI PHY clock
 
-Hangxiang Ma (4):
-      arm64: dts: qcom: kaanapali: Add CAMSS and CSIPHY block definitions
-      arm64: dts: qcom: kaanapali: Add CCI controller nodes
-      arm64: dts: qcom: kaanapali: Add camera MCLK pinctrl
-      arm64: dts: qcom: kaanapali-mtp-camera-s5kjn5: Add DT overlay
+Kathiravan Thirumoorthy (2):
+      clk: qcom: gcc-ipq5210: add UNIPHY XPCS reset entries
+      clk: qcom: apss-ipq5424: fix 'ipa' typos
 
-Hans de Goede (1):
-      arm64: dts: qcom: x1e78100-lenovo-thinkpad-t14s: Fix touchscreen power on
+Konrad Dybcio (7):
+      dt-bindings: clock: qcom,gcc-sc8280xp: Add USB4 MISC resets
+      clk: qcom: gcc-sc8280xp: Describe USB4 MISC resets
+      clk: qcom: gcc-sc8280xp: Keep USB4 uC memory powered
+      dt-bindings: clock: qcom,glymur-gcc: Add missing USB4 resets
+      clk: qcom: gcc-glymur: Add missing USB4 resets
+      clk: qcom: gcc-glymur: Set FORCE_MEM_ON for USB4 uC clocks
+      clk: qcom: gcc-glymur: Convert USB4 clocks to use phymux ops
 
-Igor Opaniuk (4):
-      arm64: dts: qcom: qrb2210-arduino-imola: name the QUP firmware
-      arm64: dts: qcom: agatti: add an EL2 overlay
-      arm64: dts: qcom: agatti: add the Embedded USB Debugger
-      arm64: dts: qcom: qrb2210-arduino-imola: enable the EUD
+Krzysztof Kozlowski (7):
+      dt-bindings: clock: qcom,sm6375-gcc: Merge SM7150 into SM6375 (remainder)
+      clk: qcom: apss-ipq5424: Drop unused qcom,ids.h include
+      clk: qcom: Enable MSM8917 GCC by default
+      clk: qcom: Consistently enable MSM8939, MDM9615, SAR2130P and SDX65
+      clk: qcom: Drop redundant ARM and ARM64 dependency on IPQ_GCC_5018
+      clk: qcom: Consistently handle MSM8996 and SAR2130P
+      clk: qcom: hawi: Constify known static data
 
-Ingo A. Kubbilun (1):
-      dt-bindings: arm: qcom: add ASUS Vivobook S16 S3607QA
+Luo Jie (2):
+      dt-bindings: clock: qcom: Add NSS clock controller for IPQ5210 SoC
+      clk: qcom: Add NSS clock controller driver for IPQ5210 SoC
 
-Jason Pettit (2):
-      arm64: dts: qcom: add HP OmniBook Ultra 14-kg0xxx
-      arm64: dts: qcom: glymur-hp-omnibook-ultra-kg0xxx: Use glymur-cob.dtsi
+Marek Szyprowski (1):
+      clk: qcom: gcc-sc7280: Use retention for PCIe0 power domain
 
-Jasper Korten (1):
-      arm64: dts: qcom: Add Samsung Galaxy Book2 Go
-
-Jens Glathe (2):
-      dt-bindings: arm: qcom: Add Lenovo IdeaPad Slim 5 variants
-      arm64: dts: qcom: Add Lenovo IdeaPad Slim 5x 14Q8X9
-
-Jesse Casco (1):
-      arm64: dts: qcom: glymur-asus-zenbook-a16: Describe the IR LED
-
-Jianfeng Liu (1):
-      dt-bindings: arm: qcom: Document Xiaomi elish panel variants
-
-Jianping Li (5):
-      arm64: dts: qcom: talos: Make the ADSP remote heap no-map
-      arm64: dts: qcom: kodiak: Make the ADSP remote heap no-map
-      arm64: dts: qcom: glymur: Make the ADSP remote heap no-map
-      arm64: dts: qcom: sm8250: Make the ADSP remote heap no-map
-      arm64: dts: qcom: sm8750: Make the ADSP remote heap no-map
-
-Jie Gan (3):
-      arm64: dts: qcom: kaanapali: enable ETR and CTCU devices
-      arm64: dts: qcom: shikra: Mark cti_riscv device as failed
-      dt-bindings: arm: coresight-tnoc: Allow arm,primecell-periphid
-
-Joonhoe Kim (2):
-      arm64: dts: qcom: kaanapali: Describe the UFS MCQ registers
-      arm64: dts: qcom: kaanapali: Mark the DCC TPDM as failed
-
-Juerg Haefliger (1):
-      dt-bindings: arm: qcom: Document HP EliteBook 6 G1q
-
-Kaipeng Zeng (1):
-      arm64: dts: qcom: Add support for Acer Swift Go Pro AI (SFA14-11)
-
-Karthik S (3):
-      arm64: dts: qcom: qcs6490-rb3gen2: kodiak: Enable secondary mi2s
-      arm64: dts: qcom: qcs6490-rb3gen2: Add sound-dai-cells to lt9611
-      arm64: dts: qcom: qcs6490-rb3gen2: kodiak: Enable DP audio
-
-Kathiravan Thirumoorthy (7):
-      arm64: dts: qcom: ipq9574: add support to get watchdog bootstatus from IMEM
-      arm64: dts: qcom: ipq5332: add support to get watchdog bootstatus from IMEM
-      arm64: dts: qcom: ipq9650: Set PCIe RCHNG clock to 100 MHz
-      arm64: dts: qcom: ipq5332: add reset to SDHC
-      arm64: dts: qcom: ipq5424: add reset to SDHC
-      arm64: dts: qcom: ipq5210: add reset to SDHC
-      arm64: dts: qcom: ipq9650: add reset to SDHC
-
-Krzysztof Kozlowski (8):
-      dt-bindings: arm: qcom: Fixup sorting of Eliza SoM entries
-      arm64: dts: qcom: msm8937: Fix CPU4 thermal trip point type
-      arm64: dts: qcom: sm8150: Fix missing wake-gpios in PCI
-      arm64: dts: qcom: msm8916: Disable disconnected DSI
-      arm64: dts: qcom: msm8996-oneplus: Disable disconnected DSI
-      arm64: dts: qcom: msm8996pro-scorpio: Disable disconnected DSI
-      arm64: dts: qcom: Remove undocumented, unapproved aliases
-      arm64: dts: qcom: Remove deprecated hsuart aliases
-
-Liviu Nicoara (1):
-      arm64: dts: qcom: x1e80100-dell-xps13-9345: Add thermal zones
-
-Lorenzo Bianconi (1):
-      arm64: dts: qcom: qcs6490-rb3gen2: Enable TC9563 embedded GPIO controller
-
-Luca Weiss (4):
-      arm64: dts: qcom: sm8650: Fix swapped CSI*PHY & CSI*PHYTIMER clocks
-      arm64: dts: qcom: sm6350-lena: Use QCOM_ID_SM6350 from qcom,ids,h
-      arm64: dts: qcom: sm7225-fairphone-fp4: Use QCOM_ID_SM7225 from qcom,ids,h
-      arm64: dts: qcom: sm7225-fairphone-fp4: Add parent supply for regulators
-
-Luo Jie (1):
-      arm64: dts: qcom: ipq5210: Fix xo_board parent clock
-
-Manivannan Sadhasivam (3):
-      arm64: dts: qcom: hamoa: Move the PCIe and UART graph nodes to the board DTs
-      arm64: dts: qcom: x1e78100-lenovo-thinkpad-t14s: Describe the PCIe M.2 Key M connector
-      arm64: dts: qcom: x1e78100-lenovo-thinkpad-t14s: Describe PCIe M.2 1620 LGA connector
-
-Maxim Storetvedt (1):
-      dt-bindings: arm: Add Samsung Galaxy Book4 Edge
-
-Michael McAllister (2):
-      dt-bindings: display: msm: sm6115-mdss: Add missing AHB clock
-      arm64: dts: qcom: sm6115: Add missing MDSS AHB clock
-
-Mohammad Rafi Shaik (2):
-      arm64: dts: qcom: nord: Add gpr node
-      arm64: dts: qcom: nord-ride-embedded: Add sound support
-
-Nabige Aala (1):
-      arm64: dts: qcom: mahua-crd: Enable DisplayPort
-
-Navya Malempati (1):
-      arm64: dts: qcom: nord: Add RPMh sleep stats
-
-Neil Armstrong (1):
-      arm64: dts: qcom: sm8650-valve-deckard: add more reboot modes
-
-Paul Sajna (3):
-      arm64: dts: qcom: sdm845-lg-judyln: Drop qcom,te-source property
-      arm64: dts: qcom: sdm845-lg-judyln: Enable slpi
-      arm64: dts: qcom: sdm845-lg-judyln: Set regulator-always-on for ibb
+Petr Vorel (1):
+      dt-bindings: clock: qcom: Mention also SM7225
 
 Qiang Yu (1):
-      arm64: dts: qcom: glymur-qcb: Add PCIe3a support
+      clk: qcom: gcc: Set FORCE_MEM_CORE_ON/FORCE_PERIPH_CORE_ON for PCIe pipe clocks
 
-Qianhui Xu (3):
-      arm64: dts: qcom: sm8750: mark the ADSP fastrpc node as non-secure domain
-      dt-bindings: arm: qcom: document the Lenovo Legion Y700 Gen4
-      arm64: dts: qcom: sm8750-lenovo-elden: add Lenovo Legion Y700 Gen4
+Robert Marko (3):
+      dt-bindings: clocks: qcom,gcc-ipq8074: Allow CMN PLL bias clocks
+      clk: qcom: ipq-cmn-pll: Correct IPQ8074 NSS NoC rate
+      clk: qcom: gcc-ipq8074: Align CMN PLL inputs with binding
 
-Richard Acayan (5):
-      arm64: dts: qcom: sdm670: add adsp
-      arm64: dts: qcom: sdm670-google: enable adsp
-      arm64: dts: qcom: pm660l: add analog audio codec
-      arm64: dts: qcom: sdm670: add digital audio codec
-      arm64: dts: qcom: sdm670-google: add sound card
+Roman Linev (1):
+      clk: qcom: dispcc-sm8250: Don't park mdp_clk_src at registration
 
-Rob Herring (Arm) (2):
-      arm64: dts: qcom: ipq6018: Drop undocumented 'qcom,ipq6018-wcss-pil'
-      arm64: dts: qcom: Add MSM8996 SAW3 syscon compatible
+Sarath Ganapathiraju (2):
+      dt-bindings: clock: qcom: Add LPASS VA CSR HeartBeat pulse clock
+      clk: qcom: Add LPASS VA CSR heartbeat pulse clock
 
-Robert Ijtsma (2):
-      arm64: dts: qcom: sc8180x: add SLIMbus controller and BAM DMA nodes
-      arm64: dts: qcom: sc8180x: add ADSP APR audio services
+Shawn Guo (1):
+      dt-bindings: clock: qcom,sm8450-videocc: Fix clock inputs for Glymur
 
-Robert Marko (1):
-      arm64: dts: qcom: ipq8074: Add CMN PLL
+Srinivas Kandagatla (4):
+      dt-bindings: clock: qcom: Add LPASS AUDIOCC reset controller for Glymur
+      dt-bindings: clock: qcom: Add LPASSCC reset controller for Glymur
+      clk: qcom: Add lpass audio clock controller driver for Glymur
+      clk: qcom: Add lpass clock controller driver for Glymur
 
-Shawn Guo (7):
-      arm64: dts: qcom: nord: Sort adreno_smmu_0 node by unit address
-      arm64: dts: qcom: nord: Fix GPI DMA wiring of QUP SPI engines
-      arm64: dts: qcom: glymur: Add videocc sleep clock
-      arm64: dts: qcom: sm8750: Fix videocc clock inputs
-      arm64: dts: qcom: nord: Fix videocc clock inputs
-      arm64: dts: qcom: nord-rrd: Add PMIC ADC thermistor channels
-      arm64: dts: qcom: nord-embedded: Raise i2c18 pad drive strength
+Stanislav Aleksandrov (5):
+      dt-bindings: clock: qcom: document the Halliday RPMh Clock Controller
+      clk: qcom: rpmh: Add support for RPMh clocks on Halliday
+      dt-bindings: clock: qcom: document the Halliday Global Clock Controller
+      clk: qcom: common: Register clk_ref clocks from qcom_cc_desc
+      clk: qcom: Add support for Global clock controller on Halliday
 
-ShiTou Hong (6):
-      arm64: dts: qcom: sm8250-hdk: Enable the sdhc_2 port
-      arm64: dts: qcom: sm8250-hdk: Add LT9611UXC HDMI bridge
-      arm64: dts: qcom: sm8250-hdk: Add FSA4480 USB-C protocol chip
-      arm64: dts: qcom: sm8250-hdk: Enable the PCIe ports
-      arm64: dts: qcom: sm8250-hdk: Add support of QCA6390
-      arm64: dts: qcom: sm8250-hdk: Add PM8150b LEDs
+Sushmit Singh Rathore (3):
+      clk: qcom: gcc-sm8450: Parent the eUSB3 clkref to bi_tcxo
+      clk: qcom: camcc-sm8450: Retain flops across camera GDSC collapse
+      clk: qcom: camcc-sm8450: Park the camera RCGs when they are disabled
 
-Srinivas Kandagatla (6):
-      arm64: dts: qcom: glymur: add LPASS macros and RX/TX SoundWire
-      arm64: dts: qcom: glymur-crd: enable WCD9378 headset codec
-      arm64: dts: qcom: mahua-t14s: enable WCD9378 headset codec
-      arm64: dts: qcom: glymur-crd: add DisplayPort audio DAI links
-      arm64: dts: qcom: glymur-asus-zenbook-a16: enable WCD9378 headset codec
-      arm64: dts: qcom: glymur-asus-zenbook-a16: add DisplayPort audio DAI links
-
-Stanislav Zaikin (1):
-      arm64: dts: qcom: sm7325-xiaomi-taoyao: switch to device-specific pmic-glink compatible
-
-Sérgio Ferreira (1):
-      arm64: dts: qcom: x1e80100-medion-sprchrgd-14-s1: Add PWM backlight
+Taniya Das (9):
+      dt-bindings: clock: qcom: document the Nord DPRX Clock Controller
+      clk: qcom: camcc-nord: Correct camera clock source tables
+      clk: qcom: clk-alpha-pll: fix Zonda L value rounding
+      clk: qcom: clk-alpha-pll: support a 28-bit ALPHA_VAL width
+      clk: qcom: dprxcc: Add Nord DPRX clock controller support
+      dt-bindings: clock: qcom: Add I2C and TSC clocks for Nord
+      clk: qcom: segcc-nord: Add I2C and TSC clock support
+      dt-bindings: clock: qcom: add Shikra PWM XO512 source clock
+      clk: qcom: gcc-shikra: add PWM XO512 source clock
 
 Tobias Heider (1):
-      arm64: dts: qcom: x1-denali: Rename firmware to adsp/cdsp_dtbs.elf
+      clk: qcom: glymur-dispcc: Stop mdss_mdp and mdss_ahb clk_src from getting parked
 
-Tyler Baker (1):
-      arm64: dts: qcom: monaco: reserve firmware carve-outs
+Venkat Yadlapati (2):
+      dt-bindings: clock: qcom: sm8450-gpucc: Add Molokai GPU clock controller
+      clk: qcom: gpucc-kaanapali: Add support for Molokai
 
-Val Packett (2):
-      arm64: dts: qcom: hamoa: add operating points for pcie4/5/6a
-      arm64: dts: qcom: sm7325: Remove duplicate motorola-dubai dts
+Vladimir Zapolskiy (6):
+      clk: qcom: camcc-sm8450: Use clk_rcg2_shared_ops for RCGs
+      clk: qcom: gcc-qcs615: Fix GPLL0 AUX2 parent of CPUSS AHB RCG
+      clk: qcom: camcc-sc8280xp: Remove unused PLL2 AUX parent of MCLK RCGs
+      dt-bindings: clock: qcom: Add SM8350 camera clock controller
+      clk: qcom: clk-alpha-pll: Add Lucid 5LPE PLL type
+      clk: qcom: Add SM8350 camera clock controller driver
 
-Vinayak Katoch (1):
-      arm64: dts: qcom: maili: Add memory-region for audio PD
+Vladyslav Tymoshchuk (1):
+      clk: qcom: gcc-sm8750: Use retention for USB power domains
 
-Vishal Balasubramanian (1):
-      dt-bindings: arm: qcom: Add Samsung Galaxy Tab S7 FE LTE
+Wenmeng Liu (1):
+      clk: qcom: camcc-x1e80100: Use clk_rcg2_shared_ops for PLL sourced RCGs
 
-Vishnu Saini (1):
-      arm64: dts: qcom: monaco-arduino-monza: Add Waveshare 8" DSI touch overlay
+Zhongyuan Zhang (1):
+      clk: qcom: gcc-sm8550: Do not turn off USB GDSCs during gdsc_disable()
 
-Vishnu Santhosh (3):
-      arm64: dts: qcom: shikra: Mark RPM message RAM as no-memory-wc
-      arm64: dts: qcom: agatti: Mark RPM message RAM as no-memory-wc
-      arm64: dts: qcom: sm6375: Mark RPM message RAM as no-memory-wc
-
-Vladimir Bely (2):
-      arm64: dts: qcom: msm8916: Add mdp0-mem interconnect to mdss_mdp
-      arm64: dts: qcom: msm8916-samsung-a3u-eur: Enable external cap for MICBIAS1
-
-Vladimir Zapolskiy (1):
-      arm64: dts: qcom: sm8350-hdk: Add display card overlay
-
-Xilin Wu (1):
-      arm64: dts: qcom: sc8280xp: fix GPU peak bandwidth votes
-
-Yepuri Siddu (1):
-      arm64: dts: qcom: shikra: Add WCN clock to wcn3988-pmu node
-
-Yijie Yang (2):
-      arm64: dts: qcom: maili-mtp: Add WCN7850 WLAN support
-      arm64: dts: qcom: maili-mtp: Add WCN7850 Bluetooth support
-
-Yongxing Mou (1):
-      arm64: dts: qcom: kaanapali: Add INT2 GDSC to Kaanapali DPU
-
-Yuanjie Yang (1):
-      arm64: dts: qcom: hamoa-advantech-som-db5830: Enable DisplayPort
-
-Zhangfei Gao (1):
-      arm64: dts: qcom: nord: widen SoC bus to 40 bits
-
-Zhongyuan Zhang (2):
-      dt-bindings: arm: qcom: Add Xiaomi 13 Ultra
-      arm64: dts: qcom: Add Xiaomi 13 Ultra
-
-Ziyue Zhang (1):
-      arm64: dts: qcom: talos-evk-som: disable PCIe L1SS for QCA6698
-
- .../bindings/arm/qcom,coresight-tnoc.yaml          |    5 +-
- Documentation/devicetree/bindings/arm/qcom.yaml    |   57 +-
- .../bindings/display/msm/qcom,sm6115-mdss.yaml     |    5 +-
- arch/arm64/boot/dts/qcom/Makefile                  |   32 +-
- arch/arm64/boot/dts/qcom/agatti-el2.dtso           |   25 +
- arch/arm64/boot/dts/qcom/agatti.dtsi               |   39 +-
- arch/arm64/boot/dts/qcom/apq8016-sbc.dts           |    9 +-
- .../boot/dts/qcom/apq8016-schneider-hmibsc.dts     |    9 +-
- arch/arm64/boot/dts/qcom/eliza-mtp.dts             |   36 +
- .../dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts  |  152 +-
- arch/arm64/boot/dts/qcom/glymur-crd.dtsi           |  116 +-
- .../dts/qcom/glymur-hp-omnibook-ultra-kg0xxx.dts   |  787 +++++++++
- arch/arm64/boot/dts/qcom/glymur-qcb.dts            |   45 +
- arch/arm64/boot/dts/qcom/glymur-qcb.dtsi           |   63 +
- arch/arm64/boot/dts/qcom/glymur.dtsi               |  115 +-
- .../boot/dts/qcom/hamoa-advantech-som-db5830.dts   |  121 ++
- arch/arm64/boot/dts/qcom/hamoa-iot-evk.dts         |   16 +-
- arch/arm64/boot/dts/qcom/hamoa.dtsi                |  223 ++-
- arch/arm64/boot/dts/qcom/ipq5210.dtsi              |    3 +-
- arch/arm64/boot/dts/qcom/ipq5332.dtsi              |   17 +
- arch/arm64/boot/dts/qcom/ipq5424.dtsi              |    1 +
- arch/arm64/boot/dts/qcom/ipq6018.dtsi              |   49 -
- arch/arm64/boot/dts/qcom/ipq8074.dtsi              |   27 +-
- arch/arm64/boot/dts/qcom/ipq9574.dtsi              |   16 +
- arch/arm64/boot/dts/qcom/ipq9650.dtsi              |   16 +
- .../boot/dts/qcom/kaanapali-mtp-camera-s5kjn5.dtso |   81 +
- arch/arm64/boot/dts/qcom/kaanapali-mtp.dts         |    7 +
- arch/arm64/boot/dts/qcom/kaanapali.dtsi            | 1071 ++++++++++++-
- arch/arm64/boot/dts/qcom/kodiak.dtsi               |    7 +-
- arch/arm64/boot/dts/qcom/lemans-gearvm.dtsi        |   34 +
- arch/arm64/boot/dts/qcom/lemans-ride-common.dtsi   |    1 -
- arch/arm64/boot/dts/qcom/lemans-sa8255p-ride.dts   |  199 +++
- .../boot/dts/qcom/lemans-vicharak-axon-pro.dts     |  517 ++++++
- arch/arm64/boot/dts/qcom/lemans.dtsi               |    4 +-
- arch/arm64/boot/dts/qcom/mahua-crd.dts             |   16 +
- .../qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts   |  170 +-
- arch/arm64/boot/dts/qcom/maili-mtp.dts             |  119 ++
- arch/arm64/boot/dts/qcom/maili.dtsi                |   12 +
- arch/arm64/boot/dts/qcom/milos.dtsi                |  165 ++
- ...naco-arduino-monza-waveshare-8-dsi-touch-a.dtso |   94 ++
- arch/arm64/boot/dts/qcom/monaco-arduino-monza.dts  |    6 +-
- arch/arm64/boot/dts/qcom/monaco.dtsi               |   55 +
- arch/arm64/boot/dts/qcom/msm8916-mtp.dts           |    1 -
- .../boot/dts/qcom/msm8916-samsung-a3u-eur.dts      |   10 +
- arch/arm64/boot/dts/qcom/msm8916-samsung-gt510.dts |    6 +
- arch/arm64/boot/dts/qcom/msm8916-samsung-gt58.dts  |    6 +
- arch/arm64/boot/dts/qcom/msm8916-samsung-j5.dts    |   52 +
- .../boot/dts/qcom/msm8916-samsung-serranove.dts    |    6 +
- arch/arm64/boot/dts/qcom/msm8916.dtsi              |    7 +
- arch/arm64/boot/dts/qcom/msm8917.dtsi              |    2 +-
- arch/arm64/boot/dts/qcom/msm8937.dtsi              |    6 +-
- arch/arm64/boot/dts/qcom/msm8953.dtsi              |    2 +-
- .../boot/dts/qcom/msm8996-oneplus-common.dtsi      |    2 -
- arch/arm64/boot/dts/qcom/msm8996.dtsi              |    2 +-
- .../boot/dts/qcom/msm8996pro-xiaomi-scorpio.dts    |    8 +
- arch/arm64/boot/dts/qcom/nord-embedded.dtsi        |   35 +-
- arch/arm64/boot/dts/qcom/nord-ride-embedded.dts    |  250 +++
- arch/arm64/boot/dts/qcom/nord-rrd.dts              |   84 +
- arch/arm64/boot/dts/qcom/nord.dtsi                 |  215 ++-
- arch/arm64/boot/dts/qcom/pm660.dtsi                |   16 +-
- arch/arm64/boot/dts/qcom/pm660l.dtsi               |   37 +
- arch/arm64/boot/dts/qcom/pmau0102-nord.dtsi        |    8 +
- arch/arm64/boot/dts/qcom/pmi8998.dtsi              |   13 +-
- arch/arm64/boot/dts/qcom/pmk8550.dtsi              |    2 +-
- arch/arm64/boot/dts/qcom/purwa-iot-evk.dts         |   16 +-
- arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts       |   94 +-
- .../boot/dts/qcom/qcs8550-retroidpocket-nova.dts   |   49 +-
- .../boot/dts/qcom/qcs8550-retroidpocket-rp6.dts    |   51 +-
- arch/arm64/boot/dts/qcom/qrb2210-arduino-imola.dts |    7 +-
- arch/arm64/boot/dts/qcom/qrb2210-rb1.dts           |    2 -
- arch/arm64/boot/dts/qcom/qrb5165-rb5.dts           |    1 -
- arch/arm64/boot/dts/qcom/sc7180-acer-aspire1.dts   |    1 -
- arch/arm64/boot/dts/qcom/sc7180-ecs-liva-qc710.dts |    2 +-
- arch/arm64/boot/dts/qcom/sc7180-idp.dts            |    1 -
- arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi       |    1 -
- .../dts/qcom/sc7280-samsung-galaxy-book2-go.dts    |  644 ++++++++
- arch/arm64/boot/dts/qcom/sc8180x.dtsi              |   87 +
- arch/arm64/boot/dts/qcom/sc8280xp.dtsi             |   16 +-
- arch/arm64/boot/dts/qcom/sdm630.dtsi               |    3 +-
- arch/arm64/boot/dts/qcom/sdm670-google-common.dtsi |  146 ++
- arch/arm64/boot/dts/qcom/sdm670.dtsi               |  198 +++
- .../arm64/boot/dts/qcom/sdm845-google-blueline.dts |    2 +-
- arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi |  206 ++-
- .../boot/dts/qcom/sdm845-google-crosshatch.dts     |   62 +-
- arch/arm64/boot/dts/qcom/sdm845-lg-common.dtsi     |    7 +
- arch/arm64/boot/dts/qcom/sdm845-lg-judyln.dts      |    8 +-
- .../arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi |    7 +
- .../boot/dts/qcom/sdm845-samsung-starqltechn.dts   |    4 +-
- arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts  |  209 ++-
- .../dts/qcom/sdm845-xiaomi-beryllium-common.dtsi   |    7 +
- arch/arm64/boot/dts/qcom/shikra-cqm-som.dtsi       |    2 +
- arch/arm64/boot/dts/qcom/shikra-iqs-som.dtsi       |    2 +
- arch/arm64/boot/dts/qcom/shikra.dtsi               |   74 +-
- arch/arm64/boot/dts/qcom/sm6115.dtsi               |    3 +-
- .../dts/qcom/sm6350-sony-xperia-lena-pdx213.dts    |    3 +-
- arch/arm64/boot/dts/qcom/sm6375.dtsi               |    3 +
- .../arm64/boot/dts/qcom/sm7125-samsung-common.dtsi |  172 +-
- arch/arm64/boot/dts/qcom/sm7225-fairphone-fp4.dts  |   49 +-
- arch/arm64/boot/dts/qcom/sm7325-motorola-dubai.dts | 1453 -----------------
- arch/arm64/boot/dts/qcom/sm7325-xiaomi-taoyao.dts  |    2 +-
- arch/arm64/boot/dts/qcom/sm8150.dtsi               |   28 +-
- arch/arm64/boot/dts/qcom/sm8250-hdk.dts            |  460 +++++-
- .../boot/dts/qcom/sm8250-xiaomi-elish-boe.dts      |    2 +-
- .../boot/dts/qcom/sm8250-xiaomi-elish-csot.dts     |    2 +-
- arch/arm64/boot/dts/qcom/sm8250.dtsi               |    2 +-
- .../boot/dts/qcom/sm8350-hdk-display-card.dtso     |  157 ++
- arch/arm64/boot/dts/qcom/sm8350-hdk.dts            |   12 +-
- .../dts/qcom/sm8350-microsoft-surface-duo2.dts     |    6 +-
- arch/arm64/boot/dts/qcom/sm8350-mtp.dts            |    6 +-
- .../boot/dts/qcom/sm8350-sony-xperia-sagami.dtsi   |    6 +-
- arch/arm64/boot/dts/qcom/sm8350.dtsi               |  112 +-
- arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts  |  816 ++++++++++
- arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dts  |    7 +
- arch/arm64/boot/dts/qcom/sm8650.dtsi               |   10 +-
- arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts   |  129 ++
- arch/arm64/boot/dts/qcom/sm8750.dtsi               |    6 +-
- arch/arm64/boot/dts/qcom/talos-evk-som.dtsi        |    3 +
- arch/arm64/boot/dts/qcom/talos.dtsi                |    2 +-
- arch/arm64/boot/dts/qcom/x1-asus-zenbook-a14.dtsi  |   48 +
- arch/arm64/boot/dts/qcom/x1-hp-omnibook-x14.dtsi   |   40 +-
- arch/arm64/boot/dts/qcom/x1-microsoft-denali.dtsi  |    4 +-
- .../arm64/boot/dts/qcom/x1e78100-acer-sfa14-11.dts | 1565 ++++++++++++++++++
- .../dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi    |  124 +-
- .../boot/dts/qcom/x1e80100-dell-xps13-9345.dts     |  169 ++
- .../dts/qcom/x1e80100-medion-sprchrgd-14-s1.dts    |   29 +
- .../boot/dts/qcom/x1e80100-microsoft-romulus.dtsi  |   32 +
- .../dts/qcom/x1p42100-asus-vivobook-16-x1607qa.dts |  232 +++
- .../qcom/x1p42100-lenovo-ideapad-slim5x-lcd.dts    |   30 +
- .../qcom/x1p42100-lenovo-ideapad-slim5x-oled.dts   |   19 +
- .../dts/qcom/x1p42100-lenovo-ideapad-slim5x.dtsi   | 1684 ++++++++++++++++++++
- include/dt-bindings/firmware/qcom,scm.h            |    2 +-
- 131 files changed, 12723 insertions(+), 1927 deletions(-)
- create mode 100644 arch/arm64/boot/dts/qcom/agatti-el2.dtso
- create mode 100644 arch/arm64/boot/dts/qcom/glymur-hp-omnibook-ultra-kg0xxx.dts
- create mode 100644 arch/arm64/boot/dts/qcom/kaanapali-mtp-camera-s5kjn5.dtso
- create mode 100644 arch/arm64/boot/dts/qcom/lemans-vicharak-axon-pro.dts
- create mode 100644 arch/arm64/boot/dts/qcom/monaco-arduino-monza-waveshare-8-dsi-touch-a.dtso
- create mode 100644 arch/arm64/boot/dts/qcom/sc7280-samsung-galaxy-book2-go.dts
- delete mode 100644 arch/arm64/boot/dts/qcom/sm7325-motorola-dubai.dts
- create mode 100644 arch/arm64/boot/dts/qcom/sm8350-hdk-display-card.dtso
- create mode 100644 arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts
- create mode 100644 arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
- create mode 100644 arch/arm64/boot/dts/qcom/x1e78100-acer-sfa14-11.dts
- create mode 100644 arch/arm64/boot/dts/qcom/x1p42100-asus-vivobook-16-x1607qa.dts
- create mode 100644 arch/arm64/boot/dts/qcom/x1p42100-lenovo-ideapad-slim5x-lcd.dts
- create mode 100644 arch/arm64/boot/dts/qcom/x1p42100-lenovo-ideapad-slim5x-oled.dts
- create mode 100644 arch/arm64/boot/dts/qcom/x1p42100-lenovo-ideapad-slim5x.dtsi
+ .../bindings/clock/qcom,gcc-ipq8074.yaml           |    6 +
+ .../devicetree/bindings/clock/qcom,gcc-sm6350.yaml |    4 +-
+ .../devicetree/bindings/clock/qcom,gpucc.yaml      |    2 +
+ .../bindings/clock/qcom,halliday-gcc.yaml          |   84 +
+ .../bindings/clock/qcom,hawi-lpass-va-csr.yaml     |   62 +
+ .../bindings/clock/qcom,ipq9574-nsscc.yaml         |   47 +-
+ .../bindings/clock/qcom,msm8996-apcc.yaml          |    7 +-
+ .../bindings/clock/qcom,nord-dprxcc.yaml           |   67 +
+ .../devicetree/bindings/clock/qcom,rpmhcc.yaml     |    2 +
+ .../bindings/clock/qcom,sc8280xp-lpasscc.yaml      |    8 +-
+ .../devicetree/bindings/clock/qcom,seca-negcc.yaml |   61 +
+ .../devicetree/bindings/clock/qcom,seca-nwgcc.yaml |   69 +
+ .../devicetree/bindings/clock/qcom,seca-tcsr.yaml  |   64 +
+ .../devicetree/bindings/clock/qcom,sm6375-gcc.yaml |    4 +-
+ .../bindings/clock/qcom,sm8350-camcc.yaml          |   69 +
+ .../bindings/clock/qcom,sm8450-gpucc.yaml          |    1 +
+ .../bindings/clock/qcom,sm8450-videocc.yaml        |   28 +-
+ drivers/clk/qcom/Kconfig                           |  129 +-
+ drivers/clk/qcom/Makefile                          |   10 +
+ drivers/clk/qcom/apss-ipq5424.c                    |   11 +-
+ drivers/clk/qcom/av1ecc-glymur.c                   |  393 +++
+ drivers/clk/qcom/camcc-nord.c                      |   22 +-
+ drivers/clk/qcom/camcc-sc8280xp.c                  |    3 -
+ drivers/clk/qcom/camcc-sm8350.c                    | 2646 +++++++++++++++
+ drivers/clk/qcom/camcc-sm8450.c                    |  115 +-
+ drivers/clk/qcom/camcc-x1e80100.c                  |   34 +-
+ drivers/clk/qcom/clk-alpha-pll.c                   |   29 +-
+ drivers/clk/qcom/clk-alpha-pll.h                   |    4 +
+ drivers/clk/qcom/clk-cbf-8996.c                    |   10 +-
+ drivers/clk/qcom/clk-cpu-8996.c                    |   36 +-
+ drivers/clk/qcom/clk-rcg2.c                        |   21 +-
+ drivers/clk/qcom/clk-ref.c                         |   90 +-
+ drivers/clk/qcom/clk-rpmh.c                        |   23 +
+ drivers/clk/qcom/common.c                          |   68 +-
+ drivers/clk/qcom/common.h                          |    9 +
+ drivers/clk/qcom/dispcc-glymur.c                   |    4 +-
+ drivers/clk/qcom/dispcc-sm8250.c                   |    2 +-
+ drivers/clk/qcom/dprxcc0-nord.c                    |  441 +++
+ drivers/clk/qcom/dprxcc1-nord.c                    |  440 +++
+ drivers/clk/qcom/gcc-eliza.c                       |    8 +-
+ drivers/clk/qcom/gcc-glymur.c                      |  227 +-
+ drivers/clk/qcom/gcc-halliday.c                    | 3533 ++++++++++++++++++++
+ drivers/clk/qcom/gcc-ipq5018.c                     |    6 +-
+ drivers/clk/qcom/gcc-ipq5210.c                     |    3 +
+ drivers/clk/qcom/gcc-ipq8074.c                     |   16 +-
+ drivers/clk/qcom/gcc-kaanapali.c                   |    4 +
+ drivers/clk/qcom/gcc-msm8998.c                     |   69 +-
+ drivers/clk/qcom/gcc-nord.c                        |   13 +
+ drivers/clk/qcom/gcc-qcs615.c                      |    4 +-
+ drivers/clk/qcom/gcc-qdu1000.c                     |    3 +
+ drivers/clk/qcom/gcc-sa8775p.c                     |    6 +-
+ drivers/clk/qcom/gcc-sc7280.c                      |    2 +-
+ drivers/clk/qcom/gcc-sc8280xp.c                    |   27 +
+ drivers/clk/qcom/gcc-sdm660.c                      |   19 +-
+ drivers/clk/qcom/gcc-shikra.c                      |   25 +-
+ drivers/clk/qcom/gcc-sm6375.c                      |   50 +-
+ drivers/clk/qcom/gcc-sm8450.c                      |    4 +
+ drivers/clk/qcom/gcc-sm8550.c                      |    4 +-
+ drivers/clk/qcom/gcc-sm8750.c                      |    4 +-
+ drivers/clk/qcom/gpucc-hawi.c                      |    4 +-
+ drivers/clk/qcom/gpucc-kaanapali.c                 |   25 +
+ drivers/clk/qcom/gpucc-msm8998.c                   |    2 +-
+ drivers/clk/qcom/gpucc-sm7250.c                    |  379 +++
+ drivers/clk/qcom/ipq-cmn-pll.c                     |    2 +-
+ drivers/clk/qcom/lpass-va-csr.c                    |  209 ++
+ drivers/clk/qcom/lpassaudiocc-sc7280.c             |    4 +
+ drivers/clk/qcom/lpasscc-glymur.c                  |   89 +
+ drivers/clk/qcom/mmcc-msm8960.c                    |    3 +-
+ drivers/clk/qcom/mmcc-msm8996.c                    |    2 +-
+ drivers/clk/qcom/mmcc-sdm660.c                     |    8 +-
+ drivers/clk/qcom/negcc-nord.c                      |    5 +
+ drivers/clk/qcom/negcc-seca.c                      | 1458 ++++++++
+ drivers/clk/qcom/nsscc-ipq5210.c                   | 2201 ++++++++++++
+ drivers/clk/qcom/nwgcc-seca.c                      | 2138 ++++++++++++
+ drivers/clk/qcom/segcc-nord.c                      |  135 +
+ drivers/clk/qcom/tcsrcc-seca.c                     |  147 +
+ drivers/clk/qcom/videocc-hawi.c                    |    2 +-
+ include/dt-bindings/clock/qcom,gcc-sc8280xp.h      |   20 +
+ include/dt-bindings/clock/qcom,glymur-av1ecc.h     |   35 +
+ include/dt-bindings/clock/qcom,glymur-gcc.h        |   36 +
+ include/dt-bindings/clock/qcom,glymur-lpasscc.h    |   19 +
+ include/dt-bindings/clock/qcom,halliday-gcc.h      |  249 ++
+ include/dt-bindings/clock/qcom,ipq5210-nsscc.h     |  106 +
+ include/dt-bindings/clock/qcom,nord-dprxcc.h       |   27 +
+ include/dt-bindings/clock/qcom,nord-segcc.h        |    9 +
+ include/dt-bindings/clock/qcom,seca-negcc.h        |   98 +
+ include/dt-bindings/clock/qcom,seca-nwgcc.h        |  144 +
+ include/dt-bindings/clock/qcom,seca-tcsrcc.h       |   25 +
+ include/dt-bindings/clock/qcom,shikra-gcc.h        |    1 +
+ include/dt-bindings/clock/qcom,sm7250-gpucc.h      |   36 +
+ include/dt-bindings/clock/qcom,sm8350-camcc.h      |  149 +
+ include/dt-bindings/interconnect/qcom,ipq5210.h    |   18 +
+ include/dt-bindings/reset/qcom,ipq5210-nsscc.h     |   60 +
+ 93 files changed, 16546 insertions(+), 451 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/clock/qcom,halliday-gcc.yaml
+ create mode 100644 Documentation/devicetree/bindings/clock/qcom,hawi-lpass-va-csr.yaml
+ create mode 100644 Documentation/devicetree/bindings/clock/qcom,nord-dprxcc.yaml
+ create mode 100644 Documentation/devicetree/bindings/clock/qcom,seca-negcc.yaml
+ create mode 100644 Documentation/devicetree/bindings/clock/qcom,seca-nwgcc.yaml
+ create mode 100644 Documentation/devicetree/bindings/clock/qcom,seca-tcsr.yaml
+ create mode 100644 Documentation/devicetree/bindings/clock/qcom,sm8350-camcc.yaml
+ create mode 100644 drivers/clk/qcom/av1ecc-glymur.c
+ create mode 100644 drivers/clk/qcom/camcc-sm8350.c
+ create mode 100644 drivers/clk/qcom/dprxcc0-nord.c
+ create mode 100644 drivers/clk/qcom/dprxcc1-nord.c
+ create mode 100644 drivers/clk/qcom/gcc-halliday.c
+ create mode 100644 drivers/clk/qcom/gpucc-sm7250.c
+ create mode 100644 drivers/clk/qcom/lpass-va-csr.c
+ create mode 100644 drivers/clk/qcom/lpasscc-glymur.c
+ create mode 100644 drivers/clk/qcom/negcc-seca.c
+ create mode 100644 drivers/clk/qcom/nsscc-ipq5210.c
+ create mode 100644 drivers/clk/qcom/nwgcc-seca.c
+ create mode 100644 drivers/clk/qcom/tcsrcc-seca.c
+ create mode 100644 include/dt-bindings/clock/qcom,glymur-av1ecc.h
+ create mode 100644 include/dt-bindings/clock/qcom,glymur-lpasscc.h
+ create mode 100644 include/dt-bindings/clock/qcom,halliday-gcc.h
+ create mode 100644 include/dt-bindings/clock/qcom,ipq5210-nsscc.h
+ create mode 100644 include/dt-bindings/clock/qcom,nord-dprxcc.h
+ create mode 100644 include/dt-bindings/clock/qcom,seca-negcc.h
+ create mode 100644 include/dt-bindings/clock/qcom,seca-nwgcc.h
+ create mode 100644 include/dt-bindings/clock/qcom,seca-tcsrcc.h
+ create mode 100644 include/dt-bindings/clock/qcom,sm7250-gpucc.h
+ create mode 100644 include/dt-bindings/clock/qcom,sm8350-camcc.h
+ create mode 100644 include/dt-bindings/interconnect/qcom,ipq5210.h
+ create mode 100644 include/dt-bindings/reset/qcom,ipq5210-nsscc.h
