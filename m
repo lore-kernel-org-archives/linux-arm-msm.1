@@ -1,59 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984141;
-	b=m4OIffPP7qqDaWK42vdw8O3w7xkIUJ6OSvexM07PvZPL1olyztoEBIBBWT+l7ifmlhwa
-	 i0pEAR9yZPoB4pUW+wtOAbDx6mnRZBc6H3Rb7d+941DHno7K7PKzX+lznp1Gc1VLbjHWY
-	 yMPncy2mWYdWcuRj0uI5N2fhcIeT4fvCS+9ie5ywg0PBxRZW4QPAZ+pcPsDm9DnIBh0U4
-	 QCZRSeL7115COsmn3Ba4+MABdwPQJ4YqnN/eAmASrcpGkNASutGcwtElpnn7oZFd9OXRb
-	 Bx6qyitWNCgjNhFuGMjIEjon5Q9odLQzwgIvpe+YjjigQM4SZ2toY1IgX8mWU6nb2iQ==
+	t=1796984523;
+	b=eTKOtfmW3ncFjUw9jQ2lJgAJMTo6iUOE1H3ifpd/+kMfemMxXf72R/ra3ADnk+uVhVVq
+	 oOoI9DJU06QWtCpGfYYKFrdMVuSu/Ikze3N4jR+so+qfbf7/TEIiEf6TSSMrxYZeKmRNO
+	 DspntKv/EVAfgccWQcN4SaKw3hZQjIcZHTQudV8IhfFrfdKPPb6EnmqmjPJeOEoBoDAjy
+	 9ACJY9VUL4DyPPCgVFnF6CkELskBTbzLpEJeBi1MKRNO4nMZtPdfpvZ4lYo6TI9Tn2ey6
+	 u8V15x5r1EMQnLkEpOvtboDzU9a4TKu8tZWKJnSvrsi/iI1lPvP0nBWHnXGEEAagxjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984141;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984523;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=sOHM9o3Ftf9QvTpnQnkmV7GSxalvo33g08iaeBVpqEE=;
-	b=XeRM1dZ+6rsO9z7RAnFpPsvrNLpxaa2BNHxvwUzz0GVc/nfqHTk9MLl9rWb+XWfL56W9
-	 O1GGFa5NMT1Pb63EgIYLZng/MUmSZbwCqvFICBHvPdCyDW7HPpIcjHx0jRIbSoMGcrhDt
-	 qa+p1pXHB4OW0PC9g++cZRjdeg7DPFlpfi2MMKhXbBzeI6irz/Cr/ngIrfhX+fWsaL0Xg
-	 S/XiP76aAFQQ4Qwac+8165grrAv8DzSfezUaRgc8FagM7wx/S9eb8q3rc41vmZ4v78bcK
-	 HGAVw1zvDO9ivPvzJZOr/qFqgVQHuWO1/pUp8UTIHEm8tV9DpD3xOKrdia+5keRfjDQ==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=9x1KEvyTr25o7CxKSSEqp+Lbm4cAevJuUOW7lMYLy4s=;
+	b=W8SDGBOKJbe7r9rrZugn71b6ko8DTKBLzzE3HYd7JhmblPwROV+R3QuHcoyFWX9K0uDF
+	 VBjs5Yo7BQAMZRSg76exRaABldsEYigW0/hPUg503VehafsPsB5E4erS8ehApfKkRsnAe
+	 hfnERQ2GswHZGjiMIMdkE6eHqnrXqqKjShfm+LmEJObEw5Ux4omACWX6rVdQaVwewvvYz
+	 J8vbmhW96mzaPaxMNGsSQPRnifWcSRNSVmVcHzn8XSJ+pGSUCJbkut1iuNm5VuR1kaahv
+	 3NBvqEmuB5xmf3S/K7WTKmtqmqZL04hYQhV4an00i/Vr48TdYtVnHFDZUNza+h8Q1ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y8mCirxj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehK4Aa3d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 641CA606A31D;
-	Fri, 11 Dec 2026 10:15:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B82B606A336;
+	Fri, 11 Dec 2026 10:22:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y8mCirxj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 424FD1F00A04;
-	Fri, 11 Dec 2026 10:15:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehK4Aa3d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D9C21F0093B;
+	Fri, 11 Dec 2026 10:22:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796984141;
-	bh=sOHM9o3Ftf9QvTpnQnkmV7GSxalvo33g08iaeBVpqEE=;
+	s=k20260515; t=1796984522;
+	bh=9x1KEvyTr25o7CxKSSEqp+Lbm4cAevJuUOW7lMYLy4s=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Y8mCirxj+zLjH5IOlQDQBq6G/8XKLqfplZ5XxyaV84DSqKCSHOR5VMiCHDBEGiuMC
-	 tCY5x2s81Scai0osxppYqDCVgaRqfY6TBJIIC/xJITAJLv1ExSQ2/ixWYLFMcSOAz6
-	 kUpIDSG/DJJH9BhfUGzkFcmeN/dGPBIeWb/aq1S3yy+4oWfuLg9VRJU7AvSEW/K9y1
-	 Uzb6D7KnGp/7NY6FfrC99OnhM7dZqV5dDeGqKl0mcYuEOAzbVv8NzXCd3xdVifH/mP
-	 KOCso4JrvHJ9IZ2HCg7SzfAGdpEibn8nB8v90GHM38RN/1MKtU9Ui7qu33JwQk4+fI
-	 dQBHBow9v/h4A==
-Date: Fri, 11 Dec 2026 11:15:37 +0100
+	b=ehK4Aa3dmFMtCirJX4fePj09r/vDf0RlTbYIBLPJ8+bIwWkm5xNt6bjZuEncDURdN
+	 Vzs5OwFWraIryo+phKl3a0Tr3c4EKk/tQ8LW76m/GbRXd5lezI+lrA+OKZksZDuSDy
+	 Xmfnbo1VT1ff4ut+TCdyzZ9BJe8IquzD3LgtI1lz/MPbJ9kBfkNRZs9FBbrswOzTg6
+	 UTnAx5V+e1/jzpmbjrz6JoVrV2QooA9FJVxws6HKesIg3lclKoZXcUrilEQlRO/+8C
+	 RislntZyN+45esINQYlaTUv1SXQZIJDbSGKv3WJTJ+rnPM2/8XOrc8lKZwnHBdBzV7
+	 yhO8TKPghuO3w==
+Date: Fri, 11 Dec 2026 11:21:59 +0100
 From: Andi Shyti <andi.shyti@kernel.org>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: Robert Foss <rfoss@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Todor Tomov <todor.too@gmail.com>, Vinod Koul <vkoul@kernel.org>, Wolfram Sang <wsa@kernel.org>, 
-	Guangshuo Li <lgs201920130244@gmail.com>, Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
-	linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 2/2] i2c: qcom-cci: Do not disable the clocks twice on
- the probe error path
-Message-ID: <axvNGj7CYDYah3bf@zenone.zhora.eu>
-References: <20261130-cci-rpm-fixes-v1-0-45d80c6d6548@oss.qualcomm.com>
- <20261130-cci-rpm-fixes-v1-2-45d80c6d6548@oss.qualcomm.com>
- <axrYCLXNtr99uhjT@zenone.zhora.eu>
- <CAFEp6-2HVNpgd3wNekhJq1RKi0K0Hag_KUxQYOmeN4FZsDUjOw@mail.gmail.com>
+To: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+	Robert Foss <rfoss@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Bryan O'Donoghue <bod@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Bryan O'Donoghue <bryan.odonoghue@linaro.org>, Suresh Vankadara <svankada@qti.qualcomm.com>, 
+	Vikram Sharma <vikram.sharma@oss.qualcomm.com>, linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-phy@lists.infradead.org, linux-media@vger.kernel.org, 
+	Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>, Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+	Wolfram Sang <wsa+renesas@sang-engineering.com>
+Subject: Re: [PATCH v6 0/3] Add Qualcomm Hawi I2C CCI and Hawi/Maili CSI-2
+ PHY support
+Message-ID: <axvOb62fyCDvyDDK@zenone.zhora.eu>
+References: <20261127-hawi-maili-camss-v6-0-0f4844eb63b3@oss.qualcomm.com>
+ <axsfJb5rWPxZR3gG@zenone.zhora.eu>
+ <4613a89a-82d1-4616-928c-018525536d68@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -63,34 +67,32 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAFEp6-2HVNpgd3wNekhJq1RKi0K0Hag_KUxQYOmeN4FZsDUjOw@mail.gmail.com>
+In-Reply-To: <4613a89a-82d1-4616-928c-018525536d68@oss.qualcomm.com>
 
-On Fri, Dec 11, 2026 at 10:31:34AM +0100, Loic Poulain wrote:
-> On Thu, Dec 10, 2026 at 10:28 PM Andi Shyti <andi.shyti@kernel.org> wrote:
-> > > diff --git a/drivers/i2c/busses/i2c-qcom-cci.c b/drivers/i2c/busses/i2c-qcom-cci.c
-> > > index 9f6d5c3a28e59df6d206d599a71b9c60f678c2a6..dfe8f6c712369b052f813e2ade1aec9ce5aacedd 100644
-> > > --- a/drivers/i2c/busses/i2c-qcom-cci.c
-> > > +++ b/drivers/i2c/busses/i2c-qcom-cci.c
-> > > @@ -805,6 +805,10 @@ static int cci_probe(struct platform_device *pdev)
-> > >               if (cci->master[i].cci)
-> > >                       i2c_del_adapter(&cci->master[i].adap);
-> > >       }
-> > > +
-> > > +     /* Runtime PM owns the clocks */
-> > > +     return ret;
-> >
-> > I think this doesn't work with CONFIG_PM=n and it would leave the
-> > clocks enabled.
+Hi Nihal,
+
+On Fri, Dec 11, 2026 at 10:54:58AM +0530, Nihal Kumar Gupta wrote:
+> On 11-12-2026 03:23, Andi Shyti wrote:
+> >> Hangxiang Ma (2):
+> >>       dt-bindings: i2c: qcom,i2c-cci: Add Hawi compatible
+> >>       phy: qcom-mipi-csi2: Add Hawi support
+> >>
+> >> Nihal Kumar Gupta (1):
+> >>       dt-bindings: phy: qcom,x1e80100-csi2-phy: Add Hawi and Maili compatibles
+> > I'm sorry for the very late reply. May I please ask you to rebase
+> > this series on top of the latest i2c/i2c.
 > 
-> Good point. Then If we want to keep the driver non PM dependant,
-> we'll need an explicit CONFIG_PM check here to ensure the clocks
-> remain balanced.
+> Patch 1: the I2C patch, applies cleanly on the latest i2c/i2c branch.
+> 
+> The other two PHY patches conflict because they were rebased on linux-next,
+> which includes the KNP PHY patches.
+> 
+> Would it be easier for you to pick patch 1 from the existing series, or
+> should I resend only patch 1 rebased on i2c/i2c?
 
-Yes, we need to make sure that things work also with CONFIG_PM or
-enforce the dependency.
+please send everything together, so that we keep them grouped.
 
 Thanks,
 Andi
