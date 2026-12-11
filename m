@@ -1,92 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979456;
-	b=E10w2rPukj3LTg34Ji0GaZKeJvg5Jcu/Di5asamuG4zCnoEeACjmT2bYoG03uusl/9Li
-	 GhKQrRJQIpXs7P/rYvasI+cIvOhgta4k91jmvpbiW0VYFdRwCkgUnCHZ+FfeXkNekHMLv
-	 EpomPlT7YoVobWx6uxxXEDfmuLBlLnRW3Lgb3wneCfcOXZ03doP11swvUMOnkBqwshSdt
-	 AMYh8vQpH/xNfwRQhctk9HoMYxdYX0fxdEkYQNvaN9vWhaUoekV43fLSyX2wKAUg8ho6x
-	 u12c/t33Y/70TvM+7IDlZiBnPflzpMqEK1NKnY0G3mmNaL8c07n0oh9XMo6k49H08rw==
+	t=1796979757;
+	b=EZvSDKii2Hv+cHFKH1en6P0lwx7QobiMlgscTvqTGRWlH1vN3R5RwHpJwhz0zj8LcT7O
+	 klRRwB9ldoMC4FAg4Arb+lW20Qhxz4WWZT559/GpjqiUWvRmA5G0ce6R0pyuZAdKV0bg/
+	 wFlZXgPfCRDcMA7F3HGBDBgZeq+pSfixWpx0VsueAQDNA9ypFjI7wQBs/4hvql10YuJ22
+	 Y7TXif+hcU5gI1rzk4jsvkkSzezbYmMSEXaQoTq4p2RSguTXsDqoEG7FEYofQLWmxnuwo
+	 W93ogzaT/uxait55bCTf/wtuqmpGwCF7aUQm54cdxmAEnX0rgtedHjtiheSQ6tf4UZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979456;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979757;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=BVmIab4jzMvJe0afUlomaCmOT5GKbimD/kcPagzlLd8=;
-	b=BIFzQOV9COiXW4uL9CciYAQY3JOzOYqCBXejKSUdglLimZXZYUrj1QzD4SIaYTajRz+w
-	 a8eLAi8JbAx6pJBrA78iyyHDIfa7aQjFUyqWK5cZU7/0+3KiZVYB6c28TbSY058iP3xhw
-	 JvY5DKt9LURALHgvnAuBH+OHiadviJblsQrBsA+BBGh8EOykaj/w3ka/7p2/bZTWeuBar
-	 3rr5DzxLZDITVqMOQAZcOb11SjYnJmKOA1L86+eyJpSlyp+JDnCVJpHv1TUy30keaO6pY
-	 t9ZPjlqWsgNjU4oSQVdI00xZ4YAiD+IVxxK9b4KbH3l6Q3/PI2sKL4C1IJshCRVKo0g==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=tY3nsCWRi7+ozW9bqwqIHjv5GOhK8X9XvFhV+MnG30o=;
+	b=K536WJ5InYUAtO+RXjQY0kx3LgSGB0TPqccmIlOeLoGaWMJe+u/sLhKJt3f1HpbTu1di
+	 Y8Y81qa97AoYB/las9T+HFxSsF11GRx7BbAy1B4LbGSMzJ/Wn22OGkSPtBLn/wqG64JnW
+	 5JUhrlOTR1h0w6zdttfL3v9lTppCNb4+YdXI5PTSo4DmNay0MP3VMo461pFEeMltX7J4G
+	 X3XUQGGs+nZdM7FfI5q6zF318sFjDQ2qQjT6BhhIWHyp5auVldTva6Pbc1Yrr+QPLZEnn
+	 lNS3xHzQ8jFsxoHejjSV1r7ZARQo6TzhnvBWG1+aJ0W7ssLUDpnkT09OoteAiEtSUcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lkiqon0W;
-	arc=none smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	dmarc=pass header.from=fairphone.com;
+	spf=pass smtp.mailfrom=fairphone.com;
+	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=kDn7OGMm;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33676606A680
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 08:57:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33676606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59471606A680
+	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 09:02:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59471606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lkiqon0W
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c55ceef2408so104859966b.3
-        for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 00:57:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=kDn7OGMm
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c55410acdb0so107548066b.1
+        for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 01:02:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796979454; x=1797584254; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:subject:cc:to:from:date:message-id:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=BVmIab4jzMvJe0afUlomaCmOT5GKbimD/kcPagzlLd8=;
-        b=Lkiqon0WEgBXYXMBGKtV4HobcyIAMGGnLPYxg/iPQSLU16+2Y4D1w4mytWuhEhO361
-         k5j2kHPA1KepPVS6SLUb3qhQ7qviHo0rijV1wCr36KWNrVVHvwwYfFpI/d3yX3iBbs5y
-         BCDXL90aO1+pHQ31B83scx/QPlFHIB7TzK9pQ5RdScHqAcoi1JotsAzXKboUwXErZKgt
-         9PU8ixORlr957Ya86gtgbZcaqA6J2aTBAelm9qexQNsdSEz/S5h2zlM24skYhR12zbkH
-         n+mfmjlz4P0rlz5eaWcMcxUm1HpgAw8mWVU4Yz8FFYJLnXvN6dQW9Lpy1WKJsJV9a9n2
-         /YOw==
+        d=fairphone.com; s=fair; t=1796979751; x=1797584551; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=tY3nsCWRi7+ozW9bqwqIHjv5GOhK8X9XvFhV+MnG30o=;
+        b=kDn7OGMmCfruntVAon0VILLXz9EYigT/UgBRdvRSlLtag6W/CWthCpBzUPCEO/27j/
+         +XRHNUakgI45gj9H0bWjxdZeD7jGsuo7x937GpNbIWRGsUF2xyCCApbaxEjnVxDQOesD
+         NjvuVljeDvc7tTPbLg/wcT8lExRH/YS+xpiq3M4zND98YZ2VnTy++UrgUaYjZEJ4v+p2
+         MqDMawGTxCIMetRHjtRuv27qBYnR/HJn3d09LQgmBVVUbqnsBub9N8YvJMdvjFBSV1lR
+         5HRHCLkeh13GUhwqEXxW4JEu2lg/dth6ulAzp0UtBLVOn3rI6kQEI7oqyT27hAnl40sZ
+         xslQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796979454; x=1797584254;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:subject:cc:to:from:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BVmIab4jzMvJe0afUlomaCmOT5GKbimD/kcPagzlLd8=;
-        b=eNt5do/5ztQIUngr2QQlLHRjOJFujWhfALYxmsVvAdy/OVVvPNF8eQEiTIDDh7MJny
-         ukOr9I2niXcHrI2+4O0SCsbe/lM2EDEJjxn7nouXwPKkBmWdiZYMHX32HalpMCNbJU0d
-         blIjdwAoEktYguif4bpBDAL/oUuGzMjaPK5K5OMXyUYxxUG38l9af0ncDEWZnuTWfgpm
-         WM1JMM2dyKTUHA3G+vDvDrXAfcEiSFa2IdIhAyrax4OyYcuki/clIxZrcrwl4NUYgVco
-         pqhRPpOVpqX9VEVWSML78xcVDFvZt7CRJ6nvcpgIYWiGtXYSQWdirXYE7RtlH4yP9fbw
-         LoAA==
-X-Forwarded-Encrypted: i=1; AL+hErGezgHmC6w4YvccB56UEHW2NJW2gRLlCvBfqQOxExvhjuU/6H2yyMlaiT1ESflF3JLZx/E02dGndbYJQkC7@vger.kernel.org
-X-Gm-Message-State: APuU4Z8JL9mBW6Ot/eZ3SqE9syRh2P4MIQ2VIbYFmyn/H8dyz3Xhj70T
-	cIl79IV5cZ4/FHYvBu3NJzgnZA440ap/q+vd8mHOILgmMVbTnhT8yAHv
-X-Gm-Gg: AZFdTZe+eRP+2Q4Dsugo4098TtRBNyL/uZ9Bx22JkBWvurgIKYm28/f41XKAitAViKU
-	MoN7XsSsgwrMYxJTVUhFPGui/4s1sRcqCY3GDNKlOFwRgMDU8ldIRm6sS6wb5yZ3t32bSELFNcB
-	PPwGZnHva2x7nArFCRPoHGG6/nbmSLIEbcflLTW3ifg/ZKIUdQRZgVPCwPEn6V6C7588AJBSmiM
-	47i5GHVqYKFzXpK/voSv5aBszKfqefuTgZhxu44ofVGHGu/rFDYuT1OMDPvZdknRvsTYv3h0ebB
-	lZzuxpXrDel94j6sX1qQ/cDY+iQ6llPfv60YGLJWjPwp7E/K2c4grPYkk6NFFwTUe6OwOfd+dE8
-	YpiyN7bOdIoagwlzJtD50hCOda6t5bG+Rk3LaBu6elKpJHUnaAoS408+lH+sM7sK/X1FN79VjOs
-	IxEFYQZMmxD1l2cCDT1aZJi7fLfcfttY4RYAS7CRDA0JetNsRQYS4rkfyDiwNMlF1y2lLhY5kI+
-	3hE20lJYpTBds4qHqZqOIzx/aiiSuH+cuvIlIRUxPyyd58paHpQm4uXsj+oDLp+PCqfsnwyuWa6
-	eUXRtJAGy/4=
-X-Received: by 2002:a17:907:3d44:b0:c55:9359:ee5a with SMTP id a640c23a62f3a-c55d0cc1ec5mr122911866b.4.1796979454391;
-        Fri, 11 Dec 2026 00:57:34 -0800 (PST)
-Received: from [127.0.0.1] ([188.0.140.52])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0ab160bsm58099866b.64.2026.12.11.00.57.32
+        d=1e100.net; s=20260707; t=1796979751; x=1797584551;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=tY3nsCWRi7+ozW9bqwqIHjv5GOhK8X9XvFhV+MnG30o=;
+        b=0yVJCeIAGK/CQAja6r6aME/U6Ris7AEZFtbjkAxqMoYtOa10Yteh2kgBsfa0lOYfFY
+         zfvf54UwxbdT7aTdB3cCpr5HKjxn1y49qt3/eiEsGdT9tanzzuWT0NtcMvV21LF+Ip6G
+         5PbZXLmtkSKYjwN+VpLMCB88sgsurKbJVa9/iav48uJ7+ZSQXeFABSQVJ3VaNnXDMCvh
+         /Xh8diK6th+68E/DIcsug8BoKdcJhmAeJPd93p+Rf26U/V1tIAUW7zIMhoofgkvHwJxE
+         WfkDPHLVt8FqEeybFP+7DbfFjNhEY/MFabJUeqBiNmeG/EdhiIfxtmIiyvJECPGw61iv
+         +PFQ==
+X-Forwarded-Encrypted: i=1; AL+hErH45td9pGTG5Dnsq9ybb6mcY/gDYe+F/aB9tAmR1qx8OaVyY4v35rUV7PtWTcOJRhJ4R6eBFxUtSfNGzqlE@vger.kernel.org
+X-Gm-Message-State: AB4q+uEnM0c+Dx6QDDCPMNgNLLuJuaP+w/p5qFH3y4xAfsrI7il316fJ
+	b4X7NxnHNtxi2DS0cZxBlpZC0TDI202+mhmdPeYGnRPIAv8zF3aVnekSufJSlB9gLjw=
+X-Gm-Gg: AZFdTZdJZGa60i3kkaUE8QJI0+jxx+jXOOgq4JcNltFdUcqGMdzL36MfTOIfDtamkFv
+	LiWFxOvixis/u0jmEOUhHVLIjIgvEeEbYKq0kCVtZkNKqujUBnsUaHRxMghKFLonw42+2uLF5tk
+	ilhT8fpEDe3wxMR5e/aZCF4QWcZ99c9oO3QcPi/qU4Oh18Jbq1kq5MTefSIE3TIq259qmgkQ/Ba
+	TWJ9p6crBzIzgn5Op+ZzvbRG8C6SqC0k7bzx18RHW7ooD5Cqn3zIJtE309PkOrxdXFs6MdAQqE7
+	QqFwzLtTto73l55vEiGYoAdYT7yGvXQHR2canilVvL4FCQl4NGn+A+XQlNgmYUxwKpZStzGYt9c
+	7LD55R4hn3NxGALPqJffOj4+qi/ZX4mToWvJzpVBLLTMnMWS2s+mEsaMwgIhZqAFLwrsFKLcl0L
+	P8vCKqYV0YhuLMaWAQsX8rEUaftsf9WlQiprk98yxxfDaH4OD8zgr7Pd1aZLIHPhrzPShZDM4uB
+	hGTiUtjSBJnEx7MP1rbMAMAcsNQt+cF/AMn2GppIVKqL+zW/NdPkIuPjtQpUrS7cPYliRm4xA+O
+	48O+QGmb+bsFxFlxPd4fine0u7/J03MmN0jbd+L0HiNj9l1rTXCEEzVeBNFE0/VUTObONjxSuxj
+	/V3EhUrcVk8sJxr2s6zoXdx72rFMa7w==
+X-Received: by 2002:a17:907:fdca:b0:c55:8852:5272 with SMTP id a640c23a62f3a-c55d151d3a1mr112790966b.47.1796979738193;
+        Fri, 11 Dec 2026 01:02:18 -0800 (PST)
+Received: from [172.16.220.101] (144-178-202-138.static.ef-service.nl. [144.178.202.138])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d094ff44sm60362166b.26.2026.12.11.01.02.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 00:57:33 -0800 (PST)
-Message-ID: <6b1bbafd.b73e685b.f8bfc.dc39@mx.google.com>
-Date: Fri, 11 Dec 2026 00:57:33 -0800 (PST)
-From: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>
-Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Guenter Roeck <linux@roeck-us.net>, Casey Connolly <casey.connolly@linaro.org>, Dmitry Baryshkov <lumag@kernel.org>, linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org
-Subject: Re: [PATCH v3 2/3] usb: typec: qcom-pmic-typec: detach the port on probe
-In-Reply-To: <20261201-topic-tcpm-qcom-fixes-v3-2-8dca0188915e@linaro.org>
-References: <20261201-topic-tcpm-qcom-fixes-v3-0-8dca0188915e@linaro.org> <20261201-topic-tcpm-qcom-fixes-v3-2-8dca0188915e@linaro.org>
+        Fri, 11 Dec 2026 01:02:17 -0800 (PST)
+From: Luca Weiss <luca.weiss@fairphone.com>
+Date: Fri, 11 Dec 2026 10:02:15 +0100
+Subject: [PATCH] arm64: dts: qcom: milos-fairphone-fp6: Enable GPU
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -96,26 +92,61 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-fp6-gpu-v1-1-2059105a9356@fairphone.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2NywqDMBBFf0Vm3QETU4v+SnER42inYEzzKIL47
+ 02bLg+ce88BgTxTgL46wNObA282g7hUYB7aLoQ8ZQZZy1ZIIXB2LS4u4a3RoutIKHWdINvO08z
+ 77+k+FA5pfJKJ3/nf8PRKORGLBqMOhGZbV459ZWmPWDK1guE8P1LzmRScAAAA
+X-Change-ID: 20261211-fp6-gpu-73a199e1445d
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ Luca Weiss <luca.weiss@fairphone.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796979737; l=933;
+ i=luca.weiss@fairphone.com; s=20250611; h=from:subject:message-id;
+ bh=Qad7flezcf+y6Z5G+R/aRARniaeN9wX6hO71OYnfrfc=;
+ b=diS9oWnwVZm4/XzdiVESA/nve/jOG5dbYtgLZxA6QfoloIY8M5bLF4RqAmvY9WUoEST/e8UhT
+ 2TIprlxSh3sB640IHoNNHS5k7U7sNVAFErDk7t9bkve4EIW7LYtb4gK
+X-Developer-Key: i=luca.weiss@fairphone.com; a=ed25519;
+ pk=O1aw+AAust5lEmgrNJ1Bs7PTY0fEsJm+mdkjExA69q8=
 
-Hi Neil,
+Configure the path for the zap shader firmware and enable the GPU.
 
-On a Xiaomi Pad 6 (SM8250, PM8150B), 7.3.8 based kernel, Apple 30W
-adapter attached at boot:
+Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
+---
+ arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Without this patch the adapter's Source_Capabilities arrive while TCPM
-still has RX disabled (msg-rx-discarded 20, msg-rx 0). The Soft_Reset
-gets no GoodCRC, the two Hard Resets fail, and the port stays at 5V
-until replugged. The Hard Resets fail for unrelated reasons, the main
-one being that they go out with the Cable Reset frame type. I will send
-fixes for that path separately.
+diff --git a/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts b/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts
+index 0799645a4380..5869fa61496c 100644
+--- a/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts
++++ b/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts
+@@ -662,6 +662,14 @@ &gcc {
+ 			   <GCC_PCIE_1_SLV_AXI_CLK>, <GCC_PCIE_1_SLV_Q2A_AXI_CLK>;
+ };
+ 
++&gpu {
++	status = "okay";
++};
++
++&gpu_zap_shader {
++	firmware-name = "qcom/milos/fairphone/fp6/gen80300_zap.mbn";
++};
++
+ &i2c1 {
+ 	/* Samsung NFC @ 0x27 */
+ 
 
-With the series applied it negotiates 9V 2.3 s into boot, with no Hard
-Reset.
+---
+base-commit: 43e43ba26bd6085bf63c91fb6ea07fb4195b43ce
+change-id: 20261211-fp6-gpu-73a199e1445d
 
-I could not test 3/3 here. With VBUS present, this PMIC powers the board
-back on right after power-off, with or without the series, so the
-off-state behaviour cannot be observed.
+Best regards,
+--  
+Luca Weiss <luca.weiss@fairphone.com>
 
-Tested-by: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com> # Xiaomi Pad 6 (SM8250)
