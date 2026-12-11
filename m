@@ -1,47 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796949994;
-	b=WhnbAzF0jwtt2xvLpUz97ZoErh1cmMnBgANMn0OMM8ONuHFMs3iSeymPH7fekfsEPzUD
-	 SrQJ27R0hs+M2Bh89TUgNEf9SPlYvSVbRUtSaDsMTRqiL/uw+YlqGdxtj4NfYCQjbNRCY
-	 zNdvNvZf9L/uQEec7i6+gC32hh5xzFO1KOuFeN305fF+flBsH1Dqxch/nTkdSPRkVgNoS
-	 wi0G0IbqP8Q8gOGl/AwN7KdStMZW1bgtsIG97yei2lKP+/zDkY1THkfausqa8kcEffwEQ
-	 bwB7J34CZ0CAfHT01kf1h0hnIsbicpMLodFyinnO4mI1qNNF3rEbP9IWvGBba8c1UpA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796949994;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=KXrIakbwtbSbLn6aiwdyxRByAXpGbQadf9bX7oL/3Ak=;
-	b=CF2w0S+76DnPvepNaRVUO7H+S8z/z90RZ4gZPLFKFWMG5hGen5B73XL5G0/BL4SoVHSu
-	 Q/z1fZc+USkxwYb9u+4MWCm9K4bCr9NMdgFgzUU3mo3/dBQLaFbaLncTa+QCWmDVE+rSJ
-	 EZb+lsI9FDVPVMAgqDyvvLRBfYs/IwxnmKyIs8KYbFvOdQ+hWMekSiUWZWBljFQ+s2ICs
-	 M97roXnmacaT8ID4izZ2sIkDw3zy0HYAEtFOEnCgQ93/zt3hFf3UfNlkZW2swwtoWcEhE
-	 lg12N/1ae66D6Qy0v1Nrc3PJCE6q/WxCKgy300iPM1CtXGTonCnxKggO3TlGvxCjQHg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTQLT5Ke;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.161.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796950709;
+	b=pDmLNaGqQECTPWQnX6yk2YRelTIVSjuyXGsX/vXcUZhKAAiJ0UxGmSlzr1hU51Pbx2eW
+	 1yHdVKTIlpVzGTPN2ylEXds3wgAfDSur0Ju8gXrk3zUCon2/e1yESZieAYXPKTlqj5380
+	 DuLztUJryCSa6LHdufAg9l6e6CCTPZuiZL5xsBBiJ8M/Tk1moVCgbtUsEBEf7nJS7R4mO
+	 udvvl8rS+LtPu74A4XLwee/VJhEU4JnSRFibI92VUr521S6s69Yqk0gOFt8+lsi5suCB1
+	 xtWayMI75Pk8T4ThKwFU3QnWTqahwB7jwHGnAZP7DDOn1hjytUezQueJa3yyQFYb1lw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796950709;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=G1/4m/TsN6mwzWoYWEN1JVSCGS/fAAqAS4c7rcpnBQs=;
+	b=ClYWybTC4VES5Q2U8zIe74vQXimscWMToiNlIGAYTnZtcPjqRTJmDXx7o7lmnLl8hzuz
+	 xizijUYwlvKOqBQFGcgr9sWdq0kJ5RY5HO5OXG5FtGYX3mHi2BLOhvdaXcPcTChaN3iPg
+	 PDUjNdYgso7Yat6Nj0dN9DkqIr6RO8IY8iZsyOV0gsHmCefgBzSHiaPyX3TgOfxHnYixA
+	 g3ly913ENQacrV+4ZkfjTNPrPHNg4QUbmiMWPNJ3tV/wL2nwFHoi7vyrjPmOVm9Q47nik
+	 W22dO9B0Sc2WtBQecJzJa9CZGXlNacrtpOS4lxI1yXE72+MtZbg6gYWUlQ4QUDxY6lQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E0U3IO4B;
+	arc=fail smtp.remote-ip=209.85.161.48
+Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BF48606A31A;
-	Fri, 11 Dec 2026 00:46:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36373606A31D
+	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 00:58:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36373606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTQLT5Ke
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F48A1F0092B;
-	Fri, 11 Dec 2026 00:46:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796949994;
-	bh=KXrIakbwtbSbLn6aiwdyxRByAXpGbQadf9bX7oL/3Ak=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=iTQLT5Kevk27Sfgi/tbVn1Iw6glmsEriT+3gsBsRWYY8DQrpczYrGcXGhNc2PaWia
-	 IQeDB39MDt2YjoxC1pJmh+PDHnHF9mq5ZzKqZbD+BoplwpC6qFTezS26l7e+3uPJbm
-	 85UJ7vMsOIxGbA2UiuQawuwBYVli2h/rm7rrIv3zh+ZG7sWyqi0PIws3B8FWv08MLd
-	 cOHft850KGaC4d3pafKlkSk5196LhZAkLNRDvr8qD2yDkn0t5D9uo0Hk1koAwXjtf/
-	 HQMyohIHciJxg0ZnABsr2sDDDmCtm2d4Z7xmadf6SHDHGOAq8Y50wYh4pldayB//3t
-	 IwdL5NVN1eY3Q==
-Message-ID: <2f88ec31-093c-4094-bc87-df9ee3fdf7f7@kernel.org>
-Date: Fri, 11 Dec 2026 00:46:30 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E0U3IO4B
+Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-6d290b10a35so207026eaf.2
+        for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 16:58:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796950708; cv=none;
+        d=google.com; s=arc-20260327;
+        b=cSHhkPDbaP/lfWhS9RHNl5NzcO3JAtJLREX/PidMB1gMhMkx7wtflGyfhOLt2cHq1s
+         ajjp28QsIN2GlPUBg1urvkq7VqsV/ah+7rfAzZ50rP3dqhUdcOUCW8YzvXW6Dtep6dGe
+         8z8bIMgOPG/HSIb0jsg/4sBJ80hayJ8C53+5vUOATgzTaNBxtzkuBJVH1HaN2j/XHGCF
+         OhBD5GJ+bOmd6vzKpQCJkYeY29CnIEOnF9A4se8Rb/ueqGDud2IkjUslZmcLtHiqFjD7
+         OK4W+fJiTbSiMqI3y07mfZcbP2LHk5awnAMYPXC2wu7rZwbkFaN72caHP+zDZ4tdu+0d
+         +4rQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=G1/4m/TsN6mwzWoYWEN1JVSCGS/fAAqAS4c7rcpnBQs=;
+        fh=0tMhKQf0LFH3r7fxhqExnSwyA0nBEkrMMXnn0wUUuu4=;
+        b=lpBK/ef+/uy/m7Z9IgenellG52IJTgdt+rSVjaeZZ6Gg4TU6QMpMhTuMCsYjQ8BAxG
+         zeAsUxpeVgibVptMw4IkR2qiWhk0/ui6QLkw86OPyBj3+mlIFhRGo7VaHsQQqWTKJxdO
+         dIJT5Wipj1Y/X+DvcAHAjjxAM8yr3UMzeW9zSstpARDnViXleXhjkocZ2drZJBwVlok1
+         DhaMNYe/fJUwWf93+g204n11fhAYjPjTmKcQsf0DxJjyoLWl52+AEJtazOrcVgdWqImB
+         QCAFgR+sM8p8GN2qm48zeiNn+gmGevo/OOgBkIS73iJGWoSlFM8YkrCPRE4dQ0URRpOM
+         fuyA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796950708; x=1797555508; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=G1/4m/TsN6mwzWoYWEN1JVSCGS/fAAqAS4c7rcpnBQs=;
+        b=E0U3IO4B229r1JDwNwq1SW737v+yrDxWz2D0QwURxUYgsWUlPbuNTr+uutMwF7n3cr
+         kBD0bp5ph5FY+Tf5UC9WamhdVO2CG6ROtOjibhhXd42R0gogZH9ajnBOyL4OBrtguwNu
+         cfE7ayB9uxIN3SNVM97w2r2mzvyG7wBvT7bwVYNyombDE3uU7d9JBmc25lkOBYB8oFLj
+         VaiXjXVHcaqS24u0jPYHL1Prjsk0KxhHHD867C04hJPcYPReEaCJts5g5B/fYOw9VR9h
+         URGn4W0BGmOU6dFvgJEV68xZZxzU3JuoYiqHC9hLibF9IQPKpe6888UnjPIv75tVzdf1
+         OJsw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796950708; x=1797555508;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=G1/4m/TsN6mwzWoYWEN1JVSCGS/fAAqAS4c7rcpnBQs=;
+        b=yAhKvlWYncAbj4dF/IxbUk8mZ0ngBqwZFwhPV1u9t0UVhfkr2Ubf4SDWY8Q8HJFODX
+         gQtUXWUMi3i+nN/WsyDUSILMGRPSgQ/uWxXg/SeglZD/Nt/p4sLFdGsKlw3bV+H+t0eZ
+         sqnBRUwlJmoytPdHsad5dB4wQNUdlJXF7Qjqbf5ppDv2ueWRUBmwHv7zp3KoZLtA7nkh
+         hu8HJHP3E0Vfy3325fK01m6Ca2Qt7GhNVjGSZxscKGcwoXlrKaTUzRzJQfQXbxzJlsTF
+         YhFbv9D4xmj2ZBWlKALnRZmLKlDFIfC31HJ1DEEveNTW4oijgmQARMKwQN7l2C4yGYWz
+         ovrg==
+X-Forwarded-Encrypted: i=1; AL+hErG9cNfXQk4MRrKPNkiE4oZ6FFqhg5c9xH1Y2oZok7CquDqKX7DUt7rZ9R9vu05r6N6wqoBDI+Ilh3wD4ciY@vger.kernel.org
+X-Gm-Message-State: APuU4Z9jW8YqdW9924/u14JBQAkUV6cCjjFycShVpG4YqYpzJyLzNT8+
+	QJbAH+3stB6vEZ2dqdpE6TTy8RnAv7oSg+yr2jQudZwBtK8hHkh5xJxkCTNQWvHJn5vjuyPn6cn
+	VARzrTL3LCzGTusvlOu+R+Y7wWm0CBMA=
+X-Gm-Gg: AZFdTZe4yMcj0++xcsdiSlOPU5SzhhJFK2NthOzYE/3rvgla1IVLeRlpsTkGJNGYlzU
+	3slgoaqWmb3I2yK2zWowcq0hIukA3Ai+/T7msf5APKWPXiDofeq1/AStB1VA4yFrjcp3DOnz0Y6
+	YArNplnwaJ2CfiTWNPJIo8HYVKVOeEQfuDvQJbOjNnYgIF8u9DclrUgfoDC5hwMqSOZb0tyinM2
+	xwHOPBl9f/GOADGr7VFR+sMT0c22KH+F49c67AQVv8N8zSj9mCewfQqueuaHvkBDRDhFoYCkMIr
+	I8/6p3VE30OJItHrpAAUhQd/rdNuy8PPV9qcld335EeseSWpG+DsNmHT3fIqgIZfkWd7Y6fsSzt
+	klA25wk5dqyMcoooeyLoWz5w85hI/ddGXwSoyawzQoQld1O7O/JetUMuvwd1Ff+tFKb/vviU3YM
+	R3bJ9QeZjzAhE64Ep0o5hLDUGas16vWvL3DP9iB2uvDMV7sHHLscVOe+1t1MqnKMo7vtY0TQ==
+X-Received: by 2002:a05:6820:1c9a:b0:71b:7b70:6716 with SMTP id
+ 006d021491bc7-71c4cf8779cmr724274eaf.69.1796950708128; Thu, 10 Dec 2026
+ 16:58:28 -0800 (PST)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -51,112 +102,95 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/4] media: iris: Tear the core down when the firmware
- does not become ready
-To: Bryan O'Donoghue <bod@kernel.org>,
- Gourav Kumar <gourav.kumar@oss.qualcomm.com>,
- Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Stefan Schmidt <stefan.schmidt@linaro.org>,
- Hans Verkuil <hverkuil@kernel.org>, Vedang Nagar <quic_vnagar@quicinc.com>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261203-iris-core-open-error-fixes-v1-0-c932ddcee73a@oss.qualcomm.com>
- <20261203-iris-core-open-error-fixes-v1-1-c932ddcee73a@oss.qualcomm.com>
- <gSh1kbsZwIGr2fp7eyoTNMaJ_1x_E7goIopFXymQ2mudgDmmA5EVxars6GLNhnDvXFXTMbXZw1z9zUOuk8eRVw==@protonmail.internalid>
- <496fadab-9751-4134-bfcc-d5ca1fcff655@linaro.org>
- <3d6e5cfd-fb7f-4ed5-9f1e-9475e44c65f8@kernel.org>
-From: Bryan O'Donoghue <bod@kernel.org>
-Content-Language: en-GB
-Autocrypt: addr=bod@kernel.org; keydata=
- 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
-In-Reply-To: <3d6e5cfd-fb7f-4ed5-9f1e-9475e44c65f8@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+From: Santiago <farwayer@gmail.com>
+Date: Fri, 11 Dec 2026 01:58:17 +0100
+X-Gm-Features: Aa3M54oqJvKslW4wGHjo2x37m3MGRy8kNPfFlGKmdbP0LxmymGFT4YBXVH91LU8
+Message-ID: <CAGR05a=P0OAJeM6C=eAmZRKyqE0SaaU2rx0JZF_Sz5RzE_RnEQ@mail.gmail.com>
+Subject: thermal: qcom-spmi-temp-alarm: trip->priv overwrite keeps cooling
+ maps from binding on GEN2 rev 2 and LITE zones
+To: Anjelique Melendez <anjelique.melendez@oss.qualcomm.com>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, 
+	Amit Kucheria <amitk@kernel.org>, Thara Gopinath <thara.gopinath@gmail.com>, 
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, linux-pm@vger.kernel.org, 
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 11/12/2026 00:18, Bryan O'Donoghue wrote:
-> struct iris_core {
->          enum iris_core_state                    state;
-> <snip>
->          struct mutex                            lock; /* lock for core 
-> related operations */
-> };
-> 
-> So... is core->state, the literal state variable for the whole core 
-> protected by this mutex or not ?
-> 
-> This code looks pretty racy to me right now.
+Hi,
 
-struct iris_core{} is an absolute leviathan of a thing its as clear as 
-mud what the core mutex actually protects - the whole iris_core struct 
-would be the obvious thing but - I'd guess if we audited the code we'd 
-find some pretty flaithiúlach [1] use of mutexs in this respect.
+Cooling maps on thermal zones of qcom-spmi-temp-alarm GEN2 rev 2 and
+LITE peripherals do not bind to cooling devices that register after
+the temp alarm probe.
 
-Actually I'm suggesting exactly that. A sober, incisive look at what 
-exactly struct mutex is supposed to protect "lock for core related 
-operations" ?
+Disclaimer: I am not a kernel developer and the problem was analyzed by
+Claude Code, but it does look like this is exactly what happens.
 
-Means almost nothing - operations is what a CPU does constantly. Which 
-operations ?
+The sequence is:
 
-I'm picking on iris_core->state but it seems to me that a variable that 
-lives in iris_core is therefore protected by iris_core->lock. Clearly 
-that is not strictly enforced so to me the locking strategy here looks 
-.. random.
+1. qpnp_tm_probe() calls devm_thermal_of_zone_register().
+   thermal_of_populate_trip() sets trip->priv of each trip to the
+   trip's device node.
 
-The lock should spell out explicitly in as excruciating detail as 
-possible what it in fact does and does not protect "core related 
-operations" ain't it - I have no idea as a reviewer what that pertains 
-to - not the state variable of iris_core ? There can't be a more 
-important representation than the current state of the core.
+2. While the zone registers, the thermal core tries to bind every
+   cooling device registered so far. thermal_of_cm_lookup() matches
+   the "trip" phandle of each cooling map against trip->priv:
 
-[1] https://www.teanglann.ie/en/fgb/flaithi%C3%BAlach
+        if (tr_np != trip->priv)
+                continue;
 
----
-bod
+   Cooling devices that already exist bind as expected.
+
+3. qpnp_tm_probe() then calls qpnp_tm_init(). On GEN2 rev 2 and LITE
+   peripherals, qpnp_tm_gen2_rev2_configure_trip_temps_cb() and
+   qpnp_tm_lite_configure_trip_temps_cb() overwrite trip->priv with
+   the stage index:
+
+        trip->priv = THERMAL_INT_TO_TRIP_PRIV(chip->ntrips);
+
+4. When a cooling device registers later, the thermal core runs the
+   same lookup on the zone. trip->priv no longer points to the trip
+   node, so no cooling map of the zone matches and the device is not
+   bound. Nothing is logged.
+
+Whether a cooling map binds thus depends on probe order.
+
+The underlying problem is that trip->priv serves two different purposes
+on these zones: thermal_of keeps the trip's device node in it for the
+cooling map lookup, and the driver keeps its stage index in it for the
+set_trip_temp callbacks.
+
+I hit this on the ASUS Zenbook A16 (UX3607OA, Glymur) with
+next-20261209:
+
+1. PMH0104 I_E0 is one of the PMICs that supply the GPU (GX) rail.
+   Under sustained GPU load it reaches its first alarm stage, so I
+   bound the passive trip of pmh0104-i0-thermal to the GPU in a local
+   DT change:
+
+        &pmh0104_i0_thermal {
+                trips {
+                        pmh0104_i0_passive: trip0 {
+                        };
+                };
+
+                cooling-maps {
+                        map0 {
+                                trip = <&pmh0104_i0_passive>;
+                                cooling-device = <&gpu 3 3>;
+                        };
+                };
+        };
+
+2. The GPU cooling device registers after the temp alarm probe, so it
+   is not bound to pmh0104-i0-thermal: the zone has no cdev entries.
+
+3. Under load the alarm is raised and the GPU frequency does not drop.
+
+4. Reloading the driver (modprobe -r qcom_spmi_temp_alarm; modprobe
+   qcom_spmi_temp_alarm) works around it, since the GPU cooling device
+   is already registered by then. The zone registers again, the GPU
+   cooling device is bound to it (a cdev entry appears in the zone),
+   and the GPU frequency drops whenever the alarm is raised.
+
+Thanks,
+farwayer
