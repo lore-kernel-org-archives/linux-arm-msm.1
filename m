@@ -1,84 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980021;
-	b=5T1N0BXD8MBJD/c4TtquRfLq4MCirMW9ZLSbb0ypGFG8CEZnj9lttxQu9HclwiGtJl4s
-	 U6I0cq8i72eElYDvoFF6cwD89AZwMAU4SGHuzMrWj2urENd2TZtOJqFp+0OYDiVyVj3Ye
-	 OueOv2pJn4tFdc0T19DyDSst8xQtDeKH+NFGMoC+zH1oJCfVxXxz3HeMD63bGzy68LVjZ
-	 4YidZTsi9ScGbSuO7t3z/lPvWb0rBcXAOd9wleO5OofZvulhQSgW9KAsFUZw4t6xwGnNt
-	 waGkC76N+LfXKy+UddYNhjf5Mdw19SCv6+OIApgI4kZzKwILKlElAn3keIOEu3IWRMA==
+	t=1796980027;
+	b=GYYNtmRa3T2CRCND2EzswVw82pVQTcfn5Esl9zaI/XmBalXwQrTf+zQBkNSykYbTkXpJ
+	 EsBPXse1KRfnyVCIxUxQvlrP/oLx0fyo3wlMv6uXZE+inJF+GZrHdhXXIO7ureh91dtrF
+	 53mZXYhEZSHQ2hKLPSpS1RkzcSJQFNrSzsMbON69B0tGi/BDE8FDgz5ewSjWz2SpkPd8F
+	 LI/1k9p2JwP+W7fMq3xnZtd1Jhot56w77yTSHZnBId9xQcFgFsy01zkATLeW8yzqN3mVV
+	 VwrDVm4j6KkwAE09DY2HliSDGbhNMkDwCcuX90MWLHGSuy0LGE8ZUQceWmN/G1QaM+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980021;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980027;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:From:Date:Subject:To:Cc;
-	bh=AvbSG8ciTfuSSg83g5thIrrXeJHnl6W0+d+rCBXCXmM=;
-	b=AvrXV/5na4cbdswO6BmUBc1eiJ0f+q2U/MR6mU0JVUy8VRC/3mxUv5G1UR/lnmPnrBuq
-	 snUm701CTMLi7mjKqlqwoeuvTOmMuc3Cl+QQzEejBl/dgAJmaYyngOAsgvQKi9eBsaMLo
-	 eVHLvbrKXO8vN0tVmDZQk8o+ft0ci7XKWqoI+DKggRm/4+5lQF/6xG8gVA5A2mUQc+ztz
-	 Yqziee/m/hdmRM6ECQFdmjklG44GbjHGDvIbjk012UotwzVDLAG1hCkQmRwy2pH996hiR
-	 eWMUKc+EBWZYhGGk9hTZBoQLb8RDtEdtBJDVFJdR1XQRKd5azaxEwtK2XohsC28jRLA==
+	 Message-ID:In-Reply-To:References:From:Date:Subject:To:Cc;
+	bh=9HZ8ecpnKUxOQ5hVtbxhklYu3aXhqqb9GRQpcOCe7Cs=;
+	b=zM3ASy0o8cC0As4qnyUPOS8y/XUpyBrPwIFjeA4+6QXTKgiZcweDMrmnCFl5IzgHS6cK
+	 a1URAHzSxodfcycLzRiD1HwKPa6wFieRz+JR1PjlruGfJUqeO4tb+/ui6zB/WAAu5tPZk
+	 kloJoqyAJzdrdBRJXuKxt+GLh1743cp2q0Xn+utA7AatG+vZZA9TH+vQZ9eq4x4AqQh/Q
+	 Ct8tRN0OPQn2Z4V+2kC8fv0vppAufcpHMuM6Z30Ap73v/yRdwRhT5Y8yMhqKdmI0xcrRi
+	 8xXEDSvaJDZOJ1cqecgq4dg1vrXZRjXrEUmLmhqa73WIACF1p4s1BrRYIam1n6Tkx4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DM4rDtJM;
-	arc=none smtp.remote-ip=209.85.208.44
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K+YBn5At;
+	arc=none smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E16A606A329
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 09:07:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E16A606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0244D606A31A
+	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 09:07:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0244D606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DM4rDtJM
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6b887ca9f5cso620274a12.0
-        for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 01:07:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K+YBn5At
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5272b99fabso93534766b.2
+        for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 01:07:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796980019; x=1797584819; darn=vger.kernel.org;
-        h=cc:to:subject:date:from:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AvbSG8ciTfuSSg83g5thIrrXeJHnl6W0+d+rCBXCXmM=;
-        b=DM4rDtJMrS62y2B3x4arb7YV0itg4kzbiZhWtwcLfOQXYBaOUuAtXxb2MYNL69jxFg
-         9JiiThd3hvzOQ6hv3cfCiLY9vnsZ68mn1S0qvN1G8b1lTvLZJ3ZHLB+hRJzt7Zi5ySG4
-         7Hjs4IKt41a+ogXLcc2K7U/WcILc7tJM4LAsoALQ6yllqXHdv0JInrk2UA3SWzY5CIfi
-         BObkpK9CZsuQj0v/flFo6mJeQTtpM6H9UtNqDaNfGkpywAFl/hAfnqM/Z91yxAikQ+gZ
-         Q3expV1vnH51NpMgCjop6SQlPC3EJ0I5Ip62Pq3LRbp+S1Q9LI7CeUuFeNHXCT+FHLKG
-         opZw==
+        d=gmail.com; s=20260707; t=1796980025; x=1797584825; darn=vger.kernel.org;
+        h=cc:to:subject:date:from:references:in-reply-to:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=9HZ8ecpnKUxOQ5hVtbxhklYu3aXhqqb9GRQpcOCe7Cs=;
+        b=K+YBn5AtMOu1DiRxShGeWzWYXv1Hr1iyJKLG21mo3gV8eBC1BTGLHr9YiZfci5B3Rv
+         5tfU2CXsWiIpbleH+Hso/E/aO8k6Ccqbm6k2t3UmDCbXIWnFlL9IbBcpJAUorD+U+Gdu
+         FWfqOA8hukG8acMEOPDOQEw1j+e51rRQ7bt+M6BIfQ2ntPGGe4k13KyyZ4dtQglcNp1v
+         aF5KdjMiq2jGrvtIftyUMMzvFwk2b4mlCm1mTL/F+LNHy+96Nnok3V9k/2wluAOezsIt
+         3UEejNXHhUDt00KxxeODUDdo0cOUtvUnYjQvqPPduUnbjzIZo6cTJFCavCslRCqoClJX
+         qhVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796980019; x=1797584819;
-        h=cc:to:subject:date:from:message-id:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AvbSG8ciTfuSSg83g5thIrrXeJHnl6W0+d+rCBXCXmM=;
-        b=bl0mis8czVfUWc/VN7Mw4ZgmoifJNFU1eJkRwBOKKNa957qLcs/ISshwr3Z4CwwPgD
-         FlxYWcgxeP9bqb0xKGPfENZI/VwlseSPULd8dwjJtUW/u0nnrCziu7m8a0CWiA84i408
-         tYxu8Io3F3QLNAz6pCeOuU1o8XvN6olWsb/TOuu7ARrN9mXSsgk2a7ysi6oUArsBkqO4
-         22dDd4gvXtDHobK4NDz4Fe6nwFOulbB4+ir7amnXMD/XwjPQEJgS1LwizgRLdjrtmNNb
-         wOIvFtLiiQkUz7wbVvkSWr/fdCr5QeoKhcz6RPu2pb8RfDQjmKFjNK32h48du0LU9n1D
-         7kAQ==
-X-Forwarded-Encrypted: i=1; AL+hErHD8cUc8SY9lKS4hZIguojeDwUoB5KT9Pyg86qD5VMbbGw7c8x9nmiw3El7WRL9W3sy2ZVJK94DV9XfZsOw@vger.kernel.org
-X-Gm-Message-State: AB4q+uFX6ydx7ICyktNTDaSfgYlbllaX7zxzMKFFgjTnOlcHt2m5fckj
-	T6CpHoKZifGxYYz7PGon0O+BHERsaZScACZ0IuhRMS0bWoi6I0+AlMYx
-X-Gm-Gg: AZFdTZf3sNFoRLUrhyWubKpQ2oS8r5PLg33Mpozz0JjC9WerbLZ//5tI3d+mYArNLqe
-	FX8ZTEGSt8ksN2JoTeTVan/0auUaeIfMjOCae8l/R8WNpiC6Zl/T1VqHAbuGxE55juhOZBLHyLt
-	5ARgrhAkR17vd0qggdSwlYtBpch280M/3XdsEHaU3nR/SoWk3d6N/AqvF5JHS/K3gyUIMrBgiWx
-	tqGf4KUuAQI8PLEgQYEghc3K4pUkVjPNtAUyENzoJfEvZ0bx/Dd5X5M+j4Xy0DIcfvXDXRX7jPf
-	8l3B9vCAglC31Xi0C8kEVxgWrrhnScS+OQktXV4RoWiS6X7qGdJVF/pjeDIIey+UIZfhvsxqZMw
-	6jWI8cYg2h/oj9LXecKxuHyS4kHoCEwcS9H8MTJ6R0atV46tnsTUaIHXxS1ZYpoGTgGQ0rGR9QK
-	CGK/h5vPpO81bm9KdkrMr3DA6Krl4HaNfXkfW8lUYDF2GmG72/plBQ+OlZX83bR8vbwhGARaqKh
-	fUiFOOLl+vedKe62GqD2/S0arFLLa+dRKy8CQW5Diqpv+T6VqByoMfewmB6GnuQL5UbBD0Avqt3
-	rW6HJwH2u0f6eeZblyxSmhGl7RCXBwqdzpJCGGYE+oo3WvyW98B4amXFZEKL
-X-Received: by 2002:a05:6402:2810:b0:6b6:e6a9:bf45 with SMTP id 4fb4d7f45d1cf-6c168d61b23mr1399183a12.5.1796980018839;
-        Fri, 11 Dec 2026 01:06:58 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796980025; x=1797584825;
+        h=cc:to:subject:date:from:references:in-reply-to:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9HZ8ecpnKUxOQ5hVtbxhklYu3aXhqqb9GRQpcOCe7Cs=;
+        b=XducHnu31IlD93ASzeJoq8FPx30RUGafVs0h4mjkXuL2cTLhXP2x2nCU0EIhP4Kggi
+         BoVzYGEIEHQTnoPgUIb56OXZAkNkA1LzZu6kTh3sA9xxjJvaatvWuD7e+JdytaaEERMS
+         sUO612N6BUKqYIDQSi4jldDi5uiEeNC9QWi/te16aJ1Gp5HgqZejbiUOXWMk5qBCW0GW
+         g6LkjjEUbZg5nMYlJFhXW5sgBGFuU75O7TWLEF8P0Q7XdHyIEAV3AgAyxyswQLhm98Ur
+         0tSBogj5l+gNiEnI3it3Bt90ybP4Mrwk0LfIz2JdTScyYqX+f+Dh8AXLcIN7Cef9R3LJ
+         BMYQ==
+X-Forwarded-Encrypted: i=1; AL+hErECWQ5QC8MTtR4yiqCNv0hH7nyGkIJFbrg1fSN7mp0tQTnLHS8svzAglJnvlGhylWvznD64/X9xGlYtWG+F@vger.kernel.org
+X-Gm-Message-State: AB4q+uE/aEEZbT0nhzAhGt1oVuJohSEUE/F+GfMBt9Qm7jCE9158AGOa
+	KKN2rxpF05DEwt52dWVOYu55Jo+1heTWX0McP17JyYfC+2P/hhbxVsGq
+X-Gm-Gg: AZFdTZcuHhd/n1Fo26qMUNtfRuNc41oW20vX4nOxVDKT7gi2yW1H8mO2S3Qw0JNxKmG
+	pNvT4Xn1ZokqUQkOSgkkh93Wl+ufaE3hb9aF3TKBVeB8+QS6llZgC3IE9eZx4LbyuknPOGcng4j
+	B0rdmquEG/VFs8xaExvl85ypYjNiULxatAqnx2KPIO7iNx9PObi6Cfw8V6HAFLxVchJ8HuZsTma
+	F6kKaGwQW0ltOtw++E2TUbM8oPAjxz4w5pFVP3F82LDKIYowP6M2B5wwjIuvbNw4abP0UnI30zq
+	Gf0G0s5eChHuODBuKx6G7nxObVIOIEU/HQV7ljamZEGBonm/augIr5bOdoAB526h3MpmbaKOsvr
+	kmzRxs899e9WOpRCKIG+dINHAXFk5wD+4u9qFJbIWtZ9I9EdldvXcjt/G8HnmJCaVZmKBP/m4Oa
+	xqU782s8ZIiit9RHV9gBYaU4lPXr3/K5ZSLYEerUdGcJ3Qn1eft/54i1+FQ7w2PSzYFw+/BVqN7
+	iBCkpao/eKVDSYCMqAAzjlZioenmXaD6G4vxs1ttkkEMN4hV2Vu9XHqv2KkWEcpHfRT6SJUCbCB
+	8fVGuEq4kbCbFHT4ByeNYwyLf4o++DbTRrOZEaLGEefpboXz1KatCftcMQxd
+X-Received: by 2002:a17:907:9487:b0:c46:8063:220c with SMTP id a640c23a62f3a-c55d11317e1mr138667866b.11.1796980025245;
+        Fri, 11 Dec 2026 01:07:05 -0800 (PST)
 Received: from [127.0.0.1] ([188.0.140.52])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c160a3c9f8sm521199a12.28.2026.12.11.01.06.57
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d094f9bcsm58842966b.13.2026.12.11.01.07.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 01:06:58 -0800 (PST)
-Message-ID: <cover.1796979655.git.vladislav.poplavskiy2004@gmail.com>
+        Fri, 11 Dec 2026 01:07:04 -0800 (PST)
+Message-ID: <58ccc345f46ca77b3fb875dcc3e83833b9cf63b0.1796979655.git.vladislav.poplavskiy2004@gmail.com>
+In-Reply-To: <cover.1796979655.git.vladislav.poplavskiy2004@gmail.com>
+References: <cover.1796979655.git.vladislav.poplavskiy2004@gmail.com>
 From: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
-Date: Fri, 11 Dec 2026 09:00:55 +0000
-Subject: [PATCH 0/4] usb: typec: qcom-pmic-typec: fix Hard Reset recovery, support wakeup
+Date: Fri, 11 Dec 2026 09:00:45 +0000
+Subject: [PATCH 1/4] usb: typec: qcom-pmic-typec: keep the sink attached
+ across a Hard Reset
 To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: Neil Armstrong <neil.armstrong@linaro.org>, linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -90,59 +94,48 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 
-On a Xiaomi Pad 6 (SM8250, PM8150B), when a USB PD source's first
-Source_Capabilities are missed, the contract is never made: the port
-stays at 5V until the cable is replugged. Three bugs in the recovery
-path cause that. A fourth change keeps a charger plugged in during
-suspend from going unnoticed.
+A source answers a Hard Reset by taking VBUS down to vSafe0V and back
+while staying attached. The Type-C block leaves the attached sink state
+when VBUS goes away, so TCPM sees CC open in SNK_HARD_RESET_WAIT_VBUS,
+moves to SNK_UNATTACHED and starts over with a cleared Hard Reset
+counter. With a source that ignores the sink's messages after the reset
+this never ends: VBUS cycles every 1.5 seconds.
 
-1/4 The Type-C block leaves the sink state when VBUS drops, so to TCPM a
-    Hard Reset looks like a detach, and it clears its Hard Reset counter.
-    Set EXIT_SNK_BASED_ON_CC. This patch comes first, because with 2/4
-    alone a source that answers the Hard Reset makes the port loop
-    forever (seen: 47 VBUS cycles in about 70 s).
-2/4 Hard Reset is sent with the Cable Reset frame type, so the source
-    ignores it.
-3/4 After such a Hard Reset the PD PHY receives nothing until it is
-    reset. Reset it whenever TCPM enables RX, as the downstream driver
-    does on every attach.
-4/4 spmi-pmic-arb masks and clears non-wakeup interrupts across suspend,
-    so an attach or detach during suspend is lost. Make the port wakeup
-    capable (off by default), and resync CC and VBUS on resume.
+Set EXIT_SNK_BASED_ON_CC, so the block leaves the sink state on a CC
+detach only. The downstream driver sets it for the duration of a Hard
+Reset. TCPM tracks VBUS itself through the vbus-change interrupt and
+already handles VBUS loss in the other sink states, and an unplug still
+opens CC first.
 
-Main reproducer: port wakeup disabled, charger plugged in during s2idle,
-resume with the power key. With 4/4 only (that build also carried
-Neil's v3, which does not touch this path), TCPM sees the attach. The
-adapter stays silent, two "Hard Resets" go out, the adapter never cycles
-VBUS, and the port stays at 5V. With 1-4, the first Hard Reset cycles
-VBUS and the port is at 9V 1.65 s after resume. With wakeup enabled, the
-plug wakes the system and gets 9V right away.
+Seen on a Xiaomi Pad 6 (PM8150B) with an Apple 30W USB-C adapter, once
+Hard Reset is actually sent as such.
 
-The series is independent of Neil's "qcom-pmic-typec fixes" v3, which
-handles the charger-attached-at-boot case by detaching on probe. It
-applies on its own and was also tested together with it.
+Fixes: a4422ff22142 ("usb: typec: qcom: Add Qualcomm PMIC Type-C driver")
+Signed-off-by: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
+---
+ drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-Based on next-20261210. Tested on a 7.3.8 based kernel (with and without
-Neil's v3) on a Xiaomi Pad 6, with an Apple 30W adapter (fixed PDOs
-5/9/15/20V), both directly and through a USB-C hub with PD pass-through:
-- boot with the adapter attached;
-- replug while awake;
-- hub attach and detach;
-- plug during suspend, with wakeup enabled and with it disabled.
-
-Not tested: the source role, and PD sources other than these two. A
-source-initiated Hard Reset (the adapter timing out on a late Request)
-happened once during testing and recovered to 9V.
-
-Vladislav Poplavskiy (4):
-  usb: typec: qcom-pmic-typec: keep the sink attached across a Hard
-    Reset
-  usb: typec: qcom-pmic-typec: pdphy: send Hard Reset as Hard Reset
-  usb: typec: qcom-pmic-typec: pdphy: reset the PHY when enabling RX
-  usb: typec: qcom-pmic-typec: support wakeup on attach and detach
-
- drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c | 34 ++++++++++++++++++
- drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.h |  1 +
- .../typec/tcpm/qcom/qcom_pmic_typec_pdphy.c   | 18 ++++++++--
- .../typec/tcpm/qcom/qcom_pmic_typec_port.c    | 36 +++++++++++++++++--
- 4 files changed, 84 insertions(+), 5 deletions(-)
+diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
+index d433fc3..97eb452 100644
+--- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
++++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
+@@ -670,8 +670,14 @@ static int qcom_pmic_typec_port_start(struct pmic_typec *tcpm,
+ 	if (ret)
+ 		goto done;
+ 
+-	/* Set CC threshold to 1.6 Volts | tPDdebounce = 10-20ms */
+-	mask = SEL_SRC_UPPER_REF | USE_TPD_FOR_EXITING_ATTACHSRC;
++	/*
++	 * Set CC threshold to 1.6 Volts | tPDdebounce = 10-20ms.
++	 * Leave the attached sink state on CC detach only: a source drops
++	 * VBUS to vSafe0V during a Hard Reset without detaching, and TCPM
++	 * tracks VBUS through the vbus-change interrupt.
++	 */
++	mask = SEL_SRC_UPPER_REF | USE_TPD_FOR_EXITING_ATTACHSRC |
++	       EXIT_SNK_BASED_ON_CC;
+ 	ret = regmap_update_bits(pmic_typec_port->regmap,
+ 				 pmic_typec_port->base + TYPEC_EXIT_STATE_CFG_REG,
+ 				 mask, mask);
+-- 
+2.56.1
