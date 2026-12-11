@@ -1,117 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796975027;
-	b=OsSK55syQ9Y/JrT4TilVYNWWu921q5k4ChBAJOEg9rsTQTFWU7YgyLO4TgrmHzLzjWHO
-	 Vnd7YFuQ1IZWYhJDO3Fqn/uoEMXydviIbUVxc2gyJxVfPo/suIwCpyzy6GFdf7HgvOq2z
-	 mWU5vEQmkXlc4jlFif2T6axACzCsynPeHbN8MDxCAi01nQ6sbigxSH/SQ1GaTre2tVR4K
-	 ni0DWIxsDngWido/SX29xOFkILU8z4Y5kRRKfkq7qJjScBpVI8WGx7lVkJy7JBDzMoTMe
-	 e/I9vnzv6UuPGPkgVELk93sg5oe3iCEOcB2G3uLoc2fLFj4J1ZzpiIxboYFu9EACaoQ==
+	t=1796975337;
+	b=PI4jgRoI0ifl46P0r7GwJVgbzRg7Axbkm5OC+qnOsSSfs5ziw1ffcBUUAa+7hQSVoCXG
+	 WSmXZyJnaoPMb+Za+TiLz1HLAIVFK8FPkeEtQNwmoYYbsXZHjBU2XuBm6SeJJKVb9FetN
+	 neIi8IB4idxsEBgoMZLz3YIE8158kPQt9OC3XeqiGf0OQcc2WWUl9pdR4riHTxIyC97IO
+	 /0EwBgLU+ayLyF0+phPK1EkiCvlmtPLxo+MVIO9A4ZSWTCreAAnkBsWQaW1AXXduA1Ob2
+	 Z+Kn/1i7zdQ9gWihYGQUDZq8i6gZNWXp3hVFHgICpQYRO9iAhSj3RkYRmJvggNkZZlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796975027;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=VkWf/THr7LfyF/uKy3znL+nitTbq17o0DFE8qdV3+wo=;
-	b=DN37ckLWa4XhoBbD0mF6tVgNqcV4qDkWMFqhdlCTFjnjyxVrOvStt5KqgudRZhVf7XFW
-	 rWh+3kXNIw4tZ+WthojncImIFwyjOgGSxqkXJSYDvT7ClfAVFjgO8g/vev1DgNY6n/0Pn
-	 nPn3SveyqwE3tIg+yrBRQDWlwZQzeBGO+GjFaQLSEq7Szkvg1cohybiylrIyKwbMTqgEZ
-	 sdJJXEABRhAigPqPS0ZYuBTH9P+c6+sFJ0sr4v0A+PWVXLfzUMRWrdEnDRWnZqeIfDNlz
-	 SmmqZPUeAqAj4hra6W0uu0N5a5LFhf9gHXXbMdaxept+jUkmn0hDhXMCxui13XmWL2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796975337;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
+	 X-QQ-RECHKSPAM;
+	bh=EKnrzQnfwL3rU+MGJ1D5ELvL5nPHmO2np8JZXN5vGnM=;
+	b=lpjoavOYCeeBK9k6xVtj5JbYTn2JbQ3x6mB0tvuOxHvKtTjccvsX86LXbOi3c5yTVK4Z
+	 PikWkxGIKky8IlHdYmwjGP8RztfZLrVONb9ge4A7gfhz7Jyb3bC84KDeLZXD9z/3DgO//
+	 NSHfuKFxZxnBqm/gzCPq2LWt+FVn4G+wjFqArb9OCvKCfDBV3xykMdQOoqjdT8rSJBSLH
+	 XhUriDbvPxlA4447aY/C5xPEZ9QK1l75hPAOGoIOIE9/P9SBoYfyXD9YuQ/A9VWOo2ZBm
+	 ODCnWjXVsdTEnb4eCT4tRH5fW+Jes8X/noqG9UapIVF8gC5tUkL4E7GdnCiw5SlegtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TJ4wWmum;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aUjQScQS;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=radxa.com;
+	spf=pass smtp.mailfrom=radxa.com;
+	arc=none smtp.remote-ip=54.204.34.130
+Received: from smtpbguseast2.qq.com (smtpbguseast2.qq.com [54.204.34.130])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63C21606A325
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 07:43:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63C21606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TJ4wWmum;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aUjQScQS
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB4u2nM2870090
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 07:43:45 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=VkWf/THr7LfyF/uKy3znL+nitTbq17o0DFE
-	8qdV3+wo=; b=TJ4wWmumLUXVUoILGj0a27sPtbbKrTBLkTxwNKrBK7T1UkvmtIu
-	6pMC8CXmZWyfqj/Wt1Fsq7amV7l7R/f4Zy9BTfHpDJf/8TQZKA7Rxqfxfaf+RlRF
-	poz39HwGP/kzc9H/p8AhZhFUZ1o4bQ46gpZY1SnlPNqaeHcnq3othbYhLtL+tZYw
-	h1cSe3KHbGv2XFGuMl2lGEezpz+bBRaUDXkaKpDaxFXSc1lmooh0BvGEyDslBlIj
-	oAoemss2fqk+uXXNui3gx3Z3SkZra3sIVlUrEQXyuqSRf/aqbNsboFAJK2IkxFc8
-	AxZpuqLu/K2plQ5cdbdnIvnF3R0PlqrYw+A==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg5xb9gqc-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 07:43:45 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b456fee3b2so526951a91.1
-        for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 23:43:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796975025; x=1797579825; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VkWf/THr7LfyF/uKy3znL+nitTbq17o0DFE8qdV3+wo=;
-        b=aUjQScQSVGS8tvHbrUyBrzLOXpJ2H3ut8sudA39Wn8OP+bFEWeGWxruDfWJ0f81mYo
-         TuTLgCkUfN/h+18ebGqAHi0X5wN+viyK7WKc2MEYTTx+9ioChb4tGsNPMe/V9D4JAfRS
-         CTT0obmiX9qsMamoMGLyOyBbaWF3ki3nZ3dklYpJaLZf+TLr7Tu6BVp4Id33yP8USIqv
-         7VvFrrpDwOJv97hajwRTm2W/UVsr8hlOaEPHG4GQnYS2BXvn7Pj3j8I5j6ezLDFsleoF
-         uIMMJvJhwsE9Ip/fHVbvnMwUhSYOUyWD7FUztnTgol+QyJ/cfXuU8EOLEYsXW/uDadgk
-         BC5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796975025; x=1797579825;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VkWf/THr7LfyF/uKy3znL+nitTbq17o0DFE8qdV3+wo=;
-        b=fI5R0C4Oiw6t/Et3LX820ouNoCGRFu0/FN7gZapGUhlLsEXPlWuQ4KL+SPADgz3xbx
-         4BDZPhvWMgL9NtGyM1rf9Rs39cx/n50LvH6UKfLRoTl7qfFJAdzybP7R7kpvp57JPHzF
-         3kGe/nc472G1slcuzZ6knRHIhL3BNdtVQohvPY98z0EKIKS5mkKo+Mb7VvHtavmhkHt/
-         0NCqC/3fCg8nSUXNygXUuJvXk1f6X1J0PzgmVD9aYuKud2gGcBQcony1UXcDkzBYFly6
-         XXOrMO3Qyp8ioOu4Qy4cwu12pEofMSGdh3ZjA51geKgBJ3cUi+N6WwEqpTH9iH9WQgbT
-         u73A==
-X-Forwarded-Encrypted: i=1; AL+hErEi1kKumjWkm18cpuhU526VU26AHGBzCuCxfEaet5hEU+CU9Vt47dReia6mulmEMevyGEyKIqdWm0WBWGyc@vger.kernel.org
-X-Gm-Message-State: AB4q+uEGiztxX48l6JGcUa7i2QtwqD/tcQ6vCUNMmxm9tmRhmDPYExMl
-	heho9EYEbG5rR86ShLdmWbnerL+nO/k9SO1e5Nm7b3bnu6buOyZPr27H4dkbpXg/nryesBZIkBr
-	+mCTL8VMJI/F8tLKSP5hZGIuSvP+K/LC07jY2QX8BNArv4sGk5aGWzKPcmOIYoVSVkAkA
-X-Gm-Gg: AZFdTZd1k7KagD8cOR4GqfdQxUiw4iWjWWqc4yT9tMIJGUBse/ZYARanEwGrb1Qdt6B
-	7d7NEdLmkHuNdJRvrr/6mjUTJiFbCgjN0b9ckvK86kW/uWeE4EHLDreq6WHBfh5BYn1YMwyR0Ax
-	h8iT1CR+TzAB1caM3YIPY53k7QKMmddktVfWJBt49gJGEd1y4Qq5vVJ05lcscdCTp3wZ+pm9p72
-	x5xPMeSvRyqJnKwrOxtBrlRsrHv853nWeZ/jHl0ju3Nnh47qK0mbfXGl2PM0f/JK4L1X2zI5tq/
-	0oFQ6fMWf+XDoW8iJ9ubc3c8ZsSTeo+T/P10BubZw69yUHOsaXCZ0VCdIeifDbVSWrbM5qz+IY3
-	WnChr5ll8pmw1/Rbvm6h+/wBmeKRoKKmtnItaNtWQSzQRIuYLOFrsUMPmIFDhXk+POSxf53edsy
-	g2UnBtV4TjpE7KCSQNG+T5Gib+3xfWqOSOxLWQq4K6QjM=
-X-Received: by 2002:a17:90b:4b8d:b0:3b5:cf2c:be2 with SMTP id 98e67ed59e1d1-3b8ba8041a7mr1524916a91.28.1796975024787;
-        Thu, 10 Dec 2026 23:43:44 -0800 (PST)
-X-Received: by 2002:a17:90b:4b8d:b0:3b5:cf2c:be2 with SMTP id 98e67ed59e1d1-3b8ba8041a7mr1524893a91.28.1796975024300;
-        Thu, 10 Dec 2026 23:43:44 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf500fccsm2127133a91.12.2026.12.10.23.43.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 23:43:44 -0800 (PST)
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Bjorn Andersson <andersson@kernel.org>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Subject: [PATCH RFC] arm64: dts: qcom: nord-rrd: Add lite variant for "AD" SKUs
-Date: Fri, 11 Dec 2026 15:43:34 +0800
-Message-ID: <20261211074334.988348-1-shengchao.guo@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 523E1606A31A;
+	Fri, 11 Dec 2026 07:48:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 523E1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
+X-QQ-mid: zesmtpip3t1796975316td319da0e
+X-QQ-Originating-IP: NOQTo270C951AW5GNuPruVkCG7n0YbEdq7I+lFLU7T4=
+Received: from [192.168.30.32] ( [localhost])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Fri, 11 Dec 2026 15:48:27 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 1881764864740047276
+EX-QQ-RecipientCnt: 20
+From: Xilin Wu <sophon@radxa.com>
+Subject: [PATCH v3 0/5] media: iris: HFI gen2 features and fixes for VA-API
+Date: Fri, 11 Dec 2026 15:48:22 +0800
+Message-Id: <20261211-iris-va-fixes-v3-0-41b1b1b554d4@radxa.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -121,158 +54,154 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: Rau7o_CkDa3D1BJwq29NUFhx0ChNQBub
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAzMCBTYWx0ZWRfXxdR0jDajPDBm
- R20+Wd1WsD/w3HQpmAdGJV33PVH1MNkA7HVJ/kmV/NMflyJBFgr0BDjqA0MCinhxVjp2y5PKx5P
- hPynCqtx1y+qQnOAY4Rkv6kErGm0BDcBzsotmXNNBA6npiqgQ6Z3UYkT5aSdoqWBJ+oA5C2J5dm
- Q0MJYxMutnXYQJzBOUv04hp56l/whqLtyLzcucmoQwdBmx59ipz9cBZoOHu2BGdEUdek45BtPVE
- XJ8XKCJZ4McVvdf/1+QWnnyNKtlIA8oToofyxv5exhdZ8Z2N0RjUxVGGvCp512b375zqfShgEsi
- y1MwzrkFmqBUpHuPeyhteyvFc3ne7+uQGXXhhNw+h596NPT/rXQrhcZfKrvA3UcNSnbSvjb9bQX
- Uw/sghQ4/jtxx2gF2cRNZLTNHWSl3FYupdLmepnoAbdfi4k6vkCFhq39c7AaOIJCLqxCWVq/zSR
- VAbcMCpRy3x+D83fSUA==
-X-Proofpoint-GUID: Rau7o_CkDa3D1BJwq29NUFhx0ChNQBub
-X-Authority-Analysis: v=2.4 cv=LLPz05W9 c=1 sm=1 tr=0 ts=6b1ba9b1 cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=q3QdCvBA9fhNntr7U0IA:9 a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAzMCBTYWx0ZWRfX1JqH1DZkWpRI
- hdezBb2sljd6OSDJAMuNG5wjP3RmDZA50yTH96Bnxjwcqu+Bbx118NFN6PlXMKKSlINANPVZs0U
- wioitoyOEWC9RpsdsuBlrhNCnLRpZyU=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_02,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 lowpriorityscore=0 adultscore=0 malwarescore=0 suspectscore=0
- priorityscore=1501 phishscore=0 impostorscore=0 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110030
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNQQ6CMBBFr0K6tqadYqmuvIdxUcogYyKYFhsM4
+ e62uNCYuHyZ/97MLKAnDOxQzMxjpEBDn0BtCuY621+QU5OYgQAtBew5eQo8Wt7ShIEbaVAIXVk
+ LhiXn7nE9JOV0fnN41Fd0Y47kRUdhHPxzfRhl3v1rR8kFL0sLlVFtZaA+ettMduuGG8vtCB9bQ
+ vVrQ7KV2aHRSjuA5tteluUF1uB8dPoAAAA=
+X-Change-ID: 20261029-iris-va-fixes-818e0067aa28
+To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+ dragon@radxa.com, Chris Obbard <chris.obbard@oss.qualcomm.com>, 
+ Deepak Sikri <sikrid@qti.qualcomm.com>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ Loic Minier <loic.minier@oss.qualcomm.com>, 
+ Jason Pettit <jason.pettit@oss.qualcomm.com>, Xilin Wu <sophon@radxa.com>, 
+ Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Vishnu Reddy <busanna.reddy@oss.qualcomm.com>, sakimidare <ssmzhn@163.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4448; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=rPQEfigdy/9JH3SA78tHj+/mfYCAkXZsbTHsKp4PVsc=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNnSq848ij9abqs2hVddKvPBoe8HtD5m7vXb2uO1Qzx56
+ ap8iZfbO0pZGMS4GGTFFFkU4hnmslfmXnsqVqoHM4eVCWQIAxenAExEdj4jwzebyHTl7Z08L4zO
+ vsrwLPvyzVYvKcX3E9uv8/Y/T1+Q+sbwV8aX5+ny1n+LMxsFxJTXbWG59Tz/YI9S+qbZplHr1eS
+ j+AE=
+X-Developer-Key: i=sophon@radxa.com; a=openpgp;
+ fpr=205F009D07796DD6E516752E32C31567AD9E324E
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: ONeCszOCk2GVEGVHrtwcbLjtMBryB8Q20v5GRpuhNG5k6LqxiLneqhKV
+	xnWRBqS9x51xYGp9IDaJ7HvrZ19Kk27zgXKoV1CDdANNICHyfv4KQ7Ln+biT/gar3Iv2YRb
+	HZBVtssARE0dt1HCdFjHDeBbpnGFkOwzFcA+g5KCN4Fdm87GFFLpyEprXQeFQO6wwL77325
+	H48CMsuQIYYLfZOsh/gYguWLMBUnXWrqfP0AKxOa3qHpLE7g/M90XhF7ATPV+Y5IIwXvUkK
+	0OosdGTUMsIL50wYFZ7Iu8Yi9ddlma1Gj5I2hyFAQ3UKKoMsvpIh4lDYlO8s1DE5M3RODhc
+	I5HXsjZslYchCtH+csQkHa//9jrCVmQXzZnnOBkKMXM+EPX8tIC3yqAb3owDNwN8vE2ArI/
+	nGhVMHgOTToR/kk8F9h0FMXebsJHqn/4+VAqvY1mdJOyrF0xvX7LZMeBMYCAxlm//PpiAIN
+	ENgbWwJ0wIMpiwSxQWPqwN5ZG7tDC5uhNVyhgqiOzd/xksqdzlNVxxaW8PEQ1W0wx6EFgHD
+	S8QsunIgnWog+VGPew9LtVSKK9eDtrDaFikFadbLhguDMyf2OLCkkt+EnGrxMgmJ2KkVDaf
+	Rmre9UQJ6KLOGusRHzSstKy7LvCaZemUzNlhlbMG0uG4GFSxqsaycX0UL6YYpSk9YpoRnkX
+	jfNiuqOUKV4szE7KOxeOUO5i6RVmACPd2PN/dYMV2xFO/KGjf/brLRn+fctGKyalIMzll9B
+	W204PzbBhHBrPyXjGB7P17nRcenUNINAXygD2Fc5g6XD43X6wFK9vAB2+Yk9fD7X4aqow8p
+	9/7rkoOd9mtW2FpW2NWNgzrgQcve3z4ZP4aR+ihAjuy4eqlJU/+fjGGQuBkawatanUbcZOB
+	esSXRN8whrIqKxIsCUEJoMaiIADNspGweKBMkJsOSGwrFStYjyaCnDWVSX9FWvRfnmepgoU
+	Q1OWQp988iUf6XPrkMgOC02tuWkxNd3yojjPo7UimOBohbIhirlzjEht6Ger5dBfdvJoNU9
+	Xwq6H66c8I5JULEtKgi7nZPtW5xGVZfYD/uG2Jt5kNcTGCausN
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+X-QQ-RECHKSPAM: 0
 
-Nord lite SKUs, with code "AD" such as QAM8797P-AD and IQ10800MD-AD,
-have NSP2/3 fused off. Booting them with the full feature DTB results
-in crashes when the kernel tries to bring up the fused-off remoteprocs
-and the NSP2/3 CoreSight nodes.
+This series adds features and fixes to Iris HFI gen2 to support
+qcom-va-driver [1], a userspace VA-API backend for the V4L2 stateful codec
+interface.
 
-The "AD" suffix is shared by part numbers across product lines, and
-these parts form the Lite tier of the Nord family. Name the files
-"lite" after the tier, so that they describe the hardware configuration
-rather than an ordering code.
+It enables decode-order output and larger CAPTURE buffer pools for VA-API
+clients, and exposes encoder deblocking controls. It also fixes
+error-buffer timestamps and handling of non-display AV1 and VP9 pictures,
+which affect both VA-API and direct V4L2 clients.
 
-Add nord-lite.dtsi, which deletes the nodes describing the fused-off
-hardware: the CDSP2/3 remoteprocs and their SMP2P nodes, the NSP2/3
-TPDA, funnel and static TPDM nodes, and the TNOC input ports connected
-to them. Add nord-lite-rrd.dts, which includes nord-rrd.dts and
-nord-lite.dtsi, and a nord-lite-el2 overlay carrying only the EL2 SMMU
-mappings for the remoteprocs present on lite SKUs.
+[1] https://github.com/radxa-pkg/qcom-va-driver
 
-Build lite DTB targets for RRD board only for now, since RRD is the
-only board seen with lite parts so far.
+Fluster results on SC8280XP (Radxa Dragon Q8B) with the HFI gen2
+firmware (video-firmware.2.4.2) and the GStreamer 1.28.9 V4L2 decoders,
+on a v7.3.6 based tree carrying this series, with and without patch 5:
 
-Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+  Test suite        Decoder               without 5/5  with 5/5
+  VP9-TEST-VECTORS  GStreamer-VP9-V4L2        201/305   232/305
+  JVT-AVC_V1        GStreamer-H.264-V4L2       77/135    77/135
+  JCT-VC-HEVC_V1    GStreamer-H.265-V4L2      141/147   142/147
+
+Patch 5 fixes these 30 VP9 vectors, with no regressions:
+
+  vp90-2-02-size-lf-1920x1080
+  vp90-2-07-frame_parallel
+  vp90-2-08-tile_1x2, vp90-2-08-tile_1x2_frame_parallel
+  vp90-2-08-tile_1x4, vp90-2-08-tile_1x4_frame_parallel
+  vp90-2-09-aq2, vp90-2-09-lf_deltas
+  vp90-2-10-show-existing-frame, vp90-2-10-show-existing-frame2
+  vp90-2-11-size-351x287, vp90-2-11-size-351x288, vp90-2-11-size-352x287
+  vp90-2-14-resize-10frames-fp-tiles-* (all 14)
+  vp90-2-15-segkey_adpq
+  vp90-2-20-big_superframe-01, vp90-2-20-big_superframe-02
+
+The HEVC difference is PS_B_VIDYO_3 timing out once in the run without
+patch 5; it is not related to this change. AV1 was not tested, as the
+SC8280XP VPU does not decode AV1.
+
+Signed-off-by: Xilin Wu <sophon@radxa.com>
 ---
-Dependencies:
-- [PATCH v3] arm64: dts: qcom: nord: Add EL2 overlay for remoteproc SMMU mappings
-  https://lore.kernel.org/all/20261210-nord_soccp_el2_dt_change-v3-1-bb20e0b5dc62@oss.qualcomm.com/
-- [PATCH v7 0/2] arm64: dts: qcom: nord: add CoreSight debug nodes
-  https://lore.kernel.org/all/20261211041204.948381-1-shengchao.guo@oss.qualcomm.com/
+Changes in v3:
+- Patch 1: set HFI_PROP_DECODE_ORDER_OUTPUT through the .set callback of
+  the cap instead of adding it to the input config params, which are
+  also used as the subscription list (Vikash)
+- Patch 1: add the controls to all HFI gen2 decoder cap tables, not only
+  SM8550 (Vikash). Only tested with the SM8550 caps (SC8280XP with HFI
+  gen2 firmware); Milos and gen2 AR50LT are untested. Dropped the
+  Tested-by, as the implementation changed
+- Collect tags
+- Link to v2: https://patch.msgid.link/20261127-iris-va-fixes-v2-0-385e8636c22d@radxa.com
 
- arch/arm64/boot/dts/qcom/Makefile           |  5 ++++
- arch/arm64/boot/dts/qcom/nord-lite-el2.dtso | 19 +++++++++++++++
- arch/arm64/boot/dts/qcom/nord-lite-rrd.dts  |  7 ++++++
- arch/arm64/boot/dts/qcom/nord-lite.dtsi     | 27 +++++++++++++++++++++
- 4 files changed, 58 insertions(+)
- create mode 100644 arch/arm64/boot/dts/qcom/nord-lite-el2.dtso
- create mode 100644 arch/arm64/boot/dts/qcom/nord-lite-rrd.dts
- create mode 100644 arch/arm64/boot/dts/qcom/nord-lite.dtsi
+Changes in v2:
+- Patch 1: move the new caps entries and switch cases to the end, to
+  match the enum order (Vishnu)
+- Patch 1: describe the controls as feature parity with Venus
+  (Nicolas)
+- Patch 2: add OUTPUT_BUF_HOST_MAX_COUNT to the HFI gen2 decoder caps
+  and size the CAPTURE queue from it, instead of checking the
+  firmware data (Nicolas). Dropped the Tested-by, as the
+  implementation changed
+- Collect tags
+- Rebase on next-20261126
+- Link to v1: https://patch.msgid.link/20261029-iris-va-fixes-v1-0-44a2783f782b@radxa.com
 
-diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-index 065c50d46501..8224067375ed 100644
---- a/arch/arm64/boot/dts/qcom/Makefile
-+++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -207,6 +207,11 @@ dtb-$(CONFIG_ARCH_QCOM)	+= msm8998-sony-xperia-yoshino-lilac.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= msm8998-sony-xperia-yoshino-maple.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= msm8998-sony-xperia-yoshino-poplar.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= msm8998-xiaomi-sagit.dtb
-+dtb-$(CONFIG_ARCH_QCOM)	+= nord-lite-rrd.dtb
-+
-+nord-lite-rrd-el2-dtbs	:= nord-lite-rrd.dtb nord-lite-el2.dtbo
-+dtb-$(CONFIG_ARCH_QCOM)	+= nord-lite-rrd-el2.dtb
-+
- dtb-$(CONFIG_ARCH_QCOM)	+= nord-ride.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= nord-ride-embedded.dtb
- 
-diff --git a/arch/arm64/boot/dts/qcom/nord-lite-el2.dtso b/arch/arm64/boot/dts/qcom/nord-lite-el2.dtso
-new file mode 100644
-index 000000000000..e3bd9bb5c097
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/nord-lite-el2.dtso
-@@ -0,0 +1,19 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+
-+/dts-v1/;
-+/plugin/;
-+
-+&remoteproc_adsp {
-+	iommus = <&apps_smmu_0 0x09e0 0x0>;
-+};
-+
-+&remoteproc_cdsp0 {
-+	iommus = <&apps_smmu_2 0x0360 0x0>;
-+};
-+
-+&remoteproc_cdsp1 {
-+	iommus = <&apps_smmu_2 0x0760 0x0>;
-+};
-diff --git a/arch/arm64/boot/dts/qcom/nord-lite-rrd.dts b/arch/arm64/boot/dts/qcom/nord-lite-rrd.dts
-new file mode 100644
-index 000000000000..be1048f90379
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/nord-lite-rrd.dts
-@@ -0,0 +1,7 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+
-+#include "nord-rrd.dts"
-+#include "nord-lite.dtsi"
-diff --git a/arch/arm64/boot/dts/qcom/nord-lite.dtsi b/arch/arm64/boot/dts/qcom/nord-lite.dtsi
-new file mode 100644
-index 000000000000..72988aad5fb9
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/nord-lite.dtsi
-@@ -0,0 +1,27 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+
-+/ {
-+	/delete-node/ smp2p-cdsp2;
-+	/delete-node/ smp2p-cdsp3;
-+	/delete-node/ tpdm-nsp2-cdsp-llm;
-+	/delete-node/ tpdm-nsp2-cdsp-llm2;
-+	/delete-node/ tpdm-nsp3-cdsp-llm;
-+	/delete-node/ tpdm-nsp3-cdsp-llm2;
-+};
-+
-+&tn_ag {
-+	in-ports {
-+		/delete-node/ port@3e;
-+		/delete-node/ port@3f;
-+	};
-+};
-+
-+/delete-node/ &nsp2_funnel;
-+/delete-node/ &nsp2_tpda;
-+/delete-node/ &nsp3_funnel;
-+/delete-node/ &nsp3_tpda;
-+/delete-node/ &remoteproc_cdsp2;
-+/delete-node/ &remoteproc_cdsp3;
--- 
-2.43.0
+To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
+To: Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>
+To: Abhinav Kumar <abhinav.kumar@linux.dev>
+To: Bryan O'Donoghue <bod@kernel.org>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+To: Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+
+---
+Xilin Wu (5):
+      media: iris: support decode-order output on HFI gen2
+      media: iris: allow larger capture buffer pools on HFI gen2
+      media: iris: Add deblocking filter controls for HFI gen2
+      media: iris: Preserve timestamps on error buffers
+      media: iris: Recycle decoder buffers for non-display pictures
+
+ drivers/media/platform/qcom/iris/iris_buffer.c     |   3 +-
+ drivers/media/platform/qcom/iris/iris_ctrls.c      |  93 ++++++++++
+ drivers/media/platform/qcom/iris/iris_ctrls.h      |   1 +
+ drivers/media/platform/qcom/iris/iris_hfi_gen2.c   | 197 +++++++++++++++++++++
+ drivers/media/platform/qcom/iris/iris_hfi_gen2.h   |   2 +
+ .../platform/qcom/iris/iris_hfi_gen2_command.c     |  11 +-
+ .../platform/qcom/iris/iris_hfi_gen2_defines.h     |   9 +
+ .../platform/qcom/iris/iris_hfi_gen2_response.c    |  47 ++++-
+ .../platform/qcom/iris/iris_platform_common.h      |   8 +
+ drivers/media/platform/qcom/iris/iris_vidc.c       |   8 +
+ 10 files changed, 373 insertions(+), 6 deletions(-)
+---
+base-commit: a9c48428cbd8d96b26f92631d0db6f8519c5fcc5
+change-id: 20261029-iris-va-fixes-818e0067aa28
+
+Best regards,
+--  
+Xilin Wu <sophon@radxa.com>
 
