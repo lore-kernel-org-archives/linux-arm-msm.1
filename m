@@ -1,138 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796950926;
-	b=26WD+gkhftOCtMDd5Cgrd5/OFUW72gYgu+M9XWh3ttVbNIpZIjG7U57zTtYZU3fRlBry
-	 o0DLI8aXy8hHifm2DaO4VlcdZHLPxMiArjQP9JEKuWg0UIn16gpXN6tI8bDEiVLe/j1a1
-	 QGnTzNsr6UKl2g8s0FQ83i6CTAOAQ/dfkwNTfzokh3SINYkhN+TbLJG9dGDfVkCX5kd+R
-	 zEg5zpnGSEwrP39ZRI/M3OQNkGxWfluJTnQq6SEGI+GefF3M5QAVNV2G5lU086EG0gUCr
-	 Rx/mX6WzvJmGTze27IUZzFWEqhMn5Ev3Nuj616QiGSaRbqy0Htvhy0jCLXhMLHEnOgQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796950926;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=84gYdTXYr7c/TQKXfchxiWwoKZn2m7o2NDDVivjmnZA=;
-	b=vqUladXNv3mDWMpphIPJnqsN1PydH/b9akapwThXaVDAEelBjmr3H+neJtIUu7S1qtQz
-	 ekRv5GUtz5Vl/99OpQF6eyD73l7qWWZ5WGKBINjGs1VhAw0ruXeuPqrRYqrytg5GVBEre
-	 zMD1pfxBWUfEZockBolbxkNShx1q2a7hvGANAnaYVQsW40TTAx6tuw1M+jmje8DxLUaSr
-	 IYzCQZ6IdJgqHJaooUxf9r1yc7hUvlbWR3sX2As2n4GHeXNiYiKxgubdzPk2+uv8QYOi5
-	 hIL3G9LUI3oVI87/MMCEZMcoa2CU65RaFK62UxZTzVyIAFEvpJgwNZaAwNOSJXSreLg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BG3apc5+;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cjGDKUPW;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796953882;
+	b=EEwdiM8Gnxj5LhyvYzAUyqWVKA9g7ZWg50IfvPuvy1Pj9U5Za0MzzpVmmIPH+0IwvyX+
+	 TwScrPaiLbot70sXOyyvS0vpup808ET/A3mmMrgQisUVw+mxAEnP0cbpqKa45bkpMyq1+
+	 L2nDtoKM9xkN0bcwskz1VWSzUAk/uEBLWi5lDp7NN48yhoWMUDdi+mst287Pq8s9qaYxr
+	 W7W3qqbQAsZP+qMYI32pfwxDG25wxy+opC4AHq6KFwoEfVEmFj3ZM4Yptg2EKzsrZ8TSO
+	 yktONIOnd4XMDPfs56JzQV7PTxQ6/3KRdgvZDyHgDqx4E2yTmSqFNQ7GGpoKNuDLY3Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796953882;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=IYimymd0lCzVk756S1iUYmn9LJxUiouLJo3TLBfcNvg=;
+	b=Pg7jPW7KKNp8Ne0SVHVbbkEKH5B5xDi+u74hLuzSet56kka8b/a7XUIjkeuPNWW0plsr
+	 aeQt+xoweKE11mhYcSsMBvYfCMUiF6C2rx+9NTLgGBrNCapLmRhucrjf0VGNAjeVZuYds
+	 CT7xWVyxGNMA/XWxSRgqP8PGMh5hpVNOvufXqVtIqTYLNfopcF3XUWH94AKC6GiUb/d4Y
+	 1GBx40vWT+opFi5NbX+KelwDDR+Yz6IfCGHe/LNyHIxoRVy6ZvYEuNQlrPl1FcYWqi/LG
+	 8mlQfGkv0ZAL/x32ldTO9Y8ozvvmxPAAl/jvYvwLNYNXdlWSfYnP8lHmsID3zBUQu0Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mzt/fxSs";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83DB9606A33B;
+	Fri, 11 Dec 2026 01:51:22 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzt/fxSs
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796953882;
+	b=FjCJ2OpyVJjrYuqGjrd2CCFYZFoerkgI88fXh1DMizOy8h6yVcgSaqKZvIH7uccaoRDn
+	 N762EcOx9lGCDXVSFlhgEHO0r1r+Yxg4ECoAwevM/eq7E+J/KeLyZSFsIPrS5SUIrERga
+	 Sptcx8NQUQHoHpuop5NWtw2CgoqiNvCMi8IGZduvsn0KxF6MvgYQWtZSA2ixmN72yTC8N
+	 rc5WGLkQsRLqb8bk8zz9GPstkcjWjJiNKLhobHU+tynY1H2ofbs/qruFq5kJ6B5GnZkza
+	 VFi8qqtta6ctZy0xhgz4r/X86TEYxC/WMzwIdR1drs87PxyC0o9liwCmjTU4NFCuHAA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796953882;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=IYimymd0lCzVk756S1iUYmn9LJxUiouLJo3TLBfcNvg=;
+	b=QnVSPab/pJreS03D5Tp+Fx1KmQZqZcpn0TAAt5ThJct8xAvXMdka4nLfANojRb8L/lxd
+	 HxpkfaInOfZpUyEV8hLOQPpY2tNUAyq8srJyMao5nt9J2YuaxDrkvHjH/xXqbdr+BLGIM
+	 YhSWb/171ekpJA22fMXA3RcpEfpZ+eb2QbraLiOOM/Fz2whf/Yt3k7WVUufbStOvakuYP
+	 0oIBTvt5SCFUPwjtRRfFUIO19ZYgrv4EMogP+57oAm+kldP25MJ8XZA66nXKSRL2j+TdJ
+	 5oVRxH3Bzxoo9eRff36KNYOwHQAObqhfSMitrZ54QfKqeqzpmxGZ/dr9cpLCPNmvETQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8896606A325
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 01:02:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8896606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BG3apc5+;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cjGDKUPW
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAIjfBI1282474
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 01:02:05 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=84gYdTXYr7c/TQKXfchxiWwo
-	KZn2m7o2NDDVivjmnZA=; b=BG3apc5+rgU2VWaeKuG0/ZwQ8mm9w3gF6UqY6zoU
-	h1aDytgqPd/Cu9BE6sVIWe2K/XZUhT8/Xr2TpX16qIjvb3lwRFq3H4TyFgnn3xy7
-	aMacs5xK3eNAi4gQya4kUz9seLjffjOgqvhz2m2HOvSmrvP8F8ZUFCf+Fg9ZS02b
-	5a6idtJ6ZMYlWQ5XrI/MfErM1QEou2AFyyHtch+ljXnrF3XOABPPLK5GTNRJf/rk
-	Vyq9DweC677Pz4pwykLLtkCkvu9NMpKf1GAQAmYf+MIfPfHHbbakVJnhUQwohgtV
-	1fffI1RVonzpp7cE7dMEytOVyNjQBnMmVjSmrbRsbOr2VQ==
-Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfw16b1s2-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 01:02:04 +0000 (GMT)
-Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1383723dfddso656939c88.0
-        for <linux-arm-msm@vger.kernel.org>; Thu, 10 Dec 2026 17:02:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796950924; x=1797555724; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=84gYdTXYr7c/TQKXfchxiWwoKZn2m7o2NDDVivjmnZA=;
-        b=cjGDKUPWJQv3Kta6P6DpJd1CiMo9e+5h8i34YyXmyA4mDPeYKFcTJWXqdvBP3NQ2Mr
-         CmZ7I5dHKvphqTlyiAErOZP2A2F3y6djxqEHSawX8Ba0+extkEmARIMjYvFvWh3Pn+Yc
-         RUC/IIsrO1NqOpkPs1Xe0dghzkiC1oFoA1qGt+luabtNK+t8qZv37TnU0DBe8ra0ss0S
-         ot4OkH9gxZIUFaU8B3KS7Dul48zjM2ZBp9xQ1DFu25OFonO7RrnUtZVzy23a3m/PwRVD
-         vpdwtm+SoakynHjF8amlY2eg2VRtoomdMUSqHNBkMSyUDGVjPYPfzyO++a1gTGTPM/jo
-         xeuA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796950924; x=1797555724;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=84gYdTXYr7c/TQKXfchxiWwoKZn2m7o2NDDVivjmnZA=;
-        b=iLt59VIelhkUS53W/K0VgO7/b4jVe5p+EeSu3vZMod7JgU0nBUewDNoGtkcp9O/Ufj
-         ssja4Dm+vh9LXsgcHfx57xxnxMvXGiMMShy5YFFQUd9one63Uzyv6CgXTYdfPIj3Bs4E
-         MuPE8+UILD/9VLEDcL+SPlb3kFNU4UK1DaeTJuF8s3M4P/uO85kfFLTNvcKEdRwlO5bk
-         Z+pnnOskU1m239l7a+A+pAo8KtXhS/b6WzrOQACjgfcfenCU7AO037mwlZoK462SR4He
-         7mAqhlXXoZC2CCTVtYaFu6RAVeNrFRY71Nyxqm7yyadjS3CeJT5AGPE2PShYCCZpopP7
-         nw+Q==
-X-Forwarded-Encrypted: i=1; AL+hErGrwK+0/9M/+yRXuFrw9JBhyvbQH+v6C/2NU/Mp/F+wA1Zda4q92gYghXhp/WsHdWXJFzLekrWonNSupuZf@vger.kernel.org
-X-Gm-Message-State: APuU4Z80hKnCluGVMefExVwHl03IwBlzfiXzkpkbn0YdP75dq8UsmtHk
-	FIwvC7LCWlzc5w6BKTBPAUluMYPmLJb3FvZBg72MYhgAGTl0ApLKjEl9jjDroNizxbHnS0fV8ZA
-	43VOhJz1wMvZttOEfL45g0HJSV3+Nn5wgeudoV4VwGw2q+FgYT/EALTnVYKL439W4oFlw
-X-Gm-Gg: AZFdTZe837OxRtGu286CVeZqRlbt0H2N16jjTTVwKCqWS23DU6/PUHjh24mv9uc5TZm
-	g+aFYWmrycrFDItPbZ1JHN9mbUqGi12kKxGGnOsmPX2tQY6/uruDN4gm8PNdzX8tPGZd3hiRAiI
-	fmzdU9QUV+q9isSo7G7PDHsLRcI+6BOaMzUYsKc1kfYTWY/XUKJipV3y2ZLqxQFz7HTRAxS9oHh
-	zQAIHn4oQkhpGqntqYIHUFlvYKDRsXxC/B1H9ICQxgLA0z5t6BmqTbi+q+WBqh1nsmoac1NAyQD
-	WxSHCTPLNZqqAednut4oDvb7uWUyqLI8C42YciDYnkozulvuBuAv15xr9bLnc5SJeJ5TvltYovj
-	Bug72VYHaDLwrzc8YA98x1YDaEnWRKHYm+UjDnG5eY1gmKZ80n88NuIAfVzs29oOabstRV4NaSA
-	U/LApFeUHJVjnhW1+hp5dEbYI=
-X-Received: by 2002:a05:7022:7f13:b0:1b5:2988:eba7 with SMTP id a92af1059eb24-1b614f3474cmr1053481c88.41.1796950924010;
-        Thu, 10 Dec 2026 17:02:04 -0800 (PST)
-X-Received: by 2002:a05:7022:7f13:b0:1b5:2988:eba7 with SMTP id a92af1059eb24-1b614f3474cmr1053438c88.41.1796950923463;
-        Thu, 10 Dec 2026 17:02:03 -0800 (PST)
-Received: from hu-petche-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618941210sm203454c88.2.2026.12.10.17.02.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 17:02:03 -0800 (PST)
-Date: Thu, 10 Dec 2026 17:02:00 -0800
-From: Peter Chen <peter.chen@oss.qualcomm.com>
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Johan Hovold <johan@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
-        Udipto Goswami <udipto.goswami@oss.qualcomm.com>,
-        Jack Pham <jack.pham@oss.qualcomm.com>,
-        Pratham Pratap <pratham.pratap@oss.qualcomm.com>,
-        Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>,
-        Prashanth K <prashanth.k@oss.qualcomm.com>,
-        Elson Serrao <elson.serrao@oss.qualcomm.com>,
-        "cros-qcom-dts-watchers@chromium.org" <cros-qcom-dts-watchers@chromium.org>,
-        "linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>,
-        "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
-        "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 0/1] usb: dwc3: qcom: Keep wakeup option default off
-Message-ID: <axtLiLLXTp3zLQNp@hu-petche-lv.qualcomm.com>
-References: <awZoaJ6Wlfuxvuit@hu-petche-lv.qualcomm.com>
- <axDSf7Fdaht9Qd9D@vbox>
- <axFVN1Hexh9T9WmH@hu-petche-lv.qualcomm.com>
- <axIqBQ5A2xrEd4XD@vbox>
- <axTjD5Ha5j81qjRx@hu-petche-lv.qualcomm.com>
- <axcyYOwVbbxyQfiF@vbox>
- <axfCYColv0KJx9YJ@hu-petche-lv.qualcomm.com>
- <axiumpTbLkCCiywh@vbox>
- <axpkJd66_QLQirsM@hu-petche-lv.qualcomm.com>
- <axsuvhLSHacp7sva@vbox>
+	by smtp.kernel.org (Postfix) with ESMTPS id 03C701F0092B;
+	Fri, 11 Dec 2026 01:51:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796953882;
+	bh=IYimymd0lCzVk756S1iUYmn9LJxUiouLJo3TLBfcNvg=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=mzt/fxSs5BUPBdGmOPcjTcqzra9NxMESgFxZ3jt0T0hdCgXzsnZ9pw83ZJD0DF2oX
+	 Y6wkefeaelnmFwgFDi2usZgwFHwlyl3G4BUYyfR/dp1Zv1SHskHQC0ZWHQwLgx9fqw
+	 qJHnwZj19ufzSmHqYkcCEnJ21D6btX688xPo+ckmODrFeEQ3FyuByUla5ayXW0L8JS
+	 2XhfpLka6I2SPobvssfwmuyBMhoytjqQa3Ltohk6TIytYLc8/s+0zvLQVFBvxovQVD
+	 avss/qomqp7wiGJwl9VEiZHmyOp7ENbSWtqxsCwsldOAJj46QxOzJkhVDyByFRIrLg
+	 8bRP0Egne5RrA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 515C35241D;
+	Fri, 11 Dec 2026 01:51:19 +0000 (UTC)
+From: =?utf-8?q?Dawid_Wr=C3=B3bel_via_B4_Relay?= <devnull+me.dawidwrobel.com@kernel.org>
+Subject: [PATCH RFC 0/7] bus: mhi: add support for the flashless SDX55M
+ modem
+Date: Fri, 11 Dec 2026 02:51:11 +0100
+Message-Id: <20261211-work-sdx55m-rfc-b4-v1-0-760486466777@dawidwrobel.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -142,105 +84,380 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axsuvhLSHacp7sva@vbox>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAwMyBTYWx0ZWRfX6iuLBoNuD+PJ
- IdF9QWQqhgarp639sHQ/gTg0V1Jm1s+FgBrr5XB1cccii7Cd8ER1jNcqqzjZwn7iXz4JDRRD44R
- kD77FPRtleAFYtoLuI+5H94ZzPN05RE=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAwMyBTYWx0ZWRfX4P2wGx39/nLz
- EeBIeFUHLyaNTw0gLif6uQR1FcYcrkFK+TPLFdI0LBdxIpF+Rc9fcLnsF2uZIejdPwodnkvncRM
- wLlLAFxgyF4bcbfBBD+lR6x2KiS8+ixcrz1ONIuJSxPGryQii8KYroMHpO9SZN6p53lXwar0oGW
- pBmiQt9vf0QSEdVRCH4NLx7AiqbBdTh5l++l7HJ6WTg8nVLSi/qUHIMNSdXAoRCzj9HNBzcjcKg
- 7v1/vTdgZudVfswib/O4j62Kzub0eyBXR/lD1BTKS0UifUx9PVr4GX/v5P+Z6SofdVXQjoOE66A
- djqEwCfMZuXYqh7GdXEfp4/vYmg0J+Kip9LgoMwSFaroJzyHG2vLWArAKCn+5g5nuPhSa6P4Os7
- ScFf+mX9dkRZKnjnZBrwdnxOjYjj8OxpThMlpzFZPMr5J8z33y7hjLNdEDXiIQt9OG9Wg89JXoY
- BGMSnssEs4bv+agEYoQ==
-X-Authority-Analysis: v=2.4 cv=bNqDs/+Z c=1 sm=1 tr=0 ts=6b1b4b8c cx=c_pps
- a=bS7HVuBVfinNPG3f6cIo3Q==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=-QgIsUAkWJVZ1cFUSf8A:9 a=CjuIK1q_8ugA:10 a=vBUdepa8ALXHeOFLBtFW:22
-X-Proofpoint-GUID: aMD-ELjj0zUc0a15Pnml-K8kuP93KVgX
-X-Proofpoint-ORIG-GUID: aMD-ELjj0zUc0a15Pnml-K8kuP93KVgX
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 impostorscore=0 malwarescore=0 clxscore=1015
- lowpriorityscore=0 spamscore=0 bulkscore=0 priorityscore=1501 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110003
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/2XN0WrDIBTG8VcRr3eKmpiYMEZhsAfY7SjleNRVV
+ mOrbVIofffRbuxmt98Hv/+VV1+ir3xkV178HGvMEx+ZfGKcdjh9eoiOj4wroTqppIAlly+o7qJ
+ 1ghIIbAvYSBNIkfMy8CfGD8WHeHmgH/z97ZVvfsbij+dY4+n3Sb5WfARG9vzwhWyg4g4Lbg8ln
+ zLl/Xbyy3ZWMA8gwNEQVNvonlpc51pXxzPuKae0opxe7un/phI91GSUFnCJmFMEP50TwqxBQEd
+ IorU9WW3WDpfolpKt3/95FquHeyGeRib7VhNSMMa4wXpthsYL0Q3KWsJO6YGo7QIh39xu388jJ
+ tJZAQAA
+X-Change-ID: 20261210-work-sdx55m-rfc-b4-a318fc2cde1f
+To: Manivannan Sadhasivam <mani@kernel.org>, 
+ Jeff Hugo <jeff.hugo@oss.qualcomm.com>, Bjorn Helgaas <bhelgaas@google.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Abel Vesa <abelvesa@kernel.org>, 
+ =?utf-8?q?Dawid_Wr=C3=B3bel?= <me@dawidwrobel.com>
+Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, 
+ Kishore Batta <kishore.batta@oss.qualcomm.com>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Johan Hovold <johan@kernel.org>, 
+ Chris Lew <christopher.lew@oss.qualcomm.com>, 
+ Daniel J Blueman <daniel@quora.org>, 
+ Sergey Ryazanov <ryazanov.s.a@gmail.com>, 
+ Johannes Berg <johannes@sipsolutions.net>, mhi@lists.linux.dev, 
+ linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org, 
+ linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=17102;
+ i=me@dawidwrobel.com; h=from:subject:message-id;
+ bh=pVwC4xMjsQ88GfVIwyYQKAnH2+aoAA83drBK7xSv4oo=;
+ b=owGbwMvMwCV2qrTGfeXVd28ZT6slMWRLh4u2r32355NY9ytO9tBVBW/d04qsVkRxbRf68Z4/l
+ Xfan71bO0pZGMS4GGTFFFn00oL2WAW//P7uxe9wmDmsTCBDGLg4BWAizV6MDHMjX12d6ri3wTGB
+ 9/mjs6E/rjocmLH/MZuBRUVhSoTLrz0M/yy42NtubX3AemhG7XOVZVX//XfbzVHdNzntcvyDkqf
+ Lt3MDAA==
+X-Developer-Key: i=me@dawidwrobel.com; a=openpgp;
+ fpr=B64A778E0E64049A70C831C8B7B81FA12B282A92
+X-Endpoint-Received: by B4 Relay for me@dawidwrobel.com/default with
+ auth_id=901
+X-Original-From: =?utf-8?q?Dawid_Wr=C3=B3bel?= <me@dawidwrobel.com>
+Reply-To: me@dawidwrobel.com
 
-On 26-12-10 23:29:32, Thinh Nguyen wrote:
-> On Thu, Dec 10, 2026, Peter Chen wrote:
-> > On 26-12-09 02:25:49, Thinh Nguyen wrote:
-> > >  
-> > > @@ -2881,6 +2884,22 @@ int dwc3_pm_prepare(struct dwc3 *dwc)
-> > >  {
-> > >  	struct device *dev = dwc->dev;
-> > >  
-> > > +	/*
-> > > +	 * Prevent unwanted system wakeup from connection detection when no
-> > > +	 * gadget driver is bound.
-> > > +	 */
-> > > +	if (dwc->current_dr_role == DWC3_GCTL_PRTCAP_DEVICE &&
-> > > +	    !dwc->gadget_driver && device_may_wakeup(dwc->sysdev)) {
-> > > +		device_wakeup_disable(dwc->sysdev);
-> > > +		dwc->wakeup_masked = true;
-> > > +		return 0;
-> > > +	}
-> > 
-> > Return 0 directly here may break below path, but it is tradeoff:
-> > - Return 0 here let glue layer has chance to change wakeup setting, but
-> > may increase system suspend/resume time if dwc3 has already auto suspended.
-> > - Do not return here means glue layer may have no chance to change wakeup
-> > setting at glue layer.
-> > 
-> > 	/*
-> > 	 * Indicate to the PM core that it may safely leave the device in
-> > 	 * runtime suspend if runtime-suspended already in device mode.
-> > 	 */
-> > 	if (dwc->current_dr_role == DWC3_GCTL_PRTCAP_DEVICE &&
-> > 	    pm_runtime_suspended(dev) &&
-> > 	    !dev_pinctrl(dev)) {
-> > 		dev_dbg(dwc->dev, "at %s, dwc3 auto suspended\n", __func__);
-> > 		return 1;
-> > 	}
-> > 
-> > Except for above concerns, I agree with other changes, and I tested the changes,
-> > it works as expectation.
-> > 
-> 
-> Thanks for testing.
-> 
-> The return 0 is only needed when the sysdev is the parent (e.g. dwc3-pci
-> on Steam Deck). Otherwise, we can still let dwc3 stay runtime suspended.
-> How about something like this:
-> 
-> 	/*
-> 	 * Prevent unwanted system wakeup from connection detection when no
-> 	 * gadget driver is bound.
-> 	 */
-> 	if (dwc->current_dr_role == DWC3_GCTL_PRTCAP_DEVICE &&
-> 	    !dwc->gadget_driver && device_may_wakeup(dwc->sysdev)) {
-> 		device_wakeup_disable(dwc->sysdev);
-> 		dwc->wakeup_masked = true;
-> 
-> 		/*
-> 		 * Don't let parent sysdev (e.g. PCI) stay runtime
-> 		 * suspended so it can see the masked wakeup at suspend.
-> 		 */
-> 		if (dwc->sysdev != dev)
-> 			return 0;
-> 	}
-> 
-> If that looks fine to you, I can send out the patch.
-> 
+The Xiaomi Mi Pad 5 Pro 5G (SM8250, "enuma") carries an SDX55M modem on
+pcie2 that has no flash of its own. This series adds the pci_generic and
+Sahara support needed to boot it from the host and keep it running.
 
-It looks fine to me.
+It is an RFC because several design choices need your direction, most
+importantly on how a DT host can put the endpoint in D3cold at runtime,
+which this modem apparently requires to wake the host from M3. The
+rationale and questions are listed below. I also ran into an issue with
+QRTR HELLO handling since 7.3 that this series does not fix (see "QRTR
+HELLO race").
 
+The series applies on top of the Sahara v9 series [1] on qcom/for-next.
+(note it does not apply cleanly on its base anymore) The last patch,
+which adds the modem to the tested board DT, applies on top of the enuma
+board series v5 [2]. Patches 1-5 are meant for the MHI tree, and patches
+6-7 for the qcom tree.
+
+Patches in the series
+=====================
+
+1. The binding for the modem's PCIe endpoint node, with a
+   "qcom,flashless" property for a modem without flash of its own. In
+   pci_generic, that property selects the flashless SDX55M profile
+   (patch 2), which makes MHI load qcom/sdx55m/sbl1.mbn over BHI, the
+   Sahara driver serve the rest of the boot chain from qcom/sdx55m/,
+   and, with patch 4, also the modem's EFS sync.
+
+2. A DT-selected profile for the flashless SDX55M:
+   - The flashless SDX55M reports the same PCI IDs as the on-board
+     SDX55 of the SC8280XP CRD, *including* the subsystem pair
+     17cb:0306/17cb:010c.
+   - Since 46af287cd5d7 ("bus: mhi: host: pci_generic: add support for
+     sc8280xp-crd SDX55 variant") that 17cb:0306/17cb:010c pair selects
+     the Foxconn SDX55 profile for the CRD modem, which boots from its
+     own flash.
+
+   The PCI ID table therefore cannot tell the CRD modem from the
+   flashless one, so a "qcom,flashless" property on the endpoint's DT
+   node selects the new profile for this modem, without affecting other
+   devices (see question 1). The profile also routes the channels to
+   event rings as downstream does, because the modem does not complete
+   QMI control transfers on the shared control ring 0.
+
+3. Sahara memory-debug for protocol 2.0 devices. The SDX55M uses the
+   32-bit memory debug commands (0x9/0xa), which the Sahara v9 patches
+   do not handle. It also makes the existing 64-bit path reset the
+   device when the dump table read cannot be queued, as the 32-bit one
+   does.
+
+   This patch would fit better in Kishore's Sahara series [1], but patch
+   4 depends on it: the modem's EFS sync uses the 32-bit commands too.
+
+4. Answering the EFS sync without persisting it. After boot, the modem
+   periodically hands its NV/EFS regions to the host with the Sahara
+   memory-debug flow on channels 10/11. If nobody answers, the modem
+   raises ERRFATAL and stops. Downstream answers with Qualcomm's ks
+   tool, which writes the regions back to the m9kefs partitions; the
+   stock firmware of this tablet runs
+
+     ks -m -p /dev/mhi_0306_02.01.00_pipe_10 \
+        -w /dev/block/bootdevice/by-name/ -t -1 -l -g mdm1
+
+   This patch answers this sync solely to keep the modem alive, but does
+   not persist the data, so NV changes are lost across reboots (see
+   question 4); 5G mode, for example, must be re-enabled on each boot.
+
+   It also reports a wakeup event for each packet received, and ends it
+   when the modem acknowledges the final RESET, so autosleep does not
+   suspend the system in the middle of a sync (see questions 5 and 6).
+   Each event also expires after 1 s, because several Sahara error paths
+   (e.g. a malformed HELLO or memory debug packet) return without
+   sending RESET. A whole sync takes about 100 ms, so 1 s leaves a safe
+   margin.
+
+   The channel pair is named "SAHARA_EFS", so a controller opts into
+   this flow by naming its channels, following the "QAIC_SAHARA"
+   precedent. The alternative is to keep the "EFS" name that pci-epf-mhi
+   and downstream use and add an opt-in flag to struct mhi_controller,
+   if you prefer that.
+
+5. Runtime PM off for this profile, through a new no_runtime_pm profile
+   flag, while keeping M3 for system suspend, for reasons laid out below
+   (see question 2).
+
+6. GIC message-based interrupts on SM8250.
+
+7. The modem on the enuma board, with pcie2 and its PHY enabled, its
+   MSIs routed through the GIC (see question 7), the MDM2AP lines
+   configured as on the Xperia edo boards, and AP2MDM_STATUS driven high
+   and AP2MDM_ERRFATAL low, as downstream does.
+
+M3 facts for this modem/board
+=============================
+
+- Stock Android never puts this modem into M3 at runtime. pcie2 is
+  marked qcom,drv-supported there, so runtime suspend only drops the
+  host side while the modem stays in M0 with the link held in L1ss by
+  the ADSP. Modem-to-host wakes are in-band MSIs.
+
+- The modem has no flash, so the host must serve its EFS sync requests.
+  The first sync falls due about 90 s after mission mode and later ones
+  at irregular intervals. With the EFS channel deliberately unbound (and
+  M3 never entered), the modem raises ERRFATAL ~110 s after mission mode
+  on each boot. With the channel bound, it stays up as expected.
+
+- In D3hot the modem does not assert WAKE#, and the firmware contains
+  the strings "WAKE# issued in D3cold" and "Wake up request deferred.
+  Current D state = %d", which corroborate what I observed, i.e. that it
+  asserts WAKE# only from D3cold, despite PME being enabled on the
+  endpoint and the root port (PMCSR "PME-Enable+", RootCtl
+  "PMEIntEna+").
+
+  This means that when a sync falls due during runtime M3, the host is
+  not woken, the sync is not served, and the modem dies with ERRFATAL.
+
+- Upstream, pcie-qcom enters D3cold only in system suspend: 2cc0e7454c78
+  ("PCI: qcom: Add D3cold support") takes the link down in the noirq
+  suspend path when pci_host_common_d3cold_possible() allows it. And
+  with D3cold, modem M3 suspend/resume actually works as expected: the
+  modem asserts WAKE#, the link comes back, M3 to M0 succeeds and the
+  EFS sync is served.
+
+  Notably, though, the EFS sync fully resumes the system from s2idle,
+  and the system then stays awake until userspace suspends it again (see
+  question 5).
+
+  Side note: this needs CONFIG_HOTPLUG_PCI_PCIE=y, because without it
+  the PCI core does not let the Root Port enter D3 (see d4c79b63d82d
+  ("PCI: Allow D3 for native hotplug-capable Root Ports on non-x86
+  platforms")). My understanding is that this option causes issues with
+  some other SoCs (8280xp?), hence it is not in the arm64 defconfig
+  (yet?).
+
+- Most importantly, *runtime* D3cold is supported neither by pcie-qcom
+  nor, as far as I can see, by any other upstream DT host controller
+  driver (see question 3). On ACPI systems this is handled with _PR3,
+  which is why standalone M.2 SDX55 modules presumably have no such
+  issues and M3 just works. (Besides, these keep their EFS in their own
+  flash, so they have no deadline on host sync to deal with in the first
+  place.)
+
+QRTR HELLO race
+===============
+
+Since 7.3, the modem announces only 11 of its 43 QRTR services,
+intermittently on 7.3 and on every boot on qcom/for-next. This started
+with 544d85de4dc2 ("net: qrtr: Send HELLO message on endpoint register")
+and 6a5719cc3ef2 ("net: qrtr: resend HELLO on MHI resume"), which make
+the host send its HELLO at endpoint registration and no longer answer
+the peer's HELLO. The SDX55M, however, sends its own HELLO and expects
+the host to answer it, as the QRTR protocol prescribes — if a host's
+HELLO goes out first it is *not* preemptively accepted.
+
+The race condition depends on when the modem's HELLO arrives:
+
+- On a boot where the modem announces only 11 services, our HELLO went
+  out before the modem's, and the modem then sent its HELLO twice. On a
+  boot where the modem's HELLO arrived first, all 43 services came up.
+- Our registration HELLO is addressed to 0xffffffff, because the peer
+  node id is not known yet. Deliberately addressing it to node 2 did not
+  prevent the 11-service failure, though, so the pending series "net:
+  qrtr: Add support for using identical MHI endpoint devices" [3] is not
+  a fix here.
+- With both 544d85de4dc2 and 6a5719cc3ef2 reverted, so the host answers
+  every peer HELLO again, all 43 services come up.
+
+I will report this on netdev separately, unless you know of a fix I
+should apply here instead.
+
+Other known issues
+==================
+
+- Autosleep can hang the SoC: in two runs, one s2idle cycle hung after
+  many good ones, with no key or RTC wake and only a forced reboot
+  recovering it. In my testing, accessing pcie2 while its link is down
+  or only half up hangs the SoC, so I suspect that repeated D3cold
+  cycling eventually hits that window, but I have not traced it.
+
+- Since 071e245ab749 ("PCI: Add support for PCIe WAKE# interrupt"), the
+  WAKE# interrupt storms on resume whenever the device still holds WAKE#
+  low. That commit requests WAKE# as level-low, and dpm_resume_noirq()
+  re-enables the IRQ while the modem still holds WAKE# low, so it fires
+  until device_wakeup_disarm_wake_irqs() disables it. This affects any
+  root port with wake-gpios whose device holds WAKE# across resume, like
+  this modem does whenever it wakes the host, e.g. for an EFS sync or
+  continuously under autosleep, because autosleep skips the ModemManager
+  sleep hooks, so the modem keeps its QMI indications registered. I will
+  report this separately on the WAKE# patch thread.
+
+Questions
+=========
+
+1. Is a vendor property on the PCI endpoint node an acceptable way to
+   pick an MHI profile when the PCI IDs collide? Patch 1 adds
+   "qcom,flashless" to the binding, and patch 7 sets it on the enuma
+   board. If not, how else can this particular configuration be
+   differentiated?
+
+2. Is a per-profile no_runtime_pm flag acceptable until runtime D3cold
+   exists, or would you rather see no_m3? no_m3 would also skip M3 in
+   system suspend, which does work fine. Alternatively, clearing D3hot
+   from the endpoint's PME support would let the existing
+   pci_pme_capable(pdev, PCI_D3hot) check skip runtime suspend. Either
+   way, this overlaps with "bus: mhi: Fix broken runtime PM design" [4],
+   which moves runtime PM to the MHI client drivers.
+
+3. For runtime M3, would linux-pci accept runtime PM callbacks in
+   pcie-qcom that:
+   - reuse the noirq D3cold path (PME_Turn_Off, PERST#, rails and
+     clocks off),
+   - drop the probe-time runtime reference,
+   - gate on pci_host_common_d3cold_possible(),
+   - and let the WAKE# IRQ runtime-resume the host?
+
+   Notably, downstream SM8150 kernels (msm-4.14), on phones with a
+   flashless SDX50M, do this from their MHI controller driver: real M3,
+   then PME_Turn_Off, PERST# and the root complex clocks and rails off
+   through msm_pcie_pm_control(), with WAKE# runtime-resuming the link.
+   Upstream, 071e245ab749 ("PCI: Add support for PCIe WAKE# interrupt")
+   already runtime-resumes the device whose node has wake-gpios (here
+   the Root Port) on WAKE#.
+
+   Or is there another preferred model for runtime D3cold on DT hosts?
+
+4. Patch 4 reads the offered EFS regions and hands them to devcoredump,
+   which completes the exchange but does not persist the data; a side
+   effect is one devcoredump per sync. Downstream, the ks tool writes
+   them back to the m9kefs partitions, from which the host serves them
+   as efs1-3 on the next boot. Should a linux-msm userspace tool persist
+   them from the existing devcoredump output, as rmtfs does for
+   integrated modems, or should the Sahara driver expose a dedicated EFS
+   interface, like the one it has for the DDR training data?
+
+5. The EFS sync seems meant to wake the host unconditionally, and each
+   sync fully resumes the system from s2idle. Patch 4 reports a wakeup
+   event while serving it, so /sys/power/autosleep could put the host
+   back to sleep afterwards, but only if userspace uses autosleep and
+   wakeup sources the way Android does, which AFAIK no mainstream
+   distribution does. Is that the expected model?
+
+6. Patch 4 reports the EFS channel's wakeup events from the Sahara
+   driver. Alternatively, should the MHI core report these wakeup events
+   for wake-capable channels, instead of each client driver?
+
+7. With the controller's internal MSI receiver (iMSI-RX), the controller
+   does not catch the modem's MSI writes: they go out as ordinary DMA
+   writes, which the SMMU faults because nothing is mapped at that
+   address, so every MHI event is lost. Patch 7 routes them through the
+   GIC instead. The QCA6390 on pcie0 works with iMSI-RX, though, so I
+   cannot tell whether this is specific to pcie2 or to this modem.
+   Should msi-map rather go to pcie2 in sm8250.dtsi?
+
+Testing
+=======
+
+Tested on the Xiaomi Mi Pad 5 Pro 5G with postmarketOS on qcom/for-next,
+and earlier on 7.1 and 7.3. The modem boots from the host, reaches
+mission mode, keeps its EFS sync served, and carries dual-stack data
+through ModemManager.
+
+To test on other hardware, beyond this series you need:
+
+- The Sahara series [1], with CONFIG_MHI_SAHARA enabled.
+- The enuma board series [2], for patch 7.
+- The modem firmware from the device's own modem partition, staged under
+  qcom/sdx55m/, because the modem most likely accepts only firmware
+  signed for that device, as on this board. The EFS images (efs1-3.bin)
+  and the DDR training data (mdmddr.mbn) come from their own partitions
+  (mdm1m9kefs1-3 and mdmddr on this board; the names may differ on other
+  devices).
+- The modem's MCFG/SO tree (image/modem_pr from the modem partition),
+  served over QRTR by tqftpserv.
+- DT like patch 7: the modem node with "qcom,flashless", plus the
+  board-specific GPIO and MSI configuration (on this board, MSIs routed
+  through the GIC and AP2MDM_STATUS high).
+- CONFIG_HOTPLUG_PCI_PCIE=y, for D3cold in system suspend (see above).
+- ModemManager with merge request !1443 [5], which adds mhi_net data
+  ports to the qcom-soc plugin.
+- Since 7.3, reverting 544d85de4dc2 ("net: qrtr: Send HELLO message on
+  endpoint register") and 6a5719cc3ef2 ("net: qrtr: resend HELLO on MHI
+  resume") to mitigate the QRTR HELLO race explained above.
+
+This series was developed with AI coding assistants, most recently
+Claude Opus 5.5, Claude Fable 5.2 and Astra 6.2. They drafted ~3/4 of
+the code, analysed downstream sources, test logs, and wrote harnesses
+facilitating testing of these patches. I reviewed every single change.
+
+[1] https://lore.kernel.org/r/20261013-sahara_protocol_new_v2-v9-0-dc9f24357c4a@oss.qualcomm.com
+[2] https://lore.kernel.org/r/20261207-sm8250-xiaomi-enuma-v5-0-6cac04b7cb58@dawidwrobel.com
+[3] https://lore.kernel.org/r/20261114-qrtr-multi-ep-v6-0-2eb9885659e2@oss.qualcomm.com
+[4] https://lore.kernel.org/r/20260522-mhi_runtimepm-v2-0-fbebf41a82bb@oss.qualcomm.com
+[5] https://gitlab.freedesktop.org/mobile-broadband/ModemManager/-/merge_requests/1443
+
+---
+Dawid Wróbel (7):
+      dt-bindings: net: wwan: add Qualcomm SDX55M flashless modem
+      bus: mhi: host: pci_generic: add a DT-selected flashless SDX55M profile
+      bus: mhi: sahara: support the 32-bit memory debug commands
+      bus: mhi: sahara: answer the SDX55M EFS sync without persisting it
+      bus: mhi: host: pci_generic: keep the flashless SDX55M out of runtime M3
+      arm64: dts: qcom: sm8250: enable GICv3 message-based interrupts
+      arm64: dts: qcom: sm8250-xiaomi-enuma: add the SDX55M modem
+
+ .../devicetree/bindings/net/wwan/qcom,sdx55m.yaml  |  56 ++++
+ arch/arm64/boot/dts/qcom/sm8250-xiaomi-enuma.dts   |  49 ++++
+ arch/arm64/boot/dts/qcom/sm8250.dtsi               |   3 +
+ drivers/bus/mhi/host/clients/sahara/sahara.c       | 287 ++++++++++++++++-----
+ drivers/bus/mhi/host/pci_generic.c                 | 154 ++++++++++-
+ 5 files changed, 478 insertions(+), 71 deletions(-)
+---
+base-commit: 1745cacf888d9be5893e00692bbca6259cc46fca
+change-id: 20261210-work-sdx55m-rfc-b4-a318fc2cde1f
+prerequisite-message-id: <20261013-sahara_protocol_new_v2-v9-0-dc9f24357c4a@oss.qualcomm.com>
+prerequisite-patch-id: 2e4bbf0ac01c898319d93aa10a45cfa513be9ee4
+prerequisite-patch-id: 53850780345531e04f42d026037c5a8dcd576bbb
+prerequisite-patch-id: 5ec86ebf7c61f0fe9ba92ed89d475e599660eea3
+prerequisite-patch-id: ce808655afd5bacf732bfd970d6cd2769f032ec0
+prerequisite-patch-id: 8df4aae0ee8e67caef930a3f698e25d28055bd33
+prerequisite-patch-id: a594792606b86bc1959cc64ed220a900e8c988a4
+prerequisite-patch-id: a55692f22a82b432a230ff2b800ba2b1137ce34f
+prerequisite-message-id: <20261207-sm8250-xiaomi-enuma-v5-0-6cac04b7cb58@dawidwrobel.com>
+prerequisite-patch-id: ff1af119b678e48ab6d4e0a147f480352db05db6
+prerequisite-patch-id: b7c9dcc17485cd7da6d04de1db8f843e8147825e
+prerequisite-patch-id: 39b5041a461f2b2d4016b27ceed5cf8e53c69102
+
+Best regards,
 -- 
+Dawid Wróbel <me@dawidwrobel.com>
 
-Thanks,
-Peter Chen
+
