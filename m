@@ -1,99 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797064026;
-	b=tDOWLr/qchbalRl1nFCkz2MIJ6qMmC3qx3JYSbFiEnAvAjIqcaveCqCtddSAF9sXApwH
-	 zptOYBulE9nomwTq/FB7tOa6xn5ORFgKF6B9BBRMViG11LxTaCdTRfk6IRZ95lvasAvTL
-	 UuukNwY3aEy3l8+4B91+8wvvQFaxAEt4BvNn6izq4rvvZrFap3gPeZmxnbzyGmUJSEGXa
-	 BIm78f7nPiifklzMqL7nv4mh51BHUrTRO25i+FHSSRS6+zGmR66iODiLFHRyK/h6Ebdq+
-	 2qhykXEPpLnGbqXbKIjUfgP+DCg5tdCr5Iec1CmrCQBFwUfrI/gbZ1cvs132D26ovHg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797064026;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797066864;
+	b=bLRTHX0GPWIEbtq9shr7gglVD4Lf/qZXmheO/AdJLxTm3fYiz4/a7KvSBkD5K5kD4ScE
+	 QC80aC1MlGCZTQCYyvL/ZDkVwHXonCkTN29Y1cGtjP2m3theSBNqT6UsaovDoDk0Z97Sw
+	 Z7ayA3rmTqhF/f+PDUbQn19JlJvgZXAX2ifFBZT4sR3EFiAMNErk9izPQ3BdDl/EBcyyW
+	 SjnFkT8xgRBB8A5QWq4Cpzv8mYhKyv06ASGv/vvJD78MjCsU6pVcdfMpLQNCyYqbFZSHC
+	 +pHnD9SHCUS8CXC2gUUWIgeghZSCBdUly5UbQJJHQZC8jH2S+h+ma+641/qWEgN6wEQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797066864;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=a2Y/66Jh2eG+nlE+VkxRlDlVDO6C/4/0EIbj+J8Fir8=;
-	b=Wcecri7KfLbFwS75rDtTEBe4p3636beHFuRdaba9Jl3VB0zVMRE+8R3wnpi1JAnngWiw
-	 wIAXBmtn/dOqdxqryCPCpHMGvToTooqBupc2s41dZX4hOgkhNIC1eKQT9vMl2q4k4SLvb
-	 ipoblIpNbiXCw3V0RRT9ipxlsgOcPiF5I7itDmpHzGLOzIZANEglpifKEHx78M141Aq68
-	 DgCvnfKViK5VDA4eTp+0Ckz27V5WvdzHJwJ4X2K/lSmv39g8+BBZRYGD9On68QR/5GAkP
-	 JT+LSc6ya29cdg/qedXX4bDYlC0oFlVUA2aeucpTIlKd3Z6z/5G7xGyk8xVTwkfQo/g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=I3KvnPKK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=wUlYs2i9/ZzN8cIdgPgKWXAFqCm7WM8YWyoZDCW4AFE=;
+	b=1cVj/PD/FfBZ+Sbb9Vzn0Ct6bdTX2c3ktUOcYuIevAyg9oU339Bg2p0hQ8PCvOm/pNEH
+	 UssXILPVgqUTHkNiiHCpOkahD2sIYvBmpu95iPhflwJ/DnK2oKG1fBlrzZ+JRCJ+mEXeX
+	 e04wC9PdmeLpoirna/MouKAtbchM7u6j6BCfBhqhnG7PvlYyYYPNDNZlRNlM/dqYae3TJ
+	 OL6a9UflLfY1Hw9YciKmHV/iHOjPtpesa4/TAEGR0hAPx6okZsoa7PYlmz+Xg8qY4tJNX
+	 GV/kZi1hBxdPfjVRO/dlM4bM+9yUSVKyTcijAdQxY+1syCr47o/oPN9OtVtwcuUSXhQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yk3TW5mU;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89EE7606A31A
-	for <linux-arm-msm@vger.kernel.org>; Sat, 12 Dec 2026 08:27:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89EE7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3625B606A31A
+	for <linux-arm-msm@vger.kernel.org>; Sat, 12 Dec 2026 09:14:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3625B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=I3KvnPKK
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b4fb5d96b3so18658077b3.1
-        for <linux-arm-msm@vger.kernel.org>; Sat, 12 Dec 2026 00:27:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797064025; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gkDqm8SLFO/NXLBvTAUBWznNjTjFoS9eAlcOwaO6Ia1HZwgoq3fe17FQw74LNKh6QW
-         UqmdngbJa5YTqu6pfQSB4vTNtnJa4S0gIg9oms9ppARcPPlc8XlWOPAt+NNKAFuGDxRB
-         QuCakU7qp2wIy/PwI6nurjfFhjp4/GiiEgrlZ9P/P43bm3srJiWrvfAhGauaDtZNNqFv
-         2Og167a8WBIiTG+iErku0hlxcfhf/I72pkHOW7+GtbyGd+cHCBemxJM6zzjC6IGOcZ/a
-         Wiq2oGiFmiT6KYRpRUhSvAaTgk2eg+w3T8/4UQ0DN7Kw7gYPKYhB+523HnktFFQYCMjp
-         36Fg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=a2Y/66Jh2eG+nlE+VkxRlDlVDO6C/4/0EIbj+J8Fir8=;
-        fh=ym/zgIwLEmDSV7wUTyGe/BiQcTvvBdvMAS+Z6NvpN9U=;
-        b=DkfYV2lmJTWL4GmqiBM4m1DcWLF1prEmc/Kuw7XPM9mCFeZzMKGNJsw/tknvdawBQL
-         pa8vsLm54ECJ3co6bUB35o+X1aU4Gt15Dfu2msh/4FcsGy6bjcb34lm5x1wePn6hrn8y
-         gtC1/oTSrGHpy7Hu1UvnA9T1PBPgKCdODgQ4m9iZKUpkiarrXEs1jfHsCHwojj8THA1B
-         rvpFaQ3t27VYMjoH4tOuZhOnAfEhZE4FOEwd9nPtKmcDgnSMmZiu3xvJXxu9Y6rTl+wf
-         Ilg8NAi+usvxbTe2Xn7XlTPccMrp08GsK/pf8bewPE4Lt1W9feve7+g1uSSD2RQjxBhw
-         /w5g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yk3TW5mU
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-492f0a1b685so1040815f8f.0
+        for <linux-arm-msm@vger.kernel.org>; Sat, 12 Dec 2026 01:14:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797064025; x=1797668825; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=a2Y/66Jh2eG+nlE+VkxRlDlVDO6C/4/0EIbj+J8Fir8=;
-        b=I3KvnPKK8eMGNEHZtbMbR0h92X6DJYL1sx1a5lvxibirsy+kovdieMTpwb8V/hu5YK
-         vrNZdxdxjSJNXtrh2Wz6wuMd/n3Mi5FGXNioAZwszYWLT9Ps9MXtJAqlWdXuC/S2snxV
-         4AyAEDbp9XGN8MuVXO1hmY6lva4vdsnAM1945PA3xfTOnl6kRcBFG+pkv+guiMq1hYAc
-         XCQBFqyRfnUsnVr8yZlyBCCVpEzIjlvo+Bs/cNsyKcNiIE/VxfDx+RKBuPovH4rO7sNl
-         fyr5gTUeuIJTr4w9+3fA7su7/u3ycgUFYNM0+X2cNPdGdj6gIqWtxv/v2MXyZON/JuAY
-         sX9A==
+        d=gmail.com; s=20260707; t=1797066862; x=1797671662; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wUlYs2i9/ZzN8cIdgPgKWXAFqCm7WM8YWyoZDCW4AFE=;
+        b=Yk3TW5mUN7CenQNy0CyRd790xZSpGIosdHULTvuLxgUe1V04VRN17rxB3g4xhRFAFL
+         9SnGciJepwXI//Fc+AtaMhQG/gtnh8J+p1DtvpsYbS5MtdzQqlyB1F+eRcO6qL/eAvm4
+         NiIsN0Lty2OFKOHNo7WYkG46tgv1qexOLjSyog5UT0WUcn0vOPAnKQk6tdoxHrnNPMKZ
+         fmuULPg6DjssKLOrTLRJy2oMkRm3SR9spzXE2Wd4/bJJGCHaH1DeTEn9lHuWSYxKR869
+         S3cxPf+xORi5ewtL+Avpc/qBg1R8H7G5obQ9HzlWSnxYo2OTWlWGTmnAk39TyaSm6Lff
+         x4MA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797064025; x=1797668825;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=a2Y/66Jh2eG+nlE+VkxRlDlVDO6C/4/0EIbj+J8Fir8=;
-        b=aJso6yvJmOvIedEFHKMPAEN7TFZ/KxHij3EDNvGNDh/AeuD0BbFkPbCV7aJyTMpCUi
-         K2eF96J43LrUpqMXFCv1JoICx0zieIl23Jle0M6lt9KtHO3PgQKcBHnWWau4VAk6WwoL
-         2PNOoqvtrmiJyk9wFUZNVTik+qBmTo+Dp6L9FGYrSyGWf83CmJSRdmg/9hnHW1dE4gGM
-         m8EuCBB83rcqDXN8J/bHFC5CQ1B5pvwWmkoPWcsfPIPk5zRNan3KPZ+xQUNDW9FiTGJX
-         PaKMF3sFhG3M2vgqR2V46U3TccN3dHdiSVZ1Rjy1sdZKlcVo4RvbpzGgI0v3HgKPtnLV
-         hkOQ==
-X-Forwarded-Encrypted: i=1; AL+hErETJHKbYt+AV6cdmWJatLMDg13gg0kxRcHGa/865Nvd0aCo/ahymik7ndYm9kxH+/ivKZcxrxRyAnYbMQ+M@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNOAoPVT+I4pmAwmZagGiEiF48VpkN1IDS6xLM01dQ9aEB5oZM
-	lO438GQDWCsChvo582BIg9rTcd/7SXvzd1IUdHBYVjbUnHxTRkDeThgewKa8PYxA/KZK2RQjbK0
-	7DUge1adSTFBQJVISVwKdpLI/GS5BTvoylrmVAvdSIQ==
-X-Gm-Gg: AZFdTZe924JuFgwoUAeOzo77WHBleGyKtIPqV1ogCTvKlRLBXgv5zN98O1bxnPPlR1R
-	aJDzkys5Txi1+JkdZCDqYkHRyyZMHdSSB4LTp7qN/xOxqtu369oqOpKrnN2wWDgzVsfSZPaFQEA
-	/PrzOBn0kIf9dy/fkxAHjWZiGyho0SKbgH3EFQcUeEJseDt6Ykdy2SG2l7Ij1KADp1GkWrGrJ13
-	KJNmJhq+9mvsXdjj7Lb/jlT3G+/uCDvM81O2H+XBmAfRs1/Ktx1+dT2CZvKivo36iPuGZStIQHH
-	+zM78mcb08QQJOPWnRNLKETjUaoxwLBTEVujg1ttgfhI9ZMVfEb9gEI0xpF64xpbZhYTeMorEtp
-	tpxxbd/BymnPadmGwACO1BUeWtprEBG7C7j6DT7N6wA==
-X-Received: by 2002:a05:690c:6989:b0:873:5c6b:a321 with SMTP id
- 00721157ae682-8b76fd70ab5mr6105157b3.27.1797064025404; Sat, 12 Dec 2026
- 00:27:05 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797066862; x=1797671662;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wUlYs2i9/ZzN8cIdgPgKWXAFqCm7WM8YWyoZDCW4AFE=;
+        b=EEn3y7BD3NgdKba+DG0e/ik53/+TN9v78tibdxgR82IkFGy+8Q33bcoxi4y2tFykzb
+         61zyEW7dHH2NS1nbQXhQUKqJ6FJZzALMYFeDnDdkcIbi3yya9MWOmZYmhFmxnQfJ4isx
+         vtPawMrpwPJxCzn2Zd1I9eGTmUNEXwXFX6ddXTx1z7klWnuC8NLfpaYRXG8LEB2u5yPt
+         X8sE2qCJvcV8wXT7RvrJS51w38p5IM2FoBUYHJ6RcYMEuw7bnPxeWOFOKewu93lvsYrT
+         vglFFOfkL4kb9uWPGA2SPRobGsHOR4WHYravpiD2ZtHOlvle7L02FNnn9uzZQqhT2CI/
+         7nwg==
+X-Forwarded-Encrypted: i=1; AL+hErG1PdzrWfzxl9Z60y0OXgK+KXUKwSeY9e9XNAkeBcWXFhkSbZYgMBFlqq86qdhu5qARhNOAQXSDM1R7WBf1@vger.kernel.org
+X-Gm-Message-State: AB4q+uEqXjc5wrJURSNbtMsJd0kn6TuuqwXuIJufUCES6SmM4pXn6NDn
+	EYYSmmMIgfeDd8xX82Fn/l1oJQqhcYq2fXNbdN/wsMlOkt5M9GZOO0+z
+X-Gm-Gg: AZFdTZd1Th7McwxzVIxYqSwQdnfL1q37BKBsjbiSjJtgsm3jra3UHUMkmt/IXa36C2M
+	IhRJR1fndJiCIUUJq6QOqrFk6msAsZNrbd57EVMwwIpCeL0HiqkODRTjgSl8J/eDYeQ8swAxnl8
+	c7BcKiH0cBENIYNd/6LP137EekNxdRnhtGSPnpCMFRQnyu+LY5mq9qupn4ZQOcwZnYfGpzs8syZ
+	SFxgPV1oe9eT13cmatHtUqft3ZczEKjTIzquIpnECtc82Ou6fzVDF9AnwLlQ/pFHFCkPHogTuas
+	2vdXZjN4faLCkz3cprHzx/KBaW7jQOW/QQgAao5R/ZYXakXhiBHxYNXw1UXOSXRRXGFGxSvkkYQ
+	upTz6oRP7FA5qvSNNw4f9H9porcbAO1G15lwyv2l0MootsqoMYKxIJpzIglbWaDhzhvUO90ThWm
+	vpF6k5usDdO/DJ4RGVy3/jMCZwXje+3GMm/i+/0oQy8kj3XmWfuFDoqgW9KY79A35ZhPVpK+rJL
+	TH82XUAhVFLHM2uQ0ph6ErqHc8dY8ZcR/7O1Hd2kj7gOS22Dv9WusRayE46tB3yR2h/avlZ5Ngo
+	1lppSFWw1IpLw/o8M5+qA0NWiS2d/lNvzVQaKe2KHBRnLg4kOtEKsx/YZ1oUWM8I9RRqCfo/FVv
+	lF5PdCW8gs+e3W29YZHFLeZ6c+6rxSUvrU8xRifgjmdk=
+X-Received: by 2002:a05:6000:2997:20b0:487:27f9:840 with SMTP id ffacd0b85a97d-4e4e7333534mr1500062f8f.53.1797066862367;
+        Sat, 12 Dec 2026 01:14:22 -0800 (PST)
+Received: from hermes-agent.lan (233.red-83-61-65.dynamicip.rima-tde.net. [83.61.65.233])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e33c7c4198sm10550341f8f.0.2026.12.12.01.14.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 01:14:22 -0800 (PST)
+From: =?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
+	linux-usb@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
+Subject: [PATCH] usb: typec: mux: ps883x: Clear the connection status after power-up
+Date: Sat, 12 Dec 2026 09:14:05 +0000
+Message-ID: <20261212091405.4182165-1-ramonjesusmiranda@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -103,52 +100,74 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261003-dpu-quad-pipe-fixed-v1-0-6a6a00917b71@oss.qualcomm.com>
- <20261003-dpu-quad-pipe-fixed-v1-5-6a6a00917b71@oss.qualcomm.com> <e98e398a-6260-48db-8755-55d1f9498d61@oss.qualcomm.com>
-In-Reply-To: <e98e398a-6260-48db-8755-55d1f9498d61@oss.qualcomm.com>
-From: Jun Nie <jun.nie@linaro.org>
-Date: Sat, 12 Dec 2026 16:26:54 +0800
-X-Gm-Features: Aa3M54oQA-jPclfEAu_VFwCNTdz1c4qFdUeVRPdGfED01a7Qlk3bsf8Z_mEbcpw
-Message-ID: <CABymUCPV2BLLcpBrM=KKjZnmKhO-nbUvGhztKfq100H6ykd+kw@mail.gmail.com>
-Subject: Re: [PATCH 5/5] drm/msm/dpu: enable quad-pipe for DSC and dual-DSI case
-To: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
-Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
-	Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov <lumag@kernel.org>, 
-	Abhinav Kumar <abhinav.kumar@linux.dev>, Jessica Zhang <jesszhan0024@gmail.com>, 
-	Sean Paul <sean@poorly.run>, Marijn Suijten <marijn.suijten@somainline.org>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Vinod Polimera <quic_vpolimer@quicinc.com>, linux-arm-msm@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-> > +     if (topology.num_intf == 2) {
-> > +             if (dpu_use_virtual_planes && caps->has_3d_merge &&
-> > +                 !topology.cwb_enabled &&
-                          (dsc ? (caps->dsc_count > 3) : true) &&
-> > +                 (mode->hdisplay > 2 * caps->max_mixer_width ||
-> > +                  mode_rate > 2 * dpu_kms->perf.max_core_clk_rate))
-> > +                     topology.num_lm = 4;
-> > +             else
-> > +                     topology.num_lm = 2;
-> > +     } else {
-> > +             if (dsc)
-> > +                     topology.num_lm = min(2, dpu_kms->catalog->dsc_count);
-> > +             else if (caps->has_3d_merge &&
-> > +                      (mode->hdisplay > MAX_HDISPLAY_SPLIT ||
-> > +                       mode_rate > dpu_kms->perf.max_core_clk_rate))
-> > +                     topology.num_lm = 2;
-> > +             else
-> > +                     topology.num_lm = 1;
-> > +     }
-> > +
-> > +     if (dsc)
-> > +             topology.num_dsc = topology.num_lm;
->
->
-> This may not work for Eliza, which has 4 LMs but only 3 DSCs. Should
-> num_dsc be derived from the available DSC resources instead of num_lm?
+From: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
 
-num_dsc shall be aligned with mixer number. To address your case, above
-condition should be added to make sure DSC resource is enough when
-quad-pipe topology is decided.
+Since the retimer is powered off while nothing is connected, it gets its
+final configuration right after power-up. On a Surface Pro 11, a USB 3
+device plugged in with the reversed orientation is then not detected at
+all. The normal orientation works.
+
+Write a disconnected state and wait 10 ms before the real configuration.
+
+sweatshopking reported the problem on the same machine and proposed a
+similar fix.
+
+Written with the help of an AI coding assistant (Claude).
+
+Link: https://github.com/dwhinham/archiso-aarch64-sp11/issues/42
+Fixes: b38fa168a848 ("usb: typec: mux: ps883x: Power the retimer off when not in use")
+Signed-off-by: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
+---
+
+Notes:
+    Tested on a Surface Pro 11 (X1E80100), 7.3.8 based kernel, USB 3 SSD
+    at 10 Gbps, with the delay as a module parameter:
+    - reversed, port 1: 0/3 without the change; 5/5 with 100 ms, 1/1 with
+      10 ms, 1/1 with 1 ms
+    - reversed, port 0: 0/1 without, 1/1 with
+    - normal orientation: works with and without
+    Port 0 in the normal orientation fails with and without it (-71 on
+    address), a separate problem. Not tested on a kernel before b38fa168a848.
+
+ drivers/usb/typec/mux/ps883x.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/drivers/usb/typec/mux/ps883x.c b/drivers/usb/typec/mux/ps883x.c
+index 66072a08d3bd..088d0b5f371c 100644
+--- a/drivers/usb/typec/mux/ps883x.c
++++ b/drivers/usb/typec/mux/ps883x.c
+@@ -178,6 +178,7 @@ static int ps883x_configure(struct ps883x_retimer *retimer, int cfg0,
+ 			    int cfg1, int cfg2, bool reset)
+ {
+ 	struct device *dev = &retimer->client->dev;
++	unsigned int reg;
+ 	int ret;
+ 
+ 	if (reset) {
+@@ -195,6 +196,21 @@ static int ps883x_configure(struct ps883x_retimer *retimer, int cfg0,
+ 		msleep(60);
+ 
+ 		retimer->in_reset = false;
++
++		/*
++		 * Start from a disconnected state. Without it, a USB 3
++		 * device plugged in with the reversed orientation is not
++		 * detected.
++		 */
++		for (reg = REG_USB_PORT_CONN_STATUS_0; reg <= REG_USB_PORT_CONN_STATUS_2; reg++) {
++			ret = regmap_write(retimer->regmap, reg, 0);
++			if (ret) {
++				dev_err(dev, "failed to clear conn_status_%u: %d\n", reg, ret);
++				return ret;
++			}
++		}
++
++		fsleep(10000);
+ 	}
+ 
+ 	ret = regmap_write(retimer->regmap, REG_USB_PORT_CONN_STATUS_0, cfg0);
+-- 
+2.43.0
+
