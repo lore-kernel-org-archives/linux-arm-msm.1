@@ -1,108 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797070346;
-	b=ByQQF0Z184MMk6IivxDy5QIRTeQaTXyWOkTUWwAMSMKbCbckCzM7wZGxI3+reJtcc1AX
-	 PwSCk1uURb/tBgSkWJhO52rhdGNQudebeiEK1JqoXVq69dctsapp4YZSltrZvikyuyw2L
-	 skA757hO24itbql2qVa0QUZzUjM47orWTFZrBKK2tmdeDOJYZ4aeydCxyGhqPLTj9Bn1H
-	 TngCScubhtXzuLZSk3F2Css/Apcl1GcmVXTJfLh40KCMLppVrccFp4sVVeirrZMagJw2B
-	 dii7hwJtzS2k8ClqOjpFq1ix0pgkaFi6NjLLqbb4qor3CenZEheP6aX0KHdNYNJR7rw==
+	t=1797070417;
+	b=TZG4Hn4LISLoPd6zkLNI/m16BpWQ+PJonqV3RcpBxcrL50W24+dtca5BuFt5ihYnbaHI
+	 SGFJ2HZd6Brl93+lkCRMmAmRYM6tUdM/PBRryLd3yblqTsy1bUBFZ/GHnLFlf13L5dtQA
+	 4BuHpLWKKx1fvE2u7hHhE9jfaY5C5bj8RG6Ptd4ekjFxhUDYZ7VQ7mcxpOIt2XpwTAvVz
+	 SP5EjWCTLFWJeUy1nS2579OqRkhlGF0OkFbdd3Yq2Wu+UNP73jbbnKigblYrImkdFcv8D
+	 my/CuMh5SPfGOn2+mtwpq3oh+gC4vjXtNnf5W4+2VVA53KOe+GcUguzFuDku/hrIbpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797070346;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HW6RU7YH0aMJhpVviuSvGJ6Wj0f7cLT8xOGfD0SLH+I=;
-	b=j7cEYyvchEq2liUGdCXCbnt+SsGRDP22KWHxAWceJJXSFRwVYs2Mw6BOg8aSMmLDO4eb
-	 GMRDKNOZE8yiTp23I07QP2RkPn0CHn1vps0HqQoK0AnfY6dDcqp8JhqlIb+rWupqvriuj
-	 GaMuDQGn/tPkhtA2JmHIrMeloi2IcNzPiON55vAn/CuBm5ERFi0k8SN1vabApAbYLtXTb
-	 7wL2yIxINmIEpCoxn/zgWqACLSOQZHSYThFWk4u3h0IJmomflgfa+3IPA3jxHZ2HERIoc
-	 3gIdV9/O6spWB7KfJh4lmU6KAVRxFGHNPd9Dc3V1CZ/TYAYWUuemZM6YobBM6MTrpwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797070417;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=4PGIzKRPtVAv5oZ8rPh/Z4z8oySPxd1Pm4sUouEk45g=;
+	b=fgw2vV0YMBJRmy+Gs9gyB03Xoyqu8kTX5TgLPfL4FwvW5O96Zy9qmFv9nT1i7JmIi050
+	 4ivksvdrqQjRhp2zQmaweUpnJdpeLtYYn94tVTSMlgu+/fpRbkrDVcWgHdvRjJkcP9gp/
+	 31bau9vsuur9CoN45LGfZnLm+4opvwKq+yXvOEwkyE+TPQCHgLTqrze47137Urb+r7iKz
+	 y2v/zL2JasRPjM9Fg2AGLp4AbcyY+CW+VGItbUvGeBgqU/0X244bKZgEDzjbrp7HdKGOk
+	 uaGXiET14Pmf/1BDKoT94wo+cAwamvXHQbblsgh/v8HMvGCJATMV9Iae+nfzJY/WUMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H5L3BlAh;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BLGbLIkh;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cnEAOMK4;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF4B0606A32D
-	for <linux-arm-msm@vger.kernel.org>; Sat, 12 Dec 2026 10:12:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF4B0606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47D05606A31A
+	for <linux-arm-msm@vger.kernel.org>; Sat, 12 Dec 2026 10:13:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47D05606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H5L3BlAh
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-3875618ad88so122396eec.3
-        for <linux-arm-msm@vger.kernel.org>; Sat, 12 Dec 2026 02:12:24 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BLGbLIkh;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cnEAOMK4
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BC58vXq2605930
+	for <linux-arm-msm@vger.kernel.org>; Sat, 12 Dec 2026 10:13:36 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=4PGIzKRPtVAv5oZ8rPh/Z4
+	z8oySPxd1Pm4sUouEk45g=; b=BLGbLIkh5pdsRCYSyziGZT3fm2AwhXM+02Q7BE
+	PqmeC7Y7iiXCRKfhXxklIp1ZylP4MCdK6v9OgKglWhWZV9vz9ZY3Pimy8EZztpD4
+	FtDd38RNGLSIWebfAyFwCzudrnrJPEIGnVw07UXc2jHcG0hZr3IqQSu0Ucdgex+9
+	BsF1v9f3zV6ytS9Yf0OvEBZr9U1goYeMj/XAFYwzEirp0D6ZreFilINVBzWC35d8
+	lIWdHV4d4Gg0LNx6vW4V10acdukTMwSC1seHNBnl15rX6PugHmHrBVvwb1p3RyW0
+	oEu0T1SrJUg0gAhL16c3ZPd47CdX7vVoRJ8SaKxX85WcH3Ww==
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgykt0fjn-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Sat, 12 Dec 2026 10:13:36 +0000 (GMT)
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8e0a705db8dso1124970b3a.3
+        for <linux-arm-msm@vger.kernel.org>; Sat, 12 Dec 2026 02:13:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797070344; x=1797675144; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HW6RU7YH0aMJhpVviuSvGJ6Wj0f7cLT8xOGfD0SLH+I=;
-        b=H5L3BlAhO1RpTnB42vNljzoCijPOKsUcetfEzEyXkMyLsrWpfaB5wtVtxz0mYa5cBG
-         RkzSryGRHypu2pKsk4fp51er0Oyc0YhQF3R07YAgjgY/VrdL8xkmTXislddbxdRs+qa2
-         j+sMHzQYFEFx3yndQN+1LQROOkjv5m8/FosnaHOayi7ukFI6ffWxffKJoc5v/yTXQFFT
-         t+KVzt3o7ZErbmRf2HKSysQd6UcHZI0A977QlRvfnWKGkGY2fAh+lm9ucE2HGrBpuUB3
-         VA3dawY3lofi0ygki2Pf8diNClpYXGFkNhoZ8lLFeHIP8Y4UrqJLhpCSKooz4pePDVb6
-         oQDQ==
+        d=oss.qualcomm.com; s=google; t=1797070416; x=1797675216; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=4PGIzKRPtVAv5oZ8rPh/Z4z8oySPxd1Pm4sUouEk45g=;
+        b=cnEAOMK4iIdUIWw3blEiGbh6Y44UQm7eARaO5QRpiT3dKhmOAmQYIxwnG+D13MDwG2
+         0xjcGopBY1ZutL8i50PmbiuJQ2QoGB/2ZS0TGAholYNDJjOXSQ9cX3qin6gz0H7ZZ66D
+         jVCdQBtIUr6WNFC1jjqBuTQFs/Nwdb/Qiv7Etuml9YHS/6H5FEf0hXWK5Ll128UdWKk2
+         DiNtRhCKhws4D213HQBAriwfPWa3WT9WYskSAzv/bPK6W0RMsd5+/sPq27E6rWb+TrWt
+         znoLbT9EmuvPi9Bfp0c6b/4mMoFgn4vi/vYQ7cb68209BGpXhVNv4hJ7X+fIaYyMS7DM
+         kYmg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797070344; x=1797675144;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HW6RU7YH0aMJhpVviuSvGJ6Wj0f7cLT8xOGfD0SLH+I=;
-        b=wmRyue19Q5aKYW3TI6wxLgRo5UmbVbDLH+PJSBUtfjCXfnwkgdm5PLjjaX1v8lbwCE
-         YJ1an/Z6Cnk+ZCxjwSFIVHrX7ArkHSk5QsE3Svtpm4/WOvbfCZdwQ83LFw0M2/F0XiL9
-         DnkhebPHs9FDNZnxK3sd8i2b1vC4dgD7JBjiwa6RPUnM8N2WbAn7OmvP4E+dcPNDbwW1
-         fAPV4pqmbgHu7STWeL8oqDnpKewyGwjKgD9PGGoA44YFOp7AZeHg/AWKoTJEMoXaeem5
-         UCxghc1FX2kp3B7MN+d/cex0QkPRkn6mkqI7V1HWc9GjQ8UM62atjV6c1+OSt0On13Om
-         R4/A==
-X-Forwarded-Encrypted: i=1; AL+hErEpDrTclUPCVdZznTGG6esga8HaMuQhwdpJZiIwLm0qghQXHEp9Dzhbg/FmuIr3MHpX538kJ+LGrhj/S9qA@vger.kernel.org
-X-Gm-Message-State: AB4q+uGtWmY52Wl1aG33+DakpP914NqTppDZO6mrRBni2xu7jrgKqHMW
-	K7KnocnsjYk0GyHn0uGeQIv9TPkbVas/66yxCxsP7fuks7gx9eptpNuE
-X-Gm-Gg: AZFdTZfv5Ebb54gwCOUXZunid0+PDrUGgXBC3sDPx4rj38ybqH1fEwqGDOSE+IYeYEW
-	cZml9omJkblaxEKkQ2iahJK/BB1bPMBFAK9xqgQmw/RbbFbRG8+3CnYb+M4138tr44qWq4MMgGr
-	zW0k/R+5Oa68vF8k4uzkX1cDHIYmg2VHgeQQgpjUw1+wr0EQhHbQbreeIi/rAO7VldcldCLb9zQ
-	qE3MewRtkc0SfaNrcE6s9elVNebFaBHEOARzHl9Nq5ym3Z/0/wg51D+ZleZSIFUoKwVL0negKOb
-	YJiBCI5PS0eBiEl5p/k+4ip5+DPELHcbYBpGd03QnvaZS0nlj7jH96Z/5SpiKVsCYB1nw2pfF2g
-	7iDggqlLGzH4uSl9cncAq3OoAkpup/mIS+1Ur9PaIDrqzd377Ucsxj6nJ7aB/41xZJABilq6N+r
-	wWIYXWE9UQUJqixlO/b5qTIp54uu6OxDk6O5lFRqoP58C5XwtzVdvs/fSOJYTag6eHARiSXnbkv
-	4Rl3x3cWc97wuGUjYbZmDh09CXV7Omfh0DRvlEL3nlG82+dFF41a55P1ZqD/iIvqiChS7FVgTOS
-	5h7Cjd3Plk1nd/m1oG5JQhUu/zz0nnV487xSu0XyVf1fmOY8cp8pw9aXQ5gaCC2FBo5SeS36YSf
-	Ngbg=
-X-Received: by 2002:a05:7300:1c24:b0:386:a8e0:ac22 with SMTP id 5a478bee46e88-389f4551237mr2232135eec.0.1797070344012;
-        Sat, 12 Dec 2026 02:12:24 -0800 (PST)
-Received: from DESKTOP-CJ1L666.localdomain ([211.198.99.62])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76dcca8sm5482714eec.20.2026.12.12.02.12.20
+        d=1e100.net; s=20260707; t=1797070416; x=1797675216;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=4PGIzKRPtVAv5oZ8rPh/Z4z8oySPxd1Pm4sUouEk45g=;
+        b=u5NvB2ZIzgnmkMZWW+kIJ/fWmx0CaJt780Mjhc//lQl+H/Aih9DJ7HGAJDcCKjjAhK
+         fm+5dqg129IxN9pZux5Ppk1hlNNydAJuwVXEjQ9QKdKzizetMfU88E2dNRriwOLma9gM
+         rvx20VmUR8and/dyseGkOS/qr3EsO0ZMso4oJkXk383BSV1JOc8WSA0eRhmg1+/v7EOf
+         TdcnOZcXcu3EwrEIHWTPfHG6MmEXG8kkWw5IL0RjJ+96zVMAnlo0jFo2qI15do/fasPQ
+         a1/jT58in4p88XicDlX3ox4z2nPX8UytY53kS68QvvBC0mFI/wxXoPLmgM0hdnATr/TS
+         PKbQ==
+X-Forwarded-Encrypted: i=1; AL+hErGfkybb42TCWpJCuplXgIaV6l4xCSCjsqi7jxy4DCK2mTs7F1hHyRzzmuexQW0Rp0NWVtbSdFnPiNj64aSu@vger.kernel.org
+X-Gm-Message-State: AB4q+uEsiT4quoSeVSCPxF5iMBUfgyGDzj6cC1xZingDt+iqM4y6yog3
+	Uu2OXmf7XtPZWjwx8ymwUvpQNZyshwlKCevy62eJ9xg7eL2kpfWyzS2w1lB4SV310PkIPjvvcgq
+	TxEYPcH3YU07cgaJLosbggf7ufh0Jt93BRtXhEjBTyXtU+lNTggtlr9DRQGdWggbj2EfRNqqTgA
+	wi
+X-Gm-Gg: AZFdTZc8qh9QovenIp4RjX31uNLLgHbODZ9RfyoBsd+9yHbVcnh8agxovSTAgih8Vbz
+	p7mRX7PXdNKUKf2Norxr6SATHL9vYt1V2D3l3m+3bI2mYKBMSn5dVJQEXyWty2+Z6j3WnvZXktf
+	jfqfTDRqBdR1eCT/QLUjUnPvhkfGdvVFFts+/+G2rGV4DOTabAkW/2RZxoR6MqsSQLsRSU1emzq
+	lVjhDDeQJxLc0wLhqyG19u/rIChxQZbQDYSS0YQMK4In/zxZy+FZ8mpgdY3gUDMJqHdh08yd8Fc
+	qW1fl1n/KTA5PhUWC+qvEPUTOcriA4FEdoIFES9uTL8TGdPob6o1J4gPzCSEojU4BWOGdTMTwPL
+	mtqJATfi3Gpv80XqS6YR4mEJDBgvbV9Y53sVQ6WanoaG6BchB64QNkMB4W9DT8L5lfGrXv9i0B/
+	R6tBRI4rb1FML4SkJw07Go
+X-Received: by 2002:a17:90b:1b12:b0:3b3:afdc:2e5 with SMTP id 98e67ed59e1d1-3b8e069693emr968859a91.30.1797070415767;
+        Sat, 12 Dec 2026 02:13:35 -0800 (PST)
+X-Received: by 2002:a17:90b:1b12:b0:3b3:afdc:2e5 with SMTP id 98e67ed59e1d1-3b8e069693emr968848a91.30.1797070415310;
+        Sat, 12 Dec 2026 02:13:35 -0800 (PST)
+Received: from hu-mohs-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8cba1f340sm6415564a91.2.2026.12.12.02.13.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:12:23 -0800 (PST)
-From: Jiwoo Kim <arpe1618@gmail.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>
-Cc: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Anna Maniscalco <anna.maniscalco2000@gmail.com>,
-	Julius Bairaktaris <julius@bairaktaris.de>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v8 5/5] drm/msm: Destroy the VM_BIND entities before their scheduler
-Date: Sat, 12 Dec 2026 19:11:52 +0900
-Message-ID: <20261212101152.1472-6-arpe1618@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212101152.1472-1-arpe1618@gmail.com>
-References: <20261212101152.1472-1-arpe1618@gmail.com>
+        Sat, 12 Dec 2026 02:13:34 -0800 (PST)
+From: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
+Subject: [PATCH v5 0/5] arm64: dts: qcom: shikra: Enable audio on EVK
+ boards
+Date: Sat, 12 Dec 2026 15:43:17 +0530
+Message-Id: <20261212-shikra_audio_dts-v5-0-169069ec1cd7@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -112,228 +117,125 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAD0eHWsC/32O0Q6CMAxFf4Xs2ZEJiOiT/2EI2UaRqjBZN6Ih/
+ LsDTXwzaZuc5vbeTozAIhA7RhOzMCKh6QPsNhHTrewvwLEOzBKR5NvQnFq8WVlJX6OpakdcNik
+ kqYK0UJKFs4eFBp+r5bn8MHl1Be0Wn6/CwuBDlvvJWiRn7Gt9ZMyW7Z/MMVtKcN2AAlGIQ5bvT
+ 4YoHry8a9N1cRisnOf5DQ1Vg8DhAAAA
+X-Change-ID: 20261026-shikra_audio_dts-af3e23be38ba
+To: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, Abel Vesa <abel.vesa@oss.qualcomm.com>,
+        Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797070410; l=3123;
+ i=mohammad.rafi.shaik@oss.qualcomm.com; s=20260424;
+ h=from:subject:message-id; bh=iWCTA0IUwUNxSer3oK1wbJWghiag8Hvr4nb7kqg/xCQ=;
+ b=UJTO/7BxX1064SOa6zsy5O6BrCfcpYyxD6WiPxlZA0S6HuXu8nWN8bRlIIVy+OXMohc1+UKd+
+ Fvn99/QVYlECnOl+uJBKybrXx+6mvyuZTzdKa9fuPT+9twSqdKVfyoM
+X-Developer-Key: i=mohammad.rafi.shaik@oss.qualcomm.com; a=ed25519;
+ pk=KZedmYgMGYOzuTpLGv56tdrL+pTLDP8pdmfQ91xemiA=
+X-Authority-Analysis: v=2.4 cv=Zs14uN7G c=1 sm=1 tr=0 ts=6b1d1e50 cx=c_pps
+ a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=PwBYa9Ld8BehLEQJXyUA:9
+ a=QEXdDO2ut3YA:10 a=OpyuDcXvxspvyRM73sMx:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA0MCBTYWx0ZWRfX+s5zXke8Kvq2
+ OFRO3OhMfEuDHRiNqt6G04HqSd8RuPJI/BtN2dN2uQSV2zIUu5pvUCkEZ7A/DpgqrxANh9Tazjq
+ cihEKYyBlLEGAthqUY+y2lWj2s7GQKv2wIMVgP59Phb/1j2cx9Gnp6K298ArEHqqI8/o+zfrWm0
+ 2GW6lNd2WnXSGfcvs5uSzbKGQocAavrBURw/6Xq/pu1AVMkCB+c49Vbh58xZbqZDwKzfIy9NEJU
+ sHGVT692H1g2wQGdCxqFCzOj7tag2rNn4euCQtXqyGpW07L8MJbO8GqOLuy9xojHG7HKYZ3YLA6
+ +p+1aqk/8W209mJws/lsDf9nUPjaKzaCUJLn1Prkyb5QSFIOyX2x4XWjF4Aoyt/CfbMS1HaqtCg
+ XAFNvnBQIKQP6E4JDCrEO0Ogs5hkjQfwTqF57vshz5Qu3ESuA0FxlVVou/SFL1aeqbjdQj8j+cC
+ 0OLXHwzkA5X3ZiaSX4w==
+X-Proofpoint-GUID: Is1lMCWlvFcZTNpbw_v09UlBz62fMvrh
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA0MCBTYWx0ZWRfXx5W+mffyw2lb
+ orAGjRsrGD7BtLJVjdNucfgvbluPMaJSHaTj+Sxk1ziqkrUZtfByurlCpxqRFbCck75GY3wsFIo
+ xkWz9s8XWOPPCQSbUtadNSbvMluLzTo=
+X-Proofpoint-ORIG-GUID: Is1lMCWlvFcZTNpbw_v09UlBz62fMvrh
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-12_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 impostorscore=0 clxscore=1015 suspectscore=0 malwarescore=0
+ priorityscore=1501 spamscore=0 bulkscore=0 lowpriorityscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612120040
 
-The entity of a VM_BIND submitqueue is attached to the per-VM scheduler,
-and msm_gem_vm_close() calls drm_sched_fini() on that scheduler when the
-file is closed, which frees its run queues. The submitqueue, and with it
-the entity, is only destroyed on its final put, though, and every
-VM_BIND job holds a reference to it, also after userspace has closed
-the queue.
+This series enables the Shikra audio path on EVK targets by adding the QAIF
+CPU endpoint, GPR/APM/PRM services, SoundWire and LPASS macro nodes, and
+board-level sound card wiring for CQM, CQS and IQS variants.
 
-msm_gem_vm_close() waits for the fences of VM_BIND jobs first, but when
-a job is killed, e.g. on SIGKILL while the process exits, the scheduler
-signals the fence of the job before it frees the job. The free can then
-drop the last reference to the queue after drm_sched_fini() has run, and
-the final put calls drm_sched_entity_destroy(), which reads the freed
-run queue in drm_sched_entity_flush().
+Shikra EVK variants use different audio components and processing
+architectures:
+- CQM/CQS use an I2S-based path with WSA885x amplifiers and
+  PM4125 + Rouleur codec components.
+- CQS uses modem-DSP based audio processing.
+- IQS uses a third-party MAX98091 codec with modem-DSP support.
 
-Keep the VM_BIND queues of a VM on a list until their entity has been
-destroyed. Once msm_gem_vm_close() has waited for the VM_BIND jobs, and
-before it tears down the scheduler, have it destroy the entities of the
-queues that are still on that list, closed or not. The final put of a
-queue now only destroys its entity if that has not happened yet, in
-which case the scheduler is still alive.
-
-This does not change which VM_BIND jobs are cancelled: after that wait,
-the entities have no jobs left, unless merging the fence of a job into
-vm->last_fence failed. Closing a queue still neither waits for its jobs
-nor cancels them.
-
-This was found with an AI coding assistant, which also drafted this
-patch and its changelog. It has not been reproduced, and the change
-has only been compile-tested.
-
-Fixes: 92395af63a99 ("drm/msm: Add VM_BIND submitqueue")
-Fixes: 2e6a8a1fe2b2 ("drm/msm: Add VM_BIND ioctl")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jiwoo Kim <arpe1618@gmail.com>
+Signed-off-by: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
 ---
-Unchanged since v6, where it was reworked after Sashiko's review of v5.
-v5 destroyed the entity when userspace closed the queue, which made
-DRM_IOCTL_MSM_SUBMITQUEUE_CLOSE wait for and, on a fatal signal, cancel
-the jobs of the queue. Now closing a queue behaves as in msm-next, and
-msm_gem_vm_close() destroys the entities after its wait for the VM_BIND
-jobs.
+Changes in v5:
+- Rebased on the latest upstream tip, as all dependent driver patches have been applied.
+- Added QAIF defconfig changes, as the QAIF driver has been applied.
+- Dropped patches 1, 2, and 7 from v4, as they have already been applied.
+- Link to v4: https://patch.msgid.link/20261026-shikra_audio_dts-v4-v4-0-cfebe0809467@oss.qualcomm.com
 
-If the reference count of a queue has already dropped to zero when
-msm_submitqueue_destroy_vm_bind_entities() finds it, the final put is
-waiting for bind_queues_lock. The entity then has no jobs, so it is
-destroyed under the lock, and the final put skips it.
+Changes in v4:
+- Rebased onto the latest tip, as the SoundWire changes and new QAIF DAI IDs have been merged.
+- Added Reviewed-by tags from v2.
+- Fixed need-pick issues reported by Konrad.
+- Updated the commit description as suggested by Abel.
+- Link to v3: https://lore.kernel.org/all/20260917-shikra_audio_dts-v3-0-9a49e1ca6370@oss.qualcomm.com/
 
-Trees older than v7.3 lack ea69d489d3a6 ("drm/msm: Rework queuelock"),
-and there ctx->queuelock is a spinning rwlock, which
-msm_submitqueue_create() and msm_submitqueue_remove() hold where this
-patch takes bind_queues_lock. Those trees need ea69d489d3a6 or an
-adapted backport.
+Changes in v3:
+- Rebased on top of AudioCoreCC/CSR dependency series (v5)
+- Dropped v2 patch 2 and moved it to the driver series.
+- Updated the defconfig patch description for better clarity.
+- Link to v2: https://patch.msgid.link/20260910231642.1794948-1-mohammad.rafi.shaik@oss.qualcomm.com
 
- drivers/gpu/drm/msm/msm_gem.h         | 12 ++++++
- drivers/gpu/drm/msm/msm_gem_vma.c     |  8 ++++
- drivers/gpu/drm/msm/msm_gpu.h         |  4 ++
- drivers/gpu/drm/msm/msm_submitqueue.c | 58 ++++++++++++++++++++++++++-
- 4 files changed, 80 insertions(+), 2 deletions(-)
+Changes in v2:
+- Added GPR node for audio IPC
+- Added QAIF CPU node
+- Link to v1: https://patch.msgid.link/20260910231642.1794948-1-mohammad.rafi.shaik@oss.qualcomm.com
 
-diff --git a/drivers/gpu/drm/msm/msm_gem.h b/drivers/gpu/drm/msm/msm_gem.h
-index 3825e8f07a14..6b101307100a 100644
---- a/drivers/gpu/drm/msm/msm_gem.h
-+++ b/drivers/gpu/drm/msm/msm_gem.h
-@@ -78,6 +78,18 @@ struct msm_gem_vm {
- 	 */
- 	struct drm_gpu_scheduler sched;
- 
-+	/**
-+	 * @bind_queues: The VM_BIND submitqueues whose entity is attached to
-+	 * @sched and not destroyed yet, including the ones that userspace has
-+	 * closed already but that jobs still hold.
-+	 *
-+	 * Protected by @bind_queues_lock.
-+	 */
-+	struct list_head bind_queues;
-+
-+	/** @bind_queues_lock: Protects @bind_queues */
-+	struct mutex bind_queues_lock;
-+
- 	/**
- 	 * @prealloc_throttle: Used to throttle VM_BIND ops if too much pre-
- 	 * allocated memory is in flight.
-diff --git a/drivers/gpu/drm/msm/msm_gem_vma.c b/drivers/gpu/drm/msm/msm_gem_vma.c
-index 4655cf73ac76..39298c2dd204 100644
---- a/drivers/gpu/drm/msm/msm_gem_vma.c
-+++ b/drivers/gpu/drm/msm/msm_gem_vma.c
-@@ -1008,6 +1008,8 @@ msm_gem_vm_create(struct drm_device *drm, struct msm_mmu *mmu, const char *name,
- 			goto err_free_dummy;
- 
- 		init_waitqueue_head(&vm->prealloc_throttle.wait);
-+		INIT_LIST_HEAD(&vm->bind_queues);
-+		mutex_init(&vm->bind_queues_lock);
- 	}
- 
- 	drm_gpuvm_init(&vm->base, name, flags, drm, dummy_gem,
-@@ -1072,6 +1074,12 @@ msm_gem_vm_close(struct drm_gpuvm *gpuvm)
- 	if (vm->last_fence)
- 		dma_fence_wait(vm->last_fence, false);
- 
-+	/*
-+	 * A VM_BIND queue, closed or not, can outlive the file as long as a
-+	 * job still holds it, so destroy the entities before the scheduler:
-+	 */
-+	msm_submitqueue_destroy_vm_bind_entities(vm);
-+
- 	/* Kill the scheduler now, so we aren't racing with it for cleanup: */
- 	drm_sched_stop(&vm->sched, NULL);
- 	drm_sched_fini(&vm->sched);
-diff --git a/drivers/gpu/drm/msm/msm_gpu.h b/drivers/gpu/drm/msm/msm_gpu.h
-index bbf8a42076c6..d75603dfb6ff 100644
---- a/drivers/gpu/drm/msm/msm_gpu.h
-+++ b/drivers/gpu/drm/msm/msm_gpu.h
-@@ -612,6 +612,8 @@ static inline int msm_gpu_convert_priority(struct msm_gpu *gpu, int prio,
-  * @lock:      submitqueue lock for serializing submits on a queue
-  * @ref:       reference count
-  * @entity:    the submit job-queue
-+ * @vm_bind_node: for a VM_BIND submitqueue, node in the VM's list of them,
-+ *             see &msm_gem_vm.bind_queues
-  */
- struct msm_gpu_submitqueue {
- 	int id;
-@@ -626,6 +628,7 @@ struct msm_gpu_submitqueue {
- 	struct mutex lock;
- 	struct kref ref;
- 	struct drm_sched_entity *entity;
-+	struct list_head vm_bind_node;
- 
- 	/** @_vm_bind_entity: used for @entity pointer for VM_BIND queues */
- 	struct drm_sched_entity _vm_bind_entity[0];
-@@ -741,6 +744,7 @@ int msm_submitqueue_query(struct drm_device *drm, struct msm_context *ctx,
- 		struct drm_msm_submitqueue_query *args);
- int msm_submitqueue_remove(struct msm_context *ctx, u32 id);
- void msm_submitqueue_close(struct msm_context *ctx);
-+void msm_submitqueue_destroy_vm_bind_entities(struct msm_gem_vm *vm);
- 
- void msm_submitqueue_destroy(struct kref *kref);
- 
-diff --git a/drivers/gpu/drm/msm/msm_submitqueue.c b/drivers/gpu/drm/msm/msm_submitqueue.c
-index cdfc7a6c6848..cf0c26216744 100644
---- a/drivers/gpu/drm/msm/msm_submitqueue.c
-+++ b/drivers/gpu/drm/msm/msm_submitqueue.c
-@@ -89,8 +89,20 @@ void msm_submitqueue_destroy(struct kref *kref)
- 
- 	idr_destroy(&queue->fence_idr);
- 
--	if (queue->entity == &queue->_vm_bind_entity[0])
--		drm_sched_entity_destroy(queue->entity);
-+	if (queue->entity == &queue->_vm_bind_entity[0]) {
-+		struct msm_gem_vm *vm = to_msm_vm(queue->ctx->vm);
-+
-+		/*
-+		 * Unless msm_submitqueue_destroy_vm_bind_entities() destroyed
-+		 * the entity already, its scheduler is still alive.
-+		 */
-+		mutex_lock(&vm->bind_queues_lock);
-+		if (!list_empty(&queue->vm_bind_node)) {
-+			list_del_init(&queue->vm_bind_node);
-+			drm_sched_entity_destroy(queue->entity);
-+		}
-+		mutex_unlock(&vm->bind_queues_lock);
-+	}
- 
- 	msm_context_put(queue->ctx);
- 
-@@ -117,6 +129,43 @@ struct msm_gpu_submitqueue *msm_submitqueue_get(struct msm_context *ctx,
- 	return NULL;
- }
- 
-+/*
-+ * Called by msm_gem_vm_close() when the file is closed, before it tears down
-+ * the VM_BIND scheduler.  The VM_BIND queues of the file, including the ones
-+ * that userspace closed already, can outlive that as long as a job still holds
-+ * them, and their final put would then destroy the entity after the scheduler.
-+ */
-+void msm_submitqueue_destroy_vm_bind_entities(struct msm_gem_vm *vm)
-+{
-+	struct msm_gpu_submitqueue *queue;
-+
-+	mutex_lock(&vm->bind_queues_lock);
-+
-+	while ((queue = list_first_entry_or_null(&vm->bind_queues,
-+						 struct msm_gpu_submitqueue,
-+						 vm_bind_node))) {
-+		list_del_init(&queue->vm_bind_node);
-+
-+		/*
-+		 * The final put is in progress, and waits for bind_queues_lock
-+		 * before it frees the queue.  No job holds the queue anymore,
-+		 * so there are no jobs on the entity to wait for.
-+		 */
-+		if (!kref_get_unless_zero(&queue->ref)) {
-+			drm_sched_entity_destroy(queue->entity);
-+			continue;
-+		}
-+
-+		/* Destroying the entity can wait for the jobs queued on it: */
-+		mutex_unlock(&vm->bind_queues_lock);
-+		drm_sched_entity_destroy(queue->entity);
-+		msm_submitqueue_put(queue);
-+		mutex_lock(&vm->bind_queues_lock);
-+	}
-+
-+	mutex_unlock(&vm->bind_queues_lock);
-+}
-+
- void msm_submitqueue_close(struct msm_context *ctx)
- {
- 	struct msm_gpu_submitqueue *queue, *tmp;
-@@ -266,6 +315,11 @@ int msm_submitqueue_create(struct drm_device *drm, struct msm_context *ctx,
- 
- 	list_add_tail(&queue->node, &ctx->submitqueues);
- 
-+	if (vm) {
-+		guard(mutex)(&to_msm_vm(vm)->bind_queues_lock);
-+		list_add_tail(&queue->vm_bind_node, &to_msm_vm(vm)->bind_queues);
-+	}
-+
- 	return 0;
- }
- 
--- 
-2.43.0
+To: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+
+---
+Mohammad Rafi Shaik (5):
+      arm64: dts: qcom: shikra: Add soundwire and macro nodes
+      arm64: dts: qcom: shikra-cqm-evk: Enable sound card support
+      arm64: dts: qcom: shikra-cqs-evk: Enable sound card support
+      arm64: dts: qcom: shikra-iqs-evk: Enable sound card support
+      arm64: defconfig: Enable Qualcomm QAIF driver
+
+ arch/arm64/boot/dts/qcom/shikra-cqm-evk.dts  | 196 +++++++++++++++++++++++
+ arch/arm64/boot/dts/qcom/shikra-cqm-som.dtsi |   5 +
+ arch/arm64/boot/dts/qcom/shikra-cqs-evk.dts  | 224 +++++++++++++++++++++++++++
+ arch/arm64/boot/dts/qcom/shikra-iqs-evk.dts  | 163 +++++++++++++++++++
+ arch/arm64/boot/dts/qcom/shikra.dtsi         | 172 ++++++++++++++++++++
+ arch/arm64/configs/defconfig                 |   1 +
+ 6 files changed, 761 insertions(+)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261026-shikra_audio_dts-af3e23be38ba
+
+Best regards,
+--  
+Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
 
