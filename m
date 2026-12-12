@@ -1,47 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797071774;
-	b=X2j8R+AsiH0Jhxo5Gm/fKfZjCLZax2mF7PPzUZvh9IgA1t7rXJZwJCqNV2pj8Aio/joR
-	 2PY3eTwsRn6WCcc2tmVTBnw86V2fZUXpzyCc/Oo6rIOf1fSOpRO7EdnEaBazC+dIrZYfX
-	 1r9ZFUwurh11x8sW9w/eDBULproFRU1/LIkCIFcOY6pKVh0nqGzEk0x+PVVRgoBVox7Y/
-	 vjn03HF4OrjwcRolpbPZlToSz3hciLzGJP6YU+SXeWUrUlj4rAauGzRL17EO5WwN9rDeJ
-	 ygozk0FC1Wm/VyOQ139juSYMf8LBqNe5lcBAG+kIHEsl2X2QRhHi8FzL5my3YsbH52Q==
+	t=1797072441;
+	b=dHNsWHntT4nGyNljC1QBhYt3NYVCIKGMqEj/KPAsjmEJ9e+RUYA0Im+c3ZljgqAbFOOE
+	 3zmoJqYA7cHsZ9KceXGiasQMgS1LPXImmZS9epQhMqfBp6b772T06k879j4Mm8VYwcrhJ
+	 f6TMbvEGVB0smqKmCx7dTPx8X8Y3nLhgYGas5sxK/IW5obX6rm8r2OjKUnrcmW3NRtoLH
+	 +V5Dx/k0PlxJNF53Y9DtlEtRjw7BFtZRqchQ5uuSzDOpGVMF/f9C9RsfiuV/dQHLqRCyC
+	 QrswyBbYkh3dSfYZEnQPwalqJcY3RalsqeT+IVL3gZpA1At/07amtAz+W7gEDaZGzDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797071774;
-	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Message-ID:Date:
-	 MIME-Version:User-Agent:Reply-To:Subject:To:Cc:References:From:
-	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=QLiO3EvJ3PtbsA74/99wbOIsOzn6f0k8iqfDcxhhOU4=;
-	b=bH9x8+orgq7CTl5XdDsxPHMj+R51RzXFqF/vJL00R0W+sFdXmlWtc2oo1JDf82DTt6TZ
-	 gHsHRrS6N/HsMQ1ULg8HAHq5W7X6v/Tlzfsp0kTmPCYr2deZjk4klOVZXqqgcWBh+5UfI
-	 9dYxfan8PSt9+4glIsqhB4H35fkq8wJONBKfaGHA7STiklVZ2zTY/a4Td2ABmWG9XXJrD
-	 Qoa1gYz4yUUypanrxHMlP1Zyr7LD76VEJfIyKcuPmYz/JCp05hNTfarGAlnWWnxHUvI1F
-	 bzutWriC51FfngFpJmV++1AIi16F45CT/Kry/hJE6r/doDjeu7ld6bn0PsKU6Ib5zfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797072441;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=jzg+d8K8uT47SdhnLN71At+2GwygVvThSLhtZ09e3MU=;
+	b=N/3ZZLYX/WL/Vnl+t5tyEyEYyIk/eSqCBGSQGh/rLByKkT0K2W63FR8wgGlgAgUl+s3g
+	 1ab9juMRvJpB6MyiRSAP6iVXQJQo9VJNKaoopITLOPLsJ27/cDSMxs61mb7QbkRgnLPNk
+	 AZzeWFnBHVIvdDaKwzygb7NH072wWODs9kAfMlYj/q1Cum+69AHuosOc5tStpNxhwJTIv
+	 hJtT91Sth8zsIxRP191NdevDv7cP5TKXzsgUlC6LbWRIoOp9e2IDQC6lPErfVdyK+956F
+	 1haiDcr6f+qRjuvCD9HvBdxtlnueaYmbyvtXHn3LHls73NGdwixew26sR6sIu6vKskA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=radxa.com;
-	spf=pass smtp.mailfrom=radxa.com;
-	arc=none smtp.remote-ip=54.92.39.34
-Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uk4lEd1w;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A1C5606A31A;
-	Sat, 12 Dec 2026 10:36:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A1C5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
-X-QQ-mid: esmtpgz11t1797071757tc96d4961
-X-QQ-Originating-IP: OzBAZtWw3gXVJ7YsDCoXs1W01pTULQCTJXRA5phj8sU=
-Received: from [127.0.0.1] ( [180.159.160.209])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Sat, 12 Dec 2026 18:35:54 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 16286496657125143798
-EX-QQ-RecipientCnt: 13
-Message-ID: <A7CA155581B3CC4D+0279f51d-31ac-4ef7-8195-a044bb8a6970@radxa.com>
-Date: Sat, 12 Dec 2026 18:35:54 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1997F606A31A;
+	Sat, 12 Dec 2026 10:47:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uk4lEd1w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0C2B1F01562;
+	Sat, 12 Dec 2026 10:47:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797072440;
+	bh=jzg+d8K8uT47SdhnLN71At+2GwygVvThSLhtZ09e3MU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Uk4lEd1wgNzwGgeYCv+70alLFrhqEH2ihrUgBouH9xfFHsCIyl6UfkK96ewhrskSK
+	 rDn/N2Y71D7v2bgdcUnpP/upUEYXnBxem3zKA+1I9A9dx0I24EThKlaGxOmtlSYVfP
+	 vTtcEa0NUnalFDskR4pSyCeSW8FCxbln4EWDJQe282MitNRizIEYpDEOyMmeb3THIn
+	 yX8ZVZGT2Rq8m9v8C+oSth117FJy569u88l2EjJFsim35yCf+ZbItf4lPQAqaUR01V
+	 uwVNItJIWwnyXLFDFxhp7oASwN/SUdQQAjGJFEfjCKwqXYcT6AEcOhHGpsrx600D9W
+	 bD30A9ShKqS7A==
+Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
+	id BD65C37423F3; Sat, 12 Dec 2026 10:46:49 +0000 (GMT)
+Date: Sat, 12 Dec 2026 10:46:49 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Hao Jiang <haojiang@stu.pku.edu.cn>
+Cc: Srinivas Kandagatla <srini@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ASoC: q6routing: unregister component before kfree
+Message-ID: <f8bb807e-55bb-4ee7-ac13-43c7ceef0a31@sirena.org.uk>
+References: <20261212093012.2753865-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -51,70 +62,33 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Reply-To: sophon@radxa.com
-Subject: Re: [PATCH v2 10/10] arm64: dts: qcom: qcs6490-radxa-dragon-q6a:
- Align reserved-memory with latest firmware map
-To: Shigeaki Asai <asai.6265@gmail.com>
-Cc: andersson@kernel.org, konradybcio@kernel.org,
- konrad.dybcio@oss.qualcomm.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, dmitry.baryshkov@oss.qualcomm.com, abelvesa@kernel.org,
- dragon@radxa.com, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
-References: <20261211-dragon-q6a-feat-fixes-v2-10-213d08b9c7df@radxa.com>
- <20261212074524.3544285-1-asai.6265@gmail.com>
-From: Xilin Wu <sophon@radxa.com>
-Organization: Radxa Computer (Shenzhen) Co., Ltd
-In-Reply-To: <20261212074524.3544285-1-asai.6265@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpgz:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: MTGYztYhR5ETXAVJ785eEDVr1ZasgppqtGDTegajnxuuTi+2gvC9Fn6Q
-	96u6TooZ2Awt3soMMWw1jvvfJ8ejzJDlQAQVDxpGKeWx/IBhakh8UJ00MHUiJGBFDF+wLA7
-	v83v6AWivDHV6qxOnRmLfagUsxaOgNDzyhCj3K+dn8gdAkYVI/IGepl2x0RMHNh9FnpkcsT
-	FLIx6SfM1BMZYu23puBlFMtytK4Qhk2Y36knb4VeyPdjk3aUcZ83QKgVJVsluTLiR8HJTNC
-	+122wj7HdubBIF5UnQcmLXKlxvmusFjEP8BXEFNU44ZHMO9RDT4HC02fns8ohM2FKTRBQ2M
-	TulI24Lx+cxaGwkxdelfHOYwZ9on8li0XCf2j+NjSQ6uyEV6RuKooAe7zoS9iKrdRdMQYEJ
-	fxrVQm3PjOnZHrIT/zUmRuBR/uCSh66767StNoGibd5w/U9TmQlSeg3e1Tbg0An8HpUXj0U
-	0PIn7f//vEvykcL0hxe5ICvG49bW4KWFWonXZvopVkkShpzFB1K1Yl6mFpzia4dvL68vhnq
-	yEhw+z+S/0Sea+tKL/EDVfO4qLkfmhxEuP///qwi6kvrbmLAdBfp1QWx5PhXN5+wyNTwBxL
-	JMLRzIg1zK33SyucCwYhp3hGJPPCpXRvkEeriiGg6lbsTr0jIM0AsYfOysfBJVzmVdB/H0a
-	tqahquiVAcAsOw4pE+0suHNvY9DJNj/W/JpsJW51iuRPJfd8ib/6IBc7YIaigQUU1dTEvlY
-	/KK6Fl2LHthvKC09t6sBHKotwKLX48I+XCoHjuEfcG8LUbQpt7plMNRGoCOQT5VIa7TdIQ5
-	q84ZWwGK9iTj5ft149o9X/Zd7cCFgpTWNfISRdqsdEx1/pD93AJwuk8H9ZF/zrTozUtxKej
-	4xGpUCpgJyKRja5ee+rbgcu0HVKvn2PnevIW9vnbbZ2JLWgfwgsy4QwdZwY5I9p1C5U292G
-	nsNiJUaO/zNMBoeY9DjA7mi0dLT02/IgEyJdMPYIXRcsxK6ti4CQAaVvTZ7BPkm27XZYR8/
-	8xJtyFFEhzZS7o58EhbCvK+Jf2KDGE+MDFc5r8Lg==
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-X-QQ-RECHKSPAM: 0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="mHCo24P/u383zK4s"
+Content-Disposition: inline
+In-Reply-To: <20261212093012.2753865-1-haojiang@stu.pku.edu.cn>
+X-Cookie: snafu = Situation Normal All F%$*ed up
 
-On 12/12/2026 3:45 PM, Shigeaki Asai wrote:
->> -		video_mem: video@88e00000 {
->> -			reg = <0x0 0x88e00000 0x0 0x700000>;
-> ...
->> +		video_mem: video@8fe00000 {
->> +			reg = <0x0 0x8fe00000 0x0 0x500000>;
-> 
-> This patch reduced video_mem from 7 MB to 5 MB.
-> The iris Gen2 firmware (vpu20_p1_gen2_s6.mbn) requires 7 MB; since this
-> is no longer available, the process fails with the error
-> "firmware download failed -22."
-> 
-> If the Gen2 file is present, the system does not fall back to the Gen1
-> version.
-> 
-> Removing the Gen2 file allowed iris to boot using the Gen1 firmware
-> (vpu20_p1.mbn, 5 MB).
-> 
-> I tested the above three points on a Radxa Dragon Q6A (QCS6490) with
-> Kodi on a 7.4-rc6 kernel with this patch series and the linux-firmware
-> 20261124 version files.
-> 
-> The problem was investigated with the help of Claude (AI).
 
-Yes you're right. I will fix it in v3. Thanks for testing and feedback!
+--mHCo24P/u383zK4s
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
--- 
-Best regards,
-Xilin Wu <sophon@radxa.com>
+On Sat, Dec 12, 2026 at 05:30:12PM +0800, Hao Jiang wrote:
+> q6pcm_routing_remove() frees routing_data while the ASoC component that
+> the same driver registered in probe() is still registered.  probe() ends
+> with dev_set_drvdata(dev, routing_data) and
+
+This doesn't apply against current code, please check and resend,
+
+--mHCo24P/u383zK4s
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCax0mAQAKCRAv73Ows9A4
+iXroAP9aEqhvEoqCI18yr6Kxy56Dc4ER0DHR+VtaIJurCFsI0wD+JU8A41X1gGe+
+WNHXRAcfK2reRpxCWBSohrBRdvZ/8Ag=
+=kcQh
+-----END PGP SIGNATURE-----
+
+--mHCo24P/u383zK4s--
