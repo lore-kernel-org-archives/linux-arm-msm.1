@@ -1,61 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=81.91.87.87
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797083185;
-	b=S32QFYW6S6JHh1gaktxGf8/BdxhgoO5lJHvkFjCNStqWss0Zi1qc97c6kIRQd5QiF3B1
-	 I1+GUs8660dZUQD86Z2osEw17sHQe3qon90lSuC5gkCRfA/X5ZjTOMcUbEWPz1sbCWhqH
-	 clVlZKIc8sg3qjrajmG9aeEG3Z7P9mQrbeTUuCz4zITxGhWFMMdNsB32jVhBexmK0I8ra
-	 KLlvlFqx49qulCYaZn7ALJF/QbwTy8SNu96+vhO/bTgFPwQlIv21YGzc3jTXi+FPBp2+r
-	 x4i76EMn5/9NxgV3oVMMP+a1aptnYKzMfmc40Og81FWfGmv4d/vxY5BnhOnIodAuzvA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797083185;
-	h=DMARC-Filter:Received:Received:From:Organization:To:Subject:Date:
-	 User-Agent:Cc:References:In-Reply-To:X-KMail-QuotePrefix:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Content-Disposition:Message-Id:
-	 X-Pylter4U-dkim-type:DKIM-Signature:X-W4U-Auth;
-	bh=1JVgdASWQZ6JLOcg768ZZ9gp5QfgnuzglfI29JHDM84=;
-	b=Y9qfusRtAt/T4DduUswjoNcL/eZ2Hkfbo68bzMNsL/iVnE7MxZMH8WuSaHC2nEF725Kq
-	 lvntNfjdKVrn1CbXbSozAHnDY8DpiQyH31ORkWlZI8V9X0LlJSPT+LORqFBqdLFShtVul
-	 5nCarnQZLzRzbDU5VaGeB6KebHGteCTHYmqlbN/jBsfzSDIpu7qde2W1udhdabwFo4y0W
-	 7OKg4iZf99BDyGrZaJh/EmZD30YiKDO6Ho2kk8JpZkKY4Gxi/ca+D9usRH+BtLeWgoIWX
-	 WUFXlYzcp+hXzxcZ0A1YoezS3m8Qcy82yosFKHovUlF1vZZJL1CzCSS7X0laJKwPPtQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pikron.com;
-	spf=pass smtp.mailfrom=pikron.com;
-	dkim=pass header.d=pikron.com header.i=@pikron.com header.a=rsa-sha256 header.s=w4u header.b=qLfb78EI;
-	arc=none smtp.remote-ip=81.91.87.87
-Received: from mx-8.mail.web4u.cz (smtp7.web4u.cz [81.91.87.87])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.125.188.123
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797085756;
+	b=CXw2Ot1QzsxcrsgDPyL5qGRWAW16d69A+ykJ1WScpMLqzPFDuCOGgVqlBFtpnB3Y0D5L
+	 cC6z1WV9V8LSNW7KI1nBDInRaThEjWzO0ljQACr5/BwHX4GtIEzhAHk0nUNWbMiSQUUwa
+	 pM9tQjjUJ6Vtk86W8sAG96zbsu/91JbiaHz+QHnSgiJBR3nWO6FA3aafj6gg13RWs1rl7
+	 3KTcB/OTdqS+75b1T62qlm4XR7jb0jmgR5L1gSxQjr5IMVrZDXRmSUDgDhb5qwYErwuA2
+	 pxzZJVl00JNp+SbDvLyG7jk+s3rs96QKdfZKVtOcEE+dwwC047Dl3+Ny1ihtoOnwaQw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797085756;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=GsNdGDz85wcRs4zpunEKekxe7eTVyVM5b9kB8fmbzaQ=;
+	b=SFGk4ZH8u6cmzko5ZX/cy1aML3fV9IkCS1O5YncP1epX3Qa/1uHTM4CV39McqSSrEY6s
+	 AEa1NzawX6CW4RMqIX9JwhEDHDaQm8yVWRRXMqB7eziHWqQaIOlpWdDMaRD/NBwKBJe97
+	 89TtJ4xyN/CfKnR1kr+2VTVUrFOprKxJWQhExrnovJKRLsOGcGHb6G/En5ywYWYKLRUCM
+	 kObto60ex7s21Tyc7xH2oRs5gIQSHEmtsLncUIEsS7ii5Oau8BM/nVdIk747QDaiwVAIJ
+	 5l0AipGxdIM1nBiKN8eLMX6OQOJJlVyFWrmisxWcisz42VfpKRk+sHhV6VaXRnxa0yw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=canonical.com;
+	spf=pass smtp.mailfrom=canonical.com;
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=VcuWnM8a;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.125.188.123
+Received: from smtp-relay-internal-1.canonical.com (smtp-relay-internal-1.canonical.com [185.125.188.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86D05606A31A;
-	Sat, 12 Dec 2026 13:46:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86D05606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pikron.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pikron.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F43B606A32C
+	for <linux-arm-msm@vger.kernel.org>; Sat, 12 Dec 2026 14:29:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F43B606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pikron.com header.i=@pikron.com header.a=rsa-sha256 header.s=w4u header.b=qLfb78EI
-Received: from mx-8.mail.web4u.cz (localhost [IPv6:::1])
-	by mx-8.mail.web4u.cz (Postfix) with ESMTP id 5A05320257A;
-	Sat, 12 Dec 2026 14:46:17 +0100 (CET)
-Received: from baree.pikron.com (unknown [84.242.78.234])
-	(Authenticated sender: ppisa@pikron.com)
-	by mx-8.mail.web4u.cz (Postfix) with ESMTPA id 13017201A93;
-	Sat, 12 Dec 2026 14:46:17 +0100 (CET)
-From: Pavel Pisa <ppisa@pikron.com>
-Organization: PiKRON Ltd.
-To: linux-sound@vger.kernel.org
-Subject: Re: [PATCH] ASoC: codecs: wcd934x: correct wcd934x_slim_set_hw_params mapping
-Date: Sat, 12 Dec 2026 14:46:16 +0100
-User-Agent: KMail/1.9.10
-Cc: linux-arm-msm@vger.kernel.org,
- Srinivas Kandagatla <srini@kernel.org>,
- David Heidelberg <david@ixit.cz>,
- Mark Brown <broonie@kernel.org>,
- Shen Xiaopeng <doloers@hotmail.com>,
- Takashi Iwai <tiwai@suse.de>
-References: <20261212123115.4811-1-ppisa@pikron.com>
-In-Reply-To: <20261212123115.4811-1-ppisa@pikron.com>
-X-KMail-QuotePrefix: > 
+	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=VcuWnM8a
+Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com [209.85.218.72])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id 63DF93F641
+	for <linux-arm-msm@vger.kernel.org>; Sat, 12 Dec 2026 14:29:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+	s=20251003; t=1797085748;
+	bh=GsNdGDz85wcRs4zpunEKekxe7eTVyVM5b9kB8fmbzaQ=;
+	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
+	 To:Cc:Content-Type;
+	b=VcuWnM8aSfvZZYwSy6GjTrnKYMqdBGDTkrE5nO71szDtow1N5jIKkyFs1isgaSRFC
+	 laV26Bv2nYA0VgOgcH1u4/C0gHBoe/5DZbZ4gIQ8Oqtip5wDk+wR3hqqDaNZUTinJE
+	 c8jzpP3TFhcFYRVbWmyjemYAFeFKtYBpGtQ3Fw2sdjQPxMmZhLU0Tskdplw6l16H5w
+	 JDQHvjyZYzIxPGcleyYVDpNXcFm6sgOQDOo9oTVqyrzBMkWpks1PGOiNh7L1pXXLXZ
+	 7D8y7f+R9xkMD3Ed3eEQmDHOt2HsJ38jlFdh2okLc1zMM+wANKNAHB6KULIZvUGAzz
+	 /+kfVdEKGCZUrJ0Dbzp3cgX1bUKG0VmADILq3njvZgsby56W8jkmJn2ZXpbbAr1tWx
+	 pbaQNiROYqL4bXS6eDTf2pYOwfvysFBM00BjGjpQqLjdzBgTSOtSD2ZzL9Hilc5xLs
+	 gkQzaEEssVix4cAyj+Gt9mOcxTJivzwaiOQ0LUGAMlDMo/gUn9Imya69wYu2xRhuiF
+	 WjeJgce0EQiACgtNpZJr8oaBtwjwB8hnJxmFGhO4GLMT6LzpN8/ehiAc6+NRnykokc
+	 GC+BWMzc0w2UlT+tB9mzRvgUSXjXjZf+MUF1vw5Wrk8Ss3Xya34USW4iGVrNNJCAhw
+	 kghTE3dJGw3pZASv3+WNY8LY=
+Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c55c62103eeso191149266b.0
+        for <linux-arm-msm@vger.kernel.org>; Sat, 12 Dec 2026 06:29:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797085748; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ikVvbM3Bx7TceHknvxjnhwN/0eQWlUTO91eq0NQ5K8U8uIHoXaoomW6rc+L3Ge3rTP
+         ohP3D30wUOIMDhB/yUWozHAAAZMKeOQCdHH4NhN5i95f8yAX1/uWK357gBl7z72z7O2K
+         5TT5c97rh1T9Ary5xbNV0Qj346HAC3SxqNxBtluoElvgE4qzZ+RNubbVBzyXBSBNPBbq
+         hzYl/0pfKBeeQihGzOZsT5/tkCDQxwnazrjJqssHnOnL0RIV8Rv9sPzmAOV5l5WVu/UA
+         Sd2Dmh4s4AEdRV/1jbGiEt1pnXpCKxFo4tN8Jq3tXEy6tZqONotNbjkyzmpt9wz4zRT4
+         tP4A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version;
+        bh=GsNdGDz85wcRs4zpunEKekxe7eTVyVM5b9kB8fmbzaQ=;
+        fh=AWAI6m1maPc7ogLFUBwpPpI3aWWpPkM6s2PG2wCrjmQ=;
+        b=CmGugydkIBWFKlmy6qsSLWukhde1yjcX7K6dA26l2GZ4dL67t9XiSOKpRAq4mLeSGD
+         3v0k7Q/s+I73t/OUOWryGWNfZYn58x7QUDtCWCCi3DVcQ3pjJtc5wg2HGHn+/CjS3U+O
+         bUMkT31z2Ow/HaEp9hdX7EMH8jhZtXb458/iYkzNO0dpjlE2mjBOFTzmy9hH4lfxckyC
+         +ebu9wnSa9EHTIYRPi/ghTRWGxZqSvXb1ygwlaa9ETAxP3C98B8SOV2AcMYKwdceraDN
+         3FbLJHqp93koc4gI2APh5IrkxAYqm3NqdWbFQI9EoLhfjT9QO+jMb275zV/edaqI2BG7
+         n55g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797085748; x=1797690548;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GsNdGDz85wcRs4zpunEKekxe7eTVyVM5b9kB8fmbzaQ=;
+        b=QqkU3LsaWrmcSoqSlnyjH8OMWqVCNGMCFGMZ7hTqJc8TEWJKjV38BmLEJersmk95wT
+         uZPkC5vYO9DNoW/1BWhpLc5vqUMIZ3Y6TARgBIM17/oGvi4Oet97Fv6fnOmI3h/y5u10
+         MBJKh72Xpt2ejwdry4aS05iZlR9jgWaSIaEu1n6SkwkPokr28A1HyamX5aHsjZJjCyP3
+         sGTBl2hEmz4bSW9h/1ruxRoGxJN+Gk5lQ6Mh3guLkKlXxMX9i/4liNNB7fxtpNG9hs5o
+         59HE2oZgYj+vBAu6vd4dlsTvKt5Qtu0OumQEGt9W5i9F5H7JKbAmp8PyuMn9ABF5Fsat
+         TeUg==
+X-Forwarded-Encrypted: i=1; AL+hErEVJVCU5e6Aw0zv3mo3YCy7c3DaP1qRB8m9/1wD6N+9nlZVnjAziAalbKx+oXG8fRy0qlplCeMbKst8SRuJ@vger.kernel.org
+X-Gm-Message-State: APuU4Z9aZKnNkeZpov915D3u6YKucpXhck27VDAb5I2FyukMkl80r3kC
+	xZ2mfM7Ch0+dnBJPi6g1ktkLflvRMXbjSW5AllNgYM8IpPgHgLLReE1l5T0Qof25cgJEUkYyfO+
+	eGHilKeWUu/+L4P+aZ6p7I2QP+3WDemWTdu7hjgvEc4NIG9Y7TSkUL04CI2Lv4nxukZTKeoHr9E
+	wHj5SD+B3QdFqP0ABW4Q7YEhlqMavEqWd4T68GfkI0+JseFcVgFuaUa0nulA==
+X-Gm-Gg: AZFdTZetpccvE5efsOntvy0uwbFxMM2Zgg7W9K0Enw0nASam0h6RqjNyPtFq66NS+s2
+	BTjEn6KZifdW2E84V2zzHgRjIBILEzpakQtWCzPnLEGh9pAV+P/tdYEfP7MDLnOBpGcfVtem0mY
+	FBnf9Lw8I0Cps0radgCYUyoED+7zTyN3iRBVddWcBPL6NLAt4ysG9VRLRA
+X-Received: by 2002:a17:907:da2:b0:c54:e214:d303 with SMTP id a640c23a62f3a-c55edb2b297mr130765366b.31.1797085747739;
+        Sat, 12 Dec 2026 06:29:07 -0800 (PST)
+X-Received: by 2002:a17:907:da2:b0:c54:e214:d303 with SMTP id
+ a640c23a62f3a-c55edb2b297mr130764066b.31.1797085747281; Sat, 12 Dec 2026
+ 06:29:07 -0800 (PST)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -65,329 +115,1584 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: Text/Plain;
-  charset="utf-8"
+References: <20261130-hp-elitebook-split-v1-0-6b44d2dde1a8@canonical.com>
+ <20261130-hp-elitebook-split-v1-1-6b44d2dde1a8@canonical.com> <axwsSXVMtXMSd2zy@zenbook>
+In-Reply-To: <axwsSXVMtXMSd2zy@zenbook>
+From: Tobias Heider <tobias.heider@canonical.com>
+Date: Sat, 12 Dec 2026 15:28:54 +0100
+X-Gm-Features: Aa3M54p_3eYdVBTEQqB0qi7l1OOKAlwBmBBf8iQOPegGM_CefVXFmvpgQ9cG7sw
+Message-ID: <CAARv3RTGBAZVmMLDVpTTt79MZaTBPP9LKy=hrU0A0X8ZFuH5JA@mail.gmail.com>
+Subject: Re: [PATCH 1/5] arm64: dts: qcom: Split HP EliteBook X G2q into a
+ common dtsi
+To: Bjorn Andersson <andersson@kernel.org>
+Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
-Message-Id: <202612121446.16290.ppisa@pikron.com>
-X-Pylter4U-dkim-type: user
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=pikron.com;
-	i=@pikron.com; q=dns/txt; s=w4u; t=1797083177; h=from : date : to :
-	subject; bh=ntcR8PtWHhq7otSiMl7P8/F0FfQkD4raWLmhbcq5m2U=;
-	b=qLfb78EIu+E/aw42Pq7k8cNLxXc9LbyZQp8yJI8e2rtUBluR92PIhKq7xsYx5MQ9o2Ao8
-	IEnryv4NtRkIs4tnyyfSgyW/69d0Iym0v0f39cFAfuh5mwlwMd+Q8jF6KTDORQv4L0wYsOM
-	6sf877O1t0KEqc9sAsi72YOuflh1twl5wZxOqYbFy9flMIOfrYp0vj9KfjZD84Qdq7tCKzG
-	+T+6hwAAlcmTZwPw2qRbz1FANkqSrQrieA+CkcMNAX04+MUODr1+5jzBfqCGrMKRkTD25ih
-	V81XFkCkEMFD4w8GqA8pQ/Pjhjm8rzegKesEsGVx9vDknLWXmZuRwfjwiQfA==
-X-W4U-Auth: cc616c9dfde4a3761fd029bc385cd73f2e5342d5
 
-Heallo David and others,
-
-the patch has been developed and tested on the sdm845-next
-branch of
-
-  https://codeberg.org/sdm845/linux.git
-
-But then it has been reaplied and corrected for for-next
-branch of
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound.git
-
-where is not applied the patch
-
-  ASoC: codecs: wcd934x: do not leak SLIM channel bits across ports
-
-which is superseded by my changes. The bug to access unrelated/
-out of bounds registers in the RX path=20
-
-  WCD934X_SLIM_PGD_RX_PORT_MULTI_CHNL_0(ch->port)
-
-was there before the superseded patch and has not been
-touched by it. The problem is that register access
-macro expect RX port numbers to start from 0 but
-the ch->port in the structure is shifted by 16
-(WCD934X_RX_START) to use separate port numbers from
-the TX path. The access of registers off by 0x40 is accessed
-in the results.
-
-As the real information about the registers structure
-is kept secret behind Qualcomm's walls, I cannot
-be sure that my reinterpretation of the registers
-meaning from the sources is correct. But level
-of code breakage found from the logical analysis
-is frightening and I wonder that the mismatch did
-not cause some more serious corruption.
-
-As I have received sashiko-bot@kernel.org now
-(attached below this e-mail), it seems that breakage
-goes even deeper, because
-
-WCD934X_SLIM_PGD_RX_PORT_CFG(p) definition is already
-adjusted to be indexed by port number increased by
-WCD934X_RX_START. So its seems that this Qualcomm
-to hide things is really decorative and in contrast to
-their proclamations during presentations Beyond Cyclictest:
-Deploying PREEMPT_RT in Mixed-Criticality Industrial Systems
-by Jitendra Sharma
-
-  https://youtu.be/KHWCktMHtCg
-
-I am usually working on the industrial and space critical
-open-source project and the phones which I could use
-(that is those I can trust and are based on mainline kernel)
-are only my short glimpse is spare time, but it seems
-that is is mess squared...
-
-Is there somebody with access to the real datasheet to check
-
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/inc=
-lude/linux/mfd/wcd934x/registers.h
-
-how WCD934X_SLIM_PGD_RX_PORT_CFG(p) is indexed and how
-are indexed.
-
-I am quite sure, that WCD934X_SLIM_PGD_TX_PORT_MULTI_CHNL_0/1
-cannot be indexed by 16+ value because it would overwrite
-WCD934X_SLIM_PGD_RX_PORT_MULTI_CHNL_0 which are indexed from zero
-for sure.
-
-#define WCD934X_SLIM_PGD_TX_PORT_MULTI_CHNL_0(p)		(0x100 + 4 * p)
-/* ports range from 10-16 */
-#define WCD934X_SLIM_PGD_TX_PORT_MULTI_CHNL_1(p)		(0x101 + 4 * p)
-#define WCD934X_SLIM_PGD_RX_PORT_MULTI_CHNL_0(p)		(0x140 + 4 * p)
-
-As for the MULTI_CHNL registers, from the sashiko report,
-it looks again that the bits should be set accumulated across
-all ports but previous Google AI and other sources
-indicated that multiple channels can be set per port
-and bits corerspond to the active channels in the port.
-But if sashiko analysis is right then there should
-be one accumulator for all RX channels and another
-for TX channels.
-
-		regmap_read(wcd->if_regmap,
-			    WCD934X_SLIM_PGD_PORT_INT_RX_SOURCE0 + j, &val);
-
-I am adding google search AI results a after sashiko,
-because it seems that the indexing is inconsistent
-through the source file.=20
-
-Missing return value setup in added return paths
-is good sashiko catch. So I would add correction in the PATH V2 version
-
-		ret =3D -EINVAL;
-		goto err;
-
-Best wishes,
-
-                Pavel
-
-                Pavel Pisa
-
-    phone:      +420 603531357
-    e-mail:     pisa@cmp.felk.cvut.cz
-    Department of Control Engineering FEE CVUT
-    Karlovo namesti 13, 121 35, Prague 2
-    university: http://control.fel.cvut.cz/
-    personal:   http://cmp.felk.cvut.cz/~pisa
-    company:    https://pikron.com/ PiKRON s.r.o.
-    Kankovskeho 1235, 182 00 Praha 8, Czech Republic
-    projects:   https://www.openhub.net/accounts/ppisa
-    social:     https://social.kernel.org/ppisa
-    CAN related:http://canbus.pages.fel.cvut.cz/
-    RISC-V education: https://comparch.edu.cvut.cz/
-    Open Technologies Research Education and Exchange Services
-    https://gitlab.fel.cvut.cz/otrees/org/-/wikis/home
-
-
-=2D---------  Forwarded Message  ----------
-
-Subject: Re: [PATCH] ASoC: codecs: wcd934x: correct wcd934x_slim_set_hw_par=
-ams mapping
-Date: Saturday 12 of December 2026, 13:45:17
-=46rom: sashiko-bot@kernel.org
-To: "Pavel Pisa" <ppisa@pikron.com>, linux-sound@vger.kernel.org
-
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-=2D [High] ASoC: wcd934x: RX_PORT_CFG() writes to IRQ regs with 0-based
-  port_num
-=2D [High] ASoC: wcd934x: per-port masks break multi-channel SLIMbus port
-  grouping
-=2D [Medium] ASoC: wcd934x: uninitialized or stale ret on port validation
-  error paths
-=2D [Low] ASoC: wcd934x: missing Fixes trailer on bug-fix commit
-=2D-
-
-commit a08321df7a108318f7a46bbe9fd4fff4bd3978ac
-Author: Pavel Pisa <ppisa@pikron.com>
-
-> ASoC: codecs: wcd934x: correct wcd934x_slim_set_hw_params mapping
+On Fri, Dec 11, 2026 at 6:02=E2=80=AFPM Bjorn Andersson <andersson@kernel.o=
+rg> wrote:
 >
-> The code ch->port directly for WCD934X_SLIM_PGD_RX_PORT_MULTI_CHNL_0
-> indexing, but the logical RX port numbers are shifted
-> by WCD934X_RX_START offset (16). The unrelated registers
-> has been accessed by this mistake.
+> On Mon, Nov 30, 2026 at 07:19:10PM +0100, Tobias Heider wrote:
+> > The HP EliteBook X G2q 14 AI will also be available with the Kalambo
+> > (X2P42100) SoC, which shares the same board design.  Move all
+> > SoC-independent description into a new x2-hp-elitebook-x-g2q.dtsi,
+> > leaving only the SoC include, model and compatible string in the board
+> > file.  Label the panel node so the per-variant files can override it.
+> >
+> > No functional change.
+> >
+> > Signed-off-by: Tobias Heider <tobias.heider@canonical.com>
+> > ---
+> >  .../boot/dts/qcom/glymur-hp-elitebook-x-g2q.dts    | 732 +------------=
+-------
+> >  .../arm64/boot/dts/qcom/x2-hp-elitebook-x-g2q.dtsi | 737 +++++++++++++=
+++++++++
 >
-> The logic does not check and accumulate multichannel
-> bit masks correctly when two channels are mapped
-> to the single port.
+> What would you say about us naming this glymur-hp-elitebook-x-g2q.dtsi,
+> to avoid introducing the x2- prefix?
 >
-> The register access macros would break if there
-> an expression is used in the port number parameter.
+> Regards,
+> Bjorn
+
+Sure that would be fine with me as well.
+I went for x2 since that seems to be technically a little more correct
+(all of them are X2, not all of them are actually
+Glymur as I understand). But I suppose a lot of the shared
+infrastructure is already in glymur-* files.
+
 >
-> Signed-off-by: Pavel Pisa <ppisa@pikron.com>
-
-[Severity: Low]
-This fixes the WCD934X_SLIM_PGD_RX_PORT_MULTI_CHNL_0() register indexing in
-wcd934x_slim_set_hw_params().  Should this include:
-
-  Fixes: a61f3b4f476e ("ASoC: wcd934x: add support to wcd9340/wcd9341 codec=
-")
-
-[ ... ]
-
-> diff --git a/sound/soc/codecs/wcd934x.c b/sound/soc/codecs/wcd934x.c
-> index f274b24c58a75..194301e6f1ccc 100644
-> --- a/sound/soc/codecs/wcd934x.c
-> +++ b/sound/soc/codecs/wcd934x.c
-> @@ -1692,7 +1692,8 @@ static int wcd934x_slim_set_hw_params(struct wcd934=
-x_codec *wcd,
->  	struct list_head *slim_ch_list =3D &dai_data->slim_ch_list;
->  	struct slim_stream_config *cfg =3D &dai_data->sconfig;
->  	struct wcd934x_slim_ch *ch;
-> -	u16 payload =3D 0;
-> +	u8 rx_multi_mask[WCD934X_RX_MAX] =3D {0};
-> +	u16 tx_multi_mask[WCD934X_TX_MAX] =3D {0};
->  	int ret, i;
-
-[ ... ]
-
->  	list_for_each_entry(ch, slim_ch_list, list) {
-> +		unsigned int port_num;
->  		cfg->chs[i++] =3D ch->ch_num;
->  		if (direction =3D=3D SNDRV_PCM_STREAM_PLAYBACK) {
-> +			if (ch->port < WCD934X_RX_START) {
-> +				dev_err(wcd->dev, "%s: RX port %d < WCD934X_RX_START\n",
-> +					__func__, ch->port);
-> +				goto err;
-> +			}
-> +			port_num =3D ch->port - WCD934X_RX_START;
-> +			if (port_num >=3D ARRAY_SIZE(rx_multi_mask)) {
-> +				dev_err(wcd->dev, "%s: RX port %d exceeds WCD934X_RX_MAX\n",
-> +					__func__, ch->port);
-> +				goto err;
-> +			}
-
-[Severity: Medium]
-Do these new port-range checks (and the matching TX checks below) jump to
-err without setting ret?
-
-ret is uninitialized before the loop, so failing on the first iteration
-returns an uninitialized stack value and can trigger -Wmaybe-uninitialized.
-=46ailing on a later iteration returns 0 from the prior regmap_write() after
-freeing cfg->chs and skipping slim_stream_allocate(), leaving
-dai_data->sruntime unset for wcd934x_trigger().  Assigning ret =3D -EINVAL
-before each goto err would fix this.
-
-> +			rx_multi_mask[port_num] |=3D BIT(ch->shift);
-> +			dev_dbg(wcd->dev, "%s: RX port=3D%u ch=3D%u shift=3D%u mask=3D%u\n",
-> +				__func__, ch->port, ch->ch_num, ch->shift, rx_multi_mask[port_num]);
-> +
->  			/* write to interface device */
->  			ret =3D regmap_write(wcd->if_regmap,
-> -			   WCD934X_SLIM_PGD_RX_PORT_MULTI_CHNL_0(ch->port),
-> -			   payload);
-> +			   WCD934X_SLIM_PGD_RX_PORT_MULTI_CHNL_0(port_num),
-> +			   rx_multi_mask[port_num]);
-
-[Severity: High]
-Does replacing the stream-wide payload with per-port rx_multi_mask[] (and
-tx_multi_mask[] below) break multi-channel SLIMbus port grouping?
-
-Every entry in wcd->rx_chs[] and wcd->tx_chs[] has a distinct port and
-shift (via WCD934X_SLIM_RX_CH() and WCD934X_SLIM_TX_CH()), so each port's
-MULTI_CHNL register now gets only its own BIT(port_num) instead of the
-combined mask of all ports in the stream.  This regresses multi-channel
-capture and prevents the hardware from synchronizing peer ports in stereo
-playback.
-
-Also, even if two channels shared a port, writing MULTI_CHNL and PORT_CFG
-inside the accumulation loop would enable the port with a partial mask on
-the first channel.
-
-[ ... ]
-
->  			/* configure the slave port for water mark and enable*/
->  			ret =3D regmap_write(wcd->if_regmap,
-> -					WCD934X_SLIM_PGD_RX_PORT_CFG(ch->port),
-> +					WCD934X_SLIM_PGD_RX_PORT_CFG(port_num),
->  					WCD934X_SLIM_WATER_MARK_VAL);
-
-[Severity: High]
-Does passing 0-based port_num to WCD934X_SLIM_PGD_RX_PORT_CFG() write
-WCD934X_SLIM_WATER_MARK_VAL to the SLIMbus port interrupt registers instead
-of the RX port configuration registers?
-
-WCD934X_SLIM_PGD_RX_PORT_CFG(p) is defined as (0x30 + (p)) because it
-previously took ch->port, which already includes the WCD934X_RX_START
-(0x10) offset, while 0-based RX port config starts at
-WCD934X_SLIM_PGD_PORT_CFG(p) (0x40 + (p)).
-
-On every playback stream setup, passing port_num in 0..7 writes 0x05 to
-0x30..0x37, clobbering the RX/TX port interrupt enable registers 0x30..0x33
-concurrently used by wcd934x_slim_irq_handler() and
-wcd934x_codec_enable_int_port(), while leaving the RX port watermark and
-enable registers (0x40..0x47) unconfigured.  Either update
-WCD934X_SLIM_PGD_RX_PORT_CFG(p) to use base 0x40 or use
-WCD934X_SLIM_PGD_PORT_CFG(port_num).
-
-=2D-=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212123115.4811=
-=2D1-ppisa@pikron.com?part=3D1
-
-=2D------------------------------------------------------
-
-Google AI report
-
-3. How These Macros Map to Qualcomm WCD934x SLIMbus PGD Hardware Registers
-The Qualcomm WCD9335 and WCD934x codecs share a common SLIMbus PGD interfac=
-e block layout (SLIM_DEV_IDX_WCD9340 =3D 0x1):
-Macro in registers.h	Formula	Hardware Register & Address Space Mapping
-WCD934X_SLIM_PGD_RX_PORT_CFG(p)	0x30 + p	Legacy / Collision (0x30=E2=80=930=
-x3F): Overlaps with the Port Interrupt Enable (INT_EN0 at 0x30), Status=20
-(0x34=E2=80=930x37), and Clear (0x38=E2=80=930x3B) registers rather than de=
-dicated RX port configuration.
-WCD934X_SLIM_PGD_PORT_CFG(p)	0x40 + p	SLIM_PGD_PORT_CFGn (0x40=E2=80=930x4F=
-): Unified per-port configuration bank covering the initial 16 hardware=20
-ports (p =3D 0..15).
-WCD934X_SLIM_PGD_TX_PORT_CFG(p)	0x50 + p	Upper Port Config (0x50=E2=80=930x=
-5F): Continues the linear port configuration array for higher port indices =
-(p=20
-=3D 16..31), which Linux drivers frequently apply to RX ports (0x50 + (port=
-_id - 16)).
-WCD934X_SLIM_PGD_TX_PORT_MULTI_CHNL_0(p)	0x100 + 4 * p	TX Multi-Channel Bit=
-mask (0x100+): Uses a 4-byte stride per port (0x100 to 0x13F for TX=20
-ports 0=E2=80=9315) to map up to 32 SLIMbus channels across multi-byte regi=
-sters.
-Key Hardware Alignment Details
-
-    Interrupt Register Collision (0x30 + p): Because offsets 0x30=E2=80=930=
-x3B are assigned to PGD port interrupt control flags (INT_EN0, INT_STATUS, =
-INT_CLR),=20
-writing RX port configurations via 0x30 + p corrupts interrupt status and e=
-nable bits.
-    Continuous Port Indexing (0x40 vs. 0x50): Qualcomm hardware lays out po=
-rt configurations contiguously across base 0x40. Indices 0=E2=80=9315 fall =
-into=20
-0x40=E2=80=930x4F (PORT_CFG), while upper ports 16=E2=80=9331 spill into 0x=
-50=E2=80=930x5F, which is labeled as TX_PORT_CFG in the header.
-    Multi-Channel Register Strides (0x100 vs. 0x140): TX port multi-channel=
- registers span 0x100 + 4 * p (0x100=E2=80=930x13F), whereas RX port multi-=
-channel=20
-registers span 0x140 + 4 * p (0x140=E2=80=930x17F), with each 4-byte block =
-handling 32 channel bits.
-
-Please paste the text of the Sashiko report (or the patch diff from ppisa@p=
-ikron.com) so I can verify its exact claims against=20
-sound/soc/codecs/wcd934x.c and registers.h.
+> >  2 files changed, 738 insertions(+), 731 deletions(-)
+> >
+> > diff --git a/arch/arm64/boot/dts/qcom/glymur-hp-elitebook-x-g2q.dts b/a=
+rch/arm64/boot/dts/qcom/glymur-hp-elitebook-x-g2q.dts
+> > index 1fe26850f490c..5a55b64e70948 100644
+> > --- a/arch/arm64/boot/dts/qcom/glymur-hp-elitebook-x-g2q.dts
+> > +++ b/arch/arm64/boot/dts/qcom/glymur-hp-elitebook-x-g2q.dts
+> > @@ -5,739 +5,9 @@
+> >  /dts-v1/;
+> >
+> >  #include "glymur-cob.dtsi"
+> > -
+> > -#include <dt-bindings/gpio/gpio.h>
+> > -#include <dt-bindings/input/gpio-keys.h>
+> > -#include <dt-bindings/input/input.h>
+> > -#include <dt-bindings/interrupt-controller/irq.h>
+> > -#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
+> > -#include <dt-bindings/sound/qcom,q6dsp-lpass-ports.h>
+> > +#include "x2-hp-elitebook-x-g2q.dtsi"
+> >
+> >  / {
+> >       model =3D "HP EliteBook X G2q 14 AI";
+> >       compatible =3D "hp,elitebook-x-g2q", "qcom,glymur";
+> > -
+> > -     aliases {
+> > -             i2c0 =3D &i2c0;
+> > -             i2c8 =3D &i2c8;
+> > -
+> > -             serial0 =3D &uart21;
+> > -             serial1 =3D &uart14;
+> > -     };
+> > -
+> > -     clocks {
+> > -             xo_board: xo-board {
+> > -                     compatible =3D "fixed-clock";
+> > -                     clock-frequency =3D <38400000>;
+> > -                     #clock-cells =3D <0>;
+> > -             };
+> > -
+> > -             sleep_clk: sleep-clk {
+> > -                     compatible =3D "fixed-clock";
+> > -                     clock-frequency =3D <32000>;
+> > -                     #clock-cells =3D <0>;
+> > -             };
+> > -     };
+> > -
+> > -     gpio-keys {
+> > -             compatible =3D "gpio-keys";
+> > -
+> > -             pinctrl-0 =3D <&lid_default>;
+> > -             pinctrl-names =3D "default";
+> > -
+> > -             switch-lid {
+> > -                     label =3D "lid";
+> > -                     gpios =3D <&tlmm 92 GPIO_ACTIVE_LOW>;
+> > -                     linux,input-type =3D <EV_SW>;
+> > -                     linux,code =3D <SW_LID>;
+> > -                     wakeup-source;
+> > -                     wakeup-event-action =3D <EV_ACT_DEASSERTED>;
+> > -             };
+> > -     };
+> > -
+> > -     pmic-glink {
+> > -             compatible =3D "qcom,glymur-pmic-glink",
+> > -                          "qcom,pmic-glink";
+> > -             #address-cells =3D <1>;
+> > -             #size-cells =3D <0>;
+> > -
+> > -             /* Left side port */
+> > -             connector@0 {
+> > -                     compatible =3D "usb-c-connector";
+> > -                     reg =3D <0>;
+> > -                     power-role =3D "dual";
+> > -                     data-role =3D "dual";
+> > -
+> > -                     ports {
+> > -                             #address-cells =3D <1>;
+> > -                             #size-cells =3D <0>;
+> > -
+> > -                             port@0 {
+> > -                                     reg =3D <0>;
+> > -
+> > -                                     pmic_glink_hs_in: endpoint {
+> > -                                             remote-endpoint =3D <&usb=
+_0_dwc3_hs>;
+> > -                                     };
+> > -                             };
+> > -
+> > -                             port@1 {
+> > -                                     reg =3D <1>;
+> > -
+> > -                                     pmic_glink_ss_in: endpoint {
+> > -                                             remote-endpoint =3D <&usb=
+_0_qmpphy_out>;
+> > -                                     };
+> > -                             };
+> > -                     };
+> > -             };
+> > -
+> > -             /* Right side port */
+> > -             connector@1 {
+> > -                     compatible =3D "usb-c-connector";
+> > -                     reg =3D <1>;
+> > -                     power-role =3D "dual";
+> > -                     data-role =3D "dual";
+> > -
+> > -                     ports {
+> > -                             #address-cells =3D <1>;
+> > -                             #size-cells =3D <0>;
+> > -
+> > -                             port@0 {
+> > -                                     reg =3D <0>;
+> > -
+> > -                                     pmic_glink_hs_in1: endpoint {
+> > -                                             remote-endpoint =3D <&usb=
+_1_dwc3_hs>;
+> > -                                     };
+> > -                             };
+> > -
+> > -                             port@1 {
+> > -                                     reg =3D <1>;
+> > -
+> > -                                     pmic_glink_ss_in1: endpoint {
+> > -                                             remote-endpoint =3D <&usb=
+_1_qmpphy_out>;
+> > -                                     };
+> > -                             };
+> > -                     };
+> > -             };
+> > -     };
+> > -
+> > -     vreg_edp_3p3: regulator-edp-3p3 {
+> > -             compatible =3D "regulator-fixed";
+> > -
+> > -             regulator-name =3D "VREG_EDP_3P3";
+> > -             regulator-min-microvolt =3D <3300000>;
+> > -             regulator-max-microvolt =3D <3300000>;
+> > -
+> > -             gpio =3D <&tlmm 70 GPIO_ACTIVE_HIGH>;
+> > -             enable-active-high;
+> > -
+> > -             pinctrl-0 =3D <&edp_reg_en>;
+> > -             pinctrl-names =3D "default";
+> > -
+> > -             regulator-boot-on;
+> > -     };
+> > -
+> > -     vreg_nvme: regulator-nvme {
+> > -             compatible =3D "regulator-fixed";
+> > -
+> > -             regulator-name =3D "VREG_NVME_3P3";
+> > -             regulator-min-microvolt =3D <3300000>;
+> > -             regulator-max-microvolt =3D <3300000>;
+> > -
+> > -             gpio =3D <&pmh0101_gpios 14 GPIO_ACTIVE_HIGH>;
+> > -             enable-active-high;
+> > -
+> > -             pinctrl-0 =3D <&nvme_reg_en>;
+> > -             pinctrl-names =3D "default";
+> > -
+> > -             regulator-boot-on;
+> > -     };
+> > -
+> > -     vreg_wcn_0p95: regulator-wcn-0p95 {
+> > -             compatible =3D "regulator-fixed";
+> > -
+> > -             regulator-name =3D "VREG_WCN_0P95";
+> > -             regulator-min-microvolt =3D <950000>;
+> > -             regulator-max-microvolt =3D <950000>;
+> > -
+> > -             vin-supply =3D <&vreg_wcn_3p3>;
+> > -     };
+> > -
+> > -     vreg_wcn_3p3: regulator-wcn-3p3 {
+> > -             compatible =3D "regulator-fixed";
+> > -
+> > -             regulator-name =3D "VREG_WCN_3P3";
+> > -             regulator-min-microvolt =3D <3300000>;
+> > -             regulator-max-microvolt =3D <3300000>;
+> > -
+> > -             gpio =3D <&tlmm 94 GPIO_ACTIVE_HIGH>;
+> > -             enable-active-high;
+> > -
+> > -             pinctrl-0 =3D <&wcn_sw_en>;
+> > -             pinctrl-names =3D "default";
+> > -
+> > -             regulator-boot-on;
+> > -     };
+> > -
+> > -     sound {
+> > -             compatible =3D "qcom,glymur-sndcard";
+> > -             model =3D "GLYMUR-HP-EliteBook-X-G2q";
+> > -
+> > -             audio-routing =3D "WooferLeft IN", "WSA WSA_SPK1 OUT",
+> > -                             "TweeterLeft IN", "WSA WSA_SPK2 OUT",
+> > -                             "WooferRight IN", "WSA2 WSA_SPK1 OUT",
+> > -                             "TweeterRight IN", "WSA2 WSA_SPK2 OUT",
+> > -                             "VA DMIC0", "vdd-micb",
+> > -                             "VA DMIC1", "vdd-micb";
+> > -
+> > -             va-dai-link {
+> > -                     link-name =3D "VA Capture";
+> > -
+> > -                     codec {
+> > -                             sound-dai =3D <&lpass_vamacro 0>;
+> > -                     };
+> > -
+> > -                     cpu {
+> > -                             sound-dai =3D <&q6apmbedai VA_CODEC_DMA_T=
+X_0>;
+> > -                     };
+> > -
+> > -                     platform {
+> > -                             sound-dai =3D <&q6apm>;
+> > -                     };
+> > -             };
+> > -
+> > -             wsa-dai-link {
+> > -                     link-name =3D "WSA Playback";
+> > -
+> > -                     codec {
+> > -                             sound-dai =3D <&left_woofer>, <&left_twee=
+ter>,
+> > -                                         <&swr0 0>, <&lpass_wsamacro 0=
+>,
+> > -                                         <&right_woofer>, <&right_twee=
+ter>,
+> > -                                         <&swr3 0>, <&lpass_wsa2macro =
+0>;
+> > -                     };
+> > -
+> > -                     cpu {
+> > -                             sound-dai =3D <&q6apmbedai WSA_CODEC_DMA_=
+RX_0>;
+> > -                     };
+> > -
+> > -                     platform {
+> > -                             sound-dai =3D <&q6apm>;
+> > -                     };
+> > -             };
+> > -     };
+> > -
+> > -     wcn7850-pmu {
+> > -             compatible =3D "qcom,wcn7850-pmu";
+> > -
+> > -             vdd-supply =3D <&vreg_wcn_0p95>;
+> > -             vddio-supply =3D <&vreg_l15b0>;
+> > -             vddaon-supply =3D <&vreg_l15b0>;
+> > -             vdddig-supply =3D <&vreg_l15b0>;
+> > -             vddrfa1p2-supply =3D <&vreg_l15b0>;
+> > -             vddrfa1p8-supply =3D <&vreg_l15b0>;
+> > -
+> > -             wlan-enable-gpios =3D <&tlmm 117 GPIO_ACTIVE_HIGH>;
+> > -             bt-enable-gpios =3D <&tlmm 116 GPIO_ACTIVE_HIGH>;
+> > -
+> > -             pinctrl-0 =3D <&wcn_wlan_bt_en>;
+> > -             pinctrl-names =3D "default";
+> > -
+> > -             regulators {
+> > -                     vreg_pmu_rfa_cmn: ldo0 {
+> > -                             regulator-name =3D "vreg_pmu_rfa_cmn";
+> > -                     };
+> > -
+> > -                     vreg_pmu_aon_0p59: ldo1 {
+> > -                             regulator-name =3D "vreg_pmu_aon_0p59";
+> > -                     };
+> > -
+> > -                     vreg_pmu_wlcx_0p8: ldo2 {
+> > -                             regulator-name =3D "vreg_pmu_wlcx_0p8";
+> > -                     };
+> > -
+> > -                     vreg_pmu_wlmx_0p85: ldo3 {
+> > -                             regulator-name =3D "vreg_pmu_wlmx_0p85";
+> > -                     };
+> > -
+> > -                     vreg_pmu_btcmx_0p85: ldo4 {
+> > -                             regulator-name =3D "vreg_pmu_btcmx_0p85";
+> > -                     };
+> > -
+> > -                     vreg_pmu_rfa_0p8: ldo5 {
+> > -                             regulator-name =3D "vreg_pmu_rfa_0p8";
+> > -                     };
+> > -
+> > -                     vreg_pmu_rfa_1p2: ldo6 {
+> > -                             regulator-name =3D "vreg_pmu_rfa_1p2";
+> > -                     };
+> > -
+> > -                     vreg_pmu_rfa_1p8: ldo7 {
+> > -                             regulator-name =3D "vreg_pmu_rfa_1p8";
+> > -                     };
+> > -
+> > -                     vreg_pmu_pcie_0p9: ldo8 {
+> > -                             regulator-name =3D "vreg_pmu_pcie_0p9";
+> > -                     };
+> > -
+> > -                     vreg_pmu_pcie_1p8: ldo9 {
+> > -                             regulator-name =3D "vreg_pmu_pcie_1p8";
+> > -                     };
+> > -             };
+> > -     };
+> > -};
+> > -
+> > -&gmu {
+> > -     status =3D "okay";
+> > -};
+> > -
+> > -&gpu {
+> > -     status =3D "okay";
+> > -};
+> > -
+> > -&i2c0 {
+> > -     clock-frequency =3D <400000>;
+> > -
+> > -     status =3D "okay";
+> > -
+> > -     touchpad@2c {
+> > -             compatible =3D "hid-over-i2c";
+> > -             reg =3D <0x2c>;
+> > -
+> > -             hid-descr-addr =3D <0x20>;
+> > -             interrupts-extended =3D <&tlmm 3 IRQ_TYPE_LEVEL_LOW>;
+> > -
+> > -             pinctrl-0 =3D <&tpad_default>;
+> > -             pinctrl-names =3D "default";
+> > -
+> > -             wakeup-source;
+> > -     };
+> > -
+> > -     keyboard@3a {
+> > -             compatible =3D "hid-over-i2c";
+> > -             reg =3D <0x3a>;
+> > -
+> > -             hid-descr-addr =3D <0x1>;
+> > -             interrupts-extended =3D <&tlmm 67 IRQ_TYPE_LEVEL_LOW>;
+> > -
+> > -             pinctrl-0 =3D <&kybd_default>;
+> > -             pinctrl-names =3D "default";
+> > -
+> > -             wakeup-source;
+> > -     };
+> > -};
+> > -
+> > -&i2c8 {
+> > -     clock-frequency =3D <400000>;
+> > -
+> > -     status =3D "okay";
+> > -
+> > -     touchscreen@10 {
+> > -             compatible =3D "hid-over-i2c";
+> > -             reg =3D <0x10>;
+> > -
+> > -             hid-descr-addr =3D <0x1>;
+> > -             interrupts-extended =3D <&tlmm 51 IRQ_TYPE_LEVEL_LOW>;
+> > -
+> > -             post-power-on-delay-ms =3D <200>;
+> > -
+> > -             pinctrl-0 =3D <&ts0_default>;
+> > -             pinctrl-names =3D "default";
+> > -     };
+> > -};
+> > -
+> > -&lpass_vamacro {
+> > -     pinctrl-0 =3D <&dmic01_default>;
+> > -     pinctrl-names =3D "default";
+> > -
+> > -     qcom,dmic-sample-rate =3D <4800000>;
+> > -};
+> > -
+> > -&mdss {
+> > -     status =3D "okay";
+> > -};
+> > -
+> > -&mdss_dp0 {
+> > -     status =3D "okay";
+> > -};
+> > -
+> > -&mdss_dp0_out {
+> > -     link-frequencies =3D /bits/ 64 <1620000000 2700000000 5400000000 =
+8100000000>;
+> > -};
+> > -
+> > -&mdss_dp1 {
+> > -     status =3D "okay";
+> > -};
+> > -
+> > -&mdss_dp1_out {
+> > -     link-frequencies =3D /bits/ 64 <1620000000 2700000000 5400000000 =
+8100000000>;
+> > -};
+> > -
+> > -&mdss_dp3 {
+> > -     /delete-property/ #sound-dai-cells;
+> > -
+> > -     status =3D "okay";
+> > -
+> > -     aux-bus {
+> > -             panel {
+> > -                     compatible =3D "samsung,atna33xc20";
+> > -                     enable-gpios =3D <&tlmm 18 GPIO_ACTIVE_HIGH>;
+> > -                     power-supply =3D <&vreg_edp_3p3>;
+> > -
+> > -                     pinctrl-0 =3D <&edp_bl_en>;
+> > -                     pinctrl-names =3D "default";
+> > -
+> > -                     port {
+> > -                             edp_panel_in: endpoint {
+> > -                                     remote-endpoint =3D <&mdss_dp3_ou=
+t>;
+> > -                             };
+> > -                     };
+> > -             };
+> > -     };
+> > -};
+> > -
+> > -&mdss_dp3_out {
+> > -     data-lanes =3D <0 1 2 3>;
+> > -     link-frequencies =3D /bits/ 64 <1620000000 2700000000 5400000000 =
+8100000000>;
+> > -
+> > -     remote-endpoint =3D <&edp_panel_in>;
+> > -};
+> > -
+> > -&mdss_dp3_phy {
+> > -     status =3D "okay";
+> > -};
+> > -
+> > -&pcie4 {
+> > -     pinctrl-0 =3D <&pcie4_default>;
+> > -     pinctrl-names =3D "default";
+> > -
+> > -     status =3D "okay";
+> > -};
+> > -
+> > -&pcie4_phy {
+> > -     status =3D "okay";
+> > -};
+> > -
+> > -&pcie4_port0 {
+> > -     reset-gpios =3D <&tlmm 146 GPIO_ACTIVE_LOW>;
+> > -     wake-gpios =3D <&tlmm 148 GPIO_ACTIVE_LOW>;
+> > -
+> > -     wifi@0 {
+> > -             compatible =3D "pci17cb,1107";
+> > -             reg =3D <0x10000 0x0 0x0 0x0 0x0>;
+> > -
+> > -             vddaon-supply =3D <&vreg_pmu_aon_0p59>;
+> > -             vddwlcx-supply =3D <&vreg_pmu_wlcx_0p8>;
+> > -             vddwlmx-supply =3D <&vreg_pmu_wlmx_0p85>;
+> > -             vddrfacmn-supply =3D <&vreg_pmu_rfa_cmn>;
+> > -             vddrfa0p8-supply =3D <&vreg_pmu_rfa_0p8>;
+> > -             vddrfa1p2-supply =3D <&vreg_pmu_rfa_1p2>;
+> > -             vddrfa1p8-supply =3D <&vreg_pmu_rfa_1p8>;
+> > -             vddpcie0p9-supply =3D <&vreg_pmu_pcie_0p9>;
+> > -             vddpcie1p8-supply =3D <&vreg_pmu_pcie_1p8>;
+> > -     };
+> > -};
+> > -
+> > -&pcie5 {
+> > -     vddpe-3v3-supply =3D <&vreg_nvme>;
+> > -
+> > -     pinctrl-0 =3D <&pcie5_default>;
+> > -     pinctrl-names =3D "default";
+> > -
+> > -     status =3D "okay";
+> > -};
+> > -
+> > -&pcie5_phy {
+> > -     status =3D "okay";
+> > -};
+> > -
+> > -&pcie5_port0 {
+> > -     reset-gpios =3D <&tlmm 152 GPIO_ACTIVE_LOW>;
+> > -     wake-gpios =3D <&tlmm 154 GPIO_ACTIVE_LOW>;
+> > -
+> > -     status =3D "okay";
+> > -};
+> > -
+> > -&pmh0101_gpios {
+> > -     nvme_reg_en: nvme-reg-en-state {
+> > -             pins =3D "gpio14";
+> > -             function =3D "normal";
+> > -             bias-disable;
+> > -     };
+> > -};
+> > -
+> > -&pmk8850_rtc {
+> > -     qcom,no-alarm;
+> > -     qcom,uefi-rtc-info;
+> > -};
+> > -
+> > -&remoteproc_adsp {
+> > -     firmware-name =3D "qcom/glymur/hp/elitebook-x-g2q/qcadsp8480.mbn"=
+,
+> > -                     "qcom/glymur/hp/elitebook-x-g2q/adsp_dtbs.elf";
+> > -
+> > -     status =3D "okay";
+> > -};
+> > -
+> > -&remoteproc_cdsp {
+> > -     firmware-name =3D "qcom/glymur/hp/elitebook-x-g2q/qccdsp8480.mbn"=
+,
+> > -                     "qcom/glymur/hp/elitebook-x-g2q/cdsp_dtbs.elf";
+> > -
+> > -     status =3D "okay";
+> > -};
+> > -
+> > -&remoteproc_soccp {
+> > -     firmware-name =3D "qcom/glymur/hp/elitebook-x-g2q/soccp.mbn",
+> > -                     "qcom/glymur/hp/elitebook-x-g2q/soccp_dtb.mbn";
+> > -};
+> > -
+> > -&swr0 {
+> > -     status =3D "okay";
+> > -
+> > -     /* WSA8845, left woofer */
+> > -     left_woofer: speaker@0,0 {
+> > -             compatible =3D "sdw20217020400";
+> > -             reg =3D <0 0>;
+> > -             reset-gpios =3D <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
+> > -             #sound-dai-cells =3D <0>;
+> > -             sound-name-prefix =3D "WooferLeft";
+> > -             vdd-1p8-supply =3D <&vreg_l15b0>;
+> > -             vdd-io-supply =3D <&vreg_l18b0>;
+> > -             qcom,port-mapping =3D <1 2 3 7 12 14>;
+> > -     };
+> > -
+> > -     /* WSA8845, left tweeter */
+> > -     left_tweeter: speaker@0,1 {
+> > -             compatible =3D "sdw20217020400";
+> > -             reg =3D <0 1>;
+> > -             reset-gpios =3D <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
+> > -             #sound-dai-cells =3D <0>;
+> > -             sound-name-prefix =3D "TweeterLeft";
+> > -             vdd-1p8-supply =3D <&vreg_l15b0>;
+> > -             vdd-io-supply =3D <&vreg_l18b0>;
+> > -             qcom,port-mapping =3D <4 5 6 7 13 15>;
+> > -     };
+> > -};
+> > -
+> > -&swr3 {
+> > -     status =3D "okay";
+> > -
+> > -     /* WSA8845, right woofer */
+> > -     right_woofer: speaker@0,0 {
+> > -             compatible =3D "sdw20217020400";
+> > -             reg =3D <0 0>;
+> > -             reset-gpios =3D <&lpass_tlmm 13 GPIO_ACTIVE_LOW>;
+> > -             #sound-dai-cells =3D <0>;
+> > -             sound-name-prefix =3D "WooferRight";
+> > -             vdd-1p8-supply =3D <&vreg_l15b0>;
+> > -             vdd-io-supply =3D <&vreg_l18b0>;
+> > -             qcom,port-mapping =3D <1 2 3 7 12 14>;
+> > -     };
+> > -
+> > -     /* WSA8845, right tweeter */
+> > -     right_tweeter: speaker@0,1 {
+> > -             compatible =3D "sdw20217020400";
+> > -             reg =3D <0 1>;
+> > -             reset-gpios =3D <&lpass_tlmm 13 GPIO_ACTIVE_LOW>;
+> > -             #sound-dai-cells =3D <0>;
+> > -             sound-name-prefix =3D "TweeterRight";
+> > -             vdd-1p8-supply =3D <&vreg_l15b0>;
+> > -             vdd-io-supply =3D <&vreg_l18b0>;
+> > -             qcom,port-mapping =3D <4 5 6 7 13 15>;
+> > -     };
+> > -};
+> > -
+> > -&tlmm {
+> > -     gpio-reserved-ranges =3D <4 4>, /* EC TZ Secure I3C */
+> > -                            <10 2>, /* OOB UART */
+> > -                            <44 4>, /* Security SPI (TPM) */
+> > -                            <65 1>; /* EC reset */
+> > -
+> > -     tpad_default: tpad-default-state {
+> > -             pins =3D "gpio3";
+> > -             function =3D "gpio";
+> > -             bias-disable;
+> > -     };
+> > -
+> > -     edp_bl_en: edp-bl-en-state {
+> > -             pins =3D "gpio18";
+> > -             function =3D "gpio";
+> > -             drive-strength =3D <16>;
+> > -             bias-disable;
+> > -     };
+> > -
+> > -     ts0_default: ts0-default-state {
+> > -             pins =3D "gpio51";
+> > -             function =3D "gpio";
+> > -             bias-disable;
+> > -     };
+> > -
+> > -     kybd_default: kybd-default-state {
+> > -             pins =3D "gpio67";
+> > -             function =3D "gpio";
+> > -             bias-disable;
+> > -     };
+> > -
+> > -     edp_reg_en: edp-reg-en-state {
+> > -             pins =3D "gpio70";
+> > -             function =3D "gpio";
+> > -             drive-strength =3D <16>;
+> > -             bias-disable;
+> > -     };
+> > -
+> > -     lid_default: lid-default-state {
+> > -             pins =3D "gpio92";
+> > -             function =3D "gpio";
+> > -             bias-disable;
+> > -     };
+> > -
+> > -     wcn_sw_en: wcn-sw-en-state {
+> > -             pins =3D "gpio94";
+> > -             function =3D "gpio";
+> > -             drive-strength =3D <2>;
+> > -             bias-disable;
+> > -     };
+> > -
+> > -     wcn_wlan_bt_en: wcn-wlan-bt-en-state {
+> > -             pins =3D "gpio116", "gpio117";
+> > -             function =3D "gpio";
+> > -             drive-strength =3D <2>;
+> > -             bias-disable;
+> > -     };
+> > -
+> > -     pcie4_default: pcie4-default-state {
+> > -             clkreq-n-pins {
+> > -                     pins =3D "gpio147";
+> > -                     function =3D "pcie4_clk_req_n";
+> > -                     drive-strength =3D <2>;
+> > -                     bias-pull-up;
+> > -             };
+> > -
+> > -             perst-n-pins {
+> > -                     pins =3D "gpio146";
+> > -                     function =3D "gpio";
+> > -                     drive-strength =3D <2>;
+> > -                     bias-disable;
+> > -             };
+> > -
+> > -             wake-n-pins {
+> > -                     pins =3D "gpio148";
+> > -                     function =3D "gpio";
+> > -                     drive-strength =3D <2>;
+> > -                     bias-pull-up;
+> > -             };
+> > -     };
+> > -
+> > -     pcie5_default: pcie5-default-state {
+> > -             clkreq-n-pins {
+> > -                     pins =3D "gpio153";
+> > -                     function =3D "pcie5_clk_req_n";
+> > -                     drive-strength =3D <2>;
+> > -                     bias-pull-up;
+> > -             };
+> > -
+> > -             perst-n-pins {
+> > -                     pins =3D "gpio152";
+> > -                     function =3D "gpio";
+> > -                     drive-strength =3D <2>;
+> > -                     bias-disable;
+> > -             };
+> > -
+> > -             wake-n-pins {
+> > -                     pins =3D "gpio154";
+> > -                     function =3D "gpio";
+> > -                     drive-strength =3D <2>;
+> > -                     bias-pull-up;
+> > -             };
+> > -     };
+> > -};
+> > -
+> > -&uart14 {
+> > -     status =3D "okay";
+> > -
+> > -     bluetooth {
+> > -             compatible =3D "qcom,wcn7850-bt";
+> > -             max-speed =3D <3200000>;
+> > -
+> > -             vddaon-supply =3D <&vreg_pmu_aon_0p59>;
+> > -             vddwlcx-supply =3D <&vreg_pmu_wlcx_0p8>;
+> > -             vddwlmx-supply =3D <&vreg_pmu_wlmx_0p85>;
+> > -             vddrfacmn-supply =3D <&vreg_pmu_rfa_cmn>;
+> > -             vddrfa0p8-supply =3D <&vreg_pmu_rfa_0p8>;
+> > -             vddrfa1p2-supply =3D <&vreg_pmu_rfa_1p2>;
+> > -             vddrfa1p8-supply =3D <&vreg_pmu_rfa_1p8>;
+> > -     };
+> > -};
+> > -
+> > -&usb_0 {
+> > -     status =3D "okay";
+> > -};
+> > -
+> > -&usb_0_dwc3_hs {
+> > -     remote-endpoint =3D <&pmic_glink_hs_in>;
+> > -};
+> > -
+> > -&usb_0_hsphy {
+> > -     phys =3D <&smb2370_j_e2_eusb2_repeater>;
+> > -
+> > -     status =3D "okay";
+> > -};
+> > -
+> > -&usb_0_qmpphy {
+> > -     status =3D "okay";
+> > -};
+> > -
+> > -&usb_0_qmpphy_out {
+> > -     remote-endpoint =3D <&pmic_glink_ss_in>;
+> > -};
+> > -
+> > -&usb_1 {
+> > -     status =3D "okay";
+> > -};
+> > -
+> > -&usb_1_dwc3_hs {
+> > -     remote-endpoint =3D <&pmic_glink_hs_in1>;
+> > -};
+> > -
+> > -&usb_1_hsphy {
+> > -     phys =3D <&smb2370_k_e2_eusb2_repeater>;
+> > -
+> > -     status =3D "okay";
+> > -};
+> > -
+> > -&usb_1_qmpphy {
+> > -     status =3D "okay";
+> > -};
+> > -
+> > -&usb_1_qmpphy_out {
+> > -     remote-endpoint =3D <&pmic_glink_ss_in1>;
+> > -};
+> > -
+> > -/* Internal USB2 host for the Elan fingerprint reader (usb 04f3:0ca8).=
+ */
+> > -&usb_hs {
+> > -     dr_mode =3D "host";
+> > -
+> > -     status =3D "okay";
+> > -};
+> > -
+> > -&usb_hs_phy {
+> > -     status =3D "okay";
+> > -};
+> > -
+> > -/* Multiport host: port 0 =3D chassis USB-A, port 1 =3D internal USB H=
+ID. */
+> > -&usb_mp {
+> > -     status =3D "okay";
+> > -};
+> > -
+> > -&usb_mp_hsphy0 {
+> > -     status =3D "okay";
+> > -};
+> > -
+> > -&usb_mp_hsphy1 {
+> > -     status =3D "okay";
+> > -};
+> > -
+> > -&usb_mp_qmpphy0 {
+> > -     status =3D "okay";
+> > -};
+> > -
+> > -&usb_mp_qmpphy1 {
+> > -     status =3D "okay";
+> >  };
+> > diff --git a/arch/arm64/boot/dts/qcom/x2-hp-elitebook-x-g2q.dtsi b/arch=
+/arm64/boot/dts/qcom/x2-hp-elitebook-x-g2q.dtsi
+> > new file mode 100644
+> > index 0000000000000..b3e02d718150e
+> > --- /dev/null
+> > +++ b/arch/arm64/boot/dts/qcom/x2-hp-elitebook-x-g2q.dtsi
+> > @@ -0,0 +1,737 @@
+> > +// SPDX-License-Identifier: BSD-3-Clause
+> > +/*
+> > + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+> > + */
+> > +
+> > +#include <dt-bindings/gpio/gpio.h>
+> > +#include <dt-bindings/input/gpio-keys.h>
+> > +#include <dt-bindings/input/input.h>
+> > +#include <dt-bindings/interrupt-controller/irq.h>
+> > +#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
+> > +#include <dt-bindings/sound/qcom,q6dsp-lpass-ports.h>
+> > +
+> > +/ {
+> > +     aliases {
+> > +             i2c0 =3D &i2c0;
+> > +             i2c8 =3D &i2c8;
+> > +
+> > +             serial0 =3D &uart21;
+> > +             serial1 =3D &uart14;
+> > +     };
+> > +
+> > +     clocks {
+> > +             xo_board: xo-board {
+> > +                     compatible =3D "fixed-clock";
+> > +                     clock-frequency =3D <38400000>;
+> > +                     #clock-cells =3D <0>;
+> > +             };
+> > +
+> > +             sleep_clk: sleep-clk {
+> > +                     compatible =3D "fixed-clock";
+> > +                     clock-frequency =3D <32000>;
+> > +                     #clock-cells =3D <0>;
+> > +             };
+> > +     };
+> > +
+> > +     gpio-keys {
+> > +             compatible =3D "gpio-keys";
+> > +
+> > +             pinctrl-0 =3D <&lid_default>;
+> > +             pinctrl-names =3D "default";
+> > +
+> > +             switch-lid {
+> > +                     label =3D "lid";
+> > +                     gpios =3D <&tlmm 92 GPIO_ACTIVE_LOW>;
+> > +                     linux,input-type =3D <EV_SW>;
+> > +                     linux,code =3D <SW_LID>;
+> > +                     wakeup-source;
+> > +                     wakeup-event-action =3D <EV_ACT_DEASSERTED>;
+> > +             };
+> > +     };
+> > +
+> > +     pmic-glink {
+> > +             compatible =3D "qcom,glymur-pmic-glink",
+> > +                          "qcom,pmic-glink";
+> > +             #address-cells =3D <1>;
+> > +             #size-cells =3D <0>;
+> > +
+> > +             /* Left side port */
+> > +             connector@0 {
+> > +                     compatible =3D "usb-c-connector";
+> > +                     reg =3D <0>;
+> > +                     power-role =3D "dual";
+> > +                     data-role =3D "dual";
+> > +
+> > +                     ports {
+> > +                             #address-cells =3D <1>;
+> > +                             #size-cells =3D <0>;
+> > +
+> > +                             port@0 {
+> > +                                     reg =3D <0>;
+> > +
+> > +                                     pmic_glink_hs_in: endpoint {
+> > +                                             remote-endpoint =3D <&usb=
+_0_dwc3_hs>;
+> > +                                     };
+> > +                             };
+> > +
+> > +                             port@1 {
+> > +                                     reg =3D <1>;
+> > +
+> > +                                     pmic_glink_ss_in: endpoint {
+> > +                                             remote-endpoint =3D <&usb=
+_0_qmpphy_out>;
+> > +                                     };
+> > +                             };
+> > +                     };
+> > +             };
+> > +
+> > +             /* Right side port */
+> > +             connector@1 {
+> > +                     compatible =3D "usb-c-connector";
+> > +                     reg =3D <1>;
+> > +                     power-role =3D "dual";
+> > +                     data-role =3D "dual";
+> > +
+> > +                     ports {
+> > +                             #address-cells =3D <1>;
+> > +                             #size-cells =3D <0>;
+> > +
+> > +                             port@0 {
+> > +                                     reg =3D <0>;
+> > +
+> > +                                     pmic_glink_hs_in1: endpoint {
+> > +                                             remote-endpoint =3D <&usb=
+_1_dwc3_hs>;
+> > +                                     };
+> > +                             };
+> > +
+> > +                             port@1 {
+> > +                                     reg =3D <1>;
+> > +
+> > +                                     pmic_glink_ss_in1: endpoint {
+> > +                                             remote-endpoint =3D <&usb=
+_1_qmpphy_out>;
+> > +                                     };
+> > +                             };
+> > +                     };
+> > +             };
+> > +     };
+> > +
+> > +     vreg_edp_3p3: regulator-edp-3p3 {
+> > +             compatible =3D "regulator-fixed";
+> > +
+> > +             regulator-name =3D "VREG_EDP_3P3";
+> > +             regulator-min-microvolt =3D <3300000>;
+> > +             regulator-max-microvolt =3D <3300000>;
+> > +
+> > +             gpio =3D <&tlmm 70 GPIO_ACTIVE_HIGH>;
+> > +             enable-active-high;
+> > +
+> > +             pinctrl-0 =3D <&edp_reg_en>;
+> > +             pinctrl-names =3D "default";
+> > +
+> > +             regulator-boot-on;
+> > +     };
+> > +
+> > +     vreg_nvme: regulator-nvme {
+> > +             compatible =3D "regulator-fixed";
+> > +
+> > +             regulator-name =3D "VREG_NVME_3P3";
+> > +             regulator-min-microvolt =3D <3300000>;
+> > +             regulator-max-microvolt =3D <3300000>;
+> > +
+> > +             gpio =3D <&pmh0101_gpios 14 GPIO_ACTIVE_HIGH>;
+> > +             enable-active-high;
+> > +
+> > +             pinctrl-0 =3D <&nvme_reg_en>;
+> > +             pinctrl-names =3D "default";
+> > +
+> > +             regulator-boot-on;
+> > +     };
+> > +
+> > +     vreg_wcn_0p95: regulator-wcn-0p95 {
+> > +             compatible =3D "regulator-fixed";
+> > +
+> > +             regulator-name =3D "VREG_WCN_0P95";
+> > +             regulator-min-microvolt =3D <950000>;
+> > +             regulator-max-microvolt =3D <950000>;
+> > +
+> > +             vin-supply =3D <&vreg_wcn_3p3>;
+> > +     };
+> > +
+> > +     vreg_wcn_3p3: regulator-wcn-3p3 {
+> > +             compatible =3D "regulator-fixed";
+> > +
+> > +             regulator-name =3D "VREG_WCN_3P3";
+> > +             regulator-min-microvolt =3D <3300000>;
+> > +             regulator-max-microvolt =3D <3300000>;
+> > +
+> > +             gpio =3D <&tlmm 94 GPIO_ACTIVE_HIGH>;
+> > +             enable-active-high;
+> > +
+> > +             pinctrl-0 =3D <&wcn_sw_en>;
+> > +             pinctrl-names =3D "default";
+> > +
+> > +             regulator-boot-on;
+> > +     };
+> > +
+> > +     sound {
+> > +             compatible =3D "qcom,glymur-sndcard";
+> > +             model =3D "GLYMUR-HP-EliteBook-X-G2q";
+> > +
+> > +             audio-routing =3D "WooferLeft IN", "WSA WSA_SPK1 OUT",
+> > +                             "TweeterLeft IN", "WSA WSA_SPK2 OUT",
+> > +                             "WooferRight IN", "WSA2 WSA_SPK1 OUT",
+> > +                             "TweeterRight IN", "WSA2 WSA_SPK2 OUT",
+> > +                             "VA DMIC0", "vdd-micb",
+> > +                             "VA DMIC1", "vdd-micb";
+> > +
+> > +             va-dai-link {
+> > +                     link-name =3D "VA Capture";
+> > +
+> > +                     codec {
+> > +                             sound-dai =3D <&lpass_vamacro 0>;
+> > +                     };
+> > +
+> > +                     cpu {
+> > +                             sound-dai =3D <&q6apmbedai VA_CODEC_DMA_T=
+X_0>;
+> > +                     };
+> > +
+> > +                     platform {
+> > +                             sound-dai =3D <&q6apm>;
+> > +                     };
+> > +             };
+> > +
+> > +             wsa-dai-link {
+> > +                     link-name =3D "WSA Playback";
+> > +
+> > +                     codec {
+> > +                             sound-dai =3D <&left_woofer>, <&left_twee=
+ter>,
+> > +                                         <&swr0 0>, <&lpass_wsamacro 0=
+>,
+> > +                                         <&right_woofer>, <&right_twee=
+ter>,
+> > +                                         <&swr3 0>, <&lpass_wsa2macro =
+0>;
+> > +                     };
+> > +
+> > +                     cpu {
+> > +                             sound-dai =3D <&q6apmbedai WSA_CODEC_DMA_=
+RX_0>;
+> > +                     };
+> > +
+> > +                     platform {
+> > +                             sound-dai =3D <&q6apm>;
+> > +                     };
+> > +             };
+> > +     };
+> > +
+> > +     wcn7850-pmu {
+> > +             compatible =3D "qcom,wcn7850-pmu";
+> > +
+> > +             vdd-supply =3D <&vreg_wcn_0p95>;
+> > +             vddio-supply =3D <&vreg_l15b0>;
+> > +             vddaon-supply =3D <&vreg_l15b0>;
+> > +             vdddig-supply =3D <&vreg_l15b0>;
+> > +             vddrfa1p2-supply =3D <&vreg_l15b0>;
+> > +             vddrfa1p8-supply =3D <&vreg_l15b0>;
+> > +
+> > +             wlan-enable-gpios =3D <&tlmm 117 GPIO_ACTIVE_HIGH>;
+> > +             bt-enable-gpios =3D <&tlmm 116 GPIO_ACTIVE_HIGH>;
+> > +
+> > +             pinctrl-0 =3D <&wcn_wlan_bt_en>;
+> > +             pinctrl-names =3D "default";
+> > +
+> > +             regulators {
+> > +                     vreg_pmu_rfa_cmn: ldo0 {
+> > +                             regulator-name =3D "vreg_pmu_rfa_cmn";
+> > +                     };
+> > +
+> > +                     vreg_pmu_aon_0p59: ldo1 {
+> > +                             regulator-name =3D "vreg_pmu_aon_0p59";
+> > +                     };
+> > +
+> > +                     vreg_pmu_wlcx_0p8: ldo2 {
+> > +                             regulator-name =3D "vreg_pmu_wlcx_0p8";
+> > +                     };
+> > +
+> > +                     vreg_pmu_wlmx_0p85: ldo3 {
+> > +                             regulator-name =3D "vreg_pmu_wlmx_0p85";
+> > +                     };
+> > +
+> > +                     vreg_pmu_btcmx_0p85: ldo4 {
+> > +                             regulator-name =3D "vreg_pmu_btcmx_0p85";
+> > +                     };
+> > +
+> > +                     vreg_pmu_rfa_0p8: ldo5 {
+> > +                             regulator-name =3D "vreg_pmu_rfa_0p8";
+> > +                     };
+> > +
+> > +                     vreg_pmu_rfa_1p2: ldo6 {
+> > +                             regulator-name =3D "vreg_pmu_rfa_1p2";
+> > +                     };
+> > +
+> > +                     vreg_pmu_rfa_1p8: ldo7 {
+> > +                             regulator-name =3D "vreg_pmu_rfa_1p8";
+> > +                     };
+> > +
+> > +                     vreg_pmu_pcie_0p9: ldo8 {
+> > +                             regulator-name =3D "vreg_pmu_pcie_0p9";
+> > +                     };
+> > +
+> > +                     vreg_pmu_pcie_1p8: ldo9 {
+> > +                             regulator-name =3D "vreg_pmu_pcie_1p8";
+> > +                     };
+> > +             };
+> > +     };
+> > +};
+> > +
+> > +&gmu {
+> > +     status =3D "okay";
+> > +};
+> > +
+> > +&gpu {
+> > +     status =3D "okay";
+> > +};
+> > +
+> > +&i2c0 {
+> > +     clock-frequency =3D <400000>;
+> > +
+> > +     status =3D "okay";
+> > +
+> > +     touchpad@2c {
+> > +             compatible =3D "hid-over-i2c";
+> > +             reg =3D <0x2c>;
+> > +
+> > +             hid-descr-addr =3D <0x20>;
+> > +             interrupts-extended =3D <&tlmm 3 IRQ_TYPE_LEVEL_LOW>;
+> > +
+> > +             pinctrl-0 =3D <&tpad_default>;
+> > +             pinctrl-names =3D "default";
+> > +
+> > +             wakeup-source;
+> > +     };
+> > +
+> > +     keyboard@3a {
+> > +             compatible =3D "hid-over-i2c";
+> > +             reg =3D <0x3a>;
+> > +
+> > +             hid-descr-addr =3D <0x1>;
+> > +             interrupts-extended =3D <&tlmm 67 IRQ_TYPE_LEVEL_LOW>;
+> > +
+> > +             pinctrl-0 =3D <&kybd_default>;
+> > +             pinctrl-names =3D "default";
+> > +
+> > +             wakeup-source;
+> > +     };
+> > +};
+> > +
+> > +&i2c8 {
+> > +     clock-frequency =3D <400000>;
+> > +
+> > +     status =3D "okay";
+> > +
+> > +     touchscreen@10 {
+> > +             compatible =3D "hid-over-i2c";
+> > +             reg =3D <0x10>;
+> > +
+> > +             hid-descr-addr =3D <0x1>;
+> > +             interrupts-extended =3D <&tlmm 51 IRQ_TYPE_LEVEL_LOW>;
+> > +
+> > +             post-power-on-delay-ms =3D <200>;
+> > +
+> > +             pinctrl-0 =3D <&ts0_default>;
+> > +             pinctrl-names =3D "default";
+> > +     };
+> > +};
+> > +
+> > +&lpass_vamacro {
+> > +     pinctrl-0 =3D <&dmic01_default>;
+> > +     pinctrl-names =3D "default";
+> > +
+> > +     qcom,dmic-sample-rate =3D <4800000>;
+> > +};
+> > +
+> > +&mdss {
+> > +     status =3D "okay";
+> > +};
+> > +
+> > +&mdss_dp0 {
+> > +     status =3D "okay";
+> > +};
+> > +
+> > +&mdss_dp0_out {
+> > +     link-frequencies =3D /bits/ 64 <1620000000 2700000000 5400000000 =
+8100000000>;
+> > +};
+> > +
+> > +&mdss_dp1 {
+> > +     status =3D "okay";
+> > +};
+> > +
+> > +&mdss_dp1_out {
+> > +     link-frequencies =3D /bits/ 64 <1620000000 2700000000 5400000000 =
+8100000000>;
+> > +};
+> > +
+> > +&mdss_dp3 {
+> > +     /delete-property/ #sound-dai-cells;
+> > +
+> > +     status =3D "okay";
+> > +
+> > +     aux-bus {
+> > +             panel: panel {
+> > +                     compatible =3D "samsung,atna33xc20";
+> > +                     enable-gpios =3D <&tlmm 18 GPIO_ACTIVE_HIGH>;
+> > +                     power-supply =3D <&vreg_edp_3p3>;
+> > +
+> > +                     pinctrl-0 =3D <&edp_bl_en>;
+> > +                     pinctrl-names =3D "default";
+> > +
+> > +                     port {
+> > +                             edp_panel_in: endpoint {
+> > +                                     remote-endpoint =3D <&mdss_dp3_ou=
+t>;
+> > +                             };
+> > +                     };
+> > +             };
+> > +     };
+> > +};
+> > +
+> > +&mdss_dp3_out {
+> > +     data-lanes =3D <0 1 2 3>;
+> > +     link-frequencies =3D /bits/ 64 <1620000000 2700000000 5400000000 =
+8100000000>;
+> > +
+> > +     remote-endpoint =3D <&edp_panel_in>;
+> > +};
+> > +
+> > +&mdss_dp3_phy {
+> > +     status =3D "okay";
+> > +};
+> > +
+> > +&pcie4 {
+> > +     pinctrl-0 =3D <&pcie4_default>;
+> > +     pinctrl-names =3D "default";
+> > +
+> > +     status =3D "okay";
+> > +};
+> > +
+> > +&pcie4_phy {
+> > +     status =3D "okay";
+> > +};
+> > +
+> > +&pcie4_port0 {
+> > +     reset-gpios =3D <&tlmm 146 GPIO_ACTIVE_LOW>;
+> > +     wake-gpios =3D <&tlmm 148 GPIO_ACTIVE_LOW>;
+> > +
+> > +     wifi@0 {
+> > +             compatible =3D "pci17cb,1107";
+> > +             reg =3D <0x10000 0x0 0x0 0x0 0x0>;
+> > +
+> > +             vddaon-supply =3D <&vreg_pmu_aon_0p59>;
+> > +             vddwlcx-supply =3D <&vreg_pmu_wlcx_0p8>;
+> > +             vddwlmx-supply =3D <&vreg_pmu_wlmx_0p85>;
+> > +             vddrfacmn-supply =3D <&vreg_pmu_rfa_cmn>;
+> > +             vddrfa0p8-supply =3D <&vreg_pmu_rfa_0p8>;
+> > +             vddrfa1p2-supply =3D <&vreg_pmu_rfa_1p2>;
+> > +             vddrfa1p8-supply =3D <&vreg_pmu_rfa_1p8>;
+> > +             vddpcie0p9-supply =3D <&vreg_pmu_pcie_0p9>;
+> > +             vddpcie1p8-supply =3D <&vreg_pmu_pcie_1p8>;
+> > +     };
+> > +};
+> > +
+> > +&pcie5 {
+> > +     vddpe-3v3-supply =3D <&vreg_nvme>;
+> > +
+> > +     pinctrl-0 =3D <&pcie5_default>;
+> > +     pinctrl-names =3D "default";
+> > +
+> > +     status =3D "okay";
+> > +};
+> > +
+> > +&pcie5_phy {
+> > +     status =3D "okay";
+> > +};
+> > +
+> > +&pcie5_port0 {
+> > +     reset-gpios =3D <&tlmm 152 GPIO_ACTIVE_LOW>;
+> > +     wake-gpios =3D <&tlmm 154 GPIO_ACTIVE_LOW>;
+> > +
+> > +     status =3D "okay";
+> > +};
+> > +
+> > +&pmh0101_gpios {
+> > +     nvme_reg_en: nvme-reg-en-state {
+> > +             pins =3D "gpio14";
+> > +             function =3D "normal";
+> > +             bias-disable;
+> > +     };
+> > +};
+> > +
+> > +&pmk8850_rtc {
+> > +     qcom,no-alarm;
+> > +     qcom,uefi-rtc-info;
+> > +};
+> > +
+> > +&remoteproc_adsp {
+> > +     firmware-name =3D "qcom/glymur/hp/elitebook-x-g2q/qcadsp8480.mbn"=
+,
+> > +                     "qcom/glymur/hp/elitebook-x-g2q/adsp_dtbs.elf";
+> > +
+> > +     status =3D "okay";
+> > +};
+> > +
+> > +&remoteproc_cdsp {
+> > +     firmware-name =3D "qcom/glymur/hp/elitebook-x-g2q/qccdsp8480.mbn"=
+,
+> > +                     "qcom/glymur/hp/elitebook-x-g2q/cdsp_dtbs.elf";
+> > +
+> > +     status =3D "okay";
+> > +};
+> > +
+> > +&remoteproc_soccp {
+> > +     firmware-name =3D "qcom/glymur/hp/elitebook-x-g2q/soccp.mbn",
+> > +                     "qcom/glymur/hp/elitebook-x-g2q/soccp_dtb.mbn";
+> > +};
+> > +
+> > +&swr0 {
+> > +     status =3D "okay";
+> > +
+> > +     /* WSA8845, left woofer */
+> > +     left_woofer: speaker@0,0 {
+> > +             compatible =3D "sdw20217020400";
+> > +             reg =3D <0 0>;
+> > +             reset-gpios =3D <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
+> > +             #sound-dai-cells =3D <0>;
+> > +             sound-name-prefix =3D "WooferLeft";
+> > +             vdd-1p8-supply =3D <&vreg_l15b0>;
+> > +             vdd-io-supply =3D <&vreg_l18b0>;
+> > +             qcom,port-mapping =3D <1 2 3 7 12 14>;
+> > +     };
+> > +
+> > +     /* WSA8845, left tweeter */
+> > +     left_tweeter: speaker@0,1 {
+> > +             compatible =3D "sdw20217020400";
+> > +             reg =3D <0 1>;
+> > +             reset-gpios =3D <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
+> > +             #sound-dai-cells =3D <0>;
+> > +             sound-name-prefix =3D "TweeterLeft";
+> > +             vdd-1p8-supply =3D <&vreg_l15b0>;
+> > +             vdd-io-supply =3D <&vreg_l18b0>;
+> > +             qcom,port-mapping =3D <4 5 6 7 13 15>;
+> > +     };
+> > +};
+> > +
+> > +&swr3 {
+> > +     status =3D "okay";
+> > +
+> > +     /* WSA8845, right woofer */
+> > +     right_woofer: speaker@0,0 {
+> > +             compatible =3D "sdw20217020400";
+> > +             reg =3D <0 0>;
+> > +             reset-gpios =3D <&lpass_tlmm 13 GPIO_ACTIVE_LOW>;
+> > +             #sound-dai-cells =3D <0>;
+> > +             sound-name-prefix =3D "WooferRight";
+> > +             vdd-1p8-supply =3D <&vreg_l15b0>;
+> > +             vdd-io-supply =3D <&vreg_l18b0>;
+> > +             qcom,port-mapping =3D <1 2 3 7 12 14>;
+> > +     };
+> > +
+> > +     /* WSA8845, right tweeter */
+> > +     right_tweeter: speaker@0,1 {
+> > +             compatible =3D "sdw20217020400";
+> > +             reg =3D <0 1>;
+> > +             reset-gpios =3D <&lpass_tlmm 13 GPIO_ACTIVE_LOW>;
+> > +             #sound-dai-cells =3D <0>;
+> > +             sound-name-prefix =3D "TweeterRight";
+> > +             vdd-1p8-supply =3D <&vreg_l15b0>;
+> > +             vdd-io-supply =3D <&vreg_l18b0>;
+> > +             qcom,port-mapping =3D <4 5 6 7 13 15>;
+> > +     };
+> > +};
+> > +
+> > +&tlmm {
+> > +     gpio-reserved-ranges =3D <4 4>, /* EC TZ Secure I3C */
+> > +                            <10 2>, /* OOB UART */
+> > +                            <44 4>, /* Security SPI (TPM) */
+> > +                            <65 1>; /* EC reset */
+> > +
+> > +     tpad_default: tpad-default-state {
+> > +             pins =3D "gpio3";
+> > +             function =3D "gpio";
+> > +             bias-disable;
+> > +     };
+> > +
+> > +     edp_bl_en: edp-bl-en-state {
+> > +             pins =3D "gpio18";
+> > +             function =3D "gpio";
+> > +             drive-strength =3D <16>;
+> > +             bias-disable;
+> > +     };
+> > +
+> > +     ts0_default: ts0-default-state {
+> > +             pins =3D "gpio51";
+> > +             function =3D "gpio";
+> > +             bias-disable;
+> > +     };
+> > +
+> > +     kybd_default: kybd-default-state {
+> > +             pins =3D "gpio67";
+> > +             function =3D "gpio";
+> > +             bias-disable;
+> > +     };
+> > +
+> > +     edp_reg_en: edp-reg-en-state {
+> > +             pins =3D "gpio70";
+> > +             function =3D "gpio";
+> > +             drive-strength =3D <16>;
+> > +             bias-disable;
+> > +     };
+> > +
+> > +     lid_default: lid-default-state {
+> > +             pins =3D "gpio92";
+> > +             function =3D "gpio";
+> > +             bias-disable;
+> > +     };
+> > +
+> > +     wcn_sw_en: wcn-sw-en-state {
+> > +             pins =3D "gpio94";
+> > +             function =3D "gpio";
+> > +             drive-strength =3D <2>;
+> > +             bias-disable;
+> > +     };
+> > +
+> > +     wcn_wlan_bt_en: wcn-wlan-bt-en-state {
+> > +             pins =3D "gpio116", "gpio117";
+> > +             function =3D "gpio";
+> > +             drive-strength =3D <2>;
+> > +             bias-disable;
+> > +     };
+> > +
+> > +     pcie4_default: pcie4-default-state {
+> > +             clkreq-n-pins {
+> > +                     pins =3D "gpio147";
+> > +                     function =3D "pcie4_clk_req_n";
+> > +                     drive-strength =3D <2>;
+> > +                     bias-pull-up;
+> > +             };
+> > +
+> > +             perst-n-pins {
+> > +                     pins =3D "gpio146";
+> > +                     function =3D "gpio";
+> > +                     drive-strength =3D <2>;
+> > +                     bias-disable;
+> > +             };
+> > +
+> > +             wake-n-pins {
+> > +                     pins =3D "gpio148";
+> > +                     function =3D "gpio";
+> > +                     drive-strength =3D <2>;
+> > +                     bias-pull-up;
+> > +             };
+> > +     };
+> > +
+> > +     pcie5_default: pcie5-default-state {
+> > +             clkreq-n-pins {
+> > +                     pins =3D "gpio153";
+> > +                     function =3D "pcie5_clk_req_n";
+> > +                     drive-strength =3D <2>;
+> > +                     bias-pull-up;
+> > +             };
+> > +
+> > +             perst-n-pins {
+> > +                     pins =3D "gpio152";
+> > +                     function =3D "gpio";
+> > +                     drive-strength =3D <2>;
+> > +                     bias-disable;
+> > +             };
+> > +
+> > +             wake-n-pins {
+> > +                     pins =3D "gpio154";
+> > +                     function =3D "gpio";
+> > +                     drive-strength =3D <2>;
+> > +                     bias-pull-up;
+> > +             };
+> > +     };
+> > +};
+> > +
+> > +&uart14 {
+> > +     status =3D "okay";
+> > +
+> > +     bluetooth {
+> > +             compatible =3D "qcom,wcn7850-bt";
+> > +             max-speed =3D <3200000>;
+> > +
+> > +             vddaon-supply =3D <&vreg_pmu_aon_0p59>;
+> > +             vddwlcx-supply =3D <&vreg_pmu_wlcx_0p8>;
+> > +             vddwlmx-supply =3D <&vreg_pmu_wlmx_0p85>;
+> > +             vddrfacmn-supply =3D <&vreg_pmu_rfa_cmn>;
+> > +             vddrfa0p8-supply =3D <&vreg_pmu_rfa_0p8>;
+> > +             vddrfa1p2-supply =3D <&vreg_pmu_rfa_1p2>;
+> > +             vddrfa1p8-supply =3D <&vreg_pmu_rfa_1p8>;
+> > +     };
+> > +};
+> > +
+> > +&usb_0 {
+> > +     status =3D "okay";
+> > +};
+> > +
+> > +&usb_0_dwc3_hs {
+> > +     remote-endpoint =3D <&pmic_glink_hs_in>;
+> > +};
+> > +
+> > +&usb_0_hsphy {
+> > +     phys =3D <&smb2370_j_e2_eusb2_repeater>;
+> > +
+> > +     status =3D "okay";
+> > +};
+> > +
+> > +&usb_0_qmpphy {
+> > +     status =3D "okay";
+> > +};
+> > +
+> > +&usb_0_qmpphy_out {
+> > +     remote-endpoint =3D <&pmic_glink_ss_in>;
+> > +};
+> > +
+> > +&usb_1 {
+> > +     status =3D "okay";
+> > +};
+> > +
+> > +&usb_1_dwc3_hs {
+> > +     remote-endpoint =3D <&pmic_glink_hs_in1>;
+> > +};
+> > +
+> > +&usb_1_hsphy {
+> > +     phys =3D <&smb2370_k_e2_eusb2_repeater>;
+> > +
+> > +     status =3D "okay";
+> > +};
+> > +
+> > +&usb_1_qmpphy {
+> > +     status =3D "okay";
+> > +};
+> > +
+> > +&usb_1_qmpphy_out {
+> > +     remote-endpoint =3D <&pmic_glink_ss_in1>;
+> > +};
+> > +
+> > +/* Internal USB2 host for the Elan fingerprint reader (usb 04f3:0ca8).=
+ */
+> > +&usb_hs {
+> > +     dr_mode =3D "host";
+> > +
+> > +     status =3D "okay";
+> > +};
+> > +
+> > +&usb_hs_phy {
+> > +     status =3D "okay";
+> > +};
+> > +
+> > +/* Multiport host: port 0 =3D chassis USB-A, port 1 =3D internal USB H=
+ID. */
+> > +&usb_mp {
+> > +     status =3D "okay";
+> > +};
+> > +
+> > +&usb_mp_hsphy0 {
+> > +     status =3D "okay";
+> > +};
+> > +
+> > +&usb_mp_hsphy1 {
+> > +     status =3D "okay";
+> > +};
+> > +
+> > +&usb_mp_qmpphy0 {
+> > +     status =3D "okay";
+> > +};
+> > +
+> > +&usb_mp_qmpphy1 {
+> > +     status =3D "okay";
+> > +};
+> >
+> > --
+> > 2.55.0
+> >
