@@ -1,52 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797067731;
-	b=y9WJ6x5e2wXVRSrgA+wFEDLucLk8hF3jmJrerjXPxb2fX+8WrCEQYo+x+FUCumybEvsh
-	 rCdm3inB72yDiwbEyzoHI4ao7HBImwdQcD/3Ax+CPvgIY2YTvUUE6xw6TvvXAMp5c04wz
-	 7HFZHN94MecLbXJhr288w3+BeEu08P4mYDsz4heIMVjO+OemDc51+DrAz1P/zGd6zTOC1
-	 8yiZPBbV1oC9jc6KgwRxlaDaGnIPHtFx+Dg0FLM2/8V+S998B7/Q2+reehkvevXExpj4x
-	 itNA3aJ4xcBZQ6gWOBEJ2x7TDPX6BadAESJkRkXnSuLKdRLfJ4/RWwwavudBlH2yHeg==
+	t=1797067819;
+	b=QkUiAZVm0J4v372Bd23Ce45uoj2skahqPWU5R0S2h2hAVuikq5Nl6vyJAHZbFCsHKYrb
+	 xVjB/Bq8JlSl+7UD6yTFwvGUtFpirXus70JW/ScRgMkcMRBOCHSSHfCZ0jqizs/mUrZXg
+	 2pvjbn1kQcIkh3hth/+YQf+fFRXBc7I5G2CpXlE/43j3AewrBEKqEYDgcKReJv8/3bgNw
+	 WW0nq2z8g+HLMfaBwNDlYDtDa/RyyROhi8iTYV08gCOv9f+wZEz3WLX3ebzufi31hv4uW
+	 e5MCv4OZcXG7Pt+7RX/YadpLZXosktUSKd+ph9VIxJ+XXR9ey+G4azs37pfU97ajnMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797067731;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067819;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=AE5Nhw8gOeRjS0/QZ+XgWU7me8qytbFSjylgH9jU/Hc=;
-	b=2QEYX6Vwi39/8wDWc+izeoBbJL5U4SJWTNYb6GDwU6PWv1deXPe8BrD1uMyYYlG94GH6
-	 K5Gfc/drkcVF8+i6A68xxX/ODZIEzQxO/Qr8cX4sEhaWH/26RUD6C0i4CxEX5CH65suU8
-	 RIMjQOldOGp5JE9kvoy1wENwXcvF65uRxsEFJ0zy3YOpiAtJqzlsExcQedSsoIpGjOHt1
-	 AbfGl3nF+Ou2R39Vq25ZgGMUZlrQ2lW3CxxuhRthb6RdgRZ1KBn3PvIeH2OTnKLTfKIsG
-	 f5Gka4SHyrER8PNrtLwYjzoyfgVdurxwlOsc1DTGjau7sVAhhJy9KAvk7h1rjym1N5g==
+	bh=fPen86Nb7U/NVGxDbzy/HaVjr9I9Vbg5izroMgD0MJ0=;
+	b=H49gW/IUxr77hJT52IukMpfZKYN0+7pB2Rqt2xZghROQGBRmzH6sZWG8i/IUF+B32IaY
+	 hsc0CEbDMWxl2u3X1vVfNcJpqTP6yo2bSitY36noXrl4IgCoLiGblXoM8WEJPmvnhB2XN
+	 iGxlWXTJMXWPtwaGLBY/E+a/dCMEcYCKLcV62p5drPG41co0jq2jA5b/x2GlgehNU9MN1
+	 c8bVTAkyweet+KVbgv6lrPsllxbDxDHTjwesv39KaI4swP2HuAsR2fyIbUj4byBn9zSPj
+	 h4gA53xx6ol0V6FQOyu5Xvmp3wr8or+YvNNbwp0lfqEdFMQUSfb5yMRwcCGGrWWQmjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=P1hWpvJ1;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="c/N/802L";
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1543B606A32D;
-	Sat, 12 Dec 2026 09:28:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1543B606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23FA0606A31A;
+	Sat, 12 Dec 2026 09:30:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23FA0606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=P1hWpvJ1
-Received: from PKU.. (unknown [61.148.245.227])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad910f7;
-	Sat, 12 Dec 2026 17:28:46 +0800 (GMT+08:00)
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=c/N/802L
+Received: from PKU.. (unknown [223.104.3.225])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad95cf1;
+	Sat, 12 Dec 2026 17:30:13 +0800 (GMT+08:00)
 From: Hao Jiang <haojiang@stu.pku.edu.cn>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>
+To: Srinivas Kandagatla <srini@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>
 Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
 	Hao Jiang <haojiang@stu.pku.edu.cn>,
+	linux-sound@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] soc: qcom: smsm: disable per-entry IRQ before domain removal
-Date: Sat, 12 Dec 2026 17:28:45 +0800
-Message-Id: <20261212092845.2753155-1-haojiang@stu.pku.edu.cn>
+Subject: [PATCH] ASoC: q6routing: unregister component before kfree
+Date: Sat, 12 Dec 2026 17:30:12 +0800
+Message-Id: <20261212093012.2753865-1-haojiang@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
@@ -58,129 +61,96 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa269955ee603a1kunmaaf7e0ea1110e7
+X-HM-Tid: 0aa26996b18903a1kunmcae83962111210
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGk0dVhgZT0lMGE5IHUhKTlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktISk
-	9ITFVKS0tVSkJLS1kG
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTR8ZVh0YTBhNHhhDSEpCQlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSktPVUhVSUlOWVdZFhoPEhUdFFlBWU9LSFVKS0hKT0
+	hMVUpLS1VKQktLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=P1hWpvJ1a93YlwgDX7JsVS6nIfQL2xRet7e6rlta2WI9Cw1g7/lgm+BrIbVbV6pRkHo/QS76GngCbX0mXiLXKKSpJvi2vmwOx32Gw9twjVrl51KgkthgZrqXy0wyMwNIeoOTod6LZ2cr7naAfrK8AUnw9swyqBH46gDK9UsNbWo=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=AE5Nhw8gOeRjS0/QZ+XgWU7me8qytbFSjylgH9jU/Hc=;
+	b=c/N/802LWb8UadLmf/dApVwtCB1Aj7frqH5HH2UiaIR+wCk1iuPjSlQiKN+CRQo5LYuDsXCiOOd3B8MRpwSp0bewSOGM7D2ZGLOLlKM8exbwwxXchrK5M2bVTX1n9gHW0O1/4sNaP56zEjDRhHqVg0HLUm1imNndL8K5KRACGAI=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=fPen86Nb7U/NVGxDbzy/HaVjr9I9Vbg5izroMgD0MJ0=;
 	h=date:mime-version:subject:message-id:from;
 
-qcom_smsm_remove() tears down each entry's irq_domain with
-irq_domain_remove() and lets the driver core release the devres-managed
-threaded IRQ only afterwards. smsm_intr() resolves the cascaded child
-interrupts through entry->domain in irq_find_mapping(), so a
-remote-system interrupt that is delivered between the domain teardown
-and free_irq() makes the threaded handler read the freed struct
-irq_domain: a slab-use-after-free in __irq_resolve_mapping(). The same
-ordering exists in the probe error path (unwind_interfaces), and every
-interrupt-controller entry registers its own IRQ from its child DT
-node, so freeing one IRQ would not close the window for the others.
+q6pcm_routing_remove() frees routing_data while the ASoC component that
+the same driver registered in probe() is still registered.  probe() ends
+with dev_set_drvdata(dev, routing_data) and
+devm_snd_soc_register_component(), so the component is only removed by
+the devres action after remove() returns.  During the window between
+kfree(routing_data) and devres_release_all() the component is still part
+of the card, so a PCM backed by it can be opened and a hw_params request
+is dispatched to routing_hw_params(), which does
+mutex_lock(&data->lock) on the freed routing_data.  The drvdata still
+points at the freed object, so the lookup succeeds and the mutex is
+taken on freed memory.
 
-The report below was captured in QEMU on a 7.4-rc6 kernel built with
-CONFIG_KASAN=y and CONFIG_DEBUG_SHIRQ=y, with the unmodified smsm
-driver. qcom_smsm_remove() frees the domain, and the threaded handler
-for IRQ 26 reads it while remove() is still running.
+A KASAN report from that path is included below.  The failure was
+reproduced on Linux 7.4-rc6 (292ac9b693fa) with the unmodified q6routing
+module on a stub platform device and a minimal ASoC card that lets the
+ALSA core dispatch hw_params for the component through
+snd_soc_pcm_component_hw_params(); the stack below is that naturally
+dispatched path, not a direct call to the callback.  The same report is
+produced on current mainline (07aa4b02beee), where q6routing.c is
+byte-identical to 7.4-rc6.
 
-Fix this by caching the Linux IRQ number of each entry when its
-threaded handler is set up, and by disabling that IRQ before
-irq_domain_remove() runs, in both qcom_smsm_remove() and the probe
-unwind path.  The IRQ remains devres-managed: it stays requested by
-devm_request_threaded_irq() and is released by devres_release_all()
-later.  disable_irq() keeps smsm_intr() from being invoked and also
-waits for a threaded handler that is already running, so smsm_intr()
-cannot resolve a child interrupt through a domain after it has been
-freed; no explicit free_irq() is needed.
+Unregister the component before freeing the routing data: call
+snd_soc_unregister_component(&pdev->dev) before kfree(routing_data).
+That is the in-tree wrapper for
+snd_soc_unregister_component_by_driver(dev, NULL); it removes the
+component from the card and unbinds it from its rtd, so hw_params can no
+longer be dispatched to routing_hw_params().  The devres action
+installed by devm_snd_soc_register_component() still runs later, finds
+no component for the device and becomes a no-op, so the component is not
+unregistered twice.  The probe failure path needs no change because no
+component is registered there.
 
-Fixes: c97c4090ff72 ("soc: qcom: smsm: Add driver for Qualcomm SMSM")
+Fixes: 791940779d65 ("ASoC: qdsp6: q6routing: remove component framework related code")
 Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 ---
-Tested in QEMU on Linux 7.4-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
-CONFIG_QCOM_SMEM=y, CONFIG_QCOM_SMSM=m) with a fake DT/irq_sim
-environment and the unmodified driver: the report reproduces in 3/3
-runs on the unpatched kernel, and does not appear in 1/1 run with this
-patch applied, while the remove() window is still widened and
-interrupts are still injected into it.  The patch builds without new
-warnings and passes checkpatch.  A reproducer is available privately on
-request.
+Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y and
+CONFIG_DEBUG_SHIRQ=y.  Without this change the KASAN report below appears
+in 3 of 3 runs on 7.4-rc6 and in 2 of 2 runs on current mainline
+(07aa4b02beee); with this change the same unbind and PCM hw_params
+sequence produces no KASAN report in 2 of 2 runs, and the component is
+no longer reachable from the card while the window is open.  A
+reproducer is available privately on request.
 
-[    8.730365] BUG: KASAN: slab-use-after-free in __irq_resolve_mapping+0x5f/0x210
-[    8.730390] Read of size 4 at addr ffff88800cc95908 by task irq/26-smsm/81
-[    8.730579]  __irq_resolve_mapping+0x5f/0x210
-[    8.730598]  smsm_intr+0x1a0/0x1c0 [smsm]
-[    8.730682]  irq_thread_fn+0x40/0xb0
-[    8.730709]  irq_thread+0x28a/0x4b0
-[    8.730794]  kthread+0x1d7/0x220
-[    8.730930] Allocated by task 80:
-[    8.730985]  __irq_domain_instantiate+0xb0/0x8a0
-[    8.730996]  irq_domain_create_linear.constprop.0+0x9f/0xe0 [smsm]
-[    8.731009]  qcom_smsm_probe+0x72c/0xaa0 [smsm]
-[    8.731246] Freed by task 83:
-[    8.731307]  kfree+0x31f/0x500
-[    8.731318]  qcom_smsm_remove+0x66/0xf0 [smsm]
+Frames marked [test_env] in the reports below are from the test helper
+module that models the missing hardware; they are not part of the driver
+under test.
 
- drivers/soc/qcom/smsm.c |   25 +++++++++++++++++++------
- 1 file changed, 19 insertions(+), 6 deletions(-)
-diff --git a/drivers/soc/qcom/smsm.c b/drivers/soc/qcom/smsm.c
-index f6b7266a5..2c6ab1ec3 100644
---- a/drivers/soc/qcom/smsm.c
-+++ b/drivers/soc/qcom/smsm.c
-@@ -117,6 +117,7 @@ struct smsm_entry {
+[    8.269679] ==================================================================
+[    8.269685] BUG: KASAN: use-after-free in __mutex_lock+0xff/0x1510
+[    8.269703] Read of size 8 at addr ffff88800d076438 by task trigger/89
+[    8.269760] Call Trace:
+[    8.269766]  <TASK>
+[    8.269772]  dump_stack_lvl+0x68/0xa0
+[    8.269787]  print_report+0xcb/0x5f0
+[    8.269846]  kasan_report+0xca/0x100
+[    8.269885]  __mutex_lock+0xff/0x1510
+[    8.270229]  routing_hw_params+0xb0/0x1f0 [q6routing]
+[    8.270349]  snd_soc_pcm_component_hw_params+0x75/0x110
+[    8.270370]  __soc_pcm_hw_params+0x5d3/0x600
+[    8.270470]  soc_pcm_hw_params+0x46/0x70
+[    8.270484]  snd_pcm_hw_params+0x418/0x9c0
+[    8.270518]  do_hw_params+0x30f/0x430 [test_env]
+[    8.270646]  trigger_fn+0x65/0xc0 [test_env]
+[    8.270807]  </TASK>
+
+ sound/soc/qcom/qdsp6/q6routing.c | 1 +
+ 1 file changed, 1 insertion(+)
+diff --git a/sound/soc/qcom/qdsp6/q6routing.c b/sound/soc/qcom/qdsp6/q6routing.c
+index ea51120..372d0b9 100644
+--- a/sound/soc/qcom/qdsp6/q6routing.c
++++ b/sound/soc/qcom/qdsp6/q6routing.c
+@@ -1235,6 +1235,7 @@ static int q6pcm_routing_probe(struct platform_device *pdev)
  
- 	u32 __iomem *remote_state;
- 	u32 __iomem *subscription;
-+	int irq;
- };
- 
- /**
-@@ -446,6 +447,8 @@ static int smsm_inbound_entry(struct qcom_smsm *smsm,
- 	if (ret)
- 		return ret;
- 
-+	entry->irq = irq;
-+
- 	entry->domain = irq_domain_create_linear(of_fwnode_handle(node), 32, &smsm_irq_ops, entry);
- 	if (!entry->domain) {
- 		dev_err(smsm->dev, "failed to add irq_domain\n");
-@@ -632,9 +635,14 @@ static int qcom_smsm_probe(struct platform_device *pdev)
- 
- unwind_interfaces:
- 	of_node_put(node);
--	for (id = 0; id < smsm->num_entries; id++)
--		if (smsm->entries[id].domain)
--			irq_domain_remove(smsm->entries[id].domain);
-+	for (id = 0; id < smsm->num_entries; id++) {
-+		if (!smsm->entries[id].domain)
-+			continue;
-+
-+		if (smsm->entries[id].irq > 0)
-+			disable_irq(smsm->entries[id].irq);
-+		irq_domain_remove(smsm->entries[id].domain);
-+	}
- 
- 	qcom_smem_state_unregister(smsm->state);
- out_put:
-@@ -650,9 +658,14 @@ static void qcom_smsm_remove(struct platform_device *pdev)
- 	struct qcom_smsm *smsm = platform_get_drvdata(pdev);
- 	unsigned id;
- 
--	for (id = 0; id < smsm->num_entries; id++)
--		if (smsm->entries[id].domain)
--			irq_domain_remove(smsm->entries[id].domain);
-+	for (id = 0; id < smsm->num_entries; id++) {
-+		if (!smsm->entries[id].domain)
-+			continue;
-+
-+		if (smsm->entries[id].irq > 0)
-+			disable_irq(smsm->entries[id].irq);
-+		irq_domain_remove(smsm->entries[id].domain);
-+	}
- 
- 	for (id = 0; id < smsm->num_hosts; id++)
- 		mbox_free_channel(smsm->hosts[id].mbox_chan);
+ static void q6pcm_routing_remove(struct platform_device *pdev)
+ {
++	snd_soc_unregister_component(&pdev->dev);
+ 	kfree(routing_data);
+ 	routing_data = NULL;
+ }
 -- 
 2.34.1
