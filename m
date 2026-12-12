@@ -1,108 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797035693;
-	b=R/n4D8Ms3zOs96FWpM94K+Tgn+CJicc1Qj4o0IOxC5MURDBPvpm7vjk5g9lZjpo3D25J
-	 YvwjpFs6y1AvpDRDnJ1ZO2/zCu9xIF9Zg30A7mZz96zSWrUcxes/mb8YPFuvg/hPpvKJs
-	 QReh1Ygf+95GcTSwS2SPx536p0YWvu1mYt9MfuylrKvyD6U+EhAtl5BsgGx8zgZ2NZu8s
-	 CFHFzWtPeUNB5JEoodSCPBt3yjJ/N9A3E8SfXabsKQZLWPUWhdYEvk3wq3o1WgeCHjxjU
-	 VyjOjkw2ObT5q1k2yMiopwzYdj+MSaykGFyKGKbf4IRJQq5IreuuTSCRom5hKdcV/8Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797035693;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797037682;
+	b=mUTTzEe3Lto4A/i9oNTc7fUzqoqCW3OGOj/asvlzNGi1yZzeRwPmO9f7uj1DRwRjGTHZ
+	 RBhuNhz5WRUuhEThKZ+3FtM643CAjNeNE/Egf5s2WWUm/OJxZb6pH+RqPcRifWY4NQ19C
+	 cNmjSOzGJPksGjKW2R2URTVbAYFShTb1zIpkAAj39wPJAfzDiTRvYiBpXmEjjW3mxrkDP
+	 S8I9LFmUqDJFmRJBnT5AWYQHI3IeRorqdJzT7DsLCn+aAhFCz6tVzjO/EQgfySr0BVAXX
+	 yTTo6+iwqPfIpDb/LQK4A1AEE8MRuFnb7vVo5KTRP+kARBOiR0PkRsRCgk6vDPMug4w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797037682;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=RacIxnfWizDp61QuEIBoYixqkPTvSnBKSkkN39QR88w=;
-	b=go7VGdLkURvM0FfDks4b+WBL3CEyb3A9w/qUE3p91XmlyHfJra6vYSwj8NwGJl4HlM5E
-	 lq6hHudc7Olt2aJFzLIV6uJFbWf8hvwXlhwr7yzrSNfACH/NSXej4LSXXqi2e55JG9ozp
-	 GKia7LEnwGHXV6z1JbT/y1kbqqoMVtY07RCOMfFoB5gzzrw/MZTwW77jaPTg2+ch4+POS
-	 9ZL7LBCck3hbkmkpREzPQdCm+P0DNTz6Mpzhge/MPfCRNcgISk4vlkcGrLbSqyvxLz9Eq
-	 q0OCvq168K5BZn7ARHa1Fevpck+E2MAgKhXysxzEzOwEDlsZMaaIgifimQcJPL4ygIg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c9oq2pwj;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=iYbww7JWNDpQuMfWl4sEPLOlRadpWYu1kGokr6EJZ+E=;
+	b=KYNvqnUD7Vx4e8GiVE26rg4TgeTdW/e4LP+bIaIe9sOSySrzQzlingVq/GT/a843s0h/
+	 a6z3OedUyFmWSCeC5AO1tvehmzMT3hEHmOeyDg+lzWKkcx3ajjnWy5Gaqw8pkubHxgTNO
+	 wucWyv7wmrPOdxYKgj+YiQhVtZQOSOcFDyiKDqNWGHDAPdLGSUtbPncOcBDU77c5SgK5Z
+	 odk7bEGrC55qwQPrlRGhl4isrT7EZHk7QBWbMiIjNyN1jfCMrY0B8ZWN83Da3bzXV+Mi4
+	 rwf/H2vp2579SMYjmWk+pGWtME0vcz66oTRJ0too8+itRFBReIQTZKHss2sqsbhvWKg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WLefh6HZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.49
+Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com [209.85.161.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AB17606A327
-	for <linux-arm-msm@vger.kernel.org>; Sat, 12 Dec 2026 00:34:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AB17606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF63A606A325
+	for <linux-arm-msm@vger.kernel.org>; Sat, 12 Dec 2026 01:08:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF63A606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c9oq2pwj
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8bddb1172a4so221775b3a.1
-        for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 16:34:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WLefh6HZ
+Received: by mail-oo1-f49.google.com with SMTP id 006d021491bc7-71c590bc244so266184eaf.3
+        for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 17:08:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797037681; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fDdNIMJW29RH5tP/utyQt/rBwXpxDKNfzuWqnYUvl3ClJucdrY6pCx0r164mhygUWA
+         vjgaasTKUD7Vhd5oVB7APoNWG8zBve75FA1eyW+6bMUKhErJorGKoXRGS2wXBSHm8Do6
+         wF7+FiZ5QPL8Zo4fPnvGVwq1eziNC/YQ1sujgQ63CAqAWUHVuyNNSQ4YhJQHTEGbaJpc
+         xWykvy2qyfNVslO+gS/rngmaQGyr4wx0ZmYLUERGg2f9w3RnJT4+QgsVAoxt94ayyWQP
+         Y/+hPzepX2R2sgdesHMJXf+ns+4GbZWCBnfsFfft0BxeKBIaQLJs40DYNjdUjyq9R2/K
+         694g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=iYbww7JWNDpQuMfWl4sEPLOlRadpWYu1kGokr6EJZ+E=;
+        fh=oAmpnA/qGMNs3R6QcKpriJf5zUrAOmjyR9UW/Z+H+/4=;
+        b=dhHiqWz+ymKmfkhQHuvK6iZoZ4bwAQPStsBjrfplIm5hvbnYx3ZV1DUnkybDaSVvyl
+         iYv1vNLQzlc6wlGOxxiBclqDdhEcyweVYbCy+x+rkEOdXBfDhAV9fogb6p1pe4/wbWUO
+         S8HTAlPu6jj5mT/7pU8W/y6xJBRiSmSpoftLy4z4eZq+iv0/FC2q75pcTWipvnDiJuHy
+         sMNlpiGexLPq2wRWOQUO028N6VhL1qgz25YVU8RRrtA7rXmG/c9XIB/burumq542cWGJ
+         Xv5roii+3KslbODC7NnElGP71wPbCLoL8k7XNhiWiZJbuZhR67T2Zs6oFB0A1d+1Xzr1
+         KiqQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797035691; x=1797640491; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RacIxnfWizDp61QuEIBoYixqkPTvSnBKSkkN39QR88w=;
-        b=c9oq2pwj7zsFbRIxF+VmWhNrDg92noKHwTwhTWEeS9AMqUwNa1+0RXZhRIY02nH7lv
-         27udAKbBUH3aS5mXS2npxgDDIyjWsPXUPKLuBbnU9EzRXfcA0fhoqtJ5SJSTlGPg1yht
-         sdhAu7breNjjgbMkGDA6RovExBUixqX7rx8WjDKU/f//+tUKqZjB0L9OPW/BZrxkeYnr
-         wS7bmcVuHQ+D+ULSB6C27WADGRmJ8tKWE2z78lcGsYO6AlNsn49ZwirLBLmViC9oAQ5l
-         MSaxaam/ViGcRVs3i4MwmVuaVG5+gQOENgm/6l9MDsK9FEt785ZADd/H605OXSJf3v6E
-         /BXg==
+        d=google.com; s=20260707; t=1797037681; x=1797642481; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=iYbww7JWNDpQuMfWl4sEPLOlRadpWYu1kGokr6EJZ+E=;
+        b=WLefh6HZjqSOBq4slPpoe98uRpRsRDM/NfttZfD7ISvOATB/jgrGmxZJwa9d13Jg06
+         AfQrHbMY3FDnd6oTN5VkiEbyqGJ3tMJzaNU+13swt3midJWScM7oZDRcXcx5jdIcqar7
+         MhzFyMPT8i7ByvOQduLgwhDBMURvy78tifSAU1KDr0nGzu7ZTB/TPbAOsYod+6nWXz44
+         ITYiOzjomSDmMmgVTXh5qoiVpH+nh2tT1IWKM+7bzzxJkCRsqUcFn1K/VMJfynanPpu6
+         /ViKr0odkku7Qwq7s4V97NBu9ezwUnZ9LhtTl2dvUYnZNOrH81NseONHrP0M5/BsGvcT
+         D+Vg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797035691; x=1797640491;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RacIxnfWizDp61QuEIBoYixqkPTvSnBKSkkN39QR88w=;
-        b=TlU1pHgcSn5RN2m2Cj/8QG6KtwpmC0fnf/Dy8i722YAO4GEckoOXfVuOTXgKix274o
-         4bH6C+zkab6smJW50pThMYdbtBr6AoZ9qH/oJLAN50jz/TLXrQzZGy2Y6cQeo28RrvEc
-         CcNtVCDzqxn5H4+afMT8t82Z0/5/w6jl55Fh6x6YLcniJXReJoec7ERqy4baiieGNnEo
-         3b9o9h/lXZQoonqusJwG+MwjRgbr0cuXxtYtnCdxiK0MNFQ9QKxXfN8LYDuMq9HvvLQK
-         Cn1mnDKmFL/rHmNhzBNClqSfilOcMKmsBoj9nHql1t2/7n6CYHcp9vnmrB3bEKxtJV3Y
-         eNiQ==
-X-Forwarded-Encrypted: i=1; AL+hErGTuWnj4KDJrSQ2z+lWpgAT73qMwgXcZ7CwArFVto4p5WgfgxZhVU7am2hLdGz++xBFw9xhFp7luP5nlOBE@vger.kernel.org
-X-Gm-Message-State: AB4q+uHUm3bXpqrPETMPp/OpT3I5WUGnCpCPqCqdXshgdzg7df0gCMSJ
-	FNbTDlz3mT/HyseFhq8yJjouxCVd2t7eBiXhptuL2oELx7TJa+uKdRW6
-X-Gm-Gg: AZFdTZeHlmdUzbtxXZFk+BXjD8rEMP93+K4H9RvuxSglrE4BNdGs+19GBVD9ImYWJLR
-	FUtx7M4FdQAtIFhRqA0VDARd1MACllYA+66LFZQ8xEX6G7w/5LMTZDQu5eWj9HeYXsMGwbxoC/k
-	KRT302LAd9q4AOKXcrQZPinYqyYN49ZbC90OlnGJLDa223XRonCIUh9gZ/nib6Qr80X1VI9UfRJ
-	Z20ZPTIoXk62iE2z8R9IzR5pd6bq7wSnfwuP9uSQu77V9OR+1ZNwX9Jsi8P3ncu2I1FFONeQV8x
-	BOcjmtgRYm7Ez9bSzhObouVw4ICUEisCDWJwseDoV2lcoKnqMWXjsTRVj8QHXvGBNvNWsWsUo0g
-	KFbOwo+y0d/Pqin/UmMuLjYNujSS/RelhG42iRJdBjsyyv2BsY/RgM46/7slaDdhDSf3J4MTYSI
-	/RmTPgol6tXVx22bZ04NdoUbHBv/8lYqFQXIwWBQ+18d64zd2BhgdGY/1VE2UVdCST94HCWy1Xp
-	8X59ibZ0xAmjLLIGErRm8rS8Fa7I+YgeG8jh5DHX7FMr3IKSOjzEytmCEZFpYKF3DcC9VVTdaJN
-	gz9tRsl/MHH8OkEaY5Zu4dtJsZx/Fk2a7jPVhymLn8GULWql6wWrepFE6iccpdZyTRK515GI/+n
-	Gzqtrpipvf2dANH9ASMY934EU
-X-Received: by 2002:aa7:8203:0:b0:8a0:8282:6462 with SMTP id d2e1a72fcca58-8e93ff81fedmr978720b3a.3.1797035691225;
-        Fri, 11 Dec 2026 16:34:51 -0800 (PST)
-Received: from DESKTOP-CJ1L666.localdomain ([211.198.99.62])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e7f2a3606dsm2714396b3a.54.2026.12.11.16.34.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 16:34:50 -0800 (PST)
-From: Jiwoo Kim <arpe1618@gmail.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>
-Cc: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Anna Maniscalco <anna.maniscalco2000@gmail.com>,
-	Julius Bairaktaris <julius@bairaktaris.de>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v7 4/4] drm/msm: Destroy the VM_BIND entities before their scheduler
-Date: Sat, 12 Dec 2026 09:34:23 +0900
-Message-ID: <20261212003423.999-5-arpe1618@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212003423.999-1-arpe1618@gmail.com>
-References: <20261212003423.999-1-arpe1618@gmail.com>
+        d=1e100.net; s=20260707; t=1797037681; x=1797642481;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iYbww7JWNDpQuMfWl4sEPLOlRadpWYu1kGokr6EJZ+E=;
+        b=aIsx0UZhBepxfCWmFG/1jHA8lWTmm5jOikZ07Kdgk3Achep9Q4oGwbKc49hy3ESoOj
+         JvyG04EFtlxkZeLCjBoc5lpVNh37MYiEX43LVa7zzDbAh5Y1kP8uKud5COvzd9WNHsMO
+         QicThc2LNnXT+kmUUOuegWwi4TPG7cKgt3JjYHh6XZJk+q4beuw8r4x4dS4wWlYLEuZW
+         b57z2O698+EiZJdibfYZT+FqdtXWC6wn0DqpZ7uKuBiPHhhvkT8EQipWkZ+3mICeFiKg
+         LquxlqrI2Br40zaY+lcvxqViq3hGvbhOCCvwihKxMWhv/BnTDs+nQVcX321nyce1BvNm
+         TYfw==
+X-Forwarded-Encrypted: i=1; AL+hErEI2ov0VlYxChT3Ov934AWySwcMz3YWA1oHdGQka8tkCKo734I4moSJl5dMoUgm91lOlav7gb2QJoonOLZ8@vger.kernel.org
+X-Gm-Message-State: APuU4Z/bmJEDciCmDqrInaPg3RXOaj3MywP0TR9GYXL06bs4XU8rfzUd
+	rZA30P6JBwYRQ5Prg/O3AT4PS1iCXxLaqODnqDgeoM0byD5ourRgt/eo9OczdM2LjK0b3JBOafM
+	L8OUmNYB3nix2IuI29TUXUDvj6GnovLtZW1ENLRd8
+X-Gm-Gg: AZFdTZfEK/R4aTfU+00Rhdpb+rD9xN7UfEV7jPLPU10L2XjX7XEGKpguHSAnvqtuEZY
+	VGKEA1oucScwN+UPcLDbchj1tgJSgNqIf7R5ngJOGFKo1nc3iCdQdvoV3TPS0UplTJslEFby5GO
+	35tMkKcKvNzhD6DweurKF6ob2zhs9S2F0BUKWQbs7IZW2WyOFGXTAj6Ia2ZKceo8QrBXIQGiPp9
+	dGLc94RSgBs0UheSzgOv/iw4bYP4cyxRgOIJrs3RMNwFaddVUGoIkYbfhGe0oRfS5CrgFCm8P0s
+	CutCQ6+K+ZuPuhceD4cdAFD/ekUjv95b1AJ22n9KDOL5dcPUh6Lz5P/i3wKsa5m0UNI/uF40onu
+	2S0237mBC/ns5iig9VN1NTv6zt1ATu5plJy4H7QevJxjzYKcmGc0op0jyn+Z/u9+4GqLi5K/ZCu
+	KibTRwMVIkjd4C6A==
+X-Received: by 2002:a05:6820:210:b0:71b:416d:eb26 with SMTP id
+ 006d021491bc7-71c4cf03bfdmr3709431eaf.24.1797037680373; Fri, 11 Dec 2026
+ 17:08:00 -0800 (PST)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -112,228 +105,137 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261112031629.396819-1-mrungta@google.com> <20261112031629.396819-2-mrungta@google.com>
+ <87a4mbfimr.ffs@fw13>
+In-Reply-To: <87a4mbfimr.ffs@fw13>
+From: Mayank Rungta <mrungta@google.com>
+Date: Fri, 11 Dec 2026 17:07:49 -0800
+X-Gm-Features: Aa3M54qQumEdfjr-IEsPDEOx2Cw2s4PlMggrI6uNDtRGpPaqrHDQs3a1e9WF1YI
+Message-ID: <CABz7rdBiwZgSObSG_PWfm37aNoU6KzJeKswGvtC0pEgGJf4Usw@mail.gmail.com>
+Subject: Re: [PATCH v4 1/7] genirq: Synchronize in-flight handlers during NMI teardown
+To: Thomas Gleixner <tglx@kernel.org>
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, 
+	Radu Rendec <radu@rendec.net>, Marc Zyngier <maz@kernel.org>, 
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, linux-watchdog@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	"Kirill A . Shutemov" <kas@kernel.org>, Douglas Anderson <dianders@chromium.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The entity of a VM_BIND submitqueue is attached to the per-VM scheduler,
-and msm_gem_vm_close() calls drm_sched_fini() on that scheduler when the
-file is closed, which frees its run queues. The submitqueue, and with it
-the entity, is only destroyed on its final put, though, and every
-VM_BIND job holds a reference to it, also after userspace has closed
-the queue.
+On Fri, Dec 11, 2026 at 4:27=E2=80=AFPM Thomas Gleixner <tglx@kernel.org> w=
+rote:
+>
+> On Wed, Nov 11 2026 at 19:16, Mayank Rungta wrote:
+> > diff --git a/kernel/irq/chip.c b/kernel/irq/chip.c
+> > index de754db414d1..565cb0233fff 100644
+> > --- a/kernel/irq/chip.c
+> > +++ b/kernel/irq/chip.c
+> > @@ -364,13 +364,19 @@ static void __irq_disable(struct irq_desc *desc, =
+bool mask)
+> >               if (mask)
+> >                       mask_irq(desc);
+> >       } else {
+> > -             irq_state_set_disabled(desc);
+> >               if (desc->irq_data.chip->irq_disable) {
+> >                       desc->irq_data.chip->irq_disable(&desc->irq_data)=
+;
+> >                       irq_state_set_masked(desc);
+> >               } else if (mask) {
+> >                       mask_irq(desc);
+> >               }
+> > +             /*
+> > +              * Mask in hardware before setting IRQD_IRQ_DISABLED so a
+> > +              * lockless NMI firing before hardware masking completes =
+does
+> > +              * not observe IRQD_IRQ_DISABLED, skip its handler, and E=
+OI an
+> > +              * unmasked level-triggered line into an infinite NMI sto=
+rm.
+> > +              */
+> > +             irq_state_set_disabled(desc);
+> >       }
+> >  }
+>
+> If at all this want's to be split out. This patch is doing way too much
+> things at once.
+>
+> The current code is correct because it's fully serialized, but it's
+> arguable that the state should be set after the masking even without NMI
+> in mind.
+>
+> Though this abuse of non-NMI safe state is just wrong. See below.
+>
+> > @@ -792,21 +798,32 @@ EXPORT_SYMBOL_GPL(handle_fasteoi_irq);
+> >  void handle_fasteoi_nmi(struct irq_desc *desc)
+> >  {
+> >       struct irq_chip *chip =3D irq_desc_get_chip(desc);
+> > -     struct irqaction *action =3D desc->action;
+> >       unsigned int irq =3D irq_desc_get_irq(desc);
+> > +     struct irqaction *action;
+> >       irqreturn_t res;
+> >
+> > -     __kstat_incr_irqs_this_cpu(desc);
+> > +     atomic_inc(&desc->nmi_active);
+> > +     /* Ensure nmi_active is visible before reading action or disabled=
+ state */
+> > +     smp_mb__after_atomic();
+>
+> Seriously?
+>
+> You want to inflict an atomic operation _and_ a full smp barrier into
+> the NMI hotpath just to be able to tear down a NMI and thereby
+> inflicting the penalty on everyone. And then you use a racy access in
+> irqd_disabled() to figure out state, which will be flagged by KCSAN in
+> no time.
+>
+> The point is that the NMI handler has to be as low overhead as possible
+> and the overhead in the teardown synchronization path does not matter at
+> all.
+>
+> Though you decided to "design" for an easy synchronization path by
+> making the hotpath more expensive, where "design" means "add enough duct
+> tape to make it work".
+>
+> Stop abusing existing infrastructure and create a mechanism which is
+> explicitly designed for the NMI use case and avoids all this insanity.
+>
+> It's not rocket science to come up with something sane.
+>
+> But before we debate that I want a coherent explanation why removing an
+> installed watchdog is useful for a production environment. It's surely
+> useful for development and testing, but that does not justify adding
+> overhead to everyone just because it's conveniant to you.
+>
+> If you can't come up with a coherent explanation for that, I'm not going
+> to waste time on discussions about a proper design.
+>
+> Thanks,
+>
+>         tglx
+>
 
-msm_gem_vm_close() waits for the fences of VM_BIND jobs first, but when
-a job is killed, e.g. on SIGKILL while the process exits, the scheduler
-signals the fence of the job before it frees the job. The free can then
-drop the last reference to the queue after drm_sched_fini() has run, and
-the final put calls drm_sched_entity_destroy(), which reads the freed
-run queue in drm_sched_entity_flush().
+Hi Thomas,
 
-Keep the VM_BIND queues of a VM on a list until their entity has been
-destroyed. Once msm_gem_vm_close() has waited for the VM_BIND jobs, and
-before it tears down the scheduler, have it destroy the entities of the
-queues that are still on that list, closed or not. The final put of a
-queue now only destroys its entity if that has not happened yet, in
-which case the scheduler is still alive.
+Fair point, putting atomics, full barriers, and an unsynchronized
+irqd_irq_disabled() read into handle_fasteoi_nmi() was wrong.
 
-This does not change which VM_BIND jobs are cancelled: after that wait,
-the entities have no jobs left, unless merging the fence of a job into
-vm->last_fence failed. Closing a queue still neither waits for its jobs
-nor cancels them.
+To answer your question directly: there is no production use case for
+removing or unbinding an installed SoC hardware watchdog. The only
+production requirement is that qcom-wdt can be built as a loadable
+module (CONFIG_QCOM_WDT=3Dm) for generic ARM64 / GKI kernels, not that
+it be unloadable or unbindable once armed.
 
-This was found with an AI coding assistant, which also drafted this
-patch and its changelog. It has not been reproduced, and the change
-has only been compile-tested.
+If we make qcom-wdt non-removable (builtin_platform_driver() +
+suppress_bind_attrs =3D true) and register/enable the NMI with
+IRQF_NO_SUSPEND at the end of probe:
 
-Fixes: 92395af63a99 ("drm/msm: Add VM_BIND submitqueue")
-Fixes: 2e6a8a1fe2b2 ("drm/msm: Add VM_BIND ioctl")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jiwoo Kim <arpe1618@gmail.com>
----
-Unchanged since v6, where it was reworked after Sashiko's review of v5.
-v5 destroyed the entity when userspace closed the queue, which made
-DRM_IOCTL_MSM_SUBMITQUEUE_CLOSE wait for and, on a fatal signal, cancel
-the jobs of the queue. Now closing a queue behaves as in msm-next, and
-msm_gem_vm_close() destroys the entities after its wait for the VM_BIND
-jobs.
+- Patches 1 and 3 (handle_fasteoi_nmi() tracking, __synchronize_nmi(),
+and disable_nmi()) can be dropped completely, leaving the NMI hotpath
+untouched.
+- Only request_nmi() and enable_nmi() need to be exported to qcom-wdt
+(not free_nmi() or disable_nmi()).
 
-If the reference count of a queue has already dropped to zero when
-msm_submitqueue_destroy_vm_bind_entities() finds it, the final put is
-waiting for bind_queues_lock. The entity then has no jobs, so it is
-destroyed under the lock, and the final put skips it.
+Would that approach be acceptable?
 
-Trees older than v7.3 lack ea69d489d3a6 ("drm/msm: Rework queuelock"),
-and there ctx->queuelock is a spinning rwlock, which
-msm_submitqueue_create() and msm_submitqueue_remove() hold where this
-patch takes bind_queues_lock. Those trees need ea69d489d3a6 or an
-adapted backport.
-
- drivers/gpu/drm/msm/msm_gem.h         | 12 ++++++
- drivers/gpu/drm/msm/msm_gem_vma.c     |  8 ++++
- drivers/gpu/drm/msm/msm_gpu.h         |  4 ++
- drivers/gpu/drm/msm/msm_submitqueue.c | 58 ++++++++++++++++++++++++++-
- 4 files changed, 80 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/msm/msm_gem.h b/drivers/gpu/drm/msm/msm_gem.h
-index 3825e8f07a14..6b101307100a 100644
---- a/drivers/gpu/drm/msm/msm_gem.h
-+++ b/drivers/gpu/drm/msm/msm_gem.h
-@@ -78,6 +78,18 @@ struct msm_gem_vm {
- 	 */
- 	struct drm_gpu_scheduler sched;
- 
-+	/**
-+	 * @bind_queues: The VM_BIND submitqueues whose entity is attached to
-+	 * @sched and not destroyed yet, including the ones that userspace has
-+	 * closed already but that jobs still hold.
-+	 *
-+	 * Protected by @bind_queues_lock.
-+	 */
-+	struct list_head bind_queues;
-+
-+	/** @bind_queues_lock: Protects @bind_queues */
-+	struct mutex bind_queues_lock;
-+
- 	/**
- 	 * @prealloc_throttle: Used to throttle VM_BIND ops if too much pre-
- 	 * allocated memory is in flight.
-diff --git a/drivers/gpu/drm/msm/msm_gem_vma.c b/drivers/gpu/drm/msm/msm_gem_vma.c
-index e6a31eb15871..fd2bb86c4107 100644
---- a/drivers/gpu/drm/msm/msm_gem_vma.c
-+++ b/drivers/gpu/drm/msm/msm_gem_vma.c
-@@ -1003,6 +1003,8 @@ msm_gem_vm_create(struct drm_device *drm, struct msm_mmu *mmu, const char *name,
- 			goto err_free_dummy;
- 
- 		init_waitqueue_head(&vm->prealloc_throttle.wait);
-+		INIT_LIST_HEAD(&vm->bind_queues);
-+		mutex_init(&vm->bind_queues_lock);
- 	}
- 
- 	drm_gpuvm_init(&vm->base, name, flags, drm, dummy_gem,
-@@ -1067,6 +1069,12 @@ msm_gem_vm_close(struct drm_gpuvm *gpuvm)
- 	if (vm->last_fence)
- 		dma_fence_wait(vm->last_fence, false);
- 
-+	/*
-+	 * A VM_BIND queue, closed or not, can outlive the file as long as a
-+	 * job still holds it, so destroy the entities before the scheduler:
-+	 */
-+	msm_submitqueue_destroy_vm_bind_entities(vm);
-+
- 	/* Kill the scheduler now, so we aren't racing with it for cleanup: */
- 	drm_sched_stop(&vm->sched, NULL);
- 	drm_sched_fini(&vm->sched);
-diff --git a/drivers/gpu/drm/msm/msm_gpu.h b/drivers/gpu/drm/msm/msm_gpu.h
-index bbf8a42076c6..d75603dfb6ff 100644
---- a/drivers/gpu/drm/msm/msm_gpu.h
-+++ b/drivers/gpu/drm/msm/msm_gpu.h
-@@ -612,6 +612,8 @@ static inline int msm_gpu_convert_priority(struct msm_gpu *gpu, int prio,
-  * @lock:      submitqueue lock for serializing submits on a queue
-  * @ref:       reference count
-  * @entity:    the submit job-queue
-+ * @vm_bind_node: for a VM_BIND submitqueue, node in the VM's list of them,
-+ *             see &msm_gem_vm.bind_queues
-  */
- struct msm_gpu_submitqueue {
- 	int id;
-@@ -626,6 +628,7 @@ struct msm_gpu_submitqueue {
- 	struct mutex lock;
- 	struct kref ref;
- 	struct drm_sched_entity *entity;
-+	struct list_head vm_bind_node;
- 
- 	/** @_vm_bind_entity: used for @entity pointer for VM_BIND queues */
- 	struct drm_sched_entity _vm_bind_entity[0];
-@@ -741,6 +744,7 @@ int msm_submitqueue_query(struct drm_device *drm, struct msm_context *ctx,
- 		struct drm_msm_submitqueue_query *args);
- int msm_submitqueue_remove(struct msm_context *ctx, u32 id);
- void msm_submitqueue_close(struct msm_context *ctx);
-+void msm_submitqueue_destroy_vm_bind_entities(struct msm_gem_vm *vm);
- 
- void msm_submitqueue_destroy(struct kref *kref);
- 
-diff --git a/drivers/gpu/drm/msm/msm_submitqueue.c b/drivers/gpu/drm/msm/msm_submitqueue.c
-index cdfc7a6c6848..cf0c26216744 100644
---- a/drivers/gpu/drm/msm/msm_submitqueue.c
-+++ b/drivers/gpu/drm/msm/msm_submitqueue.c
-@@ -89,8 +89,20 @@ void msm_submitqueue_destroy(struct kref *kref)
- 
- 	idr_destroy(&queue->fence_idr);
- 
--	if (queue->entity == &queue->_vm_bind_entity[0])
--		drm_sched_entity_destroy(queue->entity);
-+	if (queue->entity == &queue->_vm_bind_entity[0]) {
-+		struct msm_gem_vm *vm = to_msm_vm(queue->ctx->vm);
-+
-+		/*
-+		 * Unless msm_submitqueue_destroy_vm_bind_entities() destroyed
-+		 * the entity already, its scheduler is still alive.
-+		 */
-+		mutex_lock(&vm->bind_queues_lock);
-+		if (!list_empty(&queue->vm_bind_node)) {
-+			list_del_init(&queue->vm_bind_node);
-+			drm_sched_entity_destroy(queue->entity);
-+		}
-+		mutex_unlock(&vm->bind_queues_lock);
-+	}
- 
- 	msm_context_put(queue->ctx);
- 
-@@ -117,6 +129,43 @@ struct msm_gpu_submitqueue *msm_submitqueue_get(struct msm_context *ctx,
- 	return NULL;
- }
- 
-+/*
-+ * Called by msm_gem_vm_close() when the file is closed, before it tears down
-+ * the VM_BIND scheduler.  The VM_BIND queues of the file, including the ones
-+ * that userspace closed already, can outlive that as long as a job still holds
-+ * them, and their final put would then destroy the entity after the scheduler.
-+ */
-+void msm_submitqueue_destroy_vm_bind_entities(struct msm_gem_vm *vm)
-+{
-+	struct msm_gpu_submitqueue *queue;
-+
-+	mutex_lock(&vm->bind_queues_lock);
-+
-+	while ((queue = list_first_entry_or_null(&vm->bind_queues,
-+						 struct msm_gpu_submitqueue,
-+						 vm_bind_node))) {
-+		list_del_init(&queue->vm_bind_node);
-+
-+		/*
-+		 * The final put is in progress, and waits for bind_queues_lock
-+		 * before it frees the queue.  No job holds the queue anymore,
-+		 * so there are no jobs on the entity to wait for.
-+		 */
-+		if (!kref_get_unless_zero(&queue->ref)) {
-+			drm_sched_entity_destroy(queue->entity);
-+			continue;
-+		}
-+
-+		/* Destroying the entity can wait for the jobs queued on it: */
-+		mutex_unlock(&vm->bind_queues_lock);
-+		drm_sched_entity_destroy(queue->entity);
-+		msm_submitqueue_put(queue);
-+		mutex_lock(&vm->bind_queues_lock);
-+	}
-+
-+	mutex_unlock(&vm->bind_queues_lock);
-+}
-+
- void msm_submitqueue_close(struct msm_context *ctx)
- {
- 	struct msm_gpu_submitqueue *queue, *tmp;
-@@ -266,6 +315,11 @@ int msm_submitqueue_create(struct drm_device *drm, struct msm_context *ctx,
- 
- 	list_add_tail(&queue->node, &ctx->submitqueues);
- 
-+	if (vm) {
-+		guard(mutex)(&to_msm_vm(vm)->bind_queues_lock);
-+		list_add_tail(&queue->vm_bind_node, &to_msm_vm(vm)->bind_queues);
-+	}
-+
- 	return 0;
- }
- 
--- 
-2.43.0
-
+Thanks,
+Mayank
