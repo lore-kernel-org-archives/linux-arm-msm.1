@@ -1,54 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797050276;
-	b=D8YV/Wvr7z8FSdY0Pz2zrFjKFoiL9N6tQh+wRgw6nn1UCd1Vdv4R9KKuefOETWZNDLY/
-	 gT/+u787LLwLVgm2AI/fFJoIse6IcFrIHvzeCMAMdfalkTAJ8uwJG8/F8Ms+Ves6Kvhph
-	 R+wYPBKL58c2j+f9Q4fjP6FZdYJNrq1nw22fBWDLVejZYKUOF+bH9DlruVSq3thD3t6nB
-	 PZM4RhDvurmBGDIL4FsobG7gNnLchskoH1biaGHT8wPmd5DE9nSI0tvTaLtm+oysAL8z/
-	 U3S0GvPi/M/ROgp91XFAP8Sp0eZSYFB7YntqAv/6iqyVXKuEyk4icXLM293jGsRWblA==
+	t=1797050783;
+	b=D1LIEKJAtdUA6C8Bng1HmdpUrtwP1YgPMVhwthZDqHkBUga08a+v0lNDQvQZ95okfkrO
+	 YekROt7DtRNDba9PInNCSm5NTtXBfck3fW+ETsnYCkko0Z9YGm25gZZu2xL82KD05Qjp1
+	 suBH5orONHGtkaAP6rG6V24NCXF6sDeETuLZ8cM/auPAJ3HtwRFF11OhgRs17olF/19GI
+	 uaC1tRgMsbUVJYHf/0n1CLer0BVlbsRthYSp6kTI1mj+ABJvrFeb4K30T/gCSwFGZhAYB
+	 7b/aBF0NcOX8ZvjvvvCLVeRJRNueNIJwgx5BzHg8c+aDe/7Km0s586yLTTLFwT6i4aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797050276;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=xXwluXmvQzwYB50dmVrlw1deDp4xwl0ym4ki7+G+QpU=;
-	b=2YcR2G0wpjZ+NSztgDka0mVNvOOl8JxIqdT227d3GOXk7QuttwtOM9xm3NvlVJsIPFbR
-	 h+x7wf0LxefSdn3dPJd/+PLONt0hNBhdUnDLy3sAo0x1at235mX4G/Z0QIND61YJpjSZN
-	 AjwHoInZufggS3zk78fZVz7yji9/ned8jzTb6B3I2/0ABnvAyxpD/DFSJGBQXZVZ7UO1O
-	 m/jqXlZghdvwvMWnEhM+qjyjd4sA50UupFOXlEsA6DDqRwfY4V1QDs+yXOsrd8oxm9EV/
-	 SdZz9WeNVHCuh1gijQE0EefgZmgNZOnSp5opSjwszj7BliA4yda2DXqLRZzGGSECrEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797050783;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=CZZ2d7GFBzOyWUlMx4Eo3mG2PcljbkfkoFbBygG4QIw=;
+	b=aL5rNBZ+O2oNH1rPkyuDkWBQ0I6jwekg5nmIrZ6xwaPIniVMfZP6n/it6wa+/CVLMgZE
+	 bb6COM1z6qogorQ2SbNbaNuSlW2Mz6NlFmwKxtcJjqEArC7tX4CR7tWxtqajzk95GkKLU
+	 ib+qo2lJ7RqNGIMchlRgN3mxx1oYajJTIViZPItLNyXfR14bbZjHibSbQAQNFQNOIpRnX
+	 6WTZ+bPNmaaQOssdlIDuPvw5IdMszDA6uaSf2g3IsEiRodxnigQTvv20vWJYA5nZ1yW6E
+	 XJBKqrpxK5J37DZQsle5HBgy48ZGgaHV1Ow2bVJ7IkiGkmGT1Kp8inWmveJgotaxeRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=iYDiFv1J;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RXXdo0jL;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2C73606A31A;
-	Sat, 12 Dec 2026 04:37:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2C73606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D610606A31A;
+	Sat, 12 Dec 2026 04:46:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D610606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=iYDiFv1J
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70aa14e46;
-	Sat, 12 Dec 2026 12:37:49 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: vikash.garodia@oss.qualcomm.com,
-	dikshita.agarwal@oss.qualcomm.com,
-	abhinav.kumar@linux.dev,
-	mchehab@kernel.org
-Cc: linux-media@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] media: iris: set drvdata before registering the video device
-Date: Sat, 12 Dec 2026 12:37:47 +0800
-Message-ID: <20261212043748.2932141-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RXXdo0jL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:Date:Subject:MIME-Version:Content-Type:
+	Message-Id:To; bh=CZZ2d7GFBzOyWUlMx4Eo3mG2PcljbkfkoFbBygG4QIw=;
+	b=RXXdo0jLMYpDdrl7MeY03wcQsWM5TWR5bfZPGLZUVadFgYveyB+8Lh0iiSTSNp
+	nMIXcHa8/WeeupPQELGfTlYdq0XTsvkKz8RrmDJXx8NLiW3Eb/jZ13PAISBpGRLs
+	CX6FXLWejXhwXHKg30Dy3Sd0h2jNcfiPpT89d3Uvvd6Do=
+Received: from arm-ubuntu2604-20260523.apptest.webapptest.oraclevcn.com (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD31iNk0RxrihjIOA--.58237S2;
+	Sat, 12 Dec 2026 12:45:28 +0800 (CST)
+From: Yan Junzhe <yan_kernel@163.com>
+Date: Sat, 12 Dec 2026 12:44:59 +0800
+Subject: [PATCH] ASoC: codecs: wcd-common: skip the IRQ status read without
+ a regmap
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -58,93 +56,78 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2688b001403a1kunm467655851031ec
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGB1JVkhNSxhLTENMS0gZS1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=iYDiFv1JfFwZj7vDpbk3p5Oze+N4Nz8B0YrY0wVhpAmyVTgyRaiwlYxhv0cSAbbIPRENJqjHH/VbhbkhKdUVeDPvjepmID6FlSf11k068L9XvKiO/RUHzBDqus/KHPHfU2jxmAHfuLgVNPK5wJBFm6Vw4jQbySJ1U/cHpjNrK4A=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=xXwluXmvQzwYB50dmVrlw1deDp4xwl0ym4ki7+G+QpU=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261212-wcd938x-rx-irq-followup-v1-1-11f5c9ed3365@163.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ6CQAxA4auQrm1Ca/DvKsYFzHS0hjDYEZmEc
+ HdGXX6L9xZIYioJLtUCJh9NGocC2lXgHu1wF1RfDFzzgZgYZ+fP+1NGy6j2whD7Ps7TiMTcNp6
+ PFOoOSj2aBM2/8/X2d5q6p7j3dwfrugEYTLTOewAAAA==
+X-Change-ID: 20261212-wcd938x-rx-irq-followup-122a5d271f0b
+To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>, 
+ Jizhou Tong <fqwqf@fqwqf.xyz>, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-CM-TRANSID:_____wD31iNk0RxrihjIOA--.58237S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJrykAFy5uFy7Jr4UJF1UWrg_yoW8uF17p3
+	98GF90vayxKrWY9rsI9F10qFWSkr93uF15Aw1DKw13CF1qgr1fur1UK3W2gFZ8WrWrKFnr
+	uF1Yv3ykuw4UJr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jM6wtUUUUU=
+X-CM-SenderInfo: 51dqsyphuqvzi6rwjhhfrp/xtbC4Ahwkmsc0WhjNgAA3R
 
-iris_register_video_device() calls video_register_device() before
-video_set_drvdata().  video_register_device() fully exposes the device
-before it returns: the char device is added with cdev_add(), the device
-is registered with device_register() (which emits KOBJ_ADD and creates
-the /dev/videoN node), and V4L2_FL_REGISTERED is set, so a process with
-access to the node can open it at that point.  The driver private data,
-however, is only attached two statements later.
+Only the TX instance of the WCD937x, WCD938x, WCD939x and PM4125
+SoundWire codecs creates a regmap.  The RX instance shares the same
+slave ops, so an interrupt on RX reaches the first regmap_read() with a
+NULL map.
 
-An open() arriving inside this window reaches iris_open(), which
-immediately does video_drvdata(filp); the returned pointer is NULL
-because video_device_alloc() zero-initializes the video_device and
-nothing else writes driver_data.  iris_open() has no check for this and
-passes core->dev to pm_runtime_resume_and_get(), dereferencing NULL.
-Opening the node inside that window gives:
+The nested handler already services and clears the codec interrupt.
+Dispatch it once and return when the slave has no regmap; slaves with a
+regmap keep the bounded retry loop.
 
- BUG: KASAN: null-ptr-deref in iris_open+0x80/0x780 [qcom_iris]
- Read of size 8 at addr 0000000000000000 by task cat/90
-
- Call Trace:
-  <TASK>
-  kasan_report+0x96/0xd0
-  ? iris_open+0x80/0x780 [qcom_iris]
-  iris_open+0x80/0x780 [qcom_iris]
-  v4l2_open+0x11a/0x250
-  chrdev_open+0x159/0x370
-  do_dentry_open+0x253/0x850
-  vfs_open+0x5a/0x1b0
-  path_openat+0x96d/0xe40
-  do_file_open+0x17c/0x2a0
-  </TASK>
-
-Move video_set_drvdata() before video_register_device().  The statement
-only depends on the local vdev and core, both already valid at that
-point.  If video_register_device() fails, the device is released through
-err_vdev_release without ever being usable, so the earlier drvdata
-assignment cannot be observed on that path.
-
-Fixes: 38506cb7e8d2 ("media: iris: add platform driver for iris video device")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Fixes: 59aebbbb0b47 ("ASoC: codecs: wcd-common: move status_update callback to common")
+Signed-off-by: Yan Junzhe <yan_kernel@163.com>
 ---
-Tested on a 7.3-based x86_64 debug kernel (KASAN + LOCKDEP) with the
-unmodified driver built out-of-tree.  The race window was widened to
-3 seconds by holding probe right after video_register_device() returns
-(kprobe), and the platform device was created by a helper module since
-the test kernel has no device tree; the driver code itself is untouched.
-An open("/dev/video0") inside the widened window hits "BUG: KASAN:
-null-ptr-deref in iris_open+0x80/0x780 [qcom_iris]" (3/3 runs); with
-only this patch applied, the same run produces no BUG, Oops or WARNING
-(1/1 run).  Applied to torvalds/master b83b037f934e and checkpatch.pl
---strict is clean; no runtime test was done on master.  A reproducer is
-available privately on request.
+This applies on top of eedf01508d86 ("ASoC: codecs: wcd-common: bound
+interrupt status retries", for-7.5).  That change bounded the status
+reads but still dereferences the slave's regmap before checking it.
 
- drivers/media/platform/qcom/iris/iris_probe.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The RX SoundWire instance never creates a regmap, so its first interrupt
+still reaches regmap_read() with a NULL map.  Dispatch the nested handler
+once and return when the slave has no regmap; the handler already
+services and clears the codec interrupt.
 
-diff --git a/drivers/media/platform/qcom/iris/iris_probe.c b/drivers/media/platform/qcom/iris/iris_probe.c
-index 343e44c6b9c4..da26bf5ea2c3 100644
---- a/drivers/media/platform/qcom/iris/iris_probe.c
-+++ b/drivers/media/platform/qcom/iris/iris_probe.c
-@@ -229,12 +229,12 @@ static int iris_register_video_device(
- 		goto err_vdev_release;
- 	}
- 
-+	video_set_drvdata(vdev, core);
+No device tree or binding changes.
+---
+ sound/soc/codecs/wcd-common.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/sound/soc/codecs/wcd-common.c b/sound/soc/codecs/wcd-common.c
+index 7c2d96ace0..5f99ba6ae4 100644
+--- a/sound/soc/codecs/wcd-common.c
++++ b/sound/soc/codecs/wcd-common.c
+@@ -134,6 +134,15 @@ int wcd_interrupt_callback(struct sdw_slave *slave, struct irq_domain *slave_irq
+ 	/* A failed read or a stuck status must not hold sdw_dev_lock forever. */
+ 	for (i = 0; i < WCD_IRQ_MAX_RETRIES; i++) {
+ 		handle_nested_irq(irq_find_mapping(slave_irq, 0));
 +
- 	ret = video_register_device(vdev, VFL_TYPE_VIDEO, -1);
- 	if (ret)
- 		goto err_vdev_release;
- 
--	video_set_drvdata(vdev, core);
--
- 	return 0;
- 
- err_vdev_release:
--- 
-2.43.0
++		/*
++		 * The RX slave shares these ops but has no regmap; the status
++		 * registers live behind the TX instance and the nested handler
++		 * has already serviced and cleared the interrupt.
++		 */
++		if (!regmap)
++			return IRQ_HANDLED;
++
+ 		ret = regmap_read(regmap, wcd_intr_status0, &sts1);
+ 		if (ret)
+ 			return ret;
+
+---
+base-commit: eedf01508d860d41c19f4b658d7bb5ecff15286d
+change-id: 20261212-wcd938x-rx-irq-followup-122a5d271f0b
+
+Best regards,
+--  
+Yan Junzhe <yan_kernel@163.com>
 
