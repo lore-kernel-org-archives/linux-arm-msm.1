@@ -1,103 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797114329;
-	b=Zz8sJmaogMtDOSsyTBXDq1Awms2q3+3tO6/dJo25PsyM8V4+GknB0ph9J0KqciWGm6cM
-	 PQWpMG1b9cfQWBwnapn4mInwc0cls30KijRVK2X9fX2jUgaWbi/lhkoad4O0Rfog1SJRe
-	 RBsMZlJkH7fmcrG6eU9v90/50GAfLt7k5b1xnA+ZwoFFLD5FJrhCsPESvBGh16HI5gxmX
-	 YuGhHaYk6o8/Q6mOnpc9fti+Osph7iQ8Q2VBiFLAOsHeobQ7IGnLbND38CPii2RHbn7Lp
-	 u/KtPKPKN/7hVz6pVeeF85pcGzdpgfStoWQHHxSoq60zagFoZh5G45OhyDRgbdzSuCg==
+	t=1797114811;
+	b=1WPf+/TrxdXEDYWVba3b/6LdLA4QMzPVRSnhj0vUQ3/AC5D9YUSPwGO9mGM35fn/dVMx
+	 SsUd3Q37NiLeygk8ilb2Qstdzu7AW7+T3pgMDG63tW36YsfMe8repVIhPmJH6kFpxEWox
+	 vuasrhodW1ra3orbo0ntoGxZivcrre8xaruQi5RH7AcT2iBbI0Ph2onNf8A8/uYRkXl38
+	 pu1NE45IC4MiTQwcP3eWiwvitIiEQq2aEvohY30mhiec+fEBFygp/YaqGrp07BUe65921
+	 ZHS6rxQapF2IWpvXeNxL2phTOK7fQ9GNs65iQZnZQai/d7kjkNoAubX4nHhFjn8F9pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797114329;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797114811;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zXWsWgYFQ6B0wJb3b60SZQNO606Nwm5J3szMiQvs6NA=;
-	b=wKEh2hIXx0dQQ/zbJwZDJvXDFsabxwq9sD2AOcb5giWtS8FAzC6HHUMA22X4SlDkzpI3
-	 OdyD4JwWGykndRtK7vyj0PYJA05igtv9MQTzCeOdsxVB/ncfIH+chNIB1W3JwQoe/dR+Q
-	 QpHMvYuIvy/OjCO4TBpX7oEJCBErZ1tcZaTsdieVG9z8G2wZRvoltAfmmb36MGw01cqHl
-	 lF1HSxlfoV/otFJRRnivZWDgmKgVFHTkJRhrLy15abgi6jQoK60ZRblh4eb0uMG9jeggc
-	 CCM2A8NRCrt/B9LGPXkJlWIjUbYKSQs8s0VoSuNCcjhz9jHDQplrncl0kKVmREQMVrg==
+	bh=3z9gPO7JTNZ8vS9dR0V6mdRNy7kRnjliTSGfR6mqQgQ=;
+	b=txaVjwQdxHaU0HqnFNSL836fJzOlawGQszphLWA6hW+JtBFKWNEu3w/aHwZJ82pBeNf2
+	 kiAbhLsrbf4Df/x123vB4xrk9ktZDd5Y0MIMCDqFpbO4JHm7Yao93uqksl5vcT4Pv0GhX
+	 nzB/c3moZMzrF6uglfbF0sILDHAF9F7npC2ILJf7EYrwBwqnSfPJyXW5yqMRChfImSy2h
+	 bXhNlOJanqgGMnmr8JYCUQ3eZ1IcTgghmHa0QG+XSCFWV3wSJ/BHtmdZm5MX2i1dsMgoc
+	 0RH+68TwHrMhAajTh+sYVaCXb7mWRB4NLn/IM8XlbbWaPM6hSh9g3qM5ERlJoMPz0zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lflXN1CT;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fUV2E11C;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B172606A31D
-	for <linux-arm-msm@vger.kernel.org>; Sat, 12 Dec 2026 22:25:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B172606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35237606A31A
+	for <linux-arm-msm@vger.kernel.org>; Sat, 12 Dec 2026 22:33:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35237606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lflXN1CT
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f47a869962so8487825ad.3
-        for <linux-arm-msm@vger.kernel.org>; Sat, 12 Dec 2026 14:25:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fUV2E11C
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f04f61282dso11166995ad.1
+        for <linux-arm-msm@vger.kernel.org>; Sat, 12 Dec 2026 14:33:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797114329; x=1797719129; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797114810; x=1797719610; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zXWsWgYFQ6B0wJb3b60SZQNO606Nwm5J3szMiQvs6NA=;
-        b=lflXN1CTQUYQC46h5qUSllWPIarxvQydH3HSP0R3zUyNFV1h3Oynr7mX9VGCNIj8JU
-         6nt01IhcblsV7rWZflhvz+8KlN3JTTBYz13JO2Qtz9pL/Ll+SJqdr+pTNYJ0ke+7Z4au
-         YWBQyYGd8AXk9HiX+Slbr1bAw8AWtCFBTF7vBeDDfUoEfd05Cd1EuRUxwdPue2A4Q4uR
-         u9scgixI6cK1iZnop1L8eYFia/9eeTUqDb0W8BwAagCzGinK5Pm+HSfyadRhnqNKSNBP
-         DCwbQDnQOSXpgGSOSBRsjZl1QWwnMUSsCH5VC9ZRK8DCbAPcAnhUEp4XMiO65dLdTAx+
-         a56g==
+        bh=3z9gPO7JTNZ8vS9dR0V6mdRNy7kRnjliTSGfR6mqQgQ=;
+        b=fUV2E11CI0RTLWFFcIRUqy8gFpscdMSPw1qpV9OLRHuJYf067W7UzJDaQe5LaQk4mK
+         eXHfTET1c/YSZ6vyAlSQ2pSh1jj42eI3HBQnODd4nFtdbMwM8JvvbDp9MS2ecesoQx12
+         aNHvNRmy2X0Dn+v0LOkfF2sifPiEJuGCYCBn4RiBQ8hUjdYfjfA/QNr6Iiw/I3GdeFb/
+         Jp5UWfyYnBBYw7xQ7A3mhJM9g3fpJku/AQtvpIcC29jUIJ14PHwRdVcc2d7c4XpIgZss
+         J9yIehJdDJsnScSA6citUplWWqbCTbXsGyRexd27tM9Ak/R86N447kyNPfqNclZLsfkc
+         bjPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797114329; x=1797719129;
+        d=1e100.net; s=20260707; t=1797114810; x=1797719610;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zXWsWgYFQ6B0wJb3b60SZQNO606Nwm5J3szMiQvs6NA=;
-        b=zDNyVyFRoqYLbqufj/iQARLj7g63T+ahJR/H0ObG/K9RNVgAOSNjx3mqQfncQrPYEm
-         sT9+kJSDJStOCCK2AywvLwy2nwlXa2/osNQ3new5GQjRVmpcbFfiAjknEAxDiJAlNnHC
-         HPDBKJi9dQ6i3lx2Uqr54UEEUSHJehq4fajFgVb1e5KtqGWM3PPAWYafw7Y58luKswQD
-         KYetLKmGVioOrOFz/p4SN9m3E5WkfuTKeGtRy2U0/P2jqH6PlqPzS8yk5+G3KhjNkvKb
-         Ax/nxHE/K6aEnMoHBuGv3VOJS/VlOmBJNOh8n3+kvMvtGRzkat6aX0sjhrpBW/V5qvQv
-         YrMQ==
-X-Forwarded-Encrypted: i=1; AL+hErE9FIsIAlRxJy7X/VjabEj+M9fZPU+7seO6qiVtZaEHXOA86WZfeRUUA3kQbxfno+vIBzto+CFD/fmC+X8x@vger.kernel.org
-X-Gm-Message-State: AB4q+uHnKrP3D+gLUAbf5aLJJ3d5VnOK0kt08pUtQPeHBOjDOxlESPv4
-	Hy0wXVwLmaJmVlkEVVpdZeFyqDMOl+BZwXnos6Ryka2vIJHiKiFp7o0=
-X-Gm-Gg: AZFdTZfVjm9rV5jAQaN6msDlGKxiRmKZcUYNi1GEsn4odIjeEwRJrZwTRPnydYv/EQ8
-	a40aGOQtcMzfZ73qkjlQgLj587SDWiD76lLNhlYpvrjIaw7/E/e04PIJMcVkCeswuXBBrOMzZWg
-	VL9BT9BUy1Aq7SPaZmNQuxuGk6cVwuzzsHyag+AueYupN25cQTzBOJOZUlrCeRqm0qNMU6LnkBP
-	mUaQHrb3eiKbIW2b/0wjdz2tlHV9pmZjbUNUYZABvamhF5WIaLisOb7JawI4Fe7/0n24Cbrv71E
-	inAkdGtXBL6RYK6Gyqd+j3ei7jk0v955abtXStSUgTqcGxyz++RBDx4iqo09yRTS3/u+Vypkrvq
-	YIQnA6M1J5xeJpYoxcHPNUjv1fCXKFNLAPiJplDd92xF5aJfB+FLmRFzNk1uKl+3kofwcvfqij5
-	eNeJtphofII85ULex+fhet8Zc6gbi54NFmR//tuyvtuc3MUwjU2xs7pcZhv/mrARRDzWNKjDXZb
-	rFPVDDHtZnd0Xip6KfO1VDbNx7iJyiBG7tibCiFQ8oFFouohJeBY0ZkTIMbw59mkcehNp2q22cv
-	yPXNpTA0Z8SsG+5++n8nsy4uNvjMrzdI6N09jAZ3kZM4S7CSL5HA6O19p23UjUsfXJqqRR4dymJ
-	cLKMUz+x6iJcOOg==
-X-Received: by 2002:a17:90b:570d:b0:3b4:1926:9e96 with SMTP id 98e67ed59e1d1-3b8e9fd891emr1181360a91.35.1797114328923;
-        Sat, 12 Dec 2026 14:25:28 -0800 (PST)
+        bh=3z9gPO7JTNZ8vS9dR0V6mdRNy7kRnjliTSGfR6mqQgQ=;
+        b=TN7fuLfYU8GlbNzfmhuQ9jGtSny4e3PbW4vk+jtrVt2IoPE1NX4t5w/J/b9zcr6qWt
+         7+7hJyfqhmM10xkuY52e6afhm/mLpQKud8pjdecnrM2BB54mk5i4maiKcOw4bFtcl+NO
+         WBd+btflZkg8HFYdqbbYxPFi/8X1exnBzx+zunn1WxJVM7beXHW7nsLxO0E4cqD+nyad
+         U8Njv1eoXzKbmUEqzZApiG1b/8ga5VHBle6h7yRjnBLq5vSzxmzjIsRWVjHYvjx2mo9R
+         1+kuE9PQgXP3+Jv2rb7qQQjVdneZbEdP8IqIocT5HXmPa4UD1+mn5TsF/FqjC9yMX40J
+         azQw==
+X-Forwarded-Encrypted: i=1; AL+hErE9OM8a9g2bXQ8INR6uO2CIivpjvdDMA67eY8ku71mFqx/z8lKaCjLXdjmL247te0Q6EmAuLMJDtEvrESm0@vger.kernel.org
+X-Gm-Message-State: AB4q+uGkW2eYNNfxFsNDKNn6DZWh+8GsTpssT+MuuJDUEOsoP+eSDuXI
+	RqybPLlvZzgWidtJ1y022/X8+DfMca+NmZIEnsUTOfYZomeQicXze2I=
+X-Gm-Gg: AZFdTZemyiHUvrFNjmMgZu+kDmOQuXNge1dhYrMy36CKsMY+khpYqQHIg8iUI4/lV8m
+	4DLFn/s7L7K6lBv7gyH720DrR1XqytyXPpDfuBaEXzfwYrmHXdN3CIU2G9AM/2x67TFVY43jROM
+	Qu4VybvGHsuPkrUi00DTeCncYSQdcF1fi9mkoHuHo5oNKnmaefZcOJh0+Kd8uYiKKf5ieMtDFeA
+	3dqoCKpaD07DZolRJI/+YpISJrgX0v36vy0+dv5jwIjXJiFY6OnI0uRiK+xfdYG8QaMRbOklMB4
+	Qa1R7O1s3367VUvxeFiZxn3tbPMrTJao5+jvO4x+KlOrHs/o4LCrilQtMd9SOOEsNF7CyagkVlA
+	j0F4E23si+XWNOC7p6LcJLztJxL7jtcWqb6VtWXY9jNuMeeeHFwYw9LC0rGCQoRHOJASAkgHofV
+	e4U0Sb+8PJjSoBby3B9/nSNkUYqY7L5KlMHLq4Bojap+EJWbPbiWECQpPH3GWOSrsUcAQUn+kfI
+	ucVMjOosnL3T+XFXfK/azmJOznFlPlBcuDKKhNbz+HxLuFVClpklB6ICFcAIChre6PJweQiacgM
+	ag18AHNjMmO39oqA83Qfb8NxkyFQR9ewWml8yplDZXl9tsWYosZSIEAGWbuGTxx34y8c
+X-Received: by 2002:a17:902:dace:b0:2e9:5714:6087 with SMTP id d9443c01a7336-2f4a91f1e82mr16346445ad.5.1797114810460;
+        Sat, 12 Dec 2026 14:33:30 -0800 (PST)
 Received: from freddie-kane.lan ([71.212.222.246])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf4d577csm9684802a91.9.2026.12.12.14.25.26
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b2d61401sm8833675ad.3.2026.12.12.14.33.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 14:25:27 -0800 (PST)
+        Sat, 12 Dec 2026 14:33:29 -0800 (PST)
 From: Burke Cates <burke.cates@gmail.com>
-To: 26rote@gmail.com
-Cc: vkoul@kernel.org,
-	neil.armstrong@linaro.org,
-	mani@kernel.org,
-	konrad.dybcio@oss.qualcomm.com,
-	dmitry.baryshkov@oss.qualcomm.com,
-	val@packett.cool,
-	wesley.cheng@oss.qualcomm.com,
-	abel.vesa@oss.qualcomm.com,
+To: bjorn.andersson@oss.qualcomm.com
+Cc: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Christian Cortner <ccortner@gmail.com>,
+	Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>,
 	linux-arm-msm@vger.kernel.org,
-	linux-phy@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] phy: qcom: qmp-combo: Leave the USB PCS alone in DP-only mode
-Date: Sat, 12 Dec 2026 14:25:22 -0800
-Message-ID: <20261212222522.1140055-1-burke.cates@gmail.com>
+	linux-phy@lists.infradead.org
+Subject: Re: [PATCH v2 0/2] phy: qcom: edp: Update v8 programming sequence
+Date: Sat, 12 Dec 2026 14:33:26 -0800
+Message-ID: <20261212223326.1146244-1-burke.cates@gmail.com>
 X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261103135051.1668-1-26rote@gmail.com>
-References: <20261103135051.1668-1-26rote@gmail.com>
+In-Reply-To: <20261207-glymur-edp-phy-v2-0-8248f71f56d2@oss.qualcomm.com>
+References: <20261207-glymur-edp-phy-v2-0-8248f71f56d2@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -109,37 +105,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Tue, Nov 03, 2026 at 10:50:51PM +0900, Joonhoe Kim wrote:
-> On a Lenovo Y700 Gen 5 (TB323FU, Kaanapali) with a USB-C monitor
-> in pin assignment C, resume from s2idle fails with "phy initialization
-> timed-out", the dwc3 resume returns -110 and USB stops working.
+On Mon, Dec 07, 2026 at 01:57:25PM -0600, Bjorn Andersson wrote:
+> Update the driver to match the documentation (and Windows driver for the
+> 1.62Gbps PLL settings), to get past the link training on lower
+> resolution monitors.
 
-I see the same failure on an ASUS Zenbook A16 (UX3607OA, Glymur), and
-this patch fixes it. Here the monitor was already unplugged before the
-suspend: the mux switch is skipped while the DP PHY is still powered on
-("DP PHY is still in use, delaying switch") and nothing retries it, so
-the empty port goes into s2idle in DP-only mode.
+v2 trains reliably on an ASUS Zenbook A16 (UX3607OA), internal panel at
+HBR2 x4, 24 bpp. Both patches as posted, on v7.4-rc5 with out-of-tree
+Glymur platform/board patches and a local msm/dp patch that retries eDP
+training and logs each failed attempt.
 
-Test: plug in a 4-lane DP-only monitor, unplug it, s2idle with the port
-empty, resume, plug in a USB 3 card reader.
+Link enables with at least one failed training attempt, over console
+blank/unblank cycles and warm reboots:
 
-  without the patch: USB on that port dead after resume, 2 of 2
-  with the patch:    reader at 5 Gb/s after resume, 3 of 3 (one boot)
+  v2:                                 0 of 500 enables, 0 of 20 boots
+  v2 + four firmware register values: 0 of 500 enables, 0 of 20 boots
 
-With the patch there was no PHY timeout in any of these cycles, neither
-on resume nor when the reader was plugged into the port still in DP-only
-mode.
+The four are those of Christian's five end-of-power-on values that v2
+doesn't already write. They made no difference here, so I'm dropping
+them. For comparison, v1 without the five values failed on 30 of 400
+enables and 8 of 61 boots, but that was on v7.4-rc1 with fbdev
+blank/unblank; I didn't re-run v1 without them on v7.4-rc5.
 
-This was on v7.4-rc5 with out-of-tree Glymur patches, including others
-to this driver and Krishna Kurapati's "usb: dwc3: qcom: Add support to
-skip phy management by USB core", with USB wakeup disabled on the
-controllers. So dwc3 really exits and re-inits the PHY over s2idle here.
-
-One of the four monitor plugs with the patch left the monitor dark after
-link training had succeeded. Replugging it helped. I don't know the
-cause and have nothing that points to this patch.
-
-Suspend with the monitor still connected was not tested.
+Other rates and lane counts, external DP and suspend/resume were not
+tested.
 
 Tested-by: Burke Cates <burke.cates@gmail.com> # ASUS Zenbook A16 (UX3607OA)
 
