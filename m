@@ -1,63 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797051527;
-	b=5MhrGZ7qEwFzneij6DRB0rZnPhg+Qx/z9YZORsThhyL76LwX4do3BNh18hwdXVBCZYKL
-	 Wu/nZIfg/W16CTHt4dHEtPGmemVEtarEMXvTPsA8riWTIEiWsw2wWWph7Dq9DULEooy24
-	 nmvNwTEDfHSsUTtMvfLbXo3UONI8WxaxOLNKYZMZD3/9Z0PohfEpfECdc8r1LrxtUBm1p
-	 EgxxJSG7QEDREpWyZh/TPSF2n01xt82/gcUJEhRdD1Kj8RFKS03sExeXpQuQZxNiZIixG
-	 2ZiDw/1X10AVi3iDh5xasxErltz3pTHBtCFPH7BwnDF5kb9nEkZH2MUbnuNkBn4NLvA==
+	t=1797053024;
+	b=JDZKzrOZQq/11m6WQ5p1D7MnZsUdGtmq3FwDvj4Y56n5OGp4osUbEGHAtPP/DCe/xbDZ
+	 SC3y8AO1q0BptXdCsh2+B16xwlgheD1sJOChvPDd7owCAmLpXeqUPB/f5Ts19A+7DWeQU
+	 1C/uee64KXQyQ6mpaNgwaXSA54nl+zJocx3GBu8JjqXTnLrU8z1dw5pZ/r7IUtr2LVtN2
+	 VYgd9CFdBDzWWq4ffB5BpIaCDO95LD55SX8zpvmwtc+eASJc3r+6kZRjsc3CPa1wA/kfx
+	 1BTMrUy9L3fzztk4yIuH9TRFhC89Jxe4q9zp5k5/2Fy9e1wPhdyZAB5KvQXY3r1Mb2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797051527;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=H6A2PZpZkJulRYOUMNiJCiXssWXAZT9Hbq/wp/KDrrE=;
-	b=j5Eb9aIRtOwFeTqI8mIptt1VVeMlg5wzrtGndrzZLBWTOhY4vgqdzSxToJ6+boq7UZTf
-	 QaxWKhTE8Qcp9AuClQu7iTT0LkOhAGE+igoUgR1fO/GlKFABWVzRW5acecVuJR9vumdP8
-	 Ppwb9EuVzo+pR1uXVNskaTI6vUpDk90CbVMfmz1fUkemy8ton4EGMhooeuQ7wk5HyNmnV
-	 Aru7Qantlldx87BpuhXlmHNr2ClLwy5tPTuAvVES2H0XOczranylN97vd1SSYN11Dlk9b
-	 0EqOZXr6T6bcx43MdBcXJpqpuEUl3V7dLIItNOnDQ/HWn+z05rkzpaskxCRGP8PiCsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797053024;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=hucunF2JNfgXcO0czS5sEM4BsJvNgIesqiHuXPyQskc=;
+	b=sdiProBaHS9PTy+dc/kiN+BGg6ys9rzBbF3KnEg2nKpKaaPcHTto/HDiB5XwBceyDMED
+	 QFGMaqkJ5ZeCpEGkBoNJTAzy4XfL/QXNFam6H5Dt2pSi0lqatzU1PfAvfq0YQgb8STuDi
+	 OmXdml9ZszTSkW+FUDf02rq3GcTHHAqQ9fDaeViD7WwQsIHQ1GD34S6BVTSanIdI/2XCU
+	 NHWMrkYOXp5VK59HexNtGxoRh//qEoS4RNdMjvLL5LQuV/le5iupVMSTPeOIuNUIJuaJg
+	 6wiGFVZ/qZaLgaTG+wYhquV3kBlwiHpLp9KkJl66nXhdTy1kt9prewwI95wpbtQW46g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b="F5/qOJ+0";
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 971F9606A31D;
-	Sat, 12 Dec 2026 04:58:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 971F9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b="IJqBLR/w";
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85DD7606A327
+	for <linux-arm-msm@vger.kernel.org>; Sat, 12 Dec 2026 05:23:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85DD7606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=F5/qOJ+0
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=IJqBLR/w
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b83df6b9baso751892a91.3
+        for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 21:23:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=H6A2PZpZkJulRYOUMNiJCiXssWXAZT9Hbq
-	/wp/KDrrE=; b=F5/qOJ+02JWUt+lm8FIYl7y1ztYIk8P6kaYvvRGlcRvlfmPvK7
-	HXC7/4ydsPyl0bvNJ+EL+eygG14Ihz/aNkTQA8nY+JMHFeNvktUqejMhh2KMpiYU
-	7XGI4Cl/4XNF3Lpl2heejRkTCWt+3LXRF2zg1HXNr0xMlgau7/MPemxDc=
-Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.176.8])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgAXkDR41BxrR45VAQ--.187S3;
-	Sat, 12 Dec 2026 12:58:34 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org
-Cc: devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	konradybcio@kernel.org,
-	lumag@kernel.org,
-	abelvesa@kernel.org,
-	Bjorn Andersson <andersson@kernel.org>,
-	Rob Clark <robin.clark@oss.qualcomm.com>
-Subject: [PATCH v7 1/3] dt-bindings: display: msm: mdss-common: describe additional block resets
-Date: Sat, 12 Dec 2026 12:58:30 +0800
-Message-ID: <20261212045832.2974122-2-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212045832.2974122-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261212045832.2974122-1-xiaqinghuan@mail.ustc.edu.cn>
+        d=chromium.org; s=google; t=1797053024; x=1797657824; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hucunF2JNfgXcO0czS5sEM4BsJvNgIesqiHuXPyQskc=;
+        b=IJqBLR/wHAsj1skpSB36paZlmkDuNbP2/7ZsuhRUxRi+KJ26H5DVHqxKIuYSdSWZ0G
+         E7jj2iYAk+xgW8dwYfU/sLH+IsmK+zZNVU8xaDMfvtl2pAY3dJpfzXc06HYyY45K6412
+         4O76xWSE0yzhqKSOyv1N8gsvM25Kr7wMMSrB8=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797053024; x=1797657824;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hucunF2JNfgXcO0czS5sEM4BsJvNgIesqiHuXPyQskc=;
+        b=uLV6BvrimsRNWlpF8RlWFjq0AP0Fo5KECgMJRkDvTxRp6H39l+T7f5KXYygsjE0QhF
+         0eDazxeCTyCufxXs0vTXT0lBUmsqRzk6DqsMhX6LDYkkWIJ9phPIIJamrQOMfRqgtYdA
+         7xQnPGvR2gdBee1vb1kCD1PcgGeiy7BOdQ3oZHXv8R6lzjlKA0t0ClVLWEhHCx8DP55F
+         3DX411LtXXcdrLbyxZfmxMzA+XLQNd2V6b8aMacIe1nwLVSW6/nNErpQj8CUq5zFE6wO
+         un24qBqjSnVcqeGQFUrwwjn3KHOrcqzZ6BgSb53vhR+696caS382tgB5fGw7GRskOwsj
+         230w==
+X-Forwarded-Encrypted: i=1; AL+hErH3w251jeHygU9T1fOmkQ13XFVE3cuLaiDoaaLs8nlNFAk6Dt1xHt5COdLvXWs766AlyDqVYP+P3Ubc3C6P@vger.kernel.org
+X-Gm-Message-State: AB4q+uHIETsKbNPhyjIZfASo4pBmnb55Y8cyKYEXldwqIdOyLqosVYEH
+	uew92pAi8hafj+Bo8P4RiVBVA7OuQyM0TYypmzx3QQvi3vzKpGIbnwLaciG5NEJbzpZjKCcwFjI
+	t4so=
+X-Gm-Gg: AZFdTZfgygdr3csUEpvf2uABjKZN1IEjh12x+IBBzjtuZwTwB2/CGDshLnA4Hz/B7xQ
+	882I/4SQdPQTCt66iNtTk0/NkU6yh1YOqVcgnlN8zIrJofuGm8mffmlNEZ3OPqu5+HrgPYYquIK
+	SDEWBTOsT63lB3OdFfn+hunJPY35HQcHkQo+/ev0G53O3PLfDEeWSnxq79UliGgi+yZ2e+CiNVu
+	pAtEN++YHvHxL45PWbZCZqKOr1aQyKWX84gMqihReTxokQNgq4kji5whnzX3DFxQDD7N+OiSJiL
+	7KVKLZpDLvWHVE+4vb913gv3vWgrrpehpPjfqg95is3wsa99U0WjOzLOsxiouZs4afsA/YGZHKv
+	kkud+EX52dhezAj/OQIFE5dtEy0JIsT3gYvOel6zRGdkThYJVSaSWH10AWMhwku7438NcoiPhhV
+	YhaQTZ3UXg8mrBQG/eGIkvkX7oosU3pFKdB7EFHMxN8g07bExqDQ9HBTH7a8XYwdwAz1D/qhtNl
+	oVBdb82e+G7qbsRwyJY6MX3kBSwRGBZ9z3SiBhohpFEvMPAaer1UuMXXk8QCj4P1VsVp6ARwIaw
+	o19DHWUej7As5Jtmjn9zozty1XA3uOXCrynC5HaaSlgVBcZq9uk6r5pTN5zbGvY=
+X-Received: by 2002:a17:90b:4ccc:b0:3b4:916d:a141 with SMTP id 98e67ed59e1d1-3b8ba8a7b7fmr4094815a91.67.1797053023932;
+        Fri, 11 Dec 2026 21:23:43 -0800 (PST)
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com. [74.125.82.43])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9910f5sm31310815ad.37.2026.12.11.21.23.43
+        for <linux-arm-msm@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 21:23:43 -0800 (PST)
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5ffcf160dso1651531c88.1
+        for <linux-arm-msm@vger.kernel.org>; Fri, 11 Dec 2026 21:23:43 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHVM40W8rdDgW6SIUC/ZWuSgFtI0E3D3zGri5gD0CcYMGxRMr+lg9t/WYUNFyi4CkSFQGP0eq3EZ1Lp1WcT@vger.kernel.org
+X-Received: by 2002:a05:7300:d508:b0:387:51ce:d2df with SMTP id
+ 5a478bee46e88-389e36532f1mr4417710eec.26.1797053021480; Fri, 11 Dec 2026
+ 21:23:41 -0800 (PST)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -67,73 +94,50 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgAXkDR41BxrR45VAQ--.187S3
-X-Coremail-Antispam: 1UD129KBjvJXoW7WFyxurykCw1kCF13ury8Xwb_yoW8Zw4rpF
-	yxAFsrXa40vFyag3yvqa48urW3Xr95A3WagFsI9w17Ka1DAw4rtw4akr1qqF4UAFW8Zayr
-	uF4xu3yYva4vyw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPGb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUGwA2048vs2IY020Ec7CjxVAFwI0_JFI_Gr1l8cAvFVAK0II2c7xJM28CjxkF
-	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8IcV
-	CY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I8E87Iv
-	6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c
-	02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE
-	4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7
-	CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1l
-	x2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14
-	v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IY
-	x2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87
-	Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIF
-	yTuYvjxUcYiiDUUUU
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARETB2sch6QIAAAcsE
+References: <CAC=S1ng-ckoz7bzZ9dmhTedywigfSNVV8FH7FANMfM42Ka5ERA@mail.gmail.com>
+ <20261212020031.798079-1-liujianfeng1994@gmail.com>
+In-Reply-To: <20261212020031.798079-1-liujianfeng1994@gmail.com>
+From: Fei Shao <fshao@chromium.org>
+Date: Sat, 12 Dec 2026 13:23:03 +0800
+X-Gmail-Original-Message-ID: <CAC=S1ngmTLsz7fLk4BVjWW+_VMA07nZeOBJOu9k378TpKZrtYQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rBFImIToUdZont4Cf2j2AXiQxmy4YEb-6ZsRykoqBkTeetwE_gEnrfNOk
+Message-ID: <CAC=S1ngmTLsz7fLk4BVjWW+_VMA07nZeOBJOu9k378TpKZrtYQ@mail.gmail.com>
+Subject: Re: [PATCH 2/4] usb: misc: onboard_usb_dev: Add Xiaomi Elish keyboard
+ MCU support
+To: Jianfeng Liu <liujianfeng1994@gmail.com>
+Cc: alchark@flipper.net, chaoyi.chen@rock-chips.com, clamor95@gmail.com, 
+	devicetree@vger.kernel.org, dmitry.baryshkov@oss.qualcomm.com, 
+	gregkh@linuxfoundation.org, linux-arm-msm@vger.kernel.org, 
+	linux-input@vger.kernel.org, linux-usb@vger.kernel.org, 
+	lujianhua000@gmail.com, mka@chromium.org, rudi@heitbaum.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Some platforms provide more than one reset for the MDSS hardware block.
-On SM8750 the display clock controller exposes a second one,
-DISP_CC_MDSS_CORE_INT2_BCR, which belongs to the second MDSS core domain
-that dispcc describes with its own GDSC (mdss_int2_gdsc) and its own
-clock family (disp_cc_mdss_mdp1_clk, disp_cc_mdss_ahb1_clk, ...).
+On Sat, Dec 12, 2026 at 10:00=E2=80=AFAM Jianfeng Liu <liujianfeng1994@gmai=
+l.com> wrote:
+>
+> Hi Fei,
+>
+> On Thu, 10 Dec 2026 11:20:02 +0800, Fei Shao wrote:
+> >> +#define VENDOR_ID_XIAOMI_PAD   0x3206
+> >
+> >Use VENDOR_ID_XIAOMI instead.
+>
+> There is already USB_VENDOR_ID_XIAOMI defined in hid-ids.h, and the value
+> 0x2717 is used by Xiaomi[1]. The keyboard MCU is Nanosic WN8031F, and the
+> vendor id 0x3206 is registered as:
+> Hongkong Nano IC Technologies Co., Limited[2]. So shall we define the
+> vendor as VENDOR_ID_NANOSIC?
 
-Allow the resets property to list one or two resets, keeping the MDSS
-core reset as the first entry so that existing device trees describing
-a single reset remain valid.
+Oh I see. Yes, please use _NANOSIC instead, since that is the actual vendor=
+.
 
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
----
- .../devicetree/bindings/display/msm/mdss-common.yaml          | 4 +++-
- .../devicetree/bindings/display/msm/qcom,sm8750-mdss.yaml     | 3 ++-
- 2 files changed, 5 insertions(+), 2 deletions(-)
+Regards,
+Fei
 
-diff --git a/Documentation/devicetree/bindings/display/msm/mdss-common.yaml b/Documentation/devicetree/bindings/display/msm/mdss-common.yaml
-index c6305a6e03346..116ce9cfae226 100644
---- a/Documentation/devicetree/bindings/display/msm/mdss-common.yaml
-+++ b/Documentation/devicetree/bindings/display/msm/mdss-common.yaml
-@@ -84,8 +84,10 @@ properties:
-           - const: cpu-cfg
- 
-   resets:
-+    minItems: 1
-     items:
--      - description: MDSS_CORE reset
-+      - description: MDSS core reset
-+      - description: second MDSS core reset (DISP_CC_MDSS_CORE_INT2_BCR)
- 
-   memory-region:
-     maxItems: 1
-diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm8750-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm8750-mdss.yaml
-index 46dc0d28da29a..729de45ec8622 100644
---- a/Documentation/devicetree/bindings/display/msm/qcom,sm8750-mdss.yaml
-+++ b/Documentation/devicetree/bindings/display/msm/qcom,sm8750-mdss.yaml
-@@ -101,7 +101,8 @@ examples:
-             interconnect-names = "mdp0-mem",
-                                  "cpu-cfg";
- 
--            resets = <&disp_cc_mdss_core_bcr>;
-+            resets = <&disp_cc_mdss_core_bcr>,
-+                     <&disp_cc_mdss_core_int2_bcr>;
- 
-             power-domains = <&mdss_gdsc>;
- 
--- 
-2.53.0
-
+>
+> [1] https://the-sz.com/products/usbid/index.php?v=3D0x2717
+> [2] https://the-sz.com/products/usbid/index.php?v=3D0x3206
+>
+> Best regards,
+> Jianfeng
