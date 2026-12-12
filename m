@@ -1,76 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797048395;
-	b=yGpASDLU3Yd2wtahEVarp+qTZdkMU72ski/TUt4sFtAcLzTCq2dDOCtDN2WYLEl9cy9R
-	 whVTc3O7o4WDOgGilrrqEXWn1ycsByun8GeGqbRHI5Ch/Eur628kJuPn6VHb8JhteyG5W
-	 6cPB9ydz/v/SSCH9lza1mdbBoMbjZZUs7YA9npFSKBXiCDFJVw3cz/a2jcJKKTYpJnqVk
-	 TZbdscfhIdGErxkPPO59vC8gHon0IdqNvgQ77ML+/1qGLi41gPcUu8tDa7SWVKBjCCTXx
-	 SYMPEKLoyJUwlaT9LWjVxDIV55YS4aHSTBPqTo5+uvGs/H9QSK08eBaDthBd5TG/qqg==
+	t=1797050276;
+	b=D8YV/Wvr7z8FSdY0Pz2zrFjKFoiL9N6tQh+wRgw6nn1UCd1Vdv4R9KKuefOETWZNDLY/
+	 gT/+u787LLwLVgm2AI/fFJoIse6IcFrIHvzeCMAMdfalkTAJ8uwJG8/F8Ms+Ves6Kvhph
+	 R+wYPBKL58c2j+f9Q4fjP6FZdYJNrq1nw22fBWDLVejZYKUOF+bH9DlruVSq3thD3t6nB
+	 PZM4RhDvurmBGDIL4FsobG7gNnLchskoH1biaGHT8wPmd5DE9nSI0tvTaLtm+oysAL8z/
+	 U3S0GvPi/M/ROgp91XFAP8Sp0eZSYFB7YntqAv/6iqyVXKuEyk4icXLM293jGsRWblA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797048395;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=CbBAFfRxKJUfuwp7KttzHTHCqLgwaxtZAUtdZLLEbww=;
-	b=l69zthzMHz4MkqG6sNF4Yp7qK5wzdpyIsnsqhvy8XrfXUTZaKdjQIqQs3ThUFgPNpgdg
-	 OvGuK6JR0RnEO24J6Gct9ZkJF4DTO0QoJ4CxlfEuzDsOQQX0cF5DLbs7cVAANvlG40k5O
-	 LbZr70U6HKF6h3ue6qxJ+scI/NR0Dbf2jYefwh44rXLr6meRbXuLJ57d9gob095CAE7a9
-	 KuMu+GqgJsUkyOlnwjCszpk27T24RsbiIXUJvUr5Ez5ENFV9zS6wEDuqfGwHydhHI/NfG
-	 tt5N2nQ8DzCI6G8UIQksc+87PdlQsYkp7Le+zkF2Bkv00IDnicp7mSQlidpTCBAUEOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797050276;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=xXwluXmvQzwYB50dmVrlw1deDp4xwl0ym4ki7+G+QpU=;
+	b=2YcR2G0wpjZ+NSztgDka0mVNvOOl8JxIqdT227d3GOXk7QuttwtOM9xm3NvlVJsIPFbR
+	 h+x7wf0LxefSdn3dPJd/+PLONt0hNBhdUnDLy3sAo0x1at235mX4G/Z0QIND61YJpjSZN
+	 AjwHoInZufggS3zk78fZVz7yji9/ned8jzTb6B3I2/0ABnvAyxpD/DFSJGBQXZVZ7UO1O
+	 m/jqXlZghdvwvMWnEhM+qjyjd4sA50UupFOXlEsA6DDqRwfY4V1QDs+yXOsrd8oxm9EV/
+	 SdZz9WeNVHCuh1gijQE0EefgZmgNZOnSp5opSjwszj7BliA4yda2DXqLRZzGGSECrEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=qjrEVxCX;
-	arc=none smtp.remote-ip=43.163.128.52
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.52])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=iYDiFv1J;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4FDD606A31A;
-	Sat, 12 Dec 2026 04:06:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4FDD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2C73606A31A;
+	Sat, 12 Dec 2026 04:37:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2C73606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=qjrEVxCX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797048383;
-	bh=CbBAFfRxKJUfuwp7KttzHTHCqLgwaxtZAUtdZLLEbww=;
-	h=From:To:Cc:Subject:Date;
-	b=qjrEVxCXodrkfdCBIXxU++/SHnJrADJIc62rP14V3AuBa/+TD5hFAPBrs1T+v6IPi
-	 9tDGeIVevnAsuSmktXEEURGOVZTBzremaiLGEFXVZms4U8zGwxq/8ATE7fCOGlXAiJ
-	 xdIkv6yHF9L0JRyh37vwz+lCpoEz/uzHf/jHADDA=
-Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id 19514224; Sat, 12 Dec 2026 12:06:21 +0800
-X-QQ-mid: xmsmtpt1797048381tgehzxohz
-Message-ID: <tencent_93A64591B06178F8E2B27F582059C0187409@qq.com>
-X-QQ-XMAILINFO: NnYhxYSyuBnL9fGEdd9lK7Q6g9DYiWG64nMLlXQJTXzve6f1C5r4C6ksRFPw/s
-	 mLDi+m1Fw+FO5M2uj+I5Y9wuAT5ABC86tmXLBDmQgsfsjGZjTHs105HOzdxm6JozLUrdNK68sQHh
-	 b4cQ5PlAUh++4SpdkcWf+cxgohAOvpRso5LyUzTK95P2sWMaY6e/X+9oA4r7sb4QQhv9LawG9BSQ
-	 NMJFihH3XfYJhKEo9/Dfe+AS7OP9OP/Jp8dczPYbQfUMP3AWlR+43M0XFxROQ4+eeBOfzf4EkPZ5
-	 yb0PROoK5mfCIKvyasWE801tcu2ZcECKSjbvoS6MIoCG2CPZGDIHEXmkBugqcvAKBf++6iQ/fQua
-	 1CwH0P5cYS9kM+Wo5zsIQJCPyASIacbB5QUcja4OF+/cp7tcaugOYrxwiZmJzwFWkccfWfDeX6w7
-	 Gn6Bhk3mas32tleE9CQcZKSsERQRgtFAPpc+Qt4qhkEFr6aQb7JlMOxCCEM+alWYY72TLBQmDZmO
-	 y62XfWq/uallYzyGq6+xWnApc3Nv01iQvLLyLCn5mdNVPaGzxFICeFSdPipoPu3P5Q17hDmD22ZZ
-	 joFGt9KlrT29x+SM3rFZPlb6ejauM1h+agqyMKx6a9FfktoC1IXUxhUU+BQU6k6G6ZVuo7/ot28l
-	 kA/3dX+q2/jTsNPLCC4gpdbBFlGqjGIjD6+0/DmBnVz6ifUBIn+4kJv0VS5WUi5c41EKPk3UiR+9
-	 L0S9G/sAyOd8E8Rq66ncXMU7a/QybIGAIvEfTYlUZ7/lQUqkgClfTJ67Q2kZlmORFqrkvxnoeWCv
-	 VE41zzmuG36UN2RMdMcSM+iDhFU/7HhPMoR1KHTaszTVr6IFEkECEfRp4CIkclKLqCaB7/FAMBKe
-	 wsM+BDqYtdjlwSiT5rFleDZd76QSOQGS8gWbI4HKBHO5U2vkP/FxYgnNveFoDn/j25adOVOIj7hq
-	 Du1MYaQ5ez2w6pIbIx2V50SydHqCM8HysfjYH7Bv6XUWvncg6mf6kY4pocNiD6jhkv2cLRfoeM2N
-	 8w0+Q4FKWyzKtLU/4k/J7ILlUhcncV/MMPtVRtOISn15dYE1KOjLz7reb4uIM0rxBFHwVlKk4Qvy
-	 oqJsQ21Ji+Ct3zjgU=
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-From: Lingfei Cheng <chenglingfei@foxmail.com>
-To: Manivannan Sadhasivam <mani@kernel.org>,
-	Jassi Brar <jassisinghbrar@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=iYDiFv1J
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70aa14e46;
+	Sat, 12 Dec 2026 12:37:49 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: vikash.garodia@oss.qualcomm.com,
+	dikshita.agarwal@oss.qualcomm.com,
+	abhinav.kumar@linux.dev,
+	mchehab@kernel.org
+Cc: linux-media@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Lingfei Cheng <chenglingfei@foxmail.com>
-Subject: [PATCH] mailbox: qcom-ipcc: free IRQ before removing its domain
-Date: Sat, 12 Dec 2026 04:06:15 +0000
-X-OQ-MSGID: <20261212040615.126610-1-chenglingfei@foxmail.com>
+	stable@vger.kernel.org
+Subject: [PATCH] media: iris: set drvdata before registering the video device
+Date: Sat, 12 Dec 2026 12:37:47 +0800
+Message-ID: <20261212043748.2932141-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
@@ -82,61 +59,92 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2688b001403a1kunm467655851031ec
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGB1JVkhNSxhLTENMS0gZS1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=iYDiFv1JfFwZj7vDpbk3p5Oze+N4Nz8B0YrY0wVhpAmyVTgyRaiwlYxhv0cSAbbIPRENJqjHH/VbhbkhKdUVeDPvjepmID6FlSf11k068L9XvKiO/RUHzBDqus/KHPHfU2jxmAHfuLgVNPK5wJBFm6Vw4jQbySJ1U/cHpjNrK4A=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=xXwluXmvQzwYB50dmVrlw1deDp4xwl0ym4ki7+G+QpU=;
+	h=date:mime-version:subject:message-id:from;
 
-qcom_ipcc_remove() removes the IRQ domain while the summary IRQ is still
-registered. Since the driver uses devm_request_irq(), devres releases
-the IRQ only after the driver's remove callback returns.
+iris_register_video_device() calls video_register_device() before
+video_set_drvdata().  video_register_device() fully exposes the device
+before it returns: the char device is added with cdev_add(), the device
+is registered with device_register() (which emits KOBJ_ADD and creates
+the /dev/videoN node), and V4L2_FL_REGISTERED is set, so a process with
+access to the node can open it at that point.  The driver private data,
+however, is only attached two statements later.
 
-In the meantime, qcom_ipcc_irq_fn() can pass the stale ipcc->irq_domain
-pointer to irq_find_mapping(). This leads to a use-after-free when
-__irq_resolve_mapping() reads domain->revmap_size. The device lock held
-during removal does not protect this access because the IRQ handler does
-not take it.
+An open() arriving inside this window reaches iris_open(), which
+immediately does video_drvdata(filp); the returned pointer is NULL
+because video_device_alloc() zero-initializes the video_device and
+nothing else writes driver_data.  iris_open() has no check for this and
+passes core->dev to pm_runtime_resume_and_get(), dereferencing NULL.
+Opening the node inside that window gives:
 
-Call devm_free_irq() before irq_domain_remove() in qcom_ipcc_remove().
-This prevents further calls to qcom_ipcc_irq_fn() for this device and
-waits for any in-flight handler to finish. A successful probe always
-registers the IRQ, so the remove path has a matching devres entry.
+ BUG: KASAN: null-ptr-deref in iris_open+0x80/0x780 [qcom_iris]
+ Read of size 8 at addr 0000000000000000 by task cat/90
 
-Fixes: fa74a0257f45 ("mailbox: Add support for Qualcomm IPCC")
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
+ Call Trace:
+  <TASK>
+  kasan_report+0x96/0xd0
+  ? iris_open+0x80/0x780 [qcom_iris]
+  iris_open+0x80/0x780 [qcom_iris]
+  v4l2_open+0x11a/0x250
+  chrdev_open+0x159/0x370
+  do_dentry_open+0x253/0x850
+  vfs_open+0x5a/0x1b0
+  path_openat+0x96d/0xe40
+  do_file_open+0x17c/0x2a0
+  </TASK>
+
+Move video_set_drvdata() before video_register_device().  The statement
+only depends on the local vdev and core, both already valid at that
+point.  If video_register_device() fails, the device is released through
+err_vdev_release without ever being usable, so the earlier drvdata
+assignment cannot be observed on that path.
+
+Fixes: 38506cb7e8d2 ("media: iris: add platform driver for iris video device")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
+Tested on a 7.3-based x86_64 debug kernel (KASAN + LOCKDEP) with the
+unmodified driver built out-of-tree.  The race window was widened to
+3 seconds by holding probe right after video_register_device() returns
+(kprobe), and the platform device was created by a helper module since
+the test kernel has no device tree; the driver code itself is untouched.
+An open("/dev/video0") inside the widened window hits "BUG: KASAN:
+null-ptr-deref in iris_open+0x80/0x780 [qcom_iris]" (3/3 runs); with
+only this patch applied, the same run produces no BUG, Oops or WARNING
+(1/1 run).  Applied to torvalds/master b83b037f934e and checkpatch.pl
+--strict is clean; no runtime test was done on master.  A reproducer is
+available privately on request.
 
-Tested as root on Linux 7.4-rc6 (292ac9b693fa) with KASAN enabled in a
-two-vCPU QEMU guest. The test used a synthetic IPCC device and
-artificially widened the race window during unbind.
+ drivers/media/platform/qcom/iris/iris_probe.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-All three runs with the unmodified qcom-ipcc.ko triggered the same KASAN
-report. The affected IRQ domain was allocated by qcom_ipcc_probe() and
-freed by qcom_ipcc_remove(). Here is an excerpt from one run.
-
-BUG: KASAN: slab-use-after-free in __irq_resolve_mapping+0x84/0x3c0
-Read of size 4 at addr ffff8880132bfd18
-Call Trace:
- __asan_load4+0x92/0x100
- __irq_resolve_mapping+0x84/0x3c0
- qcom_ipcc_irq_fn+0xe5/0x1c0 [qcom_ipcc]
- __handle_irq_event_percpu+0x1a7/0x6c0
- generic_handle_irq+0x2b/0x40
-
-With only qcom-ipcc.ko replaced by the patched module, one run of the
-same test completed without this KASAN report. Testing did not cover
-physical Qualcomm hardware, unbind under normal timing, or unprivileged
-execution. A reproducer is available privately on request.
-
- drivers/mailbox/qcom-ipcc.c |    1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/mailbox/qcom-ipcc.c b/drivers/mailbox/qcom-ipcc.c
---- a/drivers/mailbox/qcom-ipcc.c
-+++ b/drivers/mailbox/qcom-ipcc.c
-@@ -343,6 +343,7 @@ static void qcom_ipcc_remove(struct platform_device *pdev)
- {
- 	struct qcom_ipcc *ipcc = platform_get_drvdata(pdev);
+diff --git a/drivers/media/platform/qcom/iris/iris_probe.c b/drivers/media/platform/qcom/iris/iris_probe.c
+index 343e44c6b9c4..da26bf5ea2c3 100644
+--- a/drivers/media/platform/qcom/iris/iris_probe.c
++++ b/drivers/media/platform/qcom/iris/iris_probe.c
+@@ -229,12 +229,12 @@ static int iris_register_video_device(
+ 		goto err_vdev_release;
+ 	}
  
-+	devm_free_irq(&pdev->dev, ipcc->irq, ipcc);
- 	irq_domain_remove(ipcc->irq_domain);
- }
++	video_set_drvdata(vdev, core);
++
+ 	ret = video_register_device(vdev, VFL_TYPE_VIDEO, -1);
+ 	if (ret)
+ 		goto err_vdev_release;
  
+-	video_set_drvdata(vdev, core);
+-
+ 	return 0;
+ 
+ err_vdev_release:
+-- 
+2.43.0
 
