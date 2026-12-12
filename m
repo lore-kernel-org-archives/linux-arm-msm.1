@@ -1,62 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797054791;
-	b=L1FFTZy3zZlupTq6rjRdD5zHuwhofFvg/XUYHL9V7zAwSwqtzUG9ZQWyx2xXI/39DRi+
-	 LRUs1KuxVjq4EvzF2C2HgOt1+OH0KOQZafm4gWKbblkcBcWzAXNMz3l3iXocb0o9+Agid
-	 ig6oiobqgHcMt3my8wBsRZnFjibD/ADBC3GILJ4vy3iH5wmHuvhJl2DnHewWumBkYXLh6
-	 xmJwlcb/TDuUkkoBqJ3P8zuJaM+W/TE3BmpatAkiuPPaYO3P4mE9jSnX7fWhFudBLYfAY
-	 kJG1q3Nk0JWVw0yUmKbr9X0N6zjSdKPDj2qGXjGyZNKQvBF1dYxFgApCmLRo181dVCQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797054791;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=kRDyb6ufb/Z3Itwz0m4s/w69oQywAauKmNgx6Vsh9UM=;
-	b=lsT9Wa+0YcpUADUm/js5KRbKkFfhPjw+OK+t6rm48fqfetdglQFAh5mkPvLauvU5tOrb
-	 FrI9faDqGAhQ+XyVQL8DmgELLOatsMjNPASfQEB2ocKsEMJWPebRxclnTBjLx5GMLLjaU
-	 SRmYJfUv9aew60NAK7t6RA/ht3S1fOZeJW1F7QAqgrDtwfFpDvJ3J5r9BaLFuZoGW1Dh+
-	 5REyQfFftDgwmqoy1jXZiixya9sC1uor1xBvTTy7xLh8ZKo520aoouz7FmlkVF5Cf9ojb
-	 TOB98tQXfBLi7chEsp0ObqU4TUbVo4lOwItpHU0M4WiBY6bF2xAeWSxmAseNEVMv1Tw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AerOFC2m;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797059161;
+	b=aZu3JRWQixBoQKb37pyyvQODE148W0B8yyDpqXWywb+CSnuE+7M3DRjJUOCrYpZcO7r6
+	 ofBucaZyNL/tXwrJFCK28CKx0YN5x7fLPCRQPSelbDKoQCp0Gmr645JG1eJGor+d3lGlq
+	 QHZ1VT0bWAvVCUTZn7PsKIzNfdlP5JUWhnj1tsdK4VWBNIf4NB4q0/jUrAhm28RNuv+TY
+	 UQ27cJ6OopAmy2p23XcaLBdIDvlBsgsC7CVgm+6/8Ap08B8GteHUJiLulEnt3z9P+mH5M
+	 Tp/XhO+W334dr0DJABKvL4T18Nskt4mocotXW7G2LtISoaZ35ieueubn5jaGflWSw+g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797059161;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=a4V/9Jzos8hYVQSovVsekYAEk78/hbgZNEFb9W4agr8=;
+	b=5bxBlk3qDFRjuFiixi4b8MH5G9kyjS/ioJl6UsuS3b1KnBklZqP7kQkIBnWgt80AodNy
+	 TK7zs8FBJibrW0fmdY5x8FueEmohuygUbiOZ9gT8yl3SBqPfHeVhDYB6Hnzi3ei3GjVml
+	 NJD/wrNBzhjwGBRFnMEQ3ycLlz1scxHciFVcs9ypDMWkXRXU/1kxTBLMqMUOvkjZY+1av
+	 4APcWD/4ub6fsVAKhhpgaZMZEuejuW36pIqkhMv4mMrlOxnad5DdaxQ0STv/maAjNYBDt
+	 6mC+j0N7qhdb/429JDurIgsPbmvDG79aioh9AV9HP4mwg5PiX4c67zf+b6SdtNZ7yWg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dc2Cwr0i;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DADF606A329;
+	Sat, 12 Dec 2026 07:06:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dc2Cwr0i
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797059161;
+	b=xXDF4xsBfuc3nNlUWMhNcZJQyULEaogzs7W8qS5myg40OoEfVaNG+9qSzUxiV/LlNeH5
+	 UeYRyy3UpsKSg/THMZbvvR4Mes8nYy+HqQf5U0vgMvUfqCvML7SHDEi6lC200AvWRKMC8
+	 F2nGxmv9H/DLqGAz+ERBbUWPvHyXfI/wa8OCGRlQcmbpkNX70K6evf3tiEyxBJrvuuRLL
+	 9UqkLhDpG+4BCANB/eHs1ITvpfvQn7OWnYJcIZpeeRj+7C36N1M2ViHvj1188TsjqHSda
+	 rQRV/tR9e7fpt3VN3p2MO62YvmBWO89VJO6U2XCv40peuC79lmGRCuEtqLEHx1Gf+sw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797059161;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=a4V/9Jzos8hYVQSovVsekYAEk78/hbgZNEFb9W4agr8=;
+	b=0cMaGr3O79Jn40gUF4HFaxlVmgms7x3og091Y4uazgiAdC/Bcl1LJU/EFZQI+VqZOEk2
+	 jTIbXopMAZFXjYsgfok05n7BpD3bn5nMLkzGpQ/wD6W80xcK2MsXoc6652u5gVO5BTYLR
+	 vpOmiDgAUiYzxQvyYF3V5/yPVLaprliCV6zfbISiiP6MNlvvxMqWlNPO+pe4lQRSi2RfO
+	 X1YhLFwm84gZUXC4JYOqqFe9saaGwx1ekjz1O/MyRhkjY6qAMbeJHlfkTa4LMJc5zgnwi
+	 REKTqR0ZAmqZKzvVS41z4jdFdOvEgql8SAncXz5/kdZXsU8ZcVXeK94kw5JgLgZISQQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 836D3606A31A;
-	Sat, 12 Dec 2026 05:53:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 836D3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AerOFC2m
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:Content-Type:
-	MIME-Version; bh=kRDyb6ufb/Z3Itwz0m4s/w69oQywAauKmNgx6Vsh9UM=;
-	b=AerOFC2mtuAvw/Y5Qd3pakMEnxLlUm23I6zLAyD5axkQ/mET0cVGNYRbXSI0RD
-	arxntG0AjPUVUdLjDuL1w5qeuHtnte20RLg6Ckp9dBHy0bllBXHun1hTIa04XXOD
-	dMfXipu+Sypj0I7kS2R5RFPaCAXK4S2jsUAbBEhGtZUOc=
-Received: from arm-ubuntu2604-20260523.apptest.webapptest.oraclevcn.com (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3jyb_4Bxrv_x_OQ--.61141S2;
-	Sat, 12 Dec 2026 13:52:03 +0800 (CST)
-From: Yan Junzhe <yan_kernel@163.com>
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
- Jizhou Tong <fqwqf@fqwqf.xyz>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ASoC: codecs: wcd-common: skip the IRQ status read
- without a regmap
-Date: Sat, 12 Dec 2026 13:51:58 +0800
-Message-Id: <179705471883.218501.173821693514611031@163.com>
-In-Reply-To: <20261212-wcd938x-rx-irq-followup-v1-1-11f5c9ed3365@163.com>
-References: <20261212-wcd938x-rx-irq-followup-v1-1-11f5c9ed3365@163.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	by smtp.kernel.org (Postfix) with ESMTPS id EC2281F01562;
+	Sat, 12 Dec 2026 07:06:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797059161;
+	bh=a4V/9Jzos8hYVQSovVsekYAEk78/hbgZNEFb9W4agr8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Dc2Cwr0iAM/zWQHQwoCCXiCVDm8NuTaU2Idc81FhM1C+n2K2JvqHsJIajhXvH1H+r
+	 pLu5kf66erHVRKE7866q2UaA+zYWYHzYoQ1g9MZsjZvpuhvFGI7FbTZ59OnpAzGV7/
+	 au7dK6wH/odsgR5jFwsg9MnkBeBofYZZBAlDnlM1MrvXIYGHl4I+ViEXUs8t2uDnMy
+	 Z5Pthwf0M2x8HK+63FoJg0M8TgvqjcZ5LMXw0B/9EP2F9FGX+wZojhz/mJONBPdzUW
+	 xC9eJRUXwdfwlLpCOO7YcQBQuYv5OTCRfBEuNVLUaLQx1RbItg0+pbdRCnM+Rf2A6H
+	 7spOCfayTlQcQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 77DDB52D12;
+	Sat, 12 Dec 2026 07:06:00 +0000 (UTC)
+From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
+Date: Sat, 12 Dec 2026 08:05:59 +0100
+Subject: [PATCH v2 1/3] dt-bindings: remoteproc: qcom,adsp: Add MSM8937
+ ADSP compatible
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -66,22 +83,71 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wD3jyb_4Bxrv_x_OQ--.61141S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUTiiSUUUUU
-X-CM-SenderInfo: 51dqsyphuqvzi6rwjhhfrp/xtbC-ARbfWsc4QQRyQAA3U
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261212-msm8937-adsp-v2-1-ea68e838b441@proton.me>
+References: <20261212-msm8937-adsp-v2-0-ea68e838b441@proton.me>
+In-Reply-To: <20261212-msm8937-adsp-v2-0-ea68e838b441@proton.me>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Mathieu Poirier <mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+ Abel Vesa <abelvesa@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org, 
+ devicetree@vger.kernel.org, Devon Openheim <devopenm@proton.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797059158; l=1355;
+ i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
+ bh=afaDekAZGWwi/pINHSAQjLdMmx4GbWJZzyS8BuI6G9w=;
+ b=YwyyLAdSRG0q5ozJjIR8ROGdSF4tBp9C4UbVTtE+2qELsYnJzhu3t/SZ2XVH2hoDY1CyJ/CV5
+ uyt7dRYDSvAC0Iu518Bvcekc2rSiREYyuU5TLvda6FvE+a91x9xqfKd
+X-Developer-Key: i=devopenm@proton.me; a=ed25519;
+ pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
+X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
+ auth_id=1792
+X-Original-From: Devon Openheim <devopenm@proton.me>
+Reply-To: devopenm@proton.me
+Content-Transfer-Encoding: 7bit
 
-Hi,
+From: Devon Openheim <devopenm@proton.me>
 
-Please disregard this patch.  The RX interrupt path is not reachable on
-the hardware I have, so I cannot provide a reproducer or test it, and
-this version also skips the RX status recheck loop.
+Add qcom,msm8937-adsp-pil to the compatible enum and to the CX
+power-domains and qcom,qmp: false conditionals.
 
-I will follow up with a corrected version if I can get access to a
-WCD938x board with a headset jack.
+Signed-off-by: Devon Openheim <devopenm@proton.me>
+---
+ Documentation/devicetree/bindings/remoteproc/qcom,adsp.yaml | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Sorry for the noise.
+diff --git a/Documentation/devicetree/bindings/remoteproc/qcom,adsp.yaml b/Documentation/devicetree/bindings/remoteproc/qcom,adsp.yaml
+index 7e8ecae8e..813f926bc 100644
+--- a/Documentation/devicetree/bindings/remoteproc/qcom,adsp.yaml
++++ b/Documentation/devicetree/bindings/remoteproc/qcom,adsp.yaml
+@@ -17,6 +17,7 @@ properties:
+   compatible:
+     enum:
+       - qcom,msm8226-adsp-pil
++      - qcom,msm8937-adsp-pil
+       - qcom,msm8953-adsp-pil
+       - qcom,msm8974-adsp-pil
+       - qcom,msm8996-adsp-pil
+@@ -95,6 +96,7 @@ allOf:
+           contains:
+             enum:
+               - qcom,msm8226-adsp-pil
++              - qcom,msm8937-adsp-pil
+               - qcom,msm8953-adsp-pil
+               - qcom,msm8974-adsp-pil
+               - qcom,msm8996-adsp-pil
+@@ -153,6 +155,7 @@ allOf:
+           contains:
+             enum:
+               - qcom,msm8226-adsp-pil
++              - qcom,msm8937-adsp-pil
+               - qcom,msm8953-adsp-pil
+               - qcom,msm8974-adsp-pil
+               - qcom,msm8996-adsp-pil
 
-Thanks,
-Yan
+-- 
+2.56.1
+
 
