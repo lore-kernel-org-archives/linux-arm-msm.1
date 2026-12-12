@@ -1,52 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797050783;
-	b=D1LIEKJAtdUA6C8Bng1HmdpUrtwP1YgPMVhwthZDqHkBUga08a+v0lNDQvQZ95okfkrO
-	 YekROt7DtRNDba9PInNCSm5NTtXBfck3fW+ETsnYCkko0Z9YGm25gZZu2xL82KD05Qjp1
-	 suBH5orONHGtkaAP6rG6V24NCXF6sDeETuLZ8cM/auPAJ3HtwRFF11OhgRs17olF/19GI
-	 uaC1tRgMsbUVJYHf/0n1CLer0BVlbsRthYSp6kTI1mj+ABJvrFeb4K30T/gCSwFGZhAYB
-	 7b/aBF0NcOX8ZvjvvvCLVeRJRNueNIJwgx5BzHg8c+aDe/7Km0s586yLTTLFwT6i4aQ==
+	t=1797051527;
+	b=NJknExyT5OCEIGhOPm413a6mCdfhMoz4N3kOBGCTlV83dM+bWhPhcg5tCYmXSOgy21NB
+	 05HCDKSXnCD5jxEdLRFgeiIVStHs9x9Gbar/dSHFgVT7ZgE9nUv+ei2GbVsWINYyjb1lh
+	 Tl5HfXUNGl5NHMHbybHupA8mUlME4As10WXv26ZrxygV3uOqnX6zjDDW96oT5SGpPt6uO
+	 Jk22lWKgvKoJI0VHrt9sRz9FehkSCPg0cnfduOAHMdoMKuCx4qawejPIO975CWSQ5e/xc
+	 skLvzdSyxNvgvAnC0Pl4XbXEJh7/8A/d/+VDKpuSe+kXGLD4DrgTrhbPm7/i+EZ50TQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797050783;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-CM-TRANSID:X-Coremail-Antispam:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797051527;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=CZZ2d7GFBzOyWUlMx4Eo3mG2PcljbkfkoFbBygG4QIw=;
-	b=aL5rNBZ+O2oNH1rPkyuDkWBQ0I6jwekg5nmIrZ6xwaPIniVMfZP6n/it6wa+/CVLMgZE
-	 bb6COM1z6qogorQ2SbNbaNuSlW2Mz6NlFmwKxtcJjqEArC7tX4CR7tWxtqajzk95GkKLU
-	 ib+qo2lJ7RqNGIMchlRgN3mxx1oYajJTIViZPItLNyXfR14bbZjHibSbQAQNFQNOIpRnX
-	 6WTZ+bPNmaaQOssdlIDuPvw5IdMszDA6uaSf2g3IsEiRodxnigQTvv20vWJYA5nZ1yW6E
-	 XJBKqrpxK5J37DZQsle5HBgy48ZGgaHV1Ow2bVJ7IkiGkmGT1Kp8inWmveJgotaxeRQ==
+	bh=t4lMqOSMOKE5P0QYGkTOEFvlcg6X4aSkrUd72/WPfv4=;
+	b=jzZsSR0YfIBEO89C1DzF9dIP8wvxXDR9+Bj+HeCTEshzD04xZ0AFRoT1vCWjS73To4Xr
+	 320KeVWfxSl3AKGRw8vLjFcI5q+77iESXl1C3BWRuYyhelsQN/zQkWJgco0ibnX8Hb+5D
+	 unpojH94IZ34xgfZ9RN6jHexr6w34Y+dOMGG1DT/mCn8FudYxHL0rh83Alj3flysYqFVe
+	 5OPGyaOAMFy688IJ3Jfc3mdKOS0+hw35+F2iXRtQywneZP7HAG0H7o6oAwQ2c6hhYW2hi
+	 Xz+chwVPzjf/rSSI6Xom2kbtTcaOUJ+ez8xsxqa+7/agXaQLVGd8g4JYz/loQrB8eVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RXXdo0jL;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D610606A31A;
-	Sat, 12 Dec 2026 04:46:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D610606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=u+JcE7N5;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 972D0606A327;
+	Sat, 12 Dec 2026 04:58:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 972D0606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RXXdo0jL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:Date:Subject:MIME-Version:Content-Type:
-	Message-Id:To; bh=CZZ2d7GFBzOyWUlMx4Eo3mG2PcljbkfkoFbBygG4QIw=;
-	b=RXXdo0jLMYpDdrl7MeY03wcQsWM5TWR5bfZPGLZUVadFgYveyB+8Lh0iiSTSNp
-	nMIXcHa8/WeeupPQELGfTlYdq0XTsvkKz8RrmDJXx8NLiW3Eb/jZ13PAISBpGRLs
-	CX6FXLWejXhwXHKg30Dy3Sd0h2jNcfiPpT89d3Uvvd6Do=
-Received: from arm-ubuntu2604-20260523.apptest.webapptest.oraclevcn.com (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD31iNk0RxrihjIOA--.58237S2;
-	Sat, 12 Dec 2026 12:45:28 +0800 (CST)
-From: Yan Junzhe <yan_kernel@163.com>
-Date: Sat, 12 Dec 2026 12:44:59 +0800
-Subject: [PATCH] ASoC: codecs: wcd-common: skip the IRQ status read without
- a regmap
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=u+JcE7N5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=t4lMqOSMOKE5P0QYGkTOEFvlcg6X4aSkrU
+	d72/WPfv4=; b=u+JcE7N5/JvaA4FOH0MfrwlJpRDOKgep342ozf12GxawwaJBO0
+	SBgAtXEkuQiE/tVhO6b6gamGOhWJ8x6iLQNejMfbmz8erQ5/7eDLJxCMKDodITeb
+	sknN454nSjnZ9O5wrGS8QIs5kMkVf/oUvCSuLjtUtPXUM+zb09it7RUNk=
+Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.176.8])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgAXkDR41BxrR45VAQ--.187S5;
+	Sat, 12 Dec 2026 12:58:36 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org
+Cc: devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	konradybcio@kernel.org,
+	lumag@kernel.org,
+	abelvesa@kernel.org,
+	Bjorn Andersson <andersson@kernel.org>,
+	Rob Clark <robin.clark@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: [PATCH v7 3/3] arm64: dts: qcom: sm8750: describe the second MDSS block reset
+Date: Sat, 12 Dec 2026 12:58:32 +0800
+Message-ID: <20261212045832.2974122-4-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261212045832.2974122-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261212045832.2974122-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -56,78 +70,70 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-wcd938x-rx-irq-followup-v1-1-11f5c9ed3365@163.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ6CQAxA4auQrm1Ca/DvKsYFzHS0hjDYEZmEc
- HdGXX6L9xZIYioJLtUCJh9NGocC2lXgHu1wF1RfDFzzgZgYZ+fP+1NGy6j2whD7Ps7TiMTcNp6
- PFOoOSj2aBM2/8/X2d5q6p7j3dwfrugEYTLTOewAAAA==
-X-Change-ID: 20261212-wcd938x-rx-irq-followup-122a5d271f0b
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>, 
- Jizhou Tong <fqwqf@fqwqf.xyz>, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-CM-TRANSID:_____wD31iNk0RxrihjIOA--.58237S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJrykAFy5uFy7Jr4UJF1UWrg_yoW8uF17p3
-	98GF90vayxKrWY9rsI9F10qFWSkr93uF15Aw1DKw13CF1qgr1fur1UK3W2gFZ8WrWrKFnr
-	uF1Yv3ykuw4UJr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jM6wtUUUUU=
-X-CM-SenderInfo: 51dqsyphuqvzi6rwjhhfrp/xtbC4Ahwkmsc0WhjNgAA3R
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgAXkDR41BxrR45VAQ--.187S5
+X-Coremail-Antispam: 1UD129KBjvJXoW7KFy5Zw1DAw48XFyDZFW7CFg_yoW8uw1fpa
+	17Ca17Wr1v93WFgw17KrWjgw4rCwn5KryUGFZxK3yUCwsxtFn7XFn3KFnagFyUCFs5ua1r
+	WrWagr4IqF1kA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPGb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUWwA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF
+	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8IcV
+	CY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I8E87Iv
+	6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c
+	02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE
+	4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7
+	CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1l
+	x2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14
+	v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IY
+	x2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87
+	Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIF
+	yTuYvjxU24rWUUUUU
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARETB2sch6QIAAAesG
 
-Only the TX instance of the WCD937x, WCD938x, WCD939x and PM4125
-SoundWire codecs creates a regmap.  The RX instance shares the same
-slave ops, so an interrupt on RX reaches the first regmap_read() with a
-NULL map.
+The SM8750 display clock controller provides two block resets for the
+MDSS core area: DISP_CC_MDSS_CORE_BCR and DISP_CC_MDSS_CORE_INT2_BCR,
+at 0x8000 and 0xa000.  The second one belongs to a domain that dispcc
+describes with its own GDSC (mdss_int2_gdsc) and its own clock family
+(disp_cc_mdss_mdp1_clk, disp_cc_mdss_ahb1_clk, ...).
 
-The nested handler already services and clears the codec interrupt.
-Dispatch it once and return when the slave has no regmap; slaves with a
-regmap keep the bounded retry loop.
+Bootloaders hand over with the display hardware still running, so the
+MDSS reset should return the whole group to a known state before any
+display hardware is programmed.  Describe both resets so that the
+array-API change in the previous patch asserts and releases the group
+together.
 
-Fixes: 59aebbbb0b47 ("ASoC: codecs: wcd-common: move status_update callback to common")
-Signed-off-by: Yan Junzhe <yan_kernel@163.com>
+On this board, resetting only DISP_CC_MDSS_CORE_BCR leaves the display
+intermittently broken at cold boot (command DMA timeouts followed by a
+panel init failure, 5 of 9 cold PORs), while asserting the group gave
+15 clean boots out of 15.  That measurement used the three-reset shape
+that also included RSCC; it has not been repeated for this two-reset
+shape, and the second reset has not been isolated as a single variable.
+What is observable is that resetting the group correlates with a working
+display at cold boot.
+
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
-This applies on top of eedf01508d86 ("ASoC: codecs: wcd-common: bound
-interrupt status retries", for-7.5).  That change bounded the status
-reads but still dereferences the slave's regmap before checking it.
+ arch/arm64/boot/dts/qcom/sm8750.dtsi | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-The RX SoundWire instance never creates a regmap, so its first interrupt
-still reaches regmap_read() with a NULL map.  Dispatch the nested handler
-once and return when the slave has no regmap; the handler already
-services and clears the codec interrupt.
-
-No device tree or binding changes.
----
- sound/soc/codecs/wcd-common.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/sound/soc/codecs/wcd-common.c b/sound/soc/codecs/wcd-common.c
-index 7c2d96ace0..5f99ba6ae4 100644
---- a/sound/soc/codecs/wcd-common.c
-+++ b/sound/soc/codecs/wcd-common.c
-@@ -134,6 +134,15 @@ int wcd_interrupt_callback(struct sdw_slave *slave, struct irq_domain *slave_irq
- 	/* A failed read or a stuck status must not hold sdw_dev_lock forever. */
- 	for (i = 0; i < WCD_IRQ_MAX_RETRIES; i++) {
- 		handle_nested_irq(irq_find_mapping(slave_irq, 0));
-+
-+		/*
-+		 * The RX slave shares these ops but has no regmap; the status
-+		 * registers live behind the TX instance and the nested handler
-+		 * has already serviced and cleared the interrupt.
-+		 */
-+		if (!regmap)
-+			return IRQ_HANDLED;
-+
- 		ret = regmap_read(regmap, wcd_intr_status0, &sts1);
- 		if (ret)
- 			return ret;
-
----
-base-commit: eedf01508d860d41c19f4b658d7bb5ecff15286d
-change-id: 20261212-wcd938x-rx-irq-followup-122a5d271f0b
-
-Best regards,
---  
-Yan Junzhe <yan_kernel@163.com>
+diff --git a/arch/arm64/boot/dts/qcom/sm8750.dtsi b/arch/arm64/boot/dts/qcom/sm8750.dtsi
+index dd738d13df8e0..e8e2832f9187f 100644
+--- a/arch/arm64/boot/dts/qcom/sm8750.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm8750.dtsi
+@@ -3071,7 +3071,8 @@ mdss: display-subsystem@ae00000 {
+ 				 <&gcc GCC_DISP_HF_AXI_CLK>,
+ 				 <&dispcc DISP_CC_MDSS_MDP_CLK>;
+ 
+-			resets = <&dispcc DISP_CC_MDSS_CORE_BCR>;
++			resets = <&dispcc DISP_CC_MDSS_CORE_BCR>,
++				 <&dispcc DISP_CC_MDSS_CORE_INT2_BCR>;
+ 
+ 			interconnects = <&mmss_noc MASTER_MDP QCOM_ICC_TAG_ALWAYS
+ 					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
+-- 
+2.53.0
 
