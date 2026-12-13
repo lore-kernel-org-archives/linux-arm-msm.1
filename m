@@ -1,62 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797177829;
-	b=XK6g77xk+2zoHWCwt5Vu29mlg4IMhqhDNPpic/ULIrg5QrKDFmtKcPX1pbuUSPZvtw9a
-	 MOVIuVdSEWVf8HF/q1oHxyzQE1NcUZyVF8Pw/M/5WEH0H2y9B414PHiJLaahPCfMJwf3M
-	 5Bys17OOg743/q/a+Qp8BJOK0KdycEVh0H6mOnT5CqUAqe585w4JCN+Vk6uWvGebxWWRs
-	 LyE2f4wJYAOpfWXk0Ik3eFmmIP9p0PcyWAqZluSznJyiKczKFrxE4ojrN+bo6nf2ttvYY
-	 ESzqx+VKl5ne3nmWoz3u4Fj69j5htDUxERL6ZIRzDrKBCW26L+sokJd7f/IVLvNwerg==
+	t=1797178419;
+	b=MNc4rUpDmPl72XqLpneqrcd4zEk04vimK/ovfYf6X0VTHIVg4Uc5AdoQ5IBkh38gvWvN
+	 /p+yRJanfaRvNLDlemv0upPl9O7fLxmnFVqqdub2q+qMcxy1W8xWLV1rUt6RjH+307R2j
+	 NwXF+xnkRE8mLVdFVKV/RU67gKVTh3QJk6096LMkEhsKICvtaMyfcTizdpll7kLgszPps
+	 0KQB5OzbcKIOq9uQnYkeoMCs4Q71XhZjS+j6Fko7kqZb2/vi8g7ywPASb72Klkz1XQX7z
+	 E+g6+mUHOGjkUzpDBqeH3OkAm18B42GVenGaGxCCwu/jYxY7TdDUPRFzZn+eldnDpbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797177829;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=gAZzbrZwpMzZ2sbVmE//m2AoZa9VuEsYJonVTa+MMR4=;
-	b=k5AHUkXjrPFgZ5KQKXRhXiEqcE1otH5BbXd5PdCE3yusQS5gYNcT0nX8VFhrTFrida2A
-	 +/w2glIwPZrrPXRaLdb4W0B+leTclRSSKjOjdBvJFwiAm+RTV6TIETBRShG5o0qxxexkJ
-	 VJjXQ/08aDM4gJp0bAfhYAMXIJniRTOpun0K6+JUFB82UDr10I15aEKW3iAoCaFwUeJOd
-	 Cnh5r7tnAhMPMPujMlCk+DntRey0w0yLmsxSqTVvKXf0jQ1esOvsUW00AqpQLTCcA31nD
-	 u6RO+oQreEfLQ2rzrmf3SrykImobZdTUFhKacVq/w2smdEw7kCCjLpEo/HS01u4j7hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178419;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Pi/ZAZkUA/bqgDwP9smiesNSr6ILjk/mzWJ+aeak3+4=;
+	b=X90CCnYvCTEPu5tgwUGM4+pLYg7ll50nBE86epBN5Eibe83zaBVeU3/wyy4e6PHUfA88
+	 jhQd6PM3uZjw4YspSYGDuD21NNS/ZI1jB8sCCuoD0sS93Wh0aEUthKDV/anzqKg0qhPqe
+	 DQyUJH4GE2FXIJ1fOjhOfrBeqEzNCtye0jr2KfxarXe1jG77VNyKBiUdY+g0LkmmcD2rZ
+	 6ND7c8qWAl7xfJyG5qHTyKeTCO62TAYtbDQVo8Hvr57qLRqVRZ6hLKC+rih/3f3NOCV8j
+	 xRgP4EHgRo1YrtRlSZn3iKOT5O0hjijPN7+GmnMrOeP1POLc+vgsjsGi+6BFNMceZ3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=awIDcumC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1V0bZnq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64925606A31D;
-	Sun, 13 Dec 2026 16:03:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2DBC606A31D;
+	Sun, 13 Dec 2026 16:13:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=awIDcumC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D9B91F01567;
-	Sun, 13 Dec 2026 16:03:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1V0bZnq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 006181F00936;
+	Sun, 13 Dec 2026 16:13:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797177829;
-	bh=gAZzbrZwpMzZ2sbVmE//m2AoZa9VuEsYJonVTa+MMR4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=awIDcumCgvRtly+5+zDBUEXXaeSsuzlnpzn2UB+QFYmk3Aemnf6k1jsCvsMFcalCD
-	 oH4BnYlZsFAKsrJeARBg/KSPkMO88sGEnAq6K5OxoskiOr9tRPq3IZCqS3hZ/A+qmW
-	 qBn0kulr+/RvK9uITIpTLLi94PC6SnpE5b6NICwpr+VKp0asELl5dNbOtE5yjST174
-	 U24SveTaYMNqT4I094ikqX0SfkMPCL8SRXsiIUEjjoSoCYaI8KG9c9+1y7L8xt8UbJ
-	 Kh0gRqrIvmTcy7P7DFrX3G9EzQkq/Eu7ORKTx4bt9n/d/jFdiaL23f6cPmc9YJCjk7
-	 9RaN/EJQUQJzw==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Jassi Brar <jassisinghbrar@gmail.com>,
-	Anup Vishwakarma <anup.vishwakarma@oss.qualcomm.com>,
-	Kumar Gutta <vnkgutta@codeaurora.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Raghavendra Rao Ananta <rananta@codeaurora.org>,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: [PATCH v3 5/9] mailbox: qcom-ipcc: Remove IRQ domain via devm to avoid ISR use-after-free
-Date: Sun, 13 Dec 2026 16:01:15 +0000
-Message-ID: <20261213160241.3094679-6-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261213160241.3094679-1-lee@kernel.org>
-References: <20261213160241.3094679-1-lee@kernel.org>
+	s=k20260515; t=1797178418;
+	bh=Pi/ZAZkUA/bqgDwP9smiesNSr6ILjk/mzWJ+aeak3+4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=P1V0bZnqn/ht/7bziCeDWoa7uAkfggMcf4prBweIBGGeuZhpzM+irRa6HXX67BK21
+	 ///3+aZTNDLJhnz4u1shwLu9J3RYdgGzMngNLo1oSItAoq8gugOU2a+gofqJvM5ck0
+	 +4IkAmLwjjLvgHK4kFnnnv7pCKEB09VIOQ6LztQjcHzxULpN3yRiEmd7uAmWY10tuE
+	 IWN30LfNd1OZUvw/Qj4ZD2rk2pS6pEtVJLxP39beimvC8cp2lCPuOJbU9MLT2SxAdH
+	 GVo7M/bBQknD/EFUiHoPXRKDk+F+3XPoGRrAHkimU1K5lgDkaj+Fpjxx1EiNT8yrlz
+	 AjxRdxVC1vF/w==
+Date: Sun, 13 Dec 2026 10:13:35 -0600
+From: Bjorn Andersson <andersson@kernel.org>
+To: Yong Zhang <zy349931@163.com>
+Cc: sboyd@kernel.org, abelvesa@kernel.org, bmasney+clk@redhat.com, 
+	jbrunet+clk@baylibre.com, linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org
+Subject: Re: [PATCH] clk: qcom: dispcc-sm8550: do not park the MDP RCG at
+ probe
+Message-ID: <ax7DZpKs9Ty2_1LO@zenbook>
+References: <20261213140626.10553-1-zy349931@163.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -66,93 +57,65 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213140626.10553-1-zy349931@163.com>
 
-qcom_ipcc_probe() registers qcom_ipcc_irq_fn() using devm_request_irq(),
-but qcom_ipcc_remove() manually removes ipcc->irq_domain before devres
-frees the interrupt.  If an interrupt fires during unbind,
-qcom_ipcc_irq_fn() dereferences the freed IRQ domain.
+On Sun, Dec 13, 2026 at 10:06:26PM +0800, Yong Zhang wrote:
+> disp_cc_mdss_mdp_clk_src is registered while disp_cc_sm8550_probe() is
+> reconfiguring DISP_CC PLL0, so the force-enable in
+> clk_rcg2_shared_init() cannot see the RCG turn on and logs:
+> 
+>   disp_cc_mdss_mdp_clk_src: RCG did not turn on
+> 
+> The RCG is enabled later by the display controller and works fine.  Use
+> clk_rcg2_shared_no_init_park_ops so registration only caches the current
+> configuration instead of parking the clock.
+> 
+> This clock is shared by the sm8550, sm8650 and sar2130p compatibles.  The
+> sm8450 driver already uses the same ops for its MDP RCG, where parking
+> at probe caused a display glitch (commit 8464e2284fec
+> ("clk: qcom: dispcc-sm8450: Fix disp_cc_mdss_mdp_clk_src ops")).
+> 
+> Tested on the Xiaomi Pad 6S Pro (sm8550): the message is gone and the
+> display works.
+> 
+> This change was developed with AI assistance: the analysis, initial patch
+> text and the device testing were done with an AI coding assistant, and the
+> submitter reviewed the result and takes responsibility for it.
 
-Register irq_domain_remove() via devm_add_action_or_reset() immediately
-after irq_domain_create_tree() and drop qcom_ipcc_remove() so devres
-tears down the IRQ, mailbox controller, and IRQ domain in strict reverse
-order.
+Thank you for your patch, Yong.
 
-Fixes: fa74a0257f45 ("mailbox: Add support for Qualcomm IPCC")
-Closes: https://sashiko.dev/#/bug/linux-f9f9c7a3-ce00-42b7-9a78-843c2f3712eb
-Cc: stable@vger.kernel.org
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+Please instruct your agent to omit this last paragraph - you might
+absolutely use AI, but you're still the responsible human. (Which also
+means that you should manually add your signed-off-by when you have
+determined that the patch meets the requirements of the certificate of
+origin)
 
-v2 => v3:
- - Rebase onto latest linux-next (no functional change)
+I'm dropping the paragraph as I merge the change, this time.
 
- drivers/mailbox/qcom-ipcc.c | 26 +++++++++++---------------
- 1 file changed, 11 insertions(+), 15 deletions(-)
+Thank you,
+Bjorn
 
-diff --git a/drivers/mailbox/qcom-ipcc.c b/drivers/mailbox/qcom-ipcc.c
-index 34c7eaa3a192..268fd256633f 100644
---- a/drivers/mailbox/qcom-ipcc.c
-+++ b/drivers/mailbox/qcom-ipcc.c
-@@ -286,6 +286,11 @@ static int qcom_ipcc_pm_resume(struct device *dev)
- 	return 0;
- }
- 
-+static void qcom_ipcc_irq_domain_remove(void *data)
-+{
-+	irq_domain_remove(data);
-+}
-+
- static int qcom_ipcc_probe(struct platform_device *pdev)
- {
- 	struct qcom_ipcc *ipcc;
-@@ -323,31 +328,23 @@ static int qcom_ipcc_probe(struct platform_device *pdev)
- 	if (!ipcc->irq_domain)
- 		return -ENOMEM;
- 
-+	ret = devm_add_action_or_reset(&pdev->dev, qcom_ipcc_irq_domain_remove, ipcc->irq_domain);
-+	if (ret)
-+		return ret;
-+
- 	ret = qcom_ipcc_setup_mbox(ipcc, pdev->dev.of_node);
- 	if (ret)
--		goto err_mbox;
-+		return ret;
- 
- 	ret = devm_request_irq(&pdev->dev, ipcc->irq, qcom_ipcc_irq_fn,
- 			       IRQF_TRIGGER_HIGH | IRQF_NO_SUSPEND |
- 			       IRQF_NO_THREAD, dev_name(&pdev->dev), ipcc);
- 	if (ret < 0)
--		goto err_mbox;
-+		return ret;
- 
- 	platform_set_drvdata(pdev, ipcc);
- 
- 	return 0;
--
--err_mbox:
--	irq_domain_remove(ipcc->irq_domain);
--
--	return ret;
--}
--
--static void qcom_ipcc_remove(struct platform_device *pdev)
--{
--	struct qcom_ipcc *ipcc = platform_get_drvdata(pdev);
--
--	irq_domain_remove(ipcc->irq_domain);
- }
- 
- static const struct of_device_id qcom_ipcc_of_match[] = {
-@@ -362,7 +359,6 @@ static const struct dev_pm_ops qcom_ipcc_dev_pm_ops = {
- 
- static struct platform_driver qcom_ipcc_driver = {
- 	.probe = qcom_ipcc_probe,
--	.remove = qcom_ipcc_remove,
- 	.driver = {
- 		.name = "qcom-ipcc",
- 		.of_match_table = qcom_ipcc_of_match,
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+> 
+> Signed-off-by: Yong Zhang <zy349931@163.com>
+> ---
+>  drivers/clk/qcom/dispcc-sm8550.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/clk/qcom/dispcc-sm8550.c b/drivers/clk/qcom/dispcc-sm8550.c
+> index 030fc7ef1..cae4643ad 100644
+> --- a/drivers/clk/qcom/dispcc-sm8550.c
+> +++ b/drivers/clk/qcom/dispcc-sm8550.c
+> @@ -622,7 +622,7 @@ static struct clk_rcg2 disp_cc_mdss_mdp_clk_src = {
+>  		.parent_data = disp_cc_parent_data_8,
+>  		.num_parents = ARRAY_SIZE(disp_cc_parent_data_8),
+>  		.flags = CLK_SET_RATE_PARENT,
+> -		.ops = &clk_rcg2_shared_ops,
+> +		.ops = &clk_rcg2_shared_no_init_park_ops,
+>  	},
+>  };
+>  
+> -- 
+> 2.56.1
+> 
