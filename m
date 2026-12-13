@@ -1,61 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797189318;
-	b=SvK7ClXt3cortVDZlRkJ8Y72TNE9Ab7bxmPq3+Ka9J3VIRc4HV9KoVktDhOQKzsWjsUS
-	 tdO1qs6zZE8/Jyqa0Ag/KPvummxI9oU/jEOOxQIHueX7Hj4S0Fh9hjx4vYp/Wf2uga/VI
-	 NdMMpy7WH3UQSWZ/4OFJvsY4q/FBD3EW/wmIkQ4EsOwS/ZLB0HbCI1bt3KCxIGPxejNr+
-	 2ZRqrDQPHkFKynZHzETc+m/l2fAzk5bHGLowPUF0UUfNoVnVxgPskJ1C/onroR3Vh4ARa
-	 TAbr0lNkQAqDL+e1CvhuoBgeqbVLn1vI74109KbqP0rgkQZi5nZi5lIFQAWYy8hFgTw==
+	t=1797189332;
+	b=Y1yoGNBvuGltMjGsylu7PrXXhN1JWrMEVe3sacZNx2ctQVXXBdqOIYJEs661Zz3V9i64
+	 COwXijwfiqfuHPn/90V9bZlFavOPglied4QBTTWTY3MpTtMG1pmdo6ktMS5YZFIr9JdPd
+	 /HcI31pbL3h2CAJq6MHqbfro9ipcNq3Y55pUXe+Y5ZDGSHW1+3pRFv74eQonZ3XHJvYh+
+	 7JWEl9whq+E7wKUSCP3LxES9ZLAa9yRlLgHVJ5EhzgKb1hXqmUtgHYVbIM5lCCWTqWpWZ
+	 nvVbocDs68R8o6XVUTJgU0fB8qTClIUWWi2pGqM84oTQA7JH/3cKTWeqmzNHcJSqXsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797189318;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797189332;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=s5/eTeJu+bFKeUJVpeLQCoDTlUmX1XZiSUqRxBB1yOU=;
-	b=JERwAd/NATLZrjIM0zJ7aGahQrZo8T+avd5IlOKJZVf786qUr4iuIvyxodB0pdDWOsAN
-	 QPUA3pNJcM9S5Xyzem4GRZ7FW5qXCw9uPK+j23yFEDceHkQwP2dPczx6tgK1hl/reMHkb
-	 C0dOlOboV41JYdgaD6MhPJ6L6fmL85DCdQvALwY9T6jbae5hEoXOnPPdkXhemnb2ghgYS
-	 KEea2/lGEfEyz4FIzA5wHxjTdaM9hWXZzHG9r18EO+du/IYf03Xq3QO/LxIzxH7umaloO
-	 E+ryTU1VmdRxaPfB4wF1OsqAGP7ycjr0ImfHdv+37Q8KllfmNjUXW374gqNI50Wbc6w==
+	bh=rIfsR46hwvs26XVGpKs8GOTveS/lbrBGNfIWy9O7Jjo=;
+	b=Y39ED/q6pjv3ZC/kqM7nqCWWJXzh5ix2qb6xRpmw90r3HTjjhUJi7BtfE12fGvUDNFcx
+	 eqSzadGRf/B9TxlJL2J6wtQ/+pjFQLCrmTajKAcj+wyVSB04nW+SRZVuKdfjUvv3PIt3d
+	 4JJqQ2CTf4F3kfDbUzaEliZ8/SidEFv0YcAtCFwCvl91TPrqDQr7uy8Y1cU6TmA0ZfkK4
+	 D2ccIUFZ413HLg+Sl+YgG1udCjimPk3gB1284VkXMAbsWANQGywSqIeyV0maWu2IG6F6q
+	 3Y9JYWEmjQw6NuwQCiKT6vwWthWyFmfydgS4qRhGzVSskalgJeb+Q0VX/dvIL0lKwsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fgj+KtNn;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nLTftiTN;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C930C606A31D;
-	Sun, 13 Dec 2026 19:15:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C930C606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2A56606A32D;
+	Sun, 13 Dec 2026 19:15:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2A56606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fgj+KtNn
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nLTftiTN
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=s5
-	/eTeJu+bFKeUJVpeLQCoDTlUmX1XZiSUqRxBB1yOU=; b=fgj+KtNnKKp3rnaGXk
-	CX+iT7SMrszK0LFnGnamzOc2UYS06T72lftkO4QKy0a4teDyJyqqqJuKR8M1Bvlj
-	Tp6aHyEqDJCZxB4iD3nHyxIpHaE2OwhOc6eBUJvFzMFL0VcvHjjLp+gcoY6Uz2u0
-	OvanVkKCZvHNysU8UFO7qS6ik=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=rI
+	fsR46hwvs26XVGpKs8GOTveS/lbrBGNfIWy9O7Jjo=; b=nLTftiTNPzdxRbAnVi
+	3zombyu/nMIOHc87iRpgCBNjyuvbSeJCPxiowHRSf2pDOlGf1fGWcfH/99mD828X
+	xHY7q0BXcxLqrTexKHYlilI5nrE3Wf8eqAgu1pkvXZu8flsumfVOHJH7EtCR1Uvn
+	08sRd1L2tCYpryK64dbNNJIso=
 Received: from localhost (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgBXU3e27h5r4luqKQ--.54074S2;
-	Mon, 14 Dec 2026 03:15:03 +0800 (CST)
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3X0m57h5rXxm2PQ--.27591S2;
+	Mon, 14 Dec 2026 03:15:06 +0800 (CST)
 From: Yong Zhang <zy349931@163.com>
-To: andersson@kernel.org,
-	konradybcio@kernel.org
-Cc: abelvesa@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
+To: broonie@kernel.org,
+	srini@kernel.org
+Cc: lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Yong Zhang <zy349931@163.com>
-Subject: [PATCH] arm64: dts: qcom: reparent the DSI link clocks at runtime
-Date: Mon, 14 Dec 2026 03:15:01 +0800
-Message-ID: <20261213191501.29151-1-zy349931@163.com>
+Subject: [PATCH v3] ASoC: codecs: wcd938x: handle impedance measurement failures
+Date: Mon, 14 Dec 2026 03:15:04 +0800
+Message-ID: <20261213191504.29210-1-zy349931@163.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
@@ -67,242 +66,233 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgBXU3e27h5r4luqKQ--.54074S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3Ary5ArykZFW5ZFWxJF43ZFb_yoW3Gr47pF
-	y7Ca1agws29a4Yg347KrnrJry8X3s7Ka45Jasrury8AayUAFykWrZrKFn2ga4DKF1kZ3y7
-	XFyUJF1xJrZ5Za7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piG2NtUUUUU=
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6RdLUGse7rfqUwAA3w
+X-CM-TRANSID:_____wD3X0m57h5rXxm2PQ--.27591S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3XryDKw4xWF4fJw4fKF4Uurg_yoWfCFy5pa
+	n8Aa98Kryjv3WY934Yy395Z347CrWIyFW7Ca47K3yUJwsxJF95Gry8K3409Fy5JFZ5JryD
+	uFWqvw4kA3W8Ka7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUUGYLUUUUU=
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6hpMUWse7rr1+wAA3C
 
-The DISPCC byte and pixel RCGs are reparented at runtime now, after the
-DSI PHY PLLs have been enabled, because the mux update cannot complete
-while the PLLs are off.  Drop the assigned-clock-parents from the DSI
-nodes of sm8550, sm8650 and sar2130p and pass the PHY PLL clocks and the
-RCG clocks to the DSI host instead.
+When the impedance ramp does not complete, c1 or x1 is zero and the
+measurement helper leaves zdet at 0.  calc_impedance() then treats that
+as a valid, very low impedance: it can report a mono headphone even
+though nothing is plugged, and a half-measured stereo headset can be
+reported as mono after the second ramp.
 
-The bonded dual-DSI board that pointed the slave's link clocks at the
-master PHY (sm8650-ayaneo-pocket-s2) is updated as well, the DSI driver
-now reparents a slave to the clock master itself.
+Make the measurement helper report whether a valid impedance was
+obtained, check every ramp in the classification path, and abort it on
+the first failure.  Report zero in that case, which the callers already
+treat as "not measured": wcd_mbhc_get_impedance() returns -EINVAL and
+wcd_mbhc_report_plug_insertion() does not turn a headphone into a
+lineout.  The surge protection is re-enabled on every exit path.
 
-Tested on the Xiaomi Pad 6S Pro (sm8550): the display and its clocks
-work as before.
+Tested on the Xiaomi Pad 6S Pro (sm8550), which has no 3.5mm jack and
+therefore hits this path on every boot: four errors become one warning
+and the jack is no longer classified as mono.  Injected 32 ohm values
+still classify as stereo, and injected floating values are reported as
+an invalid or extension cable.
 
+Fixes: bcee7ed09b8e ("ASoC: codecs: wcd938x: add Multi Button Headset Control support")
 Signed-off-by: Yong Zhang <zy349931@163.com>
 ---
- arch/arm64/boot/dts/qcom/sar2130p.dtsi        | 32 ++++++++++++-------
- arch/arm64/boot/dts/qcom/sm8550.dtsi          | 32 ++++++++++++-------
- .../boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts |  3 --
- arch/arm64/boot/dts/qcom/sm8650.dtsi          | 32 ++++++++++++-------
- 4 files changed, 60 insertions(+), 39 deletions(-)
+ sound/soc/codecs/wcd938x.c | 72 +++++++++++++++++++++++++++-----------
+ 1 file changed, 52 insertions(+), 20 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/sar2130p.dtsi b/arch/arm64/boot/dts/qcom/sar2130p.dtsi
-index cc4077005..60f99ae21 100644
---- a/arch/arm64/boot/dts/qcom/sar2130p.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sar2130p.dtsi
-@@ -2228,20 +2228,24 @@ mdss_dsi0: dsi@ae94000 {
- 					 <&dispcc DISP_CC_MDSS_PCLK0_CLK>,
- 					 <&dispcc DISP_CC_MDSS_ESC0_CLK>,
- 					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
--					 <&gcc GCC_DISP_HF_AXI_CLK>;
-+					 <&gcc GCC_DISP_HF_AXI_CLK>,
-+					 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>,
-+					 <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
-+					 <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
-+					 <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
- 				clock-names = "byte",
- 					      "byte_intf",
- 					      "pixel",
- 					      "core",
- 					      "iface",
--					      "bus";
-+					      "bus",
-+					      "dsi_pll_pixel",
-+					      "dsi_pll_byte",
-+					      "byte_src",
-+					      "pixel_src";
+diff --git a/sound/soc/codecs/wcd938x.c b/sound/soc/codecs/wcd938x.c
+index 1c4833584..6067b4dfe 100644
+--- a/sound/soc/codecs/wcd938x.c
++++ b/sound/soc/codecs/wcd938x.c
+@@ -2060,9 +2060,9 @@ static int wcd938x_mbhc_micb_ctrl_threshold_mic(struct snd_soc_component *compon
+ 	return wcd938x_mbhc_micb_adjust_voltage(component, micb_mv, MIC_BIAS_2);
+ }
  
- 				power-domains = <&rpmhpd RPMHPD_MMCX>;
+-static void wcd938x_mbhc_get_result_params(struct snd_soc_component *component,
+-						s16 *d1_a, u16 noff,
+-						int32_t *zdet)
++static bool wcd938x_mbhc_get_result_params(struct snd_soc_component *component,
++					   s16 *d1_a, u16 noff,
++					   int32_t *zdet)
+ {
+ 	struct wcd938x_priv *wcd938x = snd_soc_component_get_drvdata(component);
+ 	int i;
+@@ -2070,6 +2070,7 @@ static void wcd938x_mbhc_get_result_params(struct snd_soc_component *component,
+ 	s16 c1;
+ 	s32 x1, d1;
+ 	int32_t denom;
++	bool valid = false;
+ 	static const int minCode_param[] = {
+ 		3277, 1639, 820, 410, 205, 103, 52, 26
+ 	};
+@@ -2091,16 +2092,19 @@ static void wcd938x_mbhc_get_result_params(struct snd_soc_component *component,
+ 		usleep_range(5000, 5050);
  
--				assigned-clocks = <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
--						  <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
--				assigned-clock-parents = <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
--							 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>;
+ 	if (!c1 || !x1) {
+-		dev_err(component->dev, "Impedance detect ramp error, c1=%d, x1=0x%x\n",
+-			c1, x1);
++		dev_warn(component->dev, "Impedance ramp failed, c1=%d, x1=0x%x\n",
++			 c1, x1);
+ 		goto ramp_down;
+ 	}
+ 	d1 = d1_a[c1];
+ 	denom = (x1 * d1) - (1 << (14 - noff));
+-	if (denom > 0)
++	if (denom > 0) {
+ 		*zdet = (WCD938X_MBHC_ZDET_CONST * 1000) / denom;
+-	else if (x1 < minCode_param[noff])
++		valid = true;
++	} else if (x1 < minCode_param[noff]) {
+ 		*zdet = WCD938X_ZDET_FLOATING_IMPEDANCE;
++		valid = true;
++	}
  
- 				operating-points-v2 = <&mdss_dsi_opp_table>;
+ 	dev_dbg(component->dev, "%s: d1=%d, c1=%d, x1=0x%x, z_val=%d (milliohm)\n",
+ 		__func__, d1, c1, x1, *zdet);
+@@ -2118,14 +2122,17 @@ static void wcd938x_mbhc_get_result_params(struct snd_soc_component *component,
+ 		if (i == WCD938X_ZDET_NUM_MEASUREMENTS)
+ 			break;
+ 	}
++
++	return valid;
+ }
  
-@@ -2324,20 +2328,24 @@ mdss_dsi1: dsi@ae96000 {
- 					 <&dispcc DISP_CC_MDSS_PCLK1_CLK>,
- 					 <&dispcc DISP_CC_MDSS_ESC1_CLK>,
- 					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
--					 <&gcc GCC_DISP_HF_AXI_CLK>;
-+					 <&gcc GCC_DISP_HF_AXI_CLK>,
-+					 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>,
-+					 <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
-+					 <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
-+					 <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
- 				clock-names = "byte",
- 					      "byte_intf",
- 					      "pixel",
- 					      "core",
- 					      "iface",
--					      "bus";
-+					      "bus",
-+					      "dsi_pll_pixel",
-+					      "dsi_pll_byte",
-+					      "byte_src",
-+					      "pixel_src";
+-static void wcd938x_mbhc_zdet_ramp(struct snd_soc_component *component,
+-				 struct wcd938x_mbhc_zdet_param *zdet_param,
+-				 int32_t *zl, int32_t *zr, s16 *d1_a)
++static bool wcd938x_mbhc_zdet_ramp(struct snd_soc_component *component,
++				   struct wcd938x_mbhc_zdet_param *zdet_param,
++				   int32_t *zl, int32_t *zr, s16 *d1_a)
+ {
+ 	struct wcd938x_priv *wcd938x = snd_soc_component_get_drvdata(component);
+ 	int32_t zdet = 0;
++	bool ok = true;
  
- 				power-domains = <&rpmhpd RPMHPD_MMCX>;
+ 	snd_soc_component_write_field(component, WCD938X_MBHC_NEW_ZDET_ANA_CTL,
+ 				WCD938X_ZDET_MAXV_CTL_MASK, zdet_param->ldo_ctl);
+@@ -2147,7 +2154,8 @@ static void wcd938x_mbhc_zdet_ramp(struct snd_soc_component *component,
+ 			   WCD938X_ANA_MBHC_ZDET, 0x80, 0x80);
+ 	dev_dbg(component->dev, "%s: ramp for HPH_L, noff = %d\n",
+ 		__func__, zdet_param->noff);
+-	wcd938x_mbhc_get_result_params(component, d1_a, zdet_param->noff, &zdet);
++	ok &= wcd938x_mbhc_get_result_params(component, d1_a, zdet_param->noff,
++					     &zdet);
+ 	regmap_update_bits(wcd938x->regmap,
+ 			   WCD938X_ANA_MBHC_ZDET, 0x80, 0x00);
  
--				assigned-clocks = <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
--						  <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
--				assigned-clock-parents = <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
--							 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>;
+@@ -2155,17 +2163,20 @@ static void wcd938x_mbhc_zdet_ramp(struct snd_soc_component *component,
  
- 				operating-points-v2 = <&mdss_dsi_opp_table>;
+ z_right:
+ 	if (!zr)
+-		return;
++		return ok;
+ 	/* Start impedance measurement for HPH_R */
+ 	regmap_update_bits(wcd938x->regmap,
+ 			   WCD938X_ANA_MBHC_ZDET, 0x40, 0x40);
+ 	dev_dbg(component->dev, "%s: ramp for HPH_R, noff = %d\n",
+ 		__func__, zdet_param->noff);
+-	wcd938x_mbhc_get_result_params(component, d1_a, zdet_param->noff, &zdet);
++	ok &= wcd938x_mbhc_get_result_params(component, d1_a, zdet_param->noff,
++					     &zdet);
+ 	regmap_update_bits(wcd938x->regmap,
+ 			   WCD938X_ANA_MBHC_ZDET, 0x40, 0x00);
  
-diff --git a/arch/arm64/boot/dts/qcom/sm8550.dtsi b/arch/arm64/boot/dts/qcom/sm8550.dtsi
-index 03f6d40ed..0b4d3abd6 100644
---- a/arch/arm64/boot/dts/qcom/sm8550.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm8550.dtsi
-@@ -4294,20 +4294,24 @@ mdss_dsi0: dsi@ae94000 {
- 					 <&dispcc DISP_CC_MDSS_PCLK0_CLK>,
- 					 <&dispcc DISP_CC_MDSS_ESC0_CLK>,
- 					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
--					 <&gcc GCC_DISP_HF_AXI_CLK>;
-+					 <&gcc GCC_DISP_HF_AXI_CLK>,
-+					 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>,
-+					 <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
-+					 <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
-+					 <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
- 				clock-names = "byte",
- 					      "byte_intf",
- 					      "pixel",
- 					      "core",
- 					      "iface",
--					      "bus";
-+					      "bus",
-+					      "dsi_pll_pixel",
-+					      "dsi_pll_byte",
-+					      "byte_src",
-+					      "pixel_src";
+ 	*zr = zdet;
++
++	return ok;
+ }
  
- 				power-domains = <&rpmhpd RPMHPD_MMCX>;
+ static void wcd938x_wcd_mbhc_qfuse_cal(struct snd_soc_component *component,
+@@ -2196,6 +2207,7 @@ static void wcd938x_wcd_mbhc_calc_impedance(struct snd_soc_component *component,
+ 	int32_t z1L, z1R, z1Ls;
+ 	int zMono, z_diff1, z_diff2;
+ 	bool is_fsm_disable = false;
++	bool zdet_ok;
+ 	struct wcd938x_mbhc_zdet_param zdet_param[] = {
+ 		{4, 0, 4, 0x08, 0x14, 0x18}, /* < 32ohm */
+ 		{2, 0, 3, 0x18, 0x7C, 0x90}, /* 32ohm < Z < 400ohm */
+@@ -2243,7 +2255,8 @@ static void wcd938x_wcd_mbhc_calc_impedance(struct snd_soc_component *component,
+ 	/* First get impedance on Left */
+ 	d1 = d1_a[1];
+ 	zdet_param_ptr = &zdet_param[1];
+-	wcd938x_mbhc_zdet_ramp(component, zdet_param_ptr, &z1L, NULL, d1);
++	if (!wcd938x_mbhc_zdet_ramp(component, zdet_param_ptr, &z1L, NULL, d1))
++		goto zdet_failed;
  
--				assigned-clocks = <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
--						  <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
--				assigned-clock-parents = <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
--							 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>;
+ 	if (!WCD938X_MBHC_IS_SECOND_RAMP_REQUIRED(z1L))
+ 		goto left_ch_impedance;
+@@ -2260,7 +2273,8 @@ static void wcd938x_wcd_mbhc_calc_impedance(struct snd_soc_component *component,
+ 		zdet_param_ptr = &zdet_param[3];
+ 		d1 = d1_a[3];
+ 	}
+-	wcd938x_mbhc_zdet_ramp(component, zdet_param_ptr, &z1L, NULL, d1);
++	if (!wcd938x_mbhc_zdet_ramp(component, zdet_param_ptr, &z1L, NULL, d1))
++		goto zdet_failed;
  
- 				operating-points-v2 = <&mdss_dsi_opp_table>;
+ left_ch_impedance:
+ 	if ((z1L == WCD938X_ZDET_FLOATING_IMPEDANCE) ||
+@@ -2276,7 +2290,8 @@ static void wcd938x_wcd_mbhc_calc_impedance(struct snd_soc_component *component,
+ 		__func__, *zl);
  
-@@ -4389,20 +4393,24 @@ mdss_dsi1: dsi@ae96000 {
- 					 <&dispcc DISP_CC_MDSS_PCLK1_CLK>,
- 					 <&dispcc DISP_CC_MDSS_ESC1_CLK>,
- 					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
--					 <&gcc GCC_DISP_HF_AXI_CLK>;
-+					 <&gcc GCC_DISP_HF_AXI_CLK>,
-+					 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>,
-+					 <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
-+					 <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
-+					 <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
- 				clock-names = "byte",
- 					      "byte_intf",
- 					      "pixel",
- 					      "core",
- 					      "iface",
--					      "bus";
-+					      "bus",
-+					      "dsi_pll_pixel",
-+					      "dsi_pll_byte",
-+					      "byte_src",
-+					      "pixel_src";
+ 	/* Start of right impedance ramp and calculation */
+-	wcd938x_mbhc_zdet_ramp(component, zdet_param_ptr, NULL, &z1R, d1);
++	if (!wcd938x_mbhc_zdet_ramp(component, zdet_param_ptr, NULL, &z1R, d1))
++		goto zdet_failed;
+ 	if (WCD938X_MBHC_IS_SECOND_RAMP_REQUIRED(z1R)) {
+ 		if (((z1R > WCD938X_ZDET_VAL_1200) &&
+ 			(zdet_param_ptr->noff == 0x6)) ||
+@@ -2294,7 +2309,8 @@ static void wcd938x_wcd_mbhc_calc_impedance(struct snd_soc_component *component,
+ 			zdet_param_ptr = &zdet_param[3];
+ 			d1 = d1_a[3];
+ 		}
+-		wcd938x_mbhc_zdet_ramp(component, zdet_param_ptr, NULL, &z1R, d1);
++		if (!wcd938x_mbhc_zdet_ramp(component, zdet_param_ptr, NULL, &z1R, d1))
++			goto zdet_failed;
+ 	}
+ right_ch_impedance:
+ 	if ((z1R == WCD938X_ZDET_FLOATING_IMPEDANCE) ||
+@@ -2330,13 +2346,17 @@ static void wcd938x_wcd_mbhc_calc_impedance(struct snd_soc_component *component,
+ 	snd_soc_component_write_field(component, WCD938X_HPH_PA_CTL2,
+ 				      WCD938X_HPHPA_GND_R_MASK, 1);
+ 	if (*zl < (WCD938X_ZDET_VAL_32/1000))
+-		wcd938x_mbhc_zdet_ramp(component, &zdet_param[0], &z1Ls, NULL, d1);
++		zdet_ok = wcd938x_mbhc_zdet_ramp(component, &zdet_param[0],
++						 &z1Ls, NULL, d1);
+ 	else
+-		wcd938x_mbhc_zdet_ramp(component, &zdet_param[1], &z1Ls, NULL, d1);
++		zdet_ok = wcd938x_mbhc_zdet_ramp(component, &zdet_param[1],
++						 &z1Ls, NULL, d1);
+ 	snd_soc_component_write_field(component, WCD938X_HPH_PA_CTL2,
+ 				      WCD938X_HPHPA_GND_R_MASK, 0);
+ 	snd_soc_component_write_field(component, WCD938X_HPH_R_ATEST,
+ 				      WCD938X_HPHPA_GND_OVR_MASK, 0);
++	if (!zdet_ok)
++		goto zdet_failed;
+ 	z1Ls /= 1000;
+ 	wcd938x_wcd_mbhc_qfuse_cal(component, &z1Ls, 0);
+ 	/* Parallel of left Z and 9 ohm pull down resistor */
+@@ -2353,10 +2373,22 @@ static void wcd938x_wcd_mbhc_calc_impedance(struct snd_soc_component *component,
+ 		wcd_mbhc_set_hph_type(wcd938x->wcd_mbhc, WCD_MBHC_HPH_MONO);
+ 	}
  
- 				power-domains = <&rpmhpd RPMHPD_MMCX>;
- 
--				assigned-clocks = <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
--						  <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
--				assigned-clock-parents = <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
--							 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>;
- 
- 				operating-points-v2 = <&mdss_dsi_opp_table>;
- 
-diff --git a/arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts b/arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts
-index 48fbf0650..ac3621e2e 100644
---- a/arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts
-@@ -1229,9 +1229,6 @@ &mdss_dsi0_phy {
- &mdss_dsi1 {
- 	vdda-supply = <&vreg_l3i_1p2>;
- 
--	assigned-clock-parents = <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
--				 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>;
--
- 	qcom,dual-dsi-mode;
- 	qcom,sync-dual-dsi;
- 
-diff --git a/arch/arm64/boot/dts/qcom/sm8650.dtsi b/arch/arm64/boot/dts/qcom/sm8650.dtsi
-index 86fbb0fd6..c3af670d3 100644
---- a/arch/arm64/boot/dts/qcom/sm8650.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm8650.dtsi
-@@ -5771,18 +5771,22 @@ mdss_dsi0: dsi@ae94000 {
- 					 <&dispcc DISP_CC_MDSS_PCLK0_CLK>,
- 					 <&dispcc DISP_CC_MDSS_ESC0_CLK>,
- 					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
--					 <&gcc GCC_DISP_HF_AXI_CLK>;
-+					 <&gcc GCC_DISP_HF_AXI_CLK>,
-+					 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>,
-+					 <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
-+					 <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
-+					 <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
- 				clock-names = "byte",
- 					      "byte_intf",
- 					      "pixel",
- 					      "core",
- 					      "iface",
--					      "bus";
-+					      "bus",
-+					      "dsi_pll_pixel",
-+					      "dsi_pll_byte",
-+					      "byte_src",
-+					      "pixel_src";
- 
--				assigned-clocks = <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
--						  <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
--				assigned-clock-parents = <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
--							 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>;
- 
- 				operating-points-v2 = <&mdss_dsi_opp_table>;
- 
-@@ -5868,18 +5872,22 @@ mdss_dsi1: dsi@ae96000 {
- 					 <&dispcc DISP_CC_MDSS_PCLK1_CLK>,
- 					 <&dispcc DISP_CC_MDSS_ESC1_CLK>,
- 					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
--					 <&gcc GCC_DISP_HF_AXI_CLK>;
-+					 <&gcc GCC_DISP_HF_AXI_CLK>,
-+					 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>,
-+					 <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
-+					 <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
-+					 <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
- 				clock-names = "byte",
- 					      "byte_intf",
- 					      "pixel",
- 					      "core",
- 					      "iface",
--					      "bus";
-+					      "bus",
-+					      "dsi_pll_pixel",
-+					      "dsi_pll_byte",
-+					      "byte_src",
-+					      "pixel_src";
- 
--				assigned-clocks = <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
--						  <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
--				assigned-clock-parents = <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
--							 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>;
- 
- 				operating-points-v2 = <&mdss_dsi_opp_table>;
- 
++	goto zdet_complete;
++
++zdet_failed:
++	/*
++	 * The impedance could not be measured.  Report zero so that the
++	 * callers treat it as "not measured" instead of a valid, very low
++	 * impedance, and leave the plug type as it was.
++	 */
++	dev_dbg(component->dev, "impedance measurement failed, plug type unchanged\n");
++	*zl = 0;
++	*zr = 0;
++
++zdet_complete:
+ 	/* Enable surge protection again after impedance detection */
+ 	regmap_update_bits(wcd938x->regmap,
+ 			   WCD938X_HPH_SURGE_HPHLR_SURGE_EN, 0xC0, 0xC0);
+-zdet_complete:
+ 	snd_soc_component_write(component, WCD938X_ANA_MBHC_BTN5, reg0);
+ 	snd_soc_component_write(component, WCD938X_ANA_MBHC_BTN6, reg1);
+ 	snd_soc_component_write(component, WCD938X_ANA_MBHC_BTN7, reg2);
 -- 
 2.56.1
 
