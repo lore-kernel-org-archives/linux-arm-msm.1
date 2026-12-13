@@ -1,101 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=147.32.210.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797157587;
-	b=frQavCdmFVMrtcHC8JHVqfsde6Q3RAND9lHAx9X786r1cWSqHdUxpVD5Dhp6a40D8say
-	 2SP9cXdQ+b073DLSPUwkIj2nzs909YxIRPHudrKBOviuVgnHFA80ngDVYkhMLowyPACGY
-	 cJ2hjbKcCvlZBRrvEyi4Y0ZJUhj6cZ4Pvxf9qkQUqT4Od5OUSOofLrHfm+Zq7JThOsF+9
-	 bg+78M2PkvA+p66cykqHVvtKIbku1e7Ub8VG5mthw+wVWw0GfZy2EhKQjfjTzKzbQxG9T
-	 hP2rLm8iBRML1fes9VTLb2tYOfO2C8Fo+zYuY00HXZVhIh63EoK739F9arG+QvAd4WA==
+	t=1797159313;
+	b=274e3KSo58OyQkoBw2SklVlGHrY6qNLYFWg/nVZfn6d4I84092jofbfkW4LNou4XzVNV
+	 Zv3RpSaAHXvMi/G+JRAlx66CmChHFyP84Yb32Q+qPTPybMzZpKzDbuGZhn12Hldo6ZEtG
+	 y+YkgG2BH41VkA1AyeNwLFlihW4NU4BPgrrt89m1vMPuWeGBS1tA6A857LhXzjF8Mwros
+	 lipikLLPZgiNlJuIhmvjxgfNLXLXZpCw/OMsXboIu8U7m6zvzIVY9BFLlC/pPxkc2kk0s
+	 /DtY1t8Q2qmO/ed/w4XUGeluxAaTWcz5BV/Mn6PYAyuNDYmzi2DSoRUwoHi0oK8R7sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797157587;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=1v75OaES4TSnakss5t6vzbSspDIu1n1YPLjw53SkunA=;
-	b=emLJyRYLDkKALKiB6ie3pkwdy0TBdNLkoYRPeiLQgs/2KKahtK2uy75P33npbyxH91x+
-	 MQtBA5eEI10ofSMgomgrC6QS/h4GL04G9zrP3oHkQZwo809DC7Wk35pTPsjVStgcSo8in
-	 hRyafl9efeE0iwsG13Oc1OTpFHa7IjnU90RNOPHrqKQDlOmK5Uo477CL1N89U8iMnO3b6
-	 0Si1VOs5SPHdJacIObUaQasZ9rgZUfxNK/H5p3hv9ZVFG+dpcU94wugDNTDkpRKjJ2V3+
-	 L/sTzWlOCvLG70sHi+Y/0A7oXh4FFKysvaXVNDRn5f0Hcgr9TBNX5g3cNOT4oKkS6ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797159313;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:From:
+	 Organization:To:Subject:Date:User-Agent:Cc:References:In-Reply-To:
+	 X-KMail-QuotePrefix:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Content-Disposition:Message-Id;
+	bh=YibJmVSvlPRglAQzNRuohtWrC3C1LAgQ0+GLhA/IrtE=;
+	b=G34cDPkBzKD+X+a9StUb7Yff2c7RIPJ2YZDFcI5elnFesOa80Fpn4xc65YW/722nrNnr
+	 6D7/bfZuQBQdSvWGI7sdH4GeF4SAdfftkX1YswLT58XnBNWJLT0JbYC63whDgZWH58aMi
+	 jJZhMi6/8KUVFhk4T5fEFZBIBnk+EFSy8xJpdEFHw2YVEqFqjxeFvYMyrNw6pgxs73qu1
+	 fpYL/W604hkseg98V25t+KFVgB7ouIsRWtW+Dk7uHYV/lvJ//OeHLQe20bq/zcEhpd2CK
+	 Bi9CW8m0AXVPOYclHqm8i+D5QGgRYcKkmhAalSqK5NVcekRINg6Qn7k9qlb0buPJIng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=mswin.me;
-	spf=none smtp.mailfrom=mswin.me;
-	dkim=pass header.d=mswin-me.20260707.gappssmtp.com header.i=@mswin-me.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JEPsSrui;
-	arc=none smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=pikron.com;
+	spf=pass smtp.mailfrom=fel.cvut.cz;
+	arc=none smtp.remote-ip=147.32.210.153
+Received: from smtpx.fel.cvut.cz (smtpx.feld.cvut.cz [147.32.210.153])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D82606A327
-	for <linux-arm-msm@vger.kernel.org>; Sun, 13 Dec 2026 10:26:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7D82606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=mswin.me
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mswin.me
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mswin-me.20260707.gappssmtp.com header.i=@mswin-me.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JEPsSrui
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c5198302d38so337060066b.0
-        for <linux-arm-msm@vger.kernel.org>; Sun, 13 Dec 2026 02:26:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mswin-me.20260707.gappssmtp.com; s=20260707; t=1797157585; x=1797762385; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1v75OaES4TSnakss5t6vzbSspDIu1n1YPLjw53SkunA=;
-        b=JEPsSruix6k+can8pPgQCFb/22t8u05nLXluWj0XI2/pfgQmA0GNznTt6O+ZxsmMKs
-         pKCcplsykxc8h6WiSKKpsAmefFiKu19acphUsrrUfO9xHq8dMN1+J2TMvf0I/QZ4aQGD
-         2QLWmUXQ/6xrCgzBVH2/779Qehubu3wD5z6nFNmvbV88dCO8770WlwmctQNlKT3iD6rQ
-         r8WKyHaPGjDugQETPeN91HSzPeOx2VAe4S6XdaX+NIg7rcUTz/Ip0vLxHqDmZbwpOsvU
-         evm+dYna2xoWZ/IYFeRmowwg+FeM/l7ttrKrnFsJn03GRP5uHgd9ucCaSMU7B1V4kew2
-         wIJg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797157585; x=1797762385;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1v75OaES4TSnakss5t6vzbSspDIu1n1YPLjw53SkunA=;
-        b=TPeLBPlkFBj3cD6+1zHkHr9M0TfeDr7mC7zcai5oU26bT9wMxvcw1E4s5Z9TFBUesP
-         Rvn8XXGLqzVOri9DDqmj0UzmomLhS5dG6/9ihp9PfPuCdxQ+CBXosTXLMEjqsvcphyIH
-         4TQOgQCrDbyJbLsja2z2PoS8GO5+eMtHzTm525tQ1/9za38unA3YflYBYQEmRTGhLNwT
-         3pnkEjKXeGrUAGRs53Oejkei6sKE9CdDPXjgVWvH2uhtqrFiPlUwDXtoQW22EuViQANB
-         jGzVfERMwc1W8gfmFhSoecX8Iqd098DKZoIesEio3JO6N8SY6vUhAgYu98pTYG90zmCC
-         t6UA==
-X-Forwarded-Encrypted: i=1; AL+hErH/pXQZhSdzQtH5l2mJ50WjJykYQ8e02QfM4xMhCHiJjMJtkG10WObsYwj0t1bShngSLpr6z5Al2uwEZ6JN@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMfhUup7a0E1hkjm12rhhhK+ru2CxJBQJD6vMvEa8UAIO9GU++
-	RikbJcxoUQMhWgMP0vYwpWIRM0wKMGAeFMdWUdoedOm7iqZu0VUhJoCDZ509dznN/hA=
-X-Gm-Gg: AZFdTZeL8YcMmO3+uVe5m/4BeSiozPYbMIWsgrj9TrCmUK6oQSjqOdN+e/YQppraul8
-	H1sixzovWjMNe5rcn2UaUXCcPnynr+EsfRTREMYVgq3ecAm/2238OrrlgMVM+XGrlGDAJKgLC67
-	fT2xW2IhoXGSFoC7wKKRm2y7w2T9g1jKI7mAJgBIEZQMPxKffj6VVxYAtEHfOAmO3uj2OGfWIB+
-	PF3Dy4KdaSCf5BIs0ftVjBkp5qvR+6FqJe9BvhinQJS/FfC/iiVkTBb3+juTi30VlS+Uorc4iS3
-	S7MWpY2nHwRqKZs6tBqch1e0cD/eXgEl4FWMB8OrVE92iSu9Cm8VhiAz/snSkv5nouply4q+QsW
-	VuOzRVZEgtozVevk/JJsOdRADB1sOe60eSXuvx9GdFa6ZXwRhfELA5n0fMG3YOCaDa13hOrVR4w
-	CCftyrJDb6dAlEhtv0TU8nzjC0kHUaUSncsZYSpEBOuVEw5Wo5Z7FXjZG/tez/GNXOIb2NgJ72u
-	1fGigYsI2wyCcmpDl+sXaTbqtJnkOkFPr74z+s69iOcxEagXOyLD0/KUPazVcChyXGHB5Gu2EjF
-	TNKxiIF8XG7Hgb4W7HFNdTUf
-X-Received: by 2002:a17:907:3d90:b0:c55:8df1:402d with SMTP id a640c23a62f3a-c55edd661a2mr238508966b.35.1797157585124;
-        Sun, 13 Dec 2026 02:26:25 -0800 (PST)
-Received: from zephyr.int.serkovo.ru ([169.40.129.30])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5601817e57sm51981866b.83.2026.12.13.02.26.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 02:26:23 -0800 (PST)
-From: Roman Linev <admin@mswin.me>
-To: andersson@kernel.org,
-	konradybcio@kernel.org
-Cc: abelvesa@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	lumag@kernel.org,
-	vkoul@kernel.org,
-	mani@kernel.org,
-	linux-phy@lists.infradead.org,
-	linux-pci@vger.kernel.org
-Subject: [RFC PATCH] arm64: dts: qcom: sc8180x: Use the x1 PHY layout for PCIe0
-Date: Sun, 13 Dec 2026 13:26:20 +0300
-Message-ID: <20261213102620.872440-1-admin@mswin.me>
-X-Mailer: git-send-email 2.56.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F0A0606A31D;
+	Sun, 13 Dec 2026 10:55:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F0A0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pikron.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fel.cvut.cz
+Received: from localhost (unknown [192.168.200.27])
+	by smtpx.fel.cvut.cz (Postfix) with ESMTP id 2B3C73AEC4;
+	Sun, 13 Dec 2026 11:55:02 +0100 (CET)
+X-Virus-Scanned: IMAP STYX AMAVIS
+Received: from smtpx.fel.cvut.cz ([192.168.200.2])
+ by localhost (cerokez-250.feld.cvut.cz [192.168.200.27]) (amavis, port 10060)
+ with ESMTP id fX2O104iDOc8; Sun, 13 Dec 2026 11:55:00 +0100 (CET)
+Received: from baree.pikron.com (static-84-242-78-234.bb.vodafone.cz [84.242.78.234])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pisa)
+	by smtpx.fel.cvut.cz (Postfix) with ESMTPSA id 80D0B3ADE5;
+	Sun, 13 Dec 2026 11:53:59 +0100 (CET)
+From: Pavel Pisa <ppisa@pikron.com>
+Organization: PiKRON Ltd.
+To: Mark Brown <broonie@kernel.org>
+Subject: Re: [PATCH v2] ASoC: codecs: wcd934x: correct wcd934x_slim_set_hw_params mapping
+Date: Sun, 13 Dec 2026 11:53:58 +0100
+User-Agent: KMail/1.9.10
+Cc: linux-sound@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org,
+ Srinivas Kandagatla <srini@kernel.org>,
+ David Heidelberg <david@ixit.cz>,
+ Shen Xiaopeng <doloers@hotmail.com>,
+ Takashi Iwai <tiwai@suse.de>,
+ Lee Jones <lee@kernel.org>
+References: <20261212163340.9419-1-ppisa@pikron.com> <3c4c2077-bcaa-4185-b7dd-9097de1ba2ad@sirena.org.uk>
+In-Reply-To: <3c4c2077-bcaa-4185-b7dd-9097de1ba2ad@sirena.org.uk>
+X-KMail-QuotePrefix: > 
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -105,67 +70,86 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: Text/Plain;
+  charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <202612131153.59022.ppisa@pikron.com>
 
-The SC8180X QMP PCIe configuration selects the two-lane layout with
-PCS at offset 0xa00. On the Huawei MateBook E Go LTE (gaokun2),
-PCIe0 PHY initialization times out with this configuration.
+Hello Mark,
 
-The downstream SA8195P description places the status and power-down
-registers at 0x814 and 0x840 for the PHY at 0x1c06000, but at 0xa14
-and 0xa40 for PCIe1. The first pair matches the v4 x1 layout used by
-qcom,sm8150-qmp-gen3x1-pcie-phy.
+thanks for reply
 
-Select that layout for PCIe0 and describe one lane on the controller.
-Together these changes removed the PHY timeout. With the power
-sequencing module available, the QCA6390 trained at Gen2 x1 and
-ath11k could scan. Leave the other three PCIe instances unchanged.
+On Sunday 13 of December 2026 00:35:45 Mark Brown wrote:
+> On Sat, Dec 12, 2026 at 05:33:40PM +0100, Pavel Pisa wrote:
+> > The code ch->port directly for WCD934X_SLIM_PGD_RX_PORT_MULTI_CHNL_0
+> > indexing, but the logical RX port numbers are shifted
+> > by WCD934X_RX_START offset (16). The unrelated registers
+> > has been accessed by this mistake.
+>
+> This doesn't apply against current code, please check and resend.
 
-The initial comparison used an out-of-tree board DT on v7.4-rc3.
-A follow-up RAM boot used this patch unchanged on linux-qclaptops
-b46f2b89ca3d without the board overrides for lane count or PHY
-compatible. The PCIe0 controller and PHY nodes matched the patched
-Qualcomm tree byte for byte. The live DT showed one lane and the
-SM8150 x1 compatible. The controller reported a Gen2 x1 link, sysfs
-showed 5.0 GT/s at width x1, and a fresh Wi-Fi scan with ath11k
-returned nine results.
+Please specify, which repository and branch is preferred base.
+My usual areas of work are quite different than the sound
+subsystem. I have guessed next repository
 
-An OpenAI coding assistant compared the sources, prepared this patch
-and message, and ran the automated follow-up test.
+git://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound.git
 
-Fixes: d20b6c84f56a ("arm64: dts: qcom: sc8180x: Add PCIe instances")
-Link: https://github.com/yhnu/op7t/blob/611f5f8640441eb3a9da8409017f96d5b84443bb/blu7t/op7-r70/arch/arm64/boot/dts/qcom/sa8195p-pcie.dtsi#L175-L183
-Signed-off-by: Roman Linev <admin@mswin.me>
----
-Commit 1db6b0a4246c ("phy: qcom-qmp-pcie: sc8180x PCIe PHY has 2 lanes")
-says all four PHYs have two lanes. The negotiated width alone does not
-establish the PHY layout. Do the PCIe0-specific register offsets and
-observed behavior warrant reusing the SM8150 x1 compatible, or does
-this instance need its own binding and tuning? No Gen3 rate was tested.
+and branch "for-next" as good base for 7.5 material preparation
+and discussion. The patch applied well to yesterday
+efcfa2959d6236d42e12f37349d456c92d97c15e as well as to the
+current c9ee4955c4994bb90df561d9d3530574dc8b19e8
 
- arch/arm64/boot/dts/qcom/sc8180x.dtsi | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+If you prefer, I split the patch to the four steps.
+The first would be to correct random registers access
+and to keep include/linux/mfd/wcd934x/registers.h
+unchanged I can use WCD934X_SLIM_PGD_PORT_CFG
+as the base instead of WCD934X_SLIM_PGD_RX_PORT_CFG
+to keep source sane.
 
-diff --git a/arch/arm64/boot/dts/qcom/sc8180x.dtsi b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
---- a/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-@@ -1727,7 +1727,7 @@
- 			device_type = "pci";
- 			linux,pci-domain = <0>;
- 			bus-range = <0x00 0xff>;
--			num-lanes = <2>;
-+			num-lanes = <1>;
- 
- 			#address-cells = <3>;
- 			#size-cells = <2>;
-@@ -1806,7 +1806,7 @@
- 		};
- 
- 		pcie0_phy: phy@1c06000 {
--			compatible = "qcom,sc8180x-qmp-pcie-phy";
-+			compatible = "qcom,sm8150-qmp-gen3x1-pcie-phy";
- 			reg = <0 0x01c06000 0 0x1000>;
- 			clocks = <&gcc GCC_PCIE_PHY_AUX_CLK>,
- 				 <&gcc GCC_PCIE_0_CFG_AHB_CLK>,
+Then the change to include/linux/mfd/wcd934x/registers.h
+can be sent. When accepted then the followup update
+to adapt to this change with
+use of WCD934X_SLIM_PGD_RX_PORT_MULTI_CHNL_1
 
-base-commit: 90a44fb36062b767370792952417b1bf5ba729dd
+The last is reorganization of the multichannel bits
+setting where I would be really happy to obtain
+information if the channel synchronization bits should
+be set the same in all ports to somehow match together
+or if only bits matching given port related channel(s)
+should be set.
+
+This could be better to review but can be more complication
+to apply to downstream projects because of different speed
+of propagation of related parts to the header file
+and code.
+
+I think that same mess and access of unrelated registers
+happens in sound/soc/codecs/wcd9335.c which is similar
+to wcd934x.c and there is the same question about
+intended use of the synchronization bits
+
+ret = regmap_write(wcd->if_regmap,
+                   WCD9335_SLIM_PGD_RX_PORT_MULTI_CHNL_0(ch->port),
+                   payload)
+
+Best wishes,
+
+                Pavel
+
+                Pavel Pisa
+
+    phone:      +420 603531357
+    e-mail:     pisa@cmp.felk.cvut.cz
+    Department of Control Engineering FEE CVUT
+    Karlovo namesti 13, 121 35, Prague 2
+    university: http://control.fel.cvut.cz/
+    personal:   http://cmp.felk.cvut.cz/~pisa
+    company:    https://pikron.com/ PiKRON s.r.o.
+    Kankovskeho 1235, 182 00 Praha 8, Czech Republic
+    projects:   https://www.openhub.net/accounts/ppisa
+    social:     https://social.kernel.org/ppisa
+    CAN related:http://canbus.pages.fel.cvut.cz/
+    RISC-V education: https://comparch.edu.cvut.cz/
+    Open Technologies Research Education and Exchange Services
+    https://gitlab.fel.cvut.cz/otrees/org/-/wikis/home
