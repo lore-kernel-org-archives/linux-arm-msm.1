@@ -1,99 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797162946;
-	b=tCaHYYCH/m+Z+QQUL2q6THfn075HT9lNCCU4/46Mn5JhfBwcVp20yK42D0VuWtCR27Wx
-	 keshmE5l5qEyx0O+fKccbEmL7Oy74cj2AttYO8tJkWbz56hpYygB1Q0BCBpBLW/0MzBvV
-	 8Z6Kq+9W3bL6nuZ6OyHbugDFAilFWS35uJr8ccqrKvNfxogysdfbMAXKKsdwOj5bCAX7O
-	 QyLMOX1TqvH/wda5VtUys2spIIRvXY5srm16kSFpFruqnFf297wfX7IF65NBsAYZnZvbn
-	 8NvOlFOY3qMVPc78QqfeP/0vUt6r7ccajo9sb+5k7cuVHkiKM7XqOnqsBJWDn7c02iw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797162946;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797165100;
+	b=QdUz6gtjbenkMYUlaT4EUh5FFZKtjFv4JSAZlc9adpGkvviAWT1Mzt0NwEASRxU6y1QV
+	 aj40L724+Ayx7ZTthbloFHrHoETFMaNVN4hQoSBFkdu0wy8upruOJfDfVWFrvg6Leu8q/
+	 XyrJ83rLxSrbOI/VuU2qwTW9QXvag7xZKvLq0aihqBiXNHQpkDV/x5XpA8R8lM8ivWlc0
+	 EwF9R5XDg2937BSdC1FqjiZzc2976DGsxsb0HyOvdWq0Ic0ZMX4kUT6w62MwHwDvWfE4U
+	 n9GOcqxCdRcdfhw65QwTKyqU86Cltq5Dm3gmSyII5t64dDMU9q0dtwsc2zd/PiT+LqA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797165100;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=tB9v+MZG+dhuY2sPUJZJPXinRuYKR3M75g/jr8+3qiA=;
-	b=PLK71VAFDyLm5qZZ/7kWXrY8Via5QuFqOPEYtIh+mp8YSdLPxdzV6PgHJp6r1mbZk4OR
-	 mTbyVVqfguuIUiNNRGdUn7HoAxuTtfFt5s1UUYIuaxvMtyUX+h5MGepufZwtBwkQY8Sli
-	 4f4wS5iYQO3p/0Kmpc05n1tptOnWLzW/93ioWfPBQqcbwmHvlzxj7YQc54zu5pPNoMfNi
-	 EJqN5X1Mokc/qiIq06kRCuv2LnoMf6JViSeAhJA+A2d+tAHAoyAX2VRxK9KnJKoVNHCIZ
-	 CPSjlVj2omLmZGcGAzR66naFsiNGTiSpnbOiUGYGd+qjq56wTGTFV29DKNZ7XTkXcmg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=kI2hISZyAMwffMiqYrT+ccelTRxAHQeqSoGXd77cbfg=;
+	b=GnKbdTaeh8yzhzhYh6OkYBTVgtD9w0TEGvWR5zB+ht+wgjgUOzLJs/Q8x4bAIat6LOAm
+	 oeIjkcjlu6Pqjs1tYq5cpROYREGYpCiX/vic9mQDw7U8cYSomc/L4qVczf3wGQoBiFCC9
+	 0sSOCPa734ycnjGa4Q85DliuXC+kZdgcn8y7coG5elS2vKXZ5ivLYV5OZka+k2v0ui36O
+	 te1SDkG81YuQYwujLq5HwTTmBUCNUkv0cpVgUGKoNwoR5ZbeFD8G1B79bSHRo70rdBUfF
+	 RrmymgbJadf7fMfAKdb5Ywz7ObCrPHhAUesTKWFjfnMbLPMUK+TB3JcB5Q1PnQ0LlKQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W91ZaUki;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.49
-Received: from mail-lf1-f49.google.com (mail-lf1-f49.google.com [209.85.167.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nu+31UWg;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB425606A31D
-	for <linux-arm-msm@vger.kernel.org>; Sun, 13 Dec 2026 11:55:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB425606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE01A606A31D
+	for <linux-arm-msm@vger.kernel.org>; Sun, 13 Dec 2026 12:31:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE01A606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W91ZaUki
-Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c39dfe8f97so1683444e87.0
-        for <linux-arm-msm@vger.kernel.org>; Sun, 13 Dec 2026 03:55:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797162944; cv=none;
-        d=google.com; s=arc-20260327;
-        b=IxJhQo1jCnGLvMTRr/2IUY1p1/QGBDXrJvSpFDkVfZu5M0qNSAaB9MBzLRvYwG+km4
-         uF9sbfqCENLYg0L8CcrF5rgsHg9Tgb9QtcNBMsSbtiWfVpacH6zRKztYjLKODQJ+APH3
-         H9UqDPRpFS9Y/2FKfz9ixMCFDZSrtJanpdnkUcDdotFcU498MZRahyJ+jfK+1+plEVmv
-         6PaBiRnyb/cMjI5E1aXMv1vY7RG7Ee5dis7z90eGfRukpuKbeceONlxJT9S0y9+cY5E0
-         X7MupjrtaYOKGeOTsb6NZSdWY8ZLlKXq8JGfCH5zamIY0n9psUWvTO1FVgmrGVYreTdc
-         5HxQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :mime-version:dkim-signature;
-        bh=tB9v+MZG+dhuY2sPUJZJPXinRuYKR3M75g/jr8+3qiA=;
-        fh=s68wQv4dAawyqAOgiI0gysyGmhc2UBMhCAAQodLj4qA=;
-        b=H7ouR9KYtityT5X8BaKR41oc7gWuULQX+abweHVokztUZcjaMSf+ECgFo36APFMAHm
-         Z59YRtE5bdATrdme+fkIqSDIiWLwDjHuLQOFPxEk4+VjgxUve925B+8XuvytwKjB0smU
-         Dq0v1QqOHP5GP11ouTtVE34ts1ptToqyalU+BhJn0jqdx6QQ7PFX6HRVgbz/ivOF4aQs
-         vX2JAO9002LpVbYVKj9NyKU3Qc283uuTEcYxQ7tRSlqQojpl64/59NOYGv0RNVekvJyb
-         3sO6rErAbdPbgs2vK2+IRA5r/GsZFq8tOVWsXSk0wTnOZrI9DtKozLP3v/tGY3IQFOEY
-         LvYA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nu+31UWg
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-89ecfdbe443so293072b3a.0
+        for <linux-arm-msm@vger.kernel.org>; Sun, 13 Dec 2026 04:31:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797162944; x=1797767744; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tB9v+MZG+dhuY2sPUJZJPXinRuYKR3M75g/jr8+3qiA=;
-        b=W91ZaUkiirXhTb5tNiqC561WiQGlUiAqzf3mgQTBcdEniJAM5wmFjzIiCa0sCFbFG2
-         UbfMRTLAAMcWGv/YF+rx5c2XA7zpI7XVuYUOFPMYIG9W1MCk2V4JqqZQZqVjhPN+m69e
-         jC/kaFFJmSaTjBkZB/PKXe0xBBWZQ6PBiEw0yz3n7AyZ1QPA5WDtVN0mt7+nWIGgghcN
-         H1CfibinDA4gJ0IJj4eksT5VOC1ztuJrLLGgUgC5kNIAaMD55CuyNzIQWvQYcNvM23Ns
-         esDB3CJHUU11/gfz0lFhF0CCD6lU0IZ4zpXTEVBI75GjxiHgaGcvCoJ79dWqlicXsT/S
-         OQFg==
+        d=gmail.com; s=20260707; t=1797165099; x=1797769899; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kI2hISZyAMwffMiqYrT+ccelTRxAHQeqSoGXd77cbfg=;
+        b=nu+31UWgcLGYZONffgbeLU+3pJictiDUYeHbApNUYfN+5DQ12UocWIifoPQZrsFV7a
+         ZHriB6GL7T81STgoFR+NmUeSB750m6/L72EKWRcBE2A3f1bxoCtySb2L3ag0jeFQG8Ky
+         IssCQdyNCelNZmUWUQwk+zJVWeZfKcxOB+5VgtJiJq4ydtaHVFbiyXwo9EpYFDErk9FF
+         nPwnMBG+lJ9XkF6sclL4HYDaapnM010XUoZ3/EHB6Z3rY7dVe9iq8HEUX23odkeNzrue
+         9+o6AifbyVonh5+Te84lQlJ4SLDOKILu9WK1umfXnSHBRUBSlm2Z3vKgGSEwQFHSlKDr
+         rrng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797162944; x=1797767744;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=tB9v+MZG+dhuY2sPUJZJPXinRuYKR3M75g/jr8+3qiA=;
-        b=ttx07B2nfK6nCNxHLb/WPMuYjAWJ+KOc+BciAsp8xdZz4nrvcYgMVSiNAcY1a/+qx+
-         c8wxCSOotCgr2FOt304QJYXzBpfrVjJROzTfUeBOV8+upKwpwVNPy9Y44KcCXqtBmJMp
-         QIQrklm6e2aItIf6fFXB22Oo+PqJV0a9scLFqyLFk/wvbJh4WE/AUNzI3qyjw1QanG9y
-         GzhTxcgvWHJ1ksDUzttIqjCI+d+h/dfMqBBfrqQHO44Ps1oGLDiRsDcLFkxbcvaH5d3+
-         341G3pI8Wy2K+H9n06sHXyhxq3nrH9UrIXBMjXBONVYXtozW94Opz9nJ/a2KAIzmZt1+
-         RL2w==
-X-Forwarded-Encrypted: i=1; AL+hErH6sOK0XLvdrTxMpR23kupSiRediYeO8qL+PvyUXFE+WW5k+CruyI0InqMzq3aAKVwULPV6agAHdER7Hzst@vger.kernel.org
-X-Gm-Message-State: AB4q+uEvPrxc5ZOMlj/E2rhnVuUOZEPomFag3U2Nt0W04q4cTzOF9vyh
-	YKzr9ilW0YYq10zgtADkRcWLJE0JQCQuJ4S9a2jpGMEF0qQh245KtFPJXDj7oPScBEnAYiEDcnn
-	LTmsgMwvg/R/BG8nRxjQ48GN4WHFiniU=
-X-Gm-Gg: AZFdTZc6ZnKI2i28Zm+V/zaKd3e62lQ99lOcQ1BXolC1iBJAhfEM+Xbqd4jHmRsdfAL
-	NYKhevMsGr7CzVTSaYI9BHIneBTXSEsGzL+bmnJ/VC7U2gY1XqwyhUQJNjwa80umc04LGjOW8mj
-	1Lrxk6ruYCtxwGnUwCW3ZdR5JCR8p6etsgTui7BbW62zAPG8c0QLnDcmffp43t/W7bdyylEOhVD
-	MdIeVX35SILyunwySsAcLYiGslIid7/7/pjh7VMcPths6QDF+jxq865u8SFJhLtcu/9QP//WcBi
-	38J/iEMJU+dQ1NbDam8Fuq8AHnDGGimCYH4vjzWCQAJSro+3l59GngQEAp1eQvfXaCPjtFGEfdE
-	EIurNlkfdd1Mx3QAjuU+B3p1jN7gd93gZlvTZme4pruPeZF2nIkqUukGuh84YaVvycA8FD/8=
-X-Received: by 2002:ac2:5691:0:b0:5bf:d6a4:a133 with SMTP id
- 2adb3069b0e04-5c518360480mr771095e87.3.1797162943922; Sun, 13 Dec 2026
- 03:55:43 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797165099; x=1797769899;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kI2hISZyAMwffMiqYrT+ccelTRxAHQeqSoGXd77cbfg=;
+        b=LMkjfdIjpUI246h6QLYdQHW/dMoyYnjQZEkkER4eRPd4kvx5ZDaL0tU1B1Qjmvvj22
+         IFp06Sd1Qk8jOk8zwcqAtqMdR8WamNnQ5EtWDSZ//g0H8I1jvJmRsdxAKnaGPDXMIhcf
+         OLflHSDmwKFYOz/STNN7jyHw3KTLYmnA2RhyW3c5nB3bAwksypCwlGbaBFbDhNAneVxG
+         dv0VcxxPrTCH+XGioxkTGk/FdSXs6FaskuUFyRlqsci/ktMEuTloVIlq7n1guICEtSdy
+         ASAXVJMEEZH/qOJkLIidvSMXY6Zbq76OdIKdESNEU3W0Jun9YGVfVFt6ldxtlM5Pesyx
+         jsog==
+X-Forwarded-Encrypted: i=1; AL+hErGpYxNUaV921i6MHnOXqR2K0nFCN9jcD6wjt3UT7ZX8D6ltkVGlTXQtf8+bRwpm/ADk+us5KA5gc+JAPp6J@vger.kernel.org
+X-Gm-Message-State: AB4q+uE4T8rw5scDQ8hlIZSlv4MpuWLsDn4HSrB3V5s6dhVtUr7BEdEh
+	LaEMy2dVMxz9j73VOW3JkR+jJ8j2L1CSMI7LFSzgC4tSEro1gTSU2u+h
+X-Gm-Gg: AZFdTZfzT+8Z4IuGILPTH45xT0I7+YBDJjxgEGrn4SMqYb/ZABhbnrOrmn1VmHwD9Y/
+	tCpseKFxRTWeEqny0Hyrg9XTDtSfiPe0uCNmaUY5u+ptsv1M3YE9TAdx+gjv29YBTNPqw6Qstyk
+	ZSMIdtVURbndpaw7XUah6epG8bkKzcxYmiKftk5hnNxTxF8OykitmlgUPqHgJwlpCrXZxB+Rrq1
+	YCD6cYkfLALVaidscrjhQNGtdksTxCqZvjN2r9kRa5Y44e3gi3n9+AjvhLBQiPJYoIye5OUE78y
+	vvitnCtvT5SWyAPIQPiGncpLx3di4iOSxRC+ULdyVoseoJ+kYQ5beSwp4Ko7Wq/eB3TZcjcuAw8
+	79Syd6/w6AauGTk0gN0MrvUKFjBnqqNszE6OrAHPcDp+wCC5bchSPUjfOCn4XVBnQeJSwOzw77D
+	deT0YDqIQ/axZTuPgkskcfVrnrnMEOmL258++kzoFkVTh3gJtE/PBDkw+pcQILDNQanGFyC6KrU
+	NW04cRHa9tBOq3Pm0W6kzMr4onlNfuOSK+DEK5PNcGqZJuR2oFWryhCFmbvmOzhpTVTe8aLr7UP
+	Kp+Bo3melijGiI3xw1T5/NzWuSed422u8r8T3p70OgOXhVpdXjmy2x+3oU3esyUJaiE30/KB1ot
+	/XVA=
+X-Received: by 2002:aa7:8203:0:b0:8a0:8282:6462 with SMTP id d2e1a72fcca58-8e93ff81fedmr4174878b3a.3.1797165099176;
+        Sun, 13 Dec 2026 04:31:39 -0800 (PST)
+Received: from DESKTOP-CJ1L666.localdomain ([211.198.99.62])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea4536098esm1385671b3a.43.2026.12.13.04.31.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 04:31:38 -0800 (PST)
+From: Jiwoo Kim <arpe1618@gmail.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>
+Cc: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Anna Maniscalco <anna.maniscalco2000@gmail.com>,
+	Julius Bairaktaris <julius@bairaktaris.de>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v9 0/7] drm/msm: Fix VM_BIND job, queue and entity lifetimes
+Date: Sun, 13 Dec 2026 21:31:23 +0900
+Message-ID: <20261213123131.1149-1-arpe1618@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -103,109 +109,176 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Troels Vognbjerg <hekatombe@gmail.com>
-Date: Sun, 13 Dec 2026 12:55:32 +0100
-X-Gm-Features: Aa3M54rXfoNunFEYU8-86xvHOJ06K7Su-QM8aNob5Tz0gOLjhAJsjEHJyiEec7M
-Message-ID: <CAPMyOuAcfkwkmUfBui8V52ySTkmC_xFxGWpum7D_c=6c_TtMpQ@mail.gmail.com>
-Subject: [BUG] arm64: SMCCC v1.1 register clobbering on Qualcomm Glymur
-To: Mark Rutland <mark.rutland@arm.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	Sudeep Holla <sudeep.holla@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, linux-arm-kernel@lists.infradead.org, 
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi,
+These fix what happens to VM_BIND jobs, queues and entities when the
+file is closed while jobs are still pending, and make the VM unusable
+when a VM_BIND unmap finds part of its range not mapped, e.g. because
+VM_BIND jobs of different queues ran out of order.
 
-While testing a KASAN-enabled kernel on ASUS Zenbook A14 (UX3407NA,
-Qualcomm Glymur, BIOS 316), I encountered an early boot panic in
-arm_smccc_hypervisor_has_uuid().
-As far as I can tell this is caused by Glymur firmware clobbering the
-x4 register during the SMC call.
-Changing arm_smccc_hypervisor_has_uuid to explicitly declare x4=E2=80=93x17
-as potentially clobbered by the SMC call made the kernel bootable again.
-However the system still struggles with odd lockups and spontaneous resets
-that I haven't been able to pin down the reason for.
+Rob applied patches 1 and 5 of v4 to msm-next, so this is based on
+msm-next and carries the rest.
 
-The panic message:
-[    0.000000] KernelAddressSanitizer initialized (generic)
-[    0.000000] psci: probing for conduit method from DT.
-[    0.000000] psci: PSCIv1.1 detected in firmware.
-[    0.000000] psci: Using standard PSCI v0.2 function IDs
-[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
-[    0.000000] psci: SMC Calling Convention v1.1
-[    0.000000] Unable to handle kernel paging request at virtual
-address dfff800000000000
-[    0.000000] KASAN: null-ptr-deref in range
-[0x0000000000000000-0x0000000000000007]
-[    0.000000] Mem abort info:
-[    0.000000]   ESR =3D 0x0000000096000044
-[    0.000000]   EC =3D 0x25: DABT (current EL), IL =3D 32 bits
-[    0.000000]   SET =3D 0, FnV =3D 0
-[    0.000000]   EA =3D 0, S1PTW =3D 0
-[    0.000000]   FSC =3D 0x04: level 0 translation fault
-[    0.000000] Data abort info:
-[    0.000000]   ISV =3D 0, ISS =3D 0x00000044, ISS2 =3D 0x00000000
-[    0.000000]   CM =3D 0, WnR =3D 1, TnD =3D 0, TagAccess =3D 0
-[    0.000000]   GCS =3D 0, Overlay =3D 0, DirtyBit =3D 0
-[    0.000000] [dfff800000000000] address between user and kernel address r=
-anges
-[    0.000000] Internal error: Oops: 0000000096000044 [#1] SMP
-[    0.000000] Modules linked in:
-[    0.000000] CPU: 0 UID: 0 PID: 0 Comm: swapper Not tainted
-7.4.0-rc6-next-20261211-ux3407-kasan-00292-gc06b7be638e4 #43
-PREEMPT(undef)
-[    0.000000] Hardware name: ASUS Zenbook A14 (UX3407NA) (DT)
-[    0.000000] pstate: 604000c9 (nZCv daIF -ALLINT +PAN -UAO -TCO -DIT
--SSBS BTYPE=3D--)
-[    0.000000] pc : arm_smccc_hypervisor_has_uuid+0x164/0x1b0
-[    0.000000] lr : kvm_init_hyp_services+0xbc/0x1a0
-[    0.000000] sp : ffff800088717bd0
-[    0.000000] x29: ffff800088717c40 x28: 000000000000000a x27: 00000000000=
-00018
-[    0.000000] x26: 0000000000000001 x25: ffff80008a0bafe0 x24: 00000000b06=
-ce000
-[    0.000000] x23: 00000000b05cf81c x22: ffff80008a6acc80 x21: ffff80008a6=
-ac000
-[    0.000000] x20: 0000000000010001 x19: 1ffff000110e2f8a x18: 00000000000=
-0000a
-[    0.000000] x17: 0000000000000000 x16: 0000000000000000 x15: 00000000000=
-00000
-[    0.000000] x14: 0000000000000000 x13: 0000000000000000 x12: 00000000000=
-00000
-[    0.000000] x11: 0000000000000000 x10: 0000000000000000 x9 : 00000000000=
-00000
-[    0.000000] x8 : 0000000000000000 x7 : 0000000000000000 x6 : 00000000000=
-00000
-[    0.000000] x5 : 0000000000000000 x4 : 0000000000000000 x3 : 00000000000=
-00000
-[    0.000000] x2 : 0000000000000000 x1 : dfff800000000000 x0 : 00000000000=
-00000
-[    0.000000] Call trace:
-[    0.000000]  arm_smccc_hypervisor_has_uuid+0x164/0x1b0 (P)
-[    0.000000]  kvm_init_hyp_services+0xbc/0x1a0
-[    0.000000]  psci_probe+0x2f4/0x320
-[    0.000000]  psci_0_2_init+0x20/0x38
-[    0.000000]  psci_1_0_init+0x1c/0x68
-[    0.000000]  psci_dt_init+0xd4/0x130
-[    0.000000]  setup_arch+0xf8/0x170
-[    0.000000]  start_kernel+0x9c/0x520
-[    0.000000]  __primary_switched+0x8c/0xa0
-[    0.000000] Code: f2b0c000 52800000 d2d00001 f2fbffe1 (f821689f)
-[    0.000000] ---[ end trace 0000000000000000 ]---
-[    0.000000] Kernel panic - not syncing: Attempted to kill the idle task!
-[    0.000000] ---[ end Kernel panic - not syncing: Attempted to kill
-the idle task! ]---
+Patch 1 handles an unmap error like a failed map, and checks and sets
+vm->unusable under mmu_lock, so that the maps of all the jobs that run
+after the VM was marked unusable are skipped. Patch 2 makes a VM_BIND
+job that the scheduler kills before it runs apply its queued unmaps
+before it drops its references to the unmapped objects, release its BO
+pins, and mark the VM unusable. Patch 3 rejects VM_BIND maps of
+_NO_SHARE objects of other VMs before the VM is changed, and patch 4
+creates the fence fd only once the job is pushed, so that the ioctl no
+longer fails once vm_bind_job_prepare() has succeeded. Patch 5 keeps
+the objects of queued unmaps pinned until their unmaps are applied, as
+the fence of a killed job no longer keeps them busy by then. Patch 6
+has msm_gem_vm_close() destroy the entities of the VM_BIND queues,
+closed or not, before it tears down their scheduler, as the final put
+of a queue can come after that. Patch 7 has a VM_BIND job take a queue
+reference of its own, so that the ioctl can hold its reference until it
+no longer uses the queue.
 
-The relevant KASAN configuration is:
-CONFIG_KASAN=3Dy
-CONFIG_KASAN_GENERIC=3Dy
-CONFIG_KASAN_INLINE=3Dy
-CONFIG_KASAN_STACK=3Dy
-CONFIG_KASAN_VMALLOC=3Dy
-CONFIG_KASAN_EXTRA_INFO=3Dy
+Changes in v9:
+- Patch 3 no longer prints op->handle when it rejects a map, as Sashiko
+  pointed out in its review of v8 [7]: op->obj, which shares a union
+  with it, has overwritten it by then.
+- New patch 4, for the first issue in Sashiko's review of v8 patch 4
+  [8]: when userspace asked for a fence fd, msm_ioctl_vm_bind() created
+  it after vm_bind_job_prepare() and drm_sched_job_arm(), and if that
+  failed, which also happens at the system-wide file limit, it freed
+  the armed job without pushing it or applying its queued updates, and
+  left the VM usable. With the pins of patch 5, the objects of the
+  queued unmaps then stayed pinned for good. The fence fd is now created
+  once the job is pushed.
+- Patch 5 (v8 patch 4): only the commit message changed, for patch 4.
+  The second issue in the same review suggests pinning the BOs of the
+  job and the objects of the unmaps under a single gem_lru_mutex
+  section. That would move the pins that vm_bind_job_pin_objects()
+  takes after vm_bind_job_prepare(), which I would rather leave to a
+  separate cleanup. Patch 5 only takes the lock a second time when an
+  unmap of an object was queued.
+- New patch 7: msm_ioctl_vm_bind() handed its queue reference over to
+  the job, and unlocked queue->lock after pushing it. If userspace
+  closed the queue meanwhile, the free of the job could drop the last
+  reference before that. The job now takes a reference of its own. This
+  is older than this series, but patch 4 and the vm->last_fence update
+  from v4 made that window longer.
+- Patches 1, 2 and 6 (v8 patch 5): unchanged.
 
-Best regards
-Troels Vognbjerg
+Changes in v8:
+- New patch 3, for the first issue in Sashiko's review of v7 patch 3
+  [6]: a VM_BIND map of a _NO_SHARE object of another VM, which another
+  file can open through a flink name, only failed in msm_gem_vma_new(),
+  after the VMAs that it replaces had been removed from the VM and their
+  unmaps queued. With the pins of patch 4, each such failed ioctl left
+  the objects of those unmaps pinned for good. Such maps are now
+  rejected before the VM is changed, so the ioctl only fails after
+  queuing unmaps when a memory allocation fails.
+- Patch 4 (v7 patch 3) no longer takes gem_lru_mutex when the job
+  queued no unmap of an object, the second issue in the same review.
+- Patches 1, 2 and 5 (v7 patch 4): unchanged.
+
+Changes in v7:
+- Patch 2 no longer calls msm_gem_vm_unusable() for a killed job, as
+  Sashiko pointed out in its review of v6 [4]: vm_bind_job_apply_ops()
+  already marks the VM unusable under mmu_lock when given an error, and
+  the extra call took mmu_lock again and, with the VM log enabled,
+  dumped the log once per killed job.
+- Patch 3 pins the objects of the queued unmaps in one go under
+  gem_lru_mutex once vm_bind_job_prepare() has returned, while they are
+  still locked, instead of taking gem_lru_mutex for each queued unmap
+  in vm_op_enqueue(), as Sashiko suggested [5].
+- Patches 1 and 4: unchanged.
+
+Changes in v6:
+- New patch 3, for what Sashiko pointed out in its review of v5 patch
+  3 [3]: between the signalling of a killed job's fence and the free of
+  the job, which applies its unmaps, the shrinker could purge or evict
+  the unmapped objects while their pages were still mapped.
+- Patch 4 (v5 patch 3) reworked after the same review. v5 destroyed the
+  entity when userspace closed the queue, so that
+  DRM_IOCTL_MSM_SUBMITQUEUE_CLOSE waited for the jobs of the queue, in a
+  wait that the freezer cannot interrupt, took queue->lock
+  uninterruptibly while msm_ioctl_vm_bind() can hold it across the
+  prealloc throttle, and cancelled the remaining jobs on a fatal signal
+  while the VM was still in use. Now the VM_BIND queues of a VM are on
+  a list, and msm_gem_vm_close() destroys their entities once it has
+  waited for the VM_BIND jobs. Closing a queue behaves as in msm-next
+  again, and the vm_bind_closed flag is gone.
+- Patches 1 and 2: unchanged.
+
+Changes in v5:
+- Rebased on msm-next, which has v4 patches 1 and 5.
+- Patch 1 (v4 patch 2) reworked as Rob suggested [1]: the tracking of
+  whether the map that an unmap undoes has been applied is gone. An
+  unmap error now marks the VM unusable, and vm->unusable is checked
+  and set under mmu_lock, also in msm_gem_vm_unusable(), which Sashiko
+  pointed out in its review of v4 [2]. The ioctl error path is left as
+  it is in msm-next.
+- Patch 2 (v4 patch 3): rebased on patch 1.
+- Patch 3 (v4 patch 4): unchanged.
+
+Not addressed here, and older than this series:
+- With three queues, an unmap can run while its range still holds the
+  pages of an older mapping whose own unmap is queued on the third
+  queue. For example, with R mapped by V0: J1 on queue 1 unmaps V0 and
+  waits for a fence, J2 on queue 2 then maps V2 at R, and J3 on queue 3
+  unmaps V2. If J3, J2 and J1 run in that order, J3 removes the pages
+  of V0 and J2 maps those of V2, both without error, so the pages of V2
+  stay mapped with no VMA until J1 runs, and nothing keeps them busy
+  after J2 has run: the pin that patch 5 takes for the unmap of V2 is
+  released when J3 runs. v4 caught this by tracking whether a map had
+  been applied. Attaching the job fence to the VMA, as Rob mentioned,
+  would let J3 catch it. I can send that as a follow-up if you want it
+  covered.
+- From Sashiko's review of v4 [2]: when msm_ioctl_vm_bind() fails after
+  queuing an unmap, which with patches 3 and 4 takes a failed memory
+  allocation in vm_bind_job_prepare(), the job is freed without
+  applying it while its VMA is already closed. With patch 5, the object
+  stays pinned along with the
+  reference that the op keeps, so the shrinker no longer frees those
+  pages, but they stay mapped until the VM is destroyed, and the object
+  is leaked. When the ioctl fails after changing job->vm with
+  nothing queued, e.g. when vm_op_enqueue() fails for the first op, the
+  VM stays usable.
+- A signal during the throttle wait in vm_bind_prealloc_count() makes
+  it return before job->prealloc.count is added to
+  prealloc_throttle.in_flight, but freeing the job still subtracts it.
+I can follow up on these separately.
+
+[1] https://lore.kernel.org/r/CACSVV02UtgTT_rySN+pHMF9-U_d2cgD6q-WkUxxGsLJBkwkmNA@mail.gmail.com
+[2] https://lore.kernel.org/r/sashiko-outbox-219981@kernel.org
+[3] https://lore.kernel.org/r/sashiko-outbox-263197@kernel.org
+[4] https://lore.kernel.org/r/sashiko-outbox-263917@kernel.org
+[5] https://lore.kernel.org/r/sashiko-outbox-263948@kernel.org
+[6] https://lore.kernel.org/r/sashiko-outbox-264827@kernel.org
+[7] https://lore.kernel.org/r/sashiko-outbox-265471@kernel.org
+[8] https://lore.kernel.org/r/sashiko-outbox-265481@kernel.org
+
+v8: https://lore.kernel.org/r/20261212101152.1472-1-arpe1618@gmail.com
+v7: https://lore.kernel.org/r/20261212003423.999-1-arpe1618@gmail.com
+v6: https://lore.kernel.org/r/20261211154649.1780-1-arpe1618@gmail.com
+v5: https://lore.kernel.org/r/20261211092939.789-1-arpe1618@gmail.com
+v4: https://lore.kernel.org/r/20261118020716.1698-1-arpe1618@gmail.com
+v3: https://lore.kernel.org/r/20261114141851.134290-1-arpe1618@gmail.com
+v2: https://lore.kernel.org/r/20261114081902.1669-1-arpe1618@gmail.com
+v1: https://lore.kernel.org/r/20261114062541.2001-1-arpe1618@gmail.com
+
+Jiwoo Kim (7):
+  drm/msm: Mark the VM unusable on VM_BIND unmap errors
+  drm/msm: Release the pins and ops of a killed VM_BIND job
+  drm/msm: Reject VM_BIND maps of _NO_SHARE objects of other VMs early
+  drm/msm: Create the VM_BIND fence fd after pushing the job
+  drm/msm: Keep the objects of queued VM_BIND unmaps pinned
+  drm/msm: Destroy the VM_BIND entities before their scheduler
+  drm/msm: Hold the VM_BIND queue until the end of the ioctl
+
+ drivers/gpu/drm/msm/msm_gem.h         |  12 ++
+ drivers/gpu/drm/msm/msm_gem_vma.c     | 275 ++++++++++++++++++++++----
+ drivers/gpu/drm/msm/msm_gpu.h         |   4 +
+ drivers/gpu/drm/msm/msm_submitqueue.c |  58 +++++-
+ 4 files changed, 307 insertions(+), 42 deletions(-)
+
+
+base-commit: b1aa8624ea18f29fee8ce2f343071d7f7563c54f
+-- 
+2.43.0
+
