@@ -1,65 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178511;
-	b=poc7nKXUsVFgnhj6ctphZQ4y0m5gz64dHe98R38Yla19CmC3w/FmrerKpPX+pQldyAGC
-	 NfkEJC2fWG3bRfzcxgoSy7VOFvpHnfKglcfHWiNC5yeQIzD4HVbvyCrZlB+O9W3wUo8f3
-	 b4MK3RjHxhE9W4olcawriH+CiIXLxg3jZzk7ZR78UdPjYF0h0IVDVq9ZaDQWhMbJwt+Qo
-	 tklwxd4/TQ7MbhP67renlV7oNZ+70P0UQJ0UeUzaxSwCrbrmIjR/UeMyf0ncYV+sAflRl
-	 EWRGsUwj127SaluLCGmMA0BvsPSJqlh8KJGU7NHnAUwMIYsKL59Q94i+EhdiGtdY1tg==
+	t=1797178507;
+	b=q2XDd1ZhhhmKra30hOb3dtc8+1Oto7t7IVp/3BjcdYvm0qz+Okgm3ahVMczr9oOXn4q7
+	 gUTSKAqOIcXPDScIYN4BRzq7mFdUG3Mf2hdwlbchWfL5/w1dRukP9ko9aO6t5y/kBROAR
+	 fHQ8b6SFpbW7pcxJYDfMZ0R2gfyTOhWCZMsFExc2VO0Be/Ao1GyZV3+rozB5cqZ+BcL0r
+	 SFDlfnScAgIZV0qVdM/S0CvD7qv27/8emC81CB+aEs6n2Qa78M3U3OpBIV2GjmE2nZhHK
+	 K7hklMGBtFQ0Cxq6/se36EkX4zr1cKDswCwFZSItw32JOU0I5W05MeD8xUlr2pIFizQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178511;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178507;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=z6s1snjTQWgDIqvhMR68+H9JyGU7kCzsPdA02+9jBCk=;
-	b=qZmSr397YZ9J9m9t15nDp9YNsjHFLnpLmNpOG5UUE66L2okoj2CvKg2e/lEKVNSVjPfH
-	 xxp93qCg7i4YtdUuKQpDSJwEHV4qZ0LnH6bZJ2lJtFnoHFh/f6pG9j72oJSIUmP8RWWvL
-	 sTrSLYsmHOklfSaqxFDbgMRXg9ntWZL4FT1mXlq2qZwX0QkyQrn203G/+KYpnfM6CFoLu
-	 uxxX7jpVtGqA8L8cecZ34LolaSyecuKBVwx+qPoKS40udgeEmCk9fu67Q9Tk80R+tcWXE
-	 +nnbWW1lnOGpifsP1QxO4/JrqEGTDjya4mEaeuaBN/xf7Oz2WWkf2KaMdQl1EepVVSg==
+	bh=IA2uZJtFEQQA06lhsYijYhjJu+gVhR2r7o6m6n0S0rM=;
+	b=pYG6xCLjIjUUl60+lUL18vUVGRuCJrkYq7X8TykossCykxCLoZrtB67Io4jPqjghgkDZ
+	 pPU3pLCtm/yzlOhKc235JdTtY3tXfjcwZ5esYwrGMUUmISPqKvZH7+05id1JvNUOsYiQh
+	 75/u74MtdJwPcaZAoyj93nUfGbKxCpQ8xNuiXTN6fGIuWYkzna1VIpP74uf0fbc99Di6U
+	 xrh8uiuPmRk+aRDO/wCOKcQ79NgFpSXYwRu4ef3X/V+UVM7w1H8QLkMg87+NZM3+pVZT7
+	 DuX/G2h7u/AxFw2bHPWW57z0dMJvQUK7sqT7W0719jERQ8HkpaNVmxU9xhSh5XaHIsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LHH+3bbv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWO8eAdG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C81B606A32C;
-	Sun, 13 Dec 2026 16:15:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3047C606A6B6;
+	Sun, 13 Dec 2026 16:15:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LHH+3bbv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BC791F01803;
-	Sun, 13 Dec 2026 16:15:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWO8eAdG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 281841F01801;
+	Sun, 13 Dec 2026 16:15:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178511;
-	bh=z6s1snjTQWgDIqvhMR68+H9JyGU7kCzsPdA02+9jBCk=;
+	s=k20260515; t=1797178507;
+	bh=IA2uZJtFEQQA06lhsYijYhjJu+gVhR2r7o6m6n0S0rM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LHH+3bbvHJVJh5YkSCNLAucJryJG7g/J9Nclq+pGlypTzOAYZB7uh1JXJN1BbGLvy
-	 fLA0Q7AQo8U7zPfgyaixUp8WWf/f2mPOw76NmSiAunL4H7jKI0DuAhzwsqKZ/vLHeC
-	 ySH7ew30gn4jYv33tpczptqMDlnwnzU6eX5gDlRx1/YfmLdSYzPKWGbh5RUXy5JQnB
-	 IqURLMZJC2i6N+0So5E3NyBur7wtidjYsnrukyw1dNZPbwS5c1yHuuF42fHMjZ36/F
-	 MTIDCgmWG145q20M7wxvP0TsyJwRakWXF56OXlyQUDidqxmeVdm2Z+mZ2KAGbaEE2b
-	 JdtJtpTAu8o/g==
+	b=CWO8eAdGxMhICFSssrlrtIx43/aRjmNv0lr8k+PynyhzWZj7TTRlk47NlX1NyMmbF
+	 QTYW+Sevs2YV/0qfn8TMx8BDgxL/YQMmwp4Lrsvr+tLmFDWtew5xJwOP2sCPT0x7cc
+	 zAIaKhLqrPxk8pn939XXl52PmMliO4H/Eg+z93PJjXLxskpiuB8ImgOf2KLQQ9f/sP
+	 sBgpH5y7AB0CwTc8dCi5y306MuokVVaiFU5RzjU5USDbrQPFWE+qpehpitiBpKoCso
+	 8KdyRDIiOIpRiF6rZm99j+7oBEapn2b7nnMIx9YF+aDXansZQww5TEAG5oqpVt++pm
+	 oItcO68/XnuQw==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Demeter Barna <me@fromdisposition.org>
+	Dmitry Baryshkov <lumag@kernel.org>,
+	David Heidelberg <david@ixit.cz>
 Cc: linux-arm-msm@vger.kernel.org,
-	linux-crypto@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v3 0/2] arm64: dts: qcom: sm8350: Add the inline crypto engine
-Date: Sun, 13 Dec 2026 10:14:44 -0600
-Message-ID: <179717849270.1234987.17378773890176170806.b4-ty@b4>
+	phone-devel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: sdm845: DP output must have sound-dai-cells property
+Date: Sun, 13 Dec 2026 10:14:40 -0600
+Message-ID: <179717849291.1234987.5456441215665111921.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261127-b4-sm8350-ice-v3-0-39c5b4f562cd@fromdisposition.org>
-References: <20261127-b4-sm8350-ice-v3-0-39c5b4f562cd@fromdisposition.org>
+In-Reply-To: <20261209-sdm845-sound-dai-cells-v1-1-10b05e531979@ixit.cz>
+References: <20261209-sdm845-sound-dai-cells-v1-1-10b05e531979@ixit.cz>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -73,21 +71,14 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Fri, 27 Nov 2026 15:24:24 +0000, Demeter Barna wrote:
-> SM8350 has an inline crypto engine (ICE v3.2.0) next to its UFS host,
-> but sm8350.dtsi does not describe it, so ufs-qcom runs without inline
-> encryption. Add the compatible to the binding and the node to
-> sm8350.dtsi, as on SM8450.
-> 
-> The TrustZone offers the raw-key SCM calls but not
-> GENERATE/PREPARE/IMPORT_ICE_KEY, so qcom-ice uses raw keys.
-> 
-> [...]
+On Wed, 09 Dec 2026 22:40:53 +0100, David Heidelberg wrote:
+> As documentation says, every DP output (excluding eDP) has audio output,
+> thus must have #sound-dai-cells property
 
 Applied, thanks!
 
-[2/2] arm64: dts: qcom: sm8350: Add the inline crypto engine
-      commit: 2b52f7db610f9c90be897cf259f39121fc94dd69
+[1/1] arm64: dts: qcom: sdm845: DP output must have sound-dai-cells property
+      commit: 403192ec301f16f8b8ce4eacbcc7a7d5b885277d
 
 Best regards,
 -- 
