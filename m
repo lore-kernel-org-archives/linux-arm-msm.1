@@ -1,65 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797182857;
-	b=iZHlvwIL0BKPUYAt+sd2xUJ3zbVzXKEZLLtMPjG/pLdEFm6wEf1PRp8s8ZhQPR1zFgr8
-	 ZuS6M1w7Ug568hC69Iji6zKUFVX+R3CcY5BnxXYe/CQTUSOjsYpyxl58Ma1tJqSwd8g8P
-	 srJbquCXuZerHMfY4rYr5gJb+AVPxEx8SyIP5Rk8Mt/F5HuZMuVcwb2k8vSTS0tgt9IM9
-	 8/vghQqdOBFg37BB0ho9dDi5ZxcLdNfRH9EWzbV8Fbr7hBZUduyKjUPm8jTTuXgiThpeP
-	 yR0DjM8deGbPHmMCMzEL7S1jlqTDYuq0IRvHBbdc2/MpAJQRp4zIdA6mT7nw9GCQpZg==
+	t=1797183605;
+	b=154XRVoxU9N+o9tb2ep9ws2WzWCkiu6X1VIU0IoRdnQ9I13TS05UpKcx0QZqc/qnM+nr
+	 dsF57lQZQDz9o3s3ku30lnt8wrs4CYLuYfbLoLnIhCp6YAWiRVh9VmIqQYIO6X6d+6Ay+
+	 ysR5PfBXBGVf4tFHVe/Bos4SaPG6iRyI5KMWoShMIaPh2WVn4TWtvhapMShehbT938UOP
+	 t3UvmWz0gxc7NvOP4zFbaf/l1LzuyE1O2q+o93eRoUlkjWBy7+b8os71xHcXby8x0RiUZ
+	 17pxVlYnE555x6I2p4fysK4AAR1B48VMCoH6SrVAm6CfGkYvN6rwSWxgoUxvnTmsjiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182857;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=FFYuKeXC91t46QxjIsdVG7Jwp9umGoPOLH4DjCLTxfM=;
-	b=ldtvIQOyhODDCbo4QsNyx/+2OuTQ4CcBAVaUdPY6W5opt1oIjvD8UDOYm+ydxPyZf1Jf
-	 XC7/vd9d0Ga+tQ0qeKgTIQT6RI4YqehfLzVwIftEIoeFV7gQwk93n6cCvp68ZzSWicYCm
-	 0Ms+EXBaqR+fbmuRP5xxYWtwJ0m/PI+B1G6WuBS1EgzRMh0/0adsDf1l5HAK2pukrs2rH
-	 6X4JHAAmA/x/xUlc6dOcMNHrc//8RzTSUF7Tua6IW3MM/T3UK96z1eU89h0XApA6YiqBo
-	 OfDGJgYXFbpvXcdYIJl4Ro/UfI3115eKP4jBVtAKAieM0N0tF2fE56IAroK1Srsy+3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797183605;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=LC/G0P/Oap/RXDJMPPTnNbnj7/h5aea03eBgEHGyX20=;
+	b=o41XHogrkfu/ZlwEOPJ59CfSFcMvdEKu9m2L75G+6Ld+4U5hmjr/jnjN9718Su6UniAy
+	 t35WZDEAd51rZv0s82s++92rJ+hm2BkMCbeOs345yeGrRMp86QkU57+YhiDxcz8fJbJ82
+	 QPGxZcSknC92gT6EvB4h3LW8mDTurYay7lYjpGY/6w7yTVn2I/4KSHUjU1RYqPw+za/+X
+	 FFbrduEFW6ueGLtvTTN3Pp7W1QwZqWzVaul/11DXfmyZ7Z566ZbYbsUQITPPON+G8Y3Lb
+	 eI8JqlIeICaWNr7p4BXVvjCPc2Nz20xCA9caXFOxkcJ7ikfx3xcx1arUvI/ROVOU3Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BInIbQsS;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PMjWYRyP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36A5F606A32E;
-	Sun, 13 Dec 2026 17:27:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36A5F606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9275606A31D;
+	Sun, 13 Dec 2026 17:40:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BInIbQsS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=FF
-	YuKeXC91t46QxjIsdVG7Jwp9umGoPOLH4DjCLTxfM=; b=BInIbQsS2qR/6uhZcT
-	j1gK33mFkpd+Y1Q60nUph/mcv1f6GBoWi7qXwflfTN3E34h76mSmmnImo+UOjCyA
-	SlnTJxBH2Lo2Ebt8Stp2v8rcLJSipbVQF8oMu2/d8pDoEFnQ8b9n8VZvCzQmeDY3
-	wKw834hogsyXeQ6dzSrizaFfU=
-Received: from localhost (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgDXFHl71R5ruzSeKQ--.54225S2;
-	Mon, 14 Dec 2026 01:27:24 +0800 (CST)
-From: Yong Zhang <zy349931@163.com>
-To: andersson@kernel.org,
-	konradybcio@kernel.org
-Cc: abelvesa@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yong Zhang <zy349931@163.com>
-Subject: [PATCH v3] arm64: dts: qcom: sm8550: fix the swr2 port configuration
-Date: Mon, 14 Dec 2026 01:27:22 +0800
-Message-ID: <20261213172722.9618-1-zy349931@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PMjWYRyP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1938F1F00936;
+	Sun, 13 Dec 2026 17:40:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797183605;
+	bh=LC/G0P/Oap/RXDJMPPTnNbnj7/h5aea03eBgEHGyX20=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=PMjWYRyP4nMgtUxdEanVzLIHQNuK9PhEwkO13kWFZxQfzRwE9TiPBZQn8XsYHYRZ8
+	 TQRCQmYgugmdtUim0gGASkgzHsQOsWSauyIZbUZW1PFvm5Jdo7VWorib9AeS1MHo/j
+	 U2aweAHYTMBL696RAbjsIMTiLKDXxOxzwjH8DKav4UPhnP2ExhjExW+i78wyRcSTfM
+	 O7c2PPKjxjDJxeIge9VuwRXTTnlHnTJZ7uu+5+cJ89vrtZHMqOKizA5VfEXXm5U8Zz
+	 CjNnpPV4OL3sKI8NgRXEhwnzgy+5CfJOHgPzFT3AgVXFZ9oRsCw/j2cM6NEvWowyaK
+	 FdSbG1lqWAPAw==
+From: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: mahua-lenovo-thinkpad-t14s-gen7: Describe WiFi/BT M.2 connector
+Date: Sun, 13 Dec 2026 11:39:58 -0600
+Message-ID: <179718359418.1284245.5580166958070244004.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213171731.26596-1-zy349931@163.com>
-References: <20261213171731.26596-1-zy349931@163.com>
+In-Reply-To: <20261211-mahua-t14s-m2-e-connector-v1-1-396cd072727f@oss.qualcomm.com>
+References: <20261211-mahua-t14s-m2-e-connector-v1-1-396cd072727f@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -69,88 +64,31 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgDXFHl71R5ruzSeKQ--.54225S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAr1kXrWDur45tFy5Wr1UGFg_yoW5WrW7p3
-	W7ZrZ7WFn29F15tFyYqFyFgwsxAan0ya98Wrn8WryjkrW5Zw1kKr1ftw1SgF15XFWrW3yI
-	9a1SgrWIqrnruFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piAuciUUUUU=
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6Rz2+2se1XxPQgAA3p
 
-The TX SoundWire controller at 6d30000 has one output port, so adding it
-to the port tables shifts the DAI indexes by one.  The capture links still
-point at <&swr2 0>, which now selects that output port instead of the first
-input port, so they no longer reach the microphone.  Point them at
-<&swr2 1>, matching the port order introduced by the sm8550.dtsi change.
 
-The sm8550.dtsi part of this fix is already in your tree as commit
-0d3ab4b8d41e ("arm64: dts: qcom: sm8550: fix the swr2 port configuration");
-v3 only carries the four board files on top of it, so that it applies
-cleanly.  Feel free to fold it into that commit.
+On Fri, 11 Dec 2026 16:02:52 +0200, Abel Vesa wrote:
+> Like its X1E predecessor, the Lenovo ThinkPad T14s Gen 7 attaches its
+> WiFi/BT through a soldered-down M.2 1620 LGA module, wired to PCIe4 and
+> UART14. There is no M.2 Key E socket on the board: the module is a
+> shielded ~16x20 mm can soldered directly to the mainboard.
+> 
+> Describe it the same way as on the X1E T14s, with a
+> "qcom,pcie-m2-1620-lga-connector" node falling back to
+> "pcie-m2-e-connector", instead of modelling the WCN7850 PMU-internal
+> LDOs as board regulators through the "qcom,wcn7850-pmu" power
+> sequencer. The pcie-m2 power sequencing driver now drives the
+> W_DISABLE1#/W_DISABLE2# lines and instantiates the Bluetooth serdev
+> device based on the PCI ID of the WiFi function.
+> 
+> [...]
 
-The same change is used on the Xiaomi Pad 6S Pro (sm8550) and capture
-works there.
+Applied, thanks!
 
-Signed-off-by: Yong Zhang <zy349931@163.com>
----
- arch/arm64/boot/dts/qcom/qcs8550-ayntec-common.dtsi | 2 +-
- arch/arm64/boot/dts/qcom/sm8550-hdk.dts             | 2 +-
- arch/arm64/boot/dts/qcom/sm8550-mtp.dts             | 2 +-
- arch/arm64/boot/dts/qcom/sm8550-qrd.dts             | 2 +-
- 4 files changed, 4 insertions(+), 4 deletions(-)
+[1/1] arm64: dts: qcom: mahua-lenovo-thinkpad-t14s-gen7: Describe WiFi/BT M.2 connector
+      commit: 48e524c4ed6236617a2cba2c5fabfeaee1aac834
 
-diff --git a/arch/arm64/boot/dts/qcom/qcs8550-ayntec-common.dtsi b/arch/arm64/boot/dts/qcom/qcs8550-ayntec-common.dtsi
-index d567708f1..c48011f25 100644
---- a/arch/arm64/boot/dts/qcom/qcs8550-ayntec-common.dtsi
-+++ b/arch/arm64/boot/dts/qcom/qcs8550-ayntec-common.dtsi
-@@ -241,7 +241,7 @@ wcd-capture-dai-link {
- 			link-name = "WCD Capture";
- 
- 			codec {
--				sound-dai = <&wcd938x 1>, <&swr2 0>, <&lpass_txmacro 0>;
-+				sound-dai = <&wcd938x 1>, <&swr2 1>, <&lpass_txmacro 0>;
- 			};
- 
- 			cpu {
-diff --git a/arch/arm64/boot/dts/qcom/sm8550-hdk.dts b/arch/arm64/boot/dts/qcom/sm8550-hdk.dts
-index e75e3b878..6dca8c59f 100644
---- a/arch/arm64/boot/dts/qcom/sm8550-hdk.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8550-hdk.dts
-@@ -239,7 +239,7 @@ cpu {
- 			};
- 
- 			codec {
--				sound-dai = <&wcd938x 1>, <&swr2 0>, <&lpass_txmacro 0>;
-+				sound-dai = <&wcd938x 1>, <&swr2 1>, <&lpass_txmacro 0>;
- 			};
- 
- 			platform {
-diff --git a/arch/arm64/boot/dts/qcom/sm8550-mtp.dts b/arch/arm64/boot/dts/qcom/sm8550-mtp.dts
-index 7b191c955..269dda830 100644
---- a/arch/arm64/boot/dts/qcom/sm8550-mtp.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8550-mtp.dts
-@@ -146,7 +146,7 @@ cpu {
- 			};
- 
- 			codec {
--				sound-dai = <&wcd938x 1>, <&swr2 0>, <&lpass_txmacro 0>;
-+				sound-dai = <&wcd938x 1>, <&swr2 1>, <&lpass_txmacro 0>;
- 			};
- 
- 			platform {
-diff --git a/arch/arm64/boot/dts/qcom/sm8550-qrd.dts b/arch/arm64/boot/dts/qcom/sm8550-qrd.dts
-index a3ab0bd3f..cfdc8786d 100644
---- a/arch/arm64/boot/dts/qcom/sm8550-qrd.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8550-qrd.dts
-@@ -164,7 +164,7 @@ cpu {
- 			};
- 
- 			codec {
--				sound-dai = <&wcd938x 1>, <&swr2 0>, <&lpass_txmacro 0>;
-+				sound-dai = <&wcd938x 1>, <&swr2 1>, <&lpass_txmacro 0>;
- 			};
- 
- 			platform {
+Best regards,
 -- 
-2.56.1
-
+Bjorn Andersson <andersson@kernel.org>
