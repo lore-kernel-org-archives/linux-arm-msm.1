@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797169676;
-	b=Sb33FGzVTHbF41uVk5v/ylmKKZYXDl6Ir64pRNS5Gc6hkWK9wiVIWb4a5PxYwxCnNeHi
-	 EydT+HkdT4kBY9U72DBdWz9Jzn20sVd+/mJ/yxkdeeopfz+JgRHWUf4LQnAbqFV9QzmWq
-	 57Zj2j8aLagY+4tkCCtGeLhf9qb/zfFXB9B4mhEZQmIM0M9M4pjxc2aeX9fVm/znc3D8O
-	 1ps+q4/HUOJqgMvX6jg6jSQ4UC0TUu9dLlcUNIUpAqnE9Knuy4LZSaXVJspt/cp2B1q3+
-	 8saC+qAwVNp2WXSFXp9oY+uVA/Kip0apmJZxom0GA6rHBTL10J7m+Dzbc9v0pZtuA+g==
+	t=1797169853;
+	b=dE7vfNpq4Aq4xc1Eg3z/PcMLICGlkUYpLk5B2jLkQBvwkYqUa/zRjHbm6b3lHvHp7q7k
+	 4XMg/lpCyQEn73NDjgPRKFIAbmDRVQ6CHe/hbrGA2umLpxTdGC50U1r8J2y6xhUDAI4pP
+	 zavIXfm1ZP6L4Vtp85TbAc4JGgEO2n4x69sP0XKMVspnq75mXIm9OO5oasY+jHv2wk3px
+	 D/dGFOukM8o+udEeFCmGIa8XUVmtqF6CIldkA0tnqoFExjcrg8NnVCcY1MDNSw69alzXL
+	 kBW2XQG8K+C9PQ9dlPf1oCxGs7l9ciqmLBcBjapzcbW2JLJ/FDYjA2w+9ewY5l5Q3Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797169676;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797169853;
 	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 User-Agent:Subject:From:To:Cc:References:Content-Language:Autocrypt:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=rFpgvE6kh+c6ruUSt+xpetb3ydvI84R34mMRmkLx5XE=;
-	b=XwC/4pw5ZqjObPzP4Usb85HwiM3VKk3M9vmtAdoNjw4IItw1MqjPjxHZtOr3arRcnLSQ
-	 ujit/BUgGKKlYEwaZ7vFLOd1U9R7fYsiv32DYcss3/AZSmBYPz+zmeLpi7X5Qt0mZxauk
-	 yDDjU7bqbfI092d0cFaJeoHtDVtpzMzfUg5e3UgcCZpqCRNbNfgPo/AkysSAJfvZNULcY
-	 RETd4DQ99pziC+9Qo1GVhl5ZuFtw5KfO7I/TYyNy2/gTBxkVWLLVAr6wNmFR3EAhSUO1+
-	 /4HF1MhU2rW7AeHtYHq+J9Cta6mM7mwMAij/e4ogpNXJ8bzBY31gcmwX0RnIhAXAIsA==
+	bh=82HUbT4Xy9yLi45vnHHKlzMyCLg2saoNwt67JYubTFc=;
+	b=k5tpSjEkwV7JAMzzlZEAPTInbTulRy8qEB4eRHbyaCmkV5lMJZWRsMik35pS4PW/u/Jp
+	 LQtu3dnRiNB/GB9Y6sgD2WdfRPRKLKs9uLp+7T9xndIrs3aZynWz1yknps+7Zg5GARBmB
+	 LAfKCNer3qcgwVMvMGwVz42Lo1uJFyphHUmMOQwXq7objr2+x4VY4IHmuFVPZj/57JuiW
+	 XonDsDxlV92UMnWt8jO6B69jf8SsLeuQ+CUN8GpVBlhMxUTsFQ0ibbSypZ9uGVHcd4Llc
+	 R3v92GdHVU1D/vZ20v0YSVN3VEulGq6f57ZD2W8wQ2C+1X+1FrzYPIvs27qQV1G9zHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ixit.cz;
 	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=1ySzhX7o;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=hPVjYcGF;
 	arc=none smtp.remote-ip=84.42.129.46
 Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8C46606A31D;
-	Sun, 13 Dec 2026 13:47:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8C46606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20452606A31D;
+	Sun, 13 Dec 2026 13:50:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20452606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=1ySzhX7o
+	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=hPVjYcGF
 Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id E4F1253401EE;
-	Sun, 13 Dec 2026 14:47:47 +0100 (CET)
+	by ixit.cz (Postfix) with ESMTPSA id 1C4B75340321;
+	Sun, 13 Dec 2026 14:50:51 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1797169668;
+	t=1797169851;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=rFpgvE6kh+c6ruUSt+xpetb3ydvI84R34mMRmkLx5XE=;
-	b=1ySzhX7oZDzquRJebjMxc8r1wbl0tfa61CFv8NnN3E5qszWqv53X+smLqkW1wqrGvVEz66
-	o1bBvnlVEwyeiEEln33QT2J5gLK7tLeeRp0IXYcwF2cQyxZjybFPeIcu4yezpOXVSqtuhd
-	P27FDKbINcqIQFAJCy0nEYmT+fHHZ/o=
-Message-ID: <3bb16e58-b636-408f-a546-14613280739d@ixit.cz>
-Date: Sun, 13 Dec 2026 14:47:47 +0100
+	bh=82HUbT4Xy9yLi45vnHHKlzMyCLg2saoNwt67JYubTFc=;
+	b=hPVjYcGFmaUCKQHkMinNmNxjak/SkVkrNzRHzrZq9NP/2j4DGwyYL9N0iEowc9NEwANTVA
+	nuhMJ3tVyNMIEJargKTcru/77MzzPXoCR8HHDjN8KEfPBsjn50UAZb8sB/LtJ3OiZEgRif
+	3yAHRvRXZpa6ym35YYyTMTA4Em3rgAo=
+Message-ID: <d4cb606c-3d28-4316-8f7d-4bab14afe63e@ixit.cz>
+Date: Sun, 13 Dec 2026 14:50:50 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,23 +61,20 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: qcom: camss: Revert to using sg buffers when IOMMU
- is available
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Cc: bod@kernel.org, Hans de Goede <johannes.goede@oss.qualcomm.com>,
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
- Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Allan Siriani <allan@fatecpompeia.edu.br>, linux-media@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, Frank Li <Frank.Li@kernel.org>
-References: <20261213-contig-buf-fix-v1-1-e9897aa25bad@kernel.org>
- <CAFEp6-27aHtC7JGcx7tp3tOGCuYTTs6DwCRxiQgrRS=gKcfEMA@mail.gmail.com>
- <9cc62b68-e3ad-4997-8e60-a166e1529c68@linaro.org>
- <CAFEp6-0q-gQkvNQDJdG1qmDxRnVCbEwfX5GmCMv4_YoHT0LvTQ@mail.gmail.com>
-Content-Language: en-US, cs-CZ
+Subject: Re: [PATCH v4 0/2] power: supply: qcom_smbx: add SMB5 support
 From: David Heidelberg <david@ixit.cz>
+To: robin@snyders.xyz, Casey Connolly <casey.connolly@linaro.org>,
+ Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+ Joel Selvaraj <foss@joelselvaraj.com>
+References: <20260820-submit-qcom-smbx-send-v1-v4-0-818dabb2771e@snyders.xyz>
+ <138d527f-c19b-463a-b405-43fc0ec7c603@ixit.cz>
+Content-Language: en-US, cs-CZ
 Autocrypt: addr=david@ixit.cz; keydata=
  xsFNBF5v1x4BEADS3EddwsNsvVAI1XF8uQKbdYPY/GhjaSLziwVnbwv5BGwqB1tfXoHnccoA
  9kTgKAbiXG/CiZFhD6l4WCIskQDKzyQN3JhCUIxh16Xyw0lECI7iqoW9LmMoN1dNKcUmCO9g
@@ -121,58 +118,177 @@ Autocrypt: addr=david@ixit.cz; keydata=
  zRKcgRumz2Tc1ouHj6qINlzEe3a5ldctIn/dvR1l2Ko7GBTG+VGp9U5NOAEkGpxHG9yg6eeY
  fFYnMme51H/HKiyUlFiE3yd5LSmv8Dhbf+vsI4x6BOOOq4Iyop/Exavj1owGxW0hpdUGcCl1
  ovlwVPO/6l/XLAmSGwdnGqok5eGZQzSst0tj9RC9O0dXO1TZocOsf0tJ8dR2egX4kxM=
-In-Reply-To: <CAFEp6-0q-gQkvNQDJdG1qmDxRnVCbEwfX5GmCMv4_YoHT0LvTQ@mail.gmail.com>
+In-Reply-To: <138d527f-c19b-463a-b405-43fc0ec7c603@ixit.cz>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 13/12/2026 14:40, Loic Poulain wrote:
-[...]>>>
->>> For MMAP buffers iommu_dma_map_sg() happens to produce a
->>> single IOVA range, but nothing enforces it, and for imported DMABUF
->>> there is no contiguity check at all... So a write engine may write in
->>> unassigned memory past the first segment, which I agree is not fatal
->>> for the host in IOMMU case (still a bug from sw perspective).
->>>
->>> So there is a subject here,  rather than switching allocators, we should
->>> keep dma-contig as expected by our hardware, and allow caching.
->>>
->>> My understanding is that we should set q->allow_cache_hints = 1.
->>> This lets userspace request non-coherent (cached) memory at
->>> buf create time with V4L2_MEMORY_FLAG_NON_COHERENT, and
->>> then let it handle the cache maintenance operations.
+On 16/10/2026 19:43, David Heidelberg wrote:
+> On 20/08/2026 12:03, Robin Snyders via B4 Relay wrote:
+>> Add support for the SMB5 charger generation found in PM7250B and
+>> PM8150B to the existing qcom_smbx driver.
 >>
->> The LLM suggested this to me as it likely did to you but the answer
->> "churn userspace to deal with a bug we introduced in upstream" is wrong.
+>> The series extends the binding and selects register layouts, charger
+>> status encodings and electrical limits from per-PMIC match data. Encode
+>> PM7250B as PM8150B-compatible in the binding and let the compatible
+>> fallback select the shared charge-parameter block, including the +0x08
+>> effective input-current status register. Convert the SMB5 0.2 V/A USB
+>> current-sense voltage measurement to microamps while leaving the SMB2
+>> current reading unchanged.
 >>
->> OK reading on a bit I see you don't suggest blocking on that.
+>> SMB5 setup suspends USB input and disables charging before configuration.
+>> The power-supply registration init callback programs battery limits and
+>> completes final input and charging setup before device_add publishes the
+>> properties, so public callbacks cannot observe partially initialized
+>> hardware. Managed rollback restores the charging state before the USB input
+>> state; if charging cannot be restored, USB input remains suspended. Managed
+>> teardown cancels status work before unregistering the power supply.
+>>
+>> Enable periodic hardware AICL with the downstream twelve-second rerun
+>> interval while leaving ADC-based AICL disabled by default. Clear the
+>> unsupported HVDCP modes so firmware state cannot raise VBUS, and do not
+>> override the firmware recharge policy without a binding input. The
+>> dedicated TCPM and VBUS regulator drivers retain ownership of Type-C
+>> power-role and VBUS control.
+>>
+>> On PM8150B, the SMB5 charger and VBUS regulator use the same DCDC
+>> peripheral but do not write the same registers. qcom_smbx only reads
+>> 0x1108 and 0x110b there; qcom_usb_vbus-regulator writes 0x1140, 0x1152
+>> and 0x1153. The qcom_smbx write to 0x1153 belongs only to the SMB2
+>> initialization sequence and is not executed for SMB5. The TCPM port and PD
+>> PHY use the separate 0x15xx and 0x17xx peripherals. Patch 2 names the
+>> USBIN BC1.2 integration register and SMB2-only OTG definitions explicitly
+>> to document this boundary.
+>>
+>> Apply the five-patch qcom_smbx Fixes series before this one. This series is
+>> based on power-supply for-next (99b38cda3f4c). The b4 dependency metadata
+>> records all five prerequisite patch IDs. This ordering preserves the SMB2
+>> watchdog, health, overvoltage and float-voltage fixes across the SMB5
+>> driver refactoring. The prerequisite series is public at:
+>> https://lore.kernel.org/r/20260812-qcom-smbx-fixes-v1-0-eb48246be599@snyders.xyz/
+>>
+>> The v3 implementation was tested on a OnePlus 7T Pro (HD1913) with
+>> PM8150B. Register reads confirmed 4.40 V, 1.50 A and 500 mA limits. A
+>> 180-second guarded charging trace and a subsequent 600-second runtime
+>> trace completed with health Good and the input current below its 500 mA
+>> limit. After a physical USB-C disconnect and reconnect, USB networking and
+>> the charger recovered automatically; a further 60-second trace remained
+>> Good and below the input-current limit. The final kernel log had no SMB5
+>> warning, error, oops or lockdep report.
+>>
+>> The v4 driver was rebuilt and retested on the same device. A 180-second
+>> trace and a 600-second, 121-sample guarded trace completed with the charger
+>> online, health Good and no guard failure. With a powered USB-C dock, the
+>> phone remained the data host and PD power sink; with the dock unpowered, it
+>> remained the data host and enabled the VBUS regulator as the power source.
+>> The USB 2 and USB 3 hubs, storage and RTL8153 interface enumerated in both
+>> connector orientations, and 64 MiB read-only storage reads produced the
+>> same hash in all four dock configurations. Reconnecting the phone directly
+>> to the PC restored the power-sink/device roles, charging, NCM and SSH
+>> without a reboot. Ethernet traffic and visual DisplayPort output were not
+>> tested in this run because no Ethernet carrier or display was available.
+>> The final kernel log had no SMB5, Type-C or VBUS warning, error, oops or
+>> lockdep report.
+>>
+>> The driver builds with LLVM W=1 and passes Sparse. The binding passes
+>> dt_binding_check, and both patches pass checkpatch --strict. A full LLVM
+>> Image, modules and DTBs integration build completed and booted on the test
+>> device.
+>>
+>> Signed-off-by: Robin Snyders <robin@snyders.xyz>
+>> ---
+>> Changes in v4:
+>> - Make the PM8150B charger, VBUS regulator and TCPM register ownership
+>>    explicit, including the shared DCDC peripheral's disjoint accesses.
+>> - Rename the USBIN BC1.2 integration register and SMB2-only OTG definitions
+>>    to prevent them from being mistaken for SMB5 TCPM/VBUS controls.
+>> - Test powered sink/host and unpowered source/host USB-C dock operation in
+>>    both connector orientations, including storage I/O and gadget recovery.
+>> - Link to v3: https://lore.kernel.org/r/20260813-submit-qcom-smbx-send-v1- 
+>> v3-0-27be0091d7c7@snyders.xyz
+>>
+>> Changes in v3:
+>> - Complete SMB5 input and charging setup in the pre-device_add power-supply
+>>    registration init callback instead of gating setters on a driver-specific
+>>    probe flag.
+>> - Register the power supply and initialize managed status work before
+>>    requesting IRQs so handlers cannot observe an unassigned power supply.
+>> - Let PM7250B match the required PM8150B compatible fallback and remove its
+>>    duplicate match-data entry.
+>> - Collect the binding Reviewed-by tag.
+>> - Link to v2: https://lore.kernel.org/r/20260812-submit-qcom-smbx-send-v1- 
+>> v2-0-f504b8f9bfad@snyders.xyz
+>>
+>> Changes in v2:
+>> - Rebase onto power-supply for-next 99b38cda3f4c.
+>> - Encode PM7250B with the required PM8150B compatible fallback.
+>> - Leave SMB5 Type-C power-role and VBUS control to the TCPM and regulator
+>>    drivers.
+>> - Preserve the SMB2 3-second AICL interval and use the SMB5 downstream
+>>    12-second interval; leave ADC-based AICL disabled by default.
+>> - Disable unsupported HVDCP negotiation deterministically.
+>> - Do not override the firmware recharge policy without a binding input.
+>> - Model PM7250B with PM8150B electrical limits and the +0x08 AICL ICL
+>>    status register.
+>> - Convert the SMB5 0.2 V/A USB current-sense reading to microamps while
+>>    leaving the SMB2 current reading unscaled.
+>> - Program battery limits in the pre-device_add registration init callback
+>>    and gate setters until probe completes.
+>> - Order managed teardown so status work is cancelled before the power
+>>    supply is unregistered.
+>> - Restore charging before USB input on probe failure, and leave input
+>>    suspended if charging restoration fails.
+>> - Correct the SMB5 overvoltage register and charger-state decoding.
+>> - Avoid repeated error logs when polling a persistent overvoltage state.
+>> - Use battery-info property presence when selecting charge targets.
+>> - Remove duplicate scaling from the already-prescaled USB voltage reading
+>>    and clarify the binding IIO channel descriptions.
+>> - Update the binding title, Kconfig prompt and module description for both
+>>    charger generations.
+>> - Move the five pre-existing SMB2 fixes to a prerequisite Fixes series.
+>> - Link to v1: https://lore.kernel.org/r/20260811-submit-qcom-smbx-send-v1- 
+>> v1-0-feec6cfa123a@snyders.xyz
+>>
+>> ---
+>> Casey Connolly (2):
+>>        dt-bindings: power: supply: qcom,pmi8998-charger: add SMB5 PMICs
+>>        power: supply: qcom_smbx: add SMB5 support
+>>
+>>   .../power/supply/qcom,pmi8998-charger.yaml         |  17 +-
+>>   drivers/power/supply/Kconfig                       |   8 +-
+>>   drivers/power/supply/qcom_smbx.c                   | 757 ++++++++++++++++-----
+>>   3 files changed, 609 insertions(+), 173 deletions(-)
+>> ---
+>> base-commit: 99b38cda3f4c486cfbc40f3c8ede1703594e9f13
+>> change-id: 20260811-submit-qcom-smbx-send-v1-69acefa61977
+>> prerequisite-patch-id: 3d8a9cf43b5e5eac64a60aeec5e9c90880bcf792
+>> prerequisite-patch-id: de3e3b494f9644596cfa4cafc362ca0b48288c45
+>> prerequisite-patch-id: d5e22a0fe7cd55374f60d7c2cb14ed3df8f94e0b
+>> prerequisite-patch-id: 9eafa41402e97d6a3e5369bec46df4e9db3d2af6
+>> prerequisite-patch-id: 5638b901cd10773fa9485605f84b25a1dd826a84
 > 
-> The performance we had was a side effect of relying on an
-> unchecked assumption (dma-sg buffers being contiguous), and fixing
-> it exposed the cost of coherent buffers. The proper fix is for CAMSS
-> to enable allow_cache_hints and for libcamera to request
-> non-coherent buffers when the CPU touches the frames.
+> Hello Robin,
 > 
-> But I agree that from the user's perspective this is a real regression,
+> the prerequisites got in, since this patch is pretty big other fixes/ 
+> improvements are getting queued, could you please rebase on top of latest linux- 
+> next and send next version please?
+> 
+> Thank you for your work
+> David
+> 
+> P.S. so far your series still applied on sdm845 and no issues.
 
-Hi,
+Are you planing send another version? I currently have still sdm845-next build 
+on top of your change, but in case you would give up on it, I need to send some 
+fixes, which will conflict with your work.
 
-as a user it was very annoying - but not "completely broken" (Snapdragon 845, 
-which is 2018 SoC).
+In case you won't get back to me or send v5 until end-of-the-year, I'll start 
+sending patches in January without the dependency on your patchset.
 
-Since there isn't a line of people reporting, I would vote for the best 
-technical solution with libcamera doing the right thing in userspace, but that's 
-just my few cents here.
-
+Thank you
 David
 
 > 
 >>
->>>   From a userspace perspective this makes sense, it's up to e.g.
->>> libcamera to know when cache maintenance is needed. For instance,
->>> if the CPU never touches the frame (passed straight to an offline
->>> engine or to the display), there is no point invalidating or
->>> cleaning the cache.
->>
->> Right but landing the change in -next as is requires churning libcamera
->> to unbreak things that work for users right now toda
-[...]
+>> Best regards,
+> 
+
