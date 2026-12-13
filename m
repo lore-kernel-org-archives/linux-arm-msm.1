@@ -1,63 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797182258;
-	b=3ZBhP7Cx7ujSa7krPwZH8E2SzLHyeL853j5qRi2HfNY6Sze99yxFwmx9NJgv+CUQt/9M
-	 LT3gxVSTr4cXmV214FcbeLpqGPTEU4tkppaOj+tPm3g8260u7y1WOK73qjFunmZlaiC8q
-	 dmcsDdFWRPzjH8869hxqHwTsyj2bOLwAFaE+dQTdJusgLkPikmnpY1DtTMj07Rt8vctzn
-	 jaw1/8s74C2xrlqJ5HgFLmAGWWnaTlPF/yG7egJjLmbiJUZIZ2Afa6bktPbqQ+m1kwbFn
-	 UydL0/NX85SotdosHNHk0MSD5lmSv1mcr+MgNMzEEtb5qMnkKrewOgknjQSDXZkgzMQ==
+	t=1797182266;
+	b=jqKwZBgGwyjHU8mrVp7kh1aLPHinyEEQEKDBor9GVOBW+CA7B4rBgB0fsvuIuyBtclOn
+	 B1Bq01Efy/6PvK97+WXJaRInnZ502vhY60sMyWxoXmXZL9WiD8GGr1dda6Fd44OckTyyN
+	 bFgdV/+qJHzqbD5Q5bU8xIe/6NEc1gF5C8nZGXxjc0jbguO6j4JD0i7nqxNS6HK0YqxZ9
+	 5WJpdl/2M4nmpyrdULE1OHF4PpYZIqc0ug7nChbw/0wWomPzkzhgP4FsEnvA+UpJaqe3x
+	 n6p08vW4V2UtNAqXqg9DpF69qKJBeB2M+NAbJnLOHQNxIRthM66PIQyRW1PtkBFRG/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182266;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=o+PoLEBS4fUlkF7+KWrvhqkbHlSGQtsMJhykheEu8x0=;
-	b=JeIPfivn9GgZCPBVVtJ7NVvcd0TKz2CxqMyM0bredAwwVy5S2hSjHdtFKSVQJ0lqrbYC
-	 +r1aavJljCl7QXkF1SwxV7TIvI16XwWY86GpwpAMEY04ujVGr5u4D9ZYglLP1Sr/xm7C2
-	 TTYKZOIgm6XJC242QhD+MEsDcLIOJk/nmddwg/88Qizo0RPLh5LSg0Si1XCnlBi4UACCx
-	 SS/6DRoLKXrhXxABxUgKXEaE6rVRNIIJsYCd29O4aNqHO+Kx3YzbDAeSYSdmnvfb3EQjM
-	 wfEe4EXXOCfvcuJH6RSUmyiN3s7ZFDNA0yVHGobTd5NHY45ylkv/VmT3vkuITbREpjA==
+	bh=aAXNPzlVXjG0l11TI9uAy5AHSSt/4H/mFL3Wg8o8Ggc=;
+	b=Vfpgh5b16XtylhsceooPL4RJOWngWX44m+Sp0/giDT7Ggejt7B6bDovzrcC1EBdTLte4
+	 lfahnAKOoebfvjQvDVd/sRJBFi7+xOVef89BfMREDFUAew3+YxqtvfyCfl0chStg+fz1f
+	 agsBRY+UcyyKrKAxX3kn61V3hzR71zt/9qywZhDU11hhVkfUKH9SYPzABqCyEQ5xyH0xs
+	 LA7bwdG9NQaqYnH15iAK1k4Fa02xY0CX+WtyUZTga/OteyHw9N9rzRVq5CFyQs3MQ1Rjh
+	 KqoCTzhvwy1qmfUGS3oSmpwoCJkBe4rtSy0qLv7/iOsFKsfooYnceZvawkAgrao3vGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qOJtYE+G;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hZRl6wwT;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8936606A698
-	for <linux-arm-msm@vger.kernel.org>; Sun, 13 Dec 2026 17:17:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8936606A698
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70E2A606A6A3;
+	Sun, 13 Dec 2026 17:17:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70E2A606A6A3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qOJtYE+G
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hZRl6wwT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=o+
-	PoLEBS4fUlkF7+KWrvhqkbHlSGQtsMJhykheEu8x0=; b=qOJtYE+Ga5WXmQ4Nwi
-	Qf3LcgEcuWWlUlpKlnEsoGsiZJ5KYDUchefhWTvm/dtBqSz+HeIWwR/LcihUD8/N
-	P+JrvHUJy2FQSg1Ocqi5OLM5QJGiqd1M2dDXD84LUCQpIdM40x/Pgf5mUjVxgIBj
-	yxuRXp5RZdPCtx+xOmTazVpjQ=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=aA
+	XNPzlVXjG0l11TI9uAy5AHSSt/4H/mFL3Wg8o8Ggc=; b=hZRl6wwTq10hEqloMi
+	s2L7iVmu16R2DRS44LLjjbqbDeBEh0Ec+XVXsZLjG6Bki8CEznRykVkcmoThKCiu
+	G/aBiSrIc11l54gECmkl+fjKfyFuhGTSAY6uxie7GJdXVi0+Ot5yaGH7dQKomGEO
+	el5D++pwSv2UugBzUqsAdAX9I=
 Received: from localhost (unknown [])
-	by gzsmtp2 (Coremail) with SMTP id PSgvCgB3Gwvz0h5r_Be_Kw--.12451S2;
-	Mon, 14 Dec 2026 01:16:36 +0800 (CST)
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3NzIX0x5rSeezOA--.41796S2;
+	Mon, 14 Dec 2026 01:17:12 +0800 (CST)
 From: Yong Zhang <zy349931@163.com>
-To: robin.clark@oss.qualcomm.com,
-	lumag@kernel.org
-Cc: abhinav.kumar@linux.dev,
-	jesszhan0024@gmail.com,
-	sean@poorly.run,
-	marijn.suijten@somainline.org,
-	airlied@gmail.com,
-	simona@ffwll.ch,
+To: andersson@kernel.org,
+	sboyd@kernel.org
+Cc: abelvesa@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
 	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
+	linux-clk@vger.kernel.org,
 	Yong Zhang <zy349931@163.com>
-Subject: [PATCH v2] drm/msm/dsi: don't log if the DSI PHY isn't ready
-Date: Mon, 14 Dec 2026 01:16:34 +0800
-Message-ID: <20261213171634.25231-1-zy349931@163.com>
+Subject: [PATCH v2] clk: qcom: dispcc-sm8550: do not park the MDP RCG at probe
+Date: Mon, 14 Dec 2026 01:17:10 +0800
+Message-ID: <20261213171710.26080-1-zy349931@163.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
@@ -69,24 +65,32 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PSgvCgB3Gwvz0h5r_Be_Kw--.12451S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Kr1DGw13AFy3AFyrWrW3KFg_yoW8Ww48pa
-	9rG3WYvrnrAayfZ345Ga18ua4rA347GayxGFWUCa43urs0yr4kXrWSga10gryfJF97CrWa
-	ywnrCayktF18Jw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zMHqcUUUUUU=
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6hRUWWse0vQYIAAA3Y
+X-CM-TRANSID:_____wD3NzIX0x5rSeezOA--.41796S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7WF4xJr43uFW7Wr1UWFy5XFb_yoW8AFyxpF
+	W7t3Z8CFWj93WYgasrZF1rW3yrKrWkCayUGFnxu34qqanxCFy3Gr47Ka1IkFWYvF95J3yS
+	vryqgrWkJFZ5u3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zE_HUDUUUUU=
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6hhdYmse0xgbAAAA3o
 
-dsi_get_phy() reports "phy driver is not ready" with DRM_DEV_ERROR()
-when the DSI PHY has not probed yet.  Deferred probe is a normal part of
-bringing the display stack up, so a board where the PHY probes after the
-DSI host logs an error on every boot.
+disp_cc_sm8550_probe() configures PLL0 with
+clk_lucid_ole_pll_configure(), which leaves it in standby when the PLL
+was not already enabled.  disp_cc_mdss_mdp_clk_src still selects that
+PLL, so the force-enable in clk_rcg2_shared_init() cannot see the RCG
+turn on and logs:
 
-Use dev_err_probe() instead: it stays quiet for -EPROBE_DEFER while
-keeping the deferral reason in /sys/kernel/debug/devices_deferred, like
-msm_hdmi_get_phy() does.
+  disp_cc_mdss_mdp_clk_src: RCG did not turn on
 
+The RCG is enabled later by the display controller and works fine.  Use
+clk_rcg2_shared_no_init_park_ops so registration only caches the current
+configuration instead of parking the clock.
+
+This clock is shared by the sm8550, sm8650 and sar2130p compatibles.  The
+sm8450 driver already uses the same ops for its MDP RCG (commit
+8464e2284fec), where parking at probe caused a display glitch.
+
+Fixes: 01a0a6cc8cfd ("clk: qcom: Park shared RCGs upon registration")
 Tested on the Xiaomi Pad 6S Pro (sm8550): the message is gone and the
-display still works.
+display works.
 
 This change was developed with AI assistance: the analysis, initial patch
 text and the device testing were done with an AI coding assistant, and the
@@ -94,34 +98,22 @@ submitter reviewed the result and takes responsibility for it.
 
 Signed-off-by: Yong Zhang <zy349931@163.com>
 ---
- drivers/gpu/drm/msm/dsi/dsi.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ drivers/clk/qcom/dispcc-sm8550.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/msm/dsi/dsi.c b/drivers/gpu/drm/msm/dsi/dsi.c
-index 090726be5..35c7ba492 100644
---- a/drivers/gpu/drm/msm/dsi/dsi.c
-+++ b/drivers/gpu/drm/msm/dsi/dsi.c
-@@ -44,14 +44,14 @@ static int dsi_get_phy(struct msm_dsi *msm_dsi)
+diff --git a/drivers/clk/qcom/dispcc-sm8550.c b/drivers/clk/qcom/dispcc-sm8550.c
+index 030fc7ef1..cae4643ad 100644
+--- a/drivers/clk/qcom/dispcc-sm8550.c
++++ b/drivers/clk/qcom/dispcc-sm8550.c
+@@ -622,7 +622,7 @@ static struct clk_rcg2 disp_cc_mdss_mdp_clk_src = {
+ 		.parent_data = disp_cc_parent_data_8,
+ 		.num_parents = ARRAY_SIZE(disp_cc_parent_data_8),
+ 		.flags = CLK_SET_RATE_PARENT,
+-		.ops = &clk_rcg2_shared_ops,
++		.ops = &clk_rcg2_shared_no_init_park_ops,
+ 	},
+ };
  
- 	of_node_put(phy_node);
- 
--	if (!phy_pdev) {
--		DRM_DEV_ERROR(&pdev->dev, "%s: phy driver is not ready\n", __func__);
--		return -EPROBE_DEFER;
--	}
-+	if (!phy_pdev)
-+		return dev_err_probe(&pdev->dev, -EPROBE_DEFER,
-+				     "phy driver is not ready\n");
-+
- 	if (!msm_dsi->phy) {
- 		put_device(&phy_pdev->dev);
--		DRM_DEV_ERROR(&pdev->dev, "%s: phy driver is not ready\n", __func__);
--		return -EPROBE_DEFER;
-+		return dev_err_probe(&pdev->dev, -EPROBE_DEFER,
-+				     "phy driver is not ready\n");
- 	}
- 
- 	return 0;
 -- 
 2.56.1
 
