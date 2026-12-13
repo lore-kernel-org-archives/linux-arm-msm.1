@@ -1,109 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797201360;
-	b=gIqYW/j78ftAGvNhX349FotPJrLqs20OdZcxOEm7CR/1v5mA55RYlgP9gqe4cpcZJ3gT
-	 BTcIZDecCiC9qxyL35xNwrEdFqK1bPF5Wc93zPz+pXeiBndTAJr7mMWivXjT3LsS4xk6L
-	 AqVzGiyc0eMqsTbxF1VCGBqyU5Zw95tQlHH50MNEx3wdbr0f9BIZs+ItAQ84Wbg44fC8M
-	 x9QRS/pj0oZXazCCM5f79aqxjxr0hY830dBh7gGVzegtSpPH98m8t3L+xt9Oq3sHlfuAZ
-	 tRjo4UVCfVJX+rJvWo+NE+E8S2QFrK1ROXtiG/o5kiwqJvgsPNzyEysXNDSvR423J1Q==
+	t=1797201468;
+	b=xvsZjixzsoqSH+9PTWHHAExT/PS0VBgLATKKcseNqidaSKN2leWSkxKu0ceQz2dBoeWA
+	 MVjEHzpP1TS7gFFmQCGyC1cnXX3khQF9+bHtTxXF8J5JdI0jNxKx15UoDMkNGtdrqGYSh
+	 oME/UZ8oiln1aMouA7dqcEpNuVb4QpNOdDaFnHhTNQDJ13jl5yEtYprSAtAj1tvh2RfEv
+	 iPb/ir+5xxR3QkhxQQ+gsGyHaWCg5ycU7+4oKjGHo7hYVof2aXDVtgUgbg8LzbanZ1XhS
+	 Bt3zJUAXoEmAkwUOiKiaokrLL7lSCzTp1PUrn23NdQvUGeV/8Kr+WHAa7GY5+cSs86A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797201360;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZdF8sU4dZ/Jf1ZDbLwOckI2jLjvF2lXchgk68+ky+LY=;
-	b=ho/7kzWpXE1s8TGwsTAFbD/1JkKXa9sKVcJfvx8Nf+vzhUZYYBMD88izTbS2LaeMiFdM
-	 Vpka5cn1puwiQS2PiyDpxD7NytW1BfxeydupyQf3i2Gj80nMnDTIhXLTJiIWcqK4X41u3
-	 kIsHygxhb14u/O8ykHEfqRs69xxW1kcid6dNniwB8KdRFE7XL9aR/caCHCDeXDxhSLVpD
-	 9LKJw7BX2rw2guBkwsS49pEzjBaJDUicD1ygCi1Komt8nqRHmqLTf/v/3VZWzSsF4Ne5T
-	 Is6UsxfPW2NwynMCv5gS+62n+t4p4DDqIXlAOwsTGkQvFnd9oKoIGTu9UKhBNLz41ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797201468;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=Hsq/Eqabfua7WKOZjKc1lDuX2znpN/kvygseYa6PjV0=;
+	b=4lgH2MyACixDN3Q0BEQSXAyJZYpcJQbcu81v2Jsd56wgDuGx+sRR23TBwVKn+M9YP0C0
+	 bfM9I/rsXQTiL5ARYG5lRm/H3X8+rzO4hsCib8sEtuHjvy6ESyb6m9TuQLSmfrQr33vUK
+	 +RJsG1uAVO1f0ED4S8yZHp5VtYUsOdJWi5gJRrd/XVuKXukcm9+R5UW7FyUxTZtxl5pz/
+	 kQw5bBwrKLqdHLvMLaE0srEt7iOXHVZs9QdtpLI34EPng5qFfxZTC/yoCnk9pI1Vt4zjZ
+	 anENBtDOovzM+PtIc0RXv/sLUGQxzLG2aiNym4ysjrAO3c3CXWeTPPaO+j0d+/HHutQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l0rciV5c;
-	arc=none smtp.remote-ip=209.85.208.181
-Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com [209.85.208.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qBGBs3MI;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A552606A31D
-	for <linux-arm-msm@vger.kernel.org>; Sun, 13 Dec 2026 22:36:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A552606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B630606A31D;
+	Sun, 13 Dec 2026 22:37:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B630606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l0rciV5c
-Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3b471f641e1so11331621fa.1
-        for <linux-arm-msm@vger.kernel.org>; Sun, 13 Dec 2026 14:36:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797201359; x=1797806159; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZdF8sU4dZ/Jf1ZDbLwOckI2jLjvF2lXchgk68+ky+LY=;
-        b=l0rciV5c9+MLWaH3wGJuFqEEAABuy21v0YmLpjcej+Leu84SVebPLnCPxIpYb1Ngc7
-         JO6ocCg6mgb0GavwU3XOqEPjRf2OIIgP3KaS/TM63c1Hvluk8PxGNWR6FvwOr2IYyrhP
-         tPHIADh0YhO8EzVWLgCW847yUy1/ruFtXZb65PdHnRSfWfJn5n95GSbBu02J8FC2fsfZ
-         MyHGVMJQ528pMg9urSCEBXvN2YTK76/cBZRSHl+NGKIwog6NHm/x+gvHMpvkdl4FYQyl
-         3eUqQ4LYedMyk9xL4um7uqyVuy8l5y9wB94UTPdQVpBMGKaUGoQ87qt5Q9FGZXr2thdQ
-         krJQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797201359; x=1797806159;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZdF8sU4dZ/Jf1ZDbLwOckI2jLjvF2lXchgk68+ky+LY=;
-        b=KioJhkHxeljIlDNacz2bK3pEVvGVzBeUypCuyS10kwsFZoLQJZBpgrWJd4wH3krSnS
-         +QNZkdIvEKkK0WMgYq6uMTA8DEf9XaerFZY3rjZ/YYEDvp7G0WQuzznmE5YMuNkHTQPq
-         1S5MjAsU7e+GMTjK2EjPc+KXzqPJbxsaRQV+Z5Ovf7g2gEeCZWtt5BcS2sHwQb04sXhT
-         kokt0rGiqmq6MDAHNMxvgi32u85WYvTfcBEWtYc0axPZDzp3Vi7QqkeDsypklJniprlF
-         bi8rpTxFplBQfvpTWmt4bAC7DE6u/7E07OqXO1C4+cbWVrn9674cT1/PLmjDJ5JjdzGT
-         z1zg==
-X-Forwarded-Encrypted: i=1; AL+hErElZTHAijXqmR34lWSQGqqm+6RbLRnKkDG0ieAzTms0EkkSO7dkWlVVDjNe+iJcGZRQLORn3Aat2vUkSZKj@vger.kernel.org
-X-Gm-Message-State: AB4q+uE8KfLvGqNi4hYFHg8DjyktXH7eNEXNGUATrUEvtrf3s/lqGo3X
-	GMTQ7bOLA1fTnNCoiC1akW/5KFi3aUBw6xjPQ15/xoON9ANgxNJ0b8Fq
-X-Gm-Gg: AZFdTZdHPffRUjK4UgSp2JmUxL1l88qKU4Ty+6EAtOqYNRL+Jvj1k0O4EUhXAUU3DDO
-	bgM4lkbyMaUia07GY6Z9Uw+I/Ijy7dHoWbkvgjt9fpQZnW4Feo/cD6DnBIsQu+yquDNg8DSBXki
-	C86KCbRWw9Jpob8/GXgnBkWQbavjV75jQQJQsQScerXTfnYCVVzfO1m9x1Xrw1rubXPxEohGRhp
-	rTvFMZAoCdPBUdFzxrdqphW5xC91VNC/pmAqWBlsekVT3Q6JihEcGCX+B54k4WHJY1Z6Lo+TDVF
-	9QMi6hSMBX3lF1ba3rdbzJ65DAhCQnF7tfVppQVg4r0QWiiejM1k0BFQ2MIhhXXF17CSzx48/ON
-	k2HIod46iIZaxsXfSozoq0q42jTYpbshcQnIFodHPBlNNceTxRj4ivXFbhKD7sKVUNb5xBtpxiu
-	pAQIoiiD7kthzmvX7XgiiHdL1LdMDbKJFM6zI1FIJh6WgS4If1JtiB5w5GUYDRdkXsIShYREY2z
-	gJwwZYps6YzL5m1AoP6teC8YB7s1C61ir7psUApCCwAN+syB98ibh9T7a44iBs5JNa2dCWR1ukU
-	VVqlfbdsavFt5JgAI4/M5uEh8X20MbNX7wdk0sZt9Zv/Qpxs/ns1SxMpOSHs+hKCKdhkZU0/0y4
-	l7kwm8NIUvfTP+NRXS/TkXn7cLMWDc+VCbX4hDWI7s/e3/l4+eW4VpyHeORSX/2+oHM8/WfyDqj
-	Qp09mkPHXh114qcF/Dt7aGJ/HGqrYNAvoIPF8u3yHKHTAd1ag0FZIv
-X-Received: by 2002:a05:6512:3e16:b0:5c3:a5e2:e7f3 with SMTP id 2adb3069b0e04-5c51895094fmr1112640e87.36.1797201358435;
-        Sun, 13 Dec 2026 14:35:58 -0800 (PST)
-Received: from kompukter-Systems ([193.25.177.41])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b5bebf9710sm6109971fa.8.2026.12.13.14.35.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 14:35:57 -0800 (PST)
-From: Andrey Derkach <gabin278@gmail.com>
-To: Richard Acayan <mailingradian@gmail.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Amit Kucheria <amitk@kernel.org>,
-	Thara Gopinath <thara.gopinath@gmail.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@linaro.org>,
-	Zhang Rui <rui.zhang@intel.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qBGBs3MI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Hs
+	q/Eqabfua7WKOZjKc1lDuX2znpN/kvygseYa6PjV0=; b=qBGBs3MIpVkTLkm/RY
+	wPbdTxJg7OiIHfH8fCOGp5KU1UVhPDVHVpeFLUGAbFTU07pVL0h8fyc11DFgUXXw
+	6ANuUx/Ef3uN+u7W8qObvl5V5fcuvPkJXBzZ3wBMKnko9ujucxfU8JXbjU+Lgntw
+	Y6jBV6Dn24O2DANtzxGJk4IME=
+Received: from localhost (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3v9X8HR9rE49_Pg--.65338S4;
+	Mon, 14 Dec 2026 06:36:47 +0800 (CST)
+From: Yong Zhang <zy349931@163.com>
+To: robin.clark@oss.qualcomm.com,
+	lumag@kernel.org,
+	andersson@kernel.org,
+	konradybcio@kernel.org,
+	sboyd@kernel.org
+Cc: dmitry.baryshkov@oss.qualcomm.com,
+	abhinav.kumar@linux.dev,
+	jesszhan0024@gmail.com,
+	sean@poorly.run,
+	marijn.suijten@somainline.org,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	abelvesa@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
 	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
 	devicetree@vger.kernel.org,
-	linux-pm@vger.kernel.org
-Subject: Re: [PATCH v5 0/2] SDM670 Basic SoC thermal zones
-Date: Mon, 14 Dec 2026 00:35:53 +0200
-Message-ID: <20261213223553.616046-1-gabin278@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20260330165237.101045-1-mailingradian@gmail.com>
-References: <20260330165237.101045-1-mailingradian@gmail.com>
+	linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yong Zhang <zy349931@163.com>
+Subject: [PATCH v4 2/3] arm64: dts: qcom: reparent the DSI link clocks at runtime
+Date: Mon, 14 Dec 2026 06:36:42 +0800
+Message-ID: <20261213223643.15250-3-zy349931@163.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261213223643.15250-1-zy349931@163.com>
+References: <20261213223643.15250-1-zy349931@163.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -114,37 +85,255 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3v9X8HR9rE49_Pg--.65338S4
+X-Coremail-Antispam: 1Uf129KBjvJXoW3Ary5ArykZFW5ZFWxJF43ZFb_yoW3CF45pF
+	y7Ca1agws2va4Ygry2yrnrJry8X3s7Ka48Jasrury8AayDAFykWrZrKFn2ga4qkr1kZ3y7
+	XFy5JF1xJrWrZ3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zi-eOAUUUUU=
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6QAqL2sfHgDuMAAA3Y
 
-On Mon, Mar 30, 2026 at 12:52:35PM -0400, Richard Acayan wrote:
-> This adds support for the thermal sensor, for thermal-based CPU
-> throttling via LMh, and for thermal zones.
+The DISPCC byte and pixel RCGs are reparented at runtime now, after the
+DSI PHY PLLs have been enabled, because the mux update cannot complete
+while the PLLs are off.  Drop the assigned-clock-parents from the DSI
+nodes of sm8550, sm8650 and sar2130p and pass the PHY PLL clocks and the
+RCG clocks to the DSI host instead.
 
-Tested on a Xiaomi Mi 9 SE (SDM712) with sdm670-mainline 7.3.7. The
-TSENS zones read sensible values and both LMh instances probe.
+The bonded dual-DSI board that pointed the slave's link clocks at the
+master PHY (sm8650-ayaneo-pocket-s2) provides the master PHY PLL clocks
+for its slave host now, which the DSI driver picks up through the
+per-host clocks.
 
-To see LMh at work without heating the phone to 95 C, I lowered the LMh
-thresholds in a test DT to 55/69.5/70 C (arm/low/high) and kept all 8
-CPUs busy for 5 minutes. The gold cluster reached 70 C after about 20 s
-and then stayed at 69-71 C for the whole run; the silver cluster peaked
-at 68 C. With the default thresholds, the same load takes the CPUs from
-47 to 86 C in 3 minutes.
+Tested on the Xiaomi Pad 6S Pro (sm8550): the display and its clocks
+work as before.
 
-One thing the series leaves out: the cpufreq_hw node doesn't take the
-LMh interrupts, the way sdm845.dtsi does with
+Signed-off-by: Yong Zhang <zy349931@163.com>
+---
+ arch/arm64/boot/dts/qcom/sar2130p.dtsi        | 32 ++++++++++++-------
+ arch/arm64/boot/dts/qcom/sm8550.dtsi          | 32 ++++++++++++-------
+ .../boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts | 15 +++++++--
+ arch/arm64/boot/dts/qcom/sm8650.dtsi          | 32 ++++++++++++-------
+ 4 files changed, 73 insertions(+), 38 deletions(-)
 
-	interrupts-extended = <&lmh_cluster0 0>, <&lmh_cluster1 0>;
+diff --git a/arch/arm64/boot/dts/qcom/sar2130p.dtsi b/arch/arm64/boot/dts/qcom/sar2130p.dtsi
+index cc4077005..60f99ae21 100644
+--- a/arch/arm64/boot/dts/qcom/sar2130p.dtsi
++++ b/arch/arm64/boot/dts/qcom/sar2130p.dtsi
+@@ -2228,20 +2228,24 @@ mdss_dsi0: dsi@ae94000 {
+ 					 <&dispcc DISP_CC_MDSS_PCLK0_CLK>,
+ 					 <&dispcc DISP_CC_MDSS_ESC0_CLK>,
+ 					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
+-					 <&gcc GCC_DISP_HF_AXI_CLK>;
++					 <&gcc GCC_DISP_HF_AXI_CLK>,
++					 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>,
++					 <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
++					 <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
++					 <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
+ 				clock-names = "byte",
+ 					      "byte_intf",
+ 					      "pixel",
+ 					      "core",
+ 					      "iface",
+-					      "bus";
++					      "bus",
++					      "dsi_pll_pixel",
++					      "dsi_pll_byte",
++					      "byte_src",
++					      "pixel_src";
+ 
+ 				power-domains = <&rpmhpd RPMHPD_MMCX>;
+ 
+-				assigned-clocks = <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
+-						  <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
+-				assigned-clock-parents = <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
+-							 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>;
+ 
+ 				operating-points-v2 = <&mdss_dsi_opp_table>;
+ 
+@@ -2324,20 +2328,24 @@ mdss_dsi1: dsi@ae96000 {
+ 					 <&dispcc DISP_CC_MDSS_PCLK1_CLK>,
+ 					 <&dispcc DISP_CC_MDSS_ESC1_CLK>,
+ 					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
+-					 <&gcc GCC_DISP_HF_AXI_CLK>;
++					 <&gcc GCC_DISP_HF_AXI_CLK>,
++					 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>,
++					 <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
++					 <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
++					 <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
+ 				clock-names = "byte",
+ 					      "byte_intf",
+ 					      "pixel",
+ 					      "core",
+ 					      "iface",
+-					      "bus";
++					      "bus",
++					      "dsi_pll_pixel",
++					      "dsi_pll_byte",
++					      "byte_src",
++					      "pixel_src";
+ 
+ 				power-domains = <&rpmhpd RPMHPD_MMCX>;
+ 
+-				assigned-clocks = <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
+-						  <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
+-				assigned-clock-parents = <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
+-							 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>;
+ 
+ 				operating-points-v2 = <&mdss_dsi_opp_table>;
+ 
+diff --git a/arch/arm64/boot/dts/qcom/sm8550.dtsi b/arch/arm64/boot/dts/qcom/sm8550.dtsi
+index 03f6d40ed..0b4d3abd6 100644
+--- a/arch/arm64/boot/dts/qcom/sm8550.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm8550.dtsi
+@@ -4294,20 +4294,24 @@ mdss_dsi0: dsi@ae94000 {
+ 					 <&dispcc DISP_CC_MDSS_PCLK0_CLK>,
+ 					 <&dispcc DISP_CC_MDSS_ESC0_CLK>,
+ 					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
+-					 <&gcc GCC_DISP_HF_AXI_CLK>;
++					 <&gcc GCC_DISP_HF_AXI_CLK>,
++					 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>,
++					 <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
++					 <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
++					 <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
+ 				clock-names = "byte",
+ 					      "byte_intf",
+ 					      "pixel",
+ 					      "core",
+ 					      "iface",
+-					      "bus";
++					      "bus",
++					      "dsi_pll_pixel",
++					      "dsi_pll_byte",
++					      "byte_src",
++					      "pixel_src";
+ 
+ 				power-domains = <&rpmhpd RPMHPD_MMCX>;
+ 
+-				assigned-clocks = <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
+-						  <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
+-				assigned-clock-parents = <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
+-							 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>;
+ 
+ 				operating-points-v2 = <&mdss_dsi_opp_table>;
+ 
+@@ -4389,20 +4393,24 @@ mdss_dsi1: dsi@ae96000 {
+ 					 <&dispcc DISP_CC_MDSS_PCLK1_CLK>,
+ 					 <&dispcc DISP_CC_MDSS_ESC1_CLK>,
+ 					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
+-					 <&gcc GCC_DISP_HF_AXI_CLK>;
++					 <&gcc GCC_DISP_HF_AXI_CLK>,
++					 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>,
++					 <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
++					 <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
++					 <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
+ 				clock-names = "byte",
+ 					      "byte_intf",
+ 					      "pixel",
+ 					      "core",
+ 					      "iface",
+-					      "bus";
++					      "bus",
++					      "dsi_pll_pixel",
++					      "dsi_pll_byte",
++					      "byte_src",
++					      "pixel_src";
+ 
+ 				power-domains = <&rpmhpd RPMHPD_MMCX>;
+ 
+-				assigned-clocks = <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
+-						  <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
+-				assigned-clock-parents = <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
+-							 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>;
+ 
+ 				operating-points-v2 = <&mdss_dsi_opp_table>;
+ 
+diff --git a/arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts b/arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts
+index 48fbf0650..cb4de399d 100644
+--- a/arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts
++++ b/arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts
+@@ -1229,8 +1229,19 @@ &mdss_dsi0_phy {
+ &mdss_dsi1 {
+ 	vdda-supply = <&vreg_l3i_1p2>;
+ 
+-	assigned-clock-parents = <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
+-				 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>;
++	/*
++	 * DSI1 is the slave, its link is clocked by the PHY PLLs of DSI0.
++	 */
++	clocks = <&dispcc DISP_CC_MDSS_BYTE1_CLK>,
++		 <&dispcc DISP_CC_MDSS_BYTE1_INTF_CLK>,
++		 <&dispcc DISP_CC_MDSS_PCLK1_CLK>,
++		 <&dispcc DISP_CC_MDSS_ESC1_CLK>,
++		 <&dispcc DISP_CC_MDSS_AHB_CLK>,
++		 <&gcc GCC_DISP_HF_AXI_CLK>,
++		 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>,
++		 <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
++		 <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
++		 <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
+ 
+ 	qcom,dual-dsi-mode;
+ 	qcom,sync-dual-dsi;
+diff --git a/arch/arm64/boot/dts/qcom/sm8650.dtsi b/arch/arm64/boot/dts/qcom/sm8650.dtsi
+index 86fbb0fd6..c3af670d3 100644
+--- a/arch/arm64/boot/dts/qcom/sm8650.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm8650.dtsi
+@@ -5771,18 +5771,22 @@ mdss_dsi0: dsi@ae94000 {
+ 					 <&dispcc DISP_CC_MDSS_PCLK0_CLK>,
+ 					 <&dispcc DISP_CC_MDSS_ESC0_CLK>,
+ 					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
+-					 <&gcc GCC_DISP_HF_AXI_CLK>;
++					 <&gcc GCC_DISP_HF_AXI_CLK>,
++					 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>,
++					 <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
++					 <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
++					 <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
+ 				clock-names = "byte",
+ 					      "byte_intf",
+ 					      "pixel",
+ 					      "core",
+ 					      "iface",
+-					      "bus";
++					      "bus",
++					      "dsi_pll_pixel",
++					      "dsi_pll_byte",
++					      "byte_src",
++					      "pixel_src";
+ 
+-				assigned-clocks = <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
+-						  <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
+-				assigned-clock-parents = <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
+-							 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>;
+ 
+ 				operating-points-v2 = <&mdss_dsi_opp_table>;
+ 
+@@ -5868,18 +5872,22 @@ mdss_dsi1: dsi@ae96000 {
+ 					 <&dispcc DISP_CC_MDSS_PCLK1_CLK>,
+ 					 <&dispcc DISP_CC_MDSS_ESC1_CLK>,
+ 					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
+-					 <&gcc GCC_DISP_HF_AXI_CLK>;
++					 <&gcc GCC_DISP_HF_AXI_CLK>,
++					 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>,
++					 <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
++					 <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
++					 <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
+ 				clock-names = "byte",
+ 					      "byte_intf",
+ 					      "pixel",
+ 					      "core",
+ 					      "iface",
+-					      "bus";
++					      "bus",
++					      "dsi_pll_pixel",
++					      "dsi_pll_byte",
++					      "byte_src",
++					      "pixel_src";
+ 
+-				assigned-clocks = <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
+-						  <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
+-				assigned-clock-parents = <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
+-							 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>;
+ 
+ 				operating-points-v2 = <&mdss_dsi_opp_table>;
+ 
+-- 
+2.56.1
 
-LMh throttles without it as well (the temperature plateau was the same
-in both runs), but Linux doesn't see it: cpuinfo_cur_freq of policy6
-stayed at 2304000 and the LMh interrupt never fired. With the property
-added, dcvsh-irq-0 and dcvsh-irq-6 are registered, the interrupt fires
-when throttling starts, and cpuinfo_cur_freq follows the LMh limit
-(1958400-2016000 on the gold cluster in this test), going back up
-within seconds after the load stops.
-
-A side effect I noticed with the property added: the unthrottled LMh
-vote at 0x704 reads 156, so the driver reports 2995200 kHz, and
-cpufreq_policy_online() logs "Running at unlisted initial frequency:
-2995200 kHz" once for each cluster at boot. Nothing else changed.
-
-Tested-by: Andrey Derkach <gabin278@gmail.com> # Xiaomi Mi 9 SE
