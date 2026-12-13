@@ -1,63 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797199080;
-	b=YCzt/pD5kfyT4GoyH3GszBX+OVGTBDcnZ0vfhL/xJr4zgtzdAcHXN9TqKEwOhN92juic
-	 KWSItgEo3VvzySIp7IT/V4pnZHNTVhqAhVnovdY3b8XCIrQKNv//mPk/vrJHU3Whb71l8
-	 3pxbrZ8hP/W3zGXXxoQb6sRNasqa8rlAE9miaxzoXnLqgMhpXBl0xiaZQu7HQ3LQ+XYyr
-	 Qj/N9ApPypWlK/8J9uTy8io6RV3FhSVApQC4dTruOODw0DHtSAU9PsojlI3q86rqMhddS
-	 Xa4rl0JfJ7sScYqHkDWLL8Ap42acxwyJn2XbJxvcdeQIQRJ1rl+gBoauhrgH4hqcQHA==
+	t=1797199402;
+	b=JpEGK2XpJToPIBmkMLNPwu4yBKSKw3+eVl66TRRDstnYPsV98Lt93uwnGXe1TNmpMRw4
+	 g19S8LtP7lYF47u8e6Cv2F2kfi6E1570+ttUybdZe8pe2NRl548C3/1fRowp0pobD6Kad
+	 pvDF/ssk6t1bUtKrAq0Pggo4eSRi9hV9x44hwHSG2BXn3/yJflROn7xNsfO02iLFh48ee
+	 CkvG8d07Z8i+xLgfP0BLxF4Yy0eGwwHu+4ze4ISiS/65dnkWCAze5CoVPuz+lbhbUOt5H
+	 xbde4zmXvD8pu6Lmc5Vl35bN+fVHTs1eHUwih+PeoxRARh4xqLMt1yiomBJcxElbQEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797199080;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797199402;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=xUvrkTSEladMZpgllogwd/ZzyvVpXzHdP9ta6IghtG0=;
-	b=EWygkM65mBEUCNfbAA9v7t3KM/y5oY9+28xAWbLMwv01mNNIajSyOiGInOAcM4yjYyHJ
-	 A6ywvhyf5gclrILgSREFczH87eXpbD1UuPsXXyJZKnbngcAo1u4nMnkUf8YITZyHsKkVa
-	 EdhyrKeK/e36Oi67z17N3ej02JgKFVMnTce2x4I5yq6xDZW2gzeI0H1xc+U2WDMXNF3u2
-	 zbVspUzRT35+SRM37sS0+VQpAET2DmN8tAtJKDiBBU27U4O2nGv8sTgimQSVIolenM/Cs
-	 1zC9J2sIj0lsVcdLQhNj6KSCqiy7ksrLkuEA/cSpEj/AG16n3LJ7ln59LN3f4uTAgaw==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=EfA/5E7e+t9PjCapxTMntRuIkQIxVUpEOx7Bj4Qf28Q=;
+	b=Pd2a9psZodeh/YI2n6j0MD5gJf5JaDp0imxrqovMWOlf36cvdD/E7uIZKnFOTATvqd8Y
+	 q8bTXmupIoA5xnJqQSEyGHXe2AcqHRvNoRnWAvOcODFL3vHgGc1PkEFAD7GdTa6P4KBkn
+	 XlKlEMLW0ORS1ImqjR/MAgKQoS9qBXoylz0zReDYi9n85+8VG1XodZxCWD7qz8AfqZGUg
+	 4cwJfA1IYj3kLconUHy6OulO9u+74i9hqeDgN6Rc4s+Xkw4aAzC8uDtzxcjpjMaFUgEyh
+	 CZg/pXKyMp0IASrpK1pYjKNlAc8bnYLZkDKlnetqTTnarTCt3jihHCP0uCCuzgJnxzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mPKoAYxN;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aXg7gTJA;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D3CF606A327;
-	Sun, 13 Dec 2026 21:57:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D3CF606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F0A6606A31D;
+	Sun, 13 Dec 2026 22:03:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F0A6606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mPKoAYxN
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aXg7gTJA
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=xU
-	vrkTSEladMZpgllogwd/ZzyvVpXzHdP9ta6IghtG0=; b=mPKoAYxNv59VJGuhvQ
-	R0cPOCLpz94qqo05wOxp/2v6C+gFoulqKR5qi0Yg5RnmlHuCgp7vwtuF/O4Of16E
-	GlBYrhfNx2Gyo/bxvfqI9JWqkVMQ0j5H6jHl2zy7XkehisG6rcIq9td/wh7EMXK1
-	IwxMPRdeKGplP0/nG5NG+bPts=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Ef
+	A/5E7e+t9PjCapxTMntRuIkQIxVUpEOx7Bj4Qf28Q=; b=aXg7gTJAn7XtW+bqJT
+	uezcuigHZd0NX1Wf9HG6djU+MY8YrNZJlq5CCPTQP7F9Bw3pKMVpcJ/5LWqbtpBh
+	jm9DXSxBnWj6pjyt24U191KW0L6oRZNapftqVlhrYvy9p+jMsDnsU+c180aYPbeW
+	lU0fT7ppVGTPzOPEWv3YeVFe4=
 Received: from localhost (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wAnBBDLFB9rej73OQ--.39815S2;
-	Mon, 14 Dec 2026 05:57:32 +0800 (CST)
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgDXndkMFh9rsQK9KQ--.29270S2;
+	Mon, 14 Dec 2026 06:02:52 +0800 (CST)
 From: Yong Zhang <zy349931@163.com>
-To: robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	robin.clark@oss.qualcomm.com,
-	lumag@kernel.org
-Cc: dmitry.baryshkov@oss.qualcomm.com,
+To: broonie@kernel.org,
+	srini@kernel.org
+Cc: lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	Yong Zhang <zy349931@163.com>
-Subject: [PATCH v4] dt-bindings: display/msm: dsi-controller: allow runtime reparenting
-Date: Mon, 14 Dec 2026 05:57:30 +0800
-Message-ID: <20261213215730.31385-1-zy349931@163.com>
+Subject: Re: [PATCH] ASoC: qcom: q6apm/q6prm: publish driver data with release semantics
+Date: Mon, 14 Dec 2026 06:02:51 +0800
+Message-ID: <20261213220251.6642-1-zy349931@163.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <sashiko-outbox-267332@kernel.org>
+References: <sashiko-outbox-267332@kernel.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -68,101 +69,20 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wAnBBDLFB9rej73OQ--.39815S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Kw18tw1xZr4UKFW7uF4rXwb_yoW8Kr1Upa
-	nxJFyrJw4Utr13Z3s5t3WkAw4Skrn5tF12yr17X3y3XanYy3W8Xa4ak3s5Way3JFWIvayf
-	WF13Wr9FgF97ZrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JU1wZwUUUUU=
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6Qza32sfFMzTqQAA32
+X-CM-TRANSID:PCgvCgDXndkMFh9rsQK9KQ--.29270S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjTRtGYpUUUUU
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6Q0rMGsfFg3+vQAA3T
 
-The DSI hosts on sm8550, sm8650 and sar2130p can take the DISPCC byte and
-pixel source clocks plus the PHY PLL clocks, and reparent the source
-clocks once the PHY has been enabled.  Add those clocks as optional
-clocks for these compatibles.
+Hi,
 
-Both forms stay valid: the legacy six-clock form with
-assigned-clock-parents, and the new ten-clock form which does not need
-them.  The clocks property accepts exactly one of the two counts, so a
-partial list is rejected.
+I withdraw this patch.  The APR change installs the callback before probe
+only so that a reply to a command sent from probe is not dropped; such a
+reply can only arrive after the driver has sent the command, and the send
+path orders the driver data publication against it.  The drivers already
+handle a callback that arrives before their data is published, so no
+barrier is needed, and open-coding the release/acquire pair on
+dev->driver_data is not the right interface.
 
-The assigned-clocks description still applies to the legacy form, so it
-is left unchanged.
-
-Signed-off-by: Yong Zhang <zy349931@163.com>
----
- .../display/msm/dsi-controller-main.yaml      | 45 +++++++++++++++++--
- 1 file changed, 42 insertions(+), 3 deletions(-)
-
-diff --git a/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml b/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml
-index e4fd1cbbd..ab39e4c51 100644
---- a/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml
-+++ b/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml
-@@ -347,7 +347,6 @@ allOf:
-               - qcom,milos-dsi-ctrl
-               - qcom,msm8998-dsi-ctrl
-               - qcom,sa8775p-dsi-ctrl
--              - qcom,sar2130p-dsi-ctrl
-               - qcom,sc7180-dsi-ctrl
-               - qcom,sc7280-dsi-ctrl
-               - qcom,sc8180x-dsi-ctrl
-@@ -362,8 +361,6 @@ allOf:
-               - qcom,sm8250-dsi-ctrl
-               - qcom,sm8350-dsi-ctrl
-               - qcom,sm8450-dsi-ctrl
--              - qcom,sm8550-dsi-ctrl
--              - qcom,sm8650-dsi-ctrl
-     then:
-       properties:
-         clocks:
-@@ -381,6 +378,48 @@ allOf:
-         - assigned-clocks
-         - assigned-clock-parents
- 
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - qcom,sar2130p-dsi-ctrl
-+              - qcom,sm8550-dsi-ctrl
-+              - qcom,sm8650-dsi-ctrl
-+    then:
-+      oneOf:
-+        - properties:
-+            clocks:
-+              minItems: 6
-+              maxItems: 6
-+            clock-names:
-+              items:
-+                - const: byte
-+                - const: byte_intf
-+                - const: pixel
-+                - const: core
-+                - const: iface
-+                - const: bus
-+          required:
-+            - assigned-clocks
-+            - assigned-clock-parents
-+        - properties:
-+            clocks:
-+              minItems: 10
-+              maxItems: 10
-+            clock-names:
-+              items:
-+                - const: byte
-+                - const: byte_intf
-+                - const: pixel
-+                - const: core
-+                - const: iface
-+                - const: bus
-+                - const: dsi_pll_pixel
-+                - const: dsi_pll_byte
-+                - const: byte_src
-+                - const: pixel_src
-+
-   - if:
-       properties:
-         compatible:
--- 
-2.56.1
+Yong
 
