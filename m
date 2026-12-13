@@ -1,63 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797170833;
-	b=0cHegKIDMhNtNOzSSunPhI+V+VaMOB3pajF2gAC8xOISe4L2mjrFhztaj0ggzxBsiXwa
-	 EvqnHXxvubGA1EZSa4dtqRrGvm/YCDHypcSfOWX7NAO/Wx2YDejqBjZdsEVFHHrZcAk+i
-	 EVEuSI+2PB7g5XWXLppgSCouIRnyQPsaAOaCItfFpRt6Y5M5cf1CdrDZk3atSoALaEYRl
-	 ewRkT1deKKy/es6j3sspXEpgYLmdsdKu8qxWN7uM7Sjj9aYGeHHBi6jBsv2xlb6QxuZrn
-	 hdplMZ2xwnrnUvpkGYlnKXCqtBUBnrJrUIkFC/kKcC3J7fij2nhG2001KYYC2OZcjUQ==
+	t=1797170831;
+	b=ebUY2FtJIJepeX1jmqBs0XsEjwNlTKD/iCp4tKhpABZMUbv9wUkBC7J8v68+dwln2nYO
+	 oJc0LFLpBQsx1/fDmPoc+wNF6hKKc/hLweZwCXaEUoMUauOWyVe3aITNJ/Kt2XVXII6If
+	 LXwLzpYrxeSMQPNifG3cOaMsr6+TiQLrr1HHws1t+OoyEIhGVux1Z00YQRSYGrvOQ6YW8
+	 VwA+A6ZUUOybZo2itOJ16gWBf5XZ7GXESvuDTrYMi2//H0ev6wbIIzngGv5hDEbbZmbRD
+	 6kTct8Cktl/ccFbaRmRqhbrwQ7fYJAPF+DTIeSBeqzDTHEKosFbi8PRRhsY8A3HHQPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797170833;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797170831;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=mm3vKXmO9KnmIkt1TSsiPcbXkCTFoQZtRNQiGvhpWHw=;
-	b=KdaYQogMIKmW2F0KRzTgwENn3y0xjddDsCSVjSi3R6B4Q6exGi70yqoeLZ6v6xdhjPp4
-	 VuVuQmv12bYNpQ5mBpRC1JTfICpwGNe0xKwZYIq+Vbxn/h30yLFzEuwUFyYnQiXDNLgVO
-	 lZZm9AqwFrD5T20EnGwQOIU2Mtvo+ygAKv+GZz8yZ6DUMNXX70YcZHktwt+7gTdLRKvpw
-	 9x6axepPf6ak26cF1mXmI9EQNPHV2ZyEXN/gtes1WAXsyV3KtOzjjq2LUmK0FHf3NpWRQ
-	 qGVP5yUaPWaEOSQfexlWmMjvF2qi/GaANNjbicZ7TlkN9Xocy42gRuHoz7myj0iyjGA==
+	bh=U2DHaR1Bft2j8YQXS9R5GCdWvjytAEndkCkA0rogmno=;
+	b=SFdq0b4d9+jTDXdWePTZa+gufzpPsz88a+B5PQ+AspGvqFTp3NEcifdPdZXxoYED8nBG
+	 eFjDu7aPYMuOd+WMYtuRnWy8CTjWaIGjzATDv0PnpTeYdcfrvNms0QJEJr9UF6GYXGWOm
+	 OsWifAyq1nvy3UBcJvzGpp5EtOERRqNO3WYkVhpDBTOpOTHPj6l5r/ZwKKMwNEIj/08eL
+	 ckjbLu5Gg6TPGHs9ILkGzoF5jJ/eZkctOhxm30RY0365fisidhh8rSkRAjcuuXc3MZTiO
+	 Gx3gGjGGyatRdXEGRNV4Ls/gQFKj0hCLUmKNcnkjWnRCqtRN/jR1mXI8SfkmUrvpwTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pTFFQ+Ve;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GWFPZ9nG;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A62B606A327
-	for <linux-arm-msm@vger.kernel.org>; Sun, 13 Dec 2026 14:07:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A62B606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 674E6606A31D;
+	Sun, 13 Dec 2026 14:07:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 674E6606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pTFFQ+Ve
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GWFPZ9nG
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=mm
-	3vKXmO9KnmIkt1TSsiPcbXkCTFoQZtRNQiGvhpWHw=; b=pTFFQ+VeSQfqCEUkui
-	eG5Q7ju861RZAcZqgL5mwcvYz+Ax/Xbj7eh6aE1QnKIc5lfz0pT+dSKKxamSQcih
-	1AbQvU5bMaEizTX2+KNjD6eZ9/FTc4BIYycpIgyNKdr48Rpl89a1lVSd7QOmaa/G
-	tnC8rAtzCict2VOPI5NuW71qc=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=U2
+	DHaR1Bft2j8YQXS9R5GCdWvjytAEndkCkA0rogmno=; b=GWFPZ9nGttYlAEcsHh
+	BEjq7KGBC49sz8Y67RL8pFPtBKgi3FRK1t3RVlJKjcQEFjxRJpRIQoSO5YxV4R0b
+	G7iyobjxK0caOAc5rX8/fTzH8mgqYQgFwOt7ULvLsEKo7fnOghV0AkC1V27fRxg8
+	H7fFZ5RhXjG3MUC7py2CqmorE=
 Received: from localhost (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD310xXph5r+yqFPQ--.4809S2;
-	Sun, 13 Dec 2026 22:06:16 +0800 (CST)
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3__GFph5rKr4tPg--.46747S2;
+	Sun, 13 Dec 2026 22:07:02 +0800 (CST)
 From: Yong Zhang <zy349931@163.com>
-To: robin.clark@oss.qualcomm.com,
-	lumag@kernel.org
-Cc: abhinav.kumar@linux.dev,
-	jesszhan0024@gmail.com,
-	sean@poorly.run,
-	marijn.suijten@somainline.org,
-	airlied@gmail.com,
-	simona@ffwll.ch,
+To: andersson@kernel.org,
+	konradybcio@kernel.org
+Cc: abelvesa@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
 	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	Yong Zhang <zy349931@163.com>
-Subject: [PATCH] drm/msm/dsi: keep the pixel clock on while the RCG changes
-Date: Sun, 13 Dec 2026 22:06:14 +0800
-Message-ID: <20261213140614.10280-1-zy349931@163.com>
+Subject: [PATCH] arm64: dts: qcom: sm8550: fix the swr2 port configuration
+Date: Sun, 13 Dec 2026 22:07:00 +0800
+Message-ID: <20261213140700.11366-1-zy349931@163.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
@@ -69,32 +67,22 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD310xXph5r+yqFPQ--.4809S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCrW3ZFyDZw1xKF1DCF43trb_yoWrXr13p3
-	43Krn8tanrAwsFkw43t3WrAr1rtF40qayfJa43G347Awn8J3yvqrs2kw1Yqay5tr97Xa15
-	KayagrnxuFy0yrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pEGYLDUUUUU=
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6hgiJ2sepliAvwAA3D
+X-CM-TRANSID:_____wD3__GFph5rKr4tPg--.46747S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7KrWrWw1rJr1ktrWfWFW3Jrb_yoW5Jryfp3
+	W3Gay7Wr4IkF1YqFs8Xwn5tr409390ka1DuF1ktFyUXw1UXw1jvr10yFn7Ja4DWF47Aa4Y
+	gFZ8ZrW8u3srAaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pR9IDrUUUUU=
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6gYtMmsepoaGGQAA35
 
-The dispcc pixel RCG uses clk_pixel_ops, whose set_rate always writes
-the hardware update bit and waits for it to clear.  That update only
-completes while the RCG is running, but the pixel clock is normally only
-enabled later, in dsi_link_clk_enable():
+The TX SoundWire controller at 6d30000 reports one output port, but the
+DT says zero.  The driver then logs a dout-ports mismatch and configures
+the ports from a table that is off by one.  Set the output port count to
+one and prepend the matching entry to each port property, following the
+sm8650 fix (commit c0bec4b58b8e
+("arm64: dts: qcom: sm8650: fix soundwire ports properties")).
 
-  disp_cc_mdss_pclk0_clk_src: rcg didn't update its configuration.
-
-The timed-out update happens inside dev_pm_opp_set_rate(): changing the
-byte clock rate changes the shared DSI PHY VCO, and clk_change_rate()
-then re-rates the pixel RCG as a side effect, while the pixel clock is
-still off.
-
-Set the pixel output divider to the requested rate and enable the pixel
-clock for the whole dsi_link_clk_set_rate_6g() call.  The link is not
-transmitting yet, and dsi_link_clk_enable() still performs the real
-enable afterwards.
-
-Tested on the Xiaomi Pad 6S Pro (sm8550): the pclk0/pclk1 messages are
-gone, no PLL lock failure occurs, and the display keeps working.
+Tested on the Xiaomi Pad 6S Pro (sm8550): the mismatch message is gone
+and playback and capture still work.
 
 This change was developed with AI assistance: the analysis, initial patch
 text and the device testing were done with an AI coding assistant, and the
@@ -102,89 +90,41 @@ submitter reviewed the result and takes responsibility for it.
 
 Signed-off-by: Yong Zhang <zy349931@163.com>
 ---
- drivers/gpu/drm/msm/dsi/dsi_host.c | 40 ++++++++++++++++++++++++++----
- 1 file changed, 35 insertions(+), 5 deletions(-)
+ arch/arm64/boot/dts/qcom/sm8550.dtsi | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
-index 78f0fd259..996eeb989 100644
---- a/drivers/gpu/drm/msm/dsi/dsi_host.c
-+++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
-@@ -384,14 +384,38 @@ int dsi_link_clk_set_rate_6g(struct msm_dsi_host *msm_host)
- {
- 	unsigned long byte_intf_clk_rate;
- 	long rounded_byte_clk_rate;
-+	struct clk *pclk_src, *pixel_pll = NULL;
-+	bool pixel_enabled = false;
- 	int ret;
+diff --git a/arch/arm64/boot/dts/qcom/sm8550.dtsi b/arch/arm64/boot/dts/qcom/sm8550.dtsi
+index 03f6d40ed..8d3a10de2 100644
+--- a/arch/arm64/boot/dts/qcom/sm8550.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm8550.dtsi
+@@ -3450,16 +3450,17 @@ swr2: soundwire@6d30000 {
+ 			pinctrl-names = "default";
  
-+	/*
-+	 * The pixel RCG uses clk_pixel_ops, which always writes the hardware
-+	 * update bit.  That update only completes while the RCG is running, but
-+	 * the pixel clock is normally only enabled later, in
-+	 * dsi_link_clk_enable().  dev_pm_opp_set_rate() below changes the shared
-+	 * DSI PHY VCO and therefore re-rates the pixel RCG as a side effect, so
-+	 * set the pixel output divider to the requested rate and keep the pixel
-+	 * clock enabled for the whole function.
-+	 */
-+	pclk_src = clk_get_parent(msm_host->pixel_clk);
-+	if (pclk_src)
-+		pixel_pll = clk_get_parent(pclk_src);
-+	if (pixel_pll)
-+		clk_set_rate(pixel_pll, msm_host->pixel_clk_rate);
+ 			qcom,din-ports = <4>;
+-			qcom,dout-ports = <0>;
+-			qcom,ports-sinterval-low =	/bits/ 8 <0x01 0x01 0x03 0x03>;
+-			qcom,ports-offset1 =		/bits/ 8 <0x00 0x00 0x01 0x01>;
+-			qcom,ports-offset2 =		/bits/ 8 <0x00 0x00 0x00 0x00>;
+-			qcom,ports-hstart =		/bits/ 8 <0xff 0xff 0xff 0xff>;
+-			qcom,ports-hstop =		/bits/ 8 <0xff 0xff 0xff 0xff>;
+-			qcom,ports-word-length =	/bits/ 8 <0xff 0xff 0xff 0xff>;
+-			qcom,ports-block-pack-mode =	/bits/ 8 <0xff 0xff 0xff 0xff>;
+-			qcom,ports-block-group-count =	/bits/ 8 <0xff 0xff 0xff 0xff>;
+-			qcom,ports-lane-control =	/bits/ 8 <0x01 0x02 0x00 0x00>;
++			qcom,dout-ports = <1>;
 +
-+	if (!clk_prepare_enable(msm_host->pixel_clk))
-+		pixel_enabled = true;
-+	else
-+		dev_warn(&msm_host->pdev->dev,
-+			 "failed to enable pixel clk for the rate change\n");
-+
- 	rounded_byte_clk_rate = clk_round_rate(msm_host->byte_clk,
- 					       msm_host->byte_clk_rate);
- 	if (rounded_byte_clk_rate < 0) {
- 		pr_err("%s: failed to round byte clock rate, %ld\n",
- 		       __func__, rounded_byte_clk_rate);
--		return rounded_byte_clk_rate;
-+		ret = rounded_byte_clk_rate;
-+		goto out_disable;
- 	}
++			qcom,ports-sinterval-low =	/bits/ 8 <0x00 0x01 0x01 0x03 0x03>;
++			qcom,ports-offset1 =		/bits/ 8 <0x00 0x00 0x00 0x01 0x01>;
++			qcom,ports-offset2 =		/bits/ 8 <0x00 0x00 0x00 0x00 0x00>;
++			qcom,ports-hstart =		/bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
++			qcom,ports-hstop =		/bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
++			qcom,ports-word-length =	/bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
++			qcom,ports-block-pack-mode =	/bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
++			qcom,ports-block-group-count =	/bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
++			qcom,ports-lane-control =	/bits/ 8 <0xff 0x01 0x02 0x00 0x00>;
  
- 	msm_host->byte_clk_rate = rounded_byte_clk_rate;
-@@ -403,13 +427,13 @@ int dsi_link_clk_set_rate_6g(struct msm_dsi_host *msm_host)
- 				  msm_host->byte_clk_rate);
- 	if (ret) {
- 		pr_err("%s: dev_pm_opp_set_rate failed %d\n", __func__, ret);
--		return ret;
-+		goto out_disable;
- 	}
- 
- 	ret = clk_set_rate(msm_host->pixel_clk, msm_host->pixel_clk_rate);
- 	if (ret) {
- 		pr_err("%s: Failed to set rate pixel clk, %d\n", __func__, ret);
--		return ret;
-+		goto out_disable;
- 	}
- 
- 	if (msm_host->byte_intf_clk) {
-@@ -421,11 +445,17 @@ int dsi_link_clk_set_rate_6g(struct msm_dsi_host *msm_host)
- 		if (ret) {
- 			pr_err("%s: Failed to set rate byte intf clk, %d\n",
- 			       __func__, ret);
--			return ret;
-+			goto out_disable;
- 		}
- 	}
- 
--	return 0;
-+	ret = 0;
-+
-+out_disable:
-+	if (pixel_enabled)
-+		clk_disable_unprepare(msm_host->pixel_clk);
-+
-+	return ret;
- }
- 
- int dsi_link_clk_set_rate_6g_v2_9(struct msm_dsi_host *msm_host)
+ 			#address-cells = <2>;
+ 			#size-cells = <0>;
 -- 
 2.56.1
 
