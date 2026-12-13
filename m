@@ -1,76 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.204.71.233
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797186429;
-	b=UWikndwRTtEi4ohaYTfjCwFxeTrgs7vAv7qt5U+u4hPTXF2rKVknQHohSLnQnRG8bfrd
-	 mx1J4L3Tgm4wbQc0Io5BvLKkpsQ656i36omJpHtOx0AbZNcnY5qBtEy0uMKpslPN57VDs
-	 ZrxWYxF+E19yBXQECTO01YRYZsWC8olbR4n9/Eb0Uww1VboJbCgV+WL3q2f++cowcKNRI
-	 W/XkcBT4vWzM77TpFhN8Qk7B89kSoDZUgpncOt3RC1d5/JsyEgAx+HmrxhZr1kZs23cmQ
-	 s11Gq7qckOpVJTbfWyhjY0yVHMRDPhbgOT0BiEbfgv0ubXKobgchZInh+rEP+wjQ6uw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797186429;
-	h=DMARC-Filter:Received:X-SECURESERVER-ACCT:x-originating-ip:
-	 X-CMAE-Analysis:Received:DKIM-Signature:Received-SPF:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=3avEsvgdj5BGFMAKTDkM183KQ8zmpLaZvFtJ8f4hHd8=;
-	b=JH7d4tWyw7b+mjbgwVgp7jO9rUy+Pie6i42w8YLeNjbYo1O551pWspA/uVv+f4Ae1id5
-	 BoHm6jAdtyG9V43c5bMksGE2v7KD0/43qEm+O3bAi/m9idJd9q1RdSSnW0CSDCSGiinPG
-	 Mkl0B+ZN7pjZ3ZYmtxo3EcfbqSY1G9IZnMNRYwVO1O6CRgXMUTKbNsXF5DRit5jhIjG8/
-	 GZEiBeeyl2CDSVmm2uNLPn4Sdi/7DJyt9ha2NmUxBmwIdcqZam3Nb2/iAmvB16t7J1PWp
-	 ZPCUrrnbHcvdB5luh0+Na5Ge1TTkavpzx3xKtfC6yMSDkp7sb1D3B9BB0s8YMktQPDA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mowerk.net;
-	spf=none smtp.mailfrom=mowerk.net;
-	arc=none smtp.remote-ip=92.204.71.233
-Received: from sxb1nlsmtp02-04.prod.sxb1.secureserver.net (sxb1nlsmtp02-04.prod.sxb1.secureserver.net [92.204.71.233])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797187100;
+	b=x8HUldF1NEhu6H0TRcLPMo9oDthOFJseJOrHZBdjsrZ/P3s86prpsIz2qaOQ5SbFQ3CY
+	 FhgXPomnqbFpne1ZkiumPo5xYPsGQHDGVAHS1yIyQEdcY0B+qYrar98PSZnOQ84nOqDvv
+	 CJ5NNKvAtmRhTuPal3iAokd46fyyCBR4LURqJrP/M5SnUnIVT+XaNAysItCxpUdDtxatg
+	 AiF5Lh4GD76UbAfFMyf7vVBZai3rD/nmOp9cJ3icN14bUfYGfocBL4XWgrboTKBous+Hk
+	 fQtuCYVEAXyj2FX/NL9KxdcyuuQalykjWNY6ywrGNmb+YAmqQ6VVlhTdrPEjVZ163aQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797187100;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Rfkzsj/L2bJgg/SE+hIsA0jvqL10E2juQTSajjljn/Y=;
+	b=MlX7b7LlfuAC5VS3h1fIH2eQcIzh+4p+9LcZSNs5fR/N5qcD+RiTaEaFwtgTvxYkAKgj
+	 cPoA5UyfcVvaR/uChqTPsc5f/CQgCs4k1/fMN+w7FcBY0YhTryhiOYm0ftgxYcH6UzNG8
+	 xkeKHy3oCrgT/CSs3SvFxXyb/Xwbvfrf8z94V5DqCpYq4Mrg78yjdQ6veYWed6kOPzsu2
+	 gBbcr+l7tjIdpQxbYnM2/hRMb9uTIrVDXC31MKrhuPSuYsgrtcbbje5XpF2JLpQ5/wDA+
+	 GmSHoQPOORGf4RvNA4kzxrTlw4zd+jgJyfeLAbxxkHoLGikNr3nbmk4yCyh5RPfemkA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="CeMpsr/I";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89D3D606A327;
+	Sun, 13 Dec 2026 18:38:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CeMpsr/I
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797187100;
+	b=nQ/178JhYdpO+HetCswGPq3AXd+4xNEyLeY37UcdNuoL6mO/YS7hQZKhdhjPXE5w9vaS
+	 Bz3iqCIh6+5Fb78Cza9nLl/bZUbZpEC1bwgB/Bvhvv+6wZA5JDNWh/M1ZNFaAzkS7cCpz
+	 N904Fexz1FpqeV8FXyUHiUOuJDFT1fE/9nHL9oP2hR3MUxIoOThbo13F7Y/R6x6yQbZie
+	 B6YDj5h2X0PMqtQZn9PUCYoMz/bMNJRiV6seN2G4eNUy3tBRC7KMavFbcT6M5d6hTxAN4
+	 /2KWOzdSQnbVkeQbvYJuQwNVEsAea1xMUKd1P6oKu3ul2m/b1B7lKU0OJKRVpiD+ISA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797187100;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Rfkzsj/L2bJgg/SE+hIsA0jvqL10E2juQTSajjljn/Y=;
+	b=A9DUhp90RK+jXQ0LAKTHTJMC27+Y6/Pw9wdst91PcCFtpCeFMHSdL/uZ6TruS3Y66lA9
+	 wzhaVDgZz+ninYLlylaBvVJMrHwJgX2opbabhzV3K3ePLQwO2912qI5fLHaAMSuEZx6wX
+	 QCY6QHys55fvG16gYWQqBi/88peMGJiALUbRNtfSxpzbqFMbjpWOKt295bffnvdFSSQn5
+	 ByGfbDuTNTm0PH7oyZj9VMs6c5S68rri/NkPyj8/IAL30GdtmtdjaQpEdUgp5i8zT69ua
+	 VQdDh5EH1EotkZAUmQEM6VuN1/WO13wW5w7l1N0i5zD1Oa292iuNIhustDOk+FyCnSg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF0D1606A329
-	for <linux-arm-msm@vger.kernel.org>; Sun, 13 Dec 2026 18:27:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF0D1606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mowerk.net
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mowerk.net
-Received: from 64.189.205.92.host.secureserver.net ([92.205.189.64])
-	by : HOSTING RELAY : with ESMTPS
-	id coGlxm1jSJO5bcoGmx6vhn; Sun, 13 Dec 2026 18:26:00 +0000
-X-SECURESERVER-ACCT: 92.205.189.64
-X-CMAE-Analysis: v=2.4 cv=fKOsTpae c=1 sm=1 tr=0 ts=6b1ee338
- a=CBZFPsu8XN3xZqRUUnmjPA==:117 a=CBZFPsu8XN3xZqRUUnmjPA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=hmkcLg2-ik4A:10
- a=-38Avk4fAAAA:8 a=9fVr3jMQTokLL34rmmIA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=qEJGOrSQMkVTVZfT2C9t:22
-Received: from mo-e15-eos.fritz.box (p54b43e1f.dip0.t-ipconnect.de [84.180.62.31])
-	by 64.189.205.92.host.secureserver.net (Postfix) with ESMTPSA id 3C292DED;
-	Sun, 13 Dec 2026 18:25:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mowerk.net;
-	s=default; t=1797186359;
-	bh=3avEsvgdj5BGFMAKTDkM183KQ8zmpLaZvFtJ8f4hHd8=; h=From:To:Subject;
-	b=V76yFgyX6f0AFLl/2Lsafy/DTHSjDYEkZ1OKfochrxQnZZvonWR7gYjjGnaa2WBDW
-	 sXCVgpDjCVFoHzCAf9+S35yHx674s3gmjnO5NK6fFbRgQORx1kbehS7PhnfMA/XpeR
-	 CDA39nml5X5Qon/jEi9LNutl5zI/herzgruyWfI7fY7Z88ZsQEZDRkocBU9P6Tb01I
-	 +tHm8/7yF1ywA/zy5d0YsLij6WZaShQxmZY+n6p8qjCrCCRJ1kxlTT5t+7bBYfc78Y
-	 8IWCJfhc0pssK0102B6zHaISpjAZqBFff6W4OVUIm0BryFenuJ9QiFx6dmCG8pNHSl
-	 eD2pCpKpgGqqw==
-Authentication-Results: 64.189.205.92.host.secureserver.net;
-	spf=pass (sender IP is 84.180.62.31) smtp.mailfrom=mo@mowerk.net smtp.helo=mo-e15-eos.fritz.box
-Received-SPF: pass (64.189.205.92.host.secureserver.net: connection is authenticated)
-From: =?UTF-8?q?Timo=20K=C3=B6nnecke?= <mo@mowerk.net>
-To: Michael McAllister <me@michaelmcallister.org>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] arm64: dts: qcom: sm6115: Correct cluster idle state parameters
-Date: Sun, 13 Dec 2026 19:25:49 +0100
-Message-ID: <20261213182551.1145670-1-mo@mowerk.net>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179305261663.94591.234076861502971834.capri-dts-v3-1@michaelmcallister.org>
-References: <cover.1792840208.git.me@michaelmcallister.org> <179305261663.94591.5491359960257085739.capri-dts-v3-0@michaelmcallister.org> <179305261663.94591.234076861502971834.capri-dts-v3-1@michaelmcallister.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id D97B41F00936;
+	Sun, 13 Dec 2026 18:38:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797187100;
+	bh=Rfkzsj/L2bJgg/SE+hIsA0jvqL10E2juQTSajjljn/Y=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=CeMpsr/Il2o/xPU7ET2BNBGGc5fYARcMZ5ZBmdNzFXTz9wwVkA0cTmIK6KEhqwfI3
+	 aJCHn+J2Dw37F2ylv9o4uBaR9kx3ySCwwtcSFWvSx7U5NK5kTq4G9epyL+OJ0ZAwGX
+	 FLgbaIRJxEUpwPw/04KzSrWKWCn7PynpWhZcbRLj3k4Vq77UFMYBEqwuVBuLk4MUfr
+	 fAGbQ1mgmWFgRhQyEBDL1NAPdHIz8486P8C5M1WsUtpj2axsyIL+VswNxaoJDxnO9z
+	 z1OpRO50DWuGyaqj0cQssDn2Cl6bE51QyCuNywe+JY2uLQKEUk6mxtijZiTQbF1aK6
+	 +It0cn+yS2f+g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 69CF453637;
+	Sun, 13 Dec 2026 18:38:19 +0000 (UTC)
+From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
+Date: Sun, 13 Dec 2026 19:38:12 +0100
+Subject: [PATCH 1/4] ASoC: codecs: wcd-mbhc-v2: Fix default button
+ threshold unit
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -80,18 +83,86 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfP/3NPlt7/NIdet19OPm2LrFYtKm82O83eDcxrICoTCTM/MqViAGBrTGyTdyRtwddZ0ESXMI5wBnvfXUU/eOTlhuZs1KgbJ8Ao6JSnhUxsMQ5G3NrbG7
- 3kbG4vLwohjdz8YEq0PKY65sr9lt5au68eTuC2IiDch0albablTwI3exuCACkGwzXGUady6XzCFdjd55IwTzwm7pwIoncydjjJFp+WP6nmen50SCB0FU5Gs7
- kS6d1Wxft5wPCvZMxKB81BYb+p6spRtxManTOsRFzhcdRQ5XCuncGJeA9Tu2KSyyO511rh46SZrdp2Nz8egGVYgCjAq6sajHnDFKzVNeNE0Vb75r/aR2UHVx
- PlN7CLS2ZHV3i2jZ5DRaDe0PTixLS9bwUhSB8QHC0ixfwOzNCfkhWFAQ5OhT2AVJj0OCOvxM8I2Uf/YIPOqhU+LHF4BnRPwVAvtKAfHbD7dIYnsA3azirxdk
- 38356MU7gc2F7nUa7hPYrlVEgxhMlT0qF8Pakw==
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-wcd-mbhc-no-jack-v1-1-40a3cda068d0@ixit.cz>
+References: <20261213-wcd-mbhc-no-jack-v1-0-40a3cda068d0@ixit.cz>
+In-Reply-To: <20261213-wcd-mbhc-no-jack-v1-0-40a3cda068d0@ixit.cz>
+To: Srinivas Kandagatla <srini@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ phone-devel@vger.kernel.org, David Heidelberg <david@ixit.cz>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1706; i=david@ixit.cz;
+ h=from:subject:message-id;
+ bh=+0wN+1aOe4ovJpFgLgRaefrrW267CAxEgrtoN92X2QU=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrHuYZ1rriUA/TXILXPPA3xkPRXxXyvwfv7tzit
+ Qn/N9FNUwqJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCax7mGQAKCRBgAj/E00kg
+ cs4oD/9otTyHvkInI2nrHIjapprAZJpOlzizxOD880ebqVzWfzaas88v2YgSInWM52OfKkL9tZg
+ iy5eYMx3A6eJ0doVywEdb+XXLs1U0zT5m02BVMidKCHWPK4Ovnz5gVN5ssvblURpEOpg/agsOtb
+ KLvc1wg3e06jQm0grrp+ZXCuWYbOmwHjkQyD0g5yqxJYMMdhW88UaNSGSbA6aE9FhP550tIbQVM
+ YKk1FvVH8PCQpsI56chq4DUYP+jxMivn7lIENNOxTytFqIcwzJfAKKl6BC5tIAnGXW9pvddc3/R
+ 3TXrYKVr8+z0OSN42518mU80kLJTj/WJwuwYH0A5c8p9kXlG6/q8lmjwmj6zHT4GI4qtziTuEkW
+ nJR7cIvcUopDKj9PARBoivtoU1r4YUOIZpIQFOFF8ACC8fCqlwxlfawOqlLTkmqaYjpnxjoiXTS
+ IZhBwslVSXNUckqbvCD4afYUzSnY1F1WVRSeSUIj/MJsX/XbdnWkQ4a29N1W7feDP8Pb7pvFdiB
+ GvL8rkQQYwPOu+uO+MsE47Jmh5QtZnCnWcMDYvKPSYBNKNhboDqvJ7g9QA3QQhiyrfrz829bffl
+ eAEuEFxP1kPYEjx2fpZhg06sVQ/m4lKuibJhGEEet1zenaBAIRKs542/6idB+zhSYNXjhZUrFRV
+ tKvJlrT3orCzwRg==
+X-Developer-Key: i=david@ixit.cz; a=openpgp;
+ fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
+X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
+X-Original-From: David Heidelberg <david@ixit.cz>
+Reply-To: david@ixit.cz
+Content-Transfer-Encoding: 7bit
 
-On Mon, 26 Oct 2026 22:10:16 +0000, Michael McAllister wrote:
-> arm64: dts: qcom: sm6115: Correct cluster idle state parameters
+From: David Heidelberg <david@ixit.cz>
 
-Tested on a F(x)tec Pro1-X (SM6115), 7.3 and 7.4-rc5: the firmware no
-longer rejects the cluster states and s2idle no longer stalls.
+In wcd_dt_parse_mbhc_data(), the entries of cfg->btn_high[] are stored in
+millivolts, as seen in the DT-present branch (dividing microvolts by 1000)
+and in every codec's set_btn_thr callback which programs the hardware.
 
-Tested-by: Timo Könnecke <mo@mowerk.net> # F(x)tec Pro1-X (SM6115)
+When qcom,mbhc-buttons-vthreshold-microvolt is absent from DT, the fallback
+incorrectly assigns 500000 (microvolts) instead of 500 (millivolts). With
+500000, ((500000 * 2) / 25) & 0x3F evaluates to 0x9C40 & 0x3F == 0,
+programming a 0 mV button threshold and triggering spurious button press
+interrupts.
+
+Use 500 (mV) for the default fallback so the register is programmed to
+500 mV (0x28) as intended.
+
+Fixes: 0e5c9e7ff899 ("ASoC: codecs: wcd: add multi button Headset detection support")
+Cc: stable@vger.kernel.org
+Signed-off-by: David Heidelberg <david@ixit.cz>
+---
+ sound/soc/codecs/wcd-mbhc-v2.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/sound/soc/codecs/wcd-mbhc-v2.c b/sound/soc/codecs/wcd-mbhc-v2.c
+index 6bd7cf1f2ffed..89046d3168db0 100644
+--- a/sound/soc/codecs/wcd-mbhc-v2.c
++++ b/sound/soc/codecs/wcd-mbhc-v2.c
+@@ -1485,17 +1485,17 @@ int wcd_dt_parse_mbhc_data(struct device *dev, struct wcd_mbhc_config *cfg)
+ 					 "qcom,mbhc-buttons-vthreshold-microvolt",
+ 					 &cfg->btn_high[0],
+ 					 WCD_MBHC_DEF_BUTTONS);
+ 	if (ret)
+ 		dev_err(dev, "missing qcom,mbhc-buttons-vthreshold-microvolt entry\n");
+ 
+ 	for (i = 0; i < WCD_MBHC_DEF_BUTTONS; i++) {
+ 		if (ret) /* default voltage */
+-			cfg->btn_high[i] = 500000;
++			cfg->btn_high[i] = 500;
+ 		else
+ 			/* Micro to Milli Volts */
+ 			cfg->btn_high[i] = cfg->btn_high[i]/1000;
+ 	}
+ 
+ 	return 0;
+ }
+ EXPORT_SYMBOL(wcd_dt_parse_mbhc_data);
+
+-- 
+2.55.0
+
+
