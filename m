@@ -1,123 +1,122 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797189275;
-	b=ucklzVfuznjRGvESviVoKdY8HI5cgmvb4bbhi9PShyZy+6ZjGp2b6KmTzyl/bVM49SQg
-	 l5HJDCCkdur5fmPY/dm7L/DusBM//Ml84cMo/DiR0vB5PsSFkKDiSCoxxqCG01Yyu2XIA
-	 PgTVxkqtGrPTH+J5iFPN5u+qbKqdMBYu5xUcxXSJnp4VLw0zd7tw0+xKmOgrfuJ2vk7N2
-	 sAjQbs+6rPbmzFRdH0Dgg+r7PxT7wKR5HJ6rQ2nfMEMjY9JJLiAty9m3tDNrNYWLcymHG
-	 CzPuFcJaIKZOcgxJrHIgQOMQ0deFqgzHCV0zYQoy7tf5Xhhu4Cr3jyjPLhSrfyo9xEg==
+	t=1797189276;
+	b=t16E8ooNZRPOsdJ0tAkd6ru4dLkLCf++OOD7GW/DzLoPR0hy+woX3IRPF8XFA4YNKTt5
+	 P569Kwc3sMgyKHugdPIukuL6f7f3jNRJNHuI6SdFZHWpS6dsVmGVjrolvhq5Wwn6bnFb9
+	 Man4S6MckTrjj50Tr6+zzvs0n9gIEHXltF7o4LvnFzm56DifHvzRnTlSAxKCRdX9tJCww
+	 X6dq/WU7Oh0JLGkHnsjYR+LEIvufZ+TCy71FGqX8nXyVA0MwkdkNMRWiktAnAPzG8HB/Y
+	 IB8WVmwo3rncktWn1EXRH52uOXGUnNyI+vrGrwsfsRIdyUCJPANA5nzJd2Z3wZiUNTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797189275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797189276;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
 	 DKIM2-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=/PpestWEa6GMcv1UD0HIgILJlQ+DyaSzaR6z7xuiD10=;
-	b=GfBzHLBrX2icnAxtfBaAfHYScGS+x05pJ1yYdWpGkvk+ZGPIZR5TuHtwtfTqNS8X6VPG
-	 qj5s4Pob3W2+Vo6QknE2tNPRnZp6Pqx2G03qb182/VyXx2NKe4ZkY1o/iZk8F5AB8nF5f
-	 o/gABNT48m7t6yQxGB+8dJCPUyVDYgSxe+TjiMWIMepMZBJEnJLFVr9PuFtAsZZyt/TFq
-	 R0YgtHVqqlTq/zSADSJKjXz+uLdckDR5SNhwhk/KZSU3IYDDzUQn5T97gqhUBqPfx+63N
-	 MGpJvbMBTTdey3pViGsmGWdDmRe/yPAV8v0aF8HkB6ORNgR+zog7HTWmtUf11/nqn9g==
+	bh=FrJZIWq5/YSd9JSFgmyEjzGVyJIjGqEa8envjiya56M=;
+	b=VJ6ireQJEKQLMxeVdkhsKzhuonwwvtBoTa/tqudud4hTUTVAC84mLk5GCjaRtcBLGn4F
+	 FnpHfJmuTUoXo2JfhF4gBDZjFCBxbyNY4NeZa+a6tDS2y0Qw/0+hPrfYAGyBV/w2GP2n8
+	 lvZR9HHyDDE9UNGqPykAiZbfxKlDjcTlg88KRmD0UevaBOMA6T7ywn4qk0SaJpMoTGO42
+	 Olm+rX2wwFNwJzURqHtTNopjLpi640Nq0hyHarnb+R4xoTjngFCg+gez1vLkjbiKht3W/
+	 1imgw0kkPRMtS1ITSgF6xwjOvUZZ2H4HAqemDXRfm92p0T2OOL8gOkyldMXHsZDLXKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mainlining.org;
 	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=ngVtPJ92;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=bTgJw3oa;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=3PsPDg3W;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=Xw6C7hvD;
 	arc=none smtp.remote-ip=5.75.144.95
 Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A1D9606A336;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9000606A69A;
 	Sun, 13 Dec 2026 19:14:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A1D9606A336
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9000606A69A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=ngVtPJ92;
-	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=bTgJw3oa
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=3PsPDg3W;
+	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=Xw6C7hvD
 DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1797189260; bh=/PpestWEa6GMcv1UD0HIgIL
-	JlQ+DyaSzaR6z7xuiD10=; b=ngVtPJ92ixoDKewfJjacPMF71CRzf2I6cfG3kFm85MJg6O+DSq
-	3diOQnxviS0njzHVpFbcXsUV5wrdoSyF2GAg==;
+	h=To:Message-Id:Subject:Date:From; t=1797189256; bh=FrJZIWq5/YSd9JSFgmyEjzG
+	VyJIjGqEa8envjiya56M=; b=3PsPDg3WuwGLUcdFgZPQw+0CtZwZ/n35NJZ/pmUKX24iJ8B59d
+	b7+FrfVlQevMkdTBSNr78MHQTM4Q18eiQhCg==;
 DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1797189260; bh=/PpestWEa6GMcv1UD0HIgIL
-	JlQ+DyaSzaR6z7xuiD10=; b=bTgJw3oaZsH3tjwFFNHGY07VDbqclsIQ4E1yUgP1ENRWvGp1OJ
-	CQKCixegOcLr0EtkxjXlUC9IE8QGRFwY3/jWrd52e04sWSK5pjclpOtFqoSPeuNO0l3NmDG0807
-	UbosKTDiZ6gpFQbszNZQWIfpoA6/tPkuDtJO6TPWmympqU6/1Qlmq7aVHALd0Zh8S4XmdEh8XN0
-	4fxtBQTN3hKnD960UeceF5VfEcVg/vBMhNrZdv6ZGJyT8tGqQTXIsba9eZW+gkGPky3Pq0mCZW5
-	wnEh/5QaoZFJcQY8vzF9B/n2yl88OcACtbgZFXpJ0FYVhB4JqwixnAQRQ5NSxprX1NA==;
-Message-Instance: m=1; h=sha256:IqxGduZmwnIlVBUFqaQfN2ItIKf7p5EbT83PuNXy
-	cH4=:hbaMYos84YJ4pQnykjJWY9klEi/nPKwT+LWEOmfIWmY=;
-DKIM2-Signature: i=1; m=1; t=1797189260; d=mainlining.org; mf=PHNldG90YXVA
-	bWFpbmxpbmluZy5vcmc+; rt=PGRhdmVtQGRhdmVtbG9mdC5uZXQ+,PHJvc3RlZHRAZ29vZG1p
-	cy5vcmc+,PGFiZWx2ZXNhQGtlcm5lbC5vcmc+,PGFncm9zc0BrZXJuZWwub3JnPg==,PGFuZGVy
-	c3NvbkBrZXJuZWwub3JnPg==,PGNscmt3bGxtc0BrZXJuZWwub3JnPg==,PGNvbm9yK2R0QGtl
-	cm5lbC5vcmc+,PGVkdW1hemV0QGtlcm5lbC5vcmc+,PGVsZGVyQGtlcm5lbC5vcmc+,PEZyYW5r
-	LkxpQGtlcm5lbC5vcmc+,PGtvbnJhZHliY2lvQGtlcm5lbC5vcmc+,PGtyemsrZHRAa2VybmVs
-	Lm9yZz4=,PGt1YmFAa2VybmVsLm9yZz4=,PHJvYmhAa2VybmVsLm9yZz4=,PHZrb3VsQGtlcm5l
-	bC5vcmc+,PGJpZ2Vhc3lAbGludXRyb25peC5kZT4=,PGxpbnV4LXJ0LWRldmVsQGxpc3RzLmxp
-	bnV4LmRldj4=,PGFuZHJldytuZXRkZXZAbHVubi5jaD4=,PHNldG90YXVAbWFpbmxpbmluZy5v
-	cmc+,PHBhYmVuaUByZWRoYXQuY29tPg==,PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==,
-	PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwu
-	b3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+,PG5ldGRldkB2Z2VyLmtlcm5l
-	bC5vcmc+; s=v2-ed25519-20261206:ed25519-sha256:0ArGJ3LtMmVODyr2S24brV8ysFMd
-	NSEr+JekL5o8KW3XhatYI/1VbCfOAYMu52J2EzuHeCUsDzg1TN5CnOKcCA==|
-	v2-mldsa44-20261206:mldsa44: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
-	AAAAAAAAAAwbMEA=|v2-rsa-20261206:rsa-sha256:YEvf8UuhvKwTsrhkbUVWPIGvLB8s
-	4tMszB3WVocd3TWewsImM45iD0xaSyU+fatdFhZbb3FEL0oKUh++k+C4lNR+YyOC+hh3xM4V
-	PfkULZHk3nm32e9S1WsT54k2q/fKsUpPBiRUzn/wYoF66F9hNJgbyEMcZ+BjAAE5xlW6AzQn
-	Nzq5aTKw2uWfUz5dekVPty9kaYwpwAazk2LOap6MaZpFNEnsXyaHNLD0LLp9Jwa4n3I3p5C6
-	hhurksAoluTcs25dqQJTQQaSX7AoWi7ZNIn36BHK64HyM9s5yu9dwr2no1U7DgY2xXVUCzfy
-	KaadxWiEKtwqgHaH3q/O9dTK8w==;
+	h=To:Message-Id:Subject:Date:From; t=1797189256; bh=FrJZIWq5/YSd9JSFgmyEjzG
+	VyJIjGqEa8envjiya56M=; b=Xw6C7hvDUCCInL5ZLRe9Dke6+1LcRS1aScJ3kX4k3GBMIbAXZ7
+	Vq3hMJzoOGlmwJmJfOOZAtmngJYNor2txK6XpQb5qhOS5B7JRYkNmqHFAtP1fDZl2hLgOc8/OIe
+	MSA64wGtevOWTPVeOb9GnRu7Pz/O6hIex9SWhVHxJD9X5DPG8P4bLp/QF5QdVi1EMLXNbnZD6JS
+	yQP4WSi8TIQWLHRD/kMrALLMEo0nxGr/fHLy4WzdZE8P0wanzAbKnfY2rMVR4hfRIEDUdDTZ32n
+	bHPxN8/7TQNg4XHupAUbeZJKWhuYRPXbKZVuWyh3DV2zbS/EiLSYaJLQHCUMdg1NPQg==;
+Message-Instance: m=1; h=sha256:aOInugaQ/PVvBy77PFFMz+KVWchJYBc0JlT3Phuu
+	1U4=:LNC8l7Z8DNF7BUuZPZFZU0/98Y5NWr+dw6ifXBleXBc=;
+DKIM2-Signature: i=1; m=1; t=1797189256; d=mainlining.org; mf=PHNldG90YXVA
+	bWFpbmxpbmluZy5vcmc+; rt=PGRhdmVtQGRhdmVtbG9mdC5uZXQ+,PHNpcmVlc2hrb2RhbGkx
+	QGdtYWlsLmNvbT4=,PHJvc3RlZHRAZ29vZG1pcy5vcmc+,PGFiZWx2ZXNhQGtlcm5lbC5vcmc+,
+	PGFncm9zc0BrZXJuZWwub3JnPg==,PGFuZGVyc3NvbkBrZXJuZWwub3JnPg==,PGNscmt3bGxt
+	c0BrZXJuZWwub3JnPg==,PGNvbm9yK2R0QGtlcm5lbC5vcmc+,PGVkdW1hemV0QGtlcm5lbC5v
+	cmc+,PGVsZGVyQGtlcm5lbC5vcmc+,PEZyYW5rLkxpQGtlcm5lbC5vcmc+,PGtvbnJhZHliY2lv
+	QGtlcm5lbC5vcmc+,PGtyemsrZHRAa2VybmVsLm9yZz4=,PGt1YmFAa2VybmVsLm9yZz4=,PHJv
+	YmhAa2VybmVsLm9yZz4=,PHZrb3VsQGtlcm5lbC5vcmc+,PGJpZ2Vhc3lAbGludXRyb25peC5k
+	ZT4=,PGxpbnV4LXJ0LWRldmVsQGxpc3RzLmxpbnV4LmRldj4=,PGFuZHJldytuZXRkZXZAbHVu
+	bi5jaD4=,PHNldG90YXVAbWFpbmxpbmluZy5vcmc+,PHBhYmVuaUByZWRoYXQuY29tPg==,PGRl
+	dmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==,PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+,
+	PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtl
+	cm5lbC5vcmc+,PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+; s=v2-ed25519-20261206:
+	ed25519-sha256:6URKoL6UrPumDJQDNdkqthDAifQ9owUDii18uFVVjkP4TNY6PEOo6U56IFbB
+	CHwjx4E8YloworipsHjVwYqrBw==|v2-mldsa44-20261206:mldsa44:QvBf41dzyokaOtXV
+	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|v2-rsa-20261206:rsa-sha256:
+	HiM3ws79Vwsr99gpCQjTWYKxCiIClQK9qNTKIK/wEGSsEvg3r0R91YfoJnGmLhWIcaR9Nh2J
+	MDTlRDzj9b8omIOOmNKOsTOURki2NZoLiCWDrRAZOtlnWV5W/8l5v10g7bLFNyYNo03sy2cu
+	wz3giovEdMgfcIqIHnz7wE1POpFHh/KIeTTR4W4f5u/HRnbUWwtKFwHY0uy3IkXFYZtfT5HY
+	lcGSymeev7ivh720IIK5BUUadOK0WqFbygnAAEZzpm4pXxqdFwfyJiKH3ERWrIOoa2h7OXUK
+	buiZSLNQCuLaPwA7IPrbki1hy1wCKJKmRI2G0NCs5SjQFe8fbvOcjg==;
 From: Nickolay Goppen <setotau@mainlining.org>
-Date: Sun, 13 Dec 2026 22:14:15 +0300
-Subject: [PATCH v3 04/16] dmaengine: qcom: bam_dma: add a runtime
- configuration API
+Date: Sun, 13 Dec 2026 22:14:12 +0300
+Subject: [PATCH v3 01/16] net: ipa: add IPA v2.x version definitions
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -129,7 +128,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-qcom-ipa2-support-v3-4-1f3397d83fa1@mainlining.org>
+Message-Id: <20261213-qcom-ipa2-support-v3-1-1f3397d83fa1@mainlining.org>
 References: <20261213-qcom-ipa2-support-v3-0-1f3397d83fa1@mainlining.org>
 In-Reply-To: <20261213-qcom-ipa2-support-v3-0-1f3397d83fa1@mainlining.org>
 To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -145,234 +144,186 @@ To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
 Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org, 
  devicetree@vger.kernel.org, Nickolay Goppen <setotau@mainlining.org>, 
- linux-rt-devel@lists.linux.dev
+ linux-rt-devel@lists.linux.dev, Sireesh Kodali <sireeshkodali1@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797189253; l=8284;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797189253; l=7356;
  i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
- bh=hbaMYos84YJ4pQnykjJWY9klEi/nPKwT+LWEOmfIWmY=;
- b=EP6GdyCaGvhJbV0a6A3ihh0aKmbBfJ8UvZ/3EQMCQ/2IKB0baJbzmR16R7j/lLBVl8S7sIpcH
- NKW0LhMIF3cDAIh5iBqqOqEbVvU4fDKvlwbLYn4gSFUPTbxKabS2hnc
+ bh=LNC8l7Z8DNF7BUuZPZFZU0/98Y5NWr+dw6ifXBleXBc=;
+ b=P+uc0XKVywC70pFkYw8uu07G/V+HTOqN3F7/BHSdusw1oA6rw1MvHEst5vuxeqxRfWafPXpca
+ 1TgvdKcdKluDmTlcZf1HH1Plqj0dgVCwEJuHImc8J/e7fIoM7TqHgoU
 X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
  pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
 
-IPA v2.x uses BAM as its DMA transport, and its BAM instance needs a
-configuration that differs from the BAM instances used by other DMA
-clients: a reduced set of global workaround bits (no cache-miss error
-responses, no local clock gating, no cancelled-writeback messages),
-fixed per-pipe event and global descriptor-count thresholds, and
-interrupt descriptors rather than end-of-transfer descriptors on RX.
+IPA v2.x hardware uses BAM rather than GSI as its DMA transport, and its
+IPA-resident table entries and command fields are 32 bits wide, unlike
+the 64-bit GSI hardware that follows.
 
-Let the DMA client provide that configuration at runtime instead of
-describing it in device tree: add bam_dma_set_config(), which a client
-calls with the BAM_CTRL workaround bits to clear, the BAM_CNFG_BITS
-value, the event and descriptor-count thresholds, and whether RX pipes
-use interrupt descriptors.  The engine programs the registers as given
-and stays agnostic of which client it serves; an instance that is never
-configured keeps the previous defaults.  The descriptor-count threshold
-is global, so once a client has fixed it the per-channel slave maxburst
-no longer overwrites it.
+Add IPA_VERSION_2_0, IPA_VERSION_2_5 and IPA_VERSION_2_6L to enum
+ipa_version, together with predicate macros to tell the two apart.
+Extend struct ipa with the table and rule bookkeeping the v2.x table
+setup will need: separate filter and route tables (including IPv6 filter
+tables), per-IP-version uplink filter rule sets, a downlink match-all
+rule, a WAN route rule, a system header table and processing context,
+and a zeroed system window. Document the new struct ipa members with
+kernel-doc.
 
+Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
+Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
 Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
 ---
- drivers/dma/qcom/bam_dma.c       | 85 ++++++++++++++++++++++++++++++++++++----
- include/linux/dma/qcom_bam_dma.h | 41 +++++++++++++++++++
- 2 files changed, 118 insertions(+), 8 deletions(-)
+ drivers/net/ipa/ipa.h         | 75 +++++++++++++++++++++++++++++++++++++++++++
+ drivers/net/ipa/ipa_version.h | 15 +++++++++
+ 2 files changed, 90 insertions(+)
 
-diff --git a/drivers/dma/qcom/bam_dma.c b/drivers/dma/qcom/bam_dma.c
-index d3db2c0978a8..851b8ea7a6d6 100644
---- a/drivers/dma/qcom/bam_dma.c
-+++ b/drivers/dma/qcom/bam_dma.c
-@@ -41,6 +41,7 @@
- #include <linux/of.h>
- #include <linux/platform_device.h>
- #include <linux/pm_runtime.h>
-+
- #include <linux/scatterlist.h>
- #include <linux/slab.h>
+diff --git a/drivers/net/ipa/ipa.h b/drivers/net/ipa/ipa.h
+index 7ef10a4ff35e..2cdba687dcb1 100644
+--- a/drivers/net/ipa/ipa.h
++++ b/drivers/net/ipa/ipa.h
+@@ -33,6 +33,40 @@ struct ipa_smp2p;
+  * @power:		IPA power information
+  * @table_addr:		DMA address of filter/route table content
+  * @table_virt:		Virtual address of filter/route table content
++ * @filter_table_addr:	DMA address of IPA v2.x IPv4 filter table content
++ * @filter_table_virt:	Virtual address of IPA v2.x IPv4 filter table content
++ * @filter_table_size:	Size (bytes) of IPA v2.x IPv4 filter table content
++ * @filter_table_addr_v6:	DMA address of IPA v2.x IPv6 filter table content
++ * @filter_table_virt_v6:	Virtual address of IPA v2.x IPv6 filter table content
++ * @filter_table_size_v6:	Size (bytes) of IPA v2.x IPv6 filter table content
++ * @ap_filter_rule_addr:	DMA address of the AP's match-all filter rule
++ * @ap_filter_rule_virt:	Virtual address of the AP's match-all filter rule
++ * @modem_flt_rule_virt:	Filter rule sets installed for the AP's uplink
++ *				pipe, indexed by IP version
++ * @modem_flt_rule_addr:	DMA addresses of the filter rule sets, indexed
++ *				by IP version
++ * @modem_flt_rule_size:	Sizes (bytes) of the filter rule sets, indexed
++ *				by IP version
++ * @dl_flt_rule_virt:	Virtual address of the match-all rule for the
++ *			modem's TX pipe
++ * @dl_flt_rule_addr:	DMA address of the match-all rule for the modem's
++ *			TX pipe
++ * @dl_flt_rule_size:	Size (bytes) of the match-all rule for the modem's
++ *			TX pipe
++ * @wan_route_rule_addr:	DMA address of the route rule that delivers
++ *				downlink traffic to the AP WAN pipe
++ * @wan_route_rule_virt:	Virtual address of the route rule that delivers
++ *				downlink traffic to the AP WAN pipe
++ * @proc_ctx_virt:		Virtual address of the processing context for
++ *				the QMAP mux
++ * @proc_ctx_addr:		DMA address of the processing context for the
++ *				QMAP mux
++ * @proc_ctx_size:		Size (bytes) of the QMAP processing context
++ * @route_table_addr:	DMA address of IPA v2.x route table content
++ * @route_table_virt:	Virtual address of IPA v2.x route table content
++ * @route_table_size:	Size (bytes) of IPA v2.x route table content
++ * @ap_route_rule_addr:	DMA address of the AP's match-all route rule
++ * @ap_route_rule_virt:	Virtual address of the AP's match-all route rule
+  * @route_count:	Total number of entries in a routing table
+  * @modem_route_count:	Number of modem entries in a routing table
+  * @filter_count:	Maximum number of entries in a filter table
+@@ -54,6 +88,11 @@ struct ipa_smp2p;
+  * @zero_addr:		DMA address of preallocated zero-filled memory
+  * @zero_virt:		Virtual address of preallocated zero-filled memory
+  * @zero_size:		Size (bytes) of preallocated zero-filled memory
++ * @system_hdr_addr:	DMA address of the IPA v2.x system header table
++ * @system_hdr_virt:	Virtual address of the IPA v2.x system header table
++ * @system_hdr_size:	Size (bytes) of the IPA v2.x system header table
++ * @system_window_page:	Page for the zeroed window mapped at the IPA v2.x
++ *			system table range
+  * @endpoint_count:	Number of defined bits in most bitmaps below
+  * @available_count:	Number of defined bits in the available bitmap
+  * @defined:		Bitmap of endpoints defined in config data
+@@ -82,6 +121,34 @@ struct ipa {
  
-@@ -420,6 +421,7 @@ struct bam_device {
- 	u32 ee;
- 	bool controlled_remotely;
- 	bool powered_remotely;
-+	struct bam_dma_config config;
- 	u32 active_channels;
+ 	dma_addr_t table_addr;
+ 	__le64 *table_virt;
++	/* Separate filter/route table content used on IPA v2.x */
++	dma_addr_t filter_table_addr;
++	void *filter_table_virt;
++	size_t filter_table_size;
++	dma_addr_t filter_table_addr_v6;
++	void *filter_table_virt_v6;
++	size_t filter_table_size_v6;
++	dma_addr_t ap_filter_rule_addr;
++	void *ap_filter_rule_virt;
++	/* Rule sets installed for the AP's uplink pipe, indexed by IP version */
++	void *modem_flt_rule_virt[2];
++	dma_addr_t modem_flt_rule_addr[2];
++	size_t modem_flt_rule_size[2];
++	/* Match-all rule set for the modem's TX (downlink to AP) pipe */
++	void *dl_flt_rule_virt;
++	dma_addr_t dl_flt_rule_addr;
++	size_t dl_flt_rule_size;
++	dma_addr_t wan_route_rule_addr;
++	void *wan_route_rule_virt;
++	/* Processing context for the QMAP mux */
++	void *proc_ctx_virt;
++	dma_addr_t proc_ctx_addr;
++	size_t proc_ctx_size;
++	dma_addr_t route_table_addr;
++	void *route_table_virt;
++	size_t route_table_size;
++	dma_addr_t ap_route_rule_addr;
++	void *ap_route_rule_virt;
+ 	u32 route_count;
+ 	u32 modem_route_count;
+ 	u32 filter_count;
+@@ -110,6 +177,14 @@ struct ipa {
+ 	void *zero_virt;
+ 	size_t zero_size;
  
- 	const struct reg_offset_data *layout;
-@@ -467,16 +469,20 @@ static void bam_reset(struct bam_device *bdev)
- 	/* make sure previous stores are visible before enabling BAM */
- 	wmb();
++	/* System (DRAM) header table used by IPA v2.x */
++	dma_addr_t system_hdr_addr;
++	void *system_hdr_virt;
++	size_t system_hdr_size;
++
++	/* Zeroed window mapped at the v2.x system table range */
++	struct page *system_window_page;
++
+ 	/* Bitmaps indicating endpoint state */
+ 	u32 endpoint_count;
+ 	u32 available_count;
+diff --git a/drivers/net/ipa/ipa_version.h b/drivers/net/ipa/ipa_version.h
+index c157c72a5bad..b89210b6c2bb 100644
+--- a/drivers/net/ipa/ipa_version.h
++++ b/drivers/net/ipa/ipa_version.h
+@@ -10,6 +10,9 @@
  
-+	if (bdev->config.ctrl_clr)
-+		val &= ~bdev->config.ctrl_clr;
-+
- 	/* enable bam */
- 	val |= BAM_EN;
- 	writel_relaxed(val, bam_addr(bdev, 0, BAM_CTRL));
- 
--	/* set descriptor threshold, start with 4 bytes */
--	writel_relaxed(DEFAULT_CNT_THRSHLD,
--			bam_addr(bdev, 0, BAM_DESC_CNT_TRSHLD));
-+	/* set the descriptor count threshold */
-+	writel_relaxed(bdev->config.desc_threshold ?: DEFAULT_CNT_THRSHLD,
-+		       bam_addr(bdev, 0, BAM_DESC_CNT_TRSHLD));
- 
--	/* Enable default set of h/w workarounds, ie all except BAM_FULL_PIPE */
--	writel_relaxed(BAM_CNFG_BITS_DEFAULT, bam_addr(bdev, 0, BAM_CNFG_BITS));
-+	/* Enable the workaround bits the client configured */
-+	writel_relaxed(bdev->config.cnfg_bits ?: BAM_CNFG_BITS_DEFAULT,
-+			bam_addr(bdev, 0, BAM_CNFG_BITS));
- 
- 	/* enable irqs for errors */
- 	writel_relaxed(BAM_ERROR_EN | BAM_HRESP_ERR_EN,
-@@ -486,6 +492,49 @@ static void bam_reset(struct bam_device *bdev)
- 	writel_relaxed(BAM_IRQ_MSK, bam_addr(bdev, 0, BAM_IRQ_SRCS_MSK_EE));
- }
- 
-+/**
-+ * bam_dma_set_config() - configure a BAM instance at runtime
-+ * @dma_dev:	the dma_device of the BAM instance to configure
-+ * @config:	configuration values; zero fields keep the defaults
-+ *
-+ * A DMA client that needs a non-default hardware configuration calls this
-+ * before queuing transfers.  The engine programs the registers as given
-+ * and stays agnostic of which client it serves.  It is safe to call after
-+ * the instance has already been reset; the values are re-applied.
-+ */
-+int bam_dma_set_config(struct dma_device *dma_dev,
-+		       const struct bam_dma_config *config)
-+{
-+	struct bam_device *bdev = container_of(dma_dev, struct bam_device,
-+					       common);
-+	u32 val;
-+	int ret;
-+
-+	if (config->desc_threshold > 0xffff ||
-+	    config->event_threshold > 0xffff)
-+		return -EINVAL;
-+
-+	ret = pm_runtime_resume_and_get(bdev->dev);
-+	if (ret < 0)
-+		return ret;
-+
-+	bdev->config = *config;
-+
-+	val = readl_relaxed(bam_addr(bdev, 0, BAM_CTRL));
-+	val &= ~bdev->config.ctrl_clr;
-+	writel_relaxed(val, bam_addr(bdev, 0, BAM_CTRL));
-+
-+	writel_relaxed(bdev->config.desc_threshold ?: DEFAULT_CNT_THRSHLD,
-+		       bam_addr(bdev, 0, BAM_DESC_CNT_TRSHLD));
-+	writel_relaxed(bdev->config.cnfg_bits ?: BAM_CNFG_BITS_DEFAULT,
-+		       bam_addr(bdev, 0, BAM_CNFG_BITS));
-+
-+	pm_runtime_put_autosuspend(bdev->dev);
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(bam_dma_set_config);
-+
  /**
-  * bam_reset_channel - Reset individual BAM DMA channel
-  * @bchan: bam channel
-@@ -534,6 +583,12 @@ static void bam_chan_init_hw(struct bam_chan *bchan,
- 	writel_relaxed(BAM_FIFO_SIZE,
- 			bam_addr(bdev, bchan->id, BAM_P_FIFO_SIZES));
+  * enum ipa_version
++ * @IPA_VERSION_2_0:	IPA version 2.0
++ * @IPA_VERSION_2_5:	IPA version 2.5
++ * @IPA_VERSION_2_6L:	IPA version 2.6L
+  * @IPA_VERSION_3_0:	IPA version 3.0/GSI version 1.0
+  * @IPA_VERSION_3_1:	IPA version 3.1/GSI version 1.0
+  * @IPA_VERSION_3_5:	IPA version 3.5/GSI version 1.2
+@@ -29,8 +32,14 @@
+  *
+  * Defines the version of IPA (and GSI) hardware present on the platform.
+  * Please update ipa_version_string() whenever a new version is added.
++ *
++ * IPA v2.x hardware uses BAM rather than GSI as its DMA transport, and its
++ * IPA-resident table entries and command fields are 32 bits wide.
+  */
+ enum ipa_version {
++	IPA_VERSION_2_0,
++	IPA_VERSION_2_5,
++	IPA_VERSION_2_6L,
+ 	IPA_VERSION_3_0,
+ 	IPA_VERSION_3_1,
+ 	IPA_VERSION_3_5,
+@@ -49,6 +58,12 @@ enum ipa_version {
+ 	IPA_VERSION_COUNT,			/* Last; not a version */
+ };
  
-+	/* Program the client-configured event threshold on each pipe */
-+	if (bdev->config.event_threshold)
-+		writel_relaxed(bdev->config.event_threshold,
-+			       bam_addr(bdev, bchan->id,
-+					BAM_P_EVNT_GEN_TRSHLD));
++/* IPA v2.x uses BAM; v3.0+ uses GSI as its DMA transport */
++#define IPA_HAS_GSI(version)		((version) > IPA_VERSION_2_6L)
 +
- 	/* enable the per pipe interrupts, enable EOT, ERR, and INT irqs */
- 	writel_relaxed(P_DEFAULT_IRQS_EN,
- 			bam_addr(bdev, bchan->id, BAM_P_IRQ_EN));
-@@ -699,8 +754,17 @@ static struct dma_async_tx_descriptor *bam_prep_slave_sg(struct dma_chan *chan,
- 	if (flags & DMA_PREP_FENCE)
- 		async_desc->flags |= DESC_FLAG_NWD;
- 
--	if (flags & DMA_PREP_INTERRUPT)
--		async_desc->flags |= DESC_FLAG_EOT;
-+	if (flags & DMA_PREP_INTERRUPT) {
-+		/*
-+		 * A client may configure RX pipes to use an interrupt
-+		 * descriptor instead of an end-of-transfer one; TX and
-+		 * commands always use end-of-transfer.
-+		 */
-+		if (bdev->config.rx_int_desc && direction == DMA_DEV_TO_MEM)
-+			async_desc->flags |= DESC_FLAG_INT;
-+		else
-+			async_desc->flags |= DESC_FLAG_EOT;
-+	}
- 
- 	async_desc->num_desc = num_alloc;
- 	async_desc->curr_desc = async_desc->desc;
-@@ -1062,7 +1126,12 @@ static void bam_apply_new_config(struct bam_chan *bchan,
- 	struct bam_device *bdev = bchan->bdev;
- 	u32 maxburst;
- 
--	if (!bdev->controlled_remotely) {
-+	/*
-+	 * The descriptor-count threshold is a global BAM setting.  A client
-+	 * that fixed it at runtime via bam_dma_set_config() owns that value,
-+	 * so do not let the per-channel slave maxburst overwrite it.
-+	 */
-+	if (!bdev->controlled_remotely && !bdev->config.desc_threshold) {
- 		if (dir == DMA_DEV_TO_MEM)
- 			maxburst = bchan->slave.src_maxburst;
- 		else
-diff --git a/include/linux/dma/qcom_bam_dma.h b/include/linux/dma/qcom_bam_dma.h
-index 97e136a8d59a..e07fdece9258 100644
---- a/include/linux/dma/qcom_bam_dma.h
-+++ b/include/linux/dma/qcom_bam_dma.h
-@@ -10,6 +10,47 @@
- #include <linux/bits.h>
- #include <linux/dmaengine.h>
- 
-+struct dma_chan;
-+struct dma_device;
++/* IPA v2.x hardware is 32-bit; v3.0+ is 64-bit */
++#define IPA_IS_64BIT(version)		((version) > IPA_VERSION_2_6L)
 +
-+/*
-+ * BAM_CTRL workaround bits, for clients that configure a BAM instance at
-+ * runtime via bam_dma_set_config().
-+ */
-+#define BAM_DMA_CTRL_LOCAL_CLK_GATING	   (BIT(17) | BIT(18))
-+#define BAM_DMA_CTRL_CACHE_MISS_ERR_RESP	   BIT(19)
-+#define BAM_DMA_CTRL_MESS_ONLY_CANCEL_WB	   BIT(20)
-+
-+/*
-+ * Runtime configuration for a BAM instance.  A DMA client that needs a
-+ * non-default hardware configuration fills this in and hands it to
-+ * bam_dma_set_config() before queuing transfers; the engine applies the
-+ * values as given and stays agnostic of which client it serves.  Fields
-+ * left at zero keep the engine or hardware defaults.
-+ */
-+struct bam_dma_config {
-+	u32 ctrl_clr;		/* bits to clear from BAM_CTRL workaround field */
-+	u32 cnfg_bits;		/* BAM_CNFG_BITS value (0 = engine default) */
-+	u32 desc_threshold;	/* BAM_DESC_CNT_TRSHLD (0 = engine default) */
-+	u32 event_threshold;	/* per-pipe BAM_P_EVNT_GEN_TRSHLD (0 = hw default) */
-+	bool rx_int_desc;	/* RX pipes use interrupt descriptors, not EOT */
-+};
-+
-+#if IS_ENABLED(CONFIG_QCOM_BAM_DMA)
-+int bam_dma_set_config(struct dma_device *dma_dev,
-+		       const struct bam_dma_config *config);
-+#else
-+/*
-+ * The engine is not built: provide stubs so that clients treating BAM
-+ * as an optional transport still compile and link.
-+ */
-+static inline int bam_dma_set_config(struct dma_device *dma_dev,
-+				     const struct bam_dma_config *config)
-+{
-+	return -EOPNOTSUPP;
-+}
-+#endif
-+
- /*
-  * This data type corresponds to the native Command Element
-  * supported by BAM DMA Engine.
+ /* Execution environment IDs */
+ enum gsi_ee_id {
+ 	GSI_EE_AP		= 0x0,
 
 -- 
 2.56.1
