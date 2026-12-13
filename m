@@ -1,65 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.82.102.206
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797134513;
-	b=T94dgirkALEBvX9EV5WLh75xXCSXdDjKe7DULZz2d4bQnw/olYysYTx5A+XgUJYonWhz
-	 1BZORpdXrsHt0b8GbKMVoV715HHfOHM65aJh9AiEfq7MDmDza/XL0fYx9KOyVEkCHyJim
-	 od43rJQ873P0RhyhzxGxICasOyS+TBvwpevKRqEiVQqnEArw9MVXS1A8XiSKvibgJbdJB
-	 efzD/1W6QZuy3p1w03fY5QCmMCs7aLHfPVcR0ECMcHB/rEvDHuXxhzpUv8b4hWtGwwOBN
-	 I/NcvCxicGo+9zvcWTpjaauL8rW6ywZfl6Dl8X7atv5dNkkqtPQ/GYb+SD/6/BxaIaA==
+	t=1797139442;
+	b=Vy7z+K1W28ojLm1nDIHpG4rNQuJl5fk9LDY+Kdcijn6Fl4cHtY8873zz34JM9RqD1etY
+	 LNK7KGKRbMeG1yuZKSgLjrHQyr1XjrroE9saosxOggZbd0IwnXAwITMX3nyqJ67gpGXxn
+	 fZfIQ3N8Z4uHtXJof3ViwUKB/7p0IQQJMffs/xhjBWNMLmJHjcFE0TTbY/S0Grxwd7+/2
+	 GwgmNHuNEYQ+qe8RbAPxze+s5Z7BCwkQsHvdXwtO1lMC+qU7/fLCWNTvJ4rIznzHD65n6
+	 97Z3oCmwuv5gcx5s8YfOQtW0D5fsEbz9iN3yyZm3mbqFiAvw+my2I6PuZdK+bm4IFOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797134513;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=RRDkUAhx60zje4ScN4R1aTWpzM6PRvH7+10lMUcIiNQ=;
-	b=nmF3ZG3OOlYVOWOCNGTdQs6gIfu2piDA/u8GU4zBSP5E/6O66IdS9pFsUF8v3tXE5S1b
-	 zEppLk+M6+U4n1x47OkQfw1J2UDQPCin+n1d4HoQOiwmG2WLbjOQA6U6dLPdRDG1pEDLp
-	 Ev2dEMXGuF2Fw51iDCXd04iuMFYPR89gOAuyhSfYQtcrVhQVkxo2WfoQzm83KG9Ly6/Da
-	 XOyvPMFBcIN6VhOYOQLz24LW+bYVU9Deyov9Wd3wp+mEqIU1WaszQCoHN+OYiNqSNRedF
-	 7QWDeeJodhqyUyX9F4lTNuhqidZIhad1YEWt/cW+RtSXiSDwXc7i3gEwYwBfU0SrB/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797139442;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=ZUOhi4oRHcUYzVhE7StNMXoAUXZxGA4njY7mJZHwn5w=;
+	b=MgO8Ih0AkEddZ4GQX2ngg7O7Fn99A6mVxFyOgKtXDdwaALk98fNoodY5m/plCCfQmPDg
+	 gp0CDfdlfLAzN5BdOquF+n0nTUVK796WM0j+L1QYBK7/Q9op/DRdhxeok3xuq3PnaH7oJ
+	 ox07KWO0gsub1RbHnbLZt33j+NAmBB93pzNZVMGpL4addVW6YdZZOU5Bj3Qk5UOrszhkL
+	 PZd1pO8aN5uvO9E6w46yX1dd+zspcd74PmiuiFGoRuCjxtHfo/31oXsxBKK6s2Xf0K0+a
+	 1Q70SMIM3Su4bruJ9NBUxAqaELV8Cm8rKUZ4Gowu3gmH2kfTdg1FxWYYWBBO58L6rNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=parsaj.dev;
-	spf=pass smtp.mailfrom=parsaj.dev;
-	dkim=pass header.d=parsaj.dev header.i=@parsaj.dev header.a=rsa-sha256 header.s=default header.b=DM23CfZl;
-	arc=none smtp.remote-ip=35.82.102.206
-Received: from hognose1.porkbun.com (hognose1.porkbun.com [35.82.102.206])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Zm23hI/t";
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 444D5606A31D;
-	Sun, 13 Dec 2026 04:01:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 444D5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=parsaj.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=parsaj.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D11F606A327;
+	Sun, 13 Dec 2026 05:24:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D11F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=parsaj.dev header.i=@parsaj.dev header.a=rsa-sha256 header.s=default header.b=DM23CfZl
-Received: from parsaj.dev (unknown [194.36.27.32])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(Client did not present a certificate)
-	(Authenticated sender: hi@parsaj.dev)
-	by hognose1.porkbun.com (Postfix) with ESMTPSA id BF1AD475C45;
-	Sun, 13 Dec 2026 04:01:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=parsaj.dev;
-	s=default; t=1797134507;
-	bh=RRDkUAhx60zje4ScN4R1aTWpzM6PRvH7+10lMUcIiNQ=;
-	h=From:To:Cc:Subject:Date;
-	b=DM23CfZlvPp5XXUWYzUkwfHbNiGanT4luM9dpZqPtr5JSf1UPY23LP1Lma/ggiEIv
-	 j7AtFup1PRSpKFF3ZGizc/H35mCZQvt8C2xp+rT/k8p3E4YcA34k0jxwvfxghgbKn2
-	 3nUKOhnJeft5sx/S8hw43WKofkhxqGQPAXtXMHyM=
-From: Parsa Jafari <hi@parsaj.dev>
-To: srini@kernel.org,
-	lgirdwood@gmail.com,
-	broonie@kernel.org,
-	perex@perex.cz,
-	tiwai@suse.com
-Cc: linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	prasad.kumpatla@oss.qualcomm.com,
-	mohammad.rafi.shaik@oss.qualcomm.com
-Subject: [PATCH] ASoC: codecs: wcd937x: Use gpiod_set_value_cansleep() for the reset GPIO
-Date: Sat, 12 Dec 2026 22:01:25 -0600
-Message-ID: <20261213040125.1816733-1-hi@parsaj.dev>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Zm23hI/t
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797139441; x=1828675441;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=ZUOhi4oRHcUYzVhE7StNMXoAUXZxGA4njY7mJZHwn5w=;
+  b=Zm23hI/tAdT7liqUrkya7HmdjwF9OSra6UCE+o/UXzfphAvqA8Z0iueZ
+   v5YssZYvqcztb/zpTaEq+wcki1OolyqFenEfMGRHy+w82BLvHFVks5px9
+   02M1PD226ApiLePCknG4R8iltJ22UyTRGnxE3EgkF/20b4nBw36NKAv8R
+   3CA1JpOoD4iapb/GYsohOs+HQnb8mWjUnEJDBpKBXVVUSISOfRxWYOitg
+   aapTAIakzF7bnD2Hre3v2Xrm3KxSNU7jk+FUjq/+R1W82/n1JkbsYKxb4
+   rIMawyDo/QrZAB/COgaPMD2n/t6AJi/i37O5OeL5FVZz9T6qUyTc+b64c
+   g==;
+X-CSE-ConnectionGUID: SyoclqPkSeGrgIIa++FP7A==
+X-CSE-MsgGUID: 94LMVEMTRcynXTM3+0pj6g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6167788"
+X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
+   d="scan'208";a="6167788"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 21:24:00 -0800
+X-CSE-ConnectionGUID: drkmoTRAQui0/eWv6fCh4g==
+X-CSE-MsgGUID: SYaUIDurRdSL2dptwp6Djw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
+   d="scan'208";a="16734103"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa006.fm.intel.com with ESMTP; 12 Dec 2026 21:23:58 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xcc3v-00000000EBr-3g8z;
+	Sun, 13 Dec 2026 05:23:55 +0000
+Date: Sun, 13 Dec 2026 13:23:45 +0800
+From: kernel test robot <lkp@intel.com>
+To: Hao Jiang <haojiang@stu.pku.edu.cn>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Hao Jiang <haojiang@stu.pku.edu.cn>, linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] soc: qcom: smsm: disable per-entry IRQ before domain
+ removal
+Message-ID: <20261213131140.geWnkZDw-lkp@intel.com>
+References: <20261212092845.2753155-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -69,69 +87,38 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212092845.2753155-1-haojiang@stu.pku.edu.cn>
 
-wcd937x_reset() toggles the reset line with gpiod_set_value(). On boards
-that wire the codec reset to an LPASS LPI pin, both calls trip the
-WARN_ON() in gpiod_set_value() when probe reaches wcd937x_reset(),
-because the LPI GPIO chip can sleep. It is marked as such since
-commit ebc18e9854e5 ("pinctrl: qcom: lpass-lpi: mark the GPIO controller
-as sleeping").
+Hi Hao,
 
-  WARNING: drivers/gpio/gpiolib.c:4002 at gpiod_set_value+0xcc/0xd8, CPU#0: kworker/u32:5/72
-  Workqueue: events_unbound deferred_probe_work_func
-  Call trace:
-   gpiod_set_value+0xcc/0xd8 (P)
-   wcd937x_reset+0x28/0x68 [snd_soc_wcd937x]
-   wcd937x_probe+0x268/0x2f4 [snd_soc_wcd937x]
-   platform_probe+0x7c/0xc0
+kernel test robot noticed the following build warnings:
 
-wcd937x_reset() is only called from wcd937x_probe() and already sleeps
-in usleep_range(), so use gpiod_set_value_cansleep().
+[auto build test WARNING on abelvesa/for-next]
+[also build test WARNING on linus/master v7.4-rc6 next-20261211]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-The in-tree qcm6490-idp has the reset on TLMM and is not affected. The
-warning was reproduced on a Xiaomi Redmi Note 10 Pro (SM7150, WCD9375,
-reset on LPI GPIO 6) with a downstream v7.1-rc3 based kernel and device
-tree, in which wcd937x_reset() is identical. The baseline boot logged
-the two warnings. The patched boot logged none, and the codec bound and
-the sound card registered. On this tree the change is compile-tested
-only, as mainline has no device tree for this phone.
+url:    https://github.com/intel-lab-lkp/linux/commits/Hao-Jiang/soc-qcom-smsm-disable-per-entry-IRQ-before-domain-removal/20261212-172845
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/abelvesa/linux.git for-next
+patch link:    https://lore.kernel.org/r/20261212092845.2753155-1-haojiang%40stu.pku.edu.cn
+patch subject: [PATCH] soc: qcom: smsm: disable per-entry IRQ before domain removal
+config: sh-allmodconfig (https://download.01.org/0day-ci/archive/20261213/20261213131140.geWnkZDw-lkp@intel.com/config)
+compiler: sh4-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213131140.geWnkZDw-lkp@intel.com/reproduce)
 
-An AI coding assistant (Claude) was used for this patch: it flagged the
-accessor while the codec was being brought up on this phone, drafted the
-change and this message, and ran the two test boots on my device.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261213131140.geWnkZDw-lkp@intel.com/
 
-Fixes: 9be3ec196da4 ("ASoC: codecs: wcd937x: add wcd937x codec driver")
-Signed-off-by: Parsa Jafari <hi@parsaj.dev>
----
+All warnings (new ones prefixed by >>):
 
-Notes:
-    wcd938x.c and wcd939x.c toggle their reset line with gpiod_set_value() in
-    the same way, also only from probe. I have no hardware with those codecs,
-    so this patch leaves them alone. I can send the same change for them,
-    compile-tested only, if that is wanted.
+>> Warning: drivers/soc/qcom/smsm.c:120 struct member 'irq' not described in 'smsm_entry'
+>> Warning: drivers/soc/qcom/smsm.c:120 struct member 'irq' not described in 'smsm_entry'
 
- sound/soc/codecs/wcd937x.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/sound/soc/codecs/wcd937x.c b/sound/soc/codecs/wcd937x.c
-index 2e8abbf7dc5..2ae226fbc5d 100644
---- a/sound/soc/codecs/wcd937x.c
-+++ b/sound/soc/codecs/wcd937x.c
-@@ -250,9 +250,9 @@ static const struct regmap_irq_chip wcd937x_regmap_irq_chip = {
- 
- static void wcd937x_reset(struct wcd937x_priv *wcd937x)
- {
--	gpiod_set_value(wcd937x->reset_gpio, 1);
-+	gpiod_set_value_cansleep(wcd937x->reset_gpio, 1);
- 	usleep_range(20, 30);
--	gpiod_set_value(wcd937x->reset_gpio, 0);
-+	gpiod_set_value_cansleep(wcd937x->reset_gpio, 0);
- 	usleep_range(20, 30);
- }
- 
-
-base-commit: 3a35055cac29d053ada801c143acba816d07791d
 -- 
-2.56.1
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
