@@ -1,63 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797182765;
-	b=kqi7z0qxF8eX6t09ZWByBwfbnQ4vQLUiUHg0yicKdNuQPdCu3kjAZITMbOTMvwXY3m8U
-	 pTjyH/rHD7rf63xViRshDJQZ0Hc5b1D4sW3NP/P91Ku5Qj8S+owZrcQnlDZXHfxODvc56
-	 aTTsBzNC4no98GbTscqD+mCKEktVrtyKJzZU8UGzOt8kI8W+GdCFfr9FIrxusmkAkQ7Os
-	 gTuOyjzLWo+OAZWwdNia4KPdCNxidZZdn9hRLnjtEbhOb0hzVj4xpuOvsPGMyw+rtM1gw
-	 a3mLUPEcFyGVio5GkWKVZiWcaveDWqf3Mj+uFt6bMNZ7xTpJO7LMvIogznmDqlI61xw==
+	t=1797182854;
+	b=HRcXHC3TjyOpS+z/WFMHuKW9YjiscT+HwanZE0Z5XC7Oqjylstl/WMfUKlRjfns1vv6M
+	 3spi8rYHCwVKhFxGhDbI+LBmP1OPsCIbvJzpmkOrX+K9ZAZ+u6VsRGThTyslk7iPAksr0
+	 r5Fflj3OIiMG4y0Cw0ZwCZGoogJnB5nk6Vni6eFo7K0mfbXwb8U+rHy5Nxt606WE0yQjr
+	 Ui6jGOHocqyVnZwdx9CzPKx5wfuXMlHzu7SXLcSM2cNs0DR31G8Xt4yvp8tih8cMLANg4
+	 B95DIr9gVRd8fnKNCIhm5OWWum7dCmRFugSjKkB8bAZLEczs/aDPezoRBFRNd8/v1CQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182765;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=WK6nEtrrxuZBBq8Wp5s9MZNx98S6CQhOwmQ2iMRPk4M=;
-	b=J6tNN9eZx2WRkGCY+Tu3x/PlKCzRIF4Rfutq10Ekk2koBCuxgnC9xTJCETsEyUcGBRDO
-	 FGB1wuG86n7Dq8+spMAtex8m77hUfprGu2vU3tMe6Esrtoat6V8X/QRzo5B6h5M3MsSlP
-	 CpKR5QnS7XlLoyD8ya+s//Pvjh5DZRAa7374ctpqco8P9b/IzZnPnVPg1EWuix4mE4+ku
-	 1PEtBeAGkjbV/XJVSFFP9KTSBUkpqOzEO1kRVezKu2zYTHLdvwA92LLJ0kA/hsP43yk1n
-	 MMJhmlHfTuvvtxI2y5FwAM/3CnjqRXdQQMd04Ot/zmYIGzseGzTuIROLpIutZOymORg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182854;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=qQEDFLh43UTksp5snrktaJOZZlzWLXa9AgwyAdFyCWU=;
+	b=b6lmrzEHyqThxR+krs3QZi8dVFsEAGAGOed3bw/664kSbBZWcGwR8fD+SeBs3ypQkKVa
+	 jgAa72Ee9IjenDZyZmxwIJzfNoM8nich8f7sDm0AEsnKd5ole113HhGQ3tr4zWHsBJ1oU
+	 Znu514kR2EHaGlONFm1sCJQkJfY1AScLdXwWxAdORYflp3hbZFVExNpVMEPd3x6JrimvJ
+	 r9CwnQfFUnjXuAWajpmMtoCmVSswLfZWCbz0/tW9CRkLiHBMmu9W+CsoEvEhtdn16TJFa
+	 xgYqx0TK9jqaHjvttgCWqiV9px4EB/zJLw1+B63g2xcRi2fPV+GUhwdnXp5T39d8amA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eZgw/AQJ";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AU7B0tF4;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FB8A606A31D;
-	Sun, 13 Dec 2026 17:26:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37C78606A31D;
+	Sun, 13 Dec 2026 17:27:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37C78606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eZgw/AQJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FDBE1F00936;
-	Sun, 13 Dec 2026 17:26:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797182764;
-	bh=WK6nEtrrxuZBBq8Wp5s9MZNx98S6CQhOwmQ2iMRPk4M=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eZgw/AQJJuJ7U98rCNW5fPFfg93d0+xdvD7REJLHR+VUg905P0mn+HN/ftzO0X0JS
-	 yauPexzIjNIgf+2viaOiFSm2Xx6hSJGAUVwwByBBTKb+TTLsLH5Jc9PFah6rs13MKt
-	 RMcElUXWL3kq7yFYumTvc17pFlbrqxA3JEySc4vsITz9VrAIH+recAgHB2k2GIXAZV
-	 5LCCwORhaCkYhIw3BotUCZJYuIs+4pJUWsSItsz5FBGnKxPXeoi3pL7LfWFOvcWrsS
-	 kw6lVV9Knrh5mMTCX1pChehkhFWKHASXf/a9uycEWwRcQiHbr+YaUp84Cx0FljVcFd
-	 Rz3bCRI0sRNJg==
-From: Sasha Levin <sashal@kernel.org>
-To: "stable@vger.kernel.org" <stable@vger.kernel.org>
-Cc: Sasha Levin <sashal@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
-	ZhaoJinming <zhaojinming@uniontech.com>,
-	"linux-bluetooth@vger.kernel.org" <linux-bluetooth@vger.kernel.org>,
-	"linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>,
-	"regressions@lists.linux.dev" <regressions@lists.linux.dev>,
-	Yun Wang <arsenova@a7snv.com>
-Subject: Re: [REGRESSION] stable 5.10+: hci_qca oops in qca_close() on unbind; please backport 21139b3ac62a
-Date: Sun, 13 Dec 2026 12:25:43 -0500
-Message-ID: <2026-12-13-1-daily-reply-0001@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <G3Xw3NyPAgmXZsDjQH4tU2uS8QdQspfzFZ7_gCKdCbvxt2UOiN87itpBBIrEBVvbcCqNSAy5pguTtfkeVdjuQUXKO8t46Xq3bloTNrM2fqI=@a7snv.com>
-References: <G3Xw3NyPAgmXZsDjQH4tU2uS8QdQspfzFZ7_gCKdCbvxt2UOiN87itpBBIrEBVvbcCqNSAy5pguTtfkeVdjuQUXKO8t46Xq3bloTNrM2fqI=@a7snv.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AU7B0tF4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=qQ
+	EDFLh43UTksp5snrktaJOZZlzWLXa9AgwyAdFyCWU=; b=AU7B0tF4XISgzpCV65
+	AAjQ6OBggkyEODJTJJusHKc2Qbd4bCML3jq7Otmf5xEAx056KNzI2rfLGihdHYjm
+	OdfYoBXgsDCu84gA10NFRccuK60ILDjtFoxacywxnFH0GLtuLbX0AbaSrEH7hB96
+	xnJLPHDaPkW1AgUaja6iXu9vg=
+Received: from localhost (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wDXPyNl1R5r4ZTNOA--.34417S2;
+	Mon, 14 Dec 2026 01:27:02 +0800 (CST)
+From: Yong Zhang <zy349931@163.com>
+To: andersson@kernel.org,
+	sboyd@kernel.org
+Cc: abelvesa@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	Yong Zhang <zy349931@163.com>
+Subject: Re: [PATCH v2] clk: qcom: dispcc-sm8550: do not park the MDP RCG at probe
+Date: Mon, 14 Dec 2026 01:27:00 +0800
+Message-ID: <20261213172700.9134-1-zy349931@163.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261213171710.26080-1-zy349931@163.com>
+References: <20261213171710.26080-1-zy349931@163.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -68,19 +68,17 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDXPyNl1R5r4ZTNOA--.34417S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjTRPHU6DUUUU
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6gbw9Wse1WZZ7AAA3a
 
-> Please apply to the stable trees that have eeca795cec6d:
->
->   21139b3ac62ab1599d22e5b33cf571f9ea4193cf
->   Bluetooth: hci_serdev: Fix use-after-free in hci_uart_unregister_device()
+Hi Bjorn,
 
-Queued for 7.3, 6.18, 6.12, 6.6 and 6.1, thanks.
+I'm sorry for the noise: the v2 that arrived after your "Applied" was
+generated before I saw your reply.  Its diff is identical to v1, so please
+ignore it.  Thanks for dropping the AI paragraph and for applying the
+change.
 
-> I have not run it on the phone
-> yet; I can test it on 7.3.y and report back.
+Yong
 
-Please do, a test on 7.3.y would still be welcome.
-
--- 
-Thanks,
-Sasha
