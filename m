@@ -1,63 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178519;
-	b=5YKqC4cIvsI/pAIzjI0Tf5S6nmT35LgdlkJ3UpeFPgEXA6lhd7dmvei9eMPBorsUqXt3
-	 eTYF1n2rY21LgKfjuP2qYCCiOO2tv3nMuGiC/AKj479OaBPa9Q6IFAQ/4tpQeNwO++Gv2
-	 5VXuOo6loITDpVIVmKjIrCNFF2XziRhDg4NOcmBNr50sPdLYacT8j+j+b0RChMMpsoVeE
-	 H4/v2R6Xl1hVO4rXK0S8CEDX9D9W0LHiDK/rFKMxJ1cfcYLUfJUNwOh0fnkTfqWCbR82p
-	 djLQ7uC/323vDb0uzT5SPIcLimAXPMfQOQBTw0Tfp5AawHOAglRp4iS8R8MYjqOGxZg==
+	t=1797179151;
+	b=GMFj1pYcWSf2018nbZAfudUuKY79tXA3HlGEKAva5PwnIxPxMMWEadrFDLcb55Ot2IYW
+	 a7z5hb3hboog5orXoO7Kv760h2WtfNaMH3P94z2JRRmaal2fUSQKUg8pSJ7cXARmuRBxp
+	 mSuNaVCYGUmhz9csKCZ2Xgj+HrDYP3DSASlSYwIC/alEr2D7dkNQmUNVe/6b5R8X/8gse
+	 izNJ5bA/jNLD8v9wR9pgG8s5wAGJiuYIHhpBBZvlYc6O/i4DGC6RL91xlnwFNQ0KtldEM
+	 JVLEwYsnRzmHFqPWY9AJXo2DxykemUxeAyqWlfErHejjwuVmS6tRFYTmLj5adAKUaZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178519;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797179151;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=jpcWSk0MKOeq9YI2u56isDhm9sZSoGoj5ZGZqXyq3r0=;
-	b=HMFxqhXxZninonrC0bXFblpVKHC0sFgM3NeXF6U5FERoaCZiWj6X2Z1UnstCsdtGo5tU
-	 iq6vL5cvuLySHglkKRwgmk1kvd/9WEFi1zeJK9ZVbpVY5mUM6j40ArnLoFybadpHzdJ0e
-	 eT8hGB6JxNvRG4e6dYccOnkghVHk0Tz/thuhqJeMTwCWs+N/WDxUhm03XLB8LGE/aiMHy
-	 JR4+AKZtxSALmyModsUPt5gGOVBQ6s+DePgeY5oYuaWV5l99xzYpdtimygX+HV7AMrPWb
-	 qq37zpAi+TSiGTcfjbp0dV24XxTvlM35fWqBH5JiFr4tU3ycKP08wc+TFSJvOfpxz9w==
+	bh=w7Y0qV6G6FoK7Pza++8UfT6biMzpm2Vj/CYOis90/TA=;
+	b=LmSh3JavHRsuJ9vZ+YOqG786ocT8iepRxBbdnZr3x0NaXz2eo957EOyFJk0WdHro0vbs
+	 Uy/MiM4d9ikaz9/Gp0cpfaTAgwPU81Q74ayTUNsHf1aIzE+k86uWo0NMVQI5IUbBsZ44g
+	 FF+vAJF6RrnLyuldkJtleFMUFQ8J/5Q+H7ZcQjOeqHcJHhqhJpK5OOhyWs2iyCuRhD6Mj
+	 ue+3c4qvXGdL1Kmm0dJh15ldwQcxKA8OmrIdFJE9p3Mri+opa7K/4kBz5FlCAAXhPNnTL
+	 sspIWxa8vJErnNFtPTwS/8IEP3ZQu4tXbxUN8QRFYLU/Yxe7KUF2wFLM+sq2rMxgY4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C81Yf+fW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nE5Z36kL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F9FB606A6A8;
-	Sun, 13 Dec 2026 16:15:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5943C606A31D;
+	Sun, 13 Dec 2026 16:25:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C81Yf+fW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AD321F01568;
-	Sun, 13 Dec 2026 16:15:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nE5Z36kL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24C901F00936;
+	Sun, 13 Dec 2026 16:25:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178519;
-	bh=jpcWSk0MKOeq9YI2u56isDhm9sZSoGoj5ZGZqXyq3r0=;
+	s=k20260515; t=1797179150;
+	bh=w7Y0qV6G6FoK7Pza++8UfT6biMzpm2Vj/CYOis90/TA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C81Yf+fWn140mvQVxRIzrQ4Uw9HoTcqe4zLU+Dp/A0tqa9HpXM6oC5PDxuhIFnMdE
-	 Fbf92GgyExaCTXNmqbIO17D1DuGH3onfAbZXjztFTZMqrHLplEJ/r2T3MbxfNDcOXT
-	 zJIEPHXQDbHZdDHnlTbphaB85qKs2uDVlzdKcqdtYDBft1lKH2dx/Fhp4GX1ZZSgUz
-	 xqYiyaSmVg1YV9q1tiKligCKOFsvzLCRbXPPkkrs7HVEuYZEuz07YZYNdRhZ81m41H
-	 fKwKWseZpAN9Ypd8wEsb0M8IkFSmzAkSQg42b94vJBlP7Wiwfsf7iHoh/CDtYb8eZP
-	 eGsW+a0vsHbDA==
+	b=nE5Z36kLNJLwzYE3ij2sCAUj+nMUDVTgcizBngViKvwj3McyZ1dzDPTsaBWvKci6c
+	 opFzp8lDLq0XyCWY5EE5z99AQ5zhsVDghuLkQ5OgOZC8I8YhWtMOC+nxv68fAoTkn0
+	 MrQ2jTf6Ass5lGLlQjrZaj4ceGKy1r8Tcj25QgA9dpVbnG9hobhrRZ8tfaHGAjtudL
+	 XyATokk7rS/QMjm7EwpYBuJ6nJmzPNtorquAs5vTLjHVcNGF7b5DI0RnHUKBz/xVkJ
+	 WC72eh82gUORvbS6nNRDdFlxROddKgqS7eHf/tFbxEG50lF9v1Osiw+/nOqBfw0Qze
+	 HvOygyc1md77w==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Konrad Dybcio <konradybcio@kernel.org>,
+To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Deepti Jaggi <deepti.jaggi@oss.qualcomm.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
+	David Heidelberg <david@ixit.cz>
+Cc: linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
+	phone-devel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] soc: qcom: socinfo: Fix SA8797P and add IQ10800MD SoC IDs
-Date: Sun, 13 Dec 2026 10:14:50 -0600
-Message-ID: <179717849294.1234987.2318752855442362191.b4-ty@b4>
+Subject: Re: [PATCH v2 0/3] Link fuel gauge to a charger and resolve default defconfig dependencies
+Date: Sun, 13 Dec 2026 10:25:43 -0600
+Message-ID: <179717914061.1271300.4549955562358613833.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210030358.754233-1-shengchao.guo@oss.qualcomm.com>
-References: <20261210030358.754233-1-shengchao.guo@oss.qualcomm.com>
+In-Reply-To: <20261213-oneplus-link-bq-fg-v2-0-971328fc8f8e@ixit.cz>
+References: <20261213-oneplus-link-bq-fg-v2-0-971328fc8f8e@ixit.cz>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -71,22 +70,19 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Thu, 10 Dec 2026 11:03:56 +0800, Shawn Guo wrote:
-> The Qualcomm Nord (NordAU) SoC ships in several SKUs, each reporting
-> its own SoC ID through SMEM:
-> 
->   - SA8797P    648  default chip info variant of the family
->   - QAM8x97P   690  Snapdragon Ride modules (QAM8797P/QAM8397P)
->   - IQ10800MD  798  Dragonwing Robotics module, e.g. on IQ10 RRD
-> 
-> [...]
+On Sun, 13 Dec 2026 14:23:35 +0100, David Heidelberg wrote:
+> This patchset will leave us with fuel gauge, charger and RRADC properly
+> loaded at the boot time, without need of custom (downstream)
+> sdm845.config.
 
 Applied, thanks!
 
-[1/2] soc: qcom: socinfo: Correct SoC ID for Nord SA8797P
-      commit: be21147c09f9cce8829c6cb411af345da69f75c0
-[2/2] soc: qcom: socinfo: Add SoC ID for IQ10800MD
-      commit: 3e52c22f16a55615369102fd385c98c5011d1a61
+[1/3] arm64: defconfig: Move bq27xxx into a module
+      commit: b0dac17963930306a441d3897710bf0646516c6a
+[2/3] arm64: defconfig: Add modules for Qualcomm charger and RRADC
+      commit: 03074d04ddebcff4b0f2a78f8b135dbfbcc54bcf
+[3/3] arm64: dts: qcom: sdm845-oneplus: Link fuel gauge to charger
+      commit: a662544ec8fa4f40f98d1702a5b2443c1bb37ac2
 
 Best regards,
 -- 
