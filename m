@@ -1,79 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797199841;
-	b=R9VRe4NoL+2QimDufnL7MzVh6sSYMPYqK0V/ovzBjQQMqRnpKyoLeWNAmM0acq8c5Nlg
-	 O8AXAIdoNHnZ+be5acLI1Lzjqx6iJdZqQbvt7ep38VHeX+BemYeXpQo0OTtiUt/hAQopk
-	 2CmgjE8qkGBrkN4rn/Hpp7Xq+bJD9iD/myKldRcp8pc9ejYOuqMRxIszIV7PDyM2XoGsb
-	 46NkXPHyG0R7K1qfQix4kF9jvveZkhThtKrPFyFrd6ZUX2H9dXBd8F4Vp4WC+cVZARlP9
-	 /BUipKQYR1T2TOIurciM6tRiS8tWP7njy9HqufmUAZBpP3xmNtBi1YSqpjyPnw2P90w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797199841;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=R7SHfY+VtKvr5As8kLfnqitU58yzUTW9FrjRjkudVmk=;
-	b=mgFoUPvnH1K92YmvfcezndIWLLEc+5S1cocOQX6thM+FWpkOxiLOtQxnDOHgfPzIxQ6T
-	 6CwT9eiakUB8sW37vEkkO4i2gTZmg4gNtO4erPWBOvM+QdMhmgUL97TyEjHsGpuzR0dty
-	 VPdG0FmFiOQPZOBtG9sKT5BezgT8NqGin8jPLLKQbIOLRTSTKwcOg7ndIfdmarU5csO0k
-	 COzfpOSJnEk9Gswlm9HDrJ0Nrjws0ZurZhZi55ViZeiJKW9uRg0KZPuCYwx57b7ODpOBB
-	 YxEScx/Ka98nqTnQc08OkPP7+/IDwoLwNY3//aMK6uONZiLRK7/XbPvsQ99Qgfnw58A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2W2vpTJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D299B606A31D
-	for <linux-arm-msm@vger.kernel.org>; Sun, 13 Dec 2026 22:10:41 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2W2vpTJ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797199841;
-	b=JHMyj5xAmdpI7xCUOkr9vdiQ2tyXkSGaaSDHr3Y5+mWRh+lPFt6d4MlG+8TDahN2Mhq3
-	 TQ3yGUuC5wSzrpRccSwwHVSw6qrKUaFDpy4DJ1YGVAN3a0d2aDLU+fOCsxCgbplp2hVpV
-	 YKSCjQxU6j6kuXXO2U3zjPZ3AOyse6bpbtELnyjgl87y0Jhvb34k2FG47guMa0/Emcp5M
-	 ETzSeTYWIuGhnymWwYagjBqml69lFzmlklKBNhr0mirUihnLSZVV6e1aW0ue00B8qtySP
-	 EsBX1V3bFXKqIkfimQ0STFNPCp/3FIywWscDS2m5RSEj00fPXk+IB4mqsQ2+g2cQaEQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797199841;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=R7SHfY+VtKvr5As8kLfnqitU58yzUTW9FrjRjkudVmk=;
-	b=CdgR/k2w4V49SKL36HMVPzGPCvHgFTeRVIE0LA49YyMY4ONElSTN48P1bV8J4F+s9Xxv
-	 jhnktt8HpaIMf30j/HnHadlVvbaW9Y+MqkemfEnC9gFINzkCxZgpqP0k0E0SQj4im7hxW
-	 JgwqE9FUZ55bR358SFeA5jr1fB9IwoxFDg0RRcZ4UVlN1bGkjZ25cVHfLU2BzGavwRWeg
-	 qyfY2p1kX8u96B3Og3tORl6VrTrGM4UQiIIg8UMmkX/nH5Dyk31xO5vcjX0wL0X2QQCJH
-	 1iVY3ZSUZSARkB+1BnYrwH2V1P4yPf5ncTsag2iwlbt8H+rqyGfZSRRyZvty+lJkTqw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797200611;
+	b=hd/OsQrmGNr1UOU3JZEykhxU3RMC7swawdZOChSH99kzCBvm6GtpT57KTu1mFCMbTsMv
+	 qtJod9VvfJPJVbVsEHqHCP75DyZDp5GlZvp0mWOd7P5rd6351KnNk9HLtDiUds5ogPmCG
+	 ORHakIIPQhNb+Gp59nc1zx2JWPWyIghrrGVL28p9eDdQGi+mj+65ndmEQS/yPlG7I6++D
+	 AbNzmTFqQv95H5LqCWLeJ83jdrKfENdRJcGCMFQsnq9XaflutA348c+l4s5JyQrBsdMAb
+	 1rZnZu6MRw2SnC/ElYKIqJQK+cl86nO9pv/QUrT/aE563cfo2SyuRXVdojQvKmKRQ2Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797200611;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=yws6w4c7OEZiF8MHZPuoMjSkw2ASuCTIW79DEI9MhaY=;
+	b=yie3spWP1keGx2TJCpeynVBd9cB9PU4NgLGDUzCp/XgwwRhgg9ivWYZLPhk9c/WIp3x2
+	 P0HuG+fc7+rk0RdRbURTHwpMU/aK4yTZwlix7vRV8cRctRyBV+9HvSbThHhzeIYR5Dalo
+	 9qVsVoPOuIQ558EVBVt5CTgkPsDKy8pWfpXJ8W2jdhbOxp6f6qRkpL63i6LCGaV6yzOiW
+	 DOEn66SDXyvtTDEb4uCWsRP9L/vjNQ6eCpnxn0o/A6CqKMZ5CpVGUcmTYqZldoeo20yom
+	 WLneM/iADaXNYeNRAIYk7i3s8ZgUOJVEKE4n6cl6hgFRhxOk5mCGbE3HfchJqwMphcQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UD2AEDDg;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 044891F00936;
-	Sun, 13 Dec 2026 22:10:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797199841;
-	bh=R7SHfY+VtKvr5As8kLfnqitU58yzUTW9FrjRjkudVmk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=a2W2vpTJMtMsBReZxVUm6qZ9nogH62JJM87QcyEAleaPaIzL88N+BPhDA9FwYf6BJ
-	 xRA2oKFPx6M/kwWY2a+1FsCqzc7BoEbmgxd6gwNLI63vX+Grg098bY0jAKb4cP7VW8
-	 iv9aVQ+0KdCNkOOssXmmQYX5SH2SsWjYqF1xpuelLRwyAPeNsg4/Tsk5+ebVId3dMe
-	 4qY16AOAfPYTeTO9owXFq06EMAlpn53wCvS1+sFquFgc+mXldkZWOr1N2UpKXYbRh6
-	 8bud28Rd5K7Y8youJ09Klh5pW42yhArTh7i5JAYX9C5vQ7tzh0I/9MnOW4+mfRCukF
-	 NMcLm5v3+64WA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8840153708;
-	Sun, 13 Dec 2026 22:10:40 +0000 (UTC)
-From: Troels Vognbjerg via B4 Relay <devnull+hekatombe.gmail.com@kernel.org>
-Date: Sun, 13 Dec 2026 23:10:38 +0100
-Subject: [PATCH] soc: qcom: smem_dramc: Fix DRAM frequency overflow on
- Glymur
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1E80606A31D;
+	Sun, 13 Dec 2026 22:23:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1E80606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UD2AEDDg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=yw
+	s6w4c7OEZiF8MHZPuoMjSkw2ASuCTIW79DEI9MhaY=; b=UD2AEDDgQpJanHy3QE
+	1TbLK0lrOxgDEvb+DKMlV/K5obI9mcm2ROWa8LFUakyf8v8wFsu3raOGe1kARufs
+	V2BNtCVrffJYXhUy+//xHbFC2pJk4TRxqJK98bI5iXBiJzLzw5NXxlCqDjbCPh3P
+	tvoy+nF2vIts1xySl3YnFcEvk=
+Received: from localhost (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3H2PTGh9rSS3gOA--.3859S2;
+	Mon, 14 Dec 2026 06:23:16 +0800 (CST)
+From: Yong Zhang <zy349931@163.com>
+To: andersson@kernel.org,
+	konradybcio@kernel.org
+Cc: abelvesa@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yong Zhang <zy349931@163.com>
+Subject: Re: [PATCH v2] arm64: dts: qcom: reparent the DSI link clocks at runtime
+Date: Mon, 14 Dec 2026 06:23:14 +0800
+Message-ID: <20261213222314.29076-1-zy349931@163.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <sashiko-outbox-267349@kernel.org>
+References: <sashiko-outbox-267349@kernel.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,62 +69,26 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-b4-v1-1-6eb495c55a3f@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0Nj3SQTXXPjlETjRKNEM/M0MyWgwoKi1LTMCrAh0bEQfnFpUlZqcgl
- Ip1JtLQCn5cjwZgAAAA==
-X-Change-ID: 20261213-b4-73da3a2a67f6
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, Troels Vognbjerg <hekatombe@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1039;
- i=hekatombe@gmail.com; h=from:subject:message-id;
- bh=JSQnEhHFOLrW1p277JHoSYxGxCeu6dWC+yne3YjNjgI=;
- b=owGbwMvMwCVmo5KxuyxHyZ/xtFoSQ7a8+IPEnUW75qR372f7t20ie1CH+YT1iiUlfVysR8uOe
- KbYxMh1TGRhEONisBRTZDkVo2s5h+X92bdKsV9h5rAygQyRFmlgAAIWBr7cxLxSIx0jPVNtQz1D
- Ix1jHSMGLk4BmOrXVowMb67d+vLg+//5OVv+PMgt2dfeNPnIS7tOi5Q7Iee7FLinhzAybLnheXG
- SuU3Cpu5KdhnNjTpycw6ssu6IZOGKuGft89eKFQA=
-X-Developer-Key: i=hekatombe@gmail.com; a=openpgp;
- fpr=CA5C2D399C04EFCDED225DF53C2468BB766C224F
-X-Endpoint-Received: by B4 Relay for hekatombe@gmail.com/default with
- auth_id=1865
-X-Original-From: Troels Vognbjerg <hekatombe@gmail.com>
-Reply-To: hekatombe@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3H2PTGh9rSS3gOA--.3859S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjTRM38eUUUUU
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6RReY2sfGtSb8wAA3S
 
-From: Troels Vognbjerg <hekatombe@gmail.com>
+Hi,
 
-Use 1000UL when converting kHz to Hz to avoid 32-bit overflow
-for DRAM frequencies above 4294967 kHz.
+The driver side and the binding are separate patches of the series and
+are not part of this review:
 
-Fixes: 713f6b15f361 ("soc: qcom: smem: support Glymur DRAM info")
-Signed-off-by: Troels Vognbjerg <hekatombe@gmail.com>
----
- drivers/soc/qcom/smem_dramc.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+- "drm/msm/dsi: reparent the DISPCC link clocks at runtime" adds the
+  runtime reparenting, and
+- "dt-bindings: display/msm: dsi-controller: allow runtime reparenting"
+  (v4) allows the ten-clock form.
 
-diff --git a/drivers/soc/qcom/smem_dramc.c b/drivers/soc/qcom/smem_dramc.c
-index a1964faf2341..4e37a3532ed9 100644
---- a/drivers/soc/qcom/smem_dramc.c
-+++ b/drivers/soc/qcom/smem_dramc.c
-@@ -344,7 +344,7 @@ static void smem_dram_parse_v7_glymur_data(struct smem_dram *dram, void *data)
- 		if (freq_entry->freq_khz && freq_entry->enabled) {
- 			u32 freq_khz = le32_to_cpu(freq_entry->freq_khz);
- 
--			dram->frequencies[dram->num_frequencies++] = 1000 * freq_khz;
-+			dram->frequencies[dram->num_frequencies++] = 1000UL * freq_khz;
- 		}
- 	}
- }
+The DT ABI point is a deliberate trade-off: as long as the parents are
+assigned from DT, the mux update runs before the PLL is started and the
+RCG stays on the wrong parent.  Keeping the properties would keep the
+bug, so a new DTB needs a kernel with the runtime reparenting.
 
----
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-change-id: 20261213-b4-73da3a2a67f6
-
-Best regards,
---  
-Troels Vognbjerg <hekatombe@gmail.com>
-
+Yong
 
