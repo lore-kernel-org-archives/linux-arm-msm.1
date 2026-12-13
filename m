@@ -1,78 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.49
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797159951;
-	b=gFioADJnkCH2Ha6oNSMdripT+ap00nmxdxXIHuV7tp4tcCWP9hB9vUDOPnpEg689Bwfb
-	 j24ps0IFq0hifatt8B8PVQvX7beyxs55CkuVZxi3Pa2ZcQSsnSu2pAgdKGjNV9I87J9sJ
-	 c8WBLWQ9sNSvLnZWHiUh/JWjaSINMHCWJnh2vLGmfNa5SLfU3UGK8TFfhAkAwj/odsOns
-	 1T2+WL1IoktaFQAU/Irv5K9tAG2epbZUisBbidDEnQvyXeIcksukf7V/td0pxbZl3XXdO
-	 bfIvpQzoofbrWyufzTapIsw35ojw1sDUfTC1kYAVrKJzFhTnR/tY7uRj1FBHRY3DTCA==
+	t=1797162946;
+	b=tCaHYYCH/m+Z+QQUL2q6THfn075HT9lNCCU4/46Mn5JhfBwcVp20yK42D0VuWtCR27Wx
+	 keshmE5l5qEyx0O+fKccbEmL7Oy74cj2AttYO8tJkWbz56hpYygB1Q0BCBpBLW/0MzBvV
+	 8Z6Kq+9W3bL6nuZ6OyHbugDFAilFWS35uJr8ccqrKvNfxogysdfbMAXKKsdwOj5bCAX7O
+	 QyLMOX1TqvH/wda5VtUys2spIIRvXY5srm16kSFpFruqnFf297wfX7IF65NBsAYZnZvbn
+	 8NvOlFOY3qMVPc78QqfeP/0vUt6r7ccajo9sb+5k7cuVHkiKM7XqOnqsBJWDn7c02iw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797159951;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=7fxrYjBAiWI2vSrTIBfjU23iavNkXRkqbjTpAjj6z6A=;
-	b=3P4+tNc/8/Vi5CH4aBKaZVMs7T5LhgYSw4ehoQ8cRArw4gRBxte3NYL9Q9K29GiNL2zO
-	 FQfqLCa0oYL6wvOF2xKVBDSoV11URPFVgn1Q0CiStvFeas5m76ZzC4ypEgU1qQbhgz4hU
-	 CgwwfulOO0xuw/aziB0mdrkUHTPWUb4PleMJAtpkUGDXL4FfPKQyGMyIIfrkS2EczQdPb
-	 coBZU9pZO47WuJrNaTexf3YjHsXEJZloNZ8w6LpLeyWQT6HhHlWkoMDmKTQSWC1FoM5a8
-	 aBqzAdFCKonrxPjuB2Efcfx/IKs+qjYD2UmmqAl9gpma5cUijDfGuk6h6KluabVHuJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797162946;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=tB9v+MZG+dhuY2sPUJZJPXinRuYKR3M75g/jr8+3qiA=;
+	b=PLK71VAFDyLm5qZZ/7kWXrY8Via5QuFqOPEYtIh+mp8YSdLPxdzV6PgHJp6r1mbZk4OR
+	 mTbyVVqfguuIUiNNRGdUn7HoAxuTtfFt5s1UUYIuaxvMtyUX+h5MGepufZwtBwkQY8Sli
+	 4f4wS5iYQO3p/0Kmpc05n1tptOnWLzW/93ioWfPBQqcbwmHvlzxj7YQc54zu5pPNoMfNi
+	 EJqN5X1Mokc/qiIq06kRCuv2LnoMf6JViSeAhJA+A2d+tAHAoyAX2VRxK9KnJKoVNHCIZ
+	 CPSjlVj2omLmZGcGAzR66naFsiNGTiSpnbOiUGYGd+qjq56wTGTFV29DKNZ7XTkXcmg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UWp2OKfe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A6E606A31D;
-	Sun, 13 Dec 2026 11:05:51 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UWp2OKfe
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797159951;
-	b=pl7f1lvGp9CcZha/60AXm+4ItOFv/l0k49WePDv//x3iTNpVcFbv+S4LS9dhMLhU6PH6
-	 HKRxOoMPnM1OG3N3jv+XfLbnXrZSYOBLabCKtJWti3m3FzjrIG/S2wqRRzjz1a78rg8R+
-	 ZP6ubJhvxhEUZiM1AvKFJ7IctKOPbkrjSyYi5YQawf3zvyYhnmSSkQS6fXtfvrb00mWym
-	 yE5FAfuSea/vaCDRABI4Ux8PcS3S9XDw4ndeQBUAk19BNhEIwGBdzaaYztBCPu5tBFSQ/
-	 LtbVFNtFYnx7i+N/hbHjFDPDzz60sP42o4mv7ffnrRN39kCwgyZ1AMbvnGvAhvjX8mw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797159951;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=7fxrYjBAiWI2vSrTIBfjU23iavNkXRkqbjTpAjj6z6A=;
-	b=UWrbUqeLfSTeviAWDr/v8VaeXYA5YFPh/BlUfcmlyAR3LO/VEAI3e4KX3txt7aTTRxhP
-	 kn6gYjEv1nEoQGBSoNM/7Hj3k0XC6N56o+DlEzzs1bFwDYmlZZOA0AanNnBVVyssdONsG
-	 azQGE5O8UhmAOdB9js9mJnC59l0JnWa32W+ILxnNEPD2fL5euQ1NPPa9+1GzFZsBdH+cL
-	 OwvIsqYakNm6AKuYcHEf04mXAFMDSdsGSpoZL+PLyPsTbqIJfQW8KFy0cz8NAEVez4KGr
-	 tg6aPtbDpbQ+6rW8dxyqHfvNzvuo7+RQD2TLwQjdGePU1c0T12b8PmMpg7X8kl1pb8w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W91ZaUki;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.49
+Received: from mail-lf1-f49.google.com (mail-lf1-f49.google.com [209.85.167.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 967011F00936;
-	Sun, 13 Dec 2026 11:05:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797159951;
-	bh=7fxrYjBAiWI2vSrTIBfjU23iavNkXRkqbjTpAjj6z6A=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=UWp2OKfeLdbDNKFrBpYXE9W07lFXc8tvmMrDRo/gzdy/37pAXMLRQb1Hn4GvYXgfm
-	 mYiV9xfI7dLRnMQ2PkawyCtRC0dFXmXlaGczMP3U8gRZjqS4EFMMqRQD5D+2O/+/id
-	 ePDQaXkWianA2VJGEG+3UazelaDHP9yoJDK4j8iijy3pOB3Jr9q9u+9GcVvRN4Tqk6
-	 94PSDjCHxarOW5pA6nYyqbRyXN8bo2C+1eH14aRreI5vuWtlnyFqx/6pECx03+/4JH
-	 fs21FV3Oji4pNTBFD7K0rJ1P4+U8GY/isLp+aUG9xxmiCsPResM/qYpXnWrzyaceMu
-	 2mGA8pR1rOotQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E415152CBD;
-	Sun, 13 Dec 2026 11:05:49 +0000 (UTC)
-From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Date: Sun, 13 Dec 2026 11:05:49 +0000
-Subject: [PATCH] drm/msm/a6xx: Disable GMU runtime PM when the bind fails
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB425606A31D
+	for <linux-arm-msm@vger.kernel.org>; Sun, 13 Dec 2026 11:55:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB425606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W91ZaUki
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c39dfe8f97so1683444e87.0
+        for <linux-arm-msm@vger.kernel.org>; Sun, 13 Dec 2026 03:55:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797162944; cv=none;
+        d=google.com; s=arc-20260327;
+        b=IxJhQo1jCnGLvMTRr/2IUY1p1/QGBDXrJvSpFDkVfZu5M0qNSAaB9MBzLRvYwG+km4
+         uF9sbfqCENLYg0L8CcrF5rgsHg9Tgb9QtcNBMsSbtiWfVpacH6zRKztYjLKODQJ+APH3
+         H9UqDPRpFS9Y/2FKfz9ixMCFDZSrtJanpdnkUcDdotFcU498MZRahyJ+jfK+1+plEVmv
+         6PaBiRnyb/cMjI5E1aXMv1vY7RG7Ee5dis7z90eGfRukpuKbeceONlxJT9S0y9+cY5E0
+         X7MupjrtaYOKGeOTsb6NZSdWY8ZLlKXq8JGfCH5zamIY0n9psUWvTO1FVgmrGVYreTdc
+         5HxQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :mime-version:dkim-signature;
+        bh=tB9v+MZG+dhuY2sPUJZJPXinRuYKR3M75g/jr8+3qiA=;
+        fh=s68wQv4dAawyqAOgiI0gysyGmhc2UBMhCAAQodLj4qA=;
+        b=H7ouR9KYtityT5X8BaKR41oc7gWuULQX+abweHVokztUZcjaMSf+ECgFo36APFMAHm
+         Z59YRtE5bdATrdme+fkIqSDIiWLwDjHuLQOFPxEk4+VjgxUve925B+8XuvytwKjB0smU
+         Dq0v1QqOHP5GP11ouTtVE34ts1ptToqyalU+BhJn0jqdx6QQ7PFX6HRVgbz/ivOF4aQs
+         vX2JAO9002LpVbYVKj9NyKU3Qc283uuTEcYxQ7tRSlqQojpl64/59NOYGv0RNVekvJyb
+         3sO6rErAbdPbgs2vK2+IRA5r/GsZFq8tOVWsXSk0wTnOZrI9DtKozLP3v/tGY3IQFOEY
+         LvYA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797162944; x=1797767744; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tB9v+MZG+dhuY2sPUJZJPXinRuYKR3M75g/jr8+3qiA=;
+        b=W91ZaUkiirXhTb5tNiqC561WiQGlUiAqzf3mgQTBcdEniJAM5wmFjzIiCa0sCFbFG2
+         UbfMRTLAAMcWGv/YF+rx5c2XA7zpI7XVuYUOFPMYIG9W1MCk2V4JqqZQZqVjhPN+m69e
+         jC/kaFFJmSaTjBkZB/PKXe0xBBWZQ6PBiEw0yz3n7AyZ1QPA5WDtVN0mt7+nWIGgghcN
+         H1CfibinDA4gJ0IJj4eksT5VOC1ztuJrLLGgUgC5kNIAaMD55CuyNzIQWvQYcNvM23Ns
+         esDB3CJHUU11/gfz0lFhF0CCD6lU0IZ4zpXTEVBI75GjxiHgaGcvCoJ79dWqlicXsT/S
+         OQFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797162944; x=1797767744;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=tB9v+MZG+dhuY2sPUJZJPXinRuYKR3M75g/jr8+3qiA=;
+        b=ttx07B2nfK6nCNxHLb/WPMuYjAWJ+KOc+BciAsp8xdZz4nrvcYgMVSiNAcY1a/+qx+
+         c8wxCSOotCgr2FOt304QJYXzBpfrVjJROzTfUeBOV8+upKwpwVNPy9Y44KcCXqtBmJMp
+         QIQrklm6e2aItIf6fFXB22Oo+PqJV0a9scLFqyLFk/wvbJh4WE/AUNzI3qyjw1QanG9y
+         GzhTxcgvWHJ1ksDUzttIqjCI+d+h/dfMqBBfrqQHO44Ps1oGLDiRsDcLFkxbcvaH5d3+
+         341G3pI8Wy2K+H9n06sHXyhxq3nrH9UrIXBMjXBONVYXtozW94Opz9nJ/a2KAIzmZt1+
+         RL2w==
+X-Forwarded-Encrypted: i=1; AL+hErH6sOK0XLvdrTxMpR23kupSiRediYeO8qL+PvyUXFE+WW5k+CruyI0InqMzq3aAKVwULPV6agAHdER7Hzst@vger.kernel.org
+X-Gm-Message-State: AB4q+uEvPrxc5ZOMlj/E2rhnVuUOZEPomFag3U2Nt0W04q4cTzOF9vyh
+	YKzr9ilW0YYq10zgtADkRcWLJE0JQCQuJ4S9a2jpGMEF0qQh245KtFPJXDj7oPScBEnAYiEDcnn
+	LTmsgMwvg/R/BG8nRxjQ48GN4WHFiniU=
+X-Gm-Gg: AZFdTZc6ZnKI2i28Zm+V/zaKd3e62lQ99lOcQ1BXolC1iBJAhfEM+Xbqd4jHmRsdfAL
+	NYKhevMsGr7CzVTSaYI9BHIneBTXSEsGzL+bmnJ/VC7U2gY1XqwyhUQJNjwa80umc04LGjOW8mj
+	1Lrxk6ruYCtxwGnUwCW3ZdR5JCR8p6etsgTui7BbW62zAPG8c0QLnDcmffp43t/W7bdyylEOhVD
+	MdIeVX35SILyunwySsAcLYiGslIid7/7/pjh7VMcPths6QDF+jxq865u8SFJhLtcu/9QP//WcBi
+	38J/iEMJU+dQ1NbDam8Fuq8AHnDGGimCYH4vjzWCQAJSro+3l59GngQEAp1eQvfXaCPjtFGEfdE
+	EIurNlkfdd1Mx3QAjuU+B3p1jN7gd93gZlvTZme4pruPeZF2nIkqUukGuh84YaVvycA8FD/8=
+X-Received: by 2002:ac2:5691:0:b0:5bf:d6a4:a133 with SMTP id
+ 2adb3069b0e04-5c518360480mr771095e87.3.1797162943922; Sun, 13 Dec 2026
+ 03:55:43 -0800 (PST)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -82,93 +103,109 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-a6xx-gmu-rpm-v1-1-d855d445ac70@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAx8HmsC/yXMTQ5AMBBA4avIrE2iJYqriAU1GImftEiTxt0Vy
- 2/xngdLhslCFXkwdLHlbQ0QcQR6ateRkPtgkInMhRQptrlzOC4nmn1B1VOZKdUVOikgJLuhgd2
- 3q5vf9uxm0sf7gPt+AChgsxlwAAAA
-X-Change-ID: 20261213-a6xx-gmu-rpm-7de9477b8c08
-To: robin.clark@oss.qualcomm.com, lumag@kernel.org
-Cc: marijn.suijten@somainline.org, linux-arm-msm@vger.kernel.org, 
- konradybcio@kernel.org, dri-devel@lists.freedesktop.org, airlied@gmail.com, 
- simona@ffwll.ch, akhilpo@oss.qualcomm.com, freedreno@lists.freedesktop.org, 
- jesszhan0024@gmail.com, elkin@google.com, abhinav.kumar@linux.dev, 
- sean@poorly.run, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797159948; l=2149;
- i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=d92U0azmGur8nLd0P9JvOwq7UfZotelwJdtxOIgtRBY=;
- b=XN33M9FtJBsY0FJnR7P7QgcjrZPEkKIDqY/TKP23dbm0R8UkqcWN1MIT0n7nWBJw1yfynXNZZ
- KonkgRspWIUDa9SU+Tu2BUw4aYLLFwpslP+IFhstNPuDNG3CoecQUSb
-X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
- pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
-X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
- auth_id=1498
-X-Original-From: Suyuan Wang <shyckless@gmail.com>
-Reply-To: shyckless@gmail.com
+From: Troels Vognbjerg <hekatombe@gmail.com>
+Date: Sun, 13 Dec 2026 12:55:32 +0100
+X-Gm-Features: Aa3M54rXfoNunFEYU8-86xvHOJ06K7Su-QM8aNob5Tz0gOLjhAJsjEHJyiEec7M
+Message-ID: <CAPMyOuAcfkwkmUfBui8V52ySTkmC_xFxGWpum7D_c=6c_TtMpQ@mail.gmail.com>
+Subject: [BUG] arm64: SMCCC v1.1 register clobbering on Qualcomm Glymur
+To: Mark Rutland <mark.rutland@arm.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+	Sudeep Holla <sudeep.holla@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+Hi,
 
-a6xx_gmu_pdev_bind() calls pm_runtime_enable() first and then does work
-that can fail, but none of its error paths call pm_runtime_disable().
+While testing a KASAN-enabled kernel on ASUS Zenbook A14 (UX3407NA,
+Qualcomm Glymur, BIOS 316), I encountered an early boot panic in
+arm_smccc_hypervisor_has_uuid().
+As far as I can tell this is caused by Glymur firmware clobbering the
+x4 register during the SMC call.
+Changing arm_smccc_hypervisor_has_uuid to explicitly declare x4=E2=80=93x17
+as potentially clobbered by the SMC call made the kernel bootable again.
+However the system still struggles with odd lockups and spontaneous resets
+that I haven't been able to pin down the reason for.
 
-Some of these failures are normal. For example, qmp_get() returns
--EPROBE_DEFER when the AOSS driver has not probed yet. Runtime PM is
-then still enabled when the bind is tried again, and the second
-pm_runtime_enable() prints "Unbalanced pm_runtime_enable!".
+The panic message:
+[    0.000000] KernelAddressSanitizer initialized (generic)
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.1
+[    0.000000] Unable to handle kernel paging request at virtual
+address dfff800000000000
+[    0.000000] KASAN: null-ptr-deref in range
+[0x0000000000000000-0x0000000000000007]
+[    0.000000] Mem abort info:
+[    0.000000]   ESR =3D 0x0000000096000044
+[    0.000000]   EC =3D 0x25: DABT (current EL), IL =3D 32 bits
+[    0.000000]   SET =3D 0, FnV =3D 0
+[    0.000000]   EA =3D 0, S1PTW =3D 0
+[    0.000000]   FSC =3D 0x04: level 0 translation fault
+[    0.000000] Data abort info:
+[    0.000000]   ISV =3D 0, ISS =3D 0x00000044, ISS2 =3D 0x00000000
+[    0.000000]   CM =3D 0, WnR =3D 1, TnD =3D 0, TagAccess =3D 0
+[    0.000000]   GCS =3D 0, Overlay =3D 0, DirtyBit =3D 0
+[    0.000000] [dfff800000000000] address between user and kernel address r=
+anges
+[    0.000000] Internal error: Oops: 0000000096000044 [#1] SMP
+[    0.000000] Modules linked in:
+[    0.000000] CPU: 0 UID: 0 PID: 0 Comm: swapper Not tainted
+7.4.0-rc6-next-20261211-ux3407-kasan-00292-gc06b7be638e4 #43
+PREEMPT(undef)
+[    0.000000] Hardware name: ASUS Zenbook A14 (UX3407NA) (DT)
+[    0.000000] pstate: 604000c9 (nZCv daIF -ALLINT +PAN -UAO -TCO -DIT
+-SSBS BTYPE=3D--)
+[    0.000000] pc : arm_smccc_hypervisor_has_uuid+0x164/0x1b0
+[    0.000000] lr : kvm_init_hyp_services+0xbc/0x1a0
+[    0.000000] sp : ffff800088717bd0
+[    0.000000] x29: ffff800088717c40 x28: 000000000000000a x27: 00000000000=
+00018
+[    0.000000] x26: 0000000000000001 x25: ffff80008a0bafe0 x24: 00000000b06=
+ce000
+[    0.000000] x23: 00000000b05cf81c x22: ffff80008a6acc80 x21: ffff80008a6=
+ac000
+[    0.000000] x20: 0000000000010001 x19: 1ffff000110e2f8a x18: 00000000000=
+0000a
+[    0.000000] x17: 0000000000000000 x16: 0000000000000000 x15: 00000000000=
+00000
+[    0.000000] x14: 0000000000000000 x13: 0000000000000000 x12: 00000000000=
+00000
+[    0.000000] x11: 0000000000000000 x10: 0000000000000000 x9 : 00000000000=
+00000
+[    0.000000] x8 : 0000000000000000 x7 : 0000000000000000 x6 : 00000000000=
+00000
+[    0.000000] x5 : 0000000000000000 x4 : 0000000000000000 x3 : 00000000000=
+00000
+[    0.000000] x2 : 0000000000000000 x1 : dfff800000000000 x0 : 00000000000=
+00000
+[    0.000000] Call trace:
+[    0.000000]  arm_smccc_hypervisor_has_uuid+0x164/0x1b0 (P)
+[    0.000000]  kvm_init_hyp_services+0xbc/0x1a0
+[    0.000000]  psci_probe+0x2f4/0x320
+[    0.000000]  psci_0_2_init+0x20/0x38
+[    0.000000]  psci_1_0_init+0x1c/0x68
+[    0.000000]  psci_dt_init+0xd4/0x130
+[    0.000000]  setup_arch+0xf8/0x170
+[    0.000000]  start_kernel+0x9c/0x520
+[    0.000000]  __primary_switched+0x8c/0xa0
+[    0.000000] Code: f2b0c000 52800000 d2d00001 f2fbffe1 (f821689f)
+[    0.000000] ---[ end trace 0000000000000000 ]---
+[    0.000000] Kernel panic - not syncing: Attempted to kill the idle task!
+[    0.000000] ---[ end Kernel panic - not syncing: Attempted to kill
+the idle task! ]---
 
-The component framework does not call the unbind callback for a
-component whose bind failed, so nothing else undoes the enable. Disable
-runtime PM on all error paths.
+The relevant KASAN configuration is:
+CONFIG_KASAN=3Dy
+CONFIG_KASAN_GENERIC=3Dy
+CONFIG_KASAN_INLINE=3Dy
+CONFIG_KASAN_STACK=3Dy
+CONFIG_KASAN_VMALLOC=3Dy
+CONFIG_KASAN_EXTRA_INFO=3Dy
 
-Found with a static analysis tool and checked by hand.
-
-Fixes: 4b565ca5a2cb ("drm/msm: Add A6XX device support")
-Cc: stable@vger.kernel.org
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
----
-Compile tested only (arm64, W=1). I don't have the hardware.
-
-a6xx_gmu_wrapper_pdev_bind() has the same problem. It is not changed
-here because Elkin Cruz already sent a fix for it, under its old name
-a6xx_gmu_wrapper_init():
-https://lore.kernel.org/linux-arm-msm/20261120192446.2874087-1-elkin@google.com/
----
- drivers/gpu/drm/msm/adreno/a6xx_gmu.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-index 48f61b62b58a..a846de4e61bb 100644
---- a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-+++ b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-@@ -2348,11 +2348,11 @@ static int a6xx_gmu_pdev_bind(struct a6xx_gpu *a6xx_gpu, struct device *dev)
- 	/* Get the list of clocks */
- 	ret = a6xx_gmu_clocks_probe(gmu);
- 	if (ret)
--		return ret;
-+		goto err_rpm;
- 
- 	ret = a6xx_gmu_memory_probe(adreno_gpu->base.dev, gmu);
- 	if (ret)
--		return ret;
-+		goto err_rpm;
- 
- 
- 	/* A660 now requires handling "prealloc requests" in GMU firmware
-@@ -2557,6 +2557,9 @@ static int a6xx_gmu_pdev_bind(struct a6xx_gpu *a6xx_gpu, struct device *dev)
- err_memory:
- 	a6xx_gmu_memory_free(gmu);
- 
-+err_rpm:
-+	pm_runtime_disable(gmu->dev);
-+
- 	return ret;
- }
- 
-
-
-
-
+Best regards
+Troels Vognbjerg
