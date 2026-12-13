@@ -1,62 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178510;
-	b=ZYMnl8uBjJW1HKu3ZU2SDSqtt/fV9CbnIGZwKSfMa7MC8lxWH06c7RQqZcOA/3VhXUOn
-	 NvjkNZWB0hzKSIX4QQaNjtTK/L+qIsvd8HbeXtIHxxwnIcf0NVd3Xpc5oXMJuhRUaEVGv
-	 4vO2Hy8j+qDOFrX0bEgTtbyHsB5u4dLSLKQaOYDUMVvbX4Wz9alCK35tITesUG1RR1rR0
-	 hoJIV4wsOJnf0ckrpfiVaYZOzp09Ggv1L7qA9ssgdzm6hR4wW2K9MokEavTIQxTaVdtxH
-	 ee8AYRoOaaNXEDuycpD99ODyzP1AeJ+SRHRAfidc0XytwaPprlMsFBlVJKB8mTkvRGA==
+	t=1797178511;
+	b=poc7nKXUsVFgnhj6ctphZQ4y0m5gz64dHe98R38Yla19CmC3w/FmrerKpPX+pQldyAGC
+	 NfkEJC2fWG3bRfzcxgoSy7VOFvpHnfKglcfHWiNC5yeQIzD4HVbvyCrZlB+O9W3wUo8f3
+	 b4MK3RjHxhE9W4olcawriH+CiIXLxg3jZzk7ZR78UdPjYF0h0IVDVq9ZaDQWhMbJwt+Qo
+	 tklwxd4/TQ7MbhP67renlV7oNZ+70P0UQJ0UeUzaxSwCrbrmIjR/UeMyf0ncYV+sAflRl
+	 EWRGsUwj127SaluLCGmMA0BvsPSJqlh8KJGU7NHnAUwMIYsKL59Q94i+EhdiGtdY1tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178510;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178511;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=dsiOKp5Nj3vMkq5xRp2tokZt9SxifPuQnASAG/bigZ4=;
-	b=BfATj1sE1ery2unLDkTMufQOMFAj9Q8R/JpxrijQxZ9YUUnThPC//R1p3FT+bMYlCzep
-	 /jzI7SkHphPg+x6NXXuJhZ6rOyLFNBVOHUhVGlUmUYyTK3EKabfo2pnC2uVnfk2wEJwWS
-	 RT10PzgA8Ws3xIzPjTNkrSTCu20oAzZtC4RuagFVoyklAsXKYU9HuhhG8Tu9gfV9XeTqH
-	 XN3olRjSLoYu9/9+nZbw1pS9Wl8CH3Q5VQ8k7IQk4HTUOw8d0Kq2l5UyyCzsyw87ZjzV5
-	 hygCMQq8HM4B3x34Uc7cRmkdlOwcc5V1/vOP+upny4TGZ/oEBzbJ1qU8cNeuaVwA45g==
+	bh=z6s1snjTQWgDIqvhMR68+H9JyGU7kCzsPdA02+9jBCk=;
+	b=qZmSr397YZ9J9m9t15nDp9YNsjHFLnpLmNpOG5UUE66L2okoj2CvKg2e/lEKVNSVjPfH
+	 xxp93qCg7i4YtdUuKQpDSJwEHV4qZ0LnH6bZJ2lJtFnoHFh/f6pG9j72oJSIUmP8RWWvL
+	 sTrSLYsmHOklfSaqxFDbgMRXg9ntWZL4FT1mXlq2qZwX0QkyQrn203G/+KYpnfM6CFoLu
+	 uxxX7jpVtGqA8L8cecZ34LolaSyecuKBVwx+qPoKS40udgeEmCk9fu67Q9Tk80R+tcWXE
+	 +nnbWW1lnOGpifsP1QxO4/JrqEGTDjya4mEaeuaBN/xf7Oz2WWkf2KaMdQl1EepVVSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUoH206v;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LHH+3bbv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D779606A680;
-	Sun, 13 Dec 2026 16:15:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C81B606A32C;
+	Sun, 13 Dec 2026 16:15:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUoH206v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D4191F01801;
-	Sun, 13 Dec 2026 16:15:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LHH+3bbv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BC791F01803;
+	Sun, 13 Dec 2026 16:15:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178510;
-	bh=dsiOKp5Nj3vMkq5xRp2tokZt9SxifPuQnASAG/bigZ4=;
+	s=k20260515; t=1797178511;
+	bh=z6s1snjTQWgDIqvhMR68+H9JyGU7kCzsPdA02+9jBCk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PUoH206vtMlZwi3AHFmvM6uHBoA+tgMeTLypHgfd/g3hq0bayl36EPjRWADmsARqD
-	 5g4qrkdG+WYyFozPIXyDYdO/elBIHWrJZ7Wq0NxtbtPuxif//3KW4MRNhPFfa7Hyl3
-	 fpD1/4cOuyy0/dnr8YoJCAgtp9mMF+CVWFdjexHDae42QeNNTADttauscPRM4uNLY+
-	 zQFbVuNDkpI1j7sNW+3YuIttXWrIt2WbG5aWkim4W4E2xG44Z2g9f+HWnC2jWbYaCd
-	 xIYsc7v5Ef3qirn889L66/3i19brKJ9Swjz7dLSqUI7cz7pIxgGTZI5rpMaDvGezk4
-	 RBOlrcpq4wNMA==
+	b=LHH+3bbvHJVJh5YkSCNLAucJryJG7g/J9Nclq+pGlypTzOAYZB7uh1JXJN1BbGLvy
+	 fLA0Q7AQo8U7zPfgyaixUp8WWf/f2mPOw76NmSiAunL4H7jKI0DuAhzwsqKZ/vLHeC
+	 ySH7ew30gn4jYv33tpczptqMDlnwnzU6eX5gDlRx1/YfmLdSYzPKWGbh5RUXy5JQnB
+	 IqURLMZJC2i6N+0So5E3NyBur7wtidjYsnrukyw1dNZPbwS5c1yHuuF42fHMjZ36/F
+	 MTIDCgmWG145q20M7wxvP0TsyJwRakWXF56OXlyQUDidqxmeVdm2Z+mZ2KAGbaEE2b
+	 JdtJtpTAu8o/g==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
+To: Abel Vesa <abelvesa@kernel.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	=?UTF-8?q?Dawid=20Wr=C3=B3bel?= <me@dawidwrobel.com>
-Cc: Jianhua Lu <lujianhua000@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Demeter Barna <me@fromdisposition.org>
+Cc: linux-arm-msm@vger.kernel.org,
+	linux-crypto@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: sm8250-xiaomi-elish: add BT swctrl-gpios to qca6390 PMU
-Date: Sun, 13 Dec 2026 10:14:43 -0600
-Message-ID: <179717849298.1234987.830062541882372444.b4-ty@b4>
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>
+Subject: Re: (subset) [PATCH v3 0/2] arm64: dts: qcom: sm8350: Add the inline crypto engine
+Date: Sun, 13 Dec 2026 10:14:44 -0600
+Message-ID: <179717849270.1234987.17378773890176170806.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210-sm8250-xiaomi-elish-pmu-swctrl-v1-1-09645897922e@dawidwrobel.com>
-References: <20261210-sm8250-xiaomi-elish-pmu-swctrl-v1-1-09645897922e@dawidwrobel.com>
+In-Reply-To: <20261127-b4-sm8350-ice-v3-0-39c5b4f562cd@fromdisposition.org>
+References: <20261127-b4-sm8350-ice-v3-0-39c5b4f562cd@fromdisposition.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -70,14 +73,21 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Thu, 10 Dec 2026 14:11:48 +0100, Dawid Wróbel wrote:
-> Add the swctrl GPIO used by the qca6390 power management unit, following
-> the vendor device tree.
+On Fri, 27 Nov 2026 15:24:24 +0000, Demeter Barna wrote:
+> SM8350 has an inline crypto engine (ICE v3.2.0) next to its UFS host,
+> but sm8350.dtsi does not describe it, so ufs-qcom runs without inline
+> encryption. Add the compatible to the binding and the node to
+> sm8350.dtsi, as on SM8450.
+> 
+> The TrustZone offers the raw-key SCM calls but not
+> GENERATE/PREPARE/IMPORT_ICE_KEY, so qcom-ice uses raw keys.
+> 
+> [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: sm8250-xiaomi-elish: add BT swctrl-gpios to qca6390 PMU
-      commit: 0c94ac2a1d70691e7ae1c815e8593712891d9186
+[2/2] arm64: dts: qcom: sm8350: Add the inline crypto engine
+      commit: 2b52f7db610f9c90be897cf259f39121fc94dd69
 
 Best regards,
 -- 
