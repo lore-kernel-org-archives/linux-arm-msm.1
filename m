@@ -1,65 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797195760;
-	b=HZUS57dw/oGIP6gl9mExxheOxh9Dj/b2Do1UKlhIKmF+FHDA4ZiWyH9N04g1y7+EA2/V
-	 hWFyuWVORL3j8eq1uzODbMFYg0yejIMD1It/m+P54STgpYyK+z9FYGT1NXDlVP0DI2ofu
-	 2SDJKb52GWpt3SHtyPneWEU2PVNsQC0bkgMmUgKaRP7LFF6LfylhyPIj4jsUhuAH2jLqc
-	 zluQveM88w5VBJ+sXSsFs3k0uHryw2FxFsLZnjOnQLxd1wMSQeY7L4aQODrwaJ2xFbwHc
-	 L/YREBkC+eoesYMcXQUEnrAdJhVOspACU59MfLGWgHEYoHEdrW5w5/TlOkUvHu6ya7g==
+	t=1797195763;
+	b=JuRYSMYLyqRcUp/u4HsY4rQVEBsaJkomrBiPNiyl9JBDZLmri4IRgXns2NV1OLhbtnu7
+	 hKboeaQprVZUiqDgzQ4W/8NvI1/RH04+fj8QEaecfZZBJfxNoS6WLijhu9KriKNYG+Vma
+	 9ghKcFNeRiX8Nz/nGG0L8psftOERQI32mR770jMeS0kKe+v5DpWYKpLhoEzUOntQc10Vi
+	 GuxRsXA0m0h3omQ0QR+lYPBUHQXXpNetS5PD8mrIRAi3+JfJUSAgeIoprvBfVBqMYSsRP
+	 Rz7x6N2UbP5u8nNpmWNKOcRH60sK4c8RUZq/UoiJycbLSV/Hg0TpwkupjSLBMlSNjCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797195760;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797195763;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=FXbtj4QR3J2KeTYcHJvqxhhz3LZuXqbHzZQbriirty8=;
-	b=EAGxg2X9uqDQSd+0JhUeHSUT4NRYhENyrHdpIX21VLost7kV4gkfWvFlNU2kUueSJ5V6
-	 H1tMwsDJhrZvLOGMs1X6e2AFPUuZYyQnL/RxPEjq9h4M2J8BaP9hJ9Greqagcku89PAml
-	 aG03zjD+wHUsM59+1dNKwyd8XGUG25T8/oZ3KSl0B64jH4Kqf7vJydAWzbbnw5fStkTZm
-	 eSQR6SclBfLumMqfXhW5Fq8Jg9k4vbdlTRovl2CTPdCqYV2zvIudLSQu4IFbG7XKVNnjG
-	 g8EELsAuD05qkXR6ZR2dTxeJH+tSd7DW3p7nzlTJRh7vbzQVEOfJHC7lTBpHj1hdydA==
+	bh=zXmLWH+q95toggwDG5P63x7o++Z+/D7D8flQ1vwBfD4=;
+	b=LtxuH2q79uF5Grs7eHdQijtp/9oBSk5+fDIfdfVL1JNpPYuzgbv//XjzWBncMd6SfCNL
+	 N7h9gDwp3YR5xbGGf0Ihcq2eu+Ckk6J74EJdQ3H1CBqIrVw8D7UoYOnZ4x9mf+KXVkhlO
+	 7VadWlrbJNJ04a11RBnleNXYW7KAGfSziltBDf+J2tgLQNcappDlBJWw0xqzDNlk+k7t+
+	 q5LZ/pRzlYUBbmrUPAQbIVfaCzpwViz0jNqZ/v0smq3b+gn2cJswOV8nDmhxoA6+/dREu
+	 Txx0njC+3QcZrL+iye9+Vt8tm1gz1bo5XvWQBUMIJxmADyIjnPtuLquVBCNBFo5RB7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Tbz7DJTl;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Flbl90EH;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DA1A606A31D;
-	Sun, 13 Dec 2026 21:02:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DA1A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F80B606A693;
+	Sun, 13 Dec 2026 21:02:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F80B606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Tbz7DJTl
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Flbl90EH
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=FX
-	btj4QR3J2KeTYcHJvqxhhz3LZuXqbHzZQbriirty8=; b=Tbz7DJTlJjeyl+l4Bu
-	eDX93sw+Jqqmp4NYNMWRRiafe7jpKwo8WQmDJjZRRCNqYyAKUZQSPBEijUby9ZrG
-	ADkj2cwgwVr7vceH3VUbyQyW4dIUB2RoTsJbSlKq4p4xR64KE8HpNh7MUkliAhr6
-	h6Fes6Q1P5VnY6SHNBqMfaXOM=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=zX
+	mLWH+q95toggwDG5P63x7o++Z+/D7D8flQ1vwBfD4=; b=Flbl90EHj5sASB9P4O
+	8l5P131lWgmjAd56wsRBxb4/4IBqh4gmTY4LxDSUv3NTHrMO06aDkaohd9M3D7DL
+	+FWNM7EWZ2d7QCvY19/1hbIiASkdLm8fDgWTjbO07ljzChh+2Me7cWVOdfke+p5G
+	IXbWsioqAOxghU48w8937btD4=
 Received: from localhost (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wDXn9PiBx9rd+DsOA--.19123S2;
-	Mon, 14 Dec 2026 05:02:27 +0800 (CST)
+	by gzsmtp4 (Coremail) with SMTP id PygvCgBXspXeBx9r0X6yLg--.41208S2;
+	Mon, 14 Dec 2026 05:02:23 +0800 (CST)
 From: Yong Zhang <zy349931@163.com>
 To: andersson@kernel.org,
-	konradybcio@kernel.org
+	sboyd@kernel.org
 Cc: abelvesa@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
 	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	linux-clk@vger.kernel.org,
 	Yong Zhang <zy349931@163.com>
-Subject: Re: [PATCH] arm64: dts: qcom: reparent the DSI link clocks at runtime
-Date: Mon, 14 Dec 2026 05:02:25 +0800
-Message-ID: <20261213210225.26663-1-zy349931@163.com>
+Subject: Re: [PATCH v2] clk: qcom: dispcc-sm8550: enable byte/pixel RCG parents
+Date: Mon, 14 Dec 2026 05:02:21 +0800
+Message-ID: <20261213210221.26570-1-zy349931@163.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-267190@kernel.org>
-References: <sashiko-outbox-267190@kernel.org>
+In-Reply-To: <sashiko-outbox-267192@kernel.org>
+References: <sashiko-outbox-267192@kernel.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -70,33 +68,17 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDXn9PiBx9rd+DsOA--.19123S2
-X-Coremail-Antispam: 1Uf129KBjvdXoWrZrWfWr18KrykGF13KFy7Awb_yoWfZrgE9r
-	90yryDGw45Jr9xtw13CwnFqrZ8AFWUuryUJrW0vw42kryjvr4UXrWvywsIkw12ga9Iv3ZI
-	kr93KayxWrn7ZjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7VUjyvVtUUUUU==
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6QOcoWsfB+OR0QAA3H
+X-CM-TRANSID:PygvCgBXspXeBx9r0X6yLg--.41208S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjfUY2NuDUUUU
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6h+boGsfB9+ZzAAA33
 
 Hi,
 
-The driver support is in a separate patch of the same series, "drm/msm/dsi:
-reparent the DISPCC link clocks at runtime", which the review did not
-include:
-
-- dsi_link_clk_set_rate_6g() prepares the PHY PLL clocks, reparents the
-  byte and pixel source clocks and releases the PLLs again, so the mux
-  update happens while the PLLs are running.
-- A bonded slave records the clock master and reparents to the master's
-  PLLs; the reference is cleared when a host is unregistered.
-
-The dtbs_check problem is real and fixed by the binding patch that goes
-with this change ("dt-bindings: display/msm: dsi-controller: allow runtime
-reparenting").
-
-The DT ABI point is a deliberate trade-off: while the parents are assigned
-from DT, the mux update runs before the PLL is started and the RCG stays on
-the wrong parent.  Keeping the properties would keep the bug, so new DTBs
-require a kernel with the runtime reparenting.
+This patch is withdrawn.  The DSI driver now prepares the PHY PLL clocks
+around the mux update and the rate changes itself, so the byte and pixel
+RCGs no longer need CLK_OPS_PARENT_ENABLE.  That also removes the
+probe-time and clk_disable_unused() problems pointed out here.
 
 Yong
 
