@@ -1,83 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797139442;
-	b=Vy7z+K1W28ojLm1nDIHpG4rNQuJl5fk9LDY+Kdcijn6Fl4cHtY8873zz34JM9RqD1etY
-	 LNK7KGKRbMeG1yuZKSgLjrHQyr1XjrroE9saosxOggZbd0IwnXAwITMX3nyqJ67gpGXxn
-	 fZfIQ3N8Z4uHtXJof3ViwUKB/7p0IQQJMffs/xhjBWNMLmJHjcFE0TTbY/S0Grxwd7+/2
-	 GwgmNHuNEYQ+qe8RbAPxze+s5Z7BCwkQsHvdXwtO1lMC+qU7/fLCWNTvJ4rIznzHD65n6
-	 97Z3oCmwuv5gcx5s8YfOQtW0D5fsEbz9iN3yyZm3mbqFiAvw+my2I6PuZdK+bm4IFOg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797139442;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ZUOhi4oRHcUYzVhE7StNMXoAUXZxGA4njY7mJZHwn5w=;
-	b=MgO8Ih0AkEddZ4GQX2ngg7O7Fn99A6mVxFyOgKtXDdwaALk98fNoodY5m/plCCfQmPDg
-	 gp0CDfdlfLAzN5BdOquF+n0nTUVK796WM0j+L1QYBK7/Q9op/DRdhxeok3xuq3PnaH7oJ
-	 ox07KWO0gsub1RbHnbLZt33j+NAmBB93pzNZVMGpL4addVW6YdZZOU5Bj3Qk5UOrszhkL
-	 PZd1pO8aN5uvO9E6w46yX1dd+zspcd74PmiuiFGoRuCjxtHfo/31oXsxBKK6s2Xf0K0+a
-	 1Q70SMIM3Su4bruJ9NBUxAqaELV8Cm8rKUZ4Gowu3gmH2kfTdg1FxWYYWBBO58L6rNQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Zm23hI/t";
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797141102;
+	b=VDu/qam6lWmwAnFxluPeR2+Znsk1reADvYJrV7RJzKnBFL27Osch+KpEStb7jDvD+Kzb
+	 R/7tAisXMcCmcUbeWCxkpr3qFIisSfotQPk42KEPhradN1uQk/cYsXzz6hz41I4moXgV3
+	 80sM+dVwnRHe46Mx7yzYwP8wX9WtQ2eOnUcRbRtVHgZotsmI0i8nGsWU/SbYHuAotS0si
+	 Ae0Rvbf3ORHVbED2T94vHmlNr+DskSjGKreVhJfAngQ2e5JlNFgOmYkNq8g6/Md8chKUs
+	 s6JsdcaQNzL9FrPP6S0rMnCTvCb2WVYCqoTB2ZqMZwmK6dZCUAnmKArqSukrRxpMpiw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797141102;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
+	 X-ZohoMailClient;
+	bh=rHdGbNqTH2h2SMtfxvuqeZ54p0OxCmx8zMIz2bj6SvA=;
+	b=Kd5u44tyyHI7y7dvPrqhHKg0cRaMMhl5HycxEKSl1J6Qe+tavqorwevsoKCiCvUbL6Z6
+	 rmgeb8spQxPBRzaytOqkavEkIjBHtmrGAGLIJ3Jzr+jxQay94XvsE8sgp25p0697sDyXD
+	 RZonCbeuuxQwU/xc65lCXwV/tHJyG7MPumRcz6bE0oAAofDPhq1iR3VbGXZdu6rxHi+gS
+	 NuOdNZfUkx3DIWop9mBACmd0ZHE1U8S+WTXBH3hijJz9N7tILlihC7TGgYCcknKESqT9v
+	 +ls0bR3wcryVLWSlYLR/54wcYl+Sjrd74756faQM1Ij14BZNKMScdVuWhUK2G1yNGKA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=TPHbNQ6H;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D11F606A327;
-	Sun, 13 Dec 2026 05:24:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D11F606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F6CA606A327;
+	Sun, 13 Dec 2026 05:51:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F6CA606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Zm23hI/t
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797139441; x=1828675441;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=ZUOhi4oRHcUYzVhE7StNMXoAUXZxGA4njY7mJZHwn5w=;
-  b=Zm23hI/tAdT7liqUrkya7HmdjwF9OSra6UCE+o/UXzfphAvqA8Z0iueZ
-   v5YssZYvqcztb/zpTaEq+wcki1OolyqFenEfMGRHy+w82BLvHFVks5px9
-   02M1PD226ApiLePCknG4R8iltJ22UyTRGnxE3EgkF/20b4nBw36NKAv8R
-   3CA1JpOoD4iapb/GYsohOs+HQnb8mWjUnEJDBpKBXVVUSISOfRxWYOitg
-   aapTAIakzF7bnD2Hre3v2Xrm3KxSNU7jk+FUjq/+R1W82/n1JkbsYKxb4
-   rIMawyDo/QrZAB/COgaPMD2n/t6AJi/i37O5OeL5FVZz9T6qUyTc+b64c
-   g==;
-X-CSE-ConnectionGUID: SyoclqPkSeGrgIIa++FP7A==
-X-CSE-MsgGUID: 94LMVEMTRcynXTM3+0pj6g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6167788"
-X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="6167788"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 21:24:00 -0800
-X-CSE-ConnectionGUID: drkmoTRAQui0/eWv6fCh4g==
-X-CSE-MsgGUID: SYaUIDurRdSL2dptwp6Djw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="16734103"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa006.fm.intel.com with ESMTP; 12 Dec 2026 21:23:58 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xcc3v-00000000EBr-3g8z;
-	Sun, 13 Dec 2026 05:23:55 +0000
-Date: Sun, 13 Dec 2026 13:23:45 +0800
-From: kernel test robot <lkp@intel.com>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Hao Jiang <haojiang@stu.pku.edu.cn>, linux-arm-msm@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=TPHbNQ6H
+ARC-Seal: i=1; a=rsa-sha256; t=1797141088; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=Yajv4+WthMKrmw17UVj2YuGtoqIYp85EpftPbg56qHlwrejuUUpr9cuhzRAjDCdM+XT5ukQC0u66MxPdP0V+JfUiKuvTqITfT2hczaQOai2BmP0eITdLLVs3EIPBmDY1fCigNaK3kI/sg9jgkX5Tn5LhcgyZlGQRk5WB9HJ9JKw=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797141088; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=rHdGbNqTH2h2SMtfxvuqeZ54p0OxCmx8zMIz2bj6SvA=; 
+	b=kbVVnjsWQySjZbsbQeyoSVfzoB8Uacm+BjG0n6fj9GuUvQjgUH93Qxi4Rur34O+xnCgBPhSjom7+TtybyRCKE7/HY4m73Qsot/A3fhi94dOPwNKHuUtw4XIKMWqQVNpXJhZrKmV8ighAIoF5nMaNFDa4ffse1BhoWx/DXnkC580=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
+	dmarc=pass header.from=<sebastian.reichel@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=TPHbNQ6HzT/G1V9Cy1QkMobNpTKGiibYLQ9OD/3++6BiD7VHEQaqPyx4PIhBbSqStD2bQqIxkr/nK4exLe6lVNXOEVI/eoD5nnchOkWdIRMVqEcr77sKsKR4HmeB5PeRAyCKlT1qbw9qsXIlynawPEQJwHY3FYJKl9yGzFdZYV4=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=rHdGbNqTH2h2SMtfxvuqeZ54p0OxCmx8zMIz2bj6SvA=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797141085675700.5663189275591;
+	Sat, 12 Dec 2026 21:51:25 -0800 (PST)
+Received: by venus (Postfix, from userid 1000)
+	id C685BDBA308; Sun, 13 Dec 2026 02:40:15 +0100 (CET)
+Date: Sun, 13 Dec 2026 02:40:15 +0100
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: Vladyslav Tymoshchuk <tvlad744@gmail.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Abel Vesa <abel.vesa@oss.qualcomm.com>, 
+	Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>, Joonhoe Kim <26rote@gmail.com>, Zhendong Liu <yzddmr6@gmail.com>, 
+	Jameson Thies <jthies@google.com>, Ivan Ezequiel Rodriguez <ivanrwcm25@gmail.com>, 
+	linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, linux-usb@vger.kernel.org, 
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] soc: qcom: smsm: disable per-entry IRQ before domain
- removal
-Message-ID: <20261213131140.geWnkZDw-lkp@intel.com>
-References: <20261212092845.2753155-1-haojiang@stu.pku.edu.cn>
+Subject: Re: [PATCH v3 7/7] power: supply: qcom_battmgr: Allow charger
+ changes to wake up the system
+Message-ID: <ax31mmrJkgbiZXJL@saturn>
+References: <20261211161608.1773-1-tvlad744@gmail.com>
+ <20261211161608.1773-8-tvlad744@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -87,38 +75,52 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="upcqv3wuobqdld2l"
 Content-Disposition: inline
-In-Reply-To: <20261212092845.2753155-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261211161608.1773-8-tvlad744@gmail.com>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.121.42
+X-ZohoMailClient: External
 
-Hi Hao,
 
-kernel test robot noticed the following build warnings:
+--upcqv3wuobqdld2l
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [PATCH v3 7/7] power: supply: qcom_battmgr: Allow charger
+ changes to wake up the system
+MIME-Version: 1.0
 
-[auto build test WARNING on abelvesa/for-next]
-[also build test WARNING on linus/master v7.4-rc6 next-20261211]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+Hi,
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Hao-Jiang/soc-qcom-smsm-disable-per-entry-IRQ-before-domain-removal/20261212-172845
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/abelvesa/linux.git for-next
-patch link:    https://lore.kernel.org/r/20261212092845.2753155-1-haojiang%40stu.pku.edu.cn
-patch subject: [PATCH] soc: qcom: smsm: disable per-entry IRQ before domain removal
-config: sh-allmodconfig (https://download.01.org/0day-ci/archive/20261213/20261213131140.geWnkZDw-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213131140.geWnkZDw-lkp@intel.com/reproduce)
+On Fri, Dec 11, 2026 at 06:16:08PM +0200, Vladyslav Tymoshchuk wrote:
+> Do not do this for the SC8280XP and X1E80100 variants, as their
+> firmware sends no notification when a charger changes.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261213131140.geWnkZDw-lkp@intel.com/
+Is that verified/confirmed or just an assumption?
 
-All warnings (new ones prefixed by >>):
+Greetings,
 
->> Warning: drivers/soc/qcom/smsm.c:120 struct member 'irq' not described in 'smsm_entry'
->> Warning: drivers/soc/qcom/smsm.c:120 struct member 'irq' not described in 'smsm_entry'
+-- Sebastian
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+--upcqv3wuobqdld2l
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsd93sACgkQ2O7X88g7
++pqJgw//bbn5fUOj8UY105Bs6MOtcM9zaSqSAUOErK10/27mdxdX5EqPKwjEYDS1
+1UY527fdlV/Gpv0t/NF1uLEgRH5q/i/OyMqpZvc/5xDgFxo7uCk1xOuIIWbpbh5c
+omobH13uZkw7HPGaGwOY9/LG4XeJXpK47nEcBnh/MS8Xoh7vLAsMPJOZJjU0/Y4d
+0ivwd8yI6fvds/h0hoCICXjmdLUMNpnrguC6QvNGvjhepA4a16XIQL+iF5Ckjo0r
+8nQihmMxYAkR/P82j1nYIp7HYt8Qf0WO6X51GAFHoCi4VN+zStAhg5ZP2jlp6QaR
+g5jlpfNiGFAEfyntrCt1A8xR+fUPq814cCoh0P2hAm0/+E85uBbBo1nyq3ARfbvH
+8Ayif/Ys/CtCDlt5JRPHtVIqBHsmfy/SLX86xZ3s6xakb51zJHP0dpd8gBSosSZ/
+ZNIgjOO0KQkIatCuHbhvL9qdgCETSIIx/nFojKNuZlzJnkuaXqdI6NlMG1pAZT/H
+vrL5wU8EhAcDjIMr0naQ+//23qCZzUpODEAkFR3d9WLBVzgnek8v61l0qAxBAXtQ
+ADCbzzffrp2d9j+e+FqOymzmYYaaT5xZ0z83YvGSgHHJdiZDEQBEUAuRFuYYBtkC
+g6kY9gi/Z1/mJmPvww4RyDmzNdgA/yeV1LPhe8ZHsoNvEss94Ys=
+=cZAd
+-----END PGP SIGNATURE-----
+
+--upcqv3wuobqdld2l--
