@@ -1,58 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.34.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797154433;
-	b=5j2MXYO1m/XHofmIAuG7jSM0by4v0avyTkgwIw9bX0VDPOAviEqvPFDrnyn8TCaGSTnN
-	 NXlu3BvOgWCwlBUfE6TUf9wmi3SKAPy0/J16L03Xp9NIW8/59y1IbxSaPkOJUB661tKN8
-	 F1DILKRpbKQufAoWoQH7INIvEo//dy222OQ/8xa8JaT8EP6xX63GiCNaflHk1FwyG0bph
-	 ufl5miFXt0Jo1Ca9aijZMYTWPI/iWYHOYvNP7V9VwBC5jFy6vtxYldwvKGUpOmdHE3VeE
-	 XIN4PKiDbqMIqSAFG2UoGsMCGhFBU+jbkfBkvyNiLyag5d0oGygRR2N49P37gXn+Cig==
+	t=1797155381;
+	b=vSLx677hCEV/cV6yXlulchk+07kc2j4XFPVuaipuzlFBK0j/FVf/XMSTlb34QlNHCLnp
+	 AC3pNoTvPOjkjQXO4SrWzhse8K9AWPzBfc2q9sip7nUiMjL23arq9V3mBz4VeHj+oLiyd
+	 TZMfoYP77BrH2dt8QVD+vNJOQDe5jN6YGj5OSEW6E22o35TylWJrWh5u/4r2cx141WPth
+	 W9pQtJ0fRsO6n9wmshGoq/5taqZ1Lm7WpFd6uQUOvwXY0o7DmSwgpm60S3rcVvZmlUJT7
+	 oPaGMiJYbCyNJK7wYu2mZW2dAOH9v6tID7qBSBlSSuiQpRZjTMxtwJi1FubEY18LIcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797154433;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zQGJX9lIdA3wFBIIvlEtcf0pRxMNBzt4JYXykAuU4dw=;
-	b=wmI4SAiFN9rYfZRc6KGhfcZsw8ZCB7R4kglsv87eYu0IqfzWRBHUNSqjjOOd96ysscQT
-	 Tig3wOh0cUE5d0f4bjGk6aaq9N3I77JNdr+LWs1dh2BWtCl54A/jwmM6PdGhI8ie94whG
-	 Gfpd9RTN8uR/8z7vBHhiLW/LXzAf86JEpur79DXBN0aTUFYvd2z6QM7b+y67Dn4y1gdm4
-	 DFZBDtRUqu+5IWTVMD8bZK36SyKKKZlIVK6MNxpdhhnEAO0U2QFi34WYQWy008V1ouJhc
-	 bTZk4ZaWrpPSbIeVzs7D1DG9lpp7IS0ezqdhzJjOisRYP29UOdpiD9Lcslhz+/gbwLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797155381;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
+	 X-QQ-RECHKSPAM;
+	bh=a+6tmimrCj4by3Mw44eINlqVw2OP0HiFTZ4cn7VQeDI=;
+	b=PT7h7dwtiOTOH3iqX24lABW4r/yJSsWcM8P/r8cxo1GpiQwt/LxKvMd8W6EdmAsvF0R6
+	 w5WKogGV8nnIy9S/bRIm1slBTzFMvYtkak7JRzOlTRYrJfdPNRpgOJBQy8cHEguRxb7/p
+	 vsozWcxTOAkO98fqwnd9BBjxNtChqYbK9/Lu/zDsKOw7OrcgfFWriWXMBdlTatkRX5Zzt
+	 mtkmcS6DJAM9QaKMUdVzUmbIFp0Uyx58TvsNjgzHlt/SZ9iqEMv0n3s7XQ/6OAr7INvpc
+	 PyIzkpQE9ktg/i0A3H6DSrX4H//QvoWx1M9w1+EBizEG/QWyZPn8IpA7wTVy0cDQqlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yPcs6Gw9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=radxa.com;
+	spf=pass smtp.mailfrom=radxa.com;
+	arc=none smtp.remote-ip=54.206.34.216
+Received: from smtpbgau2.qq.com (smtpbgau2.qq.com [54.206.34.216])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFDEB606A327;
-	Sun, 13 Dec 2026 09:33:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yPcs6Gw9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFC5D1F01568;
-	Sun, 13 Dec 2026 09:33:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797154432;
-	bh=zQGJX9lIdA3wFBIIvlEtcf0pRxMNBzt4JYXykAuU4dw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=yPcs6Gw9Y3+Bl65zaZL62PLxlzx+l+BxI8ua2p7Ph97XdxjL2yvPqdSPUKpIkhw6z
-	 mNsRnZRbJTbQEnWOrSOddqzFKHmSzSkbqGHIf6iUYyqlGNLBdEtaiqDPQSnInO5M0m
-	 HsMxQpBc0m/hH0SeWmmj/UAy/IyFUnbT6XTOeR40=
-Date: Sun, 13 Dec 2026 10:33:46 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Yun Wang <arsenova@a7snv.com>
-Cc: "stable@vger.kernel.org" <stable@vger.kernel.org>,
-	Sasha Levin <sashal@kernel.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
-	ZhaoJinming <zhaojinming@uniontech.com>,
-	"linux-bluetooth@vger.kernel.org" <linux-bluetooth@vger.kernel.org>,
-	"linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>,
-	"regressions@lists.linux.dev" <regressions@lists.linux.dev>
-Subject: Re: [REGRESSION] stable 5.10+: hci_qca oops in qca_close() on
- unbind; please backport 21139b3ac62a
-Message-ID: <2026121306-trickle-frighten-eea2@gregkh>
-References: <G3Xw3NyPAgmXZsDjQH4tU2uS8QdQspfzFZ7_gCKdCbvxt2UOiN87itpBBIrEBVvbcCqNSAy5pguTtfkeVdjuQUXKO8t46Xq3bloTNrM2fqI=@a7snv.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD634606A327;
+	Sun, 13 Dec 2026 09:49:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD634606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
+X-QQ-mid: zesmtpip2t1797155366t3f69ef3f
+X-QQ-Originating-IP: eRg4OsU+Ri/Z4wJpL52jM3U7uB9WFGEMqFk1fhNPNsQ=
+Received: from [192.168.30.32] ( [localhost])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Sun, 13 Dec 2026 17:49:24 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 12799461276745379536
+EX-QQ-RecipientCnt: 15
+From: Xilin Wu <sophon@radxa.com>
+Date: Sun, 13 Dec 2026 17:48:59 +0800
+Subject: [PATCH v3 01/10] firmware: qcom: scm: Allow QSEECOM for Radxa
+ Dragon Q6A
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -62,82 +54,74 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <G3Xw3NyPAgmXZsDjQH4tU2uS8QdQspfzFZ7_gCKdCbvxt2UOiN87itpBBIrEBVvbcCqNSAy5pguTtfkeVdjuQUXKO8t46Xq3bloTNrM2fqI=@a7snv.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261213-dragon-q6a-feat-fixes-v3-1-d8bd3ca545bf@radxa.com>
+References: <20261213-dragon-q6a-feat-fixes-v3-0-d8bd3ca545bf@radxa.com>
+In-Reply-To: <20261213-dragon-q6a-feat-fixes-v3-0-d8bd3ca545bf@radxa.com>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ Shigeaki Asai <asai.6265@gmail.com>, Kel Modderman <kelvmod@gmail.com>, 
+ dragon@radxa.com, Xilin Wu <sophon@radxa.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=830; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=dsIIgpAhk5JJWeCSDCy2RF1bOI8nWLiFjAionASXv2g=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlyWQrumSdWFB118Fqz7eDkvjl/a+POfws+8bTbe6Lvg
+ saiRX5rOkpZGMS4GGTFFFkU4hnmslfmXnsqVqoHM4eVCWQIAxenAEzk9jaG/5ELOg/uM7lhc1zS
+ ZOIbDbud2554dvElzT3wqktsmWxkYyTDf6ebIctlv0gfOxUfe+Sj87Qw6QbjScc4rK//FPu0iIl
+ djRcA
+X-Developer-Key: i=sophon@radxa.com; a=openpgp;
+ fpr=205F009D07796DD6E516752E32C31567AD9E324E
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: Nr9+mHXfAFYqUUe3Mm7tTuuFgKzZ6GYLOlveioTUagOkZgUmj6Lfw0HO
+	TdVVl6wUPzWxt9dTivn140CfaSGf2UOXGPMzJnAqN8PS7O79ZXjvFpkyq/QWDSBwFWN3BcT
+	dCbpNApcMomBxump303eWalEi/f1CzRcN7KN1lEOZ8Y63HYdg3aCGND6TZN1JWtlaQ/7PkM
+	Iw/58PhaN9FYoFFdNhHdse/InDNc47ie5VY5gpk/Lf+hZzZDqU1JG9TOBoJ9SVklIIQx1iu
+	W8V/VlXlD/DTUj0Q6cvunltCTIuQxxsYMjEeF4z3e23PVV9Mi+UDiFuZqywXA8k+jlc5kOZ
+	0q1B+wBPoly0IxD7tAdJx6w79XZNZi00pGZlNs7oj7n/XRdEbZZUPs7mbln2uIkM3PfNcr0
+	8spD7UsCCvMKFVRQRty0myrp0q8KmpNYCry2k5GvbOATrDPWwsdrUeyYyvkB+EV5Q4Rz+xN
+	5guBOZk/T//vd6WuZGqr+AAUFI4alRw3QFoLbXyMJcWtnPh7fd5fz8eQNfc4xVNAmvqzeDt
+	ksurKR+/XGvtCOUeA8XlqgYBd7zpQc+LD8vN647n8vAWD24G3vwT3x/G/wzrhJ/CPb+xcjf
+	frDhDIcV+qO+hF/hlrk4F3iw2J9m8nqZrgN++dEKhQQFzL/0uJEnIBxK3S67lPWer/WL4xe
+	6DS++BMyKxu2XsQ0ggi065Wi56InkfWApSCP8MD+MSyV8ir6i1CQ1rE0wqilfHmBVeETFp3
+	PO2E1aa+NE281Ko/w1FDyJBX2kWDonBtysFG7U6tNdri1SfLZ77FnpZSswMsMQHM9KYyTJA
+	GIF2sMGbesGeqWSFzcxyngvq1HC8XHkYj/4ZIjqSm20v6zhE5TWwuYo58O2faHAgF4viRKh
+	o3GlO4gNWV5ewuTlEZPKmG+5DehYvC9d2gfrGf509JX6Z9VgKmMVkVnKnOZD5M0SMZDCjEb
+	L0Xox2GqLxZsp6YE23RGrF7FHqN4pveF/+1ItD0RSMSc4sxj5rqOK28Vr2BmIy/KQv0Kciq
+	teRakVM66+k8zp+aBho0NdjlRKym8=
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+X-QQ-RECHKSPAM: 0
 
-On Sat, Dec 12, 2026 at 06:47:24PM +0000, Yun Wang wrote:
-> Hi,
-> 
-> eeca795cec6d ("Bluetooth: hci_qca: fix use-after-free in ibs debugfs
-> files") carries Cc: stable and was backported, but the commit its
-> cleanup relies on was not. On the stable trees, unbinding a QCA serdev
-> Bluetooth controller now oopses in qca_close(). Seen on v7.3.7:
-> 
->   Unable to handle kernel NULL pointer dereference at virtual address 0000000000000098
->   Internal error: Oops: 0000000096000004 [#1]  SMP
->   CPU: 6 UID: 0 PID: 6070 Comm: bash Tainted: G        W           7.3.7-sdm845-omamobile #1-omamobile PREEMPT
->   Hardware name: OnePlus 6 (DT)
->   pc : down_write+0x38/0xac
->   lr : __simple_recursive_removal+0x6c/0x1cc
->   Call trace:
->    down_write+0x38/0xac (P)
->    __simple_recursive_removal+0x6c/0x1cc
->    simple_recursive_removal+0x20/0x30
->    debugfs_remove+0x68/0x90
->    qca_close+0xd8/0x130 [hci_uart]
->    hci_uart_unregister_device+0x74/0xd4 [hci_uart]
->    qca_serdev_remove+0x54/0x6c [hci_uart]
->    serdev_drv_remove+0x40/0x54
->    device_release_driver_internal+0x18c/0x304
->    device_driver_detach+0x24/0x38
->    unbind_store+0xd0/0x104
->    drv_attr_store+0x48/0x64
->    sysfs_kf_write+0xa4/0xcc
->    kernfs_fop_write_iter+0x108/0x1ac
->    vfs_write+0x2c4/0x488
->    ...
-> 
-> By the code: hci_uart_unregister_device() in these trees calls
-> hci_free_dev() before hu->proto->close(). The last put releases the
-> hci_dev, and its release (hci_release_dev(), hci_cleanup_dev() on
-> 5.10.y) removes hdev->debugfs recursively, with the "ibs" directory
-> that qca_debugfs_init() created in it. qca_close() then hands the
-> dentry it kept for "ibs" to debugfs_remove_recursive().
-> 
-> Mainline is not affected: 21139b3ac62a ("Bluetooth: hci_serdev: Fix
-> use-after-free in hci_uart_unregister_device()") closes the protocol
-> before freeing the hci_dev, but it has no Fixes: or Cc: stable tag, so
-> it was not picked up.
-> 
-> Please apply to the stable trees that have eeca795cec6d:
-> 
->   21139b3ac62ab1599d22e5b33cf571f9ea4193cf
->   Bluetooth: hci_serdev: Fix use-after-free in hci_uart_unregister_device()
-> 
-> What I checked:
-> 
-> - The oops above, once, on a OnePlus 6 (SDM845, WCN3990 on serdev),
->   from "echo serial0-0 > /sys/bus/serial/drivers/hci_uart_qca/unbind",
->   after the controller's setup had failed ("QCA TLV with error stat
->   0x0 rtype 0x4 (0x5)"). The kernel is a v7.3.7-based SDM845 tree;
->   its drivers/bluetooth/hci_qca.c, drivers/bluetooth/hci_serdev.c and
->   net/bluetooth/hci_core.c are identical to v7.3.7's. By the code, any
->   unbind or removal of hci_uart once qca_setup() has created "ibs"
->   takes the same path, whether the setup succeeded or not.
-> - v5.10.276, v5.15.227, v6.1.194, v6.6.164, v6.12.121, v6.18.67 and
->   v7.3.8 all have eeca795cec6d and still call hci_free_dev() before
->   hu->proto->close() (read, not run).
-> - 21139b3ac62a applies cleanly to hci_serdev.c of each of those seven
->   tags (patch only, not built or run). I have not run it on the phone
->   yet; I can test it on 7.3.y and report back.
-> 
-> This was found and analysed with the help of an AI assistant (Claude);
-> the oops is from my own phone.
+add "radxa,dragon-q6a" as compatible device for QSEECOM
 
-5.10.y and 5.15.y are end-of-life.  Please fix up your llm and do this
-correctly by sending us the tested backported patch.
+This is required to get access to efivars and uefi boot loader support.
 
-thanks,
+Signed-off-by: Xilin Wu <sophon@radxa.com>
+Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+---
+ drivers/firmware/qcom/qcom_scm.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-greg k-h
+diff --git a/drivers/firmware/qcom/qcom_scm.c b/drivers/firmware/qcom/qcom_scm.c
+index fa94eaa020c3..d25919cc7dd9 100644
+--- a/drivers/firmware/qcom/qcom_scm.c
++++ b/drivers/firmware/qcom/qcom_scm.c
+@@ -2271,6 +2271,7 @@ static const struct of_device_id qcom_scm_qseecom_allowlist[] __maybe_unused = {
+ 	{ .compatible = "qcom,x1e80100-crd" },
+ 	{ .compatible = "qcom,x1e80100-qcp" },
+ 	{ .compatible = "qcom,x1p42100-crd" },
++	{ .compatible = "radxa,dragon-q6a" },
+ 	{ }
+ };
+ 
+
+-- 
+2.56.1
+
