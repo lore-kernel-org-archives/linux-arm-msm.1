@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797194024;
-	b=ePswWtMf5CQ/7VmnWXhPPyIaC34ZmwVWct/3qHfI2+qWm6Y6VYpfuRAkCunK8x8wBPJq
-	 efpchq1gOk+LW+6lWcnvPiUd5Dz2gdiBdlcSzFcsimufx+sXhZ8kI0oqkc3V0lwKMf6Sd
-	 RfHpOQzdK3JnXdrN+X2x0d2jmQJsp2qR7Cm9kffSduYffEJbWy+2Z7PLydPsZVuGpCxs8
-	 TQaoyzSYsHifgn7wTGrkOQj6BDvdFqX2GwyrIcB5VRMeoL0UVefMfowE4Y/tEZYP0xcAB
-	 1kZwmFTBndLbws3zFeco3a/Xqm/jtl93qx40eZDEzFUWw7NdltZPCD2ZZ2+1dnecshA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797194024;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5sG2RMNKj5IDM7Y/gDvwdiHu3v8OZUq5yZ7WWiaRSIY=;
-	b=5CZ+Y5zn1/XJNfldoxoITROdVS8hnXVyFf8Vt7In19r34OjSqNppFSjKHtACgq3fC+2k
-	 pVmJTT/Yh/TwHIZ3khbTZvE1X4T3kYza+ccaSqno1+p46qEBxzYQem4rtM9HybQMIp2jg
-	 yJDX5BnUqGnstYBwjRH9OXwdJC7RPRm46CsWcPSKa8K/nQZIp9jdNtLHwOVTVkcmusCkK
-	 BdZgxoOoXFMUeqyIoVK+DQY4boAli+8cHy3MqxZmVE6al/+sRXWMgC+jaTrvZC8Gdg43b
-	 gjLyRJDlgzhN4WLSkTLJZZ/TL2K+eJH7rJiDPDN1c1vLKkgn4vaBcn4Bgpw16HCtYKA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipQX+UbC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2331606A31D;
-	Sun, 13 Dec 2026 20:33:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipQX+UbC
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797194023;
-	b=mhGfVguSEz++s3TrEnJ72m3vD1STmJZpc/tBJ6jDM6AcVD/Dmp2RkO8FtG5CzbGhu4dl
-	 ZiPL2jZaRwBb9Nc9rtBx15VZBh7/qErPR5qBMXGOAumVeYdPHvaaALRoeHodCJHRFA0o1
-	 /FEvm5awbEogTmg5j8/WaM/4pnMBUbuqCXP7ag2B9aW3r9e060Kht6JTHiRxcpXWrBPz2
-	 saKeeaK/et3hu0vRzcHv/kubp0bg2ryduBYu02N3SHxZCEMdAOoeojbaL4N+dmpt87/xt
-	 +rcBbNUS+ZscHEd9IS/18UgrXMft5lB6JDnXb2WP5/ZqTcDZBUJSzlbWM6GZ0QkvHZg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797194023;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5sG2RMNKj5IDM7Y/gDvwdiHu3v8OZUq5yZ7WWiaRSIY=;
-	b=uu9JmD6aoujSB0Q8WevlDNQJoivk3ZJSC3O5iZmU2ihj9A5pWlpg567R+NVnjSfsheSJ
-	 PXQ5Hoy8COd6GUz5e20T0ThAU621Dry2AQ/nPN10faqvkI9iNPcmfaVTi9HIChB3ZKyK5
-	 i7Mtdk+tmCey3Aet+2V1ix/jv0HAzekSvVNvfBJAdPKJusyrJqwNc2IECPade9MZK1owr
-	 qPN0blQuAl65MF0pV4DkPvhCa9qYb8IARlxO/E5c5h0lAi3NZpFLXgDcPcoCQexj6wIne
-	 qadAqs28FCM8bGzhqQAHAIuQlrCxDKJy4clzWqHrPmN/L6FZQPKd31UbtsVxzQK1Pww==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797194050;
+	b=IUQLW2snRe8WSshPrG3emneGXmRw6rnNb6xwK2IjEynzqesxEtWiNN+lmGjH2N/pHJqw
+	 sAFzYUaxQDPSFvHQ0sucHbDNbDrSCpySkCYci8nN71TGacbBUTuLcyhVjp5M7ItMLie1M
+	 nborpUGHyIV5/1IemrxA7IjuMGkeiE+5Eii9QEvHuhXFDUF0eDO7a+1o/ghsRVopE1XS4
+	 fa++FnOXVMPXBIxvym/5Q9LLuAQo67k2UbfKMOGHcdXrSwDG63dRCvvBO87Q6AZsVPcMJ
+	 wjxApChcGSdiybbTHpS9jvvalyQ/VPb9ShpwlpeDtXU4zXxS/EA5LPkONJ+gAvxLj/g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797194050;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=mxWZDpKykrbDylFj9ZioehwYqycl/Kg3AmQZwbqWzzg=;
+	b=XObUhnh/4H2vP8iONeovR2miFkh/g8PSq8O4N/FPoTu17NgEzkYlxpH3AF+2s1N0xwgv
+	 HJjszBjWHk3g8RjCrX/pecUQa2bAzQfnZisx4GQDdMM0/8qV8eYNCV7xmZk77sD8/A7Iw
+	 83QyJ+tuMLC5zM49jOp7POG46neBKwIa1fVwYro4YFW5w5AKWUnAgnjqMlaDA26R/vm1A
+	 MY6NZMSXgp8Az5nviB2m1+Y8yLoWq+2+9t2qyf934S8SYAQwN+nhFwwQl60jGiPuOA/Bn
+	 FgoGRDNaWO379eiDZpSrTjzagrso8q8ZhxloYAYXbooJF3agvprPO1dhSwzfsuXAqfw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HW510MFD;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E35F71F00936;
-	Sun, 13 Dec 2026 20:33:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797194023;
-	bh=5sG2RMNKj5IDM7Y/gDvwdiHu3v8OZUq5yZ7WWiaRSIY=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=ipQX+UbCyM+OGe6VfyjmX7LVN2FQMXEVh2XHsIIrwHTdiHfbnuUyLjAd/imwkzMiw
-	 /Sx/7K6UtdTMZPJQ+ckLDoYN5MYHyX51arQ156Nbcj1fXkzodWx6gUW7vMVfTLu9vU
-	 zdNhYFgq0t5BUAAiM/QRA7ifumpyAB9Ce79XANIaBFpCOLeTo+WZZvbe2PdFpE32Ar
-	 VPuV4e4h5+9pa+t+O9Q2EReI6/3BInHGDBmjPmGbqlA5Sz6zA2iaUIyuHarvndsOrS
-	 8Nlkf/oC6x52D6VBxwav7aZLzDY34N4C/FgnuwNKqKP0Tx4Am8+rIC/lz/0puab+AG
-	 u58GiRwsq9kwQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6F47C53696;
-	Sun, 13 Dec 2026 20:33:42 +0000 (UTC)
-From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
-Date: Sun, 13 Dec 2026 21:33:34 +0100
-Subject: [PATCH] arm64: dts: qcom: sdm845-oneplus: Align battery design
- values with BQ27411 OTP
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AB23606A32C;
+	Sun, 13 Dec 2026 20:34:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AB23606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HW510MFD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=mx
+	WZDpKykrbDylFj9ZioehwYqycl/Kg3AmQZwbqWzzg=; b=HW510MFDK7GFSLkAE8
+	FRj+TKUoI6dJtKfdBR4oMxNdHGRh4vsXdx/nNxFWayAm9wQ99NQLz0RMwoReJ4ci
+	PBlXhEQD6usr9nDbG3W+YepFb4ztv0EfyrEO46BJEC+RlM/LTD91xKrEAhymvu9x
+	gK63KGNpTzTHLVPzxC2EVXqjc=
+Received: from localhost (unknown [])
+	by gzsmtp2 (Coremail) with SMTP id PSgvCgC3vygrAR9rl5DWKw--.15451S2;
+	Mon, 14 Dec 2026 04:33:48 +0800 (CST)
+From: Yong Zhang <zy349931@163.com>
+To: andersson@kernel.org,
+	sboyd@kernel.org
+Cc: abelvesa@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	Yong Zhang <zy349931@163.com>
+Subject: [PATCH v2] clk: qcom: clk-rcg2: clear the force enable bit when not parking
+Date: Mon, 14 Dec 2026 04:33:47 +0800
+Message-ID: <20261213203347.26546-1-zy349931@163.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,128 +64,69 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-oneplus-battery-energy-v1-1-bf04c78ccf78@ixit.cz>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBG4auQWTsJraRGr2JclPKDNaaQmUIkh
- LtTdfkt3ttIIRFKt2ojwRI1jqnAnCoKT58GcOyKydbWGWvOPCZM71m59TlDVkaCDCsHoLnWl85
- 511OJJ0EfP7/x/fG3zu0LIX9vtO8HuXkW/noAAAA=
-X-Change-ID: 20261213-oneplus-battery-energy-cee4907d6a6f
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Casey Connolly <casey.connolly@linaro.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- phone-devel@vger.kernel.org, David Heidelberg <david@ixit.cz>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3491; i=david@ixit.cz;
- h=from:subject:message-id;
- bh=b0HfgECitlViCK8p6g8O/LAq6ETcdAJfJdcxrHUCMV0=;
- b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrHwElDX3VI4SZsuJKKZj7Ega9h/GlTjQUy0La3
- hyxDnQB9CuJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCax8BJQAKCRBgAj/E00kg
- chsbD/9fF6rNXm8QmokO+0LXDfTbaIp8qv8P3Knt6duz3khrKlazXqxEo17Ya2aeQbEsx6RUCwQ
- wscPNMzK9pkEGPDgNQ9py7PJLPvJPeQL3zoC2IVjg6AzVA7rXElcG2Xx5Gookq/xVCDsALMpJzz
- 9IMeCqf7PKrPZdiGqZHzRvUSKRygIu1qsye+2df9MuoXHOyqGjhBmd07rwFIwJqpv+3acj/P8OW
- VD0IqxdI4hBeFDJ0VkM/MjpPuASG4HpfGnRT3JeBdB/pwNy5MieH4glii7mId3K6x6Vi21p0C5b
- /v8MOyS0q4mMI9Q7xegDsXEbsT6XFnuAUjCh46/m1K8CJC7tkU+sOK3cxf45Q/gNXqZE9M/eI0s
- aSr+60EXm4DCkZOSviyAlriTTX9pyIsMtgfszEZSr1apBS/9CtaKxEga/6BymNpg0R9GrQcV+cr
- Y6OAYmLv/0D6gQgCNsDT5FsYVTDgEWtdJO+Wzj+DaWNQrYkCJi4pCbuNPcZUyRLh3zi8Iy9QdF/
- VliR5WqEUcBfn2jXXHt/wB8o/Cy8Js3tto7rrqt1xbLQVWahoZldSxGX2mwW/X6HXDxEKDKEZsD
- 1OQRQanwrF/LtjYejOYPKVDs18QWeMIJw0y5m+SXUuCs87BQxBQX3VtKi7KIV5CcP/DRxk1SDwk
- 3fvUDg4EbNY3P6w==
-X-Developer-Key: i=david@ixit.cz; a=openpgp;
- fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
-X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
-X-Original-From: David Heidelberg <david@ixit.cz>
-Reply-To: david@ixit.cz
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PSgvCgC3vygrAR9rl5DWKw--.15451S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7AFWxur17uw1fXF1fKFWkCrg_yoW8Kr1xpF
+	Wava45KF1v9r4a9F17KFyUKFyYgw4ktFWDJFZ7Wa40vwn8CF17tFy8Ka4FkF98Wwn7ZFWY
+	q3y5XFW8Grs8CF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pi1xR3UUUUU=
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6gzt8msfASzneQAA3+
 
-From: David Heidelberg <david@ixit.cz>
+clk_rcg2_shared_no_init_park() only caches the configuration register, so
+an RCG that the bootloader left force enabled stays force enabled.  The
+force enable bit is only meant to be set while the RCG is parked or while
+its parent is being switched; while it is set, the RCG keeps running with
+all of its branches off, and the clock framework can then turn off the
+parent PLL, which wedges the GDSC that owns the RCG.
 
-The TI bq27411 fuel gauge driver expects both
-charge-full-design-microamp-hours and energy-full-design-microwatt-hours
-on the monitored simple-battery node, warning on boot when design energy
-is missing and otherwise reprogramming the RAM-backed data memory
-(Class 82 Block 0) and soft-resetting the gauge whenever DT values
-differ from the chip's factory OTP configuration.
+Clear the bit while caching the configuration, without parking the clock,
+so the rate is still left unchanged at registration time.
 
-Dumping BQ27411 Data Memory Class 82 Block 0 (DeviceType 0x0421,
-CHEM_ID 0x3859) over I2C on both devices shows the factory-calibrated
-OTP values:
-- OnePlus 6 (enchilada):  3240 mAh, 12474 mWh (3.85 V), 3200 mV terminate
-- OnePlus 6T (fajita):    3640 mAh, 14014 mWh (3.85 V), 3200 mV terminate
+Tested on the Xiaomi Pad 6S Pro (sm8550) with the msm driver built in:
+the clocks that use these ops, including gcc_usb30_prim_master_clk_src
+and disp_cc_mdss_mdp_clk_src (which uses them after the dispcc MDP RCG
+change), are registered successfully and the display works.  The
+bootloader does not leave the force enable bit set on this board, so the
+change is defensive there.
 
-Add energy-full-design-microwatt-hours and align
-charge-full-design-microamp-hours and voltage-min-design-microvolt with
-the fuel gauge's factory OTP values so bq27xxx_battery_settings()
-validates cleanly without warning or overwriting the gauge RAM.
-
-Fixes: 12dfb002ca01 ("arm64: dts: qcom: sdm845-oneplus-*: add fuel gauge")
-Signed-off-by: David Heidelberg <david@ixit.cz>
+Fixes: 7b6dfa1bbe7f ("clk: qcom: gcc-sm8550: Don't park the USB RCG at registration time")
+Signed-off-by: Yong Zhang <zy349931@163.com>
 ---
- arch/arm64/boot/dts/qcom/sdm845-oneplus-enchilada.dts | 5 +++--
- arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts    | 5 +++--
- 2 files changed, 6 insertions(+), 4 deletions(-)
+ drivers/clk/qcom/clk-rcg2.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/sdm845-oneplus-enchilada.dts b/arch/arm64/boot/dts/qcom/sdm845-oneplus-enchilada.dts
-index 276217f7216b5..31f06267e914d 100644
---- a/arch/arm64/boot/dts/qcom/sdm845-oneplus-enchilada.dts
-+++ b/arch/arm64/boot/dts/qcom/sdm845-oneplus-enchilada.dts
-@@ -11,18 +11,19 @@
- / {
- 	model = "OnePlus 6";
- 	compatible = "oneplus,enchilada", "qcom,sdm845";
- 	qcom,board-id = <8 0 17819 22>;
+diff --git a/drivers/clk/qcom/clk-rcg2.c b/drivers/clk/qcom/clk-rcg2.c
+index c44c51d86..bdeeea09e 100644
+--- a/drivers/clk/qcom/clk-rcg2.c
++++ b/drivers/clk/qcom/clk-rcg2.c
+@@ -1563,13 +1563,25 @@ EXPORT_SYMBOL_GPL(clk_rcg2_shared_ops);
+ static int clk_rcg2_shared_no_init_park(struct clk_hw *hw)
+ {
+ 	struct clk_rcg2 *rcg = to_clk_rcg2(hw);
++	int ret;
  
- 	battery: battery {
- 		compatible = "simple-battery";
+ 	/*
+ 	 * Read the config register so that the parent is properly mapped at
+ 	 * registration time.
+ 	 */
+-	return regmap_read(rcg->clkr.regmap, rcg->cmd_rcgr + CFG_REG,
+-			   &rcg->parked_cfg);
++	ret = regmap_read(rcg->clkr.regmap, rcg->cmd_rcgr + CFG_REG,
++			  &rcg->parked_cfg);
++	if (ret)
++		return ret;
++
++	/*
++	 * The force enable bit is only meant to be set while the RCG is
++	 * parked or its parent is being switched, so drop whatever the
++	 * bootloader left behind.  A force enabled RCG keeps running with
++	 * all its branches off, and the clock framework can then turn off
++	 * the parent PLL and wedge the GDSC that owns the RCG.
++	 */
++	return clk_rcg2_clear_force_enable(hw);
+ }
  
--		charge-full-design-microamp-hours = <3300000>;
--		voltage-min-design-microvolt = <3400000>;
-+		charge-full-design-microamp-hours = <3240000>;
-+		energy-full-design-microwatt-hours = <12474000>;
-+		voltage-min-design-microvolt = <3200000>;
- 		voltage-max-design-microvolt = <4400000>;
- 
- 		/*
- 		 * Typical designs have multiple charger ICs which can handle more
- 		 * current but the OnePlus 6/T do not, hence the lower limit. This
- 		 * does not apply when using the Dash Charger, however this is not
- 		 * yet supported.
- 		 */
-diff --git a/arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts b/arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts
-index e9d1a1c6ac596..c586ea838b42d 100644
---- a/arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts
-+++ b/arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts
-@@ -10,18 +10,19 @@
- / {
- 	model = "OnePlus 6T";
- 	compatible = "oneplus,fajita", "qcom,sdm845";
- 	qcom,board-id = <8 0 18801 41>;
- 
- 	battery: battery {
- 		compatible = "simple-battery";
- 
--		charge-full-design-microamp-hours = <3700000>;
--		voltage-min-design-microvolt = <3400000>;
-+		charge-full-design-microamp-hours = <3640000>;
-+		energy-full-design-microwatt-hours = <14014000>;
-+		voltage-min-design-microvolt = <3200000>;
- 		voltage-max-design-microvolt = <4400000>;
- 
- 		/*
- 		 * Typical designs have multiple charger ICs which can handle more
- 		 * current but the OnePlus 6/T do not, hence the lower limit. This
- 		 * does not apply when using the Dash Charger, however this is not
- 		 * yet supported.
- 		 */
-
----
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-change-id: 20261213-oneplus-battery-energy-cee4907d6a6f
-
-Best regards,
---  
-David Heidelberg <david@ixit.cz>
-
+ const struct clk_ops clk_rcg2_shared_floor_ops = {
+-- 
+2.56.1
 
