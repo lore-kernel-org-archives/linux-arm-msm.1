@@ -1,53 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178419;
-	b=MNc4rUpDmPl72XqLpneqrcd4zEk04vimK/ovfYf6X0VTHIVg4Uc5AdoQ5IBkh38gvWvN
-	 /p+yRJanfaRvNLDlemv0upPl9O7fLxmnFVqqdub2q+qMcxy1W8xWLV1rUt6RjH+307R2j
-	 NwXF+xnkRE8mLVdFVKV/RU67gKVTh3QJk6096LMkEhsKICvtaMyfcTizdpll7kLgszPps
-	 0KQB5OzbcKIOq9uQnYkeoMCs4Q71XhZjS+j6Fko7kqZb2/vi8g7ywPASb72Klkz1XQX7z
-	 E+g6+mUHOGjkUzpDBqeH3OkAm18B42GVenGaGxCCwu/jYxY7TdDUPRFzZn+eldnDpbg==
+	t=1797178499;
+	b=vcSqMCoL3JF/gIB0+Khu4+xRcB+Z5sXwgBy147UMRtECrisoCTkF68ijfxNehhXlJa7n
+	 9No0TPz1cMsPfInK6DywvItTrgRtt0reZ+mKOG8ht9yuVdGPTVT6VPifIxaJOgSEd/Xge
+	 ENIPRviUAl0xO77eraeKvK+xm/2YupJQxLO3psFB6CdmczEBJE3ogs2IS67UjBtLqKCN6
+	 F3VN8cWSp25Ur3VLYllFsD3cuPw46BcubwBec62cv/4wK8pXfiMe7VIEBj7MWwA/1puGu
+	 f2CfZUZ/Y3S9F1gDfbZKiFDNT1hZWth7BalGRADVpKexr1dTfa5EasFl2MvsNg6ZuWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178419;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Pi/ZAZkUA/bqgDwP9smiesNSr6ILjk/mzWJ+aeak3+4=;
-	b=X90CCnYvCTEPu5tgwUGM4+pLYg7ll50nBE86epBN5Eibe83zaBVeU3/wyy4e6PHUfA88
-	 jhQd6PM3uZjw4YspSYGDuD21NNS/ZI1jB8sCCuoD0sS93Wh0aEUthKDV/anzqKg0qhPqe
-	 DQyUJH4GE2FXIJ1fOjhOfrBeqEzNCtye0jr2KfxarXe1jG77VNyKBiUdY+g0LkmmcD2rZ
-	 6ND7c8qWAl7xfJyG5qHTyKeTCO62TAYtbDQVo8Hvr57qLRqVRZ6hLKC+rih/3f3NOCV8j
-	 xRgP4EHgRo1YrtRlSZn3iKOT5O0hjijPN7+GmnMrOeP1POLc+vgsjsGi+6BFNMceZ3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178499;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=LC/G0P/Oap/RXDJMPPTnNbnj7/h5aea03eBgEHGyX20=;
+	b=TL7UEdxXWKPkciSREi8JZqyJEexQffc1ijeNbb3S0yFjlcpBy2kJStgXNd1jSgBtrtk5
+	 4sylH9ET7ItBFlI4Sjec1MBYjnZDCTsp0Phd0M2rx1NXzngrO3UVYTJMNY8LUN5OSUz0H
+	 Wigk7w4hTbkpdv/WdQKxVJYYnWM/yutt8qyVRYgVtsJmOY1NxP/GV8lGQnriPMlSggcf5
+	 rpHnyvFaOfC8czo4S5LzorHrBpTT/hXZeOp2Bv0eAelBAK9P3cYfT6n56Suqn7ZyhIcLx
+	 rG7qh5yUpCFKrCC7wgI/gWyvWeJ29iczdMZST6h3Qau5Hnkvd8m5QnjxHpAeoExrc6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1V0bZnq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ETNPhT47;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2DBC606A31D;
-	Sun, 13 Dec 2026 16:13:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E0B2606A336;
+	Sun, 13 Dec 2026 16:14:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1V0bZnq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 006181F00936;
-	Sun, 13 Dec 2026 16:13:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ETNPhT47
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9984C1F01567;
+	Sun, 13 Dec 2026 16:14:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178418;
-	bh=Pi/ZAZkUA/bqgDwP9smiesNSr6ILjk/mzWJ+aeak3+4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=P1V0bZnqn/ht/7bziCeDWoa7uAkfggMcf4prBweIBGGeuZhpzM+irRa6HXX67BK21
-	 ///3+aZTNDLJhnz4u1shwLu9J3RYdgGzMngNLo1oSItAoq8gugOU2a+gofqJvM5ck0
-	 +4IkAmLwjjLvgHK4kFnnnv7pCKEB09VIOQ6LztQjcHzxULpN3yRiEmd7uAmWY10tuE
-	 IWN30LfNd1OZUvw/Qj4ZD2rk2pS6pEtVJLxP39beimvC8cp2lCPuOJbU9MLT2SxAdH
-	 GVo7M/bBQknD/EFUiHoPXRKDk+F+3XPoGRrAHkimU1K5lgDkaj+Fpjxx1EiNT8yrlz
-	 AjxRdxVC1vF/w==
-Date: Sun, 13 Dec 2026 10:13:35 -0600
+	s=k20260515; t=1797178499;
+	bh=LC/G0P/Oap/RXDJMPPTnNbnj7/h5aea03eBgEHGyX20=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ETNPhT47fdqx++37/ujyTvF0X+rDliPBVmOfRJnezEPXrEDPyRlSMuZ1nIZP+ymLq
+	 /SqdXMAKM44CaORer1QAHhmkrMmqO4dCDw7TCgqnoUQ35FdesR5/frv+/Yg5FVjdBr
+	 K3l5UlWeqIFjWkMbJsyJwdF5FYkFgbpGM6fy3f+0G46resv1cy/ixP1grY2ctA72dq
+	 yxk5ueT1C/9xr/oZ4XnCgdAhiMxtQly3frQiTcwIqTnnOACz/Sz6oXHMEe4GPDRHzz
+	 ppJSBnv2Yu7F3lQb5Ui73Ba4s58MU+OvUT2lw9QO1weDa5J4FROv518+QWvJrvmC69
+	 KBX0IvZMxmrTQ==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Yong Zhang <zy349931@163.com>
-Cc: sboyd@kernel.org, abelvesa@kernel.org, bmasney+clk@redhat.com, 
-	jbrunet+clk@baylibre.com, linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org
-Subject: Re: [PATCH] clk: qcom: dispcc-sm8550: do not park the MDP RCG at
- probe
-Message-ID: <ax7DZpKs9Ty2_1LO@zenbook>
-References: <20261213140626.10553-1-zy349931@163.com>
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: mahua-lenovo-thinkpad-t14s-gen7: Describe WiFi/BT M.2 connector
+Date: Sun, 13 Dec 2026 10:14:33 -0600
+Message-ID: <179717849303.1234987.18230427487391233864.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261211-mahua-t14s-m2-e-connector-v1-1-396cd072727f@oss.qualcomm.com>
+References: <20261211-mahua-t14s-m2-e-connector-v1-1-396cd072727f@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -57,65 +64,31 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213140626.10553-1-zy349931@163.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 13, 2026 at 10:06:26PM +0800, Yong Zhang wrote:
-> disp_cc_mdss_mdp_clk_src is registered while disp_cc_sm8550_probe() is
-> reconfiguring DISP_CC PLL0, so the force-enable in
-> clk_rcg2_shared_init() cannot see the RCG turn on and logs:
-> 
->   disp_cc_mdss_mdp_clk_src: RCG did not turn on
-> 
-> The RCG is enabled later by the display controller and works fine.  Use
-> clk_rcg2_shared_no_init_park_ops so registration only caches the current
-> configuration instead of parking the clock.
-> 
-> This clock is shared by the sm8550, sm8650 and sar2130p compatibles.  The
-> sm8450 driver already uses the same ops for its MDP RCG, where parking
-> at probe caused a display glitch (commit 8464e2284fec
-> ("clk: qcom: dispcc-sm8450: Fix disp_cc_mdss_mdp_clk_src ops")).
-> 
-> Tested on the Xiaomi Pad 6S Pro (sm8550): the message is gone and the
-> display works.
-> 
-> This change was developed with AI assistance: the analysis, initial patch
-> text and the device testing were done with an AI coding assistant, and the
-> submitter reviewed the result and takes responsibility for it.
 
-Thank you for your patch, Yong.
-
-Please instruct your agent to omit this last paragraph - you might
-absolutely use AI, but you're still the responsible human. (Which also
-means that you should manually add your signed-off-by when you have
-determined that the patch meets the requirements of the certificate of
-origin)
-
-I'm dropping the paragraph as I merge the change, this time.
-
-Thank you,
-Bjorn
-
+On Fri, 11 Dec 2026 16:02:52 +0200, Abel Vesa wrote:
+> Like its X1E predecessor, the Lenovo ThinkPad T14s Gen 7 attaches its
+> WiFi/BT through a soldered-down M.2 1620 LGA module, wired to PCIe4 and
+> UART14. There is no M.2 Key E socket on the board: the module is a
+> shielded ~16x20 mm can soldered directly to the mainboard.
 > 
-> Signed-off-by: Yong Zhang <zy349931@163.com>
-> ---
->  drivers/clk/qcom/dispcc-sm8550.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+> Describe it the same way as on the X1E T14s, with a
+> "qcom,pcie-m2-1620-lga-connector" node falling back to
+> "pcie-m2-e-connector", instead of modelling the WCN7850 PMU-internal
+> LDOs as board regulators through the "qcom,wcn7850-pmu" power
+> sequencer. The pcie-m2 power sequencing driver now drives the
+> W_DISABLE1#/W_DISABLE2# lines and instantiates the Bluetooth serdev
+> device based on the PCI ID of the WiFi function.
 > 
-> diff --git a/drivers/clk/qcom/dispcc-sm8550.c b/drivers/clk/qcom/dispcc-sm8550.c
-> index 030fc7ef1..cae4643ad 100644
-> --- a/drivers/clk/qcom/dispcc-sm8550.c
-> +++ b/drivers/clk/qcom/dispcc-sm8550.c
-> @@ -622,7 +622,7 @@ static struct clk_rcg2 disp_cc_mdss_mdp_clk_src = {
->  		.parent_data = disp_cc_parent_data_8,
->  		.num_parents = ARRAY_SIZE(disp_cc_parent_data_8),
->  		.flags = CLK_SET_RATE_PARENT,
-> -		.ops = &clk_rcg2_shared_ops,
-> +		.ops = &clk_rcg2_shared_no_init_park_ops,
->  	},
->  };
->  
-> -- 
-> 2.56.1
-> 
+> [...]
+
+Applied, thanks!
+
+[1/1] arm64: dts: qcom: mahua-lenovo-thinkpad-t14s-gen7: Describe WiFi/BT M.2 connector
+      commit: 48e524c4ed6236617a2cba2c5fabfeaee1aac834
+
+Best regards,
+-- 
+Bjorn Andersson <andersson@kernel.org>
