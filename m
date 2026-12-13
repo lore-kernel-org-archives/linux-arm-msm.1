@@ -1,49 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797181872;
-	b=uftfMjTEu8sWbG9lm+a4o9FvoaFkeXFg3CMc9GntI4RR+0Sx6NmUSVtm+pWYDRx0YI5a
-	 zimagkup7hdjRnQvefipaGevR0m5OmVfBbNog1Ywy4bJ+YdrkzRWw5s0Tit+W5bDuVjnq
-	 TveDJcGn9CbmgOCIVoHKgyfNFkeDUIOsHEPK+sJIXTr7YOOSwxIB2+0owGssYAVYcaOvQ
-	 XPIvS78I9BaUmlbR++MjVwBLgH8cfWkchWuM42kZEAWZ6NwMRkOE0u2I+dJCCafWGNHDA
-	 7MOarqKfoyx4f/2n6kiD7S/zc77C/r/2Yghcldq06OCmVAF0EjAb90G44sJNrtiFEyQ==
+	t=1797182258;
+	b=3ZBhP7Cx7ujSa7krPwZH8E2SzLHyeL853j5qRi2HfNY6Sze99yxFwmx9NJgv+CUQt/9M
+	 LT3gxVSTr4cXmV214FcbeLpqGPTEU4tkppaOj+tPm3g8260u7y1WOK73qjFunmZlaiC8q
+	 dmcsDdFWRPzjH8869hxqHwTsyj2bOLwAFaE+dQTdJusgLkPikmnpY1DtTMj07Rt8vctzn
+	 jaw1/8s74C2xrlqJ5HgFLmAGWWnaTlPF/yG7egJjLmbiJUZIZ2Afa6bktPbqQ+m1kwbFn
+	 UydL0/NX85SotdosHNHk0MSD5lmSv1mcr+MgNMzEEtb5qMnkKrewOgknjQSDXZkgzMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797181872;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=17gYcUe7sRETeFdQgG71AVaD8eV21lV8XzcVKR74z7E=;
-	b=2C7S0V/AjcPBTZWJZlE8ZnJMkL3Dqq/tagQWgbq6xSz8bJxFEdb0FvBmnVPKcAqzNoK6
-	 q78evt5bSqmiZKNtU/xO0efsizAOC1mtfWgOJ/eD5uxi689mZlz5gbKbZ9X96S/R+Oo48
-	 ingkXYsTv2fz/C1qHfMRKYk3XvUDzchVcegyN+nxQ017HR1Y91TWh3JpjHC8hxrYBs2Vv
-	 HaQs4had3GmTRvAAiBajXiV9+aSuPifQ+PIuEZHGh5+f/Oz3usfPr3/7400W6Ar5CpW8x
-	 bTgxGlcoJ6y96wpb4g4jEHo4AEM/GbK35MkOERh0Du3tycYq6IlgLq/XBSctux02MrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182258;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=o+PoLEBS4fUlkF7+KWrvhqkbHlSGQtsMJhykheEu8x0=;
+	b=JeIPfivn9GgZCPBVVtJ7NVvcd0TKz2CxqMyM0bredAwwVy5S2hSjHdtFKSVQJ0lqrbYC
+	 +r1aavJljCl7QXkF1SwxV7TIvI16XwWY86GpwpAMEY04ujVGr5u4D9ZYglLP1Sr/xm7C2
+	 TTYKZOIgm6XJC242QhD+MEsDcLIOJk/nmddwg/88Qizo0RPLh5LSg0Si1XCnlBi4UACCx
+	 SS/6DRoLKXrhXxABxUgKXEaE6rVRNIIJsYCd29O4aNqHO+Kx3YzbDAeSYSdmnvfb3EQjM
+	 wfEe4EXXOCfvcuJH6RSUmyiN3s7ZFDNA0yVHGobTd5NHY45ylkv/VmT3vkuITbREpjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PdEz1Anr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qOJtYE+G;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 011C2606A31D;
-	Sun, 13 Dec 2026 17:11:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8936606A698
+	for <linux-arm-msm@vger.kernel.org>; Sun, 13 Dec 2026 17:17:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8936606A698
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PdEz1Anr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E363F1F00936;
-	Sun, 13 Dec 2026 17:11:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797181871;
-	bh=17gYcUe7sRETeFdQgG71AVaD8eV21lV8XzcVKR74z7E=;
-	h=From:Date:Subject:To:Cc;
-	b=PdEz1Anrs3ibIApZyCr8U4awXyShyx+iwENkFiq4Ebg4Kkh2bt1NePVjpDQyUdNvy
-	 tC0i2pN317G+leeNHAnkTIApFD6kQgbDNSWOBGtCYFEQyrvUi6fryv1uCwLEh0R1ls
-	 WynsAa+S6ZhyJ0XrtN9JVNlNKKWb+7etCWewGg0RGytYKNxah9hcCf+EL4SnlpbNFV
-	 gJGMLvlaOGKhsfWrfZ1iwDtWRIMqo4MhQlx8PQo2Z9aSDr5kYUjmp8QeRbsx49HlJQ
-	 iRNN/L+EYU3GPc2yiU8DU/45c2D4FZOaIhaB4P6ylg9qo55HM7fxluLAt3hBfCXg6B
-	 LoJUi65x+vy1g==
-From: bod@kernel.org
-Date: Sun, 13 Dec 2026 17:11:04 +0000
-Subject: [PATCH v2] media: qcom: camss: Revert to using sg buffers when
- IOMMU is available
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qOJtYE+G
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=o+
+	PoLEBS4fUlkF7+KWrvhqkbHlSGQtsMJhykheEu8x0=; b=qOJtYE+Ga5WXmQ4Nwi
+	Qf3LcgEcuWWlUlpKlnEsoGsiZJ5KYDUchefhWTvm/dtBqSz+HeIWwR/LcihUD8/N
+	P+JrvHUJy2FQSg1Ocqi5OLM5QJGiqd1M2dDXD84LUCQpIdM40x/Pgf5mUjVxgIBj
+	yxuRXp5RZdPCtx+xOmTazVpjQ=
+Received: from localhost (unknown [])
+	by gzsmtp2 (Coremail) with SMTP id PSgvCgB3Gwvz0h5r_Be_Kw--.12451S2;
+	Mon, 14 Dec 2026 01:16:36 +0800 (CST)
+From: Yong Zhang <zy349931@163.com>
+To: robin.clark@oss.qualcomm.com,
+	lumag@kernel.org
+Cc: abhinav.kumar@linux.dev,
+	jesszhan0024@gmail.com,
+	sean@poorly.run,
+	marijn.suijten@somainline.org,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	Yong Zhang <zy349931@163.com>
+Subject: [PATCH v2] drm/msm/dsi: don't log if the DSI PHY isn't ready
+Date: Mon, 14 Dec 2026 01:16:34 +0800
+Message-ID: <20261213171634.25231-1-zy349931@163.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -53,178 +68,60 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-contig-buf-fix-v2-1-cf293a717e6e@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNzQ6CMBCEX4Xs2TW0BBFPvofh0J8FVk1rWiAa0
- ne34NnjN5n5ZoVIgSnCpVgh0MKRvcsgDwWYUbmBkG1mkKU8CSkqNN5NPKCee+z5jcaQLUtR1bp
- pIY9egXK8C2/dj+Os72SmzbI1Ro6TD5/9cRFb7698ESiQ2nPbKCVrrez1QcHR8+jDAF1K6QtmW
- kNXvwAAAA==
-X-Change-ID: 20261213-contig-buf-fix-cced00135b79
-To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
- Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
- Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Allan Siriani <allan@fatecpompeia.edu.br>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, David Heidelberg <david@ixit.cz>, 
- Bryan O'Donoghue <bod@kernel.org>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5607; i=bod@kernel.org;
- h=from:subject:message-id; bh=vrzfGbAzoLlGFL9n1WeDC4hWHuzwZafs4Gudvs0HI1Q=;
- b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrHtGphwnJgWnoTP+Wp/uI1CHVCrh0N2FxY2thY
- juP3inXV/6JAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCax7RqQAKCRAicTuzoY3I
- OsAID/9g5VbhkLRd57zHSisrLK3ifk1Yv24BIHVrf+JE3mkLoBDt0B37JFP4HxQUifLOQLdrGIj
- R1LobO6BsuUKWU0xpkVGM+79y/6RUG6zVlw074TFi+pIfqzx2v26wq3xILWb90L10alAxJF9em7
- UJ19CZP5auixLSyf18RyCAUqJoUe0cHxKFNzLHpyUO1EkmhYMTx0WVMnaM0+XPPZE2ge3Zpsqkz
- O50iD2uS911F/QgeHaQ28ydRkHweXlqfDee7w/zHzqeHA8fOch+BvPh/WgOBwxaYad+xpO87VyV
- OwsyGtDEedXU0u10RUYGtmJQ7rQrO3IC+5TLLHbVLsxTNLDtM8EnzdwweZ2Co+zWXZ0jirryJbL
- xvd1+892YyKHMpaiTtLPNPvPdrIROIs63SmwYsLsjFwNSaL+yr9GaMujXXk1TYan+GAc4OoeyTV
- qAuJQ6ZvdzfEF4NiEzEBQzCPLIXvasFGojUTxQfFqXu1mdRgci91A0oehz+pOvrgIKe2V1Qkufm
- g63LgJKJy+mdcGd90yFicKbtAxwJWJ0V+chXPAWztEEY/xIqG9TUrwHS/owKvB/fTWd1rUzmyBZ
- q6uXpFmhQPcoU4yqU1gy8Ttn1/avCOHcJWbDyhh/8ak3BXM8ZiIgPR2m5+F36UGXcLb4D17SJbJ
- DYHJbgDXgNWXUiA==
-X-Developer-Key: i=bod@kernel.org; a=openpgp;
- fpr=E693FB2AABA36DE117AB6FB422713BB3A18DC83A
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PSgvCgB3Gwvz0h5r_Be_Kw--.12451S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Kr1DGw13AFy3AFyrWrW3KFg_yoW8Ww48pa
+	9rG3WYvrnrAayfZ345Ga18ua4rA347GayxGFWUCa43urs0yr4kXrWSga10gryfJF97CrWa
+	ywnrCayktF18Jw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zMHqcUUUUUU=
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6hRUWWse0vQYIAAA3Y
 
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+dsi_get_phy() reports "phy driver is not ready" with DRM_DEV_ERROR()
+when the DSI PHY has not probed yet.  Deferred probe is a normal part of
+bringing the display stack up, so a board where the PHY probes after the
+DSI host logs an error on every boot.
 
-A previous commit moved all of CAMSS buffers to use contiguous buffers.
-This was done because on systems without IOMMU we need to guarantee that
-addresses supplied to the upstream writing bus-master are physically
-contiguous.
+Use dev_err_probe() instead: it stays quiet for -EPROBE_DEFER while
+keeping the deferral reason in /sys/kernel/debug/devices_deferred, like
+msm_hdmi_get_phy() does.
 
-The problem is contiguous buffers derived from vb2_dma_contig will also be
-uncached. This causes a massive performance collapse on some older
-platforms which wasn't immediately apparent on newer systems.
+Tested on the Xiaomi Pad 6S Pro (sm8550): the message is gone and the
+display still works.
 
-Revert to the previous method where IOMMU is available. We want to retain
-the fix for non-IOMMU systems as the over-run is definitely a bug, but for
-systems with an IOMMU which is literally every system since aarch64 we want
-to keep the existing cached buffers since the IOMMU handles physically
-discontiguous buffers.
+This change was developed with AI assistance: the analysis, initial patch
+text and the device testing were done with an AI coding assistant, and the
+submitter reviewed the result and takes responsibility for it.
 
-Fixes: b54a4c8ebf61 ("media: qcom: camss: Use contiguous DMA buffers")
-Reported-by: David Heidelberg <david@ixit.cz>
-Closes: https://lore.kernel.org/r/03d17da3-a7b3-4945-b5b6-fe7f65f6187c@ixit.cz
-Signed-off-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Signed-off-by: Bryan O'Donoghue <bod@kernel.org>
+Signed-off-by: Yong Zhang <zy349931@163.com>
 ---
-Changes in v2:
-- Adds note in revert about relying on IOVA contig.
-- Drops Cc: stable as the relevant patch is only in -next CI complains
-- Next kernel cycle will add a check for sgt IOVA contig but this
-  is not for this cycle.
-- Further work down the line for cache_hints may allow for userspace to
-  request IOVA contiguous cached buffers with the kernel automatically
-  handling cache flushing but that is not for this nearterm fix.
-- Link to v1: https://patch.msgid.link/20261213-contig-buf-fix-v1-1-e9897aa25bad@kernel.org
+ drivers/gpu/drm/msm/dsi/dsi.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-To: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-To: Allan Siriani <allan@fatecpompeia.edu.br>
-Cc: linux-media@vger.kernel.org
-Cc: linux-arm-msm@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
----
- drivers/media/platform/qcom/camss/Kconfig       |  1 +
- drivers/media/platform/qcom/camss/camss-video.c | 21 ++++++++++++++++++---
- drivers/media/platform/qcom/camss/camss.c       |  1 +
- drivers/media/platform/qcom/camss/camss.h       |  1 +
- 4 files changed, 21 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/media/platform/qcom/camss/Kconfig b/drivers/media/platform/qcom/camss/Kconfig
-index 0ba39ec7fac76..1a879c65ca70a 100644
---- a/drivers/media/platform/qcom/camss/Kconfig
-+++ b/drivers/media/platform/qcom/camss/Kconfig
-@@ -6,6 +6,7 @@ config VIDEO_QCOM_CAMSS
- 	select MEDIA_CONTROLLER
- 	select VIDEO_V4L2_SUBDEV_API
- 	select VIDEOBUF2_DMA_CONTIG
-+	select VIDEOBUF2_DMA_SG
- 	select V4L2_FWNODE
- 	select GENERIC_PHY_MIPI_DPHY
- 	imply PHY_QCOM_MIPI_CSI2
-diff --git a/drivers/media/platform/qcom/camss/camss-video.c b/drivers/media/platform/qcom/camss/camss-video.c
-index 678d1cae8daec..a5bf4b21af3c4 100644
---- a/drivers/media/platform/qcom/camss/camss-video.c
-+++ b/drivers/media/platform/qcom/camss/camss-video.c
-@@ -14,6 +14,7 @@
- #include <media/v4l2-ioctl.h>
- #include <media/v4l2-mc.h>
- #include <media/videobuf2-dma-contig.h>
-+#include <media/videobuf2-dma-sg.h>
+diff --git a/drivers/gpu/drm/msm/dsi/dsi.c b/drivers/gpu/drm/msm/dsi/dsi.c
+index 090726be5..35c7ba492 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi.c
++++ b/drivers/gpu/drm/msm/dsi/dsi.c
+@@ -44,14 +44,14 @@ static int dsi_get_phy(struct msm_dsi *msm_dsi)
  
- #include "camss-video.h"
- #include "camss.h"
-@@ -154,10 +155,21 @@ static int video_buf_init(struct vb2_buffer *vb)
- 						   vb);
- 	const struct v4l2_pix_format_mplane *format =
- 						&video->active_fmt.fmt.pix_mp;
-+	struct sg_table *sgt;
- 	unsigned int i;
+ 	of_node_put(phy_node);
  
--	for (i = 0; i < format->num_planes; i++)
--		buffer->addr[i] = vb2_dma_contig_plane_dma_addr(vb, i);
-+	for (i = 0; i < format->num_planes; i++) {
-+		if (video->camss->has_iommu) {
-+			/* Relies on mapping being IOVA contig */
-+			sgt = vb2_dma_sg_plane_desc(vb, i);
-+			if (!sgt)
-+				return -EFAULT;
+-	if (!phy_pdev) {
+-		DRM_DEV_ERROR(&pdev->dev, "%s: phy driver is not ready\n", __func__);
+-		return -EPROBE_DEFER;
+-	}
++	if (!phy_pdev)
++		return dev_err_probe(&pdev->dev, -EPROBE_DEFER,
++				     "phy driver is not ready\n");
 +
-+			buffer->addr[i] = sg_dma_address(sgt->sgl);
-+		} else {
-+			buffer->addr[i] = vb2_dma_contig_plane_dma_addr(vb, i);
-+		}
-+	}
+ 	if (!msm_dsi->phy) {
+ 		put_device(&phy_pdev->dev);
+-		DRM_DEV_ERROR(&pdev->dev, "%s: phy driver is not ready\n", __func__);
+-		return -EPROBE_DEFER;
++		return dev_err_probe(&pdev->dev, -EPROBE_DEFER,
++				     "phy driver is not ready\n");
+ 	}
  
- 	if (format->pixelformat == V4L2_PIX_FMT_NV12 ||
- 			format->pixelformat == V4L2_PIX_FMT_NV21 ||
-@@ -712,7 +724,10 @@ int msm_video_register(struct camss_video *video, struct v4l2_device *v4l2_dev,
- 
- 	q = &video->vb2_q;
- 	q->drv_priv = video;
--	q->mem_ops = &vb2_dma_contig_memops;
-+	if (video->camss->has_iommu)
-+		q->mem_ops = &vb2_dma_sg_memops;
-+	else
-+		q->mem_ops = &vb2_dma_contig_memops;
- 	q->ops = &msm_video_vb2_q_ops;
- 	q->type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
- 	q->io_modes = VB2_DMABUF | VB2_MMAP | VB2_READ;
-diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
-index ddf85e1b8ceac..3c47136da246e 100644
---- a/drivers/media/platform/qcom/camss/camss.c
-+++ b/drivers/media/platform/qcom/camss/camss.c
-@@ -6026,6 +6026,7 @@ static int camss_probe(struct platform_device *pdev)
- 
- 	atomic_set(&camss->ref_count, 0);
- 	camss->dev = dev;
-+	camss->has_iommu = of_property_present(dev->of_node, "iommus");
- 	platform_set_drvdata(pdev, camss);
- 
- 	camss->csiphy = devm_kcalloc(dev, camss->res->csiphy_num,
-diff --git a/drivers/media/platform/qcom/camss/camss.h b/drivers/media/platform/qcom/camss/camss.h
-index 734023839abe9..bf823b2bbd8a8 100644
---- a/drivers/media/platform/qcom/camss/camss.h
-+++ b/drivers/media/platform/qcom/camss/camss.h
-@@ -145,6 +145,7 @@ struct camss {
- 	const struct camss_resources *res;
- 	bool legacy_phy;
- 	struct pm_qos_request cpu_latency;
-+	bool has_iommu;
- };
- 
- struct camss_camera_interface {
-
----
-base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
-change-id: 20261213-contig-buf-fix-cced00135b79
-
-Best regards,
---  
-Bryan O'Donoghue <bod@kernel.org>
+ 	return 0;
+-- 
+2.56.1
 
