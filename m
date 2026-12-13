@@ -1,59 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797194050;
-	b=xRYFRYiolpFV8/ZMha5VM0MPiHC29WhbYyZoVVSBhlmFr1lv6RzlSfkEUUIXLOp2vRKG
-	 F/lCum4B6SgqxdaNop/HjO/2HPjIZTS6OrsJoefN4+sThXzV+yqW+9dip3EXMyMAGhdZY
-	 /OQbNhI30Inh6gvJAaeHARIXr8wndTap6Erf4D3gMUm2SZxZCPDsoTpShMvtzd/lVmcH8
-	 RwPCuj3Jsae2wUszD5onuSxdfJL5/NUQinimE/HXjIOcu7laDjRcNsG750TUVqr+SvG2y
-	 cUljrFdj08rOMM0BfDm1RcBv7JcAUqeb2hPozHA6Gff1t+8gJdK6fpgMp/WQ1f9h5Mw==
+	t=1797194055;
+	b=ETuaXVUTdPJ9Y9QmkHdmn8IbyZ8K/waWY/FpcppqjbWBaXFyXB6cF4CPdaANRjMQRccJ
+	 /KWKjy4flF+mJ0Levi3PeugB/IEg0gYhwafT+GuTq4YEaQw/35ueD/N/jYyarvud3xjFc
+	 KN+FtUwMKS2R24LlsZhtI45HThRLl0W5Q2xMtV9s+Uy3QeK+sFWDr5r4SLFJoFlyUxZ6u
+	 69wg40yyBmk4jAnUrbv7Au2ytpbj+qDGn86JM04pgv8+4uK5RFVZvPeBW3N2eYA58bXs3
+	 4bnfRu9kMC8ydlpSV1BKAlYyLnvJjhspLWG3kBg37TfraapIt+zVdhwg3NfB7eRtiwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797194050;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797194055;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=pMKXsYaMujNpbe3uZAsVahF7EEp1mONFj8PCSaFB+kI=;
-	b=kGH0wNhE1RpbZQu5u3BnMO+Hoz7ExywVDegvL8miTDw20q9C1TL/kW1Um+4OXhiYi/o6
-	 eFgqcSqjchBwOfmmprXLJzwekV91a6+JP11it2SkWWaCez0HP9XeQUhxeVbYEi2ONIPJp
-	 W6BIr0ShGlxYhHX90fAnrL+6pfB8NTlmb+/cS15OPZ0L9SZDvSk56SM3+RsrWb5AY8w1n
-	 kLZ4aGJ4xvunFrUEKwtY0VBYdR/h0GjgvO36OegDwzaq+wlcndFlRZuHQASwBQNmXna7c
-	 R4boIKFQb3Ai0E2h92ehgVZ9BtXDbioYAvjXRAhmTNR6S005WSuKioX3GgaFFvGpb9w==
+	bh=uBKy3QA8FGToFXyX/LPosfjblEmQaV3O3KvTKH722f4=;
+	b=FbRPtRjhfbBDyzE/q9b5jQruiFrug0v0FSh5MNMjFeAeI5UeToMGV/QdRGcavz4sdcqC
+	 zWcY1tLXN0J1Y7hrj4hwOSZlG0BtkWIvT/eZloDgDyIOia3UDoaKCsgMlZGljdsX2qlQg
+	 Uv84MPKipzMaWcGwb1GE8gFKwq/oTdEb62VpuUvqHjHW9NaCgqBN1NUiPesvRCG9WrCpY
+	 viuHugUAhXXp0tjyXlSb3EKRffIcG2i7zKDPglEPT/KfsRJqXYwZ6O0rebtH2dePPId8a
+	 vjF9Wvzl74D8MYK3/Jv0aiaMZI2kILkykSpG8mCYUdiCrvZ+7mRswUhiAm2brr40Sog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=o8bBKhkE;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Vs8O9cHi;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B797D606A31D;
-	Sun, 13 Dec 2026 20:34:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B797D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FF53606A334;
+	Sun, 13 Dec 2026 20:34:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FF53606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=o8bBKhkE
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Vs8O9cHi
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=pM
-	KXsYaMujNpbe3uZAsVahF7EEp1mONFj8PCSaFB+kI=; b=o8bBKhkEga/wo5KL+N
-	nZ1iQiOksN8UPHJZtNsgcIVeWrpupvJZGWq+1H1QJZ1/S0jaRaj/+SnN2qHodRRm
-	lVFkexw7GCGXkx/aTE9l3sFfqpNQqPrh8c3camscxSWDDt2/KxdLXTWy03rT3YWx
-	uQvB0kexwHju/le8saTTo6QJM=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=uB
+	Ky3QA8FGToFXyX/LPosfjblEmQaV3O3KvTKH722f4=; b=Vs8O9cHilGKwMu/Jyc
+	vY7BYLWEmsKD+yn9FZ6qB/xU6tT1OJi72PLPUZPnmFcgRPIfFwClG6MQmEH1xkKP
+	/1LhMlqfMDptYlesAQi2DknBNNqIb73t/LnRmg+KgSYhkRHD2aQM3QRDLSfaqH+Q
+	uOg8nmQXQr2DIsqHCncFhQqeg=
 Received: from localhost (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3nwYtAR9rZTrCPQ--.45733S2;
-	Mon, 14 Dec 2026 04:33:49 +0800 (CST)
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgDHM6MqAR9rjPdoLg--.18971S2;
+	Mon, 14 Dec 2026 04:33:47 +0800 (CST)
 From: Yong Zhang <zy349931@163.com>
-To: andersson@kernel.org,
-	sboyd@kernel.org
-Cc: abelvesa@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
+To: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	robin.clark@oss.qualcomm.com,
+	lumag@kernel.org
+Cc: dmitry.baryshkov@oss.qualcomm.com,
 	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
 	Yong Zhang <zy349931@163.com>
-Subject: [PATCH] clk: qcom: clk-rcg2: park the no-init-park RCGs when they are unused
-Date: Mon, 14 Dec 2026 04:33:48 +0800
-Message-ID: <20261213203348.26562-1-zy349931@163.com>
+Subject: [PATCH] dt-bindings: display/msm: dsi-controller: allow runtime reparenting
+Date: Mon, 14 Dec 2026 04:33:45 +0800
+Message-ID: <20261213203345.26526-1-zy349931@163.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
@@ -65,47 +68,78 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3nwYtAR9rZTrCPQ--.45733S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ur17Aw4ruryDuryDJF1DZFb_yoW8WrWUp3
-	y3Jr15KFWDWFZ093Wxuw1UKrySg3ykAayDGF9xG34UJws8GFy0yF1rKa4rZFn8u3ykJaya
-	qasYqFyxGF45urDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pi1xR3UUUUU=
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6g7t8msfAS7ntgAA3x
+X-CM-TRANSID:QCgvCgDHM6MqAR9rjPdoLg--.18971S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ur1fKw4xZrW8uFWUAFyUGFg_yoW8Aw4Dpa
+	1fJr18Jw4DtF15Z3sYq3W8Cw4fGr95tF12yrnrX343Xan0y3W8J34jkrykWFZxJFWxZayf
+	WF17Wr9FgF97ZrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUbTmhUUUUU=
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6gvs8WsfASvnRwAA3C
 
-clk_rcg2_shared_no_init_park() only caches the configuration and leaves
-the RCG where the bootloader put it, which avoids changing the rate at
-registration time and the flicker that comes with it.  The drawback is
-that an RCG which is still running when the clock framework disables
-unused clocks can keep its configuration pointing at a parent PLL that
-is turned off afterwards, and the GDSC that owns the RCG can wedge when
-it tries to toggle it.
-
-Report the hardware state through .is_enabled and park the RCG from
-.disable_unused, so unused clocks are parked on the safe source at
-late_init while registration still leaves the rate untouched.
-
-Tested on the Xiaomi Pad 6S Pro (sm8550): the display comes up at the
-same rates as before, no RCG update failure is logged, and a clock that
-is still in use (the USB3 master RCG) is not parked.
+The DSI hosts on sm8550, sm8650 and sar2130p take the PHY PLL clocks and
+the DISPCC byte and pixel source clocks now, and reparent the source
+clocks themselves after the PHY has been enabled.  Update the binding:
+these compatibles have ten clocks and no longer require the
+assigned-clock-parents properties.
 
 Signed-off-by: Yong Zhang <zy349931@163.com>
 ---
- drivers/clk/qcom/clk-rcg2.c | 2 ++
- 1 file changed, 2 insertions(+)
+ .../display/msm/dsi-controller-main.yaml      | 29 +++++++++++++++++--
+ 1 file changed, 26 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/clk/qcom/clk-rcg2.c b/drivers/clk/qcom/clk-rcg2.c
-index bdeeea09e..8ea80a7ae 100644
---- a/drivers/clk/qcom/clk-rcg2.c
-+++ b/drivers/clk/qcom/clk-rcg2.c
-@@ -1605,6 +1605,8 @@ const struct clk_ops clk_rcg2_shared_no_init_park_ops = {
- 	.init = clk_rcg2_shared_no_init_park,
- 	.enable = clk_rcg2_shared_enable,
- 	.disable = clk_rcg2_shared_disable,
-+	.disable_unused = clk_rcg2_shared_disable,
-+	.is_enabled = clk_rcg2_is_enabled,
- 	.get_parent = clk_rcg2_shared_get_parent,
- 	.set_parent = clk_rcg2_shared_set_parent,
- 	.recalc_rate = clk_rcg2_shared_recalc_rate,
+diff --git a/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml b/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml
+index e4fd1cbbd..4b02b4628 100644
+--- a/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml
++++ b/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml
+@@ -347,7 +347,6 @@ allOf:
+               - qcom,milos-dsi-ctrl
+               - qcom,msm8998-dsi-ctrl
+               - qcom,sa8775p-dsi-ctrl
+-              - qcom,sar2130p-dsi-ctrl
+               - qcom,sc7180-dsi-ctrl
+               - qcom,sc7280-dsi-ctrl
+               - qcom,sc8180x-dsi-ctrl
+@@ -362,8 +361,6 @@ allOf:
+               - qcom,sm8250-dsi-ctrl
+               - qcom,sm8350-dsi-ctrl
+               - qcom,sm8450-dsi-ctrl
+-              - qcom,sm8550-dsi-ctrl
+-              - qcom,sm8650-dsi-ctrl
+     then:
+       properties:
+         clocks:
+@@ -381,6 +378,32 @@ allOf:
+         - assigned-clocks
+         - assigned-clock-parents
+ 
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - qcom,sar2130p-dsi-ctrl
++              - qcom,sm8550-dsi-ctrl
++              - qcom,sm8650-dsi-ctrl
++    then:
++      properties:
++        clocks:
++          minItems: 10
++          maxItems: 10
++        clock-names:
++          items:
++            - const: byte
++            - const: byte_intf
++            - const: pixel
++            - const: core
++            - const: iface
++            - const: bus
++            - const: dsi_pll_pixel
++            - const: dsi_pll_byte
++            - const: byte_src
++            - const: pixel_src
++
+   - if:
+       properties:
+         compatible:
 -- 
 2.56.1
 
