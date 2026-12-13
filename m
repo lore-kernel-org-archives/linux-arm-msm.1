@@ -1,60 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178505;
-	b=23KA6jY9Mxa3ddHKXJcxSdSl0x8dvOkmO6MXAu7tG0aHyY1oSJs0BtHaibbUmXqcKmK5
-	 h88fDerS32pEKzQmBQqrpPERzZEbBQ26VIumlu8UvAuOvXr9EUnbm2EDGD/zLlNg4iPMV
-	 yOYcUMOX7LEoRnHP1mSiH0WWYgWG2PyHu4TkTQcvAGYEhBMcB1pWvuGEpk68JAZF1+Olc
-	 SHIUKHnAwnF2nLmct17Avh3Dv2kp006U7Fnt1n1EHlNgs4ho4grF39lsku0eCO94y+lUG
-	 CKS35SVSNjGcrFXabyN2G6Fn3X2+2zgy7/jzD36NqaZ/+M+1FPNBWqslMyfR2PCOOIw==
+	t=1797178506;
+	b=NpfIn2tYzNA/PiuCK37zf+9/T7qrVhnbzP+gbarfQ5/tBcxHAgMwHanXlfHP3c3rDdoh
+	 5whIiGq0kUBXIvBUk/68AzMSBUloKgWez7PkY0cAZArti3U1p/YiGh5w2/hVsmkM9LQ9w
+	 18uGsWrH3Z31yPSnpcxuMVyDoOcQOzEri+vczHKqMX2XQWurE5a02Q/GxIQN0GT0pv7Ff
+	 6+ia3aFXj3L2NL/PtJnGvvw5Hpwp2kIQzGzCaAJPUtTfWwDZvjRkyDrnomMJjHnfj3LgZ
+	 q+0pKQRl02eyPo41mwwQUJ2PemDFurYItgcJR/rsIEi5YnrVEOwzS6wmv/vqjmvv8Vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178505;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178506;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=mQOGIb4CVIGAQvet2PwQieIs4O894V9bz75D4A2qaBA=;
-	b=ePIEodDxFOu3ithTkt6Q9X9FVSo+eZ/PEzkWFsjZiDagxzaPfl6X9+BKcWSM2QBVQn+m
-	 cG2UySXQAqdD56X9EQSKFx0Kq2SFRYOCTuI4HxJWygAt8/sza8FXSHP9MC2dzn4HQYX5J
-	 MvJE1ly4MBrbZvHIpipLbTLrnBayUiNcc5mF48AUwMGZw+O5d+l7ht74LFZ4k1GfPmSxL
-	 S6CKyniykuYVoYCdUX7ShL0XQcZQR7zgGIBOgcJWtgERq25XpF9c9RXGFOU1FhqPirC53
-	 c9FeQGsCQKMY3kuSBfiLL4CwE2UPTTTLluWRpUZD2kzkNEEFU2F1mletMJfzMIFoHYA==
+	bh=9NYEIIZksBY+vASggaaE6eWesjeNvAmasde9H1dRZy4=;
+	b=K1ll6p1AFjOrwNW1QiH6DUpTNpJvH1xS/GMfws2jmpWkqlQQ/6fsmOBvdsIqQl6LHV3i
+	 3BJGAjOUoMwGITkSDkbdMZHhOZt5PtmC0JXvwB831Zxw5YD4Of24MYK7zkXVHsHA6S+ch
+	 4QBpu/NMrla3qLxtn0wGhOnRf3PoWjmE3vBd+36gr19I/2722arbI0lx4Df2pReYxkpj7
+	 9iED//FlClu01lSxVrvADGvpphif9v4DY6sF0C9Mlr1+TDGRh39GAnBsWmj+j1cdkAuSQ
+	 yXyEOkvvXYJknYYf6UwMNh953MW91BvdUGJ9P3u15gi8feOZTVrMZisuWRDjGU7Sgug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYTFcTwU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiiabIR+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E42DA606A6A9;
-	Sun, 13 Dec 2026 16:15:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6162D606A681;
+	Sun, 13 Dec 2026 16:15:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYTFcTwU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C992D1F0156C;
-	Sun, 13 Dec 2026 16:15:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiiabIR+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B71D21F0157F;
+	Sun, 13 Dec 2026 16:15:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178504;
-	bh=mQOGIb4CVIGAQvet2PwQieIs4O894V9bz75D4A2qaBA=;
+	s=k20260515; t=1797178505;
+	bh=9NYEIIZksBY+vASggaaE6eWesjeNvAmasde9H1dRZy4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CYTFcTwU9QiZmFBcCie8HpCN8Ha5gsQSQDbTO2qttEyukSyWwyXyoQJZDi9w6WQfb
-	 CwVXzpIZ4UYYHIvY8B+UGGhs9kfya8k+bd2PDbwYzlsKPNx426RSBeiBoBgfPBOpSW
-	 WTJOLxn5e7h0TGQ5FdVpPP4etIY8NuwD86yLdd95AnCx37qxrofburkHRrbMhCJlah
-	 EH9R5B7N47XurSo71XwcdPe5tN2QPDAfzBG5onGE7I749+RqS27V55sAluIK2SAytD
-	 C49OSf2aU+80CgPsHS4qTltZHMzU8z/VodSg8r08MhjtBOqql3pRGVZJVX6t9wbxPD
-	 VgcSTVNn0x95g==
+	b=NiiabIR+NRnSSJHcjK2Isstjm34EEGu0P18Xy7+um1S/suv4sZQJXtMEvI4gbVa1D
+	 wXB0iJuZv4Hq3d9GINltRUf6Y4YX0n6n2Rf1dhwQyfBGGNfXXnZj/Lmvy9mtZH3vok
+	 UhjDJcPvVxQq3kgnxs/4Uk/UgxpNcecApL9ArnfJAeVVXKvmBe10WbXIW76ZC1ztE5
+	 chQjf5qJs/lxFuxZika3wF4r5Sx4LhCn7G8b5H4/2s2Yz/TbWSxlaLGaCLCLCflSXJ
+	 iBk9DY6w9puttQ2F5a4CMfPF4k6W/KqOnURacOYByrS7ZiGlZEzFOsZvJW/XY3TQGw
+	 alKTxuJ+ODrLg==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
+To: Sebastian Reichel <sre@kernel.org>,
+	Dimitri Fedrau <dimitri.fedrau@liebherr.com>,
+	Dimitri Fedrau <dima.fedrau@gmail.com>,
+	Thomas Antoine <t.antoine@uclouvain.be>,
+	Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Marko Zidaric <darkobas@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: glymur-lenovo-yoga-slim7x: Enable SMB2370_2
-Date: Sun, 13 Dec 2026 10:14:38 -0600
-Message-ID: <179717849267.1234987.13732260301441940827.b4-ty@b4>
+	David Heidelberg <david@ixit.cz>
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
+	linux-pm@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	phone-devel@vger.kernel.org
+Subject: Re: (subset) [PATCH 0/2] power: Enable MAX17201 fuel gauge for Pixel 3 / 3 XL
+Date: Sun, 13 Dec 2026 10:14:39 -0600
+Message-ID: <179717849275.1234987.6109720993460020504.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261124-yoga-slim7x-smb2370-v1-1-2656ec0226e7@gmail.com>
-References: <20261124-yoga-slim7x-smb2370-v1-1-2656ec0226e7@gmail.com>
+In-Reply-To: <20261208-pixel3-max1720x-v1-0-827edcc51ca5@ixit.cz>
+References: <20261208-pixel3-max1720x-v1-0-827edcc51ca5@ixit.cz>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -68,20 +76,13 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Tue, 24 Nov 2026 22:51:11 +0100, Marko Zidaric wrote:
-> The eUSB2 repeater of the third Type-C port sits on SMB2370_2, which is
-> disabled by default. The board file only set status on the repeater
-> child node, so usb_2 never probes.
-> 
-> Enable the PMIC node instead.
-> 
-> 
-> [...]
+On Tue, 08 Dec 2026 17:44:32 +0100, David Heidelberg wrote:
+> Pixel has two fuel gauge drivers, this one is used as the primary one.
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: glymur-lenovo-yoga-slim7x: Enable SMB2370_2
-      commit: 6b47d66669c8214998bcfa0638963c43489abad0
+[2/2] arm64: defconfig: Enable Maxim MAX1720x fuel gauge
+      commit: 45afa0f4341538f9b434d29cd6a6acb4d9f41872
 
 Best regards,
 -- 
