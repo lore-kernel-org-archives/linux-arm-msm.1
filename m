@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178508;
-	b=MFXp9TujQeJ+DDAaf5YMHcsnCTYlQ6qv9Pl8R7s8J8H0l5FhxVs9ZS0Dp+E1zHAVy7M8
-	 1+nk2hNl0qOX8/iosZAQfU61t4ZkJwQEc5MDGS6YsVKxjqslsC7IxNmQdY2WErwKltnwN
-	 mUGuJJYG277KLsAvcLd+BbJzeEpc9QKAzAqN6QJE3kL2rpwmMQgek5QtGFZUy6OVtUARF
-	 ZQuvEahk9pBv7XH/rQcHD4UEZ8h8Y6fOvJc8foieYeEP6JDf9M7dv9OKHAokos10i/30S
-	 giKPbJ84IOR+jolpsf0M5klVkXA3F8gK1RGwyl6zPngby3Dy3ZbsZGSvxPsK/Hnly0g==
+	t=1797178515;
+	b=eQ59H64DOpQAnZTOoIvlJAN0CWWpLoTW7enPstT9kLORx4/TPIaUOswxhTu/lq6u5j7W
+	 2fvKpwU/ZI5iJdV5QpsOoA3t+gZHzRwjRGNEkYczFWXv4i+JpXDouPqgPQz8+u8T9B7vc
+	 hu3mKHpG1Wdd9ta5af/2H6jXVlwwTXAxtMVuejkWM6wydXunTfCeXm0tOmoww74UiRCpT
+	 ZwjUVLbJfpvDqxj41nRrWTyJxwOgbZCmGSNRa1b7yMdNfqtAhB3h4MZKX1uXkZztvjtcs
+	 PXM5HYKPBuVo6h6aqGYvBQxPxCggMBc91ai02Hnzt52cx+rGE0DUI91PJD7+LF9LOWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178508;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178515;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=F0dznAoEuuHWPsgYIWULmJd9RmBQIsZJ3teQ/EkX2QE=;
-	b=wfdKn9gwDk3J2TT/SbEAXBR7+iQBXdCelHjeLoF03UQkDnn/oPk2Y+kQrLf8pLX0EQKt
-	 eN+zpnHVpNXFFce/NgHg/AAKO7vhvGJk4jB/Mms1OhcsrylVPxLbOGb5jsHHnE0QE1dnC
-	 XOL66O7aDPzFNywQLwILnJ/VFYHPHGoH9WQxrf7R707khUQva1npt84gVEMo5vqOypXBw
-	 +vsHzpnf4LJZeh9m3M4SVdHa/HxHCTh3JfUR4rlNspAOxoq0Ht8luT2ATqqLfAobgEeVl
-	 RBE9u2d2kdTTEsNY+eKnIz/pIHgelInqdWjZSnaZ2H6Efr7YWzdAXtIUiTxuUEOSfsA==
+	bh=N/U+c4Hv1/0yJR2C2PxZoAtRyvn0Jo0QAklJNNC16nQ=;
+	b=VEcUpcEfVkvWTJYe6otzEiLBKu7suCdA4E98p0C4IY5lX29iIwkDAuv8b6JRmJefyrod
+	 nNhauk9qeO3u2KcHjs+mUxi/IL1iTz+oEvX+tO/OlBNlpb6pVb9Q6XAwBaqqAuw0VhXh6
+	 I9v7BslbJv8UX0FFV7y5aZmCTpuRX93ARcy+e2iEiyRnv6aIhh/9fTpuY2RYWpjyGLsF6
+	 Kzee6zbAjQ4MevlocM204KTsghE2/Y4qK1DvFwaoA9HiAROwNu86EGuXqBEu4IQuwBioQ
+	 5XJ6CJ4XZ20e9VxJuRXxrOAY3N2xasocCzxwpurio/VBWHGwnDNGG+V5hro2SrrX9QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUvXc3MD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAPI0EJe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C80D606A331;
-	Sun, 13 Dec 2026 16:15:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 336E260A2633;
+	Sun, 13 Dec 2026 16:15:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUvXc3MD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 410831F01805;
-	Sun, 13 Dec 2026 16:15:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAPI0EJe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41F711F01D63;
+	Sun, 13 Dec 2026 16:15:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178508;
-	bh=F0dznAoEuuHWPsgYIWULmJd9RmBQIsZJ3teQ/EkX2QE=;
+	s=k20260515; t=1797178515;
+	bh=N/U+c4Hv1/0yJR2C2PxZoAtRyvn0Jo0QAklJNNC16nQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cUvXc3MDdvm9vxGMk0oldrGEy0F8SYA/oJiEbfwu3LNQNvLpYqF/B6kl64UnZagZm
-	 UJXw0pkwHp2HhjQo7rYP5j7yRNxiixkzzB/f3dYypaWreKP4W6PuBkORzTV0tciibB
-	 /FYBYonznn7L98J1tVxCQOddZxaPU8zDjKr9p+eyx5k0NmDLB7u2olaQZCl5coF5I8
-	 SsR836ZZ9E0b95QPIT8iv/1lfucFzRuygHtf2rCRRC+UG2O0So7II+LTa2ZdCs8ogT
-	 BdtvFpfLLI3H7tk0arP5R/d6Ac8QRxhyl+vTACcfVCA+q9Y7O795IX5rIxmAjV/84Y
-	 VPpwA1EMu/RFQ==
+	b=dAPI0EJe5NIbmMc0Ywrlw+SdGtbFl+d8qXxqEygwmT6VysAcwSUcLAjr4TJvmKNbG
+	 fQqk0vhFI0/mHZyDn6UmUaLuNCEG52gi/pdlSyPxEWTUQY5Z15UrNS3c5oBGDDPLDc
+	 g0ENs1uWpQ33oTm5pSH8eg2833TcgYdDp6ONGSaL2FGBCESymPpMyB8wFjbbdxTelS
+	 Ycxip0wy1Bu/Pv05WTGVGp5lfBEplkeEtrrfO4ThQ0V28a3GokKKdou3CIVAxwC/Tc
+	 ia1IpiHytfZ8l8sRJm8n9jMKV+rhVVJpzzhjE9XV5xPBDmnmRtw/UWRLY++NMlxxN4
+	 FxlM0nbvMa+rg==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+	Nizat Mikayilli <nacht@dxdmail.cc>
 Cc: linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: shikra: Add OPP-table for ICE SDHC node
-Date: Sun, 13 Dec 2026 10:14:41 -0600
-Message-ID: <179717849257.1234987.14031226231801212222.b4-ty@b4>
+	linux-kernel@vger.kernel.org,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: Re: [PATCH v2 0/6] arm64: dts: qcom: sm8550-samsung-gts9wifi: Enable more peripherals
+Date: Sun, 13 Dec 2026 10:14:46 -0600
+Message-ID: <179717849289.1234987.8244746368093222143.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261113-shikra_ice_opp-v1-1-14c222a83d6a@oss.qualcomm.com>
-References: <20261113-shikra_ice_opp-v1-1-14c222a83d6a@oss.qualcomm.com>
+In-Reply-To: <20261209-b4-gts9wifi-followups-v2-0-c40f0d970149@dxdmail.cc>
+References: <20261209-b4-gts9wifi-followups-v2-0-c40f0d970149@dxdmail.cc>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -69,21 +70,32 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Fri, 13 Nov 2026 14:31:57 +0530, Kuldeep Singh wrote:
-> ICE run on default 19.2Mhz(minimum) on Shikra whereas MMC controller can
-> run at higher frequency(example 384Mhz) too. With no clock scaling in
-> ICE, it will continue to run at lower frequency and thus degrading
-> overall MMC storage read/write performance.
+On Wed, 09 Dec 2026 20:34:31 +0100, Nizat Mikayilli wrote:
+> Add the CDSP, the vibration motor, the rear flash LED, four board
+> thermistors, PM8550VS-C and the battery fuel gauge.
 > 
-> Add opp-table for ice sdhc node to support higher frequencies and
-> eventually enhancing the performance.
+> Patch 6 needs the fuel gauge binding, which is in power-supply for-next:
+> https://lore.kernel.org/r/20261108-b4-sm5714-fuel-gauge-v1-0-c659b6c0884a@dxdmail.cc
+> 
+> Tested on the tablet. The LED was only tested as a torch, not as a
+> flash.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: shikra: Add OPP-table for ICE SDHC node
-      commit: 446f9afbcdca3aa212a3a9d715b51b6ee447fef5
+[1/6] arm64: dts: qcom: sm8550-samsung-gts9wifi: Enable CDSP
+      commit: 7851090cd10c1206892700c14722a887fd4cbd59
+[2/6] arm64: dts: qcom: sm8550-samsung-gts9wifi: Add GPIO vibrator
+      commit: 7779b97fe7cd5cfb817fd4c64da217499bc6b333
+[3/6] arm64: dts: qcom: sm8550-samsung-gts9wifi: Add rear flash LED
+      commit: 0b32aec48489f25d051921ae9d269e385cb42d3e
+[4/6] arm64: dts: qcom: sm8550-samsung-gts9wifi: Add board thermistors
+      commit: de7ca9aac861a23e3ba78e84295edd99b1657a3b
+[5/6] arm64: dts: qcom: sm8550-samsung-gts9wifi: Enable PM8550VS-C
+      commit: 871c4593eb4aa6d1e421dfc2bb02097eb882e727
+[6/6] arm64: dts: qcom: sm8550-samsung-gts9wifi: Add battery fuel gauge
+      commit: 26e3b237e06196ad0b089ffd0c48cf1cba4ce2c8
 
 Best regards,
 -- 
