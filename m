@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178501;
-	b=nrwtB0helTDhRQDLegFfK0Ihy4YMFzNuj82+c5TrIc3gmh8CkKEEHJ/i3ensTqFlQZjO
-	 iL0sBcGuzI9ghnJKrcZ14fgQtKvyBS7VibEsjZQwAL7QlSaXwlTrAM2rL0UzWx298gQ0p
-	 9LkwlWalD5k3f+yMQy3gHyrojDKYODHAWKdx00ENvfx390etDmr/0lPn5GZ3Zt+gLJtrQ
-	 KYyINNbF124pi94DR375PRA2CRyq27NGF0GMY+6It/0+IEY6x427JLBcgZoo0j77OEzt/
-	 VYV504XiiIgiYqDO3KgYk3q1eZmwBgx3WK/Iu8xxsySQJsjDHNqMe5fprLIRb/YnbDA==
+	t=1797178509;
+	b=m05ByN+z8AqFivGsiCiuMDedqG7CSuVLrfs2ePWfQ9t+Z7U4b34LxGfr68a2ok+76Qo7
+	 KHjatzgrhuwpGrmqo4TDlGj8/0GLkTI6eroUXuQCro4YtX1OpPwsOx3YXzSchidwtDZ0L
+	 XYlP6sDLfWMzyp1MF4MqorcEeSkgaCW7MuVBetzCRJGq4OhGSoQ5miRS5hUwisowa8C+V
+	 0dywvXzs9LwxlbXR1ug1DXzZ4wYIqTib77vOapEX8YFYR1kqIvL00uMBLecW01ehtlpYe
+	 AVQhgo5FM7SclGI7OJa9+Dyb7Un7FaLVjDsv10iklbpeU4Qb4EdsVjQ+ZvGa9eyFaog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178501;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178509;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ptPleHIWWbW1BNb9RA06v6YILYiQWRxu/warzAdK4f8=;
-	b=ekUJtALtfsmNdtDOWBb8IK8azxHedjTA1VW2lKKBDanMNYwY7cQpQuVpaYBXGlkOQcSM
-	 QmqdrwuROct2CDLMwuJgTei63tlODFagVLYNse0ufThaqMtA0x4+Q7jMO1b1E8fyEpBJX
-	 ElcyTKoa7aF970b38seDL7XRHFH/30attqTmuy/TcWRjt0fwSjMrKq7aMytq/lykJuThT
-	 53vhBzxFYWFSPXn/6kpDMNv+STI7zoaw4wGvzedDLBKe9MysG4Qa3qyQ5qq6EWZida9sk
-	 +L6foPiKdy5yz+0pYXklNYvxNvnZ3QsXbpU4SPZewIvspiC3NLott28aJKZtUCIy8YQ==
+	bh=P7V2k8LnPCk1t1Ok2HJJAymxqg1TdcxuFOAiZ5NJWqM=;
+	b=V252S0BLiSgGwcDObx4+D6j9xqqW/giWQZ05RNNY+jdGkuDtFxQWERvA4zkwIrDMZfs6
+	 CF63LgoqjUDKTc8o23jHkak5wXUjpQgXg1JwwCHUXOpD7pgR4Rm6OzhPQIjipJ8D6kcUK
+	 2q3r4D+qNToS6AJcX4DEPTyoYl56xmZT5FQtF0HpnvPmQmOA2eCcptj/JhUVRt30YqPfh
+	 jArR2tbOpzDCzlnUSJiXCAjt4rW7NM7Y2OZLcyHlAZNbxJAJZlXn88KrR+f9hkPiXvD+w
+	 kdEU22WDZoplI0Pd4rpSB2Mw6nLYPSTA60WP4N4XzWxEiMfwwEzNk4hoLX83GMMaQzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1u+qPdM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ISbqVcGf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F8AA606A338;
-	Sun, 13 Dec 2026 16:15:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54FCE606A698;
+	Sun, 13 Dec 2026 16:15:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1u+qPdM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55F921F01574;
-	Sun, 13 Dec 2026 16:15:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ISbqVcGf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 379891F00936;
+	Sun, 13 Dec 2026 16:15:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178501;
-	bh=ptPleHIWWbW1BNb9RA06v6YILYiQWRxu/warzAdK4f8=;
+	s=k20260515; t=1797178509;
+	bh=P7V2k8LnPCk1t1Ok2HJJAymxqg1TdcxuFOAiZ5NJWqM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k1u+qPdMH3W8b9QmWkppN/0PMNx5itdXTzyP1ZhquY2cMtWG/JKVHUbMIc3D1rOoN
-	 codW8q3qy+rCUJb+/gWNqwApP7bS56MkoqPVOAqLO+KuAacJ6ziHNIjNQ7U0Y3EKFr
-	 fFOmMt7R2Pfg0bXggx1nMAvAY7+1jrbvEr1kh6egJEXypufnmPiGu8LN6Cox4PDq7p
-	 OutkUBVCUdSewA0u0xC2qkWWQcbK0hSIh19XS3ldZ7n00TapK6KSCer3wclsvEJryt
-	 zPdZD3VHRy13V5tTewPfHI3WBsXu5QlGDUYnA33GRuOekcmNeMMs9tvL2cb7KYaGLU
-	 TPMgNntwcDHnQ==
+	b=ISbqVcGf0ncjLAfL23338X7GKlS7XDCKPnLIh0SseavJI0bVQs4lKXtMkLnYUsqCX
+	 7g8XVg9zR6eXfK3HyQaGscEP3JcjBu/9F5MDxYXcFSibuK5g7ff17iThXVYYD1rL/P
+	 X9N+5aUQKLyHd6n31NFnTktbaupSuj8yTYzEWzGeZLJL+gBY3eF135cBEKKpQkj07O
+	 39J9IChb5y+pzfNQm0Y/5+e2oiPjTQroK8cRRgd20W9bHz6I2Y4DLwQc9tyGXmIS2j
+	 XWQZt0/GVqVyxTcDHXmpnbLaLkKFe2tmMjVcCJeO1QYlE3cBUVejNlOvY0KdFolLJ7
+	 GUTro+aZTjfPg==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] arm64: dts: qcom: mahua-lenovo-thinkpad-t14s-gen7: Add touchscreen support
-Date: Sun, 13 Dec 2026 10:14:35 -0600
-Message-ID: <179717849300.1234987.11449992227376761063.b4-ty@b4>
+	Luca Weiss <luca.weiss@fairphone.com>
+Cc: ~postmarketos/upstreaming@lists.sr.ht,
+	phone-devel@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: milos-fairphone-fp6: Enable GPU
+Date: Sun, 13 Dec 2026 10:14:42 -0600
+Message-ID: <179717849302.1234987.16309052180626352593.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210-mahua-t14s-gen7-touchscreen-v2-1-74714a7813af@oss.qualcomm.com>
-References: <20261210-mahua-t14s-gen7-touchscreen-v2-1-74714a7813af@oss.qualcomm.com>
+In-Reply-To: <20261211-fp6-gpu-v1-1-2059105a9356@fairphone.com>
+References: <20261211-fp6-gpu-v1-1-2059105a9356@fairphone.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -69,20 +70,13 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Thu, 10 Dec 2026 16:29:06 +0200, Abel Vesa wrote:
-> The touch SKU of the ThinkPad T14s Gen 7 has a Parade TC3408 I2C-HID
-> touchscreen at address 0x24 on QUP i2c8. Its interrupt is GPIO 51
-> (level, active low) and GPIO 48 is the active-low reset line. It is
-> supplied by the misc 3.3V rail and by the 1.8V L15B rail.
-> 
-> Describe it so the touchscreen works.
-> 
-> [...]
+On Fri, 11 Dec 2026 10:02:15 +0100, Luca Weiss wrote:
+> Configure the path for the zap shader firmware and enable the GPU.
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: mahua-lenovo-thinkpad-t14s-gen7: Add touchscreen support
-      commit: 312933ec4dba49c43a2dc570be61ed9329046091
+[1/1] arm64: dts: qcom: milos-fairphone-fp6: Enable GPU
+      commit: 68a13cd991c4c273e5e49ad0fc2b9a43fd6a7c59
 
 Best regards,
 -- 
