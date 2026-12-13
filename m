@@ -1,55 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797198256;
-	b=nbu+1Nj8Up+iFYoo70LVzQF8Gh4muVxnKnkcyo5uZClTiPA8f1fN7Ovnsqe+yymZzPza
-	 VXa9VMTxCB/WFrYB3UF93dxCWDELpa6df1aLThOzO+XgtUJB39eiu1XRxhUH8sxKdBL2E
-	 isVCGCMJwZw953RaiiqkLmpy5TeYQugAwK/xY8/Z1NHIGuK5kYzNp4rB564C5iiwj9ULy
-	 BBqjwqO0KK+dVjN1q1CYGdujuarGsJOhbXk9cfCwkzk71zYWmkm7w0eBvjCFOMubjAjL1
-	 oLpWcJa89V+jRHx9GTl/uzGkx8w8pA9J0OjBjYtDImjVsNuRUhIYmd2wD+78kfSH0Iw==
+	t=1797198270;
+	b=j+BesbysfRPctP9XQxHYHtea8qvbo1dSadR2oVVNLAbIz4zsF3nAPXJbZ+LYhJhPdeBX
+	 QfYQcQlUsvy1sI8XW++Aj5CPMZs7dH/0AjeX+o/SXv06KubMZ8RKI+0bdoSzs3n492oXL
+	 fR0sjLWhVg7dLwbwU0Lim9v56OyQtxwfUweVXXGpxZv/8gYDnzlBpQYd2GntQB/jWL6Pd
+	 vS8j1sPjxDn79+h30zqsQfcTNPorafUymHb4LZyddwGIqFd68jEa2CAMs9HoJaxO7Floy
+	 2bpSHLFjxZVOexz/ae6A1gzHdz6NW27bB0uFdB7cWqTN/yLbQuSWgcx8NuWHFoiR/1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797198256;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797198270;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=l0HlZD86lbQoRfA55JXuEJsImXB5CO658SzaX+qTMnQ=;
-	b=o7SOcnRU47TJi3UYUdrV9pyVqQVb0DbBiA5bWUyuM7h6jBsA2yxQyA4Av3Zh485K3yaV
-	 ppRiiEXgEp7SqCHFnB16gZz/dVXl+gnFn148AFBKjhEDEbaBf+TiZLZ/3qDZeEST2Og3b
-	 RgjC+Uf3CLczmgtXD7A3K9293GlgHqe3UMkIZQ6E92vTbk094uMPjFV0nEM6pKtwNsFt9
-	 lGkEX2dPctQe7Qee1tiAfTv0X0jGy2TD1PwMDdJOvxS1l2xenrkRMksqWEIBlIDvmgpyi
-	 PMbVh9t1/F7hiu3MFd5RJIVlZXQqhSklmnnMYO6G12sXUcn+qeI4UPH0OUX2RbmVXaQ==
+	bh=viT4h6nrPVSSEZKVuPjFsMYyVC2KEqmD3c8QtLUMj0M=;
+	b=TLeoPQuh7UMAcdZt5vDteerrLTHAcKNDMsgxg+kWRwxQR+Mhz8Dw/Y9MskQe3jin1Vza
+	 uaiqNVtY3pogb1G6jH0yFe+5WLDszoZmxiaAnydCsW7lv6DIcDVLruHwZ6/P8dy9ZI9TH
+	 5ydSY9YAK/UAtr7s/ImQCbSsIHaTA1UG8K5sbPquV8pNw0ZmBOeQ3n3QUoVdGH24efU34
+	 Sd9bE2UwaCOb9VRSrcp8OerszSRWVgbcdff8aiTLUUb4yFprOt1OnJsmzJeO6otkqKKau
+	 ZBv2MWfA2dS9rUEeqY1bb183xJ5ptUmOgxKeOkqBStxjazR87OMdx+tF+EsbSNYYM4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VyOdMijA;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=P+Ml+l0r;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9DEA606A31D;
-	Sun, 13 Dec 2026 21:44:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9DEA606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F001606A699;
+	Sun, 13 Dec 2026 21:44:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F001606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VyOdMijA
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=P+Ml+l0r
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=l0
-	HlZD86lbQoRfA55JXuEJsImXB5CO658SzaX+qTMnQ=; b=VyOdMijAMHYUWL7MDz
-	voWHwUvP/yPEGzeylHzg8EbIleIMopOgJwT1X+2lQV+7Vu5Va2GILAm+OkJAvaLk
-	IriFAlWjEzmxJtiCrGUuHzgHIpjbNDidiTr9ksVJRnBbCSW7Ha1KDtnXMZtO/CVy
-	taEpuvuf+6uvcpHO0sl/9wTb0=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=vi
+	T4h6nrPVSSEZKVuPjFsMYyVC2KEqmD3c8QtLUMj0M=; b=P+Ml+l0rIV5ikj2K2k
+	EshJZUHTHlfpMu0MqJLwf0/5XGlGxGfRrBxfmh6RjvFS028pTUb7ggZn2dFS54wQ
+	ShBtUe+iZOOHG+Io1wet/npQn3jE5dzTD6+KwhZJO4GfXUgRwHG/CNsPV1rCsO8e
+	ZMY0PloXGYnQJqdIDNEGtV4vk=
 Received: from localhost (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgBnDyaiER9ru2QjLw--.48944S2;
-	Mon, 14 Dec 2026 05:44:02 +0800 (CST)
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3X3SkER9rhDwQOw--.17850S2;
+	Mon, 14 Dec 2026 05:44:05 +0800 (CST)
 From: Yong Zhang <zy349931@163.com>
-To: andersson@kernel.org
-Cc: linux-arm-msm@vger.kernel.org,
+To: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	robin.clark@oss.qualcomm.com,
+	lumag@kernel.org
+Cc: dmitry.baryshkov@oss.qualcomm.com,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	Yong Zhang <zy349931@163.com>
-Subject: [PATCH v3] soc: qcom: apr: install the callback before probing
-Date: Mon, 14 Dec 2026 05:44:01 +0800
-Message-ID: <20261213214401.18336-1-zy349931@163.com>
+Subject: [PATCH v3] dt-bindings: display/msm: dsi-controller: allow runtime reparenting
+Date: Mon, 14 Dec 2026 05:44:03 +0800
+Message-ID: <20261213214403.18376-1-zy349931@163.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
@@ -61,96 +68,96 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgBnDyaiER9ru2QjLw--.48944S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCF1fAr43Gw4kuw1DuFWkCrg_yoW5CF1xpa
-	y3uFy5CrykJr43AwsxAw4UCFy5trZ3tFWUJrZ7Wa4Yv3W5GFy5Jry7tFyj9r4UA3s5AF9F
-	y393tFy7Ga4DuaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pReRR_UUUUU=
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6QMPFGsfEaOKxgAA37
+X-CM-TRANSID:_____wD3X3SkER9rhDwQOw--.17850S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Kw18tw1xZr4UKFW7uF4rXwb_yoW8trWfpa
+	13AF1rJw4Utr13Z34kt3WkAw4fCrn5tF17Ar17X347Xan0y3W8Xa4ak34kWay3JFWIvayf
+	WF13Wr9FgF97ZFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JU1wZwUUUUU=
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6QUQFWsfEaWLCAAA3q
 
-apr_device_probe() sets the driver's callback only after probe()
-returns.  A driver that sends a command from its probe and waits for the
-reply therefore never gets it: the reply arrives while the service has
-no callback and is dropped.  q6apm does exactly that with
-APM_CMD_GET_SPF_STATE at every boot, which makes it wait for the full
-five second timeout.
+The DSI hosts on sm8550, sm8650 and sar2130p can take the DISPCC byte and
+pixel source clocks plus the PHY PLL clocks, and reparent the source
+clocks once the PHY has been enabled.  Add those clocks as optional
+clocks for these compatibles.
 
-Install the callback before calling probe().  A callback that arrives
-before the driver has published its data is ignored by the drivers,
-which check the driver data before using it, and the send path orders
-the publication against the packet transmission.  If probe fails, clear
-the callback and drain the receive workqueue before devres frees the
-driver data.
+Both forms stay valid: the legacy six-clock form with
+assigned-clock-parents, and the new ten-clock form which does not need
+them.  The clocks property accepts exactly one of the two counts, so a
+partial list is rejected.
 
-Read the callback once, with READ_ONCE(), so that a concurrent clear
-cannot turn the indirect call into a NULL dereference, and clear the
-driver data before returning so that a later probe attempt cannot read
-a stale pointer.  The drivers publish their data with release semantics,
-which pairs with the acquire load in their callback.
+The assigned-clocks description still applies to the legacy form, so it
+is left unchanged.
 
-Tested on the Xiaomi Pad 6S Pro (sm8550): the reply is now delivered
-while the driver is probing, so most boots no longer wait for the
-timeout.  A query that races with a DSP that is still booting can still
-time out; that is a separate problem.
-
-Fixes: ec1471a898cc ("soc: qcom: apr: Add GPR support")
 Signed-off-by: Yong Zhang <zy349931@163.com>
 ---
- drivers/soc/qcom/apr.c | 24 ++++++++++++++++++++----
- 1 file changed, 20 insertions(+), 4 deletions(-)
+ .../display/msm/dsi-controller-main.yaml      | 40 +++++++++++++++++--
+ 1 file changed, 37 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/soc/qcom/apr.c b/drivers/soc/qcom/apr.c
-index 028e57bfa..82f2a256c 100644
---- a/drivers/soc/qcom/apr.c
-+++ b/drivers/soc/qcom/apr.c
-@@ -263,6 +263,7 @@ static int gpr_do_rx_callback(struct packet_router *gpr, struct apr_rx_buf *abuf
- {
- 	uint16_t hdr_size, ver;
- 	struct pkt_router_svc *svc = NULL;
-+	gpr_port_cb callback;
- 	struct gpr_resp_pkt resp;
- 	struct gpr_hdr *hdr;
- 	unsigned long flags;
-@@ -306,8 +307,9 @@ static int gpr_do_rx_callback(struct packet_router *gpr, struct apr_rx_buf *abuf
- 		return -EINVAL;
- 	}
+diff --git a/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml b/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml
+index e4fd1cbbd..83e2e77a5 100644
+--- a/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml
++++ b/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml
+@@ -347,7 +347,6 @@ allOf:
+               - qcom,milos-dsi-ctrl
+               - qcom,msm8998-dsi-ctrl
+               - qcom,sa8775p-dsi-ctrl
+-              - qcom,sar2130p-dsi-ctrl
+               - qcom,sc7180-dsi-ctrl
+               - qcom,sc7280-dsi-ctrl
+               - qcom,sc8180x-dsi-ctrl
+@@ -362,8 +361,6 @@ allOf:
+               - qcom,sm8250-dsi-ctrl
+               - qcom,sm8350-dsi-ctrl
+               - qcom,sm8450-dsi-ctrl
+-              - qcom,sm8550-dsi-ctrl
+-              - qcom,sm8650-dsi-ctrl
+     then:
+       properties:
+         clocks:
+@@ -381,6 +378,43 @@ allOf:
+         - assigned-clocks
+         - assigned-clock-parents
  
--	if (svc->callback)
--		svc->callback(&resp, svc->priv, 0);
-+	callback = READ_ONCE(svc->callback);
-+	if (callback)
-+		callback(&resp, svc->priv, 0);
- 
- 	return 0;
- }
-@@ -342,11 +344,25 @@ static int apr_device_probe(struct device *dev)
- {
- 	struct apr_device *adev = to_apr_device(dev);
- 	struct apr_driver *adrv = to_apr_driver(dev->driver);
-+	struct packet_router *apr = dev_get_drvdata(dev->parent);
- 	int ret;
- 
-+	/*
-+	 * Install the callback before probing: a driver may send a command
-+	 * and wait for its response from its probe, and that response is
-+	 * dropped while the service has no callback.
-+	 */
-+	WRITE_ONCE(adev->svc.callback, adrv->gpr_callback);
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - qcom,sar2130p-dsi-ctrl
++              - qcom,sm8550-dsi-ctrl
++              - qcom,sm8650-dsi-ctrl
++    then:
++      oneOf:
++        - properties:
++            clocks:
++              minItems: 6
++              maxItems: 6
++          required:
++            - assigned-clocks
++            - assigned-clock-parents
++        - properties:
++            clocks:
++              minItems: 10
++              maxItems: 10
++      properties:
++        clock-names:
++          minItems: 6
++          maxItems: 10
++          items:
++            - const: byte
++            - const: byte_intf
++            - const: pixel
++            - const: core
++            - const: iface
++            - const: bus
++            - const: dsi_pll_pixel
++            - const: dsi_pll_byte
++            - const: byte_src
++            - const: pixel_src
 +
- 	ret = adrv->probe(adev);
--	if (!ret)
--		adev->svc.callback = adrv->gpr_callback;
-+	if (ret) {
-+		WRITE_ONCE(adev->svc.callback, NULL);
-+		/*
-+		 * A callback may already be running on the receive
-+		 * workqueue, drain it before devres frees the driver data.
-+		 */
-+		flush_workqueue(apr->rxwq);
-+	}
- 
- 	return ret;
- }
+   - if:
+       properties:
+         compatible:
 -- 
 2.56.1
 
