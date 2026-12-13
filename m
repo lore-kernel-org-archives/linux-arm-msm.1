@@ -1,112 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797148535;
-	b=VZyB8gTOxwMsomRihu5bgE1TYEov/I8/gBswoQnEGnBzp/KsgI4CRHYeflquu/3Cn6cR
-	 Jb3WHCwvAqYrlELlZrZLQbBwm5CEyIkDaIS97pu9EFYovHDUSNODSVF/Ay+I8SNemUfj6
-	 AFoQ+Qse2qH+S0qG8AfTpmFzxbyh3SaVZuywmO2Be0V/meDcfWaA9AjI7j85lTb4D15Zc
-	 n3JtVK558PRVzLmi+qu2okCyTxe9D7vpiKsW9yep3q3zKO6vrnOSRBAtwr2cvk8sgvzPi
-	 kuO28ogYwWG5LBFXlwNsbWMLeYlCLHEgS5ab/pEitMJ4Has8splqQrxRGXXHhpyJkeg==
+	t=1797148537;
+	b=P7NYsQz2KoKV2vjS3NmIo2iF4lDQyWw3n+skvKcZ6k6pclv8kMdqfL+02VpOTl7G4Q3R
+	 0OW7jI206/02RXFtMGQcFNGijDRc5ijn4MqCEwjaKI3SEAWqUJ/X/plqrlLMLtO+xuBeO
+	 M5Ibo9j1Nw7+f1Omyd943MsqcyxuFQT0+FXujjVEkDtAkIqw/Rg3oB/vnn8zhfvuY/Lpg
+	 zGAWw2fdrnJE90ykDxjA4S+O0dbO0xwOw/K1ILE/cBDoyIBv5NHSmUvWOW+mfkUonNd29
+	 8flwQHAsjZIq8iHZup9jy3FEmeZruql2Ftsa3h5n43RQyuRb0gi29BHHA/ivbVlIfRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797148535;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797148537;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=9dxW42biVBH8Uj1UcpkPIxMef562DY0K7QM+cDiHDJo=;
-	b=o5Vwq7foDbRvwVQeo+ta+9c4kV7hkXF3QgiDy8WilUiN3tZTpz87U3KCai7fKGoJ6S1H
-	 KsRM89BbKAunxAD80BjX8INVxEsJhit0a93cgp6oEeULFfcLouDgEI/pYKXpxgw1H6qOf
-	 u2+H/6dv7yvuj9u3ruDctEX+7MJ5jcJfWAYuu82kqU+RoaCT/4Z4GvVqlx1Xgn8IxnZxu
-	 ZDDNUCxMvmf1Z3OoJU7PszRCVIGGM1xrxm0gAHr91oqjitZmKSVSRXuVXBIiieMjDfoR3
-	 ICmD1N7c8g2APKvATzxccd9gwwLL+DqtivETqjR1IwacdNnNTrRVjeZ/YbM1Q/WUuVg==
+	bh=tKFs8zgWdEt6Kck7tubuNU7I+5vxvywehQ+tEy08gyk=;
+	b=Xf+lGQdznHzYAv/lLyT6+gm7M7TEjtZS+9vvE5iTqgb+h3NBTeHd7khrJF/Rk+Km1Z54
+	 bqG6X6RSJcF+/Yg/FJzFiKVanK6ynTS5pnNJ5cBIT5AdxfMmyWMYvyetiYlp3qrrNVSpM
+	 aR8QCaXNjwgLYEPE0a+wA8O9rguZDOukLq2zVdIx+1d/eR++7X3Tkxtu14+ooBAHkian0
+	 p6b/eNWiu+0Jpd2R6r3xefIUUqmIjUpPrBplkHUDquML4MTaq6KfJwTJyK3rs1nQDfGmM
+	 1fukTGJxlKY5aeHrU8VIOenQwGb+I3rSiTKq/ux5HJvxCzFfN8BHCh+gFHz8AbuQdMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PDAGxnOC;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OqF9KsGT;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BtAByIa5;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QqV2H+1h;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1C09606A690
-	for <linux-arm-msm@vger.kernel.org>; Sun, 13 Dec 2026 07:55:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1C09606A690
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44A72606A685
+	for <linux-arm-msm@vger.kernel.org>; Sun, 13 Dec 2026 07:55:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44A72606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PDAGxnOC;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OqF9KsGT
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BCNsxdK296548
-	for <linux-arm-msm@vger.kernel.org>; Sun, 13 Dec 2026 07:55:33 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BtAByIa5;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QqV2H+1h
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BCIw9Xo2242848
+	for <linux-arm-msm@vger.kernel.org>; Sun, 13 Dec 2026 07:55:36 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	9dxW42biVBH8Uj1UcpkPIxMef562DY0K7QM+cDiHDJo=; b=PDAGxnOCSBX5CdWn
-	uZRtW2Ww7E8wePIXXy+Qx7PEeRYWOwFF4qOuNEFwQykWR7deSreu634MvsFsfz5r
-	IPWj2Psamu2OGqtQ/Fh8sURIWazPy4an7kBP9jC+H8eeyLAH0LojBli3uyxS4kNS
-	pdANXH0qYVHmSyr4SFlLpiSP2dcknT6FwxFfYYTvXEFHPzs0kkOFw4f3D3PNa2Lz
-	RmWi4v+62D1mDshXvoNHXbMaMDUQv3LH5l9PKj1B185+s2m7jqcF7+bFLDtUuUCk
-	5Ggx3M89qH836bUnXqePMKZgSAcStZGq8MggTms65UEFSk+X6awsILd4ono4hykb
-	LSm7ZQ==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgygta9yr-1
+	tKFs8zgWdEt6Kck7tubuNU7I+5vxvywehQ+tEy08gyk=; b=BtAByIa5Xb5TlLpn
+	mUANUwUhOeyaEXM6HYA8Uhv7a4OCtVQIeosU5Er93R40ZX5HzfBeqQQXg86eSSpE
+	lftCdHSLzhbTeTKCkAYZbNEFvLshYBIRbx9Ae1EkuWs+Jt6TlBNU2/zC+HEKQSJK
+	TjJGmWAG5CIhvhz6kAssq3cqk6ttKlBj8V2EztTY5Z+TpkjJnPusD+vzdKtmZEoN
+	Odf/88hzIU2tX4SDrofKEKOq4jvPjwgP52p9O1NqrTNCU02X2DZwI/gwqiMrECKm
+	uyl2LrX/pxDqyqRYHBsABYTnrPBOsQjgsIFKxwx74tf6jgpQOAE/8Rbu7EzvXiq8
+	O3TAaQ==
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyjq28b4-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Sun, 13 Dec 2026 07:55:33 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-382af5cfc58so3165733eec.0
-        for <linux-arm-msm@vger.kernel.org>; Sat, 12 Dec 2026 23:55:33 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Sun, 13 Dec 2026 07:55:36 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-389f9f0bdaaso2961504eec.1
+        for <linux-arm-msm@vger.kernel.org>; Sat, 12 Dec 2026 23:55:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797148532; x=1797753332; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797148536; x=1797753336; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9dxW42biVBH8Uj1UcpkPIxMef562DY0K7QM+cDiHDJo=;
-        b=OqF9KsGTIOfg/JYX1+0xvC4BgG/tETewm+5CYs+M5vbdzkS5OOfF1J4vOChkbEUMKY
-         i+ipUyiFZwXwXzeJVKQBnKnSoWqcLMGW55B2m/4kgNKVPHhBVqdNEUI/el0F+G+P8F04
-         OpAaF58cm48hK0JLfAdqmP6LD/PwCKLrZcmrwQA3YYQlbsHitX4zy5/2sl1aNcsaKfpB
-         02i3+g8WLjFxpek9fEzJPE4MKuNNB/AAUDQbQKEQLRGdfOSmWDWyQZuATv6btOWnNbio
-         Ri3AGU+cDzqD4F1qB2JXTMZzuIIVAxLvGRlxGhWQIsAA7rcleNiKC36hNRdS+I6P7cWe
-         E8uQ==
+        bh=tKFs8zgWdEt6Kck7tubuNU7I+5vxvywehQ+tEy08gyk=;
+        b=QqV2H+1hB6tExz6tn82Vguly4RQWkK5JdjzB9lNTcZ9EakKdZxtkJBvcfQYpuvc7Pw
+         x3156JWGtFXHmhdRuAbH/EgPutvvizmsghGsXXXlQdMAldGMqSatvydm3el314If2aAB
+         5df4C/oo+otEX2bW7GWStFs9LMvUqnkV9P54D2LPBlXHdxdpvlTUCAwVihd7Twmhlyw8
+         kOtYHtTTfDRqpVkLVFOWDTngSPur5KFLPP/mePAdLeyT1+qs4D55fxqEMI7oVSXdfQHl
+         Rck8aJZ49lzKoPLozEHcMsC2GpsQlTCH3oVwaF6ssWKCO4PnUbZ3CUrqZtZ9klK+n9U0
+         +jyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797148532; x=1797753332;
+        d=1e100.net; s=20260707; t=1797148536; x=1797753336;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9dxW42biVBH8Uj1UcpkPIxMef562DY0K7QM+cDiHDJo=;
-        b=nud+Mgbi2aadrIPPHRJ7Y/vkDRhDJFjifL4kCDsiLfVZnV/6MFnW2U1Qo0Vgbdknfp
-         2bKeSniwq97R9TgyxwNCzdyhRNcLVAbgbLse71MMgYdlyoPAGxKCPoIj2JmwrjiWvkHs
-         AfnWz415nnkIRH7lglxvvUR4A/ZjnA2db1f3d32ukvN8PxuHYtQWS5YES2yNMMjkFf7W
-         b1PszMDFHI5YLNDfsbQXlq235hsbF8AF7118mvHx29PoVw/6eZ9i9+HhL+A8ZlT6a9Rr
-         AEF/uuhr4UkhWq6j46LGphfl/wvzUWSuWXMmIB+ro84DfqeY6/s0bmLZU2+6g9yi+QWv
-         Tvcw==
-X-Forwarded-Encrypted: i=1; AL+hErGkeJ/opnUz9etfimGVIpp80cPtaBQIo2/wo7884cRiOZ3VGJhGI/xykvjCpKP91/W8QTgFJkSqKiCqfc9R@vger.kernel.org
-X-Gm-Message-State: AB4q+uEFdj2fFl7YcNuUxIIPO0/h1U56fIiC2RhgsgtBlwKOndKBK2Bd
-	LthuYZxNt+28vXxOzjDV1MpBQhbSyEPnzsudvsV10ui7uoVpPDMnNBoPgB+MVYV5Fq2DKxlI4Bm
-	LOPCCJ8xKQolTAoafG0fe0LCrHUXDDFnn5ORHNShnefw1a992fJQgjccf3iDT8i/XssjC
-X-Gm-Gg: AZFdTZf7ov7rVzYXwmTnRLt5YTU3DfITWQTU0eZTbCbXUzqV+V5ZY9Tm8pmcgybIvl1
-	CxxPheM+4wubs4ZWZ9uTmB6H92bjvvPhFrPli9bVmDG6ssu5s59NVOrTxiIGi+zn/VH2WW7GPBI
-	oWjDTfPAisOzUrl0WjA9HAPT7SZQB5ILuZfiqQbvXTXTldtevvjvHMSTgbbJ8uuoqsQLKxnDNl3
-	ZMf+sIG6/rH6xceDcA2IxGUeDHJotg+QSKR6IAJBsNmsLMwPjg8XWuHp0A5i4lcROx54WMEsJ98
-	lcZR12I5OArKDZ85H9ZNRaMQWdUikmIdyA1DUs/mmQdF14CXQaL1Ihp9wQ4I2JHqZi70N1utLGG
-	C7HmRqK4lanAZ7kG0OuQnzxhTMbvI1Q/VgEvomIx6ffXPvHY0RAL7swNE8M8xCHyagl10lF05m+
-	UT4BI=
-X-Received: by 2002:a05:7300:6d08:b0:386:688:7f25 with SMTP id 5a478bee46e88-389f634421cmr4667636eec.18.1797148532315;
-        Sat, 12 Dec 2026 23:55:32 -0800 (PST)
-X-Received: by 2002:a05:7300:6d08:b0:386:688:7f25 with SMTP id 5a478bee46e88-389f634421cmr4667614eec.18.1797148531771;
-        Sat, 12 Dec 2026 23:55:31 -0800 (PST)
+        bh=tKFs8zgWdEt6Kck7tubuNU7I+5vxvywehQ+tEy08gyk=;
+        b=NVmE4W7evCrYZgKacXI4NzIFVeXg4TsN0gTRdOE3d4Dz9zbzKtdmc/67gu6n4Cx7FY
+         mogTyRepgfOvCdZ2tBImDL+O+E2zLPAEWbfaHFlsbJl6KlBnNuE48favAmiQy+xYWeeX
+         Uj+DEcFn7FLnMv7+IIgk/lhs5AxhQR1HmNM/s//Ho3Esjty1ECa/0tCQ8kHQnG8KKyn0
+         mqd7EM1DA2x+rq06Jh1oRF+RjKxsgxaNekb3j11an7ipGshNwVwMy1joN5ZxkFF+WdRR
+         0fu52qsoAHDqI06Q+gVWjxTVK5fP/BEAm3w9E4cQrnWgPjA8+1w+GIFNnNEMrgQksuJW
+         ef5A==
+X-Forwarded-Encrypted: i=1; AL+hErGZPVjGQdf9HuzosvneMXzoI0I1d6qT4uOlSNbonsuD6D43xRJ/eGaxHlTIBXsj3AXbnUkS+DGejkbqez4N@vger.kernel.org
+X-Gm-Message-State: AB4q+uEja4o1fuBy8nrLYRo8FV2kp2sQMDqlcehgNlupsZlmINdrAeAU
+	5jdW/GqfyibO/RvJDoULWFIjdmXuZLFHHxBkmGgvCoHb2tqp77HHWzP4Tm8mxNOrEHj1Nrn1GZ4
+	bd0I7AsOfetW7NjnqLmunxKnhXlzOaxB0fsZNGzQ/2BXqlpU9GOQS+UQmFi4X82ep1eMT
+X-Gm-Gg: AZFdTZfotGpM7clfyveWKnXKWLmDE1NO9YKlmuYGwRaQ54qKOC6zOCn/oHSt2vg9Plw
+	bt5gAGOalyGCAYzwHgbX+GZXDbFIO8fbcQ5sq8XQxRWkoJTAheXu1UpprGfjEJ8OMRVO2ep2OcB
+	VUU9u80VONeZbOvJs5aB+NHIvKV73qp5ga3N20v97GXOr2Sj295F7AgNhUPkZviYBhDC/9AZv50
+	cR7vOAA17WhQG7AXggl7Heqgssjde04GDUWamhMWnSZvGTMsTqNeEvjZpoDgqhAdkQnGFei4YYn
+	eU/c+x1fz0RZUHN3yzn2aAyIDYXfWiTLKfvEvaQ2XVqVlPvx3LzA8xgAGy43xA+g05kjgUCvSed
+	pOsvM9sD1hvZJuHI4eLGuPKE8YoHEaQG1IvFpIykJHqTwjbV/bakLArU1BEwDJCjOiClXkq52u6
+	HbQCA=
+X-Received: by 2002:a05:7300:b599:b0:36a:1709:458 with SMTP id 5a478bee46e88-389fc959849mr3364964eec.27.1797148535664;
+        Sat, 12 Dec 2026 23:55:35 -0800 (PST)
+X-Received: by 2002:a05:7300:b599:b0:36a:1709:458 with SMTP id 5a478bee46e88-389fc959849mr3364940eec.27.1797148535103;
+        Sat, 12 Dec 2026 23:55:35 -0800 (PST)
 Received: from hyd-e160-a52-3.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76d7677sm28588755eec.18.2026.12.12.23.55.28
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76d7677sm28588755eec.18.2026.12.12.23.55.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 23:55:31 -0800 (PST)
+        Sat, 12 Dec 2026 23:55:34 -0800 (PST)
 From: Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>
-Date: Sun, 13 Dec 2026 13:25:10 +0530
-Subject: [PATCH v4 3/4] soundwire: qcom: unmask a wake IRQ masked during
+Date: Sun, 13 Dec 2026 13:25:11 +0530
+Subject: [PATCH v4 4/4] soundwire: qcom: force runtime suspend across
  system sleep
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
@@ -119,183 +119,192 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-qcom-swr-system-sleep-v4-3-1f94cd0d842d@oss.qualcomm.com>
+Message-Id: <20261213-qcom-swr-system-sleep-v4-4-1f94cd0d842d@oss.qualcomm.com>
 References: <20261213-qcom-swr-system-sleep-v4-0-1f94cd0d842d@oss.qualcomm.com>
 In-Reply-To: <20261213-qcom-swr-system-sleep-v4-0-1f94cd0d842d@oss.qualcomm.com>
 To: Srinivas Kandagatla <srini@kernel.org>, Vinod Koul <vkoul@kernel.org>,
         Bard Liao <yung-chuan.liao@linux.intel.com>,
         Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
 Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>,
+        linux-kernel@vger.kernel.org,
         Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797148517; l=5003;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797148517; l=5723;
  i=gopi.kanala@oss.qualcomm.com; s=default; h=from:subject:message-id;
- bh=14uGSksPZRCIW0mKhKr05RfaIULjC66Q/Jo99kndgwQ=;
- b=4/HH5DeK7KSnTJIuwHVAl9HrNdgGexS5sPQFBOPMKtRtgOeoFJSdr1WPquKipjhYFFopkF1cf
- QBeGAtOo4XwCOtwsl/nexArIo58pVl/trjI4RuW/6I/7DS9dsGhcAov
+ bh=MDgIE8h8OOO/Kptd3CWuridqXZ3ULPfBou91IWoMBWw=;
+ b=wBp0k7G4RCN5d0NlpPnDM/qDJViLrMq2tivwgmWPfDXYCt83PF5v4+7TKCW2Dqz/+Ad8isXCS
+ Jbb9hcWpy1uBbYm0Yj16hdwM6kghGDueMuMAg4w5S/QEsLJmGBJPnn1
 X-Developer-Key: i=gopi.kanala@oss.qualcomm.com; a=ed25519;
  pk=4bCmbkbT6dfZt13k29qAL6yx8zUQ6p+yOdkRBH8lzXQ=
-X-Authority-Analysis: v=2.4 cv=FayiV5+6 c=1 sm=1 tr=0 ts=6b1e4f75 cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDAzMSBTYWx0ZWRfX+Ia2OEy5ZDvz
+ WBGsUliTCgUx/kxwOdLf+zIv0qEWDU3GtWAUsUQSQiz/7f4AgvW8hJ4H/c0MiPMmI5qbuIcPva3
+ qZWQb+tXydSJX2L+9m/sbmfg3YLDPdxRZWOeoMnVRaJQP9azNXQiCnG3Mw5HCCpsnU/WD2guQfW
+ V9dk8JmMjcBDF/jt+o3L74cyTxM0n9ivBiZqvN87fjEivFZOA+EDgYwyevQ34+WJOAu4timOkMe
+ Vx+jl7VVAysLAgxlzYH+7V2kXtzdv9IYIaOSCLwHsHKDFizGHs32y0jVWI0iNk7OZOcyoebwlfh
+ /5X0aImbfpTxOYJO6YyHp0RNpS6F6sajxzzIQH0CG7/CqTnV0TDpaqqOFO7jMw8G0UtoGAKtMUn
+ 7WIN81oD9qLqLlHjI/5DsQNzHkvdJfXTn5krSHBxQsNkdDAUwF0D9BWJjTQlA0foQkGGZHaeItI
+ pkG9ZQsADd5uOkPK19A==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDAzMSBTYWx0ZWRfX4DrcrX97aTpt
+ RklHuJh1hCWCE4rB/Mb/qlnygtSfKoFpFBdz/6y9os4okcrPH37+BsoHSsHPfyaTkgGza6UD5Qt
+ ft9JXR5b2bJ+F7HY6+pnRJck61VBD/k=
+X-Authority-Analysis: v=2.4 cv=MMz1C8Zl c=1 sm=1 tr=0 ts=6b1e4f78 cx=c_pps
+ a=cFYjgdjTJScbgFmBucgdfQ==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=7iRS2XvEUwQfyjusTkQA:9 a=QEXdDO2ut3YA:10
- a=6Ab_bkdmUrQuMsNx7PHu:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDAzMSBTYWx0ZWRfX1nxkUKfbU1Av
- KQlwSyvH7Bn2V+sye/9ffBZTiRBhHgoF9f9BJWc5qDYoRKYHKZLFh6AwamleNVM7i3v4yv+xEKk
- OuN+yNaXVpsHC/pbKHp/kZ8ZRcKtUreJViEE3ysfAUCyWGc29iVfaGXGI4LO6zwqZ2BxPcQu4W/
- 3wLMlUgRRl//61DvpMkgjUURo2KsecvzB8Ymynj72Ug4ZL5/vquc6uvuf7K6dAL/K5Ye1uPCj/u
- lodStziSkuxSmtqZNJ71CJRDwG4sOk+AaXiDEK/VndRSza17YDkz8XZuusxoS5T2MqD1pR1rrbr
- IRB8oEXQElNiFzkY/TGUeuHbtSXgwlCW3aUmklQgrOUiTOOHG7BmuGE/MNVaVXUNdhMvDnp9P1W
- eXfDRj74dpySgVXM5QTINpo8XbGJpNirs2OuNefgtoHv+FlUgLkZ2fFiRD1mXgboJnC1ATGFEkZ
- 1qeGR7yyYRIdeA+VaWw==
-X-Proofpoint-ORIG-GUID: t7nz1YNt-jke-SrR5QmjxGN2edkGVzi0
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDAzMSBTYWx0ZWRfX5Zz+aGwc6s9b
- PCGwqmuFlL/EZrNjzK0u4wOoQ9Kag71FlcQfY02YH84K+Ldeh68RGBh/BmxlZvkkre/mUjcWjQE
- coR9pt5GrNZfSnBAmdYwjfbOANfzqcA=
-X-Proofpoint-GUID: t7nz1YNt-jke-SrR5QmjxGN2edkGVzi0
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=EUspDBNiAAAA:8 a=fZDzszzotjctcj5NwxsA:9 a=QEXdDO2ut3YA:10
+ a=scEy_gLbYbu1JhEsrz4S:22
+X-Proofpoint-ORIG-GUID: 8OeOfEa8nksLqT_yob886MMHZ646I6mo
+X-Proofpoint-GUID: 8OeOfEa8nksLqT_yob886MMHZ646I6mo
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 impostorscore=0 spamscore=0 clxscore=1015 suspectscore=0
- adultscore=0 bulkscore=0 phishscore=0 malwarescore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612130031
+ bulkscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1015
+ suspectscore=0 spamscore=0 malwarescore=0 adultscore=0 impostorscore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612130031
 
-The wake IRQ handler cannot resume the controller while runtime PM is
-disabled for system sleep: pm_runtime_get_sync() returns -EACCES and
-the handler only masks the wake IRQ.
+The controller only implements runtime PM callbacks and relies on
+runtime suspend to stop the bus clock, gate hclk and arm the wake IRQ.
+That is not enough across system suspend: from the prepare phase until
+the complete phase the PM core holds a runtime PM usage count on every
+device, so a controller that is runtime active at that point stays
+active until the system resumes. This happens when suspend is entered
+within the 3 second autosuspend delay after bus activity, or when a
+peripheral driver resumes its device from its own system suspend
+callback, as the SDCA class function driver does to quiesce its
+interrupts.
 
-The PM core disables runtime PM from suspend_late to resume_early, and
-device interrupts are resumed before resume_early. If a peripheral
-signals a wake while the controller is runtime suspended across system
-sleep, the wake IRQ fires in that window and gets masked. Nothing
-unmasks it until the controller is runtime resumed for another reason,
-so the wake is never serviced and later wakes are missed as well. With
-a WCD93xx headset codec on the bus, jack and button events are lost.
+The bus clock then keeps running and hclk stays enabled for the whole
+suspend. On Qualcomm platforms the LPASS clock votes behind it are held
+as well, which keeps CX and DDR from collapsing in s2idle.
 
-Add a system resume callback, which runs after runtime PM is enabled
-again. Wait for a wake IRQ handler that may still be running, and then,
-if the controller is runtime suspended with its wake IRQ masked, unmask
-it. The peripheral keeps the data line high until the bus clock
-restarts, so the wake IRQ fires again and the handler resumes the
-controller.
+Add system sleep callbacks that force the controller into runtime
+suspend and undo it on resume. Only do this when it is safe to run the
+runtime suspend path with the peripherals still attached:
 
-The handler and the runtime PM callbacks check whether the wake IRQ is
-masked before masking or unmasking it. Do that under a new mutex, and
-make the runtime PM status check and the unmask in the new callback
-under it too. Otherwise the unmask can race with a runtime resume and
-leave the wake IRQ unmasked while the controller is active, and the
-handler and a runtime resume can both mask it, which leaves it masked
-after the next runtime suspend.
+ - The bus supports clock stop. Without it, runtime resume resets the
+   bus and only re-initializes the peripherals it saw detach, which
+   peripherals that were never runtime suspended have not done.
 
-Fixes: 04d46a7b3837 ("soundwire: qcom: add in-band wake up interrupt support")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/r/sashiko-outbox-240601@kernel.org
+ - No stream is set up on the bus. A set up stream stays prepared and
+   enabled across system sleep, and nothing programs its ports again
+   on resume. Forcing the suspend during playback left the speakers
+   silent after resume on Glymur CRD.
+
+A multi-master dependent has no bus of its own, as probe returns before
+sdw_bus_master_add(), so these checks cannot be made for it. Its primary
+keeps it runtime active through a device link and is suspended before
+it, so only force the dependent into runtime suspend if its primary was
+forced. System resume handles the dependent before its primary as well.
+
+pm_runtime_force_resume() calls the runtime resume callback directly,
+without resuming the suppliers through their device links. If the
+dependent failed to resume, its hclk is still off when the primary
+resumes, so do not program the dependent's MM_SYNC registers then.
+
+Also force a controller that is already runtime suspended, which only
+disables its runtime PM. Otherwise a wake before suspend_late could
+resume it and leave it runtime active across sleep, and the dependent
+of a runtime suspended primary would not be forced. A wake after that
+only masks the wake IRQ, which swrm_resume() unmasks.
+
+If nothing on the bus was active when system suspend started,
+pm_runtime_force_resume() leaves the controller runtime suspended, the
+same as a controller that was runtime suspended before sleep, and
+swrm_resume() unmasks its wake IRQ in the same way.
+
 Signed-off-by: Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>
 ---
- drivers/soundwire/qcom.c | 46 +++++++++++++++++++++++++++++++++++++---------
- 1 file changed, 37 insertions(+), 9 deletions(-)
+ drivers/soundwire/qcom.c | 53 ++++++++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 49 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
-index 7c505586aac4..7ca2613a65f6 100644
+index 7ca2613a65f6..5b2f4295fe2f 100644
 --- a/drivers/soundwire/qcom.c
 +++ b/drivers/soundwire/qcom.c
-@@ -233,6 +233,8 @@ struct qcom_swrm_ctrl {
- 	u32 ee;
- 	unsigned int version;
- 	int wake_irq;
-+	/* wake_irq mask/unmask lock */
-+	struct mutex wake_irq_lock;
- 	int num_din_ports;
- 	int num_dout_ports;
- 	int nports;
-@@ -778,6 +780,20 @@ static int qcom_swrm_enumerate(struct sdw_bus *bus)
+@@ -253,6 +253,7 @@ struct qcom_swrm_ctrl {
+ 	u32 slave_status;
+ 	u32 wr_fifo_depth;
+ 	bool clock_stop_not_supported;
++	bool sleep_forced;
+ 	/* Per-Slave SCP_ADDRPAGE1/2 shadow; -1 = unknown. */
+ 	s16 page1_cache[SDW_MAX_DEVICES + 1];
+ 	s16 page2_cache[SDW_MAX_DEVICES + 1];
+@@ -2132,9 +2133,17 @@ static int swrm_runtime_resume(struct device *dev)
+ 		reset_control_reset(ctrl->audio_cgcr);
+ 
+ 		qcom_swrm_program_mm_sync(ctrl);
+-		/* dependent was resumed first via the device link */
+-		if (ctrl->mm_role == QCOM_SWRM_MM_PRIMARY && ctrl->peer_ctrl)
+-			qcom_swrm_program_mm_sync(ctrl->peer_ctrl);
++		/*
++		 * The dependent is resumed first, through the device link or
++		 * by system resume. Its hclk is still off if that failed.
++		 */
++		if (ctrl->mm_role == QCOM_SWRM_MM_PRIMARY && ctrl->peer_ctrl) {
++			if (pm_runtime_status_suspended(ctrl->peer_ctrl->dev))
++				dev_err(ctrl->dev,
++					"multi-master peer not resumed, MM_SYNC skipped\n");
++			else
++				qcom_swrm_program_mm_sync(ctrl->peer_ctrl);
++		}
+ 
+ 		if (ctrl->version == SWRM_VERSION_1_7_0) {
+ 			ctrl->reg_write(ctrl, SWRM_LINK_MANAGER_EE, ctrl->ee);
+@@ -2219,9 +2228,45 @@ static int swrm_runtime_suspend(struct device *dev)
  	return 0;
  }
  
-+static void qcom_swrm_mask_wake_irq(struct qcom_swrm_ctrl *ctrl)
++static int swrm_suspend(struct device *dev)
 +{
-+	guard(mutex)(&ctrl->wake_irq_lock);
-+	if (!irqd_irq_disabled(irq_get_irq_data(ctrl->wake_irq)))
-+		disable_irq_nosync(ctrl->wake_irq);
-+}
++	struct qcom_swrm_ctrl *ctrl = dev_get_drvdata(dev);
++	bool stream_set_up;
++	int ret;
 +
-+static void qcom_swrm_unmask_wake_irq(struct qcom_swrm_ctrl *ctrl)
-+{
-+	guard(mutex)(&ctrl->wake_irq_lock);
-+	if (irqd_irq_disabled(irq_get_irq_data(ctrl->wake_irq)))
-+		enable_irq(ctrl->wake_irq);
-+}
++	if (ctrl->mm_role == QCOM_SWRM_MM_DEPENDENT) {
++		/* no bus of its own; the primary is suspended first */
++		if (!ctrl->peer_ctrl || !ctrl->peer_ctrl->sleep_forced)
++			return 0;
++	} else {
++		scoped_guard(mutex, &ctrl->bus.bus_lock)
++			stream_set_up = !list_empty(&ctrl->bus.m_rt_list);
 +
- static irqreturn_t qcom_swrm_wake_irq_handler(int irq, void *dev_id)
- {
- 	struct qcom_swrm_ctrl *ctrl = dev_id;
-@@ -792,10 +808,8 @@ static irqreturn_t qcom_swrm_wake_irq_handler(int irq, void *dev_id)
- 		return ret;
- 	}
- 
--	if (ctrl->wake_irq > 0) {
--		if (!irqd_irq_disabled(irq_get_irq_data(ctrl->wake_irq)))
--			disable_irq_nosync(ctrl->wake_irq);
--	}
-+	if (ctrl->wake_irq > 0)
-+		qcom_swrm_mask_wake_irq(ctrl);
- 
- 	pm_runtime_mark_last_busy(ctrl->dev);
- 	pm_runtime_put_autosuspend(ctrl->dev);
-@@ -1901,6 +1915,7 @@ static int qcom_swrm_probe(struct platform_device *pdev)
- 	ctrl->dev = dev;
- 	dev_set_drvdata(&pdev->dev, ctrl);
- 	mutex_init(&ctrl->port_lock);
-+	mutex_init(&ctrl->wake_irq_lock);
- 	init_completion(&ctrl->broadcast);
- 	init_completion(&ctrl->enumeration);
- 
-@@ -2091,10 +2106,8 @@ static int swrm_runtime_resume(struct device *dev)
- 	if (ctrl->mm_role == QCOM_SWRM_MM_DEPENDENT)
- 		return clk_prepare_enable(ctrl->hclk);
- 
--	if (ctrl->wake_irq > 0) {
--		if (!irqd_irq_disabled(irq_get_irq_data(ctrl->wake_irq)))
--			disable_irq_nosync(ctrl->wake_irq);
--	}
-+	if (ctrl->wake_irq > 0)
-+		qcom_swrm_mask_wake_irq(ctrl);
- 
- 	clk_prepare_enable(ctrl->hclk);
- 	enable_irq(ctrl->irq);
-@@ -2200,8 +2213,22 @@ static int swrm_runtime_suspend(struct device *dev)
- 
- 	usleep_range(300, 305);
- 
-+	if (ctrl->wake_irq > 0)
-+		qcom_swrm_unmask_wake_irq(ctrl);
++		if (ctrl->clock_stop_not_supported || stream_set_up)
++			return 0;
++	}
++
++	/* even if runtime suspended, to disable runtime PM from here on */
++	ret = pm_runtime_force_suspend(dev);
++	if (ret)
++		return ret;
++
++	ctrl->sleep_forced = true;
 +
 +	return 0;
 +}
 +
-+static int swrm_resume(struct device *dev)
-+{
-+	struct qcom_swrm_ctrl *ctrl = dev_get_drvdata(dev);
+ static int swrm_resume(struct device *dev)
+ {
+ 	struct qcom_swrm_ctrl *ctrl = dev_get_drvdata(dev);
++	int ret;
 +
- 	if (ctrl->wake_irq > 0) {
--		if (irqd_irq_disabled(irq_get_irq_data(ctrl->wake_irq)))
-+		synchronize_irq(ctrl->wake_irq);
-+		/* a runtime resume masks it under the same lock */
-+		guard(mutex)(&ctrl->wake_irq_lock);
-+		if (pm_runtime_status_suspended(dev) &&
-+		    irqd_irq_disabled(irq_get_irq_data(ctrl->wake_irq)))
- 			enable_irq(ctrl->wake_irq);
- 	}
++	if (ctrl->sleep_forced) {
++		ctrl->sleep_forced = false;
++		ret = pm_runtime_force_resume(dev);
++		if (ret)
++			return ret;
++	}
  
-@@ -2209,6 +2236,7 @@ static int swrm_runtime_suspend(struct device *dev)
+ 	if (ctrl->wake_irq > 0) {
+ 		synchronize_irq(ctrl->wake_irq);
+@@ -2236,7 +2281,7 @@ static int swrm_resume(struct device *dev)
  }
  
  static const struct dev_pm_ops swrm_dev_pm_ops = {
-+	SYSTEM_SLEEP_PM_OPS(NULL, swrm_resume)
+-	SYSTEM_SLEEP_PM_OPS(NULL, swrm_resume)
++	SYSTEM_SLEEP_PM_OPS(swrm_suspend, swrm_resume)
  	RUNTIME_PM_OPS(swrm_runtime_suspend, swrm_runtime_resume, NULL)
  };
  
