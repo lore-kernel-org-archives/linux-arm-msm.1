@@ -1,94 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797204139;
-	b=yKNkccQmIccRzYxB1hnMHbhMlPh9W9zpu7UCp0sqHzX2NaFeBdqcEsrhnQ1AnaEDNFqn
-	 38NERw2lInC506Ey6WyLUfzMWgbx/UNM9cIvtN9/PQlz/q3Lah8Oino6m52ACoK/Lvb1U
-	 zWTWVtfPCSqd43/16QY2Mk9EaLZghLRgG2v6YZjQIZzhbW54bSqnK8LgUpSGrzLf4SwnM
-	 Y9D3Zcf5ttM3k0mLPPStcuAV6/nYomoFIDTfsLflhie7jG3AE5P1FM5KF+IcaANAO/Rx+
-	 Ze0rMS1iAf3P4KTy/aP5SG0NVMzZePu7ounINa0L98vxvL8In4GNNes9cnyp07pMlHQ==
+	t=1797204180;
+	b=W5ajR822kkij3HlsWyIWncgnWQ8YUyj4aDAgdpB/xPcHArnDKhsSMPOww2UeB8wWMwX2
+	 sLodsNgJCr/nQPTabqDzJyV2K1AovjpEtXvx85cLaIycxPp/eMgVStTwtwNuVDezfOlFp
+	 Sg4gvkq75d8nTXyy9dplYdFRaw0bpPltg8ZA1/zXg/UNb3JreX+3kog9abI4wFSN6wHhR
+	 mSmq1/tUSxB/0APcm6H623ugoIP8mBAmMJsDR1jpnaSaQA2WENpcIZ0JvBgqf7dcJ9OiM
+	 gDzuBvicCvDq/+GsFSormpRMwXBMrPFkf83V3YpMx7pimevq83JN+iju2TpKZ21zP/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797204139;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797204180;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:User-Agent;
-	bh=lKB1+yTK4vr7fUu79Pfw3dUo4ISrwwBLfDhBJ+1xO/w=;
-	b=xg2DToyGRY+7UneIV3tZsffecWnXDLFGqx7ndOD+ua1Je5RzjhbwYA1ZvzJaFijmUKti
-	 QvZ9GAPE8PdDd5iyBfKmDe97e4y++6hV9DI57igvRD6vyyIjg6j5fY9RRYKYcm4CY5BjM
-	 1dU4kIR64EhSMmLyrSRnjJS1C7ycHgfZuwN0ulucUvY+TfLIEMHEmWH+pIUV7vHezEoP3
-	 7RYXkB71cAx+aItFNkvzHueEP2ACjltbMH1KOQOU1eiF1++FVBDSeNDhI6eNriudA9TW2
-	 3MQymOwjixvbCjAMe/yw+YgJ/yKtpxhBvgcOykd3N7kN9lUsNCXwv8RpyjffDdCKPrw==
+	bh=vqxPmp9MBroOuk4eqFAQMM8NJ4M4pXVNa0Xbw21YDJM=;
+	b=1EPs2BsUiQIDaAeJDX8b7wiKenUjnd0sIUiAuAcftICII3YWt/TaqpySeHU3b6ZNea0c
+	 2ShtCwtOnJ5rbWdSDp0nPOUvMivQ9Gn0JvP7MLjmcUhdHGtzllIrr9JE7AbYHWMNDNM6D
+	 mqLzi2SeVtugiBMuvA7nkRiRZFPHd/lduMbQj98hITl64JA7w5CetRGQy0wQSumN3sEUH
+	 ce5ONSGfnii+iW1/slFKEtMseIzRpHq4oZXcCJanbt33l58aJfO3u9CfGE1Es6dDNwMyL
+	 YsTDak7O6KOha5mso9OzkJAWp5ntYsUBcOgPHMrFeiFRGUJCJMdh4XekKQDWZ2JUn/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bfhCPIH0;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SQsl2oW+;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C43A606A31D
-	for <linux-arm-msm@vger.kernel.org>; Sun, 13 Dec 2026 23:22:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C43A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5784D606A327
+	for <linux-arm-msm@vger.kernel.org>; Sun, 13 Dec 2026 23:23:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5784D606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bfhCPIH0
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce1b6a65227so201745a12.1
-        for <linux-arm-msm@vger.kernel.org>; Sun, 13 Dec 2026 15:22:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SQsl2oW+
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b877050391so1362159a91.0
+        for <linux-arm-msm@vger.kernel.org>; Sun, 13 Dec 2026 15:23:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797204139; x=1797808939; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797204180; x=1797808980; darn=vger.kernel.org;
         h=user-agent:references:in-reply-to:message-id:subject:cc:to:from
          :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lKB1+yTK4vr7fUu79Pfw3dUo4ISrwwBLfDhBJ+1xO/w=;
-        b=bfhCPIH03qZlH/7+LjUKBhAKn2hCjY7hrQ4s71NmnHS7fDXSu90az7hwmZ3Cu+C9nz
-         nQmtZ4J+GVePG92zUsL67hXQzFXpr46OIqLl/q63pq2hYJeDAjaCuV/KLFXVv4sr70R6
-         W3V8LLl8vGl6B/AQ6hUlwYuL0nCuk8XaU9uMntpcJONN85Bj1et6R0ttd6URbmTL6MdD
-         lH+VaLZDuFPxU0lZ6XhOFxM4H3hozPd0Hma4+EGhq86ITNg0dQV0In9IcyXohd6Ps2cg
-         +/neuXEsh57mNV8jVyhZgUVlg9Tm0wLOnvA8PuQnEl/6xfwdznsFBST5BYKyISHKrMkV
-         410w==
+        bh=vqxPmp9MBroOuk4eqFAQMM8NJ4M4pXVNa0Xbw21YDJM=;
+        b=SQsl2oW+ja/iAuEiHC4F7TeNaeGi0aPmNyAgYzUCX5D9w8T5MpayN1DkPZnVYZCgWz
+         Mz8H6GIfrobIYWQ3wExuZpDnnWkzX0PYhkZSC4j47PkcNLtv+EyWm2WssyJJf210yvnL
+         xyqzmFxvambWU1PsIvKQ08+fWjr2aW6aVBhv8ipWyrxR/adswzGXLNEyBztvWvw889bQ
+         t+u8z/WJ2Bl8UIC5XArb+o3nTiL9L87JBhG1PNXsOtbA8enIFWyHB1XCbX1ihXw4B1Rl
+         yYyEq/eTgS9gSldwEcMzWcFVqlvRVTV6O32Bf+ieTDybpkrdKwbcX42CGastWIQEIMRi
+         WccA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797204139; x=1797808939;
+        d=1e100.net; s=20260707; t=1797204180; x=1797808980;
         h=user-agent:references:in-reply-to:message-id:subject:cc:to:from
          :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=lKB1+yTK4vr7fUu79Pfw3dUo4ISrwwBLfDhBJ+1xO/w=;
-        b=ltnU6bQ1v7ymeVI5JP9Wjwh8bsqYuiZMttqso4y55GqOcXxxOQJUFJfXEGs7yP8Ho1
-         VgJOIF+BXMj3AlcMizNqhb0bp5us69JpJI+5TzbH9brglrBAjAWSVuJ4GU0sgPV9iaOD
-         CWHpFvpnvq6T6PpCshJRObpeRFi2yw+wGAvSZ70r2vuFw9+p/ra8xhBrYvCAFtsDqSAQ
-         dxgkzIkTCcLe68XtUSBDC96E8jN8yDRzpscJ77TZStzs2I56vAylaLqWsoUIz9YKqVDc
-         3Cd7lrLUiVe5s2FIP0/4WID7hHu/f6+EPLAWiTNOenY+wcihX2J2IefyGX/qUVUxMUe2
-         CH2g==
-X-Forwarded-Encrypted: i=1; AL+hErHhFDhL9HSZZMQZeM2SBk3+uUmenyIaotwFlu2W1YsGJZ5BmH4br89jhJbPZqZYZ3OtEzRMBo4/r5grraYl@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Jhg2XtSQ4DaIVMNSh8znhnmSk7GVjbc/WHp00dxEUePmnSh5H
-	euYyg6tfc0Fvv1CX3LuofdpWMNgS93rflSs/9eaj225VsHxEbAI2MBy9
-X-Gm-Gg: AZFdTZc1+/l5EuoU84GWxqAz6+B6RCN54ASdRj6KPp3O2QZleCP/lvhPclyFtgGk3Nb
-	451rnt7SORmT3QLhwV6YM4A7wEO5rBE1mm3kKKnGoMZf3jQ+KoAmLx98UAPKL2TAoy6O6VvUEcM
-	9EvwlFHn5pyI7q2OX2awSQwLYL4OV0PCnH14Yz2B9COEpZ3+C5aYscNUarinTDmQlBN5ArZbbZC
-	mOwCvTvHqNSEFcohT9g2uI4jSklka4S9s81XGL1+vbc9XClDkn2iPwEkPeBoIaR4VkZY2EwpRWB
-	fJJpHI7ldnKBF3HSE/57XiudHDydD0mGPVOlmi/QkgduaurNM9uSGRQPZkocPm+kjOUiTe0RxLg
-	D3ZVOt2HD2Irovg9rAhklpAkIL2+L8s7bhTOXYSiPHvBYOO0zo1mllZhpsEVppiel5iu2ytjvG7
-	xWVbYd0cQPJhAyiHtatqHMKHPThfL+38YE7O32gTXEP900NsBMsuJuEiCBVPZuL5lYZ7nIsPieP
-	oNG28LQFwTTBZhQC1wKaUrf9Fjs7CUZh8ole5LUVK1Z3Z+m4ibuKNY0l/2ZNaSmqRm7dIvilbLY
-	39+xItARe5xTd0Js74aiCLFKGnVj80hmXPDoJIK8AZipdWnpuTmiLDiuQNplOFhoIvoLs/FdhjH
-	mg5JFt+W9hTNo02Mn0fE=
-X-Received: by 2002:a05:6a21:e10f:b0:3fa:f6c0:3304 with SMTP id adf61e73a8af0-42340b2cb49mr3783333637.16.1797204138520;
-        Sun, 13 Dec 2026 15:22:18 -0800 (PST)
+        bh=vqxPmp9MBroOuk4eqFAQMM8NJ4M4pXVNa0Xbw21YDJM=;
+        b=O/1bpLaaWw0MpJoetQx2yoD0T3C8SD+BJOd4TTV7mobEJqiwE7LpoSsLDg79+JwAra
+         mMAKTaazGLc6n4/hPE5XpXjSjipRns8oda2RHzEJmTdOFRrgrDXKA/rYr3fN2CDdDII4
+         VqxomIi4vYoOvMAyrtGCEJoVrCqdTzUWRufb5diowXyXP1wqTsSN5yB+hvSwbcTf019P
+         HFRxfa3UNt18Vq9uz1aItwIiaWQMwwTiugyx1qpMCYH79pP6fCrtPcj16Q6hvuVTXvwN
+         H3zn+2uYa8PD4j4XbuKMhDqPEyMA4oSHDSe/crDluOKdYCVZirfes7+Z+b7RNzptdfyd
+         nTwg==
+X-Forwarded-Encrypted: i=1; AL+hErHEgJWIgySY7PORcscSznIWxJ4MEKWtdt3jjq4wpc4Tr0asu5enQ1rOP4I5GWitn2N5ydJOk/SYJNEAlMXi@vger.kernel.org
+X-Gm-Message-State: AB4q+uEqQdsH9RjPy4LRz37ATsdDtlaB95NzTb4nqd8RxAenKSZX64eY
+	tI+AUPs30S0SyZXahK3aVVC3YiIV1qpRyeNRSV7TBuDLy7YULsMP2nyc
+X-Gm-Gg: AZFdTZcHlJGCCNBXbUSZwQa5iHDyPyPe/iF0Zga//8zc914ucN9ZlLzIcQpkta3O51E
+	JhKRuls39ethpWGyPEQB6uILL8WC2PUo7MMrT0zUsDy47E6mBCq2X3OGxxDrXLmjit6wCRetxkq
+	aUDj5N0DzQiLtncB2+BOlgG9pe/iSWUXwNnUgzQZo1hAx2W9X1NPHgqKFHc7NnKlwuiOFlnFEjP
+	nSTrAXSgK+31i5p3eTuf98sBurAFj7p9+Kn2dg5rCCo1ctJxFJK3PWIOdC4zJ0qzIquMnfJ0qsV
+	MlNPyafYysuOBHUeLvidGoxl+PbkA9fa9TyZDnswnbOjVtSdUvVstchMTnZdmGpMzv5aL0WKhL5
+	ffiaCF0lJ0VkJcRqpRzsQYIAO8ZU67Z4MSM+fQ6qIsEGFEIwH4lFXDVBB6a6k0z8ZC70RyacLt8
+	2TbhpaKnMB/0Itwj2kgJzxmTs/sq0yGjji5QIVze4oHbkSskCqCwMXoezUuojeScy01N7cNTKaX
+	EUiO8yWcv0ixfVvzlvs2SmukCyRK9q7WqyKYrt2pcntOaNv7oXENayKpitVjffWbPhukVEwUURS
+	37bvbsYVxZXrutvtu+tsfMXUI8loWOFVehEyhNSocIK2lLAB7W9MWm6RrR4qLyNoso3TXIa3qU7
+	APG8ci0b1fpfQ0Hl/onfc1gNu4lSqtCBf4p7At+hd
+X-Received: by 2002:a17:90b:4ace:b0:3b3:b636:5643 with SMTP id 98e67ed59e1d1-3b8dcda692dmr3260853a91.8.1797204179649;
+        Sun, 13 Dec 2026 15:22:59 -0800 (PST)
 Received: from asus-ux3405ca ([2400:9800:158:7bfb:5e53:be36:4fe4:d14d])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbb6e769sm1767772a12.4.2026.12.13.15.22.14
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea457508f3sm1908038b3a.56.2026.12.13.15.22.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 15:22:18 -0800 (PST)
-Date: Mon, 14 Dec 2026 06:22:10 +0700
+        Sun, 13 Dec 2026 15:22:59 -0800 (PST)
+Date: Mon, 14 Dec 2026 06:22:54 +0700
 From: Muhammad Huda Nugroho <mhudan21@gmail.com>
-To: Steve Meek <stevemeek82@gmail.com>
-Cc: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
- Jeffrey Hugo <jeff.hugo@oss.qualcomm.com>, mhi@lists.linux.dev,
+To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Jeffrey Hugo <jeff.hugo@oss.qualcomm.com>, mhi@lists.linux.dev,
  linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] bus: mhi: host: pci_generic: Disable doorbell burst
- mode for Quectel RM500Q-AE
-Message-ID: <20261213232210.DWr8d%mhudan21@gmail.com>
-In-Reply-To: <CAPzME4Y5KbFzJa4283VUTUHfykc1EgcUSVU4zA2G-WKfERxu3Q@mail.gmail.com>
-References: <20261013-rm500q-db-burst-v1-1-bb850d54e2c4@gmail.com>
- <CAPzME4Y5KbFzJa4283VUTUHfykc1EgcUSVU4zA2G-WKfERxu3Q@mail.gmail.com>
+Subject: Re: [PATCH] bus: mhi: host: pci_generic: Enlarge the generic
+ Qualcomm IP_HW0 rings to 512
+Message-ID: <20261213232254.lW0-w%mhudan21@gmail.com>
+In-Reply-To: <20261129175239.Kyoce%mhudan21@gmail.com>
+References: <20261129175239.Kyoce%mhudan21@gmail.com>
 User-Agent: mail v14.9.25
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
@@ -99,76 +98,52 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 
-Hi Steve,
+Hi Mani, Greg,
 
-I ran both of the doorbell probes you asked for on the IPQ5018 /
-RG520N-EB board, on a 128-entry IP_HW0 ring with burst mode on. Short
-answer: the stall reproduces, and neither doorbell brings the downlink
-back. It is not the db_mode wedge you found on the RM500Q-AE.
+A correction to the evidence behind this patch, while it is still in
+char-misc-next and before it reaches a release. Nothing here is false,
+but the causal claim in the commit message is weaker than it reads, and
+I would rather say so myself.
 
-Numbers first, because the stall has become rare here: roughly 65 GB of
-sustained single-stream downlink across two days produced four stall
-events, every one of which cleared on its own after about 40 s. In
-October the same configuration wedged after 30-43k packets and needed a
-modem reset. Rate is not a simple trigger either - the cleanest runs
-were also the fastest.
+The message says the 128-descriptor IP_HW0 ring "wedged after 30-43k
+packets, a few tens of MB", and "nothing short of a modem reset recovers
+it".
 
-State at the stall, consistent across the three instrumented captures.
-These registers are from the last one:
+Over the last two days I ran the unpatched 128-descriptor configuration
+on the same board again, deliberately, to answer a separate question on
+Steve Meek's RM500Q-AE burst-mode thread. It no longer behaves that way.
+Roughly 65 GB of sustained single-stream downlink produced four downlink
+freezes, every one of which cleared on its own in about 40 s. No hard
+wedge, and no modem reset was needed at any point. The old wedge used to
+appear within a few tens of MB; individual clean runs now reach 6.3 GB
+and 4.5M packets with no freeze at all.
 
-  IP_HW0(101)   rp 0x100424135f0  wp 0x424131d0  db 0x42413260
-  event ring 5  rp 0x42475ae0     wp 0x42475ad0  db 0x42475ad0
-  M0 / Device Active / MISSION MODE
-  nothing in dmesg - no AER, no SSR, no SYSERR
+I also checked the obvious host-side variable. Receive steering was the
+main suspect, since the wedge-era runs and the recent ones differ there.
+It does not account for it: rps_cpus=2 ran 2.7 GB and 1.5M packets
+clean, far past the old 30-43k-packet wedge point, and rps_cpus=0 ran
+the rest. Both settings now survive well beyond where it used to fail.
 
-db covers wp on the uplink hardware channel too (in an earlier capture
-IP_HW0(100) had db exactly equal to wp).
+So something about this board or the network changed between October and
+now, and I have not identified it. What that means for the patch is that
+the before/after comparison spans more than this one-line change, and
+the "it wedged, then it did not" reading is not as isolated as my
+wording suggests.
 
-db covers wp on both hardware channels, so the host had rung the
-doorbell for everything it had posted. The DL event ring is empty - host
-rp one element past device wp - and its doorbell already holds that same
-value, so the device was not short of room to post completions either.
-That is the opposite of the D50 picture, where the last doorbell covered
-a single buffer with db_mode cleared.
+I am not asking for a revert, and I do not think the change is wrong.
+512 is what Qualcomm's own out-of-tree pcie_mhi driver uses, two
+profiles in the same file already use it for channels 100 and 101, and
+the cost is ~27 KiB per channel. The deeper ring is defensible on those
+grounds alone. But if you would rather amend the message, drop the
+causal sentences, or hold it, that is your call and I will not be put
+out by it.
 
-Probe 1, the channel doorbell. Written by hand with the context wp,
-upper word first then lower: nothing in 15 s, and zero DL event-ring
-interrupts in 18 s (IRQ 45 normally runs at ~140/s here). A trickle of
-94 packets arrived at second 11 of the following window, which is the
-freeze starting to clear, not the doorbell working.
-
-Probe 2, the DL event ring doorbell. Nothing in 15 s either, with the
-link verified still frozen immediately before and after the write.
-
-So no host-side doorbell restarts this. The device stops on its own and
-comes back on its own.
-
-One methodological note, because it nearly cost me the right answer and
-it would bite anyone repeating this. My first event-ring capture looked
-like a cure: the downlink came back 3 s after the write, and DL event
-interrupts went from +0 over 18 s to +197 over 3 s, with the event ring
-advancing by exactly those 197 events. Very convincing - except the
-write had landed about 50 s into a freeze that self-clears at about 40
-s. When I re-ran with the event-ring doorbell poked 3 s after detection
-instead, far from that window, the same register did nothing at all for
-15 s. The revival was the self-recovery landing inside my poke window.
-If you test this on the D50, it is worth poking early and keeping an
-untouched control, because at 40 s the coincidence is easy to collect
-and hard to see.
-
-Two details worth passing on. The channel doorbell registers read back
-zero on this device even when everything is healthy - with traffic
-flowing, CHDB(101) read 0x00000000 while the host's own db_val was
-0x431797f0 - so a zero read at a stall is not evidence that the write
-was lost. And the MHI endpoint here runtime-suspends 2 s after the
-downlink goes quiet (autosuspend_delay_ms=2000), so by the time any
-probe runs, the device has already been through M3 and back to M0.
-mhi_pm_m0_transition() rings every event ring doorbell on that resume,
-and it did not restart the downlink either, which I cannot explain yet.
-
-I have not run the 128-entry ring with burst mode off. With four events
-per ~65 GB a clean soak would not mean much on its own, and I would
-rather not report it than report it thin.
+For completeness, on the separate question: the stall this board still
+shows is not the db_mode wedge Steve found. At the freeze, db covers wp
+on both hardware channels, the DL event ring is empty with its doorbell
+already holding that value, and neither the channel nor the event-ring
+doorbell written by hand restarts the downlink. Details are in my reply
+on that thread.
 
 Thanks,
 Muhammad Huda Nugroho
