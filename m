@@ -1,100 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797275569;
-	b=lz1QBhG+ntwCOH9mmtKY7xuLMoyEA0NFTZqHC46HAGyxd7hvZ000ReAwMXzQFqICIO1j
-	 aMkdKPEyByoWz1BMgvfDsZs/cLNNWnMAg2Vwbgt4Dx9cP9uQJE4eCniw7ehMcm5ZO+SaP
-	 d/sM/rjod4z1ixgNACEVCZ+igZVt/3kDV6fH1Q1oEtajLDAgaEalPi7Q9DpGLTeqFNPA6
-	 JIssUqwcGsn3WC/x6zwTOrMiek9n/21EQLtkrszmJBREPv28YX5vMiDTbEBXe3IR0O63+
-	 9/7swDAXYNz1lEOU/RBqd5FIzVNmrBZq/UbMAEovRMP4yEukdmYQHmPzfcpgKa2zpBQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275569;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Ums99SwivOmXLWQw66Bn/TWdz9/LUVxfnyekbmsLktY=;
-	b=2+eHEKb9DF+TIDty3c4Tyg0INp3Hcifv3+OabDzDMynTeLCdaBOccAGx5CUK2ncBhzvG
-	 84tQLyjtpRc5Yx2FAllZ4Uq3XQZO5RRngmlmddX6QjI9XDIU5t+m7gEWOsn7kQ4gNMXQx
-	 vC5nqXhVzMTEVcpC+/Ppsprpou1WW9G0SCoy94TxafLcOugKj1blIlVzdwxdv3svGV13S
-	 HZUJsl75T//J/n8icu26xWIqXeJcoX3+areRTmqyZBe2WEt4RDhoM9pJWZh0n1+MiYJiy
-	 EpzUjcrOxHqmvYJpMWVRA+Nr5I6OxJTpIDxTLzemoahNJ0pk37QSGVINne/MZq4An+Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hANysNNS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.178
-Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797275643;
+	b=CMRvAsyR6+XCiQH3/vqotANSXdUJ3JPpkb/ADWC/QqVcvAklrnLXjscO1ZtiqkaJejyH
+	 BVrDysuF+2hj7KWF7Bim4SO/VYWi89OilG9EZC39U6/gNfjOKp/G18zWaIDJOZiClpyqp
+	 H0fRY3s4Xwmcvk64+MXW61mFPY6CtI8NU/bHEPUxw6aJgDJrheR34VyCi5JA9nn38OSel
+	 Zmfa5ZMvI8KlBKIx/54C0cTwYfDtp/NtFwFm6ndljJp4bcooWoKM2bIZu0gDCK/G6/KHb
+	 6nCb8abPOg3AcdQXRSGBYoCxqD2QslrcnFk1hxdbyeUfm7nYW/LqPEJ+qQD6jazuEGA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275643;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=DB80WfWCcdVIP+eRFA8ymsm60xql7skdIbSd2N9OhX8=;
+	b=iiWwKKKh3SP1L3VDjwkzqsMPZFpRnOvW2raImVMa1O/8ELvU9GkEyVJZNYKWwzG7aKvJ
+	 CMxT4TESeXEOZSaIIT+RajZ6fLPs84g/vbZEw76RPq97DEvqIPoUrPckAcz3dpSlA5cn/
+	 lpyAknDyUiqy2VZxWpjE7Xf2Jj7IganvSZCJxd6w+HwiQgR80A0mniU0Bc/5b2kh2YwSI
+	 rN9KFVWttHYc856vAraNQ+9d04HAn5MfNJ9lEDqDloYhKPA4lj+b6lNQaBNH/XfcGocTu
+	 Pr0GRcCI52nSkzE3IijKjoAHcAiKytVZyacvAzrI5jerWvnXENWfUWpOx4Uq1/JzZPA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Z4B/yioB";
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6EFF606A322
-	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 19:12:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6EFF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA2B606A31F;
+	Mon, 14 Dec 2026 19:14:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAA2B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hANysNNS
-Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-55f19d45cf4so19933851cf.0
-        for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 11:12:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797275568; cv=none;
-        d=google.com; s=arc-20260327;
-        b=K8Tr5SL4gGVUI0Ws6yCiNxWEjEC1SKzpqhcz3s7KWG53cmg3w7DhkS2xGeTIMj3QQ6
-         LEXo/I7NEEXSo/QshzjNiE8noNmLMuDPlMBkO6FuquuWgGGY6xbtA5qT19jQuKN8JhHH
-         RCibyxdkHEz87Hwo9dFQPKdTu/seuzuJn8hoHBmKS47pO/QLtl+kTLnbarlnmSlRFBNm
-         ISsKdvVbh7FqUGli1PnHNQzFEvMrXCy36QIFlmePMczEWrFNPkACB27M7p6f5zkCXbVU
-         iOvns3+c/FNEIot1iaT/PFKW/nfcquL5HdNtvuWxTRxCmoXE6Fat/i0atSc9YzrSif84
-         MVGA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Ums99SwivOmXLWQw66Bn/TWdz9/LUVxfnyekbmsLktY=;
-        fh=P8pNbJvsNosqSslG8J3oeVhhrroVoHsw7qAyPVIEEr4=;
-        b=FZM+cEvjRxDrOlnGzOhe2dgNoXksuPWROWT5nk5+80csC+bqUu30LTWBPlFmamm11J
-         TPGqubCv2gEkhhsG6lp++xZ1ZIPDhlRgPHYMUMGoWYHum/Mravx5+ey/g72quMCoYta7
-         J119/QxVlE8Bzt/dXHpS42mShrFiprY9Ps4F0/MvEsS5G9z1KWMKiAHA6pu15qol2VWZ
-         io296gqEDFZMXLFSWisp/qqm4C4w/LqzUh9SFwIKl/SxXH8oZ1vlMbrATCxU2T4H/ZM/
-         u1uBJncxHpOrBURff7SG0RnQC4s+mLLdBtpfHq1wMGgBkMWvW8Wq8e8IBqTjqWCXqT9J
-         jVhw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z4B/yioB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797275568; x=1797880368; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ums99SwivOmXLWQw66Bn/TWdz9/LUVxfnyekbmsLktY=;
-        b=hANysNNSkSOu6SHod7wWARC1X/XJUlC0uRphajW1KqC3Zy2O8EgLofHrdGClt/AZqQ
-         6qPTaBJuAirEHvIjG7y250f6gTeaPIVyy1q85dE9PZVtSn2jpY8AA0hUfU3V3qFVN8FQ
-         WnvAqKSK0OUcNE95yefX3L5J4OKJvcUEIge8rBkUUbRMt5RhTr50fNi49seykEAFSGhz
-         rRTSr3Q1lV3o1dyMXgt0BhQW2BdhfTf/O05zH3iJ3E7XOpZGQRVbjPFRPYH2uFynPQT/
-         kC/lb6F958S0qDWGsqdFF/JenTHty1Fc55qbVXiVcvXdRKuHfSmqhrmx3/wjJdzgr85b
-         eheg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797275568; x=1797880368;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Ums99SwivOmXLWQw66Bn/TWdz9/LUVxfnyekbmsLktY=;
-        b=PtE6y6ub7BWQn7Iaj35uMq4KggO+XfI6szezyV0/R6Fgdgn7oAOKCDnsHyEtUnFkC5
-         9CDS5uAR7hC9ir14Lkv2U4Dp0s5mGXezRHhb1r7rRvtcRh6882dmcdTsdwBqt2Qa5Xet
-         xOU8j9W5zWcP5nrQhc30NaU0/Mjd0/BnINcB2YrpEVMntuX08ZtQKaXsaI1HA2H5DRle
-         C3uhxIMPptdbkU1dPe4qSX/qSiJo42cTj0SpRYhcGdDA4g+BJVroNOvIQfvH1pfrq0fn
-         ydDT0/hK+6NEp9csNTuFUux1k9szB8YSS3SheMpblwhGDnuUpjEZHl0m3gvLKGyvp+sB
-         Y6zQ==
-X-Forwarded-Encrypted: i=1; AL+hErH321GI01IS92Z1nmDNyOPy0py1npRMtAR8ZCgSDvAcEB0zhjccc6O5mcf/4p1JYFCktWHEUsLzHcIP66OW@vger.kernel.org
-X-Gm-Message-State: APuU4Z/DwEWoaAN8lctIePU9I2HZ2mRni/CQoznxKL6tl6O/74DUeNjl
-	3v05K8wiF8bSZTZYBmYVC70c0u7+JgjrI8xZuzLaXlYX24LmmkdeCFihVx/H6clAfJ46UOObVEo
-	0lHxjv/TwZ5AI4AuTKfz0vOKLDff2o6M=
-X-Gm-Gg: AZFdTZcEquPbiQnmeJIo1j4fLZAGbrV0cFhipyIlf+68cFurol6B6E3YGxXlzgGAa8C
-	Vn0cEw2Rwq5R55nKxBb2XgFlsI4YPTKkhhd7f0cC6XAkPQgwBMfksBxpfice2Sy3kPM/jMJZvNE
-	h9YolI93ltoxzR/jkK6Kauk5QgOWu1lsfYIMr6Lheqg+BPhOTgpGtBfBZZ3YpFx5utF7jPFkKxp
-	S8ydLEGsSm0ReliOnwA5CFqv68Io696AeoARwMrmoyeSh754Tsr2MBdfDFnFOr/HtM7QQ9Fl840
-	1X7a3E61RPq7SJbL/l2zYW8ZSpPMTshxC16Z0TTxcfMQyIXKTdeB3uNyFAYXd8gTh2oI1xyqdKL
-	zOVYkyAwU5U51t6Hl043++6Gy7iMcthFySFX8IYCErurghAGjEgIMHAOcR7roQE2OYaq9+wmN1g
-	==
-X-Received: by 2002:a05:620a:370b:b0:93f:57c5:3e38 with SMTP id
- af79cd13be357-94afdf073eemr1541821085a.65.1797275567700; Mon, 14 Dec 2026
- 11:12:47 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797275642; x=1828811642;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=DB80WfWCcdVIP+eRFA8ymsm60xql7skdIbSd2N9OhX8=;
+  b=Z4B/yioBrz6G/Qwu65rlc9gOGE5CVh70DHxTWVaMdTKOBxmQUnvADQwH
+   Jp/FLxxeUcPdWZlulIAWgnwMEHJYwvS/zrdt80oZv+hfLClfTh/KrVxC2
+   p84uXX9nX8uY2wHC3KM/6aZBtq5bH7/vl6VIP6h0fwZB0ae+IqXmR4Tuh
+   pWVM0E6yr6h5yuhwSdTpoNxnxcQCwYc83hSabZpO3fU6js8L4xXeo2oFd
+   +lzJG0rcQGWRq465FT3NgGpSqFrEh81vGYM6rNdm4zDVt7va/6bTa7+Ir
+   08OgB7MDaTOECE/g4GZZb5tK/2t61Znze5uKKTHjhGkmnEjJQpSDYuoj3
+   w==;
+X-CSE-ConnectionGUID: L7nxZebvRBSVdVnSvo4iqQ==
+X-CSE-MsgGUID: b5iqROwrSRK3sGR3SjJnxQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6313273"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="6313273"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:14:02 -0800
+X-CSE-ConnectionGUID: lRuTylnpR9aceRjDSz66qw==
+X-CSE-MsgGUID: ZGIusPYLR52slixTN8JUuA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="18459834"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa011.fm.intel.com with ESMTP; 14 Dec 2026 11:13:56 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xdBUe-00000000HZ1-2gCv;
+	Mon, 14 Dec 2026 19:13:52 +0000
+Date: Tue, 15 Dec 2026 03:13:34 +0800
+From: kernel test robot <lkp@intel.com>
+To: Alex Elder <elder@riscstar.com>, sboyd@kernel.org,
+	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org, p.zabel@pengutronix.de,
+	andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org,
+	arnd@arndb.de, gregkh@linuxfoundation.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	daniel@riscstar.com, mohd.anwar@oss.qualcomm.com,
+	lorenzo.bianconi@oss.qualcomm.com, fabrice.gasnier@foss.st.com,
+	alexandre.torgue@foss.st.com, marex@nabladev.com,
+	changhuang.liang@starfivetech.com, linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v7 3/4] clk: toshiba: introduce a TC9564 clock driver
+Message-ID: <20261215030356.bIioZflN-lkp@intel.com>
+References: <20261209141839.1235590-4-elder@riscstar.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -104,30 +91,82 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213-iris-pm-irq-fixes-v1-0-f056af12509f@gmail.com>
- <cqJ7WiBeRvWjRYLwGdIA0qDGq1RTPaWvYO1E9RRwErbk-FA2z7AoYIfG621GUiq4jAOQ8BOSRob_SREUGusL6g==@protonmail.internalid>
- <20261213-iris-pm-irq-fixes-v1-3-f056af12509f@gmail.com> <9b4c91fb-84b7-43ca-9fa8-8d33db306468@kernel.org>
-In-Reply-To: <9b4c91fb-84b7-43ca-9fa8-8d33db306468@kernel.org>
-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-Date: Mon, 14 Dec 2026 20:12:36 +0100
-X-Gm-Features: Aa3M54pGttlsdMrYSjP7iKj3L4ntAGBY9VxQ_4zcSDgobAoRvQikuxHtSQrrlpM
-Message-ID: <CALemegFWE6V6vb9QS=iF2BS46eyZjSAAVTxS4xOwruH1x4cSbA@mail.gmail.com>
-Subject: Re: [PATCH 3/4] media: qcom: iris: Fix IRQ deadlock and race with VPU power-off
-To: "Bryan O'Donoghue" <bod@kernel.org>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
-	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, Abhinav Kumar <abhinav.kumar@linux.dev>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Dmitry Baryshkov <lumag@kernel.org>, Hungyu Lin <dennylin0707@gmail.com>, linux-media@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209141839.1235590-4-elder@riscstar.com>
 
-Hi Bryan,
+Hi Alex,
 
-Appreciate the pointer. I'll drop 3/4 and rework the locking separately.
+kernel test robot noticed the following build warnings:
 
-Patches 1, 2 and 4 apply cleanly without 3. I'm happy to resend
-them as a v2 with the collected Reviewed-by tags if preferred.
+[auto build test WARNING on 9506959bd8b31926e29de94eb4edadf4ff2b1653]
 
-Thanks,
-Lorenzo
+url:    https://github.com/intel-lab-lkp/linux/commits/Alex-Elder/dt-bindings-toshiba-introduce-toshiba-tc9564-clock-yaml/20261209-081834
+base:   9506959bd8b31926e29de94eb4edadf4ff2b1653
+patch link:    https://lore.kernel.org/r/20261209141839.1235590-4-elder%40riscstar.com
+patch subject: [PATCH v7 3/4] clk: toshiba: introduce a TC9564 clock driver
+config: s390-allmodconfig (https://download.01.org/0day-ci/archive/20261215/20261215030356.bIioZflN-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 1058f33daddaa906d7b2bc7de985b161428b1190)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215030356.bIioZflN-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261215030356.bIioZflN-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+>> drivers/clk/clk-tc9564.c:233:20: warning: cast to smaller integer type 'unsigned int' from 'void *' [-Wvoid-pointer-to-int-cast]
+     233 |         unsigned int id = (unsigned int)data;
+         |                           ^~~~~~~~~~~~~~~~~~
+>> drivers/clk/clk-tc9564.c:255:58: warning: cast to 'void *' from smaller integer type 'int' [-Wint-to-void-pointer-cast]
+     255 |         ret = devm_add_action_or_reset(dev, reset_adev_id_free, (void *)id);
+         |                                                                 ^~~~~~~~~~
+   include/linux/device/devres.h:283:42: note: expanded from macro 'devm_add_action_or_reset'
+     283 |         __devm_add_action_or_reset(dev, action, data, #action)
+         |                                                 ^~~~
+   2 warnings generated.
+
+
+vim +233 drivers/clk/clk-tc9564.c
+
+   230	
+   231	static void reset_adev_id_free(void *data)
+   232	{
+ > 233		unsigned int id = (unsigned int)data;
+   234	
+   235		ida_free(&reset_ids, id);
+   236	}
+   237	
+   238	/* Create the TC9564 reset auxiliary device; called by probe */
+   239	static int tc9564_reset_auxdev_create(struct device *dev, void __iomem *regs)
+   240	{
+   241		struct tc9564_aux_data *aux_data;
+   242		struct auxiliary_device *adev;
+   243		int ret;
+   244		int id;
+   245	
+   246		aux_data = devm_kzalloc_obj(dev, *aux_data);
+   247		if (!aux_data)
+   248			return -ENOMEM;
+   249		aux_data->regs = regs;
+   250	
+   251		id = ida_alloc(&reset_ids, GFP_KERNEL);
+   252		if (id < 0)
+   253			return dev_err_probe(dev, id, "failed to get reset id\n");
+   254	
+ > 255		ret = devm_add_action_or_reset(dev, reset_adev_id_free, (void *)id);
+   256		if (ret)
+   257			return ret;
+   258	
+   259		adev = __devm_auxiliary_device_create(dev, TC9564_CLK_MODNAME,
+   260						      TC9564_RESET_DEV_NAME,
+   261						      aux_data, id);
+   262	
+   263		return adev ? 0 : -ENOMEM;
+   264	}
+   265	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
