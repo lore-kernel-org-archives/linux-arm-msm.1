@@ -1,64 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261466;
-	b=rSvUGHkXH6FEs0ZWiJ32BJGLEvwoCjGMb+ehPjwRYVmD8T1JUirbC3CrBQO94FKGlkHp
-	 QqXEqyf3a2BtaA4ApsyYa7zIQ/MkMaBw2JBAM1FBbEn9mFx8tICfIyIRudVl9jm3pHnb6
-	 7d4aoFInD5ot0O82aT/849cQ6xYccLLaqaA7nxsTEupEcOqrdc1ceHnQHi9QV1/8EKD9/
-	 MHslp3ul0ly8yDvxMspZPBtKXVKGd5U2Jd0HBDlb0X+jIRjSGe4XleBFSi4R4eh2/S04A
-	 WIWJcyHvTFw9+paEmG0Q+wWR3HyRS4rC/sBPoV2tHcqxHD79fK4U9/CUvG+/ZXK0wOQ==
+	t=1797261473;
+	b=m5q6acfAcevWLvk1f2w9evkPaWi7JE7JYuu//b6KEzNTYQng8Mk9ZyvSnyKSWiBxjQZL
+	 VTzLHz21Vq1iEIgmniSWfnEL8hq+rIjZY2Zv8lEt7ASVw/NAqQF0eV61MpOHyr4FqpSNQ
+	 nY98+lLIkcfn/e4f3b3P1HA4GVFR5isVocU3b2VkuoP4iE6WNKUT4DZ9aq/5sq9LICGBV
+	 OAJnAEz5VL0hq30yI4CkIrlgFrYYn4eLqDV4oZMoUbV4MILj1H9+EjHkQ53o2NoVRhCQc
+	 zj2RjXci9/0axPdv1J9qxM1coEziY24UZFOOw7P7K0kFr2kQl1VPAspYZza7sRVlgQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261466;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797261473;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=pol1XvnxR0y1d7cSexZMwot37Vl+hGAXRfiCcmafMnk=;
-	b=opeHe6x9fyy01f9n6r+wd76r6GcbNJ298dZtAr1Wd36AHK4/SrqgKJv82K/vZcmy4CjT
-	 G6PulO0oLV7QVJxiMkNOvQbgHg/4WVuZkRk3x8J1ngm8QY5AyIkeQN7TTGho8I6GBZp84
-	 0z6/HlsjaR72WFb73OVwi4/5rHE1IiL4M0Z9puVRqiDj9swEc1mGverGnyKFbhAcWqDze
-	 7+sSUaC7tyfOX89ntH75arCPTN5zIHLhMtRn06s0SXkAgLlHp4YZ9KO5Bm/MIpFzVgD8F
-	 xMVgBtcK8kq1ST5DFHxR/ZaUCoczsr5KRFvBtLWqVUxk8J2QY2FG324NlTu+cPGdsmQ==
+	bh=l794tUeEsRU1XbU2mUfIO/1qEzF5RqG5NrhsLkEaa6Y=;
+	b=htnhsN8gOMGDmp77kKEdf0dAooOQDz3wSAsySlqvmmCWdrUnUIfDT1rmO/lnF15/as01
+	 pQ2b93Y9jDxG4Tx5m72G0biA5ytuYZRRCfkdsBO+sglc7SADc7Ezmi3xuplw4CbgAYH55
+	 /PxIkkGt1aEpLI4YW1GLE5LLkn58PLiSpX6ImpOLcYENALlNVP9V1SP6nXlmgxUJUQFQF
+	 hl7LABKt+p41yCF68Apd8O3FB0IyeiGJ40c+o9qHbJyecizOooRJzcEutEp4RnY9jCX+B
+	 JAU9QMVJlBeq69XXzTyqqNSjKUec809Q62erTkdJ2HN644utvREt9uUwNcIwd8M77mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f2V77VN4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8mT+ket;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C276606A339;
-	Mon, 14 Dec 2026 15:17:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75F1E606A32D;
+	Mon, 14 Dec 2026 15:17:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f2V77VN4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95C411F00936;
-	Mon, 14 Dec 2026 15:17:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8mT+ket
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2754D1F01564;
+	Mon, 14 Dec 2026 15:17:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797261466;
-	bh=pol1XvnxR0y1d7cSexZMwot37Vl+hGAXRfiCcmafMnk=;
+	s=k20260515; t=1797261473;
+	bh=l794tUeEsRU1XbU2mUfIO/1qEzF5RqG5NrhsLkEaa6Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f2V77VN4uG32F+j6wNUGDliTRt2AjwZRuiGPiIO4hJGRB9UNcLMbV/gxXzTlzAO+O
-	 hli6/JgC23+r1OLOy2khBRkfWIhYPCHh4deXo4OgWvYLD4BbgGfBQjrdcu1ry+7ZEP
-	 B0618CEEisTs+Gg3G2QgXb6mbJLjSsehWN+5vzqdKCv2vA/ZIp0b2hdEEm0OAVsZ3N
-	 LojPfXGa2Q0wfIxQ3u0aAibRcXE6SxEKTMPL0N6F9aYlx9qp3uu1Hs5GpSzfsroQK7
-	 sYK5IHuMSWSPYgrILZMMuatFrt9NwsrdM7WNmm7acVKbGocXSNJTzwLAQtXyfOlXa9
-	 +O7Eqm4Gqup7Q==
+	b=L8mT+kets6YotIq4tYcyIJjuAAMwBir6OJwapryt+vO+oAT/13XzsJpf/0ivyihWV
+	 cOjMgrLIPRhLsIrJhPIuIitIihKeIXtwRaJEZGqze67uFTcvAZdw++Bls0zMvw/L2p
+	 cARtRyd3W75Ne7LpSkmqgsSA5nIEwVK0rC7RbmaKQayy+mRXQ0iKMWMM1ifRrfjs1/
+	 KHuYbpFPS2I5xTaqL2+PxLg+rwTL5aX0q101N7l+KeYHImuZilhbOOvwP2SkUyvzcj
+	 60k8bJglPabcAoaVHD8GiRz1loHnLRK6w2wzwknSRkzn3UYjAiWoTVcjMFE0rdET48
+	 jy14cv00AJ6CQ==
 From: Will Deacon <will@kernel.org>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+To: robin.clark@oss.qualcomm.com,
+	konrad.dybcio@oss.qualcomm.com,
+	dmitry.baryshkov@oss.qualcomm.com,
+	Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
 Cc: catalin.marinas@arm.com,
 	mark.rutland@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
+	robin.murphy@arm.com,
+	joro@8bytes.org,
+	jroedel@suse.de,
+	sibi.sankar@oss.qualcomm.com,
 	iommu@lists.linux.dev,
 	linux-arm-msm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/3] iommu: qcom: Fix the MSM GPU and display with DMA-address based mappings
-Date: Mon, 14 Dec 2026 15:16:54 +0000
-Message-ID: <179724840402.261879.14394043062782514439.b4-ty@kernel.org>
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH 2/5] iommu/qcom: Invalidate the same range on every context bank
+Date: Mon, 14 Dec 2026 15:16:56 +0000
+Message-ID: <179725258834.354827.672428306400202039.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261031-msm-smmu-identity-v1-0-a2a70580eebd@oss.qualcomm.com>
-References: <20261031-msm-smmu-identity-v1-0-a2a70580eebd@oss.qualcomm.com>
+In-Reply-To: <20261130114810.770296-1-gopikrishna.garmidi@oss.qualcomm.com>
+References: <20261130114810.770296-1-gopikrishna.garmidi@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -71,26 +74,20 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Sat, 31 Oct 2026 00:04:56 +0200, Dmitry Baryshkov wrote:
-> Rob's drm/msm series [1] writes the addresses dma_map_sgtable() returns
-> for the DRM device into the GPU and display page tables, so they have to
-> be physical addresses, i.e. the device must not use iommu-dma. On DPU
-> platforms that holds, the DRM device has no iommus of its own. On MDP5
-> platforms it is the MDP5 device, which ends up with iommu-dma: the GPU
-> then fails to start on db410c and sda660 and resets db820c. The last
-> two patches give it an identity default domain in qcom_iommu and
-> arm-smmu-qcom.
+On Mon, 30 Nov 2026 03:48:10 -0800, Gopikrishna Garmidi wrote:
+> qcom_iommu_tlb_inv_range_nosync() loops over the contexts of the
+> domain's fwspec, but updates its iova argument inside the loop: it ORs
+> the first context's ASID into it and advances it by the invalidated
+> size. The next context then starts from the end of the range with the
+> previous ASID masked off and re-ORed, so it invalidates
+> [iova + size, iova + 2 * size) instead of [iova, iova + size).
 > 
 > [...]
 
 Applied to iommu (arm/smmu/updates), thanks!
 
-[1/3] iommu/qcom: Invalidate the TLB in flush_iotlb_all
-      https://git.kernel.org/iommu/c/2732dbb43a0c
-[2/3] iommu/qcom: Use identity default domains for the MSM GPU and display
-      https://git.kernel.org/iommu/c/05a933e6883f
-[3/3] iommu/arm-smmu-qcom: Use identity default domains for MDP5
-      https://git.kernel.org/iommu/c/cfeb187b4dd5
+[2/5] iommu/qcom: Invalidate the same range on every context bank
+      https://git.kernel.org/iommu/c/24cf32a594af
 
 Cheers,
 -- 
