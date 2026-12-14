@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797239858;
-	b=Tr+vEdu4iRgiFb11+mmM2rvQ6SWXrGD6AtInpot6MCDGqcfGC0H/k962TzVA+r2teEf1
-	 3whvCSIBQ5Ef3sk+nzlLtjOkp6oBK9/jhgB6Up+NtWFszimkPsA1LN0YKMsmClEiFErRO
-	 Zl0bH9Bs1acoK7mAF9Xhc6nKQ+gKFi7amPf8lzVyXGwg25CUfN67PtnFEDJbCw84JqbKz
-	 gnh5SJse6LIENOC1SkuR+QyJQNFLRE3hnLwqfXI8llkvxdnAGCAoPenKgokaW9mCVF4q8
-	 CGcx7pw94t2DR6nTr1cbi4GWe8sGUOqpW8M0ACTwzQUscJJLxjtLi4+S0RmDbXgdvUg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239858;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=yyG5BLe+SPv3mbv+eW0LR/W5AIe9wjm3t54sQun0Bjw=;
-	b=CSeUkj4e2MGgawge/Mav/Gz6Vxcxko16j5TW0b5rnkaLCd6MRGE6x4wYPrBZmu+ZtRi1
-	 /+Swv5UbV2gzQBBl+ujfEo6aKU8JoZFvbWMFIoKUWnh+d2PGvI4zs2r59P/ewN36JQuYR
-	 uo85YpAWrXKl4HDmjMnfhkZ3d/Ekn0q6D/cKurg/J6Hq3P5s8u90ud1hH6QRaQHMdk8dA
-	 RwuiQCLWmoCb97QjIbw3MQUs7/ouVVqV3MCqkdlUDyyOJlQae0NtJ+7exfjeMxvvFZ/sl
-	 yGJ1YN9WZQdkQHpMVTK+jq29ASv/lXcipHREQvbAw4ou3TQpLkJXhMGR/h1SzbyCtcA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=inferno0230.in;
-	spf=pass smtp.mailfrom=inferno0230.in;
-	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=aOim3sTH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
-Received: from sender-of-o53.zoho.in (sender-of-o53.zoho.in [103.117.158.53])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797239890;
+	b=HkfpPBNSccsvx/k3j+RNpketzMol60b3afrcXpP/XUi8bC2dmsoeL0cBVh0i501VdRhd
+	 dkBdbQfu8ZljRDCTwpsP7iO3giUcf8mi73YHQNDETIavMMczUmeW7hIPb0r///yJjMjXI
+	 mYt0n22NQos0x1vAuuHxqxAaAP+8wL1jC2teGvgkaFMshMES9aw0TF76bAc9W/2NbJOSI
+	 U/ITKaC8AEiS0wZBpGkDBdOU4tRoiL8kQIYQzEfG+TgzwLvZ0pheo9jwhbU1bOdN9Ia84
+	 tgZ9ydEtaHZUnVWNGLSNyjiXbefD4dminpI3I8uDIjECCoVpGO56bxJ/0EYF+BpTVlw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239890;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Z8LRP04cRdNoOcPjQpJY+SMPq++fz3ljX+izsr1ssgo=;
+	b=fJ1/msxXVRm01U80mjmADTMzYZgD1PS1gBSLqDW7F6RT9+0ZpvTNDA/dM6W4h1H8UFvP
+	 fzN43taRNJRJvCSGEHAf+YNW0EpiRB/BghJPADy8jIZcn7Ju0KwrZIMsZN4/Ff6v+Gx+s
+	 DR7OBHqT5/ex10NN5lJ/brxDz3LONicvdtfgX1Id/vfgSgSpLRumFewmufSoSgM6Ky9Tt
+	 B/b8+MZ3ijktLGBY8TfgumAhaNA0masd5Zu5+OiIvSzCU3Wbx0V37aSgvUGIG/SYnWa1l
+	 vV0ufNa3mBrtUe44Dm6v3GdLSiRcXRe+2no30lrWmpjtoTDg3AIYwCdesuLHZVRe/og==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mU4Xi/xD";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1951A606BF6A;
-	Mon, 14 Dec 2026 09:17:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1951A606BF6A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 73E9A606B5AE;
+	Mon, 14 Dec 2026 09:18:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=aOim3sTH
-ARC-Seal: i=1; a=rsa-sha256; t=1797239840; cv=none; 
-	d=zohomail.in; s=zohoarc; 
-	b=C28mznaVkHWlgfW+Ni1iuKoPrrHLqd9lV++8W4DORzpkVUBWfS/liEDAlwcsy3QCQEeIintBTw25yaAlyJjRxzRfopclzos/ChIq/hCpwMqtQbf0o69zREtSUaVOt5TpwieyI8QGD5Mlo7H7TAFDqFieGG4clKFFHEK0k3NNMCI=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1797239840; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=yyG5BLe+SPv3mbv+eW0LR/W5AIe9wjm3t54sQun0Bjw=; 
-	b=a+S0imqi1dbqrGyZ7y8OrG1jFGwP+mrGFS5iY6W738kNqyX1KVRE6GaCnL2PrXG/8yg/ydkhaEvRbhdFkgvd7jk/FMX9uNWpS7eNzrWhjxhLNtK1e5+EjlvIGh3yOue2N9skzgV8qgZmZubNo18rx1lw0Ow9XmjmqXsLu0cxeQU=
-ARC-Authentication-Results: i=1; mx.zohomail.in;
-	dkim=pass  header.i=inferno0230.in;
-	spf=pass  smtp.mailfrom=mail@inferno0230.in;
-	dmarc=pass header.from=<mail@inferno0230.in>
-DKIM-Signature: a=rsa-sha256; b=aOim3sTHnFxFSyGt0SWJRMaTt+EEYtngnxkw1ttqv4LXC/ABc5C6j5m/ItpR8rC123EgR6Z+zPLApgGCZc5VjDRB7+O/F3h/lD3UPzL4RnFkQ6Ky+/OP5PxRRpljQVjAqEWDaCaAHPdej7EoXBOgs0cbS0FOqpoO+/9ubfiJcCo=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=yyG5BLe+SPv3mbv+eW0LR/W5AIe9wjm3t54sQun0Bjw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1797239838621233.31240891031257;
-	Mon, 14 Dec 2026 14:47:18 +0530 (IST)
-From: Aditya Choudhury <mail@inferno0230.in>
-Date: Mon, 14 Dec 2026 09:17:11 +0000
-Subject: [PATCH 3/3] remoteproc: qcom: pas: Add Camano CDSP support
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mU4Xi/xD
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 344481F01568;
+	Mon, 14 Dec 2026 09:18:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797239890;
+	bh=Z8LRP04cRdNoOcPjQpJY+SMPq++fz3ljX+izsr1ssgo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mU4Xi/xDNy1itWNJSCWsg6IrB0HYFOL822KQltjWXQyviIMSAkCo1FULCVtxlViBr
+	 0/N2dAg1srJjCVMq9VPKr3t0csGyaz4WqpIq++odMWZaqf3SjAlaX/KF+XK8o0tzLR
+	 DyEj2/JSIXGsnHsljX4Oe2bKp5ADS27TvW76jUW1TeUE4G3JOE7okwfRiUl4ceBVGG
+	 GCLvR/GmM6ODc58EuZeaWQSFQRVVgsRU1DB9wH+EyJM54E61hTJmk5LLgzXBp8JiyB
+	 8MGvP40FiqahlZ6f+ARVKSr5d2ff+dEj9/CyAtbzwlnh8jLqAMQOMtOpch2vUIGMTz
+	 LPVOhi0L25Wcw==
+Date: Mon, 14 Dec 2026 10:18:06 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Jiri Slaby <jirislaby@kernel.org>, Praveen Talari <praveen.talari@oss.qualcomm.com>, 
+	Bjorn Andersson <andersson@kernel.org>, Linus Walleij <linusw@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, linux-gpio@vger.kernel.org
+Subject: Re: [PATCH 1/2] serial: qcom-geni: Select the sleep state before
+ requesting the wakeup IRQ
+Message-ID: <g66rsiqezyp6uclo5jcq4btt7wdymxgvma27ejswkjvmxmj5hz@iiw55qyl7uj3>
+References: <20261213-rb2-bt-fix-v1-0-2921cff85262@oss.qualcomm.com>
+ <20261213-rb2-bt-fix-v1-1-2921cff85262@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -59,73 +60,34 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-camano-remoteproc-v1-3-baa2d65934cd@inferno0230.in>
-References: <20261214-camano-remoteproc-v1-0-baa2d65934cd@inferno0230.in>
-In-Reply-To: <20261214-camano-remoteproc-v1-0-baa2d65934cd@inferno0230.in>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Mathieu Poirier <mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
- Luca Weiss <luca.weiss@fairphone.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org, 
- devicetree@vger.kernel.org, Aditya Choudhury <mail@inferno0230.in>
-X-Mailer: b4 0.15.2
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213-rb2-bt-fix-v1-1-2921cff85262@oss.qualcomm.com>
 
-Add dedicated driver data for the Camano CDSP remote processor. It looks
-the same as for Milos, except Camano uses the MXC power domain instead of
-MX. Tie the new driver data to the Camano specific compatible.
+On Sun, Dec 13, 2026 at 03:51:37AM +0200, Dmitry Baryshkov wrote:
+> Bluetooth fails to initialize during boot on the Qualcomm RB2 platform:
+> 
+>   Bluetooth: hci0: command 0xfc00 tx timeout
+>   Bluetooth: hci0: Reading QCA version information failed (-110)
+> 
+> Qualcomm RB1 and RB3 Gen2 are affected too, but recover on the first retry.
+> 
+> Requesting the wakeup IRQ muxes the RX pin to GPIO, but pinctrl still
+> considers the default state to be selected. Selecting it again on runtime
+> resume is a no-op, so the UART doesn't receive anything until the port
+> goes through a runtime suspend.
+> 
+> Commit fb47423dc7bf ("serial: qcom_geni: Fix BT failure regression on RB2
+> platform") depended on uart_add_one_port() suspending the port before
+> registering the serdev device. This is no longer the case, as probe now
+> holds a runtime PM reference across that call.
+> 
+> Select the sleep state, which has RX muxed to GPIO, before requesting the
+> IRQ. The following runtime resume then switches the pins to the default
+> state.
+> 
+> Fixes: aee1f94dab13 ("serial: qcom-geni: remove .pm callback, use runtime PM in startup/shutdown")
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> ---
 
-The ADSP, MPSS and WPSS fall back to the SM8550 and Milos compatibles and
-need no entries here.
-
-Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
----
- drivers/remoteproc/qcom_q6v5_pas.c | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
-
-diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom_q6v5_pas.c
-index ff2483529d73..183f0b479d2c 100644
---- a/drivers/remoteproc/qcom_q6v5_pas.c
-+++ b/drivers/remoteproc/qcom_q6v5_pas.c
-@@ -1571,6 +1571,26 @@ static const struct qcom_pas_data sdx55_mpss_resource = {
- 	.ssctl_id = 0x22,
- };
- 
-+static const struct qcom_pas_data camano_cdsp_resource = {
-+	.crash_reason_smem = 601,
-+	.firmware_name = "cdsp.mbn",
-+	.dtb_firmware_name = "cdsp_dtb.mbn",
-+	.pas_id = 18,
-+	.dtb_pas_id = 0x25,
-+	.minidump_id = 7,
-+	.auto_boot = true,
-+	.proxy_pd_names = (char*[]){
-+		"cx",
-+		"mxc",
-+		NULL
-+	},
-+	.load_state = "cdsp",
-+	.ssr_name = "cdsp",
-+	.sysmon_name = "cdsp",
-+	.ssctl_id = 0x17,
-+	.smem_host_id = 5,
-+};
-+
- static const struct qcom_pas_data milos_cdsp_resource = {
- 	.crash_reason_smem = 601,
- 	.firmware_name = "cdsp.mbn",
-@@ -2008,6 +2028,7 @@ static const struct qcom_pas_data eliza_cdsp_resource = {
- };
- 
- static const struct of_device_id qcom_pas_of_match[] = {
-+	{ .compatible = "qcom,camano-cdsp-pas", .data = &camano_cdsp_resource },
- 	{ .compatible = "qcom,eliza-adsp-pas", .data = &sm8550_adsp_resource },
- 	{ .compatible = "qcom,eliza-cdsp-pas", .data = &eliza_cdsp_resource },
- 	{ .compatible = "qcom,glymur-soccp-pas", .data = &glymur_soccp_resource },
-
--- 
-2.56.1
-
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com> 
