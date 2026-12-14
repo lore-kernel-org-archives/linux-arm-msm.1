@@ -1,71 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261477;
-	b=hlXN0EKFLe+kDsej1/XYBz0S64yOslaJVkldBZLrbvNgDXySfWumWwGF0GyaKBESKiv9
-	 9aKQdXTdpDcYyhftMlCGwHVsDGCjoYswnX0gXFiVSecmrAO7hMBG0RZ7nJN71wptX6jep
-	 pU+2ES/kRr4d2jZoUiHhcPIQQ9zogQsaUNteKRyeruAtaNSasFS77avdZtVD1u+T++/wX
-	 Tfh9aII4Wnj+3JVdO88g4xuiG80p4vxRWiMWhgsZH44PMw1u9rzTyiouUxt15+0PyGWMF
-	 R6HaryWanHAyiZOA5uYAAnHeLYJJnKEDWuqJ4MbtO4uoRQWOJMeGH2HAWM/PzfOwcdQ==
+	t=1797261490;
+	b=sMpQONxaozYtaIATePkd7upGnD/rR/a/23EBdA+xvsJ7FknMRzqmvbtB/279MmU/hvMo
+	 jW8yB3ZMHLYxGiPC901hvipWTaZGELP6g0VNBkRJ8sUElVcTZMfmcN6TdCfiATUipJK5/
+	 THsBOIvFyBSudauOvF/IImy46JbzZ1lG+00hKtey6hdl95kWWkHjaH5cwtLOerNGM8Z3B
+	 TRm3iUHmJaCmtxQXog3xwkX04IeAy8IVkabnCoxdBan3mAA7VSFO/f7hKTRCxgWx5cgp/
+	 Vd5mHIxg7uUKp+ZMssF1EfHvyTE5YHSrNkj4MfBvU6V4HwVwPhmLVTbDsWyt36kl/7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261477;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797261490;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=mJvCfF5UaKEyk32lcv69VTY+4A9cCMi+43QNkx75Tjc=;
-	b=nPEX1GM9yGpR17diGY9vLSsjr0pJRG5Ts9c7dtYXT0V1+BPhcMokBjFuc25DBY1U3yYm
-	 GkuH64YuIkYiFR5P0Kh7lYo1b6CsFU5rfl+SFsbOM1kILiWiCsj+4aH1d25PDbTqStLc6
-	 l0aT/RQ3ckggmL6q7ZXNvbwM/EOdJug28B3nYL/7zXjLmjIoa2YLhtnrHIi1ovLgT2fmU
-	 E5Xl9Wx4QqqKzh4aQ9MTck1B1KR0O+nsu0XhwROU2P3ili3L0SXbrPP3HJ8vexLSs3C+T
-	 VmQhivvcnEgh93jHQY2hhKHd56kg1+DXucFqdX8MxLoCJ4XWbVpcMFucrVmNqmu96+A==
+	bh=Mz3GZTSaNfhJWLHkzc+wwpALKY4gJqnuNx74ImT9iQc=;
+	b=Xuxh5BfxCOMaeb9phbJuL2z4/FmbEcCxTfpAqB5Zu0jaSo/WqWj9aPP9sDpaMGyu/FvT
+	 b27WzSjk90+pUMFrYE7L8jS0nNBkreICp/hB6e8wYtqMuxuJKmOy4nL0vZen7hubdwCra
+	 Qdgo10egf0hmXoMRUk44Cu79h9gLgx/eNJn3PRLjc/inEnvG22UQgY/JO1TtWaj2O2HiD
+	 ifh9X6z1FXnCqLTPnpzPeOo5i3e2SKTav5DrDvuoBdmhkElHBNBykcu5CtbWd6ftIiggS
+	 kbc0SAq5kF74wvoWFMGdtLSruhG3C19O5PC2QA/k/RDuW9qrBttOMWO3/071wzGQ7WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jKygDNo1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gtpHtejQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87C48606A688;
-	Mon, 14 Dec 2026 15:17:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CDC6606A32F;
+	Mon, 14 Dec 2026 15:18:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jKygDNo1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BC8B1F01563;
-	Mon, 14 Dec 2026 15:17:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gtpHtejQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E02EA1F01563;
+	Mon, 14 Dec 2026 15:18:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797261477;
-	bh=mJvCfF5UaKEyk32lcv69VTY+4A9cCMi+43QNkx75Tjc=;
+	s=k20260515; t=1797261490;
+	bh=Mz3GZTSaNfhJWLHkzc+wwpALKY4gJqnuNx74ImT9iQc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jKygDNo1lMffxveoattVQpOORKlwqsdIy2WZU0G3pLNK4YXUk7cvuHbgmdptmEu4p
-	 7psZ63gI+b0jG6c8z1d03YGdnYPjjcW28LOJ5aHVEXUH4xkchOK4zuisJ95nk7Fcoh
-	 3f/NCSLlpKM+gunmzKnL1ticth8XaGQUX8WWcFyPB+UTJNgmKPkQ2yaWR06pBgVsrB
-	 JnuEVy3ZnOKQLhKUVLPCGaCQya6vppsV+ALx7RHYiOjzfNhkOgizvB4pjpk8AcjFyz
-	 aL3gkqBvZvACgq9n+FpQMqXlztvtn6a1e0yQKS4BGq+V4c2QziYkE2LPN5syQMtnW0
-	 gaHP/j5Qu0drA==
+	b=gtpHtejQSmc0tLOaY6jkAHiAKFU0hANxIMC91s6zvCtmwP30S485yxo23fSgyrBo7
+	 B67I9Jd03828JGsajny5UQ7nBA/Os9+5wj1/hRR1BOL8y7IU9+rDoxiaSpPKCkHjJF
+	 tbUmEtyJFLsNdbeG6boF4AEvtwjMexmXzi6M6sgweo8SxhPxUQdrHgTbvzwe3hej0H
+	 VhywsGt372aTIFASB0D/3AwI4QT1JXsIzWTZhW3LYZNh/TWvpLMv20cQTDOgUXvPbO
+	 KYAsypFzYvp24l9QP1MOscKt5/nLlIyaFekbGiWIOpUpdVWG6Ve+Pyww49Wyt7R559
+	 J+1v72LpYnCQw==
 From: Will Deacon <will@kernel.org>
-To: thierry.reding@kernel.org,
-	joro@8bytes.org,
-	robin.clark@oss.qualcomm.com,
-	konrad.dybcio@oss.qualcomm.com,
-	dmitry.baryshkov@oss.qualcomm.com,
-	Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Demeter Barna <me@fromdisposition.org>
 Cc: catalin.marinas@arm.com,
 	mark.rutland@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	vdumpa@nvidia.com,
-	robin.murphy@arm.com,
-	m.szyprowski@samsung.com,
-	sibi.sankar@oss.qualcomm.com,
-	linux-tegra@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
 	iommu@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH] iommu/arm-smmu: Zero the extended implementation structure
-Date: Mon, 14 Dec 2026 15:16:57 +0000
-Message-ID: <179725309456.411353.15349110314611652514.b4-ty@kernel.org>
+	linux-arm-msm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: Re: [PATCH v2] iommu/arm-smmu-qcom: Add SM8350 MDSS compatible
+Date: Mon, 14 Dec 2026 15:17:00 +0000
+Message-ID: <179725225990.350945.13494980907103989657.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261209111824.3059787-1-gopikrishna.garmidi@oss.qualcomm.com>
-References: <20261209111824.3059787-1-gopikrishna.garmidi@oss.qualcomm.com>
+In-Reply-To: <20261127-arm-smmu-qcom-sm8350-mdss-v2-1-dad015f87aa2@fromdisposition.org>
+References: <20261127-arm-smmu-qcom-sm8350-mdss-v2-1-dad015f87aa2@fromdisposition.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -78,27 +71,20 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Wed, 09 Dec 2026 03:18:24 -0800, Gopikrishna Garmidi wrote:
-> arm_smmu_impl_init() implementations grow the arm_smmu_device that the
-> core driver allocated with devm_kzalloc() into a larger private
-> structure with devm_krealloc(dev, smmu, sizeof(*priv), GFP_KERNEL).
-> krealloc() semantics only preserve the old contents, the added bytes
-> are not cleared unless __GFP_ZERO is passed.
+On Fri, 27 Nov 2026 15:09:10 +0000, Demeter Barna wrote:
+> SM8150, SM8250 and SM8450 MDSS are in the list of identity clients;
+> SM8350 looks to have been missed.
 > 
-> For the Qualcomm implementation this leaves bypass_quirk, bypass_cbndx
-> and stall_enabled uninitialised. bypass_quirk is only ever set, never
-> cleared, so stale slab contents can enable the S2CR bypass quirk on a
-> SoC that doesn't need it and rewrite every bypass/fault S2CR entry.
-> Garbage in stall_enabled can set CFCFG on arbitrary context banks.
-> Whether it triggers depends on the slab contents and size class slack,
-> and init_on_alloc=1 hides it.
+> Without it, the framebuffer left by the bootloader takes unhandled
+> context faults (SID 0xc20) as soon as arm-smmu probes, and the panel
+> shows no picture.
 > 
 > [...]
 
 Applied to iommu (arm/smmu/updates), thanks!
 
-[1/1] iommu/arm-smmu: Zero the extended implementation structure
-      https://git.kernel.org/iommu/c/47c509ac9b81
+[1/1] iommu/arm-smmu-qcom: Add SM8350 MDSS compatible
+      https://git.kernel.org/iommu/c/4c31120885eb
 
 Cheers,
 -- 
