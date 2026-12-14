@@ -1,47 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.85.9.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797257607;
-	b=IegHRIMLE9EsI7rN1JaMNrc92yO6L6OAQ1sVP+6rSWFUD5EO4SswjWihStkqDWQ2y6DW
-	 BS/hoHHwl8iZCLIItS1aG02ed8+YlyIPH4FzI3TfHFj5W2XktIVIOKXHjDWRWfSp/rg42
-	 VZ3f0US11hE/H9OnJtyM06Hj/8afa/sIs1RyUS8YzuO5tZwNzh2WYUayZm9oJSzzsePLC
-	 SgbitfstRMxZuV9shSuJtGZY9++BCez321cxQ+AHB+L4GtAtJ/UyVEPAuoqAoVh+L93eZ
-	 C98q7MVmuxB4cBTS7K/Y+mdyh8408DuiS2NOjiNOr3jgYbymZD0k7kkO85CK6ln1KQA==
+	t=1797257897;
+	b=xiyiP8P4eoU2cMWl5XivIP7d1B3acHmiH4+OLSEVpVuO50ilBrQMFQc+di+0WtReXAF6
+	 3ZeTVWNCnwDOry5PRFir+GT6tYhj39WTlUINtvAzJytkD8xy8efe5BEyB6OJxF/yB5ecq
+	 fk8i31xjSL4jyTq4x0Aeoyq0PlGX/t6sjCnelfUUTu1jq8z6jGCz65Ik1h3BFRLbVKWu0
+	 JaMF/FjC8ndiTll7j9WBk+g3Hd1O/exboA8iFem0XGEv5dotyieMuhkdSHC8GDZY+qidV
+	 zfgN1rbQCgK/Ut+pcu6c4RKFXojymF8m+nMFoNW0Anec8e4h1qzG3CBxsTkQMSNQPxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797257607;
-	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
-	bh=Ewf0osLvGZfb3Y3zpjn1Bql10uRewagIIScu/3jycf0=;
-	b=O8JgQCPasp6fUICWPgZsDv9ufTi6sR4/YvvtvPcE/bs7EX9C5jsg4Wc68O+ClQXs630h
-	 EGQu1vYfTwjojMC+kcaW4EaUWREC0KVKRaQpiJpjUorB85WwP5zfSQbo+5pmbRr7dQ56C
-	 Ug/G6Xer1ZzC/b7LWX/xGlN10RdaAaW9C1Oz5WzDPAA1eNXCzda+0a94QuU5qEql2Ro1+
-	 lx2hbKoIlp9xsP1nHeE5S+/ucZrRc7XQXuUPpW+rT5CL/Ka2ifS5WxVvYWFdKCz7Sj6Bo
-	 edpciyZ5fmhaaczi6bM4BvSZsKyXtR526+ljST8fPl5lFz/97BihJ/57MK4rmArVa3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257897;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mime-Autoconverted;
+	bh=BC65XyT6j2L0AtirVw15tP3bKFZGjJIF6ll5NJ0j2dA=;
+	b=zNDy/J1J2p6mob+N9rREZqkvKU5vub9QW/0CXRhvz4rjrAvgt3gQA8t6aqT3dpgwNUEr
+	 Utx1QL3prs0p4BDZSnn0qtqXvPjaLUD6gLjLKDRMp8510Ctc9vi2pq9W6+/nHG7tu6oET
+	 Gon7+REik8mGAX8i/C/Bb5F0Z78Jhc6zRFmlLESD8ZHjbTIvOpaSGEdYHQG6sFD382NIb
+	 VRJmUojyJgZgZhLoTVOW8q1D7knRtdBD25BK5lyWn/iYpainy7nYC0o6KatLMCi5Cv2T6
+	 CXIlk1vzXxBZn6YrHU5ivVh3nkjtJZ5tIOI4j1d7KNp97pZKU4G5MzlM5ufmI5GmrZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gXO55QSl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=irl.hu;
+	spf=pass smtp.mailfrom=irl.hu;
+	arc=none smtp.remote-ip=95.85.9.111
+Received: from irl.hu (irl.hu [95.85.9.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7769606A339;
-	Mon, 14 Dec 2026 14:13:26 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gXO55QSl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 673281F0156D;
-	Mon, 14 Dec 2026 14:13:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797257606;
-	bh=Ewf0osLvGZfb3Y3zpjn1Bql10uRewagIIScu/3jycf0=;
-	h=Date:From:Cc:To:In-Reply-To:References:Subject;
-	b=gXO55QSlkZdrp12eyyA7NXy8B4sQ5hUjDfJWW6AX2kdVmgehpfu2Cyc3ALfR8ZDfI
-	 G73LS5L0J0ih8bGlxmRfnK1wkHOZeOj5E4mMJzYH3z+TPRgNmgTW60O/QO3qizXt0T
-	 BZH+OGEEjzrQXrQ8xmUhpnAB1mV/Yq5eJHGxwqEcu0u7dqsQWNkN2TMuTQooA2utV3
-	 WhbiD9xjmLLxDAs/B9d1RZj/zE/Q5eRi4tt/jwefw2htA6+MRiNIs9hpAWXvphDrnq
-	 o63nIEfuRxDcMOBu2RPFGuYECpbCqih4mcAnpI6cerD9lCVtpS+gMw86YDEgKKEY7U
-	 BVSU9ar+FCp1Q==
-Date: Mon, 14 Dec 2026 08:13:25 -0600
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 27F0C606A32E;
+	Mon, 14 Dec 2026 14:18:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27F0C606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=irl.hu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=irl.hu
+Received: from fedori.lan (51b68ac1.dsl.pool.telekom.hu [::ffff:81.182.138.193])
+  (AUTH: PLAIN soyer@irl.hu, SSL: TLS1.3,256bits,ECDHE_RSA_AES_256_GCM_SHA384)
+  by irl.hu with ESMTPSA
+  id 00000000000A0087.000000006B1FFAA8.0001E921; Mon, 14 Dec 2026 15:18:06 +0100
+From: Gergo Koteles <soyer@irl.hu>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+  Rob Herring <robh@kernel.org>,
+  Krzysztof Kozlowski <krzk+dt@kernel.org>,
+  Conor Dooley <conor+dt@kernel.org>,
+  Bjorn Andersson <andersson@kernel.org>,
+  Konrad Dybcio <konradybcio@kernel.org>,
+  Arnd Bergmann <arnd@arndb.de>, Gergo Koteles <soyer@irl.hu>,
+  Griffin Kroah-Hartman <griffin.kroah@fairphone.com>
+Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org,
+  linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+  phone-devel@vger.kernel.org, ~postmarketos/upstreaming@lists.sr.ht
+Subject: [PATCH v3 RESEND 1/3] dt-bindings: input: Add compatibility for Awinic AW86224
+Date: Mon, 14 Dec 2026 15:17:40 +0100
+Message-ID: <aa98740cf4564e76a319883fe280ce7ea03376bc.1797256849.git.soyer@irl.hu>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1797256849.git.soyer@irl.hu>
+References: <cover.1797256849.git.soyer@irl.hu>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -50,68 +60,45 @@ List-Subscribe: <mailto:linux-arm-msm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-From: "Rob Herring (Arm)" <robh@kernel.org>
-Cc: Luca Weiss <luca.weiss@fairphone.com>, linux-arm-msm@vger.kernel.org, 
- Manivannan Sadhasivam <mani@kernel.org>, devicetree@vger.kernel.org, 
- Conor Dooley <conor+dt@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Bjorn Andersson <andersson@kernel.org>, linux-remoteproc@vger.kernel.org, 
- Mathieu Poirier <mathieu.poirier@linaro.org>
-To: Aditya Choudhury <mail@inferno0230.in>
-In-Reply-To: <20261214-camano-remoteproc-v1-2-baa2d65934cd@inferno0230.in>
-References: <20261214-camano-remoteproc-v1-0-baa2d65934cd@inferno0230.in>
- <20261214-camano-remoteproc-v1-2-baa2d65934cd@inferno0230.in>
-Message-Id: <179725751064.3772537.14119239714800867060.robh@kernel.org>
-Subject: Re: [PATCH 2/3] dt-bindings: remoteproc: qcom,milos-pas: Add
- Camano CDSP, MPSS and WPSS
+Mime-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+X-Mime-Autoconverted: from 8bit to 7bit by courier 1.0
 
+Add the AW86224 haptic device to the binding documentation for the
+AW86927 and AW86938, as this binding needs the same properties.
 
-On Mon, 14 Dec 2026 09:17:10 +0000, Aditya Choudhury wrote:
-> Document the CDSP, MPSS and WPSS Peripheral Authentication Services on
-> the Qualcomm Camano SoC.
-> 
-> The MPSS and WPSS are fully compatible with the ones on Milos, so use
-> those as fallback. The CDSP uses the MXC power domain instead of MX, so it
-> gets its own compatible.
-> 
-> Switch the allOf blocks from enum: to contains: so the constraints also
-> apply to the fallback form.
-> 
-> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
-> ---
->  .../bindings/remoteproc/qcom,milos-pas.yaml        | 57 +++++++++++++++++-----
->  1 file changed, 44 insertions(+), 13 deletions(-)
-> 
+They are not compatible though, because the chip identification works
+differently compared to the 86927/86938
 
-My bot found errors running 'make dt_binding_check' on your patch:
+Signed-off-by: Gergo Koteles <soyer@irl.hu>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+---
+Changes in v3:
+ - none
 
-yamllint warnings/errors:
+Changes in v2:
+ - add only the new element (Krzysztof)
 
-dtschema/dtc warnings/errors:
-Documentation/devicetree/bindings/interconnect/qcom,camano-rpmh.example.dts:18:18: fatal error: dt-bindings/clock/qcom,camano-gcc.h: No such file or directory
-   18 |         #include <dt-bindings/clock/qcom,camano-gcc.h>
-      |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-make[2]: *** [scripts/Makefile.dtbs:138: Documentation/devicetree/bindings/interconnect/qcom,camano-rpmh.example.dtb] Error 1
-make[2]: *** Waiting for unfinished jobs....
-make[1]: *** [/builds/robherring/linux-dt-review/Makefile:1711: dt_binding_check] Error 2
-make: *** [Makefile:248: __sub-make] Error 2
+---
+ Documentation/devicetree/bindings/input/awinic,aw86927.yaml | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-doc reference errors (make refcheckdocs):
-
-See https://patchwork.kernel.org/project/devicetree/patch/20261214-camano-remoteproc-v1-2-baa2d65934cd@inferno0230.in
-
-The base for the series is generally the latest rc1. A different dependency
-should be noted in *this* patch.
-
-If you already ran 'make dt_binding_check' and didn't see the above
-error(s), then make sure 'yamllint' is installed and dt-schema is up to
-date:
-
-pip3 install dtschema --upgrade
-
-Please check and re-submit after running the above command yourself. Note
-that DT_SCHEMA_FILES can be set to your schema file to speed up checking
-your schema. However, it must be unset to test all examples with your schema.
+diff --git a/Documentation/devicetree/bindings/input/awinic,aw86927.yaml b/Documentation/devicetree/bindings/input/awinic,aw86927.yaml
+index bd74b81488f6..264c4c8f7a65 100644
+--- a/Documentation/devicetree/bindings/input/awinic,aw86927.yaml
++++ b/Documentation/devicetree/bindings/input/awinic,aw86927.yaml
+@@ -12,7 +12,9 @@ maintainers:
+ properties:
+   compatible:
+     oneOf:
+-      - const: awinic,aw86927
++      - enum:
++          - awinic,aw86224
++          - awinic,aw86927
+       - items:
+           - enum:
+               - awinic,aw86938
+-- 
+2.56.1
 
