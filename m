@@ -1,112 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797247182;
-	b=YadQ39fnh3bkTqQ1yHBcJsHHggUYJVLA85e8osmY4i7Q9DiZvZPMl3ZWcbdsLzofVb/C
-	 ea/XnQ26PauLSNNdEqM2TiizZGszo9seLkiGu1eU2tAsgnNXKF0klYsOQ/ojP65x3uAlN
-	 U8YUcK//AYG1y65g0N0m1gO1ixzKMu+ibr/+Ii1cMOoBDdQxdVA70lpRbLKRJQKeSSniM
-	 uDuYgV3/Oh6DYJpZK6j9UM4v5yx854xrAe+zNGk9Mj6nEosDwnFDHrNWibyTOAYck/AqD
-	 onqvmODz/if95CXDH3j+JmLSyLjqQ3uVT3Fm5madNcM1ZPqKmktLXRO69KpVcNzD+uw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247182;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=erNtG8nDJJKTAcjiKe87pRCLNfU6xQSmNUDHso/H4Kg=;
-	b=kVbHEReEaScPPZ4PqimG9cYgEbgOxv+lpXp/J/ifG39oTMbC//y0NFChZfetMS69vJyd
-	 uZnreX2A6PCTR1GYkT+jRrbrP8y5G/R+ScTuP3GLG8ZFWwTTDAtbE+PNG9X1OYnqAUIze
-	 yzsQFvgngTKbBvhQyAuEVklJp3Y181niKeIJfdutvPe3EkGtnZWFJpDka4bbUYzZQg1jg
-	 YdMOh8rVeZc5ybU4Kk+PaKZjhwynN1Xg5P9LAAZDDjpWIO6fnxp9zoXgbhzh7w9HcydJp
-	 HgMHjRLevChUoeN+sa5IAPBQ4g3hlKOY/Rhw8jfRrXamUyD6myTSKlzhriN2ABSHgBQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HbfWyewz;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hXRjlBbA;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797247223;
+	b=XscKu6k6nuvdEll12lD4TDvpC+Mah9hF81yNVmEkAHEp21ijeUY0WjQQFRT9aIMZCI4e
+	 9UzXjj2DHvsu3+2Xl7C9C7XPShGaqtV/BZy5UPuj6mA9JysCl/fQUr1nRkMU0XWgM/vaj
+	 EEGZqMdkhQp9aDEPgOUtDQqcbfIrMWIBDWRpPu/ZZ2/2IzLGBuR8pel6KlRZHYCXE/s4h
+	 QWU7oqGDa/vC2H4PQoc1UQmdcAMXu/08MsKieMy/hgGHnohRJcK4xE66YWPwMbc6J0Xza
+	 zmEnK0GEDBpF7Dsg04y6JRQBnhl2HeO2BY+aKkw0toxjWNbtEG97z8higtzYNLXi+rg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247223;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=zO1FKsVhj0JE2WWIJOPEqj4C0mj7aJmmyFUKB1fN97I=;
+	b=zxSijBFi9AAXYNGf1CO4qRFvVtpGQ8zxxznx+LIbTYsGUQGFA3LBTzA5+EM7obqEOkXe
+	 E58AJxfUJVLP7phv0dgtdeZX8Mq5eKXIKWWhoLOSBC+5CvtV/IflBQYlubgRS3+XiVq0Y
+	 jpV8qirw7rXIKzn2GJScwus2KF5OTgjH5yI4z/nNpM4WwxA8sg7ZB+fN0y3sXxiow71DQ
+	 71FnzcnZrX8Ya/Qjkyf1AMy7BIggF8+xOlmQWzYOnyThHZN64YnJbXUHcZAx0UaN9BtHF
+	 Bjjswtx+DiAk1Mr0sWoXSz5YRkRWyMZSGK7kkAaNv/xIf0MBAescXkqyci8lWfBZMVQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iNMKlX1n;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
+Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65F49606A695
-	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 11:19:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65F49606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 307C9606A32F
+	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 11:20:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 307C9606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HbfWyewz;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hXRjlBbA
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEBHKmu1079082
-	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 11:19:41 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	erNtG8nDJJKTAcjiKe87pRCLNfU6xQSmNUDHso/H4Kg=; b=HbfWyewzyTACeVPe
-	qAfCAjHTfzWXFbf06ZCKft0In15bIv59nL3a/NPHsCNud+LNbjMGZIDxuUdBP/3b
-	tf7ANX/x+4HAvc5yy6ibzZ9MJclAZxLuD+hsy2IMO4pTaKj3GU8jwd2tLKagkmzM
-	6Ocp5sIN1abRsReE0uQ/Jd+jqRLpU7SQ4by6Vh4rrCMMljnuQnHyn3MuraRq5EHd
-	IWqfZmO89H+tjCCPQfHylr7Nx3mijOA9RMiTXnTTwGAHjcPeulXgQFMTVUmVhpre
-	56mY2y/6a0/TrZpI5bzxxuryL4w0jVOZUYu3FQSKi0bNfHZCFOxtrnbvFueb2nfA
-	Dg+XHA==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjf8gr267-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 11:19:41 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-5360b8cf8f5so8659991cf.3
-        for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 03:19:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iNMKlX1n
+Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-675617e81f9so2739594d50.3
+        for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 03:20:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797247222; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fRduUky0gryJXFQEygqP7cTtrgvxcx6LLOQQ+fshH+Piv/kR1lqofNxrI4NcdCqKmb
+         BT4EHy90CBAjC5N/WB3k/2TTzOvOpDcFLPwPPbENjl3xah9O39BwMrQBdUVz1piApGYj
+         vT3xTce2ENPtCCbAy9p1xZNTsIkeHuwoQXtgXHjrazkqlHFtGsY7/BvJgX6xp/lqIn1J
+         AnhS6m/FXtFhYAzv0Nu5a7G9WCHnBMsDHT59a2mtOy4NwXKMP1s7bkQDe5CU8Jx30167
+         u2GcYRDaQxesVYyxsec6wN26VHxr3Q7+GR5SRS83VQSuOtfsqYmobWit6H3atfT0WW+Q
+         I32g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
+         :from:dkim-signature;
+        bh=zO1FKsVhj0JE2WWIJOPEqj4C0mj7aJmmyFUKB1fN97I=;
+        fh=EiDEiiX1Tuf7czsaV9gOJjs9DXOtWPXmKk3tmNzOc9E=;
+        b=HXWBh08/otLz2vVw+ghDHVZOCcm3vcQ8ThUJXZudnFicilm+CCZfv3qYrc4Mt50ptp
+         fNcAw8j7RprqN65YNc9wj+cXNVZp1TYK7hqur2wlZzrEtP4G2ab6kbNzal8gt6ng+YHe
+         cOeIhqjfQUoBagrD+bKhOjgjx6ewMIK4BgZawWWNdQhp7tHFGSstCbLA9bmPx+TO2P2d
+         CxkRJTcgCq9YwByGrazORqv9wQHJcb4vP6ubAZpymPyIZU1LLxSYF2Mi6S7oQPoOCsYc
+         de83mYCIyj8M7Lr9LPE17iFAP+Wy2zsOOOeym4KkLEZYMKi9FfMnF+uBVa7HRRjjO8Kw
+         jb/A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797247180; x=1797851980; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797247222; x=1797852022; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=erNtG8nDJJKTAcjiKe87pRCLNfU6xQSmNUDHso/H4Kg=;
-        b=hXRjlBbAhvxm6Ytzq4Gt4eI9SoEMj5sMS7YlIarcAdwMk+KnWOAkIJc5LEEzacyixZ
-         OBWyDfeQ5u2ARwqR5cDkIf8pzyCqB3zpSMZT+9s7OHNgXmbEbs4vDOrzF2rDub1BIiRq
-         FCQRHPdRzb0MCcf93ZOw6MZX0rDUc5jv2KFlsSJC6v7KX9I/FM8/BIe3D5x7hLpu0GEH
-         CfnxasexdavY09fCPyszgAw4n77xBhQdmNsoLSWkczLHArgvoS7r4stXy1Okhx9JXext
-         ABEN7LJjqX15xoEqPcMQ2X8vdTTHArEWL7ZRyfB2Iz/OZ2QNl8uu0jWD2NnETgJ1P+Ka
-         xNoQ==
+        bh=zO1FKsVhj0JE2WWIJOPEqj4C0mj7aJmmyFUKB1fN97I=;
+        b=iNMKlX1nZrPrT4qVkouqxYtwm3LsWep4+82AKHcYl7bgJkzR1eXVFMKZjL+x0Xl6HS
+         MVvjkpK2zbg8NnWoh1rW7b3mXGAP9aEp6fV3h6NPLRdteC9jocRZKG9EHzMYcV554605
+         n7tZ/J6LztGGmjKHBcYgPD5WnHeW2PRIPqSobM/8Ep3ojB56YouEJwF2FCFOEH+JkIxW
+         Uih6sRaiOLWgBVP2GgucQMyuIbcMdo7tNpuNskWWj1FIkQUVO+XajO+8fhLns2C+JjmY
+         oyEzW0YzrORurHeXEvPRZZDO1E+PPvcDvrOLNSeljBPp8MLig/OsEKT7oqQtpTJtLsOj
+         gUEA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797247180; x=1797851980;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797247222; x=1797852022;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=erNtG8nDJJKTAcjiKe87pRCLNfU6xQSmNUDHso/H4Kg=;
-        b=KP7/xRXs96fC9+82Z7hIfPGh0Tqwij7v6NkFxk5vaIY8SLv4IDVB0+4rrzRBkXagVn
-         LmHG5kL9+0LAxe3gsfNSaq1t295avDzjAsAzVQlUygpocYm+NHlx52pf8MtnFK7yK4db
-         fkVtdcrP6bfvdnvVzqTmOLLaqMGoKuT/dK+lMLLd8/J3h+xM9xn2oVALAlplNnudbaUz
-         jjnzItCRRZC04Ulv/vUyvF2jwqIznrSEov/VoHIpcPVfEHz21/WZk8q/jz0YCQSQLOZv
-         waohb02OhcTqsVQN2TbYfCqtjsM2itKSD3e3JubHtBaA55eGiQuJ7AadsFXPqM+y8ruT
-         UzGw==
-X-Forwarded-Encrypted: i=1; AL+hErHGb2/F4wssQV5dWiib6D84cL3x1zyFJMatLgemVVa9agYQ1uKixoWToIyfeB2LkQg3Sig1Vl7C9dxJYTSO@vger.kernel.org
-X-Gm-Message-State: APuU4Z+UJ/FoAeTS2znf1Bm8EWi9jQ68cWQmgc94HyDH5rwqNrLG/9j4
-	2fyy1V7sApbsfG4pDyIlNE4XLOn02Q17jssySWC77XjtGQbivac03sNSu8c4oX8HsHMPFTdQkhQ
-	hNkFbmSPQHAgNZi6jgZGe6ILGp6hRkSU3JDw5typ7LhK+Hj1b+6Rp/LpH3lDU4vP5xcH9mASYeX
-	OR
-X-Gm-Gg: AZFdTZfy/cy3ZzjKUv0Rd29GX8xY+wqd23KJh6o59FrSQl/BZj4GfuUhUbD+Pn+0qU1
-	VAdIGuo45wgPVm7Ccl0sb1KXYx9tiq0i5mImNd+WsPu6/lPkwJsZrjCZlCPcVMzjiYzsEA2HED3
-	BztzJ42iwlhYERuNuVMREkYE+7deM+B3rWhUq1b7Ppy/tcgmcF/G7jwAIssynHiJrWf7jXQBHA2
-	bbMKKWftq3CEAm1HDqgDszo7XXjrnE9lfwuTEwGk1MQFsuTHMbr3tI7vlbf0VdPYHWqjUgNYfge
-	vEkUJiDGcU7pD/+pYZ2bN86dQExcDpGKOD6dTrbuV7kZC1ySQKXhbsvSqjWzDI8ZXBex0jR7/65
-	MGlztRZJ9AdwCuv319di29hs7CluAI0pINz71Vw5GwVW6sv1mAdMpUcu8kjevBdZOhKrrt2E=
-X-Received: by 2002:a05:622a:aa8c:10b0:55d:37a8:9d96 with SMTP id d75a77b69052e-55ea6aa3ce4mr128704301cf.2.1797247179954;
-        Mon, 14 Dec 2026 03:19:39 -0800 (PST)
-X-Received: by 2002:a05:622a:aa8c:10b0:55d:37a8:9d96 with SMTP id d75a77b69052e-55ea6aa3ce4mr128703691cf.2.1797247179122;
-        Mon, 14 Dec 2026 03:19:39 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017a407fsm164485566b.36.2026.12.14.03.19.37
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 03:19:38 -0800 (PST)
-Message-ID: <64f2d219-3050-4b3f-859b-72f59231503d@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 12:19:37 +0100
+        bh=zO1FKsVhj0JE2WWIJOPEqj4C0mj7aJmmyFUKB1fN97I=;
+        b=jrvdhs1TDRBD+Esi4kXeFlOvY5/Zq85U8RmUJqAMuW/yqUKVD+fgEMhvIWKe/n4t6Y
+         5ahmjVLmv10pJFLfu13WbQQDrDQ3Xi7YHsm8Q+DGC139z25vl8/++lG6GW7gbtzWhihz
+         wipc6jXu3Bo91dF/j4xnOdzOYAMRa8XIe6/QPJ92dldhU5T3ldwc3szl/60NJ1RYy8b6
+         W2OH0Au0IKBLMQDaXnMrezVN03Uq3Z2eyhztqq0MjXGjw+OvCZe3vThAfO2RzhFhKQv6
+         UviFhUvCJWNwATmK6PfZ3QIjLKBBZOy8dmIlPneoMiefT3qeaBVjYqYf0CjAhC9/bdPa
+         YV3w==
+X-Forwarded-Encrypted: i=1; AL+hErHG5vFXdaQwxe2P2e1HnodxlwXsgQTAl0+8KUugVtJMBYIm4lMa6gw1Viyx/WiSvP23ols39L9hHlZocYwf@vger.kernel.org
+X-Gm-Message-State: AB4q+uFy/cM5BQGMhHCb6ZqPJUEPYb+/UtqEk0qEs5fNiuQR4YSoOALJ
+	ub15fzUr9klZSonkevwdlNbucrY4G7TFUZJThyqE5OLZxn8OmTGTJI7H2WaUFsjirmVJe5U/CzF
+	VofHz9e1ePu8hkc2ff5ky3a0Q7yGGsvw=
+X-Gm-Gg: AZFdTZcFICv9yMWxBqopd0S6E8N4fiKY1IK31uDracUBZIPLx80KiFjcgFmnb1c2CfV
+	IJjGxFFIUeR+x3AeUcLzJCaZjeXtKHZvNz72kVkZ8Bn1eX+GUaZ9QYswTd0rApgmjB5kAHWz3w+
+	UKR7RusYO4X3dUn2NIvZ+6/q9mVLriugqnVqTluC10d5k7P1heIDW7ICyepL+vC5VC9BjwRvl5G
+	NlezoR9edesiPotjQtNqB/s2FIKnzgbesCFquHJNmUEi2R4tejCJ2A6JKQq0Qg4ggCwQm6I5kfl
+	imAa/p7Az155c7uyxpoP/gaSrO1qh8ghguda9xOgnwvYe6R0hoPRyeblankHBDQSyGWYx69xeGx
+	6UME40esBVifYmRFTfjBCkavRFPmCFp/lYFDHs8FNNE5BZo0AH497/naN
+X-Received: by 2002:a05:690e:4007:b0:67d:ba3f:a9a6 with SMTP id
+ 956f58d0204a3-680644a6098mr2764387d50.21.1797247222072; Mon, 14 Dec 2026
+ 03:20:22 -0800 (PST)
+Received: from 16659893159 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 14 Dec 2026 03:20:21 -0800
+From: Steve Meek <stevemeek82@gmail.com>
+In-Reply-To: <20261213232210.DWr8d%mhudan21@gmail.com>
+References: <20261013-rm500q-db-burst-v1-1-bb850d54e2c4@gmail.com>
+ <CAPzME4Y5KbFzJa4283VUTUHfykc1EgcUSVU4zA2G-WKfERxu3Q@mail.gmail.com> <20261213232210.DWr8d%mhudan21@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -116,101 +109,69 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] regulator: qcom-labibb: unwind failed OCP IRQ setup
-To: Yaohan Li <shunsheng1218@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>,
-        Mark Brown <broonie@kernel.org>
-Cc: Dan Carpenter <dan@pereq.eu>, Dan Carpenter <error27@gmail.com>,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261201070615.3115855-1-shunsheng1218@gmail.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261201070615.3115855-1-shunsheng1218@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0NCBTYWx0ZWRfXwycqMx4ZxU0W
- fVNq5RxLRfwPFFK5oMwjR9PhlWsZnHT5iDkJYwd4NYCRvZPUHvd4kUxoOD+CPF5Mepym1oyDhHm
- Jj6Yycodsb1P0+gK6Pv1YA1rcZ3sInqUpjmAhxNwitFbxULJHpoK3IdlDCNzdoToGAn5ZgZrwuG
- l/aDyhEKdgmTLowVgMz12sf5wWqRfPnpRViE8vrvje3ULRdknpaaCcpIn9Jj3x1Kjlsm3hmBDny
- gHGDL/pbU8WSCgsg7IeyrlIQLvDm+jCApVNK3pWzIbDTLyDBxpiYhoBRVO4oAGEK/eExEE0qxfr
- WEx56htBk6YXn+iPMwQRBtJi20jIUiQlaM7d3MaQdP56zIBoCs7Y+lK/hOLQcVQ6keGvYxGrD3K
- 7Er7L3dlnkNrRAyMHPuoZe92fbP/L6FGyC08a6XE9Drrok+z+JCWK2I1bHsmbLxj/4XXJ+cbFAN
- wvANn3HZg0RbRUKCIIw==
-X-Proofpoint-GUID: IRstU0ifwr0EJ_g1rkMioQNZyiXxwc-e
-X-Proofpoint-ORIG-GUID: IRstU0ifwr0EJ_g1rkMioQNZyiXxwc-e
-X-Authority-Analysis: v=2.4 cv=L6eI0OT8 c=1 sm=1 tr=0 ts=6b1fd0cd cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=OHltUTHLaB8TlQOubOUA:9 a=QEXdDO2ut3YA:10 a=a_PwQJl-kcHnX1M80qC6:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0NCBTYWx0ZWRfX5aC37bK+VMPy
- /x8HzmNbQB71nh8tLC1vDjsaB6hlGmKjw4Mm7YbTpNt26saowM0VxY9qpJib9INHnu7Dc6tNGJj
- GVRfc6F4EQm3AxS3/zXjCLxMU3QCx5s=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_03,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 bulkscore=0 priorityscore=1501 spamscore=0 malwarescore=0
- impostorscore=0 suspectscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140044
+Date: Mon, 14 Dec 2026 03:20:21 -0800
+X-Gm-Features: Aa3M54rmkVJ7jvyBTLpzsrQ_uCMgaiUaUjwOJ5Pa1ocwZI5kxhamJlPIWVoN2jQ
+Message-ID: <CAPzME4a23_DunNmGJbsz_-jSsWXJ2J_9u-hLNUZENZUOMtqiSA@mail.gmail.com>
+Subject: Re: [PATCH] bus: mhi: host: pci_generic: Disable doorbell burst mode
+ for Quectel RM500Q-AE
+To: Muhammad Huda Nugroho <mhudan21@gmail.com>
+Cc: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
+	Jeffrey Hugo <jeff.hugo@oss.qualcomm.com>, mhi@lists.linux.dev, 
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/1/26 8:06 AM, Yaohan Li wrote:
-> qcom_labibb_setup_ocp_irq() currently requests the over-current IRQ and
-> sets vreg->ocp_irq_done before calling qcom_labibb_ocp_hw_enable(), so a
-> hardware enable failure leaves the IRQ registered for the devres action
-> to release later.  That triggers a Smatch warning on the error path and
-> also allows a repeated call to qcom_labibb_set_ocp() (when
-> vreg->ocp_irq_done is already true) to call qcom_labibb_ocp_hw_enable()
-> again while ocp_recovery_work is managing an active OCP event.
+Hi Muhammad,
 
-[...]
+Thanks for running both of those, and for the self-recovery warning in
+particular.
 
-> +	/* IRQ polarities - LAB: trigger-low, IBB: trigger-high */
-> +	switch (vreg->type) {
-> +	case QCOM_LAB_TYPE:
-> +		irq_flags |= IRQF_TRIGGER_LOW;
-> +		break;
-> +	case QCOM_IBB_TYPE:
-> +		irq_flags |= IRQF_TRIGGER_HIGH;
-> +		break;
-> +	default:
+I think your board has a different failure from the D50's. Your captures
+are the opposite of mine: db covers wp on both hardware channels, the DL
+event ring is empty with its doorbell already at that value, and neither
+doorbell restarts it. On the D50 the last doorbell on channel 101
+covered a single buffer with db_mode cleared, and writing that doorbell
+by hand brought the downlink back immediately, every time. Your device
+has stopped on its own side. Mine had not.
 
-I guess we can drop this entire hunk (as a preciding patch) to trust
-the trigger type provided by the fw
+On the coincidence window: the D50 never self-recovers, not once during
+testing. Left alone it stayed dead until a reboot, through waits far
+longer than 40s, and a manual doorbell brought it back in under a
+second. There is no self-clearing window on this board for the write to
+have landed in. Your point stands for anyone testing a board that
+recovers on its own.
 
+The thing I am most curious about yours is what changed between October
+and now. A wedge that needed a modem reset after 30-43k packets and a
+freeze that clears itself after about 40s do not sound like the same
+bug. If the modem firmware or the kernel moved in between, the 512-entry
+ring was measured against the October failure, and what you are catching
+this week may have nothing to do with ring depth. Potentially worth
+pinning down before anyone reads the ring change as a fix for these
+captures.
 
-> +		return -EINVAL;
->  	}
->  
->  	/*
-> -	 * Enable the hardware source only once a handler exists, and turn
-> -	 * it back off if that failed, so that a later attempt can retry
-> -	 * without leaving the source enabled on its own.
-> +	 * The interrupt is owned and released by the cleanup action, so
-> +	 * its name has to outlive the interrupt: devres would release a
-> +	 * name allocated here before the action runs, while
-> +	 * vreg->desc.name is owned by the driver data.
-> +	 *
-> +	 * Request with IRQF_NO_AUTOEN so the handler cannot run before
-> +	 * the hardware source is enabled, allowing local free_irq() on
-> +	 * hardware enable failure without racing with the ISR or worker.
->  	 */
-> -	ret = qcom_labibb_ocp_hw_enable(vreg->rdev);
-> +	ret = request_threaded_irq(vreg->ocp_irq, NULL,
-> +				   qcom_labibb_ocp_isr, irq_flags,
-> +				   vreg->desc.name, vreg);
->  	if (ret)
-> -		qcom_labibb_ocp_hw_disable(vreg->rdev);
-> +		return ret;
->  
-> -	return ret;
-> +	/*
-> +	 * Best-effort hardware disable on failure: a failed regmap write
-> +	 * does not guarantee the hardware state remained unchanged.
-> +	 */
+Two differences between the boards that may matter. The D50 runs MBIM
+over the two hardware channels rather than rmnet/QMAP, and I tested with
+PCIe port PM disabled, which keeps any M3 cycle out of my picture
+entirely. Your endpoint has been through M3 and back before any probe
+runs. That mhi_pm_m0_transition() rings every event ring doorbell on
+that resume and still does not restart your downlink fits everything
+else in your captures: the device is simply not waiting on a doorbell.
 
-Please have your clanker grab the last 10'000 messages from the
-relevant mailing list and adjust its style and "sensitivities"
+Given that, I would stop looking at the host. Around 40s with nothing in
+dmesg and nothing wrong in the rings, to me, suggests something on the
+modem's own side recovering on a timer. If you can get AT access while
+it is frozen, AT+QENG="servingcell" and AT+QCAINFO across a stall would
+say whether it lines up with a reselection or an RLF recovery on the air
+interface, and the modem's own packet counters would say whether the
+device still thinks it is receiving. If it is counting downlinks that
+never reach the host, the fault occurs between the modem's data path and
+MHI rather than in either.
 
-Konrad
+I would agree on the soak. Four events per 65 GB would not settle
+anything either way. On the evidence available, I would not push burst
+mode off into modem_qcom_v1. Whatever is stalling your board is not the
+lost doorbell handshake, therefore turning burst mode off there would be
+a change with no mechanism behind it.
+
+Thanks,
+Steve
