@@ -1,59 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237539;
-	b=upO9APLIHfK7tION8GHXYBebg4nkzLL9mD77nFMvmrJu1ydzdNWq3P0s14spoPsb/45I
-	 wFd5xbu02B5DO5/73IuaSsNQUqUudc//xiPnvcjkcoDpqsTG4adE7xvAjz+wttWvH/pYA
-	 PPDZrsUG+ItZ68CC2RtW9G1rGVxdK5THSR/g5KS3I0lXxUSZZTlIsX3mtdqTduKWiQpdp
-	 K8CboGjBOr2SQZzW4F6rFQlszyn807XC1VtcBbuuQ6w5PxV3yZuUo4DSkJdp+5XDEhKxk
-	 wczpXpNVf65SfJWM/z2y5gX7U3qelb44eJhdGTfwHlHPjZ2AHuIL8Hj1Rl9UPoq+AWw==
+	t=1797238324;
+	b=dGz8xLUMdur/by9a5XQgx6Q2vOKoI3FPV6+nemiSbp0E2lGKXIpcT/SsSiSUFoheQK53
+	 JHRiHLNwgfvug4cnHNlcGg6yAH2/5mkdhJbSHI16qhgXh7+lyeHNZAHApRmh8P0PaUCTB
+	 KNJ7k+KfiJ0tPBMOQyvYtyFQ1bn2VqHZsnpg+JhMg82X4riPxu8M/BmVoa5nsm7nzhHYY
+	 bTsRRfd8z0MNdfbZeNW5wrykcZJzGls3EotXweHdo14WEBXH7nTkTB74kC0kPuFEdhCdp
+	 WUbFR0CxfZFmGCYZraEBsKlF3w7PfFp+OSg75iHkU3eRm/XvsFOLS0sKaGXAJO1e8Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237539;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=QZuW4SquKtUlgctjHRg5zmZhifgortYo7SN6nbYlfCY=;
-	b=khHAMU5IhBSOEo9FISGfsd8qYcCDXqsWY2ST7ms0SIBtRe+pDiLYzfAZLJ7zOJTXJbv+
-	 tv/HEcxkEgGFAcwj3V7kPlSXO1qLgBBrhFWTj7iCC3H1XSYnyVNbsLEFnqSUIScaR9gXM
-	 x/IUOLdNBY+rJAtSvxA7UpnIHpOmjBsoVmA+v9piOssUROPFeoznOqWm06tLW4JdXYh4X
-	 uB+uv0e4QOKHIohzyP3xC4NVZefEIWxYpgQlaVez2hpGy8WDtIkqk9p5BYz6a+UiJf3ci
-	 N2jwuixn8oqb0gTS5TisGJfLgGT+Owuta2wIRDKLAsPOlQnPynL0QYMrwOE60xSndaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238324;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=koXDUj4Gi9n1JVqimfVLWuSm37rZK9qIWih0wSQyf4Q=;
+	b=Zitwm32YdWbAPntBYd6KgP19WQP5QbqCdRyAxFOcC+rpv1vejwGXUCgViPkqaCuRAfi2
+	 kxi7FTgPrfuj1YX4rwhFbfGU211jJGtxSKwTd/Hhog0sTe15GGl4DgeN+SQ7Lz70xo0LT
+	 Vej0kfufaVNOr087qHj7HGC6hwuCcmiMdAGOsYtnyVGr/tJqv5KHmQNp9WBy2drEwLww2
+	 a37rTjv1fm9076Eeh+mVooznKxjzqViX7K0Npr9SlIVT8W3LyevbW5jwscY/+Jsslbh5p
+	 Y0cVQrVMyociCxybf7OuqOlAaUv+vYaTPVAbuh/m5rYRLldggbbA2OenEO5DVS4LSMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O3Glv/4x";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ARD231w5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2AE29606A31D;
-	Mon, 14 Dec 2026 08:38:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F5E7606A33C;
+	Mon, 14 Dec 2026 08:52:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O3Glv/4x
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D30F51F00936;
-	Mon, 14 Dec 2026 08:38:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ARD231w5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D84841F01567;
+	Mon, 14 Dec 2026 08:51:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797237538;
-	bh=QZuW4SquKtUlgctjHRg5zmZhifgortYo7SN6nbYlfCY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=O3Glv/4x1gkr+sEIYCCE0S7A6nkvXU2gLTeonNe35hfQ7jA3sk67vnouDwe9XBXl/
-	 AMvm67d9k27OIPa5NoGt5ZJo7PmWzWzHXsQ7ah+i1m+vaDrtHuQyE7iRff7uUeV5L3
-	 it1bAzVwI6mVCZr736n/D9AH+O/3b9jeeD14xw2QJ9yLCmJI9baEcl0VFwqt7RXnmV
-	 sDL9kWQq19OPWKcZvUpdK4dUt3rtmyoAhfXpL/k8QrjZtwLipj58SBkTNlfCrejyK8
-	 vZ2/eXAlMmRI85M+Fpxk61xlHpf6xXkFTrtkpEKDqYXAjT10GbM9bgbWhMJGuH+2n1
-	 Ga3W4yEJ3CPTw==
-Date: Mon, 14 Dec 2026 09:38:55 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>, 
-	"David S. Miller" <davem@davemloft.net>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
-	linux-crypto@vger.kernel.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Wenjia Zhang <wenjia.zhang@oss.qualcomm.com>
-Subject: Re: [PATCH v4 2/2] arm64: dts: qcom: shikra: Correct QCE node
- configuration
-Message-ID: <anul3zi3wpwmwiq7cevez4ws5avgi4axsshijioadtslyg4ywy@5suxuhvgk7ka>
-References: <20261120-shikra_qce_fix-v4-0-5249e31394ce@oss.qualcomm.com>
- <20261120-shikra_qce_fix-v4-2-5249e31394ce@oss.qualcomm.com>
+	s=k20260515; t=1797238324;
+	bh=koXDUj4Gi9n1JVqimfVLWuSm37rZK9qIWih0wSQyf4Q=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ARD231w5VSu1/eYefZ68awWR5Sf45DWIxKLlbusPW59VJ5ztKfjEtmR3gLfQH2ITw
+	 75Pyr1NAjonzpG/PatAXJ4xrDqGboRyMHmvxj67U8KVwYbhi6zDzpQUHRutyzPZOIG
+	 s5JaHew77hnYlOwubQNMLlGpu1UanOSTFXHahGIYtxPZxKhAoQW5yS76h+kbEGSuKv
+	 z4RM0yM4qUL8ARCw+LSKJOr5ePbFAxFcjyPHaJqq5zuYbJDU+mFr937saibBCZDjtG
+	 aZpmh/tQTF03nmnEubHZbcYXKyC+BIzhuREdoSHNleMJ1uxt0ESAr3yhGrOktVo/Hr
+	 nQIUAGMLKsgBw==
+Message-ID: <c115e689-f39a-4a7c-951a-37a8906b2726@kernel.org>
+Date: Mon, 14 Dec 2026 09:51:55 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -63,21 +51,96 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261120-shikra_qce_fix-v4-2-5249e31394ce@oss.qualcomm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 0/2] drm/msm/dsi: reparent the DISPCC link clocks at
+ runtime
+To: Yong Zhang <zy349931@163.com>, robin.clark@oss.qualcomm.com,
+ lumag@kernel.org, andersson@kernel.org, konradybcio@kernel.org
+Cc: dmitry.baryshkov@oss.qualcomm.com, abhinav.kumar@linux.dev,
+ jesszhan0024@gmail.com, sean@poorly.run, marijn.suijten@somainline.org,
+ airlied@gmail.com, simona@ffwll.ch, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261213232043.9933-1-zy349931@163.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261213232043.9933-1-zy349931@163.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Nov 20, 2026 at 04:59:53PM +0530, Kuldeep Singh wrote:
-> Shikra QCE requires an explicit core clock, which is missing from the
-> current configuration. Adjust fallback compatible to "qcom,ipq4019-qce"
-> and specify core clock to match updated binding description.
+On 14/12/2026 00:20, Yong Zhang wrote:
+> This series makes the DISPCC byte and pixel RCGs reparent to the DSI PHY
+> PLLs at runtime instead of through assigned-clock-parents, which are
+> applied at probe time while the PLLs are not running.
 > 
-> Cryptobam is controlled remotely and its clocks are therefore managed by
-> remote crypto subsystem.
+> Patch 1 moves the reparenting into the DSI driver, after the PHY has been
+> enabled.  The link clocks are not enabled yet at that point, so the
+> driver prepares the PLLs around the mux update and the rate changes and
+> drops the reference afterwards; the link clock enable takes its own
+> reference.  Patch 2 drops assigned-clock-parents from the DTS and passes
+> the PLL and RCG clocks to the DSI hosts; a bonded slave takes the master
+> PHY PLL clocks.
 > 
-> Fixes: 099cd05d200b ("arm64: dts: qcom: shikra: Add ICE, TRNG and QCE nodes")
-> Tested-by: Wenjia Zhang <wenjia.zhang@oss.qualcomm.com> #on shikra device
-> Signed-off-by: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
-> ---
+> The clocks are fetched optionally, so platforms that still assign the
+> parents in DT are not affected.  The new DT requires a kernel with the
+> runtime reparenting; the DTB and the kernel are shipped together.
+> 
+> The dsi-controller binding update that allows the additional clocks was
+> posted separately.
+> 
+> Tested on the Xiaomi Pad 6S Pro (sm8550): the display and its clock tree
+> work, and no RCG update or PLL lock failure is logged.
+> 
+> Yong Zhang (2):
+>   drm/msm/dsi: reparent the DISPCC link clocks at runtime
+>   arm64: dts: qcom: reparent the DSI link clocks at runtime
 
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+NAK to all patches from you till you slow down and read the docs or
+tutorials how to submit patches upstream.
+
+Best regards,
+Krzysztof
