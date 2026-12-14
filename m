@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259162;
-	b=x6yaHJ/CGHubRXROAuQKXXCVXGebJE+ac4Km1kIvygqzBSTC50KUm7lY2oAKrE1ZRsdy
-	 gJ2qMLaeauyeYAWVJeg2wOTXhcoqxhmZZAHd3imU05vKA/vxttVFSlc12zNuZv1UGP4mf
-	 jl8ID7rXu2R+Qp4n6mhqdiafQuNOPWfS0sdrxK1cE+y9EzRSl2Rjnmre83yvFw1TjmNIT
-	 LjGSbCaoVxHPKtzyP99SS5CfJ8sOOKKlteFE6/KT07hs0sz935jS7VjR30CDxDCNNwuJl
-	 oBPa31aH5LZdpJ85yLphxTe2fs5CYJJ7RoyY1P+ICnWOYjCWhH4XXToH3aja0ovWg1w==
+	t=1797259166;
+	b=0jjpULwZidPZC0ngfAgYhwHIFDL6ybhYu8MiRbGJMCS+ykFpQJq40OnGr5DDTmF2nB8c
+	 hWDeA7UhjnDXjmbiEPxolvlSmy3bC8e3KwmXYEox6MUl8A19miAQiAqOshnYIhWSfgT70
+	 mQH4P9X1Exaq7HOQbMI+UouO/dcNFTSbvIMrZ5Y1Bq84rulw+q6yP4ZC8jsVIuhUVrOHU
+	 2YoifngIJNIbehs2LLR85YQ7V63TdpBjX/9WU5XxqAFGOW2/EoUo9tgqQycA9j9N5tZp5
+	 MWVT62cjW76hKOZiiLvt/x5UKYMqSkP3D7LzIv4XAfmnTvTBnjDrjrWIecUXxgK/f1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259162;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oBH5K+BuN8DV9tx9LZuVfe6s7Ozfr2i1eOFB2bfVEak=;
-	b=IhwVxCgkgNgN1cJ0PckxsrzRmzn7d0Xcx9NMXVqyyK/J/uusoMDs7a/kcEH9ZJcodD+a
-	 RVcdRmus3p3j8KIg7+6KIz6ArShWVIKLtVZbf9a8crriFqZfXpons+ouMCpjIlplolnnI
-	 tdQogrb+QmlWazJuA27psdvQM32o0h6qo7CnTllZulrt/ODGMZGTkf4IvnBUUokRGt8q/
-	 75+oAlU2glemvXL4/pVGKWT/MGxv3KfPeHYj6WechOaFCYcbIODtEqID8/a1BUs1nQs/I
-	 UmSUgsIsYYDB7oyiH0tz1kpjdsRkm+OEV7UwC/G1kavHWfDj2iNcEWlFLZhwG4ECbIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259166;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Vkzb8aZvk82gpPtG5qLUowWJHz1sVTrXWHqKR7Thogc=;
+	b=Si5jFvUX9NClbhU39seuY19fri4jFWf+VObdtkUkzXiMFYaeA05UbNB+rlzUG8IWRqoA
+	 ZBviW2Sh8LNTnfjWxEKRpyMw3vU1BddwnpK2pxWVrsrgT0j6IiQTC1yu19hh/ZjOYZeBx
+	 8ozehLRev9vylVD14v3LWuUiRpqVQKGMgqXCjpDceZ/Iew1FXxF7kP+LD8oFmSB00Wk+6
+	 jdLoXlJG7xErVubbBqyrUjcTQwHL461sygg4hQfd4H6/0pcIbywf8OM6MFXHt464hcFlv
+	 HYXROWUPBiVLRcRyWgh+lxzq4llbs6qLKcuNCIeqli8MFvtpXR5HVBlS6iKzMh0/lwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zb4RLQvo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hzMnocRy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9503606BB70;
-	Mon, 14 Dec 2026 14:39:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 90151606A6AC;
+	Mon, 14 Dec 2026 14:39:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zb4RLQvo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E43B1F01566;
-	Mon, 14 Dec 2026 14:39:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hzMnocRy
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5C02A1F00936;
+	Mon, 14 Dec 2026 14:39:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797259162;
-	bh=oBH5K+BuN8DV9tx9LZuVfe6s7Ozfr2i1eOFB2bfVEak=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Zb4RLQvoMYxFCaWHlMLNDZhZcK8uWNM16hsbjGYmjnUoRI8rWuZSGZHfZ3t6SbXnY
-	 WujcmeJXaWvcql4ccSHwoaEQdGXf1yD8NR4OkHV8IuIE3Gg8JCF0SWCfdeWAEUJopl
-	 6TQoNhJ/RwHFd5MtwOdJ4a/9TkkfN6zWtEmTvetuVw9um27nnmH0YkR+XhHjw8lxlw
-	 BkEhVuqEwacQQ1+nHiF+7Nw7M6hxwgKaFzS8PEbGvzsbl0geA+wGpeOUG3TH1asOt/
-	 sdwysC5AwwcA/CGc0WE9J+qUODFUTHMbj87n/sxwaQCZLU3KxVkQnLJIWEBjSgNacE
-	 SzoGb3eiOWp8w==
-Subject:
- Re: [PATCH net-next v6] selftests: net: add tests for the QRTR socket family
-From: netdev-bot+sashiko@kernel.org
-To: muralikrishna2444b@gmail.com
-Cc: mani@kernel.org, shuah@kernel.org, hangbin.liu@linux.dev,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, netdev@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Mon, 14 Dec 2026 14:39:21 +0000
-Message-ID: <179725916162.3136.2291633406072185535@kernel.org>
-In-Reply-To: <20261210114029.32352-1-muralikrishna2444b@gmail.com>
-References: <20261210114029.32352-1-muralikrishna2444b@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797259166;
+	bh=Vkzb8aZvk82gpPtG5qLUowWJHz1sVTrXWHqKR7Thogc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hzMnocRyeuJrvm+O5pGS9jBhdMH6XX+5OHNT7ROxsFbFHQOQL/zHbv53GcfsZwZiA
+	 b+IIole32uwXKe3bqkAXsnlhxVZQtN7rr41XUVCsqU0fsR1Z6fYr4Y4h02cJV3554H
+	 0tJN9KhLlDnS+tRyZNYeNkOU1B+T2/lYVc/2Z5TKqkRLGfItfTpJKddJ7W+R2L032s
+	 Cdn0f2bGudXjE2/VE/2Cdy9ceMWYjKbAFnJ0iOxd/l6TKDDE+CSbG2YQ5BqhMAM47I
+	 omztwM5VsFKemtopo1mP2jpRxzuwSedkvVKtuGgQlrwtP4ki6pZIejmGsBfPamW/0h
+	 NFaNYtdZ/aVkQ==
+Date: Mon, 14 Dec 2026 15:39:22 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Conor Dooley <conor@kernel.org>
+Cc: Conor Dooley <conor.dooley@microchip.com>, 
+	Krzysztof Kozlowski <krzk@kernel.org>, Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: cache: qcom,llcc: document the LLCC on
+ Seca
+Message-ID: <a52egift2zuaupzqrqcq4vi2cujbtxjn2wojcvdw4caccsw742@bn7veu7ugamy>
+References: <20261130-seca-llcc-v1-0-c44750b05f34@oss.qualcomm.com>
+ <20261130-seca-llcc-v1-1-c44750b05f34@oss.qualcomm.com>
+ <179630630797.127483.15554865989425074560.b4-reply@b4>
+ <20261203-famished-tacking-2be5db6a412c@wendy>
+ <ryrn4oiarck6uqnbp3kmft56apkekfe4ik5ybokmh5cpozojqx@7iotxgl2izxs>
+ <20261214-rethink-backpedal-79f090cbb22f@spud>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -65,94 +66,46 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214-rethink-backpedal-79f090cbb22f@spud>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Mon, Dec 14, 2026 at 02:32:36PM +0000, Conor Dooley wrote:
+> On Mon, Dec 14, 2026 at 10:53:03AM +0100, Bartosz Golaszewski wrote:
+> > On Thu, Dec 03, 2026 at 02:12:51PM +0000, Conor Dooley wrote:
+> > > On Thu, Dec 03, 2026 at 02:58:27PM +0100, Krzysztof Kozlowski wrote:
+> > > > On 2026-11-30 16:25 +0100, Bartosz Golaszewski wrote:
+> > > > > The LLCC on Qualcomm Seca has eight banks and the broadcast OR and AND
+> > > > > regions, the register layout already described for X1E80100. Add the
+> > > > > compatible to that list.
+> > > > > 
+> > > > > Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> > > > > ---
+> > > > >  Documentation/devicetree/bindings/cache/qcom,llcc.yaml | 2 ++
+> > > > >  1 file changed, 2 insertions(+)
+> > > > > 
+> > > > 
+> > > > Please organize your patches per patchsets targetting the same
+> > > > subsystem. This is qcom-soc, so should not be sent separately from other
+> > > > qcom-soc patches.
+> > > 
+> > > As far as I can tell, it may as well be qcom-soc. Since the cache subdir
+> > > was made, I reached out about the qcom llcc stuff but was ignored.
+> > > I decided that I didn't care since the driver was in soc and going to
+> > > stay in soc because it didn't match the role of the drivers in the cache
+> > > subdir, and this stuff going with the user was more straightforward than
+> > > splitting it.
+> > > 
+> > 
+> > Hi!
+> > 
+> > Sorry but I'm not exactly sure what I should do about this series.
+> > Bjorn: do you mind this kind of split or will you take it with an Ack
+> > from DT maintainers?
+> 
+> In case it wasn't clear, I have no problem with it going through
+> qcom-soc with the driver.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Would you mind leaving an Ack then? :)
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] Running the new qrtr_endpoint selftest on a board with an IPA
-  modem resets IPA's record of the modem's QMI state, and the patch puts…
-
---
-
-selftests: net: add tests for the QRTR socket family
-
-This adds tools/testing/selftests/net/qrtr with two programs. qrtr_sock
-covers the AF_QIPCRTR socket contract. qrtr_endpoint writes crafted frames
-to /dev/qrtr-tun to exercise frame validation in qrtr_endpoint_post(). A
-qrtr.sh wrapper loads the modules and runs both programs, and net/qrtr is
-added to the default kselftest TARGETS.
-
-Link: https://lore.kernel.org/r/20261209095540.13069-1-muralikrishna2444b@gmail.com [1]
-
-> diff --git a/tools/testing/selftests/Makefile b/tools/testing/selftests/Makefile
-> index c55d7792b27c4..3d0916b60f450 100644
-> --- a/tools/testing/selftests/Makefile
-> +++ b/tools/testing/selftests/Makefile
-> @@ -97,6 +97,7 @@ TARGETS += net/openvswitch
->  TARGETS += net/ovpn
->  TARGETS += net/packetdrill
->  TARGETS += net/ppp
-> +TARGETS += net/qrtr
-
-[Severity: Medium]
-With net/qrtr in the default TARGETS, a plain kselftest run also runs
-qrtr_endpoint. On a board with an IPA modem, could that reset IPA's modem
-QMI state while the modem is still running?
-
-Five tests get a frame accepted: valid_hello, legacy_control_port,
-valid_v2_hello, data_to_normal_port and resume_tx_to_normal_port. For each
-of them, qrtr_endpoint_post() calls qrtr_node_assign() for node 0xfff0.
-
-FIXTURE_TEARDOWN(tun) then closes /dev/qrtr-tun, and the BYE goes out like
-this:
-
-qrtr_endpoint_unregister()
-  qrtr_local_enqueue(NULL, skb, QRTR_TYPE_BYE, &src, &dst)
-    (src.sq_node = 0xfff0, delivered to the name server)
-ctrl_cmd_bye() in net/qrtr/ns.c
-  forwards a BYE with client.node = 0xfff0 to every local server
-qmi_recv_bye()
-  ops->bye() -> ipa_server_bye()
-
-ipa_server_bye() in drivers/net/ipa/ipa_qmi.c never checks node:
-
-static void ipa_server_bye(struct qmi_handle *qmi, unsigned int node)
-{
-	...
-	memset(&ipa_qmi->modem_sq, 0, sizeof(ipa_qmi->modem_sq));
-	...
-	ipa_qmi->modem_ready = false;
-	ipa_qmi->indication_requested = false;
-	ipa_qmi->indication_sent = false;
-}
-
-The modem does not repeat the handshake by itself, so this state stays
-wrong until the modem really restarts.
-
-If the run overlaps the boot handshake, after INIT_DRIVER succeeded but
-before DRIVER_INIT_COMPLETE, clearing modem_ready makes ipa_qmi_ready()
-return early. Wouldn't ipa_modem_start() then never be called?
-
-The commit message describes this case: "A fix for ipa_qmi.c has been
-posted [1]. Until it is applied, running qrtr_endpoint on such a board
-resets that state." That fix is not in this tree, and this patch does not
-depend on it. There is no series ordering and no opt-in. There is also no
-skip guard, such as skipping when a real remote QRTR node or an IPA QMI
-service is present.
-
-Could this patch be ordered after the ipa_qmi.c fix? If not, could
-qrtr_endpoint stay out of default runs until the fix is merged?
-
-For comparison, qmi_bye_cb() in sound/usb/qcom/qc_audio_offload.c is the
-only other in-tree .bye handler, and it does check the node.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210114029.32352-1-muralikrishna2444b%40gmail.com
+Bart
