@@ -1,98 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797231308;
-	b=l4RVYep04bat4RuVCQtP8LU4KlA1qNdh80Hpoh3+mPtBZcfbfGiV6jqYgldnbSppG9iP
-	 W4ZkDpYfsQPcQbGPyQrQoHwWH41mA8WyUWEIMbi/q5FbbBbQEXWXV7H8B1vr2cnVnL1TR
-	 K5HrxdyM68A/bq68LuKyXG4pnMPDMjRK38kjB75pmp4jHMmtcVRwOGlM7g17dRq/RwVIe
-	 Mj7NrXDikFctqbAN4dvmkOsUT1FNyDNZc6mnFJgRvYAXG59od1x2L1c3ppMprjT+8tnc1
-	 +1EmzNp/9oqi7ZWxuwNc2YOJ16tnwbZhIRfy8Tt3AtHbTzOWBNITMzzlnuHZnP/jzJw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797231308;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=1GB3pKFpOH97crxjyuufNDjOrc4/mWxNLjiPqxfUT1A=;
-	b=cHb1Q1uZMo104iBxvzEYForpCsE+lSTYLhwEl0DMPiu+mDgY40OvKYWC31LFjjASC1vf
-	 kzToF1bNGw3Ts4xe8i+Mx0pBDhwgBFa9xvE/FJYZBsk4E8zUuHAwdeMmjLV1XTREtZmjc
-	 9fwZrKIwz4T3q3Z1un5QeKPu1COdgPAFwfI2xohrK5m1B1BlYB79s+guGtnAZ28qg9ldk
-	 019UwIL0WZ3TnbT6a2QL3Mgqw8e0IlSCLS/f+vkN7hphCu6XDGhCNYhWU8gWwTqq2lP0/
-	 /3fSBFU+2U8/1qJdUE9YRhH93XmmIqFOkwAjrwXNRug0zHuUNbWTsZXTYNrnO9nIWhg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KDK8ulZx;
-	arc=none smtp.remote-ip=209.85.215.178
-Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797232089;
+	b=aPazG1O4lk/gQ8uLACS7r813Ml+Dj9ySn8lAMG7YoEoRxmw6HFuc8pd5bKtYpEqKhFX2
+	 qbj5kJUL+9kI9asIF86H5djRcWzdBnFC/YwgcykVDFsprrRQmrDvBejN0/siFHb0ZHurM
+	 4eyBHoM4L2kTVDB+iiLHqLePKgpn8V3cAAxl+DX8DULP/9uFZXziZkKUndOF8gLF0hW8/
+	 cLcch0G5aVBzO4+I/OUit7amo8i5Tt7YLJ+M4V00Cnynk1FtlVMLpOcDKX/pGRmjrs/p5
+	 dGjxRej0vM3+bPUIVd3n7VeJpkao8X5Anbvc5cc+5uyjJqHTFJGQ8qf7C9wj51e95Uw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797232089;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=VjOJtDKeXRM3Ik/MLG0MKrM/hA5zvxE/206jDp1j44c=;
+	b=QlUyWlSeo7DsSrkHnFrrthAyedT0eap6T5DPZKBU+ZKzzGT/5MXEHJNPCJ/0WWsMwluM
+	 e6NWK+9R5XK1zK4hZeVt1aYhdSL2kXS1TZ7DVeO8NB+ziaw7Y4lLRnBXRjMQqsrMWCX5L
+	 vNJlhZJ3dgsA+lIFjOF8y3iRpEaoRw9vPAZGDJsggpH2/EsWayzrZLL3eUIyWbrE8ROKa
+	 1k0+fFsIM9j4dh5+K9U3c9oWFe3R4FZ6Ja8TJy/LkYd9Pv7+KfM+jtJhtlWhdaFhmyter
+	 Ar5VZkE/sJMrPqTPIkpnPDfiEFrp1Rzp9LQbFA4VMmqi16WBZWe+A0tFu9sIchW4Pag==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=fsbGzuG5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+Received: from sender-of-o53.zoho.in (sender-of-o53.zoho.in [103.117.158.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0351F606A32C
-	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 06:55:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0351F606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BBC6606A327;
+	Mon, 14 Dec 2026 07:08:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BBC6606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KDK8ulZx
-Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce15b24ec2fso1264769a12.3
-        for <linux-arm-msm@vger.kernel.org>; Sun, 13 Dec 2026 22:55:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797231307; x=1797836107; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1GB3pKFpOH97crxjyuufNDjOrc4/mWxNLjiPqxfUT1A=;
-        b=KDK8ulZx4kmMH2nIKf+drttDMWW18pFmL+uujjKp4EAoxaBb4H0N1mPx4omM9aWxiy
-         xSGgYhY0CSRFX0+ejrmu0VZNXXCAKtPCiXYOXJPQxAazR6gkULhtGb8ZReBzo3+xllYl
-         g2896wQXXzcTw7hVtq1d+B0xjOJnysdmUBU2FXOKf+LPp+YGyN5LnoMAlPYHdclFw503
-         oiWHIoWwM+V9cbJA0JO15xSJa75mEB5K4qirG1SPZ77Nw/KSiHrQoSAzC94Legig1xbL
-         si8XaVwHL5I40Oc4ZWbcokwEUbkoOMTDYarpJJvE152cgn/nDku9yDSeWJd0x89ErvfM
-         p7QA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797231307; x=1797836107;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=1GB3pKFpOH97crxjyuufNDjOrc4/mWxNLjiPqxfUT1A=;
-        b=JYb7PvupPlyhSOVMCLNSDAg6wMetkIkef2R1lHiogn8LHgke6gTNPKlcQo+gWUFIDy
-         BV+kUEa+I30pb3G6FPo5OxcmSzGtUNWKZxF4k7Ostx0kSwex6+gu28cohyV2FaE/lZBr
-         +0fp6IiwSsC9bTP0M+UUNn2PD5TfJSa+0pT+BXnQf81fVSLSotvofU4Y60qZMt8tSzsG
-         RsMS3tUyHiwK/7NbkYrlomdT7YRggb2W3mu/igI/0siel759H4y5VsvOBVx7QSKy9Sl4
-         E9JCjLmG0Fz2X340irC4DwpXFohbEeQRleG00Gv1QgtQYfEJuljRtnPErd5eS+pGq8F1
-         TZig==
-X-Forwarded-Encrypted: i=1; AL+hErE41ZSwNP2xSJpxxYANUyfrv07c+FZc8B1ZfRIWXwDJnAUvYnzeyUsDcH0TGJJWRFHO6vfnapG4xwkbHoRM@vger.kernel.org
-X-Gm-Message-State: AB4q+uGYh8XWo2dMV+TidV/kxWaSRbQXz7gTzgWwqNNBiJI/KCcqHqJD
-	paK6fru85nz9Spr54neZvGvajmvTbAxbaCEL0m2vgOCxAgt7/rU2ZjevqgJCBgb+MQk=
-X-Gm-Gg: AZFdTZeV1hVTJ+4b5mS2Grdgl66A9Nnj7QPzShaDnCutG8bnxbbU4Do2zahoUTeUiyG
-	zxTHi5HfaxwSJufeDGBDy13ykO6QZ8kvswRIM5mOOJ/isrz/uauY3en2xtYNt6XZqCWLesX1JAF
-	7svpt5MYVYV/F1uMoqtBVw2ug8422o6+lcJGhv0+IcIv2GW7o7p9HjLTMJHrSTTr/xYUevLIs6W
-	kaA36dsshnPBq3Z1bnPY0oYvSxtwCwxyUrLSIe+f+MZ8i6m5YJ7cWX26kMM3fvTUASeULp4qGEQ
-	AP6RqCRgTAlNa+rauUubS2M6B7AIXPGYISvtlONxkSc1yOx3pALDt8tkd7hC16DE9+ybtojZNPU
-	qMgSlure6e8dEG1EdkPKLhIsX2Cp7wphPSLFSSX4CaH521G/G77Lk8Ha9vktfTODp5COFtqLyiu
-	PB8z5+ovTSHSoseOavK9ESbBUqav4FSuCRMqsVqom/cxZBuLAZAqU6TTT9pG4PxXkS78q7iBB9F
-	GG7dt8GXPVrFlDFnDo9oVuePCb93dmN3Xr8CbMbZmZT8B4UuEyndmQ7py0kco/G+hpeb9t9HlYH
-	IUCJEHfLtXdHD9VeyFyKfyUSi6PLOcY=
-X-Received: by 2002:a17:90b:2550:b0:3b8:b7c8:a867 with SMTP id 98e67ed59e1d1-3b8ea025870mr4009665a91.35.1797231307178;
-        Sun, 13 Dec 2026 22:55:07 -0800 (PST)
-Received: from localhost ([122.172.83.31])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf4d577csm15371329a91.9.2026.12.13.22.55.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 22:55:06 -0800 (PST)
-Date: Mon, 14 Dec 2026 12:25:03 +0530
-From: Viresh Kumar <viresh.kumar@linaro.org>
-To: =?iso-8859-1?Q?Ram=F3n_Jes=FAs?= Miranda <ramonjesusmiranda@gmail.com>,
-	Ulf Hansson <ulfh@kernel.org>
-Cc: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	linux-pm@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] OPP: Don't let opp-level override the required OPP of
- the same domain
-Message-ID: <ax-Sx1f9yqGH-Tjh@vireshk-B250M-D3H>
-References: <20261210223715.3899989-1-ramonjesusmiranda@gmail.com>
+	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=fsbGzuG5
+ARC-Seal: i=1; a=rsa-sha256; t=1797232064; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=Y5cstI/1uhANoa5fAfw5FGHhvVtAratHHyh9+CcFHzGljpNAeHjzkrv9/HRB/P936PdAWVQ9EEk4yOCD/sW5XQXwfb66Abg4fGlDnlG8WqCQjmEKir85qyrBz+v+ZpRuuMzfSiuIN1b+daHR5Q3rgOhOdLa0lV0NMyAf2x33vic=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797232064; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=VjOJtDKeXRM3Ik/MLG0MKrM/hA5zvxE/206jDp1j44c=; 
+	b=YLT0dh5el7YWdyzRds9AgYvQW6ZW4VoyhvqUsb1JKKtH5IuMBM+PoG3+M/ZV9GlmT4x0PA9mZUNIVpG+cGs9YZRhYwDW9tR4N0wXM+inOh6yA3hMUVtf/Pn0C9XtXZpI9/GOozBxE66tuVZgCjxMfhY25SY0yL+5TwZ7bD/rRXc=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=fsbGzuG5ysbOlhiCZHu4VtYZ+dkOv8jipp8u23D+ktWWXzpslyTuzdpRDFLqK3F7QMDNMDGFWc6OzinKULIRlkBAKHtEEai7ZdPQA3THN9gx38OswlGPaanl2jx9bOTiPcJpg6HUWTYZrKDK+lcNaH00JVDCeiEhe/Sgwzus/VY=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=VjOJtDKeXRM3Ik/MLG0MKrM/hA5zvxE/206jDp1j44c=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 179723206143128.65129411663895;
+	Mon, 14 Dec 2026 12:37:41 +0530 (IST)
+From: Aditya Choudhury <mail@inferno0230.in>
+Date: Mon, 14 Dec 2026 07:06:20 +0000
+Subject: [PATCH 1/2] dt-bindings: pinctrl: document the Camano Top Level
+ Mode Multiplexer
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -102,59 +60,165 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261210223715.3899989-1-ramonjesusmiranda@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-camano-pinctrl-v1-1-f73c206b7553@inferno0230.in>
+References: <20261214-camano-pinctrl-v1-0-f73c206b7553@inferno0230.in>
+In-Reply-To: <20261214-camano-pinctrl-v1-0-f73c206b7553@inferno0230.in>
+To: Bartosz Golaszewski <brgl@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, Linus Walleij <linusw@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Aditya Choudhury <mail@inferno0230.in>
+X-Mailer: b4 0.15.2
+X-ZohoMailClient: External
 
-On 10-12-26, 22:37, Ramón Jesús Miranda wrote:
-> From: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
-> 
-> Since commit e130ca9d4873 ("pmdomain: core: Set the required dev for a
-> required OPP during genpd attach"), a device with a single PM domain and
-> required-opps in its OPP table is its own required device. _set_opp() then
-> programs that PM domain twice: _set_required_opps() sets the level of the
-> required OPP and _set_opp_level() sets the opp-level of the device's own
-> OPP. Whichever runs last wins: the opp-level when scaling up, the required
-> OPP when scaling down.
-> 
-> Before that series, _link_required_opps() handled this case itself: with a
-> single genpd as required OPP it copied the required OPP's level into
-> opp->level and warned if the DT also had an opp-level, since both would
-> end up in dev_pm_domain_set_performance_state() for the same device. That
-> code went away in commit 0880d087c98a ("OPP: Drop redundant code in
-> _link_required_opps()"), and nothing replaced the "required OPP wins"
-> rule.
-> 
-> That became visible when the Qualcomm PCIe OPP tables got an opp-level that
-> holds the link generation (1-4), which pcie-qcom only uses as a lookup key
-> (sm8450, sm8550, sm8650 and x1e80100, plus the hamoa pcie4/5/6a tables in
-> linux-next). After link training the GDSC of the controller is left at
-> performance state 1-4 instead of the RPMh corner from required-opps, so
-> the controller has no effective vote on CX.
-> 
-> Seen on X1E80100 (Microsoft Surface Pro 11): pm_genpd_summary showed 4 for
-> gcc_pcie_6a_gdsc (NVMe, 16 GT/s x4) and 3 for gcc_pcie_4_gdsc (Wi-Fi,
-> 8 GT/s x2). CX only stayed at its corner because of other voters: with the
-> two USB controllers runtime suspended it dropped from NOM to SVS with the
-> NVMe link still at 16 GT/s. With this change the GDSCs report the levels of
-> their required OPPs (256 and 128; the DT of that kernel asks for NOM at
-> 16 GT/s on pcie6a) and CX stays at NOM with USB suspended.
-> 
-> Skip _set_opp_level() when the device is one of its own required devices,
-> as the required OPP already sets the performance state of that domain.
-> This restores the old behaviour without touching the DTs. Devices that
-> use opp-level without required-opps are not affected.
-> 
-> The problem was found, and this patch and changelog were written, with an
-> AI coding assistant (Claude, Anthropic) while debugging the CX corner on
-> that machine; the measurements above come from the device.
-> 
-> Fixes: e130ca9d4873 ("pmdomain: core: Set the required dev for a required OPP during genpd attach")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
+Document the Top Level Mode Multiplexer on the Camano Platform.
 
-Lets see if Ulf has some comments on this.
+Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+---
+ .../bindings/pinctrl/qcom,camano-tlmm.yaml         | 130 +++++++++++++++++++++
+ 1 file changed, 130 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/pinctrl/qcom,camano-tlmm.yaml b/Documentation/devicetree/bindings/pinctrl/qcom,camano-tlmm.yaml
+new file mode 100644
+index 000000000000..5bf2a0c655a0
+--- /dev/null
++++ b/Documentation/devicetree/bindings/pinctrl/qcom,camano-tlmm.yaml
+@@ -0,0 +1,130 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/pinctrl/qcom,camano-tlmm.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Qualcomm Technologies, Inc. Camano TLMM block
++
++maintainers:
++  - Aditya Choudhury <mail@inferno0230.in>
++
++description:
++  Top Level Mode Multiplexer pin controller in Qualcomm Camano SoC.
++
++allOf:
++  - $ref: /schemas/pinctrl/qcom,tlmm-common.yaml#
++
++properties:
++  compatible:
++    const: qcom,camano-tlmm
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  gpio-reserved-ranges:
++    minItems: 1
++    maxItems: 84
++
++  gpio-line-names:
++    maxItems: 167
++
++patternProperties:
++  "-state$":
++    oneOf:
++      - $ref: "#/$defs/qcom-camano-tlmm-state"
++      - patternProperties:
++          "-pins$":
++            $ref: "#/$defs/qcom-camano-tlmm-state"
++        additionalProperties: false
++
++$defs:
++  qcom-camano-tlmm-state:
++    type: object
++    description:
++      Pinctrl node's client devices use subnodes for desired pin configuration.
++      Client device subnodes use below standard properties.
++    $ref: qcom,tlmm-common.yaml#/$defs/qcom-tlmm-state
++    unevaluatedProperties: false
++
++    properties:
++      pins:
++        description:
++          List of gpio pins affected by the properties specified in this
++          subnode.
++        items:
++          oneOf:
++            - pattern: "^gpio([0-9]|[1-9][0-9]|1[0-5][0-9]|16[0-6])$"
++            - enum: [ ufs_reset, sdc2_clk, sdc2_cmd, sdc2_data ]
++        minItems: 1
++        maxItems: 36
++
++      function:
++        description:
++          Specify the alternative function to be configured for the specified
++          pins.
++        enum: [ gpio, aoss_cti, atest_char, atest_char_start, atest_usb,
++                audio_ext_mclk0, audio_ref_clk, cam_mclk, cci_async_in0,
++                cci_i2c_scl, cci_i2c_sda, cci_timer, cmu_rng, coex_uart1_rx,
++                coex_uart1_tx, cri_trng, dbg_out_clk, ddr_bist_complete,
++                ddr_bist_fail, ddr_bist_start, ddr_bist_stop, ddr_pxi0,
++                ddr_pxi1, dp0_hot, edp0_hot, edp0_lcd, egpio, gcc_gp1, gcc_gp2,
++                gcc_gp3, host2wlan_sol, i2s0_data0, i2s0_data1, i2s0_sck,
++                i2s0_ws, ibi_i3c, jitter_bist, mdp_vsync, mdp_vsync0_out,
++                mdp_vsync1_out, mdp_vsync2_out, mdp_vsync3_out, mdp_vsync_e,
++                nav_gpio0, nav_gpio1, nav_gpio2, pcie0_clk_req_n, phase_flag,
++                pll_bist_sync, pll_clk_aux, prng_rosc0, prng_rosc1, prng_rosc2,
++                prng_rosc3, qdss_cti, qdss_gpio, qlink0_enable, qlink0_request,
++                qlink0_wmss, qlink1_enable, qlink1_request, qlink1_wmss,
++                qspi0_clk, qspi0_cs0_n, qspi0_cs1_n, qspi0_data0, qspi0_data1,
++                qspi0_data2, qspi0_data3, qup0_se0, qup0_se1, qup0_se2,
++                qup0_se3, qup0_se4, qup0_se5, qup0_se6, qup0_se7, qup1_se0,
++                qup1_se1, qup1_se2, qup1_se3, qup1_se4, qup1_se5, qup1_se6,
++                qup1_se7, resout_gpio_n, sd_write_protect, sdc1_clk, sdc1_cmd,
++                sdc1_data, sdc1_rclk, sdc2_fb_clk, tb_trig_sdc1, tb_trig_sdc2,
++                tgu_ch0_trigout, tgu_ch1_trigout, tmess_prng0, tmess_prng1,
++                tmess_prng2, tmess_prng3, tsense_pwm1, tsense_pwm2, uim0_clk,
++                uim0_data, uim0_present, uim0_reset, uim1_clk_mir_a,
++                uim1_clk_mir_b, uim1_data_mir_a, uim1_data_mir_b,
++                uim1_present_mir_a, uim1_present_mir_b, uim1_reset_mir_a,
++                uim1_reset_mir_b, usb0_hs, usb0_phy_ps, vfr_0, vfr_1,
++                vsense_trigger_mirnat ]
++
++    required:
++      - pins
++
++required:
++  - compatible
++  - reg
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    tlmm: pinctrl@f100000 {
++        compatible = "qcom,camano-tlmm";
++        reg = <0x0f100000 0x300000>;
++        gpio-controller;
++        #gpio-cells = <2>;
++        gpio-ranges = <&tlmm 0 0 168>;
++        interrupt-controller;
++        #interrupt-cells = <2>;
++        interrupts = <GIC_SPI 208 IRQ_TYPE_LEVEL_HIGH>;
++
++        gpio-wo-state {
++            pins = "gpio1";
++            function = "gpio";
++        };
++
++        qup-uart5-default-state {
++            pins = "gpio22", "gpio23";
++            function = "qup0_se5";
++            drive-strength = <2>;
++            bias-disable;
++        };
++    };
++...
 
 -- 
-viresh
+2.56.1
+
