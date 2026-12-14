@@ -1,111 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797258597;
-	b=ue8Bb5RVTjLEsEMS2pnnZvJnLc4iOz4M5JmlBUIrRk+R4uAIjt9ePNeftCUDl3PNCH4x
-	 iyWgP0c9/R3cy9urWHjqVOsd1WPRSfmX5MnVhrGBinX91UVUqMBygqPF3sTaM2Iresmxt
-	 7STadZ2ZSS2ZNr0PJB6FHJePNVpuvWQZjR6rXwIogzvWXdPw4jLmvEXFx/WxVuN0HZL4V
-	 ZqZZ4cj8XtzzQjcGUQYVllS21HWtB2v6f6lblW6pQYtg1IoTACtw0qBqEYWmkFwvTB2A0
-	 KP5ACqXwOQImqf4ixA7VYBVO3MueHlwhIv7FsUTN8zTOD1U9wXdlIlKfrycU48u67ow==
+	t=1797258600;
+	b=WywPTsr4UQoBBe5aTULC52Khpk2WPdLc/Ehnng9AJTYmurkiPxE87uUFLWQMtquKDmuz
+	 WqZyJaNwQ9ccp0wv/k8ZkQSkJjiibSsVwhI1M/I9cdTRpdmWjKZqWrvqrHor0hKVTm9+4
+	 FcGVCoqLa00d5IliOQ4wquXyk1MyVrUjsHVFxbqJQ9oz8A7/PTc1yWlh3a72pUf8JPXKA
+	 t3wKUQTfomb1xqmr0QplYIzSX094OCI2XFdrsHhKzwrxw1IvzjzoTefjuIhVkFkEWQks9
+	 +ABy3x13NoAF+cY1TYzWQc9rlCC8HR+O0YA4uwI5YZgR53JB6RPZqSibFn9c5CZ9ikA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258597;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258600;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
 	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=8GXRpkfzsuin5qt2H2KUf/nuiITA6Np1VXigp+rRH4g=;
-	b=LDolUnmAf2C6IwvguoqhORKZ+7OPLTu3yy6GhG5DNsjsUi95StWzPdMhqMvoDb/4sujN
-	 kcfQKNJJLsgmWxJbva3Y35FalSPg1Ye8Z0ScJNxIrrNnmxiUREukdgX5/V8wjm+NkXhgL
-	 piaGsBKNScQzVFEZAb0xT7Kyb3ufC87Ot2baEdh03fP4MNgeIt5sZad727iDgVLZdRclw
-	 Le8cZBFjdsuTqFDRwCQo2xO/N9G5y50q73OqRUPVALDcn1G0MmMv1a2l+XiySBR8XjrPO
-	 0DEDOKCEjXxQI+ZQWQ7OFSHvANZDz2LYrftSc4FxZBp1ASQGB+YKTgzWQJhPFs+xQrw==
+	bh=fvKXQomllYBZuXG24TRBDTIJm+oKTMFuybjn2u8UFgU=;
+	b=G031unkii8fNMC2Ys8iy6jPE106NB07FUzXBsS17X7yuWmPUlKaK6ryhHiJqaZ0SUDGK
+	 Fyttcf2RX9VwSoeUiDzwTiHX/Cqk3C5ZZrnCdjmQnOdqFPUk2+QHZ5IIwBI4ZCzd5p18c
+	 T1eCzfngC7uX71sKWWpXwckm3ut8mT4U0hJHytFWHiOmhscJzJGaA/2DtknmSfDbVKyeN
+	 WFfaY9E8SkiDHjEyOoJnAXgheEH3Si8+QSg6IYupIi5H/eymIBVrezOO6S2I15/kdMqiw
+	 UHCrFDxDYKeeboU+4k4GcP47MdUGyEQiP8FSGkfbTImIj4KMa2qQobTtIhYSaoSXgGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DbjTsxUN;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZVFClAXs;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="VAj/DsoI";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SIdGeiMi;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 981A2606A681
-	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 14:29:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 981A2606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ABFA606A68A
+	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 14:29:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ABFA606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DbjTsxUN;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZVFClAXs
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEDk6Ko3114098
-	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 14:29:54 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VAj/DsoI;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SIdGeiMi
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEDjsQX367537
+	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 14:29:58 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	8GXRpkfzsuin5qt2H2KUf/nuiITA6Np1VXigp+rRH4g=; b=DbjTsxUNe6gO9V4A
-	gz+WUSn6Hqc9oQYZcVuT6A4ZK9DfG7ExrM7OF1Ri2IodOEyJgICCMVuB4frkKNI2
-	leoekODRMYj8PsnhSTWY1/oCDVYptv+loJoT10m8SJd+bMMrekVTv+thL+NhVmtS
-	3Zxitf2L3WLbTHn/gp31LRKnHAEBSfoYHBwq37k06aMa2jQ49qWltFwMgKxl8Cjs
-	wX6vWkEeDukBQcTqPUoWzCQ4sTy254RDdGwLQ7/Ky0vlSIGNxy3oyNOd/h9BoT8s
-	o7CQyfwrAkSY4v8unbXQEOy6j2h69PUQza/pjkmMn59vft81yOBi/GtSH7voZ/pB
-	+GG+IQ==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjgtfgb3d-1
+	fvKXQomllYBZuXG24TRBDTIJm+oKTMFuybjn2u8UFgU=; b=VAj/DsoIjAhLFo2s
+	u/2pNdq/O8IB7++qqnzUxjmbHVdkGUwW9CQJtZ90XJ0PO3RyMi0uOZczLzu2g5YD
+	AosCClqS0g3P/0ZN+atR8kFYihlZEPxHFKHCfJQ5Ky2CfrNEIF5eaDQ8WOt9LH9v
+	v5pPpSbFrDVWvXoIDwtFbi3DPQ4ap5Wh3hhSphrTFSeDkFZfQj/xta4I1EAj5QHB
+	rAyNPuBdcZmqrEfr0hZVhWv3o3FZ1CUNc/pFkkVBwJ1VINB5pYaAbdZmttVqdxDp
+	wwokvEnYUK5axuUe7Rld7nm4dWHfxrW+M9SPz3/+Gxm7Jix8nyKXPqO8x8WXSGS2
+	UUmePA==
+Received: from mail-ua1-f71.google.com (mail-ua1-f71.google.com [209.85.222.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjda2h706-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 14:29:54 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-54af6c38092so42504321cf.0
-        for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 06:29:54 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 14:29:58 +0000 (GMT)
+Received: by mail-ua1-f71.google.com with SMTP id a1e0cc1a2514c-9a12a786133so2563763241.2
+        for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 06:29:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797258594; x=1797863394; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797258598; x=1797863398; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8GXRpkfzsuin5qt2H2KUf/nuiITA6Np1VXigp+rRH4g=;
-        b=ZVFClAXsiKFc9p5r6COqu21prGLqo0t7ooWIihMMSOoAgAAAcyi047UPXQf0xAsMHU
-         W8KV9iel5i3EkjC+Gt1SY2a/eR+clqy5jtUA4Hkib/0FN/wsiGNEjcziDJSeaEs+nraZ
-         mYDvfJwsNeskhgibw9lrmAgloDLyuHZDKD5JRRC/bAXdZqs4NONy8r7+suRgvAWHLVY0
-         fTnjfuTqPgEx/2jK/xcvbBETHOdjOUx9RJ1+SiUZzv6uRAr15EE/RH2J1kWWfO2I8rDD
-         fMxLB9KHMpj8qacPJ2pWrXQKzISA1+ZqHuN3Ou1Od4C3rH9oTEhqnPFaauiOFQ1dDR6w
-         xjJQ==
+        bh=fvKXQomllYBZuXG24TRBDTIJm+oKTMFuybjn2u8UFgU=;
+        b=SIdGeiMiboXipb6InMty1RsIdLPyp5x0GCr0ksQhhnjGH3at+yloomPumc1Ae2AplG
+         P4JpuaueS5SPmQ/wucBgNnhjr7tJGb1ANrlh07c6VoENv85ytESRaa91rHq2TYwaKesL
+         FXlRqnCBd0pqaX2JqqAiuEUqPRyq+NyV/uSFZtXDHTzyT/GseMfkImZPU2mSxMPto33B
+         xRTBonr9kFZ1stiYSF2WvV/YruCw2Qqf7h4KSw8+HjvHfVgJ0kpSOlhT9j2WtUR4p+GH
+         sa2lNRuXvra8ow4KEwb7laJpunVf0rG2w/+P3DEufnGIndE+RVv+xE3jud8WOS8x6hUG
+         RHTg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797258594; x=1797863394;
+        d=1e100.net; s=20260707; t=1797258598; x=1797863398;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8GXRpkfzsuin5qt2H2KUf/nuiITA6Np1VXigp+rRH4g=;
-        b=qQTAvCbRcll2P7/PqAp8qDX4VCP9tpNJvP+FfR51GH3FLB/fNe3QfCaR1VVmMTWCF0
-         9Eot4k3Mi/O2S2CrFg3gRfrEFVOOJ3NCZY5r3UN29c2vx060A9asl9rP2oehwvPLnPw+
-         s6i7KMYb4Q8dhJoB1J7r8D7WmXe2QbcXg0bFQG5qRgT7K2JX7grHpWQ/C6qg93LB0wsd
-         enEBys6A9pcJkUWQ4jO7yDrHGrCAR1M0MuyatMOjQIQSLDXHLL1Q8q4lGQx8Crgl/qBV
-         mYPcm96bI0ZmsGdSXGYyYYPBZ7WHjr3xZfEAzrVhQAhZMD28ldqDUWCREPfSP4VYMKvT
-         0NVw==
-X-Gm-Message-State: APuU4Z8vSqcQzhu3sab61eBP1w/IghdNb2DADS9OcX25xeAZzhPdj9Vg
-	nzjvkNAMwrREIthtQXtrGLecGKWbE3xC96+QQb8I5eyDn3not95nmEW7fetEU09caMVb/TWYkYK
-	vbBCgIDTxjddvVM2JhloUb90xiQAkOnc7c4gtKI7F7q3WPHdTSZsbyGbqQY7Xd6NsOBfS
-X-Gm-Gg: AZFdTZeOkZLoOdcwhSEcfUhtNxElRhpeZ+yNL0rTsQC4jCpI9ihp0RXFpnI6oiBqhuC
-	0Gg6Ksoeo8MMOUZ0qPDt624e0nGHgVAfYJXSdpYbxnto90A411L4cvy9WbX7RMmaBs/cC7V6OUn
-	JLUujIDTn+83YxXyDi88mrJiaV0bla836Y3I/mhZqIi3/zMT1H7ujE6eGzZWqy3/O4uzSm4IEut
-	SFgv7goxHAtEV1Y4BOUcFlpfwAAlcQ9sl6A/7LlfjfDA357JJfzAOOZJOdDruOwh1mhH/L/w9FN
-	5KN/IIPa8pfXDkZeDPR6oTcBDAozIiC+78Rmo79CvgQFkSHxv/+zZXOSzbrEBgzmFlWu1JZIALe
-	QaAfjBE5CiPQHdmW2WeO0oMhBTCaAScbJRosTxKEirVBT+GfATwNkg0eJtHSCQGbkrtFNw5m2jD
-	OjS9aWZv9xDJ2F
-X-Received: by 2002:ac8:7206:0:b0:536:622d:6932 with SMTP id d75a77b69052e-55eab5806f8mr84880211cf.23.1797258592672;
-        Mon, 14 Dec 2026 06:29:52 -0800 (PST)
-X-Received: by 2002:ac8:7206:0:b0:536:622d:6932 with SMTP id d75a77b69052e-55eab5806f8mr84879691cf.23.1797258591735;
-        Mon, 14 Dec 2026 06:29:51 -0800 (PST)
+        bh=fvKXQomllYBZuXG24TRBDTIJm+oKTMFuybjn2u8UFgU=;
+        b=AIj1r4y3J8X/yel0hegj75pcjx5frSpLC4h0KsZioMGcVt9VLEBKF0yF2mUXqmael9
+         5JER+6SSoWXMzzSCxKvS2SIXzoflG9nt2EsxC9evejqfTu06IAhEgPs4v67haWVIG7h5
+         hpqXaZbRaZM6usFdaaC4xRSNviO2bI3ay8FSJFTwU2NmuVlPIDw2ocSgI4VFSP4OEhiP
+         9+/L1Jvz3JfdUeMvsE/HxpSIn39DW1zcHyAR28kewkmz5NKsQrLY/8vsACuOiCp7OQEx
+         Hj+0iHHJBsJtXVDXvyxwKAeyANPgEG/yBSmpVQL39ylRIiLW9HC0CUYteW4KbIk21LId
+         yBLA==
+X-Gm-Message-State: AB4q+uEgQihtDm6eFMyx4MVRJ6RPmMnCO+iAxHYTQCZgu0aZTWrzpPM5
+	VeYVOQJk8AamTp2cXri7QK0FAPMoVVd3CTWdTGMAyANAPLwet6UoNyHJ0V20DT2AGt0AGM3nkaO
+	ADYwfklmnuVbvmMEQk7rljvdnBbbJTkInM6yBUxtR3s/h0C39QjpAxItINVOXzvyKVDt5
+X-Gm-Gg: AZFdTZeGeEcVjHsDVjnQqCUIA/BE1oSMFvcYuee2nutPqhn5Z8WHwuSlxECeuje+AbD
+	W/UDMtljrPfgwuQ6w4j5jrdah+Ts03Gj7qrcgII1lutbTQvWKRyAnZ7dKkp+lvx7w82uj7/13Iw
+	ENPTPIGo7rD1FSXS/kUXa65iiirGDeCI+aalKY01gkKGfgvpjXHn8Xmk/cVshSUfMRXW2sVU5H7
+	dUzTHmEMvKx25c4Rrk4HYVEcoR29C94g/Qqsqu8QgW4vS1Sv9eXV1OdaVSDfbETf8Pt6J3dsFrN
+	Ng1KWMpxSzmKg/2iNV7rpv3xzkcbx9VfFOK8zqF5uKDGAt9XqYAwPqkmFXi4ccAtWiCdIvPurTF
+	NEalzpgrAdyGo574X9R/D6dPqKZPEHdCgO3hQPHAr8wmWGIGNEJ+Ls6zRfzkodeQ6ee4Icp/GR7
+	5MAW6cz3DWXbxu
+X-Received: by 2002:a05:6102:53f3:b0:7db:2e75:9d98 with SMTP id ada2fe7eead31-7db8e196b59mr2890563137.29.1797258597595;
+        Mon, 14 Dec 2026 06:29:57 -0800 (PST)
+X-Received: by 2002:a05:6102:53f3:b0:7db:2e75:9d98 with SMTP id ada2fe7eead31-7db8e196b59mr2890554137.29.1797258597237;
+        Mon, 14 Dec 2026 06:29:57 -0800 (PST)
 Received: from brgl-qcom.local ([2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28af70b3sm261277765e9.5.2026.12.14.06.29.50
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28af70b3sm261277765e9.5.2026.12.14.06.29.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 06:29:50 -0800 (PST)
+        Mon, 14 Dec 2026 06:29:56 -0800 (PST)
 From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 15:29:38 +0100
-Subject: [PATCH v3 4/7] arm64: dts: qcom: add devicetree for the Seca
- GearVM variant
+Date: Mon, 14 Dec 2026 15:29:41 +0100
+Subject: [PATCH v3 7/7] arm64: dts: qcom: add devicetree for the Seca Ride
+ Embedded board
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -117,7 +117,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-seca-base-dts-v3-4-b0409c8f564a@oss.qualcomm.com>
+Message-Id: <20261214-seca-base-dts-v3-7-b0409c8f564a@oss.qualcomm.com>
 References: <20261214-seca-base-dts-v3-0-b0409c8f564a@oss.qualcomm.com>
 In-Reply-To: <20261214-seca-base-dts-v3-0-b0409c8f564a@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>,
@@ -130,2959 +130,243 @@ Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
         linux-kernel@vger.kernel.org,
         Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=60618;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5358;
  i=bartosz.golaszewski@oss.qualcomm.com; h=from:subject:message-id;
- bh=yqGwMA8gK9ezic3aUu8UjS3pGIlEdOu2Nyq4hlPKHYk=;
- b=owEBbQKS/ZANAwAKAQWdLsv/NoTDAcsmYgBrH/1Vv/UfCbMsI3pn4rQoMLLTyRp+a2bSfYO6h
- GJjyeFbpdqJAjMEAAEKAB0WIQSR5RMt5bVGHXuiZfwFnS7L/zaEwwUCax/9VQAKCRAFnS7L/zaE
- wyV+D/9Zh6VGl0MtTnp8v3J2kw7FvWQaBxcicssnK6UIPQmKqWcOJQrMrnLSncPffD1YN59f6br
- TVS9qgIG+5TAngbFbjd25CYsUAMoSY8b9PZrshc3esZcd0Xxqa25Qnce2x1carBmykTErHMfeHu
- R9tlwNNv8OwD3gSmE+jm/BqCgTI4y80H+fPQj0oQ2/spUlsYsVRzBCOY6wsZuwdVJJ8afx2AJSy
- 011Gt5iIIKtfZa/Y5+qHW7hZ+80OIULIr/+QwEcbsuv3OGO9LGV5w8PoglbAYOGRVJqewYL+MOD
- zan2TldJMk/PSS9WYs/qm8h2j1YZ5rZiYNZ7wSNuPmxDrUgkGR8miW/05PwDoJiyi+9x/701GL6
- baWnsCl7NeXWqLaLWWi+E98mDJIVMxqyZxmX4x8SCmLvvBaFWHEK1LeehhPCNz2GA1fFUjEIJrt
- AXsfZb9toCubLct3G4nYrcCG+4UtaVUqvAhGo9/+Pucg6D1Jm84QpMNoq7G6WFZ7bijucNFb2Ks
- cITcXvz81MZQXyaPLfY9RfmKY7IR0XIEStm/+EyBPrvEfl10nIrwjKU1Mnt2sT8PChGW5z8aYq4
- wfjb1r5n8nph7aXuJRJf1fBV2g7sKUgp1lzyK+gG11cFUR7IAIZQ8mzpU0RcgaT1EbjRO9ckVfa
- AR4UnDlxrrcTkUg==
+ bh=Xh2hcEJfgkZ2T/b8kUQJ2iPkjfk5qJIeW0NZNZlln5k=;
+ b=owEBbQKS/ZANAwAKAQWdLsv/NoTDAcsmYgBrH/1W2ep5djcFs8tJxVGqB82YecOw55WFex0DD
+ UmUQpEJmqKJAjMEAAEKAB0WIQSR5RMt5bVGHXuiZfwFnS7L/zaEwwUCax/9VgAKCRAFnS7L/zaE
+ w5x6D/90HOXr4WYezQJT4sQN8dkjmugDj0WLdDgJ8aoRgrWhSf9IfcJpYf15m+czNxb4VUhTK0w
+ lQXdjVvgCX0QdJNhXYdQG1utRxLsFe+szxJdTPkKsIAY21TcThxm+VRkWR3KkubphvPzVXCT37p
+ wBe6C6MTgWZMZLrY2zEwNTcY+SZStynURRqe7kw1HhAcFu/vrOyCOkOc4ehzaI7cxykZiGW74d1
+ LQdKm1vJ91mUljz7j2YZcbMpeuAgVBNmaeMOMSDAUc5Jar1Sd1J6bl69AKBMhUPbANbU2E3m7hU
+ cdri0IOgHo4rMH85XPH7I9vsTrbFlDk5ygLMoi4/9P6KLvb+xxpGw/2L76ahJjbBpYEPxhoqwzX
+ iOz8RCVBMLhZK/oBr5Aq4ClF3rZFAelXbg6qk71dTJFJCPFdO9GwN3VXty33KOH9uKq9dTlxRjc
+ B92drfJVN/adZU91yudUYCmeaXhzosn6E1E2hWuUq4vle6fCRKyr6m6nVw8yMjXt7EQLJm/7BYv
+ e20zFRMV3c2mhL2ADc/zwSUbxCrys/v57bWXQ35I0kylYMOTqyGcALuV0crIY4JP3UUN9vFYHir
+ 7pzNUtXhA8IvXEEbOTkOSwiq+y0iMEUPJiF37vsss1PTEJd/Btc6kAK7Sbjjt9dnW1G/oM2rwzx
+ NDJFfac+25hXgjw==
 X-Developer-Key: i=bartosz.golaszewski@oss.qualcomm.com; a=openpgp;
  fpr=169DEB6C0BC3C46013D2C79F11A72EA01471D772
-X-Proofpoint-GUID: 51enro1IGx7ibeg0yBKq0d_0eoSG_gTa
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1NyBTYWx0ZWRfX0WiBo5YkF1zI
- UwErV9vIMYOtl2jHAu1QMnLKSXG0rqapI/lAIt9N7P/KMtRGRMUzhsdAMHkZ+QI0zznFue8z6et
- +DsMtXO2zcR6Q70feDXFBszujc1frEv9U9l8Wo4bBrwJLUh4FyVZ13atSSxuPtDKd36D11h3vOj
- Nds6OkfJHyPieMPtgNpn2RcW4WVaqO0C0D59coPJ0DJlqie0hoHQfpq5+b7r0PBmeHBnwlXeYk9
- mQEIQeO0VpXRschp7hbTFOF1PrkF9hZuSS6m1hz8UTzETe6nQ3p8v1Q/PbUPmMQU+We8paK/0nn
- ryqxJMJZfdflBCeDAsbbkPpw47LWJZMxZdRprpXIvkhwFwXKv1vt8Q9yN77AuMBC7tf0ujxd1UN
- PR6MZeJX4tjUmsEDS/i00MOqeRLIN/5qE9F5/Zum9VZQivudIb6DiSi8qg4AFiZ6lFirKo6x+yp
- SJX/WsicRon5suCFUQw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1NyBTYWx0ZWRfX3fdr2y4M3ZqW
- M4N2l+JYRXcmlFV3LYrEuZTFqRtlG+34w6ZTwdfkvJI8NbexnlBwgPPZTNyT76T77cdiMmDveqq
- HSLT+p+Y6yWXQs5HRsJjlWGqiackKVk=
-X-Authority-Analysis: v=2.4 cv=e+GT2qp/ c=1 sm=1 tr=0 ts=6b1ffd62 cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Authority-Analysis: v=2.4 cv=L/mI0OT8 c=1 sm=1 tr=0 ts=6b1ffd66 cx=c_pps
+ a=KB4UBwrhAZV1kjiGHFQexw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8
- a=oo1hlqINAnGySbK4qOAA:9 a=QEXdDO2ut3YA:10 a=a_PwQJl-kcHnX1M80qC6:22
-X-Proofpoint-ORIG-GUID: 51enro1IGx7ibeg0yBKq0d_0eoSG_gTa
+ a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8
+ a=pEJ3OFsa-j-fOqePj1EA:9 a=QEXdDO2ut3YA:10 a=o1xkdb1NAhiiM49bd1HK:22
+X-Proofpoint-ORIG-GUID: B7H1zTDoxh-rCNcmYIWGRz44bZhx_Mc6
+X-Proofpoint-GUID: B7H1zTDoxh-rCNcmYIWGRz44bZhx_Mc6
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1NyBTYWx0ZWRfX7ihEs/w/Y1yG
+ hZNCgP0aazruCLgR5fN/Ww3Z07ax0ywxF2RUPru0E3bk57dT9FIR/ci6T2OE+vab9tt2L98vRR8
+ po9vkn8PkFfac5c9RmbxtrVZgcP2gTceeLtH4JY5YC2zIejqFKZggBD7QP7ce9E8ogMJeApSbBr
+ qSSENCa1EtTnWq+3OG8u+1aE1IQeSYAZzy+6coWVzbbpf+9JMt4qtKMqnrB+0q/sbyOk8OBu8IH
+ lHal/RD0da8m3iid5gRpLtJndZ8w/DvdMyE7Nv5KEors5lkUqmwlVVmdpLQVkAtnK4qScvSIv8G
+ kUBrpDI599VNkb34fElJumFH6FgV5c/uXx+Qkp60o88mh7QRJRgUQ7GuqsrFrFiZGXZNR4js1Aq
+ zfF34IBiInU1G0yRaBBTlQDhrbjI0BeouVJFdC5yi1f2zbZO87JV8U+Vuut5DHaorZ3I2L1qroJ
+ h4Ej/JW4mQGrQrVUYGQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1NyBTYWx0ZWRfXxoW2DvXd2EZP
+ +iZJ6epvBVpW7tJh+EOGT7u3JhO9HjwdXyyClRWvrXU0tfRgbTI4QLbOQzcNcRVTwEQshZ+T1ij
+ 1aC38yokZc4RQquEjom6/pmDRS6DyxU=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-14_03,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 suspectscore=0 priorityscore=1501 phishscore=0 malwarescore=0
- bulkscore=0 adultscore=0 lowpriorityscore=0 clxscore=1015 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140057
+ impostorscore=0 bulkscore=0 adultscore=0 spamscore=0 phishscore=0
+ clxscore=1015 malwarescore=0 priorityscore=1501 lowpriorityscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612140057
 
-From: Yadu M G <yadu.mg@oss.qualcomm.com>
+Add the initial device tree for the Seca Ride Embedded board, the
+non-SCMI variant of the Seca Automotive Ride board.
 
-Add SoC-level device tree include for the Seca GearVM variant, where
-a VM controls platform resources (clocks, regulators, power domains,
-etc.) as SCMI server. Each client gets a dedicated SCMI channel and
-Tx/Rx doorbell, so resource requests can be issued in parallel and
-aggregated by the SCMI server. Communication uses the Qualcomm
-SMC/HVC SCMI transport. It currently covers:
+Enable the debug UART, UFS storage and describe the board regulators
+supplied by the on-board PMICs.
 
- - 64 SCMI channels using power domain, performance and reset
-   protocols, backed by 64 shared memory regions reserved at
-   0xd7600000-0xd763f000
- - Four QUPv3 GENI SE QUP blocks (qupv3_0/1/2/3) with I2C, SPI and
-   UART controllers using SCMI power and performance domains via
-   scmi9 (I2C), scmi10 (SPI) and scmi11 (UART)
- - UFS host controller with SCMI power domain via scmi3
-
-Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
-Co-developed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/qcom/seca-gearvm.dtsi | 2880 +++++++++++++++++++++++++++++
- 1 file changed, 2880 insertions(+)
+ arch/arm64/boot/dts/qcom/Makefile               |   1 +
+ arch/arm64/boot/dts/qcom/seca-ride-embedded.dts | 163 ++++++++++++++++++++++++
+ 2 files changed, 164 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/seca-gearvm.dtsi b/arch/arm64/boot/dts/qcom/seca-gearvm.dtsi
+diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+index 994b8464ec64c7c92ae11e2b59fad9b07ecd7f43..a6ead942dcd5e5505bbe72832669d0b1581a24f8 100644
+--- a/arch/arm64/boot/dts/qcom/Makefile
++++ b/arch/arm64/boot/dts/qcom/Makefile
+@@ -433,6 +433,7 @@ dtb-$(CONFIG_ARCH_QCOM)	+= sdm850-lenovo-yoga-c630.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sdm850-samsung-w737.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sdx75-idp.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= seca-ride.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= seca-ride-embedded.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= shikra-cqm-evk.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= shikra-cqs-evk.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= shikra-iqs-evk.dtb
+diff --git a/arch/arm64/boot/dts/qcom/seca-ride-embedded.dts b/arch/arm64/boot/dts/qcom/seca-ride-embedded.dts
 new file mode 100644
-index 0000000000000000000000000000000000000000..ed75264aff6955a593f720ad19ad9861cd5d4218
+index 0000000000000000000000000000000000000000..7faeeb2eecb736bd3733c77ce84fcf83f4f28b36
 --- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/seca-gearvm.dtsi
-@@ -0,0 +1,2880 @@
++++ b/arch/arm64/boot/dts/qcom/seca-ride-embedded.dts
+@@ -0,0 +1,163 @@
 +// SPDX-License-Identifier: BSD-3-Clause
 +/*
 + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 + */
 +
-+#include "seca.dtsi"
++/dts-v1/;
 +
-+&firmware {
-+	scmi0: scmi-0 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem0>;
-+		/* We expect the bootloader to update the IRQ numbers */
-+		interrupts = <GIC_SPI 963 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
 +
-+		status = "disabled";
++#include "seca-embedded.dtsi"
 +
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
++/ {
++	model = "Qualcomm Technologies, Inc. Seca RIDE";
++	compatible = "qcom,sa8787p-ride-embedded", "qcom,seca";
++
++	aliases {
++		i2c18 = &i2c18;
++		serial0 = &uart15;
++		spi16 = &spi16;
++	};
++
++	chosen {
++		stdout-path = "serial0:115200n8";
++	};
++
++	clocks {
++		xo_board: xo-board-clk {
++			compatible = "fixed-clock";
++			clock-frequency = <38400000>;
++			#clock-cells = <0>;
 +		};
 +
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
++		sleep_clk: sleep-clk {
++			compatible = "fixed-clock";
++			clock-frequency = <32000>;
++			#clock-cells = <0>;
 +		};
 +
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
++		bi_tcxo_div2: bi-tcxo-div2-clk {
++			compatible = "fixed-factor-clock";
++			#clock-cells = <0>;
++			clocks = <&rpmhcc RPMH_CXO_CLK>;
++			clock-mult = <1>;
++			clock-div = <2>;
++		};
++
++		bi_tcxo_ao_div2: bi-tcxo-ao-div2-clk {
++			compatible = "fixed-factor-clock";
++			#clock-cells = <0>;
++			clocks = <&rpmhcc RPMH_CXO_CLK_A>;
++			clock-mult = <1>;
++			clock-div = <2>;
 +		};
 +	};
 +
-+	scmi-1 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem1>;
-+		interrupts = <GIC_SPI 964 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-2 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem2>;
-+		interrupts = <GIC_SPI 965 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi3: scmi-3 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem3>;
-+		interrupts = <GIC_SPI 966 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		scmi3_pd: protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-4 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem4>;
-+		interrupts = <GIC_SPI 967 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-5 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem5>;
-+		interrupts = <GIC_SPI 968 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-6 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem6>;
-+		interrupts = <GIC_SPI 969 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-7 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem7>;
-+		interrupts = <GIC_SPI 970 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-8 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem8>;
-+		interrupts = <GIC_SPI 971 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi9: scmi-9 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem9>;
-+		interrupts = <GIC_SPI 972 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		scmi9_pd: protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		scmi9_dvfs: protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi10: scmi-10 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem10>;
-+		interrupts = <GIC_SPI 973 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		scmi10_pd: protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		scmi10_dvfs: protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi11: scmi-11 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem11>;
-+		interrupts = <GIC_SPI 974 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		scmi11_pd: protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		scmi11_dvfs: protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-12 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem12>;
-+		interrupts = <GIC_SPI 975 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-13 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem13>;
-+		interrupts = <GIC_SPI 976 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-14 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem14>;
-+		interrupts = <GIC_SPI 977 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-15 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem15>;
-+		interrupts = <GIC_SPI 978 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-16 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem16>;
-+		interrupts = <GIC_SPI 979 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-17 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem17>;
-+		interrupts = <GIC_SPI 980 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-18 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem18>;
-+		interrupts = <GIC_SPI 981 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-19 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem19>;
-+		interrupts = <GIC_SPI 982 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-20 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem20>;
-+		interrupts = <GIC_SPI 983 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-21 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem21>;
-+		interrupts = <GIC_SPI 984 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-22 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem22>;
-+		interrupts = <GIC_SPI 985 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-23 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem23>;
-+		interrupts = <GIC_SPI 986 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@15 {
-+			reg = <0x15>;
-+			#thermal-sensor-cells = <1>;
-+		};
-+	};
-+
-+	scmi-24 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem24>;
-+		interrupts = <GIC_SPI 987 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-25 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem25>;
-+		interrupts = <GIC_ESPI 0 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-26 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem26>;
-+		interrupts = <GIC_ESPI 1 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-27 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem27>;
-+		interrupts = <GIC_ESPI 2 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-28 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem28>;
-+		interrupts = <GIC_ESPI 3 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-29 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem29>;
-+		interrupts = <GIC_ESPI 4 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-30 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem30>;
-+		interrupts = <GIC_ESPI 5 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-31 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem31>;
-+		interrupts = <GIC_ESPI 6 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-32 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem32>;
-+		interrupts = <GIC_ESPI 7 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-33 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem33>;
-+		interrupts = <GIC_ESPI 8 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-34 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem34>;
-+		interrupts = <GIC_ESPI 9 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-35 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem35>;
-+		interrupts = <GIC_ESPI 10 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-36 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem36>;
-+		interrupts = <GIC_ESPI 11 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-37 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem37>;
-+		interrupts = <GIC_ESPI 12 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-38 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem38>;
-+		interrupts = <GIC_ESPI 13 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-39 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem39>;
-+		interrupts = <GIC_ESPI 14 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-40 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem40>;
-+		interrupts = <GIC_ESPI 15 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-41 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem41>;
-+		interrupts = <GIC_ESPI 16 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-42 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem42>;
-+		interrupts = <GIC_ESPI 17 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-43 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem43>;
-+		interrupts = <GIC_ESPI 18 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-44 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem44>;
-+		interrupts = <GIC_ESPI 19 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-45 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem45>;
-+		interrupts = <GIC_ESPI 20 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-46 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem46>;
-+		interrupts = <GIC_ESPI 21 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-47 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem47>;
-+		interrupts = <GIC_ESPI 22 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-48 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem48>;
-+		interrupts = <GIC_ESPI 23 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-49 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem49>;
-+		interrupts = <GIC_ESPI 24 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-50 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem50>;
-+		interrupts = <GIC_ESPI 25 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-51 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem51>;
-+		interrupts = <GIC_ESPI 26 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-52 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem52>;
-+		interrupts = <GIC_ESPI 27 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-53 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem53>;
-+		interrupts = <GIC_ESPI 28 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-54 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem54>;
-+		interrupts = <GIC_ESPI 29 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-55 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem55>;
-+		interrupts = <GIC_ESPI 30 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-56 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem56>;
-+		interrupts = <GIC_ESPI 31 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-57 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem57>;
-+		interrupts = <GIC_ESPI 32 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-58 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem58>;
-+		interrupts = <GIC_ESPI 33 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-59 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem59>;
-+		interrupts = <GIC_ESPI 34 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-60 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem60>;
-+		interrupts = <GIC_ESPI 35 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-61 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem61>;
-+		interrupts = <GIC_ESPI 36 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-62 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem62>;
-+		interrupts = <GIC_ESPI 37 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	scmi-63 {
-+		compatible = "qcom,scmi-smc";
-+		arm,smc-id = <0xc6008012>;
-+		shmem = <&shmem63>;
-+		interrupts = <GIC_ESPI 38 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "a2p";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		arm,max-msg = <10>;
-+		arm,max-msg-size = <256>;
-+		arm,max-rx-timeout-ms = <3000>;
-+
-+		status = "disabled";
-+
-+		protocol@11 {
-+			reg = <0x11>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@13 {
-+			reg = <0x13>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		protocol@16 {
-+			reg = <0x16>;
-+			#reset-cells = <1>;
-+		};
++	vreg_px11_1p25: regulator-px11-1p25 {
++		compatible = "regulator-fixed";
++		regulator-name = "vreg_px11_1p25";
++		regulator-min-microvolt = <1250000>;
++		regulator-max-microvolt = <1250000>;
++		regulator-always-on;
 +	};
 +};
 +
-+&reserved_memory {
-+	shmem0: scmi-shmem@d7600000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7600000 0x0 0x1000>;
-+		no-map;
++&apps_rsc {
++	regulators-0 {
++		compatible = "qcom,pmau0102-rpmh-regulators";
++		qcom,pmic-id = "H_E0";
++
++		vreg_l1h_0p9: ldo1 {
++			regulator-name = "vreg_l1h_0p9";
++			regulator-min-microvolt = <904000>;
++			regulator-max-microvolt = <904000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l2h_1p2: ldo2 {
++			regulator-name = "vreg_l2h_1p2";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++
++	regulators-1 {
++		compatible = "qcom,pmau0102-rpmh-regulators";
++		qcom,pmic-id = "I_E0";
++
++		vreg_l1i_0p9: ldo1 {
++			regulator-name = "vreg_l1i_0p9";
++			regulator-min-microvolt = <912000>;
++			regulator-max-microvolt = <912000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l2i_1p2: ldo2 {
++			regulator-name = "vreg_l2i_1p2";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l3i_2p5: ldo3 {
++			regulator-name = "vreg_l3i_2p5";
++			regulator-min-microvolt = <2504000>;
++			regulator-max-microvolt = <2504000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
 +	};
-+
-+	shmem1: scmi-shmem@d7601000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7601000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem2: scmi-shmem@d7602000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7602000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem3: scmi-shmem@d7603000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7603000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem4: scmi-shmem@d7604000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7604000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem5: scmi-shmem@d7605000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7605000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem6: scmi-shmem@d7606000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7606000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem7: scmi-shmem@d7607000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7607000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem8: scmi-shmem@d7608000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7608000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem9: scmi-shmem@d7609000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7609000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem10: scmi-shmem@d760a000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd760a000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem11: scmi-shmem@d760b000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd760b000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem12: scmi-shmem@d760c000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd760c000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem13: scmi-shmem@d760d000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd760d000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem14: scmi-shmem@d760e000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd760e000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem15: scmi-shmem@d760f000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd760f000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem16: scmi-shmem@d7610000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7610000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem17: scmi-shmem@d7611000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7611000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem18: scmi-shmem@d7612000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7612000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem19: scmi-shmem@d7613000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7613000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem20: scmi-shmem@d7614000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7614000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem21: scmi-shmem@d7615000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7615000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem22: scmi-shmem@d7616000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7616000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem23: scmi-shmem@d7617000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7617000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem24: scmi-shmem@d7618000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7618000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem25: scmi-shmem@d7619000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7619000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem26: scmi-shmem@d761a000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd761a000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem27: scmi-shmem@d761b000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd761b000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem28: scmi-shmem@d761c000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd761c000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem29: scmi-shmem@d761d000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd761d000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem30: scmi-shmem@d761e000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd761e000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem31: scmi-shmem@d761f000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd761f000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem32: scmi-shmem@d7620000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7620000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem33: scmi-shmem@d7621000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7621000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem34: scmi-shmem@d7622000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7622000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem35: scmi-shmem@d7623000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7623000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem36: scmi-shmem@d7624000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7624000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem37: scmi-shmem@d7625000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7625000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem38: scmi-shmem@d7626000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7626000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem39: scmi-shmem@d7627000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7627000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem40: scmi-shmem@d7628000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7628000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem41: scmi-shmem@d7629000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7629000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem42: scmi-shmem@d762a000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd762a000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem43: scmi-shmem@d762b000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd762b000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem44: scmi-shmem@d762c000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd762c000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem45: scmi-shmem@d762d000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd762d000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem46: scmi-shmem@d762e000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd762e000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem47: scmi-shmem@d762f000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd762f000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem48: scmi-shmem@d7630000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7630000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem49: scmi-shmem@d7631000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7631000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem50: scmi-shmem@d7632000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7632000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem51: scmi-shmem@d7633000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7633000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem52: scmi-shmem@d7634000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7634000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem53: scmi-shmem@d7635000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7635000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem54: scmi-shmem@d7636000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7636000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem55: scmi-shmem@d7637000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7637000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem56: scmi-shmem@d7638000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7638000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem57: scmi-shmem@d7639000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd7639000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem58: scmi-shmem@d763a000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd763a000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem59: scmi-shmem@d763b000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd763b000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem60: scmi-shmem@d763c000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd763c000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem61: scmi-shmem@d763d000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd763d000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem62: scmi-shmem@d763e000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd763e000 0x0 0x1000>;
-+		no-map;
-+	};
-+
-+	shmem63: scmi-shmem@d763f000 {
-+		compatible = "arm,scmi-shmem";
-+		reg = <0x0 0xd763f000 0x0 0x1000>;
-+		no-map;
-+	};
-+};
-+
-+&i2c0 {
-+	compatible = "qcom,sa8787p-geni-i2c",
-+		     "qcom,sa8255p-geni-i2c";
-+	power-domains = <&scmi9_pd 0>,
-+			<&scmi9_dvfs 0>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&i2c1 {
-+	compatible = "qcom,sa8787p-geni-i2c",
-+		     "qcom,sa8255p-geni-i2c";
-+	power-domains = <&scmi9_pd 1>,
-+			<&scmi9_dvfs 1>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&i2c2 {
-+	compatible = "qcom,sa8787p-geni-i2c",
-+		     "qcom,sa8255p-geni-i2c";
-+	power-domains = <&scmi9_pd 2>,
-+			<&scmi9_dvfs 2>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&i2c3 {
-+	compatible = "qcom,sa8787p-geni-i2c",
-+		     "qcom,sa8255p-geni-i2c";
-+	power-domains = <&scmi9_pd 3>,
-+			<&scmi9_dvfs 3>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&i2c4 {
-+	compatible = "qcom,sa8787p-geni-i2c",
-+		     "qcom,sa8255p-geni-i2c";
-+	power-domains = <&scmi9_pd 4>,
-+			<&scmi9_dvfs 4>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&i2c5 {
-+	compatible = "qcom,sa8787p-geni-i2c",
-+		     "qcom,sa8255p-geni-i2c";
-+	power-domains = <&scmi9_pd 5>,
-+			<&scmi9_dvfs 5>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&i2c7 {
-+	compatible = "qcom,sa8787p-geni-i2c",
-+		     "qcom,sa8255p-geni-i2c";
-+	power-domains = <&scmi9_pd 7>,
-+			<&scmi9_dvfs 7>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&i2c8 {
-+	compatible = "qcom,sa8787p-geni-i2c",
-+		     "qcom,sa8255p-geni-i2c";
-+	power-domains = <&scmi9_pd 8>,
-+			<&scmi9_dvfs 8>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&i2c9 {
-+	compatible = "qcom,sa8787p-geni-i2c",
-+		     "qcom,sa8255p-geni-i2c";
-+	power-domains = <&scmi9_pd 9>,
-+			<&scmi9_dvfs 9>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&i2c10 {
-+	compatible = "qcom,sa8787p-geni-i2c",
-+		     "qcom,sa8255p-geni-i2c";
-+	power-domains = <&scmi9_pd 10>,
-+			<&scmi9_dvfs 10>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&i2c11 {
-+	compatible = "qcom,sa8787p-geni-i2c",
-+		     "qcom,sa8255p-geni-i2c";
-+	power-domains = <&scmi9_pd 11>,
-+			<&scmi9_dvfs 11>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&i2c12 {
-+	compatible = "qcom,sa8787p-geni-i2c",
-+		     "qcom,sa8255p-geni-i2c";
-+	power-domains = <&scmi9_pd 12>,
-+			<&scmi9_dvfs 12>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&i2c13 {
-+	compatible = "qcom,sa8787p-geni-i2c",
-+		     "qcom,sa8255p-geni-i2c";
-+	power-domains = <&scmi9_pd 13>,
-+			<&scmi9_dvfs 13>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&i2c14 {
-+	compatible = "qcom,sa8787p-geni-i2c",
-+		     "qcom,sa8255p-geni-i2c";
-+	power-domains = <&scmi9_pd 14>,
-+			<&scmi9_dvfs 14>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&i2c15 {
-+	compatible = "qcom,sa8787p-geni-i2c",
-+		     "qcom,sa8255p-geni-i2c";
-+	power-domains = <&scmi9_pd 15>,
-+			<&scmi9_dvfs 15>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&i2c16 {
-+	compatible = "qcom,sa8787p-geni-i2c",
-+		     "qcom,sa8255p-geni-i2c";
-+	power-domains = <&scmi9_pd 16>,
-+			<&scmi9_dvfs 16>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&i2c17 {
-+	compatible = "qcom,sa8787p-geni-i2c",
-+		     "qcom,sa8255p-geni-i2c";
-+	power-domains = <&scmi9_pd 17>,
-+			<&scmi9_dvfs 17>;
-+	power-domain-names = "power",
-+			     "perf";
 +};
 +
 +&i2c18 {
-+	compatible = "qcom,sa8787p-geni-i2c",
-+		     "qcom,sa8255p-geni-i2c";
-+	power-domains = <&scmi9_pd 18>,
-+			<&scmi9_dvfs 18>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&i2c19 {
-+	compatible = "qcom,sa8787p-geni-i2c",
-+		     "qcom,sa8255p-geni-i2c";
-+	power-domains = <&scmi9_pd 19>,
-+			<&scmi9_dvfs 19>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&i2c20 {
-+	compatible = "qcom,sa8787p-geni-i2c",
-+		     "qcom,sa8255p-geni-i2c";
-+	power-domains = <&scmi9_pd 20>,
-+			<&scmi9_dvfs 20>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&i2c21 {
-+	compatible = "qcom,sa8787p-geni-i2c",
-+		     "qcom,sa8255p-geni-i2c";
-+	power-domains = <&scmi9_pd 21>,
-+			<&scmi9_dvfs 21>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&qupv3_0 {
-+	compatible = "qcom,sa8787p-geni-se-qup",
-+		     "qcom,sa8255p-geni-se-qup";
-+};
-+
-+&qupv3_1 {
-+	compatible = "qcom,sa8787p-geni-se-qup",
-+		     "qcom,sa8255p-geni-se-qup";
++	status = "okay";
 +};
 +
 +&qupv3_2 {
-+	compatible = "qcom,sa8787p-geni-se-qup",
-+		     "qcom,sa8255p-geni-se-qup";
-+};
++	firmware-name = "qcom/seca/qupv3fw.elf";
 +
-+&qupv3_3 {
-+	compatible = "qcom,sa8787p-geni-se-qup",
-+		     "qcom,sa8255p-geni-se-qup";
-+};
-+
-+&spi0 {
-+	compatible = "qcom,sa8787p-geni-spi",
-+		     "qcom,sa8255p-geni-spi";
-+	power-domains = <&scmi10_pd 0>,
-+			<&scmi10_dvfs 0>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&spi1 {
-+	compatible = "qcom,sa8787p-geni-spi",
-+		     "qcom,sa8255p-geni-spi";
-+	power-domains = <&scmi10_pd 1>,
-+			<&scmi10_dvfs 1>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&spi2 {
-+	compatible = "qcom,sa8787p-geni-spi",
-+		     "qcom,sa8255p-geni-spi";
-+	power-domains = <&scmi10_pd 2>,
-+			<&scmi10_dvfs 2>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&spi3 {
-+	compatible = "qcom,sa8787p-geni-spi",
-+		     "qcom,sa8255p-geni-spi";
-+	power-domains = <&scmi10_pd 3>,
-+			<&scmi10_dvfs 3>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&spi4 {
-+	compatible = "qcom,sa8787p-geni-spi",
-+		     "qcom,sa8255p-geni-spi";
-+	power-domains = <&scmi10_pd 4>,
-+			<&scmi10_dvfs 4>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&spi5 {
-+	compatible = "qcom,sa8787p-geni-spi",
-+		     "qcom,sa8255p-geni-spi";
-+	power-domains = <&scmi10_pd 5>,
-+			<&scmi10_dvfs 5>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&spi7 {
-+	compatible = "qcom,sa8787p-geni-spi",
-+		     "qcom,sa8255p-geni-spi";
-+	power-domains = <&scmi10_pd 7>,
-+			<&scmi10_dvfs 7>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&spi8 {
-+	compatible = "qcom,sa8787p-geni-spi",
-+		     "qcom,sa8255p-geni-spi";
-+	power-domains = <&scmi10_pd 8>,
-+			<&scmi10_dvfs 8>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&spi11 {
-+	compatible = "qcom,sa8787p-geni-spi",
-+		     "qcom,sa8255p-geni-spi";
-+	power-domains = <&scmi10_pd 11>,
-+			<&scmi10_dvfs 11>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&spi12 {
-+	compatible = "qcom,sa8787p-geni-spi",
-+		     "qcom,sa8255p-geni-spi";
-+	power-domains = <&scmi10_pd 12>,
-+			<&scmi10_dvfs 12>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&spi13 {
-+	compatible = "qcom,sa8787p-geni-spi",
-+		     "qcom,sa8255p-geni-spi";
-+	power-domains = <&scmi10_pd 13>,
-+			<&scmi10_dvfs 13>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&spi14 {
-+	compatible = "qcom,sa8787p-geni-spi",
-+		     "qcom,sa8255p-geni-spi";
-+	power-domains = <&scmi10_pd 14>,
-+			<&scmi10_dvfs 14>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&spi15 {
-+	compatible = "qcom,sa8787p-geni-spi",
-+		     "qcom,sa8255p-geni-spi";
-+	power-domains = <&scmi10_pd 15>,
-+			<&scmi10_dvfs 15>;
-+	power-domain-names = "power",
-+			     "perf";
++	status = "okay";
 +};
 +
 +&spi16 {
-+	compatible = "qcom,sa8787p-geni-spi",
-+		     "qcom,sa8255p-geni-spi";
-+	power-domains = <&scmi10_pd 16>,
-+			<&scmi10_dvfs 16>;
-+	power-domain-names = "power",
-+			     "perf";
++	status = "okay";
 +};
 +
-+&spi17 {
-+	compatible = "qcom,sa8787p-geni-spi",
-+		     "qcom,sa8255p-geni-spi";
-+	power-domains = <&scmi10_pd 17>,
-+			<&scmi10_dvfs 17>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&spi18 {
-+	compatible = "qcom,sa8787p-geni-spi",
-+		     "qcom,sa8255p-geni-spi";
-+	power-domains = <&scmi10_pd 18>,
-+			<&scmi10_dvfs 18>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&spi19 {
-+	compatible = "qcom,sa8787p-geni-spi",
-+		     "qcom,sa8255p-geni-spi";
-+	power-domains = <&scmi10_pd 19>,
-+			<&scmi10_dvfs 19>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&spi20 {
-+	compatible = "qcom,sa8787p-geni-spi",
-+		     "qcom,sa8255p-geni-spi";
-+	power-domains = <&scmi10_pd 20>,
-+			<&scmi10_dvfs 20>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&spi21 {
-+	compatible = "qcom,sa8787p-geni-spi",
-+		     "qcom,sa8255p-geni-spi";
-+	power-domains = <&scmi10_pd 21>,
-+			<&scmi10_dvfs 21>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&uart0 {
-+	compatible = "qcom,sa8787p-geni-uart",
-+		     "qcom,sa8255p-geni-uart";
-+	power-domains = <&scmi11_pd 0>,
-+			<&scmi11_dvfs 0>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&uart1 {
-+	compatible = "qcom,sa8787p-geni-uart",
-+		     "qcom,sa8255p-geni-uart";
-+	power-domains = <&scmi11_pd 1>,
-+			<&scmi11_dvfs 1>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&uart2 {
-+	compatible = "qcom,sa8787p-geni-uart",
-+		     "qcom,sa8255p-geni-uart";
-+	power-domains = <&scmi11_pd 2>,
-+			<&scmi11_dvfs 2>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&uart3 {
-+	compatible = "qcom,sa8787p-geni-uart",
-+		     "qcom,sa8255p-geni-uart";
-+	power-domains = <&scmi11_pd 3>,
-+			<&scmi11_dvfs 3>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&uart4 {
-+	compatible = "qcom,sa8787p-geni-uart",
-+		     "qcom,sa8255p-geni-uart";
-+	power-domains = <&scmi11_pd 4>,
-+			<&scmi11_dvfs 4>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&uart5 {
-+	compatible = "qcom,sa8787p-geni-uart",
-+		     "qcom,sa8255p-geni-uart";
-+	power-domains = <&scmi11_pd 5>,
-+			<&scmi11_dvfs 5>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&uart7 {
-+	compatible = "qcom,sa8787p-geni-uart",
-+		     "qcom,sa8255p-geni-uart";
-+	power-domains = <&scmi11_pd 7>,
-+			<&scmi11_dvfs 7>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&uart8 {
-+	compatible = "qcom,sa8787p-geni-uart",
-+		     "qcom,sa8255p-geni-uart";
-+	power-domains = <&scmi11_pd 8>,
-+			<&scmi11_dvfs 8>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&uart9 {
-+	compatible = "qcom,sa8787p-geni-uart",
-+		     "qcom,sa8255p-geni-uart";
-+	power-domains = <&scmi11_pd 9>,
-+			<&scmi11_dvfs 9>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&uart10 {
-+	compatible = "qcom,sa8787p-geni-uart",
-+		     "qcom,sa8255p-geni-uart";
-+	power-domains = <&scmi11_pd 10>,
-+			<&scmi11_dvfs 10>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&uart11 {
-+	compatible = "qcom,sa8787p-geni-uart",
-+		     "qcom,sa8255p-geni-uart";
-+	power-domains = <&scmi11_pd 11>,
-+			<&scmi11_dvfs 11>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&uart12 {
-+	compatible = "qcom,sa8787p-geni-uart",
-+		     "qcom,sa8255p-geni-uart";
-+	power-domains = <&scmi11_pd 12>,
-+			<&scmi11_dvfs 12>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&uart13 {
-+	compatible = "qcom,sa8787p-geni-uart",
-+		     "qcom,sa8255p-geni-uart";
-+	power-domains = <&scmi11_pd 13>,
-+			<&scmi11_dvfs 13>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&uart14 {
-+	compatible = "qcom,sa8787p-geni-uart",
-+		     "qcom,sa8255p-geni-uart";
-+	power-domains = <&scmi11_pd 14>,
-+			<&scmi11_dvfs 14>;
-+	power-domain-names = "power",
-+			     "perf";
++&tcsrcc {
++	vdda-qref-1p2-supply = <&vreg_px11_1p25>;
++	vdda-qref0-0p9-supply = <&vreg_l1h_0p9>;
++	vdda-qref1-0p9-supply = <&vreg_l1h_0p9>;
++	vdda-qref2-0p9-supply = <&vreg_l1h_0p9>;
 +};
 +
 +&uart15 {
-+	compatible = "qcom,sa8787p-geni-debug-uart",
-+		     "qcom,sa8255p-geni-debug-uart";
-+	power-domains = <&scmi11_pd 15>,
-+			<&scmi11_dvfs 15>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&uart16 {
-+	compatible = "qcom,sa8787p-geni-uart",
-+		     "qcom,sa8255p-geni-uart";
-+	power-domains = <&scmi11_pd 16>,
-+			<&scmi11_dvfs 16>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&uart17 {
-+	compatible = "qcom,sa8787p-geni-uart",
-+		     "qcom,sa8255p-geni-uart";
-+	power-domains = <&scmi11_pd 17>,
-+			<&scmi11_dvfs 17>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&uart18 {
-+	compatible = "qcom,sa8787p-geni-uart",
-+		     "qcom,sa8255p-geni-uart";
-+	power-domains = <&scmi11_pd 18>,
-+			<&scmi11_dvfs 18>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&uart19 {
-+	compatible = "qcom,sa8787p-geni-uart",
-+		     "qcom,sa8255p-geni-uart";
-+	power-domains = <&scmi11_pd 19>,
-+			<&scmi11_dvfs 19>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&uart20 {
-+	compatible = "qcom,sa8787p-geni-uart",
-+		     "qcom,sa8255p-geni-uart";
-+	power-domains = <&scmi11_pd 20>,
-+			<&scmi11_dvfs 20>;
-+	power-domain-names = "power",
-+			     "perf";
-+};
-+
-+&uart21 {
-+	compatible = "qcom,sa8787p-geni-uart",
-+		     "qcom,sa8255p-geni-uart";
-+	power-domains = <&scmi11_pd 21>,
-+			<&scmi11_dvfs 21>;
-+	power-domain-names = "power",
-+			     "perf";
++	status = "okay";
 +};
 +
 +&ufs_mem_hc {
-+	compatible = "qcom,sa8787p-ufshc",
-+		     "qcom,sa8255p-ufshc";
-+	power-domains = <&scmi3_pd 0>;
++	reset-gpios = <&tlmm 181 GPIO_ACTIVE_LOW>;
++
++	vcc-supply = <&vreg_l3i_2p5>;
++	vcc-max-microamp = <1300000>;
++	vccq-supply = <&vreg_l2i_1p2>;
++	vccq-max-microamp = <1200000>;
++
++	status = "okay";
++};
++
++&ufs_mem_phy {
++	vdda-phy-supply = <&vreg_l1i_0p9>;
++	vdda-pll-supply = <&vreg_l2h_1p2>;
++
++	status = "okay";
 +};
 
 -- 
