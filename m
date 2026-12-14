@@ -1,101 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797269714;
-	b=yooMdHCR87MolRuruR5Jj25ppD2GqAseVW2IdI0rseM+jqHO8yKj53v14XxWb2tVSmf2
-	 qnTuSLZ8Dxhyot1Mjkh9mKD/899n4GwKJjr3NTCOVQBFc/Ftp6GZciH0SQOg0xBi9GrQc
-	 SApjHMk0IhjFGIszViTMv3RV5vN09epCoWlkNQ7xifweP4JxUbWlpS3Rg1wzgltvg3ixr
-	 aDVS97CCeZ/okIDr77v014sd9nzWQnIHdi4DB1ITBJs1EAhnWhVEYV4lBc0aB34JJ9P3J
-	 Qvtb4nbPd4gw0r935iFgpOultIJziNTopwXjLOQsHTn6452tArme8T0AA7bqaPr8wLQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269714;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=M4ywIaeBE32rDH+riwKySxgPsUcBxKm8yB2Zo1m1NGI=;
-	b=xTywB5/c5mUPI1SIL4shn0F6P2JjjfayqDrq1wSKSrk72ulrcWNsZ0bjXb/9V8DSDI76
-	 djf0JDaHvbYtOQb8m8MLJOnv6C2P7ZTqE9st3vv/gDPVfP0n8seiQt4IUQ7a+wd3rKdrK
-	 DiAemdm9tNol5jvwpucrc7Ej77i7eIYQsFFvS/ngVWElihvi1p3ExCL/JN/rUXxwJkIvx
-	 8fpU83JyMWa6qu8z8lgoFI/cq6SdE6wQIxkokCfxMf+SSuabUuq/Qh585P9CcJUAzro10
-	 Xm6Tiw0tjVfy1ebNpURlD6WdY5QDxz/sBYHepIU7OJzbvvSl6RyM1eErxFbHbV3UpYQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U7XTylbu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797269786;
+	b=IcQTGsc08rDUUqq5lT9ikGqB3/ZjI7B/bQxLpuxYQvPVn4jFd7Anu+n37UiPvI85RjNQ
+	 mo1OiEfAJhS0Caara7RLCoy25cRWomZoIu+0ZCa0f2aXBCTkFUW9iAp4luD0jzQaTpuV7
+	 wDDzRs353D+yTFu/22qJBT+t6hihzHIWh/yXt5oP2T67A2kgDacEqvOzdJxEFb4egw9sJ
+	 jEv/7BiSwj1j0Fy7/YokFGZsORrsisEQJnTyRLQlvDRGvKvhbrOni/irSE3y2C0prK3cW
+	 YSFCF/oroM373FqMEZIMszda6rQR1wttMpuKFx49qg3d3wk3GE3i37m75xYWlITP2nA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269786;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=ER7+ah3cx/jSE6V9wLQW8IAvKtQaZ4453CReqMvhHCU=;
+	b=bINZIcsh6q6LKNDWhJ3x8AgX2CNOKhpCSt6qkpyB+eFHQq7pD25S7yPO/H7bJGnEnRd5
+	 KqVv2z60NyN4IgLnG8rvj5gfPVT63YFo1gwgVOZK2xoLNo4C2j2FBYVajkmpoxLIGUUpO
+	 BIb9pyR/vgLKpN2o9FT5ly3jir4jLHUGy5mpWMCP7E2em3M2c4VGWcV8uer/raHS+RMgT
+	 tNfbSszFPBnxi+AE/LNLHQHF0leMTP3OdKIUtydQls5yyI826SBIq3ukOcosuT5eaqs0n
+	 ZR7TeIRxTzpTGPdpxroOqBxjJo1LlGXQEJxgT96FUW8KWfQD4TeUyL7F+H6wa0SlK+Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=gXCQczRf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+Received: from sender-of-o53.zoho.in (sender-of-o53.zoho.in [103.117.158.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D660E606A31D;
-	Mon, 14 Dec 2026 17:35:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21150606A685;
+	Mon, 14 Dec 2026 17:36:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21150606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U7XTylbu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B64C91F01564;
-	Mon, 14 Dec 2026 17:35:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797269714;
-	bh=M4ywIaeBE32rDH+riwKySxgPsUcBxKm8yB2Zo1m1NGI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=U7XTylbuesesrMk6fzBucvuLcPWpx8U332typXRihncCum+FaojsM+LQhe435D+dx
-	 DO1atLHrMj9rCQj4JZRhw+yvfhvFqonmyjl0goAm+cidWWMqJT/ILH3wBFrlAWJH0N
-	 M5tz43puVGT258zvAmegkxOpPNdNlvG2BPRg8GmGaUi3nww3SQqG6iNY8ysvwNXcBQ
-	 ZXTgv648HJ29UWf0Qs/MEYkuQW9spbxrsQyScDerhNJw736Wjx5dcOcOD1yIttYGw1
-	 cZUnPq7tD0U88ZE/F1C0zo+c88mc0SLQ7xyXBCv9YDp1sdap/TvPxI+Ob9WdQm+p9F
-	 qyUJCB7iqahSw==
-Date: Mon, 14 Dec 2026 17:35:02 +0000
-From: Lee Jones <lee@kernel.org>
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: linux-kernel@vger.kernel.org,
-	=?iso-8859-1?Q?Michal_Miroslaw?= <mirq-linux@rere.qmqm.pl>,
-	Niklas =?iso-8859-1?Q?S=F6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>,
-	Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Aidan MacDonald <aidanmacdonald.0x0@gmail.com>,
-	Al Cooper <alcooperx@gmail.com>, Alex Dubov <oakad@yahoo.com>,
-	Allen Pais <allen.lkml@gmail.com>,
-	Apelete Seketeli <apelete@seketeli.net>,
-	Aubin Constans <aubin.constans@microchip.com>,
-	Binbin Zhou <zhoubinbin@loongson.cn>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Cavium Inc <support@cavium.com>,
-	Christian Loehle <christian.loehle@arm.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Georgi Djakov <djakov@kernel.org>,
-	Guangshuo Li <lgs201920130244@gmail.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Hiroshi DOYU <Hiroshi.DOYU@nokia.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	Jaehoon Chung <jh80.chung@samsung.com>,
-	Jan Glauber <jan.glauber@gmail.com>,
-	Jarkko Lavinen <jarkko.lavinen@nokia.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Josua Mayer <josua@solid-run.com>,
-	Juha Yrjola <juha.yrjola@nokia.com>,
-	Kamal Dasu <kamal.dasu@broadcom.com>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
-	Lars-Peter Clausen <lars@metafoo.de>,
-	linux-amlogic@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
-	linux-mips@vger.kernel.org, linux-mmc@vger.kernel.org,
-	linux-omap@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Paul Cercueil <paul@crapouillou.net>,
-	Phil Blundell <pb@handhelds.org>, Pierre Ossman <drzeus@drzeus.cx>,
-	Pramod Gurav <pramod.gurav@linaro.org>,
-	Ritesh Harjani <riteshh@codeaurora.org>,
-	Robert Richter <rric@kernel.org>,
-	Samuel Ortiz <sameo@openedhand.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	Tony Lindgren <tony@atomide.com>, Ulf Hansson <ulfh@kernel.org>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
-Subject: Re: [PATCH 00/13] mmc: Assorted bug fixes across MMC host drivers
-Message-ID: <20261214173502.GO4353@kernel.org>
-References: <20261123191703.179283-1-lee@kernel.org>
- <CAPx+jO84v7nKe7h+x00MiDw1ZC19Q7t9rjwTMuiOO63ZVSq-bw@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=gXCQczRf
+ARC-Seal: i=1; a=rsa-sha256; t=1797269772; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=b/E92msM22WmmNSirrFoxc4r3Eb1dOwj3lITzslXwOt2blWqpkwi70Ah8evn69SUj76S+tV2vmunOPLG4ai6zsstKLyiclPOI2S9V7aQsMT4tbR3Hp3PYshPv505FPcUPtDxaQq/MqxfHqeXJrWheXWkxRdhzVtyVpUgUB4FcWE=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797269772; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=ER7+ah3cx/jSE6V9wLQW8IAvKtQaZ4453CReqMvhHCU=; 
+	b=JFNzyt3peobOQRp5RHJ8NETmMb8px6ws4SGwE0vsDS93ql68vsnarlGif5uryskWLIX1FYYId1ZNXHt7/QewPoYj2uSGs125+W5JY0xpFehg9fD9y3+m6oMPniG6jReYBao4GuFk5zTrRji8RAAJlaBwkUxIVsSXSETKyHUyk2Y=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=gXCQczRfaIxx+9ZCLt0Pikbla/V9EYB9oFU/kK4IARNuc6brC6jZvPZCeroB0HtYHQAPqZuLgyqwQdaGed5GRbrR9ExHxzkFI1jY+rXbjEYAmuWWvhm4b179rDRqyQXBUvrxbuEwRmfflEXYzL1Z9bM4fBANBLiM+yNjZYZ8rU4=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=ER7+ah3cx/jSE6V9wLQW8IAvKtQaZ4453CReqMvhHCU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797269770878683.2263387151593;
+	Mon, 14 Dec 2026 23:06:10 +0530 (IST)
+From: Aditya Choudhury <mail@inferno0230.in>
+Subject: [PATCH v2 0/2] interconnect: qcom: Add Camano interconnect
+ provider driver
+Date: Mon, 14 Dec 2026 17:36:04 +0000
+Message-Id: <20261214-camano-icc-v2-0-50874871a9c4@inferno0230.in>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -105,56 +61,58 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAPx+jO84v7nKe7h+x00MiDw1ZC19Q7t9rjwTMuiOO63ZVSq-bw@mail.gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22Oyw6CMBBFf4XM2pqZFp8r/8OwqGWQMbHVFoiG8
+ O9WNHHj8tzc1wiJo3CCfTFC5EGSBJ9BLwpwrfVnVlJnBo16TZpK5ezV+qDEObWjjS23ZtXUXEI
+ O3CI38pjLjtWHU3+6sOveDV9H5HufV7qfrZXUhficLwz0Vv+uDaRQOTTGGotEFg/iG44+oDa4F
+ A/VNE0vPEW8UNAAAAA=
+X-Change-ID: 20261214-camano-icc-917a4835fde4
+To: Georgi Djakov <djakov@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Aditya Choudhury <mail@inferno0230.in>
+X-Mailer: b4 0.15.2
+X-ZohoMailClient: External
 
-On Mon, 14 Dec 2026, Ulf Hansson wrote:
+Add the RPMh Network-On-Chip interconnect binding and provider driver for
+the Qualcomm Camano SoC (e.g. SM7550).
 
-> On Mon, Nov 23, 2026 at 8:17 PM Lee Jones <lee@kernel.org> wrote:
-> >
-> > These issues were reported by Sashiko.
-> >
-> > None of these changes have been tested on physical hardware.
-> >
-> > Lee Jones (13):
-> >   mmc: cavium: Remove MMC slots before destroying slot platform devices
-> >   mmc: cavium: Prevent slot_pdev[] out-of-bounds write during probe
-> >   mmc: sdhci-msm: Resume runtime PM before accessing registers on remove
-> >   mmc: meson-gx: Fail request when descriptor chain DMA mapping fails
-> >   mmc: jz4740: Skip DMA cleanup in PIO mode during post_req
-> >   mmc: renesas_sdhi: Guard host->cmd access in internal DMAC issue work
-> >   mmc: tifm_sd: Synchronise timeout handler with request completion
-> >   mmc: omap: Shut down cover timer before disabling cover BH work
-> >   mmc: renesas_sdhi: Disable internal DMAC BH work items on release
-> >   mmc: jz4740: Apply DMA max_seg_size limit to unified tx-rx channel
-> >   mmc: dw_mmc: Disarm central watchdog when ending a request
-> >   mmc: renesas_sdhi: Fix SDIO manual tap correction in SDR104 mode
-> >   mmc: sdhci-brcmstb: Handle absent optional sdio_freq clock in probe
-> >
-> >  drivers/mmc/host/cavium-octeon.c              | 17 +++++++++++++----
-> >  drivers/mmc/host/cavium-thunderx.c            | 15 +++++++++++++--
-> >  drivers/mmc/host/dw_mmc.c                     | 14 +++++++++++---
-> >  drivers/mmc/host/jz4740_mmc.c                 |  6 +++++-
-> >  drivers/mmc/host/meson-gx-mmc.c               |  7 +++++++
-> >  drivers/mmc/host/omap.c                       |  8 ++++----
-> >  drivers/mmc/host/renesas_sdhi_core.c          |  9 ++++-----
-> >  drivers/mmc/host/renesas_sdhi_internal_dmac.c | 13 +++++++++++++
-> >  drivers/mmc/host/sdhci-brcmstb.c              |  6 ++++--
-> >  drivers/mmc/host/sdhci-msm.c                  |  8 ++++----
-> >  drivers/mmc/host/tifm_sd.c                    | 16 ++++++++++++++--
-> >  11 files changed, 92 insertions(+), 27 deletions(-)
-> >
-> > --
-> > 2.56.1.750.gf70dc682cf-goog
-> >
-> 
-> Patch 1-5, 7-11, 13 applied for next, thanks!
+Tested on the OnePlus Nord CE 4.
 
-Superstar!  Thanks buddy.
+Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+---
+Changes in v2:
+- Drop the dependency on the clock series, use placeholder clock phandles
+  in the binding example (Konrad)
+- Drop the node forward declarations and order the nodes like eliza.c
+  (Konrad)
+- Put each of_device_id entry on one line (Konrad)
+- Add qhs_sdc1 to bcm_cn0 (Konrad)
+- Set qos_requires_clocks on aggre1_noc, aggre2_noc and pcie_anoc
+  (Sashiko, Konrad)
+- Make max_register the last register offset, not the region size
+  (Sashiko, Konrad)
+- Link to v1: https://patch.msgid.link/20261214-camano-icc-v1-0-c033a3a011a0@inferno0230.in
 
-I hope all is well with you.
+---
+Aditya Choudhury (2):
+      dt-bindings: interconnect: document the RPMh Network-On-Chip Interconnect in Qualcomm Camano SoC
+      interconnect: qcom: Add Camano interconnect provider driver
 
--- 
-Lee Jones
+ .../bindings/interconnect/qcom,camano-rpmh.yaml    |  133 ++
+ drivers/interconnect/qcom/Kconfig                  |   11 +
+ drivers/interconnect/qcom/Makefile                 |    2 +
+ drivers/interconnect/qcom/camano.c                 | 1729 ++++++++++++++++++++
+ .../dt-bindings/interconnect/qcom,camano-rpmh.h    |  143 ++
+ 5 files changed, 2018 insertions(+)
+---
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+change-id: 20261214-camano-icc-917a4835fde4
+
+Best regards,
+--  
+Aditya Choudhury <mail@inferno0230.in>
+
