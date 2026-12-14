@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797221628;
-	b=DhFA8/kGLa+fltO4LnY1Nlbs84Lm3n5tc78V9TcBSFRuiv9F8DuBMYuig05O156EHpox
-	 1U0ayQqrqqR4klTPNVFmT6EJ+cVdJraqY4Q9rMCK63+OvWMofniireTTmO59EcZ5cDAiN
-	 kXTNpqVe7f8s7mC7R4LCT1jZWLWONeUv5xLfO4z971+xvg+7ZEA4OcBeK6LUdNWs2T5yP
-	 wno7tI1aIaogzzcuZMvBXFTN8Xcg2Nc5aQMhFNA56iBRLVTUFa8b/K06GuVIGHlv4TzDm
-	 fqd2GPPrKWanxbXM3f3mwHavmjPFkRiIZ6qjfkw2sf2Zh7/kgt3wr8krgJW/hpPgMMQ==
+	b=LdSdzaHjbjukqsiwN0Xasvl/NluuX0X83Eqe9ThvnJwBp5pIWkPykcq1fbred44jRc/7
+	 m7K661jbKlIO99gHdSO1aAkEPEXMriTQqAn+9gsg7TaBIFHuG48BVNeAMmu1Taq8E3han
+	 MgXUONQ89iSCl2ituLdvP6+SXlTG0gKaB2ijieePV01MU2J+K7uyZsGddxrEUWYjDDudo
+	 qAJTUgTlrAw5C0Ue0IIkNi8xdg6ASQpC+14pOMIwSVoyp2QIPHtoT026QwJpQ3eUxMsw8
+	 ur4mkprM8xk1IdYTV72lJsLMWEMcxNRCSWnYd5iaDYgwlvWMEwReUGpFjKPB13OXE3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797221628;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
@@ -13,98 +13,99 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=Q5b1UbwBrIqiO9cTXlYyv2C5anzmLlQcXEYmpPpEubE=;
-	b=ORNFNt2pTYe4tK/GyvUT1D8Iu6n9jX1HDHmm9gB64wiSutqNyLGO6kCC5Obm5O2oR3sm
-	 LiP3OPRxn9Q1Go8/O9T489i34KxGsJgYpoRKjtHnO+Zj2SoU9wbXnrDu0v7J2QMWMmgXu
-	 wIa3xstI6g4Qabi+0OI7SWMUs1Y1jgLKs4sFogCcHlZQJ9QONrmZI2EHaN9agIUhcKTIX
-	 jchY0ad5T8lRsffIU4ejf/lmapl+DsHMzwp0L2YO+AEXj83odeqmqjw9k2rYhOrg382y6
-	 TawpK9RIxg1J0xcxklMHV/4gAdhWDyJAzKT8rDnm7HIw0U4to1m8aV+4eLNu6R2koaA==
+	bh=ANl/x++uK4KjRQMaDcubp2sv3wuyQzDUSeQ8wj1cYZQ=;
+	b=5hiFD+dJADenNdxMS6h/nglcHOJuYYspeer5sWxLqcGJAsKb1TaDkLRF0RKa3wfTnOk3
+	 aHwnOwfsNMrdsfhjP7MVk1XsfdspQjUJooYko0uZzKt6I/c77uozcdZbUsIM2FmeMt+n0
+	 OXavBdzWT5AuKrUtEM9HxDZbhg+AtFT3TJQdb9ftP6Oz35DR4l8nfWYT41/5+64Mvfyhy
+	 b8qiyJXQkuNSVYDA3aUltElljSiJLuwzSaIONeB5SY1ZJjnoHA7gx4uyOIuPbwwUnzADZ
+	 A6dnF6udgwc9eYOW0+S+KJiN+l2qhK1dGSUchjdeG9P11Zs/gmziiWC6p9o7zzzSdgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kd6001A1;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SaKRoZeh;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lKgaHFL1;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ggMfoKD7;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A194606A699
-	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 04:13:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A194606A699
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EBF9606A32D
+	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 04:13:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EBF9606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kd6001A1;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SaKRoZeh
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE3euMj3202716
-	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 04:13:46 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lKgaHFL1;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ggMfoKD7
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE3f9dO052560
+	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 04:13:47 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Q5b1UbwBrIqiO9cTXlYyv2C5anzmLlQcXEYmpPpEubE=; b=kd6001A1c9z8Odtb
-	B6gHcdmT0ibe9dg+eI3ORkYgWQpchqFOTlX5P2qGGWzZGThMr6sWHmpZ2Dz0leNI
-	LRbPM5pBREyfMfYWjdV9ojauz+3bCmSSiPZQZZAOrMqx/dI/SptSL/uG/XDEbhIP
-	ZP8pquTm9Y9b/1bnVw/Dl9YmNcflkWMvagU9HuPZmfIJIvk4ykoJVGuriPXj0552
-	oCgj75dHTIHSYF9jzTHHnh/+dn2N6X6Tyjq8xjckFKr/yeCjqGurwpUHiPBXXZKh
-	BIFb+zJVmIIPv1b3vd3Ti3SXTfHdh95QGjc4j1bDcXxdGmuAkJmey/gvYftPOWjH
-	ZVK1Kg==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyjnvbdg-1
+	ANl/x++uK4KjRQMaDcubp2sv3wuyQzDUSeQ8wj1cYZQ=; b=lKgaHFL1nk+NKkW5
+	DbEhP41oofvZibBIph1docMowWBvBRLDshaSYO1Cu0EiZ/YZzkW16+qYHbdeSkc4
+	eQWGGPX7fzRBJzjgKoItx0w+9z4U3Omp3OBXXRxmb9Fk/6GunPIO+p5KR319Ilxj
+	4BrFs5cXJkm7Qx8ZdZ/vvXtxA23WkoircKnZ53RyxCliUptQmYkeUeH+slzmhB8U
+	x+7X0LIN9Se/MiQziv5q62o5GxEXQuS0fl5hpOeUObceuUlSTSXEF7F22kJf19Tc
+	++8p9Qx1Ho/baKRNOfpMF4E244pV9/IYU35gXifretis1rCUSvYxSSYCt7HmHaMS
+	xS6aJA==
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyj349vk-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 04:13:46 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-375bac6bd21so3617249eec.0
-        for <linux-arm-msm@vger.kernel.org>; Sun, 13 Dec 2026 20:13:46 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 04:13:47 +0000 (GMT)
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-30bcb065bfdso4250346eec.0
+        for <linux-arm-msm@vger.kernel.org>; Sun, 13 Dec 2026 20:13:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797221626; x=1797826426; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797221627; x=1797826427; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Q5b1UbwBrIqiO9cTXlYyv2C5anzmLlQcXEYmpPpEubE=;
-        b=SaKRoZehhgkPAatNArDqzWD8xDPFpYDBVqfTZ/hqX5z/ErE7Et2y8D7j4XvyvHizjT
-         pSHc4O14+Z2sF0oEIryDstFyY8pfFNeeDWRE0dNeWUxrjHKRftir7vVKKqwEhp/oxayp
-         wH4CZ7ghJ5uirojwf28LWQYCHhzaf7aonRk7sljYFloszZb7ajDl06ADU9tdCAPvPEz1
-         xqPvGA7I+r0trLZrDrcgIj3tQrd0c8FciEmbwyawsB9zj3dbb8eHptSFfxxAgeZwgB8I
-         2/nFG2kcxoS1sirca5k5zRMN7LjOXB8xDIj0XsCe5QWDxHkRhWX8fZ0u2tB8auSRjFjx
-         w1fA==
+        bh=ANl/x++uK4KjRQMaDcubp2sv3wuyQzDUSeQ8wj1cYZQ=;
+        b=ggMfoKD7RwvQO4FcVMO9AusNZ2a2JFtbQPX3zsrRiIcyoqHKIIuJF1FMC6XNNuRQhC
+         zX58UfLVRGM756IvXApOS0Ev2UdSPqS3JbkVPvcAPeZ138NGv0BrN+uQ/git9yRyLzIB
+         8jbpbzxle12wnuSMEB2qcSLlqfF+lvVpVBZFHTH8WOhGqaIPvc83xt3KLZl1wp0p0t+p
+         x5z69b8Y39QbWB9NL5CEg/ecmVmYgYn7C9FD2wCdHpXcnGfdgOSDgclXxiNXJmuMeIph
+         lGzi0d1C8h8sijnPAhirvtzrWZGk9fri9rX6hQdnx9E99ze5wlrTNxHvwDCwTOH+U7tC
+         WujQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797221626; x=1797826426;
+        d=1e100.net; s=20260707; t=1797221627; x=1797826427;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Q5b1UbwBrIqiO9cTXlYyv2C5anzmLlQcXEYmpPpEubE=;
-        b=oZcHMHQAUxv3luwu88SIuUN2ZBAL/8sb7Wh9hXF/zo9HYzX2ic9ypro+rP+9uNiUoP
-         OWRSfAuuTXwtvFgeb0qvbCTdHeEIeBsZCil6zkCSb3/B1260y/T2HAg69XCuuAfxkRbL
-         85tGF3Ownt8CfqYOHG8XrlGXGGLFsq6jslD47TVYOIUJmZooivFImhEYnVUPazB7kaEO
-         K16v0lKl+2mr8Lwzu69M/es2WIdC59qIvorscQ/bbcgZjV+qJoc1ycsMFZBr5YDtpQQE
-         8IDwVH8mmDVK+cRohs1CPkol/08YL0yb7WIofVHB8wI8fQMaVPZX33SpEgY6fvRa4z1W
-         3xkQ==
-X-Gm-Message-State: AB4q+uEWWxuTIglqPVRSxiwOyj6n0jaRbSwe4T3WbzEvAicOkKV/1Nnq
-	v23ExVp2cwn1ILexFcLiXdFa8QpyFflM0XWRclsmeRM3hIID2Qt3hy1/+QTv1AaoempkzUsihcv
-	2McNhOQZUIbVr4MxOZbfpYx/2dYJKrJl0rkpDJF8iCxSKf53MHj179+lWtr16Si4UnBIp
-X-Gm-Gg: AZFdTZfIoR3+YI0tlAte+jw9H394viUIkAMiCjCNl5nPd2PeLIFustDBfB+NrEdrnfJ
-	+5XC2mIp9RbrDLJk27rvKNu09ovG4GFK/MzoDtOlu0TWlKUrSYajjcRb1auz00jCogc0COlkOk+
-	OYbYqQwkXxFFjB7LqxHtzGYaSpJMnlbrAzqLOvqncFSAe1C3bcxEpwiQj73c0TXkOM8H+5rA4Uz
-	MFuG4kwaUJzmQWv443moIn0akP4RsDdxIAvhq/AAklYY0nWwnwHUHfjnlQRi4/Bmkw2DSw5y4w1
-	BJxj8cGeZPy1Z4stB/8JA95A+KIT64oniZR0cgr2t+bkDH3epMzFWm0zgNPI7nv/GMHKkieXXuV
-	/2WPgXgHuBfMhHI5ULxtTh7Kyh8WhZVHJHcqg0NRec1yAdZZmUf+PosqpkCqnjsk+HWCvwy8S6F
-	3xUmjPwirEnuGCaIoVLCZJrNrZ+g==
-X-Received: by 2002:a05:7301:fc0c:b0:36a:2f6c:490e with SMTP id 5a478bee46e88-389f4879bfdmr5340195eec.6.1797221625612;
-        Sun, 13 Dec 2026 20:13:45 -0800 (PST)
-X-Received: by 2002:a05:7301:fc0c:b0:36a:2f6c:490e with SMTP id 5a478bee46e88-389f4879bfdmr5340184eec.6.1797221625039;
+        bh=ANl/x++uK4KjRQMaDcubp2sv3wuyQzDUSeQ8wj1cYZQ=;
+        b=M6LnRfPdjRzav90BRq/l8SS+HMOUYtKm+OBBNY6SgYkLWKnb1RlbjZF1HJHqt8w8hy
+         /SCvQZ42+zq2bmXYhrRBtrISLau6SQ9AelTR6PmTCY6cGAZhc/SIGk/dvQgwzZGe7Ep2
+         eeq2vvDDAZ006AXiB03Uw3dj83OAJvd7t2OG7InKAxKf5628//Z7wIXfsb8tAuVWkCJg
+         Y7aZHUgs9hUk9+JUWNH5+xGGxi/XA/JQP/dmVV9vjciE6FjS2a4Q0/t8mAP2+G8Xkny8
+         z6kszpopigejDLDpRIwh8E4oVz3SZ7d8JliKUcRT0KSQuiHniKObMAU88WH2MN7BJX0Y
+         sYag==
+X-Gm-Message-State: APuU4Z93eU79wQECpvwOtVl7wabsq5SdKR6eE215Uv7xZ0l2wxEHZKaD
+	quStIcyKBCUT9gkQ3uDNYU5EnQalB0jxzJh3+cxLfGH4a4889qG8kaMiTRr8nPsM8uKCMpDpSHn
+	UUq+/q9drV7LolPL75Eo4Ckp23XGdYvgzH1QIUc+RqOg5TKiTZy4XelO69QipVkweyRLl
+X-Gm-Gg: AZFdTZeEEnEPpaenboByERl4kXBJAknXWgtorolmPlL1hnpGWGN/J3wLncvw+v3QKow
+	dySZzBrywweHxeZgQr+PYQGqVB1y1tuZr5COhkYMwRpm5oeHq6tK0bBL45IjzIv3PJT6M0w/4iC
+	owtrYjAs3YAWEOseK4nPCeVa8YZBbO9W+QYV9wNnlyMbsdVL5tB/B4T5HteHHDrdAN9lyzGjxlN
+	a/K3czUSBIYmUqLs2m/yxTR0RQ8FGMZiO9C/7Pc9k6b/+10oPTENbu7zuvyLud+ADu6gYBoyf0Y
+	MJlMTwYzvcKVAsvuN9A96fsUnCz2Sg64rAyOXYXIMOJutAjaTCjxaj3yBMWnYvPHlMj7+2xUn2N
+	j+FJnE74NcEXrr4RSqrJ0mDXz1N03HjdHOwEtf37A/ilI08J395KEz28VQ4yDV7ABtnJN0pOLUb
+	tA3hKKvA8ga8kl8Q3e1fYfwOjz7A==
+X-Received: by 2002:a05:701b:2415:b0:184:992:c9ec with SMTP id a92af1059eb24-1b621bde548mr3927516c88.38.1797221626553;
+        Sun, 13 Dec 2026 20:13:46 -0800 (PST)
+X-Received: by 2002:a05:701b:2415:b0:184:992:c9ec with SMTP id a92af1059eb24-1b621bde548mr3927500c88.38.1797221625981;
         Sun, 13 Dec 2026 20:13:45 -0800 (PST)
 Received: from hu-fenglinw-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622146e01sm19741811c88.9.2026.12.13.20.13.44
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622146e01sm19741811c88.9.2026.12.13.20.13.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 20:13:44 -0800 (PST)
+        Sun, 13 Dec 2026 20:13:45 -0800 (PST)
 From: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
-Date: Sun, 13 Dec 2026 20:13:36 -0800
-Subject: [PATCH v4 3/4] rtc: Add Qualcomm GIO RTC driver
+Date: Sun, 13 Dec 2026 20:13:37 -0800
+Subject: [PATCH v4 4/4] soc: qcom: pmic_glink_gio: Create RTC consumer once
+ the service is up
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -116,7 +117,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-gio-framework-rtc-driver-2026-10-12-v4-3-0de36b8ff895@oss.qualcomm.com>
+Message-Id: <20261213-gio-framework-rtc-driver-2026-10-12-v4-4-0de36b8ff895@oss.qualcomm.com>
 References: <20261213-gio-framework-rtc-driver-2026-10-12-v4-0-0de36b8ff895@oss.qualcomm.com>
 In-Reply-To: <20261213-gio-framework-rtc-driver-2026-10-12-v4-0-0de36b8ff895@oss.qualcomm.com>
 To: linux-arm-msm@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>,
@@ -127,250 +128,154 @@ Cc: David Collins <david.collins@oss.qualcomm.com>,
         Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
         Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
         linux-kernel@vger.kernel.org, linux-rtc@vger.kernel.org,
-        Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+        Fenglin Wu <fenglin.wu@oss.qualcomm.com>
 X-Mailer: b4 0.16-dev-17187
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797221620; l=7060;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797221620; l=3991;
  i=fenglin.wu@oss.qualcomm.com; s=20260324; h=from:subject:message-id;
- bh=YdvC4AllEvJim7CE3ZnqwtSmQ47MOPxG7SMWmZTVxbw=;
- b=n2PZdllR9DmjcS9mjmnT7S46YAqJ4c56kYvvnHgNtq0hSRgC8xNB1RxdKsi9IzNe+jpikl1vU
- pTZLuha6tglApwO4P2RppLzDjfqsRsNI65Dc73DDm/XSg6lsAAvb+aG
+ bh=r2mRfFnyf2Dif7zWqJ5XLODpPT5XsmC19eO8cysmhUc=;
+ b=B+LuxepXo7aWPIcnsOWFkxf3Rgo00BZ2v7wZ97A9lpFsCkel5oJI7wvbTY69iZeZ3qlgioISP
+ AtsChEqy7AxBLXrHEtntmFqERR5Y82S1S1bPp6GI4zaEVwdvSl7agUV
 X-Developer-Key: i=fenglin.wu@oss.qualcomm.com; a=ed25519;
  pk=hJdt3E7o54lql+miD2GaxwF74cDyhgNwMbmFOZ46bRU=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAxNiBTYWx0ZWRfX+B4o3jbJ/F3N
- BRLjlRkyJb8DoeIynPzeQYlk+ght7VuzIAjnoJSysbT3k+6HSFPbmSue+RGb1oSVWdEgh3mQEUG
- emSQgvUGSF1kdZBD9SM2LJYk5ZHTk2epXgRQFGO/lCEnQJ12exXK3TYkYctpAAVI1yhxIZxjdh9
- 1QMG/7/KZbVYNmdVnCqMlGepizWyZ5hfQZ9ZWkKOB38TRvn1hxYDtEeWPazHJjAIBHloGHF2U/j
- jfhoo+pbbIPr1b4PlKihLTbCHgYVbbqoIqmtNFrAC5ZR51YXe/Dbqg0T0DieakXYyFjFlZLxFqA
- cJzGEC1re93umivxUByS8g62Pt9TYyEZFbt8KEljzKEVcGhTVoMIp+sV1OSSZOj1vbPrbvY6IFP
- hlk7rvmbict1IKL5+VBI/cAmsdb5y/tVqzFpNmjaATwcRIkYcUml1D/iwlFozU6xQPzFjxL0rm8
- f0GwX4EEmsU72/hmwUw==
-X-Proofpoint-GUID: 3CLdorXS9KRiPR0Cqduy4Hzj6G7hvzAW
-X-Proofpoint-ORIG-GUID: 3CLdorXS9KRiPR0Cqduy4Hzj6G7hvzAW
-X-Authority-Analysis: v=2.4 cv=V/joQuni c=1 sm=1 tr=0 ts=6b1f6cfa cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+X-Proofpoint-GUID: SBK8rzlvtMwyn5bNwxFmg_q_-PcE3VWy
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAxNiBTYWx0ZWRfXyw5r1xaTI08J
+ /OI7LYdeaf0z2c6/6JU4AI9kCXUM50AMajIJjxl+qpYxgOpdn5IpA7+wobeZKbPCzBYPHMCUjCt
+ Xp9Ok5RxGrtoyDNF6BGmMGYEERyPFpEbWMNMwM5rHK0kolTk51thvC+XCQs4ZPYDeiLZWAPWv0H
+ 5JWuxhqajXGPyE9OGMax4H6wRmrzKq4UoY3YBQy45fRz/7hsDKDepWWUYxYVDlwul2lpjRyqh13
+ t/RLpshg2vIde+dT+nMzQ5wG5ME6HIOmAtHocQf+/jVYJ4Yjb0AsGWJEu4nVIpViyxP9YJHU0gz
+ a06JIDN78Ufj2os9XCqIAxNAPnZXgLHiy7MRT424hbd2Rp7ELoJtOSWUK4GSxmcTHKk81R4zd5i
+ W+cFx0ZYEAdnJx0W52WIMfGxSNbIzDsPVPQekOCCQMZvtnlyhIs2Gmvr/GxGtAsa06x8ltcZCaO
+ +WyKV+mUgESMm19Ur7g==
+X-Authority-Analysis: v=2.4 cv=M4HYuCws c=1 sm=1 tr=0 ts=6b1f6cfb cx=c_pps
+ a=Uww141gWH0fZj/3QKPojxA==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=EUspDBNiAAAA:8 a=ZQGgO5RXrHoI7YDIf3sA:9 a=QEXdDO2ut3YA:10
- a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAxNiBTYWx0ZWRfX8aPB8wX1TSxC
- FbMafAMm4HwLhgKb/rJtRMSZJhcW6ddtbxt62FYLdYdPqR0Q9PCx7UPOGHa5rFUKW8xLOpgA65L
- drmCVSN9v6fVYQrjJbhEjgRiDOM4wT8=
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=EUspDBNiAAAA:8 a=UtWU2CFeWAXV7vn0gRIA:9 a=QEXdDO2ut3YA:10
+ a=PxkB5W3o20Ba91AHUih5:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAxNiBTYWx0ZWRfX0CWGnK1RkHRL
+ eSR3oPleClo80fbPseqglo3gvtR3mCFSHEnt/uh5O1RKdVCMOf2DZCQ/y69ESx3KIO7WznNYplL
+ aF+3MPrEW31SXG74pie7DO51ymyy4pg=
+X-Proofpoint-ORIG-GUID: SBK8rzlvtMwyn5bNwxFmg_q_-PcE3VWy
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-14_01,2026-12-12_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1015 impostorscore=0 priorityscore=1501 spamscore=0
- bulkscore=0 suspectscore=0 adultscore=0 lowpriorityscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140016
+ lowpriorityscore=0 malwarescore=0 priorityscore=1501 phishscore=0
+ adultscore=0 impostorscore=0 suspectscore=0 clxscore=1015 bulkscore=0
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612140016
 
-On the Glymur platform, the GIO (General I/O) interface communicates
-with the SoCCP battery-management firmware and provides a set of TAD
-(Time-Alarm-Device) registers for reading and writing RTC time. The
-platform also includes registers for configuring an alarm timer and
-initiating device boot-up into different power stages, such as:
-charging only or fully powered-on system, based on the applied power
-source (AC/DC). However, repurposing this alarm timer has very limited
-value for an RTC driver because it does not expose an interrupt when
-the timer expires.
+The GIO RTC is exposed as the "pmic_gio.rtc" auxiliary consumer device
+of the GIO framework device. Create it from the init work after the
+PDR service comes up, so the transport is ready before the consumer
+driver probes and accesses the GIO regmap.
 
-Add an auxiliary RTC driver that corresponds to the auxiliary device
-created by the GIO driver, "pmic_gio.rtc", which manages the RTC timer
-by accessing to the TAD real-time register block through the regmap
-interface exposed by the GIO device.
+Since the consumer creation may sleep and runs outside pgio->lock,
+serialize it against pmic_glink_gio_remove() with a mutex that remove()
+holds while setting @removing, and re-check @removing under it.
+Otherwise the init work could pass its first check, let remove() bring
+the GIO state down, and then still create and probe the consumer while
+the parent is being removed and the transport is already down.
 
-Tested-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com> # Zenbook A16
 Signed-off-by: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
 ---
- drivers/rtc/Kconfig        |  11 ++++
- drivers/rtc/Makefile       |   1 +
- drivers/rtc/rtc-qcom-gio.c | 143 +++++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 155 insertions(+)
+ drivers/soc/qcom/pmic_glink_gio.c | 43 ++++++++++++++++++++++++++++++---------
+ 1 file changed, 33 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/rtc/Kconfig b/drivers/rtc/Kconfig
-index 73ec9230edfd..3fc264a4ff45 100644
---- a/drivers/rtc/Kconfig
-+++ b/drivers/rtc/Kconfig
-@@ -1863,6 +1863,17 @@ config RTC_DRV_PM8XXX
- 	  To compile this driver as a module, choose M here: the
- 	  module will be called rtc-pm8xxx.
+diff --git a/drivers/soc/qcom/pmic_glink_gio.c b/drivers/soc/qcom/pmic_glink_gio.c
+index ccc0b9a54ca2..d6433af6e909 100644
+--- a/drivers/soc/qcom/pmic_glink_gio.c
++++ b/drivers/soc/qcom/pmic_glink_gio.c
+@@ -11,6 +11,7 @@
+ #include <linux/completion.h>
+ #include <linux/device.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/regmap.h>
+ #include <linux/slab.h>
+ #include <linux/soc/qcom/pdr.h>
+@@ -103,6 +104,7 @@ struct pmic_glink_gio {
+ 	struct completion ack;
+ 	atomic_t alert_pending;
  
-+config RTC_DRV_QCOM_GIO
-+	tristate "Qualcomm GIO RTC driver"
-+	depends on QCOM_PMIC_GIO
-+	help
-+	  Say y here to support the real-time clock exposed in Qualcomm
-+	  SoCCP battery management firmware through the GIO (General I/O)
-+	  interface.
++	struct mutex consumer_lock;	/* serializes consumer creation against removal */
+ 	spinlock_t lock;	/* protects the transaction state and flags */
+ 	bool pending;
+ 	u16 pending_opcode;
+@@ -113,6 +115,8 @@ struct pmic_glink_gio {
+ 	bool service_up;
+ 
+ 	struct gio_write_req write_req;
 +
-+	  This driver can also be built as a module. If so, the module will
-+	  be called rtc-qcom-gio.
++	struct auxiliary_device *rtc_aux;
+ };
+ 
+ /* Must be called with pgio->lock held. */
+@@ -310,12 +314,28 @@ static void pmic_glink_gio_init_work(struct work_struct *work)
+ {
+ 	struct pmic_glink_gio *pgio = container_of(work, struct pmic_glink_gio, init_work);
+ 
+-	guard(spinlock_irqsave)(&pgio->lock);
++	scoped_guard(spinlock_irqsave, &pgio->lock) {
++		if (pgio->removing || !pgio->service_up)
++			return;
 +
- config RTC_DRV_TEGRA
- 	tristate "NVIDIA Tegra Internal RTC driver"
- 	depends on ARCH_TEGRA || COMPILE_TEST
-diff --git a/drivers/rtc/Makefile b/drivers/rtc/Makefile
-index 46f1a0fc2416..9cb76aac7897 100644
---- a/drivers/rtc/Makefile
-+++ b/drivers/rtc/Makefile
-@@ -142,6 +142,7 @@ obj-$(CONFIG_RTC_DRV_PM8XXX)	+= rtc-pm8xxx.o
- obj-$(CONFIG_RTC_DRV_POLARFIRE_SOC)	+= rtc-mpfs.o
- obj-$(CONFIG_RTC_DRV_PS3)	+= rtc-ps3.o
- obj-$(CONFIG_RTC_DRV_PXA)	+= rtc-pxa.o
-+obj-$(CONFIG_RTC_DRV_QCOM_GIO)	+= rtc-qcom-gio.o
- obj-$(CONFIG_RTC_DRV_R7301)	+= rtc-r7301.o
- obj-$(CONFIG_RTC_DRV_R9701)	+= rtc-r9701.o
- obj-$(CONFIG_RTC_DRV_RPI)	+= rtc-raspberrypi.o
-diff --git a/drivers/rtc/rtc-qcom-gio.c b/drivers/rtc/rtc-qcom-gio.c
-new file mode 100644
-index 000000000000..21102ad9f483
---- /dev/null
-+++ b/drivers/rtc/rtc-qcom-gio.c
-@@ -0,0 +1,143 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+
-+#include <linux/auxiliary_bus.h>
-+#include <linux/bitfield.h>
-+#include <linux/bits.h>
-+#include <linux/device.h>
-+#include <linux/module.h>
-+#include <linux/regmap.h>
-+#include <linux/rtc.h>
-+#include <linux/soc/qcom/pmic_gio.h>
-+#include <linux/soc/qcom/pmic_gio_regs.h>
-+
-+struct tad_rt {
-+	u32 ymd;
-+#define RT_YMD_DAY		GENMASK(31, 24)
-+#define RT_YMD_MONTH		GENMASK(23, 16)
-+#define RT_YMD_YEAR		GENMASK(15, 0)
-+
-+	u32 hms;
-+#define RT_HMS_VALID		GENMASK(31, 24)
-+#define RT_HMS_SEC		GENMASK(23, 16)
-+#define RT_HMS_MINUTE		GENMASK(15, 8)
-+#define RT_HMS_HOUR		GENMASK(7, 0)
-+
-+	u32 ms_tz;
-+	u32 daylight;
-+} __packed;
-+
-+static_assert(sizeof(struct tad_rt) == GIO_SVC_TAD_RT_SIZE);
-+
-+struct rtc_qcom_gio {
-+	struct regmap *regmap;
-+	struct rtc_device *rtc;
-+};
-+
-+static int rtc_qcom_gio_read_time(struct device *dev, struct rtc_time *tm)
-+{
-+	struct rtc_qcom_gio *rtc = dev_get_drvdata(dev);
-+	struct tad_rt rt;
-+	int ret;
-+
-+	ret = regmap_bulk_read(rtc->regmap, GIO_SVC_TAD_RT_ADDR, &rt,
-+			       sizeof(rt) / PMIC_GIO_REG_GRANULARITY);
-+	if (ret)
-+		return ret;
++		pmic_gio_set_state(pgio->gio, PMIC_GIO_STATE_UP);
++	}
 +
 +	/*
-+	 * VALID is set by the firmware once the RTC time has been programmed.
-+	 * However, the firmware can be configured (via the
-+	 * force-time-valid-flag-false devicetree property) to always report
-+	 * VALID as cleared, as a workaround to make Windows resynchronize the
-+	 * time after a BIOS to OS handover. A cleared VALID bit therefore does
-+	 * not mean the time was never set or that the returned values are
-+	 * wrong, so don't fail the read; only dump the registers for debugging.
++	 * Create GIO consumers after PDR to ensure the transport
++	 * is up before consumers use the GIO regmap device. Hold
++	 * consumer_lock and re-check @removing, which remove() sets
++	 * under the same lock, so no consumer is created once the
++	 * transport has been torn down.
 +	 */
-+	if (!FIELD_GET(RT_HMS_VALID, rt.hms))
-+		dev_dbg(dev, "RTC registers: ymd=%#010x hms=%#010x\n", rt.ymd, rt.hms);
-+
-+	tm->tm_year = FIELD_GET(RT_YMD_YEAR, rt.ymd) - 1900;
-+	tm->tm_mon = FIELD_GET(RT_YMD_MONTH, rt.ymd) - 1;
-+	tm->tm_mday = FIELD_GET(RT_YMD_DAY, rt.ymd);
-+	tm->tm_hour = FIELD_GET(RT_HMS_HOUR, rt.hms);
-+	tm->tm_min = FIELD_GET(RT_HMS_MINUTE, rt.hms);
-+	tm->tm_sec = FIELD_GET(RT_HMS_SEC, rt.hms);
-+
-+	return 0;
-+}
-+
-+static int rtc_qcom_gio_set_time(struct device *dev, struct rtc_time *tm)
-+{
-+	struct rtc_qcom_gio *rtc = dev_get_drvdata(dev);
-+	struct tad_rt rt = {};
-+
-+	/*
-+	 * The firmware requires the whole TAD_RT block to be written in a
-+	 * single transaction. Leave ms_tz and daylight zeroed, which
-+	 * represents a UTC time without any daylight saving adjustment, as
-+	 * the RTC time is always kept in UTC.
-+	 */
-+	rt.ymd = FIELD_PREP(RT_YMD_DAY, tm->tm_mday) |
-+		 FIELD_PREP(RT_YMD_MONTH, tm->tm_mon + 1) |
-+		 FIELD_PREP(RT_YMD_YEAR, tm->tm_year + 1900);
-+
-+	rt.hms = FIELD_PREP(RT_HMS_VALID, 1) |
-+		 FIELD_PREP(RT_HMS_SEC, tm->tm_sec) |
-+		 FIELD_PREP(RT_HMS_MINUTE, tm->tm_min) |
-+		 FIELD_PREP(RT_HMS_HOUR, tm->tm_hour);
-+
-+	return regmap_bulk_write(rtc->regmap, GIO_SVC_TAD_RT_ADDR, &rt,
-+				 sizeof(rt) / PMIC_GIO_REG_GRANULARITY);
-+}
-+
-+static const struct rtc_class_ops rtc_qcom_gio_ops = {
-+	.read_time = rtc_qcom_gio_read_time,
-+	.set_time = rtc_qcom_gio_set_time,
-+};
-+
-+static int rtc_qcom_gio_probe(struct auxiliary_device *adev,
-+			      const struct auxiliary_device_id *id)
-+{
-+	struct device *dev = &adev->dev;
-+	struct rtc_qcom_gio *rtc;
-+
-+	rtc = devm_kzalloc(dev, sizeof(*rtc), GFP_KERNEL);
-+	if (!rtc)
-+		return -ENOMEM;
-+
-+	rtc->regmap = dev_get_regmap(dev->parent, NULL);
-+	if (!rtc->regmap)
-+		return -ENODEV;
-+
-+	dev_set_drvdata(dev, rtc);
-+
-+	rtc->rtc = devm_rtc_allocate_device(dev);
-+	if (IS_ERR(rtc->rtc))
-+		return PTR_ERR(rtc->rtc);
-+
-+	rtc->rtc->ops = &rtc_qcom_gio_ops;
-+	rtc->rtc->range_min = RTC_TIMESTAMP_BEGIN_2000;
-+	rtc->rtc->range_max = RTC_TIMESTAMP_END_2099;
-+
-+	return devm_rtc_register_device(rtc->rtc);
-+}
-+
-+static const struct auxiliary_device_id rtc_qcom_gio_id_table[] = {
-+	{ .name = "pmic_gio.rtc", },
-+	{},
-+};
-+MODULE_DEVICE_TABLE(auxiliary, rtc_qcom_gio_id_table);
-+
-+static struct auxiliary_driver rtc_qcom_gio_driver = {
-+	.name = "rtc_qcom_gio",
-+	.probe = rtc_qcom_gio_probe,
-+	.id_table = rtc_qcom_gio_id_table,
-+};
-+
-+module_auxiliary_driver(rtc_qcom_gio_driver);
-+
-+MODULE_DESCRIPTION("Qualcomm GIO RTC driver");
-+MODULE_LICENSE("GPL");
++	guard(mutex)(&pgio->consumer_lock);
+ 
+-	if (pgio->removing || !pgio->service_up)
++	if (pgio->removing || pgio->rtc_aux)
+ 		return;
+ 
+-	pmic_gio_set_state(pgio->gio, PMIC_GIO_STATE_UP);
++	pgio->rtc_aux = devm_pmic_gio_add_consumer(pgio->gio, "rtc");
++	if (!pgio->rtc_aux)
++		dev_err(pgio->dev, "failed to add RTC consumer\n");
+ }
+ 
+ static void pmic_glink_gio_alert_work(struct work_struct *work)
+@@ -457,6 +477,7 @@ static int pmic_glink_gio_probe(struct auxiliary_device *adev,
+ 		return -ENOMEM;
+ 
+ 	pgio->dev = dev;
++	mutex_init(&pgio->consumer_lock);
+ 	spin_lock_init(&pgio->lock);
+ 	init_completion(&pgio->ack);
+ 	INIT_WORK(&pgio->init_work, pmic_glink_gio_init_work);
+@@ -490,14 +511,16 @@ static void pmic_glink_gio_remove(struct auxiliary_device *adev)
+ {
+ 	struct pmic_glink_gio *pgio = dev_get_drvdata(&adev->dev);
+ 
+-	scoped_guard(spinlock_irqsave, &pgio->lock) {
+-		pgio->removing = true;
+-		pgio->service_up = false;
+-		if (pgio->pending) {
+-			pgio->ack_error = -ENODEV;
+-			pmic_glink_gio_complete_transaction(pgio);
++	scoped_guard(mutex, &pgio->consumer_lock) {
++		scoped_guard(spinlock_irqsave, &pgio->lock) {
++			pgio->removing = true;
++			pgio->service_up = false;
++			if (pgio->pending) {
++				pgio->ack_error = -ENODEV;
++				pmic_glink_gio_complete_transaction(pgio);
++			}
++			pmic_gio_set_state(pgio->gio, PMIC_GIO_STATE_DOWN);
+ 		}
+-		pmic_gio_set_state(pgio->gio, PMIC_GIO_STATE_DOWN);
+ 	}
+ 
+ 	cancel_work_sync(&pgio->init_work);
 
 -- 
 2.43.0
