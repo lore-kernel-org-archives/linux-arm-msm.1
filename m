@@ -1,79 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797256285;
-	b=uVPGifAinThbJUlxN2HPhqFghz58UmYDKRo1i9Lposmu4xUXIJJX/tQ6qejxVLCuztCI
-	 BofA4Zqs2NtLi5aIVGzRh9Z4c+J5ZRjxUaRiuhIZwIUDNEa/ozBCIcJMOrGJiQ5xD/lK0
-	 AuiSTAsst/VkbzbtqZl1Lt8jTXEwirNPQXPZB8prUCHPaOjPk8pKe3ElCKJ1EhmwxmdZb
-	 P3jOvjzd4srjkLHHnO9n6ReDYv56xnUHwGhJ+k6TeL1XyLmtHdUEcyCZ1bsC8KoAifPEf
-	 oN46eYvIfk4YvQQjI2c5g6PTcous4dLztLz38QZKFvyV6FuO5YBVyXFhxrEdrt0O0eQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797256285;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6oBQW9iUhOmVcl0PHiFD1WKsoxLT5bra0M1PGi5OY9k=;
-	b=IrBwq+gi46Qa2b+3NHxEsad8RZHqzW3RoUaxb5KnfDgTwlm04hPZPlOfR+9YiLEBHLEV
-	 0BKVS5yZdMGpEwiSIUqNbIynV/2fn0RawczLDVYxJHkUDd/4FxpY2Dp6N8g615zSa+woB
-	 kLuiMyjLRbwRfdd3KKj8nun8Uq6oVoW3y7e96HXykbNkLGGYKy3TAdhFizW/eO+WKmOxu
-	 wMShwzgl4ytJS8wlJoHXVlRIN/PTUsPUcktNObsZ7nr/TuMeUymC3kkkj/kK9qUpJFkX7
-	 3RdQt0kfBfbVaEx/nUyeX+pqsTykC/7+0bD/Nx41G6htgeevs/fyKw+rRNp/noJjWHw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fz3brWL7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA46D606A33F
-	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 13:51:25 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fz3brWL7
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797256285;
-	b=AbWFUEDyBuSUg4978bEYJ7LDZeGoBA2zwbONXvHs/Zy+KuXisja0xIK9F09jncSUinF/
-	 9SIOjdKXAXyZJtRSSyJCEP+lV/ng5/tvEf4RY3n9yXQuhWJ1IlkdU5GffG41dqnDXnAca
-	 fP4p0atSaWTZ/v+n2sweCZ3Z7bpQrNvMp7U3iAAZ6VKpydT5DQaZizvHOnsA4Emsbmgon
-	 bg8w50ZtJvd72DVHKmYTTGkT6hGEluTaxR3ljIGEStsvW8VURRIeOpHc6oLmFmWJWLVB+
-	 r3Is3qnyy7vUllfwl89O8JA6B2Bbpge9YBFjqX6itxKo/J5kcnUi6EJ9MTqGI17iznw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797256285;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6oBQW9iUhOmVcl0PHiFD1WKsoxLT5bra0M1PGi5OY9k=;
-	b=cscrLTDJzAw3pdJ4abVVJ20y2KJnHT9GeA8w7u5/wCjzwZ2oj7KYQBYfttoa0dpn94mx
-	 tgi0mlHnVKAnKEnY1peO/c5g3SumGTto5n2AUUdMY0bzMPX6m/pTqFEcD9/JNnU1Kc88C
-	 /MYvX8SyFgt8bPFKJX8R6sOHwqZ+1akIu04o6dapQNg1B2TTicNwwoGEYDnU4qNkAk7Si
-	 di17Fly43QN6FTbydLco6CnNd1CVLqYTroUw6kSWVwHtAUIrBqB6t0UqFlpEZxJqXYqop
-	 H2SY3kRCU3f1+tbyrWa+EpGkzjFIUuz7wHcKxjWa8FAA8QVwKl3jZO4j6Fs4H3cKvtg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797256370;
+	b=Af5/MCHFgABaDOOgH0xfYpgS5ZBVqHtbc/dhq/IgVhHonxzCJum+RhR9ncHwyf3dKj3c
+	 sT2eq8Q5gCq7vP8t79sOo3DDg510Ii4YaZwVF7c3h53owe2DNa+BzAgxrOlcOFPHJKgSu
+	 xyUtIBNPDi9FeMTmKasXDqOeuA0porgx1cyxqYTKaQY2WejleHRHjMZfPapp3yHBjTRRF
+	 BXfuN9hqpHxEo2Q7WO2ztFuJ4Sbeft+aGwrG9mzNzouib5cX2/OKgwVaPcOnwC9azN/6b
+	 SOi8zu491c5F6QPJTfdWfJT8WT+BqrhgqoLLaMfpabka+OBKxrxESkwa5mY/hQn5l/g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797256370;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=xjZtR+9sCNkZ+53OjNOvtBh+IzieyyxcvmBW3dOXWm8=;
+	b=G56AJUyoTSneL7ox/zVIHrPS+MNN1f3W96uz3AvrYIU39qQGhSDY6izu6gicRkw8I8w6
+	 ZgR9ZQ68igZ7BYC7DHXEckMdVt+BeMRXlaSkSemWKWBDfVvWajSVILPqSu5LSrPwjs6qg
+	 IIZOwfRbQBWDitbqCcZ4ZjXLRb4PKSPQvFW5x5v1IiHbu7gs0vWVYSzOQvgKhjtRCfnWe
+	 xq5kI+Doh32pi9KIKIqUQwLswJk3ys4BDm3F/q7MQ+Q241hcth+IEBMhcr9d2Fujy+eAR
+	 fL6mhdjjMzUmQJjjE9MfHU0vYKc6CBoHLjirJ7PQsiKLtSiPQ1wMFnXKEJckQ7PEiog==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hStwf8k5;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=f2zowpQh;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EED391F0156B;
-	Mon, 14 Dec 2026 13:51:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797256285;
-	bh=6oBQW9iUhOmVcl0PHiFD1WKsoxLT5bra0M1PGi5OY9k=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Fz3brWL7+5UPWsYMhaKK+/xNX5wMuBth0S2VE1cSp0tfdsKuaGyq22lJTmfNq8zDv
-	 ccS89AXiGayP9+s13595ZVnuSioBdUse7xWjkuspF0IURMz33X+LbLdtWNyyfkm2tC
-	 nHpPwjYow8hwqnaMA5lFuJ5qpppsq0t0nWGPuUgwDW7jOKQS0VgyrDNueufuEyCnEq
-	 j4D7tjfeVYZ1ZslBXd6pOymxN/fLXBr/6XbnxmfChTqrnKXDSyF8gkR4Y+E6ZIWCi4
-	 JAHMUgPvX6jLBe80T1sQB8zdn4i5fTvDdiotM6+dQyw9TZVWKvRgM4J2t1+98BDa6f
-	 woWF50/Yf/lHQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4E56D53B99;
-	Mon, 14 Dec 2026 13:51:24 +0000 (UTC)
-From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
-Date: Mon, 14 Dec 2026 14:51:24 +0100
-Subject: [PATCH v2] drm/msm/mdp5: clear stale CTL staging on disable and
- flush before enable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD3BD606A327
+	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 13:52:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD3BD606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hStwf8k5;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=f2zowpQh
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEDjvpj962913
+	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 13:52:42 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	xjZtR+9sCNkZ+53OjNOvtBh+IzieyyxcvmBW3dOXWm8=; b=hStwf8k5w8bQixla
+	J8AmySUK03xU3y9oLuJXapFIsQtj+cFc7Ei+jrOLnfzb5h3OTtDYAHkbL2/15+Ei
+	zKV/7FRg4ZoSYz01ffE3pQegcIrBxgLqn/jaX8ctLxv4xujaEFYNPCB3Us6SKCcw
+	ObC/FsdUdkevkNuH56mxl942Ay+qY9lViBnbATy3UchaQ4FVuEx0q1pMjUEOphS9
+	96r9znJFXo0rZ7DoYNriUogFmnBEehaB6y4AUq5V+1mG5DCEGCdVPE5U4ccyr3SO
+	CxxurA4oTvXX90WuYMggKrrLaRTHMRK9CG+pWVD+siLi9uO0lIDD8z8Styr78vsI
+	mYEJqQ==
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jj5vsjf68-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 13:52:42 +0000 (GMT)
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-389f9109379so3721014eec.0
+        for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 05:52:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797256361; x=1797861161; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xjZtR+9sCNkZ+53OjNOvtBh+IzieyyxcvmBW3dOXWm8=;
+        b=f2zowpQhLV9wh+o+McT8PfFUNbOcm1RKoPklBv42bdTe55TJIUB4n7A5GwmjbqIprE
+         zGl3Edd0heZEiVuBKKhpUBzl8lF09wmhqQmVI45AZOayaEdBk28Ruw/wtW0d9WmNh1Qz
+         TGS2B2v3tMVSmuOBS71mmURYQaKa3kCrQRLApJW7jolIfqleSkwubIcIJhlw4TYHQnXt
+         YyVwZStgDM1W47BS4LZkFv8sqqUkDTaRZOH2ZzP9E8mMMNYfaT8DuI7Jxpa3NQI9wyd+
+         ll9Vjb/oeCH5efwayTbHvp9bQsvJhm+T0DZHKjmqO6lmp9hFH/P9w+x9Komi2mFln0sw
+         CnOA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797256361; x=1797861161;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xjZtR+9sCNkZ+53OjNOvtBh+IzieyyxcvmBW3dOXWm8=;
+        b=Evs/mMcZI2XANlipEK9h8Xo7ZqEyWbGeeJ2nhLMgFLFeR1cRzB1DV5pp3bilFW58mk
+         n6SCi05+FnfDEHsUYEP5mkKrIKKT8Ys/Tw1hmxKSNiZ4YYNgu+1js8WPlGFxEB8WKisj
+         N4KzJmxAzx85nNsHVguqKHe/4A0IqV4kXznbIQfr/uZcemogWsFc/+0PyBZwrBt0y06j
+         E857jiyR6dchuqJsEE8nLu7ay6tvGrNw4CPxNQFV0Om8A3WX9rMt5dQf25l0glDflgEd
+         b7PqtnwvOG30qJNW4bsb2etWi5c49+Gon9rZ8PMdaJSJVAYJYtANKRRW2Vrwk+35/H0H
+         HZQA==
+X-Forwarded-Encrypted: i=1; AL+hErGNhvwltG8cUG0DOvCoQaIp9doWInRuOcP40GtXDcNrTDmNKW9sURN/+LAh5C7Jp/Z5MMAzQhGNTY/7l19U@vger.kernel.org
+X-Gm-Message-State: AB4q+uHfrIW4I1/sb8vwdyvHly+cNt1FGfLNtRBZKn8qCihJ9EInZzku
+	4Y5MOsxKreiCEQXddy4JH2Z7d3625nuVUoiGXtjppJl9qlleNlQ3JUEYE1+s28UyXj7JoJWtD41
+	CbtkFIREuNlWz0aJlBkv+DtJ7PyppcTNvZP/Yj22pH5MPZobZ7HR7VJYp6il0SPpXGVdi
+X-Gm-Gg: AZFdTZe5sLxKPhXF7MM48SHKXu1h5uWpK2pB0UTDgUJfSBdl+Tr98zBinUf+t4uHfkR
+	RxAbHxDc6NNrmikzzIG2Jj66kOVk+aUOxPzSuMX6Lc/mNB14g7XWIx7syrPVX7ey9h2T88sXmtA
+	0ZUSHOQelKAsLzBHbJYhFNKVE4E0RucttUOjbHXiKq+mBiJm75dUOTRrxf8jyIP2l8DA+rg5hS/
+	JuG+PeckvC1zqY5PlfTQ1mgrzv05kkhdYXPxkFejK0LCVtjhsrp9yRIS8ZGYmplQSEXXFHjD3rP
+	8adqWCp+YkL4ga1BA5SE8HwufCIycry1f7wuyQi46SD18H0JX7CjQvTB6cYylUA7tQcsJ5KPPaY
+	VTteIMsZDJn5vUTfBSPaLhnDQ06kb4ylvbX7kYUbWoONcHDU0vMo5bh3wkwepAkVUFXfkvjB764
+	fA
+X-Received: by 2002:a05:7300:4305:b0:386:ebc5:4747 with SMTP id 5a478bee46e88-389fc912bbemr7457444eec.11.1797256361273;
+        Mon, 14 Dec 2026 05:52:41 -0800 (PST)
+X-Received: by 2002:a05:7300:4305:b0:386:ebc5:4747 with SMTP id 5a478bee46e88-389fc912bbemr7457419eec.11.1797256360736;
+        Mon, 14 Dec 2026 05:52:40 -0800 (PST)
+Received: from [192.168.1.57] ([76.86.21.108])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f6b3385bsm28020649eec.0.2026.12.14.05.52.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 05:52:40 -0800 (PST)
+Message-ID: <867b195c-81f4-4abd-b8c0-ab33704f77d1@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 05:52:38 -0800
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,130 +116,109 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-b4-mdp5-ctl-clear-v2-1-315aafa80a13@proton.me>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32Oyw6CMBBFf4V07RBailVX/odh0ccoNdCStjYaw
- r9Lce/y3LlzZhYSMViM5FItJGC20Xq3ATtURA/SPRCs2Ziwhh0poxwUh8nMHeg0gh5RBpBN2xl
- DNWVMkW1vDni37915638cX+qJOhVRaSgZEVSQTg8lyqLmELSAkpf5YGPy4bM/lWnx/LufKVAwV
- LRMnJtTx9V1Dj55V09I+nVdv2NAIxjkAAAA
-X-Change-ID: 20261214-b4-mdp5-ctl-clear-a035dd1c122b
-To: Rob Clark <robin.clark@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- freedreno@lists.freedesktop.org, Devon Openheim <devopenm@proton.me>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797256283; l=4202;
- i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
- bh=23NnND6O4y4jxf5e3bceZJdE7cVdX4acaJ3qzleStVM=;
- b=Jch4PIw5hLxmiq7ip7RgtLd4eiD4AUSc3hx4hpUMQEyln5a43ZmWAQUuRbD05EZnyJyIRgDN8
- jwXR2QwfXejCj5fobLdAXhZK0MA1J6hz4DVOV4PlWYZ0M/qdC2xrIP+
-X-Developer-Key: i=devopenm@proton.me; a=ed25519;
- pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
-X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
- auth_id=1792
-X-Original-From: Devon Openheim <devopenm@proton.me>
-Reply-To: devopenm@proton.me
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] i2c: qcom-cci: Hold a runtime PM reference while
+ halting in remove()
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Todor Tomov <todor.too@gmail.com>, Vinod Koul <vkoul@kernel.org>,
+        Wolfram Sang <wsa@kernel.org>,
+        Guangshuo Li <lgs201920130244@gmail.com>,
+        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+Cc: linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        stable@vger.kernel.org
+References: <20261211-cci-rpm-fixes-v2-0-e8a9a20df636@oss.qualcomm.com>
+ <20261211-cci-rpm-fixes-v2-1-e8a9a20df636@oss.qualcomm.com>
+Content-Language: en-US
+From: Vijay Kumar Tumati <vijay.tumati@oss.qualcomm.com>
+In-Reply-To: <20261211-cci-rpm-fixes-v2-1-e8a9a20df636@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1NSBTYWx0ZWRfXzHcXHSaTJjWY
+ Y4ps8hP/qZQHVxSdU+F20OTjleInHKYhzNZneI7HEsFwz74tMsC294x9MVrDpnOeTsDhJuvRUaO
+ iO6iHSOXjGIL3oYkQiN/4y5kg/p7LCs=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1NSBTYWx0ZWRfXzLxI6EZGAHRf
+ KVRbl+fMBRJ/kKsUraKlUA4EZ5TPZCtsn3WgL30owmWPwyjxjf54sScj7zxwJrP3a6BfKE6R4Xe
+ xz4ikjR23VX8Ofan00jCglf8Ht3PamuNrJzCsY9n4khcMXFvuG88mSSoXP4CTJOt6BKcnI4/gbe
+ 7qgJs/wUGyTE9wkQsO8EfRFCQ0kuosfk+hg7Wjp+QmSBwO2HtvWruqYHkSg+WAhumHX5FRWaLwB
+ NXI82LyUh3jw7LcS/lxrMkYGG40rENee1Mjm3A/IVjhBtPm4BT5QOlFO8hViGA7Uu7yP2d1BvOr
+ MmIfu5bydAjvrYTMnsLHJZyHxoR9xYcjUod+fbzR0uaHQkuB6RwJ7TZ0Ur9MUR1qvP6s0OtoxX7
+ 58CMij5uNq9QMTEgYEmHKcCvxZaTa1AsO5vJ/Zz3+UiM3R4lxsSkP7vox8xs2/8DgH5WW2y9YaH
+ UlI6xxYRGRM4cO8xobg==
+X-Authority-Analysis: v=2.4 cv=CI2/zhrD c=1 sm=1 tr=0 ts=6b1ff4aa cx=c_pps
+ a=Uww141gWH0fZj/3QKPojxA==:117 a=0jxUCcn++d1AQalQnBt6jA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=swfMZrLO7I5t4-b4YYIA:9 a=QEXdDO2ut3YA:10
+ a=PxkB5W3o20Ba91AHUih5:22
+X-Proofpoint-ORIG-GUID: m-tnK6oV2m-aN8SmaRwP9lImeVLiMvYc
+X-Proofpoint-GUID: m-tnK6oV2m-aN8SmaRwP9lImeVLiMvYc
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 phishscore=0 spamscore=0 clxscore=1015 malwarescore=0
+ lowpriorityscore=0 impostorscore=0 priorityscore=1501 adultscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612140055
 
-From: Devon Openheim <devopenm@proton.me>
+Hi Loic,
 
-When waking a video-mode CRTC from DPMS off, mdp5_vid_encoder_enable()
-starts the interface timing engine before drm_atomic_helper_commit_planes()
-updates the SSPP source address and flushes the new framebuffer. If the
-CTL layer staging registers still reference the previous SSPP whose
-framebuffer IOVA was unpinned while blanked, Frame 0 triggers a burst of
-SMMU context faults followed by an interface underrun (0x04000000).
+On 12/11/2026 6:16 AM, Loic Poulain wrote:
+> __device_release_driver() drops the runtime PM reference it holds for the
+> device before calling into the driver's remove() callback, so by the time
+> cci_remove() runs the controller may already be runtime suspended with
+> the CCI clocks gated. cci_halt() then does an unclocked write to
+> CCI_HALT_REQ and waits for an acknowledge interrupt that cannot arrive.
+> 
+> Resume the device for the teardown and drop the reference once it is
+> done, skipping the halt altogether if the device cannot be resumed.
+> 
+> Fixes: e517526195de ("i2c: Add Qualcomm CCI I2C driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+> ---
+>   drivers/i2c/busses/i2c-qcom-cci.c | 10 ++++++++--
+>   1 file changed, 8 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/i2c/busses/i2c-qcom-cci.c b/drivers/i2c/busses/i2c-qcom-cci.c
+> index 476526b099c3504243fb5c9ee2031a68b8acc02c..9f6d5c3a28e59df6d206d599a71b9c60f678c2a6 100644
+> --- a/drivers/i2c/busses/i2c-qcom-cci.c
+> +++ b/drivers/i2c/busses/i2c-qcom-cci.c
+> @@ -814,14 +814,20 @@ static int cci_probe(struct platform_device *pdev)
+>   static void cci_remove(struct platform_device *pdev)
+>   {
+>   	struct cci *cci = platform_get_drvdata(pdev);
+> -	int i;
+> +	int i, ret;
+> +
+> +	/* Ensure the device is clocked before issuing the halt requests */
+> +	ret = pm_runtime_get_sync(cci->dev);
+Just to understand the history here, was this path never functional, or
+were we simply relying on the autosuspend delay keeping the controller
+powered until cci_halt() wrote CCI_HALT_REQ?
 
-Clear CTL layer staging to border-out in mdp5_crtc_atomic_disable()
-before pm_runtime_put_sync() so stale SSPP references are cleared when
-disabling the CRTC rather than overwriting freshly staged planes in
-mdp5_crtc_atomic_enable(). Also call mdp5_ctl_commit(..., true) before
-enabling REG_MDP5_INTF_TIMING_ENGINE_EN in mdp5_vid_encoder_enable() so
-the flushed pipeline state takes effect before Frame 0 scanout begins.
-
-Signed-off-by: Devon Openheim <devopenm@proton.me>
----
-Changes in v2:
-- Move CTL border-out staging clear and flush from mdp5_crtc_atomic_enable()
-  to mdp5_crtc_atomic_disable() before pm_runtime_put_sync() so modeset+plane
-  commits do not have freshly staged planes overwritten.
-- Flush mdp5_ctl_commit(..., true) in mdp5_vid_encoder_enable() before
-  enabling REG_MDP5_INTF_TIMING_ENGINE_EN so Frame 0 sees the flushed
-  pipeline state.
-- Link to v1: https://patch.msgid.link/20261214-b4-mdp5-ctl-clear-v1-1-d1732790854b@proton.me
-
-To: Rob Clark <robin.clark@oss.qualcomm.com>
-To: Dmitry Baryshkov <lumag@kernel.org>
-To: Abhinav Kumar <abhinav.kumar@linux.dev>
-To: Jessica Zhang <jesszhan0024@gmail.com>
-To: Sean Paul <sean@poorly.run>
-To: Marijn Suijten <marijn.suijten@somainline.org>
-To: David Airlie <airlied@gmail.com>
-To: Simona Vetter <simona@ffwll.ch>
-Cc: linux-arm-msm@vger.kernel.org
-Cc: dri-devel@lists.freedesktop.org
-Cc: freedreno@lists.freedesktop.org
----
- drivers/gpu/drm/msm/disp/mdp5/mdp5_crtc.c    | 18 ++++++++++++++++++
- drivers/gpu/drm/msm/disp/mdp5/mdp5_encoder.c |  2 +-
- 2 files changed, 19 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/msm/disp/mdp5/mdp5_crtc.c b/drivers/gpu/drm/msm/disp/mdp5/mdp5_crtc.c
-index 1e1fff373..a5c6b7547 100644
---- a/drivers/gpu/drm/msm/disp/mdp5/mdp5_crtc.c
-+++ b/drivers/gpu/drm/msm/disp/mdp5/mdp5_crtc.c
-@@ -505,6 +505,24 @@ static void mdp5_crtc_atomic_disable(struct drm_crtc *crtc,
- 		mdp_irq_unregister(&mdp5_kms->base, &mdp5_crtc->pp_done);
- 
- 	mdp_irq_unregister(&mdp5_kms->base, &mdp5_crtc->err);
-+
-+	/*
-+	 * Clear CTL layer staging to border-out while the CRTC is disabled
-+	 * so a subsequent DPMS wake cannot fetch from a previously unpinned
-+	 * framebuffer IOVA before new planes are staged.
-+	 */
-+	if (mdp5_cstate->ctl && mdp5_cstate->pipeline.mixer) {
-+		u32 flush_mask = mdp_ctl_flush_mask_lm(mdp5_cstate->pipeline.mixer->lm);
-+
-+		if (mdp5_cstate->pipeline.r_mixer)
-+			flush_mask |= mdp_ctl_flush_mask_lm(mdp5_cstate->pipeline.r_mixer->lm);
-+
-+		mdp5_ctl_blend(mdp5_cstate->ctl, &mdp5_cstate->pipeline,
-+			       NULL, NULL, 0, MDP5_CTL_BLEND_OP_FLAG_BORDER_OUT);
-+		mdp5_ctl_commit(mdp5_cstate->ctl, &mdp5_cstate->pipeline,
-+				flush_mask, true);
-+	}
-+
- 	pm_runtime_put_sync(dev);
- 
- 	if (crtc->state->event && !crtc->state->active) {
-diff --git a/drivers/gpu/drm/msm/disp/mdp5/mdp5_encoder.c b/drivers/gpu/drm/msm/disp/mdp5/mdp5_encoder.c
-index eaba3b2d7..1a93c5400 100644
---- a/drivers/gpu/drm/msm/disp/mdp5/mdp5_encoder.c
-+++ b/drivers/gpu/drm/msm/disp/mdp5/mdp5_encoder.c
-@@ -164,10 +164,10 @@ static void mdp5_vid_encoder_enable(struct drm_encoder *encoder)
- 	if (WARN_ON(mdp5_encoder->enabled))
- 		return;
- 
-+	mdp5_ctl_commit(ctl, pipeline, mdp_ctl_flush_mask_encoder(intf), true);
- 	spin_lock_irqsave(&mdp5_encoder->intf_lock, flags);
- 	mdp5_write(mdp5_kms, REG_MDP5_INTF_TIMING_ENGINE_EN(intfn), 1);
- 	spin_unlock_irqrestore(&mdp5_encoder->intf_lock, flags);
--	mdp5_ctl_commit(ctl, pipeline, mdp_ctl_flush_mask_encoder(intf), true);
- 
- 	mdp5_ctl_set_encoder_state(ctl, pipeline, true);
- 
-
----
-base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
-change-id: 20261214-b4-mdp5-ctl-clear-a035dd1c122b
-
-Best regards,
---  
-Devon Openheim <devopenm@proton.me>
-
-
+The commit message describes the outcome as a halt timeout, but on some
+Qualcomm SoCs an unclocked register access raises a NoC error rather
+than being silently dropped, which can bring the system down. Did you
+observe only the "CCI halt timeout" message on unbind, or also a NOC
+error/crash?
+>   
+>   	for (i = 0; i < cci->data->num_masters; i++) {
+>   		if (cci->master[i].cci) {
+>   			i2c_del_adapter(&cci->master[i].adap);
+> -			cci_halt(cci, i);
+> +			if (ret >= 0)
+> +				cci_halt(cci, i);
+>   		}
+>   	}
+> +
+> +	pm_runtime_put_sync(cci->dev);
+>   }
+>   
+>   static const struct cci_data cci_v1_data = {
+> 
+Thanks,
+Vijay.
