@@ -1,113 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260017;
-	b=cPAk/IhlzhPS+10O5L0WUejFg6VwDrYj5DIv8qXM2Ss4tFnbIgNiW33hbiEYYbypJzVn
-	 BiBjihWxjLcF2yc/KMe1eucFrK38aMUa2QttgdP9xF+dHhKVYYOsrwbNyoOWVDADsPFZF
-	 oqtTVSBPD22XO2mTC3jLmBwPH+oCVWv8n8VLN4Rd7C+SELrWLmVZa0y5rtXzjAPex2zB3
-	 I1uGug5+t3dE9tNwI37JwMLU8U3HCG2BP0cy1COvYg+tuARPidaOYWN8RaAJKiLzUIB8z
-	 aTO15RYiT0tr9WBQKC9MLm0vDCreMB+jXyLZW4oCjRbXw23INxXnHjCs0jD0mBWTKFQ==
+	t=1797260024;
+	b=eCKzUXG6MLy115YpZCA2M8PAfkslQsghToqfvnbfO4o6YgRrIZmlAnIdjgfP7qDICO6L
+	 ULqU/2VlUBV//Q3Zz4Bww8ktkpYPUj0WNjGjg+DXBwWX3zmakL7XrHTS1sv8L+bUKifzG
+	 44GYgaRLxbtIJHuqy/ZH8lBGe/AxrHVNKttWwipwFQlWtS3igwPGg4T2FGFWuQzS+IUcf
+	 G2IkmykvYE00mqTjIWMpW9Un6AOvy0kKJ1/NNjnEmrsEBTKXfq5f7PVU1vwru4lJKr6T2
+	 dqAWRrWIk3h5kjn/MaA7GZRydNeYM20SyHEpUfS3uVtLqBSW5P10IeDiiJ13LKcMN/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260017;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260024;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=oV1duJcmtT0d8O0OoBcDA/dSC1jdivEN4S4zaPwP4jw=;
-	b=SURpk7UQdbNu14B8R2BiDdU5LQDLbxlgRQaJRHk7oEeTr21CDCG9Tq6Gvxr/+wOcG2cU
-	 Urh27fntC01ZBAt6cGMJEa+bAiD1NyjMkYFmaZGpuQlbZlYe/MmHuTTA6bJb4gx+NbETw
-	 SHsgnMByPDrRn1NLLz+a82imnswYSy7jI5JJKcwX+PrthuCSN097nCdC9sY0dpcAmLKgg
-	 aOmDfYNBGoIcQl/aWR4J1z3QuSsw8FlXDDZh3MEdT2i1gd/iDMRGZIN6gX17jkNWrn+kj
-	 8EMrB8jlZlmgFsEsEaax9+vXA1RK7kP8/HHOnuN1EOQiTUf8yXaEXLJTKgqSqY/Lf5Q==
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=m9NRauwr13ELGd6nlo5+UWPqnCr39YzrR+otDi3zCsE=;
+	b=cXQQCewBE8z/wDX9CNkzL7sfQKHnAJJHfWa1xppk2Dm33ybmDYq6abDj9cI3Obz7I3nM
+	 /z72J72O+ispHuQRA5qd12mnw7vs4fKo5cMZFFRC70uc9kPqtL/ycNImc6K29RoMKsP9u
+	 xpjXCE3nVVIj4d+3C0aRsG4prOmD8prkwRmciwoJEdzV9FMG0wM931ZJUiIrw3m1v9TgE
+	 1/oS976h8HKtatLIoIPBemlOU3CIC9R1GRoOnPwqTGTU4z4oC7yX8PmHtMzacb8vyCsmz
+	 i3R4gXuuzaVDgzRj56HVi/2dGMlA1HW9BnoqNv5aEc75UBaaG4jPdVVpC/mwut1/+SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Wc8fIWsf;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Tgz1n22v;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="c6/hokSL";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EaIZ8nb+;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80A89606A33C
-	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 14:53:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80A89606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B633E606A685
+	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 14:53:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B633E606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Wc8fIWsf;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Tgz1n22v
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEDk1o71132321
-	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 14:53:35 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=c6/hokSL;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EaIZ8nb+
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEDjt9D367554
+	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 14:53:43 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	oV1duJcmtT0d8O0OoBcDA/dSC1jdivEN4S4zaPwP4jw=; b=Wc8fIWsf19kWPn6V
-	fls8FDVIpx7BDvYwiXWu+sevnoIDYI8OnfGjvtcCb5ZeEB6t2E5lfViW5nL1YcJL
-	nSfGbdom3VGeWLKCVq9VhT6kZNh4VHCo9BwE5sTxxRBWCMU/APi+xqKHPlAS1ZFo
-	pxHNqftam37F94f9S/UykgRrnBPBVV1w/FFhqbgLACGEX9wO3/rkd+tnu4d8b/9/
-	aoWJww2gWF/YO9HCt0OnK1Y2DBjLowQ2nRndBBOD2n2b6qOc6m/sCPp1jBmTqe+e
-	4GGbyRa4vs6Oqa1+s8gTfKBaiIxo1EWv1tmlrpd+VjDIhlviL0/6/faDOEOZFK2+
-	oTmIlQ==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjcxphbyt-1
+	m9NRauwr13ELGd6nlo5+UWPqnCr39YzrR+otDi3zCsE=; b=c6/hokSL9TvCctnF
+	zfp1++vNu3kNSY9hlSGIFu9xeoNkuC7IyNbDh6FqVXnuBiAHee7DyGOuV84Vf5Yq
+	0QfIBRqZtQ0zq8jneowZFGX0D3z7cTEmZsnTybdvYOrXdXoUDCyyzW75Qvq6J788
+	eQBLgTH4s0nviRjzagdFAKsoONjZvTamjiOTCijwrw9D41sd5TGelAYV22UA0rvI
+	10b/oaUSFR9PzKmkEb0MJFXIQR1JGWZtpP33eX361KnvfljOLu2RK+cM+9OE7OJF
+	jTlV1a45avb/rUSxhVJVbojDpFDcACOYs6t5ZQMLKxm60OR1q2vugP/J+6J0wsJD
+	8NxVNg==
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjda2ha71-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 14:53:35 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b421417c3cso3050207a91.0
-        for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 06:53:35 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 14:53:42 +0000 (GMT)
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8e2c860dbd2so62594b3a.1
+        for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 06:53:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797260014; x=1797864814; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797260022; x=1797864822; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=oV1duJcmtT0d8O0OoBcDA/dSC1jdivEN4S4zaPwP4jw=;
-        b=Tgz1n22vo8/4THs7rrLpVvjJ+p4VJKnZdtYEI79J6NKwcpc0l4CAcEWYTzrQ62b9pf
-         hd+fiGbLc078EvPUXuh/eiHBbedAklPRg3FBwS5kQjBy3l/kK0mTbtj/DSRUqZYRtUKK
-         V1YG2lNoz10G1YEFFJDsoZbClyNS1X5CAbE5FhSKnGD7quAQ2vVAC9cMxkTfT4PXM3By
-         HwcfK6P177BF1lk/DDvpUKCDY27Vi7kQsas41CXVcySEBju7zYwVytC+XblFFTUZwR53
-         rhtPBgIAtR7guGpCznrXLiE6Gf41XzoqKPg0Z4mocfOZ6KpnbiK5UdvTy192Nqth7iuA
-         v4xw==
+        bh=m9NRauwr13ELGd6nlo5+UWPqnCr39YzrR+otDi3zCsE=;
+        b=EaIZ8nb+qSZtPfwM13u8WNwTF09NaiDodWyWzDD5wHqUjNkGWt0tbWbPA4XgGDVEvN
+         PFvdrc9QRA7iSugfu1qKsuhgHYbSvtKpTnpbEWFR6CrU0KQYo2GMDpRRIp08K0uHHyXH
+         0YfEuyB8U8d765uHZVHlG3WP+cXbDBKdVF5zXblP343e1RshX/cODXR/O0fI+h1U+ThV
+         jZaM3XE2jbuKTK/MEIhSFI4DFDfRvEFss4z+hcabVuCinCpF27iueSQK1LXlIqgJaKlw
+         OC+5I+o+puk+cnUqADRf6sg4MTKW9q8Y2zxNWe3d7K2wxVHBtVaUDAJ6emsibJd+ApNm
+         1FVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797260014; x=1797864814;
+        d=1e100.net; s=20260707; t=1797260022; x=1797864822;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=oV1duJcmtT0d8O0OoBcDA/dSC1jdivEN4S4zaPwP4jw=;
-        b=rRZDRwY4Ety4d99nTYUN8xVeHpEC4JU3lBX8uSGwGw5WuP3DbxxIlek7H87A+Z6YrF
-         81jfpD+KvFMSKev1UBk2tzo4JYMGn4XrlnMmVsv/4lycWlUrouyAjlpAlXkJKau0zhoT
-         3Tbu60IrXIY2hOo7MRtfYhTq5OTfOksbPLWdI5CUsS+23qR7dicrhav/qwn1767qeA1u
-         WfYlsL2PShMyD1fECn4XL4bW+u3R2j8Lm48DAzvAwOp7wZ7QSA1jmyDlmUvBRlN4DnmE
-         g4VwJ5OH6CsQG0BzlPrnh1dSyJ9YHtSZPD8G1XDYOfsebqL/ExHeOJOlEWtKi9cZssfa
-         vy2w==
-X-Forwarded-Encrypted: i=1; AL+hErHQ5wG60ZUaQa6+viv72Qc6VO6c+9qKdERDQQna2m7xDwICG+XU+ifO4JFOPKEfmc+M+ltbJnq9Ss86TtAT@vger.kernel.org
-X-Gm-Message-State: AB4q+uH7TJDlB+9KodhnGcy0/r5thnuX7EKHwFdAXnG8pYcBZO8Q+RwS
-	1GLHSXCWMMwlbb1TVSf+aywWFeDjiNkLCCmD/5iFgDc6gt17l0oea8hnY/5fsK4uDHHoOSDi5P3
-	qaMZE4Rv/oJbJHxbM+WFKEcN8UY8Vi0nsojPxNzIP7Sremw2HQLRFZRg/klH6Kh9y/Zwd
-X-Gm-Gg: AZFdTZeVBRp7WGFvTKYtqd1N0nHvsNXWX57eoiZ8J2Lo2b/270l2UJjta9X28L8aj86
-	vY1nyb5W3MOJ1Cj48pSw43IRuzSSujWYYwQPX2wKKam9/Wg8duuKkbsEldl53sQQ3iVF6cNDGaL
-	MGxgjuIbd1DMdeU9NRgeOG8zoWolPSuHpYQL9ojtJIq6anVTokRMwNLXi8F4NMYpEqKmtOao7b0
-	4gxOvt6SPQcNdls7wdjDuOx3LQFU54YoI3nTsC4c72D4pySHJ/xj7awHTgkYQZyFT6rC4aM3M7i
-	2JC0hCVxKHOQqqH5D/ewhjPWdjnq+GDykK1HCNKubt8Jnl7cBeB4qpowy5obzRONjMA9T+wVh2K
-	UBv8I+/mnDTUmnjNmoguVP/GMTBCcb4+/RiTZEYtypGaE9pVu/TUEDMxqzh6WYwWvpca1ttFTT8
-	S66IE=
-X-Received: by 2002:a17:90b:1807:b0:3b0:ce1c:e74f with SMTP id 98e67ed59e1d1-3b8e9fd33ddmr5124127a91.27.1797260014158;
-        Mon, 14 Dec 2026 06:53:34 -0800 (PST)
-X-Received: by 2002:a17:90b:1807:b0:3b0:ce1c:e74f with SMTP id 98e67ed59e1d1-3b8e9fd33ddmr5124078a91.27.1797260013574;
-        Mon, 14 Dec 2026 06:53:33 -0800 (PST)
+        bh=m9NRauwr13ELGd6nlo5+UWPqnCr39YzrR+otDi3zCsE=;
+        b=wVMmdfFEwLgbSevRDaZK/WaXI5ik8b0Z9OsTTsSwqA0Cj6HCwoDpKsSl2pP0zeVXRO
+         /09VpMarF/bEo7nM5zuisCaLLG1XSqyyAvwTa6wvWBzCcqws9xfCoZ/Ogw5XhW0iqgqP
+         dm6Y5gjC9MN2IFg9wZFWcpiEi8Dy2VeAMRs0XAbeyMDXy4RMXW7diCWOAk2ZFdv1c3VD
+         KCZy9Ev/m+7HIF9hd/BWKgQ6IqOebJGRPzPO6Qp1Fm6yQ/v3d6+0Y6YO8DSSXYLaMqBT
+         XW9Yix7q17ySthGZCI6nbEE2/wss+CUx/bswNUwZBBOTABJiceoX7vDJvN93FiacearL
+         0jfg==
+X-Forwarded-Encrypted: i=1; AL+hErGSgHeHjftu14FVi+hcfK7lOpCKw3Zncby5oIOLKAYCo4o+vL4MlocWOFZ/30ajjpVQ65HEzmWLsEy1rU7u@vger.kernel.org
+X-Gm-Message-State: AB4q+uGjnObFoRby6rilB7O8tXuW+KJDuwW4mOCLCyHBgg7EhRhSnE9S
+	w9xHD+ePNQooN2hTrBJTYRRVuuBQJJmZGS2+EmWMl8UTD979ayXj3U6838IJVCQ8QX0VKzetfzl
+	ruONRt59pz/F06q6OIhxfOfQ/h8BJwjwgwvKWPPanFaxh4//hwsvDF3YwYCdvfqj5Gq1F
+X-Gm-Gg: AZFdTZec9QpbleZYmCP2oe02LBwVE56mPnkNU1Ag1uRW5lUJcKmgVbxWQCOS1dblL/y
+	WcjSjKKor4eJu4HLdZLdJy2Hmva8TRmcLBCqz9haj/dZGvlwLMzFmi6p27NYWy+80u19sNWzRkV
+	p0rPA7d0cfhEZWJhUFmGhmFn50b+A6XDbF7XGEhpHE4ahSW3GkbtuEgXChi3PGepHtWKNhpvKL2
+	JfObtW2i1tbHrbIrkqmd+k4Tg1ybUSlTfsjxLoJGV4bOaBmEqdTF4zTihxd4F9av+GWhomXxgNZ
+	VMS17AvIbSPdYLEI8r8uo79N8FNZf7CrGmCzc5YM8dvqpRgxatLY8Es0/VcbdM0U2I4E9VD89IQ
+	i3w+NsxOFpvHbkjnjTsg/QikAWesEwL1Oyck57yU/vyvXgkQyVIJbCg3HFi4G/R9vSbkOqk7b57
+	YfYTU=
+X-Received: by 2002:a17:90b:4d84:b0:3b3:b414:9aaf with SMTP id 98e67ed59e1d1-3b92b2ec5ebmr156900a91.27.1797260022143;
+        Mon, 14 Dec 2026 06:53:42 -0800 (PST)
+X-Received: by 2002:a17:90b:4d84:b0:3b3:b414:9aaf with SMTP id 98e67ed59e1d1-3b92b2ec5ebmr156869a91.27.1797260021544;
+        Mon, 14 Dec 2026 06:53:41 -0800 (PST)
 Received: from hu-mohdayaa-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b92b57f84bsm320236a91.11.2026.12.14.06.53.25
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b92b57f84bsm320236a91.11.2026.12.14.06.53.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 06:53:33 -0800 (PST)
+        Mon, 14 Dec 2026 06:53:41 -0800 (PST)
 From: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 20:23:08 +0530
-Subject: [PATCH net-next v5 01/10] dt-bindings: net: ti,dp83867: add supply
- properties
+Date: Mon, 14 Dec 2026 20:23:09 +0530
+Subject: [PATCH net-next v5 02/10] net: phy: dp83867: add regulator supply
+ management
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-shikra_ethernet-v5-1-ea0221089a80@oss.qualcomm.com>
+Message-Id: <20261214-shikra_ethernet-v5-2-ea0221089a80@oss.qualcomm.com>
 References: <20261214-shikra_ethernet-v5-0-ea0221089a80@oss.qualcomm.com>
 In-Reply-To: <20261214-shikra_ethernet-v5-0-ea0221089a80@oss.qualcomm.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -145,94 +145,136 @@ Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
         linux-arm-kernel@lists.infradead.org,
         Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797259997; l=1971;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797259997; l=3213;
  i=mohd.anwar@oss.qualcomm.com; s=20250907; h=from:subject:message-id;
- bh=z+PyDNf5P5GrphnrmifIky+gBG2yNFamfJi05DhYC8I=;
- b=WbGl4W5fBdmRaRbc7BaXRrxCqNudh4Dknu5Hw48TYfV9FG8XSXAr9eNTLI3oteTXrTNyv/Dbk
- kVT0nTibp2BAXdIMVNYFKcpPIR2erxL0DbsalpASHuCjewyH2y9ZlFJ
+ bh=jQNQlA9dq6kjGwrdhAwRCGfA6ud2KOs3osJw+oIMTK4=;
+ b=IXqQv4xl0/ArNumQjYsAxpR5Ax3hikOHh/mkvfVG5rMwQrwyRh63NE5tdvq6okJuEFKROYNXO
+ 5s7OZDFhW2wCSWqmk0l+b73kY7+oYTVmkWD8YEOB/VGblcRSdvLGOgA
 X-Developer-Key: i=mohd.anwar@oss.qualcomm.com; a=ed25519;
  pk=7JNY72mz7r6hQstsamPYlUbLhQ5+W64pY4LgfSh9DJU=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1OSBTYWx0ZWRfX4iGFt9Ed2tPb
- gqUraoi+1E3SFWImdudRFbpTxVZmlFGZek/0OaZ1Zxo9oBTJbsv192Ggbq70OlsKWuW68/XbGbQ
- sft/qpY7G3GQK+4M6FUa64oEmSWkpexvlNq+XlCFjHIf+y2oeCjGard+Bil1+AvtoHYVAxlG9/4
- iL+tdk1ClpAripf4Km3psd48mcSuz0p9m2vyDlp+8Lj1gIZ8zSf/nT2r2Me34E19LdbGXIurRG0
- 7gDwaRe0EaEadUCjnzp15vt2TS1WRHyPYXJxc9TziK4QbSG/HbE+jZ/YlOC1pW/9Yge5BmP9jf5
- A1gI4iY93ZbNNuHa3PhNm3l7HCxFuYEcrB4e7BwlhVgLLkudu/nj0jqDtrELI9mRJxmadG1s4FK
- FifNkuJTer9pwD50aAE6tQX9FGCRiIAFzkJnVScbdpry4iKHyRNOL88QE7/S9BywpGd6jFnX6d1
- 3QvgsACNDwRxi6YoZZQ==
-X-Authority-Analysis: v=2.4 cv=Iv2L47/g c=1 sm=1 tr=0 ts=6b2002ef cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Authority-Analysis: v=2.4 cv=L/mI0OT8 c=1 sm=1 tr=0 ts=6b2002f6 cx=c_pps
+ a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=9lbML-Ic3bjincHAjDUA:9 a=QEXdDO2ut3YA:10
- a=iS9zxrgQBfv6-_F4QbHw:22
-X-Proofpoint-ORIG-GUID: FVXOfV7KssMgpuQ103qyXciyUmMnDn3R
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1OSBTYWx0ZWRfX6d4yzlpPzsIg
- uTOHUfbZ5ObrdFM0N//gKVL0czCHDZKvBA0oW2kXBF6E594AlqySw8CvOw+2RCmOIshTzL14RYE
- FfmWU2jxkZF23yrD00P2IbbY0fnXe00=
-X-Proofpoint-GUID: FVXOfV7KssMgpuQ103qyXciyUmMnDn3R
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=EUspDBNiAAAA:8 a=sozttTNsAAAA:8 a=y6wJ1eYo4dAahB2yVe8A:9 a=QEXdDO2ut3YA:10
+ a=OpyuDcXvxspvyRM73sMx:22
+X-Proofpoint-ORIG-GUID: R2xKdH4KohNOnOffTHRizi2d0GRuB3Wz
+X-Proofpoint-GUID: R2xKdH4KohNOnOffTHRizi2d0GRuB3Wz
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1OSBTYWx0ZWRfX2dK9sHpgdzLN
+ rkLrMkOo5INob1Yci5bfEQDn9WYC7woGsx0uTxaXPior7kONM/lZune5DjF5B53xX44Mf8udkae
+ LsEbGUuWXioz43e+Yfmx+sRnC3t7Y41kk0vNoZa4UPkZ3Wi84qojT9GTT5iVn6m7RG7ooX27VK7
+ d4iUr24QRWbmOC2M87Mr5UhJpN9CSHAzZTvCAiDUvnLxaIoKVzfShMcwxnFOF8queQAp8CjGCzM
+ 07WMX1K9OCyVz9Xhx6k9pY6QtL10CCR0grVUyegkrUYg7sOq7CbC9qgYIoaToMPJ1eNzB0hYmhg
+ KvVgG43ghhnsSTzLg6PmC17PbCuxyokwM0f+jIO3dzUttYASkzEySwszBDM9zykRe0PwoSKUyMh
+ JeJjPD+xoEPjC8vmamdfMZaEo47W1bQT60ooCDgHIHENxXc2Mdv2H5dRgpVamzngmE3DbvgMGbk
+ TLrowpP4cGX/SiuJW3A==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1OSBTYWx0ZWRfX8PZactPaUCnW
+ n5gv/RCT6knqINGWXh/nhIhgeO51t0V6M+iRbKcaMzfz5Wam4p0D48OAUb8XTgUet+hRna6iA3/
+ cBfYqODYW9T/tXyZdjiL8SllJXHfouo=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-14_03,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 lowpriorityscore=0 priorityscore=1501 bulkscore=0 phishscore=0
- suspectscore=0 impostorscore=0 adultscore=0 spamscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140059
+ impostorscore=0 bulkscore=0 adultscore=0 spamscore=0 phishscore=0
+ clxscore=1015 malwarescore=0 priorityscore=1501 lowpriorityscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612140059
 
-The DP83867 PHY has four distinct power supplies:
+Some embedded board designs use GPIO-controlled regulators for the
+DP83867 power rails. Add dp83867_power_on() to enable all four supply
+domains at probe time. Absent supplies are silently skipped, so boards
+that do not describe them are unaffected.
 
-  VDDA2P5 -- 2.5V analog supply
-  VDD1P0  -- 1.0V digital supply
-  VDDA1P8 -- 1.8V analog supply
-  VDDIO   -- I/O supply, which can be 3.3V or 2.5V or 1.8V
+When any supply is acquired and enabled the driver sleeps for 200 ms
+before returning. The enable vote does not tell us whether the rail
+was already on, so the delay covers both cases. This satisfies the
+post power-up stabilisation requirement mentioned in section 6.6 of
+the DP83867E/IS/CS datasheet. No delay is added when no supplies are
+acquired or CONFIG_REGULATOR is disabled.
 
-The DP83867E/IS/CS datasheet (section 8.3) describes two power supply
-configurations - "two-supply" and "three-supply".
+The PHY driver can only enable these supplies after PHY discovery.
+Boards where the PHY cannot respond on MDIO until it is powered must
+provide an explicit PHY-ID compatible so discovery does not depend on
+reading the unpowered PHY.
 
-  1. Two-Supply Configuration: VDDA2P5 and VDD1P0 connected, and the
-     VDDA1P8 pins are left unconnected.
-  2. Three-Supply Configuration: VDDA2P5, VDD1P0 and VDDA1P8 are all
-     connected.
-
-VDDIO is a separate fourth supply present in both configurations. The
-datasheet specifies that it can either be 1.8V or 2.5V or 3.3V.
-
-Some embedded board design expose a GPIO-controlled regulator to control
-any one or more of these supplies. Therefore, document all four of the
-available supply properties.
-
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Acked-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Acked-by: Andrew Davis <afd@ti.com>
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
 ---
- Documentation/devicetree/bindings/net/ti,dp83867.yaml | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+v5: made the commit message more verbose to cover concerns around PHY
+discovery and supply-enabled delay which were raised by AI review.
+No code changes.
 
-diff --git a/Documentation/devicetree/bindings/net/ti,dp83867.yaml b/Documentation/devicetree/bindings/net/ti,dp83867.yaml
-index 4bc1f98fd9fe..e78f08ded3d0 100644
---- a/Documentation/devicetree/bindings/net/ti,dp83867.yaml
-+++ b/Documentation/devicetree/bindings/net/ti,dp83867.yaml
-@@ -118,6 +118,20 @@ properties:
-       Transmitt FIFO depth- see dt-bindings/net/ti-dp83867.h for applicable
-       values.
+v4: Sashiko suggested adding a check to skip dp83867_power_on if
+CONFIG_REGULATOR was not enabled, to avoid unintentional delay due to
+its code stub.
+I have kept the Acked- and Reviewed-by tags since it's a small if check
+requested by the AI review. I can drop them if required, please let me
+know.
+---
+ drivers/net/phy/dp83867.c | 35 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+
+diff --git a/drivers/net/phy/dp83867.c b/drivers/net/phy/dp83867.c
+index b4b4931c6f8c..ed8b3089e8e0 100644
+--- a/drivers/net/phy/dp83867.c
++++ b/drivers/net/phy/dp83867.c
+@@ -16,6 +16,7 @@
+ #include <linux/etherdevice.h>
+ #include <linux/bitfield.h>
+ #include <linux/nvmem-consumer.h>
++#include <linux/regulator/consumer.h>
  
-+  vdda-2p5-supply:
-+    description: 2.5V analog supply (connected to the VDDA2P5 pins).
-+
-+  vdd-1p0-supply:
-+    description: 1.0V digital core supply (connected to the VDD1P0 pins).
-+
-+  vdda-1p8-supply:
-+    description: 1.8V analog supply (connected to the VDDA1P8 pins).
-+
-+  vddio-supply:
-+    description: |
-+      I/O supply (connected to the VDDIO pins). The supply can be 1.8V,
-+      2.5V or 3.3V.
-+
- required:
-   - reg
+ #include <dt-bindings/net/ti-dp83867.h>
  
+@@ -730,11 +731,45 @@ static int dp83867_resume(struct phy_device *phydev)
+ 	return 0;
+ }
+ 
++static int dp83867_power_on(struct phy_device *phydev)
++{
++	static const char * const supply_names[] = {
++		"vdda-2p5", "vdd-1p0", "vdda-1p8", "vddio",
++	};
++	struct device *dev = &phydev->mdio.dev;
++	bool supplies_enabled = false;
++	int i, ret;
++
++	if (!IS_ENABLED(CONFIG_REGULATOR))
++		return 0;
++
++	for (i = 0; i < ARRAY_SIZE(supply_names); i++) {
++		ret = devm_regulator_get_enable_optional(dev, supply_names[i]);
++		if (ret == -ENODEV)
++			continue;
++		if (ret)
++			return dev_err_probe(dev, ret,
++					     "failed to enable %s supply\n",
++					     supply_names[i]);
++		supplies_enabled = true;
++	}
++
++	/* Datasheet section 6.6 suggests a 200ms post power-up stabilization */
++	if (supplies_enabled)
++		fsleep(200000);
++
++	return 0;
++}
++
+ static int dp83867_probe(struct phy_device *phydev)
+ {
+ 	struct dp83867_private *dp83867;
+ 	int ret;
+ 
++	ret = dp83867_power_on(phydev);
++	if (ret)
++		return ret;
++
+ 	dp83867 = devm_kzalloc_obj(&phydev->mdio.dev, *dp83867);
+ 	if (!dp83867)
+ 		return -ENOMEM;
 
 -- 
 2.34.1
