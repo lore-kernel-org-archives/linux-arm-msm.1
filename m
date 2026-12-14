@@ -1,79 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797286061;
-	b=J8W1vAfnsqr4k1AvoXYA2S7nmaBnsXB+GGhesSo69XWZztO2lcbWxJeOxSqBpzYzAWmI
-	 qo+lVW3m2L6esZBFCzdS1BIMAIRfQLC143G9sJ7uvsGdyfXkUQbI7L3CpujYQuv+cTJZU
-	 hI9eEEJmnY5r2rfZOo7zdvVlIy/dIZxNSKfEn3OJOFj+o51pwpgfPjsJmxMs5VYIEBRFp
-	 tSNfNVagPGleVEwE2osTd0LrLDMPiubAFqxJqOop1F5WG7qPpUG0KYILZsZyRPtGUYvsV
-	 eCSpqysU0rDNglaQN1FqhFO+n/hylQ5ehY8rZ3yzIiDhZypEDBwO9WwL57ih0BIizZw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797286061;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jpmts/TjYF95tAJ/z4MDnXCFug+r/evLfn0ILls5JFI=;
-	b=fC/kaG+M7qMV+IGlCCoPnj+iQxKbKzUCsDy7mjo8mYuRKRJ12lc5OyhRUwInTmww6+Kl
-	 5iBNouH7SeOOYPWkEBSD41/Zz2WpAqmyIn4Dmpd6Yjzy2PJDblMbTT1y11jH0bRtE3aS3
-	 tWba05ixVBXXc+MCkIX1tyUMfkxevIw1Ncjrc+ZL3/14HqGv6vh5v2uNLC90saPGn/wbn
-	 os5NmWvKfTvctrfQWfHB0sBchcIEnrhVxUMXG+nI8YOz44HVMQ4+BQDZ1XFUskgF1dbZ+
-	 XTqDnu3JIfjL2GjttABnUM6je8TPji+wYpqqq8z7LDoKQz5wSUNxLq2LO4XwTjDiTcw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zrowsj+f;
-	arc=fail smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797287032;
+	b=FyYqMLRpmKAkCcwxnIDyNrwK1beOaqXDHyEOK1AWOgXoV1+EdMqnjN7nshCnv1qgPwxm
+	 m4tUs9QW6XoS7JF5fSUqBAdU7Z+sQhS0Vk0mahOAbXbByh/GEBs4ToIjDHjFfXfqOzrt0
+	 NGfrJNOuIFw+uuCCxy/K8amp43r3k7KCZ9wAP3RKdqefkvwJvvs87+jiL0n3kd8uXMRhr
+	 5WenmfRma07Qer4/t/ATi6EWgG1dYH5B8Xa/TiGU4BuRW6e8uKmkAJgnWehMwxGE/1Z8P
+	 E0DMjY4n0/3jCpoHO8phE3dV/L/5nD7qf83Node0WwHSIjLf2suSaO7XNv0pWKvjP9Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797287032;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=W+YGK2xfLv9KUY22VCbCDb8xzGfUjMECkg399Nz7Jcw=;
+	b=TWliBcdfmoOPAhpvxkPMdmqwCxRY3t3gCvfOARsCZIQRPXrY+kxdPRYj/nTWSA/gJZDt
+	 KUn9bvd87cAvEtNh2Qsw9TCVj15LDPgGSJbh9yY/V7Yp3AvVgLXKR5fJ24D8Fl97GcAvL
+	 CdvP4utQ1kQEiY99SYzfmgo3QEKpsf8pB+COuaXKD1IuYUh/Lg7xVBhnwL5cr12ctczZJ
+	 ZLkQ/CH7qHWV9NmJc/LwpusRTx8JRfCGUe7LWJIxB6Uk/g6aZc+jYuHgIG7bHRwllzRxf
+	 YE3BZcDQAxEvbYBXLPsSw5FBrtmjbAMZKzNvbGGdFFxX0vEtuGTp4cN6s2Twb3sXVJw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmsISSTT;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F56A606A329;
-	Mon, 14 Dec 2026 22:07:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F37F606A326
+	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 22:23:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zrowsj+f
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797286061;
-	b=3UXA6t1H9AH22gdUuojUoo/t7jJtKkvKvTHbXrZupZA7PkTxe7/CBhh3x4c6OxRxGWDQ
-	 Gdr8M2U8A4x21pMY9X4rn8f/qrXzpWNFhe6rc/sGZggrpKDCZYvP46UrpJOeNvHaRV8cI
-	 0JR/iuE+auYGZ3TKjwFyw7XF0Q10PC1bpnROYSVqLuFi+Bbw9iBdTa45WjOorEa5ob1bM
-	 M8pbfspk4S4vIwBnmvj3tQkT5v15z6uI+7Zg1Yg1kocRSm8hJWu4Jb9VmAZTmWL5taI85
-	 li7Y+Bf3bcKlX1X2wrNcVoe5ciHi1OKZkpVskOUsrHhjGydexOorWv/k1WsRt0X53RQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797286061;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jpmts/TjYF95tAJ/z4MDnXCFug+r/evLfn0ILls5JFI=;
-	b=MIUPYzK3i6IkM3KxSVjmgm+lIOLmIHKZrbLym9KZdxMYH+SLQ6R6FbWI2VrMMptJUZza
-	 vE75jR+GLBU5lPL8PxLVQH9GLPLvEPeu//wSgcN854QxiazjLALNmhXIDO5ejL9Z5aXi2
-	 2sUmQe7RnOgcnyWlg2fa99Yp+10JxlG6l5rpZxd5EAUlEEHoWWAVZuqvruRXFhbGpI5fE
-	 Tl/KJfixMzBiXF70s7Ztq5BonRUQezBA7uWPx9ty846drhkYJ5OvH+VPAr9LGFyLTFD+W
-	 KXZY2hygvnmO/Jl85gAXXPbMaUavzMUdsvMTYGchVxgoTtAEwIatoelJxRVvonOnUhQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B07F31F00936;
-	Mon, 14 Dec 2026 22:07:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmsISSTT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D8551F01564;
+	Mon, 14 Dec 2026 22:23:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797286061;
-	bh=jpmts/TjYF95tAJ/z4MDnXCFug+r/evLfn0ILls5JFI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Zrowsj+f8Ovk+NnJvKt04QHUU7cGXYioAAlxGUERiNo5K5ASxo/hD7xCly4I5e7xY
-	 bejVAFeNOlDh3JJ2+4qsHBnmI/CtAg3l+uJJOwX/0rU/NKuq1X6Gim/QWgl7Enwi5p
-	 zymi6Z+FaOrMZH2+EdeItz2EItV8oe+HKKPRJYH/rksHhuk6TsHCpykkW1vACL+sZp
-	 iI0MX9k1AzoS+Hiy1tFY3XY4ToGHF/mi9QbkEUhglAPK/AD3njzLMIf9onkHPU4ws/
-	 nZ0EQ33nVeHZQ1aX0cBX2Rbi2e8iE16sCFG0+dAaoi/bAu1crg6UllwoJaaQL8r28J
-	 o3qOcAbJhTD7g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 37BB353D7B;
-	Mon, 14 Dec 2026 22:07:40 +0000 (UTC)
-From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
-Date: Mon, 14 Dec 2026 23:05:20 +0100
-Subject: [PATCH v5 2/4] drm/msm/dp: manage HPD_REFTIMER across AUX enable
- and disable
+	s=k20260515; t=1797287032;
+	bh=W+YGK2xfLv9KUY22VCbCDb8xzGfUjMECkg399Nz7Jcw=;
+	h=From:To:Cc:Subject:Date;
+	b=jmsISSTTbzbyocTYelzdEdaj2ULXPfhk1M+wQZwQzcLI3310PLolc1mulglmV2xaF
+	 pOOdgzu73UVoMYdYiXKQ2a2Zob8P6gkqD4lCGaYep0hY0Fv4cRr3ZXGIEXD452gUEn
+	 eMma/wspfJREtTm0PQKEUyX3WBmAbW7AC3TrI8gpqMePKloEnp5NFix34uI0nvO2OM
+	 YAQ/6ZlIVx+zHPFjlYTAVKIRNYDCRaVWMCMzEiRCS+Jqq/jqPmgiajM7jRoj6OW2L2
+	 yT6ZzWqcBiSSB3tlV1nnSm2NsMBX87QHaz7fA0fYF5boeMxHU7bjbj3WrcQpX0IZ3E
+	 PppH3sX+QY2YA==
+From: Bjorn Andersson <andersson@kernel.org>
+To: arm@kernel.org,
+	soc@kernel.org
+Cc: linux-arm-msm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Nizat Mikayilli <nacht@dxdmail.cc>,
+	Xilin Wu <sophon@radxa.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Alexey Minnekhanov <alexeymin@minlexx.ru>,
+	David Heidelberg <david@ixit.cz>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Stephen Chen <stephen@radxa.com>,
+	Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
+	Aaron Kling <webgeek1234@gmail.com>,
+	Ayushi Makhija <ayushi.makhija@oss.qualcomm.com>,
+	Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>,
+	=?UTF-8?q?Dawid=20Wr=C3=B3bel?= <me@dawidwrobel.com>,
+	Demeter Barna <me@fromdisposition.org>,
+	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
+	Luca Weiss <luca.weiss@fairphone.com>,
+	Marco Mattiolo <marco.mattiolo@hotmail.it>,
+	Marko Zidaric <darkobas@gmail.com>,
+	Oleg Keri <okerixx@gmail.com>,
+	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+	Yong Zhang <zy349931@163.com>,
+	Zijun Hu <zijun.hu@oss.qualcomm.com>
+Subject: [GIT PULL] More Qualcomm Arm64 DeviceTree updates for v7.5
+Date: Mon, 14 Dec 2026 16:23:45 -0600
+Message-ID: <20261214222347.1457734-1-andersson@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,119 +78,176 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-drm-msm-dp-aux-resume-v5-2-335e447a02e4@gmail.com>
-References: <20261214-drm-msm-dp-aux-resume-v5-0-335e447a02e4@gmail.com>
-In-Reply-To: <20261214-drm-msm-dp-aux-resume-v5-0-335e447a02e4@gmail.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- Robert Ijtsma <robertijtsma@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797286058; l=3215;
- i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
- bh=myWyk6Rmz5/4/jP+ZvkEpROWl+I8ZPZujnZJbxN/Dyw=;
- b=W+9s+DpcdNydmUf+g5V4lXKPwfT8UZPv0LCcFKH8i6lTzSweZkdIRN/WNJ68E2Hk5HBX/3wVG
- gCpnzBIhOM0DNtxVoebThlBG/GlOR1bmede93nphRN50pZ2J+1P7cBg
-X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
- pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
-X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
- auth_id=1604
-X-Original-From: Robert Ijtsma <robertijtsma@gmail.com>
-Reply-To: robertijtsma@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Robert Ijtsma <robertijtsma@gmail.com>
+I know we're getting close to v7.5 merge window, hoping you can consider taking
+this (and the following two PRs) for v7.5 as well. If not, I'll rebase them on
+the upcoming -rc1.
 
-DP_DP_HPD_REFTIMER_ENABLE clocks the 1us reference timer used by hardware
-AUX transaction timeouts as well as internal HPD debounce. Currently it is
-only enabled in msm_dp_aux_hpd_enable() and cleared in
-msm_dp_aux_hpd_disable().
+Happy holidays,
+Bjorn
 
-On platforms using an external HPD bridge (such as Microsoft Surface Pro X
-/ SC8180X), msm_dp_aux_hpd_enable() is never called, leaving the reference
-timer disabled after runtime PM or s2idle power collapse. Conversely,
-msm_dp_aux_hpd_disable() runs before AUX host teardown and stops the timer
-while AUX transactions may still be issued.
+The following changes since commit 3992fe79694c1f69e85c1e23d2669824d0b2a9c5:
 
-Since msm_dp_aux_init() always precedes msm_dp_aux_hpd_enable() and
-msm_dp_aux_deinit() always follows msm_dp_aux_hpd_disable(), move
-DP_DP_HPD_REFTIMER_ENABLE management into msm_dp_aux_enable() and
-msm_dp_aux_disable().
+  arm64: dts: qcom: sc8180x: add ADSP APR audio services (2026-12-09 12:57:45 -0600)
 
-Fixes: a8e981ac2d0e ("drm/msm/dp: enable HDP plugin/unplugged interrupts at hpd_enable/disable")
-Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
----
- drivers/gpu/drm/msm/dp/dp_aux.c | 23 ++++++++++-------------
- 1 file changed, 10 insertions(+), 13 deletions(-)
+are available in the Git repository at:
 
-diff --git a/drivers/gpu/drm/msm/dp/dp_aux.c b/drivers/gpu/drm/msm/dp/dp_aux.c
-index c48e19f0b632..f16717fb328c 100644
---- a/drivers/gpu/drm/msm/dp/dp_aux.c
-+++ b/drivers/gpu/drm/msm/dp/dp_aux.c
-@@ -90,7 +90,11 @@ static void msm_dp_aux_reset(struct msm_dp_aux_private *aux)
- 
- static void msm_dp_aux_enable(struct msm_dp_aux_private *aux)
- {
--	u32 aux_ctrl;
-+	u32 aux_ctrl, reftimer;
-+
-+	reftimer = msm_dp_read_aux(aux, REG_DP_DP_HPD_REFTIMER);
-+	reftimer |= DP_DP_HPD_REFTIMER_ENABLE;
-+	msm_dp_write_aux(aux, REG_DP_DP_HPD_REFTIMER, reftimer);
- 
- 	aux_ctrl = msm_dp_read_aux(aux, REG_DP_AUX_CTRL);
- 
-@@ -103,11 +107,15 @@ static void msm_dp_aux_enable(struct msm_dp_aux_private *aux)
- 
- static void msm_dp_aux_disable(struct msm_dp_aux_private *aux)
- {
--	u32 aux_ctrl;
-+	u32 aux_ctrl, reftimer;
- 
- 	aux_ctrl = msm_dp_read_aux(aux, REG_DP_AUX_CTRL);
- 	aux_ctrl &= ~DP_AUX_CTRL_ENABLE;
- 	msm_dp_write_aux(aux, REG_DP_AUX_CTRL, aux_ctrl);
-+
-+	reftimer = msm_dp_read_aux(aux, REG_DP_DP_HPD_REFTIMER);
-+	reftimer &= ~DP_DP_HPD_REFTIMER_ENABLE;
-+	msm_dp_write_aux(aux, REG_DP_DP_HPD_REFTIMER, reftimer);
- }
- 
- static int msm_dp_aux_wait_for_hpd_connect_state(struct msm_dp_aux_private *aux,
-@@ -599,12 +607,6 @@ void msm_dp_aux_hpd_enable(struct drm_dp_aux *msm_dp_aux)
- {
- 	struct msm_dp_aux_private *aux =
- 		container_of(msm_dp_aux, struct msm_dp_aux_private, msm_dp_aux);
--	u32 reg;
--
--	/* Configure REFTIMER and enable it */
--	reg = msm_dp_read_aux(aux, REG_DP_DP_HPD_REFTIMER);
--	reg |= DP_DP_HPD_REFTIMER_ENABLE;
--	msm_dp_write_aux(aux, REG_DP_DP_HPD_REFTIMER, reg);
- 
- 	/* Enable HPD */
- 	msm_dp_write_aux(aux, REG_DP_DP_HPD_CTRL, DP_DP_HPD_CTRL_HPD_EN);
-@@ -614,11 +616,6 @@ void msm_dp_aux_hpd_disable(struct drm_dp_aux *msm_dp_aux)
- {
- 	struct msm_dp_aux_private *aux =
- 		container_of(msm_dp_aux, struct msm_dp_aux_private, msm_dp_aux);
--	u32 reg;
--
--	reg = msm_dp_read_aux(aux, REG_DP_DP_HPD_REFTIMER);
--	reg &= ~DP_DP_HPD_REFTIMER_ENABLE;
--	msm_dp_write_aux(aux, REG_DP_DP_HPD_REFTIMER, reg);
- 
- 	msm_dp_write_aux(aux, REG_DP_DP_HPD_CTRL, 0);
- }
+  https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux.git tags/qcom-arm64-for-7.5-3
 
--- 
-2.56.1
+for you to fetch changes up to 457855803966543b2fa0d6407e87df50820ec572:
 
+  arm64: dts: qcom: sdm845-google: Group touchscreen pins, add mode-switch pin (2026-12-13 21:21:48 -0600)
 
+----------------------------------------------------------------
+More Qualcomm Arm64 DeviceTree updates for v7.5
+
+Enable UFS, USB 3.0 and HDMI on the Radxa Dragon Q6A. Match the current
+boot firmware's reserved-memory layout, use board-specific compute DSP
+firmware, and keep Linux from accessing firmware-protected QSPI resources.
+On Kodiak, enable wakeup from the secondary USB controller, give the
+camera I2C buses stable numbering, and prefix the DisplayPort audio
+controls to avoid mixer name collisions.
+
+Enable audio on the Nord RRD and the Adreno GPU on the Fairphone 6. Add
+USB-C data and power role switching on Valve Deckard, describe the
+PM8550B Type-C and VBUS resources it uses, and keep its USB supply on.
+Enable the compute DSP and fourth PM8550VS on the Samsung Galaxy Tab S9
+Wi-Fi, and describe its fuel gauge, thermistors, flash LED and vibrator.
+
+Describe the Lenovo Yoga Slim 7x embedded controller for thermal and fan
+monitoring and keyboard backlight control, and enable the supply needed
+by its third USB-C port's USB 2.0 repeater. Add the touchscreen on the
+Mahua ThinkPad T14s Gen 7. Describe Wi-Fi and Bluetooth through the M.2
+Key E slot on the Glymur CRD and the soldered-down M.2 modules on the
+Mahua ThinkPad T14s Gen 7 and Dell XPS 13 9345.
+
+Add SM8750 CPU operating points and interconnect paths to scale DDR and
+last-level cache bandwidth with CPU frequency. Add the camera clock
+controller interconnect votes on SM8750 and Eliza, and correct the
+SM8750 MTP panel supply voltage. Describe the SM8350 UFS inline crypto
+engine and add operating points for the Shikra SD inline crypto engine.
+Fix the SM8550 transmit SoundWire port configuration so it matches the
+hardware.
+
+Describe the Pixel 3 and 3 XL fuel gauge and touchscreen bus-switch pin,
+and link the OnePlus 6 and 6T fuel gauge to the charger for power-change
+notifications. Describe the Bluetooth control GPIO on the Xiaomi Mi
+Pad 5 Pro variants. Fix SD card detect, touchscreen interrupt flags and
+volume-down pin configuration on Sony Xperia Nile devices.
+
+Complete the SDM845 DisplayPort audio description. Revert the LG G7
+ThinQ display description to remove validation warnings: neither the
+panel binding nor the driver was merged.
+
+----------------------------------------------------------------
+Aaron Kling (1):
+      arm64: dts: qcom: sm8750: add cpu OPP table with DDR and LLCC bandwidths
+
+Abel Vesa (3):
+      arm64: dts: qcom: mahua-lenovo-thinkpad-t14s-gen7: Add touchscreen support
+      arm64: dts: qcom: mahua-lenovo-thinkpad-t14s-gen7: Describe WiFi/BT M.2 connector
+      arm64: dts: qcom: x1e80100-dell-xps13-9345: Describe WiFi/BT M.2 connector
+
+Alexey Minnekhanov (3):
+      arm64: dts: qcom: sdm630-sony-nile: Set pin properties for volume down
+      arm64: dts: qcom: sdm630-sony-nile: Fix touchscreen interrupt flags
+      arm64: dts: qcom: sdm630-sony-nile: Add missing SD card detect GPIO
+
+Ayushi Makhija (1):
+      arm64: dts: qcom: sm8750-mtp: Set sufficient voltage for panel nt37801
+
+Bjorn Andersson (1):
+      Revert "arm64: dts: qcom: sdm845-lg-judyln: Add display panel"
+
+David Heidelberg (3):
+      arm64: dts: qcom: sdm845-google: Add MAX17201 fuel gauge
+      arm64: dts: qcom: sdm845: DP output must have sound-dai-cells property
+      arm64: dts: qcom: sdm845-oneplus: Link fuel gauge to charger
+
+Dawid Wróbel (1):
+      arm64: dts: qcom: sm8250-xiaomi-elish: add BT swctrl-gpios to qca6390 PMU
+
+Demeter Barna (1):
+      arm64: dts: qcom: sm8350: Add the inline crypto engine
+
+Kuldeep Singh (1):
+      arm64: dts: qcom: shikra: Add OPP-table for ICE SDHC node
+
+Luca Weiss (1):
+      arm64: dts: qcom: milos-fairphone-fp6: Enable GPU
+
+Marco Mattiolo (1):
+      arm64: dts: qcom: sdm845-google: Group touchscreen pins, add mode-switch pin
+
+Marko Zidaric (1):
+      arm64: dts: qcom: glymur-lenovo-yoga-slim7x: Enable SMB2370_2
+
+Neil Armstrong (3):
+      arm64: dts: qcom: pm8550b: add USB VBUS regulator and Type-C nodes
+      arm64: dts: qcom: sm8650-valve-deckard: set BOB2 as always-on
+      arm64: dts: qcom: sm8650-valve-deckard: add Type-C connector
+
+Nizat Mikayilli (6):
+      arm64: dts: qcom: sm8550-samsung-gts9wifi: Enable CDSP
+      arm64: dts: qcom: sm8550-samsung-gts9wifi: Add GPIO vibrator
+      arm64: dts: qcom: sm8550-samsung-gts9wifi: Add rear flash LED
+      arm64: dts: qcom: sm8550-samsung-gts9wifi: Add board thermistors
+      arm64: dts: qcom: sm8550-samsung-gts9wifi: Enable PM8550VS-C
+      arm64: dts: qcom: sm8550-samsung-gts9wifi: Add battery fuel gauge
+
+Oleg Keri (1):
+      arm64: dts: qcom: glymur-lenovo-yoga-slim7x: add the embedded controller
+
+Shawn Guo (1):
+      arm64: dts: qcom: nord-rrd: Add sound support
+
+Stephen Chen (3):
+      arm64: dts: qcom: kodiak: Add I2C aliases for CCI
+      arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Correct GPIO_27 label
+      arm64: dts: qcom: kodiak: Mark secondary USB controller as wakeup source
+
+Wenmeng Liu (2):
+      arm64: dts: qcom: sm8750: Add interconnects to camcc
+      arm64: dts: qcom: eliza: Add interconnects to camcc
+
+Xilin Wu (6):
+      arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Enable UFS controller
+      arm64: dts: qcom: kodiak: Add sound DAI prefix for DP
+      arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Enable USB 3.0 and HDMI ports
+      arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Use board-specific CDSP firmware
+      arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Drop QSPI node and reserve its pins
+      arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Align reserved-memory with latest firmware map
+
+Yong Zhang (1):
+      arm64: dts: qcom: sm8550: fix the swr2 port configuration
+
+Zijun Hu (1):
+      arm64: dts: qcom: glymur-crd: Switch WiFi/BT to pcie-m2-e-connector
+
+ arch/arm64/boot/dts/qcom/eliza.dtsi                |   3 +
+ arch/arm64/boot/dts/qcom/glymur-crd.dtsi           | 112 +++------
+ .../boot/dts/qcom/glymur-lenovo-yoga-slim7x.dts    |  14 +-
+ arch/arm64/boot/dts/qcom/kodiak.dtsi               |   6 +
+ .../qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts   | 151 ++++++-----
+ arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts   |   8 +
+ arch/arm64/boot/dts/qcom/nord-rrd.dts              | 154 ++++++++++++
+ arch/arm64/boot/dts/qcom/pm8550b.dtsi              |  47 ++++
+ .../boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts     | 280 +++++++++++++++------
+ .../boot/dts/qcom/sdm630-sony-xperia-nile.dtsi     |  17 +-
+ arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi |  61 ++++-
+ arch/arm64/boot/dts/qcom/sdm845-lg-common.dtsi     |  12 +-
+ arch/arm64/boot/dts/qcom/sdm845-lg-judyln.dts      |  67 +----
+ .../arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi |   2 +
+ arch/arm64/boot/dts/qcom/sdm845.dtsi               |   2 +
+ arch/arm64/boot/dts/qcom/shikra.dtsi               |  20 ++
+ .../boot/dts/qcom/sm8250-xiaomi-elish-common.dtsi  |   1 +
+ arch/arm64/boot/dts/qcom/sm8350.dtsi               |  13 +
+ .../boot/dts/qcom/sm8550-samsung-gts9wifi.dts      | 147 +++++++++++
+ arch/arm64/boot/dts/qcom/sm8550.dtsi               |  21 +-
+ arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dts  |  52 +++-
+ arch/arm64/boot/dts/qcom/sm8750-mtp.dts            |   2 +-
+ arch/arm64/boot/dts/qcom/sm8750.dtsi               | 204 +++++++++++++++
+ .../boot/dts/qcom/x1e80100-dell-xps13-9345.dts     | 122 +++------
+ 24 files changed, 1088 insertions(+), 430 deletions(-)
