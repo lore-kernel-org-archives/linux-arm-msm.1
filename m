@@ -1,64 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261516;
-	b=HUJX07UaPCZ8BpWiMpAq9RQrIH9cGCUE9oATx9h+4UCNZXF1EaWXOp8teOhnpfRFs15w
-	 CV5x74Bn2ClIczELZygCHxVXT80cL7nS3iopRFKbGx1Wgaz3f9CES2DL+HvgSEfjy4pl1
-	 pq2knBDlNJBRIOGwnoFRp+dFAti/zdPE2WTxp2pWAjAmody7VB2fRZSnUZUj5LVH91U7U
-	 57FdSEdCF8dgeFtoeUpP5vMNmRGSvJ5+T05zr9RuuNgrXouaPxP7NMuUwNUG7KZKWVbrr
-	 kC20KCul5JChExsaZfzBlCxeKUZyrhuJACxoioTfykB/WuNA6Hlc81/0ej9QYA82WtQ==
+	t=1797261523;
+	b=JrmkIEfdFTR3a9h9I6iaXddkNmyNe46rQCYMej8YJAmIBmhbvr0JAx84O5vfE4xIYxiJ
+	 RoXAMXp+uD+0FHLVPtkP/tQr/7/h3P1091eVoA+y5UjCKXs1Aa5koj2bqUYegGLyKBCRd
+	 YOfB/Ah+tLHDX4VnnI1zF+NwsDMESgjDBQ2qKNY5FFe3z3T+T+Kqa2GHcSybPOlWLs+b5
+	 9DoCklvTTs8G8Q8l/rQLlPgy8hnScpIXuvQEnuLpexHjtAFISg6Tz5dwFH5Mds3inEC49
+	 eKydmHodd5lckNBVZDs2HKuqLGjC3XwVpoz6b3rdImAA8CXRjBG5fBc8d8YBFp44paQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261516;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797261523;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=/QP+8oK3Sxj8BxFYxyhX8rewZpuP1HdrzKGBQzwKoOk=;
-	b=HCac4g/UPTkr4tqI9YcL80dGKNwbfp1RPBpNp2Hzfdm24AyvvUjOhwJ8a9THPZl1ir3X
-	 ZGqDJgFgSLwyNPMLEduNGAdJfXE8ewheVYNFuh8cpv8Z9Tk7CznldSmb0LjUXdNqcGPSh
-	 jDnrHqugxM5NmUcxri3n1JND0MfJ1O7O8boDVgIuXrqj1iqHCMpAgE1e9DXcoPl1E5H+N
-	 wzmkK2uY8XMTDC6okttLLG++yEpKeWAc3f9INC6yc7z408HYZijIC8MfLcsXFUTf/G0Uu
-	 jPAq+q/gCiafL+4ToNrPJFxxGfblMCbBTmMyrl+fEkLDiDycFY0/geEtcs4EqUux9Pg==
+	bh=qEH0QwR6f1XgYNKsiulcBJepU68KK0g2Ev8db1+otu0=;
+	b=dThyXcLUc/xB+Qdzg4Itmm5O+lbn+cD+XBDhm2IXzIkWgfuXekAfAEz3FyQg/ef2KHbq
+	 SBXjqqdyWbTuxrqhgPC+visEm4vcI3oSifvXKF3FCl/xPHo+EjS7cgkNtQXIk8XuVVQFe
+	 1HqDy2zWNSET/f+FclXZ3WxY6KlRQUuVpWUQn9vfAwkYYuPcpJcW60zYqWgTi5/4U7sTm
+	 LfMm8Q4ogqmne/5xf3Yickkuz3pqO82rbD+WEfv0Gal9LoN0Ol+zFIdFft1TgSCG8T93k
+	 t/rE+xIqFVSXdKt1Cc/r9VVaWHnnl8BcD65EnflLRSELD4Tso17nt+hPytNr7QbSY1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GXEpDTm8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ow2UsSv5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73239606A32D;
-	Mon, 14 Dec 2026 15:18:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A524606A339;
+	Mon, 14 Dec 2026 15:18:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GXEpDTm8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B45171F01572;
-	Mon, 14 Dec 2026 15:18:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ow2UsSv5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F0E61F01564;
+	Mon, 14 Dec 2026 15:18:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797261516;
-	bh=/QP+8oK3Sxj8BxFYxyhX8rewZpuP1HdrzKGBQzwKoOk=;
+	s=k20260515; t=1797261523;
+	bh=qEH0QwR6f1XgYNKsiulcBJepU68KK0g2Ev8db1+otu0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GXEpDTm8rIA8Wcam+9FMdBRLDiRNgeMnHk5yRkl8NJ4TqFMHScbVwKbyOVeHH0dUV
-	 8xpaJvuSMb9O9FpnAItKk+gNH1bsQMgCEnv3BIEyDbkIPbmtXSJRAFOIKYpZt19uVw
-	 /+fRavv+BqyEiyZviGmMAL0yqg7xqgOi3iMoAFmo1h5gPXQSPBSESUva3ygyUWDo/k
-	 rXUC8kXpLoUx1GuzEZ9av3j1LYgVNzDNz+EKm4hebQKrXNFMoEEOIDmB3tJWcHG2PO
-	 sFryR8ev5W06lYLG2sJK95t8S9wIGN4z/q57zG2V87mm1uQvFfID6AuJltUgc22uTX
-	 O98UcaOYdFIcA==
+	b=ow2UsSv5Ro8tA2w+1ZhZbzC+w+SdkIN3fuQJVjxl/VB/oLbvTUifSgXDIIq1Vd76J
+	 IpZ4NvuXa+MvO1Mg3+uKHaQWjbM5dMvGp2zW6XqvxVCoy7XrGlQaqbB/bwImIvWq11
+	 QKLOsHlnkx/8f2Dj5hog9j52e9wKOTWBLsc/EbGQdbtjH7xmb6zhlO96pvWyZg0D6y
+	 H8hjsUFA+oaGYoT5wo9wGFrH79ZyRTEygVGbNs7TVMlreKodKO4ZQXDdE76QiM0vvw
+	 thRo7ly2KI0JvRToNlHMMkScpi3I9tpQo8jen/AMHb16JUc0GEaT244H1QMtlBrYqP
+	 KTCmjYWoJryvw==
 From: Will Deacon <will@kernel.org>
-To: joro@8bytes.org,
-	robin.clark@oss.qualcomm.com,
-	Suyuan Wang <shyckless@gmail.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 Cc: catalin.marinas@arm.com,
 	mark.rutland@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
 	iommu@lists.linux.dev,
-	robin.murphy@arm.com,
 	linux-arm-msm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH] iommu/qcom: Disable clocks if restoring the secure config fails
-Date: Mon, 14 Dec 2026 15:17:06 +0000
-Message-ID: <179725200801.347532.18219431619359637869.b4-ty@kernel.org>
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH v2] iommu/arm-smmu-qcom: Add Kaanapali MDSS to the client match table
+Date: Mon, 14 Dec 2026 15:17:08 +0000
+Message-ID: <179725240836.352824.9360081310826094270.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261122-qcom-iommu-v1-1-ecb20a28871f@gmail.com>
-References: <20261122-qcom-iommu-v1-1-ecb20a28871f@gmail.com>
+In-Reply-To: <20261123-molokai-smmu-v2-1-b269afb64de1@yahoo.com>
+References: <20261123-molokai-smmu-v2-1-b269afb64de1@yahoo.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -71,21 +72,18 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Sun, 22 Nov 2026 10:11:52 +0000, Suyuan Wang wrote:
-> qcom_iommu_resume() enables the clocks and then, for an IOMMU with a
-> power domain, calls qcom_scm_restore_sec_cfg(). If that call fails, the
-> error is returned but the clocks stay enabled. The PM core then treats
-> the device as still suspended, so qcom_iommu_suspend() will not run to
-> turn them off.
+On Mon, 23 Nov 2026 00:50:11 +0530, Venkat Yadlapati wrote:
+> The display subsystem on Kaanapali scans out the bootloader's splash
+> screen through the application SMMU. Use an identity domain for it like
+> on the other Qualcomm platforms, so the handover to the display driver
+> does not cause faults.
 > 
-> Disable the clocks again when qcom_scm_restore_sec_cfg() fails.
 > 
-> [...]
 
 Applied to iommu (arm/smmu/updates), thanks!
 
-[1/1] iommu/qcom: Disable clocks if restoring the secure config fails
-      https://git.kernel.org/iommu/c/6204294be4d6
+[1/1] iommu/arm-smmu-qcom: Add Kaanapali MDSS to the client match table
+      https://git.kernel.org/iommu/c/b12e46112861
 
 Cheers,
 -- 
