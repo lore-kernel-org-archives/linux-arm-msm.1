@@ -1,105 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797238349;
-	b=4QXi9s8UELCgQ2MPZ26SDafSLsqnxn5AnoDdhzounr5qWf/U5tmI9hrtpTEpSQuzeI3G
-	 5bgzdNPYGrZ/pFNjCv2Mtt2V8ix2sjjHxmNRE8zOAeWSJEBRkIiER129f8ZFIeaipdWwS
-	 tjf4ipKQY4vHon9jIOA+xYEPloHVIM8ssO6NOxQzpfTdzrk7bA44CRbgEV3khe7jEe9a7
-	 HpcJazzXdlwqF33ubsy6sjrG5G/UrljM+WyY6688PrW+nSwE1g+5W/FoP4mQeMLO8lopE
-	 9puk04CU4Wuo087aZrREli4GQplBtNDc267YM2QRXr1QqlECwZR65B+aflVYaSjeCiA==
+	t=1797238351;
+	b=nVdGgwvcbTEbBivr+4IIKOPQ4ihsMGSaBYEquAh11Kyp1G2BFVzYkNS0jm+gZdnSymJn
+	 0I4LjgHaRdUITjx8JvtWWW9L6Vxfs9uBqRzcy5SLH41RFdc7BeesJHX4YMdZxYYQWR5Q2
+	 q1vN+NcjLZhhC9I9bDhHm15igvk2P0KljzWCZ9UNUt0gMZ9BP1sgK2OEonAy87QaiDi74
+	 xRXez2zbo8rcJhj8hrbw1yjeMUbVyqvcmzQTllNxzJwnWTSn4uYDH4BIRVgx+GtkeAuQm
+	 oF7LyxomCdvFRLwiBieEFExZ6GflkPM5h6XcuCkNpFtGbiLVSjfJ7rLBxQpfK5cBJUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797238349;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=dNoEEFruQSZbOq0SFw7Byp9KCLGrKtHG23XtnywszH4=;
-	b=doqbs7oliMuZ214bwVFAfW21bG9zpfFO4STcnAyYvbL3SFyI2PM50+oBFjWJ5N5BqjWc
-	 Wnlcuvo1pqsZd4MtTO0JQUHSViJ52NXHA5795Yp6j4rr0oz6a0cjr1q5rrWqCKQ/078K9
-	 jFuOOWC9bPhZX9KiynbXMmtLFsDN3xGe93/FfILK4y9JXwid2ogDA1N6/fLRBQ5oJsMqF
-	 4x3uDL+95IvzsTOBtKk1vHWjH8klf18eBB4/wIHdoXd/pL1VGWJRdRoE5ODSxzgjuXy+n
-	 VRnqXlujNeOxKF/S2i/YfjEyHPp+pLzypM9QJjcuZUdowrlr48s8RkTO6YLg3yG2lJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238351;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=4Nkvbvrsp0Ii+nOiGXNjIQ7KNRVPVvdZ71G3uxUKt/I=;
+	b=FHzLD2G/2pr3Uptzwetfvb54CX0o+J3Md2OxD5fHKcPKJWseIARwzMkV++FJmg/xTi0a
+	 UpZmiifqCIH+NaQyytFUY2xFf7l8MKeZ7pAc90h5h3zBnshH7FUwAy31VuDIJyZtek/pH
+	 4O4tGc9QbiRPtFhvnZFMqXPZ5MByPHWP85YpS4D8KW9eXkiFxio6iGFgQRTfY+eicjFpl
+	 zlLUGtTcpAU6tVuzGcJdT3pJBOCOE/Tg4T48nFBNyEvE6IbXiQ5Xlfik/YUUzW9+cyjaQ
+	 m1Uy2CC8qONzFX/X89qkuiERqmPXmYKIluMNEhPhywQjm3uUEKM4PV0wkmwI4xF+Pgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=lqcE2gyi;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dw0nH01e;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7995B606A329
-	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 08:52:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7995B606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DC90606A33F;
+	Mon, 14 Dec 2026 08:52:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=lqcE2gyi
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so1782096f8f.3
-        for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 00:52:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797238348; x=1797843148; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dNoEEFruQSZbOq0SFw7Byp9KCLGrKtHG23XtnywszH4=;
-        b=lqcE2gyiBnp0yu4d7VBbt+AWFbPQwnEWuujrQDBdEqac1yt2opkNcDVCsMhE1zboBJ
-         oNmAPL02i+SXkhUG664UdnP0EG0St1Roo0xTbqZK/NVa3gzjelgK/Hj82fK0gULr3K7e
-         uZilridyzLTclZLC8pN+VCdRHoaoZC379H1x3tknFOGUhdiWs91K3HbXhFFztgUtXNL7
-         gwDx1Ad6uA/0y1aF1O0xC8FU76I5YR4WL+obm3ua4HgbluT87RMyEWDBhels8lmv92Uj
-         hfGcPI9npGClpGlttm/BA4P0E5O+WetktokAGeee/GAwFQugCm6fhZk9H4anZTA5/hYX
-         9yyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797238348; x=1797843148;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dNoEEFruQSZbOq0SFw7Byp9KCLGrKtHG23XtnywszH4=;
-        b=rThCJ31bOL0pJ2Wh9qzheVj7V5ttIhULniJM+8MsELPQ4uJxUnGiZKCrgZYjZOhn4z
-         OxxPO4XrhEPtI6Qa5Q1U44gd9EyzlY3T+TOUcbAJKlApO/QOqhOk5IPj+9/Yb4vZDtmg
-         PFpgN+zpcFlRAh2ZUdaFyCxRmyg2/QoleazzewTMWMwrsPqZnv+BWV+/X5tk7vohI1nG
-         qOtGKpa6totpZPVrk5ncq2V4pbrKoBAE4l7ANVms1yrpM6rm0ydoUjV+yAS0RXW1uP2t
-         LXZR5mH69vorAT7MdwdBj10AvIv3dYnPGvYzTlp8umMyix1gXtaAjhJkV+ghxhbbbSFW
-         2EYg==
-X-Forwarded-Encrypted: i=1; AL+hErEF0zMPTiy2yUSQIsZ8IgPUAMu+hJ2GA1MlCsnQOWCA5YIrv2GpF18xox6BmD2DsKU5DEFLJOzczRPLUe88@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNmx1l2BJt5k5SaOHwU0o4WMjHqoxgYSskS2+G//QEREeJxvYQ
-	4+/p7wF1HycSZaYTltGD3ainprW1cgD9rrwE6x44DSt4zTj5m/GroghdWYHZ1KDOLkQ=
-X-Gm-Gg: AZFdTZdNZJ2cN3lH0PlWmit0NJExPnITmcplx0maJCPW/O7aa0bHiQlL4h1xDhZPUhJ
-	cRkgNgbvHGNU9ktXPz4Bdt/U8hy2fLbk5Gx1s87CCSXlAOHDMIEq7gi+B3cMf24N+KVHLT/S2O2
-	K3hd4L5MKd9a+wxJbKRo6w9yLuzJmJv8/dfeXW4QrSkcd+/2Wolg5jQu6sJZdbwZOFj0uem/4R3
-	Vfri6JWAoY6OxzaCw9Bk0CbJBnHWQift4+zd0BhlwhG5m3/QQFV4mXlwGN6aVOzLhk0Jw5qhqyt
-	t/hzN5PIMb4KPwxnprhR++aLc1gkYQeEfcjTSf6NOJdtPqLW8j36ievTMhyeZ7nUkEFx/1DADxP
-	La51vG/0bmi8TG1wfRQW5U4l7QVIxpNaTCyaTwPfQAKnX9WforUaGDwF1WevVzB0CXu510DWh6D
-	8+9podg0hF7M+wLYY8Z6UzRI2OrlaVZbbQGGbq4BI0vCKYj4l7GcKxHtLMICIdKsfH+/U8W+ZPl
-	xXMAwLy/9Butta6FOHQc9qYRWqflAf/AttxbEw1iCNmzl9s0RiFpxfmPqZ3pnW9mqgJD2sq2qk/
-	cAJXrSNQfC8+EHIS+SMZ7lLULixBA/yNsUpAFLDyfqFoKA31wz3tyLaP9rzx8a4TMb1O3zk=
-X-Received: by 2002:a05:6000:2c05:b0:4b6:2bad:776f with SMTP id ffacd0b85a97d-4e558708269mr8658968f8f.33.1797238347605;
-        Mon, 14 Dec 2026 00:52:27 -0800 (PST)
-Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64cc9ce04sm8012800f8f.40.2026.12.14.00.52.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 00:52:27 -0800 (PST)
-From: Neil Armstrong <neil.armstrong@linaro.org>
-To: Bjorn Andersson <andersson@kernel.org>, 
- =?utf-8?q?Dawid_Wr=C3=B3bel?= <me@dawidwrobel.com>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jianhua Lu <lujianhua000@gmail.com>, 
- Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-In-Reply-To: <20261207-sm8250-xiaomi-enuma-v5-0-6cac04b7cb58@dawidwrobel.com>
-References: <20261207-sm8250-xiaomi-enuma-v5-0-6cac04b7cb58@dawidwrobel.com>
-Subject: Re: (subset) [PATCH v5 0/3] arm64: dts: qcom: add the Xiaomi Mi
- Pad 5 Pro 5G
-Message-Id: <179723834678.2159851.2757046192208131085.b4-ty@b4>
-Date: Mon, 14 Dec 2026 09:52:26 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dw0nH01e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E7CA1F00936;
+	Mon, 14 Dec 2026 08:52:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797238351;
+	bh=4Nkvbvrsp0Ii+nOiGXNjIQ7KNRVPVvdZ71G3uxUKt/I=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=dw0nH01eh6kEJe+Bisf0f6DEdL29kOv8v7viy/eEBgyY5VR0BzgwNybBat4yz4gdn
+	 zDc+nIp5OC7hIASA3rB3xutsXp/Rr9IaYhrDqS/UJEuVg90eIdY76reCuRaNNeizEM
+	 pMTmbuNp6Cg1DZ5MFJRyICaDjZrOcET7lOMN7mWQV8C2vt0kd+XWhmZymx4qtBfc42
+	 06JZRkfOAOys4kW5qHVNTxfnqPymTfyQEEpkZ9HYxmHqWhT1C9sRvhwatpfaIb72An
+	 ars8vnCFzaUPvFVhDnfOcMjGWclQio0MBcuw5z2w68o+vxJRvTiUij24DgOdCYmq61
+	 V2Fzc2aW+MA0g==
+Message-ID: <af8c0959-bfda-4732-aacd-d6c7923f2e88@kernel.org>
+Date: Mon, 14 Dec 2026 09:52:25 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -109,31 +51,81 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.15.2
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4] dt-bindings: display/msm: dsi-controller: allow
+ runtime reparenting
+To: Yong Zhang <zy349931@163.com>, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, robin.clark@oss.qualcomm.com, lumag@kernel.org
+Cc: dmitry.baryshkov@oss.qualcomm.com, linux-arm-msm@vger.kernel.org,
+ devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+References: <20261213215730.31385-1-zy349931@163.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261213215730.31385-1-zy349931@163.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi,
-
-On Mon, 07 Dec 2026 15:16:55 +0100, Dawid Wróbel wrote:
-> The Mi Pad 5 Pro 5G (enuma, 2021) is the modem-equipped variant of the
-> Mi Pad 5 Pro (elish). The two boards share a design, so this describes
-> enuma as sm8250-xiaomi-elish-common.dtsi plus the three things that
-> differ: the board ID the bootloader matches on, the panel compatible and
-> the WiFi board data variant.
+On 13/12/2026 22:57, Yong Zhang wrote:
+> The DSI hosts on sm8550, sm8650 and sar2130p can take the DISPCC byte and
+> pixel source clocks plus the PHY PLL clocks, and reparent the source
+> clocks once the PHY has been enabled.  Add those clocks as optional
+> clocks for these compatibles.
 > 
-> Unlike elish, enuma shipped with a single display variant, so there is
-> one device tree rather than a per-panel pair. The vendor device trees
-> key the touch configuration to a display maker, and enuma declares a
-> single entry against elish's three:
+> Both forms stay valid: the legacy six-clock form with
+> assigned-clock-parents, and the new ten-clock form which does not need
+> them.  The clocks property accepts exactly one of the two counts, so a
+> partial list is rejected.
 > 
-> [...]
+> The assigned-clocks description still applies to the legacy form, so it
+> is left unchanged.
 
-Thanks, Applied to https://gitlab.freedesktop.org/drm/misc/kernel.git (drm-misc-next)
+NAK to all patches from you till you slow down and read the docs or
+tutorials how to submit patches upstream.
 
-[1/3] dt-bindings: display: panel: novatek,nt36523: add the Mi Pad 5 Pro 5G panel
-      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/a9083f011185065cf8a5118ee16750175cf130a3
 
--- 
-Neil
-
+Best regards,
+Krzysztof
