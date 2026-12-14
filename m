@@ -1,108 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797239430;
-	b=rE6LtBlPIHJSlEDCJeue4FJelyKthX2svwJuBVpEnEM7k3qSAsbOQEn0EJe3tTEYbirj
-	 bPQozLSs1AizOjfkMR8kZa3P+cgp4ruD5pam68A3UNNuQw9xLB71R6++k7bWGFr/j+gss
-	 Jte7s97xVjh1/wprr6SBKNZwnLxT0M4uuUtDGyrd79Ldq0P+OPtPRhZPYhiqxu2N/yqXZ
-	 trspkuASzLvoUbL2CYIKNVVt3Nuqn3UKJfHsKntpJD6pM07SgudB1p3l6tzvL4jKegOFu
-	 KjwC0/28hfXOZlfYZUPp5Uegdr+KswAcH8ctmP0J432YDHX4kESBH6pPKuiKcxXXDhA==
+	t=1797239858;
+	b=W3PVUmzBdYBOm/61ZwhYYsTO/sgBuCgi6c1Os2YXrAi6ZXbWl987txgWrwLpDQZnEQY5
+	 G6SxWt4DN27ks0euejfvDFR6KelabvwvjKV1+MjTjF/d7XCVuLxCVwi6asoSvCdxZov7z
+	 UA9ra+36YFCcKrgY1oA5VHs8pd9YuarS5qzAOmyeffPmslrvYZ1M4VE8+6CK692AvUjRx
+	 h0nyEBtRHlqacl3NzDKp0fT/0pAQcRgueMcJy1utQ6Oc7k8pIXcz94kWGxad6qJMhkEGq
+	 CEjVKVmdvULfaHYsFwUypKEGuN7067c7MiCT30wYapXRDJmAi82fcFnVUaidlCNN/mQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239430;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=8suIgqPLfjjG0n5eBUFmRtaMThR9nGNQj/6GwzExFX8=;
-	b=Lzlc4S6QOnk1K/xfhC5cK3GXJpCwvdMekivPMslWcYUTe1gpBrocHli7UbET/KvotKXI
-	 0Q5qNDHkjsB+ZOhS1ytpd8uUBO4+Z8qPHXk1xj96kvA8EB4iPRO0pkFzJBYu5oIWaqNqX
-	 VvX45KHT/q+nss6spMq0Aw2L75ntCXC3DDtswBAsmQac45yEpeOombDKO1+eIoU9NhFCy
-	 7ylhd19ybBcCT6Xf7uiHg9Gua7voCD0RvMdjbZ/WfSsBcUx2sq1nO7vQemxvLyjLozu4h
-	 hTcNFtUdvy/4sMo8TEgrVyUIC2ufeDPMjgK3j1N71LvTz7+1w3aDg4cXVuGmNEBBTHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239858;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=c51sIjCfHrOfPwMy2RXLrCdzpPcKOJ11H26DJ7nl0+k=;
+	b=iKb1WnQrquvVBdAr2VrvgbBybfsvwktEJjLVtG3snSm4iKoqy4+8HApLZbGVNOgWWMfX
+	 /l5x556KYWj/uylEHjUjwOo+t4MZLzk/qSWA4j2/IgMuuJX5BxI37eMDSEwa8IW93y70B
+	 OFpxYD3A4oPZsA1a+WIkEN5JySJUgLL6zUOFb+jX86HUtStFfXeF6zyMKqwWrNO+qNR0j
+	 IzDnVHPmwA4Kg98pteawqX9DTXlytjej0rrrbK9zJruNNoIOsCWq9/KRkm0/2vgsb1d+F
+	 lyejGzt0dCUK3dVNrf+13V+smZjcXDc0lIbj9cOmjCKUT6KluEU6li7qR1Kct8NfOkA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="YOFiP/CA";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=MVz0tlvQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+Received: from sender-of-o53.zoho.in (sender-of-o53.zoho.in [103.117.158.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C9F9606A33E;
-	Mon, 14 Dec 2026 09:10:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C9F9606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD09C606BF67;
+	Mon, 14 Dec 2026 09:17:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD09C606BF67
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=YOFiP/CA
-Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::109])
-	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 0EF51201EB5;
-	Mon, 14 Dec 2026 10:10:27 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797239427;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=8suIgqPLfjjG0n5eBUFmRtaMThR9nGNQj/6GwzExFX8=;
-	b=YOFiP/CAIO5xkp9urdXIJpgwnzzjnKlvT74NjI0DloIP6HcbJIuXVtn0LPGNVHULP+YIkQ
-	Qfxj9qSygR/RluwQSlFPbFhqiKm/iweRirP6ZUiY9qjJEwGMq6+RdFz/mLy748IxoKoW/o
-	pg0m2+dUm1WLJBvgHYpNEsh8ukopN8b5WNg93EELohYe5iIbzw9WXHt+Bp7lsfIcj0KulV
-	mN+8KTDcNrJJek1Ovx+/UHz4biBiyVnReTy4fjOXaV1WH0F18ItAsQlL2W2oVYVpVcyvs5
-	1DfTdYYAxrdmKEUalp9QqolyUHMSwV+gALngaDN7qlLSp1Mnf40JPMljL8Pj/A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797239427;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=8suIgqPLfjjG0n5eBUFmRtaMThR9nGNQj/6GwzExFX8=;
-	b=R0kdkRIMVRFhTt2uD5aFCNtgbeGGTdtyaBYaJGghwzQEVkNoDQYkZwgUhCi7ts2eNO9tNV
-	QGGIEACoFz+KP/7ArK3DQOhH+m2lRutQFFHW+KjJR4A4PrZNqs3Hxo0oS478fyXAleAI63
-	T+OqPjUFbhHiL5c/mMbNzZ/tjQKrVkM5abSf/DXjJBCEMw7vexgtxSIEeyAH2tniJQrlgm
-	LuVCdKMAezoQRQer342Z168p+RGzzsujxjFjltouRTK9NY4Jr5FmV5WrWpc48wGfk5R4i0
-	upne2sZyCcs7Mfwspdi1F6pInEJeu7SamPgn1fkYAioSEkWkB9Fd9d1qx27s8Q==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797239427; a=rsa-sha256;
-	cv=none;
-	b=Fw2u3qGvc+jS0hT/irshH8xfEDvd6yEsD1VgL8fzM3MUgWNUb7fP8hBsHhHb3Hf6schEot
-	yVmRyUBdcod6cFFp46684nSj1rpKoeSgYetmblPvQ96vG/V5FT7uU2Mp2L5RykAJnuPxd+
-	AfwviT9r9bWaiQmkLhQ9NKIDa64yTdYXXhmNN0oLmmNggniCoBFBTHS9/IlsQ1ibp3lzy/
-	OrfUIbd50+C/lilzlqSjd7Hjou6H3detGT0CFn0PcK0z20HACGbGqwlErP63smwg6u6V6p
-	5pufyqiZsHDH1sy1150uK1boznz9TEWZZmtVaS6jxmh1KySLmNnqOCh1C8CZ7w==
-Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
-	id E25931BF719; Mon, 14 Dec 2026 10:10:26 +0100 (CET)
-Date: Mon, 14 Dec 2026 10:10:26 +0100
-From: Oleksij Rempel <o.rempel@pengutronix.de>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	akpm@linux-foundation.org
-Cc: Faruque Ansari <faruque.ansari@oss.qualcomm.com>,
-	Sebastian Reichel <sre@kernel.org>,
-	Benson Leung <bleung@chromium.org>,
-	Tzung-Bi Shih <tzungbi@kernel.org>,
-	Guenter Roeck <groeck@chromium.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Matti Vaittinen <mazziesaccount@gmail.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, chrome-platform@lists.linux.dev,
-	avaneesh.dwivedi@oss.qualcomm.com,
-	Umang Chheda <umang.chheda@oss.qualcomm.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>,
-	kernel test robot <lkp@intel.com>,
-	Francesco Valla <francesco@valla.it>,
-	Bradley Morgan <brads@mainlining.org>
-Subject: Re: [PATCH v17 0/6] power: reset: Introduce the Power State Change
- Reasons Recording (PSCRR) framework
-Message-ID: <ax-ygsVKYVAGFGU-@pengutronix.de>
-References: <20261019-pscrr-framework-v17-0-69ea6cdf4731@oss.qualcomm.com>
- <85e8effa-dc1d-441e-a721-e4078388c9ef@oss.qualcomm.com>
- <A12AE726-6439-438B-B9E8-721179C47710@mainlining.org>
+	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=MVz0tlvQ
+ARC-Seal: i=1; a=rsa-sha256; t=1797239839; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=akyY+BgmlT9bW0fj7FvGhzlLyZPR66IS7MPC8rTtcJPTby1Wq2/oE7qEgzqVD4smmn3JJHoERBHW9E8/vjcFZWQehb8lC7btmo/ecGP8tU7T9TMPe1pzB0N54gPGDoXKUvx4gF/efw1CSvpGpZUVPVNGaC9OdrzkjOka4G4hbJo=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797239839; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=c51sIjCfHrOfPwMy2RXLrCdzpPcKOJ11H26DJ7nl0+k=; 
+	b=RDD9iWXhjOayzq70FNQIWqs6s5c2PJXe0beBoenPcbnwlxKoU53djS8Iktuo52RQZygKJ4VaTszzWgMN68FXGAwv4CEzv9OZkswtbmyicHhWpkzQlgTJmIwl6FugM1xjWaAtqaHW/Au+PErUlQAbPGCCpdIiBFq4kO84MJdObEo=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=MVz0tlvQwd72fGCsgkmsZ+RahUaca6KcOvz+4WDTh3MFlSz/Kj9poyD9XScVFz1TS3hhr+69hKOp3vGiTT+Ga32qH9xSvbfHOvRtKFsTC6VXFx/lh4dAufZmaJCDLen7KwvOanqeEhKSIGGXUBX6aYHoPRod6GYc68gshWlRhA8=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=c51sIjCfHrOfPwMy2RXLrCdzpPcKOJ11H26DJ7nl0+k=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797239838040224.3158084211575;
+	Mon, 14 Dec 2026 14:47:18 +0530 (IST)
+From: Aditya Choudhury <mail@inferno0230.in>
+Date: Mon, 14 Dec 2026 09:17:10 +0000
+Subject: [PATCH 2/3] dt-bindings: remoteproc: qcom,milos-pas: Add Camano
+ CDSP, MPSS and WPSS
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -112,31 +60,126 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <A12AE726-6439-438B-B9E8-721179C47710@mainlining.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-camano-remoteproc-v1-2-baa2d65934cd@inferno0230.in>
+References: <20261214-camano-remoteproc-v1-0-baa2d65934cd@inferno0230.in>
+In-Reply-To: <20261214-camano-remoteproc-v1-0-baa2d65934cd@inferno0230.in>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Mathieu Poirier <mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+ Luca Weiss <luca.weiss@fairphone.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org, 
+ devicetree@vger.kernel.org, Aditya Choudhury <mail@inferno0230.in>
+X-Mailer: b4 0.15.2
+X-ZohoMailClient: External
 
-Hi Greg, Andrew,
+Document the CDSP, MPSS and WPSS Peripheral Authentication Services on
+the Qualcomm Camano SoC.
 
-On Thu, Nov 05, 2026 at 06:25:29PM +0000, Bradley Morgan wrote:
-> On 5 November 2026 18:22:07 GMT, Faruque Ansari
-> <faruque.ansari@oss.qualcomm.com> wrote:
-> >Hi everyone,
-> >
-> >I believe I took into account all the comments and got the different
-> >reviewed-by tags from the different maintainers for the changes touching
-> >the files out of the scope of the 'reset' area. Is it possible to consider
-> >this series for merging ?
->
-> This series looks sane enough to me. I recommend this for merging too.
->
-> Let's give akpm a try because he does loads of merging.
+The MPSS and WPSS are fully compatible with the ones on Milos, so use
+those as fallback. The CDSP uses the MXC power domain instead of MX, so it
+gets its own compatible.
 
-could you please merge the PSCRR series through your tree? I wrote it
-originally and asked Faruque to take it over, so neither of us has a
-tree for it.
+Switch the allOf blocks from enum: to contains: so the constraints also
+apply to the fallback form.
 
-The series spans several trees, which is why it has not landed in one.
+Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+---
+ .../bindings/remoteproc/qcom,milos-pas.yaml        | 57 +++++++++++++++++-----
+ 1 file changed, 44 insertions(+), 13 deletions(-)
 
-Regards,
-Oleksij
+diff --git a/Documentation/devicetree/bindings/remoteproc/qcom,milos-pas.yaml b/Documentation/devicetree/bindings/remoteproc/qcom,milos-pas.yaml
+index b24e6f6eaf37..fef9fde53dea 100644
+--- a/Documentation/devicetree/bindings/remoteproc/qcom,milos-pas.yaml
++++ b/Documentation/devicetree/bindings/remoteproc/qcom,milos-pas.yaml
+@@ -15,11 +15,21 @@ description:
+ 
+ properties:
+   compatible:
+-    enum:
+-      - qcom,milos-adsp-pas
+-      - qcom,milos-cdsp-pas
+-      - qcom,milos-mpss-pas
+-      - qcom,milos-wpss-pas
++    oneOf:
++      - enum:
++          - qcom,camano-cdsp-pas
++          - qcom,milos-adsp-pas
++          - qcom,milos-cdsp-pas
++          - qcom,milos-mpss-pas
++          - qcom,milos-wpss-pas
++      - items:
++          - enum:
++              - qcom,camano-mpss-pas
++          - const: qcom,milos-mpss-pas
++      - items:
++          - enum:
++              - qcom,camano-wpss-pas
++          - const: qcom,milos-wpss-pas
+ 
+   reg:
+     maxItems: 1
+@@ -86,9 +96,11 @@ allOf:
+   - if:
+       properties:
+         compatible:
+-          enum:
+-            - qcom,milos-adsp-pas
+-            - qcom,milos-cdsp-pas
++          contains:
++            enum:
++              - qcom,camano-cdsp-pas
++              - qcom,milos-adsp-pas
++              - qcom,milos-cdsp-pas
+     then:
+       properties:
+         memory-region:
+@@ -122,9 +134,10 @@ allOf:
+   - if:
+       properties:
+         compatible:
+-          enum:
+-            - qcom,milos-cdsp-pas
+-            - qcom,milos-wpss-pas
++          contains:
++            enum:
++              - qcom,milos-cdsp-pas
++              - qcom,milos-wpss-pas
+     then:
+       properties:
+         power-domains:
+@@ -139,8 +152,26 @@ allOf:
+   - if:
+       properties:
+         compatible:
+-          enum:
+-            - qcom,milos-mpss-pas
++          contains:
++            enum:
++              - qcom,camano-cdsp-pas
++    then:
++      properties:
++        power-domains:
++          items:
++            - description: CX power domain
++            - description: MXC power domain
++        power-domain-names:
++          items:
++            - const: cx
++            - const: mxc
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - qcom,milos-mpss-pas
+     then:
+       properties:
+         power-domains:
+
+-- 
+2.56.1
+
