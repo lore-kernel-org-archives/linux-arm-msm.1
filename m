@@ -1,109 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239921;
-	b=zW08quDKRCppzNzlwLTrk/XMFwZePRTbKvYssF2HP77Hq/XN1CyISa1gWxLZMcsBFBe9
-	 FDpKM/Js9+flQaIWzVkBQOnOwiYhkf2AsbFHSy9yo5JRiBTZYxrdTsYO3Zry0ghxeudfL
-	 JMkg3yIRaDYeTxDFB8hNvoqC10vXzc7k0S9PYl4WUvczlD2zCpWFBn3mXEaHLbiMEesDy
-	 2UAeYkXZ6VdN3WY0KCAeY6IREqmISaAin7EsyM6wWo/G6uCWG/Et6S8q9kE8HV0811N0l
-	 SWA8j6a8hQv83pMnykNGuVVDRGPsZtvZ5oBstHMs1ihUYd1mdzjf2sQ5mWb5Oj+gpGw==
+	t=1797240155;
+	b=KjT3x2g/0pXgOE5QsTljAqRz08MerfaxWxkk9W4XyWVmHDIZ+BVT9XcNmFlFIjJNAQz+
+	 qCHfFcJM9645iR4ek+9jTQR7Ze8WbK5Ra2TMFGPN6/cWPZShJztRDnCFlHXr+kH1RnZJl
+	 u2oNFnrobUsJtOhvZU8Aq6DUPR/g7CHYUQp7hpVbtEVNt3qqsLsJdeRevRbeWTGNrh4cO
+	 qj4g0+D+IXbAH3q3IZDD06YrjaOAixO3gZWBb7jE0EeWjfIoaz1gJkK+dLrcOhkO/dCK/
+	 Y71vnlZi/FGHfKZYcfM8nqz+hdAFLPn0pIKF0Dfa1YBId+6t6HEMIKDNWx/uvAMb4eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239921;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240155;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
+	 Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Proofpoint-Reinject:X-QCInternal:X-QCInternal:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=i1bNukOXTzevLwsaiktabuCYoRQ+F1V88fWzM1zpedc=;
-	b=RPt7kSfcddusNVKHBzngDIysFJHE7C/MTg/ada7UpsNLMPI8/eKFAGRAAU821Sb6x2Kx
-	 vhA0dQygxmY1WqH/+gHhDgO9yhJkY9JQ4kAc++wpSpWIxAXm2W3+ksIktLolvsVUTrFnh
-	 pGX7Mh4YiXhvNVW6Jw71+pHu7XOVu2NbBoBKlc8OkvkFxWLQh+tvQwRXce0I+L515zztA
-	 /goQKFaF9HgpHr+hNtMKjOoScBuJLcYaY2DMAGicECF3Pu431ynGkbEtjfBa7ysuk69Gs
-	 lfXvlE91BnHtwE+5cammKBkjgrgrYlExbOb+wXgoPeRflMxuCMBaT9JvH8yi1SpvUnA==
+	bh=zvK3Ly8RBAGWd5O0Ri13E/eflgNnR2Spx0fhghD9ZY0=;
+	b=VOeaQMVSVGAA77BecEK7mJa9lS6gTBCdOrq2N1ow6D6OP1aQGsU6bXlTWS1x0C8K+vP9
+	 Q+aI3GPfsOMO9aZl1h6ijSHAmA8rZqHJ7zbbw5RRohyMVX/+imU86KASVjjUb5lDPWlHp
+	 RjlLgOaIM9aS0u6+yrHkNgl2vpxqmPMdtRiZu9Wwx793gKukw26ebZ6GNFnNV+EW5Kudy
+	 S5p/LF/PzCn+GmuPDv7IMczvbbLCRbiqjzgTS/VZeePB7r1ellR5kSSFOgqWYTuJXEGMl
+	 lE3a4Ym9l82pUehpHhFkreOvihFl8ZInwvJgZk0xErjUFJDZ5r4OMFt6jh3k0XKmKAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=L1LuXug+;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="HicB1G/M";
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="XAP/WJta";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A4B4606D18C
-	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 09:18:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A4B4606D18C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5626C606A327;
+	Mon, 14 Dec 2026 09:22:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5626C606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=L1LuXug+;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HicB1G/M
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7UsDF1068715
-	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 09:18:40 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XAP/WJta
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE8QGZo412158;
+	Mon, 14 Dec 2026 09:22:09 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	i1bNukOXTzevLwsaiktabuCYoRQ+F1V88fWzM1zpedc=; b=L1LuXug+f8nAHcDJ
-	wuS0qy8jHgOsOVrz2ch0zb1yge6Ap+mOsQe5DhKjdujB3JYsktIadIFg6tv7gRNV
-	pgIYSbWrrWyLLcjD9mU5J3ry6lLlp3IM1IdIzay+NK3eAAO8js/6lw2cFOX6F0Ii
-	r/FUjiNSBFm1F2VEF1tOSUJ/GrIK715q0WK7XtN7zK9RZHSpIz9IVNTkvcigzqcW
-	9TKBWXJoInPMV6zVodSC3TJiP8LAso9qNWi7jT+Xi6hihTbGgIFyCnV/tFOYs95E
-	CJyhMp+kvRdexAiHCRHFhMj6jrkzwMSw8ezgteohVXwzsJPo4CXHxAzh9wH+q+O0
-	NstWUg==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgykt59kr-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 09:18:40 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55e7c8ba388so10906281cf.0
-        for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 01:18:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797239920; x=1797844720; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=i1bNukOXTzevLwsaiktabuCYoRQ+F1V88fWzM1zpedc=;
-        b=HicB1G/MIJm25b2ABV+972ZvZ5x114NDx8B2HjboTta7A3xoNJXQbNaovDIQky6lDr
-         ant1bcEhyAh5peGei0o0ci42BQeMxwrq3UZKV05nn40KlatHtmugcU+CdNaHMzvCoAlC
-         xazIYxE+NH/4oBxB7g4f+eEUYHd/2IuXZtAIevKmvi/ohNvgsPrWs8MqjVm+CNkVEkfo
-         7w8BbRUWNJqLHmsU9CDwBb+qgn9QWiC1EZTgQRYUufZVMOTEXgxBE1M4YJI5L52uPJc2
-         feKGP5Q1zq9C3/zqQAe+4osLdD+Gjdgun2mze4ZVquRIhiui8o/LZA1lifTPYLD9p12R
-         T9PQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797239920; x=1797844720;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=i1bNukOXTzevLwsaiktabuCYoRQ+F1V88fWzM1zpedc=;
-        b=b9HyrYyElGo1Oh/Hf/0Jy0hcAOZox9519Ybu+1lDwOh/TT82Zgi0rT/chirWj+TWU8
-         hBQO9IB9LPgEYOVymDUTC8NSJBYJdJhNZOmjeCzENnO/vZTKe+jBDJihsEbqCKwI/sid
-         LnDfQs3WD5IBu2/USNnGKjzBfPGBb24sAQ0YVRbxNvGOjD/4GfnFlyW35TCHrt0Y5lwU
-         P4+3nm9MpfxywakNo6ONISWtotFuE/nvRSR4OkA+wMKdhbQGjezZmXbxVUuxHetrTbHF
-         sKusxpElpZP1HsAq4FB42jASDFZnSoil+uLQEZeP/Wqgen4Y4RhwxiRQCp9164B/1REw
-         +Lpg==
-X-Gm-Message-State: APuU4Z8wlby/SflhDtWKiQCyyj+a3bMIzJEMEIyEGe8mFHi2Fhgi30ye
-	FhAHUbECGUtVquaDfkaWKwSbZBj35M0N1vUqDzzeHVZuvjsDupxaRgLro5RxDAhUcHNHyOu/gmM
-	NFX00zsNkTEnIVKfjtT9AiSDVhScKbRIC1ZNewnCeEF1ca1irmLscrONovofkaMjtsJ+j
-X-Gm-Gg: AZFdTZcLIOKyqYulxBmbw9Ch4GuK2Vg0huolWFakN7M4RwRLgWwF7YmXZMBcZqn0xI/
-	NyD/4QMCyNueezAC7QL7LpITU32nLcTua4g6vZkhUsxK/dvciecfQXbPzWERSwJdI4oFa3WNvLy
-	P8lr9noYowmUKcX8M8zSbsy2YagKdDw8hkDB6vXNly3igdvbjJSBXYcyU/ki3noLmTytyg5XKeU
-	JzZj0UuWDRc04PzrtyfvTvGrKa1sfP3P6dl4VTsqLcM/eNWk/IQsEzjkJg2CznaiOkSAhExz1Yo
-	18oieuuznO8Pabm2ofL0ArUeyjL8yCu0OQ7A/QoX0YG5XT0Q4M4kLyA/pHcxUnm+veVTlX4/MiA
-	mlzFyEBvC284JkAi1a2JLEDNDGw2Cf1RQLZloEj4hLhe60LmY28GgYtI6wPde9L/voYhA3SA=
-X-Received: by 2002:a05:622a:8082:b0:55e:adc4:9db9 with SMTP id d75a77b69052e-55eadc4a210mr108329471cf.3.1797239919671;
-        Mon, 14 Dec 2026 01:18:39 -0800 (PST)
-X-Received: by 2002:a05:622a:8082:b0:55e:adc4:9db9 with SMTP id d75a77b69052e-55eadc4a210mr108329111cf.3.1797239919196;
-        Mon, 14 Dec 2026 01:18:39 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017b6d35sm159064366b.52.2026.12.14.01.18.37
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 01:18:38 -0800 (PST)
-Message-ID: <96bcc996-e43f-463e-a8fd-b99121bafba4@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 10:18:36 +0100
+	zvK3Ly8RBAGWd5O0Ri13E/eflgNnR2Spx0fhghD9ZY0=; b=XAP/WJtaXYbFH+Xs
+	wKsIsfNn21zpvV+181qLtXbW6FipHRj4AkUd6XE36jrULX7wsikKmkRlLbPOGxjZ
+	CjpZpR2Fj0VS3s7ZCZpO1BtyATYLRmt0Obs4JmmgF57fDpfLMqeeLhPkn/U1AjBp
+	mQFplnKugz85S8A5RueRaEsJSqY8qBmXk0KreuiN3hs336NHXAQQ987aElUb21SX
+	FyYoB1EqymBDLLPeiNCynL/5m6CVwkO+XEB13xHSaUsiV64gu1xJZnjY5HWTnCav
+	MOR5PNKkdP973wpLgXLqqgBgGZD/FDsJqIKGM5YG95rHb5tKb7BZkmBe6ULr/SJR
+	E9pzXw==
+Received: from apblrppmta02.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjcxpg6tp-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 09:22:08 +0000 (GMT)
+Received: from pps.filterd (apblrppmta02.qualcomm.com [127.0.0.1])
+	by APBLRPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE9HZ2u1067607;
+	Mon, 14 Dec 2026 09:22:05 GMT
+Received: from hu-ffaruque-hyd.qualcomm.com (hu-ffaruque-hyd.qualcomm.com [10.147.245.31])
+	by APBLRPPMTA02.qualcomm.com (PPS) with ESMTP id 6BE9M4Vf1072835;
+	Mon, 14 Dec 2026 09:22:05 +0000 (GMT)
+From: Faruque Ansari <faruque.ansari@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 14:51:53 +0530
+Subject: [PATCH v5 1/3] dt-bindings: nvmem: layouts: Add PSCRR NVMEM layout
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -113,71 +72,196 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: dts: qcom: sdm845-oneplus: Enlarge CDSP memory
- region to 9 MiB
-To: david@ixit.cz, Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Casey Connolly <casey.connolly@linaro.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        phone-devel@vger.kernel.org, stable@vger.kernel.org
-References: <20261213-oneplus-cdsp-mem-v1-1-c386559e11a0@ixit.cz>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261213-oneplus-cdsp-mem-v1-1-c386559e11a0@ixit.cz>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=Zs14uN7G c=1 sm=1 tr=0 ts=6b1fb470 cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=2i8-H42JEvHh9WZyvNoA:9 a=QEXdDO2ut3YA:10
- a=dawVfQjAaf238kedN5IG:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAzNiBTYWx0ZWRfX6jVioum4kn7n
- Y1h8MzPdw7FNZHWI9Zgx74joTgPkU6ELgxxALn5oTExnjcE1mTXH/U0Sp7jznLffCU3/RHeO9qZ
- OP7iNS2HM939IV6Dsba6Kw33cBiCgVfRi1+AoMzBqnBvMoSXDS+ztsGB3lQMw8pG1BjJhAYlZgT
- Or1VhYHjERUZmlACipJNkoiXO25buiHO2CFLK7p8cudEtf3nzby6Z+fsK0Te0f4/546uR3R36ws
- fXWBhTDbN7AZeiFKYpNSpzp3YmD50yNI3FC2cSGlSHjwf3w0LAG3O6eGSlmchMxG9ddiAGo/j05
- KOQatp+lEgc8lKMeuPo5VOg9EweeHKRs3bmPi8kuxXnaVGu/q7XJjLxbl2RvLQIswUmRMydJY7N
- lJI1RxeM7MWr/v0RnvQ79OoZMbXqothrrmg+yvQ7kVW0WUjdYNmHE5WsATu5IJSsAzh8NBNnt/o
- NhDZAJlrg1uu8C+qRCQ==
-X-Proofpoint-GUID: 6aGrQs9kx0Rju2mfTD7y1zNQZapvwl0u
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAzNiBTYWx0ZWRfX6SM1zs9yDZ7U
- 8khNKHu5waT0wFg7bxu301FSKas/BErhhMJ5XwwA60J/wRaVsgO3kfmURVEB9uUo0qOOGX2ZWfr
- xi6qWMz+qg+ZvDXRxs3RFySSloYqyUc=
-X-Proofpoint-ORIG-GUID: 6aGrQs9kx0Rju2mfTD7y1zNQZapvwl0u
+Message-Id: <20261214-pscrr-provider-v5-1-cbb8a18272e5@oss.qualcomm.com>
+References: <20261214-pscrr-provider-v5-0-cbb8a18272e5@oss.qualcomm.com>
+In-Reply-To: <20261214-pscrr-provider-v5-0-cbb8a18272e5@oss.qualcomm.com>
+To: Oleksij Rempel <o.rempel@pengutronix.de>,
+        Pengutronix Kernel Team <kernel@pengutronix.de>,
+        Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Wim Van Sebroeck <wim@linux-watchdog.org>,
+        Guenter Roeck <linux@roeck-us.net>, Benson Leung <bleung@chromium.org>,
+        Tzung-Bi Shih <tzungbi@kernel.org>,
+        Srinivas Kandagatla <srini@kernel.org>,
+        Daniel Lezcano <daniel.lezcano@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-watchdog@vger.kernel.org, kernel@pengutronix.de,
+        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+        =?utf-8?q?S=C3=B8ren_Andersen?= <san@skov.dk>,
+        Guenter Roeck <groeck@chromium.org>,
+        Matti Vaittinen <mazziesaccount@gmail.com>,
+        Ahmad Fatoum <a.fatoum@pengutronix.de>,
+        Andrew Morton <akpm@linux-foundation.org>,
+        avaneesh.dwivedi@oss.qualcomm.com,
+        Umang Chheda <umang.chheda@oss.qualcomm.com>,
+        Faruque Ansari <faruque.ansari@oss.qualcomm.com>
+X-Mailer: b4 0.14.3
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAzNyBTYWx0ZWRfX0+U395+bOHMZ
+ YtT/7oj4yZahvhPP+szApWfa3pFob9lSngQTxmnXbexK4gu4dhAbpa0GAkztqlIqtXCScT3coHP
+ cEwFrPXajLPl8gw4QXEgOsnaKondN3at+DAqssvrPjavCxh2F6wZNuZRO6ONR/toXGRA+Aij1c8
+ K8FfT8grAFeqQBby8O4BUN3RBLhpOJfuU+ErWXa3pmKJIcTsHZ10rJ+R4y3Z8Cf1nT8TVHeHy3z
+ hMQZU/sjGy3FO9YA6EvGwk9bcgXlkrXMYZaNIYx6xCnrry/ORN2dSIYUFHhJDHzga1Q2rqD/D2Y
+ PKHRpAdygxtsQu+e6M63+qhhSsThMGQvRvcPqTe8CJ5DN4JBHFVSiId0RGD4LMtiNmdfIhS139P
+ PL88m5BQbZnrGn5P3fChwRYer3/yTMAIS4a9i9THdKBX8Z9dyPlSICUEx3pUgEDpVTGUMB/hw0A
+ dZe4vewaeEBYqJO9D0g==
+X-Authority-Analysis: v=2.4 cv=Iv2L47/g c=1 sm=1 tr=0 ts=6b1fb540 cx=c_pps
+ a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=gEfo2CItAAAA:8
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=T2scfIwO0EnMTC8JHKIA:9 a=QEXdDO2ut3YA:10
+ a=sptkURWiP4Gy88Gu7hUp:22
+X-Proofpoint-ORIG-GUID: Km7yL6zwl5rvvJ7yoKOpgkMOzCblrS1_
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAzNyBTYWx0ZWRfX3zFDMJr/jGcJ
+ p5tWwaqc+RsM3RanC94gdz2PbnU57wg/CgEF5TugIDGR76I2Iau5EOJVm5v8m7oZva5B1SMu+Sz
+ yWmK2aqF3zRTFjBx2Yp9FVdQ0EO06bU=
+X-Proofpoint-GUID: Km7yL6zwl5rvvJ7yoKOpgkMOzCblrS1_
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 impostorscore=0 clxscore=1015 suspectscore=0 malwarescore=0
- priorityscore=1501 spamscore=0 bulkscore=0 lowpriorityscore=0 phishscore=0
+ clxscore=1015 lowpriorityscore=0 priorityscore=1501 bulkscore=0 phishscore=0
+ suspectscore=0 impostorscore=0 adultscore=0 spamscore=0 malwarescore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140036
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140037
 
-On 12/13/26 9:36 PM, David Heidelberg via B4 Relay wrote:
-> From: David Heidelberg <david@ixit.cz>
-> 
-> The OnePlus 6/6T CDSP firmware (cdsp.mbn) has LOAD segments spanning
-> 0x95d00000..0x96600000 (9 MiB), which exceeds the 8 MiB cdsp_mem region
-> inherited from sdm845.dtsi and causes CDSP boot to fail with:
-> 
->   qcom_q6v5_pas remoteproc-cdsp: segment outside memory range
->   remoteproc remoteproc1: can't start rproc cdsp: -22
-> 
-> Override cdsp_mem to 9 MiB (0x95d00000..0x96600000) and shift the
-> following mba_region (0x96600000), slpi_mem (0x96800000), and spss_mem
-> (0x97c00000) regions by 1 MiB to match the downstream OnePlus 6/6T
-> reserved-memory layout.
-> 
-> Fixes: 288ef8a42612 ("arm64: dts: sdm845: add oneplus6/6t devices")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: David Heidelberg <david@ixit.cz>
-> ---
+Add a schema for the PSCRR NVMEM layout, which persists the power
+state change reason in a single NVMEM cell so it survives a power
+cycle and can be read back on the next boot.
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: Faruque Ansari <faruque.ansari@oss.qualcomm.com>
+---
+ .../bindings/nvmem/layouts/nvmem-layout.yaml       |  1 +
+ .../bindings/nvmem/layouts/pscrr-nvmem.yaml        | 87 ++++++++++++++++++++++
+ MAINTAINERS                                        |  1 +
+ 3 files changed, 89 insertions(+)
 
-Konrad
+diff --git a/Documentation/devicetree/bindings/nvmem/layouts/nvmem-layout.yaml b/Documentation/devicetree/bindings/nvmem/layouts/nvmem-layout.yaml
+index 382507060651..24545db61416 100644
+--- a/Documentation/devicetree/bindings/nvmem/layouts/nvmem-layout.yaml
++++ b/Documentation/devicetree/bindings/nvmem/layouts/nvmem-layout.yaml
+@@ -21,6 +21,7 @@ oneOf:
+   - $ref: fixed-layout.yaml
+   - $ref: kontron,sl28-vpd.yaml
+   - $ref: onie,tlv-layout.yaml
++  - $ref: pscrr-nvmem.yaml
+   - $ref: u-boot,env.yaml
+ 
+ properties:
+diff --git a/Documentation/devicetree/bindings/nvmem/layouts/pscrr-nvmem.yaml b/Documentation/devicetree/bindings/nvmem/layouts/pscrr-nvmem.yaml
+new file mode 100644
+index 000000000000..118669d33f5c
+--- /dev/null
++++ b/Documentation/devicetree/bindings/nvmem/layouts/pscrr-nvmem.yaml
+@@ -0,0 +1,87 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/nvmem/layouts/pscrr-nvmem.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: NVMEM layout for the Power State Change Reason recorder (PSCRR)
++
++maintainers:
++  - Faruque Ansari <faruque.ansari@oss.qualcomm.com>
++  - Oleksij Rempel <o.rempel@pengutronix.de>
++
++description:
++  An NVMEM layout for a Power State Change Reason (PSCRR) recorder. The
++  reboot or shutdown cause is persisted into a single small NVMEM cell,
++  such as an RTC scratch register, a PMIC SDAM (Scratch Data Access Memory)
++  byte, or an EEPROM byte, so the reason survives a power cycle and can be
++  read back on the next boot.
++
++select: false
++
++properties:
++  compatible:
++    const: pscrr-nvmem
++
++  "#address-cells":
++    const: 1
++
++  "#size-cells":
++    const: 1
++
++patternProperties:
++  "^.*@[0-9a-f]+$":
++    type: object
++    description:
++      The single NVMEM cell used to persist the power state change reason.
++
++    properties:
++      reg:
++        items:
++          - items:
++              - description: Offset, in bytes, of the cell within the
++                  parent NVMEM device.
++              - const: 1
++        description:
++          Offset and size, in bytes, of the cell within the parent NVMEM
++          device. The reason value occupies a single byte, so the size
++          must be 1.
++
++      bits:
++        $ref: /schemas/types.yaml#/definitions/uint32-array
++        items:
++          - minimum: 0
++            maximum: 7
++            description:
++              Bit offset within the byte addressed by reg.
++          - minimum: 1
++            maximum: 8
++            description:
++              Number of bits used to store the reason. Must be wide enough
++              to hold every value of enum psc_reason (currently 4 bits or
++              more).
++        description:
++          Optional. When absent, the whole byte addressed by reg is used.
++
++    required:
++      - reg
++
++    additionalProperties: false
++
++required:
++  - compatible
++
++additionalProperties: false
++
++examples:
++  - |
++    nvmem-layout {
++        compatible = "pscrr-nvmem";
++        #address-cells = <1>;
++        #size-cells = <1>;
++
++        reboot-reason-persist@49 {
++            reg = <0x49 0x1>;
++            bits = <0 4>;
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 19b9f6605d98..51f31e95f4ea 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -21693,6 +21693,7 @@ R:	Pengutronix Kernel Team <kernel@pengutronix.de>
+ L:	linux-pm@vger.kernel.org
+ S:	Maintained
+ F:	Documentation/ABI/testing/sysfs-kernel-pscrr
++F:	Documentation/devicetree/bindings/nvmem/layouts/pscrr-nvmem.yaml
+ F:	drivers/power/reset/pscrr/
+ F:	include/linux/pscrr.h
+ F:	tools/testing/selftests/pscrr/
+
+-- 
+2.34.1
+
