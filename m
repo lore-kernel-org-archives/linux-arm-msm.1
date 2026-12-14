@@ -1,91 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797269388;
-	b=Mk0rFk900rRTIDThHKW2F3LmtARTKCV8zkNbJOrPg95Kmtlwjdbl0xM9nNyo7v4a29rN
-	 7vzHi0LBDdDty5JaHG5Ei99lHU/u5x36+G4WKvRTsYlbMowboLRWXYdj4z13BWEBBybpb
-	 MzLfkIFfL/7Bz0eG68TNKrsQG8fh7JJgL2nufsIqZ+B/OX2PkXiyUBv09NnGyt5Ywt0+V
-	 7i30ZdZ8ev73vIbhcNYkGXt/Ge0cKikKSvdxihS2vhayVZjAPxcC2mp5o5Tf/fO/sNgpa
-	 jOGDdY6jW6iA+3apZZT2jj2CkS7ykp9Jt8jaArkvzoCbA/C1ZkEuI0KFgvx8hvBRRyg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269388;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=FWJ/foOzgxH0fu6zZZScza8SSgG1QPC9I/5MdNWD8+k=;
-	b=NZRZ1cJ3cyjarKTdIeLiTSkHkqBSC5bO8rZQAX5kZuZh5tqf9oRTamHUQaVAxuy9ePVl
-	 u1BnRyN5MeMCsRAGok8eGcYDWWRKjdEfUMDpqw6gwy6T3Y+kphrKanrzVhRQSL9SJGZZY
-	 y5q7Bm48b9Fkbk8bBI/aj5r+72nZdkD1Bs1fxylVbroDRsvx9HzvXThO61oqw4cf9ggys
-	 TdFSIz5FXJymS5QxFFItJLDtQqj0IW+ilRbEX86eIRpy7cScD4b5zxK9mU6qLg6tonFb3
-	 qaDByDn8iaaVpa54mQL+QSoAPd+oAWc/lyZ7d/MmwGsmTRff9e53A6CIPODOogdf0kA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=bUbICsJw;
-	arc=none smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797269596;
+	b=N2c+NQ8B1VIqXMBvIXMQWDoCTgMy8VqYC7VyrElNPBqzyjYLLZleqs84GQcVzZUjYbKZ
+	 gD2xAu3r1i5fAP+lJSyzi5cpQMBZ5J7LMUvhML+of+9r8CU26q99OxTuZYBgmh958X3YQ
+	 VtFQnqIhkLDHgkY1hiV2upbJ4DIv4pHzBCFXs33WcepE8WidfZDEHdl4KsfwHnSZn/sBr
+	 USLqAzslFBeoo7nKmBnKSWnE3LKk6mINfaY+ECTQnQ7wFFJ2vQALmN3E+A96YVdldtq4M
+	 tnZiAx2Oec3NSM6h44s0Pq5P0E9H8mGEy/Y2GUbKBTU56rby6mhQoTiBZas/gADNnlQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269596;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=dkH2drNSkM2rzm+5gXj+Ez2NV5aB7D/YYwj6kkVJXXI=;
+	b=aoWCut1j3HPn37lnJgFxtPMYXe8TrW7K2X1wzk+gt7E9WWcdBrjc1tX1fmpMDmKFNCnq
+	 B3d5DJp0Po3al0Vwqp4pydTE8rcDlYJN2Iz1H6mbtpNM9dDnvOG4P0yNxcZ4qF9JlDwrp
+	 B7HeQ/CtGqvKLWMRBOyFSNfL8+rEcK+IppmBWuYPK9EC04b58zrs9+gq8HDD2PxXsqDaf
+	 eYXX/QgW3Rf0JcTFFScQaRTjXqj3/25octHdvkC4YMM9Xv6TVsUBh5azh+S7TlqvCZ/fD
+	 qaL/iJOcDP2nPJx0mM7/q5xoND+JbX1UIXURa4YGvVSiqxsAW/JtiFuRO2Z/ooaBKiA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="d/R+VCX4";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5817E606A68D;
+	Mon, 14 Dec 2026 17:33:16 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d/R+VCX4
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797269596;
+	b=1LpWMKSoum24C5Gsq8wq+K85GPHiC/bmWF3CF4E3Z6bm+YdYbkLx/DI+/mSVt66Arp+G
+	 l9k2JMz17d2bhLwnnSB6l3mit/J204kNLfB1wXBbKsVRmrMWoT9m1NW/JDLildH5e5pQJ
+	 Pb3EHYkfJipjf5c+zDbSeUH/hE0qkvPnogwvjQ1f4e+7Mjr8TeUgRA9At2b9gDi4lWW/9
+	 rMkHjPsZNjAvevN9VSTv3c+YXB3OAkYYl/qtq1BEr+WpIRJmLAEZUkI3Y5yhjEqp7de0E
+	 Hd8wMyDTaCMuT96XNSGxCZB5XffHtZ6CxUv4bAZ510qP22As71ziGr+R4ZDF9x5x62w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797269596;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=dkH2drNSkM2rzm+5gXj+Ez2NV5aB7D/YYwj6kkVJXXI=;
+	b=gbHuWMNU/s3GXwFQ7O3y/cP2rMxh7CU9Qpa9rrsPd90dkYpb9+04Q5bDUc+FEa8VOE9w
+	 MWR1j7R8eMv/ryp+Lli0G3Kr85c51vONMKRUgm15/3tgIjhhZXqsAYCVnQQAiJxVEZ4sX
+	 2NvFJ9d6QRbq1V++6wDxTVOy/WatYfChskuIr5qFVKh5TlIdty3LavOmdVaQHxb5qixOs
+	 fMHVh3DsOe2Uz+zgJRttux1VU336mmWsxHqN4a+BGIRA0K/qNaRlB3Km17m+PXq7Uym55
+	 giSQa17fKrEDuRSbJW1PIamaDV1DcRfg3AuWIdO/PO5AGy9EhAdru26HU2ZobJhHxlA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98929606A31D
-	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 17:29:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98929606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=bUbICsJw
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6bcbb79c939so5051484a12.2
-        for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 09:29:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797269386; x=1797874186; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FWJ/foOzgxH0fu6zZZScza8SSgG1QPC9I/5MdNWD8+k=;
-        b=bUbICsJwKf9k1A6uTrbiLdub+EdQ3zQesiHYUsjxDoPF0lqh7G/HRxYK5N+eGiKxvH
-         LkQN7F8wbDh8A9nbIwo+vUPMyHbPQcHdSO2akPvx+3dt/Wq1GcUGsg8+2pGzqBnIL/SX
-         t/UDOtjO7m0Ioy3FCVZLh1zhlaJuYv5ckSoIo=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797269386; x=1797874186;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FWJ/foOzgxH0fu6zZZScza8SSgG1QPC9I/5MdNWD8+k=;
-        b=HnpYFzRETNyoccoIz7AVP1ymmgUYHzLBkP2szL3WQjvWPi6frJYETDKXGhw4z7vUrd
-         v67vsp/N3cnNyHPuNx65X6zvWmG+UqzptY9fecYCzHNj/6h1h5ceY8fGpEu5Fwn0dARc
-         DNwaEFa/HQM7LAzFgcF9LAE1azG59iEtYIudIkSFSagdAnZa9CwVTb4xcqxnwnNt2CYH
-         GVhVQWN5J0A1HlZaImSV5o+FFmWNOitiPM5oD6TeYev/zQA5Hh3VWovHkNWEEYjAvkQi
-         wYSie5duAwopvI8GlfKLj2Ytkq929E7sRNPmHhgO/I//faR+tj4pfD+E+F64lqe5Y+QS
-         tY/g==
-X-Forwarded-Encrypted: i=1; AL+hErHOZfsLbWrBc9mPgtpMk1n0gVjHSadIjEwkGk6eRB4Zi8PI15XWMzwGMei9JN+1tI2OMWQ4LuAKBey5GVpD@vger.kernel.org
-X-Gm-Message-State: AB4q+uHq/Q6h9fLnwDYIgANpBUUeZZZR4xieWu6hTfmNJyQLoxN6HGvs
-	qQWf9mLlGZm2/TvS0h6k7oTXxU3SltdKIPj30GhOVHDpJtW41pesciy9E7CU61cGpP9Uo536R0K
-	bWbKqREhY
-X-Gm-Gg: AZFdTZdKYtKnQOxfz80LnoyAQEO5aU+o7UQKfUM7xW4zn3FTHmfFSDFVLj3ubzxTLPr
-	c5WVV9mudEm0Sz0T/yw5ZTADYx+i9sjCrJoIUnWH7LwrHlBaZ54gerN0qF55T7VQFYk0sSicU4b
-	bQ0TfO1voRRdmhvurw0WMcQrAyyU700+X2HDONUas1UEYlbRz/ywd04RuWKa9xJ3g0tokZ8AdH9
-	l+mgNG6E3hCKaGnmp7ZVexKD4vm1tUrbA0Uj8smBQS271lQpdGD/+qxBFM+3utZL44OrIKxUYiL
-	L9zYeAtkek/1jHnvdrBYoy7a3NmL9xXoWjuEzbiOyG16TqSCG3bX1bpJ6xkXkKI4uED0rp8fXpZ
-	SeDD0j1Omb62Ou031RJxGq7Xn7w7o0ES4KRbOgfTB1j0JFxgc0t3AdmRxaQlFLGkaFtNPuRpw4W
-	wE+b23QAVypUAN+cpr8xl93OewSk1VWvRBLKSrZHXOnNMGilsaVCdU9rNeLGG3/ntzb8Zi9DzjT
-	QP59pyGP6o8svpFonCrlI26NjtYSUNBmZtlRn58D8u7g6S1fpuC/2hbdsHnaN1OULriHF8HH/nl
-	e6gNQ75WJO8iFVzDvQH7BHODDuc37x1S21lvIV4AOJCM30kXGO26jU21pwMgqaPNSrbzWQOXWDl
-	NA1Qo4IlygmxPIw==
-X-Received: by 2002:a05:6402:2742:b0:6b1:ef16:1855 with SMTP id 4fb4d7f45d1cf-6c3c5ed14d2mr3537547a12.18.1797269386032;
-        Mon, 14 Dec 2026 09:29:46 -0800 (PST)
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com. [209.85.218.48])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40db0ef8fsm2263633a12.21.2026.12.14.09.29.45
-        for <linux-arm-msm@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 09:29:45 -0800 (PST)
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c5273da69b9so656281366b.0
-        for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 09:29:45 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErF6gZQfzd72Vnfpn5ZA5VwV/UZ04dfaeznXrBAhdz9BUJBcOjM6blQDd0UQgK7uXyqUcrdpb27Dvyf/UesM@vger.kernel.org
-X-Received: by 2002:a05:600c:4e89:b0:4bc:d9d:530b with SMTP id
- 5b1f17b1804b1-4bc368bea5amr122368905e9.23.1797269008796; Mon, 14 Dec 2026
- 09:23:28 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id A16591F00936;
+	Mon, 14 Dec 2026 17:33:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797269596;
+	bh=dkH2drNSkM2rzm+5gXj+Ez2NV5aB7D/YYwj6kkVJXXI=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=d/R+VCX4dCxZyGjNvyppi/042z9y+zm+yeZT/tmgZEuDzF9VTjlavpLLnI4FTCuSU
+	 eKAwJTgAQKKtRUusscqKYhO296uxYip79qVaa6rwP4lRF//SFW98phHp1TWd12zBSz
+	 gPUHoJQ4JFCUjGdye5D52xb6wHsLrS9qfXPhjvdgeE//MY39B2zFoynvreM/GswXD8
+	 4a37V82uN0Q18XpASC7us6Zw0EwhDlX9IM0hoJ/PkFB7GB4GBOXXNu62DzeEVlWyNA
+	 ysjs74uOd/5AGnUGwvITtmGfln6CfThH7oXZpmlsra9qjfW0DvLRYzvEdCQEM8RMwq
+	 pA/WnANvcRLUQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0427153C8C;
+	Mon, 14 Dec 2026 17:33:15 +0000 (UTC)
+From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
+Date: Mon, 14 Dec 2026 18:33:14 +0100
+Subject: [PATCH] arm64: dts: qcom: msm8937: add interconnect nodes and wire
+ MDP5 bandwidth
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -95,90 +83,109 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214-hamoa_come_edp-v1-0-a1e60279ce19@oss.qualcomm.com>
- <20261214-hamoa_come_edp-v1-1-a1e60279ce19@oss.qualcomm.com> <sashiko-outbox-267975@kernel.org>
-In-Reply-To: <sashiko-outbox-267975@kernel.org>
-From: Doug Anderson <dianders@chromium.org>
-Date: Mon, 14 Dec 2026 09:23:16 -0800
-X-Gmail-Original-Message-ID: <CAD=FV=U3rhRMcOVwxNvCD+_3yUnjpvsyctx1idLTRgPitjDwBA@mail.gmail.com>
-X-Gm-Features: Aa3M54pvuksFZa3eibH7ofyQuYIvKWTBBDD2C2kJ0ucK200QX6Z1zuJOmePF4Nc
-Message-ID: <CAD=FV=U3rhRMcOVwxNvCD+_3yUnjpvsyctx1idLTRgPitjDwBA@mail.gmail.com>
-Subject: Re: [PATCH 1/2] drm/panel-edp: Add Chrontel CH7513
-To: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
-	robh@kernel.org, conor+dt@kernel.org, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Jessica Zhang <jesszhan0024@gmail.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	linux-arm-msm <linux-arm-msm@vger.kernel.org>, LKML <linux-kernel@vger.kernel.org>, 
-	tingwei.zhang@oss.qualcomm.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-msm8937-interconnect-v1-1-dddef293b601@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQ6CMBBFr0Jm7ZhSaqtexbhoyyg1YSAdJCaEu
+ 9vq8r38/zYQyokErs0GmdYkaeIC7aGBOHh+Eqa+MGilbatbg6OM50vnMPFCOU7MFBdUJxOMdbb
+ vrIJynTM90ueXvd3/LO/wKtPaqovghTBkz3GoanVHgzk6rB72/Qtn2OvDmAAAAA==
+X-Change-ID: 20261214-msm8937-interconnect-054b4676d360
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ Devon Openheim <devopenm@proton.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797269594; l=2326;
+ i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
+ bh=/R5apBnvvK5JIL/c9rB9nDb2P7FI2T+ENSrxVuoB4pM=;
+ b=9+RKcDI063y5mOc8sRkUzvFo505i6WcMnJr5WL7qecK8ljkogWRy2PtHZM6MH8WESg+IfeFCt
+ JO5iNMpAB5MD/3gSwpwHeyS7gSFvUs2C4AXbajt1svHDyoTqzvhKYYe
+X-Developer-Key: i=devopenm@proton.me; a=ed25519;
+ pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
+X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
+ auth_id=1792
+X-Original-From: Devon Openheim <devopenm@proton.me>
+Reply-To: devopenm@proton.me
+Content-Transfer-Encoding: 7bit
 
-Hi,
+From: Devon Openheim <devopenm@proton.me>
 
-On Sun, Dec 13, 2026 at 11:25=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] drm/panel-edp: CH7513 bridge added to edp_panels with
->   hardcoded short delays
-> --
->
-> commit bf94fb289dd351d9e94c40399230f806b7c71166
-> Author: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
->
-> drm/panel-edp: Add Chrontel CH7513
->
-> This commit adds an entry for the Chrontel CH7513 eDP-to-LVDS bridge
-> (panel ID CHR 0x408c) to edp_panels[] in panel-edp.c using the
-> delay_200_500_e50 timing profile.
->
-> > diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/=
-panel-edp.c
-> > index 66bef06f2c5e3..26c288af9ee9b 100644
-> > --- a/drivers/gpu/drm/panel/panel-edp.c
-> > +++ b/drivers/gpu/drm/panel/panel-edp.c
-> > @@ -2081,6 +2081,7 @@ static const struct edp_panel_entry edp_panels[] =
-=3D {
-> >       EDP_PANEL_ENTRY('B', 'O', 'E', 0x38ea, &delay_200_500_e50, "NV140=
-FHM-T0A"),
-> >       EDP_PANEL_ENTRY('B', 'O', 'E', 0x3910, &delay_200_500_e50, "NV116=
-WH2-M32"),
-> >
-> > +     EDP_PANEL_ENTRY('C', 'H', 'R', 0x408c, &delay_200_500_e50, "CH751=
-3"),
->
-> [Severity: Medium]
-> Should an eDP-to-LVDS bridge chip like CH7513 be added to edp_panels[]
-> with hardcoded short delays?
->
-> find_edp_panel() falls back to matching panel_id alone, so every CH7513
-> reporting CHR 0x408c gets delay_200_500_e50 (enable 50 ms, disable 0 ms,
-> unprepare 500 ms).  generic_edp_panel_probe() then overwrites the whole
-> desc->delay struct, wiping out DT HPD delay properties as well.
->
-> Because CH7513 can drive arbitrary downstream LVDS panels that routinely
-> require longer sequencing delays (for example 200 ms enable, 110 ms
-> disable, and 1000 ms unprepare), forcing these short timings can cause
-> visual glitches, power-off display flash, or failed power-cycle recovery.
->
-> The commit message also calls delay_200_500_e50 "the generic delays",
-> but it is one of the shortest panel-specific presets rather than the
-> driver's generic fallback in panel_edp_set_conservative_timings().
->
-> Modeling CH7513 as a drm_bridge chained to a downstream LVDS panel
-> driver (as done by parade-ps8622 or nxp-ptn3460) would let the bridge
-> and panel each enforce their own power-sequencing constraints.
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-hamoa_co=
-me_edp-v1-0-a1e60279ce19@oss.qualcomm.com?part=3D1
+Add the MSM8937 BIMC, PCNOC, and SNOC (including snoc_mm) interconnect
+provider nodes and wire the MDP5 display controller mdp0-mem
+interconnect path so display bandwidth voting can scale BIMC/SNOC.
 
-While I haven't dug into all the details of your bridge chip,
-Sashiko's review here seems sensible. If you believe Sashiko is
-incorrect, please let us know.
+Signed-off-by: Devon Openheim <devopenm@proton.me>
+---
+ arch/arm64/boot/dts/qcom/msm8937.dtsi | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
--Doug
+diff --git a/arch/arm64/boot/dts/qcom/msm8937.dtsi b/arch/arm64/boot/dts/qcom/msm8937.dtsi
+index 7de6447de..7d8339d4a 100644
+--- a/arch/arm64/boot/dts/qcom/msm8937.dtsi
++++ b/arch/arm64/boot/dts/qcom/msm8937.dtsi
+@@ -6,6 +6,7 @@
+ #include <dt-bindings/clock/qcom,dsi-phy-28nm.h>
+ #include <dt-bindings/clock/qcom,gcc-msm8917.h>
+ #include <dt-bindings/clock/qcom,rpmcc.h>
++#include <dt-bindings/interconnect/qcom,msm8937.h>
+ #include <dt-bindings/interrupt-controller/arm-gic.h>
+ #include <dt-bindings/power/qcom-rpmpd.h>
+ #include <dt-bindings/thermal/thermal.h>
+@@ -659,6 +660,12 @@ rng@e3000 {
+ 			clock-names = "core";
+ 		};
+ 
++		bimc: interconnect@400000 {
++			compatible = "qcom,msm8937-bimc";
++			reg = <0x00400000 0x62000>;
++			#interconnect-cells = <1>;
++		};
++
+ 		tsens: thermal-sensor@4a9000 {
+ 			compatible = "qcom,msm8937-tsens", "qcom,tsens-v1";
+ 			reg = <0x004a9000 0x1000>,
+@@ -700,6 +707,23 @@ restart@4ab000 {
+ 			reg = <0x004ab000 0x4>;
+ 		};
+ 
++		pcnoc: interconnect@500000 {
++			compatible = "qcom,msm8937-pcnoc";
++			reg = <0x00500000 0x14000>;
++			#interconnect-cells = <1>;
++		};
++
++		snoc: interconnect@580000 {
++			compatible = "qcom,msm8937-snoc";
++			reg = <0x00580000 0x17000>;
++			#interconnect-cells = <1>;
++
++			snoc_mm: interconnect-snoc {
++				compatible = "qcom,msm8937-snoc-mm";
++				#interconnect-cells = <1>;
++			};
++		};
++
+ 		tlmm: pinctrl@1000000 {
+ 			compatible = "qcom,msm8917-pinctrl";
+ 			reg = <0x01000000 0x300000>;
+@@ -1074,6 +1098,9 @@ mdp: display-controller@1a01000 {
+ 
+ 				iommus = <&apps_iommu 0x15>;
+ 
++				interconnects = <&snoc_mm MAS_MDP &bimc SLV_EBI>;
++				interconnect-names = "mdp0-mem";
++
+ 				ports {
+ 					#address-cells = <1>;
+ 					#size-cells = <0>;
+
+---
+base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
+change-id: 20261214-msm8937-interconnect-054b4676d360
+
+Best regards,
+--  
+Devon Openheim <devopenm@proton.me>
+
+
