@@ -1,112 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797268336;
-	b=d4d3i5PIInmN4znHwKyVy3IAuEYTvp5ozNnRu3CMLe4J1uNytU4MikuDoD609QI5vtLI
-	 HZL8/sXWTkky2d3NUGw466qSJu05KmclUG7X3iEM1fEvkHpFBagyJWKn5VsGe5jrQtKzS
-	 DZFOzooxrlTIba7DpKRe+ZzON9HL7NpFMzOblsbO/Mu37XOPr3U0dCVSY6/tWPXmzXQRh
-	 sFFmDPE6eM2sQCYykca1Qw80VlcbxwQCuGhcZ+KJdNomXaWC0hclgkcA5YdFQNZdOX37T
-	 5lCmrlnUrO9TDBjgSNG0kDxrWf/TLue4uzfkglVlrgSo/CEuTeL70Bc3mQalXggcFjw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797268336;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=WVAPvlKAiZqhHXZDwQEdzPrGYA/G++OJ65xnHxMBRuo=;
-	b=vM8g1YCv4OM7lT/oonK5S8NgecoNUW8ND82RVLxdLh4S/w35rHO3yiMRPgeRyFZl3FBj
-	 +02UlPDBNXQDVWNd16hPe9mTI7W2P1uoFeqFK29ENt2vGUmyb4MP7BlIjhUWUPChzrUKH
-	 Sj6p9K5l+mTXNQGFZSIyQ4izATeoXu/Are2cTOx0KfM7arlW0zJP4ETZqzoEUIElD4QjP
-	 1zeMNAEasHzPvg+rXXF9HvpSSg0/WLFtFxTYyYTPPCaJA/QBwkKuNgONxD88Mg0SKwCEG
-	 iwAagpTBoJ3GNwWO6EMhmn8VKhSvEGx2NTK1N+FD/fKX3w/88nLQdDklOF+VJFzVdsQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ROWLJtyz;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bXae0Woe;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797268690;
+	b=WLLnqhaupR3jS/zYZjI1vCPKsJkd9YI6RIezXbPtLaJ/9NmSStPS5MofD2W2aHbKiJ/a
+	 s9YJZWDNfmzMwGnK1ngj8Gr/dcmDQa+lm6jF1AXrvzTRvkfy1PlkRA7K7uPazzPk8BFit
+	 yF/sea0i6bUpodzplnO3GTrpye+lI+SHSEzxzJF64vc4xqbPQPcJ18O3jn8mfUWSRTqLo
+	 AJFmJVRC7t1otrY7YHDxYRFS6OOh3Lz3JUUb+iRgsLXIiedo55GxT49hqDt6rq7/yYDUH
+	 HbE9zsy7MT3dSe1gbLxhMmgIcnYj/hrtr+ywDKlSdW+MOQlpJi2mtvFG+22II2In6OA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797268690;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=pIB7vyRVuqgu42R5TKvKu3IK20bRnc5ukdbxmleW5XA=;
+	b=x82U26DFrYr/WQCCsyz8JGG5deD/oJMzqcNjK6G5KEC+3Opg8L/cNyYkn5B6O4xjadfM
+	 zeQYHOjzjm84rLk4JvTA6LXvcsuS5YrJq52YJLWx9O15m9pjZmGmRRCAGxOujZP+Zy/bl
+	 e4kZ0lFCFYMMD/iXmRq6C0EbqsSC6wL8kOJLvp56ReB2w1k006oKQv9qkdnuDVxSDG80Q
+	 E6nC1cghPBBwEuoFr5yqAOmSjkIp6QBm7xbMzZQSll6IK+wfIFqdGx1aRGytCVigiJi5P
+	 Pa1zmVRAWm/ETcgarKkC6xcTWZW9D2qs4E8FmWDLX2fn8QS6XSxN1FDKYk2HMO/6ohg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHUn0PAQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5099D606A32D;
+	Mon, 14 Dec 2026 17:18:10 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHUn0PAQ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797268690;
+	b=MyW2WUAKZ4WsD4ILbZLsfG6NeCC+4xrKGBxh29+UqsW9XO1n7mTcMavoAcrF2IBPFFKy
+	 wOni3hgjlNeVk/RnT7GFyFRGkbohavinzjhCPXHj6/MvkBgXpyoOjygQdKtiUS27l+e3X
+	 /RcwLXG77t3zrRY0kfZNAwLaj30rL1S5ZFf9T/KRa0ATTJVQgs4dMt+oARb8MAiN1ks43
+	 sCeI32vTvzQKOk4xPtmqB+Mb7qJdd/RYXeT5XOkO7c1iu3hY73CFDZ5RehvuxPzvmViik
+	 +v+bk2iNaXV2DAzj4ohPlK56PvQd0HPL1iVjCFg536tTm+0HWlqidrb/EwkOqxC7n7g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797268690;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=pIB7vyRVuqgu42R5TKvKu3IK20bRnc5ukdbxmleW5XA=;
+	b=3epptexjikBta5EGx0rPPz/1zwUPVRI8VC5rFsSWmE7p2stPfUDeSC2qVl/FUy/a7l9j
+	 fqP1aEOR9bDbxY6EHcyOGmAiMLtHVxXa3aTjCXHyPe/we/3w3SXWAxgEEKqxcJHKNhTG9
+	 urTHC2i0MPoA1EhyZXcCLz1KDU16WAL8NIHdF5xr/nX5dPc37KQ0TzcvkkddSed33J01w
+	 vdFOiVhn7KkOFNDxxA+RThYDazs4PVMzsFHkXsmjHlDZc8vwvInGp197/tAO7rfKRUPTn
+	 D1IAfPXJGCs+JWKbBwif7GH2h+CaNDvSUX0GblzFp6Dqky/+onxV3reXNYl30n0IjFw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 643E5606A31D
-	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 17:12:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 643E5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ROWLJtyz;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bXae0Woe
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEGAoTF2657737
-	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 17:12:15 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	WVAPvlKAiZqhHXZDwQEdzPrGYA/G++OJ65xnHxMBRuo=; b=ROWLJtyzgvCeb0vI
-	0ZcVENuawzh14nHYBLVHo6d9ghs31xwv934VVLlengzy7PJtGdA2xsptQoSwv5JW
-	0GZQ83/ak1LRz6ontmM2wGIZKD9LUiwYFU5oGOAx8vHF7O++b3iDWBrZvz7TZUpP
-	9kXxntzgs3RUj5k+h9k0EK3yUado6LcY4H6I+dqeq5t8NuDs/s43/slTegef7knr
-	T8QcpDGJBEgeXJWmN//HOL9dN+V7Unc0uVmDpLsXBrZWMoZODeDdHtZ6khwOxszW
-	MU+HKPfWMYaRPv5NodFFlwwrH3KEIWzYVr24NvgYE+6q4qeYuB4ixsP1e2Zrx1JU
-	J1/Qgg==
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjcqw26w3-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 17:12:15 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f0651873abso37744275ad.2
-        for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 09:12:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797268335; x=1797873135; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WVAPvlKAiZqhHXZDwQEdzPrGYA/G++OJ65xnHxMBRuo=;
-        b=bXae0WoefJRg1a2hpl04RiU32kFxMnmibrcrJkbX3yK3VFZguMAmLqehdecf+lZstZ
-         cGoRzmD9f0VGr3c8zo2JDKTyIxkuSLWePTH7cA+pRjkw8/DdcFXJBcPFqIuTcGi53tB2
-         P0bHrifdZPZ6mkMKDJLO9eRSvcAW1UjU9smiGT7zSd2sElbU+HzSK5LHkZJDfK3kjuFR
-         MN3L6ZtYet5SU8tck+ldE9PIDN8JM5KdTwgH2hDxXgyVtIOVL3I+98S/1XePzt8cxh4h
-         pF4J5Rwb8UeFQwtjXzLOgzDfN9P79vVDBe4Sgl7LlcKVUbSBJiosvbFdhU8jPEIpr7Bv
-         5cKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797268335; x=1797873135;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WVAPvlKAiZqhHXZDwQEdzPrGYA/G++OJ65xnHxMBRuo=;
-        b=VEGHXu0JUdhtAxtSsPt48XaotRhCTZmyQDSpBuD1K5Knr/Rqcqz2tS7cyD3iXvALq9
-         cVMoANwJpCu/4tck3HZdu7tAs8jTMf+nX9DwXgN3gK6XevPS/DQRFdwMdaY1/WvFcKYp
-         IO02OQoQrZyJon4yZvSnSjcxW+Gdex1OeBA30cAspjVWAkOBFK694oZm0toPIXYApi4e
-         g/fPS3JNYMS7hGnfGj1OiaPlcXsdzWav0ONaV1lC+IRejnydQEB1omIbEmEEg8kM9bVc
-         U93BLSK8lV9TOQagrwd5v0cOf/xfyCgZ//IyoMo4Ide20ycMapBV8h46lrvWxynx2SLT
-         OCPg==
-X-Forwarded-Encrypted: i=1; AL+hErFBc86Q3rxdnBOCZuNKTosTO6WMcdNgqXToWHRkwRx2vSAA3vwpXa+Goakyx/gvpCILgisgDWP7/4wTmQet@vger.kernel.org
-X-Gm-Message-State: AB4q+uE3Xtj0zT2Qza29eOM3p5/k0qunIwWQshAJ1WNjT67fhbFHSqA0
-	4Ta3dk1sCTtTfEvgdRsHdLLnAfE/9MqEF4xiNC60IXXjhOMTx8PxS24tiRdJlLIY4lQWMNPTNtK
-	VZCLV5DRJXmUvRgYtxmQiWk3NMXDfimn8cwMlbPwuedwibIZvKjAiB0B/y1r+N+vX9nnD
-X-Gm-Gg: AZFdTZcOGtMeBKduzl6hvTODpg970XNbMtxaErJfq2GodTe3JM+Bt68Y7u4U9ZWeAzu
-	afBYU91AVSD/EkeAc6qU90BrJcJXAhxR32Qbx4HuLnBYF7VF/U9ZQO+DFAm6WT7jzTMECAS8Yml
-	PKGNb57R6ISJ2ZqENwGhtACLTac8GQJvIM7lj/Zc6f1NLrLKf8p/tJ/yAogv4p8CNRkNoGXimJ0
-	TNJkqhlNKXvDHLRpjF+H4Kx0oqmd7Yin0k7T4SKBUMOBnhzLYY4NwIjlGOwqaC54gf6h1JYT86E
-	yhTEtopSVuBsf7/K3ltENv7RYHnhT95Fc454KKCvEmWhexgNk1HXndaI2k0FbVQaHNXpRYiomnm
-	6BmwDhvLdVheWdpG1dMWOBYul3lTQnF84Hj8C9tw35+rx/ngnUOugQdvOlHJwXqLTaMIcVDKMKX
-	/X04hCfMLpE7Vv
-X-Received: by 2002:a17:903:1b4f:b0:2f4:2c5b:81bb with SMTP id d9443c01a7336-2f49f544434mr55152325ad.30.1797268334841;
-        Mon, 14 Dec 2026 09:12:14 -0800 (PST)
-X-Received: by 2002:a17:903:1b4f:b0:2f4:2c5b:81bb with SMTP id d9443c01a7336-2f49f544434mr55152085ad.30.1797268334287;
-        Mon, 14 Dec 2026 09:12:14 -0800 (PST)
-Received: from [192.168.1.8] ([106.203.207.244])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b307b73asm49831875ad.15.2026.12.14.09.12.09
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 09:12:13 -0800 (PST)
-Message-ID: <a4cabeda-fd02-4ada-9fee-7a3c6383539e@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 22:42:08 +0530
+	by smtp.kernel.org (Postfix) with ESMTPS id 6AD6C1F01565;
+	Mon, 14 Dec 2026 17:18:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797268690;
+	bh=pIB7vyRVuqgu42R5TKvKu3IK20bRnc5ukdbxmleW5XA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=AHUn0PAQon3XZNyIB0d+/07Qu9BFEikAvPs7U0Dl3ro8QEE9M02Zwm9Vp9Gm2fCsa
+	 4coYjpw2nxzkCugNWqjGpjesS2vkJm6w30tJfQw9o1Z7pXuZTyOyrkhY8uWnVm1bCG
+	 Jn9UXw0og5MZ4awtSi6t/4kXwBAQaVY+kXk/vVMaEhuVINio3xFFJrB3gzkpDcgxJ+
+	 a+oYr1m6vC+Nt6emInKF0B2CzB5iVm9GjA4xFRl0xsA+wWcEvpNnDaEZiGS3Z8c787
+	 YVsKofJysPWTH8eUA6QztwT0uKFN6RZa+bzM5zw09HiwfpkBPX51/Qrowc6MZUJcZH
+	 3Q/YbdLImzhHg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C0E4453C7E;
+	Mon, 14 Dec 2026 17:18:08 +0000 (UTC)
+From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
+Date: Mon, 14 Dec 2026 18:18:08 +0100
+Subject: [PATCH] backlight: qcom-wled: apply CABC config when strings match
+ bootloader
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -116,187 +83,73 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/3] ASoC: qcom: qdsp6: Fix audio after an ADSP restart
-To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-        Srinivas Kandagatla <srini@kernel.org>,
-        Mark Brown <broonie@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
-        Takashi Iwai <tiwai@suse.com>,
-        Mohit Sharma <mohit.sharma@oss.qualcomm.com>,
-        Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>,
-        linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261130075333.43354-1-shengchao.guo@oss.qualcomm.com>
- <52d7d6ab-bb67-48b3-ae13-8805f7ad7442@oss.qualcomm.com>
-Content-Language: en-US
-From: Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>
-In-Reply-To: <52d7d6ab-bb67-48b3-ae13-8805f7ad7442@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-b4-wled4-cabc-fix-v1-1-5ba88a2fd006@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQ7CMAwEv1L5jBEJIRF8peLguC4NQgHFUJCq/
+ p0EjjPanQVUShKFU7dAkTlpuucKZtMBT5QvgmmoDHZnvbHGYXT4vsngkCkyjumDx0D70XsndDB
+ Qf48iVf+a/fnP+opX4WcLtUUkFYyFMk9NzWHrsHDA5mFdv5hgn8WVAAAA
+X-Change-ID: 20261214-b4-wled4-cabc-fix-97a3f664ea51
+To: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>, 
+ Jingoo Han <jingoohan1@gmail.com>, Helge Deller <deller@gmx.de>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-fbdev@vger.kernel.org, Devon Openheim <devopenm@proton.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797268687; l=1295;
+ i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
+ bh=Bk2U9bL/vIOaYIBGFt/oRforyId2NMaM2RhOsYXju78=;
+ b=XBoVoSNyxql5WVCSCXl8aRpoZQWmqDhYEwHmkrfe+7KKK9rEGFjB9ca9rjhhp5EmHSv+zmFHK
+ MeBZPnzFzLpC+cY6RvEnqZKntw8CEEoank2OA9LgtTMXuOFPvmojawM
+X-Developer-Key: i=devopenm@proton.me; a=ed25519;
+ pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
+X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
+ auth_id=1792
+X-Original-From: Devon Openheim <devopenm@proton.me>
+Reply-To: devopenm@proton.me
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: 8Hsb9BkDaBU0gtbZKqqwGpdEBob-iEEz
-X-Authority-Analysis: v=2.4 cv=LvoHWXdc c=1 sm=1 tr=0 ts=6b20236f cx=c_pps
- a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=fKaJmuHPCQaIh0XIkxCUpg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=QwiPgxN6HhJuff9hbYgA:9 a=QEXdDO2ut3YA:10
- a=GvdueXVYPmCkWapjIL-Q:22
-X-Proofpoint-ORIG-GUID: 8Hsb9BkDaBU0gtbZKqqwGpdEBob-iEEz
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA2OCBTYWx0ZWRfX5no6B0vNlfDI
- n5xFyDEvvWav+cFo7SzTXG1Mg0iq6XLDj3KQUuBTwsbuESaUapP1GWta8PTypYIWHpKBKvR0ATl
- 8xTjJ1ffkWp1Mj0QqpDFOuScurMbBj1m23W2tuihAC9ny4Ck6y1WBaj6mNljPMtRuqUPmsyZzaH
- kXogelgYwPTK6imaZObmZM6n7c+128kqJmay3xgFdy+XmrN2jaq/Xd8PKYzKaQveXJamkQl9GOq
- JEuKi2j4Wdoc+4xFl/p53PcGVuVPfr1bMKBjubqgL3DpG6Oz32LAVlMXw57EjI/8VyGrQmpCVmz
- KUzOWdVqkQWmJEtMklHkCy6SHI1FKRpfplcWc4LE51adpLQ9HKJY08n9XMHbQ4qeQeeW41bWXY8
- 1lB/9pz7p8b47hKKgkx1eKrJ6DutQdPRLnWBhiHXUrF4EK5c1dLOhs3aw0wj8sWynRZnGiqTgG3
- vFc5X24nklUmdDgYJnQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA2OCBTYWx0ZWRfX0DN8hBFpK5Rb
- mXzqDqfVsDKpygxxLP3k6NyjxpmRsaPoWTvVuLg3QzD84J1qgLRlG+4MoOzMkr7fGyG3xy72DMm
- MoQT0ZNbPjwc4RIDbzDiufb3d3Akwco=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 phishscore=0 spamscore=0 lowpriorityscore=0
- impostorscore=0 priorityscore=1501 malwarescore=0 bulkscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140068
 
+From: Devon Openheim <devopenm@proton.me>
 
+In wled4_setup(), when sink_cfg == sink_en (because the bootloader
+already enabled the same LED strings), the function returns early after
+wled_auto_detection_at_init() without calling wled4_cabc_config() or
+toggling the sync bit.
 
-On 12/1/2026 11:04 PM, Srinivas Kandagatla wrote:
-> On 11/30/26 7:53 AM, Shawn Guo wrote:
->> On Qualcomm Nord, audio does not come back after an ADSP restart
->> (echo stop/start > /sys/class/remoteproc/remoteproc0/state). There are
->> two separate problems:
->>
-> Thanks Shawn for the patchset,
-> 
-> I tried it on my Glymur CRD, i get errors, are you not hitting similar
-> errors? Are you using any other patches along with this series?
+Call wled4_cabc_config(wled, wled->cfg.cabc) and
+wled->wled_sync_toggle(wled) before the early return so DT CABC
+configuration takes effect even when the bootloader pre-configured the
+same strings.
 
-Hi Srini,
+Signed-off-by: Devon Openheim <devopenm@proton.me>
+---
+ drivers/video/backlight/qcom-wled.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-I saw similar issues when testing Shawn's v2 series on Glymur CRD.
+diff --git a/drivers/video/backlight/qcom-wled.c b/drivers/video/backlight/qcom-wled.c
+index a95eb6736..e41102d56 100644
+--- a/drivers/video/backlight/qcom-wled.c
++++ b/drivers/video/backlight/qcom-wled.c
+@@ -1063,6 +1063,14 @@ static int wled4_setup(struct wled *wled)
+ 	}
+ 
+ 	if (sink_cfg == sink_en) {
++		rc = wled4_cabc_config(wled, wled->cfg.cabc);
++		if (rc < 0)
++			return rc;
++
++		rc = wled->wled_sync_toggle(wled);
++		if (rc < 0)
++			return rc;
++
+ 		rc = wled_auto_detection_at_init(wled);
+ 		return rc;
+ 	}
 
-The clock-controller device survives the ADSP restart, but the SoundWire 
-controller loses its hardware state. I observed link failed to connect, 
-followed by -ENODATA during post-SSR playback.
+---
+base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
+change-id: 20261214-b4-wled4-cabc-fix-97a3f664ea51
 
-I worked on the additional SoundWire recovery changes and posted them here:
+Best regards,
+--  
+Devon Openheim <devopenm@proton.me>
 
-https://lore.kernel.org/all/20261214-sdw-ssr-recovery-final4-v1-v1-0-79dcb5b3d7dc@oss.qualcomm.com/
-
-I also used Mohit's GPR callback-registration fix (2/2) to address a 
-separate probe-ordering race.
-
-With Shawn's three patches, Mohit's fix and the SoundWire recovery 
-series, I validated four consecutive ADSP restarts on Glymur CRD using 
-next-20261209. Playback passed 20/20 attempts, and capture worked after 
-recovery.
-
-
-Thanks
-Ajay Kumar Nandam
-
-> 
-> root@qemuarm64:/sys/class/remoteproc/remoteproc1# echo stop>state
-> [   71.732839] qcom-sm8650-lpass-lpi-pinctrl 7760000.pinctrl:
-> __pm_clk_enable: failed to enable clk 0000000050f780eb, error -5
-> [   71.732862] wcd9378 sdw:3:0:0217:0110:00:3: IRQ sync failed to
-> resume: -16
-> [   71.732872] qcom-sm8650-lpass-lpi-pinctrl 7760000.pinctrl:
-> __pm_clk_enable: failed to enable clk 0000000050f780eb, error -5
-> [   71.732881] wcd9378 sdw:3:0:0217:0110:00:3: IRQ sync failed to
-> resume: -16
-> [   71.845564] remoteproc remoteproc1: stopped remote processor adsp
-> root@qemuarm64:/sys/class/remoteproc/remoteproc1#
-> root@qemuarm64:/sys/class/remoteproc/remoteproc1#
-> root@qemuarm64:/sys/class/remoteproc/remoteproc1# echo start>state
-> [   78.314896] remoteproc remoteproc1: powering up adsp
-> [   78.317251] remoteproc remoteproc1: Booting fw image
-> qcom/glymur/adsp.mbn, size 19781592
-> root@qemuarm64:/sys/class/remoteproc/remoteproc1# [   78.736970]
-> remoteproc remoteproc1: remote processor adsp is now up
-> [   78.737837] failed to announce new service
-> [   78.737843] failed while handling packet from 5:-2
-> [   78.758165] qcom,fastrpc
-> 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: reserved
-> memory is beyond device's set DMA address range
-> [   78.758218] qcom,fastrpc
-> 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: assigned
-> reserved memory node adsp-rpc-remote-heap
-> [   78.758405] platform
-> 6800000.remoteproc:glink-edge:fastrpc:compute-cb@3: Adding to iommu group 36
-> [   78.759481] platform
-> 6800000.remoteproc:glink-edge:fastrpc:compute-cb@4: Adding to iommu group 37
-> [   78.760363] platform
-> 6800000.remoteproc:glink-edge:fastrpc:compute-cb@5: Adding to iommu group 38
-> [   78.761047] platform
-> 6800000.remoteproc:glink-edge:fastrpc:compute-cb@6: Adding to iommu group 39
-> [   78.761748] platform
-> 6800000.remoteproc:glink-edge:fastrpc:compute-cb@7: Adding to iommu group 40
-> [   78.762390] platform
-> 6800000.remoteproc:glink-edge:fastrpc:compute-cb@8: Adding to iommu group 41
-> [   78.772502] PDR: Indication received from msm/adsp/audio_pd, state:
-> 0x1fffffff, trans-id: 1
-> [   78.772557] qcom,apr 6800000.remoteproc:glink-edge.adsp_apps.-1.-1:
-> Adding APR/GPR dev: gprsvc:service:2:1
-> 
-> root@qemuarm64:/sys/class/remoteproc/remoteproc1#
-> 
-> 
-> 
-> 
->>   - The sound card takes 5 seconds to come back. The q6apm GPR service
->>     probes about 0.5 ms after remoteproc reports the DSP up, which is
->>     too early for SPF. SPF drops the command without replying, and
->>     apm_probe() waits out the 5 second command timeout before the card
->>     can bind. If the card binds earlier than that, its shared memory map
->>     times out and the card fails to come up.
->>
->>   - Once the card is back, playback fails:
->>
->>       pcm1681 0-004c: Failed to enable sck: -6
->>
->>     The q6prm clock controller is a child of the q6prm GPR device, so it
->>     is unregistered when the DSP stops. Its consumers stay bound, and
->>     their clk handles are left pointing at clk_nodrv_ops. In addition,
->>     the DSP forgets every clock request and vote when it stops, so
->>     clocks that consumers held prepared across the restart are no
->>     longer running.
->>
->> Patch 1 polls SPF with a short per-command timeout before q6apm
->> registers its component.
->>
->> Patch 2 makes q6dsp-lpass-clocks track prepared clocks, and adds
->> q6dsp_clock_dsp_down()/q6dsp_clock_dsp_up() so the DSP service driver
->> can mark them lost and request them again. On its own, it does not
->> change behaviour.
->>
->> Patch 3 makes q6prm keep the clock controller device across DSP
->> restarts, parented to the remoteproc platform device, and calls the
->> new helpers from its probe and remove functions. No DT or binding
->> changes are needed.
->>
->> Changes for v2:
->> - Rebase on next-20261127
->> - Patch 3: Explain in the commit message why correcting the fw_devlink
->>    supplier of the clock consumers does not help (Srini)
->> - Link to v1: https://lore.kernel.org/all/20261115032027.414953-1-shengchao.guo@oss.qualcomm.com/
->>
->> Shawn Guo (3):
->>    ASoC: qcom: q6apm: Wait for SPF to be ready before registering
->>    ASoC: qcom: q6dsp-lpass-clocks: Restore clocks after a DSP restart
->>    ASoC: qcom: q6prm: Keep the clock controller across DSP restarts
->>
->>   sound/soc/qcom/Kconfig                    |   1 +
->>   sound/soc/qcom/qdsp6/q6apm.c              |  50 +++++-
->>   sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c | 147 ++++++++++++++---
->>   sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.h |   2 +
->>   sound/soc/qcom/qdsp6/q6prm.c              | 190 ++++++++++++++++++++--
->>   5 files changed, 350 insertions(+), 40 deletions(-)
->>
-> 
 
