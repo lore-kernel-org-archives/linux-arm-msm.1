@@ -1,87 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275643;
-	b=CMRvAsyR6+XCiQH3/vqotANSXdUJ3JPpkb/ADWC/QqVcvAklrnLXjscO1ZtiqkaJejyH
-	 BVrDysuF+2hj7KWF7Bim4SO/VYWi89OilG9EZC39U6/gNfjOKp/G18zWaIDJOZiClpyqp
-	 H0fRY3s4Xwmcvk64+MXW61mFPY6CtI8NU/bHEPUxw6aJgDJrheR34VyCi5JA9nn38OSel
-	 Zmfa5ZMvI8KlBKIx/54C0cTwYfDtp/NtFwFm6ndljJp4bcooWoKM2bIZu0gDCK/G6/KHb
-	 6nCb8abPOg3AcdQXRSGBYoCxqD2QslrcnFk1hxdbyeUfm7nYW/LqPEJ+qQD6jazuEGA==
+	t=1797277325;
+	b=VAo5sNUdtZ08fBtbDx0OFdOcxXeGp0Ohr1fSOzfATdT9ewZ/lNw5erdLejSNGOhqeam/
+	 7LK32dAqNyoC8qbeKqEa43OQg75N31Hr2V45qEQ9aBmYxBbEK/3cMi0LnHgAD4kWLrVxW
+	 R7yS4kJSFj3OtqSdw7QRrtg/+7L4/newJmGvtlW5qWxolH1SljJsJMdW9LkGpu5Gi6Rkz
+	 uRrT2+oczsgRE2jZ3/RsMBfqQW9vy9ch0nD6TDXlAmPhh8Ce473iEhvdB6M0OltOaPgtZ
+	 P3JHXELBkmgKdIA2yQzEnFJnsIN6LuJe0aSAuBMM5WGC0L9HaVTjUbzSsd5B1qkSm7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275643;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=DB80WfWCcdVIP+eRFA8ymsm60xql7skdIbSd2N9OhX8=;
-	b=iiWwKKKh3SP1L3VDjwkzqsMPZFpRnOvW2raImVMa1O/8ELvU9GkEyVJZNYKWwzG7aKvJ
-	 CMxT4TESeXEOZSaIIT+RajZ6fLPs84g/vbZEw76RPq97DEvqIPoUrPckAcz3dpSlA5cn/
-	 lpyAknDyUiqy2VZxWpjE7Xf2Jj7IganvSZCJxd6w+HwiQgR80A0mniU0Bc/5b2kh2YwSI
-	 rN9KFVWttHYc856vAraNQ+9d04HAn5MfNJ9lEDqDloYhKPA4lj+b6lNQaBNH/XfcGocTu
-	 Pr0GRcCI52nSkzE3IijKjoAHcAiKytVZyacvAzrI5jerWvnXENWfUWpOx4Uq1/JzZPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797277325;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Ccgd3xeDU4sGa0BbGyvjmEdbBC/zDTHQvJvxV01zqwg=;
+	b=sIcA9elqc92ep5wx2kiyFZFgmd/xgqST4H/3+CLLuCZZ+UQCun9zEt1Kds1jm5yoTLTX
+	 SHCGr+bVzmBrJTjtcgEqiuHcLiqg70lzXPNXWIxAYPYuR3w9F50wVmdWqojQ5y/+qCUqM
+	 3t0LYQZ7LcFBP+SqIDiFJlPa2E8cHbOrCJDVc2ExTpWGNn+O8/5lbQ/gNfXZMUDzltp1A
+	 2hefWb8raX5aWO4EWQHA2bPpVwZUQQxZ69rcWFWGjBMHz00LNecWm0MnqEqY+eohM+JKJ
+	 NXQnazZ8BG7/BXpx/wLeo/ot0wOo9p9mUWyBVlkd/F/IMmG+ujtCVHcr0tMOnT5+wUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Z4B/yioB";
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=j7vRrSaU;
+	arc=none smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA2B606A31F;
-	Mon, 14 Dec 2026 19:14:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAA2B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34229606A31D
+	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 19:42:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34229606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z4B/yioB
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=j7vRrSaU
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c553eed3da8so275166b.1
+        for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 11:42:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797275642; x=1828811642;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=DB80WfWCcdVIP+eRFA8ymsm60xql7skdIbSd2N9OhX8=;
-  b=Z4B/yioBrz6G/Qwu65rlc9gOGE5CVh70DHxTWVaMdTKOBxmQUnvADQwH
-   Jp/FLxxeUcPdWZlulIAWgnwMEHJYwvS/zrdt80oZv+hfLClfTh/KrVxC2
-   p84uXX9nX8uY2wHC3KM/6aZBtq5bH7/vl6VIP6h0fwZB0ae+IqXmR4Tuh
-   pWVM0E6yr6h5yuhwSdTpoNxnxcQCwYc83hSabZpO3fU6js8L4xXeo2oFd
-   +lzJG0rcQGWRq465FT3NgGpSqFrEh81vGYM6rNdm4zDVt7va/6bTa7+Ir
-   08OgB7MDaTOECE/g4GZZb5tK/2t61Znze5uKKTHjhGkmnEjJQpSDYuoj3
-   w==;
-X-CSE-ConnectionGUID: L7nxZebvRBSVdVnSvo4iqQ==
-X-CSE-MsgGUID: b5iqROwrSRK3sGR3SjJnxQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6313273"
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6313273"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:14:02 -0800
-X-CSE-ConnectionGUID: lRuTylnpR9aceRjDSz66qw==
-X-CSE-MsgGUID: ZGIusPYLR52slixTN8JUuA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="18459834"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa011.fm.intel.com with ESMTP; 14 Dec 2026 11:13:56 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdBUe-00000000HZ1-2gCv;
-	Mon, 14 Dec 2026 19:13:52 +0000
-Date: Tue, 15 Dec 2026 03:13:34 +0800
-From: kernel test robot <lkp@intel.com>
-To: Alex Elder <elder@riscstar.com>, sboyd@kernel.org,
-	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, p.zabel@pengutronix.de,
-	andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org,
-	arnd@arndb.de, gregkh@linuxfoundation.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	daniel@riscstar.com, mohd.anwar@oss.qualcomm.com,
-	lorenzo.bianconi@oss.qualcomm.com, fabrice.gasnier@foss.st.com,
-	alexandre.torgue@foss.st.com, marex@nabladev.com,
-	changhuang.liang@starfivetech.com, linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7 3/4] clk: toshiba: introduce a TC9564 clock driver
-Message-ID: <20261215030356.bIioZflN-lkp@intel.com>
-References: <20261209141839.1235590-4-elder@riscstar.com>
+        d=chromium.org; s=google; t=1797277323; x=1797882123; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Ccgd3xeDU4sGa0BbGyvjmEdbBC/zDTHQvJvxV01zqwg=;
+        b=j7vRrSaUkmolbrDtEnUukexDyOT9HUKBX3R2PAarvufZG+4S4SfLrRXg+YpSfrDV9B
+         DoEHW4UvGLX0i8SmuNEZLp868ZHJ9O+Fa1845tnbI0zNx08blHYsK3wfgV2ffsoQRQuQ
+         A1ZMzipwBTHtthRv7je4C4Gi8v51DJXsFw9fc=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797277323; x=1797882123;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ccgd3xeDU4sGa0BbGyvjmEdbBC/zDTHQvJvxV01zqwg=;
+        b=fLi3XvHOL62juQeJg5A1dc0il6VsQ/lrMptsr5v+lSisZKPnHLGMIPI0p8DDapF88q
+         atqHLPc/JNglPZ8ixOcA1sKDpfPOvVGE+e3HMgKOn0XIsf4CFnbZmcovLf+iWlctR7BQ
+         Y6uiUby/IlLVq2XD0gRBPJju1rlpTSQKAkZXAXQVK9dbWfpktMmOOhrTKisM13/SS4ie
+         c9fpkzVRiQPZEfSXXXETwLlj/6z9DqnwDVhsezjMPABrh8uaQd13fVHWadFnzg1hPSxy
+         uTkzBE4UD8lS1UOzdDnznWKes4Uu8J2/UD2YDT71+9JqcieagPDKnZLHozddkPsIKvcz
+         n9ug==
+X-Forwarded-Encrypted: i=1; AL+hErHPrReRYPUsjZmNuLeipNzU/2jP31OhrEJIQSjpZlB1fL7GLbNaXooLGewlZJ+TD/PQC8b3t2cGqNB9nc8Y@vger.kernel.org
+X-Gm-Message-State: AB4q+uFtBoEb3SPCKusGnWHkzFST2sR9Uh0puryx6T9xr2p56KaLav3C
+	FUbV7AvCKxE4NiYwIwh1ayu61qz+1mGHz7Jq2eB4v+hZbMuojTqW45DCStcE4rPm519DQsLMPOW
+	YDLubVvp3
+X-Gm-Gg: AZFdTZe5k3CC0BHrbUoyXoz8Egr3WVjUO6WqGnmpWHIhwf6T4rropdvco+bUtqkQ+zd
+	o/L+7XpZ96wC5whX7V6g2uXFuGdx5vCaH37U0cnjYaH/ar5byT3WueSpmFGo6jkIPk4GRmAcYZm
+	g2kp8paECaXv6XxYwvZsOaoR79Hqg/A1Ew8W+ZTUbEjYoyi5Gwlx+1yNhRAfQ+PgZLT41xvxOqZ
+	eP0uc+aZNUDnscOjhgGiwqlYn3r9et3BwEm43OLWBDUOMm0dvELayHpFl3cBqOf4EmUPSdOeH54
+	bAv2vVq7yhUKEhWsihQ/NTDR7BefA/HwZnCYCARVshp3N/gQJwJyANLRs+6Y3fIRmssYhnkghQR
+	ThpB4AyBT78ZW9As3ldW3Iq3QcmhFq/wCdx7Sn7zxbydt6aMx8Dk3ovgcQz3DbuzlgJM40/LetA
+	JRYxPrq+VgZdGUaNkJ2JR+c1c8H3W4ZwAEqxPWsRgFpz6fgn+yZ5PeD6MdOKriW2btWYwn/R8IN
+	yYjhVzuBy3jccV4n8Lw84lXdXkfnCds+NfPXORZNO16yB+FNywKbWIqz/KswoY7p98bX1HVXsCV
+	G9ydJEVJnKUZQEnUulhKXpYZiWLB+gdPXXd4Ju+dBBy3pkylRL2J5XA9bkzDKJ4JpaIbjtBwpIC
+	F9fH9N53Tn6G6UmdCD1FjOeXM+nG7FT4HLUQ=
+X-Received: by 2002:a17:907:948e:b0:c2e:5efe:f1cb with SMTP id a640c23a62f3a-c55f397dda0mr483592366b.8.1797277323489;
+        Mon, 14 Dec 2026 11:42:03 -0800 (PST)
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com. [209.85.208.49])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017a40b8sm222904666b.46.2026.12.14.11.42.03
+        for <linux-arm-msm@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 11:42:03 -0800 (PST)
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6bcbb79c939so5252226a12.2
+        for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 11:42:03 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE5kar+SqJE4fGz2NpPE2qiVnTZme8LkjKaYyCepUOLn6JEhNxgLWk7NiTZfywPmFR2FqtQynTmSWjB4hXG@vger.kernel.org
+X-Received: by 2002:a05:600c:3555:b0:4ba:7e6:53d6 with SMTP id
+ 5b1f17b1804b1-4bc368d7d8cmr133315315e9.33.1797276855513; Mon, 14 Dec 2026
+ 11:34:15 -0800 (PST)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -91,82 +95,87 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209141839.1235590-4-elder@riscstar.com>
+References: <20261113210918.356261-1-dianders@chromium.org>
+ <20261113130858.RFC.v2.5.I1683fb18dd1cb29680af5efb2c2d3c3f539af0f4@changeid>
+ <c3ebad86-3421-4941-bf64-e400dc8f14eb@oss.qualcomm.com> <CAD=FV=WJ_JxYQzG9xheoUdfOV80fC=AcWsu3CTAN-FTfc_YFPA@mail.gmail.com>
+ <716a7ff2-b4cb-4d5e-b23c-7417d66cfdc5@oss.qualcomm.com>
+In-Reply-To: <716a7ff2-b4cb-4d5e-b23c-7417d66cfdc5@oss.qualcomm.com>
+From: Doug Anderson <dianders@chromium.org>
+Date: Mon, 14 Dec 2026 11:34:04 -0800
+X-Gmail-Original-Message-ID: <CAD=FV=WuirD+ADZW+jhvYRdif4_FfEFDctgYRmEGXxCCowNwUw@mail.gmail.com>
+X-Gm-Features: Aa3M54qLFlXygDDfycul28r4LuP86Th__IWaoE5lGRQZ9LD0MItJYWt3pne2V-M
+Message-ID: <CAD=FV=WuirD+ADZW+jhvYRdif4_FfEFDctgYRmEGXxCCowNwUw@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 5/5] arm64: dts: qcom: sc7180: Add
+ sc7180-trogdor.fitconfig FIT config file
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Michal Simek <michal.simek@amd.com>
+Cc: Devicetree-compiler@vger.kernel.org, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	Julius Werner <jwerner@chromium.org>, =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+	linux-arm-kernel@lists.infradead.org, Simon Glass <sjg@chromium.org>, 
+	Peter Griffin <peter.griffin@linaro.org>, linux-kbuild@vger.kernel.org, 
+	Tudor Ambarus <tudor.ambarus@linaro.org>, Chen-Yu Tsai <wenst@chromium.org>, 
+	Will Deacon <will@kernel.org>, Nathan Chancellor <nathan@kernel.org>, Devicetree@vger.kernel.org, 
+	Catalin Marinas <catalin.marinas@arm.com>, Nicolas Schier <nsc@kernel.org>, linux-kernel@vger.kernel.org, 
+	Saravana Kannan <saravanak@kernel.org>, Brian Norris <briannorris@chromium.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+	cros-qcom-dts-watchers@chromium.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Alex,
+Hi,
 
-kernel test robot noticed the following build warnings:
+On Mon, Dec 14, 2026 at 3:13=E2=80=AFAM Konrad Dybcio
+<konrad.dybcio@oss.qualcomm.com> wrote:
+>
+> On 11/30/26 11:48 PM, Doug Anderson wrote:
+> > Konrad,
+> >
+> > On Fri, Nov 27, 2026 at 4:13=E2=80=AFAM Konrad Dybcio
+> > <konrad.dybcio@oss.qualcomm.com> wrote:
+> >>
+> >> On 11/13/26 10:09 PM, Douglas Anderson wrote:
+> >>> Add a FIT configuration file (`sc7180-trogdor.fitconfig`) listing the
+> >>> SC7180 Trogdor family board DTBs, allowing the LZ4-compressed Trogdor
+> >>> FIT image to be built with:
+> >>>
+> >>>   make \
+> >>>     FIT_CONFIG=3Dqcom/sc7180-trogdor.fitconfig \
+> >>>     FIT_COMPRESSION=3Dlz4 \
+> >>>     FIT_FACTOR_DTBS=3D1 \
+> >>>     image.fit
+> >>>
+> >>> Having an in-tree `.fitconfig` configuration file for Trogdor produce=
+s a
+> >>> FIT image matching what downstream ChromeOS build scripts
+> >>> programmatically generate, makes it easy to use `fdtfactor` on the
+> >>> Trogdor kernel image, serves as a template for future Chromebooks (wh=
+ich
+> >>> could encode board/SKU matching metadata in configuration match subno=
+des
+> >>> rather than combinatorial `compatible` strings), and helps community
+> >>> users building upstream kernels for `sc7180-trogdor` devices.
+> >>>
+> >>> Signed-off-by: Douglas Anderson <dianders@chromium.org>
+> >>> ---
+> >>
+> >> Acked-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+> >
+> > Thanks for the Ack! One thing I just realized is that I messed up and
+> > totally disregarded Michal's feedback from v1 [1], where he said:
+> >
+> >> I would consider in this case to put it to any folder. There are a lot=
+ of
+> >> dts/dtsi/dtso files in qcom folder. That having subfolder would be IMH=
+O better
+> >> structure.
+> >
+> > I don't have a strong opinion either way. Do you? If I put it in a
+> > sub-folder, do you have an opinion of what you'd like it called?
+>
+> I'm not quite sure what's the subfolder supposed to do here - just
+> hold the ITS file?
 
-[auto build test WARNING on 9506959bd8b31926e29de94eb4edadf4ff2b1653]
+I think so? Maybe Michal would want to clarify?
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Alex-Elder/dt-bindings-toshiba-introduce-toshiba-tc9564-clock-yaml/20261209-081834
-base:   9506959bd8b31926e29de94eb4edadf4ff2b1653
-patch link:    https://lore.kernel.org/r/20261209141839.1235590-4-elder%40riscstar.com
-patch subject: [PATCH v7 3/4] clk: toshiba: introduce a TC9564 clock driver
-config: s390-allmodconfig (https://download.01.org/0day-ci/archive/20261215/20261215030356.bIioZflN-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 1058f33daddaa906d7b2bc7de985b161428b1190)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215030356.bIioZflN-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261215030356.bIioZflN-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
->> drivers/clk/clk-tc9564.c:233:20: warning: cast to smaller integer type 'unsigned int' from 'void *' [-Wvoid-pointer-to-int-cast]
-     233 |         unsigned int id = (unsigned int)data;
-         |                           ^~~~~~~~~~~~~~~~~~
->> drivers/clk/clk-tc9564.c:255:58: warning: cast to 'void *' from smaller integer type 'int' [-Wint-to-void-pointer-cast]
-     255 |         ret = devm_add_action_or_reset(dev, reset_adev_id_free, (void *)id);
-         |                                                                 ^~~~~~~~~~
-   include/linux/device/devres.h:283:42: note: expanded from macro 'devm_add_action_or_reset'
-     283 |         __devm_add_action_or_reset(dev, action, data, #action)
-         |                                                 ^~~~
-   2 warnings generated.
-
-
-vim +233 drivers/clk/clk-tc9564.c
-
-   230	
-   231	static void reset_adev_id_free(void *data)
-   232	{
- > 233		unsigned int id = (unsigned int)data;
-   234	
-   235		ida_free(&reset_ids, id);
-   236	}
-   237	
-   238	/* Create the TC9564 reset auxiliary device; called by probe */
-   239	static int tc9564_reset_auxdev_create(struct device *dev, void __iomem *regs)
-   240	{
-   241		struct tc9564_aux_data *aux_data;
-   242		struct auxiliary_device *adev;
-   243		int ret;
-   244		int id;
-   245	
-   246		aux_data = devm_kzalloc_obj(dev, *aux_data);
-   247		if (!aux_data)
-   248			return -ENOMEM;
-   249		aux_data->regs = regs;
-   250	
-   251		id = ida_alloc(&reset_ids, GFP_KERNEL);
-   252		if (id < 0)
-   253			return dev_err_probe(dev, id, "failed to get reset id\n");
-   254	
- > 255		ret = devm_add_action_or_reset(dev, reset_adev_id_free, (void *)id);
-   256		if (ret)
-   257			return ret;
-   258	
-   259		adev = __devm_auxiliary_device_create(dev, TC9564_CLK_MODNAME,
-   260						      TC9564_RESET_DEV_NAME,
-   261						      aux_data, id);
-   262	
-   263		return adev ? 0 : -ENOMEM;
-   264	}
-   265	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+-Doug
