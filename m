@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797269596;
-	b=N2c+NQ8B1VIqXMBvIXMQWDoCTgMy8VqYC7VyrElNPBqzyjYLLZleqs84GQcVzZUjYbKZ
-	 gD2xAu3r1i5fAP+lJSyzi5cpQMBZ5J7LMUvhML+of+9r8CU26q99OxTuZYBgmh958X3YQ
-	 VtFQnqIhkLDHgkY1hiV2upbJ4DIv4pHzBCFXs33WcepE8WidfZDEHdl4KsfwHnSZn/sBr
-	 USLqAzslFBeoo7nKmBnKSWnE3LKk6mINfaY+ECTQnQ7wFFJ2vQALmN3E+A96YVdldtq4M
-	 tnZiAx2Oec3NSM6h44s0Pq5P0E9H8mGEy/Y2GUbKBTU56rby6mhQoTiBZas/gADNnlQ==
+	t=1797269604;
+	b=aNxMT6ooDLdqgLN1iHq8uSVwx9cuY4ZKZiY4VVK/vf3owqh3aGIUmRaVTQqmuVUgoWPH
+	 ZFZcF4z8m7f0ObHQfV0P4ld5PgSnT/TkrYL1FRjeXVSHTOy6hBmyrNuEcGwF83jiDdse9
+	 HlQ9CTb6olXLtDWuKh6dpvJkeirCdndaKVWXDc8HmdlcLv/NVTOt1UN7EITiF+menleMA
+	 cArxHKS9z6W/dPKyfFKx8EWmhzeR0tofTP3jZR0vFNn7fjkQPyXnLoF2oIJyIGNg195/z
+	 d2tI8brlR97AEO7Z4WJfsant9MYEC7Cc2pMLXYSSKQUIL/EUr6f3FYiw9mEupDmpbdg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269596;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269604;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dkH2drNSkM2rzm+5gXj+Ez2NV5aB7D/YYwj6kkVJXXI=;
-	b=aoWCut1j3HPn37lnJgFxtPMYXe8TrW7K2X1wzk+gt7E9WWcdBrjc1tX1fmpMDmKFNCnq
-	 B3d5DJp0Po3al0Vwqp4pydTE8rcDlYJN2Iz1H6mbtpNM9dDnvOG4P0yNxcZ4qF9JlDwrp
-	 B7HeQ/CtGqvKLWMRBOyFSNfL8+rEcK+IppmBWuYPK9EC04b58zrs9+gq8HDD2PxXsqDaf
-	 eYXX/QgW3Rf0JcTFFScQaRTjXqj3/25octHdvkC4YMM9Xv6TVsUBh5azh+S7TlqvCZ/fD
-	 qaL/iJOcDP2nPJx0mM7/q5xoND+JbX1UIXURa4YGvVSiqxsAW/JtiFuRO2Z/ooaBKiA==
+	bh=tubXU5n3mSf0MsXILRt59ICrfqjnAykn9Acd/vQ8I/Q=;
+	b=rzd3O+aL+EdEIoEmEk82OynKgGmh0PpKtGHllTU/l+Lm0jVB5YuMlS8WWZNUCFp0gLuD
+	 c+zifmPwawrK3aDxFpvSJ6+rSpBxKSNsogna/nSxfQDCIJXXKoX//6nBVg78cHhN7YGQS
+	 3dYrlP9rPMJly1PbuZRYxy5UtdUgsFDuhdNssoChSVdGmpUC8sUddKBpYVc3KE9CnWKQ6
+	 LcRt/gE+qe4xiM2SPf3LP+09XQpfoA4MtDGx2SVpOWRNpuh/bOvqYoCmvVjxa3FFSqMm+
+	 3AsuVanNub1G0NznWvNesT1qKPSqeca4sjcVOtWeKwUAMLrguVZw2S9NdfCF8gxeeIQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="d/R+VCX4";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PMGcc8o8;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5817E606A68D;
-	Mon, 14 Dec 2026 17:33:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 389E6606A68F
+	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 17:33:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d/R+VCX4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PMGcc8o8
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797269596;
-	b=1LpWMKSoum24C5Gsq8wq+K85GPHiC/bmWF3CF4E3Z6bm+YdYbkLx/DI+/mSVt66Arp+G
-	 l9k2JMz17d2bhLwnnSB6l3mit/J204kNLfB1wXBbKsVRmrMWoT9m1NW/JDLildH5e5pQJ
-	 Pb3EHYkfJipjf5c+zDbSeUH/hE0qkvPnogwvjQ1f4e+7Mjr8TeUgRA9At2b9gDi4lWW/9
-	 rMkHjPsZNjAvevN9VSTv3c+YXB3OAkYYl/qtq1BEr+WpIRJmLAEZUkI3Y5yhjEqp7de0E
-	 Hd8wMyDTaCMuT96XNSGxCZB5XffHtZ6CxUv4bAZ510qP22As71ziGr+R4ZDF9x5x62w==
+	t=1797269603;
+	b=ojFSV5qJZo8wcHL28Ja1cHClEMLurZLPXzmDrlZq9rglpWQ/mHT2pyH0uJF7mHKwyx6P
+	 lBO6XjnX4sS6PcZHiliuo1y+4vO1lFfRTdFu3Rxy6Gi8ukBjFMkBcYb6EaChFtHs4/Q+Y
+	 RcUiqSJ3JZmEm/wzmq05EczpKANdK3yHY9VywKSWHHEdlmSRJt8widQ+cZzL/g5plvZa5
+	 kAL6cPgnn8AmQcJkKIVubaJsN73ZQBMDnWuXVyeA5QdAesFNGROYwbGSz3ezR66s7OHoR
+	 h2AsTD5T9nfXJoiCra4OcekDKLKRrNbmBzOq+O2hahM8GOtcuiHiv3V0WjKYVLVS4XA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797269596;
+	c=relaxed/relaxed; t=1797269603;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dkH2drNSkM2rzm+5gXj+Ez2NV5aB7D/YYwj6kkVJXXI=;
-	b=gbHuWMNU/s3GXwFQ7O3y/cP2rMxh7CU9Qpa9rrsPd90dkYpb9+04Q5bDUc+FEa8VOE9w
-	 MWR1j7R8eMv/ryp+Lli0G3Kr85c51vONMKRUgm15/3tgIjhhZXqsAYCVnQQAiJxVEZ4sX
-	 2NvFJ9d6QRbq1V++6wDxTVOy/WatYfChskuIr5qFVKh5TlIdty3LavOmdVaQHxb5qixOs
-	 fMHVh3DsOe2Uz+zgJRttux1VU336mmWsxHqN4a+BGIRA0K/qNaRlB3Km17m+PXq7Uym55
-	 giSQa17fKrEDuRSbJW1PIamaDV1DcRfg3AuWIdO/PO5AGy9EhAdru26HU2ZobJhHxlA==
+	bh=tubXU5n3mSf0MsXILRt59ICrfqjnAykn9Acd/vQ8I/Q=;
+	b=0Xpqwi0+51QojJQdwpuBNInaVmMtZK78jMHAdx96yz/Mw/at2iA50VrTv3gF/UafOz5l
+	 SHuBzWrxytfbhkso+TN+iuTjoc4I9B99qZChjE2P0lQkUrOZZzY7UDxxz+F+6m6o6h6mx
+	 IEz7Ehs/4C5NuE9Z8UW5P3/W+hJRwZPWNiv2eh4vehyIKTNDl8y7474cJ7+3iOKw0PtS5
+	 bBs+U59d5eg8OrpVM8K0RJxqpcD7X8b6Rd/zT21G200ojrK8/drjPBA+tpgmysvPpnKej
+	 D7idN/Pmy92f+i9oPI1NYCYG8o3pxVX1fJXClUXlMvfyhlgwHbY8dxOA+1PjQSnX3vw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A16591F00936;
-	Mon, 14 Dec 2026 17:33:15 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3FE381F01564;
+	Mon, 14 Dec 2026 17:33:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797269596;
-	bh=dkH2drNSkM2rzm+5gXj+Ez2NV5aB7D/YYwj6kkVJXXI=;
+	s=k20260515; t=1797269603;
+	bh=tubXU5n3mSf0MsXILRt59ICrfqjnAykn9Acd/vQ8I/Q=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=d/R+VCX4dCxZyGjNvyppi/042z9y+zm+yeZT/tmgZEuDzF9VTjlavpLLnI4FTCuSU
-	 eKAwJTgAQKKtRUusscqKYhO296uxYip79qVaa6rwP4lRF//SFW98phHp1TWd12zBSz
-	 gPUHoJQ4JFCUjGdye5D52xb6wHsLrS9qfXPhjvdgeE//MY39B2zFoynvreM/GswXD8
-	 4a37V82uN0Q18XpASC7us6Zw0EwhDlX9IM0hoJ/PkFB7GB4GBOXXNu62DzeEVlWyNA
-	 ysjs74uOd/5AGnUGwvITtmGfln6CfThH7oXZpmlsra9qjfW0DvLRYzvEdCQEM8RMwq
-	 pA/WnANvcRLUQ==
+	b=PMGcc8o8SyQ948DexyhGy3LqpmaAmwTgTfk6HnJV2fKA64yvQPFj7Omxquf16H/zr
+	 T0+BfMXZZYUkbmDG0LApxHrsiH+sADkpfxoOTy4kuDrQCHJlNOF/RPaFN7zZGNk8rh
+	 LCWufi9sYxfQiLAwYf/SmMe+FQYtrjMp+EIoR49UxkdfVvntoPG877AlVseXgiAVBd
+	 BCUrt0MOGNnsFNd4pq2DKp5CqOle3QrhymiHlSBjNXOIjp/4081Ocuudm/LdbaKti6
+	 vVXpYNNgYcdhcldigc2KuQ5+ToW/RxyM4g+MasnR9gEg7Srwz7OQZFI6LOA617Mtj2
+	 GDEe0h00Nd/+A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0427153C8C;
-	Mon, 14 Dec 2026 17:33:15 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id C6D0F53C8C;
+	Mon, 14 Dec 2026 17:33:22 +0000 (UTC)
 From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
-Date: Mon, 14 Dec 2026 18:33:14 +0100
-Subject: [PATCH] arm64: dts: qcom: msm8937: add interconnect nodes and wire
- MDP5 bandwidth
+Date: Mon, 14 Dec 2026 18:33:22 +0100
+Subject: [PATCH] drm/msm/mdp5: add GAMMA_LUT support for MDP5 v1.14
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -84,23 +83,25 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-msm8937-interconnect-v1-1-dddef293b601@proton.me>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQ6CMBBFr0Jm7ZhSaqtexbhoyyg1YSAdJCaEu
- 9vq8r38/zYQyokErs0GmdYkaeIC7aGBOHh+Eqa+MGilbatbg6OM50vnMPFCOU7MFBdUJxOMdbb
- vrIJynTM90ueXvd3/LO/wKtPaqovghTBkz3GoanVHgzk6rB72/Qtn2OvDmAAAAA==
-X-Change-ID: 20261214-msm8937-interconnect-054b4676d360
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- Devon Openheim <devopenm@proton.me>
+Message-Id: <20261214-mdp5-gamma-lut-v1-1-0ab6a13b0a39@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQ6CMBBFr0Jm7RhbCyRexbiYtgPU2Eo6QEwId
+ 7fV5Xv5/+0gnAML3JodMm9BwjsVUKcG3ERpZAy+MOiL7pRWBqOfWxwpRsLXuqAiba/O+Ja7Acp
+ pzjyEzy94f/xZVvtkt9RKXVgSRpspuamqrT8bzK7H6uE4vqNA06KSAAAA
+X-Change-ID: 20261214-mdp5-gamma-lut-1a2b3c4d5e6f
+To: Rob Clark <robin.clark@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ freedreno@lists.freedesktop.org, Devon Openheim <devopenm@proton.me>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797269594; l=2326;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797269602; l=6889;
  i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
- bh=/R5apBnvvK5JIL/c9rB9nDb2P7FI2T+ENSrxVuoB4pM=;
- b=9+RKcDI063y5mOc8sRkUzvFo505i6WcMnJr5WL7qecK8ljkogWRy2PtHZM6MH8WESg+IfeFCt
- JO5iNMpAB5MD/3gSwpwHeyS7gSFvUs2C4AXbajt1svHDyoTqzvhKYYe
+ bh=llvQn2M0mEgcHlqbfhtJ/jfyp57vJCY1whYw2R57/Jk=;
+ b=s+0KR7RR1as1oxB/QezYCzviKps5nyu8OpUfw0mJeyDYZOLRWYRzAIiWHwXLi1Bd5M7R4mxqY
+ 4nJJoGbHycvBCpsAFBxYsz7E6EXfrvq2vQPXjILIlfkZv/Wa/E8+vpf
 X-Developer-Key: i=devopenm@proton.me; a=ed25519;
  pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
 X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
@@ -111,78 +112,204 @@ Content-Transfer-Encoding: 7bit
 
 From: Devon Openheim <devopenm@proton.me>
 
-Add the MSM8937 BIMC, PCNOC, and SNOC (including snoc_mm) interconnect
-provider nodes and wire the MDP5 display controller mdp0-mem
-interconnect path so display bandwidth voting can scale BIMC/SNOC.
+Enable DRM GAMMA_LUT color management on MDP5 CRTCs backed by a DSPP
+on MDSS PP v3 hardware (MDP5 v1.7 and v1.11+, including MSM8937 MDP5
+v1.14) using the 1024-entry 10-bit DSPP PGC LUT at dspp.base + 0x17c0
+(0x557c0 for DSPP0). Pre-v1.7 mdp5.xml GC_BASE (0x2b0) does not apply
+to v1.7/v1.11+ DSPP hardware.
+
+Program the 512 packed 32-bit entries per channel using the Qualcomm
+DSPP PGC channel mapping (C0=Green, C1=Blue, C2=Red), trigger LUT swap
+and PGC enable, and flush DSPP via CTL_FLUSH. Set legacy gamma_size to
+1024 alongside drm_crtc_enable_color_mgmt (drm_crtc_legacy_gamma_set
+automatically dispatches through GAMMA_LUT when .gamma_set is NULL) so
+compositors reading either the legacy or atomic gamma API see the LUT.
+Re-apply gamma_lut and DSPP flush on modeset and DPMS wake when
+color_mgmt_changed is false so the LUT survives MDSS power collapse.
 
 Signed-off-by: Devon Openheim <devopenm@proton.me>
 ---
- arch/arm64/boot/dts/qcom/msm8937.dtsi | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+ drivers/gpu/drm/msm/disp/mdp5/mdp5_crtc.c | 122 ++++++++++++++++++++++++++++++
+ 1 file changed, 122 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/msm8937.dtsi b/arch/arm64/boot/dts/qcom/msm8937.dtsi
-index 7de6447de..7d8339d4a 100644
---- a/arch/arm64/boot/dts/qcom/msm8937.dtsi
-+++ b/arch/arm64/boot/dts/qcom/msm8937.dtsi
-@@ -6,6 +6,7 @@
- #include <dt-bindings/clock/qcom,dsi-phy-28nm.h>
- #include <dt-bindings/clock/qcom,gcc-msm8917.h>
- #include <dt-bindings/clock/qcom,rpmcc.h>
-+#include <dt-bindings/interconnect/qcom,msm8937.h>
- #include <dt-bindings/interrupt-controller/arm-gic.h>
- #include <dt-bindings/power/qcom-rpmpd.h>
- #include <dt-bindings/thermal/thermal.h>
-@@ -659,6 +660,12 @@ rng@e3000 {
- 			clock-names = "core";
- 		};
+diff --git a/drivers/gpu/drm/msm/disp/mdp5/mdp5_crtc.c b/drivers/gpu/drm/msm/disp/mdp5/mdp5_crtc.c
+index 1e1fff373..f9258e116 100644
+--- a/drivers/gpu/drm/msm/disp/mdp5/mdp5_crtc.c
++++ b/drivers/gpu/drm/msm/disp/mdp5/mdp5_crtc.c
+@@ -9,6 +9,7 @@
  
-+		bimc: interconnect@400000 {
-+			compatible = "qcom,msm8937-bimc";
-+			reg = <0x00400000 0x62000>;
-+			#interconnect-cells = <1>;
-+		};
-+
- 		tsens: thermal-sensor@4a9000 {
- 			compatible = "qcom,msm8937-tsens", "qcom,tsens-v1";
- 			reg = <0x004a9000 0x1000>,
-@@ -700,6 +707,23 @@ restart@4ab000 {
- 			reg = <0x004ab000 0x4>;
- 		};
+ #include <drm/drm_atomic.h>
+ #include <drm/drm_blend.h>
++#include <drm/drm_color_mgmt.h>
+ #include <drm/drm_mode.h>
+ #include <drm/drm_crtc.h>
+ #include <drm/drm_flip_work.h>
+@@ -23,6 +24,19 @@
+ #define CURSOR_WIDTH	64
+ #define CURSOR_HEIGHT	64
  
-+		pcnoc: interconnect@500000 {
-+			compatible = "qcom,msm8937-pcnoc";
-+			reg = <0x00500000 0x14000>;
-+			#interconnect-cells = <1>;
-+		};
++#define MDP5_DSPP_V1_7_GC_OFF		0x17c0
++#define MDP5_DSPP_PGC_ENTRIES		1024
++#define MDP5_DSPP_PGC_TBL_LEN		(MDP5_DSPP_PGC_ENTRIES / 2)
++#define MDP5_DSPP_PGC_EN		BIT(0)
++#define MDP5_DSPP_PGC_C0_DATA_OFF	0x04
++#define MDP5_DSPP_PGC_C0_INDEX_OFF	0x08
++#define MDP5_DSPP_PGC_C1_DATA_OFF	0x0c
++#define MDP5_DSPP_PGC_C1_INDEX_OFF	0x10
++#define MDP5_DSPP_PGC_C2_DATA_OFF	0x14
++#define MDP5_DSPP_PGC_C2_INDEX_OFF	0x18
++#define MDP5_DSPP_PGC_SWAP_OFF		0x1c
++#define MDP5_DSPP_PGC_SWAP_EN		BIT(0)
 +
-+		snoc: interconnect@580000 {
-+			compatible = "qcom,msm8937-snoc";
-+			reg = <0x00580000 0x17000>;
-+			#interconnect-cells = <1>;
-+
-+			snoc_mm: interconnect-snoc {
-+				compatible = "qcom,msm8937-snoc-mm";
-+				#interconnect-cells = <1>;
-+			};
-+		};
-+
- 		tlmm: pinctrl@1000000 {
- 			compatible = "qcom,msm8917-pinctrl";
- 			reg = <0x01000000 0x300000>;
-@@ -1074,6 +1098,9 @@ mdp: display-controller@1a01000 {
+ struct mdp5_crtc {
+ 	struct drm_crtc base;
+ 	int id;
+@@ -102,6 +116,33 @@ static u32 crtc_flush(struct drm_crtc *crtc, u32 flush_mask)
+ 	return mdp5_ctl_commit(ctl, pipeline, flush_mask, start);
+ }
  
- 				iommus = <&apps_iommu 0x15>;
- 
-+				interconnects = <&snoc_mm MAS_MDP &bimc SLV_EBI>;
-+				interconnect-names = "mdp0-mem";
++static bool mdp5_dspp_has_pgc_v1_7(int rev)
++{
++	/*
++	 * MDSS PP v3 (PGC at dspp.base + 0x17c0) was introduced in MDP5 v1.7
++	 * (msm8996) and used on v1.11+ (msm8976/8952/8937/8917/8953).
++	 * Revisions v1.8 (msm8939) and v1.9 (msm8994) still use pre-v1.7 layout.
++	 */
++	return rev == 7 || rev >= 11;
++}
 +
- 				ports {
- 					#address-cells = <1>;
- 					#size-cells = <0>;
++static bool mdp5_crtc_needs_gamma_update(const struct drm_crtc_state *cstate)
++{
++	return cstate->color_mgmt_changed ||
++	       drm_atomic_crtc_needs_modeset(cstate);
++}
++
++static u32 mdp_ctl_flush_mask_dspp(int dspp)
++{
++	switch (dspp) {
++	case 0: return MDP5_CTL_FLUSH_DSPP0;
++	case 1: return MDP5_CTL_FLUSH_DSPP1;
++	case 2: return MDP5_CTL_FLUSH_DSPP2;
++	case 3: return MDP5_CTL_FLUSH_DSPP3;
++	default: return 0;
++	}
++}
++
+ /*
+  * flush updates, to make sure hw is updated to new scanout fb,
+  * so that we can safely queue unref to current fb (ie. next
+@@ -131,6 +172,10 @@ static u32 crtc_flush_all(struct drm_crtc *crtc)
+ 	if (r_mixer)
+ 		flush_mask |= mdp_ctl_flush_mask_lm(r_mixer->lm);
+ 
++	if (mdp5_crtc_needs_gamma_update(crtc->state) && mixer->dspp >= 0 &&
++	    mdp5_dspp_has_pgc_v1_7(mdp5_cfg_get_hw_rev(get_kms(crtc)->cfg)))
++		flush_mask |= mdp_ctl_flush_mask_dspp(mixer->dspp);
++
+ 	return crtc_flush(crtc, flush_mask);
+ }
+ 
+@@ -792,6 +837,67 @@ static void mdp5_crtc_atomic_begin(struct drm_crtc *crtc,
+ 	DBG("%s: begin", crtc->name);
+ }
+ 
++static void mdp5_crtc_setup_gamma(struct drm_crtc *crtc)
++{
++	struct mdp5_crtc_state *mdp5_cstate = to_mdp5_crtc_state(crtc->state);
++	struct mdp5_hw_mixer *mixer = mdp5_cstate->pipeline.mixer;
++	struct mdp5_kms *mdp5_kms = get_kms(crtc);
++	const struct mdp5_cfg_hw *hw_cfg = mdp5_cfg_get_hw_config(mdp5_kms->cfg);
++	struct drm_color_lut *lut;
++	u32 gc_base;
++	int i;
++
++	if (!crtc->state->active || !mdp5_crtc_needs_gamma_update(crtc->state))
++		return;
++
++	if (!mixer || mixer->dspp < 0 || mixer->dspp >= hw_cfg->dspp.count)
++		return;
++
++	if (!mdp5_dspp_has_pgc_v1_7(mdp5_cfg_get_hw_rev(mdp5_kms->cfg)))
++		return;
++
++	gc_base = hw_cfg->dspp.base[mixer->dspp] + MDP5_DSPP_V1_7_GC_OFF;
++
++	if (!crtc->state->gamma_lut) {
++		mdp5_write(mdp5_kms, gc_base, 0);
++		return;
++	}
++
++	if (crtc->state->gamma_lut->length <
++	    MDP5_DSPP_PGC_ENTRIES * sizeof(*lut))
++		return;
++
++	lut = (struct drm_color_lut *)crtc->state->gamma_lut->data;
++
++	/* Qualcomm DSPP PGC maps C0=Green, C1=Blue, C2=Red */
++	mdp5_write(mdp5_kms, gc_base + MDP5_DSPP_PGC_C0_INDEX_OFF, 0);
++	mdp5_write(mdp5_kms, gc_base + MDP5_DSPP_PGC_C1_INDEX_OFF, 0);
++	mdp5_write(mdp5_kms, gc_base + MDP5_DSPP_PGC_C2_INDEX_OFF, 0);
++
++	for (i = 0; i < MDP5_DSPP_PGC_TBL_LEN; i++) {
++		u32 even, odd;
++
++		even = (lut[i * 2].green >> 6) & 0x3ff;
++		odd = (lut[i * 2 + 1].green >> 6) & 0x3ff;
++		mdp5_write(mdp5_kms, gc_base + MDP5_DSPP_PGC_C0_DATA_OFF,
++			   even | (odd << 16));
++
++		even = (lut[i * 2].blue >> 6) & 0x3ff;
++		odd = (lut[i * 2 + 1].blue >> 6) & 0x3ff;
++		mdp5_write(mdp5_kms, gc_base + MDP5_DSPP_PGC_C1_DATA_OFF,
++			   even | (odd << 16));
++
++		even = (lut[i * 2].red >> 6) & 0x3ff;
++		odd = (lut[i * 2 + 1].red >> 6) & 0x3ff;
++		mdp5_write(mdp5_kms, gc_base + MDP5_DSPP_PGC_C2_DATA_OFF,
++			   even | (odd << 16));
++	}
++
++	mdp5_write(mdp5_kms, gc_base + MDP5_DSPP_PGC_SWAP_OFF,
++		   MDP5_DSPP_PGC_SWAP_EN);
++	mdp5_write(mdp5_kms, gc_base, MDP5_DSPP_PGC_EN);
++}
++
+ static void mdp5_crtc_atomic_flush(struct drm_crtc *crtc,
+ 				   struct drm_atomic_commit *state)
+ {
+@@ -819,6 +925,7 @@ static void mdp5_crtc_atomic_flush(struct drm_crtc *crtc,
+ 		return;
+ 
+ 	blend_setup(crtc);
++	mdp5_crtc_setup_gamma(crtc);
+ 
+ 	/* PP_DONE irq is only used by command mode for now.
+ 	 * It is better to request pending before FLUSH and START trigger
+@@ -1355,5 +1462,20 @@ struct drm_crtc *mdp5_crtc_init(struct drm_device *dev,
+ 
+ 	drm_crtc_helper_add(crtc, &mdp5_crtc_helper_funcs);
+ 
++	{
++		struct mdp5_kms *mdp5_kms = get_kms(crtc);
++		const struct mdp5_cfg_hw *hw_cfg =
++			mdp5_cfg_get_hw_config(mdp5_kms->cfg);
++
++		if (mdp5_dspp_has_pgc_v1_7(mdp5_cfg_get_hw_rev(mdp5_kms->cfg)) &&
++		    hw_cfg->dspp.count > 0 &&
++		    id < hw_cfg->lm.count &&
++		    hw_cfg->lm.instances[id].dspp >= 0) {
++			drm_mode_crtc_set_gamma_size(crtc, MDP5_DSPP_PGC_ENTRIES);
++			drm_crtc_enable_color_mgmt(crtc, 0, false,
++						   MDP5_DSPP_PGC_ENTRIES);
++		}
++	}
++
+ 	return crtc;
+ }
 
 ---
 base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
-change-id: 20261214-msm8937-interconnect-054b4676d360
+change-id: 20261214-mdp5-gamma-lut-1a2b3c4d5e6f
 
 Best regards,
 --  
