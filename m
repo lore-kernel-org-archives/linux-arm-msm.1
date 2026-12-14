@@ -1,67 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797287176;
-	b=bdanBQwAokdjNDY36b0wAYztX41Y/jAuadv/ne0JWlBylVeyZ5SqmuH9hkzU/gPdWvFM
-	 t96BTfHnPNXAHa9beOFOEhIine7yNz1LvNenmoCchkLRCIdVzfimdqkaGmCgD9ZpXHEak
-	 EXZJuXZ1eOffheTHnfFnLOcyXV7cC5aphtHnHdAN97lLJKAS6syDO23MSlF8aVoCywRBx
-	 E7BEh8g7UWUHyAfUODUVsv1aMSpmupV70ycRu/z4/AS9Sq7W+E/g8948dbXtqcKsdjl/9
-	 EO2Gw++Z2T1zICGiNMC1dWNAa9EDe/cD8faaRHvPE8B4O8uYb1QTUPaJ4rLgWPUsOaQ==
+	t=1797287177;
+	b=jmcj5J//tmitCkLr13kRWiWX4mkHdhVpWVOozPDWE3rVyKZ0gdPGzOel+djxoBo6IxjA
+	 8AVSIlF/Tb8+f7X4TEYtuZCMFkvK/2qWC0y3LAfALP0XWRjjXWRJ7y3z68Fg3nlB/EQWh
+	 UnlvUJEWSkJEP6HrtF7Xej/hrTnPM1WH4+z24ijrt4ar22ZsrfJOFmLkkDjfeKC5+N1IZ
+	 5Ld4Bqm0p0GfuV6ZKsT+3GKyJlggkfI+CdMEbFx4I8xSYH4IOSaJOXE5aoPnHfJ+bOowH
+	 ZA5V8ixaCqviCX6B9S/qQ90h4d137EWnl+O9Y8ozjQBQSZ9GtAMxJAxLncHZAf13vAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797287176;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797287177;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding:
-	 X-Proofpoint-Reinject:X-QCInternal:X-QCInternal:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Reinject:X-QCInternal:X-QCInternal:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=FgNiIuxs6al1CSWupOYQ2VrbxopmKU1yz/e98mJPOdk=;
-	b=cAlxLncsx9+sdMakcolCTTPcczsIYVaDRiPvqFd/Hm5fyqHRpTzMcU51wS41nbuCo8Bl
-	 qgbH3X55Z2w1EGVv8LjxeF/A0gPzOC3OuAUA+WDrkmeYTYOQ2GYRSkSxsV+Zh6p0KaYbr
-	 DNBIs6aS0VdOUOw7CLKbQKoGUMQpa+Ft4OMwnpOLoEBMKtN+8RCS+bpVe/AFiHlYKy0io
-	 /D6LcyoC5m+CCcfATeCQ61+LynlVwPedIJqfbjR0C7oFe1r3WPSB2Ub2/BL3/TGSyYzKx
-	 NiqzZXLvqW5ccDuLEhgWutLb8/e927WRLKIZegQRtmbvAOcdwkAV2Yq3h2TydXVJ1wA==
+	bh=Dyb2jFRztU40RaG1nXUaBC/go8gYa8q/6jzX3KhGHB4=;
+	b=MRJj0q2X4x1Pq4/bDyZf3K+ThXd5SROar5QpGwzck+WuHe990/49QdEyeY5WXL1jFvgR
+	 vLPeMRyg7rzWhNoR4gaqdgH/Ajydw2M86iLL5ggAamsxOCQmEnqXzL2OPjY6S/JIHeZ4x
+	 IcjOgwttqZz2kj4zR7ikrI8Yrk7EcpUy0b3xkEOqmka5pPwsAx4nqZdSu6Ry6x4QXFt3M
+	 1OW9dxhNXvwJS/jN8ob6pXKiHSQHcnF3V1eUY8QidiwFPbE/xG6pLP3HLlwB+FSETIPop
+	 yxoQHCChReNVuBMCs/3x9V0XFfww/pq6P9QsF/SW6eaSVbhMMzZgUUFqVPTZcQwooVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LZy3Ltut;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="c7/I1Gdb";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46C73606A31D;
-	Mon, 14 Dec 2026 22:26:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46C73606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 345F0606A33D;
+	Mon, 14 Dec 2026 22:26:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 345F0606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LZy3Ltut
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEK9FHD2792881;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=c7/I1Gdb
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEK9LnU2003773;
 	Mon, 14 Dec 2026 22:26:13 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=FgNiIuxs6al
-	1CSWupOYQ2VrbxopmKU1yz/e98mJPOdk=; b=LZy3Ltutgf61THXgWO4UCSeW8aq
-	STNjrHJ+GLs2rpBjkCn+gSfCxoqeTmDW4JwuUXe3xeD8B28BqH92PeUWF8lwYiI/
-	/G529+rd59SPfoOuzVCW+L/HpLEFXg44XMXXU1vkO85kVhNi/+4DQG3YrLOswJMw
-	HW1LOqKxx2XDQGP0MXgzWxi3SHdIrL2dHjbIQ57u6nzUMXNFKSA5gm/M7IKxji75
-	u/WBLSjcSoRQ7bx151lxEs7rTPrwIhTjPkj+ZA7znIRBK8IkarR/rWBlsJN188ya
-	0GsqEzSKtVQ62apVHJ+n8U1lcfRnN4iCvbY7G33NN+lTSPBiDvSP7/QJXIg==
+	:mime-version:references:subject:to; s=qcppdkim1; bh=Dyb2jFRztU4
+	0RaG1nXUaBC/go8gYa8q/6jzX3KhGHB4=; b=c7/I1Gdbz8/oFd2eLle73mFj0r/
+	Q8Tdfc7zytD6PWpj4D3pSTcDp+efHVElEjl+iXr8RZxe3ZbsCe7BEXC+AppMDQvF
+	ThJx7Mwwm5lJOchxGUhddGDct0ttwcavQZ9UaOW1DR+S3QdJ9chO+1msy22r2Tkb
+	RH0VTQOSo1stkJBxMq6ujQfrFWrtICyZedO9KTREPIABaBsmKeHCKHXCi+wt6lLC
+	K3nZ+8AmHnHQNTOOj2UvFkH/YohVr7mXKeY/UFbgQCSLZPnqU14sqvS46Ok7GCh8
+	e8wC8kECri5h6e9pk/fbB5FV9JM7Ii8/BibUDlxRgxL/LpuZaJ9jACGeOsQ==
 Received: from apblrppmta02.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jje98aw3t-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjcxpk84k-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 22:26:13 +0000 (GMT)
+	Mon, 14 Dec 2026 22:26:12 +0000 (GMT)
 Received: from pps.filterd (apblrppmta02.qualcomm.com [127.0.0.1])
-	by APBLRPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEMQA6D2096537;
-	Mon, 14 Dec 2026 22:26:10 GMT
+	by APBLRPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEMQ9M72096525;
+	Mon, 14 Dec 2026 22:26:09 GMT
 Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-pkumpatl-hyd.qualcomm.com [10.147.245.204])
-	by APBLRPPMTA02.qualcomm.com (PPS) with ESMTPS id 6BEMQ97k2096507
+	by APBLRPPMTA02.qualcomm.com (PPS) with ESMTPS id 6BEMQ9vS2096504
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
 	Mon, 14 Dec 2026 22:26:09 +0000 (GMT)
 Received: by hu-devc-hyd-u22-c.qualcomm.com (Postfix, from userid 3914174)
-	id 8E75565D; Tue, 15 Dec 2026 03:56:09 +0530 (+0530)
+	id 728EF659; Tue, 15 Dec 2026 03:56:09 +0530 (+0530)
 From: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>,
         Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
@@ -69,10 +69,12 @@ To: Bjorn Andersson <andersson@kernel.org>,
         Conor Dooley <conor+dt@kernel.org>
 Cc: Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org,
         devicetree@vger.kernel.org,
-        Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
-Subject: [PATCH v2 4/4] arm64: dts: qcom: maili-mtp: enable audio playback and capture
-Date: Tue, 15 Dec 2026 03:56:01 +0530
-Message-Id: <20261214222601.1920473-5-prasad.kumpatla@oss.qualcomm.com>
+        Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Tyler Baker <tyler.baker@oss.qualcomm.com>
+Subject: [PATCH v2 1/4] arm64: dts: qcom: hawi: add LPASS audio subsystem nodes
+Date: Tue, 15 Dec 2026 03:55:58 +0530
+Message-Id: <20261214222601.1920473-2-prasad.kumpatla@oss.qualcomm.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261214222601.1920473-1-prasad.kumpatla@oss.qualcomm.com>
 References: <20261214222601.1920473-1-prasad.kumpatla@oss.qualcomm.com>
@@ -89,321 +91,377 @@ Content-Transfer-Encoding: 8bit
 X-Proofpoint-Reinject: loops=2 maxloops=12
 X-QCInternal: smtphost
 X-QCInternal: smtphost
-X-Authority-Analysis: v=2.4 cv=b9gncdGx c=1 sm=1 tr=0 ts=6b206d05 cx=c_pps
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA4OSBTYWx0ZWRfX0SSKRcL9JYAR
+ ifroIGasgkXJtlDkuCs6vColUBFOUmdevmU7w0gNQAwW8Yh2fVAmjVyMr7/CzFg2s+1IZJRSlNe
+ 23APWYfxNHfaWv3O1o3yz31g9EERS1K4vQ+Hd/nAmigUKVcFQKy9vOMqwJYsxzT4iA+8Ikf0yvi
+ Tw9qqyzNmPJLJAknMVVyPAgd0dJa+s+9a1xYyHheeT8ZQX3Tcyyst5UDvzLBtIBiKdOx81tU5bn
+ N1bos4592kCU7WeK2xL61XzbfEK8s+Re/8qdpcJEtn+v1hy6/pPL5j288YIb+j0IKOLqWLS3Agq
+ Ff9sG56oAMHdG+TU9EqMQdx0lQ7AsfHq9QXxGrbPX1i5zTNJdaPsFmc2Csr8zXpctO0YUBk+j7f
+ 7LaAamraXxxukBOCqNiqCrNopzKXJ0p/0isU/+Ha+WphY8A22DEt2lhQZXXIwN8TG6bLCBwWGWw
+ 6N9Jb1b34swvF1ashlg==
+X-Authority-Analysis: v=2.4 cv=Iv2L47/g c=1 sm=1 tr=0 ts=6b206d04 cx=c_pps
  a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8 a=UYOu4SKb2H_GWy770KQA:9
-X-Proofpoint-GUID: diLtupkMFfi4CuJyckBabdQ8C34sroob
-X-Proofpoint-ORIG-GUID: diLtupkMFfi4CuJyckBabdQ8C34sroob
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA4OSBTYWx0ZWRfX8lUqM1dWnt+i
- 3lPQUPpCjLkEDK+OunYnobsh/nblwOUuNm0yeUjfdTIiZE/1sCZnSmI6R41MD8pnld4f687mghJ
- Y5z/RtSXxpTec/0/urpbFtZxulib2XtQZr+FPLvKiYGntbblajB5KOHRIHQ2qy2qCGxiT5O01+E
- tPirhziB72Ls72YiqRfk1lsMQUIfYM3qPBgKibgbr4A2TNCtIqxRh7N9vFCO/VQHINo6tJLDTK6
- ELnjRGzlqC9NrOFjdxSHa5qAL17i1mv9I1//IGfI1+YkKMct8Y4hXE4O+XUZeVBrz+IGzexqfBR
- YMywuXBRoyWzONI1yR8wkXTUphTTF9LT4Wrm7I5opih+KrMiPp5de2iEtk86qhb9CAmcBXwvSIE
- dHPZIsYOv/ORdtbYdJf40EZ1SgiLf/sWVEOMf9HJlaj07kb9OhrPLHFF8oSZPyj0z4ZeZSVALwW
- VMiMHMJiuUCRzThy9bw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA4OSBTYWx0ZWRfX9U/OJfJY1B9A
- r8XL+fEahUGTBER6lYjHn7+tG4wjYtWdoUYTkDjkQwOpY6Mags7VS7dTutLz1QGHAy9ARCMkJvf
- JqHQjN3YD6HyemmeHsXmsrIjmalWP8w=
+ a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8 a=dSOzv7KB5QVHTYzXY8gA:9
+X-Proofpoint-ORIG-GUID: LuFdU_9MPQ7HqJBbf0Lt0wcXTLX6jJWK
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA4OSBTYWx0ZWRfXxgJQ22fKRlSx
+ MKRB+r0NAaceduvhTL1Bha7DcgZvJmO/yYBIKnOohUDwCkdRBtz8ht77y6E/yXin1Fdn8pXrEZ4
+ gcGcZ8eciKg//SW3oS4aEuboKkz305s=
+X-Proofpoint-GUID: LuFdU_9MPQ7HqJBbf0Lt0wcXTLX6jJWK
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-14_05,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 adultscore=0 bulkscore=0 spamscore=0 clxscore=1015
- lowpriorityscore=0 malwarescore=0 priorityscore=1501 impostorscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612140089
+ clxscore=1015 lowpriorityscore=0 priorityscore=1501 bulkscore=0 phishscore=0
+ suspectscore=0 impostorscore=0 adultscore=0 spamscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140089
 
-Wire up the audio use cases on the Maili MTP board on top of the LPASS
-nodes added to the SoC dtsi, mirroring the Maili QRD board.
+Add the Low Power Audio SubSystem (LPASS) device tree infrastructure
+for Hawi to describe the ADSP-based audio pipeline.
 
-Add the sound card with the TDM playback, WCD playback/capture and VA
-DMIC capture DAI links and the associated audio routing. Describe the
-WCD9395 codec, enable the RX and TX SoundWire controllers with their
-WCD RX/TX satellite ports, and add the WSA8855 speaker amplifier on
-i2c3. Configure the VA macro DMIC supply and the required TLMM pin
-states (WCD reset, WSA IRQ, WSA shutdown).
-
-The MTP and QRD boards share the same SoC and PMIC rails, so the same
-regulators (vreg_l2d_1p8, vreg_l4g_1p2, vreg_l15b_1p8, vreg_bob1,
-vreg_l1g_1p2, vreg_l10b_1p8) and the pmh0110_f_e0_gpios speaker
-shutdown GPIO from the shared pmh0110-kaanapali.dtsi apply unchanged.
+Add the GPR (Generic Packet Router) node with q6apm and q6prm audio
+services, LPASS RX, TX and VA macro codecs, SoundWire controllers,
+VA CSR clock provider, and LPI TLMM pinctrl node required by the audio
+subsystem.
 
 Signed-off-by: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Tested-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/qcom/maili-mtp.dts | 205 +++++++++++++++++++++++++
- 1 file changed, 205 insertions(+)
+ arch/arm64/boot/dts/qcom/hawi.dtsi | 312 +++++++++++++++++++++++++++++
+ 1 file changed, 312 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/maili-mtp.dts b/arch/arm64/boot/dts/qcom/maili-mtp.dts
-index a5d6f4107290..7c5bee318d5c 100644
---- a/arch/arm64/boot/dts/qcom/maili-mtp.dts
-+++ b/arch/arm64/boot/dts/qcom/maili-mtp.dts
-@@ -7,9 +7,11 @@
+diff --git a/arch/arm64/boot/dts/qcom/hawi.dtsi b/arch/arm64/boot/dts/qcom/hawi.dtsi
+index 77d704fa6cf7..d70d8dc0c8a0 100644
+--- a/arch/arm64/boot/dts/qcom/hawi.dtsi
++++ b/arch/arm64/boot/dts/qcom/hawi.dtsi
+@@ -23,6 +23,8 @@
+ #include <dt-bindings/soc/qcom,rpmh-rsc.h>
  
- #include <dt-bindings/gpio/gpio.h>
- #include <dt-bindings/input/linux-event-codes.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
- #include <dt-bindings/leds/common.h>
- #include <dt-bindings/pinctrl/qcom,pmic-gpio.h>
- #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
+ #include "hawi-ipcc.h"
++#include <dt-bindings/soc/qcom,gpr.h>
 +#include <dt-bindings/sound/qcom,q6dsp-lpass-ports.h>
- #include "maili.dtsi"
- #include "pm8010-kaanapali.dtsi"	/* SPMI1: SID-C/D */
- #include "pmd8028-kaanapali.dtsi"	/* SPMI1: SID-4 */
-@@ -30,6 +32,34 @@ aliases {
- 		serial0 = &uart7;
- 	};
  
-+	wcd939x: audio-codec {
-+		compatible = "qcom,wcd9395-codec", "qcom,wcd9390-codec";
+ / {
+ 	interrupt-parent = <&intc>;
+@@ -3850,6 +3852,316 @@ compute-cb@8 {
+ 						dma-coherent;
+ 					};
+ 				};
 +
-+		pinctrl-0 = <&wcd_default>;
-+		pinctrl-names = "default";
++				gpr {
++					compatible = "qcom,gpr";
++					qcom,glink-channels = "adsp_apps";
++					qcom,domain = <GPR_DOMAIN_ID_ADSP>;
++					qcom,intents = <512 20>;
++					#address-cells = <1>;
++					#size-cells = <0>;
 +
-+		qcom,mbhc-buttons-vthreshold-microvolt = <75000 150000 237000 500000
-+							 500000 500000 500000 500000>;
-+		qcom,mbhc-headphone-vthreshold-microvolt = <50000>;
-+		qcom,mbhc-headset-vthreshold-microvolt = <1700000>;
-+		qcom,micbias1-microvolt = <1800000>;
-+		qcom,micbias2-microvolt = <1800000>;
-+		qcom,micbias3-microvolt = <1800000>;
-+		qcom,micbias4-microvolt = <1800000>;
-+		qcom,rx-device = <&wcd_rx>;
-+		qcom,tx-device = <&wcd_tx>;
++					q6apm: service@1 {
++						compatible = "qcom,q6apm";
++						reg = <GPR_APM_MODULE_IID>;
++						#sound-dai-cells = <0>;
++						qcom,protection-domain = "avs/audio",
++									 "msm/adsp/audio_pd";
 +
-+		reset-gpios = <&tlmm 161 GPIO_ACTIVE_LOW>;
++						q6apmbedai: bedais {
++							compatible = "qcom,q6apm-lpass-dais";
++							#address-cells = <1>;
++							#size-cells = <0>;
++							#sound-dai-cells = <1>;
++						};
 +
-+		vdd-buck-supply = <&vreg_l15b_1p8>;
-+		vdd-io-supply = <&vreg_l15b_1p8>;
-+		vdd-mic-bias-supply = <&vreg_bob1>;
-+		vdd-px-supply = <&vreg_l3f_1p2>;
-+		vdd-rxtx-supply = <&vreg_l15b_1p8>;
++						q6apmdai: dais {
++							compatible = "qcom,q6apm-dais";
++							iommus = <&apps_smmu 0x0c01 0x80>,
++								 <&apps_smmu 0x0c41 0x20>;
++						};
++					};
 +
-+		#sound-dai-cells = <1>;
-+	};
++					q6prm: service@2 {
++						compatible = "qcom,q6prm";
++						reg = <GPR_PRM_MODULE_IID>;
++						qcom,protection-domain = "avs/audio",
++									 "msm/adsp/audio_pd";
 +
- 	chosen {
- 		stdout-path = "serial0:115200n8";
- 	};
-@@ -126,6 +156,94 @@ pmic_glink_dp_out: endpoint {
++						q6prmcc: clock-controller {
++							compatible = "qcom,q6prm-lpass-clocks";
++							#clock-cells = <2>;
++						};
++					};
++				};
++			};
++		};
++
++		lpass_rxmacro: codec@72c0000 {
++			compatible = "qcom,hawi-lpass-rx-macro";
++			reg = <0x0 0x072c0000 0x0 0x1000>;
++			clocks = <&q6prmcc LPASS_CLK_ID_RX_CORE_TX_MCLK
++					 LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++				 <&q6prmcc LPASS_HW_LPR_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++				 <&q6prmcc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++				 <&lpass_vamacro>;
++			clock-names = "mclk",
++				      "lpr",
++				      "dcodec",
++				      "fsgen";
++
++			#clock-cells = <0>;
++			clock-output-names = "mclk";
++			#sound-dai-cells = <1>;
++		};
++
++		swr1: soundwire@72d0000 {
++			compatible = "qcom,soundwire-v3.1.0";
++			reg = <0x0 0x072d0000 0x0 0x10000>;
++			interrupts = <GIC_ESPI 219 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&lpass_rxmacro>;
++			clock-names = "iface";
++			label = "RX";
++
++			pinctrl-0 = <&rx_swr_active>;
++			pinctrl-names = "default";
++
++			qcom,din-ports = <1>;
++			qcom,dout-ports = <11>;
++			qcom,ports-sinterval = /bits/ 16
++				<0x03 0x3f 0x1f 0x07 0x00 0x18f 0xff 0xff 0xff 0xff 0xff 0xff>;
++			qcom,ports-offset1 = /bits/ 8
++				<0x00 0x00 0x0b 0x01 0x00 0x00 0xff 0xff 0xff 0xff 0xff 0xff>;
++			qcom,ports-offset2 = /bits/ 8
++				<0x00 0x00 0x0b 0x00 0x00 0x00 0xff 0xff 0xff 0xff 0xff 0xff>;
++			qcom,ports-hstart = /bits/ 8
++				<0xff 0x03 0xff 0xff 0xff 0x08 0xff 0xff 0xff 0xff 0xff 0xff>;
++			qcom,ports-hstop = /bits/ 8
++				<0xff 0x06 0xff 0xff 0xff 0x08 0xff 0xff 0xff 0xff 0xff 0xff>;
++			qcom,ports-word-length = /bits/ 8
++				<0x01 0x07 0x04 0xff 0xff 0x0f 0xff 0xff 0xff 0xff 0xff 0xff>;
++			qcom,ports-block-pack-mode = /bits/ 8
++				<0xff 0x00 0x01 0xff 0xff 0x00 0xff 0xff 0xff 0xff 0xff 0xff>;
++			qcom,ports-block-group-count = /bits/ 8
++				<0xff 0xff 0xff 0xff 0x00 0x00 0xff 0xff 0xff 0xff 0xff 0xff>;
++			qcom,ports-lane-control = /bits/ 8
++				<0x01 0x00 0x00 0x00 0x00 0x00 0xff 0xff 0xff 0xff 0xff 0xff>;
++
++			#address-cells = <2>;
++			#size-cells = <0>;
++			#sound-dai-cells = <1>;
++
++			status = "disabled";
++		};
++
++		lpass_txmacro: codec@72e0000 {
++			compatible = "qcom,hawi-lpass-tx-macro";
++			reg = <0x0 0x72e0000 0x0 0x1000>;
++			clocks = <&q6prmcc LPASS_CLK_ID_TX_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++				 <&q6prmcc LPASS_HW_LPR_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++				 <&q6prmcc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++				 <&lpass_vamacro>;
++			clock-names = "mclk",
++				      "lpr",
++				      "dcodec",
++				      "fsgen";
++
++			#clock-cells = <0>;
++			clock-output-names = "mclk";
++			#sound-dai-cells = <1>;
++		};
++
++		swr2: soundwire@7e90000 {
++			compatible = "qcom,soundwire-v3.1.0";
++			reg = <0x0 0x7e90000 0x0 0x10000>;
++			interrupts = <GIC_SPI 272 IRQ_TYPE_LEVEL_HIGH>,
++				     <GIC_SPI 296 IRQ_TYPE_LEVEL_HIGH>;
++			interrupt-names = "core", "wakeup";
++			clocks = <&lpass_txmacro>;
++			clock-names = "iface";
++			label = "TX";
++
++			pinctrl-0 = <&tx_swr_active>;
++			pinctrl-names = "default";
++
++			qcom,din-ports = <4>;
++			qcom,dout-ports = <0>;
++			qcom,ports-sinterval-low = /bits/ 8 <0x01 0x01 0x03 0x03>;
++			qcom,ports-offset1 = /bits/ 8 <0x00 0x00 0x00 0x01>;
++			qcom,ports-offset2 = /bits/ 8 <0x00 0x00 0x00 0x00>;
++			qcom,ports-hstart = /bits/ 8 <0xff 0xff 0x00 0xff>;
++			qcom,ports-hstop = /bits/ 8 <0xff 0xff 0x0f 0xff>;
++			qcom,ports-word-length = /bits/ 8 <0xff 0x00 0x00 0xff>;
++			qcom,ports-block-pack-mode = /bits/ 8 <0xff 0xff 0x00 0xff>;
++			qcom,ports-block-group-count = /bits/ 8 <0xff 0xff 0x00 0xff>;
++			qcom,ports-lane-control = /bits/ 8 <0x01 0x00 0x01 0x00>;
++
++			#address-cells = <2>;
++			#size-cells = <0>;
++			#sound-dai-cells = <1>;
++
++			status = "disabled";
++		};
++
++		lpass_vamacro: codec@7ec0000 {
++			compatible = "qcom,hawi-lpass-va-macro";
++			reg = <0x0 0x07ec0000 0x0 0x2000>;
++			clocks = <&q6prmcc LPASS_CLK_ID_TX_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++				 <&q6prmcc LPASS_HW_LPR_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++				 <&q6prmcc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++				 <&lpass_va_csr>;
++			clock-names = "mclk",
++				      "lpr",
++				      "dcodec",
++				      "heartbeatpulse";
++
++			#clock-cells = <0>;
++			clock-output-names = "fsgen";
++			#sound-dai-cells = <1>;
++		};
++
++		lpass_va_csr: va-csr@7ee0000 {
++			compatible = "qcom,hawi-lpass-va-csr";
++			reg = <0x0 0x07ee0000 0x0 0xe000>;
++			clocks = <&q6prmcc LPASS_HW_LPR_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++				 <&q6prmcc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>;
++			clock-names = "lpr",
++				      "audio";
++			#clock-cells = <0>;
++		};
++
++		lpass_tlmm: pinctrl@7f60000 {
++			compatible = "qcom,hawi-lpass-lpi-pinctrl";
++			reg = <0x0 0x07f60000 0x0 0x20000>;
++
++			clocks = <&q6prmcc LPASS_HW_LPR_VOTE
++					  LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++				 <&q6prmcc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>;
++			clock-names = "lpr",
++				      "audio";
++
++			gpio-controller;
++			#gpio-cells = <2>;
++			gpio-ranges = <&lpass_tlmm 0 0 23>;
++
++			dmic01_default: dmic01-default-state {
++				clk-pins {
++					pins = "gpio6";
++					function = "dmic1_clk";
++					drive-strength = <8>;
++					output-high;
++				};
++
++				data-pins {
++					pins = "gpio7";
++					function = "dmic1_data";
++					drive-strength = <8>;
++					input-enable;
++				};
++			};
++
++			dmic23_default: dmic23-default-state {
++				clk-pins {
++					pins = "gpio8";
++					function = "dmic2_clk";
++					drive-strength = <8>;
++					output-high;
++				};
++
++				data-pins {
++					pins = "gpio9";
++					function = "dmic2_data";
++					drive-strength = <8>;
++					input-enable;
++				};
++			};
++
++			lpi_i2s1_active: lpi-i2s1-active-state {
++				clk-pins {
++					pins = "gpio10";
++					function = "i2s1_clk";
++					drive-strength = <8>;
++					bias-disable;
++					output-high;
++				};
++
++				ws-pins {
++					pins = "gpio11";
++					function = "i2s1_ws";
++					drive-strength = <8>;
++					bias-disable;
++					output-high;
++				};
++
++				data-pins {
++					pins = "gpio15", "gpio16";
++					function = "i2s1_data";
++					drive-strength = <8>;
++					bias-disable;
++					output-high;
++				};
++			};
++
++			lpi_i2s1_sleep: lpi-i2s1-sleep-state {
++				clk-pins {
++					pins = "gpio10";
++					function = "i2s1_clk";
++					drive-strength = <2>;
++					bias-pull-down;
++					input-enable;
++				};
++
++				ws-pins {
++					pins = "gpio11";
++					function = "i2s1_ws";
++					drive-strength = <2>;
++					bias-pull-down;
++					input-enable;
++				};
++
++				data-pins {
++					pins = "gpio15", "gpio16";
++					function = "i2s1_data";
++					drive-strength = <2>;
++					bias-pull-down;
++					input-enable;
++				};
++			};
++
++			rx_swr_active: rx-swr-active-state {
++				clk-pins {
++					pins = "gpio3";
++					function = "swr_rx_clk";
++					drive-strength = <2>;
++					slew-rate = <1>;
++					bias-disable;
++				};
++
++				data-pins {
++					pins = "gpio4", "gpio5";
++					function = "swr_rx_data";
++					drive-strength = <2>;
++					slew-rate = <1>;
++					bias-bus-hold;
++				};
++			};
++
++			tx_swr_active: tx-swr-active-state {
++				clk-pins {
++					pins = "gpio0";
++					function = "swr_tx_clk";
++					drive-strength = <2>;
++					slew-rate = <1>;
++					bias-disable;
++				};
++
++				data-pins {
++					pins = "gpio1", "gpio2", "gpio14";
++					function = "swr_tx_data";
++					drive-strength = <2>;
++					slew-rate = <1>;
++					bias-bus-hold;
++				};
+ 			};
  		};
- 	};
  
-+	maili_sound: sound {
-+		compatible = "qcom,maili-sndcard", "qcom,sm8450-sndcard";
-+		model = "MAILI-MTP";
-+
-+		audio-routing = "IN1_HPHL", "HPHL_OUT",
-+				"IN2_HPHR", "HPHR_OUT",
-+				"AMIC2", "MIC BIAS2",
-+				"VA DMIC0", "MIC BIAS1",
-+				"VA DMIC1", "MIC BIAS1",
-+				"VA DMIC2", "MIC BIAS3",
-+				"VA DMIC3", "MIC BIAS3",
-+				"TX SWR_INPUT", "ADC2_OUTPUT";
-+
-+		pinctrl-names = "default", "sleep";
-+		pinctrl-0 = <&lpi_i2s1_active>;
-+		pinctrl-1 = <&lpi_i2s1_sleep>;
-+
-+		va-dmic-dai-link {
-+			link-name = "VA DMIC Capture";
-+
-+			codec {
-+				sound-dai = <&lpass_vamacro 0>;
-+			};
-+
-+			cpu {
-+				sound-dai = <&q6apmbedai VA_CODEC_DMA_TX_0>;
-+			};
-+
-+			platform {
-+				sound-dai = <&q6apm>;
-+			};
-+		};
-+
-+		wcd-capture-dai-link {
-+			link-name = "WCD Capture";
-+
-+			codec {
-+				sound-dai = <&wcd939x 1>, <&swr2 0>, <&lpass_txmacro 0>;
-+			};
-+
-+			cpu {
-+				sound-dai = <&q6apmbedai TX_CODEC_DMA_TX_3>;
-+			};
-+
-+			platform {
-+				sound-dai = <&q6apm>;
-+			};
-+		};
-+
-+		wcd-playback-dai-link {
-+			link-name = "WCD Playback";
-+
-+			codec {
-+				sound-dai = <&wcd939x 0>, <&swr1 0>, <&lpass_rxmacro 0>;
-+			};
-+
-+			cpu {
-+				sound-dai = <&q6apmbedai RX_CODEC_DMA_RX_0>;
-+			};
-+
-+			platform {
-+				sound-dai = <&q6apm>;
-+			};
-+		};
-+
-+		wsa-playback-dai-link {
-+			link-name = "WSA Playback";
-+
-+			codec {
-+				sound-dai = <&wsa885x>;
-+				dai-tdm-slot-num = <2>;
-+				dai-tdm-slot-width = <32>;
-+				dai-tdm-slot-rx-mask = <1 1>;
-+			};
-+
-+			cpu {
-+				sound-dai = <&q6apmbedai AIF_TDM_RX_1>;
-+				dai-tdm-slot-num = <2>;
-+				dai-tdm-slot-width = <32>;
-+				dai-tdm-slot-rx-mask = <1 1>;
-+			};
-+
-+			platform {
-+				sound-dai = <&q6apm>;
-+			};
-+		};
-+	};
-+
- 	sdcard_vdd_3p0: sdcard-vdd-3p0 {
- 		compatible = "regulator-fixed";
- 
-@@ -805,6 +923,38 @@ vreg_l7n_3p3: ldo7 {
- 	};
- };
- 
-+&i2c3 {
-+	status = "okay";
-+
-+	wsa885x: speaker@c {
-+		compatible = "qcom,wsa8855";
-+		reg = <0x0c>;
-+
-+		interrupt-parent = <&tlmm>;
-+		interrupts = <98 IRQ_TYPE_EDGE_FALLING>;
-+
-+		pinctrl-0 = <&wsa885x_spkr_sd_n &wsa885x_irq_gpio>;
-+		pinctrl-names = "default";
-+
-+		powerdown-gpios = <&pmh0110_f_e0_gpios 11 GPIO_ACTIVE_LOW>;
-+
-+		vdd-1p8-supply = <&vreg_l2d_1p8>;
-+		vdd-io-supply = <&vreg_l4g_1p2>;
-+
-+		qcom,battery-config = "1s";
-+
-+		#sound-dai-cells = <0>;
-+	};
-+};
-+
-+&lpass_vamacro {
-+	pinctrl-0 = <&dmic01_default>, <&dmic23_default>;
-+	pinctrl-names = "default";
-+
-+	vdd-micb-supply = <&vreg_l10b_1p8>;
-+	qcom,dmic-sample-rate = <4800000>;
-+};
-+
- &pcie0 {
- 	status = "okay";
- };
-@@ -905,6 +1055,16 @@ wlan_en: wlan-en-state {
- 	};
- };
- 
-+&pmh0110_f_e0_gpios {
-+	wsa885x_spkr_sd_n: wsa885x-spkr-sd-n-state {
-+		pins = "gpio11";
-+		function = "normal";
-+		input-disable;
-+		output-enable;
-+		power-source = <1>; /* 1.8V */
-+	};
-+};
-+
- &pmh0110_i_e0_gpios {
- 	volume_up_n: volume-up-n-state {
- 		pins = "gpio13";
-@@ -953,6 +1113,15 @@ &pon_resin {
- 	status = "okay";
- };
- 
-+&q6apmbedai {
-+	dai@40 {
-+		reg = <AIF_TDM_RX_1>;
-+		clocks = <&q6prmcc LPASS_CLK_ID_QAIF_IF1_IBIT
-+			  LPASS_CLK_ATTRIBUTE_COUPLE_NO>;
-+		clock-names = "bclk";
-+	};
-+};
-+
- &remoteproc_adsp {
- 	firmware-name = "qcom/maili/adsp.mbn",
- 			"qcom/maili/adsp_dtb.mbn";
-@@ -996,6 +1165,28 @@ &sdhc_2 {
- 	status = "okay";
- };
- 
-+&swr1 {
-+	status = "okay";
-+
-+	wcd_rx: codec@0,4 {
-+		compatible = "sdw20217010e00";
-+		reg = <0 4>;
-+
-+		qcom,rx-port-mapping = <1 2 3 4 5 9>;
-+	};
-+};
-+
-+&swr2 {
-+	status = "okay";
-+
-+	wcd_tx: codec@0,3 {
-+		compatible = "sdw20217010e00";
-+		reg = <0 3>;
-+
-+		qcom,tx-port-mapping = <3 3 3 4>;
-+	};
-+};
-+
- &tlmm {
- 	gpio-reserved-ranges = <36 4>,	/* NFC eSE SPI */
- 			       <119 2>,	/* SoCCP */
-@@ -1007,6 +1198,20 @@ sw_ctrl_default: sw-ctrl-default-state {
- 		function = "gpio";
- 		bias-pull-down;
- 	};
-+
-+	wsa885x_irq_gpio: wsa885x-irq-state {
-+		pins = "gpio98";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
-+	};
-+
-+	wcd_default: wcd-reset-n-active-state {
-+		pins = "gpio161";
-+		function = "gpio";
-+		drive-strength = <16>;
-+		bias-disable;
-+	};
- };
- 
- &uart7 {
 -- 
 2.34.1
 
