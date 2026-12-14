@@ -1,80 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797220175;
-	b=BrDHrpOHj5bR3mY+KI6SqeMlpBqWDCTuTe/D6jiBs9XcvS9sv5TOjmrpDA9HneXgXiru
-	 qrdzwlJDyYgoajh23aTaAn/jZhGYQ3cw1cnk6+kZvZvdTaiCaZtAvaNOIxgFaoGGhcKrT
-	 qR24375U8hh4WbiRLgZE61mCeVRa3H2CWR3VHlZL5aUvG1gpSK4X6JykoRz2SJa9/UKYS
-	 nW+tsCx+Wu7yBIqHiV9+pvQfOyEMw6R/rUGrM7ufxV2bIbGYc/Fm5IzVGRIvi7G62dPx1
-	 uotlfrXxTOyxAUBTbUSMBTDUlyJoMldN4h/io8AviBBkcISKOK/cdkY0dtLDYD2lI1Q==
+	t=1797221002;
+	b=XCnyjCpQFzyeDXDgPu8V04UwXNvZ5n19kMuS8X/D1+Y2+wsn0kuglS++KJPoYmpu5l80
+	 xY3gp3mvKSXraQ8dSRwlKppaXFNUv1Ur3TvSYIss6+o2hlJ9zka/GzZbtnDjpqmZEcRnk
+	 A7f9Xsyp9PrtPXjVEuNCpHbu99rC04qjRUN9gjmg9ryJzpVxnUC1rRSAzxo0pgxC8cKG8
+	 G/y0bFaTVPQEGay/lXwnaMuwkKJFhp4GD/k7gzDRK8dF39QvPxyOHc4RRFdfrfK1nXHTt
+	 MkZBlmWcfVWNfz5wtbjggzFxI9FdvoDi0RgG1JOMefe3VKFeNon4UARtQNN5bSofFGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797220175;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Nsb0fnZlDkvSKMkQhlaXk+Sd/6enClWvySf77khP4GU=;
-	b=thbG65toJ8VG8rA4eJiY4Mjo/C9JqbuHhnWRANtxxu+F7O9W2OIaC+AOuiFwxfq0cYg4
-	 nvT7KvN6/Klck6gozh3AM+b9cMNYhDH46dLAUMY8+ZoOW8/AWIiOMiXjy3eMX/tkupsvf
-	 a867ROrI9LLkAVC/PtOj5EHHWwS6GikozDbNyevZaNorpM64ylJFZXsxtUf7e6LoCXuMF
-	 3wQS//5ByLrySK+oR2Nyrge62TRYDGP5elxzOer60HX1EhC6NEobDDpkwxKtLCCcx/JXz
-	 kJp8yeC+y5If77eN5p49Tt02ydG1MLMW8/b9tFjJXSRvR2FMFaX6FhuiWwT3yLFSkTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797221002;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=2P8+qe/298ZRmol6/Oz4K2Br4KmNv6t+a4ZrwYSC81k=;
+	b=oehdbgsF5P7xtKXVtQ+sdKYY9VN75QOAj7owJQYEkTUMZzFyZ1WrszE/45RwTA+fkMch
+	 CYYTmrZjl2crkgXdGgF61cPenqvSj8D6kzLiGOKT74B6FeiINw1M7cD29igQTqeKnJo/Z
+	 /N5Ok+rCSWqyCszuRHPpQxaE9FbHTZu1Jhzh4Kxc/WeNZTMi5NL6eRsMe8n84XQv0LGEd
+	 geY6OjvtJZ90fxgt+wYSqAw25mh0Rx/XUBQoahZqOuF3rkd5HRptYSk+ab/JHbBkT39m5
+	 QAisrKNajGS9HaKTMfHBkfugYOWgfFkbwHlDvKCvZt0Cq1W9YG4NUq6Wc0Mc9QtJV9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f7V/jx+1";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="m/wvPvF3";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CCBF606A31D;
-	Mon, 14 Dec 2026 03:49:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A78B606A31D;
+	Mon, 14 Dec 2026 04:03:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f7V/jx+1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E7771F01563;
-	Mon, 14 Dec 2026 03:49:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m/wvPvF3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 635151F01563;
+	Mon, 14 Dec 2026 04:03:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797220175;
-	bh=Nsb0fnZlDkvSKMkQhlaXk+Sd/6enClWvySf77khP4GU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f7V/jx+1oR2Gfyic3qvBQ0LjIOD4KOy4lFstxiq+Yqx+g18CbWQUVHuQyZ7MgwRfB
-	 aZznoPiSoZ/3myqgNfkRHxqYOq2quaNuIfQpqd21oIQDOF5rHubTAr8Wmq45E3FJMY
-	 8MSLftgHcwsJjokn9VPfo4yPdg5ElYxQBGlIHHu08fZxwkRLYEcHXaGicpeDUq0F7X
-	 wMzsgR+vwzk8seqS2CKzGdesWmBwx8+2OKaMNJtmN5JRDn3koEH9oXset8LJK4SAh9
-	 28rM/zgBLCQ8JVpl4eS/WWNC2CbQ9QKTb6Qxks5Wk6PulDxP5MOe8a7/LnDUOh6XDo
-	 EiZUNc6NpFYRA==
+	s=k20260515; t=1797221002;
+	bh=2P8+qe/298ZRmol6/Oz4K2Br4KmNv6t+a4ZrwYSC81k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=m/wvPvF3bc3TYxJE0AH46jkRZfSWAwXePMnketpTmZHxf5NLrZ7HLnqnxyUaX2QNT
+	 grzq7vPhmT39Xz9Mj6+JTo0BVMZAnoieQHNGLc7QXUPVcbHUngIw9cIZFLRra7RhnC
+	 SzzViPqkoBlsnqwzOPWRP/bpH4rCxEYfTwQjgkTqdhVjIWEWQmNw5TUJfg+ryudw2T
+	 nCp336+x/79SZYSvHNEXSaZM+uPAbe/bwhAAw+6m30YZgN+nSCzL/r3maT5ssKXmsm
+	 QhiILv6B3Gw61hSurvksUV0EZ3t1G545GJY3yIzmGYWXc0F/9zh5N4aLuA0H8dofiM
+	 um7R2oU/Oc6Ag==
+Date: Sun, 13 Dec 2026 22:03:18 -0600
 From: Bjorn Andersson <andersson@kernel.org>
-To: Taniya Das <taniya.das@oss.qualcomm.com>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Amit Kucheria <amitk@kernel.org>,
-	Thara Gopinath <thara.gopinath@gmail.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Robert Marko <robimarko@gmail.com>,
-	Guru Das Srinagesh <linux@gurudas.dev>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Sreeshankar K <sreeshankar0910@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Petr Vorel <pvorel@suse.cz>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v18 0/8] Add initial support for Qualcomm SM7250 SoC
-Date: Sun, 13 Dec 2026 21:49:29 -0600
-Message-ID: <179722016189.1367844.8269469647512611580.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261206-sm7250-v18-0-954befb935bb@gmail.com>
-References: <20261206-sm7250-v18-0-954befb935bb@gmail.com>
+To: Jesse Casco <jesse.casco@gmail.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>, 
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Sibi Sankar <sibi.sankar@oss.qualcomm.com>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] arm64: defconfig: Build the Qualcomm CPUCP mailbox
+ driver in
+Message-ID: <ax9n8_gHPYOMItaC@zenbook>
+References: <20261204173950.21188-1-jesse.casco@gmail.com>
+ <c5c7b9f4-6aab-4216-acc5-b25bb6ef3ceb@kernel.org>
+ <20261208011413.3515-1-jesse.casco@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -84,25 +61,40 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208011413.3515-1-jesse.casco@gmail.com>
 
-
-On Sun, 06 Dec 2026 05:15:11 +0000, Sreeshankar K wrote:
-> This patchset introduces foundational upstream support for the Qualcomm SM7250
-> SoC (internally codenamed Lito).
+On Mon, Dec 07, 2026 at 08:14:13PM -0500, Jesse Casco wrote:
+> On 05/12/2026 04:18, Krzysztof Kozlowski wrote:
+> > defconfig does not fix the issue, because any user or any distro will
+> > set it to module and experience the same. The drivers should be simply
+> > fixed or made non-modules.
 > 
-> SM7250 is an ARMv8.2-A platform manufactured on a 7nm process, featuring an
-> octa-core Kryo 475 CPU configuration (1x Prime Cortex-A76, 1x Gold Cortex-A76,
-> and 6x Silver Cortex-A55) and Adreno 620 GPU.
+> Fair point. What I see on the A16 is that once cpuidle is running,
+> SCMI Performance replies no longer raise the mailbox interrupt, while
+> Base protocol replies still do. Whether that's the CPUCP firmware, only
+> Qualcomm can say.
 > 
-> [...]
 
-Applied, thanks!
+Yes, there was a firmware bug which in some occurrences breaks SCMI perf
+when this isn't brought up prior to the first cpuidle invocation. It
+seems the fix did not make it into some versions of the firmware.
 
-[6/8] dt-bindings: firmware: qcom,scm: Document SM7250 SCM
-      commit: 6a303ed5f5d03d367491956d2c0cc996df75ef0a
+> Until then, would making QCOM_CPUCP_MBOX bool be acceptable? Its only
+> in-tree consumers are SCMI nodes that carry only the performance
+> protocol. If not, I'll drop this patch.
+> 
 
-Best regards,
--- 
-Bjorn Andersson <andersson@kernel.org>
+One reasonable question to ask is if we should invoke cpuidle during
+"early" boot of the system. We're clearly (hopefully) not going to hit
+any deeper idle states while the system is half-initialized and actively
+booting.
+
+If the answer was "no", then it would seem to have the side effect of
+working around this issue.
+
+Regards,
+Bjorn
+
+> Jesse
