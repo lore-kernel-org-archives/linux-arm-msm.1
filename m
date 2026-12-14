@@ -1,56 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797264560;
-	b=ifK24aZ5FVIZncl5sHTPL/I4ZdynPac1Z4DFnBtDelQ617wwmBJjvuNqemLh9Z4xZfp2
-	 LmqUyNP9UXH4CS6EKsc9hs/Rn3/e0S013opFnCGr+XDzYj0iD5TfUO7fPLDMGNtbuLiXh
-	 /49YujgJym24/hHQw8k5rkBcgafk7aqzV4j6HGOuGrBt2gZ6ZCuCMdUh0D1q/ep/JQUvo
-	 7IBBEsPtO1M44VH+ipp8bpe3/NGz5VzQTouMbFLO+YuDEGIftE8mk+uB/BDVavWzHLYOj
-	 vkqNwe8UD4fWZt5bBtf//PZFqm1ti541bh1+zuwa6UW4G0UF9/6SB0KrW7AbKAsSGcg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264560;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=h42TRw4dKJ99OTF2wDFQgGqF3amA2CyDX3k8rthgIFs=;
-	b=tnKlChDataWSwRuXc94tWp8FRcB2hV1yGyi1VRNx/AwzI3V4d4g6tmFcpjcUOVzyf9Bd
-	 JToO935LtF4snLnwbxI2Z1qEfu7RCBa7Ufd1g+KJD7pkkIK5of+tLhQNM0VVub0Gyn5Bc
-	 +x/xZZMr+QTKDN5icn4eJ8Hiptpi8Cw7+6hhsILjrH8z0PSjhbYPrF0mkg8YvgUigkG/g
-	 eRqGkVx9GCmf0DS0IaYCjDeo6E/c7AqkhClBPvh83wiQ21DkSfWGDG13Xz1eu41ykuBMt
-	 Y4APCGqDkJ36LL4TurUaPlPimvah4wy/Hz/63q8sm7X05Y23zamR6SnvVotC4QMrfzg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=inferno0230.in;
-	spf=pass smtp.mailfrom=inferno0230.in;
-	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=FvJ6MGWZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
-Received: from sender-of-o53.zoho.in (sender-of-o53.zoho.in [103.117.158.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797265000;
+	b=09RTjvzhQe8TQkG7ihnm5ZJ5kRfhNFe/rCdrTEXH7yFGEdOoWdicH61r+Uk2WGbwljWM
+	 2kK+n1v0+1ZHkR5CjNa1kaW8jQd8FTzdysNdcArl/d2n0B0I9sUvNJ2tTBv83Q34hmMg6
+	 seuqTe7VxyGs1XEsOq1Z8OUdQX+x0EDP6Mk6kPI80DFvrpjBboMeNEAX5WAWGf+98f2hg
+	 wDavwCl7s5NO3PpmhUVzp8/i/LX5vNrQh/AGMmAnMQbISilGRDbTX5kYRKZPF536mOwej
+	 0oLpAo5ZFac8KNsnXimogqh/nnSRbnMB9qGF9GPsd/ay9KpD0aKcXha5OJKSmGKXpgw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797265000;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To;
+	bh=IY2RZzrwUtuXCMstIMXSa7mR1T8n6WI0FjnZd7BWD5A=;
+	b=F0Ag19SxvgmHQwlTLiIJceNYE3GCb3SYM+VimLkb03o5LjlH2v+GIg7ITtQKPIAK/QBD
+	 UKQId9n4BRqYyq2sK3tUodpkwZAOYk0MbE36nwSNgdDzBwwPOgklc9+6wIDxHOF3RRbbQ
+	 W92BIL3dsnEnPWdViTw5pUySmEqychWfoka90wqo76F8SaTW0bYGk8GHpYsQL6BS6nTx/
+	 WKcBY5f0Ptb8qfC0Ks6jzbi/VpdP/gxp8qCWLn/wWlqcn1JcRxjuZ/B0W1uAqFxq523Q0
+	 6EGzPYr92oGw/iXktQ+X9VwHioK9QXPLCC7NDnw4LmLyhlF1l/4g+junYs3rCjzgCaQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=fairphone.com;
+	spf=pass smtp.mailfrom=fairphone.com;
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFA24606A327;
-	Mon, 14 Dec 2026 16:09:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFA24606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=FvJ6MGWZ
-ARC-Seal: i=1; a=rsa-sha256; t=1797264548; cv=none; 
-	d=zohomail.in; s=zohoarc; 
-	b=MSHaiK0f7MKAOeqOKkcj2vWYZNCN9IH91cUmG+xcrUbXGL6UpdBZxP6KECGwE9aQD2+Ap1ifZPOLSvZmdNNvilbODV1l9QMDcrGFeAhqKzzapnp8wTFicI07g0CgmQc5uL9QIXWl8oOVTOWMFQEV8lyhii1iA4tY4TIdlIiBI6k=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1797264548; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=h42TRw4dKJ99OTF2wDFQgGqF3amA2CyDX3k8rthgIFs=; 
-	b=WBqQ35CH0l6gee+7c3zWngj6hR8ci57/hTcVy9iCeM0rgwtVts3TkRECWZoegOEuhzchuRtfESP4E36QcjMKnp8Ua19mG3+QQWOmkoq/YeHpsjnEyXxizoyIugYx8Nw9X6eU3DSba3hC5AcMTb0u1ac/b42LetF1qzOGLwGMb84=
-ARC-Authentication-Results: i=1; mx.zohomail.in;
-	dkim=pass  header.i=inferno0230.in;
-	spf=pass  smtp.mailfrom=mail@inferno0230.in;
-	dmarc=pass header.from=<mail@inferno0230.in>
-DKIM-Signature: a=rsa-sha256; b=FvJ6MGWZbmVie13VWCVQLYsRK+9q5G7D/k7tkeQbF/4PGa7fOwFUFoIlqV25U/skNpiQXSll0seMXrnLfIaFtRZSddhnk6SeitepF3hj3f1RpkaFoMgVGE1hbz3QWDphGjL8O1a2IknTwZtFqPCst+MmD/pPPgGPFcg6QzcJMac=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=h42TRw4dKJ99OTF2wDFQgGqF3amA2CyDX3k8rthgIFs=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1797264548007279.3216531042158;
-	Mon, 14 Dec 2026 21:39:08 +0530 (IST)
-From: Aditya Choudhury <mail@inferno0230.in>
-Date: Mon, 14 Dec 2026 16:08:56 +0000
-Subject: [PATCH v2 1/2] dt-bindings: pinctrl: document the Camano Top Level
- Mode Multiplexer
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 090D1606A32C
+	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 16:16:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 090D1606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c559e9bf774so528577266b.2
+        for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 08:16:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=fairphone.com; s=fair; t=1797264993; x=1797869793; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=IY2RZzrwUtuXCMstIMXSa7mR1T8n6WI0FjnZd7BWD5A=;
+        b=Ir5BgR9AWqbwa7zroxrcSkLnq3P2Wf1PBMFqBJGqFQqvf9VjqFXziNHG5alP7vBy9X
+         88q5vm8DfYnEt9QbQLdhBLuWWN9MqjWBrsu19ver1PNpJz9qP9vkcPyMcV7VDFCh+EkM
+         bRNk+gTIY8yc1y0a0SlRQZq/NycXZ/HAqgWgHwHN/L87yDBK8NhdckVcAircYtL7XfzN
+         bKL7vqV377uhljCfQ4kuKAf51dCeGJUz808VZEWJ7b5drLUi5A6QSdsGeVVb5ayknB3B
+         XnuhYNBWXJiBfNovvPyESTQ9NJ5o3mBIdiqsyLj/lCFDEWwSlIRmkyzVuFzA9PNjXYJv
+         0oBA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797264993; x=1797869793;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IY2RZzrwUtuXCMstIMXSa7mR1T8n6WI0FjnZd7BWD5A=;
+        b=JB8HY32oZADDsdDKBuaMFK2jeQne2bTo7inT1tIE1t9aQ+0amQmxVlXFwMlb7xPnF6
+         eUIcfmUj5PhUrdQOdnSKiPlhMlJ2wCpSmTAJYCB0vGtq5hXQYvVxx1//l2ujEC1RMy6X
+         2kuqQCVNIH+NOl1cqYYdeCKAsqW0kGkWPQy48rKug5kW50TPHXQV6Dzn4QCkvTJVa2D7
+         2nJys15K8VEETs4BBpeN1R95ewM8GWPRjpsqQjBoOfgOnAAx6pEua5EAj0qGEmruo5rY
+         8cVCayd2O+kkYU4ZUXB1jJd99XydSJjmEA3pE/uEncBhbC0NRNsZQIDw6H2D77A8mDPO
+         uIXg==
+X-Gm-Message-State: APuU4Z/nO/qXkk8JBhA2dNT/K2BB7B04bFnrpfBGG2cbY3YwX0sKnGg1
+	F1AMoyg7728Bc3Eb0CUxcgBfzLXJKKCM5TUjlvMK+1dIzJh4Md8HbsEy5EV2a85apCk=
+X-Gm-Gg: AZFdTZeGoX2AmSVWW0F3PIzmMWnhSv3jyp11ZXqnCcZz2hPk/J7mm6RDlVr3DSobsz4
+	iYuyPZmePEslRDmY+XYT4vS5N1C92EGLFFr3qrLWoRduNzQNswGgtV3WWcLo2ADvZfxD6ZoAwXh
+	DuONZpERqzUpMPcIj14ujO6MAD+rmn0HphDkXllh7yj0vJfgE0uFWBw1+5+Nitn54yEdF6Sbj/n
+	P/lZRILkIzePq0DxZhYFPK9WBwbK+dj7YGq+Gm06i9KSzbKKtoqPitLf9TxfFDJ80OW/NzTAwmA
+	C5skol2b1utTvgrue7wzFfZv7mlv66g55yRlFtnDP5yhWZiM1IzS8X+hVmAANhMr8PFA5LACUbN
+	6icLwHAr6kFi9h1sdOQBEpwDeZ1aIov0UJNTC/Ut4cOLl8eNdLnlpXyVFfNNIlBioX43Y/VYyKS
+	5gTLz/5I4FsbD/EU2GUki35+WScL64hN7jOXZUT+HqjeO1Koadj0Z+PZ29T4tNwkItTP2U9/FKx
+	KD2+dfkSiyxg7yMsQpMGHNiWrWrZ70/QPgal+67zjD7qiPyqIiLW6wxRcOQ1ujw2EdMoAErM9zO
+	WoK+OBQfYkMfkqpnJvdmb6vWMwjmITZwkGXWouqW5oXebpLx0uhYlOg+m+HZUx9R7ANmP5Mps7D
+	AmEp8EmiUAlEi8/4QZ/4=
+X-Received: by 2002:a17:907:1c84:b0:c55:410f:73a8 with SMTP id a640c23a62f3a-c55f38642cfmr433787166b.13.1797264993302;
+        Mon, 14 Dec 2026 08:16:33 -0800 (PST)
+Received: from localhost (144-178-202-138.static.ef-service.nl. [144.178.202.138])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017fcf6dsm198621166b.72.2026.12.14.08.16.32
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 08:16:32 -0800 (PST)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -59,167 +84,92 @@ List-Subscribe: <mailto:linux-arm-msm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-camano-pinctrl-v2-1-bbc722e61a6b@inferno0230.in>
-References: <20261214-camano-pinctrl-v2-0-bbc722e61a6b@inferno0230.in>
-In-Reply-To: <20261214-camano-pinctrl-v2-0-bbc722e61a6b@inferno0230.in>
-To: Bartosz Golaszewski <brgl@kernel.org>, 
- Bjorn Andersson <andersson@kernel.org>, Linus Walleij <linusw@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Aditya Choudhury <mail@inferno0230.in>
-X-Mailer: b4 0.15.2
-X-ZohoMailClient: External
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 14 Dec 2026 17:16:32 +0100
+Message-Id: <DNKL9N72PJ8H.1NHBYD5SQGLCA@fairphone.com>
+Cc: <linux-arm-msm@vger.kernel.org>, <iommu@lists.linux.dev>,
+ <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux-arm-kernel@lists.infradead.org>
+Subject: Re: [PATCH 00/12] iommu: qcom_iommu: implement support for
+ instances on MSM8974
+From: "Luca Weiss" <luca.weiss@fairphone.com>
+To: =?utf-8?q?Micha=C5=82_Szczepaniak?= <m.szczepaniak.000@gmail.com>,
+ "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>, "Joerg Roedel
+ (AMD)" <joro@8bytes.org>, "Will Deacon" <will@kernel.org>, "Robin Murphy"
+ <robin.murphy@arm.com>, "Rob Herring" <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
+ "Konrad Dybcio" <konradybcio@kernel.org>, "Rob Clark"
+ <robin.clark@oss.qualcomm.com>, "Bjorn Andersson" <andersson@kernel.org>,
+ "Luca Weiss" <luca.weiss@fairphone.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3-dirty
+References: <20260809-msm8974-iommu-upstream-v1-0-87f5cd492560@oss.qualcomm.com> <1a469aa9-e4c2-4d13-b544-104f4065a14a@gmail.com>
+In-Reply-To: <1a469aa9-e4c2-4d13-b544-104f4065a14a@gmail.com>
 
-Document the Top Level Mode Multiplexer on the Camano Platform.
+On Thu Oct 15, 2026 at 9:59 PM CEST, Micha=C5=82 Szczepaniak wrote:
+> On 09/08/2026 22:15, Dmitry Baryshkov wrote:
+>
+>> Qualcomm MSM8974 platform has five SMMU instances, used by display, GPU,
+>> Venus, VFE (camera) and JPEG encoder. Each of them follows ARM SMMU v1
+>
+> Hi Dmitry,
+>
+> sorry to barge in but I just wanted to let you know that I=C2=A0
+> gave this series a try on the Motorola Moto X 2014 (victara,
+> MSM8974PRO-AC, PM8941 + PM8841) on top of v7.3-rc7 with the
+> msm8974-mainline patches and "clk: qcom: mmcc-msm8974: add
+> GENPD_FLAG_NO_STAY_ON".
+>
+> Display (command mode panel) works through the MDP IOMMU. The GPU
+> works too: the Sailfish OS compositor renders on freedreno (Mesa
+> 25.1.8) through the GPU IOMMU, and I don't see the reboot reported
+> on FP2. I tried 3D acceleration, and it works without issues.
 
-Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
----
- .../bindings/pinctrl/qcom,camano-tlmm.yaml         | 131 +++++++++++++++++++++
- 1 file changed, 131 insertions(+)
+Could you please share your kernel branch, .config and kernel cmdline?
 
-diff --git a/Documentation/devicetree/bindings/pinctrl/qcom,camano-tlmm.yaml b/Documentation/devicetree/bindings/pinctrl/qcom,camano-tlmm.yaml
-new file mode 100644
-index 000000000000..8c65ed749f09
---- /dev/null
-+++ b/Documentation/devicetree/bindings/pinctrl/qcom,camano-tlmm.yaml
-@@ -0,0 +1,131 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/pinctrl/qcom,camano-tlmm.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Qualcomm Technologies, Inc. Camano TLMM block
-+
-+maintainers:
-+  - Aditya Choudhury <mail@inferno0230.in>
-+
-+description:
-+  Top Level Mode Multiplexer pin controller in Qualcomm Camano SoC.
-+
-+allOf:
-+  - $ref: /schemas/pinctrl/qcom,tlmm-common.yaml#
-+
-+properties:
-+  compatible:
-+    const: qcom,camano-tlmm
-+
-+  reg:
-+    maxItems: 1
-+
-+  interrupts:
-+    maxItems: 1
-+
-+  gpio-reserved-ranges:
-+    minItems: 1
-+    maxItems: 84
-+
-+  gpio-line-names:
-+    maxItems: 167
-+
-+patternProperties:
-+  "-state$":
-+    oneOf:
-+      - $ref: "#/$defs/qcom-camano-tlmm-state"
-+      - patternProperties:
-+          "-pins$":
-+            $ref: "#/$defs/qcom-camano-tlmm-state"
-+        additionalProperties: false
-+
-+$defs:
-+  qcom-camano-tlmm-state:
-+    type: object
-+    description:
-+      Pinctrl node's client devices use subnodes for desired pin configuration.
-+      Client device subnodes use below standard properties.
-+    $ref: qcom,tlmm-common.yaml#/$defs/qcom-tlmm-state
-+    unevaluatedProperties: false
-+
-+    properties:
-+      pins:
-+        description:
-+          List of gpio pins affected by the properties specified in this
-+          subnode.
-+        items:
-+          oneOf:
-+            - pattern: "^gpio([0-9]|[1-9][0-9]|1[0-5][0-9]|16[0-6])$"
-+            - enum: [ ufs_reset, sdc2_clk, sdc2_cmd, sdc2_data ]
-+        minItems: 1
-+        maxItems: 36
-+
-+      function:
-+        description:
-+          Specify the alternative function to be configured for the specified
-+          pins.
-+        enum: [ gpio, aoss_cti, atest_char, atest_char_start, atest_usb,
-+                audio_ext_mclk0, audio_ref_clk, cam_mclk, cci_async_in0,
-+                cci_i2c_scl, cci_i2c_sda, cci_timer, cmu_rng, coex_uart1_rx,
-+                coex_uart1_tx, cri_trng, dbg_out_clk, ddr_bist_complete,
-+                ddr_bist_fail, ddr_bist_start, ddr_bist_stop, ddr_pxi0,
-+                ddr_pxi1, dp0_hot, edp0_hot, edp0_lcd, egpio, gcc_gp1, gcc_gp2,
-+                gcc_gp3, gp_mn, gp_pdm_mira, gp_pdm_mirb, grfc, host2wlan_sol,
-+                i2s0_data0, i2s0_data1, i2s0_sck, i2s0_ws, ibi_i3c, jitter_bist,
-+                mdp_vsync, mdp_vsync0_out, mdp_vsync1_out, mdp_vsync2_out,
-+                mdp_vsync3_out, mdp_vsync_e, nav_gpio0, nav_gpio1, nav_gpio2,
-+                pcie0_clk_req_n, phase_flag, pll_bist_sync, pll_clk_aux,
-+                prng_rosc0, prng_rosc1, prng_rosc2, prng_rosc3, qdss_cti,
-+                qdss_gpio, qlink0_enable, qlink0_request, qlink0_wmss,
-+                qlink1_enable, qlink1_request, qlink1_wmss, qspi0_clk,
-+                qspi0_cs0_n, qspi0_cs1_n, qspi0_data0, qspi0_data1, qspi0_data2,
-+                qspi0_data3, qup0_se0, qup0_se1, qup0_se2, qup0_se3, qup0_se4,
-+                qup0_se5, qup0_se6, qup0_se7, qup1_se0, qup1_se1, qup1_se2,
-+                qup1_se3, qup1_se4, qup1_se5, qup1_se6, qup1_se7, resout_gpio_n,
-+                rffe, sd_write_protect, sdc1_clk, sdc1_cmd, sdc1_data,
-+                sdc1_rclk, sdc2_fb_clk, tb_trig_sdc1, tb_trig_sdc2,
-+                tgu_ch0_trigout, tgu_ch1_trigout, tmess_prng0, tmess_prng1,
-+                tmess_prng2, tmess_prng3, tsense_pwm1, tsense_pwm2, uim0_clk,
-+                uim0_data, uim0_present, uim0_reset, uim1_clk_mir_a,
-+                uim1_clk_mir_b, uim1_data_mir_a, uim1_data_mir_b,
-+                uim1_present_mir_a, uim1_present_mir_b, uim1_reset_mir_a,
-+                uim1_reset_mir_b, usb0_hs, usb0_phy_ps, vfr_0, vfr_1,
-+                vsense_trigger_mirnat ]
-+
-+    required:
-+      - pins
-+
-+required:
-+  - compatible
-+  - reg
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    tlmm: pinctrl@f100000 {
-+        compatible = "qcom,camano-tlmm";
-+        reg = <0x0f100000 0x300000>;
-+        gpio-controller;
-+        #gpio-cells = <2>;
-+        gpio-ranges = <&tlmm 0 0 168>;
-+        interrupt-controller;
-+        #interrupt-cells = <2>;
-+        interrupts = <GIC_SPI 208 IRQ_TYPE_LEVEL_HIGH>;
-+
-+        gpio-wo-state {
-+            pins = "gpio1";
-+            function = "gpio";
-+        };
-+
-+        qup-uart5-default-state {
-+            pins = "gpio22", "gpio23";
-+            function = "qup0_se5";
-+            drive-strength = <2>;
-+            bias-disable;
-+        };
-+    };
-+...
+Even trying on exactly v7.3-rc7 with the changes I hit the same issue
 
--- 
-2.56.1
+[   63.961164] msm_mdp fd900100.display-controller: [drm:adreno_request_fw =
+[msm]] loaded qcom/a330_pm4.fw from new location
+[   63.963249] msm_mdp fd900100.display-controller: [drm:adreno_request_fw =
+[msm]] loaded qcom/a330_pfp.fw from new location
+[   64.963997] [drm:adreno_idle [msm]] *ERROR* 03030002: timeout waiting to=
+ drain ringbuffer 0 rptr/wptr =3D 20/12
+(and then many many kernel errors on screen, but USB is already dead
+apparently)
+
+I'm essentially on a branch with these commits:
+
+
+* ARM: dts: qcom: msm8974: add MDSS reset
+* clk: qcom: mmcc-msm8974: add GENPD_FLAG_NO_STAY_ON
+
+* dt-bindings: iommu: qcom,iommu: document the MSM8974 IOMMUs
+* iommu: arm-smmu: add global register definitions used by the QSMMU
+* iommu: qcom_iommu: extract context bank programming into a helper
+* iommu: qcom_iommu: support the short-descriptor pagetable format
+* iommu: qcom_iommu: handle the SMMU global register space
+* iommu: qcom_iommu: support non-TZ-managed instances
+* iommu: qcom_iommu: restore context bank state after power collapse
+* iommu: qcom_iommu: halt the micro-MMU while programming context banks
+* iommu: qcom_iommu: allow faulting transactions to terminate
+* iommu: qcom_iommu: program BFP (prefetch) settings
+* iommu: qcom_iommu: add the MSM8974 instances
+* ARM: dts: qcom: msm8974: add the IOMMUs
+
+Kernel cmdline being "cma=3D256m console=3Dtty0"
+
+@Dmitry: I still need to try your suggestion... didn't have much time
+for this platform lately :(
+
+Regards
+Luca
+
+>
+> Hope that helps!
+>
+> Thanks,
+> Micha=C5=82
+
 
