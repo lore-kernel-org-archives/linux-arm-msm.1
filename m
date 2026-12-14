@@ -1,126 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797267153;
-	b=dn2vA9NejYUqe1W6UHV/KUZlxk7f8G4uEMBxEijW1l2/YCRJTxNJKKpOPikv8GgWHdFN
-	 m/HIBxJrFdWC7OY7iB5tvuJ0IFySer0n9eujBpt+uaZk9TNMXRJXC5bhwoNnqQuLmWgqi
-	 q2teuTwxcpmSQahBdUaj4SkoQP90yGKwwyDpxFAC3sBGMXKhN/4f6MFrNhkHRIrlDYgsC
-	 EQKA8X57oaY3aFltdV/VHn83FTzBCTDwuxShkjTuHG+076XFaHoDVtzTe2C/l1TcqvnMr
-	 UE2YhC2oMOYzh05P4N2QkCFpVC1/4Bons9CuAU8X4LECEQ3jPuNLQ0lUDLP1iE05yUg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267153;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
-	 Received:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:Content-Type:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Reason;
-	bh=Kh1Plr/jmpjRQPiH0epfRAx6A11yLkexjDUER3jq45M=;
-	b=N1yPYSZOJW3PJwOGu/HNbnwu+Q+FPagk0VkpwSX7zWnJZ4XOmrwuR2v/hWE44ZRJ9G0v
-	 jfhqlb5qTqYddVfOcMhQKEuq3dYHZdVbEXmMpNdfD+PqNXxojzf40XldlVfuuPabf6zGm
-	 ECo9bQV1vUyknKE/FOmTxtOeoI17zQqNrVlJF/UQ15hM9WNZL8hPBRSaxXMdLcSCVhKCE
-	 gyFlAQ+o5noM/Rci9tMw8HDz10y+EyDp7WeJ5ixMeS8Y758X5UZyk3/VMEconFpXZk9lc
-	 JiF+Dw1vg4Cs+vbVYw+rYkfgQ5HRu3JZypAzp60prZZX9NBVj8D5hN4gOXDDDVcjw8A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=opensource.cirrus.com;
-	spf=pass smtp.mailfrom=opensource.cirrus.com;
-	dkim=pass header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b="d20B06n/";
-	dkim=pass header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=CFoJPx5U;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
-Received: from mx0b-001ae601.pphosted.com (mx0b-001ae601.pphosted.com [67.231.152.168])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797267816;
+	b=pYoHbhBIc86CJxc9CaTmnlkKUFd0g/QYvjJhVAEiJDXIBaNttHtFwbaBic7RAg6wb16L
+	 OIbZZkEp3A8AZti84WNDbWG+wrCc17srLAWqWWZb/rVxz3ywO5oZe3CHebmRezjDgPSAv
+	 22X9/zLpZ0KUxXRP+GjXyiBvdhomMz7apDqihxhYaV2hsL0EYYXWnhij6BaNOjas7kVje
+	 8mln1ZOuOIvZku4iINGEdojb4VFZhUczA2PQ9+2c84HsKQbq37u1Lv6IMtGc+nGhdOVjE
+	 LbVoqVSQqnK2hJRz3lOth9rNOxRTcw8snLHxM29d/mHzbTs+Hup4LKF2iG+ej8fTGkg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267816;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=N3HJdf5MajirT01pfC31XCi3wsoCEY0++bmEKKalqbM=;
+	b=y0UMmwmIbzID4fhe/LZKNK/mJzI/bpfFsuk7Jj8YuPzqgIN752wric8LJ/ckFneLJjZW
+	 D4C5UGQ9uTJa3mkjJHN0y24b3g1FHl3vIk6Lebn88UHPyEDRUpeW3TCZO/A+ujFeQdqK8
+	 LpZ3EbfOen4EcrSMU7JAP8NsKIfv58JUzlLnYjOHEv8UtM0VE1PDFhL3MbWrtq4IweaMx
+	 qCzrx5gw7GcbcPVprnhP++1AwhgVPuzedcN9lEzT18DptbXUDJkrin6jSznrYnW2mMQeb
+	 t2cnzytbQG/19tRfZJBdFAKX1Yk415H8/jZ/OC+AN9ibkzdzDcrja8b4aq6/h010zLg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OOuPfkqL;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GyW5S9OC;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE4D0606A31D;
-	Mon, 14 Dec 2026 16:52:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE4D0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=opensource.cirrus.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=opensource.cirrus.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 853CD606A32D
+	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 17:03:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 853CD606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=d20B06n/;
-	dkim=pass (1024-bit key, unprotected) header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=CFoJPx5U
-Received: from pps.filterd (m0077474.ppops.net [127.0.0.1])
-	by mx0b-001ae601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEG89JW1115868;
-	Mon, 14 Dec 2026 10:52:25 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirrus.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=PODMain02222019; bh=Kh1Plr/jmpjRQPiH
-	0epfRAx6A11yLkexjDUER3jq45M=; b=d20B06n/uW+gvBe9yYWbfgV2zJRhJ439
-	QYIxSrc95bOKBSYm6K2zzWGfkSI3+L1Cx9h3QzwB+mvZnYauOfM7C0eqwddY66C9
-	M4EVyImJ+9HWtw4HfrJV2A2LZvuIHdDIKMYNKDSzJVlgfFIS6slf784Ad5RXbkDi
-	ZLqrS6CRp7FKXqs4/zcxVatT7deYK2cBp1hthaTH4EeqFtiG0Ndanb33gWpDQE9M
-	ZuIlx0bK6lSPIoeeqboWDlhVl/fK4Aq5s9qiYklSB718SqmjBwyvXOgPdkf0Pb8q
-	TkI/skafP4bADyHhyIaQi5M0uMAnkFXteYXnbhO5dP7+kvVO9m+Frw==
-Received: from bn8pr05cu002.outbound.protection.outlook.com (mail-eastus2azon11021122.outbound.protection.outlook.com [52.101.57.122])
-	by mx0b-001ae601.pphosted.com (PPS) with ESMTPS id 4jhn5j1xke-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 10:52:25 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wXaRkKYJIcktOwZzBsUXN6gvtIHvyQLIPj8R9jYdQ/ddw2GGphuPwUdFXIjlyMTxbFykolO4gvJbYWaPNhDw1mtoUoVimKGysx8FkW82ZJO+2IE9nGDL9ic9OUzb5q2C0S6WkX30rDxrLwfxpg2k6W9yRBqFq/eg7mRYM3XiwXMGm/5IdDPutQTxrJ2oqLQk7kwzWuox1widHcE5t3KKI10oaf6BNndSoKzmaHcaezI7R8g1/ZW6UKp4lUPaEcaIMSBIb3lPS86Hf8CuNFN+CC+0copKyYO4UYoOYZgior5Re9pb9KNtWf+3Z11YwggI8RsVPWNhKRIX0NtAsbeiDg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Kh1Plr/jmpjRQPiH0epfRAx6A11yLkexjDUER3jq45M=;
- b=esbe/jeoGvrAlb17VS66lOLBDsMUUPBw40Fdre0btHPJLwJi4J0d8qJBZJyeaXM6In/ooUrJ4ofR+JxJlGjOr07iTRRrv/z/spUgHw/3uKg0t7FK1ZxCO3M1K+u97gLq30G1GdT1QIOcmqpQ4kUFlavzj3JEnxtMGlOsbMp7bubo34rkogXbjPqpIyBoTnWbJa4FXlEfgWXfJd2rkwdTGYVDLnKGNoRdlmpFYQEg6dxQivtnUFwlBeV5sd9wKH6jqC50FT4B1WmsgqwHsh+mFE+4yTXKat492D687rDbdABq2sNAqfpKUypjp5dOReGIMSj11vV4mIToKq78KPEWKw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
- is 84.19.233.75) smtp.rcpttodomain=kernel.org
- smtp.mailfrom=opensource.cirrus.com; dmarc=fail (p=reject sp=reject pct=100)
- action=oreject header.from=opensource.cirrus.com; dkim=none (message not
- signed); arc=none (0)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OOuPfkqL;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GyW5S9OC
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEGB8LG1865039
+	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 17:03:34 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	N3HJdf5MajirT01pfC31XCi3wsoCEY0++bmEKKalqbM=; b=OOuPfkqL8AygFZU3
+	GQHdli/VyoEQTafIRRn8jaEvEfi7fveTX24HX6PtBuvV9Sdnefds4NCiKmKBfcl7
+	7QsLmogBMhFJ3yXuyCf/y8sSmFnWf8FsbhTI1JteE8qYSs9LepkSjYpbjIAMHARN
+	Smp6zVEDMMhOthwv9H23/ncHnj4npLHeqitwvL9vVsZbTBkKsmECIO+YX4wqgDhI
+	krufFhiVCWmsw18c4vuOQfpr8QZ0SLDDzMPRJVSaVndiFSm8+y1Mm7jyTmpu8Jzc
+	S8gZoe/4q9HJlocx4nMGbRBvhBFnxB3e++nf7lkGLlCm/dfyOfbo8FG/QcU6Bw/1
+	UPlUDw==
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjf9f9eq7-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 17:03:34 +0000 (GMT)
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e2f375c5ecso2746732b3a.3
+        for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 09:03:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=cirrus4.onmicrosoft.com; s=selector2-cirrus4-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Kh1Plr/jmpjRQPiH0epfRAx6A11yLkexjDUER3jq45M=;
- b=CFoJPx5Uu4yorxDY3AKOI+q95SRUQv7fTjiCVKWI4R2SxGWnQAJ7pY6SLNy8W11WNKU0EIb0PueupuErMaZ7liYEPD8YqdKcqDklgSZj+8o1ceg7sa0GIdrjtILruObS7MsjYnM7GrNa6xAxMpHD8rkdGH9zz6WJkYgEKuI98zs=
-Received: from MN2PR03CA0018.namprd03.prod.outlook.com (2603:10b6:208:23a::23)
- by BY5PR19MB4082.namprd19.prod.outlook.com (2603:10b6:a03:22b::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Mon, 14 Dec
- 2026 16:52:20 +0000
-Received: from BN2PEPF0000A891.namprd04.prod.outlook.com
- (2603:10b6:208:23a:cafe::ae) by MN2PR03CA0018.outlook.office365.com
- (2603:10b6:208:23a::23) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Mon,
- 14 Dec 2026 16:52:19 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
- IP is 84.19.233.75) smtp.mailfrom=opensource.cirrus.com; dkim=none (message
- not signed) header.d=none;dmarc=fail action=oreject
- header.from=opensource.cirrus.com;
-Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
- opensource.cirrus.com discourages use of 84.19.233.75 as permitted sender)
-Received: from edirelay1.ad.cirrus.com (84.19.233.75) by
- BN2PEPF0000A891.mail.protection.outlook.com (10.167.248.183) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6
- via Frontend Transport; Mon, 14 Dec 2026 16:52:18 +0000
-Received: from ediswmail9.ad.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
-	by edirelay1.ad.cirrus.com (Postfix) with ESMTPS id 79E38406554;
-	Mon, 14 Dec 2026 16:52:17 +0000 (UTC)
-Received: from ediswws06.ad.cirrus.com (ediswws06.ad.cirrus.com [198.90.208.12])
-	by ediswmail9.ad.cirrus.com (Postfix) with ESMTPSA id 64594820273;
-	Mon, 14 Dec 2026 16:52:17 +0000 (UTC)
-From: Richard Fitzgerald <rf@opensource.cirrus.com>
-To: vkoul@kernel.org, yung-chuan.liao@linux.intel.com,
-        pierre-louis.bossart@linux.dev, srini@kernel.org
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org
-Subject: [PATCH v2] soundwire: Remove bus argument from sdw_extract_slave_id()
-Date: Mon, 14 Dec 2026 16:52:17 +0000
-Message-ID: <20261214165217.368627-1-rf@opensource.cirrus.com>
-X-Mailer: git-send-email 2.47.3
+        d=oss.qualcomm.com; s=google; t=1797267813; x=1797872613; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=N3HJdf5MajirT01pfC31XCi3wsoCEY0++bmEKKalqbM=;
+        b=GyW5S9OC8Y2VWZVYxdN8Z62//Bs8cIqcvOPiHwrAcA2vIdz6y25ZGpiUlrhMpv/s3v
+         LPox/xerUPLq0C69irSdjXozQQtKhb2xzMuTH9SeMae9tF538h+F2Iz94/1XrMiwTA+B
+         x5mZ1Qc2DvHdZJZ8gRgPTwCL+G0vcX47AnjsbhwxqsbQ6l48Q02RFSl2musiHn6OiJ7E
+         rs5rfwXeNAVbmu9xvPUtAGjKYGyAOHRD4N3bT55+XSY+dIpA9Xkgxc6BHjEgWJeL4Id/
+         qad/beIa++WFB3/vvH47OrAft8X7mpSvGbicgGzyZaRTJWpoeDKItFPWaoQjYremOqfK
+         ETew==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797267813; x=1797872613;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=N3HJdf5MajirT01pfC31XCi3wsoCEY0++bmEKKalqbM=;
+        b=emIXdPprnkQxHhVxqe+xAN2DpJLCgdJ3G/bAOihivJ9ap08uYzRfW0MS0ZWJAmx+II
+         a0mnCuE+I+U2dpAmVYIxnTbkQKL2IHCFJAp/EsKjL553TL8eYqJpF7Gxq5rGHrRKSqWI
+         CoAv/EDoi+4glZCjRp6KJ9QJACtteol+qXKFBJXQSCVY9eOd1NDyqlRU2p2fxTonJMCU
+         lZyq5pLdzm+uLZAfvr6A9+ip4kDjkQ9TJPGJFyT2hGj5Hib85yoLIPz5w2L3XyQewu8i
+         IjG5BuPqes/J8W7CiFeOx6wfSFWWB2Idy8bPeiwrSK4hJqCVdBiMLV6zsx71qrg6dRcz
+         0j5A==
+X-Forwarded-Encrypted: i=1; AL+hErH/39am5XfXNDSps1BO65Vc+zGN1NXwMgIA7jgdTsXUFIPKXbwycSaR8L0EhJzS0ncWZrC45i7Z/Y6uIkG1@vger.kernel.org
+X-Gm-Message-State: AB4q+uF7ocUD2Zg5WbNJMWtyXmWclcWsyrErzPN8WsNT0hDw6RZKusT6
+	eGvcvlye6JT4Us5MOmLnOgr6VES8T4vM8qDCpYwiVE+1FJswdDijEhTHYJv/UccziaekdSv4PcQ
+	x5ED5kaCDNpT67WNC9nwj2+KVhRd905spmZpFnScdPaA6WeJAGHsXYlmLPCSKHUJIM0Ly
+X-Gm-Gg: AZFdTZdGudiat+bm11uf3oLUgr5vCN42C8bfyzNvQY7DkPrLpLEJP2enosxHa+os5TO
+	w8jZiEpF6mF0DYDwHY/VBXRE4jy+d4YFLoglup6B+XLECVOmO9YQXZ+31bS3C1qOhydkzEEiLk4
+	KsWDi0N9UvHPlAvm+HtUCQwg2r1AgxI+IVQdPfP+00rcCMlBFhGZ+s6li035giYkCfuZ8p7HOqy
+	sv0OdcKGQ1zKXORkqCipv3W6E32pUi9t3lLQiKQ5gPIfn1lmqKabcUReXlwIc4IrHwmLNEnNv6Y
+	CPC0NhPlkF/mX0ihJlBC30cKRAwKh09UznrC+UhaQOa9pEr99SXJ9gNE185rvY8WcuRatx8wcBi
+	VN2Z8i3xbynyFnZjPzHzJ/9nsuGPy70LfE/0mFuFk/BOiAx41SgsHDDZFIQAqpLxbTrTZ5FQwMN
+	4ITYrOJwUfubY8
+X-Received: by 2002:a17:902:e5c3:b0:2ed:1df2:8b35 with SMTP id d9443c01a7336-2f4a93dfb77mr57297995ad.37.1797267812957;
+        Mon, 14 Dec 2026 09:03:32 -0800 (PST)
+X-Received: by 2002:a17:902:e5c3:b0:2ed:1df2:8b35 with SMTP id d9443c01a7336-2f4a93dfb77mr57297405ad.37.1797267812304;
+        Mon, 14 Dec 2026 09:03:32 -0800 (PST)
+Received: from [192.168.1.8] ([106.203.207.244])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b30b2031sm47352965ad.30.2026.12.14.09.03.27
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 09:03:31 -0800 (PST)
+Message-ID: <72f07481-fa66-4404-bf8f-4b1d40e9315e@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 22:33:25 +0530
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -130,223 +116,288 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN2PEPF0000A891:EE_|BY5PR19MB4082:EE_
-Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: 63ea4998-09ad-4089-523e-08df5a029d49
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|61400799027|36860700016|30052699003|23010399003|82310400026|376014|16102099003|18002099003|10067099003|261022105027099003|261021123027099003|261021121427099003|261026121527099003|261026140227099003|261028144727099003|261102130727099003|261102123227099003|261009223027099003|6133799003|56012099006|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	sQRGk0LreuJWaOr5g+gLhvE70Chc9GhFZa+p7EQNVdIzey5N6kQguJ7C+lY2qAUQHUIkRKnisN2JCuO3o6o162YM8cXsvJFX0cEEZ7wThblT+HMiI1++KuUtl18rWJ0kMwPfEP9D8d2jhu2z6qtnGYMclqiO+skeZ1uel0LcoiyA00pR/xa0RMvqeGRXtuUisLRiNkDbEd/Wcy1m/NkVVatv6Amj1Nx0JLmKjYAaAG/iXs+9ELqkZ/5s/0n4XoiuO1KWo6R7+f5KpLjd+rDDRByJGKHIOrOdg5mbAxnw1cuad+4GB76Db5qQNWQvSvcFnqjp3p8mK2rnkFxDmC53PSLMLuiSJLoTyG0Lq/5WcwDOlZpxGS+LDP1zqh/brQTR6Yy+aWXIN2FD3/qhjd8TrCqnzgAeotxBucZ9oeN6ma3BU9WsMSfuzsqFfvI3zY9O7+5qRl3GFPQ4vTy4PWG+wvXrj4Gw756gRRQ5rqudvBlvSgG3pmOAGDJ2K+KQaoVh2qOi5NedfUM5TLXjLOOpzKGqytUExtV/zqjJjbTVnMWGhP6n+5Xz3vYtGY75YND35+Si0JbI0otd+gpAHKTt8fSv0A/UAw2aGdR2McyVR//g/sSL+Xbz/oK3ol+xCH0YTA+bxWFv3WR7KvHW50awhXNHCpDNui3zgfMzBNygA65Lg0N30rdhp7lzUKovnna/
-X-Forefront-Antispam-Report:
-	CIP:84.19.233.75;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:edirelay1.ad.cirrus.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(61400799027)(36860700016)(30052699003)(23010399003)(82310400026)(376014)(16102099003)(18002099003)(10067099003)(261022105027099003)(261021123027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261028144727099003)(261102130727099003)(261102123227099003)(261009223027099003)(6133799003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	WRueoXS5cuh+5sX2oqw6JL3DNtYN+G+sYYBDgHhvuJude1K2e5NhQai5VnKOLZefWl4yGX8iwOF+xQoLfcXXy5A9S2OD/IY2BqbQhjpIDKcDYJ1cszvgyoR2Lz0BYdlhKHJ4WzeFntqVFCqrolWYeh7o7oVuirHAdqdn1lfHDWTw5U7uFmONWeKQ/HqcGMSa+gWxeVULUXpXsB9Kge7qA+Hs0bY1Zb3f2jkd7f89QivYH5hZezzztkud/S74KDpTC3o7LFxcG4o/fgdMOAAmiQOaZUm4+phpUyBkTLn6k4HilRiRUJV9BI5g6vZ6338i0Sib88CLcVeqIa7v6JXywFpxPLq78EyQBIyPDTj59Q543oV3QjKXvHIE78wteo7KsqdLludaNt3Jubjco9jJwQ67ptLyCvaL8V7BOYXuiekc26OrCPO5bcZEE2oPbxtX
-X-Exchange-RoutingPolicyChecked:
-	KdRryO02fYODbgIH+SVvern9OZSpaQvHnpQGhw9RIRzek0gGOPLPBPVNahb9I3M0xtTPQZDj3Tk0wyeKYQWOXFZzuZb48uHNy1m8Ta1fZHOAxIfcsE2Ja7VHMbRJ3qkaA9ue95OEjfh0ouB1PRYMLlmmTBs5Vq8zbQF/MSLPp6x0I1Sof7Zo/RAyBczmvSGeZf2kHsdwgig93etqpe1ckIygVLC+lWiXSQDlfIaQ1eate471NfbkummQFvRbW5C/UK+qIsWJ/1q1dWbOAJaV+zYjLdj6gzsNh6trc4nyq2S/haJAYH+2K7CD1f3FaexJsY87rsgOeEAWznwMFdq54g==
-X-OriginatorOrg: opensource.cirrus.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 16:52:18.3019
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 63ea4998-09ad-4089-523e-08df5a029d49
-X-MS-Exchange-CrossTenant-Id: bec09025-e5bc-40d1-a355-8e955c307de8
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=bec09025-e5bc-40d1-a355-8e955c307de8;Ip=[84.19.233.75];Helo=[edirelay1.ad.cirrus.com]
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-BN2PEPF0000A891.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR19MB4082
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA2NiBTYWx0ZWRfX+L8zQjII0LSr
- JII6QugVKJQ+fPAJOsZlfGaqA4QrYRwwtc0RxATq5ACo50qpZ6noGNAwRjGwqw/P6QfhNDHLuoG
- d6oId9d+Uu+WJJJxMoZmQ/RMxXBr42k=
-X-Authority-Analysis: v=2.4 cv=eYmo7LEH c=1 sm=1 tr=0 ts=6b201ec9 cx=c_pps
- a=1dAPbmINT/BjSfFMotB1Dg==:117 a=h1hSm8JtM9GN1ddwPAif2w==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10 a=RWc_ulEos4gA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=iX4cTi3TZMoOKdANLEfx:22 a=KfkQE9S9VqCBgivYGm0O:22
- a=w1d2syhTAAAA:8 a=CX0iuFbgqn_M9Bnj-RgA:9
-X-Proofpoint-GUID: 7rclB6jRQITB9zFOnmu4CXat5deONXa3
-X-Proofpoint-ORIG-GUID: 7rclB6jRQITB9zFOnmu4CXat5deONXa3
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA2NiBTYWx0ZWRfX54puZmPBYb+f
- aiTSy3MRxMR3oBPXEHIrjeCfLMP0fi2wFSiY34J/sl7COrjPHGNq70qIp3cxqqlCxz75JXCC0OR
- iKn/Y3LUhv+UNDe6e01axxWTxCA5ZcONyv5/mO78doOX0jOjKKkk2YVjWEU3TY0NYoQgct01xoh
- fdA7QDW73RkbaBMbLRnC0cLtL+0hVIo9qBYuR7FucT3dcPIOi0wfM/03ZO7R4znHYOfE1thMA9W
- JBXdxuByuHZqGX+1ndpX6Aj2cebg/VuAdmQ3wtIRt61nbBZSWra95vQbWZt34lmkgMPZre65s47
- 5+nY6qgj4Ix1mjOsDxguif/jTWP5jsAje+C2Qh0g4iD9TaEHAN3w1bgDBJ/iRzXvt/buO9QgnNq
- KvB6xatMWZMTWZhYhkOMSPr0BiGidTycSY6X8gImvbK1Ck38Tme3PvPikCVdljGVXwF/ejWtw62
- GYeyom7TCG42jtDMdTg==
-X-Proofpoint-Spam-Reason: safe
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/3] ASoC: qcom: qdsp6: Fix audio after an ADSP restart
+To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Cc: Srinivas Kandagatla <srini@kernel.org>, Mark Brown <broonie@kernel.org>,
+        Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
+        Takashi Iwai <tiwai@suse.com>,
+        Mohit Sharma <mohit.sharma@oss.qualcomm.com>,
+        Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>,
+        linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, ajay.nandam@oss.qualcomm.com
+References: <20261130075333.43354-1-shengchao.guo@oss.qualcomm.com>
+ <e6afc75e-c599-412f-890c-649049abcf32@oss.qualcomm.com>
+ <ax-JWLN5Dc_jIU6l@QCOM-aGQu4IUr3Y>
+Content-Language: en-US
+From: Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>
+In-Reply-To: <ax-JWLN5Dc_jIU6l@QCOM-aGQu4IUr3Y>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA2NyBTYWx0ZWRfX2r9wS6yQ0LHB
+ Lcf2Hy9cPdCsLv6j/XDjYJOjLbeKgt6AUH0QsZ7DHNV6B59/7dsNLNs5843BYKi2ySvQw0gzkIb
+ zy6xU/gOw1JEiQgNEtOjRte7OVpUVGw10mjxDJ5DQ6PJkWBrJhXR+L0cFAMkHCp9dBRJuuRZmUs
+ UeYDJ0y6tCwU8mIS+CPSxvxEPEwHYyGimNbHLbAt319a2wtom6U6inSmEP0p99DHqb7uwu93/ZN
+ dNtjz7f3NY+5tOWng7udXcSdodqO7PpW0JMODDg+JhR3D7GA0WPLQzTpcO3xiaSh2D8tSwCGizW
+ 3o4VfTizq0ODIyM7CfvJNZIKFUPfELDB3Dhp80G7vKkGSP0Ecb2j257lAoNAg+vt+OX7OnlvvF7
+ jAPfdvlef0lU1f7noW38ubIsrFSu8ToR/3AWJgLPAzU6YitcyO3SdoUlkUUJrvPTdxnFkHcmBsT
+ zEkz0E9HLpnmHvAXcbA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA2NyBTYWx0ZWRfX6laHpVDFNMAV
+ MexZdoEc+vzqG2IJck6czFElAw1Yl/pl09UpENWzVL4JYXUdV2XFiSG46leGGWVj6Cw4uoV8ak0
+ io1EadYGFpnSTA8iUlVJkSyI+grylN0=
+X-Proofpoint-ORIG-GUID: VgqKohraZsabof2oNnzo9JbMrDtR6A5C
+X-Authority-Analysis: v=2.4 cv=Ds7Da2/+ c=1 sm=1 tr=0 ts=6b202166 cx=c_pps
+ a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=fKaJmuHPCQaIh0XIkxCUpg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=dJ8ox40NMbwIYoQYuVIA:9 a=QEXdDO2ut3YA:10
+ a=IoOABgeZipijB_acs4fv:22
+X-Proofpoint-GUID: VgqKohraZsabof2oNnzo9JbMrDtR6A5C
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_04,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 spamscore=0 lowpriorityscore=0 impostorscore=0
+ suspectscore=0 bulkscore=0 phishscore=0 adultscore=0 malwarescore=0
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612140067
 
-The struct sdw_bus * argument to sdw_extract_slave_id() isn't needed for
-the ID conversion that this helper function performs.
 
-The bus argument was only used to get a struct device * for two dev_dbg()
-statements. This forced callers to have a valid struct sdw_bus object just
-to convert an ID from u64 to struct sdw_slave_id.
 
-sdw_extract_slave_id() doesn't have a stub for non-SoundWire builds
-because there's no guaranteed safe stub behavior. An empty function could
-leave uninitialized data in the caller that could then trigger a compiler
-warning. Zero-filling the ID could cause code that compares fields in two
-IDs to unintentionally take the path where IDs match, when we would expect
-it to take the no-match path when SoundWire is disabled. It is safer to
-require the caller to protect this call in code that can be built without
-SoundWire support.
+On 12/14/2026 11:44 AM, Shawn Guo wrote:
+> On Tue, Dec 01, 2026 at 04:25:41PM +0530, Ajay Kumar Nandam wrote:
+> 
+> [...]
+> 
+>> Hi Shawn
+> 
+> Hi Ajay,
+> 
 
-The debug logs are now in utility functions sdw_debug_log_slave_addr() and
-sdw_debug_log_slave_id() that can be used anywhere and only require a
-struct device *. They are split into separate functions because a caller
-may only need to log one or the other type of ID.
+Hi Shawn,
 
-Signed-off-by: Richard Fitzgerald <rf@opensource.cirrus.com>
----
-Changes in V2:
-- Don't delete the logging of the raw u64 address.
-- Explain in the commit message why there isn't a stub for
-  sdw_extract_slave_id().
+Thanks for testing my patch on Nord and explaining the behaviour.
 
- drivers/soundwire/bus.c       | 23 ++++++++++++++++-------
- drivers/soundwire/bus.h       |  2 --
- drivers/soundwire/qcom.c      |  4 +++-
- drivers/soundwire/slave.c     |  4 +++-
- include/linux/soundwire/sdw.h | 13 ++++++++++++-
- 5 files changed, 34 insertions(+), 12 deletions(-)
+I went back and checked the device links on Glymur. With my patch, the 
+managed links created using DL_FLAG_AUTOPROBE_CONSUMER caused the linked 
+audio macro devices and LPI pinctrl to unbind when the clock-controller 
+supplier was removed. The SoundWire controllers themselves were not part 
+of that unbind sequence.
 
-diff --git a/drivers/soundwire/bus.c b/drivers/soundwire/bus.c
-index 15c66effbf4f..267a57e9969a 100644
---- a/drivers/soundwire/bus.c
-+++ b/drivers/soundwire/bus.c
-@@ -794,22 +794,29 @@ static int sdw_assign_device_num(struct sdw_slave *slave)
- 	return 0;
- }
- 
--void sdw_extract_slave_id(struct sdw_bus *bus,
--			  u64 addr, struct sdw_slave_id *id)
-+void sdw_extract_slave_id(u64 addr, struct sdw_slave_id *id)
- {
--	dev_dbg(bus->dev, "SDW Slave Addr: %llx\n", addr);
--
- 	id->sdw_version = SDW_VERSION(addr);
- 	id->unique_id = SDW_UNIQUE_ID(addr);
- 	id->mfg_id = SDW_MFG_ID(addr);
- 	id->part_id = SDW_PART_ID(addr);
- 	id->class_id = SDW_CLASS_ID(addr);
-+}
-+EXPORT_SYMBOL(sdw_extract_slave_id);
- 
--	dev_dbg(bus->dev,
-+void sdw_debug_log_slave_addr(struct device *dev, u64 addr)
-+{
-+	dev_dbg(dev, "SDW Slave Addr: %llx\n", addr);
-+}
-+EXPORT_SYMBOL(sdw_debug_log_slave_addr);
-+
-+void sdw_debug_log_slave_id(struct device *dev, const struct sdw_slave_id *id)
-+{
-+	dev_dbg(dev,
- 		"SDW Slave class_id 0x%02x, mfg_id 0x%04x, part_id 0x%04x, unique_id 0x%x, version 0x%x\n",
- 		id->class_id, id->mfg_id, id->part_id, id->unique_id, id->sdw_version);
- }
--EXPORT_SYMBOL(sdw_extract_slave_id);
-+EXPORT_SYMBOL(sdw_debug_log_slave_id);
- 
- bool is_clock_scaling_supported_by_slave(struct sdw_slave *slave)
- {
-@@ -862,7 +869,9 @@ static int sdw_program_device_num(struct sdw_bus *bus, bool *programmed)
- 			((u64)buf[2] << 24) | ((u64)buf[1] << 32) |
- 			((u64)buf[0] << 40);
- 
--		sdw_extract_slave_id(bus, addr, &id);
-+		sdw_debug_log_slave_addr(bus->dev, addr);
-+		sdw_extract_slave_id(addr, &id);
-+		sdw_debug_log_slave_id(bus->dev, &id);
- 
- 		found = false;
- 		/* Now compare with entries */
-diff --git a/drivers/soundwire/bus.h b/drivers/soundwire/bus.h
-index 44e4f5193917..f1b4a493f1eb 100644
---- a/drivers/soundwire/bus.h
-+++ b/drivers/soundwire/bus.h
-@@ -19,8 +19,6 @@ static inline int sdw_acpi_find_slaves(struct sdw_bus *bus)
- #endif
- 
- int sdw_of_find_slaves(struct sdw_bus *bus);
--void sdw_extract_slave_id(struct sdw_bus *bus,
--			  u64 addr, struct sdw_slave_id *id);
- int sdw_slave_add(struct sdw_bus *bus, struct sdw_slave_id *id,
- 		  struct fwnode_handle *fwnode);
- int sdw_master_device_add(struct sdw_bus *bus, struct device *parent,
-diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
-index 65add9a74ffd..41340525280e 100644
---- a/drivers/soundwire/qcom.c
-+++ b/drivers/soundwire/qcom.c
-@@ -747,7 +747,9 @@ static int qcom_swrm_enumerate(struct sdw_bus *bus)
- 			((u64)buf1[2] << 24) | ((u64)buf1[1] << 32) |
- 			((u64)buf1[0] << 40);
- 
--		sdw_extract_slave_id(bus, addr, &id);
-+		sdw_debug_log_slave_addr(bus->dev, addr);
-+		sdw_extract_slave_id(addr, &id);
-+		sdw_debug_log_slave_id(bus->dev, &id);
- 		found = false;
- 		ctrl->clock_stop_not_supported = false;
- 		/* Now compare with entries */
-diff --git a/drivers/soundwire/slave.c b/drivers/soundwire/slave.c
-index a7d2938b031d..4176c89764d7 100644
---- a/drivers/soundwire/slave.c
-+++ b/drivers/soundwire/slave.c
-@@ -135,7 +135,9 @@ static bool find_slave(struct sdw_bus *bus,
- 	if (link_id != bus->link_id)
- 		return false;
- 
--	sdw_extract_slave_id(bus, addr, id);
-+	sdw_debug_log_slave_addr(bus->dev, addr);
-+	sdw_extract_slave_id(addr, id);
-+	sdw_debug_log_slave_id(bus->dev, id);
- 
- 	return true;
- }
-diff --git a/include/linux/soundwire/sdw.h b/include/linux/soundwire/sdw.h
-index b8f5ad39e9b3..f59f1d8034ef 100644
---- a/include/linux/soundwire/sdw.h
-+++ b/include/linux/soundwire/sdw.h
-@@ -1089,7 +1089,7 @@ int sdw_bus_clk_stop(struct sdw_bus *bus);
- int sdw_bus_exit_clk_stop(struct sdw_bus *bus);
- 
- int sdw_compare_devid(struct sdw_slave *slave, struct sdw_slave_id id);
--void sdw_extract_slave_id(struct sdw_bus *bus, u64 addr, struct sdw_slave_id *id);
-+void sdw_extract_slave_id(u64 addr, struct sdw_slave_id *id);
- bool is_clock_scaling_supported_by_slave(struct sdw_slave *slave);
- 
- int sdw_bpt_send_async(struct sdw_bus *bus, struct sdw_slave *slave, struct sdw_bpt_msg *msg);
-@@ -1124,6 +1124,9 @@ int sdw_nwrite_no_pm(struct sdw_slave *slave, u32 addr, size_t count, const u8 *
- int sdw_update(struct sdw_slave *slave, u32 addr, u8 mask, u8 val);
- int sdw_update_no_pm(struct sdw_slave *slave, u32 addr, u8 mask, u8 val);
- 
-+void sdw_debug_log_slave_addr(struct device *dev, u64 addr);
-+void sdw_debug_log_slave_id(struct device *dev, const struct sdw_slave_id *id);
-+
- #else
- 
- static inline int sdw_stream_add_slave(struct sdw_slave *slave,
-@@ -1216,6 +1219,14 @@ static inline int sdw_update_no_pm(struct sdw_slave *slave, u32 addr, u8 mask, u
- 	return -EINVAL;
- }
- 
-+static inline void sdw_debug_log_slave_addr(struct device *dev, u64 addr)
-+{
-+}
-+
-+static inline void sdw_debug_log_slave_id(struct device *dev, const struct sdw_slave_id *id)
-+{
-+}
-+
- #endif /* CONFIG_SOUNDWIRE */
- 
- /**
--- 
-2.47.3
+The earlier validation on Kodiak and Glymur also included some 
+additional lifecycle fixes that I had not mentioned in my previous reply:
+
+https://lore.kernel.org/all/20261203-ak-gt-reset-gpio-aux-recreate-v1-1-7795ec3fcbd9@oss.qualcomm.com/
+
+-  controller lifecycle fixes on unbind/reprobe
+
+https://lore.kernel.org/all/20261203-ak-gt-soundwire-qcom-mmrole-rework-v1-0-046ce68c8b0e@oss.qualcomm.com/
+
+- recreate auxiliary device when backing GPIO chip is replaced
+
+https://lore.kernel.org/all/20261203-ak-gt-wcd9378-defer-scp-init-v1-1-33d834e8d307@oss.qualcomm.com/
+
+- defer SoundWire SCP init until attachment
+
+These addressed issues encountered during controller and codec 
+teardown/reprobe. So the earlier SSR result was with the complete patch 
+stack, not just my local QDSP6 device-link change.
+
+After reviewing your approach, I moved the Glymur validation to your 
+persistent clock-controller implementation. Keeping the controller alive 
+and restoring the DSP clock requests avoids depending on consumer 
+teardown and reprobe.
+
+With your v2 series, ADSP stop/start completed, but playback initially 
+failed because the SoundWire controller remained registered while its 
+hardware state was lost across the restart.
+
+I worked on the additional SoundWire recovery changes and posted them here
+
+https://lore.kernel.org/all/20261214-sdw-ssr-recovery-final4-v1-v1-0-79dcb5b3d7dc@oss.qualcomm.com/
+
+With your three patches, Mohit's GPR callback-registration fix and the 
+SoundWire recovery changes, I've validated four consecutive ADSP 
+restarts on Glymur CRD using next-20261209. Playback passed 20/20 
+attempts and capture worked.
+
+Thanks
+Ajay Kumar Nandam
+
+
+
+
+> Sorry for the late reply!
+> 
+>> I have been working independently on the same clock-controller lifetime
+>> issue after an ADSP restart, and I took a slightly different approach.
+>>
+>> In my case, the clock-controller device is still destroyed and recreated.
+>> During the new provider's probe(), before the provider is marked bound, I
+>> re-add the consumer links using device_link_add(...,
+>> DL_FLAG_AUTOPROBE_CONSUMER). The links are therefore dormant when probe()
+>> returns, and device_links_driver_bound() subsequently picks up the consumers
+>> for reprobe. I have validated this across repeated ADSP restart cycles on
+>> Kodiak & Glymur setups.
+>>
+>> I saw your comment that you tried re-adding the device link but the consumer
+>> was not automatically reprobed. Do you remember where in the provider
+>> lifecycle you added the link? I'm wondering whether the difference is that
+>> mine is added from inside the provider's probe() before it returns.
+>>
+>> below is my patch so you can compare the two approaches.
+> 
+> Thanks for sharing the patch.
+> 
+> I didn't re-add the link from the provider.  What I tested was the
+> initial fw_devlink link pointing at the clock controller instead of the
+> remoteproc device.  With that, the consumers get unbound when the DSP
+> stops, but nothing re-creates the link for the new controller device, so
+> they are never probed again.  Your patch fills exactly that gap.
+> 
+> However, it only works for consumers that are already unbound when the
+> link gets added.  With the stock fw_devlink link to the remoteproc
+> device, the consumers stay bound across the DSP stop.  When your link is
+> added from the new provider's probe, device_link_init_status() puts it
+> in DORMANT (supplier probing, consumer bound), device_links_driver_bound()
+> moves it to AVAILABLE, and driver_deferred_probe_add() is a no-op for an
+> already bound consumer.  The consumer keeps the clk handles it got from
+> the old provider, which are on clk_nodrv_ops by then.  On the next stop,
+> device_links_unbind_consumers() only unbinds consumers of ACTIVE links,
+> so it isn't unbound then either.
+> 
+> I tested your patch on Nord.  The sound card comes back after an ADSP
+> restart, but playback still fails:
+> 
+>    pcm1681 0-004c: Failed to enable sck: -6
+>    pcm1681 0-004c: ASoC error (-6): at snd_soc_pcm_component_pm_runtime_get() on pcm1681.0-004c
+> 
+> After the restart, pcm1681's only link on the DSP side is the boot-time
+> one to the remoteproc device, and the codec is still bound to its driver:
+> 
+>    # ls /sys/class/devlink | grep 0-004c
+>    i2c:0-004c--platform:sound
+>    platform:4c00000.remoteproc--i2c:0-004c
+>    platform:f100000.pinctrl--i2c:0-004c
+>    platform:regulator-3p3-dac--i2c:0-004c
+>    platform:regulator-5p0-dac--i2c:0-004c
+>    regulator:regulator.32--i2c:0-004c
+>    regulator:regulator.33--i2c:0-004c
+>    # readlink /sys/bus/i2c/devices/0-004c/driver
+>    ../../../../../../../bus/i2c/drivers/pcm1681
+> 
+> On your Kodiak/Glymur setups, are the consumers actually unbound when
+> the ADSP stops, and if so, what unbinds them?  I'd like to understand why
+> it works there.
+> 
+>> Signed-off-by: Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>
+>> ---
+>>   sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c | 53 ++++++++++++++++++++++
+>>   1 file changed, 53 insertions(+)
+>>
+>> diff --git a/sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c
+>> b/sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c
+>> index 94d96130245e..3cafdfee4e7e 100644
+>> --- a/sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c
+>> +++ b/sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c
+>> @@ -8,6 +8,7 @@
+>>   #include <linux/device.h>
+>>   #include <linux/platform_device.h>
+>>   #include <linux/of.h>
+>> +#include <linux/of_platform.h>
+>>   #include <linux/slab.h>
+>>   #include <dt-bindings/sound/qcom,q6dsp-lpass-ports.h>
+>>   #include "q6dsp-lpass-clocks.h"
+>> @@ -126,6 +127,55 @@ static struct clk_hw *q6dsp_of_clk_hw_get(struct
+>> of_phandle_args *clkspec,
+>>   	return ERR_PTR(-ENOENT);
+>>   }
+>>
+>> +/*
+>> + * Recreate provider-owned clock links after an audio DSP restart.
+>> fw_devlink
+>> + * creates these links only for the provider instance seen during boot.
+>> + */
+>> +static void q6dsp_link_consumers(struct platform_device *pdev)
+>> +{
+>> +	struct device_node *prov_np = pdev->dev.of_node;
+>> +	struct device_node *cnp = NULL;
+>> +
+>> +	for_each_node_with_property(cnp, "clocks") {
+>> +		struct device_link *link;
+>> +		struct of_phandle_args args;
+>> +		struct platform_device *cdev;
+>> +		bool refs_this = false;
+>> +		int i, n;
+>> +
+>> +		/* A disabled node is never populated as a device; skip it. */
+>> +		if (!of_device_is_available(cnp))
+>> +			continue;
+>> +
+>> +		n = of_count_phandle_with_args(cnp, "clocks", "#clock-cells");
+>> +		for (i = 0; i < n; i++) {
+>> +			if (of_parse_phandle_with_args(cnp, "clocks",
+>> +						       "#clock-cells", i, &args))
+>> +				continue;
+>> +			if (args.np == prov_np)
+>> +				refs_this = true;
+>> +			of_node_put(args.np);
+>> +			if (refs_this)
+>> +				break;
+>> +		}
+>> +		if (!refs_this)
+>> +			continue;
+>> +
+>> +		cdev = of_find_device_by_node(cnp);
+>> +		if (!cdev)
+>> +			continue;
+> 
+> of_find_device_by_node() only finds platform devices.  pcm1681 is an
+> I2C device, so no link is created for it at all, and the same goes for
+> any SoundWire or SPI consumer.
+> 
+> There are also a couple of more general concerns:
+> 
+>   - Even when it works, every consumer of a DSP clock (macros, LPI
+>     pinctrl, codecs, and with them the sound card) is torn down and
+>     probed again on every DSP restart.
+> 
+>   - It walks the whole device tree on every provider probe, redoing in
+>     one driver what fw_devlink does in the driver core.
+> 
+> That's why my series keeps the clock controller device alive across DSP
+> restarts instead.  The consumers' clk handles then stay valid, and
+> q6dsp_clock_dsp_up() requests the clocks they had prepared again once
+> the DSP is back.
+> 
+> Shawn
+> 
+>> +
+>> +		/* Persistent managed link; probe ordering only, not runtime PM. */
+>> +		link = device_link_add(&cdev->dev, &pdev->dev,
+>> +				       DL_FLAG_AUTOPROBE_CONSUMER);
+>> +		if (!link)
+>> +			dev_warn(&pdev->dev, "failed to link clock consumer %s\n",
+>> +				 dev_name(&cdev->dev));
+>> +
+>> +		put_device(&cdev->dev);	/* of_find_device_by_node() ref */
+>> +	}
+>> +}
+>> +
+>>   int q6dsp_clock_dev_probe(struct platform_device *pdev)
+>>   {
+>>   	struct q6dsp_cc *cc;
+>> @@ -180,6 +230,9 @@ int q6dsp_clock_dev_probe(struct platform_device *pdev)
+>>
+>>   	dev_set_drvdata(dev, cc);
+>>
+>> +	/* Recreate links while they are still dormant for autoprobe. */
+>> +	q6dsp_link_consumers(pdev);
+>> +
+>>   	return 0;
+>>   }
+>>   EXPORT_SYMBOL_GPL(q6dsp_clock_dev_probe);
+>> -- 
+>> 2.43.0
 
