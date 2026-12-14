@@ -1,54 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239284;
-	b=SqlVfQRGgIqU7kSZgCfB/LFhffzLuuuHy+749OaKMzLMs+CoPZ13H29uhrJypIQ8ARl5
-	 v2+Gkt8psf5BlmcoFiWcLSCgx0Zs7wcwI7tvj3a9gHT+83pOWLvp6/iVTnNUo4zAcMAkb
-	 aBJMFrublRHr6fQATbCpB53eWs5OuFJOvzl8/3Xn7Ln6uQvyfEcQPWkCEwwRI8Oz4gGxX
-	 A9YAGwAqDVMisSAwF9jdzOZBR3uhpI8vBsse2kGw2k4AjU2GgaLVWYSWQ5q0DpENfMOCx
-	 eLIk7A+8tHWM4cxvsVxxPOk/JRdhzXbD7XvAyqii97kytaszyNbl4MU3RvgbgSgHu8w==
+	t=1797239349;
+	b=wp7HN43NTWXjJ0J2R9SHze4Tj7ya+AnRz3GWVNyKrbniXiT/G+Q/NoSBP0NAwsxyCl0c
+	 GyKjfar8TLS7wjCnxJr6I407d7PZqH2DocQyrf+qZ80nis7Ne/OjIAMSDgzWGsplPbWIw
+	 1NmyJuC+22gr524XPWxSkdLhqZnRYqpZA1My6L2GGJMxyGOLozUdoYxbc2qyXsS1ljmTM
+	 WdxC1ar2x5KXyxizS/4t2QCckyMnyIWEoPi5MLWULc6NF6+3s6b9W/f5ZfSG2797vajMa
+	 mE/Vhcu6onsoO7xxzYyjYkAqoukD4XU+Rj5hRL4/D/Q5KU89P4FGEJSIg4IAK/TTdZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239284;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8StKfBIfQ3omUWwSOnA+OrGFsEV+dDLTs/uLpz/ypLg=;
-	b=4XJpB2PmtyfFtP1R3UTMaTdI90T9T533zJnFZjOLXl2rvfs2mtjxl7QWJblqGosp/E+q
-	 5il+B+/AySoHDu2QbvQ1u1BeP6RPWTsoVyl8Qzg1uSeszzJ0lOTwlDKBQ55Po/nLg2Rn1
-	 B2wuAOOwOIhc3EsuVHc3oX5xQ9xZC2pcqLTTpfSh3whEMM5r9ff8RGYgJ6IIQOanYKkAk
-	 ga0korFCiwHBQbiEBamjZLhOdd+VAoY/l+zgQPqK5qnfiJ0qpztyaW137D4UywY4Rb0t/
-	 M3YGdtIAfaJVvMO1BHusKKWv1SYpH+uxtGA9qKXfNIs3Dr7ulVygrw9IxvoeMiAvpCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239349;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=RxvGEyjPvtT1v/7lTD18xBA5IMpareHMW/K/b7Xu1l4=;
+	b=0JgBhnFFDcqEtBWpkLl02MftZh+sFj2SaQrRGDeATaOs0FWxpFYq3kD3x1l8uxf9u9xf
+	 ba3tKOJDpb6rfy2mbEtvn4DOOfzY9uNPX5WcHwkxbkYTmonbmD2cRcboZMS5CHwKaxrxF
+	 5kSSJZaCjF/YRrlZVkJ7g7ibzm85YRmU3tzaAJgU5+WwNC9OQ61mqcOH7OigOSqYN9vUv
+	 95sM/LsXRol6Qg0SRUDG3HVHpt60I4qXPr7vyc+xU7RIwxuupPsa3bX/3HJ0aUjOZmiDc
+	 XYwwKs8FsZd4A96lkZak0ikfYJ7giSj/wy3Olvk+N5CzHg9pjlmCtUAvc8nKOTIL8yA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoEVF5TG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fhVCAmbN;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="cA/7DNgX";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F5C96073958;
-	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9842606F0CE
+	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 09:09:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9842606F0CE
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoEVF5TG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DB021F01824;
-	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239283;
-	bh=8StKfBIfQ3omUWwSOnA+OrGFsEV+dDLTs/uLpz/ypLg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RoEVF5TGmftQi9C/sJClArOVMzD972dl5GyAnHinSjByc9er+qQ7JlCqeF0IBKN4d
-	 W/v+IA0yz1ZSx76HcT59pTSeloBxinngG78niyqHd9lf/wCrkl+jgwR5JL1X8fxJtB
-	 KpCysCo0CBBZWi3vrS7n1njWoyS3dBYEZuY+tcPYhPPsIJpnyy6ymI/18w8CIKd4Hp
-	 p/KZIxWRG1YgDm+sl+W7cb5kRPXPVI0T+O2SS3T7bcvwTJgT9ldlYR1tiVPitvWNkN
-	 6pV0fbEvJGfYDX17+PGBxZyr5IpjGJLyvDv19oQbQ8p7iemt4MzRxPhgHzhYH8T0zF
-	 UoFfERVqqIUrg==
-Date: Mon, 14 Dec 2026 10:08:01 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: stable@vger.kernel.org, abhinav.kumar@linux.dev, 
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, mchehab@kernel.org, 
-	dikshita.agarwal@oss.qualcomm.com, linux-media@vger.kernel.org, vikash.garodia@oss.qualcomm.com
-Subject: Re: [PATCH] media: iris: set drvdata before registering the video
- device
-Message-ID: <20261214-crab-of-splendid-honeydew-6e0ae0@quoll>
-References: <20261212043748.2932141-1-yuanfuxie@stu.pku.edu.cn>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fhVCAmbN;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cA/7DNgX
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7VLOD1449864
+	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 09:09:07 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	RxvGEyjPvtT1v/7lTD18xBA5IMpareHMW/K/b7Xu1l4=; b=fhVCAmbNDxrH/mZw
+	qHuKpKGTkn8+/cgYR4tMhaohTcbB6QzvZwWMbckbv1VPgwf7TOJ3oJO+JdM93bhg
+	2Z8gd8TTZ45zmuQtSkePP+EXw+riCLP3Fus5wVfCzmel4KHal98yGvLEE8hVb7Zf
+	AD6/mSKHnLBbzsnF7AICc0r2WKR6SaoDA95uD7Cjg0tKFkkUZ2YDhHLd8GvL5LLi
+	Xkkc07OXEnE6EE5CwDL93tkaSEtvXYvECrAk1AcxWdYePXAk1EkbLbqRt+eCFy1Y
+	Ykv0DyPNghFC08Sc/g2Yv9SmyWiCwlSbyZVsu2jppmI6AJzVikM0kO0YBoA52thR
+	CngEww==
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyfhd8hs-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 09:09:07 +0000 (GMT)
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-ce1ba3fb3d7so525849a12.0
+        for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 01:09:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797239347; x=1797844147; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RxvGEyjPvtT1v/7lTD18xBA5IMpareHMW/K/b7Xu1l4=;
+        b=cA/7DNgXkf85xZsAQ0LyMFABhCBZauX9xNrIPb6fV+z8VKEO8hvTW/E6+SM7y9esnm
+         vpRkHLdkmf4utfplLW8D4KF+BZCq01TLKrsZlIErl6SynnKLnp3IkzhscZi6Q13EiHZQ
+         drN1iRUkI0LXK3lXYW4qkyyN8nbJd/jENPPpFl8ezJPVt1ntotUrUuZYq81VzaF9T2A1
+         IuF9AjsOTdTJYzE49g3n8EfpLeCDvxrSSiC9N48cXX1mHPdYBQqKeU1Xg2kNZFh4ZOSv
+         pgjt5C+cCzpZKPK3QKxb232s2tPXqiwo2pjYaEvg4/H4CJU5Ww4Z1J+cD1anUsSUHTzg
+         qg6Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797239347; x=1797844147;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RxvGEyjPvtT1v/7lTD18xBA5IMpareHMW/K/b7Xu1l4=;
+        b=wGMdGUD8/OxMt0v3+WTJOCnqjf8yjyrBuXXlAz2IUrPZO42f/pLYqiD3xcQyLTEM3w
+         8en8ArVKV2b0giXcAqF0SKY8JsN/fLRpLNtPtAqCIbhLwu+ws+9/W2evZW1sq277dFm5
+         5VorhyjFEoLg7KDzuzMzSh2Ct6opEQgi9hnYjjmPS8oNbELmw4WAAkFxVNTeh3R4X4pE
+         cbVpQUlXnEoDwEvd/3V6UHbYAWnV2uR6WpvcnYDwdUnWvUsMtU53se66JswBnMQsJCYp
+         oR2fXu2HjOo1yonRx1nsS/dVr2yI0KwH3frZKkfJnWhX2rhcEN5VgrWwmOU1IxVtgYAh
+         7Pxg==
+X-Gm-Message-State: AB4q+uFmabmxEs75weNZHu1Qbyqh908igj/4n/2+TOyv52jUGWG4+cyI
+	xZniInwPAyqjPoqhdOw3Xrt0S1MyacKAEGTE0IYsrQHrF+9yRYqqmLat0F8R3gDOnkoWEiZyRmB
+	/aS0mvoFkfOgV5DXnaUYHewT0WGxqDEaQ3u+7ARckNHHbzrc7bZb3RjRi7xK10hG/N1Y4
+X-Gm-Gg: AZFdTZf6yr+1hX2zH+BWOf6xlUBwRRiXd/A8+vph44BURBbAgRcIR8z/PJvjGAFoeUh
+	vpV1He8QPxKjtrgrI3Ne/ig61TSFS8cKN+NiOv/YnTv00Lvv2E0lcVPgTB5ZrqvkzlrNOZKZp6p
+	02wEGMm0kUyx7lC7klmlivHfqGCUGqOMCxVMiejeABem9l5qyB3P2Hgv6IXi/Kr7AEWAbmlQssh
+	BPWRmicZ+61RTO+Q4uiZAb2FJ8lknQHGnOdIm/GITQY44XrnLsnjP7/nIQu9iZHXh87y6BJHMG7
+	NSma07cN4irY340UbvOakOv9JXhzohUrjXhZZYHVVMeI7Y1FH3oEXDIsXYKde0rcA07o/Q+A9/T
+	m1ctgVvtpUEvLO6X82iM3ViM7bXVzlFyvJpJAJ4/qlKu9FtVh7LM83KxwW8lxPSYGuYDB2uuVdT
+	TwN2gPBBPBcTmXYOgzjej2+sAJZ5T3KJACJyOxLzkp5SL1kvWS9bVqVgBEGkwuuo2GZg==
+X-Received: by 2002:a17:903:32c9:b0:2f0:b599:8c98 with SMTP id d9443c01a7336-2f4a92dae09mr43055805ad.42.1797239346457;
+        Mon, 14 Dec 2026 01:09:06 -0800 (PST)
+X-Received: by 2002:a17:903:32c9:b0:2f0:b599:8c98 with SMTP id d9443c01a7336-2f4a92dae09mr43055565ad.42.1797239345971;
+        Mon, 14 Dec 2026 01:09:05 -0800 (PST)
+Received: from [10.79.117.95] (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b9d22fsm36586255ad.67.2026.12.14.01.09.02
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 01:09:05 -0800 (PST)
+Message-ID: <5399f875-287a-4562-8cbb-6c1856315f27@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 14:39:01 +0530
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -58,96 +114,78 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261212043748.2932141-1-yuanfuxie@stu.pku.edu.cn>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] dt-bindings: interconnect: qcom,bwmon: document the
+ Seca CPU BWMON
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        Krzysztof Kozlowski <krzk@kernel.org>,
+        Georgi Djakov <djakov@kernel.org>, Rob Herring <robh@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
+        devicetree@vger.kernel.org
+References: <20261214-seca-bwmon-v2-1-ca0ee4ee690c@oss.qualcomm.com>
+Content-Language: en-US
+From: Pankaj Patil <pankaj.patil@oss.qualcomm.com>
+In-Reply-To: <20261214-seca-bwmon-v2-1-ca0ee4ee690c@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAzNiBTYWx0ZWRfX8n1QJvJML4Xf
+ XkcQ5vb258RLi/IjUV1WwCwHxFDy2/ghHbC2oyzqMR4aFeVPrqzqspsudExFVuaFxazQQT7MxZd
+ hqeS6JypsNznXDB1cijcsrBIUr9Am4N8A69cI2qA9nYj7YTuXse2rLjj8CLap4tnXO1T+K+GQ3p
+ xCLRfPLchsCGqmHDr2FqUCjkP7j8WgZJH7DxlHHNH2OkNpcacG/Kx5MfeW4gjVm6jwL78mLtwOi
+ hACmnIDG6UYfe4o8sRUa5toMCz6wAppgdbTvyAdA9rgbGv334zF3V03Cg/d3QnQ4+1OrZXDYLkR
+ YSoqbJdpKNYsekC7vlCejMxpbFNF/LGn+w79Wo6lmJ0IaLWoXlmuwjozpxMmXxi+T4ucKekGowU
+ KdbIyo3T9XGwduIDTYMF3lSZ9wCUoFCmTa2jyl7oGKeYvIZZ3oEamGke/MW1mPmR9AJHG5fVWb4
+ ZhX3qVHGDo5/+V3au1w==
+X-Proofpoint-GUID: wRDwCf3wgDqunVPKYclFYOAEJxCq0_qv
+X-Proofpoint-ORIG-GUID: wRDwCf3wgDqunVPKYclFYOAEJxCq0_qv
+X-Authority-Analysis: v=2.4 cv=M6nYuCws c=1 sm=1 tr=0 ts=6b1fb233 cx=c_pps
+ a=rz3CxIlbcmazkYymdCej/Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=7v0wRLa3ajwo43ibRJ0A:9 a=QEXdDO2ut3YA:10
+ a=bFCP_H2QrGi7Okbo017w:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAzNiBTYWx0ZWRfXymu/HA9GAvHI
+ GVqWpQOdIsKVwaMRrNodhTKxzqZi6fmWxgUtv0h1OsjTHskBEllUBFnPbzhsVwJdmHAxUL4CROH
+ JlqUPXIFrmIMNh7b8l7ZVpOgbx11IDk=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 impostorscore=0 lowpriorityscore=0 malwarescore=0 adultscore=0
+ spamscore=0 suspectscore=0 phishscore=0 bulkscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140036
 
-
-On Sat, 12 Dec 2026 12:37:47 +0800, Yuanfu Xie wrote:
-> iris_register_video_device() calls video_register_device() before
-> video_set_drvdata().  video_register_device() fully exposes the device
-> before it returns: the char device is added with cdev_add(), the device
-> is registered with device_register() (which emits KOBJ_ADD and creates
-> the /dev/videoN node), and V4L2_FL_REGISTERED is set, so a process with
-> access to the node can open it at that point.  The driver private data,
-> however, is only attached two statements later.
+On 12/14/2026 2:37 PM, Bartosz Golaszewski wrote:
+> Document the CPU bandwidth monitors on the Qualcomm Seca platform.
 > 
-> An open() arriving inside this window reaches iris_open(), which
-> immediately does video_drvdata(filp); the returned pointer is NULL
-> because video_device_alloc() zero-initializes the video_device and
-> nothing else writes driver_data.  iris_open() has no check for this and
-> passes core->dev to pm_runtime_resume_and_get(), dereferencing NULL.
-> Opening the node inside that window gives:
-> 
->  BUG: KASAN: null-ptr-deref in iris_open+0x80/0x780 [qcom_iris]
->  Read of size 8 at addr 0000000000000000 by task cat/90
-> 
->  Call Trace:
->   <TASK>
->   kasan_report+0x96/0xd0
->   ? iris_open+0x80/0x780 [qcom_iris]
->   iris_open+0x80/0x780 [qcom_iris]
->   v4l2_open+0x11a/0x250
->   chrdev_open+0x159/0x370
->   do_dentry_open+0x253/0x850
->   vfs_open+0x5a/0x1b0
->   path_openat+0x96d/0xe40
->   do_file_open+0x17c/0x2a0
->   </TASK>
-> 
-> Move video_set_drvdata() before video_register_device().  The statement
-> only depends on the local vdev and core, both already valid at that
-> point.  If video_register_device() fails, the device is released through
-> err_vdev_release without ever being usable, so the earlier drvdata
-> assignment cannot be observed on that path.
-> 
-> Fixes: 38506cb7e8d2 ("media: iris: add platform driver for iris video device")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 > ---
-> Tested on a 7.3-based x86_64 debug kernel (KASAN + LOCKDEP) with the
-> unmodified driver built out-of-tree.  The race window was widened to
-> 3 seconds by holding probe right after video_register_device() returns
-> (kprobe), and the platform device was created by a helper module since
-> the test kernel has no device tree; the driver code itself is untouched.
-> An open("/dev/video0") inside the widened window hits "BUG: KASAN:
-> null-ptr-deref in iris_open+0x80/0x780 [qcom_iris]" (3/3 runs); with
-> only this patch applied, the same run produces no BUG, Oops or WARNING
-> (1/1 run).  Applied to torvalds/master b83b037f934e and checkpatch.pl
-> --strict is clean; no runtime test was done on master.  A reproducer is
-> available privately on request.
+> Changes in v2:
+> - Put the new compatible in correct alphabetical order
+> - Link to v1: https://patch.msgid.link/20261211-seca-bwmon-v1-1-e9e55c837148@oss.qualcomm.com
+> ---
+>  Documentation/devicetree/bindings/interconnect/qcom,msm8998-bwmon.yaml | 1 +
+>  1 file changed, 1 insertion(+)
 > 
->  drivers/media/platform/qcom/iris/iris_probe.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/Documentation/devicetree/bindings/interconnect/qcom,msm8998-bwmon.yaml b/Documentation/devicetree/bindings/interconnect/qcom,msm8998-bwmon.yaml
+> index 0f7f512fd66debeff999daae9ae20af571c24e5d..49edaedb5720bfea0364f1c5de90f00fea8e0727 100644
+> --- a/Documentation/devicetree/bindings/interconnect/qcom,msm8998-bwmon.yaml
+> +++ b/Documentation/devicetree/bindings/interconnect/qcom,msm8998-bwmon.yaml
+> @@ -39,6 +39,7 @@ properties:
+>                - qcom,sc7280-cpu-bwmon
+>                - qcom,sc8280xp-cpu-bwmon
+>                - qcom,sdm845-cpu-bwmon
+> +              - qcom,seca-cpu-bwmon
+>                - qcom,sm6115-cpu-bwmon
+>                - qcom,sm6350-llcc-bwmon
+>                - qcom,sm8250-cpu-bwmon
 > 
+> ---
+> base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+> change-id: 20261211-seca-bwmon-6b5584fc3065
+> 
+> Best regards,
 
-You sent multiple independent patches, to multiple independent
-subsystems. The amount of these patches clearly suggest this was
-AI generated and most likely not tested.
-
-More importantly, you sent all this work without properly organizing
-relevant patches into patchsets. This makes reviewing difficult
-and might cause multiple reviewers to address the same issue.
-Replying to the entire set is impossible and requires handling each
-patch independently, instead of applying or discarding the set.
-Maintainers also won't see the bigger picture of your work. Quite
-worrying.
-
-Please read kernel documentation BEFORE posting more work. It will
-explain you how to identify subsystems, how to organize your work per
-subsystem (so a patchset grouping multiple patches with a short cover
-letter), how to document the issue discovery method and what was
-or was not tested.
-
-It looks like you are doing the same approach as infamous last try from vulab.
-To remind: some maintainers marked everything from vulab as spam. Lesson to
-learn for you (my expectation was that you should NOT repeat known and obvious
-mistakes, but clearly doing any homework before posting thousands of emails is
-too much to ask).
-
-Best regards,
-Krzysztof
-
-
-
-
+Reviewed-by: Pankaj Patil <pankaj.patil@oss.qualcomm.com>
