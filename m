@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797222762;
-	b=byI8HRJKmKHyLeqck4xXZZfV4hJCwXbZ+mb+kdPOvKtenDnqHn6rI+5KI2NvGVpnb8li
-	 hfBg/NglJhHs6JAh1jpo7GDd8FOHAtD/Uo8qyNmNUESGxdfEs0GXieUkNAtARxr/WhR4t
-	 JUtEhuEVHFm5by/ewdmaIgeQs46WLBOUXoeNsZYMGbANy2NjqbgGja22q4+GHD7RQNEXs
-	 3pf431ijq8odkUO1kTImeZelMYHpxEgWQC4cMXBjIhtxiYV0JeU3En3Dd8phzqOx8A0M8
-	 auzMZMPRi7NFUtXA8/3QwvxZak/yBAgYVKIMpOX+yTwvcory++E84DyH1WfikaGM0uQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797222762;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797223019;
+	b=uVgIWIQo2Vdmba0+PHRTY4hTxNDBxudMOdtosaSdA7ivbdxDDLa/1CeZbwTTk6GXuJb1
+	 PMX0I6VXJwmZq9u5HMYJpxL7L0IFHSUYMHZrpmADI4ldze5XII8rVUvowTOPQFerC1L7M
+	 GypXDF+wzL06CMC32RL+CyWdumI3Mz/4vNUrHcsaPnLcEln4wOzv50ur8Oze/OtrZbz3s
+	 ejD83SjZFThgXdPSJpsQ3Yz9dx691ImJRIroTHbZSyOg/z2ljmVV/52ur+bYDihz8Fbnd
+	 W+U5mbY8DY4SNW5koCcQAHnMRH2OZTaXE/yO+/CaoeLBq87F79zcMMTdVUbeZqNi8cQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797223019;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=yPYkgCmr9OLpsTtc6vxPAx5R6k7IxEFJP9jRCF5hnUA=;
-	b=yyVpKFG8bHSeOkrm/ReZitFfGSL7/u8jeqJkkJKkSzL4xk4eq3jSsIyrEk183p1phSo+
-	 WXASHr02Z+p3eTxqGFvrKzrW13dnsJZXK8Qbv/vyz6x1K65L8gtEYWL+Ray7vgLB1r9EZ
-	 XCieogqREDe42G4GWci3L51zvIHiE41Cdw+Fg4Xjv7e/y2c8feFVyNj3VQvSzqXOUFtK4
-	 K/lRhLK2q+REpwzp4DQ949CO9ikOnhmHvbrQlGS8NhTGIoBVo98NU1u3O0SF3sIQewTio
-	 RezGJYm3fg+ojCwt1OJzWLtX/xxCzPC1w1NgRvsVVv1GeULoJyy0IuAxxyRKyRBeGbg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zJlal0vyDP7D1FRjhOGj+3A8N9zZkjtkylirFbmoWqI=;
+	b=flb9/qmQ5iXZuQIA1YgQwN3L/N0ATs9YfBVx1VvJ7YkiwKBcVDh99KeWT0mkzmgwtScL
+	 QTUQdJ1281jtmud6w3AEa2lqS4SLM3mzpbMU4kMUOZ4eyaE7s0L//JA8fpG7W/0L9J+7M
+	 Q+9QL8civd+pC0E2HkNZS8Rs5j0ya4jwql+9SfuF2v5WB7V2AbhP7fW5GnCSYPGfGU2OQ
+	 SISg9YF1LNw68nAmv5L7aD2U36tkFnf1o6lwQP4ASydGBYKcrJ22OovBeL1gtP/TCK37q
+	 4AIk/Ql8V73RCa8h6tSeHuN2FFgk9PNL7pU1uMZKcx5+9Nuar5JyI7+h6zvB5VOEpqA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DndAeBOK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g6XAVjY3;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5AE6606A31D
-	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 04:32:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5AE6606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57ED5606A327
+	for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 04:36:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57ED5606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DndAeBOK
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6c3755fe72aso1593126a12.2
-        for <linux-arm-msm@vger.kernel.org>; Sun, 13 Dec 2026 20:32:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797222760; cv=none;
-        d=google.com; s=arc-20260327;
-        b=R9V+0Y5IVQdrRPwwc8qU+iPYJxFdNq/MNIfkWx6bQ1/fgz4IIig1InfwRUCVsgg79o
-         6AjjJCGx3fRHsyspHUAxAaLmPL+bwDXvaQWqyoji9/Ciz9vHlB7bphm0JIK5qHu56bPy
-         kqOdWR60WU7YoGQ9pzk367voESA1wCF4HqhwvcmhXeOs/TjMFGIuHDgAooTl+OufbXz6
-         KIur0lZrEmhhKV7QZzPSDj47x1w9phZAjb0DOheEFkngDlse04UZKVhOd0rQ4/vDUjVE
-         WS388AoowdL00auwUKq8rfM1Co5lR02ypkZRqLJr75oFp1SeNAHDxEQMRIXZAicvTmes
-         KvCA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=yPYkgCmr9OLpsTtc6vxPAx5R6k7IxEFJP9jRCF5hnUA=;
-        fh=knxATSb7Qqb4uedN265AKS3JVprdOdY4s1Yu2gRW1zo=;
-        b=TC0qZuUep+e8jRNUrUB5AXR/LanbMxTALDdvWK4M8xGd6Suw33BWE0QwXCGKJGWaOs
-         ByTals54AxPKeOS2VC+n+MEXgvKYoOmHEwA1ZsCe5mDzCS0tMI+WfY3bK/kQol9w27L2
-         Ixb1pvVaNppx6RR00o5f1G3FW7cF6xSSJOLPj6ryEKaHmlFGdq84VzN7FsxtjQGqQkeH
-         QbRusB0j6ezLC//quVdngAEUOMRdD14bFzSUBr3UJB9BN15cqEfhUnh+7zM1rAz8qSgJ
-         xyQxnuapIiykwOV7eQulFHxBxXFDDlRXEKv1arSSoRBVaU5fwUlHFQYgTr81lCfM8Eoa
-         guuw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g6XAVjY3
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-387486ad5abso5378557eec.0
+        for <linux-arm-msm@vger.kernel.org>; Sun, 13 Dec 2026 20:36:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797222760; x=1797827560; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yPYkgCmr9OLpsTtc6vxPAx5R6k7IxEFJP9jRCF5hnUA=;
-        b=DndAeBOKhEB1CEgG//sqc2f6bKbQY1ALPqKrIexwV4YN6LixG0OWLZ13LYjaMm/cOz
-         gsllAB4Oa09lW34JARRySEBzw7v2ShkUl1zy+j1lH+KQp707K/0ZpQcb3TKVwVaBGt3V
-         E0RKRLsD8Ca3UY49w34e1MGsyLzJDKY2lN8ufYURWJ2SFGbYVXhSOuWxLT2e/Xmf59OO
-         Y/ioBJ7RPcd+FLvKluZWF4f/wJCRJfZTX8q/lbk7+IFtWOiXvJegrbkS2kirsX8g9ynL
-         U5T8900UCJE+mSsqYMzeMS3rbtIXbvzywjaEyeM56H2Ezj+ct+GYH8Te+ZCAxpiMSqTN
-         Ettw==
+        d=gmail.com; s=20260707; t=1797223018; x=1797827818; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zJlal0vyDP7D1FRjhOGj+3A8N9zZkjtkylirFbmoWqI=;
+        b=g6XAVjY3OD1EmWi2JDxnr+kT9zvOF7AsqrqrflEbzI0E2YuHwkAGd9xrtGvFsjIt/r
+         C06tpjTh6QE1Ghc+oCxfbPGThJG+udCl4Wl8kck0n+F779b7jhvFQjdyUOYRY53z0rPk
+         /2WWW3U5U2d+/0UgsHiEkkg7sJKa33/1enizi/67Hz+0YcuGdM6ZXIiRxA2K/F87BnoO
+         UE+w0k5qbBEI8fMAILGJcH2kU+8q3bm7bClohEV6S98URxLXY4ywpmZvfYbgaMFSldXZ
+         PpHTeMqUIMrk3Gp4XNKVUfR1n7pxeMBOZ0u7oyaAQ++JrNE9o0o7x0OGhs7wkA7EZOYT
+         H2dA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797222760; x=1797827560;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=yPYkgCmr9OLpsTtc6vxPAx5R6k7IxEFJP9jRCF5hnUA=;
-        b=Tp+BNQ0j6maZg3pMnPxMM+bUiDLc5Xok7eu6YEvJvaKau3avDGO+wtPoiykg4GRC1+
-         Lg8NjHa/HMRwUN6kPHe4j9CU0OloEmsVHd1l1dbeett00v5lSp8cx9tHZ5gDLCVA/EeA
-         eubm3x7kusVJBFYwohGh8xsC+AeaRCBw6PVxtziq8HxtmxaU0OenV+pwvxn/0KvwEtNP
-         axwFB+X4ApI1CfOA7jGs5tkAzH13Y5819nrQFM+5cKzNqRE1bW+SsIkaGcpDscjk7j5n
-         4nhCVqInrG6dhduorDfKDRfSczx5lajj/1JS1WutiAu77hn9LW1EqSQNtNkmTSzrsjPG
-         STtw==
-X-Forwarded-Encrypted: i=1; AL+hErErhgPmHp2zqZz59fFkND/OTU60WVcTfOvLxeJFw0rZf2m8esCZ7nXIS0Oi1pyOg+CSq/KOPAkh6mKqNb/d@vger.kernel.org
-X-Gm-Message-State: AB4q+uFl5H69t5Fsn94E6n07WgIAL15E0wYvmRbALD5u5lQCNy/s+XH+
-	V2m4fVXzPGxiKZEk0f95j+Dvnha6fA8FW5xRh6InB4cjYVEnC1J0qGzgIo9p75oDbfT83XloKzC
-	373A2ndEZWTLy0Yc2oCTR4alX6pHs+mQ=
-X-Gm-Gg: AZFdTZdC3DWlX48i/GLlzMwmsghJowulFJASRWWpNCbU7dScSpGV4WiVTkCwW6FDkjm
-	gYD5RohtD2cjvozC8QNrFjgJ22HZXjg3i+FjCwTs7ah4fFwvDgNU9RDfTpcVweXJg5P+ACOgUHI
-	rosRMnXrqwTj5kHhaogV1JE/QskWT+TpjZUSNVu14DvoVY9bozpPgBfB4VlGGvjWuXrCQNJ/C91
-	7+LRDEOG7svPBXDXAzJQygI/ofclOm8EF7gP2+MgTYV4o7qpxYPv48/TPfGfGFW21+rq+Mqf3dU
-	lJ+aKsAENEvdNDKcj91EwcFQDIZseBdz+YXjnifDagSXDx11Z3zIM3HQXcqpFvXsFOD/3FPhghX
-	ECPgB5MkZ6YYtmV/+YteC+szk7YTokqs3i6qXfY9J+sHgAd4kyTSR1JiELbZHP05Wo9EkRKcm5o
-	+mF6HIm/ZbVJxRsoLPi/ifHQAsVXlV
-X-Received: by 2002:a05:6402:551a:b0:6ba:728e:2d1f with SMTP id
- 4fb4d7f45d1cf-6c3c61b3764mr2265731a12.19.1797222760471; Sun, 13 Dec 2026
- 20:32:40 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797223018; x=1797827818;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zJlal0vyDP7D1FRjhOGj+3A8N9zZkjtkylirFbmoWqI=;
+        b=v971BT4tSfTXvjvZhGsGcpX2nqfCZ/cWdWo3G7TQhk0ZMifdqIs5uD7YKZd4zt4zkC
+         5gMHJ9Iza1kDx3hQI/iD1gknluVKk27C4PuORsUbXRBxeo1ucN7UAqcupwKtHZfIc5Sl
+         geB2qFs0CJ9UCdWMlaKMtDsBnuAXs8YjSOBbiHisLYjmTLfHjaOjEw0008Gjo21w8qWN
+         TuV9Qts6OI/jTBf243AbGslLVco5aQ3+wDi6Z44zV1Vuu19uzcuMLQhc1csxx8SutlbI
+         1JPl12LFj+SjXICAkrajg4nK+hmJMO7EqHQ9xi1Wo7wnG4cqMhnTYkZO04Vye61Qt2F/
+         TZaA==
+X-Forwarded-Encrypted: i=1; AL+hErEuoLYsos6ub9dxnKclALq2kOLTVYZwJdZgCKtuMhb5nOrUrsPreCaxsldmJfA+mMYVfQQH2d225oB9M/OL@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZfKYeIogOyWjCdmD8GCri+fDZuzdkWlaDsIZv9UHSXo1VNk8P
+	k0yY5DlqFbdisQT3v1CPHS2N3KNDS1YoNL088XOrs/60UoKKHS+wWeBF
+X-Gm-Gg: AZFdTZfihlpAzzJO7EWBMEQ0j0CFfU11tVahGd9HLxz74q8/5JS8+Y2Ra+ZRO0IFV9Y
+	bsphnZ5F4EcaxCWOSnj/zPerBaEkRx5Yl9B+8MoNOazkBZ+uxK6KVD2ClUag3lUa87+OTgJbgyt
+	gyF+MDL71qAJna6LV8HBbw759wmHefWBADaJ3HNhLkqDWX/Z2cnZe8jaF5EypC94Qb8/J4fU0tz
+	bpi/nYIgFqVwQ53y0TMmD7ZxvAVtg3Mxy+irBNW0d5ae1efkzMkFwHJjVFfTZh58ukmvJgsxzJg
+	SGKaJngUQ5ny5f4Lh5CRkF2z5fiuDiv8nMdm7+43SINVhOtnGOVG0VABtDbi2fPxxI5JTxABYNW
+	8b+/9e7Ra9An7Mi0VRmopEIpPK06d2zDikLj9BOn/tRrEtAOqbzV00AdFzvXTmP1BcK6lh92xbu
+	eT9tr9OIWP78lWVhEA6j4xbPvkXCZFUU0FSZnw27KoZX5MBZiV0oDsCscx3sTZFGy2ddnrUAVCR
+	KSA8Yv2MR6f38m37pnOR/eFhiYEd17ZTM2MJkLKloz6XFcTOQa3BE76hgZn0McIL68D7bFZb/zo
+	l7TtFMeli0wnpaFYAto5ArJjGTGOAuoU6DAXMgrw7CTQuvPhgnT/tCmU/io=
+X-Received: by 2002:a05:7301:3808:b0:36f:551:2bd5 with SMTP id 5a478bee46e88-389f6455f8emr6639132eec.32.1797223018321;
+        Sun, 13 Dec 2026 20:36:58 -0800 (PST)
+Received: from X870E-AORUS-MASTER.kkp-group.com ([2400:4053:d960:1a00:95c:2128:a1b3:c700])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76abdf4sm39438817eec.14.2026.12.13.20.36.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 20:36:57 -0800 (PST)
+From: Shigeaki Asai <asai.6265@gmail.com>
+To: robin.clark@oss.qualcomm.com,
+	lumag@kernel.org
+Cc: abhinav.kumar@linux.dev,
+	jesszhan0024@gmail.com,
+	sean@poorly.run,
+	marijn.suijten@somainline.org,
+	yongxing.mou@oss.qualcomm.com,
+	kumar.singh@oss.qualcomm.com,
+	srini@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-sound@vger.kernel.org
+Subject: drm/msm/dp: audio playback fails with -EIO on modeset while DP audio is active
+Date: Mon, 14 Dec 2026 13:36:42 +0900
+Message-ID: <20261214043642.2558980-1-asai.6265@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -104,51 +104,62 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206-sm7250-v18-0-954befb935bb@gmail.com> <179722016189.1367844.8269469647512611580.b4-ty@b4>
-In-Reply-To: <179722016189.1367844.8269469647512611580.b4-ty@b4>
-From: Sreeshankar K <sreeshankar0910@gmail.com>
-Date: Mon, 14 Dec 2026 10:02:29 +0530
-X-Gm-Features: Aa3M54rlS-moqTEHX9UxwAvuSgz2a6LXYtuojqhKRxA67wPNxSmVe3Zd3wfWtQs
-Message-ID: <CAA-+ukJ3WN_jCmra_CN2SOoZi8Uv-kneSAbVeo55Y1D3dALEHg@mail.gmail.com>
-Subject: Re: (subset) [PATCH v18 0/8] Add initial support for Qualcomm SM7250 SoC
-To: Bjorn Andersson <andersson@kernel.org>
-Cc: Taniya Das <taniya.das@oss.qualcomm.com>, Abel Vesa <abelvesa@kernel.org>, 
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
-	Thara Gopinath <thara.gopinath@gmail.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
-	Lukasz Luba <lukasz.luba@arm.com>, Robert Marko <robimarko@gmail.com>, 
-	Guru Das Srinagesh <linux@gurudas.dev>, Viresh Kumar <viresh.kumar@linaro.org>, 
-	Manivannan Sadhasivam <mani@kernel.org>, linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-pm@vger.kernel.org, 
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, Petr Vorel <pvorel@suse.cz>, 
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Mon, 14 Dec 2026 at 09:19, Bjorn Andersson <andersson@kernel.org> wrote:
->
->
-> On Sun, 06 Dec 2026 05:15:11 +0000, Sreeshankar K wrote:
-> > This patchset introduces foundational upstream support for the Qualcomm SM7250
-> > SoC (internally codenamed Lito).
-> >
-> > SM7250 is an ARMv8.2-A platform manufactured on a 7nm process, featuring an
-> > octa-core Kryo 475 CPU configuration (1x Prime Cortex-A76, 1x Gold Cortex-A76,
-> > and 6x Silver Cortex-A55) and Adreno 620 GPU.
-> >
-> > [...]
->
-> Applied, thanks!
->
-> [6/8] dt-bindings: firmware: qcom,scm: Document SM7250 SCM
->       commit: 6a303ed5f5d03d367491956d2c0cc996df75ef0a
->
-> Best regards,
-> --
-> Bjorn Andersson <andersson@kernel.org>
+I am encountering the following issue and would like to ask a question.
+
+Issue:
+When switching display modes while audio is playing via DisplayPort (DP),
+the application currently playing audio receives an -EIO error and stops.
+Furthermore, the mode-switching process itself is delayed, as it waits
+for the application to close the device (up to a maximum of 5 seconds).
+
+Environment:
+Radxa Dragon Q6A (QCS6490), kernel 7.4-rc6 + the Radxa Dragon Q6A DTS
+series v3, BOOT.MXF.1.0.1-00549-KODIAKWP-1 version firmware.
+I have confirmed that the relevant code is identical in linux-next
+(as of 20261211).
+
+Reproduction Steps:
+While playing audio over HDMI using speaker-test, switch the refresh rate
+from 74.97 Hz to 60 Hz using modetest.
+Commands (hdmi_dp is card 0, device 0, the HDMI output):
+  speaker-test -D hdmi_dp -c 2 -t sine -f 440 &
+  modetest -M msm -s 36:1920x1080-60
+
+Log (with drm.debug=0x100): Mainlink turns off -> speaker-test terminates
+with error -5 -> Audio disabled (0xc0) -> Mainlink becomes READY (total
+duration: approx. 1.05 seconds). When no audio is playing, the switch
+takes approximately 0.11 seconds.
+dmesg (drm.debug=0x100):
+[  374.523768] DPTEST: modeset to 60 Hz start
+[  374.654478] [drm:msm_dp_ctrl_push_idle] mainlink off
+[  375.656487] [drm:msm_dp_audio_enable] dp_audio_cfg = 0xc0
+[  375.664774] [drm:msm_dp_ctrl_enable_mainlink_clocks] enable link clocks
+[  375.701005] [drm:msm_dp_ctrl_on_stream] mainlink READY
+
+speaker-test:
+Write error: -5,Input/output error
+xrun_recovery failed: -5,Input/output error
+Transfer failed: Input/output error
+
+Switching back to 74.97 Hz after speaker-test had exited (no audio):
+[  384.569174] [drm:msm_dp_ctrl_push_idle] mainlink off
+[  384.680340] [drm:msm_dp_ctrl_on_stream] mainlink READY
+
+Relevant Code Analysis:
+From reading the code, msm_dp_display_audio_notify_disable waits for
+audio_comp for up to 5 seconds before stopping the display.
+
+Note:
+This thread might be related to this.
+https://lore.kernel.org/all/20260616151252.3599089-2-kumar.singh@oss.qualcomm.com/
+
+Question:
+What is the expected behavior for handling DP audio during a display mode
+switch?
+
+This inquiry includes information researched with the assistance of Claude.
 
 Thanks,
-Sreeshankar K
+Shigeaki
