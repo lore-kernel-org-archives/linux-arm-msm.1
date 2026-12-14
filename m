@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797239858;
-	b=Fa3M1wtdWh/op4Cr5E6x34RBjOwoQ/HaI6HuQ0Yxp6sok2zqUxeJVQBZzR9oUikP5Yg6
-	 uVFJ6vkZbNx0X4QlIZCVfD+cq1oG9nsLAO7x4hgs+rwCIqFC+lOY3d9ZvCG0Y6BKNC0Tx
-	 m1HOTMmvWYVyAWW8DWZkMSsOtcEowHgaMMxJBTgnhQHm7Q476DOJzqiH2eIVink03HTAy
-	 hTQ+LwaHrIdI5wLJnS5aDLxtw62vJu10Yf+z9ZHbfqt8sd5IoMS78VmYCqFiLFcyy0jnd
-	 G7Lciv0YdLPhjDNPjkN3S7D/PncaCE+Sz0VNpsfIuqLs7gZ84S3+fKiYfpYr9P5e5Kg==
+	t=1797239857;
+	b=l1tkQ3aBuMasf+h63370Vv2GwpYjufVHyfiWVw9ECCkrOQJx4oTVF3s9QOajet5vrn0o
+	 aVx/tepKWB7wC3rq0BPdEp5YpcYy9q/hbEIptpTIC5qeaOAGbC1hDdAVccLVv/iYm6uhv
+	 o5rTH7qX4OJQbYYhjc+V+lqkEHPtzUJZ+EeNSnfvkOD22E5HYM3XhIHlQOk+pBOg3XA1O
+	 2W0CCy4tyWOA3jFQqr9vTe/SykT88sBfktSwgV6l1dUdaF2WEjWH0Lj16kw2Bf/Ifabuo
+	 MTGYOxu7EQmQSv5WFtFDKl+s8JgbpzhZlfDA8Lj8D6Vb2ijrr+1CInFoijE/oHdw26w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239858;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=vGTwKd2RgAaWon0IHxoohNZLQVqBVbtp2AZUFRwOaK0=;
-	b=NzaS4xrqeODxBth1nESDiqK5uduFlW+M55S2nvbrLgWqTk95DXqq1bAfIfJn75AEZNRc
-	 Ur0zMsTI76NpmTYT/u8a+lszwJrN5aH13g2ZVuDHZgOVIM3Zd7QYLNRksddHXIgcfcg50
-	 hv9Ls45f7HuEJZfcE6h5WqwkNVXQPTH+WiAzT8zANFMa96/qk85aHIn5osaJUq/I2+rMa
-	 9KuS59QNCnqmnbXxlTKelPEP1U+7IO7f9pndMh0eTjGu1oi9sy7vN+h8YqSQfep42tdqY
-	 eTxOoQi0q2Muo7rKG2JiPmuvKrYDUMM1qO09bmprtUP9j/CBrgvbSGfrDv9tv4AmGqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239857;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=9OPnohyXWTGEMn0apyDCMnju+7IdIUbwor+yWtx3MyI=;
+	b=udRfYQoc4E/akQGOHFrarWSqw90kmafflyRu8wsEsIS3bTJ2qhGncwkZCE6pVgjTC+6O
+	 dz1uHSSHhcw9OITbTvQlaJYTsk7DaISRpAOUu7rOFfLLo74VNpcbjet+nl7djoyelYE5E
+	 /Vwr2TSDFNZQ934mRqQphgDSMbCV1dhdLPpFpjjegwYDYa/Dpdf87gR51wtirQhrXQiWA
+	 culCJxcwe5pmwIrA91xSocIK3mCBpChowG7hl2efbwYqSvzsGCS/uecKqkugcfTFggCPX
+	 gSgm3lj+iHHy+c9StDbJBEP7hQPHyxW7HPzGRscZbH8Sx6gsJxTibY7wrX9aVxKhJAw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=inferno0230.in;
 	spf=pass smtp.mailfrom=inferno0230.in;
-	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=U+mCborE;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=VWMZOh6D;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
 Received: from sender-of-o53.zoho.in (sender-of-o53.zoho.in [103.117.158.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33F46606BF63;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15076606B5AE;
 	Mon, 14 Dec 2026 09:17:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33F46606BF63
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15076606B5AE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=U+mCborE
-ARC-Seal: i=1; a=rsa-sha256; t=1797239839; cv=none; 
+	dkim=pass (1024-bit key, unprotected) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=VWMZOh6D
+ARC-Seal: i=1; a=rsa-sha256; t=1797239837; cv=none; 
 	d=zohomail.in; s=zohoarc; 
-	b=fXFSdqtG1lsppmgQmOsDvnnFOJmNMA20L6iuDO63phR0sn31qHnrJmniLsvMvKUVneB8c1CKzSrgnQ+NZ7VsUJD2DlFFbtxXQx+5AerMjLVr6u2iJMt0q8KrH6J0dzbzQfuiP8uil+vzv11SOKAVn/NR6svgL1XDwu11C1t5XSA=
+	b=HR+Yaj19OdWtlUAFKiFN/jXyC3g5lMva61hbPw/EG4j8l8kK7JcUyKxUpTR3ML+4SxjjPjG/rlOf0GQyKN59qp1ICinl+sI7RGlpCcUm6IaSfhJ0hO5i0Xjapm+N4yss5zcnf/x/Xf7htoB25dhLKo4fSySpRd67XGhFNFcTNcI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1797239839; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=vGTwKd2RgAaWon0IHxoohNZLQVqBVbtp2AZUFRwOaK0=; 
-	b=UzN5lhO50C/UMuSh9SgDY3hvhtql70Xx6uFmHdRZe6tJEpNYCk95mWJhkVULvyX8D1rOBZlfpfZmGAZFoI7lM5TL7oV3IoI4ftvyI2Tr89vzNd+oiVuCpLJUpFeJ+HKi9ED7/oLfA9/rWGtFqHkKo7GLLhSsHcYR4BklXFcHtXs=
+	t=1797239837; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=9OPnohyXWTGEMn0apyDCMnju+7IdIUbwor+yWtx3MyI=; 
+	b=czBGTQgkwGVEA1bKW0Dkw2cKvSO9nfLvTog5yhpYjO41AE5Q+vMuifT6+K8QXdTBIEz4a5VJ/CqqPSdlh5hvUfIVkWevOLTqP8I2/BDXFx0RE98OnniULldd0x57eubORHKuijCUg3/Ekx/XpCkXUFyHq8w8w7TJ0u/4L7+md6Y=
 ARC-Authentication-Results: i=1; mx.zohomail.in;
 	dkim=pass  header.i=inferno0230.in;
 	spf=pass  smtp.mailfrom=mail@inferno0230.in;
 	dmarc=pass header.from=<mail@inferno0230.in>
-DKIM-Signature: a=rsa-sha256; b=U+mCborEPpA9kXEO3pWb1UXiGG1sRT5FfmT1s+djasw9AZxQdhtTuQjl4Ons0vL6XBSszqr6b6SWMI6XSKUY6wtKH+Cc2jiDxCyuw2zGZVpGsMLlPXjObL0b9IlkvzwtD3zKxYOspUdxLlGiQpXuB5VAtLujjB5RC+7Brp5xqpA=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=vGTwKd2RgAaWon0IHxoohNZLQVqBVbtp2AZUFRwOaK0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1797239837397796.8089274978879;
-	Mon, 14 Dec 2026 14:47:17 +0530 (IST)
+DKIM-Signature: a=rsa-sha256; b=VWMZOh6DddJFmtmIImnKZMFvg3S//yeXdugOmbGna7cPLCG0kTxXgsjKtBfkCreGnd3/W7Z/5STpaJFM/7imaevQBJhZpu6fk4c7GwE1Kb5/0zIe18yDJiQoIdG8HtOGBTfudTdyfVuYwdRb8DQOT0Cx1P9OYhEt791JsZsORoQ=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=9OPnohyXWTGEMn0apyDCMnju+7IdIUbwor+yWtx3MyI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797239836642686.2858243039763;
+	Mon, 14 Dec 2026 14:47:16 +0530 (IST)
 From: Aditya Choudhury <mail@inferno0230.in>
-Date: Mon, 14 Dec 2026 09:17:09 +0000
-Subject: [PATCH 1/3] dt-bindings: remoteproc: qcom,sm8550-pas: Add Camano
- ADSP
+Subject: [PATCH 0/3] remoteproc: qcom: pas: Add Camano remoteproc support
+Date: Mon, 14 Dec 2026 09:17:08 +0000
+Message-Id: <20261214-camano-remoteproc-v1-0-baa2d65934cd@inferno0230.in>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -62,9 +62,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-camano-remoteproc-v1-1-baa2d65934cd@inferno0230.in>
-References: <20261214-camano-remoteproc-v1-0-baa2d65934cd@inferno0230.in>
-In-Reply-To: <20261214-camano-remoteproc-v1-0-baa2d65934cd@inferno0230.in>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/12OQW7CMBBFrxJ5XaOxHRInqhD3qFiMnRlwJdvUD
+ qgS4u4Y6KrLJ/15826iUglUxdzdRKFrqCGnBuqjE/6E6UgyLI2FBj0orXrpMWLKslDMK51L9tI
+ tk+l5awe1WNHuzoU4/L6cX4c314v7Jr8+RX+LQj+X9mx9z4TDStLnGMM6d+CRR2uYleFx7DVbN
+ cA08uQInTXQUnA7WfNURaoVX5Vz9/k/Mngvr0qC9GAMGgSlEPYhMZWUQRvYhLQTh/v9Ae1FGLw
+ HAQAA
+X-Change-ID: 20261214-camano-remoteproc-bd934f5861d8
 To: Bjorn Andersson <andersson@kernel.org>, 
  Mathieu Poirier <mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -75,29 +78,34 @@ Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org,
 X-Mailer: b4 0.15.2
 X-ZohoMailClient: External
 
-Document the compatible string for the ADSP Peripheral Authentication
-Service on the Qualcomm Camano SoC. It is compatible with the SM8550 ADSP
-and can fallback to it, except for one additional interrupt
-("shutdown-ack").
+Document the ADSP, CDSP, MPSS and WPSS Peripheral Authentication Services
+on the Qualcomm Camano SoC (e.g. SM7550) and add driver data for the CDSP.
+
+The ADSP falls back to SM8550 and the MPSS and WPSS fall back to Milos;
+only the CDSP, which uses the MXC power domain instead of MX, needs its
+own driver data.
+
+Tested on the OnePlus Nord CE 4: the ADSP, CDSP, WPSS and MPSS all boot.
 
 Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 ---
- Documentation/devicetree/bindings/remoteproc/qcom,sm8550-pas.yaml | 1 +
- 1 file changed, 1 insertion(+)
+Aditya Choudhury (3):
+      dt-bindings: remoteproc: qcom,sm8550-pas: Add Camano ADSP
+      dt-bindings: remoteproc: qcom,milos-pas: Add Camano CDSP, MPSS and WPSS
+      remoteproc: qcom: pas: Add Camano CDSP support
 
-diff --git a/Documentation/devicetree/bindings/remoteproc/qcom,sm8550-pas.yaml b/Documentation/devicetree/bindings/remoteproc/qcom,sm8550-pas.yaml
-index 99e9aeeb4f62..7845e984ce97 100644
---- a/Documentation/devicetree/bindings/remoteproc/qcom,sm8550-pas.yaml
-+++ b/Documentation/devicetree/bindings/remoteproc/qcom,sm8550-pas.yaml
-@@ -34,6 +34,7 @@ properties:
-           - const: qcom,hawi-cdsp-pas
-       - items:
-           - enum:
-+              - qcom,camano-adsp-pas
-               - qcom,eliza-adsp-pas
-               - qcom,glymur-adsp-pas
-               - qcom,hawi-adsp-pas
+ .../bindings/remoteproc/qcom,milos-pas.yaml        | 57 +++++++++++++++++-----
+ .../bindings/remoteproc/qcom,sm8550-pas.yaml       |  1 +
+ drivers/remoteproc/qcom_q6v5_pas.c                 | 21 ++++++++
+ 3 files changed, 66 insertions(+), 13 deletions(-)
+---
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+change-id: 20261214-camano-remoteproc-bd934f5861d8
+prerequisite-message-id: <20261214-camano-icc-v1-0-c033a3a011a0@inferno0230.in>
+prerequisite-patch-id: 452041fc56228c23cbbb7c0db4a1782c6cdd8b37
+prerequisite-patch-id: 801e2bc8e97312983014e014ab61d580ef269d52
 
--- 
-2.56.1
+Best regards,
+--  
+Aditya Choudhury <mail@inferno0230.in>
 
