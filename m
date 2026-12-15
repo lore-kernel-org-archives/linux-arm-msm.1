@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797333031;
-	b=Csa1ob4uYfEvj3Zsc1QVwPtlh/UzAzvwR2EkoCj/JlmNJpt3BuAtHxsOC1ldYDC+FzUa
-	 WulOtPLN/rL/rhMRol2YMboHgzZfLfRCrunXaMEfXjuctvOmx63bMxWbILGIjQSoOhWpE
-	 V+EqFbhwu2v2QeUjDFDziBGv4LLErHbLvnGKMza25qZg+WfAK6yiy2Rna7LepWu1f5ioA
-	 bqwB3GSVVcSY9OeSMej6FyJwCb5xwBQN/jcwEW7dDw+TyzXvQ36RQGYL1jDD+a+B6Ur66
-	 ku2x0+lDVMc84/sGM8quRaeH/r2vr7EQqaPcUHndRKNe5GLI6kTpW1jYqIWjSI17vfg==
+	b=Fnqwbf2ckDGPTeYUp9CGvV8Xd3RR7JsMHPPW0uRpRE2sDXQZUxu02UJsAV+v/7s3gjq1
+	 L7PYcFZM0WcbqqEiV2Opkx26Q3nbg6jMfg3wVuGRv6ff35huqgzzdnmlG61c21qiYJeZv
+	 xuadsIjltf4rBnV2UYQsCmob/1KltQSXkDa5Qs2MYXFk9zPY0kfLp8yLiq3Ma4aN9lf5h
+	 /wuZdQOR4ow24Xh9uyOgIDcz5JnnpZ/X2dX3xq0InYnCfz3+5c2Jlm/rngfAl7gy4wLbY
+	 rOiejb5jrXkqgebfC7bciFeBUfKjxkIyt8v4SvoacVFVAOismrEGhtFbaJdNb6CwFvA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797333031;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=V5t2Ft6LSJweF7bZHraR2mqBcyTH2zqxyTOkzxiO57U=;
-	b=2y5D2HQKmReThUoDmKDmV/pok8kyWCLWG1qWROvf9peSg4+vLdcLlHEvb9x1XUo4EOtn
-	 qIZr6dQVkP05Lr7Zwo++D/fZfwXe16A22Ac4If6/xdHUKInu3DjLY2zm91i+ryAeBOqEC
-	 VU4WpX+HkILM+RM7y9Uj06NS6iCTowt3zPx3wEQtZbLwtjT46bjnGG59FN9Ai11n8U8gh
-	 2K4rX9bjjX2KGDpFH2F9MsFXxhJ4HBPp4Hb/J6GY2+F1astq58WQqb5V4SDLe5VfcrRcF
-	 1Mwf/ZzVbGMDFf9gfGr+FphM995Zt5F30EODgQ8I/cT6+VH2OTmuk+x/5SbCALAwLeA==
+	bh=WFR7EvQM0E2qGwH1VonzKPlVJMI46+RVK/HqiHF/ywI=;
+	b=VxPCCRW+7BhYiBg4ZBFi6xqVtCqCdiV+L09crriAI5qCU4Lv+UM7hTaHf98FAroUXTwG
+	 DkZEDydWaGPH44zj1L4e9SCwAnm+lAWBWAAiWot8sItBpsm7U4C0Fh/3UdbdhOBCn8eHG
+	 xzWCcXuYsUxkrwNSPt0f2YJz3lZGEdm5c86gVA2YXIOlUNuxVD3lLSBoxSwgcEGH3fT0p
+	 kp3I2WVTb5mhEDVF99SHfE8tJ6eziwfkqmPrgl1TV6qIAU1ElVkc2OwBa3rRNF4/WnnRT
+	 ekX3lDo80Qxek/DHsSUYTFdn8BOa3gG7GfligQHhulAZr4uOeJ2O75jBqTc7bCzD6GA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNIRxTc+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DcfnvfB5;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3106606A326;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70087606A31D;
 	Tue, 15 Dec 2026 11:10:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNIRxTc+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DcfnvfB5
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797333031;
-	b=eyj65WQ0J7TvJY0kvgnPbGs2EuSytpjpclPHau1a3asr9Z+cazRLxJYAQAwtCgAVg77w
-	 zj7urL7kRJzshkqKmN5HoL42NlvQxBEzyeNFPTlv8xdMevpQIhnqEADBmLzLPyotoonf/
-	 i0M71NTomiaselxFeBSKlNTY22n9f9lxFcEAOnHynyKSxaJGlEzsZF/5Yi8oAHQnD1HL8
-	 K8qA6HTjyRaDSwpsaATiwA1ohAgwppTTs6gj0JZSyCfZgewchSGimT6dRz6V0OyYbesqN
-	 MrkE00/Q+HNuaPtvV4n1Sl0GowcmzOvcv+8oF9b8LQELMh7PEwS1JxFV35uJJ5WNLrQ==
+	b=kus49Ac8o6a54JKw5SZTk2XK8kcpP2icf1s+CzcMvXw3NIFTqj/WwEdFEBrbrFPTwADP
+	 3hQSmw/v8vyDJ7UaeeRXrLeylnj3xCVGtrTArNNGtNacVTtXYegX3qg+NcnaDoEiaFaFm
+	 F9GgRZB/L/s5WZvKdSZJyAOQVk4BnPJYhU7N1DcH0vnBW3ny/5/SaCay8SRr0/BN2ajS5
+	 W+nc6e8gVbSs6l+NNOkvD9VX5oB4pR56s3JCcIB0fb3l+BATa3x7te0FOyLUMLykqCT6/
+	 7Z7kKLXA2e83lZCDiS35mz795NxGZXJ8dHdQRwDZdI/SGVIjQdeY1Muj0C5xIw7PrXQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797333031;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=V5t2Ft6LSJweF7bZHraR2mqBcyTH2zqxyTOkzxiO57U=;
-	b=WpcLM9IYHjpTMMwdGTwXAJLnFMrBNFMPdE0wgyQ2znNg2BNOYN0GszySA5yVH5UI93xw
-	 8Ox8LYKyytlFkWVvlInUc7rpDZJLW5HvKczuV9VFcTJIqFHuSRvxA38NIEz5FHpSMPwjz
-	 C1Xl+AoxWypYrmivC7nkMcQ4N7Eih7vDLRvtbqQJiA+3Vr4CbRTbCyks3WlvruPI3+JPw
-	 AxNEf3T4eUAkHT6/8Q6drqqPsKfjCjW39JJkWtiVhB+gthW3WSaFkz6Gwe52m0+HdqgZF
-	 HlMSnFGhhkYJ43AWdrgqdozsaYcMdFzjt/XNGJrymbFvT5GxhQGom7Q00L5/T0aTb0g==
+	bh=WFR7EvQM0E2qGwH1VonzKPlVJMI46+RVK/HqiHF/ywI=;
+	b=cik6hvXmAc89m/WJS7BIGGlBy4zVSlyofw71pqgmEIS645C5WH6NMD+o7ZkaX5538tV2
+	 IeLfqpJh4jj7b2LqwdvZh0itXP8xMU5N9z8R4WVM49sbTGefgmgnWGalJtEG5FtUHgELs
+	 HqCKBJHAEQ49HFPYAvNkscA1YWYPS0jS0Ad3UTpSGAhwEVhGHMNa1GzWnSu/D1bJmcDmX
+	 YMQoqPorgAS4t59AjY8Kw5W2a8Ocm06EW9We16yUQFgR2floD2MJJgATE536gj7ym3hDm
+	 01Zy13g7C8eWsatS4om+BjMftaqYv+0rrYmQVS/78HDsT7LwWeVgKAXa3qr20HRkWTA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D378D1F01566;
+	by smtp.kernel.org (Postfix) with ESMTPS id 95D541F01564;
 	Tue, 15 Dec 2026 11:10:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797333031;
-	bh=V5t2Ft6LSJweF7bZHraR2mqBcyTH2zqxyTOkzxiO57U=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZNIRxTc+0GLodRH1yH7n/OuT/WReSVTgXJuum1egjCNV+Ho6bcgRfmdN3pf3IpUay
-	 77VpCV/w6somIolMwi7KCWjgDy5hJPDXRjqQnm4ERBU/yIuTcvMIBGEXFGNtE90Pf8
-	 Mvpuu3L4dhlgchDs326w6Pdw07WwTePEmBb7e8TKHDvjYoLAEtMRn2w4QNF5f1TrLH
-	 5ANtfAzFUW53s2D30rl4/0OpVk3TAEOEaGR7vcJSzEM659WiG/a60IRENcxV22nmB6
-	 jZgNNS4x23KtlOzlF7ha0Nx/R+FmthMisU7XyL96JLD/2qkahpbjGdaXgGWZZb6ykz
-	 qheJV7ZVkxg2g==
+	bh=WFR7EvQM0E2qGwH1VonzKPlVJMI46+RVK/HqiHF/ywI=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=DcfnvfB5LekS6P5sgugZS3Mslw9LJvN1YEaI69I3yGIa/kSPMd9lNGJFK92FKhSGB
+	 TGuPtxqdzCSwIJ4eMPz/3eEgUUDiJOIxVs1bwENpcuJ39iO7QOIhOuR6WlEdw7tt+j
+	 BesQKyxNw2lOLoZEvkMgcWPB9Bk/RgQZfN+KjE4P4ikLgqsPlDs3IrNx659qJLUlSQ
+	 8zl0UBdSYhbjt8qwR1PrT6u5AbRiGqWthFy8fsrWS52CsRgHVlpK9Vg8wDBmizGtfB
+	 JX/fZAx1Qm5UzmjoHL8kotv/z9AAdl05tr97dPYz/ag1DRIiSWQS/sG/qXKvsy/f4t
+	 17t/fDIRHBNGA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5EF5C540C7;
+	by lkml.kernel.org (Postfix) with ESMTP id 242F5540C3;
 	Tue, 15 Dec 2026 11:10:30 +0000 (UTC)
 From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 11:10:29 +0000
-Subject: [PATCH v3 1/2] mmc: sdhci-msm: Disable clocks before dropping the
- performance vote
+Subject: [PATCH v3 0/2] mmc: sdhci-msm: Disable clocks when runtime resume
+ fails
+Date: Tue, 15 Dec 2026 11:10:28 +0000
+Message-Id: <20261215-sdhci-msm-v3-0-f29a635ae302@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -85,19 +86,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-sdhci-msm-v3-1-f29a635ae302@gmail.com>
-References: <20261215-sdhci-msm-v3-0-f29a635ae302@gmail.com>
-In-Reply-To: <20261215-sdhci-msm-v3-0-f29a635ae302@gmail.com>
+X-B4-Tracking: v=1; b=H4sIACQgIWsC/yXM3wpAMBSA8VfRubayYeJV5MK2g6P8aQcpeXfD5
+ a++vgsYPSFDFV3g8SCmZQ5I4wjs0M49CnLBoBKlpZK5YDdYEhNPInOdLkuZt4U2EPrVY0fn96q
+ b37ybEe32DuC+HwjZKiZtAAAA
+X-Change-ID: 20261215-sdhci-msm-4df69915a76b
 To: ulfh@kernel.org, adrian.hunter@intel.com, 
  konrad.dybcio@oss.qualcomm.com
 Cc: linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
  linux-mmc@vger.kernel.org, andersson@kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797333029; l=1451;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797333029; l=1487;
  i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=mECRrpE9+Cz0QbS+iJpvMleqv3IMswfaduHiNsHW+9k=;
- b=+XXq5YCzwDA3Nz+DdwPmjfHlpqcDfNOXt5B7+4yueXu8k6dIgiec3doiz7vityQR5D9upHMsv
- BYGJTPbX3/IDsv3LEAvTF+PGt5ccAXTs9yANFxjfFYih9N26MlGWEW4
+ bh=kXPqJ4jzCzMzTqBDC6Yp+1ukE3icZls9/Ks7e/li5B0=;
+ b=asEEKSOB+csTnzazoOBRZzzO0MXnXcwXWhHJZUjOKb3otz8/0H4LPEVTE/5N6cjDsukQNBY0H
+ DmZU3DRJFsmDw70u/sYnPxKmvY6JKsbPxjrEcBvwU1rGjUJPB+8TF2F
 X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
  pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
 X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
@@ -105,44 +107,38 @@ X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
 X-Original-From: Suyuan Wang <shyckless@gmail.com>
 Reply-To: shyckless@gmail.com
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+Patch 2 fixes two error paths in sdhci_msm_runtime_resume() that leave
+the clocks enabled. Patch 1 is new and moves sdhci_msm_runtime_suspend()
+away from dev_pm_opp_set_rate(dev, 0), so that both functions drop the
+performance vote in the same way.
 
-sdhci_msm_runtime_suspend() calls dev_pm_opp_set_rate(dev, 0) and then
-disables the bulk clocks. Despite its name, dev_pm_opp_set_rate() with a
-rate of 0 does not touch the clock. It only drops the performance vote,
-so the core clock keeps running without the vote until it is disabled.
+The series is based on mmc/next. Patch 2 needs commit 01f5ac9f01b3
+("mmc: sdhci-msm: Resume runtime PM before accessing registers on
+remove"), which is also marked for stable. It does not need patch 1.
 
-Disable the clocks first and then drop the vote. Use
-dev_pm_opp_set_opp(dev, NULL) for that, because it does the same and
-makes clear that only the vote is dropped.
+Compile tested on arm64 (W=1). I don't have the hardware.
 
-Suggested-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+Changes in v3:
+- Add patch 1 (Ulf, Konrad).
+- Patch 2: handle a failed resume in sdhci_msm_remove(), where the
+  clocks would otherwise be off while the registers are accessed, and
+  would be disabled twice. The change in sdhci_msm_runtime_resume() is
+  the same as in v2. Adrian, I kept your Acked-by, but the part in
+  remove() is new.
+- Rebase on mmc/next.
+- Link to v2: https://lore.kernel.org/all/20261127163447.238-1-shyckless@gmail.com/
+
+Changes in v2:
+- Disable the clocks before dropping the performance vote, and drop it
+  with dev_pm_opp_set_opp(dev, NULL) (Konrad).
+- Link to v1: https://lore.kernel.org/r/20261124-sdhci-msm-v1-1-75c70ed6569f@gmail.com
+
 ---
- drivers/mmc/host/sdhci-msm.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Suyuan Wang (2):
+      mmc: sdhci-msm: Disable clocks before dropping the performance vote
+      mmc: sdhci-msm: Disable clocks when runtime resume fails
 
-diff --git a/drivers/mmc/host/sdhci-msm.c b/drivers/mmc/host/sdhci-msm.c
-index d4957d41760b..399cc844ef5b 100644
---- a/drivers/mmc/host/sdhci-msm.c
-+++ b/drivers/mmc/host/sdhci-msm.c
-@@ -2951,10 +2951,10 @@ static int sdhci_msm_runtime_suspend(struct device *dev)
- 	host->runtime_suspended = true;
- 	spin_unlock_irqrestore(&host->lock, flags);
- 
--	/* Drop the performance vote */
--	dev_pm_opp_set_rate(dev, 0);
- 	clk_bulk_disable_unprepare(ARRAY_SIZE(msm_host->bulk_clks),
- 				   msm_host->bulk_clks);
-+	/* Drop the performance vote once the clocks are off */
-+	dev_pm_opp_set_opp(dev, NULL);
- 
- 	return sdhci_msm_ice_suspend(msm_host);
- }
-
--- 
-2.34.1
+ drivers/mmc/host/sdhci-msm.c | 31 ++++++++++++++++++++++++-------
+ 1 file changed, 24 insertions(+), 7 deletions(-)
 
 
