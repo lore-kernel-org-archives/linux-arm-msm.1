@@ -1,112 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797303493;
-	b=ybJEITioCy4tqfKUTuF/IIwmGZPUJqAfAPhr1cLnLvzd7NLoiW3B3wtToqt0Dwwu/C+k
-	 898kBix0KPM9QppAm5Hn/e64cDy8rHaiqxgIltwUmyGjTCdraHQpw3nRdpNabjbc0Gxrr
-	 sxFxGW5gMxEBIEGvGGyTgXPLqUHzUsrSSibeP2BQI3XrLF4euwb8hbpTS5Z0s+hjd/jK1
-	 py8khyrrwMSm93SeJqnhr2/sZUdv+Gk9C8LcuFXUkIMv6WdLnry6oDO3Juj11xRbA1ve6
-	 K5lovFxfiqim0bGfl5RONXbzfOGbbZVO2vu/UWgSl974/IRJym358N0RqpL5XeDTnpg==
+	t=1797304280;
+	b=fJRsadt7gvPwpkZGqm7NjSBPKhiEEyJP6CwHgOBYgXCczq/AarEqePIccPRQxZLWvDsm
+	 GPgFuVqvKlipWISJXfEW/1g0D0EfCg0JcbJBKAFSEVtB6ksLPvzsCnIEhhZ1WW4Mb9tBy
+	 6VWhODS50Szl4kSQxp3ci4IL3/92J4oA7z2eXTzPBjX+4O239VzW3lFeUYV4TNL09y1s+
+	 +Eyzb/eutz6KRozZ11CsCHwP3zaPoJSCc+BmwVKymGmfAqxW3vcn6YeHiiqXhN8rbvCMp
+	 /Yl8F3liAewqtcez8x6M6wO6mwL2nkibAT2yKk6qOaiI126k2Fxr2BljQ5SauubL4Yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797303493;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797304280;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
 	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=u2hFMmH4EiDJcQN9a1kiHRke7YyE7mpYJlwPsb08Lcs=;
-	b=Zz53Vkmz9rYyKMXD1E6On/pIxSO0ATBPwdyP0FntdlKiDqwpWD8CAlvQxZ7/z4tn9G4c
-	 zfloVCtu9LqnKBrFpBaXsvqsxYymYGvptQbCiKA4N0I4NYrhODl7UNiGB7vTLGgpNRmT4
-	 EbA2eAGlFvRFyn/poq5pw0xyibWvY+09sQlF39SDsJkb7h27PSNCRQh0xDo8ukOHVm7tG
-	 5MRKlmdolECdXocooaPk8m9Gs1254OyrQV568PicZsswHeYQDP4hZkaTobfFDQxBuJbnG
-	 kBf+VoPvSEXIMPE3XSkip5msuIOvNlGkWvQG80v0NpbfWpLiPUFrbr7h4zHJ88+/NEA==
+	bh=SPu2nvoCELo3RJy1pFZHiqalqsW3oUInC60dIqGVOqE=;
+	b=SLcbBi9ytEGVNjpCEQ4sRykRVLG15S59LZn5JvQFfOD0Sp3pQ7zCsEnTA0MYEzmkUmVm
+	 EVDDpYH5ntuQyAqFnEpgpID+FFqTb+y9RWPf5hUwSEK5JxXtploAbpMbthEbw8x4KzR4C
+	 exBpruXTy364KoHUse0ah9eU3/sBcZ2bgl2IDUqULiBaO8Wul/614Cu56xoxA2uwrNCnK
+	 ajJA+JRQ8SQn06l1PKU3EkaVs4BV/9fpuKFjHzI5ANFl9+Q/PhvcK8J6+l0vqL8heJWZm
+	 mlOP8+lqr5asUXGC57oSOZzIDCoUdE/oDTZxG1Xix17DZ0wQ3tj1+Q9EbMIliyejczw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ta8ubXcg;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aSP0w0gy;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="fhiXPDp/";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AQTcpUSw;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2246F606A31F
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 02:58:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2246F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBE7B606A322
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 03:11:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBE7B606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ta8ubXcg;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aSP0w0gy
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF0F3u03728456
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 02:58:12 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fhiXPDp/;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AQTcpUSw
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEN6xCb733403
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 03:11:18 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	u2hFMmH4EiDJcQN9a1kiHRke7YyE7mpYJlwPsb08Lcs=; b=Ta8ubXcgvvJTdj6Z
-	4riaWf/SJW1McCGjNAn8ECsMJW9AzrOTZLrkOuFiLgeecw0BCOYxUqPiboOuhDkj
-	ckAN2b3/9BfNV41PepZNImcJg44/QxAbF+awDeOAOiSo5JBjTqLfePtmVcarIyzA
-	emSELK3dl9CmGzx9MvTtmuGKxoVFF42GlYNsLmXfIbr7YvznGDwsI2D3YTxSljuF
-	0GBpYB/ZmTHj1hlt4+kzcCnHMgW6LLD1sXyN7c/WlITCBp0QO6D2h4hVxRgN286U
-	8TGyJtDnkuprUK8qPzOAALVUvlSSEkd6f/npBzhPOy90OBC3/0cu6eSkq48zog0h
-	w9rRNA==
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjtuf0fkk-1
+	SPu2nvoCELo3RJy1pFZHiqalqsW3oUInC60dIqGVOqE=; b=fhiXPDp/9YN6omfK
+	vSq7xtF6wRmxHwHyDdiZ6yljKi8mtHqyXYh8igH95D3g2zW/EDVQcQS4UJYzaLYl
+	pGnAWtny81d8PNlW3kru1NcEMqJIY4CoHQfYiWJNPSgyTMbgd2qUhytgUfQK0NiJ
+	r2gtEIo9xJBx8lRqEuYw9HTbpZIfZSI+LSEfSC7xTAOEneBSHxdvarmXC3bUnsXo
+	MC7LAf5bE9MyDDpbqqamnw1Hab+ZqVvUaBNGj/S1cj14QmJuFhXxSR18ZRkw+M2T
+	Aa6i/2QI4jwbpopRY+LCAj1JDfJkXxpilL0XO8T62npVGKT0zXs7QuWuZZKiPLVL
+	pbOgmA==
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjf1kuhyx-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 02:58:12 +0000 (GMT)
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-ce1b58617ecso507346a12.1
-        for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 18:58:12 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 03:11:18 +0000 (GMT)
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d6036854so638334c88.1
+        for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 19:11:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797303492; x=1797908292; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797304277; x=1797909077; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=u2hFMmH4EiDJcQN9a1kiHRke7YyE7mpYJlwPsb08Lcs=;
-        b=aSP0w0gyzF0rIA/0YS7xw6Ih73JAPo/LoH2I8OwwqxX5zZnhm8GTjZULNGjf9LrmfM
-         jnuz/GQ6DiBCqE3G4uUyZou9/yj1zAdXLZtiWCDm223LwkXE51+6qc+w44muL/MlSy8L
-         LIgx0DfvbAsg1jEfS9aQ9r2ZG4lzCIA+hCM7MzzOelJNHsjG3luT0OhPyq/6rakF03pv
-         lNSPEdvlqlEoDbwVqCdY+GquazvHpH1BA7TDO8Y8zkpAzUjXYwjsiLqmTmV9tS3UHb1h
-         KnPVSnu6ibeSDsFu0VoXLMNpNBIsUCcUT1Di0e5i8RRw+kx+g1QqfCDg2P1QGZA320UM
-         nDHg==
+        bh=SPu2nvoCELo3RJy1pFZHiqalqsW3oUInC60dIqGVOqE=;
+        b=AQTcpUSwyoPGGnqatA/gl9C87v0N7b7J+esNj0PtFcNePWL/UNXajJ4YF5vatUInbJ
+         uEYgopr3A2J2l9LFCs8HQwPrlf2lpewyXMBt1UqCe9fy6gCQj9WiD/0PM+rVN2TP/Cwx
+         XUWpEwj9syuizJ0biWZNR8Ix7eUnYS3LUnUMAmm4Vh+yTgiZt2xsUnPNdSR7V//EoEdI
+         1qB2LN9Ord5s9ZznHtH9Yk8dGuNClGxxW8tRBxmL9lGgUDi3lr9LX/yTCWyUbiXEPgDL
+         noudJU/9igY1T281lJAwQhgTF4DvlCwqqIZPlzkoMOLh/eI7w613K40gqIfmZtcD4jSi
+         mJfw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797303492; x=1797908292;
+        d=1e100.net; s=20260707; t=1797304277; x=1797909077;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=u2hFMmH4EiDJcQN9a1kiHRke7YyE7mpYJlwPsb08Lcs=;
-        b=00iK5FOq7k5tSfWFzj26AumLxNIWgjUDNoqLPtquuDIQ/wsQXwz9yRxvtuGgfShk76
-         91PFV9l8J+AFAeQUReTd0PHksXGhhkJ+saoKMFYZw+Ek1KTaDDAwMkuIO/iYSgUUejk9
-         NsRnxN5DyQhuooQMDrXDlIh93pWQtehS0TgGiyieRJHmEL2qdIi2Wks2hniB+5U9pZcO
-         KJECqxiAA1nPXP7rtd7UuPq6UyXDnszw4Denzrm1EOVHE120rV/tQ/JTKsBpqovB9AFA
-         upD2AiQJjWxxmL3xPmiyVn2K7ySmqusAVfHh7hy9FY3PpRInp1Qijb6GsDvOX1HsNzCd
-         Pqgw==
-X-Forwarded-Encrypted: i=1; AL+hErEWcYyPQOiFIewooewkzhpi8ynR7VaQW0do11wb27UbeQiofDFTuUCcu+ZGgvpCJJUFhGfybVWXCBoggtXz@vger.kernel.org
-X-Gm-Message-State: APuU4Z8vpS8NpI+c7K1QbVa9zBxiAWtzyaX+y4esCqwpZOkgL3ahQ6ef
-	tSDv5aFAL9n8doHxZkYnIaSyRtJlfAN1BXZCuF2BLdPMpWgGz38Cg9d1vSKqTpy0TW224eH2n5u
-	Sm53h3MaKJVtwBmLfL5CSszxfkYBnRHgRWFr4C+SvfVh5qVLTVuuepyuWO1k/mGRwFTVE
-X-Gm-Gg: AZFdTZc5H3o339BfCSjDRaOfzCTo+RJoGcKxgStyzaho8lq0vw5wgNPkgTMM47SVvOX
-	YWSp8FJIV97Q9s3wX9yC84yT+q8P2cJ0GxZZ+YJARzMLpKvmt/2y/xlzSfhifMIVh7fgOMyDqHc
-	ILovKIFEMmJkXuYnY+cHgYmlX/dqcn3XAFVKrqgdt6owWEyH08tWFPO4GXfreNri9HdAliCOIZD
-	15agk2ZczpVCJVcgpEzJURVpLPskTQ7o/KxHDIbP6+J1FgaTXmshvbTQ8DW1/c2cH4L5WR9Hqen
-	4T5KoOtHHfMd/INL77nRHnqSk7A/aylgEVMN4uquHG5fq1fCTlmrXJGyGUlNjpC6Lu2a+E9CTls
-	T4Zs4xYNnaZD8gw29l1byI2yZxPOWuxuBLnPd/VkujTkf3c1B5lXwxF61hnp/yp7zzRwr/YeLuG
-	GbWfUtGgxYBzbre4Hu7+bj/vs=
-X-Received: by 2002:a05:6a21:1b8a:b0:3fa:5301:d6d with SMTP id adf61e73a8af0-426e5e2e465mr676542637.44.1797303491172;
-        Mon, 14 Dec 2026 18:58:11 -0800 (PST)
-X-Received: by 2002:a05:6a21:1b8a:b0:3fa:5301:d6d with SMTP id adf61e73a8af0-426e5e2e465mr676499637.44.1797303490610;
-        Mon, 14 Dec 2026 18:58:10 -0800 (PST)
-Received: from [10.133.33.69] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3c83c89c7sm117339a12.3.2026.12.14.18.58.02
+        bh=SPu2nvoCELo3RJy1pFZHiqalqsW3oUInC60dIqGVOqE=;
+        b=xt4/kx/fNU0FuUY3axfPhYDmFEUAyKcJyfjvSyLs0mL+hYGKkKgTvKo7pUmiQlkcqe
+         Vr1rLflgUjGlCQHo2ux67dcdt9T3cXYHZAS4WeTgkFN5hM0jrEkKzw+rEztY6PdnAYzP
+         5vxJVfuafHo/4594NuYtYQBb/BdVq8/YQvKjRaGMO48yZ6WSQDLnMMWbBk+6yYqKSkZg
+         KGyKmrb3ycib+fkyYroG0u+cA9Vlx9rpXXLa8/+Kf6PsaTlvpC95pZ3XPpETbFPBzP/l
+         7omgn406udIdK4pqcYilE2I5WqCOHrI1i+z4CZCmwPzwz6J9dALyOXzVLDoI02A1G461
+         PSiA==
+X-Forwarded-Encrypted: i=1; AL+hErGL0JF+T7NODi3GKedAUoON7xvJrsNLvfzOlURcKhn2O8TuUr4NMO63HbjlZag97QHuQmuD+06TiXHy0uRq@vger.kernel.org
+X-Gm-Message-State: APuU4Z8RLwgol0d4B0zJaW3BWKG5Zub6yvJsEtpUOZUkZyCkF93oU/G5
+	ajcXPWVljmryo9S/r2QtVsCxkkXNswmjt2SZKkB9+edJUKjvEAzcY+8zJBJ/lpLw2d3yUFSosAj
+	XN9TWlv+saC4FnfWIhQoNpoanuFyzWkKA5KCkHkTYGTzzPyqkJjlDFCKJLibEm9dPxfSj
+X-Gm-Gg: AZFdTZeys5J32E4rhnGs5o1oeRLzQDVCzvkiNXOYQEJTR2B+684Ure8zzahJ+3lhakB
+	RnGefQ8smqAajijdT8KGVv7GuQpPgYGVXkjvPgB8aN36pkrzYqKQpYJ1xM4DtnLFbTEFnJq3C2u
+	EY54SfVy8uH7VnXml0+uFkw0UQ+88/dktZhiq2qyCYMD54Dw0UZOsilt+/X8pgqA5OmsKI9PgRz
+	GWFV0ousKetw5qA5ZG1STbS7LromFFVl5y6i/9Tu6MwFtw3FmHbDkzN66s1CpozUHu4IaTdIo+t
+	Q39QLXJyG8KPJmWK5F+iEFZiqRYP7Fy8s/0hglXZBqO/GmwbfJS389PO5rtAH3mdIGFHVwXaK5l
+	KZ8dwUlndj9bf3imAFsU+NvvSMJidDr7/3dr+OCqlBWBDykZJEhZzbztakBpKdXWX4aNHTq4UOV
+	Tk7cULbt2/nC5LAItmCTVNv5M16187
+X-Received: by 2002:a05:7023:a47:10b0:184:5f2e:aa52 with SMTP id a92af1059eb24-1b62530b755mr6167144c88.16.1797304277359;
+        Mon, 14 Dec 2026 19:11:17 -0800 (PST)
+X-Received: by 2002:a05:7023:a47:10b0:184:5f2e:aa52 with SMTP id a92af1059eb24-1b62530b755mr6167120c88.16.1797304276775;
+        Mon, 14 Dec 2026 19:11:16 -0800 (PST)
+Received: from [10.62.37.63] (i-global254.qualcomm.com. [199.106.103.254])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841f8cb3sm1156185c88.15.2026.12.14.19.11.16
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 18:58:10 -0800 (PST)
-Message-ID: <953e5312-6003-4a55-8e7a-17619e989299@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 10:58:01 +0800
+        Mon, 14 Dec 2026 19:11:16 -0800 (PST)
+Message-ID: <2390bf61-4e0a-4316-b147-18beac2b87b3@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 19:11:15 -0800
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -117,184 +117,231 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 3/7] dt-bindings: arm: Add MPAM MSC binding
-To: James Morse <james.morse@arm.com>, Rob Herring <robh@kernel.org>,
-        Shanker Donthineni <sdonthineni@nvidia.com>,
-        Ben Horgan
- <ben.horgan@arm.com>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Catalin Marinas
- <catalin.marinas@arm.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Danilo Krummrich <dakr@kernel.org>,
-        Reinette Chatre <reinette.chatre@intel.com>,
-        Fenghua Yu
- <fenghuay@nvidia.com>, Jonathan Cameron <jic23@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>, Gavin Shan <gshan@redhat.com>
-Cc: Yin Li <yin.li@oss.qualcomm.com>, Andre Przywara
- <andre.przywara@arm.com>,
-        Drew Fustini <fustini@kernel.org>,
-        =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-        Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
-        trilok.soni@oss.qualcomm.com, aiqun.yu@oss.qualcomm.com,
-        ganapatrao.kulkarni@oss.qualcomm.com,
-        Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>,
-        Huang Yiwei <huang.yiwei@oss.qualcomm.com>,
-        linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-        devicetree@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>,
-        stable@vger.kernel.org, kernel test robot <lkp@intel.com>,
-        Jinjie Ruan <ruanjinjie@huawei.com>
-References: <20261109-mpam-resctrl-dt-knp-support-v5-0-150335a79381@oss.qualcomm.com>
- <20261109-mpam-resctrl-dt-knp-support-v5-3-150335a79381@oss.qualcomm.com>
- <sashiko-outbox-204830@kernel.org>
+Subject: Re: [PATCH v2 2/2] media: camss: video: factor pipeline stream on/off
+ into a helper
+To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>,
+        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+        linux-media@vger.kernel.org
+Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261029123107.28705-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261031041154.308030-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261031041154.308030-3-xiaqinghuan@mail.ustc.edu.cn>
 Content-Language: en-US
-From: Yin Li <yin.li@oss.qualcomm.com>
-In-Reply-To: <sashiko-outbox-204830@kernel.org>
+From: Vijay Kumar Tumati <vijay.tumati@oss.qualcomm.com>
+In-Reply-To: <20261031041154.308030-3-xiaqinghuan@mail.ustc.edu.cn>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=cuoOAF4i c=1 sm=1 tr=0 ts=6b20acc4 cx=c_pps
- a=oF/VQ+ItUULfLr/lQ2/icg==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAxMiBTYWx0ZWRfX6zz7wLzfFTdT
+ x3fVeyUBtv0THVtquqrkoLCViD5c6q9+po2eq3dWSYfszd5cMXjcoY2rsSCmH5/YuoZPZseGFnW
+ D7pBErLEYYkSpbfnec98s6+ijAn1a72QrY27IJYzxjX7FBEZDngKfH3C0thKmkP6CSyeRXPDy0k
+ W3qnR7fo5vGfb6p8AYEDBGboFQGYn583oJIrFn0Xho0uxm1FjRMwna3/QrZPqyKaJ/d4nCb4+Bf
+ YpIYyrdnVMJOk/xZFcgdnFWz1WlcJrErFkbfg5aCQUHurqMualHJeBxvCJmkpJaiOS4efSyWsoy
+ 5z3BkWtEJUUoLGXCz1atPsdbHpARuSz59Cn74mO/PBygxxMqgQ8FBtTiEkmL0ka3Xgz4yAK1wny
+ 2muYyeb86QjqcC7Gpl1Q5+Di4b8gVwxR604lmTOlh0b+Hp3/nWiASeGxLjH48Xv6FhAH+Z2bPic
+ iUzwZ69YZz68jNm9vFA==
+X-Authority-Analysis: v=2.4 cv=VpS2kO2n c=1 sm=1 tr=0 ts=6b20afd6 cx=c_pps
+ a=SvEPeNj+VMjHSW//kvnxuw==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=VwQbUJbxAAAA:8 a=WCqZPDOcVxPz0aitJ0wA:9 a=QEXdDO2ut3YA:10
- a=3WC7DwWrALyhR5TkjVHa:22
-X-Proofpoint-GUID: FKC52bsjUlKZNq4GC8PmuCi9j2Cxrsyg
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAxMSBTYWx0ZWRfX+K1NwN39oeri
- 2X7jAo+L85obTqol+8I44Porlm7bO6gVMTCyRPqpEmiojsgYmMBB2kQhyYlvTvpP29SM9lGI6tY
- 5NGioEgzt+1HpWmHHNd8T3Ni1SzzfBGJZDEEHbwZkthmmnfsy4kBUsYdCYwEN3G5vxZI6VkCayc
- 2rcK1KatHH+aoP3G/Lt02W5DQDe7VxQ129CPr3JmmX4LGygkrfpM60ouZtxK1rysy6uiB7kQzXY
- Licv5kNSvgmDKMGhvh8Wicl/ebbDQeH8+EGeRRXOFK3CjO0SbD5NlQFIpECx/OZoYoyqraWL5JM
- 369Gz+GkwhZC9hFGJZxNdViwbtHYd5DVL48NRvmAHgkIaoT59DwVai2XwIcHofEipf9iW8ipNZj
- 8LyuVKj5C1rm7/SnaiG/WgU0KZpYJMefv+JjDaXSTJ5WM2PA2ckh53MbW9yBRNg+svkmwEWsN9D
- Y4KQnNlmF/BM0vr3NWw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAxMSBTYWx0ZWRfX5i5k9mXXGtFh
- qtCWKhAw/I3L+iqYn/Dy8LZLH1dg3geCuqmJQvq4PM0Uhg6/9e3Mr00ZxpYaKe/iw8s+Th82h3e
- cUpsnrJT9uzr4nlNGSIWtYpqmXCOK2M=
-X-Proofpoint-ORIG-GUID: FKC52bsjUlKZNq4GC8PmuCi9j2Cxrsyg
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=EUspDBNiAAAA:8 a=vgOGGkMBKo6xZOJMdgMA:9 a=QEXdDO2ut3YA:10
+ a=Kq8ClHjjuc5pcCNDwlU0:22
+X-Proofpoint-GUID: p6iKIh0Kw_CIvAiFgyBnQSKAV_Dkk_g0
+X-Proofpoint-ORIG-GUID: p6iKIh0Kw_CIvAiFgyBnQSKAV_Dkk_g0
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAxMiBTYWx0ZWRfX+J9BZcyxGJE4
+ cywASEuxQNXfu2uO3sLpKs1f1Y6M62W/WE+EgKi6VKI+vxH98PXAAgmwU6oNKEEqroa8ZhYy9Ro
+ ZHJ35XmCaFfFpC9OBQXIACzMZKqGhew=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-14_06,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 adultscore=0 bulkscore=0 malwarescore=0
- lowpriorityscore=0 spamscore=0 priorityscore=1501 impostorscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612150011
+ suspectscore=0 spamscore=0 impostorscore=0 malwarescore=0 bulkscore=0
+ phishscore=0 adultscore=0 lowpriorityscore=0 clxscore=1015 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150012
+
+Hi Qianhui,
 
 
-
-On 11/9/2026 6:38 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Low] dt-bindings: arm: arm,mpam-msc: 4-cell reg on 1-cell bus in
->    example
-> - [Low] dt-bindings: arm: arm,mpam-msc: missing top-level required
->    property list
-> - [Low] dt-bindings: arm: arm,mpam-msc: property order and unused labels
->    in example
-> --
+On 10/30/2026 9:11 PM, Qianhui Xu wrote:
+> When one subdevice fails to start, the ones already started further up the
+> pipeline were left streaming, and the next start would try to start them
+> again.  video_stop_streaming() returned early on the first subdevice that
+> failed to stop, leaving the rest running while the pipeline was torn down.
 > 
+> Factor the walk into camss_video_subdevs_set_stream(video, bool), used by
+> both start and stop.  A start error now unwinds the partial start by
+> disabling the pipeline again; streams already in the requested state report
+> -EALREADY, so the subdevice that failed to start (never marked enabled) and
+> the ones above it (never started) are left untouched.
+Does this cover multi RDI concurrency on one CSID, where the sensor
+and CSIPHY are shared? Say VFE0 RDI0 is already streaming and enabling
+VFE0 RDI1 then fails. Does the error path walks all the way back up, and
+since the CSIPHY and sensor were marked enabled by RDI0's start,
+will v4l2_subdev_disable_streams() call .s_stream(0) on them and
+stop RDI0 as well?
 
-The v6 addresses all points:
+I'm not an expert in the media framework and may be missing
+something, and I'm not sure how widely this use case is used or 
+supported with CAMSS today, but it looks allowed by the link setup, so 
+I'm trying to understand the change in that context.
+> 
+> Locate each subdevice source pad with
+> media_entity_remote_source_pad_unique() instead of assuming pads[0], and
+> toggle it with v4l2_subdev_enable_streams() and
+> v4l2_subdev_disable_streams() instead of the legacy .s_stream() call; the
+> camss subdevices only implement .s_stream() so the helpers fall back to it.
+> 
+> Suggested-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+> Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+> ---
+>   .../media/platform/qcom/camss/camss-video.c   | 109 +++++++++++-------
+>   1 file changed, 65 insertions(+), 44 deletions(-)
+> 
+> diff --git a/drivers/media/platform/qcom/camss/camss-video.c b/drivers/media/platform/qcom/camss/camss-video.c
+> index 0852eb6f13..9a633ca066 100644
+> --- a/drivers/media/platform/qcom/camss/camss-video.c
+> +++ b/drivers/media/platform/qcom/camss/camss-video.c
+> @@ -249,13 +249,66 @@ static int video_prepare_streaming(struct vb2_queue *q)
+>   	return ret;
+>   }
+>   
+> +/*
+> + * camss_video_subdevs_set_stream() - Enable or disable a video pipeline
+> + * @video: The video node whose pipeline is toggled
+> + * @enable: true to start the subdevices, false to stop them
+> + *
+> + * Walk the media pipeline upstream from the video node and toggle the stream on
+> + * each subdevice.  Each subdevice source pad is located with
+> + * media_entity_remote_source_pad_unique() instead of assuming pads[0], and the
+> + * stream is toggled with v4l2_subdev_enable_streams()/
+> + * v4l2_subdev_disable_streams() rather than the legacy .s_stream() call.  The
+> + * camss subdevices only implement .s_stream(), so the helpers fall back to it.
+> + *
+> + * A stream that is already in the requested state reports -EALREADY.  On the
+> + * teardown path this simply skips subdevices that were never started, so a
+> + * partially started pipeline is unwound by disabling it again: the subdevice
+> + * that failed to start was not marked enabled and is left untouched.  A
+> + * subdevice without a streaming operation reports -ENOIOCTLCMD, which is
+> + * ignored here to match the previous .s_stream() call sites.
+> + *
+> + * Return: 0 on success, or the error code of the first subdevice that failed.
+> + */
+> +static int camss_video_subdevs_set_stream(struct camss_video *video,
+> +					  bool enable)
+> +{
+> +	struct media_entity *entity = &video->vdev.entity;
+> +
+> +	while (1) {
+> +		struct media_pad *pad;
+> +		struct v4l2_subdev *subdev;
+> +		int ret;
+> +
+> +		pad = media_entity_remote_source_pad_unique(entity);
+> +		if (IS_ERR(pad))
+> +			break;
+> +
+> +		if (!is_media_entity_v4l2_subdev(pad->entity))
+> +			break;
+> +
+> +		subdev = media_entity_to_v4l2_subdev(pad->entity);
+> +
+> +		if (enable)
+> +			ret = v4l2_subdev_enable_streams(subdev, pad->index,
+> +							 BIT_ULL(0));
+> +		else
+> +			ret = v4l2_subdev_disable_streams(subdev, pad->index,
+> +							  BIT_ULL(0));
+> +
+> +		if (ret && ret != -EALREADY && ret != -ENOIOCTLCMD)
+> +			return ret;
+> +
+> +		entity = pad->entity;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+>   static int video_start_streaming(struct vb2_queue *q, unsigned int count)
+>   {
+>   	struct camss_video *video = vb2_get_drv_priv(q);
+>   	struct video_device *vdev = &video->vdev;
+> -	struct media_entity *entity;
+> -	struct media_pad *pad;
+> -	struct v4l2_subdev *subdev;
+>   	int ret;
+>   
+>   	ret = video_device_pipeline_alloc_start(vdev);
+> @@ -268,22 +321,11 @@ static int video_start_streaming(struct vb2_queue *q, unsigned int count)
+>   	if (ret < 0)
+>   		goto error;
+>   
+> -	entity = &vdev->entity;
+> -	while (1) {
+> -		pad = &entity->pads[0];
+> -		if (!(pad->flags & MEDIA_PAD_FL_SINK))
+> -			break;
+> -
+> -		pad = media_pad_remote_pad_first(pad);
+> -		if (!pad || !is_media_entity_v4l2_subdev(pad->entity))
+> -			break;
+> -
+> -		entity = pad->entity;
+> -		subdev = media_entity_to_v4l2_subdev(entity);
+> -
+> -		ret = v4l2_subdev_call(subdev, video, s_stream, 1);
+> -		if (ret < 0 && ret != -ENOIOCTLCMD)
+> -			goto error;
+> +	ret = camss_video_subdevs_set_stream(video, true);
+> +	if (ret < 0) {
+> +		camss_video_subdevs_set_stream(video, false);
+> +		dev_err(video->camss->dev, "Video pipeline start failed: %d\n", ret);
+> +		goto error;
+>   	}
+>   
+>   	return 0;
+> @@ -300,34 +342,13 @@ static int video_start_streaming(struct vb2_queue *q, unsigned int count)
+>   static void video_stop_streaming(struct vb2_queue *q)
+>   {
+>   	struct camss_video *video = vb2_get_drv_priv(q);
+> -	struct video_device *vdev = &video->vdev;
+> -	struct media_entity *entity;
+> -	struct media_pad *pad;
+> -	struct v4l2_subdev *subdev;
+>   	int ret;
+>   
+> -	entity = &vdev->entity;
+> -	while (1) {
+> -		pad = &entity->pads[0];
+> -		if (!(pad->flags & MEDIA_PAD_FL_SINK))
+> -			break;
+> -
+> -		pad = media_pad_remote_pad_first(pad);
+> -		if (!pad || !is_media_entity_v4l2_subdev(pad->entity))
+> -			break;
+> -
+> -		entity = pad->entity;
+> -		subdev = media_entity_to_v4l2_subdev(entity);
+> -
+> -		ret = v4l2_subdev_call(subdev, video, s_stream, 0);
+> -
+> -		if (ret) {
+> -			dev_err(video->camss->dev, "Video pipeline stop failed: %d\n", ret);
+> -			return;
+> -		}
+> -	}
+> +	ret = camss_video_subdevs_set_stream(video, false);
+> +	if (ret < 0)
+> +		dev_err(video->camss->dev, "Video pipeline stop failed: %d\n", ret);
+>   
+> -	video_device_pipeline_stop(vdev);
+> +	video_device_pipeline_stop(&video->vdev);
+>   
+>   	video->ops->flush_buffers(video, VB2_BUF_STATE_ERROR);
+>   }
 
-- Add a top-level required list for compatible and reg, since the
-   driver needs the MMIO resource at probe time.
-- Change the cache controller's reg to <0x30000000 0x2000> to match
-   the example bus's one address cell and one size cell.
-- Move reg and ranges immediately after compatible and remove the
-   unused L3 and ddr_msc labels.
+Also, Nit: other camss patches use the "media: qcom: camss:" prefix.
 
 Thanks,
-Yin
-
-> commit fcdcd9b567c42204dbc32cc6d1155a3dddba1926
-> Author: Rob Herring <robh@kernel.org>
-> 
-> dt-bindings: arm: Add MPAM MSC binding
-> 
-> This commit adds the Devicetree binding schema for Arm Memory System
-> Resource Partitioning and Monitoring (MPAM) Memory System Component (MSC)
-> nodes.
-> 
->> diff --git a/Documentation/devicetree/bindings/arm/arm,mpam-msc.yaml b/Documentation/devicetree/bindings/arm/arm,mpam-msc.yaml
->> new file mode 100644
->> index 0000000000000..b52599b47a1cd
->> --- /dev/null
->> +++ b/Documentation/devicetree/bindings/arm/arm,mpam-msc.yaml
->> @@ -0,0 +1,62 @@
-> [ ... ]
->> +properties:
->> +  compatible:
->> +    oneOf:
->> +      - const: arm,mpam-msc                   # Further details are discoverable
->> +      - items:
->> +          - const: arm,mpam-memory-controller-msc
->> +          - const: arm,mpam-msc
->> +
->> +  reg:
->> +    maxItems: 1
->> +    description: A memory region containing registers as defined in the MPAM
->> +      specification.
->> +
->> +  arm,not-ready-us:
->> +    description: The maximum time in microseconds for monitoring data to be
->> +      accurate after a settings change. For more information, see the
->> +      Not-Ready (NRDY) bit description in the MPAM specification.
->> +
->> +additionalProperties: false
-> 
-> [Severity: Low]
-> Should this schema include a required section listing compatible and reg?
-> do_mpam_msc_drv_probe() unconditionally maps MMIO resource 0 when probing
-> DT MSC nodes, so nodes omitting reg will pass dtbs_check and then fail to
-> probe at runtime.
-> 
->> +
->> +examples:
->> +  - |
->> +    L3: cache-controller@30000000 {
->> +        compatible = "foo,a-l3-cache", "cache";
->> +        cache-level = <3>;
->> +        cache-unified;
->> +        reg = <0x0 0x30000000 0x0 0x2000>;
->> +        ranges = <0x0 0x30000000 0x2000>;
->> +        #address-cells = <1>;
->> +        #size-cells = <1>;
-> 
-> [Severity: Low]
-> Should reg in cache-controller@30000000 be <0x30000000 0x2000>?  The
-> default example bus uses #address-cells = <1> and #size-cells = <1> (as
-> used by ranges here and by msc@40000000 below), so a 4-cell reg is parsed
-> as two regions starting at 0x0 and triggers a dtc simple_bus_reg unit
-> address mismatch warning during dt_binding_check.
-> 
->> +
->> +        msc@0 {
->> +            compatible = "arm,mpam-msc";
->> +            reg = <0x0 0x2000>;
->> +            arm,not-ready-us = <1>;
->> +            /* CPU affinity implied by parent cache node  */
->> +        };
->> +    };
->> +
->> +    ddr_msc: msc@40000000 {
->> +        compatible = "arm,mpam-memory-controller-msc", "arm,mpam-msc";
->> +        reg = <0x40000000 0x1000>;
->> +        arm,not-ready-us = <10>;
->> +    };
-> 
-> [Severity: Low]
-> This isn't a bug, but scripts/dtc/dt-check-style reports two style issues
-> in this example: in cache-controller@30000000, reg and ranges should come
-> immediately after compatible before cache-level and cache-unified, and the
-> unused labels L3 and ddr_msc should be dropped.
-> 
-
--- 
-Thx and BRs,
-Yin
-
+Vijay.
