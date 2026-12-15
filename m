@@ -1,117 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797353444;
-	b=Xseasg9lcbohZiW/6Ynqyc63YUfkNuwRHS5NZ8prTuw22BAHxXvw/VgxRp0LGvkCKDWn
-	 Mghs2dDAYRwr+YiKYb9376qLzp0fQh5uYVPjTGM9RYkIqNVmf4LlemPFgC2N0b60L/YKk
-	 VNnVwQ9o08BvoPkxrJrjoyab9ybBEAwIaD86nkMUo87l+3UwkDkNyEknqkq9jpGfvlHZZ
-	 7Uil3Wvv7Mi+CUs5c4Hfrm5JHsyhIcj0c7GNctmQ4oNT2ieg0l7EvqFAWUEh7E+NwSvyq
-	 iSDuPbAmsR1BJm5hAHfOBqPjAr0ZK67djvy2PUAvwh5mLmHjIlpo1vF3jgKp+/P2/nw==
+	t=1797354069;
+	b=0A6wUs1acL/w50eaK7N56UdN8SI2Fay3zLmhk7xjqZ3VYQKW88AU02C7HI3o6eKhet6z
+	 cHg9FqLvjj5vjt3n2Vmbne6QmxC7Qlu+OnQ8o+8OMNvTnN1IVn2zTMK+yA5CUj/EGNII0
+	 wKSjwtpWO7iQCs/it5PG5CUPIbaHQd86V0YOVp6dz3/dkzkGqIv2pXQSH0kzowHciEXU0
+	 u9560s87TUht9Ha4F7aRofVDwGr/4ytwRp99Fc02VF/NSZfJw8aNtDIkYGNtffr/Zj0S7
+	 KblogedcmPuFMyyWxRo87i8jnBarFv4EdIiniW83SEdKxfpnobNc25uiHzOCYfqRutw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353444;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=RJnNw+XUAfh/l0fpTG7vfUJ0r3JShK+hicrSRoQnIyw=;
-	b=KeiLi0DeNu7J+ydeSvmkvUCyeBnmSUG7/QN640ILNOgA2By9hzScHo1pqo0jx1cW+O4Z
-	 LoPQ73PmC5sY2h8E9aoFZYETFkTH0+vs8JGBgmGVlW35TJSuimPrfX5coI9QOBnFOPGVV
-	 xRCssJRKF7FgMFxwIb/cX49MR5Cq/CBrnSvih3pNbov2IdbnYW1hiC7Rqc1dthoMNI4FN
-	 FqhKzPWuDs1V7DxEbtAl5ncvgudHFBQrXbmKEJf3qdnDUU0dAFtqnMU84sQbaEXCb5esC
-	 5movUmkN/HzZRd1KaR9IB4Ey3wYzZfAGD3LpRXIWYfTPpwOIuGGdxHEt97xxv4vMD3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797354069;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DxMZE9D6cGlr6sr9Ok6RUvShyx8B47X0dvfO4WJH2UA=;
+	b=SlFN6/uPKlrcIO213cG4VH/0JwVQSfTMlSrRRqqFNymzqBxKxMm/v2//jpp15s4P8L4R
+	 0Z5ur3Hs/vAzvuSLKD9pq/Z+gXkHueFOdxsJDkmMCsjlhMrLEBdcV417kBHx47mHmK85o
+	 8z19qyZEJLMbBNrGqrPTdTqLf8QjMsiyQl1X7vCKIjWkX3QByLjxLZikzsKPSmpnYiyC1
+	 swpqDHj6lF+wIPl6iuAxKA3TQXlMMzjwT5xAr5KSn7kcsDwaSHRQNOG5q6fNpzkn62eXz
+	 X76Q7NALk0Q2/dn5+RWJzUWfb+WMkQu54wXnYEaPTf5i+ba2skwQhdbZT18lP9i4cAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kroah.com;
-	spf=pass smtp.mailfrom=kroah.com;
-	dkim=pass header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=duHIXSvv;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zZPtpHKW;
-	arc=none smtp.remote-ip=202.12.124.145
-Received: from fout-b2-smtp.messagingengine.com (fout-b2-smtp.messagingengine.com [202.12.124.145])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Emxnz3/r";
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9976D606A322
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 16:50:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9976D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kroah.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kroah.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29765606A31F
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 17:01:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29765606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=duHIXSvv;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zZPtpHKW
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.stl.internal (Postfix) with ESMTP id 1B9E41D00071
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 11:50:43 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 11:50:43 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kroah.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1797353441; x=1797439841; bh=RJnNw+XUAf
-	h/l0fpTG7vfUJ0r3JShK+hicrSRoQnIyw=; b=duHIXSvv1RI9Ccm3rSIUUB8NmI
-	jKM6fhNiY+lmlbx7vKKVUsOPkrifIN0+ScN0HH0XZJmFYHgvmEuxS2D6i0xsWUIp
-	xeNFWsODq26yoVnSshkG+ti1gOHFkJERGk4isYvuRNxeb28rHMdVAPEnZxs1mTSp
-	Um4HSKpukIqyJ1E/W47dEPizm066VJ/vVn+qi1qk9D0xlRwl8r5zkPxnMvKCMWkZ
-	x4tkOv+H2uN3Z1A2a2OnNZog2S5lBPxCYEgNmttEHsumZKoGKI4EUhj3Vpr6zCJc
-	H7MnkxjiEgeU6JIzzn2NurfwDMBSPlusuYKtxzbZFUSKnWyrgArLjmYhN02A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797353441; x=1797439841; bh=RJnNw+XUAfh/l0fpTG7vfUJ0r3JShK+hicr
-	SRoQnIyw=; b=zZPtpHKWg6O3cp98evEeKruSVOWp1x1JKTtcTnz9DdrMo58JhzN
-	KzfFC2grxQnEdK3ON4nJFHMCZKwwFW2d9iet5ppfiNwYr6cGDbI4iWwavZBfeWRq
-	HwV/XNHpfSUAwpHLPt3/jcErfTjOHvmGeIRNVFkDdMQQMbFd5ZfhGdu6xTHsBjDQ
-	ZMWoscX2JlXI9Ol0N9FJ9fIKjFk2YRuad4RDKjGttcBvl3iFdj60jU6MBu3g1yyC
-	7BEZzDNY5G2S2FPYip3q2OoPERZ/aA/s25Cz+mhapMpsTaY2mX188+dNb6WHzdHY
-	lL3epyRUBNLZ7px1UsYBbJCTxOSIa2LLNjQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=kroah.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797353441; d=kroah.com;
-	mf=PGdyZWdAa3JvYWguY29tPg==;
-	rt=PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:P72t6liD62LGatssGo2Zc1u2xGSrmecLH4DylxC23xeXQ+Q
-	5hpeWwI64zzwJLzQVGsdIPcmNbt+k7sMo9nr2ikjzzQcTeTAjymAplIhuKN+GOrG
-	R/AR1rJFUzJMuwTq0nvvihoacCYjZeITeN1fsr3CJC03x5XR0/Xmi7vC7zKQ7GcH
-	J+q1fojkdsqc1DdWdxndOvKlhf3+IEasQtpBTA5Fs7SvGQmVGu3pwFE8hU4mPejK
-	J9SE32Keyt7zanMahFyWHmlbENWXKtBuRWVEQznnFRuK9h2ucywDWDBXFWqkpRAR
-	Nf77Y1hGkD4MrVW9ZtPfO1wjOVxF/HvaFCSyGqw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:McHiR6Wu8ipwR0PSXSft84kAIbACE9vMUvs+hlD/Uv8=:dq/0tJSV8VNa4SYy4pHKQa87o/4dISzqoMaPIgptmw0=;
-X-ME-Sender: <xms:4W8ha-ATSZeHaBmr9E-PGBKL6NMKy85EiJyhxaaJDKn0MdW5iTvl7A>
-    <xme:4W8ha7GWLNcGO9sxbEEahSIasj9LwdhF0k6U6OGsswOevW83ez3rSbCb0wIZuSewH
-    CV9zi0mRMwxWNvwMfsLOvtFNgTd7PIME9rt2FIOnJFG0jxgX7k>
-X-ME-Received: <xmr:4W8ha1MEqZ3DWNrH9pVy0Ydh4_vQxeKPAwF2SGcS8thFjS_mK0dKzOvIOO4aUNrJv7H_mdHEZ2edLgotJ2Vue0yr>
-X-ME-Proxy-Cause: dmFkZTEHWJRdEVyGULaUU9f9icru5YNzjjLatzyhai3OlE7cdsv5YCf2jFxcQ83aKFJGTT
-    XXNxujwV+bUVFSdA3YX8i27rfUKlbUXky5lX1lZrD/NowRnhT4vxXFe9/gGwjpz4cqiaeQ
-    hAB79FOhShRnbkWi6aLuMqid82g4D+RJexCzgrMmVobdAG9UgetdLabUKR1TVzkupZyozR
-    ejEYTo+MtKd72kRR99zVM7CVQc5FqibhqvBq+WUqDJdRQWcCj0Vn+PBGp1pokv0YCFEhbT
-    +87FfXlF2a/lmgZXfMC5L6CmULeF6WFXVRS9qrTBKNlVzgqG1/T51A/DFsWhvtkEI+0bsA
-    T5VrhcCufQQ7BCV7CKrWifjIe8BJrWtwvxppZcxLr/aVJ8RXkNxEKa05kWnluvBieOVreI
-    cyTLWQ00kdtj05cWimxzQSg9Tr0LdEAuT/m6EED9ihYoAPMCxHdDE3xciVLY8WyQxYlFLe
-    D4S3dDN6tkJvvbk5ronLB2qYCgc/FnR8LtqMzSqIaPnmvUiC7/MhiqAx4kv/8GhdI10bO9
-    5+vrrJzP2zD6fIls/Bdc6tnTRao8iV1h6w7+ja2vpzIctBC94b7Vu6Tl/a9ny/c3Pag+IR
-    aKorYAFU8k3+lkvt99jdg3z1WjalL9NIKSagvccPhdfB58FQTc6Q7JxgiYlQ
-X-ME-Proxy: <xmx:4W8ha84e6v7G5UfKTD9Ow-7mh3kpJiFfqhJETTyjLh9zc9a59du3Jw>
-    <xmx:4W8ha4hhxGwPdTlmdKEXaz1D28H96h2TDhKDAbtGKggA0DP_Qdggbw>
-    <xmx:4W8haxdtP6qbO_kzPRl3eo6ntP2MabCWKYgfP9FACS4jybZXF3CoNw>
-    <xmx:4W8hawwZP8XQZ3XGaJQa-i__1yxmNO9rA48XP-TSvXUKrS96Qzu_Bw>
-    <xmx:4W8ha2OxKbehBXf0MGQyCTjZZpkNYweAIt1E4SlJYrr_rA0zMH2_gn34>
-Feedback-ID: i787e41f1:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 11:50:41 -0500 (EST)
-Date: Tue, 15 Dec 2026 17:50:27 +0100
-From: Greg KH <greg@kroah.com>
-To: Mahendra Reddy Cheemalamarri <mahendrareddy0435@gmail.com>
-Cc: Thinh.Nguyen@synopsys.com, linux-usb@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH] usb: dwc3: Move USB2 speed lookup to host layer
-Message-ID: <2026121534-aerosol-diffusive-a382@gregkh>
-References: <20261215163011.271141-1-mahendrareddy0435@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Emxnz3/r
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b8eab3b6b5so851088a91.0
+        for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 09:01:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797354068; x=1797958868; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DxMZE9D6cGlr6sr9Ok6RUvShyx8B47X0dvfO4WJH2UA=;
+        b=Emxnz3/r4iAlH5THfeynP9Ud5hMmVI0guF1W34pCDG3A2o6d9kiABkP39L8q3m9Uk2
+         qMIXNtERZuZSS99BsN9YuvvvNFuoRoyDtiTRWBMOl/5g+ft1zzOez6UiR96AKwH9nkYj
+         +Kd5M9MeD6QrkGhGtqN/Zt2eOqdHP1AUJMN9I5sGhfOAnB4xCXAZBtzjjWjgUTazjFEb
+         KdoQKtVoMZ4V6yfgB2aye7tzm/TxD+jXRTcMXiGbQiMXrufeQoU2aUtEWRbOS43bD3QM
+         ENqlURZEj2MsOHxGLFfR8ZNBk77vbYvoraspH39kcyS7o5NEBYQI14cxwtFtVMCu23xV
+         ZvCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797354068; x=1797958868;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DxMZE9D6cGlr6sr9Ok6RUvShyx8B47X0dvfO4WJH2UA=;
+        b=KSMLI4jNPtpK4OtZ+hxpTXLdjNuQD2nTAYPIOzCpj78ZVS9yWYQEbHeFOsX9agnpQj
+         a67KaizuRZvMk8g/u8OgpgYTXOjqJUb1cLcMwy/ZorIwIx1LfIjHfsZGSurEfQeQXhI3
+         luZH7KFZbPpvaYQdtN4TYc80+vLcAOvsTaqWM9A7Ebr4kjm6BnUxd+8iiuKesR5CfFgJ
+         9WAefqUSbi+mMVlZgBHWdSO26VhG1pyY4u85ViWtp7fK1Nr/vjvFuYyz/q3NEdRH7T5d
+         1bzmajsHBVvW4fSb7HosArtkBNTvXZNexOJ688UVTc3uvPIvjWvCgHte45jmQoBqDXnU
+         a3jQ==
+X-Forwarded-Encrypted: i=1; AL+hErG7x6p9zbAUzB++58vm9orteZWkzT41Th5a9tCk8gRnrh7ujl3H+axF38yw9rLROth9rkB/zRtPL3dYkiWC@vger.kernel.org
+X-Gm-Message-State: AB4q+uFgYxXHDl0dewPIHVtski1l/XV+qPgInXApsgQzoFw8LqgX7eym
+	ZC3AFk97/aGS6mlHPKUOw2td5aKkTUWxYcZ9ytIAW2qqkU5Ad6Tb8N/5
+X-Gm-Gg: AZFdTZeHKpCU1AtOvP6oyUfw2gw1T0u9Rj7c0/eDSD86MBPv/Hm7bqzHHux3vWoM3NQ
+	+PWcc2ceDWlHsdX3kp/A6iUgj6VQNzccx0wurcKrvpnKvx8UXefXGZPUizvYnMat0Vp1Pd4Sf3f
+	8UQeb+6ZmvpVD1Vn/xezm0lXzJWXkBi7FWM2BkhiEIa3lHBGU9wiIrPDhlnCphr05IL7henuQ1k
+	XuVRYBBaOiB4ZXDeItoVC532HC9/e837/IFlTcO9yolsE7W/fx0IzCMrcPa6OtckRbm9r2jarha
+	T9NolZ7qz+UQHQYCCbSH3w6pjrTEqR6rc8xKH+q0htLGe/WRpofsdb7MlbBN8rMkKTzFdQTIoLM
+	hacGAjy+2dJTrAr4iGtm2nHz8JGDzpzMEYkb13DnQZMR5IIIkqKJRpRZv8bKuRpL+huIc9K8Xln
+	T6n+jQywmBfPn00WN2/hmGRdPJFxtb3xcTl5VEby63/LdV9xP5GQsGYcA2eC7JmG79rdhGaGge1
+	SFy9WoqV05ChwINcOkllJSXXTIgDYspKjNA8ITe16UVIgdhn1XhvrE4ZGncW6vTbVHBI6b267Ik
+	nKmcDQ25D2+TPo8mLCiFvCNJK2fNwelvi7Vt3xYgrXe9UNnqnUFcAP6YfKeebvRJXwcM+mcTOJw
+	=
+X-Received: by 2002:a17:90b:3b82:b0:3b0:9781:ee8b with SMTP id 98e67ed59e1d1-3b946175751mr110995a91.26.1797354068313;
+        Tue, 15 Dec 2026 09:01:08 -0800 (PST)
+Received: from localhost.localdomain ([2406:b400:f14:146e:b779:4831:3712:872e])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934ba4ccbsm5128758a91.8.2026.12.15.09.01.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 09:01:07 -0800 (PST)
+From: Mahendra Reddy Cheemalamarri <mahendrareddy0435@gmail.com>
+To: Thinh.Nguyen@synopsys.com
+Cc: linux-usb@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	Mahendra Reddy Cheemalamarri <mahendrareddy0435@gmail.com>
+Subject: [PATCH] usb: dwc3: gadget: clarify event buffer handling
+Date: Tue, 15 Dec 2026 22:30:53 +0530
+Message-ID: <20261215170053.276787-1-mahendrareddy0435@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -121,19 +96,43 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215163011.271141-1-mahendrareddy0435@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 10:00:11PM +0530, Mahendra Reddy Cheemalamarri wrote:
-> Move the USB2 speed lookup out of the Qualcomm glue drivers and into the DWC3 host layer, avoiding direct access to xHCI HCD internals.
+Document that 4-byte event processing and ring-wrap behaviour.
+The current gadget driver does not use Event Data TRBs.
 
-But why?  What needs this?
+Signed-off-by: Mahendra Reddy Cheemalamarri <mahendrareddy0435@gmail.com>
+---
+ drivers/usb/dwc3/gadget.c | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-And didn't checkpatch complain about this line?
+diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
+index c7d82a2550f5..18c959a20646 100644
+--- a/drivers/usb/dwc3/gadget.c
++++ b/drivers/usb/dwc3/gadget.c
+@@ -4671,16 +4671,13 @@ static irqreturn_t dwc3_process_event_buf(struct dwc3_event_buffer *evt)
+ 		dwc3_process_event_entry(dwc, &event);
+ 
+ 		/*
+-		 * FIXME we wrap around correctly to the next entry as
+-		 * almost all entries are 4 bytes in size. There is one
+-		 * entry which has 12 bytes which is a regular entry
+-		 * followed by 8 bytes data. ATM I don't know how
+-		 * things are organized if we get next to the a
+-		 * boundary so I worry about that once we try to handle
+-		 * that.
++		 * Gadget events are 4-byte words. This driver does not use
++		 * Event Data TRBs, which produce 12-byte event records.
++		 * dwc3_check_event_buf() handles copying data across the ring
++		 * boundary before this loop processes it.
+ 		 */
+-		evt->lpos = (evt->lpos + 4) % evt->length;
+-		left -= 4;
++		evt->lpos = (evt->lpos + sizeof(event.raw)) % evt->length;
++		left -= sizeof(event.raw);
+ 	}
+ 
+ 	evt->count = 0;
+-- 
+2.47.3
 
-How was this found and tested?
-
-thanks,
-
-greg k-h
