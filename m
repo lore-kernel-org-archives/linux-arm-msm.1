@@ -1,49 +1,131 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797301214;
-	b=V9MpXVZoXvA37a/In1LjW5lgkxIjJNvnzCHidSJz+V6l7ksJUzkyJdqmmbuTzfvlHUgt
-	 jHhAPc1O5iUzOSk39dMvQzg0koSNnR8KmwXLvu3pc1rhsZycs0HnMqJz582RrZE9LNvKq
-	 2huvBhYB0KaOZUp96ULXfKUb8w1ZitFpZOK4sZtuXY5U/hfHc9Uxgb0DyfsFKWWctvl32
-	 BA5VJB2oJkgjGXUk5fINbC7YdTzoP6rEIucw5IyR4TLpPXobH2E5N+kj1x+Iqv0QehnjQ
-	 iXUwazApvl9MuCPVYh0dUAMhYXwZ6axDh9qVa+am9V+pZHKU+Rog5CBZRPRcuiqEexg==
+	t=1797301918;
+	b=taTNPuMzFBoe6ZpP66x16DQz819Xa/rbdvH+C3xXKjD347xt5Twc9zS6+Jg94yyY9Iv3
+	 0QblgUcsKJ8IBdyK5SjJS1ziGQZFjtwbL25HmTiBFq7Djqpo1pQfxplg7W9eQlO9C2OmW
+	 dUoKg1UpFuSeJp9GgRR7PZRD3fpLCUAPZ7RwyDJEQgn2IYmvAi3yHuO/NhhY7EBALJExU
+	 S4FqT9TYWiAOAzG+kmlb4alTjCGo1D9osZdUcFfNofn3WC2eN6VUcXcazpsf4aXiE5yD+
+	 l3ngOcOeICmltMb/NjB0G4KMMp+Uq+9W3f8A8CKhyiU53RKnccn3BAju/Z+46wo/FIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797301214;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=6e03n93bb3DUmP9xkg6WkOQ4iK7eTVAhrtBjqQ24fMk=;
-	b=GQkfCsImEaUHab9eRcW35PVL59eM4jyTcA+VwExDdQp4vQBivqw0fwtiuKKOvWudl5Q0
-	 J0U5eSqrXSc+eBEUKvTNK9/TQ8rkbJfgA/0/x2Jn1dbjl0ncgOKBq1+Zbcd9wWWTZrgGT
-	 /OVXFj/S/STZ2hsqwdZVhd6TVPEmKqCL9dUKHf1+KDBJ0gDFvbJ4oWw8VTAc9wYHwGfDe
-	 DXeKcSGbkSX1Op/Dw/j36XwBhAkaxeNUo/7Fmi+1uh2iMOSiguM3NTIn0Xux2mqf3erpd
-	 w5YgB7Q0jzts3eQydtGLuG+4r+SMsv4gfTmq2+zcFK5LXKogD4C2YCsNfPMNqRtfuPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797301918;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=1UcEuAVQ+iRPgv2n0klEM8BYwD/NIxRTvi7VCv0silc=;
+	b=VAmlaFbuuvlHObRBB8pE+SjybWAnk44+AfgLw6KdGuaiSJxUvuE/7IENgd3/cTCXI3by
+	 yQXSHNCgfBCImZgA+eTNJDrXnqihfO6Ad0MpdT9CeVfjjTNahyn7y5VNIJpiUgX8GcxE3
+	 IpYKucDMyf2JXfYiJT4bIaanJ3rvTbv/i+bpufxUmQ5MSPfABiTJZ3YwnCrk17LriOpuH
+	 J83pClRrNjBV1uFZTQEeRfWo9wIwr7O4SvM97cFOUKs+NayGgXjbDVCv6iaZ8iZ+wyusy
+	 h6BOfsPvPVqPmgabRmXV+mGCLQqgNBNYwair9okVUvh5qbwO/YsL4n+wITiWQuNyV3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dMuzPXvl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RPv2Bnto;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WuM0SNeB;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95123606A322;
-	Tue, 15 Dec 2026 02:20:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B3A8606A321
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 02:31:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B3A8606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dMuzPXvl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63CBA1F00936;
-	Tue, 15 Dec 2026 02:20:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797301214;
-	bh=6e03n93bb3DUmP9xkg6WkOQ4iK7eTVAhrtBjqQ24fMk=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=dMuzPXvltTVqIm2qpwP9H0FTQJS+dW5Wp3psM/RpIhSXOr6aTDMQ6QdO1gm+6AKFB
-	 7hQnkH1OUC4DXlHs3b4q6W31VogXd+vw22QvmxNkhkh5+x/cI69SHM0dnGUTEapUUp
-	 OaO/rGG9PhFy6Dzw1VB3dof9FffwpVhDOZwGp82Kt6inHqQm8aJmxdJVPfPb7yEtSN
-	 WLTRBbDLiUgwararuOTe2YtGbU15mN3bVoQptTzmbZYu27CA55ZcLMpBxqzZVQZg62
-	 6cEmCDmXyXixAmokE92KGYWosuUdiz9Z0WXfE4unf7ANROs60X0VNQ7fITB2pZhuC4
-	 kzPwZHLErpRCg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59BCD3805DAD;
-	Tue, 15 Dec 2026 02:20:14 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RPv2Bnto;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WuM0SNeB
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEN6PPD732618
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 02:31:56 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	1UcEuAVQ+iRPgv2n0klEM8BYwD/NIxRTvi7VCv0silc=; b=RPv2Bnto/Hf4qVLa
+	pKKstI+0L6QZZ+l+eCnR0zJVofU/szCAQH3H7lXF434Z9+ZdUk9aj6UJmCtTK6mg
+	gaLnXoRUNOAiEKG8atzs8OlbWc5QaXi77HL/kDEEx1j9kHY45QcwRlq6WveJIOI3
+	XOFO6+FV2QGQ3xd2LQ+oJQ3I2Qyz2tiNsz2qmLsBZdN5tMZXTrpL2aC8S1pjsnAo
+	48qWsDUf1gU9ke+eNf++4tPFl5jpleBw9gsRYfGNcWPmUUf8tJGo/v26dvTgcA0H
+	fm0G1cyjzRE0/OI+avpyrWOIxueTuRtQYoQ1wbbaYsdY10zE+/MZu89HytT1RAex
+	60hzvQ==
+Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjf1kue3x-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 02:31:56 +0000 (GMT)
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b620482f7dso154783c88.0
+        for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 18:31:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797301915; x=1797906715; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1UcEuAVQ+iRPgv2n0klEM8BYwD/NIxRTvi7VCv0silc=;
+        b=WuM0SNeBWoVOf1G0o7yXgnn9m/+Hd6BHjLwqubazKl/1Y2cEqWkwG41yzikZTuwNdn
+         iyfZXnlZAlT84GG0ICbepYVU5sDpVFPc/yfSotMw4nt66joBsLLUCmSLwTpE2qd3P9XN
+         wF5P+pdMfYNKOFaLvF8Dmd3Ekj8zmWRcapg9Z8xe/y7Ms52v95u0NauzM1cBMjqn3nOf
+         z9/N2ptUyrfMaf7WT8NkNWNpeUxP5NOycSOLNaSh+DZq8OuB5UlAAnsgMH+pgvGIii2V
+         7N3KyNvwXA2CyqCae/iu2bMrvXi8S914vDm2gmj/NvEwokp/0NfcAm8m3x8cmHdLI66q
+         h2mg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797301915; x=1797906715;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=1UcEuAVQ+iRPgv2n0klEM8BYwD/NIxRTvi7VCv0silc=;
+        b=ab904ftcvqJwpWXuyaclYjVU9lq9YNmiyeHIsW1oQln2DPfd7fKav4Z7NEjr99C8rg
+         bb73UJtsuLziajCNWbXyPpWU5mVjzY8J4HSz1rp9QlCJo/kdhmd0SXusyq/LxcHJ4Wb9
+         sdzRe+/FCSzwI75XrO2MrQ2jLXKI6+S+I8RfHqB599MHwncLeJFxDD3z2QdU0UvvU389
+         vTyfk68NlNgx7s90l8NVc/SrVQzLSWnz8ziTMxj4D4anrrLzEUbhLEbspa8aB1ffp+ub
+         yaCj+26r9VfCSBp1/wGP1bhrarKNx83oBtlfMR3ZePGDk6bc8FjugKEUvD+FSdsrs4YC
+         WqNg==
+X-Forwarded-Encrypted: i=1; AL+hErEQy1dN/j8icO5aefQWSi9pgd8q1OJRK7kZQVYg1pvuRR495oaIUhZRyu85ei+B4whp22deVSobSuKiWAf1@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Vzf+rNYuXKnvJr+XOnqRJEshuC2tOnKpp/v+FkRM3OTmcwLOi
+	AVqNc9LMfdP5QNgGtVKhObcGs7BEgmcMk2WpDYe3YAJ4e/Edy7pqX04qJtZBcmO176iHGl1m8kM
+	6N8wexRsljFupSzYFNkgvycsWJK+mo5dRULQsFOGtSGAjf/aXKSPDHSJq2qjS7duJTThK
+X-Gm-Gg: AZFdTZeL8w7RyUHIdboa5UUoNAzfncZxqrvUnjhCvs+HveM1EQR3+g833tAIlWdH890
+	29Bs6GVpMdB5ovCaUpjrQF2HspMVGnQltWZtNuR/hrKHme+GCYGBVFXJnOoiVpFzqo8t9tR3K3O
+	ooQBhlaEv/Bt9ID0gcy51TUyTqwwWBOMgcA16d01huCalW8vjUfH7S6LdACrnfH+1+2CZGdCUQK
+	P9nYodV6BjJsGjkWJ+t7pJTj6YDYBf9g3+SDe51eiQBHX0P1xRK6PDcciSTN6GTqqHQy8OIh/eA
+	gWoPwHAkW5Q7zPTmUGDihbrXctrVzNluHCSKeDl9zvNAIs8rcF4ENX0IV7jp/GNv4mmTF9+L2XX
+	YINeCrJYity+bwIBScXgmPCr7aGY7jvxPW9RS2uRzbPdXfvCgY/EXQSUkdkkVsnGHTQ4WjhFo7c
+	H+NPVDM/rMhOztLEwtKNNMqvqtalBzy7DskffDNhEg
+X-Received: by 2002:a05:7022:b048:10b0:14a:a6dc:9cbf with SMTP id a92af1059eb24-1b785eda756mr103545c88.4.1797301915054;
+        Mon, 14 Dec 2026 18:31:55 -0800 (PST)
+X-Received: by 2002:a05:7022:b048:10b0:14a:a6dc:9cbf with SMTP id a92af1059eb24-1b785eda756mr103519c88.4.1797301914454;
+        Mon, 14 Dec 2026 18:31:54 -0800 (PST)
+Received: from YUANJIEY2.ap.qualcomm.com (i-global254.qualcomm.com. [199.106.103.254])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78418aec6sm1018078c88.4.2026.12.14.18.31.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 18:31:54 -0800 (PST)
+Date: Tue, 15 Dec 2026 10:31:45 +0800
+From: yuanjiey <yuanjie.yang@oss.qualcomm.com>
+To: Doug Anderson <dianders@chromium.org>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+        robh@kernel.org, conor+dt@kernel.org,
+        Neil Armstrong <neil.armstrong@linaro.org>,
+        Jessica Zhang <jesszhan0024@gmail.com>,
+        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        linux-arm-msm <linux-arm-msm@vger.kernel.org>,
+        LKML <linux-kernel@vger.kernel.org>, tingwei.zhang@oss.qualcomm.com
+Subject: Re: [PATCH 1/2] drm/panel-edp: Add Chrontel CH7513
+Message-ID: <ayCmkRXcF4jux2Xw@YUANJIEY2.ap.qualcomm.com>
+References: <20261214-hamoa_come_edp-v1-0-a1e60279ce19@oss.qualcomm.com>
+ <20261214-hamoa_come_edp-v1-1-a1e60279ce19@oss.qualcomm.com>
+ <sashiko-outbox-267975@kernel.org>
+ <CAD=FV=U3rhRMcOVwxNvCD+_3yUnjpvsyctx1idLTRgPitjDwBA@mail.gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -53,46 +135,115 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v2 0/2] net: qrtr: tun: honor IOCB_NOWAIT
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179730121289.3801267.1460219734938079500.git-patchwork-notify@kernel.org>
-Date: Tue, 15 Dec 2026 02:20:12 +0000
-References: <20261214-nowait-qrtr-v2-0-3f7bc8d87107@kernel.dk>
-In-Reply-To: <20261214-nowait-qrtr-v2-0-3f7bc8d87107@kernel.dk>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: mani@kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, willemb@google.com,
- linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org
+In-Reply-To: <CAD=FV=U3rhRMcOVwxNvCD+_3yUnjpvsyctx1idLTRgPitjDwBA@mail.gmail.com>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAwOSBTYWx0ZWRfX7xvMRytUNUdw
+ Bn1AV7V97XcEyDoCbNP9n2/26E8OZBelPMTFo2gQx4EOR7anmq34Fp9tFok6qosuGVkCliqTr0E
+ fasbQIzmKMMgoySF/X7XgxKfuRyKQl2uTCa61n4CpnuarThR1QtWCky1ehslX/qLZ8Jgun9Enx4
+ Ex1ZqMSVm2HxWtjit+mAJ8zKC39EMsRG7ekZSJLsfhpHBLtvGrTnDg88cwGRcaLNebi/XmZ0Wtn
+ lrbjAOICmIrtCzbdM9RL3vjGeEZ+nLK2hme9v9/9CTNP5/0anbDp5Vdj3hoDMQKl7JTCPYDlEPL
+ E3Ktge6Y2CgkcVVmc/bgOa2srC6GrzBRAQKOqVvE5kijmvtHCsJj++mfwA+AuaQkpsgQI6AnJEk
+ 2ngxPHZKHy9aqri8l77sWpryIcygopl/DP2Da7d16xMNSLLAPI06Rf8oVL6NOha7kREgg1UJKxS
+ ujsbM7kgxYpzFEZ+Kbw==
+X-Authority-Analysis: v=2.4 cv=VpS2kO2n c=1 sm=1 tr=0 ts=6b20a69c cx=c_pps
+ a=JYo30EpNSr/tUYqK9jHPoA==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=c92rfblmAAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=usIGo5EwvzM0Fc1mLfMA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=Fk4IpSoW4aLDllm1B1p-:22
+ a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-GUID: yZ8xA8CQrpcWmqiHwYO67tJpfLzPHQdf
+X-Proofpoint-ORIG-GUID: yZ8xA8CQrpcWmqiHwYO67tJpfLzPHQdf
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAwOSBTYWx0ZWRfX7SDsrVkrJ1Ja
+ qXE5U9SC9dsGSbmbPIOLc/atRLIO/0UcaLwoe5zJea9SOpoWqQj1GGIJTqD+1AsGDuAGSxHJuv9
+ EMfdXw6pdWyuSKNO+rCftp9D8WPCkVI=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_06,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 spamscore=0 impostorscore=0 malwarescore=0 bulkscore=0
+ phishscore=0 adultscore=0 lowpriorityscore=0 clxscore=1015 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150009
 
-Hello:
-
-This series was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
-
-On Mon, 14 Dec 2026 17:00:27 -0700 you wrote:
+On Mon, Dec 14, 2026 at 09:23:16AM -0800, Doug Anderson wrote:
 > Hi,
 > 
-> This makes the qrtr tun file usable for nonblocking IO that is asked
-> for per call, which is what io_uring and RWF_NOWAIT do, rather than
-> only with O_NONBLOCK set on the file.
+> On Sun, Dec 13, 2026 at 11:25 PM <sashiko-bot@kernel.org> wrote:
+> >
+> > Thank you for your contribution! Sashiko AI review found 1 potential
+> > issue to consider:
+> > - [Medium] drm/panel-edp: CH7513 bridge added to edp_panels with
+> >   hardcoded short delays
+> > --
+> >
+> > commit bf94fb289dd351d9e94c40399230f806b7c71166
+> > Author: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
+> >
+> > drm/panel-edp: Add Chrontel CH7513
+> >
+> > This commit adds an entry for the Chrontel CH7513 eDP-to-LVDS bridge
+> > (panel ID CHR 0x408c) to edp_panels[] in panel-edp.c using the
+> > delay_200_500_e50 timing profile.
+> >
+> > > diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
+> > > index 66bef06f2c5e3..26c288af9ee9b 100644
+> > > --- a/drivers/gpu/drm/panel/panel-edp.c
+> > > +++ b/drivers/gpu/drm/panel/panel-edp.c
+> > > @@ -2081,6 +2081,7 @@ static const struct edp_panel_entry edp_panels[] = {
+> > >       EDP_PANEL_ENTRY('B', 'O', 'E', 0x38ea, &delay_200_500_e50, "NV140FHM-T0A"),
+> > >       EDP_PANEL_ENTRY('B', 'O', 'E', 0x3910, &delay_200_500_e50, "NV116WH2-M32"),
+> > >
+> > > +     EDP_PANEL_ENTRY('C', 'H', 'R', 0x408c, &delay_200_500_e50, "CH7513"),
+> >
+> > [Severity: Medium]
+> > Should an eDP-to-LVDS bridge chip like CH7513 be added to edp_panels[]
+> > with hardcoded short delays?
+> >
+> > find_edp_panel() falls back to matching panel_id alone, so every CH7513
+> > reporting CHR 0x408c gets delay_200_500_e50 (enable 50 ms, disable 0 ms,
+> > unprepare 500 ms).  generic_edp_panel_probe() then overwrites the whole
+> > desc->delay struct, wiping out DT HPD delay properties as well.
+> >
+> > Because CH7513 can drive arbitrary downstream LVDS panels that routinely
+> > require longer sequencing delays (for example 200 ms enable, 110 ms
+> > disable, and 1000 ms unprepare), forcing these short timings can cause
+> > visual glitches, power-off display flash, or failed power-cycle recovery.
+> >
+> > The commit message also calls delay_200_500_e50 "the generic delays",
+> > but it is one of the shortest panel-specific presets rather than the
+> > driver's generic fallback in panel_edp_set_conservative_timings().
+> >
+> > Modeling CH7513 as a drm_bridge chained to a downstream LVDS panel
+> > driver (as done by parade-ps8622 or nxp-ptn3460) would let the bridge
+> > and panel each enforce their own power-sequencing constraints.
+> >
+> > --
+> > Sashiko AI review · https://sashiko.dev/#/patchset/20261214-hamoa_come_edp-v1-0-a1e60279ce19@oss.qualcomm.com?part=1
 > 
-> Patch 1 is a fix for an existing problem, poll never reports the file
-> as writable even though a write never waits. Patch 2 honors IOCB_NOWAIT
-> for a read, and sets FMODE_NOWAIT.
-> 
-> [...]
+> While I haven't dug into all the details of your bridge chip,
+> Sashiko's review here seems sensible. If you believe Sashiko is
+> incorrect, please let us know.
 
-Here is the summary with links:
-  - [net-next,v2,1/2] net: qrtr: tun: report the file as writable in poll
-    (no matching commit)
-  - [net-next,v2,2/2] net: qrtr: tun: honor IOCB_NOWAIT
-    https://git.kernel.org/netdev/net-next/c/86fd18c9fcf0
+Sashiko is right, and I'll drop this patch in v2.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+I went back and checked the board schematics:
+
+On this SoM, panel VDD and backlight enable are driven by SoC GPIOs,
+not by the CH7513, so the panel-edp delays directly sequence the
+LVDS panel.
+
+The "CHR 0x408c" ID is not really tied to the chip. It is the EDID
+from Chrontel's default Boot ROM image ("CH7513A000"), so it says
+nothing about which panel is behind the bridge.
+
+So v2 will just be the DT patch, using the default conservative
+timings.
+
+Thanks,
+Yuanjie
 
 
+> -Doug
