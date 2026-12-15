@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797336574;
-	b=XfO9HE42sdPTT341qCz0YYscZQP5RowzIizJi5ktjMEgJjoMNQgaj2mEofCp4xUDcC71
-	 CSAh9z1TSTK8nl5aEvSReWkn5VZTG2aWAaPpKiQIKuYKU+E8oBUg1S2lWpe4k2mj0wAI8
-	 XEBQ8jmWKSSqK/yp8rXYXkAr3GKB1ZR6bgJEueuUZbDyQUPs3ThrsP3wA2D3qILfRu1/k
-	 JXnD6mDZcm8HdsFd6xZkaOAs6kCYJg3H29VhEJEBwb+ILVfZtLygVaVpmFxOZzsUIhMH2
-	 McwxZY7lqTW9qDGz5RkR/nvCCXW9gbufRf9WQ7LzCR6AygbFSMZ0HutWdS5lUgt+NVg==
+	t=1797336578;
+	b=GF6xzgk2tzjQtLSglKRfR+yrs9Bivuldn/6Z5sz5cTAJoFLrNfOZXwHlc6NhyoQtx5BD
+	 cwetDLS2lRJ0Pcd7y0STy3grYa33usGx1wO1dYa7LRVfHPnQFtGTvNhX0pp1YEVnVR4pT
+	 WHFim0FKs6rMn+7reUxrHGHvvzMKRQbiml2/ykEJhIrU/mJM87ZJ9+WizqaPPnQkC0VLV
+	 TCkziuerG3I+8d2aJLhIvfpR7B9yONBj1IRfPuFcFX0MvDLVft4oUgOeNgSMbboUs+vYi
+	 eggXJe3faoZBVnJDg9iW5ibPbuSlwesTpqeSwR9UnpEQ1VdTKuRo0iWA828tJpoCcNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797336574;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797336578;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
 	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
@@ -16,96 +16,96 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=SsdkoaCN8aG/7QrcWUB/7ehDla6AQluGfZt0OnT+J+8=;
-	b=S6inL7ALJqMygGiqdkqfp0ltU0O8KNxx7U2tAKMc7oTYoBsJpa0QjDpsPNohNA3EFRqM
-	 zgdjnG4Frn9vWv1Mk4dkJZYXaGg+eQnbgcjZsLEdQBL0H4FJr42AP0IIOGpZ3xiK9DGAr
-	 AP6ay80xlVeNCmCWs6rFNmiXzCL0X8TzLrfPhrRSey0TaczEZQmQ83u3kXOI2Kq0t2R3i
-	 9j2lX4L0CazOSXrPB0WOA0/gb5DiDsFatk+EWL18WnoVTEDq9zJx8cWAF+uEIwQHx7xvb
-	 KXFzWb40X2/3+cKrQjXQ3IXYFM9PeEpYWKFtvuuYR2purldUEEs0DDaJarXTvg0iSNA==
+	bh=3ykwK9luOOTMVlt8V1iVAC3ZdOIULIsG2YsHt6pnnl0=;
+	b=4jT4+GvCQ6sSaEBRz7gLGc2+PfMGYgnI2Uf++IZaOYmn9NTxJWytTrc/UOZuTXhVtKUg
+	 Bmd6OovcfdSZryrp0qZlf9rzSMd4q/kxIiwbbB2NH4qWtwYfsxA6BVqWQYUB4bKC3bM5I
+	 hMXJ6nWK0HcWtQUhgA6MWrPwtttYlDizJ+CbdgR5+iMeibc0KyUUDUSb1+GlTLIPyYw+p
+	 MKMDKZYCK1VZWoFuVgi//hR2U77noFpS80o7aNOVgg+D3DOc4v/eP8rbhsxDhy0DPVFZ6
+	 Jfymn+A4kErNViYgvHr1QrLxZXZF59Aqd4dwSb7pVHHvr/EbDPhET5AlpnZp1/fhjJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ltRs6PUu;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Hkhnl5wq;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YTcaRkgP;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=W3nyxgI5;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6C3D606A321
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 12:09:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6C3D606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE1B8606A31F
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 12:09:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE1B8606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ltRs6PUu;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Hkhnl5wq
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YTcaRkgP;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=W3nyxgI5
 Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF9Kw992763009
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 12:09:32 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF9Kw9B2763009
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 12:09:37 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	SsdkoaCN8aG/7QrcWUB/7ehDla6AQluGfZt0OnT+J+8=; b=ltRs6PUu9xCaN5z1
-	r1Glo+F9XdTSi1i6kqtQP/Xcsqj9qRROMdmQ6N79EmkgN9EW9U8eIGsBCFYMiaV7
-	d8xn9nGpHBnslHQXM4FDuxPSOpLbaHHL2X6aDyqO06MRZCrMZXCXblVEnZVXbf8k
-	imv5A0XJN5JIS+k2HXvboxIvMm8u5DB7WM2kqFkOIGzXrnkc+mLPtNceeztzk906
-	Z1m5Oo7UPMpisdtV1x4S8rcMycWXz1rYpyaVcgm1fbiFw5H+IqVB6gnsVZLQujnP
-	We5F9zUoJND1T41miMntRk8znw7zIKJ2GzH57gP05dTBLUbDFZA8qVKHl/x0DWaq
-	gLP/hA==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjr5sb9c8-1
+	3ykwK9luOOTMVlt8V1iVAC3ZdOIULIsG2YsHt6pnnl0=; b=YTcaRkgPCdPusnA9
+	6cu1u64ABeUlIKqxc060EYoXVQ/371hg6zDcQEQDGY8YbSZBT3KCjx4vsc2Dahke
+	2i0WD2VpLTnKO1mWuUdYwAiRZLhNzRHS1I5QQyeuQfbTlZ2mxqsNrwzkXwH2jEQq
+	Gnunl9tF/34lpqHwvjy5aJL3PSL4AHD5Ih0qp4/x1Ut34s95zNUiwjCinRBHVmI9
+	5Jscue8FeZWF1vswqq4k6zSF4nrMnTpIx6O1sRlGono82CMUVxbaoABvSQpUlMMC
+	YNzSbnQIu91Y5dbmD+WVr1ttkStIDR2HcgoKfBoBic1H41ydPzfrYfSY6IVnHt2e
+	3zgoFA==
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjr5sb9ct-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 12:09:32 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b41e8c1ac0so888269a91.2
-        for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 04:09:32 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 12:09:36 +0000 (GMT)
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e119cacab1so636971b3a.0
+        for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 04:09:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797336572; x=1797941372; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797336576; x=1797941376; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SsdkoaCN8aG/7QrcWUB/7ehDla6AQluGfZt0OnT+J+8=;
-        b=Hkhnl5wqRZWh31XbgVITlutYpfYTvZpf2W6So8hQROaanYGRg1Y1/sNOhB9zMEkUGk
-         +neu85ybIeOTKT+qvoucf9PZmcyy6qegXHDEfYIZZ8/gJMSRHmeVGpGAvLkvnLyiCJ3b
-         koLgVNDhHOWoxZuUmjoaWRKLnKicBGSZKN6GB8/voTYordtjePXCxSMS3eYvqdeum+oe
-         f3v4QBZDokI3449WfZSpxEmmIPe7p15fz4sRFQnfR0TbGDKBqRU7U8hSqAml9p+d/+1o
-         5yWUGNTuHrNj2oWZR/FuHe9ZyMf3i4Eapqv9NQHO8Cf0Owjg4jJfJFWAuOdpbPpBBQDF
-         AX+A==
+        bh=3ykwK9luOOTMVlt8V1iVAC3ZdOIULIsG2YsHt6pnnl0=;
+        b=W3nyxgI5LvSw7hz1YS25bzarEu+5QJZzVWzNgUnD5noYOYjaEPVeLJVYhsD9AIw4JE
+         Joey94Q7Hw97MtCqKIWKiktePUzpxwHwQsu/rC7oaJKCfhVLUvL0r8Tq6SKzJIUXb216
+         MohUzbbkRfY37+I5w4op6VqhVegtQs5llM4KcybjM+abmcuSBq9joHPPwnGyo1hVXHVf
+         0Cm0I/iPDEXQZtP7VGLR3Ba+IvItQ1FNwxuTKBSV7zJp7PMOkRzX+GPHVVEq1Ba/a4VS
+         J0edDWO0EgbJ8FS5weWNn6HjxJ9L1/pKwhlyQ/L6tjlzmb4wrGJU6zQV2NdiUbRssWj3
+         zoWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797336572; x=1797941372;
+        d=1e100.net; s=20260707; t=1797336576; x=1797941376;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=SsdkoaCN8aG/7QrcWUB/7ehDla6AQluGfZt0OnT+J+8=;
-        b=r1JVaj5gAIEh1T9I7OXPmfQG7VekOH5Towt7LevF68OwxWkNruEM2gXfypV0DlG6fF
-         EVyQ4UD7IBBB/46c2xE59tB/cqAMLDXG3wsAOkmG8VNv2S5k7EpEJcEbKc5ehNEIZvRX
-         YIuzBZqk6yICaVA8Od9bJMN/5y4DB11kNkM09wybHK9Xjxh+FYyH4a844IdYb7/lbBas
-         Xzb+9wMfoiFDWRUHq+beW+wrzrc5FVjgNOpaJdfrl19P3Ji+nu4AeTwHJ9ytXaTywe0v
-         epJ6lp2fFByHdD5Hb18Hwsla168gvqGt6dCLFnCYh4PKv7qo9xD/b52hhTbbyzOtEdtw
-         21QQ==
-X-Gm-Message-State: AB4q+uFXZhh9KSDydoji03uL9fB2rfX5SKtSSwDaXfDgtz3SSAaL4J6M
-	GAEUagYC2U7J8ePClbFj8aRm75G+SZ12kIMqRwG3MUqEUgLLPhWR7idGWbEnE6Vihs6kPZfPhRh
-	gEb12GEcyNF1kBikm1YlBErP4MNjz0w/rzlZRlCzXAsZbenkAzWLMgu+hbhrbHbrugxJy
-X-Gm-Gg: AZFdTZdMw3LIoxKq11skU+wqLT9U6NjBeTs+maMnoxviUYdzDWkywWlRcH/T4uJVwcb
-	lrfQ0OpE3MqNDifx2IzaT5UsseLUd7WcoIR6Bjl81sJJwVtblKg+bsReTPZCt0YhjLwZiWJ4iKx
-	0EBR++p/EsnmbZQXoQz+6foYF2v0wu6C9a1I8kQmSpgQVRSxfOIAsui1C7OJewFyUR9X9BWDZnu
-	XqiwGLf5rOWAs+8Hc8ma9x04WOpStAjtdZhiVJLvIKufH4x09xzaYrHpRXHdupUWvKONGAyFWVZ
-	uRq3Rj2JznPPniblkKE9FSKvI8NRaz2A7pWeptJB+27dFSjt2sC92L747xTe/5u5pF01gbgfZ30
-	yYEMAzYguXAVMVCERJHdxEJ02v5WHbNodngmbGN6YgCsLe8Fq89B7PxklmAIAfkoxoVXNJDL/Y2
-	Rv45g=
-X-Received: by 2002:a17:90b:2dc5:b0:3b8:7038:f234 with SMTP id 98e67ed59e1d1-3b8e9d2f42amr7280173a91.2.1797336571429;
-        Tue, 15 Dec 2026 04:09:31 -0800 (PST)
-X-Received: by 2002:a17:90b:2dc5:b0:3b8:7038:f234 with SMTP id 98e67ed59e1d1-3b8e9d2f42amr7280137a91.2.1797336570930;
-        Tue, 15 Dec 2026 04:09:30 -0800 (PST)
+        bh=3ykwK9luOOTMVlt8V1iVAC3ZdOIULIsG2YsHt6pnnl0=;
+        b=Sh3Li5oGYWXismwiNkFWV562P1sc3Md2fynPM5CQQDEDZYDM1KGEG755Qy+pZX/TC/
+         qE0x4CCwtp1Vs/FsCKIqZ8YIjPNczrizby0l6j6WUhmXiyiqlJfb24RBq+Rx6k2X7kLq
+         36az785a4HhjOnHYXvJunrejrRs+t6XaVLw6j52Qy+dxcLQL61RyJtu3CgqXqMr+lz4n
+         Vu9KBEh5XVJv7PXlJj4iQTtlSUqvp9RPhKOqynFthWEt1+HQxNa0efUnD6qEsfgpXHqo
+         OtkkUQVKCYFzfJ4BvNhVIkqcOUNq4fpt1tzS/3EjiuwsqQxrVrscq1Hjm6Op5nJU6HnY
+         YuIQ==
+X-Gm-Message-State: AB4q+uE4o+O/sTfn81NkhVIl86BhIvpiDcPlm6k6/J/eiYYQiMsM3T+m
+	h9VuQMaFLhMK934+o4K1HwhPjCgg7h5tTnGQ2dKqF5trcpNW+ZOLnnn76TmtvM6hZbu61xTlG75
+	9O4Ize+AoIrPZg1SGyjmNwGwiSxb0nv4BzyFRAdfWVvtxs4QixGS14jxG/rXAuDjsfQs+
+X-Gm-Gg: AZFdTZetBInta4bIysAc6NbCR0vN7JqWw0SqpoDsEnvK6riofFApRl9bcVT52/8bSmZ
+	FqjNuIdCjRT25zLdO6c0IQkJJz6xC/dvpSsoKwlJ7zlyd45UNeCkbHTgDCNZ60tIjZh/0ICNjvc
+	28fgT8QhaGJmHin5CRfahAyMW+HTR4jxKTO/V4HBl+ruYe1s9h0wG1f2aFTNyvUWyLAW2+wXZyJ
+	EjSeusiAv2G10YRTd9iWntNRE8X39nX/Tm5HvYXjZZH8dFB5OqCK5LzVo2rY8w3dd/O2UlkxPre
+	LLyDQVFvlHkgLi4OUpErzpMM1HaFe3iYEzEfm1qHR7ttYY2U57biCc+7YOp3gv83XGcQ0b5o+v7
+	0ubQtyUhC5mR0iNrWyEruWqnkKBZFGxsmOu9JOLmeIfaYCHG+BS7nzGrayak0DSmGA+tzj1oLfJ
+	FxfUs=
+X-Received: by 2002:a17:90b:5544:b0:3ac:9176:e837 with SMTP id 98e67ed59e1d1-3b8e9ff41admr7574205a91.50.1797336575817;
+        Tue, 15 Dec 2026 04:09:35 -0800 (PST)
+X-Received: by 2002:a17:90b:5544:b0:3ac:9176:e837 with SMTP id 98e67ed59e1d1-3b8e9ff41admr7574162a91.50.1797336575303;
+        Tue, 15 Dec 2026 04:09:35 -0800 (PST)
 Received: from hu-nihalkum-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934ba4acesm3716665a91.7.2026.12.15.04.09.26
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934ba4acesm3716665a91.7.2026.12.15.04.09.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 04:09:30 -0800 (PST)
+        Tue, 15 Dec 2026 04:09:34 -0800 (PST)
 From: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 17:38:53 +0530
-Subject: [PATCH 6/9] arm64: dts: qcom: maili: Add CAMSS and CSIPHY nodes
- for Maili
+Date: Tue, 15 Dec 2026 17:38:54 +0530
+Subject: [PATCH 7/9] arm64: dts: qcom: maili: Add camera MCLK pinctrl for
+ Maili
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -117,7 +117,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-hawi-maili-camss-dts-v1-6-7ab989575adb@oss.qualcomm.com>
+Message-Id: <20261215-hawi-maili-camss-dts-v1-7-7ab989575adb@oss.qualcomm.com>
 References: <20261215-hawi-maili-camss-dts-v1-0-7ab989575adb@oss.qualcomm.com>
 In-Reply-To: <20261215-hawi-maili-camss-dts-v1-0-7ab989575adb@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>,
@@ -132,32 +132,32 @@ Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
         Suresh Vankadara <svankada@qti.qualcomm.com>,
         Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797336537; l=10371;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797336537; l=1780;
  i=nihal.gupta@oss.qualcomm.com; s=20260608; h=from:subject:message-id;
- bh=DdzBSoMRQy0/0pRC5Sqd2B/gz3/zVJSUPQQ1BPwrjOg=;
- b=p1RPwth7pxcmzyCAiuda1hG/odShd4XZxrIpDfnTHbAE9UDvWlH2NZh1UZn4NeaKo3uhet+Sf
- Zuz8zqwe0vBC1Dz1H/bULow66NUU0Grnm8VLMaFXUHZPr++C594wt/y
+ bh=OOFJItyL1+cnNKh8PyKoGoTasFdrTtO5RmahruzdJM0=;
+ b=9JZp88ftuZngefNgP1U2uBdmVnzPbMv3zPl9ceb/5MBsYQA2dZUXh85rsY8DEMDaEF/fIB5d/
+ czoJdsAHfBZCPN6h/+V7/3eNiLqhlDomS64ZwWn5bUB/4aoIWG2bKRj
 X-Developer-Key: i=nihal.gupta@oss.qualcomm.com; a=ed25519;
  pk=DIbyFMNwqU/iMvU/0pCQp2wmRVgtHFBT3PcSu+A+Ncw=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0OCBTYWx0ZWRfX+lV9QR1LTKuZ
- KgABbdQ0zdUXJjP8CkeVNDZSL5fvPJ7NN9MKQkzrRxZ/pm7Sv1xWffKCE0vWVZMBaHYPnjumRKf
- slegOsNJwQmKFoY5qKPdLaXHjw0lVt0=
-X-Proofpoint-GUID: p5GIfGc1WjrpfQHjV6kwnESh5N1MMZTW
-X-Authority-Analysis: v=2.4 cv=N8S8hG9B c=1 sm=1 tr=0 ts=6b212dfc cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0OCBTYWx0ZWRfX722APu+8Cak4
+ 7NKk57u7IL1MgPiUs9JKllZf8ZINVD5PFMPZb2Tgwqi4MtovhQrapDx952o3NZFIXnHVR6R5DXO
+ Cwp3v5rbNQNgnTD7Wgg3g/In/7I9zNc=
+X-Proofpoint-GUID: 9A6Mrft-hUcb5O2K5B-YKVvF-ubcOQbo
+X-Authority-Analysis: v=2.4 cv=N8S8hG9B c=1 sm=1 tr=0 ts=6b212e00 cx=c_pps
+ a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=EUspDBNiAAAA:8 a=xfAy7NKqGmWYPyhfkjgA:9 a=UCDVi3IMGILLx9Gj:21
- a=QEXdDO2ut3YA:10 a=iS9zxrgQBfv6-_F4QbHw:22
-X-Proofpoint-ORIG-GUID: p5GIfGc1WjrpfQHjV6kwnESh5N1MMZTW
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0OCBTYWx0ZWRfX5bX7/7f1aNly
- ME4HyNklW41/hNZ0J/mAPZ7WM8m+zLz0pDAkrc6GWlQSrWYiFZIEFWByFV/MFrGuuWB64wmbkw0
- DrR+4PjrGwYZZn1WkUtHEMZPif+LygIgODZmDHTPpQ9MwSLgxoEdMpPkyGYV1SPSolaxPNLgeji
- sk3dVhDSezUz0QVoHkBW0F8ziI0of+IR5sA/AKW1tndC3SVyB7u772Oga8/QbXGi8IDl49HR1cR
- AGyyn9sxtPgOSOef9zgPAvbqyi5WZqFxguH3sDnt6YYcRECe2jzhLIAtwUGho+WpG+3HEiYG71o
- e4ybnOEKVUA0D5qf4AFOc4ZFb4KtYWA4vNj/bvsn1KGlHrejPkG3oz54FAK5i8hGf5sZfdbg1U7
- UXBpmImUmXJoVWuvPUr6szJ+KZ2zEAIRkzKXWUYyvZlxETYBcppBhV6MOrNXXI1lyO6omcHLFrv
- eZrhSS/yoPwvVExgSAw==
+ a=EUspDBNiAAAA:8 a=IHoe2CqtIN6RXqwRSgsA:9 a=QEXdDO2ut3YA:10
+ a=2VI0MkxyNR6bbpdq8BZq:22
+X-Proofpoint-ORIG-GUID: 9A6Mrft-hUcb5O2K5B-YKVvF-ubcOQbo
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0OCBTYWx0ZWRfXx8khTg8qIfyY
+ r0lRXVGGZe+uiybkbI3e8PiZ1ouLheliBAHQB7UqBS2AoaOMOtXfOzO9Nuc5PXp70XXK0sl379R
+ a9QPTdmhKdYEy70Z4Vg//ba1BNin6lQRYUmtoo/DhGMcanoN98KMcCyemYlfkg1iU+fFP8VN+7P
+ I2V9sCbaZUbk0KqtVqO0yMk+PgfJ7i+GRNOwRQC4m7HGfX4MAcN71cE/eGFwp+KRkag4JE1PdAH
+ 7ofPhy0Xmk5lquHsSxuGdthNzfpTrFqwJfRSsqSUWweQGfcLnCiWf89NEic96gziAhtjp8wExy4
+ ExF6sE/muozRyd6yUzuRDFwJYj1x74U7/cgDEbl545f7e5S1xAs8nm94NR4AwzWpvWiW1y3DkOB
+ tnq5vLeFqQzlyOl6hW9NQmEWxiWmadx9bnOCuxClSkBeQXomht1r31eY9sEFt/A7Wi4jEy0TgLO
+ MFlt1n+3OS/YTjmAr1A==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
@@ -167,399 +167,74 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150048
 
-Maili uses the same CAMSS IP as Hawi with five CSIPHY instances
-instead of six. Add CAMSS and CSIPHY nodes reusing the Hawi-compatible
-driver.
-
-5 x CSIPHY
-3 x TPG
-3 x CSID
-2 x CSID Lite
-3 x IFE
-2 x IFE Lite
+Define pinctrl definitions to enable camera master clocks on Maili.
 
 Signed-off-by: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/qcom/maili.dtsi | 359 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 359 insertions(+)
+ arch/arm64/boot/dts/qcom/maili.dtsi | 43 ++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 42 insertions(+), 1 deletion(-)
 
 diff --git a/arch/arm64/boot/dts/qcom/maili.dtsi b/arch/arm64/boot/dts/qcom/maili.dtsi
-index 242e6336496f8bfebfb4c90ed349e34a9a9fae8e..e8c2871fc2a4b34ee1bb000d5f8f6d683b9b3568 100644
+index e8c2871fc2a4b34ee1bb000d5f8f6d683b9b3568..9d504e089ea503e22a93570cba0ef7cd187c4992 100644
 --- a/arch/arm64/boot/dts/qcom/maili.dtsi
 +++ b/arch/arm64/boot/dts/qcom/maili.dtsi
-@@ -546,6 +546,28 @@ smp2p_soccp_in: slave-kernel {
- 		};
- 	};
+@@ -5487,6 +5487,48 @@ clkreq-n-pins {
+ 				};
+ 			};
  
-+	csiphy_mxc_opp_table: opp-table-mxc {
-+		compatible = "operating-points-v2";
++			mclk0_default: mclk0-default-state {
++				pins = "gpio95";
++				function = "cam_mclk";
++				drive-strength = <6>;
++				bias-disable;
++			};
 +
-+		opp-200000000 {
-+			opp-hz = /bits/ 64 <200000000>;
-+			required-opps = <&rpmhpd_opp_low_svs_d1_1>,
-+					<&rpmhpd_opp_low_svs_d1_1>;
-+		};
++			mclk1_default: mclk1-default-state {
++				pins = "gpio90";
++				function = "cam_mclk";
++				drive-strength = <6>;
++				bias-disable;
++			};
 +
-+		opp-300000000 {
-+			opp-hz = /bits/ 64 <300000000>;
-+			required-opps = <&rpmhpd_opp_low_svs_d1>,
-+					<&rpmhpd_opp_low_svs_d0>;
-+		};
++			mclk2_default: mclk2-default-state {
++				pins = "gpio91";
++				function = "cam_mclk";
++				drive-strength = <6>;
++				bias-disable;
++			};
 +
-+		opp-480000000 {
-+			opp-hz = /bits/ 64 <480000000>;
-+			required-opps = <&rpmhpd_opp_low_svs>,
-+					<&rpmhpd_opp_nom>;
-+		};
-+	};
++			mclk3_default: mclk3-default-state {
++				pins = "gpio92";
++				function = "cam_mclk";
++				drive-strength = <6>;
++				bias-disable;
++			};
 +
- 	soc@0 {
- 		compatible = "simple-bus";
- 		#address-cells = <2>;
-@@ -4038,6 +4060,343 @@ lpass_ag_noc: interconnect@8f40000 {
- 			qcom,bcm-voters = <&apps_bcm_voter>;
++			mclk4_default: mclk4-default-state {
++				pins = "gpio93";
++				function = "cam_mclk";
++				drive-strength = <6>;
++				bias-disable;
++			};
++
++			mclk5_default: mclk5-default-state {
++				pins = "gpio94";
++				function = "cam_mclk";
++				drive-strength = <6>;
++				bias-disable;
++			};
++
+ 			qup_uart22_rx: qup-uart22-rx-state {
+ 				pins = "gpio98";
+ 				function = "qup4_se3_l3";
+@@ -5680,7 +5722,6 @@ qup_spi0_cs: qup-spi0-cs-state {
+ 				drive-strength = <6>;
+ 				bias-disable;
+ 			};
+-
  		};
  
-+		camss: isp@900b000 {
-+			compatible = "qcom,maili-camss", "qcom,hawi-camss";
-+
-+			reg = <0x0 0x0900b000 0x0 0x1000>,
-+			      <0x0 0x09253000 0x0 0x5e80>,
-+			      <0x0 0x09263000 0x0 0x5e80>,
-+			      <0x0 0x09273000 0x0 0x5e80>,
-+			      <0x0 0x092d3000 0x0 0x3880>,
-+			      <0x0 0x092e7000 0x0 0x3880>,
-+			      <0x0 0x093fd000 0x0 0x400>,
-+			      <0x0 0x093fe000 0x0 0x400>,
-+			      <0x0 0x093ff000 0x0 0x400>,
-+			      <0x0 0x09151000 0x0 0x20000>,
-+			      <0x0 0x09171000 0x0 0x20000>,
-+			      <0x0 0x09191000 0x0 0x20000>,
-+			      <0x0 0x092dc000 0x0 0x6800>,
-+			      <0x0 0x092f0000 0x0 0x6800>;
-+			reg-names = "top",
-+				    "csid0",
-+				    "csid1",
-+				    "csid2",
-+				    "csid_lite0",
-+				    "csid_lite1",
-+				    "tpg0",
-+				    "tpg1",
-+				    "tpg2",
-+				    "vfe0",
-+				    "vfe1",
-+				    "vfe2",
-+				    "vfe_lite0",
-+				    "vfe_lite1";
-+
-+			clocks = <&camcc CAM_CC_CAMNOC_NRT_AXI_CLK>,
-+				 <&camcc CAM_CC_CAMNOC_RT_AXI_CLK>,
-+				 <&camcc CAM_CC_CAMNOC_DCD_XO_CLK>,
-+				 <&camcc CAM_CC_CAM_TOP_AHB_CLK>,
-+				 <&camcc CAM_CC_CAM_TOP_FAST_AHB_CLK>,
-+				 <&camcc CAM_CC_TITAN_MNOC_HF_CLK>,
-+				 <&camcc CAM_CC_TITAN_MNOC_SF_CLK>,
-+				 <&camcc CAM_CC_CAMNOC_RT_TFE_0_MAIN_CLK>,
-+				 <&camcc CAM_CC_CAMNOC_RT_TFE_1_MAIN_CLK>,
-+				 <&camcc CAM_CC_CAMNOC_RT_TFE_2_MAIN_CLK>,
-+				 <&camcc CAM_CC_CAMNOC_RT_IFE_LITE_CLK>,
-+				 <&camcc CAM_CC_CSID_CLK>,
-+				 <&camcc CAM_CC_CSID_CSIPHY_RX_CLK>,
-+				 <&gcc GCC_CAMERA_HF_AXI_CLK>,
-+				 <&gcc GCC_CAMERA_SF_AXI_CLK>,
-+				 <&camcc CAM_CC_TFE_0_MAIN_CLK>,
-+				 <&camcc CAM_CC_TFE_0_MAIN_FAST_AHB_CLK>,
-+				 <&camcc CAM_CC_TFE_1_MAIN_CLK>,
-+				 <&camcc CAM_CC_TFE_1_MAIN_FAST_AHB_CLK>,
-+				 <&camcc CAM_CC_TFE_2_MAIN_CLK>,
-+				 <&camcc CAM_CC_TFE_2_MAIN_FAST_AHB_CLK>,
-+				 <&camcc CAM_CC_IFE_LITE_CLK>,
-+				 <&camcc CAM_CC_IFE_LITE_AHB_CLK>,
-+				 <&camcc CAM_CC_IFE_LITE_CPHY_RX_CLK>,
-+				 <&camcc CAM_CC_IFE_LITE_CSID_CLK>,
-+				 <&camcc CAM_CC_QDSS_DEBUG_XO_CLK>;
-+			clock-names = "camnoc_nrt_axi",
-+				      "camnoc_rt_axi",
-+				      "camnoc_dcd_xo",
-+				      "cpas_ahb",
-+				      "cpas_fast_ahb",
-+				      "cpas_mnoc_hf",
-+				      "cpas_mnoc_sf",
-+				      "cpas_vfe0",
-+				      "cpas_vfe1",
-+				      "cpas_vfe2",
-+				      "cpas_vfe_lite",
-+				      "csid",
-+				      "csiphy_rx",
-+				      "gcc_axi_hf",
-+				      "gcc_axi_sf",
-+				      "vfe0",
-+				      "vfe0_fast_ahb",
-+				      "vfe1",
-+				      "vfe1_fast_ahb",
-+				      "vfe2",
-+				      "vfe2_fast_ahb",
-+				      "vfe_lite",
-+				      "vfe_lite_ahb",
-+				      "vfe_lite_cphy_rx",
-+				      "vfe_lite_csid",
-+				      "qdss_debug_xo";
-+
-+			interrupts = <GIC_ESPI 665 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_ESPI 667 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_ESPI 495 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_ESPI 669 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_ESPI 440 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_ESPI 497 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_ESPI 500 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_ESPI 521 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_ESPI 670 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_ESPI 441 IRQ_TYPE_EDGE_RISING>;
-+			interrupt-names = "csid0",
-+					  "csid1",
-+					  "csid2",
-+					  "csid_lite0",
-+					  "csid_lite1",
-+					  "vfe0",
-+					  "vfe1",
-+					  "vfe2",
-+					  "vfe_lite0",
-+					  "vfe_lite1";
-+
-+			interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
-+					 &config_noc SLAVE_CAMERA_CFG QCOM_ICC_TAG_ACTIVE_ONLY>,
-+					<&mmss_noc MASTER_CAMNOC_HF QCOM_ICC_TAG_ALWAYS
-+					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
-+			interconnect-names = "ahb",
-+					     "hf_mnoc";
-+
-+			iommus = <&apps_smmu 0x1800 0x00>;
-+
-+			power-domains = <&camcc CAM_CC_TFE_0_GDSC>,
-+					<&camcc CAM_CC_TFE_1_GDSC>,
-+					<&camcc CAM_CC_TFE_2_GDSC>,
-+					<&camcc CAM_CC_TITAN_TOP_GDSC>;
-+			power-domain-names = "ife0",
-+					     "ife1",
-+					     "ife2",
-+					     "top";
-+
-+			status = "disabled";
-+
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				camss_csiphy0_in_port: port@0 {
-+					reg = <0>;
-+				};
-+
-+				camss_csiphy1_in_port: port@1 {
-+					reg = <1>;
-+				};
-+
-+				camss_csiphy2_in_port: port@2 {
-+					reg = <2>;
-+				};
-+
-+				camss_csiphy3_in_port: port@3 {
-+					reg = <3>;
-+				};
-+
-+				camss_csiphy4_in_port: port@4 {
-+					reg = <4>;
-+				};
-+			};
-+		};
-+
-+		csiphy0: phy@9523000 {
-+			compatible = "qcom,maili-csi2-phy", "qcom,hawi-csi2-phy";
-+			reg = <0x0 0x09523000 0x0 0x2000>;
-+
-+			clocks = <&camcc CAM_CC_CSIPHY0_CLK>,
-+				 <&camcc CAM_CC_CSI0PHYTIMER_CLK>,
-+				 <&camcc CAM_CC_CORE_AHB_CLK>;
-+			clock-names = "core",
-+				      "timer",
-+				      "ahb";
-+
-+			interrupts = <GIC_ESPI 541 IRQ_TYPE_EDGE_RISING>;
-+
-+			power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>,
-+					<&rpmhpd RPMHPD_MMCX>,
-+					<&rpmhpd RPMHPD_MXC>;
-+			power-domain-names = "top",
-+					     "mmcx",
-+					     "mx";
-+
-+			operating-points-v2 = <&csiphy_mxc_opp_table>;
-+			status = "disabled";
-+
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				csiphy0_in_port: port@0 {
-+					reg = <0>;
-+				};
-+
-+				csiphy0_out_port: port@1 {
-+					reg = <1>;
-+				};
-+			};
-+		};
-+
-+		csiphy1: phy@9525000 {
-+			compatible = "qcom,maili-csi2-phy", "qcom,hawi-csi2-phy";
-+			reg = <0x0 0x09525000 0x0 0x2000>;
-+
-+			clocks = <&camcc CAM_CC_CSIPHY1_CLK>,
-+				 <&camcc CAM_CC_CSI1PHYTIMER_CLK>,
-+				 <&camcc CAM_CC_CORE_AHB_CLK>;
-+			clock-names = "core",
-+				      "timer",
-+				      "ahb";
-+
-+			interrupts = <GIC_ESPI 542 IRQ_TYPE_EDGE_RISING>;
-+
-+			power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>,
-+					<&rpmhpd RPMHPD_MMCX>,
-+					<&rpmhpd RPMHPD_MXC>;
-+			power-domain-names = "top",
-+					     "mmcx",
-+					     "mx";
-+
-+			operating-points-v2 = <&csiphy_mxc_opp_table>;
-+			status = "disabled";
-+
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				csiphy1_in_port: port@0 {
-+					reg = <0>;
-+				};
-+
-+				csiphy1_out_port: port@1 {
-+					reg = <1>;
-+				};
-+			};
-+		};
-+
-+		csiphy2: phy@9527000 {
-+			compatible = "qcom,maili-csi2-phy", "qcom,hawi-csi2-phy";
-+			reg = <0x0 0x09527000 0x0 0x2000>;
-+
-+			clocks = <&camcc CAM_CC_CSIPHY2_CLK>,
-+				 <&camcc CAM_CC_CSI2PHYTIMER_CLK>,
-+				 <&camcc CAM_CC_CORE_AHB_CLK>;
-+			clock-names = "core",
-+				      "timer",
-+				      "ahb";
-+
-+			interrupts = <GIC_ESPI 543 IRQ_TYPE_EDGE_RISING>;
-+
-+			power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>,
-+					<&rpmhpd RPMHPD_MMCX>,
-+					<&rpmhpd RPMHPD_MXC>;
-+			power-domain-names = "top",
-+					     "mmcx",
-+					     "mx";
-+
-+			operating-points-v2 = <&csiphy_mxc_opp_table>;
-+			status = "disabled";
-+
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				csiphy2_in_port: port@0 {
-+					reg = <0>;
-+				};
-+
-+				csiphy2_out_port: port@1 {
-+					reg = <1>;
-+				};
-+			};
-+		};
-+
-+		csiphy3: phy@9529000 {
-+			compatible = "qcom,maili-csi2-phy", "qcom,hawi-csi2-phy";
-+			reg = <0x0 0x09529000 0x0 0x2000>;
-+
-+			clocks = <&camcc CAM_CC_CSIPHY3_CLK>,
-+				 <&camcc CAM_CC_CSI3PHYTIMER_CLK>,
-+				 <&camcc CAM_CC_CORE_AHB_CLK>;
-+			clock-names = "core",
-+				      "timer",
-+				      "ahb";
-+
-+			interrupts = <GIC_ESPI 512 IRQ_TYPE_EDGE_RISING>;
-+
-+			power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>,
-+					<&rpmhpd RPMHPD_MMCX>,
-+					<&rpmhpd RPMHPD_MXC>;
-+			power-domain-names = "top",
-+					     "mmcx",
-+					     "mx";
-+
-+			operating-points-v2 = <&csiphy_mxc_opp_table>;
-+			status = "disabled";
-+
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				csiphy3_in_port: port@0 {
-+					reg = <0>;
-+				};
-+
-+				csiphy3_out_port: port@1 {
-+					reg = <1>;
-+				};
-+			};
-+		};
-+
-+		csiphy4: phy@952b000 {
-+			compatible = "qcom,maili-csi2-phy", "qcom,hawi-csi2-phy";
-+			reg = <0x0 0x0952b000 0x0 0x2000>;
-+
-+			clocks = <&camcc CAM_CC_CSIPHY4_CLK>,
-+				 <&camcc CAM_CC_CSI4PHYTIMER_CLK>,
-+				 <&camcc CAM_CC_CORE_AHB_CLK>;
-+			clock-names = "core",
-+				      "timer",
-+				      "ahb";
-+
-+			interrupts = <GIC_ESPI 186 IRQ_TYPE_EDGE_RISING>;
-+
-+			power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>,
-+					<&rpmhpd RPMHPD_MMCX>,
-+					<&rpmhpd RPMHPD_MXC>;
-+			power-domain-names = "top",
-+					     "mmcx",
-+					     "mx";
-+
-+			operating-points-v2 = <&csiphy_mxc_opp_table>;
-+			status = "disabled";
-+
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				csiphy4_in_port: port@0 {
-+					reg = <0>;
-+				};
-+
-+				csiphy4_out_port: port@1 {
-+					reg = <1>;
-+				};
-+			};
-+		};
-+
- 		camcc: clock-controller@956d000 {
- 			compatible = "qcom,maili-camcc";
- 			reg = <0x0 0x0956d000 0x0 0x80000>;
+ 		sram@14680000 {
 
 -- 
 2.34.1
