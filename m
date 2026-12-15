@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797354904;
-	b=CqEUUsNIAs6noaAP7cnvVTgQPjte+IJti9A7yOS6l/ceVfErr+oo/ppHduzirOm5CEiF
-	 DU0yz6ojPGaavNIV/HfL741TGlS/iqHZanRw3YYGG/M2Q5w4tvpUop46iHt5nrtDjr9pG
-	 ixVo/moPloYVcpBuZhUlO3uyhdXM3+iDCaVWbbjrFVhmk5yP1Pl5sqEqOemK5cPBWG+q5
-	 dOyJ+jmmIBuGRqAPHcLSCtzuAbNbjxmSCfNLs09NdIZHyC7/FEWDSPxMtFAJkp6no9xd8
-	 XvwD9lzrDHjBDBHs+50Oimo8ZPU+MHBU8TFHQYRXA23NeONv383/A12mwtm1YnSnRfw==
+	t=1797354907;
+	b=As1ANRRzEB1I3BkQgeo1joeyg3p0y0RTiZRb33KqCHmsCHZoDhlJ/m8lPgUezTER9SFM
+	 55gjpa5s6nwDfPkWiZLKa3lctA0CUWlEb9nb72CntBmVBgYGYhERhJz1ZMpw5UAjiNuP6
+	 uwwXyhlTQde/ZYB6oEBnku1km2MSbYrg6/uFzm1EbD7h6jKDz45mnehIfKh8L8RtCYdU3
+	 2/gVDNP8AI2ohNS07aWaimTDls44XtkNKZQ7qUzKtjqqY3OKixoDkf8BMmbMXF2mNj7qV
+	 v3bVuty7oGcLAlPCnngMO78ZtZwoDQJRJKBO++h7RJvPtQpSB6hSt/wOO+rVdmdcLlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354904;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797354907;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
 	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
@@ -16,96 +16,96 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=aEf0OKzsbDNCncoDBltqq6CpVVvVqXdCGG1AnYnZW4c=;
-	b=Whs1WRuMeDfHx5mYa9EfmWr/E5e+Q/5eNxvGM0gSnrFJURVMrQyzzgU32lrPnU04m62t
-	 7zewx8mc8Nje0fACu1nvCdqqsIWY3GHF+WnHCOIu3JDWU31A3FPNAjhXJugIRsQBv94+E
-	 kIFZ3kChxc0GxrkKCEW0z8v7fWv1ydlfujGMxfIdSZI687g+9a3TU28MvZqQCJuDaM4XW
-	 gsCg/NngZC/x/j7kp8Mf81SaB2Bq+Tx0HVdRkswoIryhIkP4OzTbOS/Dkgm9qrHd4lIng
-	 vme/SMPr2RkoFiJZfwz3f5fMUCudTOeYg6uOw6HHPMino/A5vRxi7jcBr3BnkpJw17w==
+	bh=o9u+P6gEOgJMQ/GpjtpfMXAP39rfA350kQ+iNcn85o8=;
+	b=Os6Sg6Ggi7WF+urNbU64Lz2h7J8/+LnOlmAgb+sQUhIoEiN6lhqMzFKQvAzMHZGDCCb1
+	 eTyHg9hXT2ETO/rRryVLVBGtnHtvIJfoX0k1KbXLdfBv4fcgdG1TZcQWhK2wcjVdGkIIm
+	 H7YYp+N2qEbLqgdYML6TutvIgQc36jkSFG5WqKfEOe4T6ZAFaICtx2HtONtlir8RHtxh+
+	 Ha9a6oKdnx05Hew13i054QLYlFkIbcyD4MVryAViiMmXn30zyF9FUnHUlaO1ps2m8AgsZ
+	 Dae7/em5MfBTSWzm5HkxCr319wytdXcp0v0bBWqEoQig1mi0HRN9UmFfcenvAsV99XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AdkH1ItG;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CMrE5F7+;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZZ2vXNS8;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jBVM9hdF;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0093606A321
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 17:15:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0093606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFBF5606A327
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 17:15:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFBF5606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AdkH1ItG;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CMrE5F7+
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZZ2vXNS8;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jBVM9hdF
 Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFGwkwm1802199
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 17:15:03 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFGwm9R1802351
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 17:15:05 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	aEf0OKzsbDNCncoDBltqq6CpVVvVqXdCGG1AnYnZW4c=; b=AdkH1ItG1Ro2ydNe
-	evSHafZeDB4J1zMwB8rkEnvflzMumMfTZDUJkV6KrDiBshmshUseQk+R+L1wfIA1
-	YL/fBEOnyOLQobebRkq/w9n/nldrPr//3eokq8hSQ6dCQfX5Po61cwrdU+qntXbA
-	XIn/tZYigX5530kfeTymWCUD1QrPs7tKUTF9c1yX3U83e1ncCPgr/BKL/proA77m
-	cfmvaJdJXcNfgAXXWPMlxmvOVjjLavNK5mNhxtmTZRzAIBhxS0xFxan49xgtJ4BV
-	uIS5WotF9HWUuelg8LLpvRjDFWbRTCnl1j3uTaNkgEUBC3aEYLLuhZSR83Xck7WB
-	Lxzu8w==
-Received: from mail-vs1-f69.google.com (mail-vs1-f69.google.com [209.85.217.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjtuf40nj-1
+	o9u+P6gEOgJMQ/GpjtpfMXAP39rfA350kQ+iNcn85o8=; b=ZZ2vXNS8lln6amTZ
+	TCxxSR7PmRIo19ek+j+7Fs38EynUssW1M2lw0pnr9iHGejpEcWIHmgXGETIOxYgA
+	aDhl2JXseTs6hQO6dZsBup6oGVDPyfO7ZRrB5wfUZ1XNDAzmhTMgNVsktXHucWyq
+	gubUtlYgXSVuuKmYN2xWQGKNJa3mZltIoghBQfiFFnECYd10Msc4Y/qM2SI39zYm
+	wiVMo5JLjJQVTSy6VG71NWbivDO+XOPsBSLqz7i2oTgLukA8nwQO3zk/y8g18C37
+	q5NpgAUVgrxALiXjd0dO+yrmDD9fXahJtKyOsArcZcnCQpAfBiHlyMBedAbvBm+D
+	CrdXvw==
+Received: from mail-ua1-f69.google.com (mail-ua1-f69.google.com [209.85.222.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjtuf40p1-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 17:15:03 +0000 (GMT)
-Received: by mail-vs1-f69.google.com with SMTP id ada2fe7eead31-7cc3a482af7so627331137.3
-        for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 09:15:02 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 17:15:05 +0000 (GMT)
+Received: by mail-ua1-f69.google.com with SMTP id a1e0cc1a2514c-990aa76e3daso200675241.1
+        for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 09:15:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797354902; x=1797959702; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797354904; x=1797959704; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=aEf0OKzsbDNCncoDBltqq6CpVVvVqXdCGG1AnYnZW4c=;
-        b=CMrE5F7+kLt5f3KtDeIGpfOrrb+8313rn08NlwbqDbJ734B66fAhjprOIV8ShAVj5y
-         gMkQzVt7NJeJV6pgehwwXAEgEe1ixPgR4SUYYQGlaVA1OmIElNJlTYLtrrvYxU8J7A94
-         BzAK9yzH62Y/70fRVWGKiwRBOsNV5wwkZPfOvfatIXMMb6f6iVVb6jArwYcu2PpZfQa5
-         1Mp/oUmjf+c0HBSX+jS/gkVIw3mKrg1yvy2A7eZB/3kyFwMFavxggFLqmwfEj3qHo/7U
-         9alo5mc5eIv5evMq739+66w0MYJlz2/k5y9MklahNG+H0DXwpq2Dw3tOwKPsiFR97Q2G
-         bhqw==
+        bh=o9u+P6gEOgJMQ/GpjtpfMXAP39rfA350kQ+iNcn85o8=;
+        b=jBVM9hdFcScI1PoJIhZ4wtQO62ULXnmQZvO6bFKtYiDapwlMatB0BtjCEcqD+TJWux
+         adNr+IYQzAL5HwodF6JSy83LA1jGbwfuChO+/lM7C6qimR8T/U6VgrC0p0osOLWHFfmz
+         +2Cg4PHsv5ScDHF3CpLsmcB6ua4pBty7U3di8csg3gu0SUDi0lix0FsEHrdzGfRInDZH
+         Um2kVNWZB3+FVbBlMtlacB3LwBn41MhgTfqqnV+xAB2quksKkggsuKcE33y7hlBvocKv
+         JTo9p7gOtNA3cmdvcdY72t1tyPMMD6UEFmzZJqMKsa4JCWPNJItnRy8iWI28rQBHEXWA
+         PNCw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797354902; x=1797959702;
+        d=1e100.net; s=20260707; t=1797354904; x=1797959704;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=aEf0OKzsbDNCncoDBltqq6CpVVvVqXdCGG1AnYnZW4c=;
-        b=jyu9KBGJ3fMRCQpuSJtvDcFhK3fXIah58Rag38pcb3DZyseVYNoXw1w9bqLLLw9pHr
-         dbyVwZQ5GJGbt9TPqwUtVb9EvbgheR6UkCsfXU3zDoLiyKmYVBx2cPBcuFd4ITEfAlom
-         ifuXeXEVbmz0YJWP2euvo0b34srMgcHc15ksjaZI6FooE+ccCrzB4fH4AL5s2C2Vf+Zx
-         +SYkFQ3T8fzxxQVEMd1h5t9qg4ggHbIb63RCY8Hrf2TTFIsytcNNG9x1KmUnerDdtuJG
-         g/C5eQV0GEK9PE5osPU57+VN1MRBH8lJJhfPZu4EOupMDyE0xJeVI4aJjuHDgX+DG2Hh
-         35UA==
-X-Gm-Message-State: AB4q+uHyCXFBz+VugB5PtrrEEad27zi4OT1hnsQZkUq/qWzvHaAW7xn3
-	wLaurLgEvBC69MS28qAeI3JZ5oqOo9Jl91lKgycqcgsRY5//llCb3yOA0jJ4wAzM4Vfj/kUZ+F0
-	6YCR/WMW2Enc1cK6RX7X0N4N6ZFtr1Tohf6Bh7q9tOeOftQ4oLtrX2csc+9xTrVvVaNmE
-X-Gm-Gg: AZFdTZfDw4yZ0ggyKhmdGaXU6/Li71lhfWBiGkwqa10Xj/On+tsU1WqeUCoU11DEnwe
-	zon5wpXzcjBe/2xF+sla5lb+06MCGjAJMi4aMF0Lz6nYitO4yeBVUhXCXicmUSJAX80FewqwVQs
-	ixaRe6Mk1D5zE/vyhuz1Xv8pVXXFhm8g3AiSePJasZaVcp0MCyjITWuJU2eJhe4ELnsLNpA9vI8
-	DcxAjnwebfNXgtDEHHRPHOYJj/f9datD4nRgclvAV8tIHwrZu9R9dlOTUFZhOVwtMOLZ9+XGN62
-	nBRUmAp693KePpVTjQkfkIINt3zvnsIFxQG9q+UwGK9YmyA8ISZHPL3xoOjobf2HM3t5GRXlF5C
-	gaT+G3NA15bRR4OzFIsybhi/NBGCL1GoYI8nzhLRzss3lk+qzooux2agtMHytL8OwNcx++f4/Oq
-	X3Q9DoGaBVtjQsm46T9EuanDTZP/dCnyhK+RwcCXBToFygp6ZDwx8TbEm+zAR9qTaZiJrkpvsd
-X-Received: by 2002:a05:6102:32d2:b0:7db:b809:81fc with SMTP id ada2fe7eead31-7dbd026d0acmr89804137.32.1797354902048;
-        Tue, 15 Dec 2026 09:15:02 -0800 (PST)
-X-Received: by 2002:a05:6102:32d2:b0:7db:b809:81fc with SMTP id ada2fe7eead31-7dbd026d0acmr89758137.32.1797354901607;
-        Tue, 15 Dec 2026 09:15:01 -0800 (PST)
+        bh=o9u+P6gEOgJMQ/GpjtpfMXAP39rfA350kQ+iNcn85o8=;
+        b=2vIH4HqSIhGC1M3rM+WN5iIHIksbvsRXVI3VaRLhOgpGKMnUrs7jaZ3uASoVssFC5P
+         CWO/S2Hx8j7W0DPTo2TCIlHTGQ4hHaAWTsiEhMKxZb3nfDGgtDf8s3gDELJrQSabYB4C
+         uN2ue1pIJIxVwdT356cgjPClgcbNrsjmVARmuL27woZ64R1gtnCXh/CQsyZi+pgu+tQH
+         mq6KvVz30UPYsj2S15+Jf279/YSB+NCvNxDkOmSyNxISGE514DcjW2Zu1LAOGy5MszPH
+         OA4MK671hE3liAJQSsjNsaCxbMVp3cD3P6hDoKIIAuizFVtgi900CA0rrPh8ZHTu/f1o
+         Yv9Q==
+X-Gm-Message-State: AB4q+uGSgGSSuqYEtRPKavF4jQUd6DWbTnvNutc1I1h8bp3sa1bbWsjH
+	J/qK3wI2rQgvf7yrO48Tc3Hdqvivsr05HOaSEPdntjAcw7GmHUFkVs4jRn1LCUXKuixIcO7PH4Z
+	xo1Oz88QcIg8VvuZyJrMIPKBPRrfCpdeAC5dzh76llsk0j3m3pZmr+lSON36gcjoywmiU
+X-Gm-Gg: AZFdTZdnhccHoLV3rDQndHl5eEDadLPrVUa/nL7CiIvU0e6E35FAauxY3xjSu93l1gR
+	IKfHwuBq99pg5uglnI3rXRQVtubl1aG0eZkp3NcIIty6OLSICEzeW5hmKI5vLVhWAtOM1DIWv8k
+	5gBPOggw6lnKLOLcrPvs6qrJDmeKyEyWSx3qkeRSQ9KHCIpavuBwxJeTqGX/W/L55FCeNAKIol2
+	Pgyd2Q5iiaVz/C71JvR1o5Tgmy8fbMGlHqidSNULP7LNAaTN6kTXf9jLLkWkqCPVxOoc2ig/Rqj
+	jRBECHsiLxZYoNxdVrokg4oy2Jvb+KQocZolHOxlpV0Cac9dBEwVPm/jvMll4aaJ38oic3c6FNR
+	NMw3rsGR3YCwMiZdWghM8a/EhqZjwumIj673iXD8muy3hEybkEnPoFJf0/IVnHwXK18TLOLqPKX
+	mUQmDEOH0NcDiqlcnT+HjJYlFZ44R3ZTRMMvM7bX3tH272R+gIq1/HHQoRFxfuL4O1+LqknAZQ
+X-Received: by 2002:a05:6102:6885:b0:7a6:a24e:8140 with SMTP id ada2fe7eead31-7dbd0359316mr57696137.14.1797354904156;
+        Tue, 15 Dec 2026 09:15:04 -0800 (PST)
+X-Received: by 2002:a05:6102:6885:b0:7a6:a24e:8140 with SMTP id ada2fe7eead31-7dbd0359316mr57673137.14.1797354903680;
+        Tue, 15 Dec 2026 09:15:03 -0800 (PST)
 Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c540272446sm599808e87.10.2026.12.15.09.14.59
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c540272446sm599808e87.10.2026.12.15.09.15.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 09:15:00 -0800 (PST)
+        Tue, 15 Dec 2026 09:15:02 -0800 (PST)
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 19:14:43 +0200
-Subject: [PATCH v2 05/14] phy: qcom-ipq806x-usb: fix the PHY_PARAM_CTRL1
- field masks
+Date: Tue, 15 Dec 2026 19:14:44 +0200
+Subject: [PATCH v2 06/14] phy: qcom-ipq806x-usb: fix the SS PHY lane
+ override field masks
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -117,7 +117,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-msm8974-usb3-v2-5-355309fd8af2@oss.qualcomm.com>
+Message-Id: <20261215-msm8974-usb3-v2-6-355309fd8af2@oss.qualcomm.com>
 References: <20261215-msm8974-usb3-v2-0-355309fd8af2@oss.qualcomm.com>
 In-Reply-To: <20261215-msm8974-usb3-v2-0-355309fd8af2@oss.qualcomm.com>
 To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
@@ -129,39 +129,38 @@ To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
         Konrad Dybcio <konradybcio@kernel.org>,
         Abel Vesa <abelvesa@kernel.org>
 Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
-        devicetree@vger.kernel.org,
-        Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+        devicetree@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3748;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2033;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=wAXlpGxTsdLJjafYhYuNbVjlVVvZM5CPDqBbpmjG8RM=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrIXWFFH7qJw9Y3vU6Eqg4KuaKVq862h9RdtEhS
- R1FrT4D63SJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayF1hQAKCRCLPIo+Aiko
- 1a8iB/4v6+ABpvq2JBogSwN65cme/JwwBCqpESDWcFlmg9cCd6DT1mf19wK9NKsaeUvrusnu8Qi
- QsdNpwPfu1vRSfFAePFuD80aOZTspiuI74lFUVLny8nepBQb/MUPSgLoaiMG8EMlL96bV/Qika7
- iQ/sCQG6YwG3HdCD63/OusB3IebjKmifNip67xVkQXyB55mpPLUEpM9P9j8j4pDONL1jgL82C/C
- D6lB/rfadAr4OLkfO6ZHeioqSBeV3Upa/OU/otd8ZQyIK2WDD9cHzNdcvoGURIq3RleHstdGvWJ
- J69QbkrVZOrBe3r+A8JbP0iXpKqGwUgYLvrJDUjS2ZUMT6WS
+ bh=UoR+glayrXKR6ILxNYjXutLiehRmDeSU4RVS4R67/q8=;
+ b=owGbwMvMwMXYbdNlx6SpcZXxtFoSQ7ZiaeuFnI8K8Vt63m3uF5te8nfbnmlBpWZ25Yptiivt9
+ sx9ZNHQyWjMwsDIxSArpsjiU9AyNWZTctiHHVPrYQaxMoFMYeDiFICJVJRwMDRGzImTmLhw3ZUz
+ qnu0c5h9jG7xrzCeqLOmKctL6eqOu3wC8w8mVnfleFjuPvvH6H7wh9qw5SzC6ay7Wl9sbt7o/px
+ XXqsj3myKt82pxyo/++cHybjlbTebkrWhWOjzkwupR2atOBX5/H68vvjc9/llJ08fnGZedW+CoW
+ BAbkW+yNIJMUWcXxg36habnevNmvlnz/EiyT9SU3SM+2VP5PFt093s8Ksvk4N1mfCqtdNsV4aGV
+ DM/LheStuJ/GheZs/zYtPydgdd8+k595nOpqBNznfI+zno957sTUqb71MTq7PfsWNtXq2n5a4uU
+ 7a61DIqP/T68dJBvTd1/rM3foVT1rVTzdZZThW3dF4RdAQ==
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Authority-Analysis: v=2.4 cv=cuoOAF4i c=1 sm=1 tr=0 ts=6b217597 cx=c_pps
- a=5HAIKLe1ejAbszaTRHs9Ug==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Authority-Analysis: v=2.4 cv=cuoOAF4i c=1 sm=1 tr=0 ts=6b217599 cx=c_pps
+ a=UbhLPJ621ZpgOD2l3yZY1w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
  a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=EUspDBNiAAAA:8
- a=mTUWZjoPrKRc7TSpsEkA:9 a=QEXdDO2ut3YA:10 a=gYDTvv6II1OnSo0itH1n:22
-X-Proofpoint-GUID: ilJL4Pe_DyktS25L2qxGprB0Wtz1V5Dq
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2OCBTYWx0ZWRfX0VDQsB8JkfnD
- ZoaShMhgw4URPWHKs7VF0qnZ4a6qmJsd3m75E/YCwtpZBWIDmLbY+7+ri5h5yhRnorBJI7T5c8B
- 47J+R5erOoU7TYQan/IYyIUIl5KDDlmDPwcEtiI+RypPp760A1ZS2LMONkeedLSizSJpY58c8Hf
- wMgfZYP1jIEUrrOnwkw8ZrrBu8d5KhPxEVe/JqQPk/kkI4PEicna4wlN0OhjughTVx91vLM5dZz
- HCtVZFZiDrVzcuhuthUBIf9mgDuytCKEutqG3gUifx/dOJi8j/65T5ZnTRTQDxDcXLYB4k+BkC8
- Jy1dDPT7OpsXT3vkEW6HcsJgKcNgBZTrFqoh7PSthbGbeRbMoqNopWYAdQ0x8huDtKDiylxhAWa
- WWCBVAKCqdzvSHG/d3vrCdfgSQem7ol8rjwBhGElw+8txTHLQFqztI+Vtjdf4qWSzaPdrEQmr7A
- SjU7uGfBRRmQ1edcq9A==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2OCBTYWx0ZWRfX6nvBoc8XCcbu
- CpHQQmXm5ZxS2+s3TXCi7RaZJWajni7ohAtEpn8d1yJgUpASjZxXl7nCsOxCzAtLkJCR3e3fJWy
- +rPIgYvZsvCVEUlJGzdfKAcxx24Lwno=
-X-Proofpoint-ORIG-GUID: ilJL4Pe_DyktS25L2qxGprB0Wtz1V5Dq
+ a=6sZ6Y-uS-SGwMHtcQZoA:9 a=QEXdDO2ut3YA:10 a=TOPH6uDL9cOC6tEoww4z:22
+X-Proofpoint-GUID: qbiIcwfmKNhAhdIdvH-MGAZ0CNN_7rLP
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2OCBTYWx0ZWRfX/TU6O4IVin1m
+ 9KJl27/TbhhomkUXTKxE0jEiW+5JUpOkkQpLWbz4qQJdmkCxxEEUqAUFDb/3pTWECu233Jk4Mi6
+ 7bVHRjKGremofCscG8xnDCtfttZaXiw1E2rN/7I0INbg2C5rIFW4MxDS02CfL0YvqQhl0qmaPS9
+ c5vqj7ymHt3A1t3E3rrJLrJ3PUaQoDqXwBnsLHBAeNvFw8Nex/rf5ds8iymxh7vcIo/NW0z2gQ9
+ 4h3gku7rQOdG2kIvFzWolpgtCEguh2Sxf6FB1z6mUTHMYZBXI8UEWxBBC5wNWx3UIgStzi0thCF
+ ta3vqMOZ/6LHjJn6K+lsDr23adkMVg7Ixaww92fXY7gETFVQdijsn3DjoYzIOVyY2VB8z+EPEiV
+ AaafajiWYTGNAYUCMdDYqpnlfvDT62Za1fe5sLE78pMxbkZPjSW5cjgvwXGPzc5NqfW5DkKUi9N
+ saaAwsPURcGs5tXe8WQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2OCBTYWx0ZWRfX/G7y6itlfovC
+ BKvA0wr0z0Ut9AWUzyBFpywDuObdCnWnxXlJrdF6UQ84ME4Mi8Unxvup+X23jalsGtwlhjeKvg3
+ 6daT48nj385O7ke3rsDKQxRuLEmzpCI=
+X-Proofpoint-ORIG-GUID: qbiIcwfmKNhAhdIdvH-MGAZ0CNN_7rLP
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_03,2026-12-14_01,2025-10-01_01
@@ -172,87 +171,49 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612150068
 
-Each of the PHY_PARAM_CTRL1 field masks extends one bit below its
-documented field: TX_FULL_SWING [26:20] is coded as GENMASK(26, 19),
-TX_DEEMPH_6DB [19:14] as GENMASK(19, 13), TX_DEEMPH_3_5DB [13:8] as
-GENMASK(13, 7) and the [7:3] field as GENMASK(7, 2). Since the switch
-to FIELD_PREP() every value lands one bit below its field and corrupts
-its neighbour, so the masked write-readback in the SS PHY init reports
-'write: ... to QSCRATCH: 4 FAILED'. The readback check is also handed
-the whole register value instead of the masked fields, so any bit set
-outside the mask fails it too.
+RX_OVRD_IN_HI.RX_EQ occupies bits [10:8], but its mask is coded as
+GENMASK(10, 7), overlapping RX_EQ_EN_OVRD at bit 7. Clearing the field
+drops the override enable that was set just before it, and since the
+switch to FIELD_PREP() the equalization value is also programmed one
+bit too low: rx-eq = <2> on IPQ8064 ends up as RX_EQ 1 with the
+override disabled.
 
-The field at [7:3] is LOS_LEVEL rather than LOS_BIAS, which sits at
-[2:0]. Align the masks with the documented field positions, rename the
-LOS field, and pass only the field values to the write-readback.
+TX_OVRD_DRV_LO.PREEMPH has the same off-by-one mask, GENMASK(13, 6)
+for a field at [13:7]. It is harmless as the amplitude at [6:0] is
+written afterwards, but fix it along with the RX_EQ one and use
+FIELD_PREP() for both.
 
 Fixes: ef19b117b834 ("phy: qualcomm: add qcom ipq806x dwc usb phy driver")
 Fixes: 260f99591c8c ("drivers: phy: qcom: ipq806x-usb: convert to BITFIELD macro")
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/phy/qualcomm/phy-qcom-ipq806x-usb.c | 28 ++++++++++++----------------
- 1 file changed, 12 insertions(+), 16 deletions(-)
+ drivers/phy/qualcomm/phy-qcom-ipq806x-usb.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/phy/qualcomm/phy-qcom-ipq806x-usb.c b/drivers/phy/qualcomm/phy-qcom-ipq806x-usb.c
-index d708f06d3a10..e3b1e7a1666f 100644
+index e3b1e7a1666f..ede53e1de00b 100644
 --- a/drivers/phy/qualcomm/phy-qcom-ipq806x-usb.c
 +++ b/drivers/phy/qualcomm/phy-qcom-ipq806x-usb.c
-@@ -63,16 +63,16 @@
- #define SSPHY_MPLL_VALUE		0
- 
- /* QSCRATCH PHY_PARAM_CTRL1 fields */
--#define PHY_PARAM_CTRL1_TX_FULL_SWING_MASK	GENMASK(26, 19)
--#define PHY_PARAM_CTRL1_TX_DEEMPH_6DB_MASK	GENMASK(19, 13)
--#define PHY_PARAM_CTRL1_TX_DEEMPH_3_5DB_MASK	GENMASK(13, 7)
--#define PHY_PARAM_CTRL1_LOS_BIAS_MASK		GENMASK(7, 2)
-+#define PHY_PARAM_CTRL1_TX_FULL_SWING_MASK	GENMASK(26, 20)
-+#define PHY_PARAM_CTRL1_TX_DEEMPH_6DB_MASK	GENMASK(19, 14)
-+#define PHY_PARAM_CTRL1_TX_DEEMPH_3_5DB_MASK	GENMASK(13, 8)
-+#define PHY_PARAM_CTRL1_LOS_LEVEL_MASK		GENMASK(7, 3)
- 
- #define PHY_PARAM_CTRL1_MASK				\
- 		(PHY_PARAM_CTRL1_TX_FULL_SWING_MASK |	\
- 		 PHY_PARAM_CTRL1_TX_DEEMPH_6DB_MASK |	\
- 		 PHY_PARAM_CTRL1_TX_DEEMPH_3_5DB_MASK |	\
--		 PHY_PARAM_CTRL1_LOS_BIAS_MASK)
-+		 PHY_PARAM_CTRL1_LOS_LEVEL_MASK)
- 
- #define PHY_PARAM_CTRL1_TX_FULL_SWING(x)	\
- 		FIELD_PREP(PHY_PARAM_CTRL1_TX_FULL_SWING_MASK, (x))
-@@ -80,8 +80,8 @@
- 		FIELD_PREP(PHY_PARAM_CTRL1_TX_DEEMPH_6DB_MASK, (x))
- #define PHY_PARAM_CTRL1_TX_DEEMPH_3_5DB(x)	\
- 		FIELD_PREP(PHY_PARAM_CTRL1_TX_DEEMPH_3_5DB_MASK, x)
--#define PHY_PARAM_CTRL1_LOS_BIAS(x)	\
--		FIELD_PREP(PHY_PARAM_CTRL1_LOS_BIAS_MASK, (x))
-+#define PHY_PARAM_CTRL1_LOS_LEVEL(x)	\
-+		FIELD_PREP(PHY_PARAM_CTRL1_LOS_LEVEL_MASK, (x))
- 
- /* RX OVRD IN HI bits */
+@@ -87,7 +87,7 @@
  #define RX_OVRD_IN_HI_RX_RESET_OVRD		BIT(13)
-@@ -412,16 +412,12 @@ static int qcom_ipq806x_usb_ss_phy_init(struct phy *phy)
- 	 * TX_FULL_SWING [26:20] amplitude to 110
- 	 * TX_DEEMPH_6DB [19:14] to 32
- 	 * TX_DEEMPH_3_5DB [13:8] set based on SoC version
--	 * LOS_BIAS [7:3] to 9
-+	 * LOS_LEVEL [7:3] to 9
- 	 */
--	data = readl(phy_dwc3->base + SSUSB_PHY_PARAM_CTRL_1);
--
--	data &= ~PHY_PARAM_CTRL1_MASK;
--
--	data |= PHY_PARAM_CTRL1_TX_FULL_SWING(0x6e) |
--		PHY_PARAM_CTRL1_TX_DEEMPH_6DB(0x20) |
--		PHY_PARAM_CTRL1_TX_DEEMPH_3_5DB(phy_dwc3->tx_deamp_3_5db) |
--		PHY_PARAM_CTRL1_LOS_BIAS(0x9);
-+	data = PHY_PARAM_CTRL1_TX_FULL_SWING(0x6e) |
-+	       PHY_PARAM_CTRL1_TX_DEEMPH_6DB(0x20) |
-+	       PHY_PARAM_CTRL1_TX_DEEMPH_3_5DB(phy_dwc3->tx_deamp_3_5db) |
-+	       PHY_PARAM_CTRL1_LOS_LEVEL(0x9);
+ #define RX_OVRD_IN_HI_RX_RX_RESET		BIT(12)
+ #define RX_OVRD_IN_HI_RX_EQ_OVRD		BIT(11)
+-#define RX_OVRD_IN_HI_RX_EQ_MASK		GENMASK(10, 7)
++#define RX_OVRD_IN_HI_RX_EQ_MASK		GENMASK(10, 8)
+ #define RX_OVRD_IN_HI_RX_EQ(x)			FIELD_PREP(RX_OVRD_IN_HI_RX_EQ_MASK, (x))
+ #define RX_OVRD_IN_HI_RX_EQ_EN_OVRD		BIT(7)
+ #define RX_OVRD_IN_HI_RX_EQ_EN			BIT(6)
+@@ -98,8 +98,8 @@
  
- 	usb_phy_write_readback(phy_dwc3, SSUSB_PHY_PARAM_CTRL_1,
- 			       PHY_PARAM_CTRL1_MASK, data);
+ /* TX OVRD DRV LO register bits */
+ #define TX_OVRD_DRV_LO_AMPLITUDE_MASK		GENMASK(6, 0)
+-#define TX_OVRD_DRV_LO_PREEMPH_MASK		GENMASK(13, 6)
+-#define TX_OVRD_DRV_LO_PREEMPH(x)		((x) << 7)
++#define TX_OVRD_DRV_LO_PREEMPH_MASK		GENMASK(13, 7)
++#define TX_OVRD_DRV_LO_PREEMPH(x)		FIELD_PREP(TX_OVRD_DRV_LO_PREEMPH_MASK, (x))
+ #define TX_OVRD_DRV_LO_EN			BIT(14)
+ 
+ /* MPLL bits */
 
 -- 
 2.47.3
