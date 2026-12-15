@@ -1,79 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797320201;
-	b=KtuPSiInTLbK+tZtr3xh0jJVdWeNtLrabYTJHhhplZ18o2G9bwuBBf76o+HkfBH+lJal
-	 xRWXzaegE8/9UU6dlwfBVu6Qam2+ohFbacwaTdyfZV17iQJWxuRmQkjvJwCxqDClK/qxa
-	 4s1433NrVl9VCtG/pcEYVKaDeD7v2MIE8OFzvCqaVEOAWpJ4xpTJNk3KfiW1dBfNGvevf
-	 a7CzhedYrqFn09Eo/OdonzroCsUsggkwiiOTIEf2GgjvPRe6wYZ0o8XXkUIGtcCx/0kdT
-	 YdLPXdfz6AQj/vS8dKnaOXLbSrAj7lthqY52+PFdeat0M8XoZVc/DIAkuz14USQwRYQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797320201;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=El28/86jVnmLBWvUbbzfQEGU5i25I639civbO0kUJ/g=;
-	b=Hx/sZCXMhbPGuTqV/5I/bKDjlTm7t3KNBADkQLrqtYHc4aP8ikIY94X773p4yrCOQfbC
-	 q1MoDAUdLE8eD+v8D+WqacALCNKWydsKTGOybzY1368Wdu+MXRvrYWPpYplx79XiXpwDG
-	 uICDYSsHwVfM+6fDvpENhcyOPj/jiJpKIUMW7juiOA2e1FY5vv+T35ZkorQbFyombjVga
-	 Q8Dg6HHr+UBK6YYkPRpYwahcQAsdz59XFz4s+JPO6RGPcUGhVlNXhmxPBi2yZADc5+In9
-	 ZG9KWq4wzcZR+9PpHy1h6xN0hibpZ7f2L5aQFunDMgv0q2Blmq6dVIRKCqtn0ysyrMg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5yDEwHe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A09D2606A31D;
-	Tue, 15 Dec 2026 07:36:41 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5yDEwHe
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797320201;
-	b=Gphk237Pjh3oY7Qt0fd40yoehpZhYJXJ7klcYGYm373Z2CA8TM6G/YJ6pjqLFkW8c7Ts
-	 4JDNA5R7noHkK/U+S1QELv4Y7dpsNd9aS/SQI4fs8DJanD0hYh0g04cAhRcs1oe7D/C7V
-	 B2Pj6VbeKDgkTTkkUNIaRUNdXt5lWNlCLhbbpRNTgIs27+Scb7YRltEjo6nVD3X+SFTv2
-	 R9EAZn1Z4QYuhQ04ZseGXmXN6zKgdfGp2knx38cJER2oF35KHSqkgBkslMz3ZwBUFhdlC
-	 f0PsbcgzFeWs/g9gXjBgvsk1slfSDVN8J/w2IqCjmUz22OJpgJsioyiCQtHoClx40vw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797320201;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=El28/86jVnmLBWvUbbzfQEGU5i25I639civbO0kUJ/g=;
-	b=ZWVG6YnNqM5zdvUY3XSZYYDon2PSxfl2HAs8+vaR+/skBvHtaJQKpBj+6oQTtvnFwpL1
-	 qzxT9ZwtnSOKeuOSWRESl4Tbz9/96X3nH3SfaGyPJdKgGRiGh94+bPuZDFyTe42Z1sfO7
-	 XgeppSrTBTxLiKMB/qFf4KJfqNUnenoofpg6727S9Py3MpNH5YOEN27N4vB7k83pkIvoW
-	 MOAedva9TDzpzX3kJp1mBi3E9hJzmGdp0qPmHeQ0K3CaBL1RTzLHxi4tEofjJk14WQczh
-	 TAdXsRh7tncbKYvY2DcfAY46x/mkXRpG+3b8TtVC3h4zE9ve4JjS4tUw7yaNBMKMzIg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797320570;
+	b=5BYVeRSkOANVhX/PVgFojyRw4Qdbs83AU4kgnQ4parbqcZ5QLE6tmtRbEvdiXjJfQrCb
+	 kVSnNC4Vok76rAxuRFh2kEZqGcU8zGKMbBUUTyF4JhrrYlRmOUOt9JEASOsJXFdn6LySe
+	 NiGElR7SroisG3NjfRMfgZnapeyZqjM52RQfeDPVKHmeXxTsIpOfUQgs9MXfcMZzaQwdl
+	 weiiYOe2gzi9SmXtGV53I08G3f3Y2FYqGb7uam/4FSNDtwcUd19LUni7pgq0tS9l1K+tU
+	 HOiXUVx2fACn3FPFvdT5o9w1RBRXJSuERjJOX20v9ibBoPWIerh60yqnaL9NjJNZ3Ww==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797320570;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=NZeknwjrfRqcALZXoxjSJlejfxMMJzCeD2KXyaFfOkU=;
+	b=FYSwtaO8oCAPQZboxUAxXZt5OqBJxly780k3AJh4qze//D8lfR5LarsL0rLkN3Kz3rew
+	 H8mj6ltaWfupZWVSmZBXoaJKzp68txGc7JPUwe1R+w9QN0xdSSx1wUpkJNetpXfE23iut
+	 m/r76x24lXArhJW+06W+yzF3hCaRRLz6dLWTXGRxYyEatH3mN1ZOf1nSZWStVm8wHjN4A
+	 cAWSZQrlgN8O5UjO9+pUm57qYGAGYZOg3v4jErnnZjQ4GtcE/x2QQGVnwnLq3O3rurwaC
+	 K2Bo8S3G5qdWXlJtHSHqN5raruxBenfYNiB0KaSo6cPB5nImGO6zFtXonjW/XVfOYqQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aZ3wHJ8p;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IvtTenxa;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6DCF31F00936;
-	Tue, 15 Dec 2026 07:36:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797320201;
-	bh=El28/86jVnmLBWvUbbzfQEGU5i25I639civbO0kUJ/g=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=k5yDEwHeC4vzrb3Dk5XYR4tbxow2eJTKZpd+JymAS33R2xScsgeRSzw9Cm3/B2R5A
-	 XfNKkjrNa29+LZ/8/DprY5b2plJccwdGonY1zJi88YhDgS3lapmyR8PCKodxdsUdpw
-	 2WnC99V0zpJa6RFWJgl6bBHR7sy4DkGUWaT0BZBx/RMUkdS0D4pUnOJuahMszTLK2Y
-	 +ENkt/qSCE19b6LOCEGRomfuv3UA6assVNsKQyrsh9dH22Ilpbk9TqR4WjrQ6OSwbQ
-	 uhTUv8QcX2lW31fVXNk3XiLsdpZITRS9C7lHXO4U6zkqF51l2qYeWIADDzpvq/XSs2
-	 vCz9fIMuGJM9Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BFD235401F;
-	Tue, 15 Dec 2026 07:36:39 +0000 (UTC)
-From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
-Date: Tue, 15 Dec 2026 08:36:39 +0100
-Subject: [PATCH] regulator: qcom-labibb: disable OCP IRQ while regulator is
- disabled
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4925D606A321
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 07:42:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4925D606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aZ3wHJ8p;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IvtTenxa
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3GRL23215759
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 07:42:49 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	NZeknwjrfRqcALZXoxjSJlejfxMMJzCeD2KXyaFfOkU=; b=aZ3wHJ8p6AttRU9q
+	W7MXLhDg5cSs7xxHlska+uVWD4rU2QlOdVBzCqbvk4QWdviFOepqxvlMqqUEJfUH
+	QusGxrNJ6Q4m+8wHu6iows6eyNfKMDPko6VMblOaj21VxBqDA2dzBXGkqOJsj20+
+	rR8c813XdxBvo2aERdsEPyqBuBipdogM6S07YfiytpcykJ7a2SmHwf5GcB68yuNx
+	4peZXppvBpMU2kezZaltpLEfkIzDFUQgo/ijMsHFdWOMRVfygvlIvvrdBaSZ0PE+
+	kUjjpevvXXUTugxbB2xg7h+obqD50kQx/AU64qjiX02Iy/GZrSy9paake3CVsfDD
+	KJYyig==
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjr6gsyc2-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 07:42:49 +0000 (GMT)
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cd5fd34fee0so371224a12.3
+        for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 23:42:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797320569; x=1797925369; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NZeknwjrfRqcALZXoxjSJlejfxMMJzCeD2KXyaFfOkU=;
+        b=IvtTenxaS1F6nxtr5+E8Qqs5/S4GWBz7WaYXzvIRew6wIKy07Pmfa/jKOyi5GHdj+j
+         0iIdA6A1uBdd/ToWJRUv2hLdU51mcm/Q7NvTBsrvhEpKBV4xo0uJN9h67b+41Vl511Ru
+         2R2jKNJLMoODaW7whQ5e3AVhmYvVkW+cd2c99KbFLIEJmWWfmk6OATWcRRsZrX8X0rAI
+         4OnOLorOvgzwrDLj2v/u+RUI7NKyEaP6btHpNddAAnuWew0R6HlzB8pdBkCqYbdWwgGs
+         cGYm4mU5Z62Ok19b15lJkNZdeaHgVM1HIb5w1kEsKV1yEEncd2Ilvv9+RkoWND+FjMwg
+         tzZA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797320569; x=1797925369;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NZeknwjrfRqcALZXoxjSJlejfxMMJzCeD2KXyaFfOkU=;
+        b=iTDL9Us/bvNr7BIHN61oApZ1bhKvJWiXTOt1aec5df3G6ncsBpFGrxym4SEUfZy4RY
+         Q6YC3AjpVaHVx8M6GHmPxRdvs9UAijFYNbYxgw/QCRXCbtaNt+wVTmNb97wAWopj45kc
+         w2W/2UfVxLxIEXyPSMqy3VfzYEJAxU3+rQHMP90GCZmUVOygyUcbSzxhW1uMVy3RwUTm
+         3NdSWE88/GtAhZXf7yBWJ5m3fL4+kdJ2Y7y7R49GfNeEZbjXBoib37H8SyCHw2BK6eRe
+         3UV1OyJ/g1lu1//eVUoYyH/pqtKIZNCcBTWMECd3NrkM46DfqEUAFF0kLfH0WVp99BHl
+         rbbg==
+X-Forwarded-Encrypted: i=1; AL+hErEFEUaIfcJawlhlsMkYKAYneYUsqleXifdoc5dfM42CVdePbGb46gSivsdZ8fP/BPKRUHjkYxOiSPqpO/ZT@vger.kernel.org
+X-Gm-Message-State: APuU4Z/4lYn16fLlyUOyyPFvRF59ijLE8ynECGElkjtW7NLGQtOTpNhN
+	AYYB41e1e9CZutNeJh+Jbc+PiSPbznEgSG8DNtVa5Rsm/7O968KmmRcrZ6537hLx8jq3+uACUrj
+	bDHG950hbjr0v0ucYNAfUwnlHqN4CHz1updRqQer8ZufLwoFdcbPJAW7P3m8urjvVCzFp
+X-Gm-Gg: AZFdTZftxsfbuKwMKBTDMvO100RZt+BpH7WlMERsLPtmZqWheDen654Iz4wXONUD/87
+	7edE4cYE3vCNDtn3xqt9Sp/uWFgXT3uxWuVJOqjVR632b+uekJAen3WQe+R7mScTcdp8rlGhzP6
+	/nTMfmkBX7VqnzziRs0J9kIkHTLWKw01TiUbA4ybZRl0RmyxcFPqLalInqW3CHv4GXaP0C4GdXo
+	8186nvSXIC2XP//rhyZlrnPITQdoPaJD01xGN/S6F4Ywss5X1mQijbn/pTXngCCrBwMZwTNvpun
+	QPQqE73eykRSwACUBzdVgoQXStBPvPQp9XKQRygBZ4WGhoWYNjyGCQCV2kljnC6RodHdsDxxg9s
+	vuPwZ3MDiYHsSmXCt6gYbaO/fm7D08+kLN+QALwZHGgzSpOQ/YPY8C9v4tkL8AFAtOMt20uf8Mf
+	ikkOD9MrUK/MQ=
+X-Received: by 2002:a05:6a20:7f95:b0:41d:8af1:cf0 with SMTP id adf61e73a8af0-42341e1b65fmr8555621637.55.1797320568625;
+        Mon, 14 Dec 2026 23:42:48 -0800 (PST)
+X-Received: by 2002:a05:6a20:7f95:b0:41d:8af1:cf0 with SMTP id adf61e73a8af0-42341e1b65fmr8555591637.55.1797320568134;
+        Mon, 14 Dec 2026 23:42:48 -0800 (PST)
+Received: from [10.219.56.59] ([202.46.23.19])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3c845ed7dsm776188a12.21.2026.12.14.23.42.44
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 23:42:47 -0800 (PST)
+Message-ID: <851bf7aa-53d3-4810-9f62-cd7105ff6926@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 13:12:43 +0530
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,300 +116,84 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-b4-labibb-ocp-irq-v1-1-93a9922dada2@proton.me>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQrCMBBFr1Jm7UgTogGvIi4y6cSOSFonWoTSu
- 5vY5Xv8/1YorMIFLt0KyosUmXIFc+ggjiHfGWWoDLa3Z2PNCcnhM5AQ4RRnFH0hpdQTe+ddYKi
- /WTnJ99+83nYuH3pwfLdQW1AojKQhx7GpxR8davTYPGzbD9hAoi+VAAAA
-X-Change-ID: 20261215-b4-labibb-ocp-irq-bff0be7474ae
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Devon Openheim <devopenm@proton.me>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797320198; l=9132;
- i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
- bh=T3A9rAkNG30FUe2MeAjkaUcMT3F6kXpfcZebC9qZiOk=;
- b=+6vJ8xOWpX9kpDJHDaa6JJS8mZpR01+L2YtOPerraziRj6g+KOF0C5y8DZua3dWPtv3bV1jj6
- sUNQwsk0mV9AZ4qsQZHgjZlaYGIcJpJqlq6a8df6FdxC7BJP4OtV89f
-X-Developer-Key: i=devopenm@proton.me; a=ed25519;
- pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
-X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
- auth_id=1792
-X-Original-From: Devon Openheim <devopenm@proton.me>
-Reply-To: devopenm@proton.me
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 01/14] arm64: dts: qcom: sc8280xp: Fix fastrpc compute-cb
+ nodes for cdsp
+To: Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>
+Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        stable@vger.kernel.org
+References: <20261213075441.37369-1-shengchao.guo@oss.qualcomm.com>
+ <20261213075441.37369-2-shengchao.guo@oss.qualcomm.com>
+Content-Language: en-US
+From: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+In-Reply-To: <20261213075441.37369-2-shengchao.guo@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzMCBTYWx0ZWRfX7kibyhlubOLH
+ pzyXINJ23Q8nUEbhV4QgT2SQvO0AJfOzYNYYJe6j9n/2wFt/wo1Z3OTiBaVrj1YYiAgE/fAZafO
+ E0gUS35vmXUB/Wm8LRcmH2maOvhbK5k=
+X-Proofpoint-ORIG-GUID: 9Db9fjdqcizbfKBATW1qEwS-JqS8d0dx
+X-Proofpoint-GUID: 9Db9fjdqcizbfKBATW1qEwS-JqS8d0dx
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzMCBTYWx0ZWRfX0iIspE5mwcZi
+ F8Br7CyG/Gcs0aqlZQ7TjGcSDsi18p6Nsm2qkFmMrLNSpKNiVQwz9XWkieafGI8bYBD4uHAU42c
+ uYGzwKGwb/sx4wzoTI8MCvanS32Jp7H3x1H/1TgKxxDfshAejArGvqTsvucMwfamx0PCuRIRRyD
+ Otqow54xe4ZzzE5WIqfkaDXpx/mNZwiFdJNSi/hgk8q0R+zMRdolaMh9xqR4HPWiGKWascEnR3u
+ rIXjF77mEDr124ken9jTFEP/akywTSc4JbQeFK9Rvw6PKKe/wVQFaMz/uoYMEQUBsCOc/BfojxD
+ +eiF7TRnQQWkv8xJiGqcEGqpQXOu6mFkS+OEn96c9/ojTEkcTCIUC2vCY3YB9ymhp8EE94jjdm/
+ rlshWeACxfyrcdTDH7p0DhjYBVBnX7jSGV81AkbIoIMnafu1F2mpRVCW0QYmAfy3yu84s9phgnJ
+ xV5Bo9OECVMpAfr83iA==
+X-Authority-Analysis: v=2.4 cv=QsbLTlyd c=1 sm=1 tr=0 ts=6b20ef79 cx=c_pps
+ a=rz3CxIlbcmazkYymdCej/Q==:117 a=j4ogTh8yFefVWWEFDRgCtg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=ElUkNBwdA5l1zHgjEKAA:9 a=QEXdDO2ut3YA:10
+ a=bFCP_H2QrGi7Okbo017w:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1015 malwarescore=0 phishscore=0 bulkscore=0
+ priorityscore=1501 spamscore=0 adultscore=0 impostorscore=0
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612150030
 
-From: Devon Openheim <devopenm@proton.me>
+On 13-12-2026 13:24, Shawn Guo wrote:
+> The reg value of a compute-cb node is used by the fastrpc driver as the
+> session SID and must match the context bank (the lower nibble of the
+> IOMMU stream ID) it is associated with. On SC8280XP, CDSP context banks
+> 1 to 8 are application streams, 9 is content protection, 0xa does not
+> exist, and 0xb to 0xf are protected application streams owned by HLOS.
+> 
+> The cdsp fastrpc node instead describes compute-cb@9 with stream ID
+> 0x318b, a duplicate of the next node's, and compute-cb@10 to
+> compute-cb@14 with reg values of 10 to 14 for stream IDs 0x318b to
+> 0x318f, so each session SID is off by one from its context bank.
+> 
+> On a Windows Dev Kit 2023, running fastrpc_test on the CDSP with other
+> sessions held open, to move it up through the context banks, shows the
+> breakage. Invokes fail on compute-cb@9 and compute-cb@10, which share an
+> IOMMU group, and sessions on compute-cb@11 and compute-cb@14 fault on
+> stream IDs 0x31ab and 0x31ae, following their reg values rather than
+> their iommus, and crash the CDSP:
+> 
+>   arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0xfffff000, fsynr=0x30003, cbfrsynra=0x31ab, cb=18
+>   qcom_q6v5_pas 1b300000.remoteproc: fatal error received: EX:kernel:0x1:frpck_0_0:0x199:PC=0xf021de40:LR=0xf021ddbc
+>   remoteproc remoteproc1: crash detected in cdsp: type fatal error
+> 
+> Remove compute-cb@9, as the content protection context bank is not for
+> HLOS use, and fix the reg values of the remaining nodes to match their
+> context banks 0xb to 0xf, renaming the nodes accordingly. With this
+> change, the same test passes on context banks 4 to 8 and 0xb to 0xf
+> without SMMU faults or CDSP crashes.
+> 
+> Fixes: 152d1faf1e2f ("arm64: dts: qcom: add SC8280XP platform")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 
-On PMI8950/PMI8998, the LAB over-current protection (OCP) interrupt is
-configured as a level-low interrupt on VREG_OK (REG_LABIBB_STATUS1 bit 7).
-Because qcom_labibb_set_ocp() leaves the OCP IRQ enabled across regulator
-disable/enable transitions, VREG_OK drops to 0 whenever LAB is disabled
-(for example when the display blanks) and the PMIC continuously asserts
-the level-low OCP interrupt.
-
-qcom_labibb_ocp_isr() sees !ops->is_enabled() and returns IRQ_HANDLED
-without disabling the IRQ; because the IRQ is IRQF_ONESHOT, the SPMI
-PMIC arbiter irqchip immediately re-unmasks INT_EN_SET on return, causing
-an infinite interrupt storm that pins CPU0 out of idle and drains the
-battery while the display is off.
-
-Fix this by gating the Linux OCP IRQ (via IRQF_NO_AUTOEN and serialized
-enable_irq()/disable_irq_nosync()) and the hardware OCP interrupt mask on
-the regulator's enabled state:
-- Request the OCP IRQ with IRQF_NO_AUTOEN and only enable it in
-  qcom_labibb_set_ocp() if the regulator is already enabled.
-- Disable the OCP IRQ and mask/clear the hardware latch before disabling
-  the regulator in qcom_labibb_disable(), and defensively disable it in
-  qcom_labibb_ocp_isr() and qcom_labibb_ocp_recovery_worker() if the
-  regulator is disabled (including after an emergency disable).
-- In qcom_labibb_enable(), wait for VREG_OK to settle (up to enable_time)
-  before re-enabling the hardware OCP interrupt and Linux IRQ.
-
-Verified on MSM8937/PMI8950 (Motorola Moto G5S) with LAB disabled during
-display blanking: lab-over-current interrupts dropped from 60,800 to 0
-over a 5-second window and CPU0 perf-spc idle residency recovered from
-0% to 95.4% (4.77s/5s) with zero unbalanced IRQ warnings.
-
-Fixes: 390af53e0411 ("regulator: qcom-labibb: Implement short-circuit and over-current IRQs")
-Signed-off-by: Devon Openheim <devopenm@proton.me>
----
- drivers/regulator/qcom-labibb-regulator.c | 121 +++++++++++++++++++++++++++---
- 1 file changed, 109 insertions(+), 12 deletions(-)
-
-diff --git a/drivers/regulator/qcom-labibb-regulator.c b/drivers/regulator/qcom-labibb-regulator.c
-index 8641e69b5..0d9870059 100644
---- a/drivers/regulator/qcom-labibb-regulator.c
-+++ b/drivers/regulator/qcom-labibb-regulator.c
-@@ -2,6 +2,7 @@
- // Copyright (c) 2020, The Linux Foundation. All rights reserved.
- 
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/of_irq.h>
- #include <linux/of.h>
- #include <linux/of_device.h>
-@@ -87,6 +88,7 @@ struct labibb_regulator {
- 	struct labibb_current_limits	uA_limits;
- 	struct delayed_work		ocp_recovery_work;
- 	struct delayed_work		sc_recovery_work;
-+	struct mutex			ocp_lock; /* serializes ocp_irq enable/disable */
- 	u16				base;
- 	u8				type;
- 	u8				dischg_sel;
-@@ -96,6 +98,8 @@ struct labibb_regulator {
- 	int				ocp_irq;
- 	int				ocp_irq_count;
- 	int				fatal_count;
-+	bool				ocp_configured;
-+	bool				ocp_irq_enabled;
- };
- 
- struct labibb_regulator_data {
-@@ -126,12 +130,39 @@ static int qcom_labibb_ocp_hw_enable(struct regulator_dev *rdev)
- static int qcom_labibb_ocp_hw_disable(struct regulator_dev *rdev)
- {
- 	struct labibb_regulator *vreg = rdev_get_drvdata(rdev);
-+	int ret;
-+
-+	ret = regmap_update_bits(rdev->regmap,
-+				 vreg->base + REG_LABIBB_INT_EN_CLR,
-+				 LABIBB_INT_VREG_OK, 1);
-+	if (ret)
-+		return ret;
- 
- 	return regmap_update_bits(rdev->regmap,
--				  vreg->base + REG_LABIBB_INT_EN_CLR,
-+				  vreg->base + REG_LABIBB_INT_LATCHED_CLR,
- 				  LABIBB_INT_VREG_OK, 1);
- }
- 
-+static void qcom_labibb_ocp_irq_enable(struct labibb_regulator *vreg)
-+{
-+	mutex_lock(&vreg->ocp_lock);
-+	if (vreg->ocp_configured && !vreg->ocp_irq_enabled) {
-+		vreg->ocp_irq_enabled = true;
-+		enable_irq(vreg->ocp_irq);
-+	}
-+	mutex_unlock(&vreg->ocp_lock);
-+}
-+
-+static void qcom_labibb_ocp_irq_disable(struct labibb_regulator *vreg)
-+{
-+	mutex_lock(&vreg->ocp_lock);
-+	if (vreg->ocp_configured && vreg->ocp_irq_enabled) {
-+		vreg->ocp_irq_enabled = false;
-+		disable_irq_nosync(vreg->ocp_irq);
-+	}
-+	mutex_unlock(&vreg->ocp_lock);
-+}
-+
- /**
-  * qcom_labibb_check_ocp_status - Check the Over-Current Protection status
-  * @vreg: Main driver structure
-@@ -186,6 +217,14 @@ static void qcom_labibb_ocp_recovery_worker(struct work_struct *work)
- 			    ocp_recovery_work.work);
- 	ops = vreg->rdev->desc->ops;
- 
-+	if (!ops->is_enabled(vreg->rdev)) {
-+		qcom_labibb_ocp_irq_disable(vreg);
-+		qcom_labibb_ocp_hw_disable(vreg->rdev);
-+		vreg->ocp_irq_count = 0;
-+		vreg->fatal_count = 0;
-+		return;
-+	}
-+
- 	if (vreg->ocp_irq_count >= LABIBB_MAX_OCP_COUNT) {
- 		/*
- 		 * If we tried to disable the regulator multiple times but
-@@ -205,7 +244,6 @@ static void qcom_labibb_ocp_recovery_worker(struct work_struct *work)
- 			vreg->fatal_count++;
- 			goto reschedule;
- 		}
--		enable_irq(vreg->ocp_irq);
- 		vreg->fatal_count = 0;
- 		return;
- 	}
-@@ -224,7 +262,7 @@ static void qcom_labibb_ocp_recovery_worker(struct work_struct *work)
- 		goto reschedule;
- 	}
- 
--	enable_irq(vreg->ocp_irq);
-+	qcom_labibb_ocp_irq_enable(vreg);
- 	/* Everything went fine: reset the OCP count! */
- 	vreg->ocp_irq_count = 0;
- 	return;
-@@ -259,8 +297,11 @@ static irqreturn_t qcom_labibb_ocp_isr(int irq, void *chip)
- 	int ret;
- 
- 	/* If the regulator is not enabled, this is a fake event */
--	if (!ops->is_enabled(vreg->rdev))
-+	if (!ops->is_enabled(vreg->rdev)) {
-+		qcom_labibb_ocp_irq_disable(vreg);
-+		qcom_labibb_ocp_hw_disable(vreg->rdev);
- 		return IRQ_HANDLED;
-+	}
- 
- 	/* If we tried to recover for too many times it's not getting better */
- 	if (vreg->ocp_irq_count > LABIBB_MAX_OCP_COUNT)
-@@ -283,7 +324,7 @@ static irqreturn_t qcom_labibb_ocp_isr(int irq, void *chip)
- 	 * Disable the interrupt temporarily, or it will fire continuously;
- 	 * we will re-enable it in the recovery worker function.
- 	 */
--	disable_irq_nosync(irq);
-+	qcom_labibb_ocp_irq_disable(vreg);
- 
- 	/* Warn the user for overcurrent */
- 	dev_warn(vreg->dev, "Over-Current interrupt fired!\n");
-@@ -312,7 +353,7 @@ static int qcom_labibb_set_ocp(struct regulator_dev *rdev, int lim,
- {
- 	struct labibb_regulator *vreg = rdev_get_drvdata(rdev);
- 	char *ocp_irq_name;
--	u32 irq_flags = IRQF_ONESHOT;
-+	u32 irq_flags = IRQF_ONESHOT | IRQF_NO_AUTOEN;
- 	int irq_trig_low, ret;
- 
- 	/*
-@@ -365,13 +406,26 @@ static int qcom_labibb_set_ocp(struct regulator_dev *rdev, int lim,
- 	if (ret)
- 		return ret;
- 
--	ret = qcom_labibb_ocp_hw_enable(rdev);
-+	ret = qcom_labibb_ocp_hw_disable(rdev);
- 	if (ret)
- 		return ret;
- 
--	return devm_request_threaded_irq(vreg->dev, vreg->ocp_irq, NULL,
--					 qcom_labibb_ocp_isr, irq_flags,
--					 ocp_irq_name, vreg);
-+	ret = devm_request_threaded_irq(vreg->dev, vreg->ocp_irq, NULL,
-+					qcom_labibb_ocp_isr, irq_flags,
-+					ocp_irq_name, vreg);
-+	if (ret)
-+		return ret;
-+
-+	vreg->ocp_configured = true;
-+	if (regulator_is_enabled_regmap(rdev) > 0) {
-+		ret = qcom_labibb_ocp_hw_enable(rdev);
-+		if (ret)
-+			return ret;
-+
-+		qcom_labibb_ocp_irq_enable(vreg);
-+	}
-+
-+	return 0;
- }
- 
- /**
-@@ -672,9 +726,51 @@ static int qcom_labibb_of_parse_cb(struct device_node *np,
- 	return 0;
- }
- 
-+static int qcom_labibb_enable(struct regulator_dev *rdev)
-+{
-+	struct labibb_regulator *vreg = rdev_get_drvdata(rdev);
-+	unsigned int status;
-+	int ret;
-+
-+	ret = regulator_enable_regmap(rdev);
-+	if (ret)
-+		return ret;
-+
-+	if (vreg->ocp_configured) {
-+		/*
-+		 * Wait for VREG_OK to assert during soft-start before
-+		 * re-enabling the level-low OCP interrupt; if it times out,
-+		 * enabling OCP will still catch a real fault.
-+		 */
-+		regmap_read_poll_timeout(rdev->regmap,
-+					 vreg->base + REG_LABIBB_STATUS1,
-+					 status,
-+					 status & LABIBB_STATUS1_VREG_OK_BIT,
-+					 200, vreg->desc.enable_time);
-+		ret = qcom_labibb_ocp_hw_enable(rdev);
-+		if (ret)
-+			return ret;
-+		qcom_labibb_ocp_irq_enable(vreg);
-+	}
-+
-+	return 0;
-+}
-+
-+static int qcom_labibb_disable(struct regulator_dev *rdev)
-+{
-+	struct labibb_regulator *vreg = rdev_get_drvdata(rdev);
-+
-+	if (vreg->ocp_configured) {
-+		qcom_labibb_ocp_irq_disable(vreg);
-+		qcom_labibb_ocp_hw_disable(rdev);
-+	}
-+
-+	return regulator_disable_regmap(rdev);
-+}
-+
- static const struct regulator_ops qcom_labibb_ops = {
--	.enable			= regulator_enable_regmap,
--	.disable		= regulator_disable_regmap,
-+	.enable			= qcom_labibb_enable,
-+	.disable		= qcom_labibb_disable,
- 	.is_enabled		= regulator_is_enabled_regmap,
- 	.set_voltage_sel	= regulator_set_voltage_sel_regmap,
- 	.get_voltage_sel	= regulator_get_voltage_sel_regmap,
-@@ -836,6 +932,7 @@ static int qcom_labibb_regulator_probe(struct platform_device *pdev)
- 		vreg->dev = dev;
- 		vreg->base = reg_data->base;
- 		vreg->type = reg_data->type;
-+		mutex_init(&vreg->ocp_lock);
- 		INIT_DELAYED_WORK(&vreg->sc_recovery_work,
- 				  qcom_labibb_sc_recovery_worker);
- 
-
----
-base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
-change-id: 20261215-b4-labibb-ocp-irq-bff0be7474ae
-
-Best regards,
---  
-Devon Openheim <devopenm@proton.me>
-
-
+Reviewed-by: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
