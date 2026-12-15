@@ -1,91 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797353352;
-	b=pvKowqd9JzCtg02yjFpsGU4qa3Ownsy+1tmX1HPZNbpzepq2w+Nm/3SZl8UwxYWE+GBI
-	 Q3a6beY0x/n1APHdoDX3yqLbW9LThkIXdATvTqIl5OIWMGSEPVwD/HYaPx5/bzxQKGGtP
-	 EoQ631kkh12dCO+8/R+gd00pO4zYjpijs/evn1HNiztHjsPVxZivGkLskxffp3p9jiYWr
-	 aMJV2QmpbHJ/hWhYZtsOTGgDnsu20lpe3aoRTPhvDPbGD91SpyjgpHU5qOev+gLZMoYF2
-	 YBVp3qCfOAiwUCBKlfW0E93sjorgIj6VlJVnH12wxo7KSQnjiJfKy0Q+9YhBOZpfM1g==
+	t=1797353444;
+	b=Xseasg9lcbohZiW/6Ynqyc63YUfkNuwRHS5NZ8prTuw22BAHxXvw/VgxRp0LGvkCKDWn
+	 Mghs2dDAYRwr+YiKYb9376qLzp0fQh5uYVPjTGM9RYkIqNVmf4LlemPFgC2N0b60L/YKk
+	 VNnVwQ9o08BvoPkxrJrjoyab9ybBEAwIaD86nkMUo87l+3UwkDkNyEknqkq9jpGfvlHZZ
+	 7Uil3Wvv7Mi+CUs5c4Hfrm5JHsyhIcj0c7GNctmQ4oNT2ieg0l7EvqFAWUEh7E+NwSvyq
+	 iSDuPbAmsR1BJm5hAHfOBqPjAr0ZK67djvy2PUAvwh5mLmHjIlpo1vF3jgKp+/P2/nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353352;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=bSv0vw4p9IDKHjv05ul9VsO2OElvKXZfAda6AaX29X0=;
-	b=kB5LsS5v5NhOf6paGh8XwVPbj18SX766aBKH0+hc2F1VxEVhA9fmLRHalESGyDOPolb7
-	 9WyP50lynzKtRpZHiDi+s9fTTOYujvs1iJXhA/OyIReUCukS71EaTThS9f73v8nmQZbEd
-	 YqzDWoPYOj1Te25BUR73rvWAhjunPKt2D6X2NB2P8NcI7Grkbby9g/fyBpJ54Tuh9gaXV
-	 lwisRWzVSdezXPh5b+YWJ+d+OmxGckEiXE5S8h4+CtttXTLmIY8VsxfOQ8sBXo47EKXUt
-	 v7fWO9i6MVdbEDV7THCpzQztadQIpY+FCb8XwfXjXfpQtuyUHE6LoYIdgWwOCtUaL1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353444;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=RJnNw+XUAfh/l0fpTG7vfUJ0r3JShK+hicrSRoQnIyw=;
+	b=KeiLi0DeNu7J+ydeSvmkvUCyeBnmSUG7/QN640ILNOgA2By9hzScHo1pqo0jx1cW+O4Z
+	 LoPQ73PmC5sY2h8E9aoFZYETFkTH0+vs8JGBgmGVlW35TJSuimPrfX5coI9QOBnFOPGVV
+	 xRCssJRKF7FgMFxwIb/cX49MR5Cq/CBrnSvih3pNbov2IdbnYW1hiC7Rqc1dthoMNI4FN
+	 FqhKzPWuDs1V7DxEbtAl5ncvgudHFBQrXbmKEJf3qdnDUU0dAFtqnMU84sQbaEXCb5esC
+	 5movUmkN/HzZRd1KaR9IB4Ey3wYzZfAGD3LpRXIWYfTPpwOIuGGdxHEt97xxv4vMD3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=byZ56WYU;
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=kroah.com;
+	spf=pass smtp.mailfrom=kroah.com;
+	dkim=pass header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=duHIXSvv;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zZPtpHKW;
+	arc=none smtp.remote-ip=202.12.124.145
+Received: from fout-b2-smtp.messagingengine.com (fout-b2-smtp.messagingengine.com [202.12.124.145])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BE39606A31D
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 16:49:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BE39606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9976D606A322
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 16:50:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9976D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kroah.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kroah.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=byZ56WYU
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c566eb60272so1945066b.1
-        for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 08:49:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797353350; x=1797958150; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=bSv0vw4p9IDKHjv05ul9VsO2OElvKXZfAda6AaX29X0=;
-        b=byZ56WYUixabfKbM7Z8YmgJho9ND1yAXh3fBkjf0LcoTC3sGPpKdUOAVNIt10w95ep
-         ou5yKOagEM3AUW3u+7rqOcevSr1zwIBirqk1aeGb6OZxlb7jQgquPLyvjTscdboSE9zG
-         q4j8TVKTcKLeaeYBA2UAFSXrLkPRIP0HXy9R0=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797353350; x=1797958150;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bSv0vw4p9IDKHjv05ul9VsO2OElvKXZfAda6AaX29X0=;
-        b=GfCKI1WtAM1FafdO2YgFRlUFZxUkZ4tDHs7nb4gndeTnzHArXylCBrj3grbtmXcany
-         avyUbtx2JODj+1eqYck7QnQuQGszoNITkFvuhPGM0ETg7CLLEwDXuANDmHcS3VwGp5ON
-         1hsuHP0Q2IC9ClUIqUeKaWW9P/wEeLfbDFnZdiE9cmPpRRoNAAnwpBLG5G6BQjK708gZ
-         UaoB7X5UBDufyJklp4VWKBEH1tYMNlnYDXyad4eoJfH0GjDB984fCf08K/hmCyVZnMw+
-         yy4hky2y4NkS9UyvY07E13pm2rsyMsfnh4kRrEbP6qbK6Jgg6FKfxNrRcm9UeU0P0fCT
-         KGkA==
-X-Forwarded-Encrypted: i=1; AL+hErGVcJsZvNwIBVLf2y5vY8sOv9YgtBf/BKG2qUnGQ1fXbg6xgKs6giGv/pZZ63rm7kMsem0SBegzRkB/Sf4q@vger.kernel.org
-X-Gm-Message-State: AB4q+uESZebjaCeDfAaX7GuVyeJyJQzdozG3gsvy4gQTPzyMkqpZ3Ijq
-	JA2t0FOgPCX+8XqT3PPknSOMCMa7mJLncI9vC8wB/0E98xAAwuNXb+7l8m/Hs/88e5oOrO/KN6K
-	hHPj8bkp6
-X-Gm-Gg: AZFdTZcnyMP1uDXR5S8lhHoeoH5p/biHJv5lBCKPb1ypajqpdLjLkA0phxgF/JkNuK0
-	tdKV76xLYFRVZBSMJOS3cEFuDUQXBXtHhLcvwk1zpMf2t3H+LOuL7KoDeMd9F9WtMHbWzKdUIbC
-	XZ1/4zrwdCxgtZINPlOGwQFs894uDZWZ1vj1vmqwykGXwxV1AqiaX/uyK33G+YAXSsTKlZ6m4hs
-	BIlXISQIBtS0bWU1aRHxUcHlRDALl48hsUPqeielDrHrqVgubnWRx9Blq7E63vjqcAgv527xUc3
-	L2oo8zsuBvqCkPCzOa0fZ4I1bfVV+80iMWV4JZ4qPXWaKHYd9xYZdg6KQpSaRo7Ca0jUQl3uPAy
-	lnHqZmi8/IREUDXupioxuDRPKeGpMXHCwiv/zH3oU92XnpH0gVMm62wwiSHnnyaEPchQkiz1P4V
-	rBpQW39tGGeq2Ch4qRIVICBlTY4sfx04p/3XtmpRKzpaEYo0U06n81yExOQPabjCTjmMqtXh+Ia
-	Ap5CMz5si1WpBDVcW75BauGdRHLk1eMq/v+/I3tMZeJToWY8PC6GljEA4GnJwhTltA2YsLbZYlV
-	caSCD+LoBYDVZQ5Q1gifxUJYzfLZoIqmPu79R45D8GqjbQky16QvJzeC2C0y/iyL/wrJkCS459n
-	khFNToy85R2TMZ0RomBuf1PVD9RqRfgg0Y24=
-X-Received: by 2002:a17:907:9620:b0:c51:24a7:deb7 with SMTP id a640c23a62f3a-c566e425381mr14827266b.3.1797353349949;
-        Tue, 15 Dec 2026 08:49:09 -0800 (PST)
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com. [209.85.128.51])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56577f8989sm79312766b.14.2026.12.15.08.49.08
-        for <linux-arm-msm@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 08:49:08 -0800 (PST)
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so8623805e9.1
-        for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 08:49:08 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErELhxmbrKUFCZY54tapEvP2iX5rs30mTYyS3Tqln29qCxSCjkfYDMHRp98ce83nT1Af6uOGwEoY3LBGWBOz@vger.kernel.org
-X-Received: by 2002:a05:600c:3f0b:b0:4bd:8aea:160d with SMTP id
- 5b1f17b1804b1-4bd8aea1633mr56184345e9.4.1797353346910; Tue, 15 Dec 2026
- 08:49:06 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=duHIXSvv;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zZPtpHKW
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfout.stl.internal (Postfix) with ESMTP id 1B9E41D00071
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 11:50:43 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 11:50:43 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kroah.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1797353441; x=1797439841; bh=RJnNw+XUAf
+	h/l0fpTG7vfUJ0r3JShK+hicrSRoQnIyw=; b=duHIXSvv1RI9Ccm3rSIUUB8NmI
+	jKM6fhNiY+lmlbx7vKKVUsOPkrifIN0+ScN0HH0XZJmFYHgvmEuxS2D6i0xsWUIp
+	xeNFWsODq26yoVnSshkG+ti1gOHFkJERGk4isYvuRNxeb28rHMdVAPEnZxs1mTSp
+	Um4HSKpukIqyJ1E/W47dEPizm066VJ/vVn+qi1qk9D0xlRwl8r5zkPxnMvKCMWkZ
+	x4tkOv+H2uN3Z1A2a2OnNZog2S5lBPxCYEgNmttEHsumZKoGKI4EUhj3Vpr6zCJc
+	H7MnkxjiEgeU6JIzzn2NurfwDMBSPlusuYKtxzbZFUSKnWyrgArLjmYhN02A==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797353441; x=1797439841; bh=RJnNw+XUAfh/l0fpTG7vfUJ0r3JShK+hicr
+	SRoQnIyw=; b=zZPtpHKWg6O3cp98evEeKruSVOWp1x1JKTtcTnz9DdrMo58JhzN
+	KzfFC2grxQnEdK3ON4nJFHMCZKwwFW2d9iet5ppfiNwYr6cGDbI4iWwavZBfeWRq
+	HwV/XNHpfSUAwpHLPt3/jcErfTjOHvmGeIRNVFkDdMQQMbFd5ZfhGdu6xTHsBjDQ
+	ZMWoscX2JlXI9Ol0N9FJ9fIKjFk2YRuad4RDKjGttcBvl3iFdj60jU6MBu3g1yyC
+	7BEZzDNY5G2S2FPYip3q2OoPERZ/aA/s25Cz+mhapMpsTaY2mX188+dNb6WHzdHY
+	lL3epyRUBNLZ7px1UsYBbJCTxOSIa2LLNjQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=kroah.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797353441; d=kroah.com;
+	mf=PGdyZWdAa3JvYWguY29tPg==;
+	rt=PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:P72t6liD62LGatssGo2Zc1u2xGSrmecLH4DylxC23xeXQ+Q
+	5hpeWwI64zzwJLzQVGsdIPcmNbt+k7sMo9nr2ikjzzQcTeTAjymAplIhuKN+GOrG
+	R/AR1rJFUzJMuwTq0nvvihoacCYjZeITeN1fsr3CJC03x5XR0/Xmi7vC7zKQ7GcH
+	J+q1fojkdsqc1DdWdxndOvKlhf3+IEasQtpBTA5Fs7SvGQmVGu3pwFE8hU4mPejK
+	J9SE32Keyt7zanMahFyWHmlbENWXKtBuRWVEQznnFRuK9h2ucywDWDBXFWqkpRAR
+	Nf77Y1hGkD4MrVW9ZtPfO1wjOVxF/HvaFCSyGqw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:McHiR6Wu8ipwR0PSXSft84kAIbACE9vMUvs+hlD/Uv8=:dq/0tJSV8VNa4SYy4pHKQa87o/4dISzqoMaPIgptmw0=;
+X-ME-Sender: <xms:4W8ha-ATSZeHaBmr9E-PGBKL6NMKy85EiJyhxaaJDKn0MdW5iTvl7A>
+    <xme:4W8ha7GWLNcGO9sxbEEahSIasj9LwdhF0k6U6OGsswOevW83ez3rSbCb0wIZuSewH
+    CV9zi0mRMwxWNvwMfsLOvtFNgTd7PIME9rt2FIOnJFG0jxgX7k>
+X-ME-Received: <xmr:4W8ha1MEqZ3DWNrH9pVy0Ydh4_vQxeKPAwF2SGcS8thFjS_mK0dKzOvIOO4aUNrJv7H_mdHEZ2edLgotJ2Vue0yr>
+X-ME-Proxy-Cause: dmFkZTEHWJRdEVyGULaUU9f9icru5YNzjjLatzyhai3OlE7cdsv5YCf2jFxcQ83aKFJGTT
+    XXNxujwV+bUVFSdA3YX8i27rfUKlbUXky5lX1lZrD/NowRnhT4vxXFe9/gGwjpz4cqiaeQ
+    hAB79FOhShRnbkWi6aLuMqid82g4D+RJexCzgrMmVobdAG9UgetdLabUKR1TVzkupZyozR
+    ejEYTo+MtKd72kRR99zVM7CVQc5FqibhqvBq+WUqDJdRQWcCj0Vn+PBGp1pokv0YCFEhbT
+    +87FfXlF2a/lmgZXfMC5L6CmULeF6WFXVRS9qrTBKNlVzgqG1/T51A/DFsWhvtkEI+0bsA
+    T5VrhcCufQQ7BCV7CKrWifjIe8BJrWtwvxppZcxLr/aVJ8RXkNxEKa05kWnluvBieOVreI
+    cyTLWQ00kdtj05cWimxzQSg9Tr0LdEAuT/m6EED9ihYoAPMCxHdDE3xciVLY8WyQxYlFLe
+    D4S3dDN6tkJvvbk5ronLB2qYCgc/FnR8LtqMzSqIaPnmvUiC7/MhiqAx4kv/8GhdI10bO9
+    5+vrrJzP2zD6fIls/Bdc6tnTRao8iV1h6w7+ja2vpzIctBC94b7Vu6Tl/a9ny/c3Pag+IR
+    aKorYAFU8k3+lkvt99jdg3z1WjalL9NIKSagvccPhdfB58FQTc6Q7JxgiYlQ
+X-ME-Proxy: <xmx:4W8ha84e6v7G5UfKTD9Ow-7mh3kpJiFfqhJETTyjLh9zc9a59du3Jw>
+    <xmx:4W8ha4hhxGwPdTlmdKEXaz1D28H96h2TDhKDAbtGKggA0DP_Qdggbw>
+    <xmx:4W8haxdtP6qbO_kzPRl3eo6ntP2MabCWKYgfP9FACS4jybZXF3CoNw>
+    <xmx:4W8hawwZP8XQZ3XGaJQa-i__1yxmNO9rA48XP-TSvXUKrS96Qzu_Bw>
+    <xmx:4W8ha2OxKbehBXf0MGQyCTjZZpkNYweAIt1E4SlJYrr_rA0zMH2_gn34>
+Feedback-ID: i787e41f1:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 15 Dec 2026 11:50:41 -0500 (EST)
+Date: Tue, 15 Dec 2026 17:50:27 +0100
+From: Greg KH <greg@kroah.com>
+To: Mahendra Reddy Cheemalamarri <mahendrareddy0435@gmail.com>
+Cc: Thinh.Nguyen@synopsys.com, linux-usb@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH] usb: dwc3: Move USB2 speed lookup to host layer
+Message-ID: <2026121534-aerosol-diffusive-a382@gregkh>
+References: <20261215163011.271141-1-mahendrareddy0435@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -95,61 +121,19 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214-hamoa_come_edp-v1-0-a1e60279ce19@oss.qualcomm.com>
- <20261214-hamoa_come_edp-v1-1-a1e60279ce19@oss.qualcomm.com>
- <sashiko-outbox-267975@kernel.org> <CAD=FV=U3rhRMcOVwxNvCD+_3yUnjpvsyctx1idLTRgPitjDwBA@mail.gmail.com>
- <ayCmkRXcF4jux2Xw@YUANJIEY2.ap.qualcomm.com>
-In-Reply-To: <ayCmkRXcF4jux2Xw@YUANJIEY2.ap.qualcomm.com>
-From: Doug Anderson <dianders@chromium.org>
-Date: Tue, 15 Dec 2026 08:48:55 -0800
-X-Gmail-Original-Message-ID: <CAD=FV=VsGiGivASmrRVgy+8cPEZ3wHMEY1DG6rafjZQ7SVD6=w@mail.gmail.com>
-X-Gm-Features: Aa3M54rePuDUFnveRRTQXiQ7wybvqvfrHqFB6dsyuU89CzT06m7tLDCBOZUtDq4
-Message-ID: <CAD=FV=VsGiGivASmrRVgy+8cPEZ3wHMEY1DG6rafjZQ7SVD6=w@mail.gmail.com>
-Subject: Re: [PATCH 1/2] drm/panel-edp: Add Chrontel CH7513
-To: yuanjiey <yuanjie.yang@oss.qualcomm.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
-	robh@kernel.org, conor+dt@kernel.org, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Jessica Zhang <jesszhan0024@gmail.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	linux-arm-msm <linux-arm-msm@vger.kernel.org>, LKML <linux-kernel@vger.kernel.org>, 
-	tingwei.zhang@oss.qualcomm.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215163011.271141-1-mahendrareddy0435@gmail.com>
 
-Hi,
+On Tue, Dec 15, 2026 at 10:00:11PM +0530, Mahendra Reddy Cheemalamarri wrote:
+> Move the USB2 speed lookup out of the Qualcomm glue drivers and into the DWC3 host layer, avoiding direct access to xHCI HCD internals.
 
-On Mon, Dec 14, 2026 at 6:31=E2=80=AFPM yuanjiey <yuanjie.yang@oss.qualcomm=
-.com> wrote:
->
-> Sashiko is right, and I'll drop this patch in v2.
->
-> I went back and checked the board schematics:
->
-> On this SoM, panel VDD and backlight enable are driven by SoC GPIOs,
-> not by the CH7513, so the panel-edp delays directly sequence the
-> LVDS panel.
->
-> The "CHR 0x408c" ID is not really tied to the chip. It is the EDID
-> from Chrontel's default Boot ROM image ("CH7513A000"), so it says
-> nothing about which panel is behind the bridge.
->
-> So v2 will just be the DT patch, using the default conservative
-> timings.
+But why?  What needs this?
 
-FWIW, this might be OK for a short term solution, but it means you'll
-always be booting with a WARN_ON and with very conservative timings.
-It sounded as if Sashiko was suggesting that you actually model the
-bridge chip as a driver. I haven't looked at doing this, but maybe
-it's right?
+And didn't checkpatch complain about this line?
 
-BTW: I sorta have to believe that the bridge chip has some type of
-storage on it that holds the EDID. If it didn't have this, how could
-the display resolution / display size / refresh rate / etc be correct?
-If the EDID can be programmed, it seems like you could actually put a
-proper panel ID here? Of course, then it would come down to how those
-panel IDs are allocated...
+How was this found and tested?
 
--Doug
+thanks,
+
+greg k-h
