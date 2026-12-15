@@ -1,112 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341668;
-	b=gAs+SEKScBgcdGEEAYAVT3t43WjgXDUQnO0QhTLnKlJh5TUneuOhDyHxTM2KtL1ZD8U/
-	 yheY0pd7+fAEM4jp964M02eBNbvCuRQZGrE3mgrs6i7E2C3sbKbCQZ/hJC5Cm3xxy7r//
-	 3muN3lvYc80m99ngsUkb6CxHUAXMBtqLp3gZ8FY4r9h/mDdfMIa0W7UHPf3gtnDpElkOR
-	 ZjJUCOcOrABnGQrI5RjCiT4K5dcnvMiGYjJnbHg22JTylhD3HaSEXowyqu1K2BdGg254z
-	 RigRs2OmPBqP2CR6Yja2GVX+LFIy/bdJrUXiDADJ56Pc6merOHxdUNdNLDctRiRKl7g==
+	t=1797341672;
+	b=shfvNzHVfSMYplB/J2MxM+QcnI/Kc1iFu5lHUR8O//fpYzft1KkSN1k6dB3uRv2yZNrv
+	 5mk7v8TXYDpcxXV4gAR/+mDtzYR9zxBP1c6GtDXBD0KCB5AMCJ/kyZCVRGi2P8TEoeLTI
+	 N/ySQaeN3sZSsX6j3gzde0wkC1SWqV+jgIQ0+QLgMyF88F9SmsfrEvutSPqIjKU47D1e6
+	 ctMPRKQY4l3hYtIXue0ZQRUjBOph2EzsiFqHdhKjnsiPQIAwRGE1awtpHsjRIwwfSbQJV
+	 EIl8pIhl7iOPEQI0W8oGmW1eZaikgJ3IacdLwv/Hm7O+lGAEbkNBVjzP9MYKKm++5rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341668;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341672;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=TTI/W+SUWWYXS6FxfItRiCRhj1W8fJjnVjNH5fHQ2NA=;
-	b=SSn4Q+tsmyOc676nk3hvslR+PKJ6S6t2zYxpsXleK2GBYXrYzKFiNj1pnRRTa9J90C1L
-	 x8S4zx4ebdjVKJDRX6cihItlIgfC5U51WCWQXMAexcXmK+AZirXAtNd3jOGO3yW+h+bUO
-	 PmIIGVjTmE2km+MSrGylIglZ29ryRz4uI+xW/aIjesVQDZWsL8RhnbnsUWk42HVlkMYrX
-	 eVFoAw/+j3gYkYYyAk9u0LwYty7jIUbj4BFAy3V2mNeZctvjnaamNBtTBZfH95ZUkW87M
-	 YiCGbzcrD95rtFIGMnI7O0yeiwrvj4CG1jBzFRCMbO53RMCeK8nvdv0372SQquMk8Vw==
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=T6lSdyq76hgh6SK2jKsn6ZfmrmlnYkuQRNvRv0xfxSg=;
+	b=4+PbySpNY6UgFGa/GfwBHaoJ1dYUEGXkoG5cZTcv83yqpg1SSv2k9HJAp+cE7bNn1c0g
+	 f3W6W06UyQ0LkHS/p5DSD0q2lcX5Fkhm8vbucDUije4VK4HUKamxoATA37QFTow/VNMIi
+	 CTA1cYTi2btMLCATVx5RUufe2CxjHPIUR7s3xASSOKIKDkHNMc6jQ/pFMU+9ITXjwOBol
+	 /pVbiX4XQ3e/heLaqG9NfY9mh8Uzd8kefRmDSDtxCNqxtc52jB0ZDXL9rqTuswQLXbcZ/
+	 Ut0RWd2nuDB9EJ6kccOSx6V4d7xwrNWHS/prcwPshnD/oFOp7oOmfzX7GysAeV67R2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NmBbKZwl;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QvihhHxZ;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="ZVSv/+w7";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GkUOH01i;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 361DD606A31F
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 13:34:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 361DD606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C489A606A324
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 13:34:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C489A606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NmBbKZwl;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QvihhHxZ
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD2co22052228
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 13:34:27 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZVSv/+w7;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GkUOH01i
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD1Yad1263470
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 13:34:31 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	TTI/W+SUWWYXS6FxfItRiCRhj1W8fJjnVjNH5fHQ2NA=; b=NmBbKZwl5fa8oLt+
-	bsp7oHbXWi/rhMC1D/iBG/788aaGhpgIWg4yalJgxwHrJ1C+LzgsuuAHjIKLt9hg
-	YiKDbW4la4xe2on/UGL2UHZO9Jb+zDXNFv0SRGg9n7GzAwItjjiFzUbq1JRjKdWV
-	CUhFCe9W9XjcklkE970pOXpY5nrGDJ4zr3YzdW2W5IDdSxL9BKv6YE36Hj1OPnyC
-	T4p8JLFRYT5oAoPnqvj2fCrvDQqs3gz8XjTu9AUV8qfObU5RHdASwjlL0zIG7XVl
-	SVINbZYl/pGBVRXHnoNnV8PXAgJrB+x7jdmcng4r7x4dRHhpuAqIZcDOAfnMStbW
-	OXaDkw==
-Received: from mail-vk1-f199.google.com (mail-vk1-f199.google.com [209.85.221.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjtuhu00k-1
+	T6lSdyq76hgh6SK2jKsn6ZfmrmlnYkuQRNvRv0xfxSg=; b=ZVSv/+w7amWNDz/Z
+	UngRKWI3DjPpOXrQZ5La+AS74gJNzAEHMe4Vn3v0leZACctW0X40Uiluoc5IEOuz
+	Y95I2E58ozcJkc/kbdP8fyE0lFKdhFrPG5/4d/wjdiccHRTTouVKzUJoJImRHr5E
+	UzKgIIQJMFOXo4Sh2kq4TZMoT/7J6S3XMexxt4LC6XECel46RYC1zpXDvdwJNn2u
+	dYJgFGVgRuhd55AZgWMBHonlA8LQpL3p52ypQ/ptSql3gTMMyL8ff1taUBgp5vwf
+	DWtsvuMummxhGYdFxRoNzeGfBeyL8kVKWOka3Dzwj/W4oWG7G1UHLbVw74yZtGFO
+	s9JMhQ==
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjtuf31r8-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 13:34:26 +0000 (GMT)
-Received: by mail-vk1-f199.google.com with SMTP id 71dfb90a1353d-5f1210f6638so39426e0c.0
-        for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 05:34:26 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 13:34:31 +0000 (GMT)
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e386028a0bso897123b3a.2
+        for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 05:34:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797341666; x=1797946466; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TTI/W+SUWWYXS6FxfItRiCRhj1W8fJjnVjNH5fHQ2NA=;
-        b=QvihhHxZGEPcCxtieq2tDzXfkAf6pXAc9TYcYtNvYo/Xsx3NXq5/wrZfg0c4x51WcI
-         u9lWDby8CfS3n9Cm4xaGSfJwsGV86jkAdgB/W8N/O9/5sEyMBQu0a94a5t2LTUBJFxJf
-         goI3NViSSrvwwjx180UzTKFjHMRcU6QE6kFw8MpFLVIzPu5NWchfH49wFucrc9DVioJd
-         RGTLwelvLTB7PWF6BopG4lS6n+cpKfAkgW8r7MLLRAQyGYNUpFm3kbWzsnG/qylfHoEq
-         NaCIshyxYnNhS9kBBx2yUGBdJVd+vG/o4eob1WDFJZN8xTiMfy6mD3z3qmHJ3a2PCYRN
-         m/yg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797341666; x=1797946466;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=oss.qualcomm.com; s=google; t=1797341670; x=1797946470; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TTI/W+SUWWYXS6FxfItRiCRhj1W8fJjnVjNH5fHQ2NA=;
-        b=d17SzanVzHcOUc5tc6knHlVKysAPhR/WvT9HvHq9h1RyFbRxEJC+pu/TYpOsdAlk+a
-         SKal9TZ0xZlCkqCf88uo1HwurquW+uVdNZF7nglKtKXvr61hpeQLvsY6c0t5ZKbp/+KN
-         X+jelJtRmdiEoVw0mdkgqY3MCXlhClRMNYiCIusHbVjvmoFBZFkwoVuoeuTgGKY9kFSp
-         XpstKFLUeWTmADrHSTQbH16fVnhvG2jVoS9FEDBmQXIqX4guvPNS8tTwyZ/H2AnWNEpk
-         xQKG/oZWRYtRBpsmPBbKWkMEJCkugGLelRUvhEh71/DPUTWQjL6/zD+S8VrUrwA/av5s
-         g2+w==
-X-Forwarded-Encrypted: i=1; AL+hErE0b3WV8eQBXQTMsMliFdwIQ8THunJXp9h+QXTkCTsgsz5SMcJPoa2F3D+QFPdVupwpouE+5wpGRL8JUKv8@vger.kernel.org
-X-Gm-Message-State: AB4q+uFFctLCBtUIPoEFDi6SgbOyJ2a4yGwxjVqZHqZpg2emzMBjbNHD
-	Rl2ARapxOWLsI6oG30Oo86SPphFI8lMg+++6yLx9ERABgw8p3HFxobRDbOacaKtzUW+ZNNapj2I
-	rwejmy1itBXUwJE/xl9AJG2t3LkApOAmMv7Jiku0ffHibZU1JunCv4fUBftUjBhe7QfWyiZtMgx
-	cL
-X-Gm-Gg: AZFdTZcircngDDn5eBU/JhOe6082eylnSaQQtiml3qGsH/OkNhtSG3WXu3j7lmhCV19
-	GXIebI4FtssXsvCgAzIBcOUSftgPK+qTfuT9h9cpTc4iZFway2ho70OZXgaoJUuMwdz0xWbMXTe
-	3NFYzJs1OZzNIQbPf1GZF9FIIub21co+Jn7rCsZc2viYejzI3ZN0fRH2kWDSCiEcAeL560lu02g
-	HZHMQ5yDpiKRvYIALg5PbqzZ440rcrqGWwAcKkImoJ73vCIc4zacXgKcTzgNkDP+70Oyz6xBTla
-	kLYal6yw+dJeJcLiRNIVaQazfP2NzeK/49A15MFvv/apqY9OnUXhqnazc927ieiOgQFj0eHbWsc
-	Z4FbMX1TrsMVj4r0ry5AX7wVOA4FnEG8xVE0J6C1nAi9SLMWWCwaMT1xIRTEso2mSnxCSRgE=
-X-Received: by 2002:a05:6102:6219:20b0:7db:f8e:69ee with SMTP id ada2fe7eead31-7db7c0ce964mr6428309137.0.1797341666071;
-        Tue, 15 Dec 2026 05:34:26 -0800 (PST)
-X-Received: by 2002:a05:6102:6219:20b0:7db:f8e:69ee with SMTP id ada2fe7eead31-7db7c0ce964mr6428293137.0.1797341665495;
-        Tue, 15 Dec 2026 05:34:25 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b8d757b84csm4119521fa.1.2026.12.15.05.34.23
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 05:34:24 -0800 (PST)
-Message-ID: <b8903f79-4867-4145-82b1-b916dd3b279b@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 14:34:22 +0100
+        bh=T6lSdyq76hgh6SK2jKsn6ZfmrmlnYkuQRNvRv0xfxSg=;
+        b=GkUOH01itgaLzOMqcJB0hkUYYqgCSDnELRGTOtAtWvNKxSpfVc1RLTSnXtdcoOSpRF
+         Db4Mf1OsqFMu2/OoQomKbEA15mUsYBL83xkRFX7bQzpXHqzlvkSFirS6bVeX4qIiT5Bx
+         VZL7viEl8F2Yaa8k1R+vhz+Gxsv5OaQd8QttrNdH5PKDk+pwB5oRR/HwIk99W0jaRMNR
+         vU5IZ0JPgNYinEvj7UAo0uNxbzdvqYZo2rZ5g7r2BudOEvSD4Q/FeUtFNDMf+h13Vn3m
+         06LapoZCT81XcE9SbO0cW1luyeXczv/3Q5UGXD1bmaKnj6HWNFtvIyHpWRHQ82S3nBJc
+         P0HQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797341670; x=1797946470;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=T6lSdyq76hgh6SK2jKsn6ZfmrmlnYkuQRNvRv0xfxSg=;
+        b=mjKQtqCUuAsL9YNaFNuOefgPQP7hNKDN4R7oPV4oVr5NGpuLFBdMHi2SZ4GTgiX4Xu
+         k9Y5DOPzXcfFf7dkwpXB8yBxsMUIItAbRNTzJ7IElw5+rUTfIkLsK1W/B8G/bKjcY122
+         SDqTvxOTlthgWyEe82S8K70qGdeZsbwAi5iTw549fETGRuIHeG+KregE+SVQR9A2GbfC
+         7PCx/jnNSOKDK21VRBN7ODeZ2JNzuKbxooZW/K/TBTBiTwcumerwKuyOSbcp7HPSMsWB
+         q5TTaFP+m+RnoUgutfhmqpwG+0qxpAU4lVqDnX9eSKH1hEeReM4L7q8UU0w9cCXuiQlA
+         MfBw==
+X-Gm-Message-State: AB4q+uGS76vVxClMgFsifkKPDa/acOtQFaptRkL/9sBDrvmDzO/Oy2F7
+	jo4hQ7bx4gT0ZRqaasMTW7U9Si7npPKDo0Q1+giKk6ezO3JzGwWApnttl0cHSfYgBgkDfxkCx7l
+	bLvHJKnZ10Mpw6DLFH+ZsUomKKrb0lSOBTPP54yBuae6rMOMYaRW0hvnbQfUR2ithSdEg
+X-Gm-Gg: AZFdTZcUV9nk50RKPjhe7wQMde6BtLeDUIT3NYdjhySHJ4HKxMG4cczia0GthipbXrC
+	UVb+weQDrinnUozXHNM/6mphbMil79ZQ60lVFRr64Ygh+yUEIPiQXbTPnIh98fmRpSeKxzv/3oB
+	og4REF+kqoXtcU1KlrEAqVNSQco5CnnCM1kr0nBCCDo0BROW0HQkfehcCgqLXvRlSeSwl4ueM7f
+	YJyU7QT/CBY/5QrTtaWhzMgkJWcDjHlciI7/rtFrNSCD5OLkLfFun2n/h2iwYpVit0V/ISY6jJ0
+	iEgUoJo5Pt5tPMlhdciP7jX2PL02TTP7B7NAMLaPU0bzhIzBdDe6ydG30gE24VY6DV7yx0QuETw
+	EIy3e2CSEVsYFt03Jdm3tuhEDq2XSUbumWeb2FjbMrlVroyERu1BYmdZEvSkFxw2R8joe6scyMA
+	==
+X-Received: by 2002:a05:6a00:4091:b0:8e9:7071:9cc5 with SMTP id d2e1a72fcca58-8e9e90470demr7401641b3a.18.1797341670268;
+        Tue, 15 Dec 2026 05:34:30 -0800 (PST)
+X-Received: by 2002:a05:6a00:4091:b0:8e9:7071:9cc5 with SMTP id d2e1a72fcca58-8e9e90470demr7401606b3a.18.1797341669699;
+        Tue, 15 Dec 2026 05:34:29 -0800 (PST)
+Received: from hu-akhilpo-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79703697sm2297559b3a.13.2026.12.15.05.34.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 05:34:29 -0800 (PST)
+From: Akhil P Oommen <akhilpo@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 19:00:38 +0530
+Subject: [PATCH v2 13/17] arm64: dts: qcom: hawi: Add GPU cooling
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -116,90 +114,417 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: dts: qcom: nord: add CDSP FastRPC extended context
- bank
-To: Anandu Krishnan E <anandu.e@oss.qualcomm.com>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Rob Herring <robh@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261215-hawi-gpu-v2-13-25da554ab8bb@oss.qualcomm.com>
+References: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com>
+In-Reply-To: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
         Konrad Dybcio <konradybcio@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>, Bharath Kumar <quic_bkumar@quicinc.com>,
-        Chenna Kesava <quic_chennak@quicinc.com>,
-        Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>,
-        devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org
-References: <20261215-nord-extended-mapping-v1-1-48ce24037036@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261215-nord-extended-mapping-v1-1-48ce24037036@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1MyBTYWx0ZWRfX7VAiNdtyL2a8
- kUaPI+fgnH8RTqeeNnqqkWFzjPp4s2fMfNhvlESQEzsQs3rVW70L2faWfP+C43B5ZbvjX4QA/N/
- ob0GrJeGvJxDlsxC9eook4kaQfIAGbhq8r+NCg/IZntCoDVuguL9DEeT4cx3csH2hHdAFFOrUaS
- VZTL29X/p/ls2ApPhZ8ezF761AvRT0jrI23bj2m3Tn6KaGMSQphWJTt7lQexuS+rZznSq59QySV
- 4bERaolxHpScGoA6KnSwe7umEu0dPv9lwq830UuO10Ar+9YzFew7r5ZRmyLaG4nt2Ef5B1R45Sm
- zUpXVCviLKko1DCNH/gGigJww4Ae9eCI5UqqVQ/PR0ciRphn+4pkS0T7htIrA5GuGs8PaKI1U50
- BavuYWB3agM8c4taP3PV9jzmDNH3ElClEahBCNnKHgVg8K+X0IkDaea+puJ16URtNdY190r0n4r
- CNUo38d9v2fCf6M6ihw==
-X-Authority-Analysis: v=2.4 cv=KZ5HIgYD c=1 sm=1 tr=0 ts=6b2141e3 cx=c_pps
- a=+D9SDfe9YZWTjADjLiQY5g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+        Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+        Dmitry Baryshkov <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Jordan Crouse <jordan@cosmicpenguin.net>,
+        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+        Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Taniya Das <taniya.das@oss.qualcomm.com>,
+        Dongfang Zhao <dongfang.zhao@oss.qualcomm.com>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
+        Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>,
+        Haritha S K <haritha.k@oss.qualcomm.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797341542; l=7405;
+ i=akhilpo@oss.qualcomm.com; s=20240726; h=from:subject:message-id;
+ bh=JpB2WnARktJ3siWLiTv3F+F0SMalVzvKWUG7WP5wK3M=;
+ b=n0ZA/TbGrVjzY80spTlb/rgjWjxE2OaeLbR/xHX4ZoBpU1hY8jfIPP5lBL1hq6WfMaUHCeQ7k
+ RQWIZy1HnTqAB3ygdIEdilhd+lggB2iweiVbMf4E3pHnGr17yQ66bQh
+X-Developer-Key: i=akhilpo@oss.qualcomm.com; a=ed25519;
+ pk=lmVtttSHmAUYFnJsQHX80IIRmYmXA4+CzpGcWOOsfKA=
+X-Authority-Analysis: v=2.4 cv=cuoOAF4i c=1 sm=1 tr=0 ts=6b2141e7 cx=c_pps
+ a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=bNHVkYV7ghwE4GTwlhMA:9 a=QEXdDO2ut3YA:10
- a=vmgOmaN-Xu0dpDh8OwbV:22
-X-Proofpoint-ORIG-GUID: Tgg1wy-OD7AhC4gPA5UzpWgcZyH4T0B2
-X-Proofpoint-GUID: Tgg1wy-OD7AhC4gPA5UzpWgcZyH4T0B2
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1MyBTYWx0ZWRfXxkNz6xZ0McKo
- t0iZJB+VNwfkSBCPwjWLa6aFjj2O9u6RuZZXb2GUzlYauuzsxD6iB95dqxDlABoOL6DfjN1PZ35
- cJxS0EdKvPG04OnViKH/iAw6gALb4AY=
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=EUspDBNiAAAA:8 a=FGf9z4Ax-beoPfFoyYcA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=2VI0MkxyNR6bbpdq8BZq:22
+X-Proofpoint-GUID: mQqtDmGNY1-olA3wAg7ybtlslvx2FB_5
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1MyBTYWx0ZWRfX4iHaXhKuc/G7
+ s5olwqRW23s6d/GZ3QQ1K4thB/cL0WBa+oAiDauBEkk3PofUUI7bA7YDjShE2B+3POfOBlZH/fS
+ 9ajj6DMjo5PiKm6Vc3mYgHokx+obwQu8Ccyv4YieDwQCZN9ml2wSPifaBuo9oSdK9rYUTDk3Q6f
+ F2OSkRHW3F14AOZlIci50EMggKbez/eCqECCsRilo/IItCfLych/xiPRyKmk6Ns6ErVdabfhnZS
+ SHYGAdwYfBM0ghExgY/aQe5X2XmsiDGsHSfgfqyW+GdwjJghy2Vlturqqne3DXgeydZST8dfL3B
+ hltPjbKd7rIHoJu0MuNzwdhRVj4jlaOy+eRa4yeb+J9UJwDClrJ/Nb3uROoEwJu0/KFiPqgneHs
+ ugPKns1CgApaDinGUtFCMjdtQxvAGFuY/8OmPk7lFsbvFNMvDc3dQ+T3KoP/RcP2hCkaLz+gOW3
+ 1foNKzfarwsLRRW8YDQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1MyBTYWx0ZWRfX/kWSA+PasL00
+ PNzqq160gj/zJTRJWpnKKw2CuxPy1QpHw+FFRG+00YCjEAzxViUFvfMUq9AM/t5uc3QQOKjN6dp
+ aWNfb5ldOoTzfmmIWwuOnE10d5CYdks=
+X-Proofpoint-ORIG-GUID: mQqtDmGNY1-olA3wAg7ybtlslvx2FB_5
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 malwarescore=0 spamscore=0 adultscore=0
- bulkscore=0 priorityscore=1501 lowpriorityscore=0 phishscore=0
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ clxscore=1015 phishscore=0 adultscore=0 bulkscore=0 malwarescore=0
+ lowpriorityscore=0 spamscore=0 priorityscore=1501 impostorscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612150053
 
-On 12/15/26 1:57 PM, Anandu Krishnan E wrote:
-> Wire up the last compute-cb on each of nord's four CDSP instances
-> (compute-cb@13 on cdsp0, cdsp1, cdsp2 and cdsp3) as a dedicated
-> extended IOVA context bank by adding iommu-ranges = <0x4 0x0 0xfc 0x0>,
-> restricting allocations on that bank to the extended 40-bit range
-> (16GiB base, ~1TiB size).
-> 
-> Bump the fastrpc node's #address-cells/#size-cells to <2> on each CDSP
-> instance to accommodate 64-bit iommu-ranges values, and update every
-> compute-cb reg property accordingly.
-> 
-> This mirrors the extended context bank support added for kaanapali [1]
-> and glymur [2].
-> 
-> Link: https://lore.kernel.org/all/20261007-extended-mapping-dts-v2-1-fa9e14900313@oss.qualcomm.com/ [1]
-> Link: https://lore.kernel.org/all/20261007-extended-mapping-dts-v2-2-fa9e14900313@oss.qualcomm.com/ [2]
+From: Haritha S K <haritha.k@oss.qualcomm.com>
 
-This isn't useful to put in the commit message (which is forever
-enshrined in the git log)
+Unlike the CPU, the GPU does not throttle its speed
+automatically when it reaches high temperatures.
 
+Set up GPU cooling by throttling the GPU speed
+when reaching 105°C.
 
-> Signed-off-by: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
-> ---
-> Add extended IOVA context bank support for nord's CDSP cores,
-> mirroring the kaanapali [1] and glymur [2] extended-mapping series.
-> Each of nord's four CDSP instances gets its last compute-cb
-> (compute-cb@13) designated as the extended context bank.
+Introduce a passive polling delay to ensure more than one "passive"
+thermal point is considered when throttling the GPU thermal zones.
 
-Please rebase atop
+Signed-off-by: Haritha S K <haritha.k@oss.qualcomm.com>
+Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
+---
+ arch/arm64/boot/dts/qcom/hawi.dtsi | 166 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 166 insertions(+)
 
-https://lore.kernel.org/linux-arm-msm/20261213075441.37369-11-shengchao.guo@oss.qualcomm.com/
+diff --git a/arch/arm64/boot/dts/qcom/hawi.dtsi b/arch/arm64/boot/dts/qcom/hawi.dtsi
+index 91d68be453e1..08450bc718d2 100644
+--- a/arch/arm64/boot/dts/qcom/hawi.dtsi
++++ b/arch/arm64/boot/dts/qcom/hawi.dtsi
+@@ -21,6 +21,7 @@
+ #include <dt-bindings/power/qcom,rpmhpd.h>
+ #include <dt-bindings/power/qcom-rpmpd.h>
+ #include <dt-bindings/soc/qcom,rpmh-rsc.h>
++#include <dt-bindings/thermal/thermal.h>
+ 
+ #include "hawi-ipcc.h"
+ 
+@@ -6480,9 +6481,17 @@ ddr-critical {
+ 		};
+ 
+ 		gpu-0-0-thermal {
++			polling-delay-passive = <10>;
++
+ 			thermal-sensors = <&tsens5 0>;
+ 
+ 			trips {
++				gpu_0_0_alert0: gpu-0-0-alert0 {
++					temperature = <105000>;
++					hysteresis = <5000>;
++					type = "passive";
++				};
++
+ 				trip-point0 {
+ 					temperature = <120000>;
+ 					hysteresis = <5000>;
+@@ -6495,12 +6504,27 @@ gpu-0-0-critical {
+ 					type = "critical";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&gpu_0_0_alert0>;
++					cooling-device = <&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 
+ 		gpu-0-1-thermal {
++			polling-delay-passive = <10>;
++
+ 			thermal-sensors = <&tsens5 1>;
+ 
+ 			trips {
++				gpu_0_1_alert0: gpu-0-1-alert0 {
++					temperature = <105000>;
++					hysteresis = <5000>;
++					type = "passive";
++				};
++
+ 				trip-point0 {
+ 					temperature = <120000>;
+ 					hysteresis = <5000>;
+@@ -6513,12 +6537,27 @@ gpu-0-1-critical {
+ 					type = "critical";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&gpu_0_1_alert0>;
++					cooling-device = <&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 
+ 		gpu-0-2-thermal {
++			polling-delay-passive = <10>;
++
+ 			thermal-sensors = <&tsens5 2>;
+ 
+ 			trips {
++				gpu_0_2_alert0: gpu-0-2-alert0 {
++					temperature = <105000>;
++					hysteresis = <5000>;
++					type = "passive";
++				};
++
+ 				trip-point0 {
+ 					temperature = <120000>;
+ 					hysteresis = <5000>;
+@@ -6531,12 +6570,27 @@ gpu-0-2-critical {
+ 					type = "critical";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&gpu_0_2_alert0>;
++					cooling-device = <&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 
+ 		gpu-1-0-thermal {
++			polling-delay-passive = <10>;
++
+ 			thermal-sensors = <&tsens5 3>;
+ 
+ 			trips {
++				gpu_1_0_alert0: gpu-1-0-alert0 {
++					temperature = <105000>;
++					hysteresis = <5000>;
++					type = "passive";
++				};
++
+ 				trip-point0 {
+ 					temperature = <120000>;
+ 					hysteresis = <2000>;
+@@ -6549,12 +6603,27 @@ gpu-1-0-critical {
+ 					type = "critical";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&gpu_1_0_alert0>;
++					cooling-device = <&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 
+ 		gpu-1-1-thermal {
++			polling-delay-passive = <10>;
++
+ 			thermal-sensors = <&tsens5 4>;
+ 
+ 			trips {
++				gpu_1_1_alert0: gpu-1-1-alert0 {
++					temperature = <105000>;
++					hysteresis = <5000>;
++					type = "passive";
++				};
++
+ 				trip-point0 {
+ 					temperature = <120000>;
+ 					hysteresis = <2000>;
+@@ -6567,12 +6636,27 @@ gpu-1-1-critical {
+ 					type = "critical";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&gpu_1_1_alert0>;
++					cooling-device = <&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 
+ 		gpu-1-2-thermal {
++			polling-delay-passive = <10>;
++
+ 			thermal-sensors = <&tsens5 5>;
+ 
+ 			trips {
++				gpu_1_2_alert0: gpu-1-2-alert0 {
++					temperature = <105000>;
++					hysteresis = <5000>;
++					type = "passive";
++				};
++
+ 				trip-point0 {
+ 					temperature = <120000>;
+ 					hysteresis = <2000>;
+@@ -6585,12 +6669,27 @@ gpu-1-2-critical {
+ 					type = "critical";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&gpu_1_2_alert0>;
++					cooling-device = <&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 
+ 		gpu-2-0-thermal {
++			polling-delay-passive = <10>;
++
+ 			thermal-sensors = <&tsens5 6>;
+ 
+ 			trips {
++				gpu_2_0_alert0: gpu-2-0-alert0 {
++					temperature = <105000>;
++					hysteresis = <5000>;
++					type = "passive";
++				};
++
+ 				trip-point0 {
+ 					temperature = <120000>;
+ 					hysteresis = <2000>;
+@@ -6603,12 +6702,27 @@ gpu-2-0-critical {
+ 					type = "critical";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&gpu_2_0_alert0>;
++					cooling-device = <&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 
+ 		gpu-2-1-thermal {
++			polling-delay-passive = <10>;
++
+ 			thermal-sensors = <&tsens5 7>;
+ 
+ 			trips {
++				gpu_2_1_alert0: gpu-2-1-alert0 {
++					temperature = <105000>;
++					hysteresis = <5000>;
++					type = "passive";
++				};
++
+ 				trip-point0 {
+ 					temperature = <120000>;
+ 					hysteresis = <2000>;
+@@ -6621,12 +6735,27 @@ gpu-2-1-critical {
+ 					type = "critical";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&gpu_2_1_alert0>;
++					cooling-device = <&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 
+ 		gpu-2-2-thermal {
++			polling-delay-passive = <10>;
++
+ 			thermal-sensors = <&tsens5 8>;
+ 
+ 			trips {
++				gpu_2_2_alert0: gpu-2-2-alert0 {
++					temperature = <105000>;
++					hysteresis = <5000>;
++					type = "passive";
++				};
++
+ 				trip-point0 {
+ 					temperature = <120000>;
+ 					hysteresis = <2000>;
+@@ -6639,12 +6768,27 @@ gpu-2-2-critical {
+ 					type = "critical";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&gpu_2_2_alert0>;
++					cooling-device = <&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 
+ 		gpuss-0-thermal {
++			polling-delay-passive = <10>;
++
+ 			thermal-sensors = <&tsens5 9>;
+ 
+ 			trips {
++				gpuss_0_alert0: gpuss-0-alert0 {
++					temperature = <105000>;
++					hysteresis = <5000>;
++					type = "passive";
++				};
++
+ 				trip-point0 {
+ 					temperature = <120000>;
+ 					hysteresis = <2000>;
+@@ -6657,12 +6801,27 @@ gpuss-0-critical {
+ 					type = "critical";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&gpuss_0_alert0>;
++					cooling-device = <&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 
+ 		gpuss-1-thermal {
++			polling-delay-passive = <10>;
++
+ 			thermal-sensors = <&tsens5 10>;
+ 
+ 			trips {
++				gpuss_1_alert0: gpuss-1-alert0 {
++					temperature = <105000>;
++					hysteresis = <5000>;
++					type = "passive";
++				};
++
+ 				trip-point0 {
+ 					temperature = <120000>;
+ 					hysteresis = <2000>;
+@@ -6675,6 +6834,13 @@ gpuss-1-critical {
+ 					type = "critical";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&gpuss_1_alert0>;
++					cooling-device = <&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 
+ 		mdmss-0-thermal {
 
-Skip cover letters for single-patch series
+-- 
+2.55.0
 
-I don't think the driver/bindings part for handling this ever
-landed..
-
-https://lore.kernel.org/all/2e26e864-1f17-48b1-b84d-17057e7a343f@oss.qualcomm.com/
-
-Konrad
