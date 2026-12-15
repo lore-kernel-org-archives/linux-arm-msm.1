@@ -1,79 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797355008;
-	b=d4vICgz2KE0zeFfXMrEP4aCBGlbRWtEuKz6+/rsFCGEI5iXcuKqWCEZ3yhQzaR3JAw22
-	 N7gr7MwWZoZL3sYbtozcOYdFlk+LpBmi13F1y6NOsI7G/o9ks++k/N4lfyd0VlDsmqBE/
-	 UY+SPoR72wGMzKqy5h+q0weAG4wr7czLz24lmuuPkkPrQaDG7JyOF4eqM/hFuldCtu0es
-	 dfDHBxdygbm/2BYy91CxVI50Dxj8NuMBZoJkbztlbNKNiz4rQj7wtE4dnm/mmu8FqJoDp
-	 GkWJzY858bl7tqhay8W4NIXksuWcf4/cMvzc2BIEfSw1jfQSedIi9ZonrNnQIthf1xw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355008;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iygYQT56btGdpFP1+IcEF+OJ+vG8hsvLt5Z2i4Kj0f0=;
-	b=kDeORo7gI9wokZ5xICijGLR19SSeNhchr+S38QMy9XXJQeA4c8xqfBWcG+RPLAbdbEHr
-	 Vvl+BvxYckfFtaY0FINYmB8LAyvT/qGtVHHRAxvm+NWNiJDIp4LvKpKs1MNmSc1MaQ5UN
-	 tXYhNRdMga4jLOk4zzCStNHTLnO7QVYIruUvnS3ff+DkrNUtw3WpCMnyGvV1xmwgO15Ze
-	 fX7O9aqf41z5A2UBFkD9HY+Q5THjyQJzOIhgnkiSN+rh1lnXsjufKETUzRI6OBzPPuL1H
-	 ryOdoBRtiO3TofHJZnmbs7CZdGwRWzw2oEuDS0H4EmR6JmX6Civl+AaU2Zu5n9CEW8A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SvDfgqUP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF341606A6A8;
-	Tue, 15 Dec 2026 17:16:48 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SvDfgqUP
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797355008;
-	b=gEgVl6JfhrmVymsp5m6XhBon+Nt1Jj/WRF3eCfmNyhpFbopb07T4PSPydsF+Y+LcrsjK
-	 I0LeWDwVyw7guuxIc67Mt5ZFaeR/KCZcgWOBnAvjMwJh0PoTJ1P6yLrxp77kaghPqcP7q
-	 zL8s8R1u5nx17j2SYx5yninrzn2nvZRUY3EX2SIG673nLCkCRd2DcAacTNJUp2mDr9yQm
-	 ZmEaIza08YdreJe8Yh7NWp7Cv3SwJJ0bBQLX96csQt6lFrJjqxWMbysXaJy/h4OY/MtUo
-	 BBJ3XXwZaJBWhjFphyQewUUOZHy8QWMuQDdxk5j0G+37FlznUHUQIZ257nmCXf1pH+A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797355008;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iygYQT56btGdpFP1+IcEF+OJ+vG8hsvLt5Z2i4Kj0f0=;
-	b=dWsCKBv/9+C/J2iwTi1CFfDzT4+RGhMWS8Kjfhukfib6R9Khydresdm6keZxpVTZrBsc
-	 FKz9sseYAnttB7goqaA2jU2l7/M+SZaWvsJIHIvAyuszZiCA0+b4YsvNgdgjyhkPz7O38
-	 R1H1JWdodVbVom12h507vXRrlJEtfViStd9pmcV9mPN1vFzpBR99y00ngT1VDItUQlLWC
-	 6iSTIUjc9+cFLkbPlNb0EEBaXCUGKVxh2gYpj0New89iGxEjGh++woIvZeW6tszrx2gVR
-	 ySJbTJrLMhYSnIdgbY+FyoOqFt4rXKPJaga/h134vOViCe2X/jC8i1QVSZYW5ohyn4g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797355121;
+	b=gbUfNL7fFNFrDNSeD7VERWvtouuOsumMFP6XlRKdeBFyxw5mM+T+nIxQBcDs5163xq/m
+	 Fg9eYiyq2HdL2Se/yq17wTZCFtJ4gzCFPYJ/ud7xelwXSlyNaOZ9J93zBP79FA4BZ60D1
+	 vonzQdQPMg9O+HWUr9PynyZuUvf7Mfqt0aDe22oNK+AecURGGbOQlluuM1V9kG3ZDV5Wj
+	 Ksb6Jg03gjwL7RjLyc0mgw/OgG3wlNsOQuyFJ4tXOwnRa1KDOf1XZWy4hVP8qGSkLI4pp
+	 y3BOOmwJmqEJIUSDTa54+k3BmgqwjEOYjl9Xlnc4eXvtQxk7++HwsKUz/KapSRNqPgg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355121;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=wiltq1lYGwtnV7bK8xwEVl6FjJSaihdc61eZiyLfx80=;
+	b=MztHvblM16/Qh6puEN/wRnVcqRQ5rNmefn0TVWRo/Q8OZZY+JrznkDDL3U9B8RsbQ7Fn
+	 dOmQb0xXySWkLdASZEF+A93mqKqUGWxkgy9oH4ubpbljQ22UQgSv0P8OmgRx5todbQY2c
+	 EvKcHaBNTcNlf9DJYdO/DSmW4rUPpJ4VkZUUkEQ+5fHZr85bD3E5Q+pK9nYgy/LIUaO1z
+	 MaK42985wfsCvHAOsfF+qmSZtsIBniOd0Mlr+DHVg1vCkEQCKoGDYha9Z9R2lCxS+T/2e
+	 eSBpi5EcbS1LAkJCy1OzgpcNqbIVL84kzYZ2WRaBd1L3aclJS3vha8ANujQ/4TC5XZA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YR0CIRLy;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 029101F01577;
-	Tue, 15 Dec 2026 17:16:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797355008;
-	bh=iygYQT56btGdpFP1+IcEF+OJ+vG8hsvLt5Z2i4Kj0f0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SvDfgqUP/y3sExe5XTRJukc0U51VJl/E6e1zPKyhPu5Gva/nBEPOgUT2rxe2XL+XA
-	 FnKBfSx2jtzrWlYhTE5xBl37R+wLPy7bLC3ShjVGdJzEMhGHdfGA9kzHCWOCBlmzgT
-	 waINodWb5EOfbWdVgC79B7iqYPFvMiJ3tVhJAL0aSxVdZEvhf32C0mH/gAiw6xRDxA
-	 2DYk3El25opYq3jyqqzmxbjQbm4PkEyNxeUd/Z6Jh2rPdV3fWkUVZ/Bojqj26VlNsF
-	 voCX1RJY3ikstviwqE9rzdtrmVY116J1CkYx/iEg9TeNUA5a0DETx5H8homzTclL19
-	 bZ0teMM4wxeUQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7FFA4542A5;
-	Tue, 15 Dec 2026 17:16:47 +0000 (UTC)
-From: Zhongyuan Zhang via B4 Relay <devnull+zhongyuan026.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 18:16:05 +0100
-Subject: [PATCH v2 6/6] arm64: dts: qcom: sm8550-xiaomi-ishtar: Drop the
- splash region comment
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 517FB606A322
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 17:18:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 517FB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YR0CIRLy
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b49a6e8212so508385a91.2
+        for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 09:18:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797355121; x=1797959921; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wiltq1lYGwtnV7bK8xwEVl6FjJSaihdc61eZiyLfx80=;
+        b=YR0CIRLyEWQpSnIRcho3Om63GxaCcsCDJUpmOtLr2pC0ku1EnccydJkO+5/YXSOTRk
+         iZRaRgGJLqkhqIaJ2NcH37Flp7Tb4JNBMkawsn10KLM5kHdgHWk8CrU4i/ZNiRvhJfGE
+         3k1bz1jIcxssm0YOr73RqG1Du1nXsCtkAtrcD3symD1G3iLBDRNKsJCnrTsuBz2yswan
+         uRbGXQbvESy5mQlmS0QdpHWWFG2U64wNt9muCC9jMn9H42MWTDfiiuDOxrOb45R6uNVQ
+         fkhtnv5isilzzxzX1Ndrvm2nRB+k/XZWbOpSg2W/jYQDn67TrGSXwjYKKGWCq0KDA6Fy
+         Qw4Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797355121; x=1797959921;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wiltq1lYGwtnV7bK8xwEVl6FjJSaihdc61eZiyLfx80=;
+        b=tEAOM7IEcuPAiFi/Ku1rraUJotA0td7dN6Jt2xECQYMaAB4AOyyw2JEOMzRj5gRY2u
+         J7fP/3/KMKl0TFbqpUO11RLYj5LkempjYbtd4oruDrQzhIxEywrXutsvWUItZLFBvxZ0
+         ctNn0/CMWida6+npQyfje7zqGpdEjEudBA58t3Hk0YyPppac7IfoBXKu6fQwZk96V6hN
+         0hhukDDJs7njseau05cHTLmD2ZZGFXd5seChXang64+5YDwTvj1mqRQ3qqkCH79fLiHL
+         2b12A/KMemUuFjv4k4Y+iJtxxuqVZugwA8nCFGeP5+NdODrUJ5ZK6UBPcsGqRekBvh2o
+         a5Kg==
+X-Forwarded-Encrypted: i=1; AL+hErF+FpL06T7CSk0anwkzGmvMjVJuijClbli+vZYvrSII42hyCS4tEavutFewLB/pG7u6wW8o01IEqFSXa8Ne@vger.kernel.org
+X-Gm-Message-State: AB4q+uFgoRDlMkOPqXLFwKRhp4dSBGt7WoJO84pWye5cZbvnCSijgzRT
+	5JyuRyo4ljzWS4hsUfyh+/M+lziPI2tLJeyPiYWPxa6STZauOb73gtig
+X-Gm-Gg: AZFdTZeNjzPMOJNw+tm2/kkWXvIeRJzlr4+A9JcINMpW4Q+4h5mmamGFrYr93/QaTr/
+	kFOIF5MfX6BAYmkBO1+VjY8o119DaaRtZpfGZS7yRSPr421cYR6q0qM7a9/X8QVXmYgaBEyNrAI
+	6le59I1f+hYQwqfgbuP2XF1Hvtu6Ba2BqqIBOJlKRZ+pcUQoilWzXjh7OOEQQuUA9tp6YVI5m/l
+	ddDGZZT4bLFtuw/7GmTATPikjO28P/mgYhuiCUhGD28+WXmsDQ0jqC46IoS/MSMqrtjt+8Lr7+m
+	K00AZ1Q5UJ97Nn631fTWLu1QrI7+FcfRhmLPrQJIYHS5OAENN9+oVtPJSTKDQK/boPdvpHUx3Eo
+	9le6wLFC/qqZyio5HQQJBAhuh/pZgPmkA/q7OCHh2RehdQc/YQOQ6Ivxhqi1WIMVwuhoN2VttfT
+	QCJ+/SYrxxBZJqDveohVOlhf4zBIKeO1IQudTfzv9vuQTzXnSqvBZUlxZ3iNqxB8SD9NnfPRFbm
+	O3GZjlq0fpRuYf4SxtMI5O/Y2UN2tSY9M8ZHStK46YM89lhTCRCvehzAzc+0Czrq6EHWyKWUcT6
+	kgYe8DBmLrKDUAtLivyTBUpxQghg6wQusI0WKO+w5CKDoqvLRLde8A==
+X-Received: by 2002:a17:90b:4a43:b0:3a8:185:cf40 with SMTP id 98e67ed59e1d1-3b94606d21dmr143260a91.10.1797355120597;
+        Tue, 15 Dec 2026 09:18:40 -0800 (PST)
+Received: from localhost.localdomain ([2406:b400:f14:146e:b779:4831:3712:872e])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b945e318c3sm146928a91.1.2026.12.15.09.18.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 09:18:40 -0800 (PST)
+From: Mahendra Reddy Cheemalamarri <mahendrareddy0435@gmail.com>
+To: greg@kroah.com
+Cc: Thinh.Nguyen@synopsys.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	mahendrareddy0435@gmail.com
+Subject: Re: [PATCH] usb: dwc3: Move USB2 speed lookup to host layer
+Date: Tue, 15 Dec 2026 22:48:20 +0530
+Message-ID: <20261215171820.278808-1-mahendrareddy0435@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <2026121534-aerosol-diffusive-a382@gregkh>
+References: <2026121534-aerosol-diffusive-a382@gregkh>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,58 +99,34 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-upstream-ishtar-dts-fixes-v2-6-a5883c2ebbc4@gmail.com>
-References: <20261215-upstream-ishtar-dts-fixes-v2-0-a5883c2ebbc4@gmail.com>
-In-Reply-To: <20261215-upstream-ishtar-dts-fixes-v2-0-a5883c2ebbc4@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, 
- Zhongyuan Zhang <zhongyuan026@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797355004; l=901;
- i=zhongyuan026@gmail.com; s=20261204; h=from:subject:message-id;
- bh=zsUI76GxnlbHZgCbg5EcR3ciQj71W6RS91GkwvJNtIk=;
- b=+0t4jAKlcjp8mkvj7cPmi98AvQbnC22zX6lO1Oyr/imt5U/Z+HRj1X21o53jYzKM4331bZmLH
- PzvBZ1ha82BDa3bZjgxgxYpZZOkYSPcU3ZuLcWEen2J74iaChSKqBpb
-X-Developer-Key: i=zhongyuan026@gmail.com; a=ed25519;
- pk=LXUzJruFhHk72kGUipnMzWjZmowP81WocjfgTfEt5CU=
-X-Endpoint-Received: by B4 Relay for zhongyuan026@gmail.com/20261204 with
- auth_id=1741
-X-Original-From: Zhongyuan Zhang <zhongyuan026@gmail.com>
-Reply-To: zhongyuan026@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Zhongyuan Zhang <zhongyuan026@gmail.com>
+Hi Greg,
 
-Drop a comment that asks for the splash memory region to be named
-"splash_region", which its node name is not and does not need to be.
+> But why? What needs this?
 
-Signed-off-by: Zhongyuan Zhang <zhongyuan026@gmail.com>
----
- arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts | 4 ----
- 1 file changed, 4 deletions(-)
+The Qualcomm glue reads the USB2 port speed during host-mode suspend to
+select the DP/DM PHY wake interrupts. Low-speed devices use the DM line;
+full- and high-speed devices use the DP line. When no device is connected,
+both lines are configured to detect a new connection.
 
-diff --git a/arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts b/arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts
-index 75d72cd1ff60..36c90ac86b6a 100644
---- a/arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts
-@@ -122,10 +122,6 @@ dump_display_mem: dump-display-region@a4a80000 {
- 			no-map;
- 		};
- 
--		/*
--		 * The bootloader will only keep display hardware enabled
--		 * if this memory region is named exactly 'splash_region'
--		 */
- 		splash-region@b8000000 {
- 			reg = <0x0 0xb8000000 0x0 0x2b00000>;
- 			no-map;
+> And didn't checkpatch complain about this line?
+>
+> How was this found and tested?
 
--- 
-2.56.1
+I ran scripts/checkpatch.pl on the patch; it reported no warnings or
+errors. I found the code while following the FIXME in the Qualcomm glue
+driver. I also ran git diff --check and built the DWC3 directory and both
+Qualcomm driver objects. I did not test this on hardware.
 
+The review is correct that my patch only moves the HCD/root-hub lookup
+into host.c; it still accesses xHCI internals. It also doesn't add the
+required locking, lifetime guarantees, or documentation for the exported
+helper's preconditions. I should not have described this as fixing the
+layering violation.
 
+Please consider this version dropped. I'll rework the design to address
+the layering and synchronization issues before sending a revised patch.
+
+Thanks,
+Mahendra Reddy
