@@ -1,110 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341663;
-	b=TFqlIa7w5c3Cq2burYmIjRsOCvKp/oR+j8nf1S7J60x3TVpyBM0pPR1Pv2cQpvYxXobN
-	 O2W18EO3o4HjeQeUAq010xlzWLsfHpA1/KrzE8qC+1hkCRMjMzDD0d15IR7iHohZudCvj
-	 bd3LJCLrBV68u1FNzb1TsULrORGOXQFK3QmSazw2xpCriPfPTQrM8X/ldLlyJt0p5fReH
-	 kd7UsqwU1aipB+zyao5R/sWqt6qBjjFMA8Ee7NCV8mvZZQZ1Yy2OWjOwk/eOJHiGQluCs
-	 gxXHTbn3bpdiYNHegyIGyjBNrHXSURvLagWGEs5UkVcxquKqiDBV+Y/RhFWEyzI+aCQ==
+	t=1797341668;
+	b=gAs+SEKScBgcdGEEAYAVT3t43WjgXDUQnO0QhTLnKlJh5TUneuOhDyHxTM2KtL1ZD8U/
+	 yheY0pd7+fAEM4jp964M02eBNbvCuRQZGrE3mgrs6i7E2C3sbKbCQZ/hJC5Cm3xxy7r//
+	 3muN3lvYc80m99ngsUkb6CxHUAXMBtqLp3gZ8FY4r9h/mDdfMIa0W7UHPf3gtnDpElkOR
+	 ZjJUCOcOrABnGQrI5RjCiT4K5dcnvMiGYjJnbHg22JTylhD3HaSEXowyqu1K2BdGg254z
+	 RigRs2OmPBqP2CR6Yja2GVX+LFIy/bdJrUXiDADJ56Pc6merOHxdUNdNLDctRiRKl7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341663;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341668;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=h0Qb/g/D8ROXxJ+venTrw98o05UfSbump1Q02HR6gM0=;
-	b=YgfMKmqblf3FIxblS5YoskKjjabDZIMTM1bEOu6BX7nXMFWxtX0i2BUgBWahgHzEM1NN
-	 tIQ6mY0fnwHS2Snpu1OfGuQt7kVurYn6qxd0tCNdVNLhj43PBrEQ6ChNgZFXU6d2ab4b1
-	 i13UxC6oJG//X8BC6QKQWq0nny1Wi0YtX2doL3tcj4B7HI5dKCX57TKAaw0JfyL/ODz2A
-	 hQLC7JFi3nS5OCghb3dkPrDw2e8rpjaCVBaPgYXBF9rbleMPpqbmmwhAMPkeKk1WrziHf
-	 HUjqV9J0OaslhtkjfJhYaB+iaadkHEprWvSTq7Ui2LikIuh0AJxxLkdvRDxi3WZpAzA==
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=TTI/W+SUWWYXS6FxfItRiCRhj1W8fJjnVjNH5fHQ2NA=;
+	b=SSn4Q+tsmyOc676nk3hvslR+PKJ6S6t2zYxpsXleK2GBYXrYzKFiNj1pnRRTa9J90C1L
+	 x8S4zx4ebdjVKJDRX6cihItlIgfC5U51WCWQXMAexcXmK+AZirXAtNd3jOGO3yW+h+bUO
+	 PmIIGVjTmE2km+MSrGylIglZ29ryRz4uI+xW/aIjesVQDZWsL8RhnbnsUWk42HVlkMYrX
+	 eVFoAw/+j3gYkYYyAk9u0LwYty7jIUbj4BFAy3V2mNeZctvjnaamNBtTBZfH95ZUkW87M
+	 YiCGbzcrD95rtFIGMnI7O0yeiwrvj4CG1jBzFRCMbO53RMCeK8nvdv0372SQquMk8Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YCwHUuXz;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SDz8MIhk;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NmBbKZwl;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QvihhHxZ;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21B37606A324
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 13:34:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21B37606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 361DD606A31F
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 13:34:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 361DD606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YCwHUuXz;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SDz8MIhk
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD1C5I2602842
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 13:34:22 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NmBbKZwl;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QvihhHxZ
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD2co22052228
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 13:34:27 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	h0Qb/g/D8ROXxJ+venTrw98o05UfSbump1Q02HR6gM0=; b=YCwHUuXzJ/4wqcZ7
-	EBsRJs/TjpAGNqepisfnwVhnqDqIRLey1hwlsYZNUYrffYq1sPn1U9X4yj/06JUG
-	d3C5b3CJvYH/1Bd0SzSyhBzamFNUQAzere10uYguVo2eidnhAtXCDcZjn3Kjiyl7
-	rNxrgAC670HbWgLhmEebam41e+/lPisjc5v8mroOhPm7WTxplYLVxNENrqZBVVmU
-	XOgQPTOxbFFIVxIyrKDn/P4X/3VoMYZ8Uu3U55S0pujDMc0ETbKjeoVUvkiefC4/
-	O6Vdi0zORPHaW7MhGIO02ZudDx6WOcKRLcPrOmq7Gd837NslnFSGpletljReEH51
-	MIWtiw==
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk0ma1shr-1
+	TTI/W+SUWWYXS6FxfItRiCRhj1W8fJjnVjNH5fHQ2NA=; b=NmBbKZwl5fa8oLt+
+	bsp7oHbXWi/rhMC1D/iBG/788aaGhpgIWg4yalJgxwHrJ1C+LzgsuuAHjIKLt9hg
+	YiKDbW4la4xe2on/UGL2UHZO9Jb+zDXNFv0SRGg9n7GzAwItjjiFzUbq1JRjKdWV
+	CUhFCe9W9XjcklkE970pOXpY5nrGDJ4zr3YzdW2W5IDdSxL9BKv6YE36Hj1OPnyC
+	T4p8JLFRYT5oAoPnqvj2fCrvDQqs3gz8XjTu9AUV8qfObU5RHdASwjlL0zIG7XVl
+	SVINbZYl/pGBVRXHnoNnV8PXAgJrB+x7jdmcng4r7x4dRHhpuAqIZcDOAfnMStbW
+	OXaDkw==
+Received: from mail-vk1-f199.google.com (mail-vk1-f199.google.com [209.85.221.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjtuhu00k-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 13:34:22 +0000 (GMT)
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e09abcc92aso620045b3a.2
-        for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 05:34:22 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 13:34:26 +0000 (GMT)
+Received: by mail-vk1-f199.google.com with SMTP id 71dfb90a1353d-5f1210f6638so39426e0c.0
+        for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 05:34:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797341661; x=1797946461; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=h0Qb/g/D8ROXxJ+venTrw98o05UfSbump1Q02HR6gM0=;
-        b=SDz8MIhk7msIiu57YfCTQCEzP1BdiRmcUqHS2x9pkYW4SxedGUL9PF0YiORNaboCk/
-         xOFvClO1XDD53vQD3LV1nMuUJ5ZUoI8GRAQdPbTvXpsWA+J7WUEuXtBBMqjbmw2nEdDP
-         W57WMO4LS6y2YKr+BPwGpT956/pIweHZz05o3RSe9iW8o8Qc+z9gPoy40y8/Y0dRHbZp
-         CX0dSdzF28fh3wRLpxeMgyGkXFMpUbSS9iK9KS7F4qmKJF63S4IGnOCOcf/wycOxYqN4
-         CeL40VWd7rHECEROz9J7Ja6Eo4jmxr8Qyp9ibLHAKNDQkzsKo+EZXKCLK3pfSV2CUbfa
-         nKgQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797341661; x=1797946461;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1797341666; x=1797946466; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=h0Qb/g/D8ROXxJ+venTrw98o05UfSbump1Q02HR6gM0=;
-        b=oroEwY2q9T+ztwMevfukhcExtc9UOnJobNIx5gHOA+9fW6TB815qBvx/Kg74Stp1de
-         oX4+y4V/fXqkEr1dz2BHPUeqx2aqaQugwJAExXNteFd/cZHK6w2R9fOFtzsi+bq685AZ
-         ipZsuqobrtSzMa6YTxNuDjVpVqNzYf4BFx9aAF1Ww8cNWOI12y4huR2glw7VQh7ZwF7i
-         sVs/lkYnyR7NDsbBUMc9bzed7MO3WcK0Q+5ePHNnujsjzF0+0Svfe6D2BzCA1pMGQvhx
-         7TffzYB32Ly50QicZUcIboWIlufXFs+poWfjPYLs3KxhIMUHFBlsK8OiC+u+mUvJkunl
-         ifrA==
-X-Gm-Message-State: AB4q+uEC7gVt9AtAfBDXPyd0hRUox2kQMvcRlvEhsDedeJoRUfmyQRj2
-	YyBAVQSs8wQ7r35GSsKvIwpUxB0EX2knnh2hJJsUXA00ONC2hJuPKahDfyJU4snvzULDF6KSQnS
-	/W95hLYIXozIu91oDVwRR6nAUNralsee7SnGkSaDjqnntosRtUm8+U16ARpiWB25RwgoZ
-X-Gm-Gg: AZFdTZfx7W61X2csibWgvW0T3S4AdkMjcZPNYB4+tHeUjqo+0pCUoVBSGRlKFnKp/B4
-	rPm2VdFBsJ6rNj8vAzhq/oYFR5sXJqzzY47D50cxjDOfyUfvCoF2Y5u9ie3awS9k0vtnhnI8TOU
-	BVimoB4U6kHq5GI1Eg8rqrGzKrGnetnGH5om4NqAGsyMPSG/cbkWLXkvu+3sv0VlDNgS6ZWQ9ai
-	PV9X1QfxeScI9i1mxncSDWR2vFoQrZHHlr8xShy5FbIm3R+gyxvJvO7AidxzEuQ60hkeZGfF20t
-	iOg1kDBLP4IP3mLvChKoZdiJPtv8JD6bbk2mtO6kJOclSAgYNFWt084fM0bbLTsx3iBQVAzDFbH
-	JZP6hduv2pgZHDkkI81NjoES+UDiQjbD/eyDUvKxW+DjPTIf00/XjG7PKqpqLB7Q4WGL95IjJYg
-	==
-X-Received: by 2002:a05:6a00:4c19:b0:8e3:dad8:c440 with SMTP id d2e1a72fcca58-8ef4e76ca59mr1785633b3a.18.1797341661132;
-        Tue, 15 Dec 2026 05:34:21 -0800 (PST)
-X-Received: by 2002:a05:6a00:4c19:b0:8e3:dad8:c440 with SMTP id d2e1a72fcca58-8ef4e76ca59mr1785576b3a.18.1797341660579;
-        Tue, 15 Dec 2026 05:34:20 -0800 (PST)
-Received: from hu-akhilpo-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79703697sm2297559b3a.13.2026.12.15.05.34.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 05:34:20 -0800 (PST)
-From: Akhil P Oommen <akhilpo@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 19:00:37 +0530
-Subject: [PATCH v2 12/17] arm64: dts: qcom: hawi: Add GPU support
+        bh=TTI/W+SUWWYXS6FxfItRiCRhj1W8fJjnVjNH5fHQ2NA=;
+        b=QvihhHxZGEPcCxtieq2tDzXfkAf6pXAc9TYcYtNvYo/Xsx3NXq5/wrZfg0c4x51WcI
+         u9lWDby8CfS3n9Cm4xaGSfJwsGV86jkAdgB/W8N/O9/5sEyMBQu0a94a5t2LTUBJFxJf
+         goI3NViSSrvwwjx180UzTKFjHMRcU6QE6kFw8MpFLVIzPu5NWchfH49wFucrc9DVioJd
+         RGTLwelvLTB7PWF6BopG4lS6n+cpKfAkgW8r7MLLRAQyGYNUpFm3kbWzsnG/qylfHoEq
+         NaCIshyxYnNhS9kBBx2yUGBdJVd+vG/o4eob1WDFJZN8xTiMfy6mD3z3qmHJ3a2PCYRN
+         m/yg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797341666; x=1797946466;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TTI/W+SUWWYXS6FxfItRiCRhj1W8fJjnVjNH5fHQ2NA=;
+        b=d17SzanVzHcOUc5tc6knHlVKysAPhR/WvT9HvHq9h1RyFbRxEJC+pu/TYpOsdAlk+a
+         SKal9TZ0xZlCkqCf88uo1HwurquW+uVdNZF7nglKtKXvr61hpeQLvsY6c0t5ZKbp/+KN
+         X+jelJtRmdiEoVw0mdkgqY3MCXlhClRMNYiCIusHbVjvmoFBZFkwoVuoeuTgGKY9kFSp
+         XpstKFLUeWTmADrHSTQbH16fVnhvG2jVoS9FEDBmQXIqX4guvPNS8tTwyZ/H2AnWNEpk
+         xQKG/oZWRYtRBpsmPBbKWkMEJCkugGLelRUvhEh71/DPUTWQjL6/zD+S8VrUrwA/av5s
+         g2+w==
+X-Forwarded-Encrypted: i=1; AL+hErE0b3WV8eQBXQTMsMliFdwIQ8THunJXp9h+QXTkCTsgsz5SMcJPoa2F3D+QFPdVupwpouE+5wpGRL8JUKv8@vger.kernel.org
+X-Gm-Message-State: AB4q+uFFctLCBtUIPoEFDi6SgbOyJ2a4yGwxjVqZHqZpg2emzMBjbNHD
+	Rl2ARapxOWLsI6oG30Oo86SPphFI8lMg+++6yLx9ERABgw8p3HFxobRDbOacaKtzUW+ZNNapj2I
+	rwejmy1itBXUwJE/xl9AJG2t3LkApOAmMv7Jiku0ffHibZU1JunCv4fUBftUjBhe7QfWyiZtMgx
+	cL
+X-Gm-Gg: AZFdTZcircngDDn5eBU/JhOe6082eylnSaQQtiml3qGsH/OkNhtSG3WXu3j7lmhCV19
+	GXIebI4FtssXsvCgAzIBcOUSftgPK+qTfuT9h9cpTc4iZFway2ho70OZXgaoJUuMwdz0xWbMXTe
+	3NFYzJs1OZzNIQbPf1GZF9FIIub21co+Jn7rCsZc2viYejzI3ZN0fRH2kWDSCiEcAeL560lu02g
+	HZHMQ5yDpiKRvYIALg5PbqzZ440rcrqGWwAcKkImoJ73vCIc4zacXgKcTzgNkDP+70Oyz6xBTla
+	kLYal6yw+dJeJcLiRNIVaQazfP2NzeK/49A15MFvv/apqY9OnUXhqnazc927ieiOgQFj0eHbWsc
+	Z4FbMX1TrsMVj4r0ry5AX7wVOA4FnEG8xVE0J6C1nAi9SLMWWCwaMT1xIRTEso2mSnxCSRgE=
+X-Received: by 2002:a05:6102:6219:20b0:7db:f8e:69ee with SMTP id ada2fe7eead31-7db7c0ce964mr6428309137.0.1797341666071;
+        Tue, 15 Dec 2026 05:34:26 -0800 (PST)
+X-Received: by 2002:a05:6102:6219:20b0:7db:f8e:69ee with SMTP id ada2fe7eead31-7db7c0ce964mr6428293137.0.1797341665495;
+        Tue, 15 Dec 2026 05:34:25 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b8d757b84csm4119521fa.1.2026.12.15.05.34.23
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 05:34:24 -0800 (PST)
+Message-ID: <b8903f79-4867-4145-82b1-b916dd3b279b@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 14:34:22 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -114,444 +116,90 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-hawi-gpu-v2-12-25da554ab8bb@oss.qualcomm.com>
-References: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com>
-In-Reply-To: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Jordan Crouse <jordan@cosmicpenguin.net>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] arm64: dts: qcom: nord: add CDSP FastRPC extended context
+ bank
+To: Anandu Krishnan E <anandu.e@oss.qualcomm.com>,
         Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-        Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Taniya Das <taniya.das@oss.qualcomm.com>,
-        Dongfang Zhao <dongfang.zhao@oss.qualcomm.com>,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
-        Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797341542; l=11083;
- i=akhilpo@oss.qualcomm.com; s=20240726; h=from:subject:message-id;
- bh=AlOSlko19D5V1DhM4O2/FMo3vVg0nHyqgq0C3z2z62M=;
- b=nl7z6Xy/5tBkUvOa75D83AiKr1vTBtL6Y73fELf++YWP9ZJcAAQ6BYtZDKE+S6Y5dI25M0Ma9
- 8DNBrX0B1OcAMCho76Cp038al8eGacjp5aZLcSGOK6KA06Vt/lAJ/Og
-X-Developer-Key: i=akhilpo@oss.qualcomm.com; a=ed25519;
- pk=lmVtttSHmAUYFnJsQHX80IIRmYmXA4+CzpGcWOOsfKA=
-X-Authority-Analysis: v=2.4 cv=Qu/LTlyd c=1 sm=1 tr=0 ts=6b2141de cx=c_pps
- a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+        Rob Herring <robh@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>, Bharath Kumar <quic_bkumar@quicinc.com>,
+        Chenna Kesava <quic_chennak@quicinc.com>,
+        Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>,
+        devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org
+References: <20261215-nord-extended-mapping-v1-1-48ce24037036@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261215-nord-extended-mapping-v1-1-48ce24037036@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1MyBTYWx0ZWRfX7VAiNdtyL2a8
+ kUaPI+fgnH8RTqeeNnqqkWFzjPp4s2fMfNhvlESQEzsQs3rVW70L2faWfP+C43B5ZbvjX4QA/N/
+ ob0GrJeGvJxDlsxC9eook4kaQfIAGbhq8r+NCg/IZntCoDVuguL9DEeT4cx3csH2hHdAFFOrUaS
+ VZTL29X/p/ls2ApPhZ8ezF761AvRT0jrI23bj2m3Tn6KaGMSQphWJTt7lQexuS+rZznSq59QySV
+ 4bERaolxHpScGoA6KnSwe7umEu0dPv9lwq830UuO10Ar+9YzFew7r5ZRmyLaG4nt2Ef5B1R45Sm
+ zUpXVCviLKko1DCNH/gGigJww4Ae9eCI5UqqVQ/PR0ciRphn+4pkS0T7htIrA5GuGs8PaKI1U50
+ BavuYWB3agM8c4taP3PV9jzmDNH3ElClEahBCNnKHgVg8K+X0IkDaea+puJ16URtNdY190r0n4r
+ CNUo38d9v2fCf6M6ihw==
+X-Authority-Analysis: v=2.4 cv=KZ5HIgYD c=1 sm=1 tr=0 ts=6b2141e3 cx=c_pps
+ a=+D9SDfe9YZWTjADjLiQY5g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=EUspDBNiAAAA:8 a=if0HThm8pQPrmmLXrhUA:9 a=QEXdDO2ut3YA:10
- a=IoOABgeZipijB_acs4fv:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1MyBTYWx0ZWRfX5hfmbP4GnMhm
- L/DoZWAsCU36CU0ZxHJb3pPj5e6nhE926LOBQImXn+byx1ZmPNtQPHYzVj8M4Wcw7BBl+mqG4rt
- X6KVDXK24i8Td3bA4OyCjPy7tedsAAF7Mh7fuhn3iHwSIeaLpNoFJdEfLT+o4CpC7joBJImgR6h
- IFmLLMr+KdlxAZ7OlKiS1ul9V3DKDuQUB92hT+LHr72gjF1eZ9A0I/7LN28gJ1gGC60jw+kWR7J
- U8MbBR4An4HnePhXFdOeYmznKgFg+8HsFb9qcNS7egB0Xqox1CddxMZQdKCJ+euA7HDfCqEuB5q
- rbu86oBbVRh55Z+oj8yyBJYGq7AkC1RueEWGtS9hJuhkuadoQ/+Sgli4h1hGRrGnDP4uwNSobtt
- YCyUjlxvc6UEhOHXkiDWbFxCSAz7cQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1MyBTYWx0ZWRfX47L6bZsET8Oo
- Whojw9e9D5k3Jn3eVDRxHVTKvnIRkJT0ueVG/zU8YUl2jN0R0llZw1lphb/bropZJHElP9ZJwcD
- jr/fDIUy+fjPhZ4aTD4KZKiTXhaelUU=
-X-Proofpoint-GUID: Hrr4MtTHr8_bLl9bQVvDFXVM8GWJdXd1
-X-Proofpoint-ORIG-GUID: Hrr4MtTHr8_bLl9bQVvDFXVM8GWJdXd1
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=bNHVkYV7ghwE4GTwlhMA:9 a=QEXdDO2ut3YA:10
+ a=vmgOmaN-Xu0dpDh8OwbV:22
+X-Proofpoint-ORIG-GUID: Tgg1wy-OD7AhC4gPA5UzpWgcZyH4T0B2
+X-Proofpoint-GUID: Tgg1wy-OD7AhC4gPA5UzpWgcZyH4T0B2
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1MyBTYWx0ZWRfXxkNz6xZ0McKo
+ t0iZJB+VNwfkSBCPwjWLa6aFjj2O9u6RuZZXb2GUzlYauuzsxD6iB95dqxDlABoOL6DfjN1PZ35
+ cJxS0EdKvPG04OnViKH/iAw6gALb4AY=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 suspectscore=0 malwarescore=0 adultscore=0 bulkscore=0
- spamscore=0 lowpriorityscore=0 classifier=typeunknown authscore=0 authtc=
- authcc= route=outbound adjust=0 reason=mlx scancount=1
- engine=8.22.0-2612040000 definitions=main-2612150053
+ suspectscore=0 clxscore=1015 malwarescore=0 spamscore=0 adultscore=0
+ bulkscore=0 priorityscore=1501 lowpriorityscore=0 phishscore=0
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612150053
 
-Adreno 850 is the next generation of A8x GPU present in Hawi SoC. It shares
-the ADRENO_8XX_GEN2 family and slice architecture with A840, but has many
-architectural improvements. There is a new block Matrix ALU (MALU) which
-helps to accelerate certain compute workloads. Also, there is a new Bx rail
-that powers a part of the GPU IP. GMU is now powered by a dedicated GDSC
-powered by MxG rail.
+On 12/15/26 1:57 PM, Anandu Krishnan E wrote:
+> Wire up the last compute-cb on each of nord's four CDSP instances
+> (compute-cb@13 on cdsp0, cdsp1, cdsp2 and cdsp3) as a dedicated
+> extended IOVA context bank by adding iommu-ranges = <0x4 0x0 0xfc 0x0>,
+> restricting allocations on that bank to the extended 40-bit range
+> (16GiB base, ~1TiB size).
+> 
+> Bump the fastrpc node's #address-cells/#size-cells to <2> on each CDSP
+> instance to accommodate 64-bit iommu-ranges values, and update every
+> compute-cb reg property accordingly.
+> 
+> This mirrors the extended context bank support added for kaanapali [1]
+> and glymur [2].
+> 
+> Link: https://lore.kernel.org/all/20261007-extended-mapping-dts-v2-1-fa9e14900313@oss.qualcomm.com/ [1]
+> Link: https://lore.kernel.org/all/20261007-extended-mapping-dts-v2-2-fa9e14900313@oss.qualcomm.com/ [2]
 
-Add the GPU and GMU nodes describing the register maps, interrupts, clocks,
-power domains, IOMMU, interconnect paths and the OPP tables.
+This isn't useful to put in the commit message (which is forever
+enshrined in the git log)
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
----
- arch/arm64/boot/dts/qcom/hawi.dtsi | 337 +++++++++++++++++++++++++++++++++++++
- 1 file changed, 337 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/hawi.dtsi b/arch/arm64/boot/dts/qcom/hawi.dtsi
-index 8d594920c14b..91d68be453e1 100644
---- a/arch/arm64/boot/dts/qcom/hawi.dtsi
-+++ b/arch/arm64/boot/dts/qcom/hawi.dtsi
-@@ -3618,6 +3618,276 @@ tcsrcc: clock-controller@3b13040 {
- 			#reset-cells = <1>;
- 		};
- 
-+		gpu: gpu@3d00000 {
-+			compatible = "qcom,adreno-44051401", "qcom,adreno";
-+			reg = <0x0 0x03d00000 0x0 0x6c000>,
-+			      <0x0 0x03d9e000 0x0 0x2000>;
-+			reg-names = "kgsl_3d0_reg_memory",
-+				    "cx_mem";
-+
-+			interrupts = <GIC_ESPI 364 IRQ_TYPE_LEVEL_HIGH>;
-+
-+			iommus = <&adreno_smmu 0 0x0>,
-+				 <&adreno_smmu 1 0x0>;
-+
-+			operating-points-v2 = <&gpu_opp_table>;
-+
-+			qcom,gmu = <&gmu>;
-+			#cooling-cells = <2>;
-+
-+			nvmem-cells = <&gpu_speed_bin>;
-+			nvmem-cell-names = "speed_bin";
-+
-+			interconnects = <&gem_noc MASTER_GFX3D QCOM_ICC_TAG_ALWAYS
-+					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
-+			interconnect-names = "gfx-mem";
-+
-+			status = "disabled";
-+
-+			gpu_zap_shader: zap-shader {
-+				memory-region = <&gpu_microcode_mem>;
-+			};
-+
-+			gpu_opp_table: opp-table {
-+				compatible = "operating-points-v2-adreno",
-+					     "operating-points-v2";
-+
-+				/* Only applicable for SKUs with 1500 MHz Fmax */
-+				opp-1500000000 {
-+					opp-hz = /bits/ 64 <1500000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_TURBO_L5>;
-+					opp-peak-kBps = <20832031>;
-+					opp-supported-hw = <0x01>;
-+					qcom,opp-acd-level = <0x802f5ffd>;
-+				};
-+
-+				opp-1475000000 {
-+					opp-hz = /bits/ 64 <1475000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_TURBO_L3_2>;
-+					opp-peak-kBps = <20832031>;
-+					opp-supported-hw = <0x01>;
-+					qcom,opp-acd-level = <0x802f5ffd>;
-+				};
-+
-+				opp-1450000000 {
-+					opp-hz = /bits/ 64 <1450000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_TURBO_L3_1>;
-+					opp-peak-kBps = <20832031>;
-+					opp-supported-hw = <0x03>;
-+					qcom,opp-acd-level = <0xa02f5ffd>;
-+				};
-+
-+				opp-1400000000 {
-+					opp-hz = /bits/ 64 <1400000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_TURBO_L3_0>;
-+					opp-peak-kBps = <20832031>;
-+					opp-supported-hw = <0x03>;
-+					qcom,opp-acd-level = <0x88285ffd>;
-+				};
-+
-+				opp-1350000000 {
-+					opp-hz = /bits/ 64 <1350000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_TURBO_L3>;
-+					opp-peak-kBps = <20832031>;
-+					opp-supported-hw = <0x07>;
-+					qcom,opp-acd-level = <0xa8295ffd>;
-+				};
-+
-+				opp-1275000000 {
-+					opp-hz = /bits/ 64 <1275000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_TURBO_L1_1>;
-+					opp-peak-kBps = <18671875>;
-+					opp-supported-hw = <0x07>;
-+					qcom,opp-acd-level = <0x882a5ffd>;
-+				};
-+
-+				opp-1201000000 {
-+					opp-hz = /bits/ 64 <1201000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_TURBO_L1_0>;
-+					opp-peak-kBps = <18671875>;
-+					opp-supported-hw = <0x07>;
-+					qcom,opp-acd-level = <0x882b5ffd>;
-+				};
-+
-+				opp-1126000000 {
-+					opp-hz = /bits/ 64 <1126000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_TURBO_L1>;
-+					opp-peak-kBps = <16500000>;
-+					opp-supported-hw = <0x07>;
-+					qcom,opp-acd-level = <0xa82b5ffd>;
-+				};
-+
-+				opp-1025000000-0 {
-+					opp-hz = /bits/ 64 <1025000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_TURBO>;
-+					opp-peak-kBps = <16500000>;
-+					opp-supported-hw = <0x07>;
-+					qcom,opp-acd-level = <0xa82b5ffd>;
-+				};
-+
-+				/* Only applicable for SKUs with 1025 MHz Fmax */
-+				opp-1025000000-1 {
-+					opp-hz = /bits/ 64 <1025000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_TURBO>;
-+					opp-peak-kBps = <20832031>;
-+					opp-supported-hw = <0x08>;
-+					qcom,opp-acd-level = <0xa82b5ffd>;
-+				};
-+
-+				opp-951000000 {
-+					opp-hz = /bits/ 64 <951000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_NOM_L1>;
-+					opp-peak-kBps = <12449218>;
-+					opp-supported-hw = <0x0f>;
-+					qcom,opp-acd-level = <0xa82b5ffd>;
-+				};
-+
-+				opp-843000000 {
-+					opp-hz = /bits/ 64 <843000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_NOM>;
-+					opp-peak-kBps = <12449218>;
-+					opp-supported-hw = <0x0f>;
-+					qcom,opp-acd-level = <0xa82c5ffd>;
-+				};
-+
-+				opp-801000000 {
-+					opp-hz = /bits/ 64 <801000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_SVS_L2_0>;
-+					opp-peak-kBps = <12449218>;
-+					opp-supported-hw = <0x0f>;
-+					qcom,opp-acd-level = <0xa82c5ffd>;
-+				};
-+
-+				opp-759000000 {
-+					opp-hz = /bits/ 64 <759000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_SVS_L2>;
-+					opp-peak-kBps = <12449218>;
-+					opp-supported-hw = <0x0f>;
-+					qcom,opp-acd-level = <0xa82c5ffd>;
-+				};
-+
-+				opp-693000000 {
-+					opp-hz = /bits/ 64 <693000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_SVS_L1>;
-+					opp-peak-kBps = <12449218>;
-+					opp-supported-hw = <0x0f>;
-+					qcom,opp-acd-level = <0x882d5ffd>;
-+				};
-+
-+				opp-636000000 {
-+					opp-hz = /bits/ 64 <636000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_SVS_L0>;
-+					opp-peak-kBps = <10687500>;
-+					opp-supported-hw = <0x0f>;
-+					qcom,opp-acd-level = <0xa82f5ffd>;
-+				};
-+
-+				opp-578000000 {
-+					opp-hz = /bits/ 64 <578000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_SVS>;
-+					opp-peak-kBps = <8171875>;
-+					opp-supported-hw = <0x0f>;
-+					qcom,opp-acd-level = <0xe0285ffd>;
-+				};
-+
-+				opp-539000000 {
-+					opp-hz = /bits/ 64 <539000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_L2>;
-+					opp-peak-kBps = <8171875>;
-+					opp-supported-hw = <0x0f>;
-+					qcom,opp-acd-level = <0xe0285ffd>;
-+				};
-+
-+				opp-500000000 {
-+					opp-hz = /bits/ 64 <500000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_L1>;
-+					opp-peak-kBps = <8171875>;
-+					opp-supported-hw = <0x0f>;
-+					qcom,opp-acd-level = <0xc02c5ffd>;
-+				};
-+
-+				opp-461000000 {
-+					opp-hz = /bits/ 64 <461000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_L0>;
-+					opp-peak-kBps = <8171875>;
-+					opp-supported-hw = <0x0f>;
-+					qcom,opp-acd-level = <0xc02c5ffd>;
-+				};
-+
-+				opp-422000000 {
-+					opp-hz = /bits/ 64 <422000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS>;
-+					opp-peak-kBps = <6074218>;
-+					opp-supported-hw = <0x0f>;
-+					qcom,opp-acd-level = <0xe02d5ffd>;
-+				};
-+
-+				opp-390000000 {
-+					opp-hz = /bits/ 64 <390000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_D0>;
-+					opp-peak-kBps = <6074218>;
-+					opp-supported-hw = <0x0f>;
-+					qcom,opp-acd-level = <0xe02d5ffd>;
-+				};
-+
-+				opp-357000000 {
-+					opp-hz = /bits/ 64 <357000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_D0_0>;
-+					opp-peak-kBps = <6074218>;
-+					opp-supported-hw = <0x0f>;
-+					qcom,opp-acd-level = <0xe02d5ffd>;
-+				};
-+
-+				opp-325000000 {
-+					opp-hz = /bits/ 64 <325000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_D1>;
-+					opp-peak-kBps = <5285156>;
-+					opp-supported-hw = <0x0f>;
-+					qcom,opp-acd-level = <0xe82a5ffd>;
-+				};
-+
-+				opp-274000000 {
-+					opp-hz = /bits/ 64 <274000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_D1_1>;
-+					opp-peak-kBps = <5285156>;
-+					opp-supported-hw = <0x0f>;
-+					qcom,opp-acd-level = <0xe82a5ffd>;
-+				};
-+
-+				opp-222000000 {
-+					opp-hz = /bits/ 64 <222000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_D2>;
-+					opp-peak-kBps = <2136718>;
-+					opp-supported-hw = <0x0f>;
-+					qcom,opp-acd-level = <0xaa2a5ffd>;
-+				};
-+
-+				opp-190000000 {
-+					opp-hz = /bits/ 64 <190000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_D2_1>;
-+					opp-peak-kBps = <2136718>;
-+					opp-supported-hw = <0x0f>;
-+					qcom,opp-acd-level = <0xc22c5ffd>;
-+				};
-+
-+				opp-157000000 {
-+					opp-hz = /bits/ 64 <157000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_D3>;
-+					opp-peak-kBps = <2136718>;
-+					opp-supported-hw = <0x0f>;
-+					qcom,opp-acd-level = <0xe22d5ffd>;
-+				};
-+
-+				opp-125000000 {
-+					opp-hz = /bits/ 64 <125000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_D3_0>;
-+					opp-peak-kBps = <2136718>;
-+					opp-supported-hw = <0x0f>;
-+					/* ACD is disabled */
-+				};
-+			};
-+		};
-+
- 		gxclkctl: clock-controller@3d64000 {
- 			compatible = "qcom,hawi-gxclkctl";
- 			reg = <0x0 0x03d64000 0x0 0x6000>;
-@@ -3629,6 +3899,73 @@ gxclkctl: clock-controller@3d64000 {
- 			#power-domain-cells = <1>;
- 		};
- 
-+		gmu: gmu@3d6c000 {
-+			compatible = "qcom,adreno-gmu-850.1", "qcom,adreno-gmu";
-+			reg = <0x0 0x03d6c000 0x0 0x32000>;
-+			reg-names = "gmu";
-+
-+			interrupts = <GIC_ESPI 368 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_ESPI 369 IRQ_TYPE_LEVEL_HIGH>;
-+			interrupt-names = "hfi", "gmu";
-+
-+			clocks = <&gpucc GPU_CC_AHB_CLK>,
-+				 <&gpucc GPU_CC_CX_GMU_CLK>,
-+				 <&gpucc GPU_CC_CXO_CLK>,
-+				 <&gpucc GPU_CC_HUB_CX_INT_CLK>,
-+				 <&gpucc GPU_CC_GPU_SMMU_VOTE_CLK>,
-+				 <&gpucc GPU_CC_MXG_AHB_CLK>;
-+			clock-names = "ahb",
-+				      "gmu",
-+				      "cxo",
-+				      "hub",
-+				      "smmu_vote",
-+				      "mxg_ahb";
-+
-+			power-domains = <&gpucc GPU_CC_CX_GDSC>,
-+					<&gxclkctl GX_CLKCTL_GX_GDSC>,
-+					<&gpucc GPU_CC_MXG_GDSC>,
-+					<&gxclkctl GX_CLKCTL_GX_MALU_GDSC>;
-+			power-domain-names = "cx",
-+					     "gx",
-+					     "mxg",
-+					     "malu";
-+
-+			iommus = <&adreno_smmu 5 0x0>;
-+
-+			qcom,qmp = <&aoss_qmp>;
-+
-+			operating-points-v2 = <&gmu_opp_table>;
-+
-+			gmu_opp_table: opp-table {
-+				compatible = "operating-points-v2";
-+
-+				opp-556000000 {
-+					opp-hz = /bits/ 64 <556000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_D3>;
-+				};
-+
-+				opp-788000000 {
-+					opp-hz = /bits/ 64 <788000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS>;
-+				};
-+
-+				opp-825000000 {
-+					opp-hz = /bits/ 64 <825000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_SVS_L1>;
-+				};
-+
-+				opp-880000000 {
-+					opp-hz = /bits/ 64 <880000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_TURBO>;
-+				};
-+
-+				opp-917000000 {
-+					opp-hz = /bits/ 64 <917000000>;
-+					opp-level = <RPMH_REGULATOR_LEVEL_TURBO_L1>;
-+				};
-+			};
-+		};
-+
- 		gpucc: clock-controller@3d90000 {
- 			compatible = "qcom,hawi-gpucc";
- 			reg = <0x0 0x03d90000 0x0 0x9800>;
+> Signed-off-by: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
+> ---
+> Add extended IOVA context bank support for nord's CDSP cores,
+> mirroring the kaanapali [1] and glymur [2] extended-mapping series.
+> Each of nord's four CDSP instances gets its last compute-cb
+> (compute-cb@13) designated as the extended context bank.
 
--- 
-2.55.0
+Please rebase atop
 
+https://lore.kernel.org/linux-arm-msm/20261213075441.37369-11-shengchao.guo@oss.qualcomm.com/
+
+Skip cover letters for single-patch series
+
+I don't think the driver/bindings part for handling this ever
+landed..
+
+https://lore.kernel.org/all/2e26e864-1f17-48b1-b84d-17057e7a343f@oss.qualcomm.com/
+
+Konrad
