@@ -1,56 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797313076;
-	b=o9s7QfHqeU6zjX82wYkFzu/3iqGmSUsQv5p/DCcUTsVZAKe2GHCq02E7bxkqyshKrvDF
-	 apnqmE+5DA+0B1rPVCjEv3Kjdg6p2axMtOGQ6usrETTyvQFSi7MAmYqtFnaXjJTmPKHZg
-	 wHTDBC4XoMeKzNwGcSorX8rt+a7mvuyiEXy6X/rL1vBK4vqZphDrFNUUlZWrH1lKrwWql
-	 2XVk4K8QeT2SF3BMPgc8hMWrRETix/JEh75fiYtwG/TPPCxKhFrUhGMZitg0GlPVjJETE
-	 PRoZhng6R9gJU2Nbx3dnMiGXY1eqPEwJ3LCMtXdxVmllllL1VEvm1B0A6madpFsz31Q==
+	t=1797313921;
+	b=bhhc6otAr+N2F3sTDEeqTEDe4kxF56zk1PvyNLPtYpaRomvezKkhPhpnB70L4UE9jIkf
+	 txzcdtJXlvCudZsGMixnpk3h44ro5PFCOiZRuPWluVgXhxmZe7j35DsX6SmTgjM1Ue9fb
+	 fKV7TtSHi9qhVo5+qFuuCtwN710VQqsdVtKKmsl21u8pkpuWSNPy3prUxL2rw71LklsvO
+	 utVQcDhjBTrP2hx9oNWM0+977YzXRnqhCZHvozextPHo8R82nZ+0E8/bb32rT2vJjwMzT
+	 6Qm50iDGdyFOXqhXSBjvpSh7aD/soXrx8dAjJNUlnGY4zI4MFAKckH8s+2KCxGQLd+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797313076;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/IXmU664kyyWtd/8Pz1ApPP4Ka/qRiRXPsW5wtr5OlI=;
-	b=slTgf4KO3re1crD8grwccKJDHdxfUQrbZ3fSiIspRjvnZw9YnewR3stwts8S5KDNaiIo
-	 BpvVVXQW0LcP9oOXNxoyMQaLkgfcoEOvskfRjM3MwyEe1m3hCcC6Nuo4aze3EiHHYfHxq
-	 M6togk3BTlWfkW0WRcHrSWUU96vVsiNrA5DieSZh6xFwO/cqf2MSTU7+BeEeK5r9OaP2/
-	 KPy9tarkyV7fWwJw2tmmma+W4lLvdUJuDgnseblAZNF/Z791sXxGWrEml2rGEJoKcp3ID
-	 IYYjWHcRtvADnFMPNu4fcDOZbF8sh209F/Xh8MWN2bkRBHMpY+lZC4pZW7eMsEtq8LA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797313921;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=WmqIqLzw/uxdsD5g8FeRvJbn10lbzfd3kUVSZ7CTOAo=;
+	b=jzyiJbZUJ0jvWh/vL8z9xIGPa8jnNZqORZ6OWCpsUNveOFonlu4VqKB0Dx6JZyTeQy1t
+	 Tl29nHGAgDMtgT06Sqqz0ISbLcpnNf6Y7eUpoCDREmMICx5pMGI2xe38CARH7KNAaLe6R
+	 5+WG5BG0uWLs+p02dW65gXxJi1ZEes8bDIzH8qcxGtj6p2ByJrpx5fae3yh6ofapNzy5z
+	 M2pSS4RF6vSDTSGAgxkNzZx+rn2sk180sWgWf+tdQIHo2ZG3HgeB3nmjKk7ssVb/4dMGy
+	 6kmPYGs/GvK3vPqoTle7c6L1uDJJ9jXaRKvm3q+gc5Ec7D3v22LMEfHZf0nUzV11fYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVOBSwoF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40611606A31D;
-	Tue, 15 Dec 2026 05:37:55 +0000 (UTC)
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b="Ir4/Rf5i";
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 39DB3606A31D;
+	Tue, 15 Dec 2026 05:51:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39DB3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVOBSwoF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1125D1F00936;
-	Tue, 15 Dec 2026 05:37:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797313075;
-	bh=/IXmU664kyyWtd/8Pz1ApPP4Ka/qRiRXPsW5wtr5OlI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NVOBSwoFhviEwJalWHsEteMII+Tau8VPX66effkShahFlrSHgxVJ7R3EHGj9ui0JX
-	 JB7pCTpF8uK6tTZkvFcyRgbBaFgeQvCMaDwamlb1rDKmkZk1ObPUMizzlEPvr5k2Uh
-	 DUO4c+VuJKafvm4uo/ils6x+hpdBGSOVKEpD+9TyPF4JxnhQx7fyGvYg2NKVSLmHyI
-	 GYS3TXMIy0l/YOE1Knojf+87M7HYcb+auFta/7syAIGY5xuaBJc8GD+UlfBBJwWnp0
-	 7C2m9xu4N3+b8ex7RnW/wAMopeU5TPnGA7GX5QovQsZ+DFLywLNzqYotwq0JoBUFG0
-	 Voub4gsuqfYnQ==
-Date: Tue, 15 Dec 2026 06:37:52 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Devon Openheim <devopenm@proton.me>
-Cc: Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org, 
-	Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>
-Subject: Re: [PATCH v3 1/2] dt-bindings: arm: qcom: Document Motorola Moto
- G5S (montana)
-Message-ID: <20261215-unbiased-delightful-quokka-fc4e3e@quoll>
-References: <20261214-b4-montana-dts-v3-0-865f84ac41c8@proton.me>
- <20261214-b4-montana-dts-v3-1-865f84ac41c8@proton.me>
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Ir4/Rf5i
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=WmqIqLzw/uxdsD5g8FeRv
+	Jbn10lbzfd3kUVSZ7CTOAo=; b=Ir4/Rf5ic3F+p/Lvkb7FO/P67iIGbE2L97eyj
+	1T+lAND3AoS8DZukOz3Ht253eQzoc++KvDFm0VrMY84swNflWMrqMnZH7cefQbaM
+	joMdG3Ow7A0YmdPJXBjwJU9ue3V+no1t/eKXcSA/R+289L+AitRGFhcJP+D2bsoN
+	88K3Es=
+Received: from [127.0.1.1] (unknown [114.214.190.185])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgD3bzR11SBrfQllAQ--.258S2;
+	Tue, 15 Dec 2026 13:51:49 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, konradybcio@kernel.org, lumag@kernel.org,
+ abelvesa@kernel.org, Bjorn Andersson <andersson@kernel.org>,
+ Rob Clark <robin.clark@oss.qualcomm.com>
+Subject: Re: [PATCH v7 1/3] dt-bindings: display: msm: mdss-common: describe
+ additional block resets
+Date: Tue, 15 Dec 2026 13:51:48 +0800
+Message-ID: <179731390898.2248249.1404454949053631449@mail.ustc.edu.cn>
+In-Reply-To: <20261215-married-asp-of-artistry-bc5aed@quoll>
+References: <20261212045832.2974122-1-xiaqinghuan@mail.ustc.edu.cn>    
+ <20261212045832.2974122-2-xiaqinghuan@mail.ustc.edu.cn>    
+ <20261215-married-asp-of-artistry-bc5aed@quoll>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,26 +68,37 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261214-b4-montana-dts-v3-1-865f84ac41c8@proton.me>
+X-CM-TRANSID:3pYKCgD3bzR11SBrfQllAQ--.258S2
+X-Coremail-Antispam: 1UD129KBjvdXoWrJF45GryfKFyrCr4fZF4fZrb_yoWxArbE93
+	W2qr4vga93XrWvgw1rKrWavF4jk398ZFykZayFq3WIg3s8GF15Ca4vk39Y9F1UZwsrZr9r
+	GF1akF4a9a4aqjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbakYjsxI4VWDJwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
+	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0
+	cI8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
+	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMc
+	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY
+	1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_GrWl42xK82IYc2Ij64vIr41l4I8I3I0E4I
+	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
+	WwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
+	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
+	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
+	IYCTnIWIevJa73UjIFyTuYvjxU2XdbUUUUU
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARECB2sgfCUFzQA8sz
 
+> Some platforms provide more than one reset for the MDSS hardware block.
 
-On Mon, 14 Dec 2026 07:42:15 +0100, Devon Openheim wrote:
-> Add the motorola,montana compatible for the Motorola Moto G5S,
-> based on the MSM8937 SoC.
-> 
-> Signed-off-by: Devon Openheim <devopenm@proton.me>
-> ---
->  Documentation/devicetree/bindings/arm/qcom.yaml | 1 +
->  1 file changed, 1 insertion(+)
-> 
+Only SM8750 has a second MDSS core reset (DISP_CC_MDSS_CORE_INT2_BCR).
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Only some? But you change it for everyone. You need to restrict such
+> properties per each variants.
 
-Best regards,
-Krzysztof
-
-
-
+The shared mdss-common schema describes one or two resets, and each
+variant states its own bound: the other 28 platform schemas set
+maxItems: 1 and SM8750 sets minItems: 2.  dt_binding_check passes, and
+dt-validate rejects two resets on sm8650 and one or three on sm8750.
+This is in the next revision; it is not posted yet.
+---
+Prepared with AI assistance (pi coding agent); reviewed and edited by me.
 
