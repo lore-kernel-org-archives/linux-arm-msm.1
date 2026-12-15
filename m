@@ -1,64 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797366956;
-	b=EUlfC2fAXRGj3fiwt2V7Y0nJpMiR7iHdLnlJzmgYNE3v4V8YDI6MHxc6qe5zcl4FVdrD
-	 VulfvT4DmwSQu4oIXRxOpeTRXcUc5qNu8/hZ5NXPbpxc5UEDy/nu4lUll7zQtUKj8xRFt
-	 GopgvKFJrqzTF9FHBUg2Nv97SX1o0ax3zOfB9SGvGMWQitb7tpfH7+BLJfQuMd2gZuV9F
-	 O9bxbjj+l8gkn0+7RvfDQ3H8YaO/LXZObzo7xQ9h4d0+ghJ2OzmFWRfpdgnjHm159AaYU
-	 tM5jnX+ODTgRgGZUoafhnE/pduHNs7qGT/oa1IKJ8KMnfPUX2I/YFu9MlYnDCxQMYaw==
+	t=1797367995;
+	b=HxYTQiY6hb1BhUoV8rYv6a75YDwU8AeNozTzyjxHYXSsqQi2IH6g8s6XSgiKLi6CA7Xb
+	 fFD8FhPimfpnDE1t+ksiIYRSIXuMU6B3YfBz8ZTs5B9MR0+DPSJaYXPs6D7guYMMOYzwf
+	 iB5rGtKXfWwRQx+7VCZaLK5yrraAfHh1Mvg96cxRqQgZsg8OGJWLkrJXJ1RHH5nMxAT0A
+	 80T9HZxGnAhxiBUZcv/ylauOnXkRVBreMMQXXQE11b734wYQ++mOSNrrhDenEC/i89KWA
+	 Yuox9MJvz3CrhEAw9PRMDq63KOClcJdmy000lt5zTBKvzq/NRw89rQh6i448wFi+tNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797366956;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=efJU/lr+fwPBpzfNgN0LeUpxd4DS9UaHUMsoh0zYe9g=;
-	b=gz/cLjGLvQvdgofXckEZQSfShDss/xf1tGz3wxFh+BwssO1c1qnVyKESwbdEZETlC3sg
-	 p0bsBQGSFo/ClVm/GRGTvKSr9UBiERJ1NVrOeKMvSSeVzr9szDiXssP5aRibvqQs0/tI4
-	 CL2WgmzSD+wIx6/KOLTSUponf8qJZ+Hv8bPd9ROoku+vwMIiDqIbZWeDl0lozL2rSm9oZ
-	 LJjmBlfZc8pjTucBIJHGyBIGXy7zDjT7od2BvXOTrA9kgeRh/7stbQLwl+c8BE/iEQXRX
-	 cqMPPK9LYRCK4EQEnS4+8RFbHJkUxbV+uxpbEUq5P/hatUlUQQuYz/ITtYRFeFJ0gvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797367995;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=5hF45aUtYI3ryKGErWOixRR0f8OTsfvCJNYtBBQOU4w=;
+	b=3uxzOaKkJ1FWCZMKVKxB7YUxoZRv1LJz8r+M2Oy7tr34AkuXHL01aLKCFY5zI7Dxk2Cp
+	 kpfR/mghAPqPSu6vBVP7ZRhCtu4OiGBsZp14oIMk1GEfh5b51TyvsupetqX+8P5/kKZRY
+	 tkMqoy8xh6fXY1WjXT7RykUSnkSBESiGaIrQ1P0/qsNW6l01gidD5CxeOHHbD20UTxYTJ
+	 5h1quhjVzfxagaKTHS8ld7CIi9TWG8GFfM9LEqxfVoRNEClpRV7cTI5uzx++pyPrvyKMK
+	 s8HzxXEYZanFR0y3BY+jEy9CJfpyC9UkNuy38XGDlbbEBJFzlWTNXyXrUgoSyVUBaOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGzTNBng;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TLOtXzRj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3AF3606A31D;
-	Tue, 15 Dec 2026 20:35:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23CCE606A33C;
+	Tue, 15 Dec 2026 20:53:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGzTNBng
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC2C31F01568;
-	Tue, 15 Dec 2026 20:35:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TLOtXzRj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F5671F01565;
+	Tue, 15 Dec 2026 20:53:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797366956;
-	bh=efJU/lr+fwPBpzfNgN0LeUpxd4DS9UaHUMsoh0zYe9g=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XGzTNBng4h34d8bQh9tskcAejfp9fdcwnlvUo2KkBN0RU1FcGXe94GyUOVl+WjNF3
-	 1/tdV3fG0y6qia2JhPrdpfWGr99y1sMFqHFP1i4q/MoXn6XksIxWOfEvRIf0qoGiJO
-	 LQKU+3wbKVh4RzumpnuSKcbFIUg4L2u+CySyGD0kCkdokADWNK0Pir4q4cXtt7SX3e
-	 BzhPrz8MLtc1VIv1QKm/ZDwzW3nXGxcE40zCT+zeVM0N/ECP85YYg/u/iEQ25awmXV
-	 58YEBy7wTAOSVKsrIV2W/w/ZC+sB+0feh96IZSiIS1ke3BUx8xlhFjA+6z+T4nkonT
-	 OQ4JT+/KxMdjQ==
-From: Sasha Levin <sashal@kernel.org>
-To: Yun Wang <arsenova@a7snv.com>
-Cc: Sasha Levin <sashal@kernel.org>,
-	stable@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
-	ZhaoJinming <zhaojinming@uniontech.com>,
-	Michael McAllister <me@michaelmcallister.org>,
-	linux-bluetooth@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: Re: [REGRESSION] stable 5.10+: hci_qca oops in qca_close() on unbind; please backport 21139b3ac62a
-Date: Tue, 15 Dec 2026 15:35:33 -0500
-Message-ID: <2026-12-15-1-daily-reply-0015@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215115054.4052254-1-arsenova@a7snv.com>
-References: <20261215115054.4052254-1-arsenova@a7snv.com>
+	s=k20260515; t=1797367995;
+	bh=5hF45aUtYI3ryKGErWOixRR0f8OTsfvCJNYtBBQOU4w=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=TLOtXzRjQ/UC+QIatIv9Vu4Crwz8cnyhAkDOCgqArYuCMuWH3NO60O6/cBpR5yW38
+	 R9yzdRUFLPkJwLlhBCSNIbPL0FutjL46CJ+HQqxGvzAjHFxy16neEHoaXttXgPManW
+	 p0LzUzdbjsSkm6JYN4timsVWNYFeUHTLqFqihDVWrIJ1RP4/Nos12ozZndYXhpIizC
+	 pjecHFr3dIFIlP/kboDRYk1xXNOgtoFSGqCHG7z28IEG10DVjkWe2YSdtW3MayGQsB
+	 D07fn/pNFQAK1/Oe3L8c+Q4y6RAbb8G1RA5BLp2BHuTIpWvbO2YhI6WADhxhiNmkn2
+	 CZP/sZdDXQeJw==
+From: Mark Brown <broonie@kernel.org>
+To: srini@kernel.org, Yong Zhang <zy349931@163.com>
+Cc: lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, 
+ linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261213214402.18351-1-zy349931@163.com>
+References: <20261213214402.18351-1-zy349931@163.com>
+Subject: Re: [PATCH] ASoC: qcom: q6apm/q6prm: publish driver data with
+ release semantics
+Message-Id: <179733581015.5619.11951419965177694771.b4-ty@b4>
+Date: Tue, 15 Dec 2026 11:56:50 +0000
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -68,15 +60,46 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1150; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=Pj/Sc/PcdqCGQlOSt/vLYws7FrjmShbvc3UctZUF8ec=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVV2z/8S5r3Vb7iVGz2/WK2Dv5Es8s+H7qGbvn1KT7x
+ w1ufjN06ChlYRDjYpAVU2SJy+J+WV/yeg3fwYVtMHNYmUCGMHBxCsBEOCUY/kdnnjx5xt161sbg
+ PP/Eeq6DjQtqA5Xmr/x09+FZPvf7Nv0Mf7hqmF6WTJq72Oe6ePphyZ3zzq/X0QxgdlzVNuF529m
+ 5HBwA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-> I would keep 21139b3ac62a queued, since the oops it fixes is much easier
-> to hit, and send the backports once 0b70f26a31f3 is in mainline. If you
-> would rather hold 21139b3ac62a until they can go in together, that is
-> fine with me too.
+On Mon, 14 Dec 2026 05:44:02 +0800, Yong Zhang wrote:
+> ASoC: qcom: q6apm/q6prm: publish driver data with release semantics
 
-Thanks for testing this!
+Applied to
 
--- 
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+
+Thanks!
+
+[1/1] ASoC: qcom: q6apm/q6prm: publish driver data with release semantics
+      https://git.kernel.org/broonie/sound/c/822f34b6506f
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
 Thanks,
-Sasha
+Mark
+
