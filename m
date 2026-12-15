@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797310818;
-	b=HfePIXwctEAdhBiXFAK6DzRQBcg/HntT6TEMfDJgY6Gjz6Ih8c1xTW2FelTCob7YzWbT
-	 CEzj0fsVTIN66gETxcfbs/sF192NJC3tWTe8lRnbfVkKBqyHZ35ghvM+vOydBu+Y5lEq2
-	 H/uBqUQxFoYcQ4xJOGh4VEsVnMhlUTULlxyxH3c2Tjm0Yoa1ecEltgzzzfZYCE+ECDOvd
-	 vZvl9d0+bhbrq90B0aGrTx+qFuxzKcW3f62i/j0PzH1EEzocVWVuBXciJycBKY+ZxZHhP
-	 3FekZdlckQ9tjiWglQgJAxMFfkTuI29kB7b7lk5o/fPGhICDw21RYUkRkzXv5djV3qg==
+	t=1797311031;
+	b=YpLbswj3IQeP7S3gv0uidiyZtCTOFsD93JHxGglDTGRx999hIqw4gr5UnxpPm3wnsGPH
+	 U7Wx7MY9uPm2iuC1Pn5R8tGYtX+a4bvnQhut2JEkrZNXzieLfOxt3aBuso/t3RRNd/q5M
+	 fn+vamjhLBngEtWjPvxQEqFHsTi7rs7AR3WrZcULjt0wthhih31jQkzEXVzO+bAT4IvD8
+	 BQuG6rMVMD4iFMc3Q6M/DIdHcCm3cFgmvi9Abyx00d0Q0wi7kLub4yccTGSNXdqDp/aKB
+	 c/brTItaVGOEade5RipecG9BijyskViLSSk1MOUM4FchIQC6YNsij6V7bJ85t4t/CzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797310818;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797311031;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kS/BqH8tJHg/syR+6Y3sTFoMGKXgefbib+36AampKIg=;
-	b=nSsR6HeW8VSRvrh+D2bS2Tz8SeSTagcgqM5/vAj1x1+4laY/DbPiXO+lwTuOYZM/c0gT
-	 WDG4p31XcyepETVPHBdEz6Tky9RfDD1SMwSDh4g9GaLqXfAdGAhBSAxuMhLEoXovAuu9N
-	 uISVZ/B/WmQk+OWVj9WVKcn/0OsluFrqcSbUrtQIS+aVr23kdwHg5RTaZ5fySr0HaydP5
-	 q5aPiFYzKUrPsRHWmsa9y1IH4xbVTXX6oGENIMwgLuw4wvA3VTEUTvtc3kF9znvYzJErR
-	 GPO8UpwpjD83hnSboo62VvoF1AYnfFYNqQY1I/X5q4hhYyDdYQC4H4TuOuDgZ/iF1mA==
+	bh=PxfJFqQkjwD0T97AR1hCKRmsh5LEZ/f6tNyqxXT0F2U=;
+	b=VrwHrgO7z20ScvG22z6YMbRf7oJip1Kn6uM00LoqWOQS0pYURPmx8sqbAt+RDEn3bD/f
+	 yjUVgYkiGvkVR8aL9e2fe+fEeDqo1d0IfHZ/6JpIONa9rq1mFwupt/NgTpd3csDIZoctE
+	 s3XHATdUIG6qC3JLtnBDvhGPmJV24nbQFsz/u881MDoQPnUZ0NCJ+qhdM+DDQ6D/AWaxd
+	 hprfGbzkL6k90Dnkr14PboszOgHA4WRhfi/nsXbN8dmMDvlW5iEARS7HbPzK4DdvxKsgT
+	 HKrr4HhrQhbOg7ZliCX/Q/lfs37qC02IErs0ChNe4b4BJK3CnB3IGYW4wl8L5P1/oew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9FCbdf0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PDjWAldR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 261A9606A31D;
-	Tue, 15 Dec 2026 05:00:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A34E3606A322;
+	Tue, 15 Dec 2026 05:03:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9FCbdf0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF9961F00936;
-	Tue, 15 Dec 2026 05:00:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PDjWAldR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6D061F00936;
+	Tue, 15 Dec 2026 05:03:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797310817;
-	bh=kS/BqH8tJHg/syR+6Y3sTFoMGKXgefbib+36AampKIg=;
+	s=k20260515; t=1797311031;
+	bh=PxfJFqQkjwD0T97AR1hCKRmsh5LEZ/f6tNyqxXT0F2U=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Q9FCbdf04RxOw2GC4f5u0rdmfSGP5thdA30El+WKPMmJaiOiKsbZwF0Cx1i+ovf5R
-	 uwNYMr4KMcctB7/Fq/cDmQcZx0VhDVIW4zjEIOCKVhqm6hQuduSVilSM/sfV6Ok9MR
-	 djcL5VgETJHzNc4udorgF8ug7xamFSjKmg7NdBU2LF0EDnt7eqxuODWJp2wyR83JIn
-	 y5EpECl68bLX+9R31szf0gSlTWejA/qKQIPgWYE8bNPuTQio6vTzfhkaE1IMHkBgWo
-	 e//dZRebtl6T9HGnslxIXV03cRdcxVhM6NLOLLlnkrZM0orWXrN1MwsqWhL81XfDM2
-	 fOSz2ScArofew==
-Date: Tue, 15 Dec 2026 06:00:14 +0100
+	b=PDjWAldRLJ6vfVk9LyEi4nAw7rAMEPO6n3o/1IzxfEXXDopc+Ot3jl4JVaVjglDWO
+	 TniiRlHOCdbzNMZD0VYlao+uEMCQyU+mL+bn257n6CkLdfAZeNro1KVLbw1CZUN478
+	 es0hEbNnfr65qJbyBVQPO9hdVVrQr0zz5V7VQAclpovoYuqLnlNI+ps8sWCH175Z6n
+	 JjZOuJUZk9X2zkcXKcmXhhl6mhUzOSxafLXCSd01v4BSaTzpt0YQPtYHW0s0eKWfwX
+	 5HkNXGmyzsBy1dUBdL3n5iYKiMfTl2RtD7GWt5seDaejmaATNHF+Fdf8jo5d792bjb
+	 AVd8xiHMspcOw==
+Date: Tue, 15 Dec 2026 06:03:47 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Erikas Bitovtas <erikas99876@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
-	Bjorn Andersson <andersson@kernel.org>, phone-devel@vger.kernel.org, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Stephen Boyd <swboyd@chromium.org>, 
-	linux-remoteproc@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
-	Mathieu Poirier <mathieu.poirier@linaro.org>, Nikita Travkin <nikita@trvn.ru>, 
-	cros-qcom-dts-watchers@chromium.org, ~postmarketos/upstreaming@lists.sr.ht, 
-	Abel Vesa <abelvesa@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, stable@vger.kernel.org, 
-	Manivannan Sadhasivam <mani@kernel.org>
-Subject: Re: [PATCH v4 5/7] dt-bindings: remoteproc: document SC7180 CDSP PAS
-Message-ID: <20261215-unstoppable-myna-of-inquire-783caf@quoll>
-References: <20261211-sm7125-samsung-remoteprocs-v4-0-6373edc3cf60@gmail.com>
- <20261211-sm7125-samsung-remoteprocs-v4-5-6373edc3cf60@gmail.com>
+To: Yadu M G <yadu.mg@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Robert Marko <robimarko@gmail.com>, devicetree@vger.kernel.org, 
+	Bartosz Golaszewski <brgl@kernel.org>, Guru Das Srinagesh <linux@gurudas.dev>, 
+	Conor Dooley <conor+dt@kernel.org>, Rob Herring <robh@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+	Praveen Talari <praveen.talari@oss.qualcomm.com>
+Subject: Re: [PATCH v3 2/2] dt-bindings: qcom: geni-se-qup: Add compatible
+ for Seca SA8787P SoC
+Message-ID: <20261215-bright-funky-ammonite-a547ff@quoll>
+References: <cover.1796846406.git.yadu.mg@oss.qualcomm.com>
+ <e798e364af988b8d3a224fd84b214dd5dc942c2c.1796846406.git.yadu.mg@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -65,21 +64,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211-sm7125-samsung-remoteprocs-v4-5-6373edc3cf60@gmail.com>
+In-Reply-To: <e798e364af988b8d3a224fd84b214dd5dc942c2c.1796846406.git.yadu.mg@oss.qualcomm.com>
 
 
-On Fri, 11 Dec 2026 18:48:02 +0200, Erikas Bitovtas wrote:
-> Document the SC7180 CDSP Peripheral Authentication Service which is
-> fully compatible with the one found in SM6350.
+On Thu, 10 Dec 2026 01:30:06 +0530, Yadu M G wrote:
+> Document the GENI Serial Engine QUP Wrapper Controller on the Qualcomm
+> Seca SA8787P SoC, where it is managed by firmware over SCMI and is
+> compatible with the SA8255P one. Also document the SA8787P compatibles
+> of its serial engine child nodes.
 > 
-> Along with that, allow the compatibles to only contain SM6350 CDSP (or
-> ADSP) PAS so SC7180 CDSP can be matched by max items rule for interrupts
-> and power domains as well.
-> 
-> Signed-off-by: Erikas Bitovtas <erikas99876@gmail.com>
+> Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
 > ---
->  .../bindings/remoteproc/qcom,sm6350-pas.yaml       | 24 ++++++++++++++--------
->  1 file changed, 15 insertions(+), 9 deletions(-)
+>  .../soc/qcom/qcom,sa8255p-geni-se-qup.yaml    | 20 ++++++++++++++-----
+>  1 file changed, 15 insertions(+), 5 deletions(-)
 > 
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
