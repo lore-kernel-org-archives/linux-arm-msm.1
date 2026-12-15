@@ -1,79 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797333031;
-	b=tJhzzFaWP/42TyVjMwalSpIZfh3UUVWf0uYk3p36gFZH0sWNYgDWX81ZwB/LSy8cK3Kn
-	 D236dcEKt9g4XLePbsYa0CChPJ3un8YIGzXR9MQ798VcCnagmYKuwAKOCcMEDC7D3I+Z/
-	 az00sbto/Bw1sYvdo7NJ0d97tr0iRaAfudKZ60ZSNtZ2Z3GFjfG1ZhhnQz3Cenr2G9dLb
-	 SUv7oWlj1tV+0cdTkUm5jGHtCkmqOIL+NQaqCmzYEjtj+K5Gj0wsrJ40zPKiE4YPgfBCJ
-	 tC4xLY1mvLQ1nBWsFJIos5e0FxQQ+jniSF+yGLq11IuI4I1WfCwzOJnuRkwUkdKaDQw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797333031;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=2bxFbkXd/C22Stqz4q3pil/ToRGrK4AUJVeS7MtID6M=;
-	b=NQ+toovU43q16Qk+O+x0KrImM4Ex80Rr5uTcegS63SG8AnPLCvnTR7RP2zRdwl1fsM4C
-	 DSaI932eBWXfHNxkCnBPVAi2zX/bCbBwIjclSzqxkT+1C2w73hnybh3Jh1lEAL90Lu9BQ
-	 gsGVkcF4MqguJBZopI/NB8Ifj8jxKGOi8KIO90NAbD7ljnWpQjCND5LZ+GulwHIIPouK9
-	 OcXPQ17Y37qjyGZZGFQjbr+BFtKzWlVlOH+kYWDG5frNPAt24L6tGd/vykrEdsbAq5hc1
-	 pOaA8zZ0Y7k0gLFYcUkhN3JxSaIMHhQCq0V/asVnlphDw25JEYsl6JfP0SCfpUIzAdw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e7I8FiuJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2FDC606A32E;
-	Tue, 15 Dec 2026 11:10:31 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e7I8FiuJ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797333031;
-	b=DeQ205QMM6YpaMLzipbY/2ZfkHGI/7S/RResdrKo8KI1PdnTyM9BM6eNaVe+9qOOlZiy
-	 SzsTrujcxLS5NZtVpXYKhZDo6lJgEI5E1i2jexHEQm81FSs3rZPAd3pogeNhXKpMbLJNp
-	 xzbAr6byuAWzNaoQdj2Hdkr9g2RQTOZMjPN1C+vOIWsb+0r+SZSD72hnYk/QaLZeeYy97
-	 wADKnj4PPLgKuhvupwekQaJmz1VEpXQhPF4dgsIcy/uDoysNZzUa1zzw2Z/QZJ3+UvCyz
-	 v9XgxltNyNEnMl8jpJpCAcWAFCbX3tpFncqXnznxwYFX/DqijkTZxQOtlSYmcnw6scA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797333031;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=2bxFbkXd/C22Stqz4q3pil/ToRGrK4AUJVeS7MtID6M=;
-	b=KsUemNuddKACOxCDOc5JJgc0j4pllgpYtEcEvqCJfMWXPVFIEAud7Gl4BfY99SgBjI3o
-	 15zJrVLQMUsaq91fL3UTdFyf/kopB1RUQChabbcrs/obn/6NikUqfibPvseWm7SSfeqKt
-	 5mekAlIlSrQndWbMlUHDltBnmVr6JZaXCC04HmSWTL4XfR/sj8DUyem2MTM4T5WHpZuZr
-	 O1uYVO786AuskmUGbnLUW7QPxeYMW1lDL3Ico91cjLThduglqeYgLMPubBXJdJIaLtigH
-	 MqkwuJDzf9slzYKIO7sn/Jc6RODV5BozDswSqec7sBDEaaDkxz7iEJkZJ9Ek+Z7bHcw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797333081;
+	b=jbvEZfhLv4NcFXQFOZvPPprYqyyoRrWlGfodKNkMXerREtWw9fmpPmlGvjSmlIEKK1c1
+	 f8rjTaefB04/+rNt3XZ7YG8cYNTH8iOEQYIZmVU0nydXFQiaAXk/ho2zGyKlVi1kVjqSc
+	 sJXPttOkpU0+8/8ZNbTPSFl6sJV15qnNeBeBRvvG/yw7suQwejjnEaY1rQHSkLxGvmLsR
+	 Kj8ACslDmsm5X4gFHPXCiA/p41xf0qQHphu6so0i27GHnTokq6K9y2V3aiP0pW7LjZfI8
+	 5nymSdpXAahhNvOPcIebVe5uUeWaGC0NVX5JTGyTWiiYmYOA/i9SQL7hZBMAIvY3PFA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797333081;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=h1uD/oHwTq4zjPLqXtppbgwSgCz6Y/EVjgpEGxm4zk4=;
+	b=h8MsEwiCbwiy/xtXv+rV1U2QKb2NG50LOxqQ+UUPyyzrBGyDadTqNEaydGeBNz7kiI+6
+	 wBeLb0WH2b0LJ09xNG6GMSUHWAmLZd/1z52whQv9hu4laxcZVw0Kn7nMnWBhEddXueFGO
+	 BHGwHGeWExR5Bt+Kfb8A/jPCYkjixy/Cz/Lb483kvhs5NQI1G57TS9EermKLvF3Lo0saj
+	 deuFV+MCbIaxuU+1qMbcuQ7vIA/ApAj+YXjrNecZsBgMJ8XKOwGINfc9wQdIFAk1EMpY7
+	 KKPjw/lvyqlcMpWV4tS+XVl1jD4HLTHrLCBCobY/oVhzCD93ctoQs9xfgn/NWyLbOXw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i7djUcy9;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=a5CIqi7V;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 23A081F01567;
-	Tue, 15 Dec 2026 11:10:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797333031;
-	bh=2bxFbkXd/C22Stqz4q3pil/ToRGrK4AUJVeS7MtID6M=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=e7I8FiuJlo0vpgXN9GcNA7gBRbQf61PWmKqRZcq1iAiB6iTjDbmCLvVFY6mFMl3f2
-	 NUqyhf+djNaFRAEDdnTEWGnH3Q7QA0FjSfaZbEGzlRP55w2/QuPPpsbtv1iGBT6XI3
-	 uZNgoUWN+TRoxWeW5uTtL3aWdhKbRIIFQvyKK71DinbBpJq7bYGEC0R347LqQwmqam
-	 5jEcYHeVyYCgnzyBdmnvc+7yEjIrCu9XazkqtbeIzy5WaS7Gh06psKjOSoFEGyW2wt
-	 xyK+fE+VELqp+EwsHXVOShMNOyvbm6tmt7y330NPKFO0Jfu4KE5hiNnocLqA5XH5Kj
-	 I1o1tyXoZFxrQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 97286540CB;
-	Tue, 15 Dec 2026 11:10:30 +0000 (UTC)
-From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 11:10:30 +0000
-Subject: [PATCH v3 2/2] mmc: sdhci-msm: Disable clocks when runtime resume
- fails
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2C33606A322
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 11:11:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2C33606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i7djUcy9;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=a5CIqi7V
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF9JN8w726508
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 11:11:19 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	h1uD/oHwTq4zjPLqXtppbgwSgCz6Y/EVjgpEGxm4zk4=; b=i7djUcy9EXanCtKZ
+	0kkkKTkjuJLEuLsTi3pjLPSkCNCE8mF6jng+o6LTGkHxQXHsHryox4VUoddtdEr3
+	5rLesD9fc4ZQHd2w4lZ62+QcJhkBj/kU7iBfBOcffPnCKMyWmw6oHpFRuXUXhKNI
+	pStlsW7aa3w/pp10IBP/FEpuGCkhmRIeOFiga9TiOoqV7adhfjUqVHA24LHjPGxk
+	XPqEqKwb36wvT8tWc9NRnaWdCzUh5xTxwUWZHmCP6KdgvY8b1k0lXwGxi+7zhBWB
+	AA0TwkWNVCFoG7FwezRWHAeRU2oPze4NaL/88xlPg68DT4aIwKTfE2vOFIUCN9K/
+	TXeRfQ==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjtuhtdce-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 11:11:19 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55f5dd405cbso1499711cf.0
+        for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 03:11:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797333079; x=1797937879; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=h1uD/oHwTq4zjPLqXtppbgwSgCz6Y/EVjgpEGxm4zk4=;
+        b=a5CIqi7VdgiFiaXxxXvvIHVxe0oZ1uy6udQfxj5JDmuBh4CKjqu7vE5tyXYNuL3rbq
+         vz0w6Q0NF40q9uAsNVae1fCoHqwr4ELG9JPZbD/vQ8eRJcktdk4XpcyDwjCQdnGNQF4q
+         lG+oOnBDH+QW+tG3XBBdsdWXJGL+fRTx3gmYL7PqqPd4ALxJfJefHGeuX1wT74GiUGrQ
+         peTdyfRLl9HibtUaaWsS3uwrOZsK6AXz3JeFK4a727oO0GXsMdkI1X7O+fxAIaN/AXHh
+         eSKYXu0nGC3Y7oCahmFUPqU6zsT0xkTxAfmq/rkN3oKcx6Ps0a5FYBDIH7VZRblfjrKT
+         efww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797333079; x=1797937879;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=h1uD/oHwTq4zjPLqXtppbgwSgCz6Y/EVjgpEGxm4zk4=;
+        b=tN/GFyZ909/IZyNR98/pYYEB4mGcKQ/SfpxWxlPd/jhR4cqKfolOFpYiK+sx0Oa7b7
+         vs4vS3aY+4cGWaJS4m0OxvPNG5/XfB8C+Qabhg6GHbXb56ayYDwe8U43hkWNuebeL6RA
+         JgqsqB9+2+qkd7RJiDNflVt7JEyx1KLRtuIiL5GThzBnxDk2HooBmGRqaOGfZf2/LWdF
+         X/d5UizBMMCBkuNirDug3bjsan7kHAIC76nPRDedWRozMcXP9jokxO5rkitBgP8K++zq
+         HW63g9oB5wvTFSjnmdx7bF0S+AK4Fk1HQvM5k1ITJBGFXRErRrzXdW2k1jjJAObUzeBc
+         WJaA==
+X-Forwarded-Encrypted: i=1; AL+hErFX2uV6Kk3zzVYlIF0NKjoSEf7TzDhjV6ixIapc9ooUa7LpaGwEWQ4xaxUBtzf53bA65vpASRwaoq7KeTyJ@vger.kernel.org
+X-Gm-Message-State: AB4q+uGTOXT9cCw0muxFFkf95XuUgymqGLTzBzw/36rbvWJMzFTONspA
+	YHjfH2focWLTbKboqOwUHolBuNHTzL274FqpFaJwO1B0E/2a9z6+dYgCOc530MLkIpmioybVca/
+	ehQ6zG21vyK0mc+/l48mnK1XzMlw2b7XxwG9Q6MAyq2hoFbU9aCKjT8tXMpqR15gUk4SN
+X-Gm-Gg: AZFdTZdpp6352Pbub+lCUhTQq7LqzUxuWvm7Dz97eZPmGg1ZI79yKEbgED8jBsi6yUv
+	oZDd2LEEj/fVNU7GYVQBOvQNY+7cjLu/Gn9ildx7lKfjEhN/W6EGD2MTbOEn8OL1ph3wVYlrv3s
+	MRSRJ/Cl4JFLN+S1y/wwnD3x1pAfVz7+7PHNHPoIS40Ea87JWT3EQkFld4eVn6ApX2XuzTAyA48
+	FKbgCKyrv0p/2fUBG8ySlmC+LNRZX4sAqW/sMu0NA1iHpYMvpByTHSv+hDd8QteD21arypYP+On
+	75nrcmjn0Cdb7eKmVGixlUxzB1tu/d5+cGb6l6C45bp1qV+yUADQbcxPBixaHXHKM2jCS/cJxTt
+	0CpsyGlDlVSgft0+nBN8it2EgRZAtzPfKa7u5PwOAcPhQHMmAYQBIGoKTwqF5PSz+We1Rl+8=
+X-Received: by 2002:a05:6214:acc:b0:921:11d5:cb93 with SMTP id 6a1803df08f44-92423b55f8bmr44106526d6.4.1797333078729;
+        Tue, 15 Dec 2026 03:11:18 -0800 (PST)
+X-Received: by 2002:a05:6214:acc:b0:921:11d5:cb93 with SMTP id 6a1803df08f44-92423b55f8bmr44105846d6.4.1797333078199;
+        Tue, 15 Dec 2026 03:11:18 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8060f8c32sm581903a12.28.2026.12.15.03.11.15
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 03:11:16 -0800 (PST)
+Message-ID: <9867a6b8-7217-4625-8699-31055a4efb4d@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 12:11:14 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,137 +115,58 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-sdhci-msm-v3-2-f29a635ae302@gmail.com>
-References: <20261215-sdhci-msm-v3-0-f29a635ae302@gmail.com>
-In-Reply-To: <20261215-sdhci-msm-v3-0-f29a635ae302@gmail.com>
-To: ulfh@kernel.org, adrian.hunter@intel.com, 
- konrad.dybcio@oss.qualcomm.com
-Cc: linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-mmc@vger.kernel.org, andersson@kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797333029; l=4071;
- i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=83vZq6MoS1p+d/aOaO8aTDOdXK9uLeIS0vIqGBwoiYA=;
- b=DYrsO74CI4shqyXKxsqpljHjDHEKqb0jYccC1FeOF+jSfF4D5y4icnCt7fyoCbNqkgYFcdPig
- Fpr+ERQ2DOnC2/0iBijKMAeZkp0xuMCBS0L8m0XbDz8B5jpBcJqsxGB
-X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
- pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
-X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
- auth_id=1498
-X-Original-From: Suyuan Wang <shyckless@gmail.com>
-Reply-To: shyckless@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] usb: typec: mux: ps883x: Clear the connection status
+ after power-up
+To: =?UTF-8?B?UmFtw7NuIEplc8O6cyBNaXJhbmRh?= <ramonjesusmiranda@gmail.com>,
+        Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
+        Josh Pozzolo <sweatshopking@gmail.com>, linux-usb@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261212211059.95984-1-ramonjesusmiranda@gmail.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261212211059.95984-1-ramonjesusmiranda@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0NCBTYWx0ZWRfX67dkX1cdVJjF
+ HXCKuo/2dpw8ShDy4GflaoM2VKchL8AlWSBLhWtjHh+ylYdBH7IzOjVNTEBOeN1RyqdrX2tuLbv
+ C4gBV0j5ETmNW2ZN625dd2dMwrSAsZhbbkWhHXv7Xq+Uc7ItN3KHy0nR1YP3Bzg+kHzc4EivRPm
+ yx/aJehcgezyo7LX1OdxavaCyyMGooYFJFS5tbKlnyVMsCqMN0PoRu+hTPjMLMb1WCoCAPldciz
+ PLNSaiGwsLO9xg0zCqPUd16ELirlEp9NFij8PvAH3fl8Ln1GFsgGO4Vihc4U2LGJ2EQabXPB8zA
+ dVugFZ5XQr4JrDF75H0qWZnzijIN2+LBhRK9m3ih75ekVzjMpYkUbxTmoEKqiQc5La87YJO17ax
+ ozkS+dlUfFeHEhwWZkjdNUCECuLisfhGAeAiKde3JplOfcOnU97MgLbd6f4X4QZPxbHfZM9s+m5
+ 3Fp8QXcJgI9t6avKh9A==
+X-Authority-Analysis: v=2.4 cv=KZ5HIgYD c=1 sm=1 tr=0 ts=6b212057 cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=pGLkceISAAAA:8 a=qIHr-xOVDqqNRcy4wPIA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=uxP6HrT_eTzRwkO_Te1X:22
+X-Proofpoint-ORIG-GUID: BEAsjkiDN8lXPTNtCdF1hK8M-Kfqjgr8
+X-Proofpoint-GUID: BEAsjkiDN8lXPTNtCdF1hK8M-Kfqjgr8
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0NCBTYWx0ZWRfX48v3bJ9qAt2s
+ PvML/CwvevfxZjtgzE7H57P2O9GuV4zErtUweeB2W/xuRF/EGsdVnpjIPPDfQK9ypjqTU2kZkzM
+ ppMyvL4xGyBCezHakDQDcJzeMBYQJBk=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1015 malwarescore=0 spamscore=0 adultscore=0
+ bulkscore=0 priorityscore=1501 lowpriorityscore=0 phishscore=0
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612150044
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+On 12/12/26 10:10 PM, Ramón Jesús Miranda wrote:
+> From: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
+> 
+> Since the retimer is powered off while nothing is connected, it gets its
+> final configuration right after power-up. On a Surface Pro 11, a USB 3
+> device plugged in with the reversed orientation is then not detected at
+> all. The normal orientation works.
 
-sdhci_msm_runtime_resume() enables the bulk clocks first. If restoring
-the SDR DLL config or resuming the ICE fails after that, it returns the
-error with the clocks still enabled. On the ICE error path the OPP
-performance vote also stays in place.
+Do you get a pmic_glink orientation and mode event beforehand?
 
-The PM core then keeps the device in the suspended state, so
-sdhci_msm_runtime_suspend() does not run and nothing disables the clocks
-or drops the vote.
-
-On both error paths, disable the clocks first and then drop the
-performance vote, as sdhci_msm_runtime_suspend() does. On the DLL error
-path the vote has not been taken again yet. The OPP core returns early
-in that case, so dropping it there is harmless.
-
-sdhci_msm_remove() resumes the device, accesses its registers and then
-disables the bulk clocks. If that resume fails on one of these paths,
-the clocks are now off at that point. Enable them again in this case, so
-that the registers can be accessed and the clocks are disabled only
-once.
-
-If the clocks cannot be enabled there either, remove() still accesses
-the registers, as it already does today when runtime resume fails to
-enable the clocks. Handling that would need changes in the SDHCI and
-CQHCI teardown, so this patch does not try to.
-
-Found with a static analysis tool and checked by hand.
-
-Fixes: 21f1e2d457ce ("mmc: sdhci-msm: Re-initialize DLL if MCLK is gated dynamically")
-Fixes: c93767cf64eb ("mmc: sdhci-msm: add Inline Crypto Engine support")
-Cc: stable@vger.kernel.org
-Acked-by: Adrian Hunter <adrian.hunter@intel.com>
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
----
-For stable backports, this patch needs commit 01f5ac9f01b3 ("mmc:
-sdhci-msm: Resume runtime PM before accessing registers on remove").
----
- drivers/mmc/host/sdhci-msm.c | 27 ++++++++++++++++++++++-----
- 1 file changed, 22 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/mmc/host/sdhci-msm.c b/drivers/mmc/host/sdhci-msm.c
-index 399cc844ef5b..f270f265131b 100644
---- a/drivers/mmc/host/sdhci-msm.c
-+++ b/drivers/mmc/host/sdhci-msm.c
-@@ -2925,17 +2925,26 @@ static void sdhci_msm_remove(struct platform_device *pdev)
- 	struct sdhci_host *host = platform_get_drvdata(pdev);
- 	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
- 	struct sdhci_msm_host *msm_host = sdhci_pltfm_priv(pltfm_host);
--	int dead;
-+	int dead, ret = 0;
- 
- 	pm_runtime_get_sync(&pdev->dev);
- 	pm_runtime_disable(&pdev->dev);
- 	pm_runtime_put_noidle(&pdev->dev);
- 
-+	/* A failed resume leaves the clocks off, but the registers are used below */
-+	if (pm_runtime_status_suspended(&pdev->dev)) {
-+		ret = clk_bulk_prepare_enable(ARRAY_SIZE(msm_host->bulk_clks),
-+					      msm_host->bulk_clks);
-+		if (ret)
-+			dev_err(&pdev->dev, "Failed to enable clocks: %d\n", ret);
-+	}
-+
- 	dead = (readl_relaxed(host->ioaddr + SDHCI_INT_STATUS) == 0xffffffff);
- 	sdhci_remove_host(host, dead);
- 
--	clk_bulk_disable_unprepare(ARRAY_SIZE(msm_host->bulk_clks),
--				   msm_host->bulk_clks);
-+	if (!ret)
-+		clk_bulk_disable_unprepare(ARRAY_SIZE(msm_host->bulk_clks),
-+					   msm_host->bulk_clks);
- 	if (!IS_ERR(msm_host->bus_clk))
- 		clk_disable_unprepare(msm_host->bus_clk);
- }
-@@ -2978,19 +2987,27 @@ static int sdhci_msm_runtime_resume(struct device *dev)
- 	if (msm_host->restore_dll_config && msm_host->clk_rate) {
- 		ret = sdhci_msm_restore_sdr_dll_config(host);
- 		if (ret)
--			return ret;
-+			goto err_disable_clks;
- 	}
- 
- 	dev_pm_opp_set_rate(dev, msm_host->clk_rate);
- 
- 	ret = sdhci_msm_ice_resume(msm_host);
- 	if (ret)
--		return ret;
-+		goto err_disable_clks;
- 
- 	spin_lock_irqsave(&host->lock, flags);
- 	host->runtime_suspended = false;
- 	spin_unlock_irqrestore(&host->lock, flags);
- 
-+	return ret;
-+
-+err_disable_clks:
-+	clk_bulk_disable_unprepare(ARRAY_SIZE(msm_host->bulk_clks),
-+				   msm_host->bulk_clks);
-+	/* Drop the performance vote once the clocks are off */
-+	dev_pm_opp_set_opp(dev, NULL);
-+
- 	return ret;
- }
- 
-
--- 
-2.34.1
-
-
+Konrad
