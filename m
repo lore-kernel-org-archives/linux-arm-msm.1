@@ -1,45 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797309828;
-	b=mz53ctqRWMdpVEznLOdTCtDD50z9/LFxw/h5iL15nAZ0oEx16px3pTE6WdKxYuiwApQv
-	 YamRVGrpgcNFw44JuhSL6IVThmvMjTiNruYeNhAmqUfTaZOrXMQdpAc6NE40wFl4meqQI
-	 Hsz4eh+WSfWqq7Kbf0OYMRQ62aWR1vW8KpCxKJ/YDbXxAM6uxiCXBcwt+UdS54V2ph5yy
-	 KSzjFdVB/VCFID4Ii/wVBIhEalH03sehbHFQj8os3FzawGVNX5lWhOUZbQXzNNB/MnfPR
-	 WlNbfIS07txvAk2uYB7ZR9t8Qupw8QKhIyh5tL1N1HVJ+QUrOgR2+mYx0VV3x05SS9g==
+	t=1797310223;
+	b=FS8D1rtUyQr29W9SKoqZOl5+XVNagWlgiiDTcfKMnJpgbpgA2sUvV1laqgmRoruN0oqJ
+	 eUfq/Lq91J5GD8fRCp9AAp2Cy1ftIXwNwav91gFFWhtYL7Na6umHTgxg/gk1iohwzgX3T
+	 R23Md/atfNku7NblK2+BJGJ3tGBhjFXVFxV97PKbsiJWJE73tCGDrsUiT+vfSUqxzSdIS
+	 i6IWtg8ChY1GBgJ7QixJoRNl6QGvZpRPmH0ZQOcdK9hw2SDCp1uzXSKSahHqOSheDsjtZ
+	 E+TPzPsSxKw3rNXU+Suyd5Ms3fQRBORCpITur1hHMGGwGWy9HMDq5Oqz4e7S6FuKUDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797309828;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=ZR4syZ1j+x322ZRhxjG2ylkVZoHuwBFUx2X02LxgZns=;
-	b=k/2pMMVtenUoWckFojvQcbIWUxz4vXTj7ufmLwF3qrFQRwj8auA45B/eqdkfYFbP0wkC
-	 3fa2Gq9qizw71GIbhlUl+K6F5iCguJIbqYamVJozkrbjSxfcq/fPY8W1t8ioyEQC2/yrT
-	 aoSmDyyRNG4jqwHC9Ui37PWD8uMBd7OIkbi5fvJogauMfNt+6uml+BW7TdyTc5hgvETC6
-	 Yw0WMBmHJMNbm2Cl5Ive+EPAPWEKysXPD7hv2j6n3x1qToaBUtMlhD+X4810aFLajampW
-	 mj/eXPanQ4rJJErU+g12aTBy2CKQRMNhJFKt/urFNH+r96rjPD/SoF8Zby9cZx+71LQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797310223;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=YgTlR0/OIj79PhyicBZ0HX6XyOBdy1TFOhujsk/Myfo=;
+	b=pJux4SbzHhV3y2hPEooc/dVokCsZg+wHpoxx/9xKcrLaKxU6xRNcmfGNH4qjlkBiAE8s
+	 s85d++McGLmnMEfKhK9kXKF5uT3ID6r16aF9JrOnpXS3uKs+3rnh+bRJoNdF1xj5D4kke
+	 Vxmk7r7k9BgxGPI5kFJ3niflOVVd7cB9v855LrO7GdutXQtTFkvCXkVLCpr9eoPwCyYks
+	 XvX46xMmgoGwQhunWQRFiW1Ye2x9qKiZ4JPE9hq3w+4xpKCqHSa2f+Dz8dbeZhgV8t+lw
+	 5eOPIUxmhZcY4IxJO3RpQPi0n4IdpMet7zTf+TEelPk0qDsktEa0DRLSs9LxsJudLdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GXuuvD+g;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhfzPKDr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E10EC606A31D;
-	Tue, 15 Dec 2026 04:43:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A36D8606A33B;
+	Tue, 15 Dec 2026 04:50:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GXuuvD+g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12AC61F00936;
-	Tue, 15 Dec 2026 04:43:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhfzPKDr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5418A1F00936;
+	Tue, 15 Dec 2026 04:50:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797309827;
-	bh=ZR4syZ1j+x322ZRhxjG2ylkVZoHuwBFUx2X02LxgZns=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=GXuuvD+gMcmEXu+fcDHDr47e+LTxNvVFMEMCYpttmZ+u6T7R660491wedI7ux12kf
-	 pqoZuK7Yd3EIlEbBncVnS4Erm74ciozJc9uEXP3Py78vlYOr2twSCAAP5yKpa+mi+q
-	 ZZYQjX2SY/meuvUyRYfvKaBgpRUdynD2by65hWMRqoBBMQIwBz80B661KDEWk5lHWf
-	 M2WUKShnkPpJQ2PCtDIpaMUC1SYU94b2m72F6CqhIR2dogg99Ckt9ILBFQ3+f4SRJg
-	 wiD5xM7rAt9sali/8QOVFzfMNyNzmpSqQcw4cJZTx9sqoiASxOfXVLQJN/JZLf8kV6
-	 8/SjnqS0DOTsg==
+	s=k20260515; t=1797310223;
+	bh=YgTlR0/OIj79PhyicBZ0HX6XyOBdy1TFOhujsk/Myfo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XhfzPKDrIPwc7+Hqa/QjAh9oS04mAS6PrLep7lDAh9NuOeCtqcd+MNr91Fad3xAHy
+	 oxGtXECvlMUb29ka9Nm0f4IdMRfU+PlQtrdlfhqWyyrOT8nMO2V1KJZ1vlyzdC5Rxk
+	 SGwRAVA2WKFLGVN8HsPAMqI+7K02s6F8r2x0iLTveJh++LfU01uBUphB0Rzj4MODw7
+	 bCjKoFTfcaDT88IHZFtN8G7BjqWGUrMfG+k/YD/WbGdafvwFtV+4gfOtWYjPUPnv02
+	 pazKPndOkZvMth+XhnBccLuLAxQHYiMsy1NsVXEr64fzj7QWSiiZlG5u0EXg4nlRpT
+	 Xo1eEvBy6NFSA==
+Date: Tue, 15 Dec 2026 05:50:14 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	freedreno@lists.freedesktop.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	konradybcio@kernel.org, lumag@kernel.org, abelvesa@kernel.org, 
+	Bjorn Andersson <andersson@kernel.org>, Rob Clark <robin.clark@oss.qualcomm.com>
+Subject: Re: [PATCH v7 1/3] dt-bindings: display: msm: mdss-common: describe
+ additional block resets
+Message-ID: <20261215-married-asp-of-artistry-bc5aed@quoll>
+References: <20261212045832.2974122-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261212045832.2974122-2-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -49,50 +60,16 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 2/7] dt-bindings: arm: qcom: document Seca Ride
- boards
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Yadu M G <yadu.mg@oss.qualcomm.com>, 
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261214-seca-base-dts-v3-2-b0409c8f564a@oss.qualcomm.com>
-References: <20261214-seca-base-dts-v3-0-b0409c8f564a@oss.qualcomm.com>
- <20261214-seca-base-dts-v3-2-b0409c8f564a@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 05:43:44 +0100
-Message-Id: <179730982453.23258.1204559599512062668.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261212045832.2974122-2-xiaqinghuan@mail.ustc.edu.cn>
 
-On 2026-12-14 15:29 +0100, Bartosz Golaszewski wrote:
-> From: Yadu M G <yadu.mg@oss.qualcomm.com>
-> 
-> Seca is a Qualcomm automotive SoC and a less powerful cousin of Nord.
-> Document its two Ride reference boards:
-> 
->  - Seca Ride, built on the GearVM variant of the SoC, where platform
->    resources are managed by firmware through SCMI.
->  - Seca Ride Embedded, where the operating system controls the same
->    resources directly.
-> 
-> As with the Nord SA8797P Ride boards, the board compatibles use the
-> SA8787P part number. Both use "qcom,seca" as the SoC fallback.
-> 
-> Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
-> Co-developed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> ---
->  Documentation/devicetree/bindings/arm/qcom.yaml | 6 ++++++
->  1 file changed, 6 insertions(+)
+On Sat, Dec 12, 2026 at 12:58:30PM +0800, Qianhui Xu wrote:
+> Some platforms provide more than one reset for the MDSS hardware block.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Only some? But you change it for everyone. You need to restrict such
+properties per each variants.
 
 Best regards,
 Krzysztof
 
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
