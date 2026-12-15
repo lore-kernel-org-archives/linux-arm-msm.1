@@ -1,123 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.38
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797348311;
-	b=cgTmDXPdJ1R/3joZU0vTC0OhfGM3N3fu7pT3MjXO2yqshRilS6PL+jc7WWCXmeMSjLm2
-	 7mg7cz+tk1/xUED2hX4ZM90KYWWjKIsjys4/OArBeb4nSluiaQ103oliWwjkSjHF5GmSl
-	 El9Ijih6ViDBL9KJL+FUGphx0plWSHP2Zd1UFk1CV2eq6hakOJ2BOWom0qzSD/aIpxvBE
-	 OSy09okWXZHNLsYRq31NDg2RTdevyqFVHVYVAxhXqOZZtjgk0VHemKWTqhxOk6lm0jD51
-	 R2t+37ui+o3LNFTCWr+BvfImEiVAA+U5+GTImwE4jSAjSXQG/Ze0pcpRGf35WCpxWCQ==
+	t=1797348339;
+	b=f6hlvszIVlN2UgmeDmf7nB6yaeMsKxOmIRr3v6KnF35lke7EYRYr+JWB6iaQ7fymQhyY
+	 QtQSLeFbBe9vn4FzxHX0JI8+7sspe/knPV7R09S4zHZ1igdcXlDwBzxTc0UwB79XnIm96
+	 Mg2UrZJP5rmSXkXxRDEBUwL6F1j+khCpkIT7FN1WR7bAKHRd3JPnIOW5ZvJ6Pcqof79ba
+	 uyXHshWkK0dP1RDqvsotSIcw3ElrZXfukR8N9VxdE0M/DA1JV1DweMY1w9Rk840EXPOXi
+	 LwQr8b6AHEUfTzOlC84RPp+gJoM9rT7sOZBHekRn5/HLuM6HDCC52PSz2UioovaBL1Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348311;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=6te8KA193RbM0JCJ7Wlai22oqaoIbiMQhJEOKkd141A=;
-	b=bEVfQsvu7GASSf4NbAYO9heu3+wF5QUkhozKNrfnn8r85Ru/rwxIXZPG2g1/Vm0JWO5d
-	 YtKAK+R3/YRlsRCnk144RC7yHLgRqlUqZoaL8YWDMVnuX+Hd7fXJX9L/KfBR4IhuI0IHS
-	 H839QQ9dfFxF4+1lrBN2zmF99XY7rbJnguqcvLuoNyFFKFUS7B5UVvw1iR3mc851lTgRT
-	 PzoLl7TruQMqZlS0/0KlloZjlsoxVw91+yG8Z4OSFRgwBuDsniLa4lb2ChTh0i4ROyiza
-	 tjibllDQvhbSJUoCW/2aWcso2OvSm1C7SIah7YyraTfeKbjEiLHWju20z/MId3f4BhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348339;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=cOqoWnXbk8SigQCmr+F70ZsYaxSi+ZNtAiFaInrsA40=;
+	b=IwaYRgogJxduBMOi90mJoyf5bySdh2phxTi4eRQacFU9GorW4HvyKSLAeTNLGQAyYhvC
+	 yw6qs5fZI4644uOYtsMI2Ure4NFMuYhMtFYDGEaLEiNnQu2TJis8S7NVhM9zkly+ecUJc
+	 gsF1+wNIY+SGsj5aXKqcjkWB3n0fSvhFM+pebuDy5qU9MMFUCzu0SHi8F2tH7K1Q0bhnM
+	 84hfU/lh0FIxQFEvhEi4GHQw+Bpp4m7bmz2HH8L5pr7vWO+I9flLm+li91fEs5rRaQ7tc
+	 YE4aeKk6ebhXR7V7mncj/ZLKwuP6IlpT1M+ArpRX6LNTIKbYiD61tlHEXhOwENwmgYQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GmnlS2Tr;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cD9dk7lt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=LCJCD8yT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.38
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013038.outbound.protection.outlook.com [52.101.72.38])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 401A4606A324
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 15:25:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 401A4606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D7A7606A322;
+	Tue, 15 Dec 2026 15:25:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D7A7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GmnlS2Tr;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cD9dk7lt
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD183Y1238284
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 15:25:10 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	6te8KA193RbM0JCJ7Wlai22oqaoIbiMQhJEOKkd141A=; b=GmnlS2TrCLFpWyfI
-	nbM1trbUbKHlconZmttqy1GG3IfBDCpm5BFRnf5PCwUI0jVhd1EZSiAP5eiv3/+M
-	aFh4MjQ4vmK0NLFzux6gOk+IkH35j8K0eJmPBTCFG8oXBPtQUtpeon4ixGDs0o6F
-	xvIjtY9zZwIP+lOh3LK7BNLBQafUUoSKgOQq055+ycwb2f4M8B4pvgl2c+IThXsf
-	e0UDSqVvHX1ipN6VsNxMQ9jZ3yFsayYr+YluROc8Yv4gExhXBGaK4Gzyb2w9A5qB
-	FayTSMOg3gNVW+Fbb8xzKrAFZs0gRj3Ek/8rcCH1A1LJkWdqyu7IWP8tey3949ro
-	Zlq2KQ==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjy2mjm9w-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 15:25:10 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f17b9759d2so14422765ad.3
-        for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 07:25:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797348309; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gDI8sSLEcnITaWn8zKhCoyhVSWnZP3yhqYaA3DP2pGokvlCyTg9F7V4iWmWtr6N44s
-         J7bk7rahrSkm/ELWcsFlIp4LEo5tRfq4eWQRvIp+t/Gw2FjpxcR2JqwplDzbOTmcivLV
-         xOOAOB15mljQNlnN6oSsdxLPXK8bBBI4Qov2B4FADBloRy5rweSWbtTOtlPt+dwVsR+c
-         5JvstIF7wEFGs/+st0QYx5fsWpJCC53dTb1bV/H9IKMLurTlbjL/Aya1wC8DToYxSBw1
-         8A9ELjiaIklgfOodwvniRkDWEUx22nzOql8ODjoJZ1Pma8gsMg7udPwT5GUMTEivYyl3
-         XIZQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=6te8KA193RbM0JCJ7Wlai22oqaoIbiMQhJEOKkd141A=;
-        fh=Z+jcGI3Wu7OhbPnzt8zf4kX4uh7vW4flJrxjcjrM6zE=;
-        b=KUaQWzETtpSKrP77d2TrTe7DQuxhlDAVg2Nh77A6ObIUS+k9fWu1v19xlmXDbxK0eC
-         3G7Ds0MS8NIICo4CO4Ev9/XidIoMSsPFMNfVSxk03QcIXf9VaGRPVlcmlqQc6lkwVDbR
-         yF7ZZ8PzxnwAFXXC+0vR85/dZc4BCeK9thfpFCKLObywtk7BaXqqm4as17tjK2pOC07A
-         p/MWa8MR7X4nF62hE95h3Ptwx0Nr9saSC5ebQxvDnVSUJsAOLVgcr4OakQmbVBCG2v23
-         iYdFHhAr2p8YCKV3O4CLP9eiu0VYmTQvLN5DK67v98+nPnR7OteV/MHTywZIJFXR0O/7
-         R1jg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797348309; x=1797953109; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6te8KA193RbM0JCJ7Wlai22oqaoIbiMQhJEOKkd141A=;
-        b=cD9dk7ltzlbU99wB49u8PCN0H9OvuQOqhbUcbM4CpJ9O69JmepV0lfbwgAFcKUdO4y
-         p+tPC2l3i1W81L96jXEyWLdBktJaqxDqWH3ZdaYNXZR1E/Ryu9KeYqhI6lICM+f+a0Wg
-         MrSfue44prhcf6DqHm+S+U+0+Yw0Nc9Ns9SGeM7n1jJyzPDO/zbgOBOet45OH9muRCMh
-         aMx2576ttyyTMJDBUKMv0nqS77V1XOsuLS2vyme5QaJ1/WPp6JFnEI2QRueW+/a8QZXW
-         ljVHa2ZTUVWzTXm7Tq3dhzXiUd9FWI5kUdjMuEdGno9XBwAZcuhfTThXVBrCjksCBdwE
-         NVwg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797348309; x=1797953109;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6te8KA193RbM0JCJ7Wlai22oqaoIbiMQhJEOKkd141A=;
-        b=si2fj1UOmkTJfdQk+xPEkh67iJFCvzY+cfcw9G9ivO5+AZi8l6F1xMCFW2pkF4i5wb
-         Gbs/n976B++9LrTVw6fn+jZ2oNGu9wgzywr0AzAOwZ3VNfS+0DNEAh48dYJ5byC2S31M
-         3+TsVX28A91onsKxVkzBUlJt0641EWW1J0yp6gv7WgWVXB4Ti4z2WdrR/hYgEXSx+mmW
-         wfsjgKORE/+P3MwITI7cpSg3YmAk9xRVmb/HweCLCRU3+PU+6Zp3tYyLYMDi6uH5tnNP
-         g6tRkho1sjK/JPxfiXn62F1H8C/onmCfQbNR+SthMjzLZdGudeuRQhuGJhfENHiKQ8QJ
-         WPaA==
-X-Forwarded-Encrypted: i=1; AL+hErHnH3G83r8hHZ595YBp7QMcU4AYygDplc/QcQHDMwfXBpjdbM3Jy/C7WPtILOcxNUeoMbESKTCgkqircEvB@vger.kernel.org
-X-Gm-Message-State: AB4q+uGcP4Qb15Wb5M3kShXnI6rMy9C18U2DQZ+YN9ff3eUJXZiopByz
-	7JeibqjATzaDdOimFLUUqufI+h2qQ3Ky1KMX0ZmMxQugzwbnb2N8wLNCFVAMVOWb3hHYfegZfJg
-	aHJIwuOpcFVoSp7GTxyU5JCJ23TmSlyAESqCsL5/PYlB+DWhlc2so2OBA7YEmO7vQI7ILEGFs3g
-	Trz6m6FdxzBhDvk7SCJ1ic2NGpQBo9RLAjubOPwpC72vM=
-X-Gm-Gg: AZFdTZemuB7yLzdC/fgoBV2GWEUqOG6zxEm/sXKgupRsKer6DHOCkyEGQLeEq15oOWS
-	M7ySdah3g71dErwTR6LqTvYvjuwMkg6tPCI1nqmHzFKuAcX2ZKfAPH9tb9FApx9Ewocu5CHaX8j
-	h9vwmBquBuIOEioxhU7l5rnqJYP7qlful3HW0BPPSt5XiPovZtNPzV2tfenlO2pMeSt2WH
-X-Received: by 2002:a17:903:2ce:b0:2f0:b56f:d865 with SMTP id d9443c01a7336-2f504802db1mr29497485ad.31.1797348309028;
-        Tue, 15 Dec 2026 07:25:09 -0800 (PST)
-X-Received: by 2002:a17:903:2ce:b0:2f0:b56f:d865 with SMTP id
- d9443c01a7336-2f504802db1mr29497135ad.31.1797348308404; Tue, 15 Dec 2026
- 07:25:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=LCJCD8yT
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Sz42uTQMUQZeUeElhtjRa/OleqVm268ILll/VqHHvbnN9IPhobU/ha+xfZmEwH2brpDr3rc72vzYfpzTGTPdVZNpT6bPmTDnVoF7YKNF9PAdGgMEaFz+klcBYQNgKa4SMYAWOKPEHXFxkH8lzvBU3BFymFypD3CGrEJI0M3hUvWmRqFmC3R63NJFCoU1kzvckjNjqaRiZmJkGWuzEJoGbtEkUal644Qu+jKhGumKy83KxX/Z5h2Us8vI5NiwxnCCYf82KvUNk+iGNA9e/s2/WciTCzKB565R+naIl4dQNS28w702E709p53TTHTfhEXOgc14aeK0IOS9g0bwmyb86g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=cOqoWnXbk8SigQCmr+F70ZsYaxSi+ZNtAiFaInrsA40=;
+ b=PM9nZFc8kTDppnFplMU/JZeRkd3X6E1kh6wfuyyF+jO+Cb1yZYnhSsCliN9Sd/Q9RY1W8RNKCT+ZNabOkpyk9jRVGsI5SSLloVwqSWPGwNjdgM6jt4X3lZnN6++nsUzdn0znRdoiBrKZlCwMxXB0KUf2uTqMRyOOTKEEeO8hOXpoksa5UMkwHFfbhu2G8+L90+oCgRSuRZG27pXGJPwtvyHFQ2DV/dAs8jkoL2qgUFRxDAJuAmFl4tEqu4hTIZfjOutw2W+9b4h6RVbCkg7Dxmd4ukPipmkeQeQcRAJ8EA1WCATPXY1SC5I67pZ54VcIwu+UYt0Y0ajXcAv/Lzeh6Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=cOqoWnXbk8SigQCmr+F70ZsYaxSi+ZNtAiFaInrsA40=;
+ b=LCJCD8yTFM05NbFMpFQ4rjHDVMR0VUhZqNPVpy26p5uv9AYDbn+blWdBy3YVA5BVdtU2j1n5JIVGOzGfSO/EQ2LeQ48waFLqEgDfH4rMviTCiVRSNCof3QMrdG6xjfstfU5+444+CE5ENLnNzkzqAOT88Miu9gmywhZ/aGPvjHAYvmQx3kLPtgEl4rQM+qPhCQN45HykG9FnBoFh2TCdPtf1sZI4LbuiLxjwd+BKKg+F4I00LILK7pUddakamw//g/cEovKrBht0oV+Sbe8Rl1gpyFB4c6+OCMah4/Lsc5cafGJiv1iKUfrJhVKQX/+iK0g2T+mdyIHnJMCgWdGFXw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by AM8PR04MB7442.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
+ 2026 15:25:34 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
+ 15:25:34 +0000
+Date: Tue, 15 Dec 2026 09:25:24 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Wenjia Zhang <wenjia.zhang@oss.qualcomm.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+	Stanimir Varbanov <svarbanov@mm-sol.com>,
+	Thara Gopinath <thara.gopinath@linaro.org>,
+	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
+	linux-crypto@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+	dmaengine@vger.kernel.org
+Subject: Re: [PATCH v3 3/9] dmaengine: qcom: bam: Initialize idle pipes from
+ slave config
+Message-ID: <ayFb5HwMU8YN4OKL@SMW015318>
+References: <20261215-codex-qce-dma-bounds-upstream-20261201-v3-0-fba1486dbf2c@oss.qualcomm.com>
+ <20261215-codex-qce-dma-bounds-upstream-20261201-v3-3-fba1486dbf2c@oss.qualcomm.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215-codex-qce-dma-bounds-upstream-20261201-v3-3-fba1486dbf2c@oss.qualcomm.com>
+X-ClientProxiedBy: PH0PR13CA0007.namprd13.prod.outlook.com
+ (2603:10b6:510:343::37) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -127,97 +102,312 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261019-pscrr-framework-v17-0-69ea6cdf4731@oss.qualcomm.com>
- <85e8effa-dc1d-441e-a721-e4078388c9ef@oss.qualcomm.com> <A12AE726-6439-438B-B9E8-721179C47710@mainlining.org>
- <ax-ygsVKYVAGFGU-@pengutronix.de>
-In-Reply-To: <ax-ygsVKYVAGFGU-@pengutronix.de>
-From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 16:24:57 +0100
-X-Gm-Features: Aa3M54qevu8uVUMgiVpYRuZrQ2YSR9B79SgIBKEux0hvHyCIBkvwWxIos2V4JlY
-Message-ID: <CAPx+jO_D+RwSHBFpKGYqzctLQa7nDktZ5ecWG8c1qv_ucFZSpw@mail.gmail.com>
-Subject: Re: [PATCH v17 0/6] power: reset: Introduce the Power State Change
- Reasons Recording (PSCRR) framework
-To: Oleksij Rempel <o.rempel@pengutronix.de>,
-        Sebastian Reichel <sre@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, akpm@linux-foundation.org,
-        Faruque Ansari <faruque.ansari@oss.qualcomm.com>,
-        Benson Leung <bleung@chromium.org>, Tzung-Bi Shih <tzungbi@kernel.org>,
-        Guenter Roeck <groeck@chromium.org>,
-        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
-        Matti Vaittinen <mazziesaccount@gmail.com>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
-        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-        Pengutronix Kernel Team <kernel@pengutronix.de>,
-        Sebastian Reichel <sebastian.reichel@collabora.com>,
-        linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, chrome-platform@lists.linux.dev,
-        avaneesh.dwivedi@oss.qualcomm.com,
-        Umang Chheda <umang.chheda@oss.qualcomm.com>,
-        Ulf Hansson <ulfh@kernel.org>,
-        Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>,
-        kernel test robot <lkp@intel.com>,
-        Francesco Valla <francesco@valla.it>,
-        Bradley Morgan <brads@mainlining.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-GUID: NJXBUo-cNVHVegm0h4MflCTqXrNHDbTc
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2MSBTYWx0ZWRfX9+4Arjix+7Dl
- o34rG13AuNket4ST0XBVLu8UpDVZ9Zlnc75qE1MLy25Qlq0NSgnzR4UL+hOb7A2hC+j5QjD/352
- ZN/CKEZQ6UY6cYgH1tP59yrQcNjf/BYtYEav/0AHVXgK4FlVwEP5a/LLN3DLbPqPUN4nwMq5Csc
- 2dUjGfOAfHThvX8eWNx6+Z+qYnH/wWhnf58Mk864jE6PE14arub4jFNuMdvajIY3RL1w5sAOHQY
- EohVCrTQAViUgC7eA+lo42tdhUJajE8royQLsPA4OJyXvECUoyp38/9549YB97Ii3vczqdZWyzX
- HTsbl6E0aPW7593ytp0K9gBMrMHrKWUPeOgLrlYHgMZltAhajqJPIYRsPCZ0qdFfI8+3KGUlJZh
- RDILPje35/ZlJdnLJB3MKg2T8fXLEeVWjHcLp8HA7Wdza6w1YKlamz2OPhMavOuPEZyuKhWmcZ1
- IHCPyLE1WWgqs0GuvMg==
-X-Proofpoint-ORIG-GUID: NJXBUo-cNVHVegm0h4MflCTqXrNHDbTc
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2MSBTYWx0ZWRfX/Ayf2pNtyq5Q
- Hy3EtYHWsPpnTsKNYD2DUiqVMz/CeCHQUL2IWFAOPTa2h09lcniKYw6Nfo7pq+lhTH58EpNFGQa
- VKHHsLVw70bd0hHxfz67HdpnF5yThEM=
-X-Authority-Analysis: v=2.4 cv=BZlNQbt2 c=1 sm=1 tr=0 ts=6b215bd6 cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8 a=5rNmgTNk1nC7loBa7fYA:9
- a=QEXdDO2ut3YA:10 a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 bulkscore=0 clxscore=1015 adultscore=0 spamscore=0
- suspectscore=0 priorityscore=1501 impostorscore=0 lowpriorityscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612150061
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AM8PR04MB7442:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: a9f72eaa-056f-42b4-88e0-1181c693cc72
+request-id: c4c6de1e-d55b-4ec0-d2f1-08df5abfa9c7
+X-MS-Office365-Filtering-Correlation-Id: c4c6de1e-d55b-4ec0-d2f1-08df5abfa9c7
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|23010399003|366016|19092799006|7416014|376014|18002099003|22082099003|10067099003|261022105027099003|261022075727099003|261022113327099003|261021130227099003|261021121427099003|261021123027099003|261026121527099003|261021135927099003|261026135527099003|261021133027099003|261026140227099003|261022115727099003|261102123227099003|261028144727099003|261026130827099003|261009223027099003|261009221227099003|6133799003|56012099006|11063799006|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	6U82nj+R+r8ZPq1NifUcIIzfq37+fYULh6ZIOjoJnbYWcp25zoj8GQLv3fdynyhRCTTNAihMlRKYakcY9YgbWbRq7x9Sju4pUMJEHsDLBWbGN4w03zfwo2vpIihgF0VDyym8CM/7JMX29tNoZQN/IqbWfTB0avoMuZf/nFegC109lWre2sx4K6mzlGovNU//u9gs8rD1Mx+uRg4l6PS8uPP15kNxsimZpaOcfaGXyldW7vW39E626KU9EwnO54vl+E/1s0UxJBewRirale4y7wdrim9ugb6aHH1Mm2xo0tqZ7UIJY9Yofa30c2ZgxdtAAFcXZZcEsT9mKqAHeODqQORtJy6DD+BONTuUZtLN7pmzxins6g922vY37MwDWoCDYpheMIXPLAMyMQNE9sf4YKEAkl6T4jmmuvsmEHBt2Qb7dSrRsWcbKy9GfOAeL9spgBA5TFFM09HdDPreDoQIVe5A4nQOBe8YAOPbABzaUMk0X2Iay3be05Nuww8RsHoe3NoPDkWMp1lWNyQ/WCBeLTDQQXoIqV4lZwv1DXwgxgxbF7prMuL99KJ8SamU80uveLs5PlFn96OWqLQ+nuPw9bdxPRrFx6x7z62ifpI5SbPN/NKMAHyoOyoZNt1/OThaon5UWnPmjlbuXaJRC2hA0lIpB7UvIu4bi61ukycId+8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(19092799006)(7416014)(376014)(18002099003)(22082099003)(10067099003)(261022105027099003)(261022075727099003)(261022113327099003)(261021130227099003)(261021121427099003)(261021123027099003)(261026121527099003)(261021135927099003)(261026135527099003)(261021133027099003)(261026140227099003)(261022115727099003)(261102123227099003)(261028144727099003)(261026130827099003)(261009223027099003)(261009221227099003)(6133799003)(56012099006)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?yvMmxGLOrLt4O/msLMWX49xpkIrpgjPML0E/NRq+qFm4He7MX52VjEvUuqpk?=
+ =?us-ascii?Q?aUtPlFjm8LbW4Bu1wuaVGvoGj60LJuIJnXEOsgxfZTwChm+vFzkfuvXekhnv?=
+ =?us-ascii?Q?4TA2RRIcQuWZmO0qiLLBDtsBYrdy+Zi1Ra9Gt76jqONxv9wNcqCW+MZeg4WI?=
+ =?us-ascii?Q?kvFEBJta2dou3ix3anIfij9YX6Pic7wZMoUxHF09v/9J+EC+W8E4cuCO2ds9?=
+ =?us-ascii?Q?I+1C1iw6n1ZYGvcFHje4F4yNquwBaQHSvDijMYR5UqJ1v4w1URlyuVWvVEDS?=
+ =?us-ascii?Q?BzoAvQHBysc3PCct00MsvQZAHr4e0NPQlHm2IT4R1lra1Z2jsUBb2IIlxxZH?=
+ =?us-ascii?Q?ZMgZW74gO+4+eMCfDQP3hPvLerVWubhfsnoSCrckXk3Q3tm0zQcbZYJYSEgH?=
+ =?us-ascii?Q?CTe4RiJ/fIMaZDLl7+SvP3oxyPesIFa8URRuj4nY9zzbZe/HTllfadOkS612?=
+ =?us-ascii?Q?h4HnvJyxTeTobEeVEML+63rOdhIbkWVoDOkKDZEmK/ZSaOn8xrw/WYvwp2zO?=
+ =?us-ascii?Q?TbRSklzqqHc0p5x9AiHy0eCrRepVBVKPGYp/WKPQfjZhMSwAKtyrCqlUoFBd?=
+ =?us-ascii?Q?Jx3gVurUrdPTam9x99JFRBgaBGTm7oOoadC92W4rlbnRNXgH1tKEeEpPxlSY?=
+ =?us-ascii?Q?L0F+B1TFZRjvKtkFFQxIfh93w5jnTZJI00NGoC0aEWl/YpFsw8U3vrhIZ0/b?=
+ =?us-ascii?Q?WIYUbMII1OLMhKl/0zDAtuGpspV7sWKKr/iCaoGopgCDxLMEQKFoossSctxW?=
+ =?us-ascii?Q?wWpkFR9LrkreBg+ilBrZAM5bK6ROLZvh/CsgZNcct6aO+MhErCoxxk9KKXXQ?=
+ =?us-ascii?Q?/L7i1ci2Dn9jQ4Io3fCi2WvbbWIiCxpib5Z6GbSzU8YZLVI+RASAwShCByM8?=
+ =?us-ascii?Q?aRI3KDv08sVC6tBcsjUNI5ZZIeQtuZJCWxEdDWGWIvwwt2jYY2HqJRvau49/?=
+ =?us-ascii?Q?nJzCZ6M7jSN85sjvCJzaDdIP6kqTTsO8Cy/U9+TaySab6gsFfRA+AL6FkWxM?=
+ =?us-ascii?Q?QdLhezOHZO+V5KzX8khvvp46hgQymCzMSRIMGQDHNtlA84n7xc1qci6GSoay?=
+ =?us-ascii?Q?/9TX8VyeQ8eCFwfB6gn59iK/S1nf6bfj+XFI9zV5+LlrIQ1mPjMNr/fURagc?=
+ =?us-ascii?Q?ZF0XSvJWc+flMBuU1Apx/On/hTfDPFKydUqpCl6mnsXfbgyVEHJGUwk97g3Z?=
+ =?us-ascii?Q?xZjGLVMPP5JlHeNkUxoELVUgz0mysj1QYo55vyViIQN5/sFC5+TWJt59QxU/?=
+ =?us-ascii?Q?vNrNN9BHMEcWPB+DJmzo1xKH0R3YuY4lCAQFSwzdyAZEhKtxHAwNFaumWeZq?=
+ =?us-ascii?Q?lQYu12ztiqHOrUSuWawdg1ByRWA6jEJSi8r4+1vUd4K+ViOyL1tMmEKQOjdp?=
+ =?us-ascii?Q?He2lHXJt6moCNC155hkDSpuFDjP8FMRy2jTCqT9n5bFIrmOEdyGT+zSolEPE?=
+ =?us-ascii?Q?HVCH2Eo3MSfzkP1CLJ5bg7mNP79Y+t86pZLBUjwXgLb0K60ZlnRS5irIqPWK?=
+ =?us-ascii?Q?JjNqVPe6SgS4AUEHk3QtjQw10rDGyFA7a30g1Pbld9Z/4ybhdINAtXovZ9fn?=
+ =?us-ascii?Q?JS5BFWGNsRwhIPzQOe3Me5VSRPNKrOHVHWd7WX3vwMWz7uurBmjRmJ1vWFhi?=
+ =?us-ascii?Q?2ysJB8/7JcWufeCqFLi1OeT+/3G783ky3hCkNPWpYrE+li8mCymvxKpMeEDj?=
+ =?us-ascii?Q?1I0frACQdKsOjyzygwVei3kO2KT8po/3E1nP4lF+MROKjcSJl7t7Yfb0e7+o?=
+ =?us-ascii?Q?/m3XKNW3rTHAiCvijgoyjwmb1MJuAj3QIyDvrE62+x2PVVHKLMzd?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c4c6de1e-d55b-4ec0-d2f1-08df5abfa9c7
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 15:25:34.5794
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: dgbExLDhiWc431ar8iPOu20/Xlr80KXQttSn9QDeQMFgLXY8VoFlHWZTxT4q5Rbwo9Ihrgu2aHfzFUpuo0zoP2DRV9V/zXgSF9zuPNV4bTWi/wr3cWA7PgV3LRe7nK9f
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8PR04MB7442
 
-On Mon, Dec 14, 2026 at 10:10=E2=80=AFAM Oleksij Rempel <o.rempel@pengutron=
-ix.de> wrote:
->
-> Hi Greg, Andrew,
->
-> On Thu, Nov 05, 2026 at 06:25:29PM +0000, Bradley Morgan wrote:
-> > On 5 November 2026 18:22:07 GMT, Faruque Ansari
-> > <faruque.ansari@oss.qualcomm.com> wrote:
-> > >Hi everyone,
-> > >
-> > >I believe I took into account all the comments and got the different
-> > >reviewed-by tags from the different maintainers for the changes touchi=
-ng
-> > >the files out of the scope of the 'reset' area. Is it possible to cons=
-ider
-> > >this series for merging ?
-> >
-> > This series looks sane enough to me. I recommend this for merging too.
-> >
-> > Let's give akpm a try because he does loads of merging.
->
-> could you please merge the PSCRR series through your tree? I wrote it
-> originally and asked Faruque to take it over, so neither of us has a
-> tree for it.
->
-> The series spans several trees, which is why it has not landed in one.
+On Tue, Dec 15, 2026 at 09:01:19AM +0800, Wenjia Zhang wrote:
+> The first issue_pending() call initializes a BAM pipe before advertising
+> its descriptors. Crypto6 needs pipe initialization before peripheral
+> configuration, while data descriptors must only be advertised after that
+> configuration. A client cannot satisfy both requirements through
+> issue_pending() alone.
 
-I was expecting this to be routed via Sebastian's tree, any reasons
-for not doing that?
+there are submit(),  prep_sg() should just do software descriptor work.
 
-Kind regards
-Uffe
+you should do,  prep_sg(), config(), submit()  Or
+config(), prep_sg(), submit() for difference purpose.
+
+Frank
+
+>
+> Add an optional peripheral configuration that initializes an allocated,
+> idle pipe without advertising data. Require sleepable context, validate
+> the requested direction and reject busy or incompatible pipe state. Take
+> the runtime PM reference outside the channel spinlock and release it
+> after configuration. Consume the optional configuration synchronously
+> rather than retaining the caller's storage.
+>
+> Clients that do not request early initialization retain the existing
+> behavior. The following QCE change uses this option for Crypto6.
+>
+> Signed-off-by: Wenjia Zhang <wenjia.zhang@oss.qualcomm.com>
+>
+> ---
+> Changes in v3:
+> - Add BAM readback and publication-consistent direction validation;
+>   preserve ordinary slave parameters.
+> ---
+>  drivers/dma/qcom/bam_dma.c       | 111 +++++++++++++++++++++++++++++++--------
+>  include/linux/dma/qcom_bam_dma.h |  12 +++++
+>  2 files changed, 102 insertions(+), 21 deletions(-)
+>
+> diff --git a/drivers/dma/qcom/bam_dma.c b/drivers/dma/qcom/bam_dma.c
+> index d8d99797c898cbdf052e29189249987e941c787d..6676df845bf971e308a18c6badae69f48452edf7 100644
+> --- a/drivers/dma/qcom/bam_dma.c
+> +++ b/drivers/dma/qcom/bam_dma.c
+> @@ -394,6 +394,8 @@ struct bam_chan {
+>  	unsigned short head;		/* start of active descriptor entries */
+>  	unsigned short tail;		/* end of active descriptor entries */
+>
+> +	bool config_initialized;		/* direction fixed by slave config */
+> +	enum dma_transfer_direction config_direction;
+>  	unsigned int initialized;	/* is the channel hw initialized? */
+>  	unsigned int paused;		/* is the channel paused? */
+>  	unsigned int reconfigure;	/* new slave config? */
+> @@ -564,6 +566,8 @@ static void bam_chan_init_hw(struct bam_chan *bchan,
+>  		val |= P_DIRECTION;
+>
+>  	writel_relaxed(val, bam_addr(bdev, bchan->id, BAM_P_CTRL));
+> +	/* Complete pipe enable before the client programs another device. */
+> +	readl(bam_addr(bdev, bchan->id, BAM_P_CTRL));
+>
+>  	bchan->initialized = 1;
+>
+> @@ -629,6 +633,7 @@ static void bam_free_chan(struct dma_chan *chan)
+>  	scoped_guard(spinlock_irqsave, &bchan->vc.lock) {
+>  		bam_reset_channel(bchan);
+>  		bchan->fifo_size = BAM_FIFO_SIZE;
+> +		bchan->config_initialized = false;
+>  	}
+>
+>  	dma_free_wc(bdev->dev, BAM_DESC_FIFO_SIZE, bchan->fifo_virt,
+> @@ -655,45 +660,93 @@ static void bam_free_chan(struct dma_chan *chan)
+>  	pm_runtime_put_autosuspend(bdev->dev);
+>  }
+>
+> +static int bam_configure_channel(struct bam_chan *bchan,
+> +				 struct dma_slave_config *cfg,
+> +				 const struct bam_fifo_config *fifo)
+> +{
+> +	unsigned int size = fifo && fifo->desc_fifo_size ?
+> +			    fifo->desc_fifo_size : bchan->fifo_size;
+> +	bool initialize = fifo && fifo->initialize;
+> +
+> +	lockdep_assert_held(&bchan->vc.lock);
+> +
+> +	if (size != bchan->fifo_size &&
+> +	    (bchan->initialized || !list_empty(&bchan->desc_list) ||
+> +	     !list_empty(&bchan->vc.desc_issued) ||
+> +	     !list_empty(&bchan->vc.desc_submitted)))
+> +		return -EBUSY;
+> +	if (initialize) {
+> +		if (!bchan->fifo_virt)
+> +			return -ENXIO;
+> +		if (bchan->paused || bchan->head != bchan->tail ||
+> +		    !list_empty(&bchan->desc_list) ||
+> +		    !list_empty(&bchan->vc.desc_allocated) ||
+> +		    !list_empty(&bchan->vc.desc_issued) ||
+> +		    !list_empty(&bchan->vc.desc_submitted))
+> +			return -EBUSY;
+> +		if (bchan->initialized &&
+> +		    (!bchan->config_initialized ||
+> +		     bchan->config_direction != fifo->direction))
+> +			return -EBUSY;
+> +	}
+> +
+> +	/* FIFO and initialization requests do not replace slave parameters. */
+> +	if (!fifo) {
+> +		memcpy(&bchan->slave, cfg, sizeof(*cfg));
+> +		bchan->reconfigure = 1;
+> +	}
+> +	bchan->fifo_size = size;
+> +	if (initialize) {
+> +		if (!bchan->initialized)
+> +			bam_chan_init_hw(bchan, fifo->direction);
+> +		bchan->config_direction = fifo->direction;
+> +		bchan->config_initialized = true;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+>  /**
+>   * bam_slave_config - set slave configuration for channel
+>   * @chan: dma channel
+>   * @cfg: slave configuration
+>   *
+> - * Sets slave configuration for channel
+> - *
+> + * An optional peripheral configuration can initialize an idle pipe before
+> + * the peripheral is programmed. No descriptor is advertised to hardware.
+>   */
+>  static int bam_slave_config(struct dma_chan *chan,
+>  			    struct dma_slave_config *cfg)
+>  {
+>  	const struct bam_fifo_config *fifo = cfg->peripheral_config;
+>  	struct bam_chan *bchan = to_bam_chan(chan);
+> -	unsigned int fifo_size;
+> +	bool initialize;
+> +	int ret;
+>
+>  	if (fifo && cfg->peripheral_size != sizeof(*fifo))
+>  		return -EINVAL;
+> +	initialize = fifo && fifo->initialize;
+>  	if (fifo && fifo->desc_fifo_size &&
+>  	    fifo->desc_fifo_size != SZ_512 && fifo->desc_fifo_size != SZ_4K)
+>  		return -EINVAL;
+> +	if (initialize && fifo->direction != DMA_MEM_TO_DEV &&
+> +	    fifo->direction != DMA_DEV_TO_MEM)
+> +		return -EINVAL;
+>
+> -	guard(spinlock_irqsave)(&bchan->vc.lock);
+> -
+> -	fifo_size = fifo && fifo->desc_fifo_size ? fifo->desc_fifo_size :
+> -		    bchan->fifo_size;
+> -	if (fifo_size != bchan->fifo_size &&
+> -	    (bchan->initialized || !list_empty(&bchan->desc_list) ||
+> -	     !list_empty(&bchan->vc.desc_issued) ||
+> -	     !list_empty(&bchan->vc.desc_submitted)))
+> -		return -EBUSY;
+> -
+> -	memcpy(&bchan->slave, cfg, sizeof(*cfg));
+> -	/* Do not retain the caller's peripheral configuration storage. */
+> -	bchan->slave.peripheral_config = NULL;
+> -	bchan->slave.peripheral_size = 0;
+> -	bchan->fifo_size = fifo_size;
+> -	bchan->reconfigure = 1;
+> +	if (initialize) {
+> +		ret = pm_runtime_resume_and_get(bchan->bdev->dev);
+> +		if (ret < 0)
+> +			return ret;
+> +	}
+> +	{
+> +		guard(spinlock_irqsave)(&bchan->vc.lock);
+> +		ret = bam_configure_channel(bchan, cfg, fifo);
+> +	}
+> +	if (initialize) {
+> +		pm_runtime_mark_last_busy(bchan->bdev->dev);
+> +		pm_runtime_put_autosuspend(bchan->bdev->dev);
+> +	}
+>
+> -	return 0;
+> +	return ret;
+>  }
+>
+>  /**
+> @@ -714,6 +767,7 @@ static struct dma_async_tx_descriptor *bam_prep_slave_sg(struct dma_chan *chan,
+>  	struct bam_chan *bchan = to_bam_chan(chan);
+>  	struct bam_device *bdev = bchan->bdev;
+>  	struct bam_async_desc *async_desc;
+> +	struct dma_async_tx_descriptor *tx;
+>  	struct scatterlist *sg;
+>  	u32 i;
+>  	struct bam_desc_hw *desc;
+> @@ -767,7 +821,22 @@ static struct dma_async_tx_descriptor *bam_prep_slave_sg(struct dma_chan *chan,
+>  		} while (remainder > 0);
+>  	}
+>
+> -	return vchan_tx_prep(&bchan->vc, &async_desc->vd, flags);
+> +	tx = vchan_tx_prep(&bchan->vc, &async_desc->vd, flags);
+> +	/*
+> +	 * Once published, desc_allocated prevents an idle initialization.
+> +	 * Recheck under the same lock to catch configuration before publish.
+> +	 */
+> +	scoped_guard(spinlock_irqsave, &bchan->vc.lock) {
+> +		if (bchan->config_initialized &&
+> +		    direction != bchan->config_direction) {
+> +			list_del(&async_desc->vd.node);
+> +			tx = NULL;
+> +		}
+> +	}
+> +	if (!tx)
+> +		kfree(async_desc);
+> +
+> +	return tx;
+>  }
+>
+>  /**
+> diff --git a/include/linux/dma/qcom_bam_dma.h b/include/linux/dma/qcom_bam_dma.h
+> index 32a321ca0043e3914aae625113bdcacade3f3f82..9760c20a3a8d6aa8ac84c881811c1aa9045fa6e9 100644
+> --- a/include/linux/dma/qcom_bam_dma.h
+> +++ b/include/linux/dma/qcom_bam_dma.h
+> @@ -6,6 +6,8 @@
+>  #ifndef _QCOM_BAM_DMA_H
+>  #define _QCOM_BAM_DMA_H
+>
+> +#include <linux/dmaengine.h>
+> +
+>  #include <asm/byteorder.h>
+>
+>  /*
+> @@ -41,12 +43,22 @@ enum bam_command_type {
+>   * struct bam_fifo_config - Per-channel descriptor FIFO configuration
+>   * @desc_fifo_size: FIFO size in bytes, either 512 or 4096. Zero keeps the
+>   *                 current size. Configure before initializing the channel.
+> + * @initialize: enable an idle pipe during configuration, without a data event
+> + * @direction: pipe direction when initialize is set; DMA_MEM_TO_DEV or
+> + *             DMA_DEV_TO_MEM
+> + *
+> + * Early initialization requires an allocated, idle channel and sleepable
+> + * context. Reconfiguring a pipe for another direction requires releasing it.
+>   *
+>   * Pass through dma_slave_config.peripheral_config with peripheral_size set
+>   * to sizeof(struct bam_fifo_config). The provider consumes it synchronously.
+> + * This peripheral-only configuration preserves ordinary slave parameters;
+> + * configure those separately without peripheral_config.
+>   */
+>  struct bam_fifo_config {
+>  	u32 desc_fifo_size;
+> +	bool initialize;
+> +	enum dma_transfer_direction direction;
+>  };
+>
+>  /*
+>
+> --
+> 2.43.0
+>
