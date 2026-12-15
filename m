@@ -1,113 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797296519;
-	b=gpWmjVmxu67XONaU5URL65l8zOKRBSPtYyiMgwkGRzpQW7FbQBC6A/bXFaFSvmd06jSN
-	 IBhuZjNEIhO3yrywjqycQ79ibKT71SPxtBZ+9Ln7IVeL9ZIw5gtAZr3fgAELy5UgbpXKi
-	 75k1oWUW8wKhvh9uaOdDwryKMmvL8i7eL1p3Obxm/m3P4y4Cq49v8GRrHoMBv4Ar55L6C
-	 mnMP1wmusSX6ZUGzZeVleOaM0QOGlp8+dTKloL1zS52YGNSSGm4zAsgxhSWCZ0E1E7pLu
-	 IcYuE0wTHAoYiz82iJLY4ODqJBBk5pAiCNsQoxkSq0gsQS0QTVwF2HcvhcVcRZxwFxA==
+	t=1797296521;
+	b=0SmD6akFYnCPktuaaDv3G/t/A9eL+6NSpjSdP2LWR/WZqR07RyzpFoJ9w1G28JgWyzow
+	 Dn06mm9Ekb6kfUtVeQwHZdl7Dx1tIvEfV6blwhSu34rK2PkfEHLaDhP21Jyc0BYAIOzm+
+	 7MIlXk1c9SRcxPm6LU65M2CShYDZ6nbtFUcRweZ72rLe2d466e2w7TkinW9unjlhst2h3
+	 ABaPlGZBe7HIlkocoAiCMWJ8jfIz61H+HsPlGN7QpzWYAhC5YQdhUXsPPMudJR20Zt4LR
+	 V6ataup1+QjMDgA/dxBDC+ROyQv8+zgWd6ubcffKpCydiW6AaTi8NgqsapvUHMJqlRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797296519;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797296521;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=6OenXco37sQNOw/obOOAmWGRZU2OGaQHNlbOPyZnOPo=;
-	b=OyVyGrDf2lUfI+tXHT6Tqsi/HIQ/5scePmQCDre0SialCfDQKc5DzpZfkiGtuznMA3cb
-	 iGIUFVipPO7iQKdI3ZNt8XI+fs6u16565x1wbd5G1qs8SRYYbI9QUMSK5ZhcD2HbbAq15
-	 RG7n5rDVRCeKr+c+gnh1m8YBYHjtNl8JKOOtWKM2J9b6YF1QvIM85dqUYi6dwux88dCHX
-	 KHYBhBTDcjbqFaf5OkA7erQApz7ETLr+J5LxFvDKthvq8CDT1Wlt3foTjNEE1I/dRoCMP
-	 yh2Qashi/7pyFCDFq3JfBNtVlN6/ZyGQzeYFVQ0HgxBri9B51sPLTiniGfzjJNSvsEQ==
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=61VDUxqbQ/wtFIRRLpcII2lIeDBpfNq943uQx81l8uo=;
+	b=D+mwKyc1crY6hJSqAZKJWO7ApW5UyYY1ZqvWf12Ra0deYRRYnwIwxncQR6p3D1pXt6bp
+	 zTEbYiqBSqyth530jg+gbtdxoqH8RnSW0HTApKUfvHoIqWu+26y6jHQjhU0fgABF8tze1
+	 PIxdKndAZE3RW7Dkr6QpsdfojgRkTliJB5sFR03k+VDgcmJzR7nCc+mzipbeDyxnPP6j2
+	 /wmMCUUdtaxzwC9FO0aPGcKX/i+ZkAW6W4GvA4CBL0Z0vKlEY0q9n/cDIcmsP+LUHwHFY
+	 16xYOj4yZgh4/qUznXaiN6g9Kib25NzFQRIAyMPK3Qx7izobpMpRXBX0mOGpHQ/QX3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cCU9Gzju;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gi4N3gtX;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="k+HuA/Q8";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gLxkytWi;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA2D1606A321
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 01:01:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA2D1606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3470B606A31D
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 01:02:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3470B606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cCU9Gzju;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gi4N3gtX
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEN6QnQ2386598
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 01:01:57 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=k+HuA/Q8;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gLxkytWi
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEN6PCF699133
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 01:02:00 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	6OenXco37sQNOw/obOOAmWGRZU2OGaQHNlbOPyZnOPo=; b=cCU9GzjucrXlIy0K
-	KUsRPPomse2VQsaj0UwnyEg1W8ORIGAcRCaeRWBSdwJIvZova0zPtPllJg15wjmb
-	7eONr+t1dDHtq10Uel6hDCvieOa36Ig3+jNGU8MTbaVw+824OC+HKXJ0N34Us6/s
-	oTSS0BFzZ1YloQxqKLlB07fx6Rwx1rOHlwWpQFgKXcWQrRcIGPxbxsSd2P+4EMP0
-	VFPVV7FdChPoeKMg9IuQipM87bg1ZHZefzdg7dO3thQy8QUftNwVpgts1O0ogL6S
-	7q1mJTBxZLbyO92Z4hj68x9DTAAkVNEsjNNrHw9nwUS5mmAa9uEsYaPFeBBF4dAD
-	O+to3w==
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjcxpknsq-1
+	61VDUxqbQ/wtFIRRLpcII2lIeDBpfNq943uQx81l8uo=; b=k+HuA/Q8eh3eUr34
+	1zEJs2/yQjVsF/6DXEmDc//o4S+P7HdqEtfZSt5GSJEVR9qF8qAy0GcNPz1nGQp0
+	4rTFMyxJYGmjP+0dYne93D+8HrbjXE9VjpxIWe/eWmmMRsSTQSY/T7wIs0psz7qK
+	ut3hck02cDnocNlKUBRO4+A2qsIOVr/yuCWW8Iaj0+YtaWfH2GywJArpq1+7TSLz
+	mpfgq56n/XzqZ7vWzsdR62kn3jyXFvSf4XXsWJZG2Pqjqgl/myVLLOXsLQAc9PlU
+	LiKU75cskUwqelkdfcUGQjzjYoe/p4yWGqRvJM0q9lIVUIU4mCLAnC3x1Tnjn68S
+	SwFZQg==
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjdd9bkwx-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 01:01:57 +0000 (GMT)
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e3d18c5d8bso251058b3a.3
-        for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 17:01:56 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 01:02:00 +0000 (GMT)
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e0f756c8d0so188926b3a.0
+        for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 17:02:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797296516; x=1797901316; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797296520; x=1797901320; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6OenXco37sQNOw/obOOAmWGRZU2OGaQHNlbOPyZnOPo=;
-        b=gi4N3gtXPONuXsoURvJBGfZfinw9B6P1vLeVwA8LSb9zEzQLP8qMVHSWMYdEpeKJEX
-         28/Qffr27tUg2u3JlpSouooyOY7jOZBV2M4HyUWDleG/pVUdg5z6+0tVJJ+KhwLI3PUA
-         bu+SfXUCbSUn/TAas117yCLKooPhgrTaGhBIv92GsajNTtj2bJHPv9gn1HoE/VqBoC6J
-         npISkaU7Hj5UGhxI5903rjVNxtNN4CxkzWe14qBTZbkLmI6JIwA27OnpVEDUF15/TiG2
-         rXcQOXsianhXMWxXit6n3+rejY9PnC65UpO6PO4EdYxaIZCAbgnW5INndJWZe2ViuUxG
-         wgpg==
+        bh=61VDUxqbQ/wtFIRRLpcII2lIeDBpfNq943uQx81l8uo=;
+        b=gLxkytWi5ez8iQ/f45ovm0xu9seVtnjNqJixoscRIXae3PDjfRZv9LyyzRsMD5B9+q
+         FcJNZWTHCT2mjlWtpxpVvI/W94ko/bwreysioVDVN5M6PAlWAlTddH4iIjb/6zK/TRQf
+         0J11CBC4vNp2f3//LvIIh6LH7X5yluAM3vzj3uV/3ASMnv7uv0bYwreEFu/1yLf6WUuS
+         HW7rKqAvYQN+cZHm/j0u/B14+DK2iVXFnJfEABChNIieDHrCOmja3rIqbWgqugWp8kry
+         wvNZEKQNyCJTnySVvEBs0CytVLAkUTflhwcxmvNBCj/IpwJZhQUuyQuQPwAPba13+raw
+         zJeA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797296516; x=1797901316;
+        d=1e100.net; s=20260707; t=1797296520; x=1797901320;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6OenXco37sQNOw/obOOAmWGRZU2OGaQHNlbOPyZnOPo=;
-        b=WCcq6TzcT9/YvVm9F8bSOa4wRu19suyfYQbNoTj5oeyUQKhr0/V1nSxOOnv8sRf336
-         ybd0ZS/EnqFYRQb03O7A94J2S+5MaqTLiror5NflqQwX3yDCgZnmbPEiXTj3NPqENcgj
-         sd05480rR6z3eb1+MzRmrR0KEtL3JJULHOinwJ/vKSc3THJNwBidOLyxv6ivEAaKR1g6
-         CMOWvhVDriEmDX7KeoJLlZkDJQ+nTlxDpGS4pkaW5P/ZyujPPW3uC5isvOM/UUAki0+h
-         eaUWb0egZGR3cvsnclmkro8F4XiZZSBiGQbgeKKVTaIHCb8sfyqgu1DgA85nTyiKPGdc
-         wnNg==
-X-Forwarded-Encrypted: i=1; AL+hErFZEvzTELuR+n26tivH2UNbvhxf4XZdBssp3ctO9YADTUdkR7whWQtj0IX3ApPd4AYvAi7NB0JYuV+25SRd@vger.kernel.org
-X-Gm-Message-State: AB4q+uGtWqNuPFFk+LMHv0zPNLy77Ef7YbNiq/JCkQb+64ZoNT2asx2i
-	nNbP7cWQuQnYf4OivtVBHeZmuEPxfLsdBrUlDCtIWPpLChsS7chFPpeo3DWYkViWLkaKEHyt2ek
-	r7IYXxeYi+cUlvpQOykGQ49nXmn8ChjWU0WsInpNuwky0w/kohai9xaeZ8q1ZtXnNPhFJ
-X-Gm-Gg: AZFdTZc8lBFwPGI8zdqVZqfbF91dJd5Ihfq/WAqFiYhgIltDyWk9cpp582aRVG7t5ut
-	zOp15xMOLSXEKkc659N94cWCemlKseKBapTwJGYsR3ZIF4edHYNszQAxOQ2cO3lZgskkdyIWb3k
-	tEohBLhABZ5z8xctnNbiptjjVYyLtv5Kg81XnydUObm3ArDVyaOy7ZUJ/JIw6ZekIi82PuejPb3
-	bKJ/DeUMEuZKyxNwx+YNDkNOqnr6ri512LhWhgFOgrZ5UFC6uk/CAEcdoihoAFX2boajR0g5j11
-	5HOcRMMij+ArscBC4LWih7TWdwy5/h96c8ha3Om+q7prIlMCu1H/zRUz9WJicsMqiGyCzr88bew
-	ACFxAIWM0tx4UuUE3K9rYzrn52brWU/w6y74vXnEVmSyJw8S4tMlw9ZAK4wJvt82ogp//QsI89K
-	8sKd9FyfvSXMof6rS+9Rt7isbTyIjw5vzfbGwUQ6wtRKkYhspGEQ==
-X-Received: by 2002:a05:6a00:9a7:b0:8e3:beab:f56e with SMTP id d2e1a72fcca58-8e9eb09533bmr6311662b3a.37.1797296515952;
-        Mon, 14 Dec 2026 17:01:55 -0800 (PST)
-X-Received: by 2002:a05:6a00:9a7:b0:8e3:beab:f56e with SMTP id d2e1a72fcca58-8e9eb09533bmr6311614b3a.37.1797296515251;
-        Mon, 14 Dec 2026 17:01:55 -0800 (PST)
+        bh=61VDUxqbQ/wtFIRRLpcII2lIeDBpfNq943uQx81l8uo=;
+        b=Xt+WuNmjiwdcvZy5hERzCqxku+Z24SYfCcUlSdNPaSgGBwcx1DJHMNVksFKCUXZilw
+         L2ntKi5vECrX373aQGojxq5MB9CaRG/P18+qJr9gibFTC6UCQQVazvkxx2z/qtTzxVRh
+         nDN2j0zLi8b4hbSUjs6XlPs8RCn4j5e5b+dS4A85p3XStGTMYH1M7ytpXbnlDFxHR5zP
+         5XwE0Up37840upLaJB+CT7mxWni50aiEzmanBMycIj3FgSIwzSokHi0ucgJn0OQ/I9vZ
+         YzqeDR7pljKPcpYD3vRCjkGeK6rSkSZwx1Kg0fzg85Q1iNCsFb6g59XFad5x3GOcTVAU
+         Q/Qg==
+X-Forwarded-Encrypted: i=1; AL+hErH6OSGFAsoqmxr3YVgTcdmjrZc9Dp3E4omicyfZZ8MO3OEAjITv0p4w4WHe8HGG3lQulAqJbFyeFCxIES7P@vger.kernel.org
+X-Gm-Message-State: AB4q+uGSYqTHs1ezhjzciBH6tPjeefs/o4fXUt7juCD+E2RsW3/GP32J
+	s63wRr54aG1lz5hzLB/pACBEszy3Ak188gY1KnEawXDu9o291Umoj3ur9cJrIOEWs1gvwTiS1nR
+	sZwkj9HwBtx2U3DO9CVg9Ki/5E2jXMFMBkrSdLfy9MuV5GsZM6bg9Z/vy+eM187+9Hkk4
+X-Gm-Gg: AZFdTZey/3RWuMsO5vDoITho8mNb1+zJCqk1ClUr71IXmpqrZI3pwW/TOIk6y6X2IFX
+	6ZFqrkWNB47bUHWhwCJBFT4zbHcG+5kkBMGRhnFDM3dzKoAMvu4peIfZj59ddMSmH1a/L1pdpr2
+	gOspeOhVckXgEDgpi8wN/bsxlkEBt3BnH9ZmB3+vQlyAIVWaepoQH4GNyl0kKN8o/veggtHMUxi
+	Ma+Xe0ghg7OTtyDBLOXT9cfAEy6CnVeTWW+/xSKmeiIGfrMiSWFndysho34YdsRSh0afDJnjbeh
+	NyFq7FdTaWaTzZhTOYfPfdvGsfwDxrJd7nJz8IbfckgHpvmqQbef4e9mXFwhWdccHsrb6MFOxnO
+	uI3zOYgR8zVxHDNtO9XZXr+xrh1VRQjispROG81DVHcP1e17EXzn5u7qOsZ79refIwch/OV9K1v
+	ckRQXjkPAGVHSYfi+BKEHXGQDQ2NmX8SZScDwPQOIz31iixqya8w==
+X-Received: by 2002:a05:6a00:ab0e:b0:8e0:647e:110d with SMTP id d2e1a72fcca58-8ef3c79022amr395990b3a.17.1797296519589;
+        Mon, 14 Dec 2026 17:01:59 -0800 (PST)
+X-Received: by 2002:a05:6a00:ab0e:b0:8e0:647e:110d with SMTP id d2e1a72fcca58-8ef3c79022amr395941b3a.17.1797296518863;
+        Mon, 14 Dec 2026 17:01:58 -0800 (PST)
 Received: from cse-cd04-lnx.ap.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79703c94sm89409b3a.15.2026.12.14.17.01.51
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79703c94sm89409b3a.15.2026.12.14.17.01.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 17:01:54 -0800 (PST)
+        Mon, 14 Dec 2026 17:01:58 -0800 (PST)
 From: Wenjia Zhang <wenjia.zhang@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 09:01:19 +0800
-Subject: [PATCH v3 3/9] dmaengine: qcom: bam: Initialize idle pipes from
- slave config
+Date: Tue, 15 Dec 2026 09:01:20 +0800
+Subject: [PATCH v3 4/9] crypto: qce: Configure Crypto6 before issuing data
+ DMA
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-codex-qce-dma-bounds-upstream-20261201-v3-3-fba1486dbf2c@oss.qualcomm.com>
+Message-Id: <20261215-codex-qce-dma-bounds-upstream-20261201-v3-4-fba1486dbf2c@oss.qualcomm.com>
 References: <20261215-codex-qce-dma-bounds-upstream-20261201-v3-0-fba1486dbf2c@oss.qualcomm.com>
 In-Reply-To: <20261215-codex-qce-dma-bounds-upstream-20261201-v3-0-fba1486dbf2c@oss.qualcomm.com>
 To: Bartosz Golaszewski <brgl@kernel.org>,
@@ -133,280 +133,240 @@ Cc: "David S. Miller" <davem@davemloft.net>, Vinod Koul <vkoul@kernel.org>,
         dmaengine@vger.kernel.org,
         Wenjia Zhang <wenjia.zhang@oss.qualcomm.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797296499; l=8582;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797296499; l=7292;
  i=wenjia.zhang@oss.qualcomm.com; s=20250717; h=from:subject:message-id;
- bh=yhvRmSpfIzRb04kCB7c22eA9QNDoCBsYDaCEcDiSCgk=;
- b=VUx75A9OvgeAy02OUfDHDfbDfXynMiaA8T9EDs7egGRG0QNqmrmNMSuWYDeNF3Tm/oWvY605j
- m7XG5uKvuyGDoo0ZP7VEwmpAgEuUO2dBLY42oZIQQzs89jd/55uzJTf
+ bh=3iPYddAo+GqtAkhcL3SPIHuFNfQE5Mg40M/mte2zAy0=;
+ b=EWHe1UUd5/ZWbEH4BCJEjIvvAoNU2mbeaf9YMUsjpD2eOjgyHRLCys0kTodn9yScBdq7MoYyW
+ Maco+ue8AAFB7WxU3l3FU44IW2BHwRr5Yua4lhw1namO93gajZ05d0D
 X-Developer-Key: i=wenjia.zhang@oss.qualcomm.com; a=ed25519;
  pk=Of53/+6KgVgPh1R/xUMTbXVCnBiHTmHby8ySh2ShLtw=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAwMyBTYWx0ZWRfXwU1Zd0uxXDAR
- s8bxxqWzVtO+TPbwW3Vh3VunhfqyjCj4BeP2Cp5WiotiPHEzdKM4k4n8JbcDtV+YkGuZT0O4/2B
- nl43GZA2/kz3PoSw+UtJjNjd1UgRAqZ2fb9D9NDmRpe4KZtgFfAavM3Lb85GSN8nivVJAFMvhe/
- Fxw2+CXXlz8YUsJVa+GaInBmsDVYgEUKhFNxZjHkK/V4dYILGtXbON4j4W8fqRPdsaAZmjLEqqI
- ldIxd/y/wg4KRChWQdP613QPionLlIbu5PYa5D/Uks/7fIzv3tBxqBevch8ZTF+12ZFLJ/If4qQ
- mKdeeb+58YkrVvaNaw9JhbrdsUB4Ebbz00nKQqLfI6hpPCg1PPmQKgXFP4xKGY69VzoYL2Y0n5l
- oEJlhbrqDzmO1jsXSwWar2SbGJ32NnnHrltMGfkT2kUf57lIwdtDe9IgGVL6PM5Wd+B2kNDOdVI
- 9utwH7kSQHhxTmxw9zg==
-X-Authority-Analysis: v=2.4 cv=Iv2L47/g c=1 sm=1 tr=0 ts=6b209185 cx=c_pps
- a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+X-Authority-Analysis: v=2.4 cv=ApN7T+9P c=1 sm=1 tr=0 ts=6b209188 cx=c_pps
+ a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=7UpZ7diwYCC_BLAxjgwA:9 a=QEXdDO2ut3YA:10
- a=2VI0MkxyNR6bbpdq8BZq:22
-X-Proofpoint-ORIG-GUID: Z1W6NctfQpOjS5AWSn3rpPGMzvz5ojKk
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAwMyBTYWx0ZWRfX/tFSo6VI0miH
- Exjx/DM0fjx4wcIyjwV0Cn8B2lIqXpSX+zFF8JAJht1mGvvOs5a5YzePifwMhN2mccN7wgRSWO8
- gBgFNDPj9xXajcGSkMh0m99zBR6YJsc=
-X-Proofpoint-GUID: Z1W6NctfQpOjS5AWSn3rpPGMzvz5ojKk
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=EUspDBNiAAAA:8 a=rgNB2IEI91YOPkGJ5DoA:9 a=QEXdDO2ut3YA:10
+ a=IoOABgeZipijB_acs4fv:22
+X-Proofpoint-GUID: blp-atXa627pcTWG8YK_1q_BKBUXLqTo
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAwMyBTYWx0ZWRfX/++2Nc/01MMq
+ oYtHIGfiOZP+vuSMG/G2DgDhrMjVeQmZZIqCBlChMCp983VLNzuQ63RkJi1QPyiAg4deySVACrG
+ ygBychEDyEiqsS7v+qMMktyEf/uPypYghQmTFWlf+E7sN6D3/dvdUa0VN1NFUdLVz9fBeZIIJBN
+ JI/aD2KZKA5KiNyxSDWDJeqrCucFoUh+Md6z285BK68Y3+9+7PCfGuTdSWaq/YFWLq0QVoK0PXd
+ t6NeO4iogZnBcDtxL9pyWk1Kmq6PMGeHdG+l84usPV6uU9ckSWzF2B1cf35m4r7YtdSnlklYJ5n
+ A+caUJQ59BOxoh1eLhmMXeQymAGhgCiFKaqaxDBazToByZsfR1C69nkA3B/cJPG7fkV64u8R/as
+ Lc4remBsOyp6SfmNyien5Xmsh6NGozjHOrUk8DC+agw8Mxpy72EKOR3FdU25hf+LTi34bgZwgHW
+ OgKKUu0SYMrWVqKYHTA==
+X-Proofpoint-ORIG-GUID: blp-atXa627pcTWG8YK_1q_BKBUXLqTo
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAwMyBTYWx0ZWRfX1oIz0F+Ai8G3
+ r0xUQuBn+HtvogeIkhe2n/FAc3TLVGhZ+MSlt/W5PuL57AZFr/n6bA+t4KTDvpzOwl7LhNN40MH
+ lMVoF0KeBxh2PagR8EldT4EFqkPsCHI=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-14_06,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 lowpriorityscore=0 priorityscore=1501 bulkscore=0 phishscore=0
- suspectscore=0 impostorscore=0 adultscore=0 spamscore=0 malwarescore=0
+ malwarescore=0 clxscore=1015 priorityscore=1501 phishscore=0 impostorscore=0
+ lowpriorityscore=0 adultscore=0 suspectscore=0 bulkscore=0 spamscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150003
 
-The first issue_pending() call initializes a BAM pipe before advertising
-its descriptors. Crypto6 needs pipe initialization before peripheral
-configuration, while data descriptors must only be advertised after that
-configuration. A client cannot satisfy both requirements through
-issue_pending() alone.
+Crypto6 requires initialized BAM pipes and programmed crypto registers
+before data DMA is advertised. The existing request path advertises the
+input and output descriptors before qce_start() programs the engine.
+Changing only the data/configuration order still leaves the first pipe
+initialization after the peripheral configuration.
 
-Add an optional peripheral configuration that initializes an allocated,
-idle pipe without advertising data. Require sleepable context, validate
-the requested direction and reject busy or incompatible pipe state. Take
-the runtime PM reference outside the channel spinlock and release it
-after configuration. Consume the optional configuration synchronously
-rather than retaining the caller's storage.
+Initialize idle BAM pipes once during powered probe, after version and
+FIFO configuration and before algorithm registration. Runtime suspend
+only gates clocks, and termination reinitializes an active pipe; channel
+release ends this initialization lifetime. For Crypto6, configure and
+start the engine before issuing input and output DMA. Use one start
+helper for skcipher, hash and AEAD requests; Crypto5 keeps its existing
+order.
 
-Clients that do not request early initialization retain the existing
-behavior. The following QCE change uses this option for Crypto6.
+On SM8850 revision 2, the combined initialization and ordering changes
+allow the full automatic selftests to complete. An ordering-only build
+boots but leaves all eight selftests pending for 600 seconds; an
+initialization-only build does not reach normal startup.
 
 Signed-off-by: Wenjia Zhang <wenjia.zhang@oss.qualcomm.com>
 
 ---
 Changes in v3:
-- Add BAM readback and publication-consistent direction validation;
-  preserve ordinary slave parameters.
+- Initialize Crypto6 pipes during probe and share the start sequence.
 ---
- drivers/dma/qcom/bam_dma.c       | 111 +++++++++++++++++++++++++++++++--------
- include/linux/dma/qcom_bam_dma.h |  12 +++++
- 2 files changed, 102 insertions(+), 21 deletions(-)
+ drivers/crypto/qce/aead.c     |  4 +---
+ drivers/crypto/qce/core.c     | 25 +++++++++++++++++++++++++
+ drivers/crypto/qce/core.h     |  5 +++++
+ drivers/crypto/qce/dma.c      | 19 +++++++++++++++++++
+ drivers/crypto/qce/dma.h      |  1 +
+ drivers/crypto/qce/sha.c      |  4 +---
+ drivers/crypto/qce/skcipher.c |  4 +---
+ 7 files changed, 53 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/dma/qcom/bam_dma.c b/drivers/dma/qcom/bam_dma.c
-index d8d99797c898cbdf052e29189249987e941c787d..6676df845bf971e308a18c6badae69f48452edf7 100644
---- a/drivers/dma/qcom/bam_dma.c
-+++ b/drivers/dma/qcom/bam_dma.c
-@@ -394,6 +394,8 @@ struct bam_chan {
- 	unsigned short head;		/* start of active descriptor entries */
- 	unsigned short tail;		/* end of active descriptor entries */
+diff --git a/drivers/crypto/qce/aead.c b/drivers/crypto/qce/aead.c
+index 2065c46162c217484016021bbe3ee2f2db082e65..4a724c3d45f3cae653b4e1bcc37852265e6a5eb2 100644
+--- a/drivers/crypto/qce/aead.c
++++ b/drivers/crypto/qce/aead.c
+@@ -466,9 +466,7 @@ qce_aead_async_req_handle(struct crypto_async_request *async_req)
+ 	if (ret)
+ 		goto error_unmap_src;
  
-+	bool config_initialized;		/* direction fixed by slave config */
-+	enum dma_transfer_direction config_direction;
- 	unsigned int initialized;	/* is the channel hw initialized? */
- 	unsigned int paused;		/* is the channel paused? */
- 	unsigned int reconfigure;	/* new slave config? */
-@@ -564,6 +566,8 @@ static void bam_chan_init_hw(struct bam_chan *bchan,
- 		val |= P_DIRECTION;
+-	qce_dma_issue_pending(&qce->dma);
+-
+-	ret = qce_start(async_req, tmpl->crypto_alg_type);
++	ret = qce_start_dma(qce, async_req, tmpl->crypto_alg_type);
+ 	if (ret)
+ 		goto error_terminate;
  
- 	writel_relaxed(val, bam_addr(bdev, bchan->id, BAM_P_CTRL));
-+	/* Complete pipe enable before the client programs another device. */
-+	readl(bam_addr(bdev, bchan->id, BAM_P_CTRL));
- 
- 	bchan->initialized = 1;
- 
-@@ -629,6 +633,7 @@ static void bam_free_chan(struct dma_chan *chan)
- 	scoped_guard(spinlock_irqsave, &bchan->vc.lock) {
- 		bam_reset_channel(bchan);
- 		bchan->fifo_size = BAM_FIFO_SIZE;
-+		bchan->config_initialized = false;
- 	}
- 
- 	dma_free_wc(bdev->dev, BAM_DESC_FIFO_SIZE, bchan->fifo_virt,
-@@ -655,45 +660,93 @@ static void bam_free_chan(struct dma_chan *chan)
- 	pm_runtime_put_autosuspend(bdev->dev);
+diff --git a/drivers/crypto/qce/core.c b/drivers/crypto/qce/core.c
+index 8bf11b306c981d387b08c75864c8337854591cb0..60ec85d3f7785fd1fbd100ecf9284b0ac7f3beda 100644
+--- a/drivers/crypto/qce/core.c
++++ b/drivers/crypto/qce/core.c
+@@ -72,6 +72,24 @@ static int devm_qce_register_algs(struct qce_device *qce)
+ 	return devm_add_action_or_reset(qce->dev, qce_unregister_algs, qce);
  }
  
-+static int bam_configure_channel(struct bam_chan *bchan,
-+				 struct dma_slave_config *cfg,
-+				 const struct bam_fifo_config *fifo)
++int qce_start_dma(struct qce_device *qce, struct crypto_async_request *req,
++		  unsigned int type)
 +{
-+	unsigned int size = fifo && fifo->desc_fifo_size ?
-+			    fifo->desc_fifo_size : bchan->fifo_size;
-+	bool initialize = fifo && fifo->initialize;
++	int ret;
 +
-+	lockdep_assert_held(&bchan->vc.lock);
++	if (!qce->config_before_dma)
++		qce_dma_issue_pending(&qce->dma);
 +
-+	if (size != bchan->fifo_size &&
-+	    (bchan->initialized || !list_empty(&bchan->desc_list) ||
-+	     !list_empty(&bchan->vc.desc_issued) ||
-+	     !list_empty(&bchan->vc.desc_submitted)))
-+		return -EBUSY;
-+	if (initialize) {
-+		if (!bchan->fifo_virt)
-+			return -ENXIO;
-+		if (bchan->paused || bchan->head != bchan->tail ||
-+		    !list_empty(&bchan->desc_list) ||
-+		    !list_empty(&bchan->vc.desc_allocated) ||
-+		    !list_empty(&bchan->vc.desc_issued) ||
-+		    !list_empty(&bchan->vc.desc_submitted))
-+			return -EBUSY;
-+		if (bchan->initialized &&
-+		    (!bchan->config_initialized ||
-+		     bchan->config_direction != fifo->direction))
-+			return -EBUSY;
-+	}
++	ret = qce_start(req, type);
++	if (ret)
++		return ret;
 +
-+	/* FIFO and initialization requests do not replace slave parameters. */
-+	if (!fifo) {
-+		memcpy(&bchan->slave, cfg, sizeof(*cfg));
-+		bchan->reconfigure = 1;
-+	}
-+	bchan->fifo_size = size;
-+	if (initialize) {
-+		if (!bchan->initialized)
-+			bam_chan_init_hw(bchan, fifo->direction);
-+		bchan->config_direction = fifo->direction;
-+		bchan->config_initialized = true;
-+	}
++	if (qce->config_before_dma)
++		qce_dma_issue_pending(&qce->dma);
 +
 +	return 0;
 +}
 +
- /**
-  * bam_slave_config - set slave configuration for channel
-  * @chan: dma channel
-  * @cfg: slave configuration
-  *
-- * Sets slave configuration for channel
-- *
-+ * An optional peripheral configuration can initialize an idle pipe before
-+ * the peripheral is programmed. No descriptor is advertised to hardware.
-  */
- static int bam_slave_config(struct dma_chan *chan,
- 			    struct dma_slave_config *cfg)
+ static int qce_handle_request(struct crypto_async_request *async_req)
  {
- 	const struct bam_fifo_config *fifo = cfg->peripheral_config;
- 	struct bam_chan *bchan = to_bam_chan(chan);
--	unsigned int fifo_size;
-+	bool initialize;
-+	int ret;
- 
- 	if (fifo && cfg->peripheral_size != sizeof(*fifo))
- 		return -EINVAL;
-+	initialize = fifo && fifo->initialize;
- 	if (fifo && fifo->desc_fifo_size &&
- 	    fifo->desc_fifo_size != SZ_512 && fifo->desc_fifo_size != SZ_4K)
- 		return -EINVAL;
-+	if (initialize && fifo->direction != DMA_MEM_TO_DEV &&
-+	    fifo->direction != DMA_DEV_TO_MEM)
-+		return -EINVAL;
- 
--	guard(spinlock_irqsave)(&bchan->vc.lock);
--
--	fifo_size = fifo && fifo->desc_fifo_size ? fifo->desc_fifo_size :
--		    bchan->fifo_size;
--	if (fifo_size != bchan->fifo_size &&
--	    (bchan->initialized || !list_empty(&bchan->desc_list) ||
--	     !list_empty(&bchan->vc.desc_issued) ||
--	     !list_empty(&bchan->vc.desc_submitted)))
--		return -EBUSY;
--
--	memcpy(&bchan->slave, cfg, sizeof(*cfg));
--	/* Do not retain the caller's peripheral configuration storage. */
--	bchan->slave.peripheral_config = NULL;
--	bchan->slave.peripheral_size = 0;
--	bchan->fifo_size = fifo_size;
--	bchan->reconfigure = 1;
-+	if (initialize) {
-+		ret = pm_runtime_resume_and_get(bchan->bdev->dev);
-+		if (ret < 0)
-+			return ret;
-+	}
-+	{
-+		guard(spinlock_irqsave)(&bchan->vc.lock);
-+		ret = bam_configure_channel(bchan, cfg, fifo);
-+	}
-+	if (initialize) {
-+		pm_runtime_mark_last_busy(bchan->bdev->dev);
-+		pm_runtime_put_autosuspend(bchan->bdev->dev);
-+	}
- 
--	return 0;
-+	return ret;
- }
- 
- /**
-@@ -714,6 +767,7 @@ static struct dma_async_tx_descriptor *bam_prep_slave_sg(struct dma_chan *chan,
- 	struct bam_chan *bchan = to_bam_chan(chan);
- 	struct bam_device *bdev = bchan->bdev;
- 	struct bam_async_desc *async_desc;
-+	struct dma_async_tx_descriptor *tx;
- 	struct scatterlist *sg;
- 	u32 i;
- 	struct bam_desc_hw *desc;
-@@ -767,7 +821,22 @@ static struct dma_async_tx_descriptor *bam_prep_slave_sg(struct dma_chan *chan,
- 		} while (remainder > 0);
+ 	int i;
+@@ -204,6 +222,7 @@ static int qce_check_version(struct qce_device *qce)
+ 			return ret;
  	}
  
--	return vchan_tx_prep(&bchan->vc, &async_desc->vd, flags);
-+	tx = vchan_tx_prep(&bchan->vc, &async_desc->vd, flags);
-+	/*
-+	 * Once published, desc_allocated prevents an idle initialization.
-+	 * Recheck under the same lock to catch configuration before publish.
-+	 */
-+	scoped_guard(spinlock_irqsave, &bchan->vc.lock) {
-+		if (bchan->config_initialized &&
-+		    direction != bchan->config_direction) {
-+			list_del(&async_desc->vd.node);
-+			tx = NULL;
-+		}
++	qce->config_before_dma = major == 6;
+ 	qce->burst_size = QCE_BAM_BURST_SIZE;
+ 
+ 	/*
+@@ -291,6 +310,12 @@ static int qce_crypto_probe(struct auxiliary_device *auxdev,
+ 	if (ret)
+ 		return ret;
+ 
++	if (qce->config_before_dma) {
++		ret = qce_dma_initialize(&qce->dma);
++		if (ret)
++			return ret;
 +	}
-+	if (!tx)
-+		kfree(async_desc);
 +
-+	return tx;
- }
- 
- /**
-diff --git a/include/linux/dma/qcom_bam_dma.h b/include/linux/dma/qcom_bam_dma.h
-index 32a321ca0043e3914aae625113bdcacade3f3f82..9760c20a3a8d6aa8ac84c881811c1aa9045fa6e9 100644
---- a/include/linux/dma/qcom_bam_dma.h
-+++ b/include/linux/dma/qcom_bam_dma.h
-@@ -6,6 +6,8 @@
- #ifndef _QCOM_BAM_DMA_H
- #define _QCOM_BAM_DMA_H
- 
-+#include <linux/dmaengine.h>
-+
- #include <asm/byteorder.h>
- 
- /*
-@@ -41,12 +43,22 @@ enum bam_command_type {
-  * struct bam_fifo_config - Per-channel descriptor FIFO configuration
-  * @desc_fifo_size: FIFO size in bytes, either 512 or 4096. Zero keeps the
-  *                 current size. Configure before initializing the channel.
-+ * @initialize: enable an idle pipe during configuration, without a data event
-+ * @direction: pipe direction when initialize is set; DMA_MEM_TO_DEV or
-+ *             DMA_DEV_TO_MEM
-+ *
-+ * Early initialization requires an allocated, idle channel and sleepable
-+ * context. Reconfiguring a pipe for another direction requires releasing it.
-  *
-  * Pass through dma_slave_config.peripheral_config with peripheral_size set
-  * to sizeof(struct bam_fifo_config). The provider consumes it synchronously.
-+ * This peripheral-only configuration preserves ordinary slave parameters;
-+ * configure those separately without peripheral_config.
-  */
- struct bam_fifo_config {
- 	u32 desc_fifo_size;
-+	bool initialize;
-+	enum dma_transfer_direction direction;
+ 	ret = devm_mutex_init(qce->dev, &qce->lock);
+ 	if (ret)
+ 		return ret;
+diff --git a/drivers/crypto/qce/core.h b/drivers/crypto/qce/core.h
+index 4d1d8c929c0137c07b4288f074b9d49afd4a0ca1..b2178bf7f5f577ecba6620cd1815877d93f2a114 100644
+--- a/drivers/crypto/qce/core.h
++++ b/drivers/crypto/qce/core.h
+@@ -27,6 +27,7 @@
+  * @iface: interface clock
+  * @bus: bus clock
+  * @dma: pointer to dma data
++ * @config_before_dma: configure Crypto6 before issuing data descriptors
+  * @burst_size: the crypto burst size
+  * @pipe_pair_id: which pipe pair id the device using
+  * @async_req_enqueue: invoked by every algorithm to enqueue a request
+@@ -43,6 +44,7 @@ struct qce_device {
+ 	struct device *dma_dev;
+ 	struct clk *core, *iface, *bus;
+ 	struct qce_dma_data dma;
++	bool config_before_dma;
+ 	int burst_size;
+ 	unsigned int pipe_pair_id;
+ 	int (*async_req_enqueue)(struct qce_device *qce,
+@@ -66,4 +68,7 @@ struct qce_algo_ops {
+ 	void (*restore_req)(struct crypto_async_request *async_req);
  };
  
- /*
++int qce_start_dma(struct qce_device *qce, struct crypto_async_request *req,
++		  unsigned int type);
++
+ #endif /* _CORE_H_ */
+diff --git a/drivers/crypto/qce/dma.c b/drivers/crypto/qce/dma.c
+index 90051d4b72016526e130e9fd168dbfb91924b862..866e84a4ca5823142ffc0187b4b3eb7a415a80a1 100644
+--- a/drivers/crypto/qce/dma.c
++++ b/drivers/crypto/qce/dma.c
+@@ -147,6 +147,25 @@ int qce_dma_prep_sgs(struct qce_dma_data *dma, struct scatterlist *rx_sg,
+ 	return ret;
+ }
+ 
++int qce_dma_initialize(struct qce_dma_data *dma)
++{
++	struct bam_fifo_config fifo = {
++		.initialize = true,
++		.direction = DMA_MEM_TO_DEV,
++	};
++	struct dma_slave_config cfg = {
++		.peripheral_config = &fifo,
++		.peripheral_size = sizeof(fifo),
++	};
++	int ret;
++
++	ret = dmaengine_slave_config(dma->rxchan, &cfg);
++	if (ret)
++		return ret;
++	fifo.direction = DMA_DEV_TO_MEM;
++	return dmaengine_slave_config(dma->txchan, &cfg);
++}
++
+ void qce_dma_issue_pending(struct qce_dma_data *dma)
+ {
+ 	dma_async_issue_pending(dma->rxchan);
+diff --git a/drivers/crypto/qce/dma.h b/drivers/crypto/qce/dma.h
+index 74cc38f3a4eac9bca556a7ee8d7f50a56fadc7c0..e488c68a4cf7b9b1120dc29828e0eaa5934b2a89 100644
+--- a/drivers/crypto/qce/dma.h
++++ b/drivers/crypto/qce/dma.h
+@@ -39,6 +39,7 @@ int devm_qce_dma_request(struct device *dev, struct qce_dma_data *dma);
+ int qce_dma_prep_sgs(struct qce_dma_data *dma, struct scatterlist *sg_in,
+ 		     int in_ents, struct scatterlist *sg_out, int out_ents,
+ 		     dma_async_tx_callback cb, void *cb_param);
++int qce_dma_initialize(struct qce_dma_data *dma);
+ void qce_dma_issue_pending(struct qce_dma_data *dma);
+ int qce_dma_terminate_all(struct qce_dma_data *dma);
+ struct scatterlist *
+diff --git a/drivers/crypto/qce/sha.c b/drivers/crypto/qce/sha.c
+index 74cb3aa3234da409cc5c2daee2ffbf38b2d084c5..892817079d4e6328d730116a47a5d27f90f9f9cc 100644
+--- a/drivers/crypto/qce/sha.c
++++ b/drivers/crypto/qce/sha.c
+@@ -180,9 +180,7 @@ static int qce_ahash_async_req_handle(struct crypto_async_request *async_req)
+ 	if (ret)
+ 		goto error_terminate;
+ 
+-	qce_dma_issue_pending(&qce->dma);
+-
+-	ret = qce_start(async_req, tmpl->crypto_alg_type);
++	ret = qce_start_dma(qce, async_req, tmpl->crypto_alg_type);
+ 	if (ret)
+ 		goto error_terminate;
+ 
+diff --git a/drivers/crypto/qce/skcipher.c b/drivers/crypto/qce/skcipher.c
+index 7067c4c20c1e7f8d55c2112dd91a9acdafcb9b60..14c56f082a0db177075be0402ea6ae7537e1b956 100644
+--- a/drivers/crypto/qce/skcipher.c
++++ b/drivers/crypto/qce/skcipher.c
+@@ -148,9 +148,7 @@ qce_skcipher_async_req_handle(struct crypto_async_request *async_req)
+ 	if (ret)
+ 		goto error_unmap_src;
+ 
+-	qce_dma_issue_pending(&qce->dma);
+-
+-	ret = qce_start(async_req, tmpl->crypto_alg_type);
++	ret = qce_start_dma(qce, async_req, tmpl->crypto_alg_type);
+ 	if (ret)
+ 		goto error_terminate;
+ 
 
 -- 
 2.43.0
