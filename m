@@ -1,111 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797328052;
-	b=wds6T6kRbVkPWMlK68zX6I7TyzV4YMmKYQHXl3C4vPz36NnJskOV0nmzKHTyuXktvlJS
-	 aiwJZDIhw4ty0qjeRzRixD0dEc0aVJ64vDOrJTINCQ8SqFF+cBibemWOybb5agyJBXaGl
-	 N7bMduZ2s9P1PGqasJy4mRNxsIYB1kayhH2ve21ZztDtcIFdd97VxN4B8mS7XYRc5ywaB
-	 779BowNfLT7S0tbdB6YRwq4+ptfLk/a0t24EhVbXGWGoBwnmorvnw0VFCbETmb+QKtaA6
-	 XqlkgvAOYgvTFSUoDwFAoU8fOkLIUGvlBX8Zb8pBK45DGGrPFcWdqaVznfduhZ6r6Yg==
+	t=1797328209;
+	b=HZG2+P5FKnX+Bp53eR8aIQQ+EQpmqE5ZTCruCSloKcFPhzi/3ljOve11Bb01OaCwoaYm
+	 hlTFZ6KdpORFxxHD/CnYRZOCMCRyrhyw4ztsmqqDonSY94gzdoR7Ger3XYz5ydPi02nq5
+	 fBjaoiBBI4/zfIRbKEccSQY0G55YrRr8evo5Be5mtyJU99ccl0MEPCYxaEOGIACvECsOc
+	 HmspX35BlOa6jpuqMm+zbiYqYdLLxWiMeXJMo5kn9489k657VznK9Iwk+gX/UgudQYvBg
+	 Do12okrRbI0YF1/BSoOQSXQEswQ+hE5LSNCYG0ZifBeXHSDt9rhg46wICsHQniQD2NA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797328052;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=DTuoNQ/iMGdwG4s47NB3MHL7NnHOI4HEoKhWk35laUg=;
-	b=m54DMj2rkhRa6r2inEJPw3tQwg7PU/t+4y8SKbq/U6i2fOJS8wfTIfwBPHk45ejuNn/O
-	 LKjHF43qhJDDmBoo7H4nhZ741v/4VqN0LQHkIET9lPBarRz+d2/uk4JxXe9Azl7/PhJ9c
-	 tUa6rgxk/BhDx+sSItpESklKYYTQ8sS3x6FLV+iindfBC0vrGZlGsY+gf0H+L5nbyGzzo
-	 398rG5/s8BpmRTgcpMxnNXawSZm/tB1Aie7o5Gp8me2GfidQREoQh3KjBJKuyrb2H1gCG
-	 VeHzwIUEnFNTy//fmVTKfIzwcYgXB3UeT5+o+Nz5oK5dmQDH3Bu5v6u10WYcCQcUEJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797328209;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=AD2j0Ao6Od820cfdxRUKu4737+P5OvIZI4LU9MoYkhk=;
+	b=HkejIK14d5pwn5ZjKSDy3x4ck1X+jm4mvITZi2WTDjOgWKflunShdmOXRTTTMV6hqSrL
+	 njJ2bc09sCrKpod3MBJsuekLpgEWm2xxySl07BjMzfdh2zaOvOv5XL4zxTXFBbckpFTNz
+	 VzGCfI+TNh1Q1iPOe/n259mut/eC572nCUrXER+LRiOwWj7IyDg9YIrE5M91WqH5MgGdl
+	 5lbzAU1nBRsVZeBCJu7xu/Y7Eb/P9EyZHFmHo2tjONZCXL/53/IwCu4BMtAluv/QrD1PT
+	 K0LdX4hhbx8uZ7xnZeCOCCMvgQMo/ZNGCBYeueakF71S+enjT5qzp81JXcYMF06EImg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PuR6yt3J;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ArSq5PDm;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0BC9606A31F
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 09:47:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0BC9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=EpSfDfWz;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4BCE2606A32F;
+	Tue, 15 Dec 2026 09:50:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BCE2606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PuR6yt3J;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ArSq5PDm
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF4tuVk1465419
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 09:47:31 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	DTuoNQ/iMGdwG4s47NB3MHL7NnHOI4HEoKhWk35laUg=; b=PuR6yt3JrwImCT9M
-	ri/JxS0Gpl0ZoCLNs/TbSlYTOxCCwKETkLZOdR41s1N+Zd5c2iDVp0SKVF6UiJf9
-	hTcP0/tTgbzWQx9PBJq1HSj03nlgCZVLjyYuWznKP6zUtNf+XL3M29AzO2fhYDk7
-	6CDwOJN9KqbhEs0NUAOYquCZb3M9bdFqBucBoG8GnZn7mvbRTW1jhbQsXNKkFgpG
-	G1M4uCfcnQUC4GJWbK2FXo9iBqAJsbybduyGnCx2JOHRDmG+S9MMl70rNpymv/qE
-	Pz/8xybH5D5wYXlW6OLMpK7ofZdYW/O9NfyCMMtP4g7X5tvd/AHpN1QTwKsLeLdy
-	C1CZLQ==
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjxy4153j-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 09:47:30 +0000 (GMT)
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-53657d237ddso1324401cf.2
-        for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 01:47:30 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=EpSfDfWz
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797328050; x=1797932850; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DTuoNQ/iMGdwG4s47NB3MHL7NnHOI4HEoKhWk35laUg=;
-        b=ArSq5PDmy3fMt2Q6KKRoCbi6dvE2uR+QYHas77AdI39Mk0ptlre4R4IhIgGFR9RtJ4
-         FW3p0OLyrcAT4OnhDYLhpNIPgoGAy5nDbJibDnU/9aRNr6wVLLMYph3Tm5UqfhLy+nnz
-         05IViUeKYUf/wm7P17rHu3Xghkt9V4/u4jN9udjyw8PFsgibdZg9j/PDbrEzDKERJwNu
-         v4KPjUDRMiDHP+ncCiK3I6BLV7Opfy9atAE/0H03yRrOWio48lfLBcFQDiqq3hBy3Kpx
-         27iOus0NH99BhWGmDls042biY2RlvremPa7tMgETjdTtMvD9+DVxQSH/5HeJt2aZN1z/
-         J5PA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797328050; x=1797932850;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DTuoNQ/iMGdwG4s47NB3MHL7NnHOI4HEoKhWk35laUg=;
-        b=Fwu3bORW1QfueNaQ/UBvlZOjCDBHjNSDslbTXHRcLw23mBAjv3PGGu107u3pJS52O9
-         0WVyP6VrgDI1HXn8SYgZAfzvVSqlyhfIsnMkIekNE5PB29oCpQF8GlgAEH13YVJG0O7A
-         fNkAIpUk3Z5liE4ilbYAO1FgupA3B3Cgb/rUfYDu23fbxA7TX1Lio+9WBbS4QLFSLBuR
-         aHSnlCReXn5qjoKy0mnMSASzmwB+qf2a6kL2S1IVK5hsnxhU/ukJv6zOO3zPivO0WDK4
-         MvICas4xi0ikUEf7O/0h5HPDBmV9IlN+G8Gn2ev2xSu8bohENMCpGzenWk1EnpDCq4Kg
-         eSvw==
-X-Forwarded-Encrypted: i=1; AL+hErFZ9oXMrjdCqNBm1DuLtn1+/A/wbyTIDZIVqRLQZFKAZ/a/U8hNvkajarqDECRgiFV4Hfix9kox60wo1C1/@vger.kernel.org
-X-Gm-Message-State: APuU4Z/HLaUdXo3VUKGPZR6m4wPHFEM6TFTnjVsVs3ZClkrRdXD8j/3+
-	IpdOghERKLV2lqie2D7CKPZucbDIIYC0rIWo0CXkD/K38pjsPHgl/i6aGuD+uzuKFpn+Wq84aaO
-	e2hSnxyVW7/wGxYqbtNQZBisOEbDufVJC6qj0CBuNvOoLyYI7aZ1/3AHiNMlfhrXCus6Q
-X-Gm-Gg: AZFdTZeD+q/znZVDcJjasQkAKcjxB05MrfTcelWNhDY9sGD7y38GjQCAnr51+N8rjm/
-	8lgSw8K+1B5zJ27d81tJnG6K0iZCAXpvF2PCXD1XCKvRLVJYjfIeYSnnNdQhAYxZmuIl+GCvzvi
-	gI1h/v1VWWH4OIG9CioEHd/zSI5lUniiWqFov8cKRAZHYs7HcusxBH4HxRn0lWYa0Q82gROvVTw
-	V4SLL7nr2CqU2OGebxmUCxK1eT83T9mnjw+JPN5hJE/3FmiMBL9IJZMKeO+WH1kz20RGp4bpBu4
-	j0N873SlHVoy15Vuz1FpufTxNz+UrTc/mDy7FFYS+JJCt+qRNOQuCYHTHCDrWNFK9MaJdA2Rg3U
-	Utfw7Cz/81jnjGf2JPnDOxT/pmwai3qyxJXo+u9r5bKzQvecuIZtGLUZXTuuugJgVzVMtJKY=
-X-Received: by 2002:ac8:7455:0:b0:535:f9db:3b86 with SMTP id d75a77b69052e-56030270043mr27550741cf.3.1797328049630;
-        Tue, 15 Dec 2026 01:47:29 -0800 (PST)
-X-Received: by 2002:ac8:7455:0:b0:535:f9db:3b86 with SMTP id d75a77b69052e-56030270043mr27550551cf.3.1797328049147;
-        Tue, 15 Dec 2026 01:47:29 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56578d3914sm37600566b.69.2026.12.15.01.47.27
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 01:47:28 -0800 (PST)
-Message-ID: <1af88e6b-61a8-4b23-9142-bd3f5dcbd7b6@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 10:47:26 +0100
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=AD2j0Ao6Od820cfdxRUKu
+	4737+P5OvIZI4LU9MoYkhk=; b=EpSfDfWzuEfPca2ViLhcyeRE0Jyu57htvHfWr
+	0OABvlrapbVAjixhQ0YqLkK8RV0fxCf5vff4p3y7XgUN0gfkbSlxc6URlN9/DJIH
+	BJBu4pXi4ToLvZuh5bW8TlwTTMDGvvZ5y6WRd8pKEodOrAeQUmJieAHVw5EenQOZ
+	+xC5zU=
+Received: from [127.0.1.1] (unknown [114.214.190.185])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgD3bzQ+DSFrCX1mAQ--.583S2;
+	Tue, 15 Dec 2026 17:49:50 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>,
+ Vijay Kumar Tumati <vijay.tumati@oss.qualcomm.com>,
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, linux-media@vger.kernel.org
+Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] media: camss: video: factor pipeline stream on/off
+ into a helper
+Date: Tue, 15 Dec 2026 17:49:49 +0800
+Message-ID: <179732818987.2283109.9290228283533765433@mail.ustc.edu.cn>
+In-Reply-To: <16b8daf4-577d-48bc-97fc-80d46a31422a@oss.qualcomm.com>
+References: <20261029123107.28705-1-xiaqinghuan@mail.ustc.edu.cn>    
+ <20261031041154.308030-1-xiaqinghuan@mail.ustc.edu.cn>    
+ <20261031041154.308030-3-xiaqinghuan@mail.ustc.edu.cn>    
+ <2390bf61-4e0a-4316-b147-18beac2b87b3@oss.qualcomm.com>    
+ <179730876205.3750818.10757791282486815026@mail.ustc.edu.cn>    
+ <16b8daf4-577d-48bc-97fc-80d46a31422a@oss.qualcomm.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -115,65 +71,49 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] mailbox: Don't log an error for a missing mboxes entry
-To: arapaille@atlr-engineering.com, Jassi Brar <jassisinghbrar@gmail.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Luca Weiss <luca@lucaweiss.eu>,
-        Peng Fan <peng.fan@nxp.com>, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261214-smsm-null-mbox-v3-1-90d88f24a64f@atlr-engineering.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261214-smsm-null-mbox-v3-1-90d88f24a64f@atlr-engineering.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=c4Y+0h9l c=1 sm=1 tr=0 ts=6b210cb2 cx=c_pps
- a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=Knk3v0qlAAAA:8 a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=Vg7sUNg_9i_C9elkFLoA:9
- a=QEXdDO2ut3YA:10 a=kacYvNCVWA4VmyqE58fU:22 a=L2g3GqtBoyQv0ocsUjqh:22
-X-Proofpoint-ORIG-GUID: Yvtg8dhTWgHLwrukg9KCRm6-Od0t8YsC
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzOCBTYWx0ZWRfX+VOkG5NQV31/
- fjz0bS4GTeji7/YnDqn6+WCy0Cr5zMffxO00TFXgDIiRks5w6vU6M396tPfwJSb4cmTNtplJBBi
- AD+2GvZcSMcgoM+zfUtP3ahZbmPYBIwaYs8sJHuLxkpyIaSpVZi1hkmNcPdO08OhNLLZeEQiaY/
- JGMUAS3tOZKcFMmkkHbo9nL/tqq0BW9cwVoDhBEl84teG8KShS24vJKoFFjIz0xR/SKfXsQjw71
- LxornloUFEpx25P30XgXwLtKi60DlyosUnouvsmN+AAvNhfEW3KDkABayGuPR72FL+HkuZps9hQ
- jXYnHXOAl+MtlwxnTAJubIgVDtxMgleJlG1B3DydIBAQ3pQ7NCF2iUBsXRuPlih0S4Rr3pQ7QuR
- uHNPMcyy/fju2SASMnLuYvPEAMJu8tmVhpE0IpB0nxgVoLKHLHsgaXgbofJZW8tJJc3DWmkQFWU
- mb/aHHM9fpr9mgS2eyw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzOCBTYWx0ZWRfX5TgxfCx9cCpd
- L8vQF14hgipF480VsUbfO8Sk/TrmZUc76WAawWYxnkuM6VqM28gUBQf7gsfUDp53vjXnytR8LMk
- 9+fyr3EPCPV0h3qmxHfmim1S7Iin+60=
-X-Proofpoint-GUID: Yvtg8dhTWgHLwrukg9KCRm6-Od0t8YsC
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 spamscore=0 bulkscore=0 phishscore=0 priorityscore=1501
- adultscore=0 impostorscore=0 lowpriorityscore=0 suspectscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150038
+X-CM-TRANSID:3pYKCgD3bzQ+DSFrCX1mAQ--.583S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7tF4fJrWkKF1fAFy5Xw45Awb_yoW8GF4UpF
+	4Ygw40krsrXFy2k39rZ3WSvry5Xa1fWwnrtr43Cas7urs8tr4qyFWfKFWI9Fy8AFZY9F17
+	Kr4DG3s5AFy5t3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvYb7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwV
+	C2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
+	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr
+	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkF7I0En4kS14v26r126r1DMxkI
+	ecxEwVAFwVW8uwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c
+	02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_
+	GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7
+	CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v2
+	6r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07
+	jwZ23UUUUU=
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARECB2sgfCU-hwAtsS
 
-On 12/14/26 9:18 AM, Alexandre Rapaille via B4 Relay wrote:
-> From: Alexandre Rapaille <arapaille@atlr-engineering.com>
-> 
-> Since commit 8da4988b6e64 ("mailbox: Use dev_err when there is error"),
-> a missing 'mboxes' entry is logged as an error, although qcom_smsm,
-> qcom_smp2p, qcom_smd and mtk_crtc expect it and fall back. On msm8974
-> every boot prints, twice:
-> 
->   qcom-smsm smsm: mbox_request_channel: can't parse "mboxes" property
-> 
-> Log -ENOENT at debug level again. Other parse errors stay errors.
-> 
-> Fixes: 8da4988b6e64 ("mailbox: Use dev_err when there is error")
-> Suggested-by: Jassi Brar <jassisinghbrar@gmail.com>
-> Signed-off-by: Alexandre Rapaille <arapaille@atlr-engineering.com>
-> ---
+> Stream stream api support address this issue. And i think is proper way to
+> move forward. I plan to remove legacy support and enable stream api in
+> all the targets.
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+The 06/12 CSID accounting covers both halves: with RDI0 running, RDI1
+propagates nothing upstream; a stop reaches CSIPHY only when no source
+pad still uses the sink stream.  08/12 and 04/12 undo on next-hop failure.
 
-Konrad
+> Please check my patchseries, the v3 will be posted soon:
+> https://lore.kernel.org/all/20261125182326.2767771-1-gjorgji.rosikopulos@oss.qualcomm.com/
+
+That link is [PATCH RESEND v2 00/12] from 2026-11-25; no v3 on lore as of
+today, and v2 only turns the streams path on for SM8250, SA8775P, SC7280.
+
+> Concurrent streaming and routing on one CSID with multiple VC was tested and verified.
+
+How did your test pass v4l2_subdev_enable_streams_api?  It is still a
+static bool, false, in v7.4-rc6 (v4l2-subdev.c:59): S_ROUTING returns
+-ENOIOCTLCMD (1073, 1097), QUERYCAP drops STREAMS (717).  Does v3 set it?
+
+Your 09/12 rewrites the same two camss-video.c functions, on the same
+pre-image (0852eb6f1315), as my pending v3 2/2.  I will hold that patch;
+my v3 becomes the csid_set_power() leak alone (parent_dev_ops->get() not
+dropped when pm_runtime_resume_and_get() fails, v7.4-rc6 camss-csid.c:697).
+---
+Prepared with AI assistance (pi coding agent); reviewed and edited by me.
+
