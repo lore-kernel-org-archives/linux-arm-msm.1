@@ -1,131 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797301918;
-	b=taTNPuMzFBoe6ZpP66x16DQz819Xa/rbdvH+C3xXKjD347xt5Twc9zS6+Jg94yyY9Iv3
-	 0QblgUcsKJ8IBdyK5SjJS1ziGQZFjtwbL25HmTiBFq7Djqpo1pQfxplg7W9eQlO9C2OmW
-	 dUoKg1UpFuSeJp9GgRR7PZRD3fpLCUAPZ7RwyDJEQgn2IYmvAi3yHuO/NhhY7EBALJExU
-	 S4FqT9TYWiAOAzG+kmlb4alTjCGo1D9osZdUcFfNofn3WC2eN6VUcXcazpsf4aXiE5yD+
-	 l3ngOcOeICmltMb/NjB0G4KMMp+Uq+9W3f8A8CKhyiU53RKnccn3BAju/Z+46wo/FIg==
+	t=1797302444;
+	b=r9nglriiCzlBaOH28Q/IordVvnX9Sd8xLspDzs6x7hHCkzYuvAx/fQcSCx34i0ofMEiF
+	 tP7mPmzj0saYe26Uto0QR84Nkh7vNabe6aVChctSI8wlY7j4o/uGGXswKP3cClRlkvOQx
+	 gA70bf7E34LVFOO4f5iC2n5rSKTUf5ibjR4dTfDeiNp8CijHBgiS2crWiKuj8SasFEPVq
+	 ZTG0TMJxLmViDWEPPyetcWagTbgmxKtagdryzlw9o+gozLPLpX9GaLEAsN8llBiy0xIhg
+	 0sYMBFwVF+ipP+WYl9+TG5rhTqSYSLDS+Z7X4rURx8OTEc3TNqcyt+EHe8vaGagf+gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797301918;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=1UcEuAVQ+iRPgv2n0klEM8BYwD/NIxRTvi7VCv0silc=;
-	b=VAmlaFbuuvlHObRBB8pE+SjybWAnk44+AfgLw6KdGuaiSJxUvuE/7IENgd3/cTCXI3by
-	 yQXSHNCgfBCImZgA+eTNJDrXnqihfO6Ad0MpdT9CeVfjjTNahyn7y5VNIJpiUgX8GcxE3
-	 IpYKucDMyf2JXfYiJT4bIaanJ3rvTbv/i+bpufxUmQ5MSPfABiTJZ3YwnCrk17LriOpuH
-	 J83pClRrNjBV1uFZTQEeRfWo9wIwr7O4SvM97cFOUKs+NayGgXjbDVCv6iaZ8iZ+wyusy
-	 h6BOfsPvPVqPmgabRmXV+mGCLQqgNBNYwair9okVUvh5qbwO/YsL4n+wITiWQuNyV3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797302444;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=t8sVaW0zcNAoFJED3ja3ZyF1EuL/FInU+4gXXh/uEc8=;
+	b=CgUkQmVAj7TUf7Ts5FdGeKFlO/p5YceLapfwdFH8Nrc3oNew3kwH+/hu39GHVDdfpTUD
+	 CLSjoWgK1O09WlMozLUYZh9wz1blFPkj2X9CWx7HvVlpliEexk3z5EUuEI2NSQBkkBGH+
+	 aXSBvi2bSZNlDxW0y5BRxuvGmQshk8AUswcm4fm7ytRhpMz7m5KRptIqk92xuKN7lkt9S
+	 jn10QN7+bYd9rk3maOWt5BOxqGkYlAs8sfpnJrJBGJ/tkQep9OfI2MKjg/yROOmp5ygOI
+	 wDNL0ZI67w6QwlaIA66r4yi8VQIvPTWuuPrVPPt6vKHJ+kgBi1f0KSkOdtd3I2QhXYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RPv2Bnto;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WuM0SNeB;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oab9JFCt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B3A8606A321
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 02:31:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B3A8606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BFF8606A31D;
+	Tue, 15 Dec 2026 02:40:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RPv2Bnto;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WuM0SNeB
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEN6PPD732618
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 02:31:56 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	1UcEuAVQ+iRPgv2n0klEM8BYwD/NIxRTvi7VCv0silc=; b=RPv2Bnto/Hf4qVLa
-	pKKstI+0L6QZZ+l+eCnR0zJVofU/szCAQH3H7lXF434Z9+ZdUk9aj6UJmCtTK6mg
-	gaLnXoRUNOAiEKG8atzs8OlbWc5QaXi77HL/kDEEx1j9kHY45QcwRlq6WveJIOI3
-	XOFO6+FV2QGQ3xd2LQ+oJQ3I2Qyz2tiNsz2qmLsBZdN5tMZXTrpL2aC8S1pjsnAo
-	48qWsDUf1gU9ke+eNf++4tPFl5jpleBw9gsRYfGNcWPmUUf8tJGo/v26dvTgcA0H
-	fm0G1cyjzRE0/OI+avpyrWOIxueTuRtQYoQ1wbbaYsdY10zE+/MZu89HytT1RAex
-	60hzvQ==
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjf1kue3x-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 02:31:56 +0000 (GMT)
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b620482f7dso154783c88.0
-        for <linux-arm-msm@vger.kernel.org>; Mon, 14 Dec 2026 18:31:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797301915; x=1797906715; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1UcEuAVQ+iRPgv2n0klEM8BYwD/NIxRTvi7VCv0silc=;
-        b=WuM0SNeBWoVOf1G0o7yXgnn9m/+Hd6BHjLwqubazKl/1Y2cEqWkwG41yzikZTuwNdn
-         iyfZXnlZAlT84GG0ICbepYVU5sDpVFPc/yfSotMw4nt66joBsLLUCmSLwTpE2qd3P9XN
-         wF5P+pdMfYNKOFaLvF8Dmd3Ekj8zmWRcapg9Z8xe/y7Ms52v95u0NauzM1cBMjqn3nOf
-         z9/N2ptUyrfMaf7WT8NkNWNpeUxP5NOycSOLNaSh+DZq8OuB5UlAAnsgMH+pgvGIii2V
-         7N3KyNvwXA2CyqCae/iu2bMrvXi8S914vDm2gmj/NvEwokp/0NfcAm8m3x8cmHdLI66q
-         h2mg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797301915; x=1797906715;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=1UcEuAVQ+iRPgv2n0klEM8BYwD/NIxRTvi7VCv0silc=;
-        b=ab904ftcvqJwpWXuyaclYjVU9lq9YNmiyeHIsW1oQln2DPfd7fKav4Z7NEjr99C8rg
-         bb73UJtsuLziajCNWbXyPpWU5mVjzY8J4HSz1rp9QlCJo/kdhmd0SXusyq/LxcHJ4Wb9
-         sdzRe+/FCSzwI75XrO2MrQ2jLXKI6+S+I8RfHqB599MHwncLeJFxDD3z2QdU0UvvU389
-         vTyfk68NlNgx7s90l8NVc/SrVQzLSWnz8ziTMxj4D4anrrLzEUbhLEbspa8aB1ffp+ub
-         yaCj+26r9VfCSBp1/wGP1bhrarKNx83oBtlfMR3ZePGDk6bc8FjugKEUvD+FSdsrs4YC
-         WqNg==
-X-Forwarded-Encrypted: i=1; AL+hErEQy1dN/j8icO5aefQWSi9pgd8q1OJRK7kZQVYg1pvuRR495oaIUhZRyu85ei+B4whp22deVSobSuKiWAf1@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Vzf+rNYuXKnvJr+XOnqRJEshuC2tOnKpp/v+FkRM3OTmcwLOi
-	AVqNc9LMfdP5QNgGtVKhObcGs7BEgmcMk2WpDYe3YAJ4e/Edy7pqX04qJtZBcmO176iHGl1m8kM
-	6N8wexRsljFupSzYFNkgvycsWJK+mo5dRULQsFOGtSGAjf/aXKSPDHSJq2qjS7duJTThK
-X-Gm-Gg: AZFdTZeL8w7RyUHIdboa5UUoNAzfncZxqrvUnjhCvs+HveM1EQR3+g833tAIlWdH890
-	29Bs6GVpMdB5ovCaUpjrQF2HspMVGnQltWZtNuR/hrKHme+GCYGBVFXJnOoiVpFzqo8t9tR3K3O
-	ooQBhlaEv/Bt9ID0gcy51TUyTqwwWBOMgcA16d01huCalW8vjUfH7S6LdACrnfH+1+2CZGdCUQK
-	P9nYodV6BjJsGjkWJ+t7pJTj6YDYBf9g3+SDe51eiQBHX0P1xRK6PDcciSTN6GTqqHQy8OIh/eA
-	gWoPwHAkW5Q7zPTmUGDihbrXctrVzNluHCSKeDl9zvNAIs8rcF4ENX0IV7jp/GNv4mmTF9+L2XX
-	YINeCrJYity+bwIBScXgmPCr7aGY7jvxPW9RS2uRzbPdXfvCgY/EXQSUkdkkVsnGHTQ4WjhFo7c
-	H+NPVDM/rMhOztLEwtKNNMqvqtalBzy7DskffDNhEg
-X-Received: by 2002:a05:7022:b048:10b0:14a:a6dc:9cbf with SMTP id a92af1059eb24-1b785eda756mr103545c88.4.1797301915054;
-        Mon, 14 Dec 2026 18:31:55 -0800 (PST)
-X-Received: by 2002:a05:7022:b048:10b0:14a:a6dc:9cbf with SMTP id a92af1059eb24-1b785eda756mr103519c88.4.1797301914454;
-        Mon, 14 Dec 2026 18:31:54 -0800 (PST)
-Received: from YUANJIEY2.ap.qualcomm.com (i-global254.qualcomm.com. [199.106.103.254])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78418aec6sm1018078c88.4.2026.12.14.18.31.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 18:31:54 -0800 (PST)
-Date: Tue, 15 Dec 2026 10:31:45 +0800
-From: yuanjiey <yuanjie.yang@oss.qualcomm.com>
-To: Doug Anderson <dianders@chromium.org>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
-        robh@kernel.org, conor+dt@kernel.org,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Jessica Zhang <jesszhan0024@gmail.com>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        linux-arm-msm <linux-arm-msm@vger.kernel.org>,
-        LKML <linux-kernel@vger.kernel.org>, tingwei.zhang@oss.qualcomm.com
-Subject: Re: [PATCH 1/2] drm/panel-edp: Add Chrontel CH7513
-Message-ID: <ayCmkRXcF4jux2Xw@YUANJIEY2.ap.qualcomm.com>
-References: <20261214-hamoa_come_edp-v1-0-a1e60279ce19@oss.qualcomm.com>
- <20261214-hamoa_come_edp-v1-1-a1e60279ce19@oss.qualcomm.com>
- <sashiko-outbox-267975@kernel.org>
- <CAD=FV=U3rhRMcOVwxNvCD+_3yUnjpvsyctx1idLTRgPitjDwBA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oab9JFCt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 178611F00936;
+	Tue, 15 Dec 2026 02:40:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797302443;
+	bh=t8sVaW0zcNAoFJED3ja3ZyF1EuL/FInU+4gXXh/uEc8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=oab9JFCtN/Fz2CLd/GTzn+p8mrkMy0VinC1ZIVi68j9th/Jw2w3GdyC5UD00/v6QG
+	 tvWyxpgpA6gmVZtzCP2jR460WI94AsHfiC4lDkVTGWNk5EOK9sDItUP11eyZnw9oPP
+	 Y5o8n4z7wFptVYmYJv0Z5G2wCQnfZeyCkZowous68uZJrPCQGuPA/doQ0CewFNbWDr
+	 4bWyoY2/zYkX7cVppNmcNHnHemqj2xqMYJ3/0cYjzzJY12o3No45hs5cWEUBc4g4/8
+	 lMWC8lItV7MWuzGNjUMRnfL9pNITlZ76ptGWbcDhTC3ILnpI1/D1Woypl71ZDpNZHh
+	 ObWMlM/7qy1VQ==
+Message-ID: <5687de4f-1c89-41be-a533-19208490f09d@kernel.org>
+Date: Tue, 15 Dec 2026 03:40:28 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -135,115 +51,101 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAD=FV=U3rhRMcOVwxNvCD+_3yUnjpvsyctx1idLTRgPitjDwBA@mail.gmail.com>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAwOSBTYWx0ZWRfX7xvMRytUNUdw
- Bn1AV7V97XcEyDoCbNP9n2/26E8OZBelPMTFo2gQx4EOR7anmq34Fp9tFok6qosuGVkCliqTr0E
- fasbQIzmKMMgoySF/X7XgxKfuRyKQl2uTCa61n4CpnuarThR1QtWCky1ehslX/qLZ8Jgun9Enx4
- Ex1ZqMSVm2HxWtjit+mAJ8zKC39EMsRG7ekZSJLsfhpHBLtvGrTnDg88cwGRcaLNebi/XmZ0Wtn
- lrbjAOICmIrtCzbdM9RL3vjGeEZ+nLK2hme9v9/9CTNP5/0anbDp5Vdj3hoDMQKl7JTCPYDlEPL
- E3Ktge6Y2CgkcVVmc/bgOa2srC6GrzBRAQKOqVvE5kijmvtHCsJj++mfwA+AuaQkpsgQI6AnJEk
- 2ngxPHZKHy9aqri8l77sWpryIcygopl/DP2Da7d16xMNSLLAPI06Rf8oVL6NOha7kREgg1UJKxS
- ujsbM7kgxYpzFEZ+Kbw==
-X-Authority-Analysis: v=2.4 cv=VpS2kO2n c=1 sm=1 tr=0 ts=6b20a69c cx=c_pps
- a=JYo30EpNSr/tUYqK9jHPoA==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=c92rfblmAAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=usIGo5EwvzM0Fc1mLfMA:9
- a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=Fk4IpSoW4aLDllm1B1p-:22
- a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-GUID: yZ8xA8CQrpcWmqiHwYO67tJpfLzPHQdf
-X-Proofpoint-ORIG-GUID: yZ8xA8CQrpcWmqiHwYO67tJpfLzPHQdf
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAwOSBTYWx0ZWRfX7SDsrVkrJ1Ja
- qXE5U9SC9dsGSbmbPIOLc/atRLIO/0UcaLwoe5zJea9SOpoWqQj1GGIJTqD+1AsGDuAGSxHJuv9
- EMfdXw6pdWyuSKNO+rCftp9D8WPCkVI=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_06,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 impostorscore=0 malwarescore=0 bulkscore=0
- phishscore=0 adultscore=0 lowpriorityscore=0 clxscore=1015 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150009
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 00/22] arm64: dts: qcom: Add initial support for Camano
+ and the OnePlus Nord CE 4
+To: Aditya Choudhury <mail@inferno0230.in>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
+ Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+ Jassi Brar <jassisinghbrar@gmail.com>, Srinivas Kandagatla
+ <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+ Thara Gopinath <thara.gopinath@gmail.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>,
+ "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>,
+ Guru Das Srinagesh <linux@gurudas.dev>,
+ Viresh Kumar <viresh.kumar@linaro.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Georgi Djakov <djakov@kernel.org>,
+ Ulf Hansson <ulfh@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+ linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
+ linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
+ linux-mmc@vger.kernel.org
+References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 14, 2026 at 09:23:16AM -0800, Doug Anderson wrote:
-> Hi,
-> 
-> On Sun, Dec 13, 2026 at 11:25 PM <sashiko-bot@kernel.org> wrote:
-> >
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue to consider:
-> > - [Medium] drm/panel-edp: CH7513 bridge added to edp_panels with
-> >   hardcoded short delays
-> > --
-> >
-> > commit bf94fb289dd351d9e94c40399230f806b7c71166
-> > Author: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
-> >
-> > drm/panel-edp: Add Chrontel CH7513
-> >
-> > This commit adds an entry for the Chrontel CH7513 eDP-to-LVDS bridge
-> > (panel ID CHR 0x408c) to edp_panels[] in panel-edp.c using the
-> > delay_200_500_e50 timing profile.
-> >
-> > > diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
-> > > index 66bef06f2c5e3..26c288af9ee9b 100644
-> > > --- a/drivers/gpu/drm/panel/panel-edp.c
-> > > +++ b/drivers/gpu/drm/panel/panel-edp.c
-> > > @@ -2081,6 +2081,7 @@ static const struct edp_panel_entry edp_panels[] = {
-> > >       EDP_PANEL_ENTRY('B', 'O', 'E', 0x38ea, &delay_200_500_e50, "NV140FHM-T0A"),
-> > >       EDP_PANEL_ENTRY('B', 'O', 'E', 0x3910, &delay_200_500_e50, "NV116WH2-M32"),
-> > >
-> > > +     EDP_PANEL_ENTRY('C', 'H', 'R', 0x408c, &delay_200_500_e50, "CH7513"),
-> >
-> > [Severity: Medium]
-> > Should an eDP-to-LVDS bridge chip like CH7513 be added to edp_panels[]
-> > with hardcoded short delays?
-> >
-> > find_edp_panel() falls back to matching panel_id alone, so every CH7513
-> > reporting CHR 0x408c gets delay_200_500_e50 (enable 50 ms, disable 0 ms,
-> > unprepare 500 ms).  generic_edp_panel_probe() then overwrites the whole
-> > desc->delay struct, wiping out DT HPD delay properties as well.
-> >
-> > Because CH7513 can drive arbitrary downstream LVDS panels that routinely
-> > require longer sequencing delays (for example 200 ms enable, 110 ms
-> > disable, and 1000 ms unprepare), forcing these short timings can cause
-> > visual glitches, power-off display flash, or failed power-cycle recovery.
-> >
-> > The commit message also calls delay_200_500_e50 "the generic delays",
-> > but it is one of the shortest panel-specific presets rather than the
-> > driver's generic fallback in panel_edp_set_conservative_timings().
-> >
-> > Modeling CH7513 as a drm_bridge chained to a downstream LVDS panel
-> > driver (as done by parade-ps8622 or nxp-ptn3460) would let the bridge
-> > and panel each enforce their own power-sequencing constraints.
-> >
-> > --
-> > Sashiko AI review · https://sashiko.dev/#/patchset/20261214-hamoa_come_edp-v1-0-a1e60279ce19@oss.qualcomm.com?part=1
-> 
-> While I haven't dug into all the details of your bridge chip,
-> Sashiko's review here seems sensible. If you believe Sashiko is
-> incorrect, please let us know.
+On 14/12/2026 12:06, Aditya Choudhury wrote:
+> Changes in v2:
+> - Send the SoC ID together with the SoC support, as Krzysztof asked.
+> - Use the Camano codename, as Konrad asked.
+> - Drop the qcom,ids.h patch. New SoC IDs go in
+>   include/linux/soc/qcom/socinfo.h now (commit d7875a9f4dbb), so the
+>   socinfo patch adds the define there.
+> - Krzysztof, I dropped your Reviewed-by from the socinfo patch because it
+>   changed. Please take another look. Konrad's Reviewed-by was on the
+>   qcom,ids.h patch, which is gone.
+> - Add the bindings, the SoC dtsi and the board dts.
 
-Sashiko is right, and I'll drop this patch in v2.
+Please do not remove the link to previous version. It was added
+automatically on purpose.
 
-I went back and checked the board schematics:
-
-On this SoM, panel VDD and backlight enable are driven by SoC GPIOs,
-not by the CH7513, so the panel-edp delays directly sequence the
-LVDS panel.
-
-The "CHR 0x408c" ID is not really tied to the chip. It is the EDID
-from Chrontel's default Boot ROM image ("CH7513A000"), so it says
-nothing about which panel is behind the bridge.
-
-So v2 will just be the DT patch, using the default conservative
-timings.
-
-Thanks,
-Yuanjie
-
-
-> -Doug
+Best regards,
+Krzysztof
