@@ -1,101 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797351622;
-	b=3+1i3qpl2s5rIt+bx88meavB10xWZQWQa9Sx+zJAqW4LJtifcdGRwqTbRe82jvYHx7LT
-	 KOTk1peOZc2ZGx8tRK28DcciRTy3R08DcSJdQbn5y6kHBqqe15LVVTfr6jBPMlkU5EtwP
-	 sarYSFFjk8+T5bDbkHuHSSypTYBY09/effyUgobpmSDqDor8noU0hjjdVBHVRxavd9KZx
-	 HXau9DR4wxNPoYSScjUX+V4N4DGo/ctR2MfqF8ND5jmA0tmL33ANmZDuCjOFDh2vNYFJz
-	 JxAAZTtLN6WXWhHTvYa4iR7B2V4WrJCZ48V6UDc2Hh/Y21V4ayDJpdXscUcFXvc6fsQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351622;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797351686;
+	b=kIEMGaXSTP1YXx1ketPjS57TKGVdP0IXn/ikWNhKF+XYjAXV0MW2BIaJRvD0uj7Acco4
+	 uEpUF04Blcqc3/t25c/dNTikSRXTnBscKTHp6bqUd1IKxw4Q7rI8y9XxNKqWybsIUXDPP
+	 7iMORuxChWq5VeTfQsRTPyP1hVG0PS+HCMBxt7S7S06ZPebfFK/Rcwtn1kd7XTGtdyY/Q
+	 28c28PVaKd5kH6ECLDdzRpuNGBSW2U6Jl9pFEWX5BDYAuuC04IDhdynPX/uT7Rryd3WYH
+	 fld+WQmXvzqBTtU0Ip1FZDHTub4mWYvpkQ/dQFyy8xLsiyupGj1Hvr+trzZFkFhvMvQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797351686;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=kSoN1SZgmyyMAYckvf5vyfFnjZPMcX5GE8QonztojgM=;
-	b=ToHp7BiNg0uqG7sEzyXiw/QjlrvQ2zRXVTuKRlwftPVSMFV6XMwP9wXYNl9Qnyo1UgB/
-	 rBa2mejNBXEk9LBkFDeqNxanQBvxnUI0nLcdvYSEH+oeYMlnwfj/lqHW4TgElPPjHcFnj
-	 v03uJ32eiW996EFXnhO2kjbSPneEHr+cfj6d97y5AyX4QqSiqkIRD/ZhAjPPKANBqdzCC
-	 CMiW5pqW950F8g8617jHObzIKfcZgVCB4yqpTBdN+tDrKNnrxlMFEkDt2g738ekLUdkiZ
-	 DPhMEyGvqn3GMTHlCeHKuJPtzhEZAnjLRloaLFkMntdGgbw9iXA1nh4FBlBv6t25ocg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xitWh95g;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=2bjVlt21xRlp3Yu+u34gMnndumGmh9ifMMw977+YnqU=;
+	b=EXJaBZm6RiQB1cSgq3xrWUhsqpOaLxntH6FeZ9pNT9MFC0rjo3V4NNG2QPDErvQrBUTQ
+	 5bOMMaqiYlpVmKV1tPGLniTgcKWB23PpHXZQL5uuuNQkBG2kIW5ms3X937IzR/nvnEWPY
+	 ztzUzzljhk2aUl+dilDkj0kqYT2EnfnvrQWi7KEM/S/6z0IQfFax058RjYVzJcdMYJbiO
+	 1OR2WdOFvx8y/EHZBYPS96m7uSCVFqqc7+a9jUBk2Zb/8xWM7vvOIeNlh0cJe4iB/eVFD
+	 uJdGrA+XiIl/Z7f3eTkMeMiGJODJd8C6K4krpqjvkaEQ5iGhy2DtVS8g++kZ6iShACg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=iFROpxwl;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B4A5606A321
-	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 16:20:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B4A5606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC0FE606A326
+	for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 16:21:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC0FE606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xitWh95g
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b8f071259fso125463a91.0
-        for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 08:20:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797351622; cv=none;
-        d=google.com; s=arc-20260327;
-        b=lfKZeoRe6vhwIayxc3HEpXlusShN0vERR1Z0mvfmhHA9DH4DjXEs0vimKm+bKLMg91
-         eJRei/UQbwr/DSKtwgsIiMCkAW7gyWkq76pkRPK4SvMeYwRB12FGHP3PLA1eYKEaqV3c
-         3WDqGk9+OdwDXKkKxZqumZcJ+lE1HdlhJxPR36Y16dp6aK4t0Xm9T0AVQmjPtwHaOZ0c
-         mWBhP4QoxuM1j9lNO5XgMX6d1/z2cT4fxQ0Yd+QwtBW/DUdrNS0zskjyeLfrnBDiK+Xg
-         bSfDohMcd995+44/E2uZLLIm39LD/kNNgYkrtnVxwBtT14bHDuEvyDwA4JyMPK/hC7a8
-         U4sA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=kSoN1SZgmyyMAYckvf5vyfFnjZPMcX5GE8QonztojgM=;
-        fh=BspVrhWxk1N3HuyceIWjH+juPCgv0m6PZ54mkWgcl2U=;
-        b=cwWYB/6RGsMuK8BBApNa3cvAocmmKL4ZpElPXPyfrHDYo6EvYul1j98N0Sg4YNrY6h
-         m6I5N8wjJ77TgUaTC5rTELG1Num9tL/FRn1mpz0W577Z96JoI7/LuxX6R5dZHYlIC4qA
-         z6JwM5oWmjwadumTzHdoaCF+agvtYI0+Ld1PmPr35buP2LvwK0F0a1U7gj2czCKqsVOa
-         2hfD7Vs4ehcVyy7oDy7Prxn91e6fIuSasiaLisE2fpIam167bY0RiPwXV/S+nTSg6A51
-         426VgFopXv+rk7JGKFSMDa6RYvniqiwS/a3H4xfALX3LBkem5dpmJoyfJ8Xtg9S0aQ9j
-         4CBA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=iFROpxwl
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a357b1c649so750993f8f.3
+        for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 08:21:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797351622; x=1797956422; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kSoN1SZgmyyMAYckvf5vyfFnjZPMcX5GE8QonztojgM=;
-        b=xitWh95g8Xiihid5Y12uj4kB+fAk7FGLKtkKUr6t4HGn9N7OyE8oT+HDWMg2s7sswE
-         Mu4ogjvb60TVi6t3GjBjZI9O0a+zIU57nEfTgd+aStojxz0VgG4xW63gTX441xQ80KoR
-         4plaelCNZyYAFWxzeedZLtlSoa4fJDymcCvdH+s1rZb7lRYq5QEp9eIpiruKorGaKdY/
-         ESYkOj8y1BooDQ8n394LzhUonHEb6EnSdvuuioV/0+dMHSDMU7LVasGss/2WPX0bAH2c
-         U+O6i1mx8q/5CUMUl6Ujrp0YaB2LQLGOs0qThEplObGrWWQEEPqB9QzZ8b854Qf6gDHJ
-         n5Eg==
+        d=linaro.org; s=google; t=1797351684; x=1797956484; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2bjVlt21xRlp3Yu+u34gMnndumGmh9ifMMw977+YnqU=;
+        b=iFROpxwlrPIPWn4YtFunoM4r6eKGnr65QGeqNvm5rb3om8OpJR9CDPYJuymiKG2ti8
+         nnRRI/iSBMur7qtXDHOL4kyiYuTVPJcRRuJjmeoxVksh0JN8isJ9sCDvEZuhaQdpJnkX
+         85I4G6y/PPeTs2Pbq5SxLYK3Y5d36gg0AwDoVn6FXaXjTzIcTMr9RT8gksvZi6cQ8isa
+         3NUxCwPv/9O4uVnwy0b16y/GLt0gxBb1C3qXGi4eZV1XW6VbF1AH+vTLHxRVELakjEMc
+         b6nu+nMYJfwG91ZpafvZawUGTLiADubFSgU3ULiIE2zqtsSjQdtpv4YBHqASuZjDuVXK
+         YVzQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797351622; x=1797956422;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kSoN1SZgmyyMAYckvf5vyfFnjZPMcX5GE8QonztojgM=;
-        b=rIEE0X93LY/PirGWH7Eer5OPOD74AI7lq9qw4PVFhm8bUMafGGv0Kuz7xfdVzslw/K
-         N9aXNjdNzeG9o1Z6rzIUwSTokfrg913N3HsWpkIQ4fnB3CPoQSUnWA1BpaurL6ylXkmc
-         MUMS/8+R6PTFqe3GsJQHnBopFhjNFpx0MvGuIekcN13TZfaZtyy3syrZKhiDgp3ORTTn
-         Y0HyJAcKDmscUVQnhBYp68b2S2hCFzqVnOrfA+T7q0PbLzybO++NGiZ5EZ3dPWNkEp4f
-         c469rJQTHcqVVB63iU+a3eB7sqtPKNLHrH7l/ptqU7vgm2jBTxmm5RFz/bZis/9XbDTU
-         aDzA==
-X-Forwarded-Encrypted: i=1; AL+hErFmOzQjlLlovD90RazPkod5AeTNpgKCr93A+Ovy79n+gk35/7FCNE3FEuq6agpdNgw9wWq3C3uk0Lpj5Fmb@vger.kernel.org
-X-Gm-Message-State: AB4q+uG0S8l7PQIVEabT2TlvJt8RFCzCfzd7Xf7Tw3HQXlPGdSGYiVv/
-	8rZmAKoD5ObqDuIURvvn9RnCMpeAaDfG47zBec6b2TnIwxUmnIN5Dc1ZJtHpI9Fo/7HGYdiZc2r
-	e/X31gaSKwcl5OOM2Lo4SUpycE7jud8A=
-X-Gm-Gg: AZFdTZfXC2tfQgjKHAG8G9/oGyd/TFbsPUHtM/1TDzonocLXnkDq8ok8tEWP7zszAyc
-	GssyfDAU/BqWsKFT7Gf3Kw3hEKRrOLoHHe4A7gj7DhXHMsWncwJ/Zu8YYMtK/+YhmlzvMUxIS4v
-	EmsIm13QHVJGumqLNsbuIe8YkLmcxFRJS/02yfZhGqu76w6k8JIR7Y2uwwFyU6N0UIoa3/N0KaO
-	FuPCXS2etY4d2hgefY1RHOg81WplBK83xGURfd/qw1S68KN3E50v4FYWZUyuQF12JByTPHEa26W
-	hh4w1lY+uclyOLASe+K6iX2W6k/m4XNptNSwoJxvfjs8W8UD8wIKgsKUV7FMVwT+90b4SDexIUU
-	+a8eoirQ4p3KD9hxu7anNp2rKmQNG5ZvehbysWfVa+r5GA9uzbXjWw1bVwi00+6CKhbIEkfuvdx
-	aCuvMJYYthB4OqCA==
-X-Received: by 2002:a17:90b:4b85:b0:3ab:a188:b898 with SMTP id
- 98e67ed59e1d1-3b945eead11mr15952a91.2.1797351621551; Tue, 15 Dec 2026
- 08:20:21 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797351684; x=1797956484;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2bjVlt21xRlp3Yu+u34gMnndumGmh9ifMMw977+YnqU=;
+        b=pgujP0e5Qm6NUsZ3je7YwkaF+AHf9Kk/uqumIcYaxKIXsUUGk9SO8e8qEug+o0LH5r
+         g7rO7FZBa0YxdJjyazsMsvrNZRX0JBR/CrgpBJ5h/+f6Uez1WZ7OFjlWY9AsLNkTsiuN
+         BJ/Firh1ItMyUBI+YxJU9W6ksWwXL/ZK2TNBUHq0P+nZKiPT/01pdaPa104iwlB67K0K
+         T1Apzrk2XLdPpf9dsGSnr+vuFapXIXgEu0n5N/tzYQnJgLApodgD/Mii795OoCn69+ek
+         XnyKo+9/enOKY2Nv4+9N1WTv+qxbN2IuR+9VCHKkcO1dXhnS/Qs3eFkCr3uwyUwj2zsz
+         uM/Q==
+X-Forwarded-Encrypted: i=1; AL+hErEFORwh2QUjlHpGyT953F/F/xvo69WzxNtFLmHDLGU988hDChcOsUbQkTqixDg6IbFb2GCFtK/YWzEMX6Jz@vger.kernel.org
+X-Gm-Message-State: AB4q+uF80C7FVbA4PX2NPk3l+UUEQn1drumYqzB2LhD87quUHRqiWVKB
+	TIWHFwJKO2DTJ7XZxHIloitOF+ssbv5hF2imjeXrwNs53yOsmA3EWcO8DBPRdZMZCzc=
+X-Gm-Gg: AZFdTZfllXlJJeYaOm0tVee/bUHY1MGHHrtvqwdkpfLi35cszs386+Gx1XEVVc9Q/S/
+	fBand+7nJaQ4AiVQqHgBJCUiFhxYaLnV2S6fCCPnzhhEJunUYoSgxMGDGQNcBf3zBEW4TajPwuX
+	0qsLVrLfuXExr5kS/f2ykmQgRHDShhVXgxXYgVcNpM+7Kug+sg7NnxuFjXNpJvUP71EdBkLAHBt
+	IE/p0FSq1t8nRYtvtuK0ofIGRTmk9rKXOtWDxirw0n/qhexizKEiQgbtjLJWw52sCu2GdWC1eI5
+	e15ZSNb7Anyiz9mcqwD3qKZHW2tVfkwD57YEuqDIlFKUdGwH38X355tSHq8tY60tKu2DOGn8aN8
+	UTy7GGeMNFXbWNkcY6iYUSaabLFs0Gi7SpjKNcxICvdEOP/gHe5mNHab/RDHhKomM2QHFGhKaRU
+	hzUvdaYI8/ssi6u04q7Aojtan4hxbbuqg56NMaUVUfKoRt/3GHtrrttqyLDS2fX8ChVx2TiioKl
+	SXwuqQz2nSoW+K/8qylyJAeKUENqFKD8+KD+r4G2eV9lTzb2ubXlJKLIT0hgV6Cg1qSkmOTeFgp
+	MYHp1ApS62u6fYALWYvI/eX2fCTRWQa2RWZcOf6UduLki6PbYmlrt0okBybxVZX6
+X-Received: by 2002:a05:600c:c16a:b0:4bc:19d3:778a with SMTP id 5b1f17b1804b1-4bd8c058b2dmr48285555e9.0.1797351684179;
+        Tue, 15 Dec 2026 08:21:24 -0800 (PST)
+Received: from [192.168.0.167] ([109.77.132.124])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd92876c72sm1232015e9.2.2026.12.15.08.21.23
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 08:21:23 -0800 (PST)
+Message-ID: <df89a6ec-0ee2-4604-a35a-fe0fca65c983@linaro.org>
+Date: Tue, 15 Dec 2026 16:21:22 +0000
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -105,73 +90,69 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-drm-msm-preempt-counter-v2-1-c4db29e89d2d@gmail.com>
- <6d804e62-fa3e-4fef-89e6-4e8082ef3a5a@oss.qualcomm.com> <CACu1E7Gz5S1wF=S-75iqkwDToYjJq4q4hNknVOhC8Dmb3oSotQ@mail.gmail.com>
- <589d8791-4e48-4299-a9ad-0f16d7b5c867@oss.qualcomm.com>
-In-Reply-To: <589d8791-4e48-4299-a9ad-0f16d7b5c867@oss.qualcomm.com>
-From: Connor Abbott <cwabbott0@gmail.com>
-Date: Tue, 15 Dec 2026 11:20:10 -0500
-X-Gm-Features: Aa3M54oTDrBhTtbV07uKtxE2qAe26lMEDkeXRoCr_-uOFTXZXnakW7AR923SgN4
-Message-ID: <CACu1E7Esd8fXv9dXCwEwPPGOVc19bSt2sweOVkKM3eDb_pjdgg@mail.gmail.com>
-Subject: Re: [PATCH v2] drm/msm/a6xx: Create preemption counter record
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
-	Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>, 
-	Jessica Zhang <jesszhan0024@gmail.com>, Marijn Suijten <marijn.suijten@somainline.org>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Sharat Masetty <smasetty@codeaurora.org>, Antonino Maniscalco <antomani103@gmail.com>, 
-	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/4] usb: typec: qcom-pmic-typec: pdphy: send Hard
+ Reset as Hard Reset
+To: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, linux-usb@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org
+References: <cover.1797346316.git.vladislav.poplavskiy2004@gmail.com>
+ <dedb194e606ff21520ac596c5c40e8fc29ddcd21.1797346316.git.vladislav.poplavskiy2004@gmail.com>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Content-Language: en-GB
+In-Reply-To: <dedb194e606ff21520ac596c5c40e8fc29ddcd21.1797346316.git.vladislav.poplavskiy2004@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 15, 2026 at 11:01=E2=80=AFAM Konrad Dybcio
-<konrad.dybcio@oss.qualcomm.com> wrote:
->
-> On 12/15/26 4:52 PM, Connor Abbott wrote:
-> > On Tue, Dec 15, 2026 at 4:02=E2=80=AFAM Konrad Dybcio
-> > <konrad.dybcio@oss.qualcomm.com> wrote:
-> >>
-> >> On 12/10/26 3:58 PM, Connor Abbott wrote:
-> >>> When we initially brought up preemption, we thought we could skip thi=
-s
-> >>> because we disabled save/restore of performance counters. However it
-> >>> turns out that the counter record is also used to save/restore
-> >>> RBBM_PIPESTAT_* counters, and these do need to be saved/restored. Cre=
-ate
-> >>> the extra preemption record and set its address in CP_SET_PSEUDO_REG.
-> >>> This fixes save/restore of RBBM_PIPESTAT_* on preemption.
-> >>>
-> >>> Fixes: e7ae83da4a28 ("drm/msm/a6xx: Implement preemption for a7xx tar=
-gets")
-> >>> Signed-off-by: Connor Abbott <cwabbott0@gmail.com>
-> >>> ---
-> >>
-> >> [...]
-> >>
-> >>>       ptr =3D msm_gem_kernel_new(gpu->dev,
-> >>> -             PREEMPT_RECORD_SIZE(adreno_gpu),
-> >>> +             PREEMPT_RECORD_SIZE(adreno_gpu) + A6XX_PREEMPT_COUNTER_=
-SIZE,
-> >>
-> >> can/should this be a separate buffer?
-> >>
-> >> Konrad
-> >
-> > It could, but I don't see why. We have to create and destroy it at the
-> > same time, and it needs the same flags, so it would be more code for
-> > no benefit.
->
-> Non-trivial sizes bring about non-trivial bugs.. Hopefully LLMs can
-> watch our hands there.
->
-> I don't _really_ mind either way
->
-> Konrad
+On 15/12/2026 15:09, Vladislav Poplavskiy wrote:
+> qcom_pmic_typec_pdphy_pd_transmit_signal() selects frame type 1 for both
+> TCPC_TX_HARD_RESET and TCPC_TX_CABLE_RESET. Frame type 1 is Cable Reset
+> (TX_CONTROL_FRAME_TYPE_CABLE_RESET, defined but unused); Hard Reset is
+> frame type 0, which is also what the downstream qpnp-pdphy driver sends.
 
-More buffers also bring more potential bugs, since there are new
-failure cases when only one allocation fails, more places we need to
-free it, etc. In this case it's simpler just creating one buffer.
+This paragraph just hurts my brain.
 
-Connor
+"qcom_pmic_typec_pdphy_pd_transmit_signal() is setting 
+TX_CONTROL_FRAME_TYPE(1) aka TX_CONTROL_FRAME_TYPE_CABLE_RESET for both 
+TCPC_TX_HARD_RESET and TCPC_TX_CABLE_RESET.
+
+That beaviour is incorrect only; TCPC_TX_CABLE_RESET should set 
+TX_CONTROL_FRAME_TYPE_CABLE_RESET. The packet type for 
+TCPC_TX_HARD_RESET is 0 therefore don't set any additional bits for 
+TCPC_TX_HARD_RESET."
+
+> Every Hard Reset therefore went out as a Cable Reset, which a source
+> ignores: when SinkWaitCapTimer expired, the sink sent two "Hard Resets",
+> gave up on PD and stayed at 5V. With an Apple 30W adapter on a Xiaomi
+> Pad 6 (PM8150B) the adapter never cycled VBUS before this change (no
+> vbus-change interrupt) and does after it.
+This paragraph is fine.
+
+> Fixes: a4422ff22142 ("usb: typec: qcom: Add Qualcomm PMIC Type-C driver")
+> Signed-off-by: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
+> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+> ---
+>   drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c | 4 ++--
+>   1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
+> index 435e07659..07eedf280 100644
+> --- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
+> +++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
+> @@ -199,8 +199,8 @@ qcom_pmic_typec_pdphy_pd_transmit_signal(struct pmic_typec_pdphy *pmic_typec_pdp
+>   	else
+>   		val |= TX_CONTROL_RETRY_COUNT(3);
+>   
+> -	if (type == TCPC_TX_CABLE_RESET || type == TCPC_TX_HARD_RESET)
+> -		val |= TX_CONTROL_FRAME_TYPE(1);
+> +	if (type == TCPC_TX_CABLE_RESET)
+> +		val |= TX_CONTROL_FRAME_TYPE_CABLE_RESET;
+>   
+>   	ret = regmap_write(pmic_typec_pdphy->regmap,
+>   			   pmic_typec_pdphy->base + USB_PDPHY_TX_CONTROL_REG, val);
+
+---
+bod
