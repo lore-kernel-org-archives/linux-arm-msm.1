@@ -1,73 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.210
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433436;
-	b=WLP2UVNA79XyTbTU0+RSoF+WCn2csSkcUj1kXp3WBcufbRHydO0oPhIG9FU8nJRZlsyu
-	 tBOHjUQUkqRq2WW5jgHK5qDaga9bCInYn5XgIx0maBLMIW+0NMMB4GJxglT1ja1PCFbSN
-	 izzHLav0qEv1CVwovb4zO7/DlrPJ8cw8iau+BoLMn2p64TyneCUdR5JJ5zWp4wpHzcq1f
-	 oJ6VWKyQd/ozdkq60MQQqK/DhusTCSEf5B8ZNoDolvr4/vv8L2fQdSRrMqVyN2pgmKOTy
-	 I5tv26gLEQdOobEJlqd18Nl+e/v+I9fduKu36ehHYj3AECVZme8AtXcMBvM14w2oXFA==
+	t=1797433739;
+	b=fqeXp0YWXToUoa+Gx5M/UeVhiitvbw4nd98qFqJOplZQSznqN6i2Je0sh0b9ndLdFFdj
+	 Ls+VMtD8MqRTm6dsl+Ho7QWulJmib7A2GM3dvCjpkgFpUGfbrIj3yUPUswaxJmz4D7Pi/
+	 Fjlyy9xUcZx6pPYZgoDMdyS4cdjjGYA2E+ECOwFRPPm72TWtfCQ8sZDN/DdV0La4wYlrN
+	 EADw6HIqQ8Rc7KwTvNTDdRziQlnop8uv3aGyfH7vNH8PoaZkyVow5wJJGjqRmqYQyG5zy
+	 Wcny0UuLWDmqcJqAC4egdL3pbQuH8hVcHC6El1nxsaGs7jqBPrgh8ZSPOFc+X1ZVAcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433436;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Date:X-OQ-MSGID;
-	bh=/+SlUllgh6v3z5OPxslyWhmxlRzlpdY8G6KmGtBzgPo=;
-	b=J68+8xVWYCwPkN+LRodM75GW94xyZBdCOS4n6YxNTEVNVZhPqLR3CaY53iorSlmTDlgv
-	 0y1Pk1z8TngutomXmFNvpmNrZIplTj1QooUiyafFEiLoR6Io6RWYjEfKURMQeGNuHaAOX
-	 /sxvGPJEQFRzqNcQdnDD+OfpUw25w1undwcJW0bfaZPyAJK1sKIOmNZt1B9NZFIxrODyo
-	 36QRfAK1delEH/R72HPzo1LkNtQxVjxya6ptIJWDsAENSkIIVzOwQY77hG/87MUvf+dgh
-	 8ORkwxl0hk+mQRegTCoFs2fZZONiUT+uA9Ik7Ah4bMSmiC9vJdMrN+97qMlctVwk2vA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433739;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=PNmnSs0EHLpsoxf60Stghuro/i6ZkODfWzI/Qe2H+l4=;
+	b=Hsa8HMNFlqAJen5taQDWLep2ZrDSn7QxEFglk2fDC+nKdyoPEa9lxC+CAC4558g2ekru
+	 0J03sBmdUa63ZYDyy3glfnZ5w+dC1PfnyU8dG27wolo97dXTFxBvzUVSc757gJgZkAzvh
+	 oVHJEqjp/WGfH+PckAgdjcvlRX8DH8V0O/pTRoo3XfBOP0y36qFwqNr05v82H+AfCyfi5
+	 8wyValzShFSCmb6NU3Fy65huz++tCHy2Fg81yGemskn70TMxVRQiCHvgssmTuJM00Y/Vo
+	 hbmEku+2lpmOnd7m0n3tFJC/W2Lb/NUCvt0oGhC9t9g2G45rdu0GF6cCOs8zGfQHioA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=pG+g7ngH;
-	arc=none smtp.remote-ip=162.62.57.210
-Received: from out162-62-57-210.mail.qq.com (out162-62-57-210.mail.qq.com [162.62.57.210])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C7E606A31D;
-	Wed, 16 Dec 2026 15:03:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5C7E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="CCLsU3w/";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 337D7606A320;
+	Wed, 16 Dec 2026 15:08:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 337D7606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=pG+g7ngH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797433425; bh=/+SlUllgh6v3z5OPxslyWhmxlRzlpdY8G6KmGtBzgPo=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=pG+g7ngHOsEcbOaERXnPySQQgEhjS/LacHzLcQPxSNDb/xnp9oSTSfB7ZoBIiTVSF
-	 Kmz2SwTgiTTApxKnicw4XGgzIhdYtwBEhQNr//ocrAAOUufjj7fLTg4wAcyIum3b6G
-	 to1HlWr/qjPXuV66GzGWq8pxR76jP1ShWe4fqE9g=
-Received: from localhost ([120.253.195.162])
-	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
-	id EB1028B; Wed, 16 Dec 2026 23:03:43 +0800
-X-QQ-mid: xmsmtpt1797433423t2u7l313n
-Message-ID: <tencent_955E90444E5F6AAA1DD915406E955EA1BE06@qq.com>
-X-QQ-XMAILINFO: MIkGUgXRKijCo6+qJnD1q2SqZDof+SDjtsRzlad+duf1ZTmGXe8OrUfDuua1fI
-	 0qgbFRUoR2V7nxgNuejWaoQ4eHlE0REsIk88QI8Kivnlgy6pVC9sndWZ0ZaJxGIkCLGkys7v7GcE
-	 FDDO9C7vxNYEvI03nx8WFS0WRfM0Hod8Wbzxg2zNyuGjAa1+f18jKAPYt0vbwsVIHC1Ry1v0KpeE
-	 v3pXDATnhLiqUmWtn28X3+HKdSl1wG49LeUaLjzhw123WSt1t4fnQ7PYTwoLXtJzqbd/m5PA837P
-	 XBJ/X1OfLfM/RLHpztnqz9yuVFrwS/NbrSr57brNbW09GwEK0R8ypWTnLKPl332zCuXdry/w2eoo
-	 EwmLUOhtiH4n5/gHnKMRPZ8c793svVosGGcHzquvNppxFkdMZdizBv2gV1AzcgRJLNXamurWortI
-	 +tGUj+Q/ViO66ZbYb20EJDliJT+ha3VZjXwS3c1IzxQi0wjP9sYMSIxyrTjuxKqw763658+T0n+Y
-	 d4JNWA2AeA3jcPDgIsSMk6PjqvCJWUDVEbwf5HtpySShnLoDkwNN/uQKw4Z30zWgDUV3YQsOk0uv
-	 +cn4qT708G5RnZ6sDX2Cs7nZO7mHMvLWBS7pWEb+rq21fRO88mhHs5vAh6xS5ek3sRpEHYWGQ8od
-	 5KYq2c9k4XnqceqmkZmnY4P56/SWTMBkAb0EtZAAlPj/J1sim4A5nBrf16m4P0u9IwaMs4A1AM4h
-	 +qrD+mWVId92qfvE5+lp+CrvYdX0EVV3BaDlbrNRNEZCF5VdQJm54/JIuwIHcIByyhfnD04vqPCu
-	 zoPIDgI/ABS+WpCUgicG5y0KKXJC6LbPwhKriTYLaCcEGI5J7A8Zs6mR1+SLGmiZn2xahzZgDW0A
-	 niqKwZTETCbsRnm7D1CWn0QOHLg+TdztGmWJmlPwXUOuKrWyfWxXMS1gSrggP7CPrj8D4uW7AjUX
-	 TdM21FhLnNWCsiwig+Wp/+/FnIfc9zv9PEIeCcs3VCyx2ZjBzPkGiqoLaMb5wOYIgrF9/zQ2KzEQ
-	 i+dgUfPOj/BlEKDFHJqw4DPTAL+tP64octx9he/BRH7KdzZRrmWrzn/4glbM+Bq7ccqxomSyRgTd
-	 xayX8WdyojbzpAWAZQhhEhnn18LA==
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-From: Mingxuan Guo <gmx472@qq.com>
-To: Martin Farias <dev@farias.me>
-Cc: linux-media@vger.kernel.org,
-    linux-arm-msm@vger.kernel.org
-Subject: Re: iris: H.264 encode on SM8450-class Iris2 (VPU2, HFI gen2) cold-resets the SoC on the first frame
-In-Reply-To: <20261214215559.529696-1-dev@farias.me>
-References: <20261213202621.158194-1-dev@farias.me>
-    <20261214215559.529696-1-dev@farias.me>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=CCLsU3w/
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 963001476;
+	Wed, 16 Dec 2026 07:08:54 -0800 (PST)
+Received: from J2N7QTR9R3.cambridge.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 761F53F632;
+	Wed, 16 Dec 2026 07:08:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797433737; bh=u0iJFNu1iveHlDsUzIepEnnjwuLM/4ofFtIwoulMS6g=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=CCLsU3w/Y2Gy3NGrQf2UQkHju0sdvN+tln0IEDTIr75qXZRFxTS0IMOHv7vthQzD5
+	 Kg9tobwYf25o9XZDbt9eyV7zwvW0KpoOVOi8gXFNT5r0qlBjmRreDXaQYPoDiueyrC
+	 qeDBPeC6GpXVjGwKkTww9ias9BPTyO40vaEZUaUA=
+Date: Wed, 16 Dec 2026 15:08:53 +0000
+From: Mark Rutland <mark.rutland@arm.com>
+To: Troels Vognbjerg <hekatombe@gmail.com>
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [BUG] arm64: SMCCC v1.1 register clobbering on Qualcomm Glymur
+Message-ID: <ayKphRtVkbZn13tj@J2N7QTR9R3.cambridge.arm.com>
+References: <CAPMyOuAcfkwkmUfBui8V52ySTkmC_xFxGWpum7D_c=6c_TtMpQ@mail.gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -77,59 +66,119 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Date: Wed, 16 Dec 2026 23:03:42 +0800
-X-OQ-MSGID: <423b2b055b5249e69fd3088758bd6453@qq.com>
+In-Reply-To: <CAPMyOuAcfkwkmUfBui8V52ySTkmC_xFxGWpum7D_c=6c_TtMpQ@mail.gmail.com>
 
-Hi Martin,
+On Sun, Dec 13, 2026 at 12:55:32PM +0100, Troels Vognbjerg wrote:
+> Hi,
 
-We have H.264 and HEVC encoding working on the Xiaomi Pad 6 Pro
-(liuqin), which also uses SM8475. For non-secure sessions we use
-the approach you suggested in your second question. We map ARP
-through a separate CP_NON_PIXEL context (VMID 0xb) and keep the
-frames and bitstream in the normal domain. We didn't use a firmware
-property to keep ARP non-secure.
+Hi,
 
-One difference from your 0x2184 experiment is where we attach the
-stream. We left SIDs 0x2180 and 0x2187 on the Iris parent and gave
-0x2184 its own DMA device under that node [1][2].
+> While testing a KASAN-enabled kernel on ASUS Zenbook A14 (UX3407NA,
+> Qualcomm Glymur, BIOS 316), I encountered an early boot panic in
+> arm_smccc_hypervisor_has_uuid().
+> As far as I can tell this is caused by Glymur firmware clobbering the
+> x4 register during the SMC call.
+> Changing arm_smccc_hypervisor_has_uuid to explicitly declare x4–x17
+> as potentially clobbered by the SMC call made the kernel bootable again.
+> However the system still struggles with odd lockups and spontaneous resets
+> that I haven't been able to pin down the reason for.
+> 
+> The panic message:
+> [    0.000000] KernelAddressSanitizer initialized (generic)
+> [    0.000000] psci: probing for conduit method from DT.
+> [    0.000000] psci: PSCIv1.1 detected in firmware.
+> [    0.000000] psci: Using standard PSCI v0.2 function IDs
+> [    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+> [    0.000000] psci: SMC Calling Convention v1.1
 
-    secure-nonpixel {
-        compatible = "qcom,sm8450-iris-cp-nonpixel";
-        iommus = <&apps_smmu 0x2184 0x400>;
-        dma-coherent;
-    };
+Given FW rports it implements SMCCCv1.1, this is a clear FW bug, and
+presumably it might be clobbering registers across other SMCCC calls.
 
-Our driver checks that the child has a DMA domain distinct from
-the parent's. If that check fails, we expose only the decoder.
+From SMCCCv1.1 onwards, registers r4 to r17 must be preserved unless
+they contain results. The SMCCC spec is pretty clear about that. See
+section 2.6 ("SMC32/HVC32 argument passing"), and section 2.7
+("SMC64/HVC64 argument pass") in DEN0028:
 
-We use different permissions for the buffer and its page tables.
+  https://support.arm.com/documentation/den0028/hb/
 
-  * For the ARP buffer, we use qcom_scm_assign_mem() to transfer
-    the backing pages to CP_NON_PIXEL with read/write access [2].
-  * For the SMMU page tables, we keep HLOS read/write access and
-    grant CP_NON_PIXEL read-only access for the table walk [3].
+Is there any way to report this bug to Qualcomm?
 
-The IOVA range also matters when considering the v7 Iris context
-bank series. Its non-pixel range starts at 0x25800000. Our protected
-ARP window spans 0x01000000 through 0x257fffff. The 204800-byte
-buffer at 0x257c0000 in your downstream log fits entirely within
-that window.
+Mark.
 
-Our work builds on wkai343's Iris2 findings in liuqin-linux-kit.
-On our 7.2.5-based kernel we encoded 600/600 H.264 frames and
-1800/1800 HEVC frames at 1080p60. We verified both streams by
-decoding them in full with a software decoder.
+> [    0.000000] Unable to handle kernel paging request at virtual
+> address dfff800000000000
+> [    0.000000] KASAN: null-ptr-deref in range
+> [0x0000000000000000-0x0000000000000007]
+> [    0.000000] Mem abort info:
+> [    0.000000]   ESR = 0x0000000096000044
+> [    0.000000]   EC = 0x25: DABT (current EL), IL = 32 bits
+> [    0.000000]   SET = 0, FnV = 0
+> [    0.000000]   EA = 0, S1PTW = 0
+> [    0.000000]   FSC = 0x04: level 0 translation fault
+> [    0.000000] Data abort info:
+> [    0.000000]   ISV = 0, ISS = 0x00000044, ISS2 = 0x00000000
+> [    0.000000]   CM = 0, WnR = 1, TnD = 0, TagAccess = 0
+> [    0.000000]   GCS = 0, Overlay = 0, DirtyBit = 0
+> [    0.000000] [dfff800000000000] address between user and kernel address ranges
+> [    0.000000] Internal error: Oops: 0000000096000044 [#1] SMP
+> [    0.000000] Modules linked in:
+> [    0.000000] CPU: 0 UID: 0 PID: 0 Comm: swapper Not tainted
+> 7.4.0-rc6-next-20261211-ux3407-kasan-00292-gc06b7be638e4 #43
+> PREEMPT(undef)
+> [    0.000000] Hardware name: ASUS Zenbook A14 (UX3407NA) (DT)
+> [    0.000000] pstate: 604000c9 (nZCv daIF -ALLINT +PAN -UAO -TCO -DIT
+> -SSBS BTYPE=--)
+> [    0.000000] pc : arm_smccc_hypervisor_has_uuid+0x164/0x1b0
+> [    0.000000] lr : kvm_init_hyp_services+0xbc/0x1a0
+> [    0.000000] sp : ffff800088717bd0
+> [    0.000000] x29: ffff800088717c40 x28: 000000000000000a x27: 0000000000000018
+> [    0.000000] x26: 0000000000000001 x25: ffff80008a0bafe0 x24: 00000000b06ce000
+> [    0.000000] x23: 00000000b05cf81c x22: ffff80008a6acc80 x21: ffff80008a6ac000
+> [    0.000000] x20: 0000000000010001 x19: 1ffff000110e2f8a x18: 000000000000000a
+> [    0.000000] x17: 0000000000000000 x16: 0000000000000000 x15: 0000000000000000
+> [    0.000000] x14: 0000000000000000 x13: 0000000000000000 x12: 0000000000000000
+> [    0.000000] x11: 0000000000000000 x10: 0000000000000000 x9 : 0000000000000000
+> [    0.000000] x8 : 0000000000000000 x7 : 0000000000000000 x6 : 0000000000000000
+> [    0.000000] x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000000
+> [    0.000000] x2 : 0000000000000000 x1 : dfff800000000000 x0 : 0000000000000000
 
-We haven't tested Milos firmware or encoding without ARP, so I
-can't say whether the same mapping is needed on Milos or whether
-omitting ARP alone explains 0x1000005 on your Zenfone 9.
+It looks suspiciously like all of x0 to x17 have been clobbered here,
+given they're all zero.
 
-Thanks,
-Mingxuan
+If we want to bodge around this in the kernel, we'd need to rework the
+way we make calls generally, to not inline those, and go through the
+SMCCCv1.2 assembly wrappers. That'll be painful, and this is a pretty
+blatant spec violation, so if we can get Qualcomm ot fix their firmware
+it'd be far preferable.
 
-[1] https://github.com/Seeker0472/liuqin-nixos/blob/db81fba7c8c6852bbcf03a1428862e70f9444490/pkgs/kernel/patches/0044-dt-bindings-iris2-nonpixel.patch
-[2] https://github.com/Seeker0472/liuqin-nixos/blob/db81fba7c8c6852bbcf03a1428862e70f9444490/pkgs/kernel/patches/0045-iris2-encoder.patch
-[3] https://github.com/Seeker0472/liuqin-nixos/blob/db81fba7c8c6852bbcf03a1428862e70f9444490/pkgs/kernel/patches/0043-iommu-iris2-protected-page-tables.patch
+Mark.
 
+> [    0.000000] Call trace:
+> [    0.000000]  arm_smccc_hypervisor_has_uuid+0x164/0x1b0 (P)
+> [    0.000000]  kvm_init_hyp_services+0xbc/0x1a0
+> [    0.000000]  psci_probe+0x2f4/0x320
+> [    0.000000]  psci_0_2_init+0x20/0x38
+> [    0.000000]  psci_1_0_init+0x1c/0x68
+> [    0.000000]  psci_dt_init+0xd4/0x130
+> [    0.000000]  setup_arch+0xf8/0x170
+> [    0.000000]  start_kernel+0x9c/0x520
+> [    0.000000]  __primary_switched+0x8c/0xa0
+> [    0.000000] Code: f2b0c000 52800000 d2d00001 f2fbffe1 (f821689f)
+> [    0.000000] ---[ end trace 0000000000000000 ]---
+> [    0.000000] Kernel panic - not syncing: Attempted to kill the idle task!
+> [    0.000000] ---[ end Kernel panic - not syncing: Attempted to kill
+> the idle task! ]---
+> 
+> The relevant KASAN configuration is:
+> CONFIG_KASAN=y
+> CONFIG_KASAN_GENERIC=y
+> CONFIG_KASAN_INLINE=y
+> CONFIG_KASAN_STACK=y
+> CONFIG_KASAN_VMALLOC=y
+> CONFIG_KASAN_EXTRA_INFO=y
+> 
+> Best regards
+> Troels Vognbjerg
