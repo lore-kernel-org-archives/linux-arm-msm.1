@@ -1,62 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.191
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435387;
-	b=rWgMslHSyoryHUPH83Z9dbl+QnrD2y+SnC9uqwvPOVWoRWHvS3s5fdFU+EbSG+0Cx2D9
-	 7vNnIPSjMMqOijql+ISm3naqlljml3bmUqEK+wI7QawQgG49c87lR3s+fxVD/2lP+wFEZ
-	 120UHShQLV5NReBFRh9s3zMQSyZAGSR/bLazUT9dLSwP6v1v6fvNlopaIvVOH7YJ/MZAQ
-	 vRG9BdMC/X3mJsTH/8JmjgGKfDf5nqkvCfkHc/GvKEUfb6GHKubpss5shjRgb0Edody11
-	 cPkc8Gc0TPJDn9GckQHwFra2BPYu5GfxOV53QaaK4eyd0eiv7R7acAaqdvL578+D7/g==
+	t=1797435424;
+	b=EGgG8mYBueT2fGAq+nGXN8pb2rizz6jrdwjoDVZgzDLc5EgHpmuW1p6BNRfVWYMVkc3F
+	 qHNKVvk7Dk4byIxxk6Apz5yl20hdtuNe2EaXrjXqh4FUWkoJv/Nw8Nj6M2WMiMW1CY9WM
+	 svrB/IHL8SXOoKX8zNZ9OkV7MXsCLvnW7W9pzMmvLu5Lxuvu2tVdr5Bezl6Wggvy0Q3wQ
+	 4WRCEGqR67qb8ujFB+NKqBKLkeCL9atZyUrke5Pi+A2Chr7Z6/w9NVazucB/QUveiaIV4
+	 lLtE1h317HrTRIIx+ek/F+jvZsZcgGBbILXbLtbDo7J/ZU4OpFBaMPP5OzlfUURPOSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435387;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=nV56Hp2RcSFm243IOZ3IYtEX45Zu8f7u9bgWJPsLpO8=;
-	b=P3+QRu3c1+DOh0y8cukDO+CFe0vX/VjZYx4jH0PBwgF41tTjxsOpxPCMX91ww6gtGMed
-	 kPB226dogQfUndmtPAKxE6KtdunH2i/BNb2ThVviYUz8vT+OqAgTymDefF2DCNK6J0y4X
-	 wruxONx8x4Qth2oSWtnz3OTJEYtd9cdUFuNmnTJ5D+h11alLMMOem28zCmY9b3bW7vRMN
-	 kK2p81jZdIYbr5fE2wrh/CWU09CZ7clbrwHe1a1tqd1Gohekgz/GAlQY9+JoIMieJoJn0
-	 4MQGsVKlIsAoFfVsVE6fUytc4fqXyCfDzFrN5XfkCj9/Oxzay75FfXZgDEgRzAV5soA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435424;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Date:X-OQ-MSGID;
+	bh=kYb6UAvQXjXcokbsOJf3tTNMz/ijfVZDcVLfu0mFmgQ=;
+	b=nw1uKUAa+DTZ9MYFWf5x6j+vn3YqAs6XllfF7JwU6QfdcvwZZWtZOhtksLGM3yhimOq6
+	 GvdRUYhaaNKLx6yvSv6/329OlJr23Z34qoNbIWXwe2RcHs1eEs0Q4gaowcO3FE9T1naRL
+	 2XZ/jivLEvHqcxBBtcHcSYR/IAut1M+1wnjTYELwa0B6HposGKw9jt5U+QJRn9cu22S4j
+	 6IxkBa2TdoQZQttlzcppEwNSQZ/MceYeTiQ2GMdNcLKQgHjTZXsUPkz6jTa4w8ZPQFYOt
+	 dwg7G+CQLjwgDPYzdvPI30kAnG9/73TRwwT2iUyqj2MQ9IxrO5KUd2Kukc6HCoZs1Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JCjLl9jM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="a4sLr/qp";
+	arc=none smtp.remote-ip=203.205.221.191
+Received: from out203-205-221-191.mail.qq.com (out203-205-221-191.mail.qq.com [203.205.221.191])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80EC8606A31D;
-	Wed, 16 Dec 2026 15:36:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FFA2606A32D;
+	Wed, 16 Dec 2026 15:37:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FFA2606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JCjLl9jM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 126EA1F01562;
-	Wed, 16 Dec 2026 15:36:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435387;
-	bh=nV56Hp2RcSFm243IOZ3IYtEX45Zu8f7u9bgWJPsLpO8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JCjLl9jMzG5ar76tjBRafL6uYwBCBtqvLUxxo2lmhOhqp1dUwDa32wvd7BNQw9oK2
-	 ktAF0YdrYaR5XhO96bxqUUWCiSjCAoEpxSs7qkbg2sasoTOcYFy7ZAcUnCf+ojFOVo
-	 9vrEccuXh/enrEJkVIPqK3RVoVk+sttMKxI1zfuY=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
-	Rob Clark <robin.clark@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	freedreno@lists.freedesktop.org,
-	Rob Clark <rob.clark@oss.qualcomm.com>,
-	Tvrtko Ursulin <tursulin@ursulin.net>
-Subject: [PATCH 7.3 0682/1124] drm/msm: Check drm_sched_entity_init() return value
-Date: Wed, 16 Dec 2026 15:47:03 +0100
-Message-ID: <20261216145359.813627610@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
-References: <20261216145342.712504757@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=a4sLr/qp
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797435419; bh=kYb6UAvQXjXcokbsOJf3tTNMz/ijfVZDcVLfu0mFmgQ=;
+	h=From:To:Cc:Subject:Date;
+	b=a4sLr/qpQWXFyDcmEjTnRg0R9QezIK4l9MJ7NdUTOGDDo/uSckNkxXKFxepWgeEW9
+	 +1WrsEeCEhbIQy4avdy5EZIBe9URXyondFXm08vxuSq+C1qfGcvIUYLlMMQeHjITVI
+	 gPjz6YTb26kBFlijGlekoyFL6lgdR9rZxgmDpt2k=
+Received: from [127.0.0.2] ([58.247.23.192])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id 9390AABE; Wed, 16 Dec 2026 23:36:57 +0800
+X-QQ-mid: xmsmtpt1797435417tsyriwxc2
+Message-ID: <tencent_B99B5439BBCD2BA5DC4A3D23FDB420D09C07@qq.com>
+X-QQ-XMAILINFO: MRMtjO3A6C9XMTLcb0ekH8o29824ttPAEWsrQMXoVg3dm9sWhK0RYADW/3ApLI
+	 xV5K3ji7Pt/GbF6d9HAHk/ABgyfgaXij7zk46ax28ylGE/HNXfAGuF/bS0N+5Xerghlp8Tizh2zD
+	 251+0lLyeZruATyznCzIBn5/Pw/Y9jehx73tcJMtQ+adkBfzPaU/bF7EZxETCkb7Oa4qceGACFxo
+	 QY1sp0rdkKp69nThL9sCIUXHamq2M0kiro7Mzff94l6uvFs2XuVf6SYxPqMoYzKY9JIaLDTYjK8h
+	 b5/3l+4MVnkecgKZvd5osdzaiN8vJFUkCVeFzvPl9f1CP/X8jRVdVCVMfToWFyAhvCIMSDd9RMPs
+	 mSl92dYsdOGv+FZcvsmzvkOg5VAsy52txUliOr+xLBOQZGfyPlBrzprdRbUs8DkjeugRZiLz36mY
+	 m1K1URkOzZL26U4haWPUCwaf1IRkj8zBwHcPTU8Dj6oknRLf11HXF1mHUOGmsePzuhTcKQPD5bSX
+	 H7NQn/NoVvJ8viKEy3MLCSjVSvznpheCrxlMM2at6OSTy7pmdEiyz62m1G0UNI43pz7nSnrZinZA
+	 PPb4wrwczzDEd0nCnisWWENxbAyQHNEfHJkiYESh+PihE+48kstInbgXYN2EWjLqbFrYuHE9obWt
+	 D7uvXYz7rIgybBbxOq/GUUEzldr425x4CfsaMnXKeNGWyhBlUASGpHW4AXDfEG5JCLe4rFT7fFzE
+	 y36lxLdCbZwTf/GpESkZCcKThBTzOwDXqiM9CTLsVkAv/Jr2tvYUeA1+2aKOlmYJDE23/nHo7e7J
+	 3zUQWDR/A/8ml4G66rX9IXt6TX6PKUblkqrOxiJ3H05LF9tgD2k/Jjo9Bi7/U5IQHey1NfKc5Rjy
+	 tQMFMKHjOyTalqoexp7edvuSe13AliU5YdRyAFbtktesqfN46SctjDdGYYpb+E1zm1UBH/2vXBnj
+	 rBFYCzApcj6J0DWBe2SgIcYtbjw6DLca3NfGQVVB9a/V/v4VpwRMlErzazXZ6StCdqItJDvR0RKP
+	 lB5UNsWVp9K+nVXz+W7o/Y334E0DNDtA7jYcwgpRdQu0dPlBAue5UWkkuey1wj/JYLgMAisg==
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+From: Mingxuan Guo <gmx472@qq.com>
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+    Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+    linux-arm-msm@vger.kernel.org
+Subject: [RFC PATCH] usb: typec: ucsi: Reconcile partner state with CONNECTED
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -66,58 +74,64 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 23:36:56 +0800
+X-OQ-MSGID: <179743541688.3392321.11346198661302667951@qq.com>
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+After resume, a Xiaomi Pad 6 Pro (SM8475) was charging but
+/sys/class/typec/port0-partner was missing.
+GET_CONNECTOR_STATUS reported CONNECTED with a change mask of
+0x0a44. CONNECT_CHANGE (bit 14) was clear.
 
-------------------
+Without that bit, ucsi_handle_connector_change() skips partner
+registration. The delayed connection check cannot recover this
+case either because ucsi_partner_task() skips ports with no partner.
 
-From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+Run the existing connect or disconnect path when CONNECTED disagrees
+with the presence of con->partner. Keep handling explicit connection
+changes even when the two already agree.
 
-commit 91de241e22f52a3ac44634e68133306444587231 upstream.
-
-Check drm_sched_entity_init() return value since ever since commit
-fd177135f0e6 ("drm/sched: Account entity GPU time")
-drm_sched_entity_init() can fail with -ENOMEM regardless of the sanity of
-the input parameters.
-
-Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Fixes: fd177135f0e6 ("drm/sched: Account entity GPU time")
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>
-Cc: Dmitry Baryshkov <lumag@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org
-Cc: freedreno@lists.freedesktop.org
-Cc: <stable@vger.kernel.org> # v7.2+
-Reviewed-by: Rob Clark <rob.clark@oss.qualcomm.com>
-Signed-off-by: Tvrtko Ursulin <tursulin@ursulin.net>
-Link: https://lore.kernel.org/r/20261203143807.7404-1-tvrtko.ursulin@igalia.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Mingxuan Guo <gmx472@qq.com>
 ---
- drivers/gpu/drm/msm/msm_submitqueue.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+I plugged in the charger during a suspend/resume cycle on a
+7.4-rc7-based kernel using ucsi_glink. In our downstream tree,
+connector work runs on a freezable workqueue. The trace shows
+the worker reading port status after resume.
 
-diff --git a/drivers/gpu/drm/msm/msm_submitqueue.c b/drivers/gpu/drm/msm/msm_submitqueue.c
-index d307cdd17d90..4bcff9ba02cb 100644
---- a/drivers/gpu/drm/msm/msm_submitqueue.c
-+++ b/drivers/gpu/drm/msm/msm_submitqueue.c
-@@ -227,8 +227,13 @@ int msm_submitqueue_create(struct drm_device *drm, struct msm_context *ctx,
- 
- 		queue->entity = &queue->_vm_bind_entity[0];
- 
--		drm_sched_entity_init(queue->entity, DRM_SCHED_PRIORITY_KERNEL,
--				      &sched, 1, NULL);
-+		ret = drm_sched_entity_init(queue->entity,
-+					    DRM_SCHED_PRIORITY_KERNEL,
-+					    &sched, 1, NULL);
-+		if (ret) {
-+			kfree(queue);
-+			return ret;
-+		}
- 	} else {
- 		queue->ring_nr = ring_nr;
- 
--- 
-2.56.1
+    GET_CONNECTOR_STATUS -> OK (err=0)
+    port0 status: change=0a44, opmode=3, connected=1, sourcing=0
 
+I replayed 16 combinations of partner presence, CONNECTED and change
+mask against the 7.4-rc7 worker with mocked dependencies. With just
+this patch, state mismatches fell from four to zero. I haven't
+retested physical cable insertion or removal with this patch alone.
 
+One consequence showed up when I made partner registration fail.
+An unrelated status notification triggered another attempt. Is
+that retry desirable, or should we distinguish a missed attach
+from a failed registration?
+
+ drivers/usb/typec/ucsi/ucsi.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+index c605501..a9e8715 100644
+--- a/drivers/usb/typec/ucsi/ucsi.c
++++ b/drivers/usb/typec/ucsi/ucsi.c
+@@ -1492,7 +1492,13 @@ static void ucsi_handle_connector_change(struct work_struct *work)
+ 			complete(&con->complete);
+ 	}
+ 
+-	if (change & UCSI_CONSTAT_CONNECT_CHANGE) {
++	/*
++	 * The PPM may report a connected port without setting
++	 * CONNECT_CHANGE. Reconcile the partner state with the
++	 * current connection status in that case.
++	 */
++	if ((change & UCSI_CONSTAT_CONNECT_CHANGE) ||
++	    !!con->partner != UCSI_CONSTAT(con, CONNECTED)) {
+ 		typec_set_pwr_role(con->port, role);
+ 		ucsi_port_psy_changed(con);
+ 		ucsi_partner_change(con);
 
