@@ -1,76 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797392553;
-	b=TTfn28FS2+oRAXSthIEH/ctDWur7GPCCnqEwRrF8UNE4L53E1BSThmBWHur8GMpNRSC5
-	 GizQLvNbKzkjO+jGzvB9t4ho3fj9F32UwFmdi3RJJgDBNvamILlVTkLnpSqsPYdi/GFta
-	 GnuHvJ9bdqPy6XAiMbKGv264I3Ymmur4GR6ImtHTt4odKSQzyWb5sojLq8/SPFZG9ZH6e
-	 SHxXATXObsT6YcAxJn95d8anFtZbQBYIcoUlnVpHDG7cM6QNQBIAzKV/PvWbmPgXsG5b1
-	 0zz9G7oHXpmSVMMxsJ07gkh/xuaomahO7WzDcSEQLI5SSYnd2WHRDBiaQoApnDagQUQ==
+	t=1797395003;
+	b=KPWLV/azfxc9D7hv0xj4DOCNwT/PXmId3AkPVqaq9igkQAoUKXuFhIAPo2RiXkQ5onwk
+	 metbeiX3f3PW0NtTieObiAXClOG9sNfx5sR/sninPK8uXzykNKbRASzqDjdDc4z3SAS23
+	 znqC1sz4Ht+0WqRd5aWRv2A4QXZNYg6Rb6Y9G54McaKsBYwZYxDY7yGGXUPiebfOEtrgr
+	 BZn6H+Jc0yFQONR3Yu2B/ZgJ/rBei9iaw3ZsLF6JfNN03gxJ3LKII5hbGoYQSKEES1Z6d
+	 edn7AF2vrzOUARhayuEIPNvoJDOAetPwPQD4Pqv1NzCna08UwBauM2wjQx20YkoNHmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797392553;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=FnZV79w+npzVFrxSb6ZiEGxALYg8I+P6YUdxcj4LDf4=;
-	b=1BA0gyeq+0wU9izy+scZKFtlCI/JKH6n2/qimm1iV1dQZmWgFVBJfJyddFpcdJ3qhJ5v
-	 tX5d10fUiHbucTxfCornQ6mWpfNegJ8DLXHVFw90pj6/Z7EJ5jOb6GzNbZ4EP3fekYHee
-	 TglIXV+b2bTvx574Uui1B2XyjlV5Cvmrg4uTPbhYA0OWqJ1/Ncun3ZJ8YVlM4jnZFfebu
-	 TQazBEZ4kxpf62feObqxQiCoZBIGng1BqAiw9VsXCnAVKytDYDDtsZ/eW4bLw+w6XLkDX
-	 6sBqwDu2IzbN2HD0+xuvbK1x5xyzyo00LqOf+ygX3FOKkztKecC0qEqM1BFanbFCSpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797395003;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=cLkbZ98SCGiusYfO4LpBBKdbt58/cXysUbpMk6iW1jk=;
+	b=4eQg6ojtLFd2TCdKnSiZfxQ7FGNgZ3v7/ST73AuBl9Q9OyRn28B6VW7Nd8rqkgPysK1v
+	 /CgH/WKz6I+0+uoEgZs0N46Rh3rgb2OEXIdWnZirr94xCnIYUl0t3JKpZtCnrZz56+cVw
+	 cJfEaz3ENGtE+4Z7/R/f123cemqT2FleaBnUYlLi4q2X7fOzopsP5QjEplfKc0SPmTQoL
+	 wQch3WsNQHEdX1ABGj4cXUNq7sYzU1VHlMW4t9020FGI4mI2xi9hkJhzfnimmw3bjvJlr
+	 WEMYo4fljQC6pXJEz7O7q2OsZKTJadq/izS9MzD1Jv4LejketJ/QM+8t7+hpOKA3kHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OWN7gcTJ;
-	arc=none smtp.remote-ip=209.85.160.200
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9D7C606A321
-	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 03:42:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9D7C606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Ubx8SQWE;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3E9C8606A322;
+	Wed, 16 Dec 2026 04:23:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E9C8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OWN7gcTJ
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55effa881b1so21043791cf.0
-        for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 19:42:32 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Ubx8SQWE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797392552; x=1797997352; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=FnZV79w+npzVFrxSb6ZiEGxALYg8I+P6YUdxcj4LDf4=;
-        b=OWN7gcTJ9iITJ61LB1jB+bNiGz1H4fXaD+5FM1Kny6/esLzbbOhlxHlqlyteTeh+Dc
-         2O5tgmzUYuRjYwA+4sG6TxTCZuBAbIe1CYgs2aBtGbOmvIwA8miH6e9zHcYJe6geqrnz
-         DM5U/EuafLKaBqsjPlWuvla+Yo4XB+73roM9/hoQ+5ljflLy12hRIYCxQkAug1Ks+gvH
-         sMV6UnyMYiPwPeLP0BZXA0kOLUt21S/BEjUvAjLZqbWYexAaSAjZmRU1wn+IQzjDf+UE
-         jkVKXfznZmkGZUbu+QKqMACTKQF6Z3Z/vIBmMhKYG/pI/R9EsFNBiJIZRxD7N6SunhFD
-         oyaA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797392552; x=1797997352;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FnZV79w+npzVFrxSb6ZiEGxALYg8I+P6YUdxcj4LDf4=;
-        b=PD1Vyq6MtAj8uhWbRl6xVwqbeoyBmo1CzjM8WvAksxUnRKHRosj1g9HpDiMqxccM9w
-         lJiSQrSzfdqOD2RH6J4yDw0DVWckZ5SKyZ4JJNotK9PU9ysrHLWnjwzYxhFBHLhRUtBi
-         ERDIkWGmI1DxSY64mfTgiOgMWGFwFTlrkxOPeX/TA/1Xjf+yhn3HDLU7Sw1n3Kgc0R+P
-         /3JUde8seh56vgb6pXVOPRUz1a9FcgBpXqmpfN+1ETi43EDcUSryCiId7x6xsiFD6qjo
-         TSWrVY61JXRB7+HqTfq9bfptDHSDziLMDy2kEym10hATdJ0sRhXdcSgEDbAaSS4+IyDn
-         wjjQ==
-X-Forwarded-Encrypted: i=1; AL+hErGqrqXu8dLA68I1QphLC30mdj90E0hoA838rqKM0Jyz2Vi/tTBaC1u7QYnt+bDYDfOtqqPtW+vn314KxTmP@vger.kernel.org
-X-Gm-Message-State: AB4q+uHYRqK0+Z2yXO3yxv/q0m/cQUXhIxHOYjRX5DfvV41S85crrvDd
-	t/ZyiiHx1MAj9ONrYUpq5hJ15aeCbqXoRcnF/pL8O3nV9cJRuQO4UxMn0BmciOWNNHkpi7dcbQ0
-	1gIvFC9aLIg==
-X-Received: from qtww14-n1.prod.google.com ([2002:a05:622a:684e:10b0:55e:b0d2:26f0])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:8595:b0:533:2feb:9fe0
- with SMTP id d75a77b69052e-5603dd14ee1mr23894091cf.31.1797392551612; Tue, 15
- Dec 2026 19:42:31 -0800 (PST)
-Date: Tue, 15 Dec 2026 22:42:30 -0500
-In-Reply-To: <20261214145758.46713-1-muralikrishna2444b@gmail.com>
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=cLkbZ98SCG
+	iusYfO4LpBBKdbt58/cXysUbpMk6iW1jk=; b=Ubx8SQWE7PsB2yYXYZFWjmz0Ls
+	eSIhk3SnSosef+3iQZQfa2YQHc8Wc8KFF06Ln1Mhm6p2hMYR/CU2Okj9/P1dIG35
+	0rxThOCaloqaXETp8uT7+nmmZmAbLOgGIMEMdqDK6C/VEHlwkjNEQC6KkHErRUra
+	gZezbbvZUmuQOWvfE=
+Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.190.185])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgDXRisuEiJrQDZrAQ--.262S2;
+	Wed, 16 Dec 2026 12:23:11 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: bryan.odonoghue@linaro.org,
+	linux-media@vger.kernel.org
+Cc: mchehab@kernel.org,
+	loic.poulain@oss.qualcomm.com,
+	vladimir.zapolskiy@linaro.org,
+	vijay.tumati@oss.qualcomm.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/1] media: qcom: camss: csid: unwind the power-on path with one error label
+Date: Wed, 16 Dec 2026 12:23:09 +0800
+Message-ID: <20261216042310.3583631-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -79,40 +61,42 @@ List-Subscribe: <mailto:linux-arm-msm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261210114029.32352-1-muralikrishna2444b@gmail.com>
- <179725916162.3136.2291633406072185535@kernel.org> <20261214145758.46713-1-muralikrishna2444b@gmail.com>
-Message-ID: <willemb.3679170a7194d@google.com>
-Subject: Re: [PATCH net-next v6] selftests: net: add tests for the QRTR socket family
-From: Willem de Bruijn <willemb@google.com>
-To: Murali Krishna <muralikrishna2444b@gmail.com>, netdev-bot+sashiko@kernel.org
-Cc: Murali Krishna <muralikrishna2444b@gmail.com>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Shuah Khan <shuah@kernel.org>, Hangbin Liu <hangbin.liu@linux.dev>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgDXRisuEiJrQDZrAQ--.262S2
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYa7k0a2IF6w1UM7kC6x804xWl14x267AK
+	xVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
+	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26ryj
+	6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIE14v26r
+	xl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv
+	0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z2
+	80aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxkIecxE
+	wVAFwVW8XwCF04k20xvY0x0EwIxGrwCF54CYxVCY1x0262kKe7AKxVWUAVWUtwCFx2IqxV
+	CFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r10
+	6r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxV
+	WUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG
+	6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_Gr
+	UvcSsGvfC2KfnxnUUI43ZEXa7IU8WCJPUUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREDB2shzaUf6wAJsL
 
-Murali Krishna wrote:
-> On Mon, Dec 14, 2026 at 02:39:21PM +0000, netdev-bot+sashiko@kernel.org w=
-rote:
-> > - [Medium] Running the new qrtr_endpoint selftest on a board with an IP=
-A
-> >   modem resets IPA's record of the modem's QMI state, and the patch put=
-s=E2=80=A6
->=20
-> This depends on the ipa_qmi.c fix [1]; please apply it after that.
->=20
-> [1] https://lore.kernel.org/r/20261209095540.13069-1-muralikrishna2444b@g=
-mail.com
+Version 3 of the camss fix, on the same v7.3-rc7 baseline.
 
-> Applying this net-next patch after PW #1236797 does not resolve the IPA
-> QMI reset hazard: that series targets net (not net-next), is unreviewed,
-> and still has unanswered Sashiko Medium bugs (dropped early modem BYE and
-> an unlocked modem_sq race) needing a respin. Please fix and land
-> ipa_qmi.c first and repost v7.
+csid_set_power() repeats the same cleanup in every error branch and
+misses the parent device put when pm_runtime_resume_and_get() fails.
 
-pw-bot: cr
+Changes since v2:
+ - use the "media: qcom: camss:" prefix
+ - patch 2 of v2 is held back: it touches the same camss-video.c
+   functions as the streams API series under review
+
+Qianhui Xu (1):
+  media: qcom: camss: csid: unwind the power-on path with one error
+    label
+
+ .../media/platform/qcom/camss/camss-csid.c    | 45 +++++++++----------
+ 1 file changed, 20 insertions(+), 25 deletions(-)
+
+-- 
+2.53.0
+
