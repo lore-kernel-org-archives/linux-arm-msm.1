@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797416852;
-	b=1njcYJ4y1wjcGU2oDlpRDDSIi7e8V/Tn1/yBYZhrAPZvwitWqrxlPMHYqGaIvcOSkCVa
-	 WlQ18cJUirk+XHI3SddjpsQmQBF8YOeV69kZUR+mTscSYo+qR4esMkObyHcF6FaJXCPC9
-	 AnHW6W53sp2grFQVk4w/t7qtVLYq2yDKkNcYsFFeIB1ub4rgBtO3ymisRb7G38Zxu/GJS
-	 x32jUqaeSQlRbcljm9sNAfPErtUfB+Fy4pvQ5L4qAnQXv8SfD7E5MZHB9EJRb15yfcJH3
-	 85XQDEg57lDaV83pWTPMtKWSlrySllORjxaiqMe+CdmDTGrtAN6dN5GLwyTDFJzUyZA==
+	t=1797416850;
+	b=LY62obB/ya4AIJSV+fyYbv2H6kxcRfQMwmo3Mq4fhTPbJ5ev/7BEXeG6FT7dG4JFO7sB
+	 gHE7YDurMb7Kh7yfVCWen+Kx9maoZsbCwphng1wntc58ZW6u6oGK02hflqUQxyW0CbANy
+	 JZhnU90OudIgvd9KU6NyKHWM6WaACnOU1qs2RkrfPD8piVZ+hk5v5AeH1um6zmCyxFZSd
+	 E4eX7WpZa/EaoGp7Rx5B5FeKdindVI6vJN6fwXrBHMp9J1I9Dq2Pegysl116fE85f0gWo
+	 cNtqrzPFeTh5zBL872hqTFTcXUsJYhq3m2zXHD2NvSvvQiHikwOHp9FHH9HgHJG1F5w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416852;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416850;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=D2wJ6Sp/cebGTmpIRJ1nok8LQV7PmSX/eqXRCp48PWE=;
-	b=xKXtfdKlXN+uL+NT8F1+Ue0wI8MEJZK1oLRVfqMZywIdsV4F1iirtZVpypqsJKi769CE
-	 Uxfx1wDgRGMge6vXgl5btmy9Q22CK0XAr963Zw/Ptf6NZb6WurkeuVwVef9oHFXVu1pRU
-	 c9r1x+mS5LgWDNgXK9YbtCLz77E/A9wdKDAhFUU84wm+Pl4AuxH2oQDUUhzZsNQUrzueD
-	 nLnqYErtzck8MVnXB/11T0Kcy/zLvqbuL/LD+9TVgROU2aiABqk/N0vobb3vSGQfM6vgj
-	 PaBT3gtI+A5N70a/V6V9HfODNNbBKh/JtTyjg+jy4OZG53sg1kw/Cd+UofY/3tG+SAA==
+	bh=Fo9Dq3I+50LCk9y94mGDsulwl/nJRlwWhdfFFrfJ+oA=;
+	b=AYCYi2/oWZ1gs91iuJJsZ6EbqoJ7LSzBlv8B/cmZ6oF9J7z0FNp/KJU0w1r+IzOd5kmu
+	 +iFUY73UUPCfqWlPs2DSWp6AwD4Ka83sWOEthc/DzcdkEjkioogHwly8biUfQiSJygh/K
+	 Nu6pf5v0fhsDyqdHPvjELG6jd/6UcHOFv/gdCHrQMe0E0vwxiFG71Jrabwpc1GPfEJ23k
+	 ehmZ4WBtl0X7GG+M1eAihlrpNWo8a093DHRuY4pTbcXG4r0ywROpoJhVkr/UVxg4dQQZG
+	 k7X90MgJVla7iRjjBKxab/mP4yl5aqlNGMiyL3DuKdc82ETdBUIpDje/L7RYISHTqZQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQyVXO3y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AugMDm4/";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9179606A6B4;
-	Wed, 16 Dec 2026 10:27:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B127606A321;
+	Wed, 16 Dec 2026 10:27:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQyVXO3y
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AugMDm4/
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797416851;
-	b=kJfyNdR1xP+zfI8haBWYgnaucjZ4S8zv8W7PqGIgykpnJ+ziS52dzzv+gOa7omHPKmLM
-	 PwnHU6hP0R+1utRK7sk1s9xhxup7ADrJrYuTYd538HwGdo5Dv2JVGamWe1OPXYpwDnVTL
-	 LrhkWWAFBsiuR0bdDSv94t1qYRotcTCo1TAhOwaBSvJMDm6WfHvD1ye5DVxxEkZU5Q96T
-	 krC8k0gHEvXlK9s0+V5p022LbJiyq3FvuzaoIqhj1p5Tqf1V6dDcWKsYEAiWF0DMSqWPF
-	 kc94TcMjymKX/XD6ta4KS06BE2CUMFkawFq16kry814D8Bih4zFIizARbRPNNbj2WWQ==
+	t=1797416849;
+	b=bbBgxPxFtjtWUgY77bzqQtSa0oL+pfkBguuzFHia/LzHTq932603LDbDrLzIoYNAbCfu
+	 8K5Ns5hSAJeXv3ySQdwXWj9R4NfSVgxUFMgrQ/BPpvMnvfazLmKhl1b5UUD8z8Y0IO9BT
+	 GNdH87PAzesBYWmB5gqqFj9rWvZ0px2dAOWbbhgtFZMsFt2I+eOz+P6xJ2WIZu5LiI22L
+	 mEfpFKjWCIrNewxZ/t2F2HM80wA274tvfh1yS4r5Nghynk1C45xm6XcbYg/X14qUYWawR
+	 Ku0yjmZlw0djmBOBNPFXqNWiAfuNUkWOVzxUgsnQ86uOH1/QstwKRjAUL6Xab96MPnw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797416851;
+	c=relaxed/relaxed; t=1797416849;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=D2wJ6Sp/cebGTmpIRJ1nok8LQV7PmSX/eqXRCp48PWE=;
-	b=BqeRj/+YcnHatVAWIwwXxs1HdIGb9Y1nIluylSTEd9QEMHFTd+X09mcb81n0KgjljfHD
-	 qDbYAVHn1dxtNsFHPbSRS3GjsnoNhjhj9I91O9b6kRNdUzb+XjMm+G89uJQpLxQHLIYnA
-	 F2EqbTXLA4QdKAS5OoNwNoqLcaPPqwb1ErvLl/tm9Y2/RY3Lrzx5dTq/ndcGTcju9S8CO
-	 RRq/Vmaw+2mDYno3/+zNWzoJS/1REU5Djyg2YARO9OHNq3chuXxi5Tmsvt7ere50/mkHn
-	 xusm0Tad0zJPhGH7PDxk1HjeR9OzjQMCK6aqmGzCkgQEPYRAZ3iU2pvn301pHOdqxGA==
+	bh=Fo9Dq3I+50LCk9y94mGDsulwl/nJRlwWhdfFFrfJ+oA=;
+	b=ceprln6MhEjAghUd2bcwuNVmW/zNXRVt//WgLF+B4dfdI+fYSTHP94ye0BdUNXJApolh
+	 QzIWAPbbQGJUNh2RM/OJNQ/nZSYSOrZiQa8gnhuWU1ikyjzpKqsKQJgyf/5PeX9ixkSCa
+	 /fBA9L4kWIcPCdXMrGr01vvDTTl/qBalCx1x9XHysP04r6UESGoaaCcl3zQWLukTbLxAY
+	 q7LpMq+frJrBjXJa04Vg85sknjIVEXaSjUbNii0ezU9ujYHeIDk90VEsRNHIr4d5QV4vy
+	 7IcQcS7dX4EnKsgk2lGyQHmEPbgkpb9kZzTiSiLoammAaT/JE9ezQTl3U7rEU4dXQkw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B9CB81F01565;
+	by smtp.kernel.org (Postfix) with ESMTPS id 1E6391F0156B;
 	Wed, 16 Dec 2026 10:27:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797416851;
-	bh=D2wJ6Sp/cebGTmpIRJ1nok8LQV7PmSX/eqXRCp48PWE=;
+	s=k20260515; t=1797416849;
+	bh=Fo9Dq3I+50LCk9y94mGDsulwl/nJRlwWhdfFFrfJ+oA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=lQyVXO3ygANht8gB0uG7hB5eeJk08HoJVebtwuvAdQACci7pM2Xs7wewwS63chT5Y
-	 +4zVbPNkwnpH98S+S9Un0fXBYIyv+U7GqZYlXDGyO3sqAEMcAUOaga1g8nBKHOnRni
-	 3jPZFBkgpxD4QNPFOBvcaI6OfEK5guuTJh3Ygc1VkPL1O+HqR74Wlhh8Ar+NU+uJYy
-	 IUNtEJXQ9G8H8KKgS9ZooMN++gjXo83cvhhcZcTWXehSS5Hi2ktH1mB1iUcXIB2963
-	 mBwUQBwKUkwPMdtWAsRvgZlxoIbkmiUpFZpZCRdVR9RlNV9s0ooro1PPQqQBlUmh0u
-	 M2/dxAfdmpUxw==
+	b=AugMDm4/9mMB31lwBqvuuw+niznGquzqdzr/dWIcACfcs1oI/+RirC1twyLyGI+Zq
+	 b7XRkXCZnVT58BxVQUJQeMyE52KhdHbK/i6hIBrHvbzviDC0tnUeGSe/WJQXWqB61q
+	 GrTg05JIlMuSyGc3IEIiyXf4hMzqM/5L7ifXEnGJGWIQ4UiyHdSC8CLTQVJWdHsCsS
+	 EeN31XZCtXxx2wt+RxH9/bJrRL2rcofWWBp8RpXbVf3ErnImBM/HDCADVvz1m3Yxev
+	 hN/dHGe/gbK2Y4XeU6SCbXyvQOIC12zwbTLO7ROQCLHHbBoaUGAdBF4V12pwB9sZun
+	 me3BJLhDlpboA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4DB755461B;
-	Wed, 16 Dec 2026 10:27:29 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id A500254610;
+	Wed, 16 Dec 2026 10:27:28 +0000 (UTC)
 From: Maksym Holovach via B4 Relay <devnull+nergzd.nergzd723.xyz@kernel.org>
-Date: Wed, 16 Dec 2026 12:27:08 +0200
-Subject: [PATCH 6/6] arm64: dts: qcom: Add OnePlus Pad 4
+Date: Wed, 16 Dec 2026 12:27:05 +0200
+Subject: [PATCH 3/6] drm/panel: novatek-nt36536: Send the PPS from the init
+ sequence
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-iceland-upstream-v1-6-2476ee171ea2@nergzd723.xyz>
+Message-Id: <20261216-iceland-upstream-v1-3-2476ee171ea2@nergzd723.xyz>
 References: <20261216-iceland-upstream-v1-0-2476ee171ea2@nergzd723.xyz>
 In-Reply-To: <20261216-iceland-upstream-v1-0-2476ee171ea2@nergzd723.xyz>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -100,11 +101,11 @@ Cc: Markuss Broks <markuss.broks@gmail.com>, linux-arm-msm@vger.kernel.org,
  devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  linux-kernel@vger.kernel.org, Maksym Holovach <nergzd@nergzd723.xyz>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797416846; l=29345;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797416846; l=3471;
  i=nergzd@nergzd723.xyz; s=20261216; h=from:subject:message-id;
- bh=yNCDvdK3CRx2UI3kLHAexzpp0wlcNWJDhvXkQKZ+wQU=;
- b=TbZ2YfypKSm+sPVd3gOR9hDO7UQiTT6vlWbsUHdg9YJwpstTx3a8vVsVaVm4xNKJDwide7ksx
- ORrpusIBleDCpL9vDPm78JJMufEtDeZSLb57HO2iC/AOOWu66h84IXv
+ bh=u9gVVzLFbY3G15NZAqqaYlVnmdVvriKt56dw/SNJdWM=;
+ b=TipEBQMl/jERQ/6mqLRNxpZ1HqFhxnJYYRrL28HPpMa7tQGtQIZUqYLz5tsQw7+ySwiEd6+zb
+ T/izdDDmStuBgkYFD3clwfUIwPR7Gsqyvxf0aOCEmdPdEet4F4mZRf2
 X-Developer-Key: i=nergzd@nergzd723.xyz; a=ed25519;
  pk=l4Kv6d/WWY9ktcvzgtfrNUijHOXbS+pA96S64LWOISc=
 X-Endpoint-Received: by B4 Relay for nergzd@nergzd723.xyz/20261216 with
@@ -115,1099 +116,95 @@ Content-Transfer-Encoding: 7bit
 
 From: Maksym Holovach <nergzd@nergzd723.xyz>
 
-Add the device tree for the OnePlus Pad 4 (iceland), a tablet based on
-Kaanapali (SM8850). This variant of the SoC has no modem.
+The driver sends the DSC picture parameter set after the init sequence,
+which has already taken the panel out of sleep. Some panels need the
+PPS before sleep out.
 
-Supported:
-- UFS storage
-- USB-C in host and device mode, with orientation from pmic_glink and
-  the WCD9395 switch on the SBU lines
-- the dual-link DSI display (CSOT XN251 panel)
-- the GPU
-- the ADSP and CDSP
-- the volume keys and the hall sensor of a cover as lid switch
-
-Buses whose devices have no driver yet are enabled, with the devices
-noted in comments.
+Pass the DSC configuration to the init sequence and send the PPS from
+there, as panel-novatek-nt36532 does, so that each panel sends it where
+it needs it. The existing panel sends it at the end of its init
+sequence, where the driver sent it before, so there is no functional
+change.
 
 Signed-off-by: Maksym Holovach <nergzd@nergzd723.xyz>
 ---
- arch/arm64/boot/dts/qcom/Makefile                  |    1 +
- .../boot/dts/qcom/kaanapali-oneplus-iceland.dts    | 1054 ++++++++++++++++++++
- 2 files changed, 1055 insertions(+)
+ drivers/gpu/drm/panel/panel-novatek-nt36536.c | 21 +++++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-index 61659615615e..22a3e87f6778 100644
---- a/arch/arm64/boot/dts/qcom/Makefile
-+++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -68,6 +68,7 @@ kaanapali-mtp-camera-s5kjn5-dtbs	:= kaanapali-mtp.dtb kaanapali-mtp-camera-s5kjn
+diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36536.c b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
+index 8bd125650168..8aaaed39d56d 100644
+--- a/drivers/gpu/drm/panel/panel-novatek-nt36536.c
++++ b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
+@@ -46,7 +46,8 @@ struct panel_desc {
+ 	const struct drm_display_mode *modes;
+ 	unsigned int num_modes;
  
- dtb-$(CONFIG_ARCH_QCOM)	+= kaanapali-mtp-camera-s5kjn5.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= kaanapali-mtp.dtb
-+dtb-$(CONFIG_ARCH_QCOM)	+= kaanapali-oneplus-iceland.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= kaanapali-qrd.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= kaanapali-xiaomi-nezha-cn.dtb kaanapali-xiaomi-nezha-eea.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= kalambo-crd.dtb
-diff --git a/arch/arm64/boot/dts/qcom/kaanapali-oneplus-iceland.dts b/arch/arm64/boot/dts/qcom/kaanapali-oneplus-iceland.dts
-new file mode 100644
-index 000000000000..e376c04d4e7a
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/kaanapali-oneplus-iceland.dts
-@@ -0,0 +1,1054 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) 2026, Maksym Holovach <nergzd@nergzd723.xyz>
-+ */
-+
-+/dts-v1/;
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/input/gpio-keys.h>
-+#include <dt-bindings/input/linux-event-codes.h>
-+#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
-+#include "kaanapali.dtsi"
-+
-+#include "pmh0101.dtsi"              /* SPMI0: SID-1       */
-+#include "pmh0104-kaanapali.dtsi"    /* SPMI1: SID-9       */
-+#include "pmh0110-kaanapali.dtsi"    /* SPMI0: SID-3/5/6/8 */
-+#include "pmih0108-kaanapali.dtsi"   /* SPMI1: SID-7       */
-+#include "pmk8850.dtsi"              /* SPMI0: SID-0       */
-+
-+/* This variant of the SoC has no modem */
-+/delete-node/ &dsm_partition_1_mem;
-+/delete-node/ &dsm_partition_2_mem;
-+/delete-node/ &mpss_mem;
-+/delete-node/ &q6_mpss_dtb_mem;
-+/delete-node/ &rmtfs_mem;
-+
-+/ {
-+	model = "OnePlus Pad 4";
-+	compatible = "oneplus,iceland", "qcom,kaanapali";
-+	chassis-type = "tablet";
-+
-+	aliases {
-+		serial0 = &uart7;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	clocks {
-+		xo_board: xo-board {
-+			compatible = "fixed-clock";
-+			clock-frequency = <76800000>;
-+			#clock-cells = <0>;
-+		};
-+
-+		sleep_clk: sleep-clk {
-+			compatible = "fixed-clock";
-+			clock-frequency = <32764>;
-+			#clock-cells = <0>;
-+		};
-+
-+		bi_tcxo_div2: bi-tcxo-div2-clk {
-+			compatible = "fixed-factor-clock";
-+			#clock-cells = <0>;
-+
-+			clocks = <&rpmhcc RPMH_CXO_CLK>;
-+			clock-mult = <1>;
-+			clock-div = <2>;
-+		};
-+
-+		bi_tcxo_ao_div2: bi-tcxo-ao-div2-clk {
-+			compatible = "fixed-factor-clock";
-+			#clock-cells = <0>;
-+
-+			clocks = <&rpmhcc RPMH_CXO_CLK_A>;
-+			clock-mult = <1>;
-+			clock-div = <2>;
-+		};
-+	};
-+
-+	gpio-keys {
-+		compatible = "gpio-keys";
-+
-+		pinctrl-0 = <&key_vol_down_default>, <&lid_default>;
-+		pinctrl-names = "default";
-+
-+		key-volume-down {
-+			label = "Volume Down";
-+			linux,code = <KEY_VOLUMEDOWN>;
-+			gpios = <&pmh0101_gpios 6 GPIO_ACTIVE_LOW>;
-+			debounce-interval = <15>;
-+			linux,can-disable;
-+			wakeup-source;
-+		};
-+
-+		/* Hall sensor, low while the magnet of a cover is near */
-+		switch-lid {
-+			label = "Lid";
-+			gpios = <&tlmm 98 GPIO_ACTIVE_LOW>;
-+			linux,input-type = <EV_SW>;
-+			linux,code = <SW_LID>;
-+			debounce-interval = <15>;
-+			wakeup-source;
-+			wakeup-event-action = <EV_ACT_DEASSERTED>;
-+		};
-+	};
-+
-+	pmic-glink {
-+		compatible = "qcom,kaanapali-pmic-glink",
-+			     "qcom,pmic-glink";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		orientation-gpios = <&tlmm 60 GPIO_ACTIVE_HIGH>;
-+
-+		connector@0 {
-+			compatible = "usb-c-connector";
-+			reg = <0>;
-+
-+			power-role = "dual";
-+			data-role = "dual";
-+
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+
-+					pmic_glink_hs_in: endpoint {
-+						remote-endpoint = <&usb_dwc3_hs>;
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					pmic_glink_ss_in: endpoint {
-+						remote-endpoint = <&usb_dp_qmpphy_out>;
-+					};
-+				};
-+
-+				port@2 {
-+					reg = <2>;
-+
-+					pmic_glink_sbu: endpoint {
-+						remote-endpoint = <&wcd_usbss_sbu_mux>;
-+					};
-+				};
-+			};
-+		};
-+	};
-+
-+	reserved-memory {
-+		/*
-+		 * The bootloader disables the display unless a region with
-+		 * exactly this name is present.
-+		 */
-+		splash_region@fc800000 {
-+			reg = <0x0 0xfc800000 0x0 0x2b00000>;
-+			no-map;
-+		};
-+
-+		cpucp_mem: cpucp@81200000 {
-+			reg = <0x0 0x81200000 0x0 0x100000>;
-+			no-map;
-+		};
-+	};
-+
-+	vph_pwr: vph-pwr-regulator {
-+		compatible = "regulator-fixed";
-+
-+		regulator-name = "vph_pwr";
-+		regulator-min-microvolt = <3700000>;
-+		regulator-max-microvolt = <3700000>;
-+
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+};
-+
-+&adspslpi_mem {
-+	reg = <0x0 0xa1400000 0x0 0x5000000>;
-+};
-+
-+&apps_rsc {
-+	regulators-0 {
-+		compatible = "qcom,pmh0101-rpmh-regulators";
-+		qcom,pmic-id = "B_E0";
-+
-+		vdd-bob1-supply = <&vph_pwr>;
-+		vdd-bob2-supply = <&vph_pwr>;
-+		vdd-l1-l4-l10-supply = <&vreg_s8f_1p8>;
-+		vdd-l2-l13-l14-supply = <&vreg_bob1>;
-+		vdd-l3-l11-supply = <&vreg_s7f_1p2>;
-+		vdd-l5-l16-supply = <&vreg_bob1>;
-+		vdd-l6-l7-supply = <&vreg_bob1>;
-+		vdd-l8-l9-supply = <&vreg_bob1>;
-+		vdd-l12-supply = <&vreg_s8f_1p8>;
-+		vdd-l15-supply = <&vreg_s8f_1p8>;
-+		vdd-l17-supply = <&vreg_bob2>;
-+		vdd-l18-supply = <&vreg_s7f_1p2>;
-+
-+		vreg_bob1: bob1 {
-+			regulator-name = "vreg_bob1";
-+			regulator-min-microvolt = <3288000>;
-+			regulator-max-microvolt = <4000000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_bob2: bob2 {
-+			regulator-name = "vreg_bob2";
-+			regulator-min-microvolt = <2704000>;
-+			regulator-max-microvolt = <3552000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		/* Supplies the hall sensor of the lid switch */
-+		vreg_l1b_1p8: ldo1 {
-+			regulator-name = "vreg_l1b_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-always-on;
-+		};
-+
-+		vreg_l2b_3p0: ldo2 {
-+			regulator-name = "vreg_l2b_3p0";
-+			regulator-min-microvolt = <3008000>;
-+			regulator-max-microvolt = <3048000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+
-+		vreg_l4b_1p8: ldo4 {
-+			regulator-name = "vreg_l4b_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+
-+		vreg_l5b_3p1: ldo5 {
-+			regulator-name = "vreg_l5b_3p1";
-+			regulator-min-microvolt = <3100000>;
-+			regulator-max-microvolt = <3148000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+
-+		vreg_l6b_1p8: ldo6 {
-+			regulator-name = "vreg_l6b_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <3008000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+
-+		vreg_l7b_1p8: ldo7 {
-+			regulator-name = "vreg_l7b_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <3008000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+
-+		vreg_l8b_1p8: ldo8 {
-+			regulator-name = "vreg_l8b_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <3008000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+
-+		vreg_l9b_2p9: ldo9 {
-+			regulator-name = "vreg_l9b_2p9";
-+			regulator-min-microvolt = <2960000>;
-+			regulator-max-microvolt = <3008000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l10b_1p8: ldo10 {
-+			regulator-name = "vreg_l10b_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+
-+		vreg_l11b_1p0: ldo11 {
-+			regulator-name = "vreg_l11b_1p0";
-+			regulator-min-microvolt = <1000000>;
-+			regulator-max-microvolt = <1292000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+
-+		vreg_l12b_1p9: ldo12 {
-+			regulator-name = "vreg_l12b_1p9";
-+			regulator-min-microvolt = <1896000>;
-+			regulator-max-microvolt = <1896000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+
-+		vreg_l13b_3p0: ldo13 {
-+			regulator-name = "vreg_l13b_3p0";
-+			regulator-min-microvolt = <3000000>;
-+			regulator-max-microvolt = <3000000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+
-+		vreg_l14b_2p8: ldo14 {
-+			regulator-name = "vreg_l14b_2p8";
-+			regulator-min-microvolt = <2800000>;
-+			regulator-max-microvolt = <2800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+
-+		vreg_l15b_1p8: ldo15 {
-+			regulator-name = "vreg_l15b_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+
-+		vreg_l16b_2p8: ldo16 {
-+			regulator-name = "vreg_l16b_2p8";
-+			regulator-min-microvolt = <2800000>;
-+			regulator-max-microvolt = <2800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+
-+		vreg_l17b_2p5: ldo17 {
-+			regulator-name = "vreg_l17b_2p5";
-+			regulator-min-microvolt = <2504000>;
-+			regulator-max-microvolt = <2504000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l18b_1p2: ldo18 {
-+			regulator-name = "vreg_l18b_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+	};
-+
-+	regulators-1 {
-+		compatible = "qcom,pmh0110-rpmh-regulators";
-+		qcom,pmic-id = "D_E0";
-+
-+		vdd-l1-supply = <&vreg_s7f_1p2>;
-+		vdd-l2-supply = <&vreg_s7g_0p9>;
-+		vdd-l3-supply = <&vreg_s7g_0p9>;
-+		vdd-l4-supply = <&vreg_s7f_1p2>;
-+		vdd-s10-supply = <&vph_pwr>;
-+
-+		vreg_s10d_1p0: smps10 {
-+			regulator-name = "vreg_s10d_1p0";
-+			regulator-min-microvolt = <1000000>;
-+			regulator-max-microvolt = <1100000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l1d_1p2: ldo1 {
-+			regulator-name = "vreg_l1d_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1256000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+
-+		vreg_l2d_0p9: ldo2 {
-+			regulator-name = "vreg_l2d_0p9";
-+			regulator-min-microvolt = <912000>;
-+			regulator-max-microvolt = <958000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+
-+		vreg_l3d_0p8: ldo3 {
-+			regulator-name = "vreg_l3d_0p8";
-+			regulator-min-microvolt = <880000>;
-+			regulator-max-microvolt = <880000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+
-+		vreg_l4d_1p2: ldo4 {
-+			regulator-name = "vreg_l4d_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+	};
-+
-+	regulators-2 {
-+		compatible = "qcom,pmh0110-rpmh-regulators";
-+		qcom,pmic-id = "F_E0";
-+
-+		vdd-l1-supply = <&vreg_s7f_1p2>;
-+		vdd-l2-supply = <&vreg_s8f_1p8>;
-+		vdd-l3-supply = <&vreg_s7g_0p9>;
-+		vdd-l4-supply = <&vreg_s7g_0p9>;
-+		vdd-s6-supply = <&vph_pwr>;
-+		vdd-s7-supply = <&vph_pwr>;
-+		vdd-s8-supply = <&vph_pwr>;
-+
-+		vreg_s6f_0p5: smps6 {
-+			regulator-name = "vreg_s6f_0p5";
-+			regulator-min-microvolt = <300000>;
-+			regulator-max-microvolt = <570000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_s7f_1p2: smps7 {
-+			regulator-name = "vreg_s7f_1p2";
-+			regulator-min-microvolt = <1224000>;
-+			regulator-max-microvolt = <1372000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_s8f_1p8: smps8 {
-+			regulator-name = "vreg_s8f_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <2000000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l1f_1p2: ldo1 {
-+			regulator-name = "vreg_l1f_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+
-+		vreg_l2f_1p8: ldo2 {
-+			regulator-name = "vreg_l2f_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+
-+		vreg_l3f_0p8: ldo3 {
-+			regulator-name = "vreg_l3f_0p8";
-+			regulator-min-microvolt = <880000>;
-+			regulator-max-microvolt = <936000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+
-+		vreg_l4f_0p8: ldo4 {
-+			regulator-name = "vreg_l4f_0p8";
-+			regulator-min-microvolt = <880000>;
-+			regulator-max-microvolt = <912000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+	};
-+
-+	regulators-3 {
-+		compatible = "qcom,pmh0110-rpmh-regulators";
-+		qcom,pmic-id = "G_E0";
-+
-+		vdd-l1-supply = <&vreg_s7f_1p2>;
-+		vdd-l2-supply = <&vreg_s8f_1p8>;
-+		vdd-l3-supply = <&vreg_s7f_1p2>;
-+		vdd-l4-supply = <&vreg_s7g_0p9>;
-+		vdd-s7-supply = <&vph_pwr>;
-+		vdd-s9-supply = <&vph_pwr>;
-+
-+		vreg_s7g_0p9: smps7 {
-+			regulator-name = "vreg_s7g_0p9";
-+			regulator-min-microvolt = <800000>;
-+			regulator-max-microvolt = <1100000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_s9g_1p0: smps9 {
-+			regulator-name = "vreg_s9g_1p0";
-+			regulator-min-microvolt = <1000000>;
-+			regulator-max-microvolt = <1100000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l1g_1p2: ldo1 {
-+			regulator-name = "vreg_l1g_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+
-+		vreg_l2g_1p8: ldo2 {
-+			regulator-name = "vreg_l2g_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+
-+		vreg_l3g_1p2: ldo3 {
-+			regulator-name = "vreg_l3g_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+
-+		vreg_l4g_0p9: ldo4 {
-+			regulator-name = "vreg_l4g_0p9";
-+			regulator-min-microvolt = <912000>;
-+			regulator-max-microvolt = <912000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+	};
-+
-+	regulators-4 {
-+		compatible = "qcom,pmh0110-rpmh-regulators";
-+		qcom,pmic-id = "I_E0";
-+
-+		vdd-l2-supply = <&vreg_s7f_1p2>;
-+		vdd-l3-supply = <&vreg_s7g_0p9>;
-+		vdd-l4-supply = <&vreg_s7f_1p2>;
-+		vdd-s7-supply = <&vph_pwr>;
-+
-+		vreg_s7i_0p9: smps7 {
-+			regulator-name = "vreg_s7i_0p9";
-+			regulator-min-microvolt = <900000>;
-+			regulator-max-microvolt = <972000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l2i_1p2: ldo2 {
-+			regulator-name = "vreg_l2i_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+
-+		vreg_l3i_0p8: ldo3 {
-+			regulator-name = "vreg_l3i_0p8";
-+			regulator-min-microvolt = <880000>;
-+			regulator-max-microvolt = <920000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+
-+		vreg_l4i_1p05: ldo4 {
-+			regulator-name = "vreg_l4i_1p05";
-+			regulator-min-microvolt = <1048000>;
-+			regulator-max-microvolt = <1048000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+	};
-+
-+	regulators-5 {
-+		compatible = "qcom,pmh0104-rpmh-regulators";
-+		qcom,pmic-id = "J_E1";
-+
-+		vdd-s1-supply = <&vph_pwr>;
-+		vdd-s2-supply = <&vph_pwr>;
-+		vdd-s3-supply = <&vph_pwr>;
-+		vdd-s4-supply = <&vph_pwr>;
-+
-+		vreg_s1j_0p8: smps1 {
-+			regulator-name = "vreg_s1j_0p8";
-+			regulator-min-microvolt = <400000>;
-+			regulator-max-microvolt = <1000000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_s2j_0p8: smps2 {
-+			regulator-name = "vreg_s2j_0p8";
-+			regulator-min-microvolt = <500000>;
-+			regulator-max-microvolt = <1100000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_s3j_1p2: smps3 {
-+			regulator-name = "vreg_s3j_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1300000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_s4j_0p7: smps4 {
-+			regulator-name = "vreg_s4j_0p7";
-+			regulator-min-microvolt = <300000>;
-+			regulator-max-microvolt = <1000000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+	};
-+};
-+
-+&gpu {
-+	status = "okay";
-+};
-+
-+&gpu_zap_shader {
-+	firmware-name = "qcom/kaanapali/OnePlus/iceland/gen80200_zap.mbn";
-+};
-+
-+&i2c0 {
-+	/* Goodix TFA9865 amplifier (top left) @ 0x34 */
-+	/* Goodix TFA9865 amplifier (bottom left) @ 0x36 */
-+	/* Goodix TFA9865 amplifier (middle left) @ 0x37 */
-+
-+	status = "okay";
-+};
-+
-+&i2c3 {
-+	status = "okay";
-+
-+	typec-mux@e {
-+		compatible = "qcom,wcd9395-usbss", "qcom,wcd9390-usbss";
-+		reg = <0xe>;
-+
-+		vdd-supply = <&vreg_l15b_1p8>;
-+
-+		mode-switch;
-+		orientation-switch;
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@0 {
-+				reg = <0>;
-+
-+				wcd_usbss_sbu_mux: endpoint {
-+					remote-endpoint = <&pmic_glink_sbu>;
-+				};
-+			};
-+		};
-+	};
-+};
-+
-+&i2c9 {
-+	/* Dongwoon DW9800K rear camera focus motor @ 0x0c */
-+	/* SmartSens SC820CS front camera @ 0x10 */
-+	/* SmartSens SC1320CS rear camera @ 0x36 */
-+	/* Front camera EEPROM @ 0x51 */
-+	/* Rear camera EEPROM @ 0x58 */
-+
-+	status = "okay";
-+};
-+
-+&i2c12 {
-+	/* SouthChip SC8547D charge pump (secondary) @ 0x6a */
-+
-+	status = "okay";
-+};
-+
-+&i2c14 {
-+	/* Kinetic KTZ8869 backlight driver and LCD bias (primary) @ 0x11 */
-+
-+	status = "okay";
-+};
-+
-+&i2c15 {
-+	/* Kinetic KTZ8869 backlight driver (secondary) @ 0x11 */
-+
-+	status = "okay";
-+};
-+
-+&i2c22 {
-+	/* Goodix TFA9865 amplifier (top right) @ 0x34 */
-+	/* Goodix TFA9865 amplifier (bottom right) @ 0x36 */
-+	/* Goodix TFA9865 amplifier (middle right) @ 0x37 */
-+
-+	status = "okay";
-+};
-+
-+&i2c_hub_0 {
-+	/* SouthChip SC8547D charge pump (primary) @ 0x6a */
-+
-+	status = "okay";
-+};
-+
-+&i2c_hub_1 {
-+	/* Maxic MT5806 pen wireless charger @ 0x2b */
-+
-+	status = "okay";
-+};
-+
-+&i2c_master_hub {
-+	status = "okay";
-+};
-+
-+&mdss {
-+	status = "okay";
-+};
-+
-+&mdss_dsi0 {
-+	vdda-supply = <&vreg_l1d_1p2>;
-+
-+	qcom,dual-dsi-mode;
-+	qcom,sync-dual-dsi;
-+	qcom,master-dsi;
-+
-+	status = "okay";
-+
-+	panel@0 {
-+		compatible = "csot,xn251", "novatek,nt36536";
-+		reg = <0>;
-+
-+		/*
-+		 * The 5.5 V bias supplies (VSP/VSN) come from the first of
-+		 * the two KTZ8869 backlight drivers, whose enable pins are
-+		 * not connected: the bootloader turns them on through the
-+		 * chip's registers and they are left out here until there is
-+		 * a driver to switch them.
-+		 */
-+		vddio-supply = <&vreg_l12b_1p9>;
-+
-+		reset-gpios = <&tlmm 171 GPIO_ACTIVE_LOW>;
-+
-+		pinctrl-0 = <&sde_dsi_active>, <&sde_te_active>,
-+			    <&panel_te_shifter_default>,
-+			    <&panel_reset_shifter_default>;
-+		pinctrl-1 = <&sde_dsi_suspend>, <&sde_te_suspend>,
-+			    <&panel_te_shifter_default>,
-+			    <&panel_reset_shifter_default>;
-+		pinctrl-names = "default",
-+				"sleep";
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@0 {
-+				reg = <0>;
-+
-+				panel0_in: endpoint {
-+					remote-endpoint = <&mdss_dsi0_out>;
-+				};
-+			};
-+
-+			port@1 {
-+				reg = <1>;
-+
-+				panel1_in: endpoint {
-+					remote-endpoint = <&mdss_dsi1_out>;
-+				};
-+			};
-+		};
-+	};
-+};
-+
-+&mdss_dsi0_out {
-+	remote-endpoint = <&panel0_in>;
-+	data-lanes = <0 1 2 3>;
-+};
-+
-+&mdss_dsi0_phy {
-+	vdds-supply = <&vreg_l3d_0p8>;
-+
-+	status = "okay";
-+};
-+
-+&mdss_dsi1 {
-+	vdda-supply = <&vreg_l1d_1p2>;
-+
-+	qcom,dual-dsi-mode;
-+	qcom,sync-dual-dsi;
-+
-+	/* Both links run from the PLL of the first PHY */
-+	clocks = <&dispcc DISP_CC_MDSS_BYTE1_CLK>,
-+		 <&dispcc DISP_CC_MDSS_BYTE1_INTF_CLK>,
-+		 <&dispcc DISP_CC_MDSS_PCLK1_CLK>,
-+		 <&dispcc DISP_CC_MDSS_ESC1_CLK>,
-+		 <&dispcc DISP_CC_MDSS_AHB_CLK>,
-+		 <&gcc GCC_DISP_HF_AXI_CLK>,
-+		 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>,
-+		 <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
-+		 <&dispcc DISP_CC_ESYNC1_CLK>,
-+		 <&dispcc DISP_CC_OSC_CLK>,
-+		 <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
-+		 <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
-+
-+	status = "okay";
-+};
-+
-+&mdss_dsi1_out {
-+	remote-endpoint = <&panel1_in>;
-+	data-lanes = <0 1 2 3>;
-+};
-+
-+&mdss_dsi1_phy {
-+	vdds-supply = <&vreg_l3d_0p8>;
-+
-+	status = "okay";
-+};
-+
-+&pmh0101_gpios {
-+	key_vol_down_default: key-vol-down-default-state {
-+		pins = "gpio6";
-+		function = "normal";
-+		input-enable;
-+		bias-pull-up;
-+		power-source = <1>;
-+	};
-+};
-+
-+/* Level shifters of the TE lines of both panel links */
-+&pmh0110_d_e0_gpios {
-+	panel_te_shifter_default: panel-te-shifter-default-state {
-+		out-pins {
-+			pins = "gpio7", "gpio9";
-+			function = "paired";
-+			input-disable;
-+			output-enable;
-+			power-source = <2>;
-+		};
-+
-+		in-pins {
-+			pins = "gpio8", "gpio10";
-+			function = "paired";
-+			input-enable;
-+			output-disable;
-+			power-source = <1>;
-+		};
-+	};
-+};
-+
-+/* Level shifter of the panel reset line */
-+&pmh0110_f_e0_gpios {
-+	panel_reset_shifter_default: panel-reset-shifter-default-state {
-+		in-pins {
-+			pins = "gpio9";
-+			function = "paired";
-+			input-enable;
-+			output-disable;
-+			power-source = <2>;
-+		};
-+
-+		out-pins {
-+			pins = "gpio10";
-+			function = "paired";
-+			input-disable;
-+			output-enable;
-+			power-source = <1>;
-+		};
-+	};
-+};
-+
-+&pmih0108_e1_eusb2_repeater {
-+	vdd18-supply = <&vreg_l15b_1p8>;
-+	vdd3-supply = <&vreg_l5b_3p1>;
-+
-+	qcom,tune-usb2-amplitude = /bits/ 8 <14>;
-+	qcom,tune-usb2-disc-thres = /bits/ 8 <7>;
-+	qcom,squelch-detector-bp = <(-2000)>;
-+	qcom,tune-usb2-preem = /bits/ 8 <3>;
-+};
-+
-+&pon_resin {
-+	linux,code = <KEY_VOLUMEUP>;
-+
-+	status = "okay";
-+};
-+
-+&remoteproc_adsp {
-+	firmware-name = "qcom/kaanapali/OnePlus/iceland/adsp.mbn",
-+			"qcom/kaanapali/OnePlus/iceland/adsp_dtb.mbn";
-+
-+	status = "okay";
-+};
-+
-+&remoteproc_cdsp {
-+	firmware-name = "qcom/kaanapali/OnePlus/iceland/cdsp.mbn",
-+			"qcom/kaanapali/OnePlus/iceland/cdsp_dtb.mbn";
-+
-+	status = "okay";
-+};
-+
-+&remoteproc_soccp {
-+	firmware-name = "qcom/kaanapali/OnePlus/iceland/soccp.mbn",
-+			"qcom/kaanapali/OnePlus/iceland/soccp_dtb.mbn";
-+};
-+
-+&spi19 {
-+	/* Novatek NT36536 touchscreen, chip select 0 */
-+
-+	status = "okay";
-+};
-+
-+&tlmm {
-+	gpio-reserved-ranges = <36 8>,  /* Secure NFC and eSE */
-+			       <74 1>,  /* eSE */
-+			       <119 2>, /* SoCCP */
-+			       <144 4>; /* CXM UART */
-+
-+	lid_default: lid-default-state {
-+		pins = "gpio98";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
-+	};
-+
-+	sde_dsi_active: sde-dsi-active-state {
-+		pins = "gpio171";
-+		function = "gpio";
-+		drive-strength = <8>;
-+		bias-disable;
-+	};
-+
-+	sde_dsi_suspend: sde-dsi-suspend-state {
-+		pins = "gpio171";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-pull-down;
-+	};
-+
-+	sde_te_active: sde-te-active-state {
-+		pins = "gpio86";
-+		function = "mdp_vsync";
-+		drive-strength = <2>;
-+		bias-pull-down;
-+	};
-+
-+	sde_te_suspend: sde-te-suspend-state {
-+		pins = "gpio86";
-+		function = "mdp_vsync";
-+		drive-strength = <2>;
-+		bias-pull-down;
-+	};
-+};
-+
-+&uart7 {
-+	status = "okay";
-+};
-+
-+&uart18 {
-+	/* Qualcomm WCN7860 Bluetooth */
-+
-+	status = "okay";
-+};
-+
-+&ufs_mem_hc {
-+	reset-gpios = <&tlmm 217 GPIO_ACTIVE_LOW>;
-+
-+	vcc-supply = <&vreg_l17b_2p5>;
-+	vcc-max-microamp = <1200000>;
-+	vccq-supply = <&vreg_l4d_1p2>;
-+	vccq-max-microamp = <1200000>;
-+
-+	status = "okay";
-+};
-+
-+&ufs_mem_phy {
-+	vdda-phy-supply = <&vreg_l4g_0p9>;
-+	vdda-pll-supply = <&vreg_l1d_1p2>;
-+
-+	status = "okay";
-+};
-+
-+&usb {
-+	status = "okay";
-+};
-+
-+&usb_dp_qmpphy {
-+	vdda-phy-supply = <&vreg_l4f_0p8>;
-+	vdda-pll-supply = <&vreg_l1d_1p2>;
-+
-+	status = "okay";
-+};
-+
-+&usb_dp_qmpphy_out {
-+	remote-endpoint = <&pmic_glink_ss_in>;
-+};
-+
-+&usb_dwc3_hs {
-+	remote-endpoint = <&pmic_glink_hs_in>;
-+};
-+
-+&usb_hsphy {
-+	vdd-supply = <&vreg_l4f_0p8>;
-+	vdda12-supply = <&vreg_l1d_1p2>;
-+
-+	phys = <&pmih0108_e1_eusb2_repeater>;
-+
-+	status = "okay";
-+};
+-	int (*init_sequence)(struct mipi_dsi_multi_context *dsi_ctx);
++	int (*init_sequence)(struct mipi_dsi_multi_context *dsi_ctx,
++			     const struct drm_dsc_config *dsc);
+ 
+ 	bool is_dual_dsi;
+ 	bool has_dcs_backlight;
+@@ -69,6 +70,15 @@ static inline struct mipi_dsi_device *to_primary_dsi(struct novatek *ctx)
+ 	return ctx->desc->is_dual_dsi ? ctx->dsi[1] : ctx->dsi[0];
+ }
+ 
++static void novatek_send_pps(struct mipi_dsi_multi_context *dsi_ctx,
++			     const struct drm_dsc_config *dsc)
++{
++	struct drm_dsc_picture_parameter_set pps;
++
++	drm_dsc_pps_payload_pack(&pps, dsc);
++	mipi_dsi_picture_parameter_set_multi(dsi_ctx, &pps);
++}
++
+ static void novatek_reset(struct novatek *ctx)
+ {
+ 	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
+@@ -86,7 +96,6 @@ static int novatek_prepare(struct drm_panel *panel)
+ 	struct novatek *ctx = to_novatek(panel);
+ 	struct mipi_dsi_device *dsi = to_primary_dsi(ctx);
+ 	struct mipi_dsi_multi_context dsi_ctx = { .dsi = dsi };
+-	struct drm_dsc_picture_parameter_set pps;
+ 	struct device *dev = &dsi->dev;
+ 	int ret;
+ 
+@@ -97,7 +106,7 @@ static int novatek_prepare(struct drm_panel *panel)
+ 
+ 	novatek_reset(ctx);
+ 
+-	ret = ctx->desc->init_sequence(&dsi_ctx);
++	ret = ctx->desc->init_sequence(&dsi_ctx, &ctx->dsc);
+ 	if (ret < 0) {
+ 		dev_err(dev, "Failed to initialize panel: %d\n", ret);
+ 		gpiod_set_value_cansleep(ctx->reset_gpio, 1);
+@@ -106,8 +115,6 @@ static int novatek_prepare(struct drm_panel *panel)
+ 		return ret;
+ 	}
+ 
+-	drm_dsc_pps_payload_pack(&pps, &ctx->dsc);
+-	mipi_dsi_picture_parameter_set_multi(&dsi_ctx, &pps);
+ 	mipi_dsi_compression_mode_multi(&dsi_ctx, true);
+ 	mipi_dsi_msleep(&dsi_ctx, 28);
+ 
+@@ -209,7 +216,8 @@ static struct backlight_device *novatek_create_backlight(struct novatek *ctx)
+ 					      &novatek_bl_ops, &props);
+ }
+ 
+-static int csot_pp8807hb1_1_init_seq(struct mipi_dsi_multi_context *dsi_ctx)
++static int csot_pp8807hb1_1_init_seq(struct mipi_dsi_multi_context *dsi_ctx,
++				     const struct drm_dsc_config *dsc)
+ {
+ 	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xff, 0x20);
+ 	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xfb, 0x01);
+@@ -270,6 +278,7 @@ static int csot_pp8807hb1_1_init_seq(struct mipi_dsi_multi_context *dsi_ctx)
+ 	mipi_dsi_msleep(dsi_ctx, 105);
+ 	mipi_dsi_dcs_set_display_on_multi(dsi_ctx);
+ 	mipi_dsi_msleep(dsi_ctx, 40);
++	novatek_send_pps(dsi_ctx, dsc);
+ 
+ 	return dsi_ctx->accum_err;
+ }
 
 -- 
 2.56.1
