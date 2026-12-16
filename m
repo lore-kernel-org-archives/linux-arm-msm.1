@@ -1,122 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.2.88.88
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797424371;
-	b=1/UP+nrqcOBqZzPaFh95MrnGbnHyfHOEmUJMQdkZQknQwHQJE97xZ8lvveE2kd98xDqd
-	 0dbo77fptj3/Pzv8ikXC1n4rWeWr6iVR2x04EyXlymcPx5Xy+Ytc7n28Sf6Ywk6EIPYDs
-	 CXCKRxyb7GTHtvdxwT7EgiK6rIO72tin1HHjCQbxQ4WtHKxFaMBxaKdv514VoA2fSFP6b
-	 DANv1KPgoN6YGxSrwN2oqM3gwtZZ+R/ygro3vn21Gy0gSmPAKnyj2QxO3wL7Yb2ivgaX4
-	 ZAOA9zgfTnB7i/vVqavckYEMftFQuodGT3APlPD1mac9bHyKwCFqjGaG2T0hGBLDapA==
+	t=1797424459;
+	b=RhLPhJYd9JzvXZiYjX7Ip5Uz5PoUzrAYw434Bt8ZJ/R5Zxcb/QRw+dwwS/Uavlp4dnpm
+	 Rq2uqav4myfJtfT4hJ8YVvHoGSfmszAlh513pqAuNjq5TxVu2SfAyiNxMKAWyfFAroVDX
+	 BOJfmeb0gEfg8FY9wvxWgP8mEv7cnofyRrHp+yXrsmJk+W5HRpJJo50nMiaNnX7P1mNp3
+	 MWJJsI/c1if4j/KvfEQJO4cjCEO6KU25VptP6y3SGrVzSzoGB25qkW6NmYWJpyziaTPc5
+	 zmPdUHwfpQLgPP0RNUCeqYRRAIrijS3pDzSwRr6q93nirO85utvMjw+kBLoXUAY63WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797424371;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=tW+fAa7bUAX+iwxOmm1FCUWtiyXmPXTwpBRDE9YEVtI=;
-	b=yi7etCcHFyuyWZMH1UnC9ZLaM9jeH8MsAZ7qZfCWTozgB395zS3MWvC0Kk5jUYlxyZj+
-	 DAjJVu9LbwTumo1DX2hbfXZLxKuoIueKBuXVd1c2THRXukvpNfUvRCo4BMYursMticFbq
-	 lrax3iFHexpCNlN0jGDSm8HaKxS/HF4XzuAUsFekoIbtJFnTtDYxeF8mVUeYcZ0Erpyum
-	 ph/Vr/eBErY8+OICNzitYLudwzhW/oDxsK1XcClDRC2gkH1fWZNKucr4LjXB61Vf2QjPJ
-	 RJ9/iQNGp/Z0z+v/2hq2+gT6P/n5ytQj7Fk+qu0aux03s/ZsNZn04CfHvrJ2EvGSLzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797424459;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=MYSTwtdfpPwSd6IZc4MU1fhgIssVM5fL4u9rGc6VRGU=;
+	b=VfnVsuhf5T9CHVRY7yWvhW8DxNkuP1AUWn7s9E83qqc/bFLoxoVdvQMpFUJEuSvPCM15
+	 22aHMxzIUq+AVwigf8uJgEmKjR0gvx3Rig+rXru36I2BS6O/mzbagRZe18USptoRRMBxH
+	 KSVp2APQPwwCaGcFUvRqbqbo0JljRfWf+nGkfRIPfmKTTueZ7qsUuaGTq9reVjohDXpJp
+	 Es+5o4WuUpjapSZh0O9ly/2iPzzX5+oYYjcZpJ3QYzlv9DFvdpwS1+qFxIAO/mXWTvGNX
+	 65LN/WtztIqORFGt9RIWIpZyPRE+Atmukbxzonao1mKnNbfZvdqwJhtYWYETtgHCT/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DENxD33o;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GuuUezIw;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=Q7eptWul;
+	arc=none smtp.remote-ip=34.2.88.88
+Received: from sonic.asd.mail.yahoo.com (sonic-euwe9-0089.asd.mail.yahoo.com [34.2.88.88])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED07C606A31D
-	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 12:32:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED07C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC2FD606A320
+	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 12:34:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC2FD606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DENxD33o;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GuuUezIw
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBbArq2935687
-	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 12:32:50 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=tW+fAa7bUAX+iwxOmm1FCUWt
-	iyXmPXTwpBRDE9YEVtI=; b=DENxD33oWTBF55zbWS8/ZacqRYtyIHsisgt4qWyn
-	RY+RO8zNKwgrM0xQjzO4fphp03ZBQn0PhWHE6qoBTSenkkGthPZXmOxWpkE5CevF
-	vXTlPgjCu1xE/Gt1QsJlGdtTk6L2i5AzgxVLBZ0J5B/ReeqT7QNhsc8ltDCSVDsn
-	ZnxhjOcDpa+LUKqpT6lzKWhE2bWFcIB5U3IzzIR2xjK78LZqND5CeAtOLeFBKba7
-	ROTv5AsZghzt7V7U5O4qQt3r5YCHWd2Zmk8WT84Yt1GJAAdt4O3n1RSo6QyPTXlO
-	3II276CTmpB14t1PCH2ytftsDoLgpYQxvgKI/ZZIE0M2Ag==
-Received: from mail-vs1-f69.google.com (mail-vs1-f69.google.com [209.85.217.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkr46gv6t-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 12:32:49 +0000 (GMT)
-Received: by mail-vs1-f69.google.com with SMTP id ada2fe7eead31-7db10ddf63fso317950137.1
-        for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 04:32:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797424369; x=1798029169; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tW+fAa7bUAX+iwxOmm1FCUWtiyXmPXTwpBRDE9YEVtI=;
-        b=GuuUezIwNI7X8j7rC4jp6DmbG4KmAuWkCCMTxNVX2ng1BY0k2kyBCVfX0vIWEKXUiu
-         AJbd+YLGowl/54Uem9nxqJli/5JJpmPsBSzkGNc+SI3U8JuZiV8cq0g1iRCgiLOgcKOq
-         xlcq7NrkDiQRB3BkeUhlD4XIYLXJnzHRK54aoXhxLTyKOw9XkqWXHDYhsSOsX2e3Wgl9
-         OEO7TwpeBYOTic18oR5S/2w0NqnWg6n0hoAa7G1M0GB13eGZZ+aaJW499FOvm8UJOg5l
-         vbUXBo/+7Ouyg6Vq6DcfQKiraZc6Pq4i2dNHnu8Dvk0uwlSVAZ/i77RmLJn01fYT/dt+
-         CRlg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797424369; x=1798029169;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tW+fAa7bUAX+iwxOmm1FCUWtiyXmPXTwpBRDE9YEVtI=;
-        b=TnDuXBF7A6a+IoZ56h9V2M8qllrU2DyPnj/vLM1xejBQvxdIc8KXvrEytm6h2GxT3q
-         +wBNvyXgyhjyhUAEVV9sqvSckwFFRF1ivwHgwso4RNH4Wrm9Z/V8RArTZCa9cMZVUXhD
-         RsfbGkJAFO2DgibWZ1Cx0EUoMcMK2ltjOK1MY3qeTeMA0u37a/KqWP9/XnNtsZh01ijX
-         T4coa85pizIhoPDiGcXBSR3Ya6Qub9mOLFTSqNfSslBUTPiVBxv4wLnWvsRCCCC9tw4U
-         KvOlyjaKgnadZGsEkk+rDeLp7FkIIXabd1f3rasVNQFRzPPpgx/aq8PWgR8Q8WlSvF0/
-         5+dw==
-X-Forwarded-Encrypted: i=1; AL+hErFedjmb26bEbLHxCsTp4Lz3O2obLJk78RpiI0dJ5vqA4Q0Qh0rVhUITv4VlDMhscolp33jXOGnRBkpYnm93@vger.kernel.org
-X-Gm-Message-State: AB4q+uHQqIh41z+qMhBa2DPMwVP93J/mk9a1ueQBxAZgiKe3LnWstRFC
-	5hu30uV4RpqI0S28ZPfEEHKgcv3PqGitNsmFyhGEd3JIeoZ8r06oB7rJCixHoP2hMKBaeMF4vLG
-	AbWI37dz86N9KsLBtLbzNrzqwjedRDNGKqAg++R0W5ktHElEDdloV7ZHKKX1dOXeOnLsL
-X-Gm-Gg: AZFdTZe9744oEwYfgPsJlnqxHf4blMwGFyek9aM541DO8MN2VZ0f0Gw66omP3dj+1we
-	knWAGyI0zEmr4LJFs3Pvw89LGJ2A0LzgRQfCv2WlcjCxkt9x0EkZOV0NKrl4TbvXIoTwCLEIhuM
-	p3+Rdbb9mzQ85M2yI4Fu1NLATHH348z/r1ICj3qOnuhoI18jbEKhZ4DuEqZqy5nOdYKK56jDd3J
-	4iA8H42hbmo2P+12B0PuliKYyWuLIhzl8sMLPm0EpimD+3mwfvfoS4FDvVNFZc1TIhSO3V4+E1Q
-	YzgwD58YGbDezNLey+uzZKJrUapIVPWcO/gTKHvEbLW6dxrGDNYxAO3GfwZPH1UKhUCUHO1/oSg
-	MrQSTJ49c2shAy+gRVzMAaNcKLau0XV1Ln1VGc0DlDewTQF79NJPTuM94GFNrM6iYAIczFaY3H6
-	wHOzTdLk4ruXObAsY1ldCDp2Bkf89/hQoMMIZrOzDZpWehTm7BSzWKQvGVy152Wv5zDRhtQcoE
-X-Received: by 2002:a05:6102:578d:b0:7da:da9f:f35 with SMTP id ada2fe7eead31-7dbd257feb8mr695123137.18.1797424369241;
-        Wed, 16 Dec 2026 04:32:49 -0800 (PST)
-X-Received: by 2002:a05:6102:578d:b0:7da:da9f:f35 with SMTP id ada2fe7eead31-7dbd257feb8mr695114137.18.1797424368759;
-        Wed, 16 Dec 2026 04:32:48 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54fdc92d2sm326081e87.66.2026.12.16.04.32.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 04:32:47 -0800 (PST)
-Date: Wed, 16 Dec 2026 14:32:45 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Rob Herring <robh@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Bharath Kumar <quic_bkumar@quicinc.com>, linux-arm-msm@vger.kernel.org,
-        Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>,
-        devicetree@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>,
-        Chenna Kesava <quic_chennak@quicinc.com>
-Subject: Re: [PATCH v2] arm64: dts: qcom: nord: add CDSP FastRPC extended
- context bank
-Message-ID: <zxuo2zfn2adq7tpjbbxl2okc2mtltpn7xdy5coz4cpj7sps33u@g6xb6y6nd7zp>
-References: <20261216-nord-extended-mapping-v2-1-68aac1cb194a@oss.qualcomm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=Q7eptWul
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797424457; bh=MYSTwtdfpPwSd6IZc4MU1fhgIssVM5fL4u9rGc6VRGU=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
+ b=Q7eptWulQ9H2oRUddn5lYfSIlxTg2mOBIijJSUZ7s4NkEt3FKIZ5hpsWyQQHQZyASFTBezotyeA
+ QjbipjFM9zL7pHtnHI59UGZX6TvMq3yOObFc3HGCPeKR7i0yfMwzks79OaHlBdZV+WFQt8mOQInIL
+ twuCOyaEnnh6T8X6ZFi47iSp/mrq6Bb0PL90ZJs09jmFO58ku/Ef1KZvO97gEmFqNtm1WlBGL/xk/
+ wXtIkWnm15poyIoX4kxRSY1uxSKR2id7O3P4cdd1YZXpBTj+90uF1O0jxnwYp/AyMZB+/1kpTu/sn
+ C5QXUfP3v5bwZOSjI3/5E3Y98yb3wCYd9zBw==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797424457; bh=k4QwuabTq/9x/YNHuvZBNYylRYVBG51CRxWSnRAgPM3=;
+ h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=jzLZSsT/UeSAepmP53dX+/3kjWV
+ meEbcz0qkPgDGVRpfvlJrT2dJdO2Y5B76UOZNdQ/zhX3YrJepiG6xhCGxyTFI1M6wT7r5SXOhDTmA
+ i+lfsNB+2qUzHSD/nOwpy2tMluNcPPBGDG+GLD6NCUrA7hBOmIXNXA4iD0qDBMS72ZuTX/VyaBdKf
+ 7t9hxAQYmBeMnvVZfs7ouaLpGAjawvx7LNZNrdsSQ73FMbW7RiCaT06ugV9rvToi5TeWpaBaDJUV0
+ sfso13V5w+em1L+a5lkcZwCSh2VMgxOc3iC0VdUhvxXN7SqjWmiDwrg9qbCVchA2BN9DYYXjuqzU3
+ VuD2/JA==
+X-YMail-OSG: Ys2yISQVM1noc9tABpFejgqXVlTa7TjgHDOdvncKipa8d76IPR5Ql_Cd.SkpoUg
+ WQ0j4SktGgeZAVEsbnu.n4sf7V1OOKq0g9uC2nWR0z4.n3cBCgdn80WpHFEzzWwZZ92x58APufjt
+ Ahqgco3SfAPTRbH440vjuqhcPWX3Ju1X0ou8AY6TwkfdkLl5IktTJZ8D.VDeGyjeb2nZPVkJFOi.
+ XuECFiPG646soHVX31AFBg0ZTzYMqv2THSwJUY21J5MvTPzna5dSh0YBrRfDBqUWXRNMOLqhuhNu
+ YvWJ84CdLwqXpkYEIHjnanVJZRWm6GdJrEV1813OEA5OWA4uXQydKeQjYFIVevPj8DqdVH2XHB38
+ YFpyEnRJKyl0soZQALZ2exAvZD0tGa6K_HoSStMU7lT697B0iZ._k1Ey6OkgKAN8ICJ6fKoNbRRL
+ _NoyZ4.cOzGohmLnLDu6SHBvpmwn7K4bejtqbO0YP9a.DDU6lV0ZhadTKyMQRXNVGlZ4EnIHpGX1
+ scGITgdsdc_T.NnS.8DxLCKoCKos1HrKF2PfR0GhSOjESzt9DHpM_7m8zzGgkS7t3_e2JKVnDv75
+ qa_.2wsZAh1yLFDTSMYHBdJ_CAtRdiTuT9z7h0MudzQ0Q0CwBHcvd3zAXggyXKJvLtiuDbF_rGjv
+ VoY5r5S0uPfSSkBeBGN7St_XSyD_tq6poRx9KDI7pvFopMgtICSiLHfuJ2SoUofRYhDV0KqNu19x
+ WcP38fpMV8gdOtii9zpiuWcLG0_V0.HQ3CI1SOzjU8x7OrX54yt7S9pf8LlG9.OO7Ry9X6VKgjM7
+ z7wPIi6kDWitRQ1_R1hMlhJl6A6x5PZ18eWUfSfswN2vgeEvTRLh5NUGOg799FRp4yp8zzqgef5U
+ 6pSxKFEHm4.rjRATCk5I6yaA_f.oHF8vr0Cpmu42doIfQNfuKDfyng1DF8Gr6PtZnwqYZiqxo1zl
+ DFdbukyhtBuFE5G8y3DAHa.TRSm.2hkZ2pleZuMUB.6sVnz97_43u1nlmee95pWuPPfRfRavEuAZ
+ FdXSgvadr4v7p1ec1jemxeo.kC86pRiOFnnsJW6ttunszMHRdfcGhy6QlAeDN0QZPIOHbY2TkHUC
+ x62xJttab91yYJ3LbX4L5oU48Vh3t9yh74vGARaur2C1hejq0RZJ0oD37LMIV_5RcocmRcdmJK81
+ I_ev7SjwtQd8x8bLDbylUND6y2UefxAnTzU.UJejJXBjJQEp10L2cmSKoPfYwKydoSfGWT_kJATH
+ lAYfNNBMGOnHgHf37HIT5LU4PKIInaDHS42PVtYFxjJsOeb8emcxMYTNus86lUjN.hckIWgyUYEH
+ RzJdLJwYQ_lo13IHnC5.x7OGCnPeb2lnBUWpbj4yO054APMDawvzwtJWOLi9Knj74hSvOP8AVaYx
+ aoijsC1mr2JrYOppZ9FXDaP5hqdPdUYTQRWnSb8UwpWO2XqFdSplfjiUsZSMHWtk4C8zdp8IWQT5
+ sXWwWYi_Hg7.YC90wCKcStp9Atgnj2C5sZiCiFwRjSihPELx4LqOpVdqeSi8glNqET90RVlnveWq
+ omsNh717bQSgGWcheuMZGJz6Fzyff8.gWi9ffT2EXaXnv06roCkmogomHm2XW1dAds5EPW0NN0E.
+ RcL2YujLTKSH_hGv9.Y4AVmx7wwOabHGMbLtpwwiryFm1tAPQsIfFz1WNSGft0De6Iu_GejdS4vx
+ im7luRPwNpyK2nJjneIj7nuPti_HMDB_zL1Og7MHROx.aZPqrRQczA0_.foMkLuygztWMbiCsnO3
+ CXyICM2Phms6efds3EgBgC97SzqAxuHuft4APjgFHwfYu9VZW5ZEiEQjH8leJgBFtFi_kNTYAZd1
+ SskJZaCNuKprUOIyU_qEahl2QfiJjzOHcM4AHIb9fxsRaI0Yg9ISovw5zZ8rbdPuTuBNx2wscmjk
+ rLM8_PMsVk6xA605CsNtxjUS7mtmY2jOleGpceu5mg9GjMPvnUbqXu_fzQ1MWYQ6.Cz92Aq1Lk9i
+ USki5CkFBEef8QFZPKpTyXg--
+X-Sonic-MF: <serdeliuk@yahoo.com>
+X-Sonic-ID: a2fac144-5a62-4413-8449-2c1de0c2ada4
+Received: from sonic.gate.mail.ne1.yahoo.com by mail-asdoutdeli-p-cin-euwe9-prod-sonicconsumer-svc-101 with HTTP; Wed, 16 Dec 2026 12:34:17 +0000
+Received: from dip104.lsn.ir2.yahoo.com ([87.248.99.113])
+          by hello (SMTP) with SMTP ID 29a77adcc9f21aececbfcf9e99c26ea7;
+          Wed, 16 Dec 2026 12:32:15 +0000 (UTC)
+Message-ID: <e6e83126-47cd-4884-ab88-e5ded4c72d1d@yahoo.com>
+Date: Wed, 16 Dec 2026 13:33:15 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -126,125 +95,50 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216-nord-extended-mapping-v2-1-68aac1cb194a@oss.qualcomm.com>
-X-Authority-Analysis: v=2.4 cv=V4roQuni c=1 sm=1 tr=0 ts=6b2284f1 cx=c_pps
- a=5HAIKLe1ejAbszaTRHs9Ug==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=Lld7LozobZg1X3eDhaEA:9 a=CjuIK1q_8ugA:10
- a=gYDTvv6II1OnSo0itH1n:22
-X-Proofpoint-GUID: 5O_m6rwCQkpASIIidnXnusOJU1w5HUDE
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0OSBTYWx0ZWRfX7f0NMliYAUWc
- yKsuxvnJser+eVt3JFaHgUsawxGf1ANKKobVkmM6KAZXMBZYXI6jpHbPRYyVz1Ax6y3mCN/fcsX
- YHoYHhugUg0x0u7fWOKlhIurvwOZ4wQ=
-X-Proofpoint-ORIG-GUID: 5O_m6rwCQkpASIIidnXnusOJU1w5HUDE
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0OSBTYWx0ZWRfX0eDARYdItJ3w
- 6BkRCwsA2q4PfR5HFkOxOFCxEV1/EFY6TfcwhpXSLB1gYhrZbaBAEikgEOaIdQkQon1tfjGVpYY
- 0Uw/Nj/H8CK3pRwSheBUl/v7DujGjLuMmOPbkKhov2pMZm1c2OMeVCl8B/sUjr7+27+3AlQuCkH
- Jbc+QRMx+xq5YhmsH6HkMhVib4H4IsotShvV/DRcP6tlw9c2FKsGKyejoEV6v8RTIreiDJeVCBg
- miAgoGucBbGLHBtxZtmRnyLs3FgEpNkavrWgZM80qCLP57Auy8bY5ovjOx3cBjfI9meQKTqrN4C
- ldUNdsJwBHeTiwCO0e6A5rAKbUSkRFSMgEIBCEjTmO/axbNSfJzmWPY9f/mMIQDcwAahJOpwyjU
- P5iFXmLsTs3+lIjqBKO4JousURNNasVTHM8TXIbcCyjBpKeEKtre03PTY2Na4+sHwa9wEm5Sax3
- FBUBRqUg6esF50SUhMQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 phishscore=0 lowpriorityscore=0
- priorityscore=1501 adultscore=0 clxscore=1015 malwarescore=0 bulkscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612160049
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/3] platform: arm64: Add a driver for the EC of the ASUS
+ Zenbook A14 UX3407QA
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: platform-driver-x86@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
+References: <20261216-b4-asus-hamoa-ec-v1-0-54a0ac6944de@yahoo.com>
+ <20261216-b4-asus-hamoa-ec-v1-2-54a0ac6944de@yahoo.com>
+ <f13ada18-ddbb-4135-8dab-b1653004a7ba@oss.qualcomm.com>
+Content-Language: en-US
+From: Alexandru Serdeliuc <serdeliuk@yahoo.com>
+In-Reply-To: <f13ada18-ddbb-4135-8dab-b1653004a7ba@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Mailer: WebService/1.1.27227 mail.core.serving.mcws.prd.acl:role.token.mcws.jsmtp.yahoo
 
-On Wed, Dec 16, 2026 at 05:38:26PM +0530, Anandu Krishnan E wrote:
-> Wire up the last compute-cb on each of nord's four CDSP instances
-> (compute-cb@d on cdsp0, cdsp1, cdsp2 and cdsp3) as a dedicated
-> extended IOVA context bank by adding iommu-ranges = <0x4 0x0 0xfc 0x0>,
-> restricting allocations on that bank to the extended 40-bit range
-> (16GiB base, ~1TiB size).
+Hi Konrad,
+
+Thanks, that part of the commit message is wrong, the temperature page
+is there with a different layout. This series only does the backlight
+as the temperature part is not ready for submission, so in v2 I will
+just say that 0x76 is missing.
+
+Marc
+On 12/16/26 12:50, Konrad Dybcio wrote:
+> On 12/16/26 12:37 PM, Alexandru Marc Serdeliuc via B4 Relay wrote:
+>> From: Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
+>>
+>> The Zenbook A14 with a Snapdragon X1 (UX3407QA) has an ITE embedded
+>> controller with ASUS firmware at 0x5b. It is the same custom ASUS
+>> interface that asus-glymur-ec uses on the Snapdragon X2 models, but the
+>> Qualcomm derived interface at 0x76 is missing. Its version, event, RAM
+>> and temperature reads return 0xff or wrong values on this machine, so
+>> asus-glymur-ec cannot be used.
 > 
-> Bump #address-cells/#size-cells to <2> on the remoteproc, glink-edge
-> and fastrpc nodes of each CDSP instance to accommodate 64-bit
-> iommu-ranges values, and update every compute-cb reg property
-> accordingly.
+> Did you throw a clanker at the DSDT? The Hamoa ECs generally need
+> a temperature *input* from the OS as they don't have a side channel
+> (unless the manufacturer only relies on an external thermistor..)
 > 
-> Signed-off-by: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
-> ---
-> Changes in v2:
-> - Removed Link: tags from the commit message
-> - Rebased onto Shengchao Guo's compute-cb hex-naming patch and
->   declared it as a prerequisite instead of folding it in silently
-> - Restored #address-cells/#size-cells on remoteproc and glink-edge
->   nodes per review
-> - Link to v1: https://lore.kernel.org/all/20261215-nord-extended-mapping-v1-1-48ce24037036@oss.qualcomm.com/
-> ---
-> 
-> ---
->  arch/arm64/boot/dts/qcom/nord.dtsi | 140 +++++++++++++++++++++----------------
->  1 file changed, 80 insertions(+), 60 deletions(-)
-> 
-> diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/qcom/nord.dtsi
-> index 3bae5438ba0c..79e676dc86c0 100644
-> --- a/arch/arm64/boot/dts/qcom/nord.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/nord.dtsi
-> @@ -3054,6 +3054,8 @@ remoteproc_cdsp0: remoteproc@1f300000 {
->  
->  			qcom,smem-states = <&smp2p_cdsp0_out 0>;
->  			qcom,smem-state-names = "stop";
-> +			#address-cells = <2>;
-> +			#size-cells = <2>;
->  
->  			status = "disabled";
->  
-> @@ -3065,18 +3067,20 @@ IPCC_MPROC_SIGNAL_GLINK_QMP
->  						 IPCC_MPROC_SIGNAL_GLINK_QMP>;
->  				qcom,remote-pid = <5>;
->  				label = "cdsp";
-> +				#address-cells = <2>;
-> +				#size-cells = <2>;
->  
->  				fastrpc {
->  					compatible = "qcom,nord-fastrpc",
->  						     "qcom,kaanapali-fastrpc";
->  					qcom,glink-channels = "fastrpcglink-apps-dsp";
->  					label = "cdsp";
-> -					#address-cells = <1>;
-> -					#size-cells = <0>;
-> +					#address-cells = <2>;
-> +					#size-cells = <2>;
->  
->  					compute-cb@1 {
->  						compatible = "qcom,fastrpc-compute-cb";
-> -						reg = <1>;
-> +						reg = <0x0 0x1 0x0 0x0>;
+> Konrad
 
-What is the meaning of the addres <0x0 0x1>? What does it mean if the
-size is <0x0 0x0>?
-
->  						iommus = <&apps_smmu_2 0x0301 0x0040>,
->  							 <&apps_smmu_2 0x0341 0x0040>,
->  							 <&apps_smmu_2 0x0361 0x0000>;
-> @@ -3184,10 +3188,11 @@ compute-cb@c {
->  
->  					compute-cb@d {
->  						compatible = "qcom,fastrpc-compute-cb";
-> -						reg = <0xd>;
-> +						reg = <0x0 0xd 0x0 0x0>;
->  						iommus = <&apps_smmu_2 0x030d 0x0000>,
->  							 <&apps_smmu_2 0x034d 0x0020>,
->  							 <&apps_smmu_2 0x036d 0x0020>;
-> +						iommu-ranges = <0x4 0x0 0xfc 0x0>;
-
-It would have made any sense if <0x4 0xd 0xdc 0x0> meant anything. It
-doesn't. The regs should be 1-cell. If that doesn't work with the IOVA
-ranges, fix the core instead of declaring dummy values.
-
->  						dma-coherent;
->  					};
->  				};
-
--- 
-With best wishes
-Dmitry
