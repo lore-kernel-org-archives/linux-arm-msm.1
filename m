@@ -1,78 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797437349;
-	b=hbrXFTzbj09R1jTA1A1WH8T6UiXbEq9H5Rrh1tek3sG860NVVxi0Vr2++2/gO13Grqqn
-	 bc+/fEoFXoRa8eY0eT5LhEuhU1Uy9i2aeWV38piS+zFxLI4aDftqX/fW/qCvkCLX8KWY8
-	 ApFyCjkSBS1Wg4rJMTyFOyrR5GSCVccbm4dm/XHi4fNQb1MTDkfypz/p8wxSc/adD7U2I
-	 Gz0sBC91w7oPLolczxGBAzVHGxeNYOMcNVE83YkcxQGLNlRSkmSLpl3O96J5NuRhuu+92
-	 OOAAcLcbKi3I+G5vwz1OioxVSamVY3T4BJCrzQOFoycGvXIwMXUSPLpD1bQuuiiNO7w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437349;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=W9KZ++Q+1F0KpgE/DsRTgApmDRf5PErdN8wRsMvXb1Q=;
-	b=hXsa+LfRrUXvr2daR6AD0p21HyTy7eN9WFdOfKRyn5rlIJHURIgFuOBFmnw3k/xVJmlj
-	 eNm17ws7uugu0pyO7jmlojaIhjEYSQ46msJQa071+LGEipBH+i2q4pMRAF3s6nyxf2fnu
-	 o1I7ERvTN/nm2pqx3SNZ5lN1ar0kZQVRlGQlLAYys4ET+2REYNpbBKhS9iKRgt2x71VNf
-	 mApI45mFWRY6kEzCkuBrXkqmmaeT86dgZ5JYsW5iXt1RSwbWLt71Tmu5jD//Me3jG1Spl
-	 /fpC3+yMS15IDxvjj+U336pyUWfAoyJ1c10EE2O31ezMzCSDTbhqHIoIGt3aAQ1Bh2Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JC4MUpFX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E03AC606A332;
-	Wed, 16 Dec 2026 16:09:08 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JC4MUpFX
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797437348;
-	b=hHXFWhiSNBT7yuYGm6ILD27A5D86EK7MRbM/oFgjmUxVbLze/xqd9ZDIeBtI422q9z5M
-	 qIG3u2P0WV6E/4J5n30xNGCunG5FerS1YgjLI3j8CQ79qQbDbcsHUXDLA07+TJ4GHWzu/
-	 DoHaLNvmY3BRhB5S5WmVaqmeiw0df3FSBuu15aY5P7reo45nd5/kwRjf0p7lEjGpzXZZ/
-	 5ck7MBKkUcoWuCCN9dVPV/RaCFc/pWRiHq0JV1AysmngSy4KKIEFe+1roGOoC7rC4Sqrs
-	 3Dh2kzspJjJEgbwLDgE3CDZW/ATw4O3NCN0ZGbymOX6XFUJrnvsFM4e3DafMwv1C8mw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797437348;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=W9KZ++Q+1F0KpgE/DsRTgApmDRf5PErdN8wRsMvXb1Q=;
-	b=bMcPIR4kIF/1XqlSLqrRKCE763Qa4mRG/4DjG5aC01rX1bLgG2yApX6A2EYZz9aDRn/X
-	 I1uzNpDQJ6ESA5ACh/vIt+fD2yefm3rN3Jf8dZuv5iXBHZ6ZN3w33efGyfQ9huy3ytaN3
-	 W4RhwIv1OGhQXcUD7/CnVq69N6YIBo1cZfM47JL/RvnHkmEHRbF5pRcE3+UjNz2kmXSYB
-	 ujAfVi5+q3xZhjpqthJXIep//U14yi4/4whkliiJKSh2uLFWWDHvDVDaOsYVmwFmupFc+
-	 gU7Z5nrrNGzO3GmWLK54Hx3yHaWAn6/UZwFowgQTt3A9gR8Oi6yPM6QDbAhGLcS+Hpw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.204.71.247
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797438077;
+	b=cFQ3go5LDEIDSFvOkuI58fe53xY3SgsCTNpWdF6iIZDEooHzqZg0eNOqHEgiQBjtLpBO
+	 a7Q5Ptgnb46WDUCW1rGY4QTGuA8t2ZUSJ/EYqD7dD43SHU60ke+R8j1xkQ49irut2zUWZ
+	 YKL+Zh1CxN57w1lh9nLW0zLL6FJS0FvwV9xQux4resePF32EKK7sTkuGta+VqUhIPJ4yJ
+	 YNKCExL0jXnh+VC7Sl0b+Tqxej37qDP4REG9MKNp6Cjp8my58d2OjzFMkNjDZa9PnqmQP
+	 XeXahE+f3GnCBQT7/bmOcFd24H/V7qfMMeCY/xkQV57NY18BSTDIi7KBWYMgl/QKYTA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438077;
+	h=DMARC-Filter:Received:X-SECURESERVER-ACCT:x-originating-ip:
+	 X-CMAE-Analysis:Received:DKIM-Signature:Received-SPF:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CMAE-Envelope;
+	bh=ZeYus9+IjjuwLJOqg2kg4fjsVkWafOisqjT0pezz+/k=;
+	b=gcABERPVvv2afj8bDQnbCyFLzXhJr+OWlTu0Luz0UEwEWp2O9TUGtNmDUuk87kqPLjCv
+	 hmUqPjq6U6iUpSatLxe1MCTvx9cUA9S2Ap/YpnEcep1tVE0yWKBE5zWccwtVse/F0vuGS
+	 ZxktbHA5A9H25EWK5TfFuT/Z35HCqo+9sIqxI9X5AovduwJa3oIP720g55/fGSQZ25TqG
+	 7w6HxT0rAG/ApGbPp0wzqie/nbJYIkLHMFuwSBOoJ6hhPStbQ5Yyt587bXJ2SeuCjmivA
+	 act067mrJXA7GB47Q36189p5o7G8rgwQb2IlSUKB7fJQ14jH05P6HwZEPfNUn4S0ACQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mowerk.net;
+	spf=none smtp.mailfrom=mowerk.net;
+	arc=none smtp.remote-ip=92.204.71.247
+Received: from sxb1nlsmtp02-04.prod.sxb1.secureserver.net (sxb1nlsmtp02-04.prod.sxb1.secureserver.net [92.204.71.247])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F284C1F01565;
-	Wed, 16 Dec 2026 16:09:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797437348;
-	bh=W9KZ++Q+1F0KpgE/DsRTgApmDRf5PErdN8wRsMvXb1Q=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=JC4MUpFXECvqcSqdw8d5QbWnw5EEZp24iktlZ9vzX6t/Pw/qIyAe1Maq+j0sE5AWv
-	 fAMpPgAXiJ7Z9xSbzvgkG5WFEQrgf3RRB7aqzBv5PGv1BfrCw4+xBpS9lWAhD8BSW+
-	 8qz7qLI1yzsbRcuX9bAiMRGTqsWRnGS/huhgYOQz8tpMO5Q/Ck1XKQsRMEWGB0vF88
-	 EkXVS961g0i8B+Y6x4P6l1FymUjcMUfcFBr94PrS0duhj6CWqEJBF/azSxOTx8LC+t
-	 tkjRcIJNKvbbdS49pjLrkegbW6/6VCBoYcj/y1mmW48p39xT7tGPjtPJs9GI27U4r9
-	 OXTDBBXOixaQg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 830FC547F4;
-	Wed, 16 Dec 2026 16:09:07 +0000 (UTC)
-From: Ishu Brar via B4 Relay <devnull+patches.brar.si@kernel.org>
-Date: Wed, 16 Dec 2026 21:38:43 +0530
-Subject: [PATCH v2 1/2] dt-bindings: clock: qcom,sm7150-dispcc: Add SM7250
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 708CB606A332
+	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 16:21:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 708CB606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mowerk.net
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mowerk.net
+Received: from 64.189.205.92.host.secureserver.net ([92.205.189.64])
+	by : HOSTING RELAY : with ESMTPS
+	id drjcxKYZT8Rljdrjcxxt66; Wed, 16 Dec 2026 16:20:08 +0000
+X-SECURESERVER-ACCT: 92.205.189.64
+X-CMAE-Analysis: v=2.4 cv=b7UncdGx c=1 sm=1 tr=0 ts=6b22ba38
+ a=CBZFPsu8XN3xZqRUUnmjPA==:117 a=CBZFPsu8XN3xZqRUUnmjPA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=hmkcLg2-ik4A:10
+ a=VwQbUJbxAAAA:8 a=-38Avk4fAAAA:8 a=KC6JrDkLZIO7BTRTntEA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=qEJGOrSQMkVTVZfT2C9t:22
+Received: from mo-e15-eos.fritz.box (p54b43e1f.dip0.t-ipconnect.de [84.180.62.31])
+	by 64.189.205.92.host.secureserver.net (Postfix) with ESMTPSA id F080FA25;
+	Wed, 16 Dec 2026 16:20:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mowerk.net;
+	s=default; t=1797438008;
+	bh=ZeYus9+IjjuwLJOqg2kg4fjsVkWafOisqjT0pezz+/k=; h=From:To:Subject;
+	b=NkONdRo1JQrya8zlpKpSjzFH040QBxUwbziW9LKfVSUDj6i7qJ6CcdlZMEEtQqkdf
+	 EyU7hlhPjXXg3NdUbNUD5NWpUGnfCG4jZe0m6cLixk+edNcUXN8WfPASHvoKS/voya
+	 PSf3oPs7QVhxKqwCgLpUa+sbqMYzs9kqc0n81nZUFRUR3pr6VTjBzddlKCGoIlDSfD
+	 hnB/c8TBFerfRTEaEePXVuG//A5KUJieY8cDBeu1AP4A+/MLVxOObeaCt+CQzAnR1G
+	 I0CGIUvDnrany2pgAyFUwAqWOg8DxRPdOjNZVOdzEDx3SC6GBLXo6gQNUHgSKVwBky
+	 Sh1GO4IfyB9vw==
+Authentication-Results: 64.189.205.92.host.secureserver.net;
+	spf=pass (sender IP is 84.180.62.31) smtp.mailfrom=mo@mowerk.net smtp.helo=mo-e15-eos.fritz.box
+Received-SPF: pass (64.189.205.92.host.secureserver.net: connection is authenticated)
+From: =?UTF-8?q?Timo=20K=C3=B6nnecke?= <mo@mowerk.net>
+To: Srinivas Kandagatla <srini@kernel.org>,
+	Mark Brown <broonie@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Joonhoe Kim <26rote@gmail.com>,
+	linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] ASoC: codecs: wcd937x: keep the SoundWire port switch state per channel
+Date: Wed, 16 Dec 2026 17:19:51 +0100
+Message-ID: <20261216161951.3631257-1-mo@mowerk.net>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -82,81 +78,160 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-dispcc-sm7250-v2-1-ce189b9695a8@brar.si>
-References: <20261216-dispcc-sm7250-v2-0-ce189b9695a8@brar.si>
-In-Reply-To: <20261216-dispcc-sm7250-v2-0-ce189b9695a8@brar.si>
-To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- David Wronek <david@mainlining.org>, Jens Reidel <adrian@travitia.xyz>, 
- Taniya Das <taniya.das@oss.qualcomm.com>, Ishu Brar <patches@brar.si>, 
- Danila Tikhonov <danila@mainlining.org>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797437344; l=1629;
- i=patches@brar.si; h=from:subject:message-id;
- bh=nXBL0YcVAGGsB+WAK3qGjFpL7OIfEDNA9dpkUUp6lQY=;
- b=XMX3uyoF1RNUH95dQdaJRoxVFQ9XkuX358UC3BV+NzZBqkvdUQoJ3Dui5GLTg/LEyFDsj9E64
- iyrp0rGEMJ9A9krarsfNHA+aIxV1Tp/31IXTRNSA10F4ktnwBVtLabK
-X-Developer-Key: i=patches@brar.si; a=ed25519;
- pk=Ds+E23E3ntzjPzuBDyVRkOouclcNI5k75R+N42yJtCk=
-X-Endpoint-Received: by B4 Relay for patches@brar.si/default with
- auth_id=1189
-X-Original-From: Ishu Brar <patches@brar.si>
-Reply-To: patches@brar.si
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CMAE-Envelope: MS4xfHQHHSDCoH0Wmv/C4MR+ozGYLVCAG5easLvt2NXYETLl6JPHN0NjncSFlf5ZveWqtvfQv/cYdRgEFx01Nk2DujXhWKMtiF89gmfHgDuZ5bGzoG3VDtii
+ 6nzeSqE2Yu+0bU+HdjLJWS2H4u2rAb88ByzBga470QZB37ZdYOa504YALo+AIQm0wcYTujQ/eY+S+K9WF5hD69l99GH9dJcnjtWp4EMwuMRF/BqeCuo2KKqQ
+ huPwaN56dpoI4cG3MdTouaqvcw/BvhRMRtd+j1oAiK35aiqUGTE4c9jAf/TPKYwqjI9IVAsNFd2WC0uzfuzRTY1CGusD0+z02nVirwk7DBJBpgI/mfdLftmt
+ J+moSvc1/FTFESHNkJXaPI//tb+In/8VLw/3smEYDVnCQonENosV/dY7eesR1TJQZqF0E9nmDoTsTXr8HowH28mOcnuDxcnE3kKxerAkEYoX47+AsY4=
 
-From: Ishu Brar <patches@brar.si>
+The "HPHL/HPHR", "ADCn" and "DMICn" switches are channels of shared
+SoundWire ports, but wcd937x_get_swr_port() reports a per-port flag.
+Once one channel of a port is switched on, its sibling reads back as on
+too:
 
-Add the display clock controller (DISPCC) of the Qualcomm SM7250 SoC
-(Snapdragon 765/765G/768G) to the SM7150 schema. It has the same register
-layout, input clocks, power domain and clock, reset and GDSC indices as
-SM7150, so the existing header is reused.
+  amixer cset name='DMIC0 Switch' on   -> DMIC0 and DMIC1 Switch read "on"
 
-Signed-off-by: Ishu Brar <patches@brar.si>
+Setting the other one then looks like a no-op to userspace, and
+"alsactl store" saves both as on.
+
+Keep the switch state per channel instead and return 0 from the put
+handler when the switch does not change.
+
+Some channels share a bit: ADC2 and ADC3 use the same slave channel,
+and so do MBHC and DMIC2, while the board's channel mapping can put
+them on different master channels (or two channels of different slave
+ports on one master channel). When a channel is switched off, only
+clear the slave and master channel bits that no other enabled channel
+still uses.
+
+Fixes: 82be8c62a38c ("ASoC: codecs: wcd937x: add basic controls")
+Signed-off-by: Timo Könnecke <mo@mowerk.net>
 ---
- Documentation/devicetree/bindings/clock/qcom,sm7150-dispcc.yaml | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/clock/qcom,sm7150-dispcc.yaml b/Documentation/devicetree/bindings/clock/qcom,sm7150-dispcc.yaml
-index 13ab3359b592..d9dff857cb79 100644
---- a/Documentation/devicetree/bindings/clock/qcom,sm7150-dispcc.yaml
-+++ b/Documentation/devicetree/bindings/clock/qcom,sm7150-dispcc.yaml
-@@ -4,22 +4,25 @@
- $id: http://devicetree.org/schemas/clock/qcom,sm7150-dispcc.yaml#
- $schema: http://devicetree.org/meta-schemas/core.yaml#
- 
--title: Qualcomm Display Clock & Reset Controller for SM7150
-+title: Qualcomm Display Clock & Reset Controller for SM7150 and SM7250
- 
- maintainers:
-   - Danila Tikhonov <danila@jiaxyga.com>
-   - David Wronek <david@mainlining.org>
-   - Jens Reidel <adrian@travitia.xyz>
-+  - Ishu Brar <patches@brar.si>
- 
- description: |
-   Qualcomm display clock control module provides the clocks, resets and power
--  domains on SM7150.
-+  domains on SM7150 and SM7250.
- 
-   See also: include/dt-bindings/clock/qcom,sm7150-dispcc.h
- 
- properties:
-   compatible:
--    const: qcom,sm7150-dispcc
-+    enum:
-+      - qcom,sm7150-dispcc
-+      - qcom,sm7250-dispcc
- 
-   clocks:
-     items:
+Notes:
+    Changes in v2:
+    - Keep the switch state per channel instead of reading the slave
+      channel mask: ADC2/ADC3 and MBHC/DMIC2 share a slave channel, so v1
+      skipped wcd937x_connect_port() for the second of them and lost or
+      leaked its master channel bit (Sashiko review).
+    - On switch off, keep the slave and master channel bits another enabled
+      channel still uses.
+    - New subject, as the patch no longer reads the channel mask.
+    - Link to v1: https://lore.kernel.org/all/20261216153011.3599287-1-mo@mowerk.net/
+    
+    The problem was found and the fix written with an AI coding assistant
+    (Claude).
+    
+    Tested on a F(x)tec Pro1-X (SM6115, WCD9370), 7.4-rc5 based, with
+    qcom,tx-port-mapping = <1 1 2 3> and the tx channel mapping of
+    qcm6490-idp:
+    
+    - For each pair of switches on one port (HPHL/HPHR, ADC1/ADC2,
+      ADC2/ADC3, DMIC0/DMIC1, MBHC/DMIC2, DMIC2/DMIC3, DMIC4/DMIC5): both
+      off, A on, B on, A off. Each switch reads back its own state.
+    - With a test-only print of the masks: ADC2 on, ADC3 on gives master
+      channel map 0x3 (v1: 0x2). Switching either of ADC2/ADC3, ADC1/ADC3
+      or MBHC/DMIC2 off, in both orders, keeps the shared slave and master
+      bits until the last of the pair is off.
 
+ sound/soc/codecs/wcd937x.c | 38 +++++++++++++++++++++++++++-----------
+ sound/soc/codecs/wcd937x.h |  2 +-
+ 2 files changed, 28 insertions(+), 12 deletions(-)
+
+diff --git a/sound/soc/codecs/wcd937x.c b/sound/soc/codecs/wcd937x.c
+index 2ae226fbc5d4..9a36d5d6aa46 100644
+--- a/sound/soc/codecs/wcd937x.c
++++ b/sound/soc/codecs/wcd937x.c
+@@ -1217,20 +1217,41 @@ static int wcd937x_connect_port(struct wcd937x_sdw_priv *wcd, u8 port_idx, u8 ch
+ 	u8 ch_mask = ch_info->ch_mask;
+ 	u8 mstr_port_num, mstr_ch_mask;
+ 	struct sdw_slave *sdev = wcd->sdev;
++	int i;
+ 
+ 	port_config->num = port_num;
+ 
+ 	mstr_port_num = sdev->m_port_map[port_num];
+ 	mstr_ch_mask = ch_info->master_ch_mask;
+ 
++	wcd->ch_enable[ch_id] = enable;
++
+ 	if (enable) {
+ 		port_config->ch_mask |= ch_mask;
+ 		wcd->master_channel_map[mstr_port_num] |= mstr_ch_mask;
+-	} else {
+-		port_config->ch_mask &= ~ch_mask;
+-		wcd->master_channel_map[mstr_port_num] &= ~mstr_ch_mask;
++		return 0;
++	}
++
++	/*
++	 * Some channels share a slave channel (ADC2/ADC3, MBHC/DMIC2) or a
++	 * master channel; keep the bits that another enabled channel uses.
++	 */
++	for (i = 0; i < WCD937X_MAX_SWR_CH_IDS; i++) {
++		const struct wcd_sdw_ch_info *other;
++
++		if (!wcd->ch_enable[i])
++			continue;
++
++		other = &wcd->ch_info[i];
++		if (other->port_num == port_num)
++			ch_mask &= ~other->ch_mask;
++		if (sdev->m_port_map[other->port_num] == mstr_port_num)
++			mstr_ch_mask &= ~other->master_ch_mask;
+ 	}
+ 
++	port_config->ch_mask &= ~ch_mask;
++	wcd->master_channel_map[mstr_port_num] &= ~mstr_ch_mask;
++
+ 	return 0;
+ }
+ 
+@@ -1337,12 +1358,10 @@ static int wcd937x_get_swr_port(struct snd_kcontrol *kcontrol,
+ 	struct wcd937x_sdw_priv *wcd;
+ 	int dai_id = mixer->shift;
+ 	int ch_idx = mixer->reg;
+-	int portidx;
+ 
+ 	wcd = wcd937x->sdw_priv[dai_id];
+-	portidx = wcd->ch_info[ch_idx].port_num;
+ 
+-	ucontrol->value.integer.value[0] = wcd->port_enable[portidx];
++	ucontrol->value.integer.value[0] = wcd->ch_enable[ch_idx];
+ 
+ 	return 0;
+ }
+@@ -1363,14 +1382,11 @@ static int wcd937x_set_swr_port(struct snd_kcontrol *kcontrol,
+ 
+ 	portidx = wcd->ch_info[ch_idx].port_num;
+ 
+-	enable = ucontrol->value.integer.value[0];
++	enable = !!ucontrol->value.integer.value[0];
+ 
+-	if (enable == wcd->port_enable[portidx]) {
+-		wcd937x_connect_port(wcd, portidx, ch_idx, enable);
++	if (enable == wcd->ch_enable[ch_idx])
+ 		return 0;
+-	}
+ 
+-	wcd->port_enable[portidx] = enable;
+ 	wcd937x_connect_port(wcd, portidx, ch_idx, enable);
+ 
+ 	return 1;
+diff --git a/sound/soc/codecs/wcd937x.h b/sound/soc/codecs/wcd937x.h
+index af217eae493e..ba1080eea81d 100644
+--- a/sound/soc/codecs/wcd937x.h
++++ b/sound/soc/codecs/wcd937x.h
+@@ -515,7 +515,7 @@ struct wcd937x_sdw_priv {
+ 	struct sdw_stream_runtime *sruntime;
+ 	struct sdw_port_config port_config[WCD937X_MAX_SWR_PORTS];
+ 	struct wcd_sdw_ch_info *ch_info;
+-	bool port_enable[WCD937X_MAX_SWR_CH_IDS];
++	bool ch_enable[WCD937X_MAX_SWR_CH_IDS];
+ 	unsigned int master_channel_map[SDW_MAX_PORTS];
+ 	int active_ports;
+ 	int num_ports;
 -- 
 2.56.1
-
 
