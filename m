@@ -1,77 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.210
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435943;
-	b=GRqTwkjj+q08mVX8t/jLqNG5SkfbXpaKLKmuVfTO79ybBLogaeuIDZmd7s4yKfstvELa
-	 tGqnzc31uRDXoFbUCv25bkDwLQRFR2U2mwmgFZuEIzoYIA+vNuBTX+IY1ZAhb6zH7RJgE
-	 QQjkYz7LolFz4hKVZoWRMVHxba9ol0CHmPvpVLHS5JJeWyj+orOKKKO/ClfvMoG1MW2zz
-	 X0BrJ+8GvHTeIkPYRdmpL3FElwFDQJxMkjHrAV9Oh5jxyo1VeLX7edp21TVaaRWnfQNdj
-	 3D2A3c1/Oke3tSwusaToQR+jQv0DNmGLRtNicE7OhjuASqPrkcdQHGn2/89hW+Wa+QQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435943;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Date:X-OQ-MSGID;
-	bh=1fxz+PW7WSGVZHxF9RFGWw4H2QnKhW2PQSWtodmnsPM=;
-	b=GA3Y5TPZ0R1lA/XJ3zwbZKj/DApWu8sdvzIcFQq3SLnseJ8TS7cmqdHT1j+dAaLwiTRD
-	 32TqrRKs5SdxknWGz+sgQozHCkEYjCwbuQLQj6CyYNE0Lihz0cPDBjO0v/AE+5X/OxroD
-	 IDCUGQHbpyQsas68l443Lote8CXe4EK/XsazOlRPu59hwBA5s3jRzfBESgeY6M4xA2wLv
-	 f/z/3Ee2u0iYZZmexnsFmNAkoz5M7uM3lB7DKXQmYgvJC9QO4BSlc1vKapsjq17xvGV24
-	 Lrtv7UmZlkP+wQ/T2JzmuJy4YcmoOYvoKpIr/IzMBZ2O2mA1vbkmQJ+v10s7TOzmEXA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=fHs0RNuN;
-	arc=none smtp.remote-ip=203.205.221.210
-Received: from out203-205-221-210.mail.qq.com (out203-205-221-210.mail.qq.com [203.205.221.210])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797436125;
+	b=KUivJUqWgxoH/aczfr06mjDap5QWHfuiBDsuz/tVIaqUN5q8XMEzGl8Yes3/xeI4xXq4
+	 SpV/tLSgWCN4cS8+MbNnDGK1SnaUCeQ50sXwqDHhBO4Nw1ybgSmx305saoKggkF8h2+ji
+	 zOOSVF0xdmtAhbxbD39QGOnYRcy7zhZh8O3P92kyfElRQyMpUFuwqNx4WCh7+EKhpiem9
+	 5agQiv11/MCE4G1XxbrX2ZiTTfsY5b9Gw1qSwaulmKMzkqNPbtykQMOTNK5xmGtov21Zi
+	 HICHzp7u+L78tcVfnhNGO94Ifzc6twaJHK7l2wF3gVOJmiFAj6/V5qBChnqnpnVot/w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436125;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=LqQVrlS8ZTCGg3kSfkEqo7qj+syO2ejGjBw8DZDtKT4=;
+	b=MaoV6pDfDMeKMsdFiMHnY83xnFgRqo4SKQ7q4JrYNG9p0l23O2vQfYiu/PCV7XXqX/H+
+	 wcesSPp0Z3l5vPcRfP2MoStdlkcA2j9kMwBx4zF8ijWCIgX4nNm+eycmjci9mPkjHAtDF
+	 ZI3E19NuAhe6nFQaVHBgcceQ7yfkffi5bM6yqx7NZ/h55Joeu/9lNfomqf/xBC8fi9YS/
+	 9bx1VtDMFWqBXCjeRTYvz1sHmr7uG67DwsBdX48k0aCHhwpDbRs1WomHBO/mBDBIZ07a6
+	 kukAWcdsL8vat+8s6la/hPAlJV6tytc/Lx7SFZfFKaI/WAp+gronpO4jl279XY2f2Lg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=etrhdhlr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA4A1606A324;
-	Wed, 16 Dec 2026 15:45:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA4A1606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63599606A320;
+	Wed, 16 Dec 2026 15:48:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=fHs0RNuN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797435939; bh=1fxz+PW7WSGVZHxF9RFGWw4H2QnKhW2PQSWtodmnsPM=;
-	h=From:To:Cc:Subject:Date;
-	b=fHs0RNuNgIwNK7K21RkZge7eDTh8eZceJsXOPL1LnpmRZ5qjIWYhDvGZJc1knuGmQ
-	 giI+oSkljNpNrtRlhdrnl3e/oZlU806ldXDfae1k28ZdHbxSWjAN1hf8tqjg9k2l4y
-	 aAbdvYU7LeUMukDWk3THdoQArEkv3e9PiX+2nf7I=
-Received: from [127.0.0.2] ([58.247.23.192])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id B640B444; Wed, 16 Dec 2026 23:45:36 +0800
-X-QQ-mid: xmsmtpt1797435936tslycpx02
-Message-ID: <tencent_F4F49B820672885341ED9AAE8A72FFF57009@qq.com>
-X-QQ-XMAILINFO: M1rD3f8svNznUYzJAzdxZL5YxhnZ2Rztx/A9xkfkC54HQgDRMVQ8lxvymlkje0
-	 Jogj8+/YuMk77Dnq1xQNvt/BguEDT+DN0iV9DxtUwHa/hsaXsdhw3oiG1CjyWcz+eAjmSSbfr6ND
-	 qlm+DaegugfnJm/pZtxlAo7usQN38PwgZV/kdMyLquUkUplZbahJ5OIw+qbyM0ezMOi1R7B3cuDU
-	 fOJdI/idklETernV/klZbNehj34JCiDogoJxWwPeL8VFNTDNao/51arTHF1wREGTxHF9dQxzNlZg
-	 C6+MCJzelLGJiY2xwadE6juwpyf8XB9FjiaEzhjeazjNU/jm4X0/NACw7cb/PTlctDraqF6kVRuu
-	 ovyuwTuQD4CObBvUduXoEZvRw8RJDO2oZfQ9VtE4p/smqZW5yHPL8hX/pLSkEKz4nGq3sFbKRURz
-	 epdD0eJzK8GbHQ47ln7u/Fsohn2GvjTbkliUP1TjfJgj1I9MRWpP7jRsj2yQXfz6GMjre3W7ts62
-	 YHCYBnYWYdBUJjZuR5Ww3kzkzeMNqf56aZEunqB+tCcMLrUx8eoxJh2h8iL8cX+lPqxVZhIwXSRi
-	 MqltNE1twKaIULEFcAmYlniF2qHgLHdfmL7Yga8r6ZzOzJM/AdwqVV+DZRe1vCWxZSaPKvMOQQ/4
-	 hetnGcmlDClhMxyGtw6Mv/EniTkV22zsnp5mBTEtFc215y1bzjOJFkwnzdFKx9qlIl/ZnsosKRQK
-	 NMDz1OOOC1OHnePTOBm1tNLdxO/Ogw/Yjx+hwf6ZkYtuZ4lZguUpW4NaHkbv3NrON65rdxa9YLAY
-	 4Umeh13jaFS7OdlOtosRXGcK6yin80qiDLDKt48SUFV5yaWuTAiCqUVwPLIc8GKG3uTZqY9axsPO
-	 3wHyyrwAnevV7U5kbGISxb2qkW+532EOVBX+Ctg7bm+nx9nx8i7yn+YKcOEhEV2DloTYlrMegkvQ
-	 XukO12q8FHms83xzfove6HN1EjAp0J6Sw6Xs3HAswiITABcNA5whhyuMh3rPthRAdVKh+9fEO9zW
-	 xxQOdUnuCaoDSTb0lhQA2VzX5Fwn8YbO9kQP7IYF6rJumw6tqUms3293jjRQaJc9tVA1lNRZ1+Rc
-	 2def0cD+im8bvBna0KT5BzbdBlhw==
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-From: Mingxuan Guo <gmx472@qq.com>
-To: Rafael J. Wysocki <rafael@kernel.org>,
-    Len Brown <lenb@kernel.org>,
-    Pavel Machek <pavel@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-    Danilo Krummrich <dakr@kernel.org>,
-    Johan Hovold <johan@kernel.org>,
-    linux-pm@vger.kernel.org,
-    driver-core@lists.linux.dev,
-    linux-pci@vger.kernel.org,
-    linux-arm-msm@vger.kernel.org
-Subject: [RFC PATCH] PM: wakeirq: Let genirq restore disabled level wake IRQs
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=etrhdhlr
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797436125;
+	b=NDX1WggrWTiGxv43/TL+KYZ5CwvNF7IRjJbj0s0wiYURl+657gbz6jfblEW+Hs8Bxmk2
+	 WL/4CHVsvaGsswjMLz+YOUIvYHXuUiNJlqW23kbqPNhAbaOSS9xug/hBmqEvH7HKGBZxz
+	 xh7hhAgx8xn6Ze0ZHkbZdHTfwNUpCkFnyubfnBQQuXVnBS0vbxEIEwlVLKcY5ME6uSfiw
+	 d6HM6WhIluqz07uT5f2QJBYP4AkNjrhycPwYI9espuqbJquTyvuYbmh7+waBs+dgEz2Yy
+	 zx87uPq0VYd8+tXP4+Pap0ToEBag/IQMrNDvgIzDQbOoHIOL/R/awTUtKfgcIbhutqQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797436125;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=LqQVrlS8ZTCGg3kSfkEqo7qj+syO2ejGjBw8DZDtKT4=;
+	b=Zj0nx9+KHz8fy+X9Hb8HqbmDcuY9g08RPKoiZrTWqsvp3iWlc0loJUvmc28w2cKiKJhX
+	 0PjuKCyv48lihg/4e5vx1uHbUkgvaiCAaw0hwl6OHiiiNpQ6u7w4CrjkldAp4sbQXTX3+
+	 aohCh8Vem5veUZwjndQvmShf/1OvWMAV+tErkxJSsfslqcsADtMfH1rDg8hYoYdyD/4RP
+	 Kaf4kuvKStRSqAUhCSN3B9qDDfkOmYf+9MTloJgFEo7eqie/XoYinf1zmD3oSuaGYVI0+
+	 zER1CYIqPf9CNbVos12t/wuc546rULLx9GhvFXKSqs9UvWikrvPp+Ef9fcPv+0s3iAQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 734421F00936;
+	Wed, 16 Dec 2026 15:48:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797436125;
+	bh=LqQVrlS8ZTCGg3kSfkEqo7qj+syO2ejGjBw8DZDtKT4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=etrhdhlr0Xf2GYx+MdnUaujhWQ1LdWxMuPWVRMSJbh59pi40z1uWJa2r+XZWIAHt4
+	 kPEYm5BuSpL9oZ1Q4W9SJftsXLk0J1H2peL4saYvZ4o3xzsE9mAq1nr3+9zDT2Q5hS
+	 m4ssp4bkjulub4ycJxG5QzHrETz03RcQ4UDt6MsAPSSpG5kkx8vCWjMP3p2bJr8g1J
+	 0LbTvwJuHDQEgmJddY2ejCLa24rWYuUG7RZ69Lin8pPpT9W7GpyYtvnoitdWIHnwX7
+	 Vq+lfuIQAJxFQOLYBhrd/gifvGE/rRt4ZY6sSG0ppRHAru9pdc+x2SCzQUl9giYa2t
+	 f5ksgESEaYsLg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DFE84547A3;
+	Wed, 16 Dec 2026 15:48:43 +0000 (UTC)
+From: Ishu Brar via B4 Relay <devnull+patches.brar.si@kernel.org>
+Subject: [PATCH v5 0/5] drm/msm/adreno: Add Adreno 620
+Date: Wed, 16 Dec 2026 21:18:40 +0530
+Message-Id: <20261216-adreno-a620-v5-0-7c05c2aee974@brar.si>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -81,123 +83,186 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Date: Wed, 16 Dec 2026 23:45:35 +0800
-X-OQ-MSGID: <179743593589.3428578.1374325074875844039@qq.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33NQQ6CMBCF4auYrq1pp3QAV97DuCjMIHUBplWiM
+ dzdVhdKYly+ZL5/HiJy8BzFdvUQgScf/TikYdcr0fZuOLL0lLYABaiVRuko8DBKh6Bk55ixrht
+ TQSeSOAfu/O1V2x/eO16bE7eXnMgXvY+XMdxf7yad736XJy2VLFzJhKAVlbRrggub6EXuTvAlw
+ SwlJKkJbdGazgLZpTR/pEkSSJNFZMvaLGXxLculLJJslKotK6jaEj9ynucnKrzahGQBAAA=
+X-Change-ID: 20261016-adreno-a620-faee699b382f
+To: Rob Clark <robin.clark@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+ Akhil P Oommen <akhilpo@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ freedreno@lists.freedesktop.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Ishu Brar <patches@brar.si>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797436122; l=7459;
+ i=patches@brar.si; h=from:subject:message-id;
+ bh=yj9H6DuWH6yWctSQgJFbzjRY4UUTVXwWbfVOj92mYZs=;
+ b=ST7lih5goj9QOIxPn1zdzu2YX1IfeZgYxevcLJn1x3LjDjotUx89GZJUzUC1rkpQFj5sRpK9p
+ en3ugQ3HHX3Ckm1py/XVM3RPHHwAgvTyegv37L+wUj+VLxi/W5p2jap
+X-Developer-Key: i=patches@brar.si; a=ed25519;
+ pk=Ds+E23E3ntzjPzuBDyVRkOouclcNI5k75R+N42yJtCk=
+X-Endpoint-Received: by B4 Relay for patches@brar.si/default with
+ auth_id=1189
+X-Original-From: Ishu Brar <patches@brar.si>
+Reply-To: patches@brar.si
 
-On the Xiaomi Pad 6 Pro (SM8475), the PCIe WAKE# handler ran over
-20,000 times during a single resume. The root port uses a dedicated
-level IRQ. If WAKE# is still asserted when resume_device_irqs()
-re-enables the IRQ, it keeps firing until the PM core disarms it.
+This adds the Adreno 620 GPU found in the Qualcomm SM7250 (Snapdragon
+765/765G/768G) to the msm driver. It is an A650 derivative using the a650
+SQE/GMU firmware and a620_zap.mbn. On top of the catalog entry it needs
+one A620 specific GMU change: the A620 has no PDC setup from AOP, so the
+PDC sequencer is programmed from the driver (xo/mx/cx addresses from
+cmd-db). Without it the RSC never acks the second power-up and the device
+hangs.
 
-dev_pm_arm_wake_irq() enables the normally disabled IRQ before
-suspend_device_irqs() runs. This prevents genirq from recording
-that it needs to disable the IRQ again on resume.
+The SM7250 SMMU, interconnect, GPU clock controller and UBWC support
+this series needs is merged now, so there are no open dependencies.
+The SoC devicetree nodes are not part of this series; they will be sent
+separately once the SoC dtsi is accepted.
 
-For a dedicated level IRQ that is disabled at suspend, let genirq
-handle the enable and restore the original state if the irqchip
-supports IRQCHIP_ENABLE_WAKEUP_ON_SUSPEND. Record when the PM core
-enables an IRQ so that disarm only undoes that enable. Keep the
-early enable for edge-triggered IRQs.
+Tested on a OnePlus Nord with next-20261215: the GPU, GMU and Vulkan
+work (vkcube, 8000 frames).
 
-Signed-off-by: Mingxuan Guo <gmx472@qq.com>
+Patch 2 is new: it reads the PDC resource addresses from cmd-db for
+every GPU that programs its own PDC (A618, A619, A630, A640 family)
+instead of the hardcoded values. I could only test it on A620; a
+Tested-by on one of those would be welcome.
+
+With 0989920b0904 ("drm/msm/a6xx: Fix stale boot up BW vote") the A620
+is slower when its clock is pinned; that is not caused by this series.
+
 ---
-I compared two RTC wakeups on a 7.4-rc7-based kernel. In both
-traces the resume task entered resume_device_irqs() on CPU0 and
-the PCIe wake IRQ (GPIO96) was routed to CPU0.
+Changes in v5:
+- Patch 1: also document qcom,adreno-620.1 (v2 silicon).
+- New patch 2, split out of the A620 PDC patch (Sreeshankar): read
+  the xo, mx and cx resource addresses from cmd-db for all GPUs instead
+  of hardcoding them per platform (Konrad Dybcio). The PDC is not
+  programmed (an error is printed) if cmd-db lacks any of the three, as
+  it cannot be set up without them. Defer the GMU bind until cmd-db is
+  ready.
+- Patch 3: only the A620 part is left: program the PDC on A620 and the
+  VRM command when cmd-db has vrm.soc, as downstream only writes that
+  command there.
+- Patch 4: fix the commit message, the shared BCM list came from the
+  A623 entry, not the A690 one (Konrad Dybcio).
+- Patch 5: add Konrad Dybcio's Reviewed-by. Add chip id 0x06020001
+  (A620 v2).
+- Drop the GMU protect range patch, it is applied (48fd2742c93b).
+- Rebase on msm-next, the dependencies are merged.
+- Link to v4: https://patch.msgid.link/20261027-adreno-a620-v4-0-b0095e028c76@brar.si
 
-                                      Before       After
-    GPIO96 IRQ handler entries        20,621           0
-    Resume interval (ms)             421.621       1.595
+Changes in v4:
+- Patch 1: add Krzysztof Kozlowski's Reviewed-by from v1, which was
+  missing in v3 (noticed by Rob Herring). The patch itself is unchanged.
+- Patch 2: no code change. I compared the PDC commands with the downstream
+  kgsl driver of the platform: for A620 it writes the same mx, cx and xo
+  commands and, when cmd-db has the vrm.soc resource, the VRM command at
+  vrm.soc + 4, in both TCS1 and TCS3, all with msgid 0x10108 (Konrad
+  Dybcio). The VRM commands are only written when cmd-db has vrm.soc, as
+  downstream does. The entry is there on the OnePlus Nord (vrm.soc at
+  0x43400), so they are written on that phone.
+- New patch 5: protect the GMU registers in 0x1c800-0x1e7ff (Konrad
+  Dybcio). The downstream kgsl protect table of the OnePlus Nord has no
+  entry for this range, so the patch relies on the register list in its
+  message.
+- Testing: patch 5 was tested on the OnePlus Nord (a 7.3 based tree with
+  the line added, not msm-next): vkcube ran 900 frames in a Wayland
+  session across GPU frequency changes, with no protect, fault or GMU
+  errors in the kernel log. I did not test a write into the range being
+  rejected, and A650 and the other users of the table (A621, A623, A702,
+  A704) are not tested.
+- Updated the interconnect link [2] to v3 and added the graphics clock
+  controller series [3] and the UBWC configuration [4] as dependencies.
+- Link to v3: https://patch.msgid.link/20261023-adreno-a620-v3-0-2d1d566e5e13@brar.si
 
-The interval covers only the gap between dpm_resume_noirq ending
-and dpm_resume_early starting.
+Changes in v3:
+- Dropped the bandwidth table patch: the GMU table is generated from the
+  BCM list in the catalog entry, which needs bandwidth levels in the OPP
+  table, provided by the interconnect series [2] (Konrad Dybcio).
+- Moved adreno_is_a620() to the PDC patch, its only user.
+- New patch: factor the common BCM list out of the A690 entry into a
+  shared array; the A620 entry refers to it (Konrad Dybcio).
+- Reworded the catalog patch message accordingly.
+- Testing: the generated-table path is the one tested for v2 on the
+  OnePlus Nord, unchanged here; the shared BCM list refactor was build
+  tested.
+- Link to v2: https://patch.msgid.link/20261023-adreno-a620-v2-0-1d654c3f52d5@brar.si
 
-In two other runs without the patch, the resume task ran on a
-different CPU from the wake IRQ. The handler ran 16 and 15 times,
-respectively, and the interval was about 1.1 ms in both cases.
-With the patch, none of the three runs showed any handler entries.
+Changes in v2:
+- Patch 3: also program the VRM command (vrm.soc + 4) in TCS1 and TCS3
+  when cmd-db has it, as the downstream driver does (Konrad Dybcio).
+- Patch 4: GMU clock gating mode is 0x00020202 as downstream (was
+  0x00020200); add the SH0/MC0/ACV BCM list for the generic bandwidth
+  table. The bus widths are the ones the other A6xx/A7xx parts use.
+- Patch 2 is kept for now: the generic table is only used when the OPP
+  table has bandwidth levels, which needs the SM7250 interconnect driver
+  and DT that are not upstream yet. Without it the A620 would fall back to
+  the A630 table.
+- Testing: v2 was re-tested on the OnePlus Nord (these changes on top of
+  my 7.3-rc7 port tree, not on msm-next), with the interconnect path and
+  OPP bandwidth levels in the GPU node. Vulkan workloads ran across GPU
+  power cycles and all four GPU frequencies; each frequency selected its
+  own bandwidth level, the generated BCM votes scale linearly with the OPP
+  bandwidth and the GMU accepted the table. I could not read back the
+  resulting DDR frequency.
+- Protect map (patch 4 follow-up suggested by Konrad Dybcio): not included
+  yet, waiting for the downstream reference of the 0x1c800 range.
+- Link to v1: https://patch.msgid.link/20261016-adreno-a620-v1-0-4a7ed6210d7d@brar.si
 
-In all three runs with the patch, the RTC woke the system first.
-pm_system_irq_wakeup() still reported the PCIe IRQ during resume
-and Wi-Fi recovered. I haven't tested PCIe as the first wake
-source or an aborted suspend on this board.
+To: Rob Clark <robin.clark@oss.qualcomm.com>
+To: Dmitry Baryshkov <lumag@kernel.org>
+To: Abhinav Kumar <abhinav.kumar@linux.dev>
+To: Jessica Zhang <jesszhan0024@gmail.com>
+To: Sean Paul <sean@poorly.run>
+To: Marijn Suijten <marijn.suijten@somainline.org>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>
+To: Akhil P Oommen <akhilpo@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org
+Cc: freedreno@lists.freedesktop.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
 
-Could we miss a wakeup if the device asserts and deasserts the
-level between dev_pm_arm_wake_irq() and suspend_device_irqs()?
-Should we require an explicit opt-in from devices that hold the
-level until serviced?
+---
+Ishu Brar (5):
+      dt-bindings: display: msm: Document Adreno 620 and its GMU
+      drm/msm/a6xx: Read the PDC resource addresses from cmd-db
+      drm/msm/a6xx: Program the PDC sequencer on Adreno 620
+      drm/msm/a6xx: Factor out the common BCM list
+      drm/msm/adreno: Add Adreno 620
 
- drivers/base/power/power.h   |  1 +
- drivers/base/power/wakeirq.c | 29 +++++++++++++++++++++++++----
- 2 files changed, 26 insertions(+), 4 deletions(-)
+ .../devicetree/bindings/display/msm/gmu.yaml       |  2 +
+ .../devicetree/bindings/display/msm/gpu.yaml       |  2 +
+ drivers/gpu/drm/msm/adreno/a6xx_catalog.c          | 48 +++++++++++++++++-----
+ drivers/gpu/drm/msm/adreno/a6xx_gmu.c              | 48 ++++++++++++++++------
+ drivers/gpu/drm/msm/adreno/adreno_gpu.h            |  5 +++
+ 5 files changed, 82 insertions(+), 23 deletions(-)
+---
+base-commit: b1aa8624ea18f29fee8ce2f343071d7f7563c54f
+change-id: 20261016-adreno-a620-faee699b382f
 
-diff --git a/drivers/base/power/power.h b/drivers/base/power/power.h
-index 8823ace..59c0282 100644
---- a/drivers/base/power/power.h
-+++ b/drivers/base/power/power.h
-@@ -30,6 +30,7 @@ extern u64 pm_runtime_active_time(struct device *dev);
- 					 WAKE_IRQ_DEDICATED_MANAGED | \
- 					 WAKE_IRQ_DEDICATED_REVERSE)
- #define WAKE_IRQ_DEDICATED_ENABLED	BIT(3)
-+#define WAKE_IRQ_DEDICATED_SYS_ENABLED	BIT(4)
- 
- struct wake_irq {
- 	struct device *dev;
-diff --git a/drivers/base/power/wakeirq.c b/drivers/base/power/wakeirq.c
-index ad23f0f..958a517 100644
---- a/drivers/base/power/wakeirq.c
-+++ b/drivers/base/power/wakeirq.c
-@@ -351,6 +351,25 @@ void dev_pm_enable_wake_irq_complete(struct device *dev)
- 	}
- }
- 
-+/*
-+ * For a dedicated level IRQ held asserted through resume, enabling it
-+ * here lets resume_device_irqs() retrigger the handler until disarm.
-+ * Let genirq enable it only while armed if the chip supports that.
-+ * Keep enabling edge IRQs early so a pulse before suspend isn't lost.
-+ */
-+static bool wake_irq_needs_enable(struct wake_irq *wirq)
-+{
-+	struct irq_data *data;
-+
-+	if (!(wirq->status & WAKE_IRQ_DEDICATED_ALLOCATED) ||
-+	    (wirq->status & WAKE_IRQ_DEDICATED_ENABLED))
-+		return false;
-+
-+	data = irq_get_irq_data(wirq->irq);
-+	return !irqd_is_level_type(data) ||
-+	       !(irq_data_get_irq_chip(data)->flags & IRQCHIP_ENABLE_WAKEUP_ON_SUSPEND);
-+}
-+
- /**
-  * dev_pm_arm_wake_irq - Arm device wake-up
-  * @wirq: Device wake-up interrupt
-@@ -364,9 +383,10 @@ void dev_pm_arm_wake_irq(struct wake_irq *wirq)
- 		return;
- 
- 	if (device_may_wakeup(wirq->dev)) {
--		if (wirq->status & WAKE_IRQ_DEDICATED_ALLOCATED &&
--		    !(wirq->status & WAKE_IRQ_DEDICATED_ENABLED))
-+		if (wake_irq_needs_enable(wirq)) {
- 			enable_irq(wirq->irq);
-+			wirq->status |= WAKE_IRQ_DEDICATED_SYS_ENABLED;
-+		}
- 
- 		enable_irq_wake(wirq->irq);
- 	}
-@@ -387,8 +407,9 @@ void dev_pm_disarm_wake_irq(struct wake_irq *wirq)
- 	if (device_may_wakeup(wirq->dev)) {
- 		disable_irq_wake(wirq->irq);
- 
--		if (wirq->status & WAKE_IRQ_DEDICATED_ALLOCATED &&
--		    !(wirq->status & WAKE_IRQ_DEDICATED_ENABLED))
-+		if (wirq->status & WAKE_IRQ_DEDICATED_SYS_ENABLED) {
-+			wirq->status &= ~WAKE_IRQ_DEDICATED_SYS_ENABLED;
- 			disable_irq_nosync(wirq->irq);
-+		}
- 	}
- }
+Best regards,
+--  
+Ishu Brar <patches@brar.si>
+
 
