@@ -1,49 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797414778;
-	b=sLuIhUgSTTyhyLEsuOb/Tg2a91Nnb5rAx3qDaThNy66Gq6T5K2+ZLIxN+X3hSC9X3T35
-	 1v/Cpc3mjB5KT+UUo6+nxYtDHRZAYcZ9tjhvhbWd0PLuDEs+VSbQ+U+OcsjH8PPudfoLp
-	 PfzMnYMidTUQpQhqLxh3lELpowyq6GwRKCr+lkDA0HYeIXNpLMLp5GsvJnxgMBLed9/py
-	 MsYoWTda13k9xroJngnyjxNX7qeTnQNsN3xY/CNRwhP1T1HVmIhrn5z1Q4F4tXgiPivEf
-	 3H1VqRhHwRc2zrDpYC5lnHeQ3XHqO8uan6fJ8SDjW7RM0rIvjwRrFBf1uhZQhYofegA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414778;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=9/iH6JNvDlCli5VJS6rD+NEVS0Bv6mMwB+9/tF5y22s=;
-	b=0jG+pd1ZM7CO+ovP9ZHm9TOnYt7pKRupTnJoPJR/VVeHDDyw0IuRHiQhC3DdQhdxUUJR
-	 6O2wt2H1ClQaMSLcI0CXVg8FSzyE0dAmxp0No6vwd77nRo+z4ARvMOUw7vKXruXVdIkog
-	 emS47ibrkwQ01SLt4e+kJda02l3MKVkWpfmV22WwuhGHN+s30lYz8XET8ns3M+sPigDWT
-	 LpJX/3R83fsDYkjzcpy4BnAlJE+GFFTVDFqHlQsBwSZZd9p5efm1XND1t4kUB5iPdu+AQ
-	 e3FpqELtfYwiZj8Mz6/oMu9cEAZNbTs7q95vnKb4I9KSzFYWszeloGSH6Q2T0Y3+2yw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=g+80zifX;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 73544606A321;
-	Wed, 16 Dec 2026 09:52:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73544606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.65
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797415038;
+	b=ou2l/dZvY3daQGXRjwV0Mm5m4kube5TjrkAfXkf94J9C8GJcpQVHJKwjJupm0UUHQ1As
+	 Y8YD7w3I9+tk4qki4g30pfqRGMoteTJZHjuoX6JKqToeIbYc9T53b6EPHSZEn7GupPOPx
+	 gYPT5j1FeDOkPHh9stclxF3Zq7IiCG95CjrZnuMs9FYvQu3szqwWup4DgsLJeevkFQnA5
+	 jIyxPkmwUmJ2GftKeUQmSLhsQdyOuKyiZiiLa4l6v1gxw6xRoPmpxHx44j/99x7iI2/W6
+	 afRgCWQPeDY46x3W7mBT0Y/LGRaWg+vClbpW9lk94nzHmLNZBf+wm2qBwIz148Y8J4Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415038;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=UMoKKBe6gGZPHN/TJl6pDVEBDKjvs1ugWfZQyQ/qVkc=;
+	b=jxXRMhDDhfNycEeoN09Ssy2OW0pGr0TZcQgM1aM0Em0ZiS4rDSKVd9l1S3bBbUfJaO4l
+	 r6GhBZY5JLFbnk9QVj5zdUq2C9EdLsddBTbE+PLZKnTKj+DSMYND0ZmKBf/7BcKi3vuqV
+	 F9ogaCaZwvtWbQpxx1Pqkty5pV8QVatWuiV80xIZvqsvGNTw0EzqmbEB2we1jKD21JH7B
+	 IV/1gkEZ6KC+VOSXRVYDIANcWo3RNOAQ3gpzhghEnrrK011BfbxAAOsIFYCj6Yj/f/AhN
+	 7CcOZkMp0qPNeZUYdvUaAHgt/dQJkTv6nPULGalvBCsnAsEbXhJ8pCT6/Qdaw1zuI9Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=N08L9uAi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.65
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012065.outbound.protection.outlook.com [52.101.53.65])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD6D0606A320;
+	Wed, 16 Dec 2026 09:57:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD6D0606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=g+80zifX
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8F031143D;
-	Wed, 16 Dec 2026 01:52:52 -0800 (PST)
-Received: from [10.211.55.3] (unknown [10.57.93.60])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DDB7B3F86F;
-	Wed, 16 Dec 2026 01:52:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797414775; bh=bt0JaQK2+fft3EbgaeBUx38DBE0bakM1fjX+uDB61tI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=g+80zifX3o2ACCZvY5uh/D1cvbLHJv0zO0mjbX1bBdsHgdvSQkDbjXuSKlfaIKydd
-	 zUaYuP4T9fNZ0u/tdJQlTJ8KGFSQeZ5GQYbizGrsPOUoQMBAtg26aWhQ552VwiIhLL
-	 ebWgip3X1VvgrHRAsqJqcMWMPlz5CL+hmaRGjgp0=
-Message-ID: <4b579e41-56a4-4561-8186-b82f87cd38a2@arm.com>
-Date: Wed, 16 Dec 2026 09:52:46 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=N08L9uAi
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=tGLRLXpF0mD1l5N+h55IqgB0Y3ypNlGKrQlJCEOtrX3RCM/4AWZraDiO8G8j1b2oIxKTh8+nne7Y553dd4E/M8XPMlq0Yto0NcFWHx82kDjTvEWaQz4ynFkQ6jqs3aYgVXjjaJwgwUlCkfqmrAEzpIwkp2bzwgsGSyZfJD2AtfLDOFONEk5j+NfJaA2/b8bWgYY5Js986cQAzl1CU9nsV4zfpIbUQRbicgyeKfjrY6xLHLTi2VF1QAWXiSs0AWneIPF9IoJnXI24/QdoD7oRr6XRaRLMfgmpMvrJAuJtlmG+vEOfpU+CjN1WhInItLOgDxND9mb8jYsCgcOLelpjxA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=UMoKKBe6gGZPHN/TJl6pDVEBDKjvs1ugWfZQyQ/qVkc=;
+ b=bpjbMah1zAd+qYQnocg5HvAry3EsynZBruRdpLK9M99U+wRilAGxgpm/lDDSWmdREF9VtRfB54Y0R5ReBeaRboTGQcx5j7LTi1WY1S0kKut20Rs3inks3Ifl6gRyD/fC3LelXr7N1C4YVHO8j06+ohBHl/kkldecn6/2Yf37hhvZJIMWRonLQKLU2nA1EAhiWRTGObdux/lN2dfNFYYTmbnsY1qAUwK9p5S9o1nC38v9ByMnpe/b3p4JjYEMawU9R9iClG/GQJZVPISO3VJBhBIJJvOpz/18sDV+hJqm7LyPafjwj6ab1+wNY/88uYgR6EW39RsxdoD6dXocIy2fJg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=UMoKKBe6gGZPHN/TJl6pDVEBDKjvs1ugWfZQyQ/qVkc=;
+ b=N08L9uAiQAcRhepbj0H3dVpzIkyuuaSPI8pKz7kD32lDjSNDBppOwHJK9iyHWbVUVOKvcXpHGdKpLH6NsenK3lGpyxUbniBaE493Pp4EVMEyhlt5sSzv71/qiWxYAaZKyMlksOmJIgGwLOym+hyWbNgxrSAjhI90hetAH8BrUlA=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by DS7PR12MB5934.namprd12.prod.outlook.com (2603:10b6:8:7d::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
+ 2026 09:57:14 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Wed, 16 Dec 2026
+ 09:57:14 +0000
+Message-ID: <8e6efc73-9f17-455c-9323-df8823199e2f@amd.com>
+Date: Wed, 16 Dec 2026 10:57:07 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/7] dma-buf/dma-fence: Add cleanup helper
+To: Rob Clark <robin.clark@oss.qualcomm.com>, dri-devel@lists.freedesktop.org
+Cc: linux-arm-msm@vger.kernel.org, freedreno@lists.freedesktop.org,
+ Jiwoo Kim <arpe1618@gmail.com>, Connor Abbott <cwabbott0@gmail.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>,
+ "open list:DMA BUFFER SHARING FRAMEWORK" <linux-media@vger.kernel.org>,
+ "moderated list:DMA BUFFER SHARING FRAMEWORK"
+ <linaro-mm-sig@lists.linaro.org>, open list <linux-kernel@vger.kernel.org>
+References: <20261215223743.233144-1-robin.clark@oss.qualcomm.com>
+ <20261215223743.233144-2-robin.clark@oss.qualcomm.com>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261215223743.233144-2-robin.clark@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: BL1PR13CA0135.namprd13.prod.outlook.com
+ (2603:10b6:208:2bb::20) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -53,170 +101,98 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Thunderbird Daily
-Subject: Re: [PATCH v6 4/6] arm_mpam: Add support for memory controller MSC on
- DT platforms
-To: Yin Li <yin.li@oss.qualcomm.com>, James Morse <james.morse@arm.com>,
- Rob Herring <robh@kernel.org>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
- Reinette Chatre <reinette.chatre@intel.com>, Fenghua Yu
- <fenghuay@nvidia.com>, Jonathan Cameron <jic23@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Gavin Shan <gshan@redhat.com>,
- Johan Hovold <johan@kernel.org>, Conor Dooley <conor@kernel.org>,
- Abel Vesa <abelvesa@kernel.org>
-Cc: Andre Przywara <andre.przywara@arm.com>, Drew Fustini
- <fustini@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
- <ilpo.jarvinen@linux.intel.com>, Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
- trilok.soni@oss.qualcomm.com, aiqun.yu@oss.qualcomm.com,
- ganapatrao.kulkarni@oss.qualcomm.com,
- Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>,
- Huang Yiwei <huang.yiwei@oss.qualcomm.com>,
- linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
- devicetree@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>
-References: <20261214-mpam-resctrl-dt-knp-support-v6-0-d66399ede171@oss.qualcomm.com>
- <20261214-mpam-resctrl-dt-knp-support-v6-4-d66399ede171@oss.qualcomm.com>
- <9edcc425-0884-49bf-8402-0f435af052d0@arm.com>
- <f0b78559-bb1a-4b4b-bf81-c7c92b4628f7@oss.qualcomm.com>
-Content-Language: en-US
-From: Ben Horgan <ben.horgan@arm.com>
-In-Reply-To: <f0b78559-bb1a-4b4b-bf81-c7c92b4628f7@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|DS7PR12MB5934:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1a9d4076-8061-443e-83f0-08df5b5af5e8
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|1800799024|366016|7416014|376014|18002099003|22082099003|10067099003|261021121427099003|261102123227099003|261009223027099003|6133799003|11063799006|4143699003|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	yi6Gk/JMUMmJCRayZUW+xgDBqhxfmFW0R0Hr+pjk6I11g6Lqnzne1ZSjA8Bp2BloYcA+TARF3U9FlAG5M+Dyv4RlQLaaiOdIRF+fzU5OTuoDa7N96eeMe4X6tFyt0KfRGp7MRdHJh2pT7GQfxX9/z+DIZ3QvF3JBfgagwQQuK51b/YgocIcVZ6AwhbSlHs4U4RRI3Umjn81H0ue4LhzHPK0y1n4Jgoalj0+9MUNOY5V4cDdNsUsbYupoNZp6WFI0LgpmPrHYdJQw6r7PTPvnQ5OIatjWVBOqH0qN7fb8nGnOnWxYlVbGFdXuKzSzshk3uOrfBq73acWgEQFmXQCvGsQQeeaYXJWZ9VqjYK4t2eBlygOVOh78SBVGJRyEaew8NXPzeVaKdvYDWrhIIat5SyCxGgzDJgG8wkqxp1jTSzSxvlllMsiV10FM+CpE2z3IbT7Et0OVsM14pPJZOfQghEsJ9iwv0sGCqidzFKwJypo+Y87Kuq75ff30aie+qTE3uoOCrHXvRP9pXxBvB8Hj7kGagh1hvODLDgTgOQ1DIg+cgPmTyNtVvHHVk+8r7odLbXcDoto3VBLQ1sny3PHauYeRZ75fdRCXjmuI/Vg3YRVAeHfIwkx3N1iuctTXhYTkLjG5ZU6BxFSOU/JdsXjzClNY8Hqcu4jnH6v5eXPZlu4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(7416014)(376014)(18002099003)(22082099003)(10067099003)(261021121427099003)(261102123227099003)(261009223027099003)(6133799003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?OXovS1JEdFlaejJRYkJrMUFYWVQ3MmpXNXYvNXp4bHJxTUdIQTg1VkE2NkVP?=
+ =?utf-8?B?Yk1DTTJ6U0ovQUdjNFN3VngrUjI4VVY4OUxEV09GeGFtdEhKQWRBRWxIaEVJ?=
+ =?utf-8?B?My9FL0ovWFdoVTJwYjk3ZDlPSkZnY0RmUlpEWlpLU0Y5SDNLeTVqYWJwZ08y?=
+ =?utf-8?B?d2ozZnFpM0NqVzFSdDVpL0kvaFk2Y2dzSHorbklLdzdJdWFkUTZYbmRiOFdi?=
+ =?utf-8?B?REZvNUJnSXluYTF1MTUvcXlkNXRtR01aVUdDc1Ewa1hJSUEwS3gwV3BZTU8x?=
+ =?utf-8?B?ZFFyK2xtOGtzcE5DUDdIRG1tMGQ1aFg5SlNPbVQ5dmRHYkVKdnVjQkxMTENn?=
+ =?utf-8?B?aTYwMnB0QStRWkM0blhMMXNKeGdxdXN5WkdyUUc4bWtaSHllWEJWY2d6NE5s?=
+ =?utf-8?B?Rkt3OWNYRFkrNmFFcnd3aTA2NXpwcmhYbWR2cjBTd2Roa0liMktrek9NdFhj?=
+ =?utf-8?B?UWRvT28rM1hQMXhlL3Q0U21FY21ZMUtHaUJPNXNRK1JPcXJ6TnAyeW1TOXFt?=
+ =?utf-8?B?QlZPTmRiWVpGWmlDaHArT01hbjgzaDNwYmtUZ2MvbjU5TWxwMkJnamNUUFh4?=
+ =?utf-8?B?UHExcXBhOGZIVUdSTTVWdmNIL0NMWTY0Z25iZW11QmczdUlCK0JLQjBqcjVD?=
+ =?utf-8?B?dGd5TDNST3RyTllDY21KY2NlRzF4R1FjYkQ5SjBHUFFkUDZwekJVMng5SU1O?=
+ =?utf-8?B?dGJXSnFBdFl0UVlIZi90R21BeDRvdGlqYm5nakpKR2dJbW1TQlRKU2podWo5?=
+ =?utf-8?B?NkR6TS9tY1VXYys0MTc4QUVndmRDVGI5VnVBTUd6cGk0Qy84T05uMGoxN2Jj?=
+ =?utf-8?B?dGZxQnFtSU5INUJJMy96OVRCUWRVYkt6WXp6dWZkRkhGOTdWUFBVQXRQTkM1?=
+ =?utf-8?B?cWNmSVpBZFF4clVYQlNpWk15TnpKSjBnVndLODNUTWRyRkkzWW92YnY2RXJO?=
+ =?utf-8?B?b0tndGk3QWNZNGJuZTI3Y2ZaS3EreEJmV2ltRkdUVCsyZUNxbEsydjMwSGkz?=
+ =?utf-8?B?Y2FobzZxbkdMWS9kRTU2WXdzSGRDTDViNytvYW1FU2preHlRb1oxbmZEVlMr?=
+ =?utf-8?B?L3AyVi93d0c2TFlUQUVMekR4SUkrWEtKd09TWHZzMVNaY2IzSTZ3bXNjcURR?=
+ =?utf-8?B?TWh4TmtvbmlEWnRlYXJIcmhjODlWYUJjaG1DMzRBdENSa014YVhKNFdzVTlP?=
+ =?utf-8?B?WGNsRjdsOGExUlFrT0xEaVltblN5czdGemFGZmo3cDdiSGIvWUkvTTc2WEdy?=
+ =?utf-8?B?SElXdFRiRDZHdXh5L0RUOVE4cTlsb2w4NzB1TEIxWkVPM2V5dGtOc2hOVG5j?=
+ =?utf-8?B?RzNMZEVnN1lsYTJPWVJJTG5EMWhMbmVCWWJkK043ZnRSSkY0SFFOODFrK1dW?=
+ =?utf-8?B?bEpMMkl0OW55UE4rVkxzcElqWEdJbzE2SjJrRHBlQkREZG9DMnpQRjBTQzg4?=
+ =?utf-8?B?aDdCQUNYOE9SSTlIR3hoZERxa21iY3NKNCtvbFpFaWR4RUwySW0xNHlYakl2?=
+ =?utf-8?B?SVhXZVM3VGpzM2pqbXJrMXBsbEVzTC9BZWNmTXZjNnU5TTA5SjJlamtPd1pj?=
+ =?utf-8?B?eVdoakQvUHlRZFdIU240bUpDcVlTMmI5QkdqQW5vOFkzQ3RWc2o5UUFTbnBQ?=
+ =?utf-8?B?WmpWSldQTjlkQ3FiK0RkNWpqNTNtaWJkMWtqU24ySkxoNmluZldyWVBQbGh5?=
+ =?utf-8?B?YVFNU2tORUxnZFhQZnN1RStFRloyVDJ4Y2NHdzVua3RWZGZFZlI0cWxJUUFF?=
+ =?utf-8?B?eHFZSEVEaWNOakJ3OUhaY0xtTVB4ZXFUQ2RiVzM1QWR0djFXQWZYVVVrWWN2?=
+ =?utf-8?B?ckUwYnpsRG1IL2ZpSUswQm9Gb1pEUUhITXlRY0pPdUova2oxeUJOZ1d1MWFG?=
+ =?utf-8?B?RWk5R0NCdk1SQ3NXUWg2L2JpWGpsVXZoZHhtVnBSeitzNjVkWmJFbDV6YXdr?=
+ =?utf-8?B?ZFlCK213djZXNVl4c1JsenFwQnVQaWkxM3E1dWZFMkpuWjlMa2dMa25WNXpi?=
+ =?utf-8?B?YWx0ZTVINmNjOXJDcnc1TmxJVEM1UTdnSk91dEhRb0JoNFlrZW1YTTVMdzlv?=
+ =?utf-8?B?SC8wV3ppakVaaDMybTYxQzlqdGVlT0R3d0VYQkoxZHBkc2FwZnJrenR4M1J2?=
+ =?utf-8?B?VEs2Z3FSbkEyaCtWZ3RZOGFucmtWZ2EzaHlRNlcrSXdEVjF0VVFub2tTek9X?=
+ =?utf-8?B?NVd1dzJ3YThwOHEvMTJ4ZmdmTGZTR1BjS0hOV0dSVXlqRVpNSnpBSmJDdkMx?=
+ =?utf-8?B?OFVXNlpWbm5qN3RUSUQvdHVBekNEdWJvUTNJUjAxcnZoMmpEbEQ3NTVuOFhn?=
+ =?utf-8?Q?XpHGavUb9lkC2qUht8?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1a9d4076-8061-443e-83f0-08df5b5af5e8
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 09:57:14.4636
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: T3azJtFKvq2i676ZbNeLTxt4HLn2nWzZfuysISIlKj8MW39/N+ibsHvl8rEkmJCb
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB5934
 
-Hi Yin,
+On 12/15/26 23:37, Rob Clark wrote:
+> Make error handling vs refcnting paths easier by allowing a dma_fence to
+> be annotated with __free(dma_fence).
+> 
+> Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
 
-On 16/12/2026 01:45, Yin Li wrote:
-> 
-> 
-> On 12/15/2026 6:57 PM, Ben Horgan wrote:
->> Hi Yin,
->>
->> On 14/12/2026 14:55, Yin Li wrote:
->>> From: Shanker Donthineni <sdonthineni@nvidia.com>
->>>
->>> The MPAM DT path only handles cache MSCs. Memory-controller MSCs
->>> cannot be probed yet.
->>>
->>> Add support to discover memory-controller MSCs from the device tree:
->>> derive the component id from the NUMA node and create a 'memory' class
->>> RIS, and treat a memory parent as accessible from all CPUs.
->>>
->>> Signed-off-by: Shanker Donthineni <sdonthineni@nvidia.com>
->>> [ morse: split out of a bigger patch, added affinity piece ]
->>> Signed-off-by: James Morse <james.morse@arm.com>
->>> [ Yin Li: fix context offset conflicts; use u32 instead of unsigned long
->>>    for component_id and compare against ~0U; drop the arm,mpam-memory
->>>    handling (a phandle to an external memory node), unsupported by
->>>    arm,mpam-msc.yaml ]
->>> Signed-off-by: Yin Li <yin.li@oss.qualcomm.com>
->>> Tested-by: Ping Li <leeonion.muyu@gmail.com>
->>> ---
->>>   drivers/resctrl/mpam_devices.c | 44 ++++++++++++++++++++++++++++--------------
->>>   1 file changed, 29 insertions(+), 15 deletions(-)
->>>
->>> diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
->>> index bc8d45a3a392..51cb7e691e1a 100644
->>> --- a/drivers/resctrl/mpam_devices.c
->>> +++ b/drivers/resctrl/mpam_devices.c
->>> @@ -366,33 +366,45 @@ static int mpam_dt_parse_resource(struct mpam_msc *msc, struct device_node *np,
->>>                     u8 ris_idx)
->>>   {
->>>       int err = 0;
->>> -    u32 level = 0;
->>> -    u32 cache_id;
->>> +    u32 class_id = 0;
->>> +    u32 component_id = 0;
->>>       struct device *dev = &msc->pdev->dev;
->>> +    enum mpam_class_types type = MPAM_CLASS_UNKNOWN;
->>>       struct device_node *cache __free(device_node) = NULL;
->>>       struct device_node *parent __free(device_node) = of_get_parent(np);
->>>         if (of_device_is_compatible(parent, "cache")) {
->>>           cache = of_node_get(parent);
->>> +        type = MPAM_CLASS_CACHE;
->>> +    } else if (of_device_is_compatible(np, "arm,mpam-memory-controller-msc")) {
->>> +        type = MPAM_CLASS_MEMORY;
->>>       } else {
->>> -        /* For now, only caches are supported */
->>> -        cache = NULL;
->>> -        return err;
->>> -    }
->>> -
->>> -    err = of_property_read_u32(cache, "cache-level", &level);
->>> -    if (err) {
->>> -        dev_err_once(dev, "Failed to read cache-level\n");
->>> +        /*
->>> +         * For now, only caches and memory controllers are
->>> +         * supported.
->>> +         */
->>>           return err;
->>>       }
->>>   -    cache_id = cache_of_calculate_id(cache);
->>> -    if (cache_id == ~0U) {
->>> -        dev_err_once(dev, "Failed to calculate cache-id\n");
->>> -        return -ENOENT;
->>> +    /* Determine the class and component ids, based on type. */
->>> +    if (type == MPAM_CLASS_CACHE) {
->>> +        err = of_property_read_u32(cache, "cache-level", &class_id);
->>> +        if (err) {
->>> +            dev_err_once(dev, "Failed to read cache-level\n");
->>> +            return err;
->>> +        }
->>> +        component_id = cache_of_calculate_id(cache);
->>> +        if (component_id == ~0U) {
->>> +            dev_err_once(dev, "Failed to calculate cache-id\n");
->>> +            return -ENOENT;
->>> +        }
->>> +    } else if (type == MPAM_CLASS_MEMORY) {
->>> +        err = of_node_to_nid(np);
->>> +        component_id = (err == NUMA_NO_NODE) ? 0 : err;
->>> +        class_id = MPAM_CLASS_ID_DEFAULT;
->>>       }
->>>   -    return mpam_ris_create(msc, ris_idx, MPAM_CLASS_CACHE, level, cache_id);
->>> +    return mpam_ris_create(msc, ris_idx, type, class_id, component_id);
->>>   }
->>>     static int mpam_dt_parse_resources(struct mpam_msc *msc, void *ignored)
->>> @@ -2543,6 +2555,8 @@ static void update_msc_accessibility(struct mpam_msc *msc)
->>>       } else {
->>>           if (of_device_is_compatible(parent, "cache"))
->>>               get_cpumask_from_cache(parent, &msc->accessibility);
->>> +        else if (of_device_is_compatible(parent, "memory"))
->>> +            cpumask_copy(&msc->accessibility, cpu_possible_mask);
->>
->> How does this work? I thought you were allowing the memory MSC to be at root level.
->>
-> 
-> Hi Ben,
-> 
-> Yes, this series supports memory-controller MSCs only as direct children of the DT root, as shown in the binding
-> example. The existing root-level path in update_msc_accessibility() handles them, so they never reach this branch.
+Reviewed-by: Christian König <christian.koenig@amd.com>
 
-What's the benefit of having a special case for MSC at memory controller under root rather than having them always under
-memory? Do you have a DT system with an MSC at the memory controller. I think we need a dts to justify this addition to
-the binding.
+Feel free to merge through drm-misc-next.
 
 Thanks,
+Christian.
 
-Ben
-
+> ---
+>  include/linux/dma-fence.h | 2 ++
+>  1 file changed, 2 insertions(+)
 > 
-> I missed the "memory" parent check. I'll drop it in v7.
-> 
-> Thanks,
-> Yin
-> 
->> Thanks,
->>
->> Ben
->>
->>>           else
->>>               dev_err_once(dev, "Cannot determine accessibility of MSC.\n");
->>>       }
->>>
->>
-> 
+> diff --git a/include/linux/dma-fence.h b/include/linux/dma-fence.h
+> index dd07d128adc3..93c04555495c 100644
+> --- a/include/linux/dma-fence.h
+> +++ b/include/linux/dma-fence.h
+> @@ -311,6 +311,8 @@ static inline void dma_fence_put(struct dma_fence *fence)
+>  		kref_put(&fence->refcount, dma_fence_release);
+>  }
+>  
+> +DEFINE_FREE(dma_fence, struct dma_fence *, if (!IS_ERR_OR_NULL(_T)) dma_fence_put(_T))
+> +
+>  /**
+>   * dma_fence_get - increases refcount of the fence
+>   * @fence: fence to increase refcount of
 
