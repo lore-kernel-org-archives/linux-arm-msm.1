@@ -1,47 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417797;
-	b=vS44lYUwupUYu/lGiY8UReVazwGBDPINKvJWsT7zPBio8qwf7598V/g9fYnqz8vmf5o0
-	 lA8+9fZmeAH4iYs/nSDYJCYzq+jKZDCOdvvOLX/EK5mYGGkOu1cj6qul2SmS81gqcUZWq
-	 PP3CQfYeBu6HQ3m/B3Id7nMNOMtXanuG4OGz1+jmVJlglXzh1RN1FmlErpJS9SiRr/hIo
-	 fDeU6YI69Calzfl2/y4fgMHZODaRnNTBMmmiEf4QUKFR92wlUvYdINdiIpHKj7lUNV3V5
-	 xJJna1e2sLLB9flaeIArGVthfzZAlpKQhWKGAfMZxIbEko/Ux56OUEf62nsILE8RhIg==
+	t=1797417845;
+	b=WwhAeE3hcerrb7wdorSoWlYi9xwQyUkFJwh9vmrv3JkaZVvZlbwUTMhGsJgmhJJh26dF
+	 lHtRjciTPiNHdlW5XkvHUWITIShdkDFIH3rB5X0PKgtFtR3ax/3XgvmdoKNlAs0sPv2bK
+	 YPodUnlDT/ZSB6CG0oZ6O9Xrhlc2SLd/KlDL3LOfgQPT9SiZSOabMzrreHDG/qLmSe5pz
+	 NHxcHd1ZXhN3moM6KPgHeQ0irqczx22d+Um8mY3aa6H4yqZAHoFmwRrWQY3tmSQATGrhq
+	 MivXvYMvkt0NPEpBGuXd0gcta5AA0BAhH47hM8/4KpLQuDVmTUe8hbclGRI/Gj8it+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417797;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=idyfpMU13vRzVCNOs0bhWppqPzGOZ4J7j+Tjg4Iui2M=;
-	b=5m3lZUf/DpUMw52LwNiamivdR0qgUgtlrkq1fMS1lBSKboqPbcr/lAnrG4gPGGtianKr
-	 TJc44CZjORX6daGv4vhf75Adp0lRA7v3OE1kbf4Ni2mTTd17uEBrf7FZt+KylC/sim+88
-	 yc++cntKWl48/w6/n4E1DeZ32JOReYNUTcNjx6fteZfuI5MFhVCzWktlOpcJUNDtILQkq
-	 oN+i5MyQeuh+VeyEvewmVJzms0yL2fiah0a+hPIn7u2dMzg5Us7deOUph3eOIxEILLSVe
-	 srTpY1kgVJEhy3WFaZaM4VQEmmGvaa0JZBvzIhXH5EFm1TDSoyp4gYriWWmKphCkkog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417845;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=iQ2LzdwoXaKjKg7nptQMFcroZBZ64+ttqly2ex6e9kQ=;
+	b=Boc/pVMzzwbkstWmlV445M1eWWWjvs2nVF9U2+C4ZThgrI310ElArrMkEKRrOj/sARbH
+	 QUfuUGDk6s3NaBmnhoA5B4WNnV1+Im2/SrAxGIYQB0x5NV5VCAySgjBC2sx/JXZ1GRS7P
+	 oKoIS+WnWTdY6PsT1ojKhrKLSdRPiUG+b2Wyu4jm5jsU7xrON8KYv51WxARnSsO+s2SMm
+	 hKIp17dCwcT452WQp0bhlRNYQYmQ7MT5MRxxvNiepf7zzn0QlLBYrtjpD9iS3f6b+I/0a
+	 wryM3FCa6myFDTbhGvaAP2JgWIWkFSy5wXxd+JTNbiZAsnQ9rS6xBIbMDu49Vwz92JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bQVZT7u1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AmIGgsCF;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67076606A326;
-	Wed, 16 Dec 2026 10:43:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8A72606A31F
+	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 10:44:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8A72606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bQVZT7u1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABD941F01569;
-	Wed, 16 Dec 2026 10:43:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797417797;
-	bh=idyfpMU13vRzVCNOs0bhWppqPzGOZ4J7j+Tjg4Iui2M=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=bQVZT7u1XNqgINlxRRdQTW5z4npElDpx1Np807qywoWoU064L+SpuXvfDy8lAELQy
-	 PP+fG0WfvdNIPCFgZnDuf5USweYuTRDDZHeoF+swTgrB5iGxQTmiUgAVvouchqPiQe
-	 dUOOTZcHR6fXqIqGbYl/68kwL9XODoJSG9VhF23/yWIFoRlGrTzibfUcYTqlyAfcxg
-	 5dSqDntxhePp8maUFdZgs5wVZu2h6aK6QdEpmeRXTFEBT7/5SECUnlEHeJmtEP7K/N
-	 ql5L7+t6tEQ3VomrsbPIOYHpQQmCLOuXQvOQYLSJhtIhJnOiBgv44ZBSlXkxyvuZbi
-	 KqWdy4ZTwTpJQ==
-Message-ID: <6cd551a6-080f-42f8-950f-19076a405585@kernel.org>
-Date: Wed, 16 Dec 2026 11:43:10 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AmIGgsCF
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-3873d290514so263766eec.1
+        for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 02:44:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797417844; x=1798022644; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iQ2LzdwoXaKjKg7nptQMFcroZBZ64+ttqly2ex6e9kQ=;
+        b=AmIGgsCF3/bm+2yumz1oRLQWM3lC+YfbcaKf+h2JdojNaw6jZ6sg9fgCgpS8borc46
+         Zamf87vU+pEk1+FQpGGyUngHvcJH6dX0Upqw2w32+19Bbdw6QydqXGTqQ3NlDC9jTaVN
+         tblFq8xLLHnai5Mkssvxifz8NFEY5pH/dr+iarVqYs26KjY611qMCX/U2PTWwTO9ccSW
+         sgfiEBNvO6X8G+vYWdckxYIAz47teUNwNNj7SSW/p7GqcNqLq7WOX50Q+c1ZiD/8yZ1P
+         G16Te0tW00Dpc+ruKatDsysewlKMHUiksL69MdoqSw3/2ruUJgNFyxKkWefDKutx2/Kl
+         Nlhw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797417844; x=1798022644;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iQ2LzdwoXaKjKg7nptQMFcroZBZ64+ttqly2ex6e9kQ=;
+        b=QlRL0w2cIpGq1vhIYPCxsNUKN9ZAKGrVAEUZGV8kkQ9Hekx04+IOfbVEidURb+lNBz
+         hzBnuaGHDKq5y9P1Y13cOyfA4eOLP11Kyz4xJM62oEGRIlVn6dSfNf6QvAFSzzG2iw8z
+         Frrw/fAMgM8QrQe0ucCfdwwnnGo28SQlPnYJFaYFaDKsAwJHGAlRL2lz0DLIOIVSxenZ
+         qE6FgqSHC+QFf4RvClapSfmAS6bBpDOrfJ2SO3ChiemuUx0eFS++7tDKH6dKI/j5T13E
+         X7C0PPmdFMQFGdiLIk8G+nzqJOo7Rut+yknAQVidZD6mILdwnTJh9x3hv9gzbtrbEXIk
+         PNHQ==
+X-Forwarded-Encrypted: i=1; AL+hErFjLLfK34w3l/X8dMUH44zJGVbZNpKh9By6RCFUfsKitdG7uDFfmV+oYczAM13qHrVjtay2He+egDt30gAq@vger.kernel.org
+X-Gm-Message-State: AB4q+uHWWFLqunVuNFMGLWH1yTFTFAxExUFJONau9G6OYlkc52floJAW
+	h29Xfk/456x5Pk0LQ3RwX1Zyzff9RwnDjXLyv5ZB2hRlhGF6Y93Gf7yn
+X-Gm-Gg: AZFdTZelvXLppoZmkrmIcjZje5wRMhLUSi3UjFJX7GvaEr51UXM6DlpvCh3n9e+Tnp3
+	sxUj62FAClRZWWmV8J21N+Yizqd7m9nKgJlMpObYvExqs4WxrTb87tcXGkbOTEu+TSgP4e1JZiO
+	VHHQJShUC6MD7kWzqGuU5h87X0UAdca22+8YnwTZEbyy7rLkd5Z+xk3WLfTUeNLFsH6dEnKtzwD
+	GE2h3pzkPwNh+EWcSyCblSZhLVqo2nC6Va8gAGe1mtdB7G0joOY/yX109TiF+fEkkhJyI3HhfZy
+	KvGSXcCwcY719bt1uIpmggU1PeGneIggCyIBdqy/SxGqszzGrs23Nq54btuaqqqOtnSWxH5GZr3
+	TtXqdlFQyTok1+DMz38vxhwNep3rxEVQuIvpcbG7WrWSPxxSCSjNjleMFXSeebs9WHPp5hnH6pl
+	1CF6vgDUQyL2cxLY1FHOjZ6tPmMVHrS4xzSOQ4wCy3Yj5+kDothK+l7BtsGjf4g6rCVQDNEUVx7
+	2GtIuEyrwlgQREqn/uEDyr0dHVVzqhCGs90LDY4PKQslfvAQBma0isL9PnhdZmkFIBDG9DfBNHQ
+	7b5QFhzGaDDitS+OL9ZLtPyBkm5hVLlYs3IKu/wA1UiClKar+ghdZt1eYCAtCjsgUWHrFivOljj
+	M0pqnadohS3lI7DcreWXWkUkmbB0Vj8HSyY67TsT9wuMJkA==
+X-Received: by 2002:a05:7023:e56:10b0:1b5:88a5:80a with SMTP id a92af1059eb24-1b8569ab75dmr3455376c88.2.1797417843843;
+        Wed, 16 Dec 2026 02:44:03 -0800 (PST)
+Received: from DESKTOP-CJ1L666.localdomain ([211.198.99.62])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841d92absm10117777c88.13.2026.12.16.02.43.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 02:44:03 -0800 (PST)
+From: Jiwoo Kim <arpe1618@gmail.com>
+To: Rob Clark <rob.clark@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org,
+	linux-arm-msm@vger.kernel.org,
+	freedreno@lists.freedesktop.org,
+	Connor Abbott <cwabbott0@gmail.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	linaro-mm-sig@lists.linaro.org
+Subject: Re: [PATCH 7/7] drm/msm/gem: Add VMA map_fence
+Date: Wed, 16 Dec 2026 19:43:55 +0900
+Message-ID: <20261216104355.707-1-arpe1618@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <CACSVV00Gev-Mp6+2VYYPAaTE5VofL-PA4-gH3EvLRpD8Gd0ZHg@mail.gmail.com>
+References: <CACSVV00Gev-Mp6+2VYYPAaTE5VofL-PA4-gH3EvLRpD8Gd0ZHg@mail.gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -51,95 +113,21 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC] arm64: dts: qcom: nord-rrd: Add lite variant for "AD"
- SKUs
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261211074334.988348-1-shengchao.guo@oss.qualcomm.com>
- <94a186ba-748e-4956-b60d-fc0c552148f5@kernel.org>
- <ayJj2uBsgEmGMKYB@QCOM-aGQu4IUr3Y>
-Content-Language: en-US
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <ayJj2uBsgEmGMKYB@QCOM-aGQu4IUr3Y>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 16/12/2026 11:11, Shawn Guo wrote:
-> On Wed, Dec 16, 2026 at 09:34:28AM +0100, Krzysztof Kozlowski wrote:
->> On 11/12/2026 08:43, Shawn Guo wrote:
->>> +/dts-v1/;
->>> +/plugin/;
->>> +
->>> +&remoteproc_adsp {
->>> +	iommus = <&apps_smmu_0 0x09e0 0x0>;
->>> +};
->>> +
->>> +&remoteproc_cdsp0 {
->>> +	iommus = <&apps_smmu_2 0x0360 0x0>;
->>> +};
->>> +
->>> +&remoteproc_cdsp1 {
->>> +	iommus = <&apps_smmu_2 0x0760 0x0>;
->>> +};
->>
->> I don't understand what does this overlay represent.
-> 
-> To boot Linux at EL2 on SKU-AA (full version), we apply nord-el2.dtso
-> to add SMMU mapping for those remoteprocs. To do the same boot on SKU-AD,
-> we cannot apply this full version overlay but a reduced one with SMMU
-> mapping for remoteprocs present on SKU-AD only.
-> 
+On Tue, Dec 15, 2026 at 7:10 PM Rob Clark <rob.clark@oss.qualcomm.com> wrote:
+> It would be kinda nice to have a singleton "already signaled fence"
+> that we could plug in here instead of using NULL as an "already
+> signaled" value..
 
-Ah, my bad, I missed the el2 suffix. It's obvious now, but then
-follow-up, why can't we apply existing Nord overlay?
+dma_fence_get_stub() returns one: a reference to a static fence that
+is already signaled.
 
-Best regards,
-Krzysztof
+If msm_vma_job_free() put the stub in map_fence instead of NULL, the
+remap would copy it to prev/next as it does now, and
+vm_bind_job_attach_fences() would leave them alone. Only VMAs created
+by the job itself would then have a NULL map_fence. The check in
+msm_vma_job_run() needs no change, since the stub is signaled.
+
+Thanks,
+Jiwoo Kim
