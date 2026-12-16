@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797442444;
-	b=vRnyoOUJwZx6jflAg1LziVQdwjV1Z5h+4cSB/MgGQSyCxFino5YqBz6RoBXnQ4xc7G/h
-	 uEiGK3f6ro0BIFppb/oONlvpfTgbn5rycaDsZx1XM12O55DxnTXSWHMaKy12pPmshUllF
-	 ez/3otHUqMlCcoDA/vcpP3xp2g76rwtykYejJE80Okrf3o60f8lLhfqSdwgSL94sAIDDE
-	 DQF3TaMrM3l0O3MHojQDoqBXIULNflbL/zTZVcBqp5gQz3gZr9s9HTeMC634ZZI/eVqhv
-	 EF3MEqkh5QzPwLtgo8qGg50jyem5zeq7Tbb48AYuIEMMUx6aNapeMatoDAC7Pk+eR9g==
+	b=ES6SZYZQc65FGDee2Yt6jHNTpAW8T+OWiY7hX/00DZmNWWsHNnKNjXmlS1fuwwMNoPVU
+	 hEjjdZAibFfMsHhV2QedKdCn51kw9ztcEXmFEc2vfZSIhkyNk470dwxHtL94im0lnyrE3
+	 Ubp6mb8262nrSXfXf1NCAA1r3AbE882bbXY1m4q45JfqMIdA4x3EoQtHA0BnOIh3L3pFu
+	 +CZi2lsDl4N/ZM9ZETtNcXCA6ZRlPCOX30Dzz8LVSGvxT6TSTfkyC4F16RRquZWSVgAV2
+	 8CRliQhJKemJh5YXYoUZJ/u7rZRzBXvqNsdLIAaUE/5KqlD0dRRD0iyJp3+4Kir8HVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797442444;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=afMNvajUc/QkCH7B5d6FLRmeyIgLqdpLjj0Rld9UmBU=;
-	b=Bmrpw/RrWUbyAoDGIoOzWuPlwaAoBG+VwNBL5k0Snijgrz/MSr0qhqi8hqbbeCS/27vB
-	 e5Q+zs/V81buBMww4AqKBNQB1k1nem9yJlAqttWoauveBafKJwpI9PwGOzwGCWDaSFKjF
-	 BPGgeCxpa1WYLcnZS/sZqnITrK6MfoiC4CbMyPdP/2zcRZVhsJzVC9U6ceJbe01gNoQpC
-	 pmSakKsfhoHwMn7/upIhjnk4KIWBbjSlqMzJFt0e2th+aXaxjenkFP5a1sZ00OcS3mTkX
-	 kYP0ne12hVP3Q7zOK4yviaczG2kFagV5iwHEEE75mnix2VWrm2XYO843ogwvwbQnRQg==
+	bh=NdIqoo0Qwd8QRfyGLsvfyny3MSIdAGrVX23uxl6sXn4=;
+	b=dgUrh74SITiieJEBXKV4vVu9GNb80DSj4PW7jY6XlqH2pvnidVwpyJvps9HYo32KTw5x
+	 MUzri6Z8FxbrcFYr1t1EMJFUfj6RwTjmo/MvnAMRe5PWHHZYy6jV3db27FoFUKZVzh4oC
+	 r+UipWlMZ92zrj+Fq9wtL9puUvhXhtuOjc98XMNiwJgoglnWRESw474zI+kji4jyzDfKJ
+	 EkU1OmUQkJ4F5Gg2xbBpBGY+M07iFn88dUezgrgOpVsfzWicuLsmLpUwmGnXZly1TCN26
+	 QUVc3+kVd6lmfYIVgyJi99WZnLWmMiAqT5pxD+qitkjC+9U9RoDMkVAkPbiuJp8U3nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nXKKVVMB;
-	arc=none smtp.remote-ip=209.85.160.174
-Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GDmktyZL;
+	arc=none smtp.remote-ip=209.85.219.41
+Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58177606A31D
-	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 17:34:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58177606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6335C606A331
+	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 17:34:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6335C606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nXKKVVMB
-Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-55e299d4a83so2485821cf.0
-        for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 09:34:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GDmktyZL
+Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-920fa86531fso1867396d6.3
+        for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 09:34:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797442442; x=1798047242; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=afMNvajUc/QkCH7B5d6FLRmeyIgLqdpLjj0Rld9UmBU=;
-        b=nXKKVVMBvMNScjI+QIEOhX7Uqvm9TX6sp5bdvp+LCeUqFaif1lGP3/D64LGbLiFnsi
-         0jdR02pTZGzI7nzYtzxyFozpKwFufRw0jNcYbAgUiiJkcV4n3TYFgEX7RT6e8zSzVn7c
-         RzEoqx3yZ/Etn0mETfWpn35HNMB+qAJb9idVWn/zxdanq1k/wYxqtbPCoeEaaDFtFYBA
-         QVfIKp77KKyGx0DM9DHWHlwlTM+0imUPaa1zPhzEs93DuNHKU484VzlET4+LkIihn/IP
-         QIgDwGKD1lCKWS/FH3EbINoGJ0A0JOc2oxGT2LcaeC1u8CBsi72C9IKhnBIMuHYJ6iA5
-         0CHA==
+        d=gmail.com; s=20260707; t=1797442443; x=1798047243; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NdIqoo0Qwd8QRfyGLsvfyny3MSIdAGrVX23uxl6sXn4=;
+        b=GDmktyZL9eqcdaxBdVKE9HUGaqN305CxhHJrqwgVNQ4UITO77jwz3VRt71m4mheQpN
+         AkAOWUXOnP6vbnWiBtwAC2XuxPeXo8skFetBXL9gDWbNG1kvtOaD78DKzcRhJuz2qV0c
+         /nF0TgOKgPuJ5/BTTkefNnNk/ppxoM6j+K21lQ30b7p1WB8iJx/wmhzh+ITMv8d1GCk6
+         qtNlLgNQ0YJnLpN/FqP49ysR/cR/+Fe2ugFrOgqTzL3bXM9M/AwQJHsewQRNk9rWTDC4
+         QuRnpxSL9FVPwa85CMQexRgIMBqFlNEZS0y4nLnUnlz3U6lE4nZ+lvkaCL1HoWC6pk1I
+         FxzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797442442; x=1798047242;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=afMNvajUc/QkCH7B5d6FLRmeyIgLqdpLjj0Rld9UmBU=;
-        b=GjYIfOOnxqfpGdSBJLR6CyvAbMNBSw9LA9aRFTP37Un4DswtpABOEiXvUIootT5R7U
-         /7bo3Rej1Ql45/ESSEs7y30Ac6Mzs2ZMLkB5HyoggJ6we0ayEqgMoMVAVTyoHTreI19g
-         Oa+fWnhlJxHtmU2oNJE18gB31l8pH0xH3gz0+R3OioGXjEY0oZJu6A8Zc9WiKZmyUHDj
-         2x9crl6oNEN4cJg+uEmxTMITWfTUPtqR2eP1mXvRct+XiPK+n3pxjlEVqKFrSYDfpQKA
-         vdcNicCvm5aaPPQAhmPPHlCCfZPytZs0YI83P5RqmougrSXqeupRJGEQPJXc5a/g8LgT
-         Fd5Q==
-X-Gm-Message-State: AB4q+uGALHbKpXvh+EVOf+KIRIIaL+IDKJ0ua2c+/Owkdklps38dGZ4l
-	sUdQq9klVARM3W+lbPVG/mNv5FQcDc50Gp4sMrfo6gv2AS+JGq958cHG
-X-Gm-Gg: AZFdTZeHIbA+3OiZFkJQ3X+JOc0jnYRB7pPoW3Q1avDlXpMJNbhBDfnxOBePrBqn+l9
-	zePKVHe7T9QtRuIruIjpQifOWj1wcVz0V2avCRs0xfCb7pfup3zMx0a4Qj5MlNI9OOviXuphovv
-	SNeHoB3jQxRTBosOzpu3HLyyjXj2CoHJO/JSholhGE8tlr8NTKJVFBmFo82zHcpnOTv7BtHc4YR
-	j6qbKxWjrmYtAz75HgMMEPxsw1OqFkvz+Z+IOWnbmvw0R26tjqeyRB+NF0BqMkdObT2529DzBid
-	kxF0eqxidywQWPBBnuk1XEiRiRYkIDwjbizg9evRyCjd4RXex2SPxMgYHLm9coidAgi6fSnW7EN
-	yArm0kzihj1wdDIjFMg5dTQcK/UMHYA7OSasMBoBp/9DwzcGj0MS3p+9L35bpgOCItYsqQxKKzy
-	CJ8fQIEsMJNoIBqHLI8MbFkyEAR8kLlyhTG49cqIb+jKoD4rF4r87VCvBdWAhHnXeg59yHUEfgM
-	VxncRO5HAS29OalA8Jzxi5VPhtyl7dcdNQxTQMmbyIYnsWV4Y+02RLzTd5la9DcjXt7WS5904nW
-	B3AuKCmRGqVZmOqWMxZh0GIsfFI59Sw3dWFzjwP6wl957thjUIOSCEGcgYNWLbKNR24RggSL6Hq
-	XJYtM5Hb9o77psVRqCNE4EIhr9lZj2H3i
-X-Received: by 2002:a05:6214:d87:b0:922:f0e7:5e5e with SMTP id 6a1803df08f44-924358100b4mr77908556d6.4.1797442442162;
-        Wed, 16 Dec 2026 09:34:02 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797442443; x=1798047243;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NdIqoo0Qwd8QRfyGLsvfyny3MSIdAGrVX23uxl6sXn4=;
+        b=LlafSY4RBqgEcvAgUJa9VOGmAV6NVC5+HH7gdLgS2loBYS9+mElY5KmAPw71wF+UK0
+         csv25J75jWVu4C2wQQLvSoy7r0X9DXV+MuR2SdouaK0TUdZX5ldye4VTJDVLHzuJEin9
+         pO1D+xGJAgePxGD8PLeugTotJdObRPqiGnNzHo//y7c5xTYzFkT4epSpu2tZOb5y9J2d
+         HuTGSMTNapOD5QxE9fqOQy2uZStW+QwMwkgFjDSWPXJBX/GYzuTzXatQS1mvDxnkTIn8
+         39HnOW6hCRnngPUNL15LL9aW6qM/TKIK7b4WkgT+XWYpOwBmwCDJ/s3xL2+ne2jBqeb6
+         P9FA==
+X-Gm-Message-State: AB4q+uFAaNBQbGNjpmeRg46yPwyQRU/vkMa/+AMGpRg8Ur5YMqXPMU+5
+	aadxQBCBZZWSZvAU/mmzeMgJg+PNC7QhryaXucAD1fNEZSTzv6jZKKol
+X-Gm-Gg: AZFdTZfc3a6q0Rif3a2nP7zhBY4P3PIGeWBHgdOlD/PVIa1RvHEQ90gQKweEdCDjWlU
+	NvUs974WXyeqzQhDzJDQSha2d4CsY2n2gOZag+DeQ3PsVv2TEUTJWHuAZ4ouY6GvnGRjyA3NZCE
+	IZYpWZICOf52CQM9VDaK/t3zTGN8K6KO6pu/07cpqKPz2dYz92NrCJjHLgSoMtDElpeB92SizTh
+	4Y+FN/VYxsLAn+VCrcFbQyCY8Jt18pWSn0wNF/QyXI0F0kIPzJx/i3DlvNs6PLaM3PGBDgJ17dV
+	020PWW7RsKGIWlW1y+bvE3OsAJ2Lt0yaWr2kad69jgXnRYv/I7/JcCM3kLEO3jeIQDdSTuRQDAr
+	05upH5wFr+0cibU/UTFYJvUepu08kHalxs948Mq1ONleWh3If5ng8gnxUvFg5asYllHIwadQZWp
+	38BIWJ5tYwVtNnsxS1TswJetVZcjoKN+2FQ8wqHJlZrqIaOGPRy3UNWiG+OLSL4PU4ZHXYt3BC7
+	+b4Dj9nfjs7zGCjsNB/CFdSwIKZImW7dl/7u7h/BJGULdZwQyoS1L/paPqeStqmb4aw7Zbv5WyF
+	bKSbWJFPYStvrqU7AF41Yue+m7hvujH/trgYkn5817uc/ktPEseZA6cPVB7aSILRnAlmTox9WD4
+	PBuGuQTiInQ==
+X-Received: by 2002:a05:6214:20c8:b0:921:f43b:ee0a with SMTP id 6a1803df08f44-924355db36dmr79066206d6.1.1797442443320;
+        Wed, 16 Dec 2026 09:34:03 -0800 (PST)
 Received: from [192.168.50.20] ([142.255.23.46])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357d1b4bsm23142926d6.14.2026.12.16.09.34.01
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357d1b4bsm23142926d6.14.2026.12.16.09.34.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 09:34:01 -0800 (PST)
+        Wed, 16 Dec 2026 09:34:02 -0800 (PST)
 From: Connor Abbott <cwabbott0@gmail.com>
-Subject: [PATCH 0/2] drm/msm: Add MSM_PARAM_GMEM_BASE_V2 to fix value
- returned to userspace
-Date: Wed, 16 Dec 2026 12:32:50 -0500
-Message-Id: <20261216-b4-msm-gmem-base-a7xx-v1-0-cbbab670f691@gmail.com>
+Date: Wed, 16 Dec 2026 12:32:51 -0500
+Subject: [PATCH 1/2] drm/msm: Split GMEM base determination from
+ programming
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -95,10 +95,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBBG4auUWTuQibWiVxEXSfytI6RKpkqg9
- O5GXX6L9xYyFIXRsVuo4K2mj6lBNh2lW5hGsF6ayTs/iJeBY8/ZMo8ZmWMwcNjXyge3FRf7XRA
- kau2z4Kr19z2d/7ZXvCPN3xmt6wdWHh/OeQAAAA==
-X-Change-ID: 20261216-b4-msm-gmem-base-a7xx-90310b45a1ec
+Message-Id: <20261216-b4-msm-gmem-base-a7xx-v1-1-cbbab670f691@gmail.com>
+References: <20261216-b4-msm-gmem-base-a7xx-v1-0-cbbab670f691@gmail.com>
+In-Reply-To: <20261216-b4-msm-gmem-base-a7xx-v1-0-cbbab670f691@gmail.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
  Konrad Dybcio <konradybcio@kernel.org>, 
  Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
@@ -113,69 +112,142 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
  Connor Abbott <cwabbott0@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797442441; l=2852;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797442441; l=5644;
  i=cwabbott0@gmail.com; s=20240426; h=from:subject:message-id;
- bh=52pLggaDIvU6/+OY4NyqT9Udwnaa1+eoGk4/cVTbUDA=;
- b=Pr/kRlEy3z0h4Fih4MpEjnkRpxTFN5TfD1Jcgk5pUVoq76OB7Ysp4cL4cDGMoQH8YFy/kuYyW
- ybT5ZnNSL19DyeAq1ms9W7p80YuyGWrH0c10LTLxD7RBzIAiG+T2r9i
+ bh=YVL3d4e7wrpKOKi54F+chsIgMOEfwcNUg//pw5UYLK4=;
+ b=nQBfU/7B3ZUTH45RdekbFYNe5OCIwJs21gw4wY2LjokFYcf894XV48wDQI7r/qNTT9MH6uTx8
+ b7RoOHI1Cx2Aox/ZorXxS3qJjlLKJX+OhBC70jk08FxItkj+2Nrfqir
 X-Developer-Key: i=cwabbott0@gmail.com; a=ed25519;
  pk=dkpOeRSXLzVgqhy0Idr3nsBr4ranyERLMnoAgR4cHmY=
 
-All modern Adreno GPUs have a "GMEM aperture" in UCHE. This is a
-programmable region in UCHE where accesses are redirected to GMEM. The
-kernel programs a base address for the aperture (the "GMEM base") and
-communicates this to userspace via MSM_PARAM_GMEM_BASE.
-
-Currently, we only use the GMEM aperture to read the contents of
-attachments in GMEM as a texture (i.e. framebuffer fetch in GL or input
-attachments in Vulkan). This uses a special tiling in the texture
-descriptor, and it turns out that all the way since A650, this tiling
-makes the HW bypass the GMEM aperture, and the base address of the
-texture is reinterpreted as an offset in GMEM. We assumed this was only
-true on A8xx when bringing up A8xx, but actually this has been broken
-all the way since A650. On A650 (A6xx "gen 3") through A730 (A7xx "gen
-1"), this was hidden because the kernel also started programming the
-GMEM base to 0, but this changed back, with an offset of 16MB on newer
-A7xx. We would've noticed the breakage then, but we forgot to change the
-value returned by MSM_PARAM_GMEM_BASE and the kernel kept returning 0
-even when it wasn't. The two bugs cancelled out and it happened to work.
-
-This all fell apart with mesh shading, which uses GMEM with "normal"
-loads and stores and therefore still uses the GMEM aperture. There may
-be other cases we want to actually use the GMEM aperture in the future
-too.
-
-We can't just fix the value returned by the kernel, because Mesa before
-this MR still relies on the wrong value being returned. We also don't
-want to fix the value forever in Mesa. So we have to add a new
-MSM_PARAM_GMEM_BASE_V2 param. If the kernel doesn't support it, we fix
-it up in Mesa, after the change which makes us correctly ignore it for
-textures. This is kinda ugly, but is the price of backwards
-compatibility. At some point, Mesa can rely on a newer kernel and drop
-support for MSM_PARAM_GMEM_BASE and the kludges for it.
-
-This is the kernel half of the fix. The Mesa half is at [1].
-
-[1] https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/47521
+Create a gmem_base field in adreno_gpu, initialize it, and use it when
+writing the various registers with the base of the GMEM aperture in
+UCHE. This ensures that it will not go out of sync with the parameter
+returned to userspace anymore.
 
 Signed-off-by: Connor Abbott <cwabbott0@gmail.com>
 ---
-Connor Abbott (2):
-      drm/msm: Split GMEM base determination from programming
-      drm/msm: Add MSM_PARAM_GMEM_BASE_V2
-
  drivers/gpu/drm/msm/adreno/a5xx_gpu.c   |  4 ++--
  drivers/gpu/drm/msm/adreno/a6xx_gpu.c   | 16 ++++------------
  drivers/gpu/drm/msm/adreno/a8xx_gpu.c   |  7 ++-----
- drivers/gpu/drm/msm/adreno/adreno_gpu.c | 27 +++++++++++++++++++++++++--
+ drivers/gpu/drm/msm/adreno/adreno_gpu.c | 13 +++++++++++++
  drivers/gpu/drm/msm/adreno/adreno_gpu.h |  2 ++
- include/uapi/drm/msm_drm.h              |  1 +
- 6 files changed, 36 insertions(+), 21 deletions(-)
----
-base-commit: b1aa8624ea18f29fee8ce2f343071d7f7563c54f
-change-id: 20261216-b4-msm-gmem-base-a7xx-90310b45a1ec
+ 5 files changed, 23 insertions(+), 19 deletions(-)
 
-Best regards,
---  
-Connor Abbott <cwabbott0@gmail.com>
+diff --git a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
+index 1a3594b4cf3d..ee22942fd4db 100644
+--- a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
++++ b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
+@@ -785,9 +785,9 @@ static int a5xx_hw_init(struct msm_gpu *gpu)
+ 	gpu_write64(gpu, REG_A5XX_UCHE_WRITE_THRU_BASE, adreno_gpu->uche_trap_base);
+ 
+ 	/* Set the GMEM VA range (0 to gpu->gmem) */
+-	gpu_write64(gpu, REG_A5XX_UCHE_GMEM_RANGE_MIN, 0x00100000);
++	gpu_write64(gpu, REG_A5XX_UCHE_GMEM_RANGE_MIN, adreno_gpu->gmem_base);
+ 	gpu_write64(gpu, REG_A5XX_UCHE_GMEM_RANGE_MAX,
+-		0x00100000 + adreno_gpu->info->gmem - 1);
++		adreno_gpu->gmem_base + adreno_gpu->info->gmem - 1);
+ 
+ 	if (adreno_is_a505(adreno_gpu) || adreno_is_a506(adreno_gpu) ||
+ 	    adreno_is_a508(adreno_gpu) || adreno_is_a510(adreno_gpu)) {
+diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gpu.c b/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
+index b28874ef9576..a01b7a4a6f99 100644
+--- a/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
++++ b/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
+@@ -1187,7 +1187,6 @@ static int hw_init(struct msm_gpu *gpu)
+ 	struct adreno_gpu *adreno_gpu = to_adreno_gpu(gpu);
+ 	struct a6xx_gpu *a6xx_gpu = to_a6xx_gpu(adreno_gpu);
+ 	struct a6xx_gmu *gmu = &a6xx_gpu->gmu;
+-	u64 gmem_range_min;
+ 	unsigned int i;
+ 	int ret;
+ 
+@@ -1282,18 +1281,11 @@ static int hw_init(struct msm_gpu *gpu)
+ 		gpu_write64(gpu, REG_A6XX_UCHE_WRITE_THRU_BASE, adreno_gpu->uche_trap_base);
+ 	}
+ 
+-	if (!(adreno_is_a650_family(adreno_gpu) ||
+-	      adreno_is_a702(adreno_gpu) ||
+-	      adreno_is_a730(adreno_gpu))) {
+-		gmem_range_min = (adreno_is_a740_family(adreno_gpu) ||
+-				  adreno_is_a722(adreno_gpu)) ? SZ_16M : SZ_1M;
++	/* Set the GMEM VA range [gpu->gmem_base:gpu->gmem_base + gpu->gmem - 1] */
++	gpu_write64(gpu, REG_A6XX_UCHE_GMEM_RANGE_MIN, adreno_gpu->gmem_base);
+ 
+-		/* Set the GMEM VA range [0x100000:0x100000 + gpu->gmem - 1] */
+-		gpu_write64(gpu, REG_A6XX_UCHE_GMEM_RANGE_MIN, gmem_range_min);
+-
+-		gpu_write64(gpu, REG_A6XX_UCHE_GMEM_RANGE_MAX,
+-			gmem_range_min + adreno_gpu->info->gmem - 1);
+-	}
++	gpu_write64(gpu, REG_A6XX_UCHE_GMEM_RANGE_MAX,
++		adreno_gpu->gmem_base + adreno_gpu->info->gmem - 1);
+ 
+ 	if (adreno_is_a7xx(adreno_gpu))
+ 		gpu_write(gpu, REG_A6XX_UCHE_CACHE_WAYS, BIT(23));
+diff --git a/drivers/gpu/drm/msm/adreno/a8xx_gpu.c b/drivers/gpu/drm/msm/adreno/a8xx_gpu.c
+index cfd72470f0b6..de6f1ecb5282 100644
+--- a/drivers/gpu/drm/msm/adreno/a8xx_gpu.c
++++ b/drivers/gpu/drm/msm/adreno/a8xx_gpu.c
+@@ -644,7 +644,6 @@ static int hw_init(struct msm_gpu *gpu)
+ 	struct a6xx_gpu *a6xx_gpu = to_a6xx_gpu(adreno_gpu);
+ 	struct a6xx_gmu *gmu = &a6xx_gpu->gmu;
+ 	unsigned int pipe_id, i;
+-	u64 gmem_range_min;
+ 	int ret;
+ 
+ 	ret = a6xx_gmu_set_oob(&a6xx_gpu->gmu, GMU_OOB_GPU_SET);
+@@ -676,10 +675,8 @@ static int hw_init(struct msm_gpu *gpu)
+ 	gpu_write(gpu, REG_A8XX_RBBM_PERFCTR_GPU_BUSY_MASKED, 0xffffffff);
+ 
+ 	/* Setup GMEM Range in UCHE */
+-	gmem_range_min = SZ_64M;
+-	/* Set the GMEM VA range [0x100000:0x100000 + gpu->gmem - 1] */
+-	gpu_write64(gpu, REG_A8XX_UCHE_CCHE_GC_GMEM_RANGE_MIN, gmem_range_min);
+-	gpu_write64(gpu, REG_A8XX_SP_HLSQ_GC_GMEM_RANGE_MIN, gmem_range_min);
++	gpu_write64(gpu, REG_A8XX_UCHE_CCHE_GC_GMEM_RANGE_MIN, adreno_gpu->gmem_base);
++	gpu_write64(gpu, REG_A8XX_SP_HLSQ_GC_GMEM_RANGE_MIN, adreno_gpu->gmem_base);
+ 
+ 	/* Setup UCHE Trap region */
+ 	gpu_write64(gpu, REG_A8XX_UCHE_TRAP_BASE, adreno_gpu->uche_trap_base);
+diff --git a/drivers/gpu/drm/msm/adreno/adreno_gpu.c b/drivers/gpu/drm/msm/adreno/adreno_gpu.c
+index f527ea1aaab9..2c0f4d4dad91 100644
+--- a/drivers/gpu/drm/msm/adreno/adreno_gpu.c
++++ b/drivers/gpu/drm/msm/adreno/adreno_gpu.c
+@@ -1209,6 +1209,19 @@ int adreno_gpu_init(struct drm_device *drm, struct platform_device *pdev,
+ 	adreno_gpu->chip_id = config->chip_id;
+ 	adreno_gpu->gmem = config->info->gmem;
+ 
++	if (adreno_is_a8xx(adreno_gpu)) {
++		adreno_gpu->gmem_base = SZ_64M;
++	} else if (adreno_is_a740_family(adreno_gpu) ||
++		   adreno_is_a722(adreno_gpu)) {
++		adreno_gpu->gmem_base = SZ_16M;
++	} else if (!(adreno_is_a650_family(adreno_gpu) ||
++		     adreno_is_a702(adreno_gpu) ||
++		     adreno_is_a730(adreno_gpu))) {
++		adreno_gpu->gmem_base = SZ_1M;
++	} else {
++		adreno_gpu->gmem_base = 0;
++	}
++
+ 	gpu->allow_relocs = config->info->family < ADRENO_6XX_GEN1;
+ 	gpu->pdev = pdev;
+ 
+diff --git a/drivers/gpu/drm/msm/adreno/adreno_gpu.h b/drivers/gpu/drm/msm/adreno/adreno_gpu.h
+index 5598eb336be2..ddabe063a5f7 100644
+--- a/drivers/gpu/drm/msm/adreno/adreno_gpu.h
++++ b/drivers/gpu/drm/msm/adreno/adreno_gpu.h
+@@ -209,6 +209,8 @@ struct adreno_gpu {
+ 	/* GMEM size available to userspace, see a8xx_gpu_get_slice_info(): */
+ 	uint32_t gmem;
+ 	uint16_t speedbin;
++	/* the base of the GMEM aperture in UCHE. */
++	uint64_t gmem_base;
+ 	const struct adreno_gpu_funcs *funcs;
+ 
+ 	struct completion fault_coredump_done;
+
+-- 
+2.55.0
 
