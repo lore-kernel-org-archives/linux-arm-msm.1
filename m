@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445424;
-	b=JbaO09F+iS09B7+O7L14HnBwqI+4KKsjmHBjzt1W9KPi2OQt6iamSoWEizx5NteIGz8D
-	 YCIuKn3fpdOHer0Bvusb4PtfBTpr350CVti4pwn6HwKsSBl8glJZillnY/nvzouL8FWa1
-	 iqY0jnT4YGpqpSRRGcY/6TtnaKEntwWtkoCF8jM9PcXDlo30kHCoNygXvlEPTSYXMWCFq
-	 9iIuYK2UZhE55rospzVabfnhJP7le6+YhgNzrd7vFOhUz5UzuZLPGx5QZTtpHGb2EhIQl
-	 VxlHFCE5SlDsXWs1uQVOBc8XLNTW5kc668dzcIGbgK9KG/+tsmd+sJxPlB8CTr2dCgg==
+	t=1797445425;
+	b=HF1ERVg0T9UHnzVJo7xDq+E7IwO+KqJPOeB1iksr5NA0ZkMQHmUZVdTUWKNHgwBusCyp
+	 bow+5fc7XvZkFO13TwiJhtBI+Z6nAygHZIC+00euQkDOtFvCf5TGpuj4Jpx2o1P5Igm28
+	 5dOXfXkMTbmCSY2q5R3LEvScm02w+DLxVHwetWxeOEOp+hIfB4+MQXcK3j69erYDhcJ2h
+	 z7VPpo9iumy6/mr03xKg8F7GY9M9q/zTlrEo64ThgQCDjeayWblaDKsbmUX6VrUoWpUp1
+	 XbhgvN9A1Te4UjwS/1UtXEQNCopDCbqAkhkkqQOcgaO0rC+Z4atwZZrJ+2QgXzS67sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445424;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445425;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=dRZJxp6ilxYiS3AANKFjqH8A8aNO80SSu1zU4SRTKH8=;
-	b=Sos3vQgKvV3Y0j8Fv3bx9/lojxBzZknsgVot4LbdWSYYKdfUL+9QTMdnQi72/FnMaUdK
-	 lHDMykeOQ8EwrLkqyXWU7uQNVwBbC8qnmHl7Ht44J81wrPEFPBFXr0oZhWF8zXqCRkFYW
-	 5zpCxsOMy+nz+pnAVy5RLY8d5MiTzLeeNXFrRcoZDUxkA/d64mu7z69VTXhfGnWVFWT2r
-	 ShzO5mWwIyp8Hq0WR/MoTjDFD1vzXrl5JslUv5dN9eA4OUfZALPjDO6c7qpc9CQ+XuOZi
-	 U3uv0N1rJ1tnVPN6SC8GDSebgSD7ApoJvm9B3M0k6V9cRvWGos15/s37aW+z5h4H0gw==
+	bh=STawnH6pvzcwOaUR9SFKUiVgOV25ef/xCrSPzL45pDs=;
+	b=JciluA1sc9cnnDwCkCMzg0p4BhAW5Y0pzU8gA1L5V7imVWr50/3Bg2XJrlRKnt7HBWKa
+	 l0ySluanXXYp/eZd2bHEDkWjoMX2aHT2Alq0RAPVmBZOcaHI9IXFJfjz+La4iq5vQzFrB
+	 il7ToFwGiVTrNCfyKdAurgZ5tAaft2PI4o8lpEPWN51lHuqudiB6bmaMD0Tr2e9cOlMLY
+	 riAneaaaPJUW8n0o5g/Q7bOmXbs15FEPqWjv340HzFPXVs8b8p5q4xZwQ45Ne5VBBv5/z
+	 OSF7ab34YNRR6XBl+Z8hs0ldggpI9kHwCT7X+xAgMa/G8yC2wuwpaTh3eMvLwDUFtKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--mrungta.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DCVBQ0ty;
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vl926S0m;
+	arc=none smtp.remote-ip=209.85.160.69
+Received: from mail-oa1-f69.google.com (mail-oa1-f69.google.com [209.85.160.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F22C5606A68C
-	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 18:23:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F22C5606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC38606A333
+	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 18:23:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EC38606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--mrungta.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DCVBQ0ty
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-389f9f0bdaaso6500326eec.1
-        for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 10:23:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vl926S0m
+Received: by mail-oa1-f69.google.com with SMTP id 586e51a60fabf-4ba0e4ca606so1631929fac.2
+        for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 10:23:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797445423; x=1798050223; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797445424; x=1798050224; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=dRZJxp6ilxYiS3AANKFjqH8A8aNO80SSu1zU4SRTKH8=;
-        b=DCVBQ0tyoNooqK0QQochLtREn0ymqG5yA6g5FsWuzIhRCPPzLw8WtZtXCPgY9riMsd
-         IBD/1Lxo/2BCxVTGJc0QnQSRZc/r2IkvgV9ob1ii0/g20jhroyt2ilyClFLim56M/Wmn
-         2bKyEIu6smxbt0wmYb6YkjjhHgqAYi9dFwarMaYCmvvvRGYiAkYSL+R+GNqHM3JO3Txg
-         Ym96m5f51uC6Unsr19Q/V33JVIB6TXA2lweh6J/itdIH9IaigWKhXgcNQp1ZtiiiBsZj
-         cdPJNzj0lK532dvE5Ryu1VgiYWKHf12sKr24yZTu+eZ7NF9U+TCHzBFHgLO/aw0hEHwr
-         P2qg==
+        bh=STawnH6pvzcwOaUR9SFKUiVgOV25ef/xCrSPzL45pDs=;
+        b=Vl926S0m4tFQQgImspBMW6EsftiKN4lUTqMPSep0xmjHdhxDRVwKyS32cvK8xDGJiB
+         92rK1XemdhBNOipFpWgiWIhMxsaCVaS9jIzEKCoOJ/wYEmFGUsFQA9yza6Ow52l6O7QV
+         zDjIJohqelUGtMN8cgqw1ejbiBGIGFU3eTGtn3YPUagJY18HKkZAC0LGec0VtOGXS/0R
+         8q6r9IGayGjoTn63or+VonzUo5ElE2aa/RwgExys96edKpftRbn0EeFyNpbw1fSUzF9c
+         +Tr+QshIPOF7/gBfHl950WlFoZZRC1QF+DEPYOHYfIZuf9VHiHvA9hdmUZ/JhCzxbmGo
+         e8BA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797445423; x=1798050223;
+        d=1e100.net; s=20260707; t=1797445424; x=1798050224;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dRZJxp6ilxYiS3AANKFjqH8A8aNO80SSu1zU4SRTKH8=;
-        b=YLWpzyKZTVHJwCubcDG1bd1QlGeo3W3NXAXWDli0Pcnw9u9FSSCT8KG6G8mHDCN6RD
-         AHVvHSiuZGinsOWMPhWMQuT53Bbl96MpQO4O3QUynoaB4UZ/3fkDvUXEKCtV5v4q/LqQ
-         MKgSjWruviQRawU6MPBgq5KHZ6AMz96r1Sr9pmjeS4HE21NBlpQmSR1noT2g19R1/xzU
-         aB66pvxYvX/uSmSrZ3QO4/rzfwH8iKqwphHfSRTBNKttLpxNRCezJYlk34tEq0WlzEWL
-         2FxRVzov5cHkONq8eJ3uw0xLlkRrXKhIvw3TMJt12hrkf9ApkOPDVZhMjKMBbPP0g6vc
-         6zow==
-X-Forwarded-Encrypted: i=1; AL+hErHTG+E5bI3yqBbs9Hb5NlalnJg5jfWCqJmAk3CS34FFdC1I3lhKHf1RTUlEi1m91a8ayTxxsJ1XcW7PNPeg@vger.kernel.org
-X-Gm-Message-State: AB4q+uGC1nH7PB4UC1LH/+3WlFo5yBo83je3KJ/toKv0lAP+zQhFVDzd
-	WmoFr8urcuEOicVanxwOzKoUZdU2uhOLig0MLvB/0l2qU5EL0A6uN5cfn7djkJP+fexH6d3ofRj
-	aGrhr9aOzYQ==
-X-Received: from dycnr14-n1.prod.google.com ([2002:a05:7300:e9ce:10b0:385:8165:80dc])
- (user=mrungta job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:f691:b0:389:cbb7:257f
- with SMTP id 5a478bee46e88-38a577d55a8mr3793630eec.26.1797445422594; Wed, 16
- Dec 2026 10:23:42 -0800 (PST)
-Date: Wed, 16 Dec 2026 18:23:36 +0000
+        bh=STawnH6pvzcwOaUR9SFKUiVgOV25ef/xCrSPzL45pDs=;
+        b=w9arfBXVxNAXyueg9dFG+DKWXslSb93WXfnKaQEYl9Cogx5XBLeKHE22F3Agfrex6w
+         urj1k4zTxWVG5WOSkHWX86ihTOgEoo6MMMkbSQakxUgbIVS7npzMPmPBNenuA9zuHJ9O
+         rEIA0lkUy5HsdlV64eHJgaECzTMAZxKiy1XyCcqe6xtGuodAfV0g64+WwyBwuvwvo2Ot
+         hLtHaxBBY4bOks3hoO62PaJTcymVkxjGu9oa2j5cVeX7rM3IpnlFGLBMLtbUoH1pcatD
+         qkpdTbQqRaAVGNwI0cxBgvf3D6R4E5A21n7sn85N8mjNyeVnQ5W9cFNXLZcL4nyslLaf
+         fRxQ==
+X-Forwarded-Encrypted: i=1; AL+hErGWK3qMRXpbUfBJIihIBlXHk2m0HSV7b36LsZQhEPvNuXDYST+pONvmfnhyGh+er+//qYnep5U1h9q2Iftn@vger.kernel.org
+X-Gm-Message-State: AB4q+uG8XYkps4OJij+x3M8UZe+fHiYc22gHymVhekVqAiWRczgLH/wY
+	6W1ofcmffCzJm/7SFQf4QypC4hpGSfoeY9Lghn7b/DSw61K6SNKCjU5yqS15oC2tt47ioFT2ymk
+	EHmpvRFc8fQ==
+X-Received: from oapb43.prod.google.com ([2002:a05:6870:392b:b0:50a:bd22:c752])
+ (user=mrungta job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6870:be95:b0:4b3:fa1d:d8ec
+ with SMTP id 586e51a60fabf-50926b493edmr2927905fac.24.1797445424146; Wed, 16
+ Dec 2026 10:23:44 -0800 (PST)
+Date: Wed, 16 Dec 2026 18:23:37 +0000
 In-Reply-To: <20261216182337.2106581-1-mrungta@google.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216182337.2106581-1-mrungta@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216182337.2106581-5-mrungta@google.com>
-Subject: [PATCH v5 4/5] watchdog: qcom: Avoid bark interrupt during watchdog restart
+Message-ID: <20261216182337.2106581-6-mrungta@google.com>
+Subject: [PATCH v5 5/5] watchdog: qcom: Register pretimeout interrupt as NMI
 From: Mayank Rungta <mrungta@google.com>
 To: Marc Zyngier <maz@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
 	Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>
@@ -92,41 +92,114 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
 	Mayank Rungta <mrungta@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-qcom_wdt_restart() currently programs WDT_BARK_TIME equal to
-WDT_BITE_TIME (128ms). When using the watchdog to restart the system,
-only the hardware reset bite is desired, not a bark pretimeout
-interrupt. AI-assisted patch review (Sashiko) noted that a bark
-interrupt (especially when registered as a pseudo-NMI) could race with
-the bite if watchdog restart is invoked.
+When a system is completely unresponsive due to an interrupt storm or
+deadlocked CPU cores with standard interrupts disabled, a standard
+watchdog pretimeout bark interrupt will fail to execute, preventing the
+pretimeout governor from capturing CPU backtraces before the hardware
+reset bite.
 
-Set WDT_BARK_TIME to the maximum supported timeout (wdd->max_timeout *
-wdt->rate) so the 128ms bite always expires first. This adds no
-runtime overhead and preserves normal restart behavior as a simple
-defensive safeguard.
+Attempt to request and enable the Qualcomm watchdog pretimeout bark
+interrupt as an NMI (or pseudo-NMI). If NMI registration is not
+supported on the platform (e.g. pseudo-NMIs are disabled), gracefully
+fall back to a standard interrupt.
+
+There is currently no safe way to synchronously disable an NMI, so
+there is no safe way to remove the watchdog device or unload the loaded
+module once the NMI is enabled. Make the driver non-removable (via
+builtin_platform_driver() and suppress_bind_attrs) while keeping it
+buildable as a loadable module. Although this also makes the driver
+non-removable when falling back to a standard IRQ, this is acceptable
+in practice because qcom-wdt drives a fixed (non-hotpluggable) SoC
+watchdog expected to remain bound for the lifetime of the system, with
+no production use case for unloading it.
+
+Register the interrupt at the end of probe after
+devm_watchdog_register_device() so there is no failure path after
+request_nmi(), and use plain request_irq() in the fallback path for
+symmetry. Set watchdog_stop_on_unregister() and stop the hardware
+counter if it was already running at boot so a probe failure in the
+fallback request_irq() does not leave an unmonitored watchdog running.
 
 Signed-off-by: Mayank Rungta <mrungta@google.com>
 ---
- drivers/watchdog/qcom-wdt.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/watchdog/qcom-wdt.c | 36 +++++++++++++++++++++++++++++-------
+ 1 file changed, 29 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/watchdog/qcom-wdt.c b/drivers/watchdog/qcom-wdt.c
-index 289e79d8943..41a22046b02 100644
+index 41a22046b02..32a6a743444 100644
 --- a/drivers/watchdog/qcom-wdt.c
 +++ b/drivers/watchdog/qcom-wdt.c
-@@ -131,7 +131,12 @@ static int qcom_wdt_restart(struct watchdog_device *wdd, unsigned long action,
+@@ -259,7 +259,7 @@ static int qcom_wdt_probe(struct platform_device *pdev)
+ 	struct device_node *np = dev->of_node;
+ 	const struct qcom_wdt_match_data *data;
+ 	u32 percpu_offset;
+-	int irq, ret;
++	int irq = 0, ret;
+ 	struct clk *clk;
  
- 	writel(0, wdt_addr(wdt, WDT_EN));
- 	writel(1, wdt_addr(wdt, WDT_RST));
--	writel(timeout, wdt_addr(wdt, WDT_BARK_TIME));
+ 	data = of_device_get_match_data(dev);
+@@ -316,11 +316,6 @@ static int qcom_wdt_probe(struct platform_device *pdev)
+ 		if (irq < 0 && irq != -ENXIO)
+ 			return irq;
+ 		if (irq > 0) {
+-			ret = devm_request_irq(dev, irq, qcom_wdt_isr, 0,
+-					       "wdt_bark", &wdt->wdd);
+-			if (ret)
+-				return ret;
+-
+ 			wdt->wdd.info = &qcom_wdt_pt_info;
+ 			wdt->wdd.pretimeout = 1;
+ 		}
+@@ -355,11 +350,37 @@ static int qcom_wdt_probe(struct platform_device *pdev)
+ 		set_bit(WDOG_HW_RUNNING, &wdt->wdd.status);
+ 	}
+ 
++	watchdog_stop_on_unregister(&wdt->wdd);
++
+ 	ret = devm_watchdog_register_device(dev, &wdt->wdd);
+ 	if (ret)
+ 		return ret;
+ 
+ 	platform_set_drvdata(pdev, wdt);
++
 +	/*
-+	 * We only want the watchdog bite to reset the system, not a bark
-+	 * pretimeout interrupt. Set bark to the maximum supported timeout so
-+	 * the 128ms bite always fires first (even if bark is an NMI).
++	 * Register the bark interrupt at the end of probe after the last
++	 * failable step: request_nmi() has no devm variant or safe synchronous
++	 * teardown once enabled. Use plain request_irq() in the fallback path
++	 * for symmetry since the driver is non-removable.
 +	 */
-+	writel(wdd->max_timeout * wdt->rate, wdt_addr(wdt, WDT_BARK_TIME));
- 	writel(timeout, wdt_addr(wdt, WDT_BITE_TIME));
- 	writel(QCOM_WDT_ENABLE, wdt_addr(wdt, WDT_EN));
++	if (irq > 0) {
++		ret = request_nmi(irq, qcom_wdt_isr, IRQF_NO_AUTOEN,
++				  "wdt_bark", &wdt->wdd);
++		if (ret) {
++			/* Fallback to normal interrupt if NMI not supported */
++			ret = request_irq(irq, qcom_wdt_isr, 0,
++					  "wdt_bark", &wdt->wdd);
++			if (ret) {
++				if (watchdog_hw_running(&wdt->wdd))
++					qcom_wdt_stop(&wdt->wdd);
++				return ret;
++			}
++		} else {
++			enable_nmi(irq);
++		}
++	}
++
+ 	return 0;
+ }
  
+@@ -404,9 +425,10 @@ static struct platform_driver qcom_watchdog_driver = {
+ 		.name		= KBUILD_MODNAME,
+ 		.of_match_table	= qcom_wdt_of_table,
+ 		.pm		= &qcom_wdt_pm_ops,
++		.suppress_bind_attrs = true,
+ 	},
+ };
+-module_platform_driver(qcom_watchdog_driver);
++builtin_platform_driver(qcom_watchdog_driver);
+ 
+ MODULE_DESCRIPTION("QCOM KPSS Watchdog Driver");
+ MODULE_LICENSE("GPL v2");
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
