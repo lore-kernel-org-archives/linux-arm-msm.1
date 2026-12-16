@@ -1,61 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797411328;
-	b=mDh+D45kZdnOl9QlgUzpiA1A9qIHqhDCh2hVTQ4CcV46sPbXxpzBBbHVvmiUhm58gdNu
-	 0L7vWHhwUQqT4lLfc0vliK0P6HVlY7QH/u5qmUZFzNTWTrQ5ut1gDGkpqx2DMouGCv4so
-	 bNiVb9cOtTYFmZj/R5A96qoqqQA0+RkLFDyv4XxSmPutz9/z8l7U8s6dHebNm9QkqArhL
-	 HWr1H3F7wuyZLIJR5CnIb03KpI17mC3+iuxR3ny/PkGOg+lff3VqnclGjPNCrjly6H+ie
-	 Q200vhcgVnI/SsnhHNwUCacNTGzv7WF850Tt8VE5pCzV8ygZ0XTYYgfwUDd/kpHPRSA==
+	t=1797411421;
+	b=iuM6P5oNKiFVl6U69QyqAOE3T/8ON/kk4nquq8Th/csYIIn9GwBE2P5JXnVyajJ0cor4
+	 ZApHqhk2AwqS5ya0MFWp7rDjLKAngfeyFkiDY2pXigzCy09aOo2kmHhQbDF0r9A0XpNil
+	 n0+/higtuovtU791lURmv22xSWf19Z4S0QhTNXfXbKMHxoh2kR4692FkCnZR/ordOKway
+	 +JrmCLdw+//UmGMmbfD2KlvWvHjLn6ezikvIlHknYTnpacWS9mhoo8peQImP662QXun9i
+	 c5sPPLvkvvqnRF+Bh8f8TM07TmuMM9Cjqh2os+wMlFDATQgFmJcNIWDqZ1IeYxdG8EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797411328;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=x5vcKfSyU8S2Iufe7EXRMRD6paRMpMyxQ9nLr4m67e4=;
-	b=kwxlf0z9tWQuLfjUdcG7YaxqOsJwaCEoqyM0+j528Fz9asQKWv53cP6y/AAzz/a0txzA
-	 zUIzUrBlm7IcGQLuiDLw1apUqLCOKPhrWZNtbMXtGvdZ3y6hXBSQF6snZYxMtBorzhuSM
-	 74J4kx60rp8se8QZkpW+HPd4ebVBSSgGLE3z0nnAxtMcrnqqxy8TFg4K2EjcNRAc4QCvp
-	 E/dbBy+4VHgq6j3g109KXXkUsEyDEqPiz0OicgBsRosgW4R8G18OpEw6DnowC+o4xGNCD
-	 VNjspDAdayq2SxVGybrw8+4cDpNrRGi8YXzHWA2qqovsN+rgYQOgcuH2F1GGdx1IfrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411421;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=CB1NBqF2KAYQLD9Sao+b7u77uRI24LO4wRGD7t+wtG8=;
+	b=Z1RZN91MXIQ+IemeaoTQ58S54WwMNmbAAj4z5BSg8ZWHbtr28uTdK6uqtdSTK6xJ5oke
+	 uXcAi3Xku31SDaFCjNZ53eLjFifooHogMG6C4qHD5gfN16anb3iROlngflS3bqNvQbFlx
+	 SeQkpj5ZIuZWQovEGk5ZwQLH5YNj2NvxHifipkvXbyASTRjMeOfZqk7Zo7APqjKle2+wc
+	 UNQ5FETRUb8uVt3ZWenk6JCqWBwMNit4hDnxEiiKE6CakDHn3lCwMYVwaygLBPrPIPTy0
+	 cYG9hX9KJKKJDntdF6q0MtQK5rJyxiIO1kDJN4HuVgHi/JiuW7Ob7GiNfokswdeHZ6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZOHsBXqk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jKGbWvIV;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 576E9606A31F;
-	Wed, 16 Dec 2026 08:55:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0AFD606A320;
+	Wed, 16 Dec 2026 08:56:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0AFD606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZOHsBXqk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13C1B1F00936;
-	Wed, 16 Dec 2026 08:55:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797411328;
-	bh=x5vcKfSyU8S2Iufe7EXRMRD6paRMpMyxQ9nLr4m67e4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZOHsBXqkiEkfE/msj/0VY1GKRlT/wzVxy6nPo9d/T1tZ+rymq16cURFsrSbJf038r
-	 1y07WhwPR3cEgMx+TQSqWVcjUumhZZ7cVbY+Bu+INEYS0e+RJmd7aN5USi2LPh8K/r
-	 te1yg6bZ9O10TAiZxexzh2LK2t3hbnCOtc+UMo/uTDNTvrvovilzNSEyza6dj4DF95
-	 Hyqv03pipxFy+qMTxAkb233fv+WL4WCuMAiK/QTsIrYIZB0/3SdkKd+hZufW9lCdC4
-	 wWSv61Q+SWDeiTnsixQs0brQ94y6dE5vvokOgRcTokgghri7If8AKyfIg6pzin3zok
-	 81Acb8OMqXheQ==
-Date: Wed, 16 Dec 2026 09:55:24 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Roman Linev <admin@mswin.me>
-Cc: andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org, 
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	lumag@kernel.org, jonathan@marek.ca, freedreno@lists.freedesktop.org, 
-	robin.clark@oss.qualcomm.com, dri-devel@lists.freedesktop.org, abhinav.kumar@linux.dev, 
-	jesszhan0024@gmail.com, sean@poorly.run, marijn.suijten@somainline.org, 
-	maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, 
-	simona@ffwll.ch
-Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: sc8180x: Select the v4.0 DSI
- PHYs
-Message-ID: <20261216-sassy-delectable-griffin-f9c09a@quoll>
-References: <20261213102549.870390-1-admin@mswin.me>
- <20261215115827.1302369-1-admin@mswin.me>
- <20261215115827.1302369-3-admin@mswin.me>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jKGbWvIV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=CB
+	1NBqF2KAYQLD9Sao+b7u77uRI24LO4wRGD7t+wtG8=; b=jKGbWvIVVYJmM0LRL8
+	uMbhOrl9Y59wsjaPmMY8oU3dFVW4DiqFtKG9CkXyxcIkf3yYsIWPtM5mdXyCCJTi
+	itNBgpIZEUCddV9ytzVsgGqiLnDgZ+YTVJeBkhrgUs8tab0UDb83uWFfYPOadhT5
+	12TEFnpF14IZqIpLD0cFvBy2E=
+Received: from GHT-5854251031.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3P9MsUiJr1CNnOw--.57435S4;
+	Wed, 16 Dec 2026 16:56:24 +0800 (CST)
+From: Wanquan Zhong <zwq2226404116@163.com>
+To: mhi@lists.linux.dev,
+	linux-arm-msm@vger.kernel.org,
+	netdev@vger.kernel.org
+Cc: Wanquan Zhong <zwq2226404116@163.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Sergey Ryazanov <ryazanov.s.a@gmail.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH v10 2/2] net: wwan: mhi_wwan_ctrl: add ADB channel support
+Date: Wed, 16 Dec 2026 16:56:05 +0800
+Message-ID: <c012e36daebdff47e0b5affeaa76172c05682e2d.1797411130.git.zwq2226404116@163.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1797411130.git.zwq2226404116@163.com>
+References: <cover.1797411130.git.zwq2226404116@163.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -65,56 +72,36 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261215115827.1302369-3-admin@mswin.me>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3P9MsUiJr1CNnOw--.57435S4
+X-Coremail-Antispam: 1Uf129KBjvdXoW7JFWkXF4fur1xKr4kCw45KFg_yoWfCFbEg3
+	4kXF9rJrW3Ja40kr42gF43uryftw10qF4kXFn3trZavry7XFy7W3WkZr4Dtr90yrnruF9r
+	WrnrWa4Fyw1fJjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sR_2Nt7UUUUU==
+X-CM-SenderInfo: h2ztjjaswuikqrrwqiywtou0bp/xtbC8xkGXWsiUjlSRgAA3H
 
-On Tue, Dec 15, 2026 at 02:58:27PM +0300, Roman Linev wrote:
-> Describe both SC8180X DSI PHYs as v4.0, as identified by the
-> downstream SDMshrike device tree.
-> 
-> The generic qcom,dsi-phy-7nm compatible selects the v4.1
-> configuration in the MSM DSI PHY driver. On the Huawei MateBook E
-> Go LTE (gaokun2), this results in a noisy image despite both DSI
-> hosts binding and the CRTC being active.
-> 
-> Use qcom,dsi-phy-7nm-8150 for both PHYs to select the existing
-> v4.0 configuration. This restores readable display output at
-> 1600x2560 at 60 Hz.
-> 
-> Fixes: 494dec9b6f54 ("arm64: dts: qcom: sc8180x: Add display and gpu nodes")
-> Link: https://github.com/yhnu/op7t/blob/611f5f8640441eb3a9da8409017f96d5b84443bb/blu7t/op7-r70/arch/arm64/boot/dts/qcom/sdmshrike-sde.dtsi#L545-L583
-> Signed-off-by: Roman Linev <admin@mswin.me>
-> ---
-> An OpenAI coding assistant compared the sources, prepared this patch
-> and message, and ran the automated follow-up test.
-> 
-> The visual comparison used an out-of-tree board DT on v7.4-rc3.
-> A follow-up RAM boot used this patch unchanged on linux-qclaptops
-> b46f2b89ca3d with both board PHY overrides removed. Both PHY nodes
-> matched the patched Qualcomm tree byte for byte. The live DT showed
-> qcom,dsi-phy-7nm-8150 on both PHYs and DRM reported DSI-1 connected
-> and enabled at 1600x2560, 60 Hz. The second run did not independently
-> verify the image on the panel.
-> 
-> A probe-time PLL lock warning remained during the visual comparison.
-> 
->  arch/arm64/boot/dts/qcom/sc8180x.dtsi | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/arch/arm64/boot/dts/qcom/sc8180x.dtsi b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-> --- a/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-> @@ -3183,7 +3183,7 @@
->  			};
->  
->  			mdss_dsi0_phy: phy@ae94400 {
-> -				compatible = "qcom,dsi-phy-7nm";
-> +				compatible = "qcom,dsi-phy-7nm-8150";
+Bind the MHI "ADB" channel to WWAN_PORT_ADB so userspace can access the
+ADB port through the wwan subsystem.
 
-So this should rather be qcom,sc8180x-dsi-phy-7nm + qcom,dsi-phy-7nm-8150
+Signed-off-by: Wanquan Zhong <zwq2226404116@163.com>
+---
+Unchanged from v7 2/2 (Reviewed-by: Loic Poulain).
 
+ drivers/net/wwan/mhi_wwan_ctrl.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Best regards,
-Krzysztof
+diff --git a/drivers/net/wwan/mhi_wwan_ctrl.c b/drivers/net/wwan/mhi_wwan_ctrl.c
+index a31d8540fbb8..50a3a940357b 100644
+--- a/drivers/net/wwan/mhi_wwan_ctrl.c
++++ b/drivers/net/wwan/mhi_wwan_ctrl.c
+@@ -263,6 +263,7 @@ static const struct mhi_device_id mhi_wwan_ctrl_match_table[] = {
+ 	{ .chan = "DIAG", .driver_data = WWAN_PORT_QCDM },
+ 	{ .chan = "FIREHOSE", .driver_data = WWAN_PORT_FIREHOSE },
+ 	{ .chan = "NMEA", .driver_data = WWAN_PORT_NMEA },
++	{ .chan = "ADB", .driver_data = WWAN_PORT_ADB },
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(mhi, mhi_wwan_ctrl_match_table);
+-- 
+2.53.0
 
