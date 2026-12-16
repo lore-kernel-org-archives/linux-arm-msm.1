@@ -1,110 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438672;
-	b=nP5hdGUaaS0PuIS4fxF2iZnssuUkqT6jOZL9fI7M9rt8LCt++k95FbUWCslA8/POafD6
-	 iicImWUuWUDyO1SJkZa8U/Bfz034EVI2/HPqG9hnjlodyoOUPJXbbiFiXdLGpnYUeSqVn
-	 2xdpiWjYM49GHs4xAH9QylolbjQl/42IF1OVTIqVo1gN/vuJUII/34eebau/4nOFcppo+
-	 JiEZR6FCOifxPeqZo6owyM6lFoqprKmZHwymWJUwTq8WwKmdoQ5iC7DQTbqkOm5s8IaJw
-	 YqAclKhQe+R7fOYODfU1jIpLCDAfh+i0bGUQzlgU7sbwfl06s0AR9qEfhwGXI4VooZw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438672;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797439702;
+	b=3PDEyWJT9pXd5bhqlKnnF4OyY/GMuCx8DXKVmPznzZbv6OTGHag0XTGs9sGqC+xdbHBf
+	 s8CXFnvd23wnICNOzo+EgLTzIOkIRTgpXtHn45nhm8pUWLlssYzp+6QhE03wRHl3WEqLG
+	 k74nZoKT1Jzoc+hewji28nzdMDCiCV95boHg4wd6OnjpgArEmgBeHhBxfhWwDC7eXb1Qz
+	 oO8+BM2GmnC69bpt7ReiTmLQrdy9j0+KWwdVMqfcvtF1mJo50fUa0d8g2PQHKTZyr9IcT
+	 Z3ZMfi1HgQyz5JQRzXtC6HR7sVPoVXY1Ty7xi+bwwodSLEDdDEtBDbj+MduDkn5al6Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439702;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=HHVsIj0RuOxwXETWW41IJcBf/CmGBVbThWHIQXVA+GM=;
-	b=HgAoW8y/UXCf58Xz/qJjmWKXJgQLq3bzpC2r5VFTdDCHnYyBJ3xFg2zV9zbryOCj1BI2
-	 7TTtryHFX/z0bzcyC/m+IOsTM/aNQZl2T49z4Au7OWjoYht0YogfqOLy6pZ1sPQFsShSL
-	 M/ZLZuraetOQ12jsGGDlMGRxd44ee15/du9/W+O9sT2gohabHLQRvYQB5sbh0LBY7FH5j
-	 xb0WVRzISI+qtz5zwUv2giZQSjhwQNOKsnvLP1ml5yPB9mfs/Ydq0r5W8qL/I2MNH6wVz
-	 Sh3UD2dpaWCVrYmbSBZZUbIpdzLOlnYLSjQeeWmxZagpeEHzH1mc5Pd3Dg5mq5+D+uQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=co1wpWOzZPDkk9lpvWvEBEB7Xdgy/rFdGenTuCXJ8Ak=;
+	b=EAyzoQAazQR1A+UDSZmeg4tg3rwCB2djS8kCwt9mHV2QzC8mdjveLGScXCsSlCEzWqeS
+	 G6pzItdan/axy4nubKGeZ++8gOgo9pLLwCjZVCr/xh7Ztoni+GahDiBbry8yz5RiX3lUE
+	 XSNKGkxCqZjYMgsixPd1f0NpsE1ufRbmt8igFmyqqZ9EkoNcHMuDEQ26XLdTyUDrwPse6
+	 LcGjKdBDdzDw7xVNmt0aOiDIqEn+p+TMil0QHOZcF2GAEOmNEh/hm2/+nT0Ebk86m5rR0
+	 0K/riXp/OvDjtEFs2XXj1xdCOu1I/wt9FY+TAlhvcd0KnEy0PivqPvJgfJWZy4UlgLg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TsEGKovY;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LSA3BNOa;
-	arc=none smtp.remote-ip=205.220.168.131
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TcMJ2lp1;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EXBgpFEm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AB62606A31D
-	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 16:31:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AB62606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1119606A322
+	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 16:48:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1119606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TsEGKovY;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LSA3BNOa
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGFp3e51970175
-	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 16:31:10 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TcMJ2lp1;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EXBgpFEm
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGFopNU2893185
+	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 16:48:21 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	HHVsIj0RuOxwXETWW41IJcBf/CmGBVbThWHIQXVA+GM=; b=TsEGKovY9/Xm6m1A
-	i2JiOISWewXTveW2GcAdE6t9Ibk6BiULAbk0ja2FycKJZyr16NUcukwqnsnzXeCu
-	e6hSqZ92jSI6euhveeKRaXS7oNq01QajEwoFmDEgHIZ1Hp9hCw4UDq18vgoSO9JY
-	ajGF398wU0gyqGRYjaiQX615ZVCiAcdqAVWR+t3xF6sbX5dBn0Y9J+3kgRJVoWhJ
-	X8OGq+cMyvvlTf96CnWc9dy8zdI5n2TxprX3Ls7fcehvx6URPX1ZeIcLl9H0VkVu
-	vu3fwYt1RSweeFbaCVvq6a+YivbGN0d2CM+EJb6nlu5q0pZvCkbgcgI/Nnuoy9pf
-	mehVpQ==
-Received: from mail-vk1-f197.google.com (mail-vk1-f197.google.com [209.85.221.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkv9h0jan-1
+	co1wpWOzZPDkk9lpvWvEBEB7Xdgy/rFdGenTuCXJ8Ak=; b=TcMJ2lp1rbuyDNZ6
+	G0gT/3BszCyQ9M9nWpJulXM/5UvNCZbCcKb6HVnYQI4IJZPngTbzKk7/jRnjL1qX
+	Fl7D24Ss6oiKSzlJQPTyDCRUrI1wIu61eNHfAChqVkkpfXtKig5NtfjN9nwm9rkJ
+	tEX8uctPZlrSCJWHXGqNxVVJiYZIfPzzqXBDrm9NBCBmNU373LCW+DmNHUqha7OU
+	A9RFBuSS5iTd+y6VLuTC2zAwq3VevEcOe/hg4YX2E9tpUGLCCaIC0sZ57FtWNEHd
+	gxvtmJSeM5WGeLu1Zni/Uo/6XRy+XgfD17Cl3mNN4BP6f8PQwvW55bl/tSm3D+s7
+	ab9+Aw==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkv9crmw3-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 16:31:10 +0000 (GMT)
-Received: by mail-vk1-f197.google.com with SMTP id 71dfb90a1353d-5f1210f6638so190869e0c.0
-        for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 08:31:10 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 16:48:20 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94b075c37beso420474285a.1
+        for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 08:48:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797439700; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Jf5gN6vt3DJzddbAPj46o4Qp+XTkPigXLa6DzFk6vHogADQEBgHwWqUqgGtverZR0A
+         271EUVXbEvf1A6CmqdZVu85w9tFHNQAZtQZ0mjnAwwq5kS7VjTwev/tWwHkwPR2AY/43
+         eglWwjQoNZba2R0XC43iGXXdHyxve31DG4jCi0tB+vKg8eOSWK2WAxI513lVXmHVhI+i
+         Lpup6pTF1ok241tI1qhAzuiP0R/IzeTcGE3bG2qjv4kmzOG1hg/hkRMnHJw74pOxWMmu
+         XkrEPTt7MMmDo2pCjhwBfgrioDSwolZNWOZdBbQRXuBrZEVGmiJKlUWRYcY3hC01HNUG
+         P8/Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=co1wpWOzZPDkk9lpvWvEBEB7Xdgy/rFdGenTuCXJ8Ak=;
+        fh=MLg+EcPjL9iJ7j+EIZQ9GTXkIvl3jv9F15rz4Wd/uOY=;
+        b=rpcAem+0f+7/7t762/vDygqq5QfcdKvwBViE7lcGG5pzkbG+L52RgZ2DepHpYkSdV5
+         NCTGb2qnEoX0wTFBdQ6r2E/hyUCztwya+3yfXkvN8EFSKNk7wqyv1tSUriWfjZ1LG7Ob
+         1HbpZH6BM7j7GKgC8/ujWBqjl0hqBJqjlzMAbwiuul9nEYhmTl88vyU4WCilkALvyUk0
+         IKnAOzpzKxpEeuAIvR8ZYF8udRVMf43r1+kw1JuLcHN/Q8PpQ2JhPdo3yaPF5w2k1Lzv
+         bGfGLp/avof3mNs99spmmPUts6a2WiQX8mTYY9g+51LMbBvHveAf5IXTJUg3iG6zPRdp
+         WBTQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797438670; x=1798043470; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HHVsIj0RuOxwXETWW41IJcBf/CmGBVbThWHIQXVA+GM=;
-        b=LSA3BNOaPpGNbY4ej5Dh2aSxNu6UO2LWAE4ZDZqPcdFH23bblbFW838+cbP4WLMkt5
-         dfcBD+0u8LC9BftTn6Vi56TXE6EM+8ZAlGZGAbTU1RxEypClRcibYjYPi0fy8q0I9SsP
-         FWYo+u7K8AAkqvfQQfVPy9eKRok7iWtjnX6XZhB9bzclxttdDzRVOE0QdRbHSMoMZmeI
-         YQx6bXLzdW1uRray8hEPP9eOV/hbS4sVkrwDFF0m4p1cTW7LG0Ipl1MuMIBVzkhh0P4F
-         yG5Dll9EaWSONlZo3D/ydHMiOvQDvkTca2M833MuKKr4rZTVbtsJc8Zj4i8NAFQ7RUhu
-         /OSg==
+        d=oss.qualcomm.com; s=google; t=1797439700; x=1798044500; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=co1wpWOzZPDkk9lpvWvEBEB7Xdgy/rFdGenTuCXJ8Ak=;
+        b=EXBgpFEm1wbbFw5H+LoOdz1w9WNxRTecn+Q3LT1K/rouJYXYFmVRhwfMavawKFXKRA
+         LPqWZ8tBTnh/3TPqV3K2cMkYO9sZ1GGgnlIK3LEToP+tmhsVRahN/ufK9Hv9IgO+AAwn
+         RDbbkLjsaMJofIFJsNyCh07leL+j0tpsgHXsJuObvzRdbMK6OGuBjZeCrFeloCW9dlrJ
+         D1fqjiYbjO6miTSQHXlMxLUAa4R6jRqxtJ1/RMfDqaJkV4WdxtOGMW/GlQ+8N3EyXDFq
+         +e/DZ/N9QP0N2ztSEjQiTaJuOvIu+GacFm/1iQZ6fKJvzVmfCJzcBRIc+4lsdb+QqJg4
+         /5Nw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797438670; x=1798043470;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HHVsIj0RuOxwXETWW41IJcBf/CmGBVbThWHIQXVA+GM=;
-        b=0W1Vw1/Susoxh4zaWuOD9mptn7kDsXs4NILxpGVJsHLQ3fd6ArzpCLAqZWRVvC3TiR
-         1P25t3HLyLjYpyQa+qK6b48s+Z2k5LqLCLaG2H8Ucv6XeDZNl1teErT/ZjTlPWOboh99
-         7veXEpg5xeeb+fsjdjtHMwoIQzdPKvni5hRsq0SoRRnK980BCtIEo+GJ2jO7dT1dYQyj
-         3LmsffsEjEYJjseIxs6Ce046TGvPlVzD5k+Y3AZhKA+Bfl9//4GT/3dcTABB3hpDKCVU
-         /TRCoDVCK6I6twM8OzIbDB5u79stNGNpAYCId9HO2SswVhrzb21jC/eKoQ1hwFHKxir0
-         OFhg==
-X-Gm-Message-State: AB4q+uGS4vyt2wNzS/+Qh4l+XkutUnvVftCPCOpukQIjQZJjKxWuIw0z
-	NvSidsTxVUEFskWiqO2EizIzU9+jBH/yNnnY9/H+TZPbS948Ttuj9KwziJ0sgSIROMlk5+NQppi
-	cteqBoL5+NMQS7R16z4FLB+cDEq5UXySz9bouadQRleINldA6HpzxQBGHp1qbACeoG1dT
-X-Gm-Gg: AZFdTZezUBxcUkRe8IN5RRSpvPOejybZfgSFsFSRjgAYYwTl9xquqMbWJ9jbCjy5Co7
-	6wOVS1pCMYQSZbAT172yVemf1ONMndOmDHeYFYz31Z728UyWcd08yW1bNuTZEaAXEus0Sktk5Oc
-	4+5LPZzJiEfPsKEd68dQJSHra3+uAol+YpulaUGuHQ9feRwqZ7j/2Qng+pP6jmLVoyURlCjQwrE
-	SD+6X21UaYUlZ8dSUMiBSYngOqWcrjR0wNnz5m/nQY+vecewswiYlWCElXENrxDHrCmJi3jeJ6y
-	nSimTYIenVlZkABQtbASRVP7VCvt/OMAzrpfrmCXD+jQULJ3ERyXglEOUfAe3dLHTjgHBc5sZrh
-	jt6NQAzJlnIuTEdUqHc7Js5uc2tWMP7SDg4FUK25YfTB6CHqg00IUfrQDL1fYZj94YrtF0aSbju
-	tyu4aA+w==
-X-Received: by 2002:ac5:cdb2:0:b0:5f0:3528:df2 with SMTP id 71dfb90a1353d-5f1ab6c0712mr1815230e0c.5.1797438669672;
-        Wed, 16 Dec 2026 08:31:09 -0800 (PST)
-X-Received: by 2002:ac5:cdb2:0:b0:5f0:3528:df2 with SMTP id 71dfb90a1353d-5f1ab6c0712mr1815190e0c.5.1797438669135;
-        Wed, 16 Dec 2026 08:31:09 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670e901f1sm95425766b.19.2026.12.16.08.31.07
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 08:31:08 -0800 (PST)
-Message-ID: <1501f285-5ac7-4c6e-82b6-29e6e14a7d42@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 17:31:06 +0100
+        d=1e100.net; s=20260707; t=1797439700; x=1798044500;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=co1wpWOzZPDkk9lpvWvEBEB7Xdgy/rFdGenTuCXJ8Ak=;
+        b=YjS1gTARIIlgO+h4nvcKmGtMGXKFKnSlpYJBuIqI0p5i3c+iEmnSBaih/ymAExzfS1
+         GHW9NfUqpAf/M36M+h9QbmG62l1CO5anAzM/NDAGNjwuoF5AiLVuqRq/HowYv8il0SiG
+         LgVKzb+gO6MikuHQ0d2Bg1knPdqWCugBFGdPO8O0aD4AsU6QSrDexFGHa4jQmx1oI/Zk
+         KcI57J+tTCM60x5KDufM0zToYDPvXYXysYYHQktpAQUrC9yUFCPf5VoLSgvTEWBB77gI
+         HvvS/vhlLmImaUdaik4reOu6m6BddCw16t+8BGDTzIpUv7kRD81772uY0VDgX34uWN7F
+         t2Gw==
+X-Forwarded-Encrypted: i=1; AL+hErEYItrlCmvMcwqc4rkZnyJ91/0lAn2X5MMFdeMudgudmuXs5BRt7EX6kXSMzZDEPzamxpPaxanyKiGbRhxi@vger.kernel.org
+X-Gm-Message-State: AB4q+uGOELkL2e35SIw5AZmbdurafXrToB9G2qGh+l3FV3cCh3/XjrOQ
+	nc9UdxYAjKVdTyNw1KGrlYQf6WlU5WAl69bnxr7wRheU8vyRMor+4v7S7mmhf/poL/gw4KTyZwN
+	LOASGmK+UB2d4tZm+5Cz7JzEXcCPaNSsdDl7nj5g1irEBU9+GiBkEm+gs90GwVfk254LrbseR/X
+	5giqg+o3AKNUxVNVyIe3UGaUcGJdeW0Yxh+MbRba4JKvc=
+X-Gm-Gg: AZFdTZczq3uFUmdwiCiHBk5dnRi7OWHy1TWtQ8S3B/bYJlbm77/7kQbtyIiZfr9ATPv
+	djtKh/9EJmJ3kIvyFHg+9yOrQ8jw9T62iH+JUguIlATFcZVRswW8/UudqSib3jz3oPQ2GoMZPdO
+	BDqaP7Q8lon55gnry9+0waqRYGXdzOKvobkLPosWTU1sARBv+IcH2PJwEgMZuxG4cFSWIWCWA84
+	8k7fkXlFrocb4mQpc33VUGpX2ls3eVVvNFWA1w3y3F8O2omU5wz0MYpcGoAAYcPtwK2jnpq5+Kx
+	5PaDvQs7ap0Y+lmsLJtDbYaF8GgnXXOTho45dM4=
+X-Received: by 2002:a05:620a:aa17:b0:946:1219:89ee with SMTP id af79cd13be357-94d480d3530mr474989685a.45.1797439699514;
+        Wed, 16 Dec 2026 08:48:19 -0800 (PST)
+X-Received: by 2002:a05:620a:aa17:b0:946:1219:89ee with SMTP id
+ af79cd13be357-94d480d3530mr474986185a.45.1797439698949; Wed, 16 Dec 2026
+ 08:48:18 -0800 (PST)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -114,110 +129,281 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/2] arm64: dts: qcom: add ASUS Vivobook S16 S3607QA
- (X1P42100)
-To: "Ingo A. Kubbilun" <ingo.kubbilun@gmail.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261205224621.950012-1-ingo.kubbilun@gmail.com>
- <20261205224621.950012-3-ingo.kubbilun@gmail.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261205224621.950012-3-ingo.kubbilun@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfXxQGv2d73pe07
- XrERL/JNDA2MSdGW97KY+snBd9/WkBhxjepEd0D+q0Y2UUsg9OKo3MnMBHVH+PgLYJiGuahPKEx
- qGNxfJPDIkT4ziQlPnxhBU1lZboqEVJlourvGWkkiRvPjvv85wFA5NvaaDHtVN7KvQEr75FKsQu
- v1IIBA2DJPVRNJWhhGx/DGlVzxWNnyD+pe0Y8pPqjTLhfl6zsS0n1rPgQqp+VATFpGZ0x4YFpgj
- 2ffEEIxGziRIvH9l4DrwfoWMpKb0NVXG7rrwEYedEoru7/TE6WTVKk9F2Anyk7LtEHjcIN+tluR
- Ath0X2kHzPRfJioNB1Oycxl3ptik4NMBmUY52Rq0+cyozkNWsDdd1B2X0v7Fy4kRtc5MPO+cg0G
- VrhQL3GQ1vhou8HEVGfyqY38jEBVn9S7CJHARHQcexfoj9gWF8HoPrHrj10qBtZJkdSNmYv22gE
- zrGfaIifDWSgZb/BFcQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX7jpJmSXEdLXX
- VLbX0el464XYA+vYxf90AjjJL4mZen/bvCnZHFxmRb5D47MHTVqSON6x5i/8L5HuUvfF9+tfTB9
- kjdDNy1FbP8Aay2AwldXbW66/XUYRPw=
-X-Authority-Analysis: v=2.4 cv=Xv5vqlF9 c=1 sm=1 tr=0 ts=6b22bcce cx=c_pps
- a=JIY1xp/sjQ9K5JH4t62bdg==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=eEmxqzp-_tUZlMh8pKAA:9 a=QEXdDO2ut3YA:10 a=tNoRWFLymzeba-QzToBc:22
-X-Proofpoint-ORIG-GUID: iNrW4y59-nmk-oBs7yy3AMNE7PPXjGD6
-X-Proofpoint-GUID: iNrW4y59-nmk-oBs7yy3AMNE7PPXjGD6
+References: <cover.1797411130.git.zwq2226404116@163.com> <485f1c4ac4569826d3e27042e8947e7549cd1355.1797411130.git.zwq2226404116@163.com>
+In-Reply-To: <485f1c4ac4569826d3e27042e8947e7549cd1355.1797411130.git.zwq2226404116@163.com>
+From: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 17:48:08 +0100
+X-Gm-Features: Aa3M54r8gxtmA7FKTTjPiup774YpalInfMKH25BeiIxeniVcbt3I2f3jrk2BBAI
+Message-ID: <CAFEp6-0Ovq7sF3Uoj7E+8DK8YQnNOLXEgFTH=+-t3km5-ktAwg@mail.gmail.com>
+Subject: Re: [PATCH v10 1/2] bus: mhi: pci_generic: add Rolling Wireless
+ RW135R-GL and RW151 support
+To: Wanquan Zhong <zwq2226404116@163.com>
+Cc: mhi@lists.linux.dev, linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
+        Sergey Ryazanov <ryazanov.s.a@gmail.com>,
+        Johannes Berg <johannes@sipsolutions.net>,
+        Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S . Miller" <davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Authority-Analysis: v=2.4 cv=G+aJgNk5 c=1 sm=1 tr=0 ts=6b22c0d4 cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=YMgV9FUhrdKAYTUUvYB2:22 a=Byx-y9mGAAAA:8 a=VsRPBQn_YAjjwQw9mr8A:9
+ a=QEXdDO2ut3YA:10 a=PEH46H7Ffwr30OY-TuGO:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2NiBTYWx0ZWRfXwLblwnm5E7E7
+ OGpggBxXdkZrpaJXoIlqdXx7klcmOqmrxPx5zGoDamf1vFyVKsEkguhdS8rdK54oCXRTlCvu8BA
+ C1fbYEAy9atquhh7NDKayXObj5r6Qis=
+X-Proofpoint-ORIG-GUID: 4XDD8hWEW0RF2L-A88cHevaun98iK-36
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2NiBTYWx0ZWRfX0mhpLFG28hEl
+ Wu4ENts3mz1ia0kxbfl3oED2A6ANdZavnelwmQfs66aBuxAaummTmlPum70K27EThoiT65TWQi3
+ vrgvSY2k7L7/ENqecisYm6ZhTbwzoW2W4K6CxPVW8zpjlsPXx3KUdLwZdNLVb4OmdbmaWxdB8FE
+ +9AyYDB4R2eaArb6foyHzzWavaZYhVUzvmNuBeU3fl/oK4OiNmcVNfxsSxCHXT6dnJQEZtV+eKo
+ BwSvztH7fXixxQC19cKpPHfWWMqBxDVHDYD5R7g8ZwZWDHRa+0lkxjs3n9UxX2vF7ivt/pujyGD
+ 1WOr2/HbF8d7+kw6K7iGUu8CZu6qGZkJv/7bPF6n3soqSBMpF2me0FpM6El0IYNMyutSMGgAtQt
+ DHmUIllbW0tKO8zH6l7iNIkmEvkB/CwEuVRKjQPPc8J16S9SSgyf1IlicChEql8oUaz++c+IXUa
+ f55Yl4NJxr1nfvM3mIw==
+X-Proofpoint-GUID: 4XDD8hWEW0RF2L-A88cHevaun98iK-36
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 priorityscore=1501 clxscore=1015 impostorscore=0 malwarescore=0
- adultscore=0 suspectscore=0 bulkscore=0 lowpriorityscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160065
+ malwarescore=0 clxscore=1015 adultscore=0 priorityscore=1501
+ lowpriorityscore=0 phishscore=0 impostorscore=0 bulkscore=0 suspectscore=0
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612160066
 
-On 12/5/26 11:45 PM, Ingo A. Kubbilun wrote:
-> Add the device tree for the ASUS Vivobook S 16 S3607QA, a 16" laptop
-> based on the Snapdragon X X1-26-100 (X1P42100, Purwa): BOE eDP panel
-> with PMIC PWM backlight, Adreno X1-45, WCN6855 NFA765 Wi-Fi/BT,
-> 2x WSA8845 speakers and a WCD9385 headset codec, NVMe, USB-A, USB-C
-> and HDMI. Also add the EL2 variant.
+Hello,
 
-[...]
+On Wed, Dec 16, 2026 at 9:56=E2=80=AFAM Wanquan Zhong <zwq2226404116@163.co=
+m> wrote:
+>
+> Add MHI PCIe device configuration for Rolling Wireless modules:
+>
+> - RW135R-GL (Qualcomm sdx35): SAHARA, DIAG, MBIM, DUN, FIREHOSE, ADB,
+>   NMEA and IP_HW0
+> - RW151 (Qualcomm sdx75): MBIM-based config for most SKUs
+> - RW151 SP (2099:1502): QMI on channels 14/15 instead of MBIM
+>
+> Share one channel, event and controller config for RW135R-GL and RW151
+> MBIM SKUs. Keep separate channel and event tables for the SP variant so
+> SP-only tuning does not affect other Rolling modules.
+>
+> Register PCI_DEVICE_SUB on QCOM 0x011a and 0x0309 using
+> PCI_VENDOR_ID_ROLLING_WIRELESS: PCI_ANY_ID sub-device where the MHI layou=
+t
+> matches the MBIM config (same approach as Foxconn T99W696 in this file);
+> explicit 1502 before the wildcard for the QMI SP SKU. HP OEM sub-vendor
+> 0x103c sub-devices 0x8fb8 and 0x8fb4 use the RW151 MBIM config.
+>
+> Add PCI_VENDOR_ID_ROLLING_WIRELESS to pci_ids.h and use it in the ID
+> table.
+>
+> Use Rolling-specific EDL firmware paths under qcom/sdx35/rolling/ and
+> qcom/sdx75/rolling/.
+>
+> Tested-on: Rolling RW135R-GL hardware (MHI probe, MBIM, DIAG, ADB,
+> suspend-to-RAM)
+> Tested-on: Rolling RW151 hardware (MHI probe, MBIM, DIAG, ADB,
+> suspend-to-RAM)
+>
+> Signed-off-by: Wanquan Zhong <zwq2226404116@163.com>
+> ---
+>  drivers/bus/mhi/host/pci_generic.c | 120 +++++++++++++++++++++++++++++
+>  include/linux/pci_ids.h            |   2 +
+>  2 files changed, 122 insertions(+)
+>
+> diff --git a/drivers/bus/mhi/host/pci_generic.c b/drivers/bus/mhi/host/pc=
+i_generic.c
+> index b636e2c23b4d..36e2b5ef8c18 100644
+> --- a/drivers/bus/mhi/host/pci_generic.c
+> +++ b/drivers/bus/mhi/host/pci_generic.c
+> @@ -948,6 +948,112 @@ static const struct mhi_pci_dev_info mhi_netprisma_=
+fcun69_info =3D {
+>         .sideband_wake =3D true,
+>  };
+>
+> +static const struct mhi_channel_config mhi_rolling_generic_channels[] =
+=3D {
+> +       MHI_CHANNEL_CONFIG_UL_SBL(2, "SAHARA", 32, 0),
+> +       MHI_CHANNEL_CONFIG_DL_SBL(3, "SAHARA", 32, 0),
+> +       MHI_CHANNEL_CONFIG_UL(4, "DIAG", 64, 1),
+> +       MHI_CHANNEL_CONFIG_DL(5, "DIAG", 64, 1),
+> +       MHI_CHANNEL_CONFIG_UL(12, "MBIM", 32, 0),
+> +       MHI_CHANNEL_CONFIG_DL(13, "MBIM", 32, 0),
+> +       MHI_CHANNEL_CONFIG_UL(32, "DUN", 32, 0),
+> +       MHI_CHANNEL_CONFIG_DL(33, "DUN", 32, 0),
+> +       MHI_CHANNEL_CONFIG_UL_FP(34, "FIREHOSE", 32, 0),
+> +       MHI_CHANNEL_CONFIG_DL_FP(35, "FIREHOSE", 32, 0),
+> +       MHI_CHANNEL_CONFIG_UL(36, "ADB", 32, 0),
+> +       MHI_CHANNEL_CONFIG_DL(37, "ADB", 32, 0),
+> +       MHI_CHANNEL_CONFIG_UL(60, "NMEA", 32, 0),
+> +       MHI_CHANNEL_CONFIG_DL(61, "NMEA", 32, 0),
+> +       MHI_CHANNEL_CONFIG_HW_UL(100, "IP_HW0", 128, 2),
+> +       MHI_CHANNEL_CONFIG_HW_DL(101, "IP_HW0", 128, 3),
 
+Have you tested this? I'm asking because devices configured to use
+MBIM for the control path are generally expected to expose IP_HW0_MBIM
+channels to transport MBIM data frames as well.
 
-> +	sound {
-> +		compatible = "qcom,x1e80100-sndcard";
-> +		model = "X1P42100-ASUS-Vivobook-S16";
-> +		audio-routing = "SpkrLeft IN", "WSA WSA_SPK1 OUT",
-> +				"SpkrRight IN", "WSA WSA_SPK2 OUT",
-> +				"IN1_HPHL", "HPHL_OUT",
-> +				"IN2_HPHR", "HPHR_OUT",
-> +				"AMIC2", "MIC BIAS2",
-> +				"VA DMIC0", "MIC BIAS1",
-> +				"VA DMIC1", "MIC BIAS1",
-> +				"VA DMIC0", "VA MIC BIAS1",
-> +				"VA DMIC1", "VA MIC BIAS1",
+Typically, the configurations are either QMI + IP_HW0 (QMAP) or MBIM +
+IP_HW0_MBIM.
 
-see
-
-Fixes: b49e37de8e70 ("arm64: dts: qcom: x1e80100-crd: Drop duplicate DMIC supplies")
-
-[...]
-
-
-> +&cpu0_0_btm_thermal {
-> +	polling-delay-passive = <250>;
+> +};
 > +
-> +	trips {
-> +		cpu0_0_btm_alert: cpu-alert {
-> +			temperature = <90000>;
-> +			hysteresis = <2000>;
-> +			type = "passive";
-> +		};
-> +	};
+> +static struct mhi_event_config mhi_rolling_generic_events[] =3D {
+> +       MHI_EVENT_CONFIG_CTRL(0, 128),
+> +       MHI_EVENT_CONFIG_DATA(1, 128),
+> +       MHI_EVENT_CONFIG_HW_DATA(2, 1024, 100),
+> +       MHI_EVENT_CONFIG_HW_DATA(3, 2048, 101),
+> +};
 > +
-> +	cooling-maps {
-> +		map0 {
-> +			trip = <&cpu0_0_btm_alert>;
-> +			cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
-> +						 <&cpu1 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
-> +						 <&cpu2 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
-> +						 <&cpu3 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
-
-All the '<'s should be aligned. But as sashiko suggests, you could
-drop this and instead wire up a skin temperature sensor
-(thermistor read out via a PMIC ADC)
-
-[...]
-
-> +&i2c3 {
-> +	clock-frequency = <400000>;
-> +	status = "okay";
-
-Keep a \n before 'status' please, file-wide
-
-Konrad
+> +static const struct mhi_controller_config modem_rolling_generic_config =
+=3D {
+> +       .max_channels =3D 128,
+> +       .timeout_ms =3D 8000,
+> +       .num_channels =3D ARRAY_SIZE(mhi_rolling_generic_channels),
+> +       .ch_cfg =3D mhi_rolling_generic_channels,
+> +       .num_events =3D ARRAY_SIZE(mhi_rolling_generic_events),
+> +       .event_cfg =3D mhi_rolling_generic_events,
+> +};
+> +
+> +static const struct mhi_pci_dev_info mhi_rolling_rw135r_info =3D {
+> +       .name =3D "rolling-rw135r",
+> +       .edl =3D "qcom/sdx35/rolling/prog_firehose_ddr.elf",
+> +       .config =3D &modem_rolling_generic_config,
+> +       .bar_num =3D MHI_PCI_DEFAULT_BAR_NUM,
+> +       .dma_data_width =3D 32,
+> +       .mru_default =3D 32768,
+> +       .sideband_wake =3D false,
+> +       .edl_trigger =3D true,
+> +};
+> +
+> +static const struct mhi_pci_dev_info mhi_rolling_rw151_info =3D {
+> +       .name =3D "rolling-rw151",
+> +       .edl =3D "qcom/sdx75/rolling/prog_firehose_lite.elf",
+> +       .config =3D &modem_rolling_generic_config,
+> +       .bar_num =3D MHI_PCI_DEFAULT_BAR_NUM,
+> +       .dma_data_width =3D 32,
+> +       .mru_default =3D 32768,
+> +       .sideband_wake =3D false,
+> +       .edl_trigger =3D true,
+> +};
+> +
+> +static const struct mhi_channel_config mhi_rolling_rw151_sp_channels[] =
+=3D {
+> +       MHI_CHANNEL_CONFIG_UL_SBL(2, "SAHARA", 32, 0),
+> +       MHI_CHANNEL_CONFIG_DL_SBL(3, "SAHARA", 32, 0),
+> +       MHI_CHANNEL_CONFIG_UL(4, "DIAG", 64, 1),
+> +       MHI_CHANNEL_CONFIG_DL(5, "DIAG", 64, 1),
+> +       MHI_CHANNEL_CONFIG_UL(14, "QMI", 32, 0),
+> +       MHI_CHANNEL_CONFIG_DL(15, "QMI", 32, 0),
+> +       MHI_CHANNEL_CONFIG_UL(32, "DUN", 32, 0),
+> +       MHI_CHANNEL_CONFIG_DL(33, "DUN", 32, 0),
+> +       MHI_CHANNEL_CONFIG_UL_FP(34, "FIREHOSE", 32, 0),
+> +       MHI_CHANNEL_CONFIG_DL_FP(35, "FIREHOSE", 32, 0),
+> +       MHI_CHANNEL_CONFIG_UL(36, "ADB", 32, 0),
+> +       MHI_CHANNEL_CONFIG_DL(37, "ADB", 32, 0),
+> +       MHI_CHANNEL_CONFIG_UL(60, "NMEA", 32, 0),
+> +       MHI_CHANNEL_CONFIG_DL(61, "NMEA", 32, 0),
+> +       MHI_CHANNEL_CONFIG_HW_UL(100, "IP_HW0", 128, 2),
+> +       MHI_CHANNEL_CONFIG_HW_DL(101, "IP_HW0", 128, 3),
+> +};
+> +
+> +/* SP (2099:1502): same as generic today; kept separate so SP-only tunin=
+g
+> + * does not affect MBIM SKUs sharing mhi_rolling_generic_events.
+> + */
+> +static struct mhi_event_config mhi_rolling_rw151_sp_events[] =3D {
+> +       MHI_EVENT_CONFIG_CTRL(0, 128),
+> +       MHI_EVENT_CONFIG_DATA(1, 128),
+> +       MHI_EVENT_CONFIG_HW_DATA(2, 1024, 100),
+> +       MHI_EVENT_CONFIG_HW_DATA(3, 2048, 101),
+> +};
+> +
+> +static const struct mhi_controller_config modem_rolling_rw151_sp_config =
+=3D {
+> +       .max_channels =3D 128,
+> +       .timeout_ms =3D 8000,
+> +       .num_channels =3D ARRAY_SIZE(mhi_rolling_rw151_sp_channels),
+> +       .ch_cfg =3D mhi_rolling_rw151_sp_channels,
+> +       .num_events =3D ARRAY_SIZE(mhi_rolling_rw151_sp_events),
+> +       .event_cfg =3D mhi_rolling_rw151_sp_events,
+> +};
+> +
+> +static const struct mhi_pci_dev_info mhi_rolling_rw151_sp_info =3D {
+> +       .name =3D "rolling-rw151",
+> +       .edl =3D "qcom/sdx75/rolling/prog_firehose_lite.elf",
+> +       .config =3D &modem_rolling_rw151_sp_config,
+> +       .bar_num =3D MHI_PCI_DEFAULT_BAR_NUM,
+> +       .dma_data_width =3D 32,
+> +       .mru_default =3D 32768,
+> +       .sideband_wake =3D false,
+> +       .edl_trigger =3D true,
+> +};
+> +
+>  /* Keep the list sorted based on the PID. New VID should be added as the=
+ last entry */
+>  static const struct pci_device_id mhi_pci_id_table[] =3D {
+>         {PCI_DEVICE(PCI_VENDOR_ID_QCOM, 0x0116),
+> @@ -961,6 +1067,9 @@ static const struct pci_device_id mhi_pci_id_table[]=
+ =3D {
+>         /* Telit FE912C04 (sdx35) */
+>         { PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x011a, 0x1c5d, 0x2045),
+>                 .driver_data =3D (kernel_ulong_t) &mhi_telit_fe912c04_inf=
+o },
+> +       /* Rolling RW135R-GL (sdx35), MBIM SKUs same MHI layout */
+> +       { PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x011a, PCI_VENDOR_ID_ROLLIN=
+G_WIRELESS, PCI_ANY_ID),
+> +               .driver_data =3D (kernel_ulong_t) &mhi_rolling_rw135r_inf=
+o },
+>         { PCI_DEVICE(PCI_VENDOR_ID_QCOM, 0x011a),
+>                 .driver_data =3D (kernel_ulong_t) &mhi_qcom_sdx35_info },
+>         { PCI_DEVICE(PCI_VENDOR_ID_QCOM, 0x0304),
+> @@ -995,6 +1104,17 @@ static const struct pci_device_id mhi_pci_id_table[=
+] =3D {
+>         /* Telit FE990B40 (sdx72) */
+>         { PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x0309, 0x1c5d, 0x2025),
+>                 .driver_data =3D (kernel_ulong_t) &mhi_telit_fe990b40_inf=
+o },
+> +       /* Rolling RW151 (sdx75), SP variant (QMI); before MBIM wildcard =
+*/
+> +       { PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x0309, PCI_VENDOR_ID_ROLLIN=
+G_WIRELESS, 0x1502),
+> +               .driver_data =3D (kernel_ulong_t) &mhi_rolling_rw151_sp_i=
+nfo },
+> +       /* Rolling RW151 (sdx75), MBIM SKUs same MHI layout */
+> +       { PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x0309, PCI_VENDOR_ID_ROLLIN=
+G_WIRELESS, PCI_ANY_ID),
+> +               .driver_data =3D (kernel_ulong_t) &mhi_rolling_rw151_info=
+ },
+> +       /* Rolling RW151 (sdx75), HP variant */
+> +       { PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x0309, 0x103c, 0x8fb8),
+> +               .driver_data =3D (kernel_ulong_t) &mhi_rolling_rw151_info=
+ },
+> +       { PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x0309, 0x103c, 0x8fb4),
+> +               .driver_data =3D (kernel_ulong_t) &mhi_rolling_rw151_info=
+ },
+>         { PCI_DEVICE(PCI_VENDOR_ID_QCOM, 0x0309),
+>                 .driver_data =3D (kernel_ulong_t) &mhi_qcom_sdx75_info },
+>         /* QDU100, x100-DU */
+> diff --git a/include/linux/pci_ids.h b/include/linux/pci_ids.h
+> index 63774ae2bf71..e4c5eb9fa3a1 100644
+> --- a/include/linux/pci_ids.h
+> +++ b/include/linux/pci_ids.h
+> @@ -2644,6 +2644,8 @@
+>  #define PCI_DEVICE_ID_SPACEMIT_K1      0x0001
+>  #define PCI_DEVICE_ID_SPACEMIT_K3      0x0002
+>
+> +#define PCI_VENDOR_ID_ROLLING_WIRELESS 0x2099
+> +
+>  #define PCI_VENDOR_ID_PICOHEART                0x20fa
+>
+>  #define PCI_VENDOR_ID_HINT             0x3388
+> --
+> 2.53.0
+>
