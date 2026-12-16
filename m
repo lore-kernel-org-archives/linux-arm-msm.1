@@ -1,50 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797391603;
-	b=tTB119GHuYXwrvCJ/eK5XA+AUOk6XII09L505TzIcu1izFtsE8iSnRxwqJ40Pz5NmRnd
-	 Lf+hUOD/ZCf21mFdJ/wGykVDTTLfK3i9ltYcima/6E0ySa4k+dx2Iq0jx9c5PvLofsSh4
-	 IYtkBE/CFxAqvuPh9zVhqGM779fxQRzEg3TfdlL0ptX34dZobDqvJdCqDUQjgZCJGFBXt
-	 KZtWlu7BUYFGK1sH+bH1DemQ7MtVcv8BETn/uE1G9RHEwtl1HHAEyUvsrNnJELklEetBg
-	 fCV8rkatMEB1JaHsI2iJxH5OcHtp/JvzOW1yuVoE40smefoSzJY7h6CaPLab3ISzuHQ==
+	t=1797392553;
+	b=TTfn28FS2+oRAXSthIEH/ctDWur7GPCCnqEwRrF8UNE4L53E1BSThmBWHur8GMpNRSC5
+	 GizQLvNbKzkjO+jGzvB9t4ho3fj9F32UwFmdi3RJJgDBNvamILlVTkLnpSqsPYdi/GFta
+	 GnuHvJ9bdqPy6XAiMbKGv264I3Ymmur4GR6ImtHTt4odKSQzyWb5sojLq8/SPFZG9ZH6e
+	 SHxXATXObsT6YcAxJn95d8anFtZbQBYIcoUlnVpHDG7cM6QNQBIAzKV/PvWbmPgXsG5b1
+	 0zz9G7oHXpmSVMMxsJ07gkh/xuaomahO7WzDcSEQLI5SSYnd2WHRDBiaQoApnDagQUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797391603;
-	h=Received:DKIM-Signature:Received:Content-Type:Mime-Version:Subject:
-	 From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
-	 References:To:X-Mailer;
-	bh=oW+ZUjV03JGvOEROxBjvDjhIy3i+r5vwnWMwReUkw1o=;
-	b=KiXoVKIeFJiW0JLlQGrX6LzzDj0QJfAhWXbuhVaLu1k99dH+je3YG+LttXc/vt7ED85i
-	 UYsa1xooe3dM1BUqdYewhCxj8TyvBS6M6huaO82SfOmy8wIIcM2qfVHbrEXzWcGjF6wZH
-	 fv6ho1k2XTGbi4QBAOjdFjtTM8eo9Cfkzt6Ickezof5MhRlthfhzZhbiq0peTWiV6yTbx
-	 PeCo7AHfGdrSIyLozOwIZaMCfUFvZt09XzEbD6cop3dstEl16Hu9z9KqBO1XsdgUuFAcT
-	 1GxL6IdXBMv+vIGYsh/f0g/cj/TCKEfTmxbMSeM1RN8qg2iq9U6aTYNFvxKCL6AbHig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797392553;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=FnZV79w+npzVFrxSb6ZiEGxALYg8I+P6YUdxcj4LDf4=;
+	b=1BA0gyeq+0wU9izy+scZKFtlCI/JKH6n2/qimm1iV1dQZmWgFVBJfJyddFpcdJ3qhJ5v
+	 tX5d10fUiHbucTxfCornQ6mWpfNegJ8DLXHVFw90pj6/Z7EJ5jOb6GzNbZ4EP3fekYHee
+	 TglIXV+b2bTvx574Uui1B2XyjlV5Cvmrg4uTPbhYA0OWqJ1/Ncun3ZJ8YVlM4jnZFfebu
+	 TQazBEZ4kxpf62feObqxQiCoZBIGng1BqAiw9VsXCnAVKytDYDDtsZ/eW4bLw+w6XLkDX
+	 6sBqwDu2IzbN2HD0+xuvbK1x5xyzyo00LqOf+ygX3FOKkztKecC0qEqM1BFanbFCSpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aFBVhYdg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OWN7gcTJ;
+	arc=none smtp.remote-ip=209.85.160.200
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00E8B606A31D;
-	Wed, 16 Dec 2026 03:26:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9D7C606A321
+	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 03:42:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9D7C606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aFBVhYdg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1AE41F00936;
-	Wed, 16 Dec 2026 03:26:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797391602;
-	bh=oW+ZUjV03JGvOEROxBjvDjhIy3i+r5vwnWMwReUkw1o=;
-	h=Subject:From:In-Reply-To:Date:Cc:References:To;
-	b=aFBVhYdgTz3AhCiYtvmpRYewYSnUtQr5wfksq3js40iyu27NBXgN/7w+2bHMGOIlr
-	 qz0TaTL53v73S/AurjLwEPvuml6694UsdJPh4/eZBb/f9elzI+apYMH5disUmAfNFq
-	 oRF3q1M26dD7Yne4MpWDu7hCzWSlcmlTu1mrtyrffjx0zSVMpUZuHAOT6MWg5bHBWK
-	 ZSP2FmAmaGdX0vnB5O6Jywh/Gv8trrF9ZvGKs1XrYoCJwqZ/YaR6nWu2PuUbLL3547
-	 pAx4MFwM00cSxoVbxyL+VXuZj511GYMyAkmP1jbzbk5m4n5VEdL30mk3B7AgeX1YJT
-	 BDXp4IT5CGsfg==
-Received: from smtpclient.apple (localhost [127.0.0.1])
-	by Daniels-MacBook-Air-2.local (Postfix) with ESMTP id 950946A54854;
-	Wed, 16 Dec 2026 00:26:39 -0300 (-03)
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OWN7gcTJ
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55effa881b1so21043791cf.0
+        for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 19:42:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797392552; x=1797997352; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=FnZV79w+npzVFrxSb6ZiEGxALYg8I+P6YUdxcj4LDf4=;
+        b=OWN7gcTJ9iITJ61LB1jB+bNiGz1H4fXaD+5FM1Kny6/esLzbbOhlxHlqlyteTeh+Dc
+         2O5tgmzUYuRjYwA+4sG6TxTCZuBAbIe1CYgs2aBtGbOmvIwA8miH6e9zHcYJe6geqrnz
+         DM5U/EuafLKaBqsjPlWuvla+Yo4XB+73roM9/hoQ+5ljflLy12hRIYCxQkAug1Ks+gvH
+         sMV6UnyMYiPwPeLP0BZXA0kOLUt21S/BEjUvAjLZqbWYexAaSAjZmRU1wn+IQzjDf+UE
+         jkVKXfznZmkGZUbu+QKqMACTKQF6Z3Z/vIBmMhKYG/pI/R9EsFNBiJIZRxD7N6SunhFD
+         oyaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797392552; x=1797997352;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FnZV79w+npzVFrxSb6ZiEGxALYg8I+P6YUdxcj4LDf4=;
+        b=PD1Vyq6MtAj8uhWbRl6xVwqbeoyBmo1CzjM8WvAksxUnRKHRosj1g9HpDiMqxccM9w
+         lJiSQrSzfdqOD2RH6J4yDw0DVWckZ5SKyZ4JJNotK9PU9ysrHLWnjwzYxhFBHLhRUtBi
+         ERDIkWGmI1DxSY64mfTgiOgMWGFwFTlrkxOPeX/TA/1Xjf+yhn3HDLU7Sw1n3Kgc0R+P
+         /3JUde8seh56vgb6pXVOPRUz1a9FcgBpXqmpfN+1ETi43EDcUSryCiId7x6xsiFD6qjo
+         TSWrVY61JXRB7+HqTfq9bfptDHSDziLMDy2kEym10hATdJ0sRhXdcSgEDbAaSS4+IyDn
+         wjjQ==
+X-Forwarded-Encrypted: i=1; AL+hErGqrqXu8dLA68I1QphLC30mdj90E0hoA838rqKM0Jyz2Vi/tTBaC1u7QYnt+bDYDfOtqqPtW+vn314KxTmP@vger.kernel.org
+X-Gm-Message-State: AB4q+uHYRqK0+Z2yXO3yxv/q0m/cQUXhIxHOYjRX5DfvV41S85crrvDd
+	t/ZyiiHx1MAj9ONrYUpq5hJ15aeCbqXoRcnF/pL8O3nV9cJRuQO4UxMn0BmciOWNNHkpi7dcbQ0
+	1gIvFC9aLIg==
+X-Received: from qtww14-n1.prod.google.com ([2002:a05:622a:684e:10b0:55e:b0d2:26f0])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:8595:b0:533:2feb:9fe0
+ with SMTP id d75a77b69052e-5603dd14ee1mr23894091cf.31.1797392551612; Tue, 15
+ Dec 2026 19:42:31 -0800 (PST)
+Date: Tue, 15 Dec 2026 22:42:30 -0500
+In-Reply-To: <20261214145758.46713-1-muralikrishna2444b@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -53,29 +79,40 @@ List-Subscribe: <mailto:linux-arm-msm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v4 7/7] drm/prime: drm_gem_prime_fd_to_handle() cleanup
-From: Daniel Almeida <daniel.almeida@kernel.org>
-In-Reply-To: <20261214201546.1569466-8-robin.clark@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 00:26:27 -0300
-Cc: dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
-	linux-arm-msm@vger.kernel.org,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	=?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	open list <linux-kernel@vger.kernel.org>,
-	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
-	"open list:DMA BUFFER SHARING FRAMEWORK:Keyword:bdma_(?:buf|fence|resv)b <linux-media"@vger.kernel.org (ope>),
-	"moderated list:DMA BUFFER SHARING  FRAMEWORK:Keyword:bdma_(?:buf|fence|resv)b <linaro-mm-sig"@lists.linaro.org (mod>)
-Content-Transfer-Encoding: 7bit
-Message-Id: <D7A1194D-E839-4746-83BE-9326EA18F5EE@kernel.org>
-References: <20261214201546.1569466-1-robin.clark@oss.qualcomm.com>
- <20261214201546.1569466-8-robin.clark@oss.qualcomm.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+Mime-Version: 1.0
+References: <20261210114029.32352-1-muralikrishna2444b@gmail.com>
+ <179725916162.3136.2291633406072185535@kernel.org> <20261214145758.46713-1-muralikrishna2444b@gmail.com>
+Message-ID: <willemb.3679170a7194d@google.com>
+Subject: Re: [PATCH net-next v6] selftests: net: add tests for the QRTR socket family
+From: Willem de Bruijn <willemb@google.com>
+To: Murali Krishna <muralikrishna2444b@gmail.com>, netdev-bot+sashiko@kernel.org
+Cc: Murali Krishna <muralikrishna2444b@gmail.com>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Shuah Khan <shuah@kernel.org>, Hangbin Liu <hangbin.liu@linux.dev>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-Reviewed-by: Daniel Almeida <daniel.almeida@kernel.org>
+Murali Krishna wrote:
+> On Mon, Dec 14, 2026 at 02:39:21PM +0000, netdev-bot+sashiko@kernel.org w=
+rote:
+> > - [Medium] Running the new qrtr_endpoint selftest on a board with an IP=
+A
+> >   modem resets IPA's record of the modem's QMI state, and the patch put=
+s=E2=80=A6
+>=20
+> This depends on the ipa_qmi.c fix [1]; please apply it after that.
+>=20
+> [1] https://lore.kernel.org/r/20261209095540.13069-1-muralikrishna2444b@g=
+mail.com
+
+> Applying this net-next patch after PW #1236797 does not resolve the IPA
+> QMI reset hazard: that series targets net (not net-next), is unreviewed,
+> and still has unanswered Sashiko Medium bugs (dropped early modem BYE and
+> an unlocked modem_sq race) needing a respin. Please fix and land
+> ipa_qmi.c first and repost v7.
+
+pw-bot: cr
