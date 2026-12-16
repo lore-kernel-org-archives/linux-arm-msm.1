@@ -1,112 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797421520;
-	b=k/05sMs2P8ourxGd7Wqq5lhrujhLqh4++ofcZ0T9cp1S8JMPWY7JpthVs3U6/sjlUl5T
-	 TIcNWOGOHwqq3UwmHVn/k/MdvUu1eIQxWICadNO71680zpqD6Zje6taaMT8j2ihg0le/v
-	 3DMciBEPV55EPRQa4te0GGdTIm7yCXviS1d5K1+hE8zaFvelleThkOe6ppJHKKVyIl4r5
-	 kGl9BVfWh4VOwW/lGEkmPomokBLELMuQweYD3cy/rlVFtoKDT3fRBXyKPVz2TkAnATwhK
-	 LcYLrJaYNybT5m2H06CJobrmzHvDKwTOqD6Q3kCECUUEDr0DiyIS8yaLT/AWQF01i+w==
+	t=1797421668;
+	b=cqu5bZ6+DYErdWeqAthpth7bLD0nRY1RK+kZfVTUQffFIIy6jXdNi81tG9MSl3+xSvTE
+	 ucgSNP6ZtNoG3aF1shhbuooaOFtxg7QgvAURO5qtvL+Vf6xl6hA9U+PnmZG/2NAzZvEP6
+	 WhpE8iq7fAjJVxUCUHi7v3FS2tkmFKmpQ6eSbCIFDwprduXGqPpUqNu4W5hh8VFm3/yeK
+	 UqtFolEDkORmgTvRtTJJJofXKADQka1tNMBNsMhEKzDovkuxBdAyzG8TGpKSjIe9FRDem
+	 BNvhrRWq4Bpxazg8baPAwdhlC295+j6u3/Y6VQhnYvbTDPDVYj86ddFi/NVMbot8fAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797421520;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=jn3nNobr7vvzO5fgLj3FxFOFDFZ3t5kmxArXb3kC/4U=;
-	b=RYkKK7KOaeHl4x4f/ejLa2ksOICYcOYnvLd5oseVv0H0TVdEEj0UgJ04IdAKiLQwS1/k
-	 Kc+iOGeZI0mvJvh36rEd9ZawYLGndV/VyHVkHk49c4PtzYaYfHlFIofQNB2xGFOufsThj
-	 LmpweN/3nj9qgCVKVW/Wm3DdFbdGwqPH3TxQgaFPTicobDP3rXtpZ5GTVAFCQvJ/GeKyW
-	 NXFOHUAJ1XpfqrAgtou1Rb6cHgDjrqZbKJGlFuCUK0b55WDkJmypRfeACAeLJJWkMLLol
-	 AH+tQmUrVwmQ+KcvoYk/zXWKOe8xVNF2w6VrvA+bBhGFbDf3xtsJIIX0Q+CnlhjdLyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797421668;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Z3TcrSrwOvNTWx/Btl1x6SHtuJYJzsVJ/Ju5KzOBjrY=;
+	b=sP96M07+eOVJUjRuig+DHX6efVLqILwO60vYrEQzhXuqtugrMYptVJIlYX0sUI82DYX9
+	 SAMuLf6swDE17dHn1sMXIyaQknECjatlqSSoFYeA6mpuy8D9nfhjOhlpqFyp/EkcHZ80y
+	 CwMDcDwH3R+1c1AnQo6fjWSymDdk8gM9D18vlWft2VQGlqr7XCr7gvA4PCVQp1BYCEnrd
+	 QGwcMwuXIjohsk1oXgJyrs+qifs6GorBAsq7B5gmTejboW+frviVinEtlGKy2s3eQvpTK
+	 O5IQ4G8thjE4XTKAvvXEH2UAbpP5k58+TxN76LHP+EDSWBnrv7iS7OsKqzdLA1RDzaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=L6TFe5IE;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Yq+7tRDd;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C47B7606A322
-	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 11:45:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C47B7606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=L6TFe5IE;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Yq+7tRDd
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBbGTA089101
-	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 11:45:18 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	jn3nNobr7vvzO5fgLj3FxFOFDFZ3t5kmxArXb3kC/4U=; b=L6TFe5IEip6I5gvA
-	52kZQfD5C0wQr1Jc77ZhnGQj1T0PlWBp7p/R0IPdO59vY2tr1fR7b/Cs/n7RmF1Y
-	Lfy0xyemWTDAKEF6T03k2+8tmu4yopNszrwzwQGts4mBM5YbjqrfglIUF6pitOQd
-	065xx8nX1yuEPhNEOXs/8VfeLzaCnPHysn6S+6pkV6tBT1dncxFlC68QPXfxW3aL
-	W1IMAHR6o+2BDL4mzYkMmZRt+ExZRZtvZTPAvjCeRMDj/7phugrrbosgdT+avhkf
-	g4tceygFwA/ZohuR9PnnD40FHglUnnJP9gqfFdD9limhtPlkuGnzUzBxMAfJxNgv
-	TuUxXQ==
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkhcs2fcx-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 11:45:18 +0000 (GMT)
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55ece5baa1eso2598341cf.1
-        for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 03:45:18 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 69760606A31D;
+	Wed, 16 Dec 2026 11:47:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69760606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797421517; x=1798026317; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jn3nNobr7vvzO5fgLj3FxFOFDFZ3t5kmxArXb3kC/4U=;
-        b=Yq+7tRDdfzN/IO0+03KWjoc2QMWFh2ZE2EBA3d7R2/vVy7xbUTdnZY6mXoDXToHqiL
-         LTTDS66b2Rt64d5Fk5YdcHXFliH+7F0v4uPcaNQ/XK3/r3CWlvGWLLhCMvTQL5niJBhv
-         f6BWChR1fG7te4dYGPA/ckOZyS/6hy131avWULHLaVXT8cTOTVniJYL9bZaIBcKILs4T
-         Jrl/ju+B/qDErLOMyCHXOpNvWRJ1b2kXU2IUGtn/PkQbdj8xxwlzfIgpuWQhsxsYc02R
-         myhPSNA/Z3VFRTuXYMis2hqT7f6pCMTLUWPCro60UTnKTZE1CiS0auXGBztaDgmrMvyh
-         c5hw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797421517; x=1798026317;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jn3nNobr7vvzO5fgLj3FxFOFDFZ3t5kmxArXb3kC/4U=;
-        b=HPfD2H6VAyZBDKitEuAJeFFlCSNFnBCGsyG72ahOC5QpG1UaIEwl5q5pzRZP2gfYrE
-         suUYHFU9deR2XvbIlGATvpRSoEgByH8AoIwq5eJmepZ2QptX5VFejcBgUrnCJySioYyN
-         9MmjdzgRZIsWbKzL+zR/YFgfNz+kfNceriD/EPiyKA8enlSXE+Yb+r1w7TqVTEYCJqjU
-         gi+alQSO9JNUBmgR8YLKyf5xj8Gwin2nCrRlRUKnE+RUjI333QJiWmtjMPjJpKAc30fN
-         i0ss2FtF6v4toxWz2ofG/F6ztx4tnkJ/sMMtogJdUvgt8UFzOr4Wbx7ReyB6cmAKI1Bn
-         H+mQ==
-X-Forwarded-Encrypted: i=1; AL+hErHFW8hrWzrg6q/JFceJ0/wYe1YNFsEuvtq62WmRgEwTxQ+jbKjwQxUreyxs9/ge0HoRfGGxWtej6681JCb4@vger.kernel.org
-X-Gm-Message-State: AB4q+uFxjRubkx23wwH+k9W0M74STrUSz5UjYD1qXX0XGHCbYZcOPswC
-	ikEzZHuwGwwXUUxfcZdpjGhJ5p/CPlJ/3iF7c9EC+RxPbWbr39TBZeBhcHJBctRjOE6cwSvUGUW
-	wgp/+bJApYmw7kAVKRusndVrOMrpq/kCcqC2dwr87oYd22OVMlNZGuGOSzsAHsnLKwl4o
-X-Gm-Gg: AZFdTZewUyS9VW4/A0zHIQMrJKHxbAdqJXUVFmkUXXXKv+L8vqeoZ6xosqkPwJlUWbR
-	U7KBC8Iau/GBcT/lZRSquWatsvDIbfDX6jqOqe37kSNRGltdDrDfhqJ7zhJCYd+JXWlBD1+u2Hr
-	P4DdE52zPMKUnveFtZYU2Z8MTeJlhd6lXSSRK4avy0gjxbL+INyPHWsHoaOb164Q31P5LREnCyt
-	t14Wlbq2JhDtqTbXNvvETVLhFMC142BsZsnJCCHu7qgOUiwm8uABDn4tzDFlm8wB+IeK58MQNEA
-	t8jVkoXxtgiu9ctf/xTDGHPRA7Y+kfZkjJY318hR8fEO3SttYtTYU8NZOO3Mgh8Kel14F4aNbVj
-	lG5m7xt4RHd2qlJHlpXtnAQxB1gVvJ+DVXja15tqg2HBfxozhdvqg4GF1rrGcmkDy+ZGEvVY7/j
-	XtwV6zRw==
-X-Received: by 2002:a05:622a:8d11:b0:55f:fe2c:92ed with SMTP id d75a77b69052e-5603dcf1f8amr44547701cf.1.1797421517057;
-        Wed, 16 Dec 2026 03:45:17 -0800 (PST)
-X-Received: by 2002:a05:622a:8d11:b0:55f:fe2c:92ed with SMTP id d75a77b69052e-5603dcf1f8amr44547241cf.1.1797421516497;
-        Wed, 16 Dec 2026 03:45:16 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805b28675sm1655590a12.20.2026.12.16.03.45.13
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 03:45:15 -0800 (PST)
-Message-ID: <78cc439d-f264-4c12-842a-ee415e246e53@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 12:45:12 +0100
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=Z3TcrSrwOv
+	NTWx/Btl1x6SHtuJYJzsVJ/Ju5KzOBjrY=; b=CQbrqB4JYhl6SsNNVWl9M0TlR4
+	KJVIDw/A4BXIFWkHoHxnRySiK1QYfnFb3PDnrNbyEukbfmvZUkdSt+40QC0IodZx
+	mTeOCC894fKav0tuuMWckKQd0uEqaw+1BYh83BG/oCO8aiv6XD0Sy39qFIi3BvSV
+	j00vy2f0TZ+BW/Iyg=
+Received: from stu.xidian.edu.cn (unknown [113.200.174.75])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkDGj8lXeiJrJbJZAA--.20396S2;
+	Wed, 16 Dec 2026 19:47:36 +0800 (CST)
+From: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+To: Manivannan Sadhasivam <mani@kernel.org>
+Cc: Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
+	mhi@lists.linux.dev,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>
+Subject: [PATCH] bus: mhi: host: pci_generic: free saved PCI state on error and removal
+Date: Wed, 16 Dec 2026 19:47:34 +0800
+Message-Id: <20261216114735.115062-1-26031212453@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -116,110 +58,90 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 06/10] media: qcom: cam-icc: add the SC7280 data
-To: Atanas Filipov <atanas.filipov@oss.qualcomm.com>, djakov@kernel.org,
-        bod@kernel.org, linux-pm@vger.kernel.org, linux-media@vger.kernel.org
-Cc: mchehab@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
-        abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
-        conor+dt@kernel.org, loic.poulain@oss.qualcomm.com,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Prashant Shrotriya <pshrotri@qti.qualcomm.com>,
-        Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
-        Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
-References: <20261204075339.4077387-1-atanas.filipov@oss.qualcomm.com>
- <20261204075339.4077387-7-atanas.filipov@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261204075339.4077387-7-atanas.filipov@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=Y55tIReN c=1 sm=1 tr=0 ts=6b2279ce cx=c_pps
- a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=EUspDBNiAAAA:8 a=avqripbPL9JD1tTPbDYA:9 a=QEXdDO2ut3YA:10
- a=kacYvNCVWA4VmyqE58fU:22
-X-Proofpoint-ORIG-GUID: 8Wcv68_I4hdtH__MHlS5ez9e39-aoC9d
-X-Proofpoint-GUID: 8Wcv68_I4hdtH__MHlS5ez9e39-aoC9d
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0NiBTYWx0ZWRfX6DTXOWDCRXky
- YmM0GUD03/7t/G8Bua62HyStrMRJbPjFlpTJzcmpTwiY+V1ErqaImPXz9woAqMhcLGD4H5clCh7
- dcvDWWmAY82m077b6/1kvyaN/CVThgg=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0NiBTYWx0ZWRfX6hx6HqHT1Lwg
- GpnZYBK+xvIE192we8D36qiZMbJJ9nu82PWRVgmI7Y2EG985hw2BmMx398QXK+ujio+vVXnrBw4
- OQu0Al04SAyyXS2KtMEavXU3eeLyT15lL7jSk0LNKZNQRzgcJBoO1sQHbdvciHRAsmHkY9HdDmK
- 9qsUIta80h1sftUPmYHTmDm8F74LPhDIju6T0n7XSUR2IhHQmaIrek8etniZ0JUBUjs9MFUJ6Wb
- EVlu/zqwApsWDI+p5YJbj0+e0vPfb/kQRvQGYX+0/maTmyeZ65d2iMOcS/++4kzp3ZnxW3VEiWG
- 6hb4XIWKzwKK2NLq3rClzTRdFYQvqa/RD++1Ta93YBDZZ1TKILUNjvDzp01lZl53COLKjw10CMm
- ST8kLUczIaGb7FfiskcDk5Qonl+BsqZiF/B/bRiJlk1eFcRBViRU1I1y03FRzL89SHNc+0SOXB0
- ActUed+xP6CBVXffFMQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 bulkscore=0 malwarescore=0 suspectscore=0 spamscore=0
- impostorscore=0 lowpriorityscore=0 adultscore=0 clxscore=1015 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160046
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BrQMCkDGj8lXeiJrJbJZAA--.20396S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7Zw1fCFW3uFWkXr15WrWktFb_yoW8tw17pF
+	s5ur4YkrZ3JrWUta1DKay2yrn8Gws2vryUCry7Gw1jqF9xtryqqrWv9FyYgF17C3929ay7
+	A3W5G34UWayvvF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
+	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r4kMxAIw28IcxkI7VAKI48JMxC20s
+	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
+	JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
+	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xva
+	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVWUJV
+	W8JbIYCTnIWIevJa73UjIFyTuYvjxU4TKZDUUUU
+X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAgUJBWshVOCBVAACsi
 
-On 12/4/26 8:53 AM, Atanas Filipov wrote:
-> Add the SC7280 camera NoC nodes, CX rail, static QoS settings and
-> error interrupt sources. The port list, the rail levels and the QoS
-> values are taken from the downstream camera driver of this SoC.
-> 
-> Signed-off-by: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
-> ---
+mhi_pci_probe() saves a copy of the PCI configuration for recovery
+and reset. pci_load_saved_state() leaves the copy intact so it can be
+reused. The driver never frees it, even when probe fails after saving
+the state. In one test kmemleak reported:
 
-[...]
+  unreferenced object (size 96):
+    backtrace:
+      pci_store_saved_state+0x100/0x220
+      mhi_pci_probe+0xce1/0x1510
 
-> +++ b/drivers/media/platform/qcom/cam-icc/qcom-cam-icc-sc7280.c
-> @@ -0,0 +1,134 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + */
-> +
-> +#include <linux/array_size.h>
-> +#include <linux/bits.h>
-> +#include <linux/pm_domain.h>
-> +
-> +#include <dt-bindings/interconnect/qcom,sc7280-cam-icc.h>
-> +
-> +#include "qcom-cam-icc-core.h"
-> +
-> +#define SC7280_NRT_NIU_2		0x2600
-> +#define SC7280_NRT_NIU_1		0x2a00
-> +#define SC7280_NRT_NIU_0		0x2e00
-> +#define SC7280_IFE_NIU_2		0x3600
-> +#define SC7280_IFE_NIU_0		0x3a00
-> +#define SC7280_CDM_NIU			0x4200
-> +#define SC7280_IFE_NIU_0_QOSGEN		0x4700
-> +#define SC7280_IFE_NIU_2_QOSGEN		0x4800
-> +#define SC7280_ERL			0x4f00
-> +#define SC7280_IFE_NIU_1_QOSGEN		0x5180
-> +#define SC7280_IFE_NIU_1		0x5400
+Free mhi_pdev->pci_state in mhi_pci_remove() after unregistering the MHI
+controller and on the mhi_pci_probe() error unwind paths.
 
-These are file-private, so perhaps REG_xx instead of SC7280_xx
+Found with syzkaller in QEMU. Compile-tested on x86-64 with W=1.
+The fix has not been runtime-tested.
 
-[...]
-> +static const struct qcom_cam_icc_sbm sc7280_sbm = {
-> +	.enable_reg = 0x2240,
+Fixes: 8ccc3279fcad ("mhi: pci_generic: Add support for reset")
+Cc: stable@vger.kernel.org
+Assisted-by: LLM
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+---
+ drivers/bus/mhi/host/pci_generic.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Downstream documents them: SBM_FAULTINEN0_LOW
+diff --git a/drivers/bus/mhi/host/pci_generic.c b/drivers/bus/mhi/host/pci_generic.c
+index b636e2c23..30fff82fc 100644
+--- a/drivers/bus/mhi/host/pci_generic.c
++++ b/drivers/bus/mhi/host/pci_generic.c
+@@ -14,6 +14,7 @@
+ #include <linux/module.h>
+ #include <linux/pci.h>
+ #include <linux/pm_runtime.h>
++#include <linux/slab.h>
+ #include <linux/timer.h>
+ #include <linux/workqueue.h>
+ 
+@@ -1440,7 +1441,7 @@ static int mhi_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 
+ 	err = mhi_register_controller(mhi_cntrl, mhi_cntrl_config);
+ 	if (err)
+-		return err;
++		goto err_free_state;
+ 
+ 	/* MHI bus does not power up the controller by default */
+ 	err = mhi_prepare_for_power_up(mhi_cntrl);
+@@ -1475,6 +1476,8 @@ static int mhi_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 	mhi_unprepare_after_power_down(mhi_cntrl);
+ err_unregister:
+ 	mhi_unregister_controller(mhi_cntrl);
++err_free_state:
++	kfree(mhi_pdev->pci_state);
+ 
+ 	return err;
+ }
+@@ -1504,6 +1507,7 @@ static void mhi_pci_remove(struct pci_dev *pdev)
+ 		mhi_soc_reset(mhi_cntrl);
+ 
+ 	mhi_unregister_controller(mhi_cntrl);
++	kfree(mhi_pdev->pci_state);
+ }
+ 
+ static void mhi_pci_shutdown(struct pci_dev *pdev)
+-- 
+2.34.1
 
-> +	.status_reg = 0x2248,
-
-SBM_FAULTINSTATUS0_LOW
-
-> +	.clear_reg = 0x2280,
-
-SBM_FLAGOUTCLR0_LOW
-
-
-> +	.clear_val = 0x2,
-
-= BIT(1), please
-
-Konrad
