@@ -1,56 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416435;
-	b=qh2gSZKOez3jsHBng3fPQcJniE8kVgSpSk7i+iCCUUvn3NoqfxqnSinndIes/VY/YDI4
-	 tjHGtpDK5t/MlVldhEAfL/eplFzGFTxdh6dwKDZYykVf7JhNyElwiUifUCTO8W5M9MVho
-	 oEc4HXB7yiX8OHVNXMm3q/bEh3dqNXFFq03O+vfDy3W2aaUGCeGVWkW+H9j5aXQHCILZC
-	 W8n13daTOwlabX8LfDAFakZp1IQiphUaIoPbpd7c5H+3MUjwgoJI2TEwcZNOU4gUaJF8O
-	 lU++CcEOzaE1338EsBrsWYo/zdFF2lPJP+P2JqcHnxRhKCJlOcwhTVKLIRcBQO8cBgg==
+	t=1797416530;
+	b=wscc1Ry29rgZOYv2TlDMX0DFg/pOIr7/I3naWHbKoTLJ5QyHr74bGBF/KydfU3kGUh5T
+	 wXRn6jwwvzEaej7riybtOcw/h1EXUpfWgME7R+69gMCebOq5ItxQK0HOSAIhJadkoE9qR
+	 80P4J4IKw8TukP/s2pDQ5EkFql9/Q8NVRHIwpnOBLClMJ54vyXeqxCwKJSNQYAn1L/TTU
+	 kA75xfeG/R40SFvR6391ndZuELUU9Aur6o2eL01ZiBuUozBE99hLhGDfkEM/wiQmfTber
+	 ToJY0TvaeqkTJso43vEOlvZAn0NxwTL5OUMKUWaJR1CfIyIl6ucnTv2iMtnFTaw6l7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416435;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=o9lShr/EmoEUD2EFdP+duJtonyP7dK41M2UvdTPFn5Q=;
-	b=DCFUr3Ct9iZby9WvFtGWh3HVeMbMwq1/8mUILBHVm2yf1b62tHN8Ca7c/vsOzmy2iAw5
-	 ATGq+HzqsQdYHBz5WkJhxUeU4y/gklYCDeSG9Czm+y0ibrKyhJUkKQUEx5j8TC5xlToyH
-	 ew676zeEGEoywA4Z55visplQBDW/l6UBPNTXE3u/0iTfA7kitAVNF5QDrTXHW1WqU65YZ
-	 iBHPv8ie7UgfAxKf4MQ1OEEkIHc3bmb0pnTSBbgE84Vws83TeiR5lZD/fwN/taAbuv7B7
-	 pl8aH+ICUNcrH6AVL1RzVq6DN2tmNMPUuhPLMVCHYaNcOUhw5R1pQ0CQ/NQUphgg02Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416530;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=rchMQDPcO4ZPM3s3WuVVm1cvK5jYFy/xgtkbGEycm/M=;
+	b=k4peBCfVjkANIiIK7XvhfcnbprUAmTsy5HFHK4LK4KkMtCjWyu2AYZayCXzRypiGoDn9
+	 cdRYN3KQfAMNgcYh+GeJ38dUCjH+sfFG5th+xuSen8APXWR6JlvvbS9MUQfnKVub297E1
+	 LKEZJtaZH8CIUREjW2Kmoq8jbXlXfFEGJ4QWIo8EM2BvFWWJKdgqB5+rc/EToT/yR2NX4
+	 hdhx/i5p9Rgsfb8/PchnttPpVpFQKnVkvGKECQmIyflYTC5OF8jfjF05Q5Pv30TA/dONn
+	 9IwXn57apKb98VQ6Kf1vPChL6ja80qt06ygqxSk3pIpPbQSiu6yvVSve7I5OVsYH8BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1KLfBVs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 33B4A606A320;
-	Wed, 16 Dec 2026 10:20:34 +0000 (UTC)
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=U3praqF2;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9072A606A31F;
+	Wed, 16 Dec 2026 10:22:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9072A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1KLfBVs
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D76D41F01562;
-	Wed, 16 Dec 2026 10:20:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797416434;
-	bh=o9lShr/EmoEUD2EFdP+duJtonyP7dK41M2UvdTPFn5Q=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=d1KLfBVsjBxjcd7YOKZTrd5J4TIr31Cls3/H5p7+O91hNp7I5UqorpOJgVBb/92sF
-	 9VET1T5j8HXDDnIeMRgOgxMuuu8vnZpMpCvTtUfZCysoXh4nW3Zsj2lllM90Xm2sTg
-	 nBjGJKTuL3hfGxulay3Psj5HKp1ETVm2ZeUY+cf4X/+HAMISuwtLWw0CmJP2sJ/quc
-	 9l5oyGXFTJvCQ07tBzymzsqKwAvfXfd6BWUEy6pQE+L61Rgt0y0h3ssxrAlYdCssJw
-	 klHB1NGbR6irKTV3fCrBH9iLop2VGqXTd/FAWQ3XnrC6iIsfotKTaVh60gxgnlOn7e
-	 JeCOUyn5sNuSQ==
-Date: Wed, 16 Dec 2026 11:20:30 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
-	Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, 
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH] dt-bindings: mfd: qcom,tcsr: document the Seca TCSR
-Message-ID: <th3ef237o6kymr4fbazh7xaknchv67nn6qvx7chlhmqfhyl6pf@du2nhb7vtns3>
-References: <20261215-seca-tcsr-v1-1-80a26802d220@oss.qualcomm.com>
- <179741278357.18224.1634271520004680559.b4-reply@b4>
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=U3praqF2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=rchMQDPcO4ZPM3s3WuVVm
+	1cvK5jYFy/xgtkbGEycm/M=; b=U3praqF2qd8xm5p0qX6A0X2tBdye/bDj82QWe
+	YwJU7Yvqkw75BtLuVURFVrFX31u14q6tZ1gFVkJWtgi9wJk5K2N6wb3AKRt7tQw0
+	p/RAMzM05zuYvdWzElWZPAClI0TWT1hlkAIQWKKgtkF0IL8yo1xGpX07vNfYv4jp
+	Cq6Giw=
+Received: from [127.0.1.1] (unknown [114.214.190.185])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgB3AEVFZiJru_BsAQ--.174S2;
+	Wed, 16 Dec 2026 18:21:57 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject:
+ Re: [PATCH v17 0/3] usb: dwc3: support two connectors sharing one HS data bus
+Date: Wed, 16 Dec 2026 18:21:57 +0800
+Message-ID: <179741651757.1960954.16349034616052317199@mail.ustc.edu.cn>
+In-Reply-To: <ayHJ_BFwMt5vPJWV@vbox>
+References: <20261130012603.189458-1-xiaqinghuan@mail.ustc.edu.cn>    
+ <ayHJ_BFwMt5vPJWV@vbox>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,36 +66,65 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179741278357.18224.1634271520004680559.b4-reply@b4>
+X-CM-TRANSID:3pYKCgB3AEVFZiJru_BsAQ--.174S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7WF43uw4UuF47Zry7try8uFg_yoW8tw1kpF
+	yj9rW5Kr4kAws2vw1xJ3WFqr15X3ZxAFW3JrWxtrW7C3W5Cw48XrWIgrsI9FW5Wrn3Za4Y
+	kF92gr98uFy7ZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUv0b7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I
+	8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
+	64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8Jw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_Jw0_GFylc2xS
+	Y4AK67AK6r4DMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I
+	8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8
+	ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x
+	0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_
+	Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU5
+	6WlJUUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREDB2shzaUf6wBDsB
 
-On Wed, Dec 16, 2026 at 10:19:43AM +0100, Krzysztof Kozlowski wrote:
-> On 2026-12-15 16:19 +0100, Bartosz Golaszewski wrote:
-> > Document the TCSR register block on the Qualcomm Seca SoC.
-> > 
-> > Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> > ---
-> > This depends on the series fixing the compatible for the Seca TCSR Clock
-> > Controller[1].
-> 
-> Then please stack them together rather, so dependency will be explicit
-> and Lee could ack it so everything will go via one tree.
->
+> 1) dwc3 should not handle the receptacle mux. This should be done by a
+> separate driver for the mux and the 2 connectors.
 
-Why though? This is targetting a different tree, Lee should take it.
-This is not a fix, it's v7.6 material while the compatible fix should go
-into v7.5. Isn't it what b4 dependencies are for after all?
+drivers/usb/roles/usb-hs-mux.c adds the mux and both connector role switches
+(0003/0003, commit 4eeda2fc9); drivers/usb/dwc3/core.c, core.h, drd.c and
+debugfs.c are unchanged against usb-testing.  Changed: 327 lines in one new driver.
 
-Bart
+> 2) The mux should be in its own node, not part of dwc3.
 
-> Also this would answer my earlier question about the missing TCSR
-> compatible (which 1 hour later I found here).
-> 
-> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> 
-> Best regards,
-> Krzysztof
-> 
-> -- 
-> Krzysztof Kozlowski <krzk@kernel.org>
+usb-hs-mux.yaml binding (0001/0003, commit f96cab2f9) describes standalone
+usb_hs_mux (gpio-mux) and usb_hs_conn_mux (usb-hs-mux) nodes with port@0/1 endpoints, outside the controller node.
+
+> 3) Why reinitialize the controller when only the port changes and the
+> role stays the same?
+
+v18 does not reinitialize it: usb-hs-mux.c calls usb_role_switch_set_role(ctrl_sw, selected_role),
+which goes through dwc3_set_role() and returns at the same-role check in core.c:221.
+Hardware probes: usb_hs_mux_set_role, usb_role_switch_set_role, dwc3_set_role, __dwc3_set_mode,
+mux_control_deselect/select, dwc3_gadget_exit/init, dwc3_host_exit/init, dwc3_set_prtcap,
+dwc3_core_soft_reset, dwc3_event_buffers_*; two swaps hit mux deselect/select and role-switch,
+while gadget_exit/init, host_exit/init, set_prtcap, core_soft_reset, event_buffers_* had 0 hits.
+
+> 4) Switching between the 2 ports was never tested. Please don't submit
+> untested patches, especially ones this involved.
+
+Both directions tested on hardware, boot_id unchanged:
+18:03:40 long baseline gpio29 out low, port0-partner=1, udc configured,
+high-speed; 18:06:25 unplug long; 18:06:27 plug short, port1-partner=1;
+18:06:28 gpio29 out high, udc configured, high-speed; 18:06:46 unplug
+short; 18:06:48 back long, gpio29 out low, port0-partner=1, udc configured,
+high-speed.  dmesg: no usb-hs-mux/role-switch errors, panic, oops, suspend.
+
+> Also, please rebase on Greg's usb-testing.
+
+Patches on usb-testing ed33571be2468; commits f96cab2f9, 42deca406, 4eeda2fc9.
+
+> Please don't post an LLM wall of text. Much of this can be trimmed to make
+> it easier to read.
+
+The v18 cover carries only the series shape and what changed since v17.
+
+Prepared with AI assistance (pi coding agent); reviewed and edited by me.
+
