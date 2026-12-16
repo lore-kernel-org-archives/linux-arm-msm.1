@@ -1,100 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.47
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.135.77
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797380909;
-	b=W4MSLys5Dwda4RUI92mbLuAQ6uj1LcN9bkNuwDWILgidY9Xpzzz+Ymb4ovvpnJOX30u9
-	 a3mm4uoEGkBhDUa2Hqkd52yR/Jyi2sdWgRuf3c8zEtuux+eGQiJM37RfA7sTmGn47M0P1
-	 AjLYeVeZV/zI3OHPmMeJdQrfgO2e3ATL5gj5YzCgQGgmnrnVlMFs9R64Ahf+F6u1FTUhu
-	 VwahJGiCrA9JO65oKBXYi8fkKTA4aIiCWk/pBloKxfamop2MUn4xu83mnsU6edHKgIdId
-	 khbVsWHNEx8R5E1uMw+ngCmGDBQXkTej7PVqRRJeit2B9/ATyWRd6JxvjHcsmQHcaqg==
+	t=1797384261;
+	b=mocfRLSI4YF5dVZTsCee78nNV/EZANwxhFZexErlt7xUR844LGtZuP2zD4NBXXDg+NMq
+	 YLXcjBTm5JhPaeugMqKW0ppeavc38T1rEr1YhG9z3JQoX7tQuvg6A7zwBNhXC3WSk4EZJ
+	 8X6kL22pMnAVE7Y2c9xNbPFO/Gy1ZWxewWGQASrT8Y0artQRlcA9vLx+fgdeRhz2iSZ+u
+	 GposRyhZlike6PkdJmtBDIrTt4aDzkdVIoFgjiT+RIjrtnj51vYfTMv8Q/Tzbw8+/odjc
+	 IkuOEOvGny10e17vV+bW5kpjzp9OIJ/xr8Emy7QDUUyvBh5/jbhbm609P5my/FOENhA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797380909;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=caGMaZLRNxC2lFoAhuSU7MPm00YR/5/90KvWGykDqU0=;
-	b=4M8HIPHc68ry1ngs/fn1Rcr9ZbvAQg9D7Sd0i1Wa5Q3xP51aSNyB5y0Zvsyqm8f1fmlK
-	 Na7h0lPzNMm2jP+9ZvAan/fzBK1wgo6QBRfnR8dwS7V2TlFQJYqNCIqgCYYU/Pr0cgBGa
-	 VHk5OWBCNA4B9itil4O6pSmSQmP6a6ZX9yzjBqwH6n1HQFT3dcO44fark8bLGeK213f4P
-	 zompJXdAKbOJL4bgjxxBpF37gsHP/D1GPr/jqzmX932BbVzf2B+W3FjtqYx3qDnVQZvP0
-	 H39DtGXbsmkq2KpROZk1HqMzkELFg9pDGXUzO1Ggyi9kCF5bzhHrMMzSC35RjrA5cDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797384261;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=kAibE3OmE3QtBqJUEK5H4OYI+6Wrt0tdq1S11yTK5V0=;
+	b=bn7JK7pewRfNZ62ITjkk/XTa3kd51C1CN7soHQiVLXiL2IJt5nSk/KzuaMq3av8RNFs2
+	 zuZpo9ORYVcpaiwTfxX5c/Ok3iZZOiTOQ2wHJBCwrk5Y34bwGXKMjDVt4mTlp5u1hIp+h
+	 IJbtKaFMaYu7iFKm+57nMU/Dca/vm//qIJxptLKemz2PjWoOrZC370KLsBPfvD/E/+vxE
+	 e2XIoxATBfG5riXJAyMfkIQfewSwLEUkZ3/kRyE4NkHXo8APN438rGVwPTg3KY/KgNEFp
+	 P/m1DPZFGp80YuWzKWtIeuH8RTM+3w33SwXlXgc82Q2P9M2/7Rcf0iJADdEJRhS0ppA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AsAuxM6S;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.47
-Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=analog.com;
+	spf=pass smtp.mailfrom=analog.com;
+	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=F5J5pgCC;
+	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=egGZyQZ6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.135.77
+Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD1D2606A329
-	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 00:28:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD1D2606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B48A606A31D;
+	Wed, 16 Dec 2026 01:24:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B48A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AsAuxM6S
-Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-921d59aa5d2so9430036d6.0
-        for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 16:28:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797380908; cv=none;
-        d=google.com; s=arc-20260327;
-        b=GwC5fleNqkg3YBVPaWDT1j0bQ4QqpV3kYCbVpnVGDJ/Bi6h1FsP28zAImLQRI7NSk7
-         vy51YFbq2GRsENtzisZM8t2teVCveez7WJhe1ALYoUqfOENR14FMMqqIkinS9OFh1+x4
-         QtLjn0NOOA9q+u38XETEIWsXhsDMiGYkg2zB9qEJ12uc62NOlnJjz7fo8dnuDxsiZhHk
-         7k84WhjVth7f4gChJ9J2NDkrXjz0jv7gje4uKHMeSuU+H/k4F83faWxwcXDoY4F3GKNf
-         ReJuZTcMVFGl93nFbDwKkuQ9ZmFaQWvVOO7u5ZcZ9TRvGxlekrESNn0W1UVJBvavfygE
-         x+vA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :mime-version:dkim-signature;
-        bh=caGMaZLRNxC2lFoAhuSU7MPm00YR/5/90KvWGykDqU0=;
-        fh=VtPdGiJStGnGdaxoAfn3IKLcYgblzA4G5hbSX51lvPA=;
-        b=XvZC4Dn+arp70X6cRz7EVEpGeT9QM+Y8eLv62L0nyEX7JPIv85aEPJb2jVv/9urLUF
-         KzEzAt8iBkOVB/qXzfYk40RgimT697T3C7EFppCHt/zACRm3WK2COD7X72hKafKV3MUU
-         MDna9ITiP3CHbo3oly6PJb78fUQi+9VZY3Q8c1Yh/l/w6PRZb7VKXUVJ+sItYa477Ltz
-         kaGSPZpsN565UyjFZI4+PqNMmMuBERLJf2bQiHgAyCJRHFs8Xxg4NXQJgK1/albJQKYD
-         +WdxrALBbcK5Gms2eL368scNDSsEz+hQ5qw7IrA0e1Hoa8XJfAj+NyCBQAvyjxs5J1TH
-         duYw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797380908; x=1797985708; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=caGMaZLRNxC2lFoAhuSU7MPm00YR/5/90KvWGykDqU0=;
-        b=AsAuxM6SPjlQ8XXFFNbPkG61o2pRs/xZbNFhp/TQ9jH7e+ZsSyfGCh3G5T1iCMWFgP
-         lyJmMWZi2Q+OC/ITrtSviy8r9Ae9uSl6ggt/C7QEPoOPbgrba7UzgQyIS1g4d5yZ1oNE
-         B1YrfXoI7DgH9/AagIcQZXoskPipefpgz3OeaJwSlu5M59ADQ3WoSRUwuYFv63i7oyF9
-         AztQMCHz42PXDUZ54zeGSUN1kzFtKdLgxwRV3V7e7BJV3/CEGphFLZycx7pn7N9+AOFV
-         av4sPVx5oIF+bJsFjxPC8R+Z6dRx15IQdhvKLnq0OH11rOQJZbZjQJMlArxuZpisqwNB
-         VAKA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797380908; x=1797985708;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=caGMaZLRNxC2lFoAhuSU7MPm00YR/5/90KvWGykDqU0=;
-        b=n8YcZOtBd7/ikWDiedcDIB8uDgi+dUBE9EC6fdfxHqO+apiyZ5F5jx+1azgxZe0tLl
-         bSrNKacsoBvzSV80s9o3xrDFP3Z7uSGcqoRkeLdGEfCTbc/3xr4ICUAQWUc3NIGSMi4f
-         4PX7ezFoPTlZD/5oQ6zQTL5X4KoaGJL5x5zeMec6sglS0Yh6hhaUZtOZBWYLgP4AECzj
-         1fofDTPlFOheHpkBlc2JGH5IO2Oz47oSmGy/dHwxnYTEDyURci5m4XCCQmMVUF6L96hS
-         b3bB+dI5CAayC+OLrAZQWaKrUfHY/HPsGlNkOTYwH09WTVoJSzkm/eYnPiZIukmHBHth
-         AEvg==
-X-Gm-Message-State: AB4q+uEw+dbfRKRT4ULShQpvIHWHTo/EP1SeptOMlPZBFZUEWADRCO/R
-	aRRrqaXFRrLhLme65RipKTg2STmQfZjV9O/7Ho9Xq4X7bBug2Pw8NoDMytwqz8HQDMGkAw7Q8Zj
-	crnrKVSYicvA8q64iZroNYyM6B0o+AzY=
-X-Gm-Gg: AZFdTZezSKnj9rT7uHXGupCn8nPk1880T4X7ksi8nxNnreh+5cSquvJFlSGJJySsNiO
-	TqRtEDuTxjBoZ3icRucuETpfdu7JZnbdJYqob7m7X60gu5Qq2kLTOU7Xe+mT2j6sxER8q/CUf4d
-	vpLM3J5+Bm7FAMgWdHWnwbfgHWZHSGMr25r3WVwJ2PNizINK5UTeEWwIC+tPjRCQArheQXKh/6+
-	D2DLKX+V/GSD67YsOlB6im3kPipKE0L10IPPeyIFRzphllaJl/JbV0pefLbFnSKkPBvMb23YW1S
-	Mi3OsyeGV/ZNcosL3kQIZNPxUaRr+lA454nzrFdsWlySOeMg8EYl888G5ObM7eU2W3DZHqQGe02
-	9ktqZeQkVFtOE3y9VPUns3+ZB0b/isEdPzP1kosqaopzkeZJ/qdzfPfEdK95m+1AWUACC9pcUkN
-	gOiFSnjiqZvh0zZNdwoN7Qlo9HQ8v88Emq/yDLo8q/WELoxO+pHuEMS9NMtwSfOeH8VRcBwzvZ7
-	P9h
-X-Received: by 2002:a05:6214:5f05:b0:923:f2d9:bdc3 with SMTP id
- 6a1803df08f44-924366c3194mr14760126d6.40.1797380907268; Tue, 15 Dec 2026
- 16:28:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=F5J5pgCC;
+	dkim=pass (2048-bit key, unprotected) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=egGZyQZ6
+Received: from pps.filterd (m0516787.ppops.net [127.0.0.1])
+	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFLHB7n1635389;
+	Tue, 15 Dec 2026 20:24:10 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
+	 h=cc:content-transfer-encoding:content-type:date:from
+	:in-reply-to:message-id:mime-version:references:subject:to; s=
+	DKIM; bh=kAibE3OmE3QtBqJUEK5H4OYI+6Wrt0tdq1S11yTK5V0=; b=F5J5pgC
+	ClWvF3WgyY5Du0S6I2ubZuS888T/gF2qsX1jA4kKUz9FIlIJbbUOuc+Blp9TSYFn
+	HD5cWwds/rLqGUjQKnFUvJSJ7iK8gsmNDeM4LiddLwOkAQZGqvKchvi1bhZ5p5f0
+	aSRJKL2x1yvdd8jjEIeBxVVb6r6eFgMYgOvKzlIhfCdm6zoJunnp6eKW2+IWxwG7
+	o1EuMh3vXG8OMKlnFSTFkUJmT6/TwUCd4M5M3F+P9RBSeTeuy5bM7sX+RhTqTDkr
+	WDKUAzvB1ijPEJNTws3b4TV/bj3LKq20Ay9nFd6XYTdN4NyUwjR+914Y1ql9SyAB
+	eme2MrJUARRtlFA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=DKIM; bh=kAibE
+	3OmE3QtBqJUEK5H4OYI+6Wrt0tdq1S11yTK5V0=; b=egGZyQZ6bdaidjpkGfeS2
+	+bPiq1QbncWlFdCeHLFIwmN3cC/xwFoxDsk1q0WLMWcOM66dirP3dUiwzsVJ9glQ
+	TIRyL8t/vI6d4/aI/RJf0TvAmfoEM9pLOyU9YKEQ0rOMgyEc8tkd4tljTBQ6brFt
+	+qmnU2phJUOon2LpFQcW1uIyobwgbsrzEyhsYT7mGN0RAczsU/Ip7tmQbdLPi+ui
+	TGaHnXEzGQv4hEUR6iX6YPYurBsrLWnAfzfS3rjMqszwhmKQRsgzs5Tlbgnn9J7n
+	6PS5sRX55552P7Ihva0YWZg/1oLj85FQFa0If+u0ElgScklToSBDRoRDUptXiV9o
+	Q==
+Received: from bl0pr03cu003.outbound.protection.outlook.com (mail-eastusazon11012021.outbound.protection.outlook.com [52.101.53.21])
+	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jkaxp1gx3-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 20:24:10 -0500 (EST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ZWetgfXMDozH+qO5ktOWaYp7YCRbJYq2diLEiotonhAJSgSKoDt5ZEZ2QoCLOerTzMzDsR+tbtqRwlmoYh3iPMCOye9RGHt/7KOantUUcJi3uDQSYVdfZe3Z/KI/mC4pM5VhbDjwF3gajd+lXvDCjGi6eGveSAStgTKmOXQmF1Od0GUC4pY9y2X+p0brbzziVbiaVqeMCINDGrwTNRD4y1RY08nQh3DFvklEm7txa53UGE6J+EMMOBhETpez6qF714KBzwmKtnwGP00hhZfJtOJXYjZpZwy/Ovv4SV+rwZEBpgBzg02ecS6QkPZqVnJf9i2AAFEnk82sU8GdUs6GAQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=kAibE3OmE3QtBqJUEK5H4OYI+6Wrt0tdq1S11yTK5V0=;
+ b=jCARh0705C4Q+NdrFa8W+pSS4ZPAnjPPgl/lSYBtrwQlrDlKrj+xZp+fg+G5kzM5tCGIq1riKPnv1zNLQarPDS9kuKfnCim32tEgyZDoz1QXjQoJsc03tEZ8tsc5oxzPL5a1kEOGRgAMjW+3ytIM8OgySI5BRVI44cIgv4eCNOXc92LHFiYInKJQvbo2O3XxNyOsQd1oFtaLxbLtlIYHF/xK+vUjSVpQn/DP9NEGg+yuh2XAtRvjidk0NamDKuIIQoi7SmF8YCMdF3w6EqWqyUWmCAVULqAH2Qf075Bi7D973zeWcGoaZXSiX04Ui+4mQolGsFuoqgcplKz6/WJiEA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=analog.com; dmarc=pass action=none header.from=analog.com;
+ dkim=pass header.d=analog.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=analog.com;
+Received: from BN9PR03MB5977.namprd03.prod.outlook.com (2603:10b6:408:132::11)
+ by CH1PR03MB8141.namprd03.prod.outlook.com (2603:10b6:610:2b1::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 16 Dec
+ 2026 01:24:05 +0000
+Received: from BN9PR03MB5977.namprd03.prod.outlook.com
+ ([fe80::9687:b756:5de3:28f3]) by BN9PR03MB5977.namprd03.prod.outlook.com
+ ([fe80::9687:b756:5de3:28f3%6]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
+ 01:24:05 +0000
+Date: Wed, 16 Dec 2026 02:24:02 +0100
+From: Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+        Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Srinivas Kandagatla <srini@kernel.org>, linux-arm-msm@vger.kernel.org,
+        linux-sound@vger.kernel.org
+Subject: Re: [PATCH v2] ASoC: hdmi-codec: use the parameters of the backend
+ in prepare()
+Message-ID: <ayHngN2SDWemQoQL@analog.com>
+References: <20261215-hdmi-codec-rate-v2-1-6c007e728bbb@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261215-hdmi-codec-rate-v2-1-6c007e728bbb@oss.qualcomm.com>
+X-ClientProxiedBy: AM0P190CA0027.EURP190.PROD.OUTLOOK.COM
+ (2603:10a6:208:190::37) To BN9PR03MB5977.namprd03.prod.outlook.com
+ (2603:10b6:408:132::11)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -104,246 +128,121 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Pierre Fur <piero.fur@gmail.com>
-Date: Tue, 15 Dec 2026 18:28:15 -0600
-X-Gm-Features: Aa3M54q50p43R3ZD9Pj6EpusCVUo-lNaRtktu1qBQi1RXdnwe8JB6GCzZkqJjaE
-Message-ID: <CAEKsbxKYQzZNjzYvpCptTtgz7=+hxA0sQJU5tU06=ivTCLTo+g@mail.gmail.com>
-Subject: [BUG] misc: fastrpc: use-after-free of compute-cb struct device in
- dma_buf attachments and buffers across fastrpc_rpmsg_remove()
-To: srini@kernel.org, ekansh.gupta@oss.qualcomm.com
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org, loic.minier@oss.qualcomm.com, 
-	regressions@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN9PR03MB5977:EE_|CH1PR03MB8141:EE_
+X-MS-Office365-Filtering-Correlation-Id: 605af186-0a69-4a99-34f7-08df5b134692
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|23010399003|1800799024|366016|18002099003|22082099003|261102123227099003|10067099003|261021121427099003|261022075727099003|261026121527099003|56012099006|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	fhiFhqZe39ROhTKmkc4fSLjccKTRtfgvmT6qYDrcC8UcGJecCjNsGLR8qb+htIYcxCy2m4WqI5P6HfGeFub+JIAinAxHrEgwObT1MOefAg1xcxYtI7UwzHHM9zDpbns05jjzZ3KrX3J1TfjpO2Brrv65XRROaIi/Zz+AF47G6KtKo5KiHdbzOvXAYpbGNUMfQ/ZFr1MvXoZxrKiIroorMWfkP9sd9KusZVWsvuQvrqKHZjX+lNOYeYsuo03CUquUETPLxWWUQ/+3uXxrCOhaZNPDKJY4A1SdAR+G4TOWiAcWKJxHxqIwp3zFsvG7z+46NEQRLwR6JDXab6jctyckCB7x8mfB9y86BhHOjdqn7xM04HmYcCGin7FcHQJdsAalcR0t8Z4/5EGShvgc9QlgND0NPHVNIetZbpOBSGCymuT9l5tJxvyFpMOuuMo6pPwUGIPdRToSjucn3ithw7xUy85vyPBOEtxwWinouVhk6sdY+d+HLXGv90ROnBd84TFCkvQGG8phpUI6XqeFAH2zP0VK7nGYroWJTxcfoz/NLwYmG4GG9zFHoiMemmeWActAR6XggrKw8Y7y9ntld8lElOafpNWxtWzNR/c3HYyR6LHAeFFOwA86OLpVdOQA6RnFP3qPYX+Ob8ue/z7M9ikZ/7tCWJ1DOihf59jsgm9pSJA=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN9PR03MB5977.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(1800799024)(366016)(18002099003)(22082099003)(261102123227099003)(10067099003)(261021121427099003)(261022075727099003)(261026121527099003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?WXcwU2l3V3JPOURoMWJGcXpJMkF4ek42U3VOQVJqdUNPVXNucFhpMURhZWpC?=
+ =?utf-8?B?eklzNG1JdmFiSWNkSDBVOTQ4Z1M0M2ppcmhzaU8reituNTJueVZ4bTduZE5I?=
+ =?utf-8?B?cGkwOERrVnF3RnpwaUZieHNUMkhkS1dOQlVtYzNXcmsxTzUvbDU0c0g1alRx?=
+ =?utf-8?B?MEVjUTErL1dFQklyQVZ5LzlTay9waklHUnRqRUMwZmk5Y211Sm5tbEkrai9V?=
+ =?utf-8?B?ck1Db0NicjRWUlFzU1N4WWFqYkVHNzlQT2ZSazhRU1hUSnh1NU9zRlVEODdW?=
+ =?utf-8?B?ckRqbHRrUTRxK1c5QlZia0ppc3N2OExPeGJTNUo5by9iNTYxajl2K0VodHVu?=
+ =?utf-8?B?RC9LNWZrZk9jcUpQNWQrNmphRFJEaVNwYk5ESmZmRWY5cG15anI2QldQdUVq?=
+ =?utf-8?B?VjZzMFkxeWY5Q0dKbGRpZ0hMRnhvZGYwZlJCTVlhL1J3Zk11SDRrVlNSM21x?=
+ =?utf-8?B?bWpEc0taZkx5L1VIYUNRUWQxZUF0Y0pybFc4dzdQMXliOEluU0xtRXhLV2xw?=
+ =?utf-8?B?enBwT0NydjNEMWRhU21nQXg3aCtyZzR1a2syMGZ6Z2NOYmMrTUg4YmR6UzBW?=
+ =?utf-8?B?ZytYNTJ0NGpqMmNrYlpvMSswTytVOFZQK04rOFU2VTZDc0MrYXpOcUVUR2xE?=
+ =?utf-8?B?eThiR0FEeHhTVDFZNTJKRUZCc3I2RzNtQUEvY3lYL1VTUFdGcWFVQ1hkV2NB?=
+ =?utf-8?B?dFRoYU1qaEJwdUZJdDgxMXBJVkc5NW1oU3BPKzYxZmRkNlpRZWgrbWZ1LzJj?=
+ =?utf-8?B?YXl3MEJGMU9uYys1ajdWaWxhTHE4TXpXcW1nb3lub2VYTDVGblQycmR4aXNp?=
+ =?utf-8?B?TlVhQXJmcUJzTFVyTlFtWDJYdHJORUd1aElRNW1iYmxKbWVWR0h6NDlRV3lP?=
+ =?utf-8?B?SzBma1A4Y3J0OEh3b25yRUFqT1Brd3lyZTE3SFRRN0taUlJxQUhEanR3S1R0?=
+ =?utf-8?B?cHNrcEI3NytQTGZJOGxrM0tvcWpvRWxpb0YwVCtIaXp2VVZlWXBnRWkrSnNI?=
+ =?utf-8?B?VzQ4SCtGOFdUOTdtSmtxY2IrSk1VV0VyVkVKb3ZuempqVVIvVlJXYU8rSjZB?=
+ =?utf-8?B?d0hRRWhDaXpLYjBGQmVqZWJJVUZyMStiNUtLbTBycWgwSkd5amhTa3E3b2NC?=
+ =?utf-8?B?SWRoaFliNzQzai91T3RGZHgxVm1UWVc3MVMrMllxenYrMmc4Unc1R2diZEhp?=
+ =?utf-8?B?dWRFTDEzQjdVV2tYWHF2c2RVMUdoK0dzUVZuem9sWHdGaXZMbEs2eFY1SU1I?=
+ =?utf-8?B?RGZ6TTR3cVR6NFpjeTFXRkxFZVhWb0RwMGUyUGxIWFB3Q2RVYVVvakZIQ1k1?=
+ =?utf-8?B?MS9hSmUzczU4WUIxZ0NKWmtRUG5iODlkdXdlUFpSRy9ScmltOWlaUndvdFZk?=
+ =?utf-8?B?WGJtMGJZU1RkRzE2ckR6TFlxSEZrakhPZlBQelNvOURGcjBURkpZQnE2TTJJ?=
+ =?utf-8?B?d3lSN2R5alN4dFAyUEV3SXZhSjRwMmI4aTVnSVVwODZIZ2Y5Z1BqSGVMM0xv?=
+ =?utf-8?B?UlN3aTNnN01tTmNNazc1Q3E3c2grYU1MMmJ0SFNkazJybkhSb0JRcGNnWVJT?=
+ =?utf-8?B?c0g5WFZvWlVPNm54bVZVTm1JUnpxODdTU2ZhRUNhb0FvY2dFS2ZnRFhJWDVN?=
+ =?utf-8?B?bGlpQkI1SnVDeTNZK0JpVTg2RWZ5TlFYWWdlbjNyeDJ1bXE2RTRNZ0J4SjRL?=
+ =?utf-8?B?SlYyWWRqWkx0YzhlbUhjRkdmby9nUjF2ZDlFbC8wSzd0Y3h4RlhJekNHSFFX?=
+ =?utf-8?B?R2V3UzgxQjlPMnRQQUlTMXRQTlhVUTN3WlNYMFhkOWdYUEkrN0tsTDliTXQ4?=
+ =?utf-8?B?ZmxSYmI1MzlDZ2dzTGNIcEN4Vmg2aSsrdmpPbkRmWU1IZzdGZ01YWlJucGo2?=
+ =?utf-8?B?TW9ncTE3T2NzNnJuaFlDRjI5cGFHLzRMajRUN2tUYjlvU3E3QjRyVm5rNGVa?=
+ =?utf-8?B?U0hXV2RFeS83SzBhMVMyWVBvUDIva2oyS0JhYkliMUJ4ZVRUUVVodW1yaFMr?=
+ =?utf-8?B?ZGVhd3Bvck83UHdNZ3dxNjN4SEw2SlJ2RndESi9ZVzVEQ0EvQVNlUHJ2RlpO?=
+ =?utf-8?B?WXgrK21DYkRzOG5ycnd3SkdBVSs4eFNvb2pORVhIL2thK09xdE9rZWFKSUJX?=
+ =?utf-8?B?OWJCK0RuandIRlpreU9yUThkT1ZnL0JzWVBmdFEwRnliNi9WdHZQaTVuajRn?=
+ =?utf-8?B?VlJCNy9tOW5YbWI3UnU3VWl1Yk1PT2MxbVZMVmJ2Y1Y4TnNTUmhkMWRTUDlO?=
+ =?utf-8?B?bEE4WTQyMFYxaXlpUkZ1S0Uwd3Z6T05wZDJJdnUzaVl5VzNRRGZ4UHF4R3Rh?=
+ =?utf-8?B?dUR4MU5SeVkzZTMzUFlGR24rVXVjYU0zMmwyOEphUk5pRVBtUlJSZz09?=
+X-Exchange-RoutingPolicyChecked:
+	GNqOk/iTsC7rrt+KXVGU/CtdgvA8WDDFjBDWKIpAqc7dsg6zgCGtFkpQOuttZmPcl3KawkEeIH8AEBVreAiiaw6T7PqPCdb0ySwMgkwl+ysJ9eX6s0CQHqixCvWD8wB/u5h4iniMoefuk+WUUZLNmEaXlDfhmDQsW9lbnb5Y1Ka+b5GuFrByEV/ccptdARB5TSrzTRisQ+YxJUMg6h6BbnVlMMtMOxbHjzhQ8wOuacaaR/G6IKoRz8g5JFUrrfUjiQj4jE/o0UN+3xccYgcDSxHS0P7SoIEVzl30ogUnFouSEB5mj36mgek/uMQVCyJJGP0NjXpO/0MnRzYDAoxW+A==
+X-OriginatorOrg: analog.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 605af186-0a69-4a99-34f7-08df5b134692
+X-MS-Exchange-CrossTenant-AuthSource: BN9PR03MB5977.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 01:24:05.7903
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: eaa689b4-8f87-40e0-9c6f-7228de4d754a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: YLfGhxq7bmnb3il44CPc8dKx2z/dsQPKHjOAYBJNyT0flRfHgp6cnrQLtUOKMLUM5mn/4+HwTmVm6D95A1Lsg/e9dk+RrIdoEc+7ww2sfrU=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH1PR03MB8141
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAwNSBTYWx0ZWRfX9MENECAFTbDv
+ Y6uILCtJ1n+X5wLljiraCKkwTsE2RJKZ4EtYDLFFfY9LxoZpeytxNqwHMI+uintGBVl0kllffHj
+ Hk93KUOSTzCZKwaQKo6B3EoTFSd5u2ssfhGWveaHpCbSFQqBcJ9L
+X-Proofpoint-ORIG-GUID: Mv9ZTMMhX8Y_Brd4TV90m7EGNW6XeiXL
+X-Proofpoint-GUID: Mv9ZTMMhX8Y_Brd4TV90m7EGNW6XeiXL
+X-Authority-Analysis: v=2.4 cv=KMnPn1Fo c=1 sm=1 tr=0 ts=6b21e83a cx=c_pps
+ a=oYvfaNmKcCZhiE/ts8qH8g==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
+ a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
+ a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=0sLvza09kfJOxVLZPwjg:22 a=OmVn7CZJonkx5R5zMQLL:22
+ a=EUspDBNiAAAA:8 a=gAnH3GRIAAAA:8 a=8RWjUB4cUmOfNJoIJOQA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAwNSBTYWx0ZWRfX13ekANa57dUR
+ 2f/cGaHZR5zX6bEw3hAxlUjQuW7LHQqr4ZTyguo58AuIDZgU8LmqFTxDcNbVaumHlqEQv9f3CfD
+ EcBvu92fjFvsMUYKlV0KOtD/lN7PERCMVj4FLpYDjq4FgoQWdqmmM0sckUQBF3xTsCLfB1QJ6va
+ wYAD9wSX8TZkKEa17DL6FzYo9y+BEgCTZtjOfIqkOM1GVzn/xswzU3q2unlVWOKa7EbH2GETMU7
+ bIuPj0Mf8gAxzyO+3J1ZFamkno1Lewoe8fzpLSpcW2Hi7WkmLPF/4Wp6dYE78wZbSlMTbH06ydB
+ be+5kovECM5HlREI4BfXfAd4Y0eqXKn70q8y3PF/2EjgbckWx0klcqckd9uT9SR1PpzeWjCF11U
+ 6YtXNOPlCgC//XcWS+c7A2z4Tvi0PN6VB4aYLruOljtp8OiMR6MBGKQQ7iWoxZ3dsXSBds8zWXB
+ uLJJaU3jA7Zu898YwqA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_04,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 bulkscore=0 clxscore=1011 priorityscore=1501 phishscore=0
+ spamscore=0 lowpriorityscore=0 suspectscore=0 impostorscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160005
 
-Hi Srinivas, Ekansh, Lo=C3=AFc,
+On Tue, Dec 15, 2026 at 05:31:16PM +0200, Dmitry Baryshkov wrote:
+> Qualcomm DB820c plays everything but 48 kHz at a wrong speed over HDMI:
+> 32 kHz streams at 21.3 kHz, and 96 kHz streams at 192 kHz. The ADSP
+> converts all streams to the 48 kHz of the backend, but the HDMI
+> controller gets set up for the rate of the frontend.
+> 
+> With DPCM, the parameters of the frontend and the backend can differ by
+> design, here the ADSP converts between them. But the substream of the
+> backend shares the runtime of the frontend, and hdmi_codec_prepare()
+> takes the rate, format and channels from there. The fixed up parameters
+> of the backend are only passed to hw_params().
+> 
+> For a backend, take them from the DPCM state of its runtime instead,
+> which is updated on each hw_params() call of the frontend, also when the
+> backend's own hw_params() is skipped.
+> 
+> Fixes: 2fef64eec23a ("ASoC: hdmi-codec: Add a prepare hook")
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-We hit a kernel Oops in dma_buf_debug_show() (followed by a permanent
-system-wide dma_buf deadlock) on a Snapdragon X Plus (X1P-42-100) laptop
-after restarting the CDSP remoteproc while FastRPC clients had active
-sessions and dma_buf mappings.
+As mentioned in reply to v1 there could be some more general changes
+introduced to avoid workarounds like this, but as far as a bugfix goes,
+I don't see any better options.
 
-Tracing drivers/misc/fastrpc.c shows two interacting issues:
-
-1. STILL UNFIXED in mainline (torvalds/linux HEAD d2aa638ce218) and
-   linux-next: fastrpc_rpmsg_remove() destroys all compute-cb platform
-   devices via of_platform_depopulate(&rpdev->dev) (or
-   fastrpc_cb_devices_destroy() -> of_platform_device_destroy() in
-   linux-next) while surviving struct fastrpc_user instances, their
-   dma_buf attachments (fl->maps), coherent allocations (fl->init_mem,
-   fl->mmaps, ctx->buf), pending ctx->put_work workers, and exported
-   dma_bufs (FASTRPC_IOCTL_ALLOC_DMA_BUFF) still hold unreferenced raw
-   pointers to &pdev->dev (sess->dev).
-
-   Note: This may also relate directly to the active v7.4-rc7 regression
-   tracked against 5cb8f2410bee ("misc: fastrpc: drop the DSP-response
-   reference on channel removal", Link:
-   https://lore.kernel.org/r/axxy2eHhgMi4rvXo@tern/), because scheduling
-   ctx->put_work in fastrpc_notify_users() right before
-   of_platform_depopulate() makes fastrpc_user_free() / fastrpc_free_map()
-   / fastrpc_buf_free() run against the freed/IOMMU-detached compute-cb
-   struct device during SSR instead of leaking fl as v7.3.x did.
-
-2. FIXED in mainline v7.4-rc7 (not yet in linux-7.3.y): On v7.3.8,
-   in-flight invokes during SSR (fixed by 5cb8f2410bee) and
-   signal-interrupted invokes returning -ERESTARTSYS (fixed by
-   28b1f55cba43 + d2aa638ce218) leak ctx -> fl -> fl->maps permanently.
-   In our session this pinned ~16-17 GiB of leaked dma_buf pages across
-   NPU runs/restarts and kept the dangling dma_buf_attachment objects
-   alive on dmabuf_list for 5+ hours after CDSP restart until reading
-   /sys/kernel/debug/dma_buf/bufinfo triggered the Oops.
-
-Environment
------------
-- Hardware: HP OmniBook 5 Laptop 14-he0xxx (board 8E33, BIOS F.07,
-  Qualcomm Snapdragon X Plus X1P-42-100, Hexagon v73 CDSP)
-- Kernel observed on: linux-omarchy 7.3.8-12-omarchy (upstream Linux
-  7.3.8; drivers/misc/fastrpc.c is completely unpatched vs. v7.3.8;
-  x1p42100-hp-omnibook-5.dts is currently out-of-tree)
-- Code also verified unfixed on: torvalds/linux master (d2aa638ce218)
-  and linux-next (as of 2026-12-15)
-
-Observed Sequence & Kernel Oops
--------------------------------
-1. Multiple CDSP FastRPC clients had mapped dma_bufs and blocked in
-   fastrpc_internal_invoke() after memory pressure.
-2. CDSP was restarted via sysfs:
-     echo stop  > /sys/class/remoteproc/remoteproc1/state
-     echo start > /sys/class/remoteproc/remoteproc1/state
-     systemctl restart cdsprpcd
-   This triggered fastrpc_rpmsg_remove() -> of_platform_depopulate(),
-   destroying the old 32300000.remoteproc:glink-edge:fastrpc:compute-cb@*
-   platform devices while leaked/open fastrpc_user objects still held
-   dma_buf_attachments pointing at those struct device instances.
-3. Later reading /sys/kernel/debug/dma_buf/bufinfo triggered a fatal
-   Oops inside dma_buf_debug_show() while holding dmabuf_list_mutex and
-   buf_obj->resv:
-
-Unable to handle kernel paging request at virtual address c7d43db9a13b7ed6
-Mem abort info:
-  ESR =3D 0x0000000096000004
-  EC =3D 0x25: DABT (current EL), IL =3D 32 bits
-  SET =3D 0, FnV =3D 0
-  EA =3D 0, S1PTW =3D 0
-  FSC =3D 0x04: level 0 translation fault
-Data abort info:
-  ISV =3D 0, ISS =3D 0x00000004, ISS2 =3D 0x00000000
-  CM =3D 0, WnR =3D 0, TnD =3D 0, TagAccess =3D 0
-  GCS =3D 0, Overlay =3D 0, DirtyBit =3D 0
-[c7d43db9a13b7ed6] address between user and kernel address ranges
-Internal error: Oops: 0000000096000004 [#1]  SMP
-CPU: 1 UID: 0 PID: 793696 Comm: python3 Tainted: G        W
-7.3.8-12-omarchy #1 PREEMPT(full)
-Tainted: [W]=3DWARN
-Hardware name: HP HP OmniBook 5 Laptop 14-he0xxx/8E33, BIOS F.07 04/16/2026
-pstate: 81400005 (Nzcv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=3D--)
-pc : string+0x54/0x1e0
-lr : vsnprintf+0x1e8/0x620
-sp : ffff8000a63a3810
-x29: ffff8000a63a3810 x28: 0000000000000004 x27: 0000000000000005
-x26: 00000000ffffffd8 x25: ffff8000a63a3960 x24: ffffab01da7b102b
-x23: ffff00004a7c0000 x22: 00000000ffffffff x21: ffff00004a7b072d
-x20: ffffab01da7b102b x19: 0000000000000405 x18: ffff8000a3915078
-x17: 0000000000000000 x16: 0000000000000000 x15: 0000000000000000
-x14: 0000000000000000 x13: 0a3a736563697665 x12: 4420646568636174
-x11: 0000000000000000 x10: 0000000000000009 x9 : ffffab01d93f2adc
-x8 : 0000000000000009 x7 : 0000000000000000 x6 : 00000000ffffffff
-x5 : 00000000ffffffff x4 : 0000000000000000 x3 : ffffffffffff0a00
-x2 : c7d43db9a13b7ed6 x1 : ffff00004a7c0000 x0 : ffff00004a7b072d
-Call trace:
- string+0x54/0x1e0 (P)
- vsnprintf+0x1e8/0x620
- seq_printf+0xec/0x120
- dma_buf_debug_show+0x1d4/0x320
- seq_read_iter+0x14c/0x520
- seq_read+0xf0/0x1b0
- full_proxy_read+0x70/0xd0
- vfs_read+0xd0/0x3c0
- ksys_read+0x70/0x130
- __arm64_sys_read+0x24/0x50
- invoke_syscall.constprop.0+0xb0/0x130
- el0_svc_common.constprop.0+0x114/0x140
- do_el0_svc+0x28/0x58
- el0_svc+0x48/0x310
- el0t_64_sync_handler+0xc0/0x110
- el0t_64_sync+0x1b8/0x1c0
-Code: 91000400 eb0600bf 54000900 aa0503e4 (38646845)
----[ end trace 0000000000000000 ]---
-
-Note that x12/x13 (4420646568636174 / 0a3a736563697665) decode in
-little-endian ASCII to "tached Devices:\n", matching
-drivers/dma-buf/dma-buf.c:1793-1799:
-
-    seq_puts(s, "\tAttached Devices:\n");
-    list_for_each_entry(attach_obj, &buf_obj->attachments, node) {
-        seq_printf(s, "\t%s\n", dev_name(attach_obj->dev));
-        attach_count++;
-    }
-
-Because the Oops terminated the reader while holding dmabuf_list_mutex
-(and buf_obj->resv), every subsequent dma_buf_export() / dma_buf_release()
-system-wide deadlocked, freezing the desktop session.
-
-Root Cause in drivers/misc/fastrpc.c (mainline d2aa638ce218 & linux-next)
--------------------------------------------------------------------------
-1. Raw unreferenced struct device * stored in session contexts:
-   - fastrpc_cb_probe() (mainline:2487; fastrpc_cb_init() in
-     linux-next:2494) stores raw `sess->dev =3D &pdev->dev` with no
-     get_device().
-   - fastrpc_device_open() (mainline:1893) assigns
-     `fl->sctx =3D fastrpc_session_alloc(fl)` without taking a device
-     reference.
-   - fastrpc_map_attach() (mainline:977, linux-next:986) calls
-     `dma_buf_attach(map->buf, sess->dev)`. dma_buf_dynamic_attach()
-     (drivers/dma-buf/dma-buf.c:1049) stores raw `attach->dev =3D dev`
-     without get_device() and links the attachment onto
-     dmabuf->attachments.
-   - __fastrpc_buf_alloc() (mainline:502) stores raw `buf->dev =3D dev`
-     (i.e. fl->sctx->dev) for fl->init_mem, fl->mmaps, ctx->buf, and
-     FASTRPC_IOCTL_ALLOC_DMA_BUFF exported dma_bufs
-     (fastrpc_dmabuf_alloc(), mainline:1920).
-
-2. Unconditional destruction of compute-cb platform devices in
-   fastrpc_rpmsg_remove():
-   - fastrpc_rpmsg_remove() (mainline:2859) calls
-     of_platform_depopulate(&rpdev->dev) (and linux-next:3017 calls
-     fastrpc_cb_devices_destroy() -> device_for_each_child_reverse(...,
-     of_platform_device_destroy)).
-   - fastrpc_cb_remove() (mainline:2514) / fastrpc_cb_devices_destroy()
-     (linux-next:2510) only clear `cctx->session[i].valid =3D false`.
-   - of_platform_device_destroy() calls platform_device_unregister(pdev),
-     which both tears down the device's IOMMU/DMA state via device_del()
-     and drops the final refcount on &pdev->dev, freeing struct
-     platform_device / struct device and dev->kobj.name.
-   - This happens immediately while:
-     a) Userspace processes still hold open /dev/fastrpc-* fds with
-        active fl->maps (dma_buf_attachments reachable via debugfs
-        dmabuf_list), fl->mmaps, and fl->init_mem;
-     b) ctx->put_work items just scheduled by fastrpc_notify_users()
-        (mainline:2675, 2684) are still queued/running asynchronously
-        and will subsequently call fastrpc_buf_free(ctx->buf),
-        fastrpc_user_free() -> fastrpc_buf_free(fl->init_mem / fl->mmaps)
-        (dma_free_coherent(buf->dev, ...)), and fastrpc_free_map()
-        (dma_buf_unmap_attachment_unlocked(map->attach, ...));
-     c) Exported dma_bufs from FASTRPC_IOCTL_ALLOC_DMA_BUFF are still
-        held by userspace (later calling dma_get_sgtable(),
-        dma_mmap_coherent(), and dma_free_coherent() on buf->dev).
-
-3. Related lifetime issue in fastrpc_dmabuf_alloc() (mainline:1910-1949):
-   - Exported dma_bufs store raw `buf->fl =3D fl` and `buf->dev =3D fl->sct=
-x->dev`
-     without calling fastrpc_user_get(fl) or taking a device reference.
-   - If userspace closes /dev/fastrpc-* before closing the exported
-     dma_buf fd (even without SSR), fastrpc_user_free() frees `fl`, and
-     subsequent fastrpc_dma_buf_attach() (line 884), fastrpc_mmap()
-     (line 934), or fastrpc_release() -> fastrpc_buf_free() (line 481)
-     dereferences freed `buf->fl->cctx`.
-
-Minimal Reproducer (no memory pressure required)
-------------------------------------------------
-1. Open /dev/fastrpc-cdsp (or /dev/fastrpc-adsp).
-2. Allocate a dma_buf (e.g. from /dev/dma_heap/system) and attach/map it
-   via FASTRPC_IOCTL_MEM_MAP (or keep an invoke in flight). Keep both
-   fds open.
-3. Trigger DSP stop / SSR:
-     echo stop > /sys/class/remoteproc/remoteproc1/state
-4. Either:
-   a) Read /sys/kernel/debug/dma_buf/bufinfo -> UAF in
-      dma_buf_debug_show() reading dev_name(attach_obj->dev) from the
-      freed compute-cb platform_device (KASAN catches this immediately;
-      without KASAN it faults once slab memory is reused/poisoned and
-      leaves dmabuf_list_mutex permanently held); OR
-   b) Close /dev/fastrpc-cdsp -> fastrpc_user_free() calls
-      dma_buf_unmap_attachment_unlocked() / dma_buf_detach() and
-      dma_free_coherent() on the already-unregistered/freed struct device.
-
-Notes on Fix Direction
-----------------------
-Simply calling get_device(sess->dev) is not sufficient on its own: while
-it prevents struct device / dev_name() memory from being freed under
-dma_buf_debug_show(), platform_device_unregister() -> device_del() still
-tears down the compute-cb device's IOMMU domain/ops, so later
-dma_buf_unmap_attachment_unlocked() and dma_free_coherent() calls on a
-del'd device would still run against a detached IOMMU.
-
-Before fastrpc_rpmsg_remove() destroys the compute-cb child devices (or
-alternatively, if compute-cb DMA/attachment teardown is synchronized with
-channel removal):
-- Prevent new ioctl attachments/allocations once rpdev removal begins
-  (synchronized with active ioctl callers, not just a lockless rpdev
-  check);
-- Synchronize/drain any scheduled ctx->put_work items and detach/unmap
-  remaining fl->maps (and tear down DSP-only coherent allocations such
-  as fl->init_mem / fl->mmaps) while the compute-cb devices and their
-  IOMMU domains are still registered; and
-- Address exported FASTRPC_IOCTL_ALLOC_DMA_BUFF lifetime (refcounting fl
-  and ensuring buf->dev cannot be unregistered/freed while an exported
-  dma_buf is still alive).
-
-Happy to test candidate patches on X1P-42-100 (HP OmniBook 5) with KASAN
-enabled if helpful.
-
-(Disclosure: Source-code tracing and this report were drafted with AI
-assistance and verified against live hardware logs and upstream kernel
-sources by the reporter.)
+Reviewed-by: Alvin Šipraga <alvin.sipraga@analog.com>
