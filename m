@@ -1,60 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.245.251.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797454607;
-	b=NGoN8YDOoE0OgOowxCsjG01KkF7JYzoqk92d+YgEmb4TdyxiAkkmVEhWibQO+W8kWM4L
-	 VZF3wMgQQzl2BjRCMicg+d+RmXWhV4Gul8x3zhtFP3HXehLTh3iIYFysQZiVesmtxnAlK
-	 gA0lymc/8MVevH1Gg+eUncU7xFAAEjIzKcs5RRi6bm+v+0etVw2W6mPfD3ZzckmcElSR7
-	 xLKRfM40reQRu9C1YpOb1agzwlkI7eF56OjSvwbSiC0mfaOWo94mJDNza3mK6/tWj15Fn
-	 Agh4WsnslZua1o2WUY2l70xZC9mDmlnIeL98qblRHULSawaKwYBHloA2N79BfiX+JfA==
+	t=1797454702;
+	b=T//y/hp0VjQ0Wi88CWFTc+elipPtFiewjZbJhiVgyaGQOK49lYGX4tH0BZ/a9M03Iyhp
+	 uuPWX/hN/FlJuW/mNI4of9h9unJO9nuKucs3gUsR69Q1KkR4rj1POfECcP9SKvsGsr5PH
+	 ogoaTGseiY1fOG880Qb4NfO5uXHi1SbrbvtSar0P4XAyt4Qd4DCb/WPqVDZos17bMNt4c
+	 QgJaRCZ+gNURTurKXcTTgG/yU+Go8EQ9G1uO4+mkb+FZ+rq0MKutD7HOVPHDJ2F1s9O+M
+	 urk5ipLj5aeHh9Ac8vUF+Us1c7fBDGfLAftCR9kO2BrjP+pqleAGgu0sNgJYdhHcn2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454607;
-	h=DMARC-Filter:Content-Type:DKIM-Signature:Date:Message-Id:Subject:Cc:
-	 From:To:Mime-Version:Content-Transfer-Encoding:References:
-	 In-Reply-To;
-	bh=hEbfDg1+Pf4mcc6xt2EgAy75aICGQb+hML36Pc8C1GU=;
-	b=XqhQv2n62giHVhr5DGzc5w0ogDuU8bxRwU1KVR26gJ8RcFZFJgUTPfzId0v2GTcn9zA+
-	 e+QgB2t+qO4GwdWiED0tS2PC6RQ8XLabsEefaXS66kimsjdi6krf7NFgVePQJhtKaJueE
-	 QzXZW5whurtIMozTCJLvLA032wmK/9ao+sBNSx3m5KS7iJsZ3OMMfQp4qAdGwRG/5oCeu
-	 en5xHhNofIh2dLN6p3mQOs18RNKeOM+QeGt1N7HY0XSB6F7g9Jb/+FNCj07kAI1Ezg2Lm
-	 kFVAoFYMO//LscJhb+9CRw2YUz0HkmKkiIRoMm3bZye/x2DsRT1Wo8/BXbxOY2e2VLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454702;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=69xf74rj8Xd+BXypoNQ0FyJSZ2FWzcSrTIdiAo1Yaf0=;
+	b=4SjZLjiosjqmifkKqe59NvRdV0t9oke+31kpDlexRjib8W7Hz4+yoNMsBpBx5HTzMN1K
+	 ecR+f/FB3UW8SZVawywt6yZD2eruECM38o+AdpUDitIPkgd1SYCNgrn4fwbmY/bBJtQGh
+	 I//hne1iwGFpIhVcGpbSw5A0uUY0bsVHglKw3lk7pdG5chSgquXm01yYo4CxCWYoUwxvK
+	 tgTuiGalqUhQqwPvc9uXwccPh0JxCn0+NTkxyEyfgFyOZOhS6Kqxn4mjqe/OJi6qNOZYu
+	 WHjutmecfdNF+S6tI2ilxHkyps6pYJPC2JCL7753i7YlLo5XZLZwP5x7ImSxBsadXZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fhannenheim.net;
-	spf=pass smtp.mailfrom=fhannenheim.net;
-	dkim=pass header.d=fhannenheim.net header.i=@fhannenheim.net header.a=rsa-sha256 header.s=mail header.b=7A36DvH8;
-	arc=none smtp.remote-ip=188.245.251.181
-Received: from mail.fhannenheim.net (mail.fhannenheim.net [188.245.251.181])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=yCzfYm7X;
+	arc=none smtp.remote-ip=209.85.208.178
+Received: from mail-lj1-f178.google.com (mail-lj1-f178.google.com [209.85.208.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2F6760A2637;
-	Wed, 16 Dec 2026 20:56:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2F6760A2637
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fhannenheim.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fhannenheim.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FB48606AD20
+	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 20:58:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FB48606AD20
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=fhannenheim.net header.i=@fhannenheim.net header.a=rsa-sha256 header.s=mail header.b=7A36DvH8
-Content-Type: text/plain; charset=UTF-8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fhannenheim.net;
-	s=mail; t=1797454595;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=hEbfDg1+Pf4mcc6xt2EgAy75aICGQb+hML36Pc8C1GU=;
-	b=7A36DvH8vX8e1jOx90Ib2GTuKRBiUl0s/I9SaGNa3BpvcDwPyff4+aMrPwBJ5blh0uuXxZ
-	60f7jDzIIdnXYL9HK18pa926riNRoFaYSH/bOSSDvC+R56zGAMesci5/Rk54i+ogWZDTAn
-	OMuyRdImRiDhonbEcQ1+2iB5s+wzQ+U=
-Date: Wed, 16 Dec 2026 21:56:31 +0100
-Message-Id: <DNMGH3VBXIDI.1M6HEPJQQQN00@fhannenheim.net>
-Subject: Re: [PATCH RESEND v6 2/3] arm64: dts: qcom: Add
- sm8250-oneplus-common.dtsi
-Cc: <andersson@kernel.org>, <casey.connolly@linaro.org>,
- <conor+dt@kernel.org>, <devicetree@vger.kernel.org>, <drgitx@gmail.com>,
- <jf.bobier@gmail.com>, <konradybcio@kernel.org>, <krzk+dt@kernel.org>,
- <linux-arm-msm@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <phone-devel@vger.kernel.org>, <robh@kernel.org>
-From: "Frieder Hannenheim" <mail@fhannenheim.net>
-To: "Jianfeng Liu" <liujianfeng1994@gmail.com>, <git@fhannenheim.net>
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=yCzfYm7X
+Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3b02b618e6cso82211fa.2
+        for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 12:58:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797454700; x=1798059500; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=69xf74rj8Xd+BXypoNQ0FyJSZ2FWzcSrTIdiAo1Yaf0=;
+        b=yCzfYm7XanOiJPKBfQnve5GylEmdtyLPjheML4/BVZpJnfgkZTNVqpI1HoD5xNt5Yh
+         rykoXRIJKb+6YdDXHTCMwMJ+lV9jDT7rERfgPSQFVTAMC3WWjoITgzReMAZxdmN+CfwV
+         jRLnhHvNPxtxyXCNmYV93fvG2PAVEVjvs33BrD8IDde7czIMLGrUDWWuE5e4GqddXKpi
+         WbOwaSFxxHJpZYJglO+2A3CHX93h4lAi/0ZkwAGx+Rh0STd6WUjMro/dYQ/AerOyWAXQ
+         P4gx7e8PHZZA9jjBCFmOdnEBYd1xOVpGoFDfVgvHWSTWb/yS9oss8OTVi+tOwvLjP6w/
+         cq0w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797454700; x=1798059500;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=69xf74rj8Xd+BXypoNQ0FyJSZ2FWzcSrTIdiAo1Yaf0=;
+        b=juRVk9LP60YYN5hrNS83CKCH7Jq1tjBmhdvfspchgFhKI+uzVm2T7GwoJoZgmqyQhT
+         XtuM1JDAaF0jmrb8Pphxwhr/GSTxD2PaKlrNHyuqLoaOyyOBBuq7bdl9JHxYO3IoXM/I
+         XF5TWia59Y0o7EBmCvM95HrnNHfl1+LSARcowT3DY2A4dbYOZlgcOS2Zot8RulrrXCOo
+         OyUJPU6oaNt4Z+LVXe2pzEhJ6RtJjaOLQnXspGkAZb8CN0ybdk+0OFQwgNIfdgrozGR4
+         ctnLc2Q2rENHiDpVIv3YUFRtrEwvCtecrFzDIZ9tggXeOc3JYyN69Pz+8EAaYOJUpENj
+         CVfw==
+X-Forwarded-Encrypted: i=1; AL+hErEMD4mKsp1zRsxCrDLao4uyz2BPRy4asVz78wm+BR7CQVxZSKlD7Lbx0b0xb28Y78P5O9JmF4+zNomteu5F@vger.kernel.org
+X-Gm-Message-State: AB4q+uEeruWm1uftno1259wMDPJ4yKNyPKtvJd3U7hzc8A5ab0cuTe4U
+	Zps6cp8bL1q8rd4yHHMLYsa4HCqoNF8JruzB/1HIoxKveIdkhDPLaQlIhF2of3PW2w4=
+X-Gm-Gg: AZFdTZfCG6RNVW+8BRC99a2uNFQfHHWgSwvoVN0htLG+6ahzNY6LC7Q3eW3o/+KvgZV
+	YsCvKg+dlCD41mec7N/ncCzQTgqCHeryrabq4XGeIFrFxE/h0nyu6MAIHvzL3Dvand+IaWNy8cm
+	c3II/u2Bo6+eXCySpB8YNVY5yStJqURFHbgJwx5fwChJwkcTQ8ibhXLs5QvHzuQbgsqW3qG2qKU
+	vGSsKppTfCFL3NFfMsRWFzkQeugLS/WCMu/Sdjdl4daAcWRQ1LYxbmKQC3VTeCbh6Tm1HoqW6bY
+	KnKK6z646FOSoH1zYssKzsoowYNMcisMgdKypPSQXLbtlkt3dkn93t0Aj4NN7jGvwhhnkcjdCkK
+	0KJ9qvpe1QTGAMTXUP7TABMOT3tpPJ4b03u6i4xcAdUAmm8QlZW83JwNWNuzb/kKpBh2wKSnCP6
+	DPX13BYuZ8QXxCcOsG82bXYBt9K6IRwKo1kKFoBjGCyR+DQC4OlBaLJe8NXyrhs1oF0IeOqs8Iu
+	mOtEjMgQmu3xTdZKUsxpaNkOwVyXERy9HIPC+8L2b80K7LDdh/G0Jz5wCsQGXjBGnnBFY1NTEqb
+	+r9Vh9SFkBtgGgwxImMK2ihC8SIXKV/2nh3ZMyvqx5L1IYTqQMhaky2G0V11paOlnFo3JdSXlde
+	C9nqknTpsUqsteo/kJYCDCaUQKPgp
+X-Received: by 2002:a05:6512:2216:b0:5c3:9015:7726 with SMTP id 2adb3069b0e04-5c54bca420dmr1331918e87.1.1797454699671;
+        Wed, 16 Dec 2026 12:58:19 -0800 (PST)
+Received: from [192.168.1.102] (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5404005b0sm1402681e87.35.2026.12.16.12.58.19
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 12:58:19 -0800 (PST)
+Message-ID: <1c21eac0-09b2-47b0-9f3d-aa92a795556f@linaro.org>
+Date: Wed, 16 Dec 2026 22:58:10 +0200
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -63,84 +90,75 @@ List-Subscribe: <mailto:linux-arm-msm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-References: <20261207-kebab_dts-v6-2-94aecc0b5bc5@fhannenheim.net>
- <20261216140829.3579858-1-liujianfeng1994@gmail.com>
-In-Reply-To: <20261216140829.3579858-1-liujianfeng1994@gmail.com>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/2] i2c: qcom-cci: Do not disable the clocks twice on
+ the probe error path
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>, Todor Tomov <todor.too@gmail.com>,
+ Vinod Koul <vkoul@kernel.org>, Wolfram Sang <wsa@kernel.org>,
+ Guangshuo Li <lgs201920130244@gmail.com>
+Cc: linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261211-cci-rpm-fixes-v2-0-e8a9a20df636@oss.qualcomm.com>
+ <20261211-cci-rpm-fixes-v2-2-e8a9a20df636@oss.qualcomm.com>
+From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+In-Reply-To: <20261211-cci-rpm-fixes-v2-2-e8a9a20df636@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed Dec 16, 2026 at 3:08 PM CET, Jianfeng Liu wrote:
-> Hi Frieder,
->
->> +			clocks =3D <&dispcc DISP_CC_MDSS_AHB_CLK>,
->
-> I hit an intermittent boot hang on a OnePlus 8T (kebab) running
-> Armbian's 7.3.8 kernel. The image combines this framebuffer node
-> with native MSM DSI support. Armbian carries a port of Caleb
-> Connolly's out-of-tree Samsung AMB655X panel driver from the
-> June 2024 OnePlus 8T series on dri-devel [1].
->
-> The hung-task stacks suggest a deadlock. While preparing a display
-> clock, simpledrm held the clock prepare mutex and waited in runtime
-> resume via clk_pm_runtime_get(). At the same time, the MDSS runtime
-> suspend worker was waiting for that mutex in clk_unprepare(). On
-> some successful boots, msm registered first and simpledrm registered
-> later, leaving both DRM cards present after boot.
->
-> I rebuilt and flashed an image with the clocks and MDSS_GDSC
-> power-domains properties removed from /chosen/framebuffer-0. The
-> image booted with the native display driver enabled and exposed one
-> DRM card.
->
-> The framebuffer's clock list includes the DSI pixel and byte
-> clocks. Those references let simpledrm prepare clocks in the same
-> display pipeline that msm is trying to runtime-suspend. Could we
-> omit the framebuffer's clocks property in this series if scanout
-> survives unused-clock cleanup with only the firmware framebuffer?
-> If that setup needs the clocks, could the follow-up that enables
-> the native DSI panel also drop the framebuffer clock references?
->
-> The upstream Elish and Samsung SM8250 device trees omit clocks and
-> power-domains from their simple-framebuffer nodes [2][3]. The Sony
-> Xperia Edo device tree carries the same clock list and documents why
-> it needs it to survive unused-clock cleanup without a panel driver
-> [4].
->
+On 12/11/26 16:16, Loic Poulain wrote:
+>  From devm_pm_runtime_set_active_enabled() onwards the clocks are owned by
+> runtime PM: the device is marked active while they are on, and the devres
+> cleanup calls pm_runtime_dont_use_autosuspend(), which runtime suspends
+> the device synchronously and so disables the clocks. The error_i2c path
+> therefore has nothing left to undo and must not fall through the clk
+> disabling.
+> 
+> With CONFIG_PM=n there is no such cleanup, as
+> devm_pm_runtime_set_active_enabled() is a no-op stub and the clocks stay
+> on for the lifetime of the device, so the error path still has to disable
+> them itself.
+> 
+> Fixes: f98d49864821 ("i2c: qcom-cci: fix autosuspend cleanup")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+> ---
+>   drivers/i2c/busses/i2c-qcom-cci.c | 8 ++++++++
+>   1 file changed, 8 insertions(+)
+> 
+> diff --git a/drivers/i2c/busses/i2c-qcom-cci.c b/drivers/i2c/busses/i2c-qcom-cci.c
+> index 9f6d5c3a28e59df6d206d599a71b9c60f678c2a6..b4e54249eee8660294a7a0428b9c3090481e8436 100644
+> --- a/drivers/i2c/busses/i2c-qcom-cci.c
+> +++ b/drivers/i2c/busses/i2c-qcom-cci.c
+> @@ -805,6 +805,14 @@ static int cci_probe(struct platform_device *pdev)
+>   		if (cci->master[i].cci)
+>   			i2c_del_adapter(&cci->master[i].adap);
+>   	}
+> +
+> +	/*
+> +	 * Runtime PM owns the clocks from here on and releases them from its
+> +	 * devres cleanup, unless runtime PM is not built in.
+> +	 */
+> +	if (IS_ENABLED(CONFIG_PM))
+> +		return ret;
+> +
+>   disable_clocks:
+>   	cci_disable_clocks(cci);
+>   
+> 
 
-Hi Jianfeng,
+This change has a conflict with the other change:
+* https://lore.kernel.org/all/20261210-cci-imp-v9-1-2c876d45ebe9@oss.qualcomm.com/
 
-thanks for looking into this. The framebuffer clocks where something I did =
-not
-work on myself and I've also been having issues with it. I will drop the cl=
-ocks
-and power-domains as it seems to work correctly without them.
+What is important, it is not just another merge conflict, under the regular
+CONFIG_PM=y situation devm_free_irq() from v9 1/7 above will be skipped, and
+unlikely this has been intended.
 
-> The cover letter mentions follow-up series for additional hardware.
-> Are there plans to pick up Caleb's AMB655X panel series again and
-> enable the Adreno 650 GPU on kebab? Armbian also carries the board
-> DT changes to enable the GPU.
+I'd recommend to join two changesets into one to exclude the resulting new error
+coming from two fixes.
 
-Casey's initial driver had a problem with the PPS I think and couldn't rese=
-t the
-panel. I figured it out and have a working panel driver here [1]. That repo=
- is
-also where you find the rest of my hardware enablement for kebab.
-
-- Frieder
-
-[1]: https://gitlab.nura.eco/soc/qualcomm-sm8250/linux/-/commit/672d84fb176=
-00e0e8f77769275cb9801e6e70237
-
->
-> Thanks,
-> Jianfeng
->
-> [1] https://marc.info/?l=3Ddri-devel&m=3D171977260119406&w=3D2
-> [2] https://github.com/torvalds/linux/blob/v7.3/arch/arm64/boot/dts/qcom/=
-sm8250-xiaomi-elish-common.dtsi#L43-L50
-> [3] https://github.com/torvalds/linux/blob/v7.3/arch/arm64/boot/dts/qcom/=
-sm8250-samsung-common.dtsi#L15-L22
-> [4] https://github.com/torvalds/linux/blob/v7.3/arch/arm64/boot/dts/qcom/=
-sm8250-sony-xperia-edo.dtsi#L39-L52
-
-
+-- 
+Best wishes,
+Vladimir
