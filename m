@@ -1,108 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797386287;
-	b=YyzjUXrJfkFMS//QwTLljp3ARQsktgo+PU/SvnWw3TwVg0r5YFYTBLIYEawKzggfsUk2
-	 BHVhCuETmKn8YZNnc1+BKLs+dJfP3EtBG3RcPCQJoI3JoGy4243jMjJXv7EHmDaJUlk/W
-	 pO6KjJ6GNm1ODpuv/XWCc6h3xFVJneKp3oVElJeB73YyBR7oNihVgU2hl0ogRAqxxpvx/
-	 6j/MBNqr5ydb6Qy48PEiktjXKeINwQGAFgpShC0+gBB7LhwuEByFouU0Om1OJjT/8uObG
-	 8AiFeaz+3Dwz0PFl+5DgvIbd7/e46BlESX+pAQJBt3Dk5DrqqHeoY/5pjZ81c9EU37A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797386287;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=TNL0vhQZY/wAf7mtolRER+y977EC7TBkHy168Z+RePU=;
-	b=e1DQ7yFOvdusk5KqSCw21z4dva0NHKitS9j3/MnUI5AlT60prunVNksgozKNbWM8HIBq
-	 reIktiViNPbvD2hetKdvlVX0cHoaPDzDP3tiO2NCsHYEdYW0/Ao4F0i7JZAXiL9eHn59u
-	 wSvvl4iXdIODevIKPoPhZ3W33OlSpWF7ptAQQsi7eGyfK7nvJtvp+vUwl5hfsZ2BNVsnQ
-	 TcW0sDEjWC17Gxse8UMLtUB0D6qwT3zUACWhF5CsAc4MAUUqnWQSd+wRSjj7f8dZsrf+k
-	 Ka9cT9wuFMIKCr/6jn9vGpo75tzY+AsTATocazQFtw3vREKQSIBxSNcpkSaEWpYahfA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZmqjAnn4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.49
-Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797386594;
+	b=5FUfV97ox53LMyvjx+a31RPBB8e3Najse4x4o4ep82kfoJf1xO2296qhe7x9Do3Y81Cj
+	 rVJiOUE7Dm6ma1v5W9nWHr4lIgo9RQdSUJPK5Sba8qKnsN4GQSbFUxa6B/d8T3LSw159X
+	 jbOyq1EYXsbGeVaJoeLXqUekGPQJrHOIAUc8K4ujYZ1Qp4HoJdj5TVzmVefkr7tTbYADC
+	 a2NPUP4rovDULkQfx/VCMeF3ojOoz3Shy34EfNwW+EGHikTauMT0/S/ZCC9yC+cOWIlDl
+	 beTvb2YFIDmqzGIpLb2nyTZw4C4tWfbqEXH/gmS1Lc6yxHqfzQr6G5UiukLniGk0N3Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797386594;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=e6yvHAXRcnzzoEYOKBKeQeVUdr/FkzRtmgqv6QgLxsA=;
+	b=LIXbbbNFYSnZAbS7DAtH31jtH7tJYnFZQm9hXWr5WaVRoqQaxLnoWKf1ZN7sBR9MZa8z
+	 HRtmr4uIGIKtWlIPk+lkA2d/v06d3c1YLWCiTvEJT5Lmbci1UFtoEfP1/al+tgew5TERT
+	 3WzAqBMLTZvpUkF3Bkl6GSxi7nwG+n685dUVUofHoXORA4WCXj9mOed+2tD2HVjTmhm0C
+	 n4KMt2V+b1ginFB6ZZeqfgIr6qRW1t+Ddraa96buqKfzeYtJ1NR8TnoNEgeZAikv4074U
+	 DQ7YqGtc3oTYfAwm2YbgNoVEWBxvbQJPXtkzQFEJ8IB/aBSoCE5/9MhoibEGSYHWd7w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=doU762PS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40C39606A336
-	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 01:58:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40C39606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AB02606A31D;
+	Wed, 16 Dec 2026 02:03:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZmqjAnn4
-Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-9213f004a14so14468006d6.3
-        for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 17:58:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797386286; cv=none;
-        d=google.com; s=arc-20260327;
-        b=I/0U2M571RfKcHR6O7DSJ+CHJnlKaPiTkRXQ3srkXJ9b9drL7j3CB30KQ+JdC60vDB
-         cRUheu6EFTKbGXtp6v9bS+KOFMs3I87hdDiQxr6CIFZeIugduj50iNF/mfnedwtEmsJC
-         vkVwGuvYVGKnk7CziWqX0kMZBW2rZYg6aqEHzVeGhXy/O97wN+hHE6VBDxZFsgtrfg+/
-         ZR+q2/nh/nXsT9lw6B0LqbmNWAhXMWM4MoyelPDK3aF27G7TSb5oTvnLfKMyXBUdPKuE
-         xSxh4GWCSxeilIKP0VzKjf+dKGw/liRUptNX/4crUfkRRCUAEgbqQDFyeFNIyBESeYxW
-         vcRA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
-         :from:dkim-signature;
-        bh=TNL0vhQZY/wAf7mtolRER+y977EC7TBkHy168Z+RePU=;
-        fh=1+A73a5FV1CO830dBOCqjEmUH4AosExO1yIvA93XP80=;
-        b=NV7phYNszW9drDvZmnYpZOueyPfPj31naXVezCm2UoaeuEHEqcKTLDm9QT0QqdRvRM
-         JTBTuWc6RrKUytEl48uzDVLYgGpp//8ngEiCDj2DU7wQxo0d6xixCw8zywQsEs+DiED2
-         xbXYR/dDI3/mNs/PoF5npuudB64VaR9sH1KQjyvkll+sYjr76oOm4SgotB6QhCzXkO+2
-         UdiYDzZCa5SU+vtismKAIC37cSFi/5Q4lgcVjR+x9+V3K94O2MBeDV8Czul7c56UfR7/
-         Ea5cQJStvNKDicPK7BVfN2/xoLO4ZnAJihr/jOytw079tkfRiTIMB4obLDr72rNoTVZC
-         3Seg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797386286; x=1797991086; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TNL0vhQZY/wAf7mtolRER+y977EC7TBkHy168Z+RePU=;
-        b=ZmqjAnn4Pp/z00ttyGNEnbS1xLDFPDV9Svsl5gbLTgc50vZyRuPq3pToxTZInixsoZ
-         ND0C0T1AnjcVWxf7pvaHvv8HX5fM+1/VOhlykg0JK955JKnhLL/A+GeZQsKXU9GutaoN
-         4BMTTxnrMWVtd+c0o5/42bA77zOuG/gH//RYzhdiW8a1t3gTmsLzzTL7Z5Anmla+sSYF
-         UmOKIjlG9ZA9PTksVrgRZ3kYJQycXs0jy90fSHfbCYt5wlHBSSvQbxFCwjGXyPHs5VfW
-         6tsX+SHbD/CUrGFGH+cc/e7T5MG647KF1SnlSrCPFGCJhnx+vcKkM1lAX2FhRLZiRkX4
-         JLAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797386286; x=1797991086;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TNL0vhQZY/wAf7mtolRER+y977EC7TBkHy168Z+RePU=;
-        b=OejI4LdzSSrx20q0tKcPqz2fh4GQAaizJkI3K8zq0v4qZcTDetet+G/dH7cMr4aEhb
-         ALsMiX977pDXltstRCPoS8f5YipMb1b+bOZ8YaElBjTOzaW73ifE1sq6OgV3STzw5wpF
-         JCvsriD8hVo+KqasgcZi69d6EfLDq+BWoNxuZOeWd68b4LGpV856G1CN3IVzg4GbP22E
-         NrOxqDZMk1wBrAUjzQOfRHTphvoO9WLv/+N2qEWJ+xfXE+yW7dDNt9/191yJIfo2kytN
-         3C5NfRbAuIEfm9+iFOdg/7DNL8sGQjKNtoJt0jDBq7U9cVbIFUr5HRgsxHPZuo2Januc
-         OBRw==
-X-Forwarded-Encrypted: i=1; AL+hErFUj81ryQSfh/AUCddgwijKOS+bJKaieS4uDU29ZLbAuPgeOAvfGQVZWNyi11rHSb/USLRznm9wv8/CjCZJ@vger.kernel.org
-X-Gm-Message-State: AB4q+uFy0vw7bvk9u6/6XGo5Ej80CAH1fbK9ofp5y0g9Zir0HkGUiXya
-	7My61Atnj8JOR7CUDoBNOZxWN/cPyqi8QLdij9jqlyaC7k+VbZnsi8SjsETcUHA7p5IUs5NF+Bm
-	AgEOtmdR+8Szkw/gWAFu71ukQyqk7WfE=
-X-Gm-Gg: AZFdTZfzrqK9hqhCUknDwEKDtDzKh+s9boiWcn+/CzxL4OrnGafKqpBhnQwaVD6peIv
-	EslBpxe+Mr8u2eLkdQ2fqLwBgJCv9f+klPkBWyb/VeweIOpRdLaWU+u572VIDygjLBsrtelQrOs
-	okFfNQWdAy+ZQbH1hZtqoGzkLVl01yX7hpZD9T2HecnI/6U+Lwn6/59w+kLCuUbHpoRJ5er6bXH
-	mWarCqlbjIDIbrTzK+ddKaIHJRqLX+sNWo8yD9zOSZqe9KuD71CX5BjJxajKp0es9e6pm7lhcf+
-	IQP3GdaXQojHF3bdnitV4eH2lBQZiKltpp9VnyyVRH8Y1y/z6wrzrWhK5gDPYNK7KxpR1rxQnsS
-	e0lPNr4D9nB09+X24VSD2ZbHPtZluB9Ibxg+YjR8udEMHC1cze2e4NjGfC42kYUEmjYRdea5rGu
-	y3fQJDCfLg0/NQXl00v4g=
-X-Received: by 2002:a05:6214:2123:b0:91e:8d6d:21c8 with SMTP id
- 6a1803df08f44-924368400cdmr17984596d6.54.1797386286201; Tue, 15 Dec 2026
- 17:58:06 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Tue, 15 Dec 2026 17:58:05 -0800
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Tue, 15 Dec 2026 17:57:49 -0800
-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-In-Reply-To: <741b68cb-2c25-41de-9b82-c7392f4dd350@linaro.org>
-References: <20261215-camss-runtime-resume-cleanup-v1-0-5a262995f188@gmail.com>
- <20261215-camss-runtime-resume-cleanup-v1-2-5a262995f188@gmail.com> <741b68cb-2c25-41de-9b82-c7392f4dd350@linaro.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=doU762PS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEDD01F00936;
+	Wed, 16 Dec 2026 02:03:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797386594;
+	bh=e6yvHAXRcnzzoEYOKBKeQeVUdr/FkzRtmgqv6QgLxsA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=doU762PSDpJ1RPrsznSq01goh0i9vYYT+DhDtJP2qMFDMx7+HL7kwk4d2/YtVqAT3
+	 0mUU0pQdo3mKHBeowmsGHf3aaNDsfYMr6UAZfeEyPaZP8fIm4w2+O8iU7E77m/Wc8n
+	 w+vE/bgSEx5T5+DRun1dMmfy4npwU9h2za13f4iinSwhX+IwsD302oWO0TB1xD4dC1
+	 NxsvPAeFh32EUCX48fxzj2ftfLa64Z/egjYeqLp4uqi+ObuUaQ399IMXYh3Tx8dRgH
+	 5zn6oY8etr+va872OqB1apVd7rjDJDPB9RxQ0raLC8CFO4yFh0e7w4WpRxBVVplwSE
+	 8LhuB0zc1/ExA==
+Received: by venus (Postfix, from userid 1000)
+	id 98748DBA30F; Wed, 16 Dec 2026 03:03:11 +0100 (CET)
+Date: Wed, 16 Dec 2026 03:03:11 +0100
+From: Sebastian Reichel <sre@kernel.org>
+To: Bradley Morgan <bradley.morgan@linux.dev>
+Cc: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>, 
+	Ulf Hansson <ulf.hansson@oss.qualcomm.com>, Oleksij Rempel <o.rempel@pengutronix.de>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, akpm@linux-foundation.org, 
+	Faruque Ansari <faruque.ansari@oss.qualcomm.com>, Benson Leung <bleung@chromium.org>, 
+	Tzung-Bi Shih <tzungbi@kernel.org>, Guenter Roeck <groeck@chromium.org>, 
+	Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+	Matti Vaittinen <mazziesaccount@gmail.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+	Lukasz Luba <lukasz.luba@arm.com>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	chrome-platform@lists.linux.dev, avaneesh.dwivedi@oss.qualcomm.com, 
+	Umang Chheda <umang.chheda@oss.qualcomm.com>, Ulf Hansson <ulfh@kernel.org>, kernel test robot <lkp@intel.com>, 
+	Francesco Valla <francesco@valla.it>
+Subject: Re: [PATCH v17 0/6] power: reset: Introduce the Power State Change
+ Reasons Recording (PSCRR) framework
+Message-ID: <ayHt_maLIjz7onaH@saturn>
+References: <20261019-pscrr-framework-v17-0-69ea6cdf4731@oss.qualcomm.com>
+ <85e8effa-dc1d-441e-a721-e4078388c9ef@oss.qualcomm.com>
+ <A12AE726-6439-438B-B9E8-721179C47710@mainlining.org>
+ <ax-ygsVKYVAGFGU-@pengutronix.de>
+ <CAPx+jO_D+RwSHBFpKGYqzctLQa7nDktZ5ecWG8c1qv_ucFZSpw@mail.gmail.com>
+ <518537f4-7b54-46b3-8368-dd01dd67e2ce@oss.qualcomm.com>
+ <A776F6A6-30CA-48C3-A156-75C7D89EE810@linux.dev>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -112,29 +76,106 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 17:58:05 -0800
-X-Gm-Features: Aa3M54pFOZSSAX2yY9I-VZCpui5Vxm5HbkqVx3JXPid9V8IW3gehEft5mfdpUzI
-Message-ID: <CALemegGwRnM6DwuGyXxd_spS5w3=fMLSRTe=UKontgpd6GAO3A@mail.gmail.com>
-Subject: Re: [PATCH 2/2] media: qcom: camss: Suspend PM clocks on runtime
- resume failure
-To: "Bryan O'Donoghue" <bryan.odonoghue@linaro.org>, 
-	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
-	Loic Poulain <loic.poulain@oss.qualcomm.com>, Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="p7cu62vyxig6r57q"
+Content-Disposition: inline
+In-Reply-To: <A776F6A6-30CA-48C3-A156-75C7D89EE810@linux.dev>
 
-On Tue, Dec 15, 2026 at 02:50:44PM +0000, Bryan O'Donoghue wrote:
-> On 15/12/2026 13:12, Lorenzo Golluscio via B4 Relay wrote:
-> > Fixes: e4a73365ec8c ("media: qcom: camss: Add PM clock support and integrate with runtime PM")
->
-> Not the correct Fixes:
 
-e4a73365ec8c added pm_clk_resume() before the ICC loop without
-suspending the clocks on failure (and 907488352d41 first populated
-pm_clks, if you'd prefer that). It also reproduces without the CPU
-latency QoS change (b2aa42597d06).
+--p7cu62vyxig6r57q
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v17 0/6] power: reset: Introduce the Power State Change
+ Reasons Recording (PSCRR) framework
+MIME-Version: 1.0
 
-Which commit would you like referenced here?
+Hi,
 
-Lorenzo
+On Tue, Dec 15, 2026 at 04:31:18PM +0000, Bradley Morgan wrote:
+> On 15 December 2026 15:55:31 GMT, Daniel Lezcano
+> <daniel.lezcano@oss.qualcomm.com> wrote:
+> >
+> >
+> >Le 15/12/2026 =C3=A0 16:24, Ulf Hansson a =C3=A9crit=C2=A0:
+> >> On Mon, Dec 14, 2026 at 10:10=E2=80=AFAM Oleksij Rempel
+> ><o.rempel@pengutronix.de> wrote:
+> >>>=20
+> >>> Hi Greg, Andrew,
+> >>>=20
+> >>> On Thu, Nov 05, 2026 at 06:25:29PM +0000, Bradley Morgan wrote:
+> >>>> On 5 November 2026 18:22:07 GMT, Faruque Ansari
+> >>>> <faruque.ansari@oss.qualcomm.com> wrote:
+> >>>>> Hi everyone,
+> >>>>>=20
+> >>>>> I believe I took into account all the comments and got the different
+> >>>>> reviewed-by tags from the different maintainers for the changes
+> >touching
+> >>>>> the files out of the scope of the 'reset' area. Is it possible to
+> >consider
+> >>>>> this series for merging ?
+> >>>>=20
+> >>>> This series looks sane enough to me. I recommend this for merging to=
+o.
+> >>>>=20
+> >>>> Let's give akpm a try because he does loads of merging.
+> >>>=20
+> >>> could you please merge the PSCRR series through your tree? I wrote it
+> >>> originally and asked Faruque to take it over, so neither of us has a
+> >>> tree for it.
+> >>>=20
+> >>> The series spans several trees, which is why it has not landed in one.
+> >>=20
+> >> I was expecting this to be routed via Sebastian's tree, any reasons
+> >> for not doing that?
+> >
+> >The series is posted since Oct 19th, Sebastian is unresponsive to the
+> >different pings from Nov 2nd and Nov 5th. He must be very busy.
+> >
+> >Bradley suggested to ask Andrew to pick the series as the changes touch
+> >different subsystems.
+>=20
+> yeah, but he's seemingly busy too.. hmm..
+
+Sorry, in AI times I receive patches faster than I can review. This
+series has unresponded Sashiko feedback, which looks correct to me:
+
+https://sashiko.dev/#/patchset/20261019-pscrr-framework-v17-0-69ea6cdf4731%=
+40oss.qualcomm.com?part=3D6
+
+Considering how much core code is touched, I don't think this series
+is stuff to be merged after rc7 before everyone leaves to holiday.
+
+Assuming the Sashiko bug report needs a new revision anyways, please
+update the timestamps in the ABI Documentation (and possibly the
+copyrights) to Jan 2027 and I will handle it in January after rc1
+is tagged.
+
+(FWIW if somebody else wants to merge this I surely don't mind, but
+I guess everyone is quite busy...)
+
+Greetings,
+
+-- Sebastian
+
+--p7cu62vyxig6r57q
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsh8VQACgkQ2O7X88g7
++ppsrw/9HuJdfaf08rn9o3NYwwjt2P/HnEnzGBIemx5Pw7gXBXLxV2+vqDRyrJBD
+F04BKVfwN80EL4U0T0iSh0s4Q/oKR/B3MX/rwCmCVCSga3jgzg6dQUYaLNA8VY9D
+FvzD1JNzLRLZAmJoUD3LeLAF/zmjykvog2WeqOAelyJDlWQEeokPbqb1i6mhXG6q
+v5eb4a/jkLFhQdT/jP5VGrkOuAWqISv4q63I40UIo2lvxrZmjQDHMNRS7AeI1MEX
+WsNNUR3YZY8+2RC8P/1lO4u/UBpDra8Ezhu+lVSLVEnIxBwmTWcaA5+3yxJ8Fxq9
+lBYYppUVyiyBTEEyNVnq1t+fFMGICK2KRDCw5+BrXGb9Bx/+kPdUIkWqGBSz1Ihh
+a/nXcNTqNCRRrujQ67mYG86uYBd7BYl8axXl16D+pLWEctCBSNgKrLmaPAsOvmBV
+5FNXdFgPT+JPwdnlriDsMqa4VDGUuL2sS0BtAz0q5jlj96SQ+d9ub8xeEHYOkFPG
+J46Y2Cex6xPtfvaNuqyK9cVBDzLcMaaAw++c2DYg0Pb8GuLbw5fpIYL3oF2i4Plh
+N2FJJsXfsvg76eS+a3z/WLl6GkWpzXOVdmvtFC1iPl3SehWDrMfGdtXecL0VFDPU
+oSlvNBsXllmwdQt46pV/+eE33x4dMV8/LYZKXkv2SPT0Ta62Kpg=
+=LLNN
+-----END PGP SIGNATURE-----
+
+--p7cu62vyxig6r57q--
