@@ -1,97 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797403016;
-	b=o6Ea6NKK4zTpJgwkhDGbHl5zDFVb/iuPZhHUUqyxzNnL3d6yG3+OMsE9JaeMVlp662tf
-	 encwdHuTpXWFu83LKYEqh3DVNpavf1sD1AIV8n6anxpPwn34vo4yIlOV4l12/t/1Dx9g+
-	 kENxAWXtbPUk0MWtghu//IU7B6E1CFvk1wceclwo6Bocb4TdgNJBRIWUql/tPMdWYLr+g
-	 pJvSlk8nG/Ac2GAUE5eoPjIdLDNVPCaCD5weAXuIVkAJO+m/Qh4JwV4yW2snFO/gvntlZ
-	 m5Wsd89O3QOC8YQtMAEEbI0E20WUpFxeKoG7LyybiPZI//cGIEpwUwgEDDUArBJHPmw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797403016;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=jf6SR7R1RhxGVf0whnHzuiPmG6rD1aFtNYrG8Z4v0dM=;
-	b=U+TMRf7VuGb57WNryx0GHn9JCfaDzr0noLvfhtAK8Kcex0+VChsRHe+a7JQXmYKHaKGj
-	 /+hW3ERfrLUUZ1Ss8J3bRf+m4x2nZYkcyN8lEbWK8l8HzRq9IEJvq0bhkYKM5gRM1Q9gq
-	 3HT8eWN56mZ5t34H8Z3vKCbwCY6J4kPBDVScyyNSeC5fRSyoJMZATgBq6DoTotjzTyeAm
-	 ZOT1/NtkabkP+fbz0RZooQ8TDKohJRIoVaBa6eBFVslGFLHPE4FrK9PDnd0Q8krSsW1ij
-	 FQDc4G2jSFBpn9AO65nKG9xS8kcI6hGmcw3iir/pcU30esKHm9lgka4ibXZuiFEQxCg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LrU6Zz2f;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797403069;
+	b=pMGIe8/z5ingtqaMMMBZ8Omt+zC2nW0pT05Xs8AyFfkbTaYm4NVb10Wz9royIdDSrt7i
+	 QZDw/dR1mj5otHsPADcxGQi+0/TrlodVYZTGIB5D+zzqRV9hxgtRU0ZvG+YaGjYrDxw3W
+	 1kOZfvKZ5cH0vZ6isfJ/WDFGwSLGteBazge5fd6JbJh6XW634oIxvUKomkoaaolKZkUzw
+	 oV5YDdGgMhISiF5U88Q7XLTHAlMQDaKkfW/j8Ks+1gckMUsjvwmwHoR61T4GmeB1xErWX
+	 MkxaewR62PRg7MEimOnSNltYIISRn7XQTzWECKmUQVL6AvRUS8UeT9qwtZWywVm7YOw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797403069;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=3SHC6W3m5wxJdz5GGDftXz72TJzbnn6T/QDM+oQfbMY=;
+	b=5V7UR2YoDUaVOZKZAhFjIkCAd9WZMXB0TaBqhsTJ9Azpwfz4SiT6slmBRXrYNl5sIRoC
+	 m5QZzJ+qu7Z9Ji3zCG+UPjrBP1XIDIxGkvBfZx50fJdq1nFVPBGTp6jDPEaOEukj5EcnA
+	 qzikjKigu3DXmGhhJa2sHXd4PMdfoCB/rpdsFDt8rZBSTdxvPhEADChDAhlJfU6DAKFsa
+	 ZbkNUUBADeXczDZd5cll14i4gmlPZg282IgGDXRMuK84bAlvhlBp9zVyx8zDIqFTqfbxj
+	 yuSC9ZQA+epEuU+TTgXqmfbSy2obaeHwwD5SVTPSNXhu+/zIvl0eFnfi2nXKrLn+3iA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U5M7sA9f;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45539606A326;
-	Wed, 16 Dec 2026 06:36:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45539606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49C94606A31D;
+	Wed, 16 Dec 2026 06:37:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LrU6Zz2f
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797403016; x=1828939016;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=jf6SR7R1RhxGVf0whnHzuiPmG6rD1aFtNYrG8Z4v0dM=;
-  b=LrU6Zz2fHIas2X++7QpRzwpD/704hculoUcceNPJefZrxdk+4P45Sm2I
-   zFPAr93m9MVp2Nhyhq/x/7z4Anlxx/sv2uuf3oTZKoLORSe5FnUkeYdSJ
-   tphbAaV+EdApN7aUFQ8A+PACljC4YfhrVuj94xnDUtyCYdrxEwdgaSgtr
-   yQeuzKyMHB2U1753GfgcDl3//EGQc+CVwYQKlO1libhI9pRYCwJ3F+Ojk
-   hv6WFEoO7kqZbpNS48HoBMBop7xrYOGajR77wagT4aiN/xPrvbQbiwjvx
-   s5givMcL9kSJzBAL44TCjp010is5JnK1FBR65u6PVsb9rkf/1o278PrKK
-   A==;
-X-CSE-ConnectionGUID: 3HIJtiJ6TISFbqiARHPn8g==
-X-CSE-MsgGUID: W/FvegtPToyeUp5mQt0btw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6431257"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6431257"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 22:36:55 -0800
-X-CSE-ConnectionGUID: Qs5bVpEyQV6ptRXDAGpGCQ==
-X-CSE-MsgGUID: al9lnEmHT5yUopB6rEt3mg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="17089987"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa008.jf.intel.com with ESMTP; 15 Dec 2026 22:36:49 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id 8337C99; Wed, 16 Dec 2026 07:36:48 +0100 (CET)
-Date: Wed, 16 Dec 2026 07:36:48 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Andreas Noever <andreas.noever@gmail.com>,
-	Mika Westerberg <westeri@kernel.org>,
-	Yehezkel Bernat <YehezkelShB@gmail.com>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
-	linux-phy@lists.infradead.org, linux-clk@vger.kernel.org,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, usb4-upstream@oss.qualcomm.com
-Subject: Re: [PATCH RFC DNM 13/15] thunderbolt: Introduce Qualcomm USB4
- router driver
-Message-ID: <20261216063648.GH210128@black.igk.intel.com>
-References: <20261124-topic-next-20261116-fsm-mvp-v1-0-a9b45c69cd38@oss.qualcomm.com>
- <20261124-topic-next-20261116-fsm-mvp-v1-13-a9b45c69cd38@oss.qualcomm.com>
- <20261201083618.GV953667@black.igk.intel.com>
- <b5f9834e-2e28-4083-9b23-e136cada9896@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U5M7sA9f
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797403068;
+	b=L4XVYuJpXJqAUXrAsc2+tIQMXULSrTPJktvvcr4E2sjVzdaCVdWJ+pkN8LYr4NFQQKxw
+	 WC9WTEWxhVCruO0bILkppHvKPz5u+jc/brhuxvCW/U4gIqZdlr7lYPa5p8jYpyKRLIbJY
+	 bE+b1cYng3UXY/5a0gBuOKkvQLkjyz4yf83hPU4kcUcikwpRJis4jA+8beotyFlPcgj1c
+	 eyri04clslpHGLnGME65Ov0s7WUVajZluTGeu3As7BVAMDUjTE2KPlv5PCWa4EWIN1zn3
+	 OqV8glMuqYFuKvO0fsoj5tm2uDqj0r2AuBqJM0liue4aLlSC8Sibg/czOYrAa1XTmQw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797403068;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=3SHC6W3m5wxJdz5GGDftXz72TJzbnn6T/QDM+oQfbMY=;
+	b=0oYrukqFvZuuOu8N8c3Wb0CPf0/rOubucrtJLm+DVVxS5QUh25PZamehkKBdLuAyLuhE
+	 Kn9nPyX1XWrgGxe8MR8u2Lzi/sZinTgR9ANRY2At9ObgQEQTSzE7BMnNJellrqxP8s3jV
+	 I7RCVTtPSj88562kFIFIPryXIRGQyBYqtexkbvGxcp0qhq/wNfT0MwxciUZ3W/JVCARvm
+	 NhmoqRhXQPp59z5aGs/6GItNZg7jFy4CKxLxGFlIhjsnnHxeMND76U0/ssuk2ORF0qPDs
+	 mzU9OAdgbTVe5RYxVFdNtowB4PK27UWFSU9XSBKjEe5l8vH5VySsXjH3cSr6uQ00NiQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6817D1F01562;
+	Wed, 16 Dec 2026 06:37:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797403068;
+	bh=3SHC6W3m5wxJdz5GGDftXz72TJzbnn6T/QDM+oQfbMY=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=U5M7sA9foB1jhs6ckveI5WgMWd65SidSj3wT417kDvL2JKzscDvP7/hT3uTm7WoTa
+	 WEfr3MF581RC9Ftx7JwQ4THLK58c/QzkOI5OA0b2FPPQtiTLm1gNdMHiB63jm2ZSH1
+	 rRa5IY+3bldxMxKB5hfFa9rB6P4wzCUZxrQ1pZspz/8TgiOMCll6iEw85DYAps38+R
+	 Cy3cteS0ElhoEMsWg4yIQ1fpfpLpnwqQp9Lv7hZzJk4AcIAS47SIld7j5x47en7tND
+	 6xbClcCpqpK1ItEO5gEXt6ZRQIejdmmHR8JhdQ9NhXsOcIrnhx8ijmu3q+/ItSR4qA
+	 cDIdtw8NOOTTA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B815654522;
+	Wed, 16 Dec 2026 06:37:47 +0000 (UTC)
+From: Alexandre Rapaille via B4 Relay <devnull+arapaille.atlr-engineering.com@kernel.org>
+Date: Wed, 16 Dec 2026 07:37:50 +0100
+Subject: [PATCH] mmc: sdhci-msm: resume the controller before removing the
+ host
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -101,105 +83,81 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <b5f9834e-2e28-4083-9b23-e136cada9896@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261216-sdhci-msm-remove-rpm-v1-1-57d8069574a4@atlr-engineering.com>
+X-B4-Tracking: v=1; b=H4sIAL0xImsC/yWMywrCMBBFf6XM2gETNRZ/RbrIY2oizYOMFqH03
+ 010eS73nA2YaiCG27BBpTVwyKmBOAxgvU4PwuAagzxKJaS4IDtvA0aOWCnmlbCWiONJXYUie6b
+ RQlNLpTl8ftn79Gd+myfZV2/1h9FMaKpO1vdpLrKVcZECl6wd7PsXXpISX5oAAAA=
+X-Change-ID: 20261215-sdhci-msm-remove-rpm-836716ec4e8c
+To: Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>
+Cc: Pramod Gurav <pramod.gurav@linaro.org>, 
+ Georgi Djakov <djakov@kernel.org>, linux-mmc@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, stable@vger.kernel.org, 
+ Alexandre Rapaille <arapaille@atlr-engineering.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797403069; l=1915;
+ i=arapaille@atlr-engineering.com; s=20261118; h=from:subject:message-id;
+ bh=20zjOfzMmHB+ELTi96Or0AL1TCEAG0i/uMmARFsoOZU=;
+ b=ZOzR/HGI01BB5XcL471PrmUk5ve/lf7X9EwPKhWGmDIt5fQOvJtNOJcIwqlOLLEC41Slo3KUs
+ YG3rlHeFYKnCz9zf7jHsgs9NF6c0HfUK8NWzFjUDqA0u09l7SaWOT3h
+X-Developer-Key: i=arapaille@atlr-engineering.com; a=ed25519;
+ pk=xskH/sIiNU/aZCeGeBB1TK/AuiG3MXlX0m2wMlbMl08=
+X-Endpoint-Received: by B4 Relay for
+ arapaille@atlr-engineering.com/20261118 with auth_id=1560
+X-Original-From: Alexandre Rapaille <arapaille@atlr-engineering.com>
+Reply-To: arapaille@atlr-engineering.com
+Content-Transfer-Encoding: 7bit
 
-Hi,
+From: Alexandre Rapaille <arapaille@atlr-engineering.com>
 
-On Tue, Dec 15, 2026 at 06:27:32PM +0100, Konrad Dybcio wrote:
-> On 12/1/26 9:36 AM, Mika Westerberg wrote:
-> > Hi,
-> > 
-> > On Tue, Nov 24, 2026 at 09:01:42PM +0100, Konrad Dybcio wrote:
-> >> Introduce a driver for the in-house Qualcomm USB4 router driver.
-> >> It consists of resource enablement, uC firmware loading and
-> >> communication, Type-C infrastructure and power state handling.
-> >>
-> >> Unlike many other implementations, the power state of both the router
-> >> and the native protocol controllers has to be manually coordinated,
-> >> which much of this driver ends up doing.
-> >>
-> >> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> >> ---
-> 
-> [...]
-> 
-> 
-> >> +/* ROUTER_CS registers */
-> >> +#define ROUTER_CS_CS_1			0x4
-> >> +#define ROUTER_CS_CS_5			0x14
-> > 
-> > CS_CS? And we do have ROUTER_CS alread in tb_regs.h. If these are not the
-> > same perhaps prefix them QCOM_ or so to avoid confusion?
-> 
-> I know, I know.. The router has >20 register regions, some mixing
-> either backdoor-access or shadow copies of standard registers with
-> proprietary tunables and I tried to make *any* sense out of it.
-> 
-> "router_cs" is the name of the region that houses the spec
-> registers as they are (with the correct r/w semantics etc.)
-> 
-> I named it like this to say "register CS_1 in the ROUTER_CS
-> space" lacking better ideas.
-> 
-> [...]
-> 
-> 
-> >> +/* ROUTER_CONFIG registers */
-> >> +#define ROUTER_CONFIG_CS_6		0x18
-> >> + #define CS_6_ROUTER_READY		BIT(24)
-> >> +#define ROUTER_CONFIG_CS_7		0x1c
-> >> +#define ROUTER_CONFIG_CS_8		0x20
-> > 
-> > Also ROUTER_CONFIG_CS and ROUTER_CS_CS? Its fine if these match the
-> > datasheet but if you invented them then I suggest rethink the naming so
-> > that it's not that confusing ;-)
-> 
-> "router_config" is the set of proprietary registers housing a
-> couple of backdoors to a subset of the spec registers in
-> router_cs and some impl-specific tunables.
-> 
-> The precise name of this region is ROUTER_CONFIG_PROP, should we
-> go that route? (pun not indended ;))
+The driver core drops its runtime PM reference before ->remove(), so an
+idle host can be suspended, clocks off, when sdhci_msm_remove() reads
+SDHCI_INT_STATUS and resets the controller. On msm8974 this unclocked
+access warm-resets the SoC.
 
-I would use the datasheet names, so ROUTER_CONFIG_PROP_ or or some
-abreviation that is then easy to match and makes sense to you.
+Take the runtime PM reference first.
 
-> 
-> [...]
-> 
-> >> +	/* The router alone can't differentiate between physical and logical disconnects */
-> >> +	FW_CMD_PHYS_DISCONNECT = 0x6,
-> >> +
-> >> +	FW_CMD_DEPRECATED	= 0x7,
-> > 
-> > This is not used anywhere so drop it (also ditto similar if there are).
-> 
-> This is the only public place where the commands are enumerated,
-> so I thought it would be good to plug the holes. I can drop it
-> if you prefer.
+Fixes: 67e6db113c90 ("mmc: sdhci-msm: Add pm_runtime and system PM support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Alexandre Rapaille <arapaille@atlr-engineering.com>
+---
+Tested on a Fairphone 2 (msm8974) with next-20261127, whose sdhci-msm.c
+is identical to next-20261214. The test unbinds and rebinds the driver
+of the empty, polled SD slot every 0.5 s: without the patch the board
+reset within 5 s in 3 runs out of 3; with it, 3 runs of 10 minutes
+(1574 cycles) completed with no reset and no warning.
+---
+ drivers/mmc/host/sdhci-msm.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Yes, let's drop all the lines that are not used.
+diff --git a/drivers/mmc/host/sdhci-msm.c b/drivers/mmc/host/sdhci-msm.c
+index 32b1bcba47d6..58c7aa52165a 100644
+--- a/drivers/mmc/host/sdhci-msm.c
++++ b/drivers/mmc/host/sdhci-msm.c
+@@ -2925,12 +2925,13 @@ static void sdhci_msm_remove(struct platform_device *pdev)
+ 	struct sdhci_host *host = platform_get_drvdata(pdev);
+ 	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
+ 	struct sdhci_msm_host *msm_host = sdhci_pltfm_priv(pltfm_host);
+-	int dead = (readl_relaxed(host->ioaddr + SDHCI_INT_STATUS) ==
+-		    0xffffffff);
++	int dead;
+ 
++	pm_runtime_get_sync(&pdev->dev);
++
++	dead = (readl_relaxed(host->ioaddr + SDHCI_INT_STATUS) == 0xffffffff);
+ 	sdhci_remove_host(host, dead);
+ 
+-	pm_runtime_get_sync(&pdev->dev);
+ 	pm_runtime_disable(&pdev->dev);
+ 	pm_runtime_put_noidle(&pdev->dev);
+ 
 
-> [...]
-> 
-> 
-> >> +	/* The uC is either down, or about to be */
-> >> +	if (!qcusb4->uc_online) {
-> >> +		dev_warn_ratelimited(qcusb4->nhi.dev,
-> >> +				     "Dropping cmd=0x%x arg=0x%x, the uC is not running\n",
-> >> +				     msg, args);
-> > 
-> > Does this happen how often? Is ratelimited needed? Maybe this can be debug
-> > instead or drop completely?
-> 
-> This is mostly a defense against the system being in a messed
-> up state.. I'll drop the ratelimit but keep the warn, as I
-> foresee the PM flows breaking a nonzero amount of times in the
-> future..
+---
+base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
+change-id: 20261215-sdhci-msm-remove-rpm-836716ec4e8c
 
-Okay.
+Best regards,
+--  
+Alexandre Rapaille <arapaille@atlr-engineering.com>
 
-(While there try to be consistent with the log messages that match the rest
-of the driver).
+
