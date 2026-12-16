@@ -1,105 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797431296;
-	b=x4ToQfQr/mtl+XFnX8xoMTEDjzXMu6O7cJqSavEGeSD61VrQSsHh/wxzx+djDjqz+7eV
-	 nb/KOwJKtGFa3pmuHbtqllIzxFONvttviGIw1h7LN0h6eOSXVxiXT1S9Je/RI9E7GmQMN
-	 PuDZQihVgqdO5yjaVkkIQNMHaXH9fqFLrOE0MwzOL41zEOrDTrNRhwpgwBDB7siqZOmL9
-	 BYw4gTeUO4YtvScIZGoHr3ullG21shzKGALR55vBMVZ1D4ds9aVbcAApM5C5zdhfc16wJ
-	 UAj5pEplBeYx/a9CCIjsC6kDrGubHqrixcHvWm2Uy/F1pdVIp40BY9VT5N4aAkmZy/w==
+	t=1797431966;
+	b=YLolazbb0dBsHNTkwS6W8mw11Pk8vkEuuDmed93GGee0PzJzeT3w2fAByTf816ZkZxFq
+	 ETKgMVMBCvt5kulGyTkqjl552WgfmYFwr4qh2Sfmybkk7MHhWsPAgRAjyWPfg/9MvEpsO
+	 gJpE3d008O1O4IzTyPW8ToF/qxypq9EjXzG1F1p0Gz7ZBVLQVFJbzNAxgOkGr8pQHlhlK
+	 OlJoG7s/Wh8rvQzoTjFWOuxoAtSotKSHkHCsrPSB6tjgrQGgMPGoApL8E+3RS5YwCWnF2
+	 kbTgO8+G5iWmLZodGUUQCHypJTOX4VSW7dlgSZjhlbECmozmt7HH2Adi5Mg7+bcjoaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797431296;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=RHDcOdCfTO0h8Y5dtKnu5MUteLqmWAPMWpL+RrV0des=;
-	b=S7BMcd4YHVindC62sFdxmEfuWOy1D7bxEFC3Op0VrNDzKZdyuBjAg95ramIQ+o7QeRD6
-	 TD8mMtSo6jNf4GbA0P/uOmDbpmImYMl4wm7uoEjKcMDwVlxzd4C95S3KJnFVfaFa/2Evw
-	 9H7nMBgprydjHK6ZCITGbBOE1OVwT3/Bcq94aR9JwfsI+xDohGf6Ua+EJNdi4TIVPmQgy
-	 OcqJ/OdTeNlWQigJKyjn+DkcNMsDwJzVsFAYXF7qk32860O9Ha+Mg9GkPzVQcnVdbmOnz
-	 p8hUdHdILLF4KXEOAKt4vr0SuTOEcYBRuemJwSezfoaiXQmkhyxjrRpmJUFaXdxDV9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797431966;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ED/2qpa5WML+sLRQZmdRZNU6QubUYTMwzgO8BwP6g78=;
+	b=dXVXNJ79+MboRGKMlzc47M06BLm/da0KFxD0xPdwD9+jArrov90h82P/RhwkDyKuDWKC
+	 FFTKr9pI6PUyPGPNcIxfsbr5FAiKEJuqn1ZdaB6nPRxSvRkTVqtxOk+b9OnH90NerioP8
+	 FaIjgwY/VcLShA3f5y/QqdvfmXuGqrvV4SrQQPaFO+G6tvFCsj/GhhvYgJNo78uRH5GnM
+	 JJOIJMcVt2qCYuV683iPL4Kth5JSj/ZgyfvIJVpBt2jXcf8BHkVg130yMS2zAi5hNbp8c
+	 gI5S3gSBbx0biGESxIR4xzAEx44Y59u8jVQECDzqJktJq9vVTbsEII45zGyg2IKV5MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ky0780+a;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ThRmpOz4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EE74606A324
-	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 14:28:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EE74606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEDC6606A31D;
+	Wed, 16 Dec 2026 14:39:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ky0780+a
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f52b18e6d0so3451525ad.0
-        for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 06:28:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797431295; x=1798036095; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RHDcOdCfTO0h8Y5dtKnu5MUteLqmWAPMWpL+RrV0des=;
-        b=ky0780+aZiOiWQLYKiQdo4XcAZsZeXLjcULVbdaN21u6mruhANj0eoCjlC8bXtIr5O
-         H8DnLjiaUvM1Rnh61dLAbxgytHsvHaYvCXMVI8xrrbPLCz4JhjyNJFgdnzdySbF5SDh9
-         /BqZcs+aqjOWEAM10/GPHPiBFdAqxFp2LCkOzZgdGFLwVlyAmQlUfGJOMPQniRsXJM5e
-         hZHpbr4OoJR3+K8FyACjPnFxZy5hPezboS/kTglej7FAHd3D0t6WKhty043Ccdn/zFcM
-         Hg9HcfDcWeZlByp42gW9qlGsl9X9f0RbjJhvf7rjnApcsuPPWCbtdrirZhCXPWIfZX8X
-         WbRg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797431295; x=1798036095;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RHDcOdCfTO0h8Y5dtKnu5MUteLqmWAPMWpL+RrV0des=;
-        b=IIbVH3S+V/xNBerfiAOmGGtxHGkQJd22uzGURaEQFBKzm8kyTyc3QOL91bOE0FxGyn
-         AsB87Loj6mC3FRvimIETB1VBeYMCC13qiwnj05Nj8s1CVgXoJGaDgNG+lRCH3vBhiSnl
-         XOWvEjTf7Eov4TByhgKsfJC+VZO6jOo6DkL2OTrRlL6P78uQNlt2W9Ui5nQjSMsiF6MU
-         Cj/kjfRH3O0Jbua6YvTIGqUHjfR8KuRslmizI1KTpj0IWbsU9s5TMnLvltkjjj1iqKpc
-         6lRBuBbsDKgEBPhXsA7yLQ3eJpzgK47yb2IHJvbNKl5OCSxGG4FbkmsjaHa88CpMzPsC
-         KELQ==
-X-Forwarded-Encrypted: i=1; AL+hErG1MWzC2+KCMHuaj4CFCPifBvNdd4rF07Hwl4wiIgcaPWWyxpRNbUL8CXnqJmpLyXtpWKQ//OwpF1/ZH90h@vger.kernel.org
-X-Gm-Message-State: AB4q+uHkADkyEEazvBCGo/UnaVapFi6fJwKOO+6BAgjofnDQVW1MJcmi
-	E+oKospYOzH3V538nHs6iU/qMgto35MB+GeUrOsyIV/fsTZq+ulr/b0E
-X-Gm-Gg: AZFdTZeGrdCYTwlJiw6vfIoErdoIhq3EK7VJSnEbcj6x7vHk/kXSAndQXCh8td666tz
-	iPd/cV58rEJH/amVw0GwegvA3ZJWn5YjplAhpsbVdE608mXh+brL1HqhnWTW8g1M3y9JxqoxPEi
-	QdlxwZP27Pn3vGz1IGbYDY0MkOUxkBkQtU/4Z3iAo+SD1EUsQYgvJW0ZXALtNZpxF+0z+hY6FVU
-	E3EmABO/rdVTkZSRBI9dx1YEiNx+FSyU+aK8fWETEczvWJNWbSYW+bqLCo7y4/afnDLAXb8Myqu
-	zX/grMf4JK+GVpU15Iauzfn4W4dScwoy8Ab620CRC9zsr5vAEg508GWgSyzLV+1RGFgf8DQWJqt
-	CQLQ0xYvK9JF3cOJ35V/o5ZKTJ4HREsgpZs/aFD/3+KJfcg0PftD3+Az7YmwKhLSDvkczb514m+
-	P7+WRF4x0CkrT41hi4XGl28gA0G84rPmubYPdEzusNXOSuUaSiSs+FxDAwlIttqjd0Z7v77ZuHc
-	pp2cabnntocDxce3DOHnCu7P930bVAKVekBO2aTKqdhElsO3EYonXo/zkCr4WXKWiAI3thhgNGa
-	gHTqa4eF0GY5N3mApksnjlo3fp1Zk4x31Op52AvJeumCyWW+DDY6axfuAQ6B+ydzSHj7NqcX9iF
-	BDQ3pUQ==
-X-Received: by 2002:a17:902:ef01:b0:2ef:e864:e0fd with SMTP id d9443c01a7336-2f5211daba8mr24280975ad.5.1797431294345;
-        Wed, 16 Dec 2026 06:28:14 -0800 (PST)
-Received: from X870E-AORUS-MASTER.kkp-group.com ([2400:4053:d960:1a00:8842:f437:1e12:8a3c])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a28b30sm50071985ad.13.2026.12.16.06.28.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 06:28:13 -0800 (PST)
-From: Shigeaki Asai <asai.6265@gmail.com>
-To: ramonjesusmiranda@gmail.com
-Cc: abhinav.kumar@linux.dev,
-	bod@kernel.org,
-	dikshita.agarwal@oss.qualcomm.com,
-	dmitry.baryshkov@oss.qualcomm.com,
-	hverkuil@kernel.org,
-	konrad.dybcio@oss.qualcomm.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	mchehab@kernel.org,
-	stable@vger.kernel.org,
-	vikash.garodia@oss.qualcomm.com,
-	Shigeaki Asai <asai.6265@gmail.com>
-Subject: Re: [PATCH 1/7] media: iris: return pre-queued buffers as QUEUED when the instance is in error
-Date: Wed, 16 Dec 2026 23:27:53 +0900
-Message-ID: <20261216142753.59936-1-asai.6265@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261208184253.3579777-2-ramonjesusmiranda@gmail.com>
-References: <20261208184253.3579777-2-ramonjesusmiranda@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ThRmpOz4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E3A81F00936;
+	Wed, 16 Dec 2026 14:39:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797431966;
+	bh=ED/2qpa5WML+sLRQZmdRZNU6QubUYTMwzgO8BwP6g78=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ThRmpOz4N0F+Tjj1mtdVk4r6bVebXWe2JHi9ilbT8mKL3Y4gcxssVq5WB1Oy7Vly2
+	 ffARavJH9xnew2aJEFp/s/ZmXdjzUZfA9LLYcJv3lOG3dtXvtkEyZ9YxKV59M0QKW1
+	 xsxKXJo/RuTJqkplYmU7b6Kr16Ex2N7NQw0RAeBBRtsuRY8uNaDY5GuMFrLdyVD18g
+	 orqVw/xDQ83W2R+RcqpwmHs4/QqMVbf1Lkbg/xCLkRfZEGvEsSTDOwutxfCn6Ds75b
+	 qayre6MsQIykYtQFTaH5eTzy3ULt0Vu0byrRaiAFvdBj5iL+d34SwyNPlU6tRUJchx
+	 LEpFyo/ehF2pw==
+Message-ID: <84ffeef2-3857-4f70-a6de-a07c6b96277a@kernel.org>
+Date: Wed, 16 Dec 2026 15:39:12 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -109,41 +51,121 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 11/17] arm64: dts: qcom: hawi: Drop invalid GXCLKCTL
+ fallback
+To: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Cc: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+ Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
+ Konrad Dybcio <konradybcio@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Jordan Crouse <jordan@cosmicpenguin.net>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Taniya Das <taniya.das@oss.qualcomm.com>,
+ Dongfang Zhao <dongfang.zhao@oss.qualcomm.com>,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-clk@vger.kernel.org, Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
+References: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com>
+ <20261215-hawi-gpu-v2-11-25da554ab8bb@oss.qualcomm.com>
+ <af6o6tmfr45oxt7zft3gdppcer2v27twsavpsgurp3e2z5nt2f@3va7vii2cwdy>
+ <20261216-flying-meerkat-of-acceptance-b51e0a@quoll>
+ <hc5lq2u7d3neekqstmbnqazblzfvlilelbckelaaebg3lwagvl@pv3gm5aawppp>
+Content-Language: en-US
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <hc5lq2u7d3neekqstmbnqazblzfvlilelbckelaaebg3lwagvl@pv3gm5aawppp>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 12/8/26 18:42, Ramon Jesus Miranda wrote:
-> Give the buffer back as QUEUED when streaming has not been started.
+On 16/12/2026 12:34, Abel Vesa wrote:
+> On 26-12-16 10:07:39, Krzysztof Kozlowski wrote:
+>> On Tue, Dec 15, 2026 at 08:37:02PM +0200, Abel Vesa wrote:
+>>> On 26-12-15 19:00:36, Akhil P Oommen wrote:
+>>>> From: Taniya Das <taniya.das@oss.qualcomm.com>
+>>>>
+>>>> Hawi GXCLKCTL does not share Kaanapali's register layout. Remove the
+>>>> Kaanapali fallback compatible so the node is bound only by the
+>>>> Hawi-specific driver descriptor.
+>>>>
+>>>> Fixes: 6045db811eb4 ("arm64: dts: qcom: Introduce Hawi SoC")
+>>>> Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
+>>>> Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
+>>>
+>>> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+>>>
+>>
+>> Commimt msg is not sufficient to justify broken bisectability and users
+>> of the DTS (including CURRENT user, so the branch where this is going to
+>> be applied). Please do not accept such compatible renames with such poor
+>> explanations.
+> 
+> Really, register layout difference doesn't warant this fix then?
 
-Tested on a Radxa Dragon Q6A (QCS6490), kernel 7.4-rc6 + the Radxa Dragon
-Q6A DTS series v3, BOOT.MXF.1.0.1-00549-KODIAKWP-1 version boot firmware.
-Video firmware: qcom/vpu/vpu20_p1_gen2_s6.mbn (Gen2),
-                QC_IMAGE_VERSION_STRING=vfw-3.4:rel0059-6b205d3781e0dbd192a3ba6fb1ef00733bac58a8
-Also applied: Vishnu Reddy's "media: iris: Fix issues exposed during
-decoder seek" v3.
+Register layout difference is just too broad. One difference is superset
+another difference is incompatible. How could it EVER work in the first
+place if this was the second case?
 
-- Without this patch:
-  When interlaced H.264 (MBAFF) content was passed to iris, iris
-  reported "unsupported content" and the session went into the error
-  state; meanwhile, each time Kodi (via FFmpeg) attempted to re-issue
-  the STREAMON command, a large number of "WARNING" messages from
-  vb2_start_streaming were triggered.
-- With this patch:
-  - Following the same procedure, no WARNINGs related to
-    vb2_start_streaming appeared.
-  - Since iris remains in an error state, Kodi does not switch to
-    the playback screen and instead remains waiting. However, it was
-    possible to return to the menu by selecting "Back."
-- Note:
-  - For this test, I removed a patch from the Kodi build in LibreELEC
-    that forces interlaced H.264 content to be processed via software
-    (normally, such content is not passed to the iris component).
-  - With this patch applied and the Kodi patch restored, there are no
-    issues with the playback, seeking, or full-length playback of
-    standard H.264, VP9, or 10-bit HEVC content.
+> 
+> Or do you want a better explanation than just "register layout
+> difference" ?
 
-I used Claude (AI) to help check my English.
+Yes, commit msg must justify it, IOW, it must be obvious that NOTHING
+absolutely was ever working and everything was completely broken and
+never tested when this was posted.
 
-Tested-by: Shigeaki Asai <asai.6265@gmail.com>
-
-Thanks,
-Shigeaki
+Best regards,
+Krzysztof
