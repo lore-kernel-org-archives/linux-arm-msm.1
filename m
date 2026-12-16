@@ -1,113 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797423956;
-	b=Xsort38MU1JJd+IxymiK17PAUAXEnZVeb5eRYBMRU32FOoBrluCeAUNdiKdQ8RR5TA9w
-	 v6uhNl1OdRUvP3IAjlPvmUWytBQWC9do7YTcn2rlvZbeXxN369bCdaOKqNj1l795H3Mq7
-	 nUG1EOvMi48hxNKNuVVVAqbOHhV4SZk04489ErHrPM84BMrJoX2zngqOA7+mXnDJDLSgD
-	 kLNexzz/LXTnk+1CTuy5NDTcHl8C5aD2DIk5J+mAumY2rUuRZQzjwDNVkCRWpy9haeh89
-	 W6MlM1kleBoVcWg+nTuxtbSWZ2NRwwzIRE9Gdh+xGBcsgp5JWpJtFpyAIcsG9DDi3Zw==
+	t=1797423963;
+	b=BLNwdzp0dgmEHQhlhikWWWx8AJ2fnekTa4L2S3vvocv20ug9RUCc6l2r42Mhi2TO13Ur
+	 28jRHeKIE4FHcWNCKMQJiLos/iSwpfVrh5QhIWM6pFv8DjTh0+AsIVPrM3RtTudWi+cFx
+	 Sgerp5g0bxMQiLRpftjeMCftZMOqGs666kGiX4fnxZsCFNVoDux/XNW0B0I3lttKnJYrs
+	 WzRbXtepoqDFrgxK7IOEII4T3YWQS28R1sYaP3rKGLjaoRvA6XHA27Y0VSb9p44fhkPL0
+	 +0DrEu7RDDNMeN6i6VCTYZblAKeA7jGWZzsrj0Bl5RYVeaKmBoNGU8E7g3+NQDpQWPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423956;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797423963;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=S9lw1fSh+r0g9mQdOlKlVujQoeNoMi9yL8Ckzn/DoVk=;
-	b=F+GO9ZyU8h+ROUfEB8JXQsbpc1XAUInQD1ZrIhBA7wvWAhbi0ouOb7QAOnSxTXgLiru4
-	 NPD2TLE267VT+KKBuBjDXTGr6eGwmvatDwGAPSMD9pc3nR6VWOTwgdMur5B2uRirW9qXJ
-	 sWYBCYnSaQwhd2FwMhx7QaifaQ8BWXArGrkpyqEg34ky7yE42byKKi1S+eqM3Wwt735By
-	 tWO34F0mxLukmNbkOvVAc9cngPTwIToRheN9/SHgecE2lhoEEt/Y6q7zZLJU8Kh+jWtLS
-	 ik8OFwk9zfMe2jXl3WhPT2nu8ociSfb/2qdUIWLrRvshGFB/8HtTeUG3jTZ8sFUgNvA==
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=gR3hKqP7F9rZ4TUovaMWTK6T0kPxyfDf1GfnCwy5504=;
+	b=GeeCY1OLA0/CthaUPUDnq1nxSZKB+SILDuMqOQxSqJvrLqsE85TPUYQMqLk3Z59XrMV+
+	 cKaC9vX2jI/r5HN5VvDUgaRyF3LmEKWVMFoKFtQnHLNPKk1o8hVetiEVQ1+vwiKvB3lAf
+	 6tJ9kFLQ2xRIZ2mzdpj/aA3srTpcK/5Svg28SdMy9S2ne+ZTLG0YYKHX783BHPhmKyZEs
+	 Yic+tIkFeV/ZluwYx4H+KvrSe/OxrCsmKaYanjO0IlefFuF7k8pI2PeLIvdiPzavr7lQH
+	 E1ssaZwSPd2kmk5Wb1Vi+I3+/Rrf4iPMFHNs4wdMFVXNscLyMg0OnhPVT8WyEHp4wQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DLEYjK3A;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ll1dgr7n;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VLKdkORP;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TEqnDznk;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B39E606A31D
-	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 12:25:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B39E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C9AA606A32E
+	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 12:26:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C9AA606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DLEYjK3A;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ll1dgr7n
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBbLnB258930
-	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 12:25:55 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VLKdkORP;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TEqnDznk
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBb7VJ2935556
+	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 12:26:02 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	S9lw1fSh+r0g9mQdOlKlVujQoeNoMi9yL8Ckzn/DoVk=; b=DLEYjK3ALCZzWrRZ
-	CoiqnMVVLd94NkmS/4nJnQkfKzD9tz3ee2PLHvtxXdMy7R8qYh9gmy2IZw21Vd8B
-	+gxWLxJo4WN6qikV76v0x/ZtOg3FefvyLmMW1k2xJ2V4ORA3eD01YuOwl64TEmsX
-	T9mEdzgnpfAP+CUzeMtvmtQ9FLNviQM2fDJmSJePgMaPw7AIr/JTIs1lYiaWAgtP
-	WT/088/IagXsE1XpeRrCRRH5GuAXabTuN33J0aMY2kkmGYDkK4iiyNarh//r2g/x
-	VvEDFyC0FzTsTLt4VAceRHdK52KwIK6l7tsM3/pL4/j+FWio7Lln0rCM6eXGXzR+
-	pfst+w==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkrd0gpjr-1
+	gR3hKqP7F9rZ4TUovaMWTK6T0kPxyfDf1GfnCwy5504=; b=VLKdkORP0ljOJAuZ
+	JwXN2CaM5bdjed7uLxNidfq352QzNxvrFgG+j6pQts9A4FTmcBH4LRleXZBx7d+R
+	nwS7ophAf8fVA5m2KNrwGHz4auJ7Pg5jtZiZTsZw46ZX0BwQsRnHFI7+A7HMXqzE
+	Rbi+3VHL+oy3Qwmryqbjmn7x+fsZDg4Fzxsa6Y4JqOjR4Celpcd/RbwNQcwfpE7Q
+	V+rCEvwsDJLowl1praAa6xUbpd2FPRh/fdmeaRvdbrCImvI2HXyINVQQhkbZBtVu
+	O3IyXuyFSnVgJui00gbaEPWuqSxp/Q+Gqq04WrvIzMafpwcV1iTBabAzRr71nDop
+	DJzOjg==
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkr46guc7-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 12:25:55 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b4232374d6so2445627a91.2
-        for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 04:25:55 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 12:26:01 +0000 (GMT)
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e273be9b1aso1943689b3a.0
+        for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 04:26:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797423954; x=1798028754; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797423960; x=1798028760; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=S9lw1fSh+r0g9mQdOlKlVujQoeNoMi9yL8Ckzn/DoVk=;
-        b=Ll1dgr7n4gqDA6LRQ0kL4AZIMWQ1zmPILnaSXRXYETTdIkCmLQOp9TqLjWBrIxfO5Q
-         9CcbhZLCQcZVJ2/HJRjtJrp61CO62GtNt939NyIcEFDRqr11etJlYL6M7zhep4jAu7mR
-         mpUt7iwIx9cCCjVhTSm0HCaxeU57lzZWnfhM6Zxsqm3cBPa+EYVLVc2LsYe8pocIdu5q
-         V5GfR1CmLHtaHhFPCin9+b8X/x/lqUHAxd8G07P81AFXTDvxyPnkqMaB+iiTQDB4FkpA
-         Ajdg2k/xSdLeyw7qG5mBMJZeVpSWgVjBXnGUbDOfb6/cwsZIid0QIije3ShxMS51N+A7
-         wS5g==
+        bh=gR3hKqP7F9rZ4TUovaMWTK6T0kPxyfDf1GfnCwy5504=;
+        b=TEqnDznkKk4lmOtIGtwt3YoKhcjEYcDge+PvFrp+mbXyYJlbZkWGpCP5W+b8Hswpjb
+         20y6zTgtGI/RCEWU87cFVPAzg3rml2QdqyEVG57C19fz9Q+DhHQkGEceSZuvOk9dKr7i
+         z6Y1U/zrPdZzgu5At8f+K+x17C46srpDJJj0+OaYcrrj2afLXrLjXQae1sSXJ3gpP4iI
+         6fFrjdfuiY8dO0WhNS6QIljVwyPJtvxpsv8Wt0BL7tgnLfQwyKOyNwJL5fs4DppO6HCl
+         GZSqzcjTOaCqrhLWoZdRN0Yb0mYfVlu75noKNPTpXSh3sEVWDoAy49MYU6pMbtb/tNEp
+         4Fhg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797423954; x=1798028754;
+        d=1e100.net; s=20260707; t=1797423961; x=1798028761;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=S9lw1fSh+r0g9mQdOlKlVujQoeNoMi9yL8Ckzn/DoVk=;
-        b=dH+jyI4PMVox5qCzZo5+06Qc1CEgoEDY303SRIcTU7LA5AYqru0E2/+8S7z6KVMhzo
-         VqQakCMHvzv6MPcfj6pwI1b2RwAfHN3wPooSdDwyu16IQfk892BAD9Nlp3DKE/Rm5e8I
-         hxayUjxJ+A2YC96f1ch9INTqpKv+KJnXUBj9uCI5oYxHuLE/Wzaprd3jryoN+jNedDFj
-         6rvVhdSP8I9tOzVJc7kKZa2J7qMTwOoZYxrFk4BY5IdDf1V6olTATPpHFPIGboxXZubG
-         EvI6XrJce6PuM47aN9s6I2I4tEGmD2QlVimx9BUtTTesLfQZffMRo4mIGW7Mu9B3pbkR
-         ODwQ==
-X-Forwarded-Encrypted: i=1; AL+hErFSa36rnwxgXWsls5xBpRcFbxr2g0lDVJI5KrJg9qfslmF7BgvrRxbfzWdnrIZLkomsiaOUAa/JX4ChvWu/@vger.kernel.org
-X-Gm-Message-State: AB4q+uGvM1pbrPtxfSW+ZXy1/zGXJlrJ00h7YsKVtstVrf/xk1KV0eza
-	94c3787OvQmzl9akuUZqMsN2nRkAKev+HH56jfpVtxjfAOpXAGO3X/6NQIbZcmQzS5OeXxek2JU
-	GRgBeETRRT3gr03juKvAP1sj8uXMkDsEPMnTqO7w694pxuF34BMTBvTDhuN+vAIEERYZBZOZ0dv
-	L4
-X-Gm-Gg: AZFdTZfzf0sMAI0xtEbeIcd/68NkkZkZ1gUFXjOTpog5dOg2IBeKKiFG3HgMhQgGsTE
-	e37NUK+0O9yxHoqfxmxMoQxD7wP7Zi6+KxCBWQwoGSzsmppCZZHAAFt30XOwMxzpTI1b16pC2IP
-	fHYDzyuQwLfJ2Z5F8MUoFCd9b/StDwmVueTeVLbloygTPFb3hfRMtQ94m79+MKRrC2KbMhmU34i
-	T7DNawEjj3RZe6e21aBmZNtaau/d9M7iTywhesK43RRuhAeIcd31gNeQ/kffCvS1SepEjXGfjn+
-	IthsAfilQWzMxkst5ONF7OaU3oMe6XqWezkS7yPFck0ou3ArAjOy3AXpLMPTrlMm4J6R/Z3cRuZ
-	Et1nUPVAVhG8CbWgLMRnzjrmpf3IlrtWfIpZRU0ImwQy+AUx4+rsi9W/dzJfSBEPos52PKflVS2
-	nouPwxT2hAhshPMsc=
-X-Received: by 2002:a17:90b:51c1:b0:3b1:21d9:4c3d with SMTP id 98e67ed59e1d1-3b9460723b1mr2542772a91.39.1797423954097;
-        Wed, 16 Dec 2026 04:25:54 -0800 (PST)
-X-Received: by 2002:a17:90b:51c1:b0:3b1:21d9:4c3d with SMTP id 98e67ed59e1d1-3b9460723b1mr2542730a91.39.1797423953579;
-        Wed, 16 Dec 2026 04:25:53 -0800 (PST)
+        bh=gR3hKqP7F9rZ4TUovaMWTK6T0kPxyfDf1GfnCwy5504=;
+        b=FAle1wPVhkCbaDzAYKj2xPaPa9o2gjFDIMLD9Df/co3wO3Gfgrr1VBpVbwOWt9agpb
+         vNvCoknilS5J89nvw8sTMdrlszlk3cgdRZGlOqG1pSl64xMsFgXCEdUW9o3oVJDqn3MD
+         djiq75+DgAySvImrzyyKO8oMWvvS0wQp4bgx17/mOCzvQozrqZNNmJ9sHh3m7Dz1Yp9h
+         8QMH9rgFkleHAOSR0lupktKbU1h9vaHtbDgoHGOC5OnhjmrxOQ8K86Il8XEPMxrqSZ2P
+         uIY8lqBciP0GvKqezm0Nc4buZwqqcnlimrJ/j+0DRKsnS/9XhAlbeDL1OkS5/BKi7uqW
+         hRSw==
+X-Forwarded-Encrypted: i=1; AL+hErE3iGNiG5gZVOnaa9Ytw1W8gTRLGdITQzPRDuyoq2FiTv824kOA0Q6XaCuI9O6jvOLiRXzzv/KTX/9oQWmK@vger.kernel.org
+X-Gm-Message-State: AB4q+uERcf97gJxL5seOYijVzsyAU1kAD5Xd6o/+saaz67PxYSsaGbKO
+	nGijWIm8icdc3uRhyaLna+c3F8r8P/UfS59+7yetCEp8uEJZ8DhpxoRrU0QE+J3ovlx27NkhOiY
+	1DCCWPOP7ekg+1YaiJ+Vz6Vmp9zBOs203WKj6dLs85u6zA4v3M2x7AF+CT+gbVSmq4++p
+X-Gm-Gg: AZFdTZcelvdBfrEAm+50244VnwHJi8IASlzwk0VRjnc6a1cWJhMM/wJTXcjuEv10Oxw
+	kFATZ7fWRFRpiRvppDYnOqHkhA9qYitx3v3LzLfyuQTlQfBu2DzUZ9D1ikusz8xH6/vbqB1D1ql
+	qBVePLPnYRIM7LajqANwWk+zaIP0c+hQRSi6uVcDFGlvxwcCAOe/aclgGK/FfzH9dK3JyDRDsui
+	9nn2tfc/4xq+Hx/Y2jFMLd7pR/U3dos2nZygGhxzFgFYsDCt9P/GWyrEyP6As8/miUINgrJT90f
+	847lNy5MZ6/QkEf7gtLPQjHO72D6i+Hnz5dh5D9Ku9Pge8CjoBhLjdVBcZb80oJw/a0tbFTxrSA
+	1S1amPmFNWbzpq1XUrABs7XSjzaRCkKL+AjPb3XRqkciF3R1jBOycC8PfdGXh0Eh42LlFr3AuI5
+	zFgY7IDzYgu8FNCV8=
+X-Received: by 2002:a17:90b:2245:b0:3ad:7f4d:2839 with SMTP id 98e67ed59e1d1-3b94d093050mr1110094a91.14.1797423960429;
+        Wed, 16 Dec 2026 04:26:00 -0800 (PST)
+X-Received: by 2002:a17:90b:2245:b0:3ad:7f4d:2839 with SMTP id 98e67ed59e1d1-3b94d093050mr1110064a91.14.1797423959726;
+        Wed, 16 Dec 2026 04:25:59 -0800 (PST)
 Received: from hu-imrashai-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b935319f81sm10253467a91.16.2026.12.16.04.25.47
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b935319f81sm10253467a91.16.2026.12.16.04.25.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 04:25:53 -0800 (PST)
+        Wed, 16 Dec 2026 04:25:59 -0800 (PST)
 From: Imran Shaik <imran.shaik@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 17:55:36 +0530
-Subject: [PATCH v3 01/10] dt-bindings: ptp: Document the TSCSS on Qualcomm
- SA8775P and QCS8300 SoCs
+Date: Wed, 16 Dec 2026 17:55:37 +0530
+Subject: [PATCH v3 02/10] dt-bindings: ptp: Document TSCSS hardware on
+ Qualcomm QDU1000 SoC
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -119,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-tscss-v3-1-28cc093b4321@oss.qualcomm.com>
+Message-Id: <20261216-tscss-v3-2-28cc093b4321@oss.qualcomm.com>
 References: <20261216-tscss-v3-0-28cc093b4321@oss.qualcomm.com>
 In-Reply-To: <20261216-tscss-v3-0-28cc093b4321@oss.qualcomm.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -139,67 +138,63 @@ Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
         linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
         Imran Shaik <imran.shaik@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Proofpoint-ORIG-GUID: 5YZ8pD4l8GXRbxLbvISAKJZfLcyo71wV
-X-Proofpoint-GUID: 5YZ8pD4l8GXRbxLbvISAKJZfLcyo71wV
-X-Authority-Analysis: v=2.4 cv=DaWCOftW c=1 sm=1 tr=0 ts=6b228353 cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Authority-Analysis: v=2.4 cv=V4roQuni c=1 sm=1 tr=0 ts=6b228359 cx=c_pps
+ a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=gEfo2CItAAAA:8 a=EUspDBNiAAAA:8 a=mcFP9djfoIsIUEB4waUA:9 a=QEXdDO2ut3YA:10
- a=rl5im9kqc5Lf4LNbBjHf:22 a=sptkURWiP4Gy88Gu7hUp:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0OSBTYWx0ZWRfX5vmtb/Xr0mkG
- 7sKa4WXbkEVIFs8ld4BAvx8/zdPfom+zAyqtFppA++KBI89wvKS1BoPX5S/5HAOna6A0Z+tquKJ
- YUVqUtx9n4X4remUrCXFJQenaXvLKeM=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0OSBTYWx0ZWRfXx7fEcjtH8gma
- Od8oiCq8oLIPIMvC8bPnndV+AnVcEt7jTXCdruefORKGvFBpZ+CI6JqpfX0C1P8IyUH8hU3U3QY
- zcExo3MwKBV3OJQ3Y+Ar3Y74LYKxaGfIOai1q9vpbs2a2aZKmmSUjbxj6sfXtsiirIvpdQVN0Zg
- o/Gd0Z6Kqrbpa+SczxtoMJv3qOAAu2a+ibiPakb3Tpgg7vkHAVteJv8t+srtxJqz6LufhLxzKPR
- nHqpjMWtImktnLFTpibsuXmrQz08YdVfOmOalQSdns7j8kiGPLdNh8ew00aclEtBxemqmhQ5nXu
- +56fhLL9sgqYaNoK6xDVXWZvspWDcm1WDGMleqNqXXtCj9IdUx1xsVC7yr0X3tOE2xGsJh4+w0Z
- 2kA58IYB1xPFmevIm7E3NDM2vgSvEkx5//IJX+nrd0rSHmioSo4zISIBlc+UZa//aYaxl0GC+m/
- ccxdILHNkIh6AJ3nPMQ==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=gEfo2CItAAAA:8 a=EUspDBNiAAAA:8 a=bG7T3eTEKvyUblibmv4A:9 a=QEXdDO2ut3YA:10
+ a=zc0IvFSfCIW2DFIPzwfm:22 a=sptkURWiP4Gy88Gu7hUp:22
+X-Proofpoint-GUID: YL0ukLxvYAFm2f_ZqABrLhaEcrptSGf4
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0OSBTYWx0ZWRfX1TJBtIPFaAbt
+ gEPC8M9Okyut29inxf4+jcYwjymUrL1kaFnxsTslqKuq06jvmHcsElZoMv9ffMpB2CsM8RITE6S
+ 92kwD2cLbX1NT3Ve/LBuCwCe8qXSpL8=
+X-Proofpoint-ORIG-GUID: YL0ukLxvYAFm2f_ZqABrLhaEcrptSGf4
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0OSBTYWx0ZWRfX3NuuxfNFA37G
+ 7sE3xJB3gHV8WURmGAVKplTc5Aih4KmFlWQxvfyDE6cEhUHKVQN6ujYFHBe8aoNBJq0kUgu2cmj
+ jOUe0kQy6/sn0idWQUEzUApcvdhNmJmtW6j5xXshfvWvnw/P98iRUI/poMZDkQA7Cy3bysiZeBG
+ lIel1bvTWJo9MaY4iYt+dR2bxoiVF/Sk7x1fjS0A8MyCMGgbpG4N6E08y8ICun9GNoeKjYbpV3Z
+ LOALlyjc9xUXICpZTHCyNUUOTPi+UOm4GP9BTE3+qqG0BTxG7t7YJHOW5N1QCCs7N0VkNZM8Rqd
+ WKKT3Fk+iapRHN91j8282RmECl0LEuIy0pEGYG5YF2+262+hpfO8XKF7MorbzxAkD+zX81SsmBc
+ qDRUFKQPmIXxM0MxCjoEs5MSitmxfOVc3utzxvvnhrPQuIQNG6jVL98HIziMA66nXgR/ZJ6bHCr
+ iheyNLR3+eCkUuffooQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 suspectscore=0 spamscore=0 impostorscore=0 adultscore=0
- malwarescore=0 phishscore=0 priorityscore=1501 bulkscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160049
+ impostorscore=0 spamscore=0 phishscore=0 lowpriorityscore=0
+ priorityscore=1501 adultscore=0 clxscore=1015 malwarescore=0 bulkscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612160049
 
 Add Devicetree bindings for the Timestamp Counter Subsystem (TSCSS) found
-on Qualcomm SA8775P and QCS8300 SoCs.
+on Qualcomm QDU1000 SoC.
 
 TSCSS is a time synchronization subsystem composed of two main blocks:
 Timestamp Counter (TSC) and Event Timestamp Unit (ETU). The TSC block
 provides a continuously running counter used for timekeeping, while the
 ETU captures timestamps for external hardware event triggers.
 
-Introduce qcom,tscss.yaml to hold the properties and constraints common
-to all Qualcomm TSCSS bindings, referenced from the per-SoC schemas via
-$ref, so that later SoC additions do not need to duplicate them.
-
 Co-developed-by: Taniya Das <taniya.das@oss.qualcomm.com>
 Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
 Signed-off-by: Imran Shaik <imran.shaik@oss.qualcomm.com>
 ---
- .../bindings/ptp/qcom,sa8775p-tscss.yaml           | 97 ++++++++++++++++++++++
- .../devicetree/bindings/ptp/qcom,tscss.yaml        | 78 +++++++++++++++++
- 2 files changed, 175 insertions(+)
+ .../bindings/ptp/qcom,qdu1000-tscss.yaml           | 99 ++++++++++++++++++++++
+ 1 file changed, 99 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/ptp/qcom,sa8775p-tscss.yaml b/Documentation/devicetree/bindings/ptp/qcom,sa8775p-tscss.yaml
+diff --git a/Documentation/devicetree/bindings/ptp/qcom,qdu1000-tscss.yaml b/Documentation/devicetree/bindings/ptp/qcom,qdu1000-tscss.yaml
 new file mode 100644
-index 000000000000..a0e50bf43f7f
+index 000000000000..e0eccdec41de
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/ptp/qcom,sa8775p-tscss.yaml
-@@ -0,0 +1,97 @@
++++ b/Documentation/devicetree/bindings/ptp/qcom,qdu1000-tscss.yaml
+@@ -0,0 +1,99 @@
 +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
 +%YAML 1.2
 +---
-+$id: http://devicetree.org/schemas/ptp/qcom,sa8775p-tscss.yaml#
++$id: http://devicetree.org/schemas/ptp/qcom,qdu1000-tscss.yaml#
 +$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+title: Timestamp Counter Subsystem (TSCSS) on Qualcomm SA8775P and QCS8300
++title: Timestamp Counter Subsystem (TSCSS) on Qualcomm QDU1000 SoC
 +
 +maintainers:
 +  - Imran Shaik <imran.shaik@oss.qualcomm.com>
@@ -210,11 +205,7 @@ index 000000000000..a0e50bf43f7f
 +
 +properties:
 +  compatible:
-+    oneOf:
-+      - const: qcom,sa8775p-tscss
-+      - items:
-+          - const: qcom,qcs8300-tscss
-+          - const: qcom,sa8775p-tscss
++    const: qcom,qdu1000-tscss
 +
 +  reg:
 +    items:
@@ -227,14 +218,17 @@ index 000000000000..a0e50bf43f7f
 +      - const: etu
 +
 +  interrupts:
-+    items:
-+      - description:
-+          Summary interrupt raised based on an external event for any
-+          of the ETU slices.
++    minItems: 1
++    maxItems: 16
++    description:
++      Per slice interrupt raised based on an external event mapped to
++      that ETU slice.
 +
 +  interrupt-names:
++    minItems: 1
++    maxItems: 16
 +    items:
-+      - const: etu_summary
++      pattern: "^slice[0-9]+$"
 +
 +  pinctrl-names:
 +    minItems: 1
@@ -257,122 +251,41 @@ index 000000000000..a0e50bf43f7f
 +
 +examples:
 +  - |
-+    #include <dt-bindings/clock/qcom,sa8775p-gcc.h>
++    #include <dt-bindings/clock/qcom,qdu1000-gcc.h>
 +    #include <dt-bindings/interrupt-controller/arm-gic.h>
 +
 +    soc {
 +      #address-cells = <2>;
 +      #size-cells = <2>;
 +
-+      ptp@1c80000 {
-+        compatible = "qcom,sa8775p-tscss";
-+        reg = <0x0 0x01c80000 0x0 0x2000>,
-+              <0x0 0x01c90000 0x0 0x10000>;
++      ptp@1da0000 {
++        compatible = "qcom,qdu1000-tscss";
++        reg = <0x0 0x01da0000 0x0 0x2000>,
++              <0x0 0x01db0000 0x0 0x10000>;
 +        reg-names = "tsc", "etu";
 +
-+        clocks = <&gcc GCC_TSCSS_AHB_CLK>,
-+                 <&gcc GCC_TSCSS_GLOBAL_CNTR_CLK>,
-+                 <&gcc GCC_TSCSS_ETU_CLK>;
++        clocks = <&gcc GCC_TSC_CFG_AHB_CLK>,
++                 <&gcc GCC_TSC_CNTR_CLK>,
++                 <&gcc GCC_TSC_ETU_CLK>;
 +        clock-names = "ahb", "cntr", "etu";
 +
-+        assigned-clocks = <&gcc GCC_TSCSS_GLOBAL_CNTR_CLK>;
-+        assigned-clock-rates = <15625000>;
++        assigned-clocks = <&gcc GCC_TSC_CNTR_CLK>;
++        assigned-clock-rates = <500000000>;
 +
-+        interrupts = <GIC_SPI 766 IRQ_TYPE_LEVEL_HIGH>;
-+        interrupt-names = "etu_summary";
++        interrupts = <GIC_SPI 329 IRQ_TYPE_EDGE_RISING>,
++                     <GIC_SPI 333 IRQ_TYPE_EDGE_RISING>,
++                     <GIC_SPI 334 IRQ_TYPE_EDGE_RISING>;
++        interrupt-names = "slice1", "slice5", "slice6";
 +
-+        pinctrl-0 = <&cci_timer0>;
-+        pinctrl-1 = <&cci_timer1>;
-+        pinctrl-names = "slice1", "slice2";
++        pinctrl-0 = <&tod_pps>;
++        pinctrl-1 = <&gps_pps>;
++        pinctrl-2 = <&hardsync_pps>;
++        pinctrl-names = "slice1", "slice5", "slice6";
 +
-+        qcom,etu-slice = <1 2>;
-+        qcom,etu-event-sel = <1 2>;
++        qcom,etu-slice = <1 5 6>;
++        qcom,etu-event-sel = <1 3 2>;
 +      };
 +    };
-+...
-diff --git a/Documentation/devicetree/bindings/ptp/qcom,tscss.yaml b/Documentation/devicetree/bindings/ptp/qcom,tscss.yaml
-new file mode 100644
-index 000000000000..50b5e54f3db0
---- /dev/null
-+++ b/Documentation/devicetree/bindings/ptp/qcom,tscss.yaml
-@@ -0,0 +1,78 @@
-+# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/ptp/qcom,tscss.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Qualcomm Timestamp Counter Subsystem (TSCSS) Common Properties
-+
-+maintainers:
-+  - Imran Shaik <imran.shaik@oss.qualcomm.com>
-+  - Taniya Das <taniya.das@oss.qualcomm.com>
-+
-+description: |
-+  Qualcomm TSCSS is a time synchronization hardware IP consisting of two
-+  sub-blocks - the Timestamp Counter (TSC) and the Event Timestamp Unit
-+  (ETU). The TSC and ETU are exposed through separate register regions.
-+
-+  The TSC block is a timestamp generator that maintains a running counter
-+  used for system timekeeping, and is functional with just the AHB and
-+  counter clocks.
-+
-+  The ETU block captures TSC timestamps for external hardware events. Each
-+  ETU slice binds a slice number to an external event selector. Whether a
-+  board wires up any ETU slice depends on the vendor; interrupts,
-+  interrupt-names, pinctrl-names, qcom,etu-slice and qcom,etu-event-sel
-+  only apply once a slice is connected.
-+
-+properties:
-+  clocks:
-+    items:
-+      - description: TSC AHB configuration clock.
-+      - description: TSC global counter clock.
-+      - description: TSC ETU clock.
-+
-+  clock-names:
-+    items:
-+      - const: ahb
-+      - const: cntr
-+      - const: etu
-+
-+  pinctrl-names:
-+    minItems: 1
-+    maxItems: 32
-+    items:
-+      pattern: "^slice[0-9]+$"
-+
-+  qcom,etu-slice:
-+    description:
-+      ETU slice number for each entry in interrupts, interrupt-names,
-+      pinctrl-<n>, pinctrl-names and qcom,etu-event-sel.
-+    minItems: 1
-+    maxItems: 32
-+    $ref: /schemas/types.yaml#/definitions/uint32-array
-+
-+  qcom,etu-event-sel:
-+    description:
-+      External event selection value for each ETU slice listed in
-+      qcom,etu-slice.
-+    minItems: 1
-+    maxItems: 32
-+    $ref: /schemas/types.yaml#/definitions/uint32-array
-+
-+required:
-+  - clocks
-+  - clock-names
-+
-+allOf:
-+  - if:
-+      required:
-+        - qcom,etu-slice
-+    then:
-+      required:
-+        - interrupts
-+        - interrupt-names
-+        - qcom,etu-event-sel
-+
-+additionalProperties: true
 +...
 
 -- 
