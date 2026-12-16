@@ -1,108 +1,108 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407417;
-	b=mw7fNwZfdu4CMgwch+JWGHRIlm2uOipXOlNSrBzpDuSzHQLOYGocOXDRiMOrpcdL51hh
-	 7qLfYw/vJosiyY+xloHOFqjxLXx0UWDUZkMqfssSlUDNXtr3/GnZdYJqyuFyy9RMPCnka
-	 +A6pGCNfyHm5uZcHReTXaXLXQUG0RPnj4G4jrXAuKstRMi+O8tCWjye8zyhex5NJgxReJ
-	 AEXMcsanSbstT7YxVH6N9p2UD1WqYAKENyjPL24Rd7WO35VLM1FWNR/OIdJZyJHZsNQqY
-	 NBSGgM63Tz11tcJGXz4Y8hjO5036FqTJzlpAwgY81VlABQ06QB05udg0/JIGsVEthvw==
+	t=1797407422;
+	b=pD9dzf1BgsnsLPaSqzkNd/dV3siIEaPbKl9SoGTmyEPldH7xvMulCrdiZzTHSheCVKwF
+	 eS6Cpig/GGk2jyjziU7Sbcjfo6e6ayRrSJcpvPGBnZGA+dejuLQspW/KVoxLUDbLzdpiN
+	 /JNKbk/DGJpRjJtRM0Wwyu60sFm/pZb/AASLrZ9zyPTFysilvW4b02CvqQqUpl4TN0igC
+	 9ibr5gd9mkDBv6ZZDN3EatcSs62pEyrzvuidVq4dSBsiv6o+aLrL9cNrso7MI/ifhkrub
+	 +GO/HB5iy8KDwCbjiekxBvxi1W4Y/tEAEjZQNLlzYhN9CjqqU1UGfsQEJvhWuItsC2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407422;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
 	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-Id:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=AYNIcFA9Lovv6rURCwkgC3CYW67J4JvvdvZbW8PGhwY=;
-	b=tBSO/4kDIuqG1fHhVMmOTVSNymmEqJRVsu1d5RWU6VYtavIP+FxfqrJE6khmEBmSTB5C
-	 wS4EfZYqXqzmTx4A4ENbwMhOegZ47kxFdQRaEldnVSjzIQSss4hsy9sl8zFsEiNLCMhni
-	 QB+wnVKs+xnxIx2lT1erj043nyn7HeJ0GafUTB+6bTtWBV1zOccMw+di6H+HiWl1qYwM6
-	 CcfXse2mwFmnSyqp1JcTWnPSOwUUHtS/+UlRCKTWlmw/Cl4BtlXZ7hWfv/PljmpK4UuMf
-	 oPDrdi/8VUTptFtsnODsOHxhemqKxvH2rHX9FlF/9zZOGYpiAaKhVBncN5AjvKYW1WA==
+	bh=AORHH9mPWse+afNEzuJ1uqF7Byl+wtlW+r6SWYcnDfw=;
+	b=mUtF5W8ILDZVZdEesBWli0H9YNSYu4axStVPNkglI90YqTCLhghFGZ8R0MYBS1pmA8i0
+	 sTfcZTvI3vUKUupZbRdN+kSWc2JAksrK4wcXfauufxv0JG1qwUiMQuHJAaeiH5kxvJ0Ov
+	 wO+MpqcFHV37x1Xg14Ut5/W9UPWf1i/N4QGNkPWD/T8mxibhiv6ZdOyKxaHTGxd802/j+
+	 Not+uhxx/CSIM6/Y4RLrDYEAlscDbfgMJtAS1GtvtBQbWtipwgniYq6xBmxCzUM6pr7ul
+	 Ch1m7D+EWWXpt+a647+ccirssT2m5KOsTrxiGwR3tRZ9nwnP8eD/bVoYgxS3za/5+eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mNxjftJD;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WIwHi5ao;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fJRf74gL;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Q57J9hjg;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 823A2606A31F
-	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 07:50:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 823A2606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4796606A31F
+	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 07:50:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4796606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mNxjftJD;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WIwHi5ao
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG1bKc41744674
-	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 07:50:15 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fJRf74gL;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Q57J9hjg
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG7biA2088282
+	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 07:50:20 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	AYNIcFA9Lovv6rURCwkgC3CYW67J4JvvdvZbW8PGhwY=; b=mNxjftJDkpa8BpRg
-	sr2yEUC+VLMlk7EsX1tSMiHvrwhtAT0wcxggaF5NHcHe4fYYI7U+KBaXAWF9skSL
-	71UHoZrgvY5QSrqwKxbSVOMB+zF0mAB0pZv8i59YwI14/mrXM/pk/Y/HukZ+Iwg2
-	iORKcJt2qiqzl1Fpe4NW5/+eCYVOF+H4yaNiptBw/fmDaScNprd4zErTDXb0ftt/
-	Q7B9T4XoSMELOr48YyFQ1WBlGnpJKjOfnWO9fD8t/Y3E3Hi082cxb0fc+Pui04IQ
-	gOQLSLl4e/cXW91Ym+S9j5/CopB+K7/6BWa89CnV5b4Ru6BCtmTg4b5RB7AZkiZv
-	iOWgbQ==
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkbcftkgt-1
+	AORHH9mPWse+afNEzuJ1uqF7Byl+wtlW+r6SWYcnDfw=; b=fJRf74gLRnqb/ww/
+	ECpg/CYiw8oDL2vX5MMcz/iXm2QCY7NmNrcgyJCEje4C9qZZCazDFGQaVTVOQY/L
+	2BWEO0peEERQya1NHol839RwcoQLiyfTt4py/zIlpMv78k64dLadJc+J6/8MhoIF
+	jIA1YSI430tgu2Es0bMJ3pJUGhGrSdMMZAcRH2izyXPZJ+uVsWWjH5BOeXKIw1z/
+	2bQsULJDYd+gyejzveIwW99MlpIE5aKBVsoPdSHAYeJyUxq15kV6e5w5M7AWtb9v
+	Kc+MqWI9v4nXw8atiM4mejwuWXa7PkbhIC+H5tDGxlFe0FZOYoZQoSA30XBqoFQ2
+	3ictwQ==
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkbqvjgv1-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 07:50:15 +0000 (GMT)
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-ce1aee7d628so41808a12.0
-        for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 23:50:15 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 07:50:19 +0000 (GMT)
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cdb53f8aab8so51047a12.3
+        for <linux-arm-msm@vger.kernel.org>; Tue, 15 Dec 2026 23:50:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797407414; x=1798012214; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797407419; x=1798012219; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=AYNIcFA9Lovv6rURCwkgC3CYW67J4JvvdvZbW8PGhwY=;
-        b=WIwHi5aoSutGlW2YthvC7tSMQMiJuXkTSnJoM9zzhpsM3fA5pt91HGdXfdDEuzzGrZ
-         Shd6ZCi9U6abROAJM0/EPmgM5Zrz+g6zGUSlv6V2JLfk4ML6nXMS5JG+9OXqSXjqDxLq
-         VtXsJkOZp1xgePCDl+XLQPlHIN7iqDfZYF86lWbMkrv0DBYVatHjyDCHKOwmqQ6wxSvW
-         wxKVZQWawFNT5Z2GGgLiYCBoJYKxNNC/cAg8JnQR4zvsjSK61Qu7q6Fnq/NJe9h/fNzN
-         nfVYoji9cfOep3lQib53fJlJFOftgBgN0V2TgNpPcMgjA1GDsWmmEld+0iVj+KY2Ycn9
-         13Hg==
+        bh=AORHH9mPWse+afNEzuJ1uqF7Byl+wtlW+r6SWYcnDfw=;
+        b=Q57J9hjggDxoBVrrjhODtxWOLc2nMvtvKJ4Zyti1MaRkSXy5U2RkusvyOZKhESEMXO
+         8erx4YVPhOvPAs6MT1DOaVet1Y71tmzbWGKegrXV8tnsYWW4V768FN5AM4zhOrSAdG1W
+         5Io1q4oXoPx1f+t8LvQjV6HPHguoxvF22DIKrPqkAdQmiHQBsIuXQp462mZoFgq5lGMj
+         V3J5H1PhDuP40oIQEd9u+wbVaexQynbqNVyjXbW5H8BHSCxfXCZDDaCApBxkhQ3CuW0x
+         W7IKSKLp8pTtLcvOf2v1+UEhD8PC/6mq6D4yXx6cgJXYRBnf0xu2SqADcsynvmsIuxjJ
+         IS9A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797407414; x=1798012214;
+        d=1e100.net; s=20260707; t=1797407419; x=1798012219;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=AYNIcFA9Lovv6rURCwkgC3CYW67J4JvvdvZbW8PGhwY=;
-        b=PLWMkDKK1/TP4m6rd9MXN9MyPO3EBVzfoqODSR0Kj/CYgEp146qzhQrhETQRL/9U/K
-         dBF/yb/4pkW8iZG9ASrcA8muwJ5MKYTGhTWLGKHBiPUuOUtNMKpefxpR6R9IZyyYgYrp
-         S87iwMKuNaASRHwd5gc2YjLN6qbLkEVyVb7VY55P5Z4ztXH51GUqEgjH0VjkYvGYKfdp
-         GJ98PqReZmpSpXRG/N01Vp59A6SSjSkob3V99vEXO3mSqCFtCjDSNSbJiez3dTflq09N
-         kxGsWlMqxnPLyzyK/sPICyE6ODmA6KyeH6JRjl5iFE8eooUjouZIeKTOTA2UJ9zYssp3
-         m5gw==
-X-Gm-Message-State: AB4q+uEaf2uP4zX7ALTGanXHpwMoAQlTpDlphhupGkeJejimVkj7rtXQ
-	pFxWJ7qPweIaElGFunK1aPIXUlg60hbflIFmEjIJk/5jEMo7DoEyN80WCDfi7J9XPtKs60ypABB
-	Cq5e/N3AG1wV24xldLfIowc8dzTm5/thgrm3bmmL2dUxRxQUug+GvxdHAQ41wF55vTTc5
-X-Gm-Gg: AZFdTZdOPAU5jw0U4WG9yZvOr5anp4CivU3rXVvpeg+P1U5FclRDxDuhht20B9tF+PQ
-	5UsWs4xS740J0bltijN4nDExVdolWF4mQKHcNl/7TvhOHaKwNs8TJQjYyq85Su9R7VW6p9qq+G+
-	v4KpWqjUU+2ooNzHAsmtD5aMgxc8Gtwz3HvnULH9WOF8FuPSb3inxA0c17K/NVlit9umgPJPNgL
-	aixjwLaoKYFSVOOfrDwiYg7OoW78+uGVjvNcFyIGjsvX5wdpaEqP9dBQHDYBkGDUjDjmi0yBTKm
-	E6NhnsrQxXTWbHvcP8tLv2krt5vLdZ63Cm1sw6C1I0TWKf7rbl042pyEqj6FFjykfJZxPcHKTiK
-	K1aO7V5twLMd/5nFFkCgyd+V/W25zhzJML8zskKmYZRTJzYjkjW2PMDTEMSZetwwv6mR0HeNuzv
-	DWJ91v8su3eM5RLSUzonmxy6RTmm7vc5AnALsWRioB3O47e39eCUDl+LDumx9n/d84vLoqUBj4k
-	nDAbA==
-X-Received: by 2002:a17:90a:2cc5:b0:3b9:576f:17e9 with SMTP id 98e67ed59e1d1-3b9576f1bcfmr106837a91.6.1797407414181;
-        Tue, 15 Dec 2026 23:50:14 -0800 (PST)
-X-Received: by 2002:a17:90a:2cc5:b0:3b9:576f:17e9 with SMTP id 98e67ed59e1d1-3b9576f1bcfmr106819a91.6.1797407413561;
-        Tue, 15 Dec 2026 23:50:13 -0800 (PST)
+        bh=AORHH9mPWse+afNEzuJ1uqF7Byl+wtlW+r6SWYcnDfw=;
+        b=z4yrzUzvy3HNR9k1f3KjHhZXYwTqAPg/6orIwPeir+MaL9v9vnI3GGOitd7rb/mFCK
+         9KfZc9P34RgAmFsOJk10gmItYbH53qK/3FLY7xTAJOtDp4hmlXdGRNnnuGUayatnPOZx
+         oUdnIdKuqTD0dhWBLp0hxmSzerOdgrDsuFsp1umHqAMLkkY+HSeNnPwuWEJnbHdYEV9X
+         NnARa1vfgYnqhxA93K1O+lMZRYD7h4SD+RTG7KOD81n0RgHM8fujN4Xe6W8qE7+4mXnY
+         N8iBgF/PqFJDW1k7tfMIHpu9TB5x+0bX4GM3rifL8xfLdAaZq7DAnmSVz36eg0hmWxMX
+         3JQw==
+X-Gm-Message-State: AB4q+uHDynK3SIpsKd+487R5dkjmyoV+pZIjeOSSJXQkUYpRlAxLbDJY
+	HUVtXia9PZpISQmC7JdVXr6DQinsxcCxaKZlq3K8DPirybCQ67YCbSGD23lDIHbz12/NVcmfQym
+	Gp6Qfmd2o74439QfnA7q96xrqoJVCwHRZ0MTduukUQ5G8zrygjNcWDB+FbGPw1ngH0skY
+X-Gm-Gg: AZFdTZejCYAW7U+QMUiZsg7WY6nvJqUJG2brXLfmX75SGleSFFrYYHhmMU7oE1HemNz
+	W/nLeyjvSTOAOU9qNRbz8uJjXJSN0GL5LOx5g35Xa5K9gazMfq1nt/257d61BQ83FWv1NdJJm+g
+	JfNda6Gimbzyc7adkcW7kCjGpDrL3ewM6FJGXlXrCJ3fnl+fD2XQ+NnioSdollTs7KfXwF33r90
+	AO5hPyyZ5e3CMoAiiiienq8OviTd/VzUcsA3r0Zi2Vul6jrL1HeyD4PrSLw5ph3/Jn0ugb7zmW2
+	KKNbWs2DGT+DMarGhqIRT+aRA+vtrMbBJCC6hmFu8X69HKqZmQEfqisL/t2uIQGO+KGB0U5/hga
+	8wkZUaSGPsXUxvc8eJilC9XPiITXGyeQpZDF047QW+oWjqJOnoxnFyIfHYcgZuHtFKnzdiC6t8G
+	LZ0ZO6LuE1xZZP2HDW99TMQzaZHpbYN0w9tOyDAQBeAORgTedSlx5ioBaxls0ahuw7WEbGmsy50
+	EMT6Q==
+X-Received: by 2002:a05:6a00:6b83:20b0:8bc:52de:d208 with SMTP id d2e1a72fcca58-8f0871b5df9mr1957379b3a.0.1797407418341;
+        Tue, 15 Dec 2026 23:50:18 -0800 (PST)
+X-Received: by 2002:a05:6a00:6b83:20b0:8bc:52de:d208 with SMTP id d2e1a72fcca58-8f0871b5df9mr1957339b3a.0.1797407417599;
+        Tue, 15 Dec 2026 23:50:17 -0800 (PST)
 Received: from hu-ninanaik-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a1af6bbsm4368956b3a.38.2026.12.15.23.50.10
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a1af6bbsm4368956b3a.38.2026.12.15.23.50.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 23:50:13 -0800 (PST)
+        Tue, 15 Dec 2026 23:50:17 -0800 (PST)
 From: Ninad Naik <ninad.naik@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>,
         Konrad Dybcio <konradybcio@kernel.org>,
@@ -111,9 +111,9 @@ To: Bjorn Andersson <andersson@kernel.org>,
         Conor Dooley <conor+dt@kernel.org>
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
         linux-kernel@vger.kernel.org, Yadu M G <yadu.mg@oss.qualcomm.com>
-Subject: [PATCH 3/7] arm64: dts: qcom: Introduce monaco-embedded.dtsi as a placeholder
-Date: Wed, 16 Dec 2026 13:19:50 +0530
-Message-Id: <20261216-monaco-gearvm-dts-v1-3-39a5230075c0@oss.qualcomm.com>
+Subject: [PATCH 4/7] arm64: dts: qcom: monaco: Move pinctrl states into monaco-embedded.dtsi
+Date: Wed, 16 Dec 2026 13:19:51 +0530
+Message-Id: <20261216-monaco-gearvm-dts-v1-4-39a5230075c0@oss.qualcomm.com>
 In-Reply-To: <20261216-monaco-gearvm-dts-v1-0-39a5230075c0@oss.qualcomm.com>
 References: <20261216-monaco-gearvm-dts-v1-0-39a5230075c0@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -128,43 +128,38 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 X-Mailer: b4 0.15.2
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=C9Z8WgP+ c=1 sm=1 tr=0 ts=6b2242b7 cx=c_pps
- a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzMCBTYWx0ZWRfXwDTSr10vrJMW
+ BX7T4KliQbwsIhuuMs7gdgG1mAk48qbXqFkDha8zg3T3wb/HhpH6ziJedHKCurvYT923zT4l4N/
+ ngSzj2z5b7NLxpA2J4mW0l4mQj7T5vE=
+X-Authority-Analysis: v=2.4 cv=bb3+w+PB c=1 sm=1 tr=0 ts=6b2242bb cx=c_pps
+ a=Qgeoaf8Lrialg5Z894R3/Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=B_4i2mNSNnvwaCToDK0A:9 a=QEXdDO2ut3YA:10
- a=_Vgx9l1VpLgwpw_dHYaR:22
-X-Proofpoint-GUID: aNbF9zsuhAVt_6aMzoHXt76-E9rC8-Xk
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzMCBTYWx0ZWRfX85Zd195UWD9y
- 1l5/fmKBWR0KMlIz3e22nWUsOiPhtL7pggxJYiLa/ddw9+TmlEnhqZFuN22+/fj2LKWWVhBXShR
- bbxNP/ABl2ZcnXCDmdZ1mIkzsOV+2W97Z3/cf8uCIB1ibhWjOwXrWZbAmS75KAyDu+JNsXc5WFc
- Ddy+kRTd+oIi1DBjvFimXx86s4i5T4FNZeh5PxxH/oREG4FecknQ0k2kUy5lBjdsauAlMCpSoNY
- 5K6yUbDczPfOVptpQe+6TZy0Vb6Nf11hRkCBoQF2aTZEgrjf8+L0718cUIQS0EMfm9emUBljkjV
- gcA6bf87phAqcwL8BNyU4exFHG4qdOSVP60KjD+wIIYtHKESzxDypIZArPUtPFmh9XK9kM8N91K
- PtjlvApNXP9I4unYIi8qsNOLeO9leRos95NHSjha2pbvnN8Hnei3jGgLCvi1K7gaEfeB/U4fyQf
- gIxdH+A/peb2JHrYyNw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzMCBTYWx0ZWRfXwt+mQBwflHY5
- iXGw8Gr0+DkzvGSrQ9YmRXy23uTsxGOcJjOAFpmxnhuOzncG1A71D4Aies71qAwFCiVpt9tIlnD
- /InQN2E00MxuhUmzQrNOBM1tBqV/8lg=
-X-Proofpoint-ORIG-GUID: aNbF9zsuhAVt_6aMzoHXt76-E9rC8-Xk
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=EUspDBNiAAAA:8 a=u9IGHC0XG1qQpCLD5ZwA:9 a=QEXdDO2ut3YA:10
+ a=x9snwWr2DeNwDh03kgHS:22
+X-Proofpoint-ORIG-GUID: S7oaVLoz_0TkfseFXvZZL7bpvH6mg1si
+X-Proofpoint-GUID: S7oaVLoz_0TkfseFXvZZL7bpvH6mg1si
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzMCBTYWx0ZWRfXw1fZweyK9ibs
+ v1UfJocRPlkEwS0RFqy0qn4iKzG9ss6cHoodNjRwmEVpjNnV/VablmWCOa9m+aki+mzRMndCwCX
+ uQlt2N/hOF5NcFdvzkrXxuz9asLsnuxPsHSC2MXlKjlunG3DdkpV69AdHxSMBBwFZP4UzhoBdcH
+ TZaSABoprOafdyYXMtfRhUUoTbtPQQtGmMeZ100pQhWjspbxJMmoABeP3maUNnPbap/N7YWeSXf
+ bdRc2hJ2iyi1E2u1aSXmGSEp/1yntX0+ZPwIWLmCAY6LnVs/qMMz5wtSCFdxXWikFiDpSZI/sK+
+ YSCw5tm/Eo6M3f1Q5K1mEHfE3DpBUERWQmVKukUdxP0MfMbiZ/UpGp5YFyslYcQ6uyGOuHtkkw8
+ +thljAoFV/urtTRxsV/HrwMXtueMaWo4sZshe6ngbRZlFRxpFnzNyOXk2WxvXfuZb/dHAn0i2Lv
+ vUB7+6yUtZuvbx6Yoww==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 priorityscore=1501 malwarescore=0 spamscore=0 adultscore=0
- impostorscore=0 lowpriorityscore=0 clxscore=1015 suspectscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160030
+ impostorscore=0 spamscore=0 clxscore=1015 phishscore=0 bulkscore=0
+ priorityscore=1501 adultscore=0 malwarescore=0 lowpriorityscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612160030
 
-Monaco is a Qualcomm SoC family with two variants: the Embedded variant,
-where platform resources such as clocks, regulators and interconnects are
-managed by the operating system, and the GearVM variant, where they are
-managed by a VM acting as SCMI server. The current monaco.dtsi covers the
-Embedded variant only.
-
-Introduce monaco-embedded.dtsi as a placeholder and switch the existing
-Monaco boards to it. Later changes will move the Embedded variant settings
-into it, so that monaco.dtsi can be shared with the GearVM variant.
+monaco.dtsi is going to be the base device tree shared by both Monaco
+variants. Move the pinctrl states into monaco-embedded.dtsi, as only the
+Embedded variant uses them.
 
 No functional change.
 
@@ -172,77 +167,2012 @@ Co-developed-by: Yadu M G <yadu.mg@oss.qualcomm.com>
 Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
 Signed-off-by: Ninad Naik <ninad.naik@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/qcom/monaco-ac-evk.dts     | 2 +-
- arch/arm64/boot/dts/qcom/monaco-embedded.dtsi  | 6 ++++++
- arch/arm64/boot/dts/qcom/monaco-evk.dts        | 2 +-
- arch/arm64/boot/dts/qcom/monaco-monza-som.dtsi | 2 +-
- arch/arm64/boot/dts/qcom/qcs8300-ride.dts      | 2 +-
- 5 files changed, 10 insertions(+), 4 deletions(-)
+ arch/arm64/boot/dts/qcom/monaco-embedded.dtsi | 990 ++++++++++++++++++++++++++
+ arch/arm64/boot/dts/qcom/monaco.dtsi          | 986 -------------------------
+ 2 files changed, 990 insertions(+), 986 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/monaco-ac-evk.dts b/arch/arm64/boot/dts/qcom/monaco-ac-evk.dts
-index 395489c65242..e138b592114f 100644
---- a/arch/arm64/boot/dts/qcom/monaco-ac-evk.dts
-+++ b/arch/arm64/boot/dts/qcom/monaco-ac-evk.dts
-@@ -10,7 +10,7 @@
- #include <dt-bindings/sound/qcom,q6afe.h>
- #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
- 
--#include "monaco.dtsi"
-+#include "monaco-embedded.dtsi"
- #include "monaco-pmics.dtsi"
- 
- / {
 diff --git a/arch/arm64/boot/dts/qcom/monaco-embedded.dtsi b/arch/arm64/boot/dts/qcom/monaco-embedded.dtsi
-new file mode 100644
-index 000000000000..c2bb55cb9583
---- /dev/null
+index c2bb55cb9583..2eb37f8b81ca 100644
+--- a/arch/arm64/boot/dts/qcom/monaco-embedded.dtsi
 +++ b/arch/arm64/boot/dts/qcom/monaco-embedded.dtsi
-@@ -0,0 +1,6 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
+@@ -4,3 +4,993 @@
+  */
+ 
+ #include "monaco.dtsi"
 +
-+#include "monaco.dtsi"
-diff --git a/arch/arm64/boot/dts/qcom/monaco-evk.dts b/arch/arm64/boot/dts/qcom/monaco-evk.dts
-index 539c9c80a808..6906b13213af 100644
---- a/arch/arm64/boot/dts/qcom/monaco-evk.dts
-+++ b/arch/arm64/boot/dts/qcom/monaco-evk.dts
-@@ -10,7 +10,7 @@
- #include <dt-bindings/sound/qcom,q6afe.h>
- #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
++&lpass_tlmm {
++	quad_mclk_active: quad-mclk-state {
++		clk-pins {
++			pins = "gpio5";
++			function = "ext_mclk1_c";
++			drive-strength = <8>;
++			bias-disable;
++		};
++	};
++
++	quad_mi2s_active: quad-active-state {
++		data-pins {
++			pins = "gpio2", "gpio3";
++			function = "qua_mi2s_data";
++			drive-strength = <8>;
++			bias-disable;
++		};
++
++		sclk-pins {
++			pins = "gpio0";
++			function = "qua_mi2s_sclk";
++			drive-strength = <8>;
++			bias-disable;
++		};
++
++		ws-pins {
++			pins = "gpio1";
++			function = "qua_mi2s_ws";
++			drive-strength = <8>;
++			bias-disable;
++		};
++	};
++
++	lpi_i2s4_active: lpi-i2s4-active-state {
++		data0-pins {
++			pins = "gpio17";
++			function = "i2s4_data";
++			drive-strength = <8>;
++			bias-disable;
++		};
++
++		clk-pins {
++			pins = "gpio12";
++			function = "i2s4_clk";
++			drive-strength = <8>;
++			bias-disable;
++		};
++
++		ws-pins {
++			pins = "gpio13";
++			function = "i2s4_ws";
++			drive-strength = <8>;
++			bias-disable;
++		};
++	};
++};
++
++&tlmm {
++	cam0_default: cam0-default-state {
++		pins = "gpio67";
++		function = "cam_mclk";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	cam1_default: cam1-default-state {
++		pins = "gpio68";
++		function = "cam_mclk";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	cam2_default: cam2-default-state {
++		pins = "gpio69";
++		function = "cam_mclk";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	cci0_0_default: cci0-0-default-state {
++		sda-pins {
++			pins = "gpio57";
++			function = "cci_i2c_sda";
++			drive-strength = <2>;
++			bias-pull-up = <2200>;
++		};
++
++		scl-pins {
++			pins = "gpio58";
++			function = "cci_i2c_scl";
++			drive-strength = <2>;
++			bias-pull-up = <2200>;
++		};
++	};
++
++	cci0_0_sleep: cci0-0-sleep-state {
++		sda-pins {
++			pins = "gpio57";
++			function = "cci_i2c_sda";
++			drive-strength = <2>;
++			bias-pull-down;
++		};
++
++		scl-pins {
++			pins = "gpio58";
++			function = "cci_i2c_scl";
++			drive-strength = <2>;
++			bias-pull-down;
++		};
++	};
++
++	cci0_1_default: cci0-1-default-state {
++		sda-pins {
++			pins = "gpio29";
++			function = "cci_i2c_sda";
++			drive-strength = <2>;
++			bias-pull-up = <2200>;
++		};
++
++		scl-pins {
++			pins = "gpio30";
++			function = "cci_i2c_scl";
++			drive-strength = <2>;
++			bias-pull-up = <2200>;
++		};
++	};
++
++	cci0_1_sleep: cci0-1-sleep-state {
++		sda-pins {
++			pins = "gpio29";
++			function = "cci_i2c_sda";
++			drive-strength = <2>;
++			bias-pull-down;
++		};
++
++		scl-pins {
++			pins = "gpio30";
++			function = "cci_i2c_scl";
++			drive-strength = <2>;
++			bias-pull-down;
++		};
++	};
++
++	cci1_0_default: cci1-0-default-state {
++		sda-pins {
++			pins = "gpio59";
++			function = "cci_i2c_sda";
++			drive-strength = <2>;
++			bias-pull-up = <2200>;
++		};
++
++		scl-pins {
++			pins = "gpio60";
++			function = "cci_i2c_scl";
++			drive-strength = <2>;
++			bias-pull-up = <2200>;
++		};
++	};
++
++	cci1_0_sleep: cci1-0-sleep-state {
++		sda-pins {
++			pins = "gpio59";
++			function = "cci_i2c_sda";
++			drive-strength = <2>;
++			bias-pull-down;
++		};
++
++		scl-pins {
++			pins = "gpio60";
++			function = "cci_i2c_scl";
++			drive-strength = <2>;
++			bias-pull-down;
++		};
++	};
++
++	cci1_1_default: cci1-1-default-state {
++		sda-pins {
++			pins = "gpio31";
++			function = "cci_i2c_sda";
++			drive-strength = <2>;
++			bias-pull-up = <2200>;
++		};
++
++		scl-pins {
++			pins = "gpio32";
++			function = "cci_i2c_scl";
++			drive-strength = <2>;
++			bias-pull-up = <2200>;
++		};
++	};
++
++	cci1_1_sleep: cci1-1-sleep-state {
++		sda-pins {
++			pins = "gpio31";
++			function = "cci_i2c_sda";
++			drive-strength = <2>;
++			bias-pull-down;
++		};
++
++		scl-pins {
++			pins = "gpio32";
++			function = "cci_i2c_scl";
++			drive-strength = <2>;
++			bias-pull-down;
++		};
++	};
++
++	cci2_0_default: cci2-0-default-state {
++		sda-pins {
++			pins = "gpio61";
++			function = "cci_i2c_sda";
++			drive-strength = <2>;
++			bias-pull-up = <2200>;
++		};
++
++		scl-pins {
++			pins = "gpio62";
++			function = "cci_i2c_scl";
++			drive-strength = <2>;
++			bias-pull-up = <2200>;
++		};
++	};
++
++	cci2_0_sleep: cci2-0-sleep-state {
++		sda-pins {
++			pins = "gpio61";
++			function = "cci_i2c_sda";
++			drive-strength = <2>;
++			bias-pull-down;
++		};
++
++		scl-pins {
++			pins = "gpio62";
++			function = "cci_i2c_scl";
++			drive-strength = <2>;
++			bias-pull-down;
++		};
++	};
++
++	cci2_1_default: cci2-1-default-state {
++		sda-pins {
++			pins = "gpio54";
++			function = "cci_i2c_sda";
++			drive-strength = <2>;
++			bias-pull-up = <2200>;
++		};
++
++		scl-pins {
++			pins = "gpio55";
++			function = "cci_i2c_scl";
++			drive-strength = <2>;
++			bias-pull-up = <2200>;
++		};
++	};
++
++	cci2_1_sleep: cci2-1-sleep-state {
++		sda-pins {
++			pins = "gpio54";
++			function = "cci_i2c_sda";
++			drive-strength = <2>;
++			bias-pull-down;
++		};
++
++		scl-pins {
++			pins = "gpio55";
++			function = "cci_i2c_scl";
++			drive-strength = <2>;
++			bias-pull-down;
++		};
++	};
++
++	dp_hot_plug_det: dp-hot-plug-det-state {
++		pins = "gpio94";
++		function = "edp0_hot";
++		bias-disable;
++	};
++
++	hs0_mi2s_active: hs0-mi2s-active-state {
++		pins = "gpio106", "gpio107", "gpio108", "gpio109";
++		function = "hs0_mi2s";
++		drive-strength = <8>;
++		bias-disable;
++	};
++
++	mi2s1_active: mi2s1-active-state {
++		data0-pins {
++			pins = "gpio100";
++			function = "mi2s1_data0";
++			drive-strength = <8>;
++			bias-disable;
++		};
++
++		data1-pins {
++			pins = "gpio101";
++			function = "mi2s1_data1";
++			drive-strength = <8>;
++			bias-disable;
++		};
++
++		sclk-pins {
++			pins = "gpio98";
++			function = "mi2s1_sck";
++			drive-strength = <8>;
++			bias-disable;
++		};
++
++		ws-pins {
++			pins = "gpio99";
++			function = "mi2s1_ws";
++			drive-strength = <8>;
++			bias-disable;
++		};
++	};
++
++	qup_i2c0_data_clk: qup-i2c0-data-clk-state {
++		pins = "gpio17", "gpio18";
++		function = "qup0_se0";
++	};
++
++	qup_i2c1_data_clk: qup-i2c1-data-clk-state {
++		pins = "gpio19", "gpio20";
++		function = "qup0_se1";
++	};
++
++	qup_i2c2_data_clk: qup-i2c2-data-clk-state {
++		pins = "gpio33", "gpio34";
++		function = "qup0_se2";
++	};
++
++	qup_i2c3_data_clk: qup-i2c3-data-clk-state {
++		pins = "gpio25", "gpio26";
++		function = "qup0_se3";
++	};
++
++	qup_i2c4_data_clk: qup-i2c4-data-clk-state {
++		pins = "gpio29", "gpio30";
++		function = "qup0_se4";
++	};
++
++	qup_i2c5_data_clk: qup-i2c5-data-clk-state {
++		pins = "gpio21", "gpio22";
++		function = "qup0_se5";
++	};
++
++	qup_i2c6_data_clk: qup-i2c6-data-clk-state {
++		pins = "gpio80", "gpio81";
++		function = "qup0_se6";
++	};
++
++	qup_i2c8_data_clk: qup-i2c8-data-clk-state {
++		pins = "gpio37", "gpio38";
++		function = "qup1_se0";
++	};
++
++	qup_i2c9_data_clk: qup-i2c9-data-clk-state {
++		pins = "gpio39", "gpio40";
++		function = "qup1_se1";
++	};
++
++	qup_i2c10_data_clk: qup-i2c10-data-clk-state {
++		pins = "gpio84", "gpio85";
++		function = "qup1_se2";
++	};
++
++	qup_i2c11_data_clk: qup-i2c11-data-clk-state {
++		pins = "gpio41", "gpio42";
++		function = "qup1_se3";
++	};
++
++	qup_i2c12_data_clk: qup-i2c12-data-clk-state {
++		pins = "gpio45", "gpio46";
++		function = "qup1_se4";
++	};
++
++	qup_i2c13_data_clk: qup-i2c13-data-clk-state {
++		pins = "gpio49", "gpio50";
++		function = "qup1_se5";
++	};
++
++	qup_i2c14_data_clk: qup-i2c14-data-clk-state {
++		pins = "gpio89", "gpio90";
++		function = "qup1_se6";
++	};
++
++	qup_i2c15_data_clk: qup-i2c15-data-clk-state {
++		pins = "gpio91", "gpio92";
++		function = "qup1_se7";
++	};
++
++	qup_i2c16_data_clk: qup-i2c16-data-clk-state {
++		pins = "gpio10", "gpio11";
++		function = "qup2_se0";
++	};
++
++	qup_spi0_data_clk: qup-spi0-data-clk-state {
++		pins = "gpio17", "gpio18", "gpio19";
++		function = "qup0_se0";
++	};
++
++	qup_spi0_cs: qup-spi0-cs-state {
++		pins = "gpio20";
++		function = "qup0_se0";
++	};
++
++	qup_spi0_cs_gpio: qup-spi0-cs-gpio-state {
++		pins = "gpio20";
++		function = "gpio";
++	};
++
++	qup_spi1_data_clk: qup-spi1-data-clk-state {
++		pins = "gpio19", "gpio20", "gpio17";
++		function = "qup0_se1";
++	};
++
++	qup_spi1_cs: qup-spi1-cs-state {
++		pins = "gpio18";
++		function = "qup0_se1";
++	};
++
++	qup_spi1_cs_gpio: qup-spi1-cs-gpio-state {
++		pins = "gpio18";
++		function = "gpio";
++	};
++
++	qup_spi2_data_clk: qup-spi2-data-clk-state {
++		pins = "gpio33", "gpio34", "gpio35";
++		function = "qup0_se2";
++	};
++
++	qup_spi2_cs: qup-spi2-cs-state {
++		pins = "gpio36";
++		function = "qup0_se2";
++	};
++
++	qup_spi2_cs_gpio: qup-spi2-cs-gpio-state {
++		pins = "gpio36";
++		function = "gpio";
++	};
++
++	qup_spi3_data_clk: qup-spi3-data-clk-state {
++		pins = "gpio25", "gpio26", "gpio27";
++		function = "qup0_se3";
++	};
++
++	qup_spi3_cs: qup-spi3-cs-state {
++		pins = "gpio28";
++		function = "qup0_se3";
++	};
++
++	qup_spi3_cs_gpio: qup-spi3-cs-gpio-state {
++		pins = "gpio28";
++		function = "gpio";
++	};
++
++	qup_spi4_data_clk: qup-spi4-data-clk-state {
++		pins = "gpio29", "gpio30", "gpio31";
++		function = "qup0_se4";
++	};
++
++	qup_spi4_cs: qup-spi4-cs-state {
++		pins = "gpio32";
++		function = "qup0_se4";
++	};
++
++	qup_spi4_cs_gpio: qup-spi4-cs-gpio-state {
++		pins = "gpio32";
++		function = "gpio";
++	};
++
++	qup_spi5_data_clk: qup-spi5-data-clk-state {
++		pins = "gpio21", "gpio22", "gpio23";
++		function = "qup0_se5";
++	};
++
++	qup_spi5_cs: qup-spi5-cs-state {
++		pins = "gpio24";
++		function = "qup0_se5";
++	};
++
++	qup_spi5_cs_gpio: qup-spi5-cs-gpio-state {
++		pins = "gpio24";
++		function = "gpio";
++	};
++
++	qup_spi6_data_clk: qup-spi6-data-clk-state {
++		pins = "gpio80", "gpio81", "gpio82";
++		function = "qup0_se6";
++	};
++
++	qup_spi6_cs: qup-spi6-cs-state {
++		pins = "gpio83";
++		function = "qup0_se6";
++	};
++
++	qup_spi6_cs_gpio: qup-spi6-cs-gpio-state {
++		pins = "gpio83";
++		function = "gpio";
++	};
++
++	qup_spi8_data_clk: qup-spi8-data-clk-state {
++		pins = "gpio37", "gpio38", "gpio39";
++		function = "qup1_se0";
++	};
++
++	qup_spi8_cs: qup-spi8-cs-state {
++		pins = "gpio40";
++		function = "qup1_se0";
++	};
++
++	qup_spi8_cs_gpio: qup-spi8-cs-gpio-state {
++		pins = "gpio40";
++		function = "gpio";
++	};
++
++	qup_spi9_data_clk: qup-spi9-data-clk-state {
++		pins = "gpio39", "gpio40", "gpio37";
++		function = "qup1_se1";
++	};
++
++	qup_spi9_cs: qup-spi9-cs-state {
++		pins = "gpio38";
++		function = "qup1_se1";
++	};
++
++	qup_spi9_cs_gpio: qup-spi9-cs-gpio-state {
++		pins = "gpio38";
++		function = "gpio";
++	};
++
++	qup_spi10_data_clk: qup-spi10-data-clk-state {
++		pins = "gpio84", "gpio85", "gpio86";
++		function = "qup1_se2";
++	};
++
++	qup_spi10_cs: qup-spi10-cs-state {
++		pins = "gpio87";
++		function = "qup1_se2";
++	};
++
++	qup_spi10_cs_gpio: qup-spi10-cs-gpio-state {
++		pins = "gpio87";
++		function = "gpio";
++	};
++
++	qup_spi12_data_clk: qup-spi12-data-clk-state {
++		pins = "gpio45", "gpio46", "gpio47";
++		function = "qup1_se4";
++	};
++
++	qup_spi12_cs: qup-spi12-cs-state {
++		pins = "gpio48";
++		function = "qup1_se4";
++	};
++
++	qup_spi12_cs_gpio: qup-spi12-cs-gpio-state {
++		pins = "gpio48";
++		function = "gpio";
++	};
++
++	qup_spi13_data_clk: qup-spi13-data-clk-state {
++		pins = "gpio49", "gpio50", "gpio51";
++		function = "qup1_se5";
++	};
++
++	qup_spi13_cs: qup-spi13-cs-state {
++		pins = "gpio52";
++		function = "qup1_se5";
++	};
++
++	qup_spi13_cs_gpio: qup-spi13-cs-gpio-state {
++		pins = "gpio52";
++		function = "gpio";
++	};
++
++	qup_spi14_data_clk: qup-spi14-data-clk-state {
++		pins = "gpio89", "gpio90", "gpio91";
++		function = "qup1_se6";
++	};
++
++	qup_spi14_cs: qup-spi14-cs-state {
++		pins = "gpio92";
++		function = "qup1_se6";
++	};
++
++	qup_spi14_cs_gpio: qup-spi14-cs-gpio-state {
++		pins = "gpio92";
++		function = "gpio";
++	};
++
++	qup_spi15_data_clk: qup-spi15-data-clk-state {
++		pins = "gpio91", "gpio92", "gpio89";
++		function = "qup1_se7";
++	};
++
++	qup_spi15_cs: qup-spi15-cs-state {
++		pins = "gpio90";
++		function = "qup1_se7";
++	};
++
++	qup_spi15_cs_gpio: qup-spi15-cs-gpio-state {
++		pins = "gpio90";
++		function = "gpio";
++	};
++
++	qup_spi16_data_clk: qup-spi16-data-clk-state {
++		pins = "gpio10", "gpio11", "gpio12";
++		function = "qup2_se0";
++	};
++
++	qup_spi16_cs: qup-spi16-cs-state {
++		pins = "gpio13";
++		function = "qup2_se0";
++	};
++
++	qup_spi16_cs_gpio: qup-spi16-cs-gpio-state {
++		pins = "gpio13";
++		function = "gpio";
++	};
++
++	qup_uart0_cts: qup-uart0-cts-state {
++		pins = "gpio17";
++		function = "qup0_se0";
++	};
++
++	qup_uart0_rts: qup-uart0-rts-state {
++		pins = "gpio18";
++		function = "qup0_se0";
++	};
++
++	qup_uart0_tx: qup-uart0-tx-state {
++		pins = "gpio19";
++		function = "qup0_se0";
++	};
++
++	qup_uart0_rx: qup-uart0-rx-state {
++		pins = "gpio20";
++		function = "qup0_se0";
++	};
++
++	qup_uart1_cts: qup-uart1-cts-state {
++		pins = "gpio19";
++		function = "qup0_se1";
++	};
++
++	qup_uart1_rts: qup-uart1-rts-state {
++		pins = "gpio20";
++		function = "qup0_se1";
++	};
++
++	qup_uart1_tx: qup-uart1-tx-state {
++		pins = "gpio17";
++		function = "qup0_se1";
++	};
++
++	qup_uart1_rx: qup-uart1-rx-state {
++		pins = "gpio18";
++		function = "qup0_se1";
++	};
++
++	qup_uart2_cts: qup-uart2-cts-state {
++		pins = "gpio33";
++		function = "qup0_se2";
++	};
++
++	qup_uart2_rts: qup-uart2-rts-state {
++		pins = "gpio34";
++		function = "qup0_se2";
++	};
++
++	qup_uart2_tx: qup-uart2-tx-state {
++		pins = "gpio35";
++		function = "qup0_se2";
++	};
++
++	qup_uart2_rx: qup-uart2-rx-state {
++		pins = "gpio36";
++		function = "qup0_se2";
++	};
++
++	qup_uart3_cts: qup-uart3-cts-state {
++		pins = "gpio25";
++		function = "qup0_se3";
++	};
++
++	qup_uart3_rts: qup-uart3-rts-state {
++		pins = "gpio26";
++		function = "qup0_se3";
++	};
++
++	qup_uart3_tx: qup-uart3-tx-state {
++		pins = "gpio27";
++		function = "qup0_se3";
++	};
++
++	qup_uart3_rx: qup-uart3-rx-state {
++		pins = "gpio28";
++		function = "qup0_se3";
++	};
++
++	qup_uart4_cts: qup-uart4-cts-state {
++		pins = "gpio29";
++		function = "qup0_se4";
++	};
++
++	qup_uart4_rts: qup-uart4-rts-state {
++		pins = "gpio30";
++		function = "qup0_se4";
++	};
++
++	qup_uart4_tx: qup-uart4-tx-state {
++		pins = "gpio31";
++		function = "qup0_se4";
++	};
++
++	qup_uart4_rx: qup-uart4-rx-state {
++		pins = "gpio32";
++		function = "qup0_se4";
++	};
++
++	qup_uart5_cts: qup-uart5-cts-state {
++		pins = "gpio21";
++		function = "qup0_se5";
++	};
++
++	qup_uart5_rts: qup-uart5-rts-state {
++		pins = "gpio22";
++		function = "qup0_se5";
++	};
++
++	qup_uart5_tx: qup-uart5-tx-state {
++		pins = "gpio23";
++		function = "qup0_se5";
++	};
++
++	qup_uart5_rx: qup-uart5-rx-state {
++		pins = "gpio23";
++		function = "qup0_se5";
++	};
++
++	qup_uart6_cts: qup-uart6-cts-state {
++		pins = "gpio80";
++		function = "qup0_se6";
++	};
++
++	qup_uart6_rts: qup-uart6-rts-state {
++		pins = "gpio81";
++		function = "qup0_se6";
++	};
++
++	qup_uart6_tx: qup-uart6-tx-state {
++		pins = "gpio82";
++		function = "qup0_se6";
++	};
++
++	qup_uart6_rx: qup-uart6-rx-state {
++		pins = "gpio83";
++		function = "qup0_se6";
++	};
++
++	qup_uart7_tx: qup-uart7-tx-state {
++		pins = "gpio43";
++		function = "qup0_se7";
++	};
++
++	qup_uart7_rx: qup-uart7-rx-state {
++		pins = "gpio44";
++		function = "qup0_se7";
++	};
++
++	qup_uart8_cts: qup-uart8-cts-state {
++		pins = "gpio37";
++		function = "qup1_se0";
++	};
++
++	qup_uart8_rts: qup-uart8-rts-state {
++		pins = "gpio38";
++		function = "qup1_se0";
++	};
++
++	qup_uart8_tx: qup-uart8-tx-state {
++		pins = "gpio39";
++		function = "qup1_se0";
++	};
++
++	qup_uart8_rx: qup-uart8-rx-state {
++		pins = "gpio40";
++		function = "qup1_se0";
++	};
++
++	qup_uart9_cts: qup-uart9-cts-state {
++		pins = "gpio39";
++		function = "qup1_se1";
++	};
++
++	qup_uart9_rts: qup-uart9-rts-state {
++		pins = "gpio40";
++		function = "qup1_se1";
++	};
++
++	qup_uart9_tx: qup-uart9-tx-state {
++		pins = "gpio37";
++		function = "qup1_se1";
++	};
++
++	qup_uart9_rx: qup-uart9-rx-state {
++		pins = "gpio38";
++		function = "qup1_se1";
++	};
++
++	qup_uart10_cts: qup-uart10-cts-state {
++		pins = "gpio84";
++		function = "qup1_se2";
++	};
++
++	qup_uart10_rts: qup-uart10-rts-state {
++		pins = "gpio85";
++		function = "qup1_se2";
++	};
++
++	qup_uart10_tx: qup-uart10-tx-state {
++		pins = "gpio86";
++		function = "qup1_se2";
++	};
++
++	qup_uart10_rx: qup-uart10-rx-state {
++		pins = "gpio87";
++		function = "qup1_se2";
++	};
++
++	qup_uart11_tx: qup-uart11-tx-state {
++		pins = "gpio41";
++		function = "qup1_se3";
++	};
++
++	qup_uart11_rx: qup-uart11-rx-state {
++		pins = "gpio42";
++		function = "qup1_se3";
++	};
++
++	qup_uart12_cts: qup-uart12-cts-state {
++		pins = "gpio45";
++		function = "qup1_se4";
++	};
++
++	qup_uart12_rts: qup-uart12-rts-state {
++		pins = "gpio46";
++		function = "qup1_se4";
++	};
++
++	qup_uart12_tx: qup-uart12-tx-state {
++		pins = "gpio47";
++		function = "qup1_se4";
++	};
++
++	qup_uart12_rx: qup-uart12-rx-state {
++		pins = "gpio48";
++		function = "qup1_se4";
++	};
++
++	qup_uart13_cts: qup-uart13-cts-state {
++		pins = "gpio49";
++		function = "qup1_se5";
++	};
++
++	qup_uart13_rts: qup-uart13-rts-state {
++		pins = "gpio50";
++		function = "qup1_se5";
++	};
++
++	qup_uart13_tx: qup-uart13-tx-state {
++		pins = "gpio51";
++		function = "qup1_se5";
++	};
++
++	qup_uart13_rx: qup-uart13-rx-state {
++		pins = "gpio52";
++		function = "qup1_se5";
++	};
++
++	qup_uart14_cts: qup-uart14-cts-state {
++		pins = "gpio89";
++		function = "qup1_se6";
++	};
++
++	qup_uart14_rts: qup-uart14-rts-state {
++		pins = "gpio90";
++		function = "qup1_se6";
++	};
++
++	qup_uart14_tx: qup-uart14-tx-state {
++		pins = "gpio91";
++		function = "qup1_se6";
++	};
++
++	qup_uart14_rx: qup-uart14-rx-state {
++		pins = "gpio92";
++		function = "qup1_se6";
++	};
++
++	qup_uart15_cts: qup-uart15-cts-state {
++		pins = "gpio91";
++		function = "qup1_se7";
++	};
++
++	qup_uart15_rts: qup-uart15-rts-state {
++		pins = "gpio92";
++		function = "qup1_se7";
++	};
++
++	qup_uart15_tx: qup-uart15-tx-state {
++		pins = "gpio89";
++		function = "qup1_se7";
++	};
++
++	qup_uart15_rx: qup-uart15-rx-state {
++		pins = "gpio90";
++		function = "qup1_se7";
++	};
++
++	qup_uart16_cts: qup-uart16-cts-state {
++		pins = "gpio10";
++		function = "qup2_se0";
++	};
++
++	qup_uart16_rts: qup-uart16-rts-state {
++		pins = "gpio11";
++		function = "qup2_se0";
++	};
++
++	qup_uart16_tx: qup-uart16-tx-state {
++		pins = "gpio12";
++		function = "qup2_se0";
++	};
++
++	qup_uart16_rx: qup-uart16-rx-state {
++		pins = "gpio13";
++		function = "qup2_se0";
++	};
++
++	sdc1_state_on: sdc1-on-state {
++		clk-pins {
++			pins = "sdc1_clk";
++			drive-strength = <16>;
++			bias-disable;
++		};
++
++		cmd-pins {
++			pins = "sdc1_cmd";
++			drive-strength = <10>;
++			bias-pull-up;
++		};
++
++		data-pins {
++			pins = "sdc1_data";
++			drive-strength = <10>;
++			bias-pull-up;
++		};
++
++		rclk-pins {
++			pins = "sdc1_rclk";
++			bias-pull-down;
++		};
++	};
++
++	sdc1_state_off: sdc1-off-state {
++		clk-pins {
++			pins = "sdc1_clk";
++			drive-strength = <2>;
++			bias-bus-hold;
++		};
++
++		cmd-pins {
++			pins = "sdc1_cmd";
++			drive-strength = <2>;
++			bias-bus-hold;
++		};
++
++		data-pins {
++			pins = "sdc1_data";
++			drive-strength = <2>;
++			bias-bus-hold;
++		};
++
++		rclk-pins {
++			pins = "sdc1_rclk";
++			bias-bus-hold;
++		};
++	};
++};
+diff --git a/arch/arm64/boot/dts/qcom/monaco.dtsi b/arch/arm64/boot/dts/qcom/monaco.dtsi
+index a4943cbcc96c..38feb10580a5 100644
+--- a/arch/arm64/boot/dts/qcom/monaco.dtsi
++++ b/arch/arm64/boot/dts/qcom/monaco.dtsi
+@@ -2932,61 +2932,6 @@ lpass_tlmm: pinctrl@3440000 {
+ 			gpio-controller;
+ 			#gpio-cells = <2>;
+ 			gpio-ranges = <&lpass_tlmm 0 0 23>;
+-
+-			quad_mclk_active: quad-mclk-state {
+-				clk-pins {
+-					pins = "gpio5";
+-					function = "ext_mclk1_c";
+-					drive-strength = <8>;
+-					bias-disable;
+-				};
+-			};
+-
+-			quad_mi2s_active: quad-active-state {
+-				data-pins {
+-					pins = "gpio2", "gpio3";
+-					function = "qua_mi2s_data";
+-					drive-strength = <8>;
+-					bias-disable;
+-				};
+-
+-				sclk-pins {
+-					pins = "gpio0";
+-					function = "qua_mi2s_sclk";
+-					drive-strength = <8>;
+-					bias-disable;
+-				};
+-
+-				ws-pins {
+-					pins = "gpio1";
+-					function = "qua_mi2s_ws";
+-					drive-strength = <8>;
+-					bias-disable;
+-				};
+-			};
+-
+-			lpi_i2s4_active: lpi-i2s4-active-state {
+-				data0-pins {
+-					pins = "gpio17";
+-					function = "i2s4_data";
+-					drive-strength = <8>;
+-					bias-disable;
+-				};
+-
+-				clk-pins {
+-					pins = "gpio12";
+-					function = "i2s4_clk";
+-					drive-strength = <8>;
+-					bias-disable;
+-				};
+-
+-				ws-pins {
+-					pins = "gpio13";
+-					function = "i2s4_ws";
+-					drive-strength = <8>;
+-					bias-disable;
+-				};
+-			};
+ 		};
  
--#include "monaco.dtsi"
-+#include "monaco-embedded.dtsi"
- #include "monaco-pmics.dtsi"
+ 		lpass_ag_noc: interconnect@3c40000 {
+@@ -6293,937 +6238,6 @@ tlmm: pinctrl@f100000 {
+ 			interrupt-controller;
+ 			#interrupt-cells = <2>;
+ 			wakeup-parent = <&pdc>;
+-
+-			cam0_default: cam0-default-state {
+-				pins = "gpio67";
+-				function = "cam_mclk";
+-				drive-strength = <2>;
+-				bias-disable;
+-			};
+-
+-			cam1_default: cam1-default-state {
+-				pins = "gpio68";
+-				function = "cam_mclk";
+-				drive-strength = <2>;
+-				bias-disable;
+-			};
+-
+-			cam2_default: cam2-default-state {
+-				pins = "gpio69";
+-				function = "cam_mclk";
+-				drive-strength = <2>;
+-				bias-disable;
+-			};
+-
+-			cci0_0_default: cci0-0-default-state {
+-				sda-pins {
+-					pins = "gpio57";
+-					function = "cci_i2c_sda";
+-					drive-strength = <2>;
+-					bias-pull-up = <2200>;
+-				};
+-
+-				scl-pins {
+-					pins = "gpio58";
+-					function = "cci_i2c_scl";
+-					drive-strength = <2>;
+-					bias-pull-up = <2200>;
+-				};
+-			};
+-
+-			cci0_0_sleep: cci0-0-sleep-state {
+-				sda-pins {
+-					pins = "gpio57";
+-					function = "cci_i2c_sda";
+-					drive-strength = <2>;
+-					bias-pull-down;
+-				};
+-
+-				scl-pins {
+-					pins = "gpio58";
+-					function = "cci_i2c_scl";
+-					drive-strength = <2>;
+-					bias-pull-down;
+-				};
+-			};
+-
+-			cci0_1_default: cci0-1-default-state {
+-				sda-pins {
+-					pins = "gpio29";
+-					function = "cci_i2c_sda";
+-					drive-strength = <2>;
+-					bias-pull-up = <2200>;
+-				};
+-
+-				scl-pins {
+-					pins = "gpio30";
+-					function = "cci_i2c_scl";
+-					drive-strength = <2>;
+-					bias-pull-up = <2200>;
+-				};
+-			};
+-
+-			cci0_1_sleep: cci0-1-sleep-state {
+-				sda-pins {
+-					pins = "gpio29";
+-					function = "cci_i2c_sda";
+-					drive-strength = <2>;
+-					bias-pull-down;
+-				};
+-
+-				scl-pins {
+-					pins = "gpio30";
+-					function = "cci_i2c_scl";
+-					drive-strength = <2>;
+-					bias-pull-down;
+-				};
+-			};
+-
+-			cci1_0_default: cci1-0-default-state {
+-				sda-pins {
+-					pins = "gpio59";
+-					function = "cci_i2c_sda";
+-					drive-strength = <2>;
+-					bias-pull-up = <2200>;
+-				};
+-
+-				scl-pins {
+-					pins = "gpio60";
+-					function = "cci_i2c_scl";
+-					drive-strength = <2>;
+-					bias-pull-up = <2200>;
+-				};
+-			};
+-
+-			cci1_0_sleep: cci1-0-sleep-state {
+-				sda-pins {
+-					pins = "gpio59";
+-					function = "cci_i2c_sda";
+-					drive-strength = <2>;
+-					bias-pull-down;
+-				};
+-
+-				scl-pins {
+-					pins = "gpio60";
+-					function = "cci_i2c_scl";
+-					drive-strength = <2>;
+-					bias-pull-down;
+-				};
+-			};
+-
+-			cci1_1_default: cci1-1-default-state {
+-				sda-pins {
+-					pins = "gpio31";
+-					function = "cci_i2c_sda";
+-					drive-strength = <2>;
+-					bias-pull-up = <2200>;
+-				};
+-
+-				scl-pins {
+-					pins = "gpio32";
+-					function = "cci_i2c_scl";
+-					drive-strength = <2>;
+-					bias-pull-up = <2200>;
+-				};
+-			};
+-
+-			cci1_1_sleep: cci1-1-sleep-state {
+-				sda-pins {
+-					pins = "gpio31";
+-					function = "cci_i2c_sda";
+-					drive-strength = <2>;
+-					bias-pull-down;
+-				};
+-
+-				scl-pins {
+-					pins = "gpio32";
+-					function = "cci_i2c_scl";
+-					drive-strength = <2>;
+-					bias-pull-down;
+-				};
+-			};
+-
+-			cci2_0_default: cci2-0-default-state {
+-				sda-pins {
+-					pins = "gpio61";
+-					function = "cci_i2c_sda";
+-					drive-strength = <2>;
+-					bias-pull-up = <2200>;
+-				};
+-
+-				scl-pins {
+-					pins = "gpio62";
+-					function = "cci_i2c_scl";
+-					drive-strength = <2>;
+-					bias-pull-up = <2200>;
+-				};
+-			};
+-
+-			cci2_0_sleep: cci2-0-sleep-state {
+-				sda-pins {
+-					pins = "gpio61";
+-					function = "cci_i2c_sda";
+-					drive-strength = <2>;
+-					bias-pull-down;
+-				};
+-
+-				scl-pins {
+-					pins = "gpio62";
+-					function = "cci_i2c_scl";
+-					drive-strength = <2>;
+-					bias-pull-down;
+-				};
+-			};
+-
+-			cci2_1_default: cci2-1-default-state {
+-				sda-pins {
+-					pins = "gpio54";
+-					function = "cci_i2c_sda";
+-					drive-strength = <2>;
+-					bias-pull-up = <2200>;
+-				};
+-
+-				scl-pins {
+-					pins = "gpio55";
+-					function = "cci_i2c_scl";
+-					drive-strength = <2>;
+-					bias-pull-up = <2200>;
+-				};
+-			};
+-
+-			cci2_1_sleep: cci2-1-sleep-state {
+-				sda-pins {
+-					pins = "gpio54";
+-					function = "cci_i2c_sda";
+-					drive-strength = <2>;
+-					bias-pull-down;
+-				};
+-
+-				scl-pins {
+-					pins = "gpio55";
+-					function = "cci_i2c_scl";
+-					drive-strength = <2>;
+-					bias-pull-down;
+-				};
+-			};
+-
+-			dp_hot_plug_det: dp-hot-plug-det-state {
+-				pins = "gpio94";
+-				function = "edp0_hot";
+-				bias-disable;
+-			};
+-
+-			hs0_mi2s_active: hs0-mi2s-active-state {
+-				pins = "gpio106", "gpio107", "gpio108", "gpio109";
+-				function = "hs0_mi2s";
+-				drive-strength = <8>;
+-				bias-disable;
+-			};
+-
+-			mi2s1_active: mi2s1-active-state {
+-				data0-pins {
+-					pins = "gpio100";
+-					function = "mi2s1_data0";
+-					drive-strength = <8>;
+-					bias-disable;
+-				};
+-
+-				data1-pins {
+-					pins = "gpio101";
+-					function = "mi2s1_data1";
+-					drive-strength = <8>;
+-					bias-disable;
+-				};
+-
+-				sclk-pins {
+-					pins = "gpio98";
+-					function = "mi2s1_sck";
+-					drive-strength = <8>;
+-					bias-disable;
+-				};
+-
+-				ws-pins {
+-					pins = "gpio99";
+-					function = "mi2s1_ws";
+-					drive-strength = <8>;
+-					bias-disable;
+-				};
+-			};
+-
+-			qup_i2c0_data_clk: qup-i2c0-data-clk-state {
+-				pins = "gpio17", "gpio18";
+-				function = "qup0_se0";
+-			};
+-
+-			qup_i2c1_data_clk: qup-i2c1-data-clk-state {
+-				pins = "gpio19", "gpio20";
+-				function = "qup0_se1";
+-			};
+-
+-			qup_i2c2_data_clk: qup-i2c2-data-clk-state {
+-				pins = "gpio33", "gpio34";
+-				function = "qup0_se2";
+-			};
+-
+-			qup_i2c3_data_clk: qup-i2c3-data-clk-state {
+-				pins = "gpio25", "gpio26";
+-				function = "qup0_se3";
+-			};
+-
+-			qup_i2c4_data_clk: qup-i2c4-data-clk-state {
+-				pins = "gpio29", "gpio30";
+-				function = "qup0_se4";
+-			};
+-
+-			qup_i2c5_data_clk: qup-i2c5-data-clk-state {
+-				pins = "gpio21", "gpio22";
+-				function = "qup0_se5";
+-			};
+-
+-			qup_i2c6_data_clk: qup-i2c6-data-clk-state {
+-				pins = "gpio80", "gpio81";
+-				function = "qup0_se6";
+-			};
+-
+-			qup_i2c8_data_clk: qup-i2c8-data-clk-state {
+-				pins = "gpio37", "gpio38";
+-				function = "qup1_se0";
+-			};
+-
+-			qup_i2c9_data_clk: qup-i2c9-data-clk-state {
+-				pins = "gpio39", "gpio40";
+-				function = "qup1_se1";
+-			};
+-
+-			qup_i2c10_data_clk: qup-i2c10-data-clk-state {
+-				pins = "gpio84", "gpio85";
+-				function = "qup1_se2";
+-			};
+-
+-			qup_i2c11_data_clk: qup-i2c11-data-clk-state {
+-				pins = "gpio41", "gpio42";
+-				function = "qup1_se3";
+-			};
+-
+-			qup_i2c12_data_clk: qup-i2c12-data-clk-state {
+-				pins = "gpio45", "gpio46";
+-				function = "qup1_se4";
+-			};
+-
+-			qup_i2c13_data_clk: qup-i2c13-data-clk-state {
+-				pins = "gpio49", "gpio50";
+-				function = "qup1_se5";
+-			};
+-
+-			qup_i2c14_data_clk: qup-i2c14-data-clk-state {
+-				pins = "gpio89", "gpio90";
+-				function = "qup1_se6";
+-			};
+-
+-			qup_i2c15_data_clk: qup-i2c15-data-clk-state {
+-				pins = "gpio91", "gpio92";
+-				function = "qup1_se7";
+-			};
+-
+-			qup_i2c16_data_clk: qup-i2c16-data-clk-state {
+-				pins = "gpio10", "gpio11";
+-				function = "qup2_se0";
+-			};
+-
+-			qup_spi0_data_clk: qup-spi0-data-clk-state {
+-				pins = "gpio17", "gpio18", "gpio19";
+-				function = "qup0_se0";
+-			};
+-
+-			qup_spi0_cs: qup-spi0-cs-state {
+-				pins = "gpio20";
+-				function = "qup0_se0";
+-			};
+-
+-			qup_spi0_cs_gpio: qup-spi0-cs-gpio-state {
+-				pins = "gpio20";
+-				function = "gpio";
+-			};
+-
+-			qup_spi1_data_clk: qup-spi1-data-clk-state {
+-				pins = "gpio19", "gpio20", "gpio17";
+-				function = "qup0_se1";
+-			};
+-
+-			qup_spi1_cs: qup-spi1-cs-state {
+-				pins = "gpio18";
+-				function = "qup0_se1";
+-			};
+-
+-			qup_spi1_cs_gpio: qup-spi1-cs-gpio-state {
+-				pins = "gpio18";
+-				function = "gpio";
+-			};
+-
+-			qup_spi2_data_clk: qup-spi2-data-clk-state {
+-				pins = "gpio33", "gpio34", "gpio35";
+-				function = "qup0_se2";
+-			};
+-
+-			qup_spi2_cs: qup-spi2-cs-state {
+-				pins = "gpio36";
+-				function = "qup0_se2";
+-			};
+-
+-			qup_spi2_cs_gpio: qup-spi2-cs-gpio-state {
+-				pins = "gpio36";
+-				function = "gpio";
+-			};
+-
+-			qup_spi3_data_clk: qup-spi3-data-clk-state {
+-				pins = "gpio25", "gpio26", "gpio27";
+-				function = "qup0_se3";
+-			};
+-
+-			qup_spi3_cs: qup-spi3-cs-state {
+-				pins = "gpio28";
+-				function = "qup0_se3";
+-			};
+-
+-			qup_spi3_cs_gpio: qup-spi3-cs-gpio-state {
+-				pins = "gpio28";
+-				function = "gpio";
+-			};
+-
+-			qup_spi4_data_clk: qup-spi4-data-clk-state {
+-				pins = "gpio29", "gpio30", "gpio31";
+-				function = "qup0_se4";
+-			};
+-
+-			qup_spi4_cs: qup-spi4-cs-state {
+-				pins = "gpio32";
+-				function = "qup0_se4";
+-			};
+-
+-			qup_spi4_cs_gpio: qup-spi4-cs-gpio-state {
+-				pins = "gpio32";
+-				function = "gpio";
+-			};
+-
+-			qup_spi5_data_clk: qup-spi5-data-clk-state {
+-				pins = "gpio21", "gpio22", "gpio23";
+-				function = "qup0_se5";
+-			};
+-
+-			qup_spi5_cs: qup-spi5-cs-state {
+-				pins = "gpio24";
+-				function = "qup0_se5";
+-			};
+-
+-			qup_spi5_cs_gpio: qup-spi5-cs-gpio-state {
+-				pins = "gpio24";
+-				function = "gpio";
+-			};
+-
+-			qup_spi6_data_clk: qup-spi6-data-clk-state {
+-				pins = "gpio80", "gpio81", "gpio82";
+-				function = "qup0_se6";
+-			};
+-
+-			qup_spi6_cs: qup-spi6-cs-state {
+-				pins = "gpio83";
+-				function = "qup0_se6";
+-			};
+-
+-			qup_spi6_cs_gpio: qup-spi6-cs-gpio-state {
+-				pins = "gpio83";
+-				function = "gpio";
+-			};
+-
+-			qup_spi8_data_clk: qup-spi8-data-clk-state {
+-				pins = "gpio37", "gpio38", "gpio39";
+-				function = "qup1_se0";
+-			};
+-
+-			qup_spi8_cs: qup-spi8-cs-state {
+-				pins = "gpio40";
+-				function = "qup1_se0";
+-			};
+-
+-			qup_spi8_cs_gpio: qup-spi8-cs-gpio-state {
+-				pins = "gpio40";
+-				function = "gpio";
+-			};
+-
+-			qup_spi9_data_clk: qup-spi9-data-clk-state {
+-				pins = "gpio39", "gpio40", "gpio37";
+-				function = "qup1_se1";
+-			};
+-
+-			qup_spi9_cs: qup-spi9-cs-state {
+-				pins = "gpio38";
+-				function = "qup1_se1";
+-			};
+-
+-			qup_spi9_cs_gpio: qup-spi9-cs-gpio-state {
+-				pins = "gpio38";
+-				function = "gpio";
+-			};
+-
+-			qup_spi10_data_clk: qup-spi10-data-clk-state {
+-				pins = "gpio84", "gpio85", "gpio86";
+-				function = "qup1_se2";
+-			};
+-
+-			qup_spi10_cs: qup-spi10-cs-state {
+-				pins = "gpio87";
+-				function = "qup1_se2";
+-			};
+-
+-			qup_spi10_cs_gpio: qup-spi10-cs-gpio-state {
+-				pins = "gpio87";
+-				function = "gpio";
+-			};
+-
+-			qup_spi12_data_clk: qup-spi12-data-clk-state {
+-				pins = "gpio45", "gpio46", "gpio47";
+-				function = "qup1_se4";
+-			};
+-
+-			qup_spi12_cs: qup-spi12-cs-state {
+-				pins = "gpio48";
+-				function = "qup1_se4";
+-			};
+-
+-			qup_spi12_cs_gpio: qup-spi12-cs-gpio-state {
+-				pins = "gpio48";
+-				function = "gpio";
+-			};
+-
+-			qup_spi13_data_clk: qup-spi13-data-clk-state {
+-				pins = "gpio49", "gpio50", "gpio51";
+-				function = "qup1_se5";
+-			};
+-
+-			qup_spi13_cs: qup-spi13-cs-state {
+-				pins = "gpio52";
+-				function = "qup1_se5";
+-			};
+-
+-			qup_spi13_cs_gpio: qup-spi13-cs-gpio-state {
+-				pins = "gpio52";
+-				function = "gpio";
+-			};
+-
+-			qup_spi14_data_clk: qup-spi14-data-clk-state {
+-				pins = "gpio89", "gpio90", "gpio91";
+-				function = "qup1_se6";
+-			};
+-
+-			qup_spi14_cs: qup-spi14-cs-state {
+-				pins = "gpio92";
+-				function = "qup1_se6";
+-			};
+-
+-			qup_spi14_cs_gpio: qup-spi14-cs-gpio-state {
+-				pins = "gpio92";
+-				function = "gpio";
+-			};
+-
+-			qup_spi15_data_clk: qup-spi15-data-clk-state {
+-				pins = "gpio91", "gpio92", "gpio89";
+-				function = "qup1_se7";
+-			};
+-
+-			qup_spi15_cs: qup-spi15-cs-state {
+-				pins = "gpio90";
+-				function = "qup1_se7";
+-			};
+-
+-			qup_spi15_cs_gpio: qup-spi15-cs-gpio-state {
+-				pins = "gpio90";
+-				function = "gpio";
+-			};
+-
+-			qup_spi16_data_clk: qup-spi16-data-clk-state {
+-				pins = "gpio10", "gpio11", "gpio12";
+-				function = "qup2_se0";
+-			};
+-
+-			qup_spi16_cs: qup-spi16-cs-state {
+-				pins = "gpio13";
+-				function = "qup2_se0";
+-			};
+-
+-			qup_spi16_cs_gpio: qup-spi16-cs-gpio-state {
+-				pins = "gpio13";
+-				function = "gpio";
+-			};
+-
+-			qup_uart0_cts: qup-uart0-cts-state {
+-				pins = "gpio17";
+-				function = "qup0_se0";
+-			};
+-
+-			qup_uart0_rts: qup-uart0-rts-state {
+-				pins = "gpio18";
+-				function = "qup0_se0";
+-			};
+-
+-			qup_uart0_tx: qup-uart0-tx-state {
+-				pins = "gpio19";
+-				function = "qup0_se0";
+-			};
+-
+-			qup_uart0_rx: qup-uart0-rx-state {
+-				pins = "gpio20";
+-				function = "qup0_se0";
+-			};
+-
+-			qup_uart1_cts: qup-uart1-cts-state {
+-				pins = "gpio19";
+-				function = "qup0_se1";
+-			};
+-
+-			qup_uart1_rts: qup-uart1-rts-state {
+-				pins = "gpio20";
+-				function = "qup0_se1";
+-			};
+-
+-			qup_uart1_tx: qup-uart1-tx-state {
+-				pins = "gpio17";
+-				function = "qup0_se1";
+-			};
+-
+-			qup_uart1_rx: qup-uart1-rx-state {
+-				pins = "gpio18";
+-				function = "qup0_se1";
+-			};
+-
+-			qup_uart2_cts: qup-uart2-cts-state {
+-				pins = "gpio33";
+-				function = "qup0_se2";
+-			};
+-
+-			qup_uart2_rts: qup-uart2-rts-state {
+-				pins = "gpio34";
+-				function = "qup0_se2";
+-			};
+-
+-			qup_uart2_tx: qup-uart2-tx-state {
+-				pins = "gpio35";
+-				function = "qup0_se2";
+-			};
+-
+-			qup_uart2_rx: qup-uart2-rx-state {
+-				pins = "gpio36";
+-				function = "qup0_se2";
+-			};
+-
+-			qup_uart3_cts: qup-uart3-cts-state {
+-				pins = "gpio25";
+-				function = "qup0_se3";
+-			};
+-
+-			qup_uart3_rts: qup-uart3-rts-state {
+-				pins = "gpio26";
+-				function = "qup0_se3";
+-			};
+-
+-			qup_uart3_tx: qup-uart3-tx-state {
+-				pins = "gpio27";
+-				function = "qup0_se3";
+-			};
+-
+-			qup_uart3_rx: qup-uart3-rx-state {
+-				pins = "gpio28";
+-				function = "qup0_se3";
+-			};
+-
+-			qup_uart4_cts: qup-uart4-cts-state {
+-				pins = "gpio29";
+-				function = "qup0_se4";
+-			};
+-
+-			qup_uart4_rts: qup-uart4-rts-state {
+-				pins = "gpio30";
+-				function = "qup0_se4";
+-			};
+-
+-			qup_uart4_tx: qup-uart4-tx-state {
+-				pins = "gpio31";
+-				function = "qup0_se4";
+-			};
+-
+-			qup_uart4_rx: qup-uart4-rx-state {
+-				pins = "gpio32";
+-				function = "qup0_se4";
+-			};
+-
+-			qup_uart5_cts: qup-uart5-cts-state {
+-				pins = "gpio21";
+-				function = "qup0_se5";
+-			};
+-
+-			qup_uart5_rts: qup-uart5-rts-state {
+-				pins = "gpio22";
+-				function = "qup0_se5";
+-			};
+-
+-			qup_uart5_tx: qup-uart5-tx-state {
+-				pins = "gpio23";
+-				function = "qup0_se5";
+-			};
+-
+-			qup_uart5_rx: qup-uart5-rx-state {
+-				pins = "gpio23";
+-				function = "qup0_se5";
+-			};
+-
+-			qup_uart6_cts: qup-uart6-cts-state {
+-				pins = "gpio80";
+-				function = "qup0_se6";
+-			};
+-
+-			qup_uart6_rts: qup-uart6-rts-state {
+-				pins = "gpio81";
+-				function = "qup0_se6";
+-			};
+-
+-			qup_uart6_tx: qup-uart6-tx-state {
+-				pins = "gpio82";
+-				function = "qup0_se6";
+-			};
+-
+-			qup_uart6_rx: qup-uart6-rx-state {
+-				pins = "gpio83";
+-				function = "qup0_se6";
+-			};
+-
+-			qup_uart7_tx: qup-uart7-tx-state {
+-				pins = "gpio43";
+-				function = "qup0_se7";
+-			};
+-
+-			qup_uart7_rx: qup-uart7-rx-state {
+-				pins = "gpio44";
+-				function = "qup0_se7";
+-			};
+-
+-			qup_uart8_cts: qup-uart8-cts-state {
+-				pins = "gpio37";
+-				function = "qup1_se0";
+-			};
+-
+-			qup_uart8_rts: qup-uart8-rts-state {
+-				pins = "gpio38";
+-				function = "qup1_se0";
+-			};
+-
+-			qup_uart8_tx: qup-uart8-tx-state {
+-				pins = "gpio39";
+-				function = "qup1_se0";
+-			};
+-
+-			qup_uart8_rx: qup-uart8-rx-state {
+-				pins = "gpio40";
+-				function = "qup1_se0";
+-			};
+-
+-			qup_uart9_cts: qup-uart9-cts-state {
+-				pins = "gpio39";
+-				function = "qup1_se1";
+-			};
+-
+-			qup_uart9_rts: qup-uart9-rts-state {
+-				pins = "gpio40";
+-				function = "qup1_se1";
+-			};
+-
+-			qup_uart9_tx: qup-uart9-tx-state {
+-				pins = "gpio37";
+-				function = "qup1_se1";
+-			};
+-
+-			qup_uart9_rx: qup-uart9-rx-state {
+-				pins = "gpio38";
+-				function = "qup1_se1";
+-			};
+-
+-			qup_uart10_cts: qup-uart10-cts-state {
+-				pins = "gpio84";
+-				function = "qup1_se2";
+-			};
+-
+-			qup_uart10_rts: qup-uart10-rts-state {
+-				pins = "gpio85";
+-				function = "qup1_se2";
+-			};
+-
+-			qup_uart10_tx: qup-uart10-tx-state {
+-				pins = "gpio86";
+-				function = "qup1_se2";
+-			};
+-
+-			qup_uart10_rx: qup-uart10-rx-state {
+-				pins = "gpio87";
+-				function = "qup1_se2";
+-			};
+-
+-			qup_uart11_tx: qup-uart11-tx-state {
+-				pins = "gpio41";
+-				function = "qup1_se3";
+-			};
+-
+-			qup_uart11_rx: qup-uart11-rx-state {
+-				pins = "gpio42";
+-				function = "qup1_se3";
+-			};
+-
+-			qup_uart12_cts: qup-uart12-cts-state {
+-				pins = "gpio45";
+-				function = "qup1_se4";
+-			};
+-
+-			qup_uart12_rts: qup-uart12-rts-state {
+-				pins = "gpio46";
+-				function = "qup1_se4";
+-			};
+-
+-			qup_uart12_tx: qup-uart12-tx-state {
+-				pins = "gpio47";
+-				function = "qup1_se4";
+-			};
+-
+-			qup_uart12_rx: qup-uart12-rx-state {
+-				pins = "gpio48";
+-				function = "qup1_se4";
+-			};
+-
+-			qup_uart13_cts: qup-uart13-cts-state {
+-				pins = "gpio49";
+-				function = "qup1_se5";
+-			};
+-
+-			qup_uart13_rts: qup-uart13-rts-state {
+-				pins = "gpio50";
+-				function = "qup1_se5";
+-			};
+-
+-			qup_uart13_tx: qup-uart13-tx-state {
+-				pins = "gpio51";
+-				function = "qup1_se5";
+-			};
+-
+-			qup_uart13_rx: qup-uart13-rx-state {
+-				pins = "gpio52";
+-				function = "qup1_se5";
+-			};
+-
+-			qup_uart14_cts: qup-uart14-cts-state {
+-				pins = "gpio89";
+-				function = "qup1_se6";
+-			};
+-
+-			qup_uart14_rts: qup-uart14-rts-state {
+-				pins = "gpio90";
+-				function = "qup1_se6";
+-			};
+-
+-			qup_uart14_tx: qup-uart14-tx-state {
+-				pins = "gpio91";
+-				function = "qup1_se6";
+-			};
+-
+-			qup_uart14_rx: qup-uart14-rx-state {
+-				pins = "gpio92";
+-				function = "qup1_se6";
+-			};
+-
+-			qup_uart15_cts: qup-uart15-cts-state {
+-				pins = "gpio91";
+-				function = "qup1_se7";
+-			};
+-
+-			qup_uart15_rts: qup-uart15-rts-state {
+-				pins = "gpio92";
+-				function = "qup1_se7";
+-			};
+-
+-			qup_uart15_tx: qup-uart15-tx-state {
+-				pins = "gpio89";
+-				function = "qup1_se7";
+-			};
+-
+-			qup_uart15_rx: qup-uart15-rx-state {
+-				pins = "gpio90";
+-				function = "qup1_se7";
+-			};
+-
+-			qup_uart16_cts: qup-uart16-cts-state {
+-				pins = "gpio10";
+-				function = "qup2_se0";
+-			};
+-
+-			qup_uart16_rts: qup-uart16-rts-state {
+-				pins = "gpio11";
+-				function = "qup2_se0";
+-			};
+-
+-			qup_uart16_tx: qup-uart16-tx-state {
+-				pins = "gpio12";
+-				function = "qup2_se0";
+-			};
+-
+-			qup_uart16_rx: qup-uart16-rx-state {
+-				pins = "gpio13";
+-				function = "qup2_se0";
+-			};
+-
+-			sdc1_state_on: sdc1-on-state {
+-				clk-pins {
+-					pins = "sdc1_clk";
+-					drive-strength = <16>;
+-					bias-disable;
+-				};
+-
+-				cmd-pins {
+-					pins = "sdc1_cmd";
+-					drive-strength = <10>;
+-					bias-pull-up;
+-				};
+-
+-				data-pins {
+-					pins = "sdc1_data";
+-					drive-strength = <10>;
+-					bias-pull-up;
+-				};
+-
+-				rclk-pins {
+-					pins = "sdc1_rclk";
+-					bias-pull-down;
+-				};
+-			};
+-
+-			sdc1_state_off: sdc1-off-state {
+-				clk-pins {
+-					pins = "sdc1_clk";
+-					drive-strength = <2>;
+-					bias-bus-hold;
+-				};
+-
+-				cmd-pins {
+-					pins = "sdc1_cmd";
+-					drive-strength = <2>;
+-					bias-bus-hold;
+-				};
+-
+-				data-pins {
+-					pins = "sdc1_data";
+-					drive-strength = <2>;
+-					bias-bus-hold;
+-				};
+-
+-				rclk-pins {
+-					pins = "sdc1_rclk";
+-					bias-bus-hold;
+-				};
+-			};
+ 		};
  
- / {
-diff --git a/arch/arm64/boot/dts/qcom/monaco-monza-som.dtsi b/arch/arm64/boot/dts/qcom/monaco-monza-som.dtsi
-index dc2ef7e5b061..d74dc2f1f395 100644
---- a/arch/arm64/boot/dts/qcom/monaco-monza-som.dtsi
-+++ b/arch/arm64/boot/dts/qcom/monaco-monza-som.dtsi
-@@ -5,7 +5,7 @@
- 
- #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
- 
--#include "monaco.dtsi"
-+#include "monaco-embedded.dtsi"
- #include "monaco-pmics.dtsi"
- 
- / {
-diff --git a/arch/arm64/boot/dts/qcom/qcs8300-ride.dts b/arch/arm64/boot/dts/qcom/qcs8300-ride.dts
-index be850a23472f..f464bb0dcfb6 100644
---- a/arch/arm64/boot/dts/qcom/qcs8300-ride.dts
-+++ b/arch/arm64/boot/dts/qcom/qcs8300-ride.dts
-@@ -8,7 +8,7 @@
- #include <dt-bindings/gpio/gpio.h>
- #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
- 
--#include "monaco.dtsi"
-+#include "monaco-embedded.dtsi"
- #include "monaco-pmics.dtsi"
- / {
- 	model = "Qualcomm Technologies, Inc. QCS8300 Ride";
+ 		sram: sram@146d8000 {
 
 -- 
 2.34.1
