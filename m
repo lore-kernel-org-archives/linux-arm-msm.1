@@ -1,45 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416851;
-	b=SXf1iwUl/+adXc9gJRLPUsHctlC7UdH73z9uYDLvBRzOdz4Nbyzn/QRh438gzd8xuX91
-	 TE6/45ejF8USJxQQzgOLvRvz9ryCZLWpuaN2WWBLQYPHAGObV43qH+s12juO9izHDoSF2
-	 8Xeyr2rOfReh9tODVwfSof9qvHv/n4GvoOkYG5x9KIh2nuSRG9Iyiztxk+fkJT8Pgnox6
-	 UZbDHrGPd7woN7g3FLm51o/RBa4s3FXbh2yxIu8u90ceYi+9wsZeJB40VTtTOjZtPCRQO
-	 msjl75EgBySc0ItRz4jUdhJix4I7h86vf1s2t4Zl2A/FEws8m/q9wigfPVuXAHbGNgg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416851;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=ZGPVsf7JmdLLLfxFHNABt3QZtzfFQP45foY9nv2FjY4=;
-	b=fSa8SnS8dcHRoejKA66f35Wa51zHltXmLOiyagaos7ghWDMNSJp8mb0cKFaaDxo+brQr
-	 Otouo1CG1zEyTO0J76smtPBKzB+8Lv6SBvLq8OnovgG1tJtbOK6xdgO7jAzQ4aA5Wa3SV
-	 umbFJ0RmjVuKwnt8naPdGXe8TZFRZ7PQBfu1j5TXT6aAA66GDdcOATIBDliHNM+D7oKGO
-	 lNdHYoIENBaBcel/bgr/8Qw33YZ1mtzEGoap1r0y/WmLkxWuO0C2Md8JwOcPUaoYxhGLh
-	 2gYNTM+rw1dOKEtgC9mhSRUfawPSLuds831RgVyIa+TQeX5W9gXz0XVKyQEBy1hkDLQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DD7WW1ko;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797416849;
+	b=G0bgx2uyUjUoXuPwIN/W9tfGrhmRWGvBHPHZ/JfiTpSMUYoSciTOwk+ZJhd1G0hJ8igV
+	 9kKiTjpdLztgK3Ani047usXvA/q60fV0Hdvtc1W1Qv5sqeAJhav3gpbX2Tz+HkbCDa5Qe
+	 VK8X/IzECdQR4SroDstgGHhZAlAeUPb6j1VPKqCVWtiYzUqqWQxKih4+IF3aMS3xovzp7
+	 CLLLfnwnUbOnEM0Zqzm5yuE9i2PsqctYtXlwbUTq6JG9T6tMuU8Fd2igb5b502cai+x35
+	 VqyBd4a6P8cZpRhTWM8Mx8vLZbVaHIH4gtoEB4DsHv2Ty1zC5PVrwnAde+RwUNghuXQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416849;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=+DoylWoD5JX+PzRkT/bLXciUtJD97GzwmsoklYimcI0=;
+	b=UEjLh3X+7/GfddvLMFVUNChi1CAhOGlWdc7UTXps9o0ekRw0vk/qkNrEw4JfXF5gU0n7
+	 Z9px26iaXcVSlVneUSOxnklR2UmrAlpog0qSdAxzwTvTp/r0/ojY5NVVMpSVy0ivE7GIH
+	 0fLc4TU25QQui/zEb8MlNshWypToBeOx8JjGGGa1/cB0c67Gv5Oif/xlbbxrDe2NlDuEx
+	 E5fSUMjjS0/e6MSahjTonoPueDRo/gzzC42sN6RaXMA/OorgqC46Y9DFlkhXC77PSItkm
+	 mWLU7D9h97EzqaO+hJZNyuHYqqkMbQ9Txfv0ulcVWtD7tB0RH+vuB6EvorHrDZh5xzQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAzw5l4m;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1348606A6AA;
-	Wed, 16 Dec 2026 10:27:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24079606A33A;
+	Wed, 16 Dec 2026 10:27:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DD7WW1ko
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8E611F0156B;
-	Wed, 16 Dec 2026 10:27:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAzw5l4m
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797416848;
+	b=ZGnkhca0DHntIZF0zCfD+McVyBGK9Je9n9WQhoxx5+ziFWJEZs9K32inlB6ZNS25wDTj
+	 YYtFxqqTruzc1Bn5TF081tkw/MfTsmAp8aaGWVSsuch7gp2LYJFVa06kjyTQ/e8VOkLI+
+	 Uu+ZyVCGNmRd9zbEFyzlW2Nf8GYsMSwoyL48ug0rg2QGHHj0GfXnp+2+oNM+y6zBB3yqN
+	 ePTIIoFEpDJzwbGM5r9fxYAmGcJsWi9m5yOydmxMUVXuBQLH1z5aaZCo+4ML2AG720hsW
+	 pbG5jY7YQicYHFLuhbVErPvCyq30xo8WjYFBgJ4jTwBsUFbInZ82+L+ij+uDhuZGneQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797416848;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=+DoylWoD5JX+PzRkT/bLXciUtJD97GzwmsoklYimcI0=;
+	b=cE8d3ll335d9OdEFiqui2UYOpxAGs66+HuyBi0PQQVXCB5uBaiRAm8r7GDPhMrCv79w/
+	 XARwGwja2O+0EtB/0Uxm7v71uLQ5eSUVKtbKvnVM16KcXHGo+6oWsRy+5DpG0r8Up/djG
+	 W0PTAG9PRlNKx8xR3VgI0b4saiil0iCmUnUlQWOgOjOLxtyOcq2BnYMj4TRTu7p6B9jcD
+	 RVZr2QJ2Bi2kUV2q3VOA7EaDGD9Q7Wkcv0EpeM8yHze5vwn2Z/Yi1oFIEFQQIX/IVvHMC
+	 KFTeyP4WP28Bstqui91L05/w6igcxQ4Z4oeQXSa2zC7kXfGtOF492zY43AQ9R7QrLjQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3171E1F01562;
+	Wed, 16 Dec 2026 10:27:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797416851;
-	bh=ZGPVsf7JmdLLLfxFHNABt3QZtzfFQP45foY9nv2FjY4=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=DD7WW1koA6BzzOo9tLeQD6UdH/ia6wulvZd5JcF5AaRD9VFXIcu8qam7wdDuLqNCL
-	 9fuRTRbeLvzecUe7FCm1nQ/OJd/IAwcnHWHfwqlFIxFi+kW/PdEQOQnrOBHqHbGuFj
-	 +f7K/MrtbVqsfxcVMTyt7hjm7VFWpur+15+iyD2iHdv2rqH9/RK2eLiEYLt/DVpast
-	 EyQ1JZDun2OPv2V/LJUJ3o0MFWD3JtE1l/0DV/C9QZu1HYqU03w4p7juJfXyLclaC6
-	 1dDg9/KXSnrvkuXDRWeFwTboDJYsTmXzpNw8d+nNTiYdvxYFL2fPMLgLNtpxMD2Zwj
-	 DcTXy8Y/jHpHA==
+	s=k20260515; t=1797416848;
+	bh=+DoylWoD5JX+PzRkT/bLXciUtJD97GzwmsoklYimcI0=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=dAzw5l4ml5Afy2UdzAB75B3GVgoq5zIMSWP5Q2JdiFDbdO87wFcVL6q0N6wmITgUt
+	 1Rl3asLWi8/poGNOhr1lRpmZdAOKnuz5V8VTNxDnp76LnDy+Kmek1iNbtGm6y/GV9H
+	 eBAfOEuXaskCbE1vYEdBGtgoY7fHcqJvVZa9b9t/dIt8hJJVHT6MRI4GKOd3MzEvt6
+	 i+uqMzhwIoD9UcUmLwG3s0jsojb+v0XN1x9Yso/8XMcqgol+KZ84QuVKjyTE6F30iT
+	 +6kQaiDea92W8T/GsxnFPdvB1sE3qvtYJDwpbLf6aH0uM+V51F5TzaX0vJhSt+Igw4
+	 11K9BXHCK66HQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B77D454608;
+	Wed, 16 Dec 2026 10:27:27 +0000 (UTC)
+From: Maksym Holovach via B4 Relay <devnull+nergzd.nergzd723.xyz@kernel.org>
+Subject: [PATCH 0/6] arm64: dts: qcom: Add OnePlus Pad 4
+Date: Wed, 16 Dec 2026 12:27:02 +0200
+Message-Id: <20261216-iceland-upstream-v1-0-2476ee171ea2@nergzd723.xyz>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -51,47 +85,89 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 1/2] scsi: ufs: qcom,sc7180-ufshc: dt-bindings:
- Document the Camano UFS Controller
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Aditya Choudhury <mail@inferno0230.in>
-Cc: Manivannan Sadhasivam <mani@kernel.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, 
- Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBBG4auUWRtIRhqoVxEXafLXjmgsmbYUS
+ u9u1OW3eG8nRREoXZqdClZReecKd2oojiHfYSRVE1v2jh0biXiGnMwy6VwQXiZwh9Z7m2w8U82
+ mgkG23/J6+1uX/oE4fz90HB/2pt2XdAAAAA==
+X-Change-ID: 20261212-iceland-upstream-a29e5660d0c3
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- "Martin K. Petersen" <mkp@kernel.org>, linux-arm-msm@vger.kernel.org, 
- linux-scsi@vger.kernel.org, devicetree@vger.kernel.org, 
- Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261214-camano-ufs-v1-1-aed11c84f7ec@inferno0230.in>
-References: <20261214-camano-ufs-v1-0-aed11c84f7ec@inferno0230.in>
- <20261214-camano-ufs-v1-1-aed11c84f7ec@inferno0230.in>
-Date: Wed, 16 Dec 2026 11:27:28 +0100
-Message-Id: <179741684821.18224.15505421742857235212.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+ Conor Dooley <conor+dt@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Pengyu Luo <mitltlatltl@gmail.com>
+Cc: Markuss Broks <markuss.broks@gmail.com>, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Maksym Holovach <nergzd@nergzd723.xyz>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797416846; l=2600;
+ i=nergzd@nergzd723.xyz; s=20261216; h=from:subject:message-id;
+ bh=2lDAGBB2kARO+QAxRkqOFtkyKeAp9IyEqHeNyITTu5A=;
+ b=frgIznTQKNFE0UJiQU1PhMLIw2SQv6WE4bY8d59jZ3e2evi6a6it5oiEorQvBVMeXgizgR/fO
+ hOiv/Iv/bhyBiIxmPIvngziv1VuI89Y0dpkABS/Ip1mCpfpDeY5ae4E
+X-Developer-Key: i=nergzd@nergzd723.xyz; a=ed25519;
+ pk=l4Kv6d/WWY9ktcvzgtfrNUijHOXbS+pA96S64LWOISc=
+X-Endpoint-Received: by B4 Relay for nergzd@nergzd723.xyz/20261216 with
+ auth_id=1896
+X-Original-From: Maksym Holovach <nergzd@nergzd723.xyz>
+Reply-To: nergzd@nergzd723.xyz
 
-On 2026-12-14 07:38 +0000, Aditya Choudhury wrote:
-> Document the UFS Controller on the Camano SoC.
-> 
-> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
-> ---
->  Documentation/devicetree/bindings/ufs/qcom,sc7180-ufshc.yaml | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/ufs/qcom,sc7180-ufshc.yaml b/Documentation/devicetree/bindings/ufs/qcom,sc7180-ufshc.yaml
-> index fed3e3c1a064..5a69729534af 100644
-> --- a/Documentation/devicetree/bindings/ufs/qcom,sc7180-ufshc.yaml
-> +++ b/Documentation/devicetree/bindings/ufs/qcom,sc7180-ufshc.yaml
-> @@ -15,6 +15,7 @@ select:
->      compatible:
->        contains:
->          enum:
+This series adds initial support for the OnePlus Pad 4 (iceland), a
+tablet based on Kaanapali platform (SM8850), with initial support of drivers
+that are already upstream: UFS, USB-C in host and device mode with
+orientation through pmic_glink and the WCD9395 SBU switch, the 3392x2400
+dual-link DSI panel, the GPU, the ADSP and CDSP, the volume keys and the
+hall sensor of a cover as lid switch.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Patch 1 documents the board. Patches 2 to 4 add the panel, a CSOT XN251
+on a Novatek NT36536, to the existing NT36536 driver; its init sequence
+has to send the DSC PPS before sleep out, which patch 3 allows. Patch 5
+adds the second DSI controller and PHY of Kaanapali and patch 6 the
+board.
+
+Devices which have no drivers are described in the bus nodes: the two
+KTZ8869 backlight drivers, which also supply the panel's 5.5 V bias,
+Wi-Fi and Bluetooth (WCN7860), audio, the touchscreen and pen, and the
+cameras.
+
+Tested on a OnePlus Pad 4 with next-20261211. It boots from UFS to the
+login screen, the panel works, including blanking and unblanking,
+USB-C works in device mode in both cable orientations with the WCD9395
+switch, the ADSP and CDSP start, the GPU firmware loads, the volume keys
+work, and suspend and resume work.
+
+This work is inspired by map220v's sm8850-mainline tree [1], which first
+brought up mainline Linux on this tablet (and its Chinese variants, the
+OnePlus Pad 3 Pro and OPPO Pad 5 Pro), including its device tree, the
+panel and the second DSI controller. Thanks to map220v for that work.
+
+[1] https://github.com/map220v/sm8850-mainline
+
+---
+Maksym Holovach (6):
+      dt-bindings: arm: qcom: Add OnePlus Pad 4
+      dt-bindings: display: panel: novatek,nt36536: Add CSOT XN251
+      drm/panel: novatek-nt36536: Send the PPS from the init sequence
+      drm/panel: novatek-nt36536: Add CSOT XN251
+      arm64: dts: qcom: kaanapali: Add the second DSI controller and PHY
+      arm64: dts: qcom: Add OnePlus Pad 4
+
+ Documentation/devicetree/bindings/arm/qcom.yaml    |    1 +
+ .../bindings/display/panel/novatek,nt36536.yaml    |    3 +-
+ arch/arm64/boot/dts/qcom/Makefile                  |    1 +
+ .../boot/dts/qcom/kaanapali-oneplus-iceland.dts    | 1054 ++++++++++++++++++++
+ arch/arm64/boot/dts/qcom/kaanapali.dtsi            |   90 +-
+ drivers/gpu/drm/panel/panel-novatek-nt36536.c      |  262 ++++-
+ 6 files changed, 1402 insertions(+), 9 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261212-iceland-upstream-a29e5660d0c3
 
 Best regards,
-Krzysztof
+--  
+Maksym Holovach <nergzd@nergzd723.xyz>
 
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
+
