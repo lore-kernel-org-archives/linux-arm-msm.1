@@ -1,123 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797426966;
-	b=Gp9ddt0EKCGA243jfI6NqJ3AYeVOnsGD8BXgYP+by/TG39rqrAzasGngwBNLoArhldJs
-	 oByQyByizLNEAJn+DM/MEtf8/20kV5xpGb6ZW2cs75Hb2LnWMmbBGG1HpIuK9CE12fj5G
-	 +Sue3Sq8hVKsGzCPECx5GDuwxURj485enNAXQOnJFQjXZY6UnvGkQ9rEbns+BuusPZOq8
-	 PhFMF2x9HGU9B0HNXR3v5723chEwkov5id5f1Wk8ppbJTmlwpsHIevHtRFjx9n/ZYOTCV
-	 we6toHflccq5+/EkHqSMiVr7h48BMzzoCAjMbAefb+Mt2TMM1D044u0Sz8Ugkm1NZQQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426966;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797426997;
+	b=RsoJ42eYIHDszmlMExv3vvE6e5elk8fiJxNbmfFb+DfJkSS+on27mswoXhcueNLeE2Eq
+	 JRrpPXjOIDhJM8rEnWcTvRIaDDi/d0UjePnLJZNsd2gguIcET50d2MRPsUoDwL3zma+yw
+	 Eu1D7rDFcOKCdI4Xrp8gT7j9R+pftjlKPDFZZiVPGufyvUNnC5azH0mtjPQ4qxPXzCS5N
+	 Ub2cwr30+lUls6FLaL9p6Vs/s5GTzCSpYw9ph18MGuQTHtpohSHEKAMesFWm3dvbb3gGT
+	 xR3NVubBLQfTfTovy39iXf3uEZH5UaiFW43LLt0BWbOSikCWXryuaszn7dmh3heEgtA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426997;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=EYiByd4UYR7dQAZN1uKLkcyzXSWpuNCfB1Tvfvj/DVg=;
-	b=kDkoQmf2iq0ODvWzb2E59j/48Xvm7HFtxxjW15ZAXw2vo3Tr30AmpSb7whxxtQpZZ+3i
-	 vJ9Q9tBu5j+4AhfXegW5ZOrKh+jlCV11h2qwEQ9XyXS1vDSMuaeaTtbbrCreN3pqqzo+4
-	 wkReCEzhMIKxJhfC/uJfrNqyVyYiagbOOBJ2FVZEGNotCEOUrlqpbz7lWORBnd1YK1mUx
-	 UunAypq+GnpReP67RbQ6noyDtcRDers7koRFi33Zn/RFL1LaAZcyT7SKK/YtdW6PpktWf
-	 +cFFYHpOFiAptuBtfYSDMCIXpo2CGOd0kS2kPKfoJDJY/FeRrhN/iTOS/33/pURvYUQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=drgNlUtmhzNzjR9dgbLbwJP6/m3oRnhRt4vuJ3yyEiI=;
+	b=YVvd/sEPWfjdrnOCbof/SKBGFD63eBM/tbPkNemGiLhr0bqR1swO9hLYOL+O9vCyGEZ3
+	 M2N0M0KHLAzzYlqC7Rwh48FntT2yZvTT3TGk77APQ85Uo2LKzQqAFCeyhrn4Yue+RsBv6
+	 0dzg0NE1FZ853YYMGddCFbFh9cKi0X9HVQjiiY7tysXJLOtFTy9jCf2mkAMHUmGxDbzVJ
+	 j3Pwhr+rYFyh3diB8/fZjfi2ve3U1jX5NFZlknXFEw5SRYgW4TpQ2F+JnScxIatIi8TLq
+	 5LnL6sj2/Y+ERbjLl9y3qiNnrVqQL22N34V0fWYRRibY53Be9gbHbhZCAoyNL6ln/rA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="HImLwR7/";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VfwZ3QZZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WfrXU8gh;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SARM0xHt;
+	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6137B606A32E
-	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 13:16:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6137B606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBD53606A320
+	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 13:16:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBD53606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HImLwR7/;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VfwZ3QZZ
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBawYx102089
-	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 13:16:04 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WfrXU8gh;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SARM0xHt
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBbMEX2030865
+	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 13:16:36 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	EYiByd4UYR7dQAZN1uKLkcyzXSWpuNCfB1Tvfvj/DVg=; b=HImLwR7/uFBOX+2Z
-	DWMBxWfl1TKsF4RiCw54IseYLx81EC5LGFZBmQTkwq15dQk+AXbReiWK9CrNcyQU
-	5WACROJF90ezDnfZPQGeQTY2xRMQ3LYORBM4li9yV6KMXrNxZMQRVid8hr4aPUiO
-	wgcjsgmwj4/t4FX57Up0Le8NuQ3w/cPCyMldxVlKa/K9L8rSJLCgOUuzOM9dXiFW
-	eCvTGOWopbbc/bXLLWTKiUZbFYzTJGsQR3CIvZ+YerVemQzUlEwUWmpr+N+JgP1n
-	+FViOUigEHQKH6hRSLJju1vdLRSTF1AR6Ty2Wkkgk+A82DIBAZ02zELymhzvzjJO
-	o6LKEw==
-Received: from mail-yw1-f197.google.com (mail-yw1-f197.google.com [209.85.128.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkscsrh1j-1
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=drgNlUtmhzNzjR9dgbLbwJP6/m3oRnhRt4v
+	uJ3yyEiI=; b=WfrXU8ghBRtui5AITvP9taGMROLg5NEbL5KnlYtJtfHuivEjbWY
+	N0MM8XNAodbXrk8lD4O7xRaM9lGcM1ma/Pfr6nE/LwE+kyWpnqGzv8OpyXjtID5g
+	sKxkMtmLachCJ9gzlGkv95scmpsJxt1wWJ8+dBi8AUo1F1WMVurmBXW/FkMDQngQ
+	94rKUqoDoWP0m495X6Q4yOyP3FAyON8hsyjd1PYLcy0q1aR61Y3ICR3w74+BJOeU
+	+/5Yc2SK6s/Z0GQEVb5XZaK0pXujiKqvn+Sl7cfA/tnplFYVtsyD3fcqKKKkNOGG
+	hOlvTmCwRfaqlUIpVCNuyj8aGMd8CzxR+Mw==
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkhhjjma5-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 13:16:04 +0000 (GMT)
-Received: by mail-yw1-f197.google.com with SMTP id 00721157ae682-8b7c87b7ebbso3756127b3.0
-        for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 05:16:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797426963; cv=none;
-        d=google.com; s=arc-20260327;
-        b=qYHO4l699zhjg66u9G6Xa0GAJZ1cf/MPOLPWOo9L5f8zXFuOsIOLJdM0WWwjx/YxkA
-         BVnAbUOmFsqvejE+2UzY0mKOiECIYIj3DDMEF2FB4pjmQMZzryhZS3BRrPwPojGaWmmq
-         7O0kOIK2kqpVlhtvh3gbrMe3PjDQkz6nYLl0dDKRjEdOuKHYs8zLr/4mfWig1HRR3VBg
-         7FhsXEIF+JiUeSln9lYNmcoFI/xm5unIpcnIwtPtaVsfeleOMu41lBOXpjIhqxpItzgS
-         gtlKySrFRAeseq5zT6suRKkXTUDy0JtyWSgjuuVq/HHX8euTAYQDqOILVnAenCsmbAym
-         E3iQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=EYiByd4UYR7dQAZN1uKLkcyzXSWpuNCfB1Tvfvj/DVg=;
-        fh=CDDLTEVfmMau4yTleyVmEHpjQVE7WMHnGwynv1ed0mg=;
-        b=Yq1/H8Cz8gSN0dhlwxi6yPE7ehtIbrUbAzQM3JirgPLC6592Kd4rcDTUOHgSDNSSul
-         nUZiYRhnvUin1UYI0oJGLnBEyJzr7sE7i7R65DatzJmJP8a3HdCyfZIZJlOU/G9JJpip
-         Uabwd90+aV36W7y6MQMbedErOS5GF/YG5fnDjsN4eE3x4u7X1GeRP73OlVHE/oLO7Sf5
-         b4Sqj2e/D4zA4bt4TkcojIIdfYhzIr9G/MkmK9bPgILqI8X1mPu4NPs1MO0NszKNnd6G
-         WZh+pkzLoTWY7Z1ajVZ0kCuDj8ReXtJdn8AaaSAZWO9IyOP/eL4xTp0qpAkyweeFRDZB
-         glIA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 13:16:35 +0000 (GMT)
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b6202bd000so3601517c88.0
+        for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 05:16:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797426963; x=1798031763; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=EYiByd4UYR7dQAZN1uKLkcyzXSWpuNCfB1Tvfvj/DVg=;
-        b=VfwZ3QZZZlLMTroVZq1sSEnFYogIdh0akdwXGSfC21AQwt8RTejGBrOqqOwZFawZMI
-         ai3r0OM+igrdc8DfVD9N9LDdEhyZenauEDbKe7c5CCtSBfcAKHOi5p+fOOaTPGoOVBCl
-         se5pUVQYfRmJsUPc1kWgTf7jznDySIe3GZ0LpC0ABZNARAclZgbQcQFj2xZSdfIx3poi
-         7JsoULjvxRNlR2GQXFoAubFULeM0huIrOXuYYQ8NliUwZ2ZPYhJ2CPCcQfvjdkgQ0uOP
-         GiXRoeyIFmC3X03TzI12QGH+BDuCYumXm4scQTrphksUMYpc9L3Khja4BLRxqzgXgbGk
-         qfJA==
+        d=oss.qualcomm.com; s=google; t=1797426995; x=1798031795; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=drgNlUtmhzNzjR9dgbLbwJP6/m3oRnhRt4vuJ3yyEiI=;
+        b=SARM0xHt1elY82DY12je53y3QNugGx4btmVW5+hV4AH89RcCTKgwixKjIrCEEZeo5K
+         GvisMyhn+77qqiCDBqi3Xxywb1pfpiHTiBbsS238JIhTzdRLjglgp8JTy9nzLEI8VtWW
+         zcl8ddycUYx1RCM+944asNq7B9BRRDix4O16Cq6EZ7pffgtAsGbK4IGQKnK62SRp07J5
+         zdp+wz2Y92dmALcrrn7HpyU+tOhZr6PlBcJP26DMdanxi/KbGbRVGeIoueDOr5Ez8vij
+         NPwJo5C2MvIygY6u6jcGpzQyJ/Vcwmzk6E3gbpwa3xnD8WdZYk0A400E3YfOQqss6uLc
+         FNuA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797426963; x=1798031763;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EYiByd4UYR7dQAZN1uKLkcyzXSWpuNCfB1Tvfvj/DVg=;
-        b=NFJ3z+BK0wn+Z1aV6m3HWJVuzSvP/5rzNmxk+u3a+dz9FtHTXjsg7bUmeuYJAOrj+w
-         Uslf9Tj1accse6XyztU1kCOpYmKJHrzGQO6WO8hImWsGwt4ZR0P73JXBw139gaoxroz9
-         iIFVTa4V3tIZlT0RzFTIPudFrUiZa/A6ZOMSU5ayJfWarFJ44i0kxkpyx912F994v0Pt
-         VBm06jh/5JUKyg4JPrlBRJVaEp454LclqfuaJRIKBgPrpnLLTys1vxIDhgN4Zi9gy5C3
-         I4cnXP77ZFiUA7Fzuc6YRDeHeWmqw3yrgKwnyQ0GglhElUUNwVD1xyUdP5gSd6Y0xli+
-         Zd9A==
-X-Forwarded-Encrypted: i=1; AL+hErHzexyrFXZtoLm4jnj+bXVCI5iMsTZD9TvolEGgKo3N7d3JXj2F055B1t5hLglgA4vwPpWRJL+hvXWWBsa+@vger.kernel.org
-X-Gm-Message-State: AB4q+uH0QL5PJS4St5i2QGBaQwM6H8KcQlG0gdJsBgMtIfuUVTtCovKO
-	LgM10qNPjRuyERfC6pxODce9TCzYwelYkpCq2meeCVU5RfUk1n9M3cta6oh4ApxzDwhXgdxWJEa
-	1bXnNgwTK+nKgqWlisKvazNuNAbjAhYkb+MOYC4E6WMguRXYb5eQntjEn/3A1yEX9Za+S1jB5+4
-	/59D1f6edWDI8Dcnae+/tAWMctLcAfQECdJW2sZf5zANs=
-X-Gm-Gg: AZFdTZdfLuUR9B4P6BN3PLtK+W1/AAcXvDt70HySZ973+rpT7ck9gJ0U3p3BkX0SKTA
-	Q3pDJjt9aJ6eY0or/y6cVL7HAOPUW0a87c66eDk8N7LauWudWUqGAxmTxMvyb4DzWXs7fIhLZDh
-	1thw2tau5zfFC64ICH9utdmISxnsxZINgTIjfn5147GtIGtP/lmtknyk2O+vT2e6hEHQI4RQ==
-X-Received: by 2002:a05:690c:c390:b0:8b5:658b:3b4b with SMTP id 00721157ae682-8b7bf277b16mr6972237b3.43.1797426963302;
-        Wed, 16 Dec 2026 05:16:03 -0800 (PST)
-X-Received: by 2002:a05:690c:c390:b0:8b5:658b:3b4b with SMTP id
- 00721157ae682-8b7bf277b16mr6971877b3.43.1797426962659; Wed, 16 Dec 2026
- 05:16:02 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797426995; x=1798031795;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=drgNlUtmhzNzjR9dgbLbwJP6/m3oRnhRt4vuJ3yyEiI=;
+        b=efrSV2Nvky53OsyEQwEP7eUIljuqOK9wT5c//0e4rO7MYbDRdU9AmlM5wRmxAiuY54
+         iyfS9p8Ol1MRw4TXi+kGc5RSa/u4DSBsYsbjtWqw0b9vPhyMTw/9+qMbfjyr8ycY9evX
+         VmmTiDrI6sOBQ72Fr0ICzMxsnegtNmhw508WE0Sytt/nzuQ77r8k8f9eLKEVIqio654g
+         sDZzsvkEa8Bwz/PEcWV4k+PTU3visLfTYD6mlg0dJ9WkeIlwp50zAY/oD8CFmqJOdFAP
+         wbq8aHBixggCRuP+KEgZq0UgsVYmWc2SNwPLAiSX4dLZu2yJ2e1/Aa9bLYJywbyNSQJ2
+         BEPQ==
+X-Forwarded-Encrypted: i=1; AL+hErHpGAUVPhbsz497qCr+qMA0vL8Y10AYS1n4UXQTYqhWnzOjazca/ORdM5M7Ew0bHMoT3sCCKHkPpOWrtlUP@vger.kernel.org
+X-Gm-Message-State: AB4q+uGjyPtnTm/lLOIyY5YyCStzLmk/3M2JEdOsLB8YYukSLwL+skCc
+	E74J8/jNOAYad7ACNKpZ0pCb3I19GOqVr9aONfrj9jrLBd+e9jSs3HNlCmMPng/3sjq1HsyYkrC
+	D3uF3Qjqkpo5kzPLkEUS0eLd9LANdAqUQf9Ugu8QsrXt+oqi2JbtIbr8Gom+HbzhmMINR
+X-Gm-Gg: AZFdTZcL39CSy9uxxQtweb+Tlu7cVk/LG8xY4ec4159ur6nCpFUwGMxb4kvxsZOc57I
+	jP5uvqjxvaYGpdU8UhkA8/DnIDuZEWfvP/UPf/gnv75NXYKnqtZ3r3LESc0DjbE47Nawq9XC8M8
+	TRPDgc6/Bbu1lPLuH9y/bHD/UIfegCJIPtBG3UG8z1IChXSUkHCrk3k6WO0zY2jqFSmEuuLngC1
+	lrpmzChkTQx+0mhsZdFPw3l3gz6R/L2963PKKK/dJ1RvpOhRCiMNJvP8Vwnvwi/X8kpnDuBJEjs
+	2+IRsXIH1w0nucgpgdwuExYZ85QuLEqlxZQmhAWwoxITd7D62WisJFj1bZlCzs7D92Scn54YOcJ
+	/zkOjkShT6kWoFIlEFbPlKgrv9pbEdmXfayWsM4JYgUGWO7DcNKEzzQBwuBXR2/RObdRwfg8pUM
+	7m018ry4RL9eZKB43VwjCN1OxeRhBtMqvbFuG5xQ3ZLfg=
+X-Received: by 2002:a05:701b:21d3:20b0:1b7:8424:f657 with SMTP id a92af1059eb24-1b8ee2d2b57mr1996904c88.32.1797426994935;
+        Wed, 16 Dec 2026 05:16:34 -0800 (PST)
+X-Received: by 2002:a05:701b:21d3:20b0:1b7:8424:f657 with SMTP id a92af1059eb24-1b8ee2d2b57mr1996863c88.32.1797426994162;
+        Wed, 16 Dec 2026 05:16:34 -0800 (PST)
+Received: from QCOM-aGQu4IUr3Y.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841d92absm10829661c88.13.2026.12.16.05.16.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 05:16:33 -0800 (PST)
+From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: Bartosz Golaszewski <brgl@kernel.org>
+Cc: Srinivas Kandagatla <srini@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Linus Walleij <linusw@kernel.org>, linux-arm-msm@vger.kernel.org,
+        linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Subject: [PATCH v2] pinctrl: qcom: lpass-lpi: Restore pin configuration after LPASS power collapse
+Date: Wed, 16 Dec 2026 21:16:07 +0800
+Message-ID: <20261216131607.242430-1-shengchao.guo@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -127,291 +121,425 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261118-adreno-scm-fallback-v1-0-e99cdbf3121d@oss.qualcomm.com>
- <20261118-adreno-scm-fallback-v1-4-e99cdbf3121d@oss.qualcomm.com> <bbd36df7-ea7b-4c1d-a6bf-1c5ee2c5f205@oss.qualcomm.com>
-In-Reply-To: <bbd36df7-ea7b-4c1d-a6bf-1c5ee2c5f205@oss.qualcomm.com>
-From: Sumit Garg <sumit.garg@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 18:45:49 +0530
-X-Gm-Features: Aa3M54pOOvsI84PX4-L4olFExDySEiiMzbw_ZRJB_be5oJ09P_tBXOqwsw-P8hA
-Message-ID: <CAGptzHMSrh=wumzrxW+RszWw=6RPXPEd0BMfKSqrSBVrEP7tvg@mail.gmail.com>
-Subject: Re: [PATCH 4/6] drm/msm/adreno: Program the SMMU aperture when the
- secure world can't
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: Puranam V G Tejaswi <puranam.tejaswi@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>,
-        Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
-        Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
-        dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Authority-Analysis: v=2.4 cv=K4+3jCWI c=1 sm=1 tr=0 ts=6b228f14 cx=c_pps
- a=0mLRTIufkjop4KoA/9S1MA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=eoimf2acIAo5FJnRuUoq:22 a=EUspDBNiAAAA:8 a=nxMDrzxvL3XqwPi0o8cA:9
- a=QEXdDO2ut3YA:10 a=WgItmB6HBUc_1uVUp3mg:22
-X-Proofpoint-GUID: PMUE6lDawnvz65I9uI4FUwDOmC0sQA1m
-X-Proofpoint-ORIG-GUID: PMUE6lDawnvz65I9uI4FUwDOmC0sQA1m
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1MiBTYWx0ZWRfXxHtWTDkOPsyh
- gpocN2tuAzYARZ00MWcLQgQKfM6q25Ij9sd3/T3dzr8/tnbJJVTtNs8ResgQUU1VkpO6KPZqJle
- q9g/r4rDiY8SEiw+ftxS4NXcopfmLYpxxNX9spPAMGLy7kZass5TJDef2vk5K88MFI2qOCcX2CQ
- 5LQQU16P89ryG5s5fezv60rU+6fwubCK6e7ZoBsYUoe2eg51ljG1S9Mf3D30OckR2FJFHnQOYYN
- ITpMzMlG+XUi/fjpEcDhVN/EJGoycYZdDZWd4ML/7skZPLYolm+ZsPsQCOWw3B1SnOOHX4SbTg5
- JCi9msCqlTJQqxZ06WPS0S7d35aJlZUJWi7zaK49rUmXQbxfGw+dEmlk0kZvACnlj7NF+6nY/UA
- KcCthEYox6LZUrd01Wy274heY1o7msD6/yK0In5sIoaQajTGEyZFJAder30hhT6ty7EllwD0Kuw
- Tn/RrrUzRwiZK/Jl8mQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1MiBTYWx0ZWRfX+PJMVaqyo5tX
- AYak7Qn0/DnIwbBcBBF5NbYIIKyDkFy/HurNZO3zDHMozNp1TPrjt9agsAi3i7irR1/FaZE8796
- 2rFsyFAQbKNH/ysJaWOGNBGeKxG3ceY=
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: 4veqWXQlw7iAi-BfGEIABMYPDa9vfqMZ
+X-Proofpoint-ORIG-GUID: 4veqWXQlw7iAi-BfGEIABMYPDa9vfqMZ
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1MiBTYWx0ZWRfX+gwiMxcyoVet
+ M0hAtDhlzxHedbllmPjCuYCXrnnS2AOJ6I9hLlpH/i72z2cKO1Cl2PCg1MxPSuSByHlyGIqsBfl
+ DJ83OrNYDGuZN5lN9iKuD7Is2SD0JVY=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1MiBTYWx0ZWRfX5J5zVOTaEUHA
+ u5TsQ4tP7DWc6jsZfO1h0522/HZvmYP/+K9nzRnvYab8uX/3BpRhI1psPPR+YoZ7843+N7iv7FR
+ 91p4aHQDDvEA8SxEnb9WZlRunxbUSyf6FaJUCpvDSOTBTVA6QBlyA+90w9I3Fgpp2eevf7YniVc
+ CNAP5KEuiQWVckgEZSmA5jDLEit2SG5QtXqfc+VyGd/uxgSKlNyTHDrxVco/9sBv0KuZ5eOWW5V
+ w2QZKGgkVn6FvZ6LYyk7Tqs9M9ssGRkxy9Qc7tEvkxEDJbDym+46m+24OW5x4ouCo7oEDbAyiF1
+ ZHZgNZ6zQDU8Xb+LxOQ/DGdQ5jw1mkJefCzhHApqjEF97YohsbDY/z0BpgkHfVMe9xVhpdUAmyt
+ sMV63fSDqKw1BR2+Oplnb9LwBrRg3wXl1sUPJWRcDETNDf7K9DPJwapPEE75nn2DcAl4d/4hQ9a
+ ZTua5v0rieXpuy1jLiw==
+X-Authority-Analysis: v=2.4 cv=M/bYuCws c=1 sm=1 tr=0 ts=6b228f33 cx=c_pps
+ a=kVLUcbK0zfr7ocalXnG1qA==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=sEz2HVmmql3_qO-lHyoA:9 a=vr4QvYf-bLy2KjpDp97w:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 adultscore=0 suspectscore=0 phishscore=0 clxscore=1015
- bulkscore=0 malwarescore=0 lowpriorityscore=0 spamscore=0 priorityscore=1501
+ clxscore=1015 priorityscore=1501 adultscore=0 malwarescore=0 spamscore=0
+ suspectscore=0 impostorscore=0 bulkscore=0 phishscore=0 lowpriorityscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160052
 
-Hey Konrad,
+The LPASS LPI pin controller loses its register contents when the LPASS
+is power collapsed, which happens whenever the audio DSP is stopped or
+restarted, whether audio is playing or not. The driver never programs
+the pins again, so after an ADSP restart every pin is left in its reset
+state: an input with a pull down, muxed to function 0. On the Lenovo
+Yoga Slim 7x, this disconnects the clock and data pins of both speaker
+SoundWire buses and drives the SD_N lines of the four WSA884x amplifiers
+low. The amplifiers never attach again and playback stays silent.
 
-On Wed, Dec 16, 2026 at 6:34=E2=80=AFPM Konrad Dybcio
-<konrad.dybcio@oss.qualcomm.com> wrote:
->
-> On 11/18/26 2:08 PM, Puranam V G Tejaswi wrote:
-> > The CP switches pagetables by writing the GPU SMMU context bank
-> > registers itself. It reaches them through the CX SMMU aperture, a
-> > register block in the GPU, which has to point at context bank 0. The
-> > secure world normally owns this block and programs it when
-> > adreno_hw_init() calls qcom_scm_set_gpu_smmu_aperture().
-> >
-> > Some platforms have a secure world that does not implement this. Nothin=
-g
-> > programs the aperture on these platforms, so the CP cannot switch
-> > pagetables.
-> >
-> > If the SCM call is not supported, program the aperture from
-> > adreno_hw_init() instead. Point the GC aperture at context bank 0 and,
-> > on GPUs with LPAC, the LPAC aperture at context bank 1, the same way
-> > the secure world does. Disable the other apertures. The SCM call is
-> > still used whenever it is supported.
-> >
-> > The values depend on where context bank 0 sits in the GPU register
-> > space, which differs between GPUs, so they come from a register list in
-> > the GPU catalog. The aperture region comes from DT. If DT describes the
-> > region but it cannot be mapped, fail probe. Add the lists for A702,
-> > whose entry Shikra's GPU also uses, and for A753.
-> >
-> > Signed-off-by: Puranam V G Tejaswi <puranam.tejaswi@oss.qualcomm.com>
-> > ---
->
-> Rob, Sumit - how does this fit in with the secure mode work?
->
+Keep a copy of the values written to the pin configuration, pin value
+and slew rate registers, and write them back when the registers no
+longer match the copy. Write the value registers before the
+configuration registers, as lpi_config_set() does, so that outputs
+don't glitch. Also keep the value of a pin that lpi_gpio_set_mux()
+leaves driving as it was without writing it. The separate slew rate
+registers are shared between pins, so only compare and restore the
+fields set through this driver.
 
-I have already talked to the GPU team about this, with the open boot
-stack on Shikra it's rather the TF-A which should configure this
-special GPU aperture with appropriate xPU protections.
+Check this on runtime resume. The consumers of the pin controller resume
+it through their device links before they resume themselves, so the
+pins are restored before the SoundWire controllers restart their links.
+A pin controller that stays runtime active across an ADSP restart, as
+during playback, isn't resumed, so also register for the LPASS SSR
+notifications and check an active pin controller once the DSP is back.
+The pin registers stay accessible while the DSP is down, they only lose
+their contents.
 
-Doing it in kernel will rather not allow GPU to be involved in
-security use-cases, so let's not merge this stuff in kernel which will
-then become an ABI difficult to revert.
+Since the runtime resume callback now takes the lock, initialize it
+with devm_mutex_init() before enabling runtime PM, so that it stays
+valid until devres has disabled runtime PM.
 
--Sumit
+Tested on the Lenovo Yoga Slim 7x by stopping and starting the ADSP
+through the remoteproc sysfs interface during playback and while audio
+was idle.
 
->
-> >  drivers/gpu/drm/msm/adreno/a6xx_catalog.c |  9 ++++++++
-> >  drivers/gpu/drm/msm/adreno/a7xx_catalog.c | 10 +++++++++
-> >  drivers/gpu/drm/msm/adreno/adreno_gpu.c   | 37 +++++++++++++++++++++++=
-++++++++
-> >  drivers/gpu/drm/msm/adreno/adreno_gpu.h   | 21 ++++++++++++++++++
-> >  4 files changed, 77 insertions(+)
-> >
-> > diff --git a/drivers/gpu/drm/msm/adreno/a6xx_catalog.c b/drivers/gpu/dr=
-m/msm/adreno/a6xx_catalog.c
-> > index 4ef2bd6e7ad2..fe1902b8de16 100644
-> > --- a/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
-> > +++ b/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
-> > @@ -736,6 +736,14 @@ static const struct adreno_reglist a702_hwcg[] =3D=
+Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+---
+Changes in v2:
+- Also restore the pins of a pin controller that stays runtime active
+  across an ADSP restart, from the LPASS SSR notifications (Konrad)
+- Reword the commit message accordingly
+- Use devm_mutex_init(), so that the lock stays valid until runtime PM
+  is disabled (sashiko)
+- Keep the value of a pin that lpi_gpio_set_mux() leaves driving as it
+  was (sashiko)
+- Only compare and restore the slew rate fields set through this driver
+  (sashiko)
+- Drop "soundwire: qcom: Reinitialize the controller after it lost its
+  state" in favour of Ajay's series
+- Link to v1: https://lore.kernel.org/r/20261214131721.52837-1-shengchao.guo@oss.qualcomm.com
+
+ drivers/pinctrl/qcom/pinctrl-lpass-lpi.c | 240 ++++++++++++++++++++---
+ 1 file changed, 217 insertions(+), 23 deletions(-)
+
+diff --git a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
+index d855fa3bb3a6..4b220244a6ee 100644
+--- a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
++++ b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
+@@ -20,6 +20,8 @@
+ #include <linux/pm_clock.h>
+ #include <linux/pm_domain.h>
+ #include <linux/pm_runtime.h>
++#include <linux/remoteproc/qcom_rproc.h>
++#include <linux/workqueue.h>
+ 
+ #include "../pinctrl-utils.h"
+ 
+@@ -40,6 +42,24 @@ struct lpi_pinctrl {
+ 	DECLARE_BITMAP(ever_gpio, MAX_NR_GPIO);
+ 	/* Pins in gpio-reserved-ranges, possibly protected by the firmware */
+ 	DECLARE_BITMAP(reserved, MAX_NR_GPIO);
++	/*
++	 * Last values written to the pin and slew registers. The LPASS can be
++	 * power collapsed while the pin controller is runtime suspended, e.g.
++	 * across an ADSP restart, and its registers are then reset.
++	 */
++	u32 cfg_shadow[MAX_NR_GPIO];
++	u32 value_shadow[MAX_NR_GPIO];
++	DECLARE_BITMAP(cfg_valid, MAX_NR_GPIO);
++	DECLARE_BITMAP(value_valid, MAX_NR_GPIO);
++	/* The slew registers are shared, only restore the fields set here */
++	u32 slew_shadow;
++	u32 spare_1_shadow;
++	u32 slew_mask;
++	u32 spare_1_mask;
++	/* Restores the pins after an audio DSP restart, see lpi_pinctrl_ssr_work() */
++	struct notifier_block ssr_nb;
++	void *ssr_cookie;
++	struct work_struct ssr_work;
+ 	const struct lpi_pinctrl_variant_data *data;
+ };
+ 
+@@ -67,6 +87,14 @@ static void lpi_gpio_write_reg(struct lpi_pinctrl *state,
+ 			       unsigned int val)
  {
-> >       {}
-> >  };
-> >
-> > +/* GPU aperture: GC to CB0, other apertures disabled */
-> > +static const struct adreno_reglist a702_aperture_reglist_regs[] =3D {
-> > +     { 0x00, 0x000a8000 }, /* GC: CB0 */
-> > +     { 0x08, 0x00000000 }, /* CTRL: GC only */
-> > +};
-> > +
-> > +DECLARE_ADRENO_REGPAIR_LIST(a702_aperture_reglist);
-> > +
-> >  static const struct adreno_info a6xx_gpus[] =3D {
-> >       {
-> >               .chip_ids =3D ADRENO_CHIP_IDS(0x06010000),
-> > @@ -1198,6 +1206,7 @@ static const struct adreno_info a6xx_gpus[] =3D {
-> >               .quirks =3D ADRENO_QUIRK_HAS_HW_APRIV,
-> >               .funcs =3D &a6xx_gmuwrapper_funcs,
-> >               .zapfw =3D "a702_zap.mbn",
-> > +             .aperture_reglist =3D &a702_aperture_reglist,
-> >               .a6xx =3D &(const struct a6xx_info) {
-> >                       .hwcg =3D a702_hwcg,
-> >                       .protect =3D &a650_protect,
-> > diff --git a/drivers/gpu/drm/msm/adreno/a7xx_catalog.c b/drivers/gpu/dr=
-m/msm/adreno/a7xx_catalog.c
-> > index 9465ffa3dd12..43d681aa3c2e 100644
-> > --- a/drivers/gpu/drm/msm/adreno/a7xx_catalog.c
-> > +++ b/drivers/gpu/drm/msm/adreno/a7xx_catalog.c
-> > @@ -279,6 +279,15 @@ static const struct adreno_reglist_pipe a7xx_dyn_p=
-wrup_reglist_regs[] =3D {
-> >
-> >  DECLARE_ADRENO_REGLIST_PIPE_LIST(a7xx_dyn_pwrup_reglist);
-> >
-> > +/* GPU aperture: GC to CB0, LPAC to CB1, other apertures disabled */
-> > +static const struct adreno_reglist a753_aperture_reglist_regs[] =3D {
-> > +     { 0x00, 0x000c0000 }, /* GC: CB0 */
-> > +     { 0x04, 0x000c1000 }, /* LPAC: CB1 */
-> > +     { 0x08, 0x00000002 }, /* CTRL: GC and LPAC */
-> > +};
-> > +
-> > +DECLARE_ADRENO_REGPAIR_LIST(a753_aperture_reglist);
-> > +
-> >  static const struct adreno_info a7xx_gpus[] =3D {
-> >       {
-> >               .chip_ids =3D ADRENO_CHIP_IDS(0x07030001),
-> > @@ -465,6 +474,7 @@ static const struct adreno_info a7xx_gpus[] =3D {
-> >                         ADRENO_QUIRK_PREEMPTION |
-> >                         ADRENO_QUIRK_IFPC,
-> >               .funcs =3D &a7xx_gpu_funcs,
-> > +             .aperture_reglist =3D &a753_aperture_reglist,
-> >               .a6xx =3D &(const struct a6xx_info) {
-> >                       .protect =3D &a730_protect,
-> >                       .pwrup_reglist =3D &a7xx_pwrup_reglist,
-> > diff --git a/drivers/gpu/drm/msm/adreno/adreno_gpu.c b/drivers/gpu/drm/=
-msm/adreno/adreno_gpu.c
-> > index 54f337475231..c3c84629c5f4 100644
-> > --- a/drivers/gpu/drm/msm/adreno/adreno_gpu.c
-> > +++ b/drivers/gpu/drm/msm/adreno/adreno_gpu.c
-> > @@ -675,6 +675,13 @@ int adreno_hw_init(struct msm_gpu *gpu)
-> >               ret =3D qcom_scm_set_gpu_smmu_aperture(0);
-> >               if (ret)
-> >                       DRM_DEV_ERROR(gpu->dev->dev, "unable to set SMMU =
-aperture: %d\n", ret);
-> > +     } else if (adreno_gpu->aperture) {
-> > +             const struct adreno_regpair_list *list =3D
-> > +                     adreno_gpu->info->aperture_reglist;
-> > +
-> > +             for (int i =3D 0; i < list->count; i++)
-> > +                     writel(list->regs[i].value,
-> > +                            adreno_gpu->aperture + list->regs[i].offse=
-t);
-> >       }
-> >
-> >       for (int i =3D 0; i < gpu->nr_rings; i++) {
-> > @@ -1193,6 +1200,32 @@ int adreno_read_speedbin(struct device *dev, u32=
- *speedbin)
-> >       return nvmem_cell_read_variable_le_u32(dev, "speed_bin", speedbin=
-);
-> >  }
-> >
-> > +/*
-> > + * Map the GPU aperture, so that adreno_hw_init() can program it when
-> > + * the secure world does not.
-> > + */
-> > +static int adreno_gpu_aperture_init(struct platform_device *pdev,
-> > +                                 struct adreno_gpu *adreno_gpu)
-> > +{
-> > +     struct resource *res;
-> > +     void __iomem *base;
-> > +
-> > +     if (!adreno_gpu->info->aperture_reglist)
-> > +             return 0;
-> > +
-> > +     res =3D platform_get_resource_byname(pdev, IORESOURCE_MEM, "apert=
-ure");
-> > +     if (!res)
-> > +             return 0;
-> > +
-> > +     base =3D devm_ioremap_resource(&pdev->dev, res);
-> > +     if (IS_ERR(base))
-> > +             return PTR_ERR(base);
-> > +
-> > +     adreno_gpu->aperture =3D base;
-> > +
-> > +     return 0;
-> > +}
-> > +
-> >  int adreno_gpu_init(struct drm_device *drm, struct platform_device *pd=
-ev,
-> >               struct adreno_gpu *adreno_gpu,
-> >               const struct adreno_gpu_funcs *funcs, int nr_rings)
-> > @@ -1238,6 +1271,10 @@ int adreno_gpu_init(struct drm_device *drm, stru=
-ct platform_device *pdev,
-> >
-> >       adreno_gpu_config.ioname =3D "kgsl_3d0_reg_memory";
-> >
-> > +     ret =3D adreno_gpu_aperture_init(pdev, adreno_gpu);
-> > +     if (ret)
-> > +             return ret;
-> > +
-> >       adreno_gpu_config.nr_rings =3D nr_rings;
-> >
-> >       ret =3D adreno_get_pwrlevels(dev, gpu);
-> > diff --git a/drivers/gpu/drm/msm/adreno/adreno_gpu.h b/drivers/gpu/drm/=
-msm/adreno/adreno_gpu.h
-> > index 2911d440ab17..021802c6830c 100644
-> > --- a/drivers/gpu/drm/msm/adreno/adreno_gpu.h
-> > +++ b/drivers/gpu/drm/msm/adreno/adreno_gpu.h
-> > @@ -88,6 +88,19 @@ struct adreno_reglist {
-> >       u32 value;
-> >  };
-> >
-> > +struct adreno_regpair_list {
-> > +     /** @regs: List of register offset and value pairs **/
-> > +     const struct adreno_reglist *regs;
-> > +     /** @count: Number of registers in the list **/
-> > +     u32 count;
-> > +};
-> > +
-> > +#define DECLARE_ADRENO_REGPAIR_LIST(name)    \
-> > +static const struct adreno_regpair_list name =3D {             \
-> > +     .regs =3D name ## _regs,                          \
-> > +     .count =3D ARRAY_SIZE(name ## _regs),             \
-> > +}
-> > +
-> >  /* Reglist with pipe information */
-> >  struct adreno_reglist_pipe {
-> >       u32 offset;
-> > @@ -129,6 +142,11 @@ struct adreno_info {
-> >        */
-> >       struct adreno_speedbin *speedbins;
-> >       u64 preempt_record_size;
-> > +     /**
-> > +      * @aperture_reglist: Optional GPU aperture register values. Used=
- if
-> > +      * the secure world does not program the aperture.
-> > +      */
-> > +     const struct adreno_regpair_list *aperture_reglist;
-> >  };
-> >
-> >  #define ADRENO_CHIP_IDS(tbl...) (uint32_t[]) { tbl, 0 }
-> > @@ -250,6 +268,9 @@ struct adreno_gpu {
-> >
-> >       bool has_ray_tracing;
-> >
-> > +     /* GPU aperture, if the driver may need to program it */
-> > +     void __iomem *aperture;
-> > +
-> >       u64 uche_trap_base;
-> >  };
-> >  #define to_adreno_gpu(x) container_of(x, struct adreno_gpu, base)
-> >
+ 	iowrite32(val, lpi_gpio_reg(state, pin, addr));
++
++	if (addr == LPI_GPIO_CFG_REG) {
++		state->cfg_shadow[pin] = val;
++		__set_bit(pin, state->cfg_valid);
++	} else if (addr == LPI_GPIO_VALUE_REG) {
++		state->value_shadow[pin] = val;
++		__set_bit(pin, state->value_valid);
++	}
+ }
+ 
+ static int lpi_gpio_read(struct lpi_pinctrl *state, unsigned int pin,
+@@ -126,7 +154,7 @@ static int lpi_gpio_set_mux(struct pinctrl_dev *pctldev, unsigned int function,
+ {
+ 	struct lpi_pinctrl *pctrl = pinctrl_dev_get_drvdata(pctldev);
+ 	const struct lpi_pingroup *g = &pctrl->data->groups[group];
+-	u32 io_val, val;
++	u32 io_val, out_val, val;
+ 	int i, pin = g->pin, ret;
+ 
+ 	for (i = 0; i < g->nfuncs; i++) {
+@@ -154,16 +182,18 @@ static int lpi_gpio_set_mux(struct pinctrl_dev *pctldev, unsigned int function,
+ 	    !test_and_set_bit(group, pctrl->ever_gpio)) {
+ 		lpi_gpio_read_reg(pctrl, group, LPI_GPIO_VALUE_REG, &io_val);
+ 
+-		if (io_val & LPI_GPIO_VALUE_IN_MASK) {
+-			if (!(io_val & LPI_GPIO_VALUE_OUT_MASK))
+-				lpi_gpio_write_reg(pctrl, group,
+-						   LPI_GPIO_VALUE_REG,
+-						   io_val | LPI_GPIO_VALUE_OUT_MASK);
++		if (io_val & LPI_GPIO_VALUE_IN_MASK)
++			out_val = io_val | LPI_GPIO_VALUE_OUT_MASK;
++		else
++			out_val = io_val & ~LPI_GPIO_VALUE_OUT_MASK;
++
++		if (out_val != io_val) {
++			lpi_gpio_write_reg(pctrl, group, LPI_GPIO_VALUE_REG,
++					   out_val);
+ 		} else {
+-			if (io_val & LPI_GPIO_VALUE_OUT_MASK)
+-				lpi_gpio_write_reg(pctrl, group,
+-						   LPI_GPIO_VALUE_REG,
+-						   io_val & ~LPI_GPIO_VALUE_OUT_MASK);
++			/* Not written, but needed to restore the pin */
++			pctrl->value_shadow[group] = out_val;
++			__set_bit(group, pctrl->value_valid);
+ 		}
+ 	}
+ 
+@@ -279,6 +309,19 @@ static int lpi_config_set_slew_rate(struct lpi_pinctrl *pctrl,
+ 	sval |= slew << slew_offset;
+ 	iowrite32(sval, reg);
+ 
++	if (pctrl->data->flags & LPI_FLAG_SLEW_RATE_SAME_REG) {
++		if (reg == lpi_gpio_reg(pctrl, group, LPI_GPIO_CFG_REG)) {
++			pctrl->cfg_shadow[group] = sval;
++			__set_bit(group, pctrl->cfg_valid);
++		}
++	} else if (g->slew_base_spare_1) {
++		pctrl->spare_1_shadow = sval;
++		pctrl->spare_1_mask |= LPI_SLEW_RATE_MASK << slew_offset;
++	} else {
++		pctrl->slew_shadow = sval;
++		pctrl->slew_mask |= LPI_SLEW_RATE_MASK << slew_offset;
++	}
++
+ 	mutex_unlock(&pctrl->lock);
+ 
+ 	pm_runtime_put_autosuspend(pctrl->dev);
+@@ -563,6 +606,10 @@ static int lpi_build_pin_desc_groups(struct lpi_pinctrl *pctrl)
+ 	return ret;
+ }
+ 
++static void lpi_pinctrl_ssr_work(struct work_struct *work);
++static int lpi_pinctrl_ssr_notify(struct notifier_block *nb,
++				  unsigned long action, void *data);
++
+ int lpi_pinctrl_probe(struct platform_device *pdev)
+ {
+ 	const struct lpi_pinctrl_variant_data *data;
+@@ -619,6 +666,14 @@ int lpi_pinctrl_probe(struct platform_device *pdev)
+ 	if (ret < 0 && ret != -ENODEV)
+ 		return ret;
+ 
++	/*
++	 * Taken by the runtime resume callback, so it must stay valid until
++	 * devres has disabled runtime PM.
++	 */
++	ret = devm_mutex_init(dev, &pctrl->lock);
++	if (ret)
++		return ret;
++
+ 	pm_runtime_set_autosuspend_delay(dev, 100);
+ 	pm_runtime_use_autosuspend(dev);
+ 	ret = devm_pm_runtime_enable(dev);
+@@ -639,31 +694,32 @@ int lpi_pinctrl_probe(struct platform_device *pdev)
+ 	pctrl->chip.label = dev_name(dev);
+ 	pctrl->chip.can_sleep = true;
+ 
+-	mutex_init(&pctrl->lock);
+-
+ 	pctrl->ctrl = devm_pinctrl_register(dev, &pctrl->desc, pctrl);
+ 	if (IS_ERR(pctrl->ctrl)) {
+-		ret = PTR_ERR(pctrl->ctrl);
+ 		dev_err(dev, "failed to add pin controller\n");
+-		goto err_pinctrl;
++		return PTR_ERR(pctrl->ctrl);
+ 	}
+ 
+ 	ret = lpi_build_pin_desc_groups(pctrl);
+ 	if (ret)
+-		goto err_pinctrl;
++		return ret;
+ 
+ 	ret = devm_gpiochip_add_data(dev, &pctrl->chip, pctrl);
+ 	if (ret) {
+ 		dev_err(pctrl->dev, "can't add gpio chip\n");
+-		goto err_pinctrl;
++		return ret;
+ 	}
+ 
+-	return 0;
+-
+-err_pinctrl:
+-	mutex_destroy(&pctrl->lock);
++	INIT_WORK(&pctrl->ssr_work, lpi_pinctrl_ssr_work);
++	pctrl->ssr_nb.notifier_call = lpi_pinctrl_ssr_notify;
++	pctrl->ssr_cookie = qcom_register_ssr_notifier("lpass", &pctrl->ssr_nb);
++	if (IS_ERR(pctrl->ssr_cookie)) {
++		dev_warn(dev, "failed to register for audio DSP restarts: %ld\n",
++			 PTR_ERR(pctrl->ssr_cookie));
++		pctrl->ssr_cookie = NULL;
++	}
+ 
+-	return ret;
++	return 0;
+ }
+ EXPORT_SYMBOL_GPL(lpi_pinctrl_probe);
+ 
+@@ -672,16 +728,154 @@ void lpi_pinctrl_remove(struct platform_device *pdev)
+ 	struct lpi_pinctrl *pctrl = platform_get_drvdata(pdev);
+ 	int i;
+ 
+-	mutex_destroy(&pctrl->lock);
++	if (pctrl->ssr_cookie)
++		qcom_unregister_ssr_notifier(pctrl->ssr_cookie, &pctrl->ssr_nb);
++	cancel_work_sync(&pctrl->ssr_work);
+ 
+ 	for (i = 0; i < pctrl->data->npins; i++)
+ 		pinctrl_generic_remove_group(pctrl->ctrl, i);
+ }
+ EXPORT_SYMBOL_GPL(lpi_pinctrl_remove);
+ 
++/* The bits lpi_gpio_set_mux() and lpi_config_set() program */
++#define LPI_GPIO_CFG_MASK	(LPI_GPIO_PULL_MASK | LPI_GPIO_FUNCTION_MASK | \
++				 LPI_GPIO_OUT_STRENGTH_MASK | LPI_GPIO_OE_MASK)
++
++static u32 lpi_gpio_cfg_mask(struct lpi_pinctrl *pctrl, unsigned int pin)
++{
++	int slew_offset = pctrl->data->groups[pin].slew_offset;
++	u32 mask = LPI_GPIO_CFG_MASK;
++
++	/* Some variants keep the slew rate in the configuration register */
++	if ((pctrl->data->flags & LPI_FLAG_SLEW_RATE_SAME_REG) &&
++	    slew_offset != LPI_NO_SLEW)
++		mask |= LPI_SLEW_RATE_MASK << slew_offset;
++
++	return mask;
++}
++
++static bool lpi_slew_lost(struct lpi_pinctrl *pctrl, unsigned int reg,
++			  u32 shadow, u32 mask)
++{
++	return mask && ((ioread32(pctrl->slew_base + reg) ^ shadow) & mask);
++}
++
++static void lpi_slew_restore(struct lpi_pinctrl *pctrl, unsigned int reg,
++			     u32 shadow, u32 mask)
++{
++	u32 val;
++
++	if (!mask)
++		return;
++
++	val = ioread32(pctrl->slew_base + reg);
++	val = (val & ~mask) | (shadow & mask);
++	iowrite32(val, pctrl->slew_base + reg);
++}
++
++static bool lpi_pinctrl_lost_context(struct lpi_pinctrl *pctrl)
++{
++	unsigned int pin;
++	u32 val;
++
++	for_each_set_bit(pin, pctrl->cfg_valid, pctrl->data->npins) {
++		lpi_gpio_read_reg(pctrl, pin, LPI_GPIO_CFG_REG, &val);
++		if ((val ^ pctrl->cfg_shadow[pin]) & lpi_gpio_cfg_mask(pctrl, pin))
++			return true;
++	}
++
++	return lpi_slew_lost(pctrl, LPI_SLEW_RATE_CTL_REG, pctrl->slew_shadow,
++			     pctrl->slew_mask) ||
++	       lpi_slew_lost(pctrl, LPI_SPARE_1_REG, pctrl->spare_1_shadow,
++			     pctrl->spare_1_mask);
++}
++
++static void lpi_pinctrl_restore(struct lpi_pinctrl *pctrl)
++{
++	unsigned int pin;
++
++	/* As in lpi_config_set(), set the output value before enabling OE */
++	for_each_set_bit(pin, pctrl->value_valid, pctrl->data->npins)
++		iowrite32(pctrl->value_shadow[pin],
++			  lpi_gpio_reg(pctrl, pin, LPI_GPIO_VALUE_REG));
++
++	for_each_set_bit(pin, pctrl->cfg_valid, pctrl->data->npins)
++		iowrite32(pctrl->cfg_shadow[pin],
++			  lpi_gpio_reg(pctrl, pin, LPI_GPIO_CFG_REG));
++
++	lpi_slew_restore(pctrl, LPI_SLEW_RATE_CTL_REG, pctrl->slew_shadow,
++			 pctrl->slew_mask);
++	lpi_slew_restore(pctrl, LPI_SPARE_1_REG, pctrl->spare_1_shadow,
++			 pctrl->spare_1_mask);
++}
++
++static int lpi_pinctrl_runtime_resume(struct device *dev)
++{
++	struct lpi_pinctrl *pctrl = dev_get_drvdata(dev);
++	int ret;
++
++	ret = pm_clk_resume(dev);
++	if (ret)
++		return ret;
++
++	guard(mutex)(&pctrl->lock);
++
++	if (lpi_pinctrl_lost_context(pctrl)) {
++		dev_info(dev, "lost pin configuration while suspended, restoring\n");
++		lpi_pinctrl_restore(pctrl);
++	}
++
++	return 0;
++}
++
++/*
++ * The LPASS is power collapsed while the audio DSP is down, also when the pin
++ * controller stays runtime active and is never resumed to restore its pins.
++ * Restore them once the DSP is back.
++ */
++static void lpi_pinctrl_ssr_work(struct work_struct *work)
++{
++	struct lpi_pinctrl *pctrl = container_of(work, struct lpi_pinctrl,
++						 ssr_work);
++	struct device *dev = pctrl->dev;
++
++	/* A suspended pin controller restores its pins when it resumes */
++	if (pm_runtime_get_if_active(dev) <= 0)
++		return;
++
++	scoped_guard(mutex, &pctrl->lock) {
++		if (lpi_pinctrl_lost_context(pctrl)) {
++			dev_info(dev, "lost pin configuration across audio DSP restart, restoring\n");
++			lpi_pinctrl_restore(pctrl);
++		}
++	}
++
++	pm_runtime_mark_last_busy(dev);
++	pm_runtime_put_autosuspend(dev);
++}
++
++static int lpi_pinctrl_ssr_notify(struct notifier_block *nb,
++				  unsigned long action, void *data)
++{
++	struct lpi_pinctrl *pctrl = container_of(nb, struct lpi_pinctrl, ssr_nb);
++
++	switch (action) {
++	case QCOM_SSR_BEFORE_SHUTDOWN:
++		cancel_work_sync(&pctrl->ssr_work);
++		break;
++	case QCOM_SSR_AFTER_POWERUP:
++		schedule_work(&pctrl->ssr_work);
++		break;
++	default:
++		break;
++	}
++
++	return NOTIFY_OK;
++}
++
+ EXPORT_GPL_DEV_PM_OPS(lpi_pinctrl_pm_ops) = {
+ 	SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, pm_runtime_force_resume)
+-	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
++	RUNTIME_PM_OPS(pm_clk_suspend, lpi_pinctrl_runtime_resume, NULL)
+ };
+ 
+ MODULE_DESCRIPTION("QTI LPI GPIO pin control driver");
+-- 
+2.47.3
+
