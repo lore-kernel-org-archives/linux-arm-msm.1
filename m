@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797406296;
-	b=VkBU9Eoyq2VAAlSHW394qZF6pFRllkSHN01kLqG0xZUl++r/KZ+mGJOL5SJEePXgyTr6
-	 PXhQ9mhDsX7K05Z0fcty9sMYy2nFZE/3E/Szv/NQIC3GU5WeNQJjRSvBD2dWtySXrj6js
-	 yi9DiRDw0bwlFDEuF17DEmqDSWIbrjzErsAmnUp4eIuIXIEStominW8lXt+9WK0AsPm6J
-	 cEc97rndMg/Bqb6uHYX+nDVNuiEHdLKK/08USOY4Zlhb8ONU2IV4m9gm5NXzTiNggOPVa
-	 fitWALITqDlXcvASMc64cMKZiLnSKeABPFnsdmMprruXcUqigftJjLB27Hi80SZsr+w==
+	t=1797406528;
+	b=2TmyhI+RUyh56tYcI8H7olAx7Ai81jFmQvGjGYLCc13DKtLQ72u/wQ7/aCrOhSMXSKOE
+	 Wg02nD+YfO9FiSewopg8tOA9fr2oZH4EUbuxP03LS1xVHFaCUP/DSaL9gTL+X2arHyB9Q
+	 bT5WFsNHiXwhc8Uw4pnx6vtvNWMCB22BsbwPTjR1EfwpBd7uBYdXI/RI1DfLlWaGfSfDV
+	 KvBz81Z9y87ochz+875lTLBrzP1A51sj2eThwE2St9GozKqbYWj5sPKO8iUEHE7IYWKcw
+	 7zwGfHEaPfPAvzESMh7KwOlV6oCF3678F1QpJflJJjfqKZC+Pe8mfX348LUBYi9zWCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797406296;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797406528;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=vVfF774a4q7T1zof2ibJ04nmiQcU37Lonhv4YpMwsRY=;
-	b=5YysDXHayjVjNNRIX143UH4EHds4r6NXVViR8+wkWkgxxl2C1iSyuPjvSmfNjk+ClL9M
-	 pdbxEOj5zq3SxQvO3TEdfY0D/oZfQnNcIL7vVD9RV1XFMOROghepxyMKcSrTC4ZgRq4Po
-	 +q+ySJFiZ+ZZfOhN55AFELh/2EMuOH4CawBpoqrXevUSQmngHuios5/QUu+T70XFGb0iQ
-	 GtrT5w7PbffosSSZyuT+Cs+p8EWDxbe4c1e1AjLdv4kWJ1L8Mxsubi4kFkvghZy638osM
-	 bY7m77kXcQaBG0zB2gIGRX4E6irQMw3/mDYirCTuuUVgQclL9F2YDoWzXK6KHchGNrQ==
+	bh=FYQ/AxPFrwCusY40tlQCzC2Cf1AHnYRHhVb2wMSMqKI=;
+	b=jmdq7XUTcaXdQIk/OfUFIgC/Glzjkp3+T+epy7Rc11sY9KZRN3heQrjduU5xxI6mOP0v
+	 WT0z5dUvvrUsW0VYqmVYAj23ogW4IVGCj8dHA/mg++ozqLunpk4/PXSZr0JLWsDU9INM0
+	 rxRfWtD3tXKF91/xegx/uW9dOLL5OMdVhI8SsJbmhsDsnvtjgXd+YwlSyuqZD33Nc8yHt
+	 1GgbRlxVK57lsZSm9J7+cqq+TCAPCSrRKR8hTintR5VSD7WHufclEdmsWdiyxCmHVB/8k
+	 63ZcneiRPVPGsC0RJ8Zr6RerVmCP3eUBINr7aXUwD+QosBLJzgwKd8873VDmm1aHDRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiifTzJ4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUPnyqAn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE27606A31D;
-	Wed, 16 Dec 2026 07:31:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 166FD606A31F;
+	Wed, 16 Dec 2026 07:35:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiifTzJ4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D939B1F00936;
-	Wed, 16 Dec 2026 07:31:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUPnyqAn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 413B61F00936;
+	Wed, 16 Dec 2026 07:35:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797406295;
-	bh=vVfF774a4q7T1zof2ibJ04nmiQcU37Lonhv4YpMwsRY=;
+	s=k20260515; t=1797406527;
+	bh=FYQ/AxPFrwCusY40tlQCzC2Cf1AHnYRHhVb2wMSMqKI=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=eiifTzJ4/zwX/0+USSqedrKTTrMtmMJVx4yurT5nlD+CP04Xq+iwthAuDDKjfirTr
-	 uSMxzNgUxWDykrAX7tQV0UTvSGS/h8oIRKruHiVWBTqFAYVbtaUSghf1Md8+Q3WYeb
-	 KHWjwkQgHIV+F/X+bUcqGh2ZR3H+Hu+9DyaoXjCWK9yOyjobvg4elK9Xlq9IuQ4AuY
-	 uGKe9t2d94AqORdTwT9+eQ0Wx8dYQuwqhs1zPyWBk2Z0UZ8gHCXP9KdMVGw/51XTqu
-	 3fIXNIekZ5ZdPlh17G9kEfQHp2TUds64Sh8Tod4t9rjqesHuCC4pw2T9r+NCdgBEl3
-	 PflzAI0WhW0xg==
-Message-ID: <fd82b37c-a58d-468c-91df-87a7992cb47d@kernel.org>
-Date: Wed, 16 Dec 2026 08:31:27 +0100
+	b=bUPnyqAndldaFk40XmqIee7Na6w8KSWjEoaOiLDPuovgiyCdAHqyjMO0YXi5TOlZ2
+	 PH1xuRczz0luIMuoSudDdULXDDB4/gX3wPbJAACHKg0Xep+rqnvALpuD/va/JQbri5
+	 o4lLDc2dKuaMXefilL9EvHMVEdt2VCzSq90gji62wiU+MacHhTGd7l5xNcEsJrIXy/
+	 8nLB/P48j4FArKLC1W8SzV5yTJTLLmjpnVJ1+KSR/2orVCNMGpnGZjrAF3M+8v13T/
+	 Aw3sISfy2Tp0uDt1oGWk7arvxIQHUoyFFQMydo6+mhufjZM7txiJDAE6L5vTqVpykJ
+	 PZqt5bRr9faCA==
+Message-ID: <1d476e43-c8c6-42d6-b128-da8a248a935c@kernel.org>
+Date: Wed, 16 Dec 2026 08:35:17 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -52,27 +52,33 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 02/10] dt-bindings: mfd: qcom,spmi-pmic: Allow the
- PMI8998 haptics child node
-To: Lee Jones <lee@kernel.org>
-Cc: David Heidelberg <david@ixit.cz>,
- Dmitry Torokhov <dmitry.torokhov@gmail.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+Subject: Re: [PATCH v6 5/6] dt-bindings: cache: Add qcom,nord-l2-cache binding
+To: Yin Li <yin.li@oss.qualcomm.com>
+Cc: James Morse <james.morse@arm.com>, Rob Herring <robh@kernel.org>,
+ Shanker Donthineni <sdonthineni@nvidia.com>, Ben Horgan
+ <ben.horgan@arm.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Catalin Marinas
+ <catalin.marinas@arm.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
+ Reinette Chatre <reinette.chatre@intel.com>, Fenghua Yu
+ <fenghuay@nvidia.com>, Jonathan Cameron <jic23@kernel.org>,
  Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
- Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
- Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
- Casey Connolly <casey@connolly.tech>, linux-arm-msm@vger.kernel.org,
- linux-input@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
- phone-devel@vger.kernel.org, Andrey Derkach <gabin278@gmail.com>,
- Alexey Minnekhanov <alexeymin@minlexx.ru>
-References: <20261207-qcom-pmi8998-haptics-v9-0-96f5d7ab4ee9@ixit.cz>
- <20261207-qcom-pmi8998-haptics-v9-2-96f5d7ab4ee9@ixit.cz>
- <20261207-proud-valiant-mamba-12ef61@quoll>
- <20261215172315.GB87716@kernel.org>
+ Konrad Dybcio <konradybcio@kernel.org>, Gavin Shan <gshan@redhat.com>,
+ Johan Hovold <johan@kernel.org>, Conor Dooley <conor@kernel.org>,
+ Abel Vesa <abelvesa@kernel.org>, Andre Przywara <andre.przywara@arm.com>,
+ Drew Fustini <fustini@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>, trilok.soni@oss.qualcomm.com,
+ aiqun.yu@oss.qualcomm.com, ganapatrao.kulkarni@oss.qualcomm.com,
+ Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>,
+ Huang Yiwei <huang.yiwei@oss.qualcomm.com>,
+ linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+ devicetree@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>
+References: <20261214-mpam-resctrl-dt-knp-support-v6-0-d66399ede171@oss.qualcomm.com>
+ <20261214-mpam-resctrl-dt-knp-support-v6-5-d66399ede171@oss.qualcomm.com>
+ <20261215-petite-garrulous-capybara-bc37c1@quoll>
+ <495dddbc-8dde-4722-bcf8-e635716876e2@oss.qualcomm.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -118,28 +124,36 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261215172315.GB87716@kernel.org>
+In-Reply-To: <495dddbc-8dde-4722-bcf8-e635716876e2@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 15/12/2026 18:23, Lee Jones wrote:
-> On Mon, 07 Dec 2026, Krzysztof Kozlowski wrote:
-> 
->> On Mon, Dec 07, 2026 at 12:12:53AM +0100, David Heidelberg wrote:
->>> The haptics child node currently validates only against the
->>> qcom,spmi-haptics schema. Let it also match qcom,pmi8998-haptics.yaml,
->>> which describes the older haptics module in PMI8998 with a different
->>> register layout.
->>>
->>> Signed-off-by: David Heidelberg <david@ixit.cz>
+On 15/12/2026 08:03, Yin Li wrote:
+>>> +        msc@0 {
+>>> +            compatible = "arm,mpam-msc";
+>>> +            reg = <0x0 0x2000>;
 >>
->> Probably the Same comment as before - this depends on the previous patch
->> so your cover letter, or better this changelog, must clearly state that.
+>> So the same address space as parent meaning it is not a separate device.
+>>
+>> No need for child node at all.
+>>
 > 
-> So am I taking this yet, or holding out for something?
+> Hi Krzysztof,
+> 
+> On Nord, the MSC is a hardware sub-block of the L2 cache, and that
+> window contains only MSC registers.
+
+How exactly can it be sub-block, if parent has no address space, but
+child does?
+
+> 
+> I propose keeping the MSC child to reflect that hardware relationship
+> and dropping reg from the cache node. The parent would use ranges only
+> for address translation, and the child would be the only node with a
+> reg property for that window.
+
 > 
 
-I think you should not take it, but this should wait.
 
 Best regards,
 Krzysztof
