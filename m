@@ -1,112 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797419103;
-	b=UbrfRKhSLOnZGNhEWzxydSoBpaXKiMzEKLZaj3XuiK4IEYjEESOHEtqZOZKXVwhB1wy5
-	 HjeHHt/3HGIuL7p84cd53qQmTdhkSSXXEJ4CCX3mDN2cV6/QjlaCjsCK+2YN0J/QE5AGU
-	 gyQb3JE11zDMIAPwBNo/vSwP5lVACwgJf/m0ZpjajAGPSkgYWbEWqPV8eCBfpbsY2G4SQ
-	 inqQ/h3JC+fIidR42kEPQPG5wBoFUp0be45m+IJzIPGrtoI/7TGcTSDgZvbhI+Q0RQtbR
-	 IYFRBWjntNQYpfJP9bclaaKhRkOwRXs7txMu4OCRnfJ6bdij1g2ztFkTGzeTUQ6GR1Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797419103;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=fFILUVRNVhljB4YrH6bsR9qcvNNb0/ZPAYD/R2QFJDY=;
-	b=gRgvjGDELA235A2LepG53Cc4rtQbzrwSvilnz/3g761xTEOkTMhpR+HCOL2X6Azuyp8f
-	 WSsFrHkAOK+l7wurIFV0USWlOItBdof5rv+wdu9LVZWjmZGX3fQaYcleWX4GrUoxBNI30
-	 4DeMg7rhX4VsLyUgwdudwa33Itl3GuV7A6qA24yk/IlbHZArMXPfuzB03EUE/LbE89K0x
-	 pg4zFdojyWXmbS1jp6C9zE4eQM3kLri4PNYJdduIGYzohrgc/zeLIXI9Ys34v20MRCE8I
-	 5Hc5GstcWvejTlQvMdxZl99wx2BPg4QtME1RCQMooSrtPXg98o9warea+VMYN44cBcg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PK5rj4Ie;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TNjfGWeI;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797419222;
+	b=OWgftE7i7IdaUNF7FmJGM2wdu+Ll8l2SRDHn9IAikrTb+88hUTSCKPmxRFIPc0NpVeTU
+	 sGBXceqHOcpUUTL7lg2dH8QG56zLhuh2PZ9KQ9yLfHs6Jgr0IqlpoBX/rKotAzJn9WN6O
+	 1CkbWODpHhhotGM0TmXQvw81lph6f1X4eNNb7CPhPZ9QMzheAUO77wA3EOiuwz3DeNvP5
+	 cYzke/jHVVd6AolQ5+q3K4z3yU9KSO0ieWhqU56ROJod2anObcwXZe+nuSp6ChgQkax4A
+	 ll7k6oPHz4TJZEoIHtkf3viHVrvZl44YcYOeeYTdwoe0GiC43/kSao9ht+GcmYYVtAg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797419222;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9CGIYWWMDc0UGK1xISQPGaiv3B+8Rs5kXKAyrAIowEE=;
+	b=MSonQjhUaAMFx9BYmHSfe39xIVuVPrdMBpXeuHQpvXxUyl1IR0QszeqaYf/6qF+8dtL7
+	 bvuDmTD1FrujOKEK0zW1UMNWNRazYByi96vqRItWKCyjepNHL4EeK/0oh28QaLHqUEsdS
+	 6erHGBjfWcKP8l/I+JJe1p/9SK7CU0B/JUzkZVuHCfuFsg2Qn+jvM8c/K+gVuDDQONM8o
+	 G8ZqEXaMXF9eYK1723bUoTH6RLAiYIG20ipNzZLF7QGCbksAk7fhAscN5y+9FAdH8m+UE
+	 tQMuu29Iyfp842UIyOWIWbA4DcHsXOmFNRRwOKAvoHg0be4QvrtVMs5u+jR/SCZwATw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PHPVjNwC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 195BF606A31F;
+	Wed, 16 Dec 2026 11:07:02 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PHPVjNwC
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797419221;
+	b=zNzLpAoC3Q5uDpAU5bJRdNwGQ6UqnPyrEc6KWw3kflfTBc7hF9nO9rBjzya5BGh1FpWR
+	 NFB3zYtQ2gSVkmF4jcVJHxg9OeJTO95Nmkuv5tqJ+bqtZ/zKXCaR6CmufnduondVXY2r5
+	 1XxK0OQjGwmRelxCGOhO6BWFy8vaj/BVoAU4354wilZT3mRbY9nEtBj4273fPSv9h12hk
+	 c5hdxZnKPCpHfigoQvjTffctvYf4OsMGgrpkT9cJFEMzvr320dXpuOMUfuLsqi5CtDcFY
+	 VGwE0hL8/+Ur9yC4tLKIk08FRkf1VTuUIUkDUZwhBfm/Dn304KUd8rsjT6+7wc4orWg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797419221;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9CGIYWWMDc0UGK1xISQPGaiv3B+8Rs5kXKAyrAIowEE=;
+	b=YU+cTo/5b2iLLb+UOrrXbhHt53g19BWLgNE81gt28EUAYjjkQxBo86OZOdksAHi7JaiE
+	 VcKBUOTrqr7C8+y2eVWQRDQ3QuK6iiMb9Yq2BLewyDZYwXnipTHieFKOpSw70zPZqt9hS
+	 vL6LglMxlfOzzTmyUmiXlHvmtmpLQecKwnIdrudYSPqTwvXMqDxDBRgQgI87KFacFCqZr
+	 HjcnA8oKR0W0xDawdyzKGGLsrcMJ7hRGnRsYU+Cs9bTxkg/WtAK+I9qEzK9Zhcndcurxs
+	 04c3lRUygR0QfPkFRgIQ49kGDWJ5qJzZTq68PYekeZ8rRJlwbsgNsqqSdgmJxmReJWg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10041606A31F
-	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 11:05:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10041606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PK5rj4Ie;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TNjfGWeI
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8B7TP1860067
-	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 11:05:02 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	fFILUVRNVhljB4YrH6bsR9qcvNNb0/ZPAYD/R2QFJDY=; b=PK5rj4IernxL51pr
-	Jw/oVqPg6xJmmaRjCM75bYEug6xdm0Mypn3AwLqNJBbPzwVJ5Iatardeh86mT8bH
-	dzU8oKSrlMld3L2PwrFMyppRJiu6nEd5YmVFUX8eier6EDPYvm9uH6rWTB524aWk
-	Bvu9TyRcvQSyPI5sgk4+pnDR1vMhNu8qDRxsajQ92Zo+Og0oYmgoi3tgae6KsHvx
-	PiJGalWe67IHHQF8woJ+121Now+plcQS9vB7cN4WMbFagkCRWNVEP0dZ+Nzk4rpV
-	x1x8jCe28MoU8gz7smfLm4JcMhb7WdXeHwje5TBwtNCsCQoNXG4EDc42IVeTXFZy
-	sPtN2A==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkbn53e6j-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 11:05:02 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-5602cdecf95so2798451cf.2
-        for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 03:05:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797419101; x=1798023901; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fFILUVRNVhljB4YrH6bsR9qcvNNb0/ZPAYD/R2QFJDY=;
-        b=TNjfGWeILYPPNLd5yNqvWM8t3zsylTf9wKqaKhioGE0rpW7P/26PtM3Yenr7gqTQM9
-         2gDAmh3pEI/qoa/qMK7j/urRn0Wu8Dy01hAkQU/WJBVp9sO3+O4m2+7gC4nyEfGKN/8b
-         t1BC4ZR1tlGGl3IUQP49m1roQTi+ERpNYfjmRHWjB42Q7BIaT05Br2BZNHbkohCcvtWT
-         xIoxtEJ4XygjdSjYQVUJR1bwoxB9T9Ju1oYNxlSXLLup6tXDTyeTCXzbpjbxDOVf7Alt
-         TiX+9FGkKbMavw83QRvSt9MyhYN6BW6IcVxUjtCajNlZ2U9tgJ1y51MJ0ET1ftloVFs+
-         F2rQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797419101; x=1798023901;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fFILUVRNVhljB4YrH6bsR9qcvNNb0/ZPAYD/R2QFJDY=;
-        b=U1FOlHCQLbnRy+jgrWz2vVeuty8/ZKNuHg7MdyfcblTp6xcklkR0Gt3LZV/x6bJ+wo
-         csG484fGtRhkB4s9r8uySdaCQEXamLPeR1rnrnohH6gw0UGNZvaXA4GMcOv0dsv5mhs8
-         hmQ4/jsCbJRuPwwWuZUm4cRb1zYMmy3VqCtlQQbAp98SYyP1rPP/IFG5ned1r4JAE6PQ
-         v26aGCArB6bcr9aoYprGUv8D8K4q3Cz40APGjUrNUN+5OED9v+CamnC0ZQJFUY4P7sE6
-         AHiB/9pBWdyz94N9OkLcLAUa8sWSmMSUnfUKgPArb4YNRwapr7bqQzXQkNLp8E1zIx5K
-         NGOQ==
-X-Forwarded-Encrypted: i=1; AL+hErEZRmmPT7DDNXKEhYLtNT/x/u9BLkX6fYoVMsSwEEvylqUvf2fAmLcRzBXIFe27k8SB2rNz38mUOF/04+Y7@vger.kernel.org
-X-Gm-Message-State: AB4q+uEJSR0YbJS0/K5Zsn1MyuiBk/7xIzAu2Z442f1ZvwoOOD7+MBeQ
-	TMeZJ/aV0ENThP7LNOz5N6tRzSQRryeEDD3/ohjPZl2dnqEfvcIua9rlLDX+Vr1TNg3ZPNZIpor
-	tU8C5te/fcE4AuRmY8/18GcUJ8z2IzOEqvLDPkPUR6/7B3fkwrAqjVDOFhMJtF610p60a
-X-Gm-Gg: AZFdTZfrFxw2tRCBXc4Kagd86cZtZDH91F+zuBy/zU8eghnjQRVHpmM4O2I7htXjaQC
-	GwvGSgiYwzwHinoy95tnyU5EpZHo0VVo90j8u0sX3PpyugtDjTsa1gd+HNeI24gJKa7qkEuKYGN
-	g/3fJ473uKbxfyP87LlE4ZpJ147A8MzEscVP0W8leA9T6oUC+Bc6/uixQBOqlfk09Wjq9EYf0Fn
-	ezxh7n91y/GBr+gs3KusEPrVEidwpqx67qF9ldmtGDlhTNy8iVL9NNGCeMcYbEWDBvlHhCnNqCi
-	wvNbk98PrlqeY70TPM7uFdb0lURVCAW4WIaMUKkcbd+0etl4OwXdU+sDdJwq1QmSx280xFy1oQw
-	hHkD9qsFJhh3O5tXjzUtJ0H/YQZ+ILRMMYZqslKA5P4zltWPBwpgLF8DAMb6R9W4gqztvDEbX1R
-	Kb8SEFvw==
-X-Received: by 2002:a05:622a:6f03:20b0:560:369c:1a62 with SMTP id d75a77b69052e-5603dcd7f59mr38046331cf.1.1797419101243;
-        Wed, 16 Dec 2026 03:05:01 -0800 (PST)
-X-Received: by 2002:a05:622a:6f03:20b0:560:369c:1a62 with SMTP id d75a77b69052e-5603dcd7f59mr38045741cf.1.1797419100632;
-        Wed, 16 Dec 2026 03:05:00 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670eb1a2csm68025166b.36.2026.12.16.03.04.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 03:04:59 -0800 (PST)
-Message-ID: <d8a8bd3f-2c21-44b0-9387-a4bd91bc2da0@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 12:04:54 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 1A6EF1F00936;
+	Wed, 16 Dec 2026 11:07:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797419221;
+	bh=9CGIYWWMDc0UGK1xISQPGaiv3B+8Rs5kXKAyrAIowEE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=PHPVjNwCBjK9ljvgmoYEqOzi1Wk+iqi8NtCNYoeEGJsLUXXgCsAY3lIxQflgC33sf
+	 L1ONLi9ujN5mn+e9dIvw1xfOWcGbIPk3qp6mb3WZpK5PnViWXep0Mhj7bSIGgTCeA3
+	 SUj3RoU7gIitc+c6G6D3qhJezsxNuY2LnmXi8a0aFqUPDIH7RNnmvAS5hjC5RvX4n4
+	 yXKu8KWt7HO4w9lmO5Vm9KySFqVdzSutv1a9fDjagZuVAUIPpSHHscnQYb05tj7FWI
+	 Mq5rLhllD5MnTK/DwtMxqi0t6UL0i0DdMVzjdo7X0Nx6RjJhT5GubLLnNwYqz9ipt2
+	 9a2WcZy4NgI5Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6E1745462D;
+	Wed, 16 Dec 2026 11:07:00 +0000 (UTC)
+From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
+Date: Wed, 16 Dec 2026 12:06:59 +0100
+Subject: [PATCH v3] arm64: dts: qcom: msm8937: add interconnect nodes and
+ wire consumers
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -116,97 +83,424 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/12] iommu: qcom_iommu: implement support for instances
- on MSM8974
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Luca Weiss <luca.weiss@fairphone.com>
-Cc: =?UTF-8?Q?Micha=C5=82_Szczepaniak?= <m.szczepaniak.000@gmail.com>,
-        "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
-        Robin Murphy <robin.murphy@arm.com>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>, linux-arm-msm@vger.kernel.org,
-        iommu@lists.linux.dev, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-References: <20260809-msm8974-iommu-upstream-v1-0-87f5cd492560@oss.qualcomm.com>
- <1a469aa9-e4c2-4d13-b544-104f4065a14a@gmail.com>
- <DNKL9N72PJ8H.1NHBYD5SQGLCA@fairphone.com>
- <DNKLFLCVV31F.12Q4E2JOYZZ07@fairphone.com>
- <DNM1AVCFG9V0.1LQ7HV18BSDOL@fairphone.com>
- <8ca2cf12-82d6-4dd1-a426-f9ec29ae68f6@oss.qualcomm.com>
- <DNM1Y8O2Z2UN.2WPZMZ2YEWZP3@fairphone.com>
- <iyus27b47mkkwmaycamr3o42xrbs5us4br57k5mzdov22pcnvf@g55sx7n7d4po>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <iyus27b47mkkwmaycamr3o42xrbs5us4br57k5mzdov22pcnvf@g55sx7n7d4po>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: wQ8RdyIW8fsMXv6GHksWUA0CJqvSf9tv
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0MyBTYWx0ZWRfX3G3iujwAfANK
- +88n7V3jcX/zgeHHmig+HczPqS2Ld1D16Y4E1o6E9DSO5pEYF1ka0svG4Nm7E3/avCp+wd/nIC/
- WjMhAidE7qkVE7HqiklazEeJ+XWhkxY=
-X-Authority-Analysis: v=2.4 cv=YJsKWhGx c=1 sm=1 tr=0 ts=6b22705e cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=mpfPiu8ox980EHx7jnYA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=a_PwQJl-kcHnX1M80qC6:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0MyBTYWx0ZWRfX1sYryIaNDYN8
- nWp133cPQxmEmxc3AqfuShMd1qA0sN3T3b5OQlXQVq+ZRUC3tsllrmaNF5WThHkc/VGKk6lIF4v
- qwGCSBqyB5lT5hztWok2/dTnMEC8ZW73bjN8qTw1NKbSIdEp74rkt8I9luDxiEB06/HkKpdDAAR
- Fa2dDTmblHH+QZ+WIY4rkx/FlF+Rag96Ex3kQiwBvnlHmBOdz5JXbVQngZ1UpLWQQbhgE3FtOnD
- GizWAAEa75UgeOGrjgs9CJzpsKVkKvqVPRVJjDGgjWg6Q4VxfCFCqLP7qMpgElkh2zNJ+FHXsKK
- 1PaSLD8y4jsNBskhf3hpV2GHGTOMAg6Z5ULURgSGQuMrpRTwX1dgTFO2HiaKYNuA7xpBA+G/Xvi
- qTYjFdr5moV1JDxra/MMO+x1XG3HDjbhDm6gKAAEiN5xZova4c7FCdDCliw3jAHDcm7xjLEJhMB
- AFfkmIRL07n+T6C2RPA==
-X-Proofpoint-ORIG-GUID: wQ8RdyIW8fsMXv6GHksWUA0CJqvSf9tv
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 adultscore=0 spamscore=0 suspectscore=0 malwarescore=0
- phishscore=0 bulkscore=0 clxscore=1015 impostorscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160043
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261216-msm8937-interconnect-v3-1-ad2442f59496@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WOQQ7CIBBFr9KwdppCKVVX3sO4KDC1mBQaqETT9
+ O5C3XRjXP4/f17eQgJ6g4Gci4V4jCYYZ1OoDwVRQ2fvCEanTFjFBGWUwxjG46luwdgZvXLWopq
+ harjkohW6FhVJr5PH3rw27PX2zeEpH2maWXkhu4AgfWfVkKvYlhy8aiH3+T6YMDv/3rwizZw/C
+ pECBa019uxUS1HRy+Td7Gw5IskKke0hzQ8ISxDO+g61aISQuIes6/oB95mWeS8BAAA=
+X-Change-ID: 20261214-msm8937-interconnect-054b4676d360
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ Devon Openheim <devopenm@proton.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797419219; l=12569;
+ i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
+ bh=mAe7VLDIiRfZ09c9HEzDDnXMQkj79PPxHUdk10p5SWs=;
+ b=oXgY+90mHzVG4buJvzvdeykR1meWO8/aQWJavwVyxVgT2UigD8Lzksu0gBera4p9y4zOt64tW
+ 6n2938lxBEOAemg9TiATpD66fj3VGgAFQQk30xYlAkFBwF98mwFZmh3
+X-Developer-Key: i=devopenm@proton.me; a=ed25519;
+ pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
+X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
+ auth_id=1792
+X-Original-From: Devon Openheim <devopenm@proton.me>
+Reply-To: devopenm@proton.me
+Content-Transfer-Encoding: 7bit
 
-On 12/16/26 11:33 AM, Dmitry Baryshkov wrote:
-> On Wed, Dec 16, 2026 at 10:33:37AM +0100, Luca Weiss wrote:
->> Hi Konrad,
->>
->> On Wed Dec 16, 2026 at 10:23 AM CET, Konrad Dybcio wrote:
->>> On 12/16/26 10:03 AM, Luca Weiss wrote:
->>>> On Mon Dec 14, 2026 at 5:24 PM CET, Luca Weiss wrote:
->>>>> On Mon Dec 14, 2026 at 5:16 PM CET, Luca Weiss wrote:
->>>>>> On Thu Oct 15, 2026 at 9:59 PM CEST, Michał Szczepaniak wrote:
->>>>>>> On 09/08/2026 22:15, Dmitry Baryshkov wrote:
+From: Devon Openheim <devopenm@proton.me>
 
-[...]
+Add the MSM8937 BIMC, PCNOC, and SNOC (including snoc_mm) interconnect
+provider nodes with #interconnect-cells = <2> and RPM tag support, wire
+the interconnect paths for CPU0-7, MDSS, GPU, SDHC1/2, and the BLSP1/2
+UART, I2C, and SPI controllers, and populate opp-peak-kBps bandwidth
+votes in cpu_opp_table_c0, cpu_opp_table_c1, and gpu_opp_table using
+the MSM8937 BIMC/DDR and GPU bus-scaling tables.
+
+Signed-off-by: Devon Openheim <devopenm@proton.me>
+---
+Changes in v3:
+- Addressed Konrad Dybcio and Sashiko review feedback:
+  - Add opp-peak-kBps bandwidth votes to cpu_opp_table_c0 and
+    cpu_opp_table_c1 (1 path: MAS_APPS_PROC -> SLV_EBI) derived from
+    the downstream MSM8937 cpubw/corner BIMC DDR bandwidth table
+    (3072000 to 7372800 kBps).
+  - Add opp-peak-kBps bandwidth votes to gpu_opp_table (2 paths:
+    MAS_OXILI -> SLV_EBI from downstream MSM8937 gpu-pwrlevels /
+    vectors-KBps 0 to 6451200 kBps, and MAS_APPS_PROC -> SLV_GPU_CFG
+    100000 kBps for active OPPs).
+- Link to v2: https://patch.msgid.link/20261215-msm8937-interconnect-v2-1-42faed6566be@proton.me
+
+Changes in v2:
+- Addressed Konrad Dybcio's review feedback:
+  - Include <dt-bindings/interconnect/qcom,rpm-icc.h> and switch
+    #interconnect-cells from <1> to <2> on bimc, pcnoc, snoc, and
+    snoc_mm, adding RPM_ALWAYS_TAG / RPM_ACTIVE_TAG to all paths.
+  - Wire remaining SoC consumers: cpu0-cpu7, gpu, sdhc_1, sdhc_2,
+    blsp1_uart2, blsp1_i2c2-4, blsp1_spi3, blsp2_i2c1, and blsp2_spi2.
+- Addressed Sashiko review fixes:
+  - Trim bimc, pcnoc, and snoc reg sizes to match msm8937.c max_register
+    (0x5a000, 0x13080, and 0x16080).
+  - Move interconnects and interconnect-names from mdp to mdss and add
+    the missing cpu-cfg path.
+  - Add the cpu-cfg path (MAS_APPS_PROC -> SLV_GPU_CFG) on gpu.
+- Link to v1: https://patch.msgid.link/20261214-msm8937-interconnect-v1-1-dddef293b601@proton.me
+
+To: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+---
+ arch/arm64/boot/dts/qcom/msm8937.dtsi | 93 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 93 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/qcom/msm8937.dtsi b/arch/arm64/boot/dts/qcom/msm8937.dtsi
+index 7de6447de..8a4c060bd 100644
+--- a/arch/arm64/boot/dts/qcom/msm8937.dtsi
++++ b/arch/arm64/boot/dts/qcom/msm8937.dtsi
+@@ -6,6 +6,8 @@
+ #include <dt-bindings/clock/qcom,dsi-phy-28nm.h>
+ #include <dt-bindings/clock/qcom,gcc-msm8917.h>
+ #include <dt-bindings/clock/qcom,rpmcc.h>
++#include <dt-bindings/interconnect/qcom,msm8937.h>
++#include <dt-bindings/interconnect/qcom,rpm-icc.h>
+ #include <dt-bindings/interrupt-controller/arm-gic.h>
+ #include <dt-bindings/power/qcom-rpmpd.h>
+ #include <dt-bindings/thermal/thermal.h>
+@@ -38,6 +40,8 @@ cpu0: cpu@0 {
+ 			device_type = "cpu";
+ 			enable-method = "psci";
+ 			operating-points-v2 = <&cpu_opp_table_c0>;
++			interconnects = <&bimc MAS_APPS_PROC RPM_ACTIVE_TAG
++					 &bimc SLV_EBI RPM_ACTIVE_TAG>;
+ 			next-level-cache = <&l2_0>;
+ 			#cooling-cells = <2>;
+ 
+@@ -55,6 +59,8 @@ cpu1: cpu@1 {
+ 			device_type = "cpu";
+ 			enable-method = "psci";
+ 			operating-points-v2 = <&cpu_opp_table_c0>;
++			interconnects = <&bimc MAS_APPS_PROC RPM_ACTIVE_TAG
++					 &bimc SLV_EBI RPM_ACTIVE_TAG>;
+ 			next-level-cache = <&l2_0>;
+ 			#cooling-cells = <2>;
+ 		};
+@@ -65,6 +71,8 @@ cpu2: cpu@2 {
+ 			device_type = "cpu";
+ 			enable-method = "psci";
+ 			operating-points-v2 = <&cpu_opp_table_c0>;
++			interconnects = <&bimc MAS_APPS_PROC RPM_ACTIVE_TAG
++					 &bimc SLV_EBI RPM_ACTIVE_TAG>;
+ 			next-level-cache = <&l2_0>;
+ 			#cooling-cells = <2>;
+ 		};
+@@ -75,6 +83,8 @@ cpu3: cpu@3 {
+ 			device_type = "cpu";
+ 			enable-method = "psci";
+ 			operating-points-v2 = <&cpu_opp_table_c0>;
++			interconnects = <&bimc MAS_APPS_PROC RPM_ACTIVE_TAG
++					 &bimc SLV_EBI RPM_ACTIVE_TAG>;
+ 			next-level-cache = <&l2_0>;
+ 			#cooling-cells = <2>;
+ 		};
+@@ -86,6 +96,8 @@ cpu4: cpu@100 {
+ 			next-level-cache = <&l2_1>;
+ 			enable-method = "psci";
+ 			operating-points-v2 = <&cpu_opp_table_c1>;
++			interconnects = <&bimc MAS_APPS_PROC RPM_ACTIVE_TAG
++					 &bimc SLV_EBI RPM_ACTIVE_TAG>;
+ 			#cooling-cells = <2>;
+ 
+ 			l2_1: l2-cache {
+@@ -103,6 +115,8 @@ cpu5: cpu@101 {
+ 			next-level-cache = <&l2_1>;
+ 			enable-method = "psci";
+ 			operating-points-v2 = <&cpu_opp_table_c1>;
++			interconnects = <&bimc MAS_APPS_PROC RPM_ACTIVE_TAG
++					 &bimc SLV_EBI RPM_ACTIVE_TAG>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -113,6 +127,8 @@ cpu6: cpu@102 {
+ 			next-level-cache = <&l2_1>;
+ 			enable-method = "psci";
+ 			operating-points-v2 = <&cpu_opp_table_c1>;
++			interconnects = <&bimc MAS_APPS_PROC RPM_ACTIVE_TAG
++					 &bimc SLV_EBI RPM_ACTIVE_TAG>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -123,6 +139,8 @@ cpu7: cpu@103 {
+ 			next-level-cache = <&l2_1>;
+ 			enable-method = "psci";
+ 			operating-points-v2 = <&cpu_opp_table_c1>;
++			interconnects = <&bimc MAS_APPS_PROC RPM_ACTIVE_TAG
++					 &bimc SLV_EBI RPM_ACTIVE_TAG>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -259,18 +277,22 @@ cpu_opp_table_c0: opp-table-c0 {
+ 
+ 		opp-768000000 {
+ 			opp-hz = /bits/ 64 <768000000>;
++			opp-peak-kBps = <3072000>;
+ 		};
+ 
+ 		opp-902400000 {
+ 			opp-hz = /bits/ 64 <902400000>;
++			opp-peak-kBps = <5299200>;
+ 		};
+ 
+ 		opp-998400000 {
+ 			opp-hz = /bits/ 64 <998400000>;
++			opp-peak-kBps = <5990400>;
+ 		};
+ 
+ 		opp-1094400000 {
+ 			opp-hz = /bits/ 64 <1094400000>;
++			opp-peak-kBps = <7372800>;
+ 		};
+ 	};
+ 
+@@ -280,26 +302,32 @@ cpu_opp_table_c1: opp-table-c1 {
+ 
+ 		opp-960000000 {
+ 			opp-hz = /bits/ 64 <960000000>;
++			opp-peak-kBps = <3072000>;
+ 		};
+ 
+ 		opp-1094400000 {
+ 			opp-hz = /bits/ 64 <1094400000>;
++			opp-peak-kBps = <5299200>;
+ 		};
+ 
+ 		opp-1209600000 {
+ 			opp-hz = /bits/ 64 <1209600000>;
++			opp-peak-kBps = <5990400>;
+ 		};
+ 
+ 		opp-1248000000 {
+ 			opp-hz = /bits/ 64 <1248000000>;
++			opp-peak-kBps = <5990400>;
+ 		};
+ 
+ 		opp-1344000000 {
+ 			opp-hz = /bits/ 64 <1344000000>;
++			opp-peak-kBps = <6451200>;
+ 		};
+ 
+ 		opp-1401600000 {
+ 			opp-hz = /bits/ 64 <1401600000>;
++			opp-peak-kBps = <7372800>;
+ 		};
+ 	};
+ 
+@@ -659,6 +687,12 @@ rng@e3000 {
+ 			clock-names = "core";
+ 		};
+ 
++		bimc: interconnect@400000 {
++			compatible = "qcom,msm8937-bimc";
++			reg = <0x00400000 0x5a000>;
++			#interconnect-cells = <2>;
++		};
++
+ 		tsens: thermal-sensor@4a9000 {
+ 			compatible = "qcom,msm8937-tsens", "qcom,tsens-v1";
+ 			reg = <0x004a9000 0x1000>,
+@@ -700,6 +734,23 @@ restart@4ab000 {
+ 			reg = <0x004ab000 0x4>;
+ 		};
+ 
++		pcnoc: interconnect@500000 {
++			compatible = "qcom,msm8937-pcnoc";
++			reg = <0x00500000 0x13080>;
++			#interconnect-cells = <2>;
++		};
++
++		snoc: interconnect@580000 {
++			compatible = "qcom,msm8937-snoc";
++			reg = <0x00580000 0x16080>;
++			#interconnect-cells = <2>;
++
++			snoc_mm: interconnect-snoc {
++				compatible = "qcom,msm8937-snoc-mm";
++				#interconnect-cells = <2>;
++			};
++		};
++
+ 		tlmm: pinctrl@1000000 {
+ 			compatible = "qcom,msm8917-pinctrl";
+ 			reg = <0x01000000 0x300000>;
+@@ -1046,6 +1097,12 @@ mdss: display-subsystem@1a00000 {
+ 				      "vsync";
+ 			resets = <&gcc GCC_MDSS_BCR>;
+ 			interrupts = <GIC_SPI 72 IRQ_TYPE_LEVEL_HIGH>;
++			interconnects = <&snoc_mm MAS_MDP RPM_ALWAYS_TAG
++					 &bimc SLV_EBI RPM_ALWAYS_TAG>,
++					<&bimc MAS_APPS_PROC RPM_ACTIVE_TAG
++					 &pcnoc SLV_DISP_SS_CFG RPM_ACTIVE_TAG>;
++			interconnect-names = "mdp0-mem",
++					     "cpu-cfg";
+ 
+ 			interrupt-controller;
+ 			#interrupt-cells = <1>;
+@@ -1292,6 +1349,10 @@ gpu: gpu@1c00000 {
+ 				      "alwayson";
+ 			operating-points-v2 = <&gpu_opp_table>;
+ 			power-domains = <&gcc OXILI_GX_GDSC>;
++			interconnects = <&bimc MAS_OXILI RPM_ALWAYS_TAG
++					 &bimc SLV_EBI RPM_ALWAYS_TAG>,
++					<&bimc MAS_APPS_PROC RPM_ACTIVE_TAG
++					 &pcnoc SLV_GPU_CFG RPM_ACTIVE_TAG>;
+ 
+ 			iommus = <&adreno_smmu 0>;
+ 
+@@ -1305,36 +1366,42 @@ gpu_opp_table: opp-table {
+ 
+ 				opp-19200000 {
+ 					opp-hz = /bits/ 64 <19200000>;
++					opp-peak-kBps = <0 0>;
+ 					opp-supported-hw = <0xff>;
+ 					required-opps = <&rpmpd_opp_min_svs>;
+ 				};
+ 
+ 				opp-216000000 {
+ 					opp-hz = /bits/ 64 <216000000>;
++					opp-peak-kBps = <2227200 100000>;
+ 					opp-supported-hw = <0xff>;
+ 					required-opps = <&rpmpd_opp_svs>;
+ 				};
+ 
+ 				opp-300000000 {
+ 					opp-hz = /bits/ 64 <300000000>;
++					opp-peak-kBps = <4300800 100000>;
+ 					opp-supported-hw = <0xff>;
+ 					required-opps = <&rpmpd_opp_svs_plus>;
+ 				};
+ 
+ 				opp-375000000 {
+ 					opp-hz = /bits/ 64 <375000000>;
++					opp-peak-kBps = <4454400 100000>;
+ 					opp-supported-hw = <0xff>;
+ 					required-opps = <&rpmpd_opp_nom>;
+ 				};
+ 
+ 				opp-400000000 {
+ 					opp-hz = /bits/ 64 <400000000>;
++					opp-peak-kBps = <5299200 100000>;
+ 					opp-supported-hw = <0xff>;
+ 					required-opps = <&rpmpd_opp_nom_plus>;
+ 				};
+ 
+ 				opp-450000000 {
+ 					opp-hz = /bits/ 64 <450000000>;
++					opp-peak-kBps = <6451200 100000>;
+ 					opp-supported-hw = <0xff>;
+ 					required-opps = <&rpmpd_opp_turbo>;
+ 				};
+@@ -1458,6 +1525,12 @@ sdhc_1: mmc@7824900 {
+ 			pinctrl-names = "default",
+ 					"sleep";
+ 			power-domains = <&rpmpd RPMPD_VDDCX>;
++			interconnects = <&pcnoc MAS_SDCC_1 RPM_ALWAYS_TAG
++					 &bimc SLV_EBI RPM_ALWAYS_TAG>,
++					<&bimc MAS_APPS_PROC RPM_ACTIVE_TAG
++					 &pcnoc SLV_SDCC_1 RPM_ACTIVE_TAG>;
++			interconnect-names = "sdhc-ddr",
++					     "cpu-sdhc";
+ 			mmc-hs200-1_8v;
+ 			mmc-hs400-1_8v;
+ 			mmc-ddr-1_8v;
+@@ -1488,6 +1561,12 @@ sdhc_2: mmc@7864900 {
+ 			pinctrl-names = "default",
+ 					"sleep";
+ 			power-domains = <&rpmpd RPMPD_VDDCX>;
++			interconnects = <&pcnoc MAS_SDCC_2 RPM_ALWAYS_TAG
++					 &bimc SLV_EBI RPM_ALWAYS_TAG>,
++					<&bimc MAS_APPS_PROC RPM_ACTIVE_TAG
++					 &pcnoc SLV_SDCC_2 RPM_ACTIVE_TAG>;
++			interconnect-names = "sdhc-ddr",
++					     "cpu-sdhc";
+ 			bus-width = <4>;
+ 			status = "disabled";
+ 		};
+@@ -1521,6 +1600,8 @@ blsp1_uart2: serial@78b0000 {
+ 			pinctrl-1 = <&blsp1_uart2_sleep>;
+ 			pinctrl-names = "default",
+ 					"sleep";
++			interconnects = <&pcnoc MAS_BLSP_1 RPM_ALWAYS_TAG
++					 &bimc SLV_EBI RPM_ALWAYS_TAG>;
+ 			status = "disabled";
+ 		};
+ 
+@@ -1539,6 +1620,8 @@ blsp1_i2c2: i2c@78b6000 {
+ 			pinctrl-1 = <&blsp1_i2c2_sleep>;
+ 			pinctrl-names = "default",
+ 					"sleep";
++			interconnects = <&pcnoc MAS_BLSP_1 RPM_ALWAYS_TAG
++					 &bimc SLV_EBI RPM_ALWAYS_TAG>;
+ 			#address-cells = <1>;
+ 			#size-cells = <0>;
+ 			status = "disabled";
+@@ -1560,6 +1643,8 @@ blsp1_i2c3: i2c@78b7000 {
+ 			pinctrl-1 = <&blsp1_i2c3_sleep>;
+ 			pinctrl-names = "default",
+ 					"sleep";
++			interconnects = <&pcnoc MAS_BLSP_1 RPM_ALWAYS_TAG
++					 &bimc SLV_EBI RPM_ALWAYS_TAG>;
+ 			#address-cells = <1>;
+ 			#size-cells = <0>;
+ 			status = "disabled";
+@@ -1581,6 +1666,8 @@ blsp1_spi3: spi@78b7000 {
+ 			pinctrl-1 = <&blsp1_spi3_sleep>;
+ 			pinctrl-names = "default",
+ 					"sleep";
++			interconnects = <&pcnoc MAS_BLSP_1 RPM_ALWAYS_TAG
++					 &bimc SLV_EBI RPM_ALWAYS_TAG>;
+ 			#address-cells = <1>;
+ 			#size-cells = <0>;
+ 			status = "disabled";
+@@ -1602,6 +1689,8 @@ blsp1_i2c4: i2c@78b8000 {
+ 			pinctrl-1 = <&blsp1_i2c4_sleep>;
+ 			pinctrl-names = "default",
+ 					"sleep";
++			interconnects = <&pcnoc MAS_BLSP_1 RPM_ALWAYS_TAG
++					 &bimc SLV_EBI RPM_ALWAYS_TAG>;
+ 			#address-cells = <1>;
+ 			#size-cells = <0>;
+ 			status = "disabled";
+@@ -1636,6 +1725,8 @@ blsp2_i2c1: i2c@7af5000 {
+ 			pinctrl-1 = <&blsp2_i2c1_sleep>;
+ 			pinctrl-names = "default",
+ 					"sleep";
++			interconnects = <&pcnoc MAS_BLSP_2 RPM_ALWAYS_TAG
++					 &bimc SLV_EBI RPM_ALWAYS_TAG>;
+ 			#address-cells = <1>;
+ 			#size-cells = <0>;
+ 			status = "disabled";
+@@ -1657,6 +1748,8 @@ blsp2_spi2: spi@7af6000 {
+ 			pinctrl-1 = <&blsp2_spi2_sleep>;
+ 			pinctrl-names = "default",
+ 					"sleep";
++			interconnects = <&pcnoc MAS_BLSP_2 RPM_ALWAYS_TAG
++					 &bimc SLV_EBI RPM_ALWAYS_TAG>;
+ 			#address-cells = <1>;
+ 			#size-cells = <0>;
+ 			status = "disabled";
+
+---
+base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
+change-id: 20261214-msm8937-interconnect-054b4676d360
+
+Best regards,
+--  
+Devon Openheim <devopenm@proton.me>
 
 
-> The bootloaders power the Oxili GX GDSC on and leave it on, with OXILICX
-> off.
-
-:///
-
-[...]
-
-> +static void mmcc_msm8974_collapse_gdsc(struct device *dev, struct regmap *regmap,
-> +				       struct gdsc *sc)
-> +{
-> +	u32 val;
-> +	int ret;
-> +
-> +	regmap_update_bits(regmap, sc->gdscr, GDSC_SW_COLLAPSE, GDSC_SW_COLLAPSE);
-
-regmap_set_bits()
-
-> +	ret = regmap_read_poll_timeout(regmap, sc->gdscr, val,
-> +				       !(val & GDSC_PWR_ON), 1, 2000);
-> +	if (ret)
-> +		dev_warn(dev, "%s GDSC failed to power off\n", sc->pd.name);
-
-Konrad
