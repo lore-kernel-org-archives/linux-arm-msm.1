@@ -1,91 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.2.88.88
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797424459;
-	b=RhLPhJYd9JzvXZiYjX7Ip5Uz5PoUzrAYw434Bt8ZJ/R5Zxcb/QRw+dwwS/Uavlp4dnpm
-	 Rq2uqav4myfJtfT4hJ8YVvHoGSfmszAlh513pqAuNjq5TxVu2SfAyiNxMKAWyfFAroVDX
-	 BOJfmeb0gEfg8FY9wvxWgP8mEv7cnofyRrHp+yXrsmJk+W5HRpJJo50nMiaNnX7P1mNp3
-	 MWJJsI/c1if4j/KvfEQJO4cjCEO6KU25VptP6y3SGrVzSzoGB25qkW6NmYWJpyziaTPc5
-	 zmPdUHwfpQLgPP0RNUCeqYRRAIrijS3pDzSwRr6q93nirO85utvMjw+kBLoXUAY63WQ==
+	t=1797424664;
+	b=ZlIwOOXX8knBUv6oDYL/icJpBi+VcczwWsxfTbaRxjNWc+XEn1QCE+KCv4LMUnO2T3Xx
+	 fQEd+3XBZ78VPvCHxNl3lOrU33CZUTELch5nqi/8DV2vmpj4FYZCLzy8QQ/GhM9xfJ9FM
+	 XuFLKhjEghVF3P+iIOUng73E688T9pV6eI1G20eGGbR7BGMWH1wAVU+mTJpZ/D6/jteC/
+	 7VbryvijYy63xi0qqO6CThGvST0E3G5eDIcRu7rnyYtjfpBUCMpvn1Dovb7oH63oaIeaE
+	 TZaHUY0NOWE2MT5H/7iedcStwvNLklOtTamiz+h2jLvcHrEoHzrheXjslWBp67YypgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797424459;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=MYSTwtdfpPwSd6IZc4MU1fhgIssVM5fL4u9rGc6VRGU=;
-	b=VfnVsuhf5T9CHVRY7yWvhW8DxNkuP1AUWn7s9E83qqc/bFLoxoVdvQMpFUJEuSvPCM15
-	 22aHMxzIUq+AVwigf8uJgEmKjR0gvx3Rig+rXru36I2BS6O/mzbagRZe18USptoRRMBxH
-	 KSVp2APQPwwCaGcFUvRqbqbo0JljRfWf+nGkfRIPfmKTTueZ7qsUuaGTq9reVjohDXpJp
-	 Es+5o4WuUpjapSZh0O9ly/2iPzzX5+oYYjcZpJ3QYzlv9DFvdpwS1+qFxIAO/mXWTvGNX
-	 65LN/WtztIqORFGt9RIWIpZyPRE+Atmukbxzonao1mKnNbfZvdqwJhtYWYETtgHCT/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797424664;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:To:Cc:Subject:
+	 From:X-Mailer:References:In-Reply-To;
+	bh=SjGVfGQMuW/nj8J5R2jnex5MJHHmgzgx94+KenWELW8=;
+	b=3jZxyl1zmmIjxzyRNZWhpasqV4Lus9qmpi1+D7UH43lSUCDv6pGZZXgA/jWrqr/Yt7hH
+	 hLOTN1+pvzscPUiUNvFI1i6yCwpdxeKAoLhH8RjNTNZ/KnxLDRwOnGSqycsk5f0QH1jTk
+	 kgNDkASG/qJWr4OqsWqGfQjBrhUqdTptLsNw7zYVtL9ugoYzVAz+NyGlP1ZZQ90WFHTbE
+	 1mecLGvqXMI8/uOuhPnewRV5qa4ghspfFOl5iS+jHczC8Tv3Ggm5VN/dYpzAzPqLXXvxS
+	 0kFUR2IlqrjFk2RppEsPklYqoY9e2DeaqLSckEZYArAwnfWDHFdnKJ3HsYS5G5Kp11g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=Q7eptWul;
-	arc=none smtp.remote-ip=34.2.88.88
-Received: from sonic.asd.mail.yahoo.com (sonic-euwe9-0089.asd.mail.yahoo.com [34.2.88.88])
+	dmarc=pass header.from=fairphone.com;
+	spf=pass smtp.mailfrom=fairphone.com;
+	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=zJks+HrW;
+	arc=none smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC2FD606A320
-	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 12:34:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC2FD606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99C8C606A327
+	for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 12:37:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99C8C606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=Q7eptWul
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797424457; bh=MYSTwtdfpPwSd6IZc4MU1fhgIssVM5fL4u9rGc6VRGU=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
- b=Q7eptWulQ9H2oRUddn5lYfSIlxTg2mOBIijJSUZ7s4NkEt3FKIZ5hpsWyQQHQZyASFTBezotyeA
- QjbipjFM9zL7pHtnHI59UGZX6TvMq3yOObFc3HGCPeKR7i0yfMwzks79OaHlBdZV+WFQt8mOQInIL
- twuCOyaEnnh6T8X6ZFi47iSp/mrq6Bb0PL90ZJs09jmFO58ku/Ef1KZvO97gEmFqNtm1WlBGL/xk/
- wXtIkWnm15poyIoX4kxRSY1uxSKR2id7O3P4cdd1YZXpBTj+90uF1O0jxnwYp/AyMZB+/1kpTu/sn
- C5QXUfP3v5bwZOSjI3/5E3Y98yb3wCYd9zBw==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797424457; bh=k4QwuabTq/9x/YNHuvZBNYylRYVBG51CRxWSnRAgPM3=;
- h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=jzLZSsT/UeSAepmP53dX+/3kjWV
- meEbcz0qkPgDGVRpfvlJrT2dJdO2Y5B76UOZNdQ/zhX3YrJepiG6xhCGxyTFI1M6wT7r5SXOhDTmA
- i+lfsNB+2qUzHSD/nOwpy2tMluNcPPBGDG+GLD6NCUrA7hBOmIXNXA4iD0qDBMS72ZuTX/VyaBdKf
- 7t9hxAQYmBeMnvVZfs7ouaLpGAjawvx7LNZNrdsSQ73FMbW7RiCaT06ugV9rvToi5TeWpaBaDJUV0
- sfso13V5w+em1L+a5lkcZwCSh2VMgxOc3iC0VdUhvxXN7SqjWmiDwrg9qbCVchA2BN9DYYXjuqzU3
- VuD2/JA==
-X-YMail-OSG: Ys2yISQVM1noc9tABpFejgqXVlTa7TjgHDOdvncKipa8d76IPR5Ql_Cd.SkpoUg
- WQ0j4SktGgeZAVEsbnu.n4sf7V1OOKq0g9uC2nWR0z4.n3cBCgdn80WpHFEzzWwZZ92x58APufjt
- Ahqgco3SfAPTRbH440vjuqhcPWX3Ju1X0ou8AY6TwkfdkLl5IktTJZ8D.VDeGyjeb2nZPVkJFOi.
- XuECFiPG646soHVX31AFBg0ZTzYMqv2THSwJUY21J5MvTPzna5dSh0YBrRfDBqUWXRNMOLqhuhNu
- YvWJ84CdLwqXpkYEIHjnanVJZRWm6GdJrEV1813OEA5OWA4uXQydKeQjYFIVevPj8DqdVH2XHB38
- YFpyEnRJKyl0soZQALZ2exAvZD0tGa6K_HoSStMU7lT697B0iZ._k1Ey6OkgKAN8ICJ6fKoNbRRL
- _NoyZ4.cOzGohmLnLDu6SHBvpmwn7K4bejtqbO0YP9a.DDU6lV0ZhadTKyMQRXNVGlZ4EnIHpGX1
- scGITgdsdc_T.NnS.8DxLCKoCKos1HrKF2PfR0GhSOjESzt9DHpM_7m8zzGgkS7t3_e2JKVnDv75
- qa_.2wsZAh1yLFDTSMYHBdJ_CAtRdiTuT9z7h0MudzQ0Q0CwBHcvd3zAXggyXKJvLtiuDbF_rGjv
- VoY5r5S0uPfSSkBeBGN7St_XSyD_tq6poRx9KDI7pvFopMgtICSiLHfuJ2SoUofRYhDV0KqNu19x
- WcP38fpMV8gdOtii9zpiuWcLG0_V0.HQ3CI1SOzjU8x7OrX54yt7S9pf8LlG9.OO7Ry9X6VKgjM7
- z7wPIi6kDWitRQ1_R1hMlhJl6A6x5PZ18eWUfSfswN2vgeEvTRLh5NUGOg799FRp4yp8zzqgef5U
- 6pSxKFEHm4.rjRATCk5I6yaA_f.oHF8vr0Cpmu42doIfQNfuKDfyng1DF8Gr6PtZnwqYZiqxo1zl
- DFdbukyhtBuFE5G8y3DAHa.TRSm.2hkZ2pleZuMUB.6sVnz97_43u1nlmee95pWuPPfRfRavEuAZ
- FdXSgvadr4v7p1ec1jemxeo.kC86pRiOFnnsJW6ttunszMHRdfcGhy6QlAeDN0QZPIOHbY2TkHUC
- x62xJttab91yYJ3LbX4L5oU48Vh3t9yh74vGARaur2C1hejq0RZJ0oD37LMIV_5RcocmRcdmJK81
- I_ev7SjwtQd8x8bLDbylUND6y2UefxAnTzU.UJejJXBjJQEp10L2cmSKoPfYwKydoSfGWT_kJATH
- lAYfNNBMGOnHgHf37HIT5LU4PKIInaDHS42PVtYFxjJsOeb8emcxMYTNus86lUjN.hckIWgyUYEH
- RzJdLJwYQ_lo13IHnC5.x7OGCnPeb2lnBUWpbj4yO054APMDawvzwtJWOLi9Knj74hSvOP8AVaYx
- aoijsC1mr2JrYOppZ9FXDaP5hqdPdUYTQRWnSb8UwpWO2XqFdSplfjiUsZSMHWtk4C8zdp8IWQT5
- sXWwWYi_Hg7.YC90wCKcStp9Atgnj2C5sZiCiFwRjSihPELx4LqOpVdqeSi8glNqET90RVlnveWq
- omsNh717bQSgGWcheuMZGJz6Fzyff8.gWi9ffT2EXaXnv06roCkmogomHm2XW1dAds5EPW0NN0E.
- RcL2YujLTKSH_hGv9.Y4AVmx7wwOabHGMbLtpwwiryFm1tAPQsIfFz1WNSGft0De6Iu_GejdS4vx
- im7luRPwNpyK2nJjneIj7nuPti_HMDB_zL1Og7MHROx.aZPqrRQczA0_.foMkLuygztWMbiCsnO3
- CXyICM2Phms6efds3EgBgC97SzqAxuHuft4APjgFHwfYu9VZW5ZEiEQjH8leJgBFtFi_kNTYAZd1
- SskJZaCNuKprUOIyU_qEahl2QfiJjzOHcM4AHIb9fxsRaI0Yg9ISovw5zZ8rbdPuTuBNx2wscmjk
- rLM8_PMsVk6xA605CsNtxjUS7mtmY2jOleGpceu5mg9GjMPvnUbqXu_fzQ1MWYQ6.Cz92Aq1Lk9i
- USki5CkFBEef8QFZPKpTyXg--
-X-Sonic-MF: <serdeliuk@yahoo.com>
-X-Sonic-ID: a2fac144-5a62-4413-8449-2c1de0c2ada4
-Received: from sonic.gate.mail.ne1.yahoo.com by mail-asdoutdeli-p-cin-euwe9-prod-sonicconsumer-svc-101 with HTTP; Wed, 16 Dec 2026 12:34:17 +0000
-Received: from dip104.lsn.ir2.yahoo.com ([87.248.99.113])
-          by hello (SMTP) with SMTP ID 29a77adcc9f21aececbfcf9e99c26ea7;
-          Wed, 16 Dec 2026 12:32:15 +0000 (UTC)
-Message-ID: <e6e83126-47cd-4884-ab88-e5ded4c72d1d@yahoo.com>
-Date: Wed, 16 Dec 2026 13:33:15 +0100
+	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=zJks+HrW
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b8c60e0d39so2608063a12.2
+        for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 04:37:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=fairphone.com; s=fair; t=1797424661; x=1798029461; darn=vger.kernel.org;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=SjGVfGQMuW/nj8J5R2jnex5MJHHmgzgx94+KenWELW8=;
+        b=zJks+HrWebWpRZjY9yTqi/55n3T9pOGQNDg3fR5yWg0bJzyF987OOce6kT0AcorFl4
+         5o8CM4LXcWV0/Vhvc9XAQXB8Yks9NKHg+p3WndgwO7oCvl+QUlXWu04a1V8fExg/Ryrp
+         /3Ohbj0Z74THey9M0oXepu8U1smhABk0SYJBGFNyZJ1FGgxWRSQtswJ4qzK5/hvIZbr1
+         jVpGXuJ+f6GEAPsSMrAUisY1emFSTg2XNHW70/eUZlG1M7Gk8ehsGkjEVIUnq9BWdevB
+         KaUHo+0Z1oGtG5lYOZNyuG3JXyoBAVW4dF0vjg6E2XMHFw7smm+RiXgCDIlb2dusPFpY
+         vH5Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797424661; x=1798029461;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SjGVfGQMuW/nj8J5R2jnex5MJHHmgzgx94+KenWELW8=;
+        b=Zr4dJ18QNrgw/4VRorxAFcWUnQbGpQBupaidSJtOC9UfYwT6fahhg8tE5+P6gnmR8q
+         9ula0H+3NG3b8PyK/FEa976IzPNYvWpNI7j2VIRUEE6U1aKhmM8xBlf51FesmbwRPT/v
+         U5qsLv790J8VixX4QdUQw6gdidAh8EDBWM+GLbxyIw4c6m7CTf9XBiXLjDplrtNuta+9
+         YoYI0/t5m/t8AsKlGNON6UpmK3aDaLSR6Bvw3T0FCWh9Mh9wtJZVl8KcLWULuD0l2LeU
+         NVBh7HJjzm9kmm/Epx7cGzKeYS0YcxJ0s6zicdvsFoy8fMgrl9Ar8Or7c85gbZgUzh9n
+         nRlg==
+X-Gm-Message-State: AB4q+uFwDA+2PMS47b9AuxGVCitDFbhqZPPJ9wNzCzRKj3aevha64EwY
+	LGRDr7WeQQNUwr+V2i20gw7VUXN7ECyqsSoXTAV9CzuHJl53Fhvlmj8DX/5lsbzO26s=
+X-Gm-Gg: AZFdTZe9/Vu4h9HgukkHAF0nPBnVBcK4+4TqPSf3VzDako1Zw7vMkp3VycYA2KJJTAO
+	4E7zvQRtlEmo7b2f+pkOQg6gZIlqbiklad3GedKDKik5QGu1bKrvTe0ONCaPEOtR9+tqvbSdGiH
+	28VJVcyz+QRBITNsdmNqGDMlDIMiAhfxkmR44pF/C6wBmMG6UXDdT1slG+nAPxJtQL5MNM6v5Mp
+	19CyUIgwycc0NkDa6JByjaqkPRCyUgnw9tjRRChh3nTcRyaNpkqp78vM37jMqUcvKUl8il42+m+
+	IqIFX2XGeVT0LOwBKJZozBJ1vIXgizPnJGBvf6A8H4N+L6TZEOU7FPmRPZPAe490DzLkUfO9VGR
+	J+/aBQMJa63J9MAwKUTBhGYZM4KouvQw9Z2lb7TN3feIfKmHuWmVX/D6KRAQ+26VaGb0CEEAMOg
+	tA/Pny927FwMt9pi26ZZbsk5uq4W0bjouCoavmteXmfaBVB7pDd2k/Fqb3kNcFtnn35IHTNeWE8
+	jS0oO3S2ItAC09DNXWHDAw0FKnfYuxFZc35SIZcZfxc1VUbJWESFdw7YoyTsrucO3OdubtnWR/7
+	VpN2xxNd1Ep7nNaCM7zil+7X9lkV75lzbeH/6GtdI4Ocq9TZwM/eXWDvpqj+4FOrgeAZ+kdrVGs
+	CX13BSGwckTZKr20x2lw=
+X-Received: by 2002:a05:6402:c50b:20b0:6bb:a807:c915 with SMTP id 4fb4d7f45d1cf-6ca76518842mr111700a12.9.1797424660945;
+        Wed, 16 Dec 2026 04:37:40 -0800 (PST)
+Received: from localhost (144-178-202-138.static.ef-service.nl. [144.178.202.138])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8063e01b8sm1773053a12.29.2026.12.16.04.37.40
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 04:37:40 -0800 (PST)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -94,51 +87,72 @@ List-Subscribe: <mailto:linux-arm-msm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] platform: arm64: Add a driver for the EC of the ASUS
- Zenbook A14 UX3407QA
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: platform-driver-x86@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
-References: <20261216-b4-asus-hamoa-ec-v1-0-54a0ac6944de@yahoo.com>
- <20261216-b4-asus-hamoa-ec-v1-2-54a0ac6944de@yahoo.com>
- <f13ada18-ddbb-4135-8dab-b1653004a7ba@oss.qualcomm.com>
-Content-Language: en-US
-From: Alexandru Serdeliuc <serdeliuk@yahoo.com>
-In-Reply-To: <f13ada18-ddbb-4135-8dab-b1653004a7ba@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Mailer: WebService/1.1.27227 mail.core.serving.mcws.prd.acl:role.token.mcws.jsmtp.yahoo
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 16 Dec 2026 13:37:39 +0100
+Message-Id: <DNM5V5CI7I18.8OEMS240JX6P@fairphone.com>
+To: "Konrad Dybcio" <konradybcio@kernel.org>, "Lee Jones" <lee@kernel.org>,
+ "Pavel Machek" <pavel@kernel.org>, "Griffin Kroah-Hartman"
+ <griffin@kroah.com>, "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski"
+ <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Fenglin Wu"
+ <quic_fenglinw@quicinc.com>, "Bjorn Andersson" <andersson@kernel.org>,
+ "Abel Vesa" <abelvesa@kernel.org>
+Cc: <linux-arm-msm@vger.kernel.org>, <linux-leds@vger.kernel.org>,
+ <devicetree@vger.kernel.org>, "Konrad Dybcio"
+ <konrad.dybcio@oss.qualcomm.com>
+Subject: Re: [PATCH 1/3] dt-bindings: leds: qcom,spmi-flash-led: add PMI632
+From: "Luca Weiss" <luca.weiss@fairphone.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3-dirty
+References: <20261202-topic-pmi632_flash-v1-0-b4a092729377@oss.qualcomm.com>
+ <20261202-topic-pmi632_flash-v1-1-b4a092729377@oss.qualcomm.com>
+In-Reply-To: <20261202-topic-pmi632_flash-v1-1-b4a092729377@oss.qualcomm.com>
 
-Hi Konrad,
+On Wed Dec 2, 2026 at 6:00 PM CET, Konrad Dybcio wrote:
+> From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+>
+> The PMI632 flash block is a two-channel variant of the PMI8998 layout.
+>
+> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+> ---
+> NOTE: there seems to be some connection to the charger in downstream,
+> seemingly throttling both the charger and the flash under high load.
+> Implementing this may impact bindings in the future, but doesn't seem
+> necessary for the immediate functioning of the hw.
 
-Thanks, that part of the commit message is wrong, the temperature page
-is there with a different layout. This series only does the backlight
-as the temperature part is not ready for submission, so in v2 I will
-just say that 0x76 is missing.
+Hm, I'm not sure if it's a great idea to have this without these charger
+bits...=20
 
-Marc
-On 12/16/26 12:50, Konrad Dybcio wrote:
-> On 12/16/26 12:37 PM, Alexandru Marc Serdeliuc via B4 Relay wrote:
->> From: Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
->>
->> The Zenbook A14 with a Snapdragon X1 (UX3407QA) has an ITE embedded
->> controller with ASUS firmware at 0x5b. It is the same custom ASUS
->> interface that asus-glymur-ec uses on the Snapdragon X2 models, but the
->> Qualcomm derived interface at 0x76 is missing. Its version, event, RAM
->> and temperature reads return 0xff or wrong values on this machine, so
->> asus-glymur-ec cannot be used.
-> 
-> Did you throw a clanker at the DSDT? The Hamoa ECs generally need
-> a temperature *input* from the OS as they don't have a side channel
-> (unless the manufacturer only relies on an external thermistor..)
-> 
-> Konrad
+Quoting downstream commit 103b127bfb9bde7e65e3bf49e439d88eeec36822
+
+> On certain PMICs, Flash has a requirement to limit VBUS at 5V when it
+> is active. This is to prevent the VIN_FLASH from seeing a high input
+> voltage. Add support for this by forcing VBUS to 5V when there is a
+> notification from flash driver based on flash_active power-supply
+> property.
+
+So when charger is active at > 5V, then the flash could easily get
+overvolted? That's my understanding at least...
+
+Regards
+Luca
+
+> ---
+>  Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml | 1 +
+>  1 file changed, 1 insertion(+)
+>
+> diff --git a/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.y=
+aml b/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
+> index 3bfa24ff58cd..fe72588e0d24 100644
+> --- a/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
+> +++ b/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
+> @@ -30,6 +30,7 @@ properties:
+>            - qcom,pm8350c-flash-led
+>            - qcom,pm8550-flash-led
+>            - qcom,pmh0101-flash-led
+> +          - qcom,pmi632-flash-led
+>            - qcom,pmi8998-flash-led
+>        - const: qcom,spmi-flash-led
+> =20
+
 
