@@ -1,111 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797502663;
-	b=3VzjK9FNfZpbkvsLyo7MnLNZ7U+5oVHoMGpTjzf7BHWKi7pH399DQHbPfMvAfSBhyY8C
-	 yOtcvyMQ+tTDaN8Z+Zmv/DmWi/EuZRNP5XiPwTZlS4ncnUEHuqp+EWNV3IkxEYP8V/CyN
-	 +DoIcoruSCnRAR66AMxrbC1QQFpXfnUqTMyJPXHDcNcz5Ga+/MeWCBb5NvskiKSB4h7MS
-	 zDnd91I1RVRpsqEBuGwYlvNjtBMsMA3h6/xilO+htjud4iLhVQcKwJ9Y6jts/AGJAOnVA
-	 5M2XzoqJ7A4ac4AfQnKq9dNNwfTwzM3GMH2BnzNFDIea6F9TTfyihpk29Hh11lDgAQw==
+	t=1797502788;
+	b=WzgbsX/wklS1/DpCuZxKab+SFVVcQIzn1NUd7agncLJ9S7XZAU8FlwVgiA/YtHEpgefz
+	 DEFUzYT7GqdXRnjoLbJOc2vTqLG4MlZcJpAB/xsNztFvkCgkonluU3JZY6JIonemEC3EL
+	 IsEeSC29kvRa9+RQyEnc6bTk5u65LCM1IIsgxTVCKHJ2R7uv9iTRmyk9qjPZ1ybEsjMKj
+	 EbkojZYVcBDZsVz9RQ+f9zRrO4CaAt+i9YLZammIqvoq+pjvpLIbqzS1op4EXsAwYP6hR
+	 oe8IQ0gs4erYcEaTVsTvk5ffEGGpXpoQeDMDJe0ON8zikJXMIcgfQkTPm+ssXUtnpKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502663;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=HauGxkDczullf9HnOOB7qhHUNCzeDel/zHL5UfNxOxc=;
-	b=eB8+7dlI9naydlDbMIZI0dYA212bAWuyG6ve6FTh+dhUalDmgCcOd3+jTuwu8o3TRvf+
-	 O5D7id+9yQTakojFa9cXik1Yn75Lw4H9uKj2AyZYrLx4l1Th2SRbp1Hz0Pyq5MWu/N6HZ
-	 FM7ZI/lvPoDgdufoU4rtH+EV4AqxXSXYZ/w3bfM6MiZqebenx3qL9Iagogkxzy0d/GtTN
-	 d1UEAbikbm9bcQ1FELNDJusfRkoRoiZq/pcSNv0XR7zrIh6Jiu9pgEg6U5clWULtpzZsk
-	 TbTFPgItgT08tXowU7hWkIgEsOwAiSoV/X/+3oUtm2/zi7ww78rOx8qBZR6u/xmZv6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502788;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=iBr9yL6Tr/ErMbkSOQ1/5DkkhoK37eXg1flpQ48qk6c=;
+	b=L4bQFRZQFEaW8A8k4OUPxY3QEB6hCIOiax2ypihqu8RCSK6/bX15c/IGuSg/K7naSyoy
+	 7lFuCaYvy3zxScJCnouTcYmHEw7CvNc+Bq5WO+8povBIgmUYORCyPjZO1hSirDvc8Srke
+	 wuxEEfIEsKH0fapP1NMyUXlrYpRyOLiPu0IIxgVMGp6dU6Bx6CohqQ+sp3TCT6jWxAr5X
+	 Sjzk2nRkwS7tIEPphc/RVrfWEy9iyNUd7+rpkaKWf/FdV6N1pRXiMEfVYftwekamU0kh0
+	 zBSInB9tdOgVJYjb8dGvix3xybhaPJoH8AoJlg/NPGBT9c23ZOFYEVci8MgOMArLIig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=akrsb+gr;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jh0hWz8Z;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ecOq040i;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EE70606A334
-	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 10:17:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EE70606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF9EC606A689
+	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 10:19:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF9EC606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=akrsb+gr
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ec2a0d4014so271460f8f.3
-        for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 02:17:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jh0hWz8Z;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ecOq040i
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH9iWfq3860302
+	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 10:19:46 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	iBr9yL6Tr/ErMbkSOQ1/5DkkhoK37eXg1flpQ48qk6c=; b=jh0hWz8ZGsz3gOup
+	znQMavbFLQSnlTqQ22Txc1qOy4FIFEvtA4poJXa9zOzyqtQnkSk9bPxfoF2Wv+Tu
+	yhn3ScE+AJE21d9AwCqFzMESpAazaoEGlrxUXeOgeendIhqPiExsbVtrX3dVTliN
+	2gvqpxq00JlQ0k0UspYjDWCPI37WHxcGVcCn4LzxXDT4Cxus2B2Tt1xUO1JHQuBq
+	lxBo4wMkf4TjMnRo9UonSgNkXcyKVcXsGH3QXns/uTLEHpehzUoD8chSfc+ZSjG/
+	A39hM+t/CWzwWHoJKq0UI0LGJynbowktbQu/RJCdBgK5HfIvRR9dpTBGHu/tBIDX
+	UySyrA==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmdce85bb-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 10:19:46 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55eac84f7b7so1627301cf.1
+        for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 02:19:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797502661; x=1798107461; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HauGxkDczullf9HnOOB7qhHUNCzeDel/zHL5UfNxOxc=;
-        b=akrsb+gr06cji4HlwaufoKzCDlixBFfku6Fxlwn/cEc3IUIR8IgO+zZZo+JsozhLEQ
-         aSi+QWgXCIjhhVMebLdhmXqDf0ObmfhmCAU85uJ7sTY8bXNPH7/z6QvwuijDTyrN9dpS
-         WU72YjLx2DgV4yL9ugF5rq9x0zePbm7/LAH+yISMcXR5lJPHIMWZqPaMRvr8e0pdWv9D
-         0ryHYvlbZ8F5Lv9wA+IsuO+xYgJRJkf0kW4vyZKrg76G8uLaLibf6paccDu6hM0JvQVU
-         rUJF3S58FaAx4Sc6nu5W/bP2sFID8AD7/2iGPkyccrcfgCX+4dleIlGQixz+9+B1b/3z
-         bJng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797502661; x=1798107461;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1797502786; x=1798107586; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HauGxkDczullf9HnOOB7qhHUNCzeDel/zHL5UfNxOxc=;
-        b=BENC6lDUdXiu6ICDWGk9N6+gdWODxm1wF/NVuvdWcZHSp9Rddir2Q1LRIGrgTNSQ10
-         UeFOMbZlON6yEs2L7Kyl1MzQRqEdpzt9TznIu6OY7cmxzs9FKMW0RBXaS5r+x7GOChQW
-         pbXxLlw08koEv1cqeTqA0HLH7fRmp76cDnVlcYJL6Q28+PhIBJXO8G49FE5TmCN7IOq0
-         +c6fZvj33VbCnnaV8FM80JpYYLRG+T7ryD5yGSACdaHo5hgljG9vKyRzxnUA6v64gQd+
-         Jv084m7+E6260ln/9kV2urynNueSzHS8SVmO/LYPEOah+ouJ5aLkX5g48UShvr8e9WFg
-         dBig==
-X-Forwarded-Encrypted: i=1; AL+hErExm8Zg4fjhLJHjAm9GFLCYHh6C8IJEjoycSkSPRFubFr9+txC0rFgFzME1iIybOnvhI+znzM+lw5qOndEQ@vger.kernel.org
-X-Gm-Message-State: AB4q+uFvTNiPiUEH7qNZaAn/SALPTal5ObBPOaFQRsLE4UnS9yuAAqZL
-	x00BQMW4/D3XdE5C9X8fT3Xy3Yg6XaNAGPli7tE4jYnV9a7kneOi3PYk
-X-Gm-Gg: AZFdTZdI+D8/GycUDqv8nK/SXHoLLzh7vQ2/LkWshWYmEcAncUCb6de6L3jnTom88fv
-	zcwQKZmaPYxjoojWHWbc3Fqr8aL8uiuGjhJV5T0XGMWCefiJpzV3m4z5L2OkzhI6eDrxiOGoGC2
-	XiyFZjXMCcij5yyjdEswqH0L6ANfjaUMM7pnhn+XOZ1AeelXb3eb+OfH3k4dUgOWDUf+56nLS1Y
-	vqruD5QWPAGtGUleSk2gqNZiLqFTebV8eKUWVljqnqOIy/Wfu7GrdR9WZ8cAB2fJgiu1mXkYDhG
-	Z4oblHf81J6OcD328fjxhRxhWKYFNfVBe7ldzxFF3emQqd2S1mD86fGxvag7r/EkKKDmxTM/8Cy
-	rqPuJREY5YZI9xwKmy/Ejp5L0BxQIuAY++AbpPATf0h8JY5IqsvBgklX0NxHQX5eDxb9DKEgIFj
-	EnJ1CULuGl4r9sd5JLj4UP60vlnvBSYTsnXx8GJwCySpqjdid56tXpseNUgELtTqH0CDLj8r+yz
-	TB8B+fJwUOPfsIzUn4anAJnqBFsGi/AMCnSCVkL0bRNRQMAzo1F1T8ZsPOkI+JILA3weEmkGTcX
-	HujgbKxzMnzQDAE7Y2RYN23Nay3ONFYLHGot2pbIMDqOoN0jg8gqtopfBiIlArYeGPaZNaA8zIx
-	qPwMSSeikbXqwbxnTnwseVmN3rmVifgCwbQbZ9qyCmscEfFC4TcGmLXO/0pWK3/xb9SkwqBxtxx
-	MO7T5mu8BcBiWATQ==
-X-Received: by 2002:a05:6000:310a:b0:4e1:934c:e029 with SMTP id ffacd0b85a97d-4ec1de5bea1mr2425916f8f.30.1797502660830;
-        Thu, 17 Dec 2026 02:17:40 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e7f7sm11681823f8f.9.2026.12.17.02.17.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:17:40 -0800 (PST)
-Date: Thu, 17 Dec 2026 13:17:36 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: Richard Cheng <icheng@nvidia.com>
-Cc: bhelgaas@google.com, dave@stgolabs.net, jic23@kernel.org,
-	dave.jiang@intel.com, alison.schofield@intel.com,
-	vishal.l.verma@intel.com, djbw@kernel.org,
-	karol.wachowski@linux.intel.com, andrzej.kacprowski@linux.intel.com,
-	ogabbay@kernel.org, yangxingui@huawei.com,
-	James.Bottomley@hansenpartnership.com, mkp@kernel.org,
-	jeff.hugo@oss.qualcomm.com, iweiny@kernel.org, ming.li@zohomail.com,
-	carl.vanderlip@oss.qualcomm.com, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-cxl@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
-	mhi@lists.linux.dev, linux-crypto@vger.kernel.org,
-	qat-linux@intel.com, dmaengine@vger.kernel.org,
-	linux-media@vger.kernel.org, netdev@vger.kernel.org,
-	intel-wired-lan@lists.osuosl.org, linux-wireless@vger.kernel.org,
-	linux-nvme@lists.infradead.org, linux-scsi@vger.kernel.org,
-	linux-staging@lists.linux.dev, kvm@vger.kernel.org,
-	virtualization@lists.linux.dev, intel-xe@lists.freedesktop.org,
-	newtonl@nvidia.com, kristinc@nvidia.com, kaihengf@nvidia.com,
-	kobak@nvidia.com
-Subject: Re: [PATCH v4 0/7] PCI: Guard device accesses during reset recovery
-Message-ID: <ayO2wGVKedL8oW7a@stanley.mountain>
-References: <20261217091617.24097-1-icheng@nvidia.com>
+        bh=iBr9yL6Tr/ErMbkSOQ1/5DkkhoK37eXg1flpQ48qk6c=;
+        b=ecOq040iyQBURM8c9RHSD+MdvXXXeL+eobRcMLx/iESmsNFD8Le3PMEZu0117ZcFAf
+         BXiSKks77B/w5cu0RSyaCmZKZGbJQyituTt3h46iNXEuuE689tVSlqNM9fwJI9KKbBSU
+         WMZO0MPUwUNI14rGoGekNGgMTHxeGowAHl0xzodOOvSL8jvVv8s9NSx6gaULefrMnBoC
+         NnGZckDIgAbZNjy78AyycRIJh5g9rJjIgFQl0Na2PQMydEozg6QjzgKo8CocZmKp7qs3
+         KmDgoNvjXZkPP1tWcXQYU/hnomPEUBa/rZ4NRMlvODMVzDz+KkGdRkzR1NKxkRT1j/Ta
+         bGIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797502786; x=1798107586;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iBr9yL6Tr/ErMbkSOQ1/5DkkhoK37eXg1flpQ48qk6c=;
+        b=KBW2kKDaGC1TdajwlAo3cDqijhAKfjSktiC9FNKcwVj7Z6eQj9Z8rg31VJJL/p9FSu
+         BJiUaFEBlGMpPPt4tETzrhPueYWTgjqmgtoAnQWn6b5yJcjAXMmiaDrbu0bNsMWBwNR1
+         Tsb8rbEGrNHirfSWf2o+bu66uy9BWB7bfhZ7+UCXhem65hMEDY6xwW+Hw+4MdysBbkZy
+         fFxvunaWEa6P19CnOtU1b3FADmLqhGmT9zW1qj+A4LYOpNAPAN8yxfxigQQhwOYNNU5j
+         6x1fFrro34oQVBuwY1TWHUNF6A0Ead/F7Rg4ex7XHTD9eGagQDdG0DoLIjkW4UjqNeEl
+         4YbQ==
+X-Forwarded-Encrypted: i=1; AL+hErF3pnRsqRL9nhU8wa4y1z6wBm17kjrzDuRuvkZ1ovTTJMmpwm4AsKukYSA3sT0xAeo63deREuy2KgqFcNpn@vger.kernel.org
+X-Gm-Message-State: AB4q+uEfUYA8wR72SBai9U0XozUmL4jv/KqjzpSu4VVinGv5h7VCY5tT
+	Ap4wRx5zIsUZkZsWI/3Xg3JDvVCEuNc2Moz4uwBkFOUn2sKRVRn9Hed6WHJ0XziwxA4FbpCWba9
+	6qYs/Ubp0xVGlrPOUuZJty1p5FC2IpneA7b1PX18fndEsTFMA+W2A6NErFvAt7wq2i8f5
+X-Gm-Gg: AZFdTZfKePVtys7K6MlU25l7BtMwrCdRTF4xbDuVMpf1eljla1P9srd0t52tyhIquvG
+	E10Pyn86U+oV133CXHlhTxGYpbQAT7RMUId3zm0Z713xvhoNsrVbK2ESBuMo9Sjvpw+7et3XAiz
+	ZLdfLd4kG0cT3i5YWIeebYzdHrciqzEa+LFSj3Ka2qHIBhQdknRc4PxpwAd576PEa7/4xe/qps1
+	wfQpyKfav5eh+vm5nfVfmwX1fym7EY13zZB05NVobmukmUXh9akaWhS9p/h6c4YBi4HpF1U/tNk
+	ELU2jR/rAH69Z2p8emdCjZjULq6FrzQNy2spk1EvhGbvzhgO0j88a8HU/snmKQF9D9jB5wMeijx
+	pPk0n3Od3wEGGsQbeFmT8To5WEiIRC+eZqzvI5BnfcL4IyWlNm4uOoAdLcR/myGeRypIKl/1qB2
+	kkktZINw==
+X-Received: by 2002:a05:622b:308:b0:560:52f3:488a with SMTP id d75a77b69052e-56052f36336mr15698911cf.4.1797502785811;
+        Thu, 17 Dec 2026 02:19:45 -0800 (PST)
+X-Received: by 2002:a05:622b:308:b0:560:52f3:488a with SMTP id d75a77b69052e-56052f36336mr15698541cf.4.1797502785276;
+        Thu, 17 Dec 2026 02:19:45 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cad1e1sm160859266b.5.2026.12.17.02.19.43
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 02:19:44 -0800 (PST)
+Message-ID: <6f792e6a-aeec-4c08-9ec6-9849d2a3cb7e@oss.qualcomm.com>
+Date: Thu, 17 Dec 2026 11:19:42 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -115,43 +116,66 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217091617.24097-1-icheng@nvidia.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] usb: typec: qcom-pmic-typec: wait for CC debounce in
+ get_cc()
+To: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>,
+        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+        Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, linux-usb@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org
+References: <20261217064531.71725-1-vladislav.poplavskiy2004@gmail.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261217064531.71725-1-vladislav.poplavskiy2004@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=NrhE4MdJ c=1 sm=1 tr=0 ts=6b23b742 cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=c92rfblmAAAA:8 a=pGLkceISAAAA:8 a=pm3m0HoLrGt0j4knT8gA:9 a=QEXdDO2ut3YA:10
+ a=a_PwQJl-kcHnX1M80qC6:22 a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-ORIG-GUID: SoT5LfgPi4fFo_6eY1O9KBTy8Rn3JGnk
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA0MCBTYWx0ZWRfXwXm8kIXlJ7El
+ 2PfDqpRUuXoIRvUwGtSgAfHqem45vaYwb9XuU/q5ft6Y9iPBP678MU4QbkM8ckOmjs0ZTDsOxgY
+ uXf0BS4vu1g2p3j7Pggu+pcqIov95M4=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA0MCBTYWx0ZWRfXwCTun9D52MBp
+ lfeaJgfe6DPv6ZCPo62vjmlRtR/qO2ICd6kX4QJYiB10Q3LX7awT4VyQafqi3023pcZ+uP3/+ei
+ szriVZVGX361FaxVQ0TcipPv9MfZrRZJahB36hZLu1Iv0iqmxSGwjElTMCzft86r0cjETW6wRWV
+ sBBl2V/eXzhOALv2wFhSu8PJ2eo4kHYBprzbzq63GyeQpFH2pZ2k0OWoKU4Kzqu7w7YjdApK1UB
+ Ps8YJprrtrQZf4kRAry2m8Tq1I89Ws291LeA1IFcUlQaNb3iS5k1bdD7+Vs2Z5OC7iF9lWZs/yH
+ rrqcd9Vu0eSOZ72wS2QnVLGY+D0phHrgGAuTvuppgfwAaIsSt4u2DaxBH2dcV0DcWZIW9Hatjyz
+ ztlwv1De4QMa73GOuzLRx/WuTKJcThRcON4BQ/qYQGXNZA+Fuw3/e+mIl3BwcPE+nXo/gzlQ1x6
+ H2uZc8k565mN0y7DSow==
+X-Proofpoint-GUID: SoT5LfgPi4fFo_6eY1O9KBTy8Rn3JGnk
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 malwarescore=0 impostorscore=0 suspectscore=0
+ lowpriorityscore=0 bulkscore=0 adultscore=0 clxscore=1015 phishscore=0
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612170040
 
-On Thu, Dec 17, 2026 at 05:16:10PM +0800, Richard Cheng wrote:
-> PCI state restoration may proceed even when a device is inaccessible.
-> Accessing the device in that state can cause additional errors,
-> including Downstream Port Containment (DPC), as observed during
-> MSI-X table restoration.
+On 12/17/26 7:45 AM, Vladislav Poplavskiy wrote:
+> A Xiaomi Pad 6 can wait for VBUS instead of powering a USB-C hub. On
+> the PM8150B, all eight zero reads of SNK_STATUS came after CC_ATTACHED
+> was set but before debounce completed. The upstream driver interprets
+> zero as default Rp and reports a source to TCPM.
 > 
-> A PCI device may become inaccessible at any time for various reasons,
-> including surprise removal, power failure or DPC. Therefore, checking
-> device accessibility is inherently racy and can only be done on a
-> best-effort basis.
+> Report both CC pins open until TYPEC_DEBOUNCE_DONE is set. The tablet
+> powered the hub on all four attempts, and all 18 SNK_STATUS reads with
+> the powered HDMI hub showed a valid Rp.
 > 
-> Reset and state restoration can fail independently. This series handles
-> the case for restoration failure, while leaving the reset part unchanged.
-> 
-> This patch series guards the restoration of PCI device state with
-> accessibility check and propagate the result so callers can decide
-> how to handle the situtiation by themselves.
-> 
-> The series is categorized in the following way:
-> 
-> Patch 1~2: Report inaccessible device and propagate the result
->            to the caller of restoration operation.
-> Patch 3: Pass restoration result to reset_done() and modify
->          the drivers without changing their behavior.
-> Patch 4~7: Modify the driver that will affect their original behavior
->            due to inaccessible device.
-> 
+> Fixes: a4422ff22142 ("usb: typec: qcom: Add Qualcomm PMIC Type-C driver")
+> Signed-off-by: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
+> ---
 
-Part way through reviewing these commits, I realized that maybe the
-cover letter explains the motivation and it does...  I guess it's fine.
-What's the story with the MSI-X table restoration?  That one mention
-that something occured is the only description we have of the bug...
+Please check out the sashiko findings:
 
-regards,
-dan carpenter
+https://sashiko.dev/#/patchset/20261217064531.71725-1-vladislav.poplavskiy2004%40gmail.com
 
+Konrad
