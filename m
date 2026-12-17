@@ -1,40 +1,40 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797533364;
-	b=WRa9q5Bo9ZgR2itFVs4lnYtHDFK2uKZdof/CFJ6/tqZTWUdqvGO+MpQXj5w38BoPWbkP
-	 pLgaOQdDUtmK0yE2ffQ/xP0Qhh7qa+F+SeC5tukWVOkyCIjU9DX1mq/szC8kklAvrcwaH
-	 u4r3MBtLSafG+DXnqAAY6UdOW5Wv2Y2zkQnsbYdci+Q3YQUZLu8Q3KZDMVhTM71GXRbLL
-	 SM7It1Gb8isHukGGQYiMgc+4p9aXGqVOgrbd81YBaXsVT/hQ7kkbgbgMI76UOUgOpLcb5
-	 C9tZ97HKT8Gf9DP6fxDmzaFbqcaONB3ehk3ido2C3Yx/TQmi6QXhEwMFY29HcCOVHxw==
+	b=BrKPBOrmXIbVeL+VmqNIg6c7bF7g7VA/0yOQzXPXSc053eCi02WYLOf8VcJ4mCIJ5K7u
+	 n3vAVgULU3wJmoPf4HHINwYm6jXSsnVqJU7xBAvEWx2pb3L74OnRmV42LsvBbrDm7q9Vp
+	 9RBEHzjYv8febNkvEAngkRwYtOR8LtDF4/Bqk2lVM9ugevpgwOokLtWjzAWwm6lHyU4PO
+	 ICxtEljOnAWVJo58NEYWFoXAtTIiU2+zWHUSahOZc3EIzXnHatbTEw2uLPZDHvlor1hCE
+	 E3aeMoaU79ztibLBkN4megVkwpCgpp+4+FCdXq8qpDzLT2Gp7WuAmhpqmQlWrBV7KyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797533364;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=u8ONhVSGmg/jnVoKWQxU8xSZ008tnUF62hos7wjv6xI=;
-	b=qHHhBYCy58Uuoh6fis2YISi/aE7bjskiKguqsuIz8NKtGz29CSnvH6fhvA0ka5xmm42O
-	 jDYUropv9L4Bd5fb0NGj7SQws/XHeRDfYO7HVv+gikbVobVP2cmmKVFuA8t7nlwghT9uy
-	 mFIQFKlRgRHqeLPcqsvW9QRXtaPqB76Xqj87ZqI2JXWUDdezsw29VH+Axttdag6O/Yufp
-	 9Z2HeEzdpsFFHUTcAR/RVzYF0RFXAxYaVNmV7IuTW3U9cSOtNaM6kui2V/4bHBtjr9Xda
-	 d1GKa2J9tsnO+SsJw96cqsUoQIfxrwL/DUPmGAZY/Hzmbf+zFIVCAOQfzGtp2DES38Q==
+	bh=r7D+CdJrv9iH5fnwqZ9ihKlhM01xiRDErAGaJmSC7XY=;
+	b=vW4fkGBh8lk1g0RtnjGxtTqf5MeVEuTrUIdsv6TIwcAjYjQ7PKlm58SViYd+DdHSCWUl
+	 EpJppRpP20b4CpQoW9Y8HmUejTNq/RxRozY+LYvTzJfK85UYNk+fGusuVGPUEprIL7oxC
+	 cJ1jeoswNwrHgEoaTaUWlgFlMm3vAxnxe0Tv5hK1iIMCtv7lwc1qAxckNeKyZvdOr6bim
+	 hvzVqTmysQ/6VzSVsbugdmpT8Dh+2lRukYmNhXwAHiB7RvgInHSVsh0vxdGR8roXYCEq/
+	 vcWDCk0dubPpN4D+o6ozjL+Sq/4U+8lnaaQD4n72mZZv81VyV5UOgsR9v3MJkA0c55g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail2.sysu.edu.cn;
 	spf=pass smtp.mailfrom=mail2.sysu.edu.cn;
-	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=JU+nQVcH;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=HBoDuAv+;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A249E606B78B;
-	Thu, 17 Dec 2026 18:49:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A249E606B78B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A6BF606B785;
+	Thu, 17 Dec 2026 18:49:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A6BF606B785
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail2.sysu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail2.sysu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=JU+nQVcH
+	dkim=pass (1024-bit key, unprotected) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=HBoDuAv+
 Received: from localhost.localdomain (unknown [121.15.210.154])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 715572bb4;
+	by smtp.qiye.163.com (Hmail) with ESMTP id 715572baf;
 	Fri, 18 Dec 2026 02:49:18 +0800 (GMT+08:00)
 From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
 To: Srinivas Kandagatla <srini@kernel.org>,
@@ -46,9 +46,9 @@ Cc: Arnd Bergmann <arnd@arndb.de>,
 	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	Juntao Hu <hujt25@mail2.sysu.edu.cn>
-Subject: [PATCH v3 2/4] misc: fastrpc: prevent 64-bit overflow in fastrpc_get_payload_size()
-Date: Fri, 18 Dec 2026 02:49:14 +0800
-Message-ID: <20261217184916.26987-3-hujt25@mail2.sysu.edu.cn>
+Subject: [PATCH v3 1/4] misc: fastrpc: reject zero-size and PAGE_ALIGN-overflow buffer allocations
+Date: Fri, 18 Dec 2026 02:49:13 +0800
+Message-ID: <20261217184916.26987-2-hujt25@mail2.sysu.edu.cn>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261217184916.26987-1-hujt25@mail2.sysu.edu.cn>
 References: <20261217184916.26987-1-hujt25@mail2.sysu.edu.cn>
@@ -62,175 +62,62 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa285565a5c03a1kunm278146ac9e0c
+X-HM-Tid: 0aa28556584d03a1kunm278146ac9e0b
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSBoYVkpDSEJMHxpLTkpKHlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTkJNVhkZSU0YGEoaSksfSFYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSUpVSk5VSUpLVUpOT1lXWRYaDxIVHRRZQVlPS0hVSktJQk
 	NDTFVKS0tVS1kG
 DKIM-Signature: a=rsa-sha256;
-	b=JU+nQVcHsOrFKqZdeQ8f6Hjgy/4brmABwXVYZ+2qoQp6ERBYBe3DFLd4i+3B6sYhoRBf/2ufmJdGoz97ltaaxlZBivMEk/tOy6YSlSUyUxlTHRvTkRDhMn15BXIQc1bRTG9gxgnj7D9DmGRIlDJkRvOED2C8ZhqSa+fAPzR5OZ4=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
-	bh=u8ONhVSGmg/jnVoKWQxU8xSZ008tnUF62hos7wjv6xI=;
+	b=HBoDuAv+MbFNZOMTmpLOJ+14cnw3EAnmITORrHKl8k1AIMf0pjU+Vztj+KJFRrEFIDs8erRx9Y//uEucLJVX3Fc7h2yqy0ALqVjglfbtLMmQ1pQRYVyagqvshbMxPzhh8ad4pxDCypTgWJfOYsYoB9qM9yss7mqZM41cjidaZwY=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
+	bh=r7D+CdJrv9iH5fnwqZ9ihKlhM01xiRDErAGaJmSC7XY=;
 	h=date:mime-version:subject:message-id:from;
 
-fastrpc_get_buff_overlaps() computes end = ptr + length without
-checking for u64 wraparound, and fastrpc_get_payload_size() accumulates
-inline invoke argument lengths and FASTRPC_ALIGN padding in a u64
-without overflow checks. Crafted inline arguments in
-FASTRPC_IOCTL_INVOKE can wrap pkt_size to a small value (smaller than
-metalen), causing fastrpc_get_args() to allocate an undersized payload
-buffer and underflow rlen = pkt_size - metalen. The subsequent
-rlen < mlen check is bypassed, leading to an out-of-bounds kernel write
-in copy_from_user() on the input path or an out-of-bounds kernel read
-in copy_to_user() on the output path.
+__fastrpc_buf_alloc() passes a user-controlled u64 size straight into
+dma_alloc_coherent() without checking for zero or PAGE_ALIGN()
+wraparound (and on 32-bit builds, truncation to size_t). Callers such
+as fastrpc_req_mmap() (FASTRPC_IOCTL_MMAP) and fastrpc_dmabuf_alloc()
+(FASTRPC_IOCTL_ALLOC_DMA_BUFF) forward unvalidated user sizes directly
+into this path.
 
-In addition, fastrpc_get_args() stored mlen in a signed int, subtracted
-alignment padding from rlen without checking rlen first, and jumped to
-bail with err == 0 when rlen < mlen.
+On IOMMU-backed FastRPC devices, dma_alloc_coherent(dev, 0, ...) or a
+size that wraps PAGE_ALIGN() to 0 enters __iommu_dma_alloc_noncontiguous()
+with count == 0, causing __iommu_dma_alloc_pages() to return
+ZERO_SIZE_PTR (0x10) and triggering a deterministic kernel NULL pointer
+dereference in sg_alloc_append_table_from_pages().
 
-Reject ptr + length overflow in fastrpc_get_buff_overlaps(), free the
-context allocations (including ctx->args) on failure in
-fastrpc_context_alloc(), use overflow-checked arithmetic in
-fastrpc_get_payload_size() returning 0 on overflow, reject
-pkt_size < metalen in fastrpc_get_args(), widen mlen to u64, and return
--EINVAL if remaining payload space is insufficient.
+Validate that size is non-zero and will not overflow PAGE_ALIGN() or
+size_t in __fastrpc_buf_alloc(), returning -EINVAL otherwise.
 
 Fixes: c68cfb718c8f ("misc: fastrpc: Add support for context Invoke method")
 Cc: stable@vger.kernel.org
 Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
 ---
-Changes in v3:
-- Rebase onto linux-next (next-20261216) and free ctx->args on
-  fastrpc_get_buff_overlaps() failure in fastrpc_context_alloc().
-
- drivers/misc/fastrpc.c | 49 ++++++++++++++++++++++++++++++++++--------
- 1 file changed, 40 insertions(+), 9 deletions(-)
+ drivers/misc/fastrpc.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index 633af3156..a3a9550e6 100644
+index 283521a70..633af3156 100644
 --- a/drivers/misc/fastrpc.c
 +++ b/drivers/misc/fastrpc.c
-@@ -25,6 +25,7 @@
- #include <linux/firmware/qcom/qcom_scm.h>
- #include <uapi/misc/fastrpc.h>
- #include <linux/of_reserved_mem.h>
-+#include <linux/overflow.h>
- #include <linux/bitfield.h>
- #include <linux/bits.h>
- #include <linux/bitops.h>
-@@ -726,14 +727,17 @@ static int olaps_cmp(const void *a, const void *b)
- 	return st == 0 ? ed : st;
- }
- 
--static void fastrpc_get_buff_overlaps(struct fastrpc_invoke_ctx *ctx)
-+static int fastrpc_get_buff_overlaps(struct fastrpc_invoke_ctx *ctx)
+@@ -9,6 +9,7 @@
+ #include <linux/dma-resv.h>
+ #include <linux/idr.h>
+ #include <linux/iommu.h>
++#include <linux/limits.h>
+ #include <linux/list.h>
+ #include <linux/miscdevice.h>
+ #include <linux/module.h>
+@@ -496,6 +497,9 @@ static int __fastrpc_buf_alloc(struct fastrpc_user *fl, struct device *dev,
  {
- 	u64 max_end = 0;
- 	int i;
+ 	struct fastrpc_buf *buf;
  
- 	for (i = 0; i < ctx->nbufs; ++i) {
- 		ctx->olaps[i].start = ctx->args[i].ptr;
--		ctx->olaps[i].end = ctx->olaps[i].start + ctx->args[i].length;
-+		if (check_add_overflow(ctx->olaps[i].start,
-+				       ctx->args[i].length,
-+				       &ctx->olaps[i].end))
-+			return -EINVAL;
- 		ctx->olaps[i].raix = i;
- 	}
- 
-@@ -760,6 +764,8 @@ static void fastrpc_get_buff_overlaps(struct fastrpc_invoke_ctx *ctx)
- 			max_end = ctx->olaps[i].end;
- 		}
- 	}
-+
-+	return 0;
- }
- 
- static struct fastrpc_invoke_ctx *fastrpc_context_alloc(
-@@ -802,7 +808,14 @@ static struct fastrpc_invoke_ctx *fastrpc_context_alloc(
- 			return ERR_PTR(-ENOMEM);
- 		}
- 		memcpy(ctx->args, args, ctx->nscalars * sizeof(*args));
--		fastrpc_get_buff_overlaps(ctx);
-+		ret = fastrpc_get_buff_overlaps(ctx);
-+		if (ret) {
-+			kfree(ctx->args);
-+			kfree(ctx->olaps);
-+			kfree(ctx->maps);
-+			kfree(ctx);
-+			return ERR_PTR(ret);
-+		}
- 	}
- 
- 	/* Released in fastrpc_context_put() */
-@@ -1113,13 +1126,21 @@ static u64 fastrpc_get_payload_size(struct fastrpc_invoke_ctx *ctx, int metalen)
- 	size = ALIGN(metalen, FASTRPC_ALIGN);
- 	for (oix = 0; oix < ctx->nbufs; oix++) {
- 		int i = ctx->olaps[oix].raix;
-+		u64 mlen;
- 
- 		if (ctx->args[i].fd == 0 || ctx->args[i].fd == -1) {
--
--			if (ctx->olaps[oix].offset == 0)
-+			if (ctx->olaps[oix].offset == 0) {
-+				if (size > U64_MAX - (FASTRPC_ALIGN - 1))
-+					return 0;
- 				size = ALIGN(size, FASTRPC_ALIGN);
-+			}
- 
--			size += (ctx->olaps[oix].mend - ctx->olaps[oix].mstart);
-+			if (check_sub_overflow(ctx->olaps[oix].mend,
-+					       ctx->olaps[oix].mstart, &mlen))
-+				return 0;
-+
-+			if (check_add_overflow(size, mlen, &size))
-+				return 0;
- 		}
- 	}
- 
-@@ -1179,6 +1200,8 @@ static int fastrpc_get_args(u32 kernel, struct fastrpc_invoke_ctx *ctx)
- 	inbufs = REMOTE_SCALARS_INBUFS(ctx->sc);
- 	metalen = fastrpc_get_meta_size(ctx);
- 	pkt_size = fastrpc_get_payload_size(ctx, metalen);
-+	if (pkt_size < metalen)
++	if (!size || size > SIZE_MAX - PAGE_SIZE + 1)
 +		return -EINVAL;
- 
- 	err = fastrpc_create_maps(ctx);
- 	if (err)
-@@ -1206,7 +1229,7 @@ static int fastrpc_get_args(u32 kernel, struct fastrpc_invoke_ctx *ctx)
- 	ctx->rpra = rpra;
- 
- 	for (oix = 0; oix < ctx->nbufs; ++oix) {
--		int mlen;
-+		u64 mlen;
- 
- 		i = ctx->olaps[oix].raix;
- 		len = ctx->args[i].length;
-@@ -1240,14 +1263,22 @@ static int fastrpc_get_args(u32 kernel, struct fastrpc_invoke_ctx *ctx)
- 		} else {
- 
- 			if (ctx->olaps[oix].offset == 0) {
--				rlen -= ALIGN(args, FASTRPC_ALIGN) - args;
-+				u64 pad = ALIGN(args, FASTRPC_ALIGN) - args;
 +
-+				if (rlen < pad) {
-+					err = -EINVAL;
-+					goto bail;
-+				}
-+				rlen -= pad;
- 				args = ALIGN(args, FASTRPC_ALIGN);
- 			}
- 
- 			mlen = ctx->olaps[oix].mend - ctx->olaps[oix].mstart;
- 
--			if (rlen < mlen)
-+			if (rlen < mlen) {
-+				err = -EINVAL;
- 				goto bail;
-+			}
- 
- 			rpra[i].buf.pv = args - ctx->olaps[oix].offset;
- 			pages[i].addr = ctx->buf->dma_addr -
+ 	buf = kzalloc_obj(*buf);
+ 	if (!buf)
+ 		return -ENOMEM;
 -- 
 2.34.1
 
