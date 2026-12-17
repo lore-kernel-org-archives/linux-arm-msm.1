@@ -1,113 +1,116 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497594;
-	b=cvb+rtQQ/WmI1Uub3fQJJPsW1m/MqRiiGhZkQBcmj+ZiRnFoAKqsSJAv1rOP+SN46v8P
-	 T8RAO44gsvJohu/cY++XjUXzsLVTzSvvpi6V6bz0OixvI9YNDYV94QnHAmiSHtL8SiAlc
-	 QIQrbCimRzL0ahaQvRf2mAOO0nXXqTNQMHODENR/9e+PtbMOsnxl2zwGfhUBG308QK90u
-	 A1Hb27kFYSJi3snYnykLUIbmiuxTFlnwdjlUBQ5OjUy2J6LedUmflHiDXAOWoyGp/39E8
-	 EfU1ymLQc0U3OSvKTsivxFcv3NW4VsDO43B0RJogHyXi5XWs4ZQq4ndCC9LNVZ4DGfw==
+	t=1797498589;
+	b=pg6Dkn/H4Zf07eMPRDaVrSZfVSESASk44cl9qftR1+Ct8RNqxTlC+v/DrKDIbgOS+JYR
+	 1xHuV/wK1Nr3gzORv627Cl2z3zwOqbvEPz+X6M/6ROiH03GowGVTkFc7WsMKpdhPb7uqf
+	 EnKZwRbbg81/mFiPjzRxHxcV4yEfUPUWDLpikIiPNGaxCQlmVXRnl6tm0IAGDfrg06v0t
+	 FMVQQjHWB2N4pTAEPY3zfXZx6MotLfjecssgYVAhLwXxjDqnaWXU2lJ3YvrdyectrCFOU
+	 VncBa5b30Iq6d9jJMlJJ0ShpmKPrV1IcWePMl6hWV3QUX9OeZVH61s0qQ3/rGQm5lrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497594;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797498589;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
 	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=7eINSamGdKsaJeuO9dYGl5PItiU7ShovDhPsNKANnPU=;
-	b=P3b2BR8tpguC4+CvrjLn3D2a7k8yhr/+w3W7LSXynsWUlhjSFqrOr9v/00ombjtnW+zO
-	 mrDzD8Xyr6MbuOo9v8UoNC5u24A+mWbKK9dyLio7hzZcCalOG9ev6mNFitCFBH1h/GWwf
-	 k4vByevIGo9e1B1/Wsb3ZPnRJrHM+IuzC9COXt+qWl0eoJAFHOYwzBJxTqu0+4WvbWpOW
-	 z84ZGA4cMvr+mj7ZAUenhzp3ajIxXSXFXvrvShzBJRhRyaeh5clrq4hJjDMGqMNwbERWA
-	 Thrl4FE7PyGTVPFmlW2X2jDHmxdVuE2R4DQMJQljtfrzJzINbBEdtjwPzZWhKE4HNog==
+	bh=zqgseH2Gui/kQfRAoIwScpeJxQtBWHcwFIQi2SP8or0=;
+	b=jWLUu+GGbByUU+GgQYbgwpwxrDr3OiFTtRA6CZbLwh/RVTduQTfiNOwcTbO4FfqOTdjs
+	 pn70ueU8pHDK27scPVo2/6fNZTSlQafKttl0KMvRVKwKqhjuWfXfcAdPhJ0ngM3yQU0cv
+	 akKKngh2OeZkPk20i7QV1bVyBq29Mz2b3uMKhqF7FCjiXqW0j4KzIdhnb9JM3pbghv8R2
+	 e+wzXoAk6q8+Bz+BAFZ30yGemFU7ldZOAufOUXy92rO8JbRzqNeOQshyjgZlZYKk46Oae
+	 8/x64q0RKue9OKGnLUwosU3ojqjUDdQ1eyoQ3uRqB6FDxK1ptCsne5XKICXQpPJYk5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZqIYVxE2;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kYxUOIVj;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EZIBpqs1;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=K5n9OwPB;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5F32606A681
-	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 08:53:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5F32606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71D87606A31D
+	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 09:09:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71D87606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZqIYVxE2;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kYxUOIVj
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7cVDs508807
-	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 08:53:13 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EZIBpqs1;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=K5n9OwPB
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7c43U2395560
+	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 09:09:48 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	7eINSamGdKsaJeuO9dYGl5PItiU7ShovDhPsNKANnPU=; b=ZqIYVxE2qYKPrxkD
-	QPaVczREuzn/39bSAu+FNg9v/bz/pLmVjHhdk2lhyij7bF/ry2CENTpaduzZ7PJ0
-	MwHNjU8+wiP7JsIlbW2smQx4nQxvZy5OGUWujTgWUpgbOpbkU2UG2nUQ8QFUwAto
-	ZSo1pEHdtED+CXLQbFNyCVcOWxFyr6XbO9xOVCY5CSojLTksH0drcWwxueBeL07G
-	d5AKpfbmS8+u3M7AGcytBY6mTq+fMvzoC5MQRtw3vvuq5iOPqnHxiU6zpnF1nkc8
-	+53gUlpp55/5WXgTsSBdH2SPxyPfNHK4wtNnBzzXt7rPH336kESAPkf1FtD1f+aY
-	5CS9iA==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm0nn2svh-1
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=zqgseH2Gui/kQfRAoIwScpeJ
+	xQtBWHcwFIQi2SP8or0=; b=EZIBpqs1hYWWRkRYqjkl48kwx9ySf6gz3gzBe8TZ
+	S8has+Dx33FPsNko4IcoSQSSdp7tD/Cfhz10DAdQkSpnxN3m6kAUWeifYtYhn9eW
+	RwwQNjn0Ov9+iCseoPz25SkjMEcojBhYV/HK+1brfeCrpQV8LTwRU9NaRhishg6Q
+	zNmVj7yXYfxTPfX38kvKdP9BRP5TOCrJCvrzAwfOpyAVumgvjnNLg9zu58ncVwgT
+	o7U3vf5xcNY4zwi6g/pgjJAiHJzaAU8U7c6r0XL597y3pyqlVPQsAG1/IAcBhxcd
+	yJT93nqsrLdzRdt3+seCwUbDC4t3IzVKeKbuN41xCie2gg==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkxqxkge0-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 08:53:12 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b9586deea1so877845a91.0
-        for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 00:53:12 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 09:09:48 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-9493e89d4f9so88945685a.2
+        for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 01:09:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797497592; x=1798102392; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7eINSamGdKsaJeuO9dYGl5PItiU7ShovDhPsNKANnPU=;
-        b=kYxUOIVjZ3oqOLYn+MnHlI3rbqAvOd+fpPnSxN8qpnTLZo7UWlcLRQVeAazoWbkQ23
-         4H+LL8xPWQzK1GIVSAoZLYghrQH04kzdYUoSsRIY8gfWnatB75PtQ5AQ4VO0lmnrOiU3
-         wegn6UVrA09p9xUhadyoCnnlxXjFCgGoJ6+9M6tE3kuiU7mt4uDoi29VxAuDOijah5Z9
-         8b9HZEKsGEcvv7oEyTLaOF5tf8Boi2fxpC+ZK+QAt8Lj06QbNoyyknYdfs/MV1FbEDip
-         9jxqFChPlj941J8tsD6METtVDD2xqZ5chLAyeXeSbXyVZ49tDB06o68QsXQnYmyyOXSA
-         hF0w==
+        d=oss.qualcomm.com; s=google; t=1797498588; x=1798103388; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zqgseH2Gui/kQfRAoIwScpeJxQtBWHcwFIQi2SP8or0=;
+        b=K5n9OwPB4eJb5REU43AGsZXNW6/Oh/PtZ6uAkm0DitzGQZJYoBuIeIvinw3SFbJ7Os
+         PF+HeFkZCEE0egTupQBrHwOO8o1W5mYPmAaxFa5/Sd941GXWIr8KE9UppIM1g0iujrWi
+         gkZSzJaX/2WzxxyQjBGyPxTN8qqkmDig5458Iep3yBBL2iAmACaBnTf6ZA4j1Jl+HAPw
+         04+/k+k5+fM4TQMLq4TuysDVXvTHaxQJSAjMHaypIS6pBsmEAZeIoNaMhsHcfkYAxn0/
+         34k4xdjwkRVLSzvW0OEp1PxO/qFaQ4wZAVMWtcZCfgTjOZnd3nlPY1bA9mwct1l0rfmQ
+         2AxA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797497592; x=1798102392;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7eINSamGdKsaJeuO9dYGl5PItiU7ShovDhPsNKANnPU=;
-        b=qNaBE7A/BY8By+QQiyBMjkDrDYQif2vVzo7dqoPtv88GvSN+Fbe/R3tqBOdWHj0WBp
-         vEzZQ0qf/cwtIM1ntIejum8NutxZnCDX4Sv0h5zFMFFtslJjNxhl2pZlsZZiSj3ggXzJ
-         eLu2h8xh9yBz0NsSJXZR01QGi1vhYVnvrm0aRIFW/yZXZmGqkMxr9qfbxpnaGO2PTId2
-         EKuT+G18zoXe8b9AWVarsUEq1N0RKbz6NXlF4zWcGCcstsTLxhXRphm3sdM88dnnFJam
-         +L3ioOZor+OQ9126oAWu/djbhqn1x0Wks54jawr/f66olBmUKnPkt6NlRlVDru1N9tws
-         2KfQ==
-X-Forwarded-Encrypted: i=1; AL+hErEr43dZPOfjSFMhO1cGA5DcpKhfh2qDUdKYF1KgGZx4CPcwFLJyFqtuaKhwPIegQ8l87m2qcYuFYJc13CTV@vger.kernel.org
-X-Gm-Message-State: AB4q+uGoRPbiMNyVXWjawDW4GOiNOIsls23faFKZwMZv93M3/4xZ5nt/
-	ShWkzOCKgyjlpyL8Hk3BXVF6HLLZ+QawzwNWawNic1EEmHVqyzpr5DmoIqj1U5g+ABbYy1A9mt0
-	blfGaftrBasnftKYwRcoN2L3TsFF0mLn3y5tfXKIJ5bL3URW3by1TKkZ0f0xrPNrYG6Si3QQVjc
-	ZQ
-X-Gm-Gg: AZFdTZfXScl24EzYs34I3RVXMMK80fruNVyQjpwDhA7sIzRA36us+fVTIqt/aSUR8sE
-	OlJVXCiIgfUKKJ68GWW3Uf17SqBSVE3vJPtPSXVKfpaS93cyuCU8xTr4fNFgcz9Fqq8I6QmYkgx
-	s++ezp3+a3YXa8HhDfuFW0I1rkG0fPZg/titTTZL3iVs2bHp5YML+lFO/Wgr1S+aaZPX6skofTG
-	+yCN0SfVRI1gbIiz0miXaXkXZl34rzoxuj66PKNftwxDOpnZiHFgXaDGoY7xpqYD8fDIY43k5lH
-	FS2tzj3iTSf3+bJAAifKVSOCSeqgkYQ2XwMd/9ZskKHaiBqVG5Bse2QcjCy0/mapNaqA7vj3jWj
-	dUYlu7hC87OaQEV5NNDVidgI6TT8TSM4GWMKWMEo9Yl0l+TRPZm34bqNgaThralBhEI0FAHRi+B
-	CLW5ZvG82caRhC/PqP
-X-Received: by 2002:a17:90b:54cc:b0:3b1:d40:2c4e with SMTP id 98e67ed59e1d1-3b96f3c0477mr676494a91.0.1797497591976;
-        Thu, 17 Dec 2026 00:53:11 -0800 (PST)
-X-Received: by 2002:a17:90b:54cc:b0:3b1:d40:2c4e with SMTP id 98e67ed59e1d1-3b96f3c0477mr676484a91.0.1797497591415;
-        Thu, 17 Dec 2026 00:53:11 -0800 (PST)
-Received: from [10.218.42.145] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b945e30ebcsm5768387a91.1.2026.12.17.00.53.07
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 00:53:11 -0800 (PST)
-Message-ID: <0f6779ac-c137-47a1-a154-1fe03fe2364f@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 14:23:05 +0530
+        d=1e100.net; s=20260707; t=1797498588; x=1798103388;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zqgseH2Gui/kQfRAoIwScpeJxQtBWHcwFIQi2SP8or0=;
+        b=FkRUJAaq4Kyw8+cwwmm+d2AG3c21OMnlZJAG6Jwn5ysooQhU0AxnCvdC1AVpp3Whnx
+         zIW9i1WALLRsLbXB5Y85YaRxYdXJUWA+nXC3ruFIuJgFVd6M3ttqcuARG0H8Hopsq4Kt
+         7+tccR4O5Mke0TUugL5ljDRQxKapVM3BMICS1UZgqYnotxeo68Oei0hORQAqHA5hYg84
+         /B+2/htj2xTRjIRvp4eX0bWMOjBaUNfjdMwfwVHfeKm85OhLvo6dMOiu62h/QHDoxsTA
+         7FxlfgO4ML5Nv6I1x1KVls3xJThfzxXT3OzOSKgUUBKRowbnGIWAxV/Ls+QmVht0bWY7
+         QcQA==
+X-Forwarded-Encrypted: i=1; AL+hErH0rMLd0uSKrXDZKPtCBnh+VJOqbeosyGdUnsT6qAR8rjbx2kK48KD/xNa+JyuX+P8dPLXfHU2xHLQwOaY+@vger.kernel.org
+X-Gm-Message-State: AB4q+uGqmJa2qzbIiwKpOgNp2aHA+68NolVk2BoAGbossqU8cVVwNh2J
+	Wk6cTlFrBIvFLtI76kC+KdXzjyqWaIKzwXOMCHy9lSniHhwbPQjPhepTSZcTY+sVU7NMzd+JG70
+	BWV5TjFxlOPeCasw80xVNcKgMjCjnet/rPCdm4SGF5WKKY32P/Y1Pb3EqGAXFvbvd/7/R
+X-Gm-Gg: AZFdTZcAnJ2AY5cyIck+uzCxAQ/wfDmZ1g07QJeLPYF5R8lxboblhTgUqBm9hdg0bpS
+	T2TD/u8raX4OKrJOLgFd4sn0fHEzT2nNkK0jDPxbRcyWPETKiV0ByS+vGUzLokbwxb73RAFe7N+
+	CO7bMuoLzepM3LJHhsW2qWcpVML7oMLBtEmSGzBL2bwRef2ziDLVVfcpXUR28+oWOqUMy2JmiKY
+	rIkt7pVuPNwpf8s3QyZoZzCmnIN4qIdXgYK/LqQvtsYFxTF634NJlBcmO0HyVz1JqjRKKAMQRpO
+	Z40f2o3gsMsViW3clHalFLhcjIt+iO7BSuqB1nSw+e6C1xYXsbhBM8JBOOlMyZV53zFetM/mEBf
+	3WWHxbXQa90nSCKkIvORG8LfNruZgODJ/v9Gm0ZBhvZqbM5VuR+WMP2bbOTXaOAt+q2w5vzoPJG
+	8=
+X-Received: by 2002:a05:620a:5396:10b0:94c:9c7b:914 with SMTP id af79cd13be357-94f11d04f0amr134058885a.13.1797498587350;
+        Thu, 17 Dec 2026 01:09:47 -0800 (PST)
+X-Received: by 2002:a05:620a:5396:10b0:94c:9c7b:914 with SMTP id af79cd13be357-94f11d04f0amr134055285a.13.1797498586660;
+        Thu, 17 Dec 2026 01:09:46 -0800 (PST)
+Received: from oss.qualcomm.com ([188.27.161.160])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e75a6sm10607324f8f.52.2026.12.17.01.09.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 01:09:45 -0800 (PST)
+Date: Thu, 17 Dec 2026 11:09:44 +0200
+From: Abel Vesa <abel.vesa@oss.qualcomm.com>
+To: David Heidelberg <david@ixit.cz>
+Cc: Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RFC] spmi: pmic-arb: Clear stale unmapped arbiter IRQs
+ before enabling APID
+Message-ID: <5hwoox5fq53fikrc337ikkgtqtfxah7ni4uc66clsrrffvj5jo@cwurkplban3m>
+References: <20261217-b4-spmi-pmic-arb-clear-stale-v1-1-b8a2b01e0b4b@ixit.cz>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -117,166 +120,109 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RESEND 2/2] PCI: of: Avoid config reads for disabled
- bridge nodes
-To: Xilin Wu <sophon@radxa.com>, Bjorn Helgaas <bhelgaas@google.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
-        linux-pci@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Stephen Chen <stephen@radxa.com>, Junhao Xie <bigfoot@radxa.com>,
-        Daniele Briguglio <hello@superkali.me>, dragon@radxa.com,
-        Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-References: <20261127-pci-of-disabled-bridges-v1-0-3bedcbe51cda@radxa.com>
- <20261127-pci-of-disabled-bridges-v1-2-3bedcbe51cda@radxa.com>
-Content-Language: en-US
-From: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-In-Reply-To: <20261127-pci-of-disabled-bridges-v1-2-3bedcbe51cda@radxa.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: 9DKFAW5kv3gu2c2B77T-JQ1fRhP3d7uF
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzNSBTYWx0ZWRfX+/NVGwq/l1Kd
- j2gqWNlc9tRgaj+XPeXK/0GJoenN5T8FrGbzP/Sm42Lz+aVK6aDT2ts2W3o5XVxQmyJjayd/3dI
- T4qJuqroC37mCbSXdJcKtKk3qoMK6t0QIGTSPYFSj1b1r8rPVkkQmCmLr9ZEwshzNEjsnhTvr4B
- mhQTPYfGpAGE4bSYNOgsRAONHjLToWigWQs+61aGkKgTH0S9kmjaJhVo6RyUD8ochZRh7PbiZ6L
- 3M2K8rcqbMbHmWTQVsc80wOoO/XDyEAhI5hHmOljjZIXDBWcPzwJgXfOPY1kbcMTdem3XUZCSkG
- xJpeom8EtuZ7jDsasdxvAZpNkPrkSpOJouxa59m0EJtFr+7r72Jf+heXtZ4UqKV/nZyCYK8UTOD
- 3SFGYSkjkTGv4+5Rsd1fVcY7hStjtAryjCupD1jQcGPk371dgnclQMIMeZgE8tjrM3YG9PHImzv
- nhLyPY8V4UDieYplazg==
-X-Proofpoint-GUID: 9DKFAW5kv3gu2c2B77T-JQ1fRhP3d7uF
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzNSBTYWx0ZWRfX1lzv15l5N91B
- 6FF+S9ahcW192JeifMMQJHJNutQdDmN8VlI/GStMCSCl8N8Y5KDvkRFW17c/dNz7zi1IWGKCGz8
- 06hHU8ZREUqIu0VVG4eEl+l6eeo1Z3k=
-X-Authority-Analysis: v=2.4 cv=a9KlZkSF c=1 sm=1 tr=0 ts=6b23a2f8 cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=ksxQWNrZAAAA:8 a=jHdlevJQDPwDMGolqikA:9
- a=QEXdDO2ut3YA:10 a=uKXjsCUrEbL0IQVhDsJ9:22 a=l7WU34MJF0Z5EO9KEJC3:22
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217-b4-spmi-pmic-arb-clear-stale-v1-1-b8a2b01e0b4b@ixit.cz>
+X-Proofpoint-GUID: i5wTB9S23I-i9OmhI3ymLXSGUDrAGr5G
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzNiBTYWx0ZWRfX01fI+tTqTtcb
+ 2pIP/tguYprkQUZ8Jym8vc4ISiDRDbnx4QujsffwzjvrkURElISdklrVsQ1VhVQ8IRXVme+TI+H
+ X2nw/ph6s2qVf2p7b5zp47HVnuuBkaA=
+X-Authority-Analysis: v=2.4 cv=dIszC+Zb c=1 sm=1 tr=0 ts=6b23a6dc cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=bAt6GvX9gEzK4Qdt/lkjMw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=gp09qcMEkPnwiCBtSC4A:9 a=CjuIK1q_8ugA:10 a=NFOGd7dJGGMPyQGDc5-O:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzNiBTYWx0ZWRfX0/l+puNuN0tV
+ q8Io1JXxwf5ezYXJOYgfeuGHycwhNQk0urcdK34UzZOTjEuJBT9sQfFRduC05gfiQXiI0qKo5H9
+ 7ZHQ+ELs5JAOYAxRqsK9LslQz4xOzTGBzBwaTk+7Qk5NiC75L/Gdd+j3g1xE9FkCMjTPEcYypWh
+ IjRKuCOKer6/0W18Q7gRt5qVL1wHL7UM0TFxDROg8bSGxLO+J/+vKtUAwTpXRJuubGYeIuaaqNI
+ hwmSz6ZWJKwryATEFZUu94axrA0KGiMgfpu+BA4c3iOxF4WZqbd6K1jrtETVwuuH6m7UI9sQewh
+ N/ugxnB/8WwYO1w+8fnEwFdzPl26CuvFc/WMBTGvg+xFcij3kKKLnlhAdGYG71LVqwXI0uxU4py
+ Bm6u03pHybgLr3A9ci3nFE9fQhfXYqFJrkxFc2cUx25qWe4VIJ36baVQITq910iIqN0xtB9xB7m
+ GlerSXUJPbnfhxEpGTg==
+X-Proofpoint-ORIG-GUID: i5wTB9S23I-i9OmhI3ymLXSGUDrAGr5G
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 spamscore=0 clxscore=1015 impostorscore=0 adultscore=0
- suspectscore=0 malwarescore=0 bulkscore=0 phishscore=0 priorityscore=1501
+ spamscore=0 suspectscore=0 impostorscore=0 priorityscore=1501 malwarescore=0
+ clxscore=1015 bulkscore=0 lowpriorityscore=0 phishscore=0 adultscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170035
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170036
 
+On 26-12-17 01:57:47, David Heidelberg wrote:
+> The SPMI PMIC arbiter enables interrupt accumulation (ACC_ENABLE) per
+> peripheral (APID) rather than per individual IRQ line, while IRQ_STATUS
+> holds 8 latched interrupt bits independently of the PMIC peripheral's
+> own LATCHED_STS register.
+> 
+> Because qpnpint_irq_domain_activate() only clears the requested bit in
+> the PMIC and never clears the arbiter's IRQ_STATUS, unmasking any IRQ on
+> that APID sets ACC_ENABLE and immediately raises the parent chained IRQ
+> for those stale unmapped bits, triggering cleanup_irq() and
+> handle_bad_irq() (bad_chained_irq).
+> 
+> Clear the activated IRQ bit and any stale unmapped IRQ_STATUS bits for
+> the APID in qpnpint_irq_domain_activate(), and clear any remaining
+> unmapped IRQ_STATUS bits before setting ACC_ENABLE on the 0 -> 1
+> transition in qpnpint_irq_unmask(). Only bits with no mapping in
+> bus->domain are cleared, leaving mapped IRQs untouched and preserving
+> the cleanup_irq() behavior introduced by commit b6c176172119 ("spmi:
+> pmic-arb: do not ack and clear peripheral interrupts in cleanup_irq").
 
+This contradicts the code: activate() now also clears the arbiter bit of
+the IRQ being activated, which is mapped. Please describe that (it drops
+an edge latched before request_irq()), and say what the user-visible
+impact is (the bad_chained_irq dump at boot). The log below the cut
+belongs in the commit message, trimmed.
 
-On 11/27/2026 5:19 PM, Xilin Wu wrote:
-> The TC9563 PCI power-control driver powers off external downstream ports
-> whose device tree nodes have status = "disabled". On the Radxa Dragon Q8B,
-> reading the Vendor ID of one of these powered-off port functions during
-> PCI enumeration raises an Arm SError and prevents the board from booting.
->
-> A Configuration Read request to an unavailable port receives no
-> completion and results in a Completion Timeout. The PCIe Root Complex
-> reports that timeout as an AXI bus error, which triggers an SError on the
-> CPU. The link between the Root Port and the switch upstream port remains
-> up, so blocking config accesses only when the Root Port link is down
-> does not prevent these accesses.
->
-> Commit 1a8c251cff20 ("PCI: move OF status = "disabled" detection to
-> dev->match_driver") kept disabled PCI functions discoverable so that PCI
-> fixups could still run, while suppressing driver binding later. Preserve
-> that behavior for endpoint functions.
->
-> For an unavailable device tree node with device_type = "pci", skip the
-> Vendor ID read and return a PCI error response without accessing config
-> space. This prevents enumeration of the disabled bridge and its
-> subordinate bus. Perform the check in the generic PCI enumeration path
-> because probing unavailable bridges is not specific to Qualcomm hosts.
->
-> Functions without a device tree node and disabled endpoint functions
-> remain discoverable.
->
-> Link: https://lore.kernel.org/all/fsrr5xg4plfknfcvv5co4ciklz5pywa5bbfxbthwsnjevysr5v@myghuxblnend/
-> Link: https://lore.kernel.org/all/r22to3joold7ugzwolni4qahyumcekbyugrl2bms3xmiysqtgo@hu5s3dnyqwsj/
-> Acked-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-> Tested-by: Daniele Briguglio <hello@superkali.me>
-> Signed-off-by: Xilin Wu <sophon@radxa.com>
-Tested-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+[...]
 
-- Krishna Chaitanya.
-> ---
->  drivers/pci/of.c    | 23 +++++++++++++++++++++++
->  drivers/pci/pci.h   |  5 +++++
->  drivers/pci/probe.c |  5 +++++
->  3 files changed, 33 insertions(+)
->
-> diff --git a/drivers/pci/of.c b/drivers/pci/of.c
-> index 9e82c79be3d8..37e9062065d7 100644
-> --- a/drivers/pci/of.c
-> +++ b/drivers/pci/of.c
-> @@ -46,6 +46,29 @@ int pci_set_of_node(struct pci_dev *dev)
->  	return 0;
->  }
->  
-> +/**
-> + * pci_of_device_skip_config_read - check whether to skip probing a PCI device
-> + * @bus: PCI bus to scan
-> + * @devfn: device/function number to check
-> + *
-> + * Return: true only when firmware explicitly describes an unavailable PCI
-> + * bridge/port node. Disabled endpoints remain discoverable so fixups still run,
-> + * while driver binding is suppressed later in pci_bus_add_device().
-> + */
-> +bool pci_of_device_skip_config_read(struct pci_bus *bus, unsigned int devfn)
+> +static void qpnpint_clear_unmapped_irqs(struct spmi_pmic_arb_bus *bus, u16 apid)
 > +{
-> +	if (!bus->dev.of_node)
-> +		return false;
+
+[...]
+
 > +
-> +	struct device_node *node __free(device_node) =
-> +		of_pci_find_child_device(bus->dev.of_node, devfn);
-> +
-> +	if (!node || of_device_is_available(node))
-> +		return false;
-> +
-> +	return of_node_is_type(node, "pci");
-> +}
-> +
->  void pci_release_of_node(struct pci_dev *dev)
->  {
->  	of_node_put(dev->dev.of_node);
-> diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-> index ba3c3fddddc2..7cb1d04d947d 100644
-> --- a/drivers/pci/pci.h
-> +++ b/drivers/pci/pci.h
-> @@ -1244,6 +1244,7 @@ u32 of_pci_get_slot_power_limit(struct device_node *node,
->  				u8 *slot_power_limit_scale);
->  bool of_pci_preserve_config(struct device_node *node);
->  int pci_set_of_node(struct pci_dev *dev);
-> +bool pci_of_device_skip_config_read(struct pci_bus *bus, unsigned int devfn);
->  void pci_release_of_node(struct pci_dev *dev);
->  void pci_set_bus_of_node(struct pci_bus *bus);
->  void pci_release_bus_of_node(struct pci_bus *bus);
-> @@ -1284,6 +1285,10 @@ static inline bool of_pci_preserve_config(struct device_node *node)
->  }
->  
->  static inline int pci_set_of_node(struct pci_dev *dev) { return 0; }
-> +static inline bool pci_of_device_skip_config_read(struct pci_bus *bus, unsigned int devfn)
-> +{
-> +	return false;
-> +}
->  static inline void pci_release_of_node(struct pci_dev *dev) { }
->  static inline void pci_set_bus_of_node(struct pci_bus *bus) { }
->  static inline void pci_release_bus_of_node(struct pci_bus *bus) { }
-> diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-> index 27008e2ea5af..ce29bf78a6f7 100644
-> --- a/drivers/pci/probe.c
-> +++ b/drivers/pci/probe.c
-> @@ -2586,6 +2586,11 @@ bool pci_bus_generic_read_dev_vendor_id(struct pci_bus *bus, int devfn, u32 *l,
->  bool pci_bus_read_dev_vendor_id(struct pci_bus *bus, int devfn, u32 *l,
->  				int timeout)
->  {
-> +	if (pci_of_device_skip_config_read(bus, devfn)) {
-> +		PCI_SET_ERROR_RESPONSE(l);
-> +		return false;
+> +	status = readl_relaxed(ver_ops->irq_status(bus, apid)) & 0xFF;
+> +	while (status) {
+> +		id = (ffs(status) - 1) & FIELD_MAX(HWIRQ_IRQID_MASK);
+
+The FIELD_MAX() mask is redundant after the & 0xFF. Also, this only touches
+arbiter registers, so the qpnpint_ prefix is misleading; pmic_arb_ or
+something next to cleanup_irq() would fit better.
+
+[...]
+
+> -	writel_relaxed(SPMI_PIC_ACC_ENABLE_BIT,
+> -			ver_ops->acc_enable(bus, apid));
+> +	if (!(readl_relaxed(ver_ops->acc_enable(bus, apid)) &
+> +	      SPMI_PIC_ACC_ENABLE_BIT)) {
+> +		raw_spin_lock_irqsave(&bus->lock, flags);
+> +		if (!(readl_relaxed(ver_ops->acc_enable(bus, apid)) &
+> +		      SPMI_PIC_ACC_ENABLE_BIT)) {
+> +			qpnpint_clear_unmapped_irqs(bus, apid);
+> +			writel_relaxed(SPMI_PIC_ACC_ENABLE_BIT,
+> +				       ver_ops->acc_enable(bus, apid));
+> +		}
+> +		raw_spin_unlock_irqrestore(&bus->lock, flags);
 > +	}
-> +
->  	return pci_bus_generic_read_dev_vendor_id(bus, devfn, l, timeout);
->  }
->  EXPORT_SYMBOL(pci_bus_read_dev_vendor_id);
->
 
+Is this needed at all? activate() always runs before the first unmask
+(request_irq() and the hibernation restore path both do that), and it
+already clears the unmapped bits. The driver never clears ACC_ENABLE, so
+the 0 -> 1 transition only happens right after activate().
+
+Also, bus->lock serializes the SPMI command channel, not ACC_ENABLE, and
+the clear is W1C and idempotent, so the lock and the double check buy
+nothing. Please drop this hunk and keep the clearing in activate() only.
+
+[...]
+
+>  	qpnpint_spmi_write(d, QPNPINT_REG_LATCHED_CLR, &buf, 1);
+> +	writel_relaxed(buf, pmic_arb->ver_ops->irq_clear(bus, apid));
+> +	qpnpint_clear_unmapped_irqs(bus, apid);
+>  
+
+Two writes to IRQ_CLEAR back to back. Fold BIT(irq) into the mask the
+helper computes and write once.
