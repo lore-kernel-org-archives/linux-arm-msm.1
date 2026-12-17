@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797524008;
-	b=xGcRxvLNvMRr7Uw3xkPto2oEjqLydTIt3N7YCgykVGA5rKVLcty85MSY2ZGbPkbRWyBV
-	 Pi4wDLbXpyWojLp1skUWgbofHnQ+VeAaIOY6vZCvJWPeaeWurkEIGHaC7/LyOuleksDax
-	 wH42rex/cfZzaf3SVLuWv4H5JIARZUF4ZRjfD2KLTewUovAGjNuXvO2emaGK3Oamt24+X
-	 pql1CjB45Hgxag0+3KeURW1el/Xo9gbRJ8U1FIbPICXmYgd7B8BxrsN91KlUDXItZwWiR
-	 Dbl0m63Mbsnv4PFt4esjL286rdxC26YBT4VwzF0EwcvpwSqIBoFVLnW1em9PsD6duvQ==
+	b=CN7SEJlTXqEQ0rR6Duzoh3xMfFAbVREa8Jh4i1YKnIi3+xMl7Z+Mfy4blXQM8xlZBFJK
+	 sl5/TuV/ZI1MB5NS+y3P8yv5ZJvziLcYs5IvnIpXzuhPJczX6rFRGxkhbUecibpcc3x6n
+	 ZdBkDx8lWxQzLClrxXgZKuDFAgDu8QrJb+AwhRXPT6MDnOb3iyTSESSytwtxBIC+P+b/R
+	 OXR3SIfCwnPNJ3JrNwwIdG2mAqPxOewofFbwQZrYyxWDJYlxUB1ZubLaDhI5F7/RC8afc
+	 kNPu1QtzWaYRia/5ztM4x1lZMjn4s4oktR2OrsRY1LtCdHiZMDkDe79YW9dA3q0FNmQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797524008;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wM15KxoMsDSAm4Qf24nuPIqjZWOeP1AYBJmp1zJU0JA=;
-	b=v7M62XAHEPctLZtrAWjIHBCrC8I2GV1bVu08HNg+wmR9QHr/RLntrkFNEnS4poVQOt3/
-	 0l/EEoaJJlK9NqBETDBGWU0qC9ynQSKLbfLKkshqduQoeW7c+lyG+x0z2JNLfVefbr9sP
-	 iOnfbPL8DnwOUWocPPhNUyUkoxmKFDPQ7+Z2gizn22zmeJJ2pauf0cmRctMNJJr5nFYDo
-	 dYuy3Cl1fRH4QM3cec6Xl/CcNf2iVuAttLlHPxPgzN9xzU8LgSyMuRQB2BWf1b7ZQojCi
-	 9PYZrJPmnntW+ZACYJu0VyOB3PaVoOXnCQV4mdraroavGXc8hOPHf4eUpPUl/e0VSGA==
+	bh=DM/0hhPo94hrM6dSMmY9rhMEI1P/DW9O3LGRICHRZZE=;
+	b=xRrqwZcFtHMosQVi1mIUT8tUvjEtN86xkk0DWg5LNWzEiqDN5WYYDuW5haLzd9jg3GcV
+	 cpTIagLdBJ3Aa+hDFGcAwL4dcMwU90M/wFAEyzqK8yEheGZ0uqd8KzT1X4GxX+GUeYACb
+	 zjjSs0ITG7m72ImP87c9skYwO08FS4ijSuFLl324sLp7jaBjB2V1zaPv7J1h77XwnUfk3
+	 HhRRWJAiPzpGrmjoFZgQFsG37AdCqDJ5VEomAPI5uBk73C0Cl/fTH/pJC1LmsSqumwbOB
+	 OPLF5h+2lemt3Ff2aDBGe+a1KKgnNIu43n9NRaP+gEkP93lxLtedvbqGm9XjG0fdytw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XDfpoA4I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DHIaZOBh;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77BE8606A329;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E199606A323;
 	Thu, 17 Dec 2026 16:13:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XDfpoA4I
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DHIaZOBh
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797524008;
-	b=Qjh4JZTSCQI5nceK6TEQGiCcvC/MKzXahQox6ONqiqJTP/E0sOeNYmvFNxU5cb9bIBwa
-	 4aGh95J3ebm9aLTw8Dq48wcbfX+TpTcbTzXTJZJJUBjxBx+nfxvUxAGyGgcySCcVGQkUv
-	 3O0JfrXj1vaCanN2BMOErZqVXQR+bJv8EFtV/DqzETGz0/QcdJtLV0/MRHbs+/nyWh+u1
-	 nkVOwK6GHxWHmzuEzoEs9I+ub2/CrMruE3aNO5jdXQosCacTZiKXRWwjCbkepxw25y+Lr
-	 PE12lN4ueGXgNjbWpLTnOaHIxj60g6FRifx4yaTkvQ1FwIZDc3ejE9v59/bKy3+/dCQ==
+	b=eFuuyrl31KpiiawK+fIdrqH9mSoBX8TuKQ4XYtZ+dsR7/9vvr/vBv8ta4GLVvRXvloWh
+	 Woa/F63GVol8ESr3FdYMcCEyiRGjly65Y0Dz9psyEbQagkS64BV55IdTIczeORVnHzvDw
+	 stXJx+c39hrsBw7PvJf0StThbxlPw2Ieh1CuX0deeUytudgG5PmETutbCR4tPHn6Vvzmr
+	 erzjXRAjHqL3J0EKLcrw4RJXiY1KcLpWqxXcome8B51to6UF9bQY8d/1azuXVVKzbunaP
+	 PIcprBJ8xGFT37SGr4qh1kXwmVDz0vIxXlAgSLa89WLOZMnbVqxn9ifpYWdf/3CCWWw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797524008;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wM15KxoMsDSAm4Qf24nuPIqjZWOeP1AYBJmp1zJU0JA=;
-	b=Z/5PuUo90Bibo3kTo+sujOx/qZlfwUSotOys0r1fh+Z/Nw5OVlMEELQZTbsAMVescKQ0
-	 wgxNNZ1Qu4P60OtdoksdsEj6Md/Uqba2AOryu+Kr9is6i53Mzs0LuLBG3vG1OkkC6fu8i
-	 VxsOWsNWE+fZW3FdYYBGtGeXxc/aWnZWXDfZ1tsZlX1eqFbMLQZ7OhwtUvqePIfcBccWt
-	 eXoXPRjNKAp7zmQgtVSxTuZIQB1/PUsVIVKMoZWOmGN6tODZ233bxFpyjWGONdiM1cd5I
-	 1JTEELh2NdG9LD5wJv/vMJTQ3y+rkiwk5IAm3cQk+81G+5dxnacLk9EPO/KZQHB7/cQ==
+	bh=DM/0hhPo94hrM6dSMmY9rhMEI1P/DW9O3LGRICHRZZE=;
+	b=xiqixXzJ2uNNJBRwPKJSq/0xYE4OY72+Bx9p1bL26QWyDUN6nM5hXOr5i/Qty4zGogwt
+	 ErQxctntgmS+pddVzg8hhr+40CTKsztvV/AdMX0RdYLgBtHhVLMND8fl8e9obNTD40Qjo
+	 y9BNaYOhmFnvFedJ2JLBmAMme0F0RC/AgwFbxA0STmsHsyVsR5ga/f97+pNvolSCmQjfN
+	 pUNMpGbocMifk++KnG02l2wFszTpkL/EBZ53zEXUYV98P/CIx5zC+clWdQDP0frQ/AQWy
+	 eE7dqiZdigfpI/mVSaYd+b3g5b8xyAdH6000Ik1VeVCHvEhm5rkKRqYo4mwC8ync0Iw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D6BBB1F000DB;
+	by smtp.kernel.org (Postfix) with ESMTPS id 9C3D91F000D9;
 	Thu, 17 Dec 2026 16:13:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797524008;
-	bh=wM15KxoMsDSAm4Qf24nuPIqjZWOeP1AYBJmp1zJU0JA=;
+	bh=DM/0hhPo94hrM6dSMmY9rhMEI1P/DW9O3LGRICHRZZE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=XDfpoA4I5Npv3ax7iA+d1YXQL6htwu6qXQBRf/v11fjx6tn+BXnyazsZMwDN4l8Hh
-	 WesD5ZhtqxDBYuA9nFeIDGN8Ro7DTld/Li06WDMLKSfSEi9pyOwv0GQh/Ss7KYzrKb
-	 F7tbtqGvvQqXyVvIJWEkwGued3+ZfqYj/0V1yvRJV0HIdi188ddPmYs5wBZOqAnCft
-	 UCDawurbKGGtrvQhr7O9yI/HbmlzB+vwxSoG8Yg8PHibNxCNSeynUzrEMzIIGWlbE8
-	 F1U+W3HrdFtzLbwU6cylRV/U8kI5nCV48VnmX83eAojjGtGPTuOXRWDzoaapv7XJA3
-	 DfpRqZKVXhsQA==
+	b=DHIaZOBhxDnmx/C27/3TIhjHGxQwoTTZf1Z6Hv5+HNqF1ZQ7AzaMm9vo4xHBW2mOd
+	 01jsyd7qyOy/RX8DmCK9uXPMAUyYGdt1umkbhLnPODffog2rcEl4q6jo+IXL907fUE
+	 24gcjYiUodHi3QmaHMR39UlQlvlimWtOeFbkYhaGUNMM9iaLWs2YKFotnLX7qHXV/q
+	 vbnsRPFfP5P4K14BVNBifIk1eBAVuJbjjpFZaXrMosZnw0O9eUz6AOH0DGHzu+RTaj
+	 NNkIBV7LEoToBbce9Jy8fu/41whouUtGSfXkHJT2/HV61PfnrOvBLLXjvsHvrQkcWf
+	 tc24kQj5sJFtg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6468554DB9;
+	by lkml.kernel.org (Postfix) with ESMTP id 2E79154DAC;
 	Thu, 17 Dec 2026 16:13:27 +0000 (UTC)
 From: Alexandre Hamamdjian via B4 Relay <devnull+azkali.limited.gmail.com@kernel.org>
-Date: Thu, 17 Dec 2026 23:13:24 +0700
-Subject: [PATCH 2/2] arm64: dts: qcom: qcs8550-ayaneo-pocket-ds: move PCIe
- GPIOs to root ports
+Date: Thu, 17 Dec 2026 23:13:23 +0700
+Subject: [PATCH 1/2] arm64: dts: qcom: build the Ayaneo Pocket DS DTB
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-pocketds-fixes-v1-2-3768eb15af77@gmail.com>
+Message-Id: <20261217-pocketds-fixes-v1-1-3768eb15af77@gmail.com>
 References: <20261217-pocketds-fixes-v1-0-3768eb15af77@gmail.com>
 In-Reply-To: <20261217-pocketds-fixes-v1-0-3768eb15af77@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -95,79 +94,42 @@ Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
  linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
  Alexandre Hamamdjian <azkali.limited@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797524004; l=1795;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797524004; l=1010;
  i=azkali.limited@gmail.com; s=20260510; h=from:subject:message-id;
- bh=8u4NBhO5G1ZQus2vcp+gmUV/WKSzQpCfJIVl83gCGaI=;
- b=Bjh/QhEK+KSud6ai/KcHVwxd0bWlUwMAvXklH7QlNpFDE2acI0yYKaC/p5/EM1Cp03RApKmAL
- 0E4dwquJg6tBr+wfjeIxha/aAUjUCUQpHAt3bxBFf3eZ+yxLKO1Ex0T
+ bh=ioKInsfGuomkIz2rlJx1Hof1hjKrP3YI18ZdcD/dmz4=;
+ b=991bVVDxGBsFfEtJpSIIan4BM7WuAjg4naCXMo20GHzARpxMllgrM/2x9IOmgAgfog2vu7IKm
+ NAofa/JwvIeCb3+mA1OXb0jvqvjLrQVO0H5Fjmbo3+tN5hpMXN9TxbT
 X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
  pk=I0Z0IdCdQJqNGX+FQUnXhrHg950u3cM6Xzz3YT6JOyQ=
 X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20260510 with
  auth_id=774
 X-Original-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
 Reply-To: azkali.limited@gmail.com
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
 From: Alexandre Hamamdjian <azkali.limited@gmail.com>
 
-PERST# and WAKE# are still on the RC nodes, which pcie-qcom only
-tolerates:
-
-  qcom-pcie 1c00000.pcie: Reusing PERST# from Root Complex node. DT needs to be fixed!
-
-Move them to the root ports like the other SM8550 boards, with WAKE#
-active-low.
+qcs8550-ayaneo-pocket-ds.dts was added without its Makefile entry, so
+the DTB is never built or installed. Add it.
 
 Fixes: b1d387319cdf ("arm64: dts: qcom: qcs8550: add basic devicetree for Ayaneo Pocket DS gaming console")
 Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
 ---
- arch/arm64/boot/dts/qcom/qcs8550-ayaneo-pocket-ds.dts | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ arch/arm64/boot/dts/qcom/Makefile | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/qcs8550-ayaneo-pocket-ds.dts b/arch/arm64/boot/dts/qcom/qcs8550-ayaneo-pocket-ds.dts
-index 72c81667c085..dc9b2f093185 100644
---- a/arch/arm64/boot/dts/qcom/qcs8550-ayaneo-pocket-ds.dts
-+++ b/arch/arm64/boot/dts/qcom/qcs8550-ayaneo-pocket-ds.dts
-@@ -1043,9 +1043,6 @@ &mdss_dsi1_phy {
- };
+diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+index 61659615615e..b75e3c122a38 100644
+--- a/arch/arm64/boot/dts/qcom/Makefile
++++ b/arch/arm64/boot/dts/qcom/Makefile
+@@ -273,6 +273,7 @@ qcs8300-ride-el2-dtbs := qcs8300-ride.dtb monaco-el2.dtbo
  
- &pcie0 {
--	wake-gpios = <&tlmm 96 GPIO_ACTIVE_HIGH>;
--	perst-gpios = <&tlmm 94 GPIO_ACTIVE_LOW>;
--
- 	max-link-speed = <2>;
- 
- 	pinctrl-0 = <&pcie0_default_state>;
-@@ -1062,6 +1059,9 @@ &pcie0_phy {
- };
- 
- &pcie0_port0 {
-+	reset-gpios = <&tlmm 94 GPIO_ACTIVE_LOW>;
-+	wake-gpios = <&tlmm 96 GPIO_ACTIVE_LOW>;
-+
- 	wifi@0 {
- 		compatible = "pci17cb,1107";
- 		reg = <0x10000 0x0 0x0 0x0 0x0>;
-@@ -1079,9 +1079,6 @@ wifi@0 {
- };
- 
- &pcie1 {
--	wake-gpios = <&tlmm 99 GPIO_ACTIVE_HIGH>;
--	perst-gpios = <&tlmm 97 GPIO_ACTIVE_LOW>;
--
- 	pinctrl-0 = <&pcie1_default_state>;
- 	pinctrl-names = "default";
- 
-@@ -1097,6 +1094,9 @@ &pcie1_phy {
- };
- 
- &pcie1_port0 {
-+	reset-gpios = <&tlmm 97 GPIO_ACTIVE_LOW>;
-+	wake-gpios = <&tlmm 99 GPIO_ACTIVE_LOW>;
-+
- 	/* Renesas μPD720201 PCIe USB3.0 HOST CONTROLLER */
- 	usb-controller@0 {
- 		compatible = "pci1912,0014";
+ dtb-$(CONFIG_ARCH_QCOM)	+= qcs8300-ride-el2.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= qcs8550-aim300-aiot.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= qcs8550-ayaneo-pocket-ds.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= qcs8550-ayntec-odin2mini.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= qcs8550-ayntec-odin2portal.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= qcs8550-ayntec-thor.dtb
 
 -- 
 2.56.1
