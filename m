@@ -1,101 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797548055;
-	b=xLKKwS2m5mMt5NKMKS7GlpPvjxpI4VfKTD3by2hjo62BPvDSzfGXNKzNOouZL37pCwtx
-	 9dC0uE166K8U+SkSNN3TZOT/hH3XPi8et0JpOUwoEszrLTfMJaeXDtQAyVvZJXFxDM0ct
-	 /QmHrGmmNS4pd1ndCMSY7awV+GsTd6YOTnleJft7RV/gpc2Gl2yVKXzPGH2zadO6oVME/
-	 uSW38CaYqiPFHAANDRJOVFnNemSukcr80YhSvd/E4+arzQJpzdVoY6gZNlQdzUaR0Tb0w
-	 bUkzl0xv3ByLyBhnfFoxrETPEqZx30xIk4mtQr2va44HWrc6nqU9gXIQnfKyC7B7pCQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797548055;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797549923;
+	b=XPVDjuvHwwMPV/PAhNJkSIuNNyOZX9GM80d2loHbbdnQDUgTEy606vqAbSKfsPi3jGGY
+	 UC6YDIxVdOxqiolGqIFhcZseAkt/qz/I6wiy4CnPElAnL2HFXUaLtLMXGD/waUe0ZeGMW
+	 Kbecwnj7w3rCZk/4EZPajgXAMOYQ1RzK7W77OkLqFzMmB+Rva26AjwtBWkWNDUJunZkXP
+	 gNdOjqud0gJ+KSZ53N94BGCYe2MSHfyGdSL7+jgWrPMuseh/5xkTiEjUyP8smgJYedouJ
+	 ntH/aDeW11UK6+w9iktKp+2LdiJW5cvy3V/UxYq+4q5Zvw6dShiro/vVOr8Xz4gXc1g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797549923;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:In-Reply-To:References:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Vf5ilQtCEfGCKktnFGUc1lwFyJC8IhbDi/cGu1sSCEQ=;
-	b=gEBRsLGJ5G/C4BVNED+GGAo2532M54XkBmF3SpXSsuPgbnDV98oTuzF1XYKdqn8Y+9KO
-	 SlawQr/3Ub7SWxi3ehQ45eKbUdbGEO1a6OxuIDGOdHvxnTZgeO10arAYqjRE6m00OE9tO
-	 B1+VlRxNoOkDmz7mpm8oX3wfIrj1mAIb/Z3mvTMXGCzaH7s+oPNXXIqh/hqmz0sINADMx
-	 QdQ1phgOLDW1dE8Uti9Xv1qRFq6S9XfuVpXX8tFeHV/913qX1b+l6ThlW/VR2DvV6MgYH
-	 +JqSrrY8tRgK4Dg52xRFxg+1JwpFtIbLrGXpOe3oGKAsd8xumuD73TThhWx65Nz0U5g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=kzALZpww;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=qpxWNzwx6dn3OlWaAqhBA8sj0TC2FgJUVxmSLU1qzeY=;
+	b=NmHikgwh4b67dtQJwViWI9iUBIvSMeEpMLJthi5zdwZWvy1MYx7qPiq8azhrv6MucYdj
+	 2Stu2mZmUQFjnwbOhA1SdVxx17qmZpACWle1l/CKUpNlyDgLLXwD3SLmORgOoUduwfH37
+	 U9OgguQNJnxV7ZhHZRI/EyF04B8bZ4KDJ/RllX8GRzB3mw0mfwGHTgBxi8P+mzvgzAQJ+
+	 YNMc6y7DaYPFG/FDkldKuQtSlQRKWcgR3m6bcAspcLRPwnPS2eswzeATDtaQ01Zyf7Q5j
+	 ab5VnUXHeZQDw7SX7yzCRUz2UvDdLdhqWlRgTuTj0nv1h3nXrRS3GsOHQSZucyGAMWQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ao2P0XOx;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E81F9606A333
-	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 22:54:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E81F9606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A91B1606A323
+	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 23:25:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A91B1606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=kzALZpww
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6c9883dbd62so1879368a12.0
-        for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 14:54:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797548053; cv=none;
-        d=google.com; s=arc-20260327;
-        b=PtpFTrAC6WIiyQPUAyIM/FNLX3UZcPLtkNtYTcQQ+y/LbZ5VjPXkvLGXc7FLllvrIH
-         Mp1tmdKwuV0gsohD1RVR0Geko4NBVmg7oaQsmqHupe63tj40UTcwvqiClkTEAc4/8Mfm
-         UnUgvpfoRrL24Uh6BwbDxyJBjIAcTNXnwsY9EjSiYPhcujwE9KVK9Dv8Qt0+3x8TLBKn
-         IksPS0u3m/ilfkRjn/MZ2KJNv+oy+8YCHcuvn700repK0zGzj6XlmSWYopC1z9+t2bQs
-         OaEg6C/adHzbDdIs1Yh7BnVBClYpAcWtunCa80qZT9oWxMUPpNnp2yqLdNxU5/eu5/Qh
-         XOBg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=Vf5ilQtCEfGCKktnFGUc1lwFyJC8IhbDi/cGu1sSCEQ=;
-        fh=wHmiM9Nldi0OJj9YcGkMZzp39qTV9qHJONdatCoC0C8=;
-        b=HJbEL3NQ/SMLmUf0Tw/2OYZpgeFh3wF/VvmUrOiKOali9jbzVsYHgAzHPG12oJsfQL
-         dvAM2VZN65QH9Z5qY9vs4A0T7w8ERyZqg4QgxvcsYgFa/WhB3btFILtnuaeQWc7ix65m
-         O1ow/4tyDpBGw1A0XO/TrjjFvCbTI00shWnG6SLaafhtIJaL69RS1VRk/XQKhx0FehgF
-         u/ESZJLqn1xM86IwcnoEo6cvfYS7BDpwXT63GZ+mvd8BYsk3Qmn2Gdd8kozRlh6uIw1g
-         gnF52cgV7mc8cLq1NqH17Gb/kHFFzxdkb3dOyIGFpZZgi6Ay3XDa5PtUK7nVKlSKu599
-         v/8A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ao2P0XOx
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so9861575e9.1
+        for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 15:25:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797548053; x=1798152853; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Vf5ilQtCEfGCKktnFGUc1lwFyJC8IhbDi/cGu1sSCEQ=;
-        b=kzALZpwwX2igAdhmegk95uU/kbEZK4jB+c+aHgu6eBW/EgD5CHFZ82oZQK1yEeSiBw
-         /k+WLySBsVXw+EUCWzm1wUWMqehXlGEQKL2OwbgzkQf5UF65EKldg561mWi41ozitFJj
-         WW76zoAbUjR44NECFYB03nK2y96bwsn/L/nQ0=
+        d=linaro.org; s=google; t=1797549921; x=1798154721; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qpxWNzwx6dn3OlWaAqhBA8sj0TC2FgJUVxmSLU1qzeY=;
+        b=Ao2P0XOxwa7NAgxJ3iqapW589ImNK+CobM01CozkbSBURwrbU7jCpaeN1iJWqQH4j1
+         +L1AyM1hkLLa0bSrrnBQtk9OKzvKvwyBgP86d3K2kCQvoTociBfa1P5ABQAMVH/ucMwB
+         OoKY6nJO2Lbf1mk3s9qAwDiYXuWJM7jNFwn3Oj53NHhAD/MvVQwi1Ld57/CDkaYpOCZY
+         HK40Bl8cuOQVEUmgU8a7hPnKXsb90d+F4FN5fdd3YmC96ewrTMCwooDVh6QjPetqAZer
+         HcKHaaKoQF1lXnt21IVPeBHM/6IfLosHkUnwowdcVAzzX9G6KyPH9NMkmGzRwElaotK0
+         oPJA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797548053; x=1798152853;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Vf5ilQtCEfGCKktnFGUc1lwFyJC8IhbDi/cGu1sSCEQ=;
-        b=LjbDp/gngqyWiGfi2aiZUcrvSWX0arQUY4VNitjlv+p2pscfe3CZhO9aUDNL+lhGz8
-         1Hg4b+atf4TnC5aGgsUO7BjCG4l2mEOKiNfXkNeByCOBqTbN/P2tnlZBYYVZDDGY9Ikz
-         pZdRQP6j82wVlGH7Ny7mecUVGDDm2fbtp49YSP19797BMXfk3P+YDAs+ul17HZDutogY
-         oN1uIdeP0HXAM4VChw3yhjdOEy7hQV6COjpyPc7VEqXn8+lGZiAKbig+KaMFTw7SO7BA
-         O83h0EcI75ftlKiNO5bp/LbJc2GLG6iMOh6BcMQO07EH1rRU7B7xadVNwPbz0n0a65qz
-         YQhA==
-X-Forwarded-Encrypted: i=1; AL+hErEhsDdFhvrX7BkYjttYTbu95MsESKUQ32cdD3D0wckFWG35sMqQoAKcKPTtoVuU2vOQc6apjVvSL4h+zQ+r@vger.kernel.org
-X-Gm-Message-State: AB4q+uHVD9yh2k8SPvoUq0T+agPx2zdEkaibk6iDXY2iVxyTWBEDxp+b
-	itPVX+I2ckCWswqXxGXyzEHrlLyMuHt7vOvidOQWeT53GwBTQHctkkR1vCBbpAW2Yn2qAex3QKX
-	YDOiGdjtlda875vN3NYs+fIxV/e1KyxmvqGs4OV/h
-X-Gm-Gg: AZFdTZcHsDiuroRSvy1g+eBv858AwpMPOopeLGQaFEirkCl9ZGoqEFT0TVuGzzrdtdz
-	AK4IKbpq9CpfQwKs7+LJW071HuqYM69CIavHiV7NJZueQmQ0cB5rTRtrPKFTtOvGwz/takfU+7b
-	7e44FSXpDwX+b1PZlBcvaRWQ2sosb1iqqWTUKdmkJujPqFhVKMmIQXatC6VcDU79UuwwRQHmygs
-	CcJtpciRhj42ZdgYN1SEkx2/TiBWTTAanwh5IY/8jx8EStNiP6N0Q8V+ky7gWXOKq0ekDpCC7DG
-	NKG5ctIx9REkeJxy+eXqtxKePXJa+lbwI/Ynyv7A17CXv8cw8v6+FhcT9w6b97dJg2aCKl+j4te
-	+/XmuFsqSG/uRV38EUQ9L1SUa5PyKqtkQ8hMqYLaZZRKWZM/B4lk4ItBfcwxyc0nb1wimpeehr1
-	NV4ePESZeqGd4p49ISoA==
-X-Received: by 2002:a05:6402:cd8d:20b0:6bd:304b:8cbe with SMTP id
- 4fb4d7f45d1cf-6cb35389f83mr1511266a12.22.1797548053191; Thu, 17 Dec 2026
- 14:54:13 -0800 (PST)
-Received: from 415065739583 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 17 Dec 2026 14:54:12 -0800
-Received: from 415065739583 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 17 Dec 2026 10:38:21 -0600
+        d=1e100.net; s=20260707; t=1797549921; x=1798154721;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qpxWNzwx6dn3OlWaAqhBA8sj0TC2FgJUVxmSLU1qzeY=;
+        b=WnNAKtplPUvflj+cGfT0Ts4TqlH/O13Ud366CwrSp8I5uXQuEgb/9j9uB5xvLOSiGe
+         g9Ky3OAxH4DB9UJgWaR83cOvsUSJxfppskv4VMrtqDwpS/1m2hWbEbYLQnCqADRUKwH/
+         2aJQdSI2n2gdvYtpH+orApJbfCRbzs+uv2bB5dQHjgbAOhjWpl9WdfGQ5Gtdao04RFxk
+         i/n/lSL926ju/BOqAPTLsahP1DTJpgmKZ7xwB4OgibIVIcud5Okwcibgf3biVpIfGcg8
+         ASwc0z4ufDx4dO1sdj8x2XV5F+3GV84NqYEdfMnKjHRfFtWKXxUiugIqHLh1/sA3lD8i
+         70IQ==
+X-Forwarded-Encrypted: i=1; AL+hErFdmHjAfgsc8TbqM4YOqEMx+A2ebbgYS/jcT3/V70gTD6etYpHd5PWJAZbeKQgQh+f5+DZudqoUPgnDq/et@vger.kernel.org
+X-Gm-Message-State: AB4q+uG0pqoq0DLOVuTKZ18q+/NX2/3bg9wM1bU7y+qkW0SxvWkowRfC
+	YckroQKO7meyVLyp5PAEabmBLaFCPoHOz8t+9/+x7QhCvegnsdNbfG8vMBDJC3l8I9c=
+X-Gm-Gg: AZFdTZd/LlZ99qY3gXMggeNvi2DphSigSrngQhY5YnRWB5+YJTGIxh3okiBXFMKtW8w
+	DDpLlWIxQKs/NHQEBt3SPTECeQp3Z5rbLfDNHyq/SKgr8IHfjTpetXu9UHUNnYt05qUmoqELqm9
+	CaH7H76pMM3dOmlQvQLQoOH8k7eCRkDAdrC6MyUIMazC3oDOCSwn8co5ZpsT0NCpWyvg0ym/esY
+	qjxxFjwMZqtrKu40NqO9jz01hKPFouSkuveKNx3+VUmHKO+p14EEyWw+GfizyInwUQ/zDdTcWKy
+	LTcDrhJcT+o2EHkDElCv52UqVA7U8smTWmlVA1pi2ng25euwWVvHMIzT7iBAK9RnuGcIGZX0wFm
+	vSj9tD5IOZh8aqUMycGche8/MksIEtbEBI3+NaUmY8Vf2GM+gC7vpSQJ0Qbvl8SGk78dBt/oLEK
+	cufyoVEcZPV5tGsCT+BVcrDYrqXDsXrkX2YZGW3xt+zFkWDCYQZAZAGaygc4/bLwjLIct5qnJU1
+	yGjsFXOrvbP/zd5TXt4qzJf/oV+TBFJ23l4AGojKmvT4UJjBhbI85tReUsGK1sk+z9mmu6mwGxU
+	XBC5ElfOKRO0SuHUBIHp6m1Js+vHW7CevHQcfSR1vLhdnm8IusrZn6/mmjQFFZGOWg==
+X-Received: by 2002:a05:600c:470d:b0:4bc:2433:520c with SMTP id 5b1f17b1804b1-4bd9e0cc8b4mr58359525e9.25.1797549921011;
+        Thu, 17 Dec 2026 15:25:21 -0800 (PST)
+Received: from [192.168.0.167] ([109.76.163.176])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ecb42d4648sm4187990f8f.48.2026.12.17.15.25.19
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 15:25:19 -0800 (PST)
+Message-ID: <8f9ec7fd-2580-4237-9aea-b69ec0054751@linaro.org>
+Date: Thu, 17 Dec 2026 23:25:19 +0000
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -105,47 +90,46 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261113130858.RFC.v2.1.Ic9a4337a7740a76d78fb68d3763d36a35a3231a0@changeid>
-References: <20261113210918.356261-1-dianders@chromium.org> <20261113130858.RFC.v2.1.Ic9a4337a7740a76d78fb68d3763d36a35a3231a0@changeid>
-From: Simon Glass <sjg@chromium.org>
-Date: Thu, 17 Dec 2026 14:54:11 -0800
-X-Gm-Features: Aa3M54pJZCC0ag0hyH4iy9iVosEW507lPr8ue9MK0YEuFj0Kc-FnAlynzA6OmNU
-Message-ID: <CAFLszThFiowUkcT+oxF_jjMVYcEhjBWqqea1YspBaGAQi42Pjw@mail.gmail.com>
-Subject: Re: [RFC PATCH v2 1/5] kbuild: fit: Document FIT_COMPRESSION and FIT_DECOMPOSE_DTBS
-To: dianders@chromium.org
-Cc: Devicetree-compiler@vger.kernel.org, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org, 
-	Julius Werner <jwerner@chromium.org>, Michal Simek <michal.simek@amd.com>, 
-	=?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
-	linux-arm-kernel@lists.infradead.org, Simon Glass <sjg@chromium.org>, 
-	Peter Griffin <peter.griffin@linaro.org>, linux-kbuild@vger.kernel.org, 
-	Tudor Ambarus <tudor.ambarus@linaro.org>, Chen-Yu Tsai <wenst@chromium.org>, 
-	Will Deacon <will@kernel.org>, Nathan Chancellor <nathan@kernel.org>, Devicetree@vger.kernel.org, 
-	Catalin Marinas <catalin.marinas@arm.com>, Nicolas Schier <nsc@kernel.org>, linux-kernel@vger.kernel.org, 
-	Saravana Kannan <saravanak@kernel.org>, Brian Norris <briannorris@chromium.org>, 
-	David Sterba <dsterba@suse.com>, Jonathan Corbet <corbet@lwn.net>, 
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Manuel Ebner <manuelebnerli@mailbox.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Mauro Carvalho Chehab <mchehab+huawei@kernel.org>, 
-	Nick Terrell <terrelln@fb.com>, Randy Dunlap <rdunlap@infradead.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] usb: typec: qcom-pmic-typec: wait for CC debounce in
+ get_cc()
+To: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
+Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, linux-usb@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org
+References: <20261217115826.66055-1-vladislav.poplavskiy2004@gmail.com>
+ <ddc2c343-78f1-4728-a847-51a14ec2334a@linaro.org>
+ <f6a287f5-a924-4051-bf74-275dc1ed97f7@linaro.org>
+ <179753245627.66258.7390731142033341851@gmail.com>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Content-Language: en-GB
+In-Reply-To: <179753245627.66258.7390731142033341851@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On 2026-11-13T21:09:09, Douglas Anderson <dianders@chromium.org> wrote:
-> kbuild: fit: Document FIT_COMPRESSION and FIT_DECOMPOSE_DTBS
->
-> `FIT_COMPRESSION` and `FIT_DECOMPOSE_DTBS` can be passed on the `make`
-> command line when building `image.fit` (see `cmd_fit` in
-> `scripts/Makefile.lib`), but neither variable was documented in
-> `Documentation/kbuild/kbuild.rst` or mentioned in
-> `arch/arm64/Makefile`'s `make help` output.
->
-> Document both variables before adding new FIT Kbuild variables.
->
-> Signed-off-by: Douglas Anderson <dianders@chromium.org>
->
->  Documentation/kbuild/kbuild.rst | 12 ++++++++++++
->  arch/arm64/Makefile             |  1 +
->  2 files changed, 13 insertions(+)
+On 17/12/2026 18:34, Vladislav Poplavskiy wrote:
+>> In fact logically the debounce_cc flag and the workqueue should be
+>> unnecessary.
+> 
+> I dropped both and kept the get_cc() checks from v2. With no charger
+> connected, the Xiaomi Pad 6 powered the hub at boot and on two
+> replugs, one in each orientation.
+> 
+> When I unplugged a charger from the tablet, CC_ATTACHED was still
+> set. Both TYPEC_DEBOUNCE_DONE and TYPEC_ATTACH_DETACH_STATE were
+> clear, so get_cc() reported both pins open and TCPM detached.
+> I didn't hit the -EBUSY path.
 
-Reviewed-by: Simon Glass <sjg@chromium.org>
+I'm finding this response a bit hard to parse - it sounds to me like you 
+are saying TYPEC_DEBOUNCE_DONE isn't reliable ?
+
+> I also saw an intermittent data role mismatch when plugging the charger
+> into the hub. I reproduced it twice in four attempts with the old timer
+> in place.
+
+OK right this sounds like a no.
+
+---
+bod
