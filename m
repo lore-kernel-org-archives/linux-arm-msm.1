@@ -1,47 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797494374;
-	b=4h2SmlSh5yu1WxQ9j0IZSWI0RKe1g6A02zHnw0liew8yzvSBxob9XSqoEUXeCiOsPiF5
-	 wRbY2KUCyI8B67LQb5ry418D0iv+/zSZOnUhjuqeuxmrel7dzUBE5WneIHxpbmQzAesnU
-	 t5cBzB5RuROa3zlVi9N6vzxSj5/TMXJeLIdzm0wcCKoJkV6pMCIf0xfswxa1PlI+b24OO
-	 MV+0Im2Ca73BgLcU/2bFcRsEbBkE07htw9bO6a184tF0YtsOoSI0abZDpa62ejY0BtvCO
-	 DccZvnDj9ZW5PZ2grr3XYCnPR2MgAEJcvLrLwBICMsTEs1yixxBfrPYc0wZy5g6YZ/g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797494374;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=zpDYDyR1uUUNuR8baChNFEfwIFKSymRr0EKQtjsOyrk=;
-	b=suwRruMEtOU1L6d+6YMA/N1csvdDfm5H6aC3QUjKYehtuSMXHo2SIIYO54y7SVZLlJ+d
-	 moX9rC5Rrvz8joFRe5X9RJvB/oe1cvSzypc2l3e7gJm8AnSuOcR0KgGOXYIqTQQIkCFwx
-	 yFYO8Ejbb+Hk2TICStNxxkIjPSttGsUCWixXnjnRZCmhTkzMQ3IbU5oqz2jMfc2xlQ2ro
-	 04WPrw07XC3YKhqFPiyepS5UVGpW6gVM1mwx4h4RqGNSi/cSj/h7E1/bq7tJbn8lrXpXq
-	 ZjKrSO4ntVWmTTjvE4FAh2G363FWbpUtTcKYvF81Pj976kGBZUngYE/IytiDIdDTJ7w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LjYfZWYG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797495323;
+	b=PJrpfgNhaOhNDQEP/Wp0IdnEDiAKFfi3hbL32oI9/XMMJutrSJ8GfofnbOtIjZacl5AD
+	 p9CD2qNqSeZniCyGNopsQeLkBy2o9JcPPI91vdsuLil8trpEv/7lz1eIPEXC0OmN4qRX0
+	 AvCG+8WKvi7m5jKbRZg3XV6vkElJamckHpbpWJzR+vP8O4/nB0AwnsMOEecLOY1+Dy+fD
+	 Q2697IS5YlMAan6Id5kYB5JNv5kMn38nYSJYDJuh0cYTCi1eXOnBr9tiX5QHR//2l8Bx6
+	 hjRnDvTz/xVtVzGJhkgGLJ/ITcLBccqS4ahOM7XRbhpGODVDWy4Rp8UtN7o91+gf94A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797495323;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/p9mL3w1/zZfl0iFsBbjkDrjhxXzn2yOkoWEiTZaDEU=;
+	b=RPvmHpE2GYjxTIqGhLGA3EWmCN1a206jxUliQvyfsl6DBPqJbZCbk1iN2Dchv9lGnQsj
+	 8LilscCbLSW8SDPJ3RfwsDPFg4kwS3vQeZsVpAD81Azy8XSDYaSAOc4r5RRD8FB+0I7GM
+	 ShcWNN3kJcVPcFfBs5kOPktTFJqy/80SfmfFBW1HLQJyvUymIGtaQ18/jk3i9tFpSuZWR
+	 TjTzqRnIrwFgnJSTFStIciHTai1AGw7POTMCevf3XyvqJuNHazZSNqon4Itx1kW0eZtuQ
+	 z490CvbBGmDT21zYJrmGUhM6Si1xxoHW+oyl0PFrhb035BnOp4yJiNFOo412QoKoQ7A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Xjbj3rN9;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=NxGcANhV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11CF0606A329;
-	Thu, 17 Dec 2026 07:59:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FCDA606A331
+	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 08:15:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FCDA606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LjYfZWYG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2978B1F01564;
-	Thu, 17 Dec 2026 07:59:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797494373;
-	bh=zpDYDyR1uUUNuR8baChNFEfwIFKSymRr0EKQtjsOyrk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=LjYfZWYGwe8R23WNKjoFyQ2WGu6z9+p25g/WSuyxZH/Xn5I2X6j3tpZAY2ttfHQBP
-	 QMY6uCWgQoTt0IEYAlLRQ8IlCTi/PEUWkdQCEt6nm4bxDhufjAH+LcTE/7rVRxR6Da
-	 k/meEmGoFN91uRl+VgTpbWEdmnIlRF/YMAOMaw2V06uEFI8XHGOwfGA1u24qj6GW/2
-	 4m5CYXiWHgPhWakix11+WEJlFCV8fT/hiA0eNA/dFoMywGcpGe5wAMF4CNfP3NsKFX
-	 QF7Fh3sum1UvEyEXLV4pqULwwASFrd7iGqzxWjMlmHGk4KtaUM+n1cjeYuTPjJRO5Z
-	 lwNxyiH7J4Ozg==
-Message-ID: <ce4ec7fa-ac32-4952-85d0-638906a53a5a@kernel.org>
-Date: Thu, 17 Dec 2026 08:59:22 +0100
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Xjbj3rN9;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=NxGcANhV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797495321;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=/p9mL3w1/zZfl0iFsBbjkDrjhxXzn2yOkoWEiTZaDEU=;
+	b=Xjbj3rN9amnzmogJLQrIia8k2y3s/MZH8BUZGFMeUWyOO5YBtuJxJd/fljsrZOL9IpE1Pc
+	N5tkYKE9NeTchLLA76Ma+b+9/Y5VXltaSaHsYkF5VzaY7vSGxt6bMtLtsJ0UG835wNukzx
+	kS+3VuZ7JWrrwjbdfmXfipMMkxRRwZA=
+Received: from mail-lj1-f200.google.com (mail-lj1-f200.google.com
+ [209.85.208.200]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-52-hsRJeHhLMrG3LL07HuKl7w-1; Thu, 17 Dec 2026 08:15:19 +0000
+X-MC-Unique: hsRJeHhLMrG3LL07HuKl7w-1
+X-Mimecast-MFC-AGG-ID: hsRJeHhLMrG3LL07HuKl7w_1797495318
+Received: by mail-lj1-f200.google.com with SMTP id 38308e7fff4ca-3b0247db30aso170741fa.0
+        for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 00:15:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797495317; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bkYLDnFJ+uira5GQeaVcPkjCI4m2iY1y69GwzrSdlvUyldvm9f1cGF74eFbcewyEYg
+         cjo04ll3Y0Lr5ONNRr9AvwwvcMeReAlzqFsEcEHneJpxUZA+OSdkMHroHaPdN2JxHkcL
+         VZPs4fXC146DTemzqdtycSV1IJJslAAA7ENx65C8duuaqr6ZrJsOBc6b1tVtzhtjkqSK
+         SjX0p3wLmYk2bcs+cyRmt+uPSATE7v4yKJjujLthK5vPeMFAdqcysVoMQF51Ci2DlnID
+         VL5OHMaZ8R5EwA60a2KBF57jvqMfG/0/v5sUFWIt7WKjoIZtarNGJ6x5cCeI4V/hti9S
+         Xdeg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=/p9mL3w1/zZfl0iFsBbjkDrjhxXzn2yOkoWEiTZaDEU=;
+        fh=BbicCAm/Jlg8XgVD1vSmm4CBfwj8VLlu2nq4VrTIf8M=;
+        b=jIfND1dk3U2sjK9tym70CN9flISkg9isTChWku1/FJwAn/5PHFJAKU0CbXWT79YKHt
+         9lvdlYIMtuIjR+Yy+KEikQuty5ne2PEiizNmelFNML7Qf9kLB/IM39A5TtQfcMUG/gDa
+         QHMoABy4gll+qngMraarVJc1SuHzZJFFWs8s3V7KH2cWgMlGJjwOu4P+zWKsZYB/vy0y
+         3iJyefzcmxCNm5YpSBQowMSrGoK8eijgFknmY5k2KXe37S0+H/Ch3+xTRNtsbCYCGjNW
+         FM+WgrfNKYR69LFPMQmxT6YbU+TficaiZYcjG7wcwEVuj6JKt8LJ+FH0PcfGxwQ4LM7s
+         3HuA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797495317; x=1798100117; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/p9mL3w1/zZfl0iFsBbjkDrjhxXzn2yOkoWEiTZaDEU=;
+        b=NxGcANhViSagzQQIw75/GO90exXwprGrQPZB24xuBQYCensR+ktNmoCDAo7cVM6ATU
+         gF+TVuwdaqG1XEE8RtchCrpSvvTtq40l5XlRedbEhuQvY/FTMe1sifGIE8y/nqGcLE2p
+         YkZD0H39wxuPiLyImg8SKCp9CuyEefmWy/VkcHIVvLUCYLaEMShoy7PbXNLZ7uHvStqC
+         wIyzVOdePcmiPmi0yqO1y/r4+/pDiJkw3JjqYLXVeOXn2xQcNqk+X65QDYfY5mHm4Iyc
+         ta29fSf2k35oY2Z1KjKj2TDxzOrnFVUhs0PYhzlj0w7ep9oJqT4H/W3lSph7/Yt/Ibj9
+         tzZA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797495317; x=1798100117;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/p9mL3w1/zZfl0iFsBbjkDrjhxXzn2yOkoWEiTZaDEU=;
+        b=tVfx8XCSdyuOqGUi4KWsWmi+uCmtH4oAxKNF/9vG1HePcLXMDaO6U3kLzonfPYE/4k
+         GuoY5z2ar2NISrVsvx/pdpZOj15BmkbKVcH70FS4AEux1DTvFTrjyZxJzvoNV1NOscdt
+         1eLUYPkrJhcYYCqE3llqivVDo4wD7VgJTtJXj8b/dBs5iXtFM1xo6VbiIWjGqp+WFurp
+         tBZQoodgSD2gkSgKd3LmQdC75nATZ14N1aJYyzTXCqLGDjAAxtmxFoK/HpCZwwpNah6W
+         jb3P5NZVbGcDqYane8pUhIBTJe9cyluEh1UfeZ+6UEsNGmFkaRgs4jHN/181T29Khhf8
+         28GQ==
+X-Forwarded-Encrypted: i=1; AL+hErEcfGd0pDLFRmbetAT9HpZu62XuEHwVcWnubIn+ExXFmViRxFnWklmtrYq9jPk394+qxlP4D41BcrKwuNS8@vger.kernel.org
+X-Gm-Message-State: AB4q+uHGNmx5Omf96cyVJMnnHwBiIyEbtpkyVXw/FYWsxZRbIYRiOGVf
+	x0Q3CxpAi/Q+URpNz8NgmcH+8aXpTg4Q+szeyB2oF26XVLaH0AzWAtCcy/m2dXRiLDjIonHqBbm
+	5/OX3B88vhJwaAUU1q4V9r5WqvEv75DrH7ablQ6yc4KJGK5c9szZw0LcPEfYEB/CVT7uvPq82A5
+	BkLNk4uc1Ua+GfFnrDIaEeRq91jLQw0RC83Na+LzXY1w==
+X-Gm-Gg: AZFdTZdXFFywno/nZ2mQ8HObPLZq443xdEQtk+ih5ieUF9qx0NHRGGaDaPfficNfZso
+	jesL/YpBTSDQruCS/z2ABXL2/DR1dX76xn3MobJe1X+hCNq8R/ZA/YTgRoGuAiwWs828ZuEzoDo
+	nDtpLV9hovbXniRVM1qLWTRgSmGqvdzz0rdfKj4t341MWDtepw6Olmsxf6X1or0VU6HB0=
+X-Received: by 2002:ac2:4bd4:0:b0:5bf:fab6:c41a with SMTP id 2adb3069b0e04-5c55af1794emr286241e87.3.1797495317224;
+        Thu, 17 Dec 2026 00:15:17 -0800 (PST)
+X-Received: by 2002:ac2:4bd4:0:b0:5bf:fab6:c41a with SMTP id
+ 2adb3069b0e04-5c55af1794emr286218e87.3.1797495316561; Thu, 17 Dec 2026
+ 00:15:16 -0800 (PST)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -51,125 +124,463 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 05/10] drm/msm/dpu: Add INTF_9 and INTF_10 interrupts
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Nabige Aala <nabige.aala@oss.qualcomm.com>, Vinod Koul <vkoul@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov
- <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Kuogee Hsieh <quic_khsieh@quicinc.com>,
- Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>,
- Mahadevan P <mahadevan.p@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org
-References: <20261211-nord-drv-dt-v5-0-e33a86730caa@oss.qualcomm.com>
- <20261211-nord-drv-dt-v5-5-e33a86730caa@oss.qualcomm.com>
- <ba4ca3fd-c49c-4b9f-9851-861483ad06f2@oss.qualcomm.com>
- <112c78cd-68ea-44f9-8e6d-1523c889be9f@oss.qualcomm.com>
-Content-Language: en-US
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <112c78cd-68ea-44f9-8e6d-1523c889be9f@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261204-b4-ufs-s32n7-v12-0-4cf32fc871a0@oss.nxp.com>
+In-Reply-To: <20261204-b4-ufs-s32n7-v12-0-4cf32fc871a0@oss.nxp.com>
+From: Enric Balletbo i Serra <eballetb@redhat.com>
+Date: Thu, 17 Dec 2026 09:15:04 +0100
+X-Gm-Features: Aa3M54qqQDxHg3EUS2myZ_cZtEtj0b2esyBg6kQUJVfULjuGTCHaJ9lccPi_VEA
+Message-ID: <CALE0LRvd+QejFm1+KrXcJTe3ThYYVhAG9v7Tc=nP3YXcB-NEjA@mail.gmail.com>
+Subject: Re: [PATCH v12 00/14] Add S32N79RDB UFS support
+To: Larisa Grigore <larisa.grigore@oss.nxp.com>
+Cc: Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, 
+	Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
+	"Martin K. Petersen" <mkp@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
+	Asutosh Das <quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>, 
+	Pedro Sousa <pedrom.sousa@synopsys.com>, 
+	Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>, Ajay Neeli <ajay.neeli@amd.com>, 
+	Manivannan Sadhasivam <mani@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, 
+	Krzysztof Kozlowski <krzk@kernel.org>, Peter Wang <peter.wang@mediatek.com>, 
+	Chaotian Jing <chaotian.jing@mediatek.com>, Stanley Jhu <chu.stanley@gmail.com>, 
+	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, Heiko Stuebner <heiko@sntech.de>, 
+	Orson Zhai <orsonzhai@gmail.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Chunyan Zhang <zhang.lyra@gmail.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, NXP S32 Linux Team <s32@nxp.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-msm@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+	linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+	imx@lists.linux.dev, devicetree@vger.kernel.org, aruizrui@redhat.com, 
+	echanude@redhat.com, clizzi@redhat.com, Frank Li <Frank.Li@nxp.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 11/12/2026 12:08, Konrad Dybcio wrote:
-> On 12/11/26 12:05 PM, Konrad Dybcio wrote:
->> On 12/11/26 11:53 AM, Nabige Aala wrote:
->>> Add INTF_9 and INTF_10 support in the DPU interrupt tables for newer
->>> MDSS revisions used by Nord.
->>>
->>> This adds:
->>> - INTF_9 and INTF_10 to enum dpu_intf
->>> - matching MDP_INTF9_INTR and MDP_INTF10_INTR enum entries
->>> - interrupt register mappings in dpu_intr_set_7xxx and dpu_intr_set_13xx
->>>
->>> The dpu_hw_intr_reg enum keeps MDP_INTFn_INTR entries contiguous (0..10),
->>> which matches how MDP_INTFn_INTR(intf) derives the index.
->>>
->>> Signed-off-by: Mahadevan P <mahadevan.p@oss.qualcomm.com>
->>> Signed-off-by: Nabige Aala <nabige.aala@oss.qualcomm.com>
->>> ---
->>>  drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c | 20 ++++++++++++++++++++
->>>  drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.h |  2 ++
->>>  drivers/gpu/drm/msm/disp/dpu1/dpu_hw_mdss.h       |  2 ++
->>>  3 files changed, 24 insertions(+)
->>>
->>> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
->>> index 5b7cd5241f45..c9c297ca080c 100644
->>> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
->>> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
->>> @@ -206,6 +206,16 @@ static const struct dpu_intr_reg dpu_intr_set_7xxx[] = {
->>
->> But DPU7.0/SM8350 only goes up to INTF5..
->>
->> DPU8-12 go up to INTF8
->>
->> Only MDSS13 gets INTF9/10
-> 
-> Correction, 12.1 (Nord) does too and so does 12.2 (Glymur)
-> 
-> 12.4 (Eliza) gets up to INTF11
-> 
-> But then 13.0 (Kaanapali) gets up to INTF10 only, again.. perhaps
-> we can't have a if (ver > X) for this
+Hi Larisa,
 
-If I understood correctly your suggestion, I split my patch for HDMI
-Eliza into two patches - INTF9-11 and Eliza HDMI - which should
-supersede this one.
 
-Best regards,
-Krzysztof
+On Fri, Dec 4, 2026 at 9:36=E2=80=AFAM Larisa Grigore
+<larisa.grigore@oss.nxp.com> wrote:
+>
+> This series adds support for the UFS host controller found on the NXP S32=
+N79
+> platform. The controller is based on the Synopsys DesignWare (DWC) UFS ho=
+st
+> architecture and requires S32N79-specific M-PHY initialization/calibratio=
+n
+> sequence. It is compliant with JESD-223D "Universal Flash Storage Host
+> Controller Interface" v3.0, and supports up to HS-Gear 4 speed grade. It =
+is
+> compatible with UFS 2.1, 3.0 and 3.1 devices. The MIPI UniPro is complian=
+t with
+> "MIPI Alliance Specification for Unified Protocol", v1.8. The MIPI M-PHY =
+is
+> compliant to version 4.1.
+>
+> In order to keep the S32N79 platform driver small and avoid duplicating c=
+ommon
+> DWC code across platform glue drivers, the series also refactors and expo=
+rts a
+> few reusable DWC helpers. In particular, M-PHY CREG (CBCREG*) register ac=
+cess
+> helpers and the shared M-PHY CR bitfield definitions are moved from the
+> existing AMD Versal2 glue driver into the common ufshcd-dwc layer, and ar=
+e then
+> used by the platform drivers. The series also introduces a generic Hibern=
+8
+> TX-FSM polling helper so that multiple platforms can reuse the same pre-l=
+ink
+> checks.
+>
+> Device tree binding documentation for the S32N79 UFS controller is includ=
+ed.
+> The SoC and board DTS updates that instantiate and enable the controller =
+are
+> no longer part of this series and will be posted separately.
+>
+> Changes in v12:
+>
+> dt-bindings: ufs: Add NXP S32N79 UFS host controller:
+> - Dropped lanes-per-direction, it is implied by the compatible.
+> - Dropped the related paragraph from the commit message.
+>
+> - Link to v11: https://patch.msgid.link/20261114-b4-ufs-s32n7-v11-0-dc36e=
+11919d5@oss.nxp.com
+>
+> Changes in v11:
+>
+> ufs: dwc: Move shared M-PHY CR bitfield macros to ufshcd-dwc.h:
+> - New patch. Move the FAST_FLAGS, FW_CALIB_CCFG, RX_OVRD_IN_1 and RX_PCS_=
+OUT
+>   bitfield macros from the AMD Versal2 driver to ufshcd-dwc.h, so the S32=
+N7
+>   driver can use them instead of raw values.
+>
+> ufs: pltfrm: Add a flags argument to ufshcd_pltfrm_init():
+> - New patch. Let glue drivers request optional behavior from the common
+>   platform code. All existing callers pass 0, no functional change.
+>
+> ufs: pltfrm: Add a flag to manage fixed rate clocks:
+> - New patch. Add UFSHCD_PLTFRM_FIXED_RATE_CLKS. When it is set and neithe=
+r
+>   freq-table-hz nor operating-points-v2 is present, register the clocks
+>   listed in clock-names with a 0 Hz min/max rate, so the UFS core enables
+>   and gates them without scaling. This replaces the dummy single 0 Hz
+>   operating-points-v2 table used in v10.
+>
+> dt-bindings: ufs: Add NXP S32N79 UFS host controller:
+> - Dropped operating-points-v2 from the required properties and the OPP
+>   table from the example, the fixed rate core clock is now handled by
+>   UFSHCD_PLTFRM_FIXED_RATE_CLKS.
+> - Reworded the commit message accordingly.
+>
+> ufs: s32n7: Add NXP S32N79 UFS host controller driver:
+> - Pass UFSHCD_PLTFRM_FIXED_RATE_CLKS to ufshcd_pltfrm_init() so the UFS
+>   core manages the fixed rate "core" clock without an OPP table.
+> - Also clear the DWC BUSTHRTL clock gating enable (CGE) after each HCE
+>   enable, as clock gating is not supported on this platform. Added the
+>   DWC_UFS_BUSTHRTL_CGE definition to ufshci-dwc.h.
+> - Moved the local N_DeviceID programming from the link startup POST_CHANG=
+E
+>   to the PRE_CHANGE hook, before DME_LINKSTARTUP, as in the recommended
+>   sequence. Kept the local-only CPort 0 setup instead of
+>   ufshcd_dwc_connection_setup(), which programs different settings (it
+>   clears the host N_DeviceID_valid and sets the device T_PeerDeviceID
+>   to 1). This additional context is provided here rather than in the comm=
+it
+>   message, as it explains why the suggested alternative was not used rath=
+er
+>   than the change itself.
+> - Defined the CBREFCLKCTRL2 ref_clk_en_unipro and ref_clk_en_app override
+>   enable bits in ufshcd-dwc.h, next to the existing ref_clk_gating_suppor=
+t
+>   one.
+> - Embedded the variant ops in struct s32n7_soc_data and recovered the SoC=
+ data
+>   in init() with container_of_const(), so device_get_match_data() is only
+>   called once, in probe().
+> - Documented why SCM_STATUS is first written back to its reset value: eac=
+h
+>   M-PHY start-up sequence must start with the PHY in reset, and the PHY m=
+ay
+>   still be running on the host reset / error recovery paths.
+> - Replaced the raw M-PHY values with the shared bitfield macros, includin=
+g
+>   the CBREFCLKCTRL2 override enable bits.
+> - Updated the commit message for the CGE and fixed rate clock changes.
+> - Dropped the Reviewed-by tag of Frank Li.
+>
+> - Link to v10: https://lore.kernel.org/all/20261103133215.1385823-1-laris=
+a.grigore@oss.nxp.com/
+>
+> Changes in v10:
+>
+> All patches:
+> - Dropped the "scsi:" subject prefix.
+>
+> ufs: core: Return a negative errno from WLUN suspend/resume:
+> - New patch. __ufshcd_wl_suspend() and __ufshcd_wl_resume() may return a
+>   positive result code, e.g. from ufshcd_link_startup(). The runtime PM c=
+ore
+>   treats it as a failure, but rpm_get_suppliers() only checks for a negat=
+ive
+>   value, so the LUs consuming the WLUN are reported as resumed while the =
+host
+>   is in the error state. Convert positive values to -EIO at the WLUN PM
+>   callback boundary, as ufshcd_init() already does. This replaces the
+>   Fixes: rationale previously carried by the dwc link_is_up() patch and
+>   covers every source of positive values, not only the DWC glue.
+>
+> ufs: dwc: Return a negative error if the link is down:
+> - Dropped the Fixes: tag. The PM-boundary issue is now fixed in the core;
+>   this patch is a cleanup so the helper returns an errno before it is
+>   exported.
+>
+> ufs: unipro: Add TX/RX FSM state attributes:
+> - Fixed the commit message: AMD Versal2 has no header with these
+>   definitions, only users in the .c file.
+>
+> ufs: core: Add common Hibern8 TX FSM polling helper:
+> - Changed the subject prefix from "ufs: host:" to "ufs: core:".
+> - Fixed the helper name in the commit message.
+> - Renamed the internal per-lane poller from ufshcd_poll_tx_hibern8_lanes(=
+)
+>   to ufshcd_tx_lanes_in_hibern8().
+> - Log the TX_FSM_STATE of each lane that did not reach Hibern8 on timeout=
+.
+> - Moved the prototype to the non-extern declarations and dropped "extern"=
+.
+> - Report a positive UIC result from DME_GET as -EIO, so the helper really
+>   returns a negative errno as documented.
+> - Fixed checkpatch --strict alignment checks.
+> - Dropped the Reviewed-by tags of Frank Li and Stanley Jhu, as the patch
+>   changed significantly.
+>
+> ufs: dwc: Move Versal2 M-PHY CREG access helpers into ufshcd-dwc:
+> - Reworded the commit message and explained the static array race.
+> - Use the "name() - description" kernel-doc style like the rest of the
+>   file.
+>
+> dt-bindings: ufs: Add NXP S32N79 UFS host controller:
+> - Restricted lanes-per-direction to 2, matching the driver.
+> - Explained in the commit message why clock-names and the single 0 Hz
+>   operating-points-v2 entry are required.
+>
+> ufs: s32n7: Add NXP S32N79 UFS host controller driver:
+> - Changed the subject prefix to "ufs: s32n7:".
+> - Added <linux/bitfield.h> and <linux/bits.h>.
+> - Reject lanes-per-direction other than 2.
+> - Dropped redundant error messages and the remove() wrapper.
+> - Used u32 for the ufshcd_dme_get() result, aligned register offset style=
+,
+>   clarified the SCM_STATUS comments.
+> - Documented the PERFORM_LINK_STARTUP_ONCE quirk and spm_lvl in the commi=
+t
+>   message, and updated the HS rate-select bullet.
+> - Documented in the commit message that the DWC BUSTHRTL power gating is
+>   disabled because it is not supported on this platform.
+>
+> Changes in v9:
+>
+> ufs: unipro: Move Tx/Rx FSM state definitions to unipro.h:
+> - Prefixed the RX_STATE_* and TX_STATE_* enum constants with UFS_ to avoi=
+d
+>   polluting the global namespace, and updated the existing users
+>   (AMD Versal2, HiSilicon, Qualcomm).
+>
+> ufs: host: Add common Hibern8 TX FSM polling helper:
+> - Use the renamed UFS_TX_STATE_HIBERN8 constant.
+>
+> dt-bindings: ufs: Add NXP S32N79 UFS host controller:
+> - Added Reviewed-by: Frank Li.
+>
+> MAINTAINERS: Add NXP S32N7 UFS host controller entry:
+> - Added the imx@lists.linux.dev mailing list.
+>
+> arm64: dts: freescale: s32n79: Add UFS host controller:
+> arm64: dts: freescale: s32n79-rdb: Enable UFS:
+> - Dropped from this series, as requested; they will be sent separately.
+>
+> Changes in v8:
+>
+> ufs: host: Add common Hibern8 TX FSM polling helper:
+> - Added Reviewed-by: Stanley Jhu.
+>
+> scsi: ufs: Add NXP S32N79 UFS host controller driver:
+> - Let the UFS core manage the core reference clock: declare it in DT via
+>   clock-names/operating-points-v2 so the core adds it to hba->clk_list_he=
+ad
+>   and gates it across system suspend and runtime idle. Dropped the manual
+>   devm_clk_get_enabled() and the struct s32n7_ufs core_clk member, and no=
+w
+>   read the clock rate from the core clock list.
+> - Dropped the ufs_s32n7_calculate_us_tick() wrapper and inlined the divis=
+ion.
+> - Dropped the unused struct s32n7_ufs hba member.
+>
+> dt-bindings: ufs: Add NXP S32N79 UFS host controller:
+> - Added the required clock-names and operating-points-v2 properties.
+> - Dropped the Reviewed-by and Acked-by tags.
+>
+> arm64: dts: freescale: s32n79: Add UFS host controller:
+> - Added clock-names =3D "core" and an operating-points-v2 table with
+>   opp-hz =3D <0> (fixed-rate clock) so the UFS core manages (and gates) t=
+he
+>   core reference clock.
+>
+> Changes in v7:
+>
+> scsi: ufs: Add NXP S32N79 UFS host controller driver:
+> - Wrapped .prepare/.complete in pm_sleep_ptr() instead of pm_ptr().
+> - Fixed code alignment issues.
+>
+> Changes in v6:
+>
+> scsi: ufs: dwc: Return a negative error if the link is down:
+> - Translate a positive UIC command result from ufshcd_dme_get() into -EIO=
+.
+> - Declare dme_result as u32 to match the ufshcd_dme_get() parameter type.
+>
+> scsi: ufs: dwc: Sort CBCRCTRL and CBREFCLKCTRL2 by offset:
+> - Added Reviewed-by: Frank Li.
+>
+> scsi: ufs: Add NXP S32N79 UFS host controller driver:
+> - Added Reviewed-by: Frank Li.
+>
+> Changes in v5:
+>
+> scsi: ufs: dwc: Sort CBCRCTRL and CBREFCLKCTRL2 by offset:
+> - New patch. Split the macro reorder into its own cleanup.
+>
+> ufs: host: Add common Hibern8 TX FSM polling helper:
+> - Return the real poller error on timeout, not a forced -ETIMEDOUT.
+>
+> dt-bindings: ufs: Add NXP S32N79 UFS host controller:
+> - Dropped the jedec,ufs-2.0 fallback.
+> - Removed the select: block and the clocks description.
+>
+> scsi: ufs: Add NXP S32N79 UFS host controller driver:
+> - Documented the timeout values as driver-defined bounds.
+> - Wrapped .prepare/.complete in pm_ptr().
+>
+> arm64: dts: freescale: s32n79: Add UFS host controller:
+> - Dropped the jedec,ufs-2.0 fallback.
+>
+> Changes in v4:
+>
+> scsi: ufs: dwc: Return a negative error if the link is down:
+> - New patch. ufshcd_dwc_link_is_up() now returns a negative errno on fail=
+ure
+>   instead of a positive value.
+>
+> ufs: unipro: Move Tx/Rx FSM state definitions to unipro.h
+> - Added Reviewed-by: Frank Li.
+>
+> ufs: host: Add common Hibern8 TX FSM polling helper:
+> - Refactored ufshcd_dme_check_tx_hibern8() to use read_poll_timeout().
+>
+> scsi: ufs: Move Versal2 M-PHY CREG access helpers into ufshcd-dwc:
+> - Added Reviewed-by: Frank Li.
+>
+> dt-bindings: ufs: Add NXP S32N79 UFS host controller:
+> - Added Reviewed-by: Frank Li.
+>
+> Changes in v3:
+>
+> ufs: host: Add common Hibern8 TX FSM polling helper:
+> - Use -EAGAIN while polling and only normalize to -ETIMEDOUT on timeout, =
+so
+>   real attribute-read errors are returned instead of masked.
+> - Drop the stray delay.h include in ufshcd-pltfrm.c; the helper lives in
+>   ufshcd.c.
+> - Drop the now-redundant dev_err() after the check in the HiSilicon drive=
+r.
+>
+> scsi: ufs: Add NXP S32N79 UFS host controller driver:
+> - Use devm_clk_get_enabled() to enable the core reference clock.
+> - Rename the family-level identifiers from the s32n_ prefix to s32n7_
+>   (structs and functions), keeping the s32n79_ prefix only for the
+>   chip-specific data.
+>
+> Changes in v2:
+>
+> ufs: unipro: Move Tx/Rx FSM state definitions to unipro.h:
+> - Improved the enum comments. They now cite the MIPI M-PHY v6.0 tables.
+>
+> ufs: unipro: Add TX/RX FSM state attributes:
+> - Added Reviewed-by: Frank Li.
+>
+> ufs: host: Add common Hibern8 TX FSM polling helper:
+> - Moved the helper into the UFS core (ufshcd.c).
+> - Split out an inner per-lane poller, ufshcd_poll_tx_hibern8_lanes().
+> - Expanded the commit message to document the -ETIMEDOUT normalization do=
+ne
+>   when converting the qcom/hisi checks to the helper. No code behaviour c=
+hange.
+>
+> scsi: ufs: Move Versal2 M-PHY CREG access helpers into ufshcd-dwc:
+> - Made the DME attribute arrays const. They are now initialized inline in=
+stead
+>   of by later field assignments.
+>
+> scsi: ufs: dwc: Export common clock divider and link status helpers:
+> - Added Reviewed-by: Frank Li.
+>
+> dt-bindings: ufs: Add NXP S32N79 UFS host controller:
+> - Renamed the patch subject and simplified the commit message.
+> - Renamed the binding file to nxp,s32n79-ufshc.yaml so it matches the
+>   nxp,s32n79-ufshc compatible string.
+> - Removed the nxp,mphy-boot-mode property.
+> - Made reg-names and clocks required.
+> - Removed the conditional if/then/else schema.
+> - Removed clock-names.
+> - Changed the compatible from jedec,ufs-3.0 to jedec,ufs-2.0.
+> - Updated the example clocks to <&clks 0x92>.
+>
+> scsi: ufs: Add NXP S32N79 UFS host controller driver:
+> - Removed the nxp,mphy-boot-mode handling and the mphy_boot_mode enum. Th=
+e
+>   M-PHY firmware always runs from ROM now.
+> - Added a struct s32n_soc_data for SoC match data.
+> - Moved the calibration writes out to static const tables.
+> - Renamed struct phy_reg_cfg to s32n_phy_reg.
+> - Moved the rate-select sequence out of link_startup_post_change() into a=
+ new
+>   pwr_change_notify() pre-change path.
+> - Used devm_clk_get(dev, NULL) and dropped the redundant core_clk NULL ch=
+eck.
+> - Switched to *_PM_OPS() macros and pm_ptr() for the PM ops.
+> - Clarified the Hibern8 poll timeout comment.
+> - Enabled Auto-Hibern8 instead of setting UFSHCD_QUIRK_BROKEN_AUTO_HIBERN=
+8.
+> - Reworked and improved the M-PHY initialization sequence.
+>
+> arm64: dts: freescale: s32n79: Add UFS host controller:
+> - Changed the compatible from jedec,ufs-3.0 to jedec,ufs-2.0.
+> - Removed clock-names.
+>
+> arm64: dts: freescale: s32n79-rdb: Enable UFS:
+> - Removed the nxp,mphy-boot-mode property.
+>
+> Signed-off-by: Larisa Grigore <larisa.grigore@oss.nxp.com>
+
+I tested these patch series applied on top of my tree based on current
+mainline on the S32N79RDB board. Booting the kernel and running with
+the root filesystem on UFS the system operated successfully and
+without observing any problem.
+
+Tested-by: Enric Balletbo i Serra <eballetb@redhat.com>
+
+> ---
+> Larisa Grigore (14):
+>       ufs: core: Return a negative errno from WLUN suspend/resume
+>       ufs: dwc: Return a negative error if the link is down
+>       ufs: unipro: Move Tx/Rx FSM state definitions to unipro.h
+>       ufs: unipro: Add TX/RX FSM state attributes
+>       ufs: core: Add common Hibern8 TX FSM polling helper
+>       ufs: dwc: Move Versal2 M-PHY CREG access helpers into ufshcd-dwc
+>       ufs: dwc: Export common clock divider and link status helpers
+>       ufs: dwc: Sort CBCRCTRL and CBREFCLKCTRL2 by offset
+>       ufs: dwc: Move shared M-PHY CR bitfield macros to ufshcd-dwc.h
+>       ufs: pltfrm: Add a flags argument to ufshcd_pltfrm_init()
+>       ufs: pltfrm: Add a flag to manage fixed rate clocks
+>       dt-bindings: ufs: Add NXP S32N79 UFS host controller
+>       ufs: s32n7: Add NXP S32N79 UFS host controller driver
+>       MAINTAINERS: Add NXP S32N7 UFS host controller entry
+>
+>  .../devicetree/bindings/ufs/nxp,s32n79-ufshc.yaml  |  55 +++
+>  MAINTAINERS                                        |   9 +
+>  drivers/ufs/core/ufshcd.c                          | 101 +++-
+>  drivers/ufs/host/Kconfig                           |  12 +
+>  drivers/ufs/host/Makefile                          |   1 +
+>  drivers/ufs/host/cdns-pltfrm.c                     |   2 +-
+>  drivers/ufs/host/tc-dwc-g210-pltfrm.c              |   2 +-
+>  drivers/ufs/host/ufs-amd-versal2.c                 | 106 +---
+>  drivers/ufs/host/ufs-exynos.c                      |   2 +-
+>  drivers/ufs/host/ufs-hisi.c                        |  50 +-
+>  drivers/ufs/host/ufs-hisi.h                        |   6 -
+>  drivers/ufs/host/ufs-mediatek.c                    |   2 +-
+>  drivers/ufs/host/ufs-nxp-s32n7.c                   | 546 +++++++++++++++=
+++++++
+>  drivers/ufs/host/ufs-qcom.c                        |  44 +-
+>  drivers/ufs/host/ufs-qcom.h                        |   2 -
+>  drivers/ufs/host/ufs-renesas.c                     |   2 +-
+>  drivers/ufs/host/ufs-rockchip.c                    |   2 +-
+>  drivers/ufs/host/ufs-sprd.c                        |   2 +-
+>  drivers/ufs/host/ufshcd-dwc.c                      |  86 +++-
+>  drivers/ufs/host/ufshcd-dwc.h                      |  50 +-
+>  drivers/ufs/host/ufshcd-pltfrm.c                   |  61 ++-
+>  drivers/ufs/host/ufshcd-pltfrm.h                   |  12 +-
+>  drivers/ufs/host/ufshci-dwc.h                      |   8 +
+>  include/ufs/ufshcd.h                               |   2 +
+>  include/ufs/unipro.h                               |  22 +
+>  25 files changed, 946 insertions(+), 241 deletions(-)
+> ---
+> base-commit: 7e1392a42ea288d70a266f6553fe06f57f8647ea
+> change-id: 20261114-b4-ufs-s32n7-b8763256eaa7
+>
+> Best regards,
+> --
+> Larisa Grigore <larisa.grigore@oss.nxp.com>
+>
+>
