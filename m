@@ -1,122 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533369;
-	b=I/oYbDQwY6N24RIPPyU/AaSgwE7Xgzx/tRQgFMykjAnuviPhW3a8q464FTDv2zp9j6Lq
-	 CFF54EWm7K7Wvh4yTNxfBBgqzQ1Ps3h7lcx4Occ9M5zbFGNd6wL892LDnOVxqsDPULYfd
-	 frCjyWJULJc/5tR2BYywaZV2vc3lDKNf3un1lOuvxDSfVo56EWCUfAEF+GJyGDrxrzgRM
-	 ZhRlp7snvVFGKHYVFmlI4VBCUfcZ3WeSPDV1piibjlltNGWlRQXZqbdqOCk/pv1o5m68P
-	 uupPmoRuk1rjQiITgFnSDi7DN4iHOG24KmraP0v2hUPXY0S2OjNQDc1VN6TZCMzwPkQ==
+	t=1797533364;
+	b=bKPBbC3y1MVyHw2LfrnS3gQ44IfLRsP01tBSqWBtlNZTpUdh3FaVRm5G4EZXqCMD5hx0
+	 MzWdtDEna+sJAYkK6eF+70aRE7CuAkRyv03GfMoMzBrYDM/nRvSnnvP9JLIjdSGpp5jM2
+	 OXfW0iLH4xcIQaQvhX9AzT54Gh5woX4QviY+Kfb8QUoQ1AH/7Br4VsjZ+Z87c12WjvD9z
+	 mqYAF7gpDNriIS0HKRuECh+JEMrDpxbmNEc45kO10QmD2ffZKZpocKV4qv5q8b6mxN3e9
+	 kfkgPH9AYpLYv3F2n6Zb//7Fd0zm5UutS7pyeQ57PvCPiW2nNDaWm8ryN2fTXCmHAcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533369;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=dxGQRDk8pOmzqQ4roni0h69BVdS6OZzfZ56nfe6HgR8=;
-	b=PsruDK+iwD55+4RtpbvvOLsi7uaPcZ317NaWC2mcMr9xiQVcnp3eXwbdYwGa7DW8Z63D
-	 nAMv9lOg98dHqNiZ2mMcW4kBAy2acD4Uz8bi6lSNelTnWmrbWS2hLN/EJxA8gUowa5kcx
-	 YkLQDZ5drK4p85UzEzEIbitBRia+0WkzQm+D0upyyA0Q1XHFFViopF80cGxuQPMhy4wfB
-	 lrzAcrcguCxwpBtPFRKk99Mxb3LEHrAkcGpLAPld7D2XjgFGDEaaChZ3wp4v7Ck4gdzND
-	 Erl0pCD3WM6g5TO6FjH76q4jwr9m14ZxDWQFcxWdaw4IRJhBEJ6fOgXKrZch6nIluUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533364;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=QIe9r5Vf7GIj54KG3i5OmjIbhmKZElXIY55hEASEPEo=;
+	b=frVwsZIhHuJbGNVUYpwKlOyQo7AGyWSHeL99L+an8IjeAzTnxC5IIB3/9noHijKzr9k8
+	 nybGUDDtIpOaSxH/pTtolpEhUTQrGI3ebyqbCiwl8eUCgvJBx6UwheS4DqeVT32CEuqy7
+	 MPwz9uQwX3Xb648l3LdFGptdqNya1WSpjacJ0/o3vJSYbktz0nUo5R+0cJZED8/VjF9x2
+	 kbdTMsmwJC5GrfajdqNGX9iq9DLndUuBuPzGiEqyqg6r6JzMJ3ld5QJiOMMYzm9p8z/mX
+	 xD8T1//W6M/Bq71NSJPFB7FZS4JaJNbBU1ixBMSfgi3kaPASlPIie6bmCtWI49O944w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="k/ii7okk";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YipMyG80;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=mail2.sysu.edu.cn;
+	spf=pass smtp.mailfrom=mail2.sysu.edu.cn;
+	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=ZfVgBu5I;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 004CB606B97E
-	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 18:49:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 004CB606B97E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A29D606B796;
+	Thu, 17 Dec 2026 18:49:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A29D606B796
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail2.sysu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail2.sysu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=k/ii7okk;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YipMyG80
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHHMHsd1264305
-	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 18:49:28 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=dxGQRDk8pOm
-	zqQ4roni0h69BVdS6OZzfZ56nfe6HgR8=; b=k/ii7okkmpR1lOJZ+CFzySbKfwN
-	OQExxiyWXIC/qPjaqjP7UNAQ+82GJmlTkv1Ix+hJTeRhXd8rtuEpwFOC/zF0gKrY
-	1Z5n1IBwXyyRmXrJaYUvHIdhKWzBmPNXVX5ox8mOU5JJf6A4pP87EW6TBcKgfZbp
-	faS4clkiSU+zhqIfKPdQLl7o+0v7owmmYLiFdWA5TPeJ40W0ylhww2v4ciP8nUY5
-	vbBihe3+Gr8kHLa9RzORLoNUs1GUPvjNb0yQXAIZfhJNxjCemWc6dNsAutrAT2vn
-	bf3bsv11J5ikMyFl70qukMOcban/PFTvDaiZHZZxb8BJ8KR7eqoiXb/2OAw==
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmm310cn9-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 18:49:27 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f3fd180b58so16332965ad.0
-        for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 10:49:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797533367; x=1798138167; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dxGQRDk8pOmzqQ4roni0h69BVdS6OZzfZ56nfe6HgR8=;
-        b=YipMyG80btx8nNaEXPl1+HWYfakP7VgsylO+4mEbryp+QzfWQauFEWYtfRsztJ46OO
-         LTJEHuT8febNDJlF+z9FyFVxL01NuA6RyqaAvGljqROXrKLE8mcn+xQZUboBvYTV9gxr
-         KVQtUkfLQM/sM3ozE/BcG8iVq1xA1fJKvdURNW20ngFF8EY0KfLpsiL+fJnfYSpB1pDq
-         t5fwhV4u/ohocQWV5EsswQDxvmLMC21yMB06X2ElJPInD/tty0xs0iHOmOHUWaNPeanh
-         OWdNvJjcwrRGElsvzzpfvRUoHdwU23n10ILWGvAlKpW6En6FSIiomyz8Pbbkk9Ewaaas
-         KcAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533367; x=1798138167;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dxGQRDk8pOmzqQ4roni0h69BVdS6OZzfZ56nfe6HgR8=;
-        b=gOQhkfJH2n6momL6ZBlFwqCOMBCfn4jYTK2PQwvCOTRIKdAHbRNsV90lSKbht7cWrv
-         a4qfPk9KH8d14w8LZ0+Zk1MrdDXmg4sVFoQsFVs+Puoao7/IPcGD0M5FODDCpAleTuaL
-         qDkCHqs0Jb0jAvHZ6hiimjwrYAi1tF/Q8LiPRO2OSmfa4QQ/Ua4PIeVOgvr7vExFGIyF
-         sbrkB7Qo5tEkts0tVqJisrC0RfgL8v1lJag9Og/EojGutnRIYQR+Fqk4T7JfAoGnGbDw
-         l/OXBdtiQsMbCxeparj0wZPDRyCawZKxyaBX2ewxz5gasRJM0py6z6rYTe6+OR8hlmzn
-         T1jg==
-X-Forwarded-Encrypted: i=1; AL+hErE+Gl3DT/LvZs2lFg53lEv02jpH/Ov24ukkOzAfcDAQMOUsJ/g34mBWt+IOfFtnA8VLejl1cyLwikIwP36/@vger.kernel.org
-X-Gm-Message-State: AB4q+uENOHcB9gAK++g6ugT7iskBgvexXrtL1xMa6INqt8Npm/mS4jO+
-	8NZyHHd15+VHEC2g4WByu9CwV/Rwsuhm4LLeG9uzEz6GKbiYx0WC5K6misiAOEoBdS9tndiCwZ/
-	QCJaHdpZEDioI8rnK9d16mcTxzQKVbhub91cjj6Zk1sL4vX2MH0ESWpIEDetVehqAQGpd
-X-Gm-Gg: AZFdTZciVu95f2vYMo2QXrA5Fo8unAst5m9hct8oyk5L5zG6KTenSIx3RcigGY/tZ5u
-	S/uZWIlZoIHZnQScJP5iG9ZqSHBMxJxZagOaS702h+cGTQq4F4jArb8OQaRgrimQlRYmI9w9AbU
-	bhA8e5sylkaLlh5gB3h41wbnuFImyJWkOAonaOFdDW4c3AahWMlf/0lO/rEJJ65ieMCJuEPcA/S
-	T2dW9pKhbb3z0of46fwlT5/j2dPUd7rbPyBte6/+lRDB08D7Aap0LsFaAqxAylNohKhdFbz3BQF
-	4mGAwATIEpNdDVaSCkxH8sM7KXGVIetICXpxT+6NKfpjm620Fa/NbFJZpanFYwOyoiNUbORyL8U
-	nFq9B+jhqVZWcVns4jmapyVqoIiOQ9MC10CK3auX3ChU54xmuu0UgPZn36QZABjP8sbuG4XqDQr
-	sPgbmMrBG2hA/o
-X-Received: by 2002:a17:903:240d:b0:2f0:4ebf:84e3 with SMTP id d9443c01a7336-2f54916a5d8mr27470595ad.60.1797533366567;
-        Thu, 17 Dec 2026 10:49:26 -0800 (PST)
-X-Received: by 2002:a17:903:240d:b0:2f0:4ebf:84e3 with SMTP id d9443c01a7336-2f54916a5d8mr27470345ad.60.1797533366033;
-        Thu, 17 Dec 2026 10:49:26 -0800 (PST)
-Received: from hu-diproy-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38bfsm83683545ad.7.2026.12.17.10.49.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:49:25 -0800 (PST)
-From: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
-To: bod@kernel.org, mchehab@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
-        conor+dt@kernel.org, andersson@kernel.org, konradybcio@kernel.org
-Cc: dmitry.baryshkov@oss.qualcomm.com, vikash.garodia@oss.qualcomm.com,
-        abelvesa@kernel.org, linux-media@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, Sumit Semwal <sumit.semwal@linaro.org>,
-        =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-        Philipp Stanner <phasta@kernel.org>, dri-devel@lists.freedesktop.org,
-        linaro-mm-sig@lists.linaro.org
-Subject: [PATCH 23/36] media: qcom: av1e: Return the encoded frames
-Date: Fri, 18 Dec 2026 00:16:11 +0530
-Message-ID: <20261217184700.2460913-24-dipayaan.roy@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
-References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
+	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=ZfVgBu5I
+Received: from localhost.localdomain (unknown [121.15.210.154])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 715572bba;
+	Fri, 18 Dec 2026 02:49:19 +0800 (GMT+08:00)
+From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
+To: Srinivas Kandagatla <srini@kernel.org>,
+	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+Cc: Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Johan Hovold <johan@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Juntao Hu <hujt25@mail2.sysu.edu.cn>
+Subject: [PATCH v3 4/4] misc: fastrpc: validate VMA and bounds for mapped invoke args
+Date: Fri, 18 Dec 2026 02:49:16 +0800
+Message-ID: <20261217184916.26987-5-hujt25@mail2.sysu.edu.cn>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261217184916.26987-1-hujt25@mail2.sysu.edu.cn>
+References: <20261217184916.26987-1-hujt25@mail2.sysu.edu.cn>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -127,475 +62,118 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX2e8uYZ6X/o9v
- KI0keh8uBXC25jVkv7uiHx4sJMQXek0XwGQrFRd22liykV9DlEUnn/qIrdM8rUxKsW0CEB6o+9o
- 2qTjeZuIYNi8l9h4O5QaqqcNbxcEcAI=
-X-Proofpoint-GUID: Lh1XIPtsBkwUgt3zNHCQLpLifMAl3IqA
-X-Authority-Analysis: v=2.4 cv=AqR7T+9P c=1 sm=1 tr=0 ts=6b242eb8 cx=c_pps
- a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=EUspDBNiAAAA:8
- a=HphQzCWuqiRSbcyzi0UA:9 a=GvdueXVYPmCkWapjIL-Q:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX4Sx5jE5tmdHc
- 4VJLPUC0kYtExAOUf3V9Sb0vEzIdcJTYmIPUYP/HKi8qbHbpfmuXRJkBi3vjA83qu05nmRDglKq
- qpjQWhTBSNYhaRs57pkcr40p/9DVwYOWXAlxqUo+kDZ/YAOhCIb+7ZnwwoiIn32bNnQI6MiyOXJ
- kGjdtS+JyA5DdTisdCpxMPvjdte8utwlZckjv9aRSie/9HRdHxfxd8Ahq3SrNckJmMKl3Zzhi+w
- oceu04diwP6g3wUhoSMDHGPGDD9Wtxbn2qRDS60RUvj1/A2Ssq1BOi2c+KTMA2iXHcl1jN7dStq
- mZJFlBHGQDZ1D+LPu6ClOM5OktERVSk1FrGOGsObQii5wXhdJ3/tn90IBWkCpE8kZg9PU8e8Kaa
- MsApitleyE1EFs9JNx8qWw25g2HF32/22Iwwazfc2eypVcHT5Mb+p8mck969C8bwwwUCJh1LQxU
- PG6o9cHOCa1RB/BN3XA==
-X-Proofpoint-ORIG-GUID: Lh1XIPtsBkwUgt3zNHCQLpLifMAl3IqA
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 priorityscore=1501 spamscore=0 phishscore=0 lowpriorityscore=0
- clxscore=1015 impostorscore=0 adultscore=0 malwarescore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170074
+X-HM-Tid: 0aa285565e5903a1kunm278146ac9e0e
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQk4YVkxCQxgZH01JTkhMTFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSUpVSk5VSUpLVUpOT1lXWRYaDxIVHRRZQVlPS0hVSktJQk
+	NDTFVKS0tVS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=ZfVgBu5IwITsaKFMnknQo9nmFpkpom9/g2zbsf4Sayg+KvZT47Ef/6kEDe9wSq+p3+i7F0LKufNSvKnYvsEmi5HwvU52ovCmYvcA9vLUjUPQ9WpvblgzkiIVozRKsJyw4vOJ90/W285z6FNNt7XD85mRI0wn4XuRBlxFjPDV87g=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
+	bh=QIe9r5Vf7GIj54KG3i5OmjIbhmKZElXIY55hEASEPEo=;
+	h=date:mime-version:subject:message-id:from;
 
-The firmware answers each frame with the output buffer, the offset and
-length of the bitstream in it, the picture type and the input buffers it
-released. Look the buffers up by address, or by the frame tag for an
-input the firmware does not name, and complete them.
+In fastrpc_get_args(), mapped (dma-buf-backed) invoke arguments add
+(ctx->args[i].ptr & PAGE_MASK) - vma->vm_start to
+ctx->maps[i]->dma_addr whenever vma_lookup() finds a VMA containing
+ctx->args[i].ptr, without verifying that the derived offset and length
+stay within the VMA or ctx->maps[i]->size.
 
-The firmware output is a frame with a temporal delimiter of its own,
-while the CAPTURE buffer must hold a full temporal unit of the low
-overhead OBU format with the sequence header on key frames. When a
-frame comes back, add a temporal delimiter unless the firmware put one
-in, and on key frames the sequence header that
-HFI_CMD_SESSION_GET_SEQ_HEADER returned at start, with the frame moved
-behind them. The headers can't be written in front at submit with the
-output offset: the firmware starts its output there with a temporal
-delimiter, which splits the frame into a second temporal unit. An
-imported DMABUF is bracketed with CPU access. Key, P and B frames are
-flagged from the picture type.
+A caller can allocate a small dma-buf, map an unrelated larger VMA, and
+pass a pointer deep inside that VMA to add an arbitrary offset to the
+DSP IOVA, causing out-of-bounds DMA or SMMU context faults. Furthermore,
+ctx->args[i].ptr + len - 1 is not checked for u64 overflow, masking
+with PAGE_MASK truncates high bits on 32-bit builds, and cached lookups
+via fastrpc_map_lookup() do not re-check len against ctx->maps[i]->size.
 
-A returned frame frees a slot in the firmware pipeline, so try to run the
-next job from a work item: the IRQ thread must not send commands.
+Verify that ptr + len - 1 does not overflow, require non-zero pointers
+to lie within a VMA without crossing vma->vm_end, compute the
+page-aligned offset with round_down(), and bound both the byte offset
+and length against ctx->maps[i]->size. Keep allowing anonymous VMAs so
+FASTRPC_MAP_FD_NOMAP callers that pass sub-buffer offsets via an
+anonymous VMA continue to work while remaining strictly bounded within
+ctx->maps[i]->size.
 
-Signed-off-by: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
+Fixes: c68cfb718c8f ("misc: fastrpc: Add support for context Invoke method")
+Cc: stable@vger.kernel.org
+Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
 ---
- .../platform/qcom/av1e/av1e_hfi_defines.h     |   8 +
- drivers/media/platform/qcom/av1e/av1e_probe.c |   1 +
- drivers/media/platform/qcom/av1e/av1e_vidc.c  | 318 ++++++++++++++++++
- 3 files changed, 327 insertions(+)
+Changes in v3 (addressing Sashiko AI review feedback):
+- Drop the !vma->vm_file check so userspace callers using
+  FASTRPC_MAP_FD_NOMAP with an anonymous VMA to encode sub-buffer
+  offsets are not broken, while keeping full overflow, vma->vm_end,
+  and ctx->maps[i]->size bounds enforcement.
+- Use round_down(ctx->args[i].ptr, PAGE_SIZE) instead of PAGE_MASK
+  when computing page_offset for 32-bit cleanliness.
 
-diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_defines.h b/drivers/media/platform/qcom/av1e/av1e_hfi_defines.h
-index 8ddc98d0a7ae..b950648fa5da 100644
---- a/drivers/media/platform/qcom/av1e/av1e_hfi_defines.h
-+++ b/drivers/media/platform/qcom/av1e/av1e_hfi_defines.h
-@@ -179,6 +179,14 @@
- #define HFI_SYNC_FLAGS_SET_COMPLETED_FENCE_ID		0x1
- #define HFI_SYNC_FLAGS_NEED_PREEMPTION			0x2
+Changes in v2:
+- Drop vma->vm_pgoff handling to avoid breaking DRM PRIME fake VMA
+  offsets (drm_gem_prime_mmap()) and MAP_PRIVATE remap_pfn_range()
+  mappings where vm_pgoff stores the physical PFN.
+- Compute pg_start/pg_end directly via >> PAGE_SHIFT.
+
+ drivers/misc/fastrpc.c | 44 +++++++++++++++++++++++++++++++-----------
+ 1 file changed, 33 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
+index 52472e61d..8b27ccd65 100644
+--- a/drivers/misc/fastrpc.c
++++ b/drivers/misc/fastrpc.c
+@@ -1254,21 +1254,43 @@ static int fastrpc_get_args(u32 kernel, struct fastrpc_invoke_ctx *ctx)
+ 			continue;
  
-+#define HFI_PICTURE_TYPE_IDR				0x00000001
-+#define HFI_PICTURE_TYPE_P				0x00000002
-+#define HFI_PICTURE_TYPE_B				0x00000004
-+#define HFI_PICTURE_TYPE_I				0x00000008
-+#define HFI_PICTURE_TYPE_CRA				0x00000010
-+#define HFI_PICTURE_TYPE_BLA				0x00000020
-+#define HFI_PICTURE_TYPE_NOSHOW				0x00000040
-+
- /* struct hfi_header */
- struct av1e_hfi_header {
- 	u32 size;
-diff --git a/drivers/media/platform/qcom/av1e/av1e_probe.c b/drivers/media/platform/qcom/av1e/av1e_probe.c
-index 3e7f24323ead..00a70426f9db 100644
---- a/drivers/media/platform/qcom/av1e/av1e_probe.c
-+++ b/drivers/media/platform/qcom/av1e/av1e_probe.c
-@@ -362,3 +362,4 @@ module_platform_driver(qcom_av1e_driver);
- MODULE_DESCRIPTION("Qualcomm AV1 encoder driver");
- MODULE_FIRMWARE("qcom/vpu/qcav1e8480.mbn");
- MODULE_LICENSE("GPL");
-+MODULE_IMPORT_NS("DMA_BUF");
-diff --git a/drivers/media/platform/qcom/av1e/av1e_vidc.c b/drivers/media/platform/qcom/av1e/av1e_vidc.c
-index 8e84066d013c..c4041f2368f8 100644
---- a/drivers/media/platform/qcom/av1e/av1e_vidc.c
-+++ b/drivers/media/platform/qcom/av1e/av1e_vidc.c
-@@ -21,8 +21,10 @@
-  * overhead format) per buffer.
-  */
+ 		if (ctx->maps[i]) {
+-			struct vm_area_struct *vma = NULL;
++			u64 end, offset = 0, page_offset = 0;
  
-+#include <linux/dma-buf.h>
- #include <linux/sizes.h>
- #include <linux/slab.h>
-+#include <linux/workqueue.h>
- #include <media/v4l2-fh.h>
- #include <media/v4l2-ioctl.h>
- #include <media/v4l2-mem2mem.h>
-@@ -54,6 +56,13 @@
- /* Frames queued to the FW per session */
- #define AV1E_MAX_INFLIGHT		8
+-			rpra[i].buf.pv = (u64) ctx->args[i].ptr;
++			if (check_add_overflow(ctx->args[i].ptr, len - 1, &end)) {
++				err = -EINVAL;
++				goto bail;
++			}
++
++			rpra[i].buf.pv = (u64)ctx->args[i].ptr;
+ 			pages[i].addr = ctx->maps[i]->dma_addr;
  
-+/* HFI_INPUT_NOT_RELEASED: the FW has not released the input buffer */
-+#define AV1E_INPUT_NOT_RELEASED		0xffffffff
+-			mmap_read_lock(current->mm);
+-			vma = vma_lookup(current->mm, ctx->args[i].ptr);
+-			if (vma)
+-				pages[i].addr += (ctx->args[i].ptr & PAGE_MASK) -
+-						 vma->vm_start;
+-			mmap_read_unlock(current->mm);
++			if (ctx->args[i].ptr) {
++				struct vm_area_struct *vma;
 +
-+/* AV1 spec 6.2.2 obu_type */
-+#define AV1_OBU_SEQUENCE_HEADER		1
-+#define AV1_OBU_TEMPORAL_DELIMITER	2
++				mmap_read_lock(current->mm);
++				vma = vma_lookup(current->mm, ctx->args[i].ptr);
++				if (!vma || end >= vma->vm_end) {
++					mmap_read_unlock(current->mm);
++					err = -EINVAL;
++					goto bail;
++				}
++				offset = ctx->args[i].ptr - vma->vm_start;
++				page_offset = round_down(ctx->args[i].ptr,
++							 PAGE_SIZE) -
++					      vma->vm_start;
++				mmap_read_unlock(current->mm);
++			}
 +
- struct av1e_buf {
- 	struct v4l2_m2m_buffer m2m;
- 	struct list_head list;
-@@ -73,6 +82,7 @@ struct av1e_buf {
-  *	It is the crop bounds, @crop is what gets encoded.
-  * @dst_min_size: CAPTURE sizeimage the FW needs for the OUTPUT format.
-  * @closing: release in progress, no new job is started.
-+ *	The IRQ thread must not queue @work either.
-  */
- struct av1e_inst {
- 	struct v4l2_fh fh;
-@@ -80,6 +90,7 @@ struct av1e_inst {
- 	struct mutex lock;		/* see @lock */
- 	spinlock_t buf_lock;		/* see @buf_lock */
- 	struct av1e_session sess;
-+	struct work_struct work;
++			if (offset > ctx->maps[i]->size ||
++			    len > ctx->maps[i]->size - offset) {
++				err = -EINVAL;
++				goto bail;
++			}
++
++			pages[i].addr += page_offset;
  
- 	struct v4l2_pix_format_mplane fmt_src;
- 	struct v4l2_pix_format_mplane fmt_dst;
-@@ -216,6 +227,298 @@ static int av1e_set_src_fmt(struct av1e_inst *inst, u32 width, u32 height)
- 	return 0;
- }
+-			pg_start = (ctx->args[i].ptr & PAGE_MASK) >> PAGE_SHIFT;
+-			pg_end = ((ctx->args[i].ptr + len - 1) & PAGE_MASK) >>
+-				  PAGE_SHIFT;
++			pg_start = ctx->args[i].ptr >> PAGE_SHIFT;
++			pg_end = end >> PAGE_SHIFT;
+ 			pages[i].size = (pg_end - pg_start + 1) * PAGE_SIZE;
  
-+static void av1e_queue_work(struct av1e_inst *inst)
-+{
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&inst->buf_lock, flags);
-+	if (!inst->closing)
-+		schedule_work(&inst->work);
-+	spin_unlock_irqrestore(&inst->buf_lock, flags);
-+}
-+
-+static struct av1e_buf *av1e_find_buf(struct list_head *head, u32 daddr, u32 tag, bool by_tag)
-+{
-+	struct av1e_buf *buf;
-+
-+	list_for_each_entry(buf, head, list) {
-+		if (by_tag ? buf->tag == tag : buf->daddr == daddr)
-+			return buf;
-+	}
-+
-+	return NULL;
-+}
-+
-+/* The OUTPUT buffer by its Y address, as av1e_device_run() sent it */
-+static struct av1e_buf *av1e_find_src(struct av1e_inst *inst, u32 y_addr)
-+{
-+	struct av1e_buf *buf;
-+
-+	list_for_each_entry(buf, &inst->src_inflight, list) {
-+		if (buf->daddr + buf->m2m.vb.vb2_buf.planes[0].data_offset == y_addr)
-+			return buf;
-+	}
-+
-+	return NULL;
-+}
-+
-+/* Total length of the OBU at @p including header and size, 0 if unknown */
-+static u32 av1e_obu_len(const u8 *p, u32 len)
-+{
-+	u32 hdr = 1, i;
-+	u64 size = 0;
-+
-+	if (!len || !(p[0] & 0x02))
-+		return 0;
-+
-+	if (p[0] & 0x04)
-+		hdr++;
-+
-+	for (i = 0; i < 8; i++) {
-+		if (hdr + i >= len)
-+			return 0;
-+		size |= (u64)(p[hdr + i] & 0x7f) << (7 * i);
-+		if (!(p[hdr + i] & 0x80))
-+			break;
-+	}
-+
-+	if (i == 8 || hdr + i + 1 + size > len)
-+		return 0;
-+
-+	return hdr + i + 1 + size;
-+}
-+
-+static u8 av1e_obu_type(const u8 *p)
-+{
-+	return (p[0] >> 3) & 0xf;
-+}
-+
-+static const u8 av1e_td_obu[] = { 0x12, 0x00 };
-+
-+/*
-+ * CPU access to a CAPTURE buffer. An imported DMABUF is bracketed so the
-+ * exporter can sync caches. Returns the mapping, NULL if there is none.
-+ */
-+static u8 *av1e_cap_begin_cpu(struct av1e_inst *inst, struct vb2_buffer *vb,
-+			      enum dma_data_direction dir)
-+{
-+	struct dma_buf *dbuf = NULL;
-+	u8 *vaddr;
-+	int ret;
-+
-+	if (vb->memory == VB2_MEMORY_DMABUF)
-+		dbuf = vb->planes[0].dbuf;
-+
-+	if (dbuf) {
-+		ret = dma_buf_begin_cpu_access(dbuf, dir);
-+		if (ret) {
-+			dev_err_ratelimited(inst->core->dev,
-+					    "session %u: CAPTURE %u CPU access failed %d\n",
-+					    inst->sess.id, vb->index, ret);
-+			return NULL;
-+		}
-+	}
-+
-+	vaddr = vb2_plane_vaddr(vb, 0);
-+	if (!vaddr) {
-+		dev_err_ratelimited(inst->core->dev, "session %u: CAPTURE %u has no mapping\n",
-+				    inst->sess.id, vb->index);
-+		if (dbuf)
-+			dma_buf_end_cpu_access(dbuf, dir);
-+	}
-+
-+	return vaddr;
-+}
-+
-+static void av1e_cap_end_cpu(struct vb2_buffer *vb, enum dma_data_direction dir)
-+{
-+	if (vb->memory == VB2_MEMORY_DMABUF)
-+		dma_buf_end_cpu_access(vb->planes[0].dbuf, dir);
-+}
-+
-+/*
-+ * Build the AV1 stream from the FW output: every temporal unit starts with a
-+ * temporal delimiter and a key frame carries the sequence header returned by
-+ * HFI_CMD_SESSION_GET_SEQ_HEADER, unless the FW already put them in. The
-+ * result is moved to the start of the buffer. Returns the new length, 0 if
-+ * the headers don't fit.
-+ *
-+ * The headers can't be written in front of the frame at submit: the FW
-+ * starts its output at the output offset with a temporal delimiter of its
-+ * own, which would split the frame from them into a second temporal unit.
-+ */
-+static u32 av1e_fixup_bitstream(struct av1e_inst *inst, u8 *base, u32 cap, u32 offset,
-+				u32 len, bool key)
-+{
-+	struct av1e_seq_hdr *seq = &inst->sess.seq_hdr;
-+	u32 td_len = 0, seq_len = 0, seq_skip = 0, hdr_len, payload, total;
-+	const u8 *seq_data = seq->buff.kva;
-+	u8 *data = base + offset;
-+	bool has_seq = false;
-+
-+	if (!len)
-+		return 0;
-+
-+	dev_dbg(inst->core->dev, "session %u: fw output %u bytes at %u: %*ph\n",
-+		inst->sess.id, len, offset, (int)min_t(u32, len, 16), data);
-+
-+	/* Keep a FW temporal delimiter of any length, the size can be padded */
-+	if (av1e_obu_type(data) == AV1_OBU_TEMPORAL_DELIMITER)
-+		td_len = av1e_obu_len(data, len);
-+
-+	if (len > td_len)
-+		has_seq = av1e_obu_type(data + td_len) == AV1_OBU_SEQUENCE_HEADER;
-+
-+	if (key && !has_seq && seq_data) {
-+		seq_len = READ_ONCE(seq->len);
-+		if (seq_len && av1e_obu_type(seq_data) == AV1_OBU_TEMPORAL_DELIMITER)
-+			seq_skip = av1e_obu_len(seq_data, seq_len);
-+		seq_len = seq_len > seq_skip ? seq_len - seq_skip : 0;
-+	}
-+
-+	payload = len - td_len;
-+	hdr_len = td_len ?: sizeof(av1e_td_obu);
-+	total = hdr_len + seq_len + payload;
-+	if (total > cap) {
-+		dev_warn_ratelimited(inst->core->dev,
-+				     "session %u: no room for OBU headers (%u > %u)\n",
-+				     inst->sess.id, total, cap);
-+		return 0;
-+	}
-+
-+	/* The FW TD lands below its payload, so it moves first */
-+	if (td_len)
-+		memmove(base, data, td_len);
-+	memmove(base + total - payload, data + td_len, payload);
-+	if (!td_len)
-+		memcpy(base, av1e_td_obu, sizeof(av1e_td_obu));
-+	if (seq_len)
-+		memcpy(base + hdr_len, seq_data + seq_skip, seq_len);
-+
-+	return total;
-+}
-+
-+/*
-+ * Run av1e_fixup_bitstream() on the CAPTURE buffer. Returns the payload, 0 if
-+ * the buffer can't be accessed by the CPU.
-+ */
-+static u32 av1e_finish_bitstream(struct av1e_inst *inst, struct vb2_v4l2_buffer *vbuf, u32 cap,
-+				 u32 offset, u32 len, bool key)
-+{
-+	struct vb2_buffer *vb = &vbuf->vb2_buf;
-+	u8 *vaddr;
-+
-+	vaddr = av1e_cap_begin_cpu(inst, vb, DMA_BIDIRECTIONAL);
-+	if (!vaddr)
-+		return 0;
-+
-+	len = av1e_fixup_bitstream(inst, vaddr, cap, offset, len, key);
-+	av1e_cap_end_cpu(vb, DMA_BIDIRECTIONAL);
-+
-+	return len;
-+}
-+
-+static void av1e_frame_done(struct av1e_session *sess,
-+			    const struct av1e_hfi_cmd_encode_frame_done *done, bool error)
-+{
-+	struct av1e_inst *inst = sess->priv;
-+	struct av1e_buf *src = NULL, *dst = NULL;
-+	enum vb2_buffer_state state;
-+	u32 released, len;
-+	unsigned long flags;
-+	bool key, miss = false;
-+
-+	/* Slot 1 is Y and slot 3 UV, slot 0 (metadata) is not sent */
-+	if (done->input_released[1] != AV1E_INPUT_NOT_RELEASED)
-+		released = done->input_released[1];
-+	else if (done->input_released[3] != AV1E_INPUT_NOT_RELEASED)
-+		released = done->input_released[3] - sess->yuv_req.size[1];
-+	else
-+		released = AV1E_INPUT_NOT_RELEASED;
-+
-+	spin_lock_irqsave(&inst->buf_lock, flags);
-+	if (done->output_buffer) {
-+		dst = av1e_find_buf(&inst->dst_inflight, done->output_buffer, 0, false);
-+		if (dst) {
-+			list_del_init(&dst->list);
-+			inst->num_dst_inflight--;
-+		}
-+	}
-+
-+	if (released != AV1E_INPUT_NOT_RELEASED) {
-+		src = av1e_find_src(inst, released);
-+		if (!src) {
-+			miss = true;
-+			src = av1e_find_buf(&inst->src_inflight, 0, done->tag, true);
-+		}
-+		if (src) {
-+			list_del_init(&src->list);
-+			inst->num_src_inflight--;
-+		}
-+	}
-+	spin_unlock_irqrestore(&inst->buf_lock, flags);
-+
-+	dev_dbg(inst->core->dev,
-+		"session %u: done tag %u pic 0x%x out 0x%x+%u len %u in 0x%x skip %u err %d\n",
-+		sess->id, done->tag, done->picture_type, done->output_buffer, done->start_offset,
-+		done->output_len, released, done->skip_frame, error);
-+
-+	if (done->output_buffer && !dst)
-+		dev_warn_ratelimited(inst->core->dev, "session %u: unknown output 0x%x\n",
-+				     sess->id, done->output_buffer);
-+	if (miss)
-+		dev_warn_ratelimited(inst->core->dev, "session %u: unknown input 0x%x, tag %u\n",
-+				     sess->id, released, done->tag);
-+
-+	state = error ? VB2_BUF_STATE_ERROR : VB2_BUF_STATE_DONE;
-+
-+	if (src) {
-+		src->m2m.vb.sequence = inst->sequence_out++;
-+		vb2_buffer_done(&src->m2m.vb.vb2_buf, state);
-+	}
-+
-+	if (dst) {
-+		struct vb2_v4l2_buffer *vbuf = &dst->m2m.vb;
-+		u32 cap = vb2_plane_size(&vbuf->vb2_buf, 0);
-+
-+		key = done->picture_type & (HFI_PICTURE_TYPE_IDR | HFI_PICTURE_TYPE_I);
-+		len = done->output_len;
-+		if (error) {
-+			len = 0;
-+		} else if ((u64)done->start_offset + len > cap) {
-+			dev_warn_ratelimited(inst->core->dev,
-+					     "session %u: output %u+%u past the %u byte buffer\n",
-+					     sess->id, done->start_offset, len, cap);
-+			len = 0;
-+			state = VB2_BUF_STATE_ERROR;
-+		}
-+
-+		vbuf->vb2_buf.planes[0].data_offset = 0;
-+		if (len) {
-+			len = av1e_finish_bitstream(inst, vbuf, cap, done->start_offset, len, key);
-+			if (!len)
-+				state = VB2_BUF_STATE_ERROR;
-+		}
-+
-+		vb2_set_plane_payload(&vbuf->vb2_buf, 0, len);
-+		vbuf->flags &= ~(V4L2_BUF_FLAG_KEYFRAME | V4L2_BUF_FLAG_PFRAME |
-+				 V4L2_BUF_FLAG_BFRAME);
-+		/* A skipped frame (no output) is neither */
-+		if (len && key)
-+			vbuf->flags |= V4L2_BUF_FLAG_KEYFRAME;
-+		else if (len && (done->picture_type & HFI_PICTURE_TYPE_B))
-+			vbuf->flags |= V4L2_BUF_FLAG_BFRAME;
-+		else if (len)
-+			vbuf->flags |= V4L2_BUF_FLAG_PFRAME;
-+		vbuf->vb2_buf.timestamp = ((u64)done->pts_hi << 32) | done->pts_lo;
-+		vbuf->field = V4L2_FIELD_NONE;
-+		vbuf->sequence = inst->sequence_cap++;
-+		vb2_buffer_done(&vbuf->vb2_buf, state);
-+	}
-+
-+	av1e_queue_work(inst);
-+}
-+
- /* Atomic context, core->sess_lock held */
- static void av1e_session_err(struct av1e_session *sess)
- {
-@@ -228,6 +531,7 @@ static void av1e_session_err(struct av1e_session *sess)
- }
- 
- static const struct av1e_session_ops av1e_session_ops = {
-+	.frame_done = av1e_frame_done,
- 	.error = av1e_session_err,
- };
- 
-@@ -351,6 +655,18 @@ static void av1e_device_run(void *priv)
- 	v4l2_m2m_job_finish(inst->core->m2m_dev, ctx);
- }
- 
-+/*
-+ * Re-scheduling. Runs from a work item so that neither the IRQ thread nor the
-+ * device_run path sends commands with each other's locks.
-+ */
-+static void av1e_work(struct work_struct *work)
-+{
-+	struct av1e_inst *inst = container_of(work, struct av1e_inst, work);
-+	struct v4l2_m2m_ctx *ctx = inst->fh.m2m_ctx;
-+
-+	v4l2_m2m_try_schedule(ctx);
-+}
-+
- const struct v4l2_m2m_ops av1e_m2m_ops = {
- 	.device_run = av1e_device_run,
- 	.job_ready = av1e_job_ready,
-@@ -833,6 +1149,7 @@ static int av1e_open(struct file *filp)
- 	spin_lock_init(&inst->buf_lock);
- 	INIT_LIST_HEAD(&inst->src_inflight);
- 	INIT_LIST_HEAD(&inst->dst_inflight);
-+	INIT_WORK(&inst->work, av1e_work);
- 	inst->timeperframe.numerator = 1;
- 	inst->timeperframe.denominator = AV1E_DEF_FPS;
- 
-@@ -875,6 +1192,7 @@ static int av1e_close(struct file *filp)
- 	spin_lock_irqsave(&inst->buf_lock, flags);
- 	inst->closing = true;
- 	spin_unlock_irqrestore(&inst->buf_lock, flags);
-+	cancel_work_sync(&inst->work);
- 
- 	/* Waits for a running job and stops the session */
- 	mutex_lock(&inst->lock);
+ 		} else {
 -- 
-2.43.0
+2.34.1
 
