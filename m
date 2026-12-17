@@ -1,87 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797467834;
-	b=QrE5tSv6UAKeiPI9xa8zr5J3RXIeYIHv3zi/DUFKoOIycjv++C+JHANqzkLqu4FADkHC
-	 38VuNyoCOGdbrRUTX27t4FRayygamMc1P4ZsMIsKPF1IiMNQ809snkLmo7YnDVIT5Utb8
-	 gPvLCV/f4ZpVxWWcyEl7UY/9GOPe4DMYYGg9QImhIQv5v1Itae6jSYhdb+hXKML6tco5I
-	 qO+l3zay+Kg/V/ypBr/C9kvBUN/uJiCkOmnmQkIYVW9n5tvSJ8lG82EFW4hmd/hEm2fdG
-	 OT1o1Hps6pion29XQgyodEDWIFh2X0QFDk2Q4YZFy/S56P251h9Q9yyBF5HhiiLkPKA==
+	t=1797468346;
+	b=f+a9ujUXzPwfrjJbrgu0hXZCGWa3+8+k+NntvO6dqJ4sFlLYkgYBjgnewNrcNtHHUSGS
+	 Fr//BDjZEi3jZbuX4wmphAtA+HAJn4trhrjMmS7oWr4W7P/vyXEaKmbs4VhBw1gYSEN89
+	 YMQS4gdme7L90G5rLmv2cz0LMmIx8viitp1p7pbR1uait41Yw2HwpWE93wgNFVIgmqpCa
+	 JxUJJxGpRIFUN1sVEBzo/V+uD5R/1eI1INJ62h9mnZ7n1jQqgZGrKATNcCiwR63bRj+Q8
+	 4MKSf2ubbswjvUJ4zEs8i8DdQi+xOMk+E2NLhO5KM88XHhDCv0LUrYZa40eCNAxAsPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797467834;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Om/GtWjpVUZIPTtqqPEfT0H2Q+QgMhglt4hXla1aUXY=;
-	b=KwEgjJ3UhbSM6RJ2bzWfQ9iycNr1uSrMTiHXNSGDiQuxzonuwctO804J/Z+Epsp3BwGo
-	 FmXUTP2PjhBgbEf/ykdCYzUNNE6WUVPNqg7vgoX+MPMfSJTUIdRM+CFw1rXzVyE5KAwW2
-	 PO6/3OTzeWb6rl54I6Ng3Cm5/nPQJygYg6PIFB/vQr8lSfV7BjVE/8utAn9OExcSPLAXc
-	 NuQsHTGfvNOo5Vfd5oAgHrdOuzuPCsq0UOrYVE99vBEr/sAyxNqR68t2JtzAm4ywvzqfT
-	 3gXLHz+Crw+0CRFCMKaf1MrtXDH7W6QM6OvzYZ5eRvO5eieQWnJk9Je2qO8uYdo5v/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797468346;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=l52uej+DtdGyc68rd8rcU1NQE4qWlX9sBXnbUFfBDxQ=;
+	b=Lc+9MXFCld0nwh9NRUl3VN6DPw0xVi4RDIUNW7xY4ihrF77eaKAWntAQ08q2I1deBwEW
+	 hUVQLOtUz7vnlNnKINNShfJJKTU3tgL3aQIF+QgMtziitqHp6xwvqZlEz4v6ZoL7fhari
+	 Tk91RdAj9p0j0vyaR93Y5h5mv1B7H1nChNIl+sefk1j4jd18745RBOB2dx36UwmxbiC+S
+	 TOe+K6Om9PTLggwxiLIDT7hL6y0czjjkppbibFk41ZUOiPF+fYo4QOjVVp5Ol/5J8YoHp
+	 zv6TiWeNUQl/KoArCNsz14AIdTzJbF+qPmpSZXUTzJWfHa+rqarmLGgT1x3zHbM02VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=zYTkRqxS;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97A4F606A326
-	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 00:37:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97A4F606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Mte4lyPP;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ADBBE606A31D;
+	Thu, 17 Dec 2026 00:45:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADBBE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=zYTkRqxS
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-3282db206d3so410365eec.0
-        for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 16:37:13 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Mte4lyPP
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797467833; x=1798072633; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Om/GtWjpVUZIPTtqqPEfT0H2Q+QgMhglt4hXla1aUXY=;
-        b=zYTkRqxSSN9EmWZgTGQ3hr4r04RN6OYkhsWv0B9047WnV9KZ89S5KAIJ2uXnb3my3M
-         PDQSxSqpEdRIBkrxGd0PQJgtO3Y1MnH5xZPg3UBYUMXj07DPQDe1BzmvllscyS6dg0mh
-         nZwKJbiQcs2iOC4Md0WxA703AGzP8nc2siSNKBwQN57krKBzMXi/58ReUzPbwrEPy7Pf
-         RSD7kRt/9CMZ/+t97CVj9oW0gyik5dCF4kWcvHKIJhrUvxG3ATsEqURkQJyahmhbMGKm
-         oeH03TEGRMkXLHRopc9Hd2U78gUTMnT4NI2GCBHQfs2qyItrw23udslEBHPDMZEYBTM0
-         BEKg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797467833; x=1798072633;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Om/GtWjpVUZIPTtqqPEfT0H2Q+QgMhglt4hXla1aUXY=;
-        b=x+FKcgbMSyOmvCGoPkJf7LtfTZOk0ek4+lgf127LBcPTquEk2kZ+ubd3f3votaRt2q
-         JvMxN344UdyXgq6tcmaYytDDArMSRZcicdLAkbZ50lO4hG1i9XGiPc690HBxBlgWk30C
-         n1oETx8dqPhhTyQyV69BAp0cy7j1PHPdfYgK3fmaTo+ZdEBPusL/4NDpQeUC3FVzpHNl
-         0J+BJPnuN067Akj9jcwmHt7XIQ1Z3TvDQ0UJ5Cm/6wl0qtTwtHClr27AcPTZH9KflW3d
-         ViM8b6ByqwbCHD0LUBM67CeePi0RtDx7gSud2xJHLDEC5xH3jKuG6p49zfH9A1Tv3Id6
-         DiTQ==
-X-Gm-Message-State: AB4q+uEO2xktqd0T5LunIQtYLNP1gBhD+itEHLlVUaR0mugx1UAJ0h1N
-	FDcVfmvInF/E4UlRlQlnLK7jZg8OWysAk+ksMV95+wAOfi0lR+NgsXX8PgGZPEr6WSQ=
-X-Gm-Gg: AZFdTZfZdHmxNTheJq4otG7XHl/4Oy23R6sz6zy/82+M7qfUWUEUMOQBElUteixUCXy
-	R3FCCdQMGl/hsoAlPtDIrB8i1+qKSSQaP+Z4tJJtrfMumBg/Vh0iuswTeqWHjTN+7VMmy1Y0cjG
-	kABNgAEaxncaW8QKM/jLa86s+xyngiZXCe2jTbSaVe47tso697MFqUNOQlMZYfK9JIzwtvSa18p
-	npha1B42QoDUOg0OtWNLlCohUX1Ct29EuwnsnbPaDfL3OmW8/v44AUC4KNsRvfV8nsE7pdYl6G0
-	/TLP0Ye1xxbkuqNnrgAIhYsN+f/KUkhLNdeQvBmzc5Wrx8TKL6NFv0eUutpR/j/tRkzQ/JQbKQL
-	JmV2ZK6Hcj0/wqFoEWhbiK/948uFxqfjsSYcKgwyrSteF7LHmKMk0lv//4VwgGbEDqDGg+ZYYps
-	3WzohejtK7i6NgoEYtzUdQKhbOXHtMUTv8hAoSE5c0xlzKbtH9liwbSG3zi7hpr6KY/KRn+fYK2
-	1PfhJz+PDRO8FGiH2n0p4usMqzThPoZfTD95KGxQ5NiYJlTGbcOdlbAnwNcksAg8ce9g1A8ojCf
-	0DMlFD6h6dc0mtM4Dfi+vmq7etx+a+nND4wKwOolVdalyqvyKGvp605HTUryGYeqi83pF7bSURi
-	vWWXYKTtVmPN1A37SopXx87/ECL3dW0fu1OqK2sk9IOcZtuy3Omhxtuo7GagqZ63J+xJXzKI=
-X-Received: by 2002:a05:7300:7b92:b0:382:8358:9e03 with SMTP id 5a478bee46e88-38a725d9be0mr23025eec.17.1797467832471;
-        Wed, 16 Dec 2026 16:37:12 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419ca5a3sm14873971eec.4.2026.12.16.16.37.11
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 16:37:11 -0800 (PST)
-Message-ID: <8116c860-1309-482e-855b-1ef74dba4c88@kernel.dk>
-Date: Wed, 16 Dec 2026 17:37:10 -0700
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=l52uej+Dtd
+	Gyc68rd8rcU1NQE4qWlX9sBXnbUFfBDxQ=; b=Mte4lyPPdYJatqzoE4/UXRlR43
+	7dpsIucVEB7KYLDrrm3nOCeloHG5F7PLZdo2G6iAnPtu3C7tHfBxYkoYqW7RKoMe
+	OXKR/L+gYpPzumnTJi3g2HoRHL7Pxdx3vRypA7pK2Cx2C4TIJMjbwjI46KWykNvi
+	paYRtDD5Fih2MEOtw=
+Received: from xuqianhui.ustc.edu.cn (unknown [114.214.190.185])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgBn1CipMCNrdDZwAQ--.1191S2;
+	Thu, 17 Dec 2026 08:45:35 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	linux-bluetooth@vger.kernel.org
+Cc: Bartosz Golaszewski <brgl@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Balakrishna Godavarthi <quic_bgodavar@quicinc.com>,
+	Rocky Liao <quic_rjliao@quicinc.com>,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v6] Bluetooth: dt-bindings: qcom,wcn7850-bt: add WCN7861 fallback
+Date: Thu, 17 Dec 2026 08:45:29 +0800
+Message-ID: <20261217004529.1011194-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -91,54 +66,107 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v2 0/2] net: qrtr: tun: honor IOCB_NOWAIT
-To: Willem de Bruijn <willemb@google.com>,
- Manivannan Sadhasivam <mani@kernel.org>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org
-References: <20261214-nowait-qrtr-v2-0-3f7bc8d87107@kernel.dk>
- <willemb.1fbaf954e4970@google.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <willemb.1fbaf954e4970@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgBn1CipMCNrdDZwAQ--.1191S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxCr1xWr1ftF4rXry8Xr17Awb_yoW5XrW5pF
+	W5JFs5urW8Kr12q3y2ya10kayrX395urW5uryUJ34fZF90gFs2qFWUKwn5AF15CFZ7JFW3
+	KFWjqry3tFn5C3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9mb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVWxJr0_GcWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xv
+	F2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r
+	4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kI
+	c2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_twCF04k20xvY0x0EwIxGrwCFx2
+	IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v2
+	6r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67
+	AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IY
+	s7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr
+	0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jwiSdUUUUU=
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREDB2shzaVpSwAvs7
 
-On 12/16/26 4:08 PM, Willem de Bruijn wrote:
-> Jens Axboe wrote:
->> Hi,
->>
->> This makes the qrtr tun file usable for nonblocking IO that is asked
->> for per call, which is what io_uring and RWF_NOWAIT do, rather than
->> only with O_NONBLOCK set on the file.
->>
->> Patch 1 is a fix for an existing problem, poll never reports the file
->> as writable even though a write never waits. Patch 2 honors IOCB_NOWAIT
->> for a read, and sets FMODE_NOWAIT.
->>
->> Signed-off-by: Jens Axboe <axboe@kernel.dk>
->> ---
->> Changes in v2:
->> - Add patch 1, report the file as writable in poll
->> - Note in the commit message that FMODE_NOWAIT covers writes as well,
->>   and why nothing is needed there (Sashiko)
->> - Link to v1: https://patch.msgid.link/20261207-nowait-qrtr-v1-1-47f9704c33a2@kernel.dk
-> 
-> Patch 2 from v1 was already applied. Please resend patch 1 on its own.
+WCN7861 runs the WCN7850 UART protocol and needs the same regulators, so
+boards list it as a fallback pair.  The fallback is usable: with the
+required firmware-name the driver loads the given NVM and rampatch files
+instead of the WCN7850 defaults, the same way QCA6698 boards use
+firmware-name with the WCN6855 compatible today (86029c6025292).
 
-I'm confused, the reply to this very thread was:
+firmware-name is mandatory for that pair: without it the driver loads
+the WCN7850 default firmware images.  Two entries are required because
+the driver reads firmware-name as an array of two strings and falls back
+to the WCN7850 rampatch when only one is given.  File names are bare
+because the driver prepends "qca/" to each one.
 
-Here is the summary with links:
-  - [net-next,v2,1/2] net: qrtr: tun: report the file as writable in poll
-    (no matching commit)
-  - [net-next,v2,2/2] net: qrtr: tun: honor IOCB_NOWAIT
-    https://git.kernel.org/netdev/net-next/c/86fd18c9fcf0
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ .../net/bluetooth/qcom,wcn7850-bt.yaml        | 26 ++++++++++++++++---
+ 1 file changed, 22 insertions(+), 4 deletions(-)
 
-which I took to mean that patch 2/2 was applied from this thread, not
-patch 1/2. Then I ask about patch 1/2, and you want it resent?!
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line and checked every claim against the tree; the
+design decisions and any errors are the author's.
 
+diff --git a/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml b/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml
+index 8108ef83e99b9..ad811ed28c4f4 100644
+--- a/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml
++++ b/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml
+@@ -4,7 +4,7 @@
+ $id: http://devicetree.org/schemas/net/bluetooth/qcom,wcn7850-bt.yaml#
+ $schema: http://devicetree.org/meta-schemas/core.yaml#
+ 
+-title: Qualcomm WCN7850 Bluetooth
++title: Qualcomm WCN7850 and WCN7861 Bluetooth
+ 
+ maintainers:
+   - Bartosz Golaszewski <brgl@bgdev.pl>
+@@ -13,8 +13,14 @@ maintainers:
+ 
+ properties:
+   compatible:
+-    enum:
+-      - qcom,wcn7850-bt
++    oneOf:
++      - items:
++          - enum:
++              - qcom,wcn7861-bt
++          - const: qcom,wcn7850-bt
++
++      - enum:
++          - qcom,wcn7850-bt
+ 
+   enable-gpios:
+     maxItems: 1
+@@ -73,6 +79,17 @@ allOf:
+   - $ref: bluetooth-controller.yaml#
+   - $ref: qcom,bluetooth-common.yaml
+   - $ref: /schemas/serial/serial-peripheral-props.yaml#
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: qcom,wcn7861-bt
++    then:
++      properties:
++        firmware-name:
++          minItems: 2
++      required:
++        - firmware-name
+ 
+ unevaluatedProperties: false
+ 
+@@ -80,8 +97,9 @@ examples:
+   - |
+     serial {
+         bluetooth {
+-            compatible = "qcom,wcn7850-bt";
++            compatible = "qcom,wcn7861-bt", "qcom,wcn7850-bt";
+ 
++            firmware-name = "nvm.bin", "rampatch.bin";
+             max-speed = <3200000>;
+             vddaon-supply = <&vreg_pmu_aon_0p59>;
+             vddrfa0p8-supply = <&vreg_pmu_rfa_0p8>;
 -- 
-Jens Axboe
+2.53.0
+
