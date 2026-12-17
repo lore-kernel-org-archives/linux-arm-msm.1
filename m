@@ -1,113 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797508936;
-	b=h6CK88W+RosGAQa1e+2sI6TcX05w59/rzSkAEG0wa+jFAiuKAs00rdw8bdSlVngff+tH
-	 qP6jhVtAKbK84bm2yKngGeAbxlB6Tdm2bxFx0oetw/eILiz7DgK48yacQZmoJ/YWXhQGu
-	 R+8uSOaVo2D/EPYhkVJD2Eqr1IMxE7kb8TDjDB4GZQlhacSKudcSXU4Ns/ielaApy/UHl
-	 yl1o0y2cAIDH1Dkm0AsLsNXcMBbpHBkutAXm1+1tEbaODVMEfpVbNpAsOJAOU8WFpE2zv
-	 mbJCevTTYJU//YLIcDiDwy7lr0E0wcJxNxXJxGXiEZU5HLHLUixhLoi53EJRR0fDJ7g==
+	t=1797509377;
+	b=foyVHA1/zi9qiOY8xpQnB1ztUur6ZMAVILUbkkEYtyemnVshrbIVHGgiAcy3yPEDPbX6
+	 k6OzuGssD8z7/WJiSc2XedPu0QH6UWyV6+4zskwT3I2wvOb9lne9twn9ydclPa8iO/w9I
+	 emHkPVnOWg8Tdk3+uouDCsAyPUboJ+W3MEnKxiwdS8sGaotlklanP8p3AhhKrHE+8VqyK
+	 H6+V6lUH/ZgdT+TrrbozYw4dT22Gp/zNAJbJbfjE0Phi+P6BPSIINjXBvyRdlsJaY5VjB
+	 3RvA8bXi0bSM5HHNd/FqQjylBviP2kwuSdq5qfV0gq/uePHBi5w/0f06Z4iUsoGoYzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797508936;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=/IFiBFiTaPBel+2NMttJfqeZpZ4fWWk13vcbpP5KtIM=;
-	b=HIOPCJFMIlK0LZI+UPAW/XUzqyR5hrTRgj08G3z8ur2wxgoFOTYwdgk09QvOz7SbCdgj
-	 bC7vfI5WeCC/nvoPaQn0yaiTuDTXsliW/+Qov/KUTkFmLWDK2H1qi9gM+M04vW83733I8
-	 ny8M+TGKdg7Br+kmjo9lDtK7rrasRUzhkwvBB6xQHtfFVFkRwZ2GQjctG0kGKqir2pqTO
-	 ZwPJKLKVo4xn9fNhQOC18WYhVZ8633oAH8Nzt9+KHriaAFQPyWxSS0onFrUYH01hy4ci2
-	 XVzIOjsJOsHxIaIA3fMLBi4NLyA8zXUpBR8Nd54ZUPddRlwcvvtzIZElcLA19vTO/Tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797509377;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=AW9ZixD5cNO2m26jVJSeFjk0gXxayf3JZNKAAjjpyWw=;
+	b=pERjN93w0rC7dQbvHcu7h1pLOu/Q1n5f5+eMFs7zJuIikzUe9okIlJ+N2xnp0ITwUHqe
+	 Sh79nhTAL3EnEj5mg7N6Ay1bZngAoV4kXqVI1G8r7Kbao1MP52MtPSl84BXAE9R+q4O+Z
+	 CmgaYypP9c4eTKJVg8IwcanIBjGasTdQqFqomjc93NQJX+a0XjwgV23azhSkizCYsHbyp
+	 Kb02pfTKYfI7OH0HaZKD/jy+Q6x7aTrPbr53Y+YeXZyZ8G6KEphN1/+dgUFR3YUbLh/W/
+	 8iax8KkWmwiJs8U14ok5gJg0QFeEhLGaEEC8UbUuiaNDHxFQD9Ix4MLwDbHh3PEIHgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TMcM5Aov;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jo1fScHX;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=gondor.apana.org.au;
+	spf=pass smtp.mailfrom=gondor.apana.org.au;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b="KR2J8e/m";
+	arc=none smtp.remote-ip=180.181.231.80
+Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 344EF606A32E
-	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 12:02:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 344EF606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E77E606A331;
+	Thu, 17 Dec 2026 12:09:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E77E606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TMcM5Aov;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jo1fScHX
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHBQaC64090554
-	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 12:02:15 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	/IFiBFiTaPBel+2NMttJfqeZpZ4fWWk13vcbpP5KtIM=; b=TMcM5AoveiOpCI1c
-	UJI+WJadFvTqWjn2/l+0H3R672s1Nn3FIdwzez0V8RL+Y7pEwdm9lN2iClwzQ6jW
-	J6Yesk/o+kYMqdNHmEH+8YpIamBPbGC8l7TsxnlaePCTqFXNh2iIFX4jT2S9bNCx
-	m4rrWEsm/qH4GXPaGx2T1Yc/LxPk8vIBMe03bJQqN/cSYIg0Yz2W7+m4Y1N60ZsG
-	BI05c0VvtoNOU2dum2VjbEmcQ54PTRaZKWmAXSkXq7/qp87Z+SGnr5l128kms6Sn
-	mWsEQtTpXtpFaP69XpMaiQ47/HVPUwj9LUEbT/UX5Jt6z2awbox4taTCnxfqMDwF
-	2v4b1w==
-Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmdce8gme-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 12:02:14 +0000 (GMT)
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-57c59d5865eso138342b6e.3
-        for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 04:02:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797508934; x=1798113734; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/IFiBFiTaPBel+2NMttJfqeZpZ4fWWk13vcbpP5KtIM=;
-        b=jo1fScHXzkPc28kxAAfho5wtbCh0gGcsXbn+6ftg/xSHr3miQCIHwLtzNFfy/nH9Bq
-         9Zx5gEOiodEDRl2nHdE4dCpjUZgtXpw/C8YDCJfx1D7SOkq13tb34PcgPIMKSMU0L2pj
-         jgPCDg7NlwGK8EvxLFTpfz2eIFLYf38Ju3R5VT8o2+ci1nnn2GfqVpb1oJCiOwqxG1uD
-         xJkGZRQ7ZHNMlSMgo78qFvKo/BRZ9qzBWiWl124hYhxv4rlMQVtXXgcTL/DQplc8W5Gj
-         25PLab0EtQsoTynio7xWN3djH1Xewd9nKcKFUH6KWUaBSMVAJsA5nvzIxk5h+T28RF2L
-         k3Mw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797508934; x=1798113734;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/IFiBFiTaPBel+2NMttJfqeZpZ4fWWk13vcbpP5KtIM=;
-        b=kEnpP/6DmMR3uyEjJYpBdOTyAhmD4E1IoUs/XyLdYzpccZ2X5zEs3jaAu38B5T2kAF
-         ccEVSO7mm+dEWiQ8R2Z8NnG5ZHFoIfQ6IWr/pD5VdBeRv9iCnJa4x5pD495Ivnjpevss
-         zl6ufvNX+QoJ40+YmTZfDXBWxY02pq3D/WrolRdxUd5slbZNgDaTJ5NSumYZ7kOHYUTm
-         mtr/rn3MjRqAk31a6KO6V62cq28GlCAuAWhLYKILa6R3ePBlf+nbh+QsdBzaiqs6QDl3
-         QKjJWW7YCm7+wZXz5VHUtQ74ZEZfSgDr1Qsoi5orOshHeucuQ1ex8ekWRC82gd0Gxcm7
-         9gKw==
-X-Forwarded-Encrypted: i=1; AL+hErGiUlQb+f8F90zkjGP/ub4bqbwnG77g/ou6Wg/FHCFUPaL6L+YtHvTNfh2ivlIC5biSiJEL5p7vE2Zf80ng@vger.kernel.org
-X-Gm-Message-State: AB4q+uEe4DBSJnZwy439IRVl+hEEbFhAJs/ofB72Xod2E+yt5uMBlvsS
-	4T6XY4i0rbMPEIdfK9kHsnXm9S6gupob3l5mOGr7+9cXZy4fx45Atrm0A9YhiVQhd3uwX4yO9rk
-	V+m2EfoSSQy7VjcnoCzqRYcg1JYad3PN46PGKQ/UBaLzLDoZPZ0kfjbT+pgdoAmNTlN3z1LMZMX
-	vk
-X-Gm-Gg: AZFdTZdslbb7PxPG7OHSrI6QN9mp6SKKnUv6HMET9M2yVEnOn7aDop0Dmv3MrricVBE
-	vf0rUyd3nHBShoF0jQF72EYhR6amv1a+IuRR2qCDDOY++agnDQ041HOCaIDqlJOm3pYMKU5HspB
-	k4arU1mD09QH3fusmZuXmPizYBngO/xnIeMyzWbHNsIZdBVE1gKR54VwEUcEUoaF0gJmFJP/UOO
-	NZHYalGlGqb5Ex2f2XQA9NPyry6vN0AFd/XTqf/TTHJgFWg+lyW4L59o4GU1O0F4Uyg95vFj7z3
-	C9rkNNJB3P8Q4ZG9x3cUJWeCtsm+weq/9OxsRLTMRvvf6ZzZUnazdRxmf5BPmGSvcA4h1Z4gvWx
-	q9uTiF//eaIvZshN841QIf4BKLsiNIzfdN7wzSFZ/i/Pc4GYI0rGV9qkU+A5qH3XeRJFMoQEfyJ
-	fd0CfQdA==
-X-Received: by 2002:a05:6808:88c8:b0:53a:5069:cdef with SMTP id 5614622812f47-58272c9c7cfmr1101272b6e.4.1797508934118;
-        Thu, 17 Dec 2026 04:02:14 -0800 (PST)
-X-Received: by 2002:a05:6808:88c8:b0:53a:5069:cdef with SMTP id 5614622812f47-58272c9c7cfmr1101207b6e.4.1797508933573;
-        Thu, 17 Dec 2026 04:02:13 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c567078191fsm170053966b.0.2026.12.17.04.02.10
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 04:02:12 -0800 (PST)
-Message-ID: <bfb4e80a-284a-4c47-a2ec-b127744e6c4f@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 13:02:09 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=KR2J8e/m
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
+	from:content-type:reply-to; bh=AW9ZixD5cNO2m26jVJSeFjk0gXxayf3JZNKAAjjpyWw=; 
+	b=KR2J8e/mg+fjqM9nx8pq0hrb45dP30socv5tjPv+qUjR4n78+TSYu+3mzGWOI+udq0AOz2R3Fec
+	E2kYdSr7fprtc/X+2Mex8O1v8DFyc9mPHDZoDzF0/7sFv2E6Vmu5g+bqmP0Tko++Kb7K55YltcnqH
+	PH5CRQEcTkeWSAmsUrF0KW4zxstFLGPOmcs1PkwHXm9GaZkXDLzqjNo0ho2LE7yM3RDDqqe0nj1FK
+	MkS2An03U61ZyReMx2vhSEm0SAemOaU8gqDQeQDZTkAHCukMgwbUTcSmKlH/qKpZqNzHP6uLbSRU2
+	32QHnwtfcLwfd4u2DWMc81p4RfTGNIvgI6Fg==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
+	id 1xeAIX-0000000AJvR-0Zme;
+	Thu, 17 Dec 2026 20:09:26 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Thu, 17 Dec 2026 20:09:25 +0800
+Date: Thu, 17 Dec 2026 20:09:25 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Cc: Thara Gopinath <thara.gopinath@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Stanimir Varbanov <svarbanov@mm-sol.com>,
+	Eneas U de Queiroz <cotequeiroz@gmail.com>,
+	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Demi Marie Obenour <demiobenour@gmail.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Udit Tiwari <udit.tiwari@oss.qualcomm.com>,
+	linux-crypto@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org, brgl@kernel.org,
+	linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org,
+	Pankaj Patil <pankaj.patil@oss.qualcomm.com>,
+	Jesse Casco <jesse.casco@gmail.com>
+Subject: Re: [PATCH v17 0/2] crypto: qce - Split the crypto driver into core
+ and crypto parts
+Message-ID: <ayPQ9azbnW_l64Gu@gondor.apana.org.au>
+References: <20261209-qce-fix-self-tests-v17-0-7845dd46b078@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -117,100 +80,158 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 02/12] hwmon: Add Qualcomm PMIC BCL driver
-To: Guenter Roeck <linux@roeck-us.net>,
-        Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
-        Stephen Boyd <sboyd@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>,
-        Abel Vesa <abelvesa@kernel.org>
-Cc: linux-hwmon@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        mfd@lists.linux.dev, Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
-References: <20261005-qcom-bcl-hwmon-v4-0-50b9a8c730b7@oss.qualcomm.com>
- <20261005-qcom-bcl-hwmon-v4-2-50b9a8c730b7@oss.qualcomm.com>
- <b7bc5c82-6812-4df6-9820-122a4c957036@oss.qualcomm.com>
- <f51b9be2-acbe-4d4f-9f81-bf5b289eab0c@oss.qualcomm.com>
- <5397149c-5ce0-4519-975f-fadd8d94e2df@oss.qualcomm.com>
- <f63d6b11-3286-4c5f-80f3-7c756da83a76@roeck-us.net>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <f63d6b11-3286-4c5f-80f3-7c756da83a76@roeck-us.net>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=NrhE4MdJ c=1 sm=1 tr=0 ts=6b23cf46 cx=c_pps
- a=yymyAM/LQ7lj/HqAiIiKTw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=DBlh3qYbkfOjP6_FUZ4A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=efpaJB4zofY2dbm2aIRb:22
-X-Proofpoint-ORIG-GUID: V62vrKLw1OyX08zY7oRUOSkwC28v2kRn
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA0NyBTYWx0ZWRfX/ISldPv3JU+I
- S2o5yMuqVQ5BFPIkJcXtvKx+ttcvdsT9TRgai6AZFio3/qtAkLWyp+2j4xDeWKIC5tXP40cToMd
- oyLCcQC/g4Cq0EytJbybLo8K4mkXmVI=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA0NyBTYWx0ZWRfX9GlHarqLAeNi
- 7iP/EQs2wGBd6H6HTIaJvjkLynUCfeYMHiAwt47Lq3xJD8yvjDHIydW6vbzWrIdlK90KwKjij/R
- Sdvw4/di/XTzlbT7KQc47Y+nWiU1FQ7McOOE1lwBVArnEYo1g8HZUpSy9c373wO5ohwesmEg6QR
- BeGQ2qMlzFoHiScL4lOfGIYy/aNwx0yoGI6w8//pJd9bKkZ4dJo41GsBzVDP5TXg3M9qg8Jo6Yk
- OfsiE/jCUbe/JEkCQ1q9g97GA0W6J9RnlvM5TmB8pm96YGnyFR7mh2T31rPfkTLjhmhdzLkeQbx
- 5uAwwcOHJ7iANfP9WxqEE4HPGQ21EJwXvTQfuyHDkifNjsYHasHSQx9ce4Qw5pob+0MsKMKUzxK
- hvX1l1Wopv4NCPezVYq70/wmyTPURCqhNfquBs33hHjnlUny0gDtpkmF2FNhvxR8BOIy0OEAP8i
- 2//Ia9nF44Xh0KwcWFw==
-X-Proofpoint-GUID: V62vrKLw1OyX08zY7oRUOSkwC28v2kRn
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 malwarescore=0 impostorscore=0 suspectscore=0
- lowpriorityscore=0 bulkscore=0 adultscore=0 clxscore=1015 phishscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612170047
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209-qce-fix-self-tests-v17-0-7845dd46b078@oss.qualcomm.com>
 
-On 12/17/26 12:42 PM, Guenter Roeck wrote:
-> On 12/17/26 03:02, Konrad Dybcio wrote:
->> On 11/4/26 1:26 PM, Manaf Meethalavalappu Pallikunhi wrote:
->>> Hi Konrad,
->>>
->>>
->>> On 10/12/2026 4:59 PM, Konrad Dybcio wrote:
->>>> On 10/5/26 2:24 PM, Manaf Meethalavalappu Pallikunhi wrote:
->>>>> Add driver for Qualcomm SPMI PMIC Battery Current Limiting (BCL)
->>>>> hardware monitor. The driver exposes battery voltage and current
->>>>> monitoring through hwmon interface.
->>
->> [...]
->>
->>>>> +static int bcl_hwmon_write(struct device *dev, enum hwmon_sensor_types type,
->>>>> +               u32 attr, int channel, long val)
->>>>
->>>> Do we expect userland to program these, or are the default limits
->>>> sensible?
->>>
->>> There are some usecases where userspace needs to modify these settings
->>> like in different ambient condition.
->>
->> Can you elaborate more? You're adding an interface to let one
->> completely reshuffle these settings, so it'd make sense to give
->> some background
->>
-> Opposite question: Unless I am missing something, those are standard
-> hardware monitoring attributes, which are traditionally writeable if
-> supported by the chip. Why would this chip be different ?
+On Wed, Dec 09, 2026 at 10:48:42AM +0100, Bartosz Golaszewski wrote:
+> Most users don't want to enable the crypto features of the Qualcomm
+> Crypto Engine driver. However, they still want it to scale down the
+> interconnect votes to 0 when unused. Additionally, more features for
+> this IP will be supported in the future (for instance: for secure media
+> playback use-cases) but this functionality will most likely require a
+> new in-kernel API.
 > 
-> In other words, this is not an "added interface", this is expected
-> functionality for a hardware monitoring driver. If writing the attributes
-> is supported by the chip, it is expected to be implemented and does not
-> require explanation. _Not_ implementing those attributes as writeable
-> attributes would require explanation.
+> The best course of action in this case is to split the driver into its
+> core part and sub-modules providing additional functionalities
+> registered with different kernel subsystems.
+> 
+> This series contains a single fix followed-up by a commit spanning
+> crypto and soc drivers doing the actual split.
+> 
+> Merging strategy: with Acks from the SoC drivers and ARM-SoC, this
+> should go for v7.5 through the crypto tree.
+> 
+> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> ---
+> Changes in v17:
+> - Make sure to destroy the auxiliary sub-devices before
+>   platform_dma_cleanup() runs (sashiko)
+> - Link to v16: https://patch.msgid.link/20261208-qce-fix-self-tests-v16-0-e3e69a35148c@oss.qualcomm.com
+> 
+> Changes in v16:
+> - Grab a reference to the parent module to prevent the auxiliary device
+>   from being removed while crypto algos are being used (sashiko)
+> - Fix Kconfig helptext (sashiko)
+> - Link to v15: https://patch.msgid.link/20261207-qce-fix-self-tests-v15-0-3724c40c8844@oss.qualcomm.com
+> 
+> Changes in v15:
+> - Make the crypto auxiliary driver depend on the core QCE driver in
+>   Kconfig (sashiko)
+> - Link to v14: https://patch.msgid.link/20261201-qce-fix-self-tests-v14-0-7323f051aa50@oss.qualcomm.com
+> 
+> Changes in v14:
+> - Remove unneeded MODULE_ALIAS()
+> - Default new SOC driver to 'm' on CONFIG_ARCH_QCOM
+> - Split the runtime PM autosuspend fix into a separate commit
+> - Link to v13: https://patch.msgid.link/20261127-qce-fix-self-tests-v13-1-80b601792901@oss.qualcomm.com
+> 
+> Changes in v13:
+> - In order to keep the history bisectable, squash all 4 patches into 1
+>   and update the commit message
+> - Drop Konrad's R-b as it only applied to one patch
+> - Link to v12: https://patch.msgid.link/20261120-qce-fix-self-tests-v12-0-b5a2a44bc5ae@oss.qualcomm.com
+> 
+> Changes in v12:
+> - Correctly check the return value of __devm_auxiliary_device_create()
+>   for NULL and not IS_ERR()
+> - Fix a comment referring to removed ICC code
+> - Assign the auxiliary driver name to the auxiliary driver structure,
+>   not its embedded platform driver
+> - Link to v11: https://patch.msgid.link/20261112-qce-fix-self-tests-v11-0-b86a65ee7107@oss.qualcomm.com
+> 
+> Changes in v11:
+> - Rebase on top of fixes queued upstream
+> - Drop Tested-by tags from defconfig patches
+> - Tweak commit messages for defconfig patches
+> - Link to v10: https://patch.msgid.link/20261013-qce-fix-self-tests-v10-0-57162a38a554@oss.qualcomm.com
+> 
+> Changes in v10:
+> - don't pass a NULL buffer to sg_init_one()
+> - fix byte order of the imported hash state on empty finalization
+> - don't recompute the CTR counter in software for every request
+> - reject skcipher requests with a too short scatterlist
+> - check fragmentation for empty CCM decryption requests too
+> - don't use a static loop iterator (duh...)
+> - initialize the return value in qce_handle_queue()
+> - Link to v9: https://patch.msgid.link/20260922-qce-fix-self-tests-v9-0-b1aa742e79af@oss.qualcomm.com
+> 
+> Changes in v9:
+> - Rebase on top of cryptodev/master
+> - Rephrase Kconfig help text changes
+> - Link to v8: https://patch.msgid.link/20260921-qce-fix-self-tests-v8-0-107537869a72@oss.qualcomm.com
+> 
+> Changes in v8:
+> - Add a patch making the crypto driver *not* register algos by default
+>   but only if the user explicitly requests it with the provided module
+>   parameter
+> - Use the "offloader" name for the crypto IP instead of "accelerator"
+> - Fix device module table issues
+> - Make the core driver use a list (despite it only having a single
+>   member now) of child auxiliary devices to register to make it clear we
+>   have the intention of extending this once we start the work on secure
+>   media playback
+> - Link to v7: https://patch.msgid.link/20260910-qce-fix-self-tests-v7-0-cdbd2718af14@oss.qualcomm.com
+> 
+> Changes in v7:
+> - Add follow-up changes converting the QCE crypto driver to auxiliary
+>   bus, adding the core QCE driver under drivers/soc/ registering the
+>   auxiliary device and removing the BROKEN Kconfig label
+> - Link to v6: https://patch.msgid.link/20260717-qce-fix-self-tests-v6-0-455775fe5f6c@oss.qualcomm.com
+> 
+> Changes in v6:
+> - Handle all zero-length HMAC finalizations (like imported state with
+>   data already hashed), not only the genuinely empty message case
+> - Add an additional patch addressing the fragmented skcipher payload
+>   issue
+> - Link to v5: https://patch.msgid.link/20260706-qce-fix-self-tests-v5-0-86f461ff1829@oss.qualcomm.com
+> 
+> Changes in v5:
+> - Dropped patch 1/8 that's already queued
+> - Use the pre-allocated fallback ahash for HMAC transforms (Herbert)
+> - Link to v4: https://patch.msgid.link/20260622-qce-fix-self-tests-v4-0-4f82ffa716c6@oss.qualcomm.com
+> 
+> Changes in v4:
+> - Remove remaining ECB and DES3 bits
+> - Pick up tags
+> - Link to v3: https://patch.msgid.link/20260617-qce-fix-self-tests-v3-0-ecc2b4dedcfd@oss.qualcomm.com
+> 
+> Changes in v3:
+> - Remove even more algorithms and dead code in patch 1/8
+> - Link to v2: https://patch.msgid.link/20260615-qce-fix-self-tests-v2-0-dc911f1aad42@oss.qualcomm.com
+> 
+> Changes in v2:
+> - Add fixes for the full suite of crypto self-tests
+> - Add Fixes and Cc tags
+> - Link to v1: https://patch.msgid.link/20260610-qce_selftest_fix-v1-0-1b0504783a46@oss.qualcomm.com/
+> 
+> ---
+> Bartosz Golaszewski (2):
+>       crypto: qce - keep the device resumed until the request completes
+>       crypto: qce - split the crypto driver into core and crypto parts
+> 
+>  arch/arm/configs/multi_v7_defconfig |   2 +-
+>  arch/arm64/configs/defconfig        |   2 +-
+>  drivers/crypto/Kconfig              |   9 +--
+>  drivers/crypto/qce/aead.c           |  12 ++--
+>  drivers/crypto/qce/core.c           | 119 +++++++++++++++++++----------------
+>  drivers/crypto/qce/core.h           |   5 +-
+>  drivers/crypto/qce/sha.c            |  12 ++--
+>  drivers/crypto/qce/skcipher.c       |  12 ++--
+>  drivers/soc/qcom/Kconfig            |  12 ++++
+>  drivers/soc/qcom/Makefile           |   1 +
+>  drivers/soc/qcom/qce-core.c         | 121 ++++++++++++++++++++++++++++++++++++
+>  11 files changed, 227 insertions(+), 80 deletions(-)
+> ---
+> base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
+> change-id: 20260610-qce-fix-self-tests-492ffd2ef955
+> 
+> Best regards,
+> -- 
+> Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-Right, my point here is questioning the in-driver presets to make
-sure that this hardware is reasonably configured OOTB without a
-need to defer that to some bespoke userspace daemon.
-
-Konrad
+All applied.  Thanks.
+-- 
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
