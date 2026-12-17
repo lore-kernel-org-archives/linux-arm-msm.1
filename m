@@ -1,98 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524191;
-	b=0VY55OZqcRAxk7WeoUJwxrsQl8G6vG7eqGVSlsiaATrArM9CLVdvjr+9bphJyjbrsdw4
-	 yd8r9NP5hF67Aile1BaNTlhT1QXpC+Msocr/9V5ywZcxIclGzVEvCZUMmKCZ0h4G3pNFQ
-	 6vIr3Er5Qwt68sKxyr2ZAUfLEVG7QzVPO4ZdNGFQz/FvYG5Icisef2ENmF/15Cv6AaWvp
-	 7ulgOYRYTjPcgtuF2+w0oB+2B9KVOZiULsyAJtW3odew9YtBUrXbcrK9VxYeSMYbGRtUC
-	 Td9Rh1HIr1tpvKXbOc734ZX9p0ORlEZuIIOyXct0qbeEeGb/qW8T0Kz6GBneO8+DYYQ==
+	t=1797524791;
+	b=XtJNwz+MZ42hdTVym3Smvi47iNjvK6vJEOHQcsXtEyHKW4GBnS4JcaEkVEaQFiYCuP8K
+	 YjgrBgs41xalYjhaXVnRBCm7GTPXE4E1gffYnguCTGwqFm6BrNQmauDFA0Dfi7rgakrHe
+	 rZUC8VY5QXLtRmiWezr4r/XyAs01PkIAXvOUFlEp2Qh2XwC9N5wic2bvlO+j6o2F48uL6
+	 Du/nkX5TCEu0M6RoXQQkADbWrn7X4otqcHUl+NubVbxc/AYbLhgmm17nryXIhx0F8WFns
+	 bd402U2w7DQ+Cbq/GN4NVDwyLucDB6Siiax5+0iYkR6qpNamlye90bohbMwP71mEdbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524191;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=bqnfHiKE0+ZIJ4YNdI2ye26oeXlcORwTrwzxnkt7rzw=;
-	b=zDr/pBQZfnTJvCXOoVqX18HNmLLg5nq52KBoWielHVoV5tU2lh4PlWQTHwjducpZXNPI
-	 R24QcDx4/EgSswWb/vUP/n3VQXATDA81Z4HQsv72qFZrF+bO7INvSdNiuLxofrfp5gXxm
-	 kpAoaY0TFlPxznb5txmiVbmwiD7PE1bsS9Dd4Glq8AcggrnUs6Zj3rQjMFYu3B2KE9Mm2
-	 U6zaaDxK1lj+rJJq+K5qilMY4zD2JVn4mobfQnZ3RaRN3CEJUlsSzZAvPoL8r3Ql4J5iY
-	 GNzqiMyQ7wgmTjJ9Ycz2BwsNtjK7/qxYEFsEMcTE1P5KXSTtclB45xUPayrMbGvmYCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524791;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=BpurdK2zvhQhUcK28Fj+zXzcR0OnNpUvkFJlvQxkkZQ=;
+	b=E4/iqpmE5siyPCGiIRWTFWiVD1TbE8IHZjciKqQSvYVl7ZMzY4JlfwdTtuB4H01I0/TM
+	 g8AGER4kLDLaEp3o7fMJU9zY5QqjzNXc+g5OKbb7xl9gZfqogWakJRWNghxNQPPLg6KCc
+	 jR0dKkf4rcPpgl/lRiFWfiVNbtvbLU5oOGFoZ18Fx2xiKWuMasI0CQofKAHS7EbrJIPE6
+	 k8ALs0Pxb4wodssroLb5boBuxoLfxVs1i3ISLJALJ7bxXIGtJvZtAHblcmQFqGRTN0+hs
+	 CaBpGNNSA/QDToOyWSEK2s0smBqwxjmecDLmXdyanK5QQaA4ls81k28K0Sw+/WCCGfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CieCwGqV;
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oPFw8h1L;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75A7A606A32D
-	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 16:16:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75A7A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1634B606A31D;
+	Thu, 17 Dec 2026 16:26:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CieCwGqV
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c559e9bf774so135534366b.2
-        for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 08:16:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797524190; x=1798128990; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bqnfHiKE0+ZIJ4YNdI2ye26oeXlcORwTrwzxnkt7rzw=;
-        b=CieCwGqVt3XE2bAhI8exqIXVIX9zUvK4b+faVeLq0532YU1c/fFZ8stTpQRdJS11HA
-         whTFgQ2j8Ac2+O3Q5Ww4rDKAIIAexCC6NkTG9dyp8GnMG+K6W6kQD5t+DPtX/BS0HKXf
-         lcTTmnSUiEnFM9dTdTh00OhAewcfRc4T2H9vhVIxESqLN/MZRDlGLpV123FKvOT+tlIc
-         zKvtxiNegA3yTgLWsSU2In01KASNNOAmYwJITdb/+AFDqiFMMhmAwSmDqcr1xIN+0ZrH
-         EbAEmthbcu2YQbXFxDtUHyE5y273xtfunDprPTHldBRATi11VvQrS1AZNzO84KHHE6t/
-         FGUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797524190; x=1798128990;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bqnfHiKE0+ZIJ4YNdI2ye26oeXlcORwTrwzxnkt7rzw=;
-        b=E+hWmtsriAOboM7DNmzRp13S9ALNY1I3Xjgq0qTakb1fCcN9XQ7CSyIBGGtlLgD3LG
-         3NIiOX9rvoct3XhfZeKjzdCH9u5vJycaGO6Eys0DNoOudYeSLbk9nbCX51Fvfr+itzxO
-         13kKbhexZdrNrZnKfm8UM0JduInRX6Tt0jM5OxjFLa+VXJFfDO7Z9IfFm+RLCqZ4JJSm
-         JNES5NbYzN8kaelboEmkjKBrtd+TW2qiIIipqy/u+j5n6SL/vM394LRVMsZoMelHj44D
-         Hjmd0W3AN++kZ4I6/rw0zEJ7nJxtQBXs96oXf6IQEXJc5xpArdftwLpSAYAQ9XR8qBtE
-         BJUg==
-X-Forwarded-Encrypted: i=1; AL+hErEXkPwUcgInC3diOYp/5oKGoPZrB25Nj7/pIRYPDgOLF4P5psCUfFmIqQA1q+e+O+Ea14MsKFhyaduqhqzH@vger.kernel.org
-X-Gm-Message-State: AB4q+uHxEhqOrUNaJnJUGrPIzKW2Ju7yOtASc5SXSyz53xjTYdkAmV/f
-	5u7GT05i5xN0BiCUxlWUT4xc3CNzfICVXcAdNhIeEoqSvtv81cuFE7wF8y+6VlE9Ag==
-X-Gm-Gg: AZFdTZetWfyxRs8bOOvmKWMcy+eBu7TF2gHQwy/GzXpMG+mc6MLAFdGNAiEZpS2XEQK
-	muYYDkHZShTAfG5YR40IgkTjwv6aP+mIdgNfe9oVp+DUbCUHP84mTxB7HzV/pPIM08wzrl1ts90
-	M386tkEbTzvGxN3eJk1BLbg/S5SQk0V8ulAjp7zDI1infy5/UxKV3W0qveBoSFJp045/zZDGqnF
-	r8QIlZLQwzJ39CQZk1pPZNXted0tEAZZklUkiuBk7HkodJtkOs8VVeuAyV5V1wke2hIvbTvQc4S
-	BUfTAlkvsY0+X88hH+S3sjo6sDx2jkDam7urwo4bzFcaZ3Kyza/07YsWvs3T2bmYmh2BFiYU/jx
-	ZDwPWeahqO6uZG+kqZ+HlMbKp+nwXnHiPXT8uIIY8sGI0FqMSiZmKrLTKEVu+DjYv5SCtZXXJ2z
-	/FWqQ44uGGI7dCysJApW/gKw33VnfBbsOuy5CqsmHbVvspO6Var2pUqJv0PBKWlZUtukmYgX9Hc
-	ziKB53cqqGRlqrG9Pr9ZhmOBiwK4/kkIP993czN917X4DRHsjCyVpZ0J9dNcRWY0gfcM1SEv+4j
-	VJukONGAzF4wBzvxCKVZ+K8qY+uivwDIsLGDMx/Ibi2ANLDy03/vBZoVzklusv982DYPc3tFWUs
-	yw01+dOedBnY6teFwGOf7Wt5fhuE1rwfli0f5o1PEzUx4RPSC50+uY7sZ
-X-Received: by 2002:a17:907:c20:b0:c50:4b7a:de71 with SMTP id a640c23a62f3a-c56a36db38cmr187930966b.28.1797524189573;
-        Thu, 17 Dec 2026 08:16:29 -0800 (PST)
-Received: from sohrab-omarchy.taila18b31.ts.net (2a02-a44e-4ae7-1-c0e-6d5a-8ae2-915.fixed6.kpn.net. [2a02:a44e:4ae7:1:c0e:6d5a:8ae2:915])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ecefa4sm190003266b.53.2026.12.17.08.16.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 08:16:29 -0800 (PST)
-From: Majid Hajiheidari <majidhhdri@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	=?UTF-8?q?Barnab=C3=A1s=20Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oPFw8h1L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F8E01F000D9;
+	Thu, 17 Dec 2026 16:26:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797524790;
+	bh=BpurdK2zvhQhUcK28Fj+zXzcR0OnNpUvkFJlvQxkkZQ=;
+	h=From:To:Cc:Subject:Date;
+	b=oPFw8h1LuQ9bRlYcGgRjPEuVKrXNCM9DvZzMAFhuX1SxotVledfGsA+O212QKwHEd
+	 MCneiAe0Hp5O86Mh7hQCNQ/f+lUGmY6CcDR+wuwMT9D1ZGeXyQEA5+SDdqp4wgcj4M
+	 5LtR23cFNgWHRoygUrUt5GwHOlcO2iHClS+c6C4Bnwv5bprrN38ip+jcmDI7RVqAeP
+	 NmycZV3gzgoMjFXmKhndhRZrIuvAFEHHszc5E2X45xWkekW29+4uZbS/6EJsCLPud8
+	 7mZPysmHl36J8zPn2opQJO7SuY1L1LLBs/PKadb9AU7pQomXfAgEPbSzYv172Pl/lL
+	 I771qIVyiRrPQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	"Bryan O'Donoghue" <bryan.odonoghue@linaro.org>,
+	=?UTF-8?q?Matti=20Lehtim=C3=A4ki?= <matti.lehtimaki@gmail.com>,
+	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Amit Kucheria <amitk@kernel.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Eduardo Valentin <edubezval@gmail.com>,
+	Fabio Estevam <festevam@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	imx@lists.linux.dev,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	Lina Iyer <lina.iyer@linaro.org>,
+	linux-arm-kernel@lists.infradead.org,
 	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] arm64: dts: qcom: sm6125: Add cluster idle states
-Date: Thu, 17 Dec 2026 17:16:28 +0100
-Message-ID: <20261217161628.18833-1-majidhhdri@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	linux-pm@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	Luca Weiss <luca@lucaweiss.eu>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Muzaffer Kadir <muzafferkadir@mainlining.org>,
+	Peng Fan <peng.fan@nxp.com>,
+	Pengfei Li <pengfei.li_1@nxp.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Priyansh Jain <priyansh.jain@oss.qualcomm.com>,
+	Rajendra Nayak <quic_rjendra@quicinc.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Shawn Guo <shawn.guo@linaro.org>,
+	Stephan Gerhold <stephan.gerhold@kernkonzept.com>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
+	Zhang Rui <rui.zhang@intel.com>
+Subject: [PATCH v3 0/5] thermal: Fix 5 remaining critical and high bugs across thermal drivers
+Date: Thu, 17 Dec 2026 16:25:29 +0000
+Message-ID: <20261217162622.3203486-1-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -102,263 +89,91 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switch SM6125 CPUs to hierarchical PSCI power domains so the last active
-CPU in each cluster can request L2 GDHS or L2 power collapse in OSI mode.
+These issues were reported by Sashiko.
 
-Downstream trinket-pm.dtsi specifies CPU mode 3, cluster mode 2 for L2
-GDHS, and cluster mode 4 for L2 power collapse. With the cluster mode
-shifted by four bits and affinity level 1, these give PSCI suspend
-parameters 0x41000023 and 0x41000043 (matching agatti.dtsi for L2 power
-collapse). Latency and min-residency values come from trinket-pm.dtsi
-(matching sm6115.dtsi).
+This v3 series covers the five remaining patches after the intel_hfi and
+imx91 pm_runtime_resume_and_get() patches from v2 were applied,
+incorporating review feedback from Niklas Soderlund, Frank Li, and
+Sashiko.
 
-System power collapse (0x42000343) is left out for now, as it requires
-RPM notification through MPM, which is not yet described for SM6125.
+v2 => v3:
+ - Rebase onto latest linux-next and drop the two already-applied
+   patches (intel_hfi and imx91 pm_runtime_resume_and_get())
+ - qcom/tsens-v1 (patch 1): only fall back to legacy calibration when
+   tsens_calibrate_common() returns -ENOENT, propagating 0,
+   -EPROBE_DEFER, and other nvmem errors
+ - rcar (patch 4): disable delayed work via disable_delayed_work_sync()
+   first, then disable hardware interrupts and call devm_free_irq() per
+   Niklas Soderlund
+ - imx91 (patch 5): drop redundant pm_runtime calls from
+   imx91_tmu_get_temp() per Frank Li and clarify disabled-zone clock
+   gating in the commit message
 
-Tested on a Xiaomi Mi A3 (laurel-sprout) running a 7.3.3-based kernel:
-PSCI initializes the CPU PM domains in OSI mode, and pm_genpd idle_states
-confirms usage and residency counters incrementing for both states on
-both clusters.
+v1 => v2:
+ - Rebase onto thermal/linux-next
+ - Drop 3 patches already applied (intel_hfi alloc_pages_exact byte size,
+   int3400, tmon)
+ - Rework intel_hfi to keep info->hfi_instance linked for DPTI recovery
+   and publish hdr with release/acquire semantics
+ - Track thermal zone mode in imx91_thermal and return -EAGAIN when
+   disabled
+ - Collect Reviewed-by and Tested-by tags
 
-Signed-off-by: Majid Hajiheidari <majidhhdri@gmail.com>
----
-Depends on: [PATCH v2 0/2] arm64: dts: qcom: sm6125: Add cpufreq-hw and
-CPU idle states
-  https://lore.kernel.org/r/20261125215550.1834075-1-majidhhdri@gmail.com/
+Cc: "Bryan O'Donoghue" <bryan.odonoghue@linaro.org>
+Cc: "Matti Lehtimäki" <matti.lehtimaki@gmail.com>
+Cc: "Niklas Söderlund" <niklas.soderlund@ragnatech.se>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Amit Kucheria <amitk@kernel.org>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Daniel Lezcano <daniel.lezcano@kernel.org>
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Eduardo Valentin <edubezval@gmail.com>
+Cc: Fabio Estevam <festevam@gmail.com>
+Cc: Frank Li <Frank.Li@nxp.com>
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: imx@lists.linux.dev
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
+Cc: Lina Iyer <lina.iyer@linaro.org>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-pm@vger.kernel.org
+Cc: linux-renesas-soc@vger.kernel.org
+Cc: Luca Weiss <luca@lucaweiss.eu>
+Cc: Lukasz Luba <lukasz.luba@arm.com>
+Cc: Magnus Damm <magnus.damm@gmail.com>
+Cc: Muzaffer Kadir <muzafferkadir@mainlining.org>
+Cc: Peng Fan <peng.fan@nxp.com>
+Cc: Pengfei Li <pengfei.li_1@nxp.com>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>
+Cc: Priyansh Jain <priyansh.jain@oss.qualcomm.com>
+Cc: Rajendra Nayak <quic_rjendra@quicinc.com>
+Cc: Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Shawn Guo <shawn.guo@linaro.org>
+Cc: Stephan Gerhold <stephan.gerhold@kernkonzept.com>
+Cc: Thara Gopinath <thara.gopinath@gmail.com>
+Cc: Zhang Rui <rui.zhang@intel.com>
 
-Prepared and reviewed with AI assistance (Claude, Gemini, Codex) from
-downstream trinket-pm.dtsi and upstream sm6115.dtsi / agatti.dtsi
-references, and verified on hardware.
+Lee Jones (5):
+  thermal/drivers/qcom/tsens-v1: Validate sensor count before legacy
+    calibration
+  thermal/drivers/qcom/tsens: Drop __init from ops init callbacks
+  thermal/drivers/qcom/tsens: Bound sensor initialisation by num_sensors
+  thermal/drivers/rcar: Disable delayed work and free IRQs on remove
+  thermal/drivers/imx91: Return -EAGAIN when disabled in
+    imx91_tmu_get_temp()
 
- arch/arm64/boot/dts/qcom/sm6125.dtsi | 122 +++++++++++++++++++++++++--
- 1 file changed, 114 insertions(+), 8 deletions(-)
+ drivers/thermal/imx91_thermal.c        |  7 +++
+ drivers/thermal/qcom/tsens-v0_1.c      | 73 ++++++++++----------------
+ drivers/thermal/qcom/tsens-v1.c        | 60 ++++++++-------------
+ drivers/thermal/qcom/tsens-v2.c        |  2 +-
+ drivers/thermal/qcom/tsens.c           |  2 +-
+ drivers/thermal/renesas/rcar_thermal.c | 18 ++++++-
+ 6 files changed, 77 insertions(+), 85 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/sm6125.dtsi b/arch/arm64/boot/dts/qcom/sm6125.dtsi
-index f30f7b16db6a..4ba29fec58d8 100644
---- a/arch/arm64/boot/dts/qcom/sm6125.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm6125.dtsi
-@@ -44,10 +44,12 @@ cpu0: cpu@0 {
- 			reg = <0x0 0x0>;
- 			enable-method = "psci";
- 			clocks = <&cpufreq_hw 0>;
--			cpu-idle-states = <&little_cpu_sleep_0>;
- 			qcom,freq-domain = <&cpufreq_hw 0>;
- 			capacity-dmips-mhz = <1024>;
- 			next-level-cache = <&l2_0>;
-+			power-domains = <&cpu_pd0>;
-+			power-domain-names = "psci";
-+
- 			l2_0: l2-cache {
- 				compatible = "cache";
- 				cache-level = <2>;
-@@ -61,10 +63,11 @@ cpu1: cpu@1 {
- 			reg = <0x0 0x1>;
- 			enable-method = "psci";
- 			clocks = <&cpufreq_hw 0>;
--			cpu-idle-states = <&little_cpu_sleep_0>;
- 			qcom,freq-domain = <&cpufreq_hw 0>;
- 			capacity-dmips-mhz = <1024>;
- 			next-level-cache = <&l2_0>;
-+			power-domains = <&cpu_pd1>;
-+			power-domain-names = "psci";
- 		};
- 
- 		cpu2: cpu@2 {
-@@ -73,10 +76,11 @@ cpu2: cpu@2 {
- 			reg = <0x0 0x2>;
- 			enable-method = "psci";
- 			clocks = <&cpufreq_hw 0>;
--			cpu-idle-states = <&little_cpu_sleep_0>;
- 			qcom,freq-domain = <&cpufreq_hw 0>;
- 			capacity-dmips-mhz = <1024>;
- 			next-level-cache = <&l2_0>;
-+			power-domains = <&cpu_pd2>;
-+			power-domain-names = "psci";
- 		};
- 
- 		cpu3: cpu@3 {
-@@ -85,10 +89,11 @@ cpu3: cpu@3 {
- 			reg = <0x0 0x3>;
- 			enable-method = "psci";
- 			clocks = <&cpufreq_hw 0>;
--			cpu-idle-states = <&little_cpu_sleep_0>;
- 			qcom,freq-domain = <&cpufreq_hw 0>;
- 			capacity-dmips-mhz = <1024>;
- 			next-level-cache = <&l2_0>;
-+			power-domains = <&cpu_pd3>;
-+			power-domain-names = "psci";
- 		};
- 
- 		cpu4: cpu@100 {
-@@ -97,10 +102,12 @@ cpu4: cpu@100 {
- 			reg = <0x0 0x100>;
- 			enable-method = "psci";
- 			clocks = <&cpufreq_hw 1>;
--			cpu-idle-states = <&big_cpu_sleep_0>;
- 			qcom,freq-domain = <&cpufreq_hw 1>;
- 			capacity-dmips-mhz = <1638>;
- 			next-level-cache = <&l2_1>;
-+			power-domains = <&cpu_pd4>;
-+			power-domain-names = "psci";
-+
- 			l2_1: l2-cache {
- 				compatible = "cache";
- 				cache-level = <2>;
-@@ -114,10 +121,11 @@ cpu5: cpu@101 {
- 			reg = <0x0 0x101>;
- 			enable-method = "psci";
- 			clocks = <&cpufreq_hw 1>;
--			cpu-idle-states = <&big_cpu_sleep_0>;
- 			qcom,freq-domain = <&cpufreq_hw 1>;
- 			capacity-dmips-mhz = <1638>;
- 			next-level-cache = <&l2_1>;
-+			power-domains = <&cpu_pd5>;
-+			power-domain-names = "psci";
- 		};
- 
- 		cpu6: cpu@102 {
-@@ -126,10 +134,11 @@ cpu6: cpu@102 {
- 			reg = <0x0 0x102>;
- 			enable-method = "psci";
- 			clocks = <&cpufreq_hw 1>;
--			cpu-idle-states = <&big_cpu_sleep_0>;
- 			qcom,freq-domain = <&cpufreq_hw 1>;
- 			capacity-dmips-mhz = <1638>;
- 			next-level-cache = <&l2_1>;
-+			power-domains = <&cpu_pd6>;
-+			power-domain-names = "psci";
- 		};
- 
- 		cpu7: cpu@103 {
-@@ -138,10 +147,11 @@ cpu7: cpu@103 {
- 			reg = <0x0 0x103>;
- 			enable-method = "psci";
- 			clocks = <&cpufreq_hw 1>;
--			cpu-idle-states = <&big_cpu_sleep_0>;
- 			qcom,freq-domain = <&cpufreq_hw 1>;
- 			capacity-dmips-mhz = <1638>;
- 			next-level-cache = <&l2_1>;
-+			power-domains = <&cpu_pd7>;
-+			power-domain-names = "psci";
- 		};
- 
- 		cpu-map {
-@@ -182,6 +192,44 @@ core3 {
- 			};
- 		};
- 
-+		domain-idle-states {
-+			cluster_0_sleep_0: cluster-sleep-0-0 {
-+				/* GDHS */
-+				compatible = "domain-idle-state";
-+				arm,psci-suspend-param = <0x41000023>;
-+				entry-latency-us = <360>;
-+				exit-latency-us = <421>;
-+				min-residency-us = <782>;
-+			};
-+
-+			cluster_0_sleep_1: cluster-sleep-0-1 {
-+				/* Power Collapse */
-+				compatible = "domain-idle-state";
-+				arm,psci-suspend-param = <0x41000043>;
-+				entry-latency-us = <800>;
-+				exit-latency-us = <2118>;
-+				min-residency-us = <7376>;
-+			};
-+
-+			cluster_1_sleep_0: cluster-sleep-1-0 {
-+				/* GDHS */
-+				compatible = "domain-idle-state";
-+				arm,psci-suspend-param = <0x41000023>;
-+				entry-latency-us = <314>;
-+				exit-latency-us = <345>;
-+				min-residency-us = <660>;
-+			};
-+
-+			cluster_1_sleep_1: cluster-sleep-1-1 {
-+				/* Power Collapse */
-+				compatible = "domain-idle-state";
-+				arm,psci-suspend-param = <0x41000043>;
-+				entry-latency-us = <640>;
-+				exit-latency-us = <1654>;
-+				min-residency-us = <8094>;
-+			};
-+		};
-+
- 		idle-states {
- 			entry-method = "psci";
- 
-@@ -228,6 +276,64 @@ pmu {
- 	psci {
- 		compatible = "arm,psci-1.0";
- 		method = "smc";
-+
-+		cpu_pd0: power-domain-cpu0 {
-+			#power-domain-cells = <0>;
-+			power-domains = <&cluster_0_pd>;
-+			domain-idle-states = <&little_cpu_sleep_0>;
-+		};
-+
-+		cpu_pd1: power-domain-cpu1 {
-+			#power-domain-cells = <0>;
-+			power-domains = <&cluster_0_pd>;
-+			domain-idle-states = <&little_cpu_sleep_0>;
-+		};
-+
-+		cpu_pd2: power-domain-cpu2 {
-+			#power-domain-cells = <0>;
-+			power-domains = <&cluster_0_pd>;
-+			domain-idle-states = <&little_cpu_sleep_0>;
-+		};
-+
-+		cpu_pd3: power-domain-cpu3 {
-+			#power-domain-cells = <0>;
-+			power-domains = <&cluster_0_pd>;
-+			domain-idle-states = <&little_cpu_sleep_0>;
-+		};
-+
-+		cpu_pd4: power-domain-cpu4 {
-+			#power-domain-cells = <0>;
-+			power-domains = <&cluster_1_pd>;
-+			domain-idle-states = <&big_cpu_sleep_0>;
-+		};
-+
-+		cpu_pd5: power-domain-cpu5 {
-+			#power-domain-cells = <0>;
-+			power-domains = <&cluster_1_pd>;
-+			domain-idle-states = <&big_cpu_sleep_0>;
-+		};
-+
-+		cpu_pd6: power-domain-cpu6 {
-+			#power-domain-cells = <0>;
-+			power-domains = <&cluster_1_pd>;
-+			domain-idle-states = <&big_cpu_sleep_0>;
-+		};
-+
-+		cpu_pd7: power-domain-cpu7 {
-+			#power-domain-cells = <0>;
-+			power-domains = <&cluster_1_pd>;
-+			domain-idle-states = <&big_cpu_sleep_0>;
-+		};
-+
-+		cluster_0_pd: power-domain-cpu-cluster0 {
-+			#power-domain-cells = <0>;
-+			domain-idle-states = <&cluster_0_sleep_0>, <&cluster_0_sleep_1>;
-+		};
-+
-+		cluster_1_pd: power-domain-cpu-cluster1 {
-+			#power-domain-cells = <0>;
-+			domain-idle-states = <&cluster_1_sleep_0>, <&cluster_1_sleep_1>;
-+		};
- 	};
- 
- 	rpm: remoteproc {
-
-base-commit: 457855803966543b2fa0d6407e87df50820ec572
-prerequisite-patch-id: 3fa224cf152930c63b3564eee347d30c16596a6b
-prerequisite-patch-id: a740a349159822f05fcb435999df867154c352a0
 -- 
-2.56.1
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
