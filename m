@@ -1,117 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797503904;
-	b=V7xOVEYCSwXzt9wb34Cg5zbeB5Fj4rRbNx5yteXmajAvZhyhAFpBA+jse7vEe8Si/PPL
-	 wt1G38gdqU3KxMz3Fiq1fK8Y0K53R3tSd8RZywXsehr733xNFHtAa/lQdL4M4inx2ANSS
-	 NBEK6Jq1m1gNi7QLctnfxIT8i6chOyPfcxgY614vVa9VpkTKPoE9OmypB74MDPyGSok6K
-	 1P5BHO68fC+FS261HES6iZ5aami9MPjiX3xi18zZJIjNsGIO6v1cY5NYf7XaXIi/yzvA2
-	 QLjAnCoEaE7bPqR+bqd23ceu/z4+DkusA0OQch/xQ2hAsX1RmRDTmC8HBycBTZQi48g==
+	t=1797503982;
+	b=0PdaOJhfm0Hvgw8si6GBqNVNfim9dM+nHhKYBmcPwPPD0v6b9WkXUd1UKhJmnPF77myh
+	 +gFcR+9nzhlYXe97EvT2PN90bL/azucnVYbUSVvSOfvSJWf5i0jEOGOwUrprAiknveGQN
+	 JuwMwQCcxb7J3EuCD/MpZBXhQyp0ywwNZhrqrYWlFLby9e10uWVEgCogiYgvzPbqK11ke
+	 MIU6MX8YlqLy3Op77JY4xWNoLMGo9lRxtquIvclcFSz3I0UgxCYxmP7GepXwes69hCd5d
+	 sf/6Eb/6chAjaf2pJlmF2ZtsE/rT3jTafLAJA5FLNjLTtF+at/zV1N8pt7EqsW9sesA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797503904;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=szUYl2W5ajrXu7dnieLPJRz+l0Z61kVWUqMzTJXae4Y=;
-	b=L0Uilf/zY7QXhNbtljk/8MixGQ0fS6t2qPwX0hPVEOkncJUu28t4u8QsWV8OoqDr6V3T
-	 Cwekq6h0Y9Eyva/dvOyKrC3bX/lwrLqzOjuF3II6uq8jV87Q6OX4HMpjyDlOq/dkd7KY4
-	 4aVyhnFBu98wQcDMj4RYt7/+59l+Pkaj5Ucq1gxDkqv86Nr64xmBbjCVIOqW+GCk0n2fQ
-	 QFUty31i5QnDkc3KmlxaidxRNWVJHSxXsWyGbjST3I/2n2WfD75YEgdi41xS+303ihfw5
-	 ZisK50f2twspmAZl6q3zmPsrYV4+oTj4vhJiDwlky8hM7tsjdNG9ZbrBEmMb0YzKU9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797503982;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=nxVPa/cHeeO0n0uaFpZqaLLI7midxmBDZt6/fnp6HQI=;
+	b=OeF920WUbzde09NxEqFp89SD5rYVe9XeLsHwLafGnPMJSCWUYjdyd9+XMJobtAaLQQ7y
+	 cgqJ0wjUVrl964X+xfy2nH9kwbb4QSkDTQVpLO2+/vesG3psiL4ebi2l3ZLBScQY9vToQ
+	 umflkhbO0ioeBNzo6d/IGDFblHdSUXumFnxxpSdCmZ6PbNeWyKrHXOs9jRJL2GDNvKv7m
+	 IAeKa+hcmpKwK0l51iYPndzpXQdFove62CScUj86FTVSYiAx5RtkQjzYqi7gSAXiIkShZ
+	 6WRNkHt7aH+o/RxgQg63MOEHBWnemitUgVEQmntYuWbkMMQTRlerotWaR178u1M6wKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Tm55Ix57;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=F3y5Xvmi;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=nBnvhyo3;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71871606A31D
-	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 10:38:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71871606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80171606A32E
+	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 10:39:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80171606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Tm55Ix57;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=F3y5Xvmi
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7bnoM1859756
-	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 10:38:24 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=szUYl2W5ajrXu7dnieLPJRz+l0Z61kVWUqM
-	zTJXae4Y=; b=Tm55Ix571SEm7/XfB7NsTZR5WTuSCWk7ZDlw1IY6A8+9eZmDyzy
-	iU9K5qTaeru9jN3Z9JAy/3V1X5vtgW5OEysCx+OyAuOksAmsbFwU1/440C+T4Vy5
-	MhScgx30dt8nRf/5ORfXBwc0USgljLVKz2ZCQvLEYOmUc1fuYmVdG09P1dDYbnyL
-	bTTOsJlhmfza9D4StcAPeWjT3IKhGhnn8cPpywYAyjCTLWoPZ4aYuvcLoOPmSh0g
-	noJFdd57EqY+rOs5dbxJbCVOMfMJehv2ZYfNf6lHtWjdOxurgt6+QGzYI+ldk8mJ
-	vxvWDhnoKdWXE4sKz2HgSE+iItwLmMPrtsw==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm51cj75d-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 10:38:23 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-383ec96a7deso775167eec.1
-        for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 02:38:23 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=nBnvhyo3
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd84544573so4579305e9.0
+        for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 02:39:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797503903; x=1798108703; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=szUYl2W5ajrXu7dnieLPJRz+l0Z61kVWUqMzTJXae4Y=;
-        b=F3y5XvmiSrvC6DdlQaoBb+HkVBOwkYQxipe3gdR8luC102oLYFFMpvVeIe/fuB7/Hn
-         AxlIn7dS4JA3vjmQEIcNNko7Mj/Ri73u+3EpHOu/Qc3YAVYgG+0VrLKTxyaOQmq6p0my
-         /D1PVXAoiqhr54MusFlkOrZ5fvAwg706SkYiIPxZsjXpATj5mNgdb8HrdHxsFejA5Idp
-         27ukl3jedeKzpw8rS+S6DIIDO4dbjQjHIALiSNzidFsypiVbZxj4y5MtXC+7ijJHdUgH
-         9y2UiCNmu+iMBO6lkra/VqetyTJu5AYz8T8rFI7PkXS0JInw3lzCNd1uiwiLHzaL9bVM
-         BC7A==
+        d=linaro.org; s=google; t=1797503980; x=1798108780; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=nxVPa/cHeeO0n0uaFpZqaLLI7midxmBDZt6/fnp6HQI=;
+        b=nBnvhyo3qcCsNT0WcjquOt4tyM7J5NV4iYe6S91aeS22ptzEdcxD01qMTMxT/zOPkP
+         2OrRBnnXI46T5xG4GTU08DEqLGhu1A1f8c60x6v+l8QRuTJ6Tff7u4OeSfk7FiQ4TJXm
+         +cljyeiWp7amslr3i5Eh3yW8QW3wOjk1t/LcLO56PA4YYHDDZeo5P/iTNYUCgsXYjD5s
+         WElZg/u7TwCt0FZJ4U0acz8Qk5HqJnkaPQ3mXrxYL5Vd0oRZuCsGzo5KA/l9ODhDjxSt
+         8EOD7SnZe/paHFnx5vmfRzPX3Vgvo5cGP9Xc/ZgT8ZsOsWSA4PteEpV224wpNMdy+1dx
+         brkQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797503903; x=1798108703;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=szUYl2W5ajrXu7dnieLPJRz+l0Z61kVWUqMzTJXae4Y=;
-        b=dbpPlFb/mjE0Esh3l8WR8fYTSgMv8K9QRMtJ3QjoSel3kpPa/w7ejKdQTjHGpMjWz8
-         sdUQtClM1cUdwBDBgdSZ56baIx7khFnKIPn1LdEWJstmbCNWz41Z/YKEBZpaYz+9+nWe
-         37KHJk+3MKCx//y9nzA3jwtwHpr8s14tWSW552o93cPj/d4EhgzDv316nqlA1iHK9gEf
-         ZnNWEsx1eh+DHY/Qw2tpo53QbF2Lt7MdjWUjHno9ky+QDAt197n2K0KMlOhhfcojo8CL
-         fmjmjJuVOXvM/5tLSDlLGkFd9kkLYPhWlBXlLHnC3NYGUF/OH5mfIzz8yczo6zFSPDe9
-         MiLQ==
-X-Forwarded-Encrypted: i=1; AL+hErGqkw968P6Rzf4nMpSMvxUEpQ6hXtpCbAutWEhhx2JkmOmg4HJtuDFLyqkhe5e7B4Z2VhufibfPoQ/eKNTU@vger.kernel.org
-X-Gm-Message-State: AB4q+uFrRg6q4O4acyzKCDWeRawv3N0COtz1+KylDfJsJX495MPfNkyg
-	+CfLmWtB1kK5HLEKkeSwvfzmD55Do7Rx374RseWoW3lF2NID+S7ZbqE3y5rIT/F2lLH7qKyVajy
-	DO+FIOzagYGXb/u6t4phVlPadKWG4uO7/kzmol2iSGwL1ZI4Y/YXu1IKm1CiKuJzje/53
-X-Gm-Gg: AZFdTZeuFN19g4qZolof0lxA0EaJxyr0hpXnh7cIyB4lcTi139RrvpqH51uWlI8DTNz
-	ghPIJGYXqjHETXBeVWFSpdkwcTsuslvdBwr6Jby5Ktpnco9oJtab2PY91sXJNpJ+1489BDPw3rT
-	DNXESqxZ7qQ+L1J9k5dvtyrjltk/tB6891PCp0Wk0dDJjKdc3w5W71fWfvnstaLSK81ZJk0JX3Z
-	ouPS6c0Zm6nHbi0fpekXNQg7862Dtu0V89myk3FM1DWxWfqL0L2rfTaoPl6dB+xypzB9fMdqhqz
-	CG1dH7cyf3FWH8+/f5qT8vnaZx1P4fCD8faY2AOQlxc+nEptCq6p9Sro0AmTv+e8YOUZ6sGvVsA
-	O26MixAkvJxIceE8Hb4JpTgJ6VeCzD5nlJwhhqjB3aRNNBlTtX8ZtqBuyoaZoUM/V3E3OQPNs2z
-	TUE0NpS+xumHwCkuPB+rD1SV0DzBKNp6DDQc9P27s7XhYF6yPg
-X-Received: by 2002:a05:693c:4512:20b0:387:4916:5f2c with SMTP id 5a478bee46e88-38a726d3865mr1202304eec.31.1797503902911;
-        Thu, 17 Dec 2026 02:38:22 -0800 (PST)
-X-Received: by 2002:a05:693c:4512:20b0:387:4916:5f2c with SMTP id 5a478bee46e88-38a726d3865mr1202272eec.31.1797503902202;
-        Thu, 17 Dec 2026 02:38:22 -0800 (PST)
-Received: from hu-ggarmidi-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419c9fa2sm21493606eec.9.2026.12.17.02.38.21
+        d=1e100.net; s=20260707; t=1797503980; x=1798108780;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nxVPa/cHeeO0n0uaFpZqaLLI7midxmBDZt6/fnp6HQI=;
+        b=vwGr6iGYpmyHEfU1FqGpzSx1Rk+Gp9BtJl3fcY0KekJhOE4SKtIU7fQ9SaKa71fPK9
+         OomsoUQvzoc8MrmegibhkjJ5tgZ0BSgEASqqmRqGDFYsbmjRut+ztkNTUP6KxfW/hk9+
+         ZKU8uHiE9Hv3EFxrWnfg4x0j/VkUj1W6NBa6tVdqYlmcnSDMcjMeZFwiHTROr3X/hGtU
+         E7wBT+BaU1bcu3YhQEvwV79bJxYiaAI7wPeDinKsLpBI6FKgAn2zN7RPcmgqEQdfNmVR
+         6edugt5Dgsx8/CI7cdnAMZUf7DHfJumevD3mxSOAPqXN1gsu1e8MEpWRYzAXVBLLNy58
+         w+Mw==
+X-Forwarded-Encrypted: i=1; AL+hErHAAtLqq4t3dRcuIDMZUkgXFJ/ZwiFZJgCCX5pD5TZKY/yLGhoq3/ASAOI99/n/+Mk1pmO+5qc6lLa6hOOt@vger.kernel.org
+X-Gm-Message-State: AB4q+uEOJKqLqIJ+nLZXbSnX5v/n+mhUyEz5/Fu+gnZ6IVVetEdBML2e
+	1wurWzSS/YPSjmNJgux1vVS+8I/I8lPaH6SrbZe+9kiW5k3xqRkK6Oef+YH82o8sCGNXYcSNBoQ
+	BDpEP/wE=
+X-Gm-Gg: AZFdTZfc9mH5G6S/xNIdJ3Fb9OpTVlh4X9m29T8nonIYwli/QDpoTXvfevwtTxeAi6B
+	9GmfqZDNXHQeX1fVFv6n2k98mPVovv9dF0sAoUnauMOCAkI7nLg1jAEk2mYYpQE02fxH1Btl1Fb
+	XmZgw0wtHNw5v6Am6friLjOhDZDlN6yX4Ze9U1/e1CMwTE17LfhoIABRWiqsL2zR6iHxSVc7jFe
+	sk7MX2ljlxPfixPfzCSfzhTjfJRPVhHRjaOlrQiI1GLXW6Caq0Fxop9qdptI2BgQf/VgmBCMMgc
+	OI8wVdBDyzTNPtkGnu6t0/EP3m9NCuoQIaHcek3iCCm5ygu+eOuYLtT5WWcwfwTOYYknkqAlmhC
+	wSLSBEpwUuCttl2X7xDolukXgQq+hB1MS5T1I/sli4ezvLgxT+RmoAs24iDRBn1Zx3FwRLuuAWK
+	DYjpOymxlzPSU1oyuvlISR+RVh43amy7SvnJ5eToZU55H97rp48jRVfTayxOYXImtBE7rZ6dO47
+	bkdt6/8It4tspo47h8RdIBvDfx5jMUbzP2JZXNJrYqwNEwxKHkWUZGmksDQ3thFTF5GEL6R9sO8
+	PvgFLMCwsWTn9j2Q++jEI99JhtgOwIJYLZjQjeZSUSUSryXtDTzQXFC7zumgbUg=
+X-Received: by 2002:a05:600c:621a:b0:4bd:828c:22f3 with SMTP id 5b1f17b1804b1-4bd9e0cc50amr23623245e9.22.1797503979034;
+        Thu, 17 Dec 2026 02:39:39 -0800 (PST)
+Received: from linaro.org ([2a02:2454:ff25:4f10:43a9:ca72:f45c:1602])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfc1d61sm166391625e9.7.2026.12.17.02.39.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:38:21 -0800 (PST)
-From: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
-To: robin.clark@oss.qualcomm.com, will@kernel.org,
-        konrad.dybcio@oss.qualcomm.com
-Cc: robin.murphy@arm.com, joro@8bytes.org, jroedel@suse.de,
-        sibi.sankar@oss.qualcomm.com, rajendra.nayak@oss.qualcomm.com,
-        iommu@lists.linux.dev, linux-arm-msm@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org,
-        Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
-Subject: [PATCH] iommu/qcom: Undo the programmed contexts when domain init fails
-Date: Thu, 17 Dec 2026 02:37:57 -0800
-Message-Id: <20261217103757.3764736-1-gopikrishna.garmidi@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
+        Thu, 17 Dec 2026 02:39:38 -0800 (PST)
+Date: Thu, 17 Dec 2026 11:39:32 +0100
+From: Stephan Gerhold <stephan.gerhold@linaro.org>
+To: Andrey Derkach <gabin278@gmail.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>,
+	linux-remoteproc@vger.kernel.org, linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH] rpmsg: glink: set up the endpoint before sending the
+ open-ack
+Message-ID: <ayO75NMQaQHwvegB@linaro.org>
+References: <20261203170512.3597156-1-gabin278@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -121,81 +99,65 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA0MiBTYWx0ZWRfX4ODSPRzlAcRI
- AmbZYHt1xmTib1p1XE8/i5vuCEypTDa9U0l/V+cniQwdy0Db7/hKfAnODGubWcRfapXSrrCMSAD
- mblbW4/4nx22eJy2rS3D7mUXjKtzNdc=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA0MiBTYWx0ZWRfX0v73XkKpRW2E
- GcS/L+VehMlYrpuDuVbCVvo63an1/6wz4TTHrhKZ+gsybY8S2kx+dIRwx+MVVW776mh1eMZLm8L
- vbWpwk5sIR6geZ3wXqHZTWnGs0qVxLpZQVm/f0F06AA+TzSvFw3v5JVLVkj4+j1GbeMl0Ar6+et
- 1GC7zZ3+8/evflCrpbBJdVXILu84op0kzr32eECeF29Db6RcCXzm1c49ZfnY8Hj9qshjX2rdeE1
- tDYY9vGitfmqtDGiMjO0iwNHxWws9PkJWiqI8bnIAa5w6IIuDzvkRvFxz9E6dacHck5aNCLfipo
- uXWG/XkFKt4rtkJ52cmq7F6ZxgHn5hYYQrgSBEy+lqPW1pV7xtL6NUva/NrRIzbgj9A/BcBgwsV
- VMHDu0cz7bF+6T5fko8R6cf6laS38pwz4LA7MpvEygf3KB7+hdKOZmuhKMrC9o8JlH50Wah8eN2
- zMVwgD7OHoRFai5Ikgw==
-X-Proofpoint-ORIG-GUID: XDhd1lp2kk1Vg2CEJ6yyhkV5566BYeFA
-X-Authority-Analysis: v=2.4 cv=IOCXmQvG c=1 sm=1 tr=0 ts=6b23bb9f cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8
- a=UxMjNYCKWrB1EWhFOVcA:9 a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-GUID: XDhd1lp2kk1Vg2CEJ6yyhkV5566BYeFA
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0
- adultscore=0 impostorscore=0 priorityscore=1501 malwarescore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170042
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203170512.3597156-1-gabin278@gmail.com>
 
-qcom_iommu_init_domain() enables the domain's context banks one by one.
-If qcom_scm_restore_sec_cfg() fails for a later context, the error path
-frees the page tables and clears qcom_domain->iommu, but the earlier
-contexts are left enabled with TTBR0 pointing at the freed tables and
-with ctx->domain still set. The hardware can then walk freed memory,
-and a later attach sees a stale ctx->domain.
+On Thu, Dec 03, 2026 at 07:05:12PM +0200, Andrey Derkach wrote:
+> qcom_glink_create_ept() opens the channel first and sets the endpoint
+> callback only after that. The remote can send data as soon as it has
+> our open-ack, but the callback is set only when qcom_glink_create_ept()
+> runs again after its wait for the remote's open-ack.
+> qcom_glink_rx_data() drops every packet that arrives before that,
+> without any message.
+> 
+> This breaks qrtr-smd when it is loaded on demand. The modem sends its
+> QRTR HELLO right after the channel is open. If the HELLO is dropped, the
+> modem never learns about our services and crashes 40 seconds later. On
+> a Redmi Note 5 Pro (sdm636) it happened on 1 of 20 boots:
+> 
+>   16.874579  we send the open-ack and our open request
+>   16.874846  the modem's open-ack arrives
+>   16.875049  the HELLO arrives, ept.cb is still NULL, dropped
+>   16.875062  qcom_glink_create_ept() returns
+>   56.881829  qcom-q6v5-mss: fatal error without message
+> 
+> Set up the endpoint before we send the open-ack, both when the remote
+> opened the channel and when we did. If opening fails, clear the
+> callback again, as qcom_glink_destroy_ept() does. SMD already does
+> things in this order.
+> 
+> The callback can now run before the driver's probe. That could already
+> happen in the short time between create_ept() and probe, and it is
+> normal on SMD. Of the drivers that use GLINK channels, qrtr-smd,
+> fastrpc, qcom_sysmon, rpmsg_char and rpmsg_wwan_ctrl handle it.
+> pmic_glink, pmic_pdcharger_ulog, apr/gpr, smd-rpm and qcom_glink_ssr
+> don't, but as far as I know their remotes only send something after
+> we have asked for it, so nothing reaches them before probe. No GLINK
+> remote is known to offer an rpmsg-tty channel.
+> 
+> qrtr-smd can also drop a packet that arrives during its probe; that is
+> fixed in a separate patch.
+> 
+> Fixes: b4f8e52b89f6 ("rpmsg: Introduce Qualcomm RPM glink driver")
+> Signed-off-by: Andrey Derkach <gabin278@gmail.com>
+> ---
+> The same HELLO can also be lost in qrtr-smd while it probes. That is
+> fixed in "net: qrtr: smd: hold packets that arrive before probe has
+> finished", sent to netdev at the same time. The two patches don't
+> depend on each other.
 
-Disable the contexts that were already programmed and clear their
-domain pointer before freeing the page tables.
+Thanks for looking into this. This patch looks valid to me and could
+explain why I was still occasionally seeing missing QRTR services on
+Qualcomm laptops with my alternate fix for the qrtr-smd issue [1].
 
-Fixes: 0ae349a0f33f ("iommu/qcom: Add qcom_iommu")
-Signed-off-by: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
----
-Found by reading the code with the help of an LLM.
+The two open comments from Sashiko on this patch [2] look valid to me.
+The first one could be already fixed by commit e4a3ce840f78 ("rpmsg:
+char: Drop messages that arrive while the device is closed"). Can you
+check the second one please?
 
- drivers/iommu/arm/arm-smmu/qcom_iommu.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+Thanks,
+Stephan
 
-diff --git a/drivers/iommu/arm/arm-smmu/qcom_iommu.c b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
-index e5af6de4bda4..4652029e75a3 100644
---- a/drivers/iommu/arm/arm-smmu/qcom_iommu.c
-+++ b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
-@@ -257,7 +257,7 @@ static int qcom_iommu_init_domain(struct iommu_domain *domain,
- 			ret = qcom_scm_restore_sec_cfg(qcom_iommu->sec_id, ctx->asid);
- 			if (ret) {
- 				dev_err(qcom_iommu->dev, "secure init failed: %d\n", ret);
--				goto out_clear_iommu;
-+				goto out_unwind_ctx;
- 			}
- 			ctx->secure_init = true;
- 		}
-@@ -313,6 +313,15 @@ static int qcom_iommu_init_domain(struct iommu_domain *domain,
- 	mutex_unlock(&qcom_domain->init_mutex);
- 
- 	return 0;
-+out_unwind_ctx:
-+	while (i--) {
-+		struct qcom_iommu_ctx *ctx = to_ctx(qcom_domain, fwspec->ids[i]);
-+
-+		if (!ctx->secured_ctx)
-+			iommu_writel(ctx, ARM_SMMU_CB_SCTLR, 0);
-+		ctx->domain = NULL;
-+	}
-+	free_io_pgtable_ops(pgtbl_ops);
- out_clear_iommu:
- 	free_io_pgtable_ops(pgtbl_ops);
- 	qcom_domain->iommu = NULL;
--- 
-2.34.1
-
+[1]: https://lore.kernel.org/linux-arm-msm/ayOy1PRglNF94bO6@linaro.org/
+[2]: https://sashiko.dev/#/patchset/20261203170512.3597156-1-gabin278%40gmail.com
