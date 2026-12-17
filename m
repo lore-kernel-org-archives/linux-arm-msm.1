@@ -1,74 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.236
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797466551;
-	b=yOkAo/0IWwi2Bk/QI5+xA3zD7F8OUhSLCgBnUVzN9bYjYnBfdex7LXPtqeLb9Dhxsi4W
-	 VZg+IE2B9j7ODbDVgp560UojAfDFwBRMkhv2xAcAQ7e2SVBcc4UTJnpj3sjo0EVtj9lKF
-	 8ih0K5CqepdqZ4WOmcbtwtKk7/KesctPLmNhCkZi//mtcxXL9xDsZuN2Z5MiWGk9ic0/k
-	 2LSMDbAnz42hO4/m5tLCwayTh43rjugxFW0L4Bq1aLvDFSRQGiKhYebCKRBZ4gtwaqyNT
-	 QsSkJpMlev/nCXCYGJPhRAHPufl3ckFl1deX464lAFREZqvDmMgkjgx20iVGcwh8w1w==
+	t=1797467580;
+	b=EvB02W8OOM5tVgBhmxsjKNpxoitL3YA3iQ9YgEIqsfETd2nYRhxK5An06liPaBywg3a8
+	 CV+FAJnHOufr2wLRmKdkwdICGag6mLbkeQty+9ipCCHRFzEBcL1z2WKYji7Q27xA/2Drx
+	 A8/MB5Tssb/sAu5aTkWLw8vC2fI5K4jLIQYO63IUgNxLADzKRt2ZszIqQ+2VkB9l2yDWS
+	 UlMJh60WoPHwnpf0DmJcmerwt3nPffmrGpgf+SALAZy9xP5F5DohAPTAMFjaMgnBLBhup
+	 dV15H0FTPxQXVCT9TYhSRJej1J5w3ISY3MKC1mNyz/4gEPhpKPf6x9xz/RmRDw/+raA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797466551;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=wI4srzAJV/fyaxUYwCceGSup65oYB5n1Osq7IrlQSRU=;
-	b=Ur45YciLlzIiyDZXtr2PduNW/I5BdD00CqoupCShzbbZT5a3jjCvRgue9mPrPg+IdrwQ
-	 BsyYYO4+aR3s6iBDUrLaZlFUAqdgdvUdcnQ3fZfR6vJPHAvvpeYR7LEbBZh4r3xG8DVJ3
-	 D8lDE118L0HnphrTxYVx3Nt/gXF4ZM+2HhHeyErnxNAyjxtqqI0smetSOGiv3jk64H8zN
-	 12J2ZeJx3ox0eGd6pk1SypYuI9GoUEcDmOKkrzDaKNWlSkJSfY6hVivKwj+7zddWidHBk
-	 FJrvhv4nheipRBuU9+9h/7wWjWvgxqhEdS7B3MzSeBfwnj9i7HY6LlUUFgCkawvTItw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797467580;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9ZdZkhWBMFUBW11Fo1OrNRuaRqKMDZ5X7nP/dDSi0Wk=;
+	b=0fBuk8KEeNXYq1+LOBIWmZix4stX8kNsLWFl7J3CYu2kWmMf3fu4N7bUEBBXTfoWqhi/
+	 HN4oG36MCDvl8V9MOh9IVtHXGLHQKZF1M3yqszKAo4iF4jQwvcdWb57Rplarv/Rnj4gwo
+	 eQBihWoxH6wAM/MphNs4E4Ov7023ZWGG2bqYZOiVl6JHuBewumvo5klgg6wT47nnxd00+
+	 38NBOSCVsOvX55BpHj9CcsgUdO+lnjlrp8XSaHMAS8bedAOvGLoXOuxjHh8Z2iKl0ASSJ
+	 hJFU1bhbZeZy1szhy2QfDw1m4yGF0+47mbglraX/3Q2Apm4UUuucAYzACpCk3zTeiRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jySBlLCT;
-	arc=none smtp.remote-ip=209.85.160.199
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=L12MD2Ba;
+	arc=none smtp.remote-ip=203.205.221.236
+Received: from out203-205-221-236.mail.qq.com (out203-205-221-236.mail.qq.com [203.205.221.236])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F970606A33D
-	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 00:15:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F970606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C96E606A31D;
+	Thu, 17 Dec 2026 00:32:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C96E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jySBlLCT
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55dbf67a45dso2904401cf.2
-        for <linux-arm-msm@vger.kernel.org>; Wed, 16 Dec 2026 16:15:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797466549; x=1798071349; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wI4srzAJV/fyaxUYwCceGSup65oYB5n1Osq7IrlQSRU=;
-        b=jySBlLCTrI2tYdD6Y8hqtZ265vsphuD8wDeACBwkys0DUpgtVE157FSnbea8mEwWi3
-         udUcUoQCtnJWfeMXn9H75JQ+G0P5TF+BPyuwdMuKXWUrvFB9aPlYCM7nHhnsNuVdKS4m
-         w7y8F5gR0ithPnx5fE85bvFYe1b/FrxPiE7v1UWKCJP6W+Sq7ewQP/tXPwiMNzMzTt4A
-         KemyOSRZp+av015hf9X96eXr1fppeAswnPA3HUn9I3Yzm4AhoRVz0cLHUeoqLUozF02s
-         8z69eNnkYpMuBt87YpwjmXJ/sXbyz99k0FuQATnbpJsr+UWlH46txMM/mRNZy4OW1tQ9
-         7ACg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797466549; x=1798071349;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wI4srzAJV/fyaxUYwCceGSup65oYB5n1Osq7IrlQSRU=;
-        b=UgscU36irssYv1Ma5UOfoQSZj8IQCa+VCQN2F37SYv9VgjP4K5WQOLcGOAVejz/3Xm
-         zPwqSMlxDb6K4LXqyOmP84oCs3yPL7QQpcNScJCS+eKMzPDRf17vRiANOtlQ1hBPdPit
-         T3W0oKSJ1qsO3BYFxD//tOBYH0zEfLDUVkyTNoJxMEKS35RYG76QghYBYwGo1sq8g1pE
-         AHQ7pIHMV56JGXDejl8pDMHv1wTXNobOPebyoFDbd3ijy/mlxYmr5zci3UsxlNJmXz14
-         2UPMy6p34KopwTk+CLnlT7gNTgFSWirPnsrKAoDt4FnTYMioxFr86CNGfMEcxjyBdikt
-         FvmA==
-X-Forwarded-Encrypted: i=1; AL+hErFDuIAFeGvO3HqvwOF9cRmjsny3kJaPs28lRI/W3ISTiKTbo3QF0mJe1vLQc2cjviUC2009g15oYta/Ppqv@vger.kernel.org
-X-Gm-Message-State: AB4q+uH5EC4CCv8kO8zlqOCdv+YRdFQyhlHnUwi8FO22C3WVEB2G0YVq
-	vslcpD4IOKZkTsmFlqvSBb2eFwvkyC3uF/mNv26VJytiPSQG91tqlU7upPusU0wwLRIfArCPsFR
-	Ixi4MbM9zgQ==
-X-Received: from qvrr15.prod.google.com ([2002:a05:6214:c8f:b0:91e:a5c6:343])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622b:309:b0:55e:323d:7828
- with SMTP id d75a77b69052e-5603ff9d1f5mr52629871cf.65.1797466548010; Wed, 16
- Dec 2026 16:15:48 -0800 (PST)
-Date: Wed, 16 Dec 2026 19:15:47 -0500
-In-Reply-To: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=L12MD2Ba
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797467569; bh=9ZdZkhWBMFUBW11Fo1OrNRuaRqKMDZ5X7nP/dDSi0Wk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=L12MD2Bavbdjh0Ib1B4Ca9IkS7iImLH2f6ko16bGZEsoQDPw7QBAT26aY3lQNp7+R
+	 /akyGOKNtC0M0eZ6tUNWWKku+CzTk6W4ViPHXsHN7U3SIfoVejIJ0N+xvz2y5a8bKl
+	 hITIiggLZzcmShNZu5PwY5PRq4x75nVOVnR61dGw=
+Received: from aosc-gaokun3.lan ([113.200.136.254])
+	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+	id 82F1F635; Thu, 17 Dec 2026 08:32:47 +0800
+X-QQ-mid: xmsmtpt1797467567tu2nod2jh
+Message-ID: <tencent_9779CE5048D3E2CEBC8B8BE1100F03AAFA09@qq.com>
+X-QQ-XMAILINFO: MsXRu/p5kTbfslRr0ggpifGKx5pg7T+GdOaXV9RNq0m52Wu4C1HHMYDIZPWm9M
+	 J6UjsYqeDNstEH7UH0B1T1GcX1tBEKd6np0Bm/cJpLB2ZnUatUX+fpF+n5opBBZY4pvKO+YVU/cW
+	 ihD+Q9vhWz/M/EwW3XaNCfEcfejpFByksSmLgWYGPC92RpjMSK0XQhBttp8qVMfz+JorJO5EBQAG
+	 IsO22A0m3NYqtjC5elchB1iqvDkfA80USnbSqQ78SOs95NUtvnmta1D42qajGV4R6TpQH0eOxoCm
+	 OT/YRc4WqONQ1fJud4ao/TEXJKI30U+gr3oVQKr1wg3FnWC/zWSAjgr+utG7AESu9h9XPb6JMOXA
+	 WHLEG1Im0relOxvzPXLX7+e8Kl1ipHhFmktFBzJqYuLRFjclgIO3dsHECYWNRRLlqyWIF/YEHx5A
+	 VYIEDkHd5PTO+x3EHiQYqInlGUXaYbFuNP+LRXGfVo16n0l+eBlBYE3ts/10MthMp7fCHASKRUG5
+	 grFFSUqZuyzad1TbpJAF9UYfFXF68RAEZcfNN9EvM2Ds908Lp+DFSkapKDPYQ65jP/v9jm07bOkH
+	 SEfxzYHoJYlsWZT87hfL+K+9ZuZpoSLP3qlWrSsYE/Oqs2XhUvif+XAJIbdjVmuf/BbhRldIXs0i
+	 3yNokSq0Dl9jMyZn4SE0qq+IDJKjSLV8TOXSd00cj9HbXhzUGo/46qU+uzligd9rsj9btRC+E5Vj
+	 i0iWyJ0mwAlE3+NfrmGujTvFLDV9LlyYitMnxQJKv4u9Geh4UUltQkRgPCMv5ls42Bnnat8y3aSz
+	 YzFg8eGboulgKCJQmbFhrsnhRKovkiIxRhlVjPTgXF8VbBxDRQ5G+PL5EiVHzGfZgqaP6eXcZp3P
+	 WYC9jcjns76hCQ7ryvcCoXAwY0rURebGCHrB3uq1jHfogF62SFSW4WINITbBprSDydE32bqdqx7C
+	 JFIhnGfjaMQl8Mahi2WvCIvtFWsa8WDKgKwYZ1N9er+rlzcf2RzXXOXjc8ldRQAU7ZWGEzu2gRSh
+	 Wl/GU1l+MKLEkfxzQ81st0Mnoy/qA=
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+From: Gray David <3059305632@qq.com>
+To: Srinivas Kandagatla <srini@kernel.org>,
+	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+Cc: Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+	Xilin Wu <sophon@radxa.com>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] misc: fastrpc: cap SC8280XP CDSP IOVA below 0xf0000000
+Date: Thu, 17 Dec 2026 08:32:48 +0800
+X-OQ-MSGID: <20261217003249.3501-1-3059305632@qq.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <tencent_9324A0BD5FEC4C8F34258EC75BB4F80E7105@qq.com>
+References: <tencent_9324A0BD5FEC4C8F34258EC75BB4F80E7105@qq.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -77,79 +85,29 @@ List-Subscribe: <mailto:linux-arm-msm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
-Message-ID: <willemb.17d233ba165a1@google.com>
-Subject: Re: [PATCH net-next] dt-bindings: net: Move nvmem-cells into the
- bindings that use them
-From: Willem de Bruijn <willemb@google.com>
-To: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	Samuel Holland <samuel@sholland.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Kevin Hilman <khilman@baylibre.com>, "=?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=" <rafal@milecki.pl>, 
-	Vladimir Oltean <olteanv@gmail.com>, Claudiu Manoil <claudiu.manoil@nxp.com>, Wei Fang <wei.fang@nxp.com>, 
-	Clark Wang <xiaoning.wang@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
-	Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, Heiko Stuebner <heiko@sntech.de>, 
-	Yixun Lan <dlan@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
-	Alexandre Torgue <alexandre.torgue@foss.st.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Parthiban Veerasooran <parthiban.veerasooran@microchip.com>, Inochi Amaoto <inochiama@gmail.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Frank Li <frank.li@nxp.com>, 
-	Shenwei Wang <shenwei.wang@nxp.com>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Fabio Estevam <festevam@gmail.com>, Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
-	Maxime Ripard <mripard@kernel.org>, Florian Fainelli <f.fainelli@gmail.com>, 
-	Nicolas Ferre <nicolas.ferre@microchip.com>, Claudiu Beznea <claudiu.beznea@microchip.com>, 
-	Paul Cercueil <paul@crapouillou.net>, Gerhard Engleder <gerhard@engleder-embedded.com>, 
-	Po-Yu Chuang <ratbert@faraday-tech.com>, Shawn Guo <shawnguo@kernel.org>, 
-	NXP Linux Team <linux-imx@nxp.com>, Marcin Wojtas <marcin.s.wojtas@gmail.com>, 
-	Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
-	Oleksij Rempel <o.rempel@pengutronix.de>, Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, David Wu <david.wu@rock-chips.com>, 
-	Vivian Wang <wangruikang@iscas.ac.cn>, 
-	Christophe Roullier <christophe.roullier@foss.st.com>, Stefan Wahren <wahrenst@gmx.net>, 
-	Alexey Charkov <alchark@flipper.net>, Michal Gorlas <michal.gorlas@9elements.com>, 
-	Marcello Sylvester Bauer <marcello.bauer@9elements.com>, netdev@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
-	linux-amlogic@lists.infradead.org, imx@lists.linux.dev, 
-	linux-arm-msm@vger.kernel.org, linux-rockchip@lists.infradead.org, 
-	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
-	linux-mediatek@lists.infradead.org, Joseph Telaak <joseph@telaak.dev>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Joseph Telaak via B4 Relay wrote:
-> From: Joseph Telaak <joseph@telaak.dev>
-> 
-> ethernet-controller.yaml defines nvmem-cells and nvmem-cell-names for a
-> single mac-address cell, and every Ethernet binding includes it. A
-> device with a cell of its own, such as the factory calibration of the
-> RGMII delay lines on the Siflower SF19A2890 GMAC, cannot add it: the
-> common schema rejects any other name, and loosening it would let every
-> binding that does not narrow the properties accept any cell.
-> 
-> Define the properties in each binding that uses them, and drop them
-> from the common schema. Those are the 16 bindings with nodes that take
-> their MAC address from nvmem, in net-next or queued in linux-next,
-> ethernet-switch-port.yaml for the switch ports that do, and four
-> bindings that listed the properties as "true", leaving the constraint
-> to the common schema. Each allows the single mac-address cell, as
-> before. The users were found by running dtbs_check on both trees, on
-> arm, arm64, mips and riscv, the only architectures whose device trees
-> use nvmem cells, without the properties in the common schema.
-> 
-> A binding that does not list the properties no longer allows them, so a
-> board can take its MAC address from nvmem only where its controller's
-> binding does.
-> 
-> Suggested-by: Rob Herring <robh@kernel.org>
-> Link: https://lore.kernel.org/r/20261208160129.GA411475-robh@kernel.org
-> Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+Hi all,
 
-This needs a device tree binding maintainer ACK.
+I'd like to withdraw all revisions of this patch. Please drop it
+if it's already queued.
 
-I see the Suggested-by, but that is not quite the same.
+I rechecked the logs from 25 boots of Linux 7.4-rc6 on my Huawei
+MateBook E Go (SC8280XP) without this patch. On every boot, an
+unsigned CDSP user PD was created successfully and SenseVoice
+loaded on the Hexagon v68 HTP.
+
+I also changed the DSP shell binary during my original tests.
+I didn't isolate that change from the IOVA change, and the logs
+from the successful runs don't show the allocated IOVAs. I can't
+substantiate my claim that the IOVA cap is required.
+
+I'll revisit this with a controlled test before considering
+resubmission.
+
+Sorry for the noise, and thanks for the review!
+
+Best regards,
+Gray David
+
