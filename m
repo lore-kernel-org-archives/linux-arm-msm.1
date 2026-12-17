@@ -1,130 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.16
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797499045;
-	b=TjjBSlkLfhvmBafd+mNs8eMt3NkGgFencoUWwu18VaZi/8Jyyj1yRP7oMMPsksES9sLP
-	 AArTdzKD5oEt5s4xi8FJ4dxvlAbTwNzNUSuTbLK6MoM4ss4f89zdK/p6JxlKjFtkc97Mo
-	 wB5P1p66xT4ssMYGWD8vEb93D7cEL0b/EBulXZsbMlT4Vdlf5ebBrkO3tZeXgiXyRxOwS
-	 UTVcsEIuhqLqIVs8Kkv5lSGyAv+hKFYCTyDBXtYFFiCfLJX4lozDecJvpibKXU7G7mEsj
-	 10JhrvMmfBuKe/G7sfHXA8692weB5397M/SQXQ9ijufaJxJp5tBMmkfBA1VvwRmBS3w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499045;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=diZ9Mfv/fvXDA/s4dogaH898duEsESl3uZp+jw4gdQk=;
-	b=g4Ztl0Oas7y+3vPgjs/835eSges2XKglKEbP6n0AZPYsgRRkLVDIBNgatDyMS2Z55MyU
-	 z2nHOcgtoDC3zFhdh9cKdUGI9kYs8FL4scwbxKzLO8k3jbY8sdzAiMDtZNfwcb8pKavbu
-	 pAQbWIJaxOdatat/xXzzKjVIhPvWybAH31uUMy34VP+Cc1victaF/0xxz5BBXhWNDdOSC
-	 XZBWD1p8sIXjHyI+S3rcXcDhhwdAaU+ie9c7MaLF5QxeX3lmdnaAfMsrQo77pnl21PrQJ
-	 Bz0zTInlESCcbNo1YhFk1Ofqy8RSj/W+FFfatZlRPNr223A93hx3ihy6p6qSlP5yAEQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="K/DeBsrs";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.16
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012016.outbound.protection.outlook.com [52.101.53.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797499298;
+	b=wfVqdgjErL2InlG+WeFlN0O5wfSDChT58IWYTJax4zkJhMYQ1VYukM6Xxs4ONFFKQVyK
+	 Fh28efTaAvCucTkFh9bM2hQM5kN+Ie2VObtFaMIxLoNQe/cX//aTetc+P2R8t8ajbOqHA
+	 EGLl5wjnY6jp08Uq6JXR+F0JqFWTbuA/jfKUJlpSKETfSeAAS6AmiL4MVZwwFWkHuRB/I
+	 nP2MJcnLYB+AE2jmue5dewteiZ4WNXcIlY7MMyv/DtWjvgNom50/Rl23NGoMK84jsz6NU
+	 Zbl0NJKf7hhdYB79d4G/yxyMaUd+vB15aJBd6UeJwE8hoXiQuxlnaJel74T1K4oTNrw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499298;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=7qD+Nm1auAT67L9v4Ijr2wykxxJsb8VOZVFNcjWbn7g=;
+	b=CfqxHOGJypFq30Fe/DMYKlgldVhEjLuEne610b4aXFYt4rQppmfE/6W4xeXtJdFmk3RB
+	 /i+Gu3eLP1M50sYUqq3JmeJP8XYhgV4mEEY7p7qpV3u2HyJmJbm2XxfGX0ejuQlAms+Ob
+	 gCUTRNOWoe2XRZ/hYIzUilWvbUFZSXJFuUJwd7/nkEgO3MvNGR/VbOVPgHFfB6wUE0xjd
+	 ZE/ax0UdqFYLZEwmQs9TE9pOhYqlD3bUhYkWoePLEXGaZ7LOcMyJP0drtEY4A2LAbvxIl
+	 grd647ThuIvej1QhiyrFTCaMtZnNhRU6u1p0pIw5uq5Hikc6UG7n1ZTsIXU7HhS+jEg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ZzeVwjwM;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 936B760A2610;
-	Thu, 17 Dec 2026 09:17:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 936B760A2610
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9538B606A31D
+	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 09:21:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9538B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=K/DeBsrs
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vJzuilQi30bdojmumOzTWdlP35TAE0nAjWDl2wNRTvn0CWxVbAymSxm+s28RJCy5mElQKEnllkUFjqmi5039t8ErV4lk9Rw2Esxv7kv5dcorXhtJTFREwQoEMqQjgsekEkHH9RfrveEAWd5Vu4cQvJD5MouetHSPSIR+a43qmWi/eq1neu4OtMRLJAuTToptu0eT/fyIz504VxJnqccxIJytYZXTQ+gIOw77PfJ83pUtzNwEwt/cPy2uFs02HWozUsWlQb8dxUziH1E3ExsYDDGDIMoWv8g2q1PvBlxCXd+k+j9XRgttBBP8cybBqT0YGsacJ9pCFlnuTxDeZd7iiQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=diZ9Mfv/fvXDA/s4dogaH898duEsESl3uZp+jw4gdQk=;
- b=ho/bDQiQFuRw6NOpjKT6ewy5YQgR90pYfWofVFRLn/9B0WVygJwf52WcGRg+V5n0hskKKFr+6DymzuJoddUSpb985zJsAgnRtqiFIHtOrvoyiydeZMoUGpNBMBTNSD57Q+zYlWrIzc22JYVQBkFjBrVetqFu2RKTRt2Z3Hmq3ObpZYLRxTwiY2SBa45mF6DmOPP2BlaK/qHiWYCC4uhRsTinMVUq7nTnel4NVzQshyDjhalvliDBXApHicVjMFA1riiGAYqdAOo71j0OqEEiB4P359/eBEBaFoy+sJ4gtugmkTAb/ZAYq+R+UggBZPBP9+MZKQyfTnY6GQEzQcceUw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=diZ9Mfv/fvXDA/s4dogaH898duEsESl3uZp+jw4gdQk=;
- b=K/DeBsrsEqeq5BzzhmLrir4LpA0/eGEQy/CNjAG9SXpu12CRl7lSovEgLBdoM9DlfA0czQr9OkKh1lAQu286d0m74HsGGGVnYRs3cOzmk9Oml/HL87YJUVVo8kdegCBiA8l7MiCLtMm86NGgXfDftxeFsygNHRRKeXdzQHF+ayQ1Fg9ZJ1JDVdmJiCs/0C+n6HGH2bzVuEbYeYdrkp7JOe8p9klxve6F+Zmn88SxG6TcR36VatYEDYmRf3j/K9Mwx+bOTyNGfInuL7Tzh/W0xPBIH0sPYJ9MXwYjEj61ZHfsYYGz9VrL5iga5SP73solCdzuLSkAWGCMS0d6qV06Zw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV2PR12MB903269.namprd12.prod.outlook.com
- (2603:10b6:408:40f::22) by BY5PR12MB4099.namprd12.prod.outlook.com
- (2603:10b6:a03:20f::21) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
- 2026 09:17:19 +0000
-Received: from LV2PR12MB903269.namprd12.prod.outlook.com
- ([fe80::29c8:652e:e2b0:4dd1]) by LV2PR12MB903269.namprd12.prod.outlook.com
- ([fe80::29c8:652e:e2b0:4dd1%5]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
- 09:17:19 +0000
-From: Richard Cheng <icheng@nvidia.com>
-To: bhelgaas@google.com,
-	dave@stgolabs.net,
-	jic23@kernel.org,
-	dave.jiang@intel.com,
-	alison.schofield@intel.com,
-	vishal.l.verma@intel.com,
-	djbw@kernel.org,
-	karol.wachowski@linux.intel.com,
-	andrzej.kacprowski@linux.intel.com,
-	ogabbay@kernel.org,
-	yangxingui@huawei.com,
-	James.Bottomley@HansenPartnership.com,
-	mkp@kernel.org,
-	jeff.hugo@oss.qualcomm.com
-Cc: iweiny@kernel.org,
-	ming.li@zohomail.com,
-	carl.vanderlip@oss.qualcomm.com,
-	linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-cxl@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-arm-msm@vger.kernel.org,
-	mhi@lists.linux.dev,
-	linux-crypto@vger.kernel.org,
-	qat-linux@intel.com,
-	dmaengine@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	netdev@vger.kernel.org,
-	intel-wired-lan@lists.osuosl.org,
-	linux-wireless@vger.kernel.org,
-	linux-nvme@lists.infradead.org,
-	linux-scsi@vger.kernel.org,
-	linux-staging@lists.linux.dev,
-	kvm@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	intel-xe@lists.freedesktop.org,
-	newtonl@nvidia.com,
-	kristinc@nvidia.com,
-	kaihengf@nvidia.com,
-	kobak@nvidia.com,
-	Richard Cheng <icheng@nvidia.com>
-Subject: [PATCH v4 7/7] accel/qaic: Skip MHI restart on PCI state restoration failure
-Date: Thu, 17 Dec 2026 17:16:17 +0800
-Message-ID: <20261217091617.24097-8-icheng@nvidia.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261217091617.24097-1-icheng@nvidia.com>
-References: <20261217091617.24097-1-icheng@nvidia.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: KU2P306CA0044.MYSP306.PROD.OUTLOOK.COM
- (2603:1096:d10:3c::16) To LV2PR12MB903269.namprd12.prod.outlook.com
- (2603:10b6:408:40f::22)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ZzeVwjwM
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ec2361c706so224817f8f.3
+        for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 01:21:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797499296; x=1798104096; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=7qD+Nm1auAT67L9v4Ijr2wykxxJsb8VOZVFNcjWbn7g=;
+        b=ZzeVwjwMlIy5NbDcKYD5cQK+pk/nPx+gSftA8LCACZsNAXLey260dXnHyZ5FobeU8X
+         CabLu6QDBUYGK1p/1iFBi8eVhjXyqmkJqc7U7bRSMWjNaFKH3ckDWk4vXT8lhxf5CQLc
+         wBUwiItaAa5PIzdbBgivTifwbYvwv/l4SCvlW7XyzbLAPk1x2O64mW8mnmM3JnlGy7xC
+         xPl/w8NMh670vlurmHjE5m2wv8FELgDWEVX5aF+YVwD3FLMVW6KPLq4GSmANNtao8x8Q
+         EAR4gLePMR0umjiTMR0ER2LtcZ9q+K9XVxDQqlC1gLE8MRn3hpHQB/k6uupq0/MRdx1Z
+         qWiQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797499296; x=1798104096;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=7qD+Nm1auAT67L9v4Ijr2wykxxJsb8VOZVFNcjWbn7g=;
+        b=xpWt1zec88WzXtfDsyWp+uF9He/yxxQxpLHYmaeRGDee9X4ajZhdiTP6hVHUusi+rY
+         k0ZdU9BvuKU1WzATr4I68m0q62cl7//6464QHZbSfL2PhQSH8f/hz25lzXbFbUfD93Zi
+         dyexFUd00JJGey0/rBJjHcHRnOTjpryd/DE5FMX2HqMvRyaVMHlMbF3RaP907QAtMFPf
+         SQIitWBkZtNwTu96zcbRKGE2Z8gEGIJ+6uEtmXgsDQSh7RywSFr2ktwb9T94Tvivuphi
+         nKkJaNs8shbVMjW38EpeokAybMQEj4Fj26d+JNYSDBopMKd6fazgT9DdXJDzQxQc3GSM
+         A1VA==
+X-Forwarded-Encrypted: i=1; AL+hErEjNZkAuiae8KiiW6rGPcCTNgVhVwC+E6s5c72YXDfj4e/nv9WEFWZlPU1SrU3p8AwKZgKmOEGZKTAvsOb6@vger.kernel.org
+X-Gm-Message-State: AB4q+uGZqmxTk8IsB8cisTyH+8Lfpp9QkFX2yNxBxB+N7r7oMjl9fTCR
+	iQc4TW19TGEm3atDxSKMVbbhahX1gYIqSNhcOrQPztboa7g/zRH2Y8iiPcNgNSNq85A=
+X-Gm-Gg: AZFdTZfFEVjW4c4XHlULaxJQNQShIISqmjKbYRER+1fnHdYOch2beRjfdJQCxmKNTfb
+	XgAma7l+Fq0N4krK+C5esQ6o3EyjFOZU1voXGfMfqOxSC4JaTzJjyGr1bRomd4iYdYQL6/uHimv
+	H3rXHzhUeG+E6utU64kQ9i/B6ce5PAY5n4RPWspWp11Fk68qi0w/BraP8qWuvJh+66KZt6lIRAf
+	wU1ON5H+/FdUkEQf9FokuluQYeuxCPNgqr468UmJCl5h691/AbaeAzj+WbOl8Ja+LV+R3LxMAqd
+	mmooSIrtfVGDMcKkdHMrQZEjoQqibPk6tdNjXS0lDoifCRawPJTeogiNJsoB1zs+SWu+n73ZjBm
+	+bwNVMT0zVmtwlb2JWMfPPFPq7mWKdqbrPCVziPs2UtOuArZE7VBy0AjmGeUdyG7J8JyakwNnNt
+	tt8e5ldSWWDfwsg77JGqGpTVndldvzHe3605tMoKQdKmYMSP7vf9s1vJ5I+1zOU5bS8ZNtP0oRF
+	Q0J3g6AgjwGdqdMIDIno5u5TTNXpWMn9VN6xN5NU1kN8ZpbIUQ1BsnncOobh3KqJ0fir9V59Qmq
+	Lhj8cj3GnFsawD/K1iSUs8+4fe9LrhCAdCOFyIj3JEjeFR1St3uMAhIsgpJuyGWljoeVGUg=
+X-Received: by 2002:a05:600c:34d5:b0:4bd:803c:837 with SMTP id 5b1f17b1804b1-4bd9e0fde4emr20665495e9.17.1797499295740;
+        Thu, 17 Dec 2026 01:21:35 -0800 (PST)
+Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:52eb:f6ff:feb3:451a])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c573sm11576152f8f.22.2026.12.17.01.21.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 01:21:35 -0800 (PST)
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: [PATCH v2 00/15] ASoC: qcom: lpass-cpu: fix issues
+ introduced/reported by adding sm8650 lpass-cpu
+Date: Thu, 17 Dec 2026 10:21:24 +0100
+Message-Id: <20261217-topic-sm8650-lpass-cpu-fixes-v2-0-e7923adc2ccc@linaro.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -134,109 +93,133 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV2PR12MB903269:EE_|BY5PR12MB4099:EE_
-X-MS-Office365-Filtering-Correlation-Id: ce1f7643-e4d1-4d51-44f7-08df5c1e8cbd
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|22082099003|18002099003|921020|10067099003|56012099006|261102123227099003|261026140227099003|261028144727099003|261026121527099003|261022105027099003|261021123027099003|261021121427099003|261009223027099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	i+ozMT+f+WMTJliCeuc+fnTihluDkvsB+UJuPj+tDYkQD9XhkwwocYedBk2FMXPAcMQylxuzvbCyQuC5/cmIYZ2djn2HNzIhQTkOnOHl/kl85HE/pUOjrBAMXWZJRwyut3CsQKTLflhTrv8L4sMnaF1jKnkn6uoHio6SDbjZmusse0vVyn9k4Vx7u4gyTbyWdnOauXzVUVJaQsCAKCPhlG9KST/+9Bsgm5sEBnOaj2V9JCR2e+j7NC06YS0eCNOtJtj7yO1qjmPf2nVOojQ4mQDNAmRjacZampb69cARsXLVkChbRHsgHjQx1tbXngYy5ucOXnC3bFJBwD7D8rFznYtccdz8VIDL69U9xCwFUOwRXaTwV1D1KidbQDQTN9PU2qm0V8MBsTyFz9MFY+ZsyD7+MX6uEqi73vUCrAX9jz87MqvoYaAO2RoS5SKY20T0yEQLEsbBk+3Y7+26p8KSQfQ1LVD1mQx7ay6W7v4C6qAnMWMcpQ7+wOOnP6qqnfXt1Z0d8WC50eBANGhqZIbuh+GrIIr3LK+RHI0lZCer7Ptzm0d9qZXkKV8kfoCLsYbvx6PCm9oOlRJcQg3aunv1BifGh7Pd3BVOXl89CBH1eH6S4z3KNtNXHEl+11gHqdgbAh5pdqsOzLJ2UZdhZLM2NoRi52qIq/u99GFxbpW3atHt+y5DSQTNPqURv/srTAcVmfdySpI5BLG5S5Cz91Ch2Q==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV2PR12MB903269.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(22082099003)(18002099003)(921020)(10067099003)(56012099006)(261102123227099003)(261026140227099003)(261028144727099003)(261026121527099003)(261022105027099003)(261021123027099003)(261021121427099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?Eh1wHsy/rntjTVv8Q59/V5vcFSZSuA9CJ51sw5PzP0qBhwTjyk+vMpAPhL+s?=
- =?us-ascii?Q?SxVm3zqY9Xgxac2FJNprQ423x8Razgds/vM8hcpWolcxaQ2vJSkkJRgNJXZn?=
- =?us-ascii?Q?/XCLDvTBbUu+2lHsvBoiyY9qJDWP2Z/7RLk68mubsoKXSAJYY64FBbVM5Kms?=
- =?us-ascii?Q?WnxthH50flB3PJ5jwb/udNiBAibE5P8aGfSxW+cyvS3gMPGNNugd9Z6Q1FFA?=
- =?us-ascii?Q?35d/lQXDE1rlph2llwBIzvzj1nYTg096U23x/UMG4UNEfEtCJcef1Y+bOL8f?=
- =?us-ascii?Q?3Blbp3drh22AKUXPbfuGxu0ks04vWyR9FZWTTN6fPNEIB1XlSiAcUlHRW3ff?=
- =?us-ascii?Q?nlWyTSM2d2WoZxjEMICjfX1/pxJ20sH8n86QX+Apgk7CEzLFmvl6gHkwf8RZ?=
- =?us-ascii?Q?M0qjI8Ha1OV7Ak9r/o9W4dOF5Mwm/Ikr35NzWq10V8ad/MYAXI7rCFyx/axU?=
- =?us-ascii?Q?OxvJY5LHBC6RDFoQ3OILQ7QjNU2L0ktA4II/kjseWU2mr5M9+g3o4mBFhmEa?=
- =?us-ascii?Q?MIg8tcVdXoHkqGHReJHiqUfJTfmspWFMY/qKPQAN51ovBfSVAgZVI8zIgDCE?=
- =?us-ascii?Q?J9wNgk2zwVqupOAaPJ8rPjNEr1uvCPu03hks5xfkqIoCiQZAAWryspkO1PHv?=
- =?us-ascii?Q?u9tIMDjmYbqU2Lawn0J+gNTFhAKvlCap8F5jE0cZIExOGsfOnlHA8N8eVmv9?=
- =?us-ascii?Q?3UsdpNOS/x/v7qF//ayY07yb/EW632tDDopE4pQiCk5L6taJkYYRnHbGKJn5?=
- =?us-ascii?Q?sDJ5r3VqDJM8O6TBN32iFihWvEiFPa+jYgampxDB+m//H8BFEQxg/pO+d/SU?=
- =?us-ascii?Q?V3J62wQrsK+kXVUFcFU8ElbIDUosWPWRdrr0LQ86hl7tsTWajnjdDa6HT4rK?=
- =?us-ascii?Q?G9KMOwPbLfS5+ZcpdEzkA3oRF2sLVI6SkvM1kyvQVYS5PEmKrd6HbRD9dpCe?=
- =?us-ascii?Q?7sJ4dsDuoc0fQjyw/AM5FL84Rdcm+m41VYF0+5UNmw9VlIXiGz8zcLWHCQxd?=
- =?us-ascii?Q?KLnaygtzZcR2JMRyurUZNnsg2gzJDZOGyF6ujRnRWlgdQdXaIfkc7O5z4I9B?=
- =?us-ascii?Q?SMuYmrrth1wvN36g39CtCdo42sL4CcuBi5tgZ0Cqq9s/VmUp95cxtcbEjSk7?=
- =?us-ascii?Q?ASftg6C0WmoUDz9weiXbNVyO+GT9fH4UwrEU9XA2E2b5XF5Ujed3nT5JUhdQ?=
- =?us-ascii?Q?rQJ+jNpgjUz4iBwKjIR7O0aZgvP6YysabAMsnsshuVVJm+fmO27DNajIOFOQ?=
- =?us-ascii?Q?WQ9nQnUzcX58+p5xHtKuTKsukFFKZPzPquIa3/Xhq7zmYBCCwGXMlxNYuzyW?=
- =?us-ascii?Q?XnSa0D8tQkjSV20B/Kpu40a100gWuBitEQ/LguzImKq9dOnIlEMrImX3SPxz?=
- =?us-ascii?Q?K38tzeWL5ncRRRFs0Cjdrq5FjJjHCQGv4bIkIBLh6wSgPVA31kLrzcbXe0Ju?=
- =?us-ascii?Q?nOVWItMSRBx3JU8aBGY5H7aEpYHhLNGUa7fv1feACBCoO4hc0kN9ighd9PZF?=
- =?us-ascii?Q?Z/D+lW8GeLKIyDr+nQfKTB0WBFnx+57dKCWoJswxGDnZhNaxuVz88zdL0fDi?=
- =?us-ascii?Q?hSgmaKUSppZXtO0jDSnkTnk60uGW1XcbM4iTglO+PnfzwC1Fbok+w3bnbP46?=
- =?us-ascii?Q?AUsI6fvpc3OxhBP2rS4oQuqMgGQ0KtZ9V0ZQJFP/8qIh5kaWGd1h6hoPJaUb?=
- =?us-ascii?Q?eaxz/HM4YSCJaYnLgQnwMD6k5/AP/DaHVuCgy2qtlmC2O/e5?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ce1f7643-e4d1-4d51-44f7-08df5c1e8cbd
-X-MS-Exchange-CrossTenant-AuthSource: LV2PR12MB903269.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 09:17:19.2757
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: v6FC/xvmVcFaOys+Ss7HKXUYQaHXpd9tTsN7ErxWglxIGVfhyeae7svogtwPygNnYSNj9UeQGUZwInuySOAs6A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4099
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAJSpI2sC/42NQQ6CMBBFr0K6dkxbgYgr72FYlHaAMUibDhAN4
+ e4WvIDLl//z3ioYIyGLW7aKiAsx+TGBPmXC9mbsEMglFlrqUmklYfKBLPDrWhYShmCYwYYZWno
+ jgzNGKqxcXtpSJEWIeAzJ8Kh/zHPzRDvtzv3RE08+fo7+ovbfn6lFgYSmkui0yrFoL/eBRhP92
+ cdO1Nu2fQHpo4Oc2wAAAA==
+X-Change-ID: 20261210-topic-sm8650-lpass-cpu-fixes-daa01e9d46c6
+To: Srinivas Kandagatla <srini@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Venkata Prasad Potturu <quic_potturu@quicinc.com>, 
+ Srinivasa Rao Mandadapu <quic_srivasam@quicinc.com>, 
+ Kenneth Westfield <quic_kwestfie@quicinc.com>, 
+ Banajit Goswami <quic_bgoswami@quicinc.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Srinivasa Rao <srivasam@codeaurora.org>, 
+ V Sujith Kumar Reddy <vsujithk@codeaurora.org>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Sashiko <sashiko-bot@kernel.org>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4518;
+ i=neil.armstrong@linaro.org; h=from:subject:message-id;
+ bh=OLZKFAV5ELTSEsWjky72HIggzt5bANE/+bcmOuqD17Q=;
+ b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrI6mYOzedvvLkbQWd+1alayw525Zs1D5XVZYZ9Y8b
+ kV+YJoKJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCayOpmAAKCRB33NvayMhJ0XhBD/
+ 4gZCZpupd1DZ/LVAC+waUBSDgkleHmVdFGOXfzhAIlhfn1YYbSVRO4vYr/ZGDOgHshxm7D5uuhC9gN
+ mK+ujafVDJOlVVjC4ZkBVvUvvsWyNVgqgeYn/fG7N9O/NYOgql6ipoRpipYI6ROPhrRvL65Fp+Vpxe
+ PM+dw6uznfvOBDFuaB1oM92DITGGtnvcJ80xJbW7PNQzJmkTfb08V7ri8dMkNd2WD8/5EDTM/chyZx
+ ihPwWLUl7nZCZto9G/mHYmR4JE9+8aqTx4l37QWtbeo+G7CDAx4PsVJ/zyalbeZ2oMX6CvOktDNFvu
+ Hz0TEsGCtvWrvC02svm4wpb1dVFPkG2wktSUTN+RsnHrsoEathe8cksnEdOI9RLozKsjJDGLlYk2Tz
+ hbXQ4JW5X0PntQ5YbqOEV46U3TqwsfWzj/rhqnNnN0vZ4biW1nRhgFJy0n2WiifqcuIME6ZM9zDsJk
+ y036uQ5PFFs35BMFLf04Cu2N9c75tZO8EPTaRMyYwOk9Cb+LNL+rcVNXe3Ml1RY1ctKPXGBELCNQBk
+ Exz4xtHB5U45+DwgtRX8xpfaEKWkrYusjIlzBXPIgih+dF+0Ul4btWX/i83X1Xjc6RbhVeTSUR9evJ
+ c2wkVTTJhTh4kbbXR7mSrxPPIvZYhaJvXenwIt53ZTz8FM08hjEqTAz7whow==
+X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
+ fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
 
-qaic_pci_reset_done() attempts to power up the MHI controller even
-when PCI state restoration fails and the device may be inaccessible.
+This patchset fix issues introduced and reported with [1].
 
-Skip MHI restart on restoration failure. Also propagate restoration
-errors in qaic_pm_resume() before attempting to enable the device.
+First the Shrika addition broken the lpass-cpu usage with
+the sc8280xp card, but since Shrika QAIF uses the same DAI
+indexes as the DSP but is also a DSP bypass, the lpass-cpu
+detection broke. This adds a lpass-cpu specific path
+and also fixes the Jack removal reported by Sashiko.
 
-Signed-off-by: Richard Cheng <icheng@nvidia.com>
+For the lpass-cpu, it fixes all the issues reported by
+Sashiko, including checking return valus when mapping
+and setting memory clocks, race condition in IRQ handling,
+LPM meory allocation race, probe order and bindings
+regression for sc7280.
+
+[1] https://lore.kernel.org/all/20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org/
+
+Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 ---
- drivers/accel/qaic/qaic_drv.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+Changes in v2:
+- sc8280xp: 
+  - match the lpass-cpu cpu dai node compatible instead of looking up the
+    pass-cpu component, to avoid unbind in the middle of the probe
+  - new patch detaching the DP jacks from hdmi-codec on the DSP links exit
+  - also detach the DP jack on the lpass-cpu links exit
+- lpass-cpu:
+  - in the interrupt handlers, only load the substream of the channels with a pending interrupt
+  - in open, publish the substream with WRITE_ONCE() oncethe channel and runtime are initialized
+  - on suspend & resume of the codec DMA regmaps, switch them to a maple cache, to only sync the
+    written registers instead of the whole sparse flat cache
+  - disable their interrupt while in cache only mode
+  - disable the DMA of the prepared streams on suspend, and the non-started codec DMA streams
+    on hw_free, so the sync doesn't enable a DMA before its buffer registers are restored
+- Link to v1: https://patch.msgid.link/20261210-topic-sm8650-lpass-cpu-fixes-v1-0-b90ed214e5f3@linaro.org
 
-diff --git a/drivers/accel/qaic/qaic_drv.c b/drivers/accel/qaic/qaic_drv.c
-index 52ac1b906171..383f2b1d2eb3 100644
---- a/drivers/accel/qaic/qaic_drv.c
-+++ b/drivers/accel/qaic/qaic_drv.c
-@@ -653,7 +653,8 @@ static void qaic_pci_reset_done(struct pci_dev *pdev, int restore_status)
- {
- 	struct qaic_device *qdev = pci_get_drvdata(pdev);
- 
--	qaic_mhi_reset_done(qdev->mhi_cntrl);
-+	if (!restore_status)
-+		qaic_mhi_reset_done(qdev->mhi_cntrl);
- }
- 
- static const struct mhi_device_id qaic_mhi_match_table[] = {
-@@ -754,18 +755,20 @@ static int qaic_pm_suspend(struct device *dev)
- static int qaic_pm_resume(struct device *dev)
- {
- 	struct qaic_device *qdev = pci_get_drvdata(to_pci_dev(dev));
--	int ret, restore_status;
-+	int ret;
- 
- 	dev_dbg(dev, "Resuming..\n");
- 	pci_set_power_state(qdev->pdev, PCI_D0);
--	restore_status = pci_restore_state(qdev->pdev);
-+	ret = pci_restore_state(qdev->pdev);
-+	if (ret)
-+		return ret;
- 	ret = pci_enable_device(qdev->pdev);
- 	if (ret) {
- 		dev_err(dev, "pci_enable_device failed on resume %d\n", ret);
- 		return ret;
- 	}
- 	pci_set_master(qdev->pdev);
--	qaic_pci_reset_done(qdev->pdev, restore_status);
-+	qaic_pci_reset_done(qdev->pdev, 0);
- 	return 0;
- }
- 
--- 
-2.43.0
+To: Srinivas Kandagatla <srini@kernel.org>
+To: Liam Girdwood <lgirdwood@gmail.com>
+To: Mark Brown <broonie@kernel.org>
+To: Jaroslav Kysela <perex@perex.cz>
+To: Takashi Iwai <tiwai@suse.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+To: Dmitry Baryshkov <lumag@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Venkata Prasad Potturu <quic_potturu@quicinc.com>
+To: Srinivasa Rao Mandadapu <quic_srivasam@quicinc.com>
+To: Kenneth Westfield <quic_kwestfie@quicinc.com>
+To: Banajit Goswami <quic_bgoswami@quicinc.com>
+To: Srinivasa Rao <srivasam@codeaurora.org>
+To: V Sujith Kumar Reddy <vsujithk@codeaurora.org>
+Cc: linux-sound@vger.kernel.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+
+---
+Neil Armstrong (15):
+      ASoC: qcom: identify lpass-cpu links by their cpu dai component
+      ASoC: qcom: sc8280xp: cleanup the WCD headset jack on exit
+      ASoC: qcom: sc8280xp: detach the DP jacks on exit
+      ASoC: qcom: sc8280xp: cleanup the jacks on lpass-cpu links exit
+      ASoC: qcom: sc8280xp: fix the lpass-cpu links handling
+      ASoC: dt-bindings: qcom,lpass-tx-macro: restore the sc7280 clocks constraint
+      ASoC: qcom: lpass: only map the RXTX & VA LPAIFs when used
+      ASoC: qcom: lpass-platform: check the LPM regions size when allocating
+      ASoC: qcom: lpass-cdc-dma: use the common codec_mem clock rate define
+      ASoC: qcom: lpass-cdc-dma: check the codec_mem clock enable in startup
+      ASoC: qcom: lpass-cpu: name the codec DMA regmaps
+      ASoC: qcom: lpass-platform: fix the interrupt handlers race with close
+      ASoC: qcom: lpass-platform: restore the codec DMA registers on resume
+      ASoC: qcom: lpass-platform: fix the LPM buffers mapping lifetime
+      ASoC: qcom: lpass-cpu: register the platform before the cpu dais
+
+ .../bindings/sound/qcom,lpass-tx-macro.yaml        |   3 +
+ sound/soc/qcom/common.c                            |  90 +++-
+ sound/soc/qcom/common.h                            |  13 +-
+ sound/soc/qcom/lpass-cdc-dma.c                     |  78 ++--
+ sound/soc/qcom/lpass-cpu.c                         |  77 ++--
+ sound/soc/qcom/lpass-platform.c                    | 451 +++++++++++++++------
+ sound/soc/qcom/lpass.h                             |   1 +
+ sound/soc/qcom/sc8280xp.c                          |  55 ++-
+ sound/soc/qcom/sdw.c                               |   3 +-
+ 9 files changed, 556 insertions(+), 215 deletions(-)
+---
+base-commit: 7689e5ba871e9f586cf016f475187f3a31f645bd
+change-id: 20261210-topic-sm8650-lpass-cpu-fixes-daa01e9d46c6
+
+Best regards,
+--  
+Neil Armstrong <neil.armstrong@linaro.org>
 
