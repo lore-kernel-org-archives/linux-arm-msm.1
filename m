@@ -1,64 +1,97 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797509481;
-	b=yxEt8glkEL9usN8vctKBbIKhMhJg5gMmk5LnbC7tSXTIOjxs3AsR+hTIgklRz7L+sLxC
-	 N9Ls+JPvDD/I1FYjNv0kUtohOQ5hGwCUWtOb6DOmFAqoD82C0zNbKXs+vvG2N6BV9n5nl
-	 wOpyOqAn7CGayPWc7/66FCpfPopd7J29tyt4SLEn0D+kYtjqDc+itYeIUKIX/Y55vIwxq
-	 2jhD8ziS1PrUfDiYrSLuek3viQB7YnZL0yfkyMNF6zLAutaKEZYt6ujq/6/i6rbmpXsB9
-	 kKrDZhlfNY6OI+Hfabw9+1xApv4qPxCog5ZwhbvIRR9s1P0A6tw7wyS+NwoIbZ0MSfA==
+	t=1797509894;
+	b=h13oIiVPGVrB83RdQ8aFsl7ZgpWjXA40i49hXzdbSsO/3CQZ4mE80De6JCzVUywM9Gta
+	 iv/lprxuAplw4nQLQbyc92hOr7I3hxX9r4nfp3WIj3lLDiASr6pIJJzq8wfMo3rwBUx1X
+	 JL8sAZOt2GHki7+zz+4XPvtgGlrteSdCTzuBgLtNEK2XuMBNrBvhzPTHeHZMwI6/k2NyU
+	 P2Uxc6xKx6WTHPeui59cI1gkiuPBUWCI0kxnqWJt3ONZMK9CIPAUJ+onpBa//T2u9e0Zb
+	 VZHaycgmuM3cJdndOmiYKHmKtqB9xZ2bv/2tZafay0/ChOEjRSaX286m658jpA4hvsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797509481;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797509894;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=KH9kM4VJTWJfaI3zb5s/i3sXPhDziaVloRszzmuJses=;
-	b=AlIfrjAetBPn2Tt2+2gUwNvX6GbVCWeU0weiBmwbwOEBybqtgS4X1ih6r43lOXE05krh
-	 SKWaGMqhkJIS546OB7awENxtamjs0Pf7u7S9vZlfP8ThSC/D1WlSiu3Rh7AYyVxbwdR9d
-	 ldY/7uxJa3FI2ypMfnvcsVv7uvCXGK3srlujE6e2BX/hHDJC98fty9ul3PfoHrp4Zg0yN
-	 5CwAT/zXdmU4TXpViajpkoy6lNLWPz0ghVuSXqVAXXMcl+HjHaQYDTUfM1uY7Adcy7ge4
-	 b6w640WGx0Yc+bIft64ikLqRIS6ey7sZC9TL3TSWFdzxN3BTZpzkT+EKUGPx2VXFePQ==
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=6OPhIZkwpe5dPprNPELtRdBbzVCsmOtkjPUIucBuqkU=;
+	b=untZBgo3vhoBSr6d6Ie+PwMRD3lj5+PjcjqUz0/1bGyPybsOcJchtGkmOEfrBxn9f/nT
+	 YjRwEqu+R5F2P2sTw6RaoqFG3YizNzxJtsCw+Bpra9hVEbbwAwuTDDg+MVqh7yoefq9BW
+	 eRS2Njp8ajMfktlCpEneCS+e0WT+r0A8g6Cev9pAvtIMXfyoEHIEfLIXb0abcwlKJVoez
+	 Nbv2CSPxHWG0v2/n7s74ofF6mLJ9TBJiRgvaEEgWvpwfsQDHJPD4ti6HHj7f0FdQuXHlw
+	 C6ydqHF7idLUZ7/zqbGs5WhsUEWHBxO3Mkck/zrT5f6QS91kWX082sgWymKGMadOVoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gondor.apana.org.au;
 	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=quAwyLNB;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b="Ro/uHCzd";
 	arc=none smtp.remote-ip=180.181.231.80
 Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F9C9606A31D;
-	Thu, 17 Dec 2026 12:11:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F9C9606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B816606A31D;
+	Thu, 17 Dec 2026 12:18:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B816606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=quAwyLNB
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=Ro/uHCzd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
 	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=KH9kM4VJTWJfaI3zb5s/i3sXPhDziaVloRszzmuJses=; 
-	b=quAwyLNBGOjvOPsdKO6FfpJdIrwVZZDsZ/Oo3Iy2VQl0qKold4nfurqBxohg1IgcZR5cDivMDi/
-	IzheN3bg3Genm1OA+4m9gbPLun7FsUoH4hONhKaDOV75NCaUHwLZaoB28ZGdX4tBPUPdrs8tCN+jv
-	qKtmUsJ0YmonRSEcelJtsOqPXhtV/tMWgLZWVgeNZnqr3F72GjN+haZ7xscfxv0hH2IZExsy/G3Dq
-	szv9f9AqI/I7lNmJjgWRTs8OAC5rjFjDsszvBSu5b4RcdBeP8Vh+pArYmj2VSMIyz6xb6Qco+eeIl
-	siaLdlDMKHm/F4vnAwbfB8ipoImZ40o4UmSw==;
+	from:content-type:reply-to; bh=6OPhIZkwpe5dPprNPELtRdBbzVCsmOtkjPUIucBuqkU=; 
+	b=Ro/uHCzd0U24BySeKXISNzyWFlJRDoI4lMkYglXxEzfOsb5SIiB1ltN1vnKZmGM6Mjw+H0W1Rm9
+	vnhr9MnOadQUaEdgejdU2nVJ/fKZ45dAZWT1YVJFeiAUUcWCszPJF2C2ZyqMJG8sGrEAQEpbKVdAs
+	aDITOXKNDhiFRYB5UAt+eQfSDnvpOj7b+27w3LDfIYHaYVBFm9f3E/3C69maZPTiLKzOw/4FML++c
+	5l9hkQdj6t+GkO7+8dH1gVx5KLKJmUUxea0DllJtMBXWRU3Dh35omNK2+jyvY6iEdS6H3S/IbWQog
+	JqDHzohA2yWe1fUvspICyrFABflrpPvKIIYQ==;
 Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
 	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
-	id 1xeAKK-0000000AK0b-45Ji;
-	Thu, 17 Dec 2026 20:11:18 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Thu, 17 Dec 2026 20:11:16 +0800
-Date: Thu, 17 Dec 2026 20:11:16 +0800
+	id 1xeAQd-0000000AK8m-3lnb;
+	Thu, 17 Dec 2026 20:17:49 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Thu, 17 Dec 2026 20:17:47 +0800
+Date: Thu, 17 Dec 2026 20:17:47 +0800
 From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Wenjia Zhang <wenjia.zhang@oss.qualcomm.com>
-Cc: Bartosz Golaszewski <brgl@kernel.org>,
+To: Lee Jones <lee@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
 	"David S. Miller" <davem@davemloft.net>,
-	LABBE Corentin <clabbe.montjoie@gmail.com>,
-	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
-	linux-crypto@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] crypto: qce: Preserve negative destination SG errors
-Message-ID: <ayPRZJQIeVbwuNyx@gondor.apana.org.au>
-References: <20261210-qce-sg-errno-v1-1-5e3118ec410d@oss.qualcomm.com>
+	Horia =?utf-8?Q?Geant=C4=83?= <horia.geanta@nxp.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ashish Kalra <ashish.kalra@amd.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Brijesh Singh <brijesh.singh@amd.com>,
+	Bulent Abali <abali@us.ibm.com>,
+	Changwei Zou <changwei.zou@canonical.com>,
+	Dan Streetman <ddstreet@ieee.org>,
+	Dhananjay Phadke <dphadke@linux.microsoft.com>,
+	Evgeniy Polyakov <johnpol@2ka.mipt.ru>,
+	Gary R Hook <gary.hook@amd.com>, Haren Myneni <haren@us.ibm.com>,
+	Joel Stanley <joel@jms.id.au>,
+	Johnny Huang <johnny_huang@aspeedtech.com>,
+	Kim Phillips <kim.phillips@freescale.com>,
+	linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+	linux-aspeed@lists.ozlabs.org, linux-crypto@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Neal Liu <neal_liu@aspeedtech.com>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Pankaj Gupta <pankaj.gupta@nxp.com>,
+	Paul Louvel <paul.louvel@bootlin.com>,
+	Robert Jennings <rcj@linux.vnet.ibm.com>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Sahil Malhotra <sahil.malhotra@nxp.com>,
+	Seth Jennings <sjenning@linux.vnet.ibm.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Tan Siewert <tan.siewert@9elements.com>,
+	Thara Gopinath <thara.gopinath@linaro.org>,
+	Thomas Huth <thuth@redhat.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Tudor Ambarus <tudor-dan.ambarus@nxp.com>
+Subject: Re: [PATCH 00/12] crypto: Fix DMA mapping, bounds, and error-path
+ issues (batch 2)
+Message-ID: <ayPS6xjKrGW-QSng@gondor.apana.org.au>
+References: <20261211171522.144882-1-lee@kernel.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -68,58 +101,91 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261210-qce-sg-errno-v1-1-5e3118ec410d@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261211171522.144882-1-lee@kernel.org>
 
-On Thu, Dec 10, 2026 at 12:23:39AM +0800, Wenjia Zhang wrote:
-> sg_nents_for_len() returns -EINVAL when the destination scatterlist
-> cannot cover req->cryptlen. The skcipher request handler negates this
-> negative value and returns +EINVAL to its asynchronous caller instead
-> of reporting a failed request.
+On Fri, Dec 11, 2026 at 05:14:07PM +0000, Lee Jones wrote:
+> These issues were reported by Sashiko.
 > 
-> Return the negative error unchanged, as the source-list check already
-> does. This fixes the internal completion status for a short destination;
-> normal selftest vectors do not exercise this error path.
+> This second crypto batch fixes twelve DMA-mapping, bounds-checking,
+> buffer-lifetime, and error-unwind bugs across crypto drivers.
 > 
-> Prepared with assistance from OpenAI Codex.
+> Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+> Cc: "David S. Miller" <davem@davemloft.net>
+> Cc: "Horia Geantă" <horia.geanta@nxp.com>
+> Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
+> Cc: Andrew Jeffery <andrew@codeconstruct.com.au>
+> Cc: Ashish Kalra <ashish.kalra@amd.com>
+> Cc: Bartosz Golaszewski <brgl@kernel.org>
+> Cc: Billy Tsai <billy_tsai@aspeedtech.com>
+> Cc: Brijesh Singh <brijesh.singh@amd.com>
+> Cc: Bulent Abali <abali@us.ibm.com>
+> Cc: Changwei Zou <changwei.zou@canonical.com>
+> Cc: Dan Streetman <ddstreet@ieee.org>
+> Cc: Dhananjay Phadke <dphadke@linux.microsoft.com>
+> Cc: Evgeniy Polyakov <johnpol@2ka.mipt.ru>
+> Cc: Gary R Hook <gary.hook@amd.com>
+> Cc: Haren Myneni <haren@us.ibm.com>
+> Cc: Herbert Xu <herbert@gondor.apana.org.au>
+> Cc: Joel Stanley <joel@jms.id.au>
+> Cc: Johnny Huang <johnny_huang@aspeedtech.com>
+> Cc: Kim Phillips <kim.phillips@freescale.com>
+> Cc: linux-arm-kernel@lists.infradead.org
+> Cc: linux-arm-msm@vger.kernel.org
+> Cc: linux-aspeed@lists.ozlabs.org
+> Cc: linux-crypto@vger.kernel.org
+> Cc: linuxppc-dev@lists.ozlabs.org
+> Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+> Cc: Michael Ellerman <mpe@ellerman.id.au>
+> Cc: Neal Liu <neal_liu@aspeedtech.com>
+> Cc: Nicholas Piggin <npiggin@gmail.com>
+> Cc: Pankaj Gupta <pankaj.gupta@nxp.com>
+> Cc: Paul Louvel <paul.louvel@bootlin.com>
+> Cc: Robert Jennings <rcj@linux.vnet.ibm.com>
+> Cc: Ryan Chen <ryan_chen@aspeedtech.com>
+> Cc: Sahil Malhotra <sahil.malhotra@nxp.com>
+> Cc: Seth Jennings <sjenning@linux.vnet.ibm.com>
+> Cc: Shrikanth Hegde <sshegde@linux.ibm.com>
+> Cc: Tan Siewert <tan.siewert@9elements.com>
+> Cc: Thara Gopinath <thara.gopinath@linaro.org>
+> Cc: Thomas Huth <thuth@redhat.com>
+> Cc: Tom Lendacky <thomas.lendacky@amd.com>
+> Cc: Tudor Ambarus <tudor-dan.ambarus@nxp.com>
 > 
-> Fixes: 4fa9948ca5bf ("crypto: qce - check return value of sg_nents_for_len")
-> Link: https://lore.kernel.org/all/sashiko-outbox-242397@kernel.org/
-> Cc: stable@vger.kernel.org # v4.5+
-> Signed-off-by: Wenjia Zhang <wenjia.zhang@oss.qualcomm.com>
-> ---
-> This fixes a pre-existing error path noticed by Sashiko while reviewing
-> the QCE skcipher DMA-bound patch. When the destination scatterlist does
-> not cover req->cryptlen, sg_nents_for_len() returns -EINVAL. Negating
-> that value in the request handler changes the failure into +EINVAL.
-> Return the error unchanged, as the source coverage check already does.
+> Lee Jones (12):
+>   crypto: caam - Check sg_nents_for_len() errors in rsa_edesc_alloc()
+>   crypto: aspeed - Use software fallback when cryptlen exceeds DMA
+>     buffer size
+>   crypto: qce - Do not free unallocated dst_tbl on CCM decrypt error
+>     path
+>   crypto: nx - Account for hdrsize when sizing compress() bounce output
+>   crypto: nx - Avoid 32-bit unsigned overflow in decompress() input
+>     check
+>   crypto: ccp - Validate firmware-returned blob lengths before
+>     copy_to_user()
+>   crypto: talitos - Include eptr upper bits in
+>     unmap_single_talitos_ptr()
+>   crypto: talitos - Check dma_mapping_error() in talitos_edesc_alloc()
+>   crypto: talitos - Check dma_mapping_error() in AEAD setkey handlers
+>   crypto: talitos - Check dma_map_sg() return values in ipsec_esp()
+>   crypto: talitos - Check dma_map_sg() return values in
+>     common_nonsnoop()
+>   crypto: talitos - Sync SEC1 bounce buffer for CPU before reading
 > 
-> The error was introduced by 4fa9948ca5bf, first released in v4.5. The
-> patch includes the corresponding Fixes tag and a stable Cc. It applies
-> directly to next-20261208, 9506959bd8b3.
+>  drivers/crypto/aspeed/aspeed-hace-crypto.c |   3 +-
+>  drivers/crypto/caam/caampkc.c              |   5 +
+>  drivers/crypto/ccp/sev-dev.c               |  30 +++++-
+>  drivers/crypto/nx/nx-842.c                 |   5 +-
+>  drivers/crypto/qce/aead.c                  |   2 +-
+>  drivers/crypto/talitos.c                   | 101 ++++++++++++++++++---
+>  6 files changed, 124 insertions(+), 22 deletions(-)
 > 
-> Testing:
-> - Tested on Kaanapali MTP (SM8850 revision 2.0). Probe observed internal
->   completion statuses of -22 with the fix and +22 without it. The public
->   entry returned -22 in both experiments.
-> - The standalone patch builds with W=1 on next-20261208 without
->   compiler warnings or errors. Checkpatch --strict passes.
-> - The normal full-selftest vectors passed with and without this error
->   path correction, so it is submitted independently of those fixes.
-> 
-> Review report:
-> https://lore.kernel.org/all/sashiko-outbox-242397@kernel.org/
-> 
-> OpenAI Codex assisted with the history check, source/error-path review
-> and message preparation. The prompts requested a standalone correction
-> of the reviewed errno defect with accurate provenance and testing
-> claims. Hardware testing was performed by the submitter.
-> ---
->  drivers/crypto/qce/skcipher.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+> -- 
+> 2.56.1.987.g2ec0ab4260-goog
 
-Patch applied.  Thanks.
+All applied.  Thanks.
 -- 
 Email: Herbert Xu <herbert@gondor.apana.org.au>
 Home Page: http://gondor.apana.org.au/~herbert/
