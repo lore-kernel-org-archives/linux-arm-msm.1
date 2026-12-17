@@ -1,107 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510809;
-	b=MKRgXbFpEdCXWPSWTowQL/qowvRJqnugmPkgbYQNgbTQSBV16ta3sSAVUpdDQX/gGVPB
-	 j0I6ajQu4zvxwz/x8Z2LY4ETtSBN8i5tIfBM1ucbzPU+0DTQ91roXnVWZBblg/9VAvr+k
-	 dXDC95/gRoy5h1FXjFDd2f4lLC+9zV4RrJj/DLBLYf0OOeNAfDSyyPRRcwMIF/EUdJiNy
-	 aKuE3QsxMY9e8ACa699c+XhTccsMxY+TQEgGDVwlOqdFVHrf/+H12XH611QsVROZ1HTD9
-	 2GH/ltF93bNQOlW/gkIfwe5yT7oLpDdZVdR2RZr7oED3rHpobG6nMw8AkVyTVjrCsuw==
+	t=1797510963;
+	b=0FSrF1kszLI7xPmHNDC5huMaJEBkmJwTD92bBRWHHWQOH3UE7+ndaYaHxUng1zLEVRlh
+	 NDis3LO5tVwsWCY+Fm5DOkuZNbN/B7S75KcFPQxXxpbWedJ1rbCs+F2Ih0+UEuAWxYp1f
+	 ABIQkqJSvAfD8hBGoLUnuIx6bBTqSVsjOduBWXZYeuaofdViceMnyCWFY2zcNwjAGIYKr
+	 +G1klonFZL0kcL/xq2TBmVkpC++mmvnRXGPCDuJm0tctVVIPl1hWOkBmN+DUx1qkztgt0
+	 miypxxL69ULLP6AtaqTDomk8oaJ4d0cN1ITVHDg39Gay6q7233JkWuDH7CoQ9TzrYAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510809;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510963;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=B2rgzf+nHcuzPrN0ZN+SVG/39ysdl7oVL+uU3RVKYRc=;
-	b=Kr81qe8PM66SKYR6M62+PKhp9pYE0kb06v3wkW2lTijQU8CBqYPvZx7Fbj6F60BZ+Ngs
-	 wa73NqHMhOvxZCbU4pqUDFLNMlQsgPtdMhGILYQ49R5T1dXj7veSoxomsmUC4DFvTgkmt
-	 B/xflrc3niWHzLWsjDExgrmv6QJfksFGajkAoIRjrCSRUULnaHmJoJO4XxTEUB4iu4Lta
-	 c7fUd+/BGItqaop0Mb02QV2dLsk0BElaxvSQtHKdA0l9+cqjmFF2lJFn3S1hUSKM6G4Xq
-	 LIBoGQs/CAXhpijvBgyFXhx22/OPcVROswVkMcBN6T/Sz099ytVYhvGmty7DznnBOTw==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xKZP/2Zqwakg+JOgLx0DxhneSmBEG5E57rGwWQJdcVM=;
+	b=FAQBpe5IK3wBtZye4Nvc2diU0fmL0uUpyDQEGjc/o666XqL06OPbh92fZXv5nJvaCqcK
+	 6KQm7uKV0GO9Ai+F7u6/9A3bzibN5x+YGpq1bdyQ9dLLlD2cF0JsSuCtOZ0grZgr3mzIp
+	 3hHggCBZpQ1AsPLKdhhiUwoga0jKHI2O4TZzxkImtkBnuYvgOxvWbM4XuBZKTBRPwMO8F
+	 S2OR4mGU27N+KEl5zzqtXidW0Z18PY3ut066BWiC0D3ezbyFi1z/JDpNQ1n1m3k1cMqBy
+	 YLsOHclWatRk+z62VzT7s5NSMtfHSrqKOfZkQilRvK7gF/IM8BmO2IbP+4X+tYC1jPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jva+jrlh;
-	arc=none smtp.remote-ip=209.85.208.172
-Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IwD6rXfD;
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BD74606A323
-	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 12:33:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BD74606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 029B6606A31D
+	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 12:36:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 029B6606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jva+jrlh
-Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3b22635df33so6596341fa.1
-        for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 04:33:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IwD6rXfD
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so481684b3a.0
+        for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 04:36:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797510807; x=1798115607; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=B2rgzf+nHcuzPrN0ZN+SVG/39ysdl7oVL+uU3RVKYRc=;
-        b=Jva+jrlhY2tNq40R2H75y5GttsVvObsroLJsGZaPgAROZyUWLYPZk5+ja2ZH94AruX
-         iA1sm8nFtvUVXSXV6YWvpqysmYvuv9rJtah0LJWn8XjCLTk2o9g2W7qAPrDyzUHjqpo6
-         PhiPvtSKoX4MXbX+WLlUvfjuUAzJK0k+uONUwJTIRYWDfLOQl9O13RjkcVHCSFWR4goX
-         ysiF8l51lzIyvc5Cq3F+XMcyOrqJYBaYaSwbg5gOZoJa61sfcNfrV/8HNDXTzlnsN2cv
-         6JukbRlgNnOM23NiwiKGnT6gA96H2joLwAQ+lAPynupt0W6bsFU6gUGQUDcmpHee5dwI
-         21+g==
+        d=gmail.com; s=20260707; t=1797510962; x=1798115762; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xKZP/2Zqwakg+JOgLx0DxhneSmBEG5E57rGwWQJdcVM=;
+        b=IwD6rXfDKz1SoLHUgxRS8n9OSnpDJqYhT+hJqPKhEFXyfISGU0UJHAP9e85Ui31rQ8
+         c9xOx/oCvgPUYZM+wiHfQT6FuZGf3su5Mjm9aOe8dvnJLVG8dMzBxKyZxjww8EbECmfp
+         cRabtyiSFFn4/jrmCHUw1/nHCfGRR8YUPgQeHitExZIj0M4vnOwePdWtb/Eu8GhYSJLM
+         Zrxh3fI/A9lEK8P+QVjBI52rvwLnIwwTXB+XomhanoPFEhmtBrppiAi91hQQ6lGYVD6V
+         66blsocBq8j04xNQ+WPK7Vxv5ThXDY4ceYBaQa0gBZlNJgsYTXnkYjb6e1jLuWVKF7QB
+         UCUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797510807; x=1798115607;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=B2rgzf+nHcuzPrN0ZN+SVG/39ysdl7oVL+uU3RVKYRc=;
-        b=c6H+kYhpau49yPfqxeQf4L9UizLazzIXZYhfdvEQafaWhCT3VpaWskXu41kBk7qiB6
-         mRSsRBTNkuJuTQkuNiNS+AtrFKXHV+MkVOrb219RRSUvmn1C7jVXwQv6i4GDAI6Ds0Ba
-         GTVKtIL05z4gB7MzlKwJAqxNsIoO120KIVbhFaUp5wGRKdg/jaabwXkHCXcXnrc8x7mc
-         I/tUdI7jw94pBZkuBmFRE4uRJEGFL+trwKibbsmlE14IUY2CCTF4DSIlrqgTny+plyvB
-         fQRnXXX48MVq5Q/c+Lq2giD2rlQQ8SAwUhKhd6N4nfvsOptiYnJ+HfDQxn/CAd6zQaBr
-         NJqQ==
-X-Forwarded-Encrypted: i=1; AL+hErEoQDnvV7RCQ3RbVcVXKeYgSm+dH1weoc9tMhqaendYWp1ZqRuP9ZTZF4uoPt+9R7L3XabZUlDMtMpIloMz@vger.kernel.org
-X-Gm-Message-State: AB4q+uGtZ604ZN3Ey8+8FntCwQ/EszGnx1Pek4QqWATxA34dTyru8X74
-	Ec+5l2riF8gBi96FIy+SxRpN+0EZ1QmMNSRweFOKKFFSplMDl4Ppe1f+PzvcXABk
-X-Gm-Gg: AZFdTZfLEiJfO9sN482yKmf+lJz5EogBxtugWygdwRaH9OH4wdGMKQxomwPPUNH/P4U
-	19qxg+CAjk7Jiah/LRO0sc1RCO8/eh66omD7BiWtqCZv405S2T5ElQ+1wiO1L9kxMivJE4cnhzK
-	GhReHkOmZ8eICnOOh34EfU8/148/riHZBTXjN1MLUb516N/nx+vFCCLj5t+Vu/JWUcsPJTKW7fv
-	N8uPjs9GL2VLxLiF5RhoXXeZGvZRK1qBcFQ2vXmwdYPFFZkG9FyYxMw/SRPmHmFL0LlxVjidZgk
-	SI36XmJTPlLwgXeITlk9Db1GQ+H2iX1NIMo6eScKEH0d4Q1nj3+knFf/UvQIPT432ie+43f3YjV
-	+DYAbdNq1OcWscTuJ2u4qds/ejwom7Jqp98nrbnX33WvsPhSZyFvERvv31mXKAajCr8wNBDt2jR
-	tJ5OVpQLirIL0m/voH2j+RAeMkq0rFs/87NBh4NTTn87E9te6jgdJzQsDJVxTEQfZPc5CCpEvVi
-	JEH8w0oSKZVdJucZnDb1Rsqxn83f31K7k36gH9uVY7gkDZlG+/dUBUalFx6JqgFkBL0TWT53xgZ
-	VuC4PhbraBbJoawiFimcW8XMw57OIz8L2Jz/QeqAfZ7QA/Q2n99ZGpBoFr0HmQ72LxfgVOxglYc
-	Yo8VXK6ci3HY2kOnK2P6jZMtOxsjQnLms4wn1EQ0CWshzk2X2a5PNUmF49S7cGz0ReX1tTDzc51
-	AksHTlbFOXW2qc46pN/NnQYYSebwHTq1pvzyfvOuqcUg02Iov709JOLdnjoO7rVoDt8KzIn3mwu
-	A==
-X-Received: by 2002:a05:6512:31c6:b0:5c5:3c5b:2a58 with SMTP id 2adb3069b0e04-5c55af09d11mr465463e87.32.1797510807249;
-        Thu, 17 Dec 2026 04:33:27 -0800 (PST)
-Received: from kompukter-Systems ([193.25.177.41])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54040bc0csm1723351e87.47.2026.12.17.04.33.26
+        d=1e100.net; s=20260707; t=1797510962; x=1798115762;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xKZP/2Zqwakg+JOgLx0DxhneSmBEG5E57rGwWQJdcVM=;
+        b=e2dodiLlhd4Rq68S9deRNjmB8jSGh8dNXftpjrWxcrO+R+pf54v9wTmWdeGYs4syYn
+         3g46n/fK2ZlBBjEr95wW2YWDjO+0eW1+7ndy4IKWidE6Zrlv5wbkX6x+IqJABU2kx9ME
+         qaa5XNwrAQLdzVQtxuLfbkL1CrGaCnxypZjp7aFTiMnD6nfLbSPEeREigGk1BtJJNpXG
+         MPQyHB8p4D4dz9zRSJ2zvcYQrmmF03i5FSVcG6QlE8frLxAWjYsy8f/wFpUkypPNUgV4
+         jX52w2OnSfaN1gc0y/yHIgZ+dT1ZoFsmW1fIK58uNIEKIAfGs1IhbkzWHtOqVrEA+RS9
+         JWXg==
+X-Forwarded-Encrypted: i=1; AL+hErHIFMBztpT6aAzUZtVe/Ft+1n6+34nYgR7NruNpznXHMlwjJSBDdIv0o5/cuKdlSCA40Cm2EyP5Pqs04Ftg@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0kJNtYrgrW6jDwr10CqAH7ofHp3b/z97Ho/rrGw2FO/cX1PVN
+	wdP8AQoajAUzJf5MP3b/60aacuJolE86bljHnOaQ8bNJBVXm/B2X+mD+APK1Lw==
+X-Gm-Gg: AZFdTZdXnvauHWjiyKynLg8nPcH9oSdwrq4UT/gzXcY1/eP4MRpXf0leESahMXNMV3p
+	KEZoOXoIVqUQVNKY30teZOftxafpGk0FCvOsXHL1rIT3txhBV01ZZnrGN0PCvDu5b7NbysiKXKi
+	OTIREyZcx8iuarbaKLGwZh/nAf+seY8/rFogrDESw2W7/Fhw0SbP3hcKEJKrh5azpt+RFdHE60R
+	5bP915xJDtsrySr/uZdraOpvKTOHHQjaIDEfvHUhdzDoOvYaDRnWZDTWUGLfjhVz0RjSk1rlT6b
+	FiSzcerFo7LTFFSjoEor+sg6JchuF+ry4B7DihKGMYSbalatuwRz4y9M8HPqNMLsPWcLhSOsh0v
+	lW3XrOF9aBuGS0kkiuD4e/df+eXfL+L2e04G7PuSVy9HaUHVUIEBrX+O9M913psNfr0J34J0wb5
+	ilwv5++AKB3fpHkiVsRmI+QQ/RUTIRiit12kukErVYK+e8PogiKK+fhBCpYCu4aPtwL79fp9gY4
+	lE1DG162BEYWYvoUh5k2fstbY/JwgPW56qClp61AYLLSPRMTIDi/3io5E9A7dMijyf6ow5vPf2D
+	xsoWsoI4titOVb6dqPm+oa9FO+8tPiK/BaMsjJi6d04F6c/1MZPxVWnmVpBVGmyhpuw6imAW6sa
+	VWxRuKQJV6J2IwvKww/F8IL2wl/Tl
+X-Received: by 2002:a05:6a00:14c5:b0:8ea:b12d:52d0 with SMTP id d2e1a72fcca58-8f213086590mr1470980b3a.49.1797510962251;
+        Thu, 17 Dec 2026 04:36:02 -0800 (PST)
+Received: from localhost.localdomain ([112.158.192.173])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7608bf89sm8221241b3a.1.2026.12.17.04.35.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 04:33:26 -0800 (PST)
-From: Andrey Derkach <gabin278@gmail.com>
-To: Stephan Gerhold <stephan.gerhold@linaro.org>
-Cc: Manivannan Sadhasivam <mani@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
+        Thu, 17 Dec 2026 04:36:01 -0800 (PST)
+From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+To: Manivannan Sadhasivam <mani@kernel.org>
+Cc: "David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Simon Horman <horms@kernel.org>,
 	Bjorn Andersson <andersson@kernel.org>,
-	Kalle Valo <kvalo@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Murali Krishna <muralikrishna2444b@gmail.com>,
+	linux-arm-msm@vger.kernel.org,
 	netdev@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH net v4] net: qrtr: smd: hold packets that arrive before probe has finished
-Date: Thu, 17 Dec 2026 14:31:38 +0200
-Message-ID: <20261217123138.1270980-1-gabin278@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <ayOy1PRglNF94bO6@linaro.org>
-References: <20261210112606.345505-1-gabin278@gmail.com> <ayOy1PRglNF94bO6@linaro.org>
+	stable@vger.kernel.org
+Subject: [PATCH net] net: qrtr: don't flow control messages to the control port
+Date: Thu, 17 Dec 2026 21:34:39 +0900
+Message-Id: <20261217123439.2226605-1-hyeonjunhong330@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -113,43 +105,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Thu, 17 Dec 2026 11:00:52 +0100, Stephan Gerhold <stephan.gerhold@linaro.org> wrote:
-> Can you try this patch instead and see if that also fixes the issue?
+Any local socket may send a datagram to {QRTR_NODE_BCAST, QRTR_PORT_CTRL}.
+qrtr_bcast_enqueue() then calls qrtr_node_enqueue() for every node with
+qrtr_node_lock held, and since the sender is not the control socket the
+message has type QRTR_TYPE_DATA and goes through qrtr_tx_wait().
 
-Yes, it fixes it too. I tested it on a Redmi Note 5 Pro (SDM636, modem
-over GLINK): 7.3 with your two rpmsg core patches, and your qrtr patch
-on top of smd.c from before v4. The modem came up fine in all 21 boots,
-also with a 50 ms delay added in probe, with an RT task slowing probe
-down, and with the ADSP running. The old smd.c with the same delay
-crashes. Modem crash, restart and reloading qrtr_smd work too.
+The flow is keyed by the destination the sender asked for, but for the
+control port the header is rewritten to carry the node's own id, so a
+RESUME_TX from the remote is accounted to a different key and the
+pending count of the broadcast flow only ever grows. The 11th broadcast
+from one or more unprivileged sockets therefore sleeps in qrtr_tx_wait()
+with qrtr_node_lock held. Until that sender is killed, every other
+sendmsg() to a remote node blocks uninterruptibly in qrtr_node_lookup(),
+and so do endpoint registration and node release.
 
-That kernel also has my GLINK patch [1]. Without it, 1 of 5 boots with
-the RT task still lost the modem's HELLO, so that patch is still needed.
+Skip flow control for the control port. Control messages sent by the
+name service are already exempt because they are not QRTR_TYPE_DATA.
 
-> I'm not 100% sure about the lock ordering there.
+This was found by an AI code review agent (Claude) reading net/qrtr.
+It was then triggered on an unmodified kernel in QEMU, with no fault
+injection: root registers a node through /dev/qrtr-tun and completes
+the hello exchange, an unprivileged user sends 11 broadcasts, and a
+sendto() from a second user to that node stays in D state in
+qrtr_node_lookup() until the first process is killed. It behaves the
+same when the tun peer answers every confirm_rx with RESUME_TX. A real
+modem or other hardware endpoint was not available for testing.
 
-Lockdep reports a possible circular dependency on every boot:
+With the fix 40 broadcasts return immediately and the second user is
+not delayed. Flow control to ordinary ports was compared before and
+after: with a peer that sends RESUME_TX 25 of 25 sends complete, and
+without it the 11th send still blocks. The reproducer and the ordinary
+port test give the same results on 6.12.122 and 6.6.165 with this patch
+applied.
 
-  &node->ep_lock --> send_lock --> qrtr_node_lock
+Fixes: 5fdeb0d372ab ("net: qrtr: Implement outgoing flow control")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+---
+ net/qrtr/af_qrtr.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Probe holds send_lock while qrtr_endpoint_register() takes
-qrtr_node_lock, ->xmit takes send_lock under ep_lock, and broadcasts
-take ep_lock under qrtr_node_lock. I don't think this can hang in the
-normal case, because the new node is not on the list yet while probe
-waits for qrtr_node_lock. But lockdep turns itself off after the report.
+diff --git a/net/qrtr/af_qrtr.c b/net/qrtr/af_qrtr.c
+index 45cb8e8c36ca..a3c5917150a8 100644
+--- a/net/qrtr/af_qrtr.c
++++ b/net/qrtr/af_qrtr.c
+@@ -275,6 +275,14 @@ static int qrtr_tx_wait(struct qrtr_node *node, int dest_node, int dest_port,
+ 	if (type != QRTR_TYPE_DATA)
+ 		return 0;
+ 
++	/* The control port is not flow controlled. The header carries the
++	 * node's own id as the destination, so a RESUME_TX from the remote
++	 * could never be matched to a flow keyed by what the sender asked for,
++	 * and broadcasts get here with qrtr_node_lock held.
++	 */
++	if (dest_port == QRTR_PORT_CTRL)
++		return 0;
++
+ 	mutex_lock(&node->qrtr_tx_lock);
+ 	flow = xa_load(&node->qrtr_tx_flow, key);
+ 	if (!flow) {
 
-The error path can really hang. If rpmsg_dev_open_ept() fails, probe
-calls qrtr_endpoint_unregister() with send_lock held, and that takes
-ep_lock. When the open fails on GLINK's 5 s timeout, the HELLO work is
-already in ->xmit, holding ep_lock and waiting for send_lock. I forced
-the open to fail in a test build: both got stuck, and the modem stayed
-down until reboot.
+base-commit: 08d0d57c8b4e3bb880f959d2ef94c67d4cce8a40
+-- 
+2.34.1
 
-Two smaller things:
-- If probe fails before the channel is opened, nothing is sent back to
-  the modem. Before, the endpoint destroy sent a CLOSE and the modem
-  opened the channel again. Now it waits and crashes after 40 s.
-- rpmsg_ns has no .callback and sets rpdev->ept itself. After your
-  second patch nothing frees that endpoint on remove (virtio only).
-
-[1] https://lore.kernel.org/r/20261203170512.3597156-1-gabin278@gmail.com/
