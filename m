@@ -1,59 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797492964;
-	b=Jxm0yxjl0evTwZVOpUNbpdOQ7bIkPqsRER7hh7Hj6c09u+usm6Ak/1NikfMBkC3bzzn8
-	 /QkHw0mYi4Me/VJchsgCOd4UJkKiRRZ7qk1CkzS7niLUNux3ozF+h8E+lSJ7nhluFSKi4
-	 p8Q9v5IqoeUrowDsgdB9Kd25THkU+bBHJT6YLFwgB5WdZzhW55CRDvjMuHu6ru+FbUPhp
-	 C9mMGcIk2s28tkhsOZRewX3wPWLjm1A7/UafN1J1QwaYlEfrjjGlO1LfPLCBY88BK6tY3
-	 NwITg/tUG2Wc/cWpz6v/Y62eecTsVa/bpkMwcqDKw+jyDgSvkW+TxJcd0+mVHictSLQ==
+	t=1797493460;
+	b=av36ZE13aZ/na7dyiyfg8uykd9OoksZS6FlUkEqDW9ehR/xh+GGFZnhRBGXXHAxM+e8Q
+	 m9r1cOWG2omzTYFenfxgEUf0caSHegD8QlGy9GZkdGv2OHxI3Xv0ola1e4ZzcpCPgg+Nm
+	 Aar/5i0+bFOg4tKu/fZi6gFE4MgIzjovyqfdxLBx3KV9WTgUiWU1QWjEE0BYirrOJah86
+	 r1eaiz4bKyKGWSVo/dLisLFZVbKjK6zF4ad+q9H5P26tQjHljEWDd+4wC7JJZotL9SfrQ
+	 9aRgAp9VGpVGndqLtziBr6ZPJUlB+6Nmgo1P6UHCbE152vCyaE9ey90QnWfeNMhEv7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797492964;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493460;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=7JqnbsAv3Q3sBxHwgM/9WXHPZCEYJQHpSgMvXK5t+Ng=;
-	b=ckJI1GEvZluVAnu2RQj1nlvyKt2nvjDRLfk09Zlbs7hjyQEfctD818wZhMJ5psyUVIJd
-	 DlwbXFDTGa23Ge/aou/RyYfeSnv23rBoOLI6mC4jfTWc9isYywIF5Jfcxq7sWduNMhOqv
-	 wtFHNWG3Z81LaPbuUsL71+vqUcayKcGH//qVK/peGDfW5JPaBDU8+T2/kWHDu+8l6CCX/
-	 d/6By4bWGifZHHhgEqXp/LfhOgfAJSf2W46mPPm16Tsa2ug20AbCEDyqtpf7fju8MgNP+
-	 tWaDsRosvt0w6Z8CH8mICUPFVE5m/idAeQhf4IKzA4ORKr9nYwIHq4NwTQI/Ri32sMQ==
+	bh=RHycF6w5sCcqU93QmPYaCFjQbVAEoTmEy1C9BsoB4x8=;
+	b=pTGHZ5OkqsfALAmGRtpZ/UXMeUot7xB6WbrQLIizRncJq8+g7k1KJUf0xw/p5SZ9xJkZ
+	 fOTizJeT66e9NVgjuzcNlvnLzoUE3IvHyZrE2gIjZu4QoRmLYpYHHzH0tsbM7oJkKE0tM
+	 aOACyVkMJtknIIA5HRnWMaGmF1RYUrEylrW3BYAyzNoO+99r5jQYo/c/18unfv2AJCXqO
+	 FtQiPyuicBN9YcBGx2MflXw76sWgJRgigEg73wLk2oXIBHFMLiEcKiOVrZA5EI/uUMIOt
+	 BsFvbqgZc0ElCg5+eKEXjrr9Pdz8OwSHh/Vvl0phlww/or8qZzeNNInKCSQBptUdnbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bFoOtLZe;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=exVHF9iJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A7C3606A31D;
-	Thu, 17 Dec 2026 07:36:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65CED606A31D;
+	Thu, 17 Dec 2026 07:44:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bFoOtLZe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F9801F00936;
-	Thu, 17 Dec 2026 07:36:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797492963;
-	bh=7JqnbsAv3Q3sBxHwgM/9WXHPZCEYJQHpSgMvXK5t+Ng=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=exVHF9iJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 397301F01564;
+	Thu, 17 Dec 2026 07:44:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797493459;
+	bh=RHycF6w5sCcqU93QmPYaCFjQbVAEoTmEy1C9BsoB4x8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bFoOtLZegXa0TWiqRZvTH6oZWU00ar35+16Oc++9gYyp+Yvc6SsuY36AHP9Z8ADWE
-	 SB17OQbPMA2bsMDrDiReEXfSJXGvFxljq0uztuY0UG85Mqm9OHMeX/24BalZFG3vlp
-	 +wINreSeLkWNnri+5CkUp2bw8kR9QRS6VQqEhMSaygDvDcEQu7gORg+r6XCF2iXCVE
-	 gfKnFPcj55NiuBs16NIvRibPxH35Ku/hKGiMXlMSrj6sgE5VzAXB9zLGlcR44riyHf
-	 HM4bmfmX26hs7QfkG30BcrW8P5bEUMsCn3Bv+/iRfV8gR+U2zkX5QmKjX4Nenymzvi
-	 mlmOBwuhcHaYQ==
-Date: Thu, 17 Dec 2026 08:36:00 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Christian Marangi <ansuelsmth@gmail.com>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v3 04/18] dt-bindings: phy: qcom,ipq806x-usb-phy-ss: add
- the MSM8974 reset and supply
-Message-ID: <20261217-competent-discerning-falcon-af03eb@quoll>
-References: <20261216-msm8974-usb3-v3-0-22f424155c58@oss.qualcomm.com>
- <20261216-msm8974-usb3-v3-4-22f424155c58@oss.qualcomm.com>
+	b=exVHF9iJ8zo2Cn7WjwLASVMH9hrjT9MvwQhPsPvQyig5AGkXYFXmm/wEOP8MJSyFm
+	 S8HDwleJRM8TIk1wUz7Cvy3ofT4RlXPy5jj9Q95VVWHPhs3zypwd0LGbVQ+nxCR5ng
+	 pEG8zSiRNWW21mZCs8xfVXsWdem+9uO5X4CGsXoE=
+Date: Thu, 17 Dec 2026 08:44:03 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Matti Vaittinen <mazziesaccount@gmail.com>
+Cc: Faruque Ansari <faruque.ansari@oss.qualcomm.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Bradley Morgan <bradley.morgan@linux.dev>,
+	Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>,
+	Ulf Hansson <ulf.hansson@oss.qualcomm.com>,
+	Oleksij Rempel <o.rempel@pengutronix.de>, akpm@linux-foundation.org,
+	Benson Leung <bleung@chromium.org>,
+	Tzung-Bi Shih <tzungbi@kernel.org>,
+	Guenter Roeck <groeck@chromium.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org, chrome-platform@lists.linux.dev,
+	avaneesh.dwivedi@oss.qualcomm.com,
+	Umang Chheda <umang.chheda@oss.qualcomm.com>,
+	Ulf Hansson <ulfh@kernel.org>, kernel test robot <lkp@intel.com>,
+	Francesco Valla <francesco@valla.it>
+Subject: Re: [PATCH v17 0/6] power: reset: Introduce the Power State Change
+ Reasons Recording (PSCRR) framework
+Message-ID: <2026121748-amid-backpack-c83f@gregkh>
+References: <20261019-pscrr-framework-v17-0-69ea6cdf4731@oss.qualcomm.com>
+ <85e8effa-dc1d-441e-a721-e4078388c9ef@oss.qualcomm.com>
+ <A12AE726-6439-438B-B9E8-721179C47710@mainlining.org>
+ <ax-ygsVKYVAGFGU-@pengutronix.de>
+ <CAPx+jO_D+RwSHBFpKGYqzctLQa7nDktZ5ecWG8c1qv_ucFZSpw@mail.gmail.com>
+ <518537f4-7b54-46b3-8368-dd01dd67e2ce@oss.qualcomm.com>
+ <A776F6A6-30CA-48C3-A156-75C7D89EE810@linux.dev>
+ <ayHt_maLIjz7onaH@saturn>
+ <9373e386-da9e-4cf4-b8c0-48672e6af725@oss.qualcomm.com>
+ <CANhJrGPT=OcZzDW8bb-mMNS-m_vUgFWSZNscQE9Z-W+hdHS=vQ@mail.gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -63,28 +82,36 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216-msm8974-usb3-v3-4-22f424155c58@oss.qualcomm.com>
+In-Reply-To: <CANhJrGPT=OcZzDW8bb-mMNS-m_vUgFWSZNscQE9Z-W+hdHS=vQ@mail.gmail.com>
 
-On Wed, Dec 16, 2026 at 02:26:11AM +0200, Dmitry Baryshkov wrote:
-> The MSM8974 SS PHY has its own block reset in the GCC
-> (GCC_USB3_PHY_BCR) and is powered from the 1.8 V analog rail supplied
-> by the PMIC, but the binding can describe neither of them, leaving the
-> PHY to rely on the bootloader state of its block and on other users
-> keeping the rail on.
+On Thu, Dec 17, 2026 at 09:30:17AM +0200, Matti Vaittinen wrote:
+> to 17.12.2026 klo 8.31 Faruque Ansari
+> (faruque.ansari@oss.qualcomm.com) kirjoitti:
 > 
-> Add the reset and the supply, required for MSM8974. Neither is used on
-> IPQ806x, so do not allow them there.
+> > Sashiko feedback, the ABI Documentation timestamp and copyright-year
+> > updates to January 2027,
 > 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> ---
->  .../bindings/phy/qcom,ipq806x-usb-phy-ss.yaml        | 20 ++++++++++++++++++++
->  1 file changed, 20 insertions(+)
+> I have never quite understood the copyright year updates. Why that is
+> done? I have always thought the copyright year is the year of the
+> first publication. Year when the copyright begins. I might understand
+> updating the copyright year when major changes are done, if it is to
+> avoid copyright expiring. However, my understanding is that the
+> copyright expiration is something like 70 years? Thus, to me it feels
+> we should keep the first date just to avoid the hassle if someone has
+> copied the work and published it _before_ our advertised copyright
+> year. So, to me updating the year is counter intuitive. Well, I am no
+> lawyer and there may be reasons I am not aware of. Hence this genuine
+> question why the date should be updated?
 
-Same comment, I don't get why this is separate from introduction of
-qcom,msm8974-usb-phy-ss compatible.
+There is a free online course on the lf site somewhere about copyright
+and why many companies like to keep updating the dates on their files
+like this.  It's a valid thing, if not very annoying, as you point out.
 
-Best regards,
-Krzysztof
+That being said, attempting to put 2027 on a file already is obviously
+not ok to do :)
 
+thanks,
+
+greg k-h
