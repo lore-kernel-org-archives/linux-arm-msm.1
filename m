@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797528656;
-	b=D68WicJLWKFSvLgB9l9Knkbvd4z39tOARgETABFj38dhgnV4wS1Ao4ChqFnXOBPKh/b7
-	 R9ZdceyrhcI2AKIjhrJgrAtlhL4RHGR/2GueERB+AF9Rez315deIPQ2cpyTjmnLBrszs3
-	 3u4dpAuMjvQugBg7iiFBh2vC5Cwtj3eN3clfMI5B0oP6Hhq1uLe6tY+0XmrIZu7texnTv
-	 plMX0DmZiflbhLB75eTpmuh24+4OfVsaBu5kC3aMpH/xUaXdSTxwOt3I5w82C7+2hHql0
-	 8EGyvfqyTFc/7nDgWHEDfGWKnybRPLvNAaFXgPRyicvEjHlGo3qRd9BemzAvS1oV1+w==
+	b=sjY1L2HLpg/OmUprlx3xhdA0wYS6OO49gk0tIizSjFRafkpyu3skIcS72laLT3MZU9PP
+	 iD5Bvx/vGyKTXmDdQGM905ZbfFyEWIHRhrewRCbqLoDyjyiTLF14gFet9TNj5DaH/WREH
+	 nk3T+8b7paQ3reSK0X3VIWt1q3ejvnx9K8fuiT5hzyvs/MZA9X3Vr6z7tAbRjUkwbz83Z
+	 BfQxoJooOMVs1jRQyW4YFDaseVul51DovgEw6Jk6JSaGUDzf3kS+ZGzYS392TcN4ur60x
+	 mEaiNHfnljQwUyOWPFOBQZW2Kq8Mw5DUKwIzu/xF3nDrBgAqjlbgYRkjx0dZY7tf80w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797528656;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
@@ -13,99 +13,98 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=xuVAoYMo4pF55HChZ/BdweRpaFISJ7c49b5RdJIpwjU=;
-	b=hVQKXKtuTBEUq5MmQShpP7UAr+ctH0Y/XroY/K1+jp3Ck8rVS5TjLJl/Se0HSOsN8mcq
-	 jp3bRDmSD5Zq95hQceMen/uOHBqWDym3t0F/A2zdyNeWUFTaTNT5+O7yyh31mOgapPmIF
-	 xsjWDAJlDMIa+LrWaelxa5oANGOYduIJ+3STCW2SO5hqpOXVbDLUuLm3KMBNlg865twXB
-	 xcefSnZjiDcXXMoWdg/Y7zCD+rfcWyNGChT0Dkaw08FB3QaPXlQSkSrs5eMX0eKhCUeGj
-	 9BR6470P3vH+8U7LZJPqg+Btspjg5QDfnIYpxCCa6B0zaO7fKFiG4N7ds+blOGShBSA==
+	bh=isTMXFYNZIZmdZ+MxH1Y5biuVOh0mB70/qTorludt6o=;
+	b=PxeLIL1S6zDaKlZjPRT8aU8glmhPpGvvchIgdumyE2SVyZdohikcOKaYnxf/wCpGtFWF
+	 qjpZNvdbO6xTkwxjVWnO29K1Zb4U7Wc98NWXLcioOEioquicdXctt2oCwnAut2NsrGBuL
+	 xg4oygJMORFME7yItGkcZmIrt+xBYES22TYjGMEjsG6tLTDtEZaHqhKq2/FlGe30Qfz4T
+	 aHSZi0L9ekr3A6Fj1++W9/F5XLYdm7O5wzeW21d+8qYwUh6hYinzpWCZvay2CXX9jkMm1
+	 eIaiJTJ1sVUJsxCApEkQHPMWNBNpyDJqvCCkgpCNemKPtbDrvulQNlLMKjS/xUEAK4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=f4BgVm2m;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FELInnXY;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Sb097LAR;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DNkmYWqZ;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6AA1606A6AC
-	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 17:30:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6AA1606A6AC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5700A606A6A4
+	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 17:30:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5700A606A6A4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=f4BgVm2m;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FELInnXY
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHH8TRD2100958
-	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 17:30:51 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Sb097LAR;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DNkmYWqZ
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHH8WrR4068220
+	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 17:30:52 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	xuVAoYMo4pF55HChZ/BdweRpaFISJ7c49b5RdJIpwjU=; b=f4BgVm2m6QC7X2Bz
-	cjvYXjhDOaCrzTQYh7OLSFZhbAihBv9z7++2jFfH7kYe42YgyMosE1bcKOPnA6em
-	bCVTvNsIGIbtmwxmx26PZt7WVzIJSs/LxN08HM5KjsQjcEX/0dgEj+GCy3QUC7NW
-	Ndb4sI/M7W2BYcrkz7Gn3go3y5qxDmhhudRE8GsLCim4qBCh9h0cq8GjmBClwas1
-	Hq5HlN4tDkdiW2LzeKKG/glcjYRpXLyxNetJ1mgGClyLTqI489A0thZ70l2yedv7
-	/w64BVb+WMAHTSiY+4eb2BhL0+3wDNEX0kV03wrWPsWg16YD8YLV4rWvbf9pljwA
-	Vb9vGQ==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmcvej06y-1
+	isTMXFYNZIZmdZ+MxH1Y5biuVOh0mB70/qTorludt6o=; b=Sb097LARdUuF2oqN
+	Mu4DECd63sesNRVtZMDcwRoJ3KTW5VAtSlwHQHBi42JsYY0zo3GJeB1R/Pl+zdhN
+	7nYdVxkxRKTC5Xrl1cYpy4hrPugSKrN3Lc0d5EJl3wm6fBXsHmVo2P49bXB81aTE
+	gnZr7ZB8Xhlwza7+Y/r0jg6RwHAjcKYq3iYDvElSomgnUqIXHjufit+i7u9OcUEg
+	YZClYbQyXIXy0NlZ0B2RXzq3TWZOVovSG+OECWeD/rOaxjihCw1+xM+flUBxzdjy
+	v67OZqZdfGEEXS2czqXCmuOkcGHeTpCrPlzETfxQWGGPYDU6+5JR4vliGCwnOwP8
+	Zxd/lA==
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmb0yjfrc-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 17:30:51 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94c92342b0dso143700285a.2
-        for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 09:30:51 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 17:30:52 +0000 (GMT)
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-921d44e2cebso12736996d6.2
+        for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 09:30:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797528650; x=1798133450; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797528652; x=1798133452; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xuVAoYMo4pF55HChZ/BdweRpaFISJ7c49b5RdJIpwjU=;
-        b=FELInnXYYq99TDJuBfLvZOfHJWZ3pElxo/jjBMZF/MueV1zS8IJmo+cKznK3bc/GhM
-         irU5R5Q0axuJV6l91IreARF74UukMKh3HwdfwdrbGuyosbdNSlooOmR5fxrBdosMPJ7k
-         6t5cR9fqxQcQNgpWP9/xx5iFLI/N+siGKv6aqOAElQJ3CsERq22KNDtuyU8YkKG6E4Nx
-         BtAbl1huhGtVQtwhxFq2Ai0sNAS8na3a29vcDXOaFC8Qq1xt0PiodHG6IJOC370c0osb
-         m4M1AKK0S+1w5F0fVxSbbd9AMytHC5Bko7MpfCwkBOjESMPzvB7W98X7FWLiyGNV+dvg
-         FHQw==
+        bh=isTMXFYNZIZmdZ+MxH1Y5biuVOh0mB70/qTorludt6o=;
+        b=DNkmYWqZkgIAx5pRWIeY30DqRrurtlUrZ+xyXfd3DzUHEhP6ZH5M2gta7R7zFGi+gN
+         HXtV3ygk5q/oK7BFF+Mj28sokh9bE7XCv2K+A+Lch9WbFCQMclDocNNWZQnwrtts697K
+         YKbaGWuS/ToZZlWm96OXcdY0uUsLij1vbX4d2vMqwGsC+Jce/rDGRTT5lo+ZRGmvZqYe
+         3C6+r3g2G60uk24RC8Tulo3NejkXhFT5QUizbNaKQ7C9Ymsn7Ql2YByY696aJLhSrdrf
+         Q0iroPSnPJBS/9mnF0n/0uf8HTUad1Qw/cY/ULGApnJhSNLO3plFwlBzKJsN8ZvM1bNx
+         eiLw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797528650; x=1798133450;
+        d=1e100.net; s=20260707; t=1797528652; x=1798133452;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xuVAoYMo4pF55HChZ/BdweRpaFISJ7c49b5RdJIpwjU=;
-        b=Mf0JOLr0YyS7M73/le3eSsZvIxvuLwBIuXNcnQpD4sx4Bgeczn1TQ7hAyhB1xD1XZE
-         Eit7nOzOUeFqNTkD6UCJVPlJBYjWFPd5Mddd+gs4BqYWLkEEKYXkc4rw8ekU43lRG+7H
-         rxLPSvgNkIQrle2jTCNlsBDtjnedNCv5XPdNaC8gqTtKR3jNWXyJuoWoo9DVc0rdfy8o
-         pcJLkTcdH6U8t/E8vJrGjo/qoL/oYBwvjYxO4/WD+3YCNCJJlKs/l9RKMnIhwBo0Rbhe
-         r1XxOez5bpcxF6Qycnf00SOTHpGZx2lgZRYLJTLOCeaP7eOq3qTMc4WpaiEnpt2WY/1X
-         mqkQ==
-X-Gm-Message-State: AB4q+uFT7aj5hmzqMupqZCXEZTAMBvzLYHqSmPx9fW7kpHlF2g7YZDoV
-	NCPBjvdvCszEGjZmlIVUUTdzRz67Oo90g52Q7Ylfb7G2rd3RYfrypyUU2B0+xkIioPcUizkdJmz
-	17zx6EgtdRziWASSx8ICEFNhOEVo8nNqcgIXMJBwj2tAtTsqNAN6X+pBv5U2e/iT68YDf
-X-Gm-Gg: AZFdTZeIwY3//3ydr3POEvP6fqB+j3L1SV241AZdflFzDrRLXsSCl8TSKgIHOkbmoEP
-	FOG2VtPlvpKlEthYKijzjpZmu/F0bsgO8nKlOX2Tv45qK6IFGpYQjn3sKlXlSryWZ3D2n5t3efY
-	AVap8+z1/fb3OJnNU+WxogR1MmVJH4gae78JXL+fywK9taCX9ctv3ayYJxJqE9ddQioMbZRobuC
-	A5O1rU6LQWrE29qBA2EuaxByZQJruEfJIUO+FpoIhgANQ8p6E9osgPTQ4Jo/oEXiW7GZrcG2OUl
-	LdTOBQlHjR4PCgdE5DmepogcISAXWLVDSiQBbtUCqeeKd1LHTwiFiVeGZZWo0WYCfTJsHrbCQ6n
-	leZO+uLNSB/iBEImQzuspvkajNULuH1Gk0HwB7/LmMgkF9q8m3i7GqxzAjqXA7XUdXTh4kUhi4T
-	YPKvQY7eMSs2+VFM/dEoeR7FgTc/WpXwJXqNCpRHDfqaHuYldfcv1HnRWFhE8EUxylbgMaEI0r
-X-Received: by 2002:a05:620a:3182:b0:94e:52c8:437a with SMTP id af79cd13be357-94f11149d2dmr458909985a.18.1797528649766;
-        Thu, 17 Dec 2026 09:30:49 -0800 (PST)
-X-Received: by 2002:a05:620a:3182:b0:94e:52c8:437a with SMTP id af79cd13be357-94f11149d2dmr458896185a.18.1797528648999;
-        Thu, 17 Dec 2026 09:30:48 -0800 (PST)
+        bh=isTMXFYNZIZmdZ+MxH1Y5biuVOh0mB70/qTorludt6o=;
+        b=DMBgMsb5PZGwN/nA9qN0Z86hyKXWcPy4Py02Ej2O7g+gFDk+zfwo1CfTxE+y9yzKpL
+         RwTN7Ffg0FPO7G3U0lLdsZAxMhKz4M7cJeV2eaw7jFxwUIScXhjWjQCGT4OkcOTFVRHb
+         LI/a5Wq4ufscwwbbZYmmiVEapYuETy2mI3wk/RLSl7Mh+PhRTVpL/Ji6cKzj+UxPJV+l
+         gl3GbiUX9DtrEjDG28iku/Ryc+D1cxmRliSbapWVz0c7ubSDBd9Cv3niVvr2w64V6FO1
+         UAtnHXrbzgr/yTyYtty6jpbCBLy8gvdR3H7PR88mXYZbpjqquoRF6zbw74OBRr+JtOeX
+         wy6w==
+X-Gm-Message-State: AB4q+uGYUZg5iW3w/bVs7cqGMmNn57G2KOhrgqZt+D05zvzCzH+Fqsg+
+	CJKNTShYdRLtdVeXub7iXrbc0/klJ1+2CvRnjz6ILuRQ+aongjvFMPYTJjLmCHWQ0u9bP0Y7xMx
+	ArEHynwoZlEdbNmOC5vQhsKsyDIAFaRJd/YwluiSLBkryuFVHyTBKv0k39nWpK/P6YJYV
+X-Gm-Gg: AZFdTZfSPfU2gtUEPFhjLDImlqDLgH4m7W+GLZTNj0D5yfgLaJekBorEWlUYXQtsLyU
+	8XlLkkrSNjkyRDR7AvDjYR900N3KU4ZE4vQLDVyGKoV/oACYlSBWmi2900jEWNdGnzLaVOITPGr
+	yr9kXKJdeNRLnzjCIlAMBTp+bTFp/iCCjlaREMIjuafjjPaMNPsMOxHljHJ+ozJ3i/HQo1Hpgei
+	sqarIMOgCDC/8f7el2Gs0nDNZnkzTzdXWg8qsJIdLDtkQr02utYXZ/1+NrIbijlZWWo4gUdW1nb
+	qhhs1hXTUw52EUrAYda6h4ZujtjP8zPBGFfQFRIRIyPqUeePEM6HPfSickDpLNs24hp7HfHYJEr
+	x4/507TFbjKoAy418DUzFO+k9sehw6NHf6uwNDeuar+jK3d/2qQ7J2N8Qzl5SkWB95sX6ynOBH1
+	XLnL34DJMIfa3v7CBXQ9YgLkvVEoPIdLM72OUVSJWCg2a30ZP7oT+6V/zBz0SH4bv5oP1IfOm0
+X-Received: by 2002:a05:620a:f04:b0:94b:735:c04d with SMTP id af79cd13be357-94f123dde28mr397721985a.56.1797528651529;
+        Thu, 17 Dec 2026 09:30:51 -0800 (PST)
+X-Received: by 2002:a05:620a:f04:b0:94b:735:c04d with SMTP id af79cd13be357-94f123dde28mr397712285a.56.1797528650807;
+        Thu, 17 Dec 2026 09:30:50 -0800 (PST)
 Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3bc247a5a84sm2717321fa.7.2026.12.17.09.30.47
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3bc247a5a84sm2717321fa.7.2026.12.17.09.30.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:30:47 -0800 (PST)
+        Thu, 17 Dec 2026 09:30:49 -0800 (PST)
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 19:30:11 +0200
-Subject: [PATCH v3 2/4] pinctrl: qcom: Warn if requesting an IRQ remuxes
- the pin
+Date: Thu, 17 Dec 2026 19:30:12 +0200
+Subject: [PATCH v3 3/4] arm64: dts: qcom: shikra: Add the uart2 sleep state
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -117,7 +116,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-rb2-bt-fix-v3-2-e7cffd2cbdb8@oss.qualcomm.com>
+Message-Id: <20261217-rb2-bt-fix-v3-3-e7cffd2cbdb8@oss.qualcomm.com>
 References: <20261217-rb2-bt-fix-v3-0-e7cffd2cbdb8@oss.qualcomm.com>
 In-Reply-To: <20261217-rb2-bt-fix-v3-0-e7cffd2cbdb8@oss.qualcomm.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -136,242 +135,111 @@ Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
         linux-serial@vger.kernel.org, linux-gpio@vger.kernel.org,
         devicetree@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7166;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2054;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=lN5daH/wNuj8BdSuTalySe33PO/pl3SNB5p5eSof1Wo=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJBw9nUgP/Nl9Joojpn9G9JerqYtekhNpWeVQB
- 7KRVqxFt6aJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayQcPQAKCRCLPIo+Aiko
- 1QNrB/oCBEciSap80Zj0/ux9KgyQuA12pHhBLGw0umUY2cV+mwrv34VzY0DaZ1oTzntbQQiHU5G
- eP8Pm2l1pO0jsBrteSs5sPTOENOtE43LdBbbSD1OWsNRbqAE+50nWnNf3y+yn6T7RrFmbie6OoB
- Kykw6OlyGhYqHehvNCG7E/8yUmTL7cnlQZVH1ab8G3s3zPwLUTxXLoz4xf3phFqydRTQhRPWoYn
- TiJ3etIZC0J7cgWR4ftIWNOasot2FoEv2VLIxKK6HX92H+ljSCXt+ZfSH8KhGeEGy26Um/E3jBk
- xVqEpJAedQBLfNQbps7GY4skYwFSDrHEMQE/DyPfvXaGHwqv
+ bh=IM/ZrGrZe4Qc9STs0G+9XHjNyE2o5KaxNO0BNiLrscg=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJBw+TyeqWA9QqXrKdm7sEodg60h4GDHyb2nse
+ 268wz0WoeCJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayQcPgAKCRCLPIo+Aiko
+ 1YFSB/9fvf1iX7snwtbErFyXa8zjMu9UT8VSD18wH5/8YHQENcKSoAcPnAirIj6ssSNGSSuhpAd
+ AYDdisn2LMiox86bHRdS4nY3S19Ma82qQUVIDPVrw1PPtDk0l7udG1wJqAF4Kj4GxJKzgMsqXJ6
+ 2ufGEsPGa6ZwWq72XVWX29zsCDkeA+OutQcIesm0CdS/+FzpYSMvQ2KqAsu28/YHgYQejGaESI0
+ LHYTXY6tW2t+KnIhHEAYpsmVRQ0+u8Y7ugLe7sTg9W3oaC61uBWW02Jei6f6qLwql8gZPp/VpOU
+ ZSapjn1CKCuhSLLpbjdceh3gEIOsCC4f8uCe/7hWQ1sQAwGM
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA2OSBTYWx0ZWRfX6Itys3EZQuTg
- 91yt+gmXKG7pQ/+mS6uYBsdH+bOHraSgvDFIm/uKaPvXlbFMgMaSU5j0RwW5z8AY6jBdEJJ51Vc
- M+nCO1hBxn21QyzdtYzOub10JXQkjPE=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA2OSBTYWx0ZWRfXzujD46VfIrCn
- BmKX7zRX2nv4MKt0f/nLyGbdxj5trg582ssQ3I/gYJDNRQELo8/KO4w8YmHPeoZPZvav/3zxCwm
- d6WMLX7tYmo5hzT/l0c2CWZZbv60JndBKdPty3yiOluc8uj1yCGDsekGpACiyqrYMryk2p10iYb
- fgLJT8RvceSk4ELm+PC3/FE0G0ETh4gzzJQlFfIw1DxsmB1fuxdZJgl05YHFxIZ0FGPWIcICNie
- WyCokdJ4rrMnWsI5Io4SFYeHlbywdUH/OW/MBAmmKrvN3ai0oXAh13LFEhx98BHUFMSQ1iyOXob
- fjmeTcBJdtAP8Ug01PkSgi/wPf37vEf2voWdrZHfbHuNRgIDTCL6xAzgLSfFMT8ho2mPL90ypfR
- sXTcNnQxCN8nVX/lYVX65iCGIQwDeGvAwhMA/bP+NP5pPBgfxPiTGM21LJPtw4G3T/P7dzl/aKx
- EZSPA06FImS4kT/PR6A==
-X-Authority-Analysis: v=2.4 cv=TpNzFzXh c=1 sm=1 tr=0 ts=6b241c4b cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Authority-Analysis: v=2.4 cv=GdqCDgXL c=1 sm=1 tr=0 ts=6b241c4c cx=c_pps
+ a=7E5Bxpl4vBhpaufnMqZlrw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8
- a=dYQDxI8yIHyuIotu1N0A:9 a=QEXdDO2ut3YA:10 a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-GUID: g1qN-RFKyq1FUWcyfxNN9_HJbD7wxue4
-X-Proofpoint-ORIG-GUID: g1qN-RFKyq1FUWcyfxNN9_HJbD7wxue4
+ a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=EUspDBNiAAAA:8
+ a=gW_0erXYIfWoxU0kQ88A:9 a=QEXdDO2ut3YA:10 a=pJ04lnu7RYOZP9TFuWaZ:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA2OSBTYWx0ZWRfX5lWPVtpwCcrR
+ bOLNPcwXPjEvkMA9+mQUpN8+lsN++zDNasFAKvq6YFRAn0cV3PBi4nZF+8Ceu9UflR/VXMBqHWh
+ Y86WsCnc4d84bx37IkS6UE7jrbx4z8s=
+X-Proofpoint-ORIG-GUID: -jAfjYY7SIBJpDQFqgSRWrPPDrjA1Lh7
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA2OSBTYWx0ZWRfXzH555WjdCiHT
+ vfV6l7rc+DNzxm9As6vtz0VGJVHFTY1O4A+ategmbgt+9VRy6HcWLPNFpZKhCxzj6nGf7taHbxB
+ cM0gsmkR9o5Fn0HojACI+h3bRj3o54OWBJGpMYpcs67mk+0Xj1pxlgE7CIZW+JH63ztoqb+t6LR
+ DEKV7xrvCKL3wqc6kSov2VvDYlGw4G1LKSQ6fiv6UOPvWIwhmLPNvkSOcLK++hY54aNFPGQvoM8
+ 0BK1eMzJ789SJJwtVuv6goxmbwoUeA9ICOiKnj5lZ9hl/HNBKndLCp0fvQSosIjcjTi85cha50o
+ 5NTMckjARHjdfn0XNhollyVBQtFktL2AYL8m+2qVJQmo8nUcSQWG8JS7UxOqRNQusJ8oQQ029ME
+ kXWOktnJTskWM0YXLwLQWNjoycxjxQ81BYF1uzsS2PVIDT2DZox3oXkilS3pWniBYSGSQt39O5S
+ 76j15tobvvAnGkI7hVg==
+X-Proofpoint-GUID: -jAfjYY7SIBJpDQFqgSRWrPPDrjA1Lh7
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 bulkscore=0 lowpriorityscore=0 spamscore=0 suspectscore=0
- impostorscore=0 malwarescore=0 adultscore=0 phishscore=0 priorityscore=1501
+ phishscore=0 impostorscore=0 priorityscore=1501 malwarescore=0 adultscore=0
+ bulkscore=0 clxscore=1015 lowpriorityscore=0 spamscore=0 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170069
 
-Requesting a GPIO IRQ muxes the pin to GPIO, even if pinctrl has assigned
-it to another function. The pinctrl core isn't aware of that, so the owner
-of the pin silently loses it and can't get it back by selecting the same
-state again. This broke Bluetooth on the RB2 platform twice, as the wakeup
-IRQ was stealing the UART RX pin.
+uart2 has a wakeup IRQ on its RX pin, but no sleep pinctrl state.
+Requesting the wakeup IRQ muxes RX to GPIO behind pinctrl's back, so once
+the port is enabled it would stop receiving, as happened on RB2. The GENI
+driver now skips the wakeup IRQ in this case instead.
 
-Track the pins that pinctrl has muxed to a function other than gpio or
-egpio, and warn if an IRQ request remuxes such a pin while it is claimed.
-Both are updated under the same lock as the mux register, so the check
-can't race with pinctrl changing the state of the pin. Claims are counted
-rather than flagged, as the pinctrl core can request a pin for its new
-owner before freeing it for the old one. Releasing a GPIO doesn't drop a
-claim, so provide an empty gpio_disable_free(). egpio is treated like
-gpio, as the pinctrl core allows such pins to be requested as GPIOs too.
-Pins that pinctrl hasn't claimed aren't affected.
+Add a sleep state with all the UART pins muxed to GPIO, matching the
+Agatti and SM6115 boards, so that the GENI driver can switch RX between
+the UART and the wakeup IRQ.
 
-Once the remaining users are fixed, such requests can be rejected.
-
+Fixes: 3e6a70436d36 ("arm64: dts: qcom: shikra: Add QUPv3 configuration")
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/pinctrl/qcom/pinctrl-msm.c | 87 ++++++++++++++++++++++++++++++--------
- 1 file changed, 70 insertions(+), 17 deletions(-)
+ arch/arm64/boot/dts/qcom/shikra.dtsi | 33 ++++++++++++++++++++++++++++++++-
+ 1 file changed, 32 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/pinctrl/qcom/pinctrl-msm.c b/drivers/pinctrl/qcom/pinctrl-msm.c
-index 7230780ee8d2..9d856ad6bc64 100644
---- a/drivers/pinctrl/qcom/pinctrl-msm.c
-+++ b/drivers/pinctrl/qcom/pinctrl-msm.c
-@@ -64,6 +64,9 @@ struct msm_pin_state {
-  * @skip_wake_irqs: Skip IRQs that are handled by wakeup interrupt controller
-  * @disabled_for_mux: These IRQs were disabled because we muxed away.
-  * @ever_gpio:      This bit is set the first time we mux a pin to gpio_func.
-+ * @func_muxed:     Pins that pinctrl has muxed to a function other than gpio
-+ *                  or egpio.
-+ * @mux_claims:     Number of pinctrl mux claims of each pin.
-  * @soc:            Reference to soc_data of platform specific data.
-  * @regs:           Base addresses for the TLMM tiles.
-  * @phys_base:      Physical base address
-@@ -86,6 +89,8 @@ struct msm_pinctrl {
- 	DECLARE_BITMAP(skip_wake_irqs, MAX_NR_GPIO);
- 	DECLARE_BITMAP(disabled_for_mux, MAX_NR_GPIO);
- 	DECLARE_BITMAP(ever_gpio, MAX_NR_GPIO);
-+	DECLARE_BITMAP(func_muxed, MAX_NR_GPIO);
-+	u8 mux_claims[MAX_NR_GPIO];
+diff --git a/arch/arm64/boot/dts/qcom/shikra.dtsi b/arch/arm64/boot/dts/qcom/shikra.dtsi
+index 6860db175698..96bde9296bdb 100644
+--- a/arch/arm64/boot/dts/qcom/shikra.dtsi
++++ b/arch/arm64/boot/dts/qcom/shikra.dtsi
+@@ -761,6 +761,36 @@ qup_uart2_cts_rts: qup-uart2-cts-rts-state {
+ 				bias-pull-down;
+ 			};
  
- 	const struct msm_pinctrl_soc_data *soc;
- 	void __iomem *regs[MAX_NR_TILES];
-@@ -174,15 +179,21 @@ static int msm_pinmux_request(struct pinctrl_dev *pctldev, unsigned offset)
- {
- 	struct msm_pinctrl *pctrl = pinctrl_dev_get_drvdata(pctldev);
- 	struct gpio_chip *chip = &pctrl->chip;
-+	unsigned long flags;
++			qup_uart2_sleep: qup-uart2-sleep-state {
++				cts-pins {
++					pins = "gpio6";
++					function = "gpio";
++					drive-strength = <2>;
++					bias-bus-hold;
++				};
 +
-+	if (!gpiochip_line_is_valid(chip, offset))
-+		return -EINVAL;
++				rts-pins {
++					pins = "gpio7";
++					function = "gpio";
++					drive-strength = <2>;
++					bias-pull-down;
++				};
 +
-+	raw_spin_lock_irqsave(&pctrl->lock, flags);
-+	pctrl->mux_claims[offset]++;
-+	raw_spin_unlock_irqrestore(&pctrl->lock, flags);
- 
--	return gpiochip_line_is_valid(chip, offset) ? 0 : -EINVAL;
-+	return 0;
- }
- 
--static int msm_pinmux_set_mux(struct pinctrl_dev *pctldev,
--			      unsigned function,
--			      unsigned group)
-+static void msm_pinmux_mux_pin(struct msm_pinctrl *pctrl, unsigned int group,
-+			       unsigned int i, bool irq_request)
- {
--	struct msm_pinctrl *pctrl = pinctrl_dev_get_drvdata(pctldev);
- 	struct gpio_chip *gc = &pctrl->chip;
- 	unsigned int irq = irq_find_mapping(gc->irq.domain, group);
- 	struct irq_data *d = irq_get_irq_data(irq);
-@@ -190,20 +201,12 @@ static int msm_pinmux_set_mux(struct pinctrl_dev *pctldev,
- 	unsigned int egpio_func = pctrl->soc->egpio_func;
- 	const struct msm_pingroup *g;
- 	unsigned long flags;
-+	bool stolen;
- 	u32 val, mask;
--	int i;
- 
- 	g = &pctrl->soc->groups[group];
- 	mask = GENMASK(g->mux_bit + order_base_2(g->nfuncs) - 1, g->mux_bit);
- 
--	for (i = 0; i < g->nfuncs; i++) {
--		if (g->funcs[i] == function)
--			break;
--	}
--
--	if (WARN_ON(i == g->nfuncs))
--		return -EINVAL;
--
- 	/*
- 	 * If an GPIO interrupt is setup on this pin then we need special
- 	 * handling.  Specifically interrupt detection logic will still see
-@@ -220,6 +223,9 @@ static int msm_pinmux_set_mux(struct pinctrl_dev *pctldev,
- 
- 	raw_spin_lock_irqsave(&pctrl->lock, flags);
- 
-+	stolen = irq_request && pctrl->mux_claims[group] &&
-+		 test_bit(group, pctrl->func_muxed);
++				tx-pins {
++					pins = "gpio8";
++					function = "gpio";
++					drive-strength = <2>;
++					bias-pull-up;
++				};
 +
- 	val = msm_readl_ctl(pctrl, g);
- 
- 	/*
-@@ -254,8 +260,16 @@ static int msm_pinmux_set_mux(struct pinctrl_dev *pctldev,
- 
- 	msm_writel_ctl(val, pctrl, g);
- 
-+	if (i == gpio_func || (egpio_func && i == egpio_func))
-+		clear_bit(group, pctrl->func_muxed);
-+	else
-+		set_bit(group, pctrl->func_muxed);
++				rx-pins {
++					pins = "gpio9";
++					function = "gpio";
++					drive-strength = <2>;
++					bias-pull-up;
++				};
++			};
 +
- 	raw_spin_unlock_irqrestore(&pctrl->lock, flags);
+ 			qup_uart3_default: qup-uart3-default-state {
+ 				pins = "gpio10", "gpio11";
+ 				function = "qup0_se3_23";
+@@ -1714,7 +1744,8 @@ &clk_virt SLAVE_QUP_CORE_0 RPM_ALWAYS_TAG>,
+ 						     "qup-config";
  
-+	if (stolen)
-+		dev_WARN(pctrl->dev, "IRQ request remuxes gpio%u to GPIO\n", group);
-+
- 	if (d && i == gpio_func &&
- 	    test_and_clear_bit(d->hwirq, pctrl->disabled_for_mux)) {
- 		/*
-@@ -269,10 +283,48 @@ static int msm_pinmux_set_mux(struct pinctrl_dev *pctldev,
+ 				pinctrl-0 = <&qup_uart2_default>, <&qup_uart2_cts_rts>;
+-				pinctrl-names = "default";
++				pinctrl-1 = <&qup_uart2_sleep>;
++				pinctrl-names = "default", "sleep";
  
- 		enable_irq(irq);
- 	}
-+}
-+
-+static int msm_pinmux_set_mux(struct pinctrl_dev *pctldev,
-+			      unsigned int function,
-+			      unsigned int group)
-+{
-+	struct msm_pinctrl *pctrl = pinctrl_dev_get_drvdata(pctldev);
-+	const struct msm_pingroup *g = &pctrl->soc->groups[group];
-+	int i;
-+
-+	for (i = 0; i < g->nfuncs; i++) {
-+		if (g->funcs[i] == function)
-+			break;
-+	}
-+
-+	if (WARN_ON(i == g->nfuncs))
-+		return -EINVAL;
-+
-+	msm_pinmux_mux_pin(pctrl, group, i, false);
-+
-+	return 0;
-+}
-+
-+static int msm_pinmux_free(struct pinctrl_dev *pctldev, unsigned int offset)
-+{
-+	struct msm_pinctrl *pctrl = pinctrl_dev_get_drvdata(pctldev);
-+	unsigned long flags;
-+
-+	raw_spin_lock_irqsave(&pctrl->lock, flags);
-+	pctrl->mux_claims[offset]--;
-+	raw_spin_unlock_irqrestore(&pctrl->lock, flags);
- 
- 	return 0;
- }
- 
-+/* Keeps the pinctrl core from calling .free when a GPIO is released */
-+static void msm_pinmux_gpio_disable_free(struct pinctrl_dev *pctldev,
-+					 struct pinctrl_gpio_range *range,
-+					 unsigned int offset)
-+{
-+}
-+
- static int msm_pinmux_request_gpio(struct pinctrl_dev *pctldev,
- 				   struct pinctrl_gpio_range *range,
- 				   unsigned offset)
-@@ -289,11 +341,13 @@ static int msm_pinmux_request_gpio(struct pinctrl_dev *pctldev,
- 
- static const struct pinmux_ops msm_pinmux_ops = {
- 	.request		= msm_pinmux_request,
-+	.free			= msm_pinmux_free,
- 	.get_functions_count	= pinmux_generic_get_function_count,
- 	.get_function_name	= pinmux_generic_get_function_name,
- 	.get_function_groups	= pinmux_generic_get_function_groups,
- 	.function_is_gpio	= pinmux_generic_function_is_gpio,
- 	.gpio_request_enable	= msm_pinmux_request_gpio,
-+	.gpio_disable_free	= msm_pinmux_gpio_disable_free,
- 	.set_mux		= msm_pinmux_set_mux,
- 	.strict			= true,
- };
-@@ -1241,9 +1295,8 @@ static int msm_gpio_irq_reqres(struct irq_data *d)
- 	if (!try_module_get(gc->owner))
- 		return -ENODEV;
- 
--	ret = msm_pinmux_request_gpio(pctrl->pctrl, NULL, d->hwirq);
--	if (ret)
--		goto out;
-+	if (g->nfuncs)
-+		msm_pinmux_mux_pin(pctrl, d->hwirq, pctrl->soc->gpio_func, true);
- 	msm_gpio_direction_input(gc, d->hwirq);
- 
- 	if (gpiochip_lock_as_irq(gc, d->hwirq)) {
+ 				status = "disabled";
+ 			};
 
 -- 
 2.47.3
