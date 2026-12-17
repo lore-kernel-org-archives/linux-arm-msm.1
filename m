@@ -1,62 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797468346;
-	b=f+a9ujUXzPwfrjJbrgu0hXZCGWa3+8+k+NntvO6dqJ4sFlLYkgYBjgnewNrcNtHHUSGS
-	 Fr//BDjZEi3jZbuX4wmphAtA+HAJn4trhrjMmS7oWr4W7P/vyXEaKmbs4VhBw1gYSEN89
-	 YMQS4gdme7L90G5rLmv2cz0LMmIx8viitp1p7pbR1uait41Yw2HwpWE93wgNFVIgmqpCa
-	 JxUJJxGpRIFUN1sVEBzo/V+uD5R/1eI1INJ62h9mnZ7n1jQqgZGrKATNcCiwR63bRj+Q8
-	 4MKSf2ubbswjvUJ4zEs8i8DdQi+xOMk+E2NLhO5KM88XHhDCv0LUrYZa40eCNAxAsPw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797468346;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=l52uej+DtdGyc68rd8rcU1NQE4qWlX9sBXnbUFfBDxQ=;
-	b=Lc+9MXFCld0nwh9NRUl3VN6DPw0xVi4RDIUNW7xY4ihrF77eaKAWntAQ08q2I1deBwEW
-	 hUVQLOtUz7vnlNnKINNShfJJKTU3tgL3aQIF+QgMtziitqHp6xwvqZlEz4v6ZoL7fhari
-	 Tk91RdAj9p0j0vyaR93Y5h5mv1B7H1nChNIl+sefk1j4jd18745RBOB2dx36UwmxbiC+S
-	 TOe+K6Om9PTLggwxiLIDT7hL6y0czjjkppbibFk41ZUOiPF+fYo4QOjVVp5Ol/5J8YoHp
-	 zv6TiWeNUQl/KoArCNsz14AIdTzJbF+qPmpSZXUTzJWfHa+rqarmLGgT1x3zHbM02VA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Mte4lyPP;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ADBBE606A31D;
-	Thu, 17 Dec 2026 00:45:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADBBE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797469073;
+	b=Q5f15xB5AJK7w295l42Wyxke7Le49IrB3WFb4h2fAGre6DZUU9+yAdKl2RHCmq5cmGCS
+	 SeCSqxpRIg69XV415ZHOpKmxDuY2hJ6W/PcRLMaq/6zqFj0Nq4O7b8aRGodnwD5CNvVGD
+	 TVEQC5ZGsXAIiaLvLBcMN6la9ZUejGlBbVxFYrW4L00WWj3/bYsnFDdYB1V3p6V+iVeE3
+	 6FztiyjoGVbLvPN/3W+T7Eyg+tC+2zDisVM9m19hZzTsmYlpmWxst73VhMc7f/rPWi4ix
+	 NBESIZ+D/iRovwxLUVM8RNNTepE/nWlgtbHwgk59Yc8m686mknd0e0gc32uuX5nPCRw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797469073;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=hxbsw7Va3H4grPGE+PIBAExZFeqa8PReew8BkhGJAUc=;
+	b=VtMvquwCJRpgvNIZ0xEo17wUWssi7x9pzYCL8MZMZY0fmNBxzzUc1/1u5Yu0aSPFAFwn
+	 E2aUqi54DEIluh8RhOYoTxuoaUDal4BfZ1+0Wvv/+Ybk3mOrZ4W/8AMLY30fpNAd7LCHN
+	 W/46WGhyvdLPwczmCV5tRr7CjX6ttOYDA372F2uWxg9JkuJ+ttrAQaunndMZ4FbqWdeG7
+	 kiuWK2oTnx4ID8FMAt0NnS+jq/9Yaf4JVBN7bYkk4az2woP2aJvKMGA7jc/73+s4VapzV
+	 bY4iEYvMJV2VjpubzHUO2VPTfZz4EysPDg63nDQia09OhAaGiYS6/mxmZKXlATmsaZA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MegUeIQV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 229EE606A320;
+	Thu, 17 Dec 2026 00:57:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Mte4lyPP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=l52uej+Dtd
-	Gyc68rd8rcU1NQE4qWlX9sBXnbUFfBDxQ=; b=Mte4lyPPdYJatqzoE4/UXRlR43
-	7dpsIucVEB7KYLDrrm3nOCeloHG5F7PLZdo2G6iAnPtu3C7tHfBxYkoYqW7RKoMe
-	OXKR/L+gYpPzumnTJi3g2HoRHL7Pxdx3vRypA7pK2Cx2C4TIJMjbwjI46KWykNvi
-	paYRtDD5Fih2MEOtw=
-Received: from xuqianhui.ustc.edu.cn (unknown [114.214.190.185])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgBn1CipMCNrdDZwAQ--.1191S2;
-	Thu, 17 Dec 2026 08:45:35 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	linux-bluetooth@vger.kernel.org
-Cc: Bartosz Golaszewski <brgl@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Balakrishna Godavarthi <quic_bgodavar@quicinc.com>,
-	Rocky Liao <quic_rjliao@quicinc.com>,
-	devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v6] Bluetooth: dt-bindings: qcom,wcn7850-bt: add WCN7861 fallback
-Date: Thu, 17 Dec 2026 08:45:29 +0800
-Message-ID: <20261217004529.1011194-1-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MegUeIQV
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797469073;
+	b=hlqFIaMfjTenszR2hs3QvMu0H+ex/lbWwddQg1UTOFw+bBgQSGyYJtkyQQESEtZpj82B
+	 Jjl063pLpoaDotOl7+S+KBxs3mVuGaHp9tMBHkC1e3X82nxkYGQaectIGOjxghhECSie0
+	 L4TMA7rvfk3+4GgBDnLIeecvmJj61ZnuLeGhJQ2LgDM2b5MsGHY3uYBV20FJKl28dqK7L
+	 X1KdoI5/UakGZ8iagaRH0iB/wpfbcHp6cdWWnK2viRgxcC6nWXqmCpY/wjDwVNpD62Wwk
+	 BlhlvXGOxPB4sfXxGXzD9+0z0iABql6Twbgw2/cl2E1PIw1mEn6rhrhKKL4sg8W70cw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797469073;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=hxbsw7Va3H4grPGE+PIBAExZFeqa8PReew8BkhGJAUc=;
+	b=NR6KV+VvhM81d9IVKaezM4PchYeQQzRK6Q/oDsei5Uuex+non3tQVqN09dML+7CiN8YH
+	 u0UB/9EKySbfn2VU2Gz0ziiFaPooVc6RbWcWJjNwZcYMbt1rQwMTuNIgHgbzPY3jsYs19
+	 QfGSLTROrgCQ93dBU1feb5D+D3pKpNxYwpCkrsC0WbYjAVHD/sFy2t6+gfWECJ5WQSyUd
+	 vUqDMiSaEYLlkLwhCCAP4tydFWpiyTf2s6Nn8AXgkZIPxRJRVsGywUO/BCY7ys1CYZiJ5
+	 TQa63aXJhVOIi/7Zq6rJC8M/cYqbuxRr7jtcF2/vYEUrjhGsz8XTJvlK4Yjumi1P48g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 644B51F00936;
+	Thu, 17 Dec 2026 00:57:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797469072;
+	bh=hxbsw7Va3H4grPGE+PIBAExZFeqa8PReew8BkhGJAUc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=MegUeIQVtPfYkyQzhUJ+oKz9H5mRTIaRXi62VsoruBlPpYQOjDPqoJH/3iEtzk0M5
+	 6ulRewwhQCs6/wJeoIzADstGX2dp1K9QfJzD5Ofo8ZJ6QaaB8wiSSKgl7YMMw66uni
+	 AmrvFbTWvVS5kI4TUIIt/Zo3tS3zBdfkRe6UsKF/OBHrHFmrCRoMmdEC/j+wuU88RM
+	 Jmz9JPCWuWwZ0VgeA1Y1DexGkROD7f43Y6Gxba+BEfCFAqtoI9Df0VkIBbkRRyZL9X
+	 iDEuE0z4pFaVxdR8mXLf8cfOQTHorC6b5fQpNm6BubbjgMMUJ7SM8sYb9zsQb86voC
+	 QfN/E0ifbptTw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BA89D549B1;
+	Thu, 17 Dec 2026 00:57:51 +0000 (UTC)
+From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
+Date: Thu, 17 Dec 2026 01:57:47 +0100
+Subject: [PATCH RFC] spmi: pmic-arb: Clear stale unmapped arbiter IRQs
+ before enabling APID
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -66,107 +83,171 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgBn1CipMCNrdDZwAQ--.1191S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxCr1xWr1ftF4rXry8Xr17Awb_yoW5XrW5pF
-	W5JFs5urW8Kr12q3y2ya10kayrX395urW5uryUJ34fZF90gFs2qFWUKwn5AF15CFZ7JFW3
-	KFWjqry3tFn5C3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9mb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVWxJr0_GcWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xv
-	F2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r
-	4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kI
-	c2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_twCF04k20xvY0x0EwIxGrwCFx2
-	IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v2
-	6r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67
-	AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IY
-	s7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr
-	0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jwiSdUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREDB2shzaVpSwAvs7
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261217-b4-spmi-pmic-arb-clear-stale-v1-1-b8a2b01e0b4b@ixit.cz>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMMQ7CMAyF4atUnrGUpChFrEgcgBUxOMGAUWkru
+ 1SVqt6dAMMb/jd8CxirsMG+WkB5EpO+K+E3FeQHdXdGuZaG4EL0wTeYtmjDS7AsI2nC3DIp2kg
+ tY137uHNMMTYOCjEo32T+8Wc4HQ9w+Z/2Tk/O4xeGdf0AMGO59IUAAAA=
+X-Change-ID: 20261217-b4-spmi-pmic-arb-clear-stale-331680ea6670
+To: Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ David Heidelberg <david@ixit.cz>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5005; i=david@ixit.cz;
+ h=from:subject:message-id;
+ bh=OtMWGu0b+N4M0RD+OwswYdHKiw75aAdkUn/vputUKjA=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrIzOPIpoijDcgpbZe4EeSd1aXkiGEh3/LPESjg
+ B+CbbPYJveJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCayMzjwAKCRBgAj/E00kg
+ csMoD/9qBpdueZipGLvrYPfhWdIrbhqprW03e+n1D6KuSRRKQ9uKIJhlAb+iov6w/Ez46EKQjC9
+ w4nOmsg2PwKagjijlAH10e9jW3KURY6ozB2lj6HvmoczN65Xx6lRF0uUTh+Y3xE1KGfwrZCngRr
+ 0I8AGnYD0pu/Ntukw7ZSdH8ihs2pkoIoVGVJvKBt1LZYnO8su83P1qgOkJQHmdzRuGqphvxpaa7
+ wyL1ZFsK20fZO934uH18zExYuYLsatx0VfPvv6EEvVTuytVIKAxXxPrG7LaLasGnLD+jax77EhE
+ mfotAaWcTPlDu5LKXPoDV36HaZgEf/0uq8S70kqZFtkyKmt2cBQFTiRNcD/8X2h4MSLAC2KY4X5
+ TD8mXOQmWwmmknUku19RsTTMmANbwWLIlHzqEfLoXIKqXjkE9j3lyBFyjLKfWl/BKNwYwvapHf1
+ +buAC4mIh+2yTcpMASOBH503JQCEKWP+tmAHni86QFle16aYa3h9uP3TvJeXvdOvisg3TVQhF8Y
+ XexXSDQknXi4rw/k5BsfSh+taBAJDuxpwQbd5rD20m8yODRRkHZBFpkIB8UdPB8UDrbqxPGJC7t
+ dsmOx2XSG+KQEgQT1SEjTNnzDK2UZF1LOGu9ISvQAT/RY5AmHnI7LePKG1DRRq3YB6HkQkZoMV9
+ +ll0z1yE27MzD6Q==
+X-Developer-Key: i=david@ixit.cz; a=openpgp;
+ fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
+X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
+X-Original-From: David Heidelberg <david@ixit.cz>
+Reply-To: david@ixit.cz
+Content-Transfer-Encoding: 7bit
 
-WCN7861 runs the WCN7850 UART protocol and needs the same regulators, so
-boards list it as a fallback pair.  The fallback is usable: with the
-required firmware-name the driver loads the given NVM and rampatch files
-instead of the WCN7850 defaults, the same way QCA6698 boards use
-firmware-name with the WCN6855 compatible today (86029c6025292).
+From: David Heidelberg <david@ixit.cz>
 
-firmware-name is mandatory for that pair: without it the driver loads
-the WCN7850 default firmware images.  Two entries are required because
-the driver reads firmware-name as an array of two strings and falls back
-to the WCN7850 rampatch when only one is given.  File names are bare
-because the driver prepends "qca/" to each one.
+The SPMI PMIC arbiter enables interrupt accumulation (ACC_ENABLE) per
+peripheral (APID) rather than per individual IRQ line, while IRQ_STATUS
+holds 8 latched interrupt bits independently of the PMIC peripheral's
+own LATCHED_STS register.
 
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Because qpnpint_irq_domain_activate() only clears the requested bit in
+the PMIC and never clears the arbiter's IRQ_STATUS, unmasking any IRQ on
+that APID sets ACC_ENABLE and immediately raises the parent chained IRQ
+for those stale unmapped bits, triggering cleanup_irq() and
+handle_bad_irq() (bad_chained_irq).
+
+Clear the activated IRQ bit and any stale unmapped IRQ_STATUS bits for
+the APID in qpnpint_irq_domain_activate(), and clear any remaining
+unmapped IRQ_STATUS bits before setting ACC_ENABLE on the 0 -> 1
+transition in qpnpint_irq_unmask(). Only bits with no mapping in
+bus->domain are cleared, leaving mapped IRQs untouched and preserving
+the cleanup_irq() behavior introduced by commit b6c176172119 ("spmi:
+pmic-arb: do not ack and clear peripheral interrupts in cleanup_irq").
+
+Signed-off-by: David Heidelberg <david@ixit.cz>
 ---
- .../net/bluetooth/qcom,wcn7850-bt.yaml        | 26 ++++++++++++++++---
- 1 file changed, 22 insertions(+), 4 deletions(-)
+Found due PMI8998 fuel-gauge BATT_SOC lines msoc-low, msoc-high, and
+msoc-full being unused at the point, after driver got initialized:
 
-*** AI-assistance disclosure ***
-This patch was prepared with the help of an LLM coding assistant.  The
-author reviewed every line and checked every claim against the tree; the
-design decisions and any errors are the author's.
+spmi spmi-0: cleanup_irq apid=219 sid=0x2 per=0x40 irq=4
+spmi spmi-0: cleanup_irq apid=219 sid=0x2 per=0x40 irq=6
+spmi spmi-0: cleanup_irq apid=219 sid=0x2 per=0x40 irq=7
+irq 84, desc: 00000000b5e0b9ef, depth: 0, count: 0, unhandled: 0
+ ->handle_irq():  0000000026ba2ac1, pmic_arb_chained_irq+0x0/0x2ec
+ ->irq_data.chip(): 000000006692380f, qcom_pdc_gic_chip+0x0/0x118
+ ->action(): 00000000f3da14a0
+ ->action->handler(): 0000000049e7e57f, bad_chained_irq+0x0/0x4c
+     IRQ_LEVEL set
+    IRQ_NOPROBE set
+  IRQ_NOREQUEST set
+ IRQ_NOTHREAD set
+---
+ drivers/spmi/spmi-pmic-arb.c | 37 +++++++++++++++++++++++++++++++++++--
+ 1 file changed, 35 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml b/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml
-index 8108ef83e99b9..ad811ed28c4f4 100644
---- a/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml
-+++ b/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml
-@@ -4,7 +4,7 @@
- $id: http://devicetree.org/schemas/net/bluetooth/qcom,wcn7850-bt.yaml#
- $schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/drivers/spmi/spmi-pmic-arb.c b/drivers/spmi/spmi-pmic-arb.c
+index 78b63fdae5b14..8a6c65b68a4c6 100644
+--- a/drivers/spmi/spmi-pmic-arb.c
++++ b/drivers/spmi/spmi-pmic-arb.c
+@@ -842,27 +842,58 @@ static void qpnpint_irq_ack(struct irq_data *d)
+ static void qpnpint_irq_mask(struct irq_data *d)
+ {
+ 	u8 irq = hwirq_to_irq(d->hwirq);
+ 	u8 data = BIT(irq);
  
--title: Qualcomm WCN7850 Bluetooth
-+title: Qualcomm WCN7850 and WCN7861 Bluetooth
+ 	qpnpint_spmi_write(d, QPNPINT_REG_EN_CLR, &data, 1);
+ }
  
- maintainers:
-   - Bartosz Golaszewski <brgl@bgdev.pl>
-@@ -13,8 +13,14 @@ maintainers:
- 
- properties:
-   compatible:
--    enum:
--      - qcom,wcn7850-bt
-+    oneOf:
-+      - items:
-+          - enum:
-+              - qcom,wcn7861-bt
-+          - const: qcom,wcn7850-bt
++static void qpnpint_clear_unmapped_irqs(struct spmi_pmic_arb_bus *bus, u16 apid)
++{
++	struct spmi_pmic_arb *pmic_arb = bus->pmic_arb;
++	const struct pmic_arb_ver_ops *ver_ops = pmic_arb->ver_ops;
++	u8 sid = (bus->apid_data[apid].ppid >> 8) & 0x1F;
++	u8 per = bus->apid_data[apid].ppid & 0xFF;
++	u32 status, id, clear = 0;
 +
-+      - enum:
-+          - qcom,wcn7850-bt
++	status = readl_relaxed(ver_ops->irq_status(bus, apid)) & 0xFF;
++	while (status) {
++		id = (ffs(status) - 1) & FIELD_MAX(HWIRQ_IRQID_MASK);
++		status &= ~BIT(id);
++		if (!irq_find_mapping(bus->domain,
++				      spec_to_hwirq(sid, per, id, apid)))
++			clear |= BIT(id);
++	}
++
++	if (clear)
++		writel_relaxed(clear, ver_ops->irq_clear(bus, apid));
++}
++
+ static void qpnpint_irq_unmask(struct irq_data *d)
+ {
+ 	struct spmi_pmic_arb_bus *bus = irq_data_get_irq_chip_data(d);
+ 	struct spmi_pmic_arb *pmic_arb = bus->pmic_arb;
+ 	const struct pmic_arb_ver_ops *ver_ops = pmic_arb->ver_ops;
+ 	u8 irq = hwirq_to_irq(d->hwirq);
+ 	u16 apid = hwirq_to_apid(d->hwirq);
++	unsigned long flags;
+ 	u8 buf[2];
  
-   enable-gpios:
-     maxItems: 1
-@@ -73,6 +79,17 @@ allOf:
-   - $ref: bluetooth-controller.yaml#
-   - $ref: qcom,bluetooth-common.yaml
-   - $ref: /schemas/serial/serial-peripheral-props.yaml#
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: qcom,wcn7861-bt
-+    then:
-+      properties:
-+        firmware-name:
-+          minItems: 2
-+      required:
-+        - firmware-name
+-	writel_relaxed(SPMI_PIC_ACC_ENABLE_BIT,
+-			ver_ops->acc_enable(bus, apid));
++	if (!(readl_relaxed(ver_ops->acc_enable(bus, apid)) &
++	      SPMI_PIC_ACC_ENABLE_BIT)) {
++		raw_spin_lock_irqsave(&bus->lock, flags);
++		if (!(readl_relaxed(ver_ops->acc_enable(bus, apid)) &
++		      SPMI_PIC_ACC_ENABLE_BIT)) {
++			qpnpint_clear_unmapped_irqs(bus, apid);
++			writel_relaxed(SPMI_PIC_ACC_ENABLE_BIT,
++				       ver_ops->acc_enable(bus, apid));
++		}
++		raw_spin_unlock_irqrestore(&bus->lock, flags);
++	}
  
- unevaluatedProperties: false
+ 	qpnpint_spmi_read(d, QPNPINT_REG_EN_SET, &buf[0], 1);
+ 	if (!(buf[0] & BIT(irq))) {
+ 		/*
+ 		 * Since the interrupt is currently disabled, write to both the
+ 		 * LATCHED_CLR and EN_SET registers so that a spurious interrupt
+ 		 * cannot be triggered when the interrupt is enabled
+ 		 */
+@@ -951,16 +982,18 @@ static int qpnpint_irq_domain_activate(struct irq_domain *domain,
+ 			sid, periph, irq, pmic_arb->ee,
+ 			bus->apid_data[apid].irq_ee);
+ 		return -ENODEV;
+ 	}
  
-@@ -80,8 +97,9 @@ examples:
-   - |
-     serial {
-         bluetooth {
--            compatible = "qcom,wcn7850-bt";
-+            compatible = "qcom,wcn7861-bt", "qcom,wcn7850-bt";
+ 	buf = BIT(irq);
+ 	qpnpint_spmi_write(d, QPNPINT_REG_EN_CLR, &buf, 1);
+ 	qpnpint_spmi_write(d, QPNPINT_REG_LATCHED_CLR, &buf, 1);
++	writel_relaxed(buf, pmic_arb->ver_ops->irq_clear(bus, apid));
++	qpnpint_clear_unmapped_irqs(bus, apid);
  
-+            firmware-name = "nvm.bin", "rampatch.bin";
-             max-speed = <3200000>;
-             vddaon-supply = <&vreg_pmu_aon_0p59>;
-             vddrfa0p8-supply = <&vreg_pmu_rfa_0p8>;
--- 
-2.53.0
+ 	return 0;
+ }
+ 
+ static struct irq_chip pmic_arb_irqchip = {
+ 	.name		= "pmic_arb",
+ 	.irq_ack	= qpnpint_irq_ack,
+ 	.irq_mask	= qpnpint_irq_mask,
+
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261217-b4-spmi-pmic-arb-clear-stale-331680ea6670
+
+Best regards,
+--  
+David Heidelberg <david@ixit.cz>
+
 
