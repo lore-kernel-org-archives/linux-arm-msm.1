@@ -1,88 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500274;
-	b=Q8Vl/GhOK22cp/YfnNHNeNtx7Kw2QIXdi6ODK1EniHTbQbV3347ango3ntpJZ7G+MYPW
-	 DAIIgGgueGewjctNcH7YldIEB6eSU9X2ICKoWVmMmpSqro9aHROFKKXlN+13SR5NQoYk7
-	 QTPVQwFxDF99O2cxFNe8cUtbTlQiChj2NjT9sI1ju6gMY8W/VlMDoA7lmHgIFJTgESK+I
-	 sPV+bx1aq/0SImD3ohXGojkK9+6bG/bz9hlBEsL7kEMSlHcxtliuVeX0QnE29q3P1JcW4
-	 l1GqR+YYvbMnO6kuc3DCwOkckI7vFGZzLHTbjaLaebh7uJBdJLmUGkqaAqJtCrq6o8w==
+	t=1797500292;
+	b=1J3rEFtJi6fp4ZfTs3lzJ3aNUrn+w+gyIS75bY4wBSdIuHu1SzJUg05snM5boY67GT4n
+	 TWGIstobh4kSfDXnY7CYWg3ZlX9AZ4qoXouLCPABsZ5Pb5qQhiUeJu+KVt3hyNvMfOeJv
+	 ir7m5YJ5swcyOZ0Jiw3TjeT+c/3GL6g5AQBHqK+pn0jGuKDcyPE3T/4wmBJYabRflBcfm
+	 4iMkQGRez3/M8fGQS3e+DZPVwogGqigMGDVwX68JUl3S91v6Z+MKKZnwi1uoGavBsIn0Q
+	 rR3UAArcWcvL/i5YD50ptBQbiturY6wZRFKJll4w21B6w+3k9AWRLjXZJpY/0CyPHgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500274;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=7Sju4GGWP+sCKOYsr4jqY0uKi4LqtjQtVceUshXOVh4=;
-	b=fXSsU4bPxyk7lkVUQianT1HGcOum5oWIqXzU/3KrZUuLJvC8CD7ZikB0WfHiZwqToj4n
-	 q0MyK4XTZ6XdAEbeWrmT09ibX4UmNFTtUEgFgrM0gF3KnKnXVQ7mrm4NybydgH5e7yKzC
-	 gt+s65GMoMeYdEioX0JcYs5gbxzRzDeQ7xE6Zwz8oiHZeYrO5zTXKx71va1bPI6v3E7zM
-	 0zhq18i4so9sy5FOSAVErIOSzjaSt0Pvu4SwG7pHnSSbS9F7V55Jj/EPgCUJb7TDS1MUK
-	 wyIYe6lliFWvLCfr+QoP8g7qQfSqe27SnhRnNZhJADQhOWGbIUi0vebq3F/3ONG674Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500292;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=Fh54xNkXe+S8UmXX1YY0vy058f0Hfet4Ht8t/HC4hRs=;
+	b=iEoRs4LHdhVVS7pdVy3uIuX5wUFd4aU/xxWnWlMIDR4JallDSTDZcz1qgYlFvY/KZX6B
+	 7nQQqirmv6J9ZJSSTgL06F0XjID6uxGvDjuMnT1zS+VvHq8hbIBO0qbvGUhTuaGYOzHK/
+	 9d5QL0RF/afGw9l4YcAMiUSwOiV4F0+kVTzDjrCP6RNRu1pY5iaXikicUSm9Xbipuhusy
+	 QgasQiBwmsLSyB1kebWyjwC5zug19M11bd+aZs3V0RqsSMIwyKfvqHkyIbQ6VpdoB5p7F
+	 4Hc8DdAM3tsyQDa152jflAaQlf/TI+wEuKys0L/NjwHsPys9LMRCQNTqS5SO3IBkxtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jKBna5Xq;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E6YdG7N3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEEA3606A685
-	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 09:37:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEEA3606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFAB5606A31D;
+	Thu, 17 Dec 2026 09:38:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jKBna5Xq
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so4290915e9.0
-        for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 01:37:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797500272; x=1798105072; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7Sju4GGWP+sCKOYsr4jqY0uKi4LqtjQtVceUshXOVh4=;
-        b=jKBna5XqGpXbQgtFYJa6g4lGHVSkHyDsVBsh1DNB+YGGp/g2koB3B1yTtKaSWVSBHP
-         Pb7ioEFqCXi2hco3AD+BCYFpb+JiYlYyC6pCQdUjiEw6/v2bHDRKC2xSRFSq580pH4AV
-         6oTBaPL8nIb+0TGXOm4NL10aoKFhI0IlxL0YnQicMlIRZfQQOSFnlJCWMtW9F0X7B/4b
-         wulalyy5pqYbOLlB2alR1X1yM7k24X1LYGB5ntjFxrBeBisf2IYjMjG+hlxFskkNPgUg
-         wllK48fkr+oprPKR6q+cW30EvvvA/t10Zd57eCB5VcCe3yW5Su0v2tptP7aa8vqFmhHz
-         3G5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797500272; x=1798105072;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7Sju4GGWP+sCKOYsr4jqY0uKi4LqtjQtVceUshXOVh4=;
-        b=Csj7zcYClL1s3dPbuD0oOAR+hQFDGm9UVlJU/4ppLu2XzQ2ASjr95KxLO25NhtIvsp
-         wtF2fh2WbAHx03H/WXL6gZF6Eq5mWR5r8piwLnYSUpSfTHvMNRxe4+rOcQTj3hpv0IRK
-         8JdNPjp8Mi1oq+xjyV9fGdXoEm9JeiSljvDUdlFd6105HTTP0DpEtnDpvwTEnQF/DvkH
-         Mk92FYMy834sSLv47ZkyX2cb8d7X1cPNqqCCkSKuYKaomieN83QdaYZ6PzA8ST/9xwSL
-         cyTtSqjnQ+R6KRQCCVru5pF+Dx1/psT0FSDg/3Q1BjYHUx34qy8XwTjLuYonChMOy/V7
-         RTgg==
-X-Gm-Message-State: AB4q+uFJJwzVQZqo/VtZFFIxJT5yroL+C2AtM3FyZL86j1VDn/HmkN+j
-	8Nk0Syqz3nSEMzCJMes6C7YC8PDNw5A34WOZzQ6kqiWBSUJtM77C75UHGlGCK/nhTfo=
-X-Gm-Gg: AZFdTZdagQvE+evwCRST1wCTXi/1JS6D9LR2TBuMZzQ1waifXV+LlqjN1+2oY2RNXli
-	422tvX94+Mj+BldRRhBQ3ZqxYK6UKxEOaOg14fhVJF/69V9fVeTzxN9RgaNgW0RY510w2KPnXsK
-	Fw+NpxKfJoRMvbdiUoFTjektwhbjfdNG2L5Aznld3URM6QpaFcWERAtA9gyUmpUH3mWiup2eT4u
-	PKqPjOaEsIs47tbiSWMea3FuJ1cNzPy18q9CVyfco+2jyw60gsgPik+N1HoHZreYxh73+dPb13H
-	HlXHIXmQ9bXcfrg9eolwv4/1NffQZXRHfQ/KOi/LJz2eZDocuw8otORp6LpChrLJu1rj6dLEsSL
-	77Zc6ADyhu54t+1Cw6d2b+ZKFuJZT/oDqnfHo74Ex1rL0u6OLEH1pLRT9M2SrorSRnbj+oTTxiQ
-	a7bsUgihexEXB0Qey91ClVumgqQCt9ns54gj1eglK73mvDA3C0br5D7F2OTFjd2CkX7GGcOrg/R
-	B27g7rL5ZhgEw2InQS8o0qaYkNG4ROHZ0SHfCB1VD08DMyHPUgLE64tGYCFKCQcLjzV3K1pIfuP
-	MSkO04Spakit8us8M8zfxaBmzkPgY9UPZqgoNjnpwu9IkBUOBXDspq8owc0XE/6TcWN2cSiq
-X-Received: by 2002:a05:600c:871a:b0:4bd:8c0a:3193 with SMTP id 5b1f17b1804b1-4bd9e0a5ed6mr21844565e9.9.1797500272115;
-        Thu, 17 Dec 2026 01:37:52 -0800 (PST)
-Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:52eb:f6ff:feb3:451a])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9348ec04sm92862075e9.4.2026.12.17.01.37.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 01:37:51 -0800 (PST)
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Date: Thu, 17 Dec 2026 10:37:48 +0100
-Subject: [PATCH v2 2/2] arm64: defconfig: enable the MAX34417 Power
- Accumulator driver
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E6YdG7N3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CF5D1F00936;
+	Thu, 17 Dec 2026 09:38:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797500292;
+	bh=Fh54xNkXe+S8UmXX1YY0vy058f0Hfet4Ht8t/HC4hRs=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=E6YdG7N3epUpRxP7Iu1MxPqNGdu1nDxQ+BEFhymoza+Z+kpl8BTmGeOtA7WQsX50P
+	 VhoPCFfU4ZBF0PRSp7IlR6LSmkbMfPGba4vBeNPR37NOZNFMzJdjatVKdesHTfy+aZ
+	 xsBjY/sjDGSoJUzC8EAWvbA5dqSoUx6L01SPsq8si/dReClCTDmryI++9/eF8U7aiS
+	 rzy2e+XmhksHMGF6O4N24GaT2N+KF/oALzGMtyFPpnfQgIfnU1WI2l/u6icESn0ZSm
+	 WbFOfkvxSb+26mzEdsBNiqsYbcCBJsDDeFQeHEby0bkl8XZiThb6paDnGlFDAyH/tk
+	 +PoOA8XK695Xw==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xe7wA-0000000CXfX-0QqT;
+	Thu, 17 Dec 2026 09:38:10 +0000
+Date: Thu, 17 Dec 2026 09:38:09 +0000
+Message-ID: <86zeu4tfge.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Mayank Rungta <mrungta@google.com>
+Cc: Thomas Gleixner <tglx@kernel.org>,
+	Radu Rendec <radu@rendec.net>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-watchdog@vger.kernel.org,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Douglas Anderson <dianders@chromium.org>
+Subject: Re: [PATCH v5 1/5] irqchip/gic-v3: Make NMI EOI safe against concurrent affinity updates
+In-Reply-To: <20261216182337.2106581-2-mrungta@google.com>
+References: <20261216182337.2106581-1-mrungta@google.com>
+	<20261216182337.2106581-2-mrungta@google.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -91,59 +76,119 @@ List-Subscribe: <mailto:linux-arm-msm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-topic-sm8650-deckard-iio-max34417-v2-2-ed354fefd742@linaro.org>
-References: <20261217-topic-sm8650-deckard-iio-max34417-v2-0-ed354fefd742@linaro.org>
-In-Reply-To: <20261217-topic-sm8650-deckard-iio-max34417-v2-0-ed354fefd742@linaro.org>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Neil Armstrong <neil.armstrong@linaro.org>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=735;
- i=neil.armstrong@linaro.org; h=from:subject:message-id;
- bh=+O9sksb9FhfYJ3H144aevux+xig7gO8ykU2Wol3xg3s=;
- b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrI61tagTf7cJt62Ln9EOwfKqjH4FBjrSzxQhjlq19
- Yugy8LWJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCayOtbQAKCRB33NvayMhJ0TZ9D/
- 9h0LMeiUo0KEqUBg7jcNtFUKNc1a0sSGkdE8abnKNwzcRBpSY6Y+J8P9+eJ6vz22caQZ+oiQbOJUOH
- n1gGK8WLBh2+cPWiwlfD2ekyjJU7CTyxgwdsgLxfZW6VJORzxndcWhGQlUtjymlLHsU+ZiTgwRbczV
- AxmbEkPKZyDJNYnMtbIzo7lfZkvYxJUzHie1jOGqEPzHmstPuzTvI6NMe/meW/BXwtOMJObD6w9IDM
- CTe9c+KQB+tGYziSC3bPo47jyzJ2Hmbl4RK+TjiBxIE2xQ+ne10/zi+5kd9J/EawrgJKzzpbXSlyRL
- SpalqbSexOcrdP5twyA0r9tGeqSMxQB3pemwAEbQScA1XjQbbDwFy1zVgDbEO336URD/DewzMHFd3q
- FqS46hBdUsg67Mk4Vm66wWr83SN2Mk91NzESlmpTSMcSir7chOKbftm3aHGVI/16peUEutuIr/6udB
- 2zd6DdHeDksNbSz3LX258FesY95HI0ej00BiMCFbaLVt5y24iDbIeJ+Ku+rfZxl1d/ukJ1XrfUS+Og
- 9kajOkseZzsrrxlhS3s06IAJnLmbMXEicwz4tFajFHPrVm+bHnRfImnW0mKa+fCGSP3r7JNgcTu5QP
- r3pc6Lyi04QlpKOC/DYJEHSxVpVlnFgoupuhc1unFrRf/boH1FCqO+Yjy5lw==
-X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
- fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: mrungta@google.com, tglx@kernel.org, radu@rendec.net, wim@linux-watchdog.org, linux@roeck-us.net, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-watchdog@vger.kernel.org, konrad.dybcio@oss.qualcomm.com, dianders@chromium.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-Enable the MAX34417 Power Accumulator as module being used on
-the Valve Deckard headset to monitor the system power rails.
+On Wed, 16 Dec 2026 18:23:33 +0000,
+Mayank Rungta <mrungta@google.com> wrote:
+> 
+> In preparation for allowing global SPIs to be requested as NMIs without
+> requiring IRQF_PERCPU or forcing IRQF_NOBALANCING, GICv3 NMI EOI needs
+> to be safe against concurrent affinity updates on another CPU while
+> handle_fasteoi_nmi() runs without desc->lock.
+> 
+> AI-assisted patch review (Sashiko) flagged two theoretical races by
+> code inspection that would only be exposed if a global SPI NMI is
+> moved across CPUs:
+> 
+> - On GIC-700 silicon affected by erratum 2941627, reading
+>   effective_affinity locklessly in gic_arm64_erratum_2941627_needed()
+>   could race with gic_set_affinity() and skip the required
+>   GICD_ICACTIVER deactivation.
+> - Reading immutable flags in state_use_accessors (irqd_is_per_cpu(),
+>   irqd_is_forwarded_to_vcpu()) during NMI EOI could race under KCSAN
+>   with concurrent updates to sibling bits (such as IRQD_AFFINITY_SET)
+>   under desc->lock.
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
----
- arch/arm64/configs/defconfig | 1 +
- 1 file changed, 1 insertion(+)
+Why aren't these annotations placed in the helpers instead, rather
+than individual drivers? If they are deemed safe when the lock isn't
+held, this must be true in *any* case, and therefore the helpers
+themselves that should take care of it.
 
-diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
-index b1d57aa26cff..e162c945068d 100644
---- a/arch/arm64/configs/defconfig
-+++ b/arch/arm64/configs/defconfig
-@@ -1593,6 +1593,7 @@ CONFIG_IIO=y
- CONFIG_EXYNOS_ADC=y
- CONFIG_IMX8QXP_ADC=m
- CONFIG_IMX93_ADC=m
-+CONFIG_MAX34417=m
- CONFIG_MAX9611=m
- CONFIG_MEDIATEK_MT6359_AUXADC=m
- CONFIG_MEDIATEK_MT6577_AUXADC=m
+> 
+> To address these, unconditionally take the erratum 2941627 deactivation
+> path for non-per-CPU SPI/ESPI interrupts in NMI context, and wrap the
+> immutable flag reads in NMI EOI with data_race().
+> 
+> Signed-off-by: Mayank Rungta <mrungta@google.com>
+> ---
+> Note that this issue was found solely by AI-assisted code inspection
+> and has not been observed in practice. I do not have GIC-700 hardware
+> to test erratum 2941627, could not reproduce the KCSAN warning under
+> stress testing on SC7180/GICv3, and have not seen any problems running
+> the qcom-wdt driver without this patch.
+
+You don't have a QC machine based on X1 or X2? I'm... surprised.
+
+> 
+> I am not deeply familiar with the GIC-700 erratum internals, so I am
+> including this out of caution and deferring to the irqchip maintainers'
+> expertise on whether it is actually needed. Please let me know if it
+> would be better to drop this patch.
+> 
+>  drivers/irqchip/irq-gic-v3.c | 22 ++++++++++++++--------
+>  1 file changed, 14 insertions(+), 8 deletions(-)
+> 
+> diff --git a/drivers/irqchip/irq-gic-v3.c b/drivers/irqchip/irq-gic-v3.c
+> index 94873646d46..ab7c7a6e384 100644
+> --- a/drivers/irqchip/irq-gic-v3.c
+> +++ b/drivers/irqchip/irq-gic-v3.c
+> @@ -660,13 +660,17 @@ static bool gic_arm64_erratum_2941627_needed(struct irq_data *d)
+>  	range = get_intid_range(d);
+>  
+>  	/*
+> -	 * The workaround is needed if the IRQ is an SPI and
+> -	 * the target cpu is different from the one we are
+> -	 * executing on.
+> +	 * The workaround is needed if the IRQ is an SPI and the target CPU is
+> +	 * different from the one we are executing on. Because handle_fasteoi_nmi()
+> +	 * invokes EOI without desc->lock, a migratable (non-per-CPU) SPI NMI can
+> +	 * race with gic_set_affinity(); always apply the workaround in that case
+> +	 * to avoid reading effective_affinity locklessly (IRQD_PER_CPU is
+> +	 * immutable while active).
+>  	 */
+>  	return (range == SPI_RANGE || range == ESPI_RANGE) &&
+> -		!cpumask_test_cpu(raw_smp_processor_id(),
+> -				  irq_data_get_effective_affinity_mask(d));
+> +		((in_nmi() && !data_race(irqd_is_per_cpu(d))) ||
+> +		 !cpumask_test_cpu(raw_smp_processor_id(),
+> +				   irq_data_get_effective_affinity_mask(d)));
+
+I don't really see what the irqd_is_per_cpu() check buys us. NMIs are
+rare and few, SPI NMIs are almost non-existent, and those that would
+eventually be global are a count of exactly *one*.
+
+Please keep things simple.
+
+>  }
+>  
+>  static void gic_eoi_irq(struct irq_data *d)
+> @@ -688,10 +692,12 @@ static void gic_eoi_irq(struct irq_data *d)
+>  static void gic_eoimode1_eoi_irq(struct irq_data *d)
+>  {
+>  	/*
+> -	 * No need to deactivate an LPI, or an interrupt that
+> -	 * is getting forwarded to a vcpu.
+> +	 * No need to deactivate an LPI, or an interrupt that is getting
+> +	 * forwarded to a vcpu. Use data_race() because handle_fasteoi_nmi()
+> +	 * runs EOI without desc->lock while sibling state bits may update
+> +	 * concurrently (e.g. during affinity migration).
+>  	 */
+> -	if (irqd_to_hwirq(d) >= 8192 || irqd_is_forwarded_to_vcpu(d))
+> +	if (irqd_to_hwirq(d) >= 8192 || data_race(irqd_is_forwarded_to_vcpu(d)))
+>  		return;
+
+As I said above, I don't think this belongs here. Either the helpers
+are always safe and the annotation belongs to the helper, or this
+isn't safe at all.
+
+Thanks,
+
+	M.
 
 -- 
-2.34.1
-
+Without deviation from the norm, progress is not possible.
