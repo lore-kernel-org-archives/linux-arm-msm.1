@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499310;
-	b=BiRdMAbpOnNB2sKhKWkd4dRB/EgTkoi0n7pcLlWxGTntU16ecb6+TikdYHg3X0jnjsmF
-	 i1Gqwtz/zqjGO31F3w1qM7quxMZo7D7ocy8YFoRbemygZAlNXXXKo517tlhZ5yHZvFN6n
-	 tNiOokVNqHjwDAGo6ofzeDPDmUaccOKkGIBfLLhUjaekpOLUUA4GlW+bsf536hySOlwWr
-	 eCIY9/b4OrceAWxwAPKpXXG93yiQ1k1C/nJKI/x5UvHOPGa1nO+n77WLBkPjSBDjakNkl
-	 Si/si9Gi/qx6T2bhSjgosXRdyueZ1nUqGwefBmcEtz5hKVPFFznW39rUDJrb/dgi5cg==
+	t=1797499311;
+	b=gG+F0kWeYSvL1+bR7c8ZkVjkz4ZvTQmQEwxauQkdaMv6EqDuxf7N7JqRt+5vDRlj4Agc
+	 lLtk3afhDtoScV+nfQO7NK/5JybIO/y90Yv0WU0+jr87uREG40anesBXlAf3mEw5p9pt6
+	 emVesJoSjaCPKFMcEzX+jVQRvtnwHznDiiChazl+rZW+P+tsmCFQk4B7KZCe7zvfaNpr2
+	 bwkRybD47Aq7rrtRDM8Wpz9Ak0EFodR0YmJ0thWpXntP/mIviTvNqKVbsWLh4bgBxP7Wm
+	 +pBUytMniGCrO/FETHW+s8KG9+btML2Z8a4gdFT2PT7o/nQk10mkLHUotuhAP6pSD5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499310;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499311;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=LcfntX8M1wTy4LL7ed5zOF0pE72U4BRqe2cGPDUEA9s=;
-	b=TlqJjjGfTm+KrnRoAJev1YnJMyXydfwHzzvjwZdY+IH4MFyTYfg0NmsEr9zYS+rdoado
-	 +D0XjcktQyffHbhOBJ6ozsyEbgTCJovcEEGhD8Z3ZWhBWdTgxDidS5zMKBWfezCQ1lBW8
-	 t0hz8ofr95hGXrxD0fzXoqjzla3MuPg8aZgKGRFgsXX6EzzfAX+DgGS36U2ZTsN0vmn26
-	 uBWNP65KOLA5/WXU4jlI6FSo7Mt/C9L9H5+YCsYGUTv0JPOJIQ1QfHC/f707Zw4ToremT
-	 S8GVhtyrSkTcNH7U+c8ZhIaQd44FA/MeeQ5X8g8yVJK3S9BxB6Ey/bouejZf1qJSoPA==
+	bh=40UxniWYuplJfYAbi9NyE+Fjhwi/n3pOUP1ZsVINepE=;
+	b=m+sfb4Vg6+ANRwnIBtqEtehgwBHNFOz5tJ8HPegZr6Hc/fCiuWz8pWtlX8pYNpwIvp72
+	 C1TBTa7PS7J+efIltQIxTS+8+1n0xUT436TWV2y4k/IuqBRtIZ1JScn81NunE39xnFwZY
+	 Dh7uWpnhF4dB9szb1R79ZUG76/8UMarZ6T0VN692dmXS/vhFfPvywQbVe/q4L7RI438pL
+	 QDCLke9jmo3qmQoDj62S5W6/auBbBFDnxWjf5bhkliNOEw0PQypm7fZ1cblFyH7S7F0xi
+	 QI6lTp0m6I81KpWJwxkBqyKtAapYQHoUOtcXB9BDznph4CVPmpl3GiPrI1k9/fPisjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=QcJHAeW2;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=WYvSuplg;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A85B9606A329
-	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 09:21:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A85B9606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91C90606A329
+	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 09:21:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91C90606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=QcJHAeW2
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a358881793so309906f8f.0
-        for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 01:21:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=WYvSuplg
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso312808f8f.0
+        for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 01:21:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797499308; x=1798104108; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1797499309; x=1798104109; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LcfntX8M1wTy4LL7ed5zOF0pE72U4BRqe2cGPDUEA9s=;
-        b=QcJHAeW2NP4xa/y9cFKvaoAX3AsYiqwVjlI1Y/q7Z/PJ9vlMmESwzoMqsQfQuuXLtv
-         NINDR80w6ST6AgDge8xdhFxDfHbEFg7xu1IzsZZlBhQTfWIYupYzuTScXgk65dzjykWB
-         BLV+k6486WPMJ+cnRdv15f2e/mxTs+pTuSiiHOKKZKigGr9GWhP1NYWo3lCnL7fpXUet
-         Nnf0rH5/uNrFDy1MIXxLDfdn6X4xVB4Rtfk+FAKCscSq65fOzjwqZRXdtXRJxwKVPxvO
-         Uf9uZcM3NvUmvUED+MeM5K6ubmDnua7IJ90Mbv8ElYJbPUKyzIZanjr7A7AwKALqLAS7
-         Oqlg==
+        bh=40UxniWYuplJfYAbi9NyE+Fjhwi/n3pOUP1ZsVINepE=;
+        b=WYvSuplgc1J1qlYrjrQTLBozeYlyvD3ePNg7s5Ay5PcPnXfOS1RNOoODsb8DsgYU1J
+         4Vv/4SC5Cmt7oR7xQWt/03MHUZ7XR83OfAR+UNag8hBmfW2nDbyqUCFQ0/kLIGIBZCcr
+         nNj3NuHA/Vg/VTZlESuIcgGyHrczeoveyvsoa6hNT8hQhhMGCOuLTdrnwfcAxK7WCx5h
+         yrmZcY8zkeq9zYFYB0Wz4ahJjQ0JiPSUm0oLaNGb3ECaowgpIXJMFElJW/hWcNzjAdh5
+         7BocmPLDv3tjRWglvervMBkYC3inffyYu+ALbI6h7Z+JgYAas8ezsfdAf8yicVdsGW7d
+         P/jA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797499308; x=1798104108;
+        d=1e100.net; s=20260707; t=1797499309; x=1798104109;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=LcfntX8M1wTy4LL7ed5zOF0pE72U4BRqe2cGPDUEA9s=;
-        b=XCSnCvz6nd3RsmDOrmooLl5lroVuU7QO3JRWUr2MVjkgZtBttCJJ4x8TCLXP1SQSAl
-         tOVjjP0P9RNhlOSbLPrhP4J3N9ExUEc+JsPxqzWAbyHee0fI6Y38E+CIzO+NUzRWeLEr
-         H+p473q3R5HAHmGzerhXtU/wAZeCtdm67fjQRVx9v5+4oc6lDhI4u/7pFrn16DboZMmM
-         geCaydvVLC1eEzYnG9BHAlpVrMU9ZdH/aMMLYp8z1C26wSTNNHK0XYs/yOgcBxvaWie6
-         1KxRB6jaCf9D6dLguwyJKRTW/gsSRSdn0P9lF6CnFIxrbfBRAC4sBauAaCFFoE0xDA6+
-         sxEA==
-X-Forwarded-Encrypted: i=1; AL+hErEMSCuHVYEvbILdP8XwRCDlb4SLvbFp+EhQFli+lf/DXiKL06tWHU0+hcYSYs4BmdGX7qMbho6r+NOYArxp@vger.kernel.org
-X-Gm-Message-State: AB4q+uGDpYcmFMzpypsEricmlytRjx5EbRardAM0R2346RZxzplzvKkw
-	l/a7RCekcKjeJZQkxjBUjJzIVGFBHE+4a7uAZIaoXgfdI+Ic/BWr4sHDJ2iDbTAr3+g=
-X-Gm-Gg: AZFdTZfow3Em4h9R4KGaeY0cwo/dtNBJOrHdK18KiCkKDyT0mrr47+hsyCiS/5OsKfa
-	ELzmPXWaK0rt1iL/yslJ6xWGVHeo7MicBOE2584+0RugIH8t8n1RYHQ8Qy7xxUqXzRU0Sm9jzT4
-	h1v8ibGICa8E4ZqmQ6dsUZJd8i4iirpRqA0sOOet57WWIkiWds8RPxrmDnjfzZR1J9Zhw/nJpvK
-	3Pu5E6RAQislA+X/KTlKMt0JKDyMnVWQrDv2idu8R5P3vcYsk5iZlherlsPiXxg+mfvGRsNnXk6
-	2eh9PxxVqMPmdQ1noK3670lCs+5US6JN5kfPeQqGIJ5SiNJLVMp5il6vJDPQltT+pxtYhGrJQI/
-	ggDmjRTBrFeUcImYUdp717M4siw3CcL9jAgHKnz/88MYDcB/q9j6zDsR4/7i7nsuKf7e4QujRam
-	UVDrtIeYPs0vTxFq2CmyrUNOQz39Dhn2/1cr4p9TfdBd+xcRv9f6UZbwnDynqZGynci7WjVLZz3
-	eZ9bGDPrO03+Kdg0Mq1SK9V56+GIYH2epk/9GY2G5KEaVJYDr0NCohQy5Rssu2+AA87YVOcD+yZ
-	B1AZcP0MOrz519rKBJEG/a2ZRGKT2yyFV99j91kHunjts/u56CIfDbAc7YbpsrYTrkHneIs=
-X-Received: by 2002:a05:6000:420a:b0:4a6:7781:b064 with SMTP id ffacd0b85a97d-4ec1cfe512fmr1922036f8f.31.1797499307878;
-        Thu, 17 Dec 2026 01:21:47 -0800 (PST)
+        bh=40UxniWYuplJfYAbi9NyE+Fjhwi/n3pOUP1ZsVINepE=;
+        b=HzOi8PZBLTtMkF+OhrfSIO3ckDXqpN35Ktd11pW1Mg/zYpca9zrCKnlI6Zfyp1JGw4
+         RcHkt58q5lu17lMjC8ZMBukWFKIS9YssfaOewnggHksZqLccEBosiZROz1dnWT2x5+8f
+         m6SDS4CloRxNWcxdmpgdu10+oe3rRvkCMeFUABCvH0j+zv81KgJH5wK8f4Zgb49gSqtp
+         24lKouz2ucJF+bjcK0vOzy/PKj+Yygg7cbMm3kv8cs90vbUWjMvNu6IWJgkEmZ720UK5
+         DhVqLGk9pPB7k5gBNR2ZDvnR/6D/wVUpwvtOGOZOLLW5igvVp4kaBr9ecqD+LZOUocu7
+         CHvA==
+X-Forwarded-Encrypted: i=1; AL+hErFBMctR42YneXbOr88XdXvMQFSokKAWNTzBkiFjP71m6tKqEbBUvbNmhM3RCl3hYiYAUxoCr2382YxHKYlb@vger.kernel.org
+X-Gm-Message-State: AB4q+uGidOiAS8SuH3cSm2WjyrGIDPPY79h21Ekt7DJVq5SEgs/cvRdC
+	pulOXZgdq1nlM2zp3K9LzDU7Xw1fu7pulFkEa14jadgGlHOOFao7rqLjyrjkDPDbwDQ=
+X-Gm-Gg: AZFdTZfRr8n4/4VQ+19kES72jz1WUp6VshlGo8XMyebfor/oAZ4RX0Yoi+aqjcsbEOt
+	3VBXmPkqHYpD+hgsBB4jh+hJ1mODPnofbaSMEe69pg58U9jdEYD1PQAZ4nGkl1RdqH1FlBusKel
+	JmTaHeRzklP3nxPJsn0/dKlBWjKZ+PfgeIzpi2It7gsqHeF2iI51ImYG3jRtwMEjJbXEOgGT1y7
+	OuZlsyIPLTv/3VIRbsPu7k/VZ6lbZfy4r0jlO+uTKAQJNhdHWjcbSc96pPmK63L7pnnnnsByk6a
+	aWfr3Wd9ToScwMXmd/3lagANSfMVmP3riAYX2LD8dFYUwfnaJ8pdVCWsfDJMz5CjoMNPY0mwVYv
+	YnAkiQkQ89QbWQepZSFR1EHhn4nFXM9TP5fWcSj1+8sk55kdWZje8oEZPlykgGO884V4NSdVrUq
+	lhsBGbAnbObPvyuROCY3n74B5ZpfKfhAkWml/YzpBun/jE44lZn33D41nbxCO/Vf2wUccHFSqSB
+	OTHN1EJDIr/AZhJbCxbAAVRC9Ng/CoI/2XZ9M4qxcL+UsQTDL5bl2k3x8e6b2RLNMKxOGDxHSxG
+	NQvifI4XH4rZtEZDATpOiTT4MC425KtNx1iK8kBFJf+r05yBLWybpfbb+Dn0farBPidbLjg=
+X-Received: by 2002:a05:6000:230f:b0:4ea:ee80:7fb1 with SMTP id ffacd0b85a97d-4ec1d5ae638mr2284175f8f.44.1797499308773;
+        Thu, 17 Dec 2026 01:21:48 -0800 (PST)
 Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:52eb:f6ff:feb3:451a])
         by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c573sm11576152f8f.22.2026.12.17.01.21.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 01:21:47 -0800 (PST)
+        Thu, 17 Dec 2026 01:21:48 -0800 (PST)
 From: Neil Armstrong <neil.armstrong@linaro.org>
-Date: Thu, 17 Dec 2026 10:21:37 +0100
-Subject: [PATCH v2 13/15] ASoC: qcom: lpass-platform: restore the codec DMA
- registers on resume
+Date: Thu, 17 Dec 2026 10:21:38 +0100
+Subject: [PATCH v2 14/15] ASoC: qcom: lpass-platform: fix the LPM buffers
+ mapping lifetime
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-topic-sm8650-lpass-cpu-fixes-v2-13-e7923adc2ccc@linaro.org>
+Message-Id: <20261217-topic-sm8650-lpass-cpu-fixes-v2-14-e7923adc2ccc@linaro.org>
 References: <20261217-topic-sm8650-lpass-cpu-fixes-v2-0-e7923adc2ccc@linaro.org>
 In-Reply-To: <20261217-topic-sm8650-lpass-cpu-fixes-v2-0-e7923adc2ccc@linaro.org>
 To: Srinivas Kandagatla <srini@kernel.org>, 
@@ -114,223 +114,140 @@ Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
  devicetree@vger.kernel.org, Neil Armstrong <neil.armstrong@linaro.org>, 
  Sashiko <sashiko-bot@kernel.org>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7038;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4463;
  i=neil.armstrong@linaro.org; h=from:subject:message-id;
- bh=DKRrqMks5Kb+4t/kkkdoKkiTwqukujL5s6hH/zj4BO0=;
- b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrI6mdzNqPGE9ICTx8Yu8YyoJxNc/UftI5DJJEjm8F
- PTlLNbuJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCayOpnQAKCRB33NvayMhJ0QYpEA
- DQCWPxhwawBff6tJJ13bNB89CVRHUtGd8DcPIho/bGvRaeGP668A3VfU2dY3tMnbLmjUJN0+HZtyVE
- k+6VVzj5A6TT7ENyUgMh54+GMyt9nd7KUUkOiM7qGyGn7Zw9U7WiyFCVUAbt/VSFMch0rLBF8s8/wh
- YY3oxX57VWoKVY7E22BciHeCqZFxwadfUCosYzakv5LLEttBd4KZ9l1soRKO0rsbixW8bWADSSWKfp
- nWrTv5vLtAEBvTMDolv63rdg6Zika5LwMQ6I0i5X+BZ5p5ZQR/vuNpPNfAaVs4/Ui8xwceFS7/Upg2
- sBa//fSlhuo/6WB2C1AdgGpI1SQ0aCARhyUZE5JZ3wBcVxwt1hx2/u6KYluvg5zeHwJc2ZdSUyP9x0
- ZfqbGoByL1Cs+d3Yzij+fCHP5YhbSvmjKzsPY2lGIPxh7zgcS2Ww+arSZl7OC8vzt35kc9dPl4WSOE
- mX9htzrsm3vU/kQfzFXtF44LPc0TI6VrcXDilK++0xdMT9ia2BEXbAMi34Qp8rjOcASTVFqTGRsfZp
- zIz7wkYnq7UFKiYJBwRCBHPlppS2atA4QBdZ3JEnTkJ6bXSJxQ8H5c2n6whn5aH0QHw6WaNJHyP9sL
- 9tAQ9yG563mXKAI4pK/ZTnnLKDoYqFaJOYv1VzyqEg/psiZPXMIkPssqQkOg==
+ bh=ivfAi78QSJRFlznr+bsdezgova2A4GcGsj6yvTRXU4M=;
+ b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrI6mecI3FAnpunSVU+Tzs9C8d/CprZR6/l09cuhdh
+ 7pKstiuJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCayOpngAKCRB33NvayMhJ0UZkD/
+ wM/ETP9Giy6NmJ7A7tGf2eAKcw3s7FZzeX6H16q1SQm9ma5VS1zk0R73w9YWVZvi6Buw9VcQcsHAQm
+ lxS67G9C0NVJfu5DscGIQAKCxJjvJQYJPOrqrxqUPeCiFMJSC0dWF3WgEgXlb+u/4Wy6J79fHHuhqE
+ Q6O9o8MNgAD5ijw7WE2k3C98cDcsWAGIIrjyX2kbnQP8qrhh/cAPHveInHRDPj/L1M56OCwQhhLFjK
+ pa7ucLwx5w3T8bKWtdfcmpT42f2Lj5IDg8xdjCPKRPoGPxvJGOTEUBo7GSiejub5ZQYNq8VWbL0CRz
+ P/6v4+/9Sgrf6f75NNTsabFFJA4/bdtGTvrQYQJH5oEIdTctx3mCWRYPa2SB6psuaxHwPK0mgZZQ01
+ SegTATF+rylgD4LkOJubLstiNFMUQ81FzUhBSrVPb6tMMDf9m9iOhDwVY7VeKKLmH8vXwIq/ppfw2v
+ c5wKGs7nN7OOc3O+vBP3qT8OpgPbk6NEb7rK/RCoC9DAt/hGX0dy+cy/vG0C+7+NTorYpiEfFh6vB3
+ C9cO8UGwCrDkbXAy4BewAXyC9XpRe+SfgykyyF9sT0fjMw69ytJK0fR9zDdjcOBfpyQaCY1u7uk9Qf
+ kO2XZBXJ1Ecu10F2fX8e5PQHFr4d4i6CLLNSs1zxbXCihitX3N3Xozr9vblw==
 X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
  fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
 
-Only the HDMI and core LPAIF regmaps are switched to cache only and
-synced back on suspend & resume, but the codec DMA dais also advertise
-SNDRV_PCM_INFO_RESUME, so a resumed RXTX, VA or WSA stream restarts
-without its DMA base, buffer and period registers if LPASS lost its
-state.
+The codec DMA and I2S LPM buffers are mapped with memremap() but the
+result isn't checked, so a failed mapping leaves a NULL dma area which
+lpass_platform_copy() dereferences on the first read or write.
 
-Handle the RXTX, VA and WSA codec DMA regmaps like the other ones, with
-some care:
-- switch them to a maple cache so only the written registers are
-  synced back, instead of writing zeroes over the whole sparse flat
-  cache with interrupts disabled
-- disable their interrupt while in cache only mode, so a running
-  handler can't fail to read and clear the interrupt status
-- disable the DMA of the prepared but not running streams on suspend,
-  and of the not started ones on hw_free like for the other DMAs, so
-  the DMA isn't enabled by the sync before its buffer registers are
-  restored, and the next start enables it again
+The mappings are also never unmapped, and since the buffers are
+declared as SNDRV_DMA_TYPE_CONTINUOUS the PCM core frees the mapped
+address with free_pages_exact() when the card is released.
+
+Return an error when the mapping fails, and add a pcm_free callback
+unmapping the LPM buffers and clearing the dma area so the PCM core
+leaves them alone.
 
 Fixes: 7d7209557b67 ("ASoC: qcom: Add support for codec dma driver")
-Fixes: e3d64d34720b ("ASoC: qcom: lpass: add support for optional WSA interface")
+Fixes: 1861178fcd77 ("ASoC: qcom: lpass: allocate LPM buffer memory to DAIs")
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/r/sashiko-outbox-250234@kernel.org
+Closes: https://lore.kernel.org/r/sashiko-outbox-250324@kernel.org
 Closes: https://lore.kernel.org/r/sashiko-outbox-250333@kernel.org
 Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 ---
- sound/soc/qcom/lpass-cpu.c      |   6 +--
- sound/soc/qcom/lpass-platform.c | 105 ++++++++++++++++++++++++++++++++++++++--
- 2 files changed, 105 insertions(+), 6 deletions(-)
+ sound/soc/qcom/lpass-platform.c | 48 +++++++++++++++++++++++++++++++++++------
+ 1 file changed, 42 insertions(+), 6 deletions(-)
 
-diff --git a/sound/soc/qcom/lpass-cpu.c b/sound/soc/qcom/lpass-cpu.c
-index 357756282dc8..6d3e26b09dd4 100644
---- a/sound/soc/qcom/lpass-cpu.c
-+++ b/sound/soc/qcom/lpass-cpu.c
-@@ -1114,7 +1114,7 @@ static struct regmap_config lpass_rxtx_regmap_config = {
- 	.writeable_reg = lpass_rxtx_regmap_writeable,
- 	.readable_reg = lpass_rxtx_regmap_readable,
- 	.volatile_reg = lpass_rxtx_regmap_volatile,
--	.cache_type = REGCACHE_FLAT,
-+	.cache_type = REGCACHE_MAPLE,
- };
- 
- static struct regmap_config lpass_va_regmap_config = {
-@@ -1125,7 +1125,7 @@ static struct regmap_config lpass_va_regmap_config = {
- 	.writeable_reg = lpass_va_regmap_writeable,
- 	.readable_reg = lpass_va_regmap_readable,
- 	.volatile_reg = lpass_va_regmap_volatile,
--	.cache_type = REGCACHE_FLAT,
-+	.cache_type = REGCACHE_MAPLE,
- };
- 
- static struct regmap_config lpass_wsa_regmap_config = {
-@@ -1136,7 +1136,7 @@ static struct regmap_config lpass_wsa_regmap_config = {
- 	.writeable_reg = lpass_wsa_regmap_writeable,
- 	.readable_reg = lpass_wsa_regmap_readable,
- 	.volatile_reg = lpass_wsa_regmap_volatile,
--	.cache_type = REGCACHE_FLAT,
-+	.cache_type = REGCACHE_MAPLE,
- };
- 
- static unsigned int of_lpass_cpu_parse_sd_lines(struct device *dev,
 diff --git a/sound/soc/qcom/lpass-platform.c b/sound/soc/qcom/lpass-platform.c
-index e77103702b92..753c0194666f 100644
+index 753c0194666f..4c311f229650 100644
 --- a/sound/soc/qcom/lpass-platform.c
 +++ b/sound/soc/qcom/lpass-platform.c
-@@ -731,8 +731,19 @@ static int lpass_platform_pcmops_hw_free(struct snd_soc_component *component,
- 	struct regmap *map;
- 	unsigned int dai_id = cpu_dai->driver->id;
+@@ -1383,6 +1383,15 @@ static irqreturn_t lpass_platform_wsaif_irq(int irq, void *data)
+ 	return IRQ_HANDLED;
+ }
  
--	if (is_cdc_dma_port(dai_id))
--		return 0;
-+	if (is_cdc_dma_port(dai_id)) {
-+		struct lpaif_dmactl *dmactl = __lpass_get_dmactl_handle(substream, component);
-+		int id = __lpass_get_id(substream, component);
++static int lpass_platform_map_lpm_buffer(struct snd_dma_buffer *buf)
++{
++	buf->area = (unsigned char * __force)memremap(buf->addr, buf->bytes, MEMREMAP_WC);
++	if (!buf->area)
++		return -ENOMEM;
 +
-+		/* Prepare enables the DMA, disable it if the stream wasn't started */
-+		ret = regmap_fields_write(dmactl->enable, id, LPAIF_DMACTL_ENABLE_OFF);
++	return 0;
++}
++
+ static int lpass_platform_prealloc_lpm_mi2s_buffer(struct snd_soc_component *component,
+ 						    struct snd_pcm *pcm, int dai_id)
+ {
+@@ -1390,8 +1399,8 @@ static int lpass_platform_prealloc_lpm_mi2s_buffer(struct snd_soc_component *com
+ 	unsigned int port_id = mi2s_port_id(dai_id);
+ 	struct snd_pcm_substream *substream;
+ 	struct snd_dma_buffer *buf;
++	int dir, ret;
+ 	u32 addr;
+-	int dir;
+ 
+ 	if (drvdata->mi2s_lpm[port_id] == LPASS_VA_CDC_LPM)
+ 		addr = drvdata->va_cdc_dma_lpm_buf;
+@@ -1411,8 +1420,10 @@ static int lpass_platform_prealloc_lpm_mi2s_buffer(struct snd_soc_component *com
+ 		buf->private_data = NULL;
+ 		buf->bytes = lpass_platform_lpm_mi2s_hardware.buffer_bytes_max;
+ 		buf->addr = addr + dir * LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE;
+-		buf->area = (unsigned char * __force)memremap(buf->addr, buf->bytes,
+-							      MEMREMAP_WC);
++
++		ret = lpass_platform_map_lpm_buffer(buf);
 +		if (ret)
-+			dev_err(soc_runtime->dev, "error writing to rdmactl reg: %d\n",
-+				ret);
-+
-+		return ret;
-+	}
-+
- 	map = __lpass_get_regmap_handle(substream, component);
++			return ret;
+ 	}
  
- 	reg = LPAIF_DMACTL_REG(v, pcm_data->dma_ch, substream->stream, dai_id);
-@@ -1478,9 +1489,80 @@ static int lpass_platform_pcm_new(struct snd_soc_component *component,
+ 	return 0;
+@@ -1464,9 +1475,7 @@ static int lpass_platform_prealloc_cdc_dma_buffer(struct snd_soc_component *comp
+ 		break;
+ 	}
+ 
+-	buf->area = (unsigned char * __force)memremap(buf->addr, buf->bytes, MEMREMAP_WC);
+-
+-	return 0;
++	return lpass_platform_map_lpm_buffer(buf);
+ }
+ 
+ static int lpass_platform_pcm_new(struct snd_soc_component *component,
+@@ -1489,6 +1498,32 @@ static int lpass_platform_pcm_new(struct snd_soc_component *component,
  					    component->dev, size);
  }
  
-+struct lpass_cdc_dma_pm {
-+	struct regmap *map;
-+	int irq;
-+	struct snd_pcm_substream **substreams;
-+	unsigned int num_substreams;
-+};
-+
-+#define LPASS_CDC_DMA_PM(_drvdata, _name) {				\
-+	.map = (_drvdata)->_name##_lpaif_map,				\
-+	.irq = (_drvdata)->_name##if_irq,				\
-+	.substreams = (_drvdata)->_name##_substream,			\
-+	.num_substreams = ARRAY_SIZE((_drvdata)->_name##_substream),	\
-+}
-+
-+static void lpass_platform_cdc_dma_suspend(struct snd_soc_component *component,
-+					   const struct lpass_cdc_dma_pm *pm)
++static void lpass_platform_pcm_free(struct snd_soc_component *component,
++				    struct snd_pcm *pcm)
 +{
++	struct lpass_data *drvdata = snd_soc_component_get_drvdata(component);
++	struct snd_soc_pcm_runtime *soc_runtime = pcm->private_data;
++	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(soc_runtime, 0);
++	unsigned int dai_id = cpu_dai->driver->id;
 +	struct snd_pcm_substream *substream;
-+	struct lpaif_dmactl *dmactl;
-+	unsigned int ch;
-+	int ret;
++	struct snd_dma_buffer *buf;
++	int dir;
 +
-+	if (!pm->map)
++	if (!is_lpm_mi2s_port(drvdata, dai_id) && !is_cdc_dma_port(dai_id))
 +		return;
 +
-+	/* The interrupt handler can't access the registers in cache only mode */
-+	disable_irq(pm->irq);
-+
-+	/*
-+	 * Running streams are already stopped, but the prepared ones keep the
-+	 * DMA enabled since prepare. Disable it so regcache_sync() doesn't
-+	 * enable it before restoring the buffer registers, and so the next
-+	 * start writes the enable bit again.
-+	 */
-+	for (ch = 0; ch < pm->num_substreams; ch++) {
-+		substream = pm->substreams[ch];
-+		if (!substream)
++	/* Make sure the PCM core doesn't free the LPM buffers as pages */
++	for (dir = SNDRV_PCM_STREAM_PLAYBACK; dir <= SNDRV_PCM_STREAM_CAPTURE; dir++) {
++		substream = pcm->streams[dir].substream;
++		if (!substream || !substream->dma_buffer.area)
 +			continue;
 +
-+		dmactl = __lpass_get_dmactl_handle(substream, component);
-+		ret = regmap_fields_write(dmactl->enable,
-+					  __lpass_get_id(substream, component),
-+					  LPAIF_DMACTL_ENABLE_OFF);
-+		if (ret)
-+			dev_err(component->dev, "error writing to rdmactl reg: %d\n",
-+				ret);
++		buf = &substream->dma_buffer;
++		memunmap((void __force *)buf->area);
++		buf->area = NULL;
 +	}
-+
-+	regcache_cache_only(pm->map, true);
-+	regcache_mark_dirty(pm->map);
 +}
 +
-+static int lpass_platform_cdc_dma_resume(const struct lpass_cdc_dma_pm *pm)
-+{
-+	int ret;
-+
-+	if (!pm->map)
-+		return 0;
-+
-+	regcache_cache_only(pm->map, false);
-+	ret = regcache_sync(pm->map);
-+	enable_irq(pm->irq);
-+
-+	return ret;
-+}
-+
- static int lpass_platform_pcmops_suspend(struct snd_soc_component *component)
- {
- 	struct lpass_data *drvdata = snd_soc_component_get_drvdata(component);
-+	const struct lpass_cdc_dma_pm cdc_dma_pm[] = {
-+		LPASS_CDC_DMA_PM(drvdata, rxtx),
-+		LPASS_CDC_DMA_PM(drvdata, va),
-+		LPASS_CDC_DMA_PM(drvdata, wsa),
-+	};
+ struct lpass_cdc_dma_pm {
  	struct regmap *map;
- 	int i;
- 
-@@ -1498,14 +1580,31 @@ static int lpass_platform_pcmops_suspend(struct snd_soc_component *component)
- 		regcache_mark_dirty(map);
- 	}
- 
-+	for (i = 0; i < ARRAY_SIZE(cdc_dma_pm); i++)
-+		lpass_platform_cdc_dma_suspend(component, &cdc_dma_pm[i]);
-+
- 	return 0;
- }
- 
- static int lpass_platform_pcmops_resume(struct snd_soc_component *component)
- {
- 	struct lpass_data *drvdata = snd_soc_component_get_drvdata(component);
-+	const struct lpass_cdc_dma_pm cdc_dma_pm[] = {
-+		LPASS_CDC_DMA_PM(drvdata, rxtx),
-+		LPASS_CDC_DMA_PM(drvdata, va),
-+		LPASS_CDC_DMA_PM(drvdata, wsa),
-+	};
- 	struct regmap *map;
--	int i, ret;
-+	int i, ret = 0, err;
-+
-+	/* Always resume all the codec DMA maps to re-enable their interrupt */
-+	for (i = 0; i < ARRAY_SIZE(cdc_dma_pm); i++) {
-+		err = lpass_platform_cdc_dma_resume(&cdc_dma_pm[i]);
-+		if (err && !ret)
-+			ret = err;
-+	}
-+	if (ret)
-+		return ret;
- 
- 	if (drvdata->hdmi_port_enable) {
- 		map = drvdata->hdmiif_map;
+ 	int irq;
+@@ -1674,6 +1709,7 @@ static const struct snd_soc_component_driver lpass_component_driver = {
+ 	.pointer	= lpass_platform_pcmops_pointer,
+ 	.mmap		= lpass_platform_pcmops_mmap,
+ 	.pcm_new	= lpass_platform_pcm_new,
++	.pcm_free	= lpass_platform_pcm_free,
+ 	.suspend		= lpass_platform_pcmops_suspend,
+ 	.resume			= lpass_platform_pcmops_resume,
+ 	.copy		= lpass_platform_copy,
 
 -- 
 2.34.1
