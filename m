@@ -1,78 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797503888;
-	b=ammTTKB2eKxn3BIFC0y0RTqo+7lVUiO3zEsFGMZVlIgIHE8Hms9gBkp0hRpsTbs5hFpV
-	 rXH5i0C+tEQyYyMCK6u0xR+PjIbXV9zsBH1vwxryiNgrdYdUecArrVsWfD81n9uJ6oyeP
-	 RpW36E9r6Vy2JFnivqoLi5DV9SXNsFCfzWOo4FaKuNN5V1R/dpgMMdKO9bfuQv8oIy93c
-	 uCFD64gk5d/W8IjL0nufqsE0CwRyWG8ARkMvxxGSjI0YkKfkRJ159hkKYr4A/0vq59uI3
-	 NhM8ZLEj+367JNcbOxsEv2gU0EYX3ncd6/ob3p52FUlPoH95NFVLozwZ2gqUxXj1PAA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797503888;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SjgSxXn0OsGnd8GDgnN9H9hzGzOl9EkIUh5RF+RVO+g=;
-	b=WS5DTODf1R8PPyi89DQnI3A7CQkK/p+Nrumk6ZhSruJiZjPAk7/QUnWBileSDj1tdSha
-	 nKvu43Eqw8VBx2oQZ+UHyVwilpgP6uGzEl71wkgqjHEKPVyJrbKOy8I0gjrbKG5tK5xWg
-	 Rv9CKoeFPd0ZeNxOnj/5NjOP4S9gTz4ubrvZyKESy5Owe+BBdZAjwvE8qnT6VdhqgijvA
-	 QVFNS3GXw1vQfqFJilvyn8VRhpmJCIHVxHEeXnAVHs7dwu35naYyWy90UVYdu1HZrPfVV
-	 Z15Pr53Se7fsInOHDlH9Et32yfh7lQXaIo8YPJ1GyqJKsLGDj8WbZYc3kCWKc6EiqEA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZvgqOSX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A38E606A31D;
-	Thu, 17 Dec 2026 10:38:08 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZvgqOSX
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797503887;
-	b=A2Unc+JbQaNiXG+9gTC892aP3PDd7GcZGyIDqM0CQxNdRbzqyPw3yiO6d3nEEglk4Uu9
-	 1/4zMF/2EtavqrJhcYe5nK3kRsaPU+9CCfpT1JlmMjwoxXaHnlvNmVO5w3OK20Aibm2IZ
-	 e4VfdqPNcKX+Em/8A6hPMGVI+o+lkxe/rDyGt1RLqYWTw0VH7FTp4qMILOG6yQA4rjFDy
-	 Ud+2VmCZ1mK2OeLDF3JhX5aENCz2ZMlTGuyZB/H5c99zydSMMQBCMIpo4lIS9rZRLevFT
-	 fhsjVAxvONgtZKlpG04/UTK39wauzW2bGJaSTn7d9q0PXOAVPHOLGEVSPW31p63/aiw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797503887;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SjgSxXn0OsGnd8GDgnN9H9hzGzOl9EkIUh5RF+RVO+g=;
-	b=HPqXy87ruwcVyQZ6K9n7q6r7yPHdBqObAUx8bodVHmDEBah88vd1xM8fM1kMT3MoLmMH
-	 toENah1+g52pfj4RXEGCezpHZgusu3E4QdVhpYYyX5Jk/hVO/cFJpuGyjjwcJoTB4p2v0
-	 +TIzeCf4HzRVxBjWME56++R77xbK8LfYwPOnmyNAsEr6QT1wP5pBfkbUekLsEu/bq6y+l
-	 IxseNPzQoYWxwmU667kAMK4nJ2Rtie5SU0IuWfSoEm2UlADuzJ4zM/qPyBgRlRCPoa7+W
-	 s0zJaZwMBWSxPH1gzgAKzqoK5r3ZzPPiZnGTBH1/LGvlI0yVCd7IH7wbG3T2plNPstA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797503904;
+	b=V7xOVEYCSwXzt9wb34Cg5zbeB5Fj4rRbNx5yteXmajAvZhyhAFpBA+jse7vEe8Si/PPL
+	 wt1G38gdqU3KxMz3Fiq1fK8Y0K53R3tSd8RZywXsehr733xNFHtAa/lQdL4M4inx2ANSS
+	 NBEK6Jq1m1gNi7QLctnfxIT8i6chOyPfcxgY614vVa9VpkTKPoE9OmypB74MDPyGSok6K
+	 1P5BHO68fC+FS261HES6iZ5aami9MPjiX3xi18zZJIjNsGIO6v1cY5NYf7XaXIi/yzvA2
+	 QLjAnCoEaE7bPqR+bqd23ceu/z4+DkusA0OQch/xQ2hAsX1RmRDTmC8HBycBTZQi48g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797503904;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=szUYl2W5ajrXu7dnieLPJRz+l0Z61kVWUqMzTJXae4Y=;
+	b=L0Uilf/zY7QXhNbtljk/8MixGQ0fS6t2qPwX0hPVEOkncJUu28t4u8QsWV8OoqDr6V3T
+	 Cwekq6h0Y9Eyva/dvOyKrC3bX/lwrLqzOjuF3II6uq8jV87Q6OX4HMpjyDlOq/dkd7KY4
+	 4aVyhnFBu98wQcDMj4RYt7/+59l+Pkaj5Ucq1gxDkqv86Nr64xmBbjCVIOqW+GCk0n2fQ
+	 QFUty31i5QnDkc3KmlxaidxRNWVJHSxXsWyGbjST3I/2n2WfD75YEgdi41xS+303ihfw5
+	 ZisK50f2twspmAZl6q3zmPsrYV4+oTj4vhJiDwlky8hM7tsjdNG9ZbrBEmMb0YzKU9w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Tm55Ix57;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=F3y5Xvmi;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 35E6E1F00936;
-	Thu, 17 Dec 2026 10:38:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797503887;
-	bh=SjgSxXn0OsGnd8GDgnN9H9hzGzOl9EkIUh5RF+RVO+g=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=VZvgqOSXut+tRp37G67XC4JxXACp6d4YEGJG8Bf2k6Ks6F6GZtEVmwCzYQTZ50/C5
-	 xXO3LpACREpuv9gau7qr/agtfgNBsFn5BS3BqlgA0AE+GYcxVP0nKqlh5LTyp19smg
-	 x/AYRJixd1M7UAXCtDoDIfcBWIKZGBT3mFTMy0PpyZk9fLp+JVrCNNAgbmBPysVpaX
-	 oyyBuQpFbu50SgzYcKiR/ZTthhmlZB9soqj7uDtRnTEaOM2+fqtdOrRhqeKeGMcVHd
-	 b+ykph/FUcc1qjItuFXQEPaQ7l8bK97zBqd8R+b8g8NBpcojtzOSJMCrETCKr90rJQ
-	 kPuN/4LCJRhCA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BA16654BA9;
-	Thu, 17 Dec 2026 10:38:06 +0000 (UTC)
-From: Demeter Barna via B4 Relay <devnull+me.fromdisposition.org@kernel.org>
-Date: Thu, 17 Dec 2026 10:38:09 +0000
-Subject: [PATCH v2] arm64: dts: qcom: sm8350: Add SoundWire and LPASS
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71871606A31D
+	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 10:38:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71871606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Tm55Ix57;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=F3y5Xvmi
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7bnoM1859756
+	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 10:38:24 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=szUYl2W5ajrXu7dnieLPJRz+l0Z61kVWUqM
+	zTJXae4Y=; b=Tm55Ix571SEm7/XfB7NsTZR5WTuSCWk7ZDlw1IY6A8+9eZmDyzy
+	iU9K5qTaeru9jN3Z9JAy/3V1X5vtgW5OEysCx+OyAuOksAmsbFwU1/440C+T4Vy5
+	MhScgx30dt8nRf/5ORfXBwc0USgljLVKz2ZCQvLEYOmUc1fuYmVdG09P1dDYbnyL
+	bTTOsJlhmfza9D4StcAPeWjT3IKhGhnn8cPpywYAyjCTLWoPZ4aYuvcLoOPmSh0g
+	noJFdd57EqY+rOs5dbxJbCVOMfMJehv2ZYfNf6lHtWjdOxurgt6+QGzYI+ldk8mJ
+	vxvWDhnoKdWXE4sKz2HgSE+iItwLmMPrtsw==
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm51cj75d-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 10:38:23 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-383ec96a7deso775167eec.1
+        for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 02:38:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797503903; x=1798108703; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=szUYl2W5ajrXu7dnieLPJRz+l0Z61kVWUqMzTJXae4Y=;
+        b=F3y5XvmiSrvC6DdlQaoBb+HkVBOwkYQxipe3gdR8luC102oLYFFMpvVeIe/fuB7/Hn
+         AxlIn7dS4JA3vjmQEIcNNko7Mj/Ri73u+3EpHOu/Qc3YAVYgG+0VrLKTxyaOQmq6p0my
+         /D1PVXAoiqhr54MusFlkOrZ5fvAwg706SkYiIPxZsjXpATj5mNgdb8HrdHxsFejA5Idp
+         27ukl3jedeKzpw8rS+S6DIIDO4dbjQjHIALiSNzidFsypiVbZxj4y5MtXC+7ijJHdUgH
+         9y2UiCNmu+iMBO6lkra/VqetyTJu5AYz8T8rFI7PkXS0JInw3lzCNd1uiwiLHzaL9bVM
+         BC7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797503903; x=1798108703;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=szUYl2W5ajrXu7dnieLPJRz+l0Z61kVWUqMzTJXae4Y=;
+        b=dbpPlFb/mjE0Esh3l8WR8fYTSgMv8K9QRMtJ3QjoSel3kpPa/w7ejKdQTjHGpMjWz8
+         sdUQtClM1cUdwBDBgdSZ56baIx7khFnKIPn1LdEWJstmbCNWz41Z/YKEBZpaYz+9+nWe
+         37KHJk+3MKCx//y9nzA3jwtwHpr8s14tWSW552o93cPj/d4EhgzDv316nqlA1iHK9gEf
+         ZnNWEsx1eh+DHY/Qw2tpo53QbF2Lt7MdjWUjHno9ky+QDAt197n2K0KMlOhhfcojo8CL
+         fmjmjJuVOXvM/5tLSDlLGkFd9kkLYPhWlBXlLHnC3NYGUF/OH5mfIzz8yczo6zFSPDe9
+         MiLQ==
+X-Forwarded-Encrypted: i=1; AL+hErGqkw968P6Rzf4nMpSMvxUEpQ6hXtpCbAutWEhhx2JkmOmg4HJtuDFLyqkhe5e7B4Z2VhufibfPoQ/eKNTU@vger.kernel.org
+X-Gm-Message-State: AB4q+uFrRg6q4O4acyzKCDWeRawv3N0COtz1+KylDfJsJX495MPfNkyg
+	+CfLmWtB1kK5HLEKkeSwvfzmD55Do7Rx374RseWoW3lF2NID+S7ZbqE3y5rIT/F2lLH7qKyVajy
+	DO+FIOzagYGXb/u6t4phVlPadKWG4uO7/kzmol2iSGwL1ZI4Y/YXu1IKm1CiKuJzje/53
+X-Gm-Gg: AZFdTZeuFN19g4qZolof0lxA0EaJxyr0hpXnh7cIyB4lcTi139RrvpqH51uWlI8DTNz
+	ghPIJGYXqjHETXBeVWFSpdkwcTsuslvdBwr6Jby5Ktpnco9oJtab2PY91sXJNpJ+1489BDPw3rT
+	DNXESqxZ7qQ+L1J9k5dvtyrjltk/tB6891PCp0Wk0dDJjKdc3w5W71fWfvnstaLSK81ZJk0JX3Z
+	ouPS6c0Zm6nHbi0fpekXNQg7862Dtu0V89myk3FM1DWxWfqL0L2rfTaoPl6dB+xypzB9fMdqhqz
+	CG1dH7cyf3FWH8+/f5qT8vnaZx1P4fCD8faY2AOQlxc+nEptCq6p9Sro0AmTv+e8YOUZ6sGvVsA
+	O26MixAkvJxIceE8Hb4JpTgJ6VeCzD5nlJwhhqjB3aRNNBlTtX8ZtqBuyoaZoUM/V3E3OQPNs2z
+	TUE0NpS+xumHwCkuPB+rD1SV0DzBKNp6DDQc9P27s7XhYF6yPg
+X-Received: by 2002:a05:693c:4512:20b0:387:4916:5f2c with SMTP id 5a478bee46e88-38a726d3865mr1202304eec.31.1797503902911;
+        Thu, 17 Dec 2026 02:38:22 -0800 (PST)
+X-Received: by 2002:a05:693c:4512:20b0:387:4916:5f2c with SMTP id 5a478bee46e88-38a726d3865mr1202272eec.31.1797503902202;
+        Thu, 17 Dec 2026 02:38:22 -0800 (PST)
+Received: from hu-ggarmidi-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419c9fa2sm21493606eec.9.2026.12.17.02.38.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 02:38:21 -0800 (PST)
+From: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+To: robin.clark@oss.qualcomm.com, will@kernel.org,
+        konrad.dybcio@oss.qualcomm.com
+Cc: robin.murphy@arm.com, joro@8bytes.org, jroedel@suse.de,
+        sibi.sankar@oss.qualcomm.com, rajendra.nayak@oss.qualcomm.com,
+        iommu@lists.linux.dev, linux-arm-msm@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org,
+        Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+Subject: [PATCH] iommu/qcom: Undo the programmed contexts when domain init fails
+Date: Thu, 17 Dec 2026 02:37:57 -0800
+Message-Id: <20261217103757.3764736-1-gopikrishna.garmidi@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -82,299 +121,81 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-b4-sm8350-sound-v2-1-06b464cfa067@fromdisposition.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WOzQ6CMBCEX4Xs2TVtrQqcfA/DAfoDawIlXSAaw
- rtb8OzxS2a+mRXYRXIMZbZCdAsxhSGBOmVgunpoHZJNDEqom5RCY6OR+/xyFchhHiy6ulGF0Mr
- 4vIDUGqPz9D6Mz+rHPDcvZ6Zdsyc64inEzzG5yD33375IFKhNflfWq0L7+uFj6C3xGJim9PUcY
- gvVtm1fVRVjrcoAAAA=
-X-Change-ID: 20261104-b4-sm8350-sound-eab29042cf89
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- Srinivas Kandagatla <srini@kernel.org>, linux-arm-msm@vger.kernel.org, 
- devicetree@vger.kernel.org, Demeter Barna <me@fromdisposition.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797503896; l=8225;
- i=me@fromdisposition.org; s=20261012; h=from:subject:message-id;
- bh=F+1edjPyXPx/GtuJyC7TlMtmro3TTUtb1nslszP3rYY=;
- b=qD2If7P8EdJwPhDFtu9LXo1lJkMkvRELAv1q8tk9MOpE2Km0wHEfFFEsHXhLwxgvj666GrKMf
- GrBCBcXGfGPCZ0d3xp8f184KjKnV96jcKQXlc9GuZCar3mI1baig88L
-X-Developer-Key: i=me@fromdisposition.org; a=ed25519;
- pk=S0QFlGq1BQEaAtPPdAH8YKEOXMeRuSkTgctXuvtU+1Y=
-X-Endpoint-Received: by B4 Relay for me@fromdisposition.org/20261012 with
- auth_id=1163
-X-Original-From: Demeter Barna <me@fromdisposition.org>
-Reply-To: me@fromdisposition.org
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA0MiBTYWx0ZWRfX4ODSPRzlAcRI
+ AmbZYHt1xmTib1p1XE8/i5vuCEypTDa9U0l/V+cniQwdy0Db7/hKfAnODGubWcRfapXSrrCMSAD
+ mblbW4/4nx22eJy2rS3D7mUXjKtzNdc=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA0MiBTYWx0ZWRfX0v73XkKpRW2E
+ GcS/L+VehMlYrpuDuVbCVvo63an1/6wz4TTHrhKZ+gsybY8S2kx+dIRwx+MVVW776mh1eMZLm8L
+ vbWpwk5sIR6geZ3wXqHZTWnGs0qVxLpZQVm/f0F06AA+TzSvFw3v5JVLVkj4+j1GbeMl0Ar6+et
+ 1GC7zZ3+8/evflCrpbBJdVXILu84op0kzr32eECeF29Db6RcCXzm1c49ZfnY8Hj9qshjX2rdeE1
+ tDYY9vGitfmqtDGiMjO0iwNHxWws9PkJWiqI8bnIAa5w6IIuDzvkRvFxz9E6dacHck5aNCLfipo
+ uXWG/XkFKt4rtkJ52cmq7F6ZxgHn5hYYQrgSBEy+lqPW1pV7xtL6NUva/NrRIzbgj9A/BcBgwsV
+ VMHDu0cz7bF+6T5fko8R6cf6laS38pwz4LA7MpvEygf3KB7+hdKOZmuhKMrC9o8JlH50Wah8eN2
+ zMVwgD7OHoRFai5Ikgw==
+X-Proofpoint-ORIG-GUID: XDhd1lp2kk1Vg2CEJ6yyhkV5566BYeFA
+X-Authority-Analysis: v=2.4 cv=IOCXmQvG c=1 sm=1 tr=0 ts=6b23bb9f cx=c_pps
+ a=cFYjgdjTJScbgFmBucgdfQ==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8
+ a=UxMjNYCKWrB1EWhFOVcA:9 a=scEy_gLbYbu1JhEsrz4S:22
+X-Proofpoint-GUID: XDhd1lp2kk1Vg2CEJ6yyhkV5566BYeFA
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0
+ adultscore=0 impostorscore=0 priorityscore=1501 malwarescore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170042
 
-From: Demeter Barna <me@fromdisposition.org>
+qcom_iommu_init_domain() enables the domain's context banks one by one.
+If qcom_scm_restore_sec_cfg() fails for a later context, the error path
+frees the page tables and clears qcom_domain->iommu, but the earlier
+contexts are left enabled with TTBR0 pointing at the freed tables and
+with ctx->domain still set. The hardware can then walk freed memory,
+and a later attach sees a stale ctx->domain.
 
-Add the LPASS RX, TX and VA macros, the RX and TX SoundWire controllers
-with their audio CSR resets, and the LPI pin states for SoundWire and
-the DMICs.
+Disable the contexts that were already programmed and clear their
+domain pointer before freeing the page tables.
 
-The port tables have one entry per port reported in SWRM_COMP_PARAMS
-(RX: 6 out, 1 in; TX: 4 in). The RX values are from the downstream
-SM8350 table (lahaina-port-config.h), the TX values from SM8450, which
-has the same TX macro and three TX data lanes. The macros are clocked
-from the TX core clock, as on SM8250.
-
-The SoundWire pin states are on the controllers, as on SM8450 and later,
-with the pin settings of SM8550 and the downstream SM8350 boards.
-
-Signed-off-by: Demeter Barna <me@fromdisposition.org>
+Fixes: 0ae349a0f33f ("iommu/qcom: Add qcom_iommu")
+Signed-off-by: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
 ---
-Changes in v2:
-- One entry per line in clock-names and interrupt-names
-- Rebased on next-20261216
-- The other six patches of v1 are applied; only this one is resent
-- Link to v1: https://patch.msgid.link/20261104-b4-sm8350-sound-v1-0-4c872df294fa@fromdisposition.org
----
- arch/arm64/boot/dts/qcom/sm8350.dtsi | 207 +++++++++++++++++++++++++++++++++++
- 1 file changed, 207 insertions(+)
+Found by reading the code with the help of an LLM.
 
-diff --git a/arch/arm64/boot/dts/qcom/sm8350.dtsi b/arch/arm64/boot/dts/qcom/sm8350.dtsi
-index a4ef0cd7f..cb83645fe 100644
---- a/arch/arm64/boot/dts/qcom/sm8350.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm8350.dtsi
-@@ -9,6 +9,7 @@
- #include <dt-bindings/clock/qcom,dsi-phy-28nm.h>
- #include <dt-bindings/clock/qcom,gcc-sm8350.h>
- #include <dt-bindings/clock/qcom,gpucc-sm8350.h>
-+#include <dt-bindings/clock/qcom,lpassaudiocc-sc7280.h>
- #include <dt-bindings/clock/qcom,rpmh.h>
- #include <dt-bindings/clock/qcom,sm8350-videocc.h>
- #include <dt-bindings/dma/qcom-gpi.h>
-@@ -2388,6 +2389,144 @@ compute-cb@5 {
- 			};
- 		};
+ drivers/iommu/arm/arm-smmu/qcom_iommu.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/iommu/arm/arm-smmu/qcom_iommu.c b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
+index e5af6de4bda4..4652029e75a3 100644
+--- a/drivers/iommu/arm/arm-smmu/qcom_iommu.c
++++ b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
+@@ -257,7 +257,7 @@ static int qcom_iommu_init_domain(struct iommu_domain *domain,
+ 			ret = qcom_scm_restore_sec_cfg(qcom_iommu->sec_id, ctx->asid);
+ 			if (ret) {
+ 				dev_err(qcom_iommu->dev, "secure init failed: %d\n", ret);
+-				goto out_clear_iommu;
++				goto out_unwind_ctx;
+ 			}
+ 			ctx->secure_init = true;
+ 		}
+@@ -313,6 +313,15 @@ static int qcom_iommu_init_domain(struct iommu_domain *domain,
+ 	mutex_unlock(&qcom_domain->init_mutex);
  
-+		rxmacro: codec@3200000 {
-+			compatible = "qcom,sm8350-lpass-rx-macro",
-+				     "qcom,sm8250-lpass-rx-macro";
-+			reg = <0 0x03200000 0 0x1000>;
+ 	return 0;
++out_unwind_ctx:
++	while (i--) {
++		struct qcom_iommu_ctx *ctx = to_ctx(qcom_domain, fwspec->ids[i]);
 +
-+			clocks = <&q6afecc LPASS_CLK_ID_TX_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+				 <&q6afecc LPASS_CLK_ID_TX_CORE_NPL_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+				 <&q6afecc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+				 <&q6afecc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+				 <&vamacro>;
-+			clock-names = "mclk",
-+				      "npl",
-+				      "macro",
-+				      "dcodec",
-+				      "fsgen";
-+
-+			#clock-cells = <0>;
-+			clock-output-names = "mclk";
-+			#sound-dai-cells = <1>;
-+
-+			status = "disabled";
-+		};
-+
-+		swr1: soundwire@3210000 {
-+			compatible = "qcom,soundwire-v1.6.0";
-+			reg = <0 0x03210000 0 0x2000>;
-+			interrupts = <GIC_SPI 155 IRQ_TYPE_LEVEL_HIGH>;
-+			interrupt-names = "core";
-+
-+			clocks = <&rxmacro>;
-+			clock-names = "iface";
-+			resets = <&lpass_audiocc LPASS_AUDIO_SWR_RX_CGCR>;
-+			reset-names = "swr_audio_cgcr";
-+			label = "RX";
-+
-+			pinctrl-0 = <&rx_swr_active>;
-+			pinctrl-names = "default";
-+
-+			qcom,ports-sinterval =		/bits/ 16 <0x03 0x1f 0x1f 0x07 0x00 0x18f 0xff>;
-+			qcom,ports-offset1 =		/bits/ 8 <0x00 0x00 0x0b 0x01 0x00 0x00 0xff>;
-+			qcom,ports-offset2 =		/bits/ 8 <0x00 0x00 0x0b 0x00 0x00 0x00 0xff>;
-+			qcom,ports-hstart =		/bits/ 8 <0xff 0x03 0xff 0xff 0xff 0x08 0xff>;
-+			qcom,ports-hstop =		/bits/ 8 <0xff 0x06 0xff 0xff 0xff 0x08 0xff>;
-+			qcom,ports-word-length =	/bits/ 8 <0x01 0x07 0x04 0xff 0xff 0x0f 0xff>;
-+			qcom,ports-block-pack-mode =	/bits/ 8 <0xff 0x00 0x01 0xff 0xff 0x00 0xff>;
-+			qcom,ports-block-group-count =	/bits/ 8 <0xff 0xff 0xff 0xff 0x00 0x00 0xff>;
-+			qcom,ports-lane-control =	/bits/ 8 <0x01 0x00 0x00 0x00 0x00 0x00 0xff>;
-+
-+			#address-cells = <2>;
-+			#size-cells = <0>;
-+			#sound-dai-cells = <1>;
-+
-+			status = "disabled";
-+		};
-+
-+		txmacro: codec@3220000 {
-+			compatible = "qcom,sm8350-lpass-tx-macro",
-+				     "qcom,sm8450-lpass-tx-macro";
-+			reg = <0 0x03220000 0 0x1000>;
-+
-+			clocks = <&q6afecc LPASS_CLK_ID_TX_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+				 <&q6afecc LPASS_CLK_ID_TX_CORE_NPL_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+				 <&q6afecc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+				 <&q6afecc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+				 <&vamacro>;
-+			clock-names = "mclk",
-+				      "npl",
-+				      "macro",
-+				      "dcodec",
-+				      "fsgen";
-+
-+			#clock-cells = <0>;
-+			clock-output-names = "mclk";
-+			#sound-dai-cells = <1>;
-+
-+			status = "disabled";
-+		};
-+
-+		swr2: soundwire@3230000 {
-+			compatible = "qcom,soundwire-v1.6.0";
-+			reg = <0 0x03230000 0 0x2000>;
-+			interrupts-extended = <&intc GIC_SPI 166 IRQ_TYPE_LEVEL_HIGH>,
-+					      <&pdc 130 IRQ_TYPE_LEVEL_HIGH>;
-+			interrupt-names = "core",
-+					  "wakeup";
-+
-+			clocks = <&txmacro>;
-+			clock-names = "iface";
-+			resets = <&lpass_audiocc LPASS_AUDIO_SWR_TX_CGCR>;
-+			reset-names = "swr_audio_cgcr";
-+			label = "TX";
-+
-+			pinctrl-0 = <&tx_swr_active>;
-+			pinctrl-names = "default";
-+
-+			qcom,ports-sinterval-low =	/bits/ 8 <0x01 0x01 0x03 0x03>;
-+			qcom,ports-offset1 =		/bits/ 8 <0x00 0x00 0x01 0x01>;
-+			qcom,ports-offset2 =		/bits/ 8 <0x00 0x00 0x00 0x00>;
-+			qcom,ports-hstart =		/bits/ 8 <0xff 0xff 0xff 0xff>;
-+			qcom,ports-hstop =		/bits/ 8 <0xff 0xff 0xff 0xff>;
-+			qcom,ports-word-length =	/bits/ 8 <0xff 0xff 0xff 0xff>;
-+			qcom,ports-block-pack-mode =	/bits/ 8 <0xff 0xff 0xff 0xff>;
-+			qcom,ports-block-group-count =	/bits/ 8 <0xff 0xff 0xff 0xff>;
-+			qcom,ports-lane-control =	/bits/ 8 <0x01 0x02 0x00 0x00>;
-+
-+			#address-cells = <2>;
-+			#size-cells = <0>;
-+			#sound-dai-cells = <1>;
-+
-+			status = "disabled";
-+		};
-+
-+		lpass_audiocc: clock-controller@32a9000 {
-+			compatible = "qcom,sm8350-lpassaudiocc";
-+			reg = <0 0x032a9000 0 0x1000>;
-+			#clock-cells = <1>;
-+			#reset-cells = <1>;
-+		};
-+
-+		vamacro: codec@3370000 {
-+			compatible = "qcom,sm8350-lpass-va-macro",
-+				     "qcom,sc7280-lpass-va-macro";
-+			reg = <0 0x03370000 0 0x1000>;
-+
-+			clocks = <&q6afecc LPASS_CLK_ID_TX_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+				 <&q6afecc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+				 <&q6afecc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>;
-+			clock-names = "mclk",
-+				      "macro",
-+				      "dcodec";
-+
-+			#clock-cells = <0>;
-+			clock-output-names = "fsgen";
-+			#sound-dai-cells = <1>;
-+
-+			status = "disabled";
-+		};
-+
- 		lpass_tlmm: pinctrl@33c0000 {
- 			compatible = "qcom,sm8350-lpass-lpi-pinctrl";
- 			reg = <0 0x033c0000 0 0x20000>,
-@@ -2400,6 +2539,74 @@ lpass_tlmm: pinctrl@33c0000 {
- 			gpio-controller;
- 			#gpio-cells = <2>;
- 			gpio-ranges = <&lpass_tlmm 0 0 15>;
-+
-+			dmic01_default: dmic01-default-state {
-+				clk-pins {
-+					pins = "gpio6";
-+					function = "dmic1_clk";
-+					drive-strength = <8>;
-+					output-high;
-+				};
-+
-+				data-pins {
-+					pins = "gpio7";
-+					function = "dmic1_data";
-+					drive-strength = <8>;
-+					input-enable;
-+				};
-+			};
-+
-+			dmic23_default: dmic23-default-state {
-+				clk-pins {
-+					pins = "gpio8";
-+					function = "dmic2_clk";
-+					drive-strength = <8>;
-+					output-high;
-+				};
-+
-+				data-pins {
-+					pins = "gpio9";
-+					function = "dmic2_data";
-+					drive-strength = <8>;
-+					input-enable;
-+				};
-+			};
-+
-+			rx_swr_active: rx-swr-active-state {
-+				clk-pins {
-+					pins = "gpio3";
-+					function = "swr_rx_clk";
-+					drive-strength = <2>;
-+					slew-rate = <1>;
-+					bias-disable;
-+				};
-+
-+				data-pins {
-+					pins = "gpio4", "gpio5";
-+					function = "swr_rx_data";
-+					drive-strength = <2>;
-+					slew-rate = <1>;
-+					bias-bus-hold;
-+				};
-+			};
-+
-+			tx_swr_active: tx-swr-active-state {
-+				clk-pins {
-+					pins = "gpio0";
-+					function = "swr_tx_clk";
-+					drive-strength = <2>;
-+					slew-rate = <1>;
-+					bias-disable;
-+				};
-+
-+				data-pins {
-+					pins = "gpio1", "gpio2", "gpio14";
-+					function = "swr_tx_data";
-+					drive-strength = <2>;
-+					slew-rate = <1>;
-+					bias-bus-hold;
-+				};
-+			};
- 		};
- 
- 		gpu: gpu@3d00000 {
-
----
-base-commit: 7689e5ba871e9f586cf016f475187f3a31f645bd
-change-id: 20261104-b4-sm8350-sound-eab29042cf89
-
-Best regards,
---  
-Demeter Barna <me@fromdisposition.org>
-
++		if (!ctx->secured_ctx)
++			iommu_writel(ctx, ARM_SMMU_CB_SCTLR, 0);
++		ctx->domain = NULL;
++	}
++	free_io_pgtable_ops(pgtbl_ops);
+ out_clear_iommu:
+ 	free_io_pgtable_ops(pgtbl_ops);
+ 	qcom_domain->iommu = NULL;
+-- 
+2.34.1
 
