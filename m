@@ -1,89 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797589496;
-	b=P3A8ks0ewcgHM4EkqGv5krBb1vAuJJQYlOw5lbNZ89UJkxExj3itoZ5cbdLoPSbEwH8H
-	 Q22UPbGBV/CBJwDX3tl6eX7+zEdchIB9ecsRbfPQIzIgBEJxpxbbfqfg3/4oN/ddqexZi
-	 c6OPaIparUG5ucEvFHh3QNWD8jXsqtRQdXcE+Dzz+GCdiuPzL153I5So7aF5Hkgn/1B0B
-	 cHGc/H8JDXCoJj75OCk6QdEeHIbhDneYhdEMBNExGgym/gIbnidx9eii4JDFUTmRC28Od
-	 aDWIVvDEjMUPOQR45IBhGv4ezmtbndATHoDww2BJSZZ2/LheoovLQ+2T9DOVl8xhhiw==
+	t=1797589784;
+	b=WAllJSk5liWNooQUzPqt0zzsZ3srLXLJp8R+VPzchjSjcrQbz5rARxmlJGjZorzgWtSD
+	 wDmFdgYPWsSxbW5z92bU5OixGYlASOkeC68vLYCJIIUoIgNzFG3z3ufkDGTN59zLQ+CWf
+	 9I4ay1Gc1/CNntRctuTSrQsaWVOPSGHdOw9F2kCqXLYJgWEhXXCyeTQYqXh+fopt+LHkP
+	 +nK/nDDbVxPoZBL0c9S2OCeF8sxOwenYxjzXKB+63lLL3aC1WP3SBtFkqw4LaGTgHTpCO
+	 kfMG/oYXrStiWrNC+/jAFl4me0EV7+BRGICViFJi5L/szJlAmKLQYHtQ4RigzogHVjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589496;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=GweaVSiPzzvi6st5EHb8/MP5ueihrHM14VDT1UA01Uw=;
-	b=LJM3/ZubT/oJWd8X/lOKLwbCiGzKc0JhsJN776WVGtBgQzomtT92OPYB4stzF5iqjsER
-	 OV0bB8yjX/58ADBCX40vLFTfk/F0egdmRncexv7lG0miMGAS1kzQICOHACvlV3zvreYzh
-	 d1oEfn5SmMF8pgmq1ADOwBwanzYIhHOsmhAktXVgT0EVUBXsLLXKvap/iZyE0Uf5Nzj9u
-	 oqg+hs6pVvXtuXvPHEyRns61/Op91WhZLhtNa1NePZVzOWsFHzXfyYs6HApfrtw0NZ9J0
-	 1O58Tdly4EFNUDAIhxDGpPZdWWKcDE8Cd3COdrSc1SC/l9chDpZ2JTYrr4fvc1p0seA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589784;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=ceNNHscxmbRaITAO7iB+3bWGYPkXGp5qiQKck9Pq1s8=;
+	b=curIrzy7iOu9943QqsTiKi3C8E96C7jFxchpzrzHzRpzA7dT/kC2ClP+jDmztgTGo1W8
+	 3nbwP1MG16jK+GY1jICtI0aydi4CISDsr1p5YlVms5GVrxkyaBCQdpKISDSgTMsnqQ/FA
+	 7HYZpovGCkpWxVnbF0q6u4qhKFDPBQT1Y0vhYje3vDbfVlrEzWlfwpcH1/zaUwkyTlAkN
+	 u7ap96XXMW4JwjQB2659eqSnqcw36I6/u2oxNOj/7pCxxr776PcGaoEccHZHvBme8hxV1
+	 JIL0SAh0Deqgl1T5mijRv16aaolhV52F+/bQ5zQ9XE/hoYiC5cV0dSSqNnpDR6sUfNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=aNyamOhD;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nI5Hq325;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="Wrv93/fV";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F33E5606A684
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 10:24:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F33E5606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C426606A32F
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 10:29:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C426606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=aNyamOhD
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so15195745e9.3
-        for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 02:24:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nI5Hq325;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Wrv93/fV
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7Q8Gw2015403
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 10:29:42 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=ceNNHscxmbRaITAO7iB+3b
+	WGYPkXGp5qiQKck9Pq1s8=; b=nI5Hq325flcpMh1NJbl4rVb9pcrK/i6QirIArF
+	ELKNeLejn21MNvx3rYr64CCJlxy8Fam9aNYCumjE8ljBtpFE/W72P/w5o/LSRV2C
+	4ZW1wTqMJXLbUzJyNEsiUw8vlPGORDaq+GFk8HwlAOyDaeIvxEJwe8XsBRgOjZYP
+	IEKg400REQunN83CR8yLh6NcCogUx7G5j778RTGZ5kDQXe/o+uNn+aI8ZjGvT1lT
+	VLY27FglBhZTrJCyG/epB7UU3H+xDBtJoO48sb925qvzKm32vnXzzJ3z7S3Y6Kqh
+	z4fFDsAP6lMzsby68cT3Qv5XKBEDJJrrWvSdPpxUuF2SZHYw==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7ab79c-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 10:29:42 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-95041ca2e02so157877285a.0
+        for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 02:29:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797589493; x=1798194293; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GweaVSiPzzvi6st5EHb8/MP5ueihrHM14VDT1UA01Uw=;
-        b=aNyamOhDY3IZ73cPORVNRiLSBz8F5QWmC7zJ7mqzVvG3OrWW6Cl752YvGujAO0YjE8
-         vJTatMpOHyo3Xl1GueXy4/9xbpAtvapn2uELRieppZl2wdDt41g2wGQgsbjqiQw/3Ou0
-         rtRNK+pNA4wzDCjXCXKVZYdysiZF7F9lLOVm/TfMybatRhMM0buVM0TRbMRkt31geLov
-         /KxTDMx5SHB7BUxLLaTBVHgqtgzz3oqIWKWP9bJ+iP5xDs6CC9JOyhD5BxqB+7MNSyEH
-         1NOcd6OygoVnN8EeKNTDHEZSgPlBAtl3j0ER1947yAVdCuolK09D3XTr6TQnpy8Q9Otu
-         KrLA==
+        d=oss.qualcomm.com; s=google; t=1797589782; x=1798194582; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ceNNHscxmbRaITAO7iB+3bWGYPkXGp5qiQKck9Pq1s8=;
+        b=Wrv93/fVTZtpGOM8cwpT/eN33BMF+cJlY88fJXRmAXxqOaqY7KUTIPVwg7xwpKhlmo
+         5DFlPPWvTlmj+5BaaHjepwZIZVDk++bCzjVHLFtqlk3Kh/8AdvxFyDAVxWNA1KlTHD/r
+         kOxmO7nTBwPUae4ndhqjpaQOedMTtOeRMo5aqzh1tn8dlTyxmQeSSK81gs/bJ0eL5BHp
+         pWhQiqE1EnE1XcGZE+2rjNA09r/verhK5VqQnHw5HzJuFeVgQ4iH5FUvRKk4HPpoTdfD
+         OMNyzIsdgqn8Fjo7U5TCY8DnLMa9TwIBbB6P6iVExNOYH9luAcatJoGzi0SZfchmvQwy
+         jT3Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797589493; x=1798194293;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GweaVSiPzzvi6st5EHb8/MP5ueihrHM14VDT1UA01Uw=;
-        b=PVcdfFy1K7tvfSpiU9W/reDYsRCP/qSn/9jyDNXZfsZE1F3x2T6q6thT4lJ3NE4HPM
-         QkqCmIFisB5FJlmI2coetydTCqcWdlWIliXb+fI5f3kxX7rrYTTMB0PxJ73WM88yo64c
-         x2eEhuWM5h5WCkYifqfT54ki9ft7jcbw7D/tBrte7wmJ1bnMNX269KRXs969rU+JYfqB
-         +cPWF8njGR1NIcc+EpkOPA6AAg7Yhi7QOKJXx3h/26sudyGTMTTim5zezcGcHT7MRABk
-         kUkiovcAUEq9XwVT8oodMWG32bnUjz7eub6EViVTyV5LPHyhzjwWL3/D/jqTFnYWkkp3
-         M4Yg==
-X-Gm-Message-State: AB4q+uFZDxoGDG8/lIi6qRvTz7Hb/wg4EaM1z02iUgqPYtmnkFb3A2+z
-	Z53atBJ+EZe6IiUcwzQeRjX0Rkg2pg+YMLZObWYMYyE6gZtA20oTyWyxubdJUlPttCw=
-X-Gm-Gg: AZFdTZdBnR2ZAiD8B7NbaIpKmM4SeI+gb1mJh5Yls8TTxT1Xt406iuRjHueTONMa5do
-	uwNt9Lmjc7k+KBJZ8VOFAwnyliS6wUCsRShxRHIp4ZDhVPwP4bsfD2x5LxZCeaXZ+POPEQ/sW3m
-	d3+TLsqeqJb6fSR7Kca1VMV/FzAHiEIxDqQr2sEtc6zgXUxeadBHkt4UnR2ohSWjpRgTfam2eUq
-	74JCRd4a5NsO9nBa2xRmb5OLb+DgDNWrNeljjoEebv3ceRaTG57PkP9DQUNXxNKZF2XtX985vKA
-	GutuebCuvIcaMePPSPL9z+obxUfJvpoLvCQlby+xO1Da/YWga5HRFOZ3sHGTquMRTKbyG+v4YUB
-	s/F2E75Pyr09BxKJA3DBtDdSL8DIbWJgPUeS+IRNT2vAEplSBvlSMxXM3qyNMM43lCgAbvGIsKn
-	YIJ9Wym4EantfhWEYwIfoAnWhv4x1zPUWTDHAY7ztSPFFYWUOo+2XxdJxGFq/wVbIyuVJvTY7JV
-	LPDt1zxwzy4IwiVbIau4aQL3nRmaWTt7R0e/R6TzYpazJcRDUsS6Xl+TaRHCKqgUD6/H0NGSshr
-	mO7R6xUqWXhHLZb6Rpdef4HSDp2IwPq0IbWaD2caoQfcAXEA4+do5ON0/AM3MrgttAu42paukeh
-	VdD9mzuMMH1xFMgRh
-X-Received: by 2002:a05:600d:82e7:b0:4bd:8377:c249 with SMTP id 5b1f17b1804b1-4bd9df4bc21mr94019115e9.3.1797589492986;
-        Fri, 18 Dec 2026 02:24:52 -0800 (PST)
-Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:52eb:f6ff:feb3:451a])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea58396485sm18950828f8f.8.2026.12.18.02.24.52
+        d=1e100.net; s=20260707; t=1797589782; x=1798194582;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ceNNHscxmbRaITAO7iB+3bWGYPkXGp5qiQKck9Pq1s8=;
+        b=slOWXgSlGDM/iMKyliEnZVi9WfTwHp/FaHwkiPWMjpoxSX07moOLgE1LhEHvISTLuD
+         izq/qP1uquDP4kFi5ZuWbYZyRlbtKLVlupR+F1/ngYIXRfgRiNfh+StNoxvGVS6C39GR
+         0CkZquU/bO3l7Z6tn+VSUzKr8wgkHkjSQpkwnOv4rpIl3GAVpiSystBvnTWJyViXjE1P
+         1pipvhe69rGEDA+gi/hoLaOeV3P0g9n6IHLt1Op3qCx8HdUJWVJSJ1/o4AW13jBOU8lv
+         XNfIjhWYfmNdcBIv/AOy5PUmJTUhO/uwmQe8t6DOVtZMW3l+rxboAsI2FAE1gM+Wujp2
+         yEuA==
+X-Gm-Message-State: AB4q+uEYIOCAFVZ7UVPXW8et+rZcdRUB2ZkEquam90eUZcvarMWXZ1yI
+	kcOpX73AeR014Bv5IthSs1cXbnxbXgdP2kFWHD8Fkudt6p5B2K42OzXNbjfrdPe25YjvfaIF1D2
+	Fwt9k+16lnjxGqOu/kYdu7izT96uJwtdi7cNB55bECUOES4gtXkmF7wo9Sagac1TWtRgS
+X-Gm-Gg: AZFdTZfkSVUDzMyZ73epLXBS/sTyDoaeOfwd1LwsDd2BAN0GHPy+Wzekpp/WN+Bo+mi
+	631v8Jz3sOQBjIiHGUtpNdTpUhNRJUAPu+ucw9BRage850vte9hxODwW4CsGU0hP0upNsGwNF+O
+	IYBLwZxoA5W2LaJ5WnUx4Oz2UrgEPtfxdhQU4Fq1svk0qdLNh4ifTN3UyKXUdCTkKoOK5XE6KjV
+	arVQ2Y50dO6ipEWAQ696FYiFJfMPMy2t38zVPUs9IgXW/N1RL6/RKmnxP5mk9IqE7djtrzZRbPa
+	+Xqx1b269YdmdDJa90YabAaDjJLPn6va7hkcAbRUD+ip7r22l1xxo2zZ4HQVu951p65pzzKuQui
+	344gVKbQsDldFxsfRWJcOSRx6w8SYaBAewz+zjEnU2EYccBclCB3SgMWaBrm7GZrWqvCj+JAcXY
+	GjfDAfW139+1VwjbT7S6MJFk05Lr/oqPEkVN61Dg3KNdSbVfv4KWHIuX+uuhjECsrVSkVQsaKz6
+	A==
+X-Received: by 2002:a05:620a:6489:b0:94c:b159:dd2b with SMTP id af79cd13be357-94f13e1cba4mr759373985a.78.1797589781561;
+        Fri, 18 Dec 2026 02:29:41 -0800 (PST)
+X-Received: by 2002:a05:620a:6489:b0:94c:b159:dd2b with SMTP id af79cd13be357-94f13e1cba4mr759371985a.78.1797589781133;
+        Fri, 18 Dec 2026 02:29:41 -0800 (PST)
+Received: from brgl-qcom.local (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46d19f1sm20585215e9.2.2026.12.18.02.29.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 02:24:52 -0800 (PST)
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Date: Fri, 18 Dec 2026 11:24:47 +0100
-Subject: [PATCH 3/5] arm64: dts: qcom: sm8650: move Gunyah related nodes to
- sm8650-gunyah.dtsi
+        Fri, 18 Dec 2026 02:29:40 -0800 (PST)
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: [PATCH v2 0/3] clk: qcom: tcsrcc-seca: fix the naming convention
+Date: Fri, 18 Dec 2026 11:29:34 +0100
+Message-Id: <20261218-seca-tcsrcc-fix-name-v2-0-b2c23a755b4d@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -95,1858 +116,108 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-topic-sm8650-deckard-audio-v1-3-4ea2d74eea09@linaro.org>
-References: <20261218-topic-sm8650-deckard-audio-v1-0-4ea2d74eea09@linaro.org>
-In-Reply-To: <20261218-topic-sm8650-deckard-audio-v1-0-4ea2d74eea09@linaro.org>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Neil Armstrong <neil.armstrong@linaro.org>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=47645;
- i=neil.armstrong@linaro.org; h=from:subject:message-id;
- bh=T2trv67jJ350mnfaID24j0LrL+P55cMmtXYq6UMxMok=;
- b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrJQnw5GV3dPPnZh6qEO0NhNGF0RFjEV2G0YGSxh8/
- 89HRnBaJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCayUJ8AAKCRB33NvayMhJ0YrpD/
- 0fhEBrRcpiUbUYak27Th3ibI9dvUg8IawYVDrHRW4XI7FMph2Wt3u+0I35E2eV0Cz9m/SBY2TUbH3C
- DZ+G7JmqAoWe4FyKSTGYrnviVFWR9WEA/6qLjgleFgRHJb4shva9dG++hlcQQAWFdiefVE7dTUnA6W
- 1OebkRnVVu038heDXTXwqM3oXvmLeZcJxlIl/W9hmuFGdiSbRwspF1Vrxsz7zgX0HyYYJ0Aq9Dkge3
- ztbDmxT95aewA+5TFAnQx5XFZGlUpR1YZJJI6/vuW9HKLfEAy05df6P1jR9Jffol2rCvAM3oYfCSle
- VzqGkIh7QZAlBWawq8cb0iY/hQkaozzyMSEXZHvwM9uVc81QWHAdpiu8md1oPQCY34c/TXOKY3RNmr
- Aix4fFXgXlH7VbaqGB+uKF5Ws/wKEF0Y1uxCxe8tvF/08Zp36D0/Dx8gN6zglSbF4EBlxJlqGApZSm
- HDGowu1TlsOyuz+HLi0ACuW/00eCK08CkJMBwzoG6IO2K0bNfaJrQ8WRoFcEESmZx+fmd9d0dsC1AX
- 9/u1W72N3A8iRfMhtdqPw09+r+f2k+2R0UQkSzIwjpOeycK2cV7viK6k5YGQz+6Hr0aBtXl7SAlV8r
- e4ZJVfqqQsXROSHU7izehUIyT/J/urPZIFL4qd55O2qXXiG9j/Gk7i2ba1ig==
-X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
- fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
+X-B4-Tracking: v=1; b=H4sIAA4LJWsC/4WNwQ6CMBBEf4Xs2SXtCkg8+R+GQ7Mu0kSodLHRE
+ P7dyg94meTNZGZWUIleFM7FClGSVx+mDHQogAc33QX9LTOQocaSrVGFHS6skRl7/8bJjYIswm1
+ fiSGqIFefUXK2z167zIPXJcTP/pLsz/0zmCwadGRNI7Xtj6f2ElTL+eUeHMaxzALdtm1foErRn
+ 78AAAA=
+X-Change-ID: 20261215-seca-tcsrcc-fix-name-ceec8f4e0224
+To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Tyler Baker <tyler.baker@oss.qualcomm.com>, Lee Jones <lee@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+        devicetree@vger.kernel.org, mfd@lists.linux.dev,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        Pankaj Patil <pankaj.patil@oss.qualcomm.com>,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1745;
+ i=bartosz.golaszewski@oss.qualcomm.com; h=from:subject:message-id;
+ bh=6/f/Fcs6W9mkwEkv0IVMkhRjfWZHdmKqhwqas62qNlY=;
+ b=owEBbQKS/ZANAwAKAQWdLsv/NoTDAcsmYgBrJQsRgbCU732SkklkHDagGwfvobo/670MKFSrw
+ bp30ZWn/cmJAjMEAAEKAB0WIQSR5RMt5bVGHXuiZfwFnS7L/zaEwwUCayULEQAKCRAFnS7L/zaE
+ w6HoD/0akh4sZHoce6kGCLzBC1V3Q9EOT7k0d6N1+d/OHgefuPSiBKxhVwqO4HxpMxNg7Pz4PGo
+ Q1/IaKFSNoYVeCjBf+MLOlPQ1jAGQwdYN9iC5BZO3/CfoH/I+bJbC3yDCEzK3Li2csg+aWYgfz+
+ aFs8vosZdvOvaKltWcuL5k6Os9Gi/pkfmSLTdRPUwUSO+QJ7B3v4wfj1g7y9aGDApsDp0Zj+/vb
+ lNK05Nqz0mxEe4oFHb3ugIpRVssxMdbAKwE8nP83w0pUMSDDTFcJTa729w75xVdL4p5bArwKcqF
+ ApoQi4HtIJmLq5yk5IWzb5qO10t6B4GZaKGNtS3Gh6YwtAVfR/xtNohtWCynd5GlLAPu5qlnrxo
+ 4Xj82s/2UTlLqP0aOp9qYPkPV+qaPioxNzbQIT8SJJCbe7A+C3xCdOWXEHPGSJHpQCGJwyB3gX5
+ QzGmYJFmWNsYmYpH8MsOIB4RV40lRgUQi4znAumkFRpR4vFB3n9ljrIWg7KrKzE6iJJiyC43IXy
+ NOBolNopDSUV+RhQv13ndR8U2/6Cuh5ilpeJWf3j4xwhE7pQ37jBv8mxr4OmMzAe8+pK5BTiMwq
+ xI2fhlU7yhU8KTLeCJiIzTtnR8N/yhwwzaFIBnkPaNynaiHFe4BH+A5Ibu7sD5+o6UDHDVjdvQj
+ 5TUuPswNSuQ3rKw==
+X-Developer-Key: i=bartosz.golaszewski@oss.qualcomm.com; a=openpgp;
+ fpr=169DEB6C0BC3C46013D2C79F11A72EA01471D772
+X-Authority-Analysis: v=2.4 cv=feo4WEQF c=1 sm=1 tr=0 ts=6b250b16 cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=bC-a23v3AAAA:8
+ a=EUspDBNiAAAA:8 a=w1aiNCXcH8E5iN5nEnsA:9 a=QEXdDO2ut3YA:10
+ a=NFOGd7dJGGMPyQGDc5-O:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0MSBTYWx0ZWRfXwSDhUqgCfGJW
+ 8thM46sJfzE9zPa0Yv0681A4Id45U32kGLXbelS/6ZKi3NiGy00NY5ktTiooxixKBacR6SuhvDY
+ +zpGF3pZmudsl5RtnMZCGyIVnT4vQUw=
+X-Proofpoint-GUID: 902wOXczHzUHPkegn9Z_UhmHBZ788Zmj
+X-Proofpoint-ORIG-GUID: 902wOXczHzUHPkegn9Z_UhmHBZ788Zmj
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0MSBTYWx0ZWRfX8nw6MyacFamp
+ YHgRndrNbh/+H+taM/ShPX9vAG6Pm6t+Cl+7BHomjKernIFJ7WATufnti/nGhPMFdfNcqTcqcjr
+ 67CVnHcbZnbOmZMdjbPfj+uZ6Ic5ZveEbN6OcKyOtEWwhPI3XtlhJ5VT68nI6Q7Rqt5tKh3Z0Bs
+ +H5ZBhSPhTefTLb7Ha17fuXdAHG3HWPB2clqoHc5qo0Tfekk137x4VJqgvHQhtiqrXWhPiqDJIP
+ at0VPBlGdNqj6gf0EQhS6hL/Q4/9QQ8CyTXuj/Y6Y5lX05//hmjyyJlIG8KPFObSQUAzO5zRxCQ
+ Az3Phgs8HcOkD8pnQdqBcR2Iz/K9EhD4IgWoPoNdIqlOmq2r0ZtxnG7leyQyKcFPTyYBh020Rlx
+ hvs/u2qUgM3pdUUCqGf+An2XPadY39UOwnkiyDEvVieCfUjXxqQ53DYUzzGb5WmiKq708NQUYfB
+ T2dySinJc5wTg4UL4BQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1015 spamscore=0 bulkscore=0 adultscore=0
+ lowpriorityscore=0 impostorscore=0 priorityscore=1501 malwarescore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612180041
 
-The reserved memory map, remoteprocs, SMP2P, IPA, GPU zap shader and the
-q6prm LPASS clocks only apply when booting at EL1 under Gunyah, and
-boards booting Linux at EL2 had to delete them.
+The GCC clock changes for Seca used the "qcom,seca-tcsr" compatible to
+refer to the TCSR *clock controller*. However, on its cousin platform
+Nord, we use "qcom,nord-tcsrcc" to that end while "qcom,nord-tcsr" refers
+to the register block modelled as syscon and provided to the SCM driver.
 
-Move them into sm8650-gunyah.dtsi, included by the EL1 boards, and add
-the direct hardware clocks and power domains to the macros and lpass tlmm.
+Seca too has that syscon so in order to avoid confusion and inconsistent
+naming, rename the TCSR clock controller on Seca to "qcom,seca-tcsrcc"
+and add the syscon compatible: "qcom,seca-tcsr".
 
-Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+The offending changes were queued for v7.5 but aren't in any release yet
+so there's time to fix it. Patches 1 and 2 *must* go into v7.5 while
+patch 3 is v7.6 material.
+
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 ---
- .../boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts      |   1 +
- arch/arm64/boot/dts/qcom/sm8650-gunyah.dtsi        | 817 +++++++++++++++++++++
- arch/arm64/boot/dts/qcom/sm8650-hdk.dts            |   1 +
- arch/arm64/boot/dts/qcom/sm8650-mtp.dts            |   1 +
- arch/arm64/boot/dts/qcom/sm8650-qrd.dts            |   1 +
- arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dts  |  21 -
- arch/arm64/boot/dts/qcom/sm8650.dtsi               | 788 ++------------------
- 7 files changed, 871 insertions(+), 759 deletions(-)
+Changes in v2:
+- Fold the MFD patch adding the TCSR syscon compatible into the series
+  as requested by Krzysztof
+- Rework the commit messages and cover letter
+- Link to v1: https://patch.msgid.link/20261215-seca-tcsrcc-fix-name-v1-0-a2106e51f378@oss.qualcomm.com
 
-diff --git a/arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts b/arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts
-index 69f05bd0169f..ffeb6d0bf7a0 100644
---- a/arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts
-@@ -10,6 +10,7 @@
- #include <dt-bindings/pinctrl/qcom,pmic-gpio.h>
- #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
- #include "sm8650.dtsi"
-+#include "sm8650-gunyah.dtsi"
- #include "pm8550.dtsi"
- #include "pm8550b.dtsi"
- #define PMK8550VE_SID 8
-diff --git a/arch/arm64/boot/dts/qcom/sm8650-gunyah.dtsi b/arch/arm64/boot/dts/qcom/sm8650-gunyah.dtsi
-new file mode 100644
-index 000000000000..d002b745da58
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/sm8650-gunyah.dtsi
-@@ -0,0 +1,817 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) 2026, Linaro Limited
-+ */
-+
-+#include <dt-bindings/sound/qcom,q6dsp-lpass-ports.h>
-+
-+/ {
-+	reserved_memory: reserved-memory {
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+		ranges;
-+
-+		hyp_mem: hyp@80000000 {
-+			reg = <0 0x80000000 0 0xe00000>;
-+			no-map;
-+		};
-+
-+		cpusys_vm_mem: cpusys-vm@80e00000 {
-+			reg = <0 0x80e00000 0 0x400000>;
-+			no-map;
-+		};
-+
-+		/* Merged xbl_dtlog, xbl_ramdump and aop_image regions */
-+		xbl_dt_log_merged_mem: xbl-dt-log-merged@81a00000 {
-+			reg = <0 0x81a00000 0 0x260000>;
-+			no-map;
-+		};
-+
-+		aop_cmd_db_mem: aop-cmd-db@81c60000 {
-+			compatible = "qcom,cmd-db";
-+			reg = <0 0x81c60000 0 0x20000>;
-+			no-map;
-+		};
-+
-+		/* Merged aop_config, tme_crash_dump, tme_log, uefi_log, and chipinfo regions */
-+		aop_tme_uefi_merged_mem: aop-tme-uefi-merged@81c80000 {
-+			reg = <0 0x81c80000 0 0x75000>;
-+			no-map;
-+		};
-+
-+		/* Secdata region can be reused by apps */
-+
-+		smem: smem@81d00000 {
-+			compatible = "qcom,smem";
-+			reg = <0 0x81d00000 0 0x200000>;
-+			hwlocks = <&tcsr_mutex 3>;
-+			no-map;
-+		};
-+
-+		adsp_mhi_mem: adsp-mhi@81f00000 {
-+			reg = <0 0x81f00000 0 0x20000>;
-+			no-map;
-+		};
-+
-+		pvmfw_mem: pvmfw@824a0000 {
-+			reg = <0 0x824a0000 0 0x100000>;
-+			no-map;
-+		};
-+
-+		global_sync_mem: global-sync@82600000 {
-+			reg = <0 0x82600000 0 0x100000>;
-+			no-map;
-+		};
-+
-+		tz_stat_mem: tz-stat@82700000 {
-+			reg = <0 0x82700000 0 0x100000>;
-+			no-map;
-+		};
-+
-+		qdss_mem: qdss@82800000 {
-+			reg = <0 0x82800000 0 0x2000000>;
-+			no-map;
-+		};
-+
-+		qlink_logging_mem: qlink-logging@84800000 {
-+			reg = <0 0x84800000 0 0x200000>;
-+			no-map;
-+		};
-+
-+		mpss_dsm_mem: mpss-dsm@86b00000 {
-+			reg = <0 0x86b00000 0 0x4900000>;
-+			no-map;
-+		};
-+
-+		mpss_dsm_mem_2: mpss-dsm-2@8b400000 {
-+			reg = <0 0x8b400000 0 0x800000>;
-+			no-map;
-+		};
-+
-+		mpss_mem: mpss@8bc00000 {
-+			reg = <0 0x8bc00000 0 0xf400000>;
-+			no-map;
-+		};
-+
-+		q6_mpss_dtb_mem: q6-mpss-dtb@9b000000 {
-+			reg = <0 0x9b000000 0 0x80000>;
-+			no-map;
-+		};
-+
-+		ipa_fw_mem: ipa-fw@9b080000 {
-+			reg = <0 0x9b080000 0 0x10000>;
-+			no-map;
-+		};
-+
-+		ipa_gsi_mem: ipa-gsi@9b090000 {
-+			reg = <0 0x9b090000 0 0xa000>;
-+			no-map;
-+		};
-+
-+		gpu_micro_code_mem: gpu-micro-code@9b09a000 {
-+			reg = <0 0x9b09a000 0 0x2000>;
-+			no-map;
-+		};
-+
-+		spss_region_mem: spss@9b0a0000 {
-+			reg = <0 0x9b0a0000 0 0x1e0000>;
-+			no-map;
-+		};
-+
-+		/* First part of the "SPU secure shared memory" region */
-+		spu_tz_shared_mem: spu-tz-shared@9b280000 {
-+			reg = <0 0x9b280000 0 0x60000>;
-+			no-map;
-+		};
-+
-+		/* Second part of the "SPU secure shared memory" region */
-+		spu_modem_shared_mem: spu-modem-shared@9b2e0000 {
-+			reg = <0 0x9b2e0000 0 0x20000>;
-+			no-map;
-+		};
-+
-+		camera_mem: camera@9b300000 {
-+			reg = <0 0x9b300000 0 0x800000>;
-+			no-map;
-+		};
-+
-+		video_mem: video@9bb00000 {
-+			reg = <0 0x9bb00000 0 0x800000>;
-+			no-map;
-+		};
-+
-+		cvp_mem: cvp@9c300000 {
-+			reg = <0 0x9c300000 0 0x700000>;
-+			no-map;
-+		};
-+
-+		cdsp_mem: cdsp@9ca00000 {
-+			reg = <0 0x9ca00000 0 0x1400000>;
-+			no-map;
-+		};
-+
-+		q6_cdsp_dtb_mem: q6-cdsp-dtb@9de00000 {
-+			reg = <0 0x9de00000 0 0x80000>;
-+			no-map;
-+		};
-+
-+		q6_adsp_dtb_mem: q6-adsp-dtb@9de80000 {
-+			reg = <0 0x9de80000 0 0x80000>;
-+			no-map;
-+		};
-+
-+		adspslpi_mem: adspslpi@9df00000 {
-+			reg = <0 0x9df00000 0 0x4080000>;
-+			no-map;
-+		};
-+
-+		rmtfs_mem: rmtfs@d7c00000 {
-+			compatible = "qcom,rmtfs-mem";
-+			reg = <0 0xd7c00000 0 0x400000>;
-+			no-map;
-+
-+			qcom,client-id = <1>;
-+			qcom,vmid = <QCOM_SCM_VMID_MSS_MSA>;
-+		};
-+
-+		/* Merged tz_reserved, xbl_sc, cpucp_fw and qtee regions */
-+		tz_merged_mem: tz-merged@d8000000 {
-+			reg = <0 0xd8000000 0 0x800000>;
-+			no-map;
-+		};
-+
-+		hwfence_shbuf: hwfence-shbuf@e6440000 {
-+			reg = <0 0xe6440000 0 0x2dd000>;
-+			no-map;
-+		};
-+
-+		trust_ui_vm_mem: trust-ui-vm@f3800000 {
-+			reg = <0 0xf3800000 0 0x4400000>;
-+			no-map;
-+		};
-+
-+		oem_vm_mem: oem-vm@f7c00000 {
-+			reg = <0 0xf7c00000 0 0x4c00000>;
-+			no-map;
-+		};
-+
-+		llcc_lpi_mem: llcc-lpi@ff800000 {
-+			reg = <0 0xff800000 0 0x600000>;
-+			no-map;
-+		};
-+	};
-+
-+	smp2p_adsp: smp2p-adsp {
-+		compatible = "qcom,smp2p";
-+
-+		interrupts-extended = <&ipcc IPCC_CLIENT_LPASS
-+					     IPCC_MPROC_SIGNAL_SMP2P
-+					     IRQ_TYPE_EDGE_RISING>;
-+
-+		mboxes = <&ipcc IPCC_CLIENT_LPASS
-+				IPCC_MPROC_SIGNAL_SMP2P>;
-+
-+		qcom,smem = <443>, <429>;
-+		qcom,local-pid = <0>;
-+		qcom,remote-pid = <2>;
-+
-+		smp2p_adsp_out: master-kernel {
-+			qcom,entry-name = "master-kernel";
-+			#qcom,smem-state-cells = <1>;
-+		};
-+
-+		smp2p_adsp_in: slave-kernel {
-+			qcom,entry-name = "slave-kernel";
-+			interrupt-controller;
-+			#interrupt-cells = <2>;
-+		};
-+	};
-+
-+	smp2p_cdsp: smp2p-cdsp {
-+		compatible = "qcom,smp2p";
-+
-+		interrupts-extended = <&ipcc IPCC_CLIENT_CDSP
-+					     IPCC_MPROC_SIGNAL_SMP2P
-+					     IRQ_TYPE_EDGE_RISING>;
-+
-+		mboxes = <&ipcc IPCC_CLIENT_CDSP
-+				IPCC_MPROC_SIGNAL_SMP2P>;
-+
-+		qcom,smem = <94>, <432>;
-+		qcom,local-pid = <0>;
-+		qcom,remote-pid = <5>;
-+
-+		smp2p_cdsp_out: master-kernel {
-+			qcom,entry-name = "master-kernel";
-+			#qcom,smem-state-cells = <1>;
-+		};
-+
-+		smp2p_cdsp_in: slave-kernel {
-+			qcom,entry-name = "slave-kernel";
-+			interrupt-controller;
-+			#interrupt-cells = <2>;
-+		};
-+	};
-+
-+	smp2p_modem: smp2p-modem {
-+		compatible = "qcom,smp2p";
-+
-+		interrupts-extended = <&ipcc IPCC_CLIENT_MPSS
-+					     IPCC_MPROC_SIGNAL_SMP2P
-+					     IRQ_TYPE_EDGE_RISING>;
-+
-+		mboxes = <&ipcc IPCC_CLIENT_MPSS
-+				IPCC_MPROC_SIGNAL_SMP2P>;
-+
-+		qcom,smem = <435>, <428>;
-+		qcom,local-pid = <0>;
-+		qcom,remote-pid = <1>;
-+
-+		smp2p_modem_out: master-kernel {
-+			qcom,entry-name = "master-kernel";
-+			#qcom,smem-state-cells = <1>;
-+		};
-+
-+		smp2p_modem_in: slave-kernel {
-+			qcom,entry-name = "slave-kernel";
-+			interrupt-controller;
-+			#interrupt-cells = <2>;
-+		};
-+
-+		ipa_smp2p_out: ipa-ap-to-modem {
-+			qcom,entry-name = "ipa";
-+			#qcom,smem-state-cells = <1>;
-+		};
-+
-+		ipa_smp2p_in: ipa-modem-to-ap {
-+			qcom,entry-name = "ipa";
-+			interrupt-controller;
-+			#interrupt-cells = <2>;
-+		};
-+	};
-+};
-+
-+&gpu {
-+	gpu_zap_shader: zap-shader {
-+		memory-region = <&gpu_micro_code_mem>;
-+	};
-+};
-+
-+&iris {
-+	memory-region = <&video_mem>;
-+};
-+
-+&lpass_rxmacro {
-+	clocks = <&q6prmcc LPASS_CLK_ID_RX_CORE_TX_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+		 <&q6prmcc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+		 <&q6prmcc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+		 <&lpass_vamacro>;
-+	clock-names = "mclk",
-+		      "macro",
-+		      "dcodec",
-+		      "fsgen";
-+
-+	/delete-property/ power-domains;
-+	/delete-property/ power-domain-names;
-+
-+	status = "okay";
-+};
-+
-+&lpass_tlmm {
-+	clocks = <&q6prmcc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+		 <&q6prmcc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>;
-+	clock-names = "core",
-+		      "audio";
-+
-+	/delete-property/ power-domains;
-+	/delete-property/ power-domain-names;
-+
-+	status = "okay";
-+};
-+
-+&lpass_txmacro {
-+	clocks = <&q6prmcc LPASS_CLK_ID_TX_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+		 <&q6prmcc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+		 <&q6prmcc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+		 <&lpass_vamacro>;
-+	clock-names = "mclk",
-+		      "macro",
-+		      "dcodec",
-+		      "fsgen";
-+
-+	/delete-property/ power-domains;
-+	/delete-property/ power-domain-names;
-+
-+	status = "okay";
-+};
-+
-+&lpass_vamacro {
-+	clocks = <&q6prmcc LPASS_CLK_ID_TX_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+		 <&q6prmcc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+		 <&q6prmcc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>;
-+	clock-names = "mclk",
-+		      "macro",
-+		      "dcodec";
-+
-+	/delete-property/ power-domains;
-+	/delete-property/ power-domain-names;
-+
-+	status = "okay";
-+};
-+
-+&lpass_wsa2macro {
-+	clocks = <&q6prmcc LPASS_CLK_ID_WSA2_CORE_TX_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+		 <&q6prmcc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+		 <&q6prmcc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+		 <&lpass_vamacro>;
-+	clock-names = "mclk",
-+		      "macro",
-+		      "dcodec",
-+		      "fsgen";
-+
-+	/delete-property/ power-domains;
-+	/delete-property/ power-domain-names;
-+
-+	status = "okay";
-+};
-+
-+&lpass_wsamacro {
-+	clocks = <&q6prmcc LPASS_CLK_ID_WSA_CORE_TX_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+		 <&q6prmcc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+		 <&q6prmcc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+		 <&lpass_vamacro>;
-+	clock-names = "mclk",
-+		      "macro",
-+		      "dcodec",
-+		      "fsgen";
-+
-+	/delete-property/ power-domains;
-+	/delete-property/ power-domain-names;
-+
-+	status = "okay";
-+};
-+
-+&soc {
-+	ipa: ipa@3f40000 {
-+		compatible = "qcom,sm8650-ipa", "qcom,sm8550-ipa";
-+
-+		iommus = <&apps_smmu 0x4a0 0x0>,
-+			 <&apps_smmu 0x4a2 0x0>;
-+		reg = <0 0x3f40000 0 0x10000>,
-+		      <0 0x3f50000 0 0x5000>,
-+		      <0 0x3e04000 0 0xfc000>;
-+		reg-names = "ipa-reg",
-+			    "ipa-shared",
-+			    "gsi";
-+
-+		interrupts-extended = <&intc GIC_SPI 654 IRQ_TYPE_EDGE_RISING 0>,
-+				      <&intc GIC_SPI 432 IRQ_TYPE_LEVEL_HIGH 0>,
-+				      <&ipa_smp2p_in 0 IRQ_TYPE_EDGE_RISING>,
-+				      <&ipa_smp2p_in 1 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "ipa",
-+				  "gsi",
-+				  "ipa-clock-query",
-+				  "ipa-setup-ready";
-+
-+		clocks = <&rpmhcc RPMH_IPA_CLK>;
-+		clock-names = "core";
-+
-+		interconnects = <&aggre2_noc MASTER_IPA QCOM_ICC_TAG_ALWAYS
-+				 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
-+				<&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
-+				 &config_noc SLAVE_IPA_CFG QCOM_ICC_TAG_ACTIVE_ONLY>;
-+		interconnect-names = "memory",
-+				     "config";
-+
-+		qcom,qmp = <&aoss_qmp>;
-+
-+		qcom,smem-states = <&ipa_smp2p_out 0>,
-+				   <&ipa_smp2p_out 1>;
-+		qcom,smem-state-names = "ipa-clock-enabled-valid",
-+					"ipa-clock-enabled";
-+
-+		qcom,gsi-loader = "self";
-+		memory-region = <&ipa_fw_mem>;
-+
-+		sram = <&ipa_modem_tables>;
-+
-+		status = "disabled";
-+	};
-+
-+	remoteproc_mpss: remoteproc@4080000 {
-+		compatible = "qcom,sm8650-mpss-pas";
-+		reg = <0x0 0x04080000 0x0 0x10000>;
-+
-+		interrupts-extended = <&intc GIC_SPI 264 IRQ_TYPE_EDGE_RISING 0>,
-+				      <&smp2p_modem_in 0 IRQ_TYPE_EDGE_RISING>,
-+				      <&smp2p_modem_in 1 IRQ_TYPE_EDGE_RISING>,
-+				      <&smp2p_modem_in 2 IRQ_TYPE_EDGE_RISING>,
-+				      <&smp2p_modem_in 3 IRQ_TYPE_EDGE_RISING>,
-+				      <&smp2p_modem_in 7 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "wdog",
-+				  "fatal",
-+				  "ready",
-+				  "handover",
-+				  "stop-ack",
-+				  "shutdown-ack";
-+
-+		clocks = <&rpmhcc RPMH_CXO_CLK>;
-+		clock-names = "xo";
-+
-+		interconnects = <&mc_virt MASTER_LLCC QCOM_ICC_TAG_ALWAYS
-+				 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
-+
-+		power-domains = <&rpmhpd RPMHPD_CX>,
-+				<&rpmhpd RPMHPD_MSS>;
-+		power-domain-names = "cx",
-+				     "mss";
-+
-+		memory-region = <&mpss_mem>, <&q6_mpss_dtb_mem>,
-+				<&mpss_dsm_mem>, <&mpss_dsm_mem_2>,
-+				<&qlink_logging_mem>;
-+
-+		qcom,qmp = <&aoss_qmp>;
-+
-+		qcom,smem-states = <&smp2p_modem_out 0>;
-+		qcom,smem-state-names = "stop";
-+
-+		status = "disabled";
-+
-+		glink-edge {
-+			interrupts-extended = <&ipcc IPCC_CLIENT_MPSS
-+						     IPCC_MPROC_SIGNAL_GLINK_QMP
-+						     IRQ_TYPE_EDGE_RISING>;
-+
-+			mboxes = <&ipcc IPCC_CLIENT_MPSS
-+					IPCC_MPROC_SIGNAL_GLINK_QMP>;
-+
-+			qcom,remote-pid = <1>;
-+
-+			label = "mpss";
-+		};
-+	};
-+
-+	remoteproc_adsp: remoteproc@6800000 {
-+		compatible = "qcom,sm8650-adsp-pas";
-+		reg = <0x0 0x06800000 0x0 0x10000>;
-+
-+		interrupts-extended = <&pdc 6 IRQ_TYPE_EDGE_RISING>,
-+				      <&smp2p_adsp_in 0 IRQ_TYPE_EDGE_RISING>,
-+				      <&smp2p_adsp_in 1 IRQ_TYPE_EDGE_RISING>,
-+				      <&smp2p_adsp_in 2 IRQ_TYPE_EDGE_RISING>,
-+				      <&smp2p_adsp_in 3 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "wdog",
-+				  "fatal",
-+				  "ready",
-+				  "handover",
-+				  "stop-ack";
-+
-+		clocks = <&rpmhcc RPMH_CXO_CLK>;
-+		clock-names = "xo";
-+
-+		interconnects = <&lpass_lpicx_noc MASTER_LPASS_PROC QCOM_ICC_TAG_ALWAYS
-+				 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
-+
-+		power-domains = <&rpmhpd RPMHPD_LCX>,
-+				<&rpmhpd RPMHPD_LMX>;
-+		power-domain-names = "lcx",
-+				     "lmx";
-+
-+		memory-region = <&adspslpi_mem>, <&q6_adsp_dtb_mem>;
-+
-+		qcom,qmp = <&aoss_qmp>;
-+
-+		qcom,smem-states = <&smp2p_adsp_out 0>;
-+		qcom,smem-state-names = "stop";
-+
-+		status = "disabled";
-+
-+		glink-edge {
-+			interrupts-extended = <&ipcc IPCC_CLIENT_LPASS
-+						     IPCC_MPROC_SIGNAL_GLINK_QMP
-+						     IRQ_TYPE_EDGE_RISING>;
-+
-+			mboxes = <&ipcc IPCC_CLIENT_LPASS
-+					IPCC_MPROC_SIGNAL_GLINK_QMP>;
-+
-+			qcom,remote-pid = <2>;
-+
-+			label = "lpass";
-+
-+			fastrpc {
-+				compatible = "qcom,fastrpc";
-+
-+				qcom,glink-channels = "fastrpcglink-apps-dsp";
-+
-+				label = "adsp";
-+
-+				qcom,non-secure-domain;
-+
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				compute-cb@3 {
-+					compatible = "qcom,fastrpc-compute-cb";
-+					reg = <3>;
-+
-+					iommus = <&apps_smmu 0x1003 0x80>,
-+						 <&apps_smmu 0x1043 0x20>;
-+					dma-coherent;
-+				};
-+
-+				compute-cb@4 {
-+					compatible = "qcom,fastrpc-compute-cb";
-+					reg = <4>;
-+
-+					iommus = <&apps_smmu 0x1004 0x80>,
-+						 <&apps_smmu 0x1044 0x20>;
-+					dma-coherent;
-+				};
-+
-+				compute-cb@5 {
-+					compatible = "qcom,fastrpc-compute-cb";
-+					reg = <5>;
-+
-+					iommus = <&apps_smmu 0x1005 0x80>,
-+						 <&apps_smmu 0x1045 0x20>;
-+					dma-coherent;
-+				};
-+
-+				compute-cb@6 {
-+					compatible = "qcom,fastrpc-compute-cb";
-+					reg = <6>;
-+
-+					iommus = <&apps_smmu 0x1006 0x80>,
-+						 <&apps_smmu 0x1046 0x20>;
-+					dma-coherent;
-+				};
-+
-+				compute-cb@7 {
-+					compatible = "qcom,fastrpc-compute-cb";
-+					reg = <7>;
-+
-+					iommus = <&apps_smmu 0x1007 0x40>,
-+						 <&apps_smmu 0x1067 0x0>,
-+						 <&apps_smmu 0x1087 0x0>;
-+					dma-coherent;
-+				};
-+			};
-+
-+			gpr {
-+				compatible = "qcom,gpr";
-+				qcom,glink-channels = "adsp_apps";
-+				qcom,domain = <GPR_DOMAIN_ID_ADSP>;
-+				qcom,intents = <512 20>;
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				q6apm: service@1 {
-+					compatible = "qcom,q6apm";
-+					reg = <GPR_APM_MODULE_IID>;
-+					#sound-dai-cells = <0>;
-+					qcom,protection-domain = "avs/audio",
-+								 "msm/adsp/audio_pd";
-+
-+					q6apmbedai: bedais {
-+						compatible = "qcom,q6apm-lpass-dais";
-+						#sound-dai-cells = <1>;
-+					};
-+
-+					q6apmdai: dais {
-+						compatible = "qcom,q6apm-dais";
-+						iommus = <&apps_smmu 0x1001 0x80>,
-+							 <&apps_smmu 0x1061 0x0>;
-+					};
-+				};
-+
-+				q6prm: service@2 {
-+					compatible = "qcom,q6prm";
-+					reg = <GPR_PRM_MODULE_IID>;
-+					qcom,protection-domain = "avs/audio",
-+								 "msm/adsp/audio_pd";
-+
-+					q6prmcc: clock-controller {
-+						compatible = "qcom,q6prm-lpass-clocks";
-+						#clock-cells = <2>;
-+					};
-+				};
-+			};
-+		};
-+	};
-+
-+	remoteproc_cdsp: remoteproc@32300000 {
-+		compatible = "qcom,sm8650-cdsp-pas";
-+		reg = <0x0 0x32300000 0x0 0x10000>;
-+
-+		interrupts-extended = <&intc GIC_SPI 578 IRQ_TYPE_EDGE_RISING 0>,
-+				      <&smp2p_cdsp_in 0 IRQ_TYPE_EDGE_RISING>,
-+				      <&smp2p_cdsp_in 1 IRQ_TYPE_EDGE_RISING>,
-+				      <&smp2p_cdsp_in 2 IRQ_TYPE_EDGE_RISING>,
-+				      <&smp2p_cdsp_in 3 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "wdog",
-+				  "fatal",
-+				  "ready",
-+				  "handover",
-+				  "stop-ack";
-+
-+		clocks = <&rpmhcc RPMH_CXO_CLK>;
-+		clock-names = "xo";
-+
-+		interconnects = <&nsp_noc MASTER_CDSP_PROC QCOM_ICC_TAG_ALWAYS
-+				 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
-+
-+		power-domains = <&rpmhpd RPMHPD_CX>,
-+				<&rpmhpd RPMHPD_MXC>,
-+				<&rpmhpd RPMHPD_NSP>;
-+		power-domain-names = "cx",
-+				     "mxc",
-+				     "nsp";
-+
-+		memory-region = <&cdsp_mem>, <&q6_cdsp_dtb_mem>, <&global_sync_mem>;
-+
-+		qcom,qmp = <&aoss_qmp>;
-+
-+		qcom,smem-states = <&smp2p_cdsp_out 0>;
-+		qcom,smem-state-names = "stop";
-+
-+		status = "disabled";
-+
-+		glink-edge {
-+			interrupts-extended = <&ipcc IPCC_CLIENT_CDSP
-+						     IPCC_MPROC_SIGNAL_GLINK_QMP
-+						     IRQ_TYPE_EDGE_RISING>;
-+
-+			mboxes = <&ipcc IPCC_CLIENT_CDSP
-+					IPCC_MPROC_SIGNAL_GLINK_QMP>;
-+
-+			qcom,remote-pid = <5>;
-+
-+			label = "cdsp";
-+
-+			fastrpc {
-+				compatible = "qcom,fastrpc";
-+
-+				qcom,glink-channels = "fastrpcglink-apps-dsp";
-+
-+				label = "cdsp";
-+
-+				qcom,non-secure-domain;
-+
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				compute-cb@1 {
-+					compatible = "qcom,fastrpc-compute-cb";
-+					reg = <1>;
-+
-+					iommus = <&apps_smmu 0x1961 0x0>,
-+						 <&apps_smmu 0x0c01 0x20>,
-+						 <&apps_smmu 0x19c1 0x0>;
-+					dma-coherent;
-+				};
-+
-+				compute-cb@2 {
-+					compatible = "qcom,fastrpc-compute-cb";
-+					reg = <2>;
-+
-+					iommus = <&apps_smmu 0x1962 0x0>,
-+						 <&apps_smmu 0x0c02 0x20>,
-+						 <&apps_smmu 0x19c2 0x0>;
-+					dma-coherent;
-+				};
-+
-+				compute-cb@3 {
-+					compatible = "qcom,fastrpc-compute-cb";
-+					reg = <3>;
-+
-+					iommus = <&apps_smmu 0x1963 0x0>,
-+						 <&apps_smmu 0x0c03 0x20>,
-+						 <&apps_smmu 0x19c3 0x0>;
-+					dma-coherent;
-+				};
-+
-+				compute-cb@4 {
-+					compatible = "qcom,fastrpc-compute-cb";
-+					reg = <4>;
-+
-+					iommus = <&apps_smmu 0x1964 0x0>,
-+						 <&apps_smmu 0x0c04 0x20>,
-+						 <&apps_smmu 0x19c4 0x0>;
-+					dma-coherent;
-+				};
-+
-+				compute-cb@5 {
-+					compatible = "qcom,fastrpc-compute-cb";
-+					reg = <5>;
-+
-+					iommus = <&apps_smmu 0x1965 0x0>,
-+						 <&apps_smmu 0x0c05 0x20>,
-+						 <&apps_smmu 0x19c5 0x0>;
-+					dma-coherent;
-+				};
-+
-+				compute-cb@6 {
-+					compatible = "qcom,fastrpc-compute-cb";
-+					reg = <6>;
-+
-+					iommus = <&apps_smmu 0x1966 0x0>,
-+						 <&apps_smmu 0x0c06 0x20>,
-+						 <&apps_smmu 0x19c6 0x0>;
-+					dma-coherent;
-+				};
-+
-+				compute-cb@7 {
-+					compatible = "qcom,fastrpc-compute-cb";
-+					reg = <7>;
-+
-+					iommus = <&apps_smmu 0x1967 0x0>,
-+						 <&apps_smmu 0x0c07 0x20>,
-+						 <&apps_smmu 0x19c7 0x0>;
-+					dma-coherent;
-+				};
-+
-+				compute-cb@8 {
-+					compatible = "qcom,fastrpc-compute-cb";
-+					reg = <8>;
-+
-+					iommus = <&apps_smmu 0x1968 0x0>,
-+						 <&apps_smmu 0x0c08 0x20>,
-+						 <&apps_smmu 0x19c8 0x0>;
-+					dma-coherent;
-+				};
-+
-+				/* note: secure cb9 in downstream */
-+
-+				compute-cb@12 {
-+					compatible = "qcom,fastrpc-compute-cb";
-+					reg = <12>;
-+
-+					iommus = <&apps_smmu 0x196c 0x0>,
-+						 <&apps_smmu 0x0c0c 0x20>,
-+						 <&apps_smmu 0x19cc 0x0>;
-+					dma-coherent;
-+				};
-+
-+				compute-cb@13 {
-+					compatible = "qcom,fastrpc-compute-cb";
-+					reg = <13>;
-+
-+					iommus = <&apps_smmu 0x196d 0x0>,
-+						 <&apps_smmu 0x0c0d 0x20>,
-+						 <&apps_smmu 0x19cd 0x0>;
-+					dma-coherent;
-+				};
-+
-+				compute-cb@14 {
-+					compatible = "qcom,fastrpc-compute-cb";
-+					reg = <14>;
-+
-+					iommus = <&apps_smmu 0x196e 0x0>,
-+						 <&apps_smmu 0x0c0e 0x20>,
-+						 <&apps_smmu 0x19ce 0x0>;
-+					dma-coherent;
-+				};
-+			};
-+		};
-+	};
-+};
-diff --git a/arch/arm64/boot/dts/qcom/sm8650-hdk.dts b/arch/arm64/boot/dts/qcom/sm8650-hdk.dts
-index 6eeb1c9f7ab6..4fc1e8b2ed4f 100644
---- a/arch/arm64/boot/dts/qcom/sm8650-hdk.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8650-hdk.dts
-@@ -8,6 +8,7 @@
- #include <dt-bindings/leds/common.h>
- #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
- #include "sm8650.dtsi"
-+#include "sm8650-gunyah.dtsi"
- #include "pm8010.dtsi"
- #include "pm8550.dtsi"
- #include "pm8550b.dtsi"
-diff --git a/arch/arm64/boot/dts/qcom/sm8650-mtp.dts b/arch/arm64/boot/dts/qcom/sm8650-mtp.dts
-index f3ed42f81b0b..4a164e45f45b 100644
---- a/arch/arm64/boot/dts/qcom/sm8650-mtp.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8650-mtp.dts
-@@ -7,6 +7,7 @@
- 
- #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
- #include "sm8650.dtsi"
-+#include "sm8650-gunyah.dtsi"
- #include "pm8010.dtsi"
- #include "pm8550.dtsi"
- #include "pm8550b.dtsi"
-diff --git a/arch/arm64/boot/dts/qcom/sm8650-qrd.dts b/arch/arm64/boot/dts/qcom/sm8650-qrd.dts
-index 11c58a4aba5c..1cc2c339c754 100644
---- a/arch/arm64/boot/dts/qcom/sm8650-qrd.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8650-qrd.dts
-@@ -8,6 +8,7 @@
- #include <dt-bindings/leds/common.h>
- #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
- #include "sm8650.dtsi"
-+#include "sm8650-gunyah.dtsi"
- #include "pm8010.dtsi"
- #include "pm8550.dtsi"
- #include "pm8550b.dtsi"
-diff --git a/arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dts b/arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dts
-index 789da3ad2d6c..af434a9d0c64 100644
---- a/arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dts
-@@ -18,27 +18,6 @@
- #include "pm8550vs.dtsi"
- #include "pmk8550.dtsi"
- 
--/* Remove nodes */
--/delete-node/ &ipa;
--/delete-node/ &gpu_zap_shader;
--/delete-node/ &lpass_wsa2macro;
--/delete-node/ &lpass_rxmacro;
--/delete-node/ &lpass_txmacro;
--/delete-node/ &lpass_wsamacro;
--/delete-node/ &lpass_vamacro;
--/delete-node/ &lpass_tlmm;
--/delete-node/ &remoteproc_adsp;
--/delete-node/ &remoteproc_cdsp;
--/delete-node/ &remoteproc_mpss;
--/delete-node/ &reserved_memory;
--/delete-node/ &smp2p_adsp;
--/delete-node/ &smp2p_cdsp;
--/delete-node/ &smp2p_modem;
--/delete-node/ &swr0;
--/delete-node/ &swr1;
--/delete-node/ &swr2;
--/delete-node/ &swr3;
--
- / {
- 	model = "Valve Deckard";
- 	compatible = "valve,deckard", "qcom,sm8650";
-diff --git a/arch/arm64/boot/dts/qcom/sm8650.dtsi b/arch/arm64/boot/dts/qcom/sm8650.dtsi
-index ad4d2d3cf482..4f89e77c70af 100644
---- a/arch/arm64/boot/dts/qcom/sm8650.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm8650.dtsi
-@@ -26,7 +26,6 @@
- #include <dt-bindings/reset/qcom,sm8650-gpucc.h>
- #include <dt-bindings/soc/qcom,gpr.h>
- #include <dt-bindings/soc/qcom,rpmh-rsc.h>
--#include <dt-bindings/sound/qcom,q6dsp-lpass-ports.h>
- #include <dt-bindings/thermal/thermal.h>
- 
- / {
-@@ -1714,290 +1713,6 @@ cluster_pd: power-domain-cluster {
- 		};
- 	};
- 
--	reserved_memory: reserved-memory {
--		#address-cells = <2>;
--		#size-cells = <2>;
--		ranges;
--
--		hyp_mem: hyp@80000000 {
--			reg = <0 0x80000000 0 0xe00000>;
--			no-map;
--		};
--
--		cpusys_vm_mem: cpusys-vm@80e00000 {
--			reg = <0 0x80e00000 0 0x400000>;
--			no-map;
--		};
--
--		/* Merged xbl_dtlog, xbl_ramdump and aop_image regions */
--		xbl_dt_log_merged_mem: xbl-dt-log-merged@81a00000 {
--			reg = <0 0x81a00000 0 0x260000>;
--			no-map;
--		};
--
--		aop_cmd_db_mem: aop-cmd-db@81c60000 {
--			compatible = "qcom,cmd-db";
--			reg = <0 0x81c60000 0 0x20000>;
--			no-map;
--		};
--
--		/* Merged aop_config, tme_crash_dump, tme_log, uefi_log, and chipinfo regions */
--		aop_tme_uefi_merged_mem: aop-tme-uefi-merged@81c80000 {
--			reg = <0 0x81c80000 0 0x75000>;
--			no-map;
--		};
--
--		/* Secdata region can be reused by apps */
--
--		smem: smem@81d00000 {
--			compatible = "qcom,smem";
--			reg = <0 0x81d00000 0 0x200000>;
--			hwlocks = <&tcsr_mutex 3>;
--			no-map;
--		};
--
--		adsp_mhi_mem: adsp-mhi@81f00000 {
--			reg = <0 0x81f00000 0 0x20000>;
--			no-map;
--		};
--
--		pvmfw_mem: pvmfw@824a0000 {
--			reg = <0 0x824a0000 0 0x100000>;
--			no-map;
--		};
--
--		global_sync_mem: global-sync@82600000 {
--			reg = <0 0x82600000 0 0x100000>;
--			no-map;
--		};
--
--		tz_stat_mem: tz-stat@82700000 {
--			reg = <0 0x82700000 0 0x100000>;
--			no-map;
--		};
--
--		qdss_mem: qdss@82800000 {
--			reg = <0 0x82800000 0 0x2000000>;
--			no-map;
--		};
--
--		qlink_logging_mem: qlink-logging@84800000 {
--			reg = <0 0x84800000 0 0x200000>;
--			no-map;
--		};
--
--		mpss_dsm_mem: mpss-dsm@86b00000 {
--			reg = <0 0x86b00000 0 0x4900000>;
--			no-map;
--		};
--
--		mpss_dsm_mem_2: mpss-dsm-2@8b400000 {
--			reg = <0 0x8b400000 0 0x800000>;
--			no-map;
--		};
--
--		mpss_mem: mpss@8bc00000 {
--			reg = <0 0x8bc00000 0 0xf400000>;
--			no-map;
--		};
--
--		q6_mpss_dtb_mem: q6-mpss-dtb@9b000000 {
--			reg = <0 0x9b000000 0 0x80000>;
--			no-map;
--		};
--
--		ipa_fw_mem: ipa-fw@9b080000 {
--			reg = <0 0x9b080000 0 0x10000>;
--			no-map;
--		};
--
--		ipa_gsi_mem: ipa-gsi@9b090000 {
--			reg = <0 0x9b090000 0 0xa000>;
--			no-map;
--		};
--
--		gpu_micro_code_mem: gpu-micro-code@9b09a000 {
--			reg = <0 0x9b09a000 0 0x2000>;
--			no-map;
--		};
--
--		spss_region_mem: spss@9b0a0000 {
--			reg = <0 0x9b0a0000 0 0x1e0000>;
--			no-map;
--		};
--
--		/* First part of the "SPU secure shared memory" region */
--		spu_tz_shared_mem: spu-tz-shared@9b280000 {
--			reg = <0 0x9b280000 0 0x60000>;
--			no-map;
--		};
--
--		/* Second part of the "SPU secure shared memory" region */
--		spu_modem_shared_mem: spu-modem-shared@9b2e0000 {
--			reg = <0 0x9b2e0000 0 0x20000>;
--			no-map;
--		};
--
--		camera_mem: camera@9b300000 {
--			reg = <0 0x9b300000 0 0x800000>;
--			no-map;
--		};
--
--		video_mem: video@9bb00000 {
--			reg = <0 0x9bb00000 0 0x800000>;
--			no-map;
--		};
--
--		cvp_mem: cvp@9c300000 {
--			reg = <0 0x9c300000 0 0x700000>;
--			no-map;
--		};
--
--		cdsp_mem: cdsp@9ca00000 {
--			reg = <0 0x9ca00000 0 0x1400000>;
--			no-map;
--		};
--
--		q6_cdsp_dtb_mem: q6-cdsp-dtb@9de00000 {
--			reg = <0 0x9de00000 0 0x80000>;
--			no-map;
--		};
--
--		q6_adsp_dtb_mem: q6-adsp-dtb@9de80000 {
--			reg = <0 0x9de80000 0 0x80000>;
--			no-map;
--		};
--
--		adspslpi_mem: adspslpi@9df00000 {
--			reg = <0 0x9df00000 0 0x4080000>;
--			no-map;
--		};
--
--		rmtfs_mem: rmtfs@d7c00000 {
--			compatible = "qcom,rmtfs-mem";
--			reg = <0 0xd7c00000 0 0x400000>;
--			no-map;
--
--			qcom,client-id = <1>;
--			qcom,vmid = <QCOM_SCM_VMID_MSS_MSA>;
--		};
--
--		/* Merged tz_reserved, xbl_sc, cpucp_fw and qtee regions */
--		tz_merged_mem: tz-merged@d8000000 {
--			reg = <0 0xd8000000 0 0x800000>;
--			no-map;
--		};
--
--		hwfence_shbuf: hwfence-shbuf@e6440000 {
--			reg = <0 0xe6440000 0 0x2dd000>;
--			no-map;
--		};
--
--		trust_ui_vm_mem: trust-ui-vm@f3800000 {
--			reg = <0 0xf3800000 0 0x4400000>;
--			no-map;
--		};
--
--		oem_vm_mem: oem-vm@f7c00000 {
--			reg = <0 0xf7c00000 0 0x4c00000>;
--			no-map;
--		};
--
--		llcc_lpi_mem: llcc-lpi@ff800000 {
--			reg = <0 0xff800000 0 0x600000>;
--			no-map;
--		};
--	};
--
--	smp2p_adsp: smp2p-adsp {
--		compatible = "qcom,smp2p";
--
--		interrupts-extended = <&ipcc IPCC_CLIENT_LPASS
--					     IPCC_MPROC_SIGNAL_SMP2P
--					     IRQ_TYPE_EDGE_RISING>;
--
--		mboxes = <&ipcc IPCC_CLIENT_LPASS
--				IPCC_MPROC_SIGNAL_SMP2P>;
--
--		qcom,smem = <443>, <429>;
--		qcom,local-pid = <0>;
--		qcom,remote-pid = <2>;
--
--		smp2p_adsp_out: master-kernel {
--			qcom,entry-name = "master-kernel";
--			#qcom,smem-state-cells = <1>;
--		};
--
--		smp2p_adsp_in: slave-kernel {
--			qcom,entry-name = "slave-kernel";
--			interrupt-controller;
--			#interrupt-cells = <2>;
--		};
--	};
--
--	smp2p_cdsp: smp2p-cdsp {
--		compatible = "qcom,smp2p";
--
--		interrupts-extended = <&ipcc IPCC_CLIENT_CDSP
--					     IPCC_MPROC_SIGNAL_SMP2P
--					     IRQ_TYPE_EDGE_RISING>;
--
--		mboxes = <&ipcc IPCC_CLIENT_CDSP
--				IPCC_MPROC_SIGNAL_SMP2P>;
--
--		qcom,smem = <94>, <432>;
--		qcom,local-pid = <0>;
--		qcom,remote-pid = <5>;
--
--		smp2p_cdsp_out: master-kernel {
--			qcom,entry-name = "master-kernel";
--			#qcom,smem-state-cells = <1>;
--		};
--
--		smp2p_cdsp_in: slave-kernel {
--			qcom,entry-name = "slave-kernel";
--			interrupt-controller;
--			#interrupt-cells = <2>;
--		};
--	};
--
--	smp2p_modem: smp2p-modem {
--		compatible = "qcom,smp2p";
--
--		interrupts-extended = <&ipcc IPCC_CLIENT_MPSS
--					     IPCC_MPROC_SIGNAL_SMP2P
--					     IRQ_TYPE_EDGE_RISING>;
--
--		mboxes = <&ipcc IPCC_CLIENT_MPSS
--				IPCC_MPROC_SIGNAL_SMP2P>;
--
--		qcom,smem = <435>, <428>;
--		qcom,local-pid = <0>;
--		qcom,remote-pid = <1>;
--
--		smp2p_modem_out: master-kernel {
--			qcom,entry-name = "master-kernel";
--			#qcom,smem-state-cells = <1>;
--		};
--
--		smp2p_modem_in: slave-kernel {
--			qcom,entry-name = "slave-kernel";
--			interrupt-controller;
--			#interrupt-cells = <2>;
--		};
--
--		ipa_smp2p_out: ipa-ap-to-modem {
--			qcom,entry-name = "ipa";
--			#qcom,smem-state-cells = <1>;
--		};
--
--		ipa_smp2p_in: ipa-modem-to-ap {
--			qcom,entry-name = "ipa";
--			interrupt-controller;
--			#interrupt-cells = <2>;
--		};
--	};
--
- 	soc: soc@0 {
- 		compatible = "simple-bus";
- 
-@@ -4220,10 +3935,6 @@ gpu: gpu@3d00000 {
- 
- 			status = "disabled";
- 
--			gpu_zap_shader: zap-shader {
--				memory-region = <&gpu_micro_code_mem>;
--			};
--
- 			/* Speedbin needs more work on A740+, keep only lower freqs */
- 			gpu_opp_table: opp-table {
- 				compatible = "operating-points-v2-adreno",
-@@ -4417,268 +4128,25 @@ adreno_smmu: iommu@3da0000 {
- 			dma-coherent;
- 		};
- 
--		ipa: ipa@3f40000 {
--			compatible = "qcom,sm8650-ipa", "qcom,sm8550-ipa";
--
--			iommus = <&apps_smmu 0x4a0 0x0>,
--				 <&apps_smmu 0x4a2 0x0>;
--			reg = <0 0x3f40000 0 0x10000>,
--			      <0 0x3f50000 0 0x5000>,
--			      <0 0x3e04000 0 0xfc000>;
--			reg-names = "ipa-reg",
--				    "ipa-shared",
--				    "gsi";
--
--			interrupts-extended = <&intc GIC_SPI 654 IRQ_TYPE_EDGE_RISING 0>,
--					      <&intc GIC_SPI 432 IRQ_TYPE_LEVEL_HIGH 0>,
--					      <&ipa_smp2p_in 0 IRQ_TYPE_EDGE_RISING>,
--					      <&ipa_smp2p_in 1 IRQ_TYPE_EDGE_RISING>;
--			interrupt-names = "ipa",
--					  "gsi",
--					  "ipa-clock-query",
--					  "ipa-setup-ready";
--
--			clocks = <&rpmhcc RPMH_IPA_CLK>;
--			clock-names = "core";
--
--			interconnects = <&aggre2_noc MASTER_IPA QCOM_ICC_TAG_ALWAYS
--					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
--					<&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
--					 &config_noc SLAVE_IPA_CFG QCOM_ICC_TAG_ACTIVE_ONLY>;
--			interconnect-names = "memory",
--					     "config";
--
--			qcom,qmp = <&aoss_qmp>;
--
--			qcom,smem-states = <&ipa_smp2p_out 0>,
--					   <&ipa_smp2p_out 1>;
--			qcom,smem-state-names = "ipa-clock-enabled-valid",
--						"ipa-clock-enabled";
--
--			qcom,gsi-loader = "self";
--			memory-region = <&ipa_fw_mem>;
--
--			sram = <&ipa_modem_tables>;
--
--			status = "disabled";
--		};
--
--		remoteproc_mpss: remoteproc@4080000 {
--			compatible = "qcom,sm8650-mpss-pas";
--			reg = <0x0 0x04080000 0x0 0x10000>;
--
--			interrupts-extended = <&intc GIC_SPI 264 IRQ_TYPE_EDGE_RISING 0>,
--					      <&smp2p_modem_in 0 IRQ_TYPE_EDGE_RISING>,
--					      <&smp2p_modem_in 1 IRQ_TYPE_EDGE_RISING>,
--					      <&smp2p_modem_in 2 IRQ_TYPE_EDGE_RISING>,
--					      <&smp2p_modem_in 3 IRQ_TYPE_EDGE_RISING>,
--					      <&smp2p_modem_in 7 IRQ_TYPE_EDGE_RISING>;
--			interrupt-names = "wdog",
--					  "fatal",
--					  "ready",
--					  "handover",
--					  "stop-ack",
--					  "shutdown-ack";
--
--			clocks = <&rpmhcc RPMH_CXO_CLK>;
--			clock-names = "xo";
--
--			interconnects = <&mc_virt MASTER_LLCC QCOM_ICC_TAG_ALWAYS
--					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
--
--			power-domains = <&rpmhpd RPMHPD_CX>,
--					<&rpmhpd RPMHPD_MSS>;
--			power-domain-names = "cx",
--					     "mss";
--
--			memory-region = <&mpss_mem>, <&q6_mpss_dtb_mem>,
--					<&mpss_dsm_mem>, <&mpss_dsm_mem_2>,
--					<&qlink_logging_mem>;
--
--			qcom,qmp = <&aoss_qmp>;
--
--			qcom,smem-states = <&smp2p_modem_out 0>;
--			qcom,smem-state-names = "stop";
--
--			status = "disabled";
--
--			glink-edge {
--				interrupts-extended = <&ipcc IPCC_CLIENT_MPSS
--							     IPCC_MPROC_SIGNAL_GLINK_QMP
--							     IRQ_TYPE_EDGE_RISING>;
--
--				mboxes = <&ipcc IPCC_CLIENT_MPSS
--						IPCC_MPROC_SIGNAL_GLINK_QMP>;
--
--				qcom,remote-pid = <1>;
--
--				label = "mpss";
--			};
--		};
--
--		remoteproc_adsp: remoteproc@6800000 {
--			compatible = "qcom,sm8650-adsp-pas";
--			reg = <0x0 0x06800000 0x0 0x10000>;
--
--			interrupts-extended = <&pdc 6 IRQ_TYPE_EDGE_RISING>,
--					      <&smp2p_adsp_in 0 IRQ_TYPE_EDGE_RISING>,
--					      <&smp2p_adsp_in 1 IRQ_TYPE_EDGE_RISING>,
--					      <&smp2p_adsp_in 2 IRQ_TYPE_EDGE_RISING>,
--					      <&smp2p_adsp_in 3 IRQ_TYPE_EDGE_RISING>;
--			interrupt-names = "wdog",
--					  "fatal",
--					  "ready",
--					  "handover",
--					  "stop-ack";
--
--			clocks = <&rpmhcc RPMH_CXO_CLK>;
--			clock-names = "xo";
--
--			interconnects = <&lpass_lpicx_noc MASTER_LPASS_PROC QCOM_ICC_TAG_ALWAYS
--					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
--
--			power-domains = <&rpmhpd RPMHPD_LCX>,
--					<&rpmhpd RPMHPD_LMX>;
--			power-domain-names = "lcx",
--					     "lmx";
--
--			memory-region = <&adspslpi_mem>, <&q6_adsp_dtb_mem>;
--
--			qcom,qmp = <&aoss_qmp>;
--
--			qcom,smem-states = <&smp2p_adsp_out 0>;
--			qcom,smem-state-names = "stop";
--
--			status = "disabled";
--
--			glink-edge {
--				interrupts-extended = <&ipcc IPCC_CLIENT_LPASS
--							     IPCC_MPROC_SIGNAL_GLINK_QMP
--							     IRQ_TYPE_EDGE_RISING>;
--
--				mboxes = <&ipcc IPCC_CLIENT_LPASS
--						IPCC_MPROC_SIGNAL_GLINK_QMP>;
--
--				qcom,remote-pid = <2>;
--
--				label = "lpass";
--
--				fastrpc {
--					compatible = "qcom,fastrpc";
--
--					qcom,glink-channels = "fastrpcglink-apps-dsp";
--
--					label = "adsp";
--
--					qcom,non-secure-domain;
--
--					#address-cells = <1>;
--					#size-cells = <0>;
--
--					compute-cb@3 {
--						compatible = "qcom,fastrpc-compute-cb";
--						reg = <3>;
--
--						iommus = <&apps_smmu 0x1003 0x80>,
--							 <&apps_smmu 0x1043 0x20>;
--						dma-coherent;
--					};
--
--					compute-cb@4 {
--						compatible = "qcom,fastrpc-compute-cb";
--						reg = <4>;
--
--						iommus = <&apps_smmu 0x1004 0x80>,
--							 <&apps_smmu 0x1044 0x20>;
--						dma-coherent;
--					};
--
--					compute-cb@5 {
--						compatible = "qcom,fastrpc-compute-cb";
--						reg = <5>;
--
--						iommus = <&apps_smmu 0x1005 0x80>,
--							 <&apps_smmu 0x1045 0x20>;
--						dma-coherent;
--					};
--
--					compute-cb@6 {
--						compatible = "qcom,fastrpc-compute-cb";
--						reg = <6>;
--
--						iommus = <&apps_smmu 0x1006 0x80>,
--							 <&apps_smmu 0x1046 0x20>;
--						dma-coherent;
--					};
--
--					compute-cb@7 {
--						compatible = "qcom,fastrpc-compute-cb";
--						reg = <7>;
--
--						iommus = <&apps_smmu 0x1007 0x40>,
--							 <&apps_smmu 0x1067 0x0>,
--							 <&apps_smmu 0x1087 0x0>;
--						dma-coherent;
--					};
--				};
--
--				gpr {
--					compatible = "qcom,gpr";
--					qcom,glink-channels = "adsp_apps";
--					qcom,domain = <GPR_DOMAIN_ID_ADSP>;
--					qcom,intents = <512 20>;
--					#address-cells = <1>;
--					#size-cells = <0>;
--
--					q6apm: service@1 {
--						compatible = "qcom,q6apm";
--						reg = <GPR_APM_MODULE_IID>;
--						#sound-dai-cells = <0>;
--						qcom,protection-domain = "avs/audio",
--									 "msm/adsp/audio_pd";
--
--						q6apmbedai: bedais {
--							compatible = "qcom,q6apm-lpass-dais";
--							#sound-dai-cells = <1>;
--						};
--
--						q6apmdai: dais {
--							compatible = "qcom,q6apm-dais";
--							iommus = <&apps_smmu 0x1001 0x80>,
--								 <&apps_smmu 0x1061 0x0>;
--						};
--					};
--
--					q6prm: service@2 {
--						compatible = "qcom,q6prm";
--						reg = <GPR_PRM_MODULE_IID>;
--						qcom,protection-domain = "avs/audio",
--									 "msm/adsp/audio_pd";
--
--						q6prmcc: clock-controller {
--							compatible = "qcom,q6prm-lpass-clocks";
--							#clock-cells = <2>;
--						};
--					};
--				};
--			};
--		};
--
- 		lpass_wsa2macro: codec@6aa0000 {
- 			compatible = "qcom,sm8650-lpass-wsa-macro", "qcom,sm8550-lpass-wsa-macro";
- 			reg = <0 0x06aa0000 0 0x1000>;
--			clocks = <&q6prmcc LPASS_CLK_ID_WSA2_CORE_TX_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
--				 <&q6prmcc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
--				 <&q6prmcc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+
-+			clocks = <&lpass_audiocc LPASS_AUDIO_CC_WSA2_MCLK_CLK>,
-+				 <&lpass_audiocc LPASS_AUDIO_CC_TX_MCLK_WSA2_CLK>,
- 				 <&lpass_vamacro>;
- 			clock-names = "mclk",
- 				      "macro",
--				      "dcodec",
- 				      "fsgen";
- 
-+			power-domains = <&lpass_hm LPASS_CORE_HM_GDSC>,
-+					<&lpass_aon LPASS_AON_CC_LPASS_AUDIO_HM_GDSC>;
-+			power-domain-names = "macro",
-+					     "dcodec";
- 			#clock-cells = <0>;
- 			clock-output-names = "wsa2-mclk";
- 			#sound-dai-cells = <1>;
-+			status = "disabled";
- 		};
- 
- 		swr3: soundwire@6ab0000 {
-@@ -4714,18 +4182,23 @@ swr3: soundwire@6ab0000 {
- 		lpass_rxmacro: codec@6ac0000 {
- 			compatible = "qcom,sm8650-lpass-rx-macro", "qcom,sm8550-lpass-rx-macro";
- 			reg = <0 0x06ac0000 0 0x1000>;
--			clocks = <&q6prmcc LPASS_CLK_ID_RX_CORE_TX_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
--				 <&q6prmcc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
--				 <&q6prmcc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+
-+			clocks = <&lpass_audiocc LPASS_AUDIO_CC_RX_MCLK_CLK>,
-+				 <&lpass_audiocc LPASS_AUDIO_CC_TX_MCLK_RX_CLK>,
- 				 <&lpass_vamacro>;
- 			clock-names = "mclk",
- 				      "macro",
--				      "dcodec",
- 				      "fsgen";
- 
-+			power-domains = <&lpass_hm LPASS_CORE_HM_GDSC>,
-+					<&lpass_aon LPASS_AON_CC_LPASS_AUDIO_HM_GDSC>;
-+			power-domain-names = "macro",
-+					     "dcodec";
-+
- 			#clock-cells = <0>;
- 			clock-output-names = "mclk";
- 			#sound-dai-cells = <1>;
-+			status = "disabled";
- 		};
- 
- 		swr1: soundwire@6ad0000 {
-@@ -4761,35 +4234,41 @@ swr1: soundwire@6ad0000 {
- 		lpass_txmacro: codec@6ae0000 {
- 			compatible = "qcom,sm8650-lpass-tx-macro", "qcom,sm8550-lpass-tx-macro";
- 			reg = <0 0x06ae0000 0 0x1000>;
--			clocks = <&q6prmcc LPASS_CLK_ID_TX_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
--				 <&q6prmcc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
--				 <&q6prmcc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+
-+			clocks = <&lpass_aon LPASS_AON_CC_TX_MCLK_CLK>,
- 				 <&lpass_vamacro>;
- 			clock-names = "mclk",
--				      "macro",
--				      "dcodec",
- 				      "fsgen";
- 
-+			power-domains = <&lpass_hm LPASS_CORE_HM_GDSC>,
-+					<&lpass_aon LPASS_AON_CC_LPASS_AUDIO_HM_GDSC>;
-+			power-domain-names = "macro",
-+					     "dcodec";
- 			#clock-cells = <0>;
- 			clock-output-names = "mclk";
- 			#sound-dai-cells = <1>;
-+			status = "disabled";
- 		};
- 
- 		lpass_wsamacro: codec@6b00000 {
- 			compatible = "qcom,sm8650-lpass-wsa-macro", "qcom,sm8550-lpass-wsa-macro";
- 			reg = <0 0x06b00000 0 0x1000>;
--			clocks = <&q6prmcc LPASS_CLK_ID_WSA_CORE_TX_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
--				 <&q6prmcc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
--				 <&q6prmcc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
-+
-+			clocks = <&lpass_audiocc LPASS_AUDIO_CC_WSA_MCLK_CLK>,
-+				 <&lpass_audiocc LPASS_AUDIO_CC_TX_MCLK_WSA_CLK>,
- 				 <&lpass_vamacro>;
- 			clock-names = "mclk",
- 				      "macro",
--				      "dcodec",
- 				      "fsgen";
- 
-+			power-domains = <&lpass_hm LPASS_CORE_HM_GDSC>,
-+					<&lpass_aon LPASS_AON_CC_LPASS_AUDIO_HM_GDSC>;
-+			power-domain-names = "macro",
-+					     "dcodec";
- 			#clock-cells = <0>;
- 			clock-output-names = "mclk";
- 			#sound-dai-cells = <1>;
-+			status = "disabled";
- 		};
- 
- 		swr0: soundwire@6b10000 {
-@@ -4875,16 +4354,19 @@ swr2: soundwire@6d30000 {
- 		lpass_vamacro: codec@6d44000 {
- 			compatible = "qcom,sm8650-lpass-va-macro", "qcom,sm8550-lpass-va-macro";
- 			reg = <0 0x06d44000 0 0x1000>;
--			clocks = <&q6prmcc LPASS_CLK_ID_TX_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
--				 <&q6prmcc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
--				 <&q6prmcc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>;
--			clock-names = "mclk",
--				      "macro",
--				      "dcodec";
-+
-+			clocks = <&lpass_aon LPASS_AON_CC_TX_MCLK_CLK>;
-+			clock-names = "mclk";
-+
-+			power-domains = <&lpass_hm LPASS_CORE_HM_GDSC>,
-+					<&lpass_aon LPASS_AON_CC_LPASS_AUDIO_HM_GDSC>;
-+			power-domain-names = "macro",
-+					     "dcodec";
- 
- 			#clock-cells = <0>;
- 			clock-output-names = "fsgen";
- 			#sound-dai-cells = <1>;
-+			status = "disabled";
- 		};
- 
- 		lpass_aon: clock-controller@6e00000 {
-@@ -4908,14 +4390,20 @@ lpass_tlmm: pinctrl@6e80000 {
- 			compatible = "qcom,sm8650-lpass-lpi-pinctrl";
- 			reg = <0 0x06e80000 0 0x20000>;
- 
--			clocks = <&q6prmcc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
--				 <&q6prmcc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>;
--			clock-names = "core", "audio";
-+			clocks = <&lpass_core LPASS_CORE_CC_CORE_CLK>;
-+			clock-names = "core";
-+
-+			power-domains = <&lpass_hm LPASS_CORE_HM_GDSC>,
-+					<&lpass_aon LPASS_AON_CC_LPASS_AUDIO_HM_GDSC>;
-+			power-domain-names = "core",
-+					     "audio";
- 
- 			gpio-controller;
- 			#gpio-cells = <2>;
- 			gpio-ranges = <&lpass_tlmm 0 0 23>;
- 
-+			status = "disabled";
-+
- 			tx_swr_active: tx-swr-active-state {
- 				clk-pins {
- 					pins = "gpio0";
-@@ -7889,182 +7377,6 @@ nsp_noc: interconnect@320c0000 {
- 
- 			#interconnect-cells = <2>;
- 		};
--
--		remoteproc_cdsp: remoteproc@32300000 {
--			compatible = "qcom,sm8650-cdsp-pas";
--			reg = <0x0 0x32300000 0x0 0x10000>;
--
--			interrupts-extended = <&intc GIC_SPI 578 IRQ_TYPE_EDGE_RISING 0>,
--					      <&smp2p_cdsp_in 0 IRQ_TYPE_EDGE_RISING>,
--					      <&smp2p_cdsp_in 1 IRQ_TYPE_EDGE_RISING>,
--					      <&smp2p_cdsp_in 2 IRQ_TYPE_EDGE_RISING>,
--					      <&smp2p_cdsp_in 3 IRQ_TYPE_EDGE_RISING>;
--			interrupt-names = "wdog",
--					  "fatal",
--					  "ready",
--					  "handover",
--					  "stop-ack";
--
--			clocks = <&rpmhcc RPMH_CXO_CLK>;
--			clock-names = "xo";
--
--			interconnects = <&nsp_noc MASTER_CDSP_PROC QCOM_ICC_TAG_ALWAYS
--					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
--
--			power-domains = <&rpmhpd RPMHPD_CX>,
--					<&rpmhpd RPMHPD_MXC>,
--					<&rpmhpd RPMHPD_NSP>;
--			power-domain-names = "cx",
--					     "mxc",
--					     "nsp";
--
--			memory-region = <&cdsp_mem>, <&q6_cdsp_dtb_mem>, <&global_sync_mem>;
--
--			qcom,qmp = <&aoss_qmp>;
--
--			qcom,smem-states = <&smp2p_cdsp_out 0>;
--			qcom,smem-state-names = "stop";
--
--			status = "disabled";
--
--			glink-edge {
--				interrupts-extended = <&ipcc IPCC_CLIENT_CDSP
--							     IPCC_MPROC_SIGNAL_GLINK_QMP
--							     IRQ_TYPE_EDGE_RISING>;
--
--				mboxes = <&ipcc IPCC_CLIENT_CDSP
--						IPCC_MPROC_SIGNAL_GLINK_QMP>;
--
--				qcom,remote-pid = <5>;
--
--				label = "cdsp";
--
--				fastrpc {
--					compatible = "qcom,fastrpc";
--
--					qcom,glink-channels = "fastrpcglink-apps-dsp";
--
--					label = "cdsp";
--
--					qcom,non-secure-domain;
--
--					#address-cells = <1>;
--					#size-cells = <0>;
--
--					compute-cb@1 {
--						compatible = "qcom,fastrpc-compute-cb";
--						reg = <1>;
--
--						iommus = <&apps_smmu 0x1961 0x0>,
--							 <&apps_smmu 0x0c01 0x20>,
--							 <&apps_smmu 0x19c1 0x0>;
--						dma-coherent;
--					};
--
--					compute-cb@2 {
--						compatible = "qcom,fastrpc-compute-cb";
--						reg = <2>;
--
--						iommus = <&apps_smmu 0x1962 0x0>,
--							 <&apps_smmu 0x0c02 0x20>,
--							 <&apps_smmu 0x19c2 0x0>;
--						dma-coherent;
--					};
--
--					compute-cb@3 {
--						compatible = "qcom,fastrpc-compute-cb";
--						reg = <3>;
--
--						iommus = <&apps_smmu 0x1963 0x0>,
--							 <&apps_smmu 0x0c03 0x20>,
--							 <&apps_smmu 0x19c3 0x0>;
--						dma-coherent;
--					};
--
--					compute-cb@4 {
--						compatible = "qcom,fastrpc-compute-cb";
--						reg = <4>;
--
--						iommus = <&apps_smmu 0x1964 0x0>,
--							 <&apps_smmu 0x0c04 0x20>,
--							 <&apps_smmu 0x19c4 0x0>;
--						dma-coherent;
--					};
--
--					compute-cb@5 {
--						compatible = "qcom,fastrpc-compute-cb";
--						reg = <5>;
--
--						iommus = <&apps_smmu 0x1965 0x0>,
--							 <&apps_smmu 0x0c05 0x20>,
--							 <&apps_smmu 0x19c5 0x0>;
--						dma-coherent;
--					};
--
--					compute-cb@6 {
--						compatible = "qcom,fastrpc-compute-cb";
--						reg = <6>;
--
--						iommus = <&apps_smmu 0x1966 0x0>,
--							 <&apps_smmu 0x0c06 0x20>,
--							 <&apps_smmu 0x19c6 0x0>;
--						dma-coherent;
--					};
--
--					compute-cb@7 {
--						compatible = "qcom,fastrpc-compute-cb";
--						reg = <7>;
--
--						iommus = <&apps_smmu 0x1967 0x0>,
--							 <&apps_smmu 0x0c07 0x20>,
--							 <&apps_smmu 0x19c7 0x0>;
--						dma-coherent;
--					};
--
--					compute-cb@8 {
--						compatible = "qcom,fastrpc-compute-cb";
--						reg = <8>;
--
--						iommus = <&apps_smmu 0x1968 0x0>,
--							 <&apps_smmu 0x0c08 0x20>,
--							 <&apps_smmu 0x19c8 0x0>;
--						dma-coherent;
--					};
--
--					/* note: secure cb9 in downstream */
--
--					compute-cb@12 {
--						compatible = "qcom,fastrpc-compute-cb";
--						reg = <12>;
--
--						iommus = <&apps_smmu 0x196c 0x0>,
--							 <&apps_smmu 0x0c0c 0x20>,
--							 <&apps_smmu 0x19cc 0x0>;
--						dma-coherent;
--					};
--
--					compute-cb@13 {
--						compatible = "qcom,fastrpc-compute-cb";
--						reg = <13>;
--
--						iommus = <&apps_smmu 0x196d 0x0>,
--							 <&apps_smmu 0x0c0d 0x20>,
--							 <&apps_smmu 0x19cd 0x0>;
--						dma-coherent;
--					};
--
--					compute-cb@14 {
--						compatible = "qcom,fastrpc-compute-cb";
--						reg = <14>;
--
--						iommus = <&apps_smmu 0x196e 0x0>,
--							 <&apps_smmu 0x0c0e 0x20>,
--							 <&apps_smmu 0x19ce 0x0>;
--						dma-coherent;
--					};
--				};
--			};
--		};
- 	};
- 
- 	thermal-zones {
+---
+Bartosz Golaszewski (3):
+      dt-bindings: clock: qcom: rename the Seca TCSR clock controller compatible
+      clk: qcom: tcsrcc-seca: rename the compatible to qcom,seca-tcsrcc
+      dt-bindings: mfd: qcom,tcsr: document the Seca TCSR
 
+ .../bindings/clock/{qcom,seca-tcsr.yaml => qcom,seca-tcsrcc.yaml}   | 6 +++---
+ Documentation/devicetree/bindings/mfd/qcom,tcsr.yaml                | 1 +
+ drivers/clk/qcom/tcsrcc-seca.c                                      | 2 +-
+ 3 files changed, 5 insertions(+), 4 deletions(-)
+---
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+change-id: 20261215-seca-tcsrcc-fix-name-ceec8f4e0224
+
+Best regards,
 -- 
-2.34.1
+Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
