@@ -1,111 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797602725;
-	b=poGvWbK4ZelKs7JWjPzssMHytV3JrWlMQVpXBLMsAo+lVeHaQBREu/soYBK1Vc8WiGUn
-	 AH7stI9RHczXK9t400zRWq3Ea05OYOdNpVqKYgIGb1QtEnAZLUA3RIMFwcO6rpmG5nK8x
-	 scPpOfKrFE+AhTKqL96SPcR2BJe+eV0thW26+WM1SBASss/gJ4xzdOJtezQk/iLkPQAMK
-	 du8mdAt9z7Gc0fSNsxmzdvCaN8RZjv1Q4fff82C19Q1AIN54u4bZuN6pcmD6XLe6belfc
-	 YZsW7ddL2ruKhnWDFTL1DFBY6GLmzisUO15XsEkcVhFb59f2QFDRR9MMLssN+jxmxmw==
+	t=1797602729;
+	b=fzRfT2zTN+oElYAuR2TYwbyF9mkdQTivm641eftz8oxE3MpNPGYo8ROXi5fZQBzjDJRG
+	 zuiEucvOn7/lh0nR3kY4x/1LfUal8qpN79x0ghpinUxkL0/8V5oNkhiki0zdDCCBeqvgF
+	 aRrFXouBO/lSIjiiG9lBhnu6Pmw2Y4DgTsuIfR5p6vFAXC6J4GuEmXfH1qWG9pPgU8x/i
+	 p9qHkmDQW0qUaAByMHO25v8CU5Gsspb1WmPkGOFx5iEkeqZHPTPeCTSIubFDUF/Q13rEO
+	 5aCYoOobe/06b5ewPZR6NriodJsAeyMGhYj3EHpLuScrqJbgKvi6Tg15Egqc8cio+1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797602725;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602729;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
-	 Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=wxuxyKD8RetN/IMtzNWR3TCHEB4XcFZUW/lrqOzsFgk=;
-	b=DE2pzcS1HmORtRU7fKgNPBBgJIqweAp2z1fbCo6dZKnqzXSpF40GVJLC8UxWZgPtU77e
-	 /kIjH7D91LWgeZFZlAcDXw6+vDNx/sBxfpmXwT0flSq4gRKMQtU7hvBLYvMXHJVxu9dH0
-	 g/HD2a0ZNg2w+8usTE5MMALaZsChVlk07Xtk68P8c4OUqg+l1JpmSJpvjq97uZQi5ugFb
-	 ab3b81vLeeHLjKmBW0b1cg7qixZnjHMlxI19acLLrWlT6wTYznJe4rYJRIi1CKBMiTxPQ
-	 cwQx00hfBvZ1WmptHeIeJOL7lg609uQI3yI5SZzUd9HOMWY+eh2w3jrwzfkt2gACTxw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=ygna9i6jXEq07ccA8jCdlSKc2MTKQZ8ogla4ABVx3zg=;
+	b=Y3BRaq0/QXJOdPU6NK6VAKRjsheV/S2E0iozpkvwkYAHvqocqyLLLdjpUsbBiQVxq/ru
+	 Bw4Hg90W8RZW/16X4IfIQ0QqF9mk8xZK8WDFxYQma5sAD4TC+H5vgxwUV6hzOyb+XbCeM
+	 ZLaIAcU6lHk570T4/N0vdtlKFcMhaxp/3DuErdmXmTzuQfrdx/nWEvqUW8o+27PrJIJQU
+	 Cd/LHDnDcYT3Z6fWcAY9swO/W3oIV/jZd/Xu830Ats12L8UigMN83f4ao7Xjgn2fzCxx/
+	 /p9MlSjB+EeEHZn2o4PovHuT6cgd87WYviITZS9Fidu9T74Z8HOaaLa3sGTSETfDYWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TETiROHi;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Nffb5li3;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LtvQviQQ;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="L9/o8DUH";
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB18B606A331
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 14:05:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB18B606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA854606A6BB
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 14:05:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA854606A6BB
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TETiROHi;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Nffb5li3
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBg1kd1084122
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 14:05:17 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LtvQviQQ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=L9/o8DUH
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBfmxP3460811
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 14:05:28 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=wxuxyKD8RetN/IMtzNWR3T
-	CHEB4XcFZUW/lrqOzsFgk=; b=TETiROHiGFKaE3/1m1sK5+lVGn/bP33rYRefeH
-	R0M4mH/u9ScgqAckS8NT45+sbzDm0YH3jWzzNqVqwP9QIco4adBnoAFuKlPuewY+
-	sY+pTZIgC6b61PuALd99xBTdBkrH3Irr6wJ6Cppz1YzbIVSnNT8obpKjIGji880f
-	Z3m30neuEb+0baW0F/9XSoONpnaB4UcBIquFHg55Adi0OApAY03mCilk3faGsdnR
-	QTuzl3f119oHIqEgFGOrnSp6k3xBoiFZcVfW9tMYeV+JlYVPMzVW8QXBz3jyS6O6
-	CAzhhlMmcUopPs9TzAxNCmY/hYaKQeH6qnpwATYbSJtW1Xuw==
-Received: from mail-vs1-f71.google.com (mail-vs1-f71.google.com [209.85.217.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7hc21b-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	ygna9i6jXEq07ccA8jCdlSKc2MTKQZ8ogla4ABVx3zg=; b=LtvQviQQu+cUgzXo
+	k5voSsropnqqltNn9Yl7AKrgSaxx8KZOpgkyniS/++lDMRHtmSRbc6nYN+zt7wFx
+	cjFYo6VHi5kDJdwzOQFjBvnv6ZW/AkyhzKlQqwCYAVSBOV3Pouz8+qyCe/x7N/L5
+	yTO528uu7iSaA3hbul3BIW/flxhfyK6+af+xmn3G5VCva1VJ/40ELfSwmch29sX9
+	S4m0boxsvQkyNl/YeyZWtPoJ7wwsddIkwBzUfPcIrnd6LQ7+j9TAD9VGpxXCCVsY
+	m3zT7cPJPSYBvWSeGQQRok4dDTB6BjmaSKhT0JYpVf4YE5te/BrWxSUZ0JKo4//8
+	PtTxMQ==
+Received: from mail-vs1-f72.google.com (mail-vs1-f72.google.com [209.85.217.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyfb9u3g-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 14:05:17 +0000 (GMT)
-Received: by mail-vs1-f71.google.com with SMTP id ada2fe7eead31-7db3623d63cso305521137.1
-        for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 06:05:17 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 14:05:28 +0000 (GMT)
+Received: by mail-vs1-f72.google.com with SMTP id ada2fe7eead31-7dd7791eb0bso173706137.1
+        for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 06:05:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797602717; x=1798207517; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=wxuxyKD8RetN/IMtzNWR3TCHEB4XcFZUW/lrqOzsFgk=;
-        b=Nffb5li3Qy1TQcYCDY+mJhOkhhMd56VzrRaB128gzBbvzaEDRMmNxTA1isG6yMtxt3
-         4dLmxDKHc1qMlYgtqsu+P1Lfs95847932Fwp0R3Y7DLb2BdEq0k62T07j9jPDmYDnW4v
-         2gM0unX96T2m6ps+lVnGCc+zm/NHPyQ3smztfhktSaiWb/ntBkdFARB4oATrWVMMCCpx
-         Ij1Iga/9IB5QKdT3qaMnfKnVtsgDT0umKn5Tc+kwo3ORV3kAric9ZHeQSwfNfvunlutj
-         DO80804cn8s3SaKq8QIDNinecf/rUwkgfY+8GMeD1GpGLEyEUwhmRvIji4TcFau5a0b3
-         YeYA==
+        d=oss.qualcomm.com; s=google; t=1797602727; x=1798207527; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ygna9i6jXEq07ccA8jCdlSKc2MTKQZ8ogla4ABVx3zg=;
+        b=L9/o8DUH3cOwPCh+iu1JQMOL4k6EPQ/GWD6bGCC/UNTAZXIiVHJcTPXHvufESlSbcl
+         VQ1oMDwIyJeh7UMyl0fpBrPPfvmVmMBiZluDbJNRZZyTCI6LFJFLmZGAP4o3gZUrxqWw
+         Pg7FS9/4PX87tdVVZceQ4dLxG8l89BaAAKIDI5XVmQyNR43qwrIPn5gt5EHC98MUjui1
+         WOe0e2RJUyUX+MOL8gaWcoSMkgrRHJH0vwJMzYKYm8VJvI50ChmZ+o2njYxdjXZMe1+E
+         nafAacmCAMBAC/wLI4TDWEvMKAoLJgqBgGjcwrCcYpxC9CSKOCWxDHSCPicFUj4euolr
+         RSDw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797602717; x=1798207517;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=wxuxyKD8RetN/IMtzNWR3TCHEB4XcFZUW/lrqOzsFgk=;
-        b=P+LDNOww0+tcYC/KuyOMtwuPst0KAgAkPv4YeUBMXuWHDFHajDyBi6oWGcR95Ks5Wy
-         0z6qedZkfnDONHxuEMJceeMUotRkOi1RrJ1VInGci2aAhkVkYUfEUTdkD6i97Ta38D0Y
-         7wP2MA+UiKgV2TISggWkgSJto//T46kVvJIbLfkpA468jCMt/iluxYbnsr7RlLDyWFVN
-         9Z4KL9Nv/kAUNk4W4MVU4oB/rprSqxTmL+rHglK5cQzWyS5AuF6NuhYvc/tVpFlsigoZ
-         IvwxYqwrEZFgC16hS5ZvP4+6l2oTji0325TyL3u8nrUarQSREbquxvEQ01iaMCK7sI9+
-         WCiw==
-X-Forwarded-Encrypted: i=1; AL+hErFeBRTgqyvps66Tz1pQM9XMI9hrANws/7i+zeqyNfsk354q79/LVpMTEVlXx9s1tTaAPHdjt3DpKdVkluqw@vger.kernel.org
-X-Gm-Message-State: AB4q+uECcePaWdVvfjrQvt17sKtNia2Z+x9NvFNEbJSZrY0pfIJuD7NU
-	NYaL2YGORDM4gjBllAD0BceyS2kMPSCiOUnj/+588jXNem3c0oQGzGPelir/GOYmzmuGU77oAsP
-	BLpCBDKgHhxJ0mqaO47lHHmZk81FA1utXQtARS6J0LfwI8SQ0313JT33tuiRLwvTtCNsh
-X-Gm-Gg: AZFdTZdWxbhCIXqoeEElYoBJ8iX3tDqgY/8B0klVf5nA+MhJwUZdTqCaqfRI9ma9iIj
-	YMTbUN/9ywOqA0hE5abG9CtpRzhMr4BogJk8bBd/zJn9yGrPBPn+0QvAFY4m7Tecj69eA9wnBG7
-	4c/eitvPuayz/0laM2CwRRdXM1hrRhVFtfhxyYM7qDB+VEyYOhgltcPOJnlqkCBdan/90eoXrPo
-	n7dlpbs5ZyK9pOxfM5ZV2HfYmtVBn/ivI+IK+FWlZZNFgYymSrIuCSNSNSPwhNncDI9SJXzTMC0
-	rLMEYd9d66DR3Mcz6PRkKhVlbgQzVZA+//MfJipmIfjS5K7k8ww1NCT/a7jnSR3lYjAhJKiZ1cu
-	t5ZDgUAPfn2eGGZktYV6Fi1Ng3AXRkEkOatT/HDsc+wmWDvHJT94U95hfN7JeUYhNphx0Lvl3xm
-	2pnljae4uEVntTmafUFN2opGX3Bd770g6J/RZIanLLaRedl4oFpZ1iPqI8uUTWCufqYC33S27Q
-X-Received: by 2002:a05:6102:162b:b0:7dd:7e4d:92f6 with SMTP id ada2fe7eead31-7dd7e4d9433mr681629137.23.1797602716940;
-        Fri, 18 Dec 2026 06:05:16 -0800 (PST)
-X-Received: by 2002:a05:6102:162b:b0:7dd:7e4d:92f6 with SMTP id ada2fe7eead31-7dd7e4d9433mr681558137.23.1797602716409;
-        Fri, 18 Dec 2026 06:05:16 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797602727; x=1798207527;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ygna9i6jXEq07ccA8jCdlSKc2MTKQZ8ogla4ABVx3zg=;
+        b=Ij1vLZzSvJ7rjXkXtnLFiEfpPxIPNrcRHm5a/ACTV/DKjSTK8draDYC0r5SEDrPcmN
+         +IVyTGlUQRhYJIz6HjjkxHpkNQYIk0cRQ6K0vPuno7FvEQm3szMZuD8znj3MLR3LA+bN
+         ML1gl8Aqd9glsuPq1taq7ceKzRyVN/07Louwy3qFbN81PbCLAvwoK06ThR74fQbnOx85
+         MrG5GoViL6B2V94fIqQmOnFA99KWHQZFN2GGUtNUP+JC02JfBdwdveDZ1ZWoxbTBLuJm
+         YzmYXeQkmFTNno9Izs1zeOK6/uQO3yWm510IUYpBAWCuNrrgkEteeXH6zGGy/MiQhpz1
+         sU8A==
+X-Forwarded-Encrypted: i=1; AL+hErEzw1XlCxSy5VL42+6m4RZXyCT3YqbwloLHYMqgXkgttgymbRVQdHL5kQbNX+bxPkvfSHzdE1ysyj1MFCzU@vger.kernel.org
+X-Gm-Message-State: AB4q+uFUhnZlSEexr9MBk3jhqLR/NxQ5iqqoE08XhR+NysX/Tr8Ri2cA
+	gg4Janz0PW2KefBGTtZFibOVB0uJxSCUoiUQRDZAMAMI0qzGHQxvUCn58/pL23cuRDFlBNN6+we
+	74m+DbO3CP54Kw+DRZKdmhhiicGELAQ4Hg9juZLmgveLngyD7GDx5n/on78/HMbDVosar
+X-Gm-Gg: AZFdTZd5FIEs5RByO9nRY2FFh0wWmbMWR9gquTVys7O+SW7QR2ih+XqnhzKVkt2QpIM
+	tTXy5kSRNZaQbR3bzqEBIz03c/Y3Qco8AXiw5FOPiCsiwm6P/g6OKCp8n7biF4PRd/V29YWk6AO
+	ttLjoGwWH24/znfuJsNUvseQnrZg8/s6gonNwsPNDW6zi+XBijsQKAawuXhDgz37jjgpDMkODac
+	xubGXs/iQkfUqcnO2m6bu6lWqdAosxuwd6GxDEn7w+oFsNPA80q9PMYBoJy6SFKfVWMEM37Wntw
+	/NBKJFuvt5eWEQ6gKJ/sehbSKWkxG6m28Za825rQCb3Ey2r36SPMpQPaIXe61Vf+pVu20ZE4ww0
+	Rif1j4ixrYNtjig53B0idQ3EMWs/YDUrZpesyDEmk/12UdoE/d+rLVFmX5Xfl0203TrNQb/nmP9
+	9x2B3JjIqxtjZG3xnLibZH6y6vudTwRUw4G2lg4ll4Z+uqzvnbpH4tzI8NWoBvzBNvufA09MpW
+X-Received: by 2002:a05:6102:54a2:b0:7c3:2b19:6266 with SMTP id ada2fe7eead31-7dd6c2fc62emr2077732137.22.1797602726655;
+        Fri, 18 Dec 2026 06:05:26 -0800 (PST)
+X-Received: by 2002:a05:6102:54a2:b0:7c3:2b19:6266 with SMTP id ada2fe7eead31-7dd6c2fc62emr2077619137.22.1797602725662;
+        Fri, 18 Dec 2026 06:05:25 -0800 (PST)
 Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9de4a2dffsm20403041fa.20.2026.12.18.06.05.13
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9de4a2dffsm20403041fa.20.2026.12.18.06.05.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 06:05:13 -0800 (PST)
+        Fri, 18 Dec 2026 06:05:22 -0800 (PST)
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Subject: [PATCH 0/8] media: add CI for V4L2 M2M decoders
-Date: Fri, 18 Dec 2026 16:04:47 +0200
-Message-Id: <20261218-media-ci-base-v1-0-61d2f4bc3964@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 16:04:50 +0200
+Subject: [PATCH 3/8] media: ci: test iris on sm8350-hdk
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -117,13 +118,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAIA9JWsC/3WQ3U6EMBCFX4X02kmmLS0tr2L2oj9TrFpYKRCTz
- b67yJLohV6e5Hznm8yNVZozVdY3NzbTlmuexj3wp4aFFzcOBDnumQkUmguuoVDMDkIG7yoBqui
- llNo417Gduc6U8uex93x55Lr6VwrL98jZmOlj3UXLo/bj6ZvDgtxCqcVYa2Afg/A+hbcKWiqFy
- vjgPPYbZ78vPEnBu4PYUQ0bjWsFGaxPZD2GpP6jUEGec4WBRg7H+dCh6HRMFCyafhN/y8zpGOD
- q5gLkUJjWEncoT9XxozCVkpe+SSStVwkVYmtsjIZIGu9aF3lrA8mIhqc2OXa5378Awwp1rpgBA
- AA=
-X-Change-ID: 20261216-media-ci-base-05db33368aa7
+Message-Id: <20261218-media-ci-base-v1-3-61d2f4bc3964@oss.qualcomm.com>
+References: <20261218-media-ci-base-v1-0-61d2f4bc3964@oss.qualcomm.com>
+In-Reply-To: <20261218-media-ci-base-v1-0-61d2f4bc3964@oss.qualcomm.com>
 To: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
         Valentine Burley <valentine.burley@collabora.com>,
         Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
@@ -138,212 +135,617 @@ Cc: Daniel Stone <daniels@collabora.com>, linux-media@vger.kernel.org,
         linux-arm-kernel@lists.infradead.org,
         linux-rockchip@lists.infradead.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9695;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=26501;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=uRHvFRXxVrPtGTQExBxUxWEQKytDKzPwyFOf5xiHqs0=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJT2Ps5K8su3b80GkBxpzW3Zm2sl29kHIfyiLb
- 2NZUs7zvEyJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayU9jwAKCRCLPIo+Aiko
- 1WRMCACuWW1I3eEnwy4vGciNG0FOBvGD9f9PJOIU8PubBfaq54o8IcA5hiw+IJDw6RqCaN0Wg2H
- TXQ1n7OXtfUlPIkylbaftelPuqwjZTn8mkPVKXuWv0XPR+rfU70WAx2tXP9lwjQUN42c15bOlMq
- uxZpC/GBzeF87lrnteXhmpkBzsaQVEeOwzMRrzX+2DTz7b7blfzw72egX96CSb1wszWkvciqx7H
- R6LvclRg/1jt+TyhfRF2jBWo7IXY0QBVyDhAxaAEECv8SAg71wX0mxqH28I8pd33zSrHBJJqcAP
- 6xG1pgO5SPNp1SHklfHENUhmQZlTYMvsQGiPK12jE16Rdxul
+ bh=d2TFIX6YnVzWsfvsrFWEXrGUzeiXCBW3MXRQ/JR3Dh0=;
+ b=kA0DAAoBizyKPgIpKNUByyZiAGslPZajXTV8safxpsghQHCC4wvRAp5MDre2lp2xkb2tZwJXW
+ okBMwQAAQoAHRYhBExwhJVcsmNW8LiVf4s8ij4CKSjVBQJrJT2WAAoJEIs8ij4CKSjVw/UIAJEU
+ j1wELsGYDmvqAxfBR5cgqvVUsDyOCMAijD/Z8arjHxweGrLe0J8S/KPp5cuyRx7tI2T5C7RtqLf
+ VRry5IMVZJONrXiiqH7TQ7zqlz0/K8+8FnnYl7WPUTawqXA2ns0xy/O8hi6giTrSrjZlp/j8ytn
+ PINbBd6m+ADIS509HkYiLbAWL5oU+PufbsbEUg5vb9llJP4rsqJVnJbKOah8Iy8v7U3JdTrQtB0
+ 81zOyXoS5wQ3KcowCkLyys+C682yhWueYQHYXnfFnAOky6xj1ndrvzBNdGtec72X/Eytks5/VKB
+ j89HKm9iBExQWxE1dWC4Ayykxf01yKLlBvtRsTY=
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1NSBTYWx0ZWRfX4cKaKjuexqEv
- SZSKUr1isUbbZj2r0Ohe++68/oyGtMUL01y2kFQQg34EQSRiIGP4VnPslYE3XQG2g5VOHhxuKHT
- F/9EAUNA6sJ2DJvPJDV/VS3tBsOgWEscfzOQcrX6mcmN11Q0P9jve3zZM/zqurFtJiqmsjGZDM0
- BRaubTcEXC5Iyeh9Z3xV3X5aAsiCn7GWDXFyz+DuSYYrJ7RBPujHlTzJqBvm7Ku1LEK05Ll3O+g
- o4TOh40p5dwUUoXXq3SW1tAkCwQxwQAQqIaZlvo9lI92Y0yV4Oijch+OPswI11pfIoXsATmd35P
- TbWRIDwmgIHSIoimRIRXUkvDaxmkatVDNcMIo+SFBAdE7RRq9YY6XhCWS7oC+wd9Sc0328oDVki
- h0fNFjz42pCSg5Db3Tz3P6bL9K/NV7KZpaYSBbotJSNSmGIY6VNmnh8SkGEmM889BSXWzoynAWw
- BWS/UeeN5TwEh0KW+/w==
-X-Proofpoint-ORIG-GUID: UqK-Eahd_mG_NUjYwV5M3InOcU3EZsE9
-X-Authority-Analysis: v=2.4 cv=VOVIDNPX c=1 sm=1 tr=0 ts=6b253d9d cx=c_pps
- a=P2rfLEam3zuxRRdjJWA2cw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Proofpoint-GUID: bAlS1l9g5xBQbzvwszImtBNibPE7YN9A
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1NSBTYWx0ZWRfX1R5IHgMkOVIt
+ uJcQIlMekK1y0MCbbp4JRP7toVxZ4Y97diSZrU3WL6KyyI7o1CloMumPm7bNs6UGa/QtuKa+LZM
+ WDGPGjnhdoNN/78BrQxzZ7vZM5Mtx4Y=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1NSBTYWx0ZWRfXzf0FPevZ3aa0
+ RCCK6IzHp0I3BpMMG/imIU0fJqRSrOFA/JXV6xcuAEuV4BNXnEKj/vq2VUFCOMx6YjXfeFtdsUF
+ CN5Baz83oq0AzDhWTwj3nUatTi70nonkb7xSvMpMXjCg8PeMicYeIKJ1essohzaxywEI/wdzV5p
+ cIXT+vBviwhg1ny9it5YVzTKL0GbsYGnSP42x98Pj6KP3prXcbzh4FVwZXVDz+nI36AilhqmItR
+ H3f1RdRBVz19sNP7acFEO3O3vPBognC4ikgIi95GeXmVCxpIV6K6XvuZZW66XXDFvRgf3IMmysA
+ gfthuRi6tW0ul/QTR4XopG74cgWVjCZKlVGjXx/MLuUrgID2KaDOHnNLGvF+ix1LHZZKSeZLuUP
+ K8cKfqGQb9vI3h60SxqmCTv9XFoqGi1v0DoTl+5KvWao4+9LaSUp7TO2VSuL/Sv68YvYPkOdnuM
+ cYtYZ2Y5w6TI88F8bZw==
+X-Authority-Analysis: v=2.4 cv=GuHXaU1C c=1 sm=1 tr=0 ts=6b253da8 cx=c_pps
+ a=DUEm7b3gzWu7BqY5nP7+9g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=e5mUnYsNAAAA:8
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=K54USakIv08DUFsc5NIA:9 a=QEXdDO2ut3YA:10
- a=ODZdjJIeia2B_SHc_B0f:22 a=Vxmtnl_E_bksehYqCbjh:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1NSBTYWx0ZWRfX8fCGAFYpp1Ft
- fm0ik0cuDHcSHdJpjX84L5Gwu7oPkEoCyINj0sOU4JLCdM9mWLVA9ip5S14iCCzcXKAGz3XY2HG
- yBvBM059jaPHRJmDHcyQBjsbfttfysM=
-X-Proofpoint-GUID: UqK-Eahd_mG_NUjYwV5M3InOcU3EZsE9
+ a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
+ a=1DpPwDPRSWlKfl6Tsh4A:9 a=QEXdDO2ut3YA:10 a=-aSRE8QhW-JAV6biHavz:22
+X-Proofpoint-ORIG-GUID: bAlS1l9g5xBQbzvwszImtBNibPE7YN9A
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 suspectscore=0 adultscore=0 priorityscore=1501
- malwarescore=0 lowpriorityscore=0 clxscore=1015 phishscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180055
+ impostorscore=0 suspectscore=0 phishscore=0 spamscore=0 bulkscore=0
+ priorityscore=1501 clxscore=1015 lowpriorityscore=0 malwarescore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612180055
 
-V4L2 M2M decoder drivers have no automated testing on real hardware, so
-their regressions are found by hand, if at all. DRM has been running IGT
-on boards in the freedesktop.org farms for a while through
-drivers/gpu/drm/ci. This series does the same for the media decoders: it
-adds drivers/media/ci, which builds the kernel, boots it on boards in the
-Collabora, Qualcomm and CI-tron farms and runs the fluster conformance
-suites through GStreamer and FFmpeg, with deqp-runner comparing the
-results against expectations kept in the tree.
+sm8350 has the Gen1 iris core (vpu20 p4), which decodes H.264, HEVC and
+VP9. Test it on the sm8350-hdk in the Collabora LAVA farm.
 
-Each stateful decoder has two jobs, one for GStreamer and one for FFmpeg.
-Both fail the pipeline on an unexpected result, a firmware crash or an
-IOMMU fault, except for FFmpeg on db410c, db820c and sc7180: there the
-firmware crashes at random or too many results still change from run to
-run. Stateless decoders only run through GStreamer.
+The board's device tree asks for vpu20_p4_sm8350.mbn, which the
+gfx-ci/firmware tree lacks, so the iris hook links the linux-firmware
+vpu20_p4 image under that name.
 
-The series depends on four other series, which the expectations were
-recorded with:
+The board runs one decode at a time: with two concurrent sessions the
+firmware crashes about five times as often.
 
-- "media: iris: fix decoder firmware crashes and stalls" [1]: without it
-  an iris firmware crash or stall breaks every test after it. v1 crashes
-  the firmware on some 10-bit HEVC vectors under FFmpeg, so v2 is needed.
-- "arm64: qcom: msm8996: vote CX for the video codec" [2], which makes
-  the venus core clock on db820c reach its full rate with a matching CX
-  corner.
-- "clk: qcom: several fixes for stability on MSM8996/98 platforms" [3],
-  already in linux-next through the Qualcomm tree, without which db820c
-  is not stable enough to run the suites.
-- "media: venus: fix stale deferred buffers and add G_PARM to the
-  decoder" [4], whose deferred-buffer fix keeps the venus jobs from
-  hitting vb2 warnings and oopses when streams stop.
-
-The series is ordered as follows:
-
-- The CI itself and its documentation.
-- The boards, one per patch: iris (sm8350, sm8650, qrb2210-rb1), Hantro
-  G1 and rkvdec (rk3288) and venus (db410c, db820c, sc7180).
-
-Every hardware job was run four times in
-https://gitlab.freedesktop.org/lumag/media-kernel/-/pipelines/1825055.
-The two GStreamer flakes it found on sm8350 are now in the expectations.
-The sm8650 and db820c jobs failed there only because of a lockdep splat
-during boot, with no unexpected decoding results.
-
-I have added myself as the maintainer of the media CI, but I would be
-happy to co-maintain it with the main CI engineers.
-
-[1] https://lore.kernel.org/all/20261218-iris-gen1-fixes-v2-0-5eaaf1d8b652@oss.qualcomm.com/
-[2] https://lore.kernel.org/all/20261217-fix-8996-venus-v1-0-f84dc98cad59@oss.qualcomm.com/
-[3] https://lore.kernel.org/all/20261019-msm8998-fix-clocks-v1-0-370949e4d8a0@oss.qualcomm.com/
-[4] https://lore.kernel.org/all/20261218-venus-g-parm-v1-0-17d9e7dda228@oss.qualcomm.com/
-
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
-Dmitry Baryshkov (8):
-      media: ci: add fluster conformance testing for V4L2 M2M decoders
-      Documentation: media: document the V4L2 decoder CI
-      media: ci: test iris on sm8350-hdk
-      media: ci: test iris on sm8650-hdk
-      media: ci: test Hantro G1 and rkvdec on rk3288-veyron-jaq
-      media: ci: test iris on qrb2210-rb1
-      media: ci: test venus on db410c and db820c
-      media: ci: test venus on sc7180
-
- .../driver-api/media/automated-testing.rst         | 122 +++++
- Documentation/driver-api/media/index.rst           |   1 +
- MAINTAINERS                                        |   8 +
- drivers/media/ci/arm.config                        |  16 +
- drivers/media/ci/arm64.config                      |  74 +++
- drivers/media/ci/build.sh                          |  98 ++++
- drivers/media/ci/build.yml                         | 140 +++++
- drivers/media/ci/container.yml                     | 196 +++++++
- drivers/media/ci/container/build-fluster.sh        |  76 +++
- drivers/media/ci/container/build-gstreamer.sh      |  95 ++++
- drivers/media/ci/fluster_kmsg.py                   |  75 +++
- drivers/media/ci/fluster_runner.sh                 | 193 +++++++
- drivers/media/ci/gitlab-ci.yml                     | 372 +++++++++++++
- drivers/media/ci/hooks/qcom-iris.sh                |  29 +
- drivers/media/ci/hooks/qcom-venus.sh               |   7 +
- drivers/media/ci/image-tags.yml                    |  21 +
- drivers/media/ci/lava-submit.sh                    | 117 ++++
- drivers/media/ci/suites/fluster-msm8916.toml       |  13 +
- drivers/media/ci/suites/fluster-msm8996.toml       |  17 +
- drivers/media/ci/suites/fluster-qcm2290-gen1.toml  |  13 +
- drivers/media/ci/suites/fluster-qcm2290-gen2.toml  |  13 +
- drivers/media/ci/suites/fluster-rk3288-g1.toml     |   9 +
- drivers/media/ci/suites/fluster-rk3288-vdec.toml   |   7 +
- drivers/media/ci/suites/fluster-sc7180-venus.toml  |  17 +
+ drivers/media/ci/arm64.config                      |  16 ++
+ drivers/media/ci/build.sh                          |   1 +
+ drivers/media/ci/gitlab-ci.yml                     |   1 +
+ drivers/media/ci/hooks/qcom-iris.sh                |  19 ++
  drivers/media/ci/suites/fluster-sm8350.toml        |  13 +
- drivers/media/ci/suites/fluster-sm8650.toml        |  14 +
- drivers/media/ci/test.yml                          | 306 +++++++++++
- .../media/ci/xfails/hantro-vpu-g1-rk3288-fails.txt |  86 +++
- .../xfails/qcom-iris-ar50lt-gen1-qcm2290-fails.txt | 473 +++++++++++++++++
- .../qcom-iris-ar50lt-gen1-qcm2290-flakes.txt       |  17 +
- .../xfails/qcom-iris-ar50lt-gen1-qcm2290-skips.txt |  14 +
- .../xfails/qcom-iris-ar50lt-gen2-qcm2290-fails.txt | 395 ++++++++++++++
- .../qcom-iris-ar50lt-gen2-qcm2290-flakes.txt       |  17 +
- .../ci/xfails/qcom-iris-vpu20-p4-sm8350-fails.txt  | 298 +++++++++++
- .../ci/xfails/qcom-iris-vpu20-p4-sm8350-flakes.txt |  77 +++
- .../ci/xfails/qcom-iris-vpu20-p4-sm8350-skips.txt  |  21 +
- .../ci/xfails/qcom-iris-vpu33-p4-sm8650-fails.txt  | 284 ++++++++++
- .../ci/xfails/qcom-iris-vpu33-p4-sm8650-flakes.txt | 129 +++++
- .../ci/xfails/qcom-iris-vpu33-p4-sm8650-skips.txt  |  60 +++
- .../ci/xfails/qcom-venus-v1.8-msm8916-fails.txt    | 259 +++++++++
- .../ci/xfails/qcom-venus-v1.8-msm8916-flakes.txt   |  31 ++
- .../ci/xfails/qcom-venus-v1.8-msm8916-skips.txt    |  21 +
- .../ci/xfails/qcom-venus-v4.2-msm8996-fails.txt    | 365 +++++++++++++
- .../ci/xfails/qcom-venus-v4.2-msm8996-flakes.txt   |  98 ++++
- .../ci/xfails/qcom-venus-v4.2-msm8996-skips.txt    |  21 +
- .../ci/xfails/qcom-venus-v5.4-sc7180-fails.txt     | 587 +++++++++++++++++++++
- .../ci/xfails/qcom-venus-v5.4-sc7180-flakes.txt    | 315 +++++++++++
- .../media/ci/xfails/rkvdec-vdec-rk3288-fails.txt   |  10 +
- 48 files changed, 5640 insertions(+)
----
-base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
-change-id: 20261216-media-ci-base-05db33368aa7
-prerequisite-change-id: 20261019-msm8998-fix-clocks-6355058bcab0:v1
-prerequisite-patch-id: eed6bda66f070257be14a25c0f686d6b8a16a6d5
-prerequisite-patch-id: 47f2f5e6a2faa745975f96e0c12b3846017f3694
-prerequisite-patch-id: edf604c59d7cafc28ade115bc6d78a49e4065388
-prerequisite-patch-id: 32d783a247a7074bd64292b4e12f00ed56e9e72f
-prerequisite-patch-id: 356a9df1ffe9b5e93e2d8bcacfa0880a8c1d9fb1
-prerequisite-patch-id: 04ca93e1a752d82e908a350ea218b8160b3608ea
-prerequisite-patch-id: f6dea2606c36d559b45b78eefb55cb0d5d91d71c
-prerequisite-patch-id: 886f0939cf9926ea26e0f45efc5276f15a36957a
-prerequisite-patch-id: 958cc4163ed1a576c5ef870882f0d110f9994fb5
-prerequisite-patch-id: b7eb8ae735b1bdbba02862bc76ecd57cce6bc942
-prerequisite-change-id: 20261217-fix-8996-venus-3c9bfe9b0cf5:v1
-prerequisite-patch-id: 8355cf89fb2ae8573bd03b405927fb75875642cc
-prerequisite-patch-id: 68eb467b49e70bcbecdefa7a9b30d96bf835372b
-prerequisite-patch-id: 1bd425a1c3bdbed1c298c0e5ed27a9a7c77e3ee6
-prerequisite-patch-id: c6f092f967cfb40cc6f04a072b73ca0f32ce78d2
-prerequisite-patch-id: c0e9ceb1f8509e3cfb0944e69ec89f13f660383e
-prerequisite-patch-id: dc63c5082420d901935945211083cc9debfee91d
-prerequisite-patch-id: f77101e461f394b27ac436855ae19a22ce5188b9
-prerequisite-change-id: 20261205-iris-gen1-fixes-70276dfec908:v2
-prerequisite-patch-id: ae1109a67ca47e49535037c3480e470e4ffa0828
-prerequisite-patch-id: a6f460d99e02b120f459c892256891bba797be3c
-prerequisite-patch-id: c9a8d21cdd13ac15501a46b6e3853d6540491bf9
-prerequisite-patch-id: 4a063884051020d510b6ee6b3ae5468b34939fe2
-prerequisite-patch-id: 966b687c59d5da304dd53a6997bfd3d4e758fd1c
-prerequisite-patch-id: 21cfd212754b86d40c159bffe626adc36a2b2f79
-prerequisite-patch-id: 48ad18b8f7bccac0e791642ecc92faa0f549a9d6
-prerequisite-patch-id: 5ccb196f1ae71a9ac0d8e729989c3dd77e40bc64
-prerequisite-patch-id: fb12f270063e44f43a88bc9ebbad81dd43113437
-prerequisite-patch-id: 0ed59576aa4ff5538feb98c55e60af6d61f75972
-prerequisite-patch-id: 6244db182cdc1b74c7d8cb058a6eaf76b663079e
-prerequisite-patch-id: ea1bf5cda00a2eae45b802da82be895568f76908
-prerequisite-patch-id: d92da75989dc95d67503f5af791c143dfab63255
-prerequisite-patch-id: 53ca60cdb9707a49c90c9f6d6c65c54399cc778e
-prerequisite-patch-id: 64391f09af2960f7e95ba01e2075d8adbb05174f
-prerequisite-patch-id: d1b7d395b566ae26a915e2a2a7d44c34c744ec19
-prerequisite-patch-id: 2472df36c2e40606cc50d18c6c86587dc9807b6f
-prerequisite-patch-id: 977b3bb30bf2c4970aea7d324121ebb84189f9f3
-prerequisite-patch-id: e574bf2591de34004cfde5b743cdc3215de5ade6
-prerequisite-patch-id: 4e2b2d811bcb4014f943deecda5fbe04daddbbfa
-prerequisite-patch-id: d7b61e259222a9cfbd36bc0b2416e800220d3521
-prerequisite-patch-id: 844246024aab22adeef9e64e495a20647478503d
-prerequisite-patch-id: e3dddf14d00d6b80557f40db159f8b7d4195d1c1
-prerequisite-patch-id: 00aba5bfdb54b608ff74c0d5dfa05539efc96626
-prerequisite-patch-id: 2da1c115d9e9436b7b6767c868b30c5ea245703d
-prerequisite-patch-id: 9706ba86475e6be25109813a514817744c033854
-prerequisite-change-id: 20261218-venus-g-parm-ea02849e1a03:v1
-prerequisite-patch-id: b1f3665c947f3b157ed6dc1e6f5a73f01707b59c
-prerequisite-patch-id: 9888b44910fc67ec36b25e2f85ae773e1c4276e4
+ drivers/media/ci/test.yml                          |  26 ++
+ .../ci/xfails/qcom-iris-vpu20-p4-sm8350-fails.txt  | 298 +++++++++++++++++++++
+ .../ci/xfails/qcom-iris-vpu20-p4-sm8350-flakes.txt |  77 ++++++
+ .../ci/xfails/qcom-iris-vpu20-p4-sm8350-skips.txt  |  21 ++
+ 9 files changed, 472 insertions(+)
 
-Best regards,
---  
-With best wishes
-Dmitry
+diff --git a/drivers/media/ci/arm64.config b/drivers/media/ci/arm64.config
+index 6709bd049bee..656212f4dbcf 100644
+--- a/drivers/media/ci/arm64.config
++++ b/drivers/media/ci/arm64.config
+@@ -4,6 +4,7 @@
+ CONFIG_MEDIA_SUPPORT=y
+ CONFIG_VIDEO_DEV=y
+ CONFIG_V4L2_MEM2MEM_DEV=y
++CONFIG_VIDEO_QCOM_IRIS=y
+ 
+ CONFIG_FW_LOADER_COMPRESS=y
+ CONFIG_FW_LOADER_COMPRESS_XZ=y
+@@ -12,3 +13,18 @@ CONFIG_PROVE_LOCKING=y
+ CONFIG_DEBUG_WW_MUTEX_SLOWPATH=y
+ 
+ CONFIG_CPU_FREQ_DEFAULT_GOV_PERFORMANCE=y
++
++# Qualcomm
++CONFIG_INTERCONNECT_QCOM_OSM_L3=y
++CONFIG_QCOM_LMH=y
++CONFIG_QCOM_SPMI_TEMP_ALARM=y
++
++# sm8350-hdk
++CONFIG_SM_VIDEOCC_8350=y
++CONFIG_USB_LAN78XX=y
++CONFIG_USB_ONBOARD_DEV=y
++CONFIG_PHY_QCOM_USB_SNPS_FEMTO_V2=y
++CONFIG_PHY_QCOM_QMP=y
++CONFIG_PHY_QCOM_QMP_USB=y
++CONFIG_RESET_QCOM_PDC=y
++CONFIG_QCOM_LLCC=y
+diff --git a/drivers/media/ci/build.sh b/drivers/media/ci/build.sh
+index 843091250a18..81cb012cb021 100755
+--- a/drivers/media/ci/build.sh
++++ b/drivers/media/ci/build.sh
+@@ -14,6 +14,7 @@ apt-get install -y libssl-dev
+ 
+ GCC_ARCH="aarch64-linux-gnu"
+ DEBIAN_ARCH="arm64"
++DEVICE_TREES="arch/arm64/boot/dts/qcom/sm8350-hdk.dtb"
+ 
+ export ARCH=arm64
+ export CROSS_COMPILE="${GCC_ARCH}-"
+diff --git a/drivers/media/ci/gitlab-ci.yml b/drivers/media/ci/gitlab-ci.yml
+index 6cb2f2826267..845600caacfa 100644
+--- a/drivers/media/ci/gitlab-ci.yml
++++ b/drivers/media/ci/gitlab-ci.yml
+@@ -129,6 +129,7 @@ stages:
+   - build-for-tests
+   - build-only
+   - code-validation
++  - iris
+ 
+ 
+ # YAML anchors for rule conditions
+diff --git a/drivers/media/ci/hooks/qcom-iris.sh b/drivers/media/ci/hooks/qcom-iris.sh
+new file mode 100644
+index 000000000000..8407d60850ba
+--- /dev/null
++++ b/drivers/media/ci/hooks/qcom-iris.sh
+@@ -0,0 +1,19 @@
++# SPDX-License-Identifier: MIT
++# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++#
++# iris (Qualcomm VPU) hooks for fluster_runner.sh, see
++# Documentation/driver-api/media/automated-testing.rst.
++
++FW_CRASH_REGEX="qcom-iris .*: (sys error|received system error|received watchdog interrupt|cpu watchdog error received|error booting up iris firmware)"
++
++driver_setup() {
++    local fw=/usr/lib/firmware/qcom/vpu
++
++    case "${DEVICE_TYPE:-}" in
++    sm8350-hdk)
++        # sm8350-hdk.dts asks for a name gfx-ci/firmware lacks; the
++        # linux-firmware vpu20_p4 blob works under it.
++        [ -e "${fw}/vpu20_p4_sm8350.mbn.xz" ] || ln -s vpu20_p4.mbn.xz "${fw}/vpu20_p4_sm8350.mbn.xz"
++        ;;
++    esac
++}
+diff --git a/drivers/media/ci/suites/fluster-sm8350.toml b/drivers/media/ci/suites/fluster-sm8350.toml
+new file mode 100644
+index 000000000000..933a6839aceb
+--- /dev/null
++++ b/drivers/media/ci/suites/fluster-sm8350.toml
+@@ -0,0 +1,13 @@
++# deqp-runner fluster suite for iris on sm8350.
++
++[[fluster]]
++bin = "/fluster/fluster.py"
++test_suites_dir = "/fluster/test_suites_ci"
++decoders = [
++    "GStreamer-H.264-V4L2",
++    "GStreamer-H.265-V4L2",
++    "FFmpeg-H.264-v4l2m2m",
++    "FFmpeg-H.265-v4l2m2m",
++    "GStreamer-VP9-V4L2",
++    "FFmpeg-VP9-v4l2m2m",
++]
+diff --git a/drivers/media/ci/test.yml b/drivers/media/ci/test.yml
+index 7ca16635aebc..c4b05e74e6f5 100644
+--- a/drivers/media/ci/test.yml
++++ b/drivers/media/ci/test.yml
+@@ -43,3 +43,29 @@
+ .ffmpeg:
+   variables:
+     FLUSTER_BACKEND: FFmpeg
++
++iris:vpu20-p4-sm8350:
++  extends:
++    - .lava-fluster:arm64
++  stage: iris
++  variables:
++    BOOT_METHOD: fastboot
++    DEVICE_TYPE: sm8350-hdk
++    DRIVER_NAME: qcom-iris
++    DTB: ${DEVICE_TYPE}
++    GPU_VERSION: vpu20-p4-sm8350
++    FLUSTER_SUITE: sm8350
++    FLUSTER_BACKEND: GStreamer
++    # Parallel decode sessions (deqp-runner --jobs). At 2 the ffmpeg backend
++    # sees 5x the firmware crashes and many new timeouts, so stay serial.
++    FDO_CI_CONCURRENT: 1
++    KERNEL_IMAGE_NAME: "Image.gz"
++    KERNEL_IMAGE_TYPE: ""
++    RUNNER_TAG: mesa-ci-x86-64-lava-sm8350-hdk
++    LAVA_FIRMWARE: qcom
++    LAVA_FASTBOOT_CMD: "set_active a"
++
++iris:vpu20-p4-sm8350-ffmpeg:
++  extends:
++    - iris:vpu20-p4-sm8350
++    - .ffmpeg
+diff --git a/drivers/media/ci/xfails/qcom-iris-vpu20-p4-sm8350-fails.txt b/drivers/media/ci/xfails/qcom-iris-vpu20-p4-sm8350-fails.txt
+new file mode 100644
+index 000000000000..064c0cc25e90
+--- /dev/null
++++ b/drivers/media/ci/xfails/qcom-iris-vpu20-p4-sm8350-fails.txt
+@@ -0,0 +1,298 @@
++FFmpeg-H.264-v4l2m2m@CVFC1_Sony_C,Fail
++FFmpeg-H.264-v4l2m2m@FM1_BT_B,Crash
++FFmpeg-H.264-v4l2m2m@FM2_SVA_C,Crash
++FFmpeg-H.264-v4l2m2m@sp2_bt_b,Fail
++FFmpeg-H.265-v4l2m2m@CONFWIN_A_Sony_1,Fail
++FFmpeg-H.265-v4l2m2m@DBLK_A_MAIN10_VIXS_4,Crash
++FFmpeg-H.265-v4l2m2m@INITQP_B_Main10_Sony_1,Crash
++FFmpeg-H.265-v4l2m2m@PICSIZE_A_Bossen_1,Crash
++FFmpeg-H.265-v4l2m2m@PICSIZE_B_Bossen_1,Crash
++FFmpeg-H.265-v4l2m2m@TSUNEQBD_A_MAIN10_Technicolor_2,Crash
++FFmpeg-H.265-v4l2m2m@WPP_A_ericsson_MAIN10_2,Crash
++FFmpeg-H.265-v4l2m2m@WPP_B_ericsson_MAIN10_2,Crash
++FFmpeg-H.265-v4l2m2m@WPP_C_ericsson_MAIN10_2,Crash
++FFmpeg-H.265-v4l2m2m@WPP_D_ericsson_MAIN10_2,Crash
++FFmpeg-H.265-v4l2m2m@WPP_D_ericsson_MAIN_2,Crash
++FFmpeg-H.265-v4l2m2m@WPP_E_ericsson_MAIN10_2,Crash
++FFmpeg-H.265-v4l2m2m@WPP_F_ericsson_MAIN10_2,Crash
++FFmpeg-H.265-v4l2m2m@WP_A_MAIN10_Toshiba_3,Crash
++FFmpeg-H.265-v4l2m2m@WP_MAIN10_B_Toshiba_3,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x08.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x10.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x16.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x18.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x32.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x34.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x64.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x66.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x08.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x10.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x16.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x18.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x32.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x34.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x64.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x66.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x08.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x10.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x16.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x18.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x32.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x34.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x64.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x66.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x08.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x10.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x16.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x18.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x32.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x34.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x64.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x66.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x08.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x10.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x16.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x18.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x32.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x34.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x64.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x66.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x08.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x10.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x16.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x18.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x32.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x34.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x64.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x66.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x08.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x10.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x16.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x18.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x32.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x34.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x64.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x66.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x08.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x10.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x16.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x18.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x32.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x34.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x64.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x66.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-1-2-4-8.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-8-4-2-1.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-1-2.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-1-4.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1280x720_5_1-2.webm,Fail
++FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1280x720_5_3-4.webm,Fail
++FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1280x720_7_1-2.webm,Fail
++FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1280x720_7_3-4.webm,Fail
++FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1920x1080_5_1-2.webm,Fail
++FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1920x1080_5_3-4.webm,Fail
++FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1920x1080_7_1-2.webm,Fail
++FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1920x1080_7_3-4.webm,Fail
++FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x180_5_1-2.webm,Fail
++FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x180_5_3-4.webm,Fail
++FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x180_7_1-2.webm,Fail
++FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x180_7_3-4.webm,Fail
++FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x240_5_1-2.webm,Fail
++FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x240_5_3-4.webm,Fail
++FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x240_7_1-2.webm,Fail
++FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x240_7_3-4.webm,Fail
++FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x360_5_1-2.webm,Fail
++FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x360_5_3-4.webm,Fail
++FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x360_7_1-2.webm,Fail
++FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x360_7_3-4.webm,Fail
++FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x480_5_1-2.webm,Fail
++FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x480_5_3-4.webm,Fail
++FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x480_7_1-2.webm,Fail
++FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x480_7_3-4.webm,Fail
++FFmpeg-VP9-v4l2m2m@vp90-2-22-svc_1280x720_3.ivf,Fail
++FFmpeg-VP9-v4l2m2m@vp91-2-04-yuv422.webm,Crash
++FFmpeg-VP9-v4l2m2m@vp91-2-04-yuv444.webm,Crash
++GStreamer-H.264-V4L2@FM1_BT_B,Crash
++GStreamer-H.264-V4L2@FM1_FT_E,Crash
++GStreamer-H.264-V4L2@FM2_SVA_C,Crash
++GStreamer-H.264-V4L2@SP1_BT_A,Fail
++GStreamer-H.264-V4L2@sp2_bt_b,Fail
++GStreamer-H.265-V4L2@DBLK_A_MAIN10_VIXS_4,Crash
++GStreamer-H.265-V4L2@INITQP_B_Main10_Sony_1,Crash
++GStreamer-H.265-V4L2@PICSIZE_A_Bossen_1,Crash
++GStreamer-H.265-V4L2@PICSIZE_B_Bossen_1,Crash
++GStreamer-H.265-V4L2@TSUNEQBD_A_MAIN10_Technicolor_2,Crash
++GStreamer-H.265-V4L2@WPP_A_ericsson_MAIN10_2,Crash
++GStreamer-H.265-V4L2@WPP_B_ericsson_MAIN10_2,Crash
++GStreamer-H.265-V4L2@WPP_C_ericsson_MAIN10_2,Crash
++GStreamer-H.265-V4L2@WPP_D_ericsson_MAIN10_2,Crash
++GStreamer-H.265-V4L2@WPP_D_ericsson_MAIN_2,Crash
++GStreamer-H.265-V4L2@WPP_E_ericsson_MAIN10_2,Crash
++GStreamer-H.265-V4L2@WPP_F_ericsson_MAIN10_2,Crash
++GStreamer-H.265-V4L2@WP_A_MAIN10_Toshiba_3,Crash
++GStreamer-H.265-V4L2@WP_MAIN10_B_Toshiba_3,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-08x08.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-08x10.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-08x16.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-08x18.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-08x32.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-08x34.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-08x64.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-08x66.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-10x08.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-10x10.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-10x16.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-10x18.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-10x32.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-10x34.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-10x64.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-10x66.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-16x08.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-16x10.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-16x16.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-16x18.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-16x32.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-16x34.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-16x64.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-16x66.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-18x08.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-18x10.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-18x16.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-18x18.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-18x32.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-18x34.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-18x64.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-18x66.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-32x08.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-32x10.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-32x16.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-32x18.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-32x32.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-32x34.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-32x64.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-32x66.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-34x08.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-34x10.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-34x16.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-34x18.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-34x32.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-34x34.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-34x64.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-34x66.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-64x08.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-64x10.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-64x16.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-64x18.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-64x32.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-64x34.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-64x64.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-64x66.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-66x08.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-66x10.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-66x16.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-66x18.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-66x32.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-66x34.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-66x64.webm,Crash
++GStreamer-VP9-V4L2@vp90-2-02-size-66x66.webm,Crash
++GStreamer-VP9-V4L2@vp91-2-04-yuv422.webm,Crash
++GStreamer-VP9-V4L2@vp91-2-04-yuv444.webm,Crash
++
++# Interlaced (field, MBAFF and PAFF) H.264 streams: no interlaced decode
++# support yet.
++FFmpeg-H.264-v4l2m2m@CABREF3_Sand_D,Crash
++FFmpeg-H.264-v4l2m2m@CAFI1_SVA_C,Crash
++FFmpeg-H.264-v4l2m2m@CAMA1_Sony_C,Crash
++FFmpeg-H.264-v4l2m2m@CAMA1_TOSHIBA_B,Crash
++FFmpeg-H.264-v4l2m2m@CAMA3_Sand_E,Crash
++FFmpeg-H.264-v4l2m2m@CAMANL1_TOSHIBA_B,Crash
++FFmpeg-H.264-v4l2m2m@CAMANL2_TOSHIBA_B,Crash
++FFmpeg-H.264-v4l2m2m@CAMANL3_Sand_E,Crash
++FFmpeg-H.264-v4l2m2m@CAMP_MOT_MBAFF_L30,Crash
++FFmpeg-H.264-v4l2m2m@CAMP_MOT_MBAFF_L31,Crash
++FFmpeg-H.264-v4l2m2m@CANLMA2_Sony_C,Crash
++FFmpeg-H.264-v4l2m2m@CANLMA3_Sony_C,Crash
++FFmpeg-H.264-v4l2m2m@CAPA1_TOSHIBA_B,Crash
++FFmpeg-H.264-v4l2m2m@CAPAMA3_Sand_F,Crash
++FFmpeg-H.264-v4l2m2m@CVCANLMA2_Sony_C,Crash
++FFmpeg-H.264-v4l2m2m@CVFI1_SVA_C,Crash
++FFmpeg-H.264-v4l2m2m@CVFI1_Sony_D,Crash
++FFmpeg-H.264-v4l2m2m@CVFI2_SVA_C,Crash
++FFmpeg-H.264-v4l2m2m@CVFI2_Sony_H,Crash
++FFmpeg-H.264-v4l2m2m@CVMA1_Sony_D,Crash
++FFmpeg-H.264-v4l2m2m@CVMA1_TOSHIBA_B,Crash
++FFmpeg-H.264-v4l2m2m@CVMANL1_TOSHIBA_B,Crash
++FFmpeg-H.264-v4l2m2m@CVMANL2_TOSHIBA_B,Crash
++FFmpeg-H.264-v4l2m2m@CVMAPAQP3_Sony_E,Crash
++FFmpeg-H.264-v4l2m2m@CVMP_MOT_FLD_L30_B,Crash
++FFmpeg-H.264-v4l2m2m@CVMP_MOT_FRM_L31_B,Crash
++FFmpeg-H.264-v4l2m2m@CVNLFI1_Sony_C,Crash
++FFmpeg-H.264-v4l2m2m@CVNLFI2_Sony_H,Crash
++FFmpeg-H.264-v4l2m2m@CVPA1_TOSHIBA_B,Crash
++FFmpeg-H.264-v4l2m2m@FI1_Sony_E,Crash
++FFmpeg-H.264-v4l2m2m@Sharp_MP_Field_1_B,Crash
++FFmpeg-H.264-v4l2m2m@Sharp_MP_Field_2_B,Crash
++FFmpeg-H.264-v4l2m2m@Sharp_MP_Field_3_B,Crash
++FFmpeg-H.264-v4l2m2m@Sharp_MP_PAFF_1r2,Crash
++FFmpeg-H.264-v4l2m2m@Sharp_MP_PAFF_2r,Crash
++FFmpeg-H.264-v4l2m2m@cabac_mot_fld0_full,Crash
++FFmpeg-H.264-v4l2m2m@cabac_mot_mbaff0_full,Crash
++FFmpeg-H.264-v4l2m2m@cabac_mot_picaff0_full,Crash
++FFmpeg-H.264-v4l2m2m@cama1_vtc_c,Crash
++FFmpeg-H.264-v4l2m2m@cama2_vtc_b,Crash
++FFmpeg-H.264-v4l2m2m@cama3_vtc_b,Crash
++FFmpeg-H.264-v4l2m2m@cavlc_mot_fld0_full_B,Crash
++FFmpeg-H.264-v4l2m2m@cavlc_mot_mbaff0_full_B,Crash
++FFmpeg-H.264-v4l2m2m@cavlc_mot_picaff0_full_B,Crash
++GStreamer-H.264-V4L2@CABREF3_Sand_D,Crash
++GStreamer-H.264-V4L2@CAFI1_SVA_C,Crash
++GStreamer-H.264-V4L2@CAMA1_Sony_C,Crash
++GStreamer-H.264-V4L2@CAMA1_TOSHIBA_B,Crash
++GStreamer-H.264-V4L2@CAMA3_Sand_E,Crash
++GStreamer-H.264-V4L2@CAMACI3_Sony_C,Crash
++GStreamer-H.264-V4L2@CAMANL1_TOSHIBA_B,Crash
++GStreamer-H.264-V4L2@CAMANL2_TOSHIBA_B,Crash
++GStreamer-H.264-V4L2@CAMANL3_Sand_E,Crash
++GStreamer-H.264-V4L2@CAMASL3_Sony_B,Crash
++GStreamer-H.264-V4L2@CAMP_MOT_MBAFF_L30,Crash
++GStreamer-H.264-V4L2@CAMP_MOT_MBAFF_L31,Crash
++GStreamer-H.264-V4L2@CANLMA2_Sony_C,Crash
++GStreamer-H.264-V4L2@CANLMA3_Sony_C,Crash
++GStreamer-H.264-V4L2@CAPA1_TOSHIBA_B,Crash
++GStreamer-H.264-V4L2@CAPAMA3_Sand_F,Crash
++GStreamer-H.264-V4L2@CVCANLMA2_Sony_C,Crash
++GStreamer-H.264-V4L2@CVFI1_SVA_C,Crash
++GStreamer-H.264-V4L2@CVFI1_Sony_D,Crash
++GStreamer-H.264-V4L2@CVFI2_SVA_C,Crash
++GStreamer-H.264-V4L2@CVFI2_Sony_H,Crash
++GStreamer-H.264-V4L2@CVMA1_Sony_D,Crash
++GStreamer-H.264-V4L2@CVMA1_TOSHIBA_B,Crash
++GStreamer-H.264-V4L2@CVMANL1_TOSHIBA_B,Crash
++GStreamer-H.264-V4L2@CVMANL2_TOSHIBA_B,Crash
++GStreamer-H.264-V4L2@CVMAPAQP3_Sony_E,Crash
++GStreamer-H.264-V4L2@CVMAQP2_Sony_G,Crash
++GStreamer-H.264-V4L2@CVMAQP3_Sony_D,Crash
++GStreamer-H.264-V4L2@CVMP_MOT_FLD_L30_B,Crash
++GStreamer-H.264-V4L2@CVMP_MOT_FRM_L31_B,Crash
++GStreamer-H.264-V4L2@CVNLFI1_Sony_C,Crash
++GStreamer-H.264-V4L2@CVNLFI2_Sony_H,Crash
++GStreamer-H.264-V4L2@CVPA1_TOSHIBA_B,Crash
++GStreamer-H.264-V4L2@FI1_Sony_E,Crash
++GStreamer-H.264-V4L2@MR6_BT_B,Crash
++GStreamer-H.264-V4L2@MR7_BT_B,Crash
++GStreamer-H.264-V4L2@MR8_BT_B,Crash
++GStreamer-H.264-V4L2@MR9_BT_B,Crash
++GStreamer-H.264-V4L2@Sharp_MP_Field_1_B,Crash
++GStreamer-H.264-V4L2@Sharp_MP_Field_2_B,Crash
++GStreamer-H.264-V4L2@Sharp_MP_Field_3_B,Crash
++GStreamer-H.264-V4L2@Sharp_MP_PAFF_1r2,Crash
++GStreamer-H.264-V4L2@Sharp_MP_PAFF_2r,Crash
++GStreamer-H.264-V4L2@cabac_mot_fld0_full,Crash
++GStreamer-H.264-V4L2@cabac_mot_mbaff0_full,Crash
++GStreamer-H.264-V4L2@cabac_mot_picaff0_full,Crash
++GStreamer-H.264-V4L2@cama1_vtc_c,Crash
++GStreamer-H.264-V4L2@cama2_vtc_b,Crash
++GStreamer-H.264-V4L2@cama3_vtc_b,Crash
++GStreamer-H.264-V4L2@cavlc_mot_fld0_full_B,Crash
++GStreamer-H.264-V4L2@cavlc_mot_mbaff0_full_B,Crash
++GStreamer-H.264-V4L2@cavlc_mot_picaff0_full_B,Crash
+diff --git a/drivers/media/ci/xfails/qcom-iris-vpu20-p4-sm8350-flakes.txt b/drivers/media/ci/xfails/qcom-iris-vpu20-p4-sm8350-flakes.txt
+new file mode 100644
+index 000000000000..00ba654eed4d
+--- /dev/null
++++ b/drivers/media/ci/xfails/qcom-iris-vpu20-p4-sm8350-flakes.txt
+@@ -0,0 +1,77 @@
++# Known-flaky tests on iris / vpu20-p4-sm8350. One POSIX-extended regex per line,
++# matched against the full "<decoder>@<vector>" test name. '#' starts a comment.
++#
++# Only add a vector here after trying a lower --jobs and a higher timeout; a
++# genuine flake rerun that then passes is reported as Flake rather than Fail.
++
++# ffmpeg: alternates between Fail and Timeout from run to run.
++^FFmpeg-H.265-v4l2m2m@RAP_B_Bossen_2$
++
++# ffmpeg: alternates between Error and Fail.
++^FFmpeg-H.264-v4l2m2m@FM1_FT_E$
++
++# GStreamer intermittently hangs on these (pass in ~5 s, otherwise time out).
++^GStreamer-H.265-V4L2@SAODBLK_[AB]_MainConcept_4$
++
++# GStreamer: failed once, passed on retry, no firmware crash.
++^GStreamer-H.264-V4L2@MR5_TANDBERG_C$
++
++# GStreamer: the output depends on the previous decode. It passed every time
++# after VPSID_A_VIDYO_2 but mostly gave the same wrong frames right after
++# itself, on both CI kernels. No firmware crash.
++^GStreamer-H.265-V4L2@VPSSPSPPS_A_MainConcept_1$
++
++# Results change from run to run in CI; not investigated yet.
++^FFmpeg-H\.264-v4l2m2m@CAMACI3_Sony_C$
++^FFmpeg-H\.264-v4l2m2m@CAMASL3_Sony_B$
++^FFmpeg-H\.264-v4l2m2m@CVMAQP3_Sony_D$
++^FFmpeg-H\.264-v4l2m2m@MR6_BT_B$
++^FFmpeg-H\.264-v4l2m2m@MR7_BT_B$
++^FFmpeg-H\.264-v4l2m2m@MR9_BT_B$
++^FFmpeg-H\.264-v4l2m2m@SP1_BT_A$
++^FFmpeg-VP9-v4l2m2m@vp90-2-05-resize\.ivf$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-1-2\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-1-4\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-1-8\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-2-1\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-2-4\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-2-8\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-4-1\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-4-2\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-4-8\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-8-1\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-8-2\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-8-4\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-1-16\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-1-2-4-8-16\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-1-8\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-16-1\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-16-2\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-16-4\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-16-8-4-2-1\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-16-8\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-2-16\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-2-1\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-2-4\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-2-8\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-4-16\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-4-1\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-4-2\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-4-8\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-8-16\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-8-1\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-8-2\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-8-4\.webm$
++^FFmpeg-VP9-v4l2m2m@vp90-2-18-resize\.ivf$
++^GStreamer-H\.265-V4L2@AMP_D_Hisilicon_3$
++^GStreamer-H\.265-V4L2@AMP_E_Hisilicon_3$
++^GStreamer-H\.265-V4L2@AMP_F_Hisilicon_3$
++^GStreamer-H\.265-V4L2@MVDL1ZERO_A_docomo_4$
++^GStreamer-H\.265-V4L2@TILES_A_Cisco_2$
++^GStreamer-H\.265-V4L2@TILES_B_Cisco_1$
++^GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-8-1\.webm$
++^GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-8-2\.webm$
++^GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-8-4-2-1\.webm$
++^GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-8-4\.webm$
++^GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-16-8\.webm$
++^GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-8-16\.webm$
+diff --git a/drivers/media/ci/xfails/qcom-iris-vpu20-p4-sm8350-skips.txt b/drivers/media/ci/xfails/qcom-iris-vpu20-p4-sm8350-skips.txt
+new file mode 100644
+index 000000000000..55f42a8833ec
+--- /dev/null
++++ b/drivers/media/ci/xfails/qcom-iris-vpu20-p4-sm8350-skips.txt
+@@ -0,0 +1,21 @@
++# Tests skipped on iris / vpu20-p4-sm8350. One POSIX-extended regex per line,
++# matched against the full "<decoder>@<vector>" test name. '#' starts a comment.
++#
++# Only for vectors that break other tests (firmware crash, IOMMU fault, ...).
++# A vector that just fails on its own belongs in -fails.txt instead.
++
++# Under ffmpeg these crash the VPU firmware ("qcom-iris: sys error ...
++# data2:deadbead") and the decode hangs until fluster times out.
++^FFmpeg-H.264-v4l2m2m@CABA2_Sony_E$
++^FFmpeg-H.264-v4l2m2m@CACQP3_Sony_D$
++^FFmpeg-H.264-v4l2m2m@CVMAQP2_Sony_G$
++^FFmpeg-H.264-v4l2m2m@CVSE3_Sony_H$
++^FFmpeg-H.264-v4l2m2m@MR8_BT_B$
++^FFmpeg-H.264-v4l2m2m@SVA_BA1_B$
++^FFmpeg-H.265-v4l2m2m@VPSSPSPPS_A_MainConcept_1$
++^FFmpeg-H.265-v4l2m2m@WPP_E_ericsson_MAIN_2$
++
++# Same firmware crash under GStreamer VP9.
++^GStreamer-VP9-V4L2@vp90-2-02-size-lf-1920x1080\.webm$
++^GStreamer-VP9-V4L2@vp90-2-22-svc_1280x720_1\.webm$
++^GStreamer-VP9-V4L2@vp90-2-22-svc_1280x720_3\.ivf$
+
+-- 
+2.47.3
 
