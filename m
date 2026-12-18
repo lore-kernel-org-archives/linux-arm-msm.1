@@ -1,112 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797579878;
-	b=DZF9PZl5YYxQN7nb8Qvwel5Al65BlOcP2HynYojRBk1eocQCQBh7FFED3DG0HaPsYE9h
-	 ms28y+cFkZ9Kzg7hc8O8D0K67Ub7vmhDyBk4e/oi9f+7B6t2TrO4Op3f0d8DwpApTks3E
-	 hyR4SZzHc55rCgaPq6DCs3Utcw5LTBmymr5uHayhkli+gmOv0HBv3qdqAw+h7bYFrKv55
-	 fc32tH5UT8Ud9ESh/V6kJz9fD9xLUYJAzmGqtUgnKbbqJWs0VAsqajh+CPGKgOOSvRfFq
-	 cQZi+wQH4+RVtC8IRSHgOvE79PKXJSrnqeg5AvuHoDWQchgkLYQBEQo2SiVcOVmiJFA==
+	t=1797579882;
+	b=glLHBSpSbyKYc8LUCi0LXCmRBIdYT4bG6FhpuAnWjGNEZcozWGHyVSMJLu2dM5ASgdLR
+	 dtyC0I+QEej4OjlU1DUACqWoayAByvk9A3c6lSVKdy9ikrawyuXzX58B73wRU48rJ1dDD
+	 HGLfp+gbIRZS4zgCAmZeozB7O3elbPnPNtaHv+qT1Rh17R1fotU9dz+J3oBt3gm5YFZE5
+	 OgT3L8m4VK2pLV7s0g4QVUnrVlu/NxQ608tNRFYOuQKfzwaWhIm1u2y0F3gdqTRwkrJWL
+	 3ZzhS28LKbyZcLTDpDpb6EJDhRaIayjt21GUpxCHcIffaFY+aMVMLi8x8w6n5Rdthpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797579878;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797579882;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
 	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Xu+q/No20cnAr/QS996cOJqasYQ/DhP01Ga+lfyJNR4=;
-	b=jT2axorQKNN4mqFbzjlw2haK2ECD2TtOyVo6CRxJqIJ0dy+Z6R1Uxr8/JxT85ETyuj/q
-	 dUcksaQGR+jqBsVsTy8+SWt5x8TaTmSEuYvbB9SOMkEQf4RfGVZD87T6rNxhSFLLkygAs
-	 1PzHM6OWkrAeJECyu8HYarMK9pz3FsKc4+HGsAcODUel3RurZsgGe1GSPrusntDy5REs6
-	 KRHdyuZtuM8+X943AA1u1uRAG7PGOrO4YYmZcbCrrustdsVirHodxn0RD0oD+tA/UerzH
-	 5ExzzduF1XG/WT3JY4WksFzIVN2ujPNJf9Lfklq5E4BPwNdxwh69rIW2mXE8dTqo2hA==
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=dkZknBEl2VEV+DGHvAls/rz3vEj66gDlp2zM5dwDmrA=;
+	b=IedgnnNd0DtiC01W8HlbrKhjhxmYCj1WMb0r0ScKqObI5ILemQuSZoV4s8E89gZIrGnT
+	 GAEwEkcPAO/2E7+gRZSJaEcN4igpU8w/9qnPgCgUZqgJeLxmhiPgZnamul4zvd0qG0iyI
+	 bKqKU6AODoW0Shc3BP399uQ4bI2Zz/WrHiirfsFXs+HTkaKMYWBpUkyOZZ+YPnZeivBGo
+	 w2Jt/O8frIm3BWmsQlUxTAnbqIkA08BNnQMR8uy11IYKNaYmCQRHGmUzfdxqqlZOwg8BF
+	 7frG0pu+Kbm3N0Fhj+MmAfRV+geXGBQeLDCaI3FiqS7N8bYAn8WRLj4GQ0hkxHKLoLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dqDAxpPh;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kLoVUAv0;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=K+2lfufH;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=T8rtd3pf;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D462606A336
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 07:44:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D462606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDD7C606A337
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 07:44:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDD7C606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dqDAxpPh;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kLoVUAv0
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7QN7J2637393
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 07:44:36 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=K+2lfufH;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=T8rtd3pf
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7Q5j93189071
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 07:44:40 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Xu+q/No20cnAr/QS996cOJqasYQ/DhP01Ga+lfyJNR4=; b=dqDAxpPhdS7TJ6JM
-	J8t07/jeHh1GwyBox2oCk0s21xXlMxpC4zcKM7iaay8IY0xOU2pYNQ4oK39lxc8t
-	iu9JgeoTTIBWYssXgBMZVnKklxb0kyj9qkHO/+2rpL7onCisELmi9FN/t/zWroeH
-	INMPDc+IgxdRTzDpUR8jnUm7dIrKYFzdisSj+q691h0JE8zw8z27IjiLFujz1qDU
-	jmh0JQQzZSDFfDvADfgLFcOfOmRedEhjjSmAoHuk9QVP43atmT2BzgIV3LnfrQot
-	dy0awRBV5xlLzqNWZip4/bGCg1qCdQ8Rq2jJHbKsykc1Fvtrq3qFkg6TN5Vm/MPw
-	h1DnZg==
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp882fry-1
+	dkZknBEl2VEV+DGHvAls/rz3vEj66gDlp2zM5dwDmrA=; b=K+2lfufHWpZubvHq
+	SojnPWrWKo42TqeJUqUHeiCPtmMERrcGTZq1Se+QrDwg10yvu/6Y7OjeZLuivQFr
+	Qj+xNMHLf1ev9jhxGMnkS6Jo+MgOyc/1WYNcU3656+maP2F44EEELiCoGD/hXMzu
+	ShQjTZ8riOlxlNN50MIRGdZYrYY2hwlvhEiSdP25FZJWbjArCuJI84C4IWFJVoLE
+	1yXehjqpASEcuzuwZV+WLAF+qZrwHUCCHQCAS98uZdrx/vndPCYMvTT5/ciS7yjP
+	mEnDX5iM6LjBRM0ES5mdRY9hUf2t4/AeQiQvzCl4C2DwsPYxCuNnbOl7d69RiXqF
+	Am2fZA==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmm3133e8-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 07:44:36 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f398eed127so26876225ad.1
-        for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 23:44:35 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 07:44:40 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f0329e57eeso16324595ad.3
+        for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 23:44:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797579875; x=1798184675; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797579880; x=1798184680; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Xu+q/No20cnAr/QS996cOJqasYQ/DhP01Ga+lfyJNR4=;
-        b=kLoVUAv0ypDccyQDEXeyRZLnzZolc+yIhxfI60tQMuza/ezJEEk7BFLIzoTVFgYIBm
-         RLPCWw/1AI47Ea1S6zrsd7JoMkFgbgQ0CeKiLQd3eXSCnLLLEl4mUTjCcmb1fzANAajq
-         16pY20h1r+U+XZPu4UtfwcvZKfgNSioHDuUID6fDNoU/iZa6oU0PL4n78Ro49iih5k3g
-         JNGPL81aiKfxKhZSbpl1Be9woD1BfdJAw7OO2OtuZXlyj+kS9TR1CkwRfchRhdALaA+1
-         eFhb9k14K5UosDYdLNviRlGXF6n2OHj59KolmsyhcXVwKq3+jTSR7MUPB3tQf6Xops1I
-         WrGQ==
+        bh=dkZknBEl2VEV+DGHvAls/rz3vEj66gDlp2zM5dwDmrA=;
+        b=T8rtd3pf7MBQRWQlPRpTHMBFzSKpRGbwpBnTyHTATwCX6JF1Wr2kH70c0Gemo/Tr/s
+         N9hYK/JBzS7RcrgJ6JKmDP/cMfHRWqYyDNIlaNEIRcK9Im7a0Mag68E/F4zn1gqmKdr0
+         JsaR5XRQhmIheTp/t30Ot5kdG3KvG7o3KOYiZB1LRtUtz9pzfZuSwlBoeH20ihQMUgHE
+         t/fbSKHXdCxGBISIkLSFdCVyLTNIHcSclUapbNSazp6zy+zmEGQaaxf+Qft+s2XXSmvj
+         tH8ZAOFAMX0/mBbAnPTLaKQhiqhTpLz+ypMVL8ZxjK7L/ohNvA+CN22j6F3mEhlXa9fu
+         586A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797579875; x=1798184675;
+        d=1e100.net; s=20260707; t=1797579880; x=1798184680;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Xu+q/No20cnAr/QS996cOJqasYQ/DhP01Ga+lfyJNR4=;
-        b=fKw1QAJ3aiipSOAqFeLRWZCu0nntrgvIs82dWrlfIg+jSkV9zRu9O/meosctkyZwBu
-         ifvlWPa8wRTouUC/V9phPwwCtK0GFcqtIEiVQB1f9HoOBPaZuZzUO9q+RfaqkfUOpEjD
-         rIGIGYLvRwo8atC/VAkxowNjSBCMDHwy4AJGKGe5TLVNTTCVpxuDXL4RWexEdb52vzOV
-         Vuv9RZuSlsUfgk2m/nMN8eS0lBCtBLmwr1qt6+bDLNKF7CNwa3t/Dq0rz4LY8Zb+5M/E
-         rgIsLtnVhCl34EjJzzJvWo7nBerfgfHUd5Ek7PImxkTJosgpZ1ik8Sxg7jsW+hlKaRUs
-         ClfA==
-X-Gm-Message-State: AB4q+uGW88cdelmj4YSu9wEFjm5Tj26Hst/Dc+MskZtB/QPPWEHGRyUl
-	X2l+V/7X9QfIIOflZeIJV0O7lE8UsR6Uej8t3jzvx6I5pmMf0GvZdBWjPE1S1y/bPnuFdg+jj2Y
-	UV+a2ZmRzckKjwH8DnRO8xUoaPw638DRGCHe3h66H+LdrrMRftGFJkt1+u0Buh8YdrvM2
-X-Gm-Gg: AZFdTZefhGCJZm0Q6OqIMXG4MbBkHLC/VAaIibBftXIJhsNDj8xPxD6TNhuTtUibO2C
-	4emN7mJZAdiK+Gq8EyU8F6NCYMtSfSlw5NqgCAZU3lstOuFZpydD33AwdENtYG13DydMmrA8Hym
-	bnD18jBmiuYand8hMh2m60NutWwOLgLsX1V3ttSmHfFTTIqTn3i6Qon4Rc+wotCvRvTi8KFMq/E
-	3SjZEm7M0M2OcK8TcgcfMxP6LVrGj7UVTXy1TvBDH3qrJpr4kkl1N/aQw1Pzx4aqwjba/hWHAuc
-	ReNMnWYG87cNoPARUlRsvoiQ11OPs7Pcc7wQ/hGrDoiEwst2UtNEf9yq2X4zKo73XebOqxWOfk2
-	Qsga7/f1rw1nj14/EqSNskqRucutjZMxD+5rPT2dv1DdpKV+KOu3NhtduxZTx2lm3p3/7KdvWUa
-	YkDABIEYoAoV2p2U1q
-X-Received: by 2002:a17:902:d587:b0:2f5:626b:6fa0 with SMTP id d9443c01a7336-2f5626b7188mr24151065ad.12.1797579874983;
-        Thu, 17 Dec 2026 23:44:34 -0800 (PST)
-X-Received: by 2002:a17:902:d587:b0:2f5:626b:6fa0 with SMTP id d9443c01a7336-2f5626b7188mr24150765ad.12.1797579874481;
-        Thu, 17 Dec 2026 23:44:34 -0800 (PST)
+        bh=dkZknBEl2VEV+DGHvAls/rz3vEj66gDlp2zM5dwDmrA=;
+        b=RTNa+lfCei7IqH1/NHiirUd0Mp0Vva7Hh9BgodrqwqvvCSyUQqhJfmUengGj0BZBBE
+         hVX6zPjZJN1yA8BhhBqZRAey32qO1YWPO0ggtKnBrt6aGcvBS/s34nshh451669YeYaS
+         8Jl70V4+G4urbV2dgqc8J5BMY9r16YT/Qtyj8ulBC49AXqjCaJI31hi0EJ+Lm9HwofbY
+         1HNbk1Dn1d6pJXuQyueuNvxifJ6EfJR2ntZNs3Sld0nWwO2KqkDhJBLnh1tqY24kkf/h
+         PNL45oaXB6BxhoHWShfUHWMkalUsCfsiXBziZguF9lbNH142eHGUWph+MtQBZB4ioxas
+         0WrQ==
+X-Gm-Message-State: AB4q+uEkqlJL8gQRXKdA+QeBV0ksg9Gn7447qX5M/cPqrenDeXi9vzH6
+	NpSP8uXFboOYVth1MNu8B9onGC4dRe8Qa9tjVvztUCdS8Pc3pxc4GNq24XjMqGh219lQAK7oiO9
+	XV4kQ+GOSD7fQlI3TNS/BOj0+cH/LTBZv0HmIqUACK4blTUOhnhkfX3oo4/O4L7V2wVDT
+X-Gm-Gg: AZFdTZcfBEqIirLDAzJ2BkCZzrmZ+DEfJBFzBxqkmvaPgPBwPII32+MFabBZa3O/q/X
+	1xILRFd8S5zs25jQeQuF6A/+856e5y2Jy+xmC+rT+hpNDdn+CnkGxLfkCDg0I4UbtsgGkO7PtCl
+	86Aj3LdFTWw5lRGY0QL430yGfDaZk8qS1S/lKiPU4tdPJ9kZFhJIaoW0/6i15wGs4Mm30uO8unR
+	lQfg3l+odwOVHYarOS30jjhbahGCiXiu/dMI42TZagY2oysJvCvV0K4KoiWWBvxfo+pWrX5+y8W
+	hYufyLSrbvGfAf7Hm6+8Mvn4be/jN75Glqsbej9tCa+rCLkiDAALOU4tFpKkm3mBdOhzgw4W1XL
+	Dsjxhtuhij51mPkn/4fyO/PSSMpDCBQ8+PhKK+6WAxU4+Vg8UuzLVVsTel7TFwVyCQxfwPhO6Kx
+	gdf6Lx5Oemb9rNcGps
+X-Received: by 2002:a17:903:3805:b0:2e9:6b5b:3db6 with SMTP id d9443c01a7336-2f548a2ed46mr40160855ad.30.1797579879589;
+        Thu, 17 Dec 2026 23:44:39 -0800 (PST)
+X-Received: by 2002:a17:903:3805:b0:2e9:6b5b:3db6 with SMTP id d9443c01a7336-2f548a2ed46mr40160635ad.30.1797579879055;
+        Thu, 17 Dec 2026 23:44:39 -0800 (PST)
 Received: from alfred-sh01-lnx.ap.qualcomm.com ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f54d44129esm33757075ad.59.2026.12.17.23.44.30
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f54d44129esm33757075ad.59.2026.12.17.23.44.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 23:44:34 -0800 (PST)
+        Thu, 17 Dec 2026 23:44:38 -0800 (PST)
 From: Jichao Zhu <jichao.zhu@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 15:43:51 +0800
-Subject: [PATCH 1/3] dt-bindings: phy: qcom,sa8255p-dwmac-sgmii-phy: add
- SA8797P
+Date: Fri, 18 Dec 2026 15:43:52 +0800
+Subject: [PATCH 2/3] phy: qcom: sgmii-eth-scmi: switch from OPP to
+ performance domains
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -118,7 +117,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-qcom-sgmii-scmi-sa8797p-v1-1-c16e2ca405b7@oss.qualcomm.com>
+Message-Id: <20261218-qcom-sgmii-scmi-sa8797p-v1-2-c16e2ca405b7@oss.qualcomm.com>
 References: <20261218-qcom-sgmii-scmi-sa8797p-v1-0-c16e2ca405b7@oss.qualcomm.com>
 In-Reply-To: <20261218-qcom-sgmii-scmi-sa8797p-v1-0-c16e2ca405b7@oss.qualcomm.com>
 To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
@@ -132,131 +131,364 @@ Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
         sagar.cheluvegowda@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
         hongmei.xu@oss.qualcomm.com, Jichao Zhu <jichao.zhu@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797579865; l=2777;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797579865; l=10286;
  i=jichao.zhu@oss.qualcomm.com; s=20261021; h=from:subject:message-id;
- bh=I7z4nhoMv+PMqYh63j5xRxc9prI2qZHg9jnmw0aYa3U=;
- b=f37e6Yxm+wKENCqKpen96PGtlD1kZtGEExaXm026dI4IpL2rjTGhT+67tlap5XWtHyIi1q4As
- VVRV3FOdYZMBPrNlOR3NH3ctcWJh2KClTD6+tuL/kNrsIHfAbEm9G5K
+ bh=PQYVflpjbo05uxSbpHLxqiRNutBMpGmnkMXyclWbur0=;
+ b=1PgYldOrMnGnD/Y0Hm3EbSQDjTurzzGxDF3Cx4VQ4Xe4ktUK8E7i1TOkNFrVSxZYkglaINmXC
+ TobUOIWqJGHBTH/RYLlCoCzij7EBMXhbCYrBSt1Aa2g9LfJvYLJ5w16
 X-Developer-Key: i=jichao.zhu@oss.qualcomm.com; a=ed25519;
  pk=1s8jEyvQad1T6Qyynddcck8l8aRFphzV1wjxMOmG4NE=
-X-Proofpoint-ORIG-GUID: C2GxhNWAAIGV-U9c_yqAjaqgS0i071e4
-X-Authority-Analysis: v=2.4 cv=EuNHPicA c=1 sm=1 tr=0 ts=6b24e464 cx=c_pps
- a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzMCBTYWx0ZWRfX0m10JJMBhqJp
+ O2QGN9rRRgWKAno2fUyURfDMl85P43F1cKbPqbnZ4CopqWybeKvKoZLFTc7a6UDlJBe6Fc1j4wU
+ /nZv3J7DS6LC75c/an1LAD1GfUnBCTA=
+X-Proofpoint-GUID: rE9XdszrwRh3RO_7m3y9FUXJMa0aL3PG
+X-Authority-Analysis: v=2.4 cv=AqR7T+9P c=1 sm=1 tr=0 ts=6b24e468 cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=EUspDBNiAAAA:8 a=cEEe8-twDia8o9xtgNsA:9 a=QEXdDO2ut3YA:10
- a=GvdueXVYPmCkWapjIL-Q:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzMCBTYWx0ZWRfXw9KnQ+tClb5w
- PtEgH10A7rcTgMF15R+5R8ilWCPW6gvhqKE2yoZUnjqwsNUQ3WMNzyHVIrD0YNsOXWStC8CNYM9
- Up49BLQ08ExjfFaSxW8l3pZfQFDAFZlbpUPUgLFWYQbjdMgiJ4ErCJPdcRSltowzIekzEhz8KNp
- tbsQLG8tcC19kGB8qdvkALfRp7i1lNdQBaMfsLpfxbp+C1L911kYv17vMtXRT0Q/X8faO3tqdj0
- KHJdaa30lR/ofErQ7PVr7e1SuDW0/ieEQuVesHhA/7BIpy7ZXftogOxGasuL4kbR7mQXajM5fIS
- njncfVk8afMD8dwq93Ora6glmbPnRdPX7W2L6NJkJxF9m8gCizJsxuZUkiWvmD4bvSTaYxYLZ8H
- nQMsFGv93f9lrTGnbrIzLgSiaYI40jeZV42fp7xB0TBsUZLQGy3MJwMrUtaEY8xKOgR79u5TE7M
- VI0QZ+ISbdpmucdMdvg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzMCBTYWx0ZWRfX0eLjmLu3Gx0m
- 9ZR9KG9fV9j0p709hDJ2t/XsG5X11rh+VWMvZ1WTmAuze+gPBaJJBPcvOs9JRcSE5x1Rawm5csq
- ddCXm68HzicMJNVaE4DcxhSEkv7meWQ=
-X-Proofpoint-GUID: C2GxhNWAAIGV-U9c_yqAjaqgS0i071e4
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=EUspDBNiAAAA:8 a=-GrjfI8S4teY205YB_kA:9 a=QEXdDO2ut3YA:10
+ a=324X-CrmTo6CU4MGRt3R:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzMCBTYWx0ZWRfX4tBRDn1VOOkY
+ pXLFhkYjYM5NnwQnpshsOyveXnzIAiQjtSBtrlTf7DjwogLJElYGmkxIEZ7x5YJ5ZaWKmwG7e2p
+ XwzXmIIZNLW2EWQ5KpIUH9R83PjYJBnkDTSNKzzmXo47WIR5H0bSCvLgcsLKj8rVcn0tf9VKtc1
+ TE8xhKund/YgRS0Lc4rWV0tAeJS1G64zUAUwCkjmK5NlXuHLYpGjoFrLizlIGPuDeMFg//kerFl
+ w+R5NlNo0r8Y7ItlXBS8bpcBSFMHdDstrHtfbRIBuMnBr1bQcX244QLY8FvwTVRmInQll5Z7RPe
+ HI6pl7AP4zr2L16ztx1tScLkcgnpJ/PvdJ89vUoZWFs43wteShI7EGNap2QXeAfHWEfKCkXcUr8
+ efTcWy7Byq667ourqPZnCeLVvlMCKU8V4kb5grWDCis93O/FYv78ZZvPNpnveLZZ0do7eTEHeYt
+ FhGTJpvxQejQPiA9SNA==
+X-Proofpoint-ORIG-GUID: rE9XdszrwRh3RO_7m3y9FUXJMa0aL3PG
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 spamscore=0 adultscore=0 phishscore=0 clxscore=1011
- lowpriorityscore=0 suspectscore=0 malwarescore=0 bulkscore=0 impostorscore=0
+ bulkscore=0 priorityscore=1501 spamscore=0 phishscore=0 lowpriorityscore=0
+ clxscore=1011 impostorscore=0 adultscore=0 malwarescore=0 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180030
 
-SA8797P has a firmware-managed SerDes PHY like SA8255P, but it supports
-different interface modes and its firmware exposes two performance
-domains: one used only by 5GBASE-R and one used by the other modes. It
-is not compatible with SA8255P, so add a separate compatible.
+The driver sets the SerDes level through the OPP API, which only
+handles a single performance domain. SA8797P has two, so switch to the
+genpd API: attach the domains with dev_pm_domain_attach_list() and set
+the level with dev_pm_genpd_set_performance_state().
 
-Add the SA8797P compatible to the existing binding. Require both
-domains and their names on SA8797P, and keep a single unnamed domain
-on SA8255P.
+SA8255P has a single domain, which the driver core attaches before
+probe. Put that device into a one-entry dev_pm_domain_list, so the rest
+of the driver handles one and two domains the same way.
+
+The two SoCs also support different interface modes. Describe the
+supported modes of each SoC in a table that gives the domain and level
+of each mode. validate() and set_mode() both look the mode up in this
+table.
+
+This changes when the level is voted on SA8255P:
+
+  Before: set_mode() requests the level directly. The request is
+          dropped only when the driver is unbound.
+
+  After:  set_mode() stores the level. New power_on() and power_off()
+          ops apply it and lower it to 10, the lowest level the
+          firmware accepts. If set_mode() is called while the PHY is
+          powered on, the new level is applied right away.
+
+PM_OPP is no longer used, so drop it from Kconfig.
 
 Signed-off-by: Jichao Zhu <jichao.zhu@oss.qualcomm.com>
 ---
- .../bindings/phy/qcom,sa8255p-dwmac-sgmii-phy.yaml | 45 ++++++++++++++++++++--
- 1 file changed, 42 insertions(+), 3 deletions(-)
+ drivers/phy/qualcomm/Kconfig                   |   1 -
+ drivers/phy/qualcomm/phy-qcom-sgmii-eth-scmi.c | 221 +++++++++++++++++++++----
+ 2 files changed, 187 insertions(+), 35 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/phy/qcom,sa8255p-dwmac-sgmii-phy.yaml b/Documentation/devicetree/bindings/phy/qcom,sa8255p-dwmac-sgmii-phy.yaml
-index 4cbf1c271440..e98a959f8676 100644
---- a/Documentation/devicetree/bindings/phy/qcom,sa8255p-dwmac-sgmii-phy.yaml
-+++ b/Documentation/devicetree/bindings/phy/qcom,sa8255p-dwmac-sgmii-phy.yaml
-@@ -11,18 +11,30 @@ maintainers:
+diff --git a/drivers/phy/qualcomm/Kconfig b/drivers/phy/qualcomm/Kconfig
+index 7885e98c904e..f704fb737aaf 100644
+--- a/drivers/phy/qualcomm/Kconfig
++++ b/drivers/phy/qualcomm/Kconfig
+@@ -265,7 +265,6 @@ config PHY_QCOM_SGMII_ETH_SCMI
+ 	tristate "Qualcomm DWMAC SGMII SerDes/PHY driver (firmware managed)"
+ 	depends on OF && (ARCH_QCOM || COMPILE_TEST)
+ 	depends on PM_GENERIC_DOMAINS
+-	depends on PM_OPP
+ 	select GENERIC_PHY
+ 	help
+ 	  Enable this to support the internal SerDes/SGMII PHY on Qualcomm
+diff --git a/drivers/phy/qualcomm/phy-qcom-sgmii-eth-scmi.c b/drivers/phy/qualcomm/phy-qcom-sgmii-eth-scmi.c
+index 81bed5702bc1..8d9218d9568d 100644
+--- a/drivers/phy/qualcomm/phy-qcom-sgmii-eth-scmi.c
++++ b/drivers/phy/qualcomm/phy-qcom-sgmii-eth-scmi.c
+@@ -12,72 +12,223 @@
+ #include <linux/phy.h>
+ #include <linux/phy/phy.h>
+ #include <linux/platform_device.h>
+-#include <linux/pm_opp.h>
++#include <linux/pm_domain.h>
+ #include <linux/pm_runtime.h>
  
- description:
-   The SerDes PHY sits between the MAC and the external PHY and provides
--  separate Rx Tx lines.
-+  separate Rx Tx lines. On SA8797P the SerDes has two performance domains,
-+  one used only by 5GBASE-R and one used by every other interface mode.
- 
- properties:
-   compatible:
--    const: qcom,sa8255p-dwmac-sgmii-phy
-+    enum:
-+      - qcom,sa8255p-dwmac-sgmii-phy
-+      - qcom,sa8797p-dwmac-sgmii-phy
- 
-   reg:
-     items:
-       - description: serdes
- 
-   power-domains:
--    maxItems: 1
-+    minItems: 1
-+    items:
-+      - description: SerDes performance domain, used by all interface modes
-+          except 5GBASE-R
-+      - description: 5G SerDes performance domain, used by 5GBASE-R
++/* Lowest performance level accepted by the firmware */
++#define QCOM_SGMII_PHY_SCMI_MIN_PERF_LEVEL	SPEED_10
 +
-+  power-domain-names:
-+    items:
-+      - const: serdes
-+      - const: serdes-5g
- 
-   "#phy-cells":
-     const: 0
-@@ -33,6 +45,24 @@ required:
-   - "#phy-cells"
-   - power-domains
- 
-+allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: qcom,sa8797p-dwmac-sgmii-phy
-+    then:
-+      properties:
-+        power-domains:
-+          minItems: 2
-+      required:
-+        - power-domain-names
-+    else:
-+      properties:
-+        power-domains:
-+          maxItems: 1
-+        power-domain-names: false
++/* Index into pds->pd_devs[], in power-domain-names order */
++#define PD_IDX_SERDES		0
 +
- additionalProperties: false
- 
- examples:
-@@ -43,3 +73,12 @@ examples:
-         #phy-cells = <0>;
-         power-domains = <&scmi7_dvfs 0>;
-     };
++struct qcom_dwmac_sgmii_phy_scmi_mode {
++	phy_interface_t submode;
++	unsigned int pd_idx;
++	unsigned int level;
++};
 +
-+  - |
-+    phy@88f8000 {
-+        compatible = "qcom,sa8797p-dwmac-sgmii-phy";
-+        reg = <0x088f8000 0xe10>;
-+        #phy-cells = <0>;
-+        power-domains = <&scmi_perf 0>, <&scmi_perf 1>;
-+        power-domain-names = "serdes", "serdes-5g";
-+    };
++struct qcom_dwmac_sgmii_phy_scmi_cfg {
++	const char * const *pd_names;
++	unsigned int num_pds;
++	const struct qcom_dwmac_sgmii_phy_scmi_mode *modes;
++	unsigned int num_modes;
++};
++
++struct qcom_dwmac_sgmii_phy_scmi {
++	const struct qcom_dwmac_sgmii_phy_scmi_cfg *cfg;
++	struct dev_pm_domain_list *pds;
++	unsigned int active_pd_idx;
++	unsigned int perf_state;
++};
++
++static const struct qcom_dwmac_sgmii_phy_scmi_mode sa8255p_modes[] = {
++	{ PHY_INTERFACE_MODE_SGMII,	PD_IDX_SERDES,	SPEED_1000 },
++	{ PHY_INTERFACE_MODE_1000BASEX,	PD_IDX_SERDES,	SPEED_1000 },
++	{ PHY_INTERFACE_MODE_2500BASEX,	PD_IDX_SERDES,	SPEED_2500 },
++};
++
++static const struct qcom_dwmac_sgmii_phy_scmi_cfg sa8255p_cfg = {
++	.num_pds	= 1,
++	.modes		= sa8255p_modes,
++	.num_modes	= ARRAY_SIZE(sa8255p_modes),
++};
++
++static int qcom_dwmac_sgmii_phy_scmi_power_on(struct phy *phy)
++{
++	struct qcom_dwmac_sgmii_phy_scmi *priv = phy_get_drvdata(phy);
++	struct device *dev = phy->dev.parent;
++	int ret;
++
++	ret = pm_runtime_resume_and_get(dev);
++	if (ret < 0) {
++		dev_err(dev, "failed to power on SerDes domain: %d\n", ret);
++		return ret;
++	}
++
++	ret = dev_pm_genpd_set_performance_state(priv->pds->pd_devs[priv->active_pd_idx],
++						 priv->perf_state);
++	if (ret) {
++		dev_err(dev, "failed to set state %u on domain %u: %d\n",
++			priv->perf_state, priv->active_pd_idx, ret);
++		pm_runtime_put(dev);
++		return ret;
++	}
++
++	return 0;
++}
++
++static int qcom_dwmac_sgmii_phy_scmi_power_off(struct phy *phy)
++{
++	struct qcom_dwmac_sgmii_phy_scmi *priv = phy_get_drvdata(phy);
++	struct device *dev = phy->dev.parent;
++	int ret;
++
++	ret = dev_pm_genpd_set_performance_state(priv->pds->pd_devs[priv->active_pd_idx],
++						 QCOM_SGMII_PHY_SCMI_MIN_PERF_LEVEL);
++	if (ret)
++		dev_err(dev, "failed to drop vote on domain %u: %d\n",
++			priv->active_pd_idx, ret);
++
++	pm_runtime_put_sync(dev);
++
++	return 0;
++}
++
++static int qcom_dwmac_sgmii_phy_scmi_apply_state(struct phy *phy, unsigned int state)
++{
++	struct qcom_dwmac_sgmii_phy_scmi *priv = phy_get_drvdata(phy);
++	struct device *dev = phy->dev.parent;
++	unsigned int old_state = priv->perf_state;
++	int ret;
++
++	if (state == old_state)
++		return 0;
++
++	priv->perf_state = state;
++
++	if (!phy->power_count)
++		return 0;
++
++	ret = dev_pm_genpd_set_performance_state(priv->pds->pd_devs[priv->active_pd_idx],
++						 state);
++	if (ret) {
++		priv->perf_state = old_state;
++		dev_err(dev, "failed to set state %u on domain %u: %d\n",
++			state, priv->active_pd_idx, ret);
++		return ret;
++	}
++
++	return 0;
++}
++
++static const struct qcom_dwmac_sgmii_phy_scmi_mode *
++qcom_dwmac_sgmii_phy_scmi_find_mode(const struct qcom_dwmac_sgmii_phy_scmi_cfg *cfg,
++				    int submode)
++{
++	unsigned int i;
++
++	for (i = 0; i < cfg->num_modes; i++)
++		if (cfg->modes[i].submode == submode)
++			return &cfg->modes[i];
++
++	return NULL;
++}
++
+ static int qcom_dwmac_sgmii_phy_scmi_validate(struct phy *phy, enum phy_mode mode,
+ 					      int submode,
+ 					      union phy_configure_opts *opts)
+ {
+-	if (mode != PHY_MODE_ETHERNET)
+-		return -EINVAL;
++	struct qcom_dwmac_sgmii_phy_scmi *priv = phy_get_drvdata(phy);
+ 
+-	switch (submode) {
+-	case PHY_INTERFACE_MODE_SGMII:
+-	case PHY_INTERFACE_MODE_1000BASEX:
+-	case PHY_INTERFACE_MODE_2500BASEX:
+-		return 0;
+-	default:
++	if (mode != PHY_MODE_ETHERNET ||
++	    !qcom_dwmac_sgmii_phy_scmi_find_mode(priv->cfg, submode))
+ 		return -EINVAL;
+-	}
++
++	return 0;
+ }
+ 
+ static int qcom_dwmac_sgmii_phy_scmi_set_mode(struct phy *phy, enum phy_mode mode,
+ 					      int submode)
+ {
+-	struct device *dev = phy->dev.parent;
+-	unsigned int level;
+-	int ret;
++	struct qcom_dwmac_sgmii_phy_scmi *priv = phy_get_drvdata(phy);
++	const struct qcom_dwmac_sgmii_phy_scmi_mode *m;
+ 
+-	ret = qcom_dwmac_sgmii_phy_scmi_validate(phy, mode, submode, NULL);
+-	if (ret)
+-		return ret;
++	if (mode != PHY_MODE_ETHERNET)
++		return -EINVAL;
+ 
+-	level = (submode == PHY_INTERFACE_MODE_2500BASEX) ? SPEED_2500 : SPEED_1000;
++	m = qcom_dwmac_sgmii_phy_scmi_find_mode(priv->cfg, submode);
++	if (!m)
++		return -EINVAL;
++
++	priv->active_pd_idx = m->pd_idx;
+ 
+-	return dev_pm_opp_set_level(dev, level);
++	return qcom_dwmac_sgmii_phy_scmi_apply_state(phy, m->level);
+ }
+ 
+ static const struct phy_ops qcom_dwmac_sgmii_phy_scmi_ops = {
++	.power_on	= qcom_dwmac_sgmii_phy_scmi_power_on,
++	.power_off	= qcom_dwmac_sgmii_phy_scmi_power_off,
+ 	.set_mode	= qcom_dwmac_sgmii_phy_scmi_set_mode,
+ 	.validate	= qcom_dwmac_sgmii_phy_scmi_validate,
+ 	.owner		= THIS_MODULE,
+ };
+ 
+-static void qcom_dwmac_sgmii_phy_scmi_drop_level(void *data)
+-{
+-	struct device *dev = data;
+-
+-	dev_pm_opp_set_opp(dev, NULL);
+-}
+-
+ static int qcom_dwmac_sgmii_phy_scmi_probe(struct platform_device *pdev)
+ {
++	const struct qcom_dwmac_sgmii_phy_scmi_cfg *cfg;
++	struct qcom_dwmac_sgmii_phy_scmi *priv;
+ 	struct device *dev = &pdev->dev;
+ 	struct phy_provider *provider;
+ 	struct phy *phy;
+ 	int ret;
+ 
+-	ret = dev_pm_opp_get_opp_count(dev);
+-	if (ret <= 0)
+-		return dev_err_probe(dev, ret ?: -ENODEV,
+-				     "no performance levels available\n");
++	cfg = device_get_match_data(dev);
++	if (!cfg)
++		return -ENODEV;
+ 
+-	ret = devm_pm_runtime_enable(dev);
+-	if (ret)
+-		return ret;
++	if (cfg->num_pds == 0)
++		return dev_err_probe(dev, -EINVAL, "no performance domains configured\n");
++
++	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
++	if (!priv)
++		return -ENOMEM;
++
++	priv->cfg = cfg;
++	priv->active_pd_idx = 0;
++	priv->perf_state = SPEED_1000;
++
++	if (cfg->num_pds == 1) {
++		/*
++		 * The device core has already attached the single performance
++		 * domain before probe. Wrap it so the rest of the driver can
++		 * always address the active domain through pds->pd_devs[].
++		 */
++		priv->pds = devm_kzalloc(dev, sizeof(*priv->pds), GFP_KERNEL);
++		if (!priv->pds)
++			return -ENOMEM;
++
++		priv->pds->pd_devs = devm_kcalloc(dev, 1, sizeof(*priv->pds->pd_devs),
++						  GFP_KERNEL);
++		if (!priv->pds->pd_devs)
++			return -ENOMEM;
+ 
+-	ret = devm_add_action_or_reset(dev, qcom_dwmac_sgmii_phy_scmi_drop_level, dev);
++		priv->pds->pd_devs[0] = dev;
++		priv->pds->num_pds = 1;
++	} else {
++		const struct dev_pm_domain_attach_data pd_data = {
++			.pd_names	= cfg->pd_names,
++			.num_pd_names	= cfg->num_pds,
++		};
++
++		ret = devm_pm_domain_attach_list(dev, &pd_data, &priv->pds);
++		if (ret < 0)
++			return dev_err_probe(dev, ret, "failed to attach perf domains\n");
++		if (ret != cfg->num_pds)
++			return dev_err_probe(dev, -EINVAL,
++					     "unexpected number of perf domains\n");
++	}
++
++	ret = devm_pm_runtime_enable(dev);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -85,6 +236,8 @@ static int qcom_dwmac_sgmii_phy_scmi_probe(struct platform_device *pdev)
+ 	if (IS_ERR(phy))
+ 		return dev_err_probe(dev, PTR_ERR(phy), "failed to create the phy\n");
+ 
++	phy_set_drvdata(phy, priv);
++
+ 	provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
+ 	if (IS_ERR(provider))
+ 		return dev_err_probe(dev, PTR_ERR(provider),
+@@ -94,7 +247,7 @@ static int qcom_dwmac_sgmii_phy_scmi_probe(struct platform_device *pdev)
+ }
+ 
+ static const struct of_device_id qcom_dwmac_sgmii_phy_scmi_of_match[] = {
+-	{ .compatible = "qcom,sa8255p-dwmac-sgmii-phy" },
++	{ .compatible = "qcom,sa8255p-dwmac-sgmii-phy", .data = &sa8255p_cfg },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(of, qcom_dwmac_sgmii_phy_scmi_of_match);
 
 -- 
 2.34.1
