@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797630677;
-	b=LxkcSGqycMLuMEKqTkSAzTrKIBQQ8rg3mfvtq7LrJnm2RF9CcIFd9hSDD5BhTlMVoVVR
-	 /RNHEO5XGmQvBp7d0Td5HP2Y2AGa7MkevsLJd/lMLLiLKd4ADQlmLmUIqzdNxAVQokoim
-	 1sn4gHUWitgxIH2LoqPfGWDklDTn4bdLS2i8rPxsw5Jl/KVSGF4zQ5fEwlD9ApAP5vT0G
-	 SzGTZHIiApPtr2f0jJqA8LBPkQfsdNpOkOOdK6pDL3hTFqS5VfI/abk31sGqL+bD5mWEH
-	 U3fRjJnAlNpQi0utpl2wOo26FNtAaJI2o7fn/UwB7JJqQs+bnJihkfNRpiyvrWxSFnQ==
+	t=1797630682;
+	b=v6rt4PhzzZV9qu/Qw6HFe7wACu9j1cxwxsiD5/MFe2GpYRoUDH7iY+mozaC5K/HY0psY
+	 fPD3CeWL13MuRSZHtTLTE/Rvxtj7eHI0IMWFmvkbhRepqk8SpSi5n3xMtC952d0WhkSiW
+	 260+9w2NuevJzFqTXbF4KSKp0jZyc4Yy6QW7i+/Av7q0NHCQIIwpySTfSx/k/phzL9+Ui
+	 iFec/Jk9ycw1GREB1VxFftWxeSTgYhdGVBAD8JFTMh1Fa7GzHBgKtFeKkUHdtKwIvRa10
+	 ZOmh81Xcyut88LRnGVzNcot41HlbJv6LcoHJRPSZu5+i5IE4KxcOcmAdQNRc9nSvr0Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797630677;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797630682;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Received:MIME-Version:In-Reply-To:References:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=giswN13Pz8P9y0+brYidVJOk3u3aJ8WPhoK7W8X/PD8=;
-	b=QPqttgJCvwVwRFY6UtzBvztl/0wxSQslGnNPwbQ+Q9JizyNUdGaRv0iLvnRs+7U2S/OL
-	 ip9B1xRn+qh862XL87fSu7x1KCpqxe7Fp244Ja2Gft6OV7vogg6kWEsIS63/+Whtvk6gW
-	 /0jODd37sGPRhwnRn3QvGay/kbTCRfxIdGXoAjA1Y5SJVyBNWImLlGeJZFEgHdWX9+m0g
-	 UUacPnbj3xf/OaAgDPfnZhKGWb66bPrcXSBhuEOCIBicAZCi4qDNNmsGKtIzDcnT40450
-	 HV5NtVHc/ihVJCA4ZsfWSKrVnw9V3oykFmpuf36N1buppevJlILzqFK5ZXKosBVxNAg==
+	bh=SHv45oXBiAXK0z00H6dj/B96+avl9aoMUTslbfmjw/c=;
+	b=S9FB9Y7JKTU8wy9ius5ZbsO3b0qTqPGNKbN7vw5d93V1pnSTg71LCg0A3vkzBRi63sEI
+	 TaHcX2+ySD4j6QrHOoYf4Nxp2xqIlixplA01gL4ByKByydnfEWkQB3tE+pF/DO+Jo/d80
+	 hV1A11+C6oiB/6q5nSjsvrET+kmi9PPJDWa5qPf1/W8urhpCo7aMrkAs9JjPry6dXf5uG
+	 ZzLV6FHtXg1qDCRgXlJW1wYoQrips0HyBoWCgzBWbP3DHoyt3Agy5yr6jm2UEeywL2Pd0
+	 BpTJ+CQUufXMSvE2wZVn6BTmHR/72c6vnEN8OfGeRz44VtTeKHBbeodLfC0nBz5mDmA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chromium.org;
 	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=nnrHzi4n;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=P5Maw209;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A1D9606A331
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 21:51:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A1D9606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED934606A336
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 21:51:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED934606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=nnrHzi4n
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c567956a12fso436172466b.2
-        for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 13:51:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797630675; cv=none;
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=P5Maw209
+Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6b8c60e0d39so3100204a12.2
+        for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 13:51:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797630680; cv=none;
         d=google.com; s=arc-20260327;
-        b=CLL2DDWl2Kub8r9cwRcgJYt21xNb/ryAhcgoyR6fM2gcxDi8+qPUxcnZnryQkbkGU9
-         dbTWD3sdvgrqxZWO72kHZ647JD0IxfdbNZcw9f2aqMt2phTFQ7a3ppf6vYiYoI4SNZ6u
-         2y+XYhrU9ANC353pi2/5p4nMp8zdQ8PxnNzcq4JTC4f5TXVZBdc7z+fPSFnlZGsimY6Q
-         Kqzdcbwjn+I0xYK39fTsGFX7DpA0RJlsZgxL6yTI+EzrI4VjviG4T7WLQSMRuMXlsrwU
-         45EqCXq11ik8lVauoMsRD9+XA6pNg65vL7oss20yPoxUeZpzTGVnMDDJCW9r3mikIC7H
-         GNNA==
+        b=J+ZU53qVoETmfKj1vqeVzQUEk55bq2QBfK6cAxrbVfwh7V3AydffTb6UBOhu4GvL5X
+         Vbflxd4mJ04I3bZM6cYroi6vjOgNB2nQzrQIWfZ/dEiMw/eaHyFGVOyMeI31AXrCN1We
+         QVZ2Q89Cxk0kbDhEWykJzerMz9sMLpH3msblenRbQnjZvHj+Bx6+NHhHzDrwmwQdxi3S
+         Kbs6RCAIpy9xAFoCdCEdAFooAYcNC3g2pl8DeXd+lzonJuFvJv2khyJ4MWaoCCAITTc6
+         /ETpKVlooozJJq8gS+VY82X/FykVMbf6OUl7S7D3tTBQL05+/1QS7uEU4LjqCJvk6SxE
+         KXgQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:references:in-reply-to
          :mime-version:dkim-signature;
-        bh=giswN13Pz8P9y0+brYidVJOk3u3aJ8WPhoK7W8X/PD8=;
-        fh=/+LUUjBxQqcvCorIVxAwrMl8bKm0dA3iqhcG6+8raTM=;
-        b=SD40rT8qaleTDmLILkchdZx2QPeqcxkoKufXM3lXuMupIuq6LBa04yJOmyhMs1cYXu
-         we4ROy74lBZgdmX3ALLImgcTAoX+2crDhnYX33volNPZaefkFT9BWhohaTDRElV5kIME
-         LIs6T6vVHz/NtyKDHxDdUyaigsAc+gOyZ3wRKKxHZXgJQ24FXoh6NtgErtHI1adU0mll
-         YvtpE9wkA8gLBr498J2vF00LrcMQ/ehhwxP3CasJkyKMQ8vkVFqwkQ+exWAa+JEpOYu3
-         +ZqsBkQmCiOJaU/JUO0x3oobUkSF9X2FRv8RCxHwkksLh7mmiWYSa08EtGglA8d4+sGV
-         cx+Q==;
+        bh=SHv45oXBiAXK0z00H6dj/B96+avl9aoMUTslbfmjw/c=;
+        fh=tRLm48p4L7V1D1LZuF+PBvwgQFbkyxOA1t7085FZH3U=;
+        b=qIc2jYQ7ihmdwG2P2LEh/jfOojKuc5/X1kN/DF5/ISMSyJIv1IY3BF6o1rHSJU+n2h
+         PoDCNYROMQsAUyoaDqvA14PpKfDuoH6PbbCK4F1y8wQAiN1Gq8Qhp4NVhmO4/T0NekZx
+         XO53z1HgNfdg8F3rHE3jMPvuHCEFKiEf829tXsXVf/QatqRLkb19pvmoADoxNj6epSO5
+         W24ttKMlXOq/jRjugWuWFfRN52ogmMvwD0tk7KwUNZZZlznp59Jy4jgd8BuCJqZr2bPA
+         DIulIvm2kL5svq5JLll0IQXvFEN1n23fv83Po6RUpcAcfeP8qT5S3D/BYc2XEzMCfxuh
+         9TiQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797630675; x=1798235475; darn=vger.kernel.org;
+        d=chromium.org; s=google; t=1797630680; x=1798235480; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:references
          :in-reply-to:mime-version:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=giswN13Pz8P9y0+brYidVJOk3u3aJ8WPhoK7W8X/PD8=;
-        b=nnrHzi4nHXYAAfym903CrtHUQIzofmEJpkMCCIPxGre7kzE5oEXP0c4xKot1ivmci+
-         Ogu2rF9SLf8J2tyCU4o2DtKI2cYmeftYMcLdLEt3crlwYFR4lUtHFIXI3XEy+7Fw8S/x
-         ON3N/Waa8el8dfl1Y6Nz1BJJdM0z3slmabSk4=
+        bh=SHv45oXBiAXK0z00H6dj/B96+avl9aoMUTslbfmjw/c=;
+        b=P5Maw209lG7IYFWUoK06chLCe13TacoM1moM88Qn4Ge2zObU5YsUGbiPd4qHONwgwn
+         beSrzJSp05APHsDi1m805SKM7xesNeUJv6Jj5Su4SwjvObpmec4o13gu3ULg37qXxmxr
+         ur9mITtyrKQMfZTJsIE273vRq9f/7Phw/YZMs=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797630675; x=1798235475;
+        d=1e100.net; s=20260707; t=1797630680; x=1798235480;
         h=content-type:cc:to:subject:message-id:date:from:references
          :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=giswN13Pz8P9y0+brYidVJOk3u3aJ8WPhoK7W8X/PD8=;
-        b=dpIvGc+mbvg7r9B5NPNZupEi0KP3IBYCrIeKiVCe4Bt8Jo9TRTfEGnNPQJG0SgFDJF
-         NtC07v+93mkxPjPfoqRwpGSBUIDXSiVacVENCF+Q1DBAFG+5a09+4g7qAx9Sr1vDdTrb
-         OYOdSQVt6mlJlQ2gUnaljsh0AcjQ6B3tj3CMbL3mM4L6u1OG2Si7puNM6DM0TGHlHL0g
-         fvKopaKMLf6ERWo7MOKBpGqEbD0RK9LgQ3J27gm7FcsbEEtmbCaK65iQhDsUR90PRQh3
-         mu+0oI/wWzdAg+cZxavJdiSsGNTdEBwVMHuVAa3LpnltJsNEdrTyEqLXhb3KUZcJcwtk
-         YUTg==
-X-Forwarded-Encrypted: i=1; AL+hErHOL+ThxdTRtdyFgkM2m9xa5EenSjw3d9oPXquX1lOvDXShvCt1hrHQB8jZkttz+5CBgU8h/7HvoJNiVu4A@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvSZgYwFL261tz6VsgvVczSnq8UKBuTpy/zviHg4blSUCYWUa3
-	ah+XHUislVGttzN31vD5XtCV5GNxuW2ZU120J+CH5MFE14++pPKRh7iqya8YOjZyOygcwQSXiJA
-	AU4nH2VKNhvHydgeegFUEnievOiKOqMmLXMen/Dxu
-X-Gm-Gg: AZFdTZciJkltytPC5jldbhQ/CYQQOQ6Zym+E+0Zm4x1gSwxKMl/nHV17KZAC+HB/Mxt
-	bHbi9TCUvbw8vZHh4zAPn/naEbOh4CRVuwvz/4cx5Bd6Qi2l0J35JbUFT/ugV08W2mMn6AlV1xL
-	AgueF1+L/E5C26YljHl2MBk2QQ01BKTrWAD6k1/Q1TXC/ylD0ciNcsuxk6K8Ka0KiUrLWq0U+EM
-	l3eHOHHu96nypLQ3Wj0qvKrGz45pMBaV+Bj5lGiMOc+xXE1ROra+0e41OMArTHNx03isMFvwBB8
-	ApE9nlk32iss5kL0sbzEntdAeqCb1g4dMW/oglWrU/aXAl+BMElMy5VZLRgjXwV+KagD7qvKhQw
-	WfhKm7g5n8z/KApRWXJIwaOrFGjgYH038jv8siYHxFZovIv1Bf1QUwlKfzFPWeNBW3U5dEejaLd
-	XwC2R1Jg99ZHxajTV2Q3pXGN+XgkWPKtId/WrdNg==
-X-Received: by 2002:a17:906:c106:b0:c55:a19e:e2b9 with SMTP id
- a640c23a62f3a-c56a35bce69mr456937066b.24.1797630675454; Fri, 18 Dec 2026
- 13:51:15 -0800 (PST)
+        bh=SHv45oXBiAXK0z00H6dj/B96+avl9aoMUTslbfmjw/c=;
+        b=gH3VVhGrDl6f6GVFE4JI/QR8+6Iff2MYQS/c4SNaPUVBHwv6fNo4/PNpkytbmZmdai
+         l86PwDXpZ4RP1/l3SlXBWTr/ICicm+LAAGfgsTQoQ7S1rHVev+lmeqvH445hS428W9tg
+         AVKGx0mlWFBycUHlbj4lVHjbKJcd+pCPSyht9VLRYC6afFfaE6JyBYAloVP6YjgOqiFA
+         raHIv+esWx3GjYqYG0UEn1gSsAcQ0sn8DIJn1A7FzIJ2Xa2/R3oHZcZF+TS1eiBggW+c
+         XUV3jGNXhXr+sMGkonlIrgWi+tbPLXqcOHpnhPTmGzi0cW6QZadu+9SgHHVfcmBTzZOC
+         IGqA==
+X-Forwarded-Encrypted: i=1; AL+hErGBO33vO0Erhm2I7kAk6UZ+Skjjhz8ebeXfW7yh4M/xYUN9hXUrQCckyrGTzQc1W7rjLQuSJSj43+gDyknZ@vger.kernel.org
+X-Gm-Message-State: AB4q+uFOhuBp+9EcJhsoerdvkGnnqjBDjSEV/FEcGVxgx01WkBQBjnDi
+	7DgB224y68iZTj8240ZP3TQVtBK9QSapC8k0luA+kvHe33tKS7sUjrDGyS+X0QxulfV3vR6TTG8
+	M9SHuYFlGctaDirPLHX6b6KR+k7Dtv2SXzvZwNnq3
+X-Gm-Gg: AZFdTZdOq1fQUsulj0E8VsjJL894j7rGuBPgIuZlk6wqHxtG3H7u7z5t84ulFCJCU96
+	ozLzHKQ0/nMto3wXrwv9Lr32EpSjiTBkxgKYs4lQvtm9zHaAv7WKeOE16N7GX2pkFgOskRvlEj7
+	ab8nHS6H50MFanh6RH6xAjmqe4terH8c7XvicKSb1lN5H+4gN40Pb0dz7q+DY3LGzFt4wtJsuUW
+	zDr7tvFZhgfxlixDivmyM+tPMvhmE0UVnp3COISIcWuQvze/R7olb+S3biHPGDJD0WidJBmONgl
+	F6ATY/2+OkPm+mpfhFDMsUaxLMnu8nNLWnxrKxNFVG5hJMl9RdNhsXQPCDMjQUv182o1+/LfySI
+	MmD5ZCY5eEe4+09pduNIMkLZDPoYWVoDwdpLFsoSINURecNLyLfilENEfsSspCFTx2sqBOQYyuL
+	zsWsyCVHd32KqWttCM
+X-Received: by 2002:a05:6402:c11b:b0:6c6:b09a:ac8c with SMTP id
+ 4fb4d7f45d1cf-6cb36444920mr3313398a12.39.1797630680488; Fri, 18 Dec 2026
+ 13:51:20 -0800 (PST)
 Received: from 415065739583 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 18 Dec 2026 21:51:13 +0000
+ HTTPREST; Fri, 18 Dec 2026 16:51:18 -0500
 Received: from 415065739583 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 17 Dec 2026 08:38:25 -0800
+ HTTPREST; Thu, 17 Dec 2026 15:01:27 -0800
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -105,14 +105,14 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261113130858.RFC.v2.4.Idfb669fd6c518bc86e45d8555f159c0ec611a6f9@changeid>
-References: <20261113210918.356261-1-dianders@chromium.org> <20261113130858.RFC.v2.4.Idfb669fd6c518bc86e45d8555f159c0ec611a6f9@changeid>
+In-Reply-To: <20261113210918.356261-1-dianders@chromium.org>
+References: <20261113210918.356261-1-dianders@chromium.org>
 From: Simon Glass <sjg@chromium.org>
-Date: Fri, 18 Dec 2026 21:51:13 +0000
-X-Gm-Features: Aa3M54pYs2Wo9Lb8fBpi97R8VyOcL_yGBc5ydsXWpqojevc9Sc1ZEVamfxGo-Ps
-Message-ID: <CAFLszTgqXhQwCWbj9pqtPJG6nm+fa8CVPH2-p-6UhBMS_cn1TQ@mail.gmail.com>
-Subject: Re: [RFC PATCH v2 4/5] arm64: dts: google: lga: Add lga.fitconfig FIT
- configuration file
+Date: Fri, 18 Dec 2026 16:51:18 -0500
+X-Gm-Features: Aa3M54pW3FO-g-bCz6J0XlLRi3pq81TLmfKe8aK6PK2bLkpjm7Y3c-2r5ROsBZs
+Message-ID: <CAFLszTi_C+dJY6j4CF2ermA033PFBW6jMNGoYe2vstziiXLOjg@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 0/5] arm64: Add FIT configurations for
+ sc7180-trogdor and google,lga
 To: dianders@chromium.org
 Cc: Devicetree-compiler@vger.kernel.org, Rob Herring <robh@kernel.org>, 
 	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
@@ -125,67 +125,42 @@ Cc: Devicetree-compiler@vger.kernel.org, Rob Herring <robh@kernel.org>,
 	Will Deacon <will@kernel.org>, Nathan Chancellor <nathan@kernel.org>, Devicetree@vger.kernel.org, 
 	Catalin Marinas <catalin.marinas@arm.com>, Nicolas Schier <nsc@kernel.org>, linux-kernel@vger.kernel.org, 
 	Saravana Kannan <saravanak@kernel.org>, Brian Norris <briannorris@chromium.org>, 
-	linux-samsung-soc@vger.kernel.org
+	Abel Vesa <abelvesa@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+	Bjorn Andersson <andersson@kernel.org>, David Sterba <dsterba@suse.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Josh Poimboeuf <jpoimboe@kernel.org>, 
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Manuel Ebner <manuelebnerli@mailbox.org>, 
+	Marco Elver <elver@google.com>, Mark Rutland <mark.rutland@arm.com>, 
+	Mauro Carvalho Chehab <mchehab+huawei@kernel.org>, Nick Terrell <terrelln@fb.com>, 
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>, Randy Dunlap <rdunlap@infradead.org>, Rong Xu <xur@google.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, cros-qcom-dts-watchers@chromium.org, 
+	linux-doc@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
+	workflows@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Hi Douglas,
+Hi Doug,
 
 On 2026-11-13T21:09:09, Douglas Anderson <dianders@chromium.org> wrote:
-> arm64: dts: google: lga: Add lga.fitconfig FIT configuration file
->
-> Add a FIT configuration file (`lga.fitconfig`) listing the Google Tensor
-> G5 (LGA) Pixel 10 family boards (`lga-blazer.dtb`, `lga-frankel.dtb`,
-> and `lga-mustang.dtb`) along with board and SoC ID/revision metadata in
-> each configuration's `match-1` subnode [1], allowing the LGA FIT image
-> to be built with:
->
->   make \
->     FIT_CONFIG=google/lga.fitconfig \
->     FIT_COMPRESSION=none \
->     FIT_FACTOR_DTBS=1 \
->     FDTFACTOR_ARGS="--strip-local-fixups --single-base-dtb" \
->     image.fit
->
-> NOTE: At the moment, Pixel 10 doesn't directly boot from a FIT
-> image. However, packaging scripts will be able to take an image as
-> built above and convert it into a format that the bootloader can
-> handle.
->
-> [...]
->
->  arch/arm64/boot/dts/google/lga.fitconfig | 22 ++++++++++++++++++++++
->  1 file changed, 22 insertions(+)
 
->     make \
->       FIT_CONFIG=google/lga.fitconfig \
->       FIT_COMPRESSION=none \
+> 1. It uses a checked-in `.fitconfig` configuration file alongside the
+>    `.dts` files to select which DTBs belong in the FIT image and to
+>    associate metadata with each board's configuration in
+>    `scripts/make_fit.py` [1].
 
-Patch 3 says that fdtfactor handles compressed FDT nodes, so why is
-FIT_COMPRESSION=none needed here? If the Pixel packaging scripts can't
-cope with compressed images (the kernel or the overlays), please can
-you say so in the commit message?
+Thanks for reworking this - it is a lot smaller and simpler than v1.
 
-> diff --git a/arch/arm64/boot/dts/google/lga.fitconfig b/arch/arm64/boot/dts/google/lga.fitconfig
-> @@ -0,0 +1,22 @@
-> +[lga-blazer.dtb]
-> +match-1/compatible = google,board-id
-> +match-1/board-id = 0x070406
-> +match-1/board-rev = 0x010000
-> +match-1/soc-id = 0x0005
-> +match-1/soc-rev = 0x010000
-
-The match-node text in [1] leaves each scheme for the vendor that owns
-the prefix to define and document. That covers the properties and
-their encoding, how the bootloader compares them (exact match, mask,
-minimum revision) and how the scheme combines with the configuration's
-compatible string. As far as I can tell, 'google,board-id' is not
-documented anywhere in this series, so the numbers are magic. It isn't
-clear how 0x070406 breaks down, or whether board-rev = 0x010000
-matches only that revision or that revision and later. That matters
-when someone adds a new board or a second revision of one. Please can
-you document the scheme, even if only as a comment block at the top of
-this file? A short document elsewhere, linked from here, would also
-work and would let other packaging tools rely on it.
+On v1 you said the list would need to be updated in parallel with the
+Makefile but you didn't see a significantly better way to do it, and
+that you wanted the list to limit which DTBs get compiled. Both are
+fair, but the trogdor file shows the cost: it holds nothing but the 47
+section headers already listed in qcom/Makefile, so a new trogdor
+board added to the Makefile is silently left out of the FIT unless
+someone also updates the .fitconfig file. Since you are reworking the
+format for v3 anyway (the dtb-dir section), perhaps a section name
+could be a glob such as 'sc7180-trogdor-*.dtb' ? That still limits
+what is compiled, since the filter in Makefile.dtbs can take the same
+pattern with % in place of * and match it against all-dtb. A family
+with no per-board metadata then needs only one line, and lga can still
+use one section per board. What do you think?
 
 Regards,
 Simon
