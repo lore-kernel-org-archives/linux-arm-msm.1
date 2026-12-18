@@ -1,59 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797584542;
-	b=A9jGfn/xhMsqqcO39v6tUxj3MeV3Qkmn7BXx7JfQ7Rz6nB0LN2veyqGxgnZZkH4h+wq6
-	 hacyUccltbGpT9F6+AG2hqTVe176etDJfDhtzRJjdUew09keJzl0XCPpG7xR1pbp8f6CY
-	 W/FzZYPbdgQ1bvcXqE9lFGwTYywQq+2qGl3fTK3p7w8OytTfqoUvai622CJuDXuEiUjhA
-	 RD71TtIWQbEsBHqL0VvisvZxn/hwI+SBeFPfBcpzwI6f1rWYVqvgRazGsHn1qjhmCLCM2
-	 W8C/raElq0LKH8ip4UuPngo8F091rtxymC7AsLnufUxZpBacqbwezZCKhZb1mEwe62Q==
+	t=1797584664;
+	b=S1kAV4heQUVDsVkqeP+BVajpCh3rrXvnZxDzGXE0PTo85eXXIpAYhmNxLskMgPsxXoD1
+	 AcCjLW6wErf6YUPBFpeiksOFla+JZ6naJQnMiFOsWxNQDTWTlZ4MFa8tYrLN5ymklDL8i
+	 049i6xlvpZAGjGD85/VwFylwujN5I9DZjtPqK7iu3y8oX2blDzS/FfpyxMrd0ZFIdXMgT
+	 Kb191KSuHqy4uTBphNRvAtjXcCfr47dSu486JFE0PnpgToCZzE6E57x2RtYFXAvLmMv/O
+	 1bp9flWaUOhFlWd/8GI5Ls4Tgz2gU8vAXrzizGo1Zs1AfSeS4btiys4Scn5KsbsgOIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797584542;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Last-TLS-Session-Version;
-	bh=Np1lRYXpm83hzJepuWbIMj5DQXkySoVyxEe35sB1kZE=;
-	b=vvRaIzdVr218DpnTCeOQdx3cL+p7sDTZ7Uza5eWeQgwP+hk5eNDRW39JBKdcVFaGbc2V
-	 MFs6XBTD+R6ABdE/7IbTu/Gdg7w+IFxwYnTCG2q9D6xJIHhLNkF4T0HWtQ6vekrgvQLeh
-	 0xO3PYiD/2sHbbHZtvHMO+uSHXV830JV9DY/9NYJpLJfCRpAEAbj5fzC1A9C1tWC70PNv
-	 7lqfMAGR7N4LeDIUgX9AEAjE5JdLI24Ao1leftkMBQJrNfYSJB/uPs6mhfwefwrCVq76p
-	 /WqeCqNWeqI0zVlBps410cCZrP17AZs07C3jibfNHMgJSMEZ/Wnj/lrWD0Vc6JM0Pvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797584664;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=0eAlFpjTM/oVjZlSVmzg3hYGSs6S0CpI/1IWn5MwjPQ=;
+	b=FKadUXq3YhffNpQEJs6MEaQaRVS/KybeHi+2UIXIFofk2eTbaj8Znduc4bWe0HAqtdid
+	 jBVn1mXgS7t5esIoOSIgfW6HIwsTvlfy+Q1QuKoDTGIeDfCXD0jroDt3reD6mCD4CA7X5
+	 Zcuw3BQAjmPUK91ZTXI8L3XehoM0rfzgCs7RUd1cIGNzqSCDx9ipYNSkOO+lKArwm8NV5
+	 RZMwgxCx58zH+iTIooYRa8QQ+Eid/3pSNG1wvMmaNvcZizfVBAzesAXb82Vi/KTcehJFa
+	 3FFRXLTbRx6s6dGWdZHoKM13217mzJ15zfAsLR0dlJvuEGb6d2KlFwNBfK/MkVG1y6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=NrQ3RPt1;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EN5bI+CY;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="Lj/sv5H8";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2441D606A32D
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 09:02:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2441D606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7FCD606A32F
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 09:04:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7FCD606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=NrQ3RPt1
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 4B9381A1B1B
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 09:02:19 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 20F126054E;
-	Fri, 18 Dec 2026 09:02:19 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C5CA1103C0FA5;
-	Fri, 18 Dec 2026 10:02:15 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797584538; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=Np1lRYXpm83hzJepuWbIMj5DQXkySoVyxEe35sB1kZE=;
-	b=NrQ3RPt1L8x+nskm741/Hy++s/fd7BskfvwpsyjJQGpi/wlvYiwyN+5lsOyJ/0tJL6UXJ7
-	DYg8SzAzGtX0c3rWlLjebimq4hjMXiCXaQOWbbCUN3UPUSAMj7JhTmmAPZeV9BZ6A1LubN
-	Qs/8uJ1lRt5FxqQUFEh2eONqgzEMZQ80+e2Mawm/u+A/U1tmsq7fmT3lbBA1ZyJ+xJvgT7
-	yuDUHUSJIqs/3Y0F9HqPb7hnfN6X6UGWz3uvBp/ElOD2pgkRmuD5IVIyzlacfCMcxEyDKo
-	dSr13Cu6RbCN121PdxW2gMnpqLrJ0ja6WE8cfxGAOKI7A0KSs+ipmdFVmc9dRQ==
-From: Paul Louvel <paul.louvel@bootlin.com>
-Date: Fri, 18 Dec 2026 10:02:04 +0100
-Subject: [PATCH] iio: adc: qcom-pm8xxx-xoadc: use
- devm_regulator_get_enable()
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EN5bI+CY;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Lj/sv5H8
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7QNUl2637306
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 09:04:22 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	0eAlFpjTM/oVjZlSVmzg3hYGSs6S0CpI/1IWn5MwjPQ=; b=EN5bI+CYENjaH22f
+	YxnoraVm66TTPTxE0Vxrn/H2SfGtiysL+yiyTPoR7gVWK04Qr0YzgIDYT5mMYNd1
+	BXb9hw+nBRJLrhMK+sBcu8AUMVE9BbvHsjSrulJtPTV1wthPAcfT8WSGaOOLQnXi
+	CZRqw3He61uEByl0rtjLHBuhv3/pG7uSfPst/Jn7zfy9RZ6GJqMja3bPkxkbEK0R
+	u0nNzNl9hQQB+xFH0WSWdukixXQC3kpjlsQyfPkSP20pedPojIt4VazNpMmbkmvI
+	Wux2+oz2p9OeTLbNCmugum4MbaRt3Yapp8plIm+3xgFP21tn/VublH6Wc//7Vt9n
+	Z8do7A==
+Received: from mail-vk1-f197.google.com (mail-vk1-f197.google.com [209.85.221.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp882t8a-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 09:04:22 +0000 (GMT)
+Received: by mail-vk1-f197.google.com with SMTP id 71dfb90a1353d-5f1c573ca4fso92193e0c.2
+        for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 01:04:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797584662; x=1798189462; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0eAlFpjTM/oVjZlSVmzg3hYGSs6S0CpI/1IWn5MwjPQ=;
+        b=Lj/sv5H8BEVKnTkZUtBrVFwDtoylJw7uteLEKHrnd3Z7yXt+5KUEa39ahWbE31OtWd
+         Rm6A9x9yBxUBQ9kV0SHMsqz5ZKshC1BUhp//kQsXIkfHGuHiBwdaIsN7wJRlr7sbQWXY
+         7R0n3EQRrMajHKtNUKqjn7IikjG4aYbmNznuy3T//w6P4OftP4h+2PIBBdGrJaBrS/27
+         I1xP9KjUQu158xOufSt7IoWHijN/iJPhU1d6dFTYo2IkUo0kAAsyPUfrhYUqEYpAf6kD
+         YKvHDAzvac/idRc3VTd2RjiyG0/20OSo7W9hdp5UlvOin9g8BGQNLCRhrFXmXf3zDDGY
+         OEiQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797584662; x=1798189462;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0eAlFpjTM/oVjZlSVmzg3hYGSs6S0CpI/1IWn5MwjPQ=;
+        b=BbZDW7/Lrmh6F3gyhtWeFyquFSiVOIdCAb2I5AulpsHstSmw+wUFk9cKmB7Qd6un13
+         Q61su+AJIBBb9eFCmTSxlcvwHVnuEjnxCfRc1MlOItX3M1u/C+Nu1GJk2nqlOFeapwYZ
+         Z27bpf9vI+BegowwCW6oSPc9zwJPkP/L2shsKuqMmu10NXnuNSGIqNPZgAvpF5gtsFZi
+         /jji3Ww7drVqVfkyZZfdN6Bv4jue0WlXGDn7vBmrJLd8PAcccNo/AyVfbfACdCAHkV45
+         ygPjugKB1u8SejfNOY8HgphIVFMNzXpTHCsLUwCMA8IZs207Aqkow+L312JlLbb24UHE
+         MCBQ==
+X-Forwarded-Encrypted: i=1; AL+hErF1Ujf8ssJLFAIcRTYyLVQPXwOFLFQXJ3pyaR88ZP4F7sV3KkQs9nN1VkD7eGRTaSIo1Wqh1i0aPYvGNdmJ@vger.kernel.org
+X-Gm-Message-State: AB4q+uEQ1zoostDzdndReuuFWyyrZJldQMP6hRFzq20oENQ1lE65pg2A
+	AReOPLJhVU1NLRO+kfBpOkCg1fZEQsa3xmMKQMLzMzA80/7nmAQx8Dvagb4WOI1XlIPS5Evdvqi
+	zqdhehN7f1ZBDneTAscGqW+de76SfwK9w8MwRgotXIlww61J63H6LnI3myf0lL8ofXr97fhlBFV
+	Ao
+X-Gm-Gg: AZFdTZdmAX9Pse337scrrvcnX3wtdhC5q306sJzlQkDq7K7YkOxqFH9N9tnoao9748s
+	ucs3fVHItALhIYDX7qjJVBajqQWy6v8+kFYbKyZYEPwSmfm3at4kDqU2V2ovlLT4A6iFC+jEYfH
+	wgWW6k/z2mC2VAExaLd6ucvHKLQa1bA8Ow1PiaE054DWa5o8rgNA/d4vkwZ1OIrVMbwxQNSmh27
+	4Ex/dNPtsq0So8Ho1HYyr2zLLOTv3IzlHwYeb7HwY2IayL7p1hCOzkOfh+stguDq8lEs/uV2U1E
+	2JVfiWjyKDJgpnog++E4q8J/uo25oNjZluZ+OFrsP3I3nlslHU7nt5xZXcPwlA7UyXJf58UiJ7u
+	E3qGAF+6Kf26EduwytQyNMiZ6fs5V2AlU8Vf/UzsyOpWrUxSNeZnKJYasD8LbBb4GF4OIuR02ss
+	+t9xytYA==
+X-Received: by 2002:a05:6122:6857:20b0:5f0:4838:564b with SMTP id 71dfb90a1353d-5f1bf8fd0acmr2723324e0c.0.1797584661809;
+        Fri, 18 Dec 2026 01:04:21 -0800 (PST)
+X-Received: by 2002:a05:6122:6857:20b0:5f0:4838:564b with SMTP id 71dfb90a1353d-5f1bf8fd0acmr2723299e0c.0.1797584661246;
+        Fri, 18 Dec 2026 01:04:21 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c569682a870sm144668666b.23.2026.12.18.01.04.18
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 01:04:19 -0800 (PST)
+Message-ID: <a007ff3f-5a34-4a8d-8eb9-d5bb56af3b6c@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 10:04:17 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -63,125 +117,105 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/5] iommu/arm-smmu-qcom: Offset the SLPI IOVAs on
+ SDM845 and SM8150
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Bhupesh Sharma <bhupesh.sharma@linaro.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Mathieu Poirier <mathieu.poirier@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>
+Cc: Srinivas Kandagatla <srini@kernel.org>,
+        Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, iommu@lists.linux.dev,
+        linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        devicetree@vger.kernel.org, linux-remoteproc@vger.kernel.org
+References: <20261217-sdm845-slpi-v2-0-f1c3ef227739@oss.qualcomm.com>
+ <20261217-sdm845-slpi-v2-1-f1c3ef227739@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261217-sdm845-slpi-v2-1-f1c3ef227739@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-iio-qcom-pm8xxx-xoadc-regulator-v1-1-d8f4822662db@bootlin.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXNwQ6CMAyA4VchPdvENUqIr2I8bKVijVDcgCwhv
- LsTjt/l/1dIElUS3KoVoiya1IYCd6qAX37oBLUtBjpT7cg1qGr4Zetx7JucM2bzLWOUbv74ySL
- WHC7uKiwUCEpljPLUvB/uj8NpDm/h6Z+FbfsBMKYS/IMAAAA=
-X-Change-ID: 20261218-iio-qcom-pm8xxx-xoadc-regulator-6cb415ece2b2
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-iio@vger.kernel.org, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Paul Louvel <paul.louvel@bootlin.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797584535; l=3274;
- i=paul.louvel@bootlin.com; s=20260313; h=from:subject:message-id;
- bh=3dWs6A1tWRaY7B4Ty7Hua7hl+IdIrUf5626xZcoDTkQ=;
- b=0Oi5qmnYfiObESnuKKv4h6SXAZjElSKnL4Oqj55GCn/xBYGKEHr7VQkZnFx8ctMwjZEKV+9Fd
- SDZjAQ99inkATQjJV8KN3ukvCml3yQY3tuqVP8bPsRzWB6N2hLOTLea
-X-Developer-Key: i=paul.louvel@bootlin.com; a=ed25519;
- pk=eLW50NT18UAvUT5cAcYf88zNbBCZDLFXuptpyLVhVIU=
-X-Last-TLS-Session-Version: TLSv1.3
+X-Proofpoint-ORIG-GUID: bWmfUP54coNXu1qp5NzbZgrlMqfNIge9
+X-Authority-Analysis: v=2.4 cv=EuNHPicA c=1 sm=1 tr=0 ts=6b24f716 cx=c_pps
+ a=JIY1xp/sjQ9K5JH4t62bdg==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=EUspDBNiAAAA:8 a=ziSroituFVS_UdLWyC0A:9 a=QEXdDO2ut3YA:10
+ a=tNoRWFLymzeba-QzToBc:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzNSBTYWx0ZWRfX1mimu0+o0arw
+ ekElZzQUSgfZIWtcPbhz7dgjx1H/zpIBo5VOeQD4NolQfrMaSMtqvQhWd+ISqtrZOpUmwVrszJL
+ XA1IBNq4JQbBJGwlfTDphS+UGvI//DTsOqoqkbbqo6z+Y3KFXo19Z9iRQShqIKoFLgGKdwRHIwL
+ IgFT6IXSqp8FXCiy40YAwd5PV7vU+prIiSyDJaemuYSaI/UkI/WH3/hROo+9R93nfbrdg1XBCnm
+ 54accaVwnQMoaPpnnX7OYlYKKaeGvPT7DyXqIOST2QYbqLQoB5/GswP+WBNpABpwf8KgKCQN0zK
+ XaJ1pb8R9CIJVf2w4t0BSRYruKzodtTwRUrUCySY+kZ6BQnkrX1ImMnQ13EqUyqFBV4ewK6vO4V
+ PZJ6kgN30PHEDxrYAh5shgrQgv3oHFCLmzRW98xH1J6H/i8YvfIj2Sns8lJXQdiPQJxIJ/3WmdC
+ X0+oojHZ8VsjNvjnaqA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzNSBTYWx0ZWRfX5lH/GHjd4riA
+ XQx5rzrV5aVbdBcbr6oOamjM9QVYLsYiOVuhfcvTWeIm78LxMHde7w2Ty3mHQtwTo9Vc3CgSnUd
+ qvJqW9mmyixon6EU5Tp3lRpte/T+L+o=
+X-Proofpoint-GUID: bWmfUP54coNXu1qp5NzbZgrlMqfNIge9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 spamscore=0 adultscore=0 phishscore=0 clxscore=1015
+ lowpriorityscore=0 suspectscore=0 malwarescore=0 bulkscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180035
 
-The XOADC reference regulator stays enabled for the device lifetime and
-the driver never uses its handle after probe. Use the devm helper to get
-and enable the supply, which also removes the manual disable from the
-probe error path and remove callback.
+On 12/17/26 8:45 PM, Dmitry Baryshkov wrote:
+> On SDM845 and SM8150 the SLPI picks the SMMU stream of a fastrpc session
+> from address bits 32-33, like the other DSPs, but unlike them it doesn't
+> strip those bits from the address it emits. The fastrpc driver maps the
+> session buffers below 4G and hands them to the DSP with the session ID
+> in bits 32 and up, so the SMMU looks them up at an address that has no
+> mapping, and every access from a translated SLPI session faults.
+> 
+> Give the domains of those streams an IOVA offset matching the bits the
+> SLPI leaves in place, and apply it whenever the page tables are used.
+> The DMA API keeps allocating ordinary IOVAs, while the mappings land at
+> the addresses the SLPI actually emits.
+> 
+> SC8180X uses the SM8150 SLPI streams but strips the bits, so it keeps
+> the plain SMMU-500 data.
+> 
+> Fixes: 81729330a70a ("arm64: dts: qcom: sm8150: Add fastrpc nodes")
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> ---
 
-Signed-off-by: Paul Louvel <paul.louvel@bootlin.com>
----
- drivers/iio/adc/qcom-pm8xxx-xoadc.c | 24 ++++++------------------
- 1 file changed, 6 insertions(+), 18 deletions(-)
+Sashiko has some easy-to-fix comments
 
-diff --git a/drivers/iio/adc/qcom-pm8xxx-xoadc.c b/drivers/iio/adc/qcom-pm8xxx-xoadc.c
-index bb86b2f3a8c8..7543c3f6c634 100644
---- a/drivers/iio/adc/qcom-pm8xxx-xoadc.c
-+++ b/drivers/iio/adc/qcom-pm8xxx-xoadc.c
-@@ -388,7 +388,6 @@ struct pm8xxx_chan_info {
-  * @dev: pointer to device
-  * @map: regmap to access registers
-  * @variant: XOADC variant characteristics
-- * @vref: reference voltage regulator
-  * characteristics of the channels, and sensible default settings
-  * @nchans: number of channels, configured by the device tree
-  * @chans: the channel information per-channel, configured by the device tree
-@@ -402,7 +401,6 @@ struct pm8xxx_xoadc {
- 	struct device *dev;
- 	struct regmap *map;
- 	const struct xoadc_variant *variant;
--	struct regulator *vref;
- 	unsigned int nchans;
- 	struct pm8xxx_chan_info *chans;
- 	struct iio_chan_spec *iio_chans;
-@@ -914,21 +912,16 @@ static int pm8xxx_xoadc_probe(struct platform_device *pdev)
- 	adc->map = map;
- 
- 	/* Bring up regulator */
--	adc->vref = devm_regulator_get(dev, "xoadc-ref");
--	if (IS_ERR(adc->vref))
--		return dev_err_probe(dev, PTR_ERR(adc->vref),
--				     "failed to get XOADC VREF regulator\n");
--	ret = regulator_enable(adc->vref);
--	if (ret) {
--		dev_err(dev, "failed to enable XOADC VREF regulator\n");
--		return ret;
--	}
-+	ret = devm_regulator_get_enable(dev, "xoadc-ref");
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "failed to enable XOADC VREF regulator\n");
- 
- 	ret = devm_request_threaded_irq(dev, platform_get_irq(pdev, 0),
- 			pm8xxx_eoc_irq, NULL, 0, variant->name, indio_dev);
- 	if (ret) {
- 		dev_err(dev, "unable to request IRQ\n");
--		goto out_disable_vref;
-+		return ret;
- 	}
- 
- 	indio_dev->name = variant->name;
-@@ -939,7 +932,7 @@ static int pm8xxx_xoadc_probe(struct platform_device *pdev)
- 
- 	ret = iio_device_register(indio_dev);
- 	if (ret)
--		goto out_disable_vref;
-+		return ret;
- 
- 	ret = pm8xxx_calibrate_device(adc);
- 	if (ret)
-@@ -951,8 +944,6 @@ static int pm8xxx_xoadc_probe(struct platform_device *pdev)
- 
- out_unreg_device:
- 	iio_device_unregister(indio_dev);
--out_disable_vref:
--	regulator_disable(adc->vref);
- 
- 	return ret;
- }
-@@ -960,11 +951,8 @@ static int pm8xxx_xoadc_probe(struct platform_device *pdev)
- static void pm8xxx_xoadc_remove(struct platform_device *pdev)
- {
- 	struct iio_dev *indio_dev = platform_get_drvdata(pdev);
--	struct pm8xxx_xoadc *adc = iio_priv(indio_dev);
- 
- 	iio_device_unregister(indio_dev);
--
--	regulator_disable(adc->vref);
- }
- 
- static const struct xoadc_variant pm8018_variant = {
+[...]
 
----
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261218-iio-qcom-pm8xxx-xoadc-regulator-6cb415ece2b2
+> +static u64 qcom_smmu_iova_offset(struct qcom_smmu *qsmmu, struct device *dev)
 
-Best regards,
---  
-Paul Louvel, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+qcom_smmu_slpi_iova_offset, or something like that, maybe?
 
+
+> +{
+> +	struct iommu_fwspec *fwspec = dev_iommu_fwspec_get(dev);
+> +	u16 sid;
+> +
+> +	if (!qsmmu->data->slpi_sid || !fwspec || !fwspec->num_ids)
+> +		return 0;
+> +
+> +	sid = FIELD_GET(ARM_SMMU_SMR_ID, fwspec->ids[0]);
+> +	if ((sid & ~0x3) != qsmmu->data->slpi_sid)
+> +		return 0;
+
+This may kaboom if someone wants to boot without Gunyah, the firmware
+SID ends in 0.. one way to fix that would be:
+
+if (sid > slpi_sid) && (sid & ~0x3 == slpi_sid)
+
+but that reads like quite some spaghetti..
+
+Konrad
