@@ -1,90 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797605515;
-	b=ZLijD/rf7LP6wvi8hWu7PeWW88K2De3Xg41je2LdjYcS+N5+CHeLl78EjWdflNt1yAQf
-	 h0K82s/6oUhprvqvos1MTWFVO2RknkLFgWURLlPjnCPja6iP1HCSgJZDs0XaPHMtATslo
-	 3V/VtZyG/Uv+ORPNOV3/OeZZtq94j5L7xkYvF/KoyVkT6DPW2CVRtPfj7dpMO9JpnyvAO
-	 BHRgyx3JyaDeXwJYOmdSRLIEa5Wvdvr7C/TSX/H+CYy37KD3igGKT6aZ2vcLqyoy9vfpm
-	 9FkOcDUgLIEzPyWS6maxji61l/boXFXtfVdgyssrHtbPfaZGHeuwT02wu7riiDbGHPQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797605515;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=zVkkuwOs8h8A1Oz6ssebbfciRoM8sOp09wOL9l7ePlg=;
-	b=TuAVbUIMsRNpACR6s4vlUk7E1IvfJyaegKF5xFF29jkHYXkMtTtSieqAWavIYJGiPEZo
-	 6W6os+z7J+ErEtuMj3GrIK92nFf7jcoA7h/C34w4rR7yRdKvmSdxInXKdCHPajdVpZrv3
-	 FVEm520nCCSBny355RRIB5IuJw1vX4hJ9xKjRRCrO9gtv5XMfdpuJk9qSjLGTDdyhlZ9A
-	 Tdrk9N6FDCLl2KTtvL5TNdi4tfbL+HPkLX5Hw2QRO/ouOlKx3FVLz3WVED3O5J65LUks/
-	 rv/P9ngMgWj/gb42Lp8ofAcAFHfyjwcSbut+jOP27vrIR0FOfKS95nhn4KvEimPwC/g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fairphone.com;
-	spf=pass smtp.mailfrom=fairphone.com;
-	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=3mWMKkuV;
-	arc=none smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797606407;
+	b=N4MIowWxHO1QKx7xEOQ+dvpGyjL+0Q5d95EQ5eLi5TxSD8LSNXBXrWIU0lksMDi06dln
+	 3SxYljwe7ksd8ELNDChRlufN4xuzZOkuig7NXbLJk+COqNPBTacQNOOrm4u65Cbwju8fQ
+	 ImjAaOfhsrIQFOTB3PogCht3WNCtC12k887VQF7OJ2FeWL1ZUNzL+DfXNjX5bLOYFIvHv
+	 Z1dVdN81a9OPYyN29PQyOAqORy51HE0Hc7O9FXF6Y0/rChGxTOUnl6iWZMuzRlILKsTki
+	 3CzCjPG0aW2zURLJUUEY587NzJud8dhrl17Ws4H6eCMSc3odWVWOGyRG7b4/f7wOiFg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606407;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=2gCTwRV57frYXCSTB04y4ZtDJZl5x0q9FFJMFxcq8ro=;
+	b=5LcagB1FlyP3vUytD+joHam3SZ0Abuv4qBrpzXdq5lzkxPdNVAoZpWX5xTwurKAo8yfT
+	 iH24EHMnF/bvNe5D+HZ1RTScwcI0ZATs8+s6ZO9zg1CGdQKBBtXWAk5qYuqxhaaUwnZir
+	 ZiGhTgIxO718ITBohpR5SfpQIFbRnnYfkf9LSEhvvx/dLpifCWbgPzImog88RC25m4l6a
+	 ezQqZtZbq8tnzyxR1NC44ljybOfkn3Z8VtYUuy4E+cUIsiMRdHuPTmwZsBWk21iYrpIna
+	 RfAuO5rkqFjwNG4zZEAaDFq5GbcfPpKJCBEY7/86HmIeQ8txtgZm+Gndp/nJpDJBlDA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l58ncDBe;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 875D3606A32F;
+	Fri, 18 Dec 2026 15:06:47 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l58ncDBe
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797606407;
+	b=ZyVZF+2VuTiNMxTo0+zsrcB0PCPFTFVYlM1g1K2IVb2zK4AcPvuC94Zgk59GbqjFMiOG
+	 bYmp8CA4VgmMzCLh8VGdTmHBrBZCo4DfLLsjKIDUE8uTBSg7YmWwG8ktywBy7vcYVkGx2
+	 HQT+6/cUZSMiV4UFZyG/CsWhjc2lRnP2wIPQVUFVxOatWS4q15FhJsoZpddSWCGjquPZq
+	 xfhwo9DHXqxKX6U5z7WvIQZkCdVYHGkbPpUy3KFz5un2Sg9KNOlREx6Txhpmj9jWzJhNb
+	 h+jMMyWxg6gkCXh4eSpz6TzX6N+fAZ7YWS6zNKaYXn526EvI/7JeCQfjHW5+lHJrPIg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797606407;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=2gCTwRV57frYXCSTB04y4ZtDJZl5x0q9FFJMFxcq8ro=;
+	b=2MBJcsCgqp9zCwoCE9tdXJ4WPbh0ZKvAlMZjSACf+SX6fu++eNj0scQatxouOP23YidX
+	 B4cfBcsJvCJxye6DnNifBreVXaBmlkkmQ1i6qLPYH4BvCC7dNHX95jX+l5wwsoa3zcNJ8
+	 JSGfh0dPU91+/L4inTXtQ4oLqLmI2ix/wfCu0oubZ0e/gaqNtsNSeuUpQQOxaUKw/jMQA
+	 UKGIXpAN+7+TmVvq9t8LctjEnzap6wtHnlmHet/mFFqlj6T/qeMdDeEe1bQLFwn/qWgkA
+	 Z8ypi6BKud1GF3JIrr8gWeZkCFd8xRlgaV74PJm04JHzISLYB+KXZ8G/4jJA8kxBUVQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89A90606A33E
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 14:51:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89A90606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=3mWMKkuV
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c516a192844so304756866b.1
-        for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 06:51:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=fairphone.com; s=fair; t=1797605514; x=1798210314; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zVkkuwOs8h8A1Oz6ssebbfciRoM8sOp09wOL9l7ePlg=;
-        b=3mWMKkuVZLbhtwefth7stsIE7EgpfVLzjjBqMRjwHb+hIhpimJIqCrbCMNUa8nIHmJ
-         7KwRIg958YhNZLHdZ86lReCflcnoQQX6tujLMUPWbHPXNWYfZKTyM71HIAj4W/sI66z5
-         bzaxY1qD9JIZ+QgggwXuTAGmv42nPupwNPnOasSRIBcu8uuzHZy5wyYAtn9fcPjtMBBz
-         RiydSLk7Zx9tUP14F6IT0RY/XHu6tMt1ngnvfCVpvDpj1J4Khcu6xakUqvwKcbvV9fos
-         XjIltdwkE1lV1noHiwq7yo0EzsT/DCTOg4GMfxopE/vTr2llC4PNbrcv7j1+YL2zEVvR
-         NJQg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797605514; x=1798210314;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zVkkuwOs8h8A1Oz6ssebbfciRoM8sOp09wOL9l7ePlg=;
-        b=f6l4vlIG0phN/g6gF3FkgPzPHTwGO2yk7dmo5g1iLaw+8F59lvm4a2f+X0huzM3Cyk
-         4wGoPhb4pJMITv2niUp0aRqx7qs7fYmp1kRHawMwJyAwQ0o5EaOIgQ5uMxv0x2AQsMyP
-         waFeF+LKZ4mmdQ2/cPdSiYTsGdrNkh7/Mh+w8iF6qTdX0NpXiYUgRdnJYahQYqtkOblB
-         FhK8rvMfpQeWPw6tCGU9SShclvkTlrshP1ZZREbjFzFkvgU3mpHIFRF1SYTMBbdzcx4b
-         g2SZ+H8HU3eNeYLbpdEj6BkqCTVu3EWIiY7chaO0r5QGvjtro3WDzUppRZrOE31z2hPr
-         814w==
-X-Forwarded-Encrypted: i=1; AL+hErHfOFdyT51cyjaQnM5k9jMVleZxV8OBJXrBzQWRlBEIMtwwyiq8kv4jUbLWHEirldoMTLtuqIzkxOL1u+l0@vger.kernel.org
-X-Gm-Message-State: AB4q+uFx78nYEzZr9SdOXSxi37r1Sfr3pc9VHQ/uHOIAF4QDwz7oa+o7
-	TNETNiuJJHc+2U9q868MVbtrS5xarU2deQ3DH7yof6F6uTaX169CZhxtqzCurl0GyZY=
-X-Gm-Gg: AZFdTZczWaEmk1an2x+PCwDQN1Q77C7d6FFOiPm2gjSi3mV/KkoaFP6bC8iBqAhgbDg
-	Z/pn4+BxNAcq2ONZ9eANLZE+3/gANWNp+bufMUJvGYN0EIfMM2i95XS534mCjBHvD0NafbDy18a
-	c7tUNKrBXD/KKqvS+rfPMj/yrUyc5EHvmWTlqJ9VgLPG+XACl9Tv1aLruE4SttFavT3cdmHcsBi
-	6lup5EtExSWF4rtam3z2ld5aP4xyKSRd/vWjUrSVqQd7C0orfyPtqUBZswtoHnOnpmceTTg3Iy8
-	ClG9CfCSldRznpw7Z3VfRp4Hm4fN5HovP8CQZvY8khmqakV4LBC8Qt93AeJbsk9YzElOLVNuVCo
-	cIgA2NqFLxbjot3Mg7kQonxuBWXWb0OWhHTpma0YArF9kC7qI86eO4XM9NGxGwJPWDf3WsAXxvv
-	vDK8CK/YSvJlPddzA6it0AIxijHHER9mvNLEArVz4MuTsKdpVookVvLj6InxC1OKU2UyKCda2FE
-	jr25qxrC/l42l0bUaFSX4nDr4ech6ziXq8swOgvWBYBeT8ukQz/oRnxSGGQHC+gqefLeaPSEgvS
-	h2NoJYx4VGKrWdCRdveIK4UpCqAUh70nQhqlbdw+Jm6RPA5wUEiRGWpYyj4CuDZUf3CRZDFsRhK
-	IaI+AfTbXkoNM9GswfQHRiqQF3Yp+
-X-Received: by 2002:a17:907:3d06:b0:c50:5545:b66f with SMTP id a640c23a62f3a-c56bfb6d879mr198934966b.23.1797605513891;
-        Fri, 18 Dec 2026 06:51:53 -0800 (PST)
-Received: from [172.16.220.101] (144-178-202-138.static.ef-service.nl. [144.178.202.138])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ef4e77sm267801966b.72.2026.12.18.06.51.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 06:51:53 -0800 (PST)
-From: Luca Weiss <luca.weiss@fairphone.com>
-Date: Fri, 18 Dec 2026 15:51:54 +0100
-Subject: [PATCH 8/8] drm/msm/dsi_phy_10nm: power up the digital top before
- starting the PLL
+	by smtp.kernel.org (Postfix) with ESMTPS id 991651F000DE;
+	Fri, 18 Dec 2026 15:06:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797606407;
+	bh=2gCTwRV57frYXCSTB04y4ZtDJZl5x0q9FFJMFxcq8ro=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=l58ncDBeAeaCUAG0/tltMwmdbqDw7BhEiRtVbrEdGX5659IkYWUCWNMNg4BK0H0r5
+	 fHxxYRhwX5/oBtmodZNl9w31xcwqzXC7IcRI01uho/Fo/AktLwOjHYNkjRtgICm+w0
+	 40Gtc+/plJH17Z0GdhbVpCf5MGWzIGQQcjvcTzR3Y+HmFVqlu/fk38dpN7w0+OgsiX
+	 +FTfagQgfAs30PIVGtP2cIdWTjuU3CjKgvhMg5AVYjIXldO5r417wLU7117PNfUe1H
+	 8BUQCVw/ro1LAVh5oa5XLAM6Y9+bE3gFfb8EreoXUv5lVViDBuj0rvWRmV0IIiphLl
+	 3hYEbxq0QLv2g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2854655375;
+	Fri, 18 Dec 2026 15:06:46 +0000 (UTC)
+From: Ishu Brar via B4 Relay <devnull+patches.brar.si@kernel.org>
+Subject: [PATCH v3 0/2] clk: qcom: Add SM7250 display clock controller
+Date: Fri, 18 Dec 2026 20:36:30 +0530
+Message-Id: <20261218-dispcc-sm7250-v3-0-c0012a85e5d7@brar.si>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -96,71 +85,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-10nm-phy-fixes-v1-8-d1cf48dbd918@fairphone.com>
-References: <20261218-10nm-phy-fixes-v1-0-d1cf48dbd918@fairphone.com>
-In-Reply-To: <20261218-10nm-phy-fixes-v1-0-d1cf48dbd918@fairphone.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Krzysztof Kozlowski <krzk@kernel.org>
-Cc: ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- freedreno@lists.freedesktop.org, Luca Weiss <luca.weiss@fairphone.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WOywrCMBBFf6VkbSSTPuPK/xAXTTqxI2hr0gal9
+ N9Nq1AQXJ7hnntnYh4doWeHZGIOA3nq7hHSXcJMW98vyKmJzKSQBQiZ8oZ8bwz3t1LmgltMASE
+ r80xYFp3eoaXn2nc6f9iP+opmWEq+CYePMQ4NW6wlP3TutX4RYLn+GwzABRelbtBqpSoBR+1qt
+ /fElp4gN1dC8evK6BqESmlVqLyuNnee5zehFZ1GCwEAAA==
+X-Change-ID: 20261023-dispcc-sm7250-fe31e147540f
+To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ David Wronek <david@mainlining.org>, Jens Reidel <adrian@travitia.xyz>, 
+ Taniya Das <taniya.das@oss.qualcomm.com>, Ishu Brar <patches@brar.si>, 
+ Danila Tikhonov <danila@mainlining.org>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797605507; l=1921;
- i=luca.weiss@fairphone.com; s=20250611; h=from:subject:message-id;
- bh=GN7z41zDPjT0aarQcyeR74+lrCVO/eVclxg8GyI4++Q=;
- b=ZuGStB/9hrSnOLtn2uF+IFLs/jCMKyN1MHNPTyY7yo11mgQ7hQIvSM/PGTQFue3U9r9XtEAlI
- NoReR5RiXRPDiHpKJ3REfYVJ/3hCCkRxk7rKoMHi8W5Uy5e5pZbTamT
-X-Developer-Key: i=luca.weiss@fairphone.com; a=ed25519;
- pk=O1aw+AAust5lEmgrNJ1Bs7PTY0fEsJm+mdkjExA69q8=
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797606404; l=2009;
+ i=patches@brar.si; h=from:subject:message-id;
+ bh=Z+BRrjo6zNraZGVELOwRKYXNg+ujnlnYdKL0Rx3tjKo=;
+ b=YYDU6VssCpoISg0coSpCPlp12tHBlhW1rXzLNfItQt2at/LCX8ACbEngmuVIX7mluq07c2S9Q
+ he7fQ6ondIJCuzfUYWPLJoESXwhWjUZe7ikEeGnoIis+iqRemcLtPeB
+X-Developer-Key: i=patches@brar.si; a=ed25519;
+ pk=Ds+E23E3ntzjPzuBDyVRkOouclcNI5k75R+N42yJtCk=
+X-Endpoint-Received: by B4 Relay for patches@brar.si/default with
+ auth_id=1189
+X-Original-From: Ishu Brar <patches@brar.si>
+Reply-To: patches@brar.si
 
-dsi_pll_10nm_vco_prepare() de-asserts PLL_SHUTDOWNB and starts the PLL,
-but leaves the PHY digital top powered down; only dsi_10nm_phy_enable()
-sets DIGTOP_PWRDN_B. The PLL cannot lock in that state.
+Add the display clock controller (DISPCC) of the Qualcomm SM7250 SoC
+(Snapdragon 765/765G/768G) to the SM7150 schema. It has the same input
+clocks, power domain and clock, reset and GDSC indices as SM7150, so
+the existing header is reused.
 
-[    0.507234] msm_dsi_phy ae94400.phy: [drm:dsi_pll_10nm_vco_prepare] *ERROR* DSI PLL(0) lock failed, status=0x00000000
-[    0.507320] msm_dsi_phy ae94400.phy: [drm:dsi_pll_10nm_vco_prepare] *ERROR* PLL(0) lock failed
-[    0.507375] ------------[ cut here ]------------
-[    0.507400] dsi0_phy_pll_out_dsiclk already disabled
+The two are not compatible: SM7250 has a Lucid PLL where SM7150 has a
+Fabia PLL, with a different register layout and rate, so it gets its
+own compatible.
 
-Inspired by a change for dsi_phy_7nm by Dmitry Baryshkov.
+Tested on a OnePlus Nord with next-20261215: the DSI panel works and
+five DPMS off/on cycles leave no clock stuck. DisplayPort and the second
+DSI link are untested (the board has neither).
 
-Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
+Signed-off-by: Ishu Brar <patches@brar.si>
 ---
- drivers/gpu/drm/msm/dsi/phy/dsi_phy_10nm.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Changes in v3:
+- Patch 1: reword commit message, register layout is not same as
+  SM7150, PLL differs (Krzysztof)
+- Patch 2: fix list of differences from SM7150 in commit message
+  (sashiko-bot)
+- Collect Reviewed-by from Krzysztof
+- Link to v2: https://patch.msgid.link/20261216-dispcc-sm7250-v2-0-ce189b9695a8@brar.si
 
-diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_10nm.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_10nm.c
-index 686f3a02199f..4b4ceceb473e 100644
---- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_10nm.c
-+++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_10nm.c
-@@ -332,7 +332,8 @@ static void dsi_pll_disable_pll_bias(struct dsi_pll_10nm *pll)
- 	} /* else: == 0 */
- 
- 	data = readl(pll->phy->base + REG_DSI_10nm_PHY_CMN_CTRL_0);
--	data &= ~DSI_10nm_PHY_CMN_CTRL_0_PLL_SHUTDOWNB;
-+	data &= ~(DSI_10nm_PHY_CMN_CTRL_0_DIGTOP_PWRDN_B |
-+		  DSI_10nm_PHY_CMN_CTRL_0_PLL_SHUTDOWNB);
- 
- 	writel(0, pll->phy->pll_base + REG_DSI_10nm_PHY_PLL_SYSTEM_MUXES);
- 	writel(data, pll->phy->base + REG_DSI_10nm_PHY_CMN_CTRL_0);
-@@ -353,7 +354,8 @@ static void dsi_pll_enable_pll_bias(struct dsi_pll_10nm *pll)
- 	}
- 
- 	data = readl(pll->phy->base + REG_DSI_10nm_PHY_CMN_CTRL_0);
--	data |= DSI_10nm_PHY_CMN_CTRL_0_PLL_SHUTDOWNB;
-+	data |= DSI_10nm_PHY_CMN_CTRL_0_DIGTOP_PWRDN_B |
-+		DSI_10nm_PHY_CMN_CTRL_0_PLL_SHUTDOWNB;
- 	writel(data, pll->phy->base + REG_DSI_10nm_PHY_CMN_CTRL_0);
- 
- 	writel(0xc0, pll->phy->pll_base + REG_DSI_10nm_PHY_PLL_SYSTEM_MUXES);
+Changes in v2:
+- Add qcom,sm7250-dispcc to the SM7150 DISPCC schema and reuse its header,
+  instead of adding a copy of both (sashiko-bot)
+- Set CLK_SET_RATE_PARENT on dispcc_mdss_byte0_intf_clk, like byte1 and the
+  other SoCs (sashiko-bot)
+- Rebase on the qcom for-next branch, the GCC dependency is applied
+- Link to v1: https://patch.msgid.link/20261023-dispcc-sm7250-v1-0-07bdefb99801@brar.si
 
--- 
-2.56.1
+---
+Ishu Brar (2):
+      dt-bindings: clock: qcom,sm7150-dispcc: Add SM7250
+      clk: qcom: Add SM7250 display clock controller driver
+
+ .../bindings/clock/qcom,sm7150-dispcc.yaml         |    9 +-
+ drivers/clk/qcom/Kconfig                           |   10 +
+ drivers/clk/qcom/Makefile                          |    1 +
+ drivers/clk/qcom/dispcc-sm7250.c                   | 1018 ++++++++++++++++++++
+ 4 files changed, 1035 insertions(+), 3 deletions(-)
+---
+base-commit: fe13a9e3e62e03e2d6daa2754c77a6377b1b12da
+change-id: 20261023-dispcc-sm7250-fe31e147540f
+
+Best regards,
+--  
+Ishu Brar <patches@brar.si>
+
 
