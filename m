@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797624309;
-	b=ZgPrdi1MUa63fhWEKTii6YPim/lQrjVTcOhfFy8kSDuiDF43H+ZxY8WWEClHULaHEdzZ
-	 GeiQm8slQs3w4zEBgkWGXR1FIk7cUBaI12PrQvTw4YQRrF/KmdD122MIKAjV9oQY8YAqq
-	 AGZYPNMUvAfehnHtQW0Vhnm/6NmeJqvF4xuVMWRQ3G1lz9bdnjH6HL6LrXHOSKmmJeNMN
-	 Ksf+il8FVhmDmJ1ZBMjebwms0pXaLQRbASkHRzRTt0GF8GvoRhK4W9cJs5AmKAEckVhhC
-	 PmqCWju/Mv60x0ZlWPhAVaYyjqXV0+OpEdgEhRckn2dXe0t/YtQl7nrPr5Io6LCmcmw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797624309;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.228.137
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797630663;
+	b=wFlJjxrEYWHLmTOm67s1MK+6dcxLHX65CDu+JTTnNyWkxzVeS7YWnBUJzzsnaDQTiza/
+	 VotdKkm8bae5aonm1iQF6aqmL0rKjGzdrmY1c7zTjZek+znnC/5pvZJGJJEKKMsKiLt1a
+	 5VGSbRA1ihGKb2SKH/FJxfDGaUO9diYk1xMqLcrd+WbYg1Xc1Rbjy9VS6GZNB0y2SP8Oz
+	 A6TKSvXmitOX3UaCJcpcNO7vSbTNoqxcODaCbhJlxMwhwTwZ/s558nRk0ST74tEjy8IHV
+	 bFnPrmwdnFK10JZYMGmabRIOrY/TfzmQipXTXweewL5q4J9fzBpZOU+ZX2/x09HWN5Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797630663;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=zUSJArQF8ZvzvHOZ3mLuaTx4SH8oM+SpkrjENstcgag=;
-	b=uEpjTrYg4G1aWKxZufwu4ah3mRTru9l9KAH4NQ2mhyq+eDDStUqimoXkIgP1f1hJlr/R
-	 5avLhG7sV5Bgtrb0kvvHD93CknvIfwoNe1trioIvrgjguUZXyAY4wR1GCAxKxdRdKdava
-	 YQDS6hBR24dKqMOrh17CUtC3G3mZPs8D25qhBBGi59XdQj0TPNxALWr5PbKx5k4Vi4YQQ
-	 gdfFh2DK7s2Ln6HRNR4A/mF6rxDuMcY/yTixltCUXvX4YbIK+swDIzx9LKdl5PNv5bIaN
-	 izD16EZmPaP+gX7gWz4mjpfejPecrk1fpr6rAfTRBvmJ/YCSoE/cNvYJc31Av+FkuWg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Lu0FlxId;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	 Received:MIME-Version:In-Reply-To:References:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=FZ6LpJKKOvURb8txQZDo7WBjT4xedU3z8mlouKlmnqM=;
+	b=e5MD7YKNkZ62JUGJCu/fkZXYqrWIh1b1w2xxPzrKZT5XHnnQDeORceGF5x5556BJW8AO
+	 RCaEPsyow9XrjgQwUm19E9MRdkHtik76mr2h1FT7Q3ATDWtdkChKpHxao77yzqAjrcKIU
+	 JsmDCjKJJzD0yS0RK2BBsoIXA7APedPbJy0koxymR3tpqQqwfSAThIE9XUGsSKM1Q+TiT
+	 Btz9eOUqJOkCnvuSJkQ+MK/S9MBVHZO0eSSaWmOQA+YeuDcLQdJ0g4gMQHz9YaeS046pg
+	 v+WiSnZQTmdc5r/36qTDJ9jeooHHowDhXc2Equ1HADhHKBaMrM6klYU1dIl64PD7S/w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=M1PDaLPw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.228.137
+Received: from mail-ej2-f9.google.com (mail-ej2-f9.google.com [74.125.228.137])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13C9B606A32D
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 20:05:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13C9B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BA5E606A32E
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 21:51:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BA5E606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Lu0FlxId
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc1e18e2faso6805e9.1
-        for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 12:05:08 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=M1PDaLPw
+Received: by mail-ej2-f9.google.com with SMTP id a640c23a62f3a-c56c71256a6so50055366b.0
+        for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 13:51:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797630661; cv=none;
+        d=google.com; s=arc-20260327;
+        b=XBaNu5UWgJPXSGvM/J/esAdsrW0EYkjB1vbu+dBLBAxrxZilvMKr6Vg54eKDr+DGXu
+         oiS84Q8qnDDB6LVAkiDQha1ELNDU2372wcZ38mZogBiIR7y2kvkSfOZR6gRPUsH9WcMU
+         uuxWsM7Mb52s66Nz5Ht2y/TP3IqUKjav64SYKXlD15VKmH5tK6yQ9T1eH13FwMqQ/vE6
+         ABqhyWQ2klfhlyeHOv9i+iZhqVB6PBY4wrMagyAS+D6LK1HA2CxOH5vvPFXwbPoHGac4
+         YQMe/iDC42Ag9UrgV3Jm92QkrQPxtBlr0eQjXOxiuzF9G5zrTTGGNZwgT6J5mO//uH2o
+         eBcA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=FZ6LpJKKOvURb8txQZDo7WBjT4xedU3z8mlouKlmnqM=;
+        fh=5bnCpwIzxE7PWHgONDEBueFKyHH6IFOG5R8Kk+6heHM=;
+        b=nXikXxw7Y8PttWtxxFIWXkSnBAxOWChD8iP2JvZEGm12NFse8H5WPvbyn97/ofLoeH
+         H+H9lQ8Lh0PVk1qIPq+jYHeKbwXBtKandIfj5OwmL6FbZGtRhTpcrAwLiaYgPfeOQxdW
+         CcG55TwMCGMDomw8FqqGXiYSKF6DZ2dDLGjTZVXkWhH6e3uF7gaSVMJdQiI85yPIGaH7
+         bLMqBex1R62/oaSrBEPL2PbG9WlEb0A2eokj0nC9iBPbgU2F2x+qGHY3JKb26RJfRsem
+         S7lmg4XDm2bn+pSpJSt8oPgUKlpoqEpcEphLN+lhGN7rJiXA7wILmgAHfaED37ABrSpW
+         ZsTA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797624307; x=1798229107; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zUSJArQF8ZvzvHOZ3mLuaTx4SH8oM+SpkrjENstcgag=;
-        b=Lu0FlxIdn2WYOSAe3lxghsDScRYpI0IX9UqadcfcC5aQd03DvI4Pup8wrUuPERJ3q1
-         AVaQi7IrIZV/+ZnsjssPD41Giwyi3ulqcZTU2aiCxOARmMd6u67mMeqNgZENsSF9Gdla
-         9sOK3ALBS9+4xhwxYWO9U1TN/P7eCzirIZ/pg2eFY2/HaL6XmwTp/K6KdQ4JwWc2jHHV
-         o0yLoqfvGWfJHVoMnVqxsRsVQjJq4WKOxd8yRug9YNvzuqu6ODpV+0vbEJRjseQtQ4s3
-         N1JwGuDwKaEEWofcMlidhaBmVpEHXWEAE1V7xTerIzm3JeFZK2jXVFEbiZNlboIH6LBs
-         /pWw==
+        d=chromium.org; s=google; t=1797630661; x=1798235461; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=FZ6LpJKKOvURb8txQZDo7WBjT4xedU3z8mlouKlmnqM=;
+        b=M1PDaLPwYf5ZG/Xv5gWbqHCeV49ryucVYVSHy3i5m8qNj3etJxj0YOEvazVEqNXP49
+         e+8Vpkc2eOY9cibwdQh8Cz4Y0YSxK6g2+yd+Ev4qt8wNQP274EkFE60elEegxBjB9OYy
+         213F35xpjBBr7nqUMIElcKJ0VHEh54N325inE=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797624307; x=1798229107;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zUSJArQF8ZvzvHOZ3mLuaTx4SH8oM+SpkrjENstcgag=;
-        b=HVb6GqmvxLVaBWvJKbeiKvDSSdeYH0GxfIUGG4CnHF6ZZ8/fOzTFxG4MT1LBGBYZ5f
-         1BHr8ca9IPnlIgeTZv7fYVUmmppv6NbRkdo7o+OkX9oEOzLSCdee7RFmZAApauCqMHgl
-         p1k3OSfk4VfaYgtfdArB5XD/oYdebwKc0y3Jh8HJovWbGahLSC89gJgbMzq1NMR3nxTV
-         oCPGZCxvDIqacK7ZCuarrt4D9TtaJYQLOln9XfVugg5RjOV6r/K2FH8LwyKMUOZV5HRA
-         38lCI6sn1NXCuqzkI+YPeRuomt+d3BH3VnyE0tYOSUEdNeG3+rhZmHwXNCQG2qPA7UlS
-         AenA==
-X-Forwarded-Encrypted: i=1; AL+hErEFK06DxUpOMRjdS/I/ATYqV/PMZnr/Ys7rjxLoJ8yQgiW8YU0Rw7+dN+2QZNiBs4JJ6INQeAqg1D8Mf7Xc@vger.kernel.org
-X-Gm-Message-State: AB4q+uGH4p6AU5T7Vuyevkd71rlz7YpahT5S/l55meFNSRnghAfZybZh
-	GArNpFfT2S6ukJ0U9Mi2nxGDeFR7nxH7O2do4FEaiqa3e/T1Mr8rtPsRI6cSwAd/xA==
-X-Gm-Gg: AZFdTZdVV4eBToOEnkHtBXq9wHaYklW4Pm4sIkhrG09jeM3H1bPzWZv2O0Z4EXdsuH9
-	17xIEPUFC4Qlj4XAf66xLbbijFHhXZ0nT3p3BMgN/EIApRPg4TF31lVwCNFjXfB4jclHH8l3fhG
-	d8+MjYkKNzITxXDRa2p/NHqdn3rILgKeBXSWxr/uXm8faxNMvfc0DPEzWKRvSxEJ4VDrLgiYb2Z
-	VUkd1uluAO0qq2w5STQsq8oGjYBRVtbnXx47mAzR+E+IKRHz8U3qOwDdsIMMksaVOJOupF0PmyR
-	P6P+Lad7gqk5GWUILbqHmquva2cR7e8nRncaN3ZRTyscr4BKdwbWIoNIy20bz+V8M/ZnQDVR0mM
-	sBQPel1W5jTz+Dl1/7ocorGTawDXXwnHaYitDQXc72pjoPWeTRJmlQ0vZkP4EZvBu1fLkgM5oOy
-	l4p6T/QLwJ6J9Ssa98bNOwkx8CPVPN3GSi2TyKwZ9Ebe4RfOQdG/wA7L+N0htb1uiQjZTDriDwh
-	CaDVeZb7WBPZqdyfni0SwSY8rI5nJCFTE2/Mk9I3qzCWjKPqWq7DqMqhrOujzBVMJzFBfYMXMpt
-	M/80ZClp7fDsHLEJYUktq9g9uHnsEtkfe+2NFaQ31d7De7oeBrZIiw+8k0sHd6DuQmfnbXHHjZk
-	VDk41gpBEJYv52TI+
-X-Received: by 2002:a05:600c:2e4c:b0:4bd:9327:b06b with SMTP id 5b1f17b1804b1-4bdb01b2f0bmr27095e9.31.1797624306978;
-        Fri, 18 Dec 2026 12:05:06 -0800 (PST)
-Received: from google.com (160.193.189.35.bc.googleusercontent.com. [35.189.193.160])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e7695sm23127891f8f.51.2026.12.18.12.05.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 12:05:03 -0800 (PST)
-Date: Fri, 18 Dec 2026 20:04:59 +0000
-From: Mostafa Saleh <smostafa@google.com>
-To: jens.glathe@oldschoolsolutions.biz
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: [PATCH v2 0/7] arm64: dts: qcom: IdeaCentre Mini 01Q8X10 Hamoa +
- Purwa
-Message-ID: <ayWR681o4p5pCQz3@google.com>
-References: <20261216-x1-ideacentre-mini-prettify-v2-0-83980f537640@oldschoolsolutions.biz>
+        d=1e100.net; s=20260707; t=1797630661; x=1798235461;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=FZ6LpJKKOvURb8txQZDo7WBjT4xedU3z8mlouKlmnqM=;
+        b=eI/wEs131qBO5q7f7Qsmz1k6szjnZxJufBLr0TjebhQ1bKINS3mfE6Ekxo3CwY4p2u
+         kOi5GleLXEXYZvg/oU4ibi+KV5imS5zrFOV5BUs0UcYltVDNaj10ZOMM9i3IHObDtpmJ
+         ExufvJuuIMlQSwR2HxnwkdFWV3cnXMTCUJ9obOlI3ERFxpqqpjsl2D/SfSS20zFbt11M
+         8vx7xre34oVQ4f6JLsUzCJcQL6mHl8dOaWbR2h0yNQZz+CT86TKs9L1McLmZA1LhRD44
+         jE0MwfDF4cunx21JrZpd6ByKcheZMXIHPbfnbL/TscCObA8DIqrfqfCViEGkeUd+TAWn
+         eZJQ==
+X-Forwarded-Encrypted: i=1; AL+hErF2aeMybELG4yJYIAmIZi3AkizO0RoZjzFDUOBvSlG9bDMusbYbONv0vXNO7B7s0XAaVD3yUawwX+gJ7a3I@vger.kernel.org
+X-Gm-Message-State: AB4q+uFbDQ9rgaF2g9Lrp32Qd1z0ZU+LGL1By8o3k9gLPoRDJJCc/Pza
+	9h4snF1aePbanEe3WDxj7iwNzW/xW7mKycFJSiw2NkJBXBsUziUTHCMhFbmRTFVrxSQyQnA6FnM
+	KB2HTQZXVeuEapznS6yeS+5NuamIbZoZhzK1gjUR3
+X-Gm-Gg: AZFdTZcRbPY5/uJV1OLl4vYlUCjIEjSkCOFrHrWseT+IRWiJyeq77D0d6aj3O8qTJWT
+	yraBAbEynpLI/qIM1oL0cmPXHk4XHxRC5xd3jj3RoN5XdhPGvHdbPfCfSU8rWWyE0rcmwNCLHbk
+	iCaJSbfMDZluRfRwYJTv1nWQPc4hfcmxvBq7ApAxrPhK7RR5kwoJDiVxHnl0f61kXYgD00BIbEu
+	N11VXKcSKbtSQuzjatKji4NjaHkjdPcrtc+XBL53zxum/o3YGFxaOwWFU8UZJfRWrlF6/oc4gF0
+	7Lv69z72zAW5qroucnyy7+r8X1ITYu0JMPQFZqUhMf6BhIwrRo3gex+rS4eBSmIbz/wD0aXaqKe
+	M57Rq9QV/YSbgCTMCVKc+nh++8OqHIUuNqDm01S5JTWI11IiNv5ul+lRQcKnoxcan82CTE7Ec/k
+	Ax/kz1/Ez22A2C51g2eNUPCKSiH/mUU686pDMPQw==
+X-Received: by 2002:a17:907:519f:b0:c4d:28ba:f221 with SMTP id
+ a640c23a62f3a-c56a374d79amr481636766b.42.1797630660932; Fri, 18 Dec 2026
+ 13:51:00 -0800 (PST)
+Received: from 415065739583 named unknown by gmailapi.google.com with
+ HTTPREST; Fri, 18 Dec 2026 15:50:58 -0600
+Received: from 415065739583 named unknown by gmailapi.google.com with
+ HTTPREST; Thu, 17 Dec 2026 10:38:22 -0600
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -105,130 +105,147 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216-x1-ideacentre-mini-prettify-v2-0-83980f537640@oldschoolsolutions.biz>
+In-Reply-To: <20261113130858.RFC.v2.2.I5cd8aab4380bc4cfd302c4e4708af58c43370715@changeid>
+References: <20261113210918.356261-1-dianders@chromium.org> <20261113130858.RFC.v2.2.I5cd8aab4380bc4cfd302c4e4708af58c43370715@changeid>
+From: Simon Glass <sjg@chromium.org>
+Date: Fri, 18 Dec 2026 15:50:58 -0600
+X-Gm-Features: Aa3M54q3DV_jKi5-CgcnWQULi7ZUOnorToDPh007IHvPH032sxAVjHAE3IyfswI
+Message-ID: <CAFLszTh4v9zSwuLivm+QKWADWH5YhUxpLZoZSOSknWpAimbYXw@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 2/5] kbuild: fit: Support selecting DTBs and config
+ properties from a file
+To: dianders@chromium.org
+Cc: Devicetree-compiler@vger.kernel.org, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	Julius Werner <jwerner@chromium.org>, Michal Simek <michal.simek@amd.com>, 
+	=?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+	linux-arm-kernel@lists.infradead.org, Simon Glass <sjg@chromium.org>, 
+	Peter Griffin <peter.griffin@linaro.org>, linux-kbuild@vger.kernel.org, 
+	Tudor Ambarus <tudor.ambarus@linaro.org>, Chen-Yu Tsai <wenst@chromium.org>, 
+	Will Deacon <will@kernel.org>, Nathan Chancellor <nathan@kernel.org>, Devicetree@vger.kernel.org, 
+	Catalin Marinas <catalin.marinas@arm.com>, Nicolas Schier <nsc@kernel.org>, linux-kernel@vger.kernel.org, 
+	Saravana Kannan <saravanak@kernel.org>, Brian Norris <briannorris@chromium.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Josh Poimboeuf <jpoimboe@kernel.org>, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
+	Manuel Ebner <manuelebnerli@mailbox.org>, Marco Elver <elver@google.com>, 
+	Mark Rutland <mark.rutland@arm.com>, Mauro Carvalho Chehab <mchehab+huawei@kernel.org>, 
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>, Randy Dunlap <rdunlap@infradead.org>, Rong Xu <xur@google.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Jens,
+Hi Douglas,
 
-On Wed, Dec 16, 2026 at 12:23:45PM +0100, Jens Glathe via B4 Relay wrote:
-> The IdeaCentre Mini 01Q8X10 (board 91B6) comes with Hamoa (X1E80100) or
-> Purwa (X1P42100 / X1-26-100). Same chassis, different silicon, so Stubble
-> and the DTB loader need distinct compatibles. Split the board into
-> x1-lenovo-ideacentre-mini-01q8x10.dtsi plus thin leaves; both keep
-> lenovo,ideacentre-mini-01q8x10 as fallback (already on the qcom_scm
-> allowlist, no change there):
-> 
->   lenovo,hamoa-ideacentre-mini-01q8x10, lenovo,ideacentre-mini-01q8x10,
->   qcom,x1e80100
-> 
->   lenovo,purwa-ideacentre-mini-01q8x10, lenovo,ideacentre-mini-01q8x10,
->   qcom,x1p42100
-> 
-> The rest fixes the common DTSI for both boxes:
-> - Hamoa EL2 DTB, like the other Hamoa boards.
-> - One 3.3 V rail (TLMM 18) powers both M.2 slots, so one regulator
->   for pcie6a and pcie3.
-> - DMIC sample rate on lpass_vamacro (no mics, but it provides fsgen).
-> - Drop the unpopulated PTN3222 repeater for usb_mp port 1.
-> 
-> UCM [1] and AudioReach topology [2] are online, too.
-> 
-> Tested on:
-> - IdeaCentre Mini 01Q8X10, Purwa (X1-26-100), 91B6
-> - Hamoa: compile-tested only
-> 
-> [1]: https://github.com/alsa-project/alsa-ucm-conf/pull/843
-> [2]: https://github.com/linux-msm/audioreach-topology/pull/74
-> 
-> Signed-off-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+On 2026-11-13T21:09:09, Douglas Anderson <dianders@chromium.org> wrote:
+> kbuild: fit: Support selecting DTBs and config properties from a file
+>
+> Allow passing `FIT_CONFIG=<path>` on the make command line (relative to
+> either `$(srctree)` or `arch/$(SRCARCH)/boot/dts/`) when building
+> `image.fit` to select which DTBs are built and included in the FIT image
+> and to optionally set properties or subnodes on each
+> `/configurations/conf-N` node.
+>
+> The `.fitconfig` file uses standard INI syntax parsed by Python's
+> `configparser` module:
+> - `#` starts a comment.
+> - Each `[<dtb-name>.dtb]` section header specifies a `.dtb` filename
+>   (relative to the directory containing the `.fitconfig` file), starting
+>   a new FIT configuration entry.
+> - Optional `<prop> = <value>` lines inside a section set or override
+>   properties on that `/configurations/conf-N` node, or on a child
+>   subnode when `<subnode>/<prop> = <value>` is used (for example, adding
+>   a `match-1` subnode with board/SoC matching properties per [1]).
+>   Unquoted integer literals (such as `0x070406` or `123`) are written as
+>   32-bit integer cells; all other values (including values enclosed in
+> [...]
+>
+>  Documentation/kbuild/kbuild.rst |   7 +++
+>  arch/arm64/Makefile             |   3 +-
+>  scripts/Makefile.dtbs           |   9 ++++
+>  scripts/Makefile.lib            |  25 +++++++++
+>  scripts/make_fit.py             | 117 +++++++++++++++++++++++++++++++++++-----
+>  5 files changed, 146 insertions(+), 15 deletions(-)
 
-I booted with EL1 and EL2 dtbs on IdeaCentre Mini 01Q8X10 (Purwa).
-USB, NVME and Ethernet works.
+> diff --git a/Documentation/kbuild/kbuild.rst b/Documentation/kbuild/kbuild.rst
+> @@ -376,3 +376,10 @@ FIT_DECOMPOSE_DTBS
+> +FIT_CONFIG
+> +----------
+> +Path to a ``.fitconfig`` configuration file (relative to ``$(srctree)`` or
+> +``arch/$(SRCARCH)/boot/dts/``) selecting which DTBs to build and include in
+> +``image.fit`` and optionally setting properties or subnodes on each
+> +``/configurations/conf-N`` node.
 
-Tested-by: Mostafa Saleh <smostafa@google.com>
+This doesn't describe the file format, which is only explained in the
+commit message and the parse_config() docstring. People writing a
+.fitconfig file will look in Documentation/ for it, so please can you
+document the syntax here, or in a separate file referenced from here?
+That means the section names, the 'key = value' lines, the
+'subnode/prop' form and the integer/string rules.
 
-There is one caveat, I had to add the serial console as I am not using
-a display, just curious how do you connect to uart14, it seems to be
-wired to a bluetooth chip but why is it aliased to serial0?
+> diff --git a/scripts/Makefile.dtbs b/scripts/Makefile.dtbs
+> @@ -5,6 +5,15 @@ all-dtb := $(dtb-y) $(dtb-)
+> +ifdef FIT_CONFIG_FILE
+> +ifneq ($(filter arch/$(SRCARCH)/boot/dts%, $(obj)),)
+> +dtb-y := $(filter $(all-dtb), \
+> +	$(patsubst $(obj)/%, %, $(filter $(obj)/%, $(FIT_CONFIG_DTBS))))
+> +endif
+> +endif
 
-diff --git a/arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi b/arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi
-index fd21fe72f8dd..17ee74ab71b4 100644
---- a/arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi
-+++ b/arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi
-@@ -12,7 +12,7 @@ / {
-        chassis-type = "desktop";
- 
-        aliases {
--               serial0 = &uart14;
-+               serial0 = &uart21;
-        };
- 
-        wcd938x: audio-codec {
-@@ -1061,6 +1061,11 @@ bluetooth {
-        };
- };
- 
-+&uart21 {
-+       compatible = "qcom,geni-debug-uart";
-+       status = "okay";
-+};
-+
- &usb_1_ss0 {
-        dr_mode = "host";
- 
+Since all-dtb includes $(dtb-), this also builds DTBs for platforms
+that are disabled in Kconfig. For example,
+FIT_CONFIG=qcom/sc7180-trogdor.fitconfig with ARCH_QCOM=n puts the
+trogdor DTBs in a FIT with a kernel which cannot boot them. Is that
+intended?
 
-Thanks,
-Mostafa
+Also, this filter silently drops a section name with a typo, so the
+first sign of the mistake is a FileNotFoundError traceback from
+make_fit.py. It would be worth having make_fit.py check that every DTB
+in the config is present, with a clear message if one is missing.
 
-> ---
-> Changes in v2:
-> - Rebased onto next-20261211
-> - 3: Makefile fix, v1 clobbered the purwa-iot-evk-el2 rule. Delete
->   pmc8380_6_die_temp too. Konrad's R-b dropped (patch changed).
->   Reported by Sashiko [3] and Mostafa [4].
-> - 4: Makefile layout adapted, R-b kept.
-> - 5: rewritten. v1's PMC8380_3 GPIO5 + 2 s delay + always-on was wrong.
->   TLMM 18 gates both slots, same as on the IdeaPad Slim 3 15Q8X10 [5].
->   One regulator, no delay or always-on needed (Konrad [6], Sashiko [7]).
-> - 6: sound-name-prefix hunks dropped, hamoa.dtsi has them now (Konrad
->   [8]). Retitled. Tested-on tag is plain text now (Konrad [6]).
-> - 7: rewritten. The port 1 repeater is not missing, it sits at 0x4b,
->   not 0x4f (Konrad [9], Sashiko [10]).
-> - Acked-by Krzysztof (1), Reviewed-by Konrad (2, 4).
-> - Link to v1: https://lore.kernel.org/r/20260905-x1-ideacentre-mini-prettify-v1-0-9a87882973bb@oldschoolsolutions.biz
-> 
-> [3]: https://patch.msgid.link/20260905094245.0320B1F00A3D@smtp.kernel.org
-> [4]: https://patch.msgid.link/ap_qwdz-3WibXRjq@google.com
-> [5]: https://github.com/jglathe/linux_ms_dev_kit/issues/112
-> [6]: https://patch.msgid.link/6f14d260-b8c2-438f-957c-8a169e19bce7@oss.qualcomm.com
-> [7]: https://patch.msgid.link/20260905093608.2DBF51F00A3D@smtp.kernel.org
-> [8]: https://patch.msgid.link/1db9a798-4935-4fe7-a2a7-a66791e75a6a@oss.qualcomm.com
-> [9]: https://patch.msgid.link/60638819-77e0-4d7e-84d0-00afa430b398@oss.qualcomm.com
-> [10]: https://patch.msgid.link/20260905093945.555901F00A3D@smtp.kernel.org
-> 
-> ---
-> Jens Glathe (7):
->       dt-bindings: arm: qcom: Distinguish IdeaCentre Mini 01Q8X10 SKUs
->       arm64: dts: qcom: Split IdeaCentre Mini into a common DTSI
->       arm64: dts: qcom: Add Purwa IdeaCentre Mini 01Q8X10
->       arm64: dts: qcom: ideacentre-mini: Build the Hamoa EL2 DTB
->       arm64: dts: qcom: ideacentre-mini: Use one 3V3 rail for both M.2 slots
->       arm64: dts: qcom: ideacentre-mini: Set the VA macro DMIC sample rate
->       arm64: dts: qcom: ideacentre-mini: Fix the usb_mp port 1 repeater address
-> 
->  Documentation/devicetree/bindings/arm/qcom.yaml    |   11 +-
->  arch/arm64/boot/dts/qcom/Makefile                  |   10 +
->  .../qcom/hamoa-lenovo-ideacentre-mini-01q8x10.dts  | 1190 +-------------------
->  .../qcom/purwa-lenovo-ideacentre-mini-01q8x10.dts  |   45 +
->  .../qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi    | 1180 +++++++++++++++++++
->  5 files changed, 1250 insertions(+), 1186 deletions(-)
-> ---
-> base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-> change-id: 20260905-x1-ideacentre-mini-prettify-a5d349d8954f
-> 
-> Best regards,
-> -- 
-> Jens Glathe <jens.glathe@oldschoolsolutions.biz>
-> 
-> 
+> diff --git a/scripts/make_fit.py b/scripts/make_fit.py
+> @@ -160,6 +177,49 @@ def write_ramdisk(fsw, data, args):
+> +    if len(val) >= 2 and val.startswith('"') and val.endswith('"'):
+> +        fsw.property_string(name, val[1:-1])
+> +        return
+> +    try:
+> +        fsw.property_u32(name, int(val, 0))
+> +    except ValueError:
+> +        fsw.property_string(name, val)
+
+The typing here is loose, and anything that doesn't match silently
+becomes a string. The commit message says 'compatible' can be
+overridden, but a stringlist such as this one starts and ends with a
+double quote:
+
+    compatible = "x,y", "x,z"
+
+so it is written as the single string 'x,y", "x,z' instead. Also,
+configparser does not strip inline comments by default, so
+'match-1/board-id = 0x070406 # blazer' silently becomes a string
+property rather than a u32. In the other direction, a value over 32
+bits or a negative one gets past the ValueError check, and I believe
+it then fails with a struct.error traceback.
+
+It would be worth using dts syntax for the values instead, i.e. "a",
+"b" for strings and <0x070406> for cells, and rejecting anything else.
+That matches what people already write in the .dts files next to the
+.fitconfig file, makes the typing explicit and allows multi-cell
+values. What do you think?
+
+> diff --git a/scripts/make_fit.py b/scripts/make_fit.py
+> @@ -170,20 +230,35 @@ def finish_fit(fsw, entries, has_ramdisk=False):
+> +                for pname, pval in props.items():
+> +                    if '/' in pname:
+> +                        subnode, subprop = pname.split('/', 1)
+> +                        subnodes[subnode][subprop] = pval
+> +                    else:
+> +                        write_prop(fsw, pname, pval)
+>                  fsw.property('fdt', bytes(''.join(f'fdt-{x}\x00' for x in files), "ascii"))
+>                  fsw.property_string('kernel', 'kernel')
+
+If the .fitconfig file sets 'fdt', 'kernel' or 'ramdisk', the property
+is written twice in the same node, which makes the FIT invalid.
+Similarly, 'a/b/c = 1' creates a subnode 'a' containing a property
+called 'b/c'. Please can you reject these with a clear error?
+
+Regards,
+Simon
