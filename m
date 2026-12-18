@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797591562;
-	b=Xxd7rZnIEeEFNPECkWWkQYWIk58UbkWgR5o8evpv1Kj2dbzqVySyupRsqc7qBGzTT/vD
-	 6IdxjoXJfL91GgJp1QOcAZNH9BFXevwYrBcyQ3ZeEPLTAIN23wItjlUPTDJzH9qxjFBrS
-	 pe4GPiWn2KluSaJOybVQ5+UijRr7tI/BeUlN5Ic5xlFIL4JentTgEF1JF9rAPkBIl+McA
-	 eWSJ2yCcCChsceIFwMfWShmJgLDwleVqx3Wp75BNCI8cmULn1cPnsdXb+3CwbaHE6Xf3k
-	 Nr287BK+D9jDVgWZBOxLjd86EbPPYRsZlrLqzrX9myROLXBeDZ+eMItFmKN49d3Oe9w==
+	t=1797591787;
+	b=rjOt59oPk6Fjeyvevxve0F9CrKKz2f2lHkKfYdnks5cRLghjGCBFWsgocOD06Sm2X+WI
+	 X4ZKJllvFt9OiiOvEmRA1NMzFHA5dp8mgKfy4V7Sy6jdeTunjs7fSqyO/ZksLKA64r9O3
+	 pGAerStAJjDMLCf6Mc4L5URRKHLygzWxGpwtdyrT5b8v4166vE8+YuKjhUA3uQ97FxP4I
+	 hR5HHYvSAQCQpgMmS6ZtwJBVyy/i6QLkbfT98lhj11hycDB1DNkD2tW2UxtZ0cewdtuyu
+	 YTEuTl2Dt/n5jmvtrOEo/iIsHlPSWJ66upNhf94+mw66VRJtCZAsIw8VTpAhkR6r1+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797591562;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797591787;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=2c7O5Oc/BAiM14ga2+nauVrWoJf/eUmYA9oAwXaMnXA=;
-	b=VDbVzcgRSUNW0atMYQdpDSZwWJnc0HgTBY2CncFYZrLysEiiMDebUg8SRZuiKLiHBKTq
-	 2FkRjLr32q7XlTXvHPNRdScDmfO95SoKicTrkiYt1PBuaM7jIxxjmNz3M84rHfdyQMBUQ
-	 DrGwVdXT85Mn/mDnDk4alwGKwjwuRLmsnw8iNZTL5PG/PoGO4mZTTZdLO7RXbL+HDAGck
-	 E9a+kV3zAuWl8IRsXWmjr67fnq62TTH4mkSa81FGoV3EDtDRnUp8p4uMDTcDlYDmz31ep
-	 B5RCbuuFhkEj12vzQlbHVf5efz3dkxaCcQCA0ppJ9m+RyOyy18Kwmbi6IHX8mRoG7yw==
+	bh=a5a+vwCNvgkCYZcz/LbBcRi5XGj6zLYWIIQUmRWU8TM=;
+	b=IY3JPAr+plJieDMqNfwtbARBuY5WzWohImEQl904iI4zrdVnRkMfp+OSFx5gdKAnniKm
+	 ot6/Pru6WVhRbzaQiwLPmhNXbw9BGCfc7smWCpIRJ5UTd/aGxjL5g0zso7KKZjr1e8SRy
+	 G1d+uzwsD2DgN8CS1GZH/f/Z9x37sBcYaSN3SxSahw6ngaoMmkI8r8hwUNoW8VvR/zT6P
+	 BXjzkIYMNwH05Il5Ffh0Q/HJU3Mr0mY2o4zNETkArGsRWCXa4iO2kixMj2oPnloa3/e6F
+	 FCP39jQnh0RfCeVFokou5CZ9141ZfP0HOmivMVBiyyyblebgEZAITKkQqbLTbm9TaHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jKgJ8yFI;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=mbl8MgUc;
+	arc=none smtp.remote-ip=209.85.167.42
+Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D06A3606A32D
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 10:59:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D06A3606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96AAB606A32E
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 11:03:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96AAB606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jKgJ8yFI
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so16973225e9.0
-        for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 02:59:21 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=mbl8MgUc
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c568ad69ddso782644e87.3
+        for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 03:03:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797591560; x=1798196360; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1797591785; x=1798196585; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:content-language
          :from:references:cc:to:subject:user-agent:mime-version:date
          :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2c7O5Oc/BAiM14ga2+nauVrWoJf/eUmYA9oAwXaMnXA=;
-        b=jKgJ8yFIOWIE1pc3vWBRvvNAm6sPKf8qQRCGfymY6XwQYilh7hex5Jhd1Gt3ScXvt5
-         ggA6imB3lIlwZ6YigULpFLAl1/RT2SIYzmsZN9yHQ6G7EoKh/S7Tb7hgCVhjG+UiIqdw
-         JdHiA6eLitHIPLds/gOSQn63aZ2W4UT72u1iJSur6xUMoC60Nx4B4vF2F3Jk6KoDt62U
-         ELdAKi/2XvJXZovaoc+tnVDolJuWYxOBmvXEkK9JYZCjCy4SSFc4bRS/oKo7e1Xt8i1O
-         snBL24SyHAhCwucg/h3GLXMecv6XP/TiWVuDGKWk0wa13z3XZgnU21FQUqO/plm0FNa5
-         eRgw==
+        bh=a5a+vwCNvgkCYZcz/LbBcRi5XGj6zLYWIIQUmRWU8TM=;
+        b=mbl8MgUcNkVms0WlY7BGYhmMWLHpja2S3wgCVB0tE7V71OWzS+CQiwfRnM7fVPPgui
+         rzRaAEVbefW/9xZrX5Jh8BiBIH2vGK6IsnfjFF/DwMQmM/OJ01YX0dt4jO/p+USGb0uy
+         IOjOQj4MOU5PWjocTHvns9mHBnBG3KqT1d8IFjnMGNZsPgtjNvl7/fbdRroDHAvjYQwy
+         QqXclgLtRwUG5bH53AhV7awHoMo3mD+NrPUya7nrn3yX53FColDIcg61b9GCCet0opmA
+         EIE1dzjZZtNmgX5B/M/5f8C1PHRg9q68jHeQtAIaiRGOjsh/Fgb1iGY/14nEJyKn8W18
+         Bmkw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797591560; x=1798196360;
+        d=1e100.net; s=20260707; t=1797591785; x=1798196585;
         h=content-transfer-encoding:content-type:in-reply-to:content-language
          :from:references:cc:to:subject:user-agent:mime-version:date
          :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2c7O5Oc/BAiM14ga2+nauVrWoJf/eUmYA9oAwXaMnXA=;
-        b=PyoIzpwx0P7JnWd6B+zqUVUmc8ssNVH4zO9DACs6RFIgnS1xQOTwPgEBJtX7mOFZIa
-         ate0NNzuabmjvj67XtdWRKzTZSMdSWxcGjm7wMddsrv53Bbn4lPUlc+VyD8wYJZQAI3m
-         6eT88jJDrMIp2UWKIJUlMpxVVOPV+H+mV8P3BJMx+aklk5eIR3AoJopOUpZAQ3dhiv8/
-         Wx9e9n8gVKVuuDBbBwDlMODv/tPfleqkDX3C+zaJMK1khHX1EXHpwafdUry/9Y1EDdZ5
-         RuPUApU46YlcGgF/cK+zntbwFMQ04A8AYzuE7FS4o7hn6p3BdRgBM0GjTMYr6SNNq5bW
-         8OKA==
-X-Forwarded-Encrypted: i=1; AL+hErG/47mldbRcGknchih/qyl+YhccG73OcaIq4OrYJLDPGoBnXsbwI24TlVNU74Vj3yEcaHP/ZD2a4+7OcZun@vger.kernel.org
-X-Gm-Message-State: AB4q+uEBwok5eqs6BjaPxqok7jlNKrx3WSDkR6Yrj3hAeJoVnUTqpCDW
-	+mP31jXxEo3qkWy18Ivcih29qvw2256TJu4H+YxCGMBjFG16lEIcqBzm0KPpyNj1uUg=
-X-Gm-Gg: AZFdTZdjB7+Ndjk75GUuPeH4+acUUHxBYzguImoLk3lUoHGYUvK/C0qQb14yqyepTaS
-	XC1AxPJwuBvZANOUOLj1FDZQNrBzyrfVY9x3xErvEkqpcRe/zqITqPxZXma+4RJZsSHvc5/KymB
-	ih0NPeVljJCD7kqYy2oJZu+sAQV159uRjISeDLJaUig6WJPBr1l3aopeEv9zf4gPvuA8pJ7aUXz
-	NG6/1zxCNCF7sFmsfK4I6MXMft8N+FGzIGQCWB6TgRWsUR1qiAhMhb9HAAKzpv/YCQSaYKKm8Z6
-	LuDAWxo1lLadQ0H9exORXski/QWMBl96mbDZNNETrzhuYt4VGDIXF/39wKhCuyNHYaFXsuHUCoI
-	35r4jkKADPQ7oLOncCw0zio3pdPIX7HtQiBH/qyThY1SvZYMyHEkINAq6thxVqsTlFH3Es9CPiP
-	+y0/3S6QfkPdO+zE/sG4HXfyD2/NtJBRt23ywkl8J+wzcQ7ua69dWBmd4nMSOpvy4As8F1l41zA
-	t7CqDvQ61LddUfd2EeiKPwhHJw0ibr3bBjG40m6pJdbCwlOr4/ipQLWeXfLDnZeqB1ov+o18brj
-	9vnGGaYC1J1t3saA9YW4+0SYTwdcq92Ev1LUrcyJ1lCudqKD/r6qbkKiQgqWkQ==
-X-Received: by 2002:a05:600d:82e5:b0:4bd:9759:e0d with SMTP id 5b1f17b1804b1-4bd9e0baff6mr85187195e9.16.1797591560165;
-        Fri, 18 Dec 2026 02:59:20 -0800 (PST)
+        bh=a5a+vwCNvgkCYZcz/LbBcRi5XGj6zLYWIIQUmRWU8TM=;
+        b=DPdNdEfIP+IEVLKqi162LVY9oMEfAPdv+8vkp9gKqiP1Mgxvv/8JkpD+56389QTSqM
+         rsMiTO4Jf67BLK8ucYrqs/xkDw4K5SIWy8EsmnWDSv6mYfLrmpX1qjbsyMzi+7xaCIXc
+         hjeyshTfliakb8ix+7+JB/MlFeg87gL3Z99jJJzN70NgtUyKmbj5UeHcrJaKCSLY28Yg
+         /Any5gb4l3sR7rdeDD8mauB1EOtsPORQsqVBEPIxtTs5wnsYxPb0guLLjzhtxQK5lVBk
+         fX3+/5Qv4TUqs8ANi2DAmCD6qe65amJDqYCR2qvZOsb5RYRoKzsUNC6BDC8BH5mMVSR5
+         41nQ==
+X-Forwarded-Encrypted: i=1; AL+hErEvh+DOXO8+nnkzz4X3n8n8lLyYkGv+VXhyXOd9C5Pq1Y0e1n0PX3N1n3EBJ7cc0sFYyIrCeyxFkBX1/upa@vger.kernel.org
+X-Gm-Message-State: AB4q+uEwPqO4OBqF0bG8oSKLew20haBKt7IUB6b2ZGnA4RAyUMadrLKf
+	wj00EBh4rvSh4+Sxgg4hR4tMsvsyS6yPTSlyM/FiM71yMbkDfW6SHjB4xnE2iW4xxXY=
+X-Gm-Gg: AZFdTZdMdXQQgrULRQLAo5zdcliFsv740OmP0w5g5f+eBTJ6kzYwN2bv4Ly4ow+ABMT
+	MjNNEF+RRjauUuOMtqJxb3AIJstbvIKSA5upy8nJLsRz11Q8zvKv+kkVqvAwqfjI18FW3CU04qR
+	KMYFBF0b+WbC2RC+WGhCTIv4fJtCxvbtVfGd/7Oe/a4fFT6xnIMpkNZiRZ0qUj0nult1qEO4dzf
+	3cuyxyvF+WDEHQnl5lq0GHHNzY6JYFrv6bSjuoC9BHXFdh6ZL3VbGJ1hcnD1D3DhyJAhLiHQKRz
+	RrxPEwndv3T1yc8349E6IQYjbZ5pJQE2Bi/q99ONEqS08/nY5eI+Q20G629wOyQyp68Pytn4x6d
+	FxyK+kDai76njZA6cHvVE3xWlGYaHGqnw9pvAokk3k3Oi/mw1jwY+Yh1LlWLIs4XYha8Pji3QVC
+	TElYA1OhW8C2e7S/zjO5zhuZMgq+9n9GRhOGB/fVlMR0SR31skY2KmixjvNsRffeUT1QoTVaCM2
+	IDQLs/oDO5LQ5LCystbIZXnKnKmNOIr8nzl+9DDF8VWSr26y9vQ2TihSqPXRgpD9u7z9SAXRSlq
+	0rvBv+S/WK8tbHvsqIcd7L3ekgQNLFw+AnNbig6ozqdmCDaBr7bYaYIXLBGfC8U=
+X-Received: by 2002:a05:6512:2507:b0:5c5:6eb4:2464 with SMTP id 2adb3069b0e04-5c56eb42563mr395666e87.32.1797591784639;
+        Fri, 18 Dec 2026 03:03:04 -0800 (PST)
 Received: from [192.168.0.167] ([109.79.27.44])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd95e5dfbesm163925505e9.8.2026.12.18.02.59.19
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea554761dbsm18041803f8f.0.2026.12.18.03.03.03
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 02:59:19 -0800 (PST)
-Message-ID: <3cefe543-a9f6-4d4a-ba50-dd2ae1cd5c32@linaro.org>
-Date: Fri, 18 Dec 2026 10:59:18 +0000
+        Fri, 18 Dec 2026 03:03:04 -0800 (PST)
+Message-ID: <fb16ca63-f49e-481d-a336-6340111c4ff5@linaro.org>
+Date: Fri, 18 Dec 2026 11:03:02 +0000
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -91,57 +91,38 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] usb: typec: qcom-pmic-typec: wait for CC debounce in
- get_cc()
-To: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, linux-usb@vger.kernel.org,
- linux-arm-msm@vger.kernel.org
-References: <20261217115826.66055-1-vladislav.poplavskiy2004@gmail.com>
- <b187b1d1-abc0-421a-a96e-4625deef782c@linaro.org>
- <179757083785.32226.793999971765487776@gmail.com>
+Subject: Re: [PATCH RFC 1/2] media: uapi: Add an entity function for test
+ pattern generators
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Sakari Ailus <sakari.ailus@linux.intel.com>,
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org
+References: <20261217-tpg-compliance-v1-0-847ea066ea04@oss.qualcomm.com>
+ <20261217-tpg-compliance-v1-1-847ea066ea04@oss.qualcomm.com>
 From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
 Content-Language: en-GB
-In-Reply-To: <179757083785.32226.793999971765487776@gmail.com>
+In-Reply-To: <20261217-tpg-compliance-v1-1-847ea066ea04@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 18/12/2026 05:13, Vladislav Poplavskiy wrote:
->> Does the unpatched driver show
->>
->> "unexpected snk status 00"
+On 17/12/2026 10:53, Loic Poulain wrote:
+> Several camera subsystems integrate a test pattern generator (TPG) that
+> feeds synthetic frames into the capture pipeline. There is no entity
+> function describing such a block. Drivers either leave the function
+> unset, which is reported as MEDIA_ENT_F_V4L2_SUBDEV_UNKNOWN and flagged
+> as a bug by v4l2-compliance, or use MEDIA_ENT_F_CAM_SENSOR.
 > 
-> Yes. I unplugged the charger from the hub three times and saw the
-> warning each time on my Xiaomi Pad 6. I used the 7.3.8 driver with
-> only IRQ logging added.
+> Neither is right. A TPG is not a camera sensor, it may not support or
+> emulate sensor controls such as exposure, gain or blanking, and
+> userspace may want to tell it apart from a regular sensor, for instance
+> to decide whether it should be exposed to the user as a camera.
 > 
-> I removed debouncing_cc and the delayed work as you suggested.
-> With that change on top of v2 and my Hard Reset and wakeup series,
-> the tablet powered the hub both times I unplugged the charger.
-
-Don't you rely on the delayed work in that series ?
-
-https://lore.kernel.org/linux-usb/20261217064441.54496-5-vladislav.poplavskiy2004@gmail.com/
-
-> Thanks, the register dump helped narrow this down. I got the same
-> readings on all three attempts with the stock driver.
+> Add MEDIA_ENT_F_TEST_PATTERN_GEN for entities that generate test
+> frames and have no sink pad.
 > 
->    debouncing_cc=0 SNK_STATUS=00 SRC_STATUS=00 STATE_MACHINE_STATUS=01
->    SM_STATUS=19 MISC_STATUS=83 LEGACY_CABLE_STATUS=04
-> 
-> TYPEC_DEBOUNCE_DONE was clear each time, but get_cc() still read
-> SNK_STATUS as zero and reported default Rp. On the failed attempt
-> the last "Debounce cc complete" was 8.8 seconds earlier.
-> 
-> The first two times TCPM saw Rp in SNK_READY, then handled VBUS loss and
-> resumed toggling. The third time it handled VBUS loss first and saw
-> Rp in SNK_UNATTACHED. By the time Rd appeared 319 ms later, TCPM
-> was stuck in SNK_DEBOUNCED waiting for VBUS.
-> 
->> Do you have a protocol analyser ?
-> 
-> No, just the register dumps and the TCPM log.
-
-=
+> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+> ---
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
