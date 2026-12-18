@@ -1,128 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797579330;
-	b=JiwQoHMRU2BkpyskXMsH3iCiq2Vs7ONa9rUu6PfmCSEUSqGrA0zTpvB8KV7dEK/gYTvS
-	 vlmeC0EHFFYZjqvjl22DezuEfqLV5YMhsjHYdxUc6gYwMkdEEDYMs+gp8q460aRulPLx+
-	 vaOT65uKBRU86vGPkO01yRqoKNzewumf0l7OqnCJHbaNCTg8DPENGPUU/wqBLD3YAPmLW
-	 pFyMqMmj3dr+k+AXfULbQGAaq2vLy25MQQBElPE79IgwauIXbXI0TnAVCE9iFuBE7o0PL
-	 te7iI95h6JoD/Hhg0n2aXsNUl9SYJifc20kaxM+hEsyEZU4rEVO3yTydjDzG38ttoYw==
+	t=1797579697;
+	b=INEzyUrDloVsvshYTAYzE6Rk566WKIvA6KA30qD7UBcC7wuYP4cAYzo6d7sf8+yByBWC
+	 dznamr4kYbdgrRW130mDcyMy8vnHLN68DrTKVAcVCAYzZgZYzTOkyCFhxBNvRI93sa5H8
+	 XHPJJBW7uSSmEEWRZpVMeG5DC9zg+i8wQvtdDeUf0QoBXRlyrSVhfb90KO8zblM3Shtfn
+	 jXoNWB4W4M9u91BDeVaRNHcfY9+C9ASNfxXyivdRkCdZv9ZSTKEdtyS9CeR3NlRygKi8i
+	 0ZaHjKGLJHjx+sPQTJBImv1uCP/tJlgWSMJxwiiQMTvtNWrwKJBi72VUEr9tC0gm2xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797579330;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=nDQQFiuFNr28Ox/vNuNNDpLaHne0gAr+nCNsD4baoXQ=;
-	b=BFIUKsAnc38rIHEuetsHhxWB+fUnTSF/wRJBsD/jACPHZhNm9Ctwte0+8p3g4ZbeVPRu
-	 +UDa9cU4rh2T/MspvwUfRCvnAupdT048b2IQa8Ip248+W5SICwxqH2u9HC+RaoFw8eabh
-	 XmAP5GmgILAJfOWWZ9UOEpOn4Fh+ARzO7yTftsH30bbuwSZqs+A0mxdLJoYOh5ku8hJqy
-	 AT2kMRBAtqfzyuJESN0G6ap3LIBybSeMLcRl3vZnGoRPfiHo3KfrRFIucjKpwi5UtYoB5
-	 6CmHUcjW86oGKiMMa+PqF9pmbyqBiqoM2VCOzgqMCYw+r9PjyDOtJU7d7k644zvhhIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797579697;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=hhk9bHy/Qd3qd+yjLkpSifqvuSf1biXRzacCaNM4pcY=;
+	b=H8TeVlSznbROjqzq+Z3KREOjnJE1eABMDlKuQhDLJCgL2QmplmnRPsBXmaVDAdntPCf5
+	 vN85QyTKv4/QE4S4la6uX/iPV4CQV+6tH+F+VerN0f6/ZUayFNSoIo6a50neHtK4PBPCE
+	 N3kwYg+/a8icZzvmiK7Dr5akePuOIUhIQdjv5AJ7+2xHhpUeSsH+4QdDIgmcxu8jD+NJz
+	 sKkAhzX85z4w4eX+Ui2UQdR12pF0cT8naN9aHKsL/ycs6XB2WboYOrk9if/vefXzaIVQr
+	 7dtF7t3/xj894pdsS3fjGmpVHi5Sx7lsmHs7YHmUomGRC33znO12iOtOGq+dkp9gTCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DH3JrUUb;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="iFk/qyhb";
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U2b7o0lf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C603B606A331
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 07:35:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C603B606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47F25606A32D;
+	Fri, 18 Dec 2026 07:41:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DH3JrUUb;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iFk/qyhb
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7QIZi3127738
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 07:35:29 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=nDQQFiuFNr28Ox/vNuNNDpLa
-	Hne0gAr+nCNsD4baoXQ=; b=DH3JrUUbkswqTnhgONJnXdVDEyqiv2ndvDXjbhf/
-	ZilhFtW7VTXk3Ie1ATQfeaRgaF67v6dRjCGjjxslnS+4f0b6DZKzMahogQ8Cp6QJ
-	/e7wQl8SK6u0wbIlicafTSHUhrY0UrJP5bkjkX84YfwZlKAJIabNF95lZxPtmdXy
-	RnCaZ9Z8qd3zuO5NU4tXBBQ+RetsUvfN28rFy8Ufdy5CFszpi1PZ5UHAcTb9Iw19
-	0gaj+cwvNWieXkMe9lY4t16wOoIHsCpS/pGnKFgIivUPoNyhlAo4uWZGeyq9PNHc
-	0b+m6zaUhyKv4DeKAAJ/5x46BfzGyaKDZ+EJmTWX+rBbPA==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyea88tg-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 07:35:28 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b94b4d05a7so1327868a91.1
-        for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 23:35:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797579328; x=1798184128; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nDQQFiuFNr28Ox/vNuNNDpLaHne0gAr+nCNsD4baoXQ=;
-        b=iFk/qyhb7I3OpRhWGefrYTrm24gzmKYDJdD6xJQ5KG/FxeNgBb9CoqlUqJvLmLdCw0
-         6dBSX8iGqMGmsoI4Hbqf8JJeJAAdSmsxleVdqPElvgOyCfoLmY1FL+R+9vlhTqpw0gY7
-         wBMre4XaEL9YwKri0/VmsDfRSlG9HrMJijJJkxFOJA5g439/L2++B/FIeDFDZL68bd7v
-         T/kAB/nflmb6un2G7Ymy8fSy8mK0k1YQfSinbdYTjAFu/lhLr04X8Z3Rkct1qhd824uK
-         VycfWn9S4A4+vv83bYpsgYAj1LdoU1K2RuWlquNjP/hqtJUcWxay1fBrSt7MO/AnO/6D
-         Ls4g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797579328; x=1798184128;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nDQQFiuFNr28Ox/vNuNNDpLaHne0gAr+nCNsD4baoXQ=;
-        b=Qz4hficBy/SN5YSd8NY8UdF9rkqtFSx4pqEGRLmGzpkfL4Ptdo9tpKJdcEm2QDiUV5
-         Kuxi5pShpjsJmVWgaEAxoHtJKXMLpjxFmnMgHOMfNSZYPtMtITFaaU9/UzxpE5zwTZ61
-         7PDpAyXKjER1uhaDmT9a99cbbduJLpB19KXf0IQXtPm6+unD0yfBKh+LcGJcCYX+csLy
-         CC1Lv1xtqrY0YVyvTBvLHg2n3JpSNfdaWHjJzeGOfSZD9kOXKT9oZIB9w+05fhqen04z
-         8Z0AaGcOwzV0PGsUfgShEkTZohIzenVyk98ze6Iiu2A8mTJIl7Z1mDflEZ+aFVTnxBPI
-         pBFw==
-X-Forwarded-Encrypted: i=1; AL+hErGV5vre7Os1S5mh9YFLA9IUuPu3e/SOzB/MaD2XPwpjRyylrgqYiVTVszkycPl6lH/US8Q15ivM4dsN3rST@vger.kernel.org
-X-Gm-Message-State: AB4q+uFVsRxwYsJersfSj7fjplKYBhSK4BIdZYcee+0RYSEK3k5CFYBv
-	a7d5WYPc6XcoR/JHB7TK+YsAEdgSq3VLoiaufOHjS4+m8t+kxGzS2fMfny0m40vt2oPmcx/kEAa
-	9qWa/ZUKuugrlgYVXRQq0oE0SQx9aJV/YoPPBOw7lMAmzC5X9ZfOKsr0EnpIcm+jQ+jrB
-X-Gm-Gg: AZFdTZfn2Be0/TgWtd47Uq5wVvmWROyLr/p4BFOR0Hifu13BOTs/FLnoMPZhNnpZPer
-	xA7J4d2xSrsZ3tvMF0DtZZsfJm1t6v+6QRp3pUiapsXgSMdDiwQNbmmS0er0ZmS41OWu/7fqXUw
-	dDfcP7SbAg7OqygvDG4FG6819UcwJ4HNyiZ/W//17xA1/MGG9OPtwVZyEU6cazUaQxsSCLY7JKe
-	ke0jSLrve9bzIJA2ioCot3rQ1jO1FyiAOn/Dgozt6/1QjvpVUfUVNcGzsxAYMpQe/s6aC+Ppu5+
-	hjd3lXH4sib3hqcILDrRq54grsQ2Ud8nXmKc/CB6owFQRrOVrKFWFFNKiAamatit2gbq2TXnpCV
-	+DhOkra/wSRmejp7aubeCZFbP9jfndVunuAy9SZ6osy6e3QLqGx5nToBLV53/rlrwDUHzSlKUkp
-	+SyI3kmcWqNzDDuqNNrw==
-X-Received: by 2002:a17:90b:2791:b0:3b9:6151:fafc with SMTP id 98e67ed59e1d1-3b97013afc6mr3172413a91.16.1797579327984;
-        Thu, 17 Dec 2026 23:35:27 -0800 (PST)
-X-Received: by 2002:a17:90b:2791:b0:3b9:6151:fafc with SMTP id 98e67ed59e1d1-3b97013afc6mr3172377a91.16.1797579327253;
-        Thu, 17 Dec 2026 23:35:27 -0800 (PST)
-Received: from hu-vkatoch-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98c4ed87bsm1411794a91.2.2026.12.17.23.35.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 23:35:26 -0800 (PST)
-Date: Fri, 18 Dec 2026 13:05:19 +0530
-From: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
-        Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Bharath Kumar <bkumar@qti.qualcomm.com>,
-        Chenna Kesava Raju <chennak@qti.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/4] dt-bindings: misc: qcom,fastrpc: add iommu-ranges
- support for context bank
-Message-ID: <ayTiN7fVtTz/tgYt@hu-vkatoch-hyd.qualcomm.com>
-References: <20261007-extended-mapping-v2-0-5dca3aa2c2d3@oss.qualcomm.com>
- <20261007-extended-mapping-v2-1-5dca3aa2c2d3@oss.qualcomm.com>
- <rhxwm4kgyel3avii2przixvayml2klaeapc42jbxc7a4eivgdc@cggaeh7pdcve>
- <ayPA3FHymeT3nvnt@hu-vkatoch-hyd.qualcomm.com>
- <oqjxlq63m47zgcu72xcjgpqntva4pbocamblz265px6wtr5dmj@tvat3upuk74a>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U2b7o0lf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93E9C1F000D9;
+	Fri, 18 Dec 2026 07:41:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797579696;
+	bh=hhk9bHy/Qd3qd+yjLkpSifqvuSf1biXRzacCaNM4pcY=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=U2b7o0lfYF73o3+u1/KuYi5ToYPnzkbFhp2p5Pr5vu1E13mETJoErA/3uo8N4/Yz/
+	 XHsLqMsye+Ki3KmrUTSGr5dW7HcECdCdIgl0p7ro3P7C4EYoaFrFdNcm14XzQE70OU
+	 ltZPxSQjsaMPOV69A7ZT7S2o3I+pWW6PrVF2M67jCvux2Kkd3qhS5boZU4y1UFLsZN
+	 6unW/MwfrgfIv1jfsS3W/N5/Haw2obuo1E8XvGM1pIk5LErY9cB/7MzapRtRnpoPvl
+	 Q8dsGrVSv7CKVwugHojWGiJc6+PiQwwbSdLKWZyioMchNEfSLf18EFnJkW8uMidwBF
+	 XdamFw6x/g2cQ==
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -132,122 +49,291 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <oqjxlq63m47zgcu72xcjgpqntva4pbocamblz265px6wtr5dmj@tvat3upuk74a>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAyOSBTYWx0ZWRfXyceQ1EvLhlGJ
- dYAvvWfTFwwFOP73YcVAw+7E4sazoSaatAlrwjxrWmUCKxq2iusMMtLGDzXXhJx8bGHh/NDbi+u
- w1dtPc5tIFHopElY/ZFNQH8isoVlGExDqN4UA++l4rg4hESfxbc9awpPSalhDof/LKimbKDusQ4
- V1uuZStb31fezDZeKnAGsBX4Wd0oinb8InMtFhzNqH5Lu3umdORmZKfdy/fO+TMycOenVJ/3NHm
- i1jPx3A+C69hLyW/LxhW8IsMSL4s4MXG7fL7l8cmVmSRCR1goQU2QDoiaErIWQ18Q/jL+iPY+UI
- cLrnvvtJftTJHfOdp/mtFhqMGtjUb6q5zAvJRjjFGpH+8POz56JIfgJTGSfcgSvVp1LfTAF9Ypo
- 6OH5jq/3wOYLMe1mFQb54+DZHNuiKRojKq8sPQG6Fp2LrIHaSrOX5ShdPeL8S6jN+jz7G1LDWJ5
- DglOc3lPdMVY4366EWA==
-X-Authority-Analysis: v=2.4 cv=TrVzFzXh c=1 sm=1 tr=0 ts=6b24e240 cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=NEAV23lmAAAA:8 a=EUspDBNiAAAA:8 a=0F2k2dSXWzj-clFhrPYA:9 a=CjuIK1q_8ugA:10
- a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-ORIG-GUID: dtQQzONjxdIrVtAwio1gGRLkNJ2IKtG0
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAyOSBTYWx0ZWRfX62LlBTJouV9W
- 774XibVYSbDC+F0Oe2DYMWe0RUYc/KEpnqGXSF2mhcDGc9EXLSnVDAxqAvr9uITn4PoPDf+6jD0
- Yr2Yq1oLU5vKT8doFX0Av0jB8onoWMo=
-X-Proofpoint-GUID: dtQQzONjxdIrVtAwio1gGRLkNJ2IKtG0
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 malwarescore=0 spamscore=0 clxscore=1015 bulkscore=0
- lowpriorityscore=0 priorityscore=1501 impostorscore=0 phishscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180029
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 3/6] firmware: qcom: Add a TEE bus based ICE
+ back-end
+From: Sumit Garg <sumit.garg@kernel.org>
+To: Harshal Dev <harshal.dev@oss.qualcomm.com>
+Cc: Eric Biggers <ebiggers@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>, 
+ Neeraj Soni <neeraj.soni@oss.qualcomm.com>, 
+ Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
+ Sumit Garg <sumit.garg@oss.qualcomm.com>, 
+ Selvam Sathappan Periakaruppan <selvam.periakaruppan@oss.qualcomm.com>, 
+ Basant Kumar <basantk@qti.qualcomm.com>, linux-kernel@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org
+In-Reply-To: <20261111-ice-migrate-tee-svc-v2-3-29d19f6c92ab@oss.qualcomm.com>
+References: <20261111-ice-migrate-tee-svc-v2-0-29d19f6c92ab@oss.qualcomm.com>
+ <20261111-ice-migrate-tee-svc-v2-3-29d19f6c92ab@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 13:11:28 +0530
+Message-Id: <179757968833.13118.13801989760418265425.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7941; i=sumit.garg@kernel.org;
+ h=from:subject:message-id; bh=hRZHPDBd1CFDHgT9NANh9za6cSAvtnaerOLNjwJBJ+k=;
+ b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLJVHq+uVfjnqf5IO+Nx8FZZkRW9TF3XLM46/5jz5MkmT
+ +1Wx7SzHaUsDGJcDLJiiiypX79N2yb0rzbU6gQPzBxWJpAhDFycAjCRYgZGhoZ3Jj49DHfeL1n7
+ 9F2/7/KwhRMPJGU897cNjElt3jc58z/D//I5mQc5Nh7n7Mk/onLOUnSGztJH6xaksM9JOxp8vND
+ +OjsA
+X-Developer-Key: i=sumit.garg@kernel.org; a=openpgp;
+ fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
 
-On Fri, Dec 18, 2026 at 05:42:04AM +0200, Dmitry Baryshkov wrote:
-> On Thu, Dec 17, 2026 at 04:30:44PM +0530, Vinayak Katoch wrote:
-> > On Wed, Dec 16, 2026 at 02:29:24PM +0200, Dmitry Baryshkov wrote:
-> > > On Wed, Oct 07, 2026 at 05:07:48PM +0530, Vinayak Katoch wrote:
-> > > > The driver uses the presence of iommu-ranges on a context bank node to
-> > > > identify it as dedicated for extended IOVA mapping. iommu-ranges lists
-> > > > the IOVA ranges the IOMMU allocator may use for that device; any range
-> > > > not listed is left unused.
-> > > > 
-> > > > Add iommu-ranges to the compute-cb subnode properties so the DT
-> > > > validator accepts it on context bank nodes.
-> > > > 
-> > > > Relax #address-cells to enum: [1, 2] and #size-cells to enum: [0, 2] to
-> > > > allow platforms that require 64-bit values in iommu-ranges to pass
-> > > > binding validation.
-> > > > 
-> > > > Signed-off-by: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
-> > > > ---
-> > > >  Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml | 6 ++++--
-> > > >  1 file changed, 4 insertions(+), 2 deletions(-)
-> > > > 
-> > > > diff --git a/Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml b/Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml
-> > > > index e945c8ba75e3..f4ca9a767255 100644
-> > > > --- a/Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml
-> > > > +++ b/Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml
-> > > > @@ -73,10 +73,10 @@ properties:
-> > > >      $ref: /schemas/types.yaml#/definitions/uint32-array
-> > > >  
-> > > >    "#address-cells":
-> > > > -    const: 1
-> > > > +    enum: [1, 2]
-> > > 
-> > > What do the '2' address cells mean here? The context bank nodes are not
-> > > directly addressable, so having a <0x0 0x1 0x0 0x0> doesn't really
-> > > matter anything here.
-> > > 
-> > You're right, they don't mean anything for the context banks; reg is
-> > only the context bank ID.
-> > 
-> > I bumped the cells only because iommu-ranges is currently defined in
-> > dt-schema as being encoded with the parent's #address-cells 
-> > and #size-cells. The extended window starts at 16 GiB, so it needs two
-> > address cells, and a 1/0 parent has no size cell at all.
-> > 
-> > Would it be acceptable to fix the core instead: change the iommu-ranges
-> > definition in dt-schema so that its encoding does not depend on the 
-> > parent's cells (fixed <start-hi start-lo size-hi size-lo> entries)? 
-> > If so, I'll post that to devicetree-spec and link it from the
-> > next revision of this series.
+> Add support for a TEE client driver which forwards calls from the Inline
+> Crypto Engine (ICE) driver to the OPTEE ICE Pseudo-TA.
 > 
-> I think that's a better approach rather than writing zeroes just because
-> the tool or the code wants them.
+> The ICE PTA supports both ICE Legacy and Standard modes. In Standard mode
+> Hardware Key Manager v1 is supported.
 > 
+> Signed-off-by: Harshal Dev <harshal.dev@oss.qualcomm.com>
+>
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 93abbb315065..1d0896c4bc8f 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -23011,6 +23011,13 @@ F:	Documentation/devicetree/bindings/crypto/qcom,inline-crypto-engine.yaml
+>  F:	drivers/soc/qcom/ice.c
+>  F:	include/soc/qcom/ice.h
+>  
+> +QUALCOMM INLINE CRYPTO ENGINE TEE SERVICE
+> +M:	Harshal Dev <harshal.dev@oss.qualcomm.com>
+> +L:	linux-arm-msm@vger.kernel.org
+> +L:	linux-crypto@vger.kernel.org
+> +S:	Maintained
+> +F:	drivers/firmware/qcom/qcom_ice_tee.c
+> +
+>  QUALCOMM INTERCONNECT BWMON DRIVER
+>  M:	Krzysztof Kozlowski <krzk@kernel.org>
+>  L:	linux-arm-msm@vger.kernel.org
+> diff --git a/drivers/firmware/qcom/Kconfig b/drivers/firmware/qcom/Kconfig
+> index 3ad22f8fc3e5..189ada7fdcd6 100644
+> --- a/drivers/firmware/qcom/Kconfig
+> +++ b/drivers/firmware/qcom/Kconfig
+> @@ -25,6 +25,15 @@ config QCOM_PAS_TEE
+>  	  Enable the generic Peripheral Authentication Service (PAS) provided
+>  	  by the firmware TEE implementation as the backend.
+>  
+> +config QCOM_ICE_TEE
+> +	tristate
+> +	depends on TEE
+> +	depends on !CPU_BIG_ENDIAN
+> +	default m if ARCH_QCOM
+> +	help
+> +	  Enable the generic Inline Crypto Engine (ICE) firmware service TEE
+> +	  implementation as a backend.
+> +
+>  config QCOM_SCM
+>  	tristate "Qualcomm PAS SCM interface driver" if ARCH_QCOM || COMPILE_TEST
+>  	select QCOM_PAS
+> diff --git a/drivers/firmware/qcom/Makefile b/drivers/firmware/qcom/Makefile
+> index 88ce74d74c3e..5ef64f17e6e5 100644
+> --- a/drivers/firmware/qcom/Makefile
+> +++ b/drivers/firmware/qcom/Makefile
+> @@ -11,3 +11,4 @@ obj-$(CONFIG_QCOM_QSEECOM)	+= qcom_qseecom.o
+>  obj-$(CONFIG_QCOM_QSEECOM_UEFISECAPP) += qcom_qseecom_uefisecapp.o
+>  obj-$(CONFIG_QCOM_PAS)		+= qcom_pas.o
+>  obj-$(CONFIG_QCOM_PAS_TEE)	+= qcom_pas_tee.o
+> +obj-$(CONFIG_QCOM_ICE_TEE)     += qcom_ice_tee.o
+> diff --git a/drivers/firmware/qcom/qcom_ice_tee.c b/drivers/firmware/qcom/qcom_ice_tee.c
+> new file mode 100644
+> index 000000000000..694aa05847f0
+> --- /dev/null
+> +++ b/drivers/firmware/qcom/qcom_ice_tee.c
+> @@ -0,0 +1,402 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+> + */
+> +
+> +#include <linux/kernel.h>
+> +#include <linux/module.h>
+> +#include <linux/slab.h>
+> +#include <linux/tee_drv.h>
+> +#include <linux/uuid.h>
+> +#include <linux/firmware/qcom/qcom_ice_tee.h>
+> +
+> +#include <soc/qcom/ice.h>
+> +
+> +#define PTA_QCOM_ICE_INVALIDATE_KEY		0
+> +#define PTA_QCOM_ICE_SET_CONFIG_KEY		1
+> +#define PTA_QCOM_ICE_GENERATE_KEY		2
+> +#define PTA_QCOM_ICE_IMPORT_KEY			3
+> +#define PTA_QCOM_ICE_EXPORT_KEY			4
+> +#define PTA_QCOM_ICE_GET_RAW_SECRET		5
+> +#define PTA_QCOM_ICE_HAS_WRAPPED_KEY_SUPPORT	6
+> +
+> +#define TEE_NUM_PARAMS				4
+> +
+> +struct qcom_ice_tee_private {
+> +	struct device *dev;
 
-I've posted the dt-schema change for iommu-ranges [1]. Could you please 
-review it?
+This isn't used anywhere, drop it.
 
-[1]https://github.com/devicetree-org/dt-schema/pull/219
+> +	struct tee_context *ctx;
+> +	u32 session_id;
+> +};
+> +
+> +static int qcom_ice_tee_invalidate_key(struct device *dev, u32 index)
+> +{
+> +	struct qcom_ice_tee_private *data = dev_get_drvdata(dev);
+> +	struct tee_ioctl_invoke_arg inv_arg = {
+> +		.func = PTA_QCOM_ICE_INVALIDATE_KEY,
+> +		.session = data->session_id,
+> +		.num_params = TEE_NUM_PARAMS,
+> +	};
+> +	struct tee_param param[TEE_NUM_PARAMS] = {
+> +		[0] = {
+> +			.attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INPUT,
+> +			.u.value.a = index,
+> +			.u.value.b = 0,
+> +		}
+> +	};
+> +	int ret;
+> +
+> +	ret = tee_client_invoke_func(data->ctx, &inv_arg, param);
+> +	if (ret < 0 || inv_arg.ret != 0)
+> +		ret = ret ?: -EINVAL;
+> +
+> +	return ret;
+> +}
+> +
+> +static int qcom_ice_tee_set_key(struct device *dev, u32 index,
+> +				const u8 *key, u32 key_size,
+> +				enum qcom_ice_cipher cipher,
+> +				u32 data_unit_size)
+> +{
+> +	struct qcom_ice_tee_private *data = dev_get_drvdata(dev);
+> +	struct tee_ioctl_invoke_arg inv_arg = {
+> +		.func = PTA_QCOM_ICE_SET_CONFIG_KEY,
+> +		.session = data->session_id,
+> +		.num_params = TEE_NUM_PARAMS,
+> +	};
+> +	struct tee_param param[TEE_NUM_PARAMS] = {
+> +		[0] = {
+> +			.attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INPUT,
+> +			.u.value.a = index,
+> +			.u.value.b = cipher,
+> +		},
+> +		[1] = {
+> +			.attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INPUT,
+> +			.u.value.a = data_unit_size,
+> +		},
+> +		[2] = {
+> +			.attr = TEE_IOCTL_PARAM_ATTR_TYPE_MEMREF_INPUT,
+> +		}
+> +	};
+> +	struct tee_shm *key_shm;
+> +	u8 *key_buf;
+> +	int ret;
+> +
+> +	key_shm = tee_shm_alloc_kernel_buf(data->ctx, key_size);
+> +	if (IS_ERR(key_shm))
+> +		return PTR_ERR(key_shm);
+> +
+> +	key_buf = tee_shm_get_va(key_shm, 0);
+> +	if (IS_ERR(key_buf)) {
+> +		ret = PTR_ERR(key_buf);
+> +		goto exit;
+> +	}
+> +
+> +	memcpy(key_buf, key, key_size);
+> +	param[2].u.memref.shm = key_shm;
+> +	param[2].u.memref.size = key_size;
+> +
+> +	ret = tee_client_invoke_func(data->ctx, &inv_arg, param);
+> +	memzero_explicit(key_buf, key_size);
+> +	if (ret < 0 || inv_arg.ret != 0) {
+> +		dev_err(dev,
+> +			"ICE set_key failed, idx=%u, ret=%d, err=0x%x\n",
+> +			index, ret, inv_arg.ret);
+> +		ret = ret ?: -EINVAL;
+> +	}
+> +exit:
+> +	tee_shm_free(key_shm);
+> +	return ret;
+> +}
+> +
+> +static int qcom_ice_tee_wrapped_key_call(struct device *dev, u32 cmd,
+> +					 const u8 *in, size_t in_size,
+> +					 u8 *out, size_t out_size)
+> +{
+> +	struct qcom_ice_tee_private *data = dev_get_drvdata(dev);
+> +	struct tee_ioctl_invoke_arg inv_arg = {
+> +		.func = cmd,
+> +		.session = data->session_id,
+> +		.num_params = TEE_NUM_PARAMS,
+> +	};
+> +	struct tee_param param[TEE_NUM_PARAMS] = { };
+> +	struct tee_shm *in_shm = NULL;
+> +	struct tee_shm *out_shm = NULL;
+> +	size_t out_buf_size;
+> +	u8 *buf;
+> +	int ret;
+> +
+> +	if (in && in_size) {
+> +		in_shm = tee_shm_alloc_kernel_buf(data->ctx, in_size);
+> +		if (IS_ERR(in_shm))
+> +			return PTR_ERR(in_shm);
+> +
+> +		buf = tee_shm_get_va(in_shm, 0);
+> +		if (IS_ERR(buf)) {
+> +			ret = PTR_ERR(buf);
+> +			goto exit;
+> +		}
+> +		memcpy(buf, in, in_size);
+> +
+> +		param[0].attr = TEE_IOCTL_PARAM_ATTR_TYPE_MEMREF_INPUT;
+> +		param[0].u.memref.shm = in_shm;
+> +		param[0].u.memref.size = in_size;
+> +	}
+> +
+> +	if (out && out_size) {
+> +		out_shm = tee_shm_alloc_kernel_buf(data->ctx, out_size);
+> +		if (IS_ERR(out_shm)) {
+> +			ret = PTR_ERR(out_shm);
+> +			goto exit;
+> +		}
+> +
+> +		param[1].attr = TEE_IOCTL_PARAM_ATTR_TYPE_MEMREF_OUTPUT;
+> +		param[1].u.memref.shm = out_shm;
+> +		param[1].u.memref.size = out_size;
+> +	}
+> +
+> +	ret = tee_client_invoke_func(data->ctx, &inv_arg, param);
+> +	if (ret < 0 || inv_arg.ret != 0) {
+> +		dev_err(dev,
+> +			"ICE cmd %u failed, ret=%d, err=0x%x\n",
+> +			cmd, ret, inv_arg.ret);
+> +		ret = ret ?: -EINVAL;
+> +		goto exit;
+> +	}
+> +
+> +	if (out && out_size) {
+> +		out_buf_size = param[1].u.memref.size;
+> +		if (out_size != out_buf_size) {
+> +			ret = -EINVAL;
+> +			goto exit;
+> +		}
+> +
+> +		buf = tee_shm_get_va(out_shm, 0);
+> +		if (IS_ERR(buf)) {
+> +			ret = PTR_ERR(buf);
+> +			goto exit;
+> +		}
+> +		memcpy(out, buf, out_buf_size);
+> +		memzero_explicit(buf, out_buf_size);
+> +	}
+> +exit:
+> +	if (in_shm && !IS_ERR(in_shm)) {
 
-> > > >  
-> > > >    "#size-cells":
-> > > > -    const: 0
-> > > > +    enum: [0, 2]
-> > > >  
-> > > >  patternProperties:
-> > > >    "(compute-)?cb@[0-9]*$":
-> > > > @@ -98,6 +98,8 @@ patternProperties:
-> > > >          minItems: 1
-> > > >          maxItems: 10
-> > > >  
-> > > > +      iommu-ranges: true
-> > > > +
-> > > >        qcom,nsessions:
-> > > >          $ref: /schemas/types.yaml#/definitions/uint32
-> > > >          default: 1
-> > > > 
-> > > > -- 
-> > > > 2.34.1
-> > > > 
-> > > 
-> > > -- 
-> > > With best wishes
-> > > Dmitry
-> 
-> -- 
-> With best wishes
-> Dmitry
+tee_shm_get_va() can't fail at offset 0 for a buffer allocated via
+tee_shm_alloc_kernel_buf(). Rather get the VA once right after each
+allocation and reuse it here, instead of looking it up again just for
+clearing. Also, the output buffer is already cleared above on success,
+so it gets cleared twice.
+
+-Sumit
+
+-- 
+Sumit Garg <sumit.garg@kernel.org>
