@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797635536;
-	b=4VgHs41Gx9P9jCsMrCqJCaNg7Mt24ofiQ8BUXLBXVwjsVK/uBfYBvysehUn4Eb5d1HR5
-	 8jrGro+LryDlrOPphH0U73cAtN0lkMzcWS2MFU3XOnFL8bqyTv3JCA0gd6RFembLOmJPh
-	 XDRQWQBFUL5RmQDHNEQ17kZORheoxZFKJiaxxstm30BG3sraVyxprZv/ZvDH2U9GLLI4J
-	 ijssMu5I9U7VdG+tVRKpW8udmbRP/UeUvsxSfYt0i8jIeDu2CgNL/bPTQXjUuKMU7EbJT
-	 uVyFzGry3gHIZEUrWNCqDqSKEqmm+R13XNsfXV+i5FzQV/NvjldjppZB/S420JIfN3Q==
+	t=1797635537;
+	b=muqRe8lq6Gk6e+bLMUM5kkWGNQgvrxWJQcyEHFP58VU4QhiYO6HfzWYp2ZHHzuBTkD2e
+	 LDFwglq9guM2ArldqX+oho2fJyizDPeGenDlHolNJKHF2D6iwuUgPy1I3MwePD6N5ki5f
+	 b/JdQ2dkyH6ItHp02IWcoh9jXrvQRTkp7zHRq/ktJ5O2i0X20PHRFxC6RiTafLqzWd4C+
+	 G9dSQgp4/7hhnDEbdhKpVDoD/uX8dnk95aCdjX1X0L1YdRp6rv0QP1D3Avq8/bz3wG13T
+	 yiVMFigl5uR0k1MBce2ut+pZ156lKI0lgBMHPFro6k5T94eu4U4pbLf4goX/l3/F6xA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635536;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635537;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=j/74qgpx7pZdljAhXEYMysYnNfnMuVdBliOKysOMCxY=;
-	b=yZgIrNCmBm/cE4XnJHnFoL2NudovJbYpCo3yzKaFkXZsZ/6C2jIT3E9CKCwE+mEAPVCo
-	 33RNHgo7i2/jBkgfoY8mmwI5Ej8Zgj7RUnfuXrCyQ7RenOApGK7t70MhyJF5T4DE/rq78
-	 yrQQSRe3NiV3XGAqO5T/Mh9F6XX6beWFw1k5PoTnl13h89Pm8pUo1A3xWYwT9PY9hdd/p
-	 EqJQPKwF3I7dkQV5mpGs2E/dIFG5IQNtK6LES0rLiQ1sm8dSzTIUdCrD6Dum5VLghLM6p
-	 KrVUgXf4bmkKYXSkveqWR8Lq+xc8MOaU1Nepu/0w2ErVAYORBho2tXcRF8TE/6T+8jA==
+	bh=plzOdtLjCNgDKkNOgx9m+JhdSZIKk5r+bWLr2vrLCnU=;
+	b=P04TavWJ1a1ByiL3w6gDzNxNNDCtcIbstp/IEDTWoFdgtKzh+OhzbBQyPIXJrI0zHAzr
+	 3hQdlW5FPvlLf5gF94YIsM3Wp2dHgZGQQ/dEJgAK7UvR3XldDDC1LWgK7Fq2/1bvbPZ9Z
+	 KKmOYCrf2quglzADGPKt0Rjc58oBdEf2lsF13ukXwFXTJ/0hWwYGjJq/VWq6XVZp20tSb
+	 v/haR63d19gcvK6PJK69/EN3+YSEHicYIJhaxLXTeDqyLq50kHAS883c/NLqGomx10dSj
+	 zW7hVULYE6Jcpd/SwmC7QNkJPHg3m3RFEgGDZX+j9BXyX3c+5nZO/gLTiDLcXAPlVQw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aKVOLMMw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGVgjKpH;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED829606A33E;
-	Fri, 18 Dec 2026 23:12:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70E85606A337;
+	Fri, 18 Dec 2026 23:12:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aKVOLMMw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGVgjKpH
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797635535;
-	b=B4xENWMPyDMve7i2YKeKbEHieJKQzkVPJoBCQrBuyKEk9zConztcFuVekRHrFBXM5v8f
-	 uVHChIBZ0OdrT/wi5AWZ2d0CPqy2x7m6K+pADsIv9dYeViT/0vD91zdWj8aDiY0D3rtWt
-	 ZYaqg8mefkqz2iwGtJuyTQSPRTTzJS0BvJMRrO4fJe0+n9DcEAQKb2B/qPn2aF9k9gguc
-	 r0rWau4MVAzn6zsxBHhMY2tbx1JIT97qh/amilmxJIdNxfgCV6sZ37/5FnUUlGOHyrHWw
-	 1wQ2y5DBwqEwxxcbwY1ikmzg/N663caZ1BDoS6tupuldHT0Z1RnlPtW8QFW0b7Y1eqQ==
+	t=1797635537;
+	b=OfNWjljuMcRAhMeMBC3XN6b9OAFyqZGVfw6PpPDf3SgnKO6lF+1Vg9n95vZGLuw3AtKS
+	 v0j+qvftf0G5E3PLq+xdODRXTWcymP+BDVkAaYYdbaN1CMWAKBvK20lkADlLU6L/RWnhg
+	 bUf0GFLjcsmLH7gIxGWw8dCbyYxGNexBdQ38FxT6EWrSlUom++l5FE1CiuVRjcOETrM8b
+	 X0I4y3bEiEVtgjqt+ciTZ9cfAz2eE/1phrtZD7POU8QEwqxaGQpUaDaCtNtLq6JjjLUMr
+	 VC3pE2m9tutPNYIKQZhEVAD1fSCs8CMCkjbBFtt0LzB1meFCvND/1yFFCeAI5o75z3w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797635535;
+	c=relaxed/relaxed; t=1797635537;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=j/74qgpx7pZdljAhXEYMysYnNfnMuVdBliOKysOMCxY=;
-	b=A2sPfx+60IRFrzlOvsGhF7Y0QJK8pXFuIBrKFeXemiuHmLsSsYgAplYvkcIugXn8G8eq
-	 zCESqYZkWT6lF2AU9A5/bwQWFXsKaHeHjyuQroFoXkRly2qUw9vCfOm/yr3XjN2NFcCe8
-	 lPSEIDxQ8Q0mYu6h3u5icXFKPXOqxR74BL6YN54Vck3SmNE8zWZrZf3pwZuWFafSeyFBz
-	 8S83sB42GxhlDHah00fuOW5IPahAJkvwZ/a+/3AYAJOZT5L6l+zVoI0pViKLpiA4zyRjG
-	 eI1g7gZOXM54QOWGO7GTcDQ8H2wl3GUjQhdif9Zd5r/ZYObLYc85Ap08oFYMN4jRjJA==
+	bh=plzOdtLjCNgDKkNOgx9m+JhdSZIKk5r+bWLr2vrLCnU=;
+	b=bGzK5p1HyoXRHdm9JcdPzCls0sm1O8WklpE07KNgSTqyF/NSRjj8Db6PNzlQwiFtSZR/
+	 ew3mbxgPMY85lVBeKQ0V0VyRwFEzMjEXVWHq+h1sdyuOJ4z8ukdUizUa4bXaWdyhieckO
+	 ozyGcZ2C+1q6DSE5M8/l56pEyp1sqvbtXZ0ecBwm5z5h9nm/th76jZlTkE1BdWKGJ1Jg/
+	 k3058L5dP0Z3/ixca/t5Eu4sH49bffvZiGQ7xO0hxbY+cZRcERP1ZOEGJ9z99recRnuZm
+	 ZoCQwdVaWFFoyhmZ0ouPUl9zUHYLuBp6GiWAWvrcZnKkLBUDT0TiMlQfJQW5OX4CDTw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8CA381F000DB;
-	Fri, 18 Dec 2026 23:12:14 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id AEE391F000DA;
+	Fri, 18 Dec 2026 23:12:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797635535;
-	bh=j/74qgpx7pZdljAhXEYMysYnNfnMuVdBliOKysOMCxY=;
+	s=k20260515; t=1797635537;
+	bh=plzOdtLjCNgDKkNOgx9m+JhdSZIKk5r+bWLr2vrLCnU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=aKVOLMMwuEDjg+pY+Kmxbpiv04H7GC3smJ7B+voiSs1niSnlw1omeJrsLLTO5d8pC
-	 VNRM6WBKaJQ0Rva5A9Ce1WVrRgrkz+AaeBkzsp0PDYeWgBprv64XKeU3s5VQQrjpEG
-	 cC/gIxnM9k9BazjgPdh0btGXCDf8mGGN8EhFgULw/vpMdoHXGELcV1u1kP2Wtc1d+z
-	 8V+le1FX2M+qbWCZy3FjXDQnY24cLKqMmJSGLwviUJjYH4jTibxP/CQObpkTtnHZXY
-	 y5DRHDPxrXU23RtUByE6lmm6NNdIcdUJZ27eRq8Nwa5rlPpM48QNiD/fvSx+3V64nO
-	 lkiRretndXrag==
+	b=VGVgjKpHf3NKzse2WY5Ovqa4Urgb6ZE5JmooGbpC+jv9Xd5ywBlq8TQyrsD+44Jap
+	 FPF/znHjnouqchIbMxz4fnfnZiOkVYFVD5z+vwJisjf0xE8ZStV9VMW4nA9AaB9OyE
+	 y5htZ5nJ9toUv1UwEPiaZmuqT1Y/YlXHMbfU7MlM3/gJFTk0OpxPRVrIwjHN2ec/Xl
+	 GyZRLN2FZ1p5tDHteGXK3bz1+9n5pbAwOBjXWMDVTyAXuRw5kBu+Wk60k60hEdFxBu
+	 R8hNsxXe/gOjZfiSc8UzxYO+idZkG8vO3cAIcFfWsZkU28lLbdaUFc5TfmfFPMnTAT
+	 hZJ3/P8SMUGmw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 181AE5553F;
-	Fri, 18 Dec 2026 23:12:14 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 29C0C5554F;
+	Fri, 18 Dec 2026 23:12:15 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:11:28 +0200
-Subject: [PATCH v16 02/70] dt-bindings: display: msm: gpu: describe the
- A5xx GX and rail power domains
+Date: Sat, 19 Dec 2026 01:11:32 +0200
+Subject: [PATCH v16 06/70] regulator: core: don't fail the last step of a
+ stepped voltage change
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-cpr3-gfx-v16-2-34de6f321794@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-6-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -117,16 +117,16 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
  linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2333;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2309;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=GXldrBgrRhHiegHNUmeVAT4mV0B/3QlcGu/3jSCI4vI=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2k7t2Z7L89HFWCs3hCzbBSjfcEoHLu5KvL9
- jb0lQELy+2JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9pAAKCRCLPIo+Aiko
- 1b3oCACWqqa2ryyLWxfDpMfbpGCCDbBl+upkMdTJ8pVSHzkLHUcWDZS0UGnA2W1KyJqGfWbZx2R
- nT6nxfahomtRQuw/ZYC76FjMCMjNzG4PC+DHJxWmB2+iiavx6ZwqJBOYVm2NchzVAtHQ0xYup2x
- QMMnhK7PiAHGBaTO3Z9U0SxdsB653XL26jAQiRaQ8p7MiFCB3YsqLgnLbUY+qHyIv133Cb76ZMW
- 5z02Tx9bZxvxjuZnaZEXldXigr8hoP63bPZlHb7ZzbZKufOtRa2lEKNQ1I9t+F2qbqtSJOtzC/0
- SE/9HqNFmSTdVPiNubaoQz3FuT3zuydKtCUgQ96PZ9W3Gk8Z
+ bh=jXAeor2QIzhk0/cmusOznvjipP/25X4SuVgP1wltsew=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2mUnywBrioT4xgINx7SpAaiAKKMeNoIjPbQ
+ N7Al1q+qOmJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9pgAKCRCLPIo+Aiko
+ 1Q68CACSmB0ct+R9g1yyWeYkz5JJ05hAos7rngzXNERL69wLE1SPyAc5F2EHvbYADwwGLfLfuHf
+ nJT3XGRLXq54PkEGFh7GEyJeEuqcJNs4eHniMMewMtFiBCS6jE+BLifBL+If6YnkyUrzWvbXxQa
+ UC7RClhBOGp7Pozm2vM7qj/SXY8qknOwf9hZiBUe5CqsnebMYHd2LOxDOFzodKSNcoa7MXjbdy2
+ zOUY229Jq7iN7sKS04LVoy4kKimv2mQHgB6ZRAmVL81EXi2MZ4BS+UMEJR0we6hmzjBZwGFY82k
+ UE+3zgpfsBaCL9fDA2h5kt3wSseJlslbGWnZ52UbFAu0RhZo
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -137,81 +137,57 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-On MSM8996, MSM8998 and SDM630/SDM660 the A5xx GPU runs from a rail
-whose voltage follows the GPU frequency, scaled by a CPR controller, and
-the GPU OPPs also need a level on MX. The binding allows a single power
-domain, so the GPU node can describe only GX.
+A voltage change on a regulator with a max_uV_step constraint is done in
+steps, and every step after the first has to bring the voltage closer to
+min_uV by at least max_uV_step. The last step usually covers what
+remains, which is less than max_uV_step, so the check fails right after
+the regulator has reached the requested voltage and
+regulator_set_voltage() returns -EWOULDBLOCK. On MSM8996 VDD_APCC is
+limited to 150 mV steps, and every CPU frequency change that moves the
+rail by more than that fails after the voltage has changed, leaving the
+consumer with a wrong idea of the rail.
 
-Allow the A508, A509, A512, A530 and A540 to list the GX power domain
-together with the CPR performance domain of their rail and the MX
-domain, named, and require the names when more than one domain is
-listed: the driver looks GX up by name. Keep a single domain for every
-other Adreno.
+The same happens when the regulator settles above min_uV, because its
+selectors cannot hit min_uV or because another consumer holds it
+higher: the step towards min_uV falls short and the change fails,
+although the voltage is within the requested range.
 
+Keep stepping as long as a step brings the voltage closer to min_uV,
+also by less than max_uV_step. Once a step brings no progress, the
+regulator has settled: succeed if the voltage is within [min_uV,
+max_uV] and return -EWOULDBLOCK otherwise. A decrease to a wide range,
+such as (min_uV, INT_MAX), still walks all the way down to min_uV.
+
+Fixes: 10dfd36f0784 ("regulator: core: correct convergence check in regulator_set_voltage()")
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- .../devicetree/bindings/display/msm/gpu.yaml       | 41 +++++++++++++++++++++-
- 1 file changed, 40 insertions(+), 1 deletion(-)
+ drivers/regulator/core.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/display/msm/gpu.yaml b/Documentation/devicetree/bindings/display/msm/gpu.yaml
-index 3c90a09febe7..4142c78d5160 100644
---- a/Documentation/devicetree/bindings/display/msm/gpu.yaml
-+++ b/Documentation/devicetree/bindings/display/msm/gpu.yaml
-@@ -96,7 +96,12 @@ properties:
-     type: object
+diff --git a/drivers/regulator/core.c b/drivers/regulator/core.c
+index d65b75c48006..4b030aa127d5 100644
+--- a/drivers/regulator/core.c
++++ b/drivers/regulator/core.c
+@@ -4222,9 +4222,16 @@ static int regulator_set_voltage_unlocked(struct regulator *regulator,
  
-   power-domains:
--    maxItems: 1
-+    minItems: 1
-+    maxItems: 3
-+
-+  power-domain-names:
-+    minItems: 1
-+    maxItems: 3
+ 			new_delta = ret;
  
-   zap-shader:
-     type: object
-@@ -297,6 +302,40 @@ allOf:
-             - const: core
-               description: GPU Core clock
+-			/* check that voltage is converging quickly enough */
+-			if (delta - new_delta < rdev->constraints->max_uV_step) {
+-				ret = -EWOULDBLOCK;
++			/*
++			 * A step that brings no progress means the regulator
++			 * has settled, possibly above min_uV, held there by its
++			 * selectors or by another consumer.
++			 */
++			if (new_delta >= delta) {
++				ret = regulator_get_voltage_rdev(rdev);
++				if (ret >= 0)
++					ret = ret >= min_uV && ret <= max_uV ?
++					      0 : -EWOULDBLOCK;
+ 				goto out;
+ 			}
  
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            pattern: '^qcom,adreno-5(08|09|12|30|40)\.[0-9]+$'
-+    then:
-+      properties:
-+        power-domains:
-+          minItems: 1
-+          items:
-+            - description: GX power domain
-+            - description: CPR performance domain of the GPU rail
-+            - description: MX performance domain
-+        power-domain-names:
-+          minItems: 1
-+          items:
-+            - const: gx
-+            - const: cpr
-+            - const: mx
-+      if:
-+        properties:
-+          power-domains:
-+            minItems: 2
-+        required:
-+          - power-domains
-+      then:
-+        required:
-+          - power-domain-names
-+    else:
-+      properties:
-+        power-domains:
-+          maxItems: 1
-+        power-domain-names: false
-+
-   - if:
-       properties:
-         compatible:
 
 -- 
 2.47.3
