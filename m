@@ -1,90 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797605511;
-	b=M4Q/hmVW92vGvJNoMGEJ4D3+aE4kNXc49PWydGWYk6WgV0/Mmb8WQg2AFQoFUiT318/h
-	 I9xgx0ZlugZZf5RcnqHjCSTrbQKicTaVp/oZHZr3vuLX/2OuQRr8Ro4pVs5621JW0AszE
-	 9AifKaGoeqonXGOcR8lbJp7qLuNOiyubchje9ILzjP8RCigO4BY7pQqveW/FC8cuAo2fn
-	 5sSC7rPIQk7tYUNItQRSgqNZ7BUpj6NKgVKbm59yNIi3VBOJZcvYif5SCCl0oW0PcrUDw
-	 yRUG468oDNUAFpvEuPsHFWPpwBfE8f3z/UTWUo7xEuq+eAgIVl5uqsz1GRsQW8+awLA==
+	t=1797605512;
+	b=Jt1PpnQjw/3RDAG5c+V/1c20LXmkH3d/jNkYunNmoGPBkGYgC+jvG581aw3IUzWPjMU/
+	 RG95Etx76bFDX2tihbXnLq5E+05M4lgUm9XVfA38R5VKAHtw1s87IXBxTQGkPOUX1Hsvg
+	 RPz4Dd3fR4MzschTA+wMiqn6Reiqsj6Jo6Lz1r1l87EPK6coXTt/ofhkpyLFSXk4NmGH8
+	 v2/rF+63IgHz7tQ8Cxs/KDaspC3pAvuglifJPeAduUmMA1xf117wN2bW4qV1Yn0UEwAOf
+	 o8V65VCi2v0ksx3OkoJBJDmE9WJEYjnQI2GV0tWJ4M7Ix13Lunsk6e7HJx23q3J9hrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797605511;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605512;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=bb8ZVU9vMI8Rrc8ucdYmBVlyLku3EViZD7pR2uFaZyU=;
-	b=1gFl6Rp5uX/Lq8Tv+I4auOWtjEIwMRxgmbQ1NYRhk7tk1J4GTJhdjhyMazrusOZEkOsI
-	 E3ok8eKhxjoKrzdIOQ/MDv39mj/eEf/j9cS4TodvVhQqs7SrCWjicYVkMBcuDE5phZQun
-	 X3AiQNOgF1nYFkHZVYDTA1dCGQjLd2P5l/pgo3yUobHEVKL08S/lwA5RiVqIfGGQXSzfl
-	 yl4nJhW86TG3vEhmUM+kBKfV28nAvQP38Q9DEm7omBzW3Ii0/4pIV6Hk72pE/qcEh82Nw
-	 NBkzBQRLN3kMhoocx7rwZT8VxRMZPDw4YIC5sThxKp03e3AVzIUvosV2Ky+EAp0yY7Q==
+	bh=pe9LJ+8TUzL9s6JzTsU7SF90ep+ZMPD8GzryztrXdNM=;
+	b=N2UkvkJH2ZuejwRAGNWXEmvk1V0ERb0jH641YQmRgkKJTdlX+IqTS/XTIS9bimk+xZLf
+	 dy8odCL4Thc88vWBn/vOAWsfGAyc5k/lvQTPEFFU9R7zhlbRzLKVOJ6CB8Oemz57pQ+bX
+	 gNk7yfHAOIVoIbW1kv7o+ut2yUZ+mcsEGc3XAAbG6ZvA21V1XjyJjFi4dpF7qzYZlL3QR
+	 jek0adx2UWvq1VNbYURTsaq0uGiMlCEXd9rzZB+h6d7dx5bWbV+fnlLYWaFVpvYHSrxGG
+	 lY1nHrU2WihsFxn4J7TQXcM2fuqBHSaJ1U3TMnBmo2wJPW4y7RGQLYRYqjzyE+ijLDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=fairphone.com;
 	spf=pass smtp.mailfrom=fairphone.com;
-	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=jygcvcbr;
-	arc=none smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=mt7ffCuy;
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22DA5606A32D
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 14:51:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22DA5606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA2CA606A332
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 14:51:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA2CA606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=jygcvcbr
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c559e9bf774so284783566b.2
-        for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 06:51:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=mt7ffCuy
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c516a192844so304749566b.1
+        for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 06:51:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=fairphone.com; s=fair; t=1797605508; x=1798210308; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=bb8ZVU9vMI8Rrc8ucdYmBVlyLku3EViZD7pR2uFaZyU=;
-        b=jygcvcbrZfO0mQIF9Cv4rQ1+GKoqLMZi9WViQTUyOAzPe0G79WclE2WoOUlFM+BMJh
-         CqScv1sX0zS730Fjf1mP06nPv6gx6cJZ0q2qeIChlOiBW2K8cc9+sDvULiwZ6frhpqMW
-         vtAaA1NmjBpgMmqjRCmh68d9+Rjqah5if4ToKjtd/W3LPl5dhAYe4LwecC7XQSsp/PTX
-         O9jhM07+3NWqQujRWodzUFu9ttVEdtPMlZtDHEP9ko8t+l+yjwJNe4ustH9CRkrmh6Ni
-         j0GEgnXVqYZPOR1lIgZ7hv+nzBMumPCevzCuxmoREZ1jBtq55SD9ZEUU1gaGv8LOY8Dc
-         VWuw==
+        d=fairphone.com; s=fair; t=1797605510; x=1798210310; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pe9LJ+8TUzL9s6JzTsU7SF90ep+ZMPD8GzryztrXdNM=;
+        b=mt7ffCuyGPNr0W3Agp8RVreq3EA+Op/J9m2/fKdxpM84w2MRukCEwaHGfCtUhR5MH3
+         FmPbWZgCH1ZApR4kw00XI/AjG/jj8dwHdaxN+hUeCOIo1YOPHVj4foQk2wvcxbzokdPr
+         L9QvKz0J4x6Ig34udQ++ld3IFOuLNKPxnCno+fsYQN2ivfYiiT52gyS105PSi4n7MzLB
+         E4swe8+YlLXc9XkTdA+OYP9JvJ5fAeU/boRPCu8CTF9fGM6NJhLgej57IKLQB6S9Ur+B
+         Iv/DJ7lc1WFCTSRtnWMo09MWF3ho+D0hhTX0CgjD7khXazfopSn47yXGtYynLu0XwwKe
+         p2tQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797605508; x=1798210308;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=bb8ZVU9vMI8Rrc8ucdYmBVlyLku3EViZD7pR2uFaZyU=;
-        b=Q1mR7gUcbL3+pONY9r9Xs84BL+NJVeS6Em24FiWUPE6OjxXENgwNjYEPGkd0D3xC0a
-         Q17ryiD9ehotc03e2KzmFBmgLkZ70ltaVx0ZJUgoT+YdBMH1+QmHKROpezO3I+/BdQqw
-         gKRsYDXyaOa9gHeurzJAcnPm9zfh5GQt8O3IH7gUnUX8LhBfUiQP6wLlpx4Ek4qtEhIF
-         Vg7y9NGfFvt03ML6j9EySAJ2swyp7fN4jaNYDSAOnmNV2squEhwu7yqXQ9z8gC5Cabur
-         71eNUz/HY92LYReoI0BNkRYQIdqLCrLLuGnj+4LE+tE/Lfk8ycgy8/ldSTeNFletLuU+
-         cYmA==
-X-Forwarded-Encrypted: i=1; AL+hErFfYkBhmk+qMyiYeBt9thnJUI3B4rMz2kztNEommIMM4xiri6YU6SM/EWqkkbuRZjLrh67uJf1hiotHB1OA@vger.kernel.org
-X-Gm-Message-State: AB4q+uGjLFlnkkRBY1tfjSVKDMC6jokqqjtqRcvB/QwWYO035ul2Akbo
-	QY8xGU1WTki/+u8a5QLBq2Lpr/st44VmJfYY9Gvh+ivUGCvKOgK42kESIUaJgD2Hvng=
-X-Gm-Gg: AZFdTZc625XZdbLwJwRU7Tfm++VZbR54heP33wdXHHWrTF3AEgJQskeGSHAxr+MQho8
-	uZjcVEjppIAsiJ9lVcrsQZA2yMsb/XTR3co6aJfq2rCuEbhT8cdXrgw/AvmEBSNwMAqwbI4Mfx0
-	38dzlDi+w4ThuViwcDLJaMzG+GutG1OWBEwDQwOdH8VxFQN4K+g4uHD/kxIqDqvJoXhwIHC72uG
-	rh6w6LAchsqnIqi9C49hOOA7wRtNa3qgxaaCkrlWoHxKOn4lQ360TX1+0f0s3Y84EukYQkwFFMt
-	9S2MPj7S8VSzv5Suww5cVhYm4SXu290rCjkAQgSkW9tLzYrTk0/J4zOxYEMVnU5EVUwidPmcSKR
-	WnRTWHyqyTfi9HoI0UEy1FEbdPD8ILvLdSAbLMDjYI7tN+IpNvcLPjbjLmqIgQyTQI2NagWgoYg
-	RcFfTGAurnTmVvGn81C50ac1Yuqc189kRRS/CLvfvAM3pDABa9qHG/V3FhzrOM8oTo5xp73IaM/
-	u09ezkgt8Au7shY+PPO3HBZEJcRJvJLjST+1qH0DBPRaEc/gG93UuwfTajaQU3m+OBaUF6su9U3
-	73iyJlONT8cSxaztaC3pCuB8pEHclk2JDCk+jRUeepu1/NoshVvSJjODncDMm1LIn6Ize7syYen
-	WchRMlDQTTBFT09bqCMTE3DDWaPE1
-X-Received: by 2002:a17:907:969f:b0:c56:9482:717a with SMTP id a640c23a62f3a-c56a375c9dfmr450300866b.40.1797605508445;
-        Fri, 18 Dec 2026 06:51:48 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797605510; x=1798210310;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pe9LJ+8TUzL9s6JzTsU7SF90ep+ZMPD8GzryztrXdNM=;
+        b=JVX7emGb1WDHialcM2I/AFSp6hCPowyW5AVjcJJL9JhhzYYubkZ1JWFx7BnwjntQGV
+         JFAWUdXWBnZVSIO+1U5iBw6gVxn28jgvWgLSNTH4GNMtVP5GZYZDVu09RYhYIw79O9W1
+         JKbedsCY49j4ecNSOnpEhUg67MO5MhhnT1DgJVCQsK+ZZMtP2/XmWIIIhVQy9QTOFbtY
+         X/zSn45CiKD5ZqI1KWAqwXIryKAnrqqjMQ0t4xp++toaQpGDhjMqC+CGORmtRvyH8mZF
+         uGS9zwQv43v7XKRqPZ9gEvG34TfZZEnmL4aUQuuChlOJS2jeBRMpCM4JpNPfO5Yz/AL9
+         n3+Q==
+X-Forwarded-Encrypted: i=1; AL+hErFWD7xVOJUPPze4iuqE2pyNYIdvb0nIlE9Vuk2/ZN8JxO4ZLiSW0doqLVw7dYW02h/s1BOg4WoxtMTqY8iB@vger.kernel.org
+X-Gm-Message-State: AB4q+uEEuLs5oQvmskq0dQ6V4gPCYvczzPv3si9rMLFWgwGaUghyd+Vb
+	LMbUuZFHw7hGFHiNb5sVc+OKYLlh7YweZvw9jf6ADhxq8x6Eto4oo19J4lKnC48Nj6416x8eKre
+	n42w6r86/0w==
+X-Gm-Gg: AZFdTZf+QStdL3r8y8oLoAS0xgXg/HU/qpxg9eHPaVT8YbQ2h/4qq3Lu9jIyLhfEEBL
+	OT2LXYtrl3ImoNXgSWXpr4epBrYPiWYRXV3SRihJDmmnLdq9OtC3oisSc+FJ4RU5P17dX6WGU0p
+	bWSEvzyJgGNcrBmrVPm3p1ZzgHCs8N/hsF+c6F6ZSL4mDM6uOIdzXoSoTT2cTuA5zV82zFL19TM
+	dDjWZ6JsE+BslqANcQSNi2RIvXy3aZVoTVlBflRFyBjL5HR1+xJPwjiavvEHPvIG4CSyoBds+im
+	TGKK4UUZulCPyPh50Ezy8miGaCHowYejmFSRwYxW6/77rkMUQzHnRXplk37rw4gWbBA67hIvV+j
+	ROrufMwP9VTgyyj8BL5g1lHURXmvI5MQTSUo3bpWf0Cd0nKUO4lPxxbqnrSuqDxn4wXCj66tlee
+	0D3xwfk+XV7nuswbti6pX/fk1xAaxn/ZLfUNbsb8D6aDwQ+c6ImuzNx1AQO73N4G1VAmmtM7At5
+	CsduOGsnp73+Bn+dLeRS9LEzK53G1ub273kxTQBrJBJ2JTBQy4T3nKHsNf0Wj/X88Q24gMc/4hk
+	Pn1nw2hHM26txHLGhOFES3C/f/6ulu3iAYiqqMhEfmYopMuHhoXL4kOGet1hHC2c1mfxnGfr29T
+	5y+ufr15XaT3EeCUeES1Qmd1LFuW5
+X-Received: by 2002:a17:907:d301:b0:c56:9574:13f8 with SMTP id a640c23a62f3a-c56bfc787bcmr206433366b.47.1797605510447;
+        Fri, 18 Dec 2026 06:51:50 -0800 (PST)
 Received: from [172.16.220.101] (144-178-202-138.static.ef-service.nl. [144.178.202.138])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ef4e77sm267801966b.72.2026.12.18.06.51.47
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ef4e77sm267801966b.72.2026.12.18.06.51.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 06:51:48 -0800 (PST)
+        Fri, 18 Dec 2026 06:51:50 -0800 (PST)
 From: Luca Weiss <luca.weiss@fairphone.com>
-Subject: [PATCH 0/8] Fix pll_init() missing a runtime PM reference and 10nm
- patch porting
-Date: Fri, 18 Dec 2026 15:51:46 +0100
-Message-Id: <20261218-10nm-phy-fixes-v1-0-d1cf48dbd918@fairphone.com>
+Date: Fri, 18 Dec 2026 15:51:49 +0100
+Subject: [PATCH 3/8] drm/msm/dsi_phy_10nm: Protect PHY_CMN_CLK_CFG1 against
+ clock driver
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -96,10 +97,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2NwQ6CMBBEf4Xs2U1oEyrwK4ZDqausSQt2C8EQ/
- t0qHF9m3swGQpFJoC02iLSw8BgyqEsBbrDhScj3zKBLbZRWNaoyeJyGDz54JUGrquraEDW10ZC
- lKdI/yM6tO1jm/kUu/VbORqT3nJ/SUYPeCqEbvefUFoHWhOebgW7fv/Pa5lujAAAA
-X-Change-ID: 20261218-10nm-phy-fixes-a15579ee9862
+Message-Id: <20261218-10nm-phy-fixes-v1-3-d1cf48dbd918@fairphone.com>
+References: <20261218-10nm-phy-fixes-v1-0-d1cf48dbd918@fairphone.com>
+In-Reply-To: <20261218-10nm-phy-fixes-v1-0-d1cf48dbd918@fairphone.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, 
  Dmitry Baryshkov <lumag@kernel.org>, 
  Abhinav Kumar <abhinav.kumar@linux.dev>, 
@@ -113,59 +113,140 @@ Cc: ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org,
  linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  freedreno@lists.freedesktop.org, Luca Weiss <luca.weiss@fairphone.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797605507; l=2288;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797605507; l=4958;
  i=luca.weiss@fairphone.com; s=20250611; h=from:subject:message-id;
- bh=sgcRImrnnpIYZ216O2ea+fapb/EfleDN96VErQFRS6o=;
- b=3RVfi71YeyhClVqDZQLRsaa6l9f6TiCkOvXFTYYmvQwj1ugcrzuZ9XAfUrUnJ/O+QiaCnlGzA
- tt79zn2I8rtDH3b8IPv1SIVodKcIhfm+r0PAnNiU7MC2BVadtd7NR4x
+ bh=uHFZP7XieAZtvf5sSBO6jkFd5Ko9apK9+t2wcKwSYwE=;
+ b=PjAK+TKZrIjhOJC/iZLT/j3ddu1vlNoiDt3IWBp0SSJw+rKwRLFOsUEizNkJ64qDe4TG8Mcyt
+ 7ieN3FZqlH/CNmPiGyHCN+qZpGCHTIxgOrwEAhkdo6GCyd4K1gdyA1x
 X-Developer-Key: i=luca.weiss@fairphone.com; a=ed25519;
  pk=O1aw+AAust5lEmgrNJ1Bs7PTY0fEsJm+mdkjExA69q8=
 
-Plenty of fixes have made their way into the 7nm PHY driver, but barely
-any reached the 10nm PHY driver, which is very similar.
+PHY_CMN_CLK_CFG1 register is updated by the PHY driver and by a mux
+clock from Common Clock Framework:
+devm_clk_hw_register_mux_parent_hws().  There could be a path leading to
+concurrent and conflicting updates between PHY driver and clock
+framework, e.g. changing the mux and enabling PLL clocks.
 
-While the display on the Fairphone 4 (SM6350/SM7225) has been working,
-there's always been some errors during probe, e.g.
+Add dedicated spinlock to be sure all PHY_CMN_CLK_CFG1 updates are
+synchronized.
 
-[    0.667282] msm_dsi_phy ae94400.phy: [drm:dsi_pll_10nm_vco_prepare] *ERROR* DSI PLL(0) lock failed, status=0x00000000
-[    0.667626] msm_dsi_phy ae94400.phy: [drm:dsi_pll_10nm_vco_prepare] *ERROR* PLL(0) lock failed
-[    0.667842] ------------[ cut here ]------------
-[    0.667848] dsi0_phy_pll_out_dsiclk already disabled
+While shuffling the code, define and use PHY_CMN_CLK_CFG1 bitfields to
+make the code more readable and obvious.
 
-[    0.943303] ------------[ cut here ]------------
-[    0.943315] dsi0_pll_bit_clk: Zero divisor and CLK_DIVIDER_ALLOW_ZERO not set
-
-Port the various patches from the 7nm driver to 10nm, and as the last
-piece (first patch), hold runtime PM reference during pll_init().
-
-With all these patches in place, the dmesg is clean during boot, DSI PLL
-lock succeeds immediately, no zero divisor warnings, and the screen is
-working properly.
-
-See also the following for a bit more context:
-https://lore.kernel.org/linux-arm-msm/DLNL4OAG2D1L.2EI2N80LMZV8N@fairphone.com/
+Inspired by a change for dsi_phy_7nm by Krzysztof Kozlowski.
 
 Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
 ---
-Luca Weiss (8):
-      drm/msm/dsi/phy: Hold runtime PM reference during pll_init()
-      drm/msm/dsi_phy_10nm: Protect PHY_CMN_CLK_CFG0 updated from driver side
-      drm/msm/dsi_phy_10nm: Protect PHY_CMN_CLK_CFG1 against clock driver
-      drm/msm/dsi_phy_10nm: Do not overwrite PHY_CMN_CLK_CFG1 when choosing bitclk source
-      drm/msm/dsi_phy_10nm: Define PHY_CMN_CLK_CFG[01] bitfields and simplify saving
-      drm/msm/dsi_phy_10nm: Define PHY_CMN_CTRL_0 bitfields
-      drm/msm/dsi_phy_10nm: Fix reading zero as PLL rates when unprepared
-      drm/msm/dsi_phy_10nm: power up the digital top before starting the PLL
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy_10nm.c         | 35 ++++++++++++++--------
+ .../gpu/drm/msm/registers/display/dsi_phy_10nm.xml |  4 ++-
+ 2 files changed, 26 insertions(+), 13 deletions(-)
 
- drivers/gpu/drm/msm/dsi/phy/dsi_phy.c              |   5 +
- drivers/gpu/drm/msm/dsi/phy/dsi_phy_10nm.c         | 138 +++++++++++++++++----
- .../gpu/drm/msm/registers/display/dsi_phy_10nm.xml |  21 +++-
- 3 files changed, 135 insertions(+), 29 deletions(-)
----
-base-commit: eba5c636b018888a010252f6bc791be6ccb02796
-change-id: 20261218-10nm-phy-fixes-a15579ee9862
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_10nm.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_10nm.c
+index fa6e8ec90810..fee2ea345e99 100644
+--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_10nm.c
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_10nm.c
+@@ -77,6 +77,9 @@ struct dsi_pll_10nm {
+ 	/* protects REG_DSI_10nm_PHY_CMN_CLK_CFG0 register */
+ 	spinlock_t postdiv_lock;
+ 
++	/* protects REG_DSI_10nm_PHY_CMN_CLK_CFG1 register */
++	spinlock_t pclk_mux_lock;
++
+ 	struct pll_10nm_cached_state cached_state;
+ 
+ 	struct dsi_pll_10nm *slave;
+@@ -325,20 +328,31 @@ static void dsi_pll_cmn_clk_cfg0_write(struct dsi_pll_10nm *pll, u32 val)
+ 	spin_unlock_irqrestore(&pll->postdiv_lock, flags);
+ }
+ 
+-static void dsi_pll_disable_global_clk(struct dsi_pll_10nm *pll)
++static void dsi_pll_cmn_clk_cfg1_update(struct dsi_pll_10nm *pll, u32 mask,
++					u32 val)
+ {
++	unsigned long flags;
+ 	u32 data;
+ 
++	spin_lock_irqsave(&pll->pclk_mux_lock, flags);
+ 	data = readl(pll->phy->base + REG_DSI_10nm_PHY_CMN_CLK_CFG1);
+-	writel(data & ~BIT(5), pll->phy->base + REG_DSI_10nm_PHY_CMN_CLK_CFG1);
++	data &= ~mask;
++	data |= val & mask;
++
++	writel(data, pll->phy->base + REG_DSI_10nm_PHY_CMN_CLK_CFG1);
++	spin_unlock_irqrestore(&pll->pclk_mux_lock, flags);
++}
++
++static void dsi_pll_disable_global_clk(struct dsi_pll_10nm *pll)
++{
++	dsi_pll_cmn_clk_cfg1_update(pll, DSI_10nm_PHY_CMN_CLK_CFG1_CLK_EN, 0);
+ }
+ 
+ static void dsi_pll_enable_global_clk(struct dsi_pll_10nm *pll)
+ {
+-	u32 data;
++	u32 cfg_1 = DSI_10nm_PHY_CMN_CLK_CFG1_CLK_EN;
+ 
+-	data = readl(pll->phy->base + REG_DSI_10nm_PHY_CMN_CLK_CFG1);
+-	writel(data | BIT(5), pll->phy->base + REG_DSI_10nm_PHY_CMN_CLK_CFG1);
++	dsi_pll_cmn_clk_cfg1_update(pll, cfg_1, cfg_1);
+ }
+ 
+ static int dsi_pll_10nm_vco_prepare(struct clk_hw *hw)
+@@ -503,7 +517,6 @@ static int dsi_10nm_pll_restore_state(struct msm_dsi_phy *phy)
+ {
+ 	struct dsi_pll_10nm *pll_10nm = to_pll_10nm(phy->vco_hw);
+ 	struct pll_10nm_cached_state *cached = &pll_10nm->cached_state;
+-	void __iomem *phy_base = pll_10nm->phy->base;
+ 	u32 val;
+ 	int ret;
+ 
+@@ -515,11 +528,7 @@ static int dsi_10nm_pll_restore_state(struct msm_dsi_phy *phy)
+ 	dsi_pll_cmn_clk_cfg0_write(pll_10nm,
+ 				   DSI_10nm_PHY_CMN_CLK_CFG0_DIV_CTRL_3_0(cached->bit_clk_div) |
+ 				   DSI_10nm_PHY_CMN_CLK_CFG0_DIV_CTRL_7_4(cached->pix_clk_div));
+-
+-	val = readl(phy_base + REG_DSI_10nm_PHY_CMN_CLK_CFG1);
+-	val &= ~0x3;
+-	val |= cached->pll_mux;
+-	writel(val, phy_base + REG_DSI_10nm_PHY_CMN_CLK_CFG1);
++	dsi_pll_cmn_clk_cfg1_update(pll_10nm, 0x3, cached->pll_mux);
+ 
+ 	ret = dsi_pll_10nm_vco_set_rate(phy->vco_hw,
+ 			pll_10nm->vco_current_rate,
+@@ -657,7 +666,8 @@ static int pll_10nm_register(struct dsi_pll_10nm *pll_10nm, struct clk_hw **prov
+ 				pll_out_div,
+ 				pll_post_out_div,
+ 			}), 4, 0, pll_10nm->phy->base +
+-				REG_DSI_10nm_PHY_CMN_CLK_CFG1, 0, 2, 0, NULL);
++				REG_DSI_10nm_PHY_CMN_CLK_CFG1,
++				0, 2, 0, &pll_10nm->pclk_mux_lock);
+ 	if (IS_ERR(pclk_mux)) {
+ 		ret = PTR_ERR(pclk_mux);
+ 		goto fail;
+@@ -698,6 +708,7 @@ static int dsi_pll_10nm_init(struct msm_dsi_phy *phy)
+ 	pll_10nm_list[phy->id] = pll_10nm;
+ 
+ 	spin_lock_init(&pll_10nm->postdiv_lock);
++	spin_lock_init(&pll_10nm->pclk_mux_lock);
+ 
+ 	pll_10nm->phy = phy;
+ 
+diff --git a/drivers/gpu/drm/msm/registers/display/dsi_phy_10nm.xml b/drivers/gpu/drm/msm/registers/display/dsi_phy_10nm.xml
+index e13c2bf07a20..82b2cc267a53 100644
+--- a/drivers/gpu/drm/msm/registers/display/dsi_phy_10nm.xml
++++ b/drivers/gpu/drm/msm/registers/display/dsi_phy_10nm.xml
+@@ -13,7 +13,9 @@ xsi:schemaLocation="https://gitlab.freedesktop.org/freedreno/ rules-fd.xsd">
+ 		<bitfield name="DIV_CTRL_3_0" low="0" high="3" type="uint"/>
+ 		<bitfield name="DIV_CTRL_7_4" low="4" high="7" type="uint"/>
+ 	</reg32>
+-	<reg32 offset="0x00014" name="CLK_CFG1"/>
++	<reg32 offset="0x00014" name="CLK_CFG1">
++		<bitfield name="CLK_EN" pos="5" type="boolean"/>
++	</reg32>
+ 	<reg32 offset="0x00018" name="GLBL_CTRL"/>
+ 	<reg32 offset="0x0001c" name="RBUF_CTRL"/>
+ 	<reg32 offset="0x00020" name="VREG_CTRL"/>
 
-Best regards,
---  
-Luca Weiss <luca.weiss@fairphone.com>
+-- 
+2.56.1
 
