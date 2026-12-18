@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797635540;
-	b=mqWzDfN0nkwFnHX/H9cK4IUmm50a7U2TbqSuw7eXTL2b3qP9Ff2bAK0pWBMUPtpEJTaq
-	 SPl3FwIBvbm8T1GnKYeF+Yl6hxRVmas7U1yUVLr7JfSHUhE0n3RigODsOgemGNlqhATp7
-	 PAD8BVqso0K/JUd5Yoo5jsIs5hFLA6LH0aN3nTkM5jsM1jmrVgBmK9NDD6RUM/XtrdnM8
-	 n9gQvRjjwRLVeGzUb2DajHpnw7MWcFDSd3cUUjGRVW0lTOmqv04HGEygaZ/4BY35pFsoF
-	 CytvbkWEBX9rcQmRcK5RawRJiI6sIinDIJdXsVqweBLbjf2v4LKtufyebAwkdD8co8Q==
+	t=1797635536;
+	b=4VgHs41Gx9P9jCsMrCqJCaNg7Mt24ofiQ8BUXLBXVwjsVK/uBfYBvysehUn4Eb5d1HR5
+	 8jrGro+LryDlrOPphH0U73cAtN0lkMzcWS2MFU3XOnFL8bqyTv3JCA0gd6RFembLOmJPh
+	 XDRQWQBFUL5RmQDHNEQ17kZORheoxZFKJiaxxstm30BG3sraVyxprZv/ZvDH2U9GLLI4J
+	 ijssMu5I9U7VdG+tVRKpW8udmbRP/UeUvsxSfYt0i8jIeDu2CgNL/bPTQXjUuKMU7EbJT
+	 uVyFzGry3gHIZEUrWNCqDqSKEqmm+R13XNsfXV+i5FzQV/NvjldjppZB/S420JIfN3Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635540;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635536;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=V6cWAGjbTpYYEDZZ5NKw2nZodQO1T225i7Us7O6w+qc=;
-	b=TdqKcp/WvlDqCsP+9M+VPJMPa1xPaiGdIj6ZPOf5WPcl7u4brs5NsPLPOelTSh2S08IE
-	 oEZIfcjSxSaGFHJIriZHWFltwJ8v7o7sGcS7Yi/zfPiJCjM8kQOnJwidiW9JdMZscaWNK
-	 NWdYNeAKmOQI9wroV5F49eTbtrOegO9GaRkzYFqW1xaT06Um1FHiE/3ZzOV9iVlbtPy/z
-	 2ZhONq72BOHtvCbLVKeodrW5G4lU/yEDia5YZnyqP26ANDSk5Y9gQ8ED6zcpZExGmXRcc
-	 S+lSSmJGBG3raeK0lXnqmMpZKXMIYb42s2qlXQ3QiW34WuEDiBGD3hLRA3SCgKjASgQ==
+	bh=j/74qgpx7pZdljAhXEYMysYnNfnMuVdBliOKysOMCxY=;
+	b=yZgIrNCmBm/cE4XnJHnFoL2NudovJbYpCo3yzKaFkXZsZ/6C2jIT3E9CKCwE+mEAPVCo
+	 33RNHgo7i2/jBkgfoY8mmwI5Ej8Zgj7RUnfuXrCyQ7RenOApGK7t70MhyJF5T4DE/rq78
+	 yrQQSRe3NiV3XGAqO5T/Mh9F6XX6beWFw1k5PoTnl13h89Pm8pUo1A3xWYwT9PY9hdd/p
+	 EqJQPKwF3I7dkQV5mpGs2E/dIFG5IQNtK6LES0rLiQ1sm8dSzTIUdCrD6Dum5VLghLM6p
+	 KrVUgXf4bmkKYXSkveqWR8Lq+xc8MOaU1Nepu/0w2ErVAYORBho2tXcRF8TE/6T+8jA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W7NetZXO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aKVOLMMw;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED1DA60A262D;
-	Fri, 18 Dec 2026 23:12:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED829606A33E;
+	Fri, 18 Dec 2026 23:12:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W7NetZXO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aKVOLMMw
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797635539;
-	b=cBSP5jeMDEwHP+4+CcGQeZn28++9cxspLCJ/Kgy/U+BktN8qnSaJLlZ5vApbgtWIWBh2
-	 W946GJU4NHfuQouWginl1hijacnHDdWPj4iMTmNQwphVrXBNAXrrVShkC+FbGd2e9w6wo
-	 8uCht6gAo3nYfpvoNIttcOGa8a1JrQYbrVJ0e6pXHWrq6eymQzIrAyIKG0hBIrgWmwFKH
-	 4nOUbtY1kwg8UbCiwGSNzezEDffLhCxrw2N/Hplt8Js3lvYbO39vLJocBZlfwMRGyYvwB
-	 GkIiZ3Wj6sW5OLQdX2Uxs9Po+22tUH9Wc+X9qHmNPkWd008DYjuk3fSZypzKSny751g==
+	t=1797635535;
+	b=B4xENWMPyDMve7i2YKeKbEHieJKQzkVPJoBCQrBuyKEk9zConztcFuVekRHrFBXM5v8f
+	 uVHChIBZ0OdrT/wi5AWZ2d0CPqy2x7m6K+pADsIv9dYeViT/0vD91zdWj8aDiY0D3rtWt
+	 ZYaqg8mefkqz2iwGtJuyTQSPRTTzJS0BvJMRrO4fJe0+n9DcEAQKb2B/qPn2aF9k9gguc
+	 r0rWau4MVAzn6zsxBHhMY2tbx1JIT97qh/amilmxJIdNxfgCV6sZ37/5FnUUlGOHyrHWw
+	 1wQ2y5DBwqEwxxcbwY1ikmzg/N663caZ1BDoS6tupuldHT0Z1RnlPtW8QFW0b7Y1eqQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797635539;
+	c=relaxed/relaxed; t=1797635535;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=V6cWAGjbTpYYEDZZ5NKw2nZodQO1T225i7Us7O6w+qc=;
-	b=OEae4gyU/3vvswPeHkx2/52YYKW65JF12fTJ0gSuE71cXxTHAIBP3GMM5iyJUrIHt7UE
-	 x0DGf3v2cUcE3Yu1ua8woW7CnpOCVCX6B9pCWN3m+W4m2jtu0AeePOdmWXBs+t3UkPXnZ
-	 k8k9xVx3nnrUlBEGadLUHQS/h05MopPowI53BAfp2BKWUKLJvOOFR7UI/zzdG0QCx6Ds1
-	 f9wJ8z584dS6s5TBE+9Pv00XHHazXxnSgWIpDRBGEGQ+tiAKqeWE+tvpTLB+q6UCjFMCU
-	 BrNnAO6JJRDMfADjKyO3pKqLIfOs8WH13Ton1JFio4ty1+ib5q6LwlRqUtc7ncx7oKw==
+	bh=j/74qgpx7pZdljAhXEYMysYnNfnMuVdBliOKysOMCxY=;
+	b=A2sPfx+60IRFrzlOvsGhF7Y0QJK8pXFuIBrKFeXemiuHmLsSsYgAplYvkcIugXn8G8eq
+	 zCESqYZkWT6lF2AU9A5/bwQWFXsKaHeHjyuQroFoXkRly2qUw9vCfOm/yr3XjN2NFcCe8
+	 lPSEIDxQ8Q0mYu6h3u5icXFKPXOqxR74BL6YN54Vck3SmNE8zWZrZf3pwZuWFafSeyFBz
+	 8S83sB42GxhlDHah00fuOW5IPahAJkvwZ/a+/3AYAJOZT5L6l+zVoI0pViKLpiA4zyRjG
+	 eI1g7gZOXM54QOWGO7GTcDQ8H2wl3GUjQhdif9Zd5r/ZYObLYc85Ap08oFYMN4jRjJA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6D50F1F00AF7;
-	Fri, 18 Dec 2026 23:12:17 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8CA381F000DB;
+	Fri, 18 Dec 2026 23:12:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797635539;
-	bh=V6cWAGjbTpYYEDZZ5NKw2nZodQO1T225i7Us7O6w+qc=;
+	s=k20260515; t=1797635535;
+	bh=j/74qgpx7pZdljAhXEYMysYnNfnMuVdBliOKysOMCxY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=W7NetZXO/Ozh5FiigVbMTL2W8yk3IW4t2YCETugdlrU7jdXxdA5pYRXFQOKES7PXT
-	 0qOLJW53TKrLFRs1WHJwwi6HjWYnsHDrye/xpT4q6n/bu4wDTvH8iQSZq6ryIpKOMH
-	 p+Nhemhc/FRBAizJsZnDZ/V+M2M2xIx66cG7D0MXiea6qPD5BES1UNe1GvstqFO5Ps
-	 ZqyOqRmyPxyQHzoXXkRsOtghhtkbGkyNltmYHQ52Z1j465FWxrgiqwOQBBe2sh1mWJ
-	 pFrvdQ4ZYQ8hopZuG/3Y6l8zQBjLeR7y1BMwoh14LvUZqrNR3aqsEErE/vHSSGASl1
-	 G6P6XwvqGmI2g==
+	b=aKVOLMMwuEDjg+pY+Kmxbpiv04H7GC3smJ7B+voiSs1niSnlw1omeJrsLLTO5d8pC
+	 VNRM6WBKaJQ0Rva5A9Ce1WVrRgrkz+AaeBkzsp0PDYeWgBprv64XKeU3s5VQQrjpEG
+	 cC/gIxnM9k9BazjgPdh0btGXCDf8mGGN8EhFgULw/vpMdoHXGELcV1u1kP2Wtc1d+z
+	 8V+le1FX2M+qbWCZy3FjXDQnY24cLKqMmJSGLwviUJjYH4jTibxP/CQObpkTtnHZXY
+	 y5DRHDPxrXU23RtUByE6lmm6NNdIcdUJZ27eRq8Nwa5rlPpM48QNiD/fvSx+3V64nO
+	 lkiRretndXrag==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E609055562;
-	Fri, 18 Dec 2026 23:12:16 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 181AE5553F;
+	Fri, 18 Dec 2026 23:12:14 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:11:38 +0200
-Subject: [PATCH v16 12/70] dt-bindings: clock: qcom,msm8996-cbf: describe
- the CPR power domain
+Date: Sat, 19 Dec 2026 01:11:28 +0200
+Subject: [PATCH v16 02/70] dt-bindings: display: msm: gpu: describe the
+ A5xx GX and rail power domains
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-cpr3-gfx-v16-12-34de6f321794@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-2-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -117,16 +117,16 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
  linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1206;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2333;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=noFFIJ9QEE8FGik5e+wKffVelwJJRqsXdZFz4EQLsSk=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2p27FT3ZWJF1gDeQrgRirFsgbZJYxcbzsGz
- KFdZqE30z2JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9qQAKCRCLPIo+Aiko
- 1W1cB/wMmuZphZWs6vwPRLbrkr6dSSzfFvjKU3WiAcSdUfbxRsDdlXSFpfnRSxlzSYKXI3Z6wSR
- 4+TC+dczSejZoJ98d7dW18JECIy5oLqS7hzfXL8YoKaefeFKjas+ZeI/4PjDGM1WDD/6LbhrRF2
- OYEMgMKSp2gehle+Ka2YIP8sm41ZLzNjsF4UB3+xKWHSAC63/7t6eknsWriTROgW/YKLri4W16u
- NrqukfBAmvJN9JtKvoQkCltTUyAL7PvSGuDuU9Y5I8lHNEQTmyubeXlOh/7O12ybeyaqKfqeiIZ
- BvjEO6yyUnvJZyhhJbOR1hy5Ug0vr1omJCmXGP+pKCXkQjFP
+ bh=GXldrBgrRhHiegHNUmeVAT4mV0B/3QlcGu/3jSCI4vI=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2k7t2Z7L89HFWCs3hCzbBSjfcEoHLu5KvL9
+ jb0lQELy+2JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9pAAKCRCLPIo+Aiko
+ 1b3oCACWqqa2ryyLWxfDpMfbpGCCDbBl+upkMdTJ8pVSHzkLHUcWDZS0UGnA2W1KyJqGfWbZx2R
+ nT6nxfahomtRQuw/ZYC76FjMCMjNzG4PC+DHJxWmB2+iiavx6ZwqJBOYVm2NchzVAtHQ0xYup2x
+ QMMnhK7PiAHGBaTO3Z9U0SxdsB653XL26jAQiRaQ8p7MiFCB3YsqLgnLbUY+qHyIv133Cb76ZMW
+ 5z02Tx9bZxvxjuZnaZEXldXigr8hoP63bPZlHb7ZzbZKufOtRa2lEKNQ1I9t+F2qbqtSJOtzC/0
+ SE/9HqNFmSTdVPiNubaoQz3FuT3zuydKtCUgQ96PZ9W3Gk8Z
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -137,42 +137,81 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The CPU bus fabric runs from the CPU rail, whose level the CPU CPR sets
-for the fabric rate.
+On MSM8996, MSM8998 and SDM630/SDM660 the A5xx GPU runs from a rail
+whose voltage follows the GPU frequency, scaled by a CPR controller, and
+the GPU OPPs also need a level on MX. The binding allows a single power
+domain, so the GPU node can describe only GX.
 
-Allow the CBF to reference its CPR domain, an OPP table mapping the
-fabric rates to CPR levels, and the speed bin fuse selecting which of
-those rates the part supports.
+Allow the A508, A509, A512, A530 and A540 to list the GX power domain
+together with the CPR performance domain of their rail and the MX
+domain, named, and require the names when more than one domain is
+listed: the driver looks GX up by name. Keep a single domain for every
+other Adreno.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- .../devicetree/bindings/clock/qcom,msm8996-cbf.yaml         | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ .../devicetree/bindings/display/msm/gpu.yaml       | 41 +++++++++++++++++++++-
+ 1 file changed, 40 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/devicetree/bindings/clock/qcom,msm8996-cbf.yaml b/Documentation/devicetree/bindings/clock/qcom,msm8996-cbf.yaml
-index 0dfbd8c4d465..09db7bed59c1 100644
---- a/Documentation/devicetree/bindings/clock/qcom,msm8996-cbf.yaml
-+++ b/Documentation/devicetree/bindings/clock/qcom,msm8996-cbf.yaml
-@@ -33,6 +33,19 @@ properties:
-   '#interconnect-cells':
-     const: 1
+diff --git a/Documentation/devicetree/bindings/display/msm/gpu.yaml b/Documentation/devicetree/bindings/display/msm/gpu.yaml
+index 3c90a09febe7..4142c78d5160 100644
+--- a/Documentation/devicetree/bindings/display/msm/gpu.yaml
++++ b/Documentation/devicetree/bindings/display/msm/gpu.yaml
+@@ -96,7 +96,12 @@ properties:
+     type: object
  
-+  operating-points-v2: true
+   power-domains:
+-    maxItems: 1
++    minItems: 1
++    maxItems: 3
 +
-+  opp-table:
-+    type: object
++  power-domain-names:
++    minItems: 1
++    maxItems: 3
+ 
+   zap-shader:
+     type: object
+@@ -297,6 +302,40 @@ allOf:
+             - const: core
+               description: GPU Core clock
+ 
++  - if:
++      properties:
++        compatible:
++          contains:
++            pattern: '^qcom,adreno-5(08|09|12|30|40)\.[0-9]+$'
++    then:
++      properties:
++        power-domains:
++          minItems: 1
++          items:
++            - description: GX power domain
++            - description: CPR performance domain of the GPU rail
++            - description: MX performance domain
++        power-domain-names:
++          minItems: 1
++          items:
++            - const: gx
++            - const: cpr
++            - const: mx
++      if:
++        properties:
++          power-domains:
++            minItems: 2
++        required:
++          - power-domains
++      then:
++        required:
++          - power-domain-names
++    else:
++      properties:
++        power-domains:
++          maxItems: 1
++        power-domain-names: false
 +
-+  power-domains:
-+    maxItems: 1
-+    description: CPR domain scaling the CPU rail with the fabric rate
-+
-+  nvmem-cells:
-+    maxItems: 1
-+    description: Speed bin fuse selecting the fabric rates of the part
-+
- required:
-   - compatible
-   - reg
+   - if:
+       properties:
+         compatible:
 
 -- 
 2.47.3
