@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797582358;
-	b=XwAd7l3AdUU7CLqDBge69r8ZdQ5h8lhapSHwrfitXQhwuYM+GRGuVAk19reEJgskgWLr
-	 7OdbHk6hTSx7pRT4Nh1V2T5LvhgF4yCsuqRo1UoTeuiu7MqlSGEmSsnNoL0jr6bRWiKhj
-	 X1juHRQKaBfuq5H1PQzEBDOGiHCACKJjdiUpP2Qtjs1MXzX3fturnVa5VPHkV/cyebLk9
-	 ZeVC8bII4HfllbHpt/LpPXbdLj7QCjBbh66sZENxUbEzU0d71VSIpurBa7YtE+V2RDZZ5
-	 x+FISxPuc99cZPHunR03qoEokb4KtmOKU5Sa5FW5OFbKSpKfct7LJgFYuGj86IEq+SA==
+	t=1797582366;
+	b=IApfBsZYLhXZ+G+5aKmP0ubXN3ngvLc/TRLkgGYQnoaxb6SN+k6JHzRszntxV068Vvdn
+	 u7Y1ojz0dC5EoWTx3vp4f29XUQVCNC70lz32pECXmK2SAdZinLhc+oQzcc6rgMB1JjVtf
+	 +pPamiHnvYcGZc3lHyeLyn0WCEQ8qGXzX9Z8wc1WsZWCa1+yDtz33Yf62da1V2Q9eVGZQ
+	 JdTk1CLqFEJPhoQSemWXIS+05lYYmaev7jTa4kETjdNCPZxITdHZIveOEmvxLuCCsL0Jw
+	 PR+5LCUpcVYSAsObuSz2XN325EkqtwV4AuALrobBsecO8alPPl5METe8E5MulUDrMEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797582358;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582366;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
@@ -16,91 +16,91 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
 	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=k6VnyTbD/yiL2DBD+kHRnuIQXNKeJxunFe6GOLec2MU=;
-	b=bSCtdY4mOGchUswA7Wu3cWTB52ASyyRDAKTyN8r+Q7Zh7DXQRmY7000CWekQY1sWVzb7
-	 UzoZprajYVXmLbi1HhqjhLtu/9t2nAy5GwLfXYYdV4yTL7s6AwjEIFsAXWCyYoN3DTe+Q
-	 6y23izZbJIAvuY6m5Z+Ya/6hQEFJtR9RIxuJ39pcaoXwwclN/Z1JmA6wSQJM609dkk5po
-	 S+iMyhAEnkZH6bKP1ylbIylAaXRBESVa7pJ3BBmsr1xNFg4ZChAmMYquG5uiaUAuiPK3x
-	 hnK0DLXUgh+dVqTtYZhzAcS+QsabRMSsOKpzZ+/Rvc1nqedxSwiRG/IyxHYtsxnyaRA==
+	bh=01pkqG6JHoUos8sbTOZhs9b+oAVq7Q40dKD0YmOKbbA=;
+	b=ywNj98ZtmOVuVcDyqfnbskU3MWXkfvzpHzDvK6GYbxiFgjhNhkCVlVxtE70ueW5oUVF+
+	 ZyetgHKz/SJ+ng2iVcEDQUcpkCqLQnkGvirqRtgqAZ2SKL2/1p2xCfPz1ZoHByRJtLJY7
+	 LD1bR3+TP7MidPMWaNx1n5y2yrrc3oSXVpErIXPCTAZPmShV+Hy8wPbz6EIBmVGkoJHKO
+	 aQJmXI4DZyr5ZRFZExzhV4KB9z9EPIqLnwuXSDStWGjxlq3pxpYTNzt/GVVOF1OSlRmYf
+	 3d1yZ+12JIbliZQRzhg1JInNrQF+M6IgC5uQ8SsWv9m2NZTT3OHo12n/eliX0U4EwBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UNRmXiI5;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GxTXwwL4;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EHMXnkYq;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dcU094Di;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5619606A332
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 08:25:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5619606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90D7D606A32D
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 08:26:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90D7D606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UNRmXiI5;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GxTXwwL4
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EHMXnkYq;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dcU094Di
 Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7Q8EA1844802
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 08:25:56 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7Pveb1844570
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 08:26:03 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=k6VnyTbD/yi
-	L2DBD+kHRnuIQXNKeJxunFe6GOLec2MU=; b=UNRmXiI5MJ8JIPudVzZMpkJInqL
-	a9HeqjIK18MVpthynd6c/840NgQkWzKwjVoWqaCR7ZqnkYF9D1yG+NJAZ492lfyq
-	xzmVNN6dp7TYIfMlHtjYfukNQeAPyqRib5nehtCYnHGxKd2KyvWKa7+RNBeF/SCQ
-	i8lpJNhanjtaKMHGiHFjhyQ6dWUd/9g29mg1KutpDJ/yPbi1XR1QPSVVz/gwVkYy
-	TS8+PYD3oV+KaJp6MefVnx/7jt5TPuF/hK7qq4R+SQDIhaL+uA08m8XXe2ZN/2mZ
-	B2XS2AD306vGeBZnUiBZw9CrvvdZdZspunKTreYLFkeCF71Lr2L3VcSdZsA==
+	:mime-version:references:subject:to; s=qcppdkim1; bh=01pkqG6JHoU
+	os8sbTOZhs9b+oAVq7Q40dKD0YmOKbbA=; b=EHMXnkYqGxu2tibuqcy++6Z2keF
+	8jVEFZoLeSrWp104I1IevL3vrOisnE3FiQY6PDAyoGWwn/DX21ZB7Rv/rvz46w1F
+	kvWZ/LwDFpls/mLCE/9ZFW2aI3DDK5AkV3wqhYQ7Qg8MB6T+8GcechpB9WhCurJJ
+	7GFOkjSav15kDD2Moa04y10xp60CyzOCHyuTbB2ILf6n/sJo5Eb1pfZ0rXhGz8Xe
+	ivNha/TQO6TSg7OyCPoGcygvGN/m2t1pJG5N7dEn9EVeKcfmZVSrI8OZzsrHmXLv
+	R3SDHNzaawEC5AKdCclSbatxP7YOU9UhnU51nbxeSLx62nC5FYEjMh8c/tw==
 Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyfp0gmw-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyfp0gnm-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 08:25:56 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-389f9f0bdaaso4028982eec.1
-        for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 00:25:56 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 08:26:03 +0000 (GMT)
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-341eff9e381so2644284eec.1
+        for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 00:26:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797582356; x=1798187156; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797582362; x=1798187162; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=k6VnyTbD/yiL2DBD+kHRnuIQXNKeJxunFe6GOLec2MU=;
-        b=GxTXwwL47ffbN7jAobejzGCwl7AIovEZXCIVRvKiAx3n7VV/fL27B5ZDCUEtU4gLil
-         ykC6miDgzKlYi809IDmwBepfoi93qsMPo4h8DVwJVWWyFqxR6QJnRUwpXeduyAzaaSaU
-         cYBOaKYBgVFnfX3KQfy6IbdiBhr2CxGAVGTp/qxOCD9wb0J5CrhMvZlcQelEARG1MeLk
-         4o1JK5s85JL9j8rDoASuGzokVreM1WBinD2a8Wi8ti9r84TL+6tC/q1PcaY5icMMxtpR
-         31GvyDN8eTVPncOFtTUsq8R4EbuPtFygCjLAXqn5xLywBcclPv7CIigrdzBdSliaMoA5
-         jkGw==
+        bh=01pkqG6JHoUos8sbTOZhs9b+oAVq7Q40dKD0YmOKbbA=;
+        b=dcU094DigmBVIBoa8NpyXqY2LRfJA1Bg4OqSlY2Zpv8NvhGA6kRtp9MABuEHlKFBDj
+         MqrhLUvY9zcYvdrQeJHZm2dMacnf64xduQILCbVx5hknV9jRpoyto6g/dMotrG5ZQRtv
+         qB8w0A4ZEEWzGKm5PmnQHonQRMOX6wFmtDClDinNZuEQlD0tvoRJ+anOEGS7twE45mRW
+         cxgVd5MKgtB2LxGR+sHa6sPtLvl7K1ppG6jFm+bY2crTEy8U2Ybg4tTxWQtHgaW1koN8
+         FFEY4btT0ku78sUoJ5xXPnY7HiCTEHvApDjtWSq4PcvE9J9p3JmongCONQ8uKGQSf0KR
+         ItLw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797582356; x=1798187156;
+        d=1e100.net; s=20260707; t=1797582362; x=1798187162;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=k6VnyTbD/yiL2DBD+kHRnuIQXNKeJxunFe6GOLec2MU=;
-        b=SwPnwNgqSg6xkxH+bSF39m0gITqUZZW3Nb5jadcQ4wq5OFfIacrK09YT9737pHILmT
-         scPNcEhARAWHoVwjsZ55vESXnW0V7jvMjD53eLEjXi3Ue9bO0BWh3Y1e67lL4kOlYi3q
-         XiRmhw6DQzLI4NIIT05tawtFr2Yu2lAvNWbHhqi8ciWjLERItKZ1hLEsUyzGKJ7sI4Cg
-         4fb349VQ0KT9vPl9Nv1XLyYA2oRBGnAxeM9R/7Js8DSOVqMuULuQ6mJZiy/gBD/dDz5s
-         6YDfIm/q1GapTdUAS8mXOYZyLWXRH7aeDHJhWPgMZSCQW9XHCZi3Yws+4ix413xq+DVt
-         L42A==
-X-Forwarded-Encrypted: i=1; AL+hErG29txrobpFjA25wbiK6X8YSLUsSZ8JHOR/e0dRwQA/Jq9Rin25UE+9fMJHFzmbogxUkACGe0iBXr8oTeeJ@vger.kernel.org
-X-Gm-Message-State: AB4q+uEOaiV7/ivhX4pkBaeJfjFUh8xKVb3qIZpzcdaUKflHMvZwc++d
-	vVT5RmmpCF8YbyTkhIcIS5MkS5scrDFJe1yQwJ9GShExxO6JclmXOMhCjqUq+VFiTYacKdTc/aj
-	PubdalA3VUYUeBtuXU0UTSQA6b7QKlsGBATk9SnJZv1YHac3E3KS9+kpYNvuh/XQH9xv+
-X-Gm-Gg: AZFdTZdfNNzD/+D0imbQ+7VqkMHBK1B5a3X9BAaSSSPKM2gAzWFr3LHbyWOa2ZX/8JY
-	U4TGeb3G7nwRe9I/fzLRduQx1uGi2UFWhiCM9YtbrCkSfUciPijb+yJrMlL4lqKS4t9WzVhn3Ss
-	XiehgCRhVbzRCrnJJVm2+riEDD8jLXx/V10cSm0adVFkW2WIqoVV/KlKFDZ0f6R+gc2oK2lIFSI
-	C4KsDPsU5RXxIExC0w1T4xOqeL4NvJVf/AK4zI081t+FDxIwjmKXTCQ8GZ9uhjxq2bWT8ibHIjK
-	qumpSMVej/crBgAwGBIgxb9L9kxoAL655YhEjOxD+7KhiwkNLMNvQQLIzErBW+Ov5leO9Q1UlVP
-	PUadv6wCfOFxxd3eSLUXOtlZakPvQRS/khDMMk71bcYe19XBB3L16QjBzKaMsRn5tKQJRU+ph8Y
-	6m0ZdB6YNJmtPzEds6bEyjSs3Lxfp77JgoXx/IykSPmI4=
-X-Received: by 2002:a05:7300:a484:b0:38a:4c47:feca with SMTP id 5a478bee46e88-38a725c8abamr6160175eec.16.1797582355669;
-        Fri, 18 Dec 2026 00:25:55 -0800 (PST)
-X-Received: by 2002:a05:7300:a484:b0:38a:4c47:feca with SMTP id 5a478bee46e88-38a725c8abamr6160157eec.16.1797582355080;
-        Fri, 18 Dec 2026 00:25:55 -0800 (PST)
+        bh=01pkqG6JHoUos8sbTOZhs9b+oAVq7Q40dKD0YmOKbbA=;
+        b=DH2Et0oV1PYyiRoWIWrGFKCOCwBpmN+C3rbLGC0SOnXRMocoZfdkbxJ3ivb+PU09Cz
+         vC9VQo1hvFFwagN9VgVBpEpEJBRGLLSff5B5Pz6YDJeSkljePHEshui5TDepHmH8tk72
+         +PAsIilsH8SYdBsBlHN+nsPIySzpB/wpRPPqH8+3g38y3iqdZpkvrWLtU7WESByUeXXz
+         ch3lK5bJRqPnRbFNU7P8OpBvuVyzZbVkF/ZhbYdQLGgbWxNnlFM3qIC8j0E0tGV/QsCm
+         UaLiqF8mAjrFdumZCy/Q1/qU3E2JZb2DvZ6KnaVG+50WYMJAzn12xk8CwmlWF6coPPNA
+         ozww==
+X-Forwarded-Encrypted: i=1; AL+hErHS3V6bIhTgEtdYLsGruKhhz0BnxpSVkEe2ZaDwVGpqlIhtyiUvRndgfZW2ARg5bO8UAcs16Qg0Uh3fsUMt@vger.kernel.org
+X-Gm-Message-State: AB4q+uE3+rTzUg1wxtVCX3Uw+Xl+PuXHhkz8StVgGCkUehsdnsw6HRaO
+	cvY7edOeQp4rD5DEg7awzk+v+4sRbuf8Scx+QbEXXrpaEdEZLG2rjt0OgJSAZyX6yAo0D9/lA44
+	LU6PbVcWXrobg83/6cjgV/FJT2DgFECilDW8fnxh8bnYztBebagMWydfWBIInZBh6DgRI
+X-Gm-Gg: AZFdTZcWNuZMfiN7JJfcb+vWxJjEyp7ufH8QvXaGNTPjvXl9R8pTWHQKsEAgMukOLr6
+	mid23s3Wy7c6UIaFu/4+lVIup9L765RGl3p4i1UTZC8r2egCam8CrbxHs01T+dEaZ/ne+Et5BU9
+	OiagdAJ48J/zaJhWG4AOjm5xJihMxfBk964Pt/su71fePZ2zM6V6w4/vTe4KVkSpI2JnBWs0a1c
+	fG2eA+avrCe/zLP0AjW0AnJoZYUUnIAuyIBG+q9FO/Swe1X4UABYv3BMn5fOJUyFLH0oHJSTP8L
+	Ac7r6of5YAmPKj/HSJKnBGLFUsGOHizW91gGvcXDoClKqGi/9YM1PNpLvUVHTuK8zKhvMH0IoAk
+	o/wa4Eake0tDPRfcSRMIoAC1+xVkp7SstXXdOKSToPS/BvCip3gCQKGtgW6C+br3RvaiAYh+3FK
+	EnbWFbvMz2UKP6CQyRGt4HElWUpXZ5CEa9bkFGQencVsA=
+X-Received: by 2002:a05:7300:7b91:b0:386:b0ea:327d with SMTP id 5a478bee46e88-38a72595e31mr5971445eec.5.1797582361501;
+        Fri, 18 Dec 2026 00:26:01 -0800 (PST)
+X-Received: by 2002:a05:7300:7b91:b0:386:b0ea:327d with SMTP id 5a478bee46e88-38a72595e31mr5971392eec.5.1797582360576;
+        Fri, 18 Dec 2026 00:26:00 -0800 (PST)
 Received: from QCOM-aGQu4IUr3Y.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a60b81sm29267944eec.22.2026.12.18.00.25.50
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a60b81sm29267944eec.22.2026.12.18.00.25.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 00:25:54 -0800 (PST)
+        Fri, 18 Dec 2026 00:26:00 -0800 (PST)
 From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>
 Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
@@ -110,12 +110,11 @@ Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
         Bartosz Golaszewski <brgl@kernel.org>,
         Jie Gan <jie.gan@oss.qualcomm.com>, devicetree@vger.kernel.org,
         linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
         Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Subject: [PATCH v8 1/2] dt-bindings: arm: qcom,coresight-ctcu: add Nord
-Date: Fri, 18 Dec 2026 16:25:26 +0800
-Message-ID: <20261218082531.536405-2-shengchao.guo@oss.qualcomm.com>
+Subject: [PATCH v8 2/2] arm64: dts: qcom: nord: add CoreSight debug nodes
+Date: Fri, 18 Dec 2026 16:25:27 +0800
+Message-ID: <20261218082531.536405-3-shengchao.guo@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261218082531.536405-1-shengchao.guo@oss.qualcomm.com>
 References: <20261218082531.536405-1-shengchao.guo@oss.qualcomm.com>
@@ -129,24 +128,24 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: FXeC0sF8-9Ggoyh3gPn1EIOZBGvYqVVV
-X-Proofpoint-ORIG-GUID: FXeC0sF8-9Ggoyh3gPn1EIOZBGvYqVVV
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzMyBTYWx0ZWRfX0KrElu0C/gOl
- gChoIgyZ5JI37vyTagm2XPu4bocITgITzkcie19q6kgcgxAHfNkNcWHtDKqwJfm1DLAlwtFbO5s
- H54pEl0na3m74bkzsdLSVCkJQtVzevIvPMDw6xZrejzy/GAWZuV5DKc3SsmqzBZAkBKb2wgSACd
- KH16Ar6jAstdR6GXnrVXvH9WJh20iBoP0pwyYsEAvaB1mPXwUQAOBLEzJEpQVW8qPNoSp/NGEwi
- J/TwpMZarR3CWe8QbFZ9qMYrtPnFFQLzqKPJJfnaTHBdzhxvdah0NEyi1MCR9snE3b4ZJViKe0x
- 7WrJB+QUbgK/lOikXTUyiutzG03buEE1Hm2sYRnldPk+IB24bB8fsIGXWQmIi2p/we8mEVq6uXF
- M+FEE4aS1PKcGK7sfoNDv94WCPH06yNzoXlvg5y4RdFXVPszN9H3cMZFHGUVxXd0zQu7GUqN1WH
- a3gjVZNwnPYoDsQeiRg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzMyBTYWx0ZWRfX+qzs0DdEY0AC
- XWxDCz4wzcSAvtP0wMLWrKQ/0DeciGcOnlrRRzN5OlfeGR1rr61yVsWxloufGcfxVOUY+uUK1AV
- h5PGIhsaDAfxebqUKdAxiHbCMzuBJI8=
-X-Authority-Analysis: v=2.4 cv=U60Hnuru c=1 sm=1 tr=0 ts=6b24ee14 cx=c_pps
+X-Proofpoint-GUID: _Iw6N0JN9-2D8waIODuuEn7gEK5RHA2Z
+X-Proofpoint-ORIG-GUID: _Iw6N0JN9-2D8waIODuuEn7gEK5RHA2Z
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzMyBTYWx0ZWRfX4uDp66AJdXZE
+ CdVmx5iDtsXiZP0IVfDIoyn11Fi1sp+hzSJSxhJqc85F3kISl1mDIPDVjZmK8P1KePTMCUcNiTh
+ Wx+UI7wqmAPrOVyIx9TtqAN5mkd8Gco/tiJdylmkXIQNyxbiSTEkt1GHI5BZeQTzaQPdY2vrQrU
+ vCN2pjaO/tOCYO8tWn1KOSAz1CcObOSVVMh3ZtQNxTN7FzrcKMkCx6OAqOeHivP7p7ZbeAN0NLk
+ Vovd5NHLWZ2662dni5u3eeJ5YDmIMekvekjbJVnLlGbSk3WhwlOl34R5czkHteQhlZDKL4Uxf+H
+ C+5yXgXUFIJxXqHOl3UHt7ry3T2NzxFfJzP/C9n54O5OgNMUn3aAAloXgsj13qCtYlD+wbGa5o8
+ gnqx8d/gFvenf40rS0QWy44MTYGUcZ0z8Zusn8jKfUVaGpbS6yJvxQo2Mn0xG5FDoAkxLFviW1r
+ 25j2U+F7qY17DniI3Pg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzMyBTYWx0ZWRfXwB0akBzv9sik
+ Hye05pK2HaBhcQd9NETh7Eta39v1DO5yAvDb0wN3UDpEI4rHlnq9Kr3myQpde1XqIWTUOYid8uv
+ cW4JhA3ES7j/ni1aNlOndM6zKpb2y3k=
+X-Authority-Analysis: v=2.4 cv=U60Hnuru c=1 sm=1 tr=0 ts=6b24ee1b cx=c_pps
  a=Uww141gWH0fZj/3QKPojxA==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
  a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
- a=Pbp3yVwj6iIoPtAh08QA:9 a=PxkB5W3o20Ba91AHUih5:22
+ a=CobPXiU9YXBfPT5qYScA:9 a=HmN_9sFCt2urhdPv:21 a=PxkB5W3o20Ba91AHUih5:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
@@ -159,30 +158,3131 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
 
 From: Jie Gan <jie.gan@oss.qualcomm.com>
 
-The CTCU device for nord shares the same configurations as SA8775p. Add
-a fallback to enable the CTCU for nord to utilize the compatible of the
-SA8775p.
+Add the CoreSight trace topology for the Qualcomm Nord SoC: CTCU, STM,
+TPDM/TPDA sources and aggregators, funnels, replicators, TMC ETR/ETF
+sinks, TNoC/ITNoC nodes and per-subsystem CTIs. This wires up trace
+sources for SOCCP, BCV/IMH/DPM, GCC, QM, DL_NOC, the CDSP NSP0-3
+clusters, DLMM, EVA, MDSS0/1, LPASS and the AOSS SWAO priority TPDMs,
+plus the DDR0-3 channel and LLCC TPDMs, all funneled through the
+tn_ag aggregator into the main CoreSight funnel and out to the AOSS
+sink.
 
 Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Acked-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 ---
- Documentation/devicetree/bindings/arm/qcom,coresight-ctcu.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ arch/arm64/boot/dts/qcom/nord.dtsi | 3077 ++++++++++++++++++++++++++++
+ 1 file changed, 3077 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/arm/qcom,coresight-ctcu.yaml b/Documentation/devicetree/bindings/arm/qcom,coresight-ctcu.yaml
-index 335a8e1a5a9e..1d5bf79f4984 100644
---- a/Documentation/devicetree/bindings/arm/qcom,coresight-ctcu.yaml
-+++ b/Documentation/devicetree/bindings/arm/qcom,coresight-ctcu.yaml
-@@ -31,6 +31,7 @@ properties:
-           - enum:
-               - qcom,glymur-ctcu
-               - qcom,kaanapali-ctcu
-+              - qcom,nord-ctcu
-               - qcom,qcs8300-ctcu
-               - qcom,shikra-ctcu
-               - qcom,sm8750-ctcu
+diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/qcom/nord.dtsi
+index ed6ef7bdc496..3d40ba850956 100644
+--- a/arch/arm64/boot/dts/qcom/nord.dtsi
++++ b/arch/arm64/boot/dts/qcom/nord.dtsi
+@@ -348,6 +348,18 @@ domain_ss3: domain-sleep-0 {
+ 		};
+ 	};
+ 
++	eud-sink {
++		compatible = "arm,coresight-dummy-sink";
++
++		in-ports {
++			port {
++				eud_in: endpoint {
++					remote-endpoint = <&aoss_rep0_out1>;
++				};
++			};
++		};
++	};
++
+ 	firmware: firmware {
+ 		scm {
+ 			compatible = "qcom,scm-nord",
+@@ -375,6 +387,20 @@ cpu_perf: protocol@13 {
+ 		};
+ 	};
+ 
++	hpass-stm {
++		compatible = "arm,coresight-dummy-source";
++		label = "hpass_stm";
++		arm,static-trace-id = <25>;
++
++		out-ports {
++			port {
++				lpass_stm_out: endpoint {
++					remote-endpoint = <&lpass_tn_in18>;
++				};
++			};
++		};
++	};
++
+ 	memory@80000000 {
+ 		device_type = "memory";
+ 		/* Size will be updated by bootloader */
+@@ -2607,6 +2633,2937 @@ tlmm: pinctrl@f100000 {
+ 			wakeup-parent = <&pdc>;
+ 		};
+ 
++		ctcu@10001000 {
++			compatible = "qcom,nord-ctcu", "qcom,sa8775p-ctcu";
++			reg = <0x0 0x10001000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb";
++
++			in-ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@0 {
++					reg = <0>;
++
++					ctcu_in0: endpoint {
++						remote-endpoint = <&qdss_etr0_out_ctcu>;
++					};
++				};
++
++				port@1 {
++					reg = <1>;
++
++					ctcu_in1: endpoint {
++						remote-endpoint = <&qdss_etr1_out_ctcu>;
++					};
++				};
++			};
++		};
++
++		stm@10002000 {
++			compatible = "arm,coresight-stm", "arm,primecell";
++			reg = <0x0 0x10002000 0x0 0x1000>,
++			      <0x0 0x16000000 0x0 0x180000>;
++			reg-names = "stm-base",
++				    "stm-stimulus-base";
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++
++			out-ports {
++				port {
++					qdss_stm_out: endpoint {
++						remote-endpoint = <&qdss_funnel_in7>;
++					};
++				};
++			};
++		};
++
++		tpda@10004000 {
++			compatible = "qcom,coresight-tpda", "arm,primecell";
++			reg = <0x0 0x10004000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++
++			in-ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@1 {
++					reg = <1>;
++
++					qdss_tpda_in1: endpoint {
++						remote-endpoint = <&qdss_tpdm1_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					qdss_tpda_out: endpoint {
++						remote-endpoint = <&qdss_funnel_in6>;
++					};
++				};
++			};
++		};
++
++		tpdm@1000f000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x1000f000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_spdm";
++
++			qcom,cmb-element-bits = <32>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					qdss_tpdm1_out: endpoint {
++						remote-endpoint = <&qdss_tpda_in1>;
++					};
++				};
++			};
++		};
++
++		funnel@10041000 {
++			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
++			reg = <0x0 0x10041000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++
++			in-ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@0 {
++					reg = <0>;
++
++					qdss_funnel_in0: endpoint {
++						remote-endpoint = <&tn_ag_out>;
++					};
++				};
++
++				port@6 {
++					reg = <6>;
++
++					qdss_funnel_in6: endpoint {
++						remote-endpoint = <&qdss_tpda_out>;
++					};
++				};
++
++				port@7 {
++					reg = <7>;
++
++					qdss_funnel_in7: endpoint {
++						remote-endpoint = <&qdss_stm_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					qdss_funnel_out: endpoint {
++						remote-endpoint = <&aoss_funnel_in7>;
++					};
++				};
++			};
++		};
++
++		replicator@10046000 {
++			compatible = "arm,coresight-dynamic-replicator", "arm,primecell";
++			reg = <0x0 0x10046000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++
++			in-ports {
++				port {
++					qdss_rep0_in: endpoint {
++						remote-endpoint = <&aoss_rep1_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					qdss_rep0_out: endpoint {
++						remote-endpoint = <&qdss_rep1_in>;
++					};
++				};
++			};
++		};
++
++		tmc@10048000 {
++			compatible = "arm,coresight-tmc", "arm,primecell";
++			reg = <0x0 0x10048000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			iommus = <&apps_smmu_0 0x1860 0x0>;
++
++			arm,scatter-gather;
++
++			in-ports {
++				port {
++					qdss_etr0_in: endpoint {
++						remote-endpoint = <&qdss_rep1_out0>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					qdss_etr0_out_ctcu: endpoint {
++						remote-endpoint = <&ctcu_in0>;
++					};
++				};
++			};
++		};
++
++		replicator@1004e000 {
++			compatible = "arm,coresight-dynamic-replicator", "arm,primecell";
++			reg = <0x0 0x1004e000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++
++			in-ports {
++				port {
++					qdss_rep1_in: endpoint {
++						remote-endpoint = <&qdss_rep0_out>;
++					};
++				};
++			};
++
++			out-ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@0 {
++					reg = <0>;
++
++					qdss_rep1_out0: endpoint {
++						remote-endpoint = <&qdss_etr0_in>;
++					};
++				};
++
++				port@1 {
++					reg = <1>;
++
++					qdss_rep1_out1: endpoint {
++						remote-endpoint = <&qdss_etr1_in>;
++					};
++				};
++			};
++		};
++
++		tmc@1004f000 {
++			compatible = "arm,coresight-tmc", "arm,primecell";
++			reg = <0x0 0x1004f000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			iommus = <&apps_smmu_0 0x1880 0x0>;
++
++			arm,scatter-gather;
++
++			in-ports {
++				port {
++					qdss_etr1_in: endpoint {
++						remote-endpoint = <&qdss_rep1_out1>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					qdss_etr1_out_ctcu: endpoint {
++						remote-endpoint = <&ctcu_in1>;
++					};
++				};
++			};
++		};
++
++		itnoc@11500000 {
++			compatible = "qcom,coresight-itnoc";
++			reg = <0x0 0x11500000 0x0 0x3400>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb";
++
++			in-ports {
++				port {
++					soccp_tn_in: endpoint {
++						remote-endpoint = <&soccp_tpdm_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					soccp_tn_out: endpoint {
++						remote-endpoint = <&tn_ag_in75>;
++					};
++				};
++			};
++		};
++
++		tpdm@11504000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x11504000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_soccp";
++
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					soccp_tpdm_out: endpoint {
++						remote-endpoint = <&soccp_tn_in>;
++					};
++				};
++			};
++		};
++
++		tpdm@11528000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x11528000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_bcv";
++
++			qcom,cmb-element-bits = <32>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					mm_rscc_tpdm0_out: endpoint {
++						remote-endpoint = <&mm_rscc_tpda_in0>;
++					};
++				};
++			};
++		};
++
++		tpdm@11529000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x11529000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_imh";
++
++			qcom,cmb-element-bits = <32>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					mm_rscc_tpdm1_out: endpoint {
++						remote-endpoint = <&mm_rscc_tpda_in1>;
++					};
++				};
++			};
++		};
++
++		tpdm@1152a000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x1152a000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_dpm";
++
++			qcom,cmb-element-bits = <32>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					mm_rscc_tpdm2_out: endpoint {
++						remote-endpoint = <&mm_rscc_tpda_in2>;
++					};
++				};
++			};
++		};
++
++		tpda@1152b000 {
++			compatible = "qcom,coresight-tpda", "arm,primecell";
++			reg = <0x0 0x1152b000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++
++			in-ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@0 {
++					reg = <0>;
++
++					mm_rscc_tpda_in0: endpoint {
++						remote-endpoint = <&mm_rscc_tpdm0_out>;
++					};
++				};
++
++				port@1 {
++					reg = <1>;
++
++					mm_rscc_tpda_in1: endpoint {
++						remote-endpoint = <&mm_rscc_tpdm1_out>;
++					};
++				};
++
++				port@2 {
++					reg = <2>;
++
++					mm_rscc_tpda_in2: endpoint {
++						remote-endpoint = <&mm_rscc_tpdm2_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					mm_rscc_tpda_out: endpoint {
++						remote-endpoint = <&tn_ag_in8>;
++					};
++				};
++			};
++		};
++
++		tpdm@1153c000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x1153c000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_gcc";
++
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					gcc_tpdm_out: endpoint {
++						remote-endpoint = <&tn_ag_in56>;
++					};
++				};
++			};
++		};
++
++		tpdm@115a5000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x115a5000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_tn_ag_0";
++
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					tn_ag_tpdm0_out: endpoint {
++						remote-endpoint = <&tn_ag_in0>;
++					};
++				};
++			};
++		};
++
++		tpdm@115a6000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x115a6000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_tn_ag_1";
++
++			qcom,cmb-element-bits = <64>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					tn_ag_tpdm1_out: endpoint {
++						remote-endpoint = <&tn_ag_in1>;
++					};
++				};
++			};
++		};
++
++		tpdm@115a7000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x115a7000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_tn_ag_2";
++
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					tn_ag_tpdm2_out: endpoint {
++						remote-endpoint = <&tn_ag_in37>;
++					};
++				};
++			};
++		};
++
++		tpdm@115a8000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x115a8000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_tn_ag_3";
++
++			qcom,cmb-element-bits = <64>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					tn_ag_tpdm3_out: endpoint {
++						remote-endpoint = <&tn_ag_in44>;
++					};
++				};
++			};
++		};
++
++		tpdm@115a9000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x115a9000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_tn_ag_4";
++
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					tn_ag_tpdm4_out: endpoint {
++						remote-endpoint = <&tn_ag_in47>;
++					};
++				};
++			};
++		};
++
++		tpdm@115aa000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x115aa000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_tn_ag_5";
++
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					tn_ag_tpdm5_out: endpoint {
++						remote-endpoint = <&tn_ag_in51>;
++					};
++				};
++			};
++		};
++
++		tpdm@115ab000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x115ab000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_tn_ag_6";
++
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					tn_ag_tpdm6_out: endpoint {
++						remote-endpoint = <&tn_ag_in65>;
++					};
++				};
++			};
++		};
++
++		tpdm@115ac000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x115ac000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_tn_ag_7";
++
++			qcom,cmb-element-bits = <64>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					tn_ag_tpdm7_out: endpoint {
++						remote-endpoint = <&tn_ag_in66>;
++					};
++				};
++			};
++		};
++
++		tpdm@115ad000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x115ad000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_tn_ag_8";
++
++			qcom,cmb-element-bits = <32>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					tn_ag_tpdm8_out: endpoint {
++						remote-endpoint = <&tn_ag_in67>;
++					};
++				};
++			};
++		};
++
++		tpdm@115ae000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x115ae000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_tn_ag_9";
++
++			qcom,cmb-element-bits = <32>;
++			qcom,cmb-msrs-num = <32>;
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					tn_ag_tpdm9_out: endpoint {
++						remote-endpoint = <&tn_ag_in68>;
++					};
++				};
++			};
++		};
++
++		tpdm@115af000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x115af000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_tn_ag_10";
++
++			qcom,cmb-element-bits = <64>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					tn_ag_tpdm10_out: endpoint {
++						remote-endpoint = <&tn_ag_in69>;
++					};
++				};
++			};
++		};
++
++		tpdm@115b0000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x115b0000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_tn_ag_11";
++
++			qcom,cmb-element-bits = <64>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					tn_ag_tpdm11_out: endpoint {
++						remote-endpoint = <&tn_ag_in70>;
++					};
++				};
++			};
++		};
++
++		tpdm@115b1000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x115b1000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_tn_ag_12";
++
++			qcom,cmb-element-bits = <64>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					tn_ag_tpdm12_out: endpoint {
++						remote-endpoint = <&tn_ag_in71>;
++					};
++				};
++			};
++		};
++
++		tpdm@115b2000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x115b2000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_tn_ag_13";
++
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					tn_ag_tpdm13_out: endpoint {
++						remote-endpoint = <&tn_ag_in130>;
++					};
++				};
++			};
++		};
++
++		tpdm@115b3000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x115b3000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_tn_ag_14";
++
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					tn_ag_tpdm14_out: endpoint {
++						remote-endpoint = <&tn_ag_in131>;
++					};
++				};
++			};
++		};
++
++		tpdm@115b4000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x115b4000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_tn_ag_15";
++
++			qcom,cmb-element-bits = <32>;
++			qcom,cmb-msrs-num = <32>;
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					tn_ag_tpdm15_out: endpoint {
++						remote-endpoint = <&tn_ag_in135>;
++					};
++				};
++			};
++		};
++
++		tpdm@115b5000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x115b5000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_tn_ag_16";
++
++			qcom,cmb-element-bits = <32>;
++			qcom,cmb-msrs-num = <32>;
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					tn_ag_tpdm16_out: endpoint {
++						remote-endpoint = <&tn_ag_in136>;
++					};
++				};
++			};
++		};
++
++		tpdm@115b6000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x115b6000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_tn_ag_17";
++
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					tn_ag_tpdm17_out: endpoint {
++						remote-endpoint = <&tn_ag_in149>;
++					};
++				};
++			};
++		};
++
++		tn_ag: tn@115bc000 {
++			compatible = "qcom,coresight-tnoc", "arm,primecell";
++			reg = <0x0 0x115bc000 0x0 0x3c00>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++
++			arm,primecell-periphid = <0x000f0c00>;
++
++			in-ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@0 {
++					reg = <0>;
++
++					tn_ag_in0: endpoint {
++						remote-endpoint = <&tn_ag_tpdm0_out>;
++					};
++				};
++
++				port@1 {
++					reg = <1>;
++
++					tn_ag_in1: endpoint {
++						remote-endpoint = <&tn_ag_tpdm1_out>;
++					};
++				};
++
++				port@2 {
++					reg = <2>;
++
++					tn_ag_in2: endpoint {
++						remote-endpoint = <&dlmm_funnel_out>;
++					};
++				};
++
++				port@8 {
++					reg = <8>;
++
++					tn_ag_in8: endpoint {
++						remote-endpoint = <&mm_rscc_tpda_out>;
++					};
++				};
++
++				port@a {
++					reg = <0xa>;
++
++					tn_ag_in10: endpoint {
++						remote-endpoint = <&ddr0_tn_out>;
++					};
++				};
++
++				port@1f {
++					reg = <0x1f>;
++
++					tn_ag_in31: endpoint {
++						remote-endpoint = <&dlnoc_funnel_out>;
++					};
++				};
++
++				port@25 {
++					reg = <0x25>;
++
++					tn_ag_in37: endpoint {
++						remote-endpoint = <&tn_ag_tpdm2_out>;
++					};
++				};
++
++				port@26 {
++					reg = <0x26>;
++
++					tn_ag_in38: endpoint {
++						remote-endpoint = <&lpass_tn_out>;
++					};
++				};
++
++				port@2c {
++					reg = <0x2c>;
++
++					tn_ag_in44: endpoint {
++						remote-endpoint = <&tn_ag_tpdm3_out>;
++					};
++				};
++
++				port@2f {
++					reg = <0x2f>;
++
++					tn_ag_in47: endpoint {
++						remote-endpoint = <&tn_ag_tpdm4_out>;
++					};
++				};
++
++				port@33 {
++					reg = <0x33>;
++
++					tn_ag_in51: endpoint {
++						remote-endpoint = <&tn_ag_tpdm5_out>;
++					};
++				};
++
++				port@38 {
++					reg = <0x38>;
++
++					tn_ag_in56: endpoint {
++						remote-endpoint = <&gcc_tpdm_out>;
++					};
++				};
++
++				port@3d {
++					reg = <0x3d>;
++
++					tn_ag_in61: endpoint {
++						remote-endpoint = <&nsp1_funnel_out>;
++					};
++				};
++
++				port@3e {
++					reg = <0x3e>;
++
++					tn_ag_in62: endpoint {
++						remote-endpoint = <&nsp2_funnel_out>;
++					};
++				};
++
++				port@3f {
++					reg = <0x3f>;
++
++					tn_ag_in63: endpoint {
++						remote-endpoint = <&nsp3_funnel_out>;
++					};
++				};
++
++				port@41 {
++					reg = <0x41>;
++
++					tn_ag_in65: endpoint {
++						remote-endpoint = <&tn_ag_tpdm6_out>;
++					};
++				};
++
++				port@42 {
++					reg = <0x42>;
++
++					tn_ag_in66: endpoint {
++						remote-endpoint = <&tn_ag_tpdm7_out>;
++					};
++				};
++
++				port@43 {
++					reg = <0x43>;
++
++					tn_ag_in67: endpoint {
++						remote-endpoint = <&tn_ag_tpdm8_out>;
++					};
++				};
++
++				port@44 {
++					reg = <0x44>;
++
++					tn_ag_in68: endpoint {
++						remote-endpoint = <&tn_ag_tpdm9_out>;
++					};
++				};
++
++				port@45 {
++					reg = <0x45>;
++
++					tn_ag_in69: endpoint {
++						remote-endpoint = <&tn_ag_tpdm10_out>;
++					};
++				};
++
++				port@46 {
++					reg = <0x46>;
++
++					tn_ag_in70: endpoint {
++						remote-endpoint = <&tn_ag_tpdm11_out>;
++					};
++				};
++
++				port@47 {
++					reg = <0x47>;
++
++					tn_ag_in71: endpoint {
++						remote-endpoint = <&tn_ag_tpdm12_out>;
++					};
++				};
++
++				port@48 {
++					reg = <0x48>;
++
++					tn_ag_in72: endpoint {
++						remote-endpoint = <&qm_tpdm_out>;
++					};
++				};
++
++				port@4b {
++					reg = <0x4b>;
++
++					tn_ag_in75: endpoint {
++						remote-endpoint = <&soccp_tn_out>;
++					};
++				};
++
++				port@59 {
++					reg = <0x59>;
++
++					tn_ag_in89: endpoint {
++						remote-endpoint = <&ddr1_tn_out>;
++					};
++				};
++
++				port@6b {
++					reg = <0x6b>;
++
++					tn_ag_in107: endpoint {
++						remote-endpoint = <&ddr2_tn_out>;
++					};
++				};
++
++				port@82 {
++					reg = <0x82>;
++
++					tn_ag_in130: endpoint {
++						remote-endpoint = <&tn_ag_tpdm13_out>;
++					};
++				};
++
++				port@83 {
++					reg = <0x83>;
++
++					tn_ag_in131: endpoint {
++						remote-endpoint = <&tn_ag_tpdm14_out>;
++					};
++				};
++
++				port@87 {
++					reg = <0x87>;
++
++					tn_ag_in135: endpoint {
++						remote-endpoint = <&tn_ag_tpdm15_out>;
++					};
++				};
++
++				port@88 {
++					reg = <0x88>;
++
++					tn_ag_in136: endpoint {
++						remote-endpoint = <&tn_ag_tpdm16_out>;
++					};
++				};
++
++				port@89 {
++					reg = <0x89>;
++
++					tn_ag_in137: endpoint {
++						remote-endpoint = <&nsp0_funnel_out>;
++					};
++				};
++
++				port@95 {
++					reg = <0x95>;
++
++					tn_ag_in149: endpoint {
++						remote-endpoint = <&tn_ag_tpdm17_out>;
++					};
++				};
++
++				port@9f {
++					reg = <0x9f>;
++
++					tn_ag_in159: endpoint {
++						remote-endpoint = <&ddr3_tn_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					tn_ag_out: endpoint {
++						remote-endpoint = <&qdss_funnel_in0>;
++					};
++				};
++			};
++		};
++
++		tpdm@11684000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x11684000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_qm";
++
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					qm_tpdm_out: endpoint {
++						remote-endpoint = <&tn_ag_in72>;
++					};
++				};
++			};
++		};
++
++		tpdm@116f0000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x116f0000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_dl_noc_0";
++
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					dlnoc_tpdm0_out: endpoint {
++						remote-endpoint = <&dlnoc_tpda_in27>;
++					};
++				};
++			};
++		};
++
++		tpdm@116f1000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x116f1000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_dl_noc_1";
++
++			qcom,cmb-element-bits = <64>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					dlnoc_tpdm1_out: endpoint {
++						remote-endpoint = <&dlnoc_tpda_in28>;
++					};
++				};
++			};
++		};
++
++		tpda@116f4000 {
++			compatible = "qcom,coresight-tpda", "arm,primecell";
++			reg = <0x0 0x116f4000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++
++			in-ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@1b {
++					reg = <0x1b>;
++
++					dlnoc_tpda_in27: endpoint {
++						remote-endpoint = <&dlnoc_tpdm0_out>;
++					};
++				};
++
++				port@1c {
++					reg = <0x1c>;
++
++					dlnoc_tpda_in28: endpoint {
++						remote-endpoint = <&dlnoc_tpdm1_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					dlnoc_tpda_out: endpoint {
++						remote-endpoint = <&dlnoc_funnel_in>;
++					};
++				};
++			};
++		};
++
++		funnel@116f5000 {
++			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
++			reg = <0x0 0x116f5000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++
++			in-ports {
++				port {
++					dlnoc_funnel_in: endpoint {
++						remote-endpoint = <&dlnoc_tpda_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					dlnoc_funnel_out: endpoint {
++						remote-endpoint = <&tn_ag_in31>;
++					};
++				};
++			};
++		};
++
++		tpda@117c8000 {
++			compatible = "qcom,coresight-tpda", "arm,primecell";
++			reg = <0x0 0x117c8000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++
++			in-ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@0 {
++					reg = <0>;
++
++					nsp0_tpda_in0: endpoint {
++						remote-endpoint = <&nsp0_tpdm0_out>;
++					};
++				};
++
++				port@1 {
++					reg = <1>;
++
++					nsp0_tpda_in1: endpoint {
++						remote-endpoint = <&nsp0_tpdm1_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					nsp0_tpda_out: endpoint {
++						remote-endpoint = <&nsp0_funnel_in>;
++					};
++				};
++			};
++		};
++
++		funnel@117c9000 {
++			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
++			reg = <0x0 0x117c9000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++
++			in-ports {
++				port {
++					nsp0_funnel_in: endpoint {
++						remote-endpoint = <&nsp0_tpda_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					nsp0_funnel_out: endpoint {
++						remote-endpoint = <&tn_ag_in137>;
++					};
++				};
++			};
++		};
++
++		cti@117d3000 {
++			compatible = "arm,coresight-cti", "arm,primecell";
++			reg = <0x0 0x117d3000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "cti_nsp0";
++		};
++
++		tpda@117e8000 {
++			compatible = "qcom,coresight-tpda", "arm,primecell";
++			reg = <0x0 0x117e8000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++
++			in-ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@0 {
++					reg = <0>;
++
++					nsp1_tpda_in0: endpoint {
++						remote-endpoint = <&nsp1_tpdm0_out>;
++					};
++				};
++
++				port@1 {
++					reg = <1>;
++
++					nsp1_tpda_in1: endpoint {
++						remote-endpoint = <&nsp1_tpdm1_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					nsp1_tpda_out: endpoint {
++						remote-endpoint = <&nsp1_funnel_in>;
++					};
++				};
++			};
++		};
++
++		funnel@117e9000 {
++			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
++			reg = <0x0 0x117e9000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++
++			in-ports {
++				port {
++					nsp1_funnel_in: endpoint {
++						remote-endpoint = <&nsp1_tpda_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					nsp1_funnel_out: endpoint {
++						remote-endpoint = <&tn_ag_in61>;
++					};
++				};
++			};
++		};
++
++		cti@117f3000 {
++			compatible = "arm,coresight-cti", "arm,primecell";
++			reg = <0x0 0x117f3000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "cti_nsp1";
++		};
++
++		tpdm@11800000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x11800000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_dlmm_dsb";
++
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					dlmm_tpdm0_out: endpoint {
++						remote-endpoint = <&dlmm_tpda_in27>;
++					};
++				};
++			};
++		};
++
++		tpdm@11801000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x11801000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_dlmm_cmb";
++
++			qcom,cmb-element-bits = <32>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					dlmm_tpdm1_out: endpoint {
++						remote-endpoint = <&dlmm_tpda_in28>;
++					};
++				};
++			};
++		};
++
++		tpda@11804000 {
++			compatible = "qcom,coresight-tpda", "arm,primecell";
++			reg = <0x0 0x11804000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++
++			in-ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@2 {
++					reg = <2>;
++
++					dlmm_tpda_in2: endpoint {
++						remote-endpoint = <&mdss1_funnel_out>;
++					};
++				};
++
++				port@8 {
++					reg = <8>;
++
++					dlmm_tpda_in8: endpoint {
++						remote-endpoint = <&eva_funnel_out>;
++					};
++				};
++
++				port@e {
++					reg = <0xe>;
++
++					dlmm_tpda_in14: endpoint {
++						remote-endpoint = <&mdss0_funnel_out>;
++					};
++				};
++
++				port@1b {
++					reg = <0x1b>;
++
++					dlmm_tpda_in27: endpoint {
++						remote-endpoint = <&dlmm_tpdm0_out>;
++					};
++				};
++
++				port@1c {
++					reg = <0x1c>;
++
++					dlmm_tpda_in28: endpoint {
++						remote-endpoint = <&dlmm_tpdm1_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					dlmm_tpda_out: endpoint {
++						remote-endpoint = <&dlmm_funnel_in>;
++					};
++				};
++			};
++		};
++
++		funnel@11805000 {
++			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
++			reg = <0x0 0x11805000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++
++			in-ports {
++				port {
++					dlmm_funnel_in: endpoint {
++						remote-endpoint = <&dlmm_tpda_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					dlmm_funnel_out: endpoint {
++						remote-endpoint = <&tn_ag_in2>;
++					};
++				};
++			};
++		};
++
++		tpdm@11810000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x11810000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_eva";
++
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					eva_tpdm0_out: endpoint {
++						remote-endpoint = <&eva_funnel_in0>;
++					};
++				};
++			};
++		};
++
++		funnel@11813000 {
++			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
++			reg = <0x0 0x11813000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++
++			in-ports {
++				port {
++					eva_funnel_in0: endpoint {
++						remote-endpoint = <&eva_tpdm0_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					eva_funnel_out: endpoint {
++						remote-endpoint = <&dlmm_tpda_in8>;
++					};
++				};
++			};
++		};
++
++		tpdm@11860000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x11860000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_mdss1";
++
++			qcom,cmb-element-bits = <32>;
++			qcom,cmb-msrs-num = <32>;
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					mdss1_tpdm0_out: endpoint {
++						remote-endpoint = <&mdss1_funnel_in0>;
++					};
++				};
++			};
++		};
++
++		funnel@11864000 {
++			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
++			reg = <0x0 0x11864000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++
++			in-ports {
++				port {
++					mdss1_funnel_in0: endpoint {
++						remote-endpoint = <&mdss1_tpdm0_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					mdss1_funnel_out: endpoint {
++						remote-endpoint = <&dlmm_tpda_in2>;
++					};
++				};
++			};
++		};
++
++		tpdm@11870000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x11870000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_mdss0";
++
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++			qcom,cmb-element-bits = <32>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					mdss0_tpdm0_out: endpoint {
++						remote-endpoint = <&mdss0_funnel_in0>;
++					};
++				};
++			};
++		};
++
++		funnel@11874000 {
++			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
++			reg = <0x0 0x11874000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++
++			in-ports {
++				port {
++					mdss0_funnel_in0: endpoint {
++						remote-endpoint = <&mdss0_tpdm0_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					mdss0_funnel_out: endpoint {
++						remote-endpoint = <&dlmm_tpda_in14>;
++					};
++				};
++			};
++		};
++
++		nsp2_tpda: tpda@118c8000 {
++			compatible = "qcom,coresight-tpda", "arm,primecell";
++			reg = <0x0 0x118c8000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++
++			in-ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@0 {
++					reg = <0>;
++
++					nsp2_tpda_in0: endpoint {
++						remote-endpoint = <&nsp2_tpdm0_out>;
++					};
++				};
++
++				port@1 {
++					reg = <1>;
++
++					nsp2_tpda_in1: endpoint {
++						remote-endpoint = <&nsp2_tpdm1_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					nsp2_tpda_out: endpoint {
++						remote-endpoint = <&nsp2_funnel_in>;
++					};
++				};
++			};
++		};
++
++		nsp2_funnel: funnel@118c9000 {
++			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
++			reg = <0x0 0x118c9000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++
++			in-ports {
++				port {
++					nsp2_funnel_in: endpoint {
++						remote-endpoint = <&nsp2_tpda_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					nsp2_funnel_out: endpoint {
++						remote-endpoint = <&tn_ag_in62>;
++					};
++				};
++			};
++		};
++
++		nsp3_tpda: tpda@118e8000 {
++			compatible = "qcom,coresight-tpda", "arm,primecell";
++			reg = <0x0 0x118e8000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++
++			in-ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@0 {
++					reg = <0>;
++
++					nsp3_tpda_in0: endpoint {
++						remote-endpoint = <&nsp3_tpdm0_out>;
++					};
++				};
++
++				port@1 {
++					reg = <1>;
++
++					nsp3_tpda_in1: endpoint {
++						remote-endpoint = <&nsp3_tpdm1_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					nsp3_tpda_out: endpoint {
++						remote-endpoint = <&nsp3_funnel_in>;
++					};
++				};
++			};
++		};
++
++		nsp3_funnel: funnel@118e9000 {
++			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
++			reg = <0x0 0x118e9000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++
++			in-ports {
++				port {
++					nsp3_funnel_in: endpoint {
++						remote-endpoint = <&nsp3_tpda_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					nsp3_funnel_out: endpoint {
++						remote-endpoint = <&tn_ag_in63>;
++					};
++				};
++			};
++		};
++
++		itnoc@11980000 {
++			compatible = "qcom,coresight-itnoc";
++			reg = <0x0 0x11980000 0x0 0x3080>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb";
++
++			in-ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@12 {
++					reg = <0x12>;
++
++					lpass_tn_in18: endpoint {
++						remote-endpoint = <&lpass_stm_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					lpass_tn_out: endpoint {
++						remote-endpoint = <&tn_ag_in38>;
++					};
++				};
++			};
++		};
++
++		tpdm@11a03000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x11a03000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_swao_prio_4";
++
++			qcom,cmb-element-bits = <64>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					aoss_tpdm4_out: endpoint {
++						remote-endpoint = <&aoss_tpda_in4>;
++					};
++				};
++			};
++		};
++
++		funnel@11a04000 {
++			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
++			reg = <0x0 0x11a04000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++
++			in-ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@6 {
++					reg = <6>;
++
++					aoss_funnel_in6: endpoint {
++						remote-endpoint = <&aoss_tpda_out>;
++					};
++				};
++
++				port@7 {
++					reg = <7>;
++
++					aoss_funnel_in7: endpoint {
++						remote-endpoint = <&qdss_funnel_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					aoss_funnel_out: endpoint {
++						remote-endpoint = <&aoss_etf_in>;
++					};
++				};
++			};
++		};
++
++		tmc@11a05000 {
++			compatible = "arm,coresight-tmc", "arm,primecell";
++			reg = <0x0 0x11a05000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++
++			in-ports {
++				port {
++					aoss_etf_in: endpoint {
++						remote-endpoint = <&aoss_funnel_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					aoss_etf_out: endpoint {
++						remote-endpoint = <&aoss_rep0_in>;
++					};
++				};
++			};
++		};
++
++		replicator@11a06000 {
++			compatible = "arm,coresight-dynamic-replicator", "arm,primecell";
++			reg = <0x0 0x11a06000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++
++			in-ports {
++				port {
++					aoss_rep0_in: endpoint {
++						remote-endpoint = <&aoss_etf_out>;
++					};
++				};
++			};
++
++			out-ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@0 {
++					reg = <0>;
++
++					aoss_rep0_out0: endpoint {
++						remote-endpoint = <&aoss_rep1_in>;
++					};
++				};
++
++				port@1 {
++					reg = <1>;
++
++					aoss_rep0_out1: endpoint {
++						remote-endpoint = <&eud_in>;
++					};
++				};
++			};
++		};
++
++		replicator@11a07000 {
++			compatible = "arm,coresight-dynamic-replicator", "arm,primecell";
++			reg = <0x0 0x11a07000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++
++			in-ports {
++				port {
++					aoss_rep1_in: endpoint {
++						remote-endpoint = <&aoss_rep0_out0>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					aoss_rep1_out: endpoint {
++						remote-endpoint = <&qdss_rep0_in>;
++					};
++				};
++			};
++		};
++
++		tpda@11a08000 {
++			compatible = "qcom,coresight-tpda", "arm,primecell";
++			reg = <0x0 0x11a08000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++
++			in-ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@0 {
++					reg = <0>;
++
++					aoss_tpda_in0: endpoint {
++						remote-endpoint = <&aoss_tpdm0_out>;
++					};
++				};
++
++				port@1 {
++					reg = <1>;
++
++					aoss_tpda_in1: endpoint {
++						remote-endpoint = <&aoss_tpdm1_out>;
++					};
++				};
++
++				port@2 {
++					reg = <2>;
++
++					aoss_tpda_in2: endpoint {
++						remote-endpoint = <&aoss_tpdm2_out>;
++					};
++				};
++
++				port@3 {
++					reg = <3>;
++
++					aoss_tpda_in3: endpoint {
++						remote-endpoint = <&aoss_tpdm3_out>;
++					};
++				};
++
++				port@4 {
++					reg = <4>;
++
++					aoss_tpda_in4: endpoint {
++						remote-endpoint = <&aoss_tpdm4_out>;
++					};
++				};
++
++				port@5 {
++					reg = <5>;
++
++					aoss_tpda_in5: endpoint {
++						remote-endpoint = <&aoss_tpdm5_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					aoss_tpda_out: endpoint {
++						remote-endpoint = <&aoss_funnel_in6>;
++					};
++				};
++			};
++		};
++
++		tpdm@11a09000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x11a09000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_swao_prio_0";
++
++			qcom,cmb-element-bits = <64>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					aoss_tpdm0_out: endpoint {
++						remote-endpoint = <&aoss_tpda_in0>;
++					};
++				};
++			};
++		};
++
++		tpdm@11a0a000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x11a0a000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_swao_prio_1";
++
++			qcom,cmb-element-bits = <64>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					aoss_tpdm1_out: endpoint {
++						remote-endpoint = <&aoss_tpda_in1>;
++					};
++				};
++			};
++		};
++
++		tpdm@11a0b000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x11a0b000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_swao_prio_2";
++
++			qcom,cmb-element-bits = <64>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					aoss_tpdm2_out: endpoint {
++						remote-endpoint = <&aoss_tpda_in2>;
++					};
++				};
++			};
++		};
++
++		tpdm@11a0c000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x11a0c000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_swao_prio_3";
++
++			qcom,cmb-element-bits = <64>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					aoss_tpdm3_out: endpoint {
++						remote-endpoint = <&aoss_tpda_in3>;
++					};
++				};
++			};
++		};
++
++		tpdm@11a0d000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x11a0d000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_swao1";
++
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					aoss_tpdm5_out: endpoint {
++						remote-endpoint = <&aoss_tpda_in5>;
++					};
++				};
++			};
++		};
++
++		itnoc@12000000 {
++			compatible = "qcom,coresight-itnoc";
++			reg = <0x0 0x12000000 0x0 0x2e80>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb";
++
++			in-ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@7 {
++					reg = <7>;
++
++					ddr0_tn_in7: endpoint {
++						remote-endpoint = <&ddr0_tpdm0_out>;
++					};
++				};
++
++				port@8 {
++					reg = <8>;
++
++					ddr0_tn_in8: endpoint {
++						remote-endpoint = <&ddr0_tpdm1_out>;
++					};
++				};
++
++				port@9 {
++					reg = <9>;
++
++					ddr0_tn_in9: endpoint {
++						remote-endpoint = <&ddr0_tpdm2_out>;
++					};
++				};
++
++				port@a {
++					reg = <0xa>;
++
++					ddr0_tn_in10: endpoint {
++						remote-endpoint = <&ddr0_tpdm3_out>;
++					};
++				};
++
++				port@b {
++					reg = <0xb>;
++
++					ddr0_tn_in11: endpoint {
++						remote-endpoint = <&ddr0_tpdm4_out>;
++					};
++				};
++
++				port@f {
++					reg = <0xf>;
++
++					ddr0_tn_in15: endpoint {
++						remote-endpoint = <&ddr0_tpdm8_out>;
++					};
++				};
++
++				port@10 {
++					reg = <0x10>;
++
++					ddr0_tn_in16: endpoint {
++						remote-endpoint = <&ddr0_tpdm9_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					ddr0_tn_out: endpoint {
++						remote-endpoint = <&tn_ag_in10>;
++					};
++				};
++			};
++		};
++
++		tpdm@12003000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x12003000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_ddr0_shrm2";
++
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					ddr0_tpdm4_out: endpoint {
++						remote-endpoint = <&ddr0_tn_in11>;
++					};
++				};
++			};
++		};
++
++		tpdm@12009000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x12009000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_ddr0_ch02";
++
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					ddr0_tpdm8_out: endpoint {
++						remote-endpoint = <&ddr0_tn_in15>;
++					};
++				};
++			};
++		};
++
++		tpdm@1200c000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x1200c000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_ddr0_ch13";
++
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					ddr0_tpdm9_out: endpoint {
++						remote-endpoint = <&ddr0_tn_in16>;
++					};
++				};
++			};
++		};
++
++		tpdm@1200e000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x1200e000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_ddr0_llcc_0";
++
++			qcom,cmb-element-bits = <32>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					ddr0_tpdm0_out: endpoint {
++						remote-endpoint = <&ddr0_tn_in7>;
++					};
++				};
++			};
++		};
++
++		tpdm@1200f000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x1200f000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_ddr0_llcc_1";
++
++			qcom,cmb-element-bits = <32>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					ddr0_tpdm1_out: endpoint {
++						remote-endpoint = <&ddr0_tn_in8>;
++					};
++				};
++			};
++		};
++
++		tpdm@12010000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x12010000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_ddr0_llcc_2";
++
++			qcom,cmb-element-bits = <32>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					ddr0_tpdm2_out: endpoint {
++						remote-endpoint = <&ddr0_tn_in9>;
++					};
++				};
++			};
++		};
++
++		tpdm@12011000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x12011000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_ddr0_llcc_3";
++
++			qcom,cmb-element-bits = <32>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					ddr0_tpdm3_out: endpoint {
++						remote-endpoint = <&ddr0_tn_in10>;
++					};
++				};
++			};
++		};
++
++		itnoc@12200000 {
++			compatible = "qcom,coresight-itnoc";
++			reg = <0x0 0x12200000 0x0 0x2e80>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb";
++
++			in-ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@7 {
++					reg = <7>;
++
++					ddr1_tn_in7: endpoint {
++						remote-endpoint = <&ddr1_tpdm0_out>;
++					};
++				};
++
++				port@8 {
++					reg = <8>;
++
++					ddr1_tn_in8: endpoint {
++						remote-endpoint = <&ddr1_tpdm1_out>;
++					};
++				};
++
++				port@9 {
++					reg = <9>;
++
++					ddr1_tn_in9: endpoint {
++						remote-endpoint = <&ddr1_tpdm2_out>;
++					};
++				};
++
++				port@a {
++					reg = <0xa>;
++
++					ddr1_tn_in10: endpoint {
++						remote-endpoint = <&ddr1_tpdm3_out>;
++					};
++				};
++
++				port@b {
++					reg = <0xb>;
++
++					ddr1_tn_in11: endpoint {
++						remote-endpoint = <&ddr1_tpdm4_out>;
++					};
++				};
++
++				port@f {
++					reg = <0xf>;
++
++					ddr1_tn_in15: endpoint {
++						remote-endpoint = <&ddr1_tpdm8_out>;
++					};
++				};
++
++				port@10 {
++					reg = <0x10>;
++
++					ddr1_tn_in16: endpoint {
++						remote-endpoint = <&ddr1_tpdm9_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					ddr1_tn_out: endpoint {
++						remote-endpoint = <&tn_ag_in89>;
++					};
++				};
++			};
++		};
++
++		tpdm@12203000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x12203000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_ddr1_shrm2";
++
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					ddr1_tpdm4_out: endpoint {
++						remote-endpoint = <&ddr1_tn_in11>;
++					};
++				};
++			};
++		};
++
++		tpdm@12209000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x12209000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_ddr1_ch02";
++
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					ddr1_tpdm8_out: endpoint {
++						remote-endpoint = <&ddr1_tn_in15>;
++					};
++				};
++			};
++		};
++
++		tpdm@1220c000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x1220c000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_ddr1_ch13";
++
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					ddr1_tpdm9_out: endpoint {
++						remote-endpoint = <&ddr1_tn_in16>;
++					};
++				};
++			};
++		};
++
++		tpdm@1220e000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x1220e000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_ddr1_llcc_0";
++
++			qcom,cmb-element-bits = <32>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					ddr1_tpdm0_out: endpoint {
++						remote-endpoint = <&ddr1_tn_in7>;
++					};
++				};
++			};
++		};
++
++		tpdm@1220f000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x1220f000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_ddr1_llcc_1";
++
++			qcom,cmb-element-bits = <32>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					ddr1_tpdm1_out: endpoint {
++						remote-endpoint = <&ddr1_tn_in8>;
++					};
++				};
++			};
++		};
++
++		tpdm@12210000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x12210000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_ddr1_llcc_2";
++
++			qcom,cmb-element-bits = <32>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					ddr1_tpdm2_out: endpoint {
++						remote-endpoint = <&ddr1_tn_in9>;
++					};
++				};
++			};
++		};
++
++		tpdm@12211000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x12211000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_ddr1_llcc_3";
++
++			qcom,cmb-element-bits = <32>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					ddr1_tpdm3_out: endpoint {
++						remote-endpoint = <&ddr1_tn_in10>;
++					};
++				};
++			};
++		};
++
++		itnoc@12400000 {
++			compatible = "qcom,coresight-itnoc";
++			reg = <0x0 0x12400000 0x0 0x2e80>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb";
++
++			in-ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@7 {
++					reg = <7>;
++
++					ddr2_tn_in7: endpoint {
++						remote-endpoint = <&ddr2_tpdm0_out>;
++					};
++				};
++
++				port@8 {
++					reg = <8>;
++
++					ddr2_tn_in8: endpoint {
++						remote-endpoint = <&ddr2_tpdm1_out>;
++					};
++				};
++
++				port@9 {
++					reg = <9>;
++
++					ddr2_tn_in9: endpoint {
++						remote-endpoint = <&ddr2_tpdm2_out>;
++					};
++				};
++
++				port@a {
++					reg = <0xa>;
++
++					ddr2_tn_in10: endpoint {
++						remote-endpoint = <&ddr2_tpdm3_out>;
++					};
++				};
++
++				port@b {
++					reg = <0xb>;
++
++					ddr2_tn_in11: endpoint {
++						remote-endpoint = <&ddr2_tpdm4_out>;
++					};
++				};
++
++				port@f {
++					reg = <0xf>;
++
++					ddr2_tn_in15: endpoint {
++						remote-endpoint = <&ddr2_tpdm8_out>;
++					};
++				};
++
++				port@10 {
++					reg = <0x10>;
++
++					ddr2_tn_in16: endpoint {
++						remote-endpoint = <&ddr2_tpdm9_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					ddr2_tn_out: endpoint {
++						remote-endpoint = <&tn_ag_in107>;
++					};
++				};
++			};
++		};
++
++		tpdm@12403000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x12403000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_ddr2_shrm2";
++
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					ddr2_tpdm4_out: endpoint {
++						remote-endpoint = <&ddr2_tn_in11>;
++					};
++				};
++			};
++		};
++
++		tpdm@12409000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x12409000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_ddr2_ch02";
++
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					ddr2_tpdm8_out: endpoint {
++						remote-endpoint = <&ddr2_tn_in15>;
++					};
++				};
++			};
++		};
++
++		tpdm@1240c000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x1240c000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_ddr2_ch13";
++
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					ddr2_tpdm9_out: endpoint {
++						remote-endpoint = <&ddr2_tn_in16>;
++					};
++				};
++			};
++		};
++
++		tpdm@1240e000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x1240e000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_ddr2_llcc_0";
++
++			qcom,cmb-element-bits = <32>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					ddr2_tpdm0_out: endpoint {
++						remote-endpoint = <&ddr2_tn_in7>;
++					};
++				};
++			};
++		};
++
++		tpdm@1240f000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x1240f000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_ddr2_llcc_1";
++
++			qcom,cmb-element-bits = <32>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					ddr2_tpdm1_out: endpoint {
++						remote-endpoint = <&ddr2_tn_in8>;
++					};
++				};
++			};
++		};
++
++		tpdm@12410000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x12410000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_ddr2_llcc_2";
++
++			qcom,cmb-element-bits = <32>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					ddr2_tpdm2_out: endpoint {
++						remote-endpoint = <&ddr2_tn_in9>;
++					};
++				};
++			};
++		};
++
++		tpdm@12411000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x12411000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_ddr2_llcc_3";
++
++			qcom,cmb-element-bits = <32>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					ddr2_tpdm3_out: endpoint {
++						remote-endpoint = <&ddr2_tn_in10>;
++					};
++				};
++			};
++		};
++
++		itnoc@12600000 {
++			compatible = "qcom,coresight-itnoc";
++			reg = <0x0 0x12600000 0x0 0x2e80>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb";
++
++			in-ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@7 {
++					reg = <7>;
++
++					ddr3_tn_in7: endpoint {
++						remote-endpoint = <&ddr3_tpdm0_out>;
++					};
++				};
++
++				port@8 {
++					reg = <8>;
++
++					ddr3_tn_in8: endpoint {
++						remote-endpoint = <&ddr3_tpdm1_out>;
++					};
++				};
++
++				port@9 {
++					reg = <9>;
++
++					ddr3_tn_in9: endpoint {
++						remote-endpoint = <&ddr3_tpdm2_out>;
++					};
++				};
++
++				port@a {
++					reg = <0xa>;
++
++					ddr3_tn_in10: endpoint {
++						remote-endpoint = <&ddr3_tpdm3_out>;
++					};
++				};
++
++				port@b {
++					reg = <0xb>;
++
++					ddr3_tn_in11: endpoint {
++						remote-endpoint = <&ddr3_tpdm4_out>;
++					};
++				};
++
++				port@f {
++					reg = <0xf>;
++
++					ddr3_tn_in15: endpoint {
++						remote-endpoint = <&ddr3_tpdm8_out>;
++					};
++				};
++
++				port@10 {
++					reg = <0x10>;
++
++					ddr3_tn_in16: endpoint {
++						remote-endpoint = <&ddr3_tpdm9_out>;
++					};
++				};
++			};
++
++			out-ports {
++				port {
++					ddr3_tn_out: endpoint {
++						remote-endpoint = <&tn_ag_in159>;
++					};
++				};
++			};
++		};
++
++		tpdm@12603000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x12603000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_ddr3_shrm2";
++
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					ddr3_tpdm4_out: endpoint {
++						remote-endpoint = <&ddr3_tn_in11>;
++					};
++				};
++			};
++		};
++
++		tpdm@12609000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x12609000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_ddr3_ch02";
++
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					ddr3_tpdm8_out: endpoint {
++						remote-endpoint = <&ddr3_tn_in15>;
++					};
++				};
++			};
++		};
++
++		tpdm@1260c000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x1260c000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_ddr3_ch13";
++
++			qcom,dsb-element-bits = <32>;
++			qcom,dsb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					ddr3_tpdm9_out: endpoint {
++						remote-endpoint = <&ddr3_tn_in16>;
++					};
++				};
++			};
++		};
++
++		tpdm@1260e000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x1260e000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_ddr3_llcc_0";
++
++			qcom,cmb-element-bits = <32>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					ddr3_tpdm0_out: endpoint {
++						remote-endpoint = <&ddr3_tn_in7>;
++					};
++				};
++			};
++		};
++
++		tpdm@1260f000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x1260f000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_ddr3_llcc_1";
++
++			qcom,cmb-element-bits = <32>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					ddr3_tpdm1_out: endpoint {
++						remote-endpoint = <&ddr3_tn_in8>;
++					};
++				};
++			};
++		};
++
++		tpdm@12610000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x12610000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_ddr3_llcc_2";
++
++			qcom,cmb-element-bits = <32>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					ddr3_tpdm2_out: endpoint {
++						remote-endpoint = <&ddr3_tn_in9>;
++					};
++				};
++			};
++		};
++
++		tpdm@12611000 {
++			compatible = "qcom,coresight-tpdm", "arm,primecell";
++			reg = <0x0 0x12611000 0x0 0x1000>;
++
++			clocks = <&aoss_qmp>;
++			clock-names = "apb_pclk";
++			label = "tpdm_ddr3_llcc_3";
++
++			qcom,cmb-element-bits = <32>;
++			qcom,cmb-msrs-num = <32>;
++
++			out-ports {
++				port {
++					ddr3_tpdm3_out: endpoint {
++						remote-endpoint = <&ddr3_tn_in10>;
++					};
++				};
++			};
++		};
++
+ 		apps_smmu_0: iommu@15a00000 {
+ 			compatible = "qcom,nord-smmu-500",
+ 				     "qcom,smmu-500",
+@@ -3727,6 +6684,126 @@ llcc: system-cache-controller@21800000 {
+ 		};
+ 	};
+ 
++	tpdm-nsp0-cdsp-llm {
++		compatible = "qcom,coresight-static-tpdm";
++		label = "tpdm_nsp0_cdsp_llm";
++
++		qcom,cmb-element-bits = <32>;
++
++		out-ports {
++			port {
++				nsp0_tpdm0_out: endpoint {
++					remote-endpoint = <&nsp0_tpda_in0>;
++				};
++			};
++		};
++	};
++
++	tpdm-nsp0-cdsp-llm2 {
++		compatible = "qcom,coresight-static-tpdm";
++		label = "tpdm_nsp0_cdsp_llm2";
++
++		qcom,cmb-element-bits = <32>;
++
++		out-ports {
++			port {
++				nsp0_tpdm1_out: endpoint {
++					remote-endpoint = <&nsp0_tpda_in1>;
++				};
++			};
++		};
++	};
++
++	tpdm-nsp1-cdsp-llm {
++		compatible = "qcom,coresight-static-tpdm";
++		label = "tpdm_nsp1_cdsp_llm";
++
++		qcom,cmb-element-bits = <32>;
++
++		out-ports {
++			port {
++				nsp1_tpdm0_out: endpoint {
++					remote-endpoint = <&nsp1_tpda_in0>;
++				};
++			};
++		};
++	};
++
++	tpdm-nsp1-cdsp-llm2 {
++		compatible = "qcom,coresight-static-tpdm";
++		label = "tpdm_nsp1_cdsp_llm2";
++
++		qcom,cmb-element-bits = <32>;
++
++		out-ports {
++			port {
++				nsp1_tpdm1_out: endpoint {
++					remote-endpoint = <&nsp1_tpda_in1>;
++				};
++			};
++		};
++	};
++
++	nsp2_tpdm0: tpdm-nsp2-cdsp-llm {
++		compatible = "qcom,coresight-static-tpdm";
++		label = "tpdm_nsp2_cdsp_llm";
++
++		qcom,cmb-element-bits = <32>;
++
++		out-ports {
++			port {
++				nsp2_tpdm0_out: endpoint {
++					remote-endpoint = <&nsp2_tpda_in0>;
++				};
++			};
++		};
++	};
++
++	nsp2_tpdm1: tpdm-nsp2-cdsp-llm2 {
++		compatible = "qcom,coresight-static-tpdm";
++		label = "tpdm_nsp2_cdsp_llm2";
++
++		qcom,cmb-element-bits = <32>;
++
++		out-ports {
++			port {
++				nsp2_tpdm1_out: endpoint {
++					remote-endpoint = <&nsp2_tpda_in1>;
++				};
++			};
++		};
++	};
++
++	nsp3_tpdm0: tpdm-nsp3-cdsp-llm {
++		compatible = "qcom,coresight-static-tpdm";
++		label = "tpdm_nsp3_cdsp_llm";
++
++		qcom,cmb-element-bits = <32>;
++
++		out-ports {
++			port {
++				nsp3_tpdm0_out: endpoint {
++					remote-endpoint = <&nsp3_tpda_in0>;
++				};
++			};
++		};
++	};
++
++	nsp3_tpdm1: tpdm-nsp3-cdsp-llm2 {
++		compatible = "qcom,coresight-static-tpdm";
++		label = "tpdm_nsp3_cdsp_llm2";
++
++		qcom,cmb-element-bits = <32>;
++
++		out-ports {
++			port {
++				nsp3_tpdm1_out: endpoint {
++					remote-endpoint = <&nsp3_tpda_in1>;
++				};
++			};
++		};
++	};
++
+ 	arch_timer: timer {
+ 		compatible = "arm,armv8-timer";
+ 		interrupts = <GIC_PPI 13 IRQ_TYPE_LEVEL_LOW>,
 -- 
 2.43.0
 
