@@ -1,110 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797589106;
-	b=urnIRU4SnpCT0YZGIRCqNDmG7/VYaEucRxhDlSK/POBzTjHGL2hNSDs/gKRcnmDlcGf/
-	 GiqzOqvo0OMRtYiEs2bZ9tcXuFhH0yJ5w5mcBYyPGguG+wA240tfdlJvb7siccf750dmT
-	 JQQJ7FTkpyOSzmH/Z2liM1ejuk+YVJJ85vjqQp3Ejz5DO7L6IVIHNQSP5UEiep5VZ1VGr
-	 s6FNjb++b39oRTpZO37fZ4+/kdUuQ/gxUz93j16+E02VgcjCfcV3I0edqNIcwDzT8BT5/
-	 eXB4SApT/EKZx+mjxsMxTPN+BKKbPWZonJH1//cOJJkgivsUsc4uVYD6FqEdzEricNw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589106;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=9GNCw7wq8fYgBAOESL1AkrGEgPt63bzfFF9Ub3nIjXY=;
-	b=maxnsTsT55HywEXlQ9cCb/K23zI+9RNI6wFuCaiXhWpIQ+baQb4yx9wu9XaDd/qFk4K4
-	 S3cIgIQEnWIX4T9qqTDOjNQ5Hb+v9nBeCC/Oa5VKy/AT90o5wUwKc4GAwIWZd+gb2pQHF
-	 ZngU6AdCguvyVHTiZdTXeASL35CwM0uMUGusNm/9krz6TodUEerfJZkc2TSAcm8p8GB+/
-	 7pjv/xAm8EpRfbHSlA4iyDPXbtT8+WJMpi4MVrumsecymdut+tO4oeBR5ovfCaVu1VDvn
-	 q8UBI2IViaKiPbTbVzqh8JwI8Jv8mVl8uLXRQOaMCGgZ+DoM69YP7y9qPDxi2kyKw+g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mFHd9t9k;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CFhagg2x;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797589281;
+	b=LwSf67CywE1Q9OqQFq9IX7Sk/Do69Lu9sz6vh2qHWJQgyYBdfr2+ouoZE2p8i/s8QA+6
+	 /nVKyr6c9hYn+PJeQeSqM1dCCOKYD1lZXkcJn50wSNluxjwObkRLhOAr9/jNCJ9Owlw7B
+	 q4py326UNkUHXbaHYEJrGaFFAaaBoyDI/bg8LxcuhiYuuTz9UVxkvmkwQBLXkU/fnFdgv
+	 Lzmf8qjBRyL6DIIlwNDcpNQ6NKCEGBhNdTxaN6SWMrpvR6EH9TKG3BmL79UvJH59mrfg0
+	 MM79A4ZhHozI5E+u6sSD5a8xeEFTf3mZMZWjng566iy53dRYvLdQcsSrJfJ6D7OoKaQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589281;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=lP9vlQm3g+ctzKA8LLrQ0aWNKTw97ovIAAHfh3/to+s=;
+	b=WYWgtv8oY+HcvjDyQgHKmJBmI//hmVrKEfj2r6RTUDODe4Rk07RSd6HDXEJHWdskllX7
+	 uOYCWTDl7v1CI267WBwLKTblnGWhJ/ueobf2oEP/3gyxqTp4/gUJosyIxDfDWeZSUO46g
+	 /uQonREwCW9Lif/LfZ7ZwpUyYDIsDFNooTNk1qe4vis0SsSzhAmTNDO52clnZDyG0EU7g
+	 AtTU7Vv2cN1rTAZxI19h95eAA3AUpX9YLx8er92KhuEP+cvED1+ozY11LLHqHlEntVrNz
+	 s8xIefczy9kAwQFJPvVV9LVjdhUPLRRRmZmIw1K+2/IWptS+xjJPk+rfBLtQ/pmdWbA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZxBeH09O;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28111606A32E;
+	Fri, 18 Dec 2026 10:21:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZxBeH09O
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797589280;
+	b=CzHRxXCcdHpWDaJWbOHK5BNqYC5MPS8xvfnI83Uvpu3lEMWpQt6+up8qRaT3ZAxmwO06
+	 7jlnlJx6DAr+Av9H5U+taRYXy93KW+arUl8NFpsWOsVzvOi/ZrVR0Fn+LssvB4PK5V4nU
+	 c1GDRjWGQFazV/Wvs+BMazoApGIzLx6exmeE+1ea/cLCDh6b4O3jkBjMy022Vu4G0DJ+c
+	 1Mm15UIR80vmpuzA3YHEWTghvGEPePySNN4JC5O3pYKJlbREuSWypcs8H72WoeGdl5vAl
+	 K+VZRA00T7BFRrS7+0VsFCntzYQtnJZ/sB4GHG/44NHebXSVFdUGT0VOiQ1FdLFowtA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797589280;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=lP9vlQm3g+ctzKA8LLrQ0aWNKTw97ovIAAHfh3/to+s=;
+	b=gklQThOI6i0yFmgezWuQygBFyvs6FGHKtcAtBrZwx9giwuTUJlbls6LrxJaD9W4JZkie
+	 8emsLbmqF5V1JRCbgsBKy7HIJJFx8WAV0E8Waihtz7J2cctMLAeMSLUfIugDVX+YMFruf
+	 DafGA/GAjCsYc1LXUVOBGmaP9S9Md5Tqol8fZUoixwyY5ITFWMI0kayCnzdPUuC7u5pdt
+	 llUJq949fL3dyUZnsVgVfNUNPnc9rbHnnMdkkhDGtneE1i5ydq7+taGNfu6jMPOt5YjSW
+	 0v+s1RIB8dIfLbkPaPFNtZLpf27StLfuKvKTIEXO5qwW49yafm5jVivfjnV5emCtI0w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DDDB606A32F
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 10:18:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DDDB606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mFHd9t9k;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CFhagg2x
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIA4tlk3006894
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 10:18:25 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	9GNCw7wq8fYgBAOESL1AkrGEgPt63bzfFF9Ub3nIjXY=; b=mFHd9t9kCltz3BIT
-	S/Yz6gBYGoaWYw7MkzDfivaF2g8lmldW9VA9NXWBI3LRCmzrOvhP+xIUXF6Nq7HI
-	xxqtomOJamA/i0VKiUBVSuA6uaWicMxFbmKJnKKtNm582tKoKhc/yn/EwXSDJl6w
-	kh2yzD/EPyu+Y1GAgIA6VcRHATcpOfFAgm1SM/zKfepZ0AG0Qa60uiST4Dy78uOs
-	Y2BeRyAJ03AEpBakWaIngv2p32VYOp6AkYViir3T8wvjges0Y8l2yb+A7C46ROvm
-	D6SEXkZMeiQzUtHGjOvrnHEU2v8BpP/9ySO2ANhrRxHnl8S0SA6okat0+9UCJ/Ug
-	Y4d/rw==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn2ryg1wu-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 10:18:24 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94b3ed724ecso53290085a.1
-        for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 02:18:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797589104; x=1798193904; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9GNCw7wq8fYgBAOESL1AkrGEgPt63bzfFF9Ub3nIjXY=;
-        b=CFhagg2xfwI6+TillcDg/HOqKPFKYa3ocymIKku1GkVRdKWX/TWuSJj0Jyu/V4xR8e
-         LyP5ITDkXnAOVKKmI930mrSuTY/sB8sKZk9V18kTmaButyfWr2hdUIO/ATFyY9WMnRxW
-         ilbFe8UVspiO6ZLpNtm0T4y+i++cUr6D0pwRDtG3vhrGD5L9JasWFkXA15fhT6NWEXU+
-         cY9W2GDIi5K7wBrTFxUu/UTTWra3lc/vA0oY0coVGffyonyOyQQZVu0KhstE34KMlDJa
-         PLfCgumRLLKFmMv6OuQs8ebv6i6qlwEJ9+HCpXSY27Iophkb6Cd8QlCiKDmo5i8iMlK7
-         eeuw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797589104; x=1798193904;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9GNCw7wq8fYgBAOESL1AkrGEgPt63bzfFF9Ub3nIjXY=;
-        b=LzfLgd6cn3v5TC+BVDnb32DGg7886VWJiBLbnLX1yZpvgfvfeH7wVctEUuhSW/zHkY
-         LO0f/91bFZ+Hp1BB2+JCMeo5p4XiSSe8Q+9dwp9oS5M+NJ/c45eEqpE+fbvy3M1oEFpT
-         Mq33oqd/yLrJk33/KJPWXGDfA8hrKsYXFKtgp+nJSa1vxbapuLXdkOc//DfROMR8Vvdy
-         IgziWt+4AaVZtCeHrUBtHnEIE1Vt6TFhruqTk7BtUjf5+nLSuo9VlRbje8YxsrJO8xbI
-         n7ZlB6/K4nEiRdKed1SyLVU6fmnJ+9zDmmZTMaxjC8Z5Op4Q+9P0CSw5S4BiQFaaR3ch
-         qWfg==
-X-Gm-Message-State: AB4q+uGvsK4U0R09QyyVxG+ImdPE4b73VPOw1XGk66ZvfttcNd0TYP5s
-	MR5oMmMr15pU7cNcRWDeZ5SffJUxN8ZRbirF1fceavpZYXbYiwFeReTgQawdKjvVflZHU7iy7Fy
-	QH32iM66HDD5HlYUVAeeUMEYWwv65KU5FiH+1NBWwV1oCxkGkJUdaeV4I1B93UYljkZrJ
-X-Gm-Gg: AZFdTZdvLTmdho7TNu/EtFCeMvv0CtA4/uWayPUGsox2V8Jthc/gJ/I/8/7wlr5Alr3
-	4mif6R3j+2wH6tLwGSego8rw9xgzqciNkcLMgCcEZMGl/7FbDkbJw3K+QCs8HQDCZo6rrGtojby
-	9NOg+rKbJCFD7etN3zW7UJ2Keiny78tAufCsCoxOhbiueppx460LugA4oBA26r4KcQRp5uFE26x
-	9VfdY6Hk5ziSW5hvmSPL/JDVDUcRctRyw8bQcHGBCbEb0eNGppfMo7octk1FIcq3CaWwgQtCbJS
-	z8leo1VOfIsFA/D6I+99Whdnp1idAh4/GYD/bsj5P5qz9K9be9p4scG7EzeGl/B5AMzH5QDIqmp
-	Wfk422N7zpqXcUbhqLboTkgh+Ri6Vrcgzs50nwoi/BU/Q0eblYshLPe4eZsJ4/9tGNLiX9w9lMk
-	Io4BI+7w==
-X-Received: by 2002:a05:620a:2149:b0:94e:49e3:b32e with SMTP id af79cd13be357-94f11d0f3b6mr864948085a.3.1797589104401;
-        Fri, 18 Dec 2026 02:18:24 -0800 (PST)
-X-Received: by 2002:a05:620a:2149:b0:94e:49e3:b32e with SMTP id af79cd13be357-94f11d0f3b6mr864944785a.3.1797589103881;
-        Fri, 18 Dec 2026 02:18:23 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ef3dc9sm249831866b.74.2026.12.18.02.18.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 02:18:23 -0800 (PST)
-Message-ID: <8be2030c-a89c-47ab-bd58-c4ae8132785a@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 11:18:20 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 229741F000DA;
+	Fri, 18 Dec 2026 10:21:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797589280;
+	bh=lP9vlQm3g+ctzKA8LLrQ0aWNKTw97ovIAAHfh3/to+s=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=ZxBeH09OcyQb8ulhv2Cu6qJ2OX8fZtG9Ww/NLze4oOxyH0TvFVNR3/3kOmzHnuJbR
+	 LTCVcGsjDMQx65vDu/JYfnWD+C1n/ZaBxRXLe6DHDcYX/Bklyf0+99foeECZ9N/3mH
+	 55Bzn2mJYOme1epE9HSNZl0/wDNwJ5s9VoWkQH8iaX8rdw5DmifJsXRILvv1wMr1QJ
+	 G50Dsk38r9vuBlzML2UD6KszEYi3UA3o885Tpqp+/U7GQ4+KUCKsmx/Zyq/hSzCPjq
+	 6YSv/sK1G9XLTVufgDvZnmvDMW4AmVOhKlC6ZkCzSJ77UnDkI4w+HPvrwByMMwGqpK
+	 XlWaNIOyf0QiA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 76E0455220;
+	Fri, 18 Dec 2026 10:21:19 +0000 (UTC)
+From: Jialin Yang via B4 Relay <devnull+zeshimengxin71453.gmail.com@kernel.org>
+To: Srinivas Kandagatla <srini@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org
+Cc: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, 
+ Arnd Bergmann <arnd@arndb.de>, Jianping Li <jianping.li@oss.qualcomm.com>, 
+ Jialin Yang <zeshimengxin71453@gmail.com>
+Subject: [PATCH v2 0/2] misc: fastrpc: fix Audio PD remote heap allocation
+ and warm reboot
+Date: Fri, 18 Dec 2026 18:21:18 +0800
+Message-Id: <20261218-fastrpc-reusable-cma-v2-0-e7a1a8d46eef@gmail.com>
+X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -114,69 +94,105 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] regulator: qcom-lcdb: Add PM660L support
-To: Alexey Minnekhanov <alexeymin@minlexx.ru>,
-        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        devicetree@vger.kernel.org
-References: <20261218-lcdb-pm660l-v1-0-8c4a50f55cc3@minlexx.ru>
- <20261218-lcdb-pm660l-v1-2-8c4a50f55cc3@minlexx.ru>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261218-lcdb-pm660l-v1-2-8c4a50f55cc3@minlexx.ru>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: WiypdHGUUg6ZIRzEbGenMv8tlynVFxtk
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzOSBTYWx0ZWRfX1p7K6iqy4I0k
- Zn6XQx5MHlh2hbH8ip1INRNEI7SDsU0GyXOj8g9nXNQoTVjyqyu2lJ6Qa61FKajWXaKnKbp7Zla
- uXKzcblKI+XA+Wygjq7HMXTnPH90lQewI3VMiuq9UKiVrMGEoghf1xS1lcu+aon4oN8BtokW6iN
- rqVLliz5UDkMiHQg+6enKOew6q2c2D4wjCpbhUHixQb6K8l0FIP2SE7eDZzTXXA+IBgFq4CyV24
- 9OAfj/6B+fBNuwCmD1OiyYYi/GJnox0yuXwOAih+lP0VqNnPqSdVj/pWXa/1cJfUSyrYj9gUo5G
- 8//hJbZqgQ7aOe9ifgy3RpPNjYB98vH/6wplHuXptU6HqFEGCsMW16BAtmJNE7NETIX5FdWjuDk
- x1AzprLySqkGjk0deLHPpK71QsUdDHymw2illBlybYl9NuiEkddgwh7pmlMuR1I9DWFQ3OE3WkW
- S5vt1a/JjmA3QZR/NGg==
-X-Proofpoint-ORIG-GUID: WiypdHGUUg6ZIRzEbGenMv8tlynVFxtk
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzOSBTYWx0ZWRfX9rQBNfaQSrIp
- YUF/q/Y23W992u+ruIfc7oZNgWX5ebNDwh/2dEpMuArn5/5YT60U+dd7/gEtrIbX/xmMvGporYT
- WdbIbz1SyqdzdqWwG6+N7fpObQBHlKo=
-X-Authority-Analysis: v=2.4 cv=B+EsQ+tM c=1 sm=1 tr=0 ts=6b250871 cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=3cSbz28Z4dSJTCNOC2YA:9 a=QEXdDO2ut3YA:10 a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 malwarescore=0 phishscore=0 lowpriorityscore=0 impostorscore=0
- spamscore=0 clxscore=1015 priorityscore=1501 adultscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180039
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797589278; l=4636;
+ i=zeshimengxin71453@gmail.com; s=20261218; h=from:subject:message-id;
+ bh=SK72HBmhApAJDk0msxAvkA10g5YX/58W3SugM/jLMWs=;
+ b=POcEL0WY4wP2E4gOYokfQ08j+PN+XEMIxfFmFFZ1OEhehMvIH5alFI2qPFScMDji3shJWZFUY
+ ebK1DukVvp7Bh+DjI7X7I5X2rJjo0+JsAyYqD0JNgSmAn8YzpX+r0Rs
+X-Developer-Key: i=zeshimengxin71453@gmail.com; a=ed25519;
+ pk=xGA/zC6CKBm/ULj4hGbl9eLGeKlmdx5kfHaEtEOCjVI=
+X-Endpoint-Received: by B4 Relay for zeshimengxin71453@gmail.com/20261218
+ with auth_id=1923
+X-Original-From: Jialin Yang <zeshimengxin71453@gmail.com>
+Reply-To: zeshimengxin71453@gmail.com
 
-On 12/18/26 9:25 AM, Alexey Minnekhanov wrote:
-> The LCDB block on PM660L is the first generation of the hardware and
-> differs from the block on PMI632, PM6150L and PM8150L in several ways.
-> Its boost converter is programmed with 50 mV steps using a 5-bit
-> selector, the maximum output is 6250 mV and the default headroom is
-> 200 mV; the newer blocks use 25 mV steps, a 6-bit selector, 6275 mV and
-> 150 mV. PM660L also lacks the LDO force pull-down used when disabling
-> the newer blocks, and requires a workaround around the module enable.
-> 
-> Make driver configurable: add a per-generation configuration for the
-> parameters that vary between generations and add a separate compatible
-> for LCDB on PM660L.
-> 
-> For PM660L v1.x (REV4 < 2), also temporarily disable and re-enable
+Since commit 9e47ad9c562e ("misc: fastrpc: Allocate entire reserved
+memory for Audio PD in probe"), the FastRPC driver assigns the Audio PD
+reserved-memory region to the DSP during rpmsg probe without allocating
+it from the device's DMA pool.  For reusable shared-dma-pool regions
+backed by CMA, the pages remain in the buddy allocator as MIGRATE_CMA
+while the DSP owns them; any HLOS access through CMA, dma-heap or page
+migration then touches XPU-protected memory and can hard-lock a CPU.
 
-I'm not sure these would ever be in production. Can you check pmic_array
-in socinfo?
+Patch 1 allocates the entire region from the device DMA pool with
+dma_alloc_attrs(..., DMA_ATTR_NO_KERNEL_MAPPING) before
+qcom_scm_assign_mem(), verifies that the returned DMA address matches
+the reserved-memory range, and caches the region and its DMA cookie only
+after the assignment succeeds.  Whether the region is backed by a DMA
+pool is derived from the return value of
+devm_of_reserved_mem_device_init() instead of preprocessor conditionals
+on struct device fields; plain no-map regions or kernels without the DMA
+pool allocators keep the previous handling.  The DMA mask and channel
+lock are initialized before the reserved-memory init, and probe error
+and remove paths release the cached region.
 
-Konrad
+Patch 2 handles warm reboot: driver remove does not run during reboot,
+so a probe-time SCM assignment stays in place if the Audio PD never
+received the heap.  A reboot notifier returns the unused region to the
+HLOS and frees the DMA allocation, while leaving it assigned when the
+Audio PD was initialized.  The release helper atomically checks and
+detaches the region under cctx->lock, the static-process path rechecks
+the region under the same lock, and fastrpc_rpmsg_remove() unregisters
+the blocking reboot notifier before teardown.  The notifier is only
+registered for channels with a cached remote heap, and unregistered
+conditionally when notifier_call is set, with the notifier block placed
+at the end of struct fastrpc_channel_ctx to keep the field layout
+unchanged.
+
+Base: char-misc-linus at <0c2bc7e77f8a46125d6da37a048612fe7dd4be24>.
+
+Compatibility with char-misc-next: commit 5bdab8e3f765 ("misc: fastrpc:
+map ADSP remote heap into remoteproc IOMMU domain") adds an IOMMU
+mapping path and fastrpc_remote_heap_release(), and later char-misc-next
+commits replace of_platform_populate() in probe, so this series does not
+apply textually on top of char-misc-next.  When rebased, the
+dma_alloc_attrs() allocation must happen before fastrpc_remote_heap_map()
+as well, and the DMA buffer must be freed after
+fastrpc_remote_heap_release() (which handles both IOMMU unmap and SCM
+unassign).
+
+Compile-tested with CONFIG_QCOM_FASTRPC=m and W=1 for all four
+combinations of CONFIG_DMA_CMA and CONFIG_DMA_DECLARE_COHERENT (both
+enabled, only CMA, only coherent, both disabled).
+
+The corresponding downstream implementation was tested on Xiaomi Mi Pad
+5 Pro (xiaomi-elish, SM8250, CSOT panel) with Linux 7.3.8:
+- Before the fix, accessing the 8 MiB reusable CMA adsp-rpc-remote-heap
+  region hung CPUs; bisect narrowed it to that regression commit.
+- With the fix, the 8 MiB region at 0xff800000 is allocated from the
+  reusable CMA pool (adsp-rpc-remote-heap), with zero allocation
+  failures, zero heap errors, and clean device stress.
+- Two consecutive warm reboots succeeded cleanly (tested both with lockup
+  detectors and netconsole enabled and with default boot parameters), and
+  sustained storage/memory stress ran with zero lockups.
+
+Changes in v2:
+- Resent as clean plain-text patches without mail-client line wrapping.
+- Addressed Greg's review comments on the v1 series:
+  - Removed the new bool and kept struct layout clean: only
+    remote_heap_cookie is added after remote_heap_size in patch 1, and
+    reboot_nb is at the end of struct fastrpc_channel_ctx in patch 2.
+  - Removed all #ifdefs and fastrpc_has_dma_pool(); probe passes
+    has_dma_pool = !devm_of_reserved_mem_device_init(), and the region is
+    cached only after qcom_scm_assign_mem() succeeds.
+  - Kept Fixes tags on a single unbroken line; added per-patch changelogs
+    below ---.
+- v1:
+  https://lore.kernel.org/r/CAJ5MVFLC4jO_y3jLg2GEfLiUfBrrajr1hdxc_zKnzdx+v8UNPA@mail.gmail.com/
+
+Signed-off-by: Jialin Yang <zeshimengxin71453@gmail.com>
+
+Jialin Yang (2):
+  misc: fastrpc: allocate reserved DMA pool before SCM assign
+  misc: fastrpc: release unused remote heap on reboot
+
+ drivers/misc/fastrpc.c | 212 +++++++++++++++++++++++++++++++++--------
+ 1 file changed, 174 insertions(+), 38 deletions(-)
+
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+2.56.1
+
+
+
