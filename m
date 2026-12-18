@@ -1,79 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797564015;
-	b=YEHaaPjMpEc82KA5NJIhTEeLden+yLiumqP4AJY4EpCqdNTrBisw/2+E6R6LpJS/Itej
-	 n131miAXC3C71h927dKF2XWqDQqRc2p5bm4NBgMS2QO0pt5UQwdCe3x0pqIbyDGWS+Xi/
-	 ZBoaL/oe5/gJNKzPzHpStwwqDfLEgEOYbpVR+Lr9KSh8RNucceHumtAfA1e2Xy+WRYeNC
-	 nG5KAzktF+0YamnbgT0lV51nbfJUaYI0+fXymThTziJ+t9nrSGS6F12ZhHPc9sdwl2R1U
-	 i1HG7CZQbZZP51ST4MmTK7vioE2CYTCco4D4vGCKEWQOHSaQbJV3XD1zS5G1pOuZi0A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797564015;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=djog+uYf6lXq5Fru3Uo7++r0DkgPjZb4XQGpzHlQrh4=;
-	b=pZXi0igUbeyxuQaKjb9J6FVPwjCIe0QltEpXtGjhk9VDa6ItEyF/ObApTFtjJXWPkdWE
-	 JhZ1OAttNjsHSfqnUwdXRlf6zMcBu1GDi2PrBzjvQogBoeHwW9HWqjX0KtUNhOijB9rWz
-	 Zfr7QGE5vdhC+ip17qigFSG1Jn8/25uNw8f+Dv0uGhupX6EyjOEYtC+8JxJ05f5MncFKi
-	 d0PtlwZNPQ2CIuZO7oo+QrycAK4SI9nYWYnmNP4SkJfQvmk/rGraUEU0BOVEwalvyIJoa
-	 yd8h56MRwYTKHm1Q1cn9Dhs5GOBJy/0s5GPPs19oLcqknV1pmLvr0INbsXYkaeXvdWw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hSUR8/Gb";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BD0F606A31D;
-	Fri, 18 Dec 2026 03:20:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hSUR8/Gb
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797564015;
-	b=cqo0dH32+I/PN+kPMsUgp2qrpbu5Jpr/AHOq4AAuj/3yTLNWZCGNZIuRFDIw69R5ew/R
-	 5yK/bL8ar1WzQtkHNg/+b5WttbX8AUG4DmxmD/cUghtOvMrrt1KO1Up2lNN2wnzeQ5ynG
-	 1Fw04LOKLpSsoH9uxyxfW4b/SYtN5LxPvBbBadCbzcKoM7fJzEc86/MQ4LmsutNkS8s5H
-	 zLtq763uN3Wh3dnxn0TZI+Z5isK8IJ5u/sN75e9le4EnwB/yjNlL2z96WVBCSWBjIPqcR
-	 X88gaGxTR3PYcPeos0fjMajB/VjS1Uf+tqRRwyHLj2f+suIxUQfbb5kFomQE/zlEWIQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797564015;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=djog+uYf6lXq5Fru3Uo7++r0DkgPjZb4XQGpzHlQrh4=;
-	b=u0//Jup70RPLGnHzF8TgD6JlQkpDSNjMP+gXNdFOnblhYjQmLaKCtwNrWDd5MqiQzzy8
-	 JAVjlVW9dczPNWQerfPe1IU6rqIh8KcEjYXOo7hiDsbhcDmUDtyZO1ZQm2PTJdyaWxWgr
-	 DtDDiQ0GrbWcxOdCFX2WXy0Rgs6w2dM1hIi5P9erDeD7kf55kJkP07t7sckE2aMuVJV6A
-	 6yCNg4+LFQKww60+6x5SLGb18P1kIOw5fSyt0iQORbkZ67CjOVADZyiqqoTn1zW0YQip+
-	 f4f4mAjr3wvG9Sr3QUCHCJzyY6xehZBBKHfOf397GauyBUSWGZQsXNU44Ac3Qlcq0Cw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797564444;
+	b=Nlcz1OGAzV6hht9AI5S3lmw/e4oIvMYPFPBy/be8QGglwS+OLpTWi5BfO/Uzuiu8FpTw
+	 XUxqYAZDCM4YDWqsGZ09ba8Ac4NuDhp3LbUe0Eu0LgGrXf8ASlaOBgNUdW1OZqp7E1r7D
+	 xRm6iq4rDIu5/Gb7XrmEy31d5ZYrXOJx1ZhHiS99xQAfRsCRqYnX2T8eVno4qdcGv9Eiw
+	 LADoC/hSGCvw0kdghIU7gqdVf6PJHzpovYMdbGLM4MTHhCkv1KMsevOw6pxfs6KYthcWR
+	 JMhi4mSB8+nJhn4PuGf08K/9yKdt1Tc5Ckzyei9rPlb7192W5/vfnX39GuZxNO1OXPg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797564444;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
+	 X-QCInternal:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=qC+S+8G6TRjT8chfxyVqZCq23aVHHjijSOAJ7GKat6s=;
+	b=v0YlAz+zJXXkD8QXUV5BwZA1pvA99TLFH6XLxhdLfG0ZhNMyaV3Ct0qBwyi37ETF7LIW
+	 sbUBGmi4dw4sUwB4jvvDhD0yH/tkE9ZoYcdl7b4+HG/tv62uPEj+eRdXCBdayXGAXtnVq
+	 hUvLyk1JnObtfnoUA1lenLhSawX/25jlwfqYgj9Uf+/AGVacTEcIfQFvNwURJVrr1/6g+
+	 YT1aaFkyunnkoqj5s2Ec1V+wqBXtpYx4D8E/oGuZg7PcYtDdOpLmVElSyhEw17drKf/9Y
+	 HiWeqaZluFp0qguZhtbDll4U1dMUYVqvyni0s9Z2DFJMPxB0yHhlwVR3yQsRZEwZn3g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MaNRhC7M;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BEDEF1F000D9;
-	Fri, 18 Dec 2026 03:20:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797564015;
-	bh=djog+uYf6lXq5Fru3Uo7++r0DkgPjZb4XQGpzHlQrh4=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=hSUR8/GbsjF7h3PY4/piFD/QGGp1Szt1URWsgiiowhSB61vTSvdKZYEe1cjXrYi+L
-	 1EnnGqsv8EQ/uCZnlU4jOJjlQ0SaiW72FDxU5P2aaOtapVoUSbg63pMoTuhbxQ1O6j
-	 j3EuygoFk8eiYHqhgWk9WmvvCBXTMnuS14dkvcelhNKunK9qWVWtkwwn+a5/ppDP2R
-	 sA9/xBYLkDNkk1kn6Vv9djmnl94MjhYn0mrXNQOfNdcoVuadDSNL56tI2evdFGq9IM
-	 szckkhtAZQ33oXo0WEgckCxMRMiEWHJaBb9607OjCzk3SvxJkuWwep79Bx/za17C99
-	 bvbI08kwx/kKg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 20BDC45A3F;
-	Fri, 18 Dec 2026 03:20:14 +0000 (UTC)
-From: Alexandre Hamamdjian via B4 Relay <devnull+azkali.limited.gmail.com@kernel.org>
-Date: Fri, 18 Dec 2026 10:20:12 +0700
-Subject: [PATCH] arm64: dts: qcom: qcs8550-ayaneo-pocket-ds: add the lower
- panel 1.8V supply
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BDC1606A31D;
+	Fri, 18 Dec 2026 03:27:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BDC1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MaNRhC7M
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHNu5ME981606;
+	Fri, 18 Dec 2026 03:27:08 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=qC+S+8G6TRjT8chfxyVqZCq23aVHHjijSOA
+	J7GKat6s=; b=MaNRhC7M6VMqVkHYeZHKAtYAFfwNi00O58qBBt/OQpdJbZDM4GH
+	LpHYb+RK9/uTPIOvpuRh2+nVUr+oYa2o+fogZTl5H+lhIvX+eYK1GXnqPqygBIE4
+	c/ctl6Uun+5icU6Du+TzjqHZMW5UI82cki0+IK3nBD8APsxs2/5IOAJ5Fs48a7nq
+	Kn+OvAiVttgBpVe3j2gIiw21PhnnujCtHT0Svi65Wc4gy7nYR9/aREXIkrXWNWrE
+	zuslJewgzuppAgzcjtytumIdrTPwFpTzBbdFTl/K4xZK7IVQUFQcdKKxr8TD4cHF
+	WzsEijKWvdxTJysxKcCm0ntlQplb8Anm6Mg==
+Received: from aptaippmta02.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com [103.229.16.4])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7a9jrb-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 03:27:08 +0000 (GMT)
+Received: from pps.filterd (aptaippmta02.qualcomm.com [127.0.0.1])
+	by APTAIPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI3R5XM2494444;
+	Fri, 18 Dec 2026 03:27:05 GMT
+Received: from ap-kernel-sh03-lnx.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
+	by APTAIPPMTA02.qualcomm.com (PPS) with ESMTPS id 6BI3R58f2494311
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 03:27:05 +0000 (GMT)
+Received: from ap-kernel-sh03-lnx.qualcomm.com (localhost [127.0.0.1])
+	by ap-kernel-sh03-lnx.qualcomm.com (Postfix) with ESMTP id 357014055A;
+	Fri, 18 Dec 2026 11:27:05 +0800 (CST)
+From: Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>
+To: netdev@vger.kernel.org
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+        davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
+        pabeni@redhat.com, Jose.Abreu@synopsys.com,
+        maxime.chevallier@bootlin.com, shengchao.guo@oss.qualcomm.com,
+        bartosz.golaszewski@oss.qualcomm.com, linux-arm-msm@vger.kernel.org,
+        Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>
+Subject: [PATCH net v2] net: pcs: xpcs: wait for USXGMII rate adapter reset
+Date: Fri, 18 Dec 2026 11:27:00 +0800
+Message-ID: <20261218032700.1024695-1-zhangfei.gao@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,105 +84,89 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-pocketds-panel-1p8-v1-1-41a5f6e76983@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQqDMBBA4avIrDtgRvGnVykuNBl12hJDRktBv
- LuxXX6L93ZQjsIK92yHyB9RWXyCuWVg595PjOKSgXKqDJkGw2JfvDrF0Ht+owkNFmSprtrWjVR
- CCkPkUb6/6aP7W7fhyXa9TnAcJ7FlvSJ2AAAA
-X-Change-ID: 20261218-pocketds-panel-1p8-32c27699df24
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Teguh Sobirin <teguh@sobir.in>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- Alexandre Hamamdjian <azkali.limited@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797564013; l=2181;
- i=azkali.limited@gmail.com; s=20260510; h=from:subject:message-id;
- bh=MLiij4m8StPkapzBBZankP2dnfkwaBGUPFRKgIlVKgk=;
- b=k+yuEqVuFh0k4+tPvBMg0UGhxUpB4Ks5drOsahQnU5tybev9z+gMh80Dfmr1M1Gtkcru5jQi/
- DfKJ+iYVXM8ChsQ2UTJwLlmNEqky1mQ/ajvS/b2GDZVvoRPJa1+VIpl
-X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
- pk=I0Z0IdCdQJqNGX+FQUnXhrHg950u3cM6Xzz3YT6JOyQ=
-X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20260510 with
- auth_id=774
-X-Original-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
-Reply-To: azkali.limited@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Authority-Analysis: v=2.4 cv=feo4WEQF c=1 sm=1 tr=0 ts=6b24a80c cx=c_pps
+ a=nuhDOHQX5FNHPW3J6Bj6AA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8 a=H0TN49Mb7dIJbRlyj1MA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAxMyBTYWx0ZWRfX4vPAdkwbrIAH
+ NvEb1mqvdpjOvCFQ11gB6MaXhjS4hLkOKVdhmVkJs9MpIWo7yZqvgqVqf3TUO/8aq5i1sw4LdTl
+ nHkxE5ZmJsfj54AMd6esmxAavdjpp70=
+X-Proofpoint-GUID: CGbvT5hbAyupS9DfaXy8VVi7pjMv5XmI
+X-Proofpoint-ORIG-GUID: CGbvT5hbAyupS9DfaXy8VVi7pjMv5XmI
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAxMyBTYWx0ZWRfX8slQtC75FgwV
+ zTKeQjtaD/18eajCiPCO4+UugX5MUJLJwuUTJTLpANgkL21d9ddxPeeyjgyhr8ycMDerRmKclao
+ T2xTMa9M+FrBUwOH1Yh/JwkUq7Kw1Q8UNBqE8TDgWHOfHv3g10n8W9ecw5Ei3V4lvx1ytbqgpxs
+ fccY49mX8n7Zobox92BfLxeK+yUdeSveJAXUFD6diAtYbnjZv0dSMh0GJB02PXfENrhuy7nyzcU
+ hqRviEuHNRwlixyyIptiJc7/2zS44nJakHSTjc80t2BHW//I6auqoIGj5ttxiy74TFjE276CcM/
+ gsxJR/DZM6qyxtALlPsxVpAGk2E+PXKyv+lRbx0l7tLP6U2cby/VQmAh3bdd05N/ytWXL5lK6Xl
+ WHdNQ3jhHmpvJJrI2hkx3JwXgjgVyWZjffeczYoQFQXaAPZIuqZSwlTyRfGb8IlRGG6+sRoLB1s
+ j4Q3g47khjBYIkV4a9Q==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_07,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1015 spamscore=0 bulkscore=0 adultscore=0
+ lowpriorityscore=0 impostorscore=0 priorityscore=1501 malwarescore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612180013
 
-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+xpcs_link_up_usxgmii() sets USRA_RST and returns immediately.  The DWC
+XPCS databook 3.41a, section 7.6, step 18, requires software to wait for
+this bit to self-clear before continuing the USXGMII link-up sequence.
 
-GPIO 41 switches the 1.8V rail of the lower panel, and the TCA6408 does
-not answer on I2C when it is off. The bootloader can leave it off, so
-describe it and keep it always on.
+Without the wait, the PHY and PCS can report a valid link while the rate
+adapter data path is not ready.  This was observed with an AQR113C on
+Qualcomm Nord: the link came up at 100Mbps/full duplex, but the receive
+counter remained at zero and traffic failed.
 
-Fixes: b1d387319cdf ("arm64: dts: qcom: qcs8550: add basic devicetree for Ayaneo Pocket DS gaming console")
-Assisted-by: Claude:claude-fable-5-2
-Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
+Poll USRA_RST after setting it and use the existing error path for read
+errors and timeouts.  Waiting for reset completion restores receive
+traffic on the affected system.
+
+Fixes: fcb26bd2b6cab ("net: phy: Add Synopsys DesignWare XPCS MDIO module")
+Signed-off-by: Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>
 ---
-Tested on the device, as a devicetree change on top of a 7.4 kernel.
----
- .../boot/dts/qcom/qcs8550-ayaneo-pocket-ds.dts     | 25 ++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/qcs8550-ayaneo-pocket-ds.dts b/arch/arm64/boot/dts/qcom/qcs8550-ayaneo-pocket-ds.dts
-index 72c81667c085..38ce39b34ef2 100644
---- a/arch/arm64/boot/dts/qcom/qcs8550-ayaneo-pocket-ds.dts
-+++ b/arch/arm64/boot/dts/qcom/qcs8550-ayaneo-pocket-ds.dts
-@@ -314,6 +314,22 @@ upd720201_vdd33_reg: upd720201-vdd33-regulator {
- 		pinctrl-names = "default";
- 	};
- 
-+	vreg_panel1_1p8: panel1-1p8-regulator {
-+		compatible = "regulator-fixed";
-+
-+		regulator-name = "panel1_1p8";
-+		regulator-min-microvolt = <1800000>;
-+		regulator-max-microvolt = <1800000>;
-+
-+		gpios = <&tlmm 41 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+		regulator-always-on;
-+		regulator-boot-on;
-+
-+		pinctrl-0 = <&panel1_1p8_en>;
-+		pinctrl-names = "default";
-+	};
-+
- 	vreg_panel1_iovcc: panel1-iovcc-regulator {
- 		compatible = "regulator-fixed";
- 
-@@ -323,6 +339,8 @@ vreg_panel1_iovcc: panel1-iovcc-regulator {
- 
- 		gpios = <&tca6408 0 GPIO_ACTIVE_HIGH>;
- 		enable-active-high;
-+
-+		vin-supply = <&vreg_panel1_1p8>;
- 	};
- 
- 	vdd_fan_5v0: vdd-fan-5v0-regulator {
-@@ -1555,6 +1573,13 @@ fan_int: fan-int-state {
- 		bias-pull-up;
- 	};
- 
-+	panel1_1p8_en: panel1-1p8-en-state {
-+		pins = "gpio41";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
-+	};
-+
- 	upd720201_avdd33: upd720201-avdd33-state {
- 		pins = "gpio10";
- 		function = "gpio";
+v2: add target tree (net) to the subject prefix (Maxime)
 
----
-base-commit: 7689e5ba871e9f586cf016f475187f3a31f645bd
-change-id: 20261218-pocketds-panel-1p8-32c27699df24
+ drivers/net/pcs/pcs-xpcs.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-Best regards,
---  
-Alexandre Hamamdjian <azkali.limited@gmail.com>
-
+diff --git a/drivers/net/pcs/pcs-xpcs.c b/drivers/net/pcs/pcs-xpcs.c
+index 6466e0ff2a98..2a46ed5226a1 100644
+--- a/drivers/net/pcs/pcs-xpcs.c
++++ b/drivers/net/pcs/pcs-xpcs.c
+@@ -357,7 +357,7 @@ static int xpcs_read_fault_c73(struct dw_xpcs *xpcs,
+ 
+ static void xpcs_link_up_usxgmii(struct dw_xpcs *xpcs, int speed)
+ {
+-	int ret, speed_sel;
++	int ret, speed_sel, val;
+ 
+ 	switch (speed) {
+ 	case SPEED_10:
+@@ -397,6 +397,16 @@ static void xpcs_link_up_usxgmii(struct dw_xpcs *xpcs, int speed)
+ 	if (ret < 0)
+ 		goto out;
+ 
++	ret = read_poll_timeout(xpcs_read_vpcs, val,
++				val < 0 || !(val & DW_USXGMII_RST),
++				1000, 100000, true, xpcs, MDIO_CTRL1);
++	if (val < 0) {
++		ret = val;
++		goto out;
++	}
++	if (ret < 0)
++		goto out;
++
+ 	return;
+ 
+ out:
+-- 
+2.43.0
 
