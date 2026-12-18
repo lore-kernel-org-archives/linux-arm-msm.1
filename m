@@ -1,62 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797558388;
-	b=2+M8OHiiHGUys09vw3hwtNuSkDRGRkPMtMLL8DPxZjQBqIOnOGs887YMHty34WhaBGYl
-	 i/SIeJFJm425Xrg87eczxnRsgqWy58O+h/ykEDn0OyRDRLb3Mir/GmZ2xdJRn+784kk2x
-	 tTVpbDaslO3LT2h6NL8T72XdFvilRwQhwB+u/yvtFYbDM+rNqEP9ZO5CYqrnnA4HZ/wf/
-	 46suGmDLubUsBvjaUSp+028eI10oo1E0pjXT+2vVtQYEYKFuxoN9fWoiorvKQtWHzLug1
-	 ECkJuLk2w8vMT9cmk0p2Bz1tD6KO0T61prSJuyRRv2q76ZTlKkM4RBFORY9LVVPHKcw==
+	t=1797560659;
+	b=g2qq7Cn2vpCPrqz4HJF83CyXlH3ION7dUlQ2m352UxvNXgMc2ZC0998Rs2t+68BJXwdA
+	 x/Mno18LI9UdpFF+1rLaiUmIE/z/beKcZtfclucavyThPq97pVhou2615cLzVlIzs29Yc
+	 a96pKCfjGz1104Q9PeMCQEKtxRuZpUNlbMdJVTqotjV+gfx4R3nXWBfHRfj4oLF3tV4pd
+	 Ce64JKzDuzBDq6NWCSiyxFmfWPi5onAO5Eo//hNjbml0+/IEuf1w7onA9AT4EhnlIFDMu
+	 fPZDyhE/i9cxLv2Jl0wXhqZxsa6T+Oi7oEYFzTdR19ZgSvggvDQdEZI84VfdST5yLhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797558388;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797560659;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ykKoaQRtd4SkNuiAYHjblkhXolflvpKrrCaCE28LMrQ=;
-	b=z4/GL8PgznAY1fb8peFGSPwKJZRvnuhj37I1rUbHsRde9L3x39gycyK16lCm0lqPmYKW
-	 58lJjP0TYG61LSRFrjBaxuEDEVBBVjzjt1Me2CYvgb1G45W3jrpGsEf1+gdPvifUGGfW8
-	 DzK2WLwE2PwoC78gCVDKnme/owVXdiIFdO5DVf7KE7BpKAvnqYvK/N8fxjthQPyx4UmqU
-	 IaZZ8glh3epDkbVGrQLLEf8cXJ0wcCX/HhE792bM6rgHhH7SGkrAAfsV+tGDj8fmSPPzT
-	 QSL56iVa+SmyzBG4Q0Uc2tVE22cvrxMiG/7IXhp8k5I2XwjO4rcwKhKREMuMiUpxe9g==
+	bh=6axvKYK8wkQdOPvLJKz6PA+xbhjJuGkKKIAoTyeY/iU=;
+	b=qJrOMgG5vxy+VZeimamfDTvHhsiZ5bOmfso4EoQec2GJZQcVlTttmp2aWF//sEAzuTWb
+	 mA07yQec91koL2osfmNadpEAn2xpjSLU9ouXO6Xi+vY+ghJcx82LPd/DOL0YiuwCBzvFi
+	 HW2xN7R52KMQAEji14aNgRFuITEDH9H5T0QNaIPegdDacfFcgMqmLiqrNIUDkJKRumEqh
+	 WZDqmRQkVMIAEMIz/ESIk5UsaUtxh5snH3P4+gDp8KoUZ1mhF/owYZBOrXHZ90f7KBntF
+	 NzPgrZZGQjMNggrxZs37zxbGPHzX0iD0yJPaLWDpEREZ59MINGWPyl8Jukj7xzT6geA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="V/wc7ax8";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=PFcCvhXW;
+	arc=none smtp.remote-ip=115.124.28.50
+Received: from out28-50.mail.aliyun.com (out28-50.mail.aliyun.com [115.124.28.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4949D606A31D;
-	Fri, 18 Dec 2026 01:46:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC3EE60A2617;
+	Fri, 18 Dec 2026 02:24:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC3EE60A2617
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V/wc7ax8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D2151F000D9;
-	Fri, 18 Dec 2026 01:46:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797558387;
-	bh=ykKoaQRtd4SkNuiAYHjblkhXolflvpKrrCaCE28LMrQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=V/wc7ax8QEG5SIfG2xJizDV06c6aRKbagNlHYyp4fAyo60NbyzImyRy8XcmENVML+
-	 X/UW9uWSi7RhECbahxf67ZnsTrHyx34psCv4//RBcw+2b2zuGjQXOww1rLWl3/v+Y9
-	 7pjtMHf7aWm+oJZXSq7lrn0vrexAN/g5R70J0vu+06dCFIXb6bz7XeT6pcqkPQVKQ0
-	 GhEcdiwB6BkA1xh6qzKLYh8VLQw1fGrmeKhJTYA/iHXNPw65NY+4U9g/KYSlfIpixA
-	 nvse8/dmS0IX672fJAwvzunWrGYT4das3VjyUQKZdcpe3ISsl4BJv2cU1XmXxdqu8W
-	 GuEgC0wMe+s5A==
-Date: Thu, 17 Dec 2026 17:46:26 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Sagar Cheluvegowda <sagar.cheluvegowda@oss.qualcomm.com>
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, pabeni@redhat.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- Jose.Abreu@synopsys.com, netdev@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org, lorenzo.bianconi@oss.qualcomm.com,
- hongmei.xu@oss.qualcomm.com, abhishek.chauhan@oss.qualcomm.com,
- sarosh.hasan@oss.qualcomm.com
-Subject: Re: [PATCH net] net: stmmac: xgmac: fix RX split header length on
- multi-descriptor frames
-Message-ID: <20261217174626.7d973dc3@kernel.org>
-In-Reply-To: <20261125192531.1940982-1-sagar.cheluvegowda@oss.qualcomm.com>
-References: <20261125192531.1940982-1-sagar.cheluvegowda@oss.qualcomm.com>
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=PFcCvhXW
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797560650; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=6axvKYK8wkQdOPvLJKz6PA+xbhjJuGkKKIAoTyeY/iU=;
+	b=PFcCvhXWSB1eSIZ7PET16j43RSo10vYAYeC3kkXp7LyiaQXnt8pnCSn5o7jUHbhYpo4QXcHoNUx/fJmutfi4VDYW8kQMr7fmfywZw7TcZV1ZxMunNMb0mXkYqx8gOqEgK0u/SlzzLTAzuREEZ2kmQp3+NH8FXk943labwlCC9Bc=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07948492|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.0242083-0.00816166-0.96763;FP=2547335715006406278|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034184;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=7;RT=7;SR=0;TI=SMTPD_---.kQZqvPF_1797560649;
+Received: from localhost(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kQZqvPF_1797560649 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Fri, 18 Dec 2026 10:24:09 +0800
+From: Guo Zihao <guozh23@xiaopeng.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] pinctrl: qcom-spmi-gpio: bound the bias lookup of the debug output
+Date: Fri, 18 Dec 2026 10:24:08 +0800
+Message-ID: <20261218022408.137034-1-guozh23@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -66,34 +63,51 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Wed, 25 Nov 2026 11:25:31 -0800 Sagar Cheluvegowda wrote:
-> dwxgmac2_get_rx_header_len() only reads the split header length (HL)
-> from RDES2 when RDES3.L34T is non-zero. L34T, like all RDES3 status
-> fields other than bits [31:28], is only valid on the last descriptor
-> (LD set). HL, on the other hand, is only valid on the first descriptor
-> (FD set), and the databook's "Header Length Availability in RDES2"
-> table states that HL is available in RDES2[9:0] when FD=1 and LD=0,
-> without any dependency on L34T.
-> 
-> A frame spans multiple descriptors when it is larger than the RX buffer
-> size. This can happen at any MTU, as XGMAC_CORE_INIT_RX sets GPSLCE and
-> WD with GPSL = XGMAC_JUMBO_LEN (16368), so the MAC accepts frames up to
-> 16368 bytes while dma_buf_sz is only 1536 at an MTU of 1500.
-> 
-> For such a frame, the first descriptor has FD set and LD clear, and
-> L34T is not valid there. When it reads as zero, hlen stays 0 and
-> stmmac_rx_buf1_len() falls through to the rx_not_ls path, which counts
-> buffer 1 as a full dma_buf_sz although it only holds the split header.
-> The frame length accounting is then wrong and the skb is built with
-> the wrong data.
-> 
-> Read HL whenever the first descriptor is not also the last one, and
-> keep the L34T check for single-descriptor frames. Also return early
-> when FD is not set, as HL is not defined there. The caller already
-> ignores the header length for non-first descriptors, so this part
-> does not change the current behaviour.
+pmic_gpio_config_dbg_show() prints the bias of a pad from a table:
 
-Applied, thanks!
+    pad->pullup = val >> PMIC_GPIO_REG_PULL_SHIFT;
+    ...
+    seq_printf(s, " %-27s", biases[pad->pullup]);
+
+The pull field of the register is three bits wide, so the value read back
+from the PMIC can describe a bias the driver does not program, while the
+table only covers the values it can program. The value is used as an index
+without a check.
+
+Print a placeholder for a value that has no name.
+
+A userspace copy of the debug output with a pullup value of 7, the largest
+the three bit field can hold, indexes past the six entry table and is
+reported by UBSan:
+
+  runtime error: index 7 out of bounds for type 'char *[6]'
+
+Fixes: eadff3024472 ("pinctrl: Qualcomm SPMI PMIC GPIO pin controller driver")
+Cc: stable@vger.kernel.org
+Reviewed-by: Liu Chao <liuc63@xiaopeng.com>
+Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
+---
+ drivers/pinctrl/qcom/pinctrl-spmi-gpio.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c b/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
+index 922c27177b5a..fc520d5f542a 100644
+--- a/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
++++ b/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
+@@ -708,7 +708,10 @@ static void pmic_gpio_config_dbg_show(struct pinctrl_dev *pctldev,
+ 		seq_printf(s, " %-4s", str_high_low(pad->out_value));
+ 		seq_printf(s, " %-7s", pmic_gpio_functions[function]);
+ 		seq_printf(s, " vin-%d", pad->power_source);
+-		seq_printf(s, " %-27s", biases[pad->pullup]);
++		if (pad->pullup < ARRAY_SIZE(biases))
++			seq_printf(s, " %-27s", biases[pad->pullup]);
++		else
++			seq_printf(s, " %-27s", "unknown");
+ 		seq_printf(s, " %-10s", buffer_types[pad->buffer_type]);
+ 		seq_printf(s, " %-7s", strengths[pad->strength]);
+ 		seq_printf(s, " atest-%d", pad->atest);
+-- 
+2.50.1
+
