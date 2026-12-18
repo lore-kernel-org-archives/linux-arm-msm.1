@@ -1,112 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797599371;
-	b=TqzIcqwQJijqYzqndxDNFZUJ4ZOEbfHgzzbifzgEb5yPo3b9X8XuQSOVvPrIIlYm16ns
-	 GMpaCF6wQhoGco5wEvzDxWcJ2Kh3ut6XoWXd3eNnouTP6Z7O13WUgBy5gQiaPqUfV0Xh6
-	 QgumKSFQXngDr03iiRbQUqNzBATvC7BpyxZp5A7yJTxjdKi/F60pSJ/uDV+/a44z+gQBv
-	 t56nYfpY7U7pDSwEnrRX33kOHiFCXR6vUaY7y/QgTmSMxS7fNuDIB1MbuxC6e3G7pohlg
-	 qfiPxI2LZiYg9KJrERCkhGrZxDJdOagDS+qzdFNHG7/l0M6yZWODRsEqlpt+U0mVDwg==
+	t=1797599381;
+	b=PuNdHBvuclZ+8xZboc9FqN58sL9ihPIF1OCfcFDVtbNeQLnpsafxOPuHeV/h603cQWV2
+	 +S2U7y2wAb8uh1pTo6Cb6Vl1Esjy/XQ49y3+35YZr7ZZ59OPzqKMY5pnPu0SGOh3wx0Of
+	 xHuQjCK4hYM3dhTzq5oABXlj7v2yTaE7JQ7S38CuqcYHM5rDaQ5VUpYnldRPfgGfsL3YI
+	 /m+oPVaTvlfZBjLjmT/ujdbNMJBreBMDjrFDTSjZO2pzAW/MQpjy5b+VmkpxDC4xlMEdS
+	 a4pZROOgmf1lQhmA9BJJxQys2PiS6VTVBZOD5QUH0mDSFBmoofAM9i+Dm6MlbYUtllg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797599371;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599381;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=d73mvRtBMJaimIPKRQ/cDECZ2CfceootbFwmR/vrGDo=;
-	b=0iafMJmy1dxgcH3FR+06l/L/yECWicJHC/qFUIcUcCrLKIY8p5LuFUsECAw9K64qZOYe
-	 GmziLUiasyiIVnbpC5sPIwrZDX0Ri/94lRr0E3Bkjn9iQJxxXpFoe4+RyCASIdtpbOPDG
-	 F0epi22u5QWrVxeEnVj/vLhK4I/sRVEgeRTtfF0Da232REw24f3pQYK/Q4wYoI/DShMo1
-	 hxXPbZiBuXkeESyzFXn4YShgebLtB+Q0aS8fidGzUZ0ucwdb/jj37REc3U4qOifvppdSy
-	 BX7QWzHsr2DD4+uWF0xLZl7oITu0ISA4xEGEPcDcNfyYiFrd/4IVtPbV4rj6yFRvbTA==
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=o+kP7Bb5osJlppa7/V8e/vIq8Qfg4NrNv16ycGrnFcw=;
+	b=mzFF2DJ6SoBKfaNfwuU+D7Z9VtyF7IwxeDl6HFP46j32TFpS7kubZ4Pr1gN6oQ/sQ/v2
+	 516TR4y5ksDsKeAYgNL1AbUypONi2t4HVIfrePmokyFEf1h0kKxyyM5m78tLx7Y6dp5Qc
+	 CCBlk2i+Di032mn8m6C2bLGBX2U4rTv6PGR253j8rXV6e+kV5/5nX2y23fnbFb7WknrjM
+	 VCgoGizWHrfDxmp3btUYiSLTCMuxaZrWxXyBgNHyFuLSd799ffQxbMFNre2NEE7xjqPuy
+	 Pe/jBNosQH0NusVQLm3zNAvY4zwWIPLvtfudRfnBgwLCGgPyt5Qr8lTDtPsixY0GxBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZN+h1Bxz;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VK1M59oK;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fuTaTnuS;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LHe5vBP6;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 980FF606A68D
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 13:09:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 980FF606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A787606A336
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 13:09:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A787606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZN+h1Bxz;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VK1M59oK
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBfrnM2075049
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 13:09:30 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fuTaTnuS;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LHe5vBP6
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBg9kp3236475
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 13:09:39 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	d73mvRtBMJaimIPKRQ/cDECZ2CfceootbFwmR/vrGDo=; b=ZN+h1BxzZe1NjcCE
-	1lvPKyJlym7MDBaoNlNRjfXgvL3HF/kJEvMe7iUDa72DAI1oacXHAExavzACXnsc
-	U3e7QDNtAYazh2D8vh18JNl8ZpvsiXx1NuYjWJMHfZOJjsKR/B4aao6BgCqKkaBZ
-	24tT2Bfc4xrDGvstJQGslGtEs7NdcRIneexAQnSRtkXMCbeHS7OaEonTW9mARESQ
-	EZUa2R9u2LCI3OK367mdXGXvFpfgd5WgxE+UNo/3x9XXLu7Irgc0N4+Ggd9tuFEy
-	WHNbqrLG1oSjLkSR6qZ56nCofSYrvs6H8bPP8uFvh/pYLgeKqvy61pwVK09u63C1
-	z+xWNQ==
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmum5afyt-1
+	o+kP7Bb5osJlppa7/V8e/vIq8Qfg4NrNv16ycGrnFcw=; b=fuTaTnuSNcNSIiy2
+	jDtdXAbgoPFBbYklt/6WkKC7BoRQ5jwCnvt5DBEp4xWHXqxqpQKRobpLr7Mdlxbx
+	MnE6KiNMIkSeYhqTWfRWLy2viFDigzi5syptIM/br7x+Vo7uRZll55OIt806X3sl
+	o4LUaWYZ5CbIM6mka/leqOXwvqGQFNMHE6TKIOnc56rd0VOg5XcZtUW4cD/vZ30c
+	O7kJR3LZlN35n8aSBxlc1MpyBn09DnIwzeVyFxx+cSC01/sxEGYHZRO/OOL+N/po
+	XX+U9b2DCq1Fbf+VAyxmty5dpMRWnX2Tlto5znTZG3SO2II4P4wNhPQgxWsyYCPm
+	EJ3ZSQ==
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn2rygpwg-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 13:09:30 +0000 (GMT)
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e4825e0729so2303179b3a.3
-        for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 05:09:29 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 13:09:39 +0000 (GMT)
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8e93df2e267so1045597b3a.0
+        for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 05:09:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797599369; x=1798204169; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797599378; x=1798204178; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=d73mvRtBMJaimIPKRQ/cDECZ2CfceootbFwmR/vrGDo=;
-        b=VK1M59oKh+zVkyFJB5la6l2jCauPbzIadUHBSQ9Nv3UQi9SZRlVLMMMszmOP4ec+ZY
-         Wcj+HKtPuIgyjlakKVwyhpG1AT/+ey3sWEk2zcUbUEETXwLJNuowA4+i2Cd8pPP6nlwj
-         bNbViL1sey5n0ggTmXVuOOf9jcQHg+2iJc2p3x8cJRXsULBbTRRCS6juIbOTsTnG/8gr
-         d0Xxyh5KHQf9CbdO2WJXfwjvCVf7EfVDLDOb6hdhNnUNEQjEh5KGJf4JDS/fa5fPxKts
-         b7NOLGttLDCNV/0B4VjNfFAUF+96u4sA35vqloyZPsOFwlmQOgU3Iqg1aG7jHgjI5azw
-         9KDQ==
+        bh=o+kP7Bb5osJlppa7/V8e/vIq8Qfg4NrNv16ycGrnFcw=;
+        b=LHe5vBP6ELefzY101enZUy6a+5Zkxiz+QjE69ZnTg1hsNuMOyYj1MNjCj3fB1tkCX4
+         bApQ1+fg93Pyjofas2ewkXd2BMq04K3UVTYjqcV46tDcHcDWwKf0eOirkfabVASv3YBw
+         1LZhjDbObo6I8YDcIUOkykAtvLVQcxfkjJqBAezs7JFleQiOUKj0ucaK3kqha39JKFvw
+         sx6/qRhBV8whA8RVEiPowzgbQ56gIMGg6mOuAYSEGsbXRtlzTh57xWe3DsSxk/H3kQig
+         IbPktRFs+i/HF66XV9WCf90e+Q8pKAvUi5PmdU7NCR8AA912LGHUjmjK9PaKs25O0YYk
+         8u/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797599369; x=1798204169;
+        d=1e100.net; s=20260707; t=1797599378; x=1798204178;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=d73mvRtBMJaimIPKRQ/cDECZ2CfceootbFwmR/vrGDo=;
-        b=HrCM3dJyiyevZI1NHPa16DLQuxsJ5svSCppBXPDvnYOYGZCN27pEjCnYAKaFnIDgPr
-         yiN7mk0RN9/nLrlntBsq9vo+qD3pd9H4cYqOgUUK0KNX56HygALyepHxgySsCL9VI2Ux
-         gMjQtaWPLUnr8yPiqHGsporBnGCt2XM/p7PPNoMPStl1zCECJuXpR9mHhQDs6GJSibKf
-         qufebcdYorFs5TSu4fjit6O4aH+L63eG+oPJSYbq45cH1Fq3eM0TqmXf/zAL3uQwq8zP
-         p4brH21aNGCyNygd5+BihJ42Yx6ARHwbr+OkkWyXz3RmYutQlZncH6VYudoqpTtj0NVc
-         vFLg==
-X-Forwarded-Encrypted: i=1; AL+hErGhRdhPeFNYkljRP2Z5O5HP3y6tOfYG4f4R4jSILa+i7eeWdgAr4TMMZ79Uq/xpiZ838KoPRC5Xxtm9+2va@vger.kernel.org
-X-Gm-Message-State: AB4q+uEsh/evwZg9RJaCtmNMKcbf82HVIakyU8N+hkb/KzKgrK5zrdoB
-	VPb3KHVLrK4cP/HnSDJJDP8oLlWOG13AVVhtrdK0BdGWwe88xjtm1ORb9sGdIxYEpo0qdi3Us4w
-	ES5pmTJtvvRDyXvtSNci/1tV/POAIvCPx7jwcjofhXHcdoEBuTKEvSizS/tltU2PEjT+z
-X-Gm-Gg: AZFdTZdXwXgHOfQ/0IEQolDUIMoVh4U026XDtu7hkTw6OC7RmJaW+u/Yt29yrFWh5fd
-	GPtNCfa+PwkIrCgGxwcVJPxu3XXYrVsPwvYMxcVjK+byIAolRjl1a+YL2xyxdfCaookmVAZ8EnZ
-	T/WBAb8lM5AcgDvqxgqT+jHvh0BRUNsM5fgWWfxuU2RCAvOo1USaBqHJVRazChV5ShQ3iXctUox
-	tBSwfiQsvaXCeDVWFFOOKWh/7UAPTiAsI7oFKec4Nep+aBlmoS6UcUS+E0NJMVJI0mRlqgpKIUo
-	WKxhe4BioXskN7vn1x5EZYrL8in1zQbMK7uTimyFAMSymVqrs0spQm6G3BLk18phlLrntzqHk3i
-	FWa0opMmz/EaXPOAz/hgODzNpBYmne0wRxmzmBhzEM+L6CjA+md1t4AlgZSpiGyvDglvBZqW63z
-	eKvFJ8ES2WRR8=
-X-Received: by 2002:a05:6a00:22c8:b0:8e1:21a1:75be with SMTP id d2e1a72fcca58-8f22c5d75c1mr1723652b3a.46.1797599369070;
-        Fri, 18 Dec 2026 05:09:29 -0800 (PST)
-X-Received: by 2002:a05:6a00:22c8:b0:8e1:21a1:75be with SMTP id d2e1a72fcca58-8f22c5d75c1mr1723612b3a.46.1797599368554;
-        Fri, 18 Dec 2026 05:09:28 -0800 (PST)
+        bh=o+kP7Bb5osJlppa7/V8e/vIq8Qfg4NrNv16ycGrnFcw=;
+        b=wEOwx3lOxiSBOWzJNUvH06SeD9LaBL94GpPsxCEfYbLqstsotEwuIQrf4tWvWRyafU
+         1PSucinxzi32Iw42Rzp/+NNFV5ZzNDNGc/hFNyzbW3eZXVXahwfbjG5xImi2Ply0ZYkQ
+         NmrHUc27Ihx9308DS3k0vj6Lk6Xxn7oaz1dgSw0PAjm3oUN3WY8CCPkL2GAEjL6xisvv
+         8kMqC0uoXuuw1vzKB3K/X3ho8gfZ3XmMyoJ5G6yFQ2fcbi8HrxD4/ZY/EX/olg+wUTx2
+         AeoAy20TFSFvOPEadc8SrRmbDB5YfQnz/EIdNyFkSRCVrE1p3MKnhWrruua/SUG3RoDU
+         fJpA==
+X-Forwarded-Encrypted: i=1; AL+hErFxz7S3xMklHA1CfvLlSJau4txSycHG7wF9bX9591NfSW8p7El9C0WcGJawQ/3RNdm8C478gSjwabVW3xsC@vger.kernel.org
+X-Gm-Message-State: AB4q+uH01FmZaZSC36zTc1agEXfQSkkRija2eMDNwKw9wDuBie04SDXI
+	fu7WlDJ1+9wqcKA19rafv8IaS+wfvKlsPMg/jLsagFM+Z3BOYhHRd9/ubMN7BOX6otDvTY9J3V9
+	5lp5mpqGn/ORQjwgW+rieW+V92/NILcPcXTiXLt+yVcGSqZCisqPQn5FSbuNecpuLDb6j
+X-Gm-Gg: AZFdTZcCMWHusnrX84zmSuY4izfQPfDalKKStxE8h9JXSpgIx/lpW7Fi5RWTTzFIviv
+	wIrAfreYBR97FtsLHYpdQmw18SWFM3hwRTGNXqjHZMtUPtqg36Pt5RE6RgacKKQd/txcl14fUbq
+	AhUnbbZkBOd5a4+t+0pKzumPEsTFNiQBRlFCTmi4ch352/btJoIomHfdC6cpqmWOuLFZ4j7AgQj
+	AYd+tk37GcKa4u53FTkiH28jP0kHbJaR0Sd+aP1Hi548XmpY6cTRpZlda2R8BYJpBmvGpw/ymSl
+	vLUPLvrdy2VgJo29Q5i9PN+JD41kY65vfVb3U9iEJijpjK7GszH+tPvgGY411/dryKNqcEQjXNn
+	jt816MMwEB1ojzJdCuBSI9mFfnsnGz44RCrKRfMUiJncKwRBJ6NagIpNNhGLXMrYd684sndJfwI
+	qejfL0mza+Ftg=
+X-Received: by 2002:a05:6a00:988:b0:8e1:cee3:9c3 with SMTP id d2e1a72fcca58-8f20dbe3ddcmr4324089b3a.4.1797599377837;
+        Fri, 18 Dec 2026 05:09:37 -0800 (PST)
+X-Received: by 2002:a05:6a00:988:b0:8e1:cee3:9c3 with SMTP id d2e1a72fcca58-8f20dbe3ddcmr4324035b3a.4.1797599377216;
+        Fri, 18 Dec 2026 05:09:37 -0800 (PST)
 Received: from hu-naala-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7970363csm11031645b3a.10.2026.12.18.05.09.20
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7970363csm11031645b3a.10.2026.12.18.05.09.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 05:09:28 -0800 (PST)
+        Fri, 18 Dec 2026 05:09:36 -0800 (PST)
 From: Nabige Aala <nabige.aala@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 18:38:36 +0530
-Subject: [PATCH v7 05/10] drm/msm/dpu: Add INTF_9 and INTF_10 interrupts
+Date: Fri, 18 Dec 2026 18:38:37 +0530
+Subject: [PATCH v7 06/10] drm/msm/dpu: Add support for DPU 12.1 on Nord
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -118,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-nord-drv-dt-v7-5-4c8863a69d98@oss.qualcomm.com>
+Message-Id: <20261218-nord-drv-dt-v7-6-4c8863a69d98@oss.qualcomm.com>
 References: <20261218-nord-drv-dt-v7-0-4c8863a69d98@oss.qualcomm.com>
 In-Reply-To: <20261218-nord-drv-dt-v7-0-4c8863a69d98@oss.qualcomm.com>
 To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
@@ -144,124 +144,642 @@ Cc: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>,
         devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
         dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org
 X-Mailer: b4 0.16-dev-d5d98
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797599316; l=2859;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797599316; l=18466;
  i=nabige.aala@oss.qualcomm.com; s=20260520; h=from:subject:message-id;
- bh=gtsGUoS6D+p7iTLeYP8bYkfdrmRXnzW6DorfdZshJHQ=;
- b=TMnHsnD8jj1c3PLJcy4dStUezM4Ffna2mpln5CP6EtpLa3IrdMxC7mkRJWHRode2tonYdGJbx
- m6fvBYBhpBQCI8Hl7SBUTGndB6BkBolHHVRO+pAHHmt/PUdNep0Qwcf
+ bh=Te4Y/qNKYxM5k3PpxTS9FZBfd/A7NePjX3hmMEnF88w=;
+ b=0j+jL2TjctOKHcbuNc/hDDg+99QxJSkW6K6Tk8Jd+DiLYE+ASaGAjk9zrAiFJE/TZSpB6N0hR
+ wtohVIMXqNnDWyNyaql16ddKdVPiBEla+QqBL0n8cM8XINwDo5DLHOA
 X-Developer-Key: i=nabige.aala@oss.qualcomm.com; a=ed25519;
  pk=PYHJom8sPos1IGkrbCCsWiE7XTBQrQZd9jzAo051tgw=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1MiBTYWx0ZWRfX/dfhsuQzTiry
- SUhHRB+dZrZhcjIZEfdJP39hCsCZOfOK7BNtmU9eJRPcPqod7slbTxzsLQWbbX755n0aLpktHmf
- MYLtsvwKpa4gxcpdy5QkMKrPjpHPaLwCcdGZ9wx7u5tY48HP/82s6fk+OT55qXXGlJoyt2l3xBL
- rvP/SUAR3/Uxpnkfv3MLSgBm+kF4rZWW9lYC8aREitiv4IjHOOpM55RsplFrVqTDS/gTQovbpNh
- 82lkVDrTcm++f3UqIEl25IXDJDv6d179EVSnUMosjRcFbFM4UuIpwqr/guSh0QyXSF94WYwC6W8
- dvBLiwHvODZvdMg/itH8Kb+1VbNvfKCAbeS/JT2B6WR1r1sDfRm868ImbXh+NRAa2nfpwJcY572
- 4btY+xh0EQlg0DtkCy9FiNNuw4MidusVVWdapZAHsOQLtWVAIJgKlkNJN1kaPe38vuSKbc+T7lR
- eZPIJdtV0C8re+4G1iQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1MiBTYWx0ZWRfX9ia/4grRfoQ5
- mg4aqKGHODYIXSKYbD+15+kGdZNHU+a8Z26doomDKu7xZAbK7QNXSkkzCWNJB58psnNd3rPt0Cg
- FX7bPA2maifP3hmLcbwKFfbQossXZBU=
-X-Proofpoint-ORIG-GUID: 99XIfrQDoW4hIr6GeRdPwxLxDoSETHIl
-X-Authority-Analysis: v=2.4 cv=MKT1C8Zl c=1 sm=1 tr=0 ts=6b25308a cx=c_pps
- a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Proofpoint-GUID: 8PwQ6Y5Y7UzqJ9ZXev1TnuIN8mKVKjJt
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1MiBTYWx0ZWRfX0KsMB/VBZaDZ
+ h2q00TQvS3dod1UTJvPl/i1HgXxVXnq3ZzP49yNCb9+PJWr+llRUUzRvdZk9hRe8mvAxneJknyW
+ 61hfsAy0LuCO5TmF89tUL7TT9sQ4yr94fOrSTdWZ6cSbP9aHeFANbPl6VrioXSfTp9rbItMJjAf
+ LiJQQIGoTDTnIV/CfYnF9Qj4dW+C8TpIfJcof89XDYRQ64z2zMhk2BtvAq7XKnQr7Tf511cMVBy
+ G+qxlaP3vhCnTx77CwrnP00KkVO1syX4VqWSqPFVh6JCr4mcsWgkcHHFR5qRv2uz+r1YqPGn0lY
+ /17m0Me9mA5cCRdfDNrlKgcPcA4+BJi+8V3wvkanGOyCWfKOFQr6ektaWOE8IaLRboQP16cfG4M
+ 1f/yI8k4arRB8qY/LwIQ+zM/YRyaI3GTmte0ykM75k0MI/VjxxE5WQjYWdAE1YSg2jwUn8fzxFA
+ V1Gq6jfzDRYhfrZDbEg==
+X-Proofpoint-ORIG-GUID: 8PwQ6Y5Y7UzqJ9ZXev1TnuIN8mKVKjJt
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1MiBTYWx0ZWRfX4rNAMJ7laIZW
+ P5H8fkE8yjnkacTbXu/6FrylvqhOjA/0LBKKWs1O/SPrIAGm5yaebTN/lt1gNSCtzW6TY8ao8fR
+ iF4pjnhKqz/PJe+WA6+QUPDtu9xXB1c=
+X-Authority-Analysis: v=2.4 cv=B+EsQ+tM c=1 sm=1 tr=0 ts=6b253093 cx=c_pps
+ a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=EUspDBNiAAAA:8 a=QKV3EQzOLTW8gb8NrR8A:9 a=QEXdDO2ut3YA:10
- a=zc0IvFSfCIW2DFIPzwfm:22
-X-Proofpoint-GUID: 99XIfrQDoW4hIr6GeRdPwxLxDoSETHIl
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=EUspDBNiAAAA:8 a=Zeg3rTkf4wEOCPwkaXYA:9 a=QEXdDO2ut3YA:10
+ a=OpyuDcXvxspvyRM73sMx:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 impostorscore=0 adultscore=0 bulkscore=0 spamscore=0
- clxscore=1015 suspectscore=0 phishscore=0 lowpriorityscore=0 malwarescore=0
+ suspectscore=0 malwarescore=0 phishscore=0 lowpriorityscore=0 impostorscore=0
+ spamscore=0 clxscore=1015 priorityscore=1501 adultscore=0 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180052
 
-Add INTF_9 and INTF_10 support in the DPU interrupt tables for newer
-MDSS revisions used by Nord.
+From: Mahadevan P <mahadevan.p@oss.qualcomm.com>
 
-This adds:
-- INTF_9 and INTF_10 to enum dpu_intf
-- matching MDP_INTF9_INTR and MDP_INTF10_INTR enum entries
-- interrupt register mappings in dpu_intr_set_7xxx and dpu_intr_set_13xx
-
-The dpu_hw_intr_reg enum keeps MDP_INTFn_INTR entries contiguous (0..10),
-which matches how MDP_INTFn_INTR(intf) derives the index.
+Add the DPU catalog entry for the Qualcomm Nord SoC (MDSS 12.1, DPU
+1499A). Nord is DP-only with no DSI, and provides 8 DSPP blocks, 2
+writeback blocks, 8 interfaces and 2 DP controllers.
 
 Signed-off-by: Mahadevan P <mahadevan.p@oss.qualcomm.com>
 Signed-off-by: Nabige Aala <nabige.aala@oss.qualcomm.com>
 ---
- drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c | 20 ++++++++++++++++++++
- drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.h |  2 ++
- drivers/gpu/drm/msm/disp/dpu1/dpu_hw_mdss.h       |  2 ++
- 3 files changed, 24 insertions(+)
+ .../gpu/drm/msm/disp/dpu1/catalog/dpu_12_1_nord.h  | 544 +++++++++++++++++++++
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c     |   1 +
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.h     |   1 +
+ drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c            |   1 +
+ 4 files changed, 547 insertions(+)
 
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
-index 5b7cd5241f45..c9c297ca080c 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
-@@ -206,6 +206,16 @@ static const struct dpu_intr_reg dpu_intr_set_7xxx[] = {
- 		MDP_INTF_REV_7xxx_INTR_EN(8),
- 		MDP_INTF_REV_7xxx_INTR_STATUS(8)
- 	},
-+	[MDP_INTF9_INTR] = {
-+		MDP_INTF_REV_7xxx_INTR_CLEAR(9),
-+		MDP_INTF_REV_7xxx_INTR_EN(9),
-+		MDP_INTF_REV_7xxx_INTR_STATUS(9)
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_1_nord.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_1_nord.h
+new file mode 100644
+index 000000000000..ed3aea35da6e
+--- /dev/null
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_1_nord.h
+@@ -0,0 +1,544 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (c) 2026 Qualcomm Innovation Center, Inc. All rights reserved.
++ */
++
++#ifndef _DPU_12_1_NORD_H
++#define _DPU_12_1_NORD_H
++
++
++static const struct dpu_caps nord_dpu_caps = {
++	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
++	.max_mixer_blendstages = 0xb,
++	.has_src_split = true,
++	.has_dim_layer = true,
++	.has_idle_pc = true,
++	.has_3d_merge = true,
++	.max_linewidth = 8192,
++	.pixel_ram_size = DEFAULT_PIXEL_RAM_SIZE,
++};
++
++static const struct dpu_mdp_cfg nord_mdp = {
++	.name = "top_0",
++	.base = 0, .len = 0x494,
++	.clk_ctrls = {
++		[DPU_CLK_CTRL_REG_DMA] = { .reg_off = 0x2bc, .bit_off = 20 },
 +	},
-+	[MDP_INTF10_INTR] = {
-+		MDP_INTF_REV_7xxx_INTR_CLEAR(10),
-+		MDP_INTF_REV_7xxx_INTR_EN(10),
-+		MDP_INTF_REV_7xxx_INTR_STATUS(10)
++};
++
++static const struct dpu_ctl_cfg nord_ctl[] = {
++	{
++		.name = "ctl_0", .id = CTL_0,
++		.base = 0x15000, .len = 0x1000,
++		.intr_start = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 9),
++	}, {
++		.name = "ctl_1", .id = CTL_1,
++		.base = 0x16000, .len = 0x1000,
++		.intr_start = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 10),
++	}, {
++		.name = "ctl_2", .id = CTL_2,
++		.base = 0x17000, .len = 0x1000,
++		.intr_start = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 11),
++	}, {
++		.name = "ctl_3", .id = CTL_3,
++		.base = 0x18000, .len = 0x1000,
++		.intr_start = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 12),
++	}, {
++		.name = "ctl_4", .id = CTL_4,
++		.base = 0x19000, .len = 0x1000,
++		.intr_start = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 13),
++	}, {
++		.name = "ctl_5", .id = CTL_5,
++		.base = 0x1a000, .len = 0x1000,
++		.intr_start = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 23),
 +	},
- };
++};
++
++static const struct dpu_sspp_cfg nord_sspp[] = {
++	{
++		.name = "sspp_0", .id = SSPP_VIG0,
++		.base = 0x4000, .len = 0x344,
++		.features = VIG_SDM845_MASK_SDMA,
++		.sblk = &dpu_vig_sblk_qseed3_3_4,
++		.xin_id = 0,
++		.type = SSPP_TYPE_VIG,
++	}, {
++		.name = "sspp_1", .id = SSPP_VIG1,
++		.base = 0x6000, .len = 0x344,
++		.features = VIG_SDM845_MASK_SDMA,
++		.sblk = &dpu_vig_sblk_qseed3_3_4,
++		.xin_id = 4,
++		.type = SSPP_TYPE_VIG,
++	}, {
++		.name = "sspp_2", .id = SSPP_VIG2,
++		.base = 0x8000, .len = 0x344,
++		.features = VIG_SDM845_MASK_SDMA,
++		.sblk = &dpu_vig_sblk_qseed3_3_4,
++		.xin_id = 8,
++		.type = SSPP_TYPE_VIG,
++	}, {
++		.name = "sspp_3", .id = SSPP_VIG3,
++		.base = 0xa000, .len = 0x344,
++		.features = VIG_SDM845_MASK_SDMA,
++		.sblk = &dpu_vig_sblk_qseed3_3_4,
++		.xin_id = 12,
++		.type = SSPP_TYPE_VIG,
++	}, {
++		.name = "sspp_8", .id = SSPP_DMA0,
++		.base = 0x24000, .len = 0x344,
++		.features = DMA_SDM845_MASK_SDMA,
++		.sblk = &dpu_dma_sblk,
++		.xin_id = 1,
++		.type = SSPP_TYPE_DMA,
++	}, {
++		.name = "sspp_9", .id = SSPP_DMA1,
++		.base = 0x26000, .len = 0x344,
++		.features = DMA_SDM845_MASK_SDMA,
++		.sblk = &dpu_dma_sblk,
++		.xin_id = 5,
++		.type = SSPP_TYPE_DMA,
++	}, {
++		.name = "sspp_10", .id = SSPP_DMA2,
++		.base = 0x28000, .len = 0x344,
++		.features = DMA_SDM845_MASK_SDMA,
++		.sblk = &dpu_dma_sblk,
++		.xin_id = 9,
++		.type = SSPP_TYPE_DMA,
++	}, {
++		.name = "sspp_11", .id = SSPP_DMA3,
++		.base = 0x2a000, .len = 0x344,
++		.features = DMA_SDM845_MASK_SDMA,
++		.sblk = &dpu_dma_sblk,
++		.xin_id = 13,
++		.type = SSPP_TYPE_DMA,
++	}, {
++		.name = "sspp_12", .id = SSPP_DMA4,
++		.base = 0x2c000, .len = 0x344,
++		.features = DMA_CURSOR_SDM845_MASK_SDMA,
++		.sblk = &dpu_dma_sblk,
++		.xin_id = 14,
++		.type = SSPP_TYPE_DMA,
++	}, {
++		.name = "sspp_13", .id = SSPP_DMA5,
++		.base = 0x2e000, .len = 0x344,
++		.features = DMA_CURSOR_SDM845_MASK_SDMA,
++		.sblk = &dpu_dma_sblk,
++		.xin_id = 15,
++		.type = SSPP_TYPE_DMA,
++	},
++};
++
++static const struct dpu_lm_cfg nord_lm[] = {
++	{
++		.name = "lm_0", .id = LM_0,
++		.base = 0x44000, .len = 0x400,
++		.features = MIXER_MSM8998_MASK,
++		.sblk = &sm8750_lm_sblk,
++		.lm_pair = LM_1,
++		.pingpong = PINGPONG_0,
++		.dspp = DSPP_0,
++	}, {
++		.name = "lm_1", .id = LM_1,
++		.base = 0x45000, .len = 0x400,
++		.features = MIXER_MSM8998_MASK,
++		.sblk = &sm8750_lm_sblk,
++		.lm_pair = LM_0,
++		.pingpong = PINGPONG_1,
++		.dspp = DSPP_1,
++	}, {
++		.name = "lm_2", .id = LM_2,
++		.base = 0x46000, .len = 0x400,
++		.features = MIXER_MSM8998_MASK,
++		.sblk = &sm8750_lm_sblk,
++		.lm_pair = LM_3,
++		.pingpong = PINGPONG_2,
++		.dspp = DSPP_2,
++	}, {
++		.name = "lm_3", .id = LM_3,
++		.base = 0x47000, .len = 0x400,
++		.features = MIXER_MSM8998_MASK,
++		.sblk = &sm8750_lm_sblk,
++		.lm_pair = LM_2,
++		.pingpong = PINGPONG_3,
++		.dspp = DSPP_3,
++	}, {
++		.name = "lm_4", .id = LM_4,
++		.base = 0x48000, .len = 0x400,
++		.features = MIXER_MSM8998_MASK,
++		.sblk = &sm8750_lm_sblk,
++		.lm_pair = LM_5,
++		.pingpong = PINGPONG_4,
++		.dspp = DSPP_4,
++	}, {
++		.name = "lm_5", .id = LM_5,
++		.base = 0x49000, .len = 0x400,
++		.features = MIXER_MSM8998_MASK,
++		.sblk = &sm8750_lm_sblk,
++		.lm_pair = LM_4,
++		.pingpong = PINGPONG_5,
++		.dspp = DSPP_5,
++	}, {
++		.name = "lm_6", .id = LM_6,
++		.base = 0x4a000, .len = 0x400,
++		.features = MIXER_MSM8998_MASK,
++		.sblk = &sm8750_lm_sblk,
++		.lm_pair = LM_7,
++		.pingpong = PINGPONG_6,
++		.dspp = DSPP_6,
++	}, {
++		.name = "lm_7", .id = LM_7,
++		.base = 0x4b000, .len = 0x400,
++		.features = MIXER_MSM8998_MASK,
++		.sblk = &sm8750_lm_sblk,
++		.lm_pair = LM_6,
++		.pingpong = PINGPONG_7,
++		.dspp = DSPP_7,
++	},
++};
++
++static const struct dpu_dspp_cfg nord_dspp[] = {
++	{
++		.name = "dspp_0", .id = DSPP_0,
++		.base = 0x54000, .len = 0x1800,
++		.sblk = &sm8750_dspp_sblk,
++	}, {
++		.name = "dspp_1", .id = DSPP_1,
++		.base = 0x56000, .len = 0x1800,
++		.sblk = &sm8750_dspp_sblk,
++	}, {
++		.name = "dspp_2", .id = DSPP_2,
++		.base = 0x58000, .len = 0x1800,
++		.sblk = &sm8750_dspp_sblk,
++	}, {
++		.name = "dspp_3", .id = DSPP_3,
++		.base = 0x5a000, .len = 0x1800,
++		.sblk = &sm8750_dspp_sblk,
++	}, {
++		.name = "dspp_4", .id = DSPP_4,
++		.base = 0x5c000, .len = 0x1800,
++		.sblk = &sm8750_dspp_sblk,
++	}, {
++		.name = "dspp_5", .id = DSPP_5,
++		.base = 0x5e000, .len = 0x1800,
++		.sblk = &sm8750_dspp_sblk,
++	}, {
++		.name = "dspp_6", .id = DSPP_6,
++		.base = 0x60000, .len = 0x1800,
++		.sblk = &sm8750_dspp_sblk,
++	}, {
++		.name = "dspp_7", .id = DSPP_7,
++		.base = 0x62000, .len = 0x1800,
++		.sblk = &sm8750_dspp_sblk,
++	},
++};
++
++static const struct dpu_pingpong_cfg nord_pp[] = {
++	{
++		.name = "pingpong_0", .id = PINGPONG_0,
++		.base = 0x69000, .len = 0,
++		.sblk = &sc7280_pp_sblk,
++		.merge_3d = MERGE_3D_0,
++		.intr_done = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 8),
++	}, {
++		.name = "pingpong_1", .id = PINGPONG_1,
++		.base = 0x6a000, .len = 0,
++		.sblk = &sc7280_pp_sblk,
++		.merge_3d = MERGE_3D_0,
++		.intr_done = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 9),
++	}, {
++		.name = "pingpong_2", .id = PINGPONG_2,
++		.base = 0x6b000, .len = 0,
++		.sblk = &sc7280_pp_sblk,
++		.merge_3d = MERGE_3D_1,
++		.intr_done = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 10),
++	}, {
++		.name = "pingpong_3", .id = PINGPONG_3,
++		.base = 0x6c000, .len = 0,
++		.sblk = &sc7280_pp_sblk,
++		.merge_3d = MERGE_3D_1,
++		.intr_done = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 11),
++	}, {
++		.name = "pingpong_4", .id = PINGPONG_4,
++		.base = 0x6d000, .len = 0,
++		.sblk = &sc7280_pp_sblk,
++		.merge_3d = MERGE_3D_2,
++		.intr_done = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 30),
++	}, {
++		.name = "pingpong_5", .id = PINGPONG_5,
++		.base = 0x6e000, .len = 0,
++		.sblk = &sc7280_pp_sblk,
++		.merge_3d = MERGE_3D_2,
++		.intr_done = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 31),
++	}, {
++		.name = "pingpong_6", .id = PINGPONG_6,
++		.base = 0x6f000, .len = 0,
++		.sblk = &sc7280_pp_sblk,
++		.merge_3d = MERGE_3D_3,
++		.intr_done = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 20),
++	}, {
++		.name = "pingpong_7", .id = PINGPONG_7,
++		.base = 0x70000, .len = 0,
++		.sblk = &sc7280_pp_sblk,
++		.merge_3d = MERGE_3D_3,
++		.intr_done = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 21),
++	}, {
++		.name = "pingpong_cwb_0", .id = PINGPONG_CWB_0,
++		.base = 0x66000, .len = 0,
++		.sblk = &sc7280_pp_sblk,
++		.merge_3d = MERGE_3D_4,
++	}, {
++		.name = "pingpong_cwb_1", .id = PINGPONG_CWB_1,
++		.base = 0x66400, .len = 0,
++		.sblk = &sc7280_pp_sblk,
++		.merge_3d = MERGE_3D_4,
++	}, {
++		.name = "pingpong_cwb_2", .id = PINGPONG_CWB_2,
++		.base = 0x7e000, .len = 0,
++		.sblk = &sc7280_pp_sblk,
++		.merge_3d = MERGE_3D_5,
++	}, {
++		.name = "pingpong_cwb_3", .id = PINGPONG_CWB_3,
++		.base = 0x7e400, .len = 0,
++		.sblk = &sc7280_pp_sblk,
++		.merge_3d = MERGE_3D_5,
++	},
++};
++
++static const struct dpu_merge_3d_cfg nord_merge_3d[] = {
++	{
++		.name = "merge_3d_0", .id = MERGE_3D_0,
++		.base = 0x4e000, .len = 0x1c,
++	}, {
++		.name = "merge_3d_1", .id = MERGE_3D_1,
++		.base = 0x4f000, .len = 0x1c,
++	}, {
++		.name = "merge_3d_2", .id = MERGE_3D_2,
++		.base = 0x50000, .len = 0x1c,
++	}, {
++		.name = "merge_3d_3", .id = MERGE_3D_3,
++		.base = 0x51000, .len = 0x1c,
++	}, {
++		.name = "merge_3d_4", .id = MERGE_3D_4,
++		.base = 0x66700, .len = 0x1c,
++	}, {
++		.name = "merge_3d_5", .id = MERGE_3D_5,
++		.base = 0x7e700, .len = 0x1c,
++	},
++};
++
++static const struct dpu_dsc_cfg nord_dsc[] = {
++	{
++		.name = "dce_0_0", .id = DSC_0,
++		.base = 0x80000, .len = 0x8,
++		.features = BIT(DPU_DSC_NATIVE_42x_EN),
++		.sblk = &sm8750_dsc_sblk_0,
++	}, {
++		.name = "dce_0_1", .id = DSC_1,
++		.base = 0x80000, .len = 0x8,
++		.features = BIT(DPU_DSC_NATIVE_42x_EN),
++		.sblk = &sm8750_dsc_sblk_1,
++	}, {
++		.name = "dce_1_0", .id = DSC_2,
++		.base = 0x81000, .len = 0x8,
++		.features = BIT(DPU_DSC_NATIVE_42x_EN),
++		.sblk = &sm8750_dsc_sblk_0,
++	}, {
++		.name = "dce_1_1", .id = DSC_3,
++		.base = 0x81000, .len = 0x8,
++		.features = BIT(DPU_DSC_NATIVE_42x_EN),
++		.sblk = &sm8750_dsc_sblk_1,
++	}, {
++		.name = "dce_2_0", .id = DSC_4,
++		.base = 0x82000, .len = 0x8,
++		.features = BIT(DPU_DSC_NATIVE_42x_EN),
++		.sblk = &sm8750_dsc_sblk_0,
++	}, {
++		.name = "dce_2_1", .id = DSC_5,
++		.base = 0x82000, .len = 0x8,
++		.features = BIT(DPU_DSC_NATIVE_42x_EN),
++		.sblk = &sm8750_dsc_sblk_1,
++	}, {
++		.name = "dce_3_0", .id = DSC_6,
++		.base = 0x83000, .len = 0x8,
++		.features = BIT(DPU_DSC_NATIVE_42x_EN),
++		.sblk = &sm8750_dsc_sblk_0,
++	}, {
++		.name = "dce_3_1", .id = DSC_7,
++		.base = 0x83000, .len = 0x8,
++		.features = BIT(DPU_DSC_NATIVE_42x_EN),
++		.sblk = &sm8750_dsc_sblk_1,
++	},
++};
++
++static const struct dpu_wb_cfg nord_wb[] = {
++	{
++		.name = "wb_1", .id = WB_1,
++		.base = 0x64000, .len = 0x2c8,
++		.features = WB_SDM845_MASK,
++		.format_list = wb2_formats_rgb_yuv,
++		.num_formats = ARRAY_SIZE(wb2_formats_rgb_yuv),
++		.xin_id = 7,
++		.maxlinewidth = 4096,
++		.intr_wb_done = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 1),
++	}, {
++		.name = "wb_2", .id = WB_2,
++		.base = 0x65000, .len = 0x2c8,
++		.features = WB_SDM845_MASK,
++		.format_list = wb2_formats_rgb_yuv,
++		.num_formats = ARRAY_SIZE(wb2_formats_rgb_yuv),
++		.xin_id = 6,
++		.maxlinewidth = 4096,
++		.intr_wb_done = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 4),
++	},
++};
++
++static const struct dpu_cwb_cfg nord_cwb[] = {
++	{
++		.name = "cwb_0", .id = CWB_0,
++		.base = 0x66200, .len = 0x20,
++	},
++	{
++		.name = "cwb_1", .id = CWB_1,
++		.base = 0x66600, .len = 0x20,
++	},
++	{
++		.name = "cwb_2", .id = CWB_2,
++		.base = 0x7e200, .len = 0x20,
++	},
++	{
++		.name = "cwb_3", .id = CWB_3,
++		.base = 0x7e600, .len = 0x20,
++	},
++};
++
++static const struct dpu_intf_cfg nord_intf[] = {
++	{
++		.name = "intf_0", .id = INTF_0,
++		.base = 0x34000, .len = 0x4bc,
++		.type = INTF_DP,
++		.controller_id = MSM_DP_CONTROLLER_0,
++		.prog_fetch_lines_worst_case = 24,
++		.intr_underrun = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 24),
++		.intr_vsync = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 25),
++	}, {
++		.name = "intf_3", .id = INTF_3,
++		.base = 0x37000, .len = 0x4bc,
++		.type = INTF_DP,
++		.controller_id = MSM_DP_CONTROLLER_0,
++		.prog_fetch_lines_worst_case = 24,
++		.intr_underrun = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 30),
++		.intr_vsync = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 31),
++	}, {
++		.name = "intf_4", .id = INTF_4,
++		.base = 0x38000, .len = 0x4bc,
++		.type = INTF_DP,
++		.controller_id = MSM_DP_CONTROLLER_1,
++		.prog_fetch_lines_worst_case = 24,
++		.intr_underrun = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 20),
++		.intr_vsync = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 21),
++	}, {
++		.name = "intf_6", .id = INTF_6,
++		.base = 0x3a000, .len = 0x4bc,
++		.type = INTF_DP,
++		.controller_id = MSM_DP_CONTROLLER_0,
++		.prog_fetch_lines_worst_case = 24,
++		.intr_underrun = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 16),
++		.intr_vsync = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 17),
++	}, {
++		.name = "intf_7", .id = INTF_7,
++		.base = 0x3b000, .len = 0x4bc,
++		.type = INTF_DP,
++		.controller_id = MSM_DP_CONTROLLER_0,
++		.prog_fetch_lines_worst_case = 24,
++		.intr_underrun = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 18),
++		.intr_vsync = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 19),
++	}, {
++		.name = "intf_8", .id = INTF_8,
++		.base = 0x3c000, .len = 0x4bc,
++		.type = INTF_DP,
++		.controller_id = MSM_DP_CONTROLLER_1,
++		.prog_fetch_lines_worst_case = 24,
++		.intr_underrun = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 12),
++		.intr_vsync = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 13),
++	}, {
++		.name = "intf_9", .id = INTF_9,
++		.base = 0x3d000, .len = 0x4bc,
++		.type = INTF_DP,
++		.controller_id = MSM_DP_CONTROLLER_1,
++		.prog_fetch_lines_worst_case = 24,
++		.intr_underrun = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 5),
++		.intr_vsync = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 6),
++	}, {
++		.name = "intf_10", .id = INTF_10,
++		.base = 0x3e000, .len = 0x4bc,
++		.type = INTF_DP,
++		.controller_id = MSM_DP_CONTROLLER_1,
++		.prog_fetch_lines_worst_case = 24,
++		.intr_underrun = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 2),
++		.intr_vsync = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 3),
++	},
++};
++
++static const struct dpu_perf_cfg nord_perf_data = {
++	.max_bw_low = 18900000,
++	.max_bw_high = 28500000,
++	.min_core_ib = 2500000,
++	.min_llcc_ib = 0,
++	.min_dram_ib = 800000,
++	.min_prefill_lines = 35,
++	.danger_lut_tbl = {0x3ffff, 0x3ffff, 0x0},
++	.safe_lut_tbl = {0xfe00, 0xfe00, 0xffff},
++	.qos_lut_tbl = {
++		{.nentry = ARRAY_SIZE(sc7180_qos_linear),
++		.entries = sc7180_qos_linear
++		},
++		{.nentry = ARRAY_SIZE(sc7180_qos_macrotile),
++		.entries = sc7180_qos_macrotile
++		},
++		{.nentry = ARRAY_SIZE(sc7180_qos_nrt),
++		.entries = sc7180_qos_nrt
++		},
++	},
++	.cdp_cfg = {
++		{.rd_enable = 1, .wr_enable = 1},
++		{.rd_enable = 1, .wr_enable = 0}
++	},
++	.clk_inefficiency_factor = 105,
++	.bw_inefficiency_factor = 120,
++};
++
++static const struct dpu_mdss_version nord_mdss_ver = {
++	.core_major_ver = 12,
++	.core_minor_ver = 1,
++};
++
++const struct dpu_mdss_cfg dpu_nord_cfg = {
++	.mdss_ver = &nord_mdss_ver,
++	.caps = &nord_dpu_caps,
++	.mdp = &nord_mdp,
++	.cdm = &dpu_cdm_5_x,
++	.ctl_count = ARRAY_SIZE(nord_ctl),
++	.ctl = nord_ctl,
++	.sspp_count = ARRAY_SIZE(nord_sspp),
++	.sspp = nord_sspp,
++	.mixer_count = ARRAY_SIZE(nord_lm),
++	.mixer = nord_lm,
++	.dspp_count = ARRAY_SIZE(nord_dspp),
++	.dspp = nord_dspp,
++	.pingpong_count = ARRAY_SIZE(nord_pp),
++	.pingpong = nord_pp,
++	.dsc_count = ARRAY_SIZE(nord_dsc),
++	.dsc = nord_dsc,
++	.merge_3d_count = ARRAY_SIZE(nord_merge_3d),
++	.merge_3d = nord_merge_3d,
++	.wb_count = ARRAY_SIZE(nord_wb),
++	.wb = nord_wb,
++	.cwb_count = ARRAY_SIZE(nord_cwb),
++	.cwb = nord_cwb,
++	.intf_count = ARRAY_SIZE(nord_intf),
++	.intf = nord_intf,
++	.vbif = &sm8650_vbif,
++	.perf = &nord_perf_data,
++};
++
++#endif
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c
+index 78446dc52119..95ead401470f 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c
+@@ -800,6 +800,7 @@ static const struct dpu_qos_lut_entry sc7180_qos_nrt[] = {
+ #include "catalog/dpu_10_2_milos.h"
  
- /*
-@@ -282,6 +292,16 @@ static const struct dpu_intr_reg dpu_intr_set_13xx[] = {
- 		MDP_INTF_REV_13xx_INTR_EN(8),
- 		MDP_INTF_REV_13xx_INTR_STATUS(8)
- 	},
-+	[MDP_INTF9_INTR] = {
-+		MDP_INTF_REV_13xx_INTR_CLEAR(9),
-+		MDP_INTF_REV_13xx_INTR_EN(9),
-+		MDP_INTF_REV_13xx_INTR_STATUS(9)
-+	},
-+	[MDP_INTF10_INTR] = {
-+		MDP_INTF_REV_13xx_INTR_CLEAR(10),
-+		MDP_INTF_REV_13xx_INTR_EN(10),
-+		MDP_INTF_REV_13xx_INTR_STATUS(10)
-+	},
- };
- 
- #define DPU_IRQ_MASK(irq_idx)	(BIT(DPU_IRQ_BIT(irq_idx)))
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.h b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.h
-index 142358a105c5..7b8a04f8d209 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.h
-@@ -27,6 +27,8 @@ enum dpu_hw_intr_reg {
- 	MDP_INTF6_INTR,
- 	MDP_INTF7_INTR,
- 	MDP_INTF8_INTR,
-+	MDP_INTF9_INTR,
-+	MDP_INTF10_INTR,
- 	MDP_INTF1_TEAR_INTR,
- 	MDP_INTF2_TEAR_INTR,
- 	MDP_AD4_0_INTR,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_mdss.h b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_mdss.h
-index 0e65bf5ddc4a..7eccb4d2c65e 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_mdss.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_mdss.h
-@@ -226,6 +226,8 @@ enum dpu_intf {
- 	INTF_6,
- 	INTF_7,
- 	INTF_8,
-+	INTF_9,
-+	INTF_10,
- 	INTF_MAX
- };
- 
+ #include "catalog/dpu_12_0_sm8750.h"
++#include "catalog/dpu_12_1_nord.h"
+ #include "catalog/dpu_12_2_glymur.h"
+ #include "catalog/dpu_12_4_eliza.h"
+ #include "catalog/dpu_13_0_kaanapali.h"
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.h b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.h
+index 7e0dfed99c71..a23c783b232e 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.h
+@@ -772,6 +772,7 @@ extern const struct dpu_mdss_cfg dpu_msm8937_cfg;
+ extern const struct dpu_mdss_cfg dpu_msm8953_cfg;
+ extern const struct dpu_mdss_cfg dpu_msm8996_cfg;
+ extern const struct dpu_mdss_cfg dpu_msm8998_cfg;
++extern const struct dpu_mdss_cfg dpu_nord_cfg;
+ extern const struct dpu_mdss_cfg dpu_sar2130p_cfg;
+ extern const struct dpu_mdss_cfg dpu_sdm630_cfg;
+ extern const struct dpu_mdss_cfg dpu_sdm660_cfg;
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
+index 63ced16ff436..224d11656ccb 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
+@@ -1557,6 +1557,7 @@ static const struct of_device_id dpu_dt_match[] = {
+ 	{ .compatible = "qcom,msm8953-mdp5", .data = &dpu_msm8953_cfg, },
+ 	{ .compatible = "qcom,msm8996-mdp5", .data = &dpu_msm8996_cfg, },
+ 	{ .compatible = "qcom,msm8998-dpu", .data = &dpu_msm8998_cfg, },
++	{ .compatible = "qcom,nord-dpu", .data = &dpu_nord_cfg, },
+ 	{ .compatible = "qcom,qcm2290-dpu", .data = &dpu_qcm2290_cfg, },
+ 	{ .compatible = "qcom,sa8775p-dpu", .data = &dpu_sa8775p_cfg, },
+ 	{ .compatible = "qcom,sar2130p-dpu", .data = &dpu_sar2130p_cfg, },
 
 -- 
 2.34.1
