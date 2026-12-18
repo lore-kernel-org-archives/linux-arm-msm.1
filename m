@@ -1,56 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797557485;
-	b=c3Rbd6rwhsUhBk4JkHbJzQWamEQY7z9BXeqSPwREyZJ2HAHDnSloIXC/bto5lPr9eO3l
-	 HOaNgBAeiPMmWgz2gREtPjlFJl4CkNP3NnIrxMbvkSNPxykiGbhcvLZpWS2zetfrw2A6L
-	 QG34bDyhJKb7CaGBpB7XQmOr2m/w3lAeOwzNYZyqTfLUoiR8aTiz2EYyy3M793DbpA7A5
-	 In7wQJH+dK7RySFDfGtpTcwB7yyD4WKaiothQQW7w9ZgJpcIzqDNeAfB/j/nKqnd2OR46
-	 +sNPKZmTKR6z57EKXWExK1voYMkFz/h1zae+EY4DbB/7T1Z8cOScijSbvnityOKtivQ==
+	t=1797558388;
+	b=2+M8OHiiHGUys09vw3hwtNuSkDRGRkPMtMLL8DPxZjQBqIOnOGs887YMHty34WhaBGYl
+	 i/SIeJFJm425Xrg87eczxnRsgqWy58O+h/ykEDn0OyRDRLb3Mir/GmZ2xdJRn+784kk2x
+	 tTVpbDaslO3LT2h6NL8T72XdFvilRwQhwB+u/yvtFYbDM+rNqEP9ZO5CYqrnnA4HZ/wf/
+	 46suGmDLubUsBvjaUSp+028eI10oo1E0pjXT+2vVtQYEYKFuxoN9fWoiorvKQtWHzLug1
+	 ECkJuLk2w8vMT9cmk0p2Bz1tD6KO0T61prSJuyRRv2q76ZTlKkM4RBFORY9LVVPHKcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797557485;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797558388;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=YO7bINKHuMaFjdZB+Xy0D8HR3u+wRvt9TQLo6xFKbB8=;
-	b=yq2QvjXkSppyCGgqRaqm+6DCqAU/C//Y4GzrFl/YrbiEiSHae7t+xTYtnOmlui3S6T6s
-	 5yX962DYvsbJcE4ltfA5hRtlY/3ElXguPQ1PxYsyTLSE9l3WMxIOY/po9deDzMECr1nO3
-	 eEvENtjRHK2xRRZdGJ7pYMZSGlQggM2AA5ggdG5cEdcVtkqutiXzw9S4PQ9WT/XfrTJE7
-	 /ee/zTEgCUrdBs64mo1p/R5+TeJpCiTQrqh8M4GWib3qgP3M6fjLa+oCXPOy/k9+R77vy
-	 sqR8lb8KSZsIF08fuE3BhA9HryRR/JXnj1GT6IUen82e5+H0bkDNwi52tvN2Qs94Kbg==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ykKoaQRtd4SkNuiAYHjblkhXolflvpKrrCaCE28LMrQ=;
+	b=z4/GL8PgznAY1fb8peFGSPwKJZRvnuhj37I1rUbHsRde9L3x39gycyK16lCm0lqPmYKW
+	 58lJjP0TYG61LSRFrjBaxuEDEVBBVjzjt1Me2CYvgb1G45W3jrpGsEf1+gdPvifUGGfW8
+	 DzK2WLwE2PwoC78gCVDKnme/owVXdiIFdO5DVf7KE7BpKAvnqYvK/N8fxjthQPyx4UmqU
+	 IaZZ8glh3epDkbVGrQLLEf8cXJ0wcCX/HhE792bM6rgHhH7SGkrAAfsV+tGDj8fmSPPzT
+	 QSL56iVa+SmyzBG4Q0Uc2tVE22cvrxMiG/7IXhp8k5I2XwjO4rcwKhKREMuMiUpxe9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=avGdyGIc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="V/wc7ax8";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 872DA606A31D;
-	Fri, 18 Dec 2026 01:31:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4949D606A31D;
+	Fri, 18 Dec 2026 01:46:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=avGdyGIc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E17121F000DB;
-	Fri, 18 Dec 2026 01:31:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V/wc7ax8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D2151F000D9;
+	Fri, 18 Dec 2026 01:46:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797557485;
-	bh=YO7bINKHuMaFjdZB+Xy0D8HR3u+wRvt9TQLo6xFKbB8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=avGdyGIcgpXS8sFmTm2RYmStff1ko8N6GmgiK4bHZ4FOiuX6sFzbTNfadzeSd/VNm
-	 krxQHI/Js48K/KfIy8E/tjajEo1aWOxFel3NBLT4nEqSJ9Rxpn+c3ucfjHa8v2mXkk
-	 Z6ZpCRrSQIegaD7GJRf28MXXRWyKMv8wJpAec+DHI0BNHaxlIRD4NIp1aVG9LXe703
-	 TgN/8lPs2HA6+GTUCES9mg9kAbb0yhe1zx8XDU0tbqpXSQK0pBQB39HBfIo0wfi2Jc
-	 ZECfpfGfWeU1tB6DAF7qtSUjty2xN3WNRWxc0bDyxHsvNYtC3ZV+7rih+XdsSr8R76
-	 ubQ25DP9LQSyw==
-Date: Thu, 17 Dec 2026 19:31:23 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
-	linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] PCI: qcom: Skip ASPM enablement walk on resume
-Message-ID: <20261218013123.GA2854262@bhelgaas>
+	s=k20260515; t=1797558387;
+	bh=ykKoaQRtd4SkNuiAYHjblkhXolflvpKrrCaCE28LMrQ=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=V/wc7ax8QEG5SIfG2xJizDV06c6aRKbagNlHYyp4fAyo60NbyzImyRy8XcmENVML+
+	 X/UW9uWSi7RhECbahxf67ZnsTrHyx34psCv4//RBcw+2b2zuGjQXOww1rLWl3/v+Y9
+	 7pjtMHf7aWm+oJZXSq7lrn0vrexAN/g5R70J0vu+06dCFIXb6bz7XeT6pcqkPQVKQ0
+	 GhEcdiwB6BkA1xh6qzKLYh8VLQw1fGrmeKhJTYA/iHXNPw65NY+4U9g/KYSlfIpixA
+	 nvse8/dmS0IX672fJAwvzunWrGYT4das3VjyUQKZdcpe3ISsl4BJv2cU1XmXxdqu8W
+	 GuEgC0wMe+s5A==
+Date: Thu, 17 Dec 2026 17:46:26 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Sagar Cheluvegowda <sagar.cheluvegowda@oss.qualcomm.com>
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ Jose.Abreu@synopsys.com, netdev@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, lorenzo.bianconi@oss.qualcomm.com,
+ hongmei.xu@oss.qualcomm.com, abhishek.chauhan@oss.qualcomm.com,
+ sarosh.hasan@oss.qualcomm.com
+Subject: Re: [PATCH net] net: stmmac: xgmac: fix RX split header length on
+ multi-descriptor frames
+Message-ID: <20261217174626.7d973dc3@kernel.org>
+In-Reply-To: <20261125192531.1940982-1-sagar.cheluvegowda@oss.qualcomm.com>
+References: <20261125192531.1940982-1-sagar.cheluvegowda@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,92 +66,34 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <f8d06873-0144-41ab-a283-831c936a2157@oss.qualcomm.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 17, 2026 at 10:40:43AM +0530, Krishna Chaitanya Chundru wrote:
-> On 12/17/2026 4:51 AM, Bjorn Helgaas wrote:
-> > On Thu, Nov 26, 2026 at 11:14:34AM +0530, Krishna Chaitanya Chundru wrote:
-> >> qcom_pcie_host_post_init_2_7_0() walks the bus and calls
-> >> pci_set_power_state(D0) and pci_enable_link_state() on every downstream
-> >> device. It runs from pp->ops->post_init(), which dw_pcie_resume_noirq()
-> >> invokes on the resume path in addition to the initial host init.
-> >>
-> >> On resume, the PCI core has not yet restored the downstream devices
-> >> saved config space, so the config accesses performed by the walk fail.
-> >> With a PCIe switch in the topology this is easily hit, producing errors
-> >> such as:
-> > "The PCI core hasn't done config writes yet, so our config accesses
-> > fail."  This doesn't make sense to me.  Are there particular writes
-> > done by the PCI core that make a difference?  Can you clarify?  Is
-> > this really a timing issue, e.g., the accesses done by this walk
-> > happen before the devices are ready?
->
-> As part of system suspend pci core will save the config space and
-> when device goes to d3cold and comes back to D0, all its config
-> space contents will be reset,  so in case of switch when we want to
-> access particular endpoint config space, the DSP's, & USP's config
-> space should be updated with subordinate bus number etc, with out
-> that config request will not reach the endpoint. Since in this case
-> restoring of config space is not yet done, we are seeing this issue.
-
-OK, that makes sense.  Also, I don't think it's legal for
-dw_pcie_resume_noirq() to touch any PCI devices *below* the DWC
-controller because they may not have been powered up yet.  I think the
-PCI core is responsible for powering them up, observing any required
-delays after power transitions, and restoring their config space.
-
-> In case of direct attach, this bus numbers logic might not any
-> impact since it always TYPE0 request and it will be terminated at
-> the endpoint itself no routing is required there.
-
-Even for directly attached devices where there's no switch, I think
-it's illegal to touch the PCI device because pcie-qcom.c doesn't 
-take care of power transition delays.  If dw_pcie_resume_noirq()
-writes to config space, pci_pm_resume_noirq() is going to come along
-later and overwrite that when it restores config space.
-
-> - Krishna Chaitanya.
-> > Why does having a switch in the topology make a difference?
-> >
-> >> pcieport 0000:02:01.0: Unable to change power state from D3hot to D0, device inaccessible
-> >> ath12k_wifi7_pci 0000:03:00.0: Unable to change power state from D3hot to D0, device inaccessible
-> >> pcieport 0000:02:02.0: Unable to change power state from D3hot to D0, device inaccessible
-> >> pci 0000:05:00.0: Unable to change power state from unknown to D0, device inaccessible
-> >>
-> >> The walk is also redundant on resume: the ASPM link state is restored by
-> >> the PCI core as part of the config space save/restore. Skip the walk when
-> >> the controller is resuming, which is the case while pci->suspended is
-> >> still set at post_init() time.
-> >>
-> >> Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-> >> ---
-> >>  drivers/pci/controller/dwc/pcie-qcom.c | 3 +++
-> >>  1 file changed, 3 insertions(+)
-> >>
-> >> diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc/pcie-qcom.c
-> >> index a6a0e3ecd921..bd1ffbf5c21a 100644
-> >> --- a/drivers/pci/controller/dwc/pcie-qcom.c
-> >> +++ b/drivers/pci/controller/dwc/pcie-qcom.c
-> >> @@ -1174,6 +1174,9 @@ static void qcom_pcie_host_post_init_2_7_0(struct qcom_pcie *pcie)
-> >>  {
-> >>  	struct dw_pcie_rp *pp = &pcie->pci->pp;
-> >>  
-> >> +	if (pcie->pci->suspended)
-> >> +		return;
-> >> +
-> >>  	pci_walk_bus(pp->bridge->bus, qcom_pcie_enable_aspm, NULL);
-> >>  }
-> >>  
-> >>
-> >> ---
-> >> base-commit: 647e1e846730c6aad27e9b858df292f5d4377f63
-> >> change-id: 20261126-qcom-aspm-resume-881010149a0a
-> >>
-> >> Best regards,
-> >> --  
-> >> Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-> >>
+On Wed, 25 Nov 2026 11:25:31 -0800 Sagar Cheluvegowda wrote:
+> dwxgmac2_get_rx_header_len() only reads the split header length (HL)
+> from RDES2 when RDES3.L34T is non-zero. L34T, like all RDES3 status
+> fields other than bits [31:28], is only valid on the last descriptor
+> (LD set). HL, on the other hand, is only valid on the first descriptor
+> (FD set), and the databook's "Header Length Availability in RDES2"
+> table states that HL is available in RDES2[9:0] when FD=1 and LD=0,
+> without any dependency on L34T.
 > 
+> A frame spans multiple descriptors when it is larger than the RX buffer
+> size. This can happen at any MTU, as XGMAC_CORE_INIT_RX sets GPSLCE and
+> WD with GPSL = XGMAC_JUMBO_LEN (16368), so the MAC accepts frames up to
+> 16368 bytes while dma_buf_sz is only 1536 at an MTU of 1500.
+> 
+> For such a frame, the first descriptor has FD set and LD clear, and
+> L34T is not valid there. When it reads as zero, hlen stays 0 and
+> stmmac_rx_buf1_len() falls through to the rx_not_ls path, which counts
+> buffer 1 as a full dma_buf_sz although it only holds the split header.
+> The frame length accounting is then wrong and the skb is built with
+> the wrong data.
+> 
+> Read HL whenever the first descriptor is not also the last one, and
+> keep the L34T check for single-descriptor frames. Also return early
+> when FD is not set, as HL is not defined there. The caller already
+> ignores the header length for non-first descriptors, so this part
+> does not change the current behaviour.
+
+Applied, thanks!
