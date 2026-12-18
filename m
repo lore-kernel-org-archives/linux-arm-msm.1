@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797635546;
-	b=yWZ4Q7JOaFgkjsD52yU/O1XSBE8gorJDhnIu4tTRW+RAhUOhZfDuKdYCFroehxfbg480
-	 3t7qywS/qLLVUsGuBAOV5ebQRVkrao2LAMy2BgLOtmJ/Emnx6RJSG+aKc4x2pd2sz62Li
-	 be2ak2iBd3QvStS18V0xCm/86JKTWlxKJh42tKuuaqZDKtMT/Wtxb0YdXjjmOLd1rhxyH
-	 NdkWUAk/Ky7EDi1bTcJWtYpREhQ+PjFYBMZtJo8jvRmrNKzsXfiHCDQUKjDtmHuXL1Sl7
-	 Tf72fId6UveWYm18KNGqH1FEVIUdZs4VGLdC+B6b1r1nAMqz88NgUa01QotTOPIKbYA==
+	t=1797635557;
+	b=ct3CwRxBOlnX2NPJpuh+jflUN7CGIsc4W5pUWqxoUDkBEl3efOJYowqMVv/7+QrtWytq
+	 sejpyo7mysk15NLWPeloQMd7INchrwvcWvCm7r/g+LODq/2e9ZifEP568GxcMBrfB/8hk
+	 qGVKrQBwVLWwk3RAfRvdlYug3o5J521K1RkDVMuaxA7AwpYuCDyWMO3WKyonbtHUbyC+f
+	 i3hNk/wQ1xLmeJAtXKjOAHPZveIoDkcmi/ZbgmOrg/pK474q+fi7wl6rtg7yUrCBsHWUT
+	 mTNns//CpWIOFyhFEu/mJ6BZJ/3jdIIfxD1EenTXAfU3v2L3NIodQl8IBhwC5m6mPcQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635557;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=S5MJIcyJLcpA+2Bw/AraDl+p/w6071iBnues8kepYMo=;
-	b=Odf/yXUES/YqU97/nTXl8Ao7QFYXSX2Xb1luuLKNXghMHdwrL1Vui/02aNwM9ACqq5gT
-	 SjgdDek26Nk3TlQ4jkK+/4nZ4rbqn4xd2Lrt/xUj0fPZk23KQXE8Y2IE2pgFb00pS6Cli
-	 yGq4YWWhWruRxYcu3jvf4RRnO/cKyrmUDN96BYU56KFkWvNfrL6DWJtQEfl2/9TJxF2MP
-	 4bXcwLLOhLS29wsMm++jlOC5P3a/0ynzlYqlRAM5tbSkjBvpf4i6T+aJ5R7nAPBGCllSA
-	 zt8qoJRLV5SQt9XLU3bpiSaLxnDZcuqQEBYEKPzPKYa5Wwteu6hLTRltiZCj4JL0tkg==
+	bh=/7uCWr/hQaesviyES+yn9tbnZEKx3V+5Drbumlv3y2g=;
+	b=QY6JDhVjRXyPbmKpLHQZ+KyWwDA3qFdFsZcZmDQ/6KQJW/shrtcop8rXI2CA55BGzwVz
+	 ABDvDFDGmncEJ/DJYjbYdvaVna1ECz7/qkO0bgDJiZiyrJEFOedi2XO4moiougDHXuGEh
+	 Y6wCE0zNNsF2vrarlSKt3QC38lvZByFo/cnaCGE9Bj5v2wmSMtb6mLww4qrl5lv4QoTyn
+	 6DO1VgxOOdQ4zJK9Hj/81q7TguIj7y3p9EEkFZQypUePcVoVzgG291luFank2+0rp4d3g
+	 GSRUoZ69PHOz9cTFbkfeMrL/bP/csu8pgIL+DyjcIgrS3+t6g2G3Yq6ZBKDHrnlm1Yw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBzUpxzb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MmDBvR6x;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C61B606A33E;
-	Fri, 18 Dec 2026 23:12:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FB64606A682;
+	Fri, 18 Dec 2026 23:12:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBzUpxzb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MmDBvR6x
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797635546;
-	b=PcrYSgc0YjfZsXvFTUhyjOfNPtC/CAaI3IVM/gNJ5Km974fzsMv2UwlwUvX/SMngIIA4
-	 BI/sR3jEr4InxO5LmKTxk/X4kGpb4VpAjM8SB0Gush/WrM7lWtmS19FeWaDvttaHR6jSc
-	 9Vr42KitaRpt9QAgVmELNHdN/UnQ/v2aY0h9zAisvO3eaLxcA0ll+STSCVcr0lXXMz+FN
-	 TbXTiu9oIWTG2nyzzdz6asY3u08xUM3rCKCKOSoRMb0gwP8Qxv9Hl4glz3anZSfY1iZea
-	 wsoSH5I/F3tMmxSHdJyv/VU+TCZx//dW/E6xfcUl/tP3wqqhMDPnbfAmvOVBRFG79cg==
+	t=1797635557;
+	b=oUgDXpRZ7tL2WBVVxO5Gl2VX0ye+62PBZEWH5dNzPaPjv24n4DDI9huDPPfpidxshYJh
+	 c+8wB3ZamRrnD3m1B1ZcrOm8iBgMz9HNX7RgFNCHQ4p8JG3EGN5MoaP/fn7TihzYOLba7
+	 iHCLC7kPWYTr9OwcDw1vh17HkPcSsQjmuv9ku/J5oMo4jmyE2ApGulziY+jCbmQasZ/E4
+	 aM3pL+Dwdq1XYdS8kqxjwrFSKrwQEJhclWpuz3dzfV2yWKhzx4hspMK4+t4CoGftH/DFY
+	 i1YcpDeBNQrAbJVH9oOj24vzBcGwmsgYM4zJ+r6pwrm3G0HDkXJAbDx3iEwOe5nML+Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797635546;
+	c=relaxed/relaxed; t=1797635557;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=S5MJIcyJLcpA+2Bw/AraDl+p/w6071iBnues8kepYMo=;
-	b=FMnHuvFfp3cIdC0qrm+oxPu72Zi9mcZZ+mIclmnlH15MSv/6IZuOIk13reDkmSHgAy0t
-	 OjpV870voVU96V7+Mj/0b/wT+hFkLLUEhpejQHcfKwYmqZL9q29To1LNlIVzxLviJqSNB
-	 MpTSB6tYXfrV3gze2YxMF9IIcBNFnTs8WBy6cUhvhaOZGDZ52Y1hnRIYublmdBG6mwza5
-	 LPa1VsNBxntjIiDY29/U3giBMMEzrsErIB02jbrAw7WMwHqGuCqUEO8ToJpQnYbHITmSW
-	 vZgOm8slbUIUp25Xpvigs0RqwWhlfbmZa3ueypsFNkg4byzzYN3m8p3GU+f2RITIbjw==
+	bh=/7uCWr/hQaesviyES+yn9tbnZEKx3V+5Drbumlv3y2g=;
+	b=WLwzXIkdOdGEwEwzwyQh0gEB13EwXW0jdC+fH/PzI6v7MWMYAZ6mj7YfJtaZSzNEEHY6
+	 vbLY+dfyjohSGcRr6fnFwa/2tDLM4Q/Iq5SelAabBin594vchoAwnDTNV/DG0+x3TTyCR
+	 ajWNKQUeJoANqf2BgmLOwj26srOu4YhsL7Zip1++KNlUdwuT58PCvkUy6Jf1jQuwhIamW
+	 klNtEIemJEY0T3znipN7ncQstJvUYhRIBDQVO9ZhhV4mGk6YDFSama4PofFOV3yP5svpH
+	 xyDjBZsHcTquVEyx1OziuAaxLvphc7QxW9RmonV9+rDMYm7+1NUeQxLPe15ak6vfrIQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A0BE11F00AE9;
-	Fri, 18 Dec 2026 23:12:16 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2635B1F0181E;
+	Fri, 18 Dec 2026 23:12:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797635545;
-	bh=S5MJIcyJLcpA+2Bw/AraDl+p/w6071iBnues8kepYMo=;
+	s=k20260515; t=1797635556;
+	bh=/7uCWr/hQaesviyES+yn9tbnZEKx3V+5Drbumlv3y2g=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=VBzUpxzbIEe7PMgIXN3Fri188vmLO8j+ZO9HklVBZmA8lkEU1t/8dLCVhY9L6v2Ka
-	 71GCP5aS3Saow2THmnP9sNW/I8bF2rhw3YMshLdKy+M0xTN4fAFoHQ9GPaJQic/Is6
-	 UZPTqaXva5UZRrY+dlZ4T/FpFiQdwy3+RkcbPTSysnDx2dBOrTXScS9OKR100mR7ZS
-	 c2H8SSlLvkQ4NMNuF3RkSUFiX1eTTpq09Ulw7MkOyusmNUOxR859HPsTRL6j1eOrZl
-	 z9+4ZwO/PqoFF4RKkAQtTxgGcSkjyc9Nm6FhxQnnpeYTS4+CLvL2k9sfGJN0wBIIIJ
-	 OsMDFCnLagufg==
+	b=MmDBvR6xPH1HjiL6bRf3MbiVUvLcFTpmQ4pazGfchsmL+m+ia1sSgmgjjwAmYQ8dl
+	 IoQYb/rGEwQEOnWACKeIy4QqmqFjujO35T08tcAFV/2+eA9xauqColTmPWZO3UUrSj
+	 SOOhbKGYcLNK7OMm30gliWNXjMB9DbDqwlT+lwP/2VPh96MW+/i1BMPOip3PejeDgB
+	 QYHWAHU1uq+AP8x5+InLjDo2iRX7xmJ7d4xnBXKfdrOaNWN8+wduKruqVpqNIRXEY7
+	 8q2Je8Cd4BtKYmL53PTypV2O679Smx7DLzHZv5f9i/KKiud100f9Dg2gL0C6k0RKyY
+	 vTyXjOy8WCnNw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2D64255559;
-	Fri, 18 Dec 2026 23:12:16 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 4C6CD55594;
+	Fri, 18 Dec 2026 23:12:20 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:11:35 +0200
-Subject: [PATCH v16 09/70] regulator: add a driver for the MSM8996 Kryo CPU
- cluster LDO
+Date: Sat, 19 Dec 2026 01:11:52 +0200
+Subject: [PATCH v16 26/70] pmdomain: qcom: cpr-common: keep the fused
+ voltage before rounding
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-cpr3-gfx-v16-9-34de6f321794@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-26-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -117,16 +117,16 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
  linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9425;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2735;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=qksz77Da2HG0MgF7BwgqfZJnqAuNzLFcIqSVJ16T2gA=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2o/NvFvn69YDsG5yrdeNZH4RonsB3CP7ayT
- MfUhPNeHSaJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9qAAKCRCLPIo+Aiko
- 1cIAB/0SfJg3ZQ0W8jpMubePG5+qxfVA5lgwGveI0AHapB+6hHCDCb24reizDzfc68tVL+HrC77
- qmJy6w48WoGhZd0xykxX6noHnmV18UGSpl2JpskAmdt5cAevdq2YsFZXKNrNDOburq2Yli18YsH
- nQh+yB6DQeEk2GbQN+IEL/24KqyPNvADZwx2Jil5kQu+5u8C+ggzjgSIWkc9OX5sWB5OtUZW+2a
- JocLNTY3SBlX7KZJ8niEbYW8esx7A+/E7qgnJfrrjxJpE7V6fB/QX7zq+Scn+a9qbF8M6lAsBXR
- s/979gXYs2W9ww1wAdxjplD0VItaxERgoZuVWd53uHXYyaW6
+ bh=AI5rgSC1F9rlQRClmh0Fk89lsi1NeOSiPw8ECAaKWRg=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2x/Jhe3BRh9Xrwp9zhfIUH5hqicVQwmI54x
+ iQx4pQFvBWJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9sQAKCRCLPIo+Aiko
+ 1dUmB/49CzyzDwHwj+Tq/lTDThi4Gfg9gA+r/fXSOGP/sgtkjrOY7FtG5uTCAErz0UJqMpD57Jq
+ pSKU6TTxwLNVVELFdj8Qsd7dobHyHRb6OxOGufvhIPugBfwU6vYPbZaVzMZ3mAUnDXpGVWqckZR
+ I1RXg3Mdd/8dgnfPKFuHp/1sIM6pIsXeKDA/vIEt9qyjvWopsjjYoMKPebvDUlK3TYeMZI0Yu/0
+ 6XV2rI2f/0cLcmaQXF0MsBu1oJLy3q3DeCoVFFJcYtSprLL0mpY3wtTBV1lEEH6H8+jRX1HnEMS
+ xq2vRTo1ULd4gXkbyC/dSaPknpn5Tj183iYqDJXSYJt6chE1
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -137,294 +137,76 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The LDOs which can supply the MSM8996 CPU clusters have no driver, so the
-CPU rail always has to be at the voltage of the most demanding cluster.
+The vendor CPR drivers interpolate the open-loop voltage of each corner
+between the fused voltages as read, and only round the result to a
+regulator step and clamp it to the corner's limits. cpr-common rounds
+and clamps the fused voltages first, so interpolated corners can end up
+a step higher than the vendor driver would put them.
 
-Add one. The output follows a 7-bit reference, and bypassing it closes
-the block head switch to the rail once the power gate sequencer is idle;
-the bypass state is read back from the power gate mode. Probe programs
-the LDO, array power mux and power gate delay settings of the vendor
-kernel, and drops a cluster the bootloader left on its LDO back to the
-rail, as nothing knows the voltage it runs at. When a cluster may use
-its LDO is left to the CPU CPR, which knows the rail, the array power
-mux and the memory accelerator state. Without the bypass permission
-the CPR's requests are no-ops, so warn about a DT lacking it.
+Keep the fused value, with its fixed adjustment, in fused_uV next to the
+rounded and clamped uV, for the drivers that interpolate.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- MAINTAINERS                       |   1 +
- drivers/regulator/Kconfig         |  13 +++
- drivers/regulator/Makefile        |   1 +
- drivers/regulator/qcom-kryo-ldo.c | 213 ++++++++++++++++++++++++++++++++++++++
- 4 files changed, 228 insertions(+)
+ drivers/pmdomain/qcom/cpr-common.c | 10 +++++-----
+ drivers/pmdomain/qcom/cpr-common.h |  2 ++
+ 2 files changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index ee5275471994..fa56305fd424 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -23453,6 +23453,7 @@ S:	Maintained
- F:	Documentation/devicetree/bindings/power/avs/qcom,cpr.yaml
- F:	Documentation/devicetree/bindings/regulator/qcom,msm8996-kryo-ldo.yaml
- F:	drivers/pmdomain/qcom/cpr.c
-+F:	drivers/regulator/qcom-kryo-ldo.c
+diff --git a/drivers/pmdomain/qcom/cpr-common.c b/drivers/pmdomain/qcom/cpr-common.c
+index 59831c56abaf..ab29aec1b1e1 100644
+--- a/drivers/pmdomain/qcom/cpr-common.c
++++ b/drivers/pmdomain/qcom/cpr-common.c
+@@ -49,7 +49,7 @@ int cpr_populate_ring_osc_idx(struct device *dev,
+ EXPORT_SYMBOL_GPL(cpr_populate_ring_osc_idx);
  
- QUALCOMM CPUCP MAILBOX DRIVER
- M:	Sibi Sankar <sibi.sankar@oss.qualcomm.com>
-diff --git a/drivers/regulator/Kconfig b/drivers/regulator/Kconfig
-index aba6a81aedd1..90fee78c1cab 100644
---- a/drivers/regulator/Kconfig
-+++ b/drivers/regulator/Kconfig
-@@ -1172,6 +1172,19 @@ config REGULATOR_QCOM_PM8008
- 	  Select this option to enable support for the voltage regulators in
- 	  Qualcomm PM8008 PMICs.
+ static int cpr_read_fuse_uV(int init_v_width, int step_size_uV, int ref_uV,
+-			    int adj, int step_volt, const char *init_v_efuse,
++			    int adj, const char *init_v_efuse,
+ 			    struct device *dev)
+ {
+ 	int steps, uV;
+@@ -68,9 +68,7 @@ static int cpr_read_fuse_uV(int init_v_width, int step_size_uV, int ref_uV,
+ 	uV = ref_uV + steps * step_size_uV;
  
-+config REGULATOR_QCOM_KRYO_LDO
-+	tristate "Qualcomm Kryo CPU cluster LDO driver"
-+	depends on ARCH_QCOM || COMPILE_TEST
-+	depends on HAS_IOMEM
-+	select REGMAP_MMIO
-+	default MSM_GCC_8996
-+	help
-+	  This driver supports the LDOs which can supply a Kryo CPU cluster
-+	  from the CPU rail on MSM8996, under the control of the CPU CPR.
-+
-+	  Say M here if you want to include support for this regulator as
-+	  a module. The module will be named "qcom-kryo-ldo".
-+
- config REGULATOR_QCOM_REFGEN
- 	tristate "Qualcomm REFGEN regulator driver"
- 	depends on ARCH_QCOM || COMPILE_TEST
-diff --git a/drivers/regulator/Makefile b/drivers/regulator/Makefile
-index dbde398ebe46..9f87ca5ddca8 100644
---- a/drivers/regulator/Makefile
-+++ b/drivers/regulator/Makefile
-@@ -125,6 +125,7 @@ obj-$(CONFIG_REGULATOR_NEX10000UB) += nex10000ub-regulator.o
- obj-$(CONFIG_REGULATOR_QCOM_LABIBB) += qcom-labibb-regulator.o
- obj-$(CONFIG_REGULATOR_QCOM_LCDB) += qcom-lcdb-regulator.o
- obj-$(CONFIG_REGULATOR_QCOM_PM8008) += qcom-pm8008-regulator.o
-+obj-$(CONFIG_REGULATOR_QCOM_KRYO_LDO) += qcom-kryo-ldo.o
- obj-$(CONFIG_REGULATOR_QCOM_REFGEN) += qcom-refgen-regulator.o
- obj-$(CONFIG_REGULATOR_QCOM_RPM) += qcom_rpm-regulator.o
- obj-$(CONFIG_REGULATOR_QCOM_RPMH) += qcom-rpmh-regulator.o
-diff --git a/drivers/regulator/qcom-kryo-ldo.c b/drivers/regulator/qcom-kryo-ldo.c
-new file mode 100644
-index 000000000000..bc6ce45e203a
---- /dev/null
-+++ b/drivers/regulator/qcom-kryo-ldo.c
-@@ -0,0 +1,213 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/bits.h>
-+#include <linux/io.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+#include <linux/regulator/driver.h>
-+#include <linux/regulator/machine.h>
-+#include <linux/regulator/of_regulator.h>
-+
-+#define APC_LDO_VREF_SET		0x08
-+#define APC_LDO_VREF			GENMASK(6, 0)
-+#define APC_PWR_GATE_MODE		0x18
-+#define APC_PWR_GATE_MODE_BHS		BIT(0)
-+#define APC_PWR_GATE_DLY		0x28
-+#define APC_PWR_GATE_DLY_MASK		GENMASK(11, 0)
-+#define APC_LDO_CFG			0x40
-+#define APC_APM_CFG			0x50
-+#define APC_APM_CFG_MASK		GENMASK(7, 0)
-+#define APC_PGSCTL_STS			0x60
-+#define APC_PGSCTL_STS_FSM		GENMASK(5, 4)
-+
-+#define APC_PGS_SWITCH_TIMEOUT_US	10
-+
-+/**
-+ * struct kryo_ldo_data - SoC specific LDO settings
-+ * @min_uV:       output at the lowest reference setting
-+ * @uV_step:      output change per reference step
-+ * @ldo_cfg:      LDO configuration
-+ * @apm_cfg:      cluster array power mux configuration
-+ * @pwr_gate_dly: power gate sequencer delays
-+ */
-+struct kryo_ldo_data {
-+	unsigned int min_uV;
-+	unsigned int uV_step;
-+	u32 ldo_cfg;
-+	u32 apm_cfg;
-+	u32 pwr_gate_dly;
-+};
-+
-+/* Bypassing the LDO closes the block head switch (BHS) to the CPU rail */
-+static int kryo_ldo_switch(struct regmap *map, bool bhs)
-+{
-+	u32 sts;
-+	int ret;
-+
-+	ret = regmap_update_bits(map, APC_PWR_GATE_MODE, APC_PWR_GATE_MODE_BHS,
-+				 bhs ? APC_PWR_GATE_MODE_BHS : 0);
-+	if (ret)
-+		return ret;
-+
-+	return regmap_read_poll_timeout_atomic(map, APC_PGSCTL_STS, sts,
-+					       !(sts & APC_PGSCTL_STS_FSM), 1,
-+					       APC_PGS_SWITCH_TIMEOUT_US);
-+}
-+
-+static int kryo_ldo_set_bypass(struct regulator_dev *rdev, bool enable)
-+{
-+	struct regmap *map = rdev_get_regmap(rdev);
-+	int ret;
-+
-+	ret = kryo_ldo_switch(map, enable);
-+	if (ret) {
-+		dev_err(&rdev->dev, "switch to %s failed: %d\n",
-+			enable ? "BHS" : "LDO", ret);
-+		kryo_ldo_switch(map, !enable);
-+	}
-+
-+	return ret;
-+}
-+
-+static int kryo_ldo_get_bypass(struct regulator_dev *rdev, bool *enable)
-+{
-+	u32 val;
-+	int ret;
-+
-+	ret = regmap_read(rdev_get_regmap(rdev), APC_PWR_GATE_MODE, &val);
-+	if (ret)
-+		return ret;
-+
-+	*enable = val & APC_PWR_GATE_MODE_BHS;
-+
-+	return 0;
-+}
-+
-+static const struct regulator_ops kryo_ldo_ops = {
-+	.list_voltage = regulator_list_voltage_linear,
-+	.map_voltage = regulator_map_voltage_linear,
-+	.set_voltage_sel = regulator_set_voltage_sel_regmap,
-+	.get_voltage_sel = regulator_get_voltage_sel_regmap,
-+	.set_bypass = kryo_ldo_set_bypass,
-+	.get_bypass = kryo_ldo_get_bypass,
-+};
-+
-+static const struct regmap_config kryo_ldo_regmap_config = {
-+	.reg_bits = 32,
-+	.val_bits = 32,
-+	.reg_stride = 4,
-+	.max_register = APC_PGSCTL_STS,
-+	.fast_io = true,
-+};
-+
-+static int kryo_ldo_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	const struct kryo_ldo_data *data;
-+	struct regulator_config config = { };
-+	struct regulator_desc *desc;
-+	struct regulator_dev *rdev;
-+	void __iomem *base;
-+	struct regmap *map;
-+	u32 val;
-+	int ret;
-+
-+	data = of_device_get_match_data(dev);
-+	if (!data)
-+		return -EINVAL;
-+
-+	desc = devm_kzalloc(dev, sizeof(*desc), GFP_KERNEL);
-+	if (!desc)
-+		return -ENOMEM;
-+
-+	base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(base))
-+		return PTR_ERR(base);
-+
-+	map = devm_regmap_init_mmio(dev, base, &kryo_ldo_regmap_config);
-+	if (IS_ERR(map))
-+		return PTR_ERR(map);
-+
-+	desc->name = dev_name(dev);
-+	desc->supply_name = "vin";
-+	desc->ops = &kryo_ldo_ops;
-+	desc->type = REGULATOR_VOLTAGE;
-+	desc->owner = THIS_MODULE;
-+	desc->min_uV = data->min_uV;
-+	desc->uV_step = data->uV_step;
-+	desc->n_voltages = FIELD_MAX(APC_LDO_VREF) + 1;
-+	desc->vsel_reg = APC_LDO_VREF_SET;
-+	desc->vsel_mask = APC_LDO_VREF;
-+
-+	/*
-+	 * Nothing knows the voltage a bootloader left the cluster at, so
-+	 * start from the CPU rail.
-+	 */
-+	ret = regmap_read(map, APC_PWR_GATE_MODE, &val);
-+	if (ret)
-+		return ret;
-+
-+	if (!(val & APC_PWR_GATE_MODE_BHS)) {
-+		dev_info(dev, "switching the cluster to the CPU rail\n");
-+		ret = kryo_ldo_switch(map, true);
-+		if (ret)
-+			return dev_err_probe(dev, ret,
-+					     "failed to switch to the CPU rail\n");
-+	}
-+
-+	regmap_write(map, APC_LDO_CFG, data->ldo_cfg);
-+	regmap_update_bits(map, APC_APM_CFG, APC_APM_CFG_MASK, data->apm_cfg);
-+	regmap_update_bits(map, APC_PWR_GATE_DLY, APC_PWR_GATE_DLY_MASK,
-+			   data->pwr_gate_dly);
-+
-+	config.dev = dev;
-+	config.regmap = map;
-+	config.of_node = dev->of_node;
-+	config.init_data = of_get_regulator_init_data(dev, dev->of_node, desc);
-+	if (!config.init_data)
-+		return -ENOMEM;
-+
-+	if (!(config.init_data->constraints.valid_ops_mask &
-+	      REGULATOR_CHANGE_BYPASS))
-+		dev_warn(dev, "no regulator-allow-bypass, the cluster stays on the CPU rail\n");
-+
-+	rdev = devm_regulator_register(dev, desc, &config);
-+	if (IS_ERR(rdev))
-+		return dev_err_probe(dev, PTR_ERR(rdev),
-+				     "failed to register the LDO\n");
-+
-+	return 0;
-+}
-+
-+static const struct kryo_ldo_data msm8996_kryo_ldo_data = {
-+	.min_uV = 325285,
-+	.uV_step = 4466,
-+	.ldo_cfg = 0xf1f0e471,
-+	.apm_cfg = 0,
-+	.pwr_gate_dly = 0x101,
-+};
-+
-+static const struct of_device_id kryo_ldo_match_table[] = {
-+	{ .compatible = "qcom,msm8996-kryo-ldo", .data = &msm8996_kryo_ldo_data },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, kryo_ldo_match_table);
-+
-+static struct platform_driver kryo_ldo_driver = {
-+	.probe = kryo_ldo_probe,
-+	.driver = {
-+		.name = "qcom-kryo-ldo",
-+		.of_match_table = kryo_ldo_match_table,
-+		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
-+	},
-+};
-+module_platform_driver(kryo_ldo_driver);
-+
-+MODULE_DESCRIPTION("Qualcomm Kryo CPU cluster LDO driver");
-+MODULE_LICENSE("GPL");
+ 	/* Apply open-loop fixed adjustments to fused values */
+-	uV += adj;
+-
+-	return DIV_ROUND_UP(uV, step_volt) * step_volt;
++	return uV + adj;
+ }
+ 
+ const struct cpr_fuse *cpr_get_fuses(struct device *dev, int tid,
+@@ -130,7 +128,7 @@ int cpr_populate_fuse_common(struct device *dev,
+ 	/* Populate uV */
+ 	uV = cpr_read_fuse_uV(init_v_width, init_v_step,
+ 			      fdata->ref_uV, fdata->volt_oloop_adjust,
+-			      step_volt, cpr_fuse->init_voltage, dev);
++			      cpr_fuse->init_voltage, dev);
+ 	if (uV < 0)
+ 		return uV;
+ 
+@@ -144,6 +142,8 @@ int cpr_populate_fuse_common(struct device *dev,
+ 
+ 	fuse_corner->min_uV = fdata->min_uV;
+ 	fuse_corner->max_uV = fdata->max_uV;
++	fuse_corner->fused_uV = uV;
++	uV = roundup(uV, step_volt);
+ 	fuse_corner->uV = clamp(uV, fuse_corner->min_uV, fuse_corner->max_uV);
+ 
+ 	/* Populate target quotient by scaling */
+diff --git a/drivers/pmdomain/qcom/cpr-common.h b/drivers/pmdomain/qcom/cpr-common.h
+index c512ec4aacee..1f4268b8baf6 100644
+--- a/drivers/pmdomain/qcom/cpr-common.h
++++ b/drivers/pmdomain/qcom/cpr-common.h
+@@ -43,6 +43,8 @@ struct fuse_corner {
+ 	int min_uV;
+ 	int max_uV;
+ 	int uV;
++	/* fused open-loop voltage before rounding and clamping */
++	int fused_uV;
+ 	int quot;
+ 	int step_quot;
+ 	const struct reg_sequence *accs;
 
 -- 
 2.47.3
