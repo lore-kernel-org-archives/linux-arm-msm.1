@@ -1,97 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797573158;
-	b=CgoqWY2aAsXIi3HQudzqZh5UG2MbnVVZVKFcE5z6zY/w+H4gP7+xdLJKjPOJG2+heFG6
-	 gsLICMUe8TrGHcXa3+CZ2vXVq2ncNi/MTdgDtjy9yN1Ht3LagHd9yKlAYnA2PPJ/gXvrZ
-	 C3eQfEIqqgZ9g/DC2J6fUJD+BfHzbJ9A+RPLrIIiem7LD6niz0LNRyxaEL82IGqZWyk4Y
-	 VlD7/L5n9lHR2zVi75wfonLGpa8F1nHJQYCxfm/i/vKCEwIKMS2sD34CM01u0QRaT0eOP
-	 GaxshKCz2YXE+/buRI9Ena/GH/zutR/mcsR21h+9pN2A/eqTyYa79s+sh1OtDPVFIzg==
+	t=1797574001;
+	b=FeNPiN5JMaaCppmRmfFllniXisRgzy5Wwj3Uzg0pCqRJ3+soFnv5DbAFgxjHjfT4lqgW
+	 GHXIL7jFMx2cdqGV1KaqZ5UghhUS3LX5Kyre27moyRLLw6GPIRI0B77fu6z6kQnfT1bph
+	 OzSSzULa5zAKfjZM26GsYc58kHkpFyUD/71IC4osAAtKYw6YyA5faVnlhEKvmpeCP94/o
+	 EMCy6G6prGPrgYcG1ur+gaTselRtEAOxbEcV1U9j5xRKV1tp/kkKzMcb/7qp5J97m1F30
+	 07cRd1ViPeQU7WQXxNk6ktbtMNsxFU3LFklFk4/qIe3nCHchR/WlSVr/6PAV2pc8Axw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797573158;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=KdixTgQfE469eufLVcjgDMk1MO2RoPzA3BuLu5sG00M=;
-	b=te2u1P3/6jBzjrM/SnDCLs6cm4CSAeIyrbDOYGk45A3LFKqKTH103lRRHShWQVAloioX
-	 MymnTLd2EPrZAFeOxOLlh0PPKz6GFtvl14GzV+Ce+7/3jg3ktwi9vQxsvOV8EjnTaw2lT
-	 Qa80maamL2QygYfHB5TWIwmNdDecyJfnNMZzrJ+SiiBafP45oM+wDwN3ubc7HgdX4+LWl
-	 XZN2hp9YvlzYZFwnVa6zo1+o+xoD06BfgC9W2R7B2AbjhGDOT4WNUqy4RPcMTLgKNy/bj
-	 nGuYKWneri8Nr2bxqLdtYEv6strupzgexMQp8WniHFNup8oBn3Ez08yXu382fsDLxEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797574001;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=fbqvsPLNf1+XO1HRxqFc6crlEZRRGFNRZsI13gitAys=;
+	b=lBq/1x7KyWN0F7CLc5LKVB468GzU43eIZWJfvtA8n5xqrh8KoQidbXZ8c3fhIsalEFh2
+	 w+frV76R+YFwtrGGuTBK6xfeMOu5oqCh1m6Obz/AeaC3QmxZ4kuLfoAB5RviYUU8mhw2R
+	 qJkCNAPCgKvbhh4pbLmLkCq2lbRhoc3BuoN3qv6mgNuHn/rhlFYdYCa0db+KAtoFGAezW
+	 4XqwAiMSNJVFfFnZJMQfk8sYErOzpDD37S13HK8KK6iKRcMs6U8nHDE9XQ6kOrXP4pE9B
+	 wpGyYJkJUEIoslBb7Z12OsyD31Vp5oUJb1O1FRt/6cme7l6TLbOlIn4bRFlOtifdwxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ghvSKstt;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lr54Zh6Y;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD855606A32E
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 05:52:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD855606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0E35606A31D;
+	Fri, 18 Dec 2026 06:06:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ghvSKstt
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce14d974ca7so467123a12.0
-        for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 21:52:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797573157; x=1798177957; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KdixTgQfE469eufLVcjgDMk1MO2RoPzA3BuLu5sG00M=;
-        b=ghvSKsttU2PZRFp0dK8EyBXUtOvpRBgZIvUJ1BIEp4xffUE8a9wKMETZlIfRoDOlCT
-         WTJMZSnicq6lvjFNgWaf9JnQwbMaqaQaV0/+5xR0NyCkp9jxvio6bczgxopYwxoZm+xg
-         BeKxdfJq4YYY3EWx4MVF4FvDlrcRSGTjHubt7YnnbBd6Re+dB/iAFsJKXTvOkUlZOQyZ
-         YQhObOsUhrOWdgP9ZIFY4dpbtfZFsEJSh6vpc7Rdf4dlQrzH40dwRMwFxEyglZL0x2AN
-         dOF96fsty8X0mOYSbnKDvmMaRbGa9jgRquviZRhCCdc5Dt2EQK4jDpICTGr3EWouL3CV
-         aL4A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797573157; x=1798177957;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KdixTgQfE469eufLVcjgDMk1MO2RoPzA3BuLu5sG00M=;
-        b=UIOKzQFIF2o+u3exqPLUEhX98TDoC3LEGh+kGjt5p4IHXhlbqBZ+o0vfiSrfu1Y7B7
-         VJoSL+M3aai/gbxVLLTwTdwWnyY0O6dYlvgpXCKz/Pqh/GCkt0Z2Qu99ISM6HNJ5GjZq
-         /dxDG/WMUQ9aWtq0VRHESLynxhseQx86c3nKJnYC0gL5od2sYl7x3BM085q7NqkjHS0t
-         HhouwfZfxiJ26+ZUm6asuuMM2C3t6h8AdUoT4MuUKvGPHJM57KaINVAFIJiOfOOKQuVP
-         Tx/15CSuN0Sb7NoPlYxF5xWOf/ip7pCEF6ziZ05V7njAunYHBZwtaLOqqSzSqmHq8FAC
-         dl1g==
-X-Forwarded-Encrypted: i=1; AL+hErGsWtZWyW4HGuR6j5UicIGYWsBakcDW11jj5mTIfvfirTB+hiB7WluD8DCR/05LGD0KQCVMfui+q0l6jmi1@vger.kernel.org
-X-Gm-Message-State: AB4q+uEyM4f1BQ6S6ARgpFtvdQR7267pO6ZQ0rWofahMQnk4Nz3El6S/
-	tL8a9GRIwaNv0Otrunycq0aid/zgDewnxhn70NY+QX7I3m1LvpEg+7oO
-X-Gm-Gg: AZFdTZdxczTucI4nX1U3EZXyFcLNh54YztVeJXbsGbQytOKOaolSXr0IN3sCoITrpAl
-	HD+n0higfqOsHoOfuPmVyIW4SPQNh2qVPB/UxKgI/rXOuIvZSvI2jRU35NFr0nnKxE+8eyD8ljt
-	/Ap+RhuWASHsYb8ceLkYvUCuiIN+GISlDedsy6pxdya49/29A6pY8TFfqWvSXAYFQqd/s5APO3t
-	Mt3Zqid0BFidJF7FenlzHl3OETKB2nKpmEF37GGsQeA8SodoUjCfcXdJhoTz/oBMXyHm/sYuYzz
-	vRQ0L/Ww6HJ9GZbJhUVoJoaFyUuj70aGiEH3ywfWAuKQjRV92Hrp5t/G7FJXfsKyfJDErm3SB7S
-	2ofIbL7RnREwsn1Fehy7uyCfpX2CVK3FamOALRgZikSt+amrVhWmkvthyvXRN6pRxTG5HWTz0tH
-	y3wknQVlTTJO6wPlcHNbnHtiGwFuPgsO2+I1O1fs4dh4haiy/4pgtkTHYrSXNrKqHx7qg3zq4ld
-	5/vcMacijFeJ8EPx/j06W/alJqVz8QDdyeieqq8Obgvz2GHwJJWoqU7mdGroymovp0hDDp7aavA
-	tpl2yX7dngoeSN0Q0wwXDpK3kT/sAaX+M4pgrz6mjmspKdxVclsvqIyeYN0=
-X-Received: by 2002:a17:90b:4490:b0:3a4:ca46:840f with SMTP id 98e67ed59e1d1-3b9701cd593mr3187467a91.8.1797573156689;
-        Thu, 17 Dec 2026 21:52:36 -0800 (PST)
-Received: from [127.0.1.1] ([216.195.223.48])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934ba4c75sm23032889a91.9.2026.12.17.21.52.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 21:52:36 -0800 (PST)
-From: Yangxi Xiang <xyangxi5@gmail.com>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	Mark Brown <broonie@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Yangxi Xiang <xyangxi5@gmail.com>
-Subject: [PATCH] ASoC: codecs: wcd-mbhc-v2: cancel mbhc_plug_detect_work outside mbhc->lock
-Date: Fri, 18 Dec 2026 13:52:28 +0800
-Message-Id: <20261218055228.47195-1-xyangxi5@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lr54Zh6Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 326AB1F000DB;
+	Fri, 18 Dec 2026 06:06:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797574001;
+	bh=fbqvsPLNf1+XO1HRxqFc6crlEZRRGFNRZsI13gitAys=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=lr54Zh6YKXBCc/pGdpoXF9MNkNeQ2KRUoNUUh0JLRPmRiAMSxQPM7FOrwPpqG1ZQB
+	 xgs2MnbjIISgq1e+GvxzTR386H4wUfBJzaBT/ZuS6UIAbqd3p1+r1l/tJwabllbDM2
+	 R7ITXJxKTJ4wHzHDBYzvA0gynGa/IL49ISjahtddSke+HwXqAynUm9gSU0GYEPiW+k
+	 E0O7mQcOXVMPUgRAzWPTd1oyHzKVWv3YGzJGG3eMySBSJeVz7m//3xVEIfiyO06Yb9
+	 hEl6u4Tm6inQxjL2WwfC1K5vuP5Yknb6IZCo4sQ9pBVWTkYV/aH/UXq7g4oBms/94t
+	 4HjMh5mqtWUmQ==
+Message-ID: <bb7185b6-30b1-4aff-b7ed-9811a6b05a13@kernel.org>
+Date: Fri, 18 Dec 2026 07:06:35 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -101,42 +51,87 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC] arm64: dts: qcom: nord-rrd: Add lite variant for "AD"
+ SKUs
+To: Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>
+Cc: Dmitry Baryshkov <lumag@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261211074334.988348-1-shengchao.guo@oss.qualcomm.com>
+ <94a186ba-748e-4956-b60d-fc0c552148f5@kernel.org>
+ <ayJj2uBsgEmGMKYB@QCOM-aGQu4IUr3Y>
+ <6cd551a6-080f-42f8-950f-19076a405585@kernel.org>
+ <ayKA_1-zCMHNL8PP@QCOM-aGQu4IUr3Y> <ayP3NfYn3FkaBLPr@zenbook>
+ <ayTFucM9KrJfHydr@QCOM-aGQu4IUr3Y>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <ayTFucM9KrJfHydr@QCOM-aGQu4IUr3Y>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-wcd_mbhc_deinit() holds mbhc->lock across
-cancel_work_sync(&mbhc->mbhc_plug_detect_work), while the work callback
-mbhc_plug_detect_fn() unconditionally acquires mbhc->lock, causing a
-deadlock whenever plug-detection work is running during teardown.
+On 18/12/2026 06:33, Shawn Guo wrote:
+> Add Dmitry.
+> 
+> On Thu, Dec 17, 2026 at 08:53:36AM -0600, Bjorn Andersson wrote:
+>>>
+>>> Because the existing overlay has fragments that target device nodes
+>>> which have been deleted by SKU-AD DTSI, e.g. cdsp2/3.
+>>
+>> Is there any particular reason for deleting the nodes, rather than just
+>> disabling them?
+> 
+> Not a technical one. I deleted them because I agreed with Dmitry that
+> the DT should describe only the blocks that exist on the SoC. But it
 
-All MBHC interrupts have already been freed via free_irq() prior to this
-point, so the interrupt handler can no longer schedule
-mbhc_plug_detect_work. Cancel mbhc_plug_detect_work before acquiring
-mbhc->lock (and before cancelling correct_plug_swch, which
-mbhc_plug_detect_fn() can schedule).
+These blocks do exist in that SoC, I believe.
 
-Fixes: 0c105997eefd ("ASoC: codec: wcd-mbhc-v2: add support when connected behind an USB-C audio mux")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
----
- sound/soc/codecs/wcd-mbhc-v2.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/sound/soc/codecs/wcd-mbhc-v2.c b/sound/soc/codecs/wcd-mbhc-v2.c
-index 111111111111..222222222222 100644
---- a/sound/soc/codecs/wcd-mbhc-v2.c
-+++ b/sound/soc/codecs/wcd-mbhc-v2.c
-@@ -1622,9 +1622,10 @@ void wcd_mbhc_deinit(struct wcd_mbhc *mbhc)
- 	free_irq(mbhc->intr_ids->mbhc_btn_press_intr, mbhc);
- 	free_irq(mbhc->intr_ids->mbhc_sw_intr, mbhc);
- 
-+	cancel_work_sync(&mbhc->mbhc_plug_detect_work);
-+
- 	mutex_lock(&mbhc->lock);
- 	wcd_cancel_hs_detect_plug(mbhc,	&mbhc->correct_plug_swch);
--	cancel_work_sync(&mbhc->mbhc_plug_detect_work);
- 	mutex_unlock(&mbhc->lock);
- 
- 	kfree(mbhc);
--- 
-2.34.1
-
+Best regards,
+Krzysztof
