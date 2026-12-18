@@ -1,111 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797635251;
-	b=IfWgtC44EshpRNTnqC2GYSaLFkCiceD6xcgqI4mMqnlROI/DrrNb8Q13pcHhLzxY8oGE
-	 98VYJSlPotFInkxLtrnhgn8DQC/azW9zRiQPncLBhhEARECIAPmMXildrTJGpAFc/Z9R0
-	 5fJwdP3mXWY3hobQwmp3Q9LE8rCVj/u1dTWFSheuJLxj8QgIb12WHDa53WkATcldxtZa2
-	 V6RHnUd7u6R0BsEBR4FJCMNlS6/6zHvFJ9vfV4tC7v3ZWLRQuSyCvDIqvVfCIEGKycT98
-	 aDZBbmUYdpbpAcA8mwsk7tFl3GBYTPGkWskDgAUw46DzcWQyHtZx23mt6/jC2S/lIzw==
+	t=1797635253;
+	b=o/nctUbFmBbAPtch5OTgl1NeFzCLTs50qzPYQd1h2PmYCq1FYkRvMlpUWRJBCEsflqKO
+	 Z8kQVBgVtPwmidCX/pE1jq4M9dz9z4AiLXPWoySmV7yyg3IZy6D6DmiwCb8PvUA4R0jyK
+	 I/1YMsaod6g42vHhOMEhj4FO6XWLbiUR2AFEgI5lrG/fchUtM3/GZ7Fv6cyNmrWUzVGMg
+	 CnQRfGpbTgmHT/ZupG1LLMzSZlwLFZ/lssHpQOMuC1dzp1LUqBNvXibr/097dGgMsqdxh
+	 ahSrWh3r5Hbwp0Qx+3tZ/A7zFclFb4TJXDvybyXMFORC81bhdCVDTx9hrkwQ7fhuysg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635251;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635253;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
 	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=6nCdsL3Stf4L+PSNEIrxpFkrCi/U27C4h2R8uFNbs7U=;
-	b=KXSZvmc9MpZU+ohRRTWOlH8zSUnLD4HCBvMeW0ibkmZDjjSDdzb9XQrO7C/90pdTKzna
-	 TG3WAkbCPbLQRnmLBUl4XIqfVPGakaP7aEsSZH9SXGDHSCY3BNjX1E1+GyR5Y/Y8jxDAN
-	 WOmXiVEkzTk8m1q/2SpVluaVwHgpkA+hKA2yJ9U0dW/2aYU6WBQ+s76GAAimv02ufZMgl
-	 Y8KMk/vXYMBF/cWgK9R8IHo/1GfNEXQOyhehCIeO18aWkLGp4dGq+bhj7J6QULVOwLfYA
-	 UKovGHif9eChIwZM6lDswLq54j66VRCPWGJ4O2VCugcIftrun3+RF6nvnox/AMN6chw==
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=7ebR1EARDgpZzjKO/QnsP2tUZR6DMRYGDBmbnm9lY0A=;
+	b=iehgPxLM36uTm1B6T2pYDlVVaK5qKDXhSEWhsqSmUbu98OEJsuSf9TV0vaOCSuQbua5c
+	 Tj5GqLA1+CudJV0l6A0BngeKbk8X4Mg7VD6C93IXttRR0X/158bVtgxgqf5ErYrAjm1nT
+	 h1A8au5Ed53XAW5pJbgU/ouMSA3tuu4F/MEWjJ96IPrVYYn1Y8oBVHq9hteLgXGazFUY9
+	 5D0Qeu5a22BhDXtH/JNMMDCq6o6AvlWNUwFqXWr5JGJLMw1QrQLSu8HpWvXRT0dv+37rv
+	 8AZLfyItt88WoO3dm81QCka7itA3DZxI8FziPIEwjQcKxT5+08j8Je5Z1fw+0kGhwYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nRJk1B5Y;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kre13aGo;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MSvBSSt2;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SviJvQu2;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D4EC60A2620
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 23:07:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D4EC60A2620
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0C6560A261F
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 23:07:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0C6560A261F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nRJk1B5Y;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kre13aGo
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIJadej3542063
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 23:07:28 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MSvBSSt2;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SviJvQu2
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIJQXf5331583
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 23:07:32 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	6nCdsL3Stf4L+PSNEIrxpFkrCi/U27C4h2R8uFNbs7U=; b=nRJk1B5YJsKNdEPL
-	+NMKDG0/VjpmjgZ7x2yFLUWQF6n9re1W0tEoP0RipKv9kiuPPbTYkFKHgfnWvAs7
-	YDlSLTW1USDyRtoN4EDGgAFHwHLhHsBpM/c0Ky1Ties3+tZ7HgPol+rk5JlhxbTV
-	LM91URTYinwyshpNeoktSuLuBrS69+j5XdtEDt+1+QGB03GRKA8oCrPYGoOm3HTB
-	j2N9P7PkAvMWqUAQnEqiAYLm8exT0mddQaOE9LAxuDTdweCVtw0bhVBeq8nHofoq
-	RNMx3OCUVZOZlhkTlaMmCjeXDAf/kmgeF7uNdcfBqPAIGWMHJO1qKSrl/5ZPcNoG
-	kn0Yug==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnb4rrkcj-1
+	7ebR1EARDgpZzjKO/QnsP2tUZR6DMRYGDBmbnm9lY0A=; b=MSvBSSt2Knz/Co10
+	VpBQWmEch1Y5VuZSMjRKLY3Fl9QO6SSf5URvI886S7hV8/PSVL/1YuwYpGI44dHP
+	Xopo1TfNJ+2XKc6tp95IGlK83aVtsg2KEwJqupkYv1Nw/8EnK/KK1Bh07epsd2Ym
+	g4CdWlkj2czP7V1mP4P9A0nemehQkH0HriBN9I/MFmMCYYVAUSq3WWGBdosXjoVV
+	gE58Oe5st6i8hVmYR5lv8h7vp4eNyy2b3nAwp6FWxwRIkdQ0o66DpL4f+ZLNWs0v
+	Cazk4+VYjARHeu+LTJqxTK908xFA+SHKS4RAtn3mpy+gCuBuJ6/B/c6NjBpgEnRt
+	eLxzkg==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyfbbrv4-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 23:07:28 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55db3f05536so43085181cf.3
-        for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 15:07:28 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 23:07:31 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-94a7d3639f5so441170285a.0
+        for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 15:07:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797635248; x=1798240048; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797635251; x=1798240051; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6nCdsL3Stf4L+PSNEIrxpFkrCi/U27C4h2R8uFNbs7U=;
-        b=kre13aGonjvphFYN2aPWmTO+Z2XYLb2QOSW8j0i9f3l98fV7WVbu9GENpjzkAAFISZ
-         e6T9W6ZObHT7bjQsgwTH/E3OOoSaTAs8WOhrARXh2qBC2OclFUP9fNWMHRt3f1qF1imY
-         T9FAPfixKc5SG2qD+haDNGqrH9sv++jzNQQ+GqYmNLspxnR1XTt/GFucm9RqZuFsRQ3g
-         vNZt9JVYhuvQ04zcfNNoPcGiycdctZh7A/wGaxul6oRtm/hS4GqCyj6+R17H2o/ZIpVV
-         6+HUB+sk3XWj5CINkZy2fJwnTKO8mwxLaIyV10LuunkAwP5zIzcvrZ3uHxD7G+W1jdu2
-         mZgg==
+        bh=7ebR1EARDgpZzjKO/QnsP2tUZR6DMRYGDBmbnm9lY0A=;
+        b=SviJvQu2CPQABif2V6bB58pL+h3SSHF1Ek7UVqWF68snJl2iR9UCAfDFtZhUQSEs4m
+         TUj8j7KO3VmjSjmij5f0IricVfQTMM1onD7IJ9tBVCB+qD1vVi28lPDITb8wYt4vh9KM
+         UuyP6URnhKH46FVQfLkB7Y8zmebne4CeZyfRbuDG4jeAr9xb4/IBgXGJUHyqRVAEiy4K
+         xD1L5h+0sCEukXp12KsePFhiJ4WNL6xyldMIKke1r7bHqc/LbkJaI4wUyiP2doLU6euF
+         zwVyAryoKyKN07scmcI3yt+M15EwB59eJPlK7OWa1wCYBNwjl2SqCbUQAjzY9aV5hFh4
+         T3Sg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797635248; x=1798240048;
+        d=1e100.net; s=20260707; t=1797635251; x=1798240051;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6nCdsL3Stf4L+PSNEIrxpFkrCi/U27C4h2R8uFNbs7U=;
-        b=Lz2pJaZeqwzUOV3XJyuuwmY8zodO5MNf0irnj2igzDkWvd0+4KYFUqwbl2EWywlyfK
-         eIyOcXwK9JmTNVF7jwEy0JSP637teJNPOcBV+7dIMLAGEA14vxWafZ86YPTdusCEculg
-         8y8VbE6GRIu3SK+Tq/o8Ug3Aewu1csuJrDOcpsicNCKneE1DwMJ4cqO9wzA1ZE5iuJFY
-         OO/hGnxGwKiiN7vfsU8NKQxwXObUz61m9cx+be/JN/v5qtKlfX2YNGWZgehtrr7DD748
-         T/TKPzOMyLOUsYmRUDlBQmRvti/WUVvbY7qZ/Gb6G6hSPReo+UZ0EQ6I6O3y0uViNjJ8
-         ZS0w==
-X-Gm-Message-State: AB4q+uGf5/5Wy/vic/0I/NYFp8+M8pVnEN+WX8pOdAMXlsMekpCebs8G
-	dNas5JgkNMHraYGOQca4Db/2RaSzDj1buGkv6K58wV5DDyw6uMzPZsZ4zXuODK6Ji3Uh1NDyJ1U
-	TwIyOXPDn9sEhPIyh3+ViQH6HK8nS7XHWEZw2CqNRqjpsr2GwV3yqNyANn9UZr/IjJGSA
-X-Gm-Gg: AZFdTZdZTcCD2pbPcOqCxX+D3A0Gw0h/YdqkhjNfEcJ8NBT9Wi8lsbJfzMMFYnmi7kF
-	4HrJcOCqI9EbNuzr+au6A22BSggamn0h82kCLEq0IdTvfIfNYtLFbYAvriox1IaQgyPuGYvb3ss
-	PA9rtGg1XHs8hwLeVgpsM59ayZ5AkopQG5MoJiAaYuoRpL+obqRaKMBCDpPvhP2obJuoMBogxzx
-	Ga2GBTi3QnF6Mdv/mpYXklYaP6qYRVa4fvtjnyDhorlhhXZmDkmL90OdWLONtKBNI4HGzE9HlN3
-	7UPCnLUUv1hxlEyblLeZzxhzo/zB3AB01A5PThUUPC8wFGw3U8K6BmdNhRuf+Y9ze/UlJFaY84o
-	+ucx/sOMlbd3cY8M0il+WFZmGJgjTgltgfS3cDjR4AUtOCjYXj/S0Fb/0woBAklPL7o2T9xxwpW
-	0z+OITDe6rcvtamyfG6t1ksNKsjKxxw9rDEGjL3SM/cHRxW7Qi2JohGyu2ShJeLYmgINhn7/xZ
-X-Received: by 2002:a05:622a:652:b0:55d:be45:fc8b with SMTP id d75a77b69052e-5606a48999emr1225951cf.8.1797635247481;
-        Fri, 18 Dec 2026 15:07:27 -0800 (PST)
-X-Received: by 2002:a05:622a:652:b0:55d:be45:fc8b with SMTP id d75a77b69052e-5606a48999emr1225291cf.8.1797635246939;
-        Fri, 18 Dec 2026 15:07:26 -0800 (PST)
+        bh=7ebR1EARDgpZzjKO/QnsP2tUZR6DMRYGDBmbnm9lY0A=;
+        b=CbuthBAvnqKiMTOfTsbzRWUmhtLNOFd05XM13PGfjE5Y1D7dg5FIo3D8R2W5/NlY9e
+         7sDDb2x7Exv4KLMxKn3CAbWXLNl+YUs0+gYQT72z/C/5i83EtEiKDTZC88mT5O7Uo3dk
+         xJOLOACI74G0A//sGhqNQN4RM5K/o2XaBw4EIjz+qc2BeAVbp5GybTcvtilbFMPI+MK1
+         o7kPi/ingo7nsmeQp3WI9zzt/r9L9UvocjEvJaZA4rqMMIvS/MqRZBIAnCpsim6v/aOI
+         5RXb1TyicPX4d7iuMgS8ib5UCNPYKiVu/yuTvwxZH1tnwNP9TzyrXNch4OsHZyslzuOo
+         2O4Q==
+X-Gm-Message-State: AB4q+uGMzuOL0ed8SuxbkRhf6uyyUsq0tNK6D0WAO8cqOq9H6AWDRGpe
+	zO7nj7sgoLnHk4MrK4Bo25qz8hZSvkp5XH0GVU2mzwxc8Ce7x4rECIVMBwy/ubCumN95aVTgNs/
+	segs5LkmnAOqAjr+aS8mGy6nUahYuHTpUeuPwXVmtPtnS5mRGWYo9/aNZoPgvl+FAUNDJ
+X-Gm-Gg: AZFdTZf6iiFH6eZ+GaxFqEdvhORt8Urnf3LcPqWL7jssKi2qx8NVrhGGvqHWAAzbHOz
+	r0fVLJdm0Luj+b8+mNbXwBwr9SMYyfEtorAgL2FCc9grystRNG6EaLctt8B8euBVVKnM+DKuXfg
+	lmmuyRV+9DQ9iZfBUjIEFuJCVPaE4qgMvxmAVc+I3nSY8JkhMr7hL5kLV+NhxM+LP2lwM0x/Wd6
+	mu4fS220RdlqEJRQdHo72UMiNIRFPhCNsEMMRSGFQp+vCake569nAoLDVYqPQkCnu7r7SHbdBJB
+	qw1Vld+klrl/TRGqvruxX8T27CSybI0uFE9HMDydjYAx6f072LRw3yFtgugkaHaC7i1byqU7a7v
+	ep5LbF2RKQBkXg1xGfENuuDwSVHyvhm4LG0ee8gbqDBwhfB9aoPX6brJMK2YDOtckuOvamAWjaC
+	bxRTWeiGEgTIIPinBIF3Otfjsb5MbHEuZtamuTPUlpijRBHJE1arTOGhh7XvD4p9P0crCgRdKk
+X-Received: by 2002:a05:620a:44c9:b0:949:615d:c79e with SMTP id af79cd13be357-951e05afb15mr5454185a.53.1797635251003;
+        Fri, 18 Dec 2026 15:07:31 -0800 (PST)
+X-Received: by 2002:a05:620a:44c9:b0:949:615d:c79e with SMTP id af79cd13be357-951e05afb15mr5446385a.53.1797635250463;
+        Fri, 18 Dec 2026 15:07:30 -0800 (PST)
 Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57e9b867fsm15498e87.21.2026.12.18.15.07.24
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57e9b867fsm15498e87.21.2026.12.18.15.07.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 15:07:25 -0800 (PST)
+        Fri, 18 Dec 2026 15:07:29 -0800 (PST)
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Sat, 19 Dec 2026 01:05:15 +0200
-Subject: [PATCH v16 31/70] pmdomain: qcom: cpr-common: add the CPR3 aging
- measurement
+Date: Sat, 19 Dec 2026 01:05:17 +0200
+Subject: [PATCH v16 33/70] pmdomain: qcom: cprh: add SDM660 support
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -117,7 +117,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-cpr3-gfx-v16-31-1c47a84870e3@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-33-1c47a84870e3@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-1c47a84870e3@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-1c47a84870e3@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
@@ -155,346 +155,333 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
         mfd@lists.linux.dev, linux-clk@vger.kernel.org,
         Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10774;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8366;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=GDljfCEv+bDdffP0nkc5YL7ZaMo9HBCNV2T+9fUQPnk=;
- b=owEBbAGT/pANAwAKAYs8ij4CKSjVAcsmYgBrJbwu9W6T3lMiXb3g5IIcIogoC5+Jr5YjAMQqV
- Rp7smECbD6JATIEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW8LgAKCRCLPIo+Aiko
- 1aT0B/j6/MNCpQ5dCCvp0v07iW6k+ihR+mw1upQQm1dAuIwhiqVgUN4M9/NRU40awSSb7MvMhv5
- JVbihS1zlzxkPX16sjm0NA0QvivvUkXp2F11iVRwp0vowYabmDCHpjiVP7sEcipWhQtQRkIv+9r
- /9rRznd8RJ3j6hg0yKrJ7DGjOM62gJ4Gtp4wtI0Z+CaHShZd6n1+Pe/qCCbTRKCEUOzQXFwsKN2
- WMkm1s75weCSZ7DgnrvrznvZG7cB2SnB6NRqyAS1oPVshmi6dwmoOIbLy6qcQ7QNbZKCMhuMkaf
- 4FbZlCd5dsuq2FlezMY8wt+RmGjzjPZCE67OzQcLdVoaA7Q=
+ bh=95EvHBQSsZREby5ne+gHsEnx/2xFPE2FuT3ftQ1oC+w=;
+ b=owGbwMvMwMXYbdNlx6SpcZXxtFoSQ7bqHn0np8pnbTYdKZEfDP8oc80S2vqz8mPXgg26VtJ7E
+ nhsZU93MhqzMDByMciKKbL4FLRMjdmUHPZhx9R6mEGsTCBTGLg4BWAi6z3Z/6nVszi1+rD2rDLX
+ /MSSYr50T/aMpuI7E09LN1xYF3+r2PxbtdWNq3X7hOao212fEF087Yf/G0mHyD13Jgcc4Xxapnx
+ +x1et91cb5MMFBNjjr8pazLWKDpax2/57rZnLtDfh1VkC3G5xS2R1HWTc7k2vZGXsbtzqdPLjP8
+ Y/wc8Co1fOq2Ow3i73ozziQ/2sXi07sVnqmnmXjIzlNKbwczX+tBGZsWK3SfmVr8EPIvb7fuS+U
+ t8p2p9TzPEoRj1+j33hx92Prl79wa+W6GFt//K57puiputHHcSKe9q8uC42yWwrNjs9Yaeyz9zc
+ PXzst8wNCiRTjluWt07u7fr7KEEj12d/juj2FO/co1EA
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-ORIG-GUID: 9iIomeEer-QpT24w-DUyPCEljHqE6IvZ
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfX3jYT5Ww3ZzOa
- bQPGLY0NsBZDWD6+IGPBAO+4p9rlCAENvijm0k6umcvC7MobygPopJuUuQyhjZRLs1mhdq/WLmN
- NBz221cu01xQQM+SVYb80SDeank6WHcD95vm56CSdnW9aXAa6qcH6T/lFbrKurQ71ZiDNiXstjt
- x5vDlwyaogY9MVoji+O11hJH9nTISk6OCTDUK+GTJc2D5wBhdLu3v+Lx1eh8FA4xnW1/29X1Con
- /4CprD0fh0Lh6RnkrQ5pQ9hhETdI1PcRQs8xcwrwcJmsXNRsFj9HNSo3JndyP17KpOhpgDM2UEy
- 6QtDRDDFEWLKPcWIPz/Z78SGgFyhGURTaBULitSmc85SsbFw/bE+lmHcDMrO41le5CMbWUHwMEe
- niAB7yHh97WFxBywDa94glDj6pLWY30wxNP7t7mg89JuRmwlHWRILMUSx+RHncZBV2ZDGu2i8/9
- F0QbfWXmyLnyWwlfrQA==
-X-Authority-Analysis: v=2.4 cv=H9ZOUOYi c=1 sm=1 tr=0 ts=6b25bcb0 cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Proofpoint-GUID: FeXhWzozR_Pp0BApH6xzsQdoI9zBMS00
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfX3FANIbpebriZ
+ PnrJoXdMqr30wzFYB9seTMcA7QEpFbn2xhM0uBE6HcruhKvuXwnhicTMxLyDSAs/7emvrCZlOh1
+ mM9Se14pmNpJwEZyhVZBcnN8LD9q7Og=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfX0iV22m/H/UYn
+ jH8jA1YDM9l03Ixoesz50O3fDzfTKprGN4t9U2dI4S6+3ZApH6ipPe/q31Tp9ZcKIL1NNqpAjSo
+ IIKDf9x230R/LuzUmCT9qiQVJWFI4JJkRfF0keuy3z0np+lJCeYgQ47vwpzT8pRy/ObG7rr+KuO
+ yZOikV03Dkmh2ax8rAVD97qWLL3t8aTIfXNO0OXz3k5Z1y7NtqPVbzbHGafQJ+KF2LsZBTxAkLj
+ SJ5POa1KI+u3usCt4eyCiUzyWN+rJNTg7IONV9rNEi41WuJxzQo3NCfi7Q0Tf56t3iFk+NzQzvz
+ Epg7xdXXrtk2HNF3SmhQH36tNooXcJXZ5O8AeVPogkiFTPzUIGuur9gZCswfYyW9kfDh/Cf400J
+ Yrnbbwx5wmLDID9VEfAm6EK13HuxZL4b+6e+uuyFxLBZWetIQr6ckTGv/n0dWz/ggRZzS6dWNu/
+ NrI7n7lgehHy6yhz8SA==
+X-Authority-Analysis: v=2.4 cv=GuHXaU1C c=1 sm=1 tr=0 ts=6b25bcb3 cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
- a=3UzXQf8IRuRqeTsLwW8A:9 a=QEXdDO2ut3YA:10 a=a_PwQJl-kcHnX1M80qC6:22
-X-Proofpoint-GUID: 9iIomeEer-QpT24w-DUyPCEljHqE6IvZ
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfXxoOctb0qpzzR
- XxCQs3TYp6gqmJldgO9IcXlNXipD1C+6XBg37hKVL6OMvtKG4/wsZajG+C6Ad0Z9z9nS2VpbyCg
- pJUSqRqy1QzFoh4vun8FFEQ+THeJE+Q=
+ a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
+ a=XKU3G4diiF9bgiwCmAEA:9 a=QEXdDO2ut3YA:10 a=NFOGd7dJGGMPyQGDc5-O:22
+X-Proofpoint-ORIG-GUID: FeXhWzozR_Pp0BApH6xzsQdoI9zBMS00
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_05,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 lowpriorityscore=0 clxscore=1015 adultscore=0 bulkscore=0
- priorityscore=1501 phishscore=0 suspectscore=0 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180092
+ impostorscore=0 suspectscore=0 phishscore=0 spamscore=0 bulkscore=0
+ priorityscore=1501 clxscore=1015 lowpriorityscore=0 malwarescore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612180092
 
-Silicon slows down as it ages, and the CPR ring oscillators do not age
-like the critical paths, so the closed loop gradually loses margin.
-CPR3 controllers carry an aging sensor to measure it.
+SDM660 has the same CPRh as SDM630, but with five fuse corners on both
+clusters and its own reference voltages, adjustments and performance
+level to fuse corner maps, voltage limits and fmax frequencies. The RO
+scaling factors are the SDM630 ones.
 
-Add the measurement the vendor driver does, for the GFX and CPU CPR3
-drivers that follow: route the aging sensor alone to thread 0, run
-sixteen measurements in the aging count mode at a scaled gate count,
-drop the three lowest and three highest results and average the rest,
-then restore the loop configuration. The quotient difference is scaled
-back to the gate count of the fused value.
+Add the SDM660 description, taken from the vendor configuration.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/pmdomain/qcom/cpr-common.c | 191 +++++++++++++++++++++++++++++++++++++
- drivers/pmdomain/qcom/cpr-common.h |  19 ++++
- drivers/pmdomain/qcom/cpr3-regs.h  |   4 +
- 3 files changed, 214 insertions(+)
+ drivers/pmdomain/qcom/Kconfig |   2 +-
+ drivers/pmdomain/qcom/cprh.c  | 243 ++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 244 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/pmdomain/qcom/cpr-common.c b/drivers/pmdomain/qcom/cpr-common.c
-index d028dadabef7..107bc3fe3c40 100644
---- a/drivers/pmdomain/qcom/cpr-common.c
-+++ b/drivers/pmdomain/qcom/cpr-common.c
-@@ -12,6 +12,7 @@
- #include <linux/init.h>
- #include <linux/interrupt.h>
- #include <linux/io.h>
-+#include <linux/iopoll.h>
- #include <linux/kernel.h>
- #include <linux/list.h>
- #include <linux/mfd/syscon.h>
-@@ -25,6 +26,7 @@
- #include <linux/regmap.h>
- #include <linux/regulator/consumer.h>
- #include <linux/slab.h>
-+#include <linux/sort.h>
- #include <linux/string.h>
+diff --git a/drivers/pmdomain/qcom/Kconfig b/drivers/pmdomain/qcom/Kconfig
+index eaf847b42bcc..04ea5b918afd 100644
+--- a/drivers/pmdomain/qcom/Kconfig
++++ b/drivers/pmdomain/qcom/Kconfig
+@@ -32,7 +32,7 @@ config QCOM_CPRH
+ 	select QCOM_CPR_COMMON
+ 	help
+ 	  Say Y here to enable support for the CPR-Hardened controllers of
+-	  the CPU clusters on MSM8998 and SDM630.
++	  the CPU clusters on MSM8998, SDM630 and SDM660.
  
- #include "cpr-common.h"
-@@ -446,6 +448,7 @@ void cpr3_loop_init(struct cpr3_loop *loop, void __iomem *base,
- 	/* GCNT == 0 means one reference clock cycle */
- 	temp = (u64)desc->clock_rate * desc->sensor_time;
- 	gcnt = DIV_ROUND_UP_ULL(temp, NSEC_PER_SEC) - 1;
-+	loop->gcnt = gcnt;
- 	for (i = 0; i < CPR3_RO_COUNT; i++)
- 		if (ro_used & BIT(i))
- 			cpr3_write(loop, CPR3_REG_GCNT(i), gcnt);
-@@ -628,5 +631,193 @@ void cpr3_loop_ack(struct cpr3_loop *loop, bool up, bool stepped,
- }
- EXPORT_SYMBOL_GPL(cpr3_loop_ack);
+ 	  This driver computes the CPU corner voltages from the fuses, writes
+ 	  them into the CPU OPP tables and hands the CPRh over to the OSM. If
+diff --git a/drivers/pmdomain/qcom/cprh.c b/drivers/pmdomain/qcom/cprh.c
+index f1ec892fa8c3..7c5aa6c0fc84 100644
+--- a/drivers/pmdomain/qcom/cprh.c
++++ b/drivers/pmdomain/qcom/cprh.c
+@@ -1632,6 +1632,248 @@ static const struct cpr_desc sdm630_cpr_desc = {
+ 	},
+ };
  
-+#define CPR3_AGING_ITERATIONS		16
-+#define CPR3_AGING_FILTER		3
-+#define CPR3_AGING_TIMEOUT_US		5000
-+
-+static int cpr3_loop_wait_idle(struct cpr3_loop *loop)
-+{
-+	u32 sts;
-+
-+	return read_poll_timeout(readl, sts, !(sts & CPR3_CPR_STATUS_BUSY),
-+				 100, CPR3_AGING_TIMEOUT_US, true,
-+				 loop->base + CPR3_REG_CPR_STATUS);
-+}
-+
-+static int cpr3_cmp_int(const void *a, const void *b)
-+{
-+	return *(const int *)a - *(const int *)b;
-+}
-+
-+static unsigned int cpr3_loop_num_sensors(const struct cpr3_loop_desc *desc)
-+{
-+	unsigned int t, n = 0;
-+
-+	for (t = 0; t < desc->num_threads; t++)
-+		n = max_t(unsigned int, n, desc->threads[t].sensor_last + 1);
-+
-+	return n;
-+}
-+
-+static unsigned int cpr3_loop_sensor_owner(const struct cpr3_loop_desc *desc,
-+					   unsigned int sensor)
-+{
-+	unsigned int t;
-+
-+	for (t = 0; t < desc->num_threads; t++)
-+		if (sensor >= desc->threads[t].sensor_first &&
-+		    sensor <= desc->threads[t].sensor_last)
-+			return t;
-+
-+	return 0;
-+}
-+
-+/**
-+ * cpr3_loop_measure_aging() - measure the aging of the silicon
-+ * @loop:      loop state, with the loop stopped
-+ * @aging:     aging sensor parameters
-+ * @quot_diff: measured quotient difference of the aging sensor ROs
-+ *
-+ * The aging sensor compares a stressed RO with a reference one. Each
-+ * CONT_CMD NACK runs one measurement on thread 0 with only the aging sensor
-+ * left, and the extremes of the results are dropped before averaging them,
-+ * like the vendor driver does. The rail must be at the aging reference
-+ * voltage. The loop is left stopped, with its configuration restored.
-+ *
-+ * Return: 0 on success, -EAGAIN if the sensor is masked, -EBUSY if too few
-+ * measurements completed, or another negative error code
-+ */
-+int cpr3_loop_measure_aging(struct cpr3_loop *loop,
-+			    const struct cpr3_aging_desc *aging, int *quot_diff)
-+{
-+	const struct cpr3_loop_desc *desc = loop->desc;
-+	unsigned int bank = aging->sensor / 32, nbanks, i, count = 0;
-+	unsigned int sensors = cpr3_loop_num_sensors(desc);
-+	int results[CPR3_AGING_ITERATIONS];
-+	u32 gcnt, gcnt_restore[2], val;
-+	int sum = 0, ret;
-+
-+	if (cpr3_read(loop, CPR3_REG_SENSOR_MASK_READ(bank)) &
-+	    BIT(aging->sensor % 32))
-+		return -EAGAIN;
-+
-+	nbanks = DIV_ROUND_UP(sensors, 32);
-+	gcnt = loop->gcnt * aging->gcnt_scale / 1000;
-+	gcnt_restore[0] = cpr3_read(loop, CPR3_REG_GCNT(0));
-+	gcnt_restore[1] = cpr3_read(loop, CPR3_REG_GCNT(1));
-+
-+	cpr3_write(loop, CPR3_REG_IRQ_EN,
-+		   CPR3_IRQ_UP | CPR3_IRQ_DOWN | CPR3_IRQ_MID);
-+	cpr3_write(loop, CPR3_REG_SENSOR_OWNER(aging->sensor), 0);
-+	cpr3_write(loop, CPR3_REG_GCNT(0), gcnt);
-+	cpr3_write(loop, CPR3_REG_GCNT(1), gcnt);
-+	cpr3_write(loop, CPR3_REG_RO_MASK(0), 0);
-+
-+	for (i = 0; i < nbanks; i++) {
-+		u32 mask = GENMASK(min(31U, sensors - 1 - i * 32), 0);
-+
-+		if (i == bank)
-+			mask &= ~BIT(aging->sensor % 32);
-+		cpr3_write(loop, CPR3_REG_SENSOR_MASK_WRITE(i), mask);
-+		cpr3_write(loop, CPR3_REG_SENSOR_BYPASS_WRITE(i),
-+			   i < CPR3_AGING_BANKS ? aging->bypass_mask[i] : 0);
-+	}
-+
-+	if (desc->up_down_delay) {
-+		cpr3_write(loop, CPR3_REG_CPR_TIMER_MID_CONT, 0);
-+		cpr3_write(loop, CPR3_REG_CPR_TIMER_UP_DN_CONT, 0);
-+	} else {
-+		cpr3_write(loop, CPR3_REG_CPR_TIMER_AUTO_CONT, 0);
-+	}
-+
-+	val = cpr3_read(loop, CPR3_REG_CPR_CTL);
-+	val &= ~(CPR3_CPR_CTL_COUNT_MODE | CPR3_CPR_CTL_COUNT_REPEAT);
-+	val |= FIELD_PREP(CPR3_CPR_CTL_COUNT_MODE,
-+			  CPR3_CPR_CTL_COUNT_MODE_ALL_AT_ONCE_MIN);
-+	cpr3_write(loop, CPR3_REG_CPR_CTL, val);
-+	cpr3_loop_enable(loop, true);
-+
-+	ret = cpr3_loop_wait_idle(loop);
-+	if (ret)
-+		goto restore;
-+
-+	val = cpr3_read(loop, CPR3_REG_CPR_CTL);
-+	val &= ~CPR3_CPR_CTL_COUNT_MODE;
-+	val |= FIELD_PREP(CPR3_CPR_CTL_COUNT_MODE,
-+			  CPR3_CPR_CTL_COUNT_MODE_ALL_AT_ONCE_AGE);
-+	cpr3_write(loop, CPR3_REG_CPR_CTL, val);
-+
-+	for (i = 0; i < CPR3_AGING_ITERATIONS; i++) {
-+		u32 res, qmin, qmax;
-+
-+		cpr3_write(loop, CPR3_REG_CONT_CMD, CPR3_CONT_CMD_NACK);
-+		ret = cpr3_loop_wait_idle(loop);
-+		if (ret)
-+			goto restore;
-+
-+		if (!(cpr3_read(loop, CPR3_REG_CPR_STATUS) &
-+		      CPR3_CPR_STATUS_PAGE_IS_AGE))
-+			continue;
-+
-+		/* Scale the quotients to the gate count of the fused value */
-+		res = cpr3_read(loop, CPR3_REG_RESULT1(0));
-+		qmin = FIELD_GET(CPR3_RESULT1_QUOT_MIN, res) *
-+		       (loop->gcnt + 1) / (gcnt + 1);
-+		qmax = FIELD_GET(CPR3_RESULT1_QUOT_MAX, res) *
-+		       (loop->gcnt + 1) / (gcnt + 1);
-+
-+		if (FIELD_GET(CPR3_RESULT1_RO_MAX, res) == 1)
-+			results[count++] = qmax - qmin;
-+		else
-+			results[count++] = qmin - qmax;
-+	}
-+
-+	if (count <= 2 * CPR3_AGING_FILTER) {
-+		ret = -EBUSY;
-+		goto restore;
-+	}
-+
-+	sort(results, count, sizeof(*results), cpr3_cmp_int, NULL);
-+	for (i = CPR3_AGING_FILTER; i < count - CPR3_AGING_FILTER; i++)
-+		sum += results[i];
-+	*quot_diff = sum / (int)(count - 2 * CPR3_AGING_FILTER);
-+
-+restore:
-+	cpr3_loop_enable(loop, false);
-+	cpr3_write(loop, CPR3_REG_IRQ_EN, loop->irq_en);
-+	cpr3_write(loop, CPR3_REG_RO_MASK(0), loop->ro_mask[0]);
-+	cpr3_write(loop, CPR3_REG_GCNT(0), gcnt_restore[0]);
-+	cpr3_write(loop, CPR3_REG_GCNT(1), gcnt_restore[1]);
-+
-+	val = div_u64((u64)desc->clock_rate * desc->loop_time, NSEC_PER_SEC);
-+	if (desc->up_down_delay) {
-+		cpr3_write(loop, CPR3_REG_CPR_TIMER_MID_CONT, val);
-+		cpr3_write(loop, CPR3_REG_CPR_TIMER_UP_DN_CONT,
-+			   div_u64((u64)desc->clock_rate * desc->up_down_delay,
-+				   NSEC_PER_SEC));
-+	} else {
-+		cpr3_write(loop, CPR3_REG_CPR_TIMER_AUTO_CONT, val);
-+	}
-+
-+	for (i = 0; i < nbanks; i++) {
-+		cpr3_write(loop, CPR3_REG_SENSOR_MASK_WRITE(i), 0);
-+		cpr3_write(loop, CPR3_REG_SENSOR_BYPASS_WRITE(i), 0);
-+	}
-+
-+	val = cpr3_read(loop, CPR3_REG_CPR_CTL);
-+	val &= ~(CPR3_CPR_CTL_COUNT_MODE | CPR3_CPR_CTL_COUNT_REPEAT);
-+	val |= FIELD_PREP(CPR3_CPR_CTL_COUNT_MODE, desc->count_mode) |
-+	       FIELD_PREP(CPR3_CPR_CTL_COUNT_REPEAT, desc->count_repeat);
-+	cpr3_write(loop, CPR3_REG_CPR_CTL, val);
-+
-+	cpr3_write(loop, CPR3_REG_SENSOR_OWNER(aging->sensor),
-+		   cpr3_loop_sensor_owner(desc, aging->sensor));
-+	cpr3_write(loop, CPR3_REG_IRQ_CLEAR,
-+		   CPR3_IRQ_UP | CPR3_IRQ_DOWN | CPR3_IRQ_MID);
-+
-+	return ret;
-+}
-+EXPORT_SYMBOL_GPL(cpr3_loop_measure_aging);
-+
- MODULE_DESCRIPTION("Core Power Reduction (CPR) common");
- MODULE_LICENSE("GPL");
-diff --git a/drivers/pmdomain/qcom/cpr-common.h b/drivers/pmdomain/qcom/cpr-common.h
-index f01bf0dd8358..7ec82b9a099b 100644
---- a/drivers/pmdomain/qcom/cpr-common.h
-+++ b/drivers/pmdomain/qcom/cpr-common.h
-@@ -206,10 +206,12 @@ struct cpr3_loop_desc {
-  * @irq_en:  armed step requests
-  * @ro_mask: per thread programmed RO mask
-  * @quot:    per thread programmed target quotients
-+ * @gcnt:    gate count of the measurements
-  */
- struct cpr3_loop {
- 	void __iomem *base;
- 	const struct cpr3_loop_desc *desc;
-+	u32 gcnt;
- 	bool on;
- 	u32 irq_en;
- 	u32 ro_mask[CPR3_LOOP_MAX_THREADS];
-@@ -231,3 +233,20 @@ void cpr3_loop_arm(struct cpr3_loop *loop, bool can_up, bool can_down);
- enum cpr3_loop_request cpr3_loop_request(struct cpr3_loop *loop);
- void cpr3_loop_ack(struct cpr3_loop *loop, bool up, bool stepped,
- 		   bool can_up, bool can_down);
-+
-+#define CPR3_AGING_BANKS	2
-+
-+/**
-+ * struct cpr3_aging_desc - CPR3 aging sensor parameters
-+ * @sensor:      the aging sensor
-+ * @bypass_mask: per bank sensors to bypass while measuring
-+ * @gcnt_scale:  per mille scaling of the gate count while measuring
-+ */
-+struct cpr3_aging_desc {
-+	unsigned int sensor;
-+	u32 bypass_mask[CPR3_AGING_BANKS];
-+	unsigned int gcnt_scale;
++static const u8 sdm660_gold_level_fuse_corner[] = {
++	0, 0, 1, 2, 3, 3, 4,
 +};
 +
-+int cpr3_loop_measure_aging(struct cpr3_loop *loop,
-+			    const struct cpr3_aging_desc *aging, int *quot_diff);
-diff --git a/drivers/pmdomain/qcom/cpr3-regs.h b/drivers/pmdomain/qcom/cpr3-regs.h
-index 0ae220076af1..bdd9c0c1af4a 100644
---- a/drivers/pmdomain/qcom/cpr3-regs.h
-+++ b/drivers/pmdomain/qcom/cpr3-regs.h
-@@ -25,6 +25,7 @@
- 
- #define CPR3_REG_CPR_STATUS			0x8
- #define CPR3_CPR_STATUS_BUSY			BIT(0)
-+#define CPR3_CPR_STATUS_PAGE_IS_AGE		BIT(1)
- 
- /* Absent on controllers supporting HW closed loop, but for CPR4 APSS */
- #define CPR3_REG_CPR_TIMER_AUTO_CONT		0xc
-@@ -34,7 +35,10 @@
- #define CPR3_CPR_STEP_QUOT_MAX			GENMASK(11, 6)
- 
- #define CPR3_REG_GCNT(ro)			(0xa0 + 0x4 * (ro))
-+#define CPR3_REG_SENSOR_BYPASS_WRITE(bank)	(0xe0 + 0x4 * (bank))
- #define CPR3_REG_PD_THROTTLE			0xe8
-+#define CPR3_REG_SENSOR_MASK_WRITE(bank)	(0x120 + 0x4 * (bank))
-+#define CPR3_REG_SENSOR_MASK_READ(bank)		(0x140 + 0x4 * (bank))
- #define CPR3_REG_SENSOR_OWNER(sensor)		(0x200 + 0x4 * (sensor))
- 
- #define CPR3_REG_LAST_MEASUREMENT		0x7f8
++static const int sdm660_gold_ceiling_uV[] = {
++	724000, 724000, 788000, 868000, 988000, 988000, 1068000,
++};
++
++static const int sdm660_gold_floor_uV[] = {
++	588000, 596000, 652000, 712000, 744000, 784000, 844000,
++};
++
++static const int sdm660_gold_range_uV[] = {
++	40000, 40000, 40000, 40000, 66000, 66000, 40000,
++};
++
++static const struct cprh_speed_bin sdm660_gold_speed_bins[] = {
++	{
++		.bins = BIT(0),
++		.fmax_khz = { 1113600, 1401600, 1747200, 2150400, 2457600 },
++	}, {
++		.bins = BIT(1) | BIT(3) | BIT(4),
++		.fmax_khz = { 1113600, 1401600, 1747200, 2150400, 2208000 },
++	},
++};
++
++static const struct cpr_thread_desc sdm660_thread_gold = {
++	.level_fuse_corner = sdm660_gold_level_fuse_corner,
++	.num_levels = ARRAY_SIZE(sdm660_gold_level_fuse_corner),
++	.ceiling_uV = sdm660_gold_ceiling_uV,
++	.floor_uV = sdm660_gold_floor_uV,
++	.range_uV = sdm660_gold_range_uV,
++	.speed_bins = sdm660_gold_speed_bins,
++	.num_speed_bins = ARRAY_SIZE(sdm660_gold_speed_bins),
++	.controller_id = 0,
++	.hw_tid = 0,
++	.ro_scaling_factor = sdm630_gold_scaling_factor,
++	.ro_scaling_factor_common = true,
++	.sensor_range_start = 0,
++	.sensor_range_end = 9,
++	.init_voltage_step = 10000,
++	.init_voltage_width = 6,
++	.step_quot_init_min = 12,
++	.step_quot_init_max = 14,
++	.num_fuse_corners = 5,
++	.fuse_corner_data = (struct fuse_corner_data[]){
++		{
++			.ref_uV = 724000,
++			.max_uV = 724000,
++			.min_uV = 596000,
++			.volt_cloop_adjust = -22000,
++			.volt_oloop_adjust = 16000,
++			.quot_offset = 0,
++			.quot_scale = 1,
++			.quot_adjust = 0,
++			.quot_offset_scale = 5,
++			.quot_offset_adjust = 0,
++		},
++		{
++			.ref_uV = 788000,
++			.max_uV = 788000,
++			.min_uV = 652000,
++			.volt_cloop_adjust = -9000,
++			.volt_oloop_adjust = 27000,
++			.quot_offset = 0,
++			.quot_scale = 1,
++			.quot_adjust = 0,
++			.quot_offset_scale = 5,
++			.quot_offset_adjust = 0,
++		},
++		{
++			.ref_uV = 868000,
++			.max_uV = 868000,
++			.min_uV = 712000,
++			.volt_cloop_adjust = -7000,
++			.volt_oloop_adjust = 39000,
++			.quot_offset = 0,
++			.quot_scale = 1,
++			.quot_adjust = 0,
++			.quot_offset_scale = 5,
++			.quot_offset_adjust = 0,
++		},
++		{
++			.ref_uV = 988000,
++			.max_uV = 988000,
++			.min_uV = 784000,
++			.volt_cloop_adjust = -2000,
++			.volt_oloop_adjust = 39000,
++			.quot_offset = 0,
++			.quot_scale = 1,
++			.quot_adjust = 0,
++			.quot_offset_scale = 5,
++			.quot_offset_adjust = 0,
++		},
++		{
++			.ref_uV = 1068000,
++			.max_uV = 1068000,
++			.min_uV = 844000,
++			.volt_cloop_adjust = 11000,
++			.volt_oloop_adjust = 20000,
++			.quot_offset = 0,
++			.quot_scale = 1,
++			.quot_adjust = 0,
++			.quot_offset_scale = 5,
++			.quot_offset_adjust = 0,
++		},
++	},
++};
++
++static const u8 sdm660_silver_level_fuse_corner[] = {
++	0, 0, 1, 2, 3, 4, 4, 4,
++};
++
++static const int sdm660_silver_ceiling_uV[] = {
++	724000, 724000, 724000, 788000, 868000, 1068000, 1068000, 1068000,
++};
++
++static const int sdm660_silver_floor_uV[] = {
++	588000, 588000, 596000, 652000, 712000, 744000, 784000, 844000,
++};
++
++static const int sdm660_silver_range_uV[] = {
++	32000, 32000, 32000, 40000, 44000, 40000, 40000, 40000,
++};
++
++static const struct cprh_speed_bin sdm660_silver_speed_bins[] = {
++	{
++		.bins = BIT(0) | BIT(1) | BIT(3) | BIT(4),
++		.fmax_khz = { 633600, 902400, 1113600, 1401600, 1843200 },
++	},
++};
++
++static const struct cpr_thread_desc sdm660_thread_silver = {
++	.level_fuse_corner = sdm660_silver_level_fuse_corner,
++	.num_levels = ARRAY_SIZE(sdm660_silver_level_fuse_corner),
++	.ceiling_uV = sdm660_silver_ceiling_uV,
++	.floor_uV = sdm660_silver_floor_uV,
++	.range_uV = sdm660_silver_range_uV,
++	.speed_bins = sdm660_silver_speed_bins,
++	.num_speed_bins = ARRAY_SIZE(sdm660_silver_speed_bins),
++	.controller_id = 1,
++	.hw_tid = 0,
++	.ro_scaling_factor = sdm630_silver_scaling_factor,
++	.ro_scaling_factor_common = true,
++	.sensor_range_start = 0,
++	.sensor_range_end = 6,
++	.init_voltage_step = 10000,
++	.init_voltage_width = 6,
++	.step_quot_init_min = 12,
++	.step_quot_init_max = 14,
++	.num_fuse_corners = 5,
++	.fuse_corner_data = (struct fuse_corner_data[]){
++		{
++			.ref_uV = 644000,
++			.max_uV = 724000,
++			.min_uV = 588000,
++			.volt_cloop_adjust = -32000,
++			.volt_oloop_adjust = -4000,
++			.quot_offset = 0,
++			.quot_scale = 1,
++			.quot_adjust = 0,
++			.quot_offset_scale = 5,
++			.quot_offset_adjust = 0,
++		},
++		{
++			.ref_uV = 724000,
++			.max_uV = 724000,
++			.min_uV = 596000,
++			.volt_cloop_adjust = -30000,
++			.volt_oloop_adjust = 4000,
++			.quot_offset = 0,
++			.quot_scale = 1,
++			.quot_adjust = 0,
++			.quot_offset_scale = 5,
++			.quot_offset_adjust = 0,
++		},
++		{
++			.ref_uV = 788000,
++			.max_uV = 788000,
++			.min_uV = 652000,
++			.volt_cloop_adjust = -29000,
++			.volt_oloop_adjust = 7000,
++			.quot_offset = 0,
++			.quot_scale = 1,
++			.quot_adjust = 0,
++			.quot_offset_scale = 5,
++			.quot_offset_adjust = 0,
++		},
++		{
++			.ref_uV = 868000,
++			.max_uV = 868000,
++			.min_uV = 712000,
++			.volt_cloop_adjust = -23000,
++			.volt_oloop_adjust = 19000,
++			.quot_offset = 0,
++			.quot_scale = 1,
++			.quot_adjust = 0,
++			.quot_offset_scale = 5,
++			.quot_offset_adjust = 0,
++		},
++		{
++			.ref_uV = 1068000,
++			.max_uV = 1068000,
++			.min_uV = 844000,
++			.volt_cloop_adjust = -21000,
++			.volt_oloop_adjust = -8000,
++			.quot_offset = 0,
++			.quot_scale = 1,
++			.quot_adjust = 0,
++			.quot_offset_scale = 5,
++			.quot_offset_adjust = 0,
++		},
++	},
++};
++
++static const struct cpr_desc sdm660_cpr_desc = {
++	.num_threads = 2,
++	.apm_threshold = 872000,
++	.apm_crossover = 872000,
++	.apm_hysteresis = 20000,
++	.cpr_base_voltage = 400000,
++	.timer_delay_us = 5000,
++	.timer_cons_up = 0,
++	.timer_cons_down = 2,
++	.up_threshold = 2,
++	.down_threshold = 2,
++	.idle_clocks = 15,
++	.count_mode = CPR3_CPR_CTL_COUNT_MODE_ALL_AT_ONCE_MIN,
++	.count_repeat = 14,
++	.gcnt_us = 1,
++	.vreg_step = 4000,
++	.vreg_step_up_limit = 1,
++	.vreg_step_down_limit = 1,
++	.vdd_settle_time_us = 33,
++	.corner_settle_time_us = 5,
++	.reset_step_quot_loop_en = true,
++	.threads = (const struct cpr_thread_desc *[]) {
++		&sdm660_thread_gold,
++		&sdm660_thread_silver,
++	},
++};
++
+ static void cpr_pd_detach_dev(struct generic_pm_domain *domain,
+ 			      struct device *dev)
+ {
+@@ -2097,6 +2339,7 @@ static DEFINE_SIMPLE_DEV_PM_OPS(cprh_pm_ops, cpr_suspend, cpr_resume);
+ static const struct of_device_id cprh_match_table[] = {
+ 	{ .compatible = "qcom,msm8998-cprh", .data = &msm8998_cpr_desc },
+ 	{ .compatible = "qcom,sdm630-cprh", .data = &sdm630_cpr_desc },
++	{ .compatible = "qcom,sdm660-cprh", .data = &sdm660_cpr_desc },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(of, cprh_match_table);
 
 -- 
 2.47.3
