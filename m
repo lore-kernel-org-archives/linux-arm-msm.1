@@ -1,112 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797590732;
-	b=j+mkF0oEkv8UWPr0FStMq2DXliSL0K1RcsinyHPm9HBYos1pNJIh0FM/8TkyAfrH3ib7
-	 Wmh4V/mnkvwIIr3UQ1Objt5U7M45GCo8KQW9IpesTXqN/AsUVWrjEiyTh9m5RCCU/ihiH
-	 OU+BYtDF6ih54CpRqwt9LoYETBvoaxPOF2pHjECsqKmQvGyfOuMi4zyFy0c6Yk9s2IRSr
-	 OWOgzPUzqOvVq2lb+9Jdlg6bP3X30cZaj03/e9U1wOQoDfbrfSXvycc7i3o44QaI19OCK
-	 JiF2uow/ePPP/uWN5Ct7mWkBTGXw0tpf6mn5qMb80GsLge8RQfgF7swmTGFevDaGsbA==
+	t=1797590835;
+	b=CURCbTNHahPJUmNlOFDuD8FgxAuw7emcxyaTtOoYbDF2uo3cnoADZOpL7IiAHsvYsHmV
+	 Unn1uaoheDhBfOFOrnBjcgzoRlA42UhQNx5XIburPDX/Wo0I/40aSXzoubSc9M9meGyLT
+	 udtP+0mk6qLN/O+ogWOvEROEylNj0On/+0y6kfcLGht8/5sukpVdvuqqYVVQS3nzIUM8B
+	 NlSPAYOZCOKIlHGLL2O5YhL/WQtduiTJambF3hddDV2qfmTtwnRVszlglRUNYRAyKuBkk
+	 3DwiDPnYnrHoG9ZiwittPIBof6z0AkgUnMPCymnWgkT3G5NVW2k0b8B8BNc/3Qt/dNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797590732;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797590835;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:Organization:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=S/R+w5073lDXxJdcQjswMJWlg/WL9tukcwFO6yF+aKc=;
-	b=45FgHgoPpl8oz15W5c+HPG1JJPBHcxJW7kwYmTCxom+av6AnBKsH9U3ajuV8F53NAv4W
-	 Z8mxUFYTSvm33UkjcCKsH9zIh4x9kIhQYJj9L3Fv5Yso3vyw9DS1FhTi3pTOnPmpSx34r
-	 fPlfeqLHxyKKJ2f5Bdx7E9ErLjBRcu2rLvqJ7LR3CyO1Q7YOq9q5LPXrmcbQvQe73tAN4
-	 qfm3lsMZw6J9PVLqpMSb0jiR5q2lxr9QBft2UNNlyo2m+/v2OxZl5/Np8UYsE2uUDXN7O
-	 lau6Y3Au+LVHbRUXHrtPoYOjCsBA/j0w8dDBLfxaaMeIDDS33A1qlsNDIoN1MkcwATw==
+	bh=51V12BYQIQkARvzCwp3qN4v9V2DW67JD+vhd2SF2dG4=;
+	b=EX7ykaZC2G0Y46ngTygvebETxYBOTWwQ/Hs62OKBiCb/2gDuRwcfxUTX1xFcjPOPoyBz
+	 NL1mBA0R1N8MF41j4sgGqB30ruh7TWfDsj81nN3YjbfNFxlmbOGGVrclZIbN6pffVoVN5
+	 XcSOY/iGip67n/uMuQGzn2daUznP1W/21m8ENE3vGYikeXFREDu1KNbl6is7a0kJq9ZSZ
+	 bFWJMXtE1QBcKIyTETf3X5/UG7c5/YN9uIZJ63ZhojElKTT6sVIJWIr6iTvagXeIEmUBk
+	 oUDgCvx7vSF/LBYWWvYRDnZB7Oc9N068iW6IBx2TzsB7TSIy8UvcqPVZhlTklutvTAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=liJLJYZ4;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dzOxH0Gc;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="QZpJR/gU";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dL3YdtQz;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F6CF606A685
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 10:45:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F6CF606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92D52606A32F
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 10:47:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92D52606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=liJLJYZ4;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dzOxH0Gc
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7Q6T4479447
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 10:45:30 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QZpJR/gU;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dL3YdtQz
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7Q0HO923043
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 10:47:13 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	S/R+w5073lDXxJdcQjswMJWlg/WL9tukcwFO6yF+aKc=; b=liJLJYZ4c1+5bjXL
-	xkz3EenEcSM2kz1Qfp6lEajaTXA28bUyTaCd9fxpaZdJU5C1NjsPe+x6OunhaICo
-	XZKv/PhfW5kEKr7dULI/tnUPGrKo3pAYBk0qMOAAjPLQmzZRR01S7qrQtAv7Eglr
-	lT7yOluLo7ThV/fLxvAfE7ri9wiYDA7Lo7h4nmk16+nHTrzmWRyYB68oU5rKYFLW
-	pl5YGgjJqgJSCioCq12D74bsowgd936ykybRuzauiwOBT7Pb9amLZdtNYLWLy3om
-	gYDT0ZFA2Y+QaFTKlmIDfRTWdRll8rvAm3/C3QPo6LtiQQtgFJh4PCSpGcoOzQH7
-	/Mv/jg==
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7hb965-1
+	51V12BYQIQkARvzCwp3qN4v9V2DW67JD+vhd2SF2dG4=; b=QZpJR/gUtEsDUIm4
+	9h83WDrqJOfkrTQ6VZR0cY7E3TiwXz0JvMfk9EzBfNMjxvw2fS1Mr5UMvZWYOIUI
+	KilDQRoXR7HQXYSSOw8IABO+uZqfUYKs+11p+rGWuTi9pRnlPeb9wmw/cLEf8gu5
+	K5R7MWysQ8dnCvM++eKOJXySKZzI2aVE+viUodEn8eS+Md8dHI1vj8+ZhJ8Qyjea
+	L1TCuksi/I5+ZKLrSh+puE+mxdHJZp3EArCgzr6FfKYJjgKL1WfbMQnZP8H79oog
+	imMjeRaT2dPQpLRH6RTc+hy6ZiVR9/GXWaXSVYjuqwpxWPGuESxpTt7N1Fmy/bHJ
+	ONl/Hg==
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp5hu78r-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 10:45:30 +0000 (GMT)
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cd60e4e8bc3so1381670a12.1
-        for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 02:45:30 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 10:47:13 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b4092b645aso1743680a91.2
+        for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 02:47:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797590729; x=1798195529; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :from:content-language:references:cc:to:subject:user-agent
-         :mime-version:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=S/R+w5073lDXxJdcQjswMJWlg/WL9tukcwFO6yF+aKc=;
-        b=dzOxH0Gc4uWsT+LVcPl2tTxGFTOwVZERt46xY498LMn0Ey8g7xW3IGWvPU6SSOrgeO
-         cZSe6+wtxuwaau30YvcNzYHVicmd6jNQM9AQN6ganXfb3veYwpxUGWM+5jdjEg1EWuvO
-         aAsFTFV9gyfn8Q/Hq+TH6pHHHhh7YXY6/zscYWVuS2D8JEw8pfq2Q3Y0fMvbpAV4jaS4
-         PgTtgNG+NySaJc+zcY49hR9xm3Mz3m7XNfmzFKE+IGt2SObaUX+/H9ENHUC3uB2zNhqd
-         dloiuwruDAGK/b48suQvBt6at3hM0g6MQBI5BdOmJQ/hWZx0kfigTB89SWpEawkBYtSZ
-         zFHQ==
+        d=oss.qualcomm.com; s=google; t=1797590833; x=1798195633; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=51V12BYQIQkARvzCwp3qN4v9V2DW67JD+vhd2SF2dG4=;
+        b=dL3YdtQzcZqGSet8JWZvxEMvJcz9ETX3qqifeU2NV35NUgTSGkq713fypTOVKZhzFf
+         DuP8eFgUeNXEtbsAJkBAXTnh2I6oZNZ0yk1IKGuu6kbgPI42QqMzd5HhkP4C/yB+l+iB
+         7GQDIHVamPo1tLdrpJQGIckXnTc4o3xttbSDSPnleuAhvurusHWKkJTP+2nlhuwyv2Xa
+         /YBAEuf1GP1v42BBbhs6bED2cNVwHyS+kGVfedlFoEYwbYyOhQTZYG03PRZaOqs2sZjv
+         8jIKN7LK2mCYEpY8ZHTCI6swVVmHNZzQlUg8q7eBGselzUEN7VXpwi3O01h7xi70kh9b
+         uBnQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797590729; x=1798195529;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :from:content-language:references:cc:to:subject:user-agent
-         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=S/R+w5073lDXxJdcQjswMJWlg/WL9tukcwFO6yF+aKc=;
-        b=wafZ3Jb7vycyNhDFU0e2urjNk88glQCQ4v977t60FJ7TWLiwxP8/KrXfJYwj+1Sx7m
-         msYpKjiVrzTg5Tc7OQ+Ikr/MJEI4U1qEF6RNZfUH8XTV4Tcr4+Ez94Z8Dk7tz0E5Imwr
-         LfmgzMOrpSqw2FCvtrB59Hm/uUNOjt/iQqh6tRmoxsfGg5vvFX7QLU0OLLpXUOhx3QbB
-         gdvh0seGD5yKFWgDISb+AmBjfz17LxIh2hTP7OfkK9Gbp3A26rz3Xybso9mh+eWmKPn5
-         7eZyMyKRImschTmso/7F/+uu81YUDPQAds43b6Ql5B01hh8qIwOunAwIqCw16DwG2LBQ
-         gBrQ==
-X-Forwarded-Encrypted: i=1; AL+hErHIIKr01fp643tLc8d7AdWQVnObxHM/x9VbTGTPc4TUUTSpFQI7MPnBFeogkoZzDQ47slDIP4QvfOLPSN4Q@vger.kernel.org
-X-Gm-Message-State: AB4q+uHO8nR9fSgaEqwbxZq5iGXgUxKPWcofl6Xbf9YpwK1CGkoY2k7s
-	tif+P9xrFROATiiSavH2ay7ieEi29s/QRjxK5qylsUuJKJ3lKZPD3u7oWBovPoeOeiZ/iZX6v4S
-	1aDLJwgf7ZPuJIEYaR8v9DpOtZqBqwMRGJlHRfvKDGy+i4gxU8nWVHo/aUtQ20HrJKuqn
-X-Gm-Gg: AZFdTZdDJE7C+r5ty7vp2L82zHNFcxmkhtNEifM+Xe+nnamvEWsvqhN0gvl6t1aHr2X
-	2ENr1boDB5e7RmAZcNjmPMaUu28JyW2kHrAY44H/EZtyb5huig/chkdwJ+wXnMvVBzDPuGYL7TV
-	3rLPTIr5xkxHfOpRgiEPpIJJ63CW+JBaedpUBR6i9/M2zNl1TYS6YJsFNOvmWJSIdeHSmf8pocv
-	edLrSyW5+xJMFihXARHqcPIUCCnfo9igzabRIlgOSLD817wA7Usdh67hYGYLyFCrYnogEtZCTQp
-	h4fB5Dc8gT3AbmT7gR3reAxHkiBGGq8/9q5vBu33A/pM+1vrwYI3rrMhCJY2/J/S48TRy4/f6bk
-	dpd+R5box8y1rBiIUEZcj2xjI6h7+PRJHk57tVVGJ/lxwlqsL6tV3Lzn7GQA2WCofSM8piD7PR6
-	+p65cWwYTOvdY=
-X-Received: by 2002:a17:90b:35c2:b0:3b4:12a9:2dc with SMTP id 98e67ed59e1d1-3b96fe84cebmr3854943a91.8.1797590729022;
-        Fri, 18 Dec 2026 02:45:29 -0800 (PST)
-X-Received: by 2002:a17:90b:35c2:b0:3b4:12a9:2dc with SMTP id 98e67ed59e1d1-3b96fe84cebmr3854914a91.8.1797590728291;
-        Fri, 18 Dec 2026 02:45:28 -0800 (PST)
-Received: from [10.218.26.96] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98db76246sm1448318a91.4.2026.12.18.02.45.23
+        d=1e100.net; s=20260707; t=1797590833; x=1798195633;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=51V12BYQIQkARvzCwp3qN4v9V2DW67JD+vhd2SF2dG4=;
+        b=lsovlaOJ+anKafxdDQZ7sy2lxQnee5DoBK8+zXXpyFeJ1xFt0V4/zd/3KQysIrrwcT
+         cLEDN4f92ChPzJ6tn+fucRSfsUju2xjAOzgT8BrnFyyRdMmraOis0YVVCIcDP++oZb/z
+         +90hpMIpOdaWhoRPdNhiYWWvNniZ2GS9x08gqy84thbxLbX+3w7Gve8QN/LqGjZmV8X+
+         D03f9HRUiXpT4/gYVZ1MZnFDNJbFs8OMLp15TDNewfmxHCbjN6IU8VvRHRnk/ViiYos3
+         fA7xS+0Nd2D0sswh8i28xLDEo7uCgsvIvSfiZCA1TL6WIbrlo/9wy5Ck6OPI9Ynlyzgx
+         ri3A==
+X-Gm-Message-State: AB4q+uERYsduDtYnB8tdMDrS2ieIUuXDDvJv4DJBt/Ym2/R/yQI9EVqb
+	CzXcN47cp86/ELWL9rCwOR348V6yMbE/2Oi+6wFhzv3y4nU3AODSTELkh7CaaD+gKd/gov2or1R
+	M22gkQiVSoZOHO5iq8GvPqe5uN/dvAQ/B1JO0B7Xs1HIjl2bDA4bgotJ60QVbPOM65Ttl
+X-Gm-Gg: AZFdTZfra0w1to8bBkTDj/ZkFYoWLa1GgFdFimCH/VkubDOc5qVbZujtLqNSDxuebGA
+	rzxW2bwmiXTsvKCbDDNkgYe9NFkOnCtZ1OYwolU/eaww32CWvexwL6xSX4er0Mj5xryxw4LTQ32
+	cY5mToqfrwpMNkNjZEwvF9U7TNcU/GsaPMSDuBLXv0F6nIpSWfl3ccSVs/kYQHWgeWg2SAOQCFM
+	fPTcZzDMX8xoegLmhg33wxGGuTwOfNkWaaRwaipGovNJs5QnrbFo382IiUCg5y8IPbtIQu9331M
+	iRoC+iWjv6hnhnd1bM8hpcq2WhTrNWGGUPNB+xn5kRC+PraK0N8AaDmGaijG5PxfZUxHbNQa5Dz
+	ETmF7z1+re6zlarG+CCJ68UF69JUm1YinmTbcvyjEF4yUJZyZTonL+hKMKYojU1c4r8eRHhNaTj
+	MzYZAz+ROCuV1FDw==
+X-Received: by 2002:a17:90b:384b:b0:3b9:7cd6:c9c9 with SMTP id 98e67ed59e1d1-3b97cd7007emr2920512a91.59.1797590832868;
+        Fri, 18 Dec 2026 02:47:12 -0800 (PST)
+X-Received: by 2002:a17:90b:384b:b0:3b9:7cd6:c9c9 with SMTP id 98e67ed59e1d1-3b97cd7007emr2920490a91.59.1797590832258;
+        Fri, 18 Dec 2026 02:47:12 -0800 (PST)
+Received: from [10.218.14.97] ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef799f8ac8sm11001252b3a.23.2026.12.18.02.47.06
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 02:45:27 -0800 (PST)
-Message-ID: <ca0d485f-8fa0-403f-ba72-ae9667788238@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 16:15:21 +0530
+        Fri, 18 Dec 2026 02:47:11 -0800 (PST)
+Message-ID: <051326f5-ad1a-47a9-bcab-b2a60a60e155@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 16:17:05 +0530
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -117,300 +115,144 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/6] tee: optee: Register TEE devices on the platform
- bus
-To: Sumit Garg <sumit.garg@kernel.org>
-Cc: Eric Biggers <ebiggers@kernel.org>,
-        Bjorn Andersson
- <andersson@kernel.org>,
+Subject: Re: [PATCH v3 1/4] serial: qcom-geni: Select the sleep state before
+ requesting the wakeup IRQ
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Jiri Slaby <jirislaby@kernel.org>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Linus Walleij <linusw@kernel.org>,
         Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>,
-        Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
-        Neeraj Soni <neeraj.soni@oss.qualcomm.com>,
-        Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-        Sumit Garg <sumit.garg@oss.qualcomm.com>,
-        Selvam Sathappan Periakaruppan <selvam.periakaruppan@oss.qualcomm.com>,
-        Basant Kumar <basantk@qti.qualcomm.com>, linux-kernel@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org
-References: <20261111-ice-migrate-tee-svc-v2-0-29d19f6c92ab@oss.qualcomm.com>
- <20261111-ice-migrate-tee-svc-v2-4-29d19f6c92ab@oss.qualcomm.com>
- <179757968833.13118.764308325163513742.b4-review@b4>
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Xueyao An <xueyao.an@oss.qualcomm.com>,
+        Komal Bajaj <komal.bajaj@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-serial@vger.kernel.org, linux-gpio@vger.kernel.org,
+        devicetree@vger.kernel.org
+References: <20261217-rb2-bt-fix-v3-0-e7cffd2cbdb8@oss.qualcomm.com>
+ <20261217-rb2-bt-fix-v3-1-e7cffd2cbdb8@oss.qualcomm.com>
+ <20a95d24-d112-44bf-ac99-59d0eeb371b2@oss.qualcomm.com>
+ <8a66536f-a74f-44aa-8bfd-8016cda9c403@oss.qualcomm.com>
 Content-Language: en-US
-From: Harshal Dev <harshal.dev@oss.qualcomm.com>
-Organization: Qualcomm
-In-Reply-To: <179757968833.13118.764308325163513742.b4-review@b4>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0MiBTYWx0ZWRfXyIe8gDs1n2b+
- unkmS1sSC6PXYgoyV354AUOaHPAdPSjI3oxHBrayKF8Nje/WW0B68P97VX/gQ/3GPVo7akLPf+d
- yb5Jek/XEANvn1USJ+QIc/WeR/Abv6aLsMKS3yLh9ACJjDAD8VDZIske9i+pX1wSf7IcTbfsXoE
- M+DjtW+a8T1CVJSgiGBemXiq2xorvzAo7SeIM6xRbWnnnGBtw8VtG4aJCAGmqudYDt56tc4b4on
- sznSeCqpgABwp5rOUUiyq8N6z3nlybkUbud9jvfkK+9aysivw6lsWhlzSG/6SPdpNTgZUrcysjg
- mm7r6BVRFMQ+jfEWesjbSb/WbIIzdKdN/jBQffSoAlrmaZ4NOdU9oKcOqRxD4fgSOUCpwGNf6LL
- m/3DrUPuxLV9XTDLGUa6cfIhmG9jvOYy3E4UxsM7jMQakO0MXiIpvdoLaZ5wUAVf5WIV9mka8ER
- CzieiuRIwdBoEtjxhnA==
-X-Proofpoint-ORIG-GUID: LQ2xrmUrL0IjlDY72U5abT4J2t0IHdY-
-X-Authority-Analysis: v=2.4 cv=VOVIDNPX c=1 sm=1 tr=0 ts=6b250eca cx=c_pps
- a=Qgeoaf8Lrialg5Z894R3/Q==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+From: Praveen Talari <praveen.talari@oss.qualcomm.com>
+In-Reply-To: <8a66536f-a74f-44aa-8bfd-8016cda9c403@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Authority-Analysis: v=2.4 cv=L/2I0OT8 c=1 sm=1 tr=0 ts=6b250f31 cx=c_pps
+ a=RP+M6JBNLl+fLTcSJhASfg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=I-NXzGQ5lGgM9EOJLe0A:9 a=QEXdDO2ut3YA:10
- a=x9snwWr2DeNwDh03kgHS:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0MiBTYWx0ZWRfX+kzDkn7DdDAT
- 5KPQo3JFP0MCVvNYUuqhqjR5J1FcwF1UcKpS6N3OYA0NrGR/GE0y7ls5Y4Bu01iBR6TLNHZoYEG
- SQrRsmHWzlLFU8jbPiifk7lHnWl3m28=
-X-Proofpoint-GUID: LQ2xrmUrL0IjlDY72U5abT4J2t0IHdY-
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=EUspDBNiAAAA:8 a=Xke1-38LR_j8iaCn3OUA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=iS9zxrgQBfv6-_F4QbHw:22
+X-Proofpoint-ORIG-GUID: CJDuJZoGLIawIbmBIfj34gay51TZz-_-
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0MiBTYWx0ZWRfX2LO3YmrGKCS/
+ WIR7iPpkTDjPDaziySd/MCn/G25ygblMiICkst2BOzMhhkE9c+KMl6d5x+sLk4pQv/Q7Cbp0/fm
+ Rs/18S97iKim2NCgYHw424R9xbrLVIlOEwX3OJcbwcC8OnmEWIIZK/p2SOyO0EIsdtZCUkdRmug
+ HE3UpWsvSybDTJKKu7w3wtZOqL4uD3OmBhFuE7hrSF8X+zIk34DaIiL2d9OBk0UBQP5hgrcxMmu
+ nFssuhKZO+FJ+BU/tZEZN443A85Rkv6+OmbbXgEMieh6zHt1dPGrrv3ZHPhbSF5ag1bQV+uhk5d
+ uJznto3n9nj7uRoPjWpm3fu6gL/g6AjFrRWJMnUSh5+jDdggcmcU4bDh9FU0Cqu67efmAUFXj8a
+ ilMow6mjtp6RnCdew2rd1N9FP7MOY9RedhGKxRV4hTGvE1TXcQnSdds4SF52qepWb5mM12UUG4A
+ KKhrng8wr5ndAnA2sog==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0MiBTYWx0ZWRfX2rOEe2evQtxG
+ ud/UBCzZ2DjrK+QFKcv1mv7ZqlEL+mRUnoYs5FO4SkQjU7UnoBATm1mmLEiRI7eSMbPhbyqp6+r
+ UZkKchXE0ffM7kMol3wMP1UXwaO+MtU=
+X-Proofpoint-GUID: CJDuJZoGLIawIbmBIfj34gay51TZz-_-
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 suspectscore=0 adultscore=0 priorityscore=1501
- malwarescore=0 lowpriorityscore=0 clxscore=1015 phishscore=0 impostorscore=0
+ phishscore=0 suspectscore=0 malwarescore=0 lowpriorityscore=0 adultscore=0
+ clxscore=1015 bulkscore=0 priorityscore=1501 spamscore=0 impostorscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180042
 
-Hi Sumit,
+Hi
 
-On 18-12-2026 01:11 pm, Sumit Garg wrote:
->> The Qualcomm Inline Crypto Engine (ICE) driver is an independent platform
->> driver which polls on availability of a TEE interface (SCM driver) before
->> checking if the ICE secure service is supported by QTEE by querying the
->> qcom_scm_ice_available() API.
+On 18-12-2026 14:16, Konrad Dybcio wrote:
+> On 12/18/26 5:59 AM, Praveen Talari wrote:
+>> Hi Dmitry,
 >>
->> The TEE subsystem currently does not provide any way to notify regarding
->> the availability of a TEE interface, i.e. whether QCOMTEE or OPTEE have
->> probed. And so when migrating to the TEE subsystem via an ICE TEE client
->> driver, ICE needs to defer probe until the OPTEE ICE Pseudo TA becomes
->> available on the TEE bus. This means that for OPTEE builds without the
->> ICE PTA, the ICE driver would indefintely defer probe and the dependent
->> UFS/SDHC storage driver will fail to come online.
+>> On 17-12-2026 23:00, Dmitry Baryshkov wrote:
+>>> Bluetooth fails to initialize during boot on the Qualcomm RB2 platform:
+>>>
+>>>     Bluetooth: hci0: command 0xfc00 tx timeout
+>>>     Bluetooth: hci0: Reading QCA version information failed (-110)
+>>>
+>>> Qualcomm RB1 and RB3 Gen2 are affected too, but recover on the first retry.
+>>>
+>>> Requesting the wakeup IRQ muxes the RX pin to GPIO, but pinctrl still
+>>> considers the default state to be selected. Selecting it again on runtime
+>>> resume is a no-op, so the UART doesn't receive anything until the port
+>>> goes through a runtime suspend.
+>>>
+>>> Commit fb47423dc7bf ("serial: qcom_geni: Fix BT failure regression on RB2
+>>> platform") depended on uart_add_one_port() suspending the port before
+>>> registering the serdev device. This is no longer the case, as probe now
+>>> holds a runtime PM reference across that call.
+>>>
+>>> Select the sleep state, which has RX muxed to GPIO, before requesting the
+>>> IRQ. The following runtime resume then switches the pins to the default
+>>> state.
+>>>
+>>> Without a sleep state this would silently change nothing, so don't use the
+>>> wakeup IRQ on such platforms, warning about it instead.
+>>>
+>>> Fixes: aee1f94dab13 ("serial: qcom-geni: remove .pm callback, use runtime PM in startup/shutdown")
+>>> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+>>> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+>>> ---
+>>>    drivers/tty/serial/qcom_geni_serial.c | 13 +++++++++++++
+>>>    1 file changed, 13 insertions(+)
+>>>
+>>> diff --git a/drivers/tty/serial/qcom_geni_serial.c b/drivers/tty/serial/qcom_geni_serial.c
+>>> index 123d1395c7ce..6b476b0471e3 100644
+>>> --- a/drivers/tty/serial/qcom_geni_serial.c
+>>> +++ b/drivers/tty/serial/qcom_geni_serial.c
+>>> @@ -20,6 +20,7 @@
+>>>    #include <linux/module.h>
+>>>    #include <linux/of.h>
+>>>    #include <linux/panic_notifier.h>
+>>> +#include <linux/pinctrl/consumer.h>
+>>>    #include <linux/pm_opp.h>
+>>>    #include <linux/platform_device.h>
+>>>    #include <linux/pm_runtime.h>
+>>> @@ -1994,7 +1995,19 @@ static int qcom_geni_serial_probe(struct platform_device *pdev)
+>>>        if (ret)
+>>>            goto error;
+>>>    +    if (port->wakeup_irq > 0 &&
+>>> +        of_property_match_string(pdev->dev.of_node, "pinctrl-names",
+>>> +                     PINCTRL_STATE_SLEEP) < 0) {
+>>> +        dev_warn(&pdev->dev, "no sleep pinctrl state, not using the wakeup IRQ\n");
+>> Even if pinctrl is not configured (is managed by firmware), the device can still
+>> register its IRQ as a wakeup source. Therefore, wakeup IRQ registration should not
+>> depend on the availability of a pinctrl sleep state.
 >>
->> Add support for optionally registering the back-end TEE devices which
->> represent a particular TEE (say OPTEE) on the platform bus via the
->> tee_platform_device_register() API. This allows drivers which poll on
->> TEE secure interface availability to be notified even if the TEE service
->> itself is not supported.
+>> I suggest checking for PINCTRL_STATE_SLEEP before calling pinctrl_pm_select_sleep_state().
 >>
->> Signed-off-by: Harshal Dev <harshal.dev@oss.qualcomm.com>
->>
->> diff --git a/MAINTAINERS b/MAINTAINERS
->> index 1d0896c4bc8f..b3458213848f 100644
->> --- a/MAINTAINERS
->> +++ b/MAINTAINERS
->> @@ -23017,6 +23017,7 @@ L:	linux-arm-msm@vger.kernel.org
->>  L:	linux-crypto@vger.kernel.org
->>  S:	Maintained
->>  F:	drivers/firmware/qcom/qcom_ice_tee.c
->> +F:	include/linux/firmware/qcom/qcom_ice_tee.h
->>  
->>  QUALCOMM INTERCONNECT BWMON DRIVER
->>  M:	Krzysztof Kozlowski <krzk@kernel.org>
->> diff --git a/drivers/firmware/qcom/qcom_ice_tee.c b/drivers/firmware/qcom/qcom_ice_tee.c
->> index 694aa05847f0..39f7094439d9 100644
->> --- a/drivers/firmware/qcom/qcom_ice_tee.c
->> +++ b/drivers/firmware/qcom/qcom_ice_tee.c
->> @@ -5,6 +5,7 @@
->>  
->>  #include <linux/kernel.h>
->>  #include <linux/module.h>
->> +#include <linux/platform_device.h>
->>  #include <linux/slab.h>
->>  #include <linux/tee_drv.h>
->>  #include <linux/uuid.h>
->> @@ -22,6 +23,9 @@
->>  
->>  #define TEE_NUM_PARAMS				4
->>  
->> +/* This represents the back-end OPTEE device */
->> +static struct device *__teedev;
->> +
->>  struct qcom_ice_tee_private {
->>  	struct device *dev;
->>  	struct tee_context *ctx;
->> @@ -281,6 +285,18 @@ static int qcom_ice_tee_import_key(struct device *dev,
->>  					     lt_key, lt_key_size);
->>  }
->>  
->> +bool qcom_ice_tee_is_available(void)
->> +{
->> +	/*
->> +	 * Paired with smp_load_acquire() in qcom_ice_plat_probe().
->> +	 *
->> +	 * This marks the availability of the OPTEE interface informing the
->> +	 * polling ICE driver that the platform supports a TEE.
->> +	 */
->> +	return !!smp_load_acquire(&__teedev);
->> +}
->> +EXPORT_SYMBOL_GPL(qcom_ice_tee_is_available);
->> +
->>  static bool qcom_ice_tee_has_wrapped_key_support(struct device *dev)
->>  {
->>  	struct qcom_ice_tee_private *data = dev_get_drvdata(dev);
->> @@ -398,5 +414,30 @@ static struct tee_client_driver qcom_ice_tee_driver = {
->>  
->>  module_tee_client_driver(qcom_ice_tee_driver);
->>  
->> +static int qcom_ice_plat_probe(struct platform_device *pdev)
->> +{
->> +	/* Paired with smp_load_acquire() in qcom_ice_tee_is_available() */
->> +	smp_store_release(&__teedev, &pdev->dev);
->> +	return 0;
->> +}
->> +
->> +static const struct platform_device_id qcom_ice_plat_id_table[] = {
->> +	{
->> +		.name = "optee",
->> +	},
->> +	{ }
->> +};
->> +MODULE_DEVICE_TABLE(platform, qcom_ice_plat_id_table);
->> +
->> +static struct platform_driver qcom_ice_plat_driver = {
->> +	.probe = qcom_ice_plat_probe,
->> +	.id_table = qcom_ice_plat_id_table,
->> +	.driver = {
->> +		.name = "qcom-ice-plat",
->> +	},
->> +};
->> +
->> +module_platform_driver(qcom_ice_plat_driver);
->> +
->>  MODULE_LICENSE("GPL");
->>  MODULE_DESCRIPTION("Qualcomm ICE TEE driver");
->> diff --git a/drivers/soc/qcom/Kconfig b/drivers/soc/qcom/Kconfig
->> index 535c8619197b..8dc75c252f52 100644
->> --- a/drivers/soc/qcom/Kconfig
->> +++ b/drivers/soc/qcom/Kconfig
->> @@ -296,6 +296,7 @@ endif
->>  config QCOM_INLINE_CRYPTO_ENGINE
->>  	tristate
->>  	select QCOM_SCM
->> +	select QCOM_ICE_TEE
->>  
->>  config QCOM_KRYO_L2_ACCESSORS
->>  	bool
->> diff --git a/drivers/soc/qcom/ice.c b/drivers/soc/qcom/ice.c
->> index 452896b1858f..4844621b7497 100644
->> --- a/drivers/soc/qcom/ice.c
->> +++ b/drivers/soc/qcom/ice.c
->> @@ -18,6 +18,7 @@
->>  #include <linux/platform_device.h>
->>  #include <linux/xarray.h>
->>  
->> +#include <linux/firmware/qcom/qcom_ice_tee.h>
->>  #include <linux/firmware/qcom/qcom_scm.h>
->>  
->>  #include <soc/qcom/ice.h>
->> @@ -132,7 +133,13 @@ static bool qcom_ice_tz_ops_registered(void)
->>  
->>  static bool qcom_ice_tz_is_available(void)
->>  {
->> -	return qcom_scm_is_available();
->> +	/*
->> +	 * Both back-ends should be available before we check for
->> +	 * qcom_ice_tz_ops_registered(), otherwise we could pre-maturely
->> +	 * assume that TZ does not provide any ICE secure interface.
->> +	 */
->> +	return (qcom_scm_is_available() & qcom_ice_tee_is_available());
->> +
->>  }
->>  
->>  static int qcom_ice_tz_invalidate_key(u32 index)
->> diff --git a/drivers/tee/optee/ffa_abi.c b/drivers/tee/optee/ffa_abi.c
->> index 702da7d98fbc..2c0065f3d9e4 100644
->> --- a/drivers/tee/optee/ffa_abi.c
->> +++ b/drivers/tee/optee/ffa_abi.c
->> @@ -1177,6 +1177,14 @@ static int optee_ffa_probe(struct ffa_device *ffa_dev)
->>  	if (rc)
->>  		goto err_unregister_devices;
->>  
->> +	/*
->> +	 * Device should only be visible on the platform bus once the
->> +	 * child devices have already been enumerated on the TEE bus.
->> +	 */
->> +	rc = tee_platform_device_register(optee->teedev, "optee");
->> +	if (rc)
->> +		goto err_unregister_devices;
->> +
->>  	INIT_WORK(&optee->rpmb_scan_bus_work, optee_bus_scan_rpmb);
->>  	optee->rpmb_intf.notifier_call = optee_rpmb_intf_rdev;
->>  	blocking_notifier_chain_register(&optee_rpmb_intf_added,
->> diff --git a/drivers/tee/optee/smc_abi.c b/drivers/tee/optee/smc_abi.c
->> index 51624443359b..85ee76173982 100644
->> --- a/drivers/tee/optee/smc_abi.c
->> +++ b/drivers/tee/optee/smc_abi.c
->> @@ -1920,6 +1920,14 @@ static int optee_probe(struct platform_device *pdev)
->>  	if (rc)
->>  		goto err_disable_shm_cache;
->>  
->> +	/*
->> +	 * Device should only be visible on the platform bus once the
->> +	 * child devices have already been enumerated on the TEE bus.
->> +	 */
->> +	rc = tee_platform_device_register(optee->teedev, "optee");
->> +	if (rc)
->> +		goto err_disable_shm_cache;
->> +
->>  	INIT_WORK(&optee->rpmb_scan_bus_work, optee_bus_scan_rpmb);
->>  	optee->rpmb_intf.notifier_call = optee_rpmb_intf_rdev;
->>  	blocking_notifier_chain_register(&optee_rpmb_intf_added,
->> diff --git a/drivers/tee/tee_core.c b/drivers/tee/tee_core.c
->> index 1aac50c7c1de..0d3c266b29c7 100644
->> --- a/drivers/tee/tee_core.c
->> +++ b/drivers/tee/tee_core.c
->> @@ -10,6 +10,7 @@
->>  #include <linux/fs.h>
->>  #include <linux/idr.h>
->>  #include <linux/module.h>
->> +#include <linux/platform_device.h>
->>  #include <linux/overflow.h>
->>  #include <linux/slab.h>
->>  #include <linux/tee_core.h>
->> @@ -1225,6 +1226,26 @@ int tee_device_register(struct tee_device *teedev)
->>  }
->>  EXPORT_SYMBOL_GPL(tee_device_register);
->>  
->> +static void plat_tee_free(void *data)
->> +{
->> +	struct platform_device *plat_dev = data;
->> +
->> +	platform_device_unregister(plat_dev);
->> +}
->> +
->> +int tee_platform_device_register(struct tee_device *teedev, const char *teename)
-> 
-> I agree with Eric here, registering a platform device from the TEE core just
-> to signal that a TEE driver has probed isn't the right abstraction. Also,
-> the OP-TEE SMC ABI platform driver is called "optee" too, so
-> platform_match() will match it against this device by name.
-> 
-> And this approach isn't FF-A ABI compatible at all.
-> 
-> The alternative you proposed with a reserved UUID device on the TEE bus is
-> also a hack, devices on the TEE bus are meant to represent services that
-> clients can open sessions with.
-> 
-> OP-TEE enumerates the PTA based devices synchronously from optee_probe(),
-> so once the OP-TEE device is bound, an ICE device missing on the TEE bus
-> means the ICE PTA isn't there.
-> 
-> I think you should rather expose an API from TEE core to check when the
-> TEE implementation device (in current case being OP-TEE) is available or
-> otherwise defer probe until it is.
+>> if (of_property_match_string(pdev->dev.of_node,
+>>                               "pinctrl-names", PINCTRL_STATE_SLEEP) >= 0) {
+>>      ret = pinctrl_pm_select_sleep_state(&pdev->dev);
+>>      if (ret)
+>>          goto error;
+>> }
+> select_sleep_state() is inert when there's no pinctrl-N/names
 
-Ack. Thanks for this suggestion Sumit. I will try to add an API which checks
-for TEE devices registered with the TEE subsystem.
+Agreed. However, port->wakeup_irq is set to 0 when pinctrl-N/pinctrl-names
 
-> 
-> Also, the TEE core, OP-TEE and ICE driver changes should be separate
-> patches.
+are absent. This is incorrect for SA8225P, where GPIOs are managed by 
+firmware.
+
+
+Thanks,
+
+Praveen Talari
+
 >
-
-Ack, will ensure I keep these commits separate.
-
-Regards,
-Harshal
- 
-> -Sumit
-> 
-
+> Where this would fail is on platforms where a "default" state is
+> defined, but "sleep" isn't
+>
+> Konrad
