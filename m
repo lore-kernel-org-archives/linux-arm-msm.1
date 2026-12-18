@@ -1,87 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797601217;
-	b=TWUpxUhxbRdgbUADBCFIFvpNUraCrVEs2xNGpW1iS8tGle+tz9WR00NEF2tjp11uKV+H
-	 5gQ24OYlj5K4m/g3HKedyyw/7qmnr3mfejLei12JtKSafkLowPkIaOZbbiPZEB7IcHSd0
-	 tkkV6QF666C7eRS1FUiBbGBe40RgP/bnmHHJySjzJGZadLckY14Di9vYIoesQJmkG6LFv
-	 32JEGQfR0MZpZ/sIj2JsaNAfL/k83QhEGzGMxdnlitcWBoCTgXFqLqzGf9dO4Af1PqNi1
-	 v329b6leFtEVwGvp8RJeBo8fcBsd1T4vKhxkG6gzxmVyV79LDEgGNYzdyHtmjI/jxmQ==
+	t=1797601275;
+	b=jkVMfq9GfyDB7cQ/o3CjR9rxaxoCtqL5+bZuVmujRY8CK3v4mkMlA/VJZi7epVHXmSba
+	 izJY6VkiO8EYGd9Im7etfsdUD8AqXiqsELVs+oxSHc/YD7mXVz1FahCw21ZFyX36eInpk
+	 6zwoZ88El4rfGxocaDaXTckjZzrO2D+qG9PKTV5wKkUTX9t1lLMsgARBaV3IJG9VFK8p5
+	 5b2Y/08bE9UwUBs9BbIGATWwE5HgZyARQ9YGJSZLlqwTgbTVabGQ8MJk6iKaq8AoXMCDE
+	 GyXsoWGyxyMO2IMCJoplebL3+BOp018/4ruD8ArrrISE19LH1MIhfL21Uwr7IfpNcpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797601217;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=OFu5YxAtqq627tz/h05AoK0+XE3vzrxtVia+gD5MJ6s=;
-	b=plzySYahM7ErI+aDAsRe6tPqQeNyUrOPHKWxFZVUfmuSdjxxad1ksP6hL3R16PjQgTtN
-	 w3QdsQ+tLptBcw5KbHZl2x+na+oTytT/1QCwxPfsjNkVWafGVzs6rToyx5QdvGSfxekVs
-	 P5JUHdeeaR80RiGXGu2f+8yiQWx+RjVnQpI5QJaeRjr1tXCIk7pSSjZtlVUDKPxxec9Gf
-	 whA+ySVwuvm29Gh6YNkkjITZ3Q7m1axp4No9oECLQiA+AC66+Hg0cToFj/dMI+xnfI9v/
-	 bYgluzKz6wHZm1Yp+HaYs1VDdyab+uIjvycirV70hJ1ZXPjrW6gm+xW9ttcBKyRxZGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797601275;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=EjrNenrJLZN/Requijgek6Zu0gjz/tSL30wzr0ukTDU=;
+	b=RXEDw6lyaMLWQpVWp1F5zXr+fB6SWn1s9wwQjFrM45tvuWQiFr1zJGDx/5o2CU8KLQ3h
+	 Y+WCItO/Z2kTtGNZDGRy0tnr52+cayf40Qmi6myaqyD3Awqmu0JeE+oW0M2NbQ7eA++kj
+	 Tee8fT8SuMv4DIfeQCXY3XNUxyxJIBZbZ3grIpAHhYfH24bYdsgg8PB/R8Cn6iQzAASnX
+	 XA8jrodWWOKwLf3Nuj+yHRdtGmNgZxdU1IqgIfKoxe7RIxblZV8AeLoju0OxxnqqIbIUX
+	 JYmmy+bI/rupHnTaT5bYvg7n7zlmQejmYQYaW+vhCp5nNFQkselZD+VbpzpUtW3t9/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0E1jgQYK;
-	arc=none smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=FIN6kR65;
+	arc=none smtp.remote-ip=212.227.15.14
+Received: from mout.web.de (mout.web.de [212.227.15.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B7C4606A69A
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 13:40:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B7C4606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA54E606A691
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 13:41:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA54E606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0E1jgQYK
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6c507d540a1so2692443a12.3
-        for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 05:40:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797601216; x=1798206016; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OFu5YxAtqq627tz/h05AoK0+XE3vzrxtVia+gD5MJ6s=;
-        b=0E1jgQYKrnn9NGItp0qJBA+n6w01yTJuAQ9PA+vIvuUghd2OAZBSaz5fPmPHF81T6U
-         fGQoWURP5qbsjDWD7WF9w0f5nlEiHNZ20rSNjC14uYI+e2GckYGBl4VbDKUZzYXCUEY1
-         Jev3bjiU9z4lpJziezF2UfurV8f8yodCKjpr90sTShNEv8cb6kAHVl6oUsOGt7W3q340
-         gjypRK67DX1cvKtCgg2/9EEtaUuJrpwdO5E0xg3620Xo/l1G0XvjInCdCib+daCdHOm3
-         z2ScKRlhG89EgUiGMQSov3WhGfVaL36+xEgEFIOn310EpoKzFJu1F1C+OlF7mmQ5MmK/
-         Q97Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797601216; x=1798206016;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OFu5YxAtqq627tz/h05AoK0+XE3vzrxtVia+gD5MJ6s=;
-        b=qUF8goWVsvp15ljjG9pcAN1Y0W7tYPWGaONaKIgJZTg4qXR4xPLvXGdoKf6rXEHwg7
-         XNTSx7zd44AeDCJ5k+69w7/2yAiLnf+HrBWqt+p0oHOhbs+VIr12Spdiq/VWzjBGeXlF
-         5wuto8sBmzxdF85creXdccl7jj/nVCC58qb2ptGgZ7mRPxjG50SeLSRRqufqvNV+yJzB
-         Gwj0GmULqK8sXP572I68mQex2LXZttJZEpzwp+oT+QcNyJMXNr4lssSuJ5+iGX3Ynj5Y
-         +UTNwEXSEJyupnCegAcpxQ4Aq8IgTE6odbVTNGiX4NfpQ4B6+UM7dJFSlQ58QkwfB1tR
-         B5AQ==
-X-Gm-Message-State: AB4q+uG1dnnuzxVvjlUIAe1EnzYxzkKfBBI7SVF/sVweOCbSSW1H0fjJ
-	GUPX21q/cnzn+MkMFUADuU27Ui9LATpYB2tmjW+mSFBoXTg4CTR8CdaE
-X-Gm-Gg: AZFdTZdUa5rBWCXSeROWKKzaFedK5StmwSbuOl8r4JqmN2e7s8ABo78marpd4KgFChV
-	4U+KQRxVmrBaMIvqW5hck+EFUh6VpZbTesF7nEPbTg6fxAjZymVvGr6PX/rBD8Emli7+V1d4Pd7
-	4fV0/Fg+PvdaMghu9m6VGrlyMSPwMxUpAG1j9W74MKukKldduHiQZB9ADzJD6CJ+QlvWL/BMavr
-	JD0y4fDUTr6+cEgC0OLaCgX/jZ8eEHEGxed05XCJljZ+vRWwjyyIMkSFAluxZeqeaqqrLqDy3+8
-	zVtBgRDYaWE1OYqLoiHlFuX4lzYW6oSPGLiY8EU8o3sx95V9eLCgwihrU0IORVB1OG3XdYpem2q
-	A3vIDAbEflZyJwhr0E6eYNndYiY06Kvg01hww4H2r+ZuYJZOEV66S76YkF3N988IoVrLzQAWsDw
-	gwL4XE3wg4Gez+/0kKgx3Tj8+fR+pDZUItmWDfAfGZRSX7Njsbw6+g9lYXQRr9RVSBDxVJq2Q3+
-	G7Kq7qnFPwGD7FuhKpJjNtKgQmi4ebTp/1Fg51GuRNTbAQJ3VOcgCW7gEBCggR4vIk4ZRbQ/0Rx
-	LN55L0o/nC385Jeo2PsK2fLjsJdLn85LVNXXRMy3ijwEfy2qPehR4ybqFU7akTeO3RMo1nbkhWK
-	cgGMc3+Qjjw==
-X-Received: by 2002:a17:907:2d11:b0:c55:27be:5f34 with SMTP id a640c23a62f3a-c56a379f150mr418315766b.47.1797601215625;
-        Fri, 18 Dec 2026 05:40:15 -0800 (PST)
-Received: from crispy-cucumber.local ([79.133.247.80])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ecf0absm262451866b.57.2026.12.18.05.40.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 05:40:15 -0800 (PST)
-From: Erikas Bitovtas <erikas99876@gmail.com>
-Date: Fri, 18 Dec 2026 15:40:07 +0200
-Subject: [PATCH v2 2/2] arm64: dts: qcom: sc7180: Add GPI DMA
+	dkim=pass (2048-bit key, unprotected) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=FIN6kR65
+DKIM2-Signature:  i=1; m=1; t=1797601267;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==;
+ d=web.de;
+ s=s29768273:rsa-sha256:geJfmB3nUyuNTYUiXDR7w5LWjBxp
+   dFl0igoDWcDbQKf8Mic8dmVsXeOix8NxpaldWL06AEhqoHEp9+O2pQjz7SO4g2G+r4W6tq8jhBO
+   PT1e6h72D/kAukK3XEYrMNqOc46/SJsx57TK5gFLrl1BFQRwIkYoYIQfr+JybEJi0MVLuipkaZp
+   aynQe95LeSm/o0hHoEpdMOSPP7aSnkzr86rO9i+30FnOfCXRV5zkf4bBv+XrNFC+PSjdVB2xFFQ
+   KFqdPgxV0Ou+h6IBS7UmAA39ONjKSAN6E2D0AU66CH9i2Jn45S+4hnc5qyavB4W+QNPoTMWaOFI
+   lg3dgjZU8WZpkg==;
+Message-Instance:  m=1;
+ h=sha256:
+   gYSsFO2NJBi1nZYlov+dCvIDRd7/whkhDkqM/iFoSRA=:
+   aXK7jRImL13p+GF4LZrKtzoV/8r6brcQz7G8CUqqdSY=,
+  sha512:
+   3D7ySlOZsI/mNR+1mrx1Dpm1VfTKx8ytaJ0V1NWhTbpxTBJnn3ipOcPDD+iHHkHZKmPKl+Q7+NhtZf7e/RNoaA==:
+   kPTQuj3cBSQ5Fzdmcql+Ay8ESwpuWOWRm35gSL71m5zGFblGLDTyQWX3PnH0L51XFYI3VXsg5vrX4Bd3c5tQBA==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1797601262; x=1798206062; i=markus.elfring@web.de;
+	bh=EjrNenrJLZN/Requijgek6Zu0gjz/tSL30wzr0ukTDU=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=FIN6kR65uyi7/FHSfhkkMWR73x4b1kkXPZQJh/QlDy8BFO8xVpmtrHPhWR3p0gxJ
+	 HPjotQdtbEFpg+uei/e9YZqgxbXvB2Z/fdiitwyEQ4SktRoVHDOP8aYOlWIn8Q6Lx
+	 UHm82q+1mWBNGZiJePUjGWe9KeM/ITNKhufvAn8skwvYfCePO4X47nb7ZwKsdfTlG
+	 frImdVPN9bsTvu4vWp2II5YtgeTx38EeNASs69qn9OyA02UPYAasqRYoASUpJBFca
+	 horSnRs579TE3aNLm2QK4ak5+OlL0QEvjyB5egjeezWGKEggd5yGUhM+w3/qiXK1S
+	 keuEbAigBclG7q24Ag==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb005
+ [213.165.67.108]) with ESMTPSA (Nemesis) id 1Mm9VU-1y53Fe122a-00qmX1; Fri, 18
+ Dec 2026 14:41:02 +0100
+Message-ID: <1d8125ba-b76f-4961-a499-d6405388dd8d@web.de>
+Date: Fri, 18 Dec 2026 14:41:00 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -91,298 +79,153 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-sc7180-gpi-dma-v2-2-60700ae295c5@gmail.com>
-References: <20261218-sc7180-gpi-dma-v2-0-60700ae295c5@gmail.com>
-In-Reply-To: <20261218-sc7180-gpi-dma-v2-0-60700ae295c5@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, cros-qcom-dts-watchers@chromium.org, 
- Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Erikas Bitovtas <xerikasxx@gmail.com>, 
- Vitalii Skorkin <nikroks@mainlining.org>
-X-Mailer: b4 0.15.2
+User-Agent: Mozilla Thunderbird
+To: Jialin Yang <zeshimengxin71453@gmail.com>,
+ dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Srinivas Kandagatla <srini@kernel.org>
+Cc: stable@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>, Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
+ Jianping Li <jianping.li@oss.qualcomm.com>
+References: <20261218-fastrpc-reusable-cma-v2-2-e7a1a8d46eef@gmail.com>
+Subject: Re: [PATCH v2 2/2] misc: fastrpc: release unused remote heap on
+ reboot
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <20261218-fastrpc-reusable-cma-v2-2-e7a1a8d46eef@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:C/XZaQorPrjTIOLtiVa+3Sx16+uuu4pMllitKQUgfcBe7IBMq1+
+ yBngTIi8BDkdYm+5FrHtIoal0KXuE/hMT1lLgiSLWoHa9VYI4vf+9q7UKZQLsxpsZxqSIDJ
+ RencVT500kr5RwuUTAZdc33TadWuS+f3neuy1Q/vjQJnhdkkuAv8H09rJLfTGLfAJT8oJdf
+ c62COK4sXeAf9l7847nng==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:fSxhwIav3fM=;89xeTcIutM9WOUHrFBajQQ3HDvA
+ 1tCaehBvmyHP6c6wfySLo4whG93EVA8/nuie1M5FjQtjKc/uMzDxiAvn20yrDb7A2Cx/guJVn
+ ecKW+8xo00YPeC8l7bay1DP7vOTYCK1zBRanPVcx7zKYpLh35Bm96QoCAA5Q10W/07zqB2omy
+ ENN3HXD32TS4kzK03NQTeK7lKT0UInmJFQlLa84iHmJSdnmPkCxyU3M7sU5zDeXjhA8DueWhe
+ iBLWY0yJGs+VVwSxIjRdUuptSisdWtNYvC5KtSWwHz+NFz08nsFStW+u6N48Trq9Aoq96HJme
+ eJuyT2PkUNisivhKrPH5yTP+9Cv4he73ANQ1cseRxd5EBR5ymrQG+9Q5d+8Eq26Gg+6u3Txgw
+ jWj4LBw/r6/I3mXOig7L9to2kp/HEsPcJ/R5QmraOg0kozp88duWixYWZ6R18Uzms9ByUvuYo
+ 110OV7HJphP4Qo3j2s1abSvDGu0TiEfjHKeib24BrarJSiw7vbr5bdBoKsqX0Lf8MxNXToQkg
+ Jlh+YewID9BORzMgl2ROyBHPRkbcNAazrZQUIUy3U6JK1Cf434u/DbefA/PjoZ5Nh301yuB6o
+ a+nH1ra+MaqQMmcq2RvPtnmqJ5fVXBSEopCkJpLuhQgss2gx41tJYIMFvqlU0vDmhhXt+MAxO
+ i4Bu/SS99ofrylk60pMEgnJIm4fOzS0d74AvFGDWs+je6/qFXDCNFL0hO5c5A1PfdrEM2OWrc
+ AvN9M2sCRIqoFKfTMpMhRN0NqRH60EQWBP92x5sIoXcRjjOjB3qaAI/a1mJt5VN4kq3cUY422
+ 5xPw4aHyre750z1I3Hceg9E75LX3bTF1j+iQglv1jVeuo7LAryl0pMiBMmgZ7jKhJA56pmBLg
+ A+6GJbepI6fnTv65jtwTX7meRnbs5FDff1uh5Zs2i3MSTmybWwJijBixC2ZU0ECqNYl7TElIc
+ 2zfVeOtyVCYfCm8Pdjv3VgTCG31qooK15Cnl3ye6M1h4gffKqeEQArZ82tP1hap/OLt1IUt7u
+ gSROV9O3BYeo5m0Y6ALIoeTP9se7I2FoY4X18g74ujis2QL9SUYlwUXciVXtHbo71nnv80JqT
+ c94F3WqQLfZGCQ3WfhjH/OMIhQn96GL2oWOiH3PoyfxpxzXl3CsOEmWjGdXuRSEfi4h6EE2Oc
+ iB9v/brgsG0q8X4DA724Fxgw2DVhJcrsUvwPxvX0D1SzXvfuMJA0cU2pgM3kyQY/844xfWdHH
+ a7QNGi9aFo6+tLh8H7T6AZTr7gPsA3MjNz9aTXVDWpuJg8JRdMqOVpxgpuiaE8fEf1aBAf996
+ e+EHAybP+03H1IQW25ockLcUDNJ1fI4+LZpwY3y9T7OlMQJi4iBAFnCMVvUny5x9ZmFpRayx/
+ Ci/OmgeeR+zWsrfbFHh4x6vqvZ+iAj/aIJgarDkJ2a94IxDgpkIUqoKS73lWFtfPiCMo2WX+2
+ fl8IIZro/ts+7JG3fFtjaxJV1P69VBuoaK4oFbuWNwmYmja07EKwuje6KBCLi1J61RzWmZN6t
+ oZaCmRI5KZnV9lvmzhV2GaBjnQXz3g4wtI6S1410EUa7uXPfwew62N+kKmo7Q3IWemLArfx9U
+ 6HvjkqQD0ElGY7GQdbCdZBAi8RZhVp0+KQiT1xNmkLceVkXRzgQiAI8uhhzfL3ybJl7EE5BPs
+ 6ZuNYspguFwnnr9xUcJMjhCWISOPrQcvkWLATvk+zU/jHHf6jZ2ty3wG2Z8WsglnDcoAla8yc
+ out6xR4i8towlkm59/g8O7alnYpTS8zHXiB4SOAnWn8qmL7ieRqwXaG7qXStSSQIFnzmCkSXr
+ 2gJV3pkWf1+XEta5nlLqChi6OqhWqgT/5hGiJ2c6sWhBIkosF8fbk7bBMlH5L1cu//B3IKp28
+ nvaC5/UHZciaSwnVB5BTG5D5Su9ER88wcFitJFcNQLlPlQJVq0+9WGTw5ne2S24e4ZG11rKbZ
+ MW7WfJlqQSAousO+kB3ngaDuFORPXJOnE5h5kkxFBx8sKpyF/ZnYExFtivDEBHdUjViLluUbC
+ mPhZX6lh1bmdUeuDLzkCZSojwnAnygIeIo/7VA/YSjQcZ5RSqmDJz0ISO/BlS9H878Vr60hQN
+ NiOxrPowighiEnxeOW9BpSUTG5oSMgtCi5OjXGV7OxUVfJMzXCFQTM0MQH66jdvYiO3fxSRhn
+ ddzruGwP7ze4mNRYiqWOkihB9xsmxSzGsghO0gWr61TwPFNNDHF6cZYgRnf+WY0lgC1yBcvLq
+ 7jJbDdh0ZYsysr17W9/k/FB6wxAVy8XCGITWvQGFNG7g9bBMu/jNx/gxFAO8omEth0QHJuE/d
+ tTAR2w0AumvZfl850qFCshgvSJ6WAGybojhtxdW/lI2v+do08u9ameXy4WvS8ez41/wdkFeBX
+ nGbdbdbOnuRbBXUewA7vhj9t+vKeVGRqMyk7iBvgrAnF+M60YzVwmIlte9CS2pc8VjbhR5+Fq
+ 9tOy4w8v4MmiFJsNfcU5+dDVc/D9sUTPt7gYj7Tsap4vTUhmhqU+RoAtqu4awNvLQcacJa0/S
+ s5DIaCQQ0dLhXZVfvV17AAQ5eY2yMP3R64iTgu+Sq23ixWV+XqbTCvLI/hfoTtML939wjbC4X
+ zCUss/u1GqA3usomo+etUYKwAII8eZLLkfHVam6jiuckhVLIO90oHU2APNhc2V407sK7ySnKJ
+ RwlKTz4dFnxyz4bRh5IjEbF1eWpmoiVVazAvYCiDbrJfY7c3HMlOrdM8XK0bAep7u3nSiDn8v
+ 4V4FE9G3gYNBzUucMrWf5z07Spoi2pbtuvPX8NK81PjSqVRL3op+Pz9MxuIdCt4613+HT/Rxh
+ 9peLQ+OlzQt1SBWZdPqYkJWV4fG56A1cDl3Ic7DEgUFUTco78BKiI86lgdfZQN1iPjRRdwOos
+ qc72OQEpOT1jaR92w+4650C/jMuqxu4Crlydq/Ekmnfe4WaIwS46x1iyJIzui2y63pTl58AKX
+ uLFbophJPkKi5ADr+bzhxIjtjcz8drjbaM0WuHJPrkcSlC93exnmAQoToIBETG2sddXzmCodV
+ xMSf509plguZfwpmlhVJepoJSQFUwvnx93EndyCfDud94y/D0M6j2byurRtGo1BsauUJFO/lI
+ hmFzS6YGDUAwXSMhct+9J/KBeoFxoGk0YHnkAUa4sjYr1W9BvRiOTeOfeyF4EsYc0qgEOd/++
+ Jv4wJiekyvAr1sGlL7HPHx3zBZ5fR9y6C1RT7LqunrmzkVGlC6lwlPVSrrUr/y/Ukkdh6TUuG
+ 0st5/m8Ahh+uJbKVEB+w96LUODjxezil6VDMwK7MzdC3YGtYNtEHqZtFWh2oWXDq0V8AHedpv
+ 185wr+rm6cQtzR5P7Pl0kYbREzbStlphyzgEuHkgyOQ/cWobHRtLL3lG5WVIUbrJm0HYW2VZZ
+ GpGlslFx+/sDqtSBQu6VhWuRJJxcQysER4rxWmhDjS/Ypo2muiP88Zs+C2Q56Uu/Bd5oh1/4v
+ mrppGhJA+sFJHLChj63ICCqhB0JVWspr3/HncZ9jIUwkcrXIt8S6CeIxf/jyFA/TsxMY9noL2
+ 7rashJUabx+f059ydrqlnnfhWOc6rmXEZSM2g4C2G2MiMDcx3pAkiYKaArcuFc6rS6CIjUNTJ
+ y6Jpl8j3sjI4pCx4G4o9BRshDYKoZdpliPt6MQD8d1vFx++8DxEvFeEPwl9wrU0bb+nmoQgfL
+ Vujq42nE4+PggExtJKYyHx7iUqlRLeYIaGKMK+WPTTmsHG4dZ9S1ezRaZ7bC4T18PvWagosQ8
+ 09A05lHl3r7+WtJRc5+8cHWkjKcTSIBlWJT7tx369H6mYxaElGY+zw62ZyIKmBCPj4VNgro1f
+ voVj3zx6pkMnC+h/ISbTDQlMPTJ9CyQ33QVszxANBVH0MSxrcqeKTWU0kqSx1MPdqdmFQhf7l
+ Za6csCKU1dsLrfBskHWHErc+JWBBdwP2s5bpiEQFv5nIF7Wu+sL49NkIzyJ4lm9cuj+ERkdnF
+ 87VxbWLkUppG51DsLFkc9dwNbD1KD3WTGLfWB6XWAfA+nwaSDP/uCEN5ikb4Gq6LhD1nZGWeZ
+ YoO77nkkT0Y+OAUf95lqESoZkal5OC9xPKtK0eQgeQuszfCMhaCfe5GTgbD6ali+wg5aDP9ke
+ yiDdGatR+c65Bw7NfA+spL5yjmN0JcsCHTlkV2UCtFklBjEcGObAETXACAyQXHjvmi2n8tyjr
+ Hzd/kLjLPj2C26X3iLKhhuNbRdMvcB3eYHnRU2rpp6qoRy2jCwQpmQ6pwCHLgQQ+VEGmeDSdC
+ Ar6MNwmY7Bpalc+K/09I9pgj79AAA7YcSvl2rsbxCrNNGftOaJ9V4KJEBukxwAUR76FeSjw0L
+ 0M0l1tItss42eSeJ7m7J2idgxDMfOrkw2mzljkOQ3fcXQd0AaSzCOvxBM62ZTAeovSFgMoZ98
+ ALORN7IUIleSQ2rdD/D4hw/hOzUtycJPXBdqm5/kB4/mm+UJ1+Tx0sqtlzbrmuGtedG4XlRPi
+ 2tsxnF47IjI0s7Akmzlu2XzbkZW7WDfpKWoIt8L13/Awd05a0M7vN7GGd4Pc9n+CLKbuhZtf6
+ +WRwGIqccFPRPX9QuTI2lUIC5JhHTzvnkvCMVvTo/HP2+ofSOuE5wNVDnsJRYG3hzmGiaUTP5
+ VGmP5qKs/KIGsN90oF4vURYPK9Xtcpy4Eibw5yDIrLgaOLYJ+dCJ0/3lipbRGMslAPhbVU41P
+ OBX5KoQnypeL8H4G+6veQxiPVBQbRpGox5UXDEqbLFzvIa62VL06/TJPoRrpfNOz+kKV5Q52X
+ nAqTqwNPOACxiiPTibVOw1IR7mKEB6Udxu1KcqAK375Ki2wiIxq5knQWcpeIUErgXchdEgTsq
+ yjIITQRt0dTnXtBqXg7kT2XmaAE+g+qdHylDHiiRw/zEF6HtGSFTiKWD4s92KxhKGpdmP0xxI
+ mNT4OldifgY0Cgwyq/BVYhby6sEbOn3SPgVpfLR7rEzhQw4gq4yaRQnB8BqU20ozj/3v3I/JK
+ aLb7whR9m6zNczRaVtB0amIPkF95s1FRwl2R6Sr9DHoj8huQgRivbuD/p8K+chgMvtc/aZw84
+ reZAndBwaEbEUWYrtSnkPsJfWRS2vZMUKuu1DjSNylnhzrV53CO38U8OLap4xv9GGB38mqXS7
+ 472IdxKMIQR5u+XV7f58YrMzmzSXSXduD4vyCgUgkDWf2k/uV0bZmKiuOkfDpTJkYYM8aVbnB
+ Vx6RvK6gscvc3RAIotnkZRBv83DLCOP4un0A5OGNChp1fhQ3DJP+b8GQoUO+hl9FdnaLHj0wH
+ /bCKhAyivnon6tfxIiE/RON+byWriCv5PZ1z4BynvMRuiPBAso2Wl7uES1kapkzuo44YgKys7
+ 6fuhrhSvq9aU+9US829mMDXnqYk+992yirWiwFWBcZE5LfqrHxSjp9HFQB1uWSVyf4niq8GWL
+ zujgyL2L4w1XuVmn2HMlyCOPsIFYx82A6JNJaX0OZ6bMFUUplYyItdylQqVTNdOrIRuVpahQ7
+ 2BpFx20/I4J5jxKjx2rq+H6fEbW3WF2BhPUew7fi5E5uo7Kv+QgOD80F6BGIVjtoS0K57X7nz
+ FbaSYrV2IvbH6fgcd7aMhUg+D7uci+TGVisjItjI9t905G5Ntd7Y8vifsA+IxqXcA5eIoNQIP
+ 12ZG+OaY3kExzLTMYQUuITNNhHYxZcK9LOFleJaTxcom/Bcu0gxPsTRNWBhpP+nuSyveCsxOU
+ vY9r1ms8Q+9m0v0wOXBs92eZxBRVpS4oc1j86p51i/7Q42ZNhAIXGl+/aalqspCp8p4WO8Wxh
+ LSu2XJybNmJfS7ta+TYU5ssaviC6qSkHmGgqYh9/ykWLkXYwXdF4xApheQahQr0iJ4ydAiiVh
+ eLO6bLckgVDTNFzHAyBbflMArXGU3gU9m1cFdzmH6XIV2voSwKlYSHt7A7xoXf0QEi0vqbxEf
+ JUn1dxIE38iZyp/v8Wvce9dqHSAuSlT1M2OmfNPohf2hzZcdgRYKynMBdhMvv9Jbb0foqO9NG
+ sQT69vWaYbQbYPB65TTS0MocS3awO+boWAYV6YbsAxEskLX9AgAGVfabZb58JaqnZ4YqnRdb7
+ K6LwbCitp/Az2me6ZOk6hKSKqYh9pKxgaFbucMKReaaQJOUSFN6apLJ17dJ5fhLn1f+t+v0CY
+ twLIbUBtmpWNSqRBBEi3Acy2qPDy6erroy4mnFWKqIqvfUYr6gyox3Fsvf8QPsZJjb3oo4rJu
+ ejuViNi/Aah6YKSFlGQYxf1iDdyM9Ju0PX8sBXlnx1eoOoI5mxlYaqeBbNdTBJOasRiuJ0Lx2
+ Lbd4EKZS1+SdXt7XXLwBLQVIMKZlNxKurjCpsaeoDUkFAkIGMsvggt5FDVjrcArtg9oZdyXsj
+ 66Eikc6VtlvudmW/IyvxdSmWYJ0NilrG+8l3eECJfJN6G2FM4YyVuvN1mf4kAGwKgvr8xPd1p
+ VE7IvZcGTx1gzu+L3xIFeO37c4MeugsFLUvGbBTJD/EKQ90OqGPzlwXSIdZHQCABHHsYrVXui
+ XcdUF9iS2cDdqZzB66gDQqpHhE6weUWkA7VCsrv+US94AkV92SiwvfZrw0R2+tGHXF8rSZzpD
+ jCWASu1YgToQ7eqnkkbyhDM9ZSEf0N/5ZjlhyM54mHmFdXK+YBlUErCng4niIARJDx5+7nk5d
+ 2jOAhDi1xASuOJ9XQoN2FR7vChankRf3WQG/9DhehOJh2pJttVDqKnMJilYpoYlqRDiD2sJ19
+ lTcrHvtW4fKmMSmsoxdvqXq2SI4sEeW0IRycQjGHgKag4k4SHCxu7P/yPcGJ+uUaeLE1HITdc
+ 5BRVq1P3RPfyYhPHqUiQjKQVtuGtm3O+ydVUmH2Kd7+E3bCdwq6jci7mSQx25RfQNzOpXB1mt
+ 62vvA5FstJpQpf+n2utulrE/z9tKTJvyCGbulZ5MUDSfQ4N0I7olTIirJL5we+yKLk+hn7FnS
+ uCw1XdawdaK155+93YgXo2AD07oVeuZ06oiNEoKlLqgMUaAwIODm3rZfslFN0TYi5J4KE1b4n
+ e0WGuFihjp7nqfMYa0fjKhdY1W9FS4nhX6YE9JW/RSeQOF1Y4cTpD2teCTQJEozv0bsgkN8dT
+ oSchw3MfsVpdkBvyDyLy44cR2hBVgfEyF2+UObp9OSEvxIznLGs+l3VqQUrt01GGo0wy7Rgb6
+ naRZSJgoszSUzfjp7Vce0OrTotZOmD+e8jzw3PMdvxsAADB7AqcjjEXaiXC+Vfjvg/qf5uBUu
+ 9C+HZ+qh5fwFzz1B9zwR5oHTzELKSvZup7et3q889go/QW5q7MtRw/2f+M2fa0S/E+NWFdWzs
+ xZy5ArDuMZB0Mm1yZtOoGDnC
 
-From: Vitalii Skorkin <nikroks@mainlining.org>
+=E2=80=A6
+> +++ b/drivers/misc/fastrpc.c
+=E2=80=A6
+>  @@ -2676,6 +2688,29 @@ static void fastrpc_release_reserved_mem(struct =
+fastrpc_channel_ctx *cctx,
+>  			       DMA_ATTR_NO_KERNEL_MAPPING);
+>  }
+> =20
+> +static int fastrpc_reboot_notify(struct notifier_block *nb,
+> +				 unsigned long action, void *data)
+> +{
+=E2=80=A6
+> +	spin_lock_irqsave(&cctx->lock, flags);
+> +	rdev =3D cctx->rpdev ? &cctx->rpdev->dev : NULL;
+> +	spin_unlock_irqrestore(&cctx->lock, flags);
+=E2=80=A6
 
-Add support for GPI DMA on SC7180. This SoC uses the same GPI DMA as
-SM6350.
+Under which circumstances would you become interested to apply a macro cal=
+l
+like =E2=80=9Cscoped_guard(spinlock_irqsave, &cctx->lock)=E2=80=9D?
+https://elixir.bootlin.com/linux/v7.4-rc4/source/include/linux/spinlock.h#=
+L642-L645
 
-Signed-off-by: Vitalii Skorkin <nikroks@mainlining.org>
-Signed-off-by: Erikas Bitovtas <xerikasxx@gmail.com>
----
- arch/arm64/boot/dts/qcom/sc7180.dtsi | 99 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 99 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/qcom/sc7180.dtsi b/arch/arm64/boot/dts/qcom/sc7180.dtsi
-index 29e345a6a13f..3019e5f53e91 100644
---- a/arch/arm64/boot/dts/qcom/sc7180.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sc7180.dtsi
-@@ -12,6 +12,7 @@
- #include <dt-bindings/clock/qcom,lpasscorecc-sc7180.h>
- #include <dt-bindings/clock/qcom,rpmh.h>
- #include <dt-bindings/clock/qcom,videocc-sc7180.h>
-+#include <dt-bindings/dma/qcom-gpi.h>
- #include <dt-bindings/firmware/qcom,scm.h>
- #include <dt-bindings/interconnect/qcom,icc.h>
- #include <dt-bindings/interconnect/qcom,osm-l3.h>
-@@ -881,6 +882,25 @@ opp-384000000 {
- 			};
- 		};
- 
-+		gpi_dma0: dma-controller@800000  {
-+			compatible = "qcom,sc7180-gpi-dma", "qcom,sm6350-gpi-dma";
-+			reg = <0 0x00800000 0 0x60000>;
-+			interrupts = <GIC_SPI 244 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 245 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 246 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 247 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 248 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 249 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 250 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 251 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 252 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 253 IRQ_TYPE_LEVEL_HIGH>;
-+			dma-channels = <10>;
-+			dma-channel-mask = <0x1f>;
-+			iommus = <&apps_smmu 0x56 0x0>;
-+			#dma-cells = <3>;
-+		};
-+
- 		qupv3_id_0: geniqup@8c0000 {
- 			compatible = "qcom,geni-se-qup";
- 			reg = <0 0x008c0000 0 0x6000>;
-@@ -908,6 +928,9 @@ i2c0: i2c@880000 {
- 						<&aggre1_noc MASTER_QUP_0 0 &mc_virt SLAVE_EBI1 0>;
- 				interconnect-names = "qup-core", "qup-config",
- 							"qup-memory";
-+				dmas = <&gpi_dma0 0 0 QCOM_GPI_I2C>,
-+				       <&gpi_dma0 1 0 QCOM_GPI_I2C>;
-+				dma-names = "tx", "rx";
- 				power-domains = <&rpmhpd SC7180_CX>;
- 				required-opps = <&rpmhpd_opp_low_svs>;
- 				status = "disabled";
-@@ -928,6 +951,9 @@ spi0: spi@880000 {
- 				interconnects = <&qup_virt MASTER_QUP_CORE_0 0 &qup_virt SLAVE_QUP_CORE_0 0>,
- 						<&gem_noc MASTER_APPSS_PROC 0 &config_noc SLAVE_QUP_0 0>;
- 				interconnect-names = "qup-core", "qup-config";
-+				dmas = <&gpi_dma0 0 0 QCOM_GPI_SPI>,
-+				       <&gpi_dma0 1 0 QCOM_GPI_SPI>;
-+				dma-names = "tx", "rx";
- 				status = "disabled";
- 			};
- 
-@@ -962,6 +988,9 @@ i2c1: i2c@884000 {
- 						<&aggre1_noc MASTER_QUP_0 0 &mc_virt SLAVE_EBI1 0>;
- 				interconnect-names = "qup-core", "qup-config",
- 							"qup-memory";
-+				dmas = <&gpi_dma0 0 1 QCOM_GPI_I2C>,
-+				       <&gpi_dma0 1 1 QCOM_GPI_I2C>;
-+				dma-names = "tx", "rx";
- 				power-domains = <&rpmhpd SC7180_CX>;
- 				required-opps = <&rpmhpd_opp_low_svs>;
- 				status = "disabled";
-@@ -982,6 +1011,9 @@ spi1: spi@884000 {
- 				interconnects = <&qup_virt MASTER_QUP_CORE_0 0 &qup_virt SLAVE_QUP_CORE_0 0>,
- 						<&gem_noc MASTER_APPSS_PROC 0 &config_noc SLAVE_QUP_0 0>;
- 				interconnect-names = "qup-core", "qup-config";
-+				dmas = <&gpi_dma0 0 1 QCOM_GPI_SPI>,
-+				       <&gpi_dma0 1 1 QCOM_GPI_SPI>;
-+				dma-names = "tx", "rx";
- 				status = "disabled";
- 			};
- 
-@@ -1016,6 +1048,9 @@ i2c2: i2c@888000 {
- 						<&aggre1_noc MASTER_QUP_0 0 &mc_virt SLAVE_EBI1 0>;
- 				interconnect-names = "qup-core", "qup-config",
- 							"qup-memory";
-+				dmas = <&gpi_dma0 0 2 QCOM_GPI_I2C>,
-+				       <&gpi_dma0 1 2 QCOM_GPI_I2C>;
-+				dma-names = "tx", "rx";
- 				power-domains = <&rpmhpd SC7180_CX>;
- 				required-opps = <&rpmhpd_opp_low_svs>;
- 				status = "disabled";
-@@ -1052,6 +1087,9 @@ i2c3: i2c@88c000 {
- 						<&aggre1_noc MASTER_QUP_0 0 &mc_virt SLAVE_EBI1 0>;
- 				interconnect-names = "qup-core", "qup-config",
- 							"qup-memory";
-+				dmas = <&gpi_dma0 0 3 QCOM_GPI_I2C>,
-+				       <&gpi_dma0 1 3 QCOM_GPI_I2C>;
-+				dma-names = "tx", "rx";
- 				power-domains = <&rpmhpd SC7180_CX>;
- 				required-opps = <&rpmhpd_opp_low_svs>;
- 				status = "disabled";
-@@ -1072,6 +1110,9 @@ spi3: spi@88c000 {
- 				interconnects = <&qup_virt MASTER_QUP_CORE_0 0 &qup_virt SLAVE_QUP_CORE_0 0>,
- 						<&gem_noc MASTER_APPSS_PROC 0 &config_noc SLAVE_QUP_0 0>;
- 				interconnect-names = "qup-core", "qup-config";
-+				dmas = <&gpi_dma0 0 3 QCOM_GPI_SPI>,
-+				       <&gpi_dma0 1 3 QCOM_GPI_SPI>;
-+				dma-names = "tx", "rx";
- 				status = "disabled";
- 			};
- 
-@@ -1106,6 +1147,9 @@ i2c4: i2c@890000 {
- 						<&aggre1_noc MASTER_QUP_0 0 &mc_virt SLAVE_EBI1 0>;
- 				interconnect-names = "qup-core", "qup-config",
- 							"qup-memory";
-+				dmas = <&gpi_dma0 0 4 QCOM_GPI_I2C>,
-+				       <&gpi_dma0 1 4 QCOM_GPI_I2C>;
-+				dma-names = "tx", "rx";
- 				power-domains = <&rpmhpd SC7180_CX>;
- 				required-opps = <&rpmhpd_opp_low_svs>;
- 				status = "disabled";
-@@ -1142,6 +1186,9 @@ i2c5: i2c@894000 {
- 						<&aggre1_noc MASTER_QUP_0 0 &mc_virt SLAVE_EBI1 0>;
- 				interconnect-names = "qup-core", "qup-config",
- 							"qup-memory";
-+				dmas = <&gpi_dma0 0 5 QCOM_GPI_I2C>,
-+				       <&gpi_dma0 1 5 QCOM_GPI_I2C>;
-+				dma-names = "tx", "rx";
- 				power-domains = <&rpmhpd SC7180_CX>;
- 				required-opps = <&rpmhpd_opp_low_svs>;
- 				status = "disabled";
-@@ -1162,6 +1209,9 @@ spi5: spi@894000 {
- 				interconnects = <&qup_virt MASTER_QUP_CORE_0 0 &qup_virt SLAVE_QUP_CORE_0 0>,
- 						<&gem_noc MASTER_APPSS_PROC 0 &config_noc SLAVE_QUP_0 0>;
- 				interconnect-names = "qup-core", "qup-config";
-+				dmas = <&gpi_dma0 0 5 QCOM_GPI_SPI>,
-+				       <&gpi_dma0 1 5 QCOM_GPI_SPI>;
-+				dma-names = "tx", "rx";
- 				status = "disabled";
- 			};
- 
-@@ -1182,6 +1232,25 @@ uart5: serial@894000 {
- 			};
- 		};
- 
-+		gpi_dma1: dma-controller@a00000 {
-+			compatible = "qcom,sc7180-gpi-dma", "qcom,sm6350-gpi-dma";
-+			reg = <0 0x00a00000 0 0x60000>;
-+			interrupts = <GIC_SPI 645 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 646 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 647 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 648 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 649 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 650 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 651 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 652 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 653 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 654 IRQ_TYPE_LEVEL_HIGH>;
-+			dma-channels = <10>;
-+			dma-channel-mask = <0x3f>;
-+			iommus = <&apps_smmu 0x4d6 0x0>;
-+			#dma-cells = <3>;
-+		};
-+
- 		qupv3_id_1: geniqup@ac0000 {
- 			compatible = "qcom,geni-se-qup";
- 			reg = <0 0x00ac0000 0 0x6000>;
-@@ -1209,6 +1278,9 @@ i2c6: i2c@a80000 {
- 						<&aggre2_noc MASTER_QUP_1 0 &mc_virt SLAVE_EBI1 0>;
- 				interconnect-names = "qup-core", "qup-config",
- 							"qup-memory";
-+				dmas = <&gpi_dma1 0 0 QCOM_GPI_I2C>,
-+				       <&gpi_dma1 1 0 QCOM_GPI_I2C>;
-+				dma-names = "tx", "rx";
- 				power-domains = <&rpmhpd SC7180_CX>;
- 				required-opps = <&rpmhpd_opp_low_svs>;
- 				status = "disabled";
-@@ -1229,6 +1301,9 @@ spi6: spi@a80000 {
- 				interconnects = <&qup_virt MASTER_QUP_CORE_1 0 &qup_virt SLAVE_QUP_CORE_1 0>,
- 						<&gem_noc MASTER_APPSS_PROC 0 &config_noc SLAVE_QUP_1 0>;
- 				interconnect-names = "qup-core", "qup-config";
-+				dmas = <&gpi_dma1 0 0 QCOM_GPI_SPI>,
-+				       <&gpi_dma1 1 0 QCOM_GPI_SPI>;
-+				dma-names = "tx", "rx";
- 				status = "disabled";
- 			};
- 
-@@ -1263,6 +1338,9 @@ i2c7: i2c@a84000 {
- 						<&aggre2_noc MASTER_QUP_1 0 &mc_virt SLAVE_EBI1 0>;
- 				interconnect-names = "qup-core", "qup-config",
- 							"qup-memory";
-+				dmas = <&gpi_dma1 0 1 QCOM_GPI_I2C>,
-+				       <&gpi_dma1 1 1 QCOM_GPI_I2C>;
-+				dma-names = "tx", "rx";
- 				power-domains = <&rpmhpd SC7180_CX>;
- 				required-opps = <&rpmhpd_opp_low_svs>;
- 				status = "disabled";
-@@ -1299,6 +1377,9 @@ i2c8: i2c@a88000 {
- 						<&aggre2_noc MASTER_QUP_1 0 &mc_virt SLAVE_EBI1 0>;
- 				interconnect-names = "qup-core", "qup-config",
- 							"qup-memory";
-+				dmas = <&gpi_dma1 0 2 QCOM_GPI_I2C>,
-+				       <&gpi_dma1 1 2 QCOM_GPI_I2C>;
-+				dma-names = "tx", "rx";
- 				power-domains = <&rpmhpd SC7180_CX>;
- 				required-opps = <&rpmhpd_opp_low_svs>;
- 				status = "disabled";
-@@ -1319,6 +1400,9 @@ spi8: spi@a88000 {
- 				interconnects = <&qup_virt MASTER_QUP_CORE_1 0 &qup_virt SLAVE_QUP_CORE_1 0>,
- 						<&gem_noc MASTER_APPSS_PROC 0 &config_noc SLAVE_QUP_1 0>;
- 				interconnect-names = "qup-core", "qup-config";
-+				dmas = <&gpi_dma1 0 2 QCOM_GPI_SPI>,
-+				       <&gpi_dma1 1 2 QCOM_GPI_SPI>;
-+				dma-names = "tx", "rx";
- 				status = "disabled";
- 			};
- 
-@@ -1353,6 +1437,9 @@ i2c9: i2c@a8c000 {
- 						<&aggre2_noc MASTER_QUP_1 0 &mc_virt SLAVE_EBI1 0>;
- 				interconnect-names = "qup-core", "qup-config",
- 							"qup-memory";
-+				dmas = <&gpi_dma1 0 3 QCOM_GPI_I2C>,
-+				       <&gpi_dma1 1 3 QCOM_GPI_I2C>;
-+				dma-names = "tx", "rx";
- 				power-domains = <&rpmhpd SC7180_CX>;
- 				required-opps = <&rpmhpd_opp_low_svs>;
- 				status = "disabled";
-@@ -1389,6 +1476,9 @@ i2c10: i2c@a90000 {
- 						<&aggre2_noc MASTER_QUP_1 0 &mc_virt SLAVE_EBI1 0>;
- 				interconnect-names = "qup-core", "qup-config",
- 							"qup-memory";
-+				dmas = <&gpi_dma1 0 4 QCOM_GPI_I2C>,
-+				       <&gpi_dma1 1 4 QCOM_GPI_I2C>;
-+				dma-names = "tx", "rx";
- 				power-domains = <&rpmhpd SC7180_CX>;
- 				required-opps = <&rpmhpd_opp_low_svs>;
- 				status = "disabled";
-@@ -1409,6 +1499,9 @@ spi10: spi@a90000 {
- 				interconnects = <&qup_virt MASTER_QUP_CORE_1 0 &qup_virt SLAVE_QUP_CORE_1 0>,
- 						<&gem_noc MASTER_APPSS_PROC 0 &config_noc SLAVE_QUP_1 0>;
- 				interconnect-names = "qup-core", "qup-config";
-+				dmas = <&gpi_dma1 0 4 QCOM_GPI_SPI>,
-+				       <&gpi_dma1 1 4 QCOM_GPI_SPI>;
-+				dma-names = "tx", "rx";
- 				status = "disabled";
- 			};
- 
-@@ -1443,6 +1536,9 @@ i2c11: i2c@a94000 {
- 						<&aggre2_noc MASTER_QUP_1 0 &mc_virt SLAVE_EBI1 0>;
- 				interconnect-names = "qup-core", "qup-config",
- 							"qup-memory";
-+				dmas = <&gpi_dma1 0 5 QCOM_GPI_I2C>,
-+				       <&gpi_dma1 1 5 QCOM_GPI_I2C>;
-+				dma-names = "tx", "rx";
- 				power-domains = <&rpmhpd SC7180_CX>;
- 				required-opps = <&rpmhpd_opp_low_svs>;
- 				status = "disabled";
-@@ -1463,6 +1559,9 @@ spi11: spi@a94000 {
- 				interconnects = <&qup_virt MASTER_QUP_CORE_1 0 &qup_virt SLAVE_QUP_CORE_1 0>,
- 						<&gem_noc MASTER_APPSS_PROC 0 &config_noc SLAVE_QUP_1 0>;
- 				interconnect-names = "qup-core", "qup-config";
-+				dmas = <&gpi_dma1 0 5 QCOM_GPI_SPI>,
-+				       <&gpi_dma1 1 5 QCOM_GPI_SPI>;
-+				dma-names = "tx", "rx";
- 				status = "disabled";
- 			};
- 
-
--- 
-2.56.1
-
+Regards,
+Markus
