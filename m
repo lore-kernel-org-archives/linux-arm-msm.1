@@ -1,112 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797574218;
-	b=nVb8+PVdmv8uUp0efwLzsuWJjdkSmpHH9kk6S57YM4DOsmZixDhUfkjA7225IgQ77u6+
-	 KOszjRmhOzQcnRsrUqeuNC9bpNVUqWkx3QRG6DznGsxqvk66LsVNeJB4sNAOBslpFhxz8
-	 TwsppvhgPZBG3xGrck4zhjbxVuSOkvTSpf8QsuRlK1JlYflLSnK/w1j/Ar+F9/2jXFJ/F
-	 nyRl6xTq0qTD7XLxpjQjeCeIC2s241OPV4EMjBSOk39/eDIOR4antejBHOuyxmUbdo5fg
-	 wrWaEruxhjuHHl1M/V7+eQBqzZkaGDg4EkVhUxA3awc3oVjvHdl89TLVLG/1EKOij5A==
+	t=1797574216;
+	b=saSDND8Au+w5s4tG94WYwBBECUyOSUHCVU1bZBSkF3FFhzXYwFvz8zaURQE9Iy2VyIBu
+	 +VmrIk/uVoMjhdsmKIlddaOat43IDQ6ULzUNeqERFbjmKjeZy9UbXtmUYNPeXhSfDz9Cc
+	 v+PY2wBBh99vB0WN66V6eF14GDK4SXuli+4JGAvCQ0DJ7ebH1OcYM+PYmNwQNyxHc+VEa
+	 hOaICYPifKgmIPg1IKLQe2P6aQ62GTlfAQQ5KRMBVZWFaBtCxtpYtpxKuTchGjWxvQjsH
+	 EbEt8Bf1XZhW0YQcchmlnZrxqMaP5767pKKac4Gwy2BT5q8huID2Yx9fdx7CtFQy8MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797574218;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797574216;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
 	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=3AWUT8bHbh4XGDe1sjjoSFIuvITaFWWg+zwuJf70ATA=;
-	b=iwRiXNx89CBBMBjOrtHAnSDcvHZaTsByX9+/aqZ7YLySvZzWzS5RTviVkvySc7YEmm0t
-	 mFk8ZkxvJPcBvpKiRBTCLrk8ygUOkfKhxmcalkCJS6dYvDw2pcUJz6hb881O8+GYL6xaz
-	 iw/nWkkpvUf9CkZjV/AXM7GEdWRIgzv1iCAtD6zP/aRiMGPbMt/+8UOMBihrQ6GBfeFZa
-	 iBm02pRrQy8NNVrpwHJkvHLkPaxj2MrHMqIuU8Y3nbGn9xVHsy/zGOWElUwNuPaRWSX6O
-	 KQYiAJHyPoAV+5Ojt2TPaZV+St+QMk0oqWaQ26eaqACco4+N9Nz2nCTNj8rw94VwC8A==
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=kWkU57URaFPh05nWqQ+LSAOnNtaHdZThq1Ckd/Kh5Gs=;
+	b=erYcJPD/5iNdm5I410uTvQDSIyK3udylrwdw1jQdPmFV3FhzSIUT5HDGKgyf510GFzy8
+	 dXBt22u84FSJTW9b6nND6+f2Ycd1ebbhdxN3WH2mCmILn5jDJtESNHF9bySBRHlz9sofg
+	 UXyrBg4jE0Hc/K3YVbr3Kjnw8MDoO8dUpcyAy5ynNMrIMAytO+zJeTVsR9e+PeQFgFWrf
+	 Se3T0bu6ay7qU97IRIxzZ/r1axIPf3+5Z/1otlq/gNgep/Se8fz/EHsJ0+sgI+GouJ6WK
+	 /D2JtjLALcPpo3h4R5Qfmd26bcRYrouRLUQh0mY/mXUIzzXh92qoUgy+EDynsnUspXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=piEfcq4s;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JLYEcvoH;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lwBCsrsr;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IOFpRFQ7;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 285BA606A32E
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 06:10:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 285BA606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E0EC606A336
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 06:10:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E0EC606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=piEfcq4s;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JLYEcvoH
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI3bGwQ392043
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 06:10:17 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lwBCsrsr;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IOFpRFQ7
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI3bQwN2597933
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 06:10:15 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	3AWUT8bHbh4XGDe1sjjoSFIuvITaFWWg+zwuJf70ATA=; b=piEfcq4sIc3rjQmI
-	HDbjB1905vxFbEuix389JyHNOx1qWVwbtazT1s8fWv5VmiefRmgjYRo+CI38xte4
-	FKfe2riJiGDRe22GL9a7+rjzRUITovrXpFrmguX3D4A5oOi6go845lb/FiyMkfq3
-	1kJ7lzeOTIMkJvoUdIW455mSxXUB+sbuEHmZzUTHR6JAJLWD1u1fg1d5F1hAig+6
-	F28FNV8gcqLI56OX9xNYJHE6NO/1cmWBNn7GhT56OYqKlY+8eHkOdujsYx1l4Ruu
-	MxSFrc/Pf/5cxmE4WL7fcottUGAJVmZJwhOZyHgN01Fxg+T1WPKmkaelf060M4YB
-	kiQPyQ==
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp5ht4xr-1
+	kWkU57URaFPh05nWqQ+LSAOnNtaHdZThq1Ckd/Kh5Gs=; b=lwBCsrsrnNOz8qim
+	KkQ8LW/NWr4S3/tR27Ru47ukGcC6RbgPd25Jlhv/R6sK+82cRzwiqowznp+P1uC4
+	b5/m8KuGuZizh11QZKdiWaTD7IVqSS/tCdXSkfrJteIuNp5ut9HbQQxRSpAmEcpe
+	gi4gC8BMfBrC8/Ko+9bFa7gDsis2DmKuz1PR/nu+z1r6fpjMUvYzQAkeADgDUPvD
+	v2qr8r3hgPpksVPHY2wseoi4TAZQMKSa/+VeCIOFyA8S/RJ9n3i1u2xz8Gp5OE5O
+	FO6KVKilBr5smb+BOJ54AkrJ1W+57+BeR2anxIOKEPvZ3/vpXkItTToYXayqCPX/
+	8TVKZw==
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmdunvc0j-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 06:10:17 +0000 (GMT)
-Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-9210bbc04abso31970696d6.2
-        for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 22:10:17 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 06:10:15 +0000 (GMT)
+Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-921e4a71d6cso22393366d6.2
+        for <linux-arm-msm@vger.kernel.org>; Thu, 17 Dec 2026 22:10:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797574216; x=1798179016; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797574214; x=1798179014; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3AWUT8bHbh4XGDe1sjjoSFIuvITaFWWg+zwuJf70ATA=;
-        b=JLYEcvoHqEphV6MvsjcDsKdoD7TWO9ctNFFmq4hlBbW1+FILI0MbYHdnVdbEuOkPGe
-         HIR1VDh1zXcZEPG/oLcXNfDeXZTBc/t6A9SkK8IxwfhiLjpLuQnr1wKt56ZRel+Z1bUE
-         0AmVvGosZl/UMY9XMSpRkkMyh4/xAYoXEovwzzhDeR+XDUMosw0Vdpuv0q43iqC1ViVg
-         IHIixm7YTJDqNNmFvyX9Hfry4hNlZQVLqCWSb7qyt0S/jt5uSc8EPW9oUjPCfiyUHzWH
-         gLIYRJJL5Be9hUAjlPs95b3baeeqX7FHTD1mt2ZBa47+lELZgvaUWZQ+pByHzXbYFzTu
-         lTkA==
+        bh=kWkU57URaFPh05nWqQ+LSAOnNtaHdZThq1Ckd/Kh5Gs=;
+        b=IOFpRFQ7mQihht8uynOY3SCPHb8OEe9e+QlzRmjPVk9HM9XznaOK19hUN7W5Dbg4mC
+         VTNefuL3Ra5KlNWFQYUoW/iTjnDsulRWSgWP3BBCvDTyehENF8YJs8AXnjbSwYE2tTbm
+         FYoqz49z1f4eVWixBZqM9zXTpAwaP924kNZlx6XHfx/dlxSUuN5RWLLjFTNHn9dx2+MJ
+         YE9u6nLtNmLCcmaua8V0yjVsQbd5PC7rkTQJY2NZfvKOx+Ic4K25bQO8u+b80vaQNQ9H
+         AwtCezzmFHkSby33fzUD7yqRIgP59jBHpV3tZ+Gw8727ruwpQFi4/z9Epu1wtZzobyNm
+         NQew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797574216; x=1798179016;
+        d=1e100.net; s=20260707; t=1797574214; x=1798179014;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3AWUT8bHbh4XGDe1sjjoSFIuvITaFWWg+zwuJf70ATA=;
-        b=fiRST+Yr/IQDd/96xdjSgaoNYqFB4/sAHKMIA55fmGTidOTtJSwLyOPyTZwgwEAlS3
-         m6MqRi9xnkVAC7xY1CwgKpVt0O4aaHWXjdDrpCb6kuT5GtWCiaRCuT3oQTXzE6LbLdJv
-         7pGMWhhLCyceOtcBIG1RpbIdlLdnF3B6/RlcSgFE/mxXEQnycRxhuUbHj6XlM3BuAycd
-         l1mbI6oChk/6xKUnmqWFtWwsBxb3IEukV7ZfTR7MY107y9tRRLW9GH/3uxDFCj97+LfV
-         OwmRHKuxTENHxiUTwwL3M15nMCRJlPvlqbSJa/ZSTQvlQA+JB3Mk/u4VqvYBOV5YOBtf
-         2kog==
-X-Gm-Message-State: AB4q+uFSSkOE4QgwY5lr+x2sGQ19vpjqUtSTsDe4yCosNXnaRCsILqid
-	MqMYs4HPQm3GiEVTF44n2QCpmUsEEUAm2AxEDoXzXOTUmenk829lsbHD01xFjnWi51kaixgxUOX
-	PUukNtqXsLoZiVVtYKplYiaNQ5peb7sZCEj40o//B+uZh3Gmt/uyIl+Eau5q9JIt5yEho
-X-Gm-Gg: AZFdTZcwJvWEHuu0PJAgixDj/VErzokfWV4/uLhogkvq1Bsmfj1+9Cq0kvmbopv0Cav
-	3BjidtcWiQG3aonBwa8tbNz74QZUPBBb1n5NoaZJXwxpDo5lXlSMDaZcVJbyXZmaOZ478rJYKZK
-	9DjPBSN3XMOXH6+lFEriG45xGp+vWjGs0QaWVJFBkpPh12ElT31C1LfZUG1PB5U0jqHPJkU5ryl
-	3QgSAcAskJpZIEwncI6eF3MfEhgYWBzmovcjx+2F8ABO2CjFLghacDw+/KQTQgoB/+jkR66YlRq
-	aFglsNhZ6/tPG4hsb1iQpGo2zn38ITQsHBD01WkQiHZlKQ1oGoln2LOjSw2n7yFizdTYya2mMCN
-	nhpxS8/qw+qMvtQDjTfqx+cPcYLY9PRW5VxwmH5HU/ijerQ9E7asEAZs+SiISJA+uIO4K3y5Gva
-	Z/2t42IrmAC8eK85oH25kCHqxPfLqZjUNrxPG0OVFW7x8GM257S7BZlS1VeQ1VgeKqZPWT7CNC
-X-Received: by 2002:a05:6214:19cf:b0:921:64fb:4b22 with SMTP id 6a1803df08f44-924533d8d85mr81710596d6.28.1797574216184;
-        Thu, 17 Dec 2026 22:10:16 -0800 (PST)
-X-Received: by 2002:a05:6214:19cf:b0:921:64fb:4b22 with SMTP id 6a1803df08f44-924533d8d85mr81710266d6.28.1797574215594;
-        Thu, 17 Dec 2026 22:10:15 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54043ea42sm2219398e87.78.2026.12.17.22.10.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        bh=kWkU57URaFPh05nWqQ+LSAOnNtaHdZThq1Ckd/Kh5Gs=;
+        b=S2ykoXbdN3Pdmsam/F+rmwWS16Xw+Njvx6b4PKwBPLLZVNcrOG5QWaE0yUNkUWmv0Z
+         WDaGUbtseqjL/IX1UhDLDyDcXXSW/GqQ61rba2i04kPTKfNS8kF88E5lfkRFzctcedQz
+         EHXxGSelJSXy5ykcUAPwXBUD4nXA5xHwHynv7N1QtTlqhp/GqdUkzwxc2erFHq4hqCVk
+         hsmT8D7e80gXfmzNYG/8K6JX2pChnFsoVN4YQPQVIE5v9Keqw4Uv+PH24Zsj267lqVWo
+         nmQ/shj0Gf6s7AfMzjNaAwxLHEnqCV3MjjWHhlqlqhQ6/sF/pykO/AzOTQKnEV2Wblli
+         vVkA==
+X-Gm-Message-State: AB4q+uH4JdZgb2/bb/4/9BySXp8LjQm1S3SM2kBS6SpgryeYta+UEXew
+	X7fh6zAsM8DEz9AFMvwrSPUjCsT/Bsj2b73GMCrDljwIWe2qRoaisQKblql/HYjRYIBgpyTtF4B
+	ZtXScUtUkRngfg/eUUTn7yH4uxnCRHhXQbCQPxRIpRiTXQYADK06atZi0q005j8+isBw4ofcDoG
+	+1
+X-Gm-Gg: AZFdTZcexVFuVA/SqnpLIRl7m8aatBk6UzFkL75Sc5tA6QmObFuwU9WFa06cv+gX5Bm
+	2pjKYwqZ7QQrenetbcUZ9MR8+oOqCNji3nzN9MezaIo564ugq7sppP4Ix37mzQiikjaizc3ju3l
+	XBpZHMBN1+X3CmyS+kZaBbDbzyaEyFR+J12TiVocvdVivWQYdD153mnXZIOLqJlugepArgDmQzK
+	yKCFaBur05di0bmdFSll8TbBTa6KfLP7QWXbsAr5jlp4DoAoXIsLwRD0U6j6Z9jy11y9cyifx4E
+	S/Y6dB5hm6uDjPNv6UXrF6RpXRdNJN1zrCuStYd7A/Myq0YeeOod9A+hkHMbQ2Ft8QKGJdJgzvT
+	xF+BFrmUunZHOtSrgjmlfIcLHplrc4Ulsw0xFvwt9/LSO71Y1jAp8uGbx+Jvl2E1YgluKWkGOfV
+	SB+/VsNcLljrnGKJ7toMW69elHI0CxzLoX/RpCg7mGWfOARn3UTw+dai1G64cX4K6ecGzv2LRq
+X-Received: by 2002:a05:6214:328c:b0:921:3541:ed1a with SMTP id 6a1803df08f44-9245336feadmr88605546d6.32.1797574214371;
         Thu, 17 Dec 2026 22:10:14 -0800 (PST)
+X-Received: by 2002:a05:6214:328c:b0:921:3541:ed1a with SMTP id 6a1803df08f44-9245336feadmr88605296d6.32.1797574213946;
+        Thu, 17 Dec 2026 22:10:13 -0800 (PST)
+Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54043ea42sm2219398e87.78.2026.12.17.22.10.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 22:10:13 -0800 (PST)
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 08:09:38 +0200
-Subject: [PATCH v4 17/17] ARM: dts: qcom: apq8074-dragonboard: enable the
- USB3 host
+Date: Fri, 18 Dec 2026 08:09:37 +0200
+Subject: [PATCH v4 16/17] ARM: dts: qcom: msm8974: add the USB3 controller
+ and its PHYs
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -118,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-msm8974-usb3-v4-17-c57330e55b5e@oss.qualcomm.com>
+Message-Id: <20261218-msm8974-usb3-v4-16-c57330e55b5e@oss.qualcomm.com>
 References: <20261218-msm8974-usb3-v4-0-c57330e55b5e@oss.qualcomm.com>
 In-Reply-To: <20261218-msm8974-usb3-v4-0-c57330e55b5e@oss.qualcomm.com>
 To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
@@ -133,295 +133,163 @@ To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
 Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
         devicetree@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6471;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4091;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=SuwtWCqwwybXaG6bD9tieihIDB3q9fbfEJJClBN6yf0=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJM4khcB7TuFpL9rn30+1+h99P9mA145vS6SpS
- Mek+8P9vuiJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayTOJAAKCRCLPIo+Aiko
- 1UUAB/4pddZhSYKMlXSRsKMrIKQzTOk/1G8YI9sVWQeh83kYdEjuThrCQq1khOQOr9QXmF4lQpE
- cCxKf5DkQTv1TvXBCwO2c0AwAreJgNlXy4jDXKSDvMfVSBOPm+CU9/GiQ9vL5sO1FFSmM0jketf
- jdHk5Ok/u/Kk8KZEDcYtaWLLSoLGqRl6VS6OgCn2xTtIZ64bbAMA7nMelz0HfM8+5XwB/w7Mlcz
- G9tRrRLru4LlBCquOGyw0mGwDShyLwsAfN2o6Uj/bftjKANp/TqBxpwRJjEKn7yN9PvewQli774
- 6x1C9bc0F7XdhcIN3HTEPPx2tP2z3DYBqkabjuWK1f02pUBT
+ bh=AUyLEdVOhB0QHDbCkgO3yQ/Oc3BnUB5F4dT8DCZXdVI=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJM4kk62Xx07hrRmC7c3w8Umr7YM31NKzwDj1C
+ jIEoSXDyVWJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayTOJAAKCRCLPIo+Aiko
+ 1SwDB/0QFh4HW99860wZoRYYAr1csv/GqH1SupzTcOzatuI1gFqzWa68BpBJJk210TRQqU70mCg
+ r50gkIcORCfrxWIMV6gsItaHaFgfO0o8Zd0Cy76CYTxjvut6j/wYi++ZnwVV/qzoVRUI19F68Hs
+ B+39wMKiAV7I7en51+11rDqn32/IPcrhRDumhdExrAc3eAs7E/cpm+KpqNudFUxtpNsVcHv5965
+ keKcvdWlFJyh6N67NY13ThQ1nSey2arrjRFIEaSeirKo5XiCWhhRMClyEtaGe+aAetUauA/88+l
+ dxTqCm47OaLJKZjsyPAAxFGLHnbRO6Pj1M47p3nRll2a3SyL
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Authority-Analysis: v=2.4 cv=L/2I0OT8 c=1 sm=1 tr=0 ts=6b24ce49 cx=c_pps
- a=UgVkIMxJMSkC9lv97toC5g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAyNCBTYWx0ZWRfX2wXso0IwAI+5
+ XaPA0fGS9kgnHicEH3TIMoIIs/hAZFwPPlJB6QSliokqxfHeZEIT9nYqSJBDkfg5nI4L8Ly34ag
+ zv1xsbjJb8WySuxfN5IhDMbT8z9xFLM=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAyNCBTYWx0ZWRfX1N2OjaEo83cx
+ 6Nu8/tpyPPPT0N3vLwKSi0mBjp7H2I//YpmzdGwdLzHZl8O05XJQUzqSn3SViLNbdIjOaM0ifUh
+ UyFptVJet8kzEWZleFiNCjgLROC8N/C+AqIOPAtWvBan7rii77vGwdbj21B4g4KuJ7WOhr1zxJ7
+ Vw67sJxBH1eiDzYbfcHM0egcWIg1z+4U7U5XUSCiHVYE8SJufLpEQ/PyFyFhgi5WW6YMIKN07Cr
+ bLq67v1q8FHnoy2x/T8POcQZ59/RdpLHo2CW93GVqX1nMsT+MUlFYKkzdtpNEam8bbyijX658v7
+ rd83m2XdE6QLxhEdHCVQS6HvRceNcLYc+AuS16nBjKwUzoYrN8lbgjvBhedGDYoAtOZzxfBib3D
+ qn0YbSfrkxGaNtaRDPyR+ti8MCElVf+PVsP/qd0oacK8EmLkH/dGPhSlioQ5ITFs+DDnYNDbug4
+ XgdQfRay8lIsol3rMrQ==
+X-Proofpoint-GUID: r_x0hx9pBQGlSL0nb8ULr0hnbF0uxZoq
+X-Proofpoint-ORIG-GUID: r_x0hx9pBQGlSL0nb8ULr0hnbF0uxZoq
+X-Authority-Analysis: v=2.4 cv=Aq97T+9P c=1 sm=1 tr=0 ts=6b24ce47 cx=c_pps
+ a=wEM5vcRIz55oU/E2lInRtA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8
- a=hhbnuJnC_PK6PaU8kYYA:9 a=QEXdDO2ut3YA:10 a=1HOtulTD9v-eNWfpl4qZ:22
-X-Proofpoint-ORIG-GUID: w6fx5G_lPY2TShl7GjCWyYTz3xuF2fuY
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAyNCBTYWx0ZWRfX1TI7oK3sm1qv
- KUKME0UVbnQUqzlkbsDJekftP574wpRxpJ1/k8NF3CuBv+ej6rYhKjCSJMh1XNpP6D0WN6/yQjT
- PSZeKRgYUlLIF7o9Lt1Al7Y69eZaesPZE7V4+mALsnh1c+XEpyAVdb0O7N0b/6okYZtXD/rO/ws
- 6LnWoTtIRaPVM2ly5YK1+B93ZEWVcLtx2vyRpcnK07I1v4mL4G01GLNv44EGvjC9jagaEyzPf5v
- pNekwpcHXzT695NISwYocGkzI/oO0+FECfsm3Nh13LJdOj7QkClOkf0OUbLOUNc6ExydnLkZDxp
- K5HYrnmcIH/Qa4VSot9eM9EgxVMqyol39oHR8A1lc5iOr/g1M/8v1ML/0XLS+s4EEWbkKzDUOpA
- AoLWNN9q1jGE5jkz5qufv5TV2dR5Laqpb3b55bCMjI3s0btrwmCf0b4cpMIxBPO/F1xQZTg8CI6
- rYURSiP965CkDuaxZyg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAyNCBTYWx0ZWRfX9dyiIClBHf82
- UnfZJzYUD7nNdR2Ehg+Pc9tNHkSXT0QQDx+XkI0qSaeMAI/oVbx3CBiInY+stFW46wLg15gw/Z6
- c7EFcCgzQY9tL5NUSM1jG9NIzBQhZ3A=
-X-Proofpoint-GUID: w6fx5G_lPY2TShl7GjCWyYTz3xuF2fuY
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8
+ a=QnswvV2fMJ7hIk_PukEA:9 a=QEXdDO2ut3YA:10 a=OIgjcC2v60KrkQgK7BGD:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_01,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 suspectscore=0 malwarescore=0 lowpriorityscore=0 adultscore=0
- clxscore=1015 bulkscore=0 priorityscore=1501 spamscore=0 impostorscore=0
+ priorityscore=1501 bulkscore=0 spamscore=0 suspectscore=0 lowpriorityscore=0
+ phishscore=0 malwarescore=0 impostorscore=0 adultscore=0 clxscore=1015
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180024
 
-The USB3 port of the dragonboard drives the onboard TUSB8040A hub with
-the AX88179 GbE controller and the PL2775 USB-SATA bridge behind it,
-but the controller is disabled and nothing describes the devices, so
-their reset lines float and their supplies are unmanaged.
+The primary USB port of MSM8974 - a Synopsys DWC3 behind the standard
+Qualcomm wrapper - is not described, so boards can only use the two
+ChipIdea controllers.
 
-Enable the DWC3 controller in host mode together with both of its
-PHYs, powered from the PM8941 L6 and L24 rails, and describe the
-onboard chain as device nodes under the controller: the TUSB8040A hub
-pair (with the EEPROM-programmed 0451:8041/0451:8043 IDs this board
-reports), the AX88179 on the DN2 port and the PL2775 on the DN0 port,
-each with its PM8941 reset GPIO, all powered from the always-on 3.3V
-carrier board rail, modeled as a fixed regulator. Both devices are
-SuperSpeed ones, so they are placed under the SuperSpeed half of the
-hub, where they enumerate. The remaining DN1 and DN3 ports go to the
-two Type-A receptacles of the USB3.0/RJ45 combo connector, describe
-them, so that the USB core does not treat them as unused.
+Describe the wrapper and the DWC3 core together with both of its
+QSCRATCH-controlled PHYs: the HS PHY at qscratch + 0x00 and the
+SuperSpeed PHY at qscratch + 0x30.
 
-The USB PHYs are the only users of L6 and L24, let them set the load on
-these rails. Configure the PMIC reset GPIOs the way the vendor kernel
-does (push-pull from VPH, medium strength) instead of relying on their
-bootloader state. The PM8941 GPIOs cannot be supplied from a 3.3V rail
-and a 1.8V level does not reach the high input threshold of the 3.3V
-reset inputs, so VPH is the only usable supply here. The pinctrl state
-sits in the controller node, as the hub reset line is shared by both
-halves of the hub, which would otherwise claim it twice.
+Both PHYs get the USB30 master clock, which clocks their QSCRATCH
+registers, and their reference clock: the HS PHY runs from the CXO,
+kept alive by an RPM vote, the SS PHY takes its reference from the
+pads, driven by the PMIC differential XO buffer (diff_clk), matching
+the xo and ref_clk clocks the vendor kernel hands to the DWC3 wrapper.
 
-The SuperSpeed PHY is required even for the hub's USB 2.0 half to
-respond: with the SS PHY left uninitialized the hub connects but never
-answers enumeration at any speed.
+There is no USB30 GDSC on this SoC; the controller and PHYs run from
+VDD_CX, which the vendor kernel keeps at the nominal corner while USB
+is active. Let the PHYs vote for it too, as they can stay powered
+after the controller drops its vote on runtime suspend.
+
+Like on IPQ806x, the PHY nodes overlap the QSCRATCH region of the
+wrapper. They cannot be children of the flattened DWC3 node, whose
+child nodes describe the USB devices behind it.
+
+Both PHYs must be described and initialized even for high-speed-only
+use: leaving the SS PHY dead does not just cap the speed, it confuses
+the upstream-facing state machine of at least the TUSB8040A hub on the
+APQ8074 dragonboard, which then connects but never answers enumeration
+in any speed configuration.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- .../arm/boot/dts/qcom/qcom-apq8074-dragonboard.dts | 172 +++++++++++++++++++++
- 1 file changed, 172 insertions(+)
+ arch/arm/boot/dts/qcom/qcom-msm8974.dtsi | 73 ++++++++++++++++++++++++++++++++
+ 1 file changed, 73 insertions(+)
 
-diff --git a/arch/arm/boot/dts/qcom/qcom-apq8074-dragonboard.dts b/arch/arm/boot/dts/qcom/qcom-apq8074-dragonboard.dts
-index d3ae6c6a6f83..96d8f7eb6e86 100644
---- a/arch/arm/boot/dts/qcom/qcom-apq8074-dragonboard.dts
-+++ b/arch/arm/boot/dts/qcom/qcom-apq8074-dragonboard.dts
-@@ -23,6 +23,56 @@ chosen {
- 		stdout-path = "serial0:115200n8";
- 	};
- 
-+	connector-0 {
-+		compatible = "usb-a-connector";
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@0 {
-+				reg = <0>;
-+
-+				usb3_p1_con_hs: endpoint {
-+					remote-endpoint = <&hub_2_0_port2>;
-+				};
-+			};
-+
-+			port@1 {
-+				reg = <1>;
-+
-+				usb3_p1_con_ss: endpoint {
-+					remote-endpoint = <&hub_3_0_port2>;
-+				};
-+			};
-+		};
-+	};
-+
-+	connector-1 {
-+		compatible = "usb-a-connector";
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@0 {
-+				reg = <0>;
-+
-+				usb3_p2_con_hs: endpoint {
-+					remote-endpoint = <&hub_2_0_port4>;
-+				};
-+			};
-+
-+			port@1 {
-+				reg = <1>;
-+
-+				usb3_p2_con_ss: endpoint {
-+					remote-endpoint = <&hub_3_0_port4>;
-+				};
-+			};
-+		};
-+	};
-+
- 	gpio-keys {
- 		compatible = "gpio-keys";
- 		autorepeat;
-@@ -50,6 +100,15 @@ mpss_region: mpss@ac00000 {
- 		};
- 	};
- 
-+	pwr_c_3p3: regulator-pwr-c-3p3 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "pwr_c_3p3";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+
- 	vreg_boost: vreg-boost {
- 		compatible = "regulator-fixed";
- 
-@@ -158,6 +217,15 @@ msm_keys_default: pm8941-gpio-keys-state {
- 		qcom,drive-strength = <PMIC_GPIO_STRENGTH_NO>;
- 		power-source = <PM8941_GPIO_S3>; /* 1.8V */
- 	};
-+
-+	usb3_dev_reset_default: usb3-dev-reset-state {
-+		pins = "gpio6", "gpio9", "gpio10";
-+		function = "normal";
-+		drive-push-pull;
-+		bias-disable;
-+		qcom,drive-strength = <PMIC_GPIO_STRENGTH_MED>;
-+		power-source = <PM8941_GPIO_VPH>;
-+	};
- };
- 
- &pm8941_lpg {
-@@ -288,6 +356,7 @@ pm8941_l5: l5 {
- 		pm8941_l6: l6 {
- 			regulator-min-microvolt = <1800000>;
- 			regulator-max-microvolt = <1800000>;
-+			regulator-allow-set-load;
- 			regulator-boot-on;
+diff --git a/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi b/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi
+index e405cf754c57..75ef02f2a675 100644
+--- a/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi
++++ b/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi
+@@ -497,6 +497,79 @@ saw3: power-manager@f90b9000 {
+ 			reg = <0xf90b9000 0x1000>, <0xf9009000 0x1000>;
  		};
  
-@@ -389,6 +458,7 @@ pm8941_l23: l23 {
- 		pm8941_l24: l24 {
- 			regulator-min-microvolt = <3075000>;
- 			regulator-max-microvolt = <3075000>;
-+			regulator-allow-set-load;
- 			regulator-boot-on;
- 		};
- 	};
-@@ -477,3 +547,105 @@ &usb_hs2_phy {
- 	extcon = <&smbb>;
- 	qcom,init-seq = /bits/ 8 <0x1 0x63>;
- };
++		usb3: usb@f9200000 {
++			compatible = "qcom,msm8974-dwc3", "qcom,snps-dwc3";
++			reg = <0xf9200000 0xfc000>;
++			interrupts = <GIC_SPI 131 IRQ_TYPE_LEVEL_HIGH>,
++				     <GIC_SPI 180 IRQ_TYPE_LEVEL_HIGH>,
++				     <GIC_SPI 133 IRQ_TYPE_LEVEL_HIGH>;
++			interrupt-names = "dwc_usb3",
++					  "pwr_event",
++					  "hs_phy_irq";
++			clocks = <&gcc GCC_SYS_NOC_USB3_AXI_CLK>,
++				 <&gcc GCC_USB30_MASTER_CLK>,
++				 <&gcc GCC_USB30_SLEEP_CLK>,
++				 <&gcc GCC_USB30_MOCK_UTMI_CLK>;
++			clock-names = "cfg_noc",
++				      "core",
++				      "sleep",
++				      "mock_utmi";
++			assigned-clocks = <&gcc GCC_USB30_MOCK_UTMI_CLK>,
++					  <&gcc GCC_USB30_MASTER_CLK>;
++			assigned-clock-rates = <60000000>, <125000000>;
++			resets = <&gcc GCC_USB_30_BCR>;
 +
-+&usb3 {
-+	dr_mode = "host";
++			power-domains = <&rpmpd MSM8974_VDDCX>;
++			required-opps = <&rpmpd_opp_nom>;
 +
-+	pinctrl-0 = <&usb3_dev_reset_default>;
-+	pinctrl-names = "default";
++			phys = <&usb3_hs_phy>,
++			       <&usb3_ss_phy>;
++			phy-names = "usb2-phy",
++				    "usb3-phy";
 +
-+	#address-cells = <1>;
-+	#size-cells = <0>;
++			snps,dis_u2_susphy_quirk;
++			snps,dis_enblslpm_quirk;
 +
-+	status = "okay";
-+
-+	/* TI TUSB8040A four port hub */
-+	hub_2_0: hub@1 {
-+		compatible = "usb451,8043";
-+		reg = <1>;
-+		peer-hub = <&hub_3_0>;
-+		reset-gpios = <&pm8941_gpios 6 GPIO_ACTIVE_LOW>;
-+		vdd-supply = <&pwr_c_3p3>;
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@2 {
-+				reg = <2>;
-+
-+				hub_2_0_port2: endpoint {
-+					remote-endpoint = <&usb3_p1_con_hs>;
-+				};
-+			};
-+
-+			port@4 {
-+				reg = <4>;
-+
-+				hub_2_0_port4: endpoint {
-+					remote-endpoint = <&usb3_p2_con_hs>;
-+				};
-+			};
-+		};
-+	};
-+
-+	hub_3_0: hub@2 {
-+		compatible = "usb451,8041";
-+		reg = <2>;
-+		peer-hub = <&hub_2_0>;
-+		reset-gpios = <&pm8941_gpios 6 GPIO_ACTIVE_LOW>;
-+		vdd-supply = <&pwr_c_3p3>;
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		/* Prolific PL2775 USB-SATA bridge on the DN0 port */
-+		device@1 {
-+			compatible = "usb67b,2775";
-+			reg = <1>;
-+			reset-gpios = <&pm8941_gpios 10 GPIO_ACTIVE_LOW>;
-+			vdd-supply = <&pwr_c_3p3>;
++			status = "disabled";
 +		};
 +
-+		/* ASIX AX88179 USB-GbE controller on the DN2 port */
-+		ethernet@3 {
-+			compatible = "usbb95,1790";
-+			reg = <3>;
-+			reset-gpios = <&pm8941_gpios 9 GPIO_ACTIVE_LOW>;
-+			vdd-supply = <&pwr_c_3p3>;
++		usb3_hs_phy: phy@f92f8800 {
++			compatible = "qcom,msm8974-usb-phy-hs";
++			reg = <0xf92f8800 0x30>;
++			clocks = <&gcc GCC_USB30_MASTER_CLK>,
++				 <&rpmcc RPM_SMD_XO_CLK_SRC>;
++			clock-names = "core",
++				      "ref";
++
++			power-domains = <&rpmpd MSM8974_VDDCX>;
++			required-opps = <&rpmpd_opp_nom>;
++
++			#phy-cells = <0>;
++
++			status = "disabled";
 +		};
 +
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
++		usb3_ss_phy: phy@f92f8830 {
++			compatible = "qcom,msm8974-usb-phy-ss";
++			reg = <0xf92f8830 0x30>;
++			clocks = <&gcc GCC_USB30_MASTER_CLK>,
++				 <&rpmcc RPM_SMD_DIFF_CLK>;
++			clock-names = "core",
++				      "ref";
 +
-+			port@2 {
-+				reg = <2>;
++			resets = <&gcc GCC_USB3_PHY_BCR>;
 +
-+				hub_3_0_port2: endpoint {
-+					remote-endpoint = <&usb3_p1_con_ss>;
-+				};
-+			};
++			power-domains = <&rpmpd MSM8974_VDDCX>;
++			required-opps = <&rpmpd_opp_nom>;
 +
-+			port@4 {
-+				reg = <4>;
++			#phy-cells = <0>;
 +
-+				hub_3_0_port4: endpoint {
-+					remote-endpoint = <&usb3_p2_con_ss>;
-+				};
-+			};
++			qcom,rx-eq = <3>;
++			qcom,tx-deamp-3_5db = <22>;
++
++			status = "disabled";
 +		};
-+	};
-+};
 +
-+&usb3_hs_phy {
-+	vdda1p8-supply = <&pm8941_l6>;
-+	vdda3p3-supply = <&pm8941_l24>;
-+
-+	status = "okay";
-+};
-+
-+&usb3_ss_phy {
-+	vdda1p8-supply = <&pm8941_l6>;
-+
-+	status = "okay";
-+};
+ 		sdhc_1: mmc@f9824900 {
+ 			compatible = "qcom,msm8974-sdhci", "qcom,sdhci-msm-v4";
+ 			reg = <0xf9824900 0x11c>, <0xf9824000 0x800>;
 
 -- 
 2.47.3
