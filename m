@@ -1,110 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797594488;
-	b=cbc1twM0IN4yPI0emWSnlKy3He57DXucZY3706d3V/aYK3Dtc59FifQOINxd2WiAQgje
-	 ITSTO44QYbK92rWby4exycL15cdiRnVksLg1JObOlVXP1AFvkMWsJbeISrIPueFg8rO0N
-	 0nZTFx869hWgA5rNlQtYxJgai+8brjyjAnpOxVS39BCDZF9WZ8f2mChIMmZInPRsFDhGc
-	 OoUBttb1mJQGS/Dt9rzENpe5IOeZyrHuGPStMXHZleRSe5/YkOCFr21v+hQUoLB/i4awL
-	 B5ehHfMFV+p0x9u21O8g0JQdYmsea0pOhx5cGFqq6mZqOzjyjEKP9t6kBvkW+kq2KMA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797594488;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=9aCZUGHg24Yom94hlnszRW9QVWqZSS0CHruNfoZybR0=;
-	b=uwwiUIdkCmIOXUpTyF2OGueh6BMJ9T38v6bSw54dbYI5sdrqu/niuCDjz72459QvoHUC
-	 H5XnwOVISlB5EHuiR36OoRcF1MVPYXIBQdCKCRiaghmEDlgxInnVpZHQHyVk/BvJu1o37
-	 H/j9S0+CdnO11kW0VpiKpwtuDrHyA9UwiTYWjZtSI61/g5r63QE4ysTtaXqSyJGfiljnO
-	 S9jNJkpM/hfZ2+wT0Swd65IcwkPfuhF5a75f08S9FMZWnuyidkSy+PypoxNG/OC1kpd7G
-	 b3PblfdA2/AFEnzjWHTiTR6qaeE1g1+wGDC33Wtcq3T8OHmOQoi0NGLzJzOc31IFSRQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=cb1bEDAs;
-	arc=none smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797594675;
+	b=13Tbe+zdZ3eoFwQkp1kkhWxJVuUj393Rgvj5csvOcUaXxEIDN5rVjTDETY63mFSF5iXj
+	 b/JH6nvyNDvirSQ2m69WNJ1NuOXYleDJG8BPoYVfiB70RUgsMWWq5WiAmESxK45eiUsuz
+	 koEyHnJ1kkbsu2Ef6Ln4OvN+QffN0xTDGP76SxsQmnEFbKo/MXIgdtc2FfZIFo4pcjt1a
+	 arImPtZw4dtuxBYvAWI6v/VjTHfs5tBVkOgTfZL+SyfWySyqx4drBFKP6XfE2o4PrgRku
+	 VFH+3zRzGUUHEubeelwiGQkXwISNTq++vtWutOof9LbuHA4pGY03nmKE4eeHlZ+JIAw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797594675;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Q0NCdWPSqkWngDyNdbSCbETSeSTihPlw8NasmNQRoPE=;
+	b=nJimqQk1KIa+j0ecbV6O3JpfuQllwpa41dn2LcK4PzXq43G2mAGlvOHv5t2VImVaLa2e
+	 NxmfQg4q9XWAEpRmjMEHw4GhJnwafRhYPqVEB8nay/l048zbRZJXBSEKzsb/0y6/cY0m4
+	 kP4gumlO656HSS8oFCjxrwQGdHlok6mEj/L6T4mzH5AKvFQnkc0HvUMcagtbDnhnIWPOL
+	 8b791t3csOqlnjfq95tDbUk4tr0fG1cX3dRARNaa34RJm/YAsiR8IeJtmNc97MhTcD3gq
+	 7rpBYblERlyd1PdUt1p6iCf+X0KOmalG7suhETcxGOTTb/bV/NsWEMtQeULwVK97baw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kbbk+kmk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9A3C606A32D;
+	Fri, 18 Dec 2026 11:51:15 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kbbk+kmk
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797594675;
+	b=Q1Nc9ApvTBUsaQ7CpmppaPQqLcSpSK+lMnpUBnM+wZzByR0bGIeMQxvPZ9EJ1cnItQGB
+	 1K8F9CTUPi8MVcBJ0TyyAFzp90LDhkiaWeh1obDKD5gpBGCp6v1jNocLFiiAVu2NjxzVe
+	 MRK1vy+/zunxH6/aCoFmflptQbWRVG6l4+0CVqogtM6EuKVDjfnLS0uG7FGjWoRAvxUcp
+	 una9KE56k2kJpCUA/PZ3N55kB+TYeBeRFmP57U/8fubAkerOsFMO1cbaAPwVmuz1Ykxxx
+	 szosqHhAGYW7oK8VsztSZQ7oxNX9UKBo29NILwclaeSN81qmVNvVgmbcfsSSOU90VGw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797594675;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Q0NCdWPSqkWngDyNdbSCbETSeSTihPlw8NasmNQRoPE=;
+	b=m2dkVRoCVgaxx7+xbE+n1iOPw3Lm8WZmdHk0RPGXiDNfuVnKSvsHe+CyOBiJ1dbVPub7
+	 kndJ3jVDIjXcfoWnWskFtJ17gSRoSoJgUIHfRE5SF4O7K5AkSnzfPlRyvAXz9CjV3OBot
+	 d+rkaBxez8szX1CORJBCsgj4v61O8iRkURtCKNagc39uo5iaQT7pPJYrDbsqOAIxHGJhc
+	 VZ0kOvpkLXl/TItIr5PjeXt2bR+TrXnALqR4T6u0WhLa7q9xY0vG1ZFc+hBTuJnHtVs7V
+	 amkugnpTH28jAKSNHBaIjqV7XMlURnIiANt6op2Hdtf4BcYWPf0oBiVozFZRyaeItLw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2385F606A32E
-	for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 11:48:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2385F606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=cb1bEDAs
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6c7f70dd51aso2627070a12.3
-        for <linux-arm-msm@vger.kernel.org>; Fri, 18 Dec 2026 03:48:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797594486; x=1798199286; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9aCZUGHg24Yom94hlnszRW9QVWqZSS0CHruNfoZybR0=;
-        b=cb1bEDAs9/YoCVdxTgndZmK5MC3yN9adyuDRYLDnJTn85+gFBEVxehPnSeg1ggg9QT
-         gP1QwsuQEEe7FzyCmGVtf5yUxp3yZp02UZ3cwvB4ldxxk10GVk1bltNPYJ8+ZYUaunx9
-         z4qWBp1g8w+yQ/74Dngj40O9zY4tjGPKtuTavb91RhYMl1wZSLdaHHKudtBMSDbi2Oxu
-         dgOGtq9z6XFm3eWv8rRqBBLgK5PIC5IRgFcQa6L1SelGiGGkDbWYpGr+vuSrHEyMC4MX
-         wjDO4hb4cgdZJmgibccIG2X+F/7IFLYd8faeSuLr27lhq2wZQ0170SOL2f0EtfOQhQxb
-         Jm0w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797594486; x=1798199286;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9aCZUGHg24Yom94hlnszRW9QVWqZSS0CHruNfoZybR0=;
-        b=C+r38z84bYwBdeKiomtqyhftrBTHNWif3a7pfiwzceYsd91RGpGDPH3jLf8wN2srnP
-         gdRwPFJ5Ue+8mJRtf6qx4naG4iK4X1CGKXYm/OFoU0xoui8wWpBtMe0Tye5meUIq5WbI
-         XFqJnixW4kLQW8VmTlAZX+ChqeRx5xn73kr6qMSqDUkVeSujEI6Fh7AEBaq67Sqvrv6f
-         dnduBE2e5Ju2byF53YEhM0+c7WmoXP7dEf45jGZVbIcn/Ro5pTAu7DalhmnqMxRYoBIg
-         MNhR/ROmTGl+x1lvqEAvmx1K+V1UWx/6r86jwcwWfVLM/8szYBqFChSDy2s2RSBs7x00
-         oT5g==
-X-Forwarded-Encrypted: i=1; AL+hErGgFYEa93QhmeN9LJS8zc01jUNP8/yK4RYrK0yP3f1S4u2FNNCGD7t7OXotPxLl7w86W5AMvCGW+ife2FQh@vger.kernel.org
-X-Gm-Message-State: AB4q+uHp3Lz9zU24YW5OdaDD9UTwJWH8GYAXbY9s6XCoynyuE5Sa6l/I
-	R/duu4n1q5r6wxvtuXI7a4uubVr96LTCkJ5NgWj5DzGg6cLg0sTVqjM5LmaaDpjx4A==
-X-Gm-Gg: AZFdTZc+vnM1HA7ZqVgL9w3BIuD8v1bpktQ5KgUaNHiTz4WxWYwwzVsvgfbxIcIH1UF
-	haaSvGgEntbafKjewz1lbjTohTcdQuEA2TBcSk2SqfDYDAA7pnT4otIV6wczM3/UWLahYe4Rk35
-	ujOKcVydqvp4Pm3uFnMl4L45qPR3we//ZfPOjjG9oS7yQWyArFZW5PXWYHm9NwRFDJOwYKcSQka
-	A6SXAdAzeox7sae4JXD+EUn7o49YSy8JviovkDz/6oJ6e9tEJwJ0ABnTeBP90b95Zq5NNKrQ0Lm
-	UBiDtTT0P9PLJ1UBcq1vdmXw2ueHuc97vhRZpEOM+Dwpe5/LMU71lrJiskLFPPoM412qDObszVX
-	lxu5/OqkPWRNuE4lKjtXrjsQZUvJGtKtTk0L3w6B7u6HGvHOiOo4wEucg/WLWAyr3SlhuxPWgVD
-	aCvWjmfXF4vsyekzZWYVhJppkzt8L3AVLZLEG2bRp0kwjzRlw+voQKF9xERwDay5u9VKON67SlV
-	mwUjoq58gtN0cMhMByONSAIGY8anWTNkLj4eBBvcrFg180ExEx+azkKQWSz4DThUuE+Rx/y81CH
-	hi005wfvxzXENyuYiaZ34Eyr/QxfSWfBA9A7+M8nvkCaMzReFDnrYlth72utLqaa6H+VdDhIedq
-	IS4xq50Qbdn+kC+fWjxKhfU7wveOhE4wfHNKNabbRhXlaLx2Kxj9DqMyHic7tyQHCLc77/RBrPE
-	qVp/BsoMwrPw0pAaQvjXCBmDU/ZQJfTUTOPFI/5TmDoDxo9uI4nvTWalt9h1ZPSoFNyw7KJGVUe
-	jTthBeL4EBOCzaDJbSWIBglnMr4xYloSNE7W4j1xWdovXjPsZyePJH2B+KeVVLGWvoXu+QlC1jZ
-	xDc9/GdUv4BxKpNAPuPpFzRJD4siYStOTW8OHKX0D1I54frgcATeWJNF
-X-Received: by 2002:a05:6402:1d53:b0:6c6:2dec:7013 with SMTP id 4fb4d7f45d1cf-6cb34d8fd0dmr3159062a12.7.1797594485696;
-        Fri, 18 Dec 2026 03:48:05 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([185.152.144.124])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805650e7asm3814084a12.7.2026.12.18.03.48.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 03:48:04 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: george.moussalem@outlook.com
-Cc: johannes@sipsolutions.net,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	jjohnson@kernel.org,
-	andersson@kernel.org,
-	konradybcio@kernel.org,
-	linux-wireless@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	ath11k@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	vignesh.viswanathan@oss.qualcomm.com,
-	varadarajan.narayanan@oss.qualcomm.com,
-	linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH ath-next 15/16] wifi: ath11k: define userPDs for QCN6122
-Date: Fri, 18 Dec 2026 12:48:05 +0100
-Message-ID: <20261218114805.1395321-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20260923-ipq5018-qcn6122-mpd-v1-15-86729521a75c@outlook.com>
-References: <20260923-ipq5018-qcn6122-mpd-v1-0-86729521a75c@outlook.com> <20260923-ipq5018-qcn6122-mpd-v1-15-86729521a75c@outlook.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id E51AB1F000DA;
+	Fri, 18 Dec 2026 11:51:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797594675;
+	bh=Q0NCdWPSqkWngDyNdbSCbETSeSTihPlw8NasmNQRoPE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Kbbk+kmkLyMyyJAhLi81cfgJnafDh0sflt3arRR5gJ21s15EToq03o0TN4iGm24Ec
+	 8bOAWM3Jfpce6guTpYQhLcaPSIy5EkKfCBKke89CaODJ+xe1K9V7GqJ+HyO10heuhG
+	 s/KEmLqeTnmTw9RMyIC0twSGerBZ2zXhMjyQKsMWn/eUNsmDvlz7Oo6pcnfTGxO4Vv
+	 zy83J4Ksh6NLifbXRS+wR+mUHjFiL8HP/9EEVuIivst+V5lj3EAbKaPKhG+PMrbuiY
+	 Qi3StxoeOZnGK4DgaVwrNd9l0Uf1LmxWXjT0EQ3CDbiqkcrZ6iBE4E4R1/MWSpqNN8
+	 J8CI7fU2eizBA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 41D6B55294;
+	Fri, 18 Dec 2026 11:51:14 +0000 (UTC)
+From: Alexandru Marc Serdeliuc via B4 Relay <devnull+serdeliuk.yahoo.com@kernel.org>
+Date: Fri, 18 Dec 2026 12:52:18 +0100
+Subject: [PATCH] misc: fastrpc: Do not let userspace request a privileged
+ process
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -114,35 +83,88 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261218-b4-fastrpc-privileged-v1-1-6e57a7b9b221@yahoo.com>
+X-B4-Tracking: v=1; b=H4sIAHEeJWsC/x3MQQqAIBBA0avErBtIK4uuEi2sxhqIkjEkkO6et
+ HyL/xMEEqYAQ5FAKHLg68xQZQHLbs+NkNds0JU2SiuDc4POhlv8gl448kEbrdg5qvu+NdrMNeT
+ WCzl+/u84ve8HvWAsimcAAAA=
+X-Change-ID: 20261216-b4-fastrpc-privileged-7fe3885626b3
+To: Srinivas Kandagatla <srini@kernel.org>, 
+ Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, Arnd Bergmann <arnd@arndb.de>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Thierry Escande <thierry.escande@linaro.org>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ stable@vger.kernel.org, Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797594738; l=2250;
+ i=serdeliuk@yahoo.com; s=20240326; h=from:subject:message-id;
+ bh=XIXhVZa3IGOxRuZBJlnnYYzU6FHUIfDRT3RVrQimxsk=;
+ b=U6sf8GmKS8txad5KtBtKWgXT5b/2uRm07lfLz4T5WeMnUkKjrTzUMNaW0+XHofPv5YoNBCYAq
+ UQ3kQTHPdrPCgZAbTPpsw9mS53Qa+MdEHJxR/bTIrc+IYjjVqPEP35L
+X-Developer-Key: i=serdeliuk@yahoo.com; a=ed25519;
+ pk=aWyveUE11qfDOOlRIFayXukrNn39BvZ9k9uq94dAsgY=
+X-Endpoint-Received: by B4 Relay for serdeliuk@yahoo.com/20240326 with
+ auth_id=147
+X-Original-From: Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
+Reply-To: serdeliuk@yahoo.com
+Content-Transfer-Encoding: 7bit
 
-On Wed, Sep 23, 2026 at 04:05:21PM +0400, George Moussalem wrote:
-> On IPQ5018/QCN6122 boards, the default mapping is as follows:
-[ ... ]
-> Root PD +---> User PD 2 ----> QCN6122 5G/6G Radio on PCIe rail 1
-[ ... ]
->           +-> User PD 3 ----> QCN6122 5G/6G Radio on PCIe rail 0
+From: Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
 
-This is only the firmware's fallback, with reset GPIO 18 for userPD 2
-and GPIO 15 for userPD 3, used when the host writes no userPD boot info
-(SMEM item 507) before the rootPD starts. Nothing in this series writes
-it, so a QCN6122 wired differently cannot be described by any userPD
-choice. In OpenWrt's qualcommax DTS, CMCC RAX3000Q, Mercusys MR80X v2
-and TP-Link RE700X have it on PCIe rail 1 with reset GPIO 27, and the
-RE700X DTS notes that without the record its QCN6122 userPD stalls in
-the firmware watchdog.
+When userspace creates a process on the DSP with
+FASTRPC_IOCTL_INIT_CREATE, the driver copies the attribute flags from
+the request and sends them to the DSP unchanged.
 
-> +	case ATH11K_HW_QCN6122_HW10:
-> +		if (userpd_id != ATH11K_AHB_USERPD_ID_2 &&
-> +		    userpd_id != ATH11K_AHB_USERPD_ID_3)
-> +			return -EINVAL;
+One of these flags is FASTRPC_MODE_PRIVILEGED. It marks the new process
+as privileged, and the DSP firmware gives such a process more rights
+than a normal one. Because the driver does not check the flags, any
+user who can open the fastrpc device can ask for a privileged process.
 
-OpenWrt writes the version 1 record from qcom_q6v5_mpd's ->load() op
-out of a boot-args array (your "remoteproc: qcom_q6v5_mpd: add support
-for passing v1 bootargs"). Here the rootPD is booted on the first wifi
-probe (ath11k_ahb_configure_rproc(), patch 3) and the record covers all
-userPDs, so a fix needs each QCN6122's PCIe rail and reset GPIO in the
-binding and one writer of the record before that rproc_boot().
+The flag is meant to be set by the kernel. Qualcomm's userspace library
+(github.com/qualcomm/fastrpc) never sets it and notes next to it that
+the attribute "will be populated in kernel". This driver has no policy
+for it, so clear it on every request.
 
-Julius
+No current user is affected. The library does not set the flag, and
+hexagonrpcd passes 0 in the attributes. The change only clears the flag
+and does not refuse any request, unlike commit bab2f5e8fd5d ("misc:
+fastrpc: Restrict untrusted app to attach to privileged PD"), which was
+reverted because it broke hexagonrpcd.
+
+The same problem was raised in the review of the accel/qda driver.
+
+Link: https://lore.kernel.org/all/ee38ceff-cd30-4e9a-aa22-79fd5e5463cb@oss.qualcomm.com/
+Fixes: d73f71c7c6ee ("misc: fastrpc: Add support for create remote init process")
+Cc: stable@vger.kernel.org
+Signed-off-by: Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
+---
+ drivers/misc/fastrpc.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
+index ca5af64f393155dade934aaf410571e2ccc76d6e..c8e942974459d369432ead12fd1fd23f4d176615 100644
+--- a/drivers/misc/fastrpc.c
++++ b/drivers/misc/fastrpc.c
+@@ -1692,6 +1692,12 @@ static int fastrpc_init_create_process(struct fastrpc_user *fl,
+ 		goto err;
+ 	}
+ 
++	/*
++	 * FASTRPC_MODE_PRIVILEGED must be set by the kernel, not by the
++	 * caller. The driver has no policy to grant it, so always clear it.
++	 */
++	init.attrs &= ~FASTRPC_MODE_PRIVILEGED;
++
+ 	if (init.attrs & FASTRPC_MODE_UNSIGNED_MODULE)
+ 		unsigned_module = true;
+ 
+
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261216-b4-fastrpc-privileged-7fe3885626b3
+
+Best regards,
+-- 
+Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
+
+
