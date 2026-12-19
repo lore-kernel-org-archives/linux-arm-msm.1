@@ -1,54 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797693280;
-	b=3k09vxYPfwHgoCkN5IDoQht/MeR6nPpg0nvmI/vLPUpGrti+TUa2Xb3e1cXHc5NspiPd
-	 k19zhsL9SJ2LcUL9Ig0XxRwCjgSQLn2kyP/VTOF3Jhfl+kBUaef2wITbk+K81qIcM6hOi
-	 +ID3uQqqqjKOQnwaFESNDd+Ce6Kj5ncZLnB9JZL6bDVHdlDgJbc2IsbeIlaLSKhOYFlBg
-	 XUJ4nhrcNRQyDaZMw/LdcbOAV1+pNOPKGzNyzbVIQnbFc2XV87v+QPyIrM59yRy1R5o5l
-	 tPMRIhj/ZmEqkbaweriC9+RO9zJ9G5ODzEiAfF+qumVFd8vuqrhtlYDTR9Uct28+6WA==
+	t=1797693327;
+	b=X6lv5onXYCh8L40qq+ITFIQv1D4T7s7sosInSDF5OsNstChGt1IqOz1CXvMdWmqNUi5I
+	 llkxEWAGB/egBQQwTp5zltgsONReufO7HclFwWphglIIHaLgbFN+E+gkjN4Utk/BGSQZG
+	 g5M8nq58zzkN3jgZBhYcjJt31JG6WwMN0dntBsGF8ghTrUIIgcRG3q9/6XSXMTRGTuc8Y
+	 P4w3P5yYNSKRAZzSly/OnMsvHmj1fxUcXitrm6fMt3LYlVsT0TMJOX1zo97hn8SL86nwc
+	 MFBCCsia+up3icCsKHtr/WfzzLqqw3wCoQkKr0szdyBmAJgXnFsj6aWAqlGE+yqhXEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797693280;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=LYRwPwSNxkgTCLFp564ER4TElk+lS948BC5XlACHZ7g=;
-	b=QZdXaFEpVLZ2jUGYmxyElJ5zNkKRR02oIRPkZh+xwOkmVQlGL2rH4ezbWMT2fAm8lw2W
-	 dOD1B1TJKVGrhArOd7qC2XPTTTIUAIljj+j/OJeqkir1mEtBGqQqZJciprSbv1C6uvoyO
-	 qst65zbMClricqU+N02bya2McWs4iXQ1ym7kU9qevL1S7HwuSOXS2ZEKR8t0stg07dBu4
-	 4jZdwzx8i61CxM+ZtEKk8GL0ZK/p1eseoHtF8nsW+tYOzre1J09DQg41lTItHln5ic9XR
-	 8eou4PqkBxWO/Hf6iV6sgInL3FlrlDSkWfd0M3U1B/fUkebBq3N+rfehNQ5K+F7eqFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797693327;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Gmgx+XR321lcemYtCGF8gCUwZCKIpoJIazs/Wb3jFy4=;
+	b=CJTIXkjamqhq4YnpZyFkPKG6rUUKU480Cn9EI/jsPhPA/v+w9nMAYrmCwp9Ta3bRoIiR
+	 LBaeiWF1aqfBlSMT1sI0iJURjk89U+uuP4eSahqUGqsv4G3g/P9EoT0vjbxdUPIQDXG3K
+	 FFgovcg1EZ1Cl6MUXDySKFwtFEpu9u2G1dCnELLM+5kFBunlh9pa9W2wAHy3YubUnHo0y
+	 6TWM5Ofl3QPiaWzEN1k61DAiH2Sc5bzVriy86j5gCUNEOLltsAUyT1gky4k7XxZzsox33
+	 CMgac9Diw5SFuu+MY+GVB4WUP9h5KVrqF5lp6hYWBvmVrf4WD3gFJqSnzlyrrSJP/2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=softbase.tech;
 	spf=pass smtp.mailfrom=softbase.tech;
-	dkim=pass header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=EM3X1uEO;
-	arc=none smtp.remote-ip=185.70.43.170
-Received: from mail-43170.protonmail.ch (mail-43170.protonmail.ch [185.70.43.170])
+	dkim=pass header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=okHOdc2b;
+	arc=none smtp.remote-ip=109.224.244.108
+Received: from mail-244108.protonmail.ch (mail-244108.protonmail.ch [109.224.244.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94069606A332;
-	Sat, 19 Dec 2026 15:14:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94069606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0856606A332
+	for <linux-arm-msm@vger.kernel.org>; Sat, 19 Dec 2026 15:15:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0856606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=softbase.tech
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=softbase.tech
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=EM3X1uEO
+	dkim=pass (2048-bit key, unprotected) header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=okHOdc2b
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=softbase.tech;
-	s=protonmail; t=1797693277; x=1797952477;
-	bh=LYRwPwSNxkgTCLFp564ER4TElk+lS948BC5XlACHZ7g=;
-	h=From:Date:Subject:Message-Id:References:In-Reply-To:To:Cc:From:To:
+	s=protonmail; t=1797693324; x=1797952524;
+	bh=Gmgx+XR321lcemYtCGF8gCUwZCKIpoJIazs/Wb3jFy4=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
 	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=EM3X1uEO/nwK5XhbZzSWqdJufgrbzMIQdA/cGYU1OGMfAk1XULS70C5DcuUFgYAOz
-	 N8As1brPI7LSbxYhFpJluWClQSZoVyIIjjUjbvnPgZ7GbRhPW7Ckdx6VePj8LNL4w0
-	 8GXpsD/0IRzEJvHWsVczmyHdMPp2/97HJa71Bbu/U4OjBB/ddWFiUk6d93QQvOJxi+
-	 o3S1zlR+SSrUOY6NNR+HafE2BDN6bfCWbyFa5xZRSWe08IJZHI+4CMxgDS//BizJvV
-	 Lrcqp4DZ6tj0YYNFVHQ2nZCrg3VOhLwqcxNxL+X6mQweAdTNT/8FbFPwkajy5olnL8
-	 n8jIw+1ZHmuAw==
-X-Pm-Submission-Id: 4js7NR5bFZz2ScNw
+	b=okHOdc2bFG1wsQJLUeWR28y4t0YPZ9p9PgnJz+Q693jpIVDxzNq9r3Ujp6dDYokPG
+	 OguKg742gEdyQSwW1evPq+mO4a0GDkUpsM09FsUMgARiV6mT/+XD7wQpI0CMvuGluX
+	 EUd0Gg1XWfsKoTMsnrT0TKwtiOE1cX0rL7qoGn12Gx4zrGVWeeVLuFpSaj955zi4od
+	 k2u3g04n36lljUvzrKidIVxwPKKYtQ1guvRC0Ac5/BTmvn4c8ojzU2p7E0SY3ozFkC
+	 QnjTAPqjyGuBUlX4J86FKCBTUXzUgh+7BDKgllfzhLse1DIsN1+lfuKn6SqWg5fFr+
+	 Cl1RLx5Cr80pw==
+X-Pm-Submission-Id: 4js7PP0VGMz2SchD
 From: "Beat M. Liechti" <beat@softbase.tech>
-Date: Sat, 19 Dec 2026 16:14:21 +0100
-Subject: [PATCH v4 3/3] drm/msm: drop the CTM modeset hack from
- msm_atomic_check()
+To: Zhongyuan Zhang <zhongyuan026@gmail.com>
+Cc: dmitry.baryshkov@oss.qualcomm.com,
+	robin.clark@oss.qualcomm.com,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org
+Subject: Re: [PATCH v3 0/2] drm/msm: fix CTL/LM swap on color management changes
+Date: Sat, 19 Dec 2026 16:15:20 +0100
+Message-ID: <20261219151520.13364-1-beat@softbase.tech>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <CAOE8VumgR-7WaFxHutRsLMnrHkKZKJQYLHw94CNzZkhiKssLQA@mail.gmail.com>
+References: <20261211065643.14520-1-beat@softbase.tech> <20261211070234.15862-1-beat@softbase.tech> <CAOE8VumgR-7WaFxHutRsLMnrHkKZKJQYLHw94CNzZkhiKssLQA@mail.gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -58,79 +67,24 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-dpu-no-resource-swap-v3-v4-3-bc2ca86ca387@softbase.tech>
-References: <20261219-dpu-no-resource-swap-v3-v4-0-bc2ca86ca387@softbase.tech>
-In-Reply-To: <20261219-dpu-no-resource-swap-v3-v4-0-bc2ca86ca387@softbase.tech>
-To: Rob Clark <robin.clark@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Federico Amedeo Izzo <federico@izzo.pro>, 
- Zhongyuan Zhang <zhongyuan026@gmail.com>, 
- Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>, 
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- "Beat M. Liechti" <beat@softbase.tech>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
 
-msm_atomic_check() forces a modeset, and sets allow_modeset on behalf
-of userspace, whenever the CTM property of a CRTC is set or cleared.
-This was added so that DPU could reserve DSPP blocks for the CTM.
+Hi Zhongyuan,
 
-DPU is the only msm display driver that exposes color management, and
-dpu_crtc_check_mode_changed() now requires a modeset whenever DSPPs
-become necessary, for both CTM and GAMMA_LUT. The generic check is
-therefore redundant. It also forces needless modesets when the CTM is
-cleared, or toggled while a GAMMA_LUT keeps the DSPPs reserved, and it
-overrides the userspace decision about modesets.
+thank you for the thorough retest, and for the correction about the
+TEST_ONLY commits.
 
-Remove it, as the FIXME suggested. Commits that set the CTM on a CRTC
-without reserved DSPPs and without DRM_MODE_ATOMIC_ALLOW_MODESET now
-fail with -EINVAL instead of silently becoming a modeset.
+That rejection is expected: without a LUT or CTM the CRTC has no DSPPs
+reserved, and reserving them needs a modeset. Falling back to applying
+the color in the compositor is the right reaction. I mention this in the
+cover letter of v4, which I have just sent:
+https://lore.kernel.org/r/20261219-dpu-no-resource-swap-v3-v4-0-bc2ca86ca387@softbase.tech
 
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Tested-by: Zhongyuan Zhang <zhongyuan026@gmail.com> # SM8550 (Xiaomi 13 Ultra), DSI cmd + DP
-Tested-by: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com> # SM8250 (Xiaomi Pad 6), DSI + DP
-Assisted-by: LLM
-Signed-off-by: Beat M. Liechti <beat@softbase.tech>
----
- drivers/gpu/drm/msm/msm_atomic.c | 17 +----------------
- 1 file changed, 1 insertion(+), 16 deletions(-)
+v4 clears stale mixer state on resource assignment and checks for
+reserved DSPPs instead of the old CTM/GAMMA_LUT values, so setting a LUT
+again after clearing it needs no modeset. As that check changed, I
+carried your Tested-by only on the msm_atomic_check() patch. Another
+test on v4 would be much appreciated, if you have the time.
 
-diff --git a/drivers/gpu/drm/msm/msm_atomic.c b/drivers/gpu/drm/msm/msm_atomic.c
-index a8babf1db..7b480981b 100644
---- a/drivers/gpu/drm/msm/msm_atomic.c
-+++ b/drivers/gpu/drm/msm/msm_atomic.c
-@@ -185,22 +185,7 @@ int msm_atomic_check(struct drm_device *dev, struct drm_atomic_commit *state)
- {
- 	struct msm_drm_private *priv = dev->dev_private;
- 	struct msm_kms *kms = priv->kms;
--	struct drm_crtc_state *old_crtc_state, *new_crtc_state;
--	struct drm_crtc *crtc;
--	int i, ret = 0;
--
--	/*
--	 * FIXME: stop setting allow_modeset and move this check to the DPU
--	 * driver.
--	 */
--	for_each_oldnew_crtc_in_state(state, crtc, old_crtc_state,
--				      new_crtc_state, i) {
--		if ((old_crtc_state->ctm && !new_crtc_state->ctm) ||
--		    (!old_crtc_state->ctm && new_crtc_state->ctm)) {
--			new_crtc_state->mode_changed = true;
--			state->allow_modeset = true;
--		}
--	}
-+	int ret = 0;
- 
- 	if (kms && kms->funcs && kms->funcs->check_mode_changed)
- 		ret = kms->funcs->check_mode_changed(kms, state);
-
--- 
-2.53.0
-
+Kind regards,
+Beat
