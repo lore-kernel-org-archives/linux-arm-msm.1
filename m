@@ -1,78 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797705628;
-	b=s4y8VKjEtrIZVN0i8NNKu+B39ATynNtsdf6OH3qycdxz1Ua+XurPdEOHcEVZUhdXB0Gg
-	 seX5mq7XUl+703TSisM1VZ0NB4DLwRDYlFFcqSxqPrzx0WILf2u4vMKR8ryqLbNq7jSpy
-	 fCHLwptbXLILeXtuR9QGXEraBAvgAU3f80+urg6ginqQf/cGU9UNG+heDWPT+Yfj6fdIa
-	 9MJbqMsGB/BaWzOEcO75aXRz6PGSJVugtszS8t9Zr/S4z+KkaMV2D7JB5TOLzwMK3Ewir
-	 ndH/ywvS8Dy1LcOt8yOuYt9LCeEM9ZUwV9c+v9YOpy5Ah3vaTNBSQJUOzK7ztz5t2dQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797705628;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VRM5OgDZ0DIWId9vN6iSMxWhz8NEzRMVXQt7eUcPNZM=;
-	b=SPEIlKKLMc1EpYW8KYxtU3641yG3XTlqbG3MOpeSGUhGZ6J6uXFF72d2hhBTZaXhd3WC
-	 gY3DCC/DbleUSTKUCAHJGNH1clt+eyloL6IzOE++ZKGDxl53FeH1CeWmL3+qDn2DPTF2I
-	 1CIaVDILwwip0FN8WMkt63Rl2Dnhz8hpsOeI3k+Jmqv+8FAcIEY98Q7UBrVK2AstKhUPz
-	 syVx1yCpEBzED6zMAB/cI0gl3TKxvPMKwmsBYIlnlNCUY8nmooELCUGpJOBNO+bN6eH7V
-	 b4cofXcR6aKYuA+/MfMYUT1fa/SUhE1wokVmUwulgM4YcnQIexic+XuI2JmmG9x0Utw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZKKxQ75P;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13D25606A32F;
-	Sat, 19 Dec 2026 18:40:27 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZKKxQ75P
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797705627;
-	b=MNlHPQB/dClebRWR1WoBIs4cca8FeHd0XR+pwtiW3LxPGvKjeW+Msj/W2ASyf+NzTR1K
-	 Mw4+SDl7n2e9cYAQk1wtCcD16mai6avKkGn7oPa5p2YjSOr4hfL2taeWDNKTGsyECiDw2
-	 KDZ0SqWSaiptgNDdxbd+gULoJCEuPm4f249EvWQLtRfXWYRlA3it72xdOe4uI1BVMIDVt
-	 ka6EmqklipXk9cCGE6qkby25+wFitOp8ch1GkByTu9q5ZYt8FpSX/2HXg+gzOysp9Ed00
-	 A+J3qjsPGsxx2pkmqoZcVM1N8XqQ1n8f3OgL18589sODt1Cc3lIoz3yAHrj9WKGjF+g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797705627;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VRM5OgDZ0DIWId9vN6iSMxWhz8NEzRMVXQt7eUcPNZM=;
-	b=UOuoZTlIYlOFf943kPyUPA15Uw2WETsHRHITeTNMPg0YuBVle7eJmw0FJ90ei+IL0GvH
-	 V0ciMzjvmI2XvLqzEv8BweuuYgonoYp+NNt8PdbSdXAtQN29TIg5sortQtS65nTFLHkg7
-	 jpOh7/sS0rr0qUtMywT6wrtZUt/8jQau6+i/twHmHOWREYkiV+t1yLH9XPZOKBoMCBMUA
-	 M1qTDbS+zP511JAWwqg0tEYs9vlTrXoofFWMHVP9EkAgTZ29Hhwv4tZSfHcTgJPZ0u6gE
-	 sQtGqlfPMRuiymyEYYkosXzVbMTfW99sqE+2enZHR8Q0Sf0xJY/kFfR7i1wGJdTHmXA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797709835;
+	b=kk1wn4STwnciV1wbiurpfBuEMHSCQYRc+l1nGL1dUZvWIf+CWPg28sC+QzOWdCyjnEcN
+	 mPiNqM0F+HALJNykOZ9bXHWZrz0VkcVf+8JvQzUoBpo1C+B22V4sRk1X9SBGY7UZDVFVG
+	 7LCElhbllfRMwEWY6+fHpEMRYbHYHWXdjOU4PZlxrgAepjKskuVumwlYzfzupfS0J+0E+
+	 AtliGfBNfiCpbibI1ji1zSqoG0FFnP8Iv1ddZxFzh8DDRTYvpGHSbUXTTZWxf57TYHNcm
+	 3TImiHhehMHDHM4KjBMBrkovDIwY+Lhx/GVdaRpIqlPZot81Jlv+4PgDApasXVjWE+w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797709835;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=bVbKkP2pcna1W3HgqCSc6BF7r5nDeGwrJWB/2a9ofL0=;
+	b=vVuwC7b5UomCZILN9ai6a9bK+rBDOwO9NsyNF3GNzs9ZgiIjVKAHapq/ctf/tTxvXq6j
+	 f1AI2wZGLmBiJ8BrI4QNwqOEUbO23PEll6c5pN8jrwlFz0j7uSjLPenZb6jjkVRoiMOcP
+	 hgturEtZsPjU/UxV9wZjhkUdbVsWJSqXpx3JBqWf+n1GTK6XrfyGbuA8Ikj8et7QXS1Fq
+	 mg0alcW9GKpv4qzc4Vcwys7r4nN+20nTKoXSYLJL+UcSrMNSXNJxCXA4eVyxiAhkKFF4O
+	 2KPU8g+rI/qDlNJ4OFC3Sus+rI1PBgzCq4JYGJBz8uhloXVI+Jh/QYhxvHitk/VK/Rw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=eYO0vxKD;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2CC581F000D9;
-	Sat, 19 Dec 2026 18:40:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797705627;
-	bh=VRM5OgDZ0DIWId9vN6iSMxWhz8NEzRMVXQt7eUcPNZM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=ZKKxQ75P3Ik+smcHVeopDKWwiPMpbMfUz5sYjxgjGuBsIduhM++Wj+Fkwo/8i7ct5
-	 BN77d5Q+q0RPtbF7rFQLyLU8uvYvy9NOxLFcqaMkqAdpoXi1yVW4hpW25GH8Lew0A9
-	 WjbG5NbEs2V0obeiDQhZ7u7n65pNI+QPXSgSbB1/AT6Rz0pd1DWDu40QC84YgUOGxI
-	 rBiskmQPKIq3r789FnAeukW+e8Kf5RTU8lgTua7yAYMBdLRX1qLoZc3qiSlohQ5Rfu
-	 wTa/avWOQFnP03JbzPMGVlOFsUEB6WapnS4vDQ3KMwbenGYSxLKBKAi7DjiupRMptS
-	 WLcblM4jNW85g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B0D76559A5;
-	Sat, 19 Dec 2026 18:40:26 +0000 (UTC)
-From: Demeter Barna via B4 Relay <devnull+me.fromdisposition.org@kernel.org>
-Date: Sat, 19 Dec 2026 18:40:19 +0000
-Subject: [PATCH] arm64: dts: qcom: sm8350: Add OPP table for the UFS host
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 752CC606A332
+	for <linux-arm-msm@vger.kernel.org>; Sat, 19 Dec 2026 19:50:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 752CC606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=eYO0vxKD
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38aad6102a7so71354eec.1
+        for <linux-arm-msm@vger.kernel.org>; Sat, 19 Dec 2026 11:50:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1797709833; x=1798314633; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=bVbKkP2pcna1W3HgqCSc6BF7r5nDeGwrJWB/2a9ofL0=;
+        b=eYO0vxKDCAITci52l/vMa7ImvnzPua7OfJSoVERrgw+blMgpvm/ky53mWUzPV3cXXm
+         ZbnRsXE9id9IF9cOwE/9s05DOknnQuovqzK2X5osYwKG+a9g4uUBv8L+rLi8t1UkbMGS
+         qli/MnPv6ghI1OZKe0isIB7zKizCznqGzQ3yo=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797709833; x=1798314633;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bVbKkP2pcna1W3HgqCSc6BF7r5nDeGwrJWB/2a9ofL0=;
+        b=Z/NwJC2uR009bCNX4zQvoJwRd0c5dn6GeahGFywshJSUPkaZ+/T9J1e4ckkfoWSNYI
+         NdgUbGvbXkf4chrcEHXtUKDsTVe2tBKZPFo26EuxEoKApXGbtx5Nz5o/C+mtUBv9Jn39
+         GQFxVCmUAbtuHQWWX3SFQC3sTaHJgUCYkAJhvvjchBsmLGaNAJ1aizi8D+86N26TenN7
+         UrUFjs4Pt1SphYx+SP5DV42piI+6q4HWG3zEgm8WulWtZuFag1ssGVrwYSyEMfkyIvQK
+         CAmgQWB90SeNR5CfOIk51CCSX/RiGs45Xy7unJ+VwF94UaXVIdZnA4IhDWrl2JFCgKoP
+         Ysyg==
+X-Forwarded-Encrypted: i=1; AL+hErEiz5Wa9VqjDgheNaE0EfdN4a2SSMRZ7olJI+JvVDvxJ1dcg4uk7JuSWF/glrx440mlvJCJpw5VCly0HIfA@vger.kernel.org
+X-Gm-Message-State: AB4q+uHAliioUOf7xCidkuMkOibboAqpEp3UK99wzQBRyYuMlxLSMEXE
+	f236AO1HAfl7RgsesmJyc/qWKuwpkySxyRWayert632ggI4ZiHXaL6vJHY6b/DO6ig==
+X-Gm-Gg: AZFdTZdqdG1FT6rpD3aLSaqJhE4wdV9PTKvotlr0ETr9HlBa1XWlmU1sG3mquvTgmg+
+	IyCHAVY07ph41wEWKXzg32Zunw4YJhhDfeVLVydLrrQifeR7J8FWYMRAhGLdPcporJ2CBgbRDEb
+	CAfmDKqhKsrmdHvixeKH0rWUJClNjxKURzVR4DPbEhwq+yXrL6aFw+yOUDHlvhXBNxLR9W0Dnce
+	gM/otpaQomiMBKPuIk5AyTJdTJTtJDUT4f6AIhjL7Zrl716C/b2RQNs2LxXi7fAdpzC4Ez7ZFSn
+	Ot25FxRIlvDcVdhtJT8BEsAyZIcKAZg3TPqfjOY5Jy4WLYKU69HUcKF/6B1elkRYDZJEcNK6Af6
+	S3aC1zcdIUeQgnVmGsbprVLw7kEsm6MSTG4vqKH9ulCHrAOs4DWvaTT2RlS/jxOQvP9hKyDnJFw
+	WADDUH2LYXHR5h4x2xJxqUlzFRT9NWayJdBVxaHf3o6UKzOgD0X9u3PIpxBwwkUMWIA1V49h+BP
+	xkHR3gJdvA2wwlU1aMPecyWw9sqgD4tYCkeMzvsT21LRAzzna6zBTuxKtgyxK6ZzVueLNOaUdAL
+	9QbKP1Q7gMktf2sEct3BwSVcHCJYVrCF1AmV6FcD/iRUE4CLZSNza5+UQbn3cQaBg3FeL4npU4c
+	0dCRYZ23Au3ZzqA==
+X-Received: by 2002:a05:7301:1630:b0:38a:a7b2:5ee5 with SMTP id 5a478bee46e88-38aa7b2627bmr968060eec.6.1797709833321;
+        Sat, 19 Dec 2026 11:50:33 -0800 (PST)
+Received: from localhost ([2a00:79e0:2e7c:8:16ba:6dd6:508d:3e02])
+        by smtp.gmail.com with UTF8SMTPSA id 5a478bee46e88-38a9a3375b8sm8619671eec.11.2026.12.19.11.50.31
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 19 Dec 2026 11:50:32 -0800 (PST)
+Date: Sat, 19 Dec 2026 11:50:30 -0800
+From: Brian Norris <briannorris@chromium.org>
+To: Quan Sun <m202672221@hust.edu.cn>
+Cc: srini@kernel.org, lgirdwood@gmail.com, broonie@kernel.org,
+	perex@perex.cz, tiwai@suse.com, linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
+	rafael@kernel.org, ulfh@kernel.org, dianders@chromium.org,
+	stable@vger.kernel.org, Lei Guo <M202572300@hust.edu.cn>
+Subject: Re: [PATCH v2] ASoC: codecs: wsa884x: Avoid dev_get_regmap() in
+ runtime PM callbacks
+Message-ID: <aybgBs8rC_Ipd5I4@google.com>
+References: <20261219045602.2833991-1-m202672221@hust.edu.cn>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -82,124 +98,64 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-sm8350-ufs-opp-v1-1-e8de36cd6d95@fromdisposition.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQrCMBBA4auEWTuQHw3Vq4iLNE50BJuQMaVQe
- vdGXX6L91YQqkwCF7VCpZmF89RhDgriM0wPQr53g9XWG2vOKO/BnTS2JJhLQX90KVoafKQAPSq
- VEi+/4fX2t7TxRfHzvcC27Ts4PddyAAAA
-X-Change-ID: 20261219-sm8350-ufs-opp-643fc2e86cea
-To: Bjorn Andersson <andersson@kernel.org>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org, 
- devicetree@vger.kernel.org, Demeter Barna <me@fromdisposition.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797705626; l=2823;
- i=me@fromdisposition.org; s=20261012; h=from:subject:message-id;
- bh=B4pPkhcp6p7ZtbRZ0H0FbxFNVeOwR/N3GomW9M3qzAo=;
- b=dAnpXt98mocOenTTca48RCebGyg4uGguTRbIYRBCrSKWuN+ylpGEYkqmdkWbAWpAyLF0S6FCb
- UA21aHtKotiDH8agJ7AI4dx5iW+VfY82Mh+aCcGQGySqfd6PPnyTaUn
-X-Developer-Key: i=me@fromdisposition.org; a=ed25519;
- pk=S0QFlGq1BQEaAtPPdAH8YKEOXMeRuSkTgctXuvtU+1Y=
-X-Endpoint-Received: by B4 Relay for me@fromdisposition.org/20261012 with
- auth_id=1163
-X-Original-From: Demeter Barna <me@fromdisposition.org>
-Reply-To: me@fromdisposition.org
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261219045602.2833991-1-m202672221@hust.edu.cn>
 
-From: Demeter Barna <me@fromdisposition.org>
+On Sat, Dec 19, 2026 at 12:56:02PM +0800, Quan Sun wrote:
+> From: Brian Norris <briannorris@chromium.org>
+> 
+> Unbinding an idle WSA884x can cause a NULL pointer dereference in
+> regcache_cache_only(). The devm action registered by
+> devm_pm_runtime_enable() can trigger runtime suspend when it turns
+> off autosuspend. By then devres_release_all() has detached the devres
+> entries, so dev_get_regmap() returns NULL even though the regmap is
+> still alive.
+> 
+> A pending autosuspend can also run after the entries are detached
+> but before the action disables runtime PM.
+> 
+> Use the regmap saved in the driver data in both runtime PM callbacks.
+> Probe creates the managed regmap before enabling runtime PM, so devres
+> disables runtime PM before freeing the regmap. The driver core clears
+> the driver data only after devres_release_all() returns.
+> 
+> Fixes: 54c121eaeed8 ("ASoC: codecs: wsa884x: disable runtime PM on unbind")
+> Cc: stable@vger.kernel.org
+> Reported-by: Lei Guo <M202572300@hust.edu.cn>
+> Link: https://lore.kernel.org/r/ayQuizILj9b0Az7j@google.com
+> Signed-off-by: Brian Norris <briannorris@chromium.org>
+> Signed-off-by: Quan Sun <m202672221@hust.edu.cn>
 
-The UFS host scales its core and UniPro clocks between 75 and 300 MHz,
-but requests no CX performance level, so at 300 MHz it relies on
-another device holding CX at nominal. Replace freq-table-hz with an OPP
-table that ties each rate to the CX level it needs, as sm8550 does with
-the same clock rates.
+Seems good to me.
 
-The levels follow Qualcomm's downstream clock driver for this SoC
-(gcc-lahaina): 75 MHz at low SVS, 150 MHz at SVS, 300 MHz at nominal.
+> ---
+> Changes in v2:
+> - Fix the WSA884x driver using Brian Norris's patch. Reordering the
+>   PM core calls in v1 left a window for a pending autosuspend.
+> - Update the Fixes tag to identify the managed PM conversion.
+> 
+> v1: https://lore.kernel.org/r/20261217144228.3203975-1-m202672221@hust.edu.cn
+> 
+>  sound/soc/codecs/wsa884x.c | 6 ++++--
+>  1 file changed, 4 insertions(+), 2 deletions(-)
 
-Signed-off-by: Demeter Barna <me@fromdisposition.org>
----
-Tested on the Razer Edge 5G (board DTS under review): before, the UFS
-host had no performance-state request in pm_genpd_summary at any rate;
-with this change it requests nom at 300 MHz and low_svs at 75 MHz, and
-nothing while its clocks are gated. No UFS errors. Other SM8350 boards
-were not tested.
----
- arch/arm64/boot/dts/qcom/sm8350.dtsi | 50 +++++++++++++++++++++++++++++-------
- 1 file changed, 41 insertions(+), 9 deletions(-)
+Perhaps I wasn't clear, but there are many other drivers with this same
+problematic pattern. I think it would make sense to patch them all while
+we notice the problem.
 
-diff --git a/arch/arm64/boot/dts/qcom/sm8350.dtsi b/arch/arm64/boot/dts/qcom/sm8350.dtsi
-index a4ef0cd7f..0ad586b45 100644
---- a/arch/arm64/boot/dts/qcom/sm8350.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm8350.dtsi
-@@ -2126,18 +2126,50 @@ &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
- 					<&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ALWAYS
- 					 &config_noc SLAVE_UFS_MEM_CFG QCOM_ICC_TAG_ALWAYS>;
- 			interconnect-names = "ufs-ddr", "cpu-ufs";
--			freq-table-hz =
--				<75000000 300000000>,
--				<0 0>,
--				<0 0>,
--				<75000000 300000000>,
--				<0 0>,
--				<0 0>,
--				<0 0>,
--				<0 0>;
-+			operating-points-v2 = <&ufs_opp_table>;
- 			qcom,ice = <&ice>;
- 
- 			status = "disabled";
-+
-+			ufs_opp_table: opp-table {
-+				compatible = "operating-points-v2";
-+
-+				opp-75000000 {
-+					opp-hz = /bits/ 64 <75000000>,
-+						 /bits/ 64 <0>,
-+						 /bits/ 64 <0>,
-+						 /bits/ 64 <75000000>,
-+						 /bits/ 64 <0>,
-+						 /bits/ 64 <0>,
-+						 /bits/ 64 <0>,
-+						 /bits/ 64 <0>;
-+					required-opps = <&rpmhpd_opp_low_svs>;
-+				};
-+
-+				opp-150000000 {
-+					opp-hz = /bits/ 64 <150000000>,
-+						 /bits/ 64 <0>,
-+						 /bits/ 64 <0>,
-+						 /bits/ 64 <150000000>,
-+						 /bits/ 64 <0>,
-+						 /bits/ 64 <0>,
-+						 /bits/ 64 <0>,
-+						 /bits/ 64 <0>;
-+					required-opps = <&rpmhpd_opp_svs>;
-+				};
-+
-+				opp-300000000 {
-+					opp-hz = /bits/ 64 <300000000>,
-+						 /bits/ 64 <0>,
-+						 /bits/ 64 <0>,
-+						 /bits/ 64 <300000000>,
-+						 /bits/ 64 <0>,
-+						 /bits/ 64 <0>,
-+						 /bits/ 64 <0>,
-+						 /bits/ 64 <0>;
-+					required-opps = <&rpmhpd_opp_nom>;
-+				};
-+			};
- 		};
- 
- 		ufs_mem_phy: phy@1d87000 {
+My searches show:
 
----
-base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
-change-id: 20261219-sm8350-ufs-opp-643fc2e86cea
+sound/soc/codecs/rt9123.c
+sound/soc/codecs/rtq9124.c
+sound/soc/codecs/rtq9128.c
+sound/soc/codecs/wsa881x.c
+sound/soc/codecs/wsa883x.c
+sound/soc/codecs/wsa884x.c (current patch)
 
-Best regards,
---  
-Demeter Barna <me@fromdisposition.org>
+I also think many other dev_get_regmap() users outside of probe() may
+have similar problems in non-runtime-PM contexts, as the use of devm_*
+may hide the fact that such code runs in the wrong (post-.remove())
+context. But I'm not planning on auditing all of those for you.
 
-
+Brian
