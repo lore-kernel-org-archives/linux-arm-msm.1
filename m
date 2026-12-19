@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797698695;
-	b=oGXdOvdQ7tsFU5YqeeX78k3OXRILcFKttqo+SDAaF822vxA5OJTNQK8QvkvkXenOwq+Z
-	 m5MgNHJarOu1rl+Rfqp7wbB7iAL22KobsaMnfWMQjR/KTy6jGRaZrElilmZhZ81a4cucd
-	 Wy7ZDgn1HuZEUINTRKPImF7yuG2okC/HvEM+4zUs2KLQR57LOSWJKNo9+4ehVSxe2VdEe
-	 3uDtDWYgcbbAxc8VmAL3dfc6ek56LhKuDMCAn5ao4Orvkyr/BjGrIcAIrZmu9p0tsdJnq
-	 fD8FEDIrMaFKMvlMAe8rkXjtIuWigUuyy6nQzl4Z1v2QhOJ7Xtyu5PtodRF1gOgLddw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797698695;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=trr15YQ7c9R225qQtsMgF5D9pcCIBxsLYeDBBaByDFo=;
-	b=Pni8fV7UGsdSjph9HvlOZRb1Z/fYTb7nveGoVIfRxL49uYv2MIUQrubIreoQTaxSbvq8
-	 /3W4A4CBkk4v6I3fB0IR94LzL3I1EL70TUZQ6nr+4uWukBE3Vb5rfysXfyeXK+E1w/a+Q
-	 ONFp+N6QBuLeZXB4ypj7olYqbrFgrTJGpbmpVOJGlpthLwskIgg0CxwIwO/uYwtuVadpY
-	 qUEPdM/7Wf4G7q3au5fanDoP4VV/1Kmqw7FGdwQ5zSub6/1DXQ/QYXIIBpsvpu1zVtyJp
-	 BdAnmL6vg++pEYmx5EZb4WNRwcfF4I9/pyZpXNQuH8kthNCfr35e+U3mFUCT4ISC//Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="N/WhUvId";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797702936;
+	b=02w8QkOKhqGJeJWTPCrckzGT/ivAGOx5uKsKPyohjHAKOAFKF6vkWMV4aFGgZ5SfAkRs
+	 ftj9GNBiQp1MyEVDH3j+HwzBLdMboJAkohcM4j/NpoasN8NET5F804ButSY8NKRTkocHg
+	 w1NCNe2AFYmvNv8/M59k+z0Q77hwzXDTUcYtRKNcQUgaDCchXC8B+1avGSlgg8SruehsP
+	 9gHC1gUumFe/XPGUYV0fVq+9RJLZml+ykHnhhj/2GY7BbcA9XORRfe++6mYBSTQMCg1PR
+	 HBQ973RDbYDrSv4ZDrbRNTcegy0BXYKTKpV7YtZqyqRX6XsOO6Zl4NEFHJNtKbVU4PQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797702936;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=tRmsVwZvyA4gEWcPuLtz6Q6Vc0Mo4qhmciMS8PSBqxA=;
+	b=pDAvhfm2ylOgpLgb37ofoYRvpBk+cbVxo2OQEHUoybg0oYiGbdJSMVGQw4SVudLONlek
+	 UFBoxXdP7MXvdUKQDtjhnGejtwLG8KilHELC+vLr9PSntoA8F/i2PfhK0D5twWaN99Ve+
+	 rBav1RZjPxtmWzzEFuFjQH5XuYwdxm5VF4mm1Sqa4sj5ZRFhwexN9g3ZgSJWuBXsbeNi9
+	 rKn5o2xqRMAKV2WtHiTbgMV6cOLnNWvwCoPRSjzQ1ZQfe6yG2S3ncTFUsTurkqhEucWmr
+	 aH6EdhqWanbpvps3LPyuvW62bqnkcbFs2og1RGHQ7BJjwINMi8C+AtYWavUd4S7BF1Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvCKeTkO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FCC8606A332;
-	Sat, 19 Dec 2026 16:44:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7621D606A32F
+	for <linux-arm-msm@vger.kernel.org>; Sat, 19 Dec 2026 17:55:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N/WhUvId
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 308441F000DA;
-	Sat, 19 Dec 2026 16:44:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvCKeTkO
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797702936;
+	b=DXRFJcBgmONVEfKmNYs+AYs4PS7PJy0J5cD1exlSxobzi0cRb9NOCVIpH2WP+gP0h/JH
+	 eb6Vniv2+hvasDaflsjjnUS0PUwbY8VufXjYfrLgJQQ3simELsgB/1mNEdpmubwWDaL0u
+	 0BBPQ+h2YfJlZHm/oMQJSAAH9vHVxjbLzFUpfWxax2dkyPBiPGkqbywCvw0GEUu0gvbQq
+	 pEHp/eAcHNgTpfo51505XQRAY15iCelZj5IRTodLkQ8siF4AlOHR9ZH+lUCrQYeeB/+5m
+	 qFKVwD3XDtpjWpPIM/MtTMqxQsQxa6a3FxTGHR9aCsw+YvpC46+0540dd3kM9chEQVw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797702936;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=tRmsVwZvyA4gEWcPuLtz6Q6Vc0Mo4qhmciMS8PSBqxA=;
+	b=FOIlo11xHjY7Az65Eh7OIIiOaapyvXXAK4fC/CK8HMUhAlrAXKX/j1JjGrQKbS+ZjNT8
+	 anEzdLPPG25+44RFO71a6nS2akAnEQA6cBfGqnoLlIh6Ua38LuatPjRnYm7LJS5Y7uyXh
+	 lh1e/BuzEIkxXMDkA9ZOVeC41h0zdGj03kxkGuOZss6eXkb4CUTXIM9c4ybutrNGU69bi
+	 XUxSUP128HCgYeq6JipAbrxu0rE5xrwFdt6Oz8XPNd35ISooGXxHXoRog4mNFzIyNMXnz
+	 MJaEzMjECJPs64ktEIi70ridLVxPdNr2W8pkWS211Y0rY9O9LPHSxyvvKk/QqDKk7XA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id CAF961F000D9;
+	Sat, 19 Dec 2026 17:55:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797698695;
-	bh=trr15YQ7c9R225qQtsMgF5D9pcCIBxsLYeDBBaByDFo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=N/WhUvIdQHWqEs5cGvgUoE18YYzA87YGM0sQQjUpLQR20Cwuq2l3Zyx2GxmpsGVAv
-	 YIEgBM4R3FIj/rT2FymU/lIO1GVKOr2q+vsuPdZto8T4UGLEJTxfn13AdbYQpafKn2
-	 mrvNEIx2kUvS4hAiLfBvX8Bs2hSJJX0UEgaQj+RqRv1YEg27P2GCLwAKPG8vN55uJb
-	 wWa4HdYVg7DUDVcLs+1sQNm8WoF/gckrlHGXXX45Lg5Tnx6zb9Huns3mCd5YgE1Csg
-	 CtafuepvTvh0Ynn+m5aywTcKrFYMVtG3LRalJKAmYqB7pc36RfdafGs+ba0sIffinJ
-	 uCNAHGs2BkD1g==
-Date: Sat, 19 Dec 2026 17:44:52 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Aditya Choudhury <mail@inferno0230.in>
-Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
-	linux-arm-msm@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Linus Walleij <linusw@kernel.org>
-Subject: Re: [PATCH v4 2/2] pinctrl: qcom: Add Camano pinctrl driver
-Message-ID: <20261219-invaluable-ringtail-of-tornado-fdce3f@quoll>
-References: <20261218-camano-pinctrl-v4-0-11a73b40a6b7@inferno0230.in>
- <20261218-camano-pinctrl-v4-2-11a73b40a6b7@inferno0230.in>
+	s=k20260515; t=1797702936;
+	bh=tRmsVwZvyA4gEWcPuLtz6Q6Vc0Mo4qhmciMS8PSBqxA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=dvCKeTkOmImTeHGd6rVCyC/eV6T4mXfxqYa9IbXoB/fuSxnrVWwD6XvGlfSwEH8Bl
+	 tgXEg22thE1GKFvLJbtZI+Ev4XRb3CvKh6MpEs87r4KkmBn6V6BFt1yDoaELtXA3FJ
+	 FVHHErJRlIMQdr6qW4lPCN5VVw2hDalMaFpZPRoUbV0PL07s66nFI1ET2MHt5rmE6+
+	 TJqenK8y13OUrbu48adOSrVjUKzjf/nkQCY2QMYdl+snBsgIPwJkxN+8foPdtlSzGY
+	 0jF58pwAW6arhtzFU81iymmJ/cka6bwAQWI3qCIerBX9vW6073uTQNXGOyfp+SihQq
+	 1tmQRIthgyEIw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2C32655988;
+	Sat, 19 Dec 2026 17:55:35 +0000 (UTC)
+From: Demeter Barna via B4 Relay <devnull+me.fromdisposition.org@kernel.org>
+Date: Sat, 19 Dec 2026 17:55:32 +0000
+Subject: [PATCH] drm/panel: visionox-vtdr6130: Keep the panel in reset from
+ probe
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,27 +83,88 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261218-camano-pinctrl-v4-2-11a73b40a6b7@inferno0230.in>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261219-vtdr6130-reset-at-probe-v1-1-38c064119a93@fromdisposition.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMPQ7CMAxA4atUnrEUO6L8XAUxJKkBM7SVHSqkq
+ ncnwPgN763gYioO524Fk0Vdp7GBdh2URxrvgjo0AwfuiemESx2spxjQxKViqjjblAUzl0M6hhh
+ pz9Dq2eSm79/5cv3bX/kppX53sG0fwaJrkHsAAAA=
+X-Change-ID: 20261219-vtdr6130-reset-at-probe-b2c7a8033152
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Roman Linev <admin@mswin.me>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ Demeter Barna <me@fromdisposition.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797702934; l=2303;
+ i=me@fromdisposition.org; s=20261012; h=from:subject:message-id;
+ bh=x+1PP6so4KNOEMhAbnQJUBPOyevOCEgum2qh0/ge708=;
+ b=aIzDqtPi3V2wS4yRaRCFaGD7E3R4YG2s20DESMhHNhg9QAqYQL0SLXl6dzkfpWH5jmfz1S3gg
+ 0YEuhewWB+2APugCDHlvgK8SD5jAmqnqnuMnbt+VCNQt8w+DYK1q231
+X-Developer-Key: i=me@fromdisposition.org; a=ed25519;
+ pk=S0QFlGq1BQEaAtPPdAH8YKEOXMeRuSkTgctXuvtU+1Y=
+X-Endpoint-Received: by B4 Relay for me@fromdisposition.org/20261012 with
+ auth_id=1163
+X-Original-From: Demeter Barna <me@fromdisposition.org>
+Reply-To: me@fromdisposition.org
+Content-Transfer-Encoding: 7bit
 
+From: Demeter Barna <me@fromdisposition.org>
 
-On Fri, 18 Dec 2026 12:01:15 +0000, Aditya Choudhury wrote:
-> Add pinctrl driver for TLMM block found in the Camano SoC.
-> 
-> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
-> ---
->  drivers/pinctrl/qcom/Kconfig.msm      |    9 +
->  drivers/pinctrl/qcom/Makefile         |    1 +
->  drivers/pinctrl/qcom/pinctrl-camano.c | 1496 +++++++++++++++++++++++++++++++++
->  3 files changed, 1506 insertions(+)
-> 
+The driver requests the reset GPIO deasserted, so a panel that the
+bootloader left on keeps running until the first prepare. Prepare then
+resets the running panel and starts sending the init sequence about
+10 ms later. After a reset while awake the panel ignores commands for
+about 100 ms, so Set Tear On and Exit Sleep Mode get lost. The panel
+stays asleep, sends no TE, and the screen stays black until it is
+turned off and on again.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Request the reset GPIO asserted instead, as most panel drivers do. The
+panel then stays in reset from probe until the first prepare, which
+took 175-305 ms in testing, so it is ready when the init sequence
+comes. Later resets come after unprepare(), which puts the panel to
+sleep first, so they are not affected.
+
+The same fix was made for the Sony ACX565AKM panel in commit
+7c4bada12d32 ("drm/panel: sony-acx565akm: Fix race condition in probe").
+
+Fixes: 2349183d32d8 ("drm/panel: add visionox vtdr6130 DSI panel driver")
+Signed-off-by: Demeter Barna <me@fromdisposition.org>
+---
+Tested on the Razer Edge 5G: without this change the screen stays black
+until it is turned off and on again, with it the picture comes up at
+once. Other boards with this panel were not tested.
+
+It became visible after commit da435413e636 ("clk: qcom:
+
+dispcc-sm8250: Don't park mdp_clk_src at registration") in linux-next.
+---
+ drivers/gpu/drm/panel/panel-visionox-vtdr6130.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/panel/panel-visionox-vtdr6130.c b/drivers/gpu/drm/panel/panel-visionox-vtdr6130.c
+index d0db128cd..5732ab564 100644
+--- a/drivers/gpu/drm/panel/panel-visionox-vtdr6130.c
++++ b/drivers/gpu/drm/panel/panel-visionox-vtdr6130.c
+@@ -429,7 +429,7 @@ static int visionox_vtdr6130_probe(struct mipi_dsi_device *dsi)
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	ctx->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
++	ctx->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
+ 	if (IS_ERR(ctx->reset_gpio))
+ 		return dev_err_probe(dev, PTR_ERR(ctx->reset_gpio),
+ 				     "Failed to get reset-gpios\n");
+
+---
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+change-id: 20261219-vtdr6130-reset-at-probe-b2c7a8033152
 
 Best regards,
-Krzysztof
-
-
+--  
+Demeter Barna <me@fromdisposition.org>
 
 
