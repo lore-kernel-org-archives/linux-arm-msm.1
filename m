@@ -1,49 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797698434;
-	b=R9uzCRSaCHzWHp9uOSTdenm06MJ4DQq3pCE1pno2wdiDLWJrLDJsjAKzxEECkZgNPk9X
-	 YB8GeY1J3wuGyz3TfKltXuo6SRQ5hwL2hj9c2lyGa2rZbWegRHuVfPGYCnL/1fAfC2TnR
-	 6QCNhOANor/xY2Jp1Wuf6Iby2mcddiPaBPYrqkjkZoEEr8WUUcBYLTlsae5qSzMj/PRim
-	 iHESIT0xKsOzOaybjb0q/pPAk5yzZ7PYqFtwydZUUYW4knRTUP4J9xeGlzgj4NEjL8jVh
-	 9kEoprhYJzQFYylm1JWZj2WMpsWt8hRuRQm0MefleMM7ufTeFEeUk+XiGD0/DsJazNA==
+	t=1797698477;
+	b=IRiGjsoZuvKFbWjbHfSraODVoiqs8i4RggRU3KlhX9yA+f5I+VRzwyhVdS7ynyhNl1Mt
+	 1wczVqkIIYdJAyt9ykE2eJKVaWlcPObmqnf1oC4oMXA+rB+IgarDEt+0sZWGIGeqTkhrj
+	 faUf6QmwM8r0Qe/Pt/8esLkEIOjte+WjY50QljMt3HHQeJ25IxfWVgP0Ix+cgCzF9eH6s
+	 D6vUfRdyhVgMcLA6RHqK+DmIktTZK4lnIiGgdbgltUoeJByLhjC1amsG8yvCX8o34Q+Lm
+	 BSMS+GGFqT8P5ma45dCYfrmvJS57qcG7m5XCscrKLwEUboOGN6sX/8HBKe3Qme2/kEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797698434;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=HjKVDCmWHUxAmxJCJDj/nCZTV1h92BdiTXvzEKzIrVU=;
-	b=fC+32IxLDBlfl9yd29Rd5eHWrGnfe+5tF1RFPun/V69cVUqtFyHrvhc7JuUVZqloNitD
-	 6LuYa27ULmTSb/Nfs59AYSXz9Z2cLUZVC59a4hfyKcoA3u4z3Jv1ktW+y96gxZtjInN2U
-	 WFQ91X51nPxpcq/JCYk2tSFmgKHfZEkVLWjc+RDgLDNsy1V75qaOLJU0NuRi4Xbs3vij9
-	 bYsPnFs2Dmb2iV2S2h20X7d0uZCdMKZ3IpfpHhiL+R67ui2hP8VZXal0L7wGzf9KwWM75
-	 wjNrAyvxHSNLcok0kMaeop325v8YGCwUjfRQiAuJfmWJduRoaT/Ivd/0ZL9wnikqyGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797698477;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=CNJfdFbYFU/IFXCxO2AD37bcEFvsYa1OnybHVmIXbQg=;
+	b=QJAA72Obceg6JAN2DcTtvDX8WYeSOHDd0SVS2LiZERjF+HlPwIBbHtRSosEBkhgDTOHc
+	 qDNZsGGnubgkHcC+U3O+P3UUkRbBBPvHlX/zI01zwsTaQGzfouW11cFB2OAXhVU+l5nCk
+	 p/LNdzVkPRui5F1+ICXEmT+nLGrl1aysPdh1CAYTh4kwEWrmoXz3iSR5V2eYtpa/kilfY
+	 KsIF4Qr/yngwc29dPyNhpkjpWlnNcrQftsaMZh9XG2yHGiUUW0BNdbvQXJWtn/WbySOCE
+	 RXJzNYEPsfQ2PPIHGvmfekowlP9IJeGBg1hDi80EJejG9Cpiij0dJSL7qg1+wNdonFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ynh7wo/Y";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K70mTJ45;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA134606A33C;
-	Sat, 19 Dec 2026 16:40:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B03E8606A32F;
+	Sat, 19 Dec 2026 16:41:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ynh7wo/Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 774271F000D9;
-	Sat, 19 Dec 2026 16:40:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K70mTJ45
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE6A81F000DA;
+	Sat, 19 Dec 2026 16:41:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797698434;
-	bh=HjKVDCmWHUxAmxJCJDj/nCZTV1h92BdiTXvzEKzIrVU=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Ynh7wo/Yg5GC9t13IpDTzYBBkk3HUBwlRrdm+4qzImItcQgWghZ99gcQIopBcWTXB
-	 1IbKaJqhgyzz2OEVPz/vuDeNC42Wqte0GkHwm5098ziQCCcnag43BmSeaVkbFicovz
-	 nTCHBYUSivKoaosG4hm9jGsLaVfxknWJoJV6IV/15MvJEN0VxnqrSAk5ZvtbTzJucc
-	 r4zWWX4QOJz93NwqJ9zJCuKD5GkY+kfZBq7hoNtcDiMT8F4+cKNhrMEVIONp0r9agC
-	 0GCf/x0nYIgbNtaJXjdcSoit7DtMNcMBBpBHoXBNWGtcukLWuGvpYFCh3H0nhNV39q
-	 WfwASd97jaLoQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FB6539D0C2D;
-	Sat, 19 Dec 2026 16:40:34 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797698477;
+	bh=CNJfdFbYFU/IFXCxO2AD37bcEFvsYa1OnybHVmIXbQg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=K70mTJ45yuvnHC2TRkQ5KkKZS3MI0kovQWczNLqWZ/2nngiOa4Cbg14sz15xHX4lC
+	 yeObw+BQ+pbTpyL3BVHZE1XGtizHJda5H98a8C+vCOzgWSIa7YXmzAnPESDf2akJ5W
+	 pXEPYYtAlJOVS5mzaF/iQu9/Do86iPoiy6wnwI8E06zGQ+PFWj5QF7leog78Uja8vy
+	 odPsNQmIol+AHPDYM80X4HagoKoryagbZ79iVQCOR8NLb1pxR17/6V78hgxEGlVTCd
+	 IrUUpmBy22vHdXHk628TCE8XUO6eacJ70besPPojjWFBnPPHDb1ZtiKwYgp6ZjZCWE
+	 MKyaBXhYJ/urQ==
+Date: Sat, 19 Dec 2026 17:41:14 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Conor Dooley <conor+dt@kernel.org>, linux-clk@vger.kernel.org, 
+	Stephen Boyd <sboyd@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, 
+	Brian Masney <bmasney+clk@redhat.com>, linux-arm-msm@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Bjorn Andersson <andersson@kernel.org>
+Subject: Re: [PATCH v7 1/2] dt-bindings: clock: qcom: add SM8650 LPASS core &
+ audio clock controllers
+Message-ID: <20261219-majestic-excellent-koel-706fe8@quoll>
+References: <20261218-topic-sm8650-el2-clks-v7-0-c1dd880dabb6@linaro.org>
+ <20261218-topic-sm8650-el2-clks-v7-1-c1dd880dabb6@linaro.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -53,60 +61,30 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v2 0/5] net: ipa: QSB_MAX_READS fix and IPA v4.1
- post-review cleanups
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179769843304.2390732.8210905861016843701.git-patchwork-notify@kernel.org>
-Date: Sat, 19 Dec 2026 16:40:33 +0000
-References: <20261214-qcom-ipa-sc8180x-qsb-v2-0-7d2f24402a73@gmail.com>
-In-Reply-To: <20261214-qcom-ipa-sc8180x-qsb-v2-0-7d2f24402a73@gmail.com>
-To: Robert Ijtsma <robertijtsma@gmail.com>
-Cc: elder@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, konrad.dybcio@oss.qualcomm.com, netdev@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261218-topic-sm8650-el2-clks-v7-1-c1dd880dabb6@linaro.org>
 
-Hello:
 
-This series was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
-
-On Mon, 14 Dec 2026 22:35:43 +0100 you wrote:
-> Fix a register-encoding bug in ipa_hardware_config_qsb() uncovered during
-> review of v1, and address the remaining post-review comments from Alex
-> Elder on the SC8180X (IPA v4.1) series (commits 46cc04db0cb0 ..
-> 294cb48bac47):
+On Fri, 18 Dec 2026 11:02:51 +0100, Neil Armstrong wrote:
+> The SM8650 LPASS HM, core, audio and AON clock controllers need to be
+> described to drive audio from Linux without the ADSP firmware.
 > 
-> 1. Preserve the DDR master's GEN_QMB_0_MAX_READS and
->    GEN_QMB_0_MAX_READS_BEATS fields in QSB_MAX_READS by OR-ing ('|=')
->    rather than assigning ('=') GEN_QMB_1_MAX_READS when data->qsb_count > 1.
-> 2. Set .max_reads_beats = 120 on IPA_QSB_MASTER_DDR in ipa_data-v4.1.c.
-> 3. Drop the unused group 2 (IPA_RSRC_GROUP_SRC_UNUSED_2) HPS_DMARS limit
->    in ipa_data-v4.1.c in its own commit.
-> 4. Expand ipa_mem_local_data[] to the multi-line struct initializer style
->    used across drivers/net/ipa/data/ and drop the AP_HEADER comment.
-> 5. Align copyright, field indentation, reserved-bit comments, and
->    register-offset ordering in ipa_reg-v4.1.c with drivers/net/ipa/reg/.
+> Document these clock controllers and add their clock & power domain ids.
 > 
-> [...]
+> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+> ---
+>  .../bindings/clock/qcom,sm8650-lpasscorecc.yaml    | 174 +++++++++++++++++++++
+>  .../dt-bindings/clock/qcom,lpassaudiocc-sm8650.h   |  45 ++++++
+>  .../dt-bindings/clock/qcom,lpasscorecc-sm8650.h    |  28 ++++
+>  3 files changed, 247 insertions(+)
+> 
 
-Here is the summary with links:
-  - [net-next,v2,1/5] net: ipa: preserve DDR QSB_MAX_READS fields when configuring PCIe
-    https://git.kernel.org/netdev/net-next/c/28180aece46c
-  - [net-next,v2,2/5] net: ipa: set DDR max_reads_beats to 120 for IPA v4.1
-    https://git.kernel.org/netdev/net-next/c/a2684fdc565e
-  - [net-next,v2,3/5] net: ipa: drop unused group 2 HPS_DMARS limit for IPA v4.1
-    https://git.kernel.org/netdev/net-next/c/28bce8e1b31d
-  - [net-next,v2,4/5] net: ipa: clean up IPA v4.1 configuration data style
-    https://git.kernel.org/netdev/net-next/c/3693413e2a71
-  - [net-next,v2,5/5] net: ipa: clean up IPA v4.1 register definition formatting
-    https://git.kernel.org/netdev/net-next/c/44e10c9c7a05
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Best regards,
+Krzysztof
+
+
 
 
