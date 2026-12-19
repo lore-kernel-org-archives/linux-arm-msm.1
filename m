@@ -1,75 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797694815;
-	b=NuDiJ38lqIarRj+i68Y+5H+7BrYPkk5PH8MpF4ZHw599eHxudQH6Qasw20av61CBpd85
-	 pSxWdcbIukv/3lKOa3Jv0I5zWxku1Ncl0dGUnWy2ESII13r2TxG8Ou3ekAGDEf9+Tu6qX
-	 f3ErewHzzA/BjQvtG16/F4Z8j6BzWJW7C/oj+yItDa9TplH1ArJMrZrTmAOB8TTHa+SF9
-	 RQUm0oiaKzs8tZbZui6qSAZ+cO9OMfHTdDsnHC28C6SLGGuVgLSAn2oZpAuXD4L319s4m
-	 Qk4jSANtQK9TZcBddwmaMhnwNAL7D64kmwTibaVCoB/4c06OV+9SunwhJaKkFncMuEg==
+	t=1797695510;
+	b=EMMIB5pHb1y31Ix4kN6wT2M+eBVAxD8I3NAjfO5pxa/cfDauuQCSD5B7jZ6dRT5gvIif
+	 H3xaxE5lhDDGoc1ex2GeS5mwEHSfMhL/W21qIHLtz3eTBDp1Qk1s+aOoxM4U7hyYr45e/
+	 BQgvXPTZPn4kmFUTxDr8LXmyad2Qs4gj3G5G4v4TXcvRhNmkEasbG89CWktRj0BT+ViCs
+	 QwNbidgH+BQn00ZllPqYDBoX1VIhInuvAvLQuj5JymK++upRP1JrrkNkJRJFc03ILwFxG
+	 psO8pONseiNGH4R9/CX24L0/V7RZY6o3eJb+b8SSTcMVc+jU/XMI2cqIikze6z2+ngQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797694815;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=WHoEw+hjDaFiJDMwBiRyG1E/5BZsIYLymXflkwmeCQo=;
-	b=d2sJgDQUTo0IrZXbld3F8EcHbs7OXEtgrlPVUcEWVdMRUfkI3fjbLfPVRf62U1YpdCsY
-	 qfwrY+MKR4+pTkrUatTKAhOsnWxHS4e375AFe8KpKS/psJiS1HPiVdexVvF4OgmmBP0HW
-	 /4Y3BQBn89ZcwXkGq4Wyenpr+v4TJimQoUJijqoed8vdk3uTFI0iOnR5c9cWGUUraVPnn
-	 aOoiTQERLHcDdhRbUlwr9DXZnJhhAaxvHb+2MxYf/+AEe5pgqBJWdkjAl+/JYMZcT9AaD
-	 /LFatEuRi3b2baSmFYq+wJXnKnIjatCOHfnSFZiM6puR7rerLx5yIRCJMvxcAvJMVXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797695510;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=uEmPWalBr0GH8qaZE0q7yx2l7Dqd2m8KDSBxM/PQLSM=;
+	b=FkThU/uY7FD/EkutMLMNXwHvH7UPItQFE1AYXAjNfOrAjVxD1GpoJYJRW+DZYNOOIfT/
+	 zEX+HUWmQaw7fBG6xMF9jSG5F1RP4YjgeeGHfZglWVWLHVRUqnRDK60JMLP+AEUDGsjQC
+	 a+igM8bHq/wIxu+UH66bRbgHtG93bscdnilTFsRG0zSMtgD7FO2LzEnIzjSSa3EfZSCpR
+	 YmMU3G4u/s1UTCRb3V+epG8ZAlJaT8/YzNQw3A/GQZIxTw1UZ/whKk8xwKbvSGO5Yi1t+
+	 CSCOn4d0MMU1xFjqViVVXpURyaOqPeEOtrpPPiPYgqzLTcQbCSPOmpR87p7QJM7ixtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=softbase.tech;
-	spf=pass smtp.mailfrom=softbase.tech;
-	dkim=pass header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=vO2a30ZD;
-	arc=none smtp.remote-ip=185.70.43.170
-Received: from mail-43170.protonmail.ch (mail-43170.protonmail.ch [185.70.43.170])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VinPQ8cK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38FA8606A32F;
-	Sat, 19 Dec 2026 15:40:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38FA8606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=softbase.tech
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=softbase.tech
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 354D7606A686;
+	Sat, 19 Dec 2026 15:51:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=vO2a30ZD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=softbase.tech;
-	s=protonmail; t=1797694811; x=1797954011;
-	bh=WHoEw+hjDaFiJDMwBiRyG1E/5BZsIYLymXflkwmeCQo=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
-	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=vO2a30ZD9lGoCIb5N3cmVK423ocPzGuyDqmvHE5XfMZN+6zCrVe1tZ/O12NwYPqFi
-	 p15kTK2VLMh+ESh8t8OpIBV9/55+qRR7HfmE8mmIhqrbs3T7jLM+IyWvVGBeHktUzc
-	 jdpVHdeUzjfnZdyacEG6Mw6bbzpOHJxk6pu+9OqjCI9hqkoTC+tIo5wrG5Bm2Mh6kE
-	 /NYgCB4YMSShGTtICARCU4U606gQgksM1e/VrKADabplmN150tpErkU0qd+BTzIeKC
-	 JvRt5PTR/a6vJ3XVX9aYCPDfKrDlOR8DnQV7qZ21IMugzt2x1k1Vce/xSCwqTqEY7F
-	 jz9pV0YbWIUog==
-X-Pm-Submission-Id: 4js7xx1b45z2ScdF
-From: "Beat M. Liechti" <beat@softbase.tech>
-To: sashiko-reviews@lists.linux.dev
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Federico Amedeo Izzo <federico@izzo.pro>,
-	Zhongyuan Zhang <zhongyuan026@gmail.com>,
-	Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Subject: Re: [PATCH v4 1/3] drm/msm/dpu: clear stale mixer state when reassigning CRTC resources
-Date: Sat, 19 Dec 2026 16:40:03 +0100
-Message-ID: <20261219154003.33024-1-beat@softbase.tech>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-279606@kernel.org>
-References: <20261219-dpu-no-resource-swap-v3-v4-0-bc2ca86ca387@softbase.tech> <20261219-dpu-no-resource-swap-v3-v4-1-bc2ca86ca387@softbase.tech> <sashiko-outbox-279606@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VinPQ8cK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 625B61F000E4;
+	Sat, 19 Dec 2026 15:51:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797695509;
+	bh=uEmPWalBr0GH8qaZE0q7yx2l7Dqd2m8KDSBxM/PQLSM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VinPQ8cKEx0ytxS5grnz/38SSlg1xiAkKjpjMHiMoyp66kQd2D8Re4kEKbfRyqfM0
+	 onTa0NiK30tTI++OxskftifYcA+IbcPmyaWWyhvDD46sUVJecL5aCB3aQIxa1s4XXb
+	 jb0WqBHgJ+9C494GSNCa6XIRDD5WklbOf8O6zfjSq3UXhu7apzpj9anTrn6e9eqa3J
+	 l5ZWj1IM2a/QLgvnWB+SU9/3dO1QmK/jGHXGZLPtrYXCuRCDtBclKwiKKPRVsesu/i
+	 zK3n0PQozd3nIh1DKFP45kqb8oRata3SIk+SCMpe7JGWJr1xDIz/ctb0qPU8aU3gKy
+	 dfXmbtMTz+fpg==
+Date: Sat, 19 Dec 2026 16:51:47 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+	Lee Jones <lee@kernel.org>, Guru Das Srinagesh <linux@gurudas.dev>, 
+	Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>, 
+	Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, Rob Herring <robh@kernel.org>
+Subject: Re: [PATCH v9 6/7] dt-bindings: mfd: pm8008: Make interrupts optional
+Message-ID: <20261219-gracious-venomous-taipan-44cdff@quoll>
+References: <20261218-pm8010_i2c_support-v9-0-d2559081e265@oss.qualcomm.com>
+ <20261218-pm8010_i2c_support-v9-6-d2559081e265@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -79,12 +61,39 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261218-pm8010_i2c_support-v9-6-d2559081e265@oss.qualcomm.com>
 
-The Sashiko report is valid: with patch 1, a modeset that also clears CTM
-and GAMMA_LUT can leave PCC/GC enabled in the DSPP behind the reused
-mixer. I will fix this in v5. Zhongyuan, Vladislav: please hold off
-testing until then.
 
-Kind regards,
-Beat
+On Fri, 18 Dec 2026 17:14:05 +0530, Kamal Wadhwa wrote:
+> From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+> 
+> Some designs integrate the PMIC with the interrupt pin left
+> unconnected, deliberately. That of course compromises some
+> functionality, but the core function of programming the voltage
+> regulators remains there.
+> 
+> On this PMIC, all internal fault and alarm sources (UVLO, OVLO,
+> over-temp, LDO OCP, temp alarm) are combined into one signal and
+> driven out on a GPIO pin. That signal only works once it lands on a
+> real interrupt input elsewhere, such as an MSM GPIO or a peer PMIC's
+> GPIO, which is what the node's 'interrupts' property describes.
+> 
+> The same sources are also what 'interrupt-controller' and
+> '#interrupt-cells' let this node report to its own children, such as
+> the qpnp-temp-alarm MFD cell. So 'interrupts' and
+> 'interrupt-controller' only make sense together: a node needs both,
+> or neither. Use an allOf: if/then/else to require 'interrupts' when
+> 'interrupt-controller' is present, and disallow both when it's not,
+> so a node without 'interrupt-controller' can't still declare
+> [...]
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+
+Best regards,
+Krzysztof
+
+
+
+
