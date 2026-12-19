@@ -1,73 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.113
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797693329;
-	b=qtrc2Qq0dg7DPnBdJ6/YeVBqQcx1V467kezf26rR8DvxYDGh2KSoF1jCApHX3XDGDgdV
-	 49pBFih9SdTqXKzex1LoZgpSU/sgU0FVzmTI3a4V6OZtamFYWCsxALYMcRpOfHQBZecRc
-	 GQngz0IJ/ODKzLWe12fUxKPPq2mD1BFck563pPHGMdWMKcl7ZdquTizuDT5EFYsPuoXw/
-	 P/w8c1zBnUKGAnj7P7vBc9460WPxlDvUy386eYTL1j9U17fqzUo3BYVYlBEZ9zQ30mTC7
-	 94zQGyHrlDs/NMtPuYIcRb+GpQPd9w06wIzqEcceVnmGQ+2vP9v+P7XW6nu1o4UUctg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797693329;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=RORARrEZjI62H3VBcrcfDr034cl2GzXEMern+J27CQg=;
-	b=Gq4YPqzH3lPQgWxnq8jbCXAD8ExwZ3lRZm16qEav16S3QQOinonM+q1ggFdeOskB34zD
-	 sbNpd1400hCzSZUX8MefxU5YaPNsgzUtLutmLD2NdAm7cx+IIkWgu9D2TEnq7FeWFGKGK
-	 GFsnVRzJzGAEYbJhMiPRlBKUnvxtWswo2brpPaUpEj9xGKInNsXtYoJbK4deLjs9Hb3mm
-	 e3IeymZ1jFGtJIGApXHr9bIs6KY8aETLLI/dcWKHmSa6Fp45CqDhGgcp5rn91F+P98bEi
-	 n7IHyUCvf/S3PGDADJxXU+19MwEGYZQkNrnB74Z4oNuS7oLiAJWXFDMo816rS8aPwqw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=softbase.tech;
-	spf=pass smtp.mailfrom=softbase.tech;
-	dkim=pass header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=kfdwiHOt;
-	arc=none smtp.remote-ip=79.135.106.113
-Received: from mail-106113.protonmail.ch (mail-106113.protonmail.ch [79.135.106.113])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797694784;
+	b=OW1k4HtPp5mzMMHVHU3RSb7GhKqtgXRV6+aTo3nLQBbBFHkiOx5zU50VZjuC/F4177bH
+	 CHaLYCNvVsW9/zCANIHvd/3nvrwTCAp2ibnFN8xfGezSBuz9PKHtUwGLyidvYiBCaUN6k
+	 OXf1bAzsniXPZAFY3p/QuddhHrQrGepKJtOEAWmXiylOgCx9CVlMtZG3QE+oT0+YshCbw
+	 92qDnSoh8Je1GWNmlRzLZ0zfPQXvrtZZtjluE65uaRobQmyQ4RHACH3QVyh3IvuyOPo6D
+	 /QJ0mukIwsh9AbzYacyL4nQdZK39zsRxV7YY+0bi7G2w/XVgZYEBso6HjmaCRmbUPEQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797694784;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=WeI+xwAdzXyRcy4Yby4hBX9lHUE/OMPpbbcwuQIEetc=;
+	b=L/Dy6E7W1fYhzI6n/f5S200ba2N5C7/WRYwatj81XjldCFKPkbXe9r5twZxFeja3j8bE
+	 lwzwj8DM+COf3PZvPOEdd41LSs3jEBD/P4Ym0A+PvtcVRoFS/7CnFh1Z8RyAnnzJyJAOD
+	 P/2DNxQ89tIn5iRddTuho7mESMeHlPZg+LwsS8CS5cXLwrwkfovPl4QDO0Cmw1J/nfPrf
+	 h1EfMxL+dcM+wGObC2ggTdSomidVl2hybqJc3QbfuU3HE37+EfQpoLSXAtruOKiqNT2AS
+	 +1i1AEg+z7yNpa53A9tbrfyweLxWfNQsoGZ/6xNuD61IFR8IV9Chd1+Ap60qNCaIcUQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqyZ8M9U;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75F31606A32F;
+	Sat, 19 Dec 2026 15:39:44 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqyZ8M9U
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797694784;
+	b=tQD46qkt7RNBX6VCQbPtSMig95ZaCytCusBYV9abQ6DkbJRPCxQrdgnra8LaV5IGtcoq
+	 ZJZTKRYLm9HpsEIIx6ckTkbA9ysXRpTpiBUg7AATkwY2Cs2nogb8jE7Kqi23aUSxCL34Y
+	 95iHpYODTY4EL7V2DNiqIVldBrK3y87aNLDNTj1hdGyh5q7eWGNDWlRmjrfAF5tMP3YXI
+	 u1r4rYHCEsbG2P75dcKt9hIOvwOrUSFcIClE1KZ5erlRKugen2JotiAZnz4HvCD/6n/BU
+	 d0vfd3b/n9X4L3ZzCaIZM9lyRICRTmvc1Hd0VjICliaoSBk+4loqrqo4X1BJHabwsPA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797694784;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=WeI+xwAdzXyRcy4Yby4hBX9lHUE/OMPpbbcwuQIEetc=;
+	b=XPvha4pIUfNs3AtjkCFwqeKlXMir1ISc7mNrWKKZQ20h7CKyYqfWgn0xqyv/e4bgkzW+
+	 GrhBrV8c0fnZ6CRBT3EgVk6/WqF57pUODnP+nPO9txvdZ/UOOdrSlnRvRvr4ISK+8jvgg
+	 YsppE6oBd0hviR9eyZEMmkjO9Kqjvcm3ejelDCDBW+gGVQyctYN816/t0UNUFBt1aZLjj
+	 evrw4HCrVshipjVcApmA5F2Mz8Dt5XkVzKn+kCYkO+whrCtu4y+11C+859i19NU6TiPQE
+	 t1nfo1jzjszzOJ0UBl2hwiJvTQPir5emU7/N+Pzoh7a6qyYK+oD8Z7/1bo8lMMK4M3Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE495606A332
-	for <linux-arm-msm@vger.kernel.org>; Sat, 19 Dec 2026 15:15:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE495606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=softbase.tech
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=softbase.tech
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=kfdwiHOt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=softbase.tech;
-	s=protonmail; t=1797693326; x=1797952526;
-	bh=RORARrEZjI62H3VBcrcfDr034cl2GzXEMern+J27CQg=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
-	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=kfdwiHOt9R/RxmSY1zhVLFDTCw34jXHiyq7NkKvWqg7JfmWxA+0tFWZTeeg/iFpd9
-	 EgG3oPwu65By5zKtTNavRjsFMf81iDEohQQKhMO4YsEUEYNurxmgTPrNk61cvFiVCI
-	 u9QKJ5KoKWCc/HP8zQS+wPGr8d4Zd0L4y8lrb5c06HeVD/st/ClLIo9trVYr1BGy21
-	 PyjFYQ2ltylRJywEpTMYenBFgXgx5lQueP/2vNToXZZpubk9p9q4ofGs9aHN+IHMlW
-	 dIpToN1FPdI42HBnN4e/faCscC7zwkDHphAzdvhlWpmkCWgQg2yuwl/B3oFhLTgjc+
-	 0WDUTzg0Vh3JA==
-X-Pm-Submission-Id: 4js7PP0T7rz2ScNj
-From: "Beat M. Liechti" <beat@softbase.tech>
-To: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Federico Amedeo Izzo <federico@izzo.pro>,
-	Zhongyuan Zhang <zhongyuan026@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] drm/msm: fix CTL/LM swap on color management changes
-Date: Sat, 19 Dec 2026 16:15:20 +0100
-Message-ID: <20261219151520.13363-1-beat@softbase.tech>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261217173536.26528-1-vladislav.poplavskiy2004@gmail.com>
-References: <20261211065643.14520-1-beat@softbase.tech> <20261217173536.26528-1-vladislav.poplavskiy2004@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 6ADE61F000D9;
+	Sat, 19 Dec 2026 15:39:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797694784;
+	bh=WeI+xwAdzXyRcy4Yby4hBX9lHUE/OMPpbbcwuQIEetc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=kqyZ8M9Uqn2WEkr1V1bI8J+dkpeJqwvgiZM2/wCeL+Dw9yIxusPeIDc3io+YErrzG
+	 fgckSCwurtD5kwemKVYRt/GWYb/kxdiV+9pVLXSfjT7BXOgWXPaTMEi+DBQ3AOOI1b
+	 lMQg8yjahsxbvY1/93HhGgHZzfy+fiOkhEdCyK/xPTpdO/8voNAcvQQndllxitony3
+	 xAQRY/Lz9X7Q1zEHnEVFld+rF4OaNL4UCGegJzFUhWhAfFR51pPd4cIb0TJFJ9nGG6
+	 1F6Z+eTKUVc/PWdjy5DtmMm9j0NWn5qszVmDKf9fXvVnTMbQeavAxiAJW50aG0VbMm
+	 OPVTpUcPxH9DQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BD2C155916;
+	Sat, 19 Dec 2026 15:39:42 +0000 (UTC)
+From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
+Date: Sat, 19 Dec 2026 16:39:42 +0100
+Subject: [PATCH] rpmsg: qcom_smd: support wakeup interrupt for SMD edges
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -77,22 +82,132 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261219-qcom-smd-wakeup-v1-1-46de1a370dca@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQ6CMBBFr0Jm7RhbFaJXMS7a6SDVUHBG0IRwd
+ 1tdvpf/3wLKElnhXC0gPEeNQ8pgNhVQ59KNMYbMYHe2Ntac8ElDj9oHfLsHTyO25lhbE4hpbyG
+ /RuE2fn7Fy/XPOvk706tkysI7ZfTiEnVFzc32gEINFg/r+gURhdk3kwAAAA==
+X-Change-ID: 20261219-qcom-smd-wakeup-f15621dcec32
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ linux-remoteproc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Devon Openheim <devopenm@proton.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797694781; l=3868;
+ i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
+ bh=jHPfuh2I8f5Q/Z0ugiljjWkvIO7L6I8o0oEErNtqqQ8=;
+ b=XqTxUda/EhXpbma7+RMJfDnJ4c1Dgr07kww9rsLp9WACZ/hMIiXe8q14GEmpFNndxVwgxU7Lh
+ JxvdmXC3eXBD9rEmOmCtvC8izl2v+MVcB3GgpTK6vFEgEK49vmpoM8x
+X-Developer-Key: i=devopenm@proton.me; a=ed25519;
+ pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
+X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
+ auth_id=1792
+X-Original-From: Devon Openheim <devopenm@proton.me>
+Reply-To: devopenm@proton.me
+Content-Transfer-Encoding: 7bit
 
-Hi Vladislav,
+From: Devon Openheim <devopenm@proton.me>
 
-thank you for testing, and for the detailed report. The CRTC state on
-ctl_0 with the encoder still flushing ctl_1 is the swap this series
-fixes, and it is good to have it confirmed on SM8250.
+Qualcomm SMD edges carry IPC traffic from remote processors such as the
+modem (MPSS), ADSP, WCNSS, and RPM. Currently qcom_smd_parse_edge()
+requests the edge interrupt without registering a wake IRQ or marking
+the edge device wakeup-capable.
 
-I have just sent v4, with you in Cc:
-https://lore.kernel.org/r/20261219-dpu-no-resource-swap-v3-v4-0-bc2ca86ca387@softbase.tech
+During s2idle suspend, suspend_device_irqs() masks the SMD edge IRQ,
+preventing the modem from waking the application processor when an
+incoming voice call or SMS arrives over QRTR/SMD. The pending call
+indication is only delivered once the system is woken manually by
+another source such as the power button.
 
-It clears stale mixer state on resource assignment and bases the modeset
-check on whether DSPPs are reserved. As that check changed, I carried
-your Tested-by only on the msm_atomic_check() patch. If you have time to
-repeat the test on v4, ideally with Night Light off/on as well, that
-would be very welcome.
+Following the same pattern as drivers/soc/qcom/smp2p.c, mark each SMD
+edge device wakeup-capable (disabled by default) and attach its edge
+IRQ via dev_pm_set_wake_irq(), clearing it on error and edge removal.
+Using dev_pm_set_wake_irq() instead of IRQF_NO_SUSPEND lets the PM core
+arm the IRQ as a wakeup interrupt only while wakeup is enabled in sysfs,
+and lets it resume and replay the edge interrupt handler normally after
+s2idle, rather than running handlers with interrupts masked during
+suspend. Keeping wakeup disabled by default avoids regressions or
+spurious wakeups on noisy DSP/RPM edges while allowing userspace to
+enable wakeup selectively on the modem edge, e.g. for incoming calls
+and SMS.
 
-Kind regards,
-Beat
+Signed-off-by: Devon Openheim <devopenm@proton.me>
+---
+Mark SMD edge devices wakeup-capable and register their edge IRQ
+with dev_pm_set_wake_irq(), following drivers/soc/qcom/smp2p.c.
+Wakeup stays disabled by default; userspace can enable it per edge
+in sysfs, e.g. on the modem edge so incoming calls/SMS over
+QRTR/SMD wake the AP from s2idle instead of being masked by
+suspend_device_irqs() until a manual wakeup.
+
+Tested on Motorola Moto G5S (msm8937): compile-checked with
+LLVM=1 ARCH=arm64 W=1 (clean, checkpatch --strict clean).
+On-device, with wakeup enabled only on the modem edge via udev
+(pronto/lpass remain disabled), the phone entered s2idle and an
+incoming cellular call woke it unattended - suspend exit and
+ModemManager 'ringing-in' at the same second, no power-button
+press, no dmesg regressions.
+---
+ drivers/rpmsg/qcom_smd.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/drivers/rpmsg/qcom_smd.c b/drivers/rpmsg/qcom_smd.c
+index 7dbe1c6ef..f9b755f91 100644
+--- a/drivers/rpmsg/qcom_smd.c
++++ b/drivers/rpmsg/qcom_smd.c
+@@ -12,6 +12,7 @@
+ #include <linux/of_irq.h>
+ #include <linux/of_platform.h>
+ #include <linux/platform_device.h>
++#include <linux/pm_wakeirq.h>
+ #include <linux/regmap.h>
+ #include <linux/sched.h>
+ #include <linux/sizes.h>
+@@ -1428,6 +1429,20 @@ static int qcom_smd_parse_edge(struct device *dev,
+ 
+ 	edge->irq = irq;
+ 
++	/*
++	 * Treat the SMD edge interrupt as a wakeup source, but keep it
++	 * disabled by default so userspace can selectively enable wakeup
++	 * per edge (e.g. modem edge for incoming calls and SMS without
++	 * waking on noisy DSP or RPM edges).
++	 */
++	device_set_wakeup_capable(dev, true);
++	ret = dev_pm_set_wake_irq(dev, irq);
++	if (ret) {
++		dev_err(dev, "failed to set smd wake irq\n");
++		device_set_wakeup_capable(dev, false);
++		goto put_node;
++	}
++
+ 	return 0;
+ 
+ put_node:
+@@ -1519,6 +1534,7 @@ struct qcom_smd_edge *qcom_smd_register_edge(struct device *parent,
+ 	return edge;
+ 
+ unregister_dev:
++	dev_pm_clear_wake_irq(&edge->dev);
+ 	if (!IS_ERR_OR_NULL(edge->mbox_chan))
+ 		mbox_free_channel(edge->mbox_chan);
+ 
+@@ -1542,6 +1558,7 @@ void qcom_smd_unregister_edge(struct qcom_smd_edge *edge)
+ {
+ 	int ret;
+ 
++	dev_pm_clear_wake_irq(&edge->dev);
+ 	disable_irq(edge->irq);
+ 	cancel_work_sync(&edge->scan_work);
+ 	cancel_work_sync(&edge->state_work);
+
+---
+base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
+change-id: 20261219-qcom-smd-wakeup-f15621dcec32
+
+Best regards,
+--  
+Devon Openheim <devopenm@proton.me>
+
+
