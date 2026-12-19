@@ -1,74 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797695622;
-	b=YclG6Ur1Da+3xCS/8zRN3kAVdOfmgTHxQaelADq9nKgLU+AM6eBKo0Ocl3GZGlGnj1gJ
-	 yHoozSg9oFkC3ILZrQkIi7vOx+zqKhXOQYJ7asd8Kgs00lqUsu/X40QsHKqqU+XuMUcpo
-	 8UW4qy5iBwkSknpXFCiV07p5iVHTStabZbgWbmdeeL9XWNFIyLMOkxC/vInqJgHmmU2L4
-	 1DyjgcNFjhpDSqO2y+lErZqyyRZJzxrPwIWak1uAlACfEvy82rVDJO3g6bRBBMPImV73E
-	 KDk4xquXUYgBXLNbiGjB7zgVMMD4nKabqUCMzRDoiToJ6lbOWpvZP0CzmoC9pikc3fQ==
+	t=1797695744;
+	b=Tv226NXI0qIj+OqP/W2oS3hqcxNt8+O+cIFpKkiM6uGO2aVshMOmr/PCJQu2BBD7NqAj
+	 tVGEgd1SiD+lor/0bgEaW3ZbF/hnfXdVRrn6bVXMkY+48ftTdVI4jYz2rNEIq+bsugzZc
+	 fJ9aSev/0jzt9oy8wzNRmp2fhNd7aScgHLSLSJnxnUj8Gf8iyHpzoW4cdmwhE+zSjqlEi
+	 wdAEwp6A11OTmWD/WL3QOBQGiSdADemUyiifEnJptL6ET8+L2ivK4FeFkOrLxOoGUxp+m
+	 CRmfP4eKptAXFMkSgTBjNgKHwLqN+ANRBdWhijxWCtbdV38I4dj8EaaJ7kPvQJIzRXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797695622;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797695744;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3xOELdiZh+5pFjx6Esrc1gjrdiarqs5gXodCSfJ8L2s=;
-	b=pkZi9q73MamIYthYGrBcw6Q26luYjEeW7RBkCrELPGLan3/Yj2eRPAH/nPLhoRiFEHb/
-	 3uuDzm2guOfTNXGvvWsu1Dx89s0UyxL5zFQY3tb5Mjo9SXJXH2JQ6AXRG2q1NERHcm5y4
-	 uI7gmnMzpwBDs7ZENnXJAjdbb8G5mVamMrecZvuDnBSu7l3kVz2/3Sg2ZrW8D4SBtSNAN
-	 5ircNtQ9CIrMzwQfGN7iJpZnRMnnfEkJVs1AsvCHQqiujbsHb6+WUn+bJRgeagJLV/mrr
-	 6lHctIh98o9n23TvLqPwC0aeikdFiZo5kkciYhnjNxzJQP+Rlb5Qe3VbLRCDMzgiXqw==
+	bh=GCx1Az1ieJs+DYzpkYEab1GL8cjFdTx2Tjaj1YgzCio=;
+	b=ljV6j8UNQAod5i3Lkupymk3iQIpLaTyP/j8fKgEiyefOJ69BgKkj/Sg4HsoJYzU3SGqo
+	 nvL6a7nzpnkRVKJAE+EO+vv64n33K5W7HRAKvVWRT8tPuNAPOv3GMIj8EGs6ejEaEnwAV
+	 uYrwgwZwYPz6Iulk/a+xT6YvbvPdddLuyQDWUzgdy2l7YcVjkH1UHbA++OJFIRa5Vd3Sh
+	 IUbpc7UZqffvRoxBBx9etF577tVKBvXeSyAb5BOmBnwsyt9lwNP70Ql7myqpxb2OQn1g2
+	 X8HbDFPcmtx3udscakmF8JfIDNNa5Hrfk5A5xD5uq5fyvfOPbrrzJZTyOt2WAPjsLmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KaEf3HKG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="l0y2/t5/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96F8B606A332;
-	Sat, 19 Dec 2026 15:53:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 476F5606A68B;
+	Sat, 19 Dec 2026 15:55:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KaEf3HKG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A37C31F000D9;
-	Sat, 19 Dec 2026 15:53:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0y2/t5/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 330B01F000DA;
+	Sat, 19 Dec 2026 15:55:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797695622;
-	bh=3xOELdiZh+5pFjx6Esrc1gjrdiarqs5gXodCSfJ8L2s=;
+	s=k20260515; t=1797695743;
+	bh=GCx1Az1ieJs+DYzpkYEab1GL8cjFdTx2Tjaj1YgzCio=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KaEf3HKGS1cn85LuAE3/7XtCCEIrSkcWJt96Yd66Z1zAsTSdRsg7EB493lGHReKSx
-	 wFqnTsBywV9Fmwu2IyjjuUp7e4HG0OxXp6jTZOPvPP/PNVefnL7qIOY4W91LpVezbG
-	 8q2EsYKRoEC6ExWcuuRGY6FkgJQKBDnTe4jIlLZesD6J2Yjm8n9l3eBuN3oe4RIG5f
-	 o+oIQkdZD+DHTv3vJPpxFo6ws/F8134NPe5NiX4pnBCo/ANNMIS1/p48I6nMeXp8RD
-	 lcJXzdr4Msh2U5gO2+fTEcVXfhBRz8ME3yh87XahUnKoeGdPf/+jKd/T1dLK7mzqwo
-	 6NeHN6b6nueeg==
-Date: Sat, 19 Dec 2026 16:53:39 +0100
+	b=l0y2/t5/MD60J0hSEHBPhjYPSVOlLOQ0t30WoqDQlN9+6VD01kPo5n7Zf677+0GE+
+	 ulC1CQQ3ckqMC1OKbIBDmF3coVcNNa6bMRHShZ+DFB6xREISGlmUwDiYRKERakqEsE
+	 SeOa+6oPjmtTlYJz79OvuVMvPJm1UBJWdLYOnkwPbumpgBLRBIQ5OPbm3DD3kQChR8
+	 NVTlTdg5Vh9nEXuzAGifwDAGrcLDdEUFaSDLh+lafHo0sagMQrHS7kghBnprtLpfjy
+	 e9I4TJom1riwerplpP9bXaaWsRLU0TuVjCPP3o+6k4Imj5H2ZxmwxeeRt4lXEaBeQ8
+	 F/vifILu0QLSQ==
+Date: Sat, 19 Dec 2026 16:55:41 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Conor Dooley <conor+dt@kernel.org>, 
-	Liam Girdwood <lgirdwood@gmail.com>, Brian Masney <bmasney+clk@redhat.com>, 
-	Rob Herring <robh@kernel.org>, linux-pm@vger.kernel.org, 
-	Jordan Crouse <jordan@cosmicpenguin.net>, Lee Jones <lee@kernel.org>, linux-clk@vger.kernel.org, 
-	Bjorn Andersson <andersson@kernel.org>, Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
-	Harry Austen <hpausten@protonmail.com>, devicetree@vger.kernel.org, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Ulf Hansson <ulfh@kernel.org>, 
-	Viresh Kumar <viresh.kumar@linaro.org>, Jon Hunter <jonathanh@nvidia.com>, 
-	Yassine Oudjana <y.oudjana@protonmail.com>, Dmitry Baryshkov <lumag@kernel.org>, 
-	Simona Vetter <simona@ffwll.ch>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Sean Paul <sean@poorly.run>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	linux-arm-msm@vger.kernel.org, Rob Clark <robin.clark@oss.qualcomm.com>, 
-	David Airlie <airlied@gmail.com>, Mark Brown <broonie@kernel.org>, 
-	Oleksij Rempel <o.rempel@pengutronix.de>, Maxime Ripard <mripard@kernel.org>, linux-kernel@vger.kernel.org, 
-	freedreno@lists.freedesktop.org, Jessica Zhang <jesszhan0024@gmail.com>, 
-	Abel Vesa <abelvesa@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Stephen Boyd <sboyd@kernel.org>, dri-devel@lists.freedesktop.org, 
-	Abhinav Kumar <abhinav.kumar@linux.dev>, Robert Marko <robimarko@gmail.com>, 
-	Romain Gantois <romain.gantois@bootlin.com>, Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, 
-	Ilia Lin <ilia.lin@kernel.org>, mfd@lists.linux.dev, 
-	Marijn Suijten <marijn.suijten@somainline.org>
-Subject: Re: [PATCH v16 53/70] dt-bindings: arm: qcom: move the OnePlus 3T to
- the MSM8996 Pro list
-Message-ID: <20261219-efficient-ara-of-champagne-8c924f@quoll>
-References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
- <20261219-cpr3-gfx-v16-53-34de6f321794@oss.qualcomm.com>
+To: Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, 
+	Abel Vesa <abelvesa@kernel.org>, linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH v10 03/12] dt-bindings: arm: qcom: Document IPQ5210 based
+ NAND reference boards
+Message-ID: <20261219-friendly-traditional-chameleon-64aede@quoll>
+References: <20261219-08-dts-v10-0-bb55f6058f9b@oss.qualcomm.com>
+ <20261219-08-dts-v10-3-bb55f6058f9b@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -80,20 +62,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261219-cpr3-gfx-v16-53-34de6f321794@oss.qualcomm.com>
+In-Reply-To: <20261219-08-dts-v10-3-bb55f6058f9b@oss.qualcomm.com>
 
 
-On Sat, 19 Dec 2026 01:12:19 +0200, Dmitry Baryshkov wrote:
-> The OnePlus 3T is built on the Snapdragon 821, which is MSM8996 Pro
-> (MSM8996SG) silicon, but its compatible is listed with the plain
-> MSM8996 boards, so it cannot carry the qcom,msm8996pro fallback.
+On Sat, 19 Dec 2026 10:08:13 +0530, Varadarajan Narayanan wrote:
+> Add IPQ5210 based NAND reference board to the Qualcomm binding.
 > 
-> List it with the other MSM8996 Pro devices.
-> 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> Signed-off-by: Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>
 > ---
->  Documentation/devicetree/bindings/arm/qcom.yaml | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>  Documentation/devicetree/bindings/arm/qcom.yaml | 1 +
+>  1 file changed, 1 insertion(+)
 > 
 
 Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
