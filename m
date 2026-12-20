@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728116;
-	b=KXQC7maBZLIAa91PuGsS1L283QCJbUWnRktfNMhX1O7X+t37gKV3psff0ytwE9/9CHps
-	 uI89GgVu76ym1z7wWbhki9o53ELVnRomIbnp3Pbeng2eJ0U51+TpP9kJMn5R4jh7VMHMX
-	 zPG4ukKjEfRqmE7zITajZVEFHlBSxgfgk0InWk3MFmF+f9P1sZqa5hMOimesWxlfsh+q4
-	 dIEiTO35ky+nn0NuoCvBKR0UwgkpZPn18vQtTfCdAq0He8MonDYjqEPaOqVYdCfx1Alb/
-	 mXCOvtXqGUakd7oPvdcX6I22mu1r8+ZnYuxaFJELZakrn2XOAqbspJfbP9EjikN+4/g==
+	t=1797728120;
+	b=S8WmXHLdsIwATIQA5eOVgP45xfk3geGeLaWx3PM1+qCqZgub+y9DxHC8siH9gvWNyTU5
+	 bVQiaLglowjd3gafkyDlrxzKc6n9eEip/ltKxN2ype9ewOg5bb/8fohLex/4uBjX7kSmH
+	 Xy7VKa8qxEKcdv1hF+wn35sfTT2g/Cy487eYL/EC3NZ2rPJMzvY+Ne1hy820cTDGH6Ex1
+	 3qYllGBP4+DgUxJFnpgjxjhlHDCd5EidSCF3IMhB3Zhl3KZa3LEb3ajRSjdjgR2RwT+8+
+	 R/ACwrJo+P5SdUQJDBgTfqvt4AWrJXRdLNpERhHgPhve7nXeZY7uVjh0AGJIzpcenwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728116;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728120;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=J+H3pR7O6WSWvKFZ6fqhPOlGzIroDnhktSK0oG9Nvyo=;
-	b=MAX8aLnNai7SzjJyL9CE2TBb8xM9BBx5BnqlKEWjn01HkhOvVex4wtLPhWHhXS8+U5pO
-	 dObEyYsKAsKYHsy0Me5Ayaj+TJfk43mHSSKQiNdqNrc9EBF3EcdRlM3gGI7Rp0mS+XzOS
-	 Ig83h4IzvH3nPCPI1j50tgNaLzbnAqfttNDd5L5gqST2GaXOheXeiGJzNhkdUl/Q2scGy
-	 hg1atUnqi5a1VQPJtW7USQMmc2Rf10ixLvAdlzFzK88V7ob4DsCDiDHS9lWowalydBqj3
-	 59nVfdDpLS+nc+GqW3sYj3D1Nck19vvtN7/r1R+t0fIZkZ60n80z8IfQOxHeosXyyRQ==
+	bh=6QvSGpNvYQamhBphJqv4nXvg3QHZDHol21SaCXcqJkA=;
+	b=x7y+QxBcfVrSKohtbIEVZ3OHbjPY6xw2HqK22J23LV2RQYP2Qg02Dal+rBo/Q0qLblPv
+	 0ChI9eea4Wurs43nI5gpW8bsGK0q6XgRG8kk4scgdab+dfzDKh5In2XuxpUyaW8vW9zru
+	 0F2c7EDw8WsWwAQ5UiDQRJKBNvg+rCigRFOJTtbX2etQZcUNjJNuF4gvaovgre00seTJ8
+	 tUTeS8Hc5dBipKulkVFlHBKTK18PIjeHgeio3fxqgsSMTIsGHWXuhJF1ty8uEoODLThTQ
+	 2YhK32PUAgGZlwvOjUKPMfswsYMfDljpUtfTzeQ5ABCC1D2+3NbJECg26IhLOeTB6og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W0rwJldc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODRj+aro;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9410606A32F;
-	Sun, 20 Dec 2026 00:55:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBAD1606A332;
+	Sun, 20 Dec 2026 00:55:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W0rwJldc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59AED1F000D9;
-	Sun, 20 Dec 2026 00:55:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODRj+aro
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4044A1F000E4;
+	Sun, 20 Dec 2026 00:55:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728116;
-	bh=J+H3pR7O6WSWvKFZ6fqhPOlGzIroDnhktSK0oG9Nvyo=;
+	s=k20260515; t=1797728120;
+	bh=6QvSGpNvYQamhBphJqv4nXvg3QHZDHol21SaCXcqJkA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=W0rwJldc5QM8UbKTY5fODesrBp66jt6ZSNmHDUsjM4rcGHM4kIBICpHQXfcwXcaOZ
-	 h57X6fIpEu4MIc0ZSBVTcfparorqK20iUXwFU9nOhrx5dDyN8tlJcd2MQOd8CFyafI
-	 3ue7+g/tolw43iNMXpJg3zjFSwsPJLYGIvH6gOn/lrYxJsuKYGZ0or13aJUDFBN/OE
-	 ZnaGmMoualxyF87fi3rRlzXACO1oPxjSTWJWQqSPbxL+bfmUWToomtcIQ3W0/wJZ3i
-	 ndlS4rQZczgI3F/qcRo1lstlinXqFuo7T0CcufjllfvGyeGLCuCuoNgFEWvR+iukiW
-	 QTakGfOwqkakw==
-Subject: Re: [PATCH net-next v6 02/10] net: phy: dp83867: add regulator supply
- management
+	b=ODRj+aroA1YG3Rg8OYoGBzJMQQ1+Lbr7PLrXrXpD00w4UxOViBDKC7Q1uOUgwOk8K
+	 v/wELu2Hi5wmcuAOaOFcbjzOWmpl/u131Y7Uzwx5Kpsh/CRa3EDeLozChua7wggHWM
+	 QJqUygNUHpXQArH+3pWXEvk8ZfJ3ED29VIFgA4e/b4u+7HjPsaTsNIcvdJ1Ou4m+qq
+	 eQ8arj+Nz8LlTvteq1DM2NDnlgtabIAfylseC4wQvJ/DPMgUGkuSl+FnQCdS4odFgq
+	 OZYBX/94oNTBcaHqPv4SxjX72El+E+8TQbZLut+LqnCLg3LLmQeYHBgBIPV4l6m1u1
+	 qXAql2Nquz0Tw==
+Subject: Re: [PATCH net-next v6 05/10] net: stmmac: qcom-ethqos: add
+ DLL-bypass for PHY-managed RGMII delays
 From: netdev-bot+sashiko@kernel.org
 To: mohd.anwar@oss.qualcomm.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -55,10 +55,10 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
  linux-stm32@st-md-mailman.stormreply.com,
  linux-arm-kernel@lists.infradead.org
-Date: Sun, 20 Dec 2026 00:55:14 +0000
-Message-ID: <179772811494.3147.6997561131114222128@kernel.org>
-In-Reply-To: <20261218-shikra_ethernet-v6-2-c0f7e076b0b3@oss.qualcomm.com>
-References: <20261218-shikra_ethernet-v6-2-c0f7e076b0b3@oss.qualcomm.com>
+Date: Sun, 20 Dec 2026 00:55:18 +0000
+Message-ID: <179772811884.3147.2154164646245175067@kernel.org>
+In-Reply-To: <20261218-shikra_ethernet-v6-5-c0f7e076b0b3@oss.qualcomm.com>
+References: <20261218-shikra_ethernet-v6-5-c0f7e076b0b3@oss.qualcomm.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -83,157 +83,146 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] This patch makes dp83867_probe() return -EPROBE_DEFER whenever
-  a described supply (for example a GPIO-controlled fixed regulator, or…
-- [Low] dp83867_probe() powers the PHY rails and sleeps 200 ms in
-  dp83867_power_on() before running dp83867_of_init(), which can still…
+- [Medium] When `phy_managed_delays` is set,
+  `ethqos_fix_mac_speed_rgmii()` (dwmac-qcom-ethqos.c:592-595) returns…
+- [Low] At 100M and 10M, `ethqos_rgmii_bypass_macro_init()` calls
+  `rgmii_setmask(ethqos, RGMII_CONFIG2_RSVD_CONFIG15,…
 
 --
 
-net: phy: dp83867: add regulator supply management
+net: stmmac: qcom-ethqos: add DLL-bypass for PHY-managed RGMII delays
 
-This patch adds dp83867_power_on(). At probe time it acquires and enables
-up to four optional supplies: vdda-2p5, vdd-1p0, vdda-1p8 and vddio. If
-any of them were enabled it then sleeps for 200 ms. Absent supplies are
-skipped, and nothing happens when CONFIG_REGULATOR is disabled.
+This commit adds a DLL-bypass configuration path for qcom-ethqos platforms
+where the PHY manages the RGMII delays. A new phy_managed_delays driver
+data flag selects the path. It powers down the DLL, selects DDR bypass and
+programs the IO_MACRO for operation without a MAC-added delay. On these
+platforms the link clock is no longer doubled at 100M and 10M.
 
-> diff --git a/drivers/net/phy/dp83867.c b/drivers/net/phy/dp83867.c
-> index b4b4931c6f8ce..ed8b3089e8e0b 100644
-> --- a/drivers/net/phy/dp83867.c
-> +++ b/drivers/net/phy/dp83867.c
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> index f2428f0467bbb..3d91174816398 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
 
 [ ... ]
 
-> @@ -730,11 +731,45 @@ static int dp83867_resume(struct phy_device *phydev)
->  	return 0;
+> @@ -515,6 +526,60 @@ static void ethqos_rgmii_macro_init(struct qcom_ethqos *ethqos, int speed)
+>  		      RGMII_IO_MACRO_CONFIG);
 >  }
 >  
-> +static int dp83867_power_on(struct phy_device *phydev)
+> +static void ethqos_rgmii_bypass_macro_init(struct qcom_ethqos *ethqos,
+> +					   int speed)
 > +{
-> +	static const char * const supply_names[] = {
-> +		"vdda-2p5", "vdd-1p0", "vdda-1p8", "vddio",
-> +	};
-> +	struct device *dev = &phydev->mdio.dev;
-> +	bool supplies_enabled = false;
-> +	int i, ret;
+> +	rgmii_clrmask(ethqos, RGMII_CONFIG2_TX_TO_RX_LOOPBACK_EN,
+> +		      RGMII_IO_MACRO_CONFIG2);
 > +
-> +	if (!IS_ENABLED(CONFIG_REGULATOR))
-> +		return 0;
+> +	if (speed == SPEED_1000)
+> +		rgmii_setmask(ethqos, RGMII_CONFIG_DDR_MODE, RGMII_IO_MACRO_CONFIG);
+> +	else
+> +		rgmii_clrmask(ethqos, RGMII_CONFIG_DDR_MODE, RGMII_IO_MACRO_CONFIG);
+> +	rgmii_setmask(ethqos, RGMII_CONFIG_BYPASS_TX_ID_EN, RGMII_IO_MACRO_CONFIG);
+> +	rgmii_clrmask(ethqos, RGMII_CONFIG_POS_NEG_DATA_SEL, RGMII_IO_MACRO_CONFIG);
+> +	rgmii_clrmask(ethqos, RGMII_CONFIG_PROG_SWAP, RGMII_IO_MACRO_CONFIG);
 > +
-> +	for (i = 0; i < ARRAY_SIZE(supply_names); i++) {
-> +		ret = devm_regulator_get_enable_optional(dev, supply_names[i]);
-> +		if (ret == -ENODEV)
-> +			continue;
-> +		if (ret)
-> +			return dev_err_probe(dev, ret,
-> +					     "failed to enable %s supply\n",
-> +					     supply_names[i]);
 
-[Severity: Medium]
-What happens to the PHY if this returns -EPROBE_DEFER and the MAC attaches
-it before the regulator provider has bound?
+[ ... ]
 
-With this change dp83867_probe() defers whenever a described supply has
-not bound yet. One example is a GPIO-controlled fixed regulator behind a
-GPIO expander or PMIC GPIO. fw_devlink also parses the new -supply
-properties on the PHY node and holds off the PHY probe until the regulator
-device binds.
-
-While the PHY is unbound, nothing stops the MAC from attaching it. For
-stmmac this happens from ndo_open:
-
-stmmac_open()
-  stmmac_init_phy()
-    phylink_fwnode_phy_connect()
-      phy_attach_direct()
-
-phy_attach_direct() then binds genphy permanently:
-
-drivers/net/phy/phy_device.c:phy_attach_direct() {
-    ...
-	if (!d->driver) {
-		if (phydev->is_c45)
-			d->driver = &genphy_c45_driver.mdiodrv.driver;
-		else
-			d->driver = &genphy_driver.mdiodrv.driver;
-
-		phydev->is_genphy_driven = 1;
-	}
-    ...
-}
-
-After that, none of the DP83867-specific setup in dp83867_of_init() and
-dp83867_config_init() runs. That covers RGMII delays, FIFO depths, the
-CLK_OUT mux, IO impedance, the rxctrl strap quirk and the SGMII clock.
-
-The regulators are also never requested, because genphy does not ask for
-them. If that regulator is the only switch for the rail, the PHY stays
-unpowered and genphy cannot talk to it.
-
-fw_devlink does not seem to prevent this. The supplier links on the PHY
-node only create SYNC_STATE_ONLY proxy links on the MAC, and these do not
-gate MAC probe or open.
-
-The genphy fallback is long-standing phylib behaviour. Does this patch add
-a new and fairly likely source of deferral for boards that describe the
-supplies?
-
-> +		supplies_enabled = true;
-> +	}
-> +
-> +	/* Datasheet section 6.6 suggests a 200ms post power-up stabilization */
-> +	if (supplies_enabled)
-> +		fsleep(200000);
-> +
-> +	return 0;
-> +}
-> +
->  static int dp83867_probe(struct phy_device *phydev)
->  {
->  	struct dp83867_private *dp83867;
->  	int ret;
->  
-> +	ret = dp83867_power_on(phydev);
-> +	if (ret)
-> +		return ret;
-> +
+> +	if (speed == SPEED_1000)
+> +		rgmii_clrmask(ethqos, RGMII_CONFIG2_RSVD_CONFIG15, RGMII_IO_MACRO_CONFIG2);
+> +	else
+> +		rgmii_setmask(ethqos, RGMII_CONFIG2_RSVD_CONFIG15, RGMII_IO_MACRO_CONFIG2);
 
 [Severity: Low]
-Could the power-on come after dp83867_of_init() has parsed the DT and
-nvmem data?
+At 100M and 10M, this writes all ones (0xFFFE0000) into bits 31:17 of
+RGMII_IO_MACRO_CONFIG2. The driver defines that field as reserved:
 
-dp83867_probe() enables the rails and sleeps for 200 ms before it calls
-dp83867_of_init(), and that call can still fail.
-dp83867_of_init_io_impedance() passes nvmem errors back up, including
--EPROBE_DEFER:
+#define RGMII_CONFIG2_RSVD_CONFIG15		GENMASK(31, 17)
 
-drivers/net/phy/dp83867.c:dp83867_of_init_io_impedance() {
+The existing ethqos_rgmii_macro_init() path always clears this field.
+Every POR table also programs RGMII_IO_MACRO_CONFIG2 to 0x00002060, which
+leaves bits 31:17 at zero.
+
+Does the bypass-mode programming guide really require all 15 reserved
+bits to be set? If it calls for a specific encoding rather than 0x7fff,
+this sets unintended bits in RGMII_IO_MACRO_CONFIG2 on every 10/100
+link-up.
+
+In either case, could this use a named value or a short comment
+explaining the write?
+
+> +
+> +	if (ethqos->data->rgmii_config_loopback_en)
+> +		rgmii_setmask(ethqos, RGMII_CONFIG_LOOPBACK_EN, RGMII_IO_MACRO_CONFIG);
+> +	else
+> +		rgmii_clrmask(ethqos, RGMII_CONFIG_LOOPBACK_EN, RGMII_IO_MACRO_CONFIG);
+> +
+> +	rgmii_setmask(ethqos, RGMII_CONFIG2_RX_PROG_SWAP, RGMII_IO_MACRO_CONFIG2);
+> +}
+
+[ ... ]
+
+> @@ -524,6 +589,11 @@ static void ethqos_fix_mac_speed_rgmii(void *bsp_priv,
+>  	unsigned int i;
+>  	u32 val;
+>  
+> +	if (ethqos->data->phy_managed_delays) {
+> +		ethqos_configure_rgmii_bypass(ethqos, speed);
+> +		return;
+> +	}
+
+[Severity: Medium]
+With this early return, does anything on the bypass path program
+RGMII_CONFIG_INTF_SEL or RGMII_CONFIG_MAX_SPD_PRG_2/_9 in
+RGMII_IO_MACRO_CONFIG?
+
+The path is ethqos_fix_mac_speed_rgmii()->ethqos_configure_rgmii_bypass()
+->ethqos_rgmii_bypass_macro_init(), so ethqos_rgmii_macro_init() never
+runs. That function is the only place these fields are written:
+
+ethqos_rgmii_macro_init() {
     ...
-	cell = of_nvmem_cell_get(of_node, "io_impedance_ctrl");
-	if (IS_ERR(cell)) {
-		ret = PTR_ERR(cell);
-		if (ret != -ENOENT && ret != -EOPNOTSUPP)
-			return phydev_err_probe(phydev, ret,
-						"failed to get nvmem cell io_impedance_ctrl\n");
+	/* Select RGMII, write 0 to interface select */
+	rgmii_clrmask(ethqos, RGMII_CONFIG_INTF_SEL, RGMII_IO_MACRO_CONFIG);
+    ...
+	if (speed == SPEED_100)
+		rgmii_updatel(ethqos, RGMII_CONFIG_MAX_SPD_PRG_2,
+			      FIELD_PREP(RGMII_CONFIG_MAX_SPD_PRG_2, 1),
+			      RGMII_IO_MACRO_CONFIG);
+	else if (speed == SPEED_10)
+		rgmii_updatel(ethqos, RGMII_CONFIG_MAX_SPD_PRG_9,
+			      FIELD_PREP(RGMII_CONFIG_MAX_SPD_PRG_9, 19),
+			      RGMII_IO_MACRO_CONFIG);
     ...
 }
 
-It can also return -ERANGE for an out-of-range cell, and dp83867_of_init()
-returns -EINVAL for bad DT values.
+On the bypass path these fields keep whatever value the hardware already
+held. That could be the reset default or a value left by a bootloader or
+earlier software.
 
-On any of these failures phy_probe() re-asserts reset. The driver core
-then releases the devm regulator enables, which turns the rails off again.
+INTF_SEL selects the IO macro interface. MAX_SPD_PRG holds
+speed-dependent divider values. Neither looks like one of the retained DLL
+or DDR delay fields the commit message says are outside the timing path.
 
-On -EPROBE_DEFER, each retry power-cycles the unconfigured PHY and holds
-up the deferred-probe worker for another 200 ms. With fw_devlink=on,
-nvmem-cells is parsed too, so the window is mostly limited to
-fw_devlink=off or permissive. It also covers nvmem layouts that register
-cells after the provider binds.
+The bypass path also changes the 100M/10M link clock to 25/2.5 MHz in
+ethqos_set_clk_tx_rate(), but MAX_SPD_PRG is not reprogrammed to match.
 
-The OF variant of dp83867_of_init() does not touch PHY registers, so the
-rails could be enabled once parsing succeeds. The non-OF variant does read
-RGMIIDCTL over MDIO, so any reordering would need to keep power-on ahead
-of that read.
+The commit message says:
+
+    The bypass programming sequence explicitly configures all fields
+    required for no-MAC-delay operation.
+
+Is that accurate given the fields above? If they hold non-default values
+at link-up, could the IO macro end up set for the wrong interface or
+divider, so the link fails or runs with wrong timing at 10/100?
+
+Separately, ethqos_configure_rgmii_bypass() only sets PDN in
+SDCC_HC_REG_DLL_CONFIG and DDR_BYPASS in SDCC_USR_CTL. The other
+DLL_CONFIG, USR_CTL and DDR_CONFIG bits keep their previous values, so
+correctness depends on those bits being outside the timing path, as the
+commit message states.
+
+The platforms that set this flag later in the series (QCS615, Shikra)
+have no POR table, so skipping the POR reset loop makes no difference for
+them. Only the fields that are never written matter here.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218-shikra_ethernet-v6-0-c0f7e076b0b3%40oss.qualcomm.com
