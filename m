@@ -1,89 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797790135;
-	b=0QIcCD80Qni5PQY7VpnWhVODgXVs1cuSElpzsloA0I0iBz0Vby/T4N7epqMJV+2LS2PN
-	 AXr9bcXBFd9ARHUJC9lEwFCNzF/GvA1vLBeX7Kq5jC+NyxiCt/xRJQ0nBj5IADdJfQhXE
-	 zoTokKguCheaxRPEFLChXoAyI/MUC9pgFDxv5tLCKyJYFniIknIe9VAhQyN6leDbSyFaQ
-	 jIejFOuZY5XuvJiIxS3scU3s8uR/2xtQbUgVPCHC9ECtXzJmQDARObdNb+cstA+D/oOwM
-	 QyIuxrdvDy2mc45OsUI3XD/dEH2QOgYBaf6XnCyOedfBwEI6aU8btTVrwU/Re4M14Lg==
+	t=1797791189;
+	b=Tbk9/qMUu/VcrXfIaOumGlf/RDcXAnOiUGOvkZVmfXC45cB/hwCFLQV382lYQhziNsLQ
+	 ZKrm9H/I/bS00uRwRTxuBG19RCjCJoXyNL5mSSqDg1Nl3gOfCWf4O6nabBC1LtMhQrMFv
+	 GaXXdzsnapqKm/Jralsz+eAVxJ66sg/Orx+VuaSHiXx/dx2iidlCOL+9j4YKtJHlLMcNg
+	 MeLCR8LFhYfTHvhN6sw3tlZbTrMravCJj0p7sceC9JJbH+PqfBZ/qtPUndrmMUc4ZZHrH
+	 KcxhNMlmWLaIyOw2PhyovIOWRk4Q+zGGvN0ZrtDI4sFsUPLtoZ51Z/23tG6FrihK8/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797790135;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=dIj3m+TbSFc0Gvlp+LMmezXkN06M1qv17CpEpsxu4j8=;
-	b=rWcVYWZyM5623ug3r9iRYdbgD+BywkL6K7KsBI9Ptt+gU2AjS2QDUkvGf/FygFLQ8o57
-	 bL4gI40ebcgrkqIJ5p+yFR41Qlxc2aXW3LDPnfmkCrFa3f4ecYN+5GkmpOIpqSaj2pMAI
-	 72utJBsg++b2GN7rSV9zZkOnyG8R+Xnp/FKYk9wO1cZI0eLiEZwkRC+IFXEb60xxOPOOn
-	 ZFVfzBKIDTOSoc4X0x6fJZPVpiauyGDa37I/TcBMq1GiGlKS6gb/e69ktVq2AEV/0VeWE
-	 wpnhy1Sd1iP6H47pwsN4bBal9OSZrAc9QjemNcd7T31e8P3RTxXqd5/zb1EUku/cg1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797791189;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=9kcw5GZZfzoJZBVn9wArBfxnssYDnY3SbshO9UZlbU0=;
+	b=eIhwuwqWE0xeTH7KOemysuFGAnKjQVfah3DhbHmb+7id8rl9Z08/m5XxOJ8K9tA+S6uh
+	 s5UNdm8Ww4nSvjSgN2NOz358p8ODN6fAJAxbOEDFrcGBGMLAGwjH18jV5DbQirkN+rFoi
+	 THAnyRzDUURIR/rL/KVkdAao+/Y+UTJlRbRVaE1e4Fvr5tfzLurxtj2P9XK8+lSa+hEl4
+	 db9C5eVF4jsSOvzLkvKYgK0ViC+HGJ922TRY60TgPDdNfUdTQAJN7iIKUwufac1/cTfqQ
+	 rhuz7HBupQeqhsjym4G/xwRWW1dLPpU/qxFoMxdgIEtyp9R21bKsRqQgl+n7cC7EdxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DkrdwMZ5;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=If4GV1Fx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FC77606A332
-	for <linux-arm-msm@vger.kernel.org>; Sun, 20 Dec 2026 18:08:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FC77606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6920606A31A;
+	Sun, 20 Dec 2026 18:26:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DkrdwMZ5
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38abd922fc3so307236eec.0
-        for <linux-arm-msm@vger.kernel.org>; Sun, 20 Dec 2026 10:08:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797790134; x=1798394934; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dIj3m+TbSFc0Gvlp+LMmezXkN06M1qv17CpEpsxu4j8=;
-        b=DkrdwMZ5secl3FcgyH+sMGA3jeP1yuEhkPBlW2EFV2FQ5eNVypRjetJoz7SYMVjwc4
-         kxTLSTs//058Mmhb8jRzJUEKzwYYyhtCpfljIg/Uj/5tMXS6yX3R4zryGEhO6ftbQU+z
-         yP9ijnueVIK6YsUKfln1trnkRmW6MFgmPPLyzsuyHbWuFDOCY64KAOsZ0lSnpd9Bn+KP
-         rHOI8uDTPs62PiZYjd4h0EMr2u5kB0ChT6UzQme/sYbY7qpw7WXraaZgGZIDNDxXuokW
-         Hnd4svEB8fKkceNca5gnflotg9u4a/WplAWYBTL/3fckKBthl7/iMohpdYiPW1BytA+5
-         b8NA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797790134; x=1798394934;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dIj3m+TbSFc0Gvlp+LMmezXkN06M1qv17CpEpsxu4j8=;
-        b=Xq97b+Z2/UodepxS8Wdk9scQOYZhYxc0WgvpwkA30tLWR29U2fHw98X8wTcCoPF0c8
-         09Lw1VSsdKh49Oej2WFw+2elKXWZbbk2wH0EfvqbptCWg037sdk8O6szxMX6vilnuGBC
-         n82cIhVPvZEXpwHHSC4+cqwM4OhOWhcg46+pAJ4acN13Xn3QUFRj2CzOMIiFEd75+j67
-         Mop9hBlLt1EQ/HC9xvQReSSG9TxGTALrFT8Tdibywnb2/lIYSuTtkrjYvS2ckuh9vbRV
-         qxoN75utXVDTbF7bqgmdd7+p+zYG+nGf0RfHAsuI5CBFixTTkKlt/OJxDGv313PG9Nwd
-         0g1g==
-X-Forwarded-Encrypted: i=1; AL+hErFhTvxZpq232XocNCC+UeB4dSpYtIg9oFaOPmGBBiL3h+C2oB5XfCc1JBzwfYEyjrpR2WL4tNCYBsRcJGTV@vger.kernel.org
-X-Gm-Message-State: AB4q+uGFaFoi9VK46du6sk48m/KdYEzRFRyJAR0GungWExCWNNfXuqAL
-	nE5FbTWKJqXU+YxHBtTGd8ins3ZVVnlcngdk1w8qQ+BHLmm9JbE8is/I
-X-Gm-Gg: AZFdTZf0TnyYB0lXDvYWqnE9vmmtTyxXnnr+ClQvO0bCHoL2p820RoSXF1Bbvd+HlN6
-	dZGyGKVB9ASW+eJM/rd1XX5tbN93hE0Zga2M/OQTAfjoPrGSdaY1wNPfwrhPHdUgRJuBA6Z/gQM
-	qJ+njxhpHxdoZADbPc1myo25QmyLAoFgU6SbkqsxE2o3nwHKMFgJ45Pjw5ogRjMzol64qon5Ke1
-	gtJt+pzuq+XfwkeqJN+q4GKwKaIZrKMtapJx/J7+JLNjE1BnsCXYq7uqyhj9eGd3GRaIcHOldOw
-	MqC/sGEH0vJDHzRlqCkGxclarEgyY7+Pb6jJ4xNrsI1cveFhn/QK5Zo8D2bYKEN8P9fg0lT9vfU
-	co2uXy7ZaZOk3bukpPJ87gFADzjV1ULEYGk/Nz65r52WEIS/8VJcRn0n6UuMPNTFlt+2Nufliji
-	avD3PaaCZSgdfx0fEyqCnUWhQJlBDyrvRcSJH3G6nIjFYM6uO8EzH/xz6on+6T7KxLDTaHTPF+p
-	1RDNERbmlH/nNHckxZ94I6wZj9D6wydwA5OuVtbnviGGRSWX3PfGX3jOW3TuoVeBAvoxFD2/kMV
-	yXHiSN+DrBY5sAqs7Sj75dBTRcNCSKBMHvUUGH/jleSLH+0sD3hH+F2E7oK/
-X-Received: by 2002:a05:7300:30d2:b0:389:abd8:9f87 with SMTP id 5a478bee46e88-38a9a362fb1mr6327663eec.29.1797790134057;
-        Sun, 20 Dec 2026 10:08:54 -0800 (PST)
-Received: from [192.168.0.108] ([179.218.228.110])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3652besm17417686eec.19.2026.12.20.10.08.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 10:08:53 -0800 (PST)
-From: Fabricio Akio <fabricioakio@gmail.com>
-Date: Sun, 20 Dec 2026 15:08:40 -0300
-Subject: [PATCH v2 2/2] arm64: dts: qcom: sdm630: Add the SLIMbus
- controller
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=If4GV1Fx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 048FF1F000D9;
+	Sun, 20 Dec 2026 18:26:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797791188;
+	bh=9kcw5GZZfzoJZBVn9wArBfxnssYDnY3SbshO9UZlbU0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=If4GV1FxYURaSDoQbtb8/fU0Hsr8CIk4gamcodYiP+oQnCVmuosNnHQnh16VlEKFx
+	 M3b99hBiwj5Yy+xMMsCOhqL1UoaU7uTxMAPq58EVoU/G92/D11orEI/EhE91mZVAnf
+	 kWg4Gl4fa+kTwlajubff9meBuuffaOkS2IL31MPD3jyvuESfqZm/wnLPOtELf4SQtn
+	 1I3INULsbMzMxjWSli9f5izFAVVX3t3UANbO0rNbA44NHhkBaF3d5a8cFlP/q0Qbtr
+	 fVo/51oWbE4Mp9ySeo98lCpLOvzlMXw6jeGAGsUn2OikA+EJy3rQRAggUjf3Nwh2Z2
+	 8057Vrr2qZjag==
+Message-ID: <15200af1-facf-4b4d-9bb4-709e29160c72@kernel.org>
+Date: Sun, 20 Dec 2026 19:26:23 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -93,76 +51,74 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 5/5] arm64: defconfig: enable the SM8650 LPASS CPU driver
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261218-topic-sm8650-deckard-audio-v1-0-4ea2d74eea09@linaro.org>
+ <20261218-topic-sm8650-deckard-audio-v1-5-4ea2d74eea09@linaro.org>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261218-topic-sm8650-deckard-audio-v1-5-4ea2d74eea09@linaro.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261220-sdm630-slimbus-v2-2-66f04d7a98c5@gmail.com>
-References: <20261220-sdm630-slimbus-v2-0-66f04d7a98c5@gmail.com>
-In-Reply-To: <20261220-sdm630-slimbus-v2-0-66f04d7a98c5@gmail.com>
-To: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: Dmitry Baryshkov <lumag@kernel.org>, 
- Martin Botka <martin.botka@somainline.org>, 
- Alexey Minnekhanov <alexeymin@minlexx.ru>, 
- Krzysztof Kozlowski <krzk@kernel.org>, linux-arm-msm@vger.kernel.org, 
- linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- Fabricio Akio <fabricioakio@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797790122; l=1389;
- i=fabricioakio@gmail.com; s=20260928; h=from:subject:message-id;
- bh=MsaG58wV1f9cQZS/2AMq2Lt+NKPwdVh6zY/fnSevbKw=;
- b=9zCwFc8wXtN+RZ4GoNdcn2IoOh3r19IlPzgUa2SLo6JPNBcrIDZWO9dowVzUAd8tG+atqvqBH
- 1FyWlrJhUbwC/vrnCCZTvY0fWwZzSbD/q5K7QpfKM6caKosoPuvIAX3
-X-Developer-Key: i=fabricioakio@gmail.com; a=ed25519;
- pk=TlMUT8bPI/ZQzp2q24BIQTb2qSx/jdUTBlGEXIRCm54=
 
-Describe the SLIMbus controller of the audio subsystem, managed by the
-ADSP, and the BAM that carries its messages, both disabled.
+On 18/12/2026 11:24, Neil Armstrong wrote:
+> Boards like the Valve Deckard drive the SM8650 audio interfaces from Linux.
+> 
+> Enable the SM8650 LPASS CPU driver as a module.
+> 
+> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 
-Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
----
- arch/arm64/boot/dts/qcom/sdm630.dtsi | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-diff --git a/arch/arm64/boot/dts/qcom/sdm630.dtsi b/arch/arm64/boot/dts/qcom/sdm630.dtsi
-index 327a8049f707..f2ea66f0c214 100644
---- a/arch/arm64/boot/dts/qcom/sdm630.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sdm630.dtsi
-@@ -2397,6 +2397,32 @@ dmic2-data-pins {
- 			};
- 		};
- 
-+		slimbam: dma-controller@15184000 {
-+			compatible = "qcom,bam-v1.7.0";
-+			reg = <0x15184000 0x2a000>;
-+			interrupts = <GIC_SPI 164 IRQ_TYPE_LEVEL_HIGH>;
-+			#dma-cells = <1>;
-+			num-channels = <23>;
-+			qcom,controlled-remotely;
-+			qcom,ee = <1>;
-+			qcom,num-ees = <4>;
-+
-+			status = "disabled";
-+		};
-+
-+		slim_ngd: slim-ngd@151c0000 {
-+			compatible = "qcom,sdm630-slim-ngd",
-+				     "qcom,slim-ngd-v1.5.0";
-+			reg = <0x151c0000 0x2c000>;
-+			interrupts = <GIC_SPI 163 IRQ_TYPE_LEVEL_HIGH>;
-+			dmas = <&slimbam 3>, <&slimbam 4>;
-+			dma-names = "rx", "tx";
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			status = "disabled";
-+		};
-+
- 		adsp_pil: remoteproc@15700000 {
- 			compatible = "qcom,sdm660-adsp-pas";
- 			reg = <0x15700000 0x4040>;
-
--- 
-2.56.1
-
+Best regards,
+Krzysztof
