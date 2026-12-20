@@ -1,67 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797759326;
-	b=bpoSN9pdOyRJzVkC39q1WztY7LPuxCAupzMpfT5dAkxHDLA1eXaz0RczZPJDa/DdFJOj
-	 yuZ0P1/Z4wa/q6JH1hxHdlzfSJZwoi1fMy+2HDre3C47hnbS4H0DTBAcSWBFRPQO2xVnS
-	 fqQOaru0kKd0vsoIKu/oy0NXUU3zyeT9bs1SUJDMveLOzQGMMRtzj8kenxnrN7UDtGKq8
-	 0LclAsg1SzUtnZuOCsoy+wF/oVJdTUL3eGYQ1MwZgKGaAeH8RiTqKvvrSOjdVbKBSOvwb
-	 EehIPOnp1vFRUUc9gMtWAoxHRKA/y6iUAH0I38EEyq4Af70ODhatw2m6EL0KB04cJRw==
+	t=1797762447;
+	b=INx+5aE/OfDubLhzocpK1LmNgHwi77bD0FlQ2KVKMHgechHIAMRTtfrL07M6V5qojUyN
+	 83S2Q6gtfdixeefqmIr5rT2S8rQYE47gFT0QUFxs2dz6cIEYm3dRLXfXM+Tsdw3mF/AG7
+	 Use4pptVgs25aouH4IDL49HKtSGGkRsOhtOdE3qE+RRzm91juKsKhqOUkhUY8aUK4oqlx
+	 KqC+2iIuF41Btea2vftnaakxjCnWCoYfxzXO9iDmgM25Qa6pzh8iBCSbximhqe9zAuZrY
+	 dLBwJmAadxSxfWKTeOSqEI145DTnps+o5cvFeVmvKnjgBYhLKeNAbjBCA4+h+kDzuwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797759326;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=XsL62U9q0DsMGYRDmHnQLU4/gE6m/MUEDj6BHlaR6bI=;
-	b=NDuy/zUQB5pFe2OzDbLWUXirTszLrmSjvfJaFY4eLOFBchOh3M77fiK3yOa7Oh2MZVfN
-	 4foJXK4IdUmCJLLCO578Wd2Za+Bo5HBK5wUqKDhKQTgPz0Bb83Kle4sc7U9Y+FzCH24dA
-	 i9cfQiHDoWmz/AC8hcsZ8BgG0HztsNDzF+l+h9h0hMOT/UFMhjHZqdVG1TI2eQKvLhSKS
-	 BlreFOtW9Z78oDzPY7Vs1ZmssHrbnisZN6rt8Cbpcplr2AceM2bsQeoG5jlTBnb0JGAJ6
-	 X0nELIl1+kz2F1PfMP/0DAwtMMT2mYzvusu6gw78a7Ni9h016dyBXSajECDli6VFSjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797762447;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=QPO5/wK7jCS7FqvSzNE3w4a9EAk2W7UB552XMDIesic=;
+	b=mc/52Ss/GbIMZnQqHIxEWd+nbqRCfjtC+ewYjS0kN5Vm1qJlNVM+MWaRQlv8iue5M7Nb
+	 bOVJvKWZ55FVfOKu523ujlnBEtuiyJMx/OZ/LNzDZumm1yuSeADzue2lPQXuQaAJOAaLp
+	 5vKt36lYDEn+psQZO89zKcaFKV1vZg7vOv+K+xsCnDa8WFDxUk6QTF4FmdnkMtKheOwsW
+	 CFxNgFHQwzbKPiKs0R/Fx8KVuv1Sme3SpaR65ZLGLY9oCkLO6UQ5GSk2XSwYl3EhW22c3
+	 5TEo9v//nQNTLCTvPtxiaP/9omPgsiQW7jFw7PkYkYdZ8JZf2FyG431oTXw8RgvZjRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Nrw8tPm+;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dmarc=pass header.from=seu.edu.cn;
+	spf=pass smtp.mailfrom=seu.edu.cn;
+	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=BIEYiUFK;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F7C8606A31A;
-	Sun, 20 Dec 2026 09:35:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F7C8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08A13606A31A;
+	Sun, 20 Dec 2026 10:27:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08A13606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Nrw8tPm+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Xs
-	L62U9q0DsMGYRDmHnQLU4/gE6m/MUEDj6BHlaR6bI=; b=Nrw8tPm+DbgEx+b9xQ
-	kaDj0c3mHW75z1IQPbSt80nThOZpvBlhh+OOLOrivQPOqsmALjcZz3bhQshXqNFY
-	YdlCiBhSmpAQ8VfDjos1mXZJZCZ5v7nYAnUG1FPzXxSMCHTcVu9I9zxJ/emKi8Yq
-	HpCdXtCl3TgseO+VGX3y3c4Sk=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wAX3cwjoSdrmOsKPw--.1477S2;
-	Sun, 20 Dec 2026 17:34:28 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Sean Paul <sean@poorly.run>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Akhil P Oommen <akhilpo@oss.qualcomm.com>
-Cc: Dmitry Baryshkov <lumag@kernel.org>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
+	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=BIEYiUFK
+Received: from PC-202605011814.localdomain (unknown [223.112.146.162])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7190e7c84;
+	Sun, 20 Dec 2026 18:27:16 +0800 (GMT+08:00)
+From: Runyu Xiao <runyu.xiao@seu.edu.cn>
+To: Vinod Koul <vkoul@kernel.org>
+Cc: Frank Li <Frank.Li@kernel.org>,
 	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/msm/a5xx: NULL hlsqregs after crashdumper free
-Date: Sun, 20 Dec 2026 17:34:27 +0800
-Message-ID: <20261220093427.183398-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dmaengine@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Runyu Xiao <runyu.xiao@seu.edu.cn>,
+	Jianhao Xu <jianhao.xu@seu.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH] dmaengine: qcom: gpi: Avoid devm_request_irq() in IRQ/tasklet context
+Date: Sun, 20 Dec 2026 19:27:16 +0900
+Message-Id: <20261220102716.4083259-1-runyu.xiao@seu.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -72,44 +59,145 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wAX3cwjoSdrmOsKPw--.1477S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Aw1kKrWkCF4DCF1UXFy7KFg_yoW8JF43pF
-	4DKayIkr48Aw1Sgw47XF1I9FyUCa43AFWI9rW8J3sxuF45ZFy5Cr98Z343Kry5ZFW8Cr1a
-	yr97J39xuFWYkwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UgqXLUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QQWZmsnoSSOggAA3c
+X-HM-Tid: 0aa292fdce1103a1kunmd5aa4751abbd7
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTxgfVkJKShhKShgYTkoZHVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSkpJVUpPTVVKTUlZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pPSExVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=BIEYiUFKTvH2ExLxwN1aNBNx1VEHQ7UezACWc69dSc68+OtVOfZE2ztq7LapVNr5b5tMRvDYfqtLklvbSZKazppvqpOv4iaY/t0K5cqPA2N+ju0xlP+IxGBVWAnmYFJSv9Xkc59VzZ6sJhG/kcFxO34UoLoITKvIPgMw9hwARDY=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
+	bh=QPO5/wK7jCS7FqvSzNE3w4a9EAk2W7UB552XMDIesic=;
+	h=date:mime-version:subject:message-id:from;
 
-a5xx_gpu_state_get_hlsq_regs() allocates a5xx_state->hlsqregs and, if
-a5xx_crashdumper_run() fails, frees the buffer without clearing the
-pointer. a5xx_show() then treats the dangling pointer as valid, and
-a5xx_gpu_state_destroy() frees it again.
+gpi_config_interrupts() calls devm_request_irq() and enables hardware
+interrupts before setting gpii->configured_irq = true and initializing
+gpii->cntxt_type_irq_msk. Both the hardirq handler gpi_handle_irq() (via
+gpi_process_ieob()) and gpi_ev_tasklet() call gpi_config_interrupts()
+with MASK_IEOB_SETTINGS. If an interrupt fires before
+gpii->configured_irq is set, the IRQ or tasklet path re-enters
+devm_request_irq() in atomic context and uses a stale
+cntxt_type_irq_msk.
 
-Set hlsqregs to NULL after the error-path kfree().
+Handle MASK_IEOB_SETTINGS first without touching IRQ registration. In
+the default initialization path, keep hardware interrupt assertion
+disabled across devm_request_irq(), initialize gpii->cntxt_type_irq_msk
+and set gpii->configured_irq = true before programming the interrupt
+masks, and enable GPII_n_CNTXT_INTSET last.
 
-Fixes: 50f8d21863b9 ("drm/msm/adreno: Add a5xx specific registers for the GPU state")
+An LLM assisted with this patch. Our static analysis tool flagged this
+issue.
+
+Compile-tested only (ARCH=arm64 defconfig + CONFIG_QCOM_GPI_DMA=m W=1
+build of drivers/dma/qcom/gpi.o with Clang 21.1.8, zero warnings);
+runtime behavior was not tested.
+
+Fixes: 5d0c3533a19f ("dmaengine: qcom: Add GPI dma driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
 ---
-Found by LLM-assisted static analysis. Compile-tested on x86_64 (W=1);
-not tested on real hardware.
+ drivers/dma/qcom/gpi.c | 79 ++++++++++++++++++++++--------------------
+ 1 file changed, 41 insertions(+), 38 deletions(-)
 
- drivers/gpu/drm/msm/adreno/a5xx_gpu.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
-index 4af6501ef463..548bb6c61e77 100644
---- a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
-+++ b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
-@@ -1563,6 +1563,7 @@ static void a5xx_gpu_state_get_hlsq_regs(struct msm_gpu *gpu,
+diff --git a/drivers/dma/qcom/gpi.c b/drivers/dma/qcom/gpi.c
+index d3c3d0f35afbe..1d3d241f1bb2a 100644
+--- a/drivers/dma/qcom/gpi.c
++++ b/drivers/dma/qcom/gpi.c
+@@ -613,17 +613,6 @@ static int gpi_config_interrupts(struct gpii *gpii, enum gpii_irq_settings setti
+ 			      GPII_n_CNTXT_TYPE_IRQ_MSK_CH_CTRL);
+ 	int ret;
  
- 	if (a5xx_crashdumper_run(gpu, &dumper)) {
- 		kfree(a5xx_state->hlsqregs);
-+		a5xx_state->hlsqregs = NULL;
- 		msm_gem_kernel_put(dumper.bo, gpu->vm);
- 		return;
+-	if (!gpii->configured_irq) {
+-		ret = devm_request_irq(gpii->gpi_dev->dev, gpii->irq,
+-				       gpi_handle_irq, IRQF_TRIGGER_HIGH,
+-				       "gpi-dma", gpii);
+-		if (ret < 0) {
+-			dev_err(gpii->gpi_dev->dev, "error request irq:%d ret:%d\n",
+-				gpii->irq, ret);
+-			return ret;
+-		}
+-	}
+-
+ 	if (settings == MASK_IEOB_SETTINGS) {
+ 		/*
+ 		 * GPII only uses one EV ring per gpii so we can globally
+@@ -635,35 +624,49 @@ static int gpi_config_interrupts(struct gpii *gpii, enum gpii_irq_settings setti
+ 			gpii->cntxt_type_irq_msk &= ~(GPII_n_CNTXT_TYPE_IRQ_MSK_IEOB);
+ 		gpi_update_reg(gpii, GPII_n_CNTXT_TYPE_IRQ_MSK_OFFS(gpii->gpii_id),
+ 			       GPII_n_CNTXT_TYPE_IRQ_MSK_BMSK, gpii->cntxt_type_irq_msk);
+-	} else {
+-		gpi_update_reg(gpii, GPII_n_CNTXT_TYPE_IRQ_MSK_OFFS(gpii->gpii_id),
+-			       GPII_n_CNTXT_TYPE_IRQ_MSK_BMSK, enable);
+-		gpi_update_reg(gpii, GPII_n_CNTXT_SRC_IEOB_IRQ_MSK_OFFS(gpii->gpii_id),
+-			       GPII_n_CNTXT_SRC_IEOB_IRQ_MSK_BMSK,
+-			       GPII_n_CNTXT_SRC_IEOB_IRQ_MSK_BMSK);
+-		gpi_update_reg(gpii, GPII_n_CNTXT_SRC_CH_IRQ_MSK_OFFS(gpii->gpii_id),
+-			       GPII_n_CNTXT_SRC_CH_IRQ_MSK_BMSK,
+-			       GPII_n_CNTXT_SRC_CH_IRQ_MSK_BMSK);
+-		gpi_update_reg(gpii, GPII_n_CNTXT_SRC_EV_CH_IRQ_MSK_OFFS(gpii->gpii_id),
+-			       GPII_n_CNTXT_SRC_EV_CH_IRQ_MSK_BMSK,
+-			       GPII_n_CNTXT_SRC_EV_CH_IRQ_MSK_BMSK);
+-		gpi_update_reg(gpii, GPII_n_CNTXT_GLOB_IRQ_EN_OFFS(gpii->gpii_id),
+-			       GPII_n_CNTXT_GPII_IRQ_EN_BMSK,
+-			       GPII_n_CNTXT_GPII_IRQ_EN_BMSK);
+-		gpi_update_reg(gpii, GPII_n_CNTXT_GPII_IRQ_EN_OFFS(gpii->gpii_id),
+-			       GPII_n_CNTXT_GPII_IRQ_EN_BMSK, GPII_n_CNTXT_GPII_IRQ_EN_BMSK);
+-		gpi_update_reg(gpii, GPII_n_CNTXT_MSI_BASE_LSB_OFFS(gpii->gpii_id), U32_MAX, 0);
+-		gpi_update_reg(gpii, GPII_n_CNTXT_MSI_BASE_MSB_OFFS(gpii->gpii_id), U32_MAX, 0);
+-		gpi_update_reg(gpii, GPII_n_CNTXT_SCRATCH_0_OFFS(gpii->gpii_id), U32_MAX, 0);
+-		gpi_update_reg(gpii, GPII_n_CNTXT_SCRATCH_1_OFFS(gpii->gpii_id), U32_MAX, 0);
+-		gpi_update_reg(gpii, GPII_n_CNTXT_INTSET_OFFS(gpii->gpii_id),
+-			       GPII_n_CNTXT_INTSET_BMSK, 1);
+-		gpi_update_reg(gpii, GPII_n_ERROR_LOG_OFFS(gpii->gpii_id), U32_MAX, 0);
+-
+-		gpii->cntxt_type_irq_msk = enable;
++		return 0;
++	}
++
++	gpi_update_reg(gpii, GPII_n_CNTXT_INTSET_OFFS(gpii->gpii_id),
++		       GPII_n_CNTXT_INTSET_BMSK, 0);
++	gpii->cntxt_type_irq_msk = enable;
++
++	if (!gpii->configured_irq) {
++		ret = devm_request_irq(gpii->gpi_dev->dev, gpii->irq,
++				       gpi_handle_irq, IRQF_TRIGGER_HIGH,
++				       "gpi-dma", gpii);
++		if (ret < 0) {
++			dev_err(gpii->gpi_dev->dev, "error request irq:%d ret:%d\n",
++				gpii->irq, ret);
++			return ret;
++		}
++		gpii->configured_irq = true;
  	}
+ 
+-	gpii->configured_irq = true;
++	gpi_update_reg(gpii, GPII_n_CNTXT_TYPE_IRQ_MSK_OFFS(gpii->gpii_id),
++		       GPII_n_CNTXT_TYPE_IRQ_MSK_BMSK, enable);
++	gpi_update_reg(gpii, GPII_n_CNTXT_SRC_IEOB_IRQ_MSK_OFFS(gpii->gpii_id),
++		       GPII_n_CNTXT_SRC_IEOB_IRQ_MSK_BMSK,
++		       GPII_n_CNTXT_SRC_IEOB_IRQ_MSK_BMSK);
++	gpi_update_reg(gpii, GPII_n_CNTXT_SRC_CH_IRQ_MSK_OFFS(gpii->gpii_id),
++		       GPII_n_CNTXT_SRC_CH_IRQ_MSK_BMSK,
++		       GPII_n_CNTXT_SRC_CH_IRQ_MSK_BMSK);
++	gpi_update_reg(gpii, GPII_n_CNTXT_SRC_EV_CH_IRQ_MSK_OFFS(gpii->gpii_id),
++		       GPII_n_CNTXT_SRC_EV_CH_IRQ_MSK_BMSK,
++		       GPII_n_CNTXT_SRC_EV_CH_IRQ_MSK_BMSK);
++	gpi_update_reg(gpii, GPII_n_CNTXT_GLOB_IRQ_EN_OFFS(gpii->gpii_id),
++		       GPII_n_CNTXT_GPII_IRQ_EN_BMSK,
++		       GPII_n_CNTXT_GPII_IRQ_EN_BMSK);
++	gpi_update_reg(gpii, GPII_n_CNTXT_GPII_IRQ_EN_OFFS(gpii->gpii_id),
++		       GPII_n_CNTXT_GPII_IRQ_EN_BMSK, GPII_n_CNTXT_GPII_IRQ_EN_BMSK);
++	gpi_update_reg(gpii, GPII_n_CNTXT_MSI_BASE_LSB_OFFS(gpii->gpii_id), U32_MAX, 0);
++	gpi_update_reg(gpii, GPII_n_CNTXT_MSI_BASE_MSB_OFFS(gpii->gpii_id), U32_MAX, 0);
++	gpi_update_reg(gpii, GPII_n_CNTXT_SCRATCH_0_OFFS(gpii->gpii_id), U32_MAX, 0);
++	gpi_update_reg(gpii, GPII_n_CNTXT_SCRATCH_1_OFFS(gpii->gpii_id), U32_MAX, 0);
++	gpi_update_reg(gpii, GPII_n_ERROR_LOG_OFFS(gpii->gpii_id), U32_MAX, 0);
++	gpi_update_reg(gpii, GPII_n_CNTXT_INTSET_OFFS(gpii->gpii_id),
++		       GPII_n_CNTXT_INTSET_BMSK, 1);
++
+ 	return 0;
+ }
+ 
 -- 
-2.54.0 (Apple Git-157)
-
-base-commit: 1e61db4fe7c354e8414e0ea90424301678ab0d41
+2.34.1
 
