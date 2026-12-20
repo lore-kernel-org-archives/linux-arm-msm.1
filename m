@@ -1,92 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797789304;
-	b=V8ZPlA3y0+1YjmgYaJRarjjpsAaWwZjQOQazKhOEX2fJYSs8iGIUdJ+sBTJHcxjvwlZy
-	 eAsH0FlyAmkJrS4SkvsXNFp1BLv8DvOmiI3ZacJuYYnyj4bjumhi6wckdRYfE4/Qj/U4M
-	 FeEasvRaQJz/j+YM5yCs5gitQ/qRvltIExyFIQ0c2gXh8XjUkOnfyTzJSsh56uXk4UVwc
-	 XN0m8FsRYCU3Pqu+Ph5+FWjjJnW6oum4/5hV7krRzS4Lcj7KiJYu7lucO1vGr/PE9dIkr
-	 bz0vxIdmzRtkKmKRIcakVxsGBOXGe8EU/SvSC8nXvHglTnh2Ns4Apnbp+6UhrriCV1w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797789304;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 In-Reply-To:References:X-Mailer:Content-Type:MIME-Version:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dF8JVB9gBOJ06OWKY5Bg7fKBfoWCA68LGcR5S7z8cRY=;
-	b=Y8IPltSn8cxcnC8Lnc895mHpdyHd7F9mOZa19xqJSzfsTudhTdMDelRDajufc7XgFFWN
-	 yZxcbeucva/O4asZyr3X+9ABlqPf6XQfvw6IWjMK2BBp223jfIxWZVNksCDxrhnx+ZDZT
-	 KDqglaoXrJUvbDDKQNwoTJ1wVZusCU6bWAlVwISCPvdfdnjAJi58PPc20eIq09XVL3VFM
-	 SToiLD+MWdIwhJj7NupYwnFF9hf3UBUAOvTvPXGFJBIjvUmNMVjSGwpsTpFd6O+kTRTs7
-	 EZxD7DfdORodshqDaJDbTn7EFOXeXQ8p2Hvf1rwFvnvi1rI/CsXdS3TCJvS3CyJqmLA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Y5Ftp8/5";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E94A606A333;
-	Sun, 20 Dec 2026 17:55:04 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y5Ftp8/5
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797789304;
-	b=r8ZlR/APO8X58RQLs89XDHX+1KDhzDtIzUUcBKbiBtCF/SwdWf4sYPHVBkJHst4ScUYv
-	 yj8dIQsywR5Txyr4tUJEkaqGsLab1I/+CCGVHaZi17EG6zRqi+zqjYh/8miNCng0aLQsq
-	 uWSwcXcRDu02fMLBukaOKzUW4jyuznAeolj68swJOwWxf51Xq/9KxbSGP9e5v+xxfHcfr
-	 BYUTGEkMIxM0pahB9K1q8Vk6w8dMpbEyiHu2Hy7HUl5BhGqXbJqqedlZbD7pqEbaVlLWZ
-	 oDJOYgh/w8PumNTHzLo4bFg6ph79vp40Fr5e/wJcwPeRBr3evPL7Mbh1pdMaBSgMjKQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797789304;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 In-Reply-To:References:X-Mailer:Content-Type:MIME-Version:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dF8JVB9gBOJ06OWKY5Bg7fKBfoWCA68LGcR5S7z8cRY=;
-	b=eVwZ8UrjgXlyeTyhqzsRa1hD971SmY1FlBYGB9ZDwzzEsvhWe2P8Z6+KVlcq3Y/Q7Z+8
-	 RzrCjBN8Ki0XrEv4eHmufCecWEKE7HubfFXUTQimcQba6f8XnumQzcAZEXXBr/JFl+qCk
-	 KT8meTN67xvi9BQ5bvmFD6l3p+Eb3wEhY5zADbugiXqkzhtYJ6i+yaIiBS1Vwu8xfZ/o0
-	 UxBh8I9hMdlFOw5+3I/7cd5E57Zt9I307cnXYnLJ7QiB3kKqVQl0WqBbogH6RuX6J0P+h
-	 rNhtbN6emunyDXfvNbhpK5MXkurBzZKF0FbUxrPEbQKGUyMHfKEvdzbMSs9YJKm1h8w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797790127;
+	b=s2qM4PhzYJq6r9dntueqaoKyG+SlCE7pO9N1c4j+LM7OB4vlzVuNDhPVYSHGLb9mGMoy
+	 0NHfMS+/XAB15H9gL18paV7LwCGwfq8poFJE180HJO4HJiVDX1CB2mWawo51NSWhBlj5H
+	 PEH7wV17KFVC8ISA56EDReHRbY9/AlWBAlANKov/MO5Je4GjNvHRlGQMnDqbZELyZUnmc
+	 DCQYexK48wBrkIIonEucr2QP7it0dY6v/uZpjOOCJCA6UUfcEERIpud6IHABeNyuIFHr3
+	 /85+pTVCmkhlIBo6BqYxuVZBGK9GPdr+r/5eWS+4FJn4bRYZhcRB/9RIsqPXKez8iTw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797790127;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=le44beLBdqIhpYcCcm8xtFzY78ENLcWQVetOFRqI1mI=;
+	b=sv0YwDV/v9rg360jfGe9Rk7avehuL9zfH33Q5qvVof+NRRh2eFEQVSj9eaq8GaW/I7cT
+	 bsMvJX6hahQgG21MhSb58G//sZiQ251e8jTx0zOxC8HhUcsmgiPaMWA5l1LTpEy7/B8RZ
+	 SMy83Q8NIalgwbIwQpYbcwPlyuyDTiXBycKmcw5yDV1Gr6JoxxG2pLKr2Tl6dLSzW0MHD
+	 Q415NmoZft5mrFl/Ye38cxxwhrvOhgFAQ/eOjFnZyC4hzrPsoO+l9ngYHeskNaB367F4u
+	 PUBkuISZbqBcYLLa1cZUXF89isdB+Uz0qC/bFtfuNiphN6CLNlC5D7BRA0Vm4y/1ykg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mV4aCJ6v;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4D7421F000DC;
-	Sun, 20 Dec 2026 17:55:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797789304;
-	bh=dF8JVB9gBOJ06OWKY5Bg7fKBfoWCA68LGcR5S7z8cRY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=Y5Ftp8/5FrxyWxRzCXv1iGyCvLDRANxp0lf+4AKPrRDDbjapG1uwVVbCGTvm4AURe
-	 F0Vjt+VBqFClSo8EkSHlbmXUK5+tjKzQDp8Wo9B7B+0JMY8awlku8e6RnFFfvQmTtq
-	 TIB+zLWqgaf0CZConRK8TMJSQKUa5X6k+8F3mP3Sfg5HcYBihhaZcIn8hAG9yQ2f1P
-	 zgBLNV0HnHMe3ubg/gWtLkkEFikQbM7+5OLMVHUs/soA7Ilx1LLkA2eJ6W2g5xJsTD
-	 PliO86aqJjqboTyG6e8yc2kUVO+2PGUzVO7cKXtOcHCEq2wknVyc/Igbi1jSVwrZEk
-	 +na0x16o0wFpQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CDD7A55D89;
-	Sun, 20 Dec 2026 17:55:01 +0000 (UTC)
-From: Jialin Yang via B4 Relay <devnull+zeshimengxin71453.gmail.com@kernel.org>
-To: Srinivas Kandagatla <srini@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org
-Cc: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, 
- Arnd Bergmann <arnd@arndb.de>, Jianping Li <jianping.li@oss.qualcomm.com>, 
- Markus Elfring <Markus.Elfring@web.de>, 
- Jialin Yang <zeshimengxin71453@gmail.com>, stable@vger.kernel.org
-Subject: [PATCH v3 1/2] misc: fastrpc: allocate reusable CMA heap before
- SCM assign
-Date: Mon, 21 Dec 2026 01:55:02 +0800
-Message-Id: <20261220-fastrpc-reusable-cma-v3-1-7eae4da1d12b@gmail.com>
-In-Reply-To: <20261220-fastrpc-reusable-cma-v3-0-7eae4da1d12b@gmail.com>
-References: <20261220-fastrpc-reusable-cma-v3-0-7eae4da1d12b@gmail.com>
-X-Mailer: b4 0.16.0
-Content-Type: text/plain; charset="utf-8"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44BEB606A31A
+	for <linux-arm-msm@vger.kernel.org>; Sun, 20 Dec 2026 18:08:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44BEB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mV4aCJ6v
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38abd922fc3so307122eec.0
+        for <linux-arm-msm@vger.kernel.org>; Sun, 20 Dec 2026 10:08:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797790126; x=1798394926; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=le44beLBdqIhpYcCcm8xtFzY78ENLcWQVetOFRqI1mI=;
+        b=mV4aCJ6vNtkOYLwvBpB6BrwUQzFSm9mCce+74RJ9WQqVGGRuVWVevHoCe6J6kDif7n
+         g8FhdcNOWruZLOiICgqTmbfKdHXP5ylbCJzZlpFKsh3ZbtrGHCtcnrOoaQee8XmMIdS8
+         a3lRq7jQ2ZAt81I+ALY012+VZjQsPfanDdO8Wb0+1QE3pRTVBFOXDHzinR4rTZUJMSst
+         RvnFIdYNIJPrMw+8iLc79YZfqQ1m/v/lc7dtuNOYAKwEEyKO4CY31LYFI43bxguXk4wS
+         P8MHD4oXMPMAn4Srsk7zqkeUyyKQXsucBwoqnB22IlO6cRS7w7sNA8Q+Bi+NqDZZTxj1
+         JSMA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797790126; x=1798394926;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=le44beLBdqIhpYcCcm8xtFzY78ENLcWQVetOFRqI1mI=;
+        b=1sajX0ECa6Yeh88YgxBIjuFeSZDosiizbHhEAem41zIuLA0JO2Xzyyn6SHNmcKnURL
+         gn8Cvnl7KltFev83cJbMs2eaJvPUfJ1tHPwC0Bw3DtNk+GUegBArSv3KEZrQL4bdRTc1
+         I4effFLkod3MpQjg30s4a1ntX/KhNm94ySZ81ns9LvK0KNZn0VX/xsvtMwIL6aPPmCsx
+         B0FggxEZKtDWwDX19KIRgw2rQ8de97CC/6miyt2LJCEHgefBVrq2bAWrtqvESvuWtUL+
+         tedqryUdeAaIHZqcTFxbuYB3OJstXgoDWSUD85BzHsgG8qzHcO2KjpVBi+QkUGwrpYo+
+         NmIg==
+X-Forwarded-Encrypted: i=1; AL+hErEEcwxLJd3PUiIQlGXyV1CAOxqegnAmZM9EDIQHcVQxSO7u5JZsNgqGlmYElUx7YVtg5LeNQP0GhbwM+IRs@vger.kernel.org
+X-Gm-Message-State: AB4q+uHnMEvoOtMRJvvw34+iGAIUm+6czDWgZ/zBgmcaS+q45dnYsv1t
+	Csotcm08ZKHHFMFkaWW+44dJtgihMjOLASiDR6oR7I9h7NYEppht13Wx
+X-Gm-Gg: AZFdTZedRXGw9tRVNtCxglHqhMBsJqGguxTRGwN8uqz46hGAl5dlYHIp/yX7JUUZDix
+	QozsR33feKdvbnltXz/HlV7MY4vzEx01JtAWboEBCgtX/U7WtuMU2hyUPUkKRePqSFdEVFdfgMk
+	ErB9otrLrQaWIE3MHY2HiRwtXSFrgP/lFW5uEqbDYXyQkJzom0ggQOvcwKaOfAvVUeWNB6HyKfZ
+	JCX2DWQg/lNYnbGo1BgM6Jijvg7M/4kqTRl8KT7wLKrDoYglzfwp+lm1sJod+otODgZXjgfp5zJ
+	WHgmtMPwE+2r1jYQ5EPDrBGwyS/BhWJVJTLoafh4/wCSgWvjh0rdUud5qQ0DmkxgOgYSImnQg9z
+	Dw1J3NhfCOn2B5OCSa+XwEoQ5FGg9zCN0bdojcV/XbPB5YrisbWyJL/gqOixmeX5m876+7c9b3A
+	w8m+cPeBaV9zPvrG74gp8r+fQXdIhE7dI3ys7qG7IERyy1HQWo/SuigWj0Wdp3dH1Diw+bEPdsL
+	3UCMka9p6SuXXTRGl3TSo8URNUOZAe6nszqoelqulS3dUZgpYruN+Ch9nAcenGXup+wvsNSPKjY
+	8i9ZrPIKLn5yZq5gxVgcLUxTnuu/dxoEqcWbTpjS2qRr+lmH9HPkzRmvxB68
+X-Received: by 2002:a05:7300:7243:b0:387:51ce:d2df with SMTP id 5a478bee46e88-38a9a3624c8mr6908627eec.26.1797790126228;
+        Sun, 20 Dec 2026 10:08:46 -0800 (PST)
+Received: from [192.168.0.108] ([179.218.228.110])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3652besm17417686eec.19.2026.12.20.10.08.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 10:08:45 -0800 (PST)
+From: Fabricio Akio <fabricioakio@gmail.com>
+Subject: [PATCH v2 0/2] SDM630: Add the SLIMbus controller
+Date: Sun, 20 Dec 2026 15:08:38 -0300
+Message-Id: <20261220-sdm630-slimbus-v2-0-66f04d7a98c5@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -96,410 +92,79 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797789301; l=13520;
- i=zeshimengxin71453@gmail.com; s=20261218; h=from:subject:message-id;
- bh=305z1T0uuP3O7JG1yz/oyjBG1JZ3yDtntMpwyQN4w1g=;
- b=V/lUtGL16uLDG5j/q+/KXVhnvlS4lLWlUzOn3T/VIhdlWpijeTeo9L+B3FRYi4pbC5l+ymWLw
- mFfN+M03woQDxd4EQBoiJUh4Hcd+9oqcHppz5IC9HIvlCNueTaPsEfX
-X-Developer-Key: i=zeshimengxin71453@gmail.com; a=ed25519;
- pk=xGA/zC6CKBm/ULj4hGbl9eLGeKlmdx5kfHaEtEOCjVI=
-X-Endpoint-Received: by B4 Relay for zeshimengxin71453@gmail.com/20261218
- with auth_id=1923
-X-Original-From: Jialin Yang <zeshimengxin71453@gmail.com>
-Reply-To: zeshimengxin71453@gmail.com
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNQQqDMBBFryKzbsokQtCueo/iwiRTnWK0ZFQs4
+ t2rdt3lg/ffX0EoMQncshUSzSw89DuYSwa+rfuGFIedwaCx2mCuJESbo5KOo5tEucKXtkCNSA7
+ 20TvRk5cz+Kh+LJN7kR+PymG0LOOQPufjrA/vb3zWClUgqnWpS+Nyujex5u7qhwjVtm1fv4jsu
+ L4AAAA=
+X-Change-ID: 20261203-sdm630-slimbus-b8c9680100eb
+To: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: Dmitry Baryshkov <lumag@kernel.org>, 
+ Martin Botka <martin.botka@somainline.org>, 
+ Alexey Minnekhanov <alexeymin@minlexx.ru>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ Fabricio Akio <fabricioakio@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797790122; l=2483;
+ i=fabricioakio@gmail.com; s=20260928; h=from:subject:message-id;
+ bh=vbjqDaz6PBCJ9E4sNR3KY/gI5dbgDhy2iIz92SIfQPc=;
+ b=D9TwY5h5d1IUT/utt4Mur0NrrGzzSZTZtIbB96LarIGn1Tu/n7blQ4/ZHmhphZLQCjpJFgYPw
+ CmRCNNp2zr/Ai05qJcBsQJIofr5XZwWedc3ER+ti5Kbb+6VJTYJo5Eg
+X-Developer-Key: i=fabricioakio@gmail.com; a=ed25519;
+ pk=TlMUT8bPI/ZQzp2q24BIQTb2qSx/jdUTBlGEXIRCm54=
 
-From: Jialin Yang <zeshimengxin71453@gmail.com>
+sdm630.dtsi gains the SLIMbus controller and its BAM, both disabled, and
+the binding a compatible for the SDM630's controller, with
+qcom,slim-ngd-v1.5.0 as its fallback: the driver handles it as it does
+that one.
 
-Since commit 9e47ad9c562e ("misc: fastrpc: Allocate entire reserved
-memory for Audio PD in probe"), fastrpc assigns the Audio PD
-reserved-memory region to the DSP at probe time without allocating it
-from the device's CMA pool.  For a reusable shared-dma-pool region, the
-pages remain free in the buddy allocator as MIGRATE_CMA while ownership
-has already been transferred to the DSP.  The HLOS can then allocate,
-migrate or map those pages through CMA, dma-heap or page migration and
-touch XPU-protected memory, which hangs the CPU.
+Tested on a Motorola Moto X4 (SDM630), whose board file is not in
+mainline yet, on sdm660-mainline's kernel: the controller registers, the
+board's codec gets its logical address and a stream plays. It needs
+"slimbus: qcom-ngd-ctrl: Restore the interrupt and RX queue setup on
+resume" to work past the controller's first runtime suspend:
+https://lore.kernel.org/r/20261203-slim-ngd-resume-irq-v1-1-05a85b6da1fd@gmail.com
 
-For ADSP_DOMAIN_ID channels whose memory-region carries the DT
-"reusable" property, require devm_of_reserved_mem_device_init() to have
-succeeded (failing probe rather than SCM-assigning unallocated buddy
-pages on transient errors or when CONFIG_DMA_CMA is disabled), allocate
-and zero the entire region with dma_alloc_coherent() before calling
-qcom_scm_assign_mem(), and verify that the returned DMA address matches
-the reserved-memory range.  Cache the region and its coherent pointer
-only after the SCM assignment succeeds, and release them via a shared
-helper on probe errors and remove after returning the region to HLOS.
+From the vendor's kernel, the addresses and interrupts, and the
+execution environment:
+https://github.com/LineageOS/android_kernel_motorola_msm8998/blob/ce9ea8f125c7302ae9b2fec84f23a69271e957c3/arch/arm/boot/dts/qcom/sdm630.dtsi#L921-L932
+https://github.com/LineageOS/android_kernel_motorola_msm8998/blob/ce9ea8f125c7302ae9b2fec84f23a69271e957c3/drivers/slimbus/slim-msm-ngd.c#L1794
+The two pipes are the ones its driver derives from the NGD's status
+register, read on the phone:
+https://github.com/LineageOS/android_kernel_motorola_msm8998/blob/ce9ea8f125c7302ae9b2fec84f23a69271e957c3/drivers/slimbus/slim-msm.c#L886-L887
+and
+https://github.com/LineageOS/android_kernel_motorola_msm8998/blob/ce9ea8f125c7302ae9b2fec84f23a69271e957c3/drivers/slimbus/slim-msm.c#L946-L948
+The BAM's channel and execution-environment counts were read on the
+phone.
 
-Restrict the full-region allocation, caching and teardown strictly to
-ADSP_DOMAIN_ID and reusable CMA regions: no-map regions (including
-non-power-of-two shared-dma-pool regions whose size would fail
-__dma_alloc_from_coherent()'s get_order() rounding) keep their existing
-handling, and SDSP channels keep their per-invocation CMA pools for
-sid == 0 and shared-VMID lifetime untouched.
-
-Also guard reads of remote_heap_addr and remote_heap_size in
-fastrpc_init_create_static_process() with scoped_guard(spinlock_irqsave,
-&cctx->lock) so teardown cannot race with an open file descriptor, and
-set the DMA mask and channel lock before reserved-memory init.
-
-Fixes: 9e47ad9c562e ("misc: fastrpc: Allocate entire reserved memory for Audio PD in probe")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jialin Yang <zeshimengxin71453@gmail.com>
+Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
 ---
-Changes in v3:
-- Restricted full-region allocation, caching and teardown strictly to
-  ADSP_DOMAIN_ID channels whose DT memory-region has the "reusable"
-  property: no-map regions (including non-power-of-two shared-dma-pool
-  regions) and SDSP pools (used by sid == 0 per-invocation RPCs and
-  shared across subsystems) are left untouched.
-- Fail probe when devm_of_reserved_mem_device_init() returned an error
-  on a reusable ADSP region instead of SCM-assigning unallocated CMA
-  pages.
-- Switched from dma_alloc_attrs(..., DMA_ATTR_NO_KERNEL_MAPPING) to
-  dma_alloc_coherent()/dma_free_coherent() so CMA pages are zeroed
-  before being assigned across the VMID boundary.
-- Guarded remote_heap_addr/remote_heap_size checks in
-  fastrpc_init_create_static_process() and fastrpc_release_reserved_mem()
-  with scoped_guard(spinlock_irqsave, &cctx->lock).
-- v2: https://lore.kernel.org/r/20261218-fastrpc-reusable-cma-v2-0-e7a1a8d46eef@gmail.com/
-
 Changes in v2:
-- Removed the redundant bool and all #ifdef guards; kept the Fixes tag
-  on a single line.
-- v1: https://lore.kernel.org/r/CAJ5MVFLC4jO_y3jLg2GEfLiUfBrrajr1hdxc_zKnzdx+v8UNPA@mail.gmail.com/
+- SoC-specific compatible, qcom,sdm630-slim-ngd, in place of the
+  controller's version (Krzysztof)
+- Fallback changed to qcom,slim-ngd-v1.5.0, the older version rather
+  than the newer one (Sashiko)
+- Dropped Konrad's Reviewed-by on 2/2, its compatible having changed
+- Link to v1: https://patch.msgid.link/20261203-sdm630-slimbus-v1-0-deea19192b3e@gmail.com
 
- drivers/misc/fastrpc.c | 207 +++++++++++++++++++++++++++++------------
- 1 file changed, 150 insertions(+), 57 deletions(-)
+---
+Fabricio Akio (2):
+      dt-bindings: slimbus: qcom,slim-ngd: Add the SDM630's controller
+      arm64: dts: qcom: sdm630: Add the SLIMbus controller
 
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index ca5af64..a91c311 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -2,6 +2,7 @@
- // Copyright (c) 2011-2018, The Linux Foundation. All rights reserved.
- // Copyright (c) 2018, Linaro Limited
- 
-+#include <linux/cleanup.h>
- #include <linux/completion.h>
- #include <linux/device.h>
- #include <linux/dma-buf.h>
-@@ -324,6 +325,7 @@ struct fastrpc_channel_ctx {
- 	/* Audio PD reserved remote heap region */
- 	phys_addr_t remote_heap_addr;
- 	u64 remote_heap_size;
-+	void *remote_heap_virt;
- 	u32 dsp_attributes[FASTRPC_MAX_DSP_ATTRIBUTES];
- 	struct fastrpc_device *secure_fdevice;
- 	struct fastrpc_device *fdevice;
-@@ -1571,14 +1573,14 @@ static int fastrpc_init_create_static_process(struct fastrpc_user *fl,
- 		u32 pageslen;
- 	} inbuf;
- 	u32 sc;
--	unsigned long flags;
- 	bool sent_heap = false;
- 
--	if (!cctx->remote_heap_addr || !cctx->remote_heap_size) {
--		err = -ENOMEM;
--		dev_err(fl->sctx->dev,
--			"remote heap memory region is not added\n");
--		return err;
-+	scoped_guard(spinlock_irqsave, &cctx->lock) {
-+		if (!cctx->remote_heap_addr || !cctx->remote_heap_size) {
-+			dev_err(fl->sctx->dev,
-+				"remote heap memory region is not added\n");
-+			return -ENOMEM;
-+		}
- 	}
- 
- 	args = kzalloc_objs(*args, FASTRPC_CREATE_STATIC_PROCESS_NARGS);
-@@ -1621,18 +1623,22 @@ static int fastrpc_init_create_static_process(struct fastrpc_user *fl,
- 	 * DSP. Subsequent attaches reuse the previously
- 	 * initialized memory pool.
- 	 */
--	spin_lock_irqsave(&cctx->lock, flags);
--	if (!cctx->audio_init_mem) {
--		pages[0].addr = cctx->remote_heap_addr;
--		pages[0].size = cctx->remote_heap_size;
--		cctx->audio_init_mem = true;
--		inbuf.pageslen = 1;
--		sent_heap = true;
--	} else {
--		pages[0].addr = 0;
--		pages[0].size = 0;
-+	scoped_guard(spinlock_irqsave, &cctx->lock) {
-+		if (!cctx->remote_heap_addr || !cctx->remote_heap_size) {
-+			err = -ENOMEM;
-+			goto err_invoke;
-+		}
-+		if (!cctx->audio_init_mem) {
-+			pages[0].addr = cctx->remote_heap_addr;
-+			pages[0].size = cctx->remote_heap_size;
-+			cctx->audio_init_mem = true;
-+			inbuf.pageslen = 1;
-+			sent_heap = true;
-+		} else {
-+			pages[0].addr = 0;
-+			pages[0].size = 0;
-+		}
- 	}
--	spin_unlock_irqrestore(&cctx->lock, flags);
- 
- 	args[2].ptr = (u64)(uintptr_t) pages;
- 	args[2].length = sizeof(*pages);
-@@ -1651,9 +1657,8 @@ static int fastrpc_init_create_static_process(struct fastrpc_user *fl,
- 	return 0;
- err_invoke:
- 	if (sent_heap) {
--		spin_lock_irqsave(&cctx->lock, flags);
--		cctx->audio_init_mem = false;
--		spin_unlock_irqrestore(&cctx->lock, flags);
-+		scoped_guard(spinlock_irqsave, &cctx->lock)
-+			cctx->audio_init_mem = false;
- 	}
- 	kfree(name);
- err:
-@@ -2625,11 +2630,62 @@ static const struct of_device_id fastrpc_poll_supported_machines[] __maybe_unuse
- 	{},
- };
- 
-+static void fastrpc_release_reserved_mem(struct fastrpc_channel_ctx *cctx,
-+					 struct device *rdev)
-+{
-+	void *virt;
-+	phys_addr_t addr;
-+	u64 size;
-+
-+	scoped_guard(spinlock_irqsave, &cctx->lock) {
-+		addr = cctx->remote_heap_addr;
-+		size = cctx->remote_heap_size;
-+		virt = cctx->remote_heap_virt;
-+		cctx->remote_heap_addr = 0;
-+		cctx->remote_heap_size = 0;
-+		cctx->remote_heap_virt = NULL;
-+	}
-+
-+	if (!size)
-+		return;
-+
-+	if (cctx->vmcount) {
-+		u64 src_perms = 0;
-+		struct qcom_scm_vmperm dst_perms;
-+		int err, i;
-+
-+		for (i = 0; i < cctx->vmcount; i++)
-+			src_perms |= BIT(cctx->vmperms[i].vmid);
-+
-+		dst_perms.vmid = QCOM_SCM_VMID_HLOS;
-+		dst_perms.perm = QCOM_SCM_PERM_RWX;
-+
-+		err = qcom_scm_assign_mem(addr, size, &src_perms,
-+					  &dst_perms, 1);
-+		if (err) {
-+			/*
-+			 * Leave the allocation unreleased: returning pages the
-+			 * DSP still owns to the buddy allocator can hang the CPU.
-+			 */
-+			dev_err(rdev,
-+				"Failed to assign memory back to HLOS: addr %pa size %#llx err %d\n",
-+				&addr, size, err);
-+			return;
-+		}
-+	}
-+
-+	if (virt)
-+		dma_free_coherent(rdev, size, virt, addr);
-+}
-+
- static int fastrpc_init_reserved_mem(struct fastrpc_channel_ctx *cctx,
--				     struct device *rdev, u32 domain_id)
-+				     struct device *rdev, u32 domain_id,
-+				     int rmem_init_err)
- {
-+	struct device_node *rmem_np __free(device_node) = NULL;
- 	struct resource res;
- 	u64 src_perms;
-+	void *virt = NULL;
- 	int err;
- 
- 	/* Only SDSP and ADSP domains use a reserved remote heap region */
-@@ -2647,21 +2703,69 @@ static int fastrpc_init_reserved_mem(struct fastrpc_channel_ctx *cctx,
- 	}
- 
- 	/*
--	 * Audio PD (ADSP) is a static PD: cache the region so its lifetime
--	 * is tied to the rpmsg channel instead of being controlled by
--	 * userspace.
-+	 * Audio PD (ADSP) takes the entire reserved region at probe time. If
-+	 * the region is a reusable CMA pool, its pages remain in the buddy
-+	 * allocator as MIGRATE_CMA until allocated; assigning them to another
-+	 * VMID while still allocatable lets the HLOS touch DSP-owned memory
-+	 * and hangs the CPU. Allocate and zero the pool before SCM assignment.
-+	 *
-+	 * Leave no-map regions (including non-power-of-two shared-dma-pool
-+	 * regions) and SDSP pools (which allocate per invocation for sid == 0)
-+	 * untouched.
-+	 */
-+	if (domain_id == ADSP_DOMAIN_ID) {
-+		rmem_np = of_parse_phandle(rdev->of_node, "memory-region", 0);
-+		if (rmem_np && of_property_read_bool(rmem_np, "reusable")) {
-+			dma_addr_t dma_addr;
-+
-+			if (rmem_init_err) {
-+				dev_err(rdev,
-+					"reusable reserved heap %pR has no DMA pool (%d)\n",
-+					&res, rmem_init_err);
-+				return rmem_init_err;
-+			}
-+
-+			virt = dma_alloc_coherent(rdev, resource_size(&res),
-+						  &dma_addr, GFP_KERNEL);
-+			if (!virt)
-+				return -ENOMEM;
-+
-+			if (dma_addr != res.start) {
-+				dev_err(rdev,
-+					"reserved heap allocated at %pad, expected %pa\n",
-+					&dma_addr, &res.start);
-+				dma_free_coherent(rdev, resource_size(&res),
-+						  virt, dma_addr);
-+				return -ENOMEM;
-+			}
-+		}
-+	}
-+
-+	if (cctx->vmcount) {
-+		src_perms = BIT(QCOM_SCM_VMID_HLOS);
-+		err = qcom_scm_assign_mem(res.start, resource_size(&res),
-+					  &src_perms, cctx->vmperms,
-+					  cctx->vmcount);
-+		if (err) {
-+			if (virt)
-+				dma_free_coherent(rdev, resource_size(&res),
-+						  virt, res.start);
-+			return err;
-+		}
-+	}
-+
-+	/*
-+	 * Audio PD (ADSP) is a static PD: cache the region only after SCM
-+	 * assignment succeeds so its lifetime is tied to the rpmsg channel
-+	 * instead of being controlled by userspace.
- 	 */
- 	if (domain_id == ADSP_DOMAIN_ID) {
- 		cctx->remote_heap_addr = res.start;
- 		cctx->remote_heap_size = resource_size(&res);
-+		cctx->remote_heap_virt = virt;
- 	}
- 
--	if (!cctx->vmcount)
--		return 0;
--
--	src_perms = BIT(QCOM_SCM_VMID_HLOS);
--	return qcom_scm_assign_mem(res.start, resource_size(&res), &src_perms,
--				  cctx->vmperms, cctx->vmcount);
-+	return 0;
- }
- 
- static void fastrpc_notify_users(struct fastrpc_user *user)
-@@ -2690,7 +2794,7 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- {
- 	struct device *rdev = &rpdev->dev;
- 	struct fastrpc_channel_ctx *data;
--	int i, err, domain_id = -1, vmcount;
-+	int i, err, rmem_init_err, domain_id = -1, vmcount;
- 	const char *domain;
- 	bool secure_dsp;
- 	unsigned int vmids[FASTRPC_MAX_VMIDS];
-@@ -2713,9 +2817,6 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 		return -EINVAL;
- 	}
- 
--	if (devm_of_reserved_mem_device_init(rdev))
--		dev_dbg(rdev, "no reserved DMA memory for FASTRPC\n");
--
- 	vmcount = of_property_read_variable_u32_array(rdev->of_node,
- 				"qcom,vmids", &vmids[0], 0, FASTRPC_MAX_VMIDS);
- 	if (vmcount < 0)
-@@ -2727,6 +2828,14 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 	if (!data)
- 		return -ENOMEM;
- 
-+	rdev->dma_mask = &data->dma_mask;
-+	dma_set_mask_and_coherent(rdev, DMA_BIT_MASK(32));
-+	spin_lock_init(&data->lock);
-+
-+	rmem_init_err = devm_of_reserved_mem_device_init(rdev);
-+	if (rmem_init_err)
-+		dev_dbg(rdev, "no reserved DMA memory for FASTRPC\n");
-+
- 	if (vmcount) {
- 		data->vmcount = vmcount;
- 		for (i = 0; i < data->vmcount; i++) {
-@@ -2735,7 +2844,7 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 		}
- 	}
- 
--	err = fastrpc_init_reserved_mem(data, rdev, domain_id);
-+	err = fastrpc_init_reserved_mem(data, rdev, domain_id, rmem_init_err);
- 	if (err)
- 		goto err_free_data;
- 
-@@ -2748,10 +2857,7 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 	kref_init(&data->refcount);
- 	atomic_set(&data->ctx_seq, 0);
- 
--	rdev->dma_mask = &data->dma_mask;
--	dma_set_mask_and_coherent(rdev, DMA_BIT_MASK(32));
- 	INIT_LIST_HEAD(&data->users);
--	spin_lock_init(&data->lock);
- 	idr_init(&data->ctx_idr);
- 	data->domain_id = domain_id;
- 	data->rpdev = rpdev;
-@@ -2809,10 +2915,15 @@ err_depopulate:
- 	spin_unlock_irqrestore(&data->lock, flags);
- 
- 	of_platform_depopulate(rdev);
-+	fastrpc_release_reserved_mem(data, rdev);
-+	rdev->dma_mask = NULL;
- 	fastrpc_channel_ctx_put(data);
- 	return err;
- 
- err_free_data:
-+	fastrpc_release_reserved_mem(data, rdev);
-+	rdev->dma_mask = NULL;
-+	dev_set_drvdata(&rpdev->dev, NULL);
- 	kfree(data);
- 	return err;
- }
-@@ -2836,25 +2947,7 @@ static void fastrpc_rpmsg_remove(struct rpmsg_device *rpdev)
- 		fastrpc_notify_users(user);
- 	spin_unlock_irqrestore(&cctx->lock, flags);
- 
--	if (cctx->remote_heap_size && cctx->vmcount) {
--		u64 src_perms = 0;
--		int err, i;
--		struct qcom_scm_vmperm dst_perms;
--
--		for (i = 0; i < cctx->vmcount; i++)
--			src_perms |= BIT(cctx->vmperms[i].vmid);
--
--		dst_perms.vmid = QCOM_SCM_VMID_HLOS;
--		dst_perms.perm = QCOM_SCM_PERM_RWX;
--
--		err = qcom_scm_assign_mem(cctx->remote_heap_addr,
--					  cctx->remote_heap_size, &src_perms,
--					  &dst_perms, 1);
--		if (err)
--			dev_err(&rpdev->dev,
--				"Failed to assign memory back to HLOS: addr %pa size %#llx err %d\n",
--				&cctx->remote_heap_addr, cctx->remote_heap_size, err);
--	}
-+	fastrpc_release_reserved_mem(cctx, &rpdev->dev);
- 
- 	of_platform_depopulate(&rpdev->dev);
- 
--- 
-2.56.1
+ .../devicetree/bindings/slimbus/qcom,slim-ngd.yaml | 10 ++++++---
+ arch/arm64/boot/dts/qcom/sdm630.dtsi               | 26 ++++++++++++++++++++++
+ 2 files changed, 33 insertions(+), 3 deletions(-)
+---
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+change-id: 20261203-sdm630-slimbus-b8c9680100eb
 
-
+Best regards,
+--  
+Fabricio Akio <fabricioakio@gmail.com>
 
