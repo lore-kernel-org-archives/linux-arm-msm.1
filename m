@@ -1,98 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797788171;
-	b=M3m/gTTIU4qNV/s9yGtKUXToYrIMm0IcncUY34mOlE6F4N0e1xdYUq8iKXq7KeNEoIed
-	 JFv7IM7U5Z9elkEJTwYXC77xq+wJ1fQI1Z28PjnYVK4ehGi0x5bC1oYW/1Xf2pQ8EK1Lb
-	 kiTZCOdYW5TscGpcqhm2lxy7ov0eUnv8+Tt8MM42/3GdYWduhY83AwPG2jfQAcKrqldNJ
-	 AT4v3Tkz6Kd6wjpxAzBWu7bsjjpmI+JOr8OURAOomdTGhH3QcYilX0L1ZFA5BAvJ7fIg/
-	 qZGhRUqdVuJgjR3xfXokGXMIlFCehE5biAGNUZIBqKHFtUeR3A/0/XK8yDgk37yAFAg==
+	t=1797789302;
+	b=Rzivgt2S9sdR6ZjhRnA69S87NQWWsLg8hJFlstnTySZMCUFy1p72nPqNHsobzfzgwx5S
+	 H4xaRXwqg+I9SWQ47F0u/jOH/sb4bVrJZb6ELDmxQ8TlwydXo76U+EjaSnbmPxdxzM8M+
+	 xNbS49Acasy3zVqORDoyAao5kdjisrR83BWcPsQbg352dwFuzrv3kpwBIyl4++Pj+qMRJ
+	 gb6qVOnCq/66oNy4XfsBaT3BL2zov5httPYypsg5OVnlNzajAytY7b404Uk+UuBKSj5YW
+	 bOmFhn7nIZXGa3/JpyU0bWkHr1HfIal4mPMiNHbGRCUXslMVeNNRxNKWN0tyYgBuR3w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797788171;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:X-ZohoMailClient;
-	bh=wZB2oKWOCJWClHZKIm+Ef3GLCXFwpoagI2iJ0fzAp6A=;
-	b=yKgP6Y/o7b9go4HjxD21972kMsMedbzruxrdBeBqNsSoQIqTVVDMmF/InEV95KoT7iFX
-	 VVvwGc3ferTIXo6tzdPd127AUQpXKbWd7EWoxOPsryRkbKsmFWKx5uyGbsQArRK9d1n85
-	 L4rYzAkV77FK+kkAByt+vMtrHZjWSceJqCPtNZkQNDeeIz5Npmb63maNVtk2GmGltA6zS
-	 /MfYWjMVwFr5Q12XkYUqXGSZItQVm2SSMODng+R1oOXzTozTHn19JftPImj6Wmpkyr8my
-	 jyGGt5f5ZIRVTv8bQ8G+V2anot4qdmIX9HLDec61rPJrxtTIc3A7W9h8uRzkN2RINXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797789302;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=rngjCh8Gr1IPI/t4QDlajjcTjJk6lKOlnqg/Ys5YGWU=;
+	b=QN3gnqS3ofQ7J3lThiS5CuyL48/FjrK8K6pO6hK89Sn3lkeshR1XKyavJtXGHGAGQbze
+	 uvIh1cFYjTVErTjqzYLCFtOchx2DauOGIs+ierYHxfAaPVVKK/yMK6Y7hmXagbHUZOnP/
+	 DaD5bxQQo5Qown5DRsllXpTkyLKD1r1AalaLgQuYYZTIU36IMyWCiiM+eIL3XFHXnjwnw
+	 Y38b7MaWxGNyJ8sxfoOj+PudP/aLrXuklfzbSK4yY5AcfwTa5yFuPwa5zh8vrXw3fYebm
+	 aggEJ6q6ZBpv+KLwiIUIs8BjOz9Ip+dwF2YqXxdKKCIkANC4MotSVXnj+MMc62yncBQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=inferno0230.in;
-	spf=pass smtp.mailfrom=inferno0230.in;
-	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=O0S0nvy7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
-Received: from sender-of-o51.zoho.in (sender-of-o51.zoho.in [103.117.158.51])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KT9pAnK1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D71D8606A31A;
-	Sun, 20 Dec 2026 17:36:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D71D8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0EF8606A33C;
+	Sun, 20 Dec 2026 17:55:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=O0S0nvy7
-ARC-Seal: i=1; a=rsa-sha256; t=1797788059; cv=none; 
-	d=zohomail.in; s=zohoarc; 
-	b=PSyImfMwp4tkwpV13N8luFFxLgcnNLBWv6iM0Lj2n+yB7iTcyAjtfu0kfN+55pmBcGPo4sEKPL8ImSkf3/8C6ahy0rM2/lKgrsH3fejqLy366Gq4jxSxPNFZ4bIOnZD7Cm3+6daKw5HHTdmmyNMxCTEKYLnfUJ3x/N+nTjtSjdY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1797788059; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=wZB2oKWOCJWClHZKIm+Ef3GLCXFwpoagI2iJ0fzAp6A=; 
-	b=SZGbCO6RDzIBQ0XlVTeVI6Pqa422+jP6EtpBzUIJ2V11aCSsMYaoeL5P6b+HpdM+Bqca2qTrHlNxs4/gNoDYyus8srP38EsNTwP1SWjiOpBYmGxPUVnIYEugMHLC/pesbn4bnqQS6Rh0CwP2qHmU9fFSp3P5tKdmI4lsM10wt5Q=
-ARC-Authentication-Results: i=1; mx.zohomail.in;
-	dkim=pass  header.i=inferno0230.in;
-	spf=pass  smtp.mailfrom=mail@inferno0230.in;
-	dmarc=pass header.from=<mail@inferno0230.in>
-DKIM-Signature: a=rsa-sha256; b=O0S0nvy70JFu5A/UyZ9XSDbmRgf847IgbBEBc56xT7DAYRRfaMM5EccHpCED0+lNeyfyBsebjTmnhn0N8oYzxSQZD4ckf+YnTyUsAiigzoqYnaM4ggi9yMvqUR9CtNuGa2ZFgCZcZtP7m/FSFkSj72qcebOoTvQA9gOqT3COozU=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=wZB2oKWOCJWClHZKIm+Ef3GLCXFwpoagI2iJ0fzAp6A=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1797788056371235.60378177604912;
-	Sun, 20 Dec 2026 23:04:16 +0530 (IST)
-Date: Sun, 20 Dec 2026 17:34:06 +0000
-From: Aditya Choudhury <mail@inferno0230.in>
-To: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Jassi Brar <jassisinghbrar@gmail.com>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Amit Kucheria <amitk@kernel.org>,
-	Thara Gopinath <thara.gopinath@gmail.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Robert Marko <robimarko@gmail.com>,
-	Guru Das Srinagesh <linux@gurudas.dev>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Wesley Cheng <quic_wcheng@quicinc.com>,
-	Frank Li <Frank.Li@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
-	linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
-	linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
-	linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
-	linux-mmc@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: Re: [PATCH v3 00/23] arm64: dts: qcom: Add initial support for
- Camano and the OnePlus Nord CE 4
-Message-ID: <aygRjl37-fwrckck@inferno0230.in>
-References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
- <82057631-d47a-4d65-bcc3-08049c8b1d3a@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KT9pAnK1
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797789302;
+	b=FCzzJ/QwtbpPAU0kLmdzFODAIncHcplcoyylPTjF9saqnhjasDIF2moI8fWs8UX5NdkD
+	 JSgXLL1EfML7xPGe/OfP2PC4Hs5mXX8279g0dyeFhDSOOEQILAUJCpjNleAQkTDZYBns5
+	 RpSMUey3Sc5OoA5uwF95rQOf8V2Kn/O9HKORZKUPz5pXuMgDf8d77HSt2lEU6PTwu3V9/
+	 CVl7Qkkj3bf5AlI8h4Vrvt68GGjkq7uEkwTjgPLz7eDDSLnCJ6GLrf5+O1hitMOHFnPMM
+	 2O/iT1XGDTQoTZRH1h+LrEaM1tPJf5bximOgM1JMrRkpKLxaLjlb4J1L8Ww4qvkH4Xw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797789302;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=rngjCh8Gr1IPI/t4QDlajjcTjJk6lKOlnqg/Ys5YGWU=;
+	b=mLxO5oNM72r4ev7sWoL16ulczn/GDgnLlO3Lv1Xmh7M+wT0jGnV1jbj8btYc0h51/z+p
+	 8lhaGooYuHksEd44mpQOC7DH+Uk41YW8ps19owPctkhRGfMPk1IbQd/mYQk+EMqd16RbH
+	 aiJDgLM+K9yVHiCR3fNr5w5jg1cbmSuy8H5PuKV1j3DVW4QDvl0Yo9cSqWKYy7oR2rnfT
+	 lhKanehHNDgUlrrwg3BfVLpt1BpptP3ul/eB13VrfLcZqPfH4VoMVpTM4LvM4Fk1q8ox7
+	 IfjT9VqCixjAri23SeVPPy+AhZ4R1SWnfJjaisl+1NgXcOZvf5dizTCc90tt+RJxRUA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1552B1F000DD;
+	Sun, 20 Dec 2026 17:55:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797789302;
+	bh=rngjCh8Gr1IPI/t4QDlajjcTjJk6lKOlnqg/Ys5YGWU=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=KT9pAnK1vHERA7XGTI/TGqWrzsm/IEX2LmnOLS1LK4SrIjiEyQA6orY+ZG93VvAp3
+	 7wSjuaizP12IWOI9Uzf1R/DALhrFJiXBqyCZgrOduihpIRW+UHBEmgaSlkSXH9afZf
+	 yGB5z7l6U8VkK1HtgacTJcn4TQWyTS5gsStiSv//2AS70SSkWuMSzqApvnSA29s0dg
+	 Ac72ftLEKvp/WLaFNv3RJ4mtDjgUWlBZI6RjbFlN2ewUVl/9L+Q/puxH6QBYxAumwU
+	 s1yHYcNfd3R6mrduXxpWejJ0pzw5qLeXRG0I/Cw553kFXrGKhEhniAHSTZdt6Kkddo
+	 2mfV4EIXobD+g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 949FB55D77;
+	Sun, 20 Dec 2026 17:55:01 +0000 (UTC)
+From: Jialin Yang via B4 Relay <devnull+zeshimengxin71453.gmail.com@kernel.org>
+To: Srinivas Kandagatla <srini@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org
+Cc: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, 
+ Arnd Bergmann <arnd@arndb.de>, Jianping Li <jianping.li@oss.qualcomm.com>, 
+ Markus Elfring <Markus.Elfring@web.de>, 
+ Jialin Yang <zeshimengxin71453@gmail.com>
+Subject: [PATCH v3 0/2] misc: fastrpc: fix Audio PD remote heap allocation
+ and warm reboot
+Date: Mon, 21 Dec 2026 01:55:01 +0800
+Message-Id: <20261220-fastrpc-reusable-cma-v3-0-7eae4da1d12b@gmail.com>
+X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -102,79 +95,113 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <82057631-d47a-4d65-bcc3-08049c8b1d3a@gmail.com>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.758.65
-X-ZohoMailClient: External
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797789301; l=5083;
+ i=zeshimengxin71453@gmail.com; s=20261218; h=from:subject:message-id;
+ bh=vSbBUufp54DxjqXUU4ghdxZYM1i8YnXsCxPe2SO0kvg=;
+ b=pEYlrBUaqCWepA9bAvTys9vsc3fMX6zI5T/1xWJkC6ZWQDGrSKdTuQfhpKKzcxADm5Ad858Kk
+ xpCHXbRuqB+AT15J3+wKjyObOAhmCNOLlbzoMW0QQAIyF8pgdDv/oz3
+X-Developer-Key: i=zeshimengxin71453@gmail.com; a=ed25519;
+ pk=xGA/zC6CKBm/ULj4hGbl9eLGeKlmdx5kfHaEtEOCjVI=
+X-Endpoint-Received: by B4 Relay for zeshimengxin71453@gmail.com/20261218
+ with auth_id=1923
+X-Original-From: Jialin Yang <zeshimengxin71453@gmail.com>
+Reply-To: zeshimengxin71453@gmail.com
 
-On Sun, Dec 20, 2026 at 06:05:56PM +0200, Andrei-Lucian Bogza wrote:
-> Hi Aditya,
-> 
-> I tested v3 on a second SM7550 phone, the Motorola Edge 50 Pro, with a
-> board file on top of camano.dtsi (not posted yet) and your clk v2,
-> pinctrl v4, rpmhpd, interconnect v2, remoteproc v2 and UFS binding v3
-> series, on next-20261210.
-> 
-> It boots to a full userspace from UFS. GCC, RPMh clocks, TCSR, TLMM, PDC,
-> SMMU, IPCC, AOSS, SPMI, SCM, GPI DMA, both BWMONs, cpufreq-hw and both
-> TSENS blocks probe, all eight CPUs come up, USB 2.0 works in peripheral
-> mode, the four remoteprocs boot, and suspend to RAM with an RTC wake-up
-> after 30 s resumes cleanly. I did not test perf, QCE or ICE.
-> 
-> Tested-by: Andrei-Lucian Bogza <andreilucianbogza@gmail.com> # Motorola Edge 50 Pro
-> 
-> Two things I ran into on this phone. Neither is a bug on the OnePlus:
-> 
-> 1. Node labels. The Motorola bootloader applies a Gunyah device tree
->    overlay at boot that targets the labels "firmware" and "arch_timer",
->    and it refuses to start the kernel if they are missing. camano.dtsi
->    has both nodes without a label. Could you add them?
-> 
-> 	firmware: firmware {
-> 	arch_timer: timer {
-> 
-Nothing in camano.dtsi or the benz dts uses these labels, so I'd
-rather not add them to the SoC dtsi. You can add them from your board
-file instead, that's what qcs8550-ayntec-common.dtsi does for its
-bootloader:
+Since commit 9e47ad9c562e ("misc: fastrpc: Allocate entire reserved
+memory for Audio PD in probe"), the FastRPC driver assigns the Audio PD
+reserved-memory region to the DSP during rpmsg probe without allocating
+it from the device's CMA pool.  For reusable shared-dma-pool regions
+backed by CMA, the pages remain in the buddy allocator as MIGRATE_CMA
+while the DSP owns them; any HLOS access through CMA, dma-heap or page
+migration then touches XPU-protected memory and can hard-lock a CPU.
 
-	/* The arch_timer label is unused here, but is required by ABL to apply a dtbo */
-	arch_timer: timer { };
+Patch 1 handles reusable CMA regions for ADSP_DOMAIN_ID channels: when
+the channel's DT memory-region carries the "reusable" property, probe
+requires devm_of_reserved_mem_device_init() to succeed, allocates and
+zeroes the entire region with dma_alloc_coherent() before calling
+qcom_scm_assign_mem(), and verifies that the returned DMA address
+matches the reserved-memory range.  The region and coherent pointer are
+cached for ADSP_DOMAIN_ID only after SCM assignment succeeds and
+released on probe errors and remove.  no-map regions (including
+non-power-of-two shared-dma-pool regions) and SDSP channels are left
+untouched.  Reads of remote_heap_addr/remote_heap_size in
+fastrpc_init_create_static_process() are guarded under cctx->lock.
 
->    The overlay also expects the SCM node to be named "qcom_scm"; I keep
->    that part in my board file.
-> 
-> 2. Reserved memory. The stock Motorola memory map differs from
->    camano.dtsi in three places:
->      - ADSP: 0x2400000 in size on Motorola, 0x2900000 in camano.dtsi
->      - camera: at 0x9e600000 on Motorola, 0xa1b00000 in camano.dtsi
->      - rmtfs: allocated dynamically on Motorola, fixed at 0xd4a80000 in
->        camano.dtsi
->    I override adsp_mem from the board file and that works, so nothing
->    needs to change for me. I mention it because these three look like
->    vendor choices rather than SoC properties.
-> 
-I took these from the downstream sources OnePlus released [1], and made
-a few guesses along the way. I couldn't find a crow devicetree on CLO,
-and OnePlus keeps it in a proprietary/ folder, so I guess Qualcomm never
-made it public. That means I don't have anything to check these values
-against, and your Motorola values are just as valid as the OnePlus ones.
+Patch 2 handles warm reboot: driver remove does not run during reboot,
+so a probe-time SCM assignment stays in place if the Audio PD never
+received the heap.  A reboot notifier registered only for ADSP_DOMAIN_ID
+channels with a cached remote heap returns the unused region to HLOS and
+frees the coherent CMA allocation.  A monotonic remote_heap_sent latch
+(placed in the existing padding after audio_init_mem) ensures that an
+invoke failure after delivering the address cannot cause reboot to
+revoke XPU permissions from a live Audio PD, and cctx->lock serializes
+reboot against concurrent static-process initialization.
 
-rmtfs isn't in crow-reserved-memory.dtsi at all, downstream just
-allocates it at runtime. I used SM8550 as my reference for most of the
-bring-up, since kalama and crow share the same code downstream, and
-SM8550 gives rmtfs a fixed address instead, so I did the same.
+Base: char-misc-linus at <0c2bc7e77f8a46125d6da37a048612fe7dd4be24>.
 
-If someone from Qualcomm can share the right ADSP and camera values for
-Camano, I'll happily switch to those.
+Compatibility with char-misc-next: commit 5bdab8e3f765 ("misc: fastrpc:
+map ADSP remote heap into remoteproc IOMMU domain") adds an IOMMU
+mapping path and fastrpc_remote_heap_release(), and later char-misc-next
+commits replace of_platform_populate() in probe, so this series does not
+apply textually on top of char-misc-next.  When rebased, the
+dma_alloc_coherent() allocation must happen before
+fastrpc_remote_heap_map() as well, and the buffer must be freed after
+fastrpc_remote_heap_release().
 
-[1] https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm7550/blob/4a199997150d767b67508107a2d7490888ceda5e/kernel_platform/qcom/proprietary/devicetree/qcom/crow-reserved-memory.dtsi
+Compile-tested with CONFIG_QCOM_FASTRPC=m and W=1 on arm64 (clang) and
+x86_64 (gcc), with CONFIG_DMA_CMA enabled and disabled, both after patch
+1 alone and with the full series applied.
 
-> The test setup and this report were prepared with the help of an AI
-> coding assistant (Claude); the results are from the device.
+The corresponding downstream fix was tested on Xiaomi Mi Pad 5 Pro
+(xiaomi-elish, SM8250, CSOT panel) with Linux 7.3.8:
+- Before the fix, accessing the 8 MiB reusable CMA adsp-rpc-remote-heap
+  region hung CPUs; bisect narrowed it to commit 9e47ad9c562e.
+- With the fix, the 8 MiB region at 0xff800000 is allocated from the
+  reusable CMA pool with zero allocation failures and clean stress runs.
+- Consecutive warm reboots succeeded cleanly (tested both with lockup
+  detectors/netconsole enabled and with default boot parameters).
 
-Best Regards,
-Aditya Choudhury
+Changes in v3:
+- Addressed cross-SoC and race issues flagged by Sashiko AI review on v2:
+  - Restricted full-region allocation, caching, teardown and reboot
+    notifier registration strictly to ADSP_DOMAIN_ID channels, and
+    restricted coherent DMA allocation strictly to DT "reusable" CMA
+    regions (avoiding non-power-of-two no-map shared-dma-pool failures
+    and leaving SDSP sid == 0 pools and shared VMIDs untouched).
+  - Fail probe instead of SCM-assigning free CMA pages when
+    devm_of_reserved_mem_device_init() fails on a reusable ADSP region.
+  - Switched from dma_alloc_attrs(..., DMA_ATTR_NO_KERNEL_MAPPING) to
+    dma_alloc_coherent()/dma_free_coherent() so CMA pages are zeroed
+    before crossing the VMID boundary.
+  - Guarded all remote_heap_addr/remote_heap_size reads in
+    fastrpc_init_create_static_process() under cctx->lock, and added a
+    monotonic remote_heap_sent latch (in existing padding, 0 extra bytes)
+    to close the audio_init_mem reset/reboot race.
+- Adopted scoped_guard(spinlock_irqsave, &cctx->lock) as suggested by
+  Markus Elfring.
+- v2:
+  https://lore.kernel.org/r/20261218-fastrpc-reusable-cma-v2-0-e7a1a8d46eef@gmail.com/
+
+Changes in v2:
+- Resent without mail-client line wrapping; addressed Greg's v1 review
+  comments (removed redundant bool and all #ifdefs, kept Fixes tags on a
+  single unbroken line).
+- v1:
+  https://lore.kernel.org/r/CAJ5MVFLC4jO_y3jLg2GEfLiUfBrrajr1hdxc_zKnzdx+v8UNPA@mail.gmail.com/
+
+Signed-off-by: Jialin Yang <zeshimengxin71453@gmail.com>
+
+Jialin Yang (2):
+  misc: fastrpc: allocate reusable CMA heap before SCM assign
+  misc: fastrpc: release unused remote heap on reboot
+
+ drivers/misc/fastrpc.c | 250 +++++++++++++++++++++++++++++++----------
+ 1 file changed, 193 insertions(+), 57 deletions(-)
+
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+2.56.1
+
+
 
