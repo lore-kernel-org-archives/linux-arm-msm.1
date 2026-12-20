@@ -1,79 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797785756;
-	b=hP9Rox+0vhev+B8+NPgq4ea/CNg+YBS/kA8QHWpquhv54cyzlY0u+zc+gJVhdiSuMaaz
-	 Cd/ZLv0A1AEFpVFOTU83I+r4CAbMzslH5FGqKQvRXMg/bwVf3zRymgVFZYffGG9BW62xJ
-	 MsEi1fXpICGYaCA1Ij8wnzybNTWYR97NaVmgICuZN/X+MUezm2HtgZZ7PhauDlfodSn4I
-	 5MZhkzgZdBf8XMlKpm3iPm3ikqaHoVuvoMeTC2fC9LZJ2ZwclHgsawwJ+/WWWH/oSKind
-	 nZfGEWqxePSwqFTuJ5xKdIyxaBJFXO4EgYld+oCu7N5n3EyCfFRzNn2CvASHYXu4Efg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797785756;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/qyzAxBVW+bfMy+3Ohzc6qGV56v+wDyyffjdZXMZn/w=;
-	b=nsAOWes+YrL/HF0gnRjoGEO66L33CiW1/BkhuhDHx+VN9mLh11OY6dEGl0VLiFf0zWAW
-	 c0SSjiPrdKVdrXPnA194bZf8kJDixvZpWkcpsppA56YC58lazybwBpCCQB4V+O64lrLiK
-	 5RL19BSUf0JhOyhjb/w3wopQyiph3RvJ5ZpTJZ7v/+MjG/m5eOdCstU9EIsMgWvEngFt8
-	 HO0kRqOpYf9wo4XILHpSy0ZjiTrXfIJ4tFCD5mYeBMSCnmlxhx5DLQt9E5zyGZKW93441
-	 iqsqOvGMF88S/K+hr6ea5cTItNPCR6DeZHtvaOCKg1JipHHrQmW+QKnkUvp99LgAXGw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I99OWMAN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAE46606A32F;
-	Sun, 20 Dec 2026 16:55:56 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I99OWMAN
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797785756;
-	b=cl38uEfhx4Ql0YWm5+Ps/J6xiJSLmEk6j/0A3CcCaPT6vmdh3MC1Ew5ruGPuqinXCnOY
-	 W7nf6Hya2jTFzWGsdjkF8+3c2DIm7lA7NAM2q2rGFCXoijUwnCgumT7vfPpFu0Yw3qd+F
-	 Llclw8OcZqvVfUYENMBdNOu4/6WvR6crC6HMdpvA25EWju7cWNUWORZtxXi5xOFUvAyQL
-	 c+acq9B7CWiQ9bXNMPnXfAlb/dEZJaHpnVYNrBClPMN5tHVZTk48scgh2O3AIOg122fAi
-	 5OGVl9aEO9nOb/tx8upANS5jI9XVxKdAF+xiQ4R306zFWFGEIXOIFxUfFK+KAwjVSWA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797785756;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/qyzAxBVW+bfMy+3Ohzc6qGV56v+wDyyffjdZXMZn/w=;
-	b=k736gplSNqBqxIIb0Ncdi1YtqAwuiZZy06JoRHzLs/MP/QPlk2MVrVwLqB71uNiJn4oH
-	 A0Sp1jW9+Hl5CTAJHrwDZndXUyuCSh6E2iEaHxpIJSUa0xbIDM9X00QfiFEIkiKsux/IE
-	 19qEz2MHCtJY6E2WzchgJ5F7mBz7IYHBqJLi2VKn1iA3LHUkHH5bf2NdQb+CMrLdcrFK7
-	 wt7d98+EBrqDKyfBdl89uZrDrbDM8QM5yNRUPpHsBUBKmqAJr4hfD6MUx+lCKfu68e7ut
-	 etq3h/lRdAUhnmDN2fn1Qji+uBI7Zmca8jriUpHV1/iACgR292LI5c8tdcwmDi9ssXg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797786026;
+	b=zXiCp/CgTwbFJuYOHn5wTxwSZlimIqND0PwEkXHm3Y7Sjzs9RYgt5Fm7dMfkttO/mTB8
+	 YB1Djv87mUzPjULA6i+RSWS6RZN9dbn7FnQjj3k/s6w5Cg0GmjXpqEmSA3xFsPplPvcSF
+	 DrMsO3LAwJX/Gel0jzrSM4tcJpBuA+mZroHZR5zoVbzATAeoFL6YqaQq0psfb04wQlfEQ
+	 eKvjqkp7QNMdScKKSQ4mc1gRmhL5OIYJPsL4xSajtuLtJw+Z5f0WCkmfm1XfErao8pqzO
+	 n9BF/p/lLju5jxpt+Jmp2JhAAz1egIvxklEPt0rtNHK5yela8TMvpnTm1uD7Nj+KIGA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797786026;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9gOV8LtGBmTOWRUX0DHFyYwilASKaHnmefjv9QW9bXg=;
+	b=Qpy9zFwdUqdu+urj5xUPvv5WRc8cQM5iUfmfSLfhWTdvwD506UD6pCL9X4QgFy0wHGuZ
+	 Frovh/fF1d0esqdkNtRIMZ0mwV/tdVsPc2ZBnHta4v1NqsDtOucL6p5EYEsPb10u9N0U4
+	 qR6faa6ISWLMRzl/0M8AuSslOL9vaz1i6vUGqYob3BWPt2z77TUFGpHw+GDQzyUWNDGfT
+	 Dglvlv/ZcJa034RmZj+J4N87h2xzP+yOPuilYM+s1IA/OyjTKgviNVHRSkNHlOs27I3Q8
+	 Ct772NAq2K3nkMSVTQqCwZe8u1rOpEle65Vyr5/DF8ygD2Jn6VoBm2DGQShdEHABR/A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YfngRQwj;
+	arc=none smtp.remote-ip=209.85.210.49
+Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 346DD1F000DA;
-	Sun, 20 Dec 2026 16:55:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797785756;
-	bh=/qyzAxBVW+bfMy+3Ohzc6qGV56v+wDyyffjdZXMZn/w=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=I99OWMAN9rdrkPebviSOjiprIqpUl65lhJEZ6YnoOazcf2gug5vfJ30HEqZoJbSZm
-	 6hp0J7/3yFm3OVoEMhI1PPqc4DVpplS9iTsR3j1jCoxZJd/Bs9RTR4MDAMqjNSBfap
-	 y+4D81DsGT3e5mYzs1E/EPpKdBR8+JI5tiUy6H+fYw3gBerckR4MW6d8qXxGHWCq6c
-	 0bXQX1Q0YGw7cSwK/8uFFqut/i1HcDTmM4yxxR7UVtuWur2NTlE0brc1sz3MLf2mRo
-	 QuU4OpeL0Q9ziT7LAzIgevItq1RlQbAR5gNrUAr3POzy7y1rd7ISUTa7zTa64HqRdS
-	 FxJ/mbaJxDVEg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8AB5755D64;
-	Sun, 20 Dec 2026 16:55:55 +0000 (UTC)
-From: Andrei-Lucian Bogza via B4 Relay <devnull+andreilucianbogza.gmail.com@kernel.org>
-Date: Sun, 20 Dec 2026 18:55:52 +0200
-Subject: [PATCH] power: supply: qcom_battmgr: Report charge capacity on
- SM8350 and SM8550
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB0AB606A32F
+	for <linux-arm-msm@vger.kernel.org>; Sun, 20 Dec 2026 17:00:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB0AB606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YfngRQwj
+Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-866668b9765so97575a34.3
+        for <linux-arm-msm@vger.kernel.org>; Sun, 20 Dec 2026 09:00:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797786025; x=1798390825; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9gOV8LtGBmTOWRUX0DHFyYwilASKaHnmefjv9QW9bXg=;
+        b=YfngRQwjAnsLf6KIuCjAZ11wpKTOBJkomUr35CdPTL2JjOl76AtBNlHc/gzLbra0GE
+         hcvYXmFwPIqFRPF2NJngLIKnsq0eNePrCgwZgdTwYuy5/BCbA1X+Szjejec0P7/A3ks5
+         XvUeHF+nWYeNfN/EcK2rqNvWjcMlkdC7Vk4MFoQmDFxmjLnwrFhqHklbBv4Aco7A0F/o
+         AhrfZPcDtlmHb/9QQdpP7WfpILAEAt98nxxUBjWqXZTmd7Xei8wdxmUUuadH5ISpY4Ty
+         z9CSyRwzSlfp6SE6E4a13QsB1lOLEDmMEd1bg67U5i8G8qlCVeXrqCgpT7SxNpfv20lK
+         alXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797786025; x=1798390825;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9gOV8LtGBmTOWRUX0DHFyYwilASKaHnmefjv9QW9bXg=;
+        b=qlPBWlix3BPr8fsVMWSbFZjrTuL4BlLNMfnyy6GWrLSc9DcnFFr7T4CyFUXVb3IJ2I
+         KHlHCBxoE9ToGzyBLFtmNUzyzpzKk+JpshbVHsciJB4OjpgEFfSneWHr+bEeKw8uUYud
+         eHHIeYK4VvlKRQJi4DgBvBf/9YGVwc8taGvTwGdqRf1MDAZfQfuPFb2Yw6Mtu5mB6x3e
+         vA60+3P9y5NgxBYxJAIEDSRtEBaxsOx01vNmgaWHnk483uRTUb8kW4oQ5XrNXYWQUXQw
+         ZJWht6+9q4htBQGi+Cn5h7QIa3uC7F4unt24EuvGnkl7L2oCEv9DT+gFVgVzO3VpKUej
+         qjuQ==
+X-Forwarded-Encrypted: i=1; AL+hErHRxR9Wx6sFFQ1OP+9IXUky+ozT/bVl1n7ZXfrmPNwax0806Az/bjBmfFk57QTFiNpOL7vANafg9172eGmn@vger.kernel.org
+X-Gm-Message-State: AB4q+uHmyn/XE9ZSAl8B68Lt+P6drNNlnqm1kGumxm54BvqS1nEYugET
+	oNXoWz9L/qN1XgtqlUbIKgKsv0MXxcPIHHvOrshTy3ZKwMGThPeoacTj
+X-Gm-Gg: AZFdTZcU0XghWtOh4dMn+Jk2AuyFAalcs03aJ3au8w276mHWyXnBKiFfvQ2VQk3bdr+
+	dKuy9ZzSlDWZ68qLBqURvs+CXsEJ+xWu374+4UN7wChawGGfihlgJMlcQoYrvo2Vvii+csCO+hd
+	lqbqtvRcILXyYVtBMUPWJAGxUhawv+cOeTvauial4DpqELK3Z4m3Lturam9TdYxvihhTeTxJDJK
+	oPWN0aXrM1UkCok9XPx5FKUgbSo4eHBZCOShp1KZulw9q3I0XmzSC3koc9fGkWtcVIpri5axhWV
+	4BjWdjG60pNtSsZHkTYCeiEtzB2hH/tZLG21P4DJeSoVAWAj1NqIkzPu+JVs3vnl7J9RLp6nQhO
+	MvGResy+V/EaizljQZeovs1pudgh0217wBKaf+9k8HDKr5zAKiiqaEhTutZU0YB2H8R7W1SG5vf
+	Qsqk15jwDjwa6Jzhd61lTeoSl2q0RklieaOdpMeanJCp3eid8fqZDmp6bLmqYPHKGpIsskWhiFe
+	TQOO6+cwFOUzikai6ALSmV6tCjQqD9Pzp3aJKnMGW/k48j52W+b+T5Zg5CxfeP22DtsLR9oMKmc
+	X0FDcsHoj6xevnB3TYmlMFkgHn6JNiy3LDn32askTYTHW3xUJo4sm6b+kewpWrKD9r/xhUXNuGt
+	ZZbff9LdD3i7RPztO3RSzZ/6KbX+zrTkK++zHHs0=
+X-Received: by 2002:a05:6808:1b0a:b0:573:5cd9:3111 with SMTP id 5614622812f47-5856877a1d1mr3595878b6e.9.1797786024523;
+        Sun, 20 Dec 2026 09:00:24 -0800 (PST)
+Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-513118217e4sm3897402fac.5.2026.12.20.09.00.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 09:00:24 -0800 (PST)
+From: Luyao Bai <bailuyao1997@gmail.com>
+To: Srinivas Kandagatla <srini@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Mohammad Rafi Shaik <quic_mohs@quicinc.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Alexey Klimov <alexey.klimov@linaro.org>
+Cc: linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ASoC: codecs: wsa883x: Disable vdd on all probe error paths
+Date: Sun, 20 Dec 2026 17:00:19 +0000
+Message-ID: <20261220170019.3834498-1-bailuyao1997@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,80 +105,89 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-fix-battmgr-units-v1-1-91214a32205f@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSwqEMBBF0a1IjbsgBnHgVqQH+VS0BGOTio0Q3
- LtRhwfeuwWEEpPA0BRI9GfhLVa0nwbcbOJEyL4atNJ9q7XCwAdak/M6JdwjZ0FrQxe8603wCur
- vl6iOnub4fS27XcjlOwTneQGsDafvdQAAAA==
-X-Change-ID: 20261220-fix-battmgr-units-bbf4fdc6afd0
-To: Sebastian Reichel <sre@kernel.org>, 
- Bjorn Andersson <andersson@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>
-Cc: Sebastian Reichel <sebastian.reichel@collabora.com>, 
- linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, 
- Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797785755; l=1984;
- i=andreilucianbogza@gmail.com; s=20261220; h=from:subject:message-id;
- bh=vBX3ZihRs2A4xyw5F6+wpSfHTvCPKzPGT/wU9BxExPA=;
- b=xt/Y8d82nae5Dws1/cxEtExGK2yistjURG2Xg17J6/bgBLHMd1QoHahPADqpTDVF5lF6gKCun
- +iEAU9cm7coBNxG6At5uBxcctW95x19H6OUNmhcLn5lSDOpJ8QGR1ZV
-X-Developer-Key: i=andreilucianbogza@gmail.com; a=ed25519;
- pk=gSjsIM/k6grqTsVb+qCdydHCwYH5Q8QbPmETmkF3BvE=
-X-Endpoint-Received: by B4 Relay for andreilucianbogza@gmail.com/20261220
- with auth_id=1941
-X-Original-From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
-Reply-To: andreilucianbogza@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+wsa883x_probe() enables the vdd regulator with regulator_enable() and
+undoes it only at the err label. The regulator itself comes from
+devm_regulator_get(), which only puts it, and the driver has no remove
+callback, so nothing else disables it.
 
-The SM8350 and SM8550 firmware reports the battery capacity in uAh
-through the BATT_CHG_FULL and BATT_CHG_FULL_DESIGN properties, and both
-variants list POWER_SUPPLY_PROP_CHARGE_FULL{,_DESIGN}. The unit is only
-ever set from the BATTMGR_BAT_INFO response, which is used on SC8280XP
-and X1E80100 alone, so on the other variants it stays at its zero value,
-QCOM_BATTMGR_UNIT_mWh. Reading charge_full or charge_full_design then
-always fails with -ENODATA.
+Two error paths return directly instead of going through err: the
+failure of devm_add_action_or_reset() for the reset action, and the
+failure of devm_hwmon_device_register_with_info(). On either one, probe
+fails with vdd still enabled and its enable count unbalanced, so the
+supply can never be switched off again, and a later successful probe
+adds another enable on top.
 
-Set the unit to mAh for these variants at probe.
+Jump to err on both paths, as the regmap and runtime PM failures
+already do.
 
-Fixes: 29e8142b5623 ("power: supply: Introduce Qualcomm PMIC GLINK power supply")
-Signed-off-by: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+This was found with an experimental script that looks for error returns
+in the middle of a function that skip the cleanup label used by earlier
+failures. We wrote it for a research project that turns review feedback
+on earlier kernel patches into search rules. The hit was then checked by
+an AI code review agent, and I confirmed it by reading the code.
+
+I have no WSA883x hardware, so the probe was run in a QEMU guest on
+v7.4-rc7-58-gdb76e4b3b62c, on a SoundWire bus and a vdd regulator
+registered by a test module, with allocation failures injected into the
+probe one at a time (fail-nth). When the failure is in
+devm_add_action_or_reset() or in devm_hwmon_device_register_with_info(),
+probe fails, the use count of vdd stays raised, and the regulator core
+warns when devres puts the supply:
+
+  WARNING: drivers/regulator/core.c:2678 at _regulator_put+0x70/0x80
+
+With this patch no probe that returns an error from wsa883x_probe()
+leaves vdd enabled. Not tested on real hardware.
+
+Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
+warnings.
+
+Fixes: cf6518224776 ("ASoC: codecs: wsa883x: Handle shared reset GPIO for WSA883x speakers")
+Fixes: a02c42d41af7 ("ASoC: codecs: wsa883x: Implement temperature reading and hwmon")
+Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
 ---
-This patch was prepared with the help of an AI coding assistant
-(Claude, from Anthropic), which wrote the change and the commit
-message and ran a W=1 build and checkpatch. Tested on the Motorola Edge
-50 Pro (SM7550, SM8550 battmgr variant): charge_full and
-charge_full_design report 4365000 uAh with it, and fail with -ENODATA
-without it. The SM8350 variant takes the same path but is not tested,
-I have no such device.
----
- drivers/power/supply/qcom_battmgr.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ sound/soc/codecs/wsa883x.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/qcom_battmgr.c
-index 58e238e6fb2a..69dd4dabcbfa 100644
---- a/drivers/power/supply/qcom_battmgr.c
-+++ b/drivers/power/supply/qcom_battmgr.c
-@@ -1685,6 +1685,10 @@ static int qcom_battmgr_probe(struct auxiliary_device *adev,
- 	else
- 		battmgr->variant = QCOM_BATTMGR_SM8350;
+The fix and this changelog were drafted with an AI coding assistant and
+checked by a separate AI review pass; I reviewed the analysis and the
+change before sending.
+
+The test module used for the reproduction above is not part of this
+patch; I can send it if that is useful.
+
+diff --git a/sound/soc/codecs/wsa883x.c b/sound/soc/codecs/wsa883x.c
+index 64391d654a08..deb0acc7aa27 100644
+--- a/sound/soc/codecs/wsa883x.c
++++ b/sound/soc/codecs/wsa883x.c
+@@ -1644,7 +1644,7 @@ static int wsa883x_probe(struct sdw_slave *pdev,
+ 	wsa883x_reset_deassert(wsa883x);
+ 	ret = devm_add_action_or_reset(dev, wsa883x_reset_assert, wsa883x);
+ 	if (ret)
+-		return ret;
++		goto err;
  
-+	if (battmgr->variant == QCOM_BATTMGR_SM8350 ||
-+	    battmgr->variant == QCOM_BATTMGR_SM8550)
-+		battmgr->unit = QCOM_BATTMGR_UNIT_mAh;
-+
- 	ret = qcom_battmgr_charge_control_thresholds_init(battmgr);
- 	if (ret < 0)
- 		return dev_err_probe(dev, ret,
+ 	wsa883x->regmap = devm_regmap_init_sdw(pdev, &wsa883x_regmap_config);
+ 	if (IS_ERR(wsa883x->regmap)) {
+@@ -1660,9 +1660,11 @@ static int wsa883x_probe(struct sdw_slave *pdev,
+ 							     wsa883x,
+ 							     &wsa883x_hwmon_chip_info,
+ 							     NULL);
+-		if (IS_ERR(hwmon))
+-			return dev_err_probe(dev, PTR_ERR(hwmon),
+-					     "Failed to register hwmon sensor\n");
++		if (IS_ERR(hwmon)) {
++			ret = dev_err_probe(dev, PTR_ERR(hwmon),
++					    "Failed to register hwmon sensor\n");
++			goto err;
++		}
+ 	}
+ 
+ 	pm_runtime_set_autosuspend_delay(dev, 3000);
 
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261220-fix-battmgr-units-bbf4fdc6afd0
-
-Best regards,
---  
-Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
-
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+-- 
+2.43.0
 
