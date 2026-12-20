@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797791654;
-	b=knCpMaLkGQXhpRUsxYNMYBMNCNUdlOea5rL1ZKobEZsfykdqR56hueS417pI1HQv91WX
-	 YLOi1lbXBoqtb0qlqT2q6hnhXu1qkdmBLdGbLgkgtU5po4tRKBIeC/x+vVSEaESDG1g9R
-	 O/dYwi2hEoERdKtB8SaRQusWsP3tahZlHtAb63zk2zRzzXxDhGXrEyqxlDZWT/AnWQVs7
-	 J/+PIi/GqArboG5pfltCkgrHFzyVtvbavCGmfeG0527vxUfcwQAXfgd/YTDIqIIDUQpnv
-	 mecBfaSY3y17MLpGmK3CXB575/+B1dqMJ8bHYaREWGzDnqnitMKeygWVxrEykg8Q8rw==
+	t=1797792527;
+	b=5avInvJolIICHbDSo2illXlqEEsUUZOW0ymDzUDCGcA9ZNJyZ68ciK8tk1jqMrz8YtFv
+	 FU/T9zSwWQX8AHmRh+WfTMn3FkfD7d4fwmpU/ZCtkCmtActP9eO4+w6v2JtZVGDjRCwn4
+	 wJfI2FMWXP+95wXrLRSQFK9XRNxzDr+jGF3bo25FfZj24/o5uEqe9Sr2kC6kmM1tHvAHr
+	 kxVrD2TAZqcIiIH5cdcyVUsiJ44EtIk2QA5r5Hk9/FzB9Nqz38CJ99BYrBFr3kgiLlEw8
+	 nHCO1fQMyhv52ztpSurVRfXWYiJ8l7ONAUYtiZtDdAIWrwEbhIlV11uEaoHOWha3qUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797791654;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797792527;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9gsh532DSQbtN/Lr0JpVQ2Zxzrs0yUD8N3wnqwxirzw=;
-	b=rPtWXHvfqrEe8F3c695uYnRhqcUa6uxcxy3yUp9bNx21wR6czJSE+9MAX8cYcbuq7qI6
-	 gh9sBWN7bRSCqEfpuXbfrJUoOFF/V6jbiW48RZRrR5HIbzZVUE06lcg1YCvx8oielTjV1
-	 67tEGVmQQHMgfgH57oDXgPMckEdkpuFzcaZhAMzbs6paePBajCASsqc5xGZ2gD+yUhN58
-	 UCoqX1TYXP7BY/ariKHlpU9GGfmbJws1OGQUhL20GcEtjPid9AjFbzjHMMqEGCgTk3lYX
-	 bLmWLgwE4kkU2DMStpZbOg553d21blyxktsDct3GY54kabLJjq9qRLlAnZ4tLavmCNw==
+	bh=92Gjf1RBj1oMRH1MeOGPABM2daWeB7pfydPXPMq+3rY=;
+	b=hNbRi02ukgNumCadDtVxJGbOGM9APO+vexj5Gk8G2xXWw/QMbrfQl6vVBiPgrUFXzRN+
+	 wAmQWYHS4NjOQ1qnyhUo4kBDAdICKdFT/ghrZNdShGBC6Bd7Rr1VsScChmd3SjZN+wg87
+	 +OiqgSYO3Rc4/tjVESOHVrxAdDmhxtaBA5AX4GZBMP7E2Aga2aGkMqgSdrMyW4J80zA/z
+	 7NNhoA859oY5m5Uc6TkP5Bi0v0CeKSQQXdYGlNb3OdtOciwAfHdaCVOyeFSFMU3P72yym
+	 dt79Mt0H7TkZ6hIH4PG9BPSw9y+bQV2wLM04Dn85+ZMVZezpYX27IP2EWL/Qau1qLdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7eapbFg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AsS9w6Lc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B1D0606A31A;
-	Sun, 20 Dec 2026 18:34:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09460606A31A;
+	Sun, 20 Dec 2026 18:48:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7eapbFg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AD931F000D9;
-	Sun, 20 Dec 2026 18:34:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AsS9w6Lc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 132A11F000DB;
+	Sun, 20 Dec 2026 18:48:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797791653;
-	bh=9gsh532DSQbtN/Lr0JpVQ2Zxzrs0yUD8N3wnqwxirzw=;
+	s=k20260515; t=1797792526;
+	bh=92Gjf1RBj1oMRH1MeOGPABM2daWeB7pfydPXPMq+3rY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=j7eapbFgt5yQMNMHBoetgG6+01pvgcDt4GYEj9Jp9/ws2phA/9N8UkR2ytdsFkrn2
-	 Rw/Gt1PpDFPpV26lLGro+hRiFPu9+pL0rN1VqmM7jGNSzSFZtZp7493XcCVCqCGWFC
-	 gEa0QOibuvUg9v2ZuKaIJfNznx5XaOG9jT3S5DsSmpeOZD8R7+yQSWjjfATYWzhNnF
-	 FXSp6jxktYGqTW3EWYT3USyZJyz4Zu5kFFYb1nTl0N+0OOYJKG8u556hvyfYqkO6Tt
-	 UeVvINekCfHpAOTtQkEbYxvl9gbaf9CML/iv/JQMpd+mpeO0vjXXmDm4FcxZPbM+Jk
-	 ZCMg/2TtkjtNg==
-Date: Sun, 20 Dec 2026 19:34:11 +0100
+	b=AsS9w6LcvyYcfMZYC6xXiVAVkmcyE17sZcpOlGMYcGq8BDRViQ/av1GrP0JXvCuYz
+	 pDBTMFXtaTQDYTsMCgXPZcFaiHhqIhIbRASglrOM1RrpOFqBXg4Q4zV1QRiH9ObWqP
+	 hbtU1hbM1hzUCtQjEQBQiznEQSnJFuL707eMp4buCvYgJF8fK3V9rW2/LEGo5CWn/T
+	 cuiQO6dMpByFXdN6goVJj+9Vdm9l/yl0J7ZGf2X9Dn4hlj9JGsp+y2rT06cLto55pC
+	 FRhiKbc22qtz21HlW55MJCrSxb+h86RZZkburZsSabVYKM2mcGxtkpqACDPiRCHrqP
+	 +2K4wPhGjXT0w==
+Date: Sun, 20 Dec 2026 19:48:44 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Imran Shaik <imran.shaik@oss.qualcomm.com>
-Cc: Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Richard Cochran <richardcochran@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Eric Dumazet <edumazet@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Ajit Pandey <ajit.pandey@oss.qualcomm.com>, 
-	Taniya Das <taniya.das@oss.qualcomm.com>, Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>, 
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	netdev@vger.kernel.org
-Subject: Re: [PATCH v3 01/10] dt-bindings: ptp: Document the TSCSS on
- Qualcomm SA8775P and QCS8300 SoCs
-Message-ID: <20261220-astonishing-ultramarine-ocelot-a9a44b@quoll>
-References: <20261216-tscss-v3-0-28cc093b4321@oss.qualcomm.com>
- <20261216-tscss-v3-1-28cc093b4321@oss.qualcomm.com>
+To: Aditya Choudhury <mail@inferno0230.in>
+Cc: Alim Akhtar <alim.akhtar@samsung.com>, linux-arm-msm@vger.kernel.org, 
+	linux-scsi@vger.kernel.org, "Martin K. Petersen" <mkp@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+	Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
+	Bart Van Assche <bvanassche@acm.org>, devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>
+Subject: Re: [PATCH v3] scsi: ufs: qcom,sc7180-ufshc: dt-bindings: Document
+ the Camano UFS Controller
+Message-ID: <20261220-swinging-ultramarine-anaconda-9bc0fe@quoll>
+References: <20261218-camano-ufs-v3-1-cdd219ce26e8@inferno0230.in>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -68,32 +64,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261216-tscss-v3-1-28cc093b4321@oss.qualcomm.com>
+In-Reply-To: <20261218-camano-ufs-v3-1-cdd219ce26e8@inferno0230.in>
 
-On Wed, Dec 16, 2026 at 05:55:36PM +0530, Imran Shaik wrote:
-> Add Devicetree bindings for the Timestamp Counter Subsystem (TSCSS) found
-> on Qualcomm SA8775P and QCS8300 SoCs.
+
+On Fri, 18 Dec 2026 07:34:21 +0000, Aditya Choudhury wrote:
+> Document the UFS Controller on the Camano SoC. It is compatible with the
+> one on Milos: it has the same clocks, resets and interconnects, and like
+> on Milos the UFS PHY loses its state over system suspend, so the
+> controller and device have to be powered down. Use the Milos compatible
+> as fallback.
 > 
-> TSCSS is a time synchronization subsystem composed of two main blocks:
-> Timestamp Counter (TSC) and Event Timestamp Unit (ETU). The TSC block
-> provides a continuously running counter used for timekeeping, while the
-> ETU captures timestamps for external hardware event triggers.
-> 
-> Introduce qcom,tscss.yaml to hold the properties and constraints common
-> to all Qualcomm TSCSS bindings, referenced from the per-SoC schemas via
-> $ref, so that later SoC additions do not need to duplicate them.
-> 
-> Co-developed-by: Taniya Das <taniya.das@oss.qualcomm.com>
-> Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
-> Signed-off-by: Imran Shaik <imran.shaik@oss.qualcomm.com>
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 > ---
->  .../bindings/ptp/qcom,sa8775p-tscss.yaml           | 97 ++++++++++++++++++++++
->  .../devicetree/bindings/ptp/qcom,tscss.yaml        | 78 +++++++++++++++++
->  2 files changed, 175 insertions(+)
+> Document the UFS controller on the Qualcomm Camano SoC (e.g. SM7550).
+> It is compatible with the one on Milos, so it uses qcom,milos-ufshc
+> as fallback and needs no driver change.
 > 
+> Tested on the OnePlus Nord CE 4.
+> ---
+> Changes in v3:
+> - Drop "jedec,ufs-2.0" from the compatible list (Krzysztof)
+> - Link to v2: https://patch.msgid.link/20261216-camano-ufs-v2-1-f9376ff2b02e@inferno0230.in
+> 
+> Changes in v2:
+> - Use qcom,milos-ufshc as fallback and drop the driver patch, the
+> [...]
 
-Looks like feedback from Sashiko should be addressed.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
 
