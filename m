@@ -1,92 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797794096;
-	b=XHCWQ3cscjzEoYqXk745O1JWBdzKL2RfI2fWdwct5RdEAFredDG+QmW4JURaHMXKyX48
-	 EOIVo+i5KMClGKHNuoIzsuw6rKPYyhbJpR2QFEqigJETGWe4wC7W13GQ8Dg/DBLQHL5Ay
-	 uxHsqDSZe7UeuCPWT8WqFiqB0OlnXf/dRSZR6H4KCfvt4sbw6o/bnwvE8M/ss3gHMsEpu
-	 ULDM7/4YAk4JQRV+p6CFqCdY0G3biGqWXcDPSm+cBXjaaZoTZtodkiuj/Xw5VI+9D5yFZ
-	 mTU2se9MvSZSqDXnDPUaxbny2zWicGwdwSa5UndoPpdUF5mhiQKXWJDo4eWhJmPI2NA==
+	t=1797794145;
+	b=zURi8z/nCR6M2M0ILS3AR9uAqXJHhBAMcDELWRVuNVRX9dyW5Btfq/3OjXl5XNZOZQUX
+	 nCMrU756avVHGBA2RhqSv/WE4B/QJEex/QZbYgyZXEFSJq/sgLDF3sB/PUIgHNlpBJ3th
+	 Mm2tD+iQI/XMFeqtxu3n8AKmpwmrc7dPxwcLlhT4vO2ENxRNI7BoYod6tx1RX+ZEVZ/hf
+	 AF0rtKSrHc8leOMEJ1rRNsRApFhLc8WLucpWKVr03HAY6CrJsjUbGcB5OA/IADs0YNJnU
+	 vN2XoSN/p8g2W9ekUxCBX3PuFfnquOTomMc2wv1YXaB+K75OVLnCmGX8g4ocdUEzooA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797794096;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797794145;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=WzjOlw1yqbGnuysha9oUsT5BPvEHtCdIZs7zU18vmwE=;
-	b=4GZxJ00/tQ6jP8iX51lmA9RWObUbFh0ZvcQRG242ngjMukl+EwMMki8kqky2wcUZNnM5
-	 tRybToPECZeE8R/zNYV6+Fm398kyQEHS778d6mh61oNpLkbLd7NF1UnA9Nj0mUDPJzio/
-	 1AycTtP6TdaJDzjQ0xhPKc9jDpzNZWqtgQ/pu5cpgGQY+qm/UFBxIXdks9vGfIf7LG/Qe
-	 kubAYJWriYnb7yOt/MkvtGBv3+hzIgP2KQoJBMDAjko8uOsPzRls+Ib7x/UKm+RPtyHZD
-	 YCMS40p08NKT0yKOuQ+6qPolGNwsyfvipjfOOu0/qJPRHUzSVMamDcWJ1e23890VkWA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=W8udsNZZGicQijwBR4Ymy9h0OAE8Hju9g//SlwJ+d5M=;
+	b=o84nEUCbHKv6/tx8/Of/Zz+YdZjJTfu9UnSV9/Bzr70cds7Mx+rluXX50lCUoyMxRyGs
+	 0L2lh1nVCbUCLx44Q+XB36LDi/L1agJCi+2ySHVtJ4Ias5pEa+1EVw+2PuSzus+9PXFJ3
+	 c3nLbwdL+9YxuQttko+vHkjNbvTtSAI0Uvk/5fvhoeiYlXENaPdmhKP95Xyjin5/EA9oE
+	 6gxygrslTK8W+ij85Qey9ezPmE82Jn/aKOWhdf504NdMVeF1Y7MDc98I90EJxfTuw9hwU
+	 uxfTaw+tgdxVYYip+c5OUaApjt7+oCRkpJpOEcLq3MUDyRUaLWsFXgsMA9aDNtlt2Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mbIJ6BFN;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jpMKVtT0;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ECF7606A32F
-	for <linux-arm-msm@vger.kernel.org>; Sun, 20 Dec 2026 19:14:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ECF7606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 221FA606A333
+	for <linux-arm-msm@vger.kernel.org>; Sun, 20 Dec 2026 19:15:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 221FA606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mbIJ6BFN
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ed488691d9so1584409f8f.1
-        for <linux-arm-msm@vger.kernel.org>; Sun, 20 Dec 2026 11:14:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jpMKVtT0
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ebd4ef7f83so512775f8f.2
+        for <linux-arm-msm@vger.kernel.org>; Sun, 20 Dec 2026 11:15:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797794094; x=1798398894; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WzjOlw1yqbGnuysha9oUsT5BPvEHtCdIZs7zU18vmwE=;
-        b=mbIJ6BFNS+BKmjbFEAqlYBo83VVZqBCF8FzvunksA3GcVC0aoPvKhWVmvu1G1BNWcr
-         uglqBwsmsWSxJLEYiXHUGu+geeJRU9t1uqf+nHIjYKqa77TgtLhhBTZaMKVWi5TsNJ+L
-         9EL8Ec1pzfic6lYa8J2YiHubzgQkWqMuNI4ARK1KZcjZjKpTZn7SgYDHan1Qq9oeEM6k
-         QUeZWCTyassNx1JKkv44iEnrpZrZkww0UVZLPaWidUsgWynwXX4CzjA9jkD5/baviXpS
-         qior0WQGZ6RcsqtaQwB+kZAUtnYpaxyKliK5YVZ7DWX0YcmUMS3jQGSoCVqoJimfurxD
-         KLuw==
+        d=gmail.com; s=20260707; t=1797794143; x=1798398943; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=W8udsNZZGicQijwBR4Ymy9h0OAE8Hju9g//SlwJ+d5M=;
+        b=jpMKVtT0ZrbGmZcBMUFlxOFubnmqOFywBNYgOLUtTFXqBWfFokEJAXWRdwcmyLbGNz
+         enqw0STSVYckpi+qkmRiX0Tf3rlEt745FIh/xJ7IkxLYMwAFP9yQ8wZMvKdZEGIkue3J
+         bIp4Obwmg7Xvbnf7AY4HiRSU0zoX6+DcMwscX0gfryst/mdkZ5JGpyDiS0gOd97TDdZI
+         //JDtkidNYm1VJkUO0OI/Pz6bH3X7hQ+JTo781fVSjAnZyB4JIDnrjZmSn7Oo0PokuOS
+         UbzWyRhLcVY/IcQaXW8DZAN6nUQ4mj/lBz1LRNrchFAzMd8UCKuqnwGLDKRYUGH5X6xY
+         u1tQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797794094; x=1798398894;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797794143; x=1798398943;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WzjOlw1yqbGnuysha9oUsT5BPvEHtCdIZs7zU18vmwE=;
-        b=YsJHNCC4UgabE90TSrleldq8xqIqbGO9CTL7ZBjPPKuh47yXRcsMoxeXURura/QRHg
-         7AHFuYWxANB6Of5Wpf/K4TGyTdSsBlS6w5KcWOSjAs/yCN7qOGKbTgEzad1pOeIkNF3A
-         CtyN74J+e6+dHmpXNtp1xhI8WMbSz+tU2WYnfrTvIXsBh224T8KICdL6nODFtrdtGo/0
-         4GerMTgEP0oMf7KvCd6E+UcQvlDUFFOMUaAkr9dvFt6m0NkMln4B+NlodlWMI5xbN3JO
-         Lebs+aWm/sJQWlS7JOqlUqHUjBC1VSYTCjS8LZVRQcWr1P3nQ5WvK6vK7Pa15AMkBgWE
-         iE8A==
-X-Gm-Message-State: AB4q+uGHfsdIYb9O+ZsR42G8gCdHKOo0E+KKOzpo/K+NUH7swr0qjvxM
-	UJDgU3W1uL5lMNYucIj3w6pEU6XPE1BbqPBc1XmxbY90od2uidghbddaIeaTKO/XkhU=
-X-Gm-Gg: AZFdTZeUyk9ufv3I4T6qJpYXrxo35d+Q9fCpck4ARM5V4jJOkc7Wj9Nx2RTF2WMP3fD
-	uw0Gwb2MymBE8TogS/RCnFWpIX9eDiGVItBG5bAGvMEUD30h5e5FfgNBUmDumrmz7Q0Pi4XcZgT
-	Gl8Op0hnU/9rT2HqYP+GUPnnHXbknZjU9c062d+G0XjN6h7Ke3uWVI5Qx3nSv7Cr72GOO2hvXd3
-	SapbKZbelPVkZvSXWHHS8N8OwlBkGuy2pDH905ZSd6/xxVjx3+DqH+CAG4YO8xvdbeSitc/TrMu
-	FNykpbNRV41audFFhOf82kkLFKbGs9Jm1tppCOGhxFy49bgrdM5B/BAsrmNvFv8Y4NBMEn1NiZ4
-	QPWdcVRoYXGFxKCH+gqhMOHgtNYiqN/PHNvyYBS8W5ty8SViD/dDK8ShwEvSpYaOPhiHkHVSFJi
-	sV202rMx4xQKe6Ke5aUN2NhOxYlVHzvDouXKJy6VvrVqaUXhNwscDGtDh9zbWlSldOJsNqb2L4z
-	/75SOCgcXNIQNJhlzQhudnDtdDpMdCheDXQY0lHQsL8Nq/sJlUDAUo4hcc6/aSSC+WCHOwBU7RJ
-	Ak8uj1QXKlSVuWU4d6L3pMuFKP4IHk8073oYRm69FkDmgAWIJDsWsibau5V0IOTEgkCloEoQ4sC
-	K1Q0MY8Vyyv8qIw==
-X-Received: by 2002:a05:600c:6217:b0:4bd:bc0a:46a7 with SMTP id 5b1f17b1804b1-4bdbc0a4700mr40896515e9.20.1797794094140;
-        Sun, 20 Dec 2026 11:14:54 -0800 (PST)
-Received: from roman (089144216011.atnat0025.highway.a1.net. [89.144.216.11])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ad9a82sm135294525e9.3.2026.12.20.11.14.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 11:14:53 -0800 (PST)
-From: Roman Stingler <roman.stingler@gmail.com>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	linux-sound@vger.kernel.org
-Cc: linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Roman Stingler <roman.stingler@gmail.com>,
-	Volodymyr Patuta <fiplox@users.noreply.github.com>
-Subject: [PATCH] ASoC: codecs: lpass-rx-macro: apply compander switch to live path
-Date: Sun, 20 Dec 2026 20:14:37 +0100
-Message-ID: <20261220191437.165424-1-roman.stingler@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        bh=W8udsNZZGicQijwBR4Ymy9h0OAE8Hju9g//SlwJ+d5M=;
+        b=GYvqvlmZVXHwE7d/AiTeeeixY7S38sPMECkP8VWEqZMCRaG3e6+1qA+8YzPKLwHt9+
+         P9l+yhWYg6NRmmrMQ9ViKl4Bu6l49PROIrvXCJ8mex43PAlKmBjITv/DT9njYuT5Undg
+         eSatEoffn7AJi0P1J+FxT9Ty+kZtYtjv0+0AVNgte1cJ2EnQYN3xD0eXVs+UQAC9GFsy
+         qD9H58x/1HAWhZXpm92nfpk/8tpJXHSqf9yK0LuNrF5n71xoGagtlq/E/6OOHgfefica
+         0W+kyCzkxXSdalQtvwNeL2nff4xa27L6V7SAJygYScgpyTWeH3MeVJnzkta8lutr+GRL
+         HjrA==
+X-Forwarded-Encrypted: i=1; AL+hErF8PzqpQqDIJ3x7kF+Loe9+MFOIKWqEXL1HXPq+rmNpvBdlghi9GiDjBrPbg4DMZ/aZ7Vhp6pItydpxLdgT@vger.kernel.org
+X-Gm-Message-State: AB4q+uEa6L/UU2bIsieD4AlllBZxDt13/1XRPsmVG4BAdE/9FRISsI6L
+	mmyyZkCgvtE5n2WgjcAnTybTX60aH4mQe+gYN6QTlcfEpAagjD/JQwVt
+X-Gm-Gg: AZFdTZcOy8AIvBZzec5Tcw1ojla/UV3Jjr5RK9CE+Ud4m+1+2I6QNwBnxq9TKTFe3KQ
+	WYMeZ+gSRp1mSByrKWxq/kbphwRnxLDgJTNyLfNDX/yavNsSobCL6Mw87va0Kedqu3ASmUIi0kV
+	y0S9kw1vF2ov4iOqhu40Zer1nwu6KWsVRXyqwhxWze5cF6pWLoKv9/wkSkiFEmqOX1PNvmIm4Cd
+	/WsqbSg7Hbj1Oy+erPmobcMxLe7hHq0+BXT3EFWQCbcRwm6j6dAja/g3NVuORsS3gsj/D1psWfZ
+	izVfBTQ9J2mmk4//6Xk2Fz5YdrWNKiUtSjqt52PEFV36ndUD1GgOgSy9T1MVRyEilrj5MrUpyYF
+	Sgnc6JtiC5fd2TshGk8WfDn3lxHYre7lfMQIhyc/PCj31zC7/iyYni2IjB2B/gTw5xCHwIULHAl
+	rn9v5K6RH1pl7Fe+NezLevj+kAQJuJiMg05vAqDQ+1Y8Nj2AvjazykexGW/R4VOzYlQCfcaSPr8
+	Qfqpp5TIXUQz9tfCWYMllf6N/RHomJdrUK0s1LHivkgdLBcDXPSMaBLSR8S3yuPBUm9f6457ZSR
+	fCvlRbyRE7nF6FE5WHqfzXlptBKdhr8A2HFrc/E9ub9OD7maDMh2hxM2mPihiW9PumPpj21mEPg
+	kQKtMHgdtgUEgU/HeRoLAQLH7GhCxejPGMgE=
+X-Received: by 2002:a05:6000:4388:b0:4ef:dfb5:d650 with SMTP id ffacd0b85a97d-4efdfb5d8ffmr221533f8f.2.1797794143318;
+        Sun, 20 Dec 2026 11:15:43 -0800 (PST)
+Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef1efc1999sm12151224f8f.53.2026.12.20.11.15.41
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Dec 2026 11:15:42 -0800 (PST)
+Message-ID: <252a871d-4fc0-4657-82fe-a50cae8f8938@gmail.com>
+Date: Sun, 20 Dec 2026 21:15:41 +0200
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -96,124 +93,30 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/5] clk: qcom: Add Camano GCC, RPMh clocks and TCSR
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Aditya Choudhury <mail@inferno0230.in>,
+ Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Taniya Das <taniya.das@oss.qualcomm.com>,
+ linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Abel Vesa <abel.vesa@oss.qualcomm.com>,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+References: <20261218-camano-clk-v2-0-7c392a88448d@inferno0230.in>
+ <a0435d6b-ac33-44b7-bb39-93cce8bf983c@gmail.com>
+ <20261220-celestial-shiny-cat-7e18c2@quoll>
+Content-Language: en-US
+From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+In-Reply-To: <20261220-celestial-shiny-cat-7e18c2@quoll>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-RX_COMP1 Switch / RX_COMP2 Switch only stored rx->comp_enabled[].
-The hardware compander is programmed in rx_macro_config_compander()
-on DAPM PRE_PMU/POST_PMD, so toggling either switch on an already
-powered HPH path had no effect until the next power cycle.
+Right,sorry. The tag is for the two driver patches only, 2/5 (GCC)
+and 4/5 (RPMh clocks), not for the bindings.
 
-Make the switch take effect on a powered path: when the requested
-value differs and main_clk_users[comp] > 0, program the live
-compander under the DAPM mutex (the lock under which
-rx_macro_enable_interp_clk() maintains main_clk_users[]), reusing
-the existing DAPM sequences:
-- enable: load coefficients, then config_compander(PRE_PMU)
-  (clock on, soft reset, COMP_EN=1)
-- disable: new rx_macro_compander_disable() helper extracted from
-  the POST_PMD path (halt, COMP_EN=0, clock off, halt released)
-
-When the path is down the flag is still only recorded, as before.
-
-This also lets userspace disable the companders as a workaround
-for a latch seen on the ASUS Zenbook A16 (UX3607OA, WCD9378):
-under fast level swings one HPH channel goes quiet and the other
-loud until the path powers down. With the companders genuinely
-disabled (COMP_EN=0) the output stays balanced.
-
-Tested on Zenbook A16 with a pumped-tone reproducer (rapid
-amplitude swings at constant volume): companders on latches,
-toggling off on the live stream stays balanced, toggling back
-on latches again. Also confirmed on a second unit with the patch
-built into the kernel.
-
-Tested-by: Volodymyr Patuta <fiplox@users.noreply.github.com>
-Signed-off-by: Roman Stingler <roman.stingler@gmail.com>
----
- sound/soc/codecs/lpass-rx-macro.c | 65 ++++++++++++++++++++++++++++++++++++----
- 1 file changed, 61 insertions(+), 4 deletions(-)
-
-diff --git a/sound/soc/codecs/lpass-rx-macro.c b/sound/soc/codecs/lpass-rx-macro.c
---- a/sound/soc/codecs/lpass-rx-macro.c
-+++ b/sound/soc/codecs/lpass-rx-macro.c
-@@ -2165,6 +2165,19 @@
- 	return 0;
- }
- 
-+static void rx_macro_compander_disable(struct snd_soc_component *component,
-+				       struct rx_macro *rx, int comp)
-+{
-+	snd_soc_component_write_field(component, CDC_RX_COMPANDERn_CTL0(comp),
-+				      CDC_RX_COMPANDERn_HALT_MASK, 0x1);
-+	snd_soc_component_write_field(component, CDC_RX_RXn_RX_PATH_CFG0(rx, comp),
-+				      CDC_RX_RXn_COMP_EN_MASK, 0x0);
-+	snd_soc_component_write_field(component, CDC_RX_COMPANDERn_CTL0(comp),
-+				      CDC_RX_COMPANDERn_CLK_EN_MASK, 0x0);
-+	snd_soc_component_write_field(component, CDC_RX_COMPANDERn_CTL0(comp),
-+				      CDC_RX_COMPANDERn_HALT_MASK, 0x0);
-+}
-+
- static int rx_macro_config_compander(struct snd_soc_component *component,
- 				struct rx_macro *rx,
- 				int comp, int event)
-@@ -2207,16 +2220,8 @@
- 					      CDC_RX_RXn_COMP_EN_MASK, 0x1);
- 	}
- 
--	if (SND_SOC_DAPM_EVENT_OFF(event)) {
--		snd_soc_component_write_field(component, CDC_RX_COMPANDERn_CTL0(comp),
--					      CDC_RX_COMPANDERn_HALT_MASK, 0x1);
--		snd_soc_component_write_field(component, CDC_RX_RXn_RX_PATH_CFG0(rx, comp),
--					      CDC_RX_RXn_COMP_EN_MASK, 0x0);
--		snd_soc_component_write_field(component, CDC_RX_COMPANDERn_CTL0(comp),
--					      CDC_RX_COMPANDERn_CLK_EN_MASK, 0x0);
--		snd_soc_component_write_field(component, CDC_RX_COMPANDERn_CTL0(comp),
--					      CDC_RX_COMPANDERn_HALT_MASK, 0x0);
--	}
-+	if (SND_SOC_DAPM_EVENT_OFF(event))
-+		rx_macro_compander_disable(component, rx, comp);
- 
- 	return 0;
- }
-@@ -2443,14 +2448,39 @@
- }
- 
- static int rx_macro_set_compander(struct snd_kcontrol *kcontrol,
--			       struct snd_ctl_elem_value *ucontrol)
-+				  struct snd_ctl_elem_value *ucontrol)
- {
- 	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
-+	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(component);
- 	int comp = ((struct soc_mixer_control *)  kcontrol->private_value)->shift;
- 	int value = ucontrol->value.integer.value[0];
- 	struct rx_macro *rx = snd_soc_component_get_drvdata(component);
- 
--	rx->comp_enabled[comp] = value;
-+	/* rx_macro_enable_interp_clk() maintains main_clk_users[] under the DAPM
-+	 * mutex, so take it to keep the live update consistent with power changes.
-+	 */
-+	snd_soc_dapm_mutex_lock(dapm);
-+
-+	if (rx->comp_enabled[comp] != value) {
-+		rx->comp_enabled[comp] = value;
-+
-+		/* The path may already be powered: apply the change to the live
-+		 * compander instead of only recording the flag for the next
-+		 * power-up.
-+		 */
-+		if (rx->main_clk_users[comp] > 0) {
-+			if (value) {
-+				rx_macro_load_compander_coeff(component, rx, comp,
-+							      SND_SOC_DAPM_PRE_PMU);
-+				rx_macro_config_compander(component, rx, comp,
-+							  SND_SOC_DAPM_PRE_PMU);
-+			} else {
-+				rx_macro_compander_disable(component, rx, comp);
-+			}
-+		}
-+	}
-+
-+	snd_soc_dapm_mutex_unlock(dapm);
- 
- 	return 0;
- }
+Best regards,
+Andrei
