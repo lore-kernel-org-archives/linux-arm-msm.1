@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873533;
-	b=HkOg7AWY9bbcm/JqMt2L/0/B7DjlSOI22rSCwd5FZrz4phJt3dEeTJLi5svM5suocfQS
-	 z4sTcKmxTfcBZDBFiedkpvFJRV1IKap7kKgf7M4zaouIpoSpQYH2kMaJlni4ZihIH8pJs
-	 I1vdBM/Cqdv4vlZNBwN+VZ56FXLzh2tHt2QDKOnWywUk4XddWatlS4mPgTd/A3t8nVmE/
-	 Q+VGcc1aHIo6tsyOmLJTnE7VdgxE1Fuf6rTtpLmOeTP8QD66MhwxpSi3vIomX5Wg/Casa
-	 5YdIsmEys8eGj5LA+N9250AciHV/VhC0Y7hKBFfpcqWkyyAREgoSqBd/tu6CW+qFmkQ==
+	t=1797873710;
+	b=IuFpNzRO2c+/35X6SCRrJ59rMQ/k2rR3g/Gj9WfvwzAf3XTVJe+c3W+0H8PyQs3PdfSD
+	 rE7diE5ltvtfEHRlPDaWkq6bO0LKcwDDQO5hV3dtGJ0Fdeiv8RLYNkbkiWabYeVqIJpLX
+	 1l2D6er3GAfw8rAyEIoNDm3fzkztYt92aD0G+GnbDOrTHMWrXYxYyVo/FlW98ooY0GnwT
+	 oI5uWXy671fhb4f6Yuz/HUv1IIBvVuYVi0TrAPefDKhc1LDKZZsELR4JR/43IFrsqOtzd
+	 gpz2jrl2ru8z1c0m1BJurPp6T/6XLW4Po7eI4UNCOy6E8hN5xVG5h812xP/wQhYmAYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873533;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873710;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=3k3ebXdKDYPBcATzt8q9vJcLeUHNk/SfCQlWd7cdzZ4=;
-	b=2UAWtI0Td+R6Ksu71HjpxpmLGhSsqY4xb5CaPytpPAR/Ta6Gd4M7duWUng9VWAMmNbak
-	 96HnJ0lMTr5hdccBX6QUfHPRn83xYG03Y68KT/xRuWgLlX58mhN4iYIs+iZfN3WeqyMXU
-	 Z0uYeYabU8Ockm3f23UocOJ7aYRh3SmJewlnQdoCpdExRfA4rcOltpNm3hTqMbB8ydjtt
-	 6FBve8dhyH2+A8JJ7JWVKhYMrnrOFf6uCa6yZdq/Cu7DnSo3+B3789p6HkLS4TvfAn6pf
-	 y6u1wHEe7J6h42ZBz0hS49eU1iD32xS9Lw65CDQ6YtdrPIBd0NyqQjobVgWjhwS667w==
+	bh=TaALGYjsr9B7L1WudRo7QMV5mbXQd0kBwQsygSgh+ek=;
+	b=lPhf/QBSKDIVtsPA6+NdDsb/2T5omxT54qsa7NPj/yPVWK6vG2zr9GZIR5DV2nQrf7JQ
+	 EoFx3m6jPPu9aJ5ZnxSGJ+Ewprj3pyPtIdM4YjHiuMLD34X6v0VijTOJwCn9RRnIU4lLr
+	 SiixyrmALHjqVCKl1EkinaMGwSYq2OwVmLlioAIYBnODSFQnkp11fmshzBiQ0ptIkdyKN
+	 75DU2CjisONDg1uuDkbS8ErJ59bttm4ddp92/Dz0m+6fRd+JACBqA8MKqSCeP6HEby2uN
+	 KExWR9LrvHdO5TM1LpueE5Yg63ykdGaEOgcXhdM1Mcd6GwJwcaomdF1XiLr1uBWWn9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RVufkQuQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OylU4Xir;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D1946075424;
-	Mon, 21 Dec 2026 17:18:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2977C607EABC;
+	Mon, 21 Dec 2026 17:21:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RVufkQuQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B18CD1F000E7;
-	Mon, 21 Dec 2026 17:18:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OylU4Xir
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F5491F000DA;
+	Mon, 21 Dec 2026 17:21:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873533;
-	bh=3k3ebXdKDYPBcATzt8q9vJcLeUHNk/SfCQlWd7cdzZ4=;
+	s=k20260515; t=1797873709;
+	bh=TaALGYjsr9B7L1WudRo7QMV5mbXQd0kBwQsygSgh+ek=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RVufkQuQQwRPPGO0qoexHH/QzFdAuKk4bqd951T42bBV75+XkafmVjgxSp5WByisn
-	 5RsKQ7PfHvfQ1yvStsEnP/B8YQHxA64nY8VGzoKVsV4DHOYOz9PQXnEqYIT45cZ93w
-	 1lm0VYeUJqdn/mizjPKXByZZPgWatg3m/t4uVBicn7qLjkRJsvz/6Tl8VAAq6bamAp
-	 nYZqVpD/oAGZ36IngewHTpxwkzOnx6W6PQfWncRQkApKlIEfEy7IpUI535QaVT18Gz
-	 kQ/1LjRbGKVU0m9mDyI6QhHhFXc0hk52TO24363oPmVc7bx+2drW0+4I7AoFjH5WAQ
-	 8nP/0S+8dOQqQ==
+	b=OylU4XirJmkiz7FyFhDfyUsVSbHCb2UClIFstPjMZic+YZPqJ5VCAlxZTmG1WDOzh
+	 /wIVAgLxGCtlkmHRkP3L7n+ep4uVcwyveNdKAL1U50udVQN/JlH/uoy16pj8JiH5Sk
+	 bmULwPw84VxA7wCCLPIWif1gVvYCaP7NkFNWGP9HsAtjjRCQL2NpyOALK0t8cVgEsl
+	 9yXS7OgKxeC/YXOhBFUHOwmNT21TD7O7ecf0ETfI/SvUzWioqE4HuFiUKAaGiMx+0u
+	 YUZwTZK85ZjVFtxcYwC635FUuRCXyMFIV/mjXipt5Md4una0mg5xLLM6n3d9DUOCGj
+	 t9RKDmvT6drNw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Dhruvin Rajpura <drajpura@qti.qualcomm.com>,
-	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+Cc: Julian Braha <julianbraha@gmail.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Nathan Chancellor <nathan@kernel.org>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	andersson@kernel.org,
 	agross@kernel.org,
-	linus.walleij@linaro.org,
+	andersson@kernel.org,
 	linux-arm-msm@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] pinctrl: qcom: spmi-gpio: Add PMAU0102 GPIO support
-Date: Mon, 21 Dec 2026 11:51:36 -0500
-Message-ID: <20261221171316.1184659-181-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] tee: remove TZMEM_MODE_GENERIC
+Date: Mon, 21 Dec 2026 11:53:13 -0500
+Message-ID: <20261221171316.1184659-278-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,305 +73,381 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Dhruvin Rajpura <drajpura@qti.qualcomm.com>
+From: Julian Braha <julianbraha@gmail.com>
 
-[ Upstream commit 1cc8b87bd9719f5c496d27a1b4d2892947ba70d5 ]
+[ Upstream commit 35abc3cd8ab65dd7d07d4fc48a0d7048ce47d055 ]
 
-Add support for the PMAU0102 PMIC GPIO block, which has 12 GPIOs,
-used on Nord platform.
+'select' does not work on config options in a 'choice', so currently it is
+possible to enable QCOMTEE without QCOM_TZMEM_MODE_SHMBRIDGE, even though
+this is needed at runtime.
 
-Signed-off-by: Dhruvin Rajpura <drajpura@qti.qualcomm.com>
-Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260830042939.144376-3-shengchao.guo@oss.qualcomm.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+There are no users of the generic allocator option,
+QCOM_TZMEM_MODE_GENERIC, so let's remove it. Then, we can remove the
+containing choice..endchoice, which allows the 'select' to work as
+intended.
+
+Suggested-by: Arnd Bergmann <arnd@arndb.de>
+Signed-off-by: Julian Braha <julianbraha@gmail.com>
+Reviewed-by: Arnd Bergmann <arnd@arndb.de>
+Reviewed-by: Nathan Chancellor <nathan@kernel.org>
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260807175041.3299349-1-julianbraha@gmail.com
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The PMAU0102 change is a one-line OF compatible added to the existing
-SPMI PMIC GPIO driver. It should be backported to this 7.3.6 tree.
+Backport `35abc3cd8ab6` to the checked-out **v7.3.6** tree. I reproduced
+a configuration in which QCOMTEE builds successfully but its shared-
+memory registration callback compiles to an immediate return of zero.
+With the patch, the same configuration builds a callback that calls
+`qcom_tzmem_shm_bridge_create()`. That distinction matters on firmware
+that requires buffers to be registered before QTEE will use them.
+[QCOMTEE maintainer’s explanation](https://lore.kernel.org/all/4da5a8eb-
+3d22-4aa6-9fc2-31143aad384a@oss.qualcomm.com/)
 
-## Phase 1: Commit message forensics
+### Phase 1 · Commit message
 
-**Step 1.1:** Record: [pinctrl: qcom: spmi-gpio] [Add] [PMAU0102 GPIO
-support — 12 GPIOs on the Nord platform].
+- **1.1 Record:** Subsystem `tee`, action `remove`. The subject names
+  the deleted configuration symbol. The intent is to make QCOMTEE’s
+  existing SHM Bridge dependency effective.
+- **1.2 Record:** `Suggested-by` Arnd Bergmann `<arnd@arndb.de>`.
+  `Signed-off-by` Julian Braha `<julianbraha@gmail.com>`. `Reviewed-by`
+  Arnd Bergmann `<arnd@arndb.de>`, Nathan Chancellor
+  `<nathan@kernel.org>`, and Bartosz Golaszewski
+  `<bartosz.golaszewski@oss.qualcomm.com>`. Final `Signed-off-by` Nathan
+  Chancellor `<nathan@kernel.org>`. The commit has one `Link` trailer
+  and no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
+  trailer. [Link trailer](https://patch.msgid.link/20260807175041.329934
+  9-1-julianbraha@gmail.com)
+- **1.3 Record:** The author identifies a Kconfig `select` targeting a
+  member of a `choice`. Kconfig can retain the generic default while
+  enabling QCOMTEE. The message describes a runtime dependency and gives
+  no affected release, crash trace, or hardware test result.
+- **1.4 Record:** This is a functional fix behind a removal subject. It
+  changes which implementation a valid QCOMTEE configuration compiles.
+  Generic allocation remains available when SHM Bridge is disabled.
 
-**Step 1.2:** Tags on `1cc8b87bd9719f5c496d27a1b4d2892947ba70d5`:
+### Phase 2 · Diff
 
-- Signed-off-by: Dhruvin Rajpura `<drajpura@qti.qualcomm.com>` (author)
-- Signed-off-by: Shawn Guo `<shengchao.guo@oss.qualcomm.com>`
-- Link: `https://patch.msgid.link/20260830042939.144376-3-
-  shengchao.guo@oss.qualcomm.com`
-- Signed-off-by: Bartosz Golaszewski
-  `<bartosz.golaszewski@oss.qualcomm.com>` (pinctrl maintainer,
-  committer)
+- **2.1 Record:** `drivers/firmware/qcom/Kconfig` changes by +5/−21 and
+  `drivers/firmware/qcom/qcom_tzmem.c` by +2/−2. Total +7/−23 across two
+  files. No function body changes.
+- **2.2 Record:** The Kconfig hunk replaces the generic-default choice
+  with a standalone SHM Bridge boolean depending on `QCOM_TZMEM`. The
+  first C hunk compiles the generic stubs whenever that boolean is off.
+  The second makes the existing bridge implementation the other branch.
+- **2.3 Record:** This is a configuration correctness bug. The old
+  choice can override the driver’s intended selection. The standalone
+  boolean honors it for both built-in and modular QCOMTEE.
+- **2.4 Record:** The patch is narrow and preserves the allocator’s
+  existing runtime checks for unsupported firmware and listed platforms.
+  Its material regression risk is on configurations that previously
+  compiled generic mode and will now attempt bridge initialization at
+  SCM probe. The SM7125 case is detailed in phase 8.
 
-No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Acked-by:, or Cc:
-stable on this commit. The `-3` message id is the third mail in the
-thread (cover, binding, driver), and the series itself is two patches.
+### Phase 3 · History
 
-**Step 1.3:** Record: The PMAU0102 PMIC GPIO block has 12 GPIOs and is
-used on Nord. Without this compatible, a node with `qcom,pmau0102-gpio`
-does not bind, so those pins never register. No crash, version range, or
-stack trace is described. The cover letter states the block uses the
-existing SPMI PMIC GPIO programming model, so the change is a new
-compatible plus pin count.
+- **3.1 Record:** Blame dates the allocator choice to `84f5a7b67b61` and
+  its bridge member to `f86c61498a57`, both first present in v6.11. The
+  invalid selection began with `d6e290837e50` (“tee: add Qualcomm TEE
+  driver”), first present in v6.18. All three are ancestors of this
+  checkout.
+- **3.2 Record:** There is no `Fixes` trailer. I independently traced
+  the selecting line to `d6e290837e50` and verified the original driver
+  commit.
+- **3.3 Record:** Relevant local history includes `8aa1e3a6f0ff`, which
+  exported bridge create/delete, `9941fe8a04f3`, which fixed probe
+  retry, and `efa67bcf1a14`, which changed one-time initialization. The
+  current source still contains the original choice and selector.
+- **3.4 Record:** `MAINTAINERS` lists Julian Braha as a Kconfig
+  reviewer, Nathan Chancellor as a Kconfig maintainer, and Bartosz
+  Golaszewski as the Qualcomm TrustZone allocator maintainer. The path-
+  limited author search found this candidate as Braha’s only matching
+  commit in the searched Qualcomm firmware and TEE directories.
+- **3.5 Record:** The candidate uses the driver, allocator, and bridge
+  helpers already present locally. It applies and builds independently.
+  The later Kconfig diagnostic discussed during review is a consumer of
+  this cleanup, not a prerequisite. [Review discussion](https://lore.ker
+  nel.org/all/20260831235305.GA2963642@ax162/)
 
-**Step 1.4:** Record: This is hardware enablement, not a hidden bugfix.
-It matches the device-ID exception in `Documentation/process/stable-
-kernel-rules.rst` ("fix a real bug … or just add a device ID").
+### Phase 4 · Mailing lists
 
-## Phase 2: Diff analysis
+- **4.1 Record:** `b4 dig` matched v3 by patch ID. `b4 dig -a` returned
+  v2 and v3, and v3 linked the differently titled v1. V1 removed the
+  ineffective `select`. V2 removed the choice but lost the intended
+  compile-time fallback. At Arnd’s request, v3 restored that fallback.
+  Nathan’s remaining comment concerned readability of the negative
+  preprocessor condition. I found no v4 or unresolved objection in the
+  retrieved threads. [V1](https://lore.kernel.org/all/20260715092539.183
+  84-1-julianbraha@gmail.com/) · [V2 review](https://lore.kernel.org/all
+  /a2c4c420-d7df-4fad-a952-e77192e1822b@app.fastmail.com/) · [V3
+  review](https://lists.trustedfirmware.org/archives/list/op-tee%40lists
+  .trustedfirmware.org/thread/K2WCS752MNDS4PU3JA5EXH2J25H5TI27/)
+- **4.2 Record:** `b4 dig -w` showed QCOMTEE maintainer Amirreza
+  Zarrabi, TEE maintainer Jens Wiklander, Bartosz, Arnd, Nathan, and the
+  OP-TEE and Linux kernel lists among the recipients. Arnd, Nathan, and
+  Bartosz supplied the final reviews. [V3 thread](https://lore.kernel.or
+  g/all/20260807175041.3299349-1-julianbraha@gmail.com/)
+- **4.3 Record:** The author found the issue with the Kconfig analyzer
+  `kconfirm`. Harshal Dev confirmed that TrustZone can refuse the
+  unregistered memory. Amirreza identified the precise failing
+  combination: firmware has SHM Bridge enabled while Linux has compiled
+  it out. The thread establishes the failure mechanism but gives no
+  affected-user count. [Harshal’s confirmation](https://lore.kernel.org/
+  all/6600d003-709e-4186-98c4-a9ac263d7d6b@oss.qualcomm.com/) ·
+  [Amirreza’s clarification](https://lore.kernel.org/all/4da5a8eb-3d22-
+  4aa6-9fc2-31143aad384a@oss.qualcomm.com/)
+- **4.4 Record:** V3 was a single patch. The Kbuild discussion concerned
+  a subsequent diagnostic for selecting choice members. [Kbuild follow-
+  up](https://lore.kernel.org/all/20260917234456.GA1570097@ax162/)
+- **4.5 Record:** The retrieved threads contain no explicit stable-
+  backport request or objection. Direct stable-archive searches returned
+  HTTP 403/503, so separate stable-list discussion remains unverified.
 
-**Step 2.1:** Record: `drivers/pinctrl/qcom/pinctrl-spmi-gpio.c`, +1/−0.
-Function touched: `pmic_gpio_of_match[]` only. Scope: single-file, one
-table entry.
+### Phase 5 · Code semantics
 
-**Step 2.2:** Record: Before, the OF table has no `qcom,pmau0102-gpio`,
-so probe never runs for that node. After, the entry supplies match data
-`12`, which `pmic_gpio_probe()` uses as `npins` via
-`device_get_match_data()`. Only the probe path for that compatible
-changes. Existing PMICs are unchanged.
+- **5.1 Record:** The changed guards select implementations of
+  `qcom_tzmem_init()`, `qcom_tzmem_init_area()`, and
+  `qcom_tzmem_cleanup_area()`. They also enclose the exported bridge
+  create/delete implementations. [Allocator source](/home/sasha/linux-
+  cve/drivers/firmware/qcom/qcom_tzmem.c:53)
+- **5.2 Record:** SCM probe reaches allocator initialization through
+  `qcom_tzmem_enable()` and `qcom_tzmem_do_init()`. Pool allocation or
+  growth calls the area initializer. Pool destruction calls area
+  cleanup. QCOMTEE’s shared-memory registration and unregistration
+  callbacks use the exported bridge helpers. [SCM
+  probe](/home/sasha/linux-cve/drivers/firmware/qcom/qcom_scm.c:2862) ·
+  [QCOMTEE callbacks](/home/sasha/linux-
+  cve/drivers/tee/qcomtee/shm.c:102)
+- **5.3 Record:** Bridge initialization checks the platform list and
+  calls `qcom_scm_shm_bridge_enable()`. When the bridge is active,
+  create/delete issue SCM operations. With bridge support compiled out,
+  the public header supplies a create stub returning zero and an empty
+  delete stub. [Allocator implementation](/home/sasha/linux-
+  cve/drivers/firmware/qcom/qcom_tzmem.c:90) · [Header
+  stubs](/home/sasha/linux-
+  cve/include/linux/firmware/qcom/qcom_tzmem.h:65)
+- **5.4 Record:** A userspace QTEE object invocation reaches
+  `qcomtee_object_do_invoke_internal()`, which allocates message buffers
+  from the TEE pool. The pool calls `qcomtee_shm_register()` before the
+  invocation passes buffer addresses to SCM. The defect therefore
+  affects ordinary service calls from a process with access to the
+  device. [Invocation](/home/sasha/linux-
+  cve/drivers/tee/qcomtee/core.c:743) · [Buffer
+  registration](/home/sasha/linux-cve/drivers/tee/qcomtee/shm.c:102)
+- **5.5 Record:** A repository-wide symbol search found QCOMTEE as the
+  only selector of this bridge symbol. The generic symbol occurs only in
+  the choice and allocator guard. The arm64 defconfig explicitly sets
+  `QCOMTEE=m` and SHM Bridge `y`, so it already avoids the mismatch.
+  [arm64 defconfig](/home/sasha/linux-
+  cve/arch/arm64/configs/defconfig:275)
 
-**Step 2.3:** Record: [Hardware ID / OF compatible] [`.data` is only the
-GPIO count, the same pattern as `qcom,pm8550-gpio` and `qcom,pmm8654au-
-gpio`. No new registers, quirks, or subtypes.]
+### Phase 6 · Local applicability
 
-**Step 2.4:** Record: Obviously correct and minimal. Regression risk is
-limited to a wrong pin count on this new compatible. Other match entries
-are untouched. No new API, module parameter, or locking change. `git
-apply --check` against this tree succeeded.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. Both the ineffective selector and the generic-default
+  choice are present. [Selector](/home/sasha/linux-
+  cve/drivers/tee/qcomtee/Kconfig:8) · [Choice](/home/sasha/linux-
+  cve/drivers/firmware/qcom/Kconfig:37)
+- **6.2 Record:** `git apply --check` passed against this checkout. The
+  exact diff also applied to an isolated copy of the target files
+  without adjustment. Local allocator changes do not conflict with
+  either C hunk.
+- **6.3 Record:** There is no equivalent local fix. Six paired arm64
+  `olddefconfig` runs produced the following results.
 
-## Phase 3: Git history
+| Configuration input | SHM Bridge on v7.3.6 | SHM Bridge after patch |
+|---|---:|---:|
+| QCOMTEE built in, allocator mode unspecified | `n` | `y` |
+| QCOMTEE built in, existing generic selection | `n` | `y` |
+| QCOMTEE modular, existing generic selection | `n` | `y` |
+| QCOMTEE, SCM, and TZMEM all modular | `n` | `y` |
+| QCOMTEE disabled, generic selected | `n` | `n` |
+| QCOMTEE disabled, bridge explicitly selected | `y` | `y` |
 
-**Step 3.1:** Record: The insertion sits between `qcom,pma8084-gpio`
-(`4afc2a0c62a372`, 2021) and `qcom,pmc8380-gpio` (`db43edf669eafc`,
-2024). The driver file starts at `eadff3024472f`. The same one-line
-pattern is already in this tree for PMG1110 (`8a762912365d4e`), PM8010
-(`bdb939247b269`), and PMCX0102/PMH01xx/PMK8850 (`120b6d1a22ee46`).
+### Phase 7 · Subsystem context
 
-**Step 3.2:** Record: No Fixes: tag. Nothing to follow.
+- **7.1 Record:** **IMPORTANT**, platform-specific. The affected paths
+  implement Qualcomm trusted-firmware communication and shared memory
+  for QTEE clients.
+- **7.2 Record:** The last 20 local subsystem commits show active
+  maintenance, including SCM probe handling, TZMEM initialization, PAS
+  services, and QCOMTEE fixes. File history distinguishes those changes
+  from this configuration defect.
 
-**Step 3.3:** Record: Recent history of this file is direction-handling
-and more PMIC IDs (`19fc4240358be` and the ID commits above). Those
-edits are around `pmic_gpio_get_direction()` / direction in/out, not the
-match table. The driver patch does not depend on them. The series mate
-is only the DT binding (`25f42a33ecf9`), which is documentation.
+### Phase 8 · Impact and risk
 
-**Step 3.4:** Record: No earlier pinctrl commits by Dhruvin Rajpura in
-this tree. Shawn Guo has prior Qualcomm pinctrl work here, including
-`pinctrl: qcom: nord`. Bartosz Golaszewski committed it as the pinctrl
-maintainer.
+- **8.1 Record:** The affected population is users of a kernel
+  configured with QCOMTEE and generic TZMEM on a platform whose secure
+  firmware requires bridge registration.
+- **8.2 Record:** The configuration mismatch is deterministic. An
+  ordinary QTEE request can encounter it once such a kernel is deployed.
+  Access depends on device permissions. Field prevalence and
+  unrestricted unprivileged access are unverified.
+- **8.3 Record:** **High functional severity for affected users.** QTEE
+  services that need registered message buffers can fail even though
+  Linux reports registration success. The evidence establishes loss of
+  driver functionality. It supplies no observed security breach,
+  corruption, or kernel panic from this defect.
+- **8.4 Record:** The benefit is restoring a required driver operation.
+  The implementation risk is generally low, with one concrete platform
+  caveat. Upstream `e2467151dcab0` documents boot-time RCU stalls with
+  SHM Bridge on SM7125. This checkout supports SM7125 and lacks that
+  platform exclusion. A custom kernel switching from generic mode could
+  newly encounter that issue. The one-line SM7125 workaround also
+  applies cleanly alongside the candidate and merits consideration for
+  those deployments. [SM7125 fix](https://git.kernel.org/linus/e2467151d
+  cab02a7b134eac32b74fb8267bc2a24)
 
-**Step 3.5:** Record: No prerequisite code. `pmic_gpio_probe()` already
-consumes match data as a pin count (`drivers/pinctrl/qcom/pinctrl-spmi-
-gpio.c` line 1114). The patch applies standalone. The binding patch is
-not required for the driver to bind.
+### Phase 9 · Synthesis
 
-PMAU0102 regulators are already in this tree: `bb6ea5ae0b278`
-(`regulator: rpmh-regulator: Add RPMH regulator support for Nord`,
-2026-04-28), `qcom,pmau0102-rpmh-regulators` in `drivers/regulator/qcom-
-rpmh-regulator.c` and the regulator binding.
+- **9.1 Record:** The case for backporting rests on a reproduced invalid
+  configuration, compiled-object proof of skipped registration,
+  maintainer confirmation of the firmware consequence, and a clean two-
+  file fix. The main counterweight is SM7125 exposure when changing
+  allocator mode. The stock arm64 defconfig already enables the bridge.
+  Hardware execution, affected-user count, and separate stable-list
+  discussion remain unverified.
+- **9.2 Record:** The stable criteria apply as follows.
 
-## Phase 4: Mailing list
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Six before/after Kconfig pairs,
+targeted arm64 builds, and object-code inspection |
+| Fixes a real user-affecting bug | PASS | The old callback returns
+success without registering memory that firmware requires |
+| Important issue | PASS | Affected configurations lose QTEE service
+functionality |
+| Small and contained | PASS | +7/−23 across two files, with two C guard
+edits |
+| No new feature or API | PASS | Uses existing allocator implementations
+and driver interfaces |
+| Applies to this tree | PASS | Exact patch passes the apply check and
+builds against v7.3.6 |
 
-**Step 4.1:** Record: Thread `https://lore.kernel.org/all/20260830042939
-.144376-1-shengchao.guo@oss.qualcomm.com/` (saved via `b4 mbox`). Cover:
-"support amounts to documenting and registering a new compatible
-string." Series is v1 only, two patches. Krzysztof Kozlowski Acked-by
-the binding. Bartosz applied both on 2026-09-02 (`1cc8b87bd971` driver,
-`25f42a33ecf9` binding). No NAK and no request for a new revision. No
-Cc: stable suggestion.
+- **9.3 Record:** No exception is needed. This is a runtime dependency
+  fix. The affected configuration can compile successfully before the
+  change.
+- **9.4 Record:** The verified loss of QTEE functionality warrants
+  backporting the candidate to this checkout.
 
-An automated review on the binding asked whether `qcom,pmau0102` should
-also be added to `Documentation/devicetree/bindings/mfd/qcom,spmi-
-pmic.yaml`. That is schema coverage for the parent node.
-`drivers/mfd/qcom-spmi-pmic.c` already matches the `qcom,spmi-pmic`
-fallback (`N_USIDS(1)`), which is how this PMIC’s regulators are already
-described.
+### Verification
 
-**Step 4.2:** Record: To Bartosz Golaszewski. Cc: Bjorn Andersson, Linus
-Walleij, Rob Herring, Krzysztof Kozlowski, Conor Dooley, Manivannan
-Sadhasivam, linux-arm-msm, linux-gpio, devicetree. Binding maintainer
-acked patch 1/2; pinctrl maintainer applied both.
-
-**Step 4.3:** Record: No bug report, syzbot, or user crash. The "report"
-is new-PMIC enablement for Nord.
-
-**Step 4.4:** Record: Patch 1/2 adds `qcom,pmau0102-gpio` to `qcom,pmic-
-gpio.yaml` (compatible enum, 12-GPIO `gpio-line-names` group, and the
-gpio1–gpio12 note). Patch 2/2 is this driver line. Runtime needs only
-patch 2/2. The binding is schema/documentation and is also absent from
-this tree.
-
-**Step 4.5:** Record: `https://lore.kernel.org/stable/?q=pmau0102`
-returned no hits.
-
-## Phase 5: Code semantics
-
-**Step 5.1:** Record: `pmic_gpio_of_match` modified. `pmic_gpio_probe`
-is the consumer and is not edited.
-
-**Step 5.2:** Record: `pmic_gpio_of_match` is referenced only as
-`.of_match_table` and `MODULE_DEVICE_TABLE(of, ...)`. The platform core
-calls `pmic_gpio_probe()` when the compatible matches. Not an interrupt
-or syscall path.
-
-**Step 5.3:** Record: Probe reads `reg`, takes `npins` from match data,
-allocates pin descriptors and pads, and registers a gpiochip of that
-size. Parent SPMI USID comes from `dev->parent`. No per-PMIC register
-quirk is selected from the table.
-
-**Step 5.4:** Record: Reachable only when firmware/DT contains
-`qcom,pmau0102-gpio`. No in-tree DTS under `arch/arm64/boot/dts/qcom`
-names Nord or `pmau0102`. Users of an out-of-tree or later Nord DT hit
-this path. Unprivileged users cannot trigger it.
-
-**Step 5.5:** Record: The file is a long list of the same `{
-.compatible, .data = ngpios }` entries, including several with 12 GPIOs.
-This commit follows that pattern. The driver does not match a generic
-`qcom,spmi-gpio` fallback, so the specific compatible is what binds the
-device.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`,
-`PATCHLEVEL=3`, `SUBLEVEL=6`). `drivers/pinctrl/qcom/pinctrl-spmi-
-gpio.c` and `pmic_gpio_of_match` are present. `qcom,pmau0102-gpio` is
-absent. `git merge-base --is-ancestor 1cc8b87bd971 HEAD` is false (exit
-1). The commit is in `next-20260903` and not in 7.3.6. v7.3 was tagged
-2026-10-18; v7.3.6 on 2026-11-23. The missing ID is the gap this
-backport fills.
-
-**Step 6.2:** Record: Clean apply. The only difference between the patch
-parent’s copy of the file and HEAD is the direction get/set locking
-added in 7.3 (`19fc4240358be`, about 29 lines around line 737). The
-match-table context is identical, and `git apply --check` succeeded.
-
-**Step 6.3:** Record: No earlier `pmau0102` GPIO entry and no alternate
-fix in this file. Regulator support for the same PMIC is already
-present.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: [pinctrl / Qualcomm SPMI PMIC GPIO] [IMPORTANT for
-Nord and other Qualcomm boards that use this driver; PERIPHERAL relative
-to the whole kernel. The driver itself is shared by every PMIC in the
-table.]
-
-**Step 7.2:** Record: Active. Multiple PMIC IDs and a direction-locking
-fix landed in 2025–2026 and are in this tree.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Driver-specific and platform-specific. Affects
-Nord boards whose DT uses `qcom,pmau0102-gpio`. Every other PMIC GPIO
-user is unaffected. Nord clocks, mailbox, and PMAU0102 regulators are
-already in 7.3; the GPIO block is the missing piece.
-
-**Step 8.2:** Record: Trigger is probe of that compatible. It does not
-happen on other hardware. An unprivileged user cannot trigger it.
-
-**Step 8.3:** Record: Without the entry the GPIO provider does not bind,
-so Nord PMIC GPIOs stay unavailable (no oops). With a wrong count, only
-this new device would expose the wrong number of pins. Severity for
-stable is the device-ID class: hardware does not work until the ID is
-present. Not a crash, leak, or corruption fix.
-
-**Step 8.4:** Record: Benefit is real for Nord on 7.3, where the rest of
-this PMIC’s regulator support already exists. Risk is one line in a
-match table, no shared behavior change. Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** For: one-line ID in a driver that already exists; pin
-count only; same pattern as IDs already shipped in 7.3; maintainer
-applied it; binding maintainer acked the sibling doc patch; cover letter
-states register compatibility; regulators for this PMIC are already in
-this tree; patch applies cleanly; stable rules explicitly allow device
-IDs.
-
-Against: not a crash or corruption fix; no in-tree board DTS uses the
-compatible yet; the YAML binding and the parent `qcom,pmau0102` MFD
-schema entry are separate and still absent (schema only; probe uses the
-`qcom,spmi-pmic` fallback).
-
-Unresolved: the electrical pin count 12 is taken from the Qualcomm
-author and the binding text; it is not independently verified from a
-datasheet.
-
-**Step 9.2:**
-
-1. Obviously correct and tested? PASS — one table entry, maintainer
-   applied, context matches this file.
-2. Fixes a real bug that affects users? PASS — stable rules treat a new
-   device ID as sufficient; Nord GPIO does not probe without it.
-3. Important issue? PASS — device-ID enablement for a PMIC whose
-   regulators are already in this tree. Not a CRITICAL oops.
-4. Small and contained? PASS — +1 line, one file.
-5. No new features or APIs? PASS — no new ABI; new compatible on an
-   existing driver.
-6. Applies to this tree? PASS — `git apply --check` succeeded.
-
-**Step 9.3:** Record: Device ID addition (OF compatible) to an existing
-driver. The sibling YAML update is a DT binding documentation addition
-and is not part of this commit.
-
-**Step 9.4:** Backport the driver line to 7.3.6. It enables PMAU0102
-GPIOs on Nord without changing any other PMIC.
-
-Verification:
-- [Phase 1] `git show -s --format=fuller 1cc8b87bd971`: subject, SOBs,
-  Link, no Fixes/Reported-by/Cc: stable
-- [Phase 2] Diff is one line in `pmic_gpio_of_match`; probe uses
-  `(uintptr_t) device_get_match_data()` as `npins` (line 1114)
-- [Phase 2] `git apply --check` of the lore driver diff: APPLY_OK
-- [Phase 3] `git blame -L 1278,1290`: neighbors from 2021 and 2024;
-  PMG1110/PMCX0102 ID commits already in HEAD
-- [Phase 3] `git merge-base --is-ancestor bb6ea5ae0b278 HEAD`: PMAU0102
-  regulator support is in this tree
-- [Phase 3] `git log --author='Dhruvin Rajpura' -- drivers/pinctrl`: no
-  prior commits; Shawn Guo has prior qcom pinctrl commits including Nord
-- [Phase 4] `b4 mbox` of `20260830042939.144376-3-...`: 6-message
-  thread, series 2/2, Krzysztof Acked-by on the binding, Bartosz
-  "Applied" both
-- [Phase 4] lore.kernel.org/stable/?q=pmau0102: no matches
-- [Phase 5] Grep: `pmic_gpio_of_match` used only by the platform driver
-  and `MODULE_DEVICE_TABLE`; no `qcom,spmi-gpio` fallback in the driver
-- [Phase 5] Grep of `arch/arm64/boot/dts/qcom`: no `pmau0102` and no
-  nord DTS
-- [Phase 6] `git describe HEAD`: v7.3.6; Makefile
-  VERSION/PATCHLEVEL/SUBLEVEL 7.3.6
-- [Phase 6] `git merge-base --is-ancestor 1cc8b87bd971 HEAD`: exit 1,
-  not in this tree; `git name-rev`: `next-20260903`
-- [Phase 6] Diff of the driver vs the patch parent is only direction-
-  locking hunks near line 737; match table context matches
-- [Phase 7] `drivers/mfd/qcom-spmi-pmic.c` matches `qcom,spmi-pmic` with
-  `N_USIDS(1)`; `qcom,pmau0102` is absent from that table and from
-  `qcom,spmi-pmic.yaml`
-- [Phase 8] Failure mode is "GPIO node does not bind", confirmed by OF
-  match being the only way into `pmic_gpio_probe()`
-- UNVERIFIED: PMAU0102’s pin count of 12 was not checked against a
-  datasheet; it comes from the commit message and the binding patch
+- **Phase 1.** Located the exact subject in path-limited upstream
+  history and read the full Git message and trailers for
+  `35abc3cd8ab65dd7d07d4fc48a0d7048ce47d055`.
+- **Phase 2.** Checked `git show --numstat --patch`, `git diff --check`,
+  the local Kconfig choice evaluator, both allocator branches, and the
+  public header. The counts, selection logic, and stub behavior match
+  the analysis.
+- **Phase 3.** Ran line-limited blame on both changed files and the
+  QCOMTEE selector. Checked the introduction commits against release
+  tags and `HEAD` with `git merge-base --is-ancestor`. Reviewed path-
+  limited file, author, and related-commit histories and the relevant
+  `MAINTAINERS` entries.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read all four
+  messages in each of the v1 and v2 threads and all six in v3. The
+  revision search had intermittent HTTP 503 responses. Direct web access
+  to lore also failed, but the retrieved mailboxes and OP-TEE archive
+  supplied the original discussion. The separate stable-list search
+  remained inconclusive.
+- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
+  source inspection to trace SCM probe, pool allocation and cleanup, TEE
+  ioctl dispatch, QTEE message allocation, bridge registration, and the
+  firmware call. Searched tracked sources and defconfigs for both mode
+  symbols.
+- **Phase 6.** Verified the release using `git describe HEAD` and the
+  Makefile. Compared the target blobs, checked and applied the exact
+  patch in isolation, and ran all twelve `olddefconfig` evaluations.
+  Built the arm64 allocator and QCOMTEE objects before and after the
+  fix, plus the patched generic allocator.
+- **Phase 7.** Read the subsystem documentation, maintainer entries, and
+  20 most recent local commits under Qualcomm firmware and QCOMTEE.
+- **Phase 8.** `llvm-objdump` showed the original
+  `qcomtee_shm_register()` returning zero immediately and the patched
+  callback calling `qcom_tzmem_shm_bridge_create()`. `llvm-nm` confirmed
+  the patched allocator exports the corresponding helpers. Checked the
+  SM7125 commit, local device trees and exclusion list, and verified
+  that its quirk applies alongside the candidate.
+- **Phase 9.** Compared the findings with the checkout’s stable rules
+  and verified upstream ancestry. Testing covered configuration and
+  targeted compilation. No physical Qualcomm hardware test or full-
+  kernel boot was performed. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
 
 **YES**
 
- drivers/pinctrl/qcom/pinctrl-spmi-gpio.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/firmware/qcom/Kconfig      | 26 +++++---------------------
+ drivers/firmware/qcom/qcom_tzmem.c |  4 ++--
+ 2 files changed, 7 insertions(+), 23 deletions(-)
 
-diff --git a/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c b/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
-index 37c25bb0094a7..26dd9e22ff302 100644
---- a/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
-+++ b/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
-@@ -1285,6 +1285,7 @@ static const struct of_device_id pmic_gpio_of_match[] = {
- 	{ .compatible = "qcom,pm8994-gpio", .data = (void *) 22 },
- 	{ .compatible = "qcom,pm8998-gpio", .data = (void *) 26 },
- 	{ .compatible = "qcom,pma8084-gpio", .data = (void *) 22 },
-+	{ .compatible = "qcom,pmau0102-gpio", .data = (void *) 12 },
- 	{ .compatible = "qcom,pmc8380-gpio", .data = (void *) 10 },
- 	{ .compatible = "qcom,pmcx0102-gpio", .data = (void *)14 },
- 	{ .compatible = "qcom,pmd8028-gpio", .data = (void *) 4 },
+diff --git a/drivers/firmware/qcom/Kconfig b/drivers/firmware/qcom/Kconfig
+index c7f8413ab996c..95b968d88dc39 100644
+--- a/drivers/firmware/qcom/Kconfig
++++ b/drivers/firmware/qcom/Kconfig
+@@ -34,33 +34,17 @@ config QCOM_TZMEM
+ 	tristate
+ 	select GENERIC_ALLOCATOR
+ 
+-choice
+-	prompt "TrustZone interface memory allocator mode"
+-	depends on QCOM_TZMEM
+-	default QCOM_TZMEM_MODE_GENERIC
+-	help
+-	  Selects the mode of the memory allocator providing memory buffers of
+-	  suitable format for sharing with the TrustZone. If in doubt, select
+-	  'Generic'.
+-
+-config QCOM_TZMEM_MODE_GENERIC
+-	bool "Generic"
+-	help
+-	  Use the generic allocator mode. The memory is page-aligned, non-cachable
+-	  and physically contiguous.
+-
+ config QCOM_TZMEM_MODE_SHMBRIDGE
+-	bool "SHM Bridge"
++	bool "TrustZone interface memory allocator: SHM Bridge"
++	depends on QCOM_TZMEM
+ 	help
+-	  Use Qualcomm Shared Memory Bridge. The memory has the same alignment as
+-	  in the 'Generic' allocator but is also explicitly marked as an SHM Bridge
+-	  buffer.
++	  Use Qualcomm Shared Memory Bridge as memory allocator. The memory has the
++	  same alignment as in the 'Generic' allocator, which is used when this option
++	  is disabled, but is also explicitly marked as an SHM Bridge buffer.
+ 
+ 	  With this selected, all buffers passed to the TrustZone must be allocated
+ 	  using the TZMem allocator or else the TrustZone will refuse to use them.
+ 
+-endchoice
+-
+ config QCOM_QSEECOM
+ 	bool "Qualcomm QSEECOM interface driver"
+ 	depends on QCOM_SCM=y
+diff --git a/drivers/firmware/qcom/qcom_tzmem.c b/drivers/firmware/qcom/qcom_tzmem.c
+index 9fca7d3029433..4ba798fe01af1 100644
+--- a/drivers/firmware/qcom/qcom_tzmem.c
++++ b/drivers/firmware/qcom/qcom_tzmem.c
+@@ -50,7 +50,7 @@ static struct device *qcom_tzmem_dev;
+ static RADIX_TREE(qcom_tzmem_chunks, GFP_ATOMIC);
+ static DEFINE_SPINLOCK(qcom_tzmem_chunks_lock);
+ 
+-#if IS_ENABLED(CONFIG_QCOM_TZMEM_MODE_GENERIC)
++#ifndef CONFIG_QCOM_TZMEM_MODE_SHMBRIDGE
+ 
+ static int qcom_tzmem_init(void)
+ {
+@@ -67,7 +67,7 @@ static void qcom_tzmem_cleanup_area(struct qcom_tzmem_area *area)
+ 
+ }
+ 
+-#elif IS_ENABLED(CONFIG_QCOM_TZMEM_MODE_SHMBRIDGE)
++#else
+ 
+ #include <linux/firmware/qcom/qcom_scm.h>
+ #include <linux/of.h>
 -- 
 2.53.0
 
