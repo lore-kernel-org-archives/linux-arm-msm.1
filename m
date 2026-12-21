@@ -1,113 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797840273;
-	b=Xmbr3Bv2tgVk+NAGWF+7Nrt1qryJh/4liEJA09zFV9L/rQXFla8VkMpxwyqmzuvvwXCm
-	 5d5SbjcKwE5BdU7jVtEJCTMddtamgqUw4fwGfaE/yDRxpuTO94J5ZSI4TmQeovo3f7NWL
-	 eDFoBB+PtBvXcfl2M/2AX2dJ/bAKRgN+wYZs/ggRt50a5Uu4EpzJ2JyyzU9WV7xoWoIvU
-	 hpFgbBcdJTfhqH8woFfW9NW+CRHOuks5aMP1dZ0McIuZm7lFpRik0B6x+9jIoFZCkNie5
-	 4E6bDhVV7p1O4TRi9QhUfX/wVIpOjlSUbxSx0vptggAUpzSYw8/X9p7HedC0fJpjDnQ==
+	t=1797840560;
+	b=KRxLAFYb6DFuXFjLWue0RH1WDxuXl3VGDnh5XyuYu+JtdIpsv1sOLo0fLveBVwJMQboV
+	 +VTscDjS25XP43R5Gu/7cDW1dVwxjPM98aYZj9bbjx9j1jRJpaRj3kuzJBtjGAY4Ng2mh
+	 bGS6twsNUgjYOhkj6DW1ZBETJkJ6d5fA8OX9DTXK0D6fo8kUWjbO0jMbfXSy8xnBxCNS5
+	 ooa2iMzeKt+mqeZtEhY/x1LHOvh2OnzV41EfRfBYl4arletrPwgcoXu3DMpLrmygwZgxV
+	 n1fiwMyZzVwo1Ny79NReRGaQew1ypcIn9g16h3LUO6IR/ITzkbh7nexy8w7JW7j3tAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797840273;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797840560;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=z3SonMsedInwLzEdXbwtoABQ/uq0Uwn5U7usLS77fRo=;
-	b=x6bgDHdA5aS3yCnuphQr4xbh6buGzdXIJuhwOD37stJxe93GEhzrlTgu/wF2IrtgWpNL
-	 55wmU2+j9UVv8sZlQAHyEcK9/0a4ISFwYRoU1/jIYNlaL79Nu3/jt9GrZK8NXYGjOUZ/d
-	 tBNMStUpyoAUUbksah9cWYKOsrAhy+7bQC0k+r+EQnmbUut0SOyB5wKqR4s6+h2QQwB7q
-	 GiGaEQvwxxy6jPtWQKBO6JaV4+F9V6O6YRb2BAx+mRnsU3kuhg38JbgH9NE33O1j7U0+D
-	 xx+p+NsIKptLwkOAup3to2pVMEJ+CP4XqbJzrLZ4RjS12hr9LMKM/kdEqJwvsAn93hQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=sDZDiyBgDNHeEXamKehQqCie8l+AHpBmlqxxNaFi9cg=;
+	b=zwwwfKcaGo52046QGKRBW8rczvt5pLHV94JOxhZltkXxJw2hFpUEH9osAwRRTi5zi4W9
+	 lYspPFFiTlJTSc4iCiCZ+j4FVeLAMB8oFbSZF/BvOatOY4Q+JIfCkc0C0kKUlj0fYbci7
+	 7pX+yhzcjiKpOsN55OZmv7FZ8pSNqmq7WcQ781zqz25dQnfK8QwBmvhwoR6AWtmXTRcTX
+	 rI5/quRGgB3X18PVT7kOpgB6e1drX2YjW2IwJKukDcMD3ltX1X+dLvJXAQ3yIoaQPXtmr
+	 z3DCc1nD08dbA0bm0L6huMxbAl7+Lu+5QsP+ur12F+nHQI9Q3VOA/S2Kol6zJ3MCjUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ZP+OqTyD;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=asdRA92v;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD00606A336
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 08:04:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAD00606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17126606A335
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 08:09:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17126606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ZP+OqTyD
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4efa36da9ccso616149f8f.0
-        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 00:04:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=asdRA92v
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so29755775e9.0
+        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 00:09:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797840271; x=1798445071; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=z3SonMsedInwLzEdXbwtoABQ/uq0Uwn5U7usLS77fRo=;
-        b=ZP+OqTyDccrVPM1tpTr4wyeiOStw6IsThkLhLnUkv0vKmXo/CCW29T0MABOh/xmyFu
-         ekVhkuXlvdrXvPEcUUwUE/VH5XoM8ugp3fxvu1PdLqbS2gbkE2um+NxKSeKx+faLDM1Z
-         qaSXxsQKpEXdhQDWUG3POQBmAUrp/wCdDF7XBm318Ua8SaFSoYjamcF1oxULc2OdtGDw
-         lnmQlJzy7avwLzKc1DWZ1j2dTd1NoG/MBiF9pMnyONP40+EPYvXQQsmRmr1RJtMAREdb
-         ee4zvVZvRZP8pclCmTqPJRaviFwSyOFA8uJW0c6RU14e6W9I7Cdc2S8ahl380BMzOZB3
-         UjNA==
+        d=gmail.com; s=20260707; t=1797840558; x=1798445358; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sDZDiyBgDNHeEXamKehQqCie8l+AHpBmlqxxNaFi9cg=;
+        b=asdRA92vY9vmHEeYF9RkOARwt6ir0uUqSYwovZa+Okbj2nmkzwE0AVvHt2TlFAzvkX
+         CGAc7T4uLSnF9HOFjyYk9SxvsWSjrokriuvWop6I/AiavYJWVwQDopwMAIlblowKXzVb
+         iioC1U0RBnD7UapjwnJ3mRi61ZrQXMQfNkOYemo8ggnz5d8U5TUituTQf9Ao7BrtAYTw
+         w/zbmNH0z2AvLkzUrEhYcOzwGtTR0e9Z3gTk2P1hJTPZGR7CEewpC4sCICHbiFNqeYdA
+         6xLIsfLqXsW1U+RqOJm5SZJ3WgnTk6ggRqERv//SliRR0hUme2QkkqSXWy7321JFKVCI
+         +A1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797840271; x=1798445071;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=z3SonMsedInwLzEdXbwtoABQ/uq0Uwn5U7usLS77fRo=;
-        b=zfwA5ykY6feAnXENQtLk/V6z92Hkc/58VwGLls+ylfFEhtl9gUlCPir4/RqSdl5Dg5
-         iUSfMkGCOayIfqi4s67pAyXDr7uQC2O85vexo+G7PSz0R5GWfVYCW0INKWu55X9oNFNK
-         Tx0FPmt2WY8yAyKZgWNG+9qW/M+gV6HnkP6RyaLJgTPQuToZbHyYudUU+MPT/iD5anup
-         GvjACXPqvf84vReyij/BbyrKItTvfvW3YwE8wj1oTLybx94o6zxxXgdMlRJ/3Us9HZ85
-         Zm18+7AazHXermB5q27EgBmE/+L1GvmXuv/5lGKr6JELp2kMPCk1RiJILiciWP0VwAPA
-         NvkQ==
-X-Forwarded-Encrypted: i=1; AL+hErHb6VjGF/pCsq65fyYVwthnOlthXbMVLW6VqHBLjM2siHci/JLr86I9nxHpLSkbvytkfVY6OqwYRHVv39mf@vger.kernel.org
-X-Gm-Message-State: AB4q+uEvlNCdMRaEhIycAWenGXI8MhfyBnKq+J20Ld0CX9a0wjdxmDbq
-	QwJGgv2yz3IulmPWk639q1FYlHtoXRp6vk0AgHzb+ExiZPGw9ci5T/XQvsiVCtaXpEs=
-X-Gm-Gg: AZFdTZdT3VKpBACLFlOmQuTf0Prasv7hCY5oNvtEH5BNS1ZL+eWpL+nXHApi4r8jsSQ
-	rRKRS28ECFwyN/WrSWg9sSHDzCPVlAYFZEO3Dp6Mn+pnzaxgjSGNIJ566ruAZC2eYRXYYUOjR4g
-	yGFz74xFW7LuutwBrbXZCGcieHDJWzEhOOnyeabK2Czs9QTCzflV60wJy0pdogLUOY7ertpfLm5
-	YiIC6Qo6FcbDUpsxmvV/q73TfL9hSwAVARFtyI8Figab95IHgpWqe+ljCwj2iXn6iE8217yULqj
-	8fDTh0l6UlaSrei8SJ2euwjrjDrO0nATO6If4XHKjZcm8e8r4aYYBL+i+He12JOOF+lRXEkRfhM
-	M7wo8E3JVjAB0IhAxh8lyhjFAIV/4nqcsTdYsxLxTUpM1DzfMUSvZSqOeo/bFM5mO6flxIF3R6x
-	vPfVxgxzgaigeUe74yOwivd4/jEqz8Z1dqg1L+B6OJMGaokE5iOwsU6RzcQ9jKyON1ZVHnN0whn
-	QIPnu4a5Dhe4WpmkEO9tD1E5lCgIWDPj9xrGeJJszq10lWG4pHn78jcSizvJbrt0X8JoCcrXt0K
-	0vJKqzLax9RrO03q0UZJpl2dFG+g3K83vWsBW5UKi4dx5FsVM4vS3G5c41Y0uhDFCpWt46LiFVa
-	qubJ3jlvjNVFZI2WwrZY+jzj0rYUX2lUH5Xv2yg==
-X-Received: by 2002:a05:600c:4ecc:b0:4bc:36a1:e30e with SMTP id 5b1f17b1804b1-4bdb28b8133mr109556835e9.31.1797840270825;
-        Mon, 21 Dec 2026 00:04:30 -0800 (PST)
-Received: from localhost (p200300f65f125a08249dda7ed5574628.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:249d:da7e:d557:4628])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ad9a82sm159001695e9.3.2026.12.21.00.04.28
+        d=1e100.net; s=20260707; t=1797840558; x=1798445358;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sDZDiyBgDNHeEXamKehQqCie8l+AHpBmlqxxNaFi9cg=;
+        b=SqNl0pr10gtZc3W7r1xml9Yux22v0JDwjycVr3brdSkTp5dMO03Q0Z9Ry+xbNYtXGJ
+         JRPYGns6xTFdkS5WoNKcXoHj18sOvEwngQ+i9vgtVW8AzkmzM6Sua4mDAF0AKVjpB6uI
+         5No0Q/pr8WJrXjohIpx8wEIcNdTklqcikEXI3tGW8voVKpqnB5NNhMS/P9XrPIbzrbvA
+         T8trzUg39JWao6xuF3+I+7BGpT4wnEDjzDDxAd9idjf8VB6SVOGke7kQSHtxMu3+d6BX
+         HCp/KHk97gbFx/q8pNnXRX+IVBrm2SYbfWw5iFQy2U0E9wVLxSNR6ue7PU3xB+DLJtDN
+         JBTA==
+X-Forwarded-Encrypted: i=1; AL+hErG1aDZywqwyRzOXlzHMxtfpzl50cilLhfjm4BAtd3hoi+U9GF+QzxsRd/2dx/VxyaTxzCXqpkcAFH/4qbke@vger.kernel.org
+X-Gm-Message-State: AB4q+uGvHCdUtcL5aqu3fSr2kCA1nPP/AII6hXZ/WmfU7iFEr4HxH6tQ
+	HNblF701pI95hErWlfFMlk1DV/1hrTaOeQesqrNKu/kuWtRs0tQejuYo
+X-Gm-Gg: AZFdTZd8smtx0Za9tSN5VbJtP1O3PHNPWRXkmfcucFhmXIkABC8gNVzO+3vbzhFCfCX
+	Eu500TwsxS6fPu+6KAiLSDN2RQiXsbK0evqzR1qzSEFzUcxVdQUbz4YpN/xHv30rREUT/zeH47+
+	KxnR1QeubcQAovoPhsOguDHs8op3OX0Ft4J3N5kdLttWJdQDQwN76XaFLBT9xqNbITsS/A1dh8y
+	liI9ifusECcI8GyBBVpTMka7EvCDdJETqjG3HJqM18jgQd5kjo7s3vsI+RRmDlz/Bpe/zo8csBq
+	CJSK3UyTKcLzhyXTwJN7dEOuETFsuPVUfnulS3/uCMUPnVLzjOxFtP58DMENPtAqqrqFmguuMZ9
+	OOyMXF/TA9+u3hX+1QmGjVNr5DBO1f7AGz3NWH4vtdOXHRkNy1kyWNFcGCmiUjHjt/KXnDqHAsO
+	XQdniB9VQXpA4ZqNuc2Ufxz2YFXJh5oDxUYLzxYL9yEmu33XtBcwdOFh+RlhsRWsasf3mUkrCk7
+	BF8i4hD9BpjZccMJqU8Lki6gAPKP2eUVfZalCl3zOUTxv8dUNW9Ce5nkWfrdaI/NM9HupmDwib4
+	g7WFi+IMyidTbu4TpaA9sgBUwE/9DNJRT3jiYvxebGYG9zVTIm1ngMl+/jf3pJjdtY9YHwg=
+X-Received: by 2002:a05:600c:a46:b0:4bd:a1a5:451e with SMTP id 5b1f17b1804b1-4bdb26a58d0mr98762315e9.0.1797840558393;
+        Mon, 21 Dec 2026 00:09:18 -0800 (PST)
+Received: from zzz-VirtualBox.. ([94.243.13.32])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm169693285e9.3.2026.12.21.00.09.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 00:04:28 -0800 (PST)
-Date: Mon, 21 Dec 2026 09:04:26 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
-	Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>, 
-	Jessica Zhang <jesszhan0024@gmail.com>, Marijn Suijten <marijn.suijten@somainline.org>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Jordan Crouse <jordan@cosmicpenguin.net>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Mark Brown <broonie@kernel.org>, Oleksij Rempel <o.rempel@pengutronix.de>, 
-	Jon Hunter <jonathanh@nvidia.com>, Romain Gantois <romain.gantois@bootlin.com>, 
-	Robert Marko <robimarko@gmail.com>, Bjorn Andersson <andersson@kernel.org>, 
-	Lee Jones <lee@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Ulf Hansson <ulfh@kernel.org>, Viresh Kumar <viresh.kumar@linaro.org>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, 
-	Ilia Lin <ilia.lin@kernel.org>, Harry Austen <hpausten@protonmail.com>, 
-	Yassine Oudjana <y.oudjana@protonmail.com>, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	freedreno@lists.freedesktop.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-pm@vger.kernel.org, mfd@lists.linux.dev, linux-clk@vger.kernel.org, 
-	Krzysztof Kozlowski <krzk@kernel.org>
-Subject: Re: [PATCH v16 41/70] pmdomain: qcom: add the SDM630 GFX CPR4 driver
-Message-ID: <ayjc6_HlCSsanj_v@monoceros>
-References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
- <20261219-cpr3-gfx-v16-41-34de6f321794@oss.qualcomm.com>
+        Mon, 21 Dec 2026 00:09:17 -0800 (PST)
+From: zzz4android@gmail.com
+To: Rob Clark <robin.clark@oss.qualcomm.com>
+Cc: Dmitry Baryshkov <lumag@kernel.org>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Sean Paul <sean@poorly.run>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	Joonhoe Kim <26rote@gmail.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Teguh Sobirin <teguh@sobir.in>,
+	Abhinav Kumar <quic_abhinavk@quicinc.com>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	=?UTF-8?q?C=C3=A9dric=20Bellegarde?= <cedric.bellegarde@adishatz.org>,
+	Rajesh Yadav <ryadav@codeaurora.org>,
+	Sean Paul <seanpaul@chromium.org>,
+	Jeykumar Sankaran <jsanka@codeaurora.org>,
+	Chandan Uddaraju <chandanu@codeaurora.org>,
+	Sravanthi Kollukuduru <skolluku@codeaurora.org>,
+	Jordan Crouse <jordan@cosmicpenguin.net>,
+	Archit Taneja <architt@codeaurora.org>,
+	Jani Nikula <jani.nikula@intel.com>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	Peter Zmanovsky <zzz4android@gmail.com>,
+	stable@vger.kernel.org,
+	lvc-project@linuxtesting.org
+Subject: [PATCH 0/2] drm/msm/dpu: avoid division by zero from drm_mode_vrefresh()
+Date: Mon, 21 Dec 2026 13:09:12 +0500
+Message-ID: <20261221080914.4731-1-zzz4android@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -117,48 +119,35 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="u55gmjnuyawbpbtd"
-Content-Disposition: inline
-In-Reply-To: <20261219-cpr3-gfx-v16-41-34de6f321794@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
+
+From: Peter Zmanovsky <zzz4android@gmail.com>
+
+drm_mode_vrefresh() can return 0 in more cases than one might expect: for a
+mode with a zero htotal or vtotal, when the calculation overflows, and when
+the result rounds down to zero because the pixel clock is too low for the
+given totals. Two DPU encoder paths divide by that value, so division by
+zero is possible.
+
+Patch 1 changes the frame-done timer, which is a watchdog, to fall back
+to 60 Hz when the refresh rate is zero instead of dividing by it.
+
+Patch 2 makes the tearcheck setup take the same early return
+that already exists for an invalid vsync clock, which leaves the tearcheck
+disabled rather than programming it with a bogus value.
+
+The two patches are independent and can be applied in either order.
+
+Peter Zmanovsky (2):
+  drm/msm/dpu: avoid division by zero for a zero-vrefresh mode
+  drm/msm/dpu: avoid division by zero in command-mode tearcheck
+
+ drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c    | 18 ++++++++++++++++--
+ .../drm/msm/disp/dpu1/dpu_encoder_phys_cmd.c   | 10 ++++++++--
+ 2 files changed, 24 insertions(+), 4 deletions(-)
 
 
---u55gmjnuyawbpbtd
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Subject: Re: [PATCH v16 41/70] pmdomain: qcom: add the SDM630 GFX CPR4 driver
-MIME-Version: 1.0
+base-commit: 1e61db4fe7c354e8414e0ea90424301678ab0d41
+-- 
+2.43.0
 
-On Sat, Dec 19, 2026 at 01:12:07AM +0200, Dmitry Baryshkov wrote:
-> +#include <linux/mod_devicetable.h>
-> +[...]
-> +#include <linux/platform_device.h>
-
-Please don't include <linux/mod_devicetable.h>.
-<linux/platform_device.h> already gives you of_device_id, so
-<linux/mod_devicetable.h> can just be dropped.
-
-(Background is that <linux/mod_devicetable.h> is a dependency hog
-pulling in stuff from several subsystems and thus making your driver
-dependant on all of these. I'm working on removing that header for this
-reason, so it's great if no new users pop up.)
-
-Best regards
-Uwe
-
---u55gmjnuyawbpbtd
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmso3YcACgkQj4D7WH0S
-/k70JwgApyHg3tqEyrmJtYi/TsVYE/BgAJLdXvSHkbXf1BWTul7nz7L7YHtnfccT
-+mkMVRNQDauX/zR+Jjo4EessxwMOo1205VxodM8EUunQEFNufato7ArsNi9svm8k
-CjCsla4tGswXrB2KpeVP+lQVn1TEelB9WCZ+mQVQ5Ga4BIyd6UZnpQoYmYpf8wdE
-Fw8a1CQR75Om6tWoDVb4e3dpyRkJcQmVccRXZLVaPvvxQFbUVX09LW7FZ4x847++
-Zuw6zlzfpkNQsZpUUKvY4uZk6mwY8RsP75ZrFJRsQclgmhiKBwnpKwDbJaM+7Ber
-1tAHM3Ck0CvOhtrxWF2gDawHdeQOnQ==
-=V+Ar
------END PGP SIGNATURE-----
-
---u55gmjnuyawbpbtd--
