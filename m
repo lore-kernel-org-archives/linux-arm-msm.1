@@ -1,59 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874866;
-	b=icExmm8SvBS/iYBIFjR8vLuGGG3lFIUYkuZ7Miwe5LGnQ62bir23oD0o17FtS8tD8ceo
-	 siZLXp8CTOAb8FZFOaNX3Ra9V5F8XOflgLqxmSZHmjAasVhrg1cnszlsBbW86vUFM8dvn
-	 B+e/0VoUNK4E/Bi0zVsoKkanEMZ78vTNd+dyJ82mIwfesqHRFghLqzU8GcrBm8DdusmLg
-	 /3FAuAU46DPRw/XcYwnbas9GoMepKna6SFnVOJz8JsExRJK7qAZEmD4oqvvMAei/NbsAQ
-	 Xk/eXTVuLMAxZ9FZim+nYu5s350IIQX3DmqxHBxqO1jBkWCQHQGWN4Q+ER1XP2w7qxg==
+	t=1797875156;
+	b=ui1Fq8OimwPfYSIaEJasYxFYggAbL8AzDA7MaugHW2hsehIXzn3sSXo1en+JkdK92Jbn
+	 /m9XvErhsMtvwdno47fKwN1qOLiSdb8D6btH8+Eb65ROsHe9aHNqDQyy7CLupdLFUjT5k
+	 +k1VVvH2sPROm1JONQLYMEAK3SdwkbbpVvARbKKg5TlOtclRr/VCAKE+i8Ul9BrMNpSUD
+	 EcSejNDwcmWceXAOmWdWw40viR5S905/mmRGliEYPDn5/3ucAs3Pi80Z49H2WGYg+FNOf
+	 9gsQ0jWujz7NTGqkdS0n0gZCTB5JDmLfeHKPVQniyo1oG673+9yeRTvy2PC78kXnl2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874866;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875156;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=OFcXYzzUyox32GPxW9JneXX0C5Fa/tquoV/UhTmZxI4=;
-	b=yb5o3J8NBZxFFcas3k4g/5DJv+38ont2T47MuSuOhYzsa6YQ4FfTJWlv9/wdLTWAOIwp
-	 q6K8bgO62uoULObQaj14rl20YUiS3y1ix47whxyVtVv9geZLeWFDeqIbKlLP+jPsbO55j
-	 cv3P8K0MjEom9yVTPHC6Hz6fkSbLFvju7p3pHUbERYti4w6E1yzl76wdG0hXxQd2uQlPN
-	 4lJvDuaMmzl31NPUJqHJT1z1cbDMnOltbr+TTonVLbBwWPML5TQD/rGBNgixlQTt+OJnn
-	 a63fkvmtuoA8IzWj4OoybuuXv0Gj/oz+WaQrgagn/+xSP92FP8LnJEWPhb8S/TmbRLg==
+	bh=v9xu9f48lTR0IyHMjKDrD9jXWz53m/BtIGqdnRhMy8k=;
+	b=DTAXZ7Dn7T6LWGvGX4GiXqqw3y7KFbWx5hockfn6cD4YzWxvhYtBbGzlt25yXMtgh2wb
+	 WkJg2O1KP4/okaM9ulUbsr06MNNlB/2DVonvlNDIg7vzQrrpnjdFjfsgtkrCwyX5Rl/w1
+	 T9G44KaMpyIC1IlNnjyMgmO281EzWSTSRHdXvTbiiNm5M7UysJkIFbNRTX8/meunohYEU
+	 pAGL+QUhvLq1ElornC2g1Fi6KRqC1GRf9b+vuvGeCSboS2SQ9xQLxAlUaQ8g0Sq5byXGP
+	 NT3QaVdRo7XUVv/io3nP6uY8Q9zVdV+Eag9RRj7l6q0IkO5GEhmF+ez55ZGKrC+0v4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CjFPNNe5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bynphaFp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 025B06157C30;
-	Mon, 21 Dec 2026 17:41:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FAEA608A231;
+	Mon, 21 Dec 2026 17:45:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CjFPNNe5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF5481F000DA;
-	Mon, 21 Dec 2026 17:41:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bynphaFp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6CA71F008B4;
+	Mon, 21 Dec 2026 17:45:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874865;
-	bh=OFcXYzzUyox32GPxW9JneXX0C5Fa/tquoV/UhTmZxI4=;
+	s=k20260515; t=1797875156;
+	bh=v9xu9f48lTR0IyHMjKDrD9jXWz53m/BtIGqdnRhMy8k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CjFPNNe5C4Pw/8qkBxE1RZgOEu/J4g25z1afVOSTkoLuTZqb8CkD8YlIslrvUOVn7
-	 yVKXbp8OoZ1jqTNvb7KLhniU3ZxsCJLz9z0KQVUqhktsBSLfy5FmWoJ+pVngtWrJcV
-	 mhrRio27LAftvXBCmK4CFyTi1sU3GkUf3zLAeq2w3H1JNyFPxAG9tbSnjqBeQ9kL8+
-	 Qst8YTxzVlXd7wI/phkQhPMYtpcEJWuY4TPRatfZxpCtuVFOU/VT0VqldXBBHD+XiT
-	 osHdkW3Modisn3ClRu9Hxd5WO+n6tukTGDZkaabytLT/PIYCLH2l7o9v4cOD72OSqx
-	 Fr64nYegO94sA==
+	b=bynphaFpYkOLeS/FNELmzYK5BIWU+CUeudk6vDr3pb/BukKffDwTAM8HCUNwtDWPl
+	 tsqOAWrLmdYrZYIrYdCujox7lrmR2d41FEuF2HgYQRa5k9kujjvgGT0kw0QqaYFlv6
+	 0YlYXWCHXxYft7woR6FC7pgerJe9lH5OlThjLhRChbd7CuyeXPnXJ7PkhHAr3RVmf5
+	 rrxTDdyqGO6ODiBJDqjIYml2E6jjYrFTIUKc/8cHj8hOf8ivSCQ4LDi181pYgw5+G+
+	 TZTf4mk0QkKqRBd/KUNA4zUMb+PgZIBZIei0OSk4acHvWmoSDtu0mJ4nQ1d16dFdvU
+	 UNIFzZjaf/Ueg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>,
+Cc: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
+	Jeff Roach <jeff.roach0@gmail.com>,
+	Christian Cortner <ccortner@gmail.com>,
 	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
 	Abel Vesa <abel.vesa@oss.qualcomm.com>,
 	Bjorn Andersson <andersson@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	agross@kernel.org,
+	mturquette@baylibre.com,
+	sboyd@kernel.org,
 	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] firmware: qcom: scm: Allow QSEECOM on Asus Zenbook A14 (UX3407NA)
-Date: Mon, 21 Dec 2026 12:03:41 -0500
-Message-ID: <20261221171316.1184659-906-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] clk: qcom: gcc-glymur: Use PWRSTS_RET_ON flag for USB GDSCs
+Date: Mon, 21 Dec 2026 12:06:27 -0500
+Message-ID: <20261221171316.1184659-1072-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,297 +77,414 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
+From: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
 
-[ Upstream commit d3bacfccd82c974a541398a5ce310de7546b525f ]
+[ Upstream commit 39477c344da4ecc63229d9d7518857ff37f7fa96 ]
 
-In line with other Glymur-based machines, the Asus Zenbook A14
-(UX3407NA) exposes EFI variables through the "uefisecapp". Add it to the
-QSEECOM allowlist to enable this access.
+The USB GDSCs on Glymur are currently configured with PWRSTS_OFF_ON,
+which allows the GDSC framework to fully collapse these power domains
+during gdsc_disable(). When these GDSCs collapse, the corresponding USB
+configurations are not retained in USB host mode use-cases and this breaks
+the resume of USB controller from suspend.
 
+To avoid this, configure the USB GDSC power states to PWRSTS_RET_ON. This
+prevents the GDSC from powering off during gdsc_disable(), and allows
+hardware to retain the USB configurations across USB host mode use-cases.
+
+Signed-off-by: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
+Tested-by: Jeff Roach <jeff.roach0@gmail.com> # HP OmniBook X 16 (Mahua)
+Tested-by: Christian Cortner <ccortner@gmail.com> # Asus Zenbook A16 (UX3607OA)
 Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Signed-off-by: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
 Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Link: https://lore.kernel.org/r/20260915-zenbook-dts-v2-3-41de8669a7a8@oss.qualcomm.com
+Link: https://patch.msgid.link/20261016-glymur-usb-ret-on-v1-1-1790a523fd9c@oss.qualcomm.com
 Signed-off-by: Bjorn Andersson <andersson@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `87802d4dc485` to the checked-out Linux v7.3.6 tree.** Its
-Qualcomm firmware driver already supports EFI variable access through
-QSEECOM. The missing piece is one machine ID. I checked the UX3407NA’s
-two device-tree compatible strings against the local allowlist. Neither
-matches today. With the patch, exactly the board-specific string
-matches. A retail UX3407NA owner independently confirmed that this
-firmware path provided EFI variables on a 7.3-rc3-based kernel. [Local
-allowlist](/home/sasha/linux-cve/drivers/firmware/qcom/qcom_scm.c:2312)
-· [Hardware report](https://lore.kernel.org/all/20261001055029.1960743-
-1-zeroknots@protonmail.com/)
+The USB GDSC flags in this 7.3.6 tree still fully power-collapse Glymur
+USB host domains, which drops controller state across s2idle. The change
+only switches those existing domains to retention and should be
+backported.
 
-The qualification is that v7.3.6 does **not** ship the UX3407NA board
-DTB. This backport benefits systems that supply a matching DTB at boot.
-That is a supported arm64 boot arrangement, and the driver checks the
-live device-tree root. The separate upstream board-description commit is
-therefore not a prerequisite for the driver change. [arm64 boot
-protocol](/home/sasha/linux-
-cve/Documentation/arch/arm64/booting.rst:165) · [Root-node
-matching](/home/sasha/linux-cve/drivers/of/base.c:488)
+## Phase 1: Commit message forensics
 
-## Phase 1 — Commit message
+**Step 1.1.** Record: [clk: qcom / gcc-glymur] [Use] [switch USB GDSC
+power states from `PWRSTS_OFF_ON` to `PWRSTS_RET_ON` so host-mode USB
+survives suspend].
 
-- **1.1 Record:** Subsystem `firmware: qcom: scm`. Action `Allow`. The
-  stated intent is to enable the existing QSEECOM interface on the Asus
-  Zenbook A14 UX3407NA.
-- **1.2 Record:** The complete trailers, in order, are `Reviewed-by:
-  Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>`, `Signed-off-by:
-  Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>`, `Reviewed-by:
-  Abel Vesa <abel.vesa@oss.qualcomm.com>`, the `Link:` to v2 patch 3,
-  and `Signed-off-by: Bjorn Andersson <andersson@kernel.org>`. There are
-  no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or `Cc` trailers.
-  [Submission](https://lore.kernel.org/r/20260915-zenbook-
-  dts-v2-3-41de8669a7a8@oss.qualcomm.com)
-- **1.3 Record:** The author says the machine exposes EFI variables
-  through `uefisecapp` and needs an allowlist entry to access them. The
-  message gives no affected kernel version, crash trace, or reproduction
-  procedure.
-- **1.4 Record:** This is explicit hardware enablement. The concrete
-  omission is a board ID in an existing driver.
+**Step 1.2.** Record:
+- No `Fixes:` tag (expected for this review).
+- `Tested-by: Jeff Roach` — HP OmniBook X 16 (Mahua).
+- `Tested-by: Christian Cortner` — Asus Zenbook A16 (UX3607OA).
+- `Reviewed-by: Dmitry Baryshkov`, `Reviewed-by: Abel Vesa`.
+- `Link: https://patch.msgid.link/20261016-glymur-usb-ret-
+  on-v1-1-1790a523fd9c@oss.qualcomm.com`
+- `Signed-off-by: Jagadeesh Kona`, `Signed-off-by: Bjorn Andersson`.
+- No `Cc: stable` (not a negative signal). No syzbot tag.
+- Two independent testers on shipping laptops is a strong real-world
+  signal.
 
-## Phase 2 — Diff
+**Step 1.3.** Record: With `PWRSTS_OFF_ON`, `gdsc_disable()` fully
+collapses the USB GDSCs. Host-mode USB register state is not kept, so
+the USB controller fails to resume from suspend. The fix keeps those
+domains in `PWRSTS_RET_ON` so software does not power them off. No stack
+trace in the message itself; the failure mode is USB resume breakage. No
+version range is named.
 
-- **2.1 Record:** One file, `drivers/firmware/qcom/qcom_scm.c`, with **1
-  insertion and 0 deletions**. The only changed object is
-  `qcom_scm_qseecom_allowlist[]`. No function body changes.
-- **2.2 Record:** There is one hunk. On the normal SCM probe path, a
-  successful QSEECOM version query is followed by the machine check.
-  Before the change, the UX3407NA root matches neither entry and
-  initialization returns success after logging `qseecom: untested
-  machine, skipping`. With the new ID, initialization can proceed to
-  register the QSEECOM device. [Probe logic](/home/sasha/linux-
-  cve/drivers/firmware/qcom/qcom_scm.c:2376)
-- **2.3 Record:** The mechanism is an omitted device match. The existing
-  QA and RA entries identify different Zenbook A14 variants. The Glymur
-  reference-board entry is also board-specific and does not match the
-  generic `qcom,glymur` string.
-- **2.4 Record:** The new string agrees exactly with the upstream
-  UX3407NA board description. Regression risk is low. The version check
-  and secure-application lookup still run, and the patch adds no SoC-
-  wide match. The driver’s documented limitation on re-entrant QSEECOM
-  calls is the reason to keep the match this narrow. [Allowlist
-  rationale](/home/sasha/linux-
-  cve/drivers/firmware/qcom/qcom_scm.c:2308)
+**Step 1.4.** Record: This is an explicit bug fix, not a hidden one.
+“Use” here changes a power-state flag to stop a suspend/resume failure.
 
-## Phase 3 — Git history
+## Phase 2: Diff analysis
 
-- **3.1 Record:** Blame traced the two-stage validation to
-  `00b1248606ba3`, first present in v6.7. Commit `56c8edc6eeaa1` added
-  the adjacent QA and RA entries. The UX3407NA omission has no
-  identifiable regression commit. Upstream introduced its board
-  description separately in `7e38885d78f7b`.
-- **3.2 Record:** There is no `Fixes:` target to investigate.
-- **3.3 Record:** Local file history includes equivalent additions for
-  the Glymur CRD (`87a1698cb8065`) and Zenbook A16 (`ca8c96d3187a1`).
-  The candidate was patch 3 of a three-patch board series.
-- **3.4 Record:** Local `MAINTAINERS` lists author Bjorn Andersson as a
-  Qualcomm maintainer covering `drivers/firmware/qcom/`. His path-
-  limited history includes another QSEECOM board-ID addition,
-  `a31ad9339eff4`, and earlier `uefisecapp` support. [Maintainers
-  entry](/home/sasha/linux-cve/MAINTAINERS:3432)
-- **3.5 Record:** All driver-side dependencies exist locally. Series
-  patches 1 and 2 document the compatible and build the board DTB.
-  Neither introduces a symbol or interface used by patch 3. A matching
-  DTB is a **runtime** requirement.
+**Step 2.1.** Record: `drivers/clk/qcom/gcc-glymur.c` only. Ten
+`.pwrsts` assignments change from `PWRSTS_OFF_ON` to `PWRSTS_RET_ON` (10
+insertions, 10 deletions). Structures touched: `gcc_usb20_prim_gdsc`,
+`gcc_usb30_mp_gdsc`, `gcc_usb30_prim_gdsc`, `gcc_usb30_sec_gdsc`,
+`gcc_usb30_tert_gdsc`, `gcc_usb3_mp_ss0_phy_gdsc`,
+`gcc_usb3_mp_ss1_phy_gdsc`, `gcc_usb_0_phy_gdsc`, `gcc_usb_1_phy_gdsc`,
+`gcc_usb_2_phy_gdsc`. `gcc_usb4_{0,1,2}_gdsc` stay `PWRSTS_OFF_ON`.
+Scope: single-file data change.
 
-## Phase 4 — Mailing-list evidence
+**Step 2.2.** Record: Before, those GDSCs advertise OFF and ON.
+`gdsc_disable()` therefore calls `gdsc_toggle_logic(..., GDSC_OFF)` and
+collapses the domain. After, `pwrsts == PWRSTS_RET_ON` makes
+`gdsc_disable()` return 0 and leave the domain on, so hardware can
+retain state and enter retention only when the parent domain drops.
+Affected path: genpd power-off during USB runtime suspend and system
+suspend, not probe.
 
-- **4.1 Record:** `b4 dig` found an exact patch-ID match. It identified
-  v1 from June 23 and v2 from September 15, 2026. The committed patch
-  matches v2, the latest revision found. Dmitry reviewed v1 and Abel
-  reviewed v2. I found no objection or stable nomination for the
-  allowlist entry in either thread. [v1
-  thread](https://lore.kernel.org/all/20260623-zenbook-
-  dts-v1-3-3f80f680381d@oss.qualcomm.com/) · [v2
-  thread](https://lore.kernel.org/all/20260915-zenbook-
-  dts-v2-3-41de8669a7a8@oss.qualcomm.com/)
-- **4.2 Record:** `b4 dig -w` confirmed that Qualcomm maintainers Bjorn
-  Andersson and Konrad Dybcio were included, along with Abel Vesa,
-  Dmitry Baryshkov, DT maintainers, `linux-arm-msm`, `devicetree`, and
-  `linux-kernel`. The two reviewers recorded on this patch are Dmitry
-  and Abel.
-- **4.3 Record:** An independent owner measured a retail UX3407NA
-  running BIOS `UX3407NA.315`. On a 7.3-rc3-based kernel,
-  `qcom.tz.uefisecapp` was found as app ID 7 and provided EFI variables.
-  The alternative QTEE UEFI service was absent on that firmware. This
-  verifies the user-visible function on one machine. The report does not
-  identify the exact patch hash or establish a broader affected-user
-  count. [Hardware report](https://lore.kernel.org/all/20261001055029.19
-  60743-1-zeroknots@protonmail.com/)
-- **4.4 Record:** Patch 1 added the binding. Patch 2 added the board DTS
-  and DTB build entry. Patch 3 added the SCM match. The cover letter
-  identifies an eDP dependency for board bring-up. The SCM diff has no
-  display dependency. [Series cover
-  letter](https://lore.kernel.org/all/20260915-zenbook-
-  dts-v2-0-41de8669a7a8@oss.qualcomm.com/)
-- **4.5 Record:** Stable-list searches for `UX3407NA` and the QSEECOM
-  subject found no matching discussion. A control search found the
-  v7.3.6 announcement in the same archive.
+**Step 2.3.** Record: Hardware workaround / power-domain correctness.
+`PWRSTS_OFF` is what allows collapse (`drivers/clk/qcom/gdsc.c` checks
+`sc->pwrsts & PWRSTS_OFF`, then powers off unless `sc->pwrsts ==
+PWRSTS_RET_ON`). `RETAIN_FF_ENABLE` was already set and is not enough:
+the init comment says turning the GDSC off destroys the register
+contents the retain bit was meant to save. USB4 domains are deliberately
+unchanged.
 
-## Phase 5 — Code semantics
+**Step 2.4.** Record: The fix is obviously correct against the existing
+GDSC state machine. It adds no lock, no API, and no new control flow.
+Regression risk is limited to Glymur USB power domains staying in
+retention instead of OFF, which is the same pattern already used for USB
+on SM8650, SC8180X, and QCS8300 in this tree. Slightly higher idle power
+on those domains is the intended tradeoff so resume works.
 
-- **5.1 Record:** No function changes. `qcom_scm_qseecom_init()`
-  consumes the modified table.
-- **5.2 Record:** The table has one executable use, in
-  `qcom_scm_qseecom_init()`. Its caller is `qcom_scm_probe()`, the
-  platform driver’s probe callback. The machine check runs during device
-  initialization. [SCM probe call site](/home/sasha/linux-
-  cve/drivers/firmware/qcom/qcom_scm.c:2945)
-- **5.3 Record:** Initialization calls `qcom_scm_qseecom_get_version()`
-  and `of_machine_device_match()` before allocating and adding the
-  `qcom_qseecom` platform device. Its driver looks up
-  `qcom.tz.uefisecapp` and registers an auxiliary device when the
-  application is present. [Client registration](/home/sasha/linux-
-  cve/drivers/firmware/qcom/qcom_qseecom.c:38)
-- **5.4 Record:** The auxiliary driver’s `qcom_uefisecapp_probe()`
-  registers EFI variable operations for reading, writing, and
-  enumeration. Userspace can then use the existing `efivarfs` interface.
-  An ordinary userspace request does not initiate the board match. [EFI
-  operations](/home/sasha/linux-
-  cve/drivers/firmware/qcom/qcom_qseecom_uefisecapp.c:794) · [efivarfs
-  operations](/home/sasha/linux-cve/fs/efivarfs/file.c:151)
-- **5.5 Record:** The local Glymur CRD and Asus Zenbook A16 use the same
-  per-machine pattern. Neither entry admits the UX3407NA.
+## Phase 3: Git history
 
-## Phase 6 — Applicability to this checkout
+**Step 3.1.** Record: `git blame -L 7747,7756 v7.3.6 --
+drivers/clk/qcom/gcc-glymur.c` attributes `.pwrsts = PWRSTS_OFF_ON` to
+`efe504300a170` (“clk: qcom: gcc: Add support for Global Clock
+Controller”, Taniya Das, author date 2025-08-25, commit date
+2025-09-03). That commit is an ancestor of `v7.3.6`. The bug has been in
+this tree for the whole life of the Glymur GCC driver.
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
-  `1a0388846138`. The local driver, allowlist, secure-app client, and
-  Glymur SCM description are present. The local arm64 defconfig enables
-  both QSEECOM options. The checkout lacks the UX3407NA entry, DTS, and
-  DTB build target. [Configuration](/home/sasha/linux-
-  cve/arch/arm64/configs/defconfig:276) · [Local Glymur DTB
-  targets](/home/sasha/linux-cve/arch/arm64/boot/dts/qcom/Makefile:19)
-- **6.2 Record:** `git apply --check --verbose` succeeded against the
-  local file at a ten-line offset. No backport adjustment is needed.
-- **6.3 Record:** Path-limited history and direct table inspection found
-  no equivalent fix. Against the upstream board root, the current table
-  produced zero matches and the proposed table produced exactly one,
-  `asus,zenbook-a14-ux3407na`.
+**Step 3.2.** Record: No `Fixes:` tag. The introducing commit is
+`efe504300a170`, and it is in this tree. No intermediate change of these
+USB `.pwrsts` lines before this fix.
 
-## Phase 7 — Subsystem context
+**Step 3.3.** Record: Recent history on this file is clock-flag and mux
+work (`halt check`, SDCC `shared_floor_ops`, runtime PM, UFS mux ops).
+None of those is a prerequisite for this flag change. Lore subject is
+`v1-1`: a single standalone patch, not `X/Y`.
 
-- **7.1 Record:** Qualcomm platform firmware, **PERIPHERAL** in scope
-  for this change. Only the identified machine gains a match.
-- **7.2 Record:** The latest 20 local Qualcomm firmware commits show
-  active maintenance, including SCM probe fixes, firmware memory-
-  management work, and other machine-ID additions.
+**Step 3.4.** Record: Jagadeesh Kona is a regular Qualcomm clock
+contributor (GCC, CAMCC, videocc, GDSC), not the subsystem maintainer.
+The patch was reviewed by Dmitry Baryshkov and Abel Vesa and applied by
+Bjorn Andersson.
 
-## Phase 8 — Impact and risk
+**Step 3.5.** Record: `PWRSTS_RET_ON` and the early return in
+`gdsc_disable()` already exist at `v7.3.6`
+(`drivers/clk/qcom/gdsc.c:379`). `CONFIG_CLK_GLYMUR_GCC` selects
+`QCOM_GDSC`. The only `gcc-glymur.c` delta between `v7.3.6` and the
+parent of this change is the unrelated `subsys_platform_driver()`
+conversion at the driver registration site. The GDSC initializers match,
+so the patch stands alone.
 
-- **8.1 Record:** The affected population is UX3407NA users booting with
-  a matching DTB and the QSEECOM EFI client enabled.
-- **8.2 Record:** The trigger is deterministic at SCM probe after a
-  successful QSEECOM version query. No timing window or unprivileged
-  action is required.
-- **8.3 Record:** **MEDIUM** severity. The user loses EFI variable
-  access through the firmware interface verified on this model. Neither
-  the patch nor the hardware report describes a crash, corruption, or
-  security failure.
-- **8.4 Record:** The benefit is concrete for affected machines, and the
-  regression risk is low. A boot using only the DTBs shipped by this
-  checkout cannot exercise the new entry. A boot supplying the UX3407NA
-  DTB can use the existing driver without further SCM changes.
+## Phase 4: Mailing list
 
-## Phase 9 — Stable decision
+**Step 4.1.** Record: `b4 dig` found one revision only: v1, 2026-10-16,
+https://lore.kernel.org/linux-clk/20261016-glymur-usb-ret-
+on-v1-1-1790a523fd9c@oss.qualcomm.com/. No v2. No NAKs. Bjorn Andersson
+replied “Applied, thanks!” on 2026-11-08 (upstream commit
+`39477c344da4`). Testers:
+- Jeff Roach: usb_hs (webcam) died with an SMMU context fault after
+  s2idle resume on the HP OmniBook X 16; this patch fixes it.
+- Christian Cortner: without the patch, s2idle aborted with `-22` from
+  `xhci-hcd`; with it, 19 suspend/resume cycles and no USB errors.
+No reviewer asked for `Cc: stable`.
 
-**9.1 Record:** The exact compatible match, independent hardware
-evidence, two reviews, existing local driver, and clean application
-favor backporting. The missing in-tree DTB limits coverage. I did not
-verify a boot of this exact patched v7.3.6 checkout or establish which
-DTB the hardware reporter used.
+**Step 4.2.** Record: Original recipients include Bjorn Andersson, Abel
+Vesa, Stephen Boyd, `linux-arm-msm`, and `linux-clk`. The qcom
+maintainer applied it; two qcom clock reviewers gave `Reviewed-by`.
 
-**9.2 Record:**
+**Step 4.3.** Record: The bug report is the patch thread itself,
+confirmed by two laptop owners. Symptoms are s2idle abort and a post-
+resume SMMU fault that kills the USB host, not a theoretical warning.
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | PASS | Exact board string, two
-reviews, independent on-device confirmation of the EFI path, and a
-build-success report for the exact upstream commit. [Build
-report](https://lore.kernel.org/all/202610150930.M2ZkLsPE-
-lkp@intel.com/) |
-| 2. Fixes a real user issue | PASS | Local probe logic skips the model.
-Retail hardware uses this interface for EFI variables. |
-| 3. Severe crash, security, corruption, or deadlock | FAIL | The
-established impact is loss of firmware functionality. The device-ID
-exception applies independently. |
-| 4. Small and contained | PASS | One added table entry in one file. |
-| 5. No new feature or API | PASS | Reuses the existing firmware client
-and EFI variable operations. |
-| 6. Applies to this checkout | PASS | The unmodified patch passed `git
-apply --check`. |
+**Step 4.4.** Record: Not part of a multi-patch series. Same class of
+fix already exists in this tree for other SoCs (`8b75c2973997e` SM8650
+USB, `25bc96f26cd6c` SC8180X USB, `d8638610e0c9e` QCS8300 USB), each
+describing xHCI resume failure when USB GDSCs use `PWRSTS_OFF_ON`.
 
-- **9.3 Record:** The applicable exception is **adding a device ID to an
-  existing driver**. The local stable rules explicitly accept this
-  category. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:16)
-- **9.4 Record:** Backport the single SCM entry to v7.3.6. It enables a
-  verified firmware service whenever the boot-supplied device tree
-  identifies this model.
+**Step 4.5.** Record: A stable-list search for `gcc-glymur
+PWRSTS_RET_ON` did not find this USB patch. It only surfaced an older,
+separate PCIe GDSC series. Nothing there argues against this USB change.
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1.** Record: No functions are edited. The change is the ten
+`struct gdsc` initializers listed in Phase 2. The behavior change is
+inside existing `gdsc_disable()`.
+
+**Step 5.2.** Record: Those structs are installed in
+`gcc_glymur_gdscs[]` and registered through the GCC driver.
+`gdsc_init()` sets `sc->pd.power_off = gdsc_disable` unless already set.
+The PM core calls that on domain power-off. In DT, `usb_0`
+(`qcom,glymur-dwc3`) uses `power-domains = <&gcc GCC_USB30_PRIM_GDSC>`
+and `iommus = <&apps_smmu ...>`, which matches the reported xHCI and
+SMMU faults.
+
+**Step 5.3.** Record: On `PWRSTS_OFF_ON`, `gdsc_disable()` clears
+memory-on bits and calls `gdsc_toggle_logic(sc, GDSC_OFF)`. On
+`PWRSTS_RET_ON` it returns 0. Retention itself is a hardware transition
+when the parent domain drops (`gdsc.h` and the comment at `gdsc.c:372`).
+
+**Step 5.4.** Record: Reachable from normal laptop s2idle and from USB
+runtime PM. A user who can suspend the machine hits it. Not a privilege-
+escalation bug.
+
+**Step 5.5.** Record: The same OFF-versus-retention mistake was already
+fixed for USB on SM8650, SC8180X, and QCS8300. USB4 GDSCs on Glymur are
+left at `PWRSTS_OFF_ON`; testers’ failures are on the USB host
+controller, whose GDSC this patch does change.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: This checkout is `v7.3.6-9106-gd1461b6bd0c5b`,
+Makefile `7.3.6`. `drivers/clk/qcom/gcc-glymur.c` exists at `v7.3.6`
+with these USB GDSCs still set to `PWRSTS_OFF_ON`. The bug is in this
+tree. `gdsc_disable()`’s `PWRSTS_RET_ON` early-return is also in
+`v7.3.6`.
+
+**Step 6.2.** Record: Clean apply. Between `v7.3.6` and the patch
+parent, `gcc-glymur.c` differs only in the platform-driver registration
+block (`git diff --stat`: 12 lines at the bottom of the file). The GDSC
+initializers are unchanged, so the hunks match this tree.
+
+**Step 6.3.** Record: `git log v7.3.6..HEAD -- drivers/clk/qcom/gcc-
+glymur.c` shows no other fix for these USB power states. No alternate
+fix is in the 7.3.6 baseline.
+
+## Phase 7: Subsystem context
+
+**Step 7.1.** Record: Qualcomm clock / GDSC power domains
+(`drivers/clk/qcom`). Criticality: IMPORTANT for Glymur users (USB, and
+the GCC driver also feeds UART, UFS, SD), PERIPHERAL relative to all
+kernel users. The changed data is Glymur-only.
+
+**Step 7.2.** Record: The file is actively maintained (pipe-clock flags,
+SDCC ops, runtime PM, UFS muxes), but this particular bug dates from the
+original driver add in 2025, not from a follow-up refactor.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Platform-specific. Glymur devices with
+`CONFIG_CLK_GLYMUR_GCC` (default `ARCH_QCOM`), including the in-tree
+Asus Zenbook A16 DTB and the tested HP OmniBook X 16.
+
+**Step 8.2.** Record: Trigger is s2idle (and any genpd power-off of
+these USB domains). Both testers hit it on ordinary suspend. Not an
+unprivileged memory-safety exploit; it is a normal laptop suspend path.
+
+**Step 8.3.** Record: s2idle aborts with `-22` from `xhci-hcd`, or
+resume continues and the USB host (webcam on the HP) dies with an SMMU
+context fault. Severity HIGH for those machines: suspend is broken and
+USB does not come back. Not a universal panic.
+
+**Step 8.4.** Record: Benefit is high for every Glymur laptop that
+suspends. Risk is very low: ten flag stores, existing GDSC behavior,
+reviewed and tested on two boards, no API or locking change. Benefit
+outweighs risk.
+
+## Phase 9: Synthesis
+
+**For:** Real s2idle failure on two shipping laptops; mechanism matches
+`gdsc_disable()`; identical USB retention fixes already used on other
+Qualcomm GCCs; small; no new API; driver and bug both present in 7.3.6;
+`PWRSTS_RET_ON` support already in this tree’s GDSC core; maintainer-
+applied and reviewed.
+
+**Against:** Effect is limited to Glymur. Domains no longer fully
+collapse in software (accepted on the other SoCs so USB state survives).
+USB4 GDSCs are not changed; that does not block the reported host-mode
+bug. No stable-list nomination of this particular patch.
+
+**Unresolved:** None that affect the decision. Stable-list search did
+not discuss this USB patch.
+
+Stable rules:
+1. Obviously correct and tested? **PASS** — matches `gdsc_disable()`,
+   two `Tested-by`, two `Reviewed-by`, applied by the qcom maintainer.
+2. Fixes a real bug that affects users? **PASS** — s2idle abort and
+   post-resume USB/SMMU failure on two laptops.
+3. Important issue? **PASS** — suspend/resume failure and loss of the
+   USB host. Severity HIGH for Glymur users. This is a suspend quirk for
+   hardware that is already supported.
+4. Small and contained? **PASS** — one file, ten assignments.
+5. No new features or APIs? **PASS** — existing `PWRSTS_RET_ON` flag
+   only.
+6. Applies to this tree? **PASS** — buggy initializers are in `v7.3.6`;
+   GDSC core already implements the flag; surrounding context matches.
+
+Exception category: hardware suspend/resume workaround for an existing
+driver, same class as the other Qualcomm USB GDSC retention fixes.
 
 ## Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the Makefile version, `git describe HEAD`, and HEAD SHA. A
-search of the local `master` ref found no candidate. A path-limited
-search of `v7.4-rc1` located `87802d4dc485`. `git show` verified its
-subject, body, author, and all five trailers. |
-| 2 | Compared the supplied before/after Git blobs, then checked the
-commit diff and numstat. Both showed the same single insertion. |
-| 3 | Blamed the table and initialization code, checked release
-ancestry, searched the file and author histories, read `MAINTAINERS`,
-and inspected the binding and DTS commits. `git merge-base --is-
-ancestor` confirmed that neither companion commit is in HEAD. |
-| 4 | Ran `b4 dig`, `-a`, and `-w`. The combined `-a -w` invocation was
-rejected, so I ran each separately. Direct web access and some raw-
-message requests failed, and `lei` could not allocate a temporary file.
-Lore thread mboxes and public-inbox queries recovered the discussions,
-hardware measurements, build report, and stable-list search results. |
-| 5 | Semcode was unavailable. Used source searches and function bodies
-to trace the SCM probe, live-root match, platform and auxiliary
-registration, EFI operations, and `efivarfs` access. |
-| 6 | Checked local DTS files, bindings, Makefile targets, config, and
-path-limited history. Compared the actual board root with the local
-table before and after the change. Verified the target file matched HEAD
-and ran the read-only patch application check. |
-| 7 | Read the local Qualcomm maintainer entry and the last 20 commits
-under `drivers/firmware/qcom/`. |
-| 8 | Cross-checked probe conditions against the driver, arm64 boot
-documentation, and retail hardware report. Severity and risk are
-assessments based on those findings. |
-| 9 | Read the checked-out stable rules and verified upstream ancestry.
-Initial sandbox startup failed because `/tmp` had exhausted its inodes.
-The read-only repository checks succeeded on retry. Exact-checkout
-hardware testing remains unverified. |
+- [Phase 1] Parsed subject and body. Tags: two `Tested-by`, two
+  `Reviewed-by`, lore `Link`, author and maintainer `Signed-off-by`. No
+  `Fixes:`, no `Cc: stable`, no syzbot.
+- [Phase 2] Diff is ten `.pwrsts` flips in `drivers/clk/qcom/gcc-
+  glymur.c`. USB4 GDSCs stay `PWRSTS_OFF_ON`.
+- [Phase 2] `gdsc.c:369-380` at this tree: `PWRSTS_OFF` collapses the
+  domain; `PWRSTS_RET_ON` returns 0 from `gdsc_disable()`.
+  `gdsc.h:59-60` defines both flags.
+- [Phase 3] `git blame` at `v7.3.6`: USB20 `.pwrsts = PWRSTS_OFF_ON`
+  comes from `efe504300a170`. `git merge-base --is-ancestor
+  efe504300a170 v7.3.6` exit 0.
+- [Phase 3] `git log v7.3.6..HEAD -- drivers/clk/qcom/gcc-glymur.c`: no
+  other USB pwrsts fix. `git diff --stat v7.3.6 <fix-parent>` is only
+  the platform-driver block (12 lines).
+- [Phase 3] `v7.3.6:drivers/clk/qcom/gdsc.c:379` already has the
+  `PWRSTS_RET_ON` check. `8d4f342369d0d` (Glymur runtime PM) is an
+  ancestor of `v7.3.6`.
+- [Phase 3] Precedent messages read: `8b75c2973997e`, `25bc96f26cd6c`,
+  `d8638610e0c9e` (USB GDSC retention, xHCI resume errors).
+- [Phase 4] `b4 dig -c db9b0f6af26d2`: v1 only,
+  https://lore.kernel.org/linux-clk/20261016-glymur-usb-ret-
+  on-v1-1-1790a523fd9c@oss.qualcomm.com/
+- [Phase 4] `b4 dig -w`: Bjorn Andersson, Abel Vesa, Stephen Boyd,
+  `linux-arm-msm`, `linux-clk`.
+- [Phase 4] mbox: Jeff Roach SMMU fault on HP OmniBook X 16; Christian
+  Cortner xhci `-22` / 19 clean cycles on Zenbook A16; Dmitry and Abel
+  `Reviewed-by`; Bjorn “Applied”.
+- [Phase 4] lore.kernel.org/stable search for this USB change: no
+  discussion of this patch (only an older PCIe GDSC series).
+- [Phase 5] `gcc_glymur_gdscs[]` registers the structs. `glymur.dtsi`
+  `usb_0` uses `GCC_USB30_PRIM_GDSC` and `apps_smmu`.
+- [Phase 6] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
+  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. `v7.3.6` file has
+  `PWRSTS_OFF_ON` on these USB GDSCs.
+- [Phase 6] `CONFIG_CLK_GLYMUR_GCC` exists, selects `QCOM_GDSC`, default
+  `ARCH_QCOM`.
+- [Phase 8] Failure mode taken from the testers’ mail, not inferred:
+  s2idle abort and SMMU context fault. Severity HIGH on Glymur, not
+  universal.
+
+This is a tested, one-file suspend fix for USB host domains that already
+exist in 7.3.6. The GDSC core in this tree already implements the
+retention behavior the patch selects.
 
 **YES**
 
- drivers/firmware/qcom/qcom_scm.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/clk/qcom/gcc-glymur.c | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/firmware/qcom/qcom_scm.c b/drivers/firmware/qcom/qcom_scm.c
-index af8400e956c3d..120b525ad82be 100644
---- a/drivers/firmware/qcom/qcom_scm.c
-+++ b/drivers/firmware/qcom/qcom_scm.c
-@@ -2312,6 +2312,7 @@ EXPORT_SYMBOL_GPL(qcom_scm_qseecom_app_send);
- static const struct of_device_id qcom_scm_qseecom_allowlist[] __maybe_unused = {
- 	{ .compatible = "asus,vivobook-s15" },
- 	{ .compatible = "asus,vivobook-s15-x1p4" },
-+	{ .compatible = "asus,zenbook-a14-ux3407na" },
- 	{ .compatible = "asus,zenbook-a14-ux3407qa" },
- 	{ .compatible = "asus,zenbook-a14-ux3407ra" },
- 	{ .compatible = "asus,zenbook-a16-ux3607oa" },
+diff --git a/drivers/clk/qcom/gcc-glymur.c b/drivers/clk/qcom/gcc-glymur.c
+index 7195d37bd7703..086c9d2081d0b 100644
+--- a/drivers/clk/qcom/gcc-glymur.c
++++ b/drivers/clk/qcom/gcc-glymur.c
+@@ -7778,7 +7778,7 @@ static struct gdsc gcc_usb20_prim_gdsc = {
+ 	.pd = {
+ 		.name = "gcc_usb20_prim_gdsc",
+ 	},
+-	.pwrsts = PWRSTS_OFF_ON,
++	.pwrsts = PWRSTS_RET_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
+ 
+@@ -7790,7 +7790,7 @@ static struct gdsc gcc_usb30_mp_gdsc = {
+ 	.pd = {
+ 		.name = "gcc_usb30_mp_gdsc",
+ 	},
+-	.pwrsts = PWRSTS_OFF_ON,
++	.pwrsts = PWRSTS_RET_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
+ 
+@@ -7802,7 +7802,7 @@ static struct gdsc gcc_usb30_prim_gdsc = {
+ 	.pd = {
+ 		.name = "gcc_usb30_prim_gdsc",
+ 	},
+-	.pwrsts = PWRSTS_OFF_ON,
++	.pwrsts = PWRSTS_RET_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
+ 
+@@ -7814,7 +7814,7 @@ static struct gdsc gcc_usb30_sec_gdsc = {
+ 	.pd = {
+ 		.name = "gcc_usb30_sec_gdsc",
+ 	},
+-	.pwrsts = PWRSTS_OFF_ON,
++	.pwrsts = PWRSTS_RET_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
+ 
+@@ -7826,7 +7826,7 @@ static struct gdsc gcc_usb30_tert_gdsc = {
+ 	.pd = {
+ 		.name = "gcc_usb30_tert_gdsc",
+ 	},
+-	.pwrsts = PWRSTS_OFF_ON,
++	.pwrsts = PWRSTS_RET_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
+ 
+@@ -7838,7 +7838,7 @@ static struct gdsc gcc_usb3_mp_ss0_phy_gdsc = {
+ 	.pd = {
+ 		.name = "gcc_usb3_mp_ss0_phy_gdsc",
+ 	},
+-	.pwrsts = PWRSTS_OFF_ON,
++	.pwrsts = PWRSTS_RET_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
+ 
+@@ -7850,7 +7850,7 @@ static struct gdsc gcc_usb3_mp_ss1_phy_gdsc = {
+ 	.pd = {
+ 		.name = "gcc_usb3_mp_ss1_phy_gdsc",
+ 	},
+-	.pwrsts = PWRSTS_OFF_ON,
++	.pwrsts = PWRSTS_RET_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
+ 
+@@ -7898,7 +7898,7 @@ static struct gdsc gcc_usb_0_phy_gdsc = {
+ 	.pd = {
+ 		.name = "gcc_usb_0_phy_gdsc",
+ 	},
+-	.pwrsts = PWRSTS_OFF_ON,
++	.pwrsts = PWRSTS_RET_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
+ 
+@@ -7910,7 +7910,7 @@ static struct gdsc gcc_usb_1_phy_gdsc = {
+ 	.pd = {
+ 		.name = "gcc_usb_1_phy_gdsc",
+ 	},
+-	.pwrsts = PWRSTS_OFF_ON,
++	.pwrsts = PWRSTS_RET_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
+ 
+@@ -7922,7 +7922,7 @@ static struct gdsc gcc_usb_2_phy_gdsc = {
+ 	.pd = {
+ 		.name = "gcc_usb_2_phy_gdsc",
+ 	},
+-	.pwrsts = PWRSTS_OFF_ON,
++	.pwrsts = PWRSTS_RET_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
+ 
 -- 
 2.53.0
 
