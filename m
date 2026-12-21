@@ -1,106 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797896731;
-	b=CpUHs0j3KRoRTFkTU65V3AR32yNPKUVC55KTB4Scg6eOtrlZNX6dc8//W6WJaQR1KTS9
-	 q5cqP8L5fbljKZLL+Qm2schTgU3TOAhJ5s4iYz6GrOycDoucIbpIl93aM7Xx3C7BGji8N
-	 b/J53WryTV8pVNtBXIswz5GgRoiVbZbiMRN4y+R18hlP+IpJoD5UUOr+l5O9Fa7ipopr2
-	 PqJ7iXjmD3Yct+Tp3FzoielnUaAM343xNIflh/YmSuFcWuK6oMrkbz9e5odl9C9VPztVK
-	 CnmNRGsWRYrYfxQvBmhSkMPQC+aUpN/ZDjfzUyRPPFqwXyEmANhQfV/Uh4D5Yr5wV9g==
+	t=1797896761;
+	b=AfJG1vToOyBZwOYDAPc+n8btdETjvtuabUp0kIaK1/3wfwbDocr0SWrQszwJ5MD2PZRG
+	 S0Bkl9BGfyHOMvBr8fwz7w7PmWHu18nRi9mBSX9rqN1aTTqDsQkH1QojfJYhOCIuQeaLs
+	 ORQHEdLjUNizbHFE15slujc2m9o+lJ1bMURshZKd4Rf3AEuCFzrCfLD/7SHdixp/hYWfv
+	 DK45HXWlA23417d3UWocRca2VT+al9k7/VE4ewP+V0MSUA5qQzvxz0C92rCMvtddcAx3H
+	 quAhj49h2ayNCK/UO20zD5SJn1EgTYwjIebR9BxSUno+0m9JngGmcPL0s5Uwg+Qmp0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797896731;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797896761;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=zs/SlHh837i8S1JHXtIZb3d0JyO/nr/CuyjXxWdZgXA=;
-	b=H0QgAIKiBAJFmsMO4QkVmGo0CP65IT+VV/33V/S/2zkoyq4p/mfgk6YMPm77yj6EFpaA
-	 X3bInjzzjVyF5xab1MMrIBe6ZSd+VFapI0dMPxr5vtVjYdQgJ3JUibZ4FqPOUEgLsIE8I
-	 Iu7WOxYow+cv6g83lhHQfeVCQ7HnCpHwCy7cWQYDVewWUAiyupqmB/zlcpxvVn7HUw+Zr
-	 UyQl1V+lV6T02bjn19lbRAWsyOYYf0gQVJ3uk4RPsNgFVHaOsXCjluPNR1/TWBTiDpyB0
-	 y3HeThhkAl03ducVo0cm8E0Avo0YLSlq18VCvLY10A9QHWNM7MLVZYjsg/1I5CJ2EpQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=EalGivwdmda1p8nWBn3PeV4mkIwRJ/cqt5UBt79Wrg4=;
+	b=1+xAVZxWbOOWLi/cgAlXpwPuLMcW+2CkxSe2ZquScBJd47bXhKz6nDjbTmToyaWsf+vB
+	 PgFZVtohXMtXulGU9hZkhGmtWzcmqFw/TEKCpQybdYy3axdoW7sao34mrTVAaAk0GJQ1v
+	 pgs6/jFdyTr2jaVVuk31BJfl5XquqrQrUZmf01oTWWmaySOQEgCUcrZ1PtySlxOYbLCWd
+	 zySOIHOWCJmVZT5ySq58DnfTs4SD6ZsHEF1HFw7P9fLTIzlUFbmn3oeS/23IoZdwll0W/
+	 csa5f33Aav3DtvU1kFDcEHzjymRJ5VnGM+9m+EAbtKBIYYO+PDWG2bNXNdxlN/2lcwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jo4OQn3r;
-	arc=none smtp.remote-ip=209.85.167.173
-Received: from mail-oi1-f173.google.com (mail-oi1-f173.google.com [209.85.167.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VoLgAI5O;
+	arc=none smtp.remote-ip=209.85.160.53
+Received: from mail-oa1-f53.google.com (mail-oa1-f53.google.com [209.85.160.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 956E7606A338
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 23:45:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 956E7606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F295606A68E
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 23:46:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F295606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jo4OQn3r
-Received: by mail-oi1-f173.google.com with SMTP id 5614622812f47-586294eefacso83255b6e.2
-        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 15:45:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VoLgAI5O
+Received: by mail-oa1-f53.google.com with SMTP id 586e51a60fabf-48eee44b908so126616fac.1
+        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 15:46:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797896729; x=1798501529; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zs/SlHh837i8S1JHXtIZb3d0JyO/nr/CuyjXxWdZgXA=;
-        b=Jo4OQn3r4e85uuRJOzM3udEX4F5r13MzMgOvHuGzfyMRPd4Q94PsH4ijS5eofricst
-         YwizVLCFt0q21Prgeejx2xWh/9YJ+gBnKhbZ26t8suOcFsyueNx1Um6Z6gy2t+IyxHvV
-         Dxrifg7Uiw2udmlShK3OSx95qT+lWdi4LuW+8Ij0hxzw/10lAmhfTrVyG0zZjClMH71y
-         FyXM1LGDBbvpvyScxrS984EGS64VWYAkLJMXrX3BLvBmkPi0n5cVEOQtj9C/qwQo3AAN
-         u4SL8qcbk/VqkLYrKarVOEcZcIFjK2ZElFSPwm8ql5I6lh/1oWSDHGYfoAbMAsUZ6xom
-         qI9Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797896729; x=1798501529;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797896759; x=1798501559; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zs/SlHh837i8S1JHXtIZb3d0JyO/nr/CuyjXxWdZgXA=;
-        b=WQgdCGvSuGPFPXzBk8B8CfXnP+M/Px/Gd1HcXYLXaJhVPzxlAJUAeQcXF8oteaJ9EK
-         mkU8V8un3h0eliKCRaRTDDvyCEXRfkIUfB/I/yZ2j0Oi4lo49aQD9T00642mNpUH/D1U
-         QiPmMuX/+9vZVVt0HRwZFO52D2TnnNZ9BRZe/YNou+xtUwh/S8uu/7KVYanJM/41n/R0
-         5GDmqGPIhqgRvVUB8q5wIf6vaS2uNvoMo/djCvZ7wVQaktn/iWwnpSHN2H0z7qT27ZQ7
-         UlCzBbQAuySCouzEl82vRreXQX23Yx7q9kDhcrZ9kIBc07dWDsc7UKa9vpY7T33EnTyJ
-         4tvw==
-X-Forwarded-Encrypted: i=1; AL+hErE/LszXOiM7ftNqeHiMcr+vovYe9UDLBUGoUvn1llFFRU71SeULaT6OXySvAWX6eR7Eht8jkkNiSyq9gc1S@vger.kernel.org
-X-Gm-Message-State: AB4q+uHc5CQbCz5QIEk799J0OI2ARB0SnMTZMAJ3l0WErFRaH35Kg+mc
-	Bfw0q6shziyf6wpbSH2UyD/cVwcxcWzLO5YpiCsUQ8dbI2dhBRN4T/As
-X-Gm-Gg: AZFdTZfb/RRv1kqC917wQ6PDWbXiKBEpS1SAEUQAgVEgvHq19mzAHSEHPnyO5M4GFMi
-	CSHIjI+3WRRGX59KtjGcg0VNyIiZMvSvSP21YobZ33fROe021W5SvAJo09RicrX/Pfd/QhglFyI
-	6hUvXk+nYGedt78mJ5Pk9rL5EeQe/E/qR9b5fwEwgrmQ1NIuXuLfMF+KTyGUZGf9AbPNM93nzLm
-	uBa9o/bFW5yS3Q/ki09aXJHUG3bZFC1ASMiaVeGV16lmR3kOoUvY6kvu8S+zowlkTJIcqJ431Vr
-	1sAjP7n9A9G7pm+bLQc/dq1szflPVgxwqprSCQcqACo7seupMc0okOUvhV1pgMLN7fjw328eitD
-	8KNHeGo62xDastJ6oJm2Wwt/wuhGuQSrspKijgowKQAIXwJi+sDNUMywIxQUe4b4nBbVN3bSTtn
-	PhkAT6QPJl0AN9tcP9rTYl+urJS7F5Py5FPWy6DoY5xwGAliQaUZPKdQ4FsmNUBeAMBHUdp2mXL
-	5exb7QuYmfSZFoyJpXeh1Jg/CASHqdtmD5Ug0YXU3ItEHZo08BCrbCtZi5cyldp+8cnt4mRSJ9z
-	0cemtmyQlTaXABA2mnaqQTfe1+CxDEcSdKNWSzaOMEEeAV7LTZ6H8IIAwNs+7WzyQZQ62AinDDu
-	knFXVRpACtZsWd9TH4ImXP47c8MiII/o0xlOaqyw=
-X-Received: by 2002:a05:6808:508b:b0:57e:911b:93eb with SMTP id 5614622812f47-5899d8b08f5mr305143b6e.11.1797896729509;
-        Mon, 21 Dec 2026 15:45:29 -0800 (PST)
+        bh=EalGivwdmda1p8nWBn3PeV4mkIwRJ/cqt5UBt79Wrg4=;
+        b=VoLgAI5OhbN4CnXmjFM2GYxeIH8aIQk7EfFNsBIp5yIFbXxl8aMoPKan4dCan5z4Bl
+         FxRSWT1mzZmH/idFlPDOGItKWRQnxIlF4wxSiIvjGI7SdFTD/OFh9K9JqhvIfd+qnMGz
+         uzOHpRsgZyfji1d8GmW7juNetn9YKn6U3PE8ulFCTy4QB83BxBBAplVachlv0AoJjwhm
+         ZW4fLJYvcWaa25Z5U4tNyJslDg6DSQXH4Zmaj5Wqefedz49T37AOorbO252jPoKwF5vs
+         3jP3F8DvPjXJztGK7JDO83lMLlwwAd/YsH+v/jVntPXlU644at+/auP26tVnawIuLirF
+         dCBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797896759; x=1798501559;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EalGivwdmda1p8nWBn3PeV4mkIwRJ/cqt5UBt79Wrg4=;
+        b=EyAoPClbXh2AO6Vswe2IrIwV8dfawNQKErnw46jr+uiugs9XU/BWVKbMyq1D1x7jQs
+         wnNroMCPzPJC8/Jq/XRhbTkpVHdKbQFV2Coats9cvFqRDdwVgyJmh+NILRQkrwUJALt2
+         C1vnVT6KUIpUmgfs7cG56tbhkVeUX1NwfiDtagq/9YhDIW/x5JbPiChisxQOFvf1oKvr
+         HGR+Qx8dTLQaRaGhfYDFHVnwQz3Y/nNkKj8X8u9urmftwSLD4rZ3HyaJY4VZo+IroyJv
+         e79pY6Lf57Uz6L55LVhuApcVtmxAqJL3OieF9k8DDVZNXRg0eUKmxbNUz6U37noMlM1W
+         X2Eg==
+X-Forwarded-Encrypted: i=1; AL+hErHra4aCk1guW00x8whLpXLSnNukYGkz6rjuPNJZ0KWl/He4piNiFCWbjSoxDY/YKbKUObN4gaJuXqHS7btM@vger.kernel.org
+X-Gm-Message-State: AB4q+uGuTza1fdlVyCK2+rehkYtCINIo6zHVtNxJ015ALS1AbELWjGDN
+	cOe+JfKxwmoaG7+ra0aYcm/MbR7Z65TqfMaHMlK3yi3q1iw1oBNsmgAk
+X-Gm-Gg: AZFdTZdWBnoWsgwW5Iv/LJJJf//SwHtcORpjMNy024yVUM0S0cT6uN5RpU+xe1ldicI
+	0wZrTENS/aDB991EScCkdgFI9MwThQGriizncuED0tvDfh9/TamTp353z856rJa9NmfFkF5Oufu
+	AP5c1z1dum2dnQBwckYjNUiBMqaSwx1mhJfMji/Io+o7NBRxFhJ1TBWv6p5KdjwgXBPbgSa/2hH
+	nvMQ7gnLpZjOV4B/pyk3HDlZz2ll49QYHMKk2YmH4yP7Dimv+f/uLOGIdsvZtpugmsbFhv791Eu
+	JkTS7RdAPsmxbRfMPK+rTa07L4pr3Y+P5SxjcsopUk5Ado2DJ5qNXLjCxEIso4ZBsUZqPGy9HMM
+	fkRDBOnf+Wny17QTLqPaOtnOtNTHR7RAZ5QENFngMxNUG9T8OIn19RCxrhp3kGzTV4bVI5yb/CZ
+	0x8966MUeKH7JtLkabijsOXGFojdtZy6Ef9/qG+IU7zdIeBo+WfekWn4oPgZaXwnJ1ajXRha/Gd
+	MiyVfoGMnUcqEEHNF7rV6yd1mjJk5XEsvEJnmGslx7sSAidKz3zRO6pMi3xqxUaXd715B69yQq4
+	jJAWIsKMI7ZMfAav8OFWH2o6TkDJmZHCoSd2dPjYjRsDSyhhhGi1hM+cENhzDmmsbICo9nzaFQ0
+	Gvaj2YWPe3+1tyfMaqAPjDkQnfDL2Itjkiu+wKh/pZXSGIggHoBZlIHkTnScp
+X-Received: by 2002:a05:6808:c137:b0:586:85aa:f250 with SMTP id 5614622812f47-5899cabccd6mr352997b6e.30.1797896759448;
+        Mon, 21 Dec 2026 15:45:59 -0800 (PST)
 Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-585669ea5d0sm5868087b6e.11.2026.12.21.15.45.28
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-58566e0f697sm5493868b6e.15.2026.12.21.15.45.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 15:45:29 -0800 (PST)
+        Mon, 21 Dec 2026 15:45:59 -0800 (PST)
 From: Luyao Bai <bailuyao1997@gmail.com>
-To: =?UTF-8?q?Alvin=20=C5=A0ipraga?= <alvin.sipraga@analog.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
+To: Srinivas Kandagatla <srini@kernel.org>,
 	Liam Girdwood <lgirdwood@gmail.com>,
 	Mark Brown <broonie@kernel.org>,
 	Jaroslav Kysela <perex@perex.cz>,
 	Takashi Iwai <tiwai@suse.com>,
 	Guenter Roeck <linux@roeck-us.net>,
-	Mohammad Rafi Shaik <quic_mohs@quicinc.com>,
 	Krzysztof Kozlowski <krzk@kernel.org>,
-	Alexey Klimov <alexey.klimov@linaro.org>,
-	linux-sound@vger.kernel.org,
+	Mohammad Rafi Shaik <quic_mohs@quicinc.com>,
+	Alexey Klimov <alexey.klimov@linaro.org>
+Cc: linux-sound@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	linux-hwmon@vger.kernel.org,
+	=?UTF-8?q?Alvin=20=C5=A0ipraga?= <alvin.sipraga@analog.com>,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ASoC: codecs: wsa883x: Disable vdd on all probe error paths
-Date: Mon, 21 Dec 2026 23:45:19 +0000
-Message-ID: <20261221234519.1011638-1-bailuyao1997@gmail.com>
+Subject: [PATCH v2] ASoC: codecs: wsa883x: Disable vdd on all probe error paths
+Date: Mon, 21 Dec 2026 23:45:47 +0000
+Message-ID: <20261221234547.1011969-1-bailuyao1997@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <aygxkxYo7yHzhtlZ@analog.com>
-References: <20261220170019.3834498-1-bailuyao1997@gmail.com> <aygxkxYo7yHzhtlZ@analog.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -113,19 +110,158 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 20, 2026 at 08:52:36PM +0100, Alvin Šipraga wrote:
-> Just use devm_regulator_get_enable() and convert gotos to return ret?
+wsa883x_probe() enables the vdd regulator with regulator_enable() and
+undoes it only at the err label. The regulator itself comes from
+devm_regulator_get(), which only puts it, and the driver has no remove
+callback, so nothing else disables it.
 
-Yes, that is better, thanks. It also gets the teardown order right (vdd
-goes off after the reset line is asserted again) and covers the two
-cases where nothing disables vdd today: unbind, and a failure in the
-driver core after the probe has returned 0. vdd is only used in the
-probe function, so the pointer in struct wsa883x_priv can go as well.
+Two error paths return directly instead of going through err: the
+failure of devm_add_action_or_reset() for the reset action, and the
+failure of devm_hwmon_device_register_with_info(). On either one, probe
+fails with vdd still enabled and its enable count unbalanced, so the
+supply can never be switched off again, and a later successful probe
+adds another enable on top. vdd also stays enabled when the driver core
+fails after wsa883x_probe() has returned 0, and when the driver is
+unbound.
 
-I reran the fault-injection test with that change: no failed probe
-leaves vdd enabled, and its use count is back to 0 after unbind.
+Get and enable the regulator with devm_regulator_get_enable(), as
+wsa885x_probe() does, and return directly from every error path. vdd is
+only used in the probe function, so the pointer in struct wsa883x_priv
+goes away. devres now disables vdd on every probe failure and on unbind,
+and does so after the reset line has been asserted again, the reverse
+of the power-up order. The err label disabled vdd before that.
 
-I will send this as v2.
+This was found with an experimental script that looks for error returns
+in the middle of a function that skip the cleanup label used by earlier
+failures. We wrote it for a research project that turns review feedback
+on earlier kernel patches into search rules. The hit was then checked by
+an AI code review agent, and I confirmed it by reading the code.
 
-Thanks,
-Luyao
+I have no WSA883x hardware, so the probe was run in a QEMU guest on
+v7.4-rc7-58-gdb76e4b3b62c, on a SoundWire bus and a vdd regulator
+registered by a test module, with allocation failures injected into the
+probe one at a time (fail-nth). Without this patch 76 probes failed. 28
+of them left vdd enabled after wsa883x_probe() had returned an error,
+one with the failed allocation in devm_add_action_or_reset() and the
+others in the hwmon registration. 17 more left it enabled after
+wsa883x_probe() had returned 0, and so did removing a bound device.
+Each time the regulator core warns when devres puts the supply:
+
+  WARNING: drivers/regulator/core.c:2678 at _regulator_put+0x70/0x80
+
+With this patch 73 probes failed and none of them left vdd enabled, the
+use count of vdd is 0 after a bound device has been removed, and the
+warning does not appear. Not tested on real hardware.
+
+Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
+warnings.
+
+Fixes: cf6518224776 ("ASoC: codecs: wsa883x: Handle shared reset GPIO for WSA883x speakers")
+Fixes: a02c42d41af7 ("ASoC: codecs: wsa883x: Implement temperature reading and hwmon")
+Suggested-by: Alvin Šipraga <alvin.sipraga@analog.com>
+Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
+---
+ sound/soc/codecs/wsa883x.c | 30 ++++++++----------------------
+ 1 file changed, 8 insertions(+), 22 deletions(-)
+
+Changes in v2:
+- Use devm_regulator_get_enable() and return directly, instead of
+  adding two more gotos (Alvin Šipraga). The Sashiko review of v1
+  raised the same point about the teardown order.
+- vdd is therefore also disabled on unbind and when the driver core
+  fails after the probe; commit message and test results updated.
+
+v1: https://lore.kernel.org/r/20261220170019.3834498-1-bailuyao1997@gmail.com
+
+This removes the vdd member of struct wsa883x_priv, which is a context
+line of "ASoC: codecs: wsa883x: add VI sense capture DAI" (v6 08/25).
+The two changes merge without conflict in a three-way merge (git am -3).
+
+The allocation of the reset action is reached in only a few runs of
+the test, because the number of allocations before the probe varies by
+one from run to run. The numbers above are from a run that reached it;
+in the other runs every leak of the first kind is in the hwmon
+registration.
+
+The fix and this changelog were drafted with an AI coding assistant and
+checked by a separate AI review pass; I reviewed the analysis and the
+change before sending.
+
+The test module used for the reproduction above is not part of this
+patch; I can send it if that is useful.
+
+diff --git a/sound/soc/codecs/wsa883x.c b/sound/soc/codecs/wsa883x.c
+index 64391d654a08..f9a7b7baec2b 100644
+--- a/sound/soc/codecs/wsa883x.c
++++ b/sound/soc/codecs/wsa883x.c
+@@ -465,7 +465,6 @@
+ struct wsa883x_priv {
+ 	struct regmap *regmap;
+ 	struct device *dev;
+-	struct regulator *vdd;
+ 	struct sdw_slave *slave;
+ 	struct sdw_stream_config sconfig;
+ 	struct sdw_stream_runtime *sruntime;
+@@ -1606,18 +1605,13 @@ static int wsa883x_probe(struct sdw_slave *pdev,
+ 	if (!wsa883x)
+ 		return -ENOMEM;
+ 
+-	wsa883x->vdd = devm_regulator_get(dev, "vdd");
+-	if (IS_ERR(wsa883x->vdd))
+-		return dev_err_probe(dev, PTR_ERR(wsa883x->vdd),
+-				     "No vdd regulator found\n");
+-
+-	ret = regulator_enable(wsa883x->vdd);
++	ret = devm_regulator_get_enable(dev, "vdd");
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "Failed to enable vdd regulator\n");
+ 
+ 	ret = wsa883x_get_reset(dev, wsa883x);
+ 	if (ret)
+-		goto err;
++		return ret;
+ 
+ 	dev_set_drvdata(dev, wsa883x);
+ 	wsa883x->slave = pdev;
+@@ -1647,11 +1641,9 @@ static int wsa883x_probe(struct sdw_slave *pdev,
+ 		return ret;
+ 
+ 	wsa883x->regmap = devm_regmap_init_sdw(pdev, &wsa883x_regmap_config);
+-	if (IS_ERR(wsa883x->regmap)) {
+-		ret = dev_err_probe(dev, PTR_ERR(wsa883x->regmap),
+-				    "regmap_init failed\n");
+-		goto err;
+-	}
++	if (IS_ERR(wsa883x->regmap))
++		return dev_err_probe(dev, PTR_ERR(wsa883x->regmap),
++				     "regmap_init failed\n");
+ 
+ 	if (IS_REACHABLE(CONFIG_HWMON)) {
+ 		struct device *hwmon;
+@@ -1671,18 +1663,12 @@ static int wsa883x_probe(struct sdw_slave *pdev,
+ 	pm_runtime_set_active(dev);
+ 	ret = devm_pm_runtime_enable(dev);
+ 	if (ret)
+-		goto err;
++		return ret;
+ 
+-	ret = devm_snd_soc_register_component(dev,
+-					      &wsa883x_component_drv,
++	return devm_snd_soc_register_component(dev,
++					       &wsa883x_component_drv,
+ 					       wsa883x_dais,
+ 					       ARRAY_SIZE(wsa883x_dais));
+-err:
+-	if (ret)
+-		regulator_disable(wsa883x->vdd);
+-
+-	return ret;
+-
+ }
+ 
+ static int wsa883x_runtime_suspend(struct device *dev)
+
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+-- 
+2.43.0
+
